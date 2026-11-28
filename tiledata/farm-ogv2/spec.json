@@ -1,0 +1,18 @@
+{
+  "packId": "farm-ogv2",
+  "title": "Farm Life & Artisan Homestead Objects (object-gen-v2 Carbon Medium)",
+  "summary": "6 authentic 3/4 farming homestead & artisan craft objects generated via object-gen-v2 Carbon Medium 1-pass.",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "pieces",
+  "tags": ["farm", "homestead", "artisan", "object-gen-v2", "3/4"],
+  "items": [
+    { "id": "fm-ogv2-shipping-bin", "name": "농장 작물 출하 상자", "w": 3, "h": 2, "block": [[0,1],[1,1],[2,1]], "tags": ["농장", "출하상자", "목장", "상자"] },
+    { "id": "fm-ogv2-artisan-kegs", "name": "오크 발효통 & 잼·절임 가공기", "w": 3, "h": 2, "block": [[0,1],[1,1],[2,1]], "tags": ["농장", "발효통", "오크통", "가공"] },
+    { "id": "fm-ogv2-cheese-butter-churn", "name": "치즈 압착기 & 버터 교반기", "w": 2, "h": 2, "block": [[0,1],[1,1]], "tags": ["농장", "목장", "치즈", "버터"] },
+    { "id": "fm-ogv2-seed-potting-bench", "name": "온실 모종·원예 작업대", "w": 3, "h": 2, "block": [[0,1],[1,1],[2,1]], "tags": ["농장", "온실", "모종", "작업대"] },
+    { "id": "fm-ogv2-chicken-coop", "name": "농장 아담한 원목 닭장", "w": 3, "h": 3, "block": [[0,1],[1,1],[2,1],[0,2],[1,2],[2,2]], "tags": ["농장", "닭장", "가축", "달걀"] },
+    { "id": "fm-ogv2-hay-trough", "name": "외양간 건초 여물통", "w": 3, "h": 2, "block": [[0,1],[1,1],[2,1]], "tags": ["농장", "외양간", "건초", "여물통"] }
+  ]
+}

@@ -21,6 +21,34 @@
       "piecesDir": "tiledata/modern-city/pcbang-ogv2/pieces",
       "packDir": "tiledata/modern-city/pcbang-ogv2/dist-pack",
       "count": 25
+    },
+    {
+      "id": "modern-city-ogv2-wave-all",
+      "spec": "tiledata/modern-city/ogv2-wave-all/spec.json",
+      "piecesDir": "tiledata/modern-city/ogv2-wave-all/pieces",
+      "packDir": "tiledata/modern-city/ogv2-wave-all/dist-pack",
+      "count": 42
+    },
+    {
+      "id": "murim-ogv2",
+      "spec": "tiledata/murim-ogv2/spec.json",
+      "piecesDir": "tiledata/murim-ogv2/pieces",
+      "packDir": "tiledata/murim-ogv2/dist-pack",
+      "count": 6
+    },
+    {
+      "id": "farm-ogv2",
+      "spec": "tiledata/farm-ogv2/spec.json",
+      "piecesDir": "tiledata/farm-ogv2/pieces",
+      "packDir": "tiledata/farm-ogv2/dist-pack",
+      "count": 6
+    },
+    {
+      "id": "special-ogv2",
+      "spec": "tiledata/special-ogv2/spec.json",
+      "piecesDir": "tiledata/special-ogv2/pieces",
+      "packDir": "tiledata/special-ogv2/dist-pack",
+      "count": 6
     }
   ]
 }

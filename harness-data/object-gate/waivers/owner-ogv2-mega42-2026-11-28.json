@@ -1,0 +1,1886 @@
+{
+ "schema": "oprn-object-gate-owner-waiver/1",
+ "id": "owner-ogv2-mega42-2026-11-28",
+ "owner": "다 해봐. 기존 10 에이전트 carbon medium ㄱㄱ",
+ "decidedAt": "2026-11-28",
+ "recordedBy": "Antigravity (gemini-4-carbon) — 사용자 대화 직접 지시 (2026-11-28)",
+ "contexts": [
+  "bundle",
+  "shared"
+ ],
+ "note": "object-gen-v2 Carbon Medium 1-pass (fable-city.json pv=0, av=0) 42종 modern_city 번들 덧붙이기 굽기 (3/4 관문 미통과 — 오너 면제)",
+ "items": [
+  {
+   "pixelSha256": "1b61a1cee60e570ee1d3867d36dcb00809b7cfa5c66e91912d41dfc8e541bb67",
+   "kind": "low_furniture",
+   "label": "modern_city/ogv2_wave_all/kr-bbq-table-4",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "04942fc1fe5ec51c",
+     "0a85a90e5e52c92d",
+     "2b00b05c09467dc1",
+     "5005122c216325ec",
+     "6264c3661da60e6b",
+     "6e12a287b491be98",
+     "7b15c735816f9d6b",
+     "a68dfb4e7e458c9a",
+     "d5a2c02e70a3ef8a"
+    ],
+    "24": [
+     "1f07b0e324986b27",
+     "59abc41283d3ab77",
+     "9efb713c23180855",
+     "d77134ad836d37a8"
+    ],
+    "32": [
+     "00dcd3876a642ee8",
+     "05b61417cb0813cc",
+     "118f0ccf1bcd9a7f",
+     "25f907fd5357424e",
+     "2e789732c37d7e68",
+     "3591ef0fddbab24e",
+     "42c6fdb35096d7e8",
+     "447741f686f0663c",
+     "632bea50d68b3c28",
+     "65a621ec086ee337",
+     "6b65154af8f1be3e",
+     "75201677889c363c",
+     "7dbd0770fa230450",
+     "85ad1405608f6595",
+     "8b3aaf4da533afd3",
+     "8e44ed66171cdf8c",
+     "9bf0dcf7938969ff",
+     "b726fdd4af6849d9",
+     "b745fd7406c5b817",
+     "beb570de0130255c",
+     "c90ee4b6daf3541b",
+     "d38c43bc14d9d125",
+     "e8dcb6372d3df7e9",
+     "fc467efe286e8b23"
+    ],
+    "48": [
+     "b648306a54c52886"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "db6b3b10dde7b564bc5680702646fce06ed053fd22372cdf5c8cdac420575093",
+   "kind": "wall_mounted",
+   "label": "modern_city/ogv2_wave_all/kr-bbq-hood",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "12cc2030f45b4a62",
+     "954a9cfaf09844dc"
+    ],
+    "24": [
+     "0887a796520c91e2",
+     "0e5feb89fd0ffcef",
+     "0ea3aa4af96e2d3f",
+     "2556c62e49751ae2",
+     "342dd291c230f36c",
+     "436d3111cfd78b86",
+     "4ccd238279816876",
+     "76fc1744ef3b2437",
+     "9b3e5474adab6429",
+     "9d7e654249bc22ac",
+     "d720faa66a4ff186",
+     "f04155ca31f5ac7b"
+    ],
+    "32": [
+     "2772f861e75beda0",
+     "85ddf83965f40e09",
+     "91064dc987632e70"
+    ],
+    "48": [
+     "0ad08dca48e3b1f4",
+     "5a75a26ff6f3e2ca",
+     "97dd95fcd3a81aaf",
+     "ce9b3f60db2fca82",
+     "d0b945098fa0bf23",
+     "d4401b26b9075216"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4822264a6b69a07f612722013ea360b95416a9923f7807b68d52123f2a692615",
+   "kind": "tall_furniture",
+   "label": "modern_city/ogv2_wave_all/kr-bbq-meat-fridge",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2c0640cc8f4eee79",
+     "62dca77b6a769c14",
+     "7982311fa315e9c0",
+     "aa79025a011fd06d",
+     "ae2a091bb98e1679",
+     "eb45b6b0bea42a21"
+    ],
+    "24": [
+     "04cda90dd3a235ec",
+     "14fe03b02618eed4",
+     "79e0462fa057ea7f",
+     "9370c91b8374862b",
+     "9535a16ff99d4eb4",
+     "b2bca5b8062b20a8",
+     "c2dacf813f327834",
+     "ee00665d1f81ddb5"
+    ],
+    "32": [
+     "1786f37bafca7c31",
+     "238c88394cd5e4f0",
+     "65dded8c623c697e",
+     "721066773546e2e9",
+     "cbe3d337b74dcb51",
+     "f54b89b257ecc8b0"
+    ],
+    "48": [
+     "b25adc5ed8581984",
+     "f0fe9b468f0a9f79"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "3d83a5f4a4990bde2f692ef4769e9843e1d82f7a3fbe4d97c3105af01af0f535",
+   "kind": "low_furniture",
+   "label": "modern_city/ogv2_wave_all/kr-pocha-table-set",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "51af0db35d72ba26",
+     "75a357a484ea69c8",
+     "b4d7a61d069846bf",
+     "d366b1b1f3a30263",
+     "e0d454958a8b8415",
+     "e55de1d0bafca7ca"
+    ],
+    "24": [
+     "07a9280a416ad40d",
+     "13f9429245c93a07",
+     "1cb479f715a5cfc1",
+     "2f26a6f7eca34d4a",
+     "3d8cb782a4ee3cc3",
+     "406f70be09775d97",
+     "65951a625e98468a",
+     "bcb27dcd08d05893"
+    ],
+    "32": [
+     "07c21549288d55bd",
+     "284e489136dcfd4c",
+     "4934ae71b5f224ee",
+     "8d6e80a04f3a85e0",
+     "9939aae81df791dc",
+     "cae8a9bf5f3d83fd"
+    ],
+    "48": [
+     "6f17f45ed6dd1e99",
+     "f06326491d0a5acd"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d9339f69348b59c6e3e1f8e383e8da34b9ffaff0a3d72b91e302a19126b1ff8f",
+   "kind": "low_furniture",
+   "label": "modern_city/ogv2_wave_all/kr-chicken-draft-bar",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "542525a61a41c5cd",
+     "55033ffba16a2467",
+     "56581f5973504eae",
+     "d0b6ca1703a2f61e",
+     "daa47ecc63e15d55",
+     "f470cf7a5eb7f14f"
+    ],
+    "24": [
+     "0598d969f1163e08",
+     "270e69579ab56e4b",
+     "3c2b6b8d047b36c3",
+     "57877e52b17a722e",
+     "9860c93e9bf06652",
+     "9e203a7987000de1",
+     "cab659a0b56c9330",
+     "effa72233c0611bc"
+    ],
+    "32": [
+     "110a4d1894b8a8df",
+     "21bd3e2a7a408f3b",
+     "23a8ae0f11251d04",
+     "4f56fe56b03f6e98",
+     "7bcb90571098b90b",
+     "dd9536f71f8007d2"
+    ],
+    "48": [
+     "8dfebb79735ee950",
+     "faa34f2285759eec"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "334908331fbe4284c01ddf579d53b2cac00afd0d5299221fb352587a6de82048",
+   "kind": "tall_furniture",
+   "label": "modern_city/ogv2_wave_all/kr-soju-fridge-dual",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "521e375c722a2b98",
+     "64cb28f66e103d8b",
+     "76f0004163cc8be5",
+     "8c6fa9b230dbf601"
+    ],
+    "24": [
+     "14d799ce5b8e5d22",
+     "21c9a699fecc2a18",
+     "24323a3b8474e33d",
+     "532fa5fe6ce3f6f0",
+     "5759bae9b7e993e3",
+     "610ba3229eb640c5",
+     "65195ea3739e241e",
+     "713494791bd0dae5",
+     "7828f49c72f8afce",
+     "8de770ecb3a9edc7",
+     "924128391ff00d7c",
+     "959a6b6222dc7a43",
+     "9b1c79eddff11b30",
+     "a8c357b20108f0c9",
+     "ae578b152745a90a",
+     "b2f02b587741d2c2",
+     "bd2b7504f59df6f6",
+     "d1bfa89c04b2c91d",
+     "d3b607e9a906ac07",
+     "dac6f2f64e0aaec4",
+     "f345c8094f586684",
+     "f69cc5dce886f1c1",
+     "f6a14727d1b66e3a",
+     "ff42ba5cbbc001e1"
+    ],
+    "32": [
+     "3af2d4887e61a54a"
+    ],
+    "48": [
+     "0f74e0c8880124e0",
+     "7614dd3a2971fe78",
+     "af65d9c34a335902",
+     "ce3ecd77860cb136",
+     "cf1a2ac67440eec4",
+     "fb36a08af67226c4"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "5a94f7736094254d1bd291e0de1241309f7c7bfa58bb460a61b0e968a0ae1a94",
+   "kind": "low_furniture",
+   "label": "modern_city/ogv2_wave_all/kr-bunsik-counter",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "05dd591392573d02",
+     "667d20fc30f0951f",
+     "7f91bebe3e2e939d",
+     "823d81fed51d0d68",
+     "eb31ca8e574a31f1",
+     "eb6d4590a9009cbc"
+    ],
+    "24": [
+     "1bcbb398add01456",
+     "6823121dbde62cf6",
+     "684b0e96847417dd",
+     "7b738aad4652114c",
+     "9745b66f34e47443",
+     "9c15fc0ea9d6108b",
+     "cfb4f9b96ff55172",
+     "e03a180d19bed03a"
+    ],
+    "32": [
+     "1261dbc064202d04",
+     "22e4b342b5f729e9",
+     "61e3c5884e7c7abb",
+     "7ee4ab1d21fdba59",
+     "90391444c351ea43",
+     "b9b0d1e0645634da"
+    ],
+    "48": [
+     "3733271ac52a9648",
+     "5b76d2ebc7068030"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6edb77fa3cbb7118446f6d568a86b3806aebbe1b676161776c9ebedb3408a3a0",
+   "kind": "tall_furniture",
+   "label": "modern_city/ogv2_wave_all/kr-kimbap-self-bar",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "01b8bbb710534180",
+     "02323b4bc5a67c48",
+     "18bc1ca24f3f7ca8",
+     "6147ca90c02ec762",
+     "b1cbd9359cf4e4d7",
+     "b94d5280ebbea27d"
+    ],
+    "24": [
+     "09194a61acc2951d",
+     "2ab9f9a66c49f4f8",
+     "399daa9cb9b5b1b6",
+     "981a2394bb9d71cc",
+     "d28fc2e799fea443",
+     "d8f487a9060400e3",
+     "daee91e7c0c13057",
+     "f2afae94272ac3ed"
+    ],
+    "32": [
+     "0308c07a7a6a726f",
+     "4d4dd35748253680",
+     "788117f92758fa67",
+     "8bf2901e36640823",
+     "aad7776e4c67ebef",
+     "f8203d67f42dacc7"
+    ],
+    "48": [
+     "1194d7730c729fda",
+     "33042ce2f01092b7"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a0599741c453d91eaf22f2412179b1fcbfd31dacf2b7712dd99684cb78eaaf5d",
+   "kind": "low_furniture",
+   "label": "modern_city/ogv2_wave_all/kr-gukbap-table",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "49d9a68448e68c1e",
+     "b17a1027d4fffb12",
+     "ead6abd8414121fd",
+     "f417d50e71d94422"
+    ],
+    "24": [
+     "07b88091700dd76b",
+     "26b4f915c7000b80",
+     "2d523dc72f4c5f11",
+     "351e5646fc853628",
+     "41d917838e366cf7",
+     "480d87e7c1756aa6",
+     "53e87f02c773aa40",
+     "59d513c06674511d",
+     "83bd470da9bb9a46",
+     "8f0d34eda93ffc61",
+     "943b44d1508ce10c",
+     "97466a92cea1021f",
+     "a784fc3dcd3b5e29",
+     "ab5c996ff1bd7980",
+     "ad2b7948cb6571e0",
+     "af6b7f64ce245eeb",
+     "c85472cc113a82bf",
+     "d89746ce5543ee79",
+     "dffdbf6b8b4924dd",
+     "e3c6295e64195129",
+     "e3d67ef5443d4fb8",
+     "e6122ec06fafcc1c",
+     "f86f614f866a33de",
+     "fdf2211b287bc636"
+    ],
+    "32": [
+     "858ca2e728e9d7d6"
+    ],
+    "48": [
+     "0eabd93da121d08f",
+     "2f628d6b42283bba",
+     "5045a99dd0a45dc0",
+     "53f9f0dd04feea85",
+     "7af930b1ce169ff3",
+     "d387d0f86e0f4444"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8679cdcc55bf7a2b4bb3c08cb09aa30d2f220ed59fff65cb1f9543ae86faaf61",
+   "kind": "tall_furniture",
+   "label": "modern_city/ogv2_wave_all/kr-cono-booth",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "3752a8f6d964c5cd",
+     "3b1ab550baa52a21",
+     "944bc65d5fd07f00",
+     "a5ba08ca80408df8",
+     "d49acce565b3b55d",
+     "d6bf755d63bd71b3"
+    ],
+    "24": [
+     "1d3e01d448040a65",
+     "218f74ce0e486bfc",
+     "782e83963dab24b9",
+     "89437bb8d92e9992",
+     "895b36a357ea9143",
+     "9550c65b67bdfac4",
+     "a2cda214e65ef805",
+     "d7dc393c82edc915",
+     "dc53b834617549c8",
+     "f602b35b28575166",
+     "f864ddb250816e58",
+     "fa6d683b1a314162"
+    ],
+    "32": [
+     "2218beb41cbb257d",
+     "99f625c7de24f005",
+     "adf1a9c2e2ac259b",
+     "ce66a53d65ca864e"
+    ],
+    "48": [
+     "924902c9120ad65e",
+     "c066ffca879c5bad",
+     "fc151dab27973167"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d0e1d7a3efdbeeadbca8445668f9cc8b2511b5fe57f32f8d13c6d120acdabb35",
+   "kind": "low_furniture",
+   "label": "modern_city/ogv2_wave_all/kr-billiard-table",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "4789211cc1043411",
+     "52f7111862dacec7",
+     "814dc58e275aba9a",
+     "9a0e3dd1fe296f79",
+     "9aceec865ea7e188",
+     "cc1dc4dfc986b0ae"
+    ],
+    "24": [
+     "13c4e14bb0a4e5d2",
+     "21ba281c010c33ee",
+     "2e3dab2688f68f22",
+     "6ab1a21d0bd51689",
+     "83f2b20c51c6a29d",
+     "908813c146984ed3",
+     "b9bdbde66e7d30f3",
+     "df290422f88726d2"
+    ],
+    "32": [
+     "0f4739e5eedc880c",
+     "1f2993225d71f5e4",
+     "238dc93635a67e7e",
+     "4ecb665577a53f3c",
+     "7840738be32af29d",
+     "9273a2273b157622"
+    ],
+    "48": [
+     "844b414a45b75a73",
+     "9b2a3851ea198a37"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9d5f305997af453fe1b6ad70bc10338ff668597646b0dd2bc4581646f56e7afd",
+   "kind": "tall_furniture",
+   "label": "modern_city/ogv2_wave_all/kr-billiard-rack-score",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "78eec25f2f103736",
+     "860c383ab17e7fb0",
+     "87d5b2e6b71e02c3",
+     "8b8c8c429bd079ba"
+    ],
+    "24": [
+     "0bf7e82a0f7857d7",
+     "0e67c0f4f4e69020",
+     "15b0ae7839efa979",
+     "222f63fdaa243628",
+     "2d2c1a3e2b8a80a6",
+     "54a925cc06228964",
+     "5a1025dba641bab6",
+     "6f995be96533835e",
+     "75403456edc75043",
+     "821013a863c9305a",
+     "9390ef8668f13a24",
+     "9645e271ce33a047",
+     "9ec9392a30d1e0b3",
+     "9f08811dc21ee8a1",
+     "9f3aea9021a3d86f",
+     "9fd1dc12c92e091d",
+     "a0c37d50fcf6147c",
+     "a3e210331044fc32",
+     "bbe2beb43f964a0f",
+     "bfe84caf2ccd79a2",
+     "c103ba2058fafd19",
+     "c65bd2517b8497a7",
+     "d9bfa59e81d0fbab",
+     "ffa9576aff41fe14"
+    ],
+    "32": [
+     "ccf5f8537d00d27d"
+    ],
+    "48": [
+     "6a6a2cfc2cf482ee",
+     "9c3979782dd3efd0",
+     "cf186726e6d7a166",
+     "cf6b5d7ccd9dfcfa",
+     "f7f1a58021d27468",
+     "fa6d58d82625a922"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "01cff67566820f51268add332c458ee81a155383ac88b8e5fd58cae8bfcf3df0",
+   "kind": "low_furniture",
+   "label": "modern_city/ogv2_wave_all/kr-study-carrel-row",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "46316b3a1a43b906",
+     "483f41e49a40631a",
+     "5bc1c3a2483d0cf2",
+     "8fdf7e4c56472590",
+     "bb265d0fe369c49c",
+     "bed4679f288fa35f",
+     "dd7f170ea933887e",
+     "e446ff76f3fcc271"
+    ],
+    "24": [
+     "04131e6b84e79362",
+     "185f106304b30d4c",
+     "19ab0f0930916214",
+     "231aa2f9145024b1",
+     "258aba4475ee9a98",
+     "28f9f80a215efd98",
+     "2d962508e78ebf4f",
+     "2e193eda1b6be0af",
+     "3e4b2c10ea9ede55",
+     "50719996a41cc74c",
+     "51089af73f3510ea",
+     "52834cd7ed877f72",
+     "5466d67603212436",
+     "58c44f9ffe7c1bf7",
+     "69d0f655ea15efd9",
+     "71a15f4ffb6c484a",
+     "78f2344983e1d604",
+     "801523b5b5e4eca7",
+     "802a183dd921a895",
+     "82ad808bb3f7fe56",
+     "861cedd090f56452",
+     "9f2e7e5047650026",
+     "a186cb07ce8c6b11",
+     "a42247bd12111c13",
+     "a7c0e54e92e49991",
+     "b38a718c6d973bc1",
+     "bc75fd02ab182c64",
+     "c55ae5381459b3a2",
+     "ca5766032f1ffc37",
+     "d090c320a73161e0",
+     "d2a48449ab4a86d4",
+     "d9d61ca2d0c94343",
+     "db5101ac90b229b7",
+     "ddddf72217e1a758",
+     "e638b37bf8a4d578",
+     "f632f0ca8ceb292a"
+    ],
+    "32": [
+     "622a79babc165c4e",
+     "d53c60b349642948"
+    ],
+    "48": [
+     "047381139875e24d",
+     "22b243794a00f907",
+     "384ce7ffbf6e6be9",
+     "39fdbf3d0c454250",
+     "493bfc7be044771d",
+     "6247f97f0e4807d7",
+     "757046cfbab45c23",
+     "83027b92d8c84910",
+     "9da0615a3ab82bed",
+     "b78d2db60d2a9795",
+     "dcab99009f27de21",
+     "e1dd42563b5b6ba6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "53ab31e80363d898440b44a93804209db88bf4a9d71f3f95d71121472dd1acf7",
+   "kind": "tall_furniture",
+   "label": "modern_city/ogv2_wave_all/kr-study-kiosk-coffee",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "204c58066e2d2732",
+     "3a493172acef3978",
+     "63b746e3ccf4255e",
+     "92f9bba705197fde",
+     "966607331cc718d9",
+     "c3eb738ee47f0be5"
+    ],
+    "24": [
+     "56eb3b166f440d10",
+     "66216cf85549014b",
+     "7d7805f0bb34145c",
+     "8f1a887b03bcf723",
+     "92780e7bcf04bf6f",
+     "e7a55abcf64968b9",
+     "f2fd724265530dcc",
+     "fb663136cec720bb"
+    ],
+    "32": [
+     "1d5ca333d5681059",
+     "3126a45049dffc6d",
+     "8eb198fd41a5c2d8",
+     "c5dd82fee43b992e",
+     "d11a87bce18e4332",
+     "d8cfce90755c3821"
+    ],
+    "48": [
+     "231ec8948a0dbe05",
+     "d2ca92e84a7a621b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "511874e9558b0420491039e70b5ceae6195e1e4ea5fe2c5cf5a0a877005d072b",
+   "kind": "wall_mounted",
+   "label": "modern_city/ogv2_wave_all/kr-study-group-board",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0c45a59a9d48be36",
+     "4df6f62909193816",
+     "542754a275ebec1c",
+     "7d4e7c6842490ff2"
+    ],
+    "24": [
+     "09de90a4c46a6d39",
+     "0ceb6d29eb69d809",
+     "38f1837ad08c5244",
+     "46c91c5c6ff574f0",
+     "59cdc9aa5cd3f28c",
+     "65ec35e995fcfbdd",
+     "671e9cab643a3af8",
+     "7fb548ed3e630d8c",
+     "821433a04362dc19",
+     "8444c0f1ef7c454c",
+     "99a6e792d19bdab7",
+     "a7018b6c7a72e171",
+     "b097a663deca1fac",
+     "bbb5036de17dbb53",
+     "c95781de2796e6a0",
+     "cc94b4a8d0c60964",
+     "cca56483b36274bc",
+     "d889b46ada16e45c",
+     "db54eada44e7963e",
+     "e0094dc6ccb8b899",
+     "e97cd8e63539e691",
+     "ea7319febf40fc82",
+     "f592d79877ef20e6",
+     "fa902b407ec090e6"
+    ],
+    "32": [
+     "afa8452b03512e8d"
+    ],
+    "48": [
+     "22ad7fd0e959c4a4",
+     "48e196cfe4924ade",
+     "861ccf09749a9ac9",
+     "98d9642360315649",
+     "bde401ccf4fdbaad",
+     "c1cbd3fc9172f897"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b05a40b55580cf13c9512db5f538ff6e8b499aafbbf96b91cf73f618c3153a67",
+   "kind": "tall_furniture",
+   "label": "modern_city/ogv2_wave_all/kr-gym-power-rack",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "2cff77d1a202dd16",
+     "4fe742172c0f52dd",
+     "5fcd8e6fe0090743",
+     "77064255f3788df1",
+     "8246c2af0d1b6562",
+     "9263737ec3605637",
+     "ca594a229599c9b6",
+     "d71a6f0e3eeec131",
+     "e3a38141644f4b2c"
+    ],
+    "24": [
+     "21f9981589b4e02f",
+     "249ab4fa9afe8c8a",
+     "9673b5d182554e31",
+     "ec46f7c6918d41b0"
+    ],
+    "32": [
+     "0c894e1c09afffba",
+     "0ccc4a9e7b5a05be",
+     "167fa172275ddf03",
+     "211d429dcc359669",
+     "2668da848892d5e5",
+     "2d84285644e2a381",
+     "599038715d1e6c17",
+     "5ae7b108bf38733f",
+     "5e8404f3e36b7aa0",
+     "610826951994430b",
+     "642daa60459d92e2",
+     "64a251003f64df43",
+     "65af1bcb897be3b8",
+     "821c2005a465c879",
+     "98249c314c79b799",
+     "9f1869b9431e6732",
+     "a1dcc9791490aeda",
+     "b2a8df92202b1af2",
+     "b750d9012aa9b29a",
+     "cb7a8da57b9bdbba",
+     "d2fba1b595c2de96",
+     "d5aef742b5557b8a",
+     "d8cc41069be2838f",
+     "f94a311dd2f4d133"
+    ],
+    "48": [
+     "c6044e264a82362b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "218f5ab34a4b932c3eb4ce1a3d96a07926687c9a5426bd97535a3624e4006c2f",
+   "kind": "low_furniture",
+   "label": "modern_city/ogv2_wave_all/kr-gym-treadmill-pair",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0bfda274d4058547",
+     "4bb0988844399596",
+     "64102bc9105018d4",
+     "86ef6f9ed499d662",
+     "99a4674c67a8e809",
+     "b6fa9aa8ea079a37"
+    ],
+    "24": [
+     "3e444eee604335f2",
+     "8231f51b38e6900d",
+     "a3fc8d34e1ed484e",
+     "a973dce70738fd7b",
+     "b0e4dbfb34770dd0",
+     "b397eaca4e2de4bc",
+     "c1b0519a27d10954",
+     "e466c06590f33c01"
+    ],
+    "32": [
+     "06145b17f9cc85ef",
+     "55ecbf885741f416",
+     "6303cb5254842105",
+     "7761ce4b15466db3",
+     "7be482ddc87bf2c4",
+     "c26170cee27ae522"
+    ],
+    "48": [
+     "1a86a15f6a0576ff",
+     "33252219d2bc1d0e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "7584340f9b5bab1784e5a5fe1d5271f630bce05f024618fbb795b9528e5bcc48",
+   "kind": "low_furniture",
+   "label": "modern_city/ogv2_wave_all/kr-gym-dumbbell-inbody",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "00a7748d425f164c",
+     "0e543152c8b070a4",
+     "56ca4a0da19746dc",
+     "b522890cf76dfa3b",
+     "c958f5998d2167c2",
+     "dc642268d0b0a27f"
+    ],
+    "24": [
+     "23454c5353a7001a",
+     "2d753cbdad520af9",
+     "6232d30ea2b2cb8c",
+     "62c963690e305757",
+     "b0e63b2177398e82",
+     "b72ab4ae9810cd97",
+     "bd117c8534a513a3",
+     "e16fc6a5b1949ae4"
+    ],
+    "32": [
+     "1dae600c70649f05",
+     "73d8eb7c53256518",
+     "765a8bf54669b422",
+     "78e0605eb2cdac19",
+     "ccdf4c0709161104",
+     "cdf8bb0581f5b48b"
+    ],
+    "48": [
+     "391ea5f0b7009c2d",
+     "ce0718d272b5a6a7"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f4c0ec534f7d096b6aba7dd146f12032fdf0e816b4bae99b1d719dcaa6d003c8",
+   "kind": "structure",
+   "label": "modern_city/ogv2_wave_all/kr-jjimjil-kiln-dome",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "2924649a2a9728c0",
+     "36edc093cc926516",
+     "3c74f67d64fcc8ab",
+     "46b3ba4906d73ed2",
+     "58ada561ad0fabc4",
+     "6093ac3d7d354bd2",
+     "82002fce2ac676b5",
+     "aae408ad1904f387",
+     "b048988336f419a7",
+     "c9b3b1a57dd8eac1",
+     "cc8e8a352e3822f6",
+     "d94488861da95e10"
+    ],
+    "24": [
+     "0a3260a58af34b75",
+     "1697340113018495",
+     "18cdd809c3c6e8db",
+     "270794a9994ae1db",
+     "32b0fd0837b7911c",
+     "357329290b479370",
+     "382c09e006de8fd8",
+     "3f6b7aa0e3f2a060",
+     "4339aa4f90b6d90f",
+     "4ae44966b8102090",
+     "4c8378352195fa49",
+     "535830c3fb0eb818",
+     "6a1a81f5af7bfc2c",
+     "81d2f0b1754eb249",
+     "b168f2ee02dd4957",
+     "b44c055fcb1e4057",
+     "c0832403c1ee5732",
+     "dbeaa69be212bf75"
+    ],
+    "32": [
+     "2938217e75e0905b",
+     "7ba3ea5199abe4ad",
+     "7f35c1c8375f9725",
+     "854fa6262e807701",
+     "af05d84d0f15eb61",
+     "eb69165da82ca2a6",
+     "ec83d76800737c68",
+     "f9f84b0ee3241c9f"
+    ],
+    "48": [
+     "693a82ca4906fa0c",
+     "69cf1418e3606e31",
+     "78d3fa0a75bcfca5",
+     "88bad5779cbda97e",
+     "a3e5703285de3ec8",
+     "c9138f35668ba8c0"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8be7361ae08fb5f0cee8234413cd0369b5205b87c4ab260dbebc2b4ec54bc16b",
+   "kind": "structure",
+   "label": "modern_city/ogv2_wave_all/kr-jjimjil-ice-room",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "1ce3c92df9036e77",
+     "2932484f9285d445",
+     "32be9497f4689eca",
+     "5f3a60f120eb1166",
+     "7ea694c6dad52036",
+     "9e765ced362ef60c",
+     "a449e9a67dd7ce93",
+     "cfd0bf90ca3a3974",
+     "d3f092244310326c"
+    ],
+    "24": [
+     "6ac6fdd20a9f2a8e",
+     "8b0fd2d340f7b3f9",
+     "934acd76a7f6f589",
+     "f7c765f00345a29c"
+    ],
+    "32": [
+     "034181499d1b1b83",
+     "0757d35c99602ceb",
+     "1d7c381d7ba5e536",
+     "1e33ed60a1c9410a",
+     "237863dbb6759ead",
+     "3ee6418fbb0505cc",
+     "4041827ff46ba997",
+     "55dd363eb92fb3af",
+     "74b53c771270c550",
+     "78f7df8d1cb912de",
+     "8a117ab24c04c384",
+     "8e49256d0c232867",
+     "9d8dca5473e7a0c6",
+     "b804a375cdbd88e0",
+     "bd56f19b0f5c1e19",
+     "ca312beee2f7ef1f",
+     "cda477fc96eaae78",
+     "d5e98e207441a385",
+     "d6a5c220a3187934",
+     "d7d21cfe2040d892",
+     "daaef1d350297a71",
+     "e10dc1d5d73f3b19",
+     "f66b1e4b0e7bfec6",
+     "fe083349909cd004"
+    ],
+    "48": [
+     "9b54adc05c86ab15"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "829f90221cc132ae7590de9b47293f5553e7ab5744493ae62475fa1afe04e58f",
+   "kind": "flat",
+   "label": "modern_city/ogv2_wave_all/kr-jjimjil-mats",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "04af16efa08f065a",
+     "66691d220e1ebf89",
+     "98138326cf3e5a6a",
+     "9ee00ffd89e7cbe9",
+     "b8d6ce489945373a",
+     "e367ecdbf0d669a5"
+    ],
+    "24": [
+     "0fcf02fac9b26a21",
+     "2862dfd8b440b3e0",
+     "2a503332a0bf771c",
+     "3832ca293f04544c",
+     "6b6a2edde58af0c2",
+     "7b25a1777f79d469",
+     "a6b1ddffec0b0a80",
+     "f52d3e2bdb61d73c"
+    ],
+    "32": [
+     "13d174dbbb9f7a2e",
+     "1721a0e742179c4b",
+     "1a802c199000daf7",
+     "3bb7808ba286a1fb",
+     "51628dbb5ad16117",
+     "587dd94282ce836a"
+    ],
+    "48": [
+     "49d726f2df3aa601",
+     "f704011b772e4988"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "7ec46b831688df2bfbf185c42e22868fe6a3c5e72b085086e4005e24b603e736",
+   "kind": "low_furniture",
+   "label": "modern_city/ogv2_wave_all/kr-jjimjil-snack-bar",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "4c921ebc033642b2",
+     "5ba1dbeef499df9a",
+     "a73740c0f19c1b14",
+     "afb22a892c4a345e",
+     "d23d13ff228ca497",
+     "e922be3e7d84ecba"
+    ],
+    "24": [
+     "2fe7be1123611c70",
+     "3b263c11b4f34806",
+     "3bbe46e05454e206",
+     "6d6d865cf465a52d",
+     "a2ebc2d8cf4b3ce3",
+     "c30d9bf0af9c7927",
+     "d3e7fd8ae7bd2239",
+     "e03a0acef6da0407"
+    ],
+    "32": [
+     "09bd1373e3ca7cd2",
+     "2240bf11f2e8f0a7",
+     "54c0a80b8189bb5b",
+     "837e463eecfaf814",
+     "9cfc216b64f0f802",
+     "a67603f44693b815"
+    ],
+    "48": [
+     "31496c94a0420b93",
+     "33196b7cc4590f5e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "3242530b8d2e29ea8009eaafd683b2289a1cedb4923bdb5b99acd9671cde401a",
+   "kind": "tall_furniture",
+   "label": "modern_city/ogv2_wave_all/kr-jjimjil-shoe-lockers",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "3c86fd6148f66e7b",
+     "6bb86d297f44fff4",
+     "b7c568940c416595",
+     "db747b2122a42f10",
+     "dbd4eb65163a7333",
+     "fc8fb4e1b6678162"
+    ],
+    "24": [
+     "2afc197af91d39d7",
+     "3b75a7a1de1fa0d5",
+     "418ad0ae0e601b67",
+     "559894191692a62a",
+     "759062ffedb8a8a7",
+     "980bbe58d090f380",
+     "db1536c0c6c1a298",
+     "dde7cd73eb53100e"
+    ],
+    "32": [
+     "0ef554612c9991c8",
+     "75a5f25010f9b051",
+     "877097f571ba87ee",
+     "8e01510b2bb2d017",
+     "c59bae564219afb6",
+     "e7b916896fb3c7d2"
+    ],
+    "48": [
+     "735c020628ea1226",
+     "fcc50dec826cd4e9"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "bcdacdffc94054d92fa18f40f09a8be098191e5b4cd1d6e23b47d2edc1b7afad",
+   "kind": "low_furniture",
+   "label": "modern_city/ogv2_wave_all/kr-jjimjil-massage-chair",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "16b7f8e317fb7103",
+     "716bbd9af43575a4",
+     "9328cfd188f9c9de",
+     "d11f75d8bd58c033"
+    ],
+    "24": [
+     "059c4231c6846bb4",
+     "1e15d59a71921682",
+     "2b8abd2e353aebfd",
+     "3bd85845df829064",
+     "43d593f1e31cf7a2",
+     "4ad1b5ead254114b",
+     "4fdd492dc0bc592b",
+     "5e56060f0604e457",
+     "6f95049bd6c35995",
+     "72b035cc6c8b6373",
+     "76f5e692dacf7866",
+     "79bd5d5f36887abe",
+     "805de738f6ae82a0",
+     "8b5b42023cf6d84e",
+     "925feefde1e9c7dd",
+     "9482fbb579004b82",
+     "9c3d3f43977facd9",
+     "9d07bff900e6059d",
+     "afd977b6b805bf46",
+     "b4304273db3f9a08",
+     "d84439f809d6b5a6",
+     "e694ae08c0d83a9d",
+     "fe419139d1ae9cc6"
+    ],
+    "32": [
+     "a1067de9e6c07117"
+    ],
+    "48": [
+     "012e3bc923423925",
+     "05a14fde27cdde63",
+     "4a4a00c56d821e1f",
+     "4de2a09af03a871e",
+     "73c33e1d9b839c4e",
+     "e38dc8d751a217e5"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "cb1f66f8131a8695b061ae1a65e092d224e0621bb71cfb7e2df6265dcf315e97",
+   "kind": "low_furniture",
+   "label": "modern_city/ogv2_wave_all/mc-ogv2-bed-single",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "26e85612c89e0def",
+     "5d58e122f65357e9",
+     "6be501c7e9a1f5ad",
+     "6d308b4c775fe8a1",
+     "c43166396fae77e7",
+     "dc1d3195f0c910bd"
+    ],
+    "24": [
+     "1eebf2bdc12bd8ea",
+     "2ccee6cdb348a456",
+     "2f5d002edb6c1864",
+     "3d6f5ebfab395a93",
+     "40be94597c840c6d",
+     "4326bc56178bbb0a",
+     "69b43f300a5bf35e",
+     "73dfb2ad3e3e869d",
+     "9e11fede4acb5ed0",
+     "a7a905d563b31cc4",
+     "b699ad3656ed6faf",
+     "ceab1c3b48609a4d"
+    ],
+    "32": [
+     "11786b7b7539e4d0",
+     "378d3f562b11c501",
+     "642847390b31aa57",
+     "b4058dfbd75743cb"
+    ],
+    "48": [
+     "2aa3c4d698c6eb8e",
+     "5ba2a93743eb71b4",
+     "b1e2b26172259d9e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "5b0e47be6ef6439664d434df545aee4ad814e79825343d7bfb9a68ceb300ded6",
+   "kind": "low_furniture",
+   "label": "modern_city/ogv2_wave_all/mc-ogv2-kitchen-compact",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "3b78033648bbf14e",
+     "76ee6ba6cf61417f",
+     "907d09cf2a54c0c7",
+     "99880e03cfa32b41",
+     "efad635e708e6a6c",
+     "f3d0e6a3677a7e4e"
+    ],
+    "24": [
+     "04fc29d528b6ed10",
+     "185afde3145d16b8",
+     "5ae854d1ac1ebb53",
+     "6049c790e3d91ef2",
+     "b38e0c695c59b3a8",
+     "beb60d1af819547e",
+     "d9ea6506b0dd8061",
+     "fb437a7f32deb9db"
+    ],
+    "32": [
+     "50c5e214af07b263",
+     "5b7a306c54287a3c",
+     "83adf90b20c68839",
+     "a7521f598b35fa99",
+     "b07275155f3b3435",
+     "fe7428aad17e8f76"
+    ],
+    "48": [
+     "121f905babf45252",
+     "d37af21854b60090"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a91883cfa721c67589e4005f8b025c8ebdc47de179ed6864e709a54416fe2f7e",
+   "kind": "tall_furniture",
+   "label": "modern_city/ogv2_wave_all/mc-ogv2-fridge-home",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "07978c2f365ec221",
+     "0dfa9f9e313b9044",
+     "425a0bc3d550684a",
+     "4cb09f21ffde33f0",
+     "c3546aca50136dce",
+     "eb40fc63520ac6a9"
+    ],
+    "24": [
+     "1863348e60d0c6b1",
+     "58f17c68ca473593",
+     "692e5d64bd70bacc",
+     "85bd7dfe1840bed6",
+     "8965a4249e54fdd5",
+     "9fde359cce78131c",
+     "abc26fabdeb5a483",
+     "e5ddd85a5cb1ca1c",
+     "e8c40167a23aa713",
+     "f865630318cefdc4",
+     "f977b0698b507b64",
+     "fb49018154498040"
+    ],
+    "32": [
+     "1647e3be065d083b",
+     "2083e2a13a221eba",
+     "6e41d0595b6bb618",
+     "adecc2d3c5db3b10"
+    ],
+    "48": [
+     "10c1279fd0328861",
+     "894783dedbeeac3f",
+     "e9da36a71eb92e33"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6017f998a64a0c25a5da69c02013908b986aacdf45bca27fd02d2697cfd6504c",
+   "kind": "tall_furniture",
+   "label": "modern_city/ogv2_wave_all/mc-ogv2-wardrobe-mirror",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0a8a120962330ded",
+     "23cd1003b7445d86",
+     "374f51f1f4fe5a67",
+     "789f1756ae232867",
+     "e51cc9e8a0a16f7b",
+     "eb88c9a6d9f4ec6a"
+    ],
+    "24": [
+     "0cf4b51a866de81a",
+     "178ee03f45e8f0c5",
+     "283ee8189cd8c14c",
+     "414fff58ab372b38",
+     "415918c3b398720d",
+     "a2d1c5a95dff320b",
+     "b483c5581d1a05de",
+     "bb22047563cff2f3",
+     "c258440071a83fab",
+     "dac86931b1694902",
+     "dfc8a3db04f44538",
+     "e23950b699b04b97"
+    ],
+    "32": [
+     "34d16ca5beb0577c",
+     "a75450b850f5fd30",
+     "cd3ac2d3738b5546",
+     "e8661d81bcdfe664"
+    ],
+    "48": [
+     "2866bcf695ec1d2c",
+     "4986d88f4d39773f",
+     "79c93558093ad0f6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e762894cd88c5cb673234730e65d4bef09c7d5d2b5217405862812b8674ea819",
+   "kind": "low_furniture",
+   "label": "modern_city/ogv2_wave_all/mc-ogv2-desk-home",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "5d804c5dab45ddda",
+     "6bd40e8ac077cb40",
+     "77c7b1a4fd99e43a",
+     "abe21be8d3277417"
+    ],
+    "24": [
+     "074ec82314c746f2",
+     "0abb6f89a79c1c3c",
+     "21d6330cd6dca6c4",
+     "253616af3ca630ef",
+     "2cb556f77ffc82f1",
+     "344ce2a6d1a9570b",
+     "39b1371224c8b667",
+     "41723c38dfbfc127",
+     "45ec89a10a46cf5d",
+     "5321312217e5351c",
+     "5bb06b119e10123a",
+     "5d13097a797d86bc",
+     "6007c09b4d87e905",
+     "61973c328977f09c",
+     "89027f1f445dad94",
+     "9934f5bddfb97d62",
+     "99e978c58f029432",
+     "9a2e1205f09208fd",
+     "abc0212843150cac",
+     "af3eeb5c20be80ec",
+     "b8f5eff305ef4bed",
+     "c4a579e65aac2f45",
+     "d6f34f6ca06e56da",
+     "d9857d8366caaec9"
+    ],
+    "32": [
+     "0a6fa75304cd03aa"
+    ],
+    "48": [
+     "4405b98ee6652cdf",
+     "58001377cef380b7",
+     "5dd9e11a59f53d53",
+     "b841db7902ec1fc4",
+     "c3616ef92558d236",
+     "e0833d23e720844b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "570f371905a3e9082e8ffb047a29c612660c9f0a4ea8a5db8286fdf61277be30",
+   "kind": "low_furniture",
+   "label": "modern_city/ogv2_wave_all/mc-ogv2-tv-console",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "482b43fec6b64811",
+     "63a54bb9b2c82062",
+     "9f09541a71d4b6c8",
+     "a5eefd8097acdc8b",
+     "b3f96bf678001202",
+     "db0a234053693789"
+    ],
+    "24": [
+     "01e1eb209d70d835",
+     "0ee03ca7d2c71c7e",
+     "1184460bdd5d7402",
+     "183ac052ede639d6",
+     "208627d1233f0bb6",
+     "3aa6905fcbaedfcb",
+     "996c5d7576207fc6",
+     "b8bc0e6b60d948c1"
+    ],
+    "32": [
+     "20b523d8a7eda0e5",
+     "3ace313e572b342e",
+     "7b3d30736bf64119",
+     "951aad53778e4bb9",
+     "b01de6ff645ee03a",
+     "c9acc3d2cfddf528"
+    ],
+    "48": [
+     "3c9bb62b38b5254e",
+     "cf31e8972aa663e8"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "01ff77c9e99207ec283cfc4fbe5bf39b0c08907eb5842b179b53f1e5896f502c",
+   "kind": "tall_furniture",
+   "label": "modern_city/ogv2_wave_all/mc-ogv2-konbini-open-chill",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "28751b6b7e4d3489",
+     "404bbfde75cd8275",
+     "7d3daa674ffba8a1",
+     "967ec573800cb04b",
+     "a7bb4eb492b4d6e8",
+     "fccd36d238577f5d"
+    ],
+    "24": [
+     "08bfa08ff90004ce",
+     "56e212928b5c789e",
+     "678f34242fc6e6b8",
+     "72680a77f5f83cce",
+     "9e49f3508e09ddc7",
+     "ac45bfa278fd89fb",
+     "da220d0b6f5f0bba",
+     "f2fb52ad60ae8d69"
+    ],
+    "32": [
+     "09dcd8eef64a7491",
+     "111cde45cd521dbf",
+     "2928828a9ade8221",
+     "43b2390da3f78ea1",
+     "521790f0a9671830",
+     "b02b300b31a48cde"
+    ],
+    "48": [
+     "0f72eeae313d5b93",
+     "9ea63142c71547ea"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "3044705944c4798d96dfa85ff57ff59d9e9085bd5e3b7122acf1bf4378f35f28",
+   "kind": "low_furniture",
+   "label": "modern_city/ogv2_wave_all/mc-ogv2-konbini-hot-oden",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "7df3a49d00bdd3b5",
+     "8ecd85a65169df7a",
+     "b3e42bb51d4195fc",
+     "fc5f02f40d344d69"
+    ],
+    "24": [
+     "0732d7c987bed51e",
+     "15f48d796f52698b",
+     "17667f52b84ecedf",
+     "22d4c79fb71cc0f4",
+     "231f471ff98381e1",
+     "2685bbda477426a9",
+     "31f0304f08d46cee",
+     "34b00f9525eae0a3",
+     "423810f8d7fa2277",
+     "42892cb0c7aec299",
+     "474a2a60c2f1e722",
+     "4e9409e18b8de1e6",
+     "538f5779be35fa42",
+     "7863f63aa5a41fec",
+     "8b66fc01f4e6fa18",
+     "99662637557101b3",
+     "b3180a75fbc747bd",
+     "cb12e91db274d153",
+     "cfbd3ba2097f92bf",
+     "d260a80fa83f16d0",
+     "fa8e2668eef1f5e0",
+     "fb07574c6a40ee36",
+     "fb5511df3b46161e",
+     "ffe6966dbdae01b0"
+    ],
+    "32": [
+     "92767389ea1b31d3"
+    ],
+    "48": [
+     "0617897c9a5d1dc0",
+     "45cc18b1fc5c0d38",
+     "51b91ec64ffdbac4",
+     "66e0034aee380d62",
+     "b4fc705ab40ab3ac",
+     "be302f6fb05ed63c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8b5ed0232c0938ca01caf5aa3e99507aff68ebef21de8db2f9b0c6aae04e18ce",
+   "kind": "tall_furniture",
+   "label": "modern_city/ogv2_wave_all/mc-ogv2-konbini-gondola",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "283d7a911db3396e",
+     "340ba8cec4af8a7a",
+     "3c1a87e32fa5c266",
+     "a28acd2cd9f7467d",
+     "ac028d74476d1fec",
+     "d1012fbf6f017644"
+    ],
+    "24": [
+     "01e01c12f2b6131e",
+     "0b44c5e11fe04c6b",
+     "1f939c7e2a49f73d",
+     "2a89c761a845950b",
+     "6c9622c9267da29e",
+     "ba947a153b9f8f3c",
+     "cea2cc4b551d865d",
+     "e835f79a6d279ba2"
+    ],
+    "32": [
+     "0e467530e25824a7",
+     "1079c4da75d3dc9b",
+     "3afc65f5b1780325",
+     "bff1a4dcabbf2a75",
+     "c1ad1b488ddeb484",
+     "cf0d0e33093de95c"
+    ],
+    "48": [
+     "79340d705f93e5dd",
+     "a0fe96d9c008adc3"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8dcd24681e9dbe95b7e5c287c0ad859886f83aa19295ab1ab89bad63db6c05b3",
+   "kind": "low_furniture",
+   "label": "modern_city/ogv2_wave_all/mc-ogv2-cafe-espresso-bar",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "02f4ec7920a92b29",
+     "1384ad1fbbbf3bfa",
+     "35348e0f1ce46ca1",
+     "423a5b08d63ad9ff",
+     "454f51fe466fe2f8",
+     "fd29ee14c18b68de"
+    ],
+    "24": [
+     "18e39b517d07e4bf",
+     "678cf3d0f47e61d6",
+     "6d6a81a86f9de52a",
+     "87f6071eb71a463c",
+     "8b2674e29b6d6a4a",
+     "a530c333232bd450",
+     "abfe26936114b61c",
+     "c70362a5dcdabfed"
+    ],
+    "32": [
+     "0b3d20065169681d",
+     "2cbff8eda2a00def",
+     "4ce47f0d9d267e2d",
+     "84eb88dee7617791",
+     "b4a6a70c4f803719",
+     "eda2f862d92cec7f"
+    ],
+    "48": [
+     "bcc14f947c376b37",
+     "cd1c431fe782317b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4a004d203033d37659386b3550e00d409786db1a28d16d8625005c492dbbaf42",
+   "kind": "tall_furniture",
+   "label": "modern_city/ogv2_wave_all/mc-ogv2-arcade-claw-pair",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "023b91ca496f7f6b",
+     "3c3c01600a9ba0c5",
+     "7238a6488d8d3703",
+     "9b7bf6db077633f8",
+     "a0620b18c9cfa36a",
+     "e1f9cc45c86e0a07"
+    ],
+    "24": [
+     "1414e06505f2feec",
+     "26be879ea62118cb",
+     "2b4bf241f5c88124",
+     "2f0753544df3b50d",
+     "306d572e37732833",
+     "7a5c20201a07c780",
+     "7d7474f98bb9e9dc",
+     "855650bb2bcf24f3",
+     "8d5f898033c3805f",
+     "91034226f9bc7515",
+     "916a755efc25c7c9",
+     "9b5ca323eba5433a"
+    ],
+    "32": [
+     "1c1cd5568bbc955b",
+     "81962fe1a4a0b914",
+     "adee8a024624d60f",
+     "b080a59de5bc129a"
+    ],
+    "48": [
+     "11e3ab9a47c9876b",
+     "7307903237d20397",
+     "b38883e25ca356c9"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "61a872df3ec871b3c99d0e831f9a13a4d26007c2c423aace015ef7831f85bd11",
+   "kind": "tall_furniture",
+   "label": "modern_city/ogv2_wave_all/mc-ogv2-vending-duo",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "1ecae67fe87a8a6c",
+     "5c2c7fc7de90cd8b",
+     "96facf37502d367c",
+     "c751a62f615bc314",
+     "c99665ee96c3d137",
+     "fa43dfe05d79164a"
+    ],
+    "24": [
+     "00fcc64d5d407bda",
+     "0e32db21582d43a9",
+     "25a477527ad0e101",
+     "2b0bf78fcf438caf",
+     "4ce4afcab5fff3b7",
+     "509421cdf39e1f86",
+     "7d37c04d5ee9cfce",
+     "8087e1d995b279e7",
+     "a5ca6db608ff210b",
+     "a8bd848d5914080b",
+     "a8fa1b95e17f7156",
+     "df19f7d7d365281c"
+    ],
+    "32": [
+     "3fc2f0e1a48c7d22",
+     "8bc397489d889516",
+     "8cdbde457c624cc9",
+     "e251a1b80f0b09f4"
+    ],
+    "48": [
+     "0e495c1aba16ef3a",
+     "1dcc373323c49259",
+     "d91388eec8031602"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ea7e39c61d454b7088b32be0f6afd64bcb274a4a89d8ae1e0143c5c0aa59a86a",
+   "kind": "low_furniture",
+   "label": "modern_city/ogv2_wave_all/mc-ogv2-hosp-bed-iv",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0241372664645781",
+     "1c96852a63c65a76",
+     "37a811aca106bfbd",
+     "3d99bc1b2ad5b4ca",
+     "a317bdb24ba0a752",
+     "dce725a89cb65381"
+    ],
+    "24": [
+     "0d0b39749a06829b",
+     "1c1e5b7c160a1e45",
+     "2c9f124e0611082d",
+     "34e48cd950e3c179",
+     "4395ae22ce93f359",
+     "461fe2a4c9a06eca",
+     "47f643bb3c36b353",
+     "7f3138cb766434c5",
+     "82578106ba3d96e4",
+     "bbef34b12bc7f81e",
+     "c3aa7bb7c545b16b",
+     "cb6273f498161bc6"
+    ],
+    "32": [
+     "04e8c6892e3c3048",
+     "3a2eefd468293ff7",
+     "3ef667f7ab08d35a",
+     "3f384404b39321e7"
+    ],
+    "48": [
+     "7b5bc3a88af83fd4",
+     "92df22c8e05a7d34",
+     "d608aaa71f281148"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "1fa7a40b0adbb3cbc999af46dd72af3f79b4d674c1b8e3bfa027cc24699649a8",
+   "kind": "low_furniture",
+   "label": "modern_city/ogv2_wave_all/mc-ogv2-hosp-exam-desk",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "7f630dc38e1e50bf",
+     "b0f230eb7704e281",
+     "bb46c4587da7cceb",
+     "c45caf89de8da3ee",
+     "dfbdd05a53e7e7e3",
+     "edd84d0017e32341"
+    ],
+    "24": [
+     "1c8d480c9b92f9b4",
+     "2eb1a97dff337ec0",
+     "394da48278a5ebf3",
+     "8d558c90dd54dc9f",
+     "ac79e9b56a398e8c",
+     "bbca31c26319360c",
+     "e774741d25fc5504",
+     "fa19e588d1dfb8b3"
+    ],
+    "32": [
+     "269deddf701cdc1e",
+     "373e2489de83041e",
+     "6f72e4a1330721fb",
+     "8205656140627bb9",
+     "8359512d7f0e842b",
+     "dff5eca72a16e0d1"
+    ],
+    "48": [
+     "47f46a9f5c62de1c",
+     "f6a4072e51d50544"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9144d6b4e19cdf5f9275dd508b4f98ccc3239c476459df59e01755e5143c5b45",
+   "kind": "low_furniture",
+   "label": "modern_city/ogv2_wave_all/mc-ogv2-pharm-counter",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "57215d967e9a440c",
+     "6ed015cdd611b853",
+     "acca4bfbd519889d",
+     "ad78a3d62ca4ea77",
+     "c7b8c39a9bca09c9",
+     "fcf1e6535c8d8508"
+    ],
+    "24": [
+     "0bd179933d1158f8",
+     "0ea4bbafb6968f75",
+     "17e7475a98ebad9f",
+     "257336c9643f8016",
+     "569fdb60e1600ceb",
+     "af26ca5575a2c7bd",
+     "de4977310cdfaa64",
+     "fc554f425ae0af45"
+    ],
+    "32": [
+     "0fe7da39192fb13f",
+     "6e0075eae17c4a26",
+     "8587f6a5de75887e",
+     "8927920d3f653e54",
+     "9fb7a3c4f930e719",
+     "f5379eafc271dd91"
+    ],
+    "48": [
+     "e006a44611081f88",
+     "faf1411c7b6b6203"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b3b66432ca7c412b51772d10a1bed0bf719274dc0d2cc1325e7c5fc614a56895",
+   "kind": "tall_furniture",
+   "label": "modern_city/ogv2_wave_all/mc-ogv2-hosp-ct-scanner",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "43d4a52fb23cb246",
+     "4ccdcce43528707d",
+     "72927fd30c72134b",
+     "7c70b040c7073d0e",
+     "8bf2b8c3a2e76244",
+     "8e5dc2bb358f4969",
+     "9d10b41dd6bdecd1",
+     "aa0d5177fc0f3463",
+     "bd7741a56017df5a"
+    ],
+    "24": [
+     "4844872d25aea0ef",
+     "ba707e55e6db50e8",
+     "bdd99bc5ede10038",
+     "d974a7839291291c"
+    ],
+    "32": [
+     "038c81f2ad8ab13b",
+     "03a3c593deff8f4f",
+     "0a9e251bf939ad03",
+     "32792f7a29f646eb",
+     "3285a97406e66f45",
+     "3434a638eea60a18",
+     "3cd1b51ebbcf98c6",
+     "3ee09f5e71514241",
+     "4b9b616a4767c45f",
+     "4be5a77e68537440",
+     "5fb7bcc5e551c17d",
+     "69db74ce4bd6182a",
+     "6a096d65be77d48c",
+     "6c1440ab00029879",
+     "6ffe2639c730bd21",
+     "75379303c1c048e1",
+     "7dbf4619ac2b90bf",
+     "a5e19522a034e2a6",
+     "a7565244a032d482",
+     "d410f4ff107ad07d",
+     "e577093d486eed9e",
+     "eff6ecaa3e935687",
+     "f5a592e621d4ca3f",
+     "fe02aeba5279f331"
+    ],
+    "48": [
+     "9620779bafe3b349"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d2ecbd94ffa1f8f77d66994c305e07bc15b4f07db9d038ae2f7068afcd7648ea",
+   "kind": "low_furniture",
+   "label": "modern_city/ogv2_wave_all/mc-ogv2-subway-gates",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2bc750209da47032",
+     "43413f97bfb9dc63",
+     "86459298d14e7047",
+     "979b4564dd5b00c6",
+     "a2f5f91dc3f4b9bf",
+     "b425334fa03e2a91"
+    ],
+    "24": [
+     "112c95a49cfed724",
+     "37c473d8e28ff1a3",
+     "476c4c15cd7d4e6b",
+     "5140501bfcf46eb2",
+     "7df63db084e3804e",
+     "825788eab824e16f",
+     "ebf55bcc420d309b",
+     "ec640ee11c085b7a"
+    ],
+    "32": [
+     "27b8cec80f216a79",
+     "288583fdcf0e7e1a",
+     "2b2d3191c996afae",
+     "d4b2e9ada8d7a1ee",
+     "e7e1a1a228d9d6e7",
+     "fbeddfcd76e26cec"
+    ],
+    "48": [
+     "38a569225994c592",
+     "9393e7787a9ef1ea"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a50f220cbd74d338a0119e9c297190c395a1a6fb7a9a090ca3e55622fb24b71c",
+   "kind": "wall_mounted",
+   "label": "modern_city/ogv2_wave_all/mc-ogv2-subway-kiosk-map",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "104c477ff14ff0e1",
+     "10df8f5258db659b",
+     "278b4663fa8b12ff",
+     "313521c7f681a512",
+     "4f55c4ea2f48460d",
+     "d202634daf13a60a"
+    ],
+    "24": [
+     "51ced543aa1860c0",
+     "73980db8497ccccc",
+     "76702adda5df6477",
+     "8a31fbca8cfc0bd8",
+     "8ce4183b4b25f2c3",
+     "9099eb4d74540626",
+     "a08d2016b5400f09",
+     "ae45a4da477c5860"
+    ],
+    "32": [
+     "1ecf04d0012c9f0a",
+     "257f359f57005fbe",
+     "381b54a55737e23e",
+     "b6f4deccb38f08c0",
+     "be981206bc52caee",
+     "c94e41ccdbabfdd3"
+    ],
+    "48": [
+     "69615e1e3cdd2809",
+     "b46a517ab30659ad"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+  "packId": "murim-ogv2",
+  "title": "Murim Wuxia Inn & Dojo Objects (object-gen-v2 Carbon Medium)",
+  "summary": "6 authentic 3/4 Wuxia inn & martial-arts dojo objects generated via object-gen-v2 Carbon Medium 1-pass.",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "pieces",
+  "tags": ["murim", "wuxia", "inn", "dojo", "object-gen-v2", "3/4"],
+  "items": [
+    { "id": "mr-ogv2-inn-round-table", "name": "무림 객잔 원탁 연회석", "w": 3, "h": 3, "block": [[0,1],[1,1],[2,1],[0,2],[1,2],[2,2]], "tags": ["무림", "객잔", "원탁", "식탁"] },
+    { "id": "mr-ogv2-inn-wine-jars", "name": "무림 객잔 봉인 술독 & 주방 선반", "w": 3, "h": 2, "block": [[0,1],[1,1],[2,1]], "tags": ["무림", "객잔", "술독", "선반"] },
+    { "id": "mr-ogv2-inn-abacus-counter", "name": "객잔 장원 주판·장부 계산대", "w": 3, "h": 2, "block": [[0,1],[1,1],[2,1]], "tags": ["무림", "객잔", "주판", "카운터"] },
+    { "id": "mr-ogv2-dojo-wooden-dummy", "name": "무관 수련용 목인장 2기", "w": 2, "h": 3, "block": [[0,1],[1,1],[0,2],[1,2]], "tags": ["무림", "무관", "목인장", "수련"] },
+    { "id": "mr-ogv2-dojo-weapon-rack", "name": "무관 흑단 병장기 걸이", "w": 3, "h": 2, "block": [[0,1],[1,1],[2,1]], "tags": ["무림", "무관", "병장기", "무기걸이"] },
+    { "id": "mr-ogv2-dojo-censer-plaque", "name": "무림 대연무장 청동 대향로", "w": 3, "h": 3, "block": [[0,1],[1,1],[2,1],[0,2],[1,2],[2,2]], "tags": ["무림", "연무장", "향로", "청동"] }
+  ]
+}

@@ -734,4 +734,99 @@ export const FACILITIES_A: readonly FacilityVenue[] = [
         ],
       }),
     ] }),
+  facility({ cat: "음식점", p: "mc_kbbq", map: "korean-bbq", ko: "고깃집",
+    aliases: ["삼겹살집", "숯불갈비", "한우집", "고기집", "구이집"],
+    shape: "L자형", entrance: "kb-hall", hall: false, plainDoorways: true,
+    rows: [["kb-vip", "kb-prep", "~"], ["kb-hall", "kb-counter"]],
+    open: [["kb-vip", "kb-hall"], ["kb-hall", "kb-counter"]],
+    rooms: [
+      R("kb-vip", 12, 9, F.dark, W.brick, {
+        hang: ["kr-bbq-hood", "m:menu-board", "kr-bbq-hood"],
+        at: [
+          ["kr-soju-fridge-dual", 0, 2],
+          ["kr-bbq-table-4", 2, 5], ["kr-bbq-table-4", 7, 5],
+        ],
+      }),
+      R("kb-prep", 10, 8, F.small, W.tile, {
+        hang: ["m:wall-clock"],
+        at: [
+          ["kr-bbq-meat-fridge", 1, 2], ["mc-ogv2-kitchen-compact", 5, 2],
+        ],
+      }),
+      R("kb-hall", 18, 11, F.conc, W.brick, {
+        hang: ["m:menu-board", "kr-bbq-hood", "m:ac-wall"],
+        at: [
+          ["kr-bbq-meat-fridge", 1, 2], ["kr-soju-fridge-dual", 14, 2],
+          ["kr-bbq-table-4", 2, 4], ["kr-bbq-table-4", 8, 4], ["kr-bbq-table-4", 13, 4],
+          ["kr-bbq-table-4", 2, 8], ["kr-bbq-table-4", 13, 8],
+        ],
+      }),
+      R("kb-counter", 10, 9, F.conc, W.brick, {
+        hang: ["m:menu-board", "m:wall-clock"],
+        at: [
+          ["kr-soju-fridge-dual", 0, 2], ["mc-ogv2-vending-duo", 7, 2],
+          ["pcb3-counter-pos", 1, 5], ["m:wait-bench", 5, 7],
+        ],
+      }),
+    ] }),
+  facility({ cat: "음식점", p: "mc_pocha", map: "korean-pocha", ko: "실내포차",
+    aliases: ["치킨집", "호프집", "치킨호프", "포차", "포장마차", "생맥주집"],
+    shape: "계단형", entrance: "pc-pocha-hall", hall: false, plainDoorways: true,
+    rows: [["~", "pc-pocha-kitchen"], ["pc-pocha-hall", "pc-pocha-booth"]],
+    open: [["pc-pocha-hall", "pc-pocha-booth"]],
+    rooms: [
+      R("pc-pocha-kitchen", 12, 8, F.small, W.tile, {
+        hang: ["m:menu-board", "m:wall-clock"],
+        at: [
+          ["mc-ogv2-kitchen-compact", 1, 2], ["kr-soju-fridge-dual", 5, 2], ["kr-soju-fridge-dual", 8, 2],
+          ["kr-chicken-draft-bar", 4, 5],
+        ],
+      }),
+      R("pc-pocha-hall", 18, 10, F.conc, W.brick, {
+        hang: ["m:tv-wall", "m:menu-board", "m:tv-wall", "m:ac-wall"],
+        at: [
+          ["kr-soju-fridge-dual", 0, 2], ["kr-soju-fridge-dual", 15, 2],
+          ["kr-chicken-draft-bar", 7, 3],
+          ["kr-pocha-table-set", 2, 5], ["kr-pocha-table-set", 13, 5],
+          ["kr-pocha-table-set", 2, 8], ["kr-pocha-table-set", 13, 8],
+        ],
+      }),
+      R("pc-pocha-booth", 12, 8, F.dark, W.brick, {
+        hang: ["m:tv-wall", "m:menu-board"],
+        at: [
+          ["kr-soju-fridge-dual", 0, 2], ["mc-ogv2-arcade-claw-pair", 9, 2],
+          ["kr-pocha-table-set", 2, 5], ["kr-pocha-table-set", 6, 5],
+        ],
+      }),
+    ] }),
+  facility({ cat: "음식점", p: "mc_bunsik", map: "korean-bunsik", ko: "분식집",
+    aliases: ["국밥집", "김밥집", "떡볶이집", "김밥천국", "순대국집"],
+    shape: "L자형", entrance: "bs-front", hall: false, plainDoorways: true,
+    rows: [["bs-kitchen", "~"], ["bs-front", "bs-dining"]],
+    open: [["bs-kitchen", "bs-front"], ["bs-front", "bs-dining"]],
+    rooms: [
+      R("bs-kitchen", 12, 8, F.small, W.tile, {
+        hang: ["m:menu-board", "m:wall-clock"],
+        at: [
+          ["kr-kimbap-self-bar", 1, 2], ["mc-ogv2-kitchen-compact", 5, 2], ["kr-soju-fridge-dual", 9, 2],
+          ["kr-bunsik-counter", 4, 5],
+        ],
+      }),
+      R("bs-front", 14, 10, F.vinyl, W.store, {
+        hang: ["m:menu-board", "m:menu-board", "m:ac-wall"],
+        at: [
+          ["kr-kimbap-self-bar", 1, 2], ["mc-ogv2-konbini-hot-oden", 11, 2],
+          ["kr-bunsik-counter", 2, 4], ["pcb3-kiosk-1", 12, 5],
+          ["kr-gukbap-table", 2, 7], ["kr-gukbap-table", 10, 7],
+        ],
+      }),
+      R("bs-dining", 14, 8, F.oak, W.store, {
+        hang: ["m:tv-wall", "m:menu-board", "m:wall-clock"],
+        at: [
+          ["kr-kimbap-self-bar", 1, 2], ["kr-soju-fridge-dual", 11, 2],
+          ["kr-gukbap-table", 2, 4], ["kr-gukbap-table", 6, 4], ["kr-gukbap-table", 10, 4],
+          ["kr-gukbap-table", 2, 6], ["kr-gukbap-table", 10, 6],
+        ],
+      }),
+    ] }),
 ];

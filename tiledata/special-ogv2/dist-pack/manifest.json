@@ -1,0 +1,1414 @@
+{
+  "schema": "oprn-store-pack/1",
+  "title": "Art Gallery & Sci-Fi Bio-Lab Objects (object-gen-v2 Carbon Medium)",
+  "summary": "6 authentic 3/4 fine-art museum & sci-fi research lab objects generated via object-gen-v2 Carbon Medium 1-pass.",
+  "description": "Generated with object-gen-v2 0.1.0 (gemini-4-carbon (thought_level: medium)).",
+  "tags": [
+    "gallery",
+    "museum",
+    "scifi",
+    "lab",
+    "object-gen-v2",
+    "3/4"
+  ],
+  "kind": "tileset",
+  "license": "CC0",
+  "aiGenerated": true,
+  "credits": "object-gen-v2 (gemini-4-carbon (thought_level: medium))",
+  "content": {
+    "assets": {
+      "tex_special-ogv2": {
+        "id": "tex_special-ogv2",
+        "name": "special-ogv2.png",
+        "kind": "tileset",
+        "blob": "64c3228b9e9846d75d4df8ddbfaa9aa9e5eea605d81b414e89cea3de1d5bf107",
+        "mime": "image/png",
+        "meta": {
+          "width": 256,
+          "height": 48,
+          "tileSize": 16,
+          "tilesPerRow": 16,
+          "frameCount": 42
+        },
+        "generation": {
+          "method": "generative-model",
+          "engine": "object-gen-v2 0.1.0",
+          "model": "gemini-4-carbon (thought_level: medium)"
+        }
+      }
+    },
+    "tilesets": {
+      "ts_special-ogv2": {
+        "id": "ts_special-ogv2",
+        "name": "Art Gallery & Sci-Fi Bio-Lab Objects (object-gen-v2 Carbon Medium)",
+        "image": {
+          "type": "uploaded",
+          "id": "tex_special-ogv2"
+        },
+        "kind": "custom",
+        "tileSize": 16,
+        "tilesPerRow": 16,
+        "count": 42,
+        "passability": [
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          }
+        ],
+        "priority": [
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower"
+        ],
+        "terrain": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tileMeta": [
+          {
+            "label": "미술관 금장 3연작 명화 액자 (1,1)",
+            "description": "Part of kit sp-ogv2-gallery-triptych. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "미술관",
+              "박물관",
+              "액자",
+              "명화"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "미술관 금장 3연작 명화 액자 (2,1)",
+            "description": "Part of kit sp-ogv2-gallery-triptych. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "미술관",
+              "박물관",
+              "액자",
+              "명화"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "미술관 금장 3연작 명화 액자 (3,1)",
+            "description": "Part of kit sp-ogv2-gallery-triptych. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "미술관",
+              "박물관",
+              "액자",
+              "명화"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "미술관 금장 3연작 명화 액자 (1,2)",
+            "description": "Part of kit sp-ogv2-gallery-triptych. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "미술관",
+              "박물관",
+              "액자",
+              "명화"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "미술관 금장 3연작 명화 액자 (2,2)",
+            "description": "Part of kit sp-ogv2-gallery-triptych. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "미술관",
+              "박물관",
+              "액자",
+              "명화"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "미술관 금장 3연작 명화 액자 (3,2)",
+            "description": "Part of kit sp-ogv2-gallery-triptych. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "미술관",
+              "박물관",
+              "액자",
+              "명화"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "박물관 유리 유물 진열장 (1,1)",
+            "description": "Part of kit sp-ogv2-gallery-vitrine. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "박물관",
+              "미술관",
+              "진열장",
+              "유물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "박물관 유리 유물 진열장 (2,1)",
+            "description": "Part of kit sp-ogv2-gallery-vitrine. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "박물관",
+              "미술관",
+              "진열장",
+              "유물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "박물관 유리 유물 진열장 (1,2)",
+            "description": "Part of kit sp-ogv2-gallery-vitrine. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "박물관",
+              "미술관",
+              "진열장",
+              "유물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "박물관 유리 유물 진열장 (2,2)",
+            "description": "Part of kit sp-ogv2-gallery-vitrine. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "박물관",
+              "미술관",
+              "진열장",
+              "유물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "박물관 유리 유물 진열장 (1,3)",
+            "description": "Part of kit sp-ogv2-gallery-vitrine. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "박물관",
+              "미술관",
+              "진열장",
+              "유물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "박물관 유리 유물 진열장 (2,3)",
+            "description": "Part of kit sp-ogv2-gallery-vitrine. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "박물관",
+              "미술관",
+              "진열장",
+              "유물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "미술관 대리석 조각상 & 벨벳 차단봉 (1,1)",
+            "description": "Part of kit sp-ogv2-gallery-statue-ropes. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "미술관",
+              "조각상",
+              "대리석",
+              "차단봉"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "미술관 대리석 조각상 & 벨벳 차단봉 (2,1)",
+            "description": "Part of kit sp-ogv2-gallery-statue-ropes. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "미술관",
+              "조각상",
+              "대리석",
+              "차단봉"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "미술관 대리석 조각상 & 벨벳 차단봉 (3,1)",
+            "description": "Part of kit sp-ogv2-gallery-statue-ropes. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "미술관",
+              "조각상",
+              "대리석",
+              "차단봉"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "미술관 대리석 조각상 & 벨벳 차단봉 (1,2)",
+            "description": "Part of kit sp-ogv2-gallery-statue-ropes. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "미술관",
+              "조각상",
+              "대리석",
+              "차단봉"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "미술관 대리석 조각상 & 벨벳 차단봉 (2,2)",
+            "description": "Part of kit sp-ogv2-gallery-statue-ropes. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "미술관",
+              "조각상",
+              "대리석",
+              "차단봉"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "미술관 대리석 조각상 & 벨벳 차단봉 (3,2)",
+            "description": "Part of kit sp-ogv2-gallery-statue-ropes. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "미술관",
+              "조각상",
+              "대리석",
+              "차단봉"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "미술관 대리석 조각상 & 벨벳 차단봉 (1,3)",
+            "description": "Part of kit sp-ogv2-gallery-statue-ropes. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "미술관",
+              "조각상",
+              "대리석",
+              "차단봉"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "미술관 대리석 조각상 & 벨벳 차단봉 (2,3)",
+            "description": "Part of kit sp-ogv2-gallery-statue-ropes. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "미술관",
+              "조각상",
+              "대리석",
+              "차단봉"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "미술관 대리석 조각상 & 벨벳 차단봉 (3,3)",
+            "description": "Part of kit sp-ogv2-gallery-statue-ropes. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "미술관",
+              "조각상",
+              "대리석",
+              "차단봉"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "SF 생체 배양 크라이오 포드 (1,1)",
+            "description": "Part of kit sp-ogv2-sf-stasis-pod. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "SF",
+              "연구소",
+              "배양포드",
+              "크라이오"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "SF 생체 배양 크라이오 포드 (2,1)",
+            "description": "Part of kit sp-ogv2-sf-stasis-pod. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "SF",
+              "연구소",
+              "배양포드",
+              "크라이오"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "SF 생체 배양 크라이오 포드 (1,2)",
+            "description": "Part of kit sp-ogv2-sf-stasis-pod. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "SF",
+              "연구소",
+              "배양포드",
+              "크라이오"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "SF 생체 배양 크라이오 포드 (2,2)",
+            "description": "Part of kit sp-ogv2-sf-stasis-pod. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "SF",
+              "연구소",
+              "배양포드",
+              "크라이오"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "SF 생체 배양 크라이오 포드 (1,3)",
+            "description": "Part of kit sp-ogv2-sf-stasis-pod. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "SF",
+              "연구소",
+              "배양포드",
+              "크라이오"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "SF 생체 배양 크라이오 포드 (2,3)",
+            "description": "Part of kit sp-ogv2-sf-stasis-pod. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "SF",
+              "연구소",
+              "배양포드",
+              "크라이오"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "SF 홀로그램 작전 콘솔 (1,1)",
+            "description": "Part of kit sp-ogv2-sf-holo-console. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "SF",
+              "함교",
+              "홀로그램",
+              "콘솔"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "SF 홀로그램 작전 콘솔 (2,1)",
+            "description": "Part of kit sp-ogv2-sf-holo-console. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "SF",
+              "함교",
+              "홀로그램",
+              "콘솔"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "SF 홀로그램 작전 콘솔 (3,1)",
+            "description": "Part of kit sp-ogv2-sf-holo-console. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "SF",
+              "함교",
+              "홀로그램",
+              "콘솔"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "SF 홀로그램 작전 콘솔 (1,2)",
+            "description": "Part of kit sp-ogv2-sf-holo-console. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "SF",
+              "함교",
+              "홀로그램",
+              "콘솔"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "SF 홀로그램 작전 콘솔 (2,2)",
+            "description": "Part of kit sp-ogv2-sf-holo-console. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "SF",
+              "함교",
+              "홀로그램",
+              "콘솔"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "SF 홀로그램 작전 콘솔 (3,2)",
+            "description": "Part of kit sp-ogv2-sf-holo-console. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "SF",
+              "함교",
+              "홀로그램",
+              "콘솔"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "SF 플라즈마 발전 코어 (1,1)",
+            "description": "Part of kit sp-ogv2-sf-reactor-core. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "SF",
+              "발전기",
+              "플라즈마",
+              "코어"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "SF 플라즈마 발전 코어 (2,1)",
+            "description": "Part of kit sp-ogv2-sf-reactor-core. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "SF",
+              "발전기",
+              "플라즈마",
+              "코어"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "SF 플라즈마 발전 코어 (3,1)",
+            "description": "Part of kit sp-ogv2-sf-reactor-core. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "SF",
+              "발전기",
+              "플라즈마",
+              "코어"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "SF 플라즈마 발전 코어 (1,2)",
+            "description": "Part of kit sp-ogv2-sf-reactor-core. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "SF",
+              "발전기",
+              "플라즈마",
+              "코어"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "SF 플라즈마 발전 코어 (2,2)",
+            "description": "Part of kit sp-ogv2-sf-reactor-core. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "SF",
+              "발전기",
+              "플라즈마",
+              "코어"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "SF 플라즈마 발전 코어 (3,2)",
+            "description": "Part of kit sp-ogv2-sf-reactor-core. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "SF",
+              "발전기",
+              "플라즈마",
+              "코어"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "SF 플라즈마 발전 코어 (1,3)",
+            "description": "Part of kit sp-ogv2-sf-reactor-core. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "SF",
+              "발전기",
+              "플라즈마",
+              "코어"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "SF 플라즈마 발전 코어 (2,3)",
+            "description": "Part of kit sp-ogv2-sf-reactor-core. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "SF",
+              "발전기",
+              "플라즈마",
+              "코어"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "SF 플라즈마 발전 코어 (3,3)",
+            "description": "Part of kit sp-ogv2-sf-reactor-core. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "SF",
+              "발전기",
+              "플라즈마",
+              "코어"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          }
+        ],
+        "tileGroups": [],
+        "autotileGroups": [],
+        "structureKits": [
+          {
+            "id": "sp-ogv2-gallery-triptych",
+            "kind": "section",
+            "name": "미술관 금장 3연작 명화 액자",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  0,
+                  1,
+                  2
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  3,
+                  4,
+                  5
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "미술관 금장 3연작 명화 액자 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "미술관",
+                "박물관",
+                "액자",
+                "명화"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "sp-ogv2-gallery-vitrine",
+            "kind": "section",
+            "name": "박물관 유리 유물 진열장",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  6,
+                  7
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  8,
+                  9
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  10,
+                  11
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "박물관 유리 유물 진열장 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "박물관",
+                "미술관",
+                "진열장",
+                "유물"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "sp-ogv2-gallery-statue-ropes",
+            "kind": "section",
+            "name": "미술관 대리석 조각상 & 벨벳 차단봉",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  12,
+                  13,
+                  14
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  15,
+                  16,
+                  17
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  18,
+                  19,
+                  20
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "미술관 대리석 조각상 & 벨벳 차단봉 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "미술관",
+                "조각상",
+                "대리석",
+                "차단봉"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "sp-ogv2-sf-stasis-pod",
+            "kind": "section",
+            "name": "SF 생체 배양 크라이오 포드",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  21,
+                  22
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  23,
+                  24
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  25,
+                  26
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "SF 생체 배양 크라이오 포드 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "SF",
+                "연구소",
+                "배양포드",
+                "크라이오"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "sp-ogv2-sf-holo-console",
+            "kind": "section",
+            "name": "SF 홀로그램 작전 콘솔",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  27,
+                  28,
+                  29
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  30,
+                  31,
+                  32
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "SF 홀로그램 작전 콘솔 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "SF",
+                "함교",
+                "홀로그램",
+                "콘솔"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "sp-ogv2-sf-reactor-core",
+            "kind": "section",
+            "name": "SF 플라즈마 발전 코어",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  33,
+                  34,
+                  35
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  36,
+                  37,
+                  38
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  39,
+                  40,
+                  41
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "SF 플라즈마 발전 코어 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "SF",
+                "발전기",
+                "플라즈마",
+                "코어"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "previews": [
+    "397a85b97ae272d4ffa5e1cfd95e2c88f04cd8e12b6207a1f3740231944a3c66"
+  ],
+  "blobs": [
+    {
+      "sha256": "64c3228b9e9846d75d4df8ddbfaa9aa9e5eea605d81b414e89cea3de1d5bf107",
+      "mime": "image/png",
+      "bytes": 8700
+    },
+    {
+      "sha256": "397a85b97ae272d4ffa5e1cfd95e2c88f04cd8e12b6207a1f3740231944a3c66",
+      "mime": "image/png",
+      "bytes": 10292
+    }
+  ]
+}

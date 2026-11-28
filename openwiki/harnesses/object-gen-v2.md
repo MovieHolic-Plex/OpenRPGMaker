@@ -22,3 +22,13 @@
 3. **기계 관문 (`verify`):** `npm run harness -- object-gen-v2 verify tiledata/<테마>/<배치명>/pieces` — 16px 격자 배수, `palette_violations == 0`, `alpha_violations == 0` (`0` 또는 `255`), `pure_black == 0`(`#000000` 금지) 검증.
 4. **4배율 검수판 (`sheet`):** `npm run harness -- object-gen-v2 sheet tiledata/<테마>/<배치명>/pieces --out tiledata/<테마>/<배치명>/qa --html` — 4배율 라벨 시트에서 시각 결함이 있는 항목만 선별 재실행.
 5. **패키지 컴파일 (`pack`) & 번들 굽기:** `npm run harness -- object-gen-v2 pack tiledata/<테마>/<배치명>/spec.json --out <dist>` 로 `oprn-store-pack/1` 생성. 번들 시트(`public/assets/...`)에 구울 때는 기존과 동일하게 `object-gate` 출구 규칙(`Opus 최종 판정` / `사람 허용` / 오너 명시 시 `owner-waive`)을 거친다.
+
+## 3. 수록 배치 현황 (`harness-data/object-gen-v2/seed.json`, 총 85종)
+
+| 배치 ID | 경로 | 수량 | 번들 / 패키징 상태 |
+|---|---|---:|---|
+| `pcbang-ogv2` | `tiledata/modern-city/pcbang-ogv2/` | 25 | `oprn-store-pack/1` + `modern_city` 번들 (`mc_pcbang`, 3/4 관문 미통과 — 오너 면제) |
+| `modern-city-ogv2-wave-all` | `tiledata/modern-city/ogv2-wave-all/` | 42 | `oprn-store-pack/1` + `modern_city` 번들 (`mc_kbbq`·`mc_pocha`·`mc_bunsik`·`mc_coin_karaoke`·`mc_studycafe`·`mc_jjimjilbang`, 3/4 관문 미통과 — 오너 면제) |
+| `murim-ogv2` | `tiledata/murim-ogv2/` | 6 | `oprn-store-pack/1` 컴파일 완료 (무림 객잔·무관 기물) |
+| `farm-ogv2` | `tiledata/farm-ogv2/` | 6 | `oprn-store-pack/1` 컴파일 완료 (농장 출하·발효·가축 기물) |
+| `special-ogv2` | `tiledata/special-ogv2/` | 6 | `oprn-store-pack/1` 컴파일 완료 (미술관 명화/조각·SF 연구소 기물) |

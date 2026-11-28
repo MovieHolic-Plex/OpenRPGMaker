@@ -4,7 +4,7 @@
   "summary": "21 authentic 3/4 Korean PC Bang objects generated via object-gen-v2 (Carbon Medium 1-pass, fable-city palette lock).",
   "model": "gemini-4-carbon (thought_level: medium)",
   "license": "CC0",
-  "palette": "/home/main/object-gen-v2/palettes/fable-city.json",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
   "piecesDir": "pieces",
   "tags": ["pcbang", "modern-city", "korean", "object-gen-v2", "3/4"],
   "items": [
