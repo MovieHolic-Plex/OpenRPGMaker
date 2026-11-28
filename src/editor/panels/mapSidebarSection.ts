@@ -1,3 +1,5 @@
+import { subscribeViewedAiThread } from "@/editor/aiAssistantBridge";
+import { aiThreadList } from "@/editor/aiThreadList";
 import { el } from "@/util/dom";
 import { editorState } from "@/editor/editorState";
 import { isTileCellChange, store } from "@/project/store";
@@ -13,29 +15,75 @@ const TILE_PAINT_SETTLE_MS = 500;
 export function createMapSidebarSection(search: HTMLInputElement | null = null): { root: HTMLElement; show(): void; dispose(): void } {
   let mapId = editorState.get().currentMapId;
   let settleTimer: ReturnType<typeof setTimeout> | null = null;
+  let pendingRefresh = false;
   const list = el("div", { class: "map-sidebar-list", dataset: { testid: "map-sidebar-list" } });
   const root = el("section", { class: "map-sidebar-section", attrs: { "aria-label": "맵" }, dataset: { testid: "map-sidebar-section" }, children: [list] });
+  const isRenamingInside = (): boolean => {
+    const active = typeof document !== "undefined" ? document.activeElement : null;
+    return Boolean(active && active.tagName === "INPUT" && root.contains(active));
+  };
   function refresh(): void {
+    pendingRefresh = false;
     if (settleTimer !== null) { clearTimeout(settleTimer); settleTimer = null; }
     if (root.hidden) return;
+    const active = typeof document !== "undefined" ? document.activeElement : null;
+    const focusedTestId = active instanceof HTMLElement && list.contains(active)
+      ? active.dataset.testid ?? null
+      : null;
     renderMapList(list, { externalFilter: search !== null });
+    if (focusedTestId) {
+      const replacement = list.querySelector<HTMLElement>(`[data-testid="${focusedTestId}"]`);
+      try {
+        replacement?.focus({ preventScroll: true });
+      } catch {
+        // headless DOM may not support focus options
+      }
+    }
     // 맵 보이기(revealMapInDock)는 필터를 지운다 — 검색칸 글자도 그 상태를 따라간다.
     if (search && document.activeElement !== search && search.value !== getMapFilterQuery()) search.value = getMapFilterQuery();
     // 맵이 하나뿐이면 거를 것이 없다 — 검색칸을 걷는다(버튼 줄이기 2회차). 글자가 남아 있으면 지울 수 있게 둔다.
     const searchBox = search?.parentElement;
-    if (searchBox) searchBox.hidden = Object.keys(store.getCurrent().maps).length <= 1 && !search.value;
+    if (searchBox) {
+      const threads = aiThreadList().snapshot();
+      const hasThreads = threads.gameWide.length > 0 || threads.byMap.size > 0 || threads.echoes.size > 0;
+      searchBox.hidden = Object.keys(store.getCurrent().maps).length <= 1 && !hasThreads && !search.value;
+    }
   }
+  const refreshUnlessRenaming = (): void => {
+    if (root.hidden) return;
+    if (isRenamingInside()) {
+      pendingRefresh = true;
+      return;
+    }
+    refresh();
+  };
+  const onFocusOut = (): void => {
+    if (!pendingRefresh) return;
+    queueMicrotask(() => {
+      if (pendingRefresh && !root.hidden && !isRenamingInside()) refresh();
+    });
+  };
+  root.addEventListener("focusout", onFocusOut);
+  const unsubscribeThreads = aiThreadList().subscribe(refreshUnlessRenaming);
+  const unsubscribeViewed = subscribeViewedAiThread(refreshUnlessRenaming);
   const unsubscribeEditor = editorState.subscribe(() => {
     const next = editorState.get().currentMapId;
     if (next !== mapId) { mapId = next; refresh(); }
   });
   const unsubscribeStore = store.subscribe((_project, change) => {
     if (root.hidden) return;
-    // 이름 바꾸기 중에는 다시 그리지 않는다. 다음 표시가 새로 그린다.
-    if (root.contains(document.activeElement)) return;
+    // 이름 바꾸기 중에는 다시 그리지 않는다. 포커스가 나가면 보류된 갱신을 적용한다.
+    if (isRenamingInside()) {
+      pendingRefresh = true;
+      return;
+    }
     if (isTileCellChange(change)) {
       if (settleTimer !== null) clearTimeout(settleTimer);
-      settleTimer = setTimeout(() => { settleTimer = null; if (!root.contains(document.activeElement)) refresh(); }, TILE_PAINT_SETTLE_MS);
+      settleTimer = setTimeout(() => {
+        settleTimer = null;
+        if (isRenamingInside()) pendingRefresh = true;
+        else refresh();
+      }, TILE_PAINT_SETTLE_MS);
       return;
     }
     refresh();
@@ -45,6 +93,9 @@ export function createMapSidebarSection(search: HTMLInputElement | null = null):
     show: refresh,
     dispose: () => {
       if (settleTimer !== null) clearTimeout(settleTimer);
+      root.removeEventListener("focusout", onFocusOut);
+      unsubscribeThreads();
+      unsubscribeViewed();
       unsubscribeEditor();
       unsubscribeStore();
     },

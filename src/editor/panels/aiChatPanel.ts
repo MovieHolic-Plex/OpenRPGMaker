@@ -10,6 +10,7 @@ import { defaultYieldToUi } from "@/ai/yieldToUi";
 import { createAiLiveStatus } from "@/editor/panels/aiLiveStatus";
 import { createAiRunStream } from "@/editor/panels/aiRunStream";
 import { selectEditorMap } from "@/editor/mapSelection";
+import { clearMapDissolveVeil } from "@/editor/mapDissolveVeil";
 import { withAssistantViewTransition } from "@/editor/assistantViewSwitch";
 import { createAiReferenceView } from "@/editor/aiReferenceView";
 import { clearPromptInspection } from "@/ai/authoring/promptInspection";
@@ -208,6 +209,7 @@ import {
 import {
   isAiAssistantBridgeConnected,
   openAiAssistantPanel,
+  publishViewedAiThreadState,
   registerAiAssistantBridge,
   setAiBridgeLastStatus,
   unregisterAiAssistantBridge,
@@ -217,6 +219,7 @@ import {
   type AiBridgeSendOptions,
   type AiBridgeTurnResult,
 } from "@/editor/aiAssistantBridge";
+import { aiThreadList } from "@/editor/aiThreadList";
 import { registerAiBootIntentTarget, type AiBootIntentRunOptions } from "@/editor/aiBootIntent";
 import { createChatResizeChrome } from "./aiChatResizeChrome";
 import {
@@ -494,6 +497,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   });
   const initialProjectIdentity = store.getProjectIdentity();
   const currentProjectContextKey = conversationScopeKey(initialProjectIdentity, store.getCurrent());
+  aiThreadList().setScope(currentProjectContextKey);
   // ── 스레드 ──
   // 창은 스레드(= 저장된 대화) 여러 개를 함께 들고, 그중 하나(viewed)를 보여 준다. 대화에 딸린 상태는 전부 스레드에 있다(aiThread.ts).
   // 스레드를 바꾸는 것은 보여 주기만 바꾼다 — 숨은 스레드의 턴은 계속 돌고 말풍선은 그 스레드 로그에 쌓인다.
@@ -779,11 +783,139 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   let studioShell: StudioShell | null = null;
   const studioToolLines: string[] = [];
   let lastStudioChange: ChangePreviewInput | null = null;
+  let commandBarAnchor: HTMLElement | null = null;
+  let refreshComposerPlaceholderHook: () => void = () => {};
+  let triggerStartPanelThreadFor: (homeMapId: string | null) => void = () => {};
+  const threadHead = el("span", {
+    class: "ai-chat-thread-head",
+    dataset: { testid: "ai-thread-head" },
+  });
+  const threadElsewhereText = el("span", { class: "ai-chat-thread-elsewhere-text" });
+  let threadElsewhereTargetMapId: string | null = null;
+  const threadElsewhereButton = el("button", {
+    class: "ai-chat-thread-elsewhere-btn",
+    attrs: { type: "button" },
+    dataset: { testid: "ai-thread-elsewhere-new" },
+    on: {
+      click: () => {
+        if (threadElsewhereTargetMapId) triggerStartPanelThreadFor(threadElsewhereTargetMapId);
+      },
+    },
+  });
+  const threadElsewhere = el("div", {
+    class: "ai-chat-thread-elsewhere",
+    dataset: { testid: "ai-thread-elsewhere" },
+    children: [threadElsewhereText, threadElsewhereButton],
+  });
+  const viewedThreadPresentation = (): {
+    readonly empty: boolean;
+    readonly title: string;
+    readonly titleAuthored: boolean;
+    readonly homeLabel: string;
+    readonly homeAuthored: boolean;
+    readonly decidedMapHome: { readonly id: string; readonly name: string } | null;
+    readonly viewingOtherMap: { readonly id: string; readonly name: string } | null;
+  } => {
+    const project = store.getCurrent();
+    const rawCurrentMapId = editorState.get().currentMapId;
+    const currentMapId = rawCurrentMapId && project.maps[rawCurrentMapId] ? rawCurrentMapId : null;
+    const entries = threadEntriesWithPending(viewed);
+    const hasSpoken = entries.some((entry) => entry.kind === "user" || entry.kind === "assistant")
+      || viewed.turnBusy
+      || viewed.pendingSends.length > 0
+      || Boolean(viewed.log.querySelector("[data-testid=ai-command-row-user], [data-testid=ai-command-row-assistant]"));
+    const empty = !hasSpoken;
+    const derived = deriveTitle(entries).trim();
+    const firstUserBubble = viewed.log.querySelector("[data-testid=ai-command-row-user]")?.textContent?.replace(/\s+/gu, " ").trim() ?? "";
+    const candidateTitle = derived && derived !== "(빈 대화)"
+      ? derived
+      : (viewed.workCardTitle.trim() || firstUserBubble.slice(0, 40));
+    const titleAuthored = !empty && Boolean(candidateTitle);
+    const title = titleAuthored ? candidateTitle : "새 스레드";
+
+    let homeLabel: string;
+    let homeAuthored = false;
+    let decidedMapHome: { readonly id: string; readonly name: string } | null = null;
+    if (viewed.homeDecided) {
+      const map = viewed.homeMapId ? project.maps[viewed.homeMapId] : undefined;
+      if (viewed.homeMapId && map) {
+        homeLabel = map.name;
+        homeAuthored = true;
+        decidedMapHome = { id: viewed.homeMapId, name: map.name };
+      } else {
+        homeLabel = "게임 전체";
+      }
+    } else {
+      const fallbackMapId = currentMapId ?? (project.startMapId && project.maps[project.startMapId] ? project.startMapId : null);
+      if (fallbackMapId) {
+        homeLabel = project.maps[fallbackMapId]!.name;
+        homeAuthored = true;
+      } else {
+        homeLabel = "게임 전체";
+      }
+    }
+
+    const viewingOtherMap = decidedMapHome && currentMapId && currentMapId !== decidedMapHome.id
+      ? { id: currentMapId, name: project.maps[currentMapId]!.name }
+      : null;
+
+    return { empty, title, titleAuthored, homeLabel, homeAuthored, decidedMapHome, viewingOtherMap };
+  };
+  let lastHeadSig = "";
+  let lastElsewhereSig = "";
+  const syncThreadChrome = (): void => {
+    const info = viewedThreadPresentation();
+    const headSig = `${info.titleAuthored ? "1" : "0"}:${info.title}\0${info.homeAuthored ? "1" : "0"}:${info.homeLabel}`;
+    if (headSig !== lastHeadSig) {
+      lastHeadSig = headSig;
+      const titleNode = el("span", {
+        text: info.title,
+        ...(info.titleAuthored ? { attrs: { translate: "no" } } : {}),
+      });
+      const homeNode = el("span", {
+        text: info.homeLabel,
+        ...(info.homeAuthored ? { attrs: { translate: "no" } } : {}),
+      });
+      threadHead.replaceChildren(titleNode, " · ", homeNode);
+      threadHead.title = `${info.title} · ${info.homeLabel}`;
+    }
+    if (info.decidedMapHome && info.viewingOtherMap && commandBarAnchor?.parentElement) {
+      threadElsewhereTargetMapId = info.viewingOtherMap.id;
+      const elsewhereSig = `${info.decidedMapHome.name}\0${info.viewingOtherMap.name}`;
+      if (elsewhereSig !== lastElsewhereSig) {
+        lastElsewhereSig = elsewhereSig;
+        threadElsewhereText.replaceChildren(
+          el("span", { text: info.decidedMapHome.name, attrs: { translate: "no" } }),
+          " 스레드에 보냄 · 지금 보는 곳: ",
+          el("span", { text: info.viewingOtherMap.name, attrs: { translate: "no" } }),
+        );
+        threadElsewhereButton.replaceChildren(
+          el("span", { text: info.viewingOtherMap.name, attrs: { translate: "no" } }),
+          "에서 새로 시키기",
+        );
+      }
+      if (threadElsewhere.nextElementSibling !== commandBarAnchor) {
+        commandBarAnchor.before(threadElsewhere);
+      }
+    } else {
+      threadElsewhereTargetMapId = null;
+      lastElsewhereSig = "";
+      if (threadElsewhere.parentElement) threadElsewhere.remove();
+    }
+  };
   // 빈 로그 껍데기(.ai-glass-log·.ai-history-log-mount)를 접고 시작 블록을 가운데로 올리는 CSS 훅.
   // 턴 행 testid 가 아니라 **로그의 자식 유무**로 판정해야 한다 — 복원된 대화는 그 testid 를 달지
   // 않아 testid 로 세면 복원된 로그를 숨긴다. `:empty` 로도 못 잡는다 — 껍데기 안에 빈
   // .ai-chat-log 엘리먼트가 실제로 들어 있다.
   const syncConversationState = (): void => {
+    if (disposed) return;
+    publishViewedAiThreadState({
+      id: viewed.id,
+      homeMapId: viewed.homeMapId,
+      homeDecided: viewed.homeDecided,
+      empty: isBlankIdleThread(viewed),
+    });
+    syncThreadChrome();
     if (!panelRoot) return;
     panelRoot.dataset.aiConversation = viewed.log.childElementCount > 0 ? "active" : "empty";
     panelRoot.dataset.aiConversationId = viewed.id;
@@ -1458,6 +1590,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     refreshExportButton();
     syncGlassIdle();
     syncConversationState();
+    refreshComposerPlaceholderHook();
     refreshContextMeter();
   };
 
@@ -1582,6 +1715,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     const nextIdentity = store.getProjectIdentity();
     projectIdentityId = nextIdentity.id;
     const nextScope = conversationScopeKey(nextIdentity, store.getCurrent());
+    aiThreadList().setScope(nextScope);
     // 이어받을 대화가 있으면 그 스레드로 곧장 간다 — 버릴 id 를 발급하지 않는다.
     viewThread(resumeTarget
       ? threadFromRecord({ ...resumeTarget, projectContextKey: resumeTarget.projectContextKey ?? nextScope }, false)
@@ -1604,6 +1738,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     clearPromptInspection();
     if (isBlankIdleThread(viewed) && viewed.homeDecided && viewed.homeMapId === homeMapId) {
       threadViewGeneration += 1;
+      refreshComposerPlaceholderHook();
       return viewed;
     }
     persistThread(viewed);
@@ -1629,6 +1764,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     closeAiConversationHistoryModal();
     const focusHome = (thread: AiThread): void => {
       if (thread.homeMapId && store.getCurrent().maps[thread.homeMapId]) {
+        clearMapDissolveVeil();
         selectEditorMap(thread.homeMapId);
       }
     };
@@ -1651,6 +1787,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     })());
   };
   activePanelThreads = { startThreadFor: startPanelThreadFor, openThread: openPanelThread };
+  triggerStartPanelThreadFor = (homeMapId) => { startPanelThreadFor(homeMapId); };
 
   /**
    * 새 대화 시작 — 컴포저의 ＋ 와 액션 메뉴가 공유하는 **유일한** 진입점.
@@ -2938,6 +3075,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
         thread.controller.auditHistory.push(turnUserEntry);
       }
       persistThread(thread);
+      if (thread === viewed) refreshComposerPlaceholderHook();
     }
     // 질문·스토어 카드는 그 스레드 로그에 붙는다 — 숨은 동안 끝났으면 다시 볼 때 보인다.
     if (tilesetQuestion && !disposed && threads.get(thread.id) === thread) showTilesetChangeCard(thread, tilesetQuestion);
@@ -3314,6 +3452,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     ];
     thread.pendingTails.add(queuedTail);
     persistThread(thread);
+    if (thread === viewed) refreshComposerPlaceholderHook();
     if (slot.ticket.status === "waiting") {
       setStatusFor(thread, "앞 작업 끝나는 중…");
     }
@@ -3455,6 +3594,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     if (!thread.homeDecided) {
       thread.homeMapId = editorState.get().currentMapId ?? null;
       thread.homeDecided = true;
+      syncConversationState();
     }
     const project = store.getCurrent();
     const runMapId = thread.homeMapId && project.maps[thread.homeMapId] ? thread.homeMapId : null;
@@ -3701,10 +3841,15 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     // 설정도 한 번만 읽는다 — 예전엔 loadAiConfig() 를 한 식에서 두 번 부르며 localStorage 를
     // 두 번 파싱하고, 쓰이지 않는 readAgentBrief() 가 lowerTiles 전체를 훑었다.
     const aiConfig = loadAiConfig();
-    const placeholder = formatComposerPlaceholder(isAiConfigReady(aiConfig, getAiConnectionStatus(aiConfig)));
+    const info = viewedThreadPresentation();
+    const placeholder = formatComposerPlaceholder(
+      isAiConfigReady(aiConfig, getAiConnectionStatus(aiConfig)),
+      { empty: info.empty, homeLabel: info.homeLabel },
+    );
     setComposerPlaceholder(placeholder);
     syncConversationState();
   };
+  refreshComposerPlaceholderHook = refreshComposerPlaceholder;
   const clearSelectionTaskContext = (): void => {
     abortActiveSelectionRegionTask();
     if (!selectionTaskActive) return;
@@ -4511,6 +4656,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
 
   // ── 데크: 레일 → 기록 → 컴포저를 한 유리 표면에 담는다(제안서 A, D1) ──
   const rail = createDeckRail();
+  rail.root.querySelector(".ai-deck-rail-who")?.append(threadHead);
   // Primary actions stay in the header; secondary controls keep their original
   // handlers and popovers, but live in the labelled overflow menu.
   // 작업 목록 입구 — 열린 도크 위쪽(rail.actions)과 접힌 레일(collapsedRestore 옆). 둘 다 상태 줄의 「작업 N개」 와 같은 목록을 연다.
@@ -4552,6 +4698,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     ] }), body, outcomeSlot, commandBar],
   });
   deckRoot = deck;
+  commandBarAnchor = commandBar;
+  syncThreadChrome();
   // 스튜디오 밖 레인 요약 줄 — 스튜디오를 나가도 도는 레인을 보이고 「스튜디오에서 보기」로 그 레인 스레드에 다시 들어간다.
   const laneSummary = createLaneSummaryBar({
     manager: laneSession(),
