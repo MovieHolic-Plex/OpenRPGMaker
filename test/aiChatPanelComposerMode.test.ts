@@ -2,14 +2,16 @@
 // 예전의 모드 3칩(지시/질문/계획)은 없다 — 「질문」은 다이얼 readonly, 「계획」은 confirm(planOnly).
 // 여기서는 `runPiCommand` 를 가로채 **패널이 넘기는 값**만 본다(명령 내부는 piAgentCommandLoop 테스트가 본다).
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { clearConversations, listConversations, loadConversation } from "@/ai/conversationStore";
+import { clearConversations, conversationScopeKey, listConversations, loadConversation, saveConversation, type ConversationRecord } from "@/ai/conversationStore";
 import type { AuditEntry } from "@/ai/assistantSession";
 import { mapRunQueue, resetMapRunQueueForTests } from "@/editor/aiMapRunQueue";
 import { PI_RUN_IN_FLIGHT } from "@/ai/piAgent/runResume";
 import { AssistantSession } from "@/ai/assistantSession";
 import { AI_CONFIG_STORAGE_KEY, defaultAiConfig, loadAiConfig, saveAiConfig } from "@/ai/llmClient";
+import { openAiThread } from "@/editor/aiAssistantBridge";
 import { editorState } from "@/editor/editorState";
-import { renderAiChatPanel, teardownAiChatPanel, whenAiChatPanelSettled } from "@/editor/panels/aiChatPanel";
+import { openAssistantDecisions, requestAssistantDecision } from "@/editor/panels/aiDecisionPrompt";
+import { openThread, renderAiChatPanel, startThreadFor, teardownAiChatPanel, whenAiChatPanelSettled } from "@/editor/panels/aiChatPanel";
 import { renderEventAiAssist } from "@/editor/panels/eventEditor/aiAssist";
 import { activeTools } from "@/editor/tools";
 import type { IntentDeclaration } from "@/ai/intentDeclaration";
@@ -22,6 +24,15 @@ import { findByTestId, installFakeDom, type FakeElement } from "./fakeDom";
 vi.mock("@/editor/panels/aiPiAgentCommand", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/editor/panels/aiPiAgentCommand")>()),
   runPiCommand: vi.fn(async () => true),
+}));
+
+// 「이전 대화 열기」 모달은 띄우지 않고, 패널이 넘긴 열기 함수(onOpen)만 붙잡는다 — 테스트가 고른 기록으로 직접 부른다.
+const historyModal = vi.hoisted(() => ({ onOpen: null as ((record: import("@/ai/conversationStore").ConversationRecord) => void) | null }));
+vi.mock("@/editor/panels/aiConversationHistoryModal", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/editor/panels/aiConversationHistoryModal")>()),
+  openAiConversationHistoryModal: vi.fn((options: { readonly onOpen: (record: import("@/ai/conversationStore").ConversationRecord) => void }) => {
+    historyModal.onOpen = options.onOpen;
+  }),
 }));
 
 // 의도 선언의 판정만 고정한다 — 나머지(buildIntentFacts·createLlmIntentDeclarer)는 실물을 쓴다.
@@ -493,29 +504,30 @@ describe("Pi 실행 결과는 보낸 대화에 붙는다", () => {
   it("a queued run's audit rows land in the conversation that sent it", async () => {
     const mapId = store.getCurrent().startMapId;
     editorState.set({ currentMapId: mapId });
-    // 앞 턴은 중지될 때까지 붙잡는다 — 그동안 보낸 둘째 요청은 같은 맵 대기열에 서고, 앞 턴이 끝난 뒤에야 시작한다.
-    vi.mocked(runPiCommand).mockImplementationOnce(async (_command, surface) => {
-      await new Promise<void>((resolve) => {
-        if (surface.signal?.aborted) { resolve(); return; }
-        surface.signal?.addEventListener("abort", () => resolve(), { once: true });
-      });
-      return false;
+    // 앞 스레드는 풀어 줄 때까지 붙잡는다 — 그동안 같은 맵에서 새 스레드로 보낸 둘째 요청은 대기열에 서고, 앞 스레드가 끝난 뒤에야 시작한다.
+    let releaseForeground!: () => void;
+    vi.mocked(runPiCommand).mockImplementationOnce(async () => {
+      await new Promise<void>((resolve) => { releaseForeground = resolve; });
+      return true;
     });
     vi.mocked(runPiCommand).mockImplementationOnce(async (command, surface) => {
       surface.onRunAudit?.([{ kind: "user", text: command.task }, { kind: "status", text: "queued-run-marker" }]);
       return true;
     });
     const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
+    await whenAiChatPanelSettled();
     typeAndSend(panel, "맵 이름을 숲길로 바꿔줘");
     await vi.waitFor(() => expect(vi.mocked(runPiCommand).mock.calls.length).toBe(1), SEND_WAIT);
-    const senderId = vi.mocked(runPiCommand).mock.calls[0]?.[1].threadId;
-    expect(senderId).toBeTruthy();
+    const sender = startThreadFor(mapId)!;
+    expect(sender).toBeTruthy();
+    const senderId = sender.id;
     typeAndSend(panel, "우물도 파줘");
     await vi.waitFor(() => expect(queuedTicket()?.status).toBe("waiting"), SEND_WAIT);
     expect(queuedTicket()?.threadId).toBe(senderId);
 
-    // 새 대화 — 앞 턴은 중지되고, 대기하던 실행은 새 대화가 열린 채로 시작해 끝난다.
+    // 제3의 새 대화로 옮긴다 — 대기하던 실행이 다른 대화가 보이는 채로 시작해 끝난다.
     findByTestId(panel, "ai-new-chat")!.click();
+    releaseForeground();
     await vi.waitFor(() => expect(vi.mocked(runPiCommand).mock.calls.length).toBe(2), SEND_WAIT);
     expect(vi.mocked(runPiCommand).mock.calls[1]?.[1]).toMatchObject({ background: true, threadId: senderId });
     await vi.waitFor(() => expect(queuedTicket()?.status).toBe("done"), SEND_WAIT);
@@ -523,7 +535,7 @@ describe("Pi 실행 결과는 보낸 대화에 붙는다", () => {
 
     // Break: 예전에는 감사 행이 그때 열린 새 대화의 기록에 붙어 보낸 대화에는 남지 않았다.
     await vi.waitFor(async () => {
-      expect(hasStatus((await loadConversation(senderId!))?.entries, "queued-run-marker")).toBe(true);
+      expect(hasStatus((await loadConversation(senderId))?.entries, "queued-run-marker")).toBe(true);
     }, SEND_WAIT);
     // 새 대화를 한 번 더 열어 지금 열린 대화를 저장시킨다 — 감사 행이 거기로 샜으면 그 기록에 남는다.
     findByTestId(panel, "ai-new-chat")!.click();
@@ -545,10 +557,11 @@ describe("Pi 실행 결과는 보낸 대화에 붙는다", () => {
     // 대기열 실행은 실행 기록을 돌려주지 않는다 — 사용자 말은 패널이 스스로 남겨야 한다.
     vi.mocked(runPiCommand).mockImplementationOnce(async () => true);
     const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
+    await whenAiChatPanelSettled();
     typeAndSend(panel, "맵 이름을 숲길로 바꿔줘");
     await vi.waitFor(() => expect(vi.mocked(runPiCommand).mock.calls.length).toBe(1), SEND_WAIT);
-    const senderId = vi.mocked(runPiCommand).mock.calls[0]?.[1].threadId;
-    expect(senderId).toBeTruthy();
+    const sender = startThreadFor(mapId)!;
+    const senderId = sender.id;
     typeAndSend(panel, "우물도 파줘");
     await vi.waitFor(() => expect(queuedTicket()?.status).toBe("waiting"), SEND_WAIT);
 
@@ -559,7 +572,7 @@ describe("Pi 실행 결과는 보낸 대화에 붙는다", () => {
 
     // Break: 예전에는 배경 실행의 사용자 말이 어떤 대화 기록에도 저장되지 않아, 다시 열면 요청이 사라져 있었다.
     await vi.waitFor(async () => {
-      const queuedUser = userEntries((await loadConversation(senderId!))?.entries).find((entry) => entry.text === "우물도 파줘");
+      const queuedUser = userEntries((await loadConversation(senderId))?.entries).find((entry) => entry.text === "우물도 파줘");
       expect(queuedUser?.context).toMatchObject({ mapId });
     }, SEND_WAIT);
   });
@@ -568,7 +581,7 @@ describe("Pi 실행 결과는 보낸 대화에 붙는다", () => {
     const mapB = addSecondMap();
     const mapA = store.getCurrent().startMapId;
     editorState.set({ currentMapId: mapA });
-    // 앞 턴(맵 A)은 붙잡아 둔다 — 그 사이 같은 대화에서 맵 B 요청이 배경으로 같이 돌고 먼저 끝난다.
+    // 앞 스레드(맵 A)는 붙잡아 둔다 — 그 사이 맵 B 스레드가 배경으로 같이 돌고 먼저 끝난다.
     let releaseForeground!: () => void;
     vi.mocked(runPiCommand).mockImplementationOnce(async () => {
       await new Promise<void>((resolve) => { releaseForeground = resolve; });
@@ -579,28 +592,30 @@ describe("Pi 실행 결과는 보낸 대화에 붙는다", () => {
       return true;
     });
     const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
+    await whenAiChatPanelSettled();
     typeAndSend(panel, "맵 이름을 숲길로 바꿔줘");
     await vi.waitFor(() => expect(vi.mocked(runPiCommand).mock.calls.length).toBe(1), SEND_WAIT);
-    const senderId = vi.mocked(runPiCommand).mock.calls[0]?.[1].threadId;
-    expect(senderId).toBeTruthy();
-    editorState.set({ currentMapId: mapB });
+    const foregroundId = vi.mocked(runPiCommand).mock.calls[0]?.[1].threadId;
+    expect(foregroundId).toBeTruthy();
+    const sideThread = startThreadFor(mapB)!;
     typeAndSend(panel, "우물도 파줘");
     await vi.waitFor(() => expect(vi.mocked(runPiCommand).mock.calls.length).toBe(2), SEND_WAIT);
-    expect(vi.mocked(runPiCommand).mock.calls[1]?.[1]).toMatchObject({ background: true, threadId: senderId });
+    expect(vi.mocked(runPiCommand).mock.calls[1]?.[1]).toMatchObject({ background: true, threadId: sideThread.id });
     await vi.waitFor(() => expect(queuedTicket("우물도 파줘")?.status).toBe("done"), SEND_WAIT);
     await whenAiChatPanelSettled();
 
-    // Break: 배경 실행의 저장이 앞 턴의 사용자 말과 «실행 중» 표지를 지우면, 앞 턴이 끝나기 전 앱이 꺼졌을 때
+    // Break: 스레드 전환·배경 실행의 저장이 앞 스레드의 사용자 말과 «실행 중» 표지를 지우면, 앞 스레드가 끝나기 전 앱이 꺼졌을 때
     // 그 요청과 이어 하기 표지가 사라진다(#5188-4).
     await vi.waitFor(async () => {
-      const entries = (await loadConversation(senderId!))?.entries;
-      expect(hasStatus(entries, "side-run-marker")).toBe(true);
+      const sideEntries = (await loadConversation(sideThread.id))?.entries;
+      expect(hasStatus(sideEntries, "side-run-marker")).toBe(true);
+      const entries = (await loadConversation(foregroundId!))?.entries;
       expect(userEntries(entries).some((entry) => entry.text === "맵 이름을 숲길로 바꿔줘")).toBe(true);
       expect((entries ?? []).some((entry) => entry.kind === "status" && entry.text.startsWith(PI_RUN_IN_FLIGHT))).toBe(true);
     }, SEND_WAIT);
 
     releaseForeground();
-    await vi.waitFor(() => expect((findByTestId(panel, "ai-abort") as unknown as { hidden?: boolean } | null)?.hidden).toBe(true), SEND_WAIT);
+    await whenAiChatPanelSettled();
   });
 
   it("a queued run's earlier-requests note comes from the conversation that sent it", async () => {
@@ -614,19 +629,18 @@ describe("Pi 실행 결과는 보낸 대화에 붙는다", () => {
     };
     vi.mocked(runPiCommand).mockImplementationOnce(recordUser).mockImplementationOnce(recordUser);
     const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
+    await whenAiChatPanelSettled();
     await send(panel, "보낸 대화의 앞 요청 — 등대를 세워줘");
     const senderId = vi.mocked(runPiCommand).mock.calls[0]?.[1].threadId;
     expect(senderId).toBeTruthy();
 
-    // 맵 B 줄을 붙잡아 둔다 — 그동안 보낸 요청은 대기하고, 사용자는 새 대화에서 다른 요청을 끝낸다.
+    // 집 맵(mapA) 줄을 붙잡아 둔다 — 그동안 같은 스레드에서 보낸 요청은 대기하고, 사용자는 새 대화(mapB)에서 다른 요청을 끝낸다.
     let releaseBlocker!: () => void;
     const blocker = new Promise<void>((resolve) => { releaseBlocker = resolve; });
-    mapRunQueue().enqueue({ mapKey: mapB, label: "blocker", start: () => blocker });
-    editorState.set({ currentMapId: mapB });
+    mapRunQueue().enqueue({ mapKey: mapA, label: "blocker", start: () => blocker });
     typeAndSend(panel, "우물도 파줘");
     await vi.waitFor(() => expect(queuedTicket("우물도 파줘")?.status).toBe("waiting"), SEND_WAIT);
-    findByTestId(panel, "ai-new-chat")!.click();
-    editorState.set({ currentMapId: mapA });
+    startThreadFor(mapB);
     await send(panel, "다른 대화의 요청 — 성벽을 쌓아줘");
 
     releaseBlocker();
@@ -639,5 +653,425 @@ describe("Pi 실행 결과는 보낸 대화에 붙는다", () => {
     // Break: 예전에는 대기 뒤 시작할 때 열린 대화의 기록을 읽어 남의 대화 요청이 메모로 실렸다.
     expect(note).not.toContain("성벽을 쌓아줘");
     await vi.waitFor(() => expect(queuedTicket("우물도 파줘")?.status).toBe("done"), SEND_WAIT);
+  });
+
+  // 스레드(2026-11-28): 조수 창은 대화 여러 개를 함께 들고 하나를 보여 준다. 새 대화·이전 대화 열기는 보여 주기만 바꾸고,
+  // 돌던 턴은 계속 돈다 — 그 말풍선은 보낸 스레드의 (떨어져 있는) 로그에 쌓이고, 다시 보면 보인다.
+  const HELD_RESULT = "숨은 동안 끝난 결과";
+  /** 첫 Pi 실행을 풀어 줄 때까지 붙잡는다. 풀리면 결과 말풍선과 실행 기록을 남긴다. */
+  const holdFirstRun = (): (() => void) => {
+    let release!: () => void;
+    const gate = new Promise<void>((resolve) => { release = resolve; });
+    vi.mocked(runPiCommand).mockImplementationOnce(async (command, surface) => {
+      await gate;
+      surface.appendBubble("assistant", HELD_RESULT);
+      surface.onRunAudit?.([{ kind: "user", text: command.task }, { kind: "status", text: "held-run-marker" }]);
+      return true;
+    });
+    return () => release();
+  };
+  const openConversation = async (panel: FakeElement, id: string): Promise<void> => {
+    historyModal.onOpen = null;
+    findByTestId(panel, "ai-open-conversations")!.click();
+    const record = await loadConversation(id);
+    expect(record, id).toBeTruthy();
+    expect(historyModal.onOpen).not.toBeNull();
+    historyModal.onOpen!(record!);
+  };
+  const waitForSenderResult = async (senderId: string): Promise<void> => {
+    await vi.waitFor(async () => {
+      expect(hasStatus((await loadConversation(senderId))?.entries, "held-run-marker")).toBe(true);
+    }, SEND_WAIT);
+    await whenAiChatPanelSettled();
+  };
+
+  it("starting a new conversation does not abort the running turn", async () => {
+    editorState.set({ currentMapId: store.getCurrent().startMapId });
+    const phaserHost = document.createElement("div");
+    phaserHost.className = "phaser-container";
+    document.body.append(phaserHost);
+    let heldSurface: Parameters<typeof runPiCommand>[1] | null = null;
+    let release!: () => void;
+    const gate = new Promise<void>((resolve) => { release = resolve; });
+    vi.mocked(runPiCommand).mockImplementationOnce(async (command, surface) => {
+      heldSurface = surface;
+      surface.setStatus("열심히 시공 중");
+      await gate;
+      surface.appendBubble("assistant", HELD_RESULT);
+      surface.onRunAudit?.([{ kind: "user", text: command.task }, { kind: "status", text: "held-run-marker" }]);
+      return true;
+    });
+    const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
+    await whenAiChatPanelSettled();
+    typeAndSend(panel, "맵 이름을 숲길로 바꿔줘");
+    await vi.waitFor(() => expect(vi.mocked(runPiCommand).mock.calls.length).toBe(1), SEND_WAIT);
+    const held = heldSurface!;
+    const senderId = held.threadId!;
+    expect(senderId).toBeTruthy();
+    expect(findByTestId(phaserHost as unknown as FakeElement, "ai-canvas-progress")).not.toBeNull();
+    expect((findByTestId(panel, "ai-abort") as unknown as { hidden?: boolean } | null)?.hidden).toBe(false);
+    expect(findByTestId(panel, "ai-status")?.textContent).toBe("열심히 시공 중");
+
+    findByTestId(panel, "ai-new-chat")!.click();
+    // Break: 예전에는 새 대화가 돌던 턴을 중단했다(retireConversationTurn) — 시킨 일이 말없이 멈췄다.
+    expect(held.signal?.aborted).toBe(false);
+    expect(panel.dataset.aiConversationId).not.toBe(senderId);
+    // 공용 겉모양(캔버스 진행 배너·중단 단추·상태 글)은 보이는 스레드의 것만 비춘다.
+    expect(findByTestId(phaserHost as unknown as FakeElement, "ai-canvas-progress")).toBeNull();
+    expect((findByTestId(panel, "ai-abort") as unknown as { hidden?: boolean } | null)?.hidden).toBe(true);
+
+    // 도는 중에 다시 보낸 스레드를 열면 「이전 대화」로 덮지 않고 실행 중 상태·중단 단추·캔버스 진행을 그대로 되살린다.
+    await whenAiChatPanelSettled();
+    await openConversation(panel, senderId);
+    expect(findByTestId(panel, "ai-status")?.textContent).toBe("열심히 시공 중");
+    expect((findByTestId(panel, "ai-abort") as unknown as { hidden?: boolean } | null)?.hidden).toBe(false);
+    expect(findByTestId(phaserHost as unknown as FakeElement, "ai-canvas-progress")).not.toBeNull();
+
+    // 다시 새 대화로 옮긴 뒤 숨은 상태에서 끝낸다.
+    findByTestId(panel, "ai-new-chat")!.click();
+    const finalNewLog = findByTestId(panel, "ai-chat-log")!;
+
+    release();
+    // 결과는 보낸 대화 기록에 저장된다.
+    await waitForSenderResult(senderId);
+    expect(held.signal?.aborted).toBe(false);
+    // 결과 말풍선은 보낸 스레드 로그로 갔다 — 지금 보이는 새 대화 로그에는 없다.
+    expect(findByTestId(panel, "ai-chat-log")).toBe(finalNewLog);
+    expect(finalNewLog.textContent ?? "").not.toContain(HELD_RESULT);
+    phaserHost.remove();
+  });
+
+  it("opening a previous conversation while a turn runs keeps that turn running", async () => {
+    editorState.set({ currentMapId: store.getCurrent().startMapId });
+    const release = holdFirstRun();
+    const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
+    // 부팅 복원이 끝난 뒤에 앞 대화를 남긴다 — 그래야 부팅이 그 대화를 열지 않고 빈 대화로 시작한다.
+    await whenAiChatPanelSettled();
+    const at = new Date().toISOString();
+    const previous: ConversationRecord = {
+      id: "conv_thread_previous", title: "앞 대화", model: "stub-model", savedAt: Date.now(),
+      entries: [{ kind: "user", text: "예전에 시킨 일", at }, { kind: "assistant", text: "예전 답", at }],
+      projectContextKey: conversationScopeKey(store.getProjectIdentity(), store.getCurrent()),
+    };
+    await saveConversation(previous);
+    typeAndSend(panel, "맵 이름을 숲길로 바꿔줘");
+    await vi.waitFor(() => expect(vi.mocked(runPiCommand).mock.calls.length).toBe(1), SEND_WAIT);
+    const held = vi.mocked(runPiCommand).mock.calls[0]![1];
+    const senderId = held.threadId!;
+    expect(senderId).toBeTruthy();
+
+    await openConversation(panel, previous.id);
+    // Break: 예전에는 이전 대화를 열면 돌던 턴이 중단됐다.
+    expect(held.signal?.aborted).toBe(false);
+    expect(panel.dataset.aiConversationId).toBe(previous.id);
+    const previousLog = findByTestId(panel, "ai-chat-log")!;
+    expect(previousLog.textContent ?? "").toContain("예전에 시킨 일");
+
+    release();
+    await waitForSenderResult(senderId);
+    expect(held.signal?.aborted).toBe(false);
+    // 결과는 보낸 대화에 붙는다 — 지금 보이는 앞 대화의 로그·기록으로 새지 않는다.
+    expect(findByTestId(panel, "ai-chat-log")).toBe(previousLog);
+    expect(previousLog.textContent ?? "").not.toContain(HELD_RESULT);
+    expect(hasStatus((await loadConversation(previous.id))?.entries, "held-run-marker")).toBe(false);
+  });
+
+  it("switching back shows the finished thread's bubbles", async () => {
+    editorState.set({ currentMapId: store.getCurrent().startMapId });
+    const release = holdFirstRun();
+    const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
+    await whenAiChatPanelSettled();
+    typeAndSend(panel, "맵 이름을 숲길로 바꿔줘");
+    await vi.waitFor(() => expect(vi.mocked(runPiCommand).mock.calls.length).toBe(1), SEND_WAIT);
+    const senderId = vi.mocked(runPiCommand).mock.calls[0]![1].threadId!;
+    expect(senderId).toBeTruthy();
+    const senderLog = findByTestId(panel, "ai-chat-log")!;
+
+    findByTestId(panel, "ai-new-chat")!.click();
+    expect(findByTestId(panel, "ai-chat-log")).not.toBe(senderLog);
+    release();
+    await waitForSenderResult(senderId);
+    // 숨은 동안 끝났다 — 결과 말풍선은 떨어져 있는 보낸 스레드 로그에 쌓였다.
+    expect(senderLog.textContent ?? "").toContain(HELD_RESULT);
+
+    await openConversation(panel, senderId);
+    expect(panel.dataset.aiConversationId).toBe(senderId);
+    // Break: 다시 열 때 기록에서 새로 그리면 숨은 동안 쌓인 말풍선(기록에 없는 것)이 사라진다 — 같은 스레드 로그를 다시 붙인다.
+    expect(findByTestId(panel, "ai-chat-log")).toBe(senderLog);
+    expect(findByTestId(panel, "ai-chat-log")?.textContent ?? "").toContain(HELD_RESULT);
+  });
+
+  it("two threads on different maps run at the same time", async () => {
+    const mapB = addSecondMap();
+    const mapA = store.getCurrent().startMapId;
+    editorState.set({ currentMapId: mapA });
+    let releaseA!: () => void;
+    let releaseB!: () => void;
+    const gateA = new Promise<void>((resolve) => { releaseA = resolve; });
+    const gateB = new Promise<void>((resolve) => { releaseB = resolve; });
+    vi.mocked(runPiCommand).mockImplementationOnce(async () => { await gateA; return true; });
+    vi.mocked(runPiCommand).mockImplementationOnce(async () => { await gateB; return true; });
+
+    const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
+    await whenAiChatPanelSettled();
+    const threadA = startThreadFor(mapA)!;
+    typeAndSend(panel, "광장에 분수 놓기");
+    await vi.waitFor(() => expect(vi.mocked(runPiCommand).mock.calls.length).toBe(1), SEND_WAIT);
+
+    const threadB = startThreadFor(mapB)!;
+    typeAndSend(panel, "숲길에 표지판 세우기");
+    // 앞 스레드가 아직 붙잡혀 있는 동안 둘째 스레드도 바로 실행된다(다른 맵이므로 동시에 돈다).
+    await vi.waitFor(() => expect(vi.mocked(runPiCommand).mock.calls.length).toBe(2), SEND_WAIT);
+    expect(vi.mocked(runPiCommand).mock.calls[0]?.[0].mapIds).toEqual([mapA]);
+    expect(vi.mocked(runPiCommand).mock.calls[1]?.[0].mapIds).toEqual([mapB]);
+    expect(vi.mocked(runPiCommand).mock.calls[0]?.[1].threadId).toBe(threadA.id);
+    expect(vi.mocked(runPiCommand).mock.calls[1]?.[1].threadId).toBe(threadB.id);
+    expect(mapRunQueue().running().map((ticket) => ticket.mapKey).sort()).toEqual([mapA, mapB].sort());
+
+    releaseA();
+    releaseB();
+    await vi.waitFor(() => expect(mapRunQueue().running()).toHaveLength(0), SEND_WAIT);
+    await whenAiChatPanelSettled();
+  });
+
+  it("same-home threads queue and keep their own results", async () => {
+    const mapA = store.getCurrent().startMapId;
+    editorState.set({ currentMapId: mapA });
+    let releaseA!: () => void;
+    let releaseB!: () => void;
+    const gateA = new Promise<void>((resolve) => { releaseA = resolve; });
+    const gateB = new Promise<void>((resolve) => { releaseB = resolve; });
+    vi.mocked(runPiCommand).mockImplementationOnce(async (command, surface) => {
+      await gateA;
+      surface.appendBubble("assistant", "A 스레드 완료");
+      surface.onRunAudit?.([{ kind: "user", text: command.task }, { kind: "status", text: "marker-same-map-a" }]);
+      return true;
+    });
+    vi.mocked(runPiCommand).mockImplementationOnce(async (command, surface) => {
+      await gateB;
+      surface.appendBubble("assistant", "B 스레드 완료");
+      surface.onRunAudit?.([{ kind: "user", text: command.task }, { kind: "status", text: "marker-same-map-b" }]);
+      return true;
+    });
+
+    const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
+    await whenAiChatPanelSettled();
+    const threadA = startThreadFor(mapA)!;
+    typeAndSend(panel, "광장 분수 시공");
+    await vi.waitFor(() => expect(vi.mocked(runPiCommand).mock.calls.length).toBe(1), SEND_WAIT);
+
+    const threadB = startThreadFor(mapA)!;
+    typeAndSend(panel, "광장 가로등 시공");
+    await vi.waitFor(() => {
+      const ticketB = mapRunQueue().tickets().find((ticket) => ticket.threadId === threadB.id);
+      expect(ticketB).toMatchObject({ status: "waiting", wait: "same-map", mapKey: mapA });
+    }, SEND_WAIT);
+    expect(vi.mocked(runPiCommand).mock.calls.length).toBe(1);
+
+    releaseA();
+    await vi.waitFor(() => expect(vi.mocked(runPiCommand).mock.calls.length).toBe(2), SEND_WAIT);
+    releaseB();
+    await vi.waitFor(() => expect(mapRunQueue().running()).toHaveLength(0), SEND_WAIT);
+    await whenAiChatPanelSettled();
+
+    await vi.waitFor(async () => {
+      const entriesA = (await loadConversation(threadA.id))?.entries;
+      const entriesB = (await loadConversation(threadB.id))?.entries;
+      expect(hasStatus(entriesA, "marker-same-map-a")).toBe(true);
+      expect(hasStatus(entriesA, "marker-same-map-b")).toBe(false);
+      expect(hasStatus(entriesB, "marker-same-map-b")).toBe(true);
+      expect(hasStatus(entriesB, "marker-same-map-a")).toBe(false);
+    }, SEND_WAIT);
+  });
+
+  it("send in a thread uses the thread home, not the viewed map", async () => {
+    const mapB = addSecondMap();
+    const mapA = store.getCurrent().startMapId;
+    const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
+    await whenAiChatPanelSettled();
+    const threadA = startThreadFor(mapA)!;
+    // 스레드는 mapA 를 집으로 삼은 채, 가운데 지도만 mapB 로 옮긴다.
+    editorState.set({ currentMapId: mapB });
+    await send(panel, "이 스레드의 집 맵 다듬기");
+
+    const ticket = mapRunQueue().tickets().find((item) => item.threadId === threadA.id);
+    expect(ticket?.mapKey).toBe(mapA);
+    expect(lastCommand()?.mapIds).toEqual([mapA]);
+    await whenAiChatPanelSettled();
+    const saved = await loadConversation(threadA.id);
+    expect(userEntries(saved?.entries)[0]?.context?.mapId).toBe(mapA);
+  });
+
+  it("send in a thread whose home map is gone uses __project__", async () => {
+    const mapB = addSecondMap();
+    const mapA = store.getCurrent().startMapId;
+    editorState.set({ currentMapId: mapB });
+    const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
+    await whenAiChatPanelSettled();
+    const orphanThread = startThreadFor(mapB)!;
+    // 같은 프로젝트 안에서 집 맵을 지운다(프로젝트 정체성은 그대로).
+    store.update((draft) => {
+      delete draft.maps[mapB];
+      draft.mapTree.children = (draft.mapTree.children ?? []).filter((child) => child.mapId !== mapB);
+    }, { scope: "project", label: "둘째 맵 삭제" });
+    editorState.set({ currentMapId: mapA });
+
+    await send(panel, "사라진 맵 스레드에서 전체 손보기");
+    const ticket = mapRunQueue().tickets().find((item) => item.threadId === orphanThread.id);
+    expect(ticket?.mapKey).toBe("__project__");
+    expect(lastCommand()?.mapIds).toEqual([]);
+  });
+
+  it("same thread send while busy waits inside the thread", async () => {
+    const mapA = store.getCurrent().startMapId;
+    editorState.set({ currentMapId: mapA });
+    let releaseFirst!: () => void;
+    const gate = new Promise<void>((resolve) => { releaseFirst = resolve; });
+    vi.mocked(runPiCommand).mockImplementationOnce(async () => { await gate; return true; });
+    vi.mocked(runPiCommand).mockImplementationOnce(async () => true);
+
+    const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
+    await whenAiChatPanelSettled();
+    const threadA = startThreadFor(mapA)!;
+    typeAndSend(panel, "첫 번째 요청");
+    await vi.waitFor(() => expect(vi.mocked(runPiCommand).mock.calls.length).toBe(1), SEND_WAIT);
+
+    typeAndSend(panel, "두 번째 요청");
+    expect(vi.mocked(runPiCommand).mock.calls.length).toBe(1);
+    expect(findByTestId(panel, "ai-pending-queue")?.textContent ?? "").toContain("기다리는 메시지 1개");
+
+    releaseFirst();
+    await vi.waitFor(() => expect(vi.mocked(runPiCommand).mock.calls.length).toBe(2), SEND_WAIT);
+    expect(vi.mocked(runPiCommand).mock.calls[1]?.[0].task).toBe("두 번째 요청");
+    expect(vi.mocked(runPiCommand).mock.calls[1]?.[1].threadId).toBe(threadA.id);
+    await vi.waitFor(() => expect((findByTestId(panel, "ai-abort") as unknown as { hidden?: boolean } | null)?.hidden).toBe(true), SEND_WAIT);
+  });
+
+  it("typed answer in another thread leaves the card open", async () => {
+    const mapB = addSecondMap();
+    const mapA = store.getCurrent().startMapId;
+    editorState.set({ currentMapId: mapA });
+    let decisionAnswer: boolean | null = null;
+    vi.mocked(runPiCommand).mockImplementationOnce(async (_command, surface) => {
+      decisionAnswer = await requestAssistantDecision(surface, { title: "맵 비우기", message: "정말 비울까요?" });
+      return true;
+    });
+    vi.mocked(runPiCommand).mockImplementationOnce(async () => true);
+
+    const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
+    await whenAiChatPanelSettled();
+    const threadA = startThreadFor(mapA)!;
+    typeAndSend(panel, "광장 비워줘");
+    await vi.waitFor(() => expect(openAssistantDecisions()).toHaveLength(1), SEND_WAIT);
+    expect(openAssistantDecisions()[0]).toMatchObject({ title: "맵 비우기", runKey: mapA, threadId: threadA.id });
+
+    // 다른 맵 스레드 B 에서 「예」를 보내면 A 의 카드는 그대로 열려 있고 B 는 새 실행으로 돈다.
+    const threadB = startThreadFor(mapB)!;
+    await send(panel, "예");
+    expect(vi.mocked(runPiCommand).mock.calls.length).toBe(2);
+    expect(vi.mocked(runPiCommand).mock.calls[1]?.[0].task).toBe("예");
+    expect(vi.mocked(runPiCommand).mock.calls[1]?.[1].threadId).toBe(threadB.id);
+    expect(openAssistantDecisions()).toHaveLength(1);
+    expect(decisionAnswer).toBeNull();
+
+    // 다시 스레드 A 로 돌아와 「예」를 보내면 그때 A 의 카드가 닫힌다.
+    await openThread(threadA.id);
+    typeAndSend(panel, "예");
+    await vi.waitFor(() => expect(decisionAnswer).toBe(true), SEND_WAIT);
+    expect(openAssistantDecisions()).toHaveLength(0);
+    await whenAiChatPanelSettled();
+  });
+
+  it("project switch aborts every running thread", async () => {
+    const mapB = addSecondMap();
+    const mapA = store.getCurrent().startMapId;
+    editorState.set({ currentMapId: mapA });
+    let signalA: AbortSignal | undefined;
+    let signalB: AbortSignal | undefined;
+    vi.mocked(runPiCommand).mockImplementationOnce(async (_command, surface) => {
+      signalA = surface.signal;
+      await new Promise<void>((resolve) => { surface.signal?.addEventListener("abort", () => resolve(), { once: true }); });
+      return false;
+    });
+    vi.mocked(runPiCommand).mockImplementationOnce(async (_command, surface) => {
+      signalB = surface.signal;
+      await new Promise<void>((resolve) => { surface.signal?.addEventListener("abort", () => resolve(), { once: true }); });
+      return false;
+    });
+
+    const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
+    await whenAiChatPanelSettled();
+    const threadA = startThreadFor(mapA)!;
+    typeAndSend(panel, "광장 다듬기");
+    await vi.waitFor(() => expect(vi.mocked(runPiCommand).mock.calls.length).toBe(1), SEND_WAIT);
+    const threadB = startThreadFor(mapB)!;
+    typeAndSend(panel, "숲길 다듬기");
+    await vi.waitFor(() => expect(vi.mocked(runPiCommand).mock.calls.length).toBe(2), SEND_WAIT);
+
+    expect(signalA?.aborted).toBe(false);
+    expect(signalB?.aborted).toBe(false);
+
+    store.replaceProject(createBlankProject());
+    expect(signalA?.aborted).toBe(true);
+    expect(signalB?.aborted).toBe(true);
+    await vi.waitFor(() => {
+      const ticketA = mapRunQueue().tickets().find((item) => item.threadId === threadA.id);
+      const ticketB = mapRunQueue().tickets().find((item) => item.threadId === threadB.id);
+      expect(ticketA?.status).toBe("cancelled");
+      expect(ticketB?.status).toBe("cancelled");
+    }, SEND_WAIT);
+    await whenAiChatPanelSettled();
+  });
+
+  it("each running thread persists its own in-flight marker", async () => {
+    const mapB = addSecondMap();
+    const mapA = store.getCurrent().startMapId;
+    editorState.set({ currentMapId: mapA });
+    let releaseA!: () => void;
+    let releaseB!: () => void;
+    const gateA = new Promise<void>((resolve) => { releaseA = resolve; });
+    const gateB = new Promise<void>((resolve) => { releaseB = resolve; });
+    vi.mocked(runPiCommand).mockImplementationOnce(async () => { await gateA; return true; });
+    vi.mocked(runPiCommand).mockImplementationOnce(async () => { await gateB; return true; });
+
+    const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
+    await whenAiChatPanelSettled();
+    const threadA = startThreadFor(mapA)!;
+    typeAndSend(panel, "광장 꾸미기");
+    await vi.waitFor(() => expect(vi.mocked(runPiCommand).mock.calls.length).toBe(1), SEND_WAIT);
+
+    const threadB = startThreadFor(mapB)!;
+    typeAndSend(panel, "숲길 꾸미기");
+    await vi.waitFor(() => expect(vi.mocked(runPiCommand).mock.calls.length).toBe(2), SEND_WAIT);
+    await whenAiChatPanelSettled();
+
+    await vi.waitFor(async () => {
+      const entriesA = (await loadConversation(threadA.id))?.entries ?? [];
+      const entriesB = (await loadConversation(threadB.id))?.entries ?? [];
+      expect(userEntries(entriesA).some((entry) => entry.text === "광장 꾸미기" && entry.context?.mapId === mapA)).toBe(true);
+      expect(entriesA.some((entry) => entry.kind === "status" && entry.text.startsWith(PI_RUN_IN_FLIGHT))).toBe(true);
+      expect(userEntries(entriesB).some((entry) => entry.text === "숲길 꾸미기" && entry.context?.mapId === mapB)).toBe(true);
+      expect(entriesB.some((entry) => entry.kind === "status" && entry.text.startsWith(PI_RUN_IN_FLIGHT))).toBe(true);
+    }, SEND_WAIT);
+
+    releaseA();
+    releaseB();
+    await vi.waitFor(() => expect(mapRunQueue().running()).toHaveLength(0), SEND_WAIT);
+    await whenAiChatPanelSettled();
+  });
+
+  it("openAiThread switches the viewed thread", async () => {
+    const mapB = addSecondMap();
+    const mapA = store.getCurrent().startMapId;
+    const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
+    await whenAiChatPanelSettled();
+    const threadA = startThreadFor(mapA)!;
+    await send(panel, "광장 분수 놓기");
+    const threadB = startThreadFor(mapB)!;
+    expect(panel.dataset.aiConversationId).toBe(threadB.id);
+
+    expect(openAiThread(threadA.id)).toBe(true);
+    expect(panel.dataset.aiConversationId).toBe(threadA.id);
+    expect(editorState.get().currentMapId).toBe(mapA);
   });
 });

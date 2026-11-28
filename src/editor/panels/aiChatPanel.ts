@@ -4,10 +4,11 @@ import { applyAutoPick, collectProviderRoutes, currentProviderId } from "./aiAut
 import { decideResumeProvider } from "./aiResumeProvider";
 import { providerLimitedUntil } from "@/ai/providerLimits";
 import type { ActivityVisual } from "@/ai/activityVisual";
-import { conversationScroll, followConversationLog } from "./aiConversationScroll";
-import { startAiCanvasProgress, type AiCanvasProgress } from "@/editor/aiCanvasProgress";
+import { followConversationLog } from "./aiConversationScroll";
+import { canvasProgressStageOfEvent, startAiCanvasProgress, type AiCanvasProgress } from "@/editor/aiCanvasProgress";
+import { defaultYieldToUi } from "@/ai/yieldToUi";
 import { createAiLiveStatus } from "@/editor/panels/aiLiveStatus";
-import { createAiRunStream, type AiRunStream } from "@/editor/panels/aiRunStream";
+import { createAiRunStream } from "@/editor/panels/aiRunStream";
 import { selectEditorMap } from "@/editor/mapSelection";
 import { withAssistantViewTransition } from "@/editor/assistantViewSwitch";
 import { createAiReferenceView } from "@/editor/aiReferenceView";
@@ -39,7 +40,7 @@ import {
   undoMapEdit,
   applyProjectWithHistory,
 } from "@/editor/mapEditHistory";
-import { createChangeSummaryCard, type ChangeItem, type ChangeItemKind } from "@/editor/panels/aiChangeSummaryCard";
+import { createChangeSummaryCard, type ChangeItem, type ChangeItemKind, type ChangeUndoDeps } from "@/editor/panels/aiChangeSummaryCard";
 import { createCreationFeed, type CreationFeed } from "@/editor/panels/aiCreationCards";
 import { changeItemThumbnail } from "@/editor/panels/aiChangeThumbnails";
 import { announceAiPlacement } from "@/editor/aiPlacementPop";
@@ -132,12 +133,10 @@ import { warmApplyCaches } from "@/editor/tools/applyChangesetToStore";
 import { createTurnTiming, type TurnTimingRecorder } from "@/ai/turnTiming";
 import { combineDiffs } from "@/project/projectCommitLog";
 import { el } from "@/util/dom";
-import { mapRunQueue, type MapRunRegion, type MapRunTicket } from "@/editor/aiMapRunQueue";
-import { blockingAssistantDecisions, readDecisionAnswer } from "./aiDecisionPrompt";
-import { createMapRunCard, type MapRunCard } from "./aiMapRunCard";
+import { MAP_RUN_CONCURRENCY, mapRunQueue, mapRunRegionsOverlap, type MapRunRegion, type MapRunTicket } from "@/editor/aiMapRunQueue";
+import { blockingAssistantDecisions, openAssistantDecisions, readDecisionAnswer } from "./aiDecisionPrompt";
 import { createFeatureChecklistView } from "./aiFeatureChecklist";
 import { FEATURE_POLISH_DEFAULT, FEATURE_POLISH_TOOLS } from "@/ai/piAgent/featureReview";
-import { sideThreads } from "./aiSideThreads";
 import { isGenrePresetBriefRequest } from "@/ai/genrePresetBrief";
 import { genId } from "@/util/id";
 import { createPendingWorkTracker } from "@/util/pendingWork";
@@ -155,10 +154,13 @@ import { getEditorMapViewport } from "@/editor/editorMapViewport";
 import {
   conversationScopeKey,
   deriveTitle,
+  loadConversation,
+  loadConversationForScope,
   loadLatestConversationForScope,
   saveConversation,
   type ConversationRecord,
 } from "@/ai/conversationStore";
+import { isConversationMapIndex, storedHomeMapId } from "@/ai/mapConversationStore";
 import { noteAiChangeUndone } from "@/ai/preferenceSignals";
 import type { AuditEntry } from "@/ai/assistantSession";
 import type { ConversationTurnContext } from "@/ai/conversationTurnContext";
@@ -232,11 +234,10 @@ import {
 } from "./aiPanelLayout";
 import { narrateAiActivity } from "@/editor/aiActivityNarration";
 import { formatAiRunningStatus, formatToolActivityLine, renderWorkPlanChecklist, renderRunOutcome, type AutonomousRunBudget } from "./aiChatRenderers";
-import type { RunOutcome } from "@/ai/runOutcome";
 import { closeWorkPlanBook, openWorkPlanBook, updateWorkPlanBook } from "./aiWorkPlanModal";
-import {
-  createConversationLogHost,
-} from "./aiConversationLog";
+import type { AiBubbleRole, ConversationLogHost } from "./aiConversationLog";
+import { createAiThread, isBlankIdleThread, type AiThread, type AiThreadHooks, type AiThreadInit } from "./aiThread";
+import { decidedThreadHomeMapId } from "@/ai/threadHome";
 import { anchoredPopupPosition } from "./popupPosition";
 import { createProposalHost, setAssistantMessageBadge } from "./aiProposalCard";
 import { changeChipsWithAreas, type ChangePreviewInput } from "./aiChangePreview";
@@ -412,6 +413,10 @@ export interface AiChatPanelOptions {
 
 let cleanupAiAssistBridge: (() => void) | null = null;
 let activeAiChatPanelCleanup: (() => void) | null = null;
+let activePanelThreads: {
+  readonly startThreadFor: (homeMapId: string | null) => AiThread;
+  readonly openThread: (id: string) => Promise<void>;
+} | null = null;
 // 패널이 띄운 비동기 저장·복원 작업. 대화 기록이 IndexedDB 로 가면서 «렌더 직후» 에는 아직 복원이
 // 안 끝나 있다 — 테스트·헤드리스 하네스는 이걸로 정착을 기다린다.
 const panelPendingWork = createPendingWorkTracker();
@@ -447,9 +452,20 @@ export function whenAiChatPanelSettled(): Promise<void> {
   return panelPendingWork.settled();
 }
 
+/** 마운트된 조수 창에서 `homeMapId`(null = 게임 전체)를 집으로 하는 새 스레드를 연다. */
+export function startThreadFor(homeMapId: string | null): AiThread | null {
+  return activePanelThreads?.startThreadFor(homeMapId) ?? null;
+}
+
+/** 마운트된 조수 창에서 지정한 스레드(대화 id)를 연다. */
+export function openThread(id: string): Promise<void> {
+  return activePanelThreads ? activePanelThreads.openThread(id) : Promise.resolve();
+}
+
 export function teardownAiChatPanel(): void {
   const cleanup = activeAiChatPanelCleanup;
   activeAiChatPanelCleanup = null;
+  activePanelThreads = null;
   cleanup?.();
   cleanupAiAssistBridge?.();
   cleanupAiAssistBridge = null;
@@ -476,25 +492,167 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     const timer = globalThis.setTimeout(callback, delayMs);
     return () => globalThis.clearTimeout(timer);
   });
-  const controller: ChatController = { session: null, auditHistory: [], statusTimeline: [] };
+  const initialProjectIdentity = store.getProjectIdentity();
+  const currentProjectContextKey = conversationScopeKey(initialProjectIdentity, store.getCurrent());
+  // ── 스레드 ──
+  // 창은 스레드(= 저장된 대화) 여러 개를 함께 들고, 그중 하나(viewed)를 보여 준다. 대화에 딸린 상태는 전부 스레드에 있다(aiThread.ts).
+  // 스레드를 바꾸는 것은 보여 주기만 바꾼다 — 숨은 스레드의 턴은 계속 돌고 말풍선은 그 스레드 로그에 쌓인다.
+  // 창 전체 겉모양(상태 글·중단 단추·패널 클래스·작업 스트림 자리)은 보이는 스레드일 때만 바꾼다.
+  const threads = new Map<string, AiThread>();
+  const threadHooks: AiThreadHooks = {
+    // 행 앞 맵 칩 — 툴 인자/결과의 좌표를 현재 프로젝트에서 잘라 그린다(제안서 「show the work」).
+    renderChip: (name, args, result) => {
+      const region = regionFromToolCall(args, result);
+      if (!region) return null;
+      const project = store.getCurrent();
+      const argMapId = typeof args?.mapId === "string" ? args.mapId : null;
+      const mapId = argMapId && project.maps[argMapId] ? argMapId : (mapContext().mapId ?? project.startMapId);
+      if (!mapId || !project.maps[mapId]) return null;
+      return renderMapChip({ project, mapId, region, icon: toolIconKey(name) });
+    },
+    // Live tool rows go into the request's inline receipt — 그 스레드의 작업 카드다. Historical tool rows
+    // remain available through the existing activity/conversation records.
+    workSink: (thread) => ({
+      appendToolEntry: (entry, meta) => {
+        if (meta.live) ensureWorkCard(thread).appendStep(entry);
+      },
+      noteReadOnlyTool: (_name, live) => {
+        if (live) ensureWorkCard(thread).noteReadOnly();
+      },
+      appendCard: (card) => {
+        ensureWorkCard(thread).attachElement(card);
+      },
+    }),
+    onStartScreenRemoved: () => syncGlassIdle(),
+  };
+  const newThread = (init: AiThreadInit): AiThread => {
+    const thread = createAiThread(init, threadHooks);
+    threads.set(thread.id, thread);
+    return thread;
+  };
+  // 이 패널(대화 세션) 전체를 하나의 기록으로 저장할 id — 매 턴 끝에 누적 감사 로그를 저장한다.
+  // '새 대화' 는 새 스레드를 만들고, 부팅 복원(패널 조립 끝의 restoreLatestForBoot)은 이어받은 대화의 스레드로 바꾼다.
+  // 스레드의 scope 는 이 대화가 속한 프로젝트다. 저장 시점의 store 를 다시 읽으면, 프로젝트를 바꾼 직후 저장되는
+  // 이전 대화가 **새 프로젝트 키로** 기록돼 다음 부팅에서 남의 프로젝트에 복원된다.
+  let viewed: AiThread = newThread({ id: genId("conv"), scope: currentProjectContextKey, homeMapId: null, homeDecided: false });
+  /** 공용 팀 활동 버스(teamActivity)를 쓰는 앞 실행 스레드 하나 — 나머지 동시·대기 스레드는 background 보드로 간다. */
+  let teamBusOwner: AiThread | null = null;
+  const scopeOf = (thread: AiThread): string =>
+    thread.scope ?? conversationScopeKey(store.getProjectIdentity(), store.getCurrent());
+  /** 스레드가 대기열(aiMapRunQueue)에 올려 둔 표를 취소한다. 전환·해제(`immediateRelease`)에서는 슬롯도 바로 놓아 표를 `cancelled` 로 마친다. */
+  const cancelThreadTickets = (thread: AiThread, immediateRelease = false): void => {
+    const queue = mapRunQueue();
+    const ids = [...thread.ticketIds];
+    const releases = [...thread.ticketReleases.values()];
+    thread.ticketIds.clear();
+    thread.ticketReleases.clear();
+    for (const id of ids) queue.cancel(id);
+    if (immediateRelease) {
+      for (const release of releases) release();
+    }
+  };
+  /** 캔버스 진행 배너(`.phaser-container > [data-testid="ai-canvas-progress"]`)는 공용 겉모양이다 — 보이는 스레드 것만 실제로 건다. */
+  let mountedCanvasProgress: { owner: AiCanvasProgress; handle: AiCanvasProgress } | null = null;
+  const remountCanvasProgress = new WeakMap<AiCanvasProgress, () => void>();
+  const startThreadCanvasProgress = (thread: AiThread, instruction: string): AiCanvasProgress => {
+    thread.canvasProgress?.finish();
+    let stageText = "요청을 읽고 있어요";
+    let finished = false;
+    let wrapper!: AiCanvasProgress;
+    const mountIfViewed = (): void => {
+      if (finished || disposed || thread !== viewed || thread.canvasProgress !== wrapper) return;
+      if (mountedCanvasProgress?.owner === wrapper) return;
+      mountedCanvasProgress?.handle.finish();
+      const handle = startAiCanvasProgress(instruction);
+      handle.status(stageText);
+      mountedCanvasProgress = { owner: wrapper, handle };
+    };
+    const unmountIfMounted = (): void => {
+      if (mountedCanvasProgress?.owner !== wrapper) return;
+      mountedCanvasProgress.handle.finish();
+      mountedCanvasProgress = null;
+    };
+    wrapper = {
+      status(text) {
+        if (finished) return;
+        stageText = text;
+        if (mountedCanvasProgress?.owner === wrapper) mountedCanvasProgress.handle.status(text);
+      },
+      event(raw) {
+        if (finished) return;
+        const next = canvasProgressStageOfEvent(raw);
+        if (next !== null) stageText = next;
+        if (mountedCanvasProgress?.owner === wrapper) mountedCanvasProgress.handle.event(raw);
+      },
+      async paint() {
+        if (mountedCanvasProgress?.owner === wrapper) await mountedCanvasProgress.handle.paint();
+        else await defaultYieldToUi();
+      },
+      finish() {
+        if (finished) return;
+        finished = true;
+        unmountIfMounted();
+      },
+    };
+    remountCanvasProgress.set(wrapper, mountIfViewed);
+    thread.canvasProgress = wrapper;
+    mountIfViewed();
+    return wrapper;
+  };
+  const syncViewedCanvasProgress = (): void => {
+    const active = viewed.canvasProgress;
+    if (mountedCanvasProgress?.owner === active) return;
+    mountedCanvasProgress?.handle.finish();
+    mountedCanvasProgress = null;
+    if (active) remountCanvasProgress.get(active)?.();
+  };
+  /** 옛 세션 경로(executeTurn) 턴을 낸 스레드 — 그 턴의 늦은 정산도 그 스레드에 붙는다. 없으면 보이는 스레드. */
+  let legacyOwner: AiThread | null = null;
+  const legacyThread = (): AiThread => legacyOwner ?? viewed;
+  /** 옛 세션 경로·제안 카드가 쥐는 컨트롤러 — 그 턴의 스레드(없으면 보이는 스레드)의 것을 그때그때 가리킨다. */
+  const legacyController: ChatController = {
+    get session() { return legacyThread().controller.session; },
+    set session(value) { legacyThread().controller.session = value; },
+    get auditHistory() { return legacyThread().controller.auditHistory; },
+    set auditHistory(value) { legacyThread().controller.auditHistory = value; },
+    get statusTimeline() { return legacyThread().controller.statusTimeline; },
+    set statusTimeline(value) { legacyThread().controller.statusTimeline = value; },
+  };
+  const threadEntries = (thread: AiThread): AuditEntry[] =>
+    [...thread.controller.auditHistory, ...(thread.controller.session?.getAuditEntries() ?? [])];
+  /** 저장할 항목 — 같은 스레드에서 아직 도는 앞 턴의 꼬리(사용자 말·«실행 중» 표지)를 지킨다(#5188-4). */
+  const threadEntriesWithPending = (thread: AiThread, base: readonly AuditEntry[] = threadEntries(thread)): AuditEntry[] => {
+    let all = [...base];
+    for (const compose of thread.pendingTails) all = compose(all);
+    return all;
+  };
+  const setThreadBusy = (thread: AiThread, value: boolean): void => {
+    thread.turnBusy = value;
+    if (!value) {
+      for (const resolve of thread.idleWaiters) resolve();
+      // 조수 턴이 끝났다 — 적용 차례를 기다리던 바로 깔기 주문을 깨운다.
+      stampOrderQueue().pokeGate();
+    }
+  };
+  const anyThreadBusy = (): boolean => [...threads.values()].some((thread) => thread.turnBusy) || viewed.turnBusy;
   const outcomeSlot = el("div");
   /** Pi 경로(2026-09-10 이후 기본)가 종료 4축을 남긴다. 세션 경로는 getRunOutcome 이 계속 소유한다 — 마지막 게시가 이긴다. */
-  let piRunOutcome: RunOutcome | null = null;
   const refreshRunOutcome = (): void => {
-    const outcome = piRunOutcome ?? controller.session?.getRunOutcome() ?? null;
+    const outcome = viewed.piRunOutcome ?? viewed.controller.session?.getRunOutcome() ?? null;
     outcomeSlot.replaceChildren(...(outcome ? [renderRunOutcome(outcome)] : []));
   };
   let refreshAcceptanceMenus: () => void = () => {};
   const stickyChecklist = createAiStickyChecklist({
     onWithdraw: withdrawAiRequirement,
     onReviewApproach: checkId => {
-      if (disposed || turnBusy || !controller.session) return null;
-      controller.session.refreshAcceptance(store.getCurrent());
-      return controller.session.previewApproachCorrection(checkId);
+      const session = viewed.controller.session;
+      if (disposed || viewed.turnBusy || !session) return null;
+      session.refreshAcceptance(store.getCurrent());
+      return session.previewApproachCorrection(checkId);
     },
     onConfirmApproach: preview => {
-      if (disposed || turnBusy || !controller.session) return false;
-      const session = controller.session;
+      const session = viewed.controller.session;
+      if (disposed || viewed.turnBusy || !session) return false;
       session.refreshAcceptance(store.getCurrent());
       const accepted = session.confirmApproachCorrection(preview);
       stickyChecklist.update(session.getAcceptanceSnapshot());
@@ -509,10 +667,6 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     },
   });
   let disposed = false;
-  let canvasProgress: AiCanvasProgress | null = null;
-  let liveStatus: AiRunStream | null = null;
-  let creationFeed: CreationFeed | null = null;
-  let creationFeedRelease: (() => void) | null = null;
   // 조수 첫 전송이 타일셋·자산 전체를 직렬화·해시하느라 메인 스레드를 수 초 멈추지 않게, 미리 만든다.
   // 예약은 하나만 둔다 — 스토어 통지가 몰려도 한가한 틈에 한 번 돈다.
   // 부팅 때는 하지 않는다 — 사용자가 입력창을 처음 누르거나 칠 때 시작한다(heavyWireWarmupArmed). 2026-11-26 실측(데스크톱, 빈 새 프로젝트):
@@ -540,14 +694,6 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       });
     });
   };
-  const initialProjectIdentity = store.getProjectIdentity();
-  const currentProjectContextKey = conversationScopeKey(initialProjectIdentity, store.getCurrent());
-  // 이 패널(대화 세션) 전체를 하나의 기록으로 저장할 id — 매 턴 끝에 누적 감사 로그를 저장한다.
-  // '새 대화' 시 재발급되고, 부팅 복원(패널 조립 끝의 restoreLatestForBoot)이 이어받은 대화의 id 로 바꾼다.
-  let conversationId = genId("conv");
-  // 이 대화가 속한 프로젝트. 저장 시점의 store 를 다시 읽으면, 프로젝트를 바꾼 직후 저장되는
-  // 이전 대화가 **새 프로젝트 키로** 기록돼 다음 부팅에서 남의 프로젝트에 복원된다.
-  let conversationScope = currentProjectContextKey;
   // 프로젝트 전환 리셋은 저장 범위 키가 아니라 런타임 identity id로 판정한다. 같은 모양의 새
   // 로컬 프로젝트는 scope가 같아도 새 identity를 발급받으므로 반드시 대화를 갈아야 한다.
   let projectIdentityId = initialProjectIdentity.id;
@@ -560,30 +706,31 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   // 캡처한 id/scope를 지정할 때는 같은 시점의 entries도 반드시 함께 넘겨 대화 간 오염을 막는다.
   // 저장 공간 고갈 안내는 패널 수명 동안 한 번 — 매 툴콜마다 저장하므로 그대로 두면 토스트가 쏟아진다.
   let storageFailureToasted = false;
+  // 대상을 안 주면 보이는 스레드(옛 세션 경로 턴이 돌면 그 턴의 스레드)를 저장한다 — 그 스레드에서 도는 앞 턴의 꼬리(사용자 말·«실행 중» 표지)도 함께.
   const persistConversation = (target?: ConversationPersistTarget): void => {
-    const owner = controller.session;
+    const savedFrom = legacyThread();
+    const owner = savedFrom.controller.session;
     const operation = owner?.getRunOperation();
-    const id = target?.id ?? conversationId;
-    const entries = target
-      ? [...target.entries]
-      : [...controller.auditHistory, ...(controller.session?.getAuditEntries() ?? [])];
+    const id = target?.id ?? savedFrom.id;
+    const scope = target?.scope ?? scopeOf(savedFrom);
+    const entries = target ? [...target.entries] : threadEntriesWithPending(savedFrom);
     if (entries.length === 0) return;
     // saveConversation 은 던지지 않는다(실측 2026-09-03: localStorage quota 예외가 툴콜 스트리밍 도중
     // 여기서 터져 「오류: Failed to execute 'setItem' …」 말풍선과 함께 턴이 끊겼다). 최신 1건도 못
     // 남긴 완전 실패만 사용자에게 알린다 — 조용히 메모리에만 남으면 새로 고친 뒤 대화가 사라진 이유를 모른다.
     void panelPendingWork.track(
       saveConversation({
-        id: target?.id ?? conversationId,
+        id,
         title: deriveTitle(entries),
         model: loadAiConfig().model,
         savedAt: Date.now(),
         entries: [...entries],
-        projectContextKey: target?.scope ?? conversationScope,
+        projectContextKey: scope,
       }).then((outcome) => {
         // IndexedDB 가 있는 브라우저인데 거기 남지 않았다 — 새로 고치면 사라진다는 사실을 한 번 알린다.
         // IndexedDB 자체가 없는 환경(Node 테스트)은 알릴 곳도, 잃을 것도 없다.
         const lostOnReload = !outcome.ok || (!outcome.durable && typeof indexedDB !== "undefined");
-        if (disposed || conversationId !== id || controller.session !== owner || owner?.getRunOperation() !== operation) {
+        if (disposed || viewed !== savedFrom || savedFrom.id !== id || savedFrom.controller.session !== owner || owner?.getRunOperation() !== operation) {
           if (lostOnReload) console.warn("[aiConversation] Retired owner's conversation could not be persisted", id);
           return;
         }
@@ -595,43 +742,9 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     );
     refreshExportButton();
   };
-  /**
-   * 실행 하나가 붙는 대화 — 보낸 순간의 대화(컨트롤러·id·범위)와 그 기록 배열을 붙잡는다.
-   * 왜: 실행 결과(감사 행·저장)를 «끝날 때 열린» 대화에 붙이면, 그 사이 대화를 바꾼 경우 결과가 새 대화로 새고
-   * 보낸 대화에서는 빠졌다. 열려 있는 동안은 지금 배열을 따라가고(되감기·복원이 배열을 갈아 끼운다), 닫힌 뒤에는 마지막 배열에 남긴다.
-   */
-  interface TurnConversation {
-    readonly id: string;
-    readonly scope: string;
-    /** 이 실행의 감사 행을 붙일 기록 배열. */
-    readonly history: () => AuditEntry[];
-    /** 저장할 전체 항목 — 기록 + 이 대화가 열려 있던 동안의 세션 항목. */
-    readonly entries: () => AuditEntry[];
-    /** entries() + 같은 대화에서 아직 도는 앞 턴의 꼬리(사용자 말·«실행 중» 표지) — 배경 실행의 저장은 이것을 쓴다. */
-    readonly entriesWithPending: () => AuditEntry[];
-  }
-  /**
-   * 도는 앞 턴(runPiTurn)이 아직 기록 배열에 넣지 않은 꼬리 — 사용자 말과 «실행 중» 표지(#5188-4)는 그 턴의 저장에만 덧붙는다.
-   * 같은 대화의 배경 실행이 저장하면서 이것을 빼면, 앞 턴이 끝나기 전 앱이 꺼졌을 때 그 요청과 이어 하기 표지가 사라진다.
-   */
-  const pendingTurnTails = new Set<{ readonly id: string; readonly compose: (entries: readonly AuditEntry[]) => AuditEntry[] }>();
-  const captureTurnConversation = (): TurnConversation => {
-    const owner = controller, id = conversationId, scope = conversationScope;
-    let history = owner.auditHistory;
-    let sessionTail: readonly AuditEntry[] = owner.session?.getAuditEntries() ?? [];
-    const sync = (): void => {
-      if (conversationId !== id || conversationScope !== scope) return;
-      history = owner.auditHistory;
-      sessionTail = owner.session?.getAuditEntries() ?? [];
-    };
-    const entries = (): AuditEntry[] => { sync(); return [...history, ...sessionTail]; };
-    const entriesWithPending = (): AuditEntry[] => {
-      let all = entries();
-      for (const pending of pendingTurnTails) if (pending.id === id) all = pending.compose(all);
-      return all;
-    };
-    return { id, scope, history: () => { sync(); return history; }, entries, entriesWithPending };
-  };
+  /** 스레드 하나를 그 스레드의 id·범위로 저장한다(도는 앞 턴의 꼬리 포함). */
+  const persistThread = (thread: AiThread): void =>
+    persistConversation({ id: thread.id, scope: scopeOf(thread), entries: threadEntriesWithPending(thread) });
   /** 보낸 맵의 문맥 — 대화의 집 맵(threadHomeMapId)이 첫 사용자 글에서 읽는다. */
   const turnMapContext = (runMapId: string | null): ConversationTurnContext => ({ mapId: runMapId, mapName: runMapId ? store.getCurrent().maps[runMapId]?.name ?? null : null });
   /** Pi 실행 기록(activityLog)의 사용자 줄은 맵 문맥이 없다 — 보낸 맵 문맥을 싣는다. */
@@ -644,19 +757,21 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     dataset: { testid: "ai-status", statusTone: "idle" },
   });
   // 상태 배지 전이를 타임라인에 기록한다(결함 ⑬) — 적용 실패 같은 멈춤을 로그 export로 진단한다.
-  const setStatus = (text: string, record = true): void => {
-    canvasProgress?.status(text);
-    liveStatus?.status(text);
+  // 스레드의 것(캔버스 카드·작업 스트림·작업 카드·상태 타임라인)은 언제나, 창의 상태 글·다리·스튜디오·데크는 보이는 스레드일 때만.
+  const setStatusFor = (thread: AiThread, text: string, record = true): void => {
+    thread.canvasProgress?.status(text);
+    thread.liveStatus?.status(text);
+    thread.lastStatus = text;
+    if (thread.turnBusy) thread.workCard?.setStatusLine?.(text);
+    if (record) thread.controller.statusTimeline.push({ at: new Date().toISOString(), status: text });
+    if (thread !== viewed) return;
     status.textContent = text;
     status.dataset.statusTone = statusToneOf(text);
     setAiBridgeLastStatus(text);
     studioShell?.setStatus(text);
-    if (turnBusy) workCard?.setStatusLine?.(text);
     syncDeckState();
-    if (record) controller.statusTimeline.push({ at: new Date().toISOString(), status: text });
   };
-  const log = el("div", { class: "ai-chat-log", attrs: { tabindex: "0", role: "region", "aria-label": "조수 대화" }, dataset: { testid: "ai-chat-log", editorNavigationOwner: "true" } });
-  const logScroll = conversationScroll(log);
+  const setStatus = (text: string, record = true): void => setStatusFor(viewed, text, record);
   let panelRoot: HTMLElement | null = null;
   let studioShell: StudioShell | null = null;
   const studioToolLines: string[] = [];
@@ -667,13 +782,11 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   // .ai-chat-log 엘리먼트가 실제로 들어 있다.
   const syncConversationState = (): void => {
     if (!panelRoot) return;
-    panelRoot.dataset.aiConversation = log.childElementCount > 0 ? "active" : "empty";
-    panelRoot.dataset.aiConversationId = conversationId;
+    panelRoot.dataset.aiConversation = viewed.log.childElementCount > 0 ? "active" : "empty";
+    panelRoot.dataset.aiConversationId = viewed.id;
   };
   // 변경 0건 알림 전용 호스트 — 쓰기가 있는 턴은 승인 없이 바로 적용되므로 결정 카드·핀·모달이 없다.
   const proposalNoticeHost = el("div", { class: "ai-proposal-notice-host" });
-  let turnBusy = false;
-  const idleWaiters = new Set<() => void>();
   // 전송 버튼은 "보낼 것이 있고 한가할 때"만 준버된 상태로 보이며, 이전엔 turnBusy 만 보서
   // 보낼 게 없을 때도 흔함 없이 활성이었고, 눌러도 send() 가 `if (!text) return` 으로
   // 조용하게 끝나 아무 피드백도 없었다.
@@ -692,8 +805,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     // 같은 맵이면 앞 실행이 끝난 뒤. 예전에는 여기서 버튼을 잠갔고 두 번째 요청은 버려졌다.
     sendButton.disabled = false;
     sendButton.classList.toggle("is-not-ready", empty && !stamp);
-    sendButton.classList.toggle("is-queueing", turnBusy && !stamp);
-    sendButton.title = turnBusy && !stamp ? "보내면 맵별 대기열에 들어가요" : "보낼 지시를 입력하세요";
+    sendButton.classList.toggle("is-queueing", viewed.turnBusy && !stamp);
+    sendButton.title = viewed.turnBusy && !stamp ? "보내면 맵별 대기열에 들어가요" : "보낼 지시를 입력하세요";
     sendButton.setAttribute("aria-disabled", String(empty && !stamp));
   };
   let runningProgress: { startedAt: number; toolCount: number } | null = null;
@@ -710,29 +823,49 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   const pendingActivitySwaps: PendingActivitySwap[] = [];
   // Request-local receipt: progress and changes stay inside the left conversation.
   // Empty read-only receipts disappear when the turn finishes.
-  let workCard: AiWorkCard | null = null;
-  let workCardTitle = "";
-  let pendingReviewPrompt: HTMLElement | null = null;
-  const ensureWorkCard = (): AiWorkCard => {
-    if (workCard) return workCard;
+  // 작업 카드는 스레드 것이다 — 그 스레드 로그에 붙고, 중지 단추는 그 스레드의 턴을 멈춘다.
+  const ensureWorkCard = (thread: AiThread = viewed): AiWorkCard => {
+    if (thread.workCard) return thread.workCard;
     // 도는 턴이 있을 때만 이 카드를 「진행 중」으로 붙잡는다. 턴이 끝난 뒤 늦게 도착한 알림이
     // 만든 카드는 `finishWorkCard` 가 다시 오지 않아 영영 「작업 중」으로 남는다.
-    const ownerless = !turnBusy;
-    const card = createInlineWorkCard({ title: workCardTitle || "작업 중", onStop: () => abortActiveTurn(), ownerless, projectId: store.getProjectIdentity().id });
-    log.append(card.root);
+    const ownerless = !thread.turnBusy;
+    const card = createInlineWorkCard({ title: thread.workCardTitle || "작업 중", onStop: () => abortThreadTurn(thread), ownerless, projectId: store.getProjectIdentity().id });
+    thread.log.append(card.root);
     // 주인 없는 카드는 슬롯을 차지하지 않는다 — 다음 턴이 이 카드를 물려받으면 「작업 결과」인 채로
     // 진행을 그리게 되어 같은 거짓말이 반대 방향으로 난다.
-    if (!ownerless) workCard = card;
+    if (!ownerless) thread.workCard = card;
     return card;
   };
-  const changeUndoDeps = {
+  const knownThreadTitle = (threadId: string): string | null => {
+    const holder = threads.get(threadId);
+    if (!holder) return null;
+    const title = deriveTitle(threadEntriesWithPending(holder));
+    return title && title !== "(빈 대화)" ? title : null;
+  };
+  const changeUndoDepsFor = (ownerThread: AiThread): ChangeUndoDeps => ({
     getCurrent: () => store.getCurrent(),
     commit: (project: Project, label: string) => applyProjectWithHistory(project, label),
-    confirmOverwrite: (item: ChangeItem) => showConfirm({ title: "손으로 고친 내용이 있어요", message: `조수가 끝난 뒤 「${item.label}」을(를) 직접 고쳤어요. 되돌리면 그 손편집도 함께 사라져요.`, confirmLabel: "그래도 되돌리기", danger: true }),
-  };
-  const finishWorkCard = (result: { readonly ok: boolean; readonly message?: string }): void => {
-    const card = workCard;
-    workCard = null;
+    confirmOverwrite: (item: ChangeItem) => showConfirm({
+      title: "그 뒤에 또 바뀌었어요",
+      message: `조수가 끝난 뒤 「${item.label}」이(가) 또 바뀌었어요(직접 고쳤거나 다른 스레드가 바꿨어요). 되돌리면 그 변경도 함께 사라져요.`,
+      confirmLabel: "그래도 되돌리기",
+      danger: true,
+    }),
+    notify: (text: string) => toast(text, "info"),
+    busyBy: (item: ChangeItem): string | null => {
+      const targetMapId = item.kind === "map" ? item.id : item.mapId;
+      for (const ticket of mapRunQueue().running()) {
+        if (ticket.threadId === ownerThread.id) continue;
+        const holdsAll = ticket.exclusive || ticket.mapKey === "__project__";
+        if (!holdsAll && (!targetMapId || ticket.mapKey !== targetMapId)) continue;
+        return (ticket.threadId ? knownThreadTitle(ticket.threadId) : null) ?? (ticket.label.trim() || "다른 스레드");
+      }
+      return null;
+    },
+  });
+  const finishWorkCard = (result: { readonly ok: boolean; readonly message?: string }, thread: AiThread = viewed): void => {
+    const card = thread.workCard;
+    thread.workCard = null;
     if (!card) return;
     card.finish(result);
     card.discardIfEmpty();
@@ -745,14 +878,9 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   // The right conversation dock owns the same explicit folding preference.
   let collapsed = loadPanelCollapsed(true);
   let autoCollapseTimer: number | null = null;
-  // Pending questions keep the conversation engaged even without promoted reply chips.
-  let pendingQuestion = false;
-  /** 의도 선언의 되묻기를 보이고 멈춘 턴 — 다음 전송이 그 답이다. */
-  let pendingClarify: { readonly text: string; readonly question: string } | null = null;
-  /** 앞 턴이 대기열에서 잡은 맵 키("*" = 프로젝트 전체). 앞 턴 확인 카드가 이 키로 열린 카드 대장에 오른다. */
-  let foregroundRunKey: string | undefined;
-  let foregroundRunRegion: MapRunRegion | undefined;
-  const hasPendingQuestion = (): boolean => pendingQuestion;
+  // Pending questions keep the conversation engaged even without promoted reply chips(스레드 pendingQuestion).
+  // 되묻기(pendingClarify)·앞 턴 맵 키(foregroundRunKey)도 스레드에 있다.
+  const hasPendingQuestion = (): boolean => viewed.pendingQuestion;
   // applyCollapsed 정의 전에 턴이 잡혀도 안전한 바인딩(런타임 호출은 패널 마운트 이후).
   let expandForAiWork: () => void = () => {};
   let scheduleCollapseAfterAiWork: () => void = () => {};
@@ -837,7 +965,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   const unregisterSettingsPanel = registerAiSettingsPanel(() => ({
     fontRoot: panel,
     onSaved: (config) => {
-      controller.session?.updateConfig(config);
+      for (const thread of threads.values()) thread.controller.session?.updateConfig(config);
       composerShell.setModelLabel(modelChipLabel());
       composerShell.syncEffort(isAutonomyLevel(config.autonomyLevel) ? config.autonomyLevel : "balanced");
       // 팀 비트도 같은 값이다 — 설정에서 끄면 컴포저 토글이 따라와야 다음 평문이 어긋나지 않는다.
@@ -852,56 +980,21 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     openAiSettingsModal({ focusTarget });
   };
 
-  // 시작 화면(빈 대화) — 첫 콘텐츠가 붙는 순간 제거된다.
-  let startScreen: HTMLElement | null = null;
-  const removeStartScreen = (): void => {
-    startScreen?.remove();
-    startScreen = null;
-    syncGlassIdle();
-  };
+  // 시작 화면(빈 대화) — 첫 콘텐츠가 붙는 순간 제거된다(스레드 startScreen, aiThread.ts 의 removeStartScreen).
   // 휘발 존이 사라져 접을 것이 없다(사이드 도크 전용이었다). 호출부 계약만 유지한다.
   const hideVolatileIfIdle = (): void => {};
 
-  const conversationLog = createConversationLogHost({
-    log,
-    removeStartScreen,
-    // 행 앞 맵 칩 — 툴 인자/결과의 좌표를 현재 프로젝트에서 잘라 그린다(제안서 「show the work」).
-    renderChip: (name, args, result) => {
-      const region = regionFromToolCall(args, result);
-      if (!region) return null;
-      const project = store.getCurrent();
-      const argMapId = typeof args?.mapId === "string" ? args.mapId : null;
-      const mapId = argMapId && project.maps[argMapId] ? argMapId : (mapContext().mapId ?? project.startMapId);
-      if (!mapId || !project.maps[mapId]) return null;
-      return renderMapChip({ project, mapId, region, icon: toolIconKey(name) });
-    },
-    // Live tool rows go into the request's inline receipt. Historical tool rows
-    // remain available through the existing activity/conversation records.
-    workSink: {
-      appendToolEntry: (entry, meta) => {
-        if (meta.live) ensureWorkCard().appendStep(entry);
-      },
-      noteReadOnlyTool: (_name, live) => {
-        if (live) ensureWorkCard().noteReadOnly();
-      },
-      appendCard: (card) => {
-        ensureWorkCard().attachElement(card);
-      },
-    },
-  });
-  const {
-    appendBubble,
-    appendReasoning,
-    closeToolActivity,
-    appendToolLine,
-    appendTileThumbs,
-    appendTileGrid,
-    appendAiDocument,
-    appendChangeCard,
-    renderConversationEntries,
-    clearLastReasoning,
-    isLastReasoningBox,
-  } = conversationLog;
+  // 로그 렌더 — 옛 세션 경로·창 겉모양 동작은 보이는 스레드(옛 턴이 돌면 그 턴의 스레드) 로그에 쓴다.
+  // Pi 턴은 보낸 스레드의 logHost 를 직접 쓴다.
+  const appendBubble = (role: AiBubbleRole, text: string): HTMLElement => legacyThread().logHost.appendBubble(role, text);
+  const appendReasoning = () => legacyThread().logHost.appendReasoning();
+  const closeToolActivity = (): void => legacyThread().logHost.closeToolActivity();
+  const appendToolLine: ConversationLogHost["appendToolLine"] = (name, result, args, options) => legacyThread().logHost.appendToolLine(name, result, args, options);
+  const appendTileThumbs: ConversationLogHost["appendTileThumbs"] = (tilesetId, tiles) => legacyThread().logHost.appendTileThumbs(tilesetId, tiles);
+  const appendTileGrid: ConversationLogHost["appendTileGrid"] = (data) => legacyThread().logHost.appendTileGrid(data);
+  const appendAiDocument: ConversationLogHost["appendAiDocument"] = (documentData) => legacyThread().logHost.appendAiDocument(documentData);
+  const clearLastReasoning = (): void => legacyThread().logHost.clearLastReasoning();
+  const isLastReasoningBox = (node: HTMLElement): boolean => legacyThread().logHost.isLastReasoningBox(node);
 
   const refreshLiveActivity = (): void => {
     if (!runningActivity) return;
@@ -924,7 +1017,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   const startLiveActivity = (toolName: string, index: number, args?: Record<string, unknown>): void => {
     // 동기 도구가 연달아 오면 앞 행을 먼저 확정해 기록 순서를 지키고 마지막 행만 머문다.
     flushPendingActivitySwaps();
-    ensureWorkCard().recordActivity?.({ type: "tool_start", id: toolName, name: toolName, args: args ?? {} });
+    ensureWorkCard(legacyThread()).recordActivity?.({ type: "tool_start", id: toolName, name: toolName, args: args ?? {} });
     runningActivity?.row.remove();
     if (runningProgress) runningProgress.toolCount = Math.max(runningProgress.toolCount, index);
     const line = el("span", { class: "ai-activity-live-line" });
@@ -939,7 +1032,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     });
     runningActivity = { toolName, row, line };
     refreshLiveActivity();
-    ensureWorkCard().live.replaceChildren(row);
+    ensureWorkCard(legacyThread()).live.replaceChildren(row);
     refreshRunningStatus(false);
   };
   const completeLiveActivity = (
@@ -948,7 +1041,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     args?: Record<string, unknown>,
     visuals?: readonly ActivityVisual[],
   ): void => {
-    ensureWorkCard().recordActivity?.({ type: "tool_end", id: toolName, name: toolName, ok: result.ok, summary: result.summary, result: { ...result, arguments: args }, visuals });
+    ensureWorkCard(legacyThread()).recordActivity?.({ type: "tool_end", id: toolName, name: toolName, ok: result.ok, summary: result.summary, result: { ...result, arguments: args }, visuals });
     const matchedLiveActivity = runningActivity?.toolName === toolName;
     if (!matchedLiveActivity) bumpToolProgress();
     studioToolLines.unshift(formatToolActivityLine(toolName, result));
@@ -1038,7 +1131,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       },
     };
     studioShell?.setChangePreview(lastStudioChange);
-    ensureWorkCard().attachChange(lastStudioChange);
+    ensureWorkCard(legacyThread()).attachChange(lastStudioChange);
   };
 
   /**
@@ -1046,18 +1139,17 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
    *
    * Pi 명령은 «무엇이 바뀌었나» 만 알고 카드·되돌리기·스튜디오 「변경」 탭은 패널에 있다. 그래서
    * 렌더를 명령에 넣지 않고 이 훅으로 되돌린다 — 명령은 DOM 을 모른 채로 남는다.
+   * 영수증은 그 턴을 낸 스레드 로그에 붙는다. 영역 턴(thread.regionTurn)이면 맵 위 영역 아래에도 결과 카드를 띄우고,
+   * 그 카드에는 조수 v2 가 알린 경고(thread.regionWarnings, v2.fast.warnings)가 실린다.
    */
-  let regionTurn: { readonly mapId: string; readonly region: { readonly x: number; readonly y: number; readonly width: number; readonly height: number }; readonly instruction: string } | null = null;
-  // 영역 턴을 바로 적용한 뒤 조수 v2 가 알린 경고(v2.fast.warnings) — 결과 카드에 실린다.
-  let regionWarnings: readonly RegionWarning[] = [];
-  const showPiChangeReceipt = (input: PiChangeReceipt, targetCard?: AiWorkCard): void => {
+  const showPiChangeReceipt = (thread: AiThread, input: PiChangeReceipt, targetCard?: AiWorkCard): void => {
     // 맵이 안 바뀐 실행은 그릴 영역이 없다 — 칩만 남은 가짜 카드를 만들지 않는다.
     const summary = createChangeSummaryCard(input.before, input.after, {
-      ...changeUndoDeps,
+      ...changeUndoDepsFor(thread),
       reveal: (item) => openChangeItem(item, { eventEditor: false }),
       thumbnail: (item) => changeItemThumbnail(input.after, item),
     });
-    if (summary) { log.append(summary); followConversationLog(log); }
+    if (summary) { thread.log.append(summary); followConversationLog(thread.log); }
     if (!input.mapId) return;
     const preview: ChangePreviewInput = {
       before: input.before,
@@ -1072,12 +1164,15 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
         undoMapEdit();
       },
     };
-    lastStudioChange = preview;
-    studioShell?.setChangePreview(preview);
-    (targetCard ?? ensureWorkCard()).attachChange(preview);
-    const scoped = regionTurn;
+    if (thread === viewed) {
+      lastStudioChange = preview;
+      studioShell?.setChangePreview(preview);
+    }
+    (targetCard ?? ensureWorkCard(thread)).attachChange(preview);
+    const scoped = thread.regionTurn;
     // 영수증 맵은 «처음 바뀐 맵» 이라 「여기 집」 처럼 실내를 먼저 만든 턴에서는 실내가 된다 — 카드는 영역 맵 기준으로 판단한다.
-    if (scoped && (scoped.mapId === input.mapId || regionTurnTouched(input.before, input.after, scoped.mapId, scoped.region))) {
+    // 맵 위 결과 카드와 맵 전환은 공용 겉모양이다 — 보이는 스레드일 때만 띄운다(숨은 스레드가 보던 맵을 빼앗지 않게).
+    if (thread === viewed && scoped && (scoped.mapId === input.mapId || regionTurnTouched(input.before, input.after, scoped.mapId, scoped.region))) {
       // 좁은 창(<1000px)에서는 조수 패널이 캔버스를 덮는다(C-57) — 결과는 맵 위 카드가 말하므로 패널을 접어 그 자리를 보인다.
       if (!collapsed && typeof window !== "undefined" && window.innerWidth < 1000) toggleCollapsed();
       const card = {
@@ -1088,7 +1183,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
         after: input.after,
         onUndo: preview.onUndo!,
         onRetry: () => requestAiRegionHandoff({ mapId: scoped.mapId, region: scoped.region, instruction: scoped.instruction, autoRun: true, stamp: false }),
-        warnings: regionWarnings,
+        warnings: thread.regionWarnings,
         onFix: (warnings: readonly RegionWarning[]) => requestAiRegionHandoff({ mapId: scoped.mapId, region: scoped.region, instruction: regionFixInstruction(warnings), autoRun: true, stamp: false }),
       };
       // 턴이 실내·던전 맵으로 화면을 옮겨 두었으면 영역 맵으로 돌아와 카드를 띄운다(돌아오는 것도 조수 화면 전환이다).
@@ -1103,36 +1198,33 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
    *
    * 이것이 없으면 복원은 **화면만** 복원이다: 복원 경로는 dropSession 을 지나므로 다음 턴의
    * 세션은 시스템 프롬프트 하나로 시작하고, 사용자에게는 대화가 이어진 것처럼 보이는데 모델은
-   * 직전에 무엇을 했는지 전혀 모른다.
+   * 직전에 무엇을 했는지 전혀 모른다. 스레드마다 따로 든다(thread.pendingPriorTranscript).
    */
-  let pendingPriorTranscript: string | null = null;
+  const clearRecovery = (thread: AiThread = viewed): void => { thread.recoveryGeneration++; thread.recoveryNotice?.remove(); thread.recoveryNotice = null; };
 
-  let recoveryGeneration = 0;
-  let recoveryNotice: HTMLElement | null = null;
-  const clearRecovery = (): void => { recoveryGeneration++; recoveryNotice?.remove(); recoveryNotice = null; };
-
-  const loadConversationCheckpoint = async (): Promise<void> => {
-    const generation = ++recoveryGeneration;
-    const id = conversationId, scope = conversationScope, identity = store.getProjectIdentity().id;
-    const current = (): boolean => !disposed && generation === recoveryGeneration && conversationId === id
-      && conversationScope === scope && store.getProjectIdentity().id === identity;
+  const loadConversationCheckpoint = async (thread: AiThread): Promise<void> => {
+    const generation = ++thread.recoveryGeneration;
+    const id = thread.id, scope = scopeOf(thread), identity = store.getProjectIdentity().id;
+    const current = (): boolean => !disposed && generation === thread.recoveryGeneration && threads.get(id) === thread
+      && store.getProjectIdentity().id === identity;
     const paint = (recovery: RunRecovery): void => {
       if (!current()) return;
-      recoveryNotice?.remove();
+      thread.recoveryNotice?.remove();
       const labels = { resumable: "중단된 실행 기록이 있습니다. 남은 작업만 계속할 수 있습니다.",
         "needs-reconciliation": "적용 또는 저장 상태를 확인해야 합니다. 현재 프로젝트를 확인하세요.",
         terminal: "이 실행은 종료되었거나 사용자 입력을 기다립니다. 새 요청을 입력하세요.",
         unsupported: "대화 기록만 복원했습니다. 안전한 실행 복구 기록은 없습니다." };
       const notice = el("div", { class: "ai-retry-row", dataset: { testid: "ai-run-recovery", state: recovery.kind, next: recovery.next },
         children: [el("span", { text: labels[recovery.kind] })] });
-      recoveryNotice = notice;
+      thread.recoveryNotice = notice;
       if (recovery.kind === "resumable") notice.append(el("button", {
         text: "남은 작업 계속", attrs: { type: "button" }, dataset: { testid: "ai-run-continue" },
         on: { click: () => {
           void panelPendingWork.track((async () => {
-            if (!current() || turnBusy || !ensureConfigReadyForSend()) return;
+            // 복구 턴은 옛 세션 경로다 — 보이는 스레드에서만 돈다(알림이 그 스레드 로그에 있으니 누를 수 있으면 보이는 중이다).
+            if (!current() || thread !== viewed || thread.turnBusy || !ensureConfigReadyForSend()) return;
             const latest = await readLatestRunCheckpoint(id, identity, scope);
-            if (!current() || turnBusy || controller.session !== null) return;
+            if (!current() || thread !== viewed || thread.turnBusy || thread.controller.session !== null) return;
             if (latest.kind !== "found") { paint(reconcileRunCheckpoint(latest, store.getCurrent())); return; }
             const decision = reconcileRunCheckpoint(latest, store.getCurrent());
             if (decision.kind !== "resumable") { paint(decision); return; }
@@ -1141,26 +1233,26 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
             if (admitted.kind !== "resumable") { paint(admitted); return; }
             const runtime = latest.checkpoint.runtime;
             if (!runtime) return;
-            clearRecovery();
+            clearRecovery(thread);
             // 복구 턴은 체크포인트에 직렬화된 모드를 그대로 되쓴다(현재 다이얼로 유도하지 않는다) —
             // 중단된 런이 어떤 레일에서 돌던 중이었는지가 정본이다.
             const plan = session.getWorkPlan();
             if (plan) showWorkPlan(plan);
             stickyChecklist.update(session.getAcceptanceSnapshot());
-            await executeTurn(session, runtime.instruction, (onEvent, signal) => session.resumeRecoveredRun(onEvent, signal),
+            await runLegacyTurn(session, runtime.instruction, (onEvent, signal) => session.resumeRecoveredRun(onEvent, signal),
               { composerMode: runtime.composerMode, autonomous: runtime.autonomous });
           })().catch(cause => {
-            if (current()) setStatus(`실행 복구 실패: ${cause instanceof Error ? cause.message : String(cause)}`);
+            if (current()) setStatusFor(thread, `실행 복구 실패: ${cause instanceof Error ? cause.message : String(cause)}`);
             else console.warn("[aiRunRecovery] Retired recovery failed", cause);
           }));
         } },
       }));
       else notice.append(el("button", { text: recovery.kind === "needs-reconciliation" ? "현재 프로젝트 확인" : "새 요청 입력",
-        attrs: { type: "button" }, dataset: { testid: "ai-run-recovery-choice" }, on: { click: () => { clearRecovery(); input.focus(); } } }));
-      log.append(notice);
+        attrs: { type: "button" }, dataset: { testid: "ai-run-recovery-choice" }, on: { click: () => { clearRecovery(thread); input.focus(); } } }));
+      thread.log.append(notice);
     };
     const read = await readLatestRunCheckpoint(id, identity, scope);
-    if (!current() || turnBusy || controller.session !== null) return;
+    if (!current() || thread.turnBusy || thread.controller.session !== null) return;
     paint(reconcileRunCheckpoint(read, store.getCurrent()));
   };
 
@@ -1176,19 +1268,22 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     contextMeter?.refresh();
   };
 
+  // 옛 세션 경로의 세션 — 보이는 스레드의 것이다. 세션 안 닫힘은 만든 순간의 스레드를 붙잡는다.
   const ensureSession = (): AssistantSession => {
+    const thread = viewed;
+    const controller = thread.controller;
     if (!controller.session) {
       backupProjectSnapshot();
-      const priorTranscript = pendingPriorTranscript;
-      pendingPriorTranscript = null;
+      const priorTranscript = thread.pendingPriorTranscript;
+      thread.pendingPriorTranscript = null;
       // 세션 시작 시간을 성능 항목으로 남긴다(«oprn:assistant-session-create») — 첫 세션이 느리다는 신고(#5188)를 실제 앱에서 잰다.
       const sessionStartedAt = performance.now();
       controller.session = new AssistantSession(store.getCurrent(), {
-        checkpoint: { conversationId, projectId: store.getProjectIdentity().id, projectContextKey: conversationScope },
+        checkpoint: { conversationId: thread.id, projectId: store.getProjectIdentity().id, projectContextKey: scopeOf(thread) },
         config: resolveSurfaceAiConfig("chat"),
         prepareProjectWiki: input => createProjectWikiCoordinator({
           getConfig: () => resolveSurfaceAiConfig("chat"),
-          status: (text) => { if (!disposed && !input.signal?.aborted) setStatus(text); },
+          status: (text) => { if (!disposed && !input.signal?.aborted) setStatusFor(thread, text); },
         }).prepare(input),
         // 턴 시작에 사용자 발화를 모델이 한 번 읽어 의도(수정/생성·실내/야외·시설·되묻기·계획·툴)를 선언한다.
         // 되묻기·플래너·툴 노출은 그 선언만 소비한다 — 문장 키워드 스캔은 없다(2026-09-03 의도 라우터 감사).
@@ -1197,13 +1292,13 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
         contextOptions: {
           currentMapId: editorState.get().currentMapId ?? undefined,
           // 프로젝트 한정 성향 조회 키. 전역 성향은 이 값과 무관하게 항상 붙는다.
-          projectScopeKey: conversationScope,
+          projectScopeKey: scopeOf(thread),
           getViewport: () => getEditorMapViewport(),
           // 맵 이동은 세션을 끊지 않지만 시스템 프롬프트는 톨려야 한다 — 고정 값이면
           // 타일 어휘·구조 키트·맵 요약이 세션 시작 맵에 머버 라이브 뷰포트와 어긋난다.
           getCurrentMapId: () => editorState.get().currentMapId ?? null,
           // 질문 카드에서 사용자가 승인한 칩셋 계열 — 실행기 계열 검사가 이 계열로의 변경을 통과시킨다.
-          getApprovedTilesetFamilies: () => approvedTilesetFamilies,
+          getApprovedTilesetFamilies: () => thread.approvedTilesetFamilies,
         },
         // 감사 항목에 남길 턴 상황의 선택 영역 — 컨텍스트 꼬리표와 같은 조건(활성 선택만).
         getTurnSelection: () => (selectionTaskActive ? mapContext().selection : null),
@@ -1211,7 +1306,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
         // pendingSends 큐를 peek 전용 훅으로 노출한다 — 드라이버가 대기 메시지를 보면
         // 자동 계속을 양보하고 이 드레인 루프가 메시지를 전달한다(사용자 우선, 이중 전송 불가).
         // 주입 시점에 pendingSends 가 아직 선언돼 있지 않아도 참조 시점엔 항상 존재한다(클로저).
-        peekPendingUserMessage: () => pendingSends[0]?.text ?? null,
+        peekPendingUserMessage: () => thread.pendingSends[0]?.text ?? null,
         // 비전(BUG C): '보여줘' 툴 이미지를 렌더해 비전 모델에 전달한다(브라우저 전용).
         renderImages: renderToolImages,
         // 컨텍스트 모드 스코핑(§2.2): 활성 UI 상태에서 결정론으로 계산 — 턴마다 재평가된다.
@@ -1224,9 +1319,9 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
 
   const proposalApi = createProposalHost({
     proposalNoticeHost,
-    controller,
+    controller: legacyController,
     appendBubble,
-    setStatus,
+    setStatus: (text, record) => setStatusFor(legacyThread(), text, record),
     onApplied: (result) => {
       const selection = editorState.get().selection;
       const applied = proposalApi.lastAppliedProposalMessage;
@@ -1250,7 +1345,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     },
     onProposalSettled: () => {
       // 검토 카드가 닫힌 뒤 — 자동 펼침이었다면 맵으로 화면을 되돌린다.
-      if (!turnBusy) scheduleCollapseAfterAiWork();
+      if (!viewed.turnBusy) scheduleCollapseAfterAiWork();
     },
   });
   const noteNoChanges = proposalApi.noteNoChanges;
@@ -1264,54 +1359,113 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     proposalApi.lastAppliedProposalMessage = value;
   };
 
-  const retireConversationTurn = (): void => {
-    activeAbortController?.abort();
-    controller.session?.retireRun();
-    retireMaintenance();
-    activeAbortController = null;
+  const syncTeamStopHandler = (): void => {
+    const target = viewed.piRun ? viewed : (teamBusOwner?.piRun ? teamBusOwner : null);
+    setTeamStopHandler(target ? () => abortThreadTurn(target) : null);
+  };
+
+  /**
+   * 스레드의 턴을 접는다 — 중단·세션 런 은퇴·대기 전송 버림·슬롯 풀기.
+   * **프로젝트 전환과 패널 해제에서만** 부른다. 새 대화·이전 대화 열기는 보이는 스레드만 바꾸고 돌던 턴은 그대로 둔다.
+   * (옛 세션 경로 턴만은 창 겉모양과 한 몸이라 그 스레드를 떠날 때 접힌다 — viewThread.)
+   */
+  const retireThreadTurn = (thread: AiThread): void => {
+    cancelThreadTickets(thread, true);
+    if (teamBusOwner === thread) teamBusOwner = null;
+    thread.abort?.abort();
+    thread.controller.session?.retireRun();
+    if (thread === viewed) retireMaintenance();
+    thread.abort = null;
+    thread.piRun = null;
     activeSelectionRegionController = null;
     activeSelectionRegionKey = null;
-    pendingSends.length = 0;
+    thread.pendingSends.length = 0;
     refreshQueueIndicator();
-    turnBusy = false;
-    for (const resolve of idleWaiters) resolve();
-    stampOrderQueue().pokeGate();
-    endTurnProgress();
+    setThreadBusy(thread, false);
+    if (thread === legacyThread()) endTurnProgress();
+    else finishWorkCard({ ok: true }, thread);
+    thread.canvasProgress?.finish();
+    thread.canvasProgress = null;
+    syncTeamStopHandler();
     refreshAbortButton();
   };
 
-  const restoreConversationRecord = (record: ConversationRecord, source: "auto" | "manual" | "project-switch"): void => {
-    if (source === "manual") {
-      retireConversationTurn();
-      persistConversation();
-    }
-    dropSession(controller, getPendingRegionApply());
-    clearWorkPlanSurface(); // 대화 전환 — 다른 대화의 할 일 목록이 남으면 안 된다(스테일 상태 방지).
-    // 화면만 복원하면 사용자는 이어졌다고 믿고 모델은 아무것도 모른다 — 다음 세션에 기록 요약을
-    // 함께 밀어 넣어 "이어가기"를 모델 쪽에서도 참으로 만든다.
-    pendingPriorTranscript = serializeAuditTranscript(record.entries) || null;
-    controller.auditHistory = [...record.entries];
-    conversationId = record.id;
+  /** 보이는 스레드의 작업 스트림·만든 것 카드를 컴포저 위에 붙인다. 숨은 스레드의 것은 붙이지 않는다(그 스레드를 다시 볼 때 붙는다). */
+  const mountTurnChrome = (thread: AiThread): void => {
+    if (thread !== viewed) return;
+    const bar = composerShell.commandBar;
+    if (thread.liveStatus) bar.before(thread.liveStatus.root);
+    if (thread.creationFeed) (thread.liveStatus?.root ?? bar).before(thread.creationFeed.root);
+  };
+
+  /**
+   * 보이는 스레드를 바꾼다 — 보여 주기만 바꾼다. 숨는 스레드의 Pi 턴은 계속 돌고 말풍선은 그 스레드 로그에 쌓인다.
+   * 로그 자리에 이 스레드의 로그를 끼우고, 창 겉모양(상태 글·중단 단추·작업 스트림·종료 4축·사용량·data-ai-conversation-id)을 이 스레드로 맞춘다.
+   */
+  const viewThread = (thread: AiThread): void => {
+    if (!threads.has(thread.id)) threads.set(thread.id, thread);
+    const prev = viewed;
+    if (thread === prev) return;
+    // 옛 세션 경로 턴은 창 겉모양(진행 줄·계획 표면·제안 카드)과 한 몸이라 스레드를 따라가지 못한다 — 예전처럼 접는다.
+    // (옛 러너가 스스로 다시 보낸 재시도 턴은 runLegacyTurn 을 거치지 않는다 — 진행 줄(runningProgress)로 알아본다.)
+    if (prev.legacyTurn || (legacyOwner === null && runningProgress !== null)) retireThreadTurn(prev);
+    // 쉬는 스레드의 세션은 걷는다(예전 대화 전환과 같다 — 감사 항목은 기록으로 옮기고 캔버스 미리보기·청사진을 치운다).
+    // 도는 Pi 턴의 스레드는 건드리지 않는다 — 그 턴의 캔버스 표시는 그 턴 것이다.
+    if (!prev.turnBusy) dropSession(prev.controller, getPendingRegionApply());
+    retireMaintenance();
+    clearWorkPlanSurface(); // 스레드 전환 — 다른 대화의 할 일 목록이 남으면 안 된다(스테일 상태 방지).
+    // 제안 알림은 옛 세션의 초안에 매인다 — 세션을 걷으면 적용할 초안도 없다(예전 대화 전환과 같다).
     setPendingProposalMessage(null);
     setLastAppliedProposalMessage(null);
-    pendingQuestion = false;
-    log.replaceChildren();
-    startScreen = null;
-    closeToolActivity();
-    renderConversationEntries(record.entries);
-    const lastAssistant = [...record.entries].reverse().find((entry) => entry.kind === "assistant" && entry.text.trim());
-    if (lastAssistant?.kind === "assistant") renderQuickReplies(lastAssistant.text);
-    setStatus(source === "manual" ? "이전 대화" : "대화 복원됨");
-    // 복원된 대화는 로그에 들어가지만 syncGlassIdle 이 다시 돌지 않으면 패널이 is-glass-idle 로
-    // 남아 .ai-glass-log 가 display:none 이라 사용자에게 보이지 않는다(실보 2026-08-27).
-    syncGlassIdle();
+    proposalNoticeHost.replaceChildren();
+    studioToolLines.length = 0;
+    lastStudioChange = null;
+    studioShell?.setToolLines(studioToolLines);
+    studioShell?.setChangePreview(null);
+    studioShell?.setWorkPlan(null, false);
+    prev.liveStatus?.root.remove();
+    prev.creationFeed?.root.remove();
+    if (prev.log.parentElement) prev.log.replaceWith(thread.log);
+    if (prev.scroll.notice.parentElement) prev.scroll.notice.replaceWith(thread.scroll.notice);
+    viewed = thread;
+    if (thread.scroll.following()) followConversationLog(thread.log);
+    // 아무것도 남기지 않은 빈 스레드는 버린다 — 「새 대화」를 거듭 눌러도 빈 스레드가 쌓이지 않게.
+    if (isBlankIdleThread(prev) && threads.get(prev.id) === prev) {
+      prev.scroll.dispose();
+      threads.delete(prev.id);
+    }
+    mountTurnChrome(thread);
+    syncViewedCanvasProgress();
+    // 세션을 걷은 스레드로 돌아오면 다음 세션이 지난 대화를 알아야 한다(복원과 같은 기록 주입).
+    if (!thread.controller.session && thread.pendingPriorTranscript === null && thread.controller.auditHistory.length > 0) {
+      thread.pendingPriorTranscript = serializeAuditTranscript(thread.controller.auditHistory) || null;
+    }
+    // 팀 데크의 「중지」 는 보이는 스레드(없으면 팀 버스 주인)의 Pi 턴을 멈춘다.
+    syncTeamStopHandler();
+    setStatusFor(thread, thread.lastStatus, false);
+    refreshRunOutcome();
+    paintConversationSpend();
+    refreshQueueIndicator();
+    refreshAbortButton();
     refreshExportButton();
+    syncGlassIdle();
     syncConversationState();
-    if (source === "manual") appendBubble("system", "이전 대화를 열었습니다.");
+    refreshContextMeter();
+  };
+
+  /** 저장된 대화 한 건을 스레드 로그에 그린다 — 기록에서 새로 만든 스레드에만 부른다. */
+  const paintRecordIntoThread = (thread: AiThread, record: ConversationRecord, announce: boolean): void => {
+    // 화면만 복원하면 사용자는 이어졌다고 믿고 모델은 아무것도 모른다 — 다음 세션에 기록 요약을
+    // 함께 밀어 넣어 "이어가기"를 모델 쪽에서도 참으로 만든다.
+    thread.pendingPriorTranscript = serializeAuditTranscript(record.entries) || null;
+    thread.logHost.renderConversationEntries(record.entries);
+    const lastAssistant = [...record.entries].reverse().find((entry) => entry.kind === "assistant" && entry.text.trim());
+    if (lastAssistant?.kind === "assistant") renderQuickReplies(lastAssistant.text, thread);
+    if (announce) thread.logHost.appendBubble("system", "이전 대화를 열었습니다.");
     const interrupted = interruptedPiRun(record.entries);
     if (interrupted !== null) {
       // 앱이 실행 도중 꺼졌다. 부팅 때 저절로 다시 보내지 않는다(아래 restoreLatestForBoot 주석) — 사용자가 고른다.
-      clearRecovery();
+      clearRecovery(thread);
       // 이어 하기(#5239): 단일 실행은 프로젝트에 실린 진행 기록(assistantTodo.memory.resume)으로, 팀 실행은 표지의 끝난 맵 배정으로 남은 일만 잇는다.
       // 끝난 맵은 지금 프로젝트에 있는 것만 센다 — 표지가 자동 저장보다 먼저 저장됐을 수 있다.
       const journal = interrupted.journal;
@@ -1323,127 +1477,197 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
         children: [el("span", { text: done > 0
           ? `앱이 꺼져 이 실행이 중단됐습니다. ${doneMapIds.length ? `끝난 맵 ${doneMapIds.length}개` : `적용된 단계 ${applied}개`}는 프로젝트에 남아 있고, 이어 하기는 남은 일만 합니다.`
           : "앱이 꺼져 이 실행이 중단됐습니다. 이미 적용된 단계는 프로젝트에 남아 있습니다." })] });
+      // 단추는 이 스레드 로그에 있다 — 누를 수 있으면 보이는 중이고, 보내기는 보이는 스레드로 간다.
       if (journal) {
         const sendResume = (): void => {
-          clearRecovery();
+          if (thread !== viewed) return;
+          clearRecovery(thread);
           const text = resumeTaskText(journal, applied, doneMapIds.map((id) => `${current.maps[id]?.name?.trim() || id}(${id})`));
-          pendingResume = { from: journal.key, task: text.trim(), doneMapIds };
+          thread.pendingResume = { from: journal.key, task: text.trim(), doneMapIds };
           input.value = text; input.dispatchEvent(new Event("input")); void send();
         };
         notice.append(el("button", { text: "이어 하기", attrs: { type: "button" }, dataset: { testid: "ai-run-resume" },
           on: { click: () => { void resumeOnOriginalProvider(journal, notice, sendResume); } } }));
       }
       notice.append(el("button", { text: "다시 보내기", attrs: { type: "button" }, dataset: { testid: "ai-run-resend" },
-        on: { click: () => { clearRecovery(); input.value = interrupted.request; input.dispatchEvent(new Event("input")); void send(); } } }));
-      recoveryNotice = notice;
-      log.append(notice);
-      followConversationLog(log);
+        on: { click: () => { if (thread !== viewed) return; clearRecovery(thread); input.value = interrupted.request; input.dispatchEvent(new Event("input")); void send(); } } }));
+      thread.recoveryNotice = notice;
+      thread.log.append(notice);
+      followConversationLog(thread.log);
     } else {
-      void panelPendingWork.track(loadConversationCheckpoint());
+      void panelPendingWork.track(loadConversationCheckpoint(thread));
     }
-    refreshContextMeter();
+  };
+  /** 저장된 대화에서 스레드를 만든다(로그까지 그린다). 범위는 기록의 것, 없으면 지금 프로젝트의 것. */
+  const threadFromRecord = (record: ConversationRecord, announce: boolean): AiThread => {
+    const stored = isConversationMapIndex(record.mapIndex) ? storedHomeMapId(record.mapIndex) : undefined;
+    const decided = stored !== undefined ? stored : decidedThreadHomeMapId(record.entries);
+    const thread = newThread({
+      id: record.id,
+      scope: record.projectContextKey ?? conversationScopeKey(store.getProjectIdentity(), store.getCurrent()),
+      homeMapId: decided ?? null,
+      homeDecided: decided !== undefined,
+      entries: record.entries,
+    });
+    paintRecordIntoThread(thread, record, announce);
+    return thread;
   };
 
   /**
-   * 대화 리셋 코어 — 진행 중인 턴을 포기하고, 닫히는 대화를 **자기 프로젝트 키**로 보관한 뒤,
-   * 세션·표면·기록 주입을 정리하고 현재 프로젝트 스코프로 재발급한다.
-   *
-   * 반환값은 "버릴 이야기가 있었는가" 다 — 호출자가 안내 문구를 정하는 데 쓴다. 이 함수는
-   * 안내(toast)를 하지 않는다: 사용자가 누른 새 대화와 프로젝트 전환은 같은 정리를 하지만
-   * 사용자에게 할 말이 다르다.
+   * 저장된 대화를 연다 — 이미 들고 있는 스레드면 그것을(숨은 동안 쌓인 말풍선 그대로), 아니면 기록에서 새로 만들어 본다.
+   * 돌던 턴은 접지 않는다. `auto` 는 부팅 복원이다(빈 시작 스레드를 갈아 끼운다 — viewThread 가 빈 스레드를 버린다).
    */
-  let conversationSpend: { turns: number; tokens: number; costUsd?: number; billing?: "subscription" | "api" | "unknown" } = { turns: 0, tokens: 0 };
-  /**
-   * 이 대화에서 사용자가 질문 카드(aiTilesetChangeCard)로 승인한 칩셋 계열. 새 대화면 비운다.
-   * Pi 요청의 approvedTilesetFamilies·채팅 세션 도구 ctx 로 간다.
-   */
-  let approvedTilesetFamilies: string[] = [];
+  const restoreConversationRecord = (record: ConversationRecord, source: "auto" | "manual"): void => {
+    // 보던 대화를 먼저 보관한다 — 도는 턴의 꼬리(사용자 말·«실행 중» 표지)도 함께.
+    if (source === "manual") persistThread(viewed);
+    const existing = threads.get(record.id);
+    const thread = existing ?? threadFromRecord(record, source === "manual");
+    viewThread(thread);
+    if (!existing) setStatusFor(thread, source === "manual" ? "이전 대화" : "대화 복원됨");
+  };
+
   let paintConversationSpend = (): void => {};
 
-  const resetConversationState = (
-    reason: "manual" | "project-switch",
-    /**
-     * 리셋 직후 이어받을 대화(있으면). 왜 인자로 받는가: 예전에는 리셋이 무조건 새 id 를 발급하고
-     * 시작 화면을 깔고 `newConversation` UI 이벤트를 남긴 다음 곧바로 복원이 그것을 부쉈다.
-     * 버려질 id·시작 화면은 낭비고, **이어받은 전환이 새 대화로 기록되는 것은 거짓 계측**이다 —
-     * 「대화가 사라졌다」 신고를 가르는 증거가 그 이벤트다(openwiki/editor-observability.md).
-     */
-    resumeTarget: ConversationRecord | null = null,
-  ): boolean => {
-    canvasProgress?.finish();
-    canvasProgress = null;
+  /**
+   * 프로젝트 전환 — 모든 스레드의 턴을 접고, 닫히는 대화를 **자기 프로젝트 키**로 보관한 뒤 스레드를 비우고
+   * 새 프로젝트 범위의 스레드 하나를 본다.
+   *
+   * `resumeTarget`: 전환 직후 이어받을 대화(있으면). 왜 인자로 받는가: 예전에는 리셋이 무조건 새 id 를 발급하고
+   * 시작 화면을 깔고 `newConversation` UI 이벤트를 남긴 다음 곧바로 복원이 그것을 부쉈다.
+   * 버려질 id·시작 화면은 낭비고, **이어받은 전환이 새 대화로 기록되는 것은 거짓 계측**이다 —
+   * 「대화가 사라졌다」 신고를 가르는 증거가 그 이벤트다(openwiki/editor-observability.md).
+   *
+   * 반환값은 "버릴 이야기가 있었는가" 다 — 호출자가 안내 문구를 정한다. 이 함수는 안내(toast)를 하지 않는다.
+   */
+  const resetConversationState = (reason: "project-switch", resumeTarget: ConversationRecord | null = null): boolean => {
     closeAiConversationHistoryModal();
     closeAiAuthoringModal();
     clearPromptInspection();
     clearRecovery();
+    const all = [...new Set([...threads.values(), viewed])];
     // 버릴 것이 있었는지를 보관 전에 재다 — 부팅 지연 로드도 프로젝트 전환으로 보이므로,
     // 할 이야기가 없는 전환은 조용하게 재스코프만 한다.
-    const discardedEntries = [...controller.auditHistory, ...(controller.session?.getAuditEntries() ?? [])].length;
+    const discardedEntries = all.reduce((count, thread) => count + threadEntriesWithPending(thread).length, 0);
     const hadConversation = discardedEntries > 0;
-    // 새 대화는 진행 중인 턴을 포기한다 — 그 사실과 버린 칸 수를 남긴다. 「대화가 사라졌다」는
-    // 신고가 새 대화 클릭인지 다른 결함인지 가르는 유일한 증거다.
+    // 전환은 도는 턴을 모두 포기한다 — 그 사실과 버린 칸 수를 남긴다. 「대화가 사라졌다」는
+    // 신고가 전환인지 다른 결함인지 가르는 유일한 증거다.
     recordAiUiEvent({
       surface: "panel",
       action: AI_UI_ACTIONS.newConversation,
       detail: {
         reason,
         discardedEntries,
-        abortedTurn: turnBusy,
-        droppedQueue: pendingSends.length,
+        abortedTurn: all.some((thread) => thread.turnBusy),
+        droppedQueue: all.reduce((count, thread) => count + thread.pendingSends.length, 0),
         resumed: resumeTarget !== null,
       },
     });
-    // 먼저 ownership을 끊고 abort한 뒤 큐를 버린다. 새 대화는 이유와 무관하게 진행 중인 턴을
-    // 포기하며, 늦은 finally는 시작 당시 캡처한 대화와 감사 항목에만 저장한다.
-    retireConversationTurn();
-    persistConversation();
-    dropSession(controller, getPendingRegionApply());
-    clearWorkPlanSurface(); // 새 대화 — 이전 대화의 할 일 목록/예산/피드를 버린다.
-    // 새 대화는 정말로 빈 대화다 — 복원/되감기가 예약해 둔 기록 주입이 남아 있으면 버린다.
-    pendingPriorTranscript = null;
-    controller.auditHistory = [];
-    controller.statusTimeline = [];
-    approvedTilesetFamilies = [];
-    // 이어받을 대화가 있으면 그 id 로 곧장 간다 — 버릴 id 를 발급하지 않는다.
-    conversationId = resumeTarget?.id ?? genId("conv");
+    // 먼저 ownership을 끊고 abort한 뒤 큐를 버린다. 늦은 finally는 시작 당시 붙잡은 스레드와 감사 항목에만 저장한다.
+    for (const thread of all) {
+      retireThreadTurn(thread);
+      persistThread(thread);
+      thread.scroll.dispose();
+      thread.creationFeedRelease?.();
+      thread.creationFeedRelease = null;
+    }
+    threads.clear();
     const nextIdentity = store.getProjectIdentity();
     projectIdentityId = nextIdentity.id;
-    conversationScope = conversationScopeKey(nextIdentity, store.getCurrent());
-    setPendingProposalMessage(null);
-    setLastAppliedProposalMessage(null);
-    // #211 이 승인 게이트를 걷어내 인라인 삹인 버튼과 제안 모달이 없다 — 남은 자운은 안내뿐이다.
-    proposalNoticeHost.replaceChildren();
-    pendingQuestion = false;
-    log.replaceChildren();
-    startScreen = null;
-    closeToolActivity();
-    studioToolLines.length = 0;
-    lastStudioChange = null;
-    studioShell?.setToolLines(studioToolLines);
-    studioShell?.setChangePreview(null);
-    studioShell?.setWorkPlan(null, false);
-    // 이어받는 전환은 시작 화면을 깔지 않는다 — 곧 복원된 대화가 그 자리를 채운다(깜빡임 제거).
+    const nextScope = conversationScopeKey(nextIdentity, store.getCurrent());
+    // 이어받을 대화가 있으면 그 스레드로 곧장 간다 — 버릴 id 를 발급하지 않는다.
+    viewThread(resumeTarget
+      ? threadFromRecord({ ...resumeTarget, projectContextKey: resumeTarget.projectContextKey ?? nextScope }, false)
+      : newThread({ id: genId("conv"), scope: nextScope, homeMapId: null, homeDecided: false }));
+    // 이어받는 전환은 시작 화면을 깔지 않는다 — 복원된 대화가 그 자리를 채운다(깜빡임 제거).
     if (!resumeTarget) ensureStartScreen();
-    conversationSpend = { turns: 0, tokens: 0 };
-    paintConversationSpend();
-    setStatus(resumeTarget ? "이전 대화" : reason === "project-switch" ? "새 프로젝트 — 새 대화" : "새 대화");
-    refreshExportButton();
-    syncGlassIdle();
-    syncConversationState();
-    refreshContextMeter();
+    setStatus(resumeTarget ? "대화 복원됨" : "새 프로젝트 — 새 대화");
     return hadConversation;
   };
 
   /**
+   * 지정한 집 맵(`null` = 게임 전체)에서 새 스레드를 시작한다 — 왼쪽 「＋ 새로 시키기」·맵 줄 클릭·불일치 줄 단추가 부른다.
+   * 보이는 스레드가 이미 그 집 맵으로 확정된 빈 스레드면 새로 만들지 않고 그대로 둔다.
+   */
+  const startPanelThreadFor = (homeMapId: string | null): AiThread => {
+    workspace.showChat();
+    restoreCollapsed();
+    closeAiConversationHistoryModal();
+    closeAiAuthoringModal();
+    clearPromptInspection();
+    if (isBlankIdleThread(viewed) && viewed.homeDecided && viewed.homeMapId === homeMapId) {
+      return viewed;
+    }
+    persistThread(viewed);
+    const identity = store.getProjectIdentity();
+    projectIdentityId = identity.id;
+    const thread = newThread({
+      id: genId("conv"),
+      scope: conversationScopeKey(identity, store.getCurrent()),
+      homeMapId,
+      homeDecided: true,
+    });
+    viewThread(thread);
+    ensureStartScreen();
+    setStatus("새 대화");
+    return thread;
+  };
+
+  /** 스레드를 연다 — 메모리에 들고 있으면 즉시 바꾸고, 없으면 저장소에서 읽어 복원한다. 집 맵이 있으면 지도도 옮긴다. */
+  const openPanelThread = (id: string): Promise<void> => {
+    if (disposed) return Promise.resolve();
+    workspace.showChat();
+    restoreCollapsed();
+    closeAiConversationHistoryModal();
+    const focusHome = (thread: AiThread): void => {
+      if (thread.homeMapId && store.getCurrent().maps[thread.homeMapId]) {
+        selectEditorMap(thread.homeMapId);
+      }
+    };
+    const existing = threads.get(id);
+    if (existing) {
+      if (existing !== viewed) persistThread(viewed);
+      viewThread(existing);
+      focusHome(existing);
+      return Promise.resolve();
+    }
+    const capturedScope = scopeOf(viewed);
+    const capturedIdentityId = projectIdentityId;
+    return panelPendingWork.track((async () => {
+      const record = (await loadConversationForScope(id, capturedScope)) ?? (await loadConversation(id));
+      if (!record || disposed || projectIdentityId !== capturedIdentityId) return;
+      if (record.projectContextKey !== undefined && record.projectContextKey !== capturedScope) return;
+      restoreConversationRecord(record, "manual");
+      focusHome(viewed);
+    })());
+  };
+  activePanelThreads = { startThreadFor: startPanelThreadFor, openThread: openPanelThread };
+
+  /**
    * 새 대화 시작 — 컴포저의 ＋ 와 액션 메뉴가 공유하는 **유일한** 진입점.
+   * 새 스레드를 만들어 본다. 보던 스레드의 턴은 계속 돌고, 그 결과는 그 스레드에 붙는다.
    *
    * 새 대화는 **사용자가 명시적으로 누를 때만** 생긴다. 프로젝트 전환은 이 경로를 쓰지 않는다
    * (adoptConversationForCurrentProject 참조) — 의식하지 않은 리셋이 곧 "새 세션 강요" 로 보인다.
    */
   const startNewConversation = (reason: "manual"): void => {
     workspace.showChat();
-    resetConversationState(reason);
-    if (!turnBusy) { liveStatus?.root.remove(); liveStatus = null; creationFeed?.root.remove(); creationFeed = null; creationFeedRelease?.(); creationFeedRelease = null; }
+    closeAiConversationHistoryModal();
+    closeAiAuthoringModal();
+    clearPromptInspection();
+    const prev = viewed;
+    // 「대화가 사라졌다」 신고를 가르는 증거 — 이제 새 대화는 돌던 턴을 포기하지 않는다(keptTurn).
+    recordAiUiEvent({
+      surface: "panel",
+      action: AI_UI_ACTIONS.newConversation,
+      detail: { reason, discardedEntries: threadEntries(prev).length, abortedTurn: false, keptTurn: prev.turnBusy, droppedQueue: 0, resumed: false },
+    });
+    // 보던 대화를 먼저 보관한다 — 도는 턴이 있으면 그 턴의 사용자 말·«실행 중» 표지도 함께.
+    persistThread(prev);
+    const identity = store.getProjectIdentity();
+    projectIdentityId = identity.id;
+    viewThread(newThread({ id: genId("conv"), scope: conversationScopeKey(identity, store.getCurrent()), homeMapId: null, homeDecided: false }));
+    ensureStartScreen();
+    setStatus("새 대화");
     toast("새 대화를 시작했습니다. 이전 대화는 기록에 저장됐습니다.", "ok");
   };
 
@@ -1467,7 +1691,6 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     if (disposed || generation !== adoptGeneration) return;
     const hadConversation = resetConversationState("project-switch", resumed);
     if (resumed) {
-      restoreConversationRecord(resumed, "project-switch");
       // 부팅 지연 로드에서도 매번 뜨면 소음이다 — 정말 다른 대화를 밀어냈을 때만 알린다.
       if (hadConversation) toast("프로젝트를 바꿔 그 프로젝트의 이전 대화를 이어갑니다.", "ok");
       return;
@@ -1481,13 +1704,12 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   // 버튼과 기록 검색 카드가 함께 사라져 `loadConversation`/`searchConversations` 가 죽은 코드로
   // 남아 있었다(저장 쪽은 계속 돌고 있었다). 모달이 그 조합을 되살린다.
   const openConversationHistory = (): void => {
-    // 지금 대화를 먼저 보관한다 — 열기 직후 dropSession 이 세션을 버리므로 여기서 저장하지
-    // 않으면 방금까지의 턴이 어디에도 남지 않는다.
-    persistConversation();
-    const capturedScope = conversationScope;
+    // 지금 대화를 먼저 보관한다 — 목록이 방금까지의 턴을 보여야 한다(도는 턴의 꼬리 포함).
+    persistThread(viewed);
+    const capturedScope = scopeOf(viewed);
     const capturedIdentityId = projectIdentityId;
     const historyIdentity = store.getProjectIdentity().id;
-    const historyConversationId = conversationId;
+    const historyConversationId = viewed.id;
     const project = store.getCurrent();
     const stateMapId = editorState.get().currentMapId;
     const currentMapId = stateMapId && project.maps[stateMapId] ? stateMapId : project.startMapId;
@@ -1498,11 +1720,11 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       knownMaps: Object.values(project.maps).map((map) => ({ id: map.id, name: map.name })),
       isCurrent: () => !disposed && store.getProjectIdentity().id === historyIdentity &&
         conversationScopeKey(store.getProjectIdentity(), store.getCurrent()) === capturedScope &&
-        conversationId === historyConversationId,
+        viewed.id === historyConversationId,
       onOpen: (record) => {
         if (disposed) return;
         if (projectIdentityId !== capturedIdentityId) return;
-        if (conversationScope !== capturedScope) return;
+        if (scopeOf(viewed) !== capturedScope) return;
         if ((record.projectContextKey ?? null) !== capturedScope) return;
         restoreConversationRecord(record, "manual");
       },
@@ -1527,32 +1749,33 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
    * 올라가 **턴 자체를 죽인다** — 표시가 실행을 죽이는 방향은 절대 허용하지 않는다.
    */
   const sessionMethod = (name: string): boolean =>
-    typeof (controller.session as unknown as Record<string, unknown> | null | undefined)?.[name] === "function";
+    typeof (viewed.controller.session as unknown as Record<string, unknown> | null | undefined)?.[name] === "function";
 
   const readContextSnapshot = (): AiContextSnapshot => {
-    const session = controller.session;
+    const session = viewed.controller.session;
     return {
       usage: session && sessionMethod("getContextUsage") ? session.getContextUsage() : null,
       totals: session && sessionMethod("getUsageTotals") ? session.getUsageTotals() : EMPTY_SESSION_USAGE,
       summary: session && sessionMethod("getLatestCompactionSummary") ? session.getLatestCompactionSummary() : null,
       canUndoCompaction: session !== null && sessionMethod("canUndoCompaction") && session.canUndoCompaction(),
-      busy: turnBusy || compacting,
+      busy: viewed.turnBusy || compacting,
     };
   };
   const compactContextNow = async (): Promise<void> => {
-    const session = controller.session;
+    const thread = viewed;
+    const session = thread.controller.session;
     if (!session || !sessionMethod("compactNow")) {
       toast("압축할 대화가 없습니다.", "info");
       return;
     }
-    if (turnBusy || compacting) {
+    if (thread.turnBusy || compacting) {
       toast("진행 중인 응답이 끝난 뒤 압축하세요", "info");
       return;
     }
     compacting = true;
     const operation = new RunOperation();
     maintenance = operation;
-    const owns = () => !disposed && maintenance === operation && controller.session === session;
+    const owns = () => !disposed && maintenance === operation && viewed === thread && thread.controller.session === session;
     setStatus("맥락 압축 중…");
     refreshContextMeter();
     try {
@@ -1604,8 +1827,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   };
 
   const undoContextCompaction = (): void => {
-    const session = controller.session;
-    if (!session || !sessionMethod("undoLastCompaction") || turnBusy || compacting) return;
+    const session = viewed.controller.session;
+    if (!session || !sessionMethod("undoLastCompaction") || viewed.turnBusy || compacting) return;
     const beforeTokens = sessionMethod("getContextUsage") ? (session.getContextUsage()?.contextTokens ?? null) : null;
     if (!session.undoLastCompaction()) {
       toast("되돌릴 압축이 없습니다.", "info");
@@ -1640,7 +1863,9 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     readonly entries: readonly AuditEntry[];
     readonly text: string;
   }): void => {
-    if (turnBusy || compacting) {
+    const thread = viewed;
+    const controller = thread.controller;
+    if (thread.turnBusy || compacting) {
       toast("진행 중인 응답이 끝난 뒤 되감으세요", "info");
       // 거절도 남긴다. 실측(2026-08-30 진단 스펙)에서 이 경로가 조용해서, 되감기 버튼을 눌렀는데
       // 위임 수집의 `click:ai-turn-rewind` 만 있고 의미 이벤트가 없는 «반쪽 기록» 이 나왔다.
@@ -1649,7 +1874,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
         action: AI_UI_ACTIONS.turnRewind,
         testid: "ai-turn-rewind",
         disabled: true,
-        detail: { reason: turnBusy ? "turn-busy" : "compacting" },
+        detail: { reason: thread.turnBusy ? "turn-busy" : "compacting" },
       });
       return;
     }
@@ -1672,18 +1897,18 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     dropSession(controller);
     clearWorkPlanSurface();
     // 잘린 대화도 모델에게는 이어져야 한다 — 남긴 앞부분을 다음 세션에 다시 주입한다.
-    pendingPriorTranscript = serializeAuditTranscript(turn.entries) || null;
+    thread.pendingPriorTranscript = serializeAuditTranscript(turn.entries) || null;
     controller.auditHistory = [...turn.entries];
     setPendingProposalMessage(null);
     setLastAppliedProposalMessage(null);
     proposalNoticeHost.replaceChildren();
-    pendingQuestion = false;
+    thread.pendingQuestion = false;
     retireMaintenance();
-    log.replaceChildren();
-    startScreen = null;
-    closeToolActivity();
-    renderConversationEntries(turn.entries);
-    appendBubble(
+    thread.log.replaceChildren();
+    thread.startScreen = null;
+    thread.logHost.closeToolActivity();
+    thread.logHost.renderConversationEntries(turn.entries);
+    thread.logHost.appendBubble(
       "system",
       reverted
         ? "이 지시 직전으로 되감았습니다. 그 뒤의 편집은 되돌렸고 지시는 입력창에 돌려놨습니다."
@@ -1705,7 +1930,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
    */
   const attachRewindAffordance = (bubble: HTMLElement, text: string): void => {
     const marker = getMapEditHistoryMarker();
-    const entries = [...controller.auditHistory, ...(controller.session?.getAuditEntries() ?? [])];
+    const entries = threadEntries(legacyThread());
     const button = el("button", {
       class: "ai-assistant-action ai-turn-rewind",
       text: "여기서 다시",
@@ -1721,8 +1946,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
 
   // Choices stay in the transcript as text, never promoted to preset-like buttons.
   // Preserve the question engagement lock so a pending answer does not auto-collapse.
-  const renderQuickReplies = (assistantText: string): void => {
-    pendingQuestion = parseQuickReplies(assistantText).length > 0;
+  const renderQuickReplies = (assistantText: string, thread: AiThread = legacyThread()): void => {
+    thread.pendingQuestion = parseQuickReplies(assistantText).length > 0;
   };
 
   let selectionTaskActive = false;
@@ -1775,26 +2000,38 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   };
 
   // AI busy 중 입력 큐(도그푸딩 결함 ⑨): 처리 중 들어온 메시지는 동시 실행(레이스) 대신
-  // 큐에 쌓고 "기다리는 메시지 N개"로 표시한 뒤, 현재 턴이 끝나면 순서대로 전송한다.
-  const pendingSends: { text: string; displayAs?: string }[] = [];
+  // 큐에 쌓고 "기다리는 메시지 N개"로 표시한 뒤, 현재 턴이 끝나면 순서대로 전송한다. 큐는 스레드마다 있다(thread.pendingSends).
   const queueIndicator = el("div", { class: "ai-pending-queue", dataset: { testid: "ai-pending-queue" } });
   queueIndicator.hidden = true;
   const refreshQueueIndicator = (): void => {
     // 채팅 대기 메시지와 바로 깔기 주문을 한 줄에 함께 센다 — 둘 다 «아직 끝나지 않은 내 지시» 다.
     const parts: string[] = [];
-    if (pendingSends.length > 0) parts.push(`기다리는 메시지 ${pendingSends.length}개`);
+    if (viewed.pendingSends.length > 0) parts.push(`기다리는 메시지 ${viewed.pendingSends.length}개`);
     const stampLine = formatStampOrderSummary(stampOrderQueue().summary());
     if (stampLine) parts.push(stampLine);
     queueIndicator.hidden = parts.length === 0;
     queueIndicator.textContent = parts.join(" · ");
   };
-  const drainPendingSends = (): void => {
-    const next = pendingSends.shift();
+  const drainPendingSends = (thread: AiThread = legacyThread()): void => {
+    if (disposed || threads.get(thread.id) !== thread || thread.turnBusy) return;
+    const next = thread.pendingSends.shift();
     refreshQueueIndicator();
-    if (next) {
-      void plainPiTurn(next.text).then(({ command, plan, questionPromoted, initialToolNames, intentNote, timing }) =>
-        runPiTurn(command, next.displayAs ?? next.text, plan, { questionPromoted, initialToolNames, intentNote, timing, runMapId: editorState.get().currentMapId ?? null }));
+    if (!next) return;
+    if (next.kind === "pi") {
+      void dispatchPiSend(thread, {
+        text: next.text,
+        ...(next.closedDecisionNote ? { closedDecisionNote: next.closedDecisionNote } : {}),
+        handoff: next.handoff ?? null,
+        selection: next.selection ?? null,
+      });
+      return;
     }
+    const project = store.getCurrent();
+    const runMapId = thread.homeDecided
+      ? (thread.homeMapId && project.maps[thread.homeMapId] ? thread.homeMapId : null)
+      : (editorState.get().currentMapId ?? null);
+    void plainPiTurn(next.text, { thread, mapId: runMapId }).then(({ command, plan, questionPromoted, initialToolNames, intentNote, timing }) =>
+      runPiTurn(command, next.displayAs ?? next.text, plan, { thread, questionPromoted, initialToolNames, intentNote, timing, runMapId }));
   };
 
   // ── 할 일 목록 표면(작업 계획 체크리스트) ─────────────────────────────────
@@ -1983,28 +2220,26 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     return false;
   };
   let abortButton: HTMLButtonElement | null = null;
-  let activeAbortController: AbortController | null = null;
+  // 도는 턴의 중단 컨트롤러는 스레드에 있다(thread.abort). Pi 턴의 것은 thread.piRun — 선택 영역 작업처럼 직접 abort 한다.
   let activeSelectionRegionController: AbortController | null = null;
-  /** `/pi` 실행 중인 Pi 에이전트의 취소 컨트롤러. 선택 영역 작업처럼 직접 abort 한다. */
-  let piRunController: AbortController | null = null;
   let activeSelectionRegionKey: string | null = null;
   const abortActiveSelectionRegionTask = (): void => {
     const regionController = activeSelectionRegionController;
     if (!regionController || regionController.signal.aborted) return;
     regionController.abort();
-    if (activeAbortController === regionController) {
+    if (viewed.abort === regionController) {
       setStatus("중단 중…");
       refreshAbortButton();
     }
   };
-  let abortNoticeShown = false;
   let progressTimer: number | null = null;
+  // 중단 단추는 보이는 스레드의 턴을 비춘다.
   const refreshAbortButton = (): void => {
     if (!abortButton) return;
     // 바로 깔기 주문은 턴 슬롯을 잡지 않는다 — 주문이 돌고 있어도 멈추기 버튼은 서야 한다.
     const stampActive = stampOrderQueue().active();
-    const running = Boolean(activeAbortController && !activeAbortController.signal.aborted) || stampActive;
-    abortButton.hidden = !turnBusy && !stampActive;
+    const running = Boolean(viewed.abort && !viewed.abort.signal.aborted) || stampActive;
+    abortButton.hidden = !viewed.turnBusy && !stampActive;
     abortButton.disabled = !running;
     abortButton.setAttribute("aria-disabled", String(!running));
     // 전송은 항상 마운트 — 진행 중엔 비활성(disabled)으로 두고 중단은 형제로 노출한다.
@@ -2019,7 +2254,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       ? narrateAiActivity({ toolName: runningActivity.toolName }).line
       : undefined;
     // 분모는 세션의 실제 안전핀(config.maxToolCalls) — 하드코딩 분모를 쓰지 마라(실한도와 어긋나 "77/30" 같은 모순 표기를 냈다).
-    setStatus(formatAiRunningStatus(
+    // 진행 줄은 옛 세션 경로 턴의 것이다 — 그 턴의 스레드 상태다.
+    setStatusFor(legacyThread(), formatAiRunningStatus(
       runningProgress.startedAt,
       now(),
       runningProgress.toolCount,
@@ -2056,32 +2292,36 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     clearAgentGhostRunningTool();
     runningActivity?.row.remove();
     runningActivity = null;
-    finishWorkCard({ ok: true });
+    finishWorkCard({ ok: true }, legacyThread());
     panel.classList.remove("is-turn-running");
     syncGlassIdle();
   };
-  const abortActiveTurn = (): void => {
+  /** 스레드의 턴을 멈춘다 — 중단 단추·작업 카드의 중지·팀 데크의 「중지」. */
+  const abortThreadTurn = (thread: AiThread): void => {
     // 멈추기는 바로 깔기 주문도 모두 끊는다(도는 것·기다리는 것).
     const stampsCancelled = stampOrderQueue().cancelAll();
-    if (stampsCancelled > 0) appendBubble("system", `바로 깔기 주문 ${stampsCancelled}개를 중단했습니다.`);
-    if (!activeAbortController || activeAbortController.signal.aborted) return;
-    const regionOwner = activeAbortController === activeSelectionRegionController || activeAbortController === piRunController;
+    if (stampsCancelled > 0) thread.logHost.appendBubble("system", `바로 깔기 주문 ${stampsCancelled}개를 중단했습니다.`);
+    cancelThreadTickets(thread, false);
+    const turnController = thread.abort;
+    if (!turnController || turnController.signal.aborted) return;
+    const regionOwner = turnController === activeSelectionRegionController || turnController === thread.piRun;
     // 중단 시점의 진행 정도를 함께 남긴다 — 툴 0개에서 끊긴 것과 40개 돌다 끊긴 것은 다른 사건이다.
-    const toolsSoFar = (controller.session?.getAuditEntries() ?? []).filter((entry) => entry.kind === "tool").length;
-    const droppedQueue = pendingSends.length;
-    pendingSends.length = 0;
+    const toolsSoFar = (thread.controller.session?.getAuditEntries() ?? []).filter((entry) => entry.kind === "tool").length;
+    const droppedQueue = thread.pendingSends.length;
+    thread.pendingSends.length = 0;
     refreshQueueIndicator();
-    if (regionOwner) activeAbortController.abort();
+    if (regionOwner) turnController.abort();
     else turnRunner.abortTurn();
-    if (!abortNoticeShown) {
-      appendBubble("system", "사용자가 중단했습니다.");
-      abortNoticeShown = true;
+    if (!thread.abortNoticeShown) {
+      thread.logHost.appendBubble("system", "사용자가 중단했습니다.");
+      thread.abortNoticeShown = true;
     }
-    workCard?.setTitle(`${workCardTitle || "작업"} — 중지됨`);
-    setStatus(regionOwner ? "중단 중…" : "대기");
+    thread.workCard?.setTitle(`${thread.workCardTitle || "작업"} — 중지됨`);
+    setStatusFor(thread, regionOwner ? "중단 중…" : "대기");
     refreshAbortButton();
     recordAiUiEvent({ surface: "panel", action: AI_UI_ACTIONS.turnAbort, detail: { toolsSoFar, droppedQueue } });
   };
+  const abortActiveTurn = (): void => abortThreadTurn(viewed);
 
   // 이 턴이 손댈 범위 — 현재 맵의 선택 사각형(사실). 그 안에서 작업할지, 새 맵 시공이라 참고용인지는
   // 세션의 의도 선언(useSelection)이 정한다. 예전에는 실내 낱말 정규식으로 스코프를 버렸다.
@@ -2147,19 +2387,21 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     const trimmed = text.trim();
     if (!trimmed) return;
     if (!ensureConfigReadyForSend()) return;
-    clearRecovery();
-    if (activeAbortController?.signal.aborted && activeAbortController !== activeSelectionRegionController) turnRunner.abortTurn();
-    if (turnBusy) {
-      pendingSends.push({
+    // 옛 세션 경로 — 보이는 스레드(옛 턴이 돌면 그 턴의 스레드)에서 돈다.
+    const thread = legacyThread();
+    clearRecovery(thread);
+    if (thread.abort?.signal.aborted && thread.abort !== activeSelectionRegionController) turnRunner.abortTurn();
+    if (thread.turnBusy) {
+      thread.pendingSends.push({
         text: trimmed,
         ...(displayAs !== undefined ? { displayAs } : {}),
       });
       refreshQueueIndicator();
       return;
     }
-    pendingQuestion = false;
+    thread.pendingQuestion = false;
     closeToolActivity();
-    workCardTitle = (displayAs ?? trimmed).replace(/\s+/gu, " ").trim().slice(0, 48);
+    thread.workCardTitle = (displayAs ?? trimmed).replace(/\s+/gu, " ").trim().slice(0, 48);
     if (!opts?.replay) attachRewindAffordance(appendBubble("user", displayAs ?? trimmed), trimmed);
     const session = ensureSession();
     // 두 턴 사이에 사용자가 데이터베이스(개념 꾸러미 등)를 고쳤을 수 있다 — 승인 대기 제안이 없으면
@@ -2192,7 +2434,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       .join("\n\n");
     if (!opts?.eventCommandScope) planningReuse.reset();
     const composerMode = opts?.eventCommandScope ? "do" : derivedComposerMode();
-    await executeTurn(session, trimmed, (onEvent, signal) =>
+    await runLegacyTurn(session, trimmed, (onEvent, signal) =>
       // instruction: 사용자 발화 원문 — 의도 선언·툴 이름 언급·능력 승격은 이것만 본다.
       session.sendUserMessage(payload, onEvent, signal, { autonomous, instruction: trimmed, scope: turnScope, composerMode,
         ...(opts?.eventCommandScope ? { eventCommandScope: opts.eventCommandScope, goalAction: "new-goal" as const } : {}) }),
@@ -2206,34 +2448,28 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   // 채팅 턴(aiTurnRunner)과 선택 영역 작업(aiRegionTaskRunner)이 공유하는 표면. 가변 필드는
   // 접근자로 넘겨 상태의 소유권을 이 클로저에 남긴다 — 실행부는 사용자일 뿐이다.
   // 요소(panel 등)는 이 지점보다 아래에서 만들어지므로 getter 로 늦게 읽는다(TDZ 회피).
+  // 옛 세션 경로의 턴은 그 턴을 낸 스레드(legacyThread)에 묶인다 — 늦은 정산도 그 스레드에 붙는다.
   const runSurface: AiRunSurface = {
     get panel() { return panel; },
-    get log() { return log; },
+    get log() { return legacyThread().log; },
     get sendButton() { return sendButton; },
-    get controller() { return controller; },
-    get turnBusy() { return turnBusy; },
-    set turnBusy(value) {
-      turnBusy = value;
-      if (!value) {
-        for (const resolve of idleWaiters) resolve();
-        // 조수 턴이 끝났다 — 적용 차례를 기다리던 바로 깔기 주문을 깨운다.
-        stampOrderQueue().pokeGate();
-      }
-    },
+    get controller() { return legacyController; },
+    get turnBusy() { return legacyThread().turnBusy; },
+    set turnBusy(value) { setThreadBusy(legacyThread(), value); },
     get disposed() { return disposed; },
-    get abortNoticeShown() { return abortNoticeShown; },
-    set abortNoticeShown(value) { abortNoticeShown = value; },
-    get activeAbortController() { return activeAbortController; },
-    set activeAbortController(value) { activeAbortController = value; },
+    get abortNoticeShown() { return legacyThread().abortNoticeShown; },
+    set abortNoticeShown(value) { legacyThread().abortNoticeShown = value; },
+    get activeAbortController() { return legacyThread().abort; },
+    set activeAbortController(value) { legacyThread().abort = value; },
     get collapseAfterAiWork() { return collapseAfterAiWork; },
     set collapseAfterAiWork(value) { collapseAfterAiWork = value; },
     get collapsed() { return collapsed; },
-    get conversationId() { return conversationId; },
-    get conversationScope() { return conversationScope; },
+    get conversationId() { return legacyThread().id; },
+    get conversationScope() { return scopeOf(legacyThread()); },
     get runningPhaseStatus() { return runningPhaseStatus; },
     set runningPhaseStatus(value) { runningPhaseStatus = value; },
     get runningProgress() { return runningProgress; },
-    setStatus: (text, record) => setStatus(text, record),
+    setStatus: (text, record) => setStatusFor(legacyThread(), text, record),
     beginTurnProgress: () => beginTurnProgress(),
     endTurnProgress: () => endTurnProgress(),
     refreshRunningStatus: (record) => refreshRunningStatus(record),
@@ -2267,7 +2503,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   } | null = null;
 
   const holdProposal = (calls: readonly ProposedCall[], assistantBubble?: HTMLElement | null): void => {
-    const session = controller.session;
+    const session = legacyController.session;
     if (!session || calls.length === 0) return;
     deferredProposal = {
       calls,
@@ -2287,7 +2523,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   const applyPendingProposal = async (): Promise<string | null> => {
     const pending = deferredProposal;
     if (!pending) return "적용할 변경이 없습니다.";
-    if (turnBusy) return "진행 중인 작업이 끝난 뒤에 적용하세요.";
+    if (viewed.turnBusy) return "진행 중인 작업이 끝난 뒤에 적용하세요.";
     const outcome = await applyProposal(pending.calls, pending.assistantBubble);
     if (outcome !== "applied") return "변경을 적용하지 못했습니다 — 커밋 게이트가 반려했거나 기준 프로젝트가 바뀜습니다.";
     deferredProposal = null;
@@ -2299,7 +2535,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     if (!pending) return;
     deferredProposal = null;
     proposalApi.pendingProposalMessage = null;
-    controller.session?.rebaseProject(store.getCurrent());
+    viewed.controller.session?.rebaseProject(store.getCurrent());
     appendBubble("system", `검토에서 변경 ${pending.calls.length}건을 버렸습니다 — 프로젝트는 그대로입니다.`);
     setStatus("대기");
   };
@@ -2328,10 +2564,25 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     appendAiDocument: (documentData) => appendAiDocument(documentData),
     hasPendingQuestion: () => hasPendingQuestion(),
     openAiSettings: (focusTarget) => openAiSettings(focusTarget),
-    renderQuickReplies: (assistantText) => renderQuickReplies(assistantText),
+    renderQuickReplies: (assistantText) => renderQuickReplies(assistantText, legacyThread()),
     refreshContextMeter: () => refreshContextMeter(),
   });
   const executeTurn = turnRunner.executeTurn;
+  /**
+   * 옛 세션 경로 턴 — 낸 스레드를 legacyOwner 로 붙잡는다(실행 표면·제안 카드가 그 스레드를 본다).
+   * 그 스레드를 떠나면 viewThread 가 이 턴을 접는다. 늦은 정산까지 끝나면 놓는다.
+   */
+  const runLegacyTurn = async (...args: Parameters<typeof executeTurn>): Promise<void> => {
+    const thread = viewed;
+    legacyOwner = thread;
+    thread.legacyTurn = true;
+    try {
+      await executeTurn(...args);
+    } finally {
+      thread.legacyTurn = false;
+      if (legacyOwner === thread) legacyOwner = null;
+    }
+  };
 
 
   // 풀스크린 시연 실행 창이 AI 패널을 가리고 있으면, 턴 완료를 사용자에게 알린다
@@ -2403,8 +2654,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     ...(opts?.initialToolNames ? { initialToolNames: opts.initialToolNames } : {}),
     ...(opts?.intentNote ? { intentNote: opts.intentNote } : {}),
   } : {};
-  /** «이어 하기» 단추가 평소 전송 경로(맵 소유권·분류)로 보낸 요청 — 같은 글의 runPiTurn 이 한 번 가져간다. */
-  let pendingResume: { readonly from: string; readonly task: string; readonly doneMapIds: readonly string[] } | null = null;
+  // «이어 하기» 단추가 평소 전송 경로(맵 소유권·분류)로 보낸 요청은 thread.pendingResume — 같은 글의 runPiTurn 이 한 번 가져간다.
   /**
    * 이어 하기는 원래 실행의 연결·모델로 잇는다(aiResumeProvider.ts). 지금 연결이 다르면 원래 연결을 쓸 수 있는지 보고 되돌린다.
    * 쓸 수 없으면 알림 자리에서 사용자가 고른다 — 저절로 다른 연결로 잇지 않는다.
@@ -2431,6 +2681,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     proceed();
   };
   const runPiTurn = async (command: ParsedPiCommand, displayText: string, plan: PiRunPlan | null, opts: { readonly questionPromoted?: boolean; readonly slotClaimed?: boolean; readonly initialToolNames?: readonly string[]; readonly intentNote?: string | null;
+    /** 이 턴을 낸 스레드 — 없으면 보이는 스레드. 턴의 말풍선·작업 카드·저장·상태는 끝까지 이 스레드에 붙는다(그 사이 다른 스레드를 봐도). */
+    readonly thread?: AiThread;
     /** 보낸 문장 말풍선을 send() 가 분류 전에 이미 붙였다. */
     readonly echoed?: boolean;
     /** 모델에 보낸 전체 지시문 — 말풍선(displayText)과 다를 때만. 입력창을 되살릴 때 함께 되살린다. */
@@ -2443,31 +2695,42 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     readonly polish?: import("@/ai/piAgent/featureReview").FeaturePolishOptions;
     /** 첫 화면 참고 그림 — 이 턴의 첫 사용자 차례에 그림으로 실린다. */
     readonly images?: readonly string[];
-    /** 보낸 순간 보고 있던 맵 — 사용자 항목의 문맥(context.mapId)으로 남는다. */
-    readonly runMapId: string | null }): Promise<void> => {
+    /** 보낸 순간 정한 맵 — 사용자 항목의 문맥(context.mapId)으로 남는다. */
+    readonly runMapId: string | null;
+    /** 이 실행이 대기열(aiMapRunQueue)에서 잡은 표. foreground 가 아니면 background 보드로 알린다. */
+    readonly slotTicket?: MapRunTicket;
+    /** 대기열·분류 단계에서 미리 만든 사용자 항목과 꼬리 — 이어받아 표지가 끊기지 않게 한다. */
+    readonly preTurnUserEntry?: AuditEntry;
+    readonly preTail?: (entries: readonly AuditEntry[]) => AuditEntry[] }): Promise<void> => {
+    // 보낸 스레드를 붙잡는다 — 감사 행·저장·말풍선은 끝날 때 보이는 스레드가 아니라 이 스레드에 붙는다.
+    const thread = opts.thread ?? viewed;
+    // 프로젝트를 바꿔 접힌 스레드(창이 더는 들고 있지 않다)에서는 새 실행을 시작하지 않는다 — 분류가 전환 뒤에 끝난 경우.
+    if (disposed || threads.get(thread.id) !== thread) {
+      if (opts.preTail) thread.pendingTails.delete(opts.preTail);
+      return;
+    }
+    const log = thread.log;
+    const say = (role: AiBubbleRole, text: string): HTMLElement => thread.logHost.appendBubble(role, text);
     // slotClaimed: 호출자(평문 경로)가 의도 분류 전에 이미 슬롯을 잡았다. 그 경우 turnBusy=true 는
     // «다른 턴이 점유 중» 이 아니라 «이 턴의 분류 단계» 다 — 여기서 다시 거부하면 자기 턴을 죽인다.
-    if (turnBusy && opts?.slotClaimed !== true) {
+    if (thread.turnBusy && opts?.slotClaimed !== true) {
       toast("진행 중인 응답이 끝난 뒤 다시 시도하세요", "info");
       return;
     }
-    pendingReviewPrompt?.remove();
-    pendingReviewPrompt = null;
-    workCardTitle = (displayText || command.task).replace(/\s+/gu, " ").trim().slice(0, 48);
-    if (displayText && !opts?.echoed) appendBubble("user", displayText);
+    thread.pendingReviewPrompt?.remove();
+    thread.pendingReviewPrompt = null;
+    thread.workCardTitle = (displayText || command.task).replace(/\s+/gu, " ").trim().slice(0, 48);
+    if (displayText && !opts?.echoed) say("user", displayText);
     // 앱이 실행 도중 꺼지면(강제 종료·충돌) 이 대화는 저장되지 않아 다시 켰을 때 요청까지 사라졌다(#5188-4, 데스크톱 빌드 실측).
     // 시작할 때 요청과 «실행 중» 표지를 먼저 남긴다 — 정상으로 끝나면 아래 finally 가 표지 없는 기록으로 덮는다.
-    // 보낸 대화를 붙잡는다 — 감사 행·저장은 끝날 때 열린 대화가 아니라 이 대화에 붙는다.
-    const turnOwner = captureTurnConversation();
-    const turnConversation0 = turnOwner.id, turnScope0 = turnOwner.scope;
     const turnContext = turnMapContext(opts.runMapId);
-    const turnUserEntry: AuditEntry = { kind: "user", text: displayText || command.task, at: new Date().toISOString(), context: turnContext };
+    const turnUserEntry: AuditEntry = opts.preTurnUserEntry ?? { kind: "user", text: displayText || command.task, at: new Date().toISOString(), context: turnContext };
+    let auditRecorded = false;
     const withTurnUser = (entries: readonly AuditEntry[]): AuditEntry[] =>
-      entries.some((entry) => entry.kind === "user" && entry.text === turnUserEntry.text) ? [...entries] : [...entries, turnUserEntry];
-    const settledTurnEntries = (): AuditEntry[] => withTurnUser(turnOwner.entries());
+      auditRecorded || entries.includes(turnUserEntry) ? [...entries] : [...entries, turnUserEntry];
     // 표지에 이어 하기 기록을 붙인다(src/ai/piAgent/runResume.ts) — 같은 열쇠를 워커가 적용 호출 기록과 함께 프로젝트에 싣는다.
-    const resumed = pendingResume && pendingResume.task === command.task ? pendingResume : null;
-    pendingResume = null;
+    const resumed = thread.pendingResume && thread.pendingResume.task === command.task ? thread.pendingResume : null;
+    thread.pendingResume = null;
     const runResumeKey = crypto.randomUUID();
     const turnStartedAt = Date.now();
     const turnProvider = currentProviderId(), turnModel = loadAiConfig().model;
@@ -2477,15 +2740,15 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       mode: command.mode === "team" ? "team" : "single", ...(command.mapIds.length ? { mapIds: [...command.mapIds] } : {}), startedAt: turnStartedAt,
       ...(teamProgress.done.size ? { doneMaps: [...teamProgress.done] } : {}), provider: turnProvider, model: turnModel });
     const withInFlight = (entries: readonly AuditEntry[]): AuditEntry[] => [...withTurnUser(entries), { kind: "status", text: inFlightMarkerText(turnJournal()), at: turnUserEntry.at }];
-    const persistInFlight = (): void => persistConversation({ id: turnConversation0, scope: turnScope0, entries: withInFlight(turnOwner.entries()) });
+    // 이 턴이 도는 동안 이 스레드의 어떤 저장(배경 실행·이 턴의 실행 기록·대화 전환 보관)도 사용자 말·«실행 중» 표지를 지킨다 — finally 에서 뗀다.
+    if (opts.preTail) thread.pendingTails.delete(opts.preTail);
+    thread.pendingTails.add(withInFlight);
+    const persistInFlight = (): void => persistThread(thread);
     persistInFlight();
-    // 같은 대화의 배경 실행 저장도 이 턴의 사용자 말·표지를 지키게 한다 — finally 에서 뗀다.
-    const pendingTail = { id: turnConversation0, compose: withInFlight };
-    pendingTurnTails.add(pendingTail);
-    if (opts?.questionPromoted) appendBubble("system", "프로젝트를 바꾸지 않고 확인해서 답할게요.");
-    const progress = canvasProgress ?? startAiCanvasProgress(displayText || command.task);
-    canvasProgress = progress;
-    liveStatus?.root.remove();
+    if (opts?.questionPromoted) say("system", "프로젝트를 바꾸지 않고 확인해서 답할게요.");
+    const progress = thread.canvasProgress ?? startThreadCanvasProgress(thread, displayText || command.task);
+    thread.canvasProgress = progress;
+    thread.liveStatus?.root.remove();
     // 작업 스트림 카드(목업 v4): 조수별 도구 호출·실제 인자·결과·걸린 시간·모델 글·할 일·일꾼 미리보기. 옛 한 줄 상태는 머리줄로 품는다.
     const turnBase = store.getCurrent();
     const turnFirstMvp = firstMvpRoute(turnBase, command.task).firstMvp;
@@ -2497,102 +2760,126 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       mapName: (mapId) => store.getCurrent().maps[mapId]?.name?.trim() || undefined,
       onPreview: (mapId) => { selectEditorMap(mapId); },
     });
-    liveStatus = turnLiveStatus;
-    composerShell.commandBar.before(turnLiveStatus.root);
+    thread.liveStatus = turnLiveStatus;
     const turnReference = createAiReferenceView({ images: opts?.images ?? [], baseProject: store.getCurrent() });
     // 만든 것 카드 — 실행 중 체크포인트가 스토어에 들어올 때마다 새 항목을 카드로(aiCreationCards.ts). 한 줄 상태 바로 위에 쌓인다.
-    creationFeed?.root.remove();
+    thread.creationFeed?.root.remove();
     const turnCreations: CreationFeed = createCreationFeed(store.getCurrent(), {
-      ...changeUndoDeps,
+      ...changeUndoDepsFor(thread),
       open: (item) => openChangeItem(item, { eventEditor: true }),
       announcePlacement: (project, item) => announceAiPlacement(project, item),
       reducedMotion: prefersReducedMotion,
       makingAppearance: (appearanceId) => appearanceChipMaking(appearanceId),
     });
-    creationFeed = turnCreations;
-    creationFeedRelease?.();
-    creationFeedRelease = watchCharacterMaking(turnCreations);
-    turnLiveStatus.root.before(turnCreations.root);
+    thread.creationFeed = turnCreations;
+    thread.creationFeedRelease?.();
+    thread.creationFeedRelease = watchCharacterMaking(turnCreations);
+    // 작업 스트림·만든 것 카드는 컴포저 위 공용 자리에 선다 — 보이는 스레드의 것만.
+    mountTurnChrome(thread);
     const unsubscribeCreations = store.subscribe((project) => turnCreations.observe(project));
-    runSurface.turnBusy = true;
+    setThreadBusy(thread, true);
     refreshSendEnabled();
     await progress.paint();
-    if (disposed || canvasProgress !== progress) { pendingTurnTails.delete(pendingTail); return; }
+    if (disposed || thread.canvasProgress !== progress) {
+      thread.pendingTails.delete(withInFlight);
+      if (!auditRecorded) thread.controller.auditHistory.push(turnUserEntry);
+      persistThread(thread);
+      return;
+    }
     // 기존 턴과 같은 중단 버튼을 쓴다 — 컨트롤러를 활성 자리에 앉히고 실행 중 표시(turnBusy)를 켠다.
     // 다음 턴은 지난 턴의 종료 4축을 물고 가지 않는다 — 세션 경로 beginWorkPlanTurn 의 슬롯 클리어와 같은 수명이다.
-    piRunOutcome = null;
-    refreshRunOutcome();
-    piRunController = new AbortController();
-    activeAbortController = piRunController;
-    abortNoticeShown = false;
-    runSurface.turnBusy = true;
+    thread.piRunOutcome = null;
+    if (thread === viewed) refreshRunOutcome();
+    const piRun = new AbortController();
+    if (thread.abort?.signal.aborted) piRun.abort(thread.abort.signal.reason);
+    thread.piRun = piRun;
+    thread.abort = piRun;
+    thread.abortNoticeShown = false;
+    setThreadBusy(thread, true);
     refreshAbortButton();
     let reviewCard: AiWorkCard | null = null;
-    // 팀 데크의 「중지」 는 이 컨트롤러를 모른다 — 버스에 같은 abort 경로를 걸어 둔다(두 버튼, 한 동작).
-    setTeamStopHandler(() => abortActiveTurn());
+    syncTeamStopHandler();
     // 유휴 판정을 갱신해야 로그 카드가 펼쳐진다 — 이 경로는 세션 턴 러너를 거치지 않아 스스로 부른다.
     syncGlassIdle();
     // 조수가 ask_tileset_change 로 물었으면 턴이 끝난 뒤 질문 카드를 띄운다(마지막 질문 하나).
     let tilesetQuestion = null as TilesetChangeQuestion | null;
     // 스토어·없는 기물 카드 — 조수가 generate_missing_object 를 한 턴에 여러 번 부르면 모두 모아 함께 줄 세운다.
     const storeCards: StoreCardRequest[] = [];
-    const turnConversation = turnConversation0;
     // 요청 특징 확인표 — 짓기 턴에서 조수가 적은 항목과 1배 확인 바퀴별 결과(aiFeatureChecklist.ts).
     const polishRequest = opts?.polish?.request ?? command.task;
     const featureChecklist = createFeatureChecklistView((element) => { log.append(element); followConversationLog(log); }, {
       // 다듬기는 같은 맵 범위로 평소 Pi 턴을 하나 더 보낸다 — 맵 소유권·대기열·중지 단추가 그대로 적용된다.
       // 다듬을 맵은 앞 턴 확인표가 본 맵이고, 그 맵을 지은 마지막 호출 인자를 함께 넘긴다(다듬기는 새 세션이다).
+      // 단추는 이 스레드 로그에 있다 — 같은 스레드로 보낸다(프로젝트를 바꿔 스레드가 사라졌으면 보내지 않는다).
       onPolish: ({ mapIds, lastBuilds }) => {
-        if (disposed || turnConversation !== conversationId) return;
+        if (disposed || threads.get(thread.id) !== thread) return;
         void runPiTurn({ ...command, task: `[다듬기] ${polishRequest}`, ...(mapIds.length ? { mapIds } : {}) }, "다듬기 — 1배 확인·독립 비평으로 더 고칩니다(최대 30분, 중지 단추로 멈춤)", plan,
-          { runMapId: opts.runMapId, polish: { ...FEATURE_POLISH_DEFAULT, request: polishRequest, mapIds, lastBuilds },
+          { thread, runMapId: opts.runMapId, polish: { ...FEATURE_POLISH_DEFAULT, request: polishRequest, mapIds, lastBuilds },
             initialToolNames: [...new Set([...(opts?.initialToolNames ?? []), ...FEATURE_POLISH_TOOLS, ...Object.values(lastBuilds).map((b) => b.tool)])] });
       },
     });
+    const isBackgroundTicket = opts.slotTicket ? !opts.slotTicket.foreground : false;
+    let turnPhase: string | undefined;
     try {
       await runPiCommand(command, {
-        onEvent: event => { if (noteTeamProgress(teamProgress, event)) persistInFlight(); progress.event(event); featureChecklist.event(event); turnLiveStatus.event(event); turnReference.event(event); reportPiImageUnavailable(event); regionWarnings = regionWarningsFromEvent(event) ?? regionWarnings; },
-        getApprovedTilesetFamilies: () => approvedTilesetFamilies,
+        ...(isBackgroundTicket ? { background: true, focus: "visible-only" as const } : {}),
+        onEvent: event => { if (noteTeamProgress(teamProgress, event)) persistInFlight(); progress.event(event); featureChecklist.event(event); turnLiveStatus.event(event); turnReference.event(event); reportPiImageUnavailable(event); thread.regionWarnings = regionWarningsFromEvent(event) ?? thread.regionWarnings; },
+        onActivity: (state) => {
+          turnPhase = state.phase;
+          if (isBackgroundTicket && opts.slotTicket) reportBackgroundBoard(opts.slotTicket.id, state);
+        },
+        getApprovedTilesetFamilies: () => thread.approvedTilesetFamilies,
         onTilesetChangeQuestion: (question) => { tilesetQuestion = question; },
         onStoreCard: (request) => { storeCards.push(request); },
-        appendBubble: (role, line) => appendBubble(role, line),
+        appendBubble: (role, line) => say(role, line),
         openAiSettings: () => openAiSettings("first"),
-        appendProcess: (text) => (reviewCard ?? ensureWorkCard()).attachElement(el("p", { class: "ai-work-process-note", text })),
-        appendCard: (element) => { appendChangeCard(element); },
+        appendProcess: (text) => (reviewCard ?? ensureWorkCard(thread)).attachElement(el("p", { class: "ai-work-process-note", text })),
+        appendCard: (element) => { thread.logHost.appendChangeCard(element); },
         appendReviewPrompt: (element) => {
-          reviewCard = ensureWorkCard();
-          pendingReviewPrompt?.remove();
-          pendingReviewPrompt = element;
+          reviewCard = ensureWorkCard(thread);
+          thread.pendingReviewPrompt?.remove();
+          thread.pendingReviewPrompt = element;
           log.append(element);
           followConversationLog(log);
         },
-        setStatus,
-        getCurrentMapId: () => editorState.get().currentMapId ?? null,
-        ...(foregroundRunKey !== undefined ? { runKey: foregroundRunKey } : {}),
-        ...(foregroundRunRegion !== undefined ? { region: foregroundRunRegion } : {}),
-        threadId: turnConversation0,
-        signal: piRunController.signal,
-        showChangeReceipt: (receipt) => showPiChangeReceipt(receipt, reviewCard ?? undefined),
+        setStatus: (text) => setStatusFor(thread, text),
+        getCurrentMapId: () => opts.runMapId ?? editorState.get().currentMapId ?? null,
+        ...(thread.foregroundRunKey !== undefined ? { runKey: thread.foregroundRunKey } : {}),
+        ...(thread.foregroundRunRegion !== undefined ? { region: thread.foregroundRunRegion } : {}),
+        threadId: thread.id,
+        signal: piRun.signal,
+        showChangeReceipt: (receipt) => showPiChangeReceipt(thread, receipt, reviewCard ?? undefined),
         onReviewResolved: (applied) => { reviewCard?.finish({ ok: true, message: applied ? "적용 완료" : "버림" }); },
         // 종료 4축 — 세션이 없는 Pi 경로가 직접 게시한다(2026-09-11 실측: 20턴 내내 미렌더).
-        setRunOutcome: (outcome) => { piRunOutcome = outcome; refreshRunOutcome(); },
+        setRunOutcome: (outcome) => { thread.piRunOutcome = outcome; if (thread === viewed) refreshRunOutcome(); },
         // Pi 경로는 세션도 없고 auditHistory 를 채우는 곳도 없어서, 브리지 audit() 이 늘 빈 배열이었다
         // (2026-09-16 실측). 세션 항목과 같은 자리에 누적해 bridge·내보내기가 같은 원천을 본다.
-        // 실행 기록은 실행이 끝난 뒤 늦게 온다 — 보낸 대화의 기록에 붙이고 그 대화로 저장한다(그 사이 대화를 바꿨어도).
+        // 실행 기록은 실행이 끝난 뒤 늦게 온다 — 보낸 스레드의 기록에 붙이고 그 스레드로 저장한다(그 사이 다른 스레드를 봤어도).
+        // 아직 도는 중이면 «실행 중» 표지를 지킨다(꼬리) — 앱이 꺼져도 이어 하기가 남게.
         onRunAudit: (rows) => {
-          turnOwner.history().push(...withUserContext(rows, turnContext));
-          persistConversation({ id: turnConversation0, scope: turnScope0, entries: settledTurnEntries() });
+          const withCtx = withUserContext(rows, turnContext);
+          const normalized = withCtx.some((row) => row.kind === "user") ? withCtx : [turnUserEntry, ...withCtx];
+          if (!auditRecorded) {
+            auditRecorded = true;
+            const existingIdx = thread.controller.auditHistory.indexOf(turnUserEntry);
+            if (existingIdx >= 0) thread.controller.auditHistory.splice(existingIdx, 1, ...normalized);
+            else thread.controller.auditHistory.push(...normalized);
+          } else {
+            thread.controller.auditHistory.push(...withCtx);
+          }
+          persistThread(thread);
         },
         onSpend: (spend) => {
-          const costUsd = spend.costUsd !== undefined ? (conversationSpend.costUsd ?? 0) + spend.costUsd : conversationSpend.costUsd;
-          const billing = spend.billing ?? conversationSpend.billing;
-          conversationSpend = {
-            turns: conversationSpend.turns + spend.turns,
-            tokens: conversationSpend.tokens + spend.tokens,
+          const before = thread.spend;
+          const costUsd = spend.costUsd !== undefined ? (before.costUsd ?? 0) + spend.costUsd : before.costUsd;
+          const billing = spend.billing ?? before.billing;
+          thread.spend = {
+            turns: before.turns + spend.turns,
+            tokens: before.tokens + spend.tokens,
             ...(costUsd !== undefined ? { costUsd } : {}),
             ...(billing ? { billing } : {}),
           };
-          paintConversationSpend();
+          if (thread === viewed) paintConversationSpend();
         },
       }, {
         ...piRunOptionsFor(plan, opts),
@@ -2606,40 +2893,57 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       unsubscribeCreations();
       turnCreations.observe(store.getCurrent());
       progress.finish();
-      const phase = currentTeamActivity()?.phase;
-      const turnOk = phase !== "실패" && phase !== "중단" && piRunController?.signal.aborted !== true;
+      const phase = isBackgroundTicket ? turnPhase : (turnPhase ?? currentTeamActivity()?.phase);
+      if (isBackgroundTicket && opts.slotTicket && phase !== "검토 대기") {
+        reportBackgroundBoard(opts.slotTicket.id, null);
+      }
+      const turnOk = phase !== "실패" && phase !== "중단" && !piRun.signal.aborted;
       turnLiveStatus.finish(turnOk);
-      // 첫 MVP 가 끝나면 초안을 한 장으로 한 번 띄운다. 다시 볼 때는 끝 카드 링크·⌘K.
-      if (turnFirstMvp && turnOk && !disposed) openDraftView();
+      // 첫 MVP 가 끝나면 초안을 한 장으로 한 번 띄운다(보이는 스레드일 때만). 다시 볼 때는 끝 카드 링크·⌘K.
+      if (turnFirstMvp && turnOk && !disposed && thread === viewed) openDraftView();
       turnReference.finish();
-      if (canvasProgress === progress) canvasProgress = null;
-      finishWorkCard({ ok: phase !== "실패" && phase !== "중단", message: phase === "검토 대기" ? "검토 필요" : phase === "실패" ? "실패" : phase === "중단" ? "중단" : undefined });
+      if (thread.canvasProgress === progress) thread.canvasProgress = null;
+      finishWorkCard({ ok: phase !== "실패" && phase !== "중단", message: phase === "검토 대기" ? "검토 필요" : phase === "실패" ? "실패" : phase === "중단" ? "중단" : undefined }, thread);
       // 다음 턴이 이번 4축을 물고 가지 않게 한다 — 세션 경로 beginWorkPlanTurn 의 슬롯 클리어와 같은 수명.
-      piRunOutcome = null;
-      setTeamStopHandler(null);
-      if (activeAbortController === piRunController) activeAbortController = null;
-      piRunController = null;
-      runSurface.turnBusy = false;
+      thread.piRunOutcome = null;
+      if (thread.abort === piRun) thread.abort = null;
+      if (thread.piRun === piRun) thread.piRun = null;
+      setThreadBusy(thread, false);
+      syncTeamStopHandler();
       refreshAbortButton();
       syncGlassIdle();
-      // 실행이 끝났다(성공·실패·중지 모두) — «실행 중» 표지 없는 기록으로 덮는다.
-      pendingTurnTails.delete(pendingTail);
-      persistConversation({ id: turnConversation0, scope: turnScope0, entries: settledTurnEntries() });
+      // 실행이 끝났다(성공·실패·중지 모두) — 사용자 말은 기록에 남기고 «실행 중» 표지는 걷는다.
+      thread.pendingTails.delete(withInFlight);
+      if (!auditRecorded && !thread.controller.auditHistory.includes(turnUserEntry)) {
+        thread.controller.auditHistory.push(turnUserEntry);
+      }
+      persistThread(thread);
     }
-    if (tilesetQuestion && !disposed && turnConversation === conversationId) showTilesetChangeCard(tilesetQuestion);
-    if (storeCards.length && !disposed && turnConversation === conversationId) showStoreCards(storeCards);
+    // 질문·스토어 카드는 그 스레드 로그에 붙는다 — 숨은 동안 끝났으면 다시 볼 때 보인다.
+    if (tilesetQuestion && !disposed && threads.get(thread.id) === thread) showTilesetChangeCard(thread, tilesetQuestion);
+    if (storeCards.length && !disposed && threads.get(thread.id) === thread) showStoreCards(thread, storeCards);
   };
   /**
    * 스토어 카드(aiStoreCard). 넣기·그리기·있는 타일 고르기는 후속 요청을 평소 전송 경로로 보낸다. 올리기·숨기기는 카드 안에서 끝난다.
    * 없는 기물 그리기 요청(generate_missing_object)은 이 턴의 것을 모두 한 묶음 카드로 — 공방 작업 줄에 함께 서서 동시에 그리고,
    * 다 넣으면 후속 요청 하나로 조수가 한꺼번에 놓는다. 그 밖의 스토어 카드는 예전처럼 마지막 하나.
+   * 카드는 그 스레드 로그에 붙고, 「알아서 고르기」가 숨은 스레드에서 끝나도 그 스레드의 후속 턴으로 이어간다.
    */
-  const showStoreCards = (requests: readonly StoreCardRequest[]): void => {
-    const owner = conversationId;
+  const showStoreCards = (thread: AiThread, requests: readonly StoreCardRequest[]): void => {
+    const log = thread.log;
     const followUp = (text: string): void => {
-      if (disposed || owner !== conversationId) return;
-      restoreComposer(text);
-      void send();
+      if (disposed || threads.get(thread.id) !== thread) return;
+      if (thread === viewed && !input.value.trim() && !thread.turnBusy) {
+        restoreComposer(text);
+        void send();
+        return;
+      }
+      if (thread.turnBusy) {
+        thread.pendingSends.push({ kind: "pi", text, handoff: null, selection: null });
+        refreshQueueIndicator();
+        return;
+      }
+      void dispatchPiSend(thread, { text, handoff: null, selection: null });
     };
     const objectRequests = requests.filter(isObjectGenRequest);
     // 음악 카드는 장면마다 따로 오므로(「게임 음악 전부」) 한 카드로 묶는다 — 장면마다 한 곡을 고르고 한 번에 넣는다.
@@ -2654,19 +2958,18 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     if (other) log.append(createStoreCard(other, followUp));
     followConversationLog(log);
   };
-  /** 칩셋 계열 변경 질문 카드. 고르면 승인 목록을 고치고 후속 요청을 평소 전송 경로로 보낸다. */
-  const showTilesetChangeCard = (question: TilesetChangeQuestion): void => {
-    const owner = conversationId;
+  /** 칩셋 계열 변경 질문 카드. 고르면 그 스레드의 승인 목록을 고치고 후속 요청을 평소 전송 경로로 보낸다. */
+  const showTilesetChangeCard = (thread: AiThread, question: TilesetChangeQuestion): void => {
     const card = createTilesetChangeCard(store.getCurrent(), question, (decision) => {
-      if (disposed || owner !== conversationId) return;
-      if (decision.approved && !approvedTilesetFamilies.includes(decision.family)) {
-        approvedTilesetFamilies = [...approvedTilesetFamilies, decision.family];
+      if (disposed || thread !== viewed) return;
+      if (decision.approved && !thread.approvedTilesetFamilies.includes(decision.family)) {
+        thread.approvedTilesetFamilies = [...thread.approvedTilesetFamilies, decision.family];
       }
       restoreComposer(decision.followUp);
       void send();
     });
-    log.append(card);
-    followConversationLog(log);
+    thread.log.append(card);
+    followConversationLog(thread.log);
   };
   // do 레벨의 질문 발화를 읽기 전용으로 승격하는 분류 호출 — 세션 경로의 mode=question→ask 자동
   // 승격이 Pi 이관(2026-09-11)에서 빠져 「균형」 질문 턴에 쓰기 툴이 달려 갔다(2026-09-12 실측).
@@ -2675,9 +2978,9 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   /** 평문 한 줄 → Pi 명령 + 실행 계획. 팀 비트는 설정에서, 읽기 전용·계획은 자율성 다이얼에서 온다. */
   type PlainPiTurn = { readonly command: ParsedPiCommand; readonly plan: PiRunPlan; readonly questionPromoted: boolean; readonly clarify?: string; readonly widenLine?: string; readonly widen?: ImagePlanScene; readonly initialToolNames?: readonly string[]; readonly intentNote?: string | null; readonly timing: TurnTimingRecorder };
   /** 그림 도안 먼저(설정, src/ai/imagePlan.ts): 넓힌 새 장소면 도안 한 장을 받아 첨 요청 그림으로 싣는다. 계정이 없거나 실패하면 한 줄만 남기고 도안 없이 짓는다. */
-  const imagePlanImages = async (widen: PlainPiTurn["widen"], say: (line: string) => void): Promise<{ readonly images: readonly string[]; readonly note?: string; readonly read?: ImagePlanRead | null }> => {
+  const imagePlanImages = async (widen: PlainPiTurn["widen"], say: (line: string) => void, setLine: (text: string) => void = setStatus): Promise<{ readonly images: readonly string[]; readonly note?: string; readonly read?: ImagePlanRead | null }> => {
     if (!widen || loadAiConfig().imagePlanBuild === false) return { images: [] };
-    setStatus((loadAiConfig().imagePlanCandidates ?? 1) > 1 ? "그림 도안 여러 장 그려 고르는 중(약 1~2분)…" : "그림 도안 그리는 중(약 1분)…");
+    setLine((loadAiConfig().imagePlanCandidates ?? 1) > 1 ? "그림 도안 여러 장 그려 고르는 중(약 1~2분)…" : "그림 도안 그리는 중(약 1분)…");
     const candidates = loadAiConfig().imagePlanCandidates ?? 1;
     const outcome = await requestImagePlanMockup(widen, undefined, candidates);
     console.info(`imagePlan: outcome=${outcome.kind} read=${outcome.kind === "mockup" && hasLayout(outcome.read) ? "ok" : outcome.kind === "mockup" && outcome.read ? "describe-only" : "none"}`);
@@ -2687,28 +2990,28 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     return { images: [outcome.dataUrl], note: imagePlanBuildNote(widen, outcome.read), read: outcome.read };
   };
   /** 지은 뒤 도안과 맞대기(imagePlanFollowCheck.ts): 기준 아래면 없는 요소만 고치는 후속 요청을 평소 전송 경로로 한 번 보낸다. */
-  const planFollowAfterTurn = async (before: Project, plan: { readonly images: readonly string[]; readonly read?: ImagePlanRead | null }): Promise<void> => {
+  const planFollowAfterTurn = async (before: Project, plan: { readonly images: readonly string[]; readonly read?: ImagePlanRead | null }, thread: AiThread): Promise<void> => {
     const planUrl = plan.images[0];
     if (!planUrl || disposed) return;
     const map = builtMapOf(before, store.getCurrent());
     if (!map) return;
-    const owner = conversationId;
     let sentFix = false;
     try {
-      setStatus("지은 맵을 도안과 맞대는 중…");
+      setStatusFor(thread, "지은 맵을 도안과 맞대는 중…");
       const result = await checkPlanFollow(store.getCurrent(), map, planUrl, plan.read ?? null);
-      if (!result || disposed || owner !== conversationId) return;
+      // 고침 요청은 입력창을 거쳐 보이는 스레드로 간다 — 그 사이 다른 스레드를 보고 있으면 두지 않는다.
+      if (!result || disposed || thread !== viewed) return;
       const pct = Math.round(result.check.score * 100);
       console.info(`imagePlan: follow=${pct} layout=${result.check.layout} missing=${result.check.elements.filter((e) => e.mark !== "present").length}`);
-      appendBubble("system", result.fix ? `도안과 맞대 보니 ${pct}% 따랐어요 — 빠진 것만 고칠게요.` : `도안과 맞대 보니 ${pct}% 따랐어요.`);
+      thread.logHost.appendBubble("system", result.fix ? `도안과 맞대 보니 ${pct}% 따랐어요 — 빠진 것만 고칠게요.` : `도안과 맞대 보니 ${pct}% 따랐어요.`);
       // 맞대는 동안 사용자가 입력창에 쓰고 있거나 다른 턴이 돌면 덮어쓰지 않고 고침 문장만 보여 준다(ultrabrain AMEND 6).
-      if (result.fix && (input.value.trim() || turnBusy)) appendBubble("system", `고칠 것(보내려면 입력창에 붙여 넣으세요): ${result.fix}`);
+      if (result.fix && (input.value.trim() || thread.turnBusy)) thread.logHost.appendBubble("system", `고칠 것(보내려면 입력창에 붙여 넣으세요): ${result.fix}`);
       else if (result.fix) { restoreComposer(result.fix); sentFix = true; void send(); }
     } catch (error) {
       console.info(`imagePlan: follow check failed ${error instanceof Error ? error.message : String(error)}`);
     } finally {
       // 맞대는 사이 다른 턴이 시작됐거나 고침 턴을 보냈으면 그 턴의 상태를 덮지 않는다(AMEND2 6)
-      if (!sentFix && !turnBusy) setStatus("대기");
+      if (!sentFix && !thread.turnBusy) setStatusFor(thread, "대기");
     }
   };
   const plainPiTurn = async (text: string, turnOptions?: {
@@ -2719,9 +3022,12 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     readonly onDeclaring?: () => void;
     /** 이 차례에 사용자가 붙인 참고 그림이 있다 — 모호한 요청을 무작위 장면으로 넓히지 않는다(plainTurn hasUserImages). */
     readonly hasUserImages?: boolean;
-    /** 앞선 요청 메모를 읽을 대화 기록 — 대기열 실행은 보낸 대화의 것을 넘긴다. 없으면 지금 열린 대화. */
+    /** 앞선 요청 메모를 읽을 대화 기록 — 대기열 실행은 보낸 대화의 것을 넘긴다. 없으면 보낸 스레드의 것. */
     readonly priorEntries?: readonly AuditEntry[];
+    /** 보낸 스레드 — 앞선 요청 메모와 「의도 읽는 중」 상태가 이 스레드 것이다. 없으면 보이는 스레드. */
+    readonly thread?: AiThread;
   }): Promise<PlainPiTurn> => {
+    const thread = turnOptions?.thread ?? viewed;
     const turnMapId = turnOptions?.mapId !== undefined ? turnOptions.mapId : editorState.get().currentMapId ?? null;
     // 기록기는 턴당 하나고 의도 선언부터 산다 — 사용자가 기다리는 시간은 엔터를 누른 순간부터고, 선언 한 번이
     // 실제로 1.2~7.5s 를 삼킨다(2026-09-16 실측). 이걸 벽시계 밖에 두면 표의 total 이 그만큼 짧게 나와
@@ -2732,7 +3038,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     // 조수 v2(기본 켜짐): 의도 선언 모델 호출을 건너뛴다 — v2 는 실행 모델이 요청을 짓기 명세로 바로 해석한다(src/ai/v2).
     if (isAssistantV2Enabled() && !team) {
       // 앞선 요청을 메모로 싣는다 — 실행마다 새 세션이라 「처음에 부탁한 대로」가 가리킬 곳이 없었다(J70).
-      const priorNote = priorRequestsNote(turnOptions?.priorEntries ?? [...controller.auditHistory, ...(controller.session?.getAuditEntries() ?? [])], text);
+      const priorNote = priorRequestsNote(turnOptions?.priorEntries ?? threadEntries(thread), text);
       // 영역에 시킨 턴이면 그 사각형을 알린다 — v2 는 의도 선언(범위 노트)을 건너뛰어 「여기 상점」의 「여기」가 모델에 닿지 않았다.
       const selection = turnOptions?.selection !== undefined ? turnOptions.selection : activeTurnSelection();
       const regionNote = selection ? formatV2RegionNote({ mapId: selection.mapId, region: selection }, text) : null;
@@ -2761,7 +3067,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
         },
         // 프리셋 첫 생성은 설정과 무관하게 팀이다 — 읽기 전용 다이얼이면 classifyPlainPiTurn 이 여전히 단독으로 내린다.
         piTeam: team || (loadAiConfig().piTeam ?? DEFAULT_PI_TEAM),
-        onDeclaring: turnOptions?.onDeclaring ?? (() => setStatus("의도 읽는 중…")),
+        onDeclaring: turnOptions?.onDeclaring ?? (() => setStatusFor(thread, "의도 읽는 중…")),
         contextWindow: resolveContextWindow(modelForRole(loadAiConfig(), "deep").model),
         ...(turnOptions?.hasUserImages ? { hasUserImages: true } : {}),
       });
@@ -2770,8 +3076,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       timing.end("intent");
     }
     // 포켓몬 낱말이 없어도 몬스터 수집 의도면 손대지 않은 빈 시작 맵을 몬스터 키트로 옮겨 열고 장르 잠금(monster-collect)을 건다 — 칩셋 계열은 첫 맵에서 정해진다.
-    // 이미 다른 계열 맵이 있는 프로젝트는 건드리지 않는다(applyMonsterIntentStart).
-    if (classified.monsterKit && needsMonsterKitStart(store.getCurrent())) {
+    // 이미 다른 계열 맵이 있는 프로젝트는 건드리지 않는다(applyMonsterIntentStart). 분류 중 프로젝트가 바뀌었으면 새 프로젝트를 건드리지 않는다.
+    if (!disposed && threads.get(thread.id) === thread && classified.monsterKit && needsMonsterKitStart(store.getCurrent())) {
       store.update((draft) => { applyMonsterIntentStart(draft); }, { scope: "project", label: "몬스터 수집 의도: 시작 맵을 몬스터 키트로 + 장르 잠금", origin: "system" });
     }
     return {
@@ -2786,152 +3092,97 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     };
   };
   // ── 맵별 실행(aiMapRunQueue) ──
-  // 패널의 앞 턴(상태줄·작업 카드·캔버스 카드)은 하나다. 앞 턴이 돌고 있거나 보낸 맵을 다른 실행이 잡고 있으면,
-  // 그 요청은 맵별 대기열로 가서 자기 카드(aiMapRunCard)를 갖고 돈다 — 다른 맵이면 바로 같이, 같은 맵이면 차례대로.
-  interface MapRunInput {
-    readonly text: string;
-    readonly shown: string;
-    readonly team: boolean;
-    readonly mapId: string | null;
-    readonly selection: PanelMapContext["selection"];
-    /** 드래그로 지정한 단일 맵 영역 — 겹치지 않는 영역끼리는 같은 맵에서도 동시에 실행한다. */
-    readonly region?: MapRunRegion;
-    /** 대기열에서 잡는 맵 키("*" = 프로젝트 전체) — 이 실행의 확인 카드가 어느 요청을 붙잡는지(aiDecisionPrompt). */
-    readonly runKey?: string;
-    /** 이 실행을 낸 대화(스레드) id — 표와 확인 카드에 싣는다. */
-    readonly threadId?: string;
-    readonly images?: readonly string[];
-  }
-  /** 앞 턴도 표에 올린다 — 같은 맵(또는 겹치는 영역)의 다음 요청이 그 뒤에 줄 선다. 돌려준 함수로 자리를 푼다. */
-  const claimForegroundMapRun = (mapKey: string, label: string, exclusive: boolean, region: MapRunRegion | null = null): (() => void) => {
-    let release: () => void = () => {};
-    const done = new Promise<void>((resolve) => { release = resolve; });
-    mapRunQueue().enqueue({ mapKey, label, exclusive, ...(region ? { region } : {}), force: true, threadId: conversationId, start: () => done });
-    return release;
-  };
-  const runBackgroundMapTurn = async (card: MapRunCard, signal: AbortSignal, run: MapRunInput, ticketRef: { id: number | null }, conversation: TurnConversation): Promise<void> => {
-    // 대기열에서 차례를 기다리는 동안 대화가 바뀌었을 수 있다 — 주인은 시작 때가 아니라 보낸 때(enqueueMapRun)의 대화다.
-    const owner = conversation.id;
-    // 보낸 말을 그 대화 기록에 남긴다 — 예전에는 배경 실행의 사용자 말이 어디에도 저장되지 않았다.
-    const runContext = turnMapContext(run.mapId);
-    const runUserEntry: AuditEntry = { kind: "user", text: run.shown || run.text, at: new Date().toISOString(), context: runContext };
-    // 앞선 요청 메모(plainPiTurn)는 이 말을 빼고 보낸 대화의 기록에서 읽는다 — 대기 중 대화를 바꿨어도 남의 대화 요청이 섞이지 않게.
-    const priorEntries = conversation.entries();
-    conversation.history().push(runUserEntry);
-    persistConversation({ id: conversation.id, scope: conversation.scope, entries: conversation.entriesWithPending() });
-    if (run.mapId && !store.getCurrent().maps[run.mapId]) throw new Error("보낸 맵이 사라졌어요");
-    card.setStatus("의도 읽는 중…");
-    const explicit = parsePiCommand(run.text, store.getCurrent(), run.mapId);
-    let command: ParsedPiCommand;
-    let options: PiRunOptions = explicit?.goalMode ? { maxTurns: GOAL_MAX_TURNS, timeoutMs: GOAL_TIMEOUT_MS } : {};
-    if (explicit) command = explicit;
-    else {
-      const classified = await plainPiTurn(run.text, { ...(run.team ? { team: true } : {}), ...(run.images?.length ? { hasUserImages: true } : {}), mapId: run.mapId, selection: run.selection, priorEntries, onDeclaring: () => card.setStatus("의도 읽는 중…") });
-      if (classified.clarify) {
-        pendingClarify = { text: run.text, question: classified.clarify };
-        card.say("assistant", clarifyForChat(classified.clarify));
-        renderQuickReplies(classified.clarify);
-        return;
-      }
-      command = classified.command;
-      options = piRunOptionsFor(classified.plan, { timing: classified.timing, ...(classified.initialToolNames ? { initialToolNames: classified.initialToolNames } : {}), intentNote: classified.intentNote });
-      if (classified.questionPromoted) card.say("system", "프로젝트를 바꾸지 않고 확인해서 답할게요.");
-      if (classified.widenLine) card.say("assistant", classified.widenLine);
-      const planImages = await imagePlanImages(classified.widen, (line) => card.say("system", line));
-      if (planImages.images.length) options = { ...options, userImages: [...(run.images ?? []), ...planImages.images], ...(planImages.note ? { intentNote: [planImages.note, classified.intentNote].filter(Boolean).join("\n\n") } : {}) };
-    }
-    if (run.images?.length && !options.userImages) options = { ...options, userImages: run.images };
-    signal.throwIfAborted();
-    card.setStatus("작업 중");
-    let tilesetQuestion = null as TilesetChangeQuestion | null;
-    // 스토어·없는 기물 카드 — 조수가 generate_missing_object 를 한 턴에 여러 번 부르면 모두 모아 함께 줄 세운다.
-    const storeCards: StoreCardRequest[] = [];
-    let phase: string | undefined;
-    const bgNamesOtherMap = command.mapIds.some((id) => id !== run.mapId);
-    const bgCommand = run.region && run.mapId && command.mode !== "team" && !bgNamesOtherMap
-      ? { ...command, region: { mapId: run.mapId, ...run.region } }
-      : command;
-    await runPiCommand(bgCommand, {
-      background: true,
-      focus: "visible-only",
-      signal,
-      onEvent: (event) => { card.event(event); reportPiImageUnavailable(event); },
-      onActivity: (state) => { phase = state.phase; if (ticketRef.id !== null) reportBackgroundBoard(ticketRef.id, state); },
-      getApprovedTilesetFamilies: () => approvedTilesetFamilies,
-      onTilesetChangeQuestion: (question) => { tilesetQuestion = question; },
-      onStoreCard: (request) => { storeCards.push(request); },
-      appendBubble: (role, line) => card.say(role, line),
-      appendProcess: (text) => card.note(text),
-      appendCard: (element) => card.attach(element),
-      appendReviewPrompt: (element) => card.attachPrompt(element),
-      setStatus: (text) => card.setStatus(text),
-      getCurrentMapId: () => run.mapId,
-      ...(run.runKey !== undefined ? { runKey: run.runKey } : {}),
-      ...(run.region !== undefined ? { region: run.region } : {}),
-      ...(run.threadId !== undefined ? { threadId: run.threadId } : {}),
-      // 실행 기록의 사용자 줄은 위에서 남긴 사용자 항목과 같은 말이면 뺀다 — 같은 요청이 두 번 보이지 않게.
-      onRunAudit: (rows) => {
-        conversation.history().push(...withUserContext(rows.filter((row) => !(row.kind === "user" && row.text === runUserEntry.text)), runContext));
-        persistConversation({ id: conversation.id, scope: conversation.scope, entries: conversation.entriesWithPending() });
-      },
-      onSpend: (spend) => {
-        conversationSpend = { turns: conversationSpend.turns + spend.turns, tokens: conversationSpend.tokens + spend.tokens };
-        paintConversationSpend();
-      },
-    }, options);
-    card.finish({ ok: !signal.aborted && phase !== "실패" && phase !== "중단",
-      message: signal.aborted || phase === "중단" ? "중단" : phase === "실패" ? "실패" : phase === "검토 대기" ? "검토 필요" : "끝남" });
-    if (tilesetQuestion && !disposed && owner === conversationId) showTilesetChangeCard(tilesetQuestion);
-    if (storeCards.length && !disposed && owner === conversationId) showStoreCards(storeCards);
-  };
-  const enqueueMapRun = (input: MapRunInput, mapKey: string, exclusive: boolean): void => {
-    const conversation = captureTurnConversation();
-    const run: MapRunInput = { ...input, runKey: exclusive ? "*" : mapKey, threadId: conversation.id };
-    const project = store.getCurrent();
-    const mapName = run.mapId ? project.maps[run.mapId]?.name ?? run.mapId : "프로젝트 전체";
-    appendBubble("user", run.shown);
-    let ticketId: number | null = null;
-    const ticketRef: { id: number | null } = { id: null };
-    const scopeLabel = exclusive
-      ? "프로젝트 전체"
-      : run.region
-        ? `${mapName} (${run.region.x},${run.region.y} ${run.region.width}×${run.region.height})`
-        : mapName;
-    const card = createMapRunCard({ mapName: scopeLabel, label: run.shown.replace(/\s+/gu, " ").trim().slice(0, 80),
-      onCancel: () => { if (ticketId !== null) mapRunQueue().cancel(ticketId); } });
-    // 다른 맵·영역의 실행은 메인 대화가 아니라 「다른 스레드」 트레이에 둔다. 트레이가 없을 때(헤드리스)만 로그로 되돌아간다.
-    const tray = sideThreads();
-    if (tray) {
-      tray.adopt(card.root);
-      appendBubble("system", `↗ 「${scopeLabel}」 스레드에서 따로 진행해요 — 위 「다른 스레드」에서 볼 수 있어요`);
-    } else log.append(card.root);
-    followConversationLog(log);
-    let ticket: MapRunTicket | null = null;
-    const unsubscribe = mapRunQueue().subscribe(() => {
+  // 각 스레드는 자기 집 맵(homeMapId)의 표를 대기열에 올리고 자기 로그에서 돈다 — 다른 맵이면 동시에 돌고,
+  // 같은 맵이면 앞 스레드가 끝날 때까지 기다린다(맵 하나에 조수 한 명).
+  const acquireThreadMapSlot = (
+    thread: AiThread,
+    mapKey: string,
+    label: string,
+    exclusive: boolean,
+    foreground: boolean,
+    region: MapRunRegion | null = null,
+  ): {
+    readonly ticket: MapRunTicket;
+    readonly waitForStart: () => Promise<{ readonly signal: AbortSignal; readonly release: () => void } | null>;
+  } => {
+    const queue = mapRunQueue();
+    let releaseSlot: () => void = () => {};
+    const done = new Promise<void>((resolve) => { releaseSlot = resolve; });
+    let resolveStart: ((slot: { readonly signal: AbortSignal; readonly release: () => void } | null) => void) | null = null;
+    let startedSlot: { readonly signal: AbortSignal; readonly release: () => void } | null | undefined = undefined;
+    const settleStart = (value: { readonly signal: AbortSignal; readonly release: () => void } | null): void => {
+      if (startedSlot !== undefined) return;
+      startedSlot = value;
+      resolveStart?.(value);
+    };
+    let ticket!: MapRunTicket;
+    const unsubscribe = queue.subscribe(() => {
       if (!ticket) return;
-      card.ticket(ticket);
-      if (ticket.status === "cancelled" || ticket.status === "failed") {
-        card.finish({ ok: false, message: ticket.status === "cancelled" ? (ticket.startedAt ? "중단" : "뺐어요") : `실패: ${ticket.error ?? ""}`.trim() });
+      if (ticket.status === "cancelled" || ticket.status === "failed" || ticket.status === "done") {
+        thread.ticketIds.delete(ticket.id);
+        thread.ticketReleases.delete(ticket.id);
+        unsubscribe();
+        settleStart(null);
       }
-      if (ticket.status !== "waiting" && ticket.status !== "running") unsubscribe();
     });
-    ticket = mapRunQueue().enqueue({ mapKey, label: run.shown, exclusive, ...(run.region ? { region: run.region } : {}), ...(run.threadId !== undefined ? { threadId: run.threadId } : {}), start: (started, signal) => { ticketRef.id = started.id; return runBackgroundMapTurn(card, signal, run, ticketRef, conversation); } });
-    ticketId = ticket.id;
-    card.root.dataset.ticketId = String(ticket.id);
-    card.ticket(ticket);
+    ticket = queue.enqueue({
+      mapKey,
+      label,
+      exclusive,
+      ...(region ? { region } : {}),
+      ...(foreground ? { force: true } : {}),
+      threadId: thread.id,
+      start: (started, signal) => {
+        if (signal.aborted || disposed || threads.get(thread.id) !== thread) {
+          thread.ticketIds.delete(started.id);
+          thread.ticketReleases.delete(started.id);
+          unsubscribe();
+          settleStart(null);
+          return Promise.resolve();
+        }
+        const onQueueAbort = (): void => { abortThreadTurn(thread); };
+        signal.addEventListener("abort", onQueueAbort, { once: true });
+        let released = false;
+        const release = (): void => {
+          if (released) return;
+          released = true;
+          signal.removeEventListener("abort", onQueueAbort);
+          thread.ticketIds.delete(started.id);
+          thread.ticketReleases.delete(started.id);
+          unsubscribe();
+          releaseSlot();
+        };
+        thread.ticketReleases.set(started.id, release);
+        settleStart({ signal, release });
+        return done;
+      },
+    });
+    thread.ticketIds.add(ticket.id);
+    if (ticket.status === "cancelled" || ticket.status === "failed") {
+      thread.ticketIds.delete(ticket.id);
+      thread.ticketReleases.delete(ticket.id);
+      unsubscribe();
+      settleStart(null);
+    }
+    return {
+      ticket,
+      waitForStart: () => startedSlot !== undefined
+        ? Promise.resolve(startedSlot)
+        : new Promise((resolve) => { resolveStart = resolve; }),
+    };
   };
   // 해석 실패 말풍선: 사람 문장 + 「다시 시도」·「AI 설정 열기」, 서버 원문은 접힌 상세(C-73).
-  const appendIntentFailure = (reason: string, shown: string): void => {
+  const appendIntentFailure = (reason: string, shown: string, thread: AiThread = viewed): void => {
     const failure = describeAiFailure(reason);
     const quotaProviderId = failure.kind === "quota" ? parseOhMyPiProvider(loadAiConfig().providerId) : null;
     const quotaProvider = quotaProviderId ? getOhMyPiProvider(quotaProviderId)?.label ?? quotaProviderId : undefined;
     if (quotaProvider) {
       reportTransportHealth(false, 429, reason);
-      setStatus(quotaStatusLine(quotaProvider));
+      setStatusFor(thread, quotaStatusLine(quotaProvider));
     }
     // 한도·로그인·네트워크는 원인이 이미 문장이다 — 「지시를 해석하지 못했습니다」 를 앞에 붙이면 원인이 아닌 것처럼 읽힌다.
     const cause = quotaProvider ? failure.summary.replace("이 AI 계정의", `${quotaProvider} 연결의`) : failure.summary;
-    const bubble = appendBubble("system", failure.kind === "other" ? `지시를 해석하지 못했습니다. ${cause}` : cause);
+    const bubble = thread.logHost.appendBubble("system", failure.kind === "other" ? `지시를 해석하지 못했습니다. ${cause}` : cause);
     mountAiFailureActions(bubble, {
       failure,
       onRetry: () => {
@@ -2942,16 +3193,224 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       onOpenSettings: () => openAiSettings("first"),
     });
   };
+  const threadTitleOf = (threadId: string): string => knownThreadTitle(threadId) ?? "다른 스레드";
+  const dispatchPiSend = async (thread: AiThread, req: {
+    readonly text: string;
+    readonly closedDecisionNote?: string;
+    readonly handoff: { readonly display: string; readonly full: string; readonly team?: boolean; readonly images?: readonly string[] } | null;
+    readonly selection: PanelMapContext["selection"];
+  }): Promise<void> => {
+    if (disposed || threads.get(thread.id) !== thread) return;
+    const say = (role: AiBubbleRole, line: string): HTMLElement => thread.logHost.appendBubble(role, line);
+    const pendingClarify = thread.pendingClarify;
+    const clarified = pendingClarify && !req.handoff && req.text && !req.text.startsWith("/")
+      ? clarifyFollowUpText(pendingClarify.text, pendingClarify.question, req.text)
+      : null;
+    thread.pendingClarify = null;
+    const baseText = clarified ?? req.handoff?.full ?? req.text;
+    const shown = req.handoff || clarified ? req.text : baseText;
+    const runText = req.closedDecisionNote ? `${baseText}\n\n${req.closedDecisionNote}` : baseText;
+    const project = store.getCurrent();
+    const runMapId = thread.homeMapId && project.maps[thread.homeMapId] ? thread.homeMapId : null;
+    const mapKey = runMapId ?? "__project__";
+    const turnSelection = req.selection && (runMapId === null || req.selection.mapId === runMapId) ? req.selection : null;
+    thread.regionTurn = turnSelection
+      ? { mapId: turnSelection.mapId, region: { x: turnSelection.x, y: turnSelection.y, width: turnSelection.width, height: turnSelection.height }, instruction: shown }
+      : null;
+    thread.regionWarnings = [];
+    const explicit = parsePiCommand(runText, project, runMapId);
+    const exclusive = req.handoff?.team === true || explicit?.mode === "team"
+      || loadAiConfig().piTeam === true || isGenrePresetBriefRequest(baseText) || firstMvpRoute(project, baseText).team;
+    const namesOtherMap = explicit?.mapIds.some((id) => id !== runMapId) ?? false;
+    const runRegion: MapRunRegion | null = !exclusive && turnSelection && turnSelection.mapId === runMapId && !namesOtherMap
+      ? { x: turnSelection.x, y: turnSelection.y, width: turnSelection.width, height: turnSelection.height }
+      : null;
+    const withRunRegion = (cmd: ParsedPiCommand): ParsedPiCommand =>
+      runRegion && runMapId && cmd.mode !== "team" && !cmd.mapIds.some((id) => id !== runMapId)
+        ? { ...cmd, region: { mapId: runMapId, ...runRegion } }
+        : cmd;
+    const queue = mapRunQueue();
+    const otherBlocking = openAssistantDecisions().filter((d) => {
+      if (d.threadId === undefined || d.threadId === thread.id) return false;
+      if (exclusive || d.runKey === undefined || d.runKey === "*") return true;
+      if (d.runKey !== mapKey) return false;
+      if (runRegion && d.region) return mapRunRegionsOverlap(runRegion, d.region);
+      return true;
+    });
+    const canClaimForeground = teamBusOwner === null && thread === viewed
+      && queue.forMap(mapKey, runRegion ?? undefined).length === 0 && !(exclusive && queue.running().length > 0)
+      && queue.running().length < MAP_RUN_CONCURRENCY;
+    if (canClaimForeground) teamBusOwner = thread;
+    const slot = acquireThreadMapSlot(thread, mapKey, shown, exclusive, canClaimForeground, runRegion);
+    thread.foregroundRunKey = exclusive ? "*" : mapKey;
+    thread.foregroundRunRegion = runRegion ?? undefined;
+    const turnGate = new AbortController();
+    thread.abort = turnGate;
+    thread.piRun = turnGate;
+    thread.abortNoticeShown = false;
+    setThreadBusy(thread, true);
+    refreshAbortButton();
+    syncTeamStopHandler();
+    thread.workCardTitle = shown.replace(/\s+/gu, " ").trim().slice(0, 48);
+    say("user", shown);
+    if (otherBlocking.length > 0) {
+      const holder = otherBlocking[otherBlocking.length - 1]!;
+      const holderId = holder.threadId!;
+      const holderTitle = threadTitleOf(holderId);
+      const notice = say("system", `「${holderTitle}」 스레드의 확인 카드(「${holder.title}」)가 이 맵에서 답변을 기다리고 있어요. 답한 뒤 이어서 진행됩니다.`);
+      notice.append(el("div", {
+        class: "ai-retry-row",
+        children: [
+          el("button", {
+            class: "ai-assistant-action",
+            text: `「${holderTitle}」 열기`,
+            attrs: { type: "button" },
+            dataset: { testid: "ai-open-blocking-thread" },
+            on: { click: () => { void openPanelThread(holderId); } },
+          }),
+        ],
+      }));
+    }
+    ensureWorkCard(thread);
+    syncGlassIdle();
+    const turnContext = turnMapContext(runMapId);
+    const turnUserEntry: AuditEntry = { kind: "user", text: shown || baseText, at: new Date().toISOString(), context: turnContext };
+    const preKey = crypto.randomUUID();
+    const preJournal: PiRunJournal = {
+      key: preKey,
+      task: runText,
+      ...(shown && shown !== runText ? { shown } : {}),
+      mode: exclusive ? "team" : "single",
+      ...(runMapId ? { mapIds: [runMapId] } : {}),
+      startedAt: Date.now(),
+      provider: currentProviderId(),
+      model: loadAiConfig().model,
+    };
+    const queuedTail = (entries: readonly AuditEntry[]): AuditEntry[] => [
+      ...(entries.includes(turnUserEntry) ? entries : [...entries, turnUserEntry]),
+      { kind: "status", text: inFlightMarkerText(preJournal), at: turnUserEntry.at },
+    ];
+    thread.pendingTails.add(queuedTail);
+    persistThread(thread);
+    if (slot.ticket.status === "waiting") {
+      setStatusFor(thread, "앞 작업 끝나는 중…");
+    }
+    let progress: AiCanvasProgress | null = null;
+    let claimedSlot: { readonly signal: AbortSignal; readonly release: () => void } | null = null;
+    let settledInRunPiTurn = false;
+    try {
+      claimedSlot = await slot.waitForStart();
+      if (!claimedSlot || turnGate.signal.aborted || disposed || threads.get(thread.id) !== thread) {
+        return;
+      }
+      progress = startThreadCanvasProgress(thread, shown);
+      thread.canvasProgress = progress;
+      await progress.paint();
+      if (turnGate.signal.aborted || disposed || threads.get(thread.id) !== thread || thread.canvasProgress !== progress) {
+        return;
+      }
+      if (explicit) {
+        settledInRunPiTurn = true;
+        await runPiTurn(withRunRegion(explicit), shown, null, {
+          thread, slotClaimed: true, echoed: true, runMapId, slotTicket: slot.ticket,
+          preTurnUserEntry: turnUserEntry, preTail: queuedTail,
+          ...(req.handoff ? { sentText: baseText } : {}),
+          ...(req.handoff?.images?.length ? { images: req.handoff.images } : {}),
+        });
+        return;
+      }
+      let classified: PlainPiTurn;
+      try {
+        classified = await plainPiTurn(runText, {
+          thread, mapId: runMapId, selection: turnSelection,
+          ...(req.handoff?.team ? { team: true } : {}),
+          ...(req.handoff?.images?.length ? { hasUserImages: true } : {}),
+        });
+      } catch (error) {
+        setThreadBusy(thread, false);
+        if (disposed || threads.get(thread.id) !== thread) return;
+        if (turnSelection) restoreSubmittedSelectionIfUntouched(turnSelection);
+        const reason = error instanceof Error ? error.message : String(error);
+        finishWorkCard({ ok: false, message: aiFailureTitle(describeAiFailure(reason).kind) }, thread);
+        refreshSendEnabled();
+        setStatusFor(thread, "대기");
+        void recordPiIntentFailure({ instruction: baseText, error: reason, mapId: runMapId, model: loadAiConfig().model });
+        appendIntentFailure(reason, shown, thread);
+        return;
+      }
+      if (turnGate.signal.aborted || disposed || threads.get(thread.id) !== thread) {
+        return;
+      }
+      if (classified.clarify) {
+        if (turnSelection) restoreSubmittedSelectionIfUntouched(turnSelection);
+        thread.pendingClarify = { text: baseText, question: classified.clarify };
+        say("assistant", clarifyForChat(classified.clarify));
+        renderQuickReplies(classified.clarify, thread);
+        finishWorkCard({ ok: true, message: "되묻기" }, thread);
+        setStatusFor(thread, "대기");
+        return;
+      }
+      const beforeWorkCard = (line: HTMLElement): void => {
+        const card = thread.workCard;
+        if (card && card.root.parentElement === thread.log) card.root.before(line);
+      };
+      if (classified.widenLine) beforeWorkCard(say("assistant", classified.widenLine));
+      const planImages = await imagePlanImages(classified.widen, (note) => beforeWorkCard(say("system", note)), (line) => setStatusFor(thread, line));
+      if (turnGate.signal.aborted || disposed || threads.get(thread.id) !== thread) {
+        return;
+      }
+      const turnImages = [...(req.handoff?.images ?? []), ...planImages.images];
+      const beforePlanTurn = planImages.images.length ? structuredClone(store.getCurrent()) : null;
+      settledInRunPiTurn = true;
+      await runPiTurn(withRunRegion(classified.command), shown, classified.plan, {
+        thread, questionPromoted: classified.questionPromoted, slotClaimed: true, echoed: true, runMapId,
+        slotTicket: slot.ticket, preTurnUserEntry: turnUserEntry, preTail: queuedTail,
+        ...(classified.initialToolNames ? { initialToolNames: classified.initialToolNames } : {}),
+        intentNote: planImages.note ? [planImages.note, classified.intentNote].filter(Boolean).join("\n\n") : classified.intentNote,
+        timing: classified.timing,
+        ...(req.handoff ? { sentText: baseText } : {}),
+        ...(turnImages.length ? { images: turnImages } : {}),
+      });
+      if (!thread.turnBusy) finishWorkCard({ ok: true }, thread);
+      if (beforePlanTurn) void planFollowAfterTurn(beforePlanTurn, planImages, thread);
+    } finally {
+      thread.pendingTails.delete(queuedTail);
+      if (!settledInRunPiTurn && !disposed && threads.get(thread.id) === thread) {
+        if (!thread.controller.auditHistory.includes(turnUserEntry)) {
+          thread.controller.auditHistory.push(turnUserEntry);
+        }
+        persistThread(thread);
+      }
+      claimedSlot?.release();
+      if (teamBusOwner === thread) teamBusOwner = null;
+      thread.foregroundRunKey = undefined;
+      thread.foregroundRunRegion = undefined;
+      progress?.finish();
+      if (progress && thread.canvasProgress === progress) {
+        thread.canvasProgress = null;
+      }
+      if (!thread.abort || thread.abort === turnGate) {
+        thread.abort = null;
+        thread.piRun = null;
+        setThreadBusy(thread, false);
+      }
+      syncTeamStopHandler();
+      refreshAbortButton();
+      refreshSendEnabled();
+      if (!disposed && threads.get(thread.id) === thread && !turnGate.signal.aborted && !thread.turnBusy && thread.pendingSends.length > 0) {
+        drainPendingSends(thread);
+      }
+    }
+  };
   const send = async (): Promise<void> => {
+    // 보이는 스레드로 보낸다 — 분류를 기다리는 사이 다른 스레드를 봐도 이 턴은 끝까지 이 스레드 것이다.
+    const thread = viewed;
+    const say = (role: AiBubbleRole, text: string): HTMLElement => thread.logHost.appendBubble(role, text);
     const typed = input.value.trim();
     // 입력창에 담긴 핸드오프를 그대로 보낼 때만 전체 지시문으로 바꾼다. 말풍선은 사용자가 본 문장이다.
     const handoff = composerHandoff && composerHandoff.display === typed ? composerHandoff : null;
-    // 되묻기에 답한 턴은 원래 요청과 묶어 보낸다 — 답 한 낱말(「맵 배경」)만으로는 무엇을 하라는지 모른다. 말풍선은 사용자가 친 답 그대로.
-    const clarified = pendingClarify && !handoff && typed && !typed.startsWith("/") ? clarifyFollowUpText(pendingClarify.text, pendingClarify.question, typed) : null;
-    pendingClarify = null;
-    const text = clarified ?? handoff?.full ?? typed;
-    const shown = handoff || clarified ? typed : text;
-    if (!text && !stampPlaceOn) {
+    const previewText = handoff?.full ?? typed;
+    if (!previewText && !stampPlaceOn) {
       // 조용한 return 은 "버튼이 고장났나" 로 읽혔다. 무엇이 부족한지 말하고 초점을 준다.
       toast("보낼 지시를 입력하세요", "info");
       try {
@@ -2965,164 +3424,74 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       input.value = "";
       composerHandoff = null;
       syncInputHeight();
-      stampPlaceNow(text);
+      stampPlaceNow(previewText);
       return;
     }
     if (!ensureConfigReadyForSend()) return;
-    // 턴 슬롯은 **의도 분류 전에** 잡는다.
-    //
-    // 왜: 예전에는 의도 분류(`plainPiTurn`)가 끝난 뒤에야 `runPiTurn` 안에서 turnBusy 가 섰다.
-    // 그 구간(최대 6s, 실측 2026-09-16: 1.2s~7.5s)에 브리지는 turnBusy=false·전송 버튼 활성으로
-    // 보였고, 그 창에서 들어온 두 번째 전송은 아래 `input.value = ""` 를 지나간 뒤 runPiTurn
-    // 가드에 걸려 «입력만 비워진 채» 거부됐다 — 사용자가 타이핑한 문장이 사라졌다.
-    // 이 가드는 그 둘을 한 자리에서 막는다: 거부는 입력을 건드리기 전에 일어난다.
-    // 맵별 실행: 보낸 순간 보고 있던 맵을 잡는다. 앞 턴이 돌고 있거나 이 맵을 이미 다른 실행이 잡고 있으면
-    // 거절하지 않고 대기열로 보낸다(2026-10-03 사용자: 맵당 AI 하나, 맵마다 대기열, 여러 맵은 동시에).
-    const runMapId = editorState.get().currentMapId ?? store.getCurrent().startMapId ?? null;
+    // 첫 사용자 말이면 이 순간의 현재 맵을 이 스레드의 집 맵으로 굳힌다.
+    // `startThreadFor(null)` 이나 기록에서 이미 확정된 스레드(`homeDecided === true`)는 그대로 둔다.
+    if (!thread.homeDecided) {
+      thread.homeMapId = editorState.get().currentMapId ?? null;
+      thread.homeDecided = true;
+    }
+    const project = store.getCurrent();
+    const runMapId = thread.homeMapId && project.maps[thread.homeMapId] ? thread.homeMapId : null;
     const mapKey = runMapId ?? "__project__";
-    // 영역에 시킨 턴이면 그 결과를 맵 위 영역 아래에도 보인다(showPiChangeReceipt → regionResultCard).
-    const turnSelection = activeTurnSelection();
-    regionTurn = turnSelection ? { mapId: turnSelection.mapId, region: { x: turnSelection.x, y: turnSelection.y, width: turnSelection.width, height: turnSelection.height }, instruction: shown } : null;
-    regionWarnings = [];
-    const explicit = parsePiCommand(text, store.getCurrent(), runMapId);
+    const explicit = parsePiCommand(previewText, project, runMapId);
     const exclusive = handoff?.team === true || explicit?.mode === "team"
-      || loadAiConfig().piTeam === true || isGenrePresetBriefRequest(text) || firstMvpRoute(store.getCurrent(), text).team;
+      || loadAiConfig().piTeam === true || isGenrePresetBriefRequest(previewText) || firstMvpRoute(project, previewText).team;
+    const turnSelection = activeTurnSelection();
     const namesOtherMap = explicit?.mapIds.some((id) => id !== runMapId) ?? false;
     const runRegion: MapRunRegion | null = !exclusive && turnSelection && turnSelection.mapId === runMapId && !namesOtherMap
       ? { x: turnSelection.x, y: turnSelection.y, width: turnSelection.width, height: turnSelection.height }
       : null;
-    const queue = mapRunQueue();
-    // 이 요청을 붙잡을 확인 카드가 열려 있으면 먼저 닫는다 — 카드 주인은 단추를, 새 요청은 카드 주인을 기다려
-    // 둘 다 30분 적용 대기로 멈췄다(aiDecisionPrompt 「열린 카드 대장」, 2026-10-29 vm1 argon).
-    // 짧은 답 낱말(「예」「그만」)이면 카드 답으로 쓰고 끝낸다. 다른 요청이면 카드를 「그만두기」(내용 보존)로 닫고
-    // 그 사실을 조수에게 알린 뒤 요청을 처리한다 — 카드 주인 실행은 그 변경만 빼고 이어 가고, 이 요청은 그 뒤에 돈다.
-    const blocking = blockingAssistantDecisions(mapKey, exclusive, conversationId, runRegion ?? undefined);
-    let runText = text;
+    // 이 스레드가 직접 열어 둔 확인 카드가 있으면 먼저 답하거나 닫는다(다른 스레드의 카드는 건드리지 않는다).
+    const blocking = blockingAssistantDecisions(mapKey, exclusive, thread.id, runRegion ?? undefined);
+    let closedDecisionNote: string | undefined;
     if (blocking.length > 0) {
-      const answer = !handoff && !clarified ? readDecisionAnswer(typed) : null;
+      const answer = !handoff && !thread.pendingClarify ? readDecisionAnswer(typed) : null;
       if (answer !== null) {
         const target = blocking[blocking.length - 1]!;
         input.value = "";
         composerHandoff = null;
         syncInputHeight();
         refreshSendEnabled();
-        appendBubble("user", shown);
-        appendBubble("system", `「${target.title}」 카드에 「${answer ? "확인" : "그만두기"}」 단추로 답했어요.`);
+        say("user", typed);
+        say("system", `「${target.title}」 카드에 「${answer ? "확인" : "그만두기"}」 단추로 답했어요.`);
         target.answer(answer, "typed");
         return;
       }
-      const titles = blocking.map(d => `「${d.title}」`).join(", ");
+      const titles = blocking.map((d) => `「${d.title}」`).join(", ");
       for (const decision of blocking) decision.answer(false, "new-message");
-      appendBubble("system", `새 요청이 와서 열린 확인 카드를 그만두기로 닫았어요(${titles}) — 그 변경은 적용하지 않고, 나머지 내용은 그대로 둡니다.`);
-      // 다음 실행의 조수도 앞 카드가 어떻게 끝났는지 알아야 같은 삭제를 다시 묻거나 «이미 지웠다»고 착각하지 않는다.
-      // 뒤에 붙인다 — 앞에 붙이면 명시 명령(/pi·team …) 해석과 의도 분류가 문장 머리를 잘못 읽는다.
-      runText = `${text}\n\n[참고: 앞 실행의 확인 카드 ${titles}는 사용자가 답하지 않고 이 요청을 보내 「그만두기」로 닫혔다 — 그 변경(맵 삭제·비우기 등)은 적용되지 않았다.]`;
+      say("system", `새 요청이 와서 열린 확인 카드를 그만두기로 닫았어요(${titles}) — 그 변경은 적용하지 않고, 나머지 내용은 그대로 둡니다.`);
+      closedDecisionNote = `[참고: 앞 실행의 확인 카드 ${titles}는 사용자가 답하지 않고 이 요청을 보내 「그만두기」로 닫혔다 — 그 변경(맵 삭제·비우기 등)은 적용되지 않았다.]`;
     }
-    if (turnBusy || queue.forMap(mapKey, runRegion ?? undefined).length > 0 || (exclusive && queue.running().length > 0)) {
-      input.value = "";
-      composerHandoff = null;
-      syncInputHeight();
-      refreshSendEnabled();
-      if (turnSelection) {
-        markDragOrigin({ text, mapId: turnSelection.mapId, region: turnSelection });
-        consumeSubmittedSelection(turnSelection);
-      }
-      enqueueMapRun({ text: runText, shown, team: handoff?.team === true, mapId: runMapId, selection: turnSelection && turnSelection.mapId === runMapId ? turnSelection : null, ...(runRegion ? { region: runRegion } : {}), ...(handoff?.images?.length ? { images: handoff.images } : {}) }, mapKey, exclusive);
-      return;
-    }
-    const releaseMapRun = claimForegroundMapRun(mapKey, shown, exclusive, runRegion);
-    foregroundRunKey = exclusive ? "*" : mapKey;
-    foregroundRunRegion = runRegion ?? undefined;
-    const withRunRegion = (cmd: ParsedPiCommand): ParsedPiCommand =>
-      runRegion && runMapId && cmd.mode !== "team" ? { ...cmd, region: { mapId: runMapId, ...runRegion } } : cmd;
     input.value = "";
     composerHandoff = null;
     syncInputHeight();
     refreshSendEnabled();
     if (turnSelection) {
-      markDragOrigin({ text, mapId: turnSelection.mapId, region: turnSelection });
+      markDragOrigin({ text: previewText, mapId: turnSelection.mapId, region: turnSelection });
       consumeSubmittedSelection(turnSelection);
     }
-    const progress = startAiCanvasProgress(shown);
-    canvasProgress = progress;
-    runSurface.turnBusy = true;
-    refreshSendEnabled();
-    await progress.paint();
-    if (disposed || canvasProgress !== progress) { releaseMapRun(); foregroundRunKey = undefined; foregroundRunRegion = undefined; return; }
-    try {
-      // 조수 채팅의 실행 경로는 Pi 하나다(2026-09-11). 질문·계획은 자율성 다이얼이 Pi 노브
-      // (읽기 전용·계획만·턴 상한·추론)로 풀고, 선택 영역 작업만 영역 파이프라인으로 간다.
-      // 명시 `team …`·`/team …`·`/pi …` 은 언제나 우선이고 다이얼의 읽기 전용·계획보다 세다.
-      if (explicit) {
-        await runPiTurn(withRunRegion(explicit), shown, null, { slotClaimed: true, runMapId, ...(handoff ? { sentText: text } : {}), ...(handoff?.images?.length ? { images: handoff.images } : {}) });
-        return;
-      }
-      // 선택 영역도 Pi 턴으로 간다 — 영역은 resolveTurnScope 가 턴 범위로 붙인다. 예전의 별도 영역 파이프라인
-      // («영역 작업»: 하드 클립·고스트 미리보기·승인 창)은 폐기했다. 바로 쳐서 바로 진행되는 경로가 하나여야 한다.
-      // 분류가 끝날 때까지 슬롯을 잡아 둔다 — 분류 창이 «유휴» 로 보이지 않게 하고,
-      // 어떤 실패 경로로도 슬롯은 반드시 풀린다(안 풀면 패널이 영구히 잠긴다).
-      runSurface.turnBusy = true;
-      refreshSendEnabled();
-      // 보낸 문장과 진행 카드는 분류를 **기다리지 않고** 바로 선다. 예전에는 입력창은 즉시 비는데
-      // 말풍선은 의도 분류(1~30 s) 뒤에야 떠서, 그동안 사용자가 쓴 문장이 화면에서 사라져 있었다.
-      workCardTitle = shown.replace(/\s+/gu, " ").trim().slice(0, 48);
-      appendBubble("user", shown);
-      ensureWorkCard();
-      syncGlassIdle();
-      let classified: PlainPiTurn;
-      try {
-        classified = await plainPiTurn(text, { mapId: runMapId, selection: turnSelection, ...(handoff?.team ? { team: true } : {}), ...(handoff?.images?.length ? { hasUserImages: true } : {}) });
-      } catch (error) {
-        // 슬롯을 반드시 돌려놓고, 실패를 unhandled rejection 으로 흘리지 않는다 — 이 호출자는
-        // 클릭 리스너(`void send()`)라 받아 줄 사람이 없다(2026-09-16 실측: 분류가 던지면 vitest 가
-        // unhandled error 로 잡았고 사용자에게는 아무 표시도 남지 않았다).
-        runSurface.turnBusy = false;
-        if (turnSelection) restoreSubmittedSelectionIfUntouched(turnSelection);
-        const reason = error instanceof Error ? error.message : String(error);
-        finishWorkCard({ ok: false, message: aiFailureTitle(describeAiFailure(reason).kind) });
-        refreshSendEnabled();
-        setStatus("대기");
-        void recordPiIntentFailure({ instruction: text, error: reason, mapId: editorState.get().currentMapId ?? null, model: loadAiConfig().model });
-        appendIntentFailure(reason, shown);
-        return;
-      }
-      if (classified.clarify) {
-        // 선언이 도구가 갈릴 만큼 모호하다고 봤다 — 실행하지 않고 묻는다. 답은 다음 전송에서 원래 요청과 묶인다(clarifyFollowUpText).
-        if (turnSelection) restoreSubmittedSelectionIfUntouched(turnSelection);
-        pendingClarify = { text, question: classified.clarify };
-        appendBubble("assistant", clarifyForChat(classified.clarify));
-        renderQuickReplies(classified.clarify);
-        finishWorkCard({ ok: true, message: "되묻기" });
-        setStatus("대기");
-        return;
-      }
-      // 모호한 새로 짓기를 넓힌 장면 — 묻지 않고 한 줄로 알리고 바로 짓는다. 다른 느낌을 원하면 사용자는 다음 말로 바꾼다.
-      // 작업 카드는 분류 전에 이미 섰다 — 카드 뒤에 붙이면 도구 행에 밀려 안 보인다(2026-11-03 실측). 사용자 문장 바로 아래, 카드 앞에 둔다.
-      if (classified.widenLine) {
-        const line = appendBubble("assistant", classified.widenLine);
-        if (workCard?.root.isConnected) workCard.root.before(line);
-      }
-      const planImages = await imagePlanImages(classified.widen, (note) => { const line = appendBubble("system", note); if (workCard?.root.isConnected) workCard.root.before(line); });
-      const turnImages = [...(handoff?.images ?? []), ...planImages.images];
-      const beforePlanTurn = planImages.images.length ? structuredClone(store.getCurrent()) : null;
-      await runPiTurn(withRunRegion(classified.command), shown, classified.plan, { questionPromoted: classified.questionPromoted, slotClaimed: true, echoed: true, runMapId, ...(classified.initialToolNames ? { initialToolNames: classified.initialToolNames } : {}), intentNote: planImages.note ? [planImages.note, classified.intentNote].filter(Boolean).join("\n\n") : classified.intentNote, timing: classified.timing, ...(handoff ? { sentText: text } : {}), ...(turnImages.length ? { images: turnImages } : {}) });
-      // 턴이 카드를 끝내지 않고 빠져나간 갈래(선택지 제시·거절 등)에서 시계가 영영 돌지 않게 한다.
-      if (!turnBusy) finishWorkCard({ ok: true });
-      if (beforePlanTurn) void planFollowAfterTurn(beforePlanTurn, planImages);
-    } finally {
-      releaseMapRun();
-      foregroundRunKey = undefined;
-      foregroundRunRegion = undefined;
-      progress.finish();
-      if (canvasProgress === progress) {
-        canvasProgress = null;
-        // Parsing/early-choice failures must not strand the claimed send slot.
-        if (!activeAbortController) {
-          runSurface.turnBusy = false;
-          refreshSendEnabled();
-        }
-      }
+    // 같은 스레드에서 이미 턴이 도는 중이면 이 스레드 안에서 차례를 기다린다.
+    if (thread.turnBusy) {
+      thread.pendingSends.push({
+        kind: "pi",
+        text: typed,
+        ...(closedDecisionNote ? { closedDecisionNote } : {}),
+        handoff,
+        selection: turnSelection,
+      });
+      refreshQueueIndicator();
+      return;
     }
+    await dispatchPiSend(thread, {
+      text: typed,
+      ...(closedDecisionNote ? { closedDecisionNote } : {}),
+      handoff,
+      selection: turnSelection,
+    });
   };
 
   sendButton.addEventListener("click", () => void send());
@@ -3218,7 +3587,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     }
     if (turnSelection) consumeSubmittedSelection(turnSelection);
     appendBubble("user", `#${order.id} ${text.trim() || "(알아서 깔기)"}`);
-    abortNoticeShown = false;
+    viewed.abortNoticeShown = false;
   };
   // 끝난 주문의 결과 줄을 채팅에 한 번만 남긴다. 주문마다 머리에 번호를 붙여 어느 드래그의 결과인지 읽히게 한다.
   const reportStampOrders = (): void => {
@@ -3257,7 +3626,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
             if (handoffText) {
               restoreComposer(handoffText);
               refreshSendEnabled();
-              if (!turnBusy) {
+              if (!viewed.turnBusy) {
                 void send();
               }
             }
@@ -3284,7 +3653,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     reportStampOrders();
     refreshQueueIndicator();
     refreshAbortButton();
-    if (!turnBusy) {
+    if (!viewed.turnBusy) {
       const summary = stampOrderQueue().summary();
       setStatus(summary.total > 0 ? formatStampOrderSummary(summary) : "대기", false);
     }
@@ -3453,16 +3822,17 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     // 이전 프로젝트의 계획·제안·맵 좌표는 새 프로젝트에서 전부 무의미하거나 해롭다.
     const identity = store.getProjectIdentity();
     if (identity.id === projectIdentityId) {
-      const session = controller.session;
-      const owner = activeAbortController;
+      const thread = viewed;
+      const session = thread.controller.session;
+      const owner = thread.abort;
       if (session && stickyChecklist.hasSnapshot() && !disposed && !owner?.signal.aborted) {
         session.refreshAcceptance(store.getCurrent(), (event) => {
-          if (!disposed && controller.session === session && activeAbortController === owner
+          if (!disposed && viewed === thread && thread.controller.session === session && thread.abort === owner
             && !owner?.signal.aborted && event.type === "acceptance") stickyChecklist.update(event.snapshot);
         });
         stickyChecklist.update(session.getAcceptanceSnapshot());
       }
-      if (!turnBusy && !disposed) refreshRunOutcome();
+      if (!viewed.turnBusy && !disposed) refreshRunOutcome();
       return;
     }
     stickyChecklist.update(null);
@@ -3473,10 +3843,16 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     // 스토어가 로드 중 여러 번 알리므로 표식을 먼저 갱신해 같은 전환이 여러 번 채택되지 않게 한다.
     projectIdentityId = identity.id;
     closeAiConversationHistoryModal();
-    // Settle the outgoing owner before async history loading. A new project's draft may
-    // arrive during that lookup and must survive the later chat reset/restore.
-    activeAbortController?.abort();
-    activeAbortController = null;
+    // Settle the outgoing owners before async history loading. A new project's draft may
+    // arrive during that lookup and must survive the later chat reset/restore. 도는 턴은 스레드마다 있다 — 모두 끊는다.
+    for (const thread of new Set([...threads.values(), viewed])) {
+      cancelThreadTickets(thread, true);
+      if (teamBusOwner === thread) teamBusOwner = null;
+      thread.abort?.abort();
+      thread.abort = null;
+      thread.piRun = null;
+    }
+    syncTeamStopHandler();
     getPendingRegionApply()?.discard();
     void panelPendingWork.track(adoptConversationForCurrentProject());
   });
@@ -3519,7 +3895,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     void openToolBrowserModal();
   };
   const openHarness = (): void => {
-    const audit = [...controller.auditHistory, ...(controller.session?.getAuditEntries() ?? [])];
+    const controller = viewed.controller;
+    const audit = threadEntries(viewed);
     void openHarnessModal({
       audit,
       statusTimeline: controller.statusTimeline,
@@ -3747,12 +4124,13 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   const sharedMenuActions: AiActionMenuActions = {
     showAcceptanceChecklist: () => stickyChecklist.show(),
     refreshWiki: () => {
-      if (turnBusy) { toast("현재 작업이 끝난 뒤 기록을 정리해주세요.", "info"); return; }
+      const thread = viewed;
+      if (thread.turnBusy) { toast("현재 작업이 끝난 뒤 기록을 정리해주세요.", "info"); return; }
       retireMaintenance();
       const operation = new RunOperation();
       maintenance = operation;
-      const session = controller.session;
-      const owns = () => !disposed && maintenance === operation && controller.session === session;
+      const session = thread.controller.session;
+      const owns = () => !disposed && maintenance === operation && viewed === thread && thread.controller.session === session;
       const coordinator = createProjectWikiCoordinator({
         getConfig: () => resolveSurfaceAiConfig("chat"), status: (text) => { if (owns()) setStatus(text); },
       });
@@ -3786,7 +4164,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       openAiInstructionsModal({
         // 진행 중인 세션의 시스템 프롬프트를 그 자리에서 갈아끼운다 — 저장했는데 다음 대화까지
         // 기다려야 적용되는 지침은 "항상 주는 규칙" 이라고 할 수 없다.
-        onSaved: () => controller.session?.refreshProjectContext(store.getCurrent()),
+        onSaved: () => { for (const thread of threads.values()) thread.controller.session?.refreshProjectContext(store.getCurrent()); },
       });
     },
     compactContext: () => {
@@ -3845,7 +4223,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   // 스코프를 **함수로** 넘긴다. `conversationScope` 는 '새 대화'·프로젝트 전환에서 재대입되는
   // let 이라, 값으로 굳히면 프로젝트를 바꾼 뒤에도 이전 프로젝트 성향이 목록에 남는다.
   const preferenceMemory = renderPreferenceMemorySettings({
-    projectScopeKey: () => conversationScope,
+    projectScopeKey: () => scopeOf(viewed),
   });
 
   // 맥락 게이지: 숫자는 전부 세션이 계산한다(자동 압축 임계와 동일 입력). 세션이 아직 없으면
@@ -3880,7 +4258,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   // 추론 강도는 수동값 그대로 저장하고, 세션도 그 값을 쓴다(다이얼 덮어쓰기 없음 — phaseConfig 주석 참조).
   const applyComposerEffortConfig = (next: AiConfig): void => {
     saveAiConfig(next);
-    controller.session?.updateConfig(next);
+    for (const thread of threads.values()) thread.controller.session?.updateConfig(next);
     composerShell.setModelLabel(modelChipLabel());
   };
   // 보존 기획 재사용(OPRN-019). 컴포저의 명시적 선택만이 이 맵의 기획 항목을 조수 턴에 싣는다 —
@@ -3962,13 +4340,13 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   // 바로 깔기 대기열 — 패널이 다시 만들어져도 대기열은 산다. 붙을 때 게이트·구독을 다시 건다.
   const stampQueue = stampOrderQueue();
   stampQueue.setChatBusyProbe((order) => {
-    if (!turnBusy) return false;
-    const activeForeground = mapRunQueue().tickets().some((ticket) => ticket.foreground && (ticket.status === "running" || ticket.status === "waiting"));
-    if (!activeForeground) return true;
+    if (!anyThreadBusy()) return false;
+    const activeTickets = mapRunQueue().tickets().some((ticket) => ticket.status === "running" || ticket.status === "waiting");
+    if (!activeTickets) return true;
     const region = order.selection && order.selection.mapId === order.mapId
       ? { x: order.rect.x, y: order.rect.y, width: order.rect.w, height: order.rect.h }
       : undefined;
-    return mapRunQueue().forMap(order.mapId, region).some((ticket) => ticket.foreground);
+    return mapRunQueue().forMap(order.mapId, region).length > 0;
   });
   const unsubscribeStampOrders = stampQueue.subscribe(syncStampOrders);
   // 선택 영역 → 채팅 핸드오프. 우클릭 드래그 바·영역 메뉴·검사 패널이 보낸 문장은 여기서 채팅 턴이 된다
@@ -4014,6 +4392,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     window.addEventListener(AI_REGION_HANDOFF_EVENT, handleRegionHandoff);
   }
   paintConversationSpend = (): void => {
+    const conversationSpend = viewed.spend;
     const quiet = conversationSpend.turns === 0 && conversationSpend.tokens === 0;
     // 로컬 CLI 엔진(D8): 대화 누적에 「구독 한도 사용 · 환산 $」를 붙인다. 구독이면 청구가 아니다.
     const cost = conversationSpend.billing === "subscription"
@@ -4042,7 +4421,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     class: "ai-glass-log",
     dataset: { testid: "ai-glass-log" },
     // 로그의 최초 부모. 예전에는 휘발 존이 들고 있다가 mountLog 가 즉시 옮겨 왔다.
-    children: [log, logScroll.notice],
+    children: [viewed.log, viewed.scroll.notice],
   });
   const mainColumn = el("div", {
     class: "ai-chat-main",
@@ -4059,7 +4438,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       mapId: mapContext().mapId ?? "",
       // 모델 호출의 조건. 로컬 탐지·배지는 닫혀 있어도 돌아야 하므로(느낌표가 알림이다)
       // 이 값은 **비싼 원격 턴**만 막는다. 팝오버가 열려 있고 턴 중이 아니어야 한다.
-      active: !disposed && !turnBusy && typeof document !== "undefined" && document.visibilityState !== "hidden" && peek.isOpen(),
+      active: !disposed && !viewed.turnBusy && typeof document !== "undefined" && document.visibilityState !== "hidden" && peek.isOpen(),
     }),
     onCountChange: count => peek.setCount(count),
     request: suggestion => {
@@ -4245,7 +4624,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   applyAiBackgroundOpacity(panel, loadAiBackgroundOpacity());
   applyAiRenderWeight(loadAiRenderWeight());
   // 헤드리스/콘솔 디버깅용 하네스 접근점: window.__oprnAiHarness() → 주입 포함 원본 메시지 + 감사 로그.
-  const harnessAccessor = () => controller.session?.getHarnessSnapshot() ?? null;
+  const harnessAccessor = () => viewed.controller.session?.getHarnessSnapshot() ?? null;
   if (typeof window !== "undefined") {
     window.__oprnAiHarness = harnessAccessor;
   }
@@ -4294,9 +4673,10 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     const slot = historyOpen || studio ? "history" : "glass";
     const target = slot === "history" ? historyLogMount : glassLogMount;
     panel.dataset.logSlot = slot;
+    const { log, scroll } = viewed;
     if (log.parentElement === target) return;
     log.remove();
-    target.append(log, logScroll.notice);
+    target.append(log, scroll.notice);
   };
   /**
    * 조수가 **일하는 중이거나 사용자의 결정을 기다리는 중**인가 — 유휴 판정의 단일 소스.
@@ -4314,12 +4694,12 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
    * 대신 선언 순서로 못 박는다.
    */
   const assistantEngaged = (): boolean =>
-    turnBusy
+    viewed.turnBusy
     || runningProgress !== null
     || panel.classList.contains("is-turn-running")
     || compacting
     || workPlanSurfaceState?.active === true
-    || pendingSends.length > 0
+    || viewed.pendingSends.length > 0
     || stampOrderQueue().active()
     || applyingProposal
     || proposalApi.pendingProposalMessage !== null
@@ -4329,6 +4709,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     panel.classList.toggle("is-composer-focused", Boolean(active && commandBar.contains(active)));
   };
   syncGlassIdle = (): void => {
+    const log = viewed.log;
     const busy = assistantEngaged()
       || Boolean(log.querySelector("[data-testid=ai-command-row-assistant]"))
       || Boolean(log.querySelector("[data-testid=ai-command-row-user]"))
@@ -4368,7 +4749,11 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   syncRailContext();
   syncDeckState();
   const applyComposerViewPolicy = (): void => {
-    if (!historyOpen && !studio) removeStartScreen();
+    if (!historyOpen && !studio) {
+      viewed.startScreen?.remove();
+      viewed.startScreen = null;
+      syncGlassIdle();
+    }
     mountLog();
     syncConversationState();
   };
@@ -4440,7 +4825,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     applyCollapsed();
     if (collapsed) collapsedRestore.focus({ preventScroll: true });
     // 턴 중에 접혔는지가 「답장이 안 보였다」류 신고의 갈림길이다.
-    recordAiUiEvent({ surface: "panel", action: AI_UI_ACTIONS.panelCollapse, detail: { collapsed, turnBusy, via: "toggle" } });
+    recordAiUiEvent({ surface: "panel", action: AI_UI_ACTIONS.panelCollapse, detail: { collapsed, turnBusy: viewed.turnBusy, via: "toggle" } });
   };
   const restoreCollapsed = (): void => {
     // 공개 진입점("조수 열기" · openAiAssistantPanel · 브리지 open)이 여기로 온다.
@@ -4459,7 +4844,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     applyCollapsed();
     // 열자마자 칠 수 있게 입력창에 둔다 — 예전엔 「접기」 단추에 있어 입력창을 한 번 더 눌러야 했다.
     (input.disabled ? collapseButton : input).focus({ preventScroll: true });
-    recordAiUiEvent({ surface: "panel", action: AI_UI_ACTIONS.panelCollapse, detail: { collapsed: false, turnBusy, via: "rail" } });
+    recordAiUiEvent({ surface: "panel", action: AI_UI_ACTIONS.panelCollapse, detail: { collapsed: false, turnBusy: viewed.turnBusy, via: "rail" } });
   };
   collapseButton.addEventListener("click", toggleCollapsed);
   collapsedRestore.addEventListener("click", restoreCollapsed);
@@ -4639,7 +5024,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     if (!isAiAssistDetail(detail)) return;
     // 클러스터 킥오프는 AI 작업 — 자동 펼침 후 턴 종료 시 다시 접힐 수 있다.
     expandForAiWork();
-    if (turnBusy) {
+    const thread = viewed;
+    if (thread.turnBusy) {
       toast("진행 중인 응답이 끝난 뒤 다시 시도하세요");
       return;
     }
@@ -4670,8 +5056,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       toast("AI 분석을 시작할 수 없습니다.", "error");
       return;
     }
-    void plainPiTurn(kickoff.prompt).then(({ command, plan, questionPromoted, initialToolNames, intentNote, timing }) =>
-      runPiTurn(command, kickoff.displayAs, plan, { questionPromoted, initialToolNames, intentNote, timing, runMapId: editorState.get().currentMapId ?? null }));
+    void plainPiTurn(kickoff.prompt, { thread }).then(({ command, plan, questionPromoted, initialToolNames, intentNote, timing }) =>
+      runPiTurn(command, kickoff.displayAs, plan, { thread, questionPromoted, initialToolNames, intentNote, timing, runMapId: editorState.get().currentMapId ?? null }));
   };
 
   if (typeof window !== "undefined") {
@@ -4679,7 +5065,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     const targetWindow = window;
     targetWindow.addEventListener("oprn:ai-assist", handleAiAssist);
     // 이벤트 편집기를 열면 세션을 미리 만든다(aiPrewarm.ts) — 턴이 돌거나 이미 있으면 아무 것도 안 한다.
-    const handlePrewarm = (): void => { if (!turnBusy && !disposed) ensureSession(); };
+    const handlePrewarm = (): void => { if (!viewed.turnBusy && !disposed) ensureSession(); };
     targetWindow.addEventListener(AI_PREWARM_EVENT, handlePrewarm);
     cleanupAiAssistBridge = () => {
       targetWindow.removeEventListener("oprn:ai-assist", handleAiAssist);
@@ -4712,21 +5098,23 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   if (typeof window !== "undefined") window.addEventListener(DRAFT_OVERVIEW_OPEN_EVENT, openDraftView);
 
   // MCP/외부 에이전트 브리지: 같은 채팅 세션으로 send·로그·하네스 공유.
+  // 다리는 보이는 스레드를 본다 — 기다림도 부른 순간 보이던 스레드의 턴이 끝나기를 기다린다.
   const waitUntilIdle = (timeoutMs: number): Promise<boolean> => {
-    if (!turnBusy) return Promise.resolve(!disposed);
+    const thread = viewed;
+    if (!thread.turnBusy) return Promise.resolve(!disposed);
     return new Promise(resolve => {
       const settle = (idle: boolean) => {
         clearTimeout(deadline);
-        idleWaiters.delete(onIdle);
+        thread.idleWaiters.delete(onIdle);
         resolve(idle && !disposed);
       };
       const onIdle = () => settle(true);
       const deadline = setTimeout(() => settle(false), timeoutMs);
-      idleWaiters.add(onIdle);
+      thread.idleWaiters.add(onIdle);
     });
   };
   const collectAudit = (): readonly AiBridgeAuditEntry[] => {
-    const merged = [...controller.auditHistory, ...(controller.session?.getAuditEntries() ?? [])];
+    const merged = threadEntries(viewed);
     return merged.map((entry) => {
       const kind = entry.kind;
       if (kind === "tool") {
@@ -4749,14 +5137,14 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   registerAiAssistantBridge({
     send: async (text: string, sendOptions?: AiBridgeSendOptions): Promise<AiBridgeTurnResult> => {
       const trimmed = text.trim();
-      const requestedConversation = conversationId;
-      const entryStatus = { ready: true, turnBusy, configReady: isAiConfigReady(loadAiConfig()),
+      const requestedConversation = viewed.id;
+      const entryStatus = { ready: true, turnBusy: viewed.turnBusy, configReady: isAiConfigReady(loadAiConfig()),
         lastStatus: status.textContent ?? "대기", bridgeConnected: isAiAssistantBridgeConnected(), panelMounted: true };
       if (!trimmed) {
         return { ok: false, error: "빈 메시지", status: {
-          ready: true, turnBusy, configReady: isAiConfigReady(loadAiConfig()), lastStatus: status.textContent ?? "대기",
+          ready: true, turnBusy: viewed.turnBusy, configReady: isAiConfigReady(loadAiConfig()), lastStatus: status.textContent ?? "대기",
           bridgeConnected: isAiAssistantBridgeConnected(), panelMounted: true,
-        }, audit: collectAudit(), harness: controller.session?.getHarnessSnapshot() ?? null };
+        }, audit: collectAudit(), harness: viewed.controller.session?.getHarnessSnapshot() ?? null };
       }
       if (!isAiConfigReady(loadAiConfig())) {
         openAiSettings("apiKey");
@@ -4764,18 +5152,18 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
           ok: false,
           error: "AI 설정(API 키)이 필요합니다. 에디터 설정 모달을 확인하세요.",
           status: {
-            ready: true, turnBusy, configReady: false, lastStatus: status.textContent ?? "대기",
+            ready: true, turnBusy: viewed.turnBusy, configReady: false, lastStatus: status.textContent ?? "대기",
             bridgeConnected: isAiAssistantBridgeConnected(), panelMounted: true,
           },
           audit: collectAudit(),
           harness: null,
         };
       }
-      if (sendOptions?.eventCommandScope && (turnBusy || proposalApi.pendingProposalMessage !== null)) {
+      if (sendOptions?.eventCommandScope && (viewed.turnBusy || proposalApi.pendingProposalMessage !== null)) {
         return { ok: false, error: "조수의 진행 중인 작업이나 검토 중인 초안을 먼저 마무리하세요.", status: entryStatus, audit: [], harness: null };
       }
       const idle = await waitUntilIdle(120_000);
-      if (!idle || disposed || requestedConversation !== conversationId) {
+      if (!idle || disposed || requestedConversation !== viewed.id) {
         return {
           ok: false,
           error: "이전 턴이 끝나지 않아 전송하지 못했습니다.",
@@ -4792,13 +5180,13 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
             ok: eventError === undefined,
             ...(eventError === undefined ? {} : { error: eventError }),
             status: {
-              ready: true, turnBusy, configReady: true, lastStatus: status.textContent ?? "대기",
+              ready: true, turnBusy: viewed.turnBusy, configReady: true, lastStatus: status.textContent ?? "대기",
               bridgeConnected: isAiAssistantBridgeConnected(), panelMounted: true,
             },
             audit,
-            harness: controller.session?.getHarnessSnapshot() ?? null,
+            harness: viewed.controller.session?.getHarnessSnapshot() ?? null,
             lastAssistantText: lastAssistantFromAudit(),
-            runOutcome: controller.session?.getRunOutcome() ?? null,
+            runOutcome: viewed.controller.session?.getRunOutcome() ?? null,
             pendingProposal: eventError === undefined ? pendingProposalSnapshot() : null,
           };
         } });
@@ -4809,7 +5197,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
           // Transfer the reviewed snapshot; never leave a second Apply button in chat.
           deferredProposal = null;
           proposalApi.pendingProposalMessage = null;
-          controller.session?.rebaseProject(store.getCurrent());
+          viewed.controller.session?.rebaseProject(store.getCurrent());
           if (pending) {
             const scopeCheck = checkEventCommandScope(pending.before, pending.after, sendOptions.eventCommandScope);
             if (!scopeCheck.ok) return { ...result, ok: false, error: scopeCheck.reason, pendingProposal: null };
@@ -4827,20 +5215,20 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     },
     getStatus: () => ({
       ready: true,
-      turnBusy,
+      turnBusy: viewed.turnBusy,
       configReady: isAiConfigReady(loadAiConfig()),
       lastStatus: status.textContent ?? "대기",
       bridgeConnected: isAiAssistantBridgeConnected(),
       panelMounted: true,
     }),
     getAudit: () => collectAudit(),
-    getHarness: () => controller.session?.getHarnessSnapshot() ?? null,
+    getHarness: () => viewed.controller.session?.getHarnessSnapshot() ?? null,
     applyPendingProposal: () => applyPendingProposal(),
     discardPendingProposal: () => discardPendingProposal(),
     getPendingProposal: () => pendingProposalSnapshot(),
     withdrawRequirement: (action) => {
-      if (disposed || turnBusy) return false;
-      const session = controller.session;
+      if (disposed || viewed.turnBusy) return false;
+      const session = viewed.controller.session;
       if (!session) return false;
       const accepted = session.withdrawRequirement(action);
       stickyChecklist.update(session.getAcceptanceSnapshot());
@@ -4848,6 +5236,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       return accepted;
     },
     abort: () => abortActiveTurn(),
+    openThread: (id) => { void openPanelThread(id); },
+    startThread: (homeMapId) => { startPanelThreadFor(homeMapId); },
     // DB 모달 AI 바 등 외부 진입점이 "채팅 도크 열기"를 요청할 때 — 접힘만 해제한다.
     openPanel: () => {
       restoreCollapsed();
@@ -4892,11 +5282,12 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       if (!current()) return;
       // Boot handoffs use the same slot as typed turns, including classification.
       if (!(await waitUntilIdle(120_000)) || !current()) { preserve(); return; }
-      if (turnBusy) { preserve(); return; }
+      const thread = viewed;
+      if (thread.turnBusy) { preserve(); return; }
       const config = loadAiConfig();
       if (!isAiConfigReady(config, getAiConnectionStatus(config))) { preserve(); return; }
       if (input.value.trim() === shown) { input.value = ""; composerHandoff = null; syncInputHeight(); }
-      runSurface.turnBusy = true;
+      setThreadBusy(thread, true);
       refreshSendEnabled();
       // 예전에는 여기서 입력창에 프롬프트 전문을 넣고 비우지 않아, 실행이 끝난 뒤에도 입력창에
       // 「한국어로 진행하고, 도구로 맵·이벤트·DB를 실제로 구성하세요.」 꼬리 줄이 남았다(2026-09-23 실측).
@@ -4908,29 +5299,29 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       }
       let classified: PlainPiTurn;
       try {
-        classified = await plainPiTurn(text, runOptions?.team || runOptions?.images?.length ? { ...(runOptions.team ? { team: true } : {}), ...(runOptions.images?.length ? { hasUserImages: true } : {}) } : undefined);
+        classified = await plainPiTurn(text, { thread, ...(runOptions?.team ? { team: true } : {}), ...(runOptions?.images?.length ? { hasUserImages: true } : {}) });
       } catch (error) {
         // 해석이 실패해도 요청은 잃지 않는다 — 예전에는 입력창에 남은 전문으로 다시 보낼 수 있었다.
         if (!current()) return;
-        runSurface.turnBusy = false;
+        setThreadBusy(thread, false);
         refreshSendEnabled();
         preserve();
-        setStatus("대기");
+        setStatusFor(thread, "대기");
         const reason = error instanceof Error ? error.message : String(error);
         void recordPiIntentFailure({ instruction: text, error: reason, mapId: editorState.get().currentMapId ?? null, model: loadAiConfig().model });
-        appendIntentFailure(reason, shown);
+        appendIntentFailure(reason, shown, thread);
         return;
       }
       const { command, plan, questionPromoted, initialToolNames, intentNote, timing } = classified;
       try {
         if (!current()) return;
-        await runPiTurn(command, shown, plan, { slotClaimed: true, questionPromoted, initialToolNames, intentNote, timing, runMapId: editorState.get().currentMapId ?? null, ...(shown !== text ? { sentText: text } : {}), ...(runOptions?.images?.length ? { images: runOptions.images } : {}) });
+        await runPiTurn(command, shown, plan, { thread, slotClaimed: true, questionPromoted, initialToolNames, intentNote, timing, runMapId: editorState.get().currentMapId ?? null, ...(shown !== text ? { sentText: text } : {}), ...(runOptions?.images?.length ? { images: runOptions.images } : {}) });
       } catch (error) {
         preserve();
-        if (current()) appendBubble("system", `첫 요청을 실행하지 못했습니다: ${error instanceof Error ? error.message : String(error)}`);
+        if (current()) thread.logHost.appendBubble("system", `첫 요청을 실행하지 못했습니다: ${error instanceof Error ? error.message : String(error)}`);
       } finally {
         if (current()) {
-          if (!activeAbortController) runSurface.turnBusy = false;
+          if (!thread.abort) setThreadBusy(thread, false);
           refreshSendEnabled();
         }
       }
@@ -4944,8 +5335,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   const restoreLatestForBoot = async (): Promise<void> => {
     const record = await loadLatestConversationForScope(currentProjectContextKey);
     if (disposed || !record) return;
-    if (conversationScope !== currentProjectContextKey) return; // 프로젝트가 바뀌었다 — adopt 가 처리했다.
-    if (turnBusy || controller.session !== null || controller.auditHistory.length > 0 || input.value.trim().length > 0) return;
+    if (scopeOf(viewed) !== currentProjectContextKey) return; // 프로젝트가 바뀌었다 — adopt 가 처리했다.
+    if (viewed.turnBusy || viewed.controller.session !== null || viewed.controller.auditHistory.length > 0 || input.value.trim().length > 0) return;
     restoreConversationRecord(record, "auto");
   };
   void panelPendingWork.track(restoreLatestForBoot());
@@ -4953,31 +5344,40 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   activeAiChatPanelCleanup = () => {
     if (disposed) return;
     disposed = true;
+    activePanelThreads = null;
+    teamBusOwner = null;
     quotaChip.dispose();
-    logScroll.dispose();
-    creationFeedRelease?.();
-    creationFeedRelease = null;
-    canvasProgress?.finish();
-    canvasProgress = null;
+    const allThreads = [...new Set([...threads.values(), viewed])];
+    for (const thread of allThreads) {
+      thread.scroll.dispose();
+      thread.creationFeedRelease?.();
+      thread.creationFeedRelease = null;
+      thread.canvasProgress?.finish();
+      thread.canvasProgress = null;
+    }
     lockScrim.dispose();
     closeAiAuthoringModal();
     clearPromptInspection();
     closeAiConversationHistoryModal();
     unregisterSettingsPanel();
-    persistConversation();
+    // 모든 스레드를 보관하고(도는 턴의 꼬리 포함) 턴을 접는다.
+    for (const thread of allThreads) persistThread(thread);
 
-    const turnController = activeAbortController;
     const regionController = activeSelectionRegionController;
-    turnController?.abort();
-    controller.session?.retireRun();
+    const turnControllers = allThreads.map((thread) => thread.abort);
+    for (const thread of allThreads) {
+      cancelThreadTickets(thread, true);
+      thread.abort?.abort();
+      thread.controller.session?.retireRun();
+      thread.abort = null;
+      thread.piRun = null;
+      thread.pendingSends.length = 0;
+      setThreadBusy(thread, false);
+    }
     retireMaintenance();
-    if (regionController && regionController !== turnController) regionController.abort();
-    activeAbortController = null;
+    if (regionController && !turnControllers.includes(regionController)) regionController.abort();
     activeSelectionRegionController = null;
     activeSelectionRegionKey = null;
-    turnBusy = false;
-    for (const resolve of idleWaiters) resolve();
-    pendingSends.length = 0;
     clearWorkPlanSurface(); // 패널 해제 — 할 일 목록 정리.
     stickyChecklist.dispose();
     endTurnProgress();

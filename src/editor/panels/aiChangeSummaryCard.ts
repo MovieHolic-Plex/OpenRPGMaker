@@ -173,6 +173,9 @@ export interface ChangeUndoDeps {
   /** 기록에 남기며 적용 — 편집기 실행 취소 스택에 한 칸으로 오른다. 바뀐 게 없으면 false. */
   readonly commit: (project: Project, label: string) => boolean;
   readonly confirmOverwrite: (item: ChangeItem) => boolean | Promise<boolean>;
+  /** 다른 스레드의 실행이 이 항목의 맵(또는 프로젝트 전체)을 잡고 있으면 그 스레드 제목을 돌려준다. */
+  readonly busyBy?: (item: ChangeItem) => string | null;
+  readonly notify?: (text: string) => void;
 }
 
 export interface ChangeSummaryCardDeps extends ChangeUndoDeps {
@@ -183,9 +186,14 @@ export interface ChangeSummaryCardDeps extends ChangeUndoDeps {
 
 /**
  * 그 항목만 실행 전 값으로 되돌린다 — 「바뀐 것」 카드와 생성 카드가 같은 길을 쓴다(되돌리기 장치는 하나).
- * 실행 뒤 손으로 고쳤으면 먼저 묻는다. 적용했으면 true.
+ * 다른 스레드가 그 맵에서 일하는 중이면 막고, 실행 뒤 또 바뀌었으면 먼저 묻는다. 적용했으면 true.
  */
 export async function undoChangeItem(item: ChangeItem, before: Project, after: Project, deps: ChangeUndoDeps): Promise<boolean> {
+  const holder = deps.busyBy?.(item) ?? null;
+  if (holder) {
+    deps.notify?.(`${holder}이(가) 이 맵에서 일하는 중이에요. 끝난 뒤 되돌릴 수 있어요`);
+    return false;
+  }
   if (changedSinceRun(item, after, deps.getCurrent()) && !await deps.confirmOverwrite(item)) return false;
   return deps.commit(revertChangeItem(deps.getCurrent(), before, item), `조수 변경 되돌림 — ${CHANGE_KIND_LABEL[item.kind]} ${item.label}`);
 }

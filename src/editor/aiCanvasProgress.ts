@@ -13,6 +13,25 @@ export interface AiCanvasProgress {
 let activeOwner: symbol | null = null;
 let retire: (() => void) | null = null;
 
+export function canvasProgressStageOfEvent(raw: PiAgentEvent): string | null {
+  let event = raw;
+  while (event.type === "agent_event") event = event.event;
+  if (event.type === "checkpoint") {
+    return `${narrateAiActivity({ toolName: event.toolName, done: true, ok: true }).action} · 맵에 반영하는 중`;
+  }
+  if (event.type === "execution_status" && event.name === "checkpoint.apply") {
+    return event.ok === false ? "맵에 반영하지 못했어요" : "맵에 반영했어요";
+  }
+  if (event.type === "assistant") {
+    // 조수가 작업 사이에 사용자에게 한 말 — 다음 도구가 시작되면 그 문구로 바뀐다.
+    const said = event.text.replace(/\s+/gu, " ").trim();
+    return said ? (said.length > 90 ? `${said.slice(0, 90)}…` : said) : null;
+  }
+  if (event.type !== "tool_start" && event.type !== "tool_end") return null;
+  return narrateAiActivity({ toolName: event.name,
+    done: event.type === "tool_end", ok: event.type === "tool_end" ? event.ok : undefined }).action;
+}
+
 /** UI-only feedback. Never invent tiles, tool success or persisted changes. */
 export function startAiCanvasProgress(instruction: string): AiCanvasProgress {
   retire?.();
@@ -51,25 +70,8 @@ export function startAiCanvasProgress(instruction: string): AiCanvasProgress {
     status(text) { if (owns()) stage.textContent = text; },
     event(raw) {
       if (!owns()) return;
-      let event = raw;
-      while (event.type === "agent_event") event = event.event;
-      if (event.type === "checkpoint") {
-        stage.textContent = `${narrateAiActivity({ toolName: event.toolName, done: true, ok: true }).action} · 맵에 반영하는 중`;
-        return;
-      }
-      if (event.type === "execution_status" && event.name === "checkpoint.apply") {
-        stage.textContent = event.ok === false ? "맵에 반영하지 못했어요" : "맵에 반영했어요";
-        return;
-      }
-      if (event.type === "assistant") {
-        // 조수가 작업 사이에 사용자에게 한 말 — 다음 도구가 시작되면 그 문구로 바뀐다.
-        const said = event.text.replace(/\s+/gu, " ").trim();
-        if (said) stage.textContent = said.length > 90 ? `${said.slice(0, 90)}…` : said;
-        return;
-      }
-      if (event.type !== "tool_start" && event.type !== "tool_end") return;
-      stage.textContent = narrateAiActivity({ toolName: event.name,
-        done: event.type === "tool_end", ok: event.type === "tool_end" ? event.ok : undefined }).action;
+      const next = canvasProgressStageOfEvent(raw);
+      if (next !== null) stage.textContent = next;
     },
     async paint() {
       // Paint the acknowledgement before intent classification / large base capture.

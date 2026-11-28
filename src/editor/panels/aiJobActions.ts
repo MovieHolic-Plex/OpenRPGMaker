@@ -3,13 +3,14 @@
 // 같은 클로저를 부른다(대화 카드·받은함·상태 줄과 두 버튼 한 동작) — 입구마다 동작이 갈라지지 않게 여기 한 곳에 둔다.
 
 import { currentTeamReviewActions } from "@/ai/piAgent/teamActivity";
+import { openAiThread } from "@/editor/aiAssistantBridge";
+import { mapRunQueue } from "@/editor/aiMapRunQueue";
 import { focusEditorRegion } from "@/editor/editorReferenceNavigation";
 import { selectEditorMap } from "@/editor/mapSelection";
 import { peekStampOrderQueue } from "@/editor/stampOrderQueue";
 import { el } from "@/util/dom";
 import type { JobRow } from "./aiJobList";
 import { stopPresence, type Presence } from "./aiPresence";
-import { sideThreads } from "./aiSideThreads";
 
 /** 행이 가리키는 자리로 간다 — 좌표가 있으면 그 영역을 강조하고, 없으면 그 맵만 연다. */
 export function locateRow(row: JobRow): void {
@@ -39,7 +40,10 @@ export function reviewButtons(presence: Presence, onDone: () => void, testidPref
     return [el("button", { class: "ai-status-btn is-primary", text: "검토하기", attrs: { type: "button" }, dataset: { testid: `${testidPrefix}-review-open` }, on: { click: () => {
       onDone();
       window.dispatchEvent(new Event("oprn:ai-open-chat"));
-      if (presence.ticketId !== undefined) sideThreads()?.reveal(presence.ticketId);
+      const threadId = presence.ticketId !== undefined
+        ? mapRunQueue().tickets().find((ticket) => ticket.id === presence.ticketId)?.threadId
+        : undefined;
+      if (threadId !== undefined) openAiThread(threadId);
     } } })];
   }
   const actions = (): ReturnType<typeof currentTeamReviewActions> => currentTeamReviewActions();
