@@ -100,6 +100,28 @@ export function syncGateItems(store: TodoStore, problems: readonly V2GateProblem
   return { opened: opened.filter((i) => !capped.includes(i) && !unfixable.includes(i)), closed, capped, loaded, unfixable };
 }
 
+/** 무-Todo 직행 턴용: 끝맺음 관문 문제에서 고치는 도구를 싣고, 조수 v2 에 고치는 도구가 없는 문제는 뺀다. */
+export function prepareDirectGateRepair(
+  problems: readonly V2GateProblem[],
+  available?: ReadonlySet<string>,
+  addTool?: (name: string) => "loaded" | "ready" | undefined,
+): { fixable: V2GateProblem[]; loaded: string[]; unfixable: V2GateProblem[] } {
+  const fixable: V2GateProblem[] = [];
+  const unfixable: V2GateProblem[] = [];
+  const loaded: string[] = [];
+  for (const p of problems) {
+    if (!available) { fixable.push(p); continue; }
+    const named = namedTools(p.text);
+    const all = [...named, ...mentionedTools(p.text).filter((t) => !named.includes(t))];
+    if (!all.length) { fixable.push(p); continue; }
+    const states = all.map((t) => addTool?.(t) ?? (available.has(t) ? "ready" as const : undefined));
+    for (const [k, t] of all.entries()) if (states[k] === "loaded" && !loaded.includes(t)) loaded.push(t);
+    if (!named.length || states.some(Boolean)) fixable.push(p);
+    else unfixable.push(p);
+  }
+  return { fixable, loaded, unfixable };
+}
+
 /**
  * 시작 저장본에 이미 있던 결함을 가른다(2026-10-30 감독: 이번 턴에 생긴 결함만 완료를 막는다).
  *  - 게임 검사 문제의 열쇠가 시작 저장본 검사(v2BaselineGameKeys)에도 있으면 기존 결함

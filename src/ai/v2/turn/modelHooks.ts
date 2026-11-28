@@ -8,15 +8,17 @@ import { skeletonCard } from "../loop/requestSkeleton";
 import { checkLabel } from "../loop/todoStore";
 import { leadPlanMessages, planForWorker, projectDigest, toolCatalog } from "./split";
 import type { TurnContext } from "./context";
+import { directV2Turn } from "./fastApply";
 import { modelTextCut } from "../todo/types";
 import { preloadCurrentMonsterArt } from "@/assets/currentMonsterArt";
 
 /** runPiAgent 의 v2 갈고리 가운데 모델 호출 앞뒤의 것 다섯. */
 export function turnModelHooks(turn: TurnContext) {
   const { session, store, state, writeRequest, toolNames } = turn;
+  const direct = directV2Turn(turn.request.project, turn.request.task);
   // 처음부터 싣는 도구 + 필요할 때 싣는 도구(load_tools·이름 호출) — src/ai/v2/tools/toolExposure.ts. 다음 호출 제안(nextCall)은 둘 다 부를 수 있다.
   const tools = (env: PiAssistantV2Env) => {
-    const all = withTodoLoop(env, store, session.loop, createV2Tools(env, session), session.hooks);
+    const all = withTodoLoop(env, store, session.loop, createV2Tools(env, session), session.hooks, { skipTodo: direct && !store.initialized });
     for (const t of all) toolNames.add(t.name);
     state.exposure = exposeV2Tools(env, all);
     return state.exposure.tools;
@@ -25,8 +27,8 @@ export function turnModelHooks(turn: TurnContext) {
   // 오래된 도구 결과가 줄어도 할 일과 마지막 실패는 매 호출 눈앞에 있다. 대화 기록에는 남지 않는다.
   const stateCard = (env: PiAssistantV2Env) => {
     if (!store.items.length) {
-      // H1: 목록을 적기 전 호출에는 요청 뼈대 카드(함수가 요청 글에서 뽑은 필수 요소)를 보인다.
-      if (!writeRequest) return undefined;
+      // H1: 목록을 적기 전 호출에는 요청 뼈대 카드(함수가 요청 글에서 뽑은 필수 요소)를 보인다. 직행 턴은 todo 를 쓰지 않는다.
+      if (!writeRequest || direct) return undefined;
       const card = skeletonCard(turnSkeleton(env));
       if (card && !state.skeletonShown) { state.skeletonShown = true; env.emit({ type: "execution_status", name: "v2.hook.skeleton_card", ok: true, summary: card.slice(0, 400) }); }
       return card;
@@ -49,7 +51,7 @@ export function turnModelHooks(turn: TurnContext) {
   const firstPromptSuffix = async (env: PiAssistantV2Env) => {
     // 첫 도구 호출 전에 현행 몬스터 그림을 읽어 둔다 — 적을 고르는 함수(story/currentFoes)가 그 자리에서 동기로 넣는다.
     if (writeRequest) await preloadCurrentMonsterArt().catch(() => undefined);
-    if (!env.leadChat || !writeRequest) return undefined;
+    if (!env.leadChat || !writeRequest || direct) return undefined;
     const t0 = Date.now();
     try {
       const skeleton = skeletonCard(turnSkeleton(env));
@@ -65,8 +67,8 @@ export function turnModelHooks(turn: TurnContext) {
       return undefined;
     }
   };
-  // 첫 호출 todo 강제(omo first-turn) — 쓰기 요청이고 이어 받은 목록이 없을 때. 로컬 CLI 는 감싸개가 첫 쓰기를 되돌린다.
-  const beforeFirstPrompt = (env: PiAssistantV2Env) => { if (writeRequest && !store.initialized) env.requireToolNextTurn?.("todo"); };
+  // 첫 호출 todo 강제(omo first-turn) — 게임 전체 요청이고 이어 받은 목록이 없을 때만(직행 턴은 todo 없이 바로 시공).
+  const beforeFirstPrompt = (env: PiAssistantV2Env) => { if (writeRequest && !store.initialized && !direct) env.requireToolNextTurn?.("todo"); };
   // 열린 항목이 있는 동안 도구 호출을 강제한다 — 다만 항목이 하나도 닫히지 않은 채 연속 12번이면 풀어 모델이 멈추고 고리(afterMain)가 판정하게 한다.
   const keepToolsOn = () => {
     // 할 일이 열린 채 글로 멈춘 적이 있는 모델만(Flash) — 멈추지 않는 모델(DeepSeek)에는 걸지 않는다.

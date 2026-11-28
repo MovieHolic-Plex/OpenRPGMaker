@@ -124,7 +124,7 @@ function waitForResponseDrain(res: ServerResponse): Promise<boolean> {
  * 원문(heavyRaw, 이미 객체로 파싱돼 온다)을 받는다.
  */
 const HEAVY_KEYS = ["tilesets", "database", "assets"] as const;
-const HEAVY_CACHE_MAX = 6;
+const HEAVY_CACHE_MAX = 18;
 const heavyCache = new Map<string, unknown>();
 
 function resolveWorkerHeavy(

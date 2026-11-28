@@ -21,6 +21,7 @@ import { stageOpensBattle } from "../story/stageBattle";
 import { findingKey, findingLine, tagged, type Finding } from "./finding";
 import { findingEn, refNames, type RefNames } from "./findingEn";
 import { endsAtMvp } from "./blueprintScale";
+import { jsonEqual } from "@/util/structuralJson";
 
 /** 음악 요청의 일감인 게임 검사 — 나머지(이미 있던 위협·출하 차단 등)는 음악만 바라는 요청에서 참고다. */
 const MUSIC_WORK: ReadonlySet<string> = new Set(["음악", "효과음", "실행", "부작용"]);
@@ -122,9 +123,9 @@ export function v2GateProblems(session: V2Session, env?: PiAssistantV2Env): { pr
   // 용어(meta.terms)·제목(meta)도 바뀐 것으로 센다 — 용어만 고친 턴이 «하나도 안 바뀜» 으로 막혔다.
   const triedWrite = session.loop.writeCalls > 0;
   if (env && !settingOnly && !storeOnly && (!asksToBeTold(env.request.task) || triedWrite)) {
-    const pick = (p: typeof env.ctx.project) => JSON.stringify([p.maps, p.database, p.endings ?? null, p.commonEvents ?? null, p.switches, p.variables, p.startMapId, p.startPos ?? null, p.system ?? null, p.dialogueDesk ?? null, p.meta ?? null, p.session ?? null, p.quests ?? null, (p as { characters?: unknown }).characters ?? null, (p as { worldCanon?: unknown }).worldCanon ?? null]);
+    const pick = (p: typeof env.ctx.project) => [p.maps, p.database, p.endings ?? null, p.commonEvents ?? null, p.switches, p.variables, p.startMapId, p.startPos ?? null, p.system ?? null, p.dialogueDesk ?? null, p.meta ?? null, p.session ?? null, p.quests ?? null, (p as { characters?: unknown }).characters ?? null, (p as { worldCanon?: unknown }).worldCanon ?? null];
     try {
-      if (pick(env.request.project) === pick(env.ctx.project)) game.push(tagged("game", "실행", "이 요청으로 맵·데이터가 하나도 바뀌지 않았다. 묻거나 «도구가 없다»·«도구 호출 횟수 초과»라고 끝내지 말고 실행한다(도구 호출 횟수 제한은 없다 — 2026-10-29 3c Argon 이 room_parts 한 번 뒤 «호출 횟수 초과»라며 짓지 않았다). 장소·방은 make_place(방은 zones[].design 을 채워서)로 짓는다. 있는 NPC·물건은 move_event·upsert_event·patch_event_page 로 고치고, 새 것은 add_people·add_event·upsert_event 로 만든다. 꼭 맞는 그림이 없으면 가장 비슷한 기존 그림·물건으로 두고 보고에 적는다(아이템·이벤트·대사는 그림과 상관없이 만든다)."));
+      if (jsonEqual(pick(env.request.project), pick(env.ctx.project))) game.push(tagged("game", "실행", "이 요청으로 맵·데이터가 하나도 바뀌지 않았다. 묻거나 «도구가 없다»·«도구 호출 횟수 초과»라고 끝내지 말고 실행한다(도구 호출 횟수 제한은 없다 — 2026-10-29 3c Argon 이 room_parts 한 번 뒤 «호출 횟수 초과»라며 짓지 않았다). 장소·방은 make_place(방은 zones[].design 을 채워서)로 짓는다. 있는 NPC·물건은 move_event·upsert_event·patch_event_page 로 고치고, 새 것은 add_people·add_event·upsert_event 로 만든다. 꼭 맞는 그림이 없으면 가장 비슷한 기존 그림·물건으로 두고 보고에 적는다(아이템·이벤트·대사는 그림과 상관없이 만든다)."));
     } catch { /* 비교 실패는 무시 */ }
   }
   // 음악만 바라는 요청: 음악 밖 지적(이미 있던 체크포인트 위협·출하 차단…)은 일감이 아니다 — 한 바퀴를 더 돌리지 않고 기록에만 남긴다.

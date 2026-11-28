@@ -16,6 +16,8 @@
 
 import type { MapTreeNode, Project } from "@/project/types";
 import type { WorldRelation } from "@/project/world/types";
+import { copyTilesetDictionaryPreservingLazy, pendingDefaultTilesetBuilder } from "@/project/defaults/lazyDefaultTilesets";
+import { jsonEqual } from "@/util/structuralJson";
 
 export interface MapBundleResult {
   readonly mapIds: readonly string[];
@@ -57,21 +59,32 @@ export interface MergeMapBundlesResult {
  * 비교는 아무도 안 건드린 맵을 「범위 밖 변경 버림」 으로 보고했다.
  */
 function same(a: unknown, b: unknown): boolean {
-  // 대부분은 순서까지 같다 — 프로젝트 전체를 정렬하는 비용은 어긋날 때만 낸다.
-  if (JSON.stringify(a) === JSON.stringify(b)) return true;
-  return JSON.stringify(sortedKeys(a)) === JSON.stringify(sortedKeys(b));
-}
-
-/** 키만 정렬한 사본. undefined 값·함수는 JSON.stringify 규칙 그대로 빠진다(clone 왕복과 같은 값). */
-function sortedKeys(value: unknown): unknown {
-  if (Array.isArray(value)) return value.map(sortedKeys);
-  if (!value || typeof value !== "object") return value;
-  const record = value as Record<string, unknown>;
-  return Object.fromEntries(Object.keys(record).sort().map((key) => [key, sortedKeys(record[key])]));
+  return jsonEqual(a, b);
 }
 
 function clone<T>(value: T): T {
-  return JSON.parse(JSON.stringify(value)) as T;
+  return structuredClone(value);
+}
+
+/**
+ * 병합 기준 사본: 번들 지연 타일셋(49개·74MB)을 깨우지 않고 사전 참조를 보존하며,
+ * 불변 공유 엔트리(tilesets·assets·기존 database 레코드)는 참조를 유지해 체크포인트마다 수백 MB 직렬화를 막는다.
+ */
+function cloneBase(base: Project): Project {
+  const { tilesets, assets, database, ...rest } = base;
+  const clonedDatabase = Object.fromEntries(
+    Object.entries(database).map(([key, rows]) => [key, Array.isArray(rows) ? [...rows] : structuredClone(rows)]),
+  ) as unknown as Project["database"];
+  return {
+    ...structuredClone(rest),
+    database: clonedDatabase,
+    tilesets: copyTilesetDictionaryPreservingLazy(tilesets),
+    assets: {
+      ...assets,
+      sprites: { ...assets.sprites },
+      uploaded: { ...assets.uploaded },
+    },
+  };
 }
 
 export function findMapTreeNode(root: MapTreeNode | undefined, mapId: string): MapTreeNode | null {
@@ -258,16 +271,17 @@ function createdById<T extends IdRecord>(
   return added.length === 0 ? target : [...target, ...clone(added)];
 }
 
-/** id 키로 묶인 레코드(tilesets·assets.sprites 처럼 키가 곧 id 인 것)의 새 항목만 얹는다. */
+/** id 키로 묶인 레코드(tilesets·assets.sprites 처럼 키가 곧 id 인 것)의 새 항목만 얹는다(기존 지연 타일셋 접근자를 깨우지 않게 Object.keys 사용). */
 function createdByKey<T>(
   started: Record<string, T>,
   result: Record<string, T>,
   target: Record<string, T>,
 ): Record<string, T> {
-  const added = Object.entries(result).filter(([key]) => !(key in started) && !(key in target));
-  return added.length === 0
-    ? target
-    : { ...target, ...Object.fromEntries(added.map(([key, value]) => [key, clone(value)])) };
+  const addedKeys = Object.keys(result).filter((key) => !(key in started) && !(key in target));
+  if (addedKeys.length === 0) return target;
+  const out = copyTilesetDictionaryPreservingLazy(target as Record<string, unknown>) as Record<string, T>;
+  for (const key of addedKeys) out[key] = clone(result[key]!);
+  return out;
 }
 
 /**
@@ -283,7 +297,9 @@ function createdByKey<T>(
  * 이 허용하는 것과 같은 모양이다.
  */
 function carryCreatedGrafts(merged: Project, started: Project, result: Project): void {
-  for (const [id, resultTileset] of Object.entries(result.tilesets)) {
+  for (const id of Object.keys(result.tilesets)) {
+    if (pendingDefaultTilesetBuilder(result.tilesets, id) && pendingDefaultTilesetBuilder(started.tilesets, id)) continue;
+    const resultTileset = result.tilesets[id]!;
     const target = merged.tilesets[id];
     const startedTileset = started.tilesets[id];
     // 새 타일셋은 createdByKey 가 통째로 옮긴다. 여기는 «양쪽에 있는» 타일셋만 본다.
@@ -501,7 +517,7 @@ function carryReturnDoors(merged: Project, started: Project, result: Project, bu
  * 남에게도 바뀌었으면 뒤의 것이 이기고 conflicts 로 알린다.
  */
 export function mergeMapBundles(base: Project, results: readonly MapBundleResult[]): MergeMapBundlesResult {
-  const merged = clone(base);
+  const merged = cloneBase(base);
   const spills: MapBundleSpill[] = [];
   const claimed = new Set<string>();
   const conflicts = new Set<string>();

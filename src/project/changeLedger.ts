@@ -161,12 +161,14 @@ function clip(text: string): string {
   return flat.length > VALUE_CLIP ? `${flat.slice(0, VALUE_CLIP)}…` : flat;
 }
 
+import { jsonEqual } from "@/util/structuralJson";
+
 function fieldLabel(key: string): string {
   return FIELD_LABELS[key] ?? key;
 }
 
 function same(a: unknown, b: unknown): boolean {
-  return a === b || JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+  return a === b || jsonEqual(a ?? null, b ?? null);
 }
 
 function asRecord(value: unknown): Record<string, unknown> | null {
@@ -365,12 +367,13 @@ function databaseEntries(before: Project, after: Project, out: ChangeLedgerEntry
 
 type ProjectCollectionReader = (project: Project) => readonly unknown[];
 
-/** 신원이 `id` 가 아닌 컬렉션은 여기서 정규화한다 — 신원 없는 항목도 자리 번호로 남는다. */
+/** 신원이 `id` 가 아닌 컬렉션은 여기서 정규화한다 — 이미 `id` 가 같으면 새 객체를 만들지 않아 `===` 단락 비교를 살린다. */
 function identified(list: readonly unknown[], idOf: (record: Record<string, unknown>) => string | null): readonly unknown[] {
   return list.map((record, index) => {
-    const object = asRecord(record) ?? {};
+    const object = asRecord(record);
+    if (!object) return { id: `#${index + 1}` };
     const id = idOf(object) ?? stringField(object.id) ?? `#${index + 1}`;
-    return { ...object, id };
+    return object.id === id ? object : { ...object, id };
   });
 }
 

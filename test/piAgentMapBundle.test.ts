@@ -7,6 +7,7 @@ import { repairWorldTransfers } from "@/project/world/transferRepair";
 import { commitChangeset } from "@/editor/tools";
 import { runTool } from "@/editor/tools";
 import { createBlankProject } from "@/project/defaults";
+import { copyTilesetDictionaryPreservingLazy, pendingDefaultTilesetBuilder, registerLazyDefaultTileset } from "@/project/defaults/lazyDefaultTilesets";
 import type { Project } from "@/project/types";
 
 function clone<T>(value: T): T {
@@ -648,5 +649,26 @@ describe("piAgent mapBundle", () => {
     decoder.push('{"type":"error","message":"x"}');
     decoder.flush();
     expect(events).toEqual(["turn", "assistant", "error"]);
+  });
+
+  it("mergeMapBundles 는 건드리지 않은 지연 번들 타일셋 getter 를 깨우지 않는다", () => {
+    const base = createBlankProject();
+    let lazyWoke = 0;
+    registerLazyDefaultTileset(base.tilesets, "__lazy_probe__", () => {
+      lazyWoke += 1;
+      return base.tilesets.beodeul_city!;
+    });
+    const nextMap = { ...base.maps[base.startMapId!]!, lowerTiles: base.maps[base.startMapId!]!.lowerTiles.slice() };
+    nextMap.lowerTiles[0] = 7;
+    const edited: Project = {
+      ...base,
+      tilesets: copyTilesetDictionaryPreservingLazy(base.tilesets),
+      maps: { ...base.maps, [base.startMapId!]: nextMap },
+    };
+    const merged = mergeMapBundles(base, [{ mapIds: [base.startMapId!], project: edited }]);
+    expect(lazyWoke).toBe(0);
+    expect(merged.spills).toEqual([]);
+    expect(merged.project.maps[base.startMapId!]!.lowerTiles[0]).toBe(7);
+    expect(pendingDefaultTilesetBuilder(merged.project.tilesets, "__lazy_probe__")).toBeTypeOf("function");
   });
 });

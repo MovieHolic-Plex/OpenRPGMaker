@@ -29,7 +29,10 @@ import type { PiTeamSpec } from "./teamSpec";
 // 기존 호출자·테스트가 이 모듈에서 쓰던 이름을 그대로 쓰도록 다시 내보낸다.
 export { normalizePiThinkingLevel } from "./thinkingLevel";
 import { normalizePiThinkingLevel } from "./thinkingLevel";
-import { ASSISTANT_CHATGPT_MODEL, atLeastMediumEffort } from "@/ai/chatgptDefault";
+import { ASSISTANT_CHATGPT_MODEL, resolveChatGptRunEffort } from "@/ai/chatgptDefault";
+import { REGION_PLACE_NOTE_MARK } from "@/ai/intentDeclaration";
+import { classifyRequest } from "@/ai/v2/request/intent";
+import { fastApplyTurn } from "@/ai/v2/turn/fastApply";
 import { JP_CITY_EXPOSED_TOOLS, jpCityTargetFor } from '../jpCityPolicy';
 import { OPENING_ANIMATIC_AUTHORING_TOOLS, requestsFullGameOpeningProduction, requestsOpeningProduction } from "./openingProduction";
 import { isRomanceGameRequest } from "@/qa/gameCheck/romance";
@@ -543,7 +546,14 @@ export function buildPiRunRequest(input: {
     ...(input.readOnly ? { readOnly: true } : {}),
     ...(input.maxTurns === undefined ? {} : { maxTurns: input.maxTurns }),
     thinkingLevel: normalizePiThinkingLevel(effectiveProvider,
-      !input.readOnly && !input.planOnly && effectiveModel === ASSISTANT_CHATGPT_MODEL ? atLeastMediumEffort(level) : level),
+      !input.readOnly && !input.planOnly && effectiveModel === ASSISTANT_CHATGPT_MODEL
+        ? resolveChatGptRunEffort(level, {
+          fastRegion: fastApplyTurn(input.executionTask),
+          regionRecipe: input.executionTask.includes(REGION_PLACE_NOTE_MARK),
+          smallEdit: input.project ? (() => { const it = classifyRequest(input.executionTask, input.project); return it.editOnly || it.scope === "audio"; })() : false,
+          pinnedByUser: input.preferCallerThinking === false,
+        })
+        : level),
     ...(input.toolDomains && input.toolDomains.length > 0 ? { toolDomains: input.toolDomains } : {}),
     ...(input.initialToolNames ? { initialToolNames: input.initialToolNames } : {}),
     ...(input.teamSpec ? { team: input.teamSpec } : {}),

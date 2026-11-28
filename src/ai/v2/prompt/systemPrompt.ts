@@ -26,7 +26,8 @@ import { leanPromptFor } from "../request/readers";
 import { classifyRequest, type RequestIntent } from "../request/intent";
 import { INTERIOR_WORDS } from "../request/place";
 import { MONSTER_WORDS, CHOICE_SCENE_WORDS } from "../request/genre";
-import { V2_CORE_PROMPT } from "./core";
+import { directV2Turn, fastApplyTurn } from "../turn/fastApply";
+import { V2_CORE_PROMPT, V2_DIRECT_CORE_PROMPT, V2_FAST_REGION_CORE_PROMPT } from "./core";
 import { v2Cards, PlaceSpecKind, PLACE_SPEC_INDEX, interiorCatalogCard } from "./placeSpecs";
 import { projectBrief } from "./projectBrief";
 import { lifeSimClosedCard } from "@/editor/tools/lifeSimClosure";
@@ -96,5 +97,10 @@ export function buildV2SystemPrompt(project: Project, currentMapId?: string, tas
   // 이 게임의 변주 — 첫 게임 하나를 짓는 턴에만(청사진이 있으면 장소는 이미 정해졌다). 세계 카드 바로 뒤.
   const picked = intent.wholeGame ? gameVariation(project, projectKey, task).variation : undefined;
   const variation = picked ? variationCard(picked, { lang: "en" }) : undefined;
-  return [V2_CORE_PROMPT, ...carried, ...blueprintPin(project), "[Knowledge cards]", ...(blueprintCard ? [BLUEPRINT_CARD] : []), ...(world ? [worldCard(world)] : []), ...(variation ? [variation] : []), ...cards, ...conditionalCards(project, currentMapId, task, lean || composed, projectKey ?? "", options), projectBrief(project, currentMapId)];
+  const core = !todo?.initialized && fastApplyTurn(task)
+    ? V2_FAST_REGION_CORE_PROMPT
+    : !todo?.initialized && directV2Turn(project, task)
+      ? V2_DIRECT_CORE_PROMPT
+      : V2_CORE_PROMPT;
+  return [core, ...carried, ...blueprintPin(project), "[Knowledge cards]", ...(blueprintCard ? [BLUEPRINT_CARD] : []), ...(world ? [worldCard(world)] : []), ...(variation ? [variation] : []), ...cards, ...conditionalCards(project, currentMapId, task, lean || composed, projectKey ?? "", options), projectBrief(project, currentMapId)];
 }

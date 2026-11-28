@@ -10,19 +10,21 @@ import { endsAtMvp, smallGame } from "../judge/blueprintScale";
 import { MVP_DONE_LINE, mvpNextSteps, nextStepsBlock } from "../../nextSteps";
 import { countQuests, RECOMMENDED_QUESTS } from "../judge/questCount";
 import type { TurnContext } from "./context";
+import { directV2Turn } from "./fastApply";
 import type { turnRecheck } from "./recheck";
 import { artGapsIn } from "@/project/artGap";
 
 /** finishTurn = 실행기가 끝난 뒤 한 번 — 기계 확인을 마지막으로 재고 최종 보고(v2.todo.final)와 요약(v2.summary)을 낸다. */
 export function turnFinish(turn: TurnContext & Pick<ReturnType<typeof turnRecheck>, "refreshChecks" | "stamp">) {
-  const { options, session, store, started, state, preexisting, vqaRounds, vqaBook, autoNotes, leadItems, refreshChecks, stamp } = turn;
+  const { options, session, store, started, state, preexisting, vqaRounds, vqaBook, autoNotes, leadItems, writeRequest, refreshChecks, stamp } = turn;
   const finishTurn = (done: PiAgentDoneEvent): void => {
     // 최종 보고 — 할 일이 있으면 기계 표로(완료는 열림 0·막힘 0·확인 전부 ✓ 일 때만). 모델 글이 «했다»고 쓴 ✗ 항목은 기계 결과로 고친다.
     try {
       const env = state.liveEnv;
+      const directNoTodo = directV2Turn(turn.request.project, turn.request.task) && !store.items.length;
       if (env && store.items.length) refreshChecks(env, true);
       if (env) stamp(env);
-      const left = session.unresolved().filter((o) => o.rounds >= o.cap || !store.items.length);
+      const left = directNoTodo ? [] : session.unresolved().filter((o) => o.rounds >= o.cap || !store.items.length);
       const leftovers = left.flatMap((o) => o.problems.slice(0, 3).map((p) => `${o.name}(${o.mapId}): ${p.replace(/ — (dress_room|네가 설계한 방이다).*$/u, "").slice(0, 200)}`));
       // 작은 게임(청사진 scale)에는 권장 수 줄을 적지 않는다 — 요청이 청한 크기다(judge/blueprintScale.ts).
       try { if (env && buildsWholeGame(env.ctx.project, env.request.task) && !smallGame(env.ctx.project)) { const { counted } = countMaps(env.ctx.project); if (counted.length < RECOMMENDED_MAPS) autoNotes.push(`세는 맵 ${counted.length}/${RECOMMENDED_MAPS}장(권장) — ${RECOMMENDED_MAPS - counted.length}장 부족(차단 아님)`); } } catch { /* 이 줄이 없어도 최종 보고는 나간다 */ }
@@ -32,13 +34,28 @@ export function turnFinish(turn: TurnContext & Pick<ReturnType<typeof turnRechec
       let dataChanges: string[] = [];
       try { if (env) dataChanges = databaseChangeReport(env.request.project, env.ctx.project, session.stageWrites); } catch { dataChanges = []; }
       if (dataChanges.length) options.onEvent?.({ type: "execution_status", name: "v2.data.changes", ok: true, at: Date.now(), summary: `자료집에서 바뀐 것 ${dataChanges.length}줄`, data: { lines: dataChanges } });
-      if (!(options.signal?.aborted) && !session.questions.length && (store.items.length || leftovers.length || session.fitIncomplete)) {
+      if (!(options.signal?.aborted) && !session.questions.length && !directNoTodo && (store.items.length || leftovers.length || session.fitIncomplete)) {
         const report = todoReport({ store, draft: state.draft, leftovers, missing: [...session.missingArt], autoNotes, preexisting: [...preexisting.values()], dataChanges, ...(state.loopStop ? { loopStop: state.loopStop } : {}), ...(vqaLeft && !vqaLeft.clean ? { vqa: vqaLeft.text } : {}), vqaLedger: vqaLedgerLines(vqaBook, store), vqaUnoffered: vqaUnofferedBlockers(vqaBook, store) });
         options.onEvent?.({ type: "execution_status", name: "v2.todo.final", ok: report.complete, at: Date.now(), summary: `할 일 최종 — ${report.complete ? "완료" : "아직 완료 아님"} · ${store.view(0).split("\n")[0]}${report.receipts.length ? ` · 보고와 다른 것 ${report.receipts.length}` : ""}`, data: { complete: report.complete, receipts: report.receipts, list: store.view(), items: store.items, reinjections: state.reinjections, loopStop: state.loopStop } });
         // 첫 판 MVP 를 지은 턴은 끝에 «다음에 해 볼 것» 2~3개를 붙인다 — 화면이 칩으로 그린다(src/ai/nextSteps.ts).
         const firstVersion = !!env && buildsWholeGame(env.ctx.project, env.request.task) && endsAtMvp(env.ctx.project);
         const shown = firstVersion && env ? `${report.text}\n\n${MVP_DONE_LINE}\n\n${nextStepsBlock(mvpNextSteps(env.ctx.project))}` : report.text;
         if (store.items.length || /통과|없음|다\s*됐|완료/u.test(state.draft) || !state.draft) options.onEvent?.({ type: "assistant", text: shown });
+      } else if (!(options.signal?.aborted) && !session.questions.length && directNoTodo) {
+        if (writeRequest) {
+          const complete = state.directClean !== false && !state.loopStop && (done as { ok?: boolean }).ok !== false;
+          options.onEvent?.({
+            type: "execution_status",
+            name: "v2.todo.final",
+            ok: complete,
+            at: Date.now(),
+            summary: complete ? "직접 실행 완료 — 기계 관문 통과" : "직접 실행 — 확인할 것 남음",
+            data: { complete, receipts: [], list: "", items: [], reinjections: state.reinjections, loopStop: state.loopStop },
+          });
+        }
+        if (dataChanges.length && state.draft.trim()) {
+          options.onEvent?.({ type: "assistant", text: [state.draft.trim(), "", "자료집에서 바뀐 것(요청 시작과 비교 — 기계 확인):", ...dataChanges.map((l) => `- ${l.slice(0, 400)}`)].join("\n") });
+        }
       } else if (!(options.signal?.aborted) && !session.questions.length && dataChanges.length && state.draft.trim()) {
         // 할 일 없이 자료집만 고친 턴(「적 HP 전부 1.5배」「자료집을 사이버펑크로」)도 기계가 센 변경을 답 끝에 붙인다 — 모델 글만으로는 몇 개를 고치고
         // 몇 묶음을 안 건드렸는지 보이지 않았다(2026-11-16 리뷰 D). 사용자에게만 가는 글이다(모델에게 돌려주지 않는다).

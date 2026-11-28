@@ -63,7 +63,7 @@ const TODO_TOOL_DESCRIPTION = [
   "For an interior (inn, study, shop, jail, library, castle room, lab…) laid from spec.layout, add layout_built, layout_review and room_graph items (map=its name) after its place item. Otherwise add a room_graph item (map=its name) after its place item when you build it as several rooms (zones with x, y, landmark and connections), or room_zones (min 2) for one room split into zones. The function adds the item itself for designed interiors you did not cover.",
   "ops: init(list) · start(task) · done(task — runs the machine check; ✗ means it is not done) · block(task, reason — when you cannot do it: one-line reason, then the next item) · drop(task, reason — no longer needed for the request) · append(phase, items) · bind(task, mapId/eventId/itemId/troopId — the real id the item means, when the check says \"ambiguous\") · view. On a long list the result of start/done/block/drop/bind shows the changed item and the open items only — view returns the whole list.",
   "Map, event, item and troop ids created by a write verb are bound automatically to the item in progress — if one call builds a different item, pass todoId to that verb. A \"make X\" item never passes with something that existed before.",
-  "One item in progress at a time. Mark an item done as soon as it is finished. Do not end your turn after calling only todo — continue with real verbs in the same response.",
+  "Batch independent verbs in the same response whenever possible, and mark finished items done right away. Do not end your turn after calling only todo — continue with real verbs in the same response.",
   "Problems found by function checks, critics and screen review come back as items in this list (source shown). Report \"complete\" only when no item is open and every machine check is ✓.",
 ].join(" ");
 
@@ -379,9 +379,10 @@ function splitTodoId(raw: unknown): { params: unknown; todoId?: string } {
  * v2 동사 목록에 todo 를 더하고 나머지를 감싼다. loop 는 진척 판정용(성공한 쓰기 결과 지문).
  * 쓰기 요청인데 목록 없이 쓰기 동사를 부르면 두 번 되돌리고, 세 번째에는 요청 한 줄로 목록을 대신 적고 진행한다.
  */
-export function withTodoLoop(env: PiAssistantV2Env, store: TodoStore, loop: TodoLoop, tools: readonly PiToolShape[], hooks: HookStats = new HookStats()): PiToolShape[] {
+export function withTodoLoop(env: PiAssistantV2Env, store: TodoStore, loop: TodoLoop, tools: readonly PiToolShape[], hooks: HookStats = new HookStats(), options?: { readonly skipTodo?: boolean }): PiToolShape[] {
   hooks.emit = env.emit;
   const writeRequest = isWriteRequest(env.request);
+  const skipTodo = options?.skipTodo === true;
   const state: TodoToolsState = { failures: [], calledAt: new Map(), callNo: 0 };
   const verbNames = new Set(tools.map((t) => t.name));
   let firstWriteBounces = 0;
@@ -425,14 +426,14 @@ export function withTodoLoop(env: PiAssistantV2Env, store: TodoStore, loop: Todo
     return line;
   };
   const wrap = (tool: PiToolShape): PiToolShape => Object.assign(Object.create(Object.getPrototypeOf(tool)) as PiToolShape, tool, {
-    ...(isReadVerb(tool.name) ? {} : { parameters: withTodoId(tool.parameters) }),
+    ...(isReadVerb(tool.name) || skipTodo ? {} : { parameters: withTodoId(tool.parameters) }),
     execute: async (id: string, rawParams: unknown, signal?: AbortSignal): Promise<PiToolExecResult> => {
       state.callNo += 1;
       const write = !isReadVerb(tool.name);
       if (write && tool.name !== "load_tools") loop.writeCalls += 1;
       // todoId 는 감싸개 몫이다 — 동사에는 넘기지 않는다.
       const { params, todoId } = splitTodoId(rawParams);
-      if (write && writeRequest && !store.initialized) {
+      if (write && writeRequest && !store.initialized && !skipTodo) {
         if (firstWriteBounces < 2) {
           firstWriteBounces += 1;
           env.emit({ type: "execution_status", name: "v2.todo.first", ok: false, summary: `할 일 목록 없이 ${tool.name} — 되돌림(${firstWriteBounces}/2)` });
@@ -615,5 +616,5 @@ export function withTodoLoop(env: PiAssistantV2Env, store: TodoStore, loop: Todo
     },
   });
   loop.wrapLate = (tool) => { verbNames.add(tool.name); return wrap(tool); };
-  return [createTodoTool(env, store, state, verbNames, hooks), ...tools.map(wrap)];
+  return skipTodo ? tools.map(wrap) : [createTodoTool(env, store, state, verbNames, hooks), ...tools.map(wrap)];
 }

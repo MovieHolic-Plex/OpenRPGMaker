@@ -120,7 +120,12 @@ const V2_GAME_TOOLS: readonly string[] = [
  */
 // lay_beodeul_grass(2026-11-14): 버들항 풀밭의 풀 결(우거진 풀·들꽃 무리 — 꾸미기 카드가 이름을 알려 준다). 처음부터 싣지는 않는다.
 // build_region_place: 영역 지시 「여기 상점 만들어 줘」의 레시피(선택 영역 노트가 이름을 부른다 — aiChatPanel formatV2RegionNote).
-const V2_POOL_ONLY: readonly string[] = ["set_session_start", "duplicate_event", "script_cutscene", "place_battle_blocker", "lay_beodeul_grass", "build_region_place"];
+// 드래그 선택 영역 아키타입 및 지형 참고문서 도구를 풀에 함께 등록해 call_tool/전면 노출에서 바로 동작하게 한다.
+const V2_POOL_ONLY: readonly string[] = [
+  "set_session_start", "duplicate_event", "script_cutscene", "place_battle_blocker", "lay_beodeul_grass", "build_region_place",
+  "set_lighting_volume", "list_interactive_props", "place_interactive_props", "list_puzzle_presets", "author_map_puzzle",
+  "make_hunting_ground", "paint_road", "lay_path", "list_tileset_references", "read_tileset_reference", "build_hand_interior_room",
+];
 
 /**
  * JRPG 가 아닌 게임의 장치를 짓는 도구(openwiki/assistant-v2-genre-tools.md 의 재고) — V2_POOL_ONLY 와 같이 풀에만 둔다.
@@ -155,7 +160,7 @@ const V2_DATABASE_TOOLS: readonly string[] = withoutClosedLifeToolNames([
 const V2_TERRAIN_TOOLS: readonly string[] = ["list_spatial_designs", "stamp_object", "fill_region", "tile_erase"];
 
 /** 휑한 야외를 채워 달라는 말(「빈 곳에 나무 좀」「빈 눈밭에 바위를 놓아 줘」「허전해」「꾸며 줘」) — 빈 터 찾기·채우기 도구를 싣는다. */
-const DRESS_WORDS = /빈\s*(?:곳|터|땅|자리|공간|눈밭|풀밭|들판|마당|공터)|공터|허전|휑|썰렁|꾸며|꾸미|채워|소품|장식|(?:나무|바위|덤불|수풀|꽃)[^.!?\n]{0,12}(?:심어|심고|놓아|놓고|더해|추가)|decorate|dress up|fill the empty/iu;
+const DRESS_WORDS = /빈\s*(?:곳|터|땅|자리|공간|눈밭|풀밭|들판|마당|공터)|공터|허전|휑|썰렁|꾸며|꾸미|채워|소품|장식|(?:나무|바위|덤불|수풀|꽃|화단|잔디|풀|벤치|가로등|울타리|가구|타일)[^.!?\n]{0,12}(?:심어|심고|놓아|놓고|깔아|깔고|배치|놔|둬|더해|추가)|decorate|dress up|fill the empty/iu;
 export const V2_DRESS_TOOLS: readonly string[] = ["find_empty_ground", "furnish_outdoor_area", "list_spatial_designs", "stamp_object"];
 
 /**

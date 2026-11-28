@@ -1,6 +1,6 @@
 import { observeActivitySave } from "./aiActivitySave";
 import { el } from "@/util/dom";
-import { ASSISTANT_CHATGPT_MODEL, atLeastMediumEffort } from "@/ai/chatgptDefault";
+import { ASSISTANT_CHATGPT_MODEL, resolveChatGptRunEffort } from "@/ai/chatgptDefault";
 import { formatLocalCliCost } from "@/ai/localCliEngine";
 import { activityNote, activityPhase, recordActivityEvent } from "@/ai/activityTrace";
 import { createPiPublication } from "./aiPiPublication";
@@ -457,7 +457,8 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
   /** 수리 실행은 `buildPiRunRequest` 를 안 거쳐 요청을 직접 짜는다 — 실행 턴과 같은 강도를 들도록 같은 판정을 한 번 더 한다. */
   const requestedThinking = preferCallerThinking && options.thinkingLevel ? options.thinkingLevel : deep.thinkingLevel;
   const execThinkingLevel: PiAgentThinkingLevel = deep.model === ASSISTANT_CHATGPT_MODEL
-    ? atLeastMediumEffort(requestedThinking) : requestedThinking;
+    ? resolveChatGptRunEffort(requestedThinking, { pinnedByUser: Boolean(config.modelSelectionOverrides?.[configuredRole]) })
+    : requestedThinking;
   /**
    * 단계 하나를 계측한다. finally 로 닫는 이유: 실행이 중간에 던져도(중단·턴 상한·프로바이더 오류) 그
    * 단계는 닫혀야 한다 — 열린 채 남으면 그 구간이 표에서 통째로 빠져, 정작 알아야 하는 「실패한 턴이 어디서

@@ -4163,8 +4163,12 @@ r8~r11 실편집기 녹화에서 조수는 도구를 찾지 않고 paint_tiles �
 - 노출: `formatScopeNote(scope, intent, requestText)` 가 장소 짓기 지시면 「build_region_place 한 번, 새 맵 허용」 노트를, `sessionToolExposure` 가 도구를 보인다.
 - 되돌리기: Pi 적용은 프로젝트 스냅샷 한 칸이라 결과 카드의 되돌리기 한 번에 새 맵까지 사라진다. 카드 요약은 `새 맵 <이름>` 을 붙인다(`countRegionChanges.newMaps`).
 - 시험 `test/regionPlaceTools.test.ts`(외관·실내·왕복·품목·병합 무손실·되돌리기·거부), 능력 표 `scripts/qa/region-directives/`.
-- 빠른 적용(2026-11-25, 오너 «우선 깔고, 그 후에 검증하고 경고… 적당히»): 영역 장소 노트(`REGION_PLACE_NOTE_MARK`)가 붙은 조수 v2 턴은
-  `src/ai/v2/turn/fastApply.ts` 가 가린다 — 지은 뒤 실내 구역·끝맺음 관문 재주입·비평 다시 보기·검토자·화면 검수를 돌리지 않고, 관문이 본 문제는
-  `v2.fast.warnings`(카드 경고 최대 3)와 보고 «확인할 것» 으로만 남긴다. 결과 카드는 경고 한 줄 + «고치기» 칩 하나, 칩은 같은 영역에
-  `[고치기]` 지시를 보낸다(`REGION_FIX_PREFIX` — 장소를 다시 짓지 않는다). 레시피가 고른 주인 칩은 `choosesOwnGraphic` 으로 칩 관문 면제.
+- 빠른 적용 및 무-Todo 직행(2026-11-25, 오너 «우선 깔고, 그 후에 검증하고 경고… 적당히», 2026-11-28 Sol 6.2 직행 확장):
+  - 선택 영역 노트(`REGION_PLACE_NOTE_MARK` · `V2_REGION_SELECTION_MARK`, 전체 게임 제작 제외)는 `fastApplyTurn` 으로, 게임 전체 제작(`buildsWholeGame`)이 아닌 모든 일반 편집·오디오·단일 장소·질문 요청은 `directV2Turn`(`src/ai/v2/turn/fastApply.ts`)으로 가린다.
+  - `directV2Turn` 은 할 일(`todo`) 목록과 `todoId` 래핑·첫 쓰기 되돌림(`firstWriteBounces`)·`v2.no_todo`·리드 계획·독립 검토자(`v2.advisor`, 기본 비활성 · `OPRN_V2_ADVISOR=1` 선택)를 건너뛴다(`modelHooks.ts` · `afterMain.ts` · `finishTurn.ts` · `support.ts`). 선택 영역은 경고로 바로 반환하고, 일반 `directV2Turn` 은 결정론적 `v2GateProblems` 통과 시 추가 왕복 0회로 종료하며 결함 발견 시에만 최대 1회 보정(`v2.direct.repair`)한다.
+  - 선택 영역 턴은 전면 도구(`upFront`)에 권장 아키타입 도구·영역 시공 도구·참고문서 도구를 바로 실어 `load_tools`+`call_tool` 왕복을 없앤다(`toolExposure.ts`).
+  - `regionPlaceRequest` 는 `깔아/깔/배치/심어/채워` 동사를 포함하되 드래그 HUD 확장 프롬프트(`[대상 구역]`)와 미지원 칩셋(`regionPlaceSupportedOnTileset`)은 가로채지 않는다.
+  - 시드 시작 맵(`map_blank_start`) 위에서 직접 영역을 잡은 턴은 `retireSeedStart` 가 그 맵을 자리표시로 지우지 않는다(`tools/verbs.ts`).
+  - 관문이 본 문제는 `v2.fast.warnings`(카드 경고 최대 3)와 보고 «확인할 것» 으로만 남긴다. 결과 카드는 경고 한 줄 + «고치기» 칩 하나, 칩은 같은 영역에
+    `[고치기]` 지시를 보낸다(`REGION_FIX_PREFIX` — 장소를 다시 짓지 않는다). 레시피가 고른 주인 칩은 `choosesOwnGraphic` 으로 칩 관문 면제.
   kind 에 forest(숲: 3×3 나무 엇갈림 + 가운데 남북 오솔길) 추가.

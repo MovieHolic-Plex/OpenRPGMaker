@@ -4,9 +4,8 @@ import { buildsWholeGame } from "../request/readers";
 import type { PiAssistantV2Env } from "../shared/env";
 import { summarizeProjectDiff } from "../judge/advisor";
 
-/** 독립 검토자(src/ai/v2/judge/advisor.ts). 끄려면 OPRN_V2_ADVISOR=0 — 비교 실행·장애 때만 쓴다. 읽기 전용 실행에는 돌지 않는다. */
-// 설정에서 검토자를 끈 경우(assistantRoles.advisor = "off")도 돌지 않는다. 검토자 모델은 env.advisorChat(따로 고른 칸) → 없으면 주 모델(sideChat).
-export const advisorEnabled = (request: PiAgentRequest): boolean => process.env.OPRN_V2_ADVISOR !== "0" && !request.readOnly && request.assistantRoles?.advisor !== "off";
+/** 독립 검토자(src/ai/v2/judge/advisor.ts). GPT-6.2 Sol+ 기본에서는 코드 관문(v2GateProblems)만 쓰고 별도 LLM 감리 왕복을 생략한다(켜려면 OPRN_V2_ADVISOR=1). */
+export const advisorEnabled = (request: PiAgentRequest): boolean => process.env.OPRN_V2_ADVISOR === "1" && !request.readOnly && request.assistantRoles?.advisor !== "off";
 
 export const advisorChatOf = (env: PiAssistantV2Env) => env.advisorChat ?? env.sideChat;
 

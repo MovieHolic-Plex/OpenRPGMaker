@@ -8,7 +8,7 @@ import { realignEvidencePlaces } from "../story/mysteryEvidencePlaces";
 import { reviewKey } from "./carryOver";
 import type { PiAssistantV2Env } from "../shared/env";
 import { adviseTurn, scopeAdviceToRequest, advisorSummary, compactToolLog } from "../judge/advisor";
-import { splitPreexisting, syncGateItems } from "../judge/gates";
+import { prepareDirectGateRepair, splitPreexisting, syncGateItems } from "../judge/gates";
 import { syncRoomZoneItems } from "../loop/roomZones";
 import { isOpen } from "../loop/todoStore";
 import { changedSince, indexProject } from "../loop/refs";
@@ -23,7 +23,9 @@ import type { turnVqa } from "./vqaRound";
 import type { turnLateTools } from "./lateTools";
 import { mvpGame } from "../judge/blueprintScale";
 import { buildsWholeGame } from "../request/readers";
-import { fastApplyTurn, noteFastWarnings } from "./fastApply";
+import { classifyRequest } from "../request/intent";
+import { userText } from "../request/text";
+import { directV2Turn, fastApplyTurn, noteFastWarnings } from "./fastApply";
 
 /**
  * 새 게임의 첫 초안(MVP) 턴인가 — 시작 저장본에 청사진이 없었고, 이번에 mvp 청사진으로 게임 하나를 짓는다.
@@ -62,9 +64,18 @@ export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRec
     state.liveEnv = env;
     if (store.initialized && store.openCount() > 0) state.textStops += 1;
     try {
-      // 쓰기 요청인데 할 일 목록이 끝내 안 생겼다 — 도구를 하나도 안 부르고 글로 끝낸 것이다. 2026-11-01 cheap r5 flash:
-      // 첫 답에 todo 호출을 ```tool_call``` 글 묶음으로 «써» 놓고 멈춰 아무것도 안 지은 채 끝났다(목록이 없으니 재주입도 없었다).
-      if (writeRequest && !store.initialized && state.noTodoKicks < 2) {
+      const fastRegion = fastApplyTurn(env.request.task);
+      const direct = directV2Turn(env.ctx.project, env.request.task);
+      // 무-Todo 직행 턴은 todo 없이 바로 도구를 부른다 — 도구를 하나도 안 부르고 글로만 답했을 때만 한 번 재촉한다.
+      if (direct && !store.initialized) {
+        if (writeRequest && !calls.length && !session.questions.length && state.noTodoKicks < 1) {
+          state.noTodoKicks += 1;
+          env.emit({ type: "execution_status", name: "v2.no_tool", ok: false, summary: "직행 턴에 도구 호출 없이 멈춤 — 직접 실행 재요청(1/1)" });
+          return "[No tool ran] Nothing was changed yet. Call the needed editing or building tool directly now (do not write tool calls as plain text), then summarize briefly.";
+        }
+      } else if (writeRequest && !store.initialized && state.noTodoKicks < 2) {
+        // 쓰기 요청인데 할 일 목록이 끝내 안 생겼다 — 도구를 하나도 안 부르고 글로 끝낸 것이다. 2026-11-01 cheap r5 flash:
+        // 첫 답에 todo 호출을 ```tool_call``` 글 묶음으로 «써» 놓고 멈춰 아무것도 안 지은 채 끝났다(목록이 없으니 재주입도 없었다).
         state.noTodoKicks += 1;
         env.requireToolNextTurn?.("todo");
         env.emit({ type: "execution_status", name: "v2.no_todo", ok: false, summary: `할 일 목록 없이 멈춤 — 실제 todo 호출을 다시 요청(${state.noTodoKicks}/2)` });
@@ -99,8 +110,8 @@ export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRec
         if (prompt) return prompt;
       }
       if (session.questions.length) return undefined;
-      // ③ 끝맺음 자동 짓기(결정적 — 고리가 멈췄어도 돈다). 지은 뒤 기계 확인을 다시 본다(막힌 항목을 함수가 해냈을 수 있다).
-      if (!state.autoBuilt) {
+      // ③ 끝맺음 자동 짓기(결정적 — 고리가 멈췄어도 돈다). 청사진이 없는 영역 직행 턴은 건너뛴다.
+      if (!state.autoBuilt && !(fastRegion && !env.ctx.project.gameBlueprint)) {
         state.autoBuilt = true;
         const note = await timedAsync("autoBuild", () => autoBuild(env));
         if (note) autoNotes.push(note);
@@ -117,11 +128,57 @@ export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRec
         return undefined;
       }
       // 영역 지시(편집 중 지시): 지은 그대로 돌려준다 — 실내 구역·관문·비평 다시 보기·검토자·화면 검수를 할 일로 되돌리지 않고 경고로만(fastApply.ts).
-      if (fastApplyTurn(env.request.task)) {
+      if (fastRegion) {
         if (!state.baselineKeys) { try { state.baselineKeys = v2BaselineGameKeys(env.request.project, env.request.task); } catch { state.baselineKeys = new Set(); } }
         let fastIndex; try { fastIndex = indexProject(env.ctx.project); } catch { fastIndex = undefined; }
         const problems = timed("v2GateProblems", () => v2GateProblems(session, env)).problems;
-        noteFastWarnings(env, splitPreexisting(problems, state.baselineKeys, store.baseline, fastIndex, autoTouched).current, autoNotes);
+        const current = splitPreexisting(problems, state.baselineKeys, store.baseline, fastIndex, autoTouched).current;
+        state.directClean = current.length === 0;
+        noteFastWarnings(env, current, autoNotes);
+        return undefined;
+      }
+      // 비-게임전체 일반 요청(edit·audio·place·question)의 무-Todo 직행 경로:
+      // 결정론적 관문(v2GateProblems)이 깨끗하면 추가 왕복 0회로 즉시 끝내고, 실제 결함이 있을 때만 딱 1회 보정 왕복을 허용한다.
+      if (direct && !store.initialized) {
+        if (!writeRequest && session.loop.writeCalls === 0) {
+          state.directClean = true;
+          return undefined;
+        }
+        if (session.places.size > 0) {
+          for (const note of await timedAsync("relook", () => relookChangedPlaces(env, session))) env.emit({ type: "execution_status", name: "v2.relook", ok: true, summary: note });
+        }
+        if (!state.baselineKeys) { try { state.baselineKeys = v2BaselineGameKeys(env.request.project, env.request.task); } catch { state.baselineKeys = new Set(); } }
+        let directIndex; try { directIndex = indexProject(env.ctx.project); } catch { directIndex = undefined; }
+        const gate = timed("v2GateProblems", () => v2GateProblems(session, env));
+        const split = splitPreexisting(gate.problems, state.baselineKeys, store.baseline, directIndex, autoTouched);
+        for (const p of split.preexisting) if (!preexisting.has(p.key)) {
+          preexisting.set(p.key, p.text);
+          env.emit({ type: "execution_status", name: "v2.gate.preexisting", ok: true, summary: `기존 결함(시작 저장본에 있었음 — 완료를 막지 않음): ${p.text.slice(0, 160)}` });
+        }
+        const intent = classifyRequest(env.request.task, env.ctx.project);
+        const asksScene = /컷신|장면|연출|cutscene/iu.test(userText(env.request.task));
+        const relevant = intent.editOnly && !asksScene ? split.current.filter((p) => !p.key.startsWith("scene:")) : split.current;
+        const prepared = prepareDirectGateRepair(relevant, toolNames, (name) => addRepairTool(env, name));
+        if (prepared.unfixable.length) {
+          autoNotes.push(`이 요청에서 고칠 수 없는 지적 ${prepared.unfixable.length}건(완료를 막지 않음): ${prepared.unfixable.map((p) => p.text.slice(0, 120)).join(" / ")}`);
+        }
+        if (!prepared.fixable.length) {
+          state.directClean = true;
+          return undefined;
+        }
+        if (state.directRepairs < 1) {
+          state.directRepairs += 1;
+          state.reinjections += 1;
+          const toolNote = repairToolNote(env, prepared.loaded);
+          env.emit({ type: "execution_status", name: "v2.direct.repair", ok: false, summary: `직행 끝맺음 관문 ${prepared.fixable.length}건 — 1회 보정 요청`, data: { count: prepared.fixable.length, loaded: prepared.loaded } });
+          env.requireToolNextTurn?.();
+          return [
+            `[Finish check — 1 repair pass (do NOT call todo)] Fix these ${prepared.fixable.length} issue(s) directly in one batch, then summarize briefly:${toolNote}`,
+            ...prepared.fixable.slice(0, 8).map((p, i) => `${i + 1}. ${(p.en ?? p.text).slice(0, 360)}`),
+          ].join("\n");
+        }
+        state.directClean = false;
+        noteFastWarnings(env, prepared.fixable, autoNotes);
         return undefined;
       }
       // ③b 이번 턴에 지은 설계 실내 맵마다 room_zones 항목(구역·초점·갈 이유·반복) — 조수가 안 달았으면 함수가 덧붙인다(roomZones.ts).

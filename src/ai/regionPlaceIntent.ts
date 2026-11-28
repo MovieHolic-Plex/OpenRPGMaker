@@ -36,7 +36,7 @@ const RULES: readonly (readonly [RegExp, RegionPlaceKind])[] = [
 /** 결과 카드 「고치기」 가 보내는 지시의 머리 — 경고 글에 장소 낱말·짓는 말이 있어도 장소를 다시 짓는 지시가 아니다. */
 export const REGION_FIX_PREFIX = "[고치기]";
 
-const BUILD_VERB = /만들|지어|짓|세워|세우|놓아|넣어|추가|생기게|하나/;
+const BUILD_VERB = /만들|지어|짓|세워|세우|깔아|깔|놓아|놔|넣어|두어|둬|심어|채워|배치|조성|추가|생기게|하나/;
 
 /** 문장에 나온 장소 종류. 맞는 것이 없으면 null. */
 export function regionPlaceKindFromText(text: string): RegionPlaceKind | null {
@@ -47,7 +47,9 @@ export function regionPlaceKindFromText(text: string): RegionPlaceKind | null {
 
 /** 「여기 상점 만들어 줘」처럼 장소를 짓는 지시면 그 종류. 장소 낱말만 있고 짓는 말이 없으면(「상점 앞에 나무」) null. */
 export function regionPlaceRequest(text: string): RegionPlaceKind | null {
-  if (text.trimStart().startsWith(REGION_FIX_PREFIX)) return null;
+  const trimmed = text.trimStart();
+  // 드래그 HUD 아키타입 확장 프롬프트([대상 구역] …)는 소품·NPC·조우 단일 저작이라 외관+실내 장소 레시피로 가로채지 않는다.
+  if (trimmed.startsWith(REGION_FIX_PREFIX) || trimmed.startsWith("[대상 구역]")) return null;
   const kind = regionPlaceKindFromText(text);
   return kind && BUILD_VERB.test(text.replace(/\s+/g, "")) ? kind : null;
 }
