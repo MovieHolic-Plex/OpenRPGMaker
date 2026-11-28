@@ -1,0 +1,18 @@
+{
+  "packId": "genre-boost-ogv2",
+  "title": "Low-Density Genre Bundles Hero Objects (object-gen-v2 Carbon Medium)",
+  "summary": "6 flagship 3/4 hero objects for low-density bundled theme chipsets (wasteland_ruins, sky_island, prehistoric, steampunk_city, gothic_manor, pirate_isles) via object-gen-v2 Carbon Medium.",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "pieces",
+  "tags": ["wasteland", "sky-island", "prehistoric", "steampunk", "gothic", "pirate", "object-gen-v2", "3/4"],
+  "items": [
+    { "id": "wr-ogv2-scrap-generator", "name": "폐허 수제 디젤 발전기 & 드럼통", "w": 3, "h": 3, "block": [[0,1],[1,1],[2,1],[0,2],[1,2],[2,2]], "tags": ["폐허", "포스트아포칼립스", "발전기", "드럼통"] },
+    { "id": "sk-ogv2-aether-waystone", "name": "하늘섬 에테르 부유 제단석", "w": 3, "h": 3, "block": [[0,1],[1,1],[2,1],[0,2],[1,2],[2,2]], "tags": ["하늘섬", "크리스탈", "제단", "워프석"] },
+    { "id": "pr-ogv2-mammoth-totem-fire", "name": "선사 매머드 상아 화덕 & 토템", "w": 3, "h": 3, "block": [[0,1],[1,1],[2,1],[0,2],[1,2],[2,2]], "tags": ["선사시대", "부족", "화덕", "토템"] },
+    { "id": "sp-ogv2-brass-boiler-engine", "name": "스팀펑크 황동 증기 보일러 기관", "w": 3, "h": 3, "block": [[0,1],[1,1],[2,1],[0,2],[1,2],[2,2]], "tags": ["스팀펑크", "증기기관", "보일러", "기계"] },
+    { "id": "gm-ogv2-pipe-organ-altar", "name": "고딕 저택 대성당 파이프 오르간", "w": 3, "h": 3, "block": [[0,1],[1,1],[2,1],[0,2],[1,2],[2,2]], "tags": ["고딕", "저택", "파이프오르간", "호러"] },
+    { "id": "pi-ogv2-captain-chart-chest", "name": "해적 선장 해도 작전탁 & 보물상자", "w": 3, "h": 2, "block": [[0,1],[1,1],[2,1]], "tags": ["해적", "선장실", "해도", "보물상자"] }
+  ]
+}

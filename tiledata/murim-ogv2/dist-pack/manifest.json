@@ -1,0 +1,1408 @@
+{
+  "schema": "oprn-store-pack/1",
+  "title": "Murim Wuxia Inn & Dojo Objects (object-gen-v2 Carbon Medium)",
+  "summary": "6 authentic 3/4 Wuxia inn & martial-arts dojo objects generated via object-gen-v2 Carbon Medium 1-pass.",
+  "description": "Generated with object-gen-v2 0.1.0 (gemini-4-carbon (thought_level: medium)).",
+  "tags": [
+    "murim",
+    "wuxia",
+    "inn",
+    "dojo",
+    "object-gen-v2",
+    "3/4"
+  ],
+  "kind": "tileset",
+  "license": "CC0",
+  "aiGenerated": true,
+  "credits": "object-gen-v2 (gemini-4-carbon (thought_level: medium))",
+  "content": {
+    "assets": {
+      "tex_murim-ogv2": {
+        "id": "tex_murim-ogv2",
+        "name": "murim-ogv2.png",
+        "kind": "tileset",
+        "blob": "3c223b49b16e24cf348acad05f912042faa8653465cc4a3ba0121fbc85dd5a82",
+        "mime": "image/png",
+        "meta": {
+          "width": 256,
+          "height": 48,
+          "tileSize": 16,
+          "tilesPerRow": 16,
+          "frameCount": 42
+        },
+        "generation": {
+          "method": "generative-model",
+          "engine": "object-gen-v2 0.1.0",
+          "model": "gemini-4-carbon (thought_level: medium)"
+        }
+      }
+    },
+    "tilesets": {
+      "ts_murim-ogv2": {
+        "id": "ts_murim-ogv2",
+        "name": "Murim Wuxia Inn & Dojo Objects (object-gen-v2 Carbon Medium)",
+        "image": {
+          "type": "uploaded",
+          "id": "tex_murim-ogv2"
+        },
+        "kind": "custom",
+        "tileSize": 16,
+        "tilesPerRow": 16,
+        "count": 42,
+        "passability": [
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          }
+        ],
+        "priority": [
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower"
+        ],
+        "terrain": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tileMeta": [
+          {
+            "label": "무림 객잔 원탁 연회석 (1,1)",
+            "description": "Part of kit mr-ogv2-inn-round-table. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "무림",
+              "객잔",
+              "원탁",
+              "식탁"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무림 객잔 원탁 연회석 (2,1)",
+            "description": "Part of kit mr-ogv2-inn-round-table. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "무림",
+              "객잔",
+              "원탁",
+              "식탁"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무림 객잔 원탁 연회석 (3,1)",
+            "description": "Part of kit mr-ogv2-inn-round-table. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "무림",
+              "객잔",
+              "원탁",
+              "식탁"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무림 객잔 원탁 연회석 (1,2)",
+            "description": "Part of kit mr-ogv2-inn-round-table. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "무림",
+              "객잔",
+              "원탁",
+              "식탁"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무림 객잔 원탁 연회석 (2,2)",
+            "description": "Part of kit mr-ogv2-inn-round-table. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "무림",
+              "객잔",
+              "원탁",
+              "식탁"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무림 객잔 원탁 연회석 (3,2)",
+            "description": "Part of kit mr-ogv2-inn-round-table. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "무림",
+              "객잔",
+              "원탁",
+              "식탁"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무림 객잔 원탁 연회석 (1,3)",
+            "description": "Part of kit mr-ogv2-inn-round-table. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "무림",
+              "객잔",
+              "원탁",
+              "식탁"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무림 객잔 원탁 연회석 (2,3)",
+            "description": "Part of kit mr-ogv2-inn-round-table. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "무림",
+              "객잔",
+              "원탁",
+              "식탁"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무림 객잔 원탁 연회석 (3,3)",
+            "description": "Part of kit mr-ogv2-inn-round-table. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "무림",
+              "객잔",
+              "원탁",
+              "식탁"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무림 객잔 봉인 술독 & 주방 선반 (1,1)",
+            "description": "Part of kit mr-ogv2-inn-wine-jars. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "무림",
+              "객잔",
+              "술독",
+              "선반"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무림 객잔 봉인 술독 & 주방 선반 (2,1)",
+            "description": "Part of kit mr-ogv2-inn-wine-jars. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "무림",
+              "객잔",
+              "술독",
+              "선반"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무림 객잔 봉인 술독 & 주방 선반 (3,1)",
+            "description": "Part of kit mr-ogv2-inn-wine-jars. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "무림",
+              "객잔",
+              "술독",
+              "선반"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무림 객잔 봉인 술독 & 주방 선반 (1,2)",
+            "description": "Part of kit mr-ogv2-inn-wine-jars. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "무림",
+              "객잔",
+              "술독",
+              "선반"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무림 객잔 봉인 술독 & 주방 선반 (2,2)",
+            "description": "Part of kit mr-ogv2-inn-wine-jars. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "무림",
+              "객잔",
+              "술독",
+              "선반"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무림 객잔 봉인 술독 & 주방 선반 (3,2)",
+            "description": "Part of kit mr-ogv2-inn-wine-jars. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "무림",
+              "객잔",
+              "술독",
+              "선반"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "객잔 장원 주판·장부 계산대 (1,1)",
+            "description": "Part of kit mr-ogv2-inn-abacus-counter. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "무림",
+              "객잔",
+              "주판",
+              "카운터"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "객잔 장원 주판·장부 계산대 (2,1)",
+            "description": "Part of kit mr-ogv2-inn-abacus-counter. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "무림",
+              "객잔",
+              "주판",
+              "카운터"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "객잔 장원 주판·장부 계산대 (3,1)",
+            "description": "Part of kit mr-ogv2-inn-abacus-counter. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "무림",
+              "객잔",
+              "주판",
+              "카운터"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "객잔 장원 주판·장부 계산대 (1,2)",
+            "description": "Part of kit mr-ogv2-inn-abacus-counter. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "무림",
+              "객잔",
+              "주판",
+              "카운터"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "객잔 장원 주판·장부 계산대 (2,2)",
+            "description": "Part of kit mr-ogv2-inn-abacus-counter. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "무림",
+              "객잔",
+              "주판",
+              "카운터"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "객잔 장원 주판·장부 계산대 (3,2)",
+            "description": "Part of kit mr-ogv2-inn-abacus-counter. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "무림",
+              "객잔",
+              "주판",
+              "카운터"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무관 수련용 목인장 2기 (1,1)",
+            "description": "Part of kit mr-ogv2-dojo-wooden-dummy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "무림",
+              "무관",
+              "목인장",
+              "수련"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무관 수련용 목인장 2기 (2,1)",
+            "description": "Part of kit mr-ogv2-dojo-wooden-dummy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "무림",
+              "무관",
+              "목인장",
+              "수련"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무관 수련용 목인장 2기 (1,2)",
+            "description": "Part of kit mr-ogv2-dojo-wooden-dummy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "무림",
+              "무관",
+              "목인장",
+              "수련"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무관 수련용 목인장 2기 (2,2)",
+            "description": "Part of kit mr-ogv2-dojo-wooden-dummy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "무림",
+              "무관",
+              "목인장",
+              "수련"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무관 수련용 목인장 2기 (1,3)",
+            "description": "Part of kit mr-ogv2-dojo-wooden-dummy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "무림",
+              "무관",
+              "목인장",
+              "수련"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무관 수련용 목인장 2기 (2,3)",
+            "description": "Part of kit mr-ogv2-dojo-wooden-dummy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "무림",
+              "무관",
+              "목인장",
+              "수련"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무관 흑단 병장기 걸이 (1,1)",
+            "description": "Part of kit mr-ogv2-dojo-weapon-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "무림",
+              "무관",
+              "병장기",
+              "무기걸이"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무관 흑단 병장기 걸이 (2,1)",
+            "description": "Part of kit mr-ogv2-dojo-weapon-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "무림",
+              "무관",
+              "병장기",
+              "무기걸이"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무관 흑단 병장기 걸이 (3,1)",
+            "description": "Part of kit mr-ogv2-dojo-weapon-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "무림",
+              "무관",
+              "병장기",
+              "무기걸이"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무관 흑단 병장기 걸이 (1,2)",
+            "description": "Part of kit mr-ogv2-dojo-weapon-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "무림",
+              "무관",
+              "병장기",
+              "무기걸이"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무관 흑단 병장기 걸이 (2,2)",
+            "description": "Part of kit mr-ogv2-dojo-weapon-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "무림",
+              "무관",
+              "병장기",
+              "무기걸이"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무관 흑단 병장기 걸이 (3,2)",
+            "description": "Part of kit mr-ogv2-dojo-weapon-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "무림",
+              "무관",
+              "병장기",
+              "무기걸이"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무림 대연무장 청동 대향로 (1,1)",
+            "description": "Part of kit mr-ogv2-dojo-censer-plaque. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "무림",
+              "연무장",
+              "향로",
+              "청동"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무림 대연무장 청동 대향로 (2,1)",
+            "description": "Part of kit mr-ogv2-dojo-censer-plaque. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "무림",
+              "연무장",
+              "향로",
+              "청동"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무림 대연무장 청동 대향로 (3,1)",
+            "description": "Part of kit mr-ogv2-dojo-censer-plaque. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "무림",
+              "연무장",
+              "향로",
+              "청동"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무림 대연무장 청동 대향로 (1,2)",
+            "description": "Part of kit mr-ogv2-dojo-censer-plaque. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "무림",
+              "연무장",
+              "향로",
+              "청동"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무림 대연무장 청동 대향로 (2,2)",
+            "description": "Part of kit mr-ogv2-dojo-censer-plaque. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "무림",
+              "연무장",
+              "향로",
+              "청동"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무림 대연무장 청동 대향로 (3,2)",
+            "description": "Part of kit mr-ogv2-dojo-censer-plaque. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "무림",
+              "연무장",
+              "향로",
+              "청동"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무림 대연무장 청동 대향로 (1,3)",
+            "description": "Part of kit mr-ogv2-dojo-censer-plaque. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "무림",
+              "연무장",
+              "향로",
+              "청동"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무림 대연무장 청동 대향로 (2,3)",
+            "description": "Part of kit mr-ogv2-dojo-censer-plaque. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "무림",
+              "연무장",
+              "향로",
+              "청동"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무림 대연무장 청동 대향로 (3,3)",
+            "description": "Part of kit mr-ogv2-dojo-censer-plaque. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "무림",
+              "연무장",
+              "향로",
+              "청동"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          }
+        ],
+        "tileGroups": [],
+        "autotileGroups": [],
+        "structureKits": [
+          {
+            "id": "mr-ogv2-inn-round-table",
+            "kind": "section",
+            "name": "무림 객잔 원탁 연회석",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  0,
+                  1,
+                  2
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  3,
+                  4,
+                  5
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  6,
+                  7,
+                  8
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "무림 객잔 원탁 연회석 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "무림",
+                "객잔",
+                "원탁",
+                "식탁"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mr-ogv2-inn-wine-jars",
+            "kind": "section",
+            "name": "무림 객잔 봉인 술독 & 주방 선반",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  9,
+                  10,
+                  11
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  12,
+                  13,
+                  14
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "무림 객잔 봉인 술독 & 주방 선반 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "무림",
+                "객잔",
+                "술독",
+                "선반"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mr-ogv2-inn-abacus-counter",
+            "kind": "section",
+            "name": "객잔 장원 주판·장부 계산대",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  15,
+                  16,
+                  17
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  18,
+                  19,
+                  20
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "객잔 장원 주판·장부 계산대 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "무림",
+                "객잔",
+                "주판",
+                "카운터"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mr-ogv2-dojo-wooden-dummy",
+            "kind": "section",
+            "name": "무관 수련용 목인장 2기",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  21,
+                  22
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  23,
+                  24
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  25,
+                  26
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "무관 수련용 목인장 2기 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "무림",
+                "무관",
+                "목인장",
+                "수련"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mr-ogv2-dojo-weapon-rack",
+            "kind": "section",
+            "name": "무관 흑단 병장기 걸이",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  27,
+                  28,
+                  29
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  30,
+                  31,
+                  32
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "무관 흑단 병장기 걸이 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "무림",
+                "무관",
+                "병장기",
+                "무기걸이"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mr-ogv2-dojo-censer-plaque",
+            "kind": "section",
+            "name": "무림 대연무장 청동 대향로",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  33,
+                  34,
+                  35
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  36,
+                  37,
+                  38
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  39,
+                  40,
+                  41
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "무림 대연무장 청동 대향로 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "무림",
+                "연무장",
+                "향로",
+                "청동"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "previews": [
+    "27c066bca9772d1652dfe5dd7ac1e20bd48b11b848d10fe69fa504f39acd4fd5"
+  ],
+  "blobs": [
+    {
+      "sha256": "3c223b49b16e24cf348acad05f912042faa8653465cc4a3ba0121fbc85dd5a82",
+      "mime": "image/png",
+      "bytes": 8082
+    },
+    {
+      "sha256": "27c066bca9772d1652dfe5dd7ac1e20bd48b11b848d10fe69fa504f39acd4fd5",
+      "mime": "image/png",
+      "bytes": 9551
+    }
+  ]
+}

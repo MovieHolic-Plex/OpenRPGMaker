@@ -270,7 +270,13 @@
     "post",
     "bank",
     "kr-dept",
-    "kr-mart"
+    "kr-mart",
+    "kr-bunsik",
+    "kr-chicken",
+    "kr-pharmacy",
+    "kr-salon",
+    "kr-pcnorae",
+    "kr-hagwon"
    ],
    "limit": 4,
    "space": 0,
@@ -428,6 +434,36 @@
     "row",
     "house",
     "house-modern"
+   ],
+   "rowLimit": 4
+  },
+  "apt-small": {
+   "tiers": {
+    "small": 6,
+    "medium": 0.6
+   },
+   "prefer": [
+    "kr-conv",
+    "kr-cafe",
+    "kr-laundry",
+    "kr-realty",
+    "kr-florist",
+    "kr-stationery",
+    "conv",
+    "cafe",
+    "bakery",
+    "shop"
+   ],
+   "avoid": [
+    "row",
+    "house",
+    "house-modern",
+    "kr-bunsik",
+    "kr-chicken",
+    "kr-pharmacy",
+    "kr-salon",
+    "kr-pcnorae",
+    "kr-hagwon"
    ],
    "rowLimit": 4
   }
@@ -933,7 +969,7 @@
      "t": "B",
      "min": 5,
      "max": 7,
-     "mix": "small"
+     "mix": "apt-small"
     },
     {
      "t": "blvd"

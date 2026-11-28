@@ -1,0 +1,18 @@
+{
+  "packId": "special-ogv2",
+  "title": "Art Gallery & Sci-Fi Bio-Lab Objects (object-gen-v2 Carbon Medium)",
+  "summary": "6 authentic 3/4 fine-art museum & sci-fi research lab objects generated via object-gen-v2 Carbon Medium 1-pass.",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "pieces",
+  "tags": ["gallery", "museum", "scifi", "lab", "object-gen-v2", "3/4"],
+  "items": [
+    { "id": "sp-ogv2-gallery-triptych", "name": "미술관 금장 3연작 명화 액자", "w": 3, "h": 2, "place": "roof", "tags": ["미술관", "박물관", "액자", "명화"] },
+    { "id": "sp-ogv2-gallery-vitrine", "name": "박물관 유리 유물 진열장", "w": 2, "h": 3, "block": [[0,1],[1,1],[0,2],[1,2]], "tags": ["박물관", "미술관", "진열장", "유물"] },
+    { "id": "sp-ogv2-gallery-statue-ropes", "name": "미술관 대리석 조각상 & 벨벳 차단봉", "w": 3, "h": 3, "block": [[0,1],[1,1],[2,1],[0,2],[1,2],[2,2]], "tags": ["미술관", "조각상", "대리석", "차단봉"] },
+    { "id": "sp-ogv2-sf-stasis-pod", "name": "SF 생체 배양 크라이오 포드", "w": 2, "h": 3, "block": [[0,1],[1,1],[0,2],[1,2]], "tags": ["SF", "연구소", "배양포드", "크라이오"] },
+    { "id": "sp-ogv2-sf-holo-console", "name": "SF 홀로그램 작전 콘솔", "w": 3, "h": 2, "block": [[0,1],[1,1],[2,1]], "tags": ["SF", "함교", "홀로그램", "콘솔"] },
+    { "id": "sp-ogv2-sf-reactor-core", "name": "SF 플라즈마 발전 코어", "w": 3, "h": 3, "block": [[0,1],[1,1],[2,1],[0,2],[1,2],[2,2]], "tags": ["SF", "발전기", "플라즈마", "코어"] }
+  ]
+}

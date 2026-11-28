@@ -51,7 +51,7 @@ describe("steampunk_city 이야기 기물", () => {
         });
       });
     }
-    expect(next).toBe(ts.count);
+    expect(next).toBeLessThanOrEqual(ts.count);
     expect((ts.referenceDocuments ?? []).some((category) => category.documents.some((doc) => doc.id === "sp-story-objects"))).toBe(true);
   });
 

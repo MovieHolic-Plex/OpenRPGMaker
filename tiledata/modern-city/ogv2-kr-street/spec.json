@@ -1,0 +1,24 @@
+{
+  "packId": "modern-city-ogv2-kr-street",
+  "title": "Korean Street Sangga Buildings & Alley Props (object-gen-v2 Carbon Medium)",
+  "summary": "6 Korean 3/4 street sangga buildings (mc-bld-kr-*) with green urethane rooftops & signboards + 6 iconic Korean street/alley props (bungeoppang cart, parcel locker, pyeongsang, delivery scooter, bike share, air banner).",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "pieces",
+  "tags": ["modern-city", "korean-street", "buildings", "object-gen-v2", "3/4"],
+  "items": [
+    { "id": "mc-bld-kr-bunsik", "name": "한국 2층 분식집·원룸 상가", "w": 4, "h": 6, "block": [[0,0],[1,0],[2,0],[3,0],[0,1],[1,1],[2,1],[3,1],[0,2],[1,2],[2,2],[3,2],[0,3],[1,3],[2,3],[3,3],[0,4],[1,4],[2,4],[3,4],[0,5],[1,5],[2,5],[3,5]], "tags": ["한국상가", "분식집", "건물"] },
+    { "id": "mc-bld-kr-chicken", "name": "한국 2층 치킨호프·당구장 상가", "w": 4, "h": 6, "block": [[0,0],[1,0],[2,0],[3,0],[0,1],[1,1],[2,1],[3,1],[0,2],[1,2],[2,2],[3,2],[0,3],[1,3],[2,3],[3,3],[0,4],[1,4],[2,4],[3,4],[0,5],[1,5],[2,5],[3,5]], "tags": ["한국상가", "치킨집", "당구장", "건물"] },
+    { "id": "mc-bld-kr-pharmacy", "name": "한국 2층 약국·내과의원 상가", "w": 4, "h": 6, "block": [[0,0],[1,0],[2,0],[3,0],[0,1],[1,1],[2,1],[3,1],[0,2],[1,2],[2,2],[3,2],[0,3],[1,3],[2,3],[3,3],[0,4],[1,4],[2,4],[3,4],[0,5],[1,5],[2,5],[3,5]], "tags": ["한국상가", "약국", "의원", "건물"] },
+    { "id": "mc-bld-kr-salon", "name": "한국 2층 미용실·네일샵 상가", "w": 4, "h": 6, "block": [[0,0],[1,0],[2,0],[3,0],[0,1],[1,1],[2,1],[3,1],[0,2],[1,2],[2,2],[3,2],[0,3],[1,3],[2,3],[3,3],[0,4],[1,4],[2,4],[3,4],[0,5],[1,5],[2,5],[3,5]], "tags": ["한국상가", "미용실", "네일샵", "건물"] },
+    { "id": "mc-bld-kr-pcnorae", "name": "한국 4층 PC방·코노 복합상가", "w": 5, "h": 8, "block": [[0,5],[1,5],[2,5],[3,5],[4,5],[0,6],[1,6],[2,6],[3,6],[4,6],[0,7],[1,7],[2,7],[3,7],[4,7]], "tags": ["한국상가", "PC방", "코인노래방", "복합상가"] },
+    { "id": "mc-bld-kr-hagwon", "name": "한국 4층 입시학원·스터디카페 빌딩", "w": 5, "h": 8, "block": [[0,5],[1,5],[2,5],[3,5],[4,5],[0,6],[1,6],[2,6],[3,6],[4,6],[0,7],[1,7],[2,7],[3,7],[4,7]], "tags": ["한국상가", "학원가", "스터디카페", "빌딩"] },
+    { "id": "mc-prop-kr-bungeoppang-cart", "name": "붕어빵·어묵 포장마차 수레", "w": 3, "h": 2, "block": [[0,1],[1,1],[2,1]], "tags": ["길거리", "붕어빵", "포장마차"] },
+    { "id": "mc-prop-kr-parcel-lockers", "name": "무인택배함 & 동네 의류수거함", "w": 2, "h": 2, "block": [[0,1],[1,1]], "tags": ["빌라촌", "무인택배함", "의류수거함"] },
+    { "id": "mc-prop-kr-pyeongsang", "name": "동네 골목 원목 평상 & 고추화분", "w": 3, "h": 2, "block": [[0,1],[1,1],[2,1]], "tags": ["골목", "평상", "화분"] },
+    { "id": "mc-prop-kr-scooter-delivery", "name": "배달 오토바이 & 보온통", "w": 2, "h": 2, "block": [[0,1],[1,1]], "tags": ["거리", "배달오토바이", "스쿠터"] },
+    { "id": "mc-prop-kr-bike-share", "name": "공공자전거 따릉이 거치대", "w": 3, "h": 2, "block": [[0,1],[1,1],[2,1]], "tags": ["보도", "따릉이", "자전거"] },
+    { "id": "mc-prop-kr-air-banner-pair", "name": "상가 에어간판 풍선기둥 & 입간판", "w": 2, "h": 3, "block": [[0,2],[1,2]], "tags": ["상가골목", "에어간판", "입간판"] }
+  ]
+}

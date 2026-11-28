@@ -99,6 +99,51 @@ export const FACILITIES_B: readonly FacilityVenue[] = [
         pair: [["m:desk-pc", "m:chair-office-s", 2, 4, 5, 1, 3, 2, "s"]],
       }),
     ] }),
+  facility({ cat: "오락시설", p: "mc_pcbang", map: "korean-pcbang", ko: "PC방",
+    aliases: ["피시방", "pc방", "pcbang", "pc-bang", "pc_bang", "게임방"],
+    shape: "계단형", entrance: "pcb3-hall", hall: false, plainDoorways: true,
+    keepMaterials: ["pcb3-food", "pcb3-fps", "pcb3-smoking", "pcb3-team", "pcb3-hall"],
+    hubs: ["pcb3-hall", "pcb3-fps", "pcb3-food"],
+    above: [["pcb3-food", "pcb3-team"], ["pcb3-fps", "pcb3-hall"], ["pcb3-smoking", "pcb3-hall"]],
+    left: [["pcb3-food", "pcb3-fps"], ["pcb3-fps", "pcb3-smoking"], ["pcb3-team", "pcb3-hall"]],
+    rows: [["pcb3-food", "pcb3-fps", "pcb3-smoking"], ["pcb3-team", "pcb3-hall", "~"]],
+    open: [["pcb3-food", "pcb3-fps"], ["pcb3-fps", "pcb3-hall"]],
+    rooms: [
+      R("pcb3-food", 10, 9, F.pcbDark, W.pcbDark, {
+        at: [
+          ["pcb3-digital-menu", 1, 0], ["pcb3-digital-menu", 6, 0],
+          ["pcb3-drink-triple", 0, 2], ["pcb3-snack-rack", 3, 2], ["pcb3-ramen-bar", 6, 2],
+          ["pcb3-counter-pos", 1, 5], ["pcb3-tray-bin", 5, 5],
+        ],
+      }),
+      R("pcb3-fps", 13, 9, F.pcbDark, W.pcbDark, {
+        at: [
+          ["pcb3-esports-poster", 2, 0], ["pcb3-ac-dark", 6, 0], ["pcb3-esports-poster", 10, 0],
+          ["pcb3-b2b-red-4", 2, 4],
+          ["pcb3-wait-sofa-dark", 1, 8], ["pcb3-side-table-dark", 9, 8],
+        ],
+      }),
+      R("pcb3-smoking", 6, 6, F.pcbSmoke, W.pcbGlass, {
+        at: [
+          ["pcb3-vent", 2, 0],
+          ["pcb3-ashtray", 1, 3], ["pcb3-ashtray", 4, 3],
+        ],
+      }),
+      R("pcb3-team", 12, 9, F.pcbDark, W.pcbGlass, {
+        at: [
+          ["pcb3-ac-dark", 2, 0], ["pcb3-esports-poster", 7, 0],
+          ["pcb3-team-row-4", 1, 5],
+          ["pcb3-side-table-dark", 1, 3],
+        ],
+      }),
+      R("pcb3-hall", 16, 13, F.pcbDark, W.pcbDark, {
+        at: [
+          ["pcb3-b2b-blue-5", 4, 4],
+          ["pcb3-b2b-blue-5", 4, 9],
+          ["pcb3-kiosk-pair", 1, 10],
+        ],
+      }),
+    ] }),
   facility({ cat: "오락시설", p: "mc_bowling", map: "bowling-alley", ko: "볼링장", shape: "ㅗ자형", entrance: "bw-lobby",
     rows: [["~", "bw-lanes", "~"], ["bw-shoes", "bw-lobby", "bw-bar"]],
     open: [["bw-lanes", "bw-lobby"], ["bw-lobby", "bw-bar"]],
@@ -1139,6 +1184,252 @@ export const FACILITIES_B: readonly FacilityVenue[] = [
       R("um-exit", 12, 7, F.tile, W.tile, {
         hang: ["m:route-map", "station-name-sign"],
         at: [["m:elevator", 0, 2], ["station-coin-lockers", 8, 2], ["m:bench-metal", 1, 5], ["m:bench-metal", 8, 5]],
+      }),
+    ] }),
+  facility({ cat: "오락시설", p: "mc_coin_karaoke", map: "coin-karaoke", ko: "코인노래방",
+    aliases: ["코노", "동전노래방", "노래연습장", "당구장"],
+    shape: "ㅗ자형", entrance: "ck-lounge", hall: false, plainDoorways: true,
+    keepMaterials: ["ck-booths", "ck-billiard", "ck-lounge", "ck-arcade"],
+    rows: [["~", "ck-booths", "~"], ["ck-billiard", "ck-lounge", "ck-arcade"]],
+    open: [["ck-booths", "ck-lounge"], ["ck-billiard", "ck-lounge"], ["ck-lounge", "ck-arcade"]],
+    rooms: [
+      R("ck-booths", 16, 9, F.pcbDark, W.pcbDark, {
+        hang: ["pcb3-ac-dark", "pcb3-esports-poster", "pcb3-ac-dark"],
+        at: [
+          ["kr-cono-booth", 1, 2], ["kr-cono-booth", 4, 2], ["kr-cono-booth", 10, 2], ["kr-cono-booth", 13, 2],
+          ["kr-cono-booth", 1, 6], ["kr-cono-booth", 13, 6],
+        ],
+      }),
+      R("ck-billiard", 14, 9, F.carpet, W.pcbDark, {
+        hang: ["pcb3-ac-dark", "m:tv-wall"],
+        at: [
+          ["kr-billiard-rack-score", 1, 2], ["kr-billiard-rack-score", 10, 2],
+          ["kr-billiard-table", 2, 4], ["kr-billiard-table", 8, 4],
+          ["kr-billiard-table", 2, 7], ["kr-billiard-table", 8, 7],
+        ],
+      }),
+      R("ck-lounge", 12, 10, F.pcbDark, W.pcbGlass, {
+        hang: ["pcb3-digital-menu", "m:wall-clock"],
+        at: [
+          ["mc-ogv2-vending-duo", 0, 2], ["pcb3-kiosk-pair", 9, 2],
+          ["pcb3-wait-sofa-dark", 1, 6], ["mc-ogv2-arcade-claw-pair", 9, 6],
+        ],
+      }),
+      R("ck-arcade", 10, 8, F.pcbDark, W.pcbDark, {
+        hang: ["pcb3-esports-poster"],
+        at: [
+          ["mc-ogv2-arcade-claw-pair", 1, 2], ["mc-ogv2-arcade-claw-pair", 4, 2], ["kr-cono-booth", 7, 2],
+          ["pcb3-wait-sofa-dark", 1, 6],
+        ],
+      }),
+    ] }),
+  facility({ cat: "교육시설", p: "mc_studycafe", map: "study-cafe", ko: "스터디카페",
+    aliases: ["독서실", "무인스터디카페", "헬스장", "피트니스", "피트니스센터", "PT샵"],
+    shape: "계단형", entrance: "sc-lounge", hall: false, plainDoorways: true,
+    rows: [["~", "sc-group"], ["sc-focus", "sc-lounge", "sc-gym"]],
+    open: [["sc-focus", "sc-lounge"], ["sc-lounge", "sc-gym"]],
+    rooms: [
+      R("sc-group", 12, 8, F.carpet, W.office, {
+        hang: ["kr-study-group-board", "m:window-blind", "kr-study-group-board"],
+        at: [
+          ["kr-study-kiosk-coffee", 1, 2],
+          ["kr-study-carrel-row", 4, 5],
+        ],
+      }),
+      R("sc-focus", 16, 10, F.carpet, W.office, {
+        hang: ["m:ac-wall", "m:wall-clock", "m:window-blind"],
+        at: [
+          ["kr-study-carrel-row", 1, 3], ["kr-study-carrel-row", 10, 3],
+          ["kr-study-carrel-row", 1, 6], ["kr-study-carrel-row", 10, 6],
+        ],
+      }),
+      R("sc-lounge", 12, 10, F.oak, W.home, {
+        hang: ["kr-study-group-board", "m:wall-clock"],
+        at: [
+          ["kr-study-kiosk-coffee", 1, 2], ["mc-ogv2-vending-duo", 9, 2],
+          ["mc-ogv2-cafe-espresso-bar", 1, 5], ["m:wait-bench", 8, 7],
+        ],
+      }),
+      R("sc-gym", 16, 10, F.conc, W.metal, {
+        hang: ["m:tv-wall", "m:ac-wall", "m:wall-clock"],
+        at: [
+          ["kr-gym-dumbbell-inbody", 2, 2], ["kr-gym-dumbbell-inbody", 10, 2],
+          ["kr-gym-power-rack", 0, 4], ["kr-gym-power-rack", 13, 4],
+          ["kr-gym-treadmill-pair", 4, 5], ["kr-gym-treadmill-pair", 9, 5],
+        ],
+      }),
+    ] }),
+  facility({ cat: "기타 시설", p: "mc_jjimjilbang", map: "korean-jjimjilbang", ko: "찜질방",
+    aliases: ["불가마", "한증막", "사우나", "24시찜질방"],
+    shape: "ㅗ자형", entrance: "jj-hall", hall: false, plainDoorways: true,
+    rows: [["~", "jj-kilns", "~"], ["jj-locker", "jj-hall", "jj-rest"]],
+    open: [["jj-kilns", "jj-hall"], ["jj-locker", "jj-hall"], ["jj-hall", "jj-rest"]],
+    rooms: [
+      R("jj-kilns", 18, 9, F.stone, W.brick, {
+        hang: ["m:wall-clock"],
+        at: [
+          ["kr-jjimjil-kiln-dome", 2, 2], ["kr-jjimjil-ice-room", 12, 2],
+          ["kr-jjimjil-mats", 2, 5], ["kr-jjimjil-mats", 12, 5],
+        ],
+      }),
+      R("jj-locker", 12, 9, F.oak, W.home, {
+        hang: ["m:menu-board", "m:wall-clock"],
+        at: [
+          ["kr-jjimjil-shoe-lockers", 1, 2], ["kr-jjimjil-shoe-lockers", 5, 2], ["mc-ogv2-vending-duo", 9, 2],
+          ["pcb3-kiosk-1", 1, 5], ["m:wait-bench", 5, 7],
+        ],
+      }),
+      R("jj-hall", 18, 11, F.oak, W.home, {
+        hang: ["m:menu-board", "m:ac-wall"],
+        at: [
+          ["mc-ogv2-tv-console", 2, 2], ["kr-soju-fridge-dual", 14, 2],
+          ["kr-jjimjil-snack-bar", 12, 4],
+          ["kr-jjimjil-mats", 2, 5], ["kr-jjimjil-mats", 6, 5],
+          ["kr-jjimjil-mats", 2, 8],
+        ],
+      }),
+      R("jj-rest", 12, 9, F.carpet, W.home, {
+        hang: ["m:window-blind", "m:ac-wall"],
+        at: [
+          ["kr-jjimjil-massage-chair", 1, 3], ["kr-jjimjil-massage-chair", 4, 3], ["kr-jjimjil-massage-chair", 8, 3],
+          ["kr-jjimjil-mats", 2, 6], ["kr-jjimjil-mats", 7, 6],
+        ],
+      }),
+    ] }),
+  facility({ cat: "오락시설", p: "mc_board_escape", map: "board-escape-cafe", ko: "보드게임카페",
+    aliases: ["방탈출카페", "방탈출", "보드게임방"],
+    shape: "L자형", entrance: "be-hall", hall: false, plainDoorways: true,
+    rows: [["be-escape", "~"], ["be-hall", "be-bar"]],
+    open: [["be-hall", "be-bar"]],
+    rooms: [
+      R("be-escape", 14, 9, F.dark, W.brick, {
+        hang: ["m:wall-clock", "sp-ogv2-gallery-triptych"],
+        at: [
+          ["kr2-escape-puzzle-wall", 2, 2], ["kr2-escape-puzzle-wall", 8, 2],
+          ["sp-ogv2-gallery-vitrine", 2, 5], ["sp-ogv2-gallery-statue-ropes", 9, 5],
+        ],
+      }),
+      R("be-hall", 18, 10, F.oak, W.home, {
+        hang: ["m:menu-board", "m:ac-wall", "m:wall-clock"],
+        at: [
+          ["kr2-boardgame-shelf", 1, 2], ["kr2-boardgame-shelf", 6, 2], ["kr2-boardgame-shelf", 13, 2],
+          ["kr2-boardgame-table", 2, 5], ["kr2-boardgame-table", 8, 5], ["kr2-boardgame-table", 13, 5],
+          ["kr2-boardgame-table", 2, 8], ["kr2-boardgame-table", 13, 8],
+        ],
+      }),
+      R("be-bar", 12, 8, F.oak, W.store, {
+        hang: ["m:menu-board", "m:art-frame"],
+        at: [
+          ["kr2-boardgame-shelf", 1, 2], ["m:cooler", 9, 2],
+          ["mc-ogv2-cafe-espresso-bar", 2, 5], ["lounge-sofa-cream", 8, 5],
+        ],
+      }),
+    ] }),
+  facility({ cat: "기타 시설", p: "mc_kr_salon", map: "korean-hair-salon", ko: "헤어살롱",
+    aliases: ["네일샵", "미용실네일", "뷰티살롱", "헤어샵"],
+    shape: "계단형", entrance: "sl-styling", hall: false, plainDoorways: true,
+    rows: [["~", "sl-shampoo"], ["sl-styling", "sl-nail"]],
+    open: [["sl-shampoo", "sl-styling"], ["sl-styling", "sl-nail"]],
+    rooms: [
+      R("sl-shampoo", 12, 8, F.tile, W.tile, {
+        hang: ["m:art-frame", "m:ac-wall"],
+        at: [
+          ["m:shelf-office", 0, 2], ["m:coffee-station", 9, 2],
+          ["kr2-salon-shampoo-bed", 3, 3], ["kr2-salon-shampoo-bed", 7, 3],
+        ],
+      }),
+      R("sl-styling", 18, 11, F.stone, W.lobby, {
+        hang: ["m:art-frame", "m:wall-clock", "m:window-curtain"],
+        at: [
+          ["m:coffee-station", 1, 2], ["m:shelf-office", 15, 2],
+          ["kr2-salon-mirror-station", 2, 4], ["kr2-salon-mirror-station", 8, 4], ["kr2-salon-mirror-station", 13, 4],
+          ["m:reception", 2, 8], ["lounge-sofa-cream", 13, 8],
+        ],
+        pl: [0, 9],
+      }),
+      R("sl-nail", 14, 9, F.oak, W.home, {
+        hang: ["m:art-frame", "m:window-curtain"],
+        at: [
+          ["kr2-daiso-peg-rack", 1, 2], ["m:shelf-office", 11, 2],
+          ["kr2-nail-bar-station", 2, 5], ["kr2-nail-bar-station", 8, 5],
+        ],
+      }),
+    ] }),
+  facility({ cat: "기타 시설", p: "mc_wedding_hall", map: "korean-wedding-hall", ko: "예식장",
+    aliases: ["결혼식장", "웨딩홀", "장례식장", "연회장"],
+    shape: "ㅗ자형", entrance: "wh-lobby", hall: false, plainDoorways: true,
+    rows: [["~", "wh-chapel", "~"], ["wh-banquet", "wh-lobby", "wh-bride"]],
+    open: [["wh-chapel", "wh-lobby"], ["wh-banquet", "wh-lobby"]],
+    rooms: [
+      R("wh-chapel", 18, 11, F.stone, W.lobby, {
+        hang: ["m:art-frame", "m:art-frame"],
+        at: [
+          ["kr2-wedding-arch-stage", 7, 2],
+          ["m:wait-bench", 2, 5], ["m:wait-bench", 13, 5],
+          ["m:wait-bench", 2, 8], ["m:wait-bench", 13, 8],
+        ],
+      }),
+      R("wh-banquet", 16, 10, F.carpet, W.lobby, {
+        hang: ["sp-ogv2-gallery-triptych", "m:wall-clock"],
+        at: [
+          ["mc-ogv2-cafe-espresso-bar", 1, 2], ["m:cooler", 13, 2],
+          ["kr2-banquet-round-8", 2, 4], ["kr2-banquet-round-8", 10, 4],
+          ["kr2-banquet-round-8", 2, 7], ["kr2-banquet-round-8", 10, 7],
+        ],
+      }),
+      R("wh-lobby", 14, 10, F.stone, W.lobby, {
+        hang: ["m:art-frame", "m:wall-clock"],
+        at: [
+          ["m:elevator", 1, 2], ["mc-ogv2-vending-duo", 11, 2],
+          ["kr2-gift-reception-desk", 1, 5], ["kr2-gift-reception-desk", 9, 5],
+          ["lounge-sofa-cream", 2, 8], ["lounge-sofa-cream", 10, 8],
+        ],
+        pl: [0, 8],
+      }),
+      R("wh-bride", 10, 8, F.carpet, W.home, {
+        hang: ["m:window-curtain", "m:art-frame"],
+        at: [
+          ["mc-ogv2-wardrobe-mirror", 0, 2], ["m:coffee-station", 7, 2],
+          ["lounge-sofa-cream", 3, 5], ["m:coffee-table", 3, 7],
+        ],
+        pl: [8, 7],
+      }),
+    ] }),
+  facility({ cat: "공공시설", p: "mc_barracks_px", map: "military-barracks-px", ko: "군부대 생활관",
+    aliases: ["내무반", "생활관", "군마트", "충성마트", "군대PX"],
+    shape: "L자형", entrance: "bx-hall", hall: false, plainDoorways: true,
+    rows: [["bx-admin", "~"], ["bx-dorm", "bx-hall", "bx-px"]],
+    open: [["bx-dorm", "bx-hall"], ["bx-hall", "bx-px"]],
+    rooms: [
+      R("bx-admin", 14, 8, F.conc, W.office, {
+        hang: ["m:wall-clock", "m:notice-board"],
+        at: [
+          ["kr2-barracks-armory-rack", 1, 2], ["kr2-barracks-armory-rack", 6, 2], ["m:filing", 11, 2],
+          ["m:desk-pc", 2, 5], ["m:desk-pc", 8, 5],
+        ],
+      }),
+      R("bx-dorm", 16, 9, F.vinyl, W.office, {
+        hang: ["m:tv-wall", "m:ac-wall", "m:wall-clock"],
+        at: [
+          ["kr2-barracks-bunk-locker", 1, 2], ["kr2-barracks-bunk-locker", 5, 2],
+          ["kr2-barracks-bunk-locker", 9, 2], ["kr2-barracks-bunk-locker", 13, 2],
+          ["m:bench-metal", 3, 6], ["m:bench-metal", 10, 6],
+        ],
+      }),
+      R("bx-hall", 10, 9, F.conc, W.office, {
+        hang: ["m:notice-board", "m:wall-clock"],
+        at: [
+          ["sento-shoe-locker", 0, 2], ["mc-ogv2-vending-duo", 8, 2],
+          ["m:wait-bench", 2, 5],
+        ],
+      }),
+      R("bx-px", 14, 9, F.vinyl, W.store, {
+        hang: ["m:menu-board", "m:ac-wall"],
+        at: [
+          ["mc-ogv2-konbini-open-chill", 1, 2], ["m:cooler", 11, 2],
+          ["kr2-px-freezer-counter", 2, 5], ["mc-ogv2-konbini-gondola", 8, 5],
+          ["m:counter-register", 2, 7],
+        ],
       }),
     ] }),
 ];

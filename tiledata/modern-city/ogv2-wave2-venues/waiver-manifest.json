@@ -1,0 +1,290 @@
+{
+  "note": "object-gate owner-waive manifest for owner-ogv2-wave2-2026-11-28 (object-gen-v2 Wave 2, 57 items).",
+  "items": [
+    {
+      "png": "tiledata/modern-city/ogv2-wave2-mci/pieces/mci-wall-clock.png",
+      "kind": "wall_mounted",
+      "label": "modern_city/ogv2_wave2_mci/mci-wall-clock"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave2-mci/pieces/mci-art-frame.png",
+      "kind": "wall_mounted",
+      "label": "modern_city/ogv2_wave2_mci/mci-art-frame"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave2-mci/pieces/mci-menu-board.png",
+      "kind": "wall_mounted",
+      "label": "modern_city/ogv2_wave2_mci/mci-menu-board"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave2-mci/pieces/mci-notice-board.png",
+      "kind": "wall_mounted",
+      "label": "modern_city/ogv2_wave2_mci/mci-notice-board"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave2-mci/pieces/mci-tv-wall.png",
+      "kind": "wall_mounted",
+      "label": "modern_city/ogv2_wave2_mci/mci-tv-wall"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave2-mci/pieces/mci-plant-tall.png",
+      "kind": "organic",
+      "label": "modern_city/ogv2_wave2_mci/mci-plant-tall"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave2-mci/pieces/mci-window-curtain.png",
+      "kind": "wall_mounted",
+      "label": "modern_city/ogv2_wave2_mci/mci-window-curtain"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave2-mci/pieces/mci-window-city.png",
+      "kind": "wall_mounted",
+      "label": "modern_city/ogv2_wave2_mci/mci-window-city"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave2-mci/pieces/mci-window-blind.png",
+      "kind": "wall_mounted",
+      "label": "modern_city/ogv2_wave2_mci/mci-window-blind"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave2-mci/pieces/mci-wait-bench.png",
+      "kind": "low_furniture",
+      "label": "modern_city/ogv2_wave2_mci/mci-wait-bench"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave2-mci/pieces/mci-bench-metal.png",
+      "kind": "low_furniture",
+      "label": "modern_city/ogv2_wave2_mci/mci-bench-metal"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave2-mci/pieces/mci-coffee-table.png",
+      "kind": "low_furniture",
+      "label": "modern_city/ogv2_wave2_mci/mci-coffee-table"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave2-mci/pieces/mci-shelf-office.png",
+      "kind": "tall_furniture",
+      "label": "modern_city/ogv2_wave2_mci/mci-shelf-office"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave2-mci/pieces/mci-filing.png",
+      "kind": "low_furniture",
+      "label": "modern_city/ogv2_wave2_mci/mci-filing"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave2-mci/pieces/mci-coffee-station.png",
+      "kind": "low_furniture",
+      "label": "modern_city/ogv2_wave2_mci/mci-coffee-station"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave2-mci/pieces/mci-desk-pc.png",
+      "kind": "low_furniture",
+      "label": "modern_city/ogv2_wave2_mci/mci-desk-pc"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave2-mci/pieces/mci-elevator.png",
+      "kind": "wall_mounted",
+      "label": "modern_city/ogv2_wave2_mci/mci-elevator"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave2-mci/pieces/mci-reception.png",
+      "kind": "low_furniture",
+      "label": "modern_city/ogv2_wave2_mci/mci-reception"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave2-mci/pieces/mci-counter-register.png",
+      "kind": "low_furniture",
+      "label": "modern_city/ogv2_wave2_mci/mci-counter-register"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave2-mci/pieces/lounge-sofa-cream.png",
+      "kind": "low_furniture",
+      "label": "modern_city/ogv2_wave2_mci/lounge-sofa-cream"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave2-mci/pieces/mci-fridge.png",
+      "kind": "tall_furniture",
+      "label": "modern_city/ogv2_wave2_mci/mci-fridge"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave2-mci/pieces/mci-cooler.png",
+      "kind": "tall_furniture",
+      "label": "modern_city/ogv2_wave2_mci/mci-cooler"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave2-mci/pieces/mci-rack.png",
+      "kind": "tall_furniture",
+      "label": "modern_city/ogv2_wave2_mci/mci-rack"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave2-mci/pieces/sento-shoe-locker.png",
+      "kind": "tall_furniture",
+      "label": "modern_city/ogv2_wave2_mci/sento-shoe-locker"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave2-venues/pieces/kr2-olive-island.png",
+      "kind": "low_furniture",
+      "label": "modern_city/ogv2_wave2_venues/kr2-olive-island"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave2-venues/pieces/kr2-daiso-peg-rack.png",
+      "kind": "tall_furniture",
+      "label": "modern_city/ogv2_wave2_venues/kr2-daiso-peg-rack"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave2-venues/pieces/kr2-self-checkout-duo.png",
+      "kind": "tall_furniture",
+      "label": "modern_city/ogv2_wave2_venues/kr2-self-checkout-duo"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave2-venues/pieces/kr2-hagwon-podium-board.png",
+      "kind": "wall_mounted",
+      "label": "modern_city/ogv2_wave2_venues/kr2-hagwon-podium-board"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave2-venues/pieces/kr2-art-easel-bust.png",
+      "kind": "tall_furniture",
+      "label": "modern_city/ogv2_wave2_venues/kr2-art-easel-bust"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave2-venues/pieces/kr2-piano-booth.png",
+      "kind": "tall_furniture",
+      "label": "modern_city/ogv2_wave2_venues/kr2-piano-booth"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave2-venues/pieces/kr2-boardgame-shelf.png",
+      "kind": "tall_furniture",
+      "label": "modern_city/ogv2_wave2_venues/kr2-boardgame-shelf"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave2-venues/pieces/kr2-boardgame-table.png",
+      "kind": "low_furniture",
+      "label": "modern_city/ogv2_wave2_venues/kr2-boardgame-table"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave2-venues/pieces/kr2-escape-puzzle-wall.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_wave2_venues/kr2-escape-puzzle-wall"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave2-venues/pieces/kr2-salon-mirror-station.png",
+      "kind": "tall_furniture",
+      "label": "modern_city/ogv2_wave2_venues/kr2-salon-mirror-station"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave2-venues/pieces/kr2-salon-shampoo-bed.png",
+      "kind": "low_furniture",
+      "label": "modern_city/ogv2_wave2_venues/kr2-salon-shampoo-bed"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave2-venues/pieces/kr2-nail-bar-station.png",
+      "kind": "low_furniture",
+      "label": "modern_city/ogv2_wave2_venues/kr2-nail-bar-station"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave2-venues/pieces/kr2-wedding-arch-stage.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_wave2_venues/kr2-wedding-arch-stage"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave2-venues/pieces/kr2-banquet-round-8.png",
+      "kind": "low_furniture",
+      "label": "modern_city/ogv2_wave2_venues/kr2-banquet-round-8"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave2-venues/pieces/kr2-gift-reception-desk.png",
+      "kind": "low_furniture",
+      "label": "modern_city/ogv2_wave2_venues/kr2-gift-reception-desk"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave2-venues/pieces/kr2-barracks-bunk-locker.png",
+      "kind": "tall_furniture",
+      "label": "modern_city/ogv2_wave2_venues/kr2-barracks-bunk-locker"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave2-venues/pieces/kr2-barracks-armory-rack.png",
+      "kind": "tall_furniture",
+      "label": "modern_city/ogv2_wave2_venues/kr2-barracks-armory-rack"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave2-venues/pieces/kr2-px-freezer-counter.png",
+      "kind": "low_furniture",
+      "label": "modern_city/ogv2_wave2_venues/kr2-px-freezer-counter"
+    },
+    {
+      "png": "tiledata/special-ogv2/pieces/sp-ogv2-gallery-triptych.png",
+      "kind": "wall_mounted",
+      "label": "modern_city/ogv2_wave2_venues/sp-ogv2-gallery-triptych"
+    },
+    {
+      "png": "tiledata/special-ogv2/pieces/sp-ogv2-gallery-vitrine.png",
+      "kind": "tall_furniture",
+      "label": "modern_city/ogv2_wave2_venues/sp-ogv2-gallery-vitrine"
+    },
+    {
+      "png": "tiledata/special-ogv2/pieces/sp-ogv2-gallery-statue-ropes.png",
+      "kind": "tall_furniture",
+      "label": "modern_city/ogv2_wave2_venues/sp-ogv2-gallery-statue-ropes"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-street/pieces/mc-bld-kr-bunsik.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_street/mc-bld-kr-bunsik"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-street/pieces/mc-bld-kr-chicken.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_street/mc-bld-kr-chicken"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-street/pieces/mc-bld-kr-pharmacy.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_street/mc-bld-kr-pharmacy"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-street/pieces/mc-bld-kr-salon.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_street/mc-bld-kr-salon"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-street/pieces/mc-bld-kr-pcnorae.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_street/mc-bld-kr-pcnorae"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-street/pieces/mc-bld-kr-hagwon.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_street/mc-bld-kr-hagwon"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-street/pieces/mc-prop-kr-bungeoppang-cart.png",
+      "kind": "low_furniture",
+      "label": "modern_city/ogv2_kr_street/mc-prop-kr-bungeoppang-cart"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-street/pieces/mc-prop-kr-parcel-lockers.png",
+      "kind": "tall_furniture",
+      "label": "modern_city/ogv2_kr_street/mc-prop-kr-parcel-lockers"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-street/pieces/mc-prop-kr-pyeongsang.png",
+      "kind": "low_furniture",
+      "label": "modern_city/ogv2_kr_street/mc-prop-kr-pyeongsang"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-street/pieces/mc-prop-kr-scooter-delivery.png",
+      "kind": "low_furniture",
+      "label": "modern_city/ogv2_kr_street/mc-prop-kr-scooter-delivery"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-street/pieces/mc-prop-kr-bike-share.png",
+      "kind": "low_furniture",
+      "label": "modern_city/ogv2_kr_street/mc-prop-kr-bike-share"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-street/pieces/mc-prop-kr-air-banner-pair.png",
+      "kind": "tall_furniture",
+      "label": "modern_city/ogv2_kr_street/mc-prop-kr-air-banner-pair"
+    }
+  ]
+}

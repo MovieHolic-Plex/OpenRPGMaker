@@ -1,0 +1,215 @@
+{
+  "note": "object-gate owner-waive manifest for owner-ogv2-mega42-2026-11-28 (object-gen-v2 Carbon Medium 1-pass, fable-city.json pv=0 av=0).",
+  "items": [
+    {
+      "png": "tiledata/modern-city/ogv2-wave-all/pieces/kr-bbq-table-4.png",
+      "kind": "low_furniture",
+      "label": "modern_city/ogv2_wave_all/kr-bbq-table-4"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave-all/pieces/kr-bbq-hood.png",
+      "kind": "wall_mounted",
+      "label": "modern_city/ogv2_wave_all/kr-bbq-hood"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave-all/pieces/kr-bbq-meat-fridge.png",
+      "kind": "tall_furniture",
+      "label": "modern_city/ogv2_wave_all/kr-bbq-meat-fridge"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave-all/pieces/kr-pocha-table-set.png",
+      "kind": "low_furniture",
+      "label": "modern_city/ogv2_wave_all/kr-pocha-table-set"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave-all/pieces/kr-chicken-draft-bar.png",
+      "kind": "low_furniture",
+      "label": "modern_city/ogv2_wave_all/kr-chicken-draft-bar"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave-all/pieces/kr-soju-fridge-dual.png",
+      "kind": "tall_furniture",
+      "label": "modern_city/ogv2_wave_all/kr-soju-fridge-dual"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave-all/pieces/kr-bunsik-counter.png",
+      "kind": "low_furniture",
+      "label": "modern_city/ogv2_wave_all/kr-bunsik-counter"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave-all/pieces/kr-kimbap-self-bar.png",
+      "kind": "tall_furniture",
+      "label": "modern_city/ogv2_wave_all/kr-kimbap-self-bar"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave-all/pieces/kr-gukbap-table.png",
+      "kind": "low_furniture",
+      "label": "modern_city/ogv2_wave_all/kr-gukbap-table"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave-all/pieces/kr-cono-booth.png",
+      "kind": "tall_furniture",
+      "label": "modern_city/ogv2_wave_all/kr-cono-booth"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave-all/pieces/kr-billiard-table.png",
+      "kind": "low_furniture",
+      "label": "modern_city/ogv2_wave_all/kr-billiard-table"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave-all/pieces/kr-billiard-rack-score.png",
+      "kind": "tall_furniture",
+      "label": "modern_city/ogv2_wave_all/kr-billiard-rack-score"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave-all/pieces/kr-study-carrel-row.png",
+      "kind": "low_furniture",
+      "label": "modern_city/ogv2_wave_all/kr-study-carrel-row"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave-all/pieces/kr-study-kiosk-coffee.png",
+      "kind": "tall_furniture",
+      "label": "modern_city/ogv2_wave_all/kr-study-kiosk-coffee"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave-all/pieces/kr-study-group-board.png",
+      "kind": "wall_mounted",
+      "label": "modern_city/ogv2_wave_all/kr-study-group-board"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave-all/pieces/kr-gym-power-rack.png",
+      "kind": "tall_furniture",
+      "label": "modern_city/ogv2_wave_all/kr-gym-power-rack"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave-all/pieces/kr-gym-treadmill-pair.png",
+      "kind": "low_furniture",
+      "label": "modern_city/ogv2_wave_all/kr-gym-treadmill-pair"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave-all/pieces/kr-gym-dumbbell-inbody.png",
+      "kind": "low_furniture",
+      "label": "modern_city/ogv2_wave_all/kr-gym-dumbbell-inbody"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave-all/pieces/kr-jjimjil-kiln-dome.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_wave_all/kr-jjimjil-kiln-dome"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave-all/pieces/kr-jjimjil-ice-room.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_wave_all/kr-jjimjil-ice-room"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave-all/pieces/kr-jjimjil-mats.png",
+      "kind": "flat",
+      "label": "modern_city/ogv2_wave_all/kr-jjimjil-mats"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave-all/pieces/kr-jjimjil-snack-bar.png",
+      "kind": "low_furniture",
+      "label": "modern_city/ogv2_wave_all/kr-jjimjil-snack-bar"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave-all/pieces/kr-jjimjil-shoe-lockers.png",
+      "kind": "tall_furniture",
+      "label": "modern_city/ogv2_wave_all/kr-jjimjil-shoe-lockers"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave-all/pieces/kr-jjimjil-massage-chair.png",
+      "kind": "low_furniture",
+      "label": "modern_city/ogv2_wave_all/kr-jjimjil-massage-chair"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave-all/pieces/mc-ogv2-bed-single.png",
+      "kind": "low_furniture",
+      "label": "modern_city/ogv2_wave_all/mc-ogv2-bed-single"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave-all/pieces/mc-ogv2-kitchen-compact.png",
+      "kind": "low_furniture",
+      "label": "modern_city/ogv2_wave_all/mc-ogv2-kitchen-compact"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave-all/pieces/mc-ogv2-fridge-home.png",
+      "kind": "tall_furniture",
+      "label": "modern_city/ogv2_wave_all/mc-ogv2-fridge-home"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave-all/pieces/mc-ogv2-wardrobe-mirror.png",
+      "kind": "tall_furniture",
+      "label": "modern_city/ogv2_wave_all/mc-ogv2-wardrobe-mirror"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave-all/pieces/mc-ogv2-desk-home.png",
+      "kind": "low_furniture",
+      "label": "modern_city/ogv2_wave_all/mc-ogv2-desk-home"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave-all/pieces/mc-ogv2-tv-console.png",
+      "kind": "low_furniture",
+      "label": "modern_city/ogv2_wave_all/mc-ogv2-tv-console"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave-all/pieces/mc-ogv2-konbini-open-chill.png",
+      "kind": "tall_furniture",
+      "label": "modern_city/ogv2_wave_all/mc-ogv2-konbini-open-chill"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave-all/pieces/mc-ogv2-konbini-hot-oden.png",
+      "kind": "low_furniture",
+      "label": "modern_city/ogv2_wave_all/mc-ogv2-konbini-hot-oden"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave-all/pieces/mc-ogv2-konbini-gondola.png",
+      "kind": "tall_furniture",
+      "label": "modern_city/ogv2_wave_all/mc-ogv2-konbini-gondola"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave-all/pieces/mc-ogv2-cafe-espresso-bar.png",
+      "kind": "low_furniture",
+      "label": "modern_city/ogv2_wave_all/mc-ogv2-cafe-espresso-bar"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave-all/pieces/mc-ogv2-arcade-claw-pair.png",
+      "kind": "tall_furniture",
+      "label": "modern_city/ogv2_wave_all/mc-ogv2-arcade-claw-pair"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave-all/pieces/mc-ogv2-vending-duo.png",
+      "kind": "tall_furniture",
+      "label": "modern_city/ogv2_wave_all/mc-ogv2-vending-duo"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave-all/pieces/mc-ogv2-hosp-bed-iv.png",
+      "kind": "low_furniture",
+      "label": "modern_city/ogv2_wave_all/mc-ogv2-hosp-bed-iv"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave-all/pieces/mc-ogv2-hosp-exam-desk.png",
+      "kind": "low_furniture",
+      "label": "modern_city/ogv2_wave_all/mc-ogv2-hosp-exam-desk"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave-all/pieces/mc-ogv2-pharm-counter.png",
+      "kind": "low_furniture",
+      "label": "modern_city/ogv2_wave_all/mc-ogv2-pharm-counter"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave-all/pieces/mc-ogv2-hosp-ct-scanner.png",
+      "kind": "tall_furniture",
+      "label": "modern_city/ogv2_wave_all/mc-ogv2-hosp-ct-scanner"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave-all/pieces/mc-ogv2-subway-gates.png",
+      "kind": "low_furniture",
+      "label": "modern_city/ogv2_wave_all/mc-ogv2-subway-gates"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-wave-all/pieces/mc-ogv2-subway-kiosk-map.png",
+      "kind": "wall_mounted",
+      "label": "modern_city/ogv2_wave_all/mc-ogv2-subway-kiosk-map"
+    }
+  ]
+}

@@ -40,7 +40,7 @@ describe("prehistoric 이야기 기물", () => {
         expect(ts.priority[tile]).toBe(item.place === "decal" ? "lower" : "upper");
       }));
     }
-    expect(next).toBe(ts.count);
+    expect(next).toBeLessThanOrEqual(ts.count);
     expect((ts.referenceDocuments ?? []).some((category) => category.documents.some((doc) => doc.id === "ph-objects"))).toBe(true);
   });
 

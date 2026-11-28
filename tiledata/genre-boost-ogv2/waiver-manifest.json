@@ -1,0 +1,95 @@
+{
+  "note": "object-gate owner-waive manifest for owner-ogv2-genres18-2026-11-28 (15 unique PNGs across 8 genre bundles).",
+  "items": [
+    {
+      "png": "tiledata/special-ogv2/pieces/sp-ogv2-sf-stasis-pod.png",
+      "kind": "tall_furniture",
+      "label": "sf_station/sf-ogv2-stasis-pod"
+    },
+    {
+      "png": "tiledata/special-ogv2/pieces/sp-ogv2-sf-holo-console.png",
+      "kind": "low_furniture",
+      "label": "sf_station/sf-ogv2-holo-console"
+    },
+    {
+      "png": "tiledata/special-ogv2/pieces/sp-ogv2-sf-reactor-core.png",
+      "kind": "structure",
+      "label": "sf_station/sf-ogv2-reactor-core"
+    },
+    {
+      "png": "tiledata/genre-boost-ogv2/pieces/wr-ogv2-scrap-generator.png",
+      "kind": "low_furniture",
+      "label": "wasteland_ruins/wl-ogv2-scrap-generator"
+    },
+    {
+      "png": "tiledata/genre-boost-ogv2/pieces/sk-ogv2-aether-waystone.png",
+      "kind": "structure",
+      "label": "sky_island/si-ogv2-aether-waystone"
+    },
+    {
+      "png": "tiledata/genre-boost-ogv2/pieces/pr-ogv2-mammoth-totem-fire.png",
+      "kind": "structure",
+      "label": "prehistoric/ph-ogv2-mammoth-totem-fire"
+    },
+    {
+      "png": "tiledata/genre-boost-ogv2/pieces/sp-ogv2-brass-boiler-engine.png",
+      "kind": "structure",
+      "label": "steampunk_city/sp-ogv2-brass-boiler-engine"
+    },
+    {
+      "png": "tiledata/genre-boost-ogv2/pieces/gm-ogv2-pipe-organ-altar.png",
+      "kind": "tall_furniture",
+      "label": "gothic_manor/gm-ogv2-pipe-organ-altar"
+    },
+    {
+      "png": "tiledata/special-ogv2/pieces/sp-ogv2-gallery-triptych.png",
+      "kind": "wall_mounted",
+      "label": "gothic_manor/gm-ogv2-gallery-triptych"
+    },
+    {
+      "png": "tiledata/special-ogv2/pieces/sp-ogv2-gallery-vitrine.png",
+      "kind": "tall_furniture",
+      "label": "gothic_manor/gm-ogv2-gallery-vitrine"
+    },
+    {
+      "png": "tiledata/special-ogv2/pieces/sp-ogv2-gallery-statue-ropes.png",
+      "kind": "tall_furniture",
+      "label": "gothic_manor/gm-ogv2-gallery-statue-ropes"
+    },
+    {
+      "png": "tiledata/genre-boost-ogv2/pieces/pi-ogv2-captain-chart-chest.png",
+      "kind": "low_furniture",
+      "label": "pirate_isles/pi-ogv2-captain-chart-chest"
+    },
+    {
+      "png": "tiledata/farm-ogv2/pieces/fm-ogv2-shipping-bin.png",
+      "kind": "container",
+      "label": "atlas_biome_interior/hand-interior:ogv2:shipping-bin"
+    },
+    {
+      "png": "tiledata/farm-ogv2/pieces/fm-ogv2-artisan-kegs.png",
+      "kind": "low_furniture",
+      "label": "atlas_biome_interior/hand-interior:ogv2:artisan-kegs"
+    },
+    {
+      "png": "tiledata/farm-ogv2/pieces/fm-ogv2-cheese-butter-churn.png",
+      "kind": "low_furniture",
+      "label": "atlas_biome_interior/hand-interior:ogv2:cheese-butter-churn"
+    },
+    {
+      "png": "tiledata/farm-ogv2/pieces/fm-ogv2-seed-potting-bench.png",
+      "kind": "low_furniture",
+      "label": "atlas_biome_interior/hand-interior:ogv2:seed-potting-bench"
+    },
+    {
+      "png": "tiledata/farm-ogv2/pieces/fm-ogv2-chicken-coop.png",
+      "kind": "structure",
+      "label": "atlas_biome_interior/hand-interior:ogv2:chicken-coop"
+    },
+    {
+      "png": "tiledata/farm-ogv2/pieces/fm-ogv2-hay-trough.png",
+      "kind": "low_furniture",
+      "label": "atlas_biome_interior/hand-interior:ogv2:hay-trough"
+    }
+  ]
+}

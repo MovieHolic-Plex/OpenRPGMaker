@@ -1,0 +1,82 @@
+{
+  "schema": "oprn-object-gen-v2-seed/1",
+  "subrepo": {
+    "monorepoPath": "harness/object-gen-v2",
+    "remote": "https://github.com/MovieHolic-Plex/object-gen-v2.git",
+    "visibility": "private",
+    "syncScript": "scripts/object-gen-v2-sync.mjs",
+    "lockEntry": "tiledata/gen-kits.lock.json#kits.object-gen-v2"
+  },
+  "recommendedModel": {
+    "model": "gemini-4-carbon",
+    "thoughtLevel": "medium",
+    "warning": "Carbon Medium 전용 1-Pass 규격 — 하위 모델이나 낮은 추론 단계에서는 평면 fillRect 상자와 검은 테두리로 퇴행함"
+  },
+  "defaultPalette": "harness/object-gen-v2/palettes/fable-city.json",
+  "referencesIndex": "harness/object-gen-v2/references/index.json",
+  "batches": [
+    {
+      "id": "pcbang-ogv2",
+      "spec": "tiledata/modern-city/pcbang-ogv2/spec.json",
+      "piecesDir": "tiledata/modern-city/pcbang-ogv2/pieces",
+      "packDir": "tiledata/modern-city/pcbang-ogv2/dist-pack",
+      "count": 25
+    },
+    {
+      "id": "modern-city-ogv2-wave-all",
+      "spec": "tiledata/modern-city/ogv2-wave-all/spec.json",
+      "piecesDir": "tiledata/modern-city/ogv2-wave-all/pieces",
+      "packDir": "tiledata/modern-city/ogv2-wave-all/dist-pack",
+      "count": 42
+    },
+    {
+      "id": "murim-ogv2",
+      "spec": "tiledata/murim-ogv2/spec.json",
+      "piecesDir": "tiledata/murim-ogv2/pieces",
+      "packDir": "tiledata/murim-ogv2/dist-pack",
+      "count": 6
+    },
+    {
+      "id": "farm-ogv2",
+      "spec": "tiledata/farm-ogv2/spec.json",
+      "piecesDir": "tiledata/farm-ogv2/pieces",
+      "packDir": "tiledata/farm-ogv2/dist-pack",
+      "count": 6
+    },
+    {
+      "id": "special-ogv2",
+      "spec": "tiledata/special-ogv2/spec.json",
+      "piecesDir": "tiledata/special-ogv2/pieces",
+      "packDir": "tiledata/special-ogv2/dist-pack",
+      "count": 6
+    },
+    {
+      "id": "modern-city-ogv2-wave2-mci",
+      "spec": "tiledata/modern-city/ogv2-wave2-mci/spec.json",
+      "piecesDir": "tiledata/modern-city/ogv2-wave2-mci/pieces",
+      "packDir": "tiledata/modern-city/ogv2-wave2-mci/dist-pack",
+      "count": 24
+    },
+    {
+      "id": "modern-city-ogv2-wave2-venues",
+      "spec": "tiledata/modern-city/ogv2-wave2-venues/spec.json",
+      "piecesDir": "tiledata/modern-city/ogv2-wave2-venues/pieces",
+      "packDir": "tiledata/modern-city/ogv2-wave2-venues/dist-pack",
+      "count": 18
+    },
+    {
+      "id": "modern-city-ogv2-kr-street",
+      "spec": "tiledata/modern-city/ogv2-kr-street/spec.json",
+      "piecesDir": "tiledata/modern-city/ogv2-kr-street/pieces",
+      "packDir": "tiledata/modern-city/ogv2-kr-street/dist-pack",
+      "count": 12
+    },
+    {
+      "id": "genre-boost-ogv2",
+      "spec": "tiledata/genre-boost-ogv2/spec.json",
+      "piecesDir": "tiledata/genre-boost-ogv2/pieces",
+      "packDir": "tiledata/genre-boost-ogv2/dist-pack",
+      "count": 6
+    }
+  ]
+}
