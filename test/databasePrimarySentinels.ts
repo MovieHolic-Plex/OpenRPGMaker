@@ -1,6 +1,6 @@
 // Real destination-specific controls/authoring regions, not generic db-body wrappers.
 export const DATABASE_PRIMARY_SENTINELS: Readonly<Record<string, string>> = {
-  overview: '[data-testid="db-overview-stat-actors"]',
+  overview: '[data-testid="db-overview-first10"]',
   worldCanon: '[data-testid="db-world-canon-workspace"]',
   worldCodex: '[data-testid="world-add-entity"]',
   actors: '[data-testid="db-actor-tab-identity"]',

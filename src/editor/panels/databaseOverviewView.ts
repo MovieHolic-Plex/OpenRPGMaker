@@ -1,15 +1,17 @@
-// 데이터베이스 '개요' 밸런스 대시보드 뷰 (todo 15).
+// 데이터베이스 '개요' — 「플레이어의 첫 10초」 브리프 보드 + 접이식 밸런스·수치 서랍.
 //
-// todo 13 셸(9개 컬렉션 통계 칩)을 유지하고, 아래를 채운다:
-//   - 파티 전투력 곡선  (partyPowerCurve → 인라인 SVG 라인 차트, 외부 라이브러리 없음)
-//   - 몬스터 HP vs 한 방 피해 (enemyScatter → 인라인 SVG 산점도)
-//   - 문제 감지 카드    (detectBalanceIssues → amber 카드 + '해당 탭' 점프, G006)
-//   - AI 분석 버튼      (모달 헤더의 database-ai-toggle 을 같은 경로로 연다)
+// 숫자 KPI 나열 대신 창작자가 한눈에 게임을 읽을 수 있게 배치한다:
+//   1. 게임 정체성 헤더: 프로젝트 제목 · 세계 개요(worldCanon) · 설정집 문서 칩 · 핵심 규칙(전투방식·해상도)
+//   2. 플레이어의 첫 10초: 0초 타이틀 화면 → 3초 오프닝 → 6초 첫 맵(실제 타일 썸네일+시작 핀+자동 이벤트) + 첫 대사 인용
+//   3. 10초 시작 파티(초상화) + 주요 주민 & 끝 장면(엔딩·게임오버)
+//   4. 하단 접이식 「밸런스 그래프 · 컬렉션 현황」(<details>, 기본 접힘)
+//      - 9개 컬렉션 바로가기 칩 (db-overview-stat-*)
+//      - 파티 전투력 곡선 (partyPowerCurve → SVG)
+//      - 몬스터 HP vs 한 방 피해 (enemyScatter → SVG)
+//      - 문제 감지 카드 (detectBalanceIssues → 해당 탭 점프, G006)
 //
-// 성능 계약: 첫 렌더는 셸+통계 칩만 그리고, 곡선/산점도/문제 카드/AI 버튼은
-// requestIdleCallback(폴백 setTimeout 200ms)으로 지연 계산해 db-overview-charts 에
-// 주입한다. 밸런스 계산은 idle callback 안에서만 실행해 첫 렌더를 막지 않는다.
-// 읽기 전용: store 쓰기 경로가 전혀 없다(카운트/계산만 읽음).
+// 성능 계약: 무거운 밸런스 계산(곡선/산점도/감지)은 requestIdleCallback(폴백 200ms)으로 지연 주입.
+// 읽기 전용: store 쓰기 경로가 전혀 없다.
 import type { DatabaseCollection } from "@/editor/databaseActions";
 import { databaseTabLabel, switchDatabaseActiveTab, type DatabaseTab } from "@/editor/panels/database";
 import {
@@ -21,11 +23,12 @@ import {
   type EnemyScatterPoint,
   type PartyPowerCurvePoint,
 } from "@/editor/panels/databaseBalanceCompute";
-import { renderStoryStructure } from "@/editor/panels/databaseOverviewStory";
-import { renderQuestTable } from "@/editor/panels/databaseOverviewQuestTable";
-import { makeDatabaseTabIcon } from "@/editor/panels/databaseTabIcons";
+import { renderCastAndEndingRow, renderFirst10Storyboard, type OverviewNavActions } from "@/editor/panels/databaseOverviewFirst10";
+import { requestSystemSection } from "@/editor/panels/databaseSystemView";
+import { WORLD_CANON_TONE_LABELS } from "@/editor/panels/databaseWorldCanonFields";
+import { BATTLE_METHOD_LABELS, battleMethodOf } from "@/project/battleMethod";
+import { resolvePlayResolution } from "@/project/playResolution";
 import { store } from "@/project/store";
-import { prefersReducedMotion } from "@/util/reducedMotion";
 import { resolveWorldCanon, worldCanonHasContent } from "@/project/world/canon";
 import { clearChildren, el } from "@/util/dom";
 
@@ -34,8 +37,7 @@ const STAT_COLLECTIONS: readonly { readonly collection: DatabaseCollection; read
   { collection: "actors", label: "주인공" },
   { collection: "classes", label: "직업" },
   { collection: "skills", label: "스킬" },
-  // 라벨은 도착 탭의 레일 라벨과 같은 말을 쓴다 — 칩과 탭 이름이 갈리면 "눌렀더니
-  // 다른 데로 갔다"로 읽힌다(database.ts 의 tabs 표가 정본).
+  // 라벨은 도착 탭의 레일 라벨과 같은 말을 쓴다(database.ts 의 tabs 표가 정본).
   { collection: "items", label: "아이템·장비" },
   { collection: "equipment", label: "장비" },
   { collection: "enemies", label: "전투 몬스터" },
@@ -44,13 +46,9 @@ const STAT_COLLECTIONS: readonly { readonly collection: DatabaseCollection; read
   { collection: "battleAnimations", label: "전투 애니메이션" },
 ];
 
-// 지연 계산 폴백 지연(ms) — requestIdleCallback 이 없을 때(Safari 구버전/테스트 환경).
 const IDLE_FALLBACK_MS = 200;
-// 곡선 창 상한 — databaseBalanceCompute 의 PARTY_CURVE_LEVELS(50)과 같은 값.
 const PARTY_CURVE_MAX_LEVEL = 50;
 
-// 문제 종류 → '해당 탭' 점프 대상. 명확한 대상 탭이 없는 종류는 점프 버튼을 만들지 않는다
-// (G006: 모달 내 크로스탭 점프는 switchDatabaseActiveTab 경로만).
 const ISSUE_JUMP_TAB: Partial<Record<BalanceIssueKind, DatabaseTab>> = {
   overheal: "items",
   "boss-hp-spike": "enemies",
@@ -75,56 +73,15 @@ export function renderOverviewTab(host: HTMLElement, _rerender: () => void): voi
   clearChildren(host);
   const project = store.getCurrent();
   const database = project.database;
-  const overview = el("div", {
-    class: "db-overview-game-pulse",
-    dataset: { testid: "db-overview-game-pulse" },
-    children: [
-      el("header", {
-        class: "db-overview-hero",
-        children: [
-          el("div", {
-            class: "db-overview-identity",
-            children: [
-              el("span", { class: "db-overview-eyebrow", text: "게임 개요" }),
-              el("div", {
-                class: "db-overview-title-row",
-                children: [
-                  el("h2", { text: project.meta.title || "새 프로젝트" }),
-                  el("div", {
-                    class: "db-overview-icon-chips",
-                    attrs: { "aria-label": "프로젝트 개요 범위" },
-                    children: [
-                      overviewIconChip("맵", "tilesets"),
-                      overviewIconChip("이야기", "commonEvents"),
-                      overviewIconChip("주민 관계", "characters"),
-                      overviewIconChip("시스템", "system"),
-                      overviewIconChip("시작 지점", "overview"),
-                    ],
-                  }),
-                ],
-              }),
-            ],
-          }),
-          // 같은 CTA 가 헤더와 차트 그리드 끝에 두 번 렌더되고 있었다. 아래쪽 사본은
-          // 그리드의 암묵 행에 auto-place 돼 1349px 전폭 바가 됐고, 접힘선 아래라
-          // 대부분 보이지도 않았다. 헤더 하나로 합친다 — 테스트가 잡고 있는 계약은
-          // `db-overview-ai` 쪽이라 그 testid 를 여기로 옮긴다.
-          // 머리줄 「말로 고치기」가 같은 조수를 여는 하나뿐인 입구다 — 이 사본은 숨긴다(btn-trim-r2,
-          // 오너 2026-11-24 「사용자는 많은 버튼을 원하지 않는다」). 요소·testid·배선은 그대로 둔다.
-          el("button", {
-            class: "db-overview-assistant-cta db-overview-ai",
-            text: "AI 조수에게 물어보기",
-            attrs: { type: "button", title: "조수 열기", hidden: "" },
-            dataset: { testid: "db-overview-ai" },
-            on: { click: openDatabaseAiBar },
-          }),
-        ],
-      }),
-      renderGamePulse(project, host),
-      renderQuestTable(),
-      renderStoryStructure(project),
-    ],
-  });
+
+  const nav: OverviewNavActions = {
+    jumpToTab: (tab) => jumpToTab(host, tab),
+    jumpToSystemSection: (slug) => {
+      requestSystemSection(slug);
+      jumpToTab(host, "system");
+    },
+  };
+
   const statsRow = el("div", { class: "db-overview-stats" });
   for (const { collection, label } of STAT_COLLECTIONS) {
     const count = database[collection].length;
@@ -141,112 +98,185 @@ export function renderOverviewTab(host: HTMLElement, _rerender: () => void): voi
       }),
     );
   }
-  overview.append(statsRow);
 
-  // 무거운 계산(곡선/산점도/감지 + battlePredict 그래프)은 첫 렌더 이후로 미룬다 —
-  // 모달 첫 진입을 늦추지 않고, overview 가 아닌 탭에서는 이 경로가 아예 실행되지 않는다.
+  // 무거운 계산(곡선/산점도/감지)은 첫 렌더 이후 idle callback 으로 주입한다.
   const charts = el("section", {
     class: "db-overview-charts",
     dataset: { testid: "db-overview-charts" },
   });
-  overview.append(charts);
+
+  const balanceDrawer = el("details", {
+    class: "db-overview-balance-drawer",
+    dataset: { testid: "db-overview-balance-drawer" },
+    children: [
+      el("summary", {
+        class: "db-overview-balance-summary",
+        dataset: { testid: "db-overview-balance-toggle" },
+        children: [
+          el("strong", { text: "밸런스 그래프 · 컬렉션 현황" }),
+          el("span", { class: "db-overview-balance-hint", text: "성장 곡선 · 몬스터 산점도 · 9개 항목 바로가기" }),
+        ],
+      }),
+      el("div", {
+        class: "db-overview-balance-body",
+        children: [statsRow, charts],
+      }),
+    ],
+  });
+
+  const overview = el("div", {
+    class: "db-overview-game-pulse",
+    dataset: { testid: "db-overview-game-pulse" },
+    children: [
+      renderIdentityHeader(project, nav),
+      renderFirst10Storyboard(project, nav),
+      renderCastAndEndingRow(project, nav),
+      balanceDrawer,
+    ],
+  });
+
   host.append(overview);
   scheduleIdle(() => {
     if (!canInjectDashboard(charts, host)) return;
-    charts.append(...renderDashboardContent(host));
+    const current = store.getCurrent();
+    charts.append(
+      renderCurveSection(partyPowerCurve(current)),
+      renderScatterSection(enemyScatter(current)),
+      renderIssuesSection(host, detectBalanceIssues(current)),
+    );
   });
 }
 
-function overviewIconChip(label: string, tab: DatabaseTab): HTMLElement {
-  return el("span", {
-    class: "db-overview-icon-chip",
-    attrs: { title: label },
-    children: [makeDatabaseTabIcon(tab), el("span", { text: label })],
-  });
-}
+function renderIdentityHeader(project: ReturnType<typeof store.getCurrent>, nav: OverviewNavActions): HTMLElement {
+  const resolution = resolvePlayResolution(project.system);
+  const battleLabel = BATTLE_METHOD_LABELS[battleMethodOf(project)];
 
-function renderCanonCard(project: ReturnType<typeof store.getCurrent>, host: HTMLElement): HTMLElement {
-  const authored = worldCanonHasContent(project.worldCanon);
-  const canon = resolveWorldCanon(project.worldCanon);
-  return el("button", {
-    class: "db-overview-pulse-card db-overview-canon",
-    attrs: { type: "button", title: "자료집 「세계 개요」 탭 열기" },
-    dataset: { testid: "db-overview-canon" },
-    on: { click: () => jumpToTab(host, "worldCanon") },
+  return el("header", {
+    class: "db-overview-hero",
     children: [
-      el("span", { text: "세계 개요" }),
-      el("strong", { text: authored ? (canon.name || "이름 없는 세계") : "이 세계를 적어 보세요" }),
-      el("p", {
-        text: authored
-          ? (canon.premise || `없는 것 ${canon.absences.length}개 · 톤 ${canon.tones.length}종`)
-          : "이름·전제·없는 것 — 조수는 이 한 장에 맞춰 만든다",
-      }),
-    ],
-  });
-}
-
-function renderCodexCard(project: ReturnType<typeof store.getCurrent>, host: HTMLElement): HTMLElement {
-  const count = project.world?.entities.length ?? 0;
-  return el("button", {
-    class: "db-overview-pulse-card db-overview-codex",
-    attrs: { type: "button", title: "자료집 「설정집」 탭 열기" },
-    dataset: { testid: "db-overview-codex" },
-    on: { click: () => jumpToTab(host, "worldCodex") },
-    children: [
-      el("span", { text: "설정집" }),
-      el("strong", { text: count > 0 ? `설정집 문서 ${count}개` : "설정집 문서를 적어 보세요" }),
-      el("p", {
-        text: "인물·장소·사건 문서 — AI가 읽는 범위는 설정집 속성에서 확인한다",
-      }),
-    ],
-  });
-}
-
-function renderGamePulse(project: ReturnType<typeof store.getCurrent>, host: HTMLElement): HTMLElement {
-  const maps = Object.values(project.maps);
-  const events = maps.reduce((sum, map) => sum + map.events.length, 0) + project.commonEvents.length;
-  const cast = project.database.actors.length + Object.keys(project.characters ?? {}).length;
-  const databaseRecords = STAT_COLLECTIONS.reduce((sum, { collection }) => sum + project.database[collection].length, 0);
-  const startMap = project.maps[project.startMapId];
-  const card = (testid: string, eyebrow: string, value: string, detail: string): HTMLElement =>
-    el("article", {
-      class: "db-overview-pulse-card",
-      dataset: { testid },
-      children: [
-        el("span", { text: eyebrow }),
-        el("strong", { text: value }),
-        el("p", { text: detail }),
-      ],
-    });
-  return el("section", {
-    class: "db-overview-pulse-grid",
-    children: [
-      renderCanonCard(project, host),
-      renderCodexCard(project, host),
-      card("db-overview-world", "맵", `${maps.length}개 맵`, `${project.mapConnections?.length ?? 0}개 이동 연결`),
-      // 「이야기」는 개수만으로는 줄거리를 읽을 수 없다 — 누르면 아래 「이야기 구조」(퀘스트·엔딩 목록)로 내려간다.
-      el("button", {
-        class: "db-overview-pulse-card db-overview-story",
-        attrs: { type: "button", title: "퀘스트·엔딩 목록 보기" },
-        dataset: { testid: "db-overview-story" },
-        on: { click: () => host.querySelector("#db-overview-story-structure")?.scrollIntoView({ block: "start", behavior: prefersReducedMotion() ? "auto" : "smooth" }) },
+      el("div", {
+        class: "db-overview-hero-top",
         children: [
-          el("span", { text: "이야기" }),
-          el("strong", { text: `${events}개 이벤트` }),
-          el("p", { text: `${project.quests?.length ?? 0}개 퀘스트 · ${project.endings?.length ?? 0}개 엔딩` }),
+          el("div", {
+            class: "db-overview-identity",
+            children: [
+              el("span", { class: "db-overview-eyebrow", text: "게임 개요" }),
+              el("h2", { attrs: { "data-i18n-skip": "" }, text: project.meta.title || "새 프로젝트" }),
+            ],
+          }),
+          el("div", {
+            class: "db-overview-rule-chips",
+            attrs: { "aria-label": "핵심 실행 규칙" },
+            children: [
+              el("button", {
+                class: "db-overview-rule-chip",
+                attrs: { type: "button", title: "전투 화면 설정 열기" },
+                on: { click: () => nav.jumpToTab("battleScreen") },
+                text: `전투: ${battleLabel}`,
+              }),
+              el("button", {
+                class: "db-overview-rule-chip",
+                attrs: { type: "button", title: "화면 해상도 설정 열기" },
+                on: { click: () => nav.jumpToSystemSection("display") },
+                text: `화면: ${resolution.width}×${resolution.height}`,
+              }),
+            ],
+          }),
+          // 머리줄 「말로 고치기」가 같은 조수를 여는 하나뿐인 입구다 — 기존 계약 보존용 숨김 버튼.
+          el("button", {
+            class: "db-overview-assistant-cta db-overview-ai",
+            text: "AI 조수에게 물어보기",
+            attrs: { type: "button", title: "조수 열기", hidden: "" },
+            dataset: { testid: "db-overview-ai" },
+            on: { click: openDatabaseAiBar },
+          }),
         ],
       }),
-      card("db-overview-cast", "등장인물", `${cast}명`, `플레이어 ${project.database.actors.length}명 · 주민 ${Object.keys(project.characters ?? {}).length}명`),
-      card("db-overview-systems", "게임 데이터", `${databaseRecords}개 레코드`, `전투, 아이템, 성장, 생활 규칙`),
-      card("db-overview-readiness", "시작 지점", startMap?.name ?? "미설정", `좌표 ${project.startPos.x}, ${project.startPos.y}`),
+      el("div", {
+        class: "db-overview-lore-strip",
+        children: [
+          renderCanonBanner(project, nav),
+          renderCodexBanner(project, nav),
+        ],
+      }),
+    ],
+  });
+}
+
+function renderCanonBanner(project: ReturnType<typeof store.getCurrent>, nav: OverviewNavActions): HTMLElement {
+  const authored = worldCanonHasContent(project.worldCanon);
+  const canon = resolveWorldCanon(project.worldCanon);
+  const tags: HTMLElement[] = [];
+  if (authored) {
+    for (const tone of canon.tones.slice(0, 3)) {
+      tags.push(el("span", { class: "db-overview-lore-tag", text: WORLD_CANON_TONE_LABELS[tone] }));
+    }
+    if (canon.era) {
+      tags.push(el("span", { class: "db-overview-lore-tag", attrs: { "data-i18n-skip": "" }, text: canon.era }));
+    }
+    for (const absence of canon.absences.slice(0, 2)) {
+      tags.push(el("span", { class: "db-overview-lore-tag is-forbid", attrs: { "data-i18n-skip": "" }, text: `없는 것: ${absence}` }));
+    }
+  }
+
+  return el("button", {
+    class: `db-overview-lore-card db-overview-canon${authored ? "" : " is-slot"}`,
+    attrs: { type: "button", title: "자료집 「세계 개요」 탭 열기" },
+    dataset: { testid: "db-overview-canon" },
+    on: { click: () => nav.jumpToTab("worldCanon") },
+    children: [
+      el("div", {
+        class: "db-overview-lore-head",
+        children: [
+          el("span", { class: "db-overview-lore-kicker", text: "세계 개요" }),
+          el("span", { class: "db-overview-stage-link", text: authored ? "편집 →" : "한 줄 적기 →" }),
+        ],
+      }),
+      el("strong", {
+        ...(authored ? { attrs: { "data-i18n-skip": "" } } : {}),
+        text: authored ? (canon.name || "이름 없는 세계") : "이 세계를 적어 보세요",
+      }),
+      el("p", {
+        ...(authored && canon.premise ? { attrs: { "data-i18n-skip": "" } } : {}),
+        text: authored
+          ? (canon.premise || "전제 한 줄을 적어 두면 조수가 이 톤에 맞춰 짓습니다")
+          : "이름·전제·없는 것 — 조수는 이 한 장에 맞춰 만듭니다",
+      }),
+      ...(tags.length > 0 ? [el("div", { class: "db-overview-lore-tags", children: tags })] : []),
+    ],
+  });
+}
+
+function renderCodexBanner(project: ReturnType<typeof store.getCurrent>, nav: OverviewNavActions): HTMLElement {
+  const entities = project.world?.entities ?? [];
+  const sampleNames = entities.slice(0, 4).map((entity) => entity.name).filter(Boolean);
+  return el("button", {
+    class: `db-overview-lore-card db-overview-codex${entities.length > 0 ? "" : " is-slot"}`,
+    attrs: { type: "button", title: "자료집 「설정집」 탭 열기" },
+    dataset: { testid: "db-overview-codex" },
+    on: { click: () => nav.jumpToTab("worldCodex") },
+    children: [
+      el("div", {
+        class: "db-overview-lore-head",
+        children: [
+          el("span", { class: "db-overview-lore-kicker", text: "설정집" }),
+          el("span", { class: "db-overview-stage-link", text: entities.length > 0 ? "열기 →" : "문서 쓰기 →" }),
+        ],
+      }),
+      sampleNames.length > 0
+        ? el("div", {
+            class: "db-overview-lore-tags",
+            children: sampleNames.map((name) =>
+              el("span", { class: "db-overview-lore-tag", attrs: { "data-i18n-skip": "" }, text: name }),
+            ),
+          })
+        : el("strong", { text: "인물·장소·사건 문서 적어 보기" }),
+      el("p", { text: "개별 설정 문서 — AI가 읽는 범위는 설정집에서 조절합니다" }),
     ],
   });
 }
 
 // 지연 스케줄러: requestIdleCallback 우선 + setTimeout 안전망(run-once).
-// requestIdleCallback 만 쓰면 연속 rAF(맵 캔버스 렌더 루프)가 페이지를 계속 바쁘게 만들어
-// idle 콜백이 굶길 수 있다(실측: 부팅 완료 후 15초+ 미발화) — 폴백 데드라인에 반드시
-// 한 번은 실행을 보장한다.
 function scheduleIdle(callback: () => void): void {
   let ran = false;
   const run = (): void => {
@@ -262,24 +292,10 @@ function scheduleIdle(callback: () => void): void {
   setTimeout(run, IDLE_FALLBACK_MS);
 }
 
-// 주입 전 생존 확인: (1) document 가 살아있고 (2) 차트 섹션이 아직 live document 에 있고
-// (3) 재렌더/탭 전환으로 host 에서 분리되지 않았는지. 테스트의 분리된 패널(fakeDom)과
-// 모달을 닫은 뒤 도착한 지연 콜백이 고아 DOM 에서 터지지 않게 한다.
 function canInjectDashboard(charts: HTMLElement, host: HTMLElement): boolean {
   if (typeof document === "undefined") return false;
   if (!document.body.contains(charts)) return false;
   return host.contains(charts);
-}
-
-// --- 대시보드 본문(지연 주입) ---
-
-function renderDashboardContent(host: HTMLElement): HTMLElement[] {
-  const project = store.getCurrent();
-  return [
-    renderCurveSection(partyPowerCurve(project)),
-    renderScatterSection(enemyScatter(project)),
-    renderIssuesSection(host, detectBalanceIssues(project)),
-  ];
 }
 
 // --- 파티 전투력 곡선 (인라인 SVG 라인 차트) ---
@@ -302,8 +318,6 @@ function renderCurveSection(curve: readonly PartyPowerCurvePoint[]): HTMLElement
   return section;
 }
 
-// 공격력+HP 를 공통 스케일로 정규화하고, 5레벨 간격 세로 그리드 + Lv1/Lv10/.../Lv50 축
-// 라벨 + 좌측 Y축(0..max)을 그린다. path 는 수작업 폴리라인 — 외부 라이브러리 금지.
 function curveChart(curve: readonly PartyPowerCurvePoint[]): SVGElement {
   const width = 520;
   const height = 220;
@@ -313,7 +327,6 @@ function curveChart(curve: readonly PartyPowerCurvePoint[]): SVGElement {
   const padBottom = 32;
   const plotWidth = width - padLeft - padRight;
   const plotHeight = height - padTop - padBottom;
-  // 공유 스케일: 두 시리즈의 최댓값. 전부 0 이어도 분모 0 방지.
   const maxValue = Math.max(1, ...curve.map((point) => Math.max(point.hp, point.attack)));
   const yTickCount = 4;
   const xFor = (level: number): number => padLeft + ((level - 1) / Math.max(1, curve.length - 1)) * plotWidth;
@@ -327,7 +340,6 @@ function curveChart(curve: readonly PartyPowerCurvePoint[]): SVGElement {
     role: "img",
     "aria-label": "파티 전투력 곡선 (공격력·HP, Lv1-50)",
   });
-  // Y grid + Y labels (left axis) — horizontal hairlines
   for (let index = 0; index <= yTickCount; index += 1) {
     const value = Math.round((maxValue * index) / yTickCount);
     const y = round2(yFor(value));
@@ -353,7 +365,6 @@ function curveChart(curve: readonly PartyPowerCurvePoint[]): SVGElement {
       ),
     );
   }
-  // X vertical grids
   for (let level = 5; level <= PARTY_CURVE_MAX_LEVEL; level += 5) {
     const x = round2(xFor(level));
     svg.append(
@@ -402,18 +413,11 @@ function polylinePath(points: readonly (readonly [number, number])[]): string {
 }
 
 // --- 몬스터 HP vs 한 방 피해 산점도 ---
-//
-// y 축은 **몬스터가 파티에 주는** 피해다. enemyScatter 가 채우는 값은
-// enemyDpsPerAction(project, enemySnapshot, partyAverageDefender) 이고, 그 함수는
-// predictAttackDamage(공격자=몬스터, 방어자=파티) 의 최대치를 고른다. 예전 라벨은
-// 이걸 "파티 DPS" 라고 불러서, 읽는 사람이 "우리 파티가 0~1 밖에 못 때린다" 로
-// 정반대 결론을 내리게 만들었다.
 
 function renderScatterSection(points: readonly EnemyScatterPoint[]): HTMLElement {
   const section = el("section", { class: "db-overview-section" });
   section.append(el("h3", { class: "db-overview-section-title", text: "몬스터 HP vs 한 방 피해" }));
   if (points.length === 0) {
-    // 빈 적 목록: 빈 캔버스 대신 빈 상태 카드.
     section.append(
       el("div", {
         class: "empty-state empty-state--compact",
@@ -438,8 +442,6 @@ function renderScatterSection(points: readonly EnemyScatterPoint[]): HTMLElement
   return section;
 }
 
-// x = HP(log 스케일), y = DPS(선형). 보스=레드/일반=액센트, hover 시 name/exp/gold 툴팁.
-// 좌측 Y축(DPS)과 하단 X축(HP)을 포함해 클리핑 없이 읽히게 한다.
 function scatterChart(points: readonly EnemyScatterPoint[]): SVGElement {
   const width = 520;
   const height = 220;
@@ -466,7 +468,6 @@ function scatterChart(points: readonly EnemyScatterPoint[]): SVGElement {
     role: "img",
     "aria-label": "몬스터 HP vs 몬스터가 파티에 주는 한 방 피해 산점도",
   });
-  // Y grid + labels
   for (let index = 0; index <= yTickCount; index += 1) {
     const dps = Math.round((maxDps * index) / yTickCount);
     const y = round2(yFor(dps));
@@ -492,7 +493,6 @@ function scatterChart(points: readonly EnemyScatterPoint[]): SVGElement {
       ),
     );
   }
-  // X ticks — log HP scale (min / mid / max), de-duped
   const xTickHps: number[] = (() => {
     if (logSpan < 0.05) return [Math.round(Math.pow(10, minLog))];
     const midLog = (minLog + maxLog) / 2;
@@ -527,7 +527,6 @@ function scatterChart(points: readonly EnemyScatterPoint[]): SVGElement {
       ),
     );
   }
-  // 축 기준선
   svg.append(
     svgElement("line", {
       class: "db-overview-grid db-overview-axis-line",
@@ -553,7 +552,6 @@ function scatterChart(points: readonly EnemyScatterPoint[]): SVGElement {
       cy: String(round2(yFor(point.dps))),
       r: point.isBoss ? "6" : "5",
     });
-    // SVG 요소는 title 속성을 툴팁으로 쓰지 않는다 — <title> 자식이어야 브라우저가 띄운다.
     dot.append(
       svgElement(
         "title",
@@ -617,8 +615,6 @@ function issueCard(host: HTMLElement, issue: BalanceIssue): HTMLElement {
   });
 }
 
-// G006: 모달 내 크로스탭 점프는 openDatabaseModal 재호출 금지 — switchDatabaseActiveTab
-// 경로만 쓴다. 패널 루트 해석은 databaseEnemyRecordView 의 databasePanelRootFrom 패턴을 따른다.
 function jumpToTab(host: HTMLElement, tab: DatabaseTab): void {
   const panelRoot = databasePanelRootFrom(host);
   if (panelRoot) switchDatabaseActiveTab(tab, panelRoot);
@@ -636,15 +632,9 @@ function databasePanelRootFrom(node: HTMLElement | null): HTMLElement | null {
   return null;
 }
 
-// --- AI 분석 버튼 ---
-
-// DB AI 바는 모달 헤더의 database-ai-toggle 버튼이 연다(databaseModal.ts — 클릭 시
-// aiBar.hidden=false + aria-expanded=true). 대시보드에서 같은 토글을 클릭해 동일 경로를 탄다.
 function openDatabaseAiBar(): void {
   document.querySelector<HTMLElement>("[data-testid='database-ai-toggle']")?.click();
 }
-
-// --- SVG 헬퍼 ---
 
 function svgElement(tag: string, attrs: Record<string, string>, text?: string): SVGElement {
   const node = document.createElementNS(SVG_NS, tag) as SVGElement;

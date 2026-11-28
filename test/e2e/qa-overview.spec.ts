@@ -49,7 +49,10 @@ test.describe("QA — Database Overview dashboard", () => {
 
     await switchTabAnyMode(page, OVERVIEW_TAB);
 
-    // Chips render on the first overview paint — assert them before awaiting idle charts.
+    // First-10-seconds storyboard is visible immediately; numeric collection chips & charts live inside the collapsible balance drawer.
+    await expect(page.getByTestId("db-overview-first10")).toBeVisible();
+    await page.getByTestId("db-overview-balance-toggle").click();
+
     const project = await exportedProject(page);
     for (const chip of STAT_CHIPS) {
       const stat = page.getByTestId(chip.testId);
@@ -85,7 +88,7 @@ test.describe("QA — Database Overview dashboard", () => {
     expect(stored).toBe("overview");
     await revealDbRailTab(page, "overview");
     await expect(page.getByTestId("db-tab-overview")).toHaveClass(/active/);
-    await expect(page.getByTestId("db-overview-stat-items")).toBeVisible();
+    await expect(page.getByTestId("db-overview-first10")).toBeVisible();
     expect(errors).toEqual([]);
   });
 });
@@ -118,5 +121,5 @@ async function assertIssuesOrJump(page: Page): Promise<void> {
 
   // Return to overview so the read-only Escape assertion still applies to this tab.
   await switchTabAnyMode(page, OVERVIEW_TAB);
-  await expect(page.getByTestId("db-overview-stat-items")).toBeVisible();
+  await expect(page.getByTestId("db-overview-first10")).toBeVisible();
 }
