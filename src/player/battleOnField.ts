@@ -108,12 +108,16 @@ export function mountOnFieldBackdrop(stage: HTMLElement, canvas: HTMLElement, ur
   layer.setAttribute("aria-hidden", "true");
   const s = stage.getBoundingClientRect();
   const c = canvas.getBoundingClientRect();
+  // stage 가 transform: scale(--play-scale) 조상 안에 있으면 getBoundingClientRect 가 화면 배율만큼
+  // 곱해져 돌아온다. stage 레이아웃 좌표계로 되나눠 이중 확대를 막는다.
+  const sx = stage.clientWidth > 0 && s.width > 0 ? s.width / stage.clientWidth : 1;
+  const sy = stage.clientHeight > 0 && s.height > 0 ? s.height / stage.clientHeight : 1;
   Object.assign(layer.style, {
     position: "absolute",
-    left: `${c.left - s.left}px`,
-    top: `${c.top - s.top}px`,
-    width: `${c.width}px`,
-    height: `${c.height}px`,
+    left: `${(c.left - s.left) / sx}px`,
+    top: `${(c.top - s.top) / sy}px`,
+    width: `${c.width / sx}px`,
+    height: `${c.height / sy}px`,
     backgroundImage: `url("${url}")`,
     backgroundSize: "100% 100%",
     pointerEvents: "none",

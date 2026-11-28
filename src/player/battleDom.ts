@@ -255,9 +255,27 @@ export function mountBattleScene(options: BattleDomOptions): BattleDomController
   stage.append(root);
   options.host.append(stage);
   // Fit the 640×480 UI inside an opaque, host-sized battle surface.
+  let stageResizeFrame = 0;
+  const scheduleStageResync = (): void => {
+    if (destroyed || stageResizeFrame) return;
+    stageResizeFrame = requestAnimationFrame(() => {
+      stageResizeFrame = 0;
+      if (destroyed || !field.isConnected) return;
+      const enemyGroupEl = field.querySelector<HTMLElement>(".battle-enemy-group");
+      if (enemyGroupEl) {
+        delete enemyGroupEl.dataset.formationKey;
+        delete enemyGroupEl.dataset.formation;
+        for (const node of enemyGroupEl.querySelectorAll<HTMLElement>(":scope > .battle-enemy")) {
+          delete node.dataset.plateDropPx;
+          node.style.removeProperty("--battle-enemy-fit");
+        }
+      }
+      syncBattleField(field, withoutUnannouncedEnemies(options.runtime.snapshot()), undefined, lastFieldPresentation);
+    });
+  };
   const stageScale = emerald
     ? bindEmeraldBattleSurface(options.host, root)
-    : bindBattleStageScale(options.host, root);
+    : bindBattleStageScale(options.host, root, scheduleStageResync);
   // 전투가 소유한 지연 콜백의 스코프를 연다 — teardown 이 남은 것을 한 번에 끊는다.
   openBattleTimerScope();
 
@@ -2351,6 +2369,7 @@ export function mountBattleScene(options: BattleDomOptions): BattleDomController
       window.removeEventListener("keyup", onWindowKeyup);
       sequencer.cancel();
       activeAnimation?.destroy();
+      if (stageResizeFrame) { cancelAnimationFrame(stageResizeFrame); stageResizeFrame = 0; }
       stageScale.cleanup();
       stage.remove();
       if (activeBattleControllers.get(options.host) === controller) activeBattleControllers.delete(options.host);

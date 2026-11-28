@@ -92,11 +92,14 @@ export function renderPlayerStatusMenu(options: PlayerStatusMenuOptions): HTMLEl
   }
   // 메뉴 스킨은 전부 320×240 논리 무대 기준으로 짰다. 고해상도 프로젝트(연애 프리셋 1024×768 등)에서는 무대를 꽉 채운 창 안에
   // 글자·레일이 원래 크기 그대로라 1280×720 에서 10px 남짓으로 눌렸다(2026-10-25 S6 club-festival). 정수배로 키워 같은 배치를 그린다.
-  const zoom = statusMenuZoom(resolvePlayResolution(options.project.system));
+  const stageRes = options.stageResolution ?? resolvePlayResolution(options.project.system);
+  const zoom = statusMenuZoom(stageRes);
   if (!emerald && zoom > 1) {
     panel.dataset.menuZoom = String(zoom);
     panel.style.setProperty("--status-menu-zoom", String(zoom));
   }
+  if (!emerald && stageRes.height < 210) panel.dataset.menuShort = "true";
+  if (!emerald && stageRes.width < 260) panel.dataset.menuNarrow = "true";
   // 도트 스킨 명령 창은 높이를 항목 수로 잡는다(pixelWindows.css --px-dock-h) — 7항목 연애 메뉴에서 「타이틀로」 가 창 밖으로 나갔다(R10).
   panel.style.setProperty("--status-menu-command-count", String(snapshot.commands.length));
   applySystemGraphic(panel);

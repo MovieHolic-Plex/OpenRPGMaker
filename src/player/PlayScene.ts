@@ -655,6 +655,7 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
       syncRuntimeTileWindow(this, tileView);
       syncTileCulling(this, tileView, mapTileSize(this.map));
     }
+    this.runtimeDom?.signalResize();
   }
 
   setInputEnabled(enabled: boolean): void {
