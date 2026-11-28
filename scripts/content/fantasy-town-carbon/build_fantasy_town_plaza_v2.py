@@ -39,7 +39,7 @@ from typing import Dict, List, Optional, Sequence, Tuple
 import numpy as np
 from PIL import Image
 
-ROOT = Path("/home/main/.t3/worktrees/OpenRPGMaker/art-beodeul-objects-tie-4a066dd020f46d0a")
+ROOT = Path(__file__).resolve().parents[3]
 PALETTE_PATH = ROOT / "tiledata/jp-city/fable-city/palette.json"
 BLDG_DIR = ROOT / "tiledata/fantasy-town-carbon/buildings"
 OUT_DIR = ROOT / "tiledata/fantasy-town-carbon"

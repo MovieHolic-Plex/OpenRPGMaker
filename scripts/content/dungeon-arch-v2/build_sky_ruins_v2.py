@@ -16,7 +16,7 @@ import os
 from collections import deque
 from PIL import Image
 
-ROOT = "/home/main/.t3/worktrees/OpenRPGMaker/art-beodeul-objects-tie-4a066dd020f46d0a"
+ROOT = __import__("os").path.abspath(__import__("os").path.join(__import__("os").path.dirname(__file__), "../../.."))
 OBJ_DIR = os.path.join(ROOT, "tiledata/dungeon-dots/fantasy_sky_ruins_carbon/objects")
 CHAR_REF = os.path.join(ROOT, "tiledata/dungeon-pilot/_dots_kit_refs/ref_beodeul_char_4x.png")
 OUT_DIR = os.path.join(ROOT, "tiledata/dungeon-arch-v2/fantasy_sky_ruins")

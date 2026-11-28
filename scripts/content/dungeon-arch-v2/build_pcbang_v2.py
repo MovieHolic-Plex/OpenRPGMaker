@@ -22,7 +22,7 @@ from typing import Callable
 
 from PIL import Image
 
-ROOT = Path("/home/main/.t3/worktrees/OpenRPGMaker/art-beodeul-objects-tie-4a066dd020f46d0a")
+ROOT = Path(__file__).resolve().parents[3]
 CARBON_DIR = ROOT / "tiledata/dungeon-dots/modern_pcbang_carbon"
 OBJ_DIR = CARBON_DIR / "objects"
 TILE_DIR = CARBON_DIR / "tiles"

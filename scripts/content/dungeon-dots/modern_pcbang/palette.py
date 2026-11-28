@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Iterable, Tuple
 from PIL import Image
 
-REPO_ROOT = Path("/home/main/.t3/worktrees/OpenRPGMaker/art-beodeul-objects-tie-4a066dd020f46d0a")
+REPO_ROOT = Path(__file__).resolve().parents[4]
 REFS_DIR = REPO_ROOT / "tiledata" / "dungeon-pilot" / "_dots_kit_refs"
 PALETTE_JSON = REFS_DIR / "modern_palette_v3.json"
 REF_CHAR_PATH = REFS_DIR / "ref_mod1_char.png"

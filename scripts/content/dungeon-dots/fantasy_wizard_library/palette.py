@@ -18,7 +18,7 @@ from typing import Iterable
 
 from PIL import Image
 
-WORKTREE = Path("/home/main/.t3/worktrees/OpenRPGMaker/art-beodeul-objects-tie-4a066dd020f46d0a")
+WORKTREE = Path(__file__).resolve().parents[4]
 REFS_DIR = WORKTREE / "tiledata/dungeon-pilot/_dots_kit_refs"
 OUT_DIR = WORKTREE / "tiledata/dungeon-dots/fantasy_wizard_library"
 

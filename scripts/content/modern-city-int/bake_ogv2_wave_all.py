@@ -215,15 +215,15 @@ def write_manifest_from_pieces() -> None:
 
 
 def check_gate() -> tuple[list[str], list[tuple[str, str]]]:
-    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     opened, blocked = [], []
-    for it in manifest["items"]:
-        im = Image.open(ROOT / it["png"]).convert("RGBA")
-        why = OG.refusal(im, kind=it["kind"], context="bundle")
+    for pid, _kind, gk, *_rest in OBJ_SPECS:
+        im = Image.open(PIECES_DIR / f"{pid}.png").convert("RGBA")
+        why = OG.refusal(im, kind=gk, context="bundle")
+        lbl = f"modern_city/ogv2_wave_all/{pid}"
         if why is None:
-            opened.append(it["label"])
+            opened.append(lbl)
         else:
-            blocked.append((it["label"], why))
+            blocked.append((lbl, why))
     return opened, blocked
 
 
@@ -237,6 +237,11 @@ def bake(dry: bool = False) -> None:
     rs = json.loads(RS_PATH.read_text(encoding="utf-8"))
     pins = json.loads(PINS_PATH.read_text(encoding="utf-8"))
     own = json.loads(OWN_PATH.read_text(encoding="utf-8")) if OWN_PATH.exists() else {"version": 1, "cells": {}}
+    for k, v in pins.get("cells", {}).items():
+        if k.startswith("ogv2w1:"):
+            if k in own["cells"] and own["cells"][k] != v:
+                raise SystemExit(f"Pin mismatch for {k}: own={own['cells'][k]} vs pins={v}")
+            own["cells"][k] = v
 
     cols = ts["tilesPerRow"]
     assert cols == 48, cols

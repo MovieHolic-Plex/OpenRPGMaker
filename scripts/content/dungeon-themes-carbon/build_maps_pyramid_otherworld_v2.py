@@ -38,7 +38,7 @@ from pathlib import Path
 from typing import Callable, Dict, List, Optional, Sequence, Tuple
 from PIL import Image
 
-ROOT = Path("/home/main/.t3/worktrees/OpenRPGMaker/art-beodeul-objects-tie-4a066dd020f46d0a")
+ROOT = Path(__file__).resolve().parents[3]
 PYRAMID_DIR = ROOT / "tiledata/dungeon-themes-carbon/pyramid"
 PYRAMID_OBJ_DIR = PYRAMID_DIR / "objects"
 OTHERWORLD_DIR = ROOT / "tiledata/dungeon-themes-carbon/otherworld"

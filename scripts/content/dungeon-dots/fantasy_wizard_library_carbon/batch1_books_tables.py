@@ -24,7 +24,7 @@ import json
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = Path("/home/main/.t3/worktrees/OpenRPGMaker/art-beodeul-objects-tie-4a066dd020f46d0a")
+ROOT = Path(__file__).resolve().parents[4]
 PALETTE_JSON = ROOT / "tiledata/dungeon-dots/fantasy_wizard_library/palette_beodeul_library.json"
 CHAR_REF_4X = ROOT / "tiledata/dungeon-pilot/_dots_kit_refs/ref_beodeul_char_4x.png"
 OUT_DIR = ROOT / "tiledata/dungeon-dots/fantasy_wizard_library_carbon/objects"

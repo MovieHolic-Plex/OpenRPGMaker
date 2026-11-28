@@ -41,13 +41,15 @@ export async function run(argv: string[]): Promise<number> {
     return 0;
   }
 
+  const hasPaletteArg = (args: string[]) => args.some((a) => a === "--palette" || a.startsWith("--palette="));
+
   if (stage === "init-batch") {
-    const hasPal = rest.includes("--palette");
+    const hasPal = hasPaletteArg(rest);
     return runPy(["init-batch", ...(hasPal ? rest : [...rest, "--palette", DEFAULT_PALETTE])]);
   }
 
   if (stage === "verify") {
-    const hasPal = rest.includes("--palette");
+    const hasPal = hasPaletteArg(rest);
     const hasNoBlack = rest.includes("--no-pure-black");
     return runPy([
       "verify",

@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Dict, List, Tuple
 from PIL import Image
 
-ROOT = Path("/home/main/.t3/worktrees/OpenRPGMaker/art-beodeul-objects-tie-4a066dd020f46d0a")
+ROOT = Path(__file__).resolve().parents[4]
 OUT_DIR = ROOT / "tiledata/dungeon-dots/fantasy_sky_ruins"
 
 SHADOW_RGB = (0x4C, 0x55, 0x7F)

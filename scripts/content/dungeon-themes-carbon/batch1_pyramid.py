@@ -23,7 +23,7 @@ from pathlib import Path
 from typing import Callable, Dict, List, Sequence, Tuple
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = Path("/home/main/.t3/worktrees/OpenRPGMaker/art-beodeul-objects-tie-4a066dd020f46d0a")
+ROOT = Path(__file__).resolve().parents[3]
 PALETTE_PATH = ROOT / "tiledata/jp-city/fable-city/palette.json"
 REFS_DIR = ROOT / "tiledata/dungeon-pilot/_dots_kit_refs"
 OUT_ROOT = ROOT / "tiledata/dungeon-themes-carbon/pyramid"

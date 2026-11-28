@@ -818,22 +818,22 @@
             "right": true
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
             "up": true,
@@ -1700,9 +1700,9 @@
           "lower",
           "lower",
           "lower",
-          "upper",
-          "upper",
-          "upper",
+          "lower",
+          "lower",
+          "lower",
           "lower",
           "lower",
           "lower",
@@ -3911,8 +3911,8 @@
             "label": "찜질방 수면 매트 3장 & 목베개 (1,1)",
             "description": "Part of kit kr-jjimjil-mats. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "찜질방",
               "매트",
@@ -3925,8 +3925,8 @@
             "label": "찜질방 수면 매트 3장 & 목베개 (2,1)",
             "description": "Part of kit kr-jjimjil-mats. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "찜질방",
               "매트",
@@ -3939,8 +3939,8 @@
             "label": "찜질방 수면 매트 3장 & 목베개 (3,1)",
             "description": "Part of kit kr-jjimjil-mats. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "찜질방",
               "매트",
@@ -3953,8 +3953,8 @@
             "label": "찜질방 수면 매트 3장 & 목베개 (1,2)",
             "description": "Part of kit kr-jjimjil-mats. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "찜질방",
               "매트",
@@ -3967,8 +3967,8 @@
             "label": "찜질방 수면 매트 3장 & 목베개 (2,2)",
             "description": "Part of kit kr-jjimjil-mats. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "찜질방",
               "매트",
@@ -3981,8 +3981,8 @@
             "label": "찜질방 수면 매트 3장 & 목베개 (3,2)",
             "description": "Part of kit kr-jjimjil-mats. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "찜질방",
               "매트",
@@ -6972,26 +6972,26 @@
             "rows": [
               {
                 "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   125,
                   126,
                   127
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
                 ]
               },
               {
                 "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   128,
                   129,
                   130
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
                 ]
               }
             ],
@@ -7006,7 +7006,7 @@
               ],
               "role": "prop",
               "repeatability": "fixed",
-              "layerHome": "upper",
+              "layerHome": "lower",
               "origin": "ai",
               "confidence": "high",
               "snap": "floor",

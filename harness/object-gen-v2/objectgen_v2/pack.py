@@ -25,9 +25,23 @@ def _sha256_bytes(raw: bytes) -> str:
 def _solid_cells(item: dict[str, Any], w: int, h: int) -> set[tuple[int, int]]:
     if "block" in item:
         return {(int(c[0]), int(c[1])) for c in item["block"]}
-    if item.get("place") in ("decal", "roof"):
+    if item.get("place") in ("decal", "ground", "roof"):
         return set()
     return {(x, h - 1) for x in range(w)}
+
+
+def _resolve_effective_palette(base_dir: Path, spec: dict[str, Any], palette_override: str | Path | None) -> Path:
+    if palette_override:
+        p = Path(palette_override)
+        return p if p.is_absolute() else (Path.cwd() / p).resolve()
+    spec_pal = spec.get("palette")
+    if spec_pal:
+        p = Path(spec_pal)
+        return p if p.is_absolute() else (base_dir / p).resolve()
+    default_pal = Path(__file__).resolve().parents[1] / "palettes" / "fable-city.json"
+    if default_pal.exists():
+        return default_pal
+    raise ValueError("Packing requires an effective locked palette (pass --palette or set 'palette' in spec.json)")
 
 
 def build_store_pack(
@@ -42,8 +56,8 @@ def build_store_pack(
     base_dir = sp_path.parent
     spec = json.loads(sp_path.read_text(encoding="utf-8"))
 
-    pal_path = palette_override or spec.get("palette")
-    allowed = load_palette(base_dir / pal_path if pal_path and not Path(pal_path).is_absolute() else pal_path) if pal_path else None
+    eff_pal = _resolve_effective_palette(base_dir, spec, palette_override)
+    allowed = load_palette(eff_pal)
 
     items = spec.get("items") or []
     if not items:
@@ -56,7 +70,7 @@ def build_store_pack(
     for item in items:
         pid = item["id"]
         png_path = pieces_dir / f"{pid}.png"
-        rep = verify_sprite(png_path, allowed)
+        rep = verify_sprite(png_path, allowed, forbid_pure_black=True)
         if not rep.ok:
             raise ValueError(f"{pid} failed verification: {', '.join(rep.errors)}")
         im = Image.open(png_path).convert("RGBA")
@@ -83,15 +97,17 @@ def build_store_pack(
         pid = item["id"]
         name = item.get("name", pid)
         w, h = im.width // TILE_SIZE, im.height // TILE_SIZE
-        decal = item.get("place") == "decal"
+        decal = item.get("place") in ("decal", "ground")
         solid = _solid_cells(item, w, h)
         kit_rows: list[dict[str, list[int]]] = []
 
         for y in range(h):
+            row_lower: list[int] = []
             row_upper: list[int] = []
             for x in range(w):
                 cell = im.crop((x * TILE_SIZE, y * TILE_SIZE, (x + 1) * TILE_SIZE, (y + 1) * TILE_SIZE))
                 if not np.asarray(cell)[:, :, 3].any():
+                    row_lower.append(-1)
                     row_upper.append(-1)
                     continue
                 tid = next_tid
@@ -120,8 +136,13 @@ def build_store_pack(
                         "confidence": "high",
                     }
                 )
-                row_upper.append(tid)
-            kit_rows.append({"tiles": [-1] * w, "upperTiles": row_upper})
+                if decal:
+                    row_lower.append(tid)
+                    row_upper.append(-1)
+                else:
+                    row_lower.append(-1)
+                    row_upper.append(tid)
+            kit_rows.append({"tiles": row_lower, "upperTiles": row_upper})
 
         structure_kits.append(
             {

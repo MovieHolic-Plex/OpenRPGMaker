@@ -20,7 +20,7 @@ from pathlib import Path
 
 from PIL import Image
 
-WORKTREE = Path("/home/main/.t3/worktrees/OpenRPGMaker/art-beodeul-objects-tie-4a066dd020f46d0a")
+WORKTREE = Path(__file__).resolve().parents[4]
 OUT_DIR = WORKTREE / "tiledata/dungeon-dots/fantasy_wizard_library"
 
 SHADOW_RGBA = (0x4C, 0x55, 0x7F, 85)

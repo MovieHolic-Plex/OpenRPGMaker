@@ -103,7 +103,17 @@ function plan() {
 
   const syncPath = resolve(ext, SYNC_FILE);
   const baseSha = existsSync(syncPath) ? JSON.parse(readFileSync(syncPath, "utf8")).commit : null;
-  const B = baseSha && hasCommit(mono, baseSha) ? monoTree(baseSha) : null;
+  let B = baseSha && hasCommit(mono, baseSha) ? monoTree(baseSha) : null;
+  if (!B && G.size > 0) {
+    const revs = git(mono, ["log", "-n", "20", "--format=%H", "--", "harness/object-gen-v2"]).trim().split("\n").filter(Boolean);
+    for (const rev of revs) {
+      const H = monoTree(rev);
+      if (H.size === G.size && [...G.entries()].every(([k, v]) => H.get(k) === v)) {
+        B = H;
+        break;
+      }
+    }
+  }
 
   const paths = new Set([...(B ? B.keys() : []), ...M.keys(), ...G.keys()]);
   const toExt = [], toMono = [], conflict = [];
@@ -183,6 +193,13 @@ function main() {
     return 0;
   }
   if (cmd === "import") {
+    const wt = monoWorktreeBlobs();
+    const dirty = P.toMono.filter((p) => wt.get(p) !== P.M.get(p) && wt.get(p) !== P.G.get(p));
+    if (dirty.length) {
+      show(dirty, "모노레포 작업 트리에 미반영 로컬 수정이 있음(충돌 방지)");
+      console.error("멈춤: harness/object-gen-v2/ 에 로컬 수정이 있어 덮어쓰지 않는다");
+      return 2;
+    }
     for (const p of P.toMono) writeFromExt(P, p);
     console.log(`${P.toMono.length}개 파일을 harness/object-gen-v2/ 에 가져왔다.`);
     return 0;

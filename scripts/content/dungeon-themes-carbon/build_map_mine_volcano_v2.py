@@ -30,7 +30,7 @@ from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
 from PIL import Image
 
-ROOT = Path("/home/main/.t3/worktrees/OpenRPGMaker/art-beodeul-objects-tie-4a066dd020f46d0a")
+ROOT = Path(__file__).resolve().parents[3]
 MV_DIR = ROOT / "tiledata/dungeon-themes-carbon/mine_volcano"
 OBJ_DIR = MV_DIR / "objects"
 

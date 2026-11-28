@@ -25,7 +25,7 @@ import math
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = Path("/home/main/.t3/worktrees/OpenRPGMaker/art-beodeul-objects-tie-4a066dd020f46d0a")
+ROOT = Path(__file__).resolve().parents[4]
 REFS_DIR = ROOT / "tiledata/dungeon-pilot/_dots_kit_refs"
 OLD_DIR = ROOT / "tiledata/dungeon-dots/fantasy_wizard_library"
 PALETTE_PATH = OLD_DIR / "palette_beodeul_library.json"

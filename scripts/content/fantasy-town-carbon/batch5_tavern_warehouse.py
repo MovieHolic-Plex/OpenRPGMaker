@@ -21,7 +21,7 @@ import json
 from pathlib import Path
 from PIL import Image, ImageDraw
 
-ROOT = Path("/home/main/.t3/worktrees/OpenRPGMaker/art-beodeul-objects-tie-4a066dd020f46d0a")
+ROOT = Path(__file__).resolve().parents[3]
 PALETTE_PATH = ROOT / "tiledata/jp-city/fable-city/palette.json"
 OUT_DIR = ROOT / "tiledata/fantasy-town-carbon/buildings"
 PREVIEW_PATH = ROOT / "tiledata/fantasy-town-carbon/preview_batch5.png"

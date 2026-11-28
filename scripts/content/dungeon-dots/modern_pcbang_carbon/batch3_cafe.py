@@ -18,7 +18,7 @@ import os
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = Path("/home/main/.t3/worktrees/OpenRPGMaker/art-beodeul-objects-tie-4a066dd020f46d0a")
+ROOT = Path(__file__).resolve().parents[4]
 REFS_DIR = ROOT / "tiledata/dungeon-pilot/_dots_kit_refs"
 PALETTE_PATH = REFS_DIR / "modern_palette_v3.json"
 CHAR_REF_PATH = REFS_DIR / "ref_mod1_char.png"

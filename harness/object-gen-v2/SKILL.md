@@ -42,7 +42,7 @@ Give each Carbon Medium (`thought_level: medium`) worker:
 object-gen-v2 verify <pieces_dir> --palette palettes/fable-city.json
 
 # Generate 4x contact sheets (20 sprites per sheet) + optional Before/After HTML
-object-gen-v2 sheet <pieces_dir> --out <qa_dir> [--before-dir <old_x1_dir>] [--spec <spec.json>]
+object-gen-v2 sheet <pieces_dir> --out <qa_dir> [--html] [--before-dir <old_x1_dir>]
 
 # Pack approved pieces into an OpenRPGMaker oprn-store-pack/1 folder
 object-gen-v2 pack <spec.json> --out <pack_dir>

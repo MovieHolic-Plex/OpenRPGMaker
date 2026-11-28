@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Callable, Dict, List, Tuple
 from PIL import Image, ImageDraw, ImageFont
 
-REPO_ROOT = Path("/home/main/.t3/worktrees/OpenRPGMaker/art-beodeul-objects-tie-4a066dd020f46d0a")
+REPO_ROOT = Path(__file__).resolve().parents[4]
 PALETTE_JSON = REPO_ROOT / "tiledata" / "dungeon-pilot" / "_dots_kit_refs" / "modern_palette_v3.json"
 OUT_ROOT = REPO_ROOT / "tiledata" / "dungeon-dots" / "modern_pcbang_carbon"
 TILES_DIR = OUT_ROOT / "tiles"

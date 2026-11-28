@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -82,13 +83,21 @@ def cmd_init_batch(args: argparse.Namespace) -> int:
     if spec_path.exists() and not args.force:
         print(f"Refusing to overwrite existing {spec_path} (pass --force)", file=sys.stderr)
         return 1
+    raw_pal = Path(args.palette)
+    if raw_pal.is_absolute():
+        stored_palette = str(raw_pal)
+    else:
+        cwd_cand = Path.cwd() / raw_pal
+        pkg_cand = Path(__file__).resolve().parents[1] / raw_pal
+        pal_abs = cwd_cand.resolve() if cwd_cand.exists() or not pkg_cand.exists() else pkg_cand.resolve()
+        stored_palette = os.path.relpath(pal_abs, root.resolve()).replace("\\", "/")
     spec = {
         "packId": root.name,
         "title": args.title or root.name,
         "summary": f"Carbon Medium 1-pass 3/4 objects ({root.name})",
         "model": "gemini-4-carbon (thought_level: medium)",
         "license": "CC0",
-        "palette": args.palette,
+        "palette": stored_palette,
         "piecesDir": "pieces",
         "items": [],
     }

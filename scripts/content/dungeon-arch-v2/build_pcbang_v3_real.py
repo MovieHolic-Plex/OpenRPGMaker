@@ -45,7 +45,7 @@ from typing import Callable
 
 from PIL import Image
 
-ROOT = Path("/home/main/.t3/worktrees/OpenRPGMaker/art-beodeul-objects-tie-4a066dd020f46d0a")
+ROOT = Path(__file__).resolve().parents[3]
 PALETTE_PATH = ROOT / "tiledata/dungeon-pilot/_dots_kit_refs/modern_palette_v3.json"
 OUT_DIR = ROOT / "tiledata/dungeon-arch-v2/modern_pcbang_v3"
 OBJ_OUT_DIR = OUT_DIR / "objects"
