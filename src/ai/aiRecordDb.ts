@@ -27,8 +27,8 @@ const memoryTombstones = new Set<string>();
 const tombstoneKey = (id: string, scope: string | null): string => JSON.stringify([scope, id]);
 
 const SUMMARIES = "conversationSummaries", SUMMARY_META = "conversationSummaryMeta";
-/** Bump when the projected summary shape changes; a stale "ready" marker rebuilds once (v3: hasResult, customTitle, changedRegions, databaseTarget). */
-const SUMMARY_PROJECTION_VERSION = 3;
+/** Bump when the projected summary shape changes; a stale "ready" marker rebuilds once (v4: hasResult, resultAt, customTitle, changedRegions, databaseTarget). */
+const SUMMARY_PROJECTION_VERSION = 4;
 interface SummaryValue extends ScopedAiRecordRow { readonly mapIds: readonly string[]; readonly mapAttribution: string }
 interface SummaryRow { id: string; scope: string; orderAt: number; attribution: string; mapOrderKeys: IDBValidKey[]; summary: SummaryValue }
 let summaryProjector: ((row: unknown) => SummaryValue | null) | undefined;

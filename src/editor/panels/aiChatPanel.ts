@@ -1933,14 +1933,21 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
         syncConversationState();
         refreshComposerPlaceholderHook();
       }
-      if (threadEntriesWithPending(holder).length > 0) {
-        persistThread(holder);
-      }
     }
     return panelPendingWork.track((async () => {
-      await renameConversationForScope(id, scope, trimmed);
-      if (!disposed) await aiThreadList().refresh();
-      return true;
+      const renamed = await renameConversationForScope(id, scope, trimmed);
+      if (renamed.ok) {
+        if (!disposed) await aiThreadList().refresh();
+        return true;
+      }
+      if (holder) {
+        if (threadEntriesWithPending(holder).length > 0) {
+          persistThread(holder);
+          if (!disposed) await aiThreadList().refresh();
+        }
+        return true;
+      }
+      return false;
     })());
   };
 
@@ -1977,10 +1984,15 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       }
     }
     return panelPendingWork.track((async () => {
-      await deleteConversationForScope(id, scope);
-      await forgetThreadSeen(scope, id);
-      if (!disposed) await aiThreadList().refresh();
-      return true;
+      try {
+        await deleteConversationForScope(id, scope);
+        await forgetThreadSeen(scope, id);
+        if (!disposed) await aiThreadList().refresh();
+        return true;
+      } catch (error) {
+        console.warn("[aiConversation] 스레드 삭제 실패:", error);
+        return false;
+      }
     })());
   };
 

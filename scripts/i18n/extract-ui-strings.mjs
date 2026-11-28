@@ -32,6 +32,7 @@ const SCAN_ROOTS = [
   "src/player/menuSkins/registry.ts",
   // 화면에 그대로 나가는 문구가 src/ai·src/player 에 있는 파일(조수 탭·제안 카드·맵 성격 사유·런타임 디버그 패널).
   "src/ai/autonomyLevels.ts",
+  "src/ai/liveModelCatalog.ts",
   "src/ai/mapPlacementContext.ts",
   "src/ai/piAgent/teamSpec.ts",
   "src/ai/projectSuggestions.ts",

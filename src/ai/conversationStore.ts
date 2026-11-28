@@ -22,6 +22,7 @@ import {
   storedCustomTitle,
   storedDatabaseTarget,
   storedHomeMapId,
+  storedResultAt,
   type ConversationChangedRegion,
   type ConversationDatabaseTarget,
   type ConversationMapIndex,
@@ -295,6 +296,13 @@ function sameStoredValue(left: unknown, right: unknown): boolean {
     && sameStoredValue(Reflect.get(left, key), Reflect.get(right, key)));
 }
 
+function resultEntries(entries: readonly AuditEntry[]): AuditEntry[] {
+  return entries.filter((entry) =>
+    (entry.kind === "assistant" && entry.text.trim().length > 0)
+    || (entry.kind === "tool" && entry.ok),
+  );
+}
+
 async function persistLocalConversation(record: ConversationRecord & { mapIndex: ConversationMapIndex }, options: {
   readonly requireCurrent?: () => void; readonly replaceEqual?: boolean; readonly recoveryBaseline?: ConversationRecord | null;
 } = {}) {
@@ -308,13 +316,21 @@ async function persistLocalConversation(record: ConversationRecord & { mapIndex:
     // 이미 저장된 집 맵이 이긴다 — 뒤 저장의 entries 가 접혀 첫 발화가 바뀌어도 스레드는 제자리에 있다.
     const priorHome = storedHomeMapId(prior);
     const homeMapId = priorHome !== undefined ? priorHome : storedHomeMapId(record.mapIndex);
-    const customTitle = storedCustomTitle(record.mapIndex) ?? storedCustomTitle(prior);
+    // 다른 창이 renameConversationForScope 로 먼저 저장한 제목이 옛 메모리 holder 의 재저장에 덮이지 않게 한다.
+    const customTitle = storedCustomTitle(prior) ?? storedCustomTitle(record.mapIndex);
     const priorRegions = storedChangedRegions(prior);
     const nextRegions = storedChangedRegions(record.mapIndex);
     const changedRegions: Readonly<Record<string, ConversationChangedRegion>> | undefined =
       priorRegions || nextRegions ? { ...(priorRegions ?? {}), ...(nextRegions ?? {}) } : undefined;
     const databaseTarget: ConversationDatabaseTarget | undefined =
       storedDatabaseTarget(record.mapIndex) ?? storedDatabaseTarget(prior);
+    const nextResults = resultEntries(record.entries);
+    const priorResults = current ? resultEntries(current.entries) : [];
+    const resultAt: number | undefined = nextResults.length === 0
+      ? undefined
+      : current && priorResults.length > 0 && sameStoredValue(priorResults, nextResults)
+        ? (storedResultAt(prior) ?? current.savedAt)
+        : (storedResultAt(record.mapIndex) ?? record.savedAt);
     const viewedMapIds = [...new Set([...record.mapIndex.viewedMapIds, ...(prior?.viewedMapIds ?? [])])].sort();
     const targetMapIds = [...new Set([...record.mapIndex.targetMapIds, ...(prior?.targetMapIds ?? [])])].sort();
     const mapAttribution = viewedMapIds.length + targetMapIds.length === 0 ? "unknown"
@@ -330,6 +346,7 @@ async function persistLocalConversation(record: ConversationRecord & { mapIndex:
         ...(customTitle === undefined ? {} : { customTitle }),
         ...(changedRegions === undefined ? {} : { changedRegions }),
         ...(databaseTarget === undefined ? {} : { databaseTarget }),
+        ...(resultAt === undefined ? {} : { resultAt }),
       },
     };
   });
@@ -717,6 +734,8 @@ registerConversationSummaryProjector(value => {
   const stored = storedHomeMapId(index);
   const homeMapId = stored !== undefined ? stored : threadHomeMapId(value.entries);
   const customTitle = storedCustomTitle(index);
+  const hasResult = conversationHasResult(value.entries);
+  const resultAt = hasResult ? (storedResultAt(index) ?? value.savedAt) : undefined;
   const summary = toSummary(value);
   return {
     ...summary,
@@ -726,6 +745,7 @@ registerConversationSummaryProjector(value => {
     homeMapId,
     mapIds: [...new Set([...index.viewedMapIds, ...index.targetMapIds])].sort(),
     transcriptCompacted: conversationTranscriptCompacted(value.entries),
-    hasResult: conversationHasResult(value.entries),
+    hasResult,
+    ...(resultAt === undefined ? {} : { resultAt }),
   };
 });

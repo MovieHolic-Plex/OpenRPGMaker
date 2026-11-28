@@ -26,6 +26,8 @@ export interface ConversationMapIndex {
   readonly changedRegions?: Readonly<Record<string, ConversationChangedRegion>>;
   /** 조수가 바꾼 자료집 항목(탭·컬렉션·레코드 id). 「게임 전체」 스레드 클릭 때 해당 줄을 연다. */
   readonly databaseTarget?: ConversationDatabaseTarget;
+  /** 마지막으로 조수 결과(답변·성공 도구)가 추가·변경된 저장 시각. 결과 없는 재저장은 이 값을 바꾸지 않는다. */
+  readonly resultAt?: number;
 }
 
 const isObject = (value: unknown): value is Record<string, unknown> =>
@@ -102,6 +104,12 @@ export function storedDatabaseTarget(index: ConversationMapIndex | undefined): C
     ...(raw.collection?.trim() ? { collection: raw.collection.trim() } : {}),
     ...(raw.recordId?.trim() ? { recordId: raw.recordId.trim() } : {}),
   };
+}
+
+/** 저장된 마지막 결과 시각. 없거나 음수·비유한이면 undefined. */
+export function storedResultAt(index: ConversationMapIndex | undefined): number | undefined {
+  const raw: unknown = index?.resultAt;
+  return typeof raw === "number" && Number.isFinite(raw) && raw >= 0 ? raw : undefined;
 }
 
 const READ_ONLY_TOOL_PREFIXES = ["inspect_", "get_", "list_", "read_", "find_", "query_", "search_", "tile_query", "check_", "verify_"] as const;
@@ -211,6 +219,7 @@ export function indexConversationMaps(entries: readonly AuditEntry[], previous?:
     : undefined;
   const customTitle = storedCustomTitle(previous);
   const databaseTarget = storedDatabaseTarget(previous);
+  const resultAt = storedResultAt(previous);
   return {
     viewedMapIds: [...viewed].sort(),
     targetMapIds: [...targets].sort(),
@@ -218,6 +227,7 @@ export function indexConversationMaps(entries: readonly AuditEntry[], previous?:
     ...(customTitle ? { customTitle } : {}),
     ...(mergedRegions ? { changedRegions: mergedRegions } : {}),
     ...(databaseTarget ? { databaseTarget } : {}),
+    ...(resultAt === undefined ? {} : { resultAt }),
   };
 }
 

@@ -179,10 +179,27 @@ export function markThreadSeen(scope: string | null, threadId: string, seenAt = 
 export function forgetThreadSeen(scope: string | null, threadId: string): Promise<void> {
   if (!scope || !threadId) return Promise.resolve();
   const cache = scopeCache.get(scope);
-  if (!cache || !(threadId in cache.threads)) return Promise.resolve();
-  delete cache.threads[threadId];
-  emit();
-  return pendingWork.track(persistScope(scope).catch(() => undefined));
+  if (cache && threadId in cache.threads) {
+    delete cache.threads[threadId];
+    emit();
+  }
+  const epoch = cacheEpoch;
+  return pendingWork.track(
+    mutateAiRecord(STORE, rowIdFor(scope), (current) => {
+      if (epoch !== cacheEpoch) return undefined;
+      const stored = sanitizeRow(current);
+      mergeIntoCache(scope, stored);
+      const merged = getOrCreateCache(scope);
+      delete merged.threads[threadId];
+      const next: ScopeSeenRow = {
+        id: rowIdFor(scope),
+        scope,
+        threads: { ...merged.threads },
+        maps: { ...merged.maps },
+      };
+      return next;
+    }).then(() => undefined, () => undefined),
+  );
 }
 
 /** 사용자가 이 맵을 열어 보았음을 기록한다. */
@@ -250,12 +267,13 @@ export function recordAiMapTouches(
 /** 스레드 한 줄의 「새로」·「바뀜」 판정(순수 조회). */
 export function threadFreshnessFor(
   scope: string | null,
-  summary: { readonly id: string; readonly savedAt: number; readonly hasResult?: boolean },
+  summary: { readonly id: string; readonly savedAt: number; readonly resultAt?: number; readonly hasResult?: boolean },
 ): ThreadFreshness | undefined {
   if (!scope || !summary.hasResult) return undefined;
   const seenAt = scopeCache.get(scope)?.threads[summary.id];
   if (seenAt === undefined) return "new";
-  if (summary.savedAt > seenAt) return "changed";
+  const resultAt = summary.resultAt ?? summary.savedAt;
+  if (resultAt > seenAt) return "changed";
   return undefined;
 }
 
