@@ -6,6 +6,50 @@
 
 <!-- releases -->
 
+## 0.434.0 — 2026-11-28
+
+### 주요 변경
+
+- **update** — 밀린 여러 버전의 변경 내역을 버전별로 모아 업데이트 대화상자에 표시 (#5395) (`eda5a71`)
+
+### 기능
+
+- **update** — 밀린 여러 버전의 변경 내역을 버전별로 모아 업데이트 대화상자에 표시 (#5395) (`eda5a71`)
+
+## 0.433.0 — 2026-11-28
+
+### 주요 변경
+
+- **charsets** — FantasyPeople 200종 기본 세트 편입 · RefmapDoll 전량 제거 · easyrpg-charset 하네스/스킬 등록 (#5386) (`0ca892e`)
+- **tilesets** — bake Wave 6 41 modern_campus Carbon Medium remakes (60/60 complete) (#5392) (`9cb416c`)
+- **ai** — 조수 스레드 기반 — 집 맵·결과 귀속·스레드 id·목록 저장소 (#5393) (`64a3964`)
+
+### 기능
+
+- **charsets** — FantasyPeople 200종 기본 세트 편입 · RefmapDoll 전량 제거 · easyrpg-charset 하네스/스킬 등록 (#5386) (`0ca892e`)
+- **tilesets** — bake Wave 6 41 modern_campus Carbon Medium remakes (60/60 complete) (#5392) (`9cb416c`)
+- **ai** — 조수 스레드 기반 — 집 맵·결과 귀속·스레드 id·목록 저장소 (#5393) (`64a3964`)
+
+## 0.432.0 — 2026-11-28
+
+### 주요 변경
+
+- **tilesets** — bake 11 modern_campus Carbon Medium remakes (Wave 5 + 1-pass 6-pack) (#5388) (`489bc0c`)
+
+### 기능
+
+- **tilesets** — bake 11 modern_campus Carbon Medium remakes (Wave 5 + 1-pass 6-pack) (#5388) (`489bc0c`)
+
+## 0.431.0 — 2026-11-28
+
+### 주요 변경
+
+- **ui** — 화면 오른쪽 아래에 앱 버전을 작게 항상 표시 (#5387) (`c863ddd`)
+
+### 기능
+
+- **ui** — 화면 오른쪽 아래에 앱 버전을 작게 항상 표시 (#5387) (`c863ddd`)
+
 ## 0.430.1 — 2026-11-28
 
 ### 주요 변경
