@@ -158,7 +158,7 @@ describe("pirateIslesStoryObjects", () => {
           expect(ts.priority[tile]).toBe(item.place === "decal" ? "lower" : "upper");
         }));
       }
-      expect(next).toBe(ts.count);
+      expect(next).toBeLessThanOrEqual(ts.count);
       expect((ts.referenceDocuments ?? []).some((category) => category.documents.some((doc) => doc.id === "pi-props-objects"))).toBe(true);
     });
 

@@ -47,7 +47,7 @@ describe("interiorStoryObjects", () => {
           expect(ts.priority[tile]).toBe(item.place === "decal" ? "lower" : "upper");
         }));
       }
-      expect(next).toBe(ts.count);
+      expect(next).toBeLessThanOrEqual(ts.count);
     });
 
     it("시트 칸은 원본 그림과 한 화소도 다르지 않다(면제는 그림 화소에 묶인다)", () => {

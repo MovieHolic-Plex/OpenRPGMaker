@@ -54,11 +54,11 @@ BUNDLES = {
 ITEMS = [
     # sf_station (+3)
     ("sf_station", "sf-ogv2-stasis-pod", "tiledata/special-ogv2/pieces/sp-ogv2-sf-stasis-pod.png",
-     "tall_furniture", 2, 3, False, "SF 생체 배양 크라이오 포드", "청록 생체 배양액과 바이탈 모니터를 갖춘 크라이오 포드.", ["sf", "연구소", "배양포드", "크라이오"]),
+     "tall_furniture", 2, 3, False, "우주정거장 생체 배양 크라이오 포드", "청록 생체 배양액과 바이탈 모니터를 갖춘 크라이오 포드.", ["sf", "연구소", "배양포드", "크라이오"]),
     ("sf_station", "sf-ogv2-holo-console", "tiledata/special-ogv2/pieces/sp-ogv2-sf-holo-console.png",
-     "low_furniture", 3, 2, False, "SF 홀로그램 작전 콘솔", "성계 궤도 홀로그램이 투사되는 함교 지휘 콘솔.", ["sf", "함교", "홀로그램", "콘솔", "제어반"]),
+     "low_furniture", 3, 2, False, "우주정거장 홀로그램 작전 콘솔", "성계 궤도 홀로그램이 투사되는 함교 지휘 콘솔.", ["sf", "함교", "홀로그램", "콘솔", "제어반"]),
     ("sf_station", "sf-ogv2-reactor-core", "tiledata/special-ogv2/pieces/sp-ogv2-sf-reactor-core.png",
-     "structure", 3, 3, False, "SF 플라즈마 발전 코어", "안전 난간과 고에너지 코어를 갖춘 플라즈마 반응로.", ["sf", "발전기", "플라즈마", "코어", "기관실"]),
+     "structure", 3, 3, False, "우주정거장 플라즈마 발전 코어", "안전 난간과 고에너지 코어를 갖춘 플라즈마 반응로.", ["sf", "발전기", "플라즈마", "코어", "기관실"]),
     # wasteland_ruins (+1)
     ("wasteland_ruins", "wl-ogv2-scrap-generator", "tiledata/genre-boost-ogv2/pieces/wr-ogv2-scrap-generator.png",
      "low_furniture", 3, 3, False, "폐허 수제 디젤 발전기 & 드럼통", "녹슨 배기관과 연료 드럼통이 연결된 황무지 비상 발전기.", ["wasteland", "폐허", "발전기", "드럼통"]),
