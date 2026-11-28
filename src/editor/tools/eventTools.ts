@@ -87,7 +87,7 @@ import { declareReferencedFlags, declaredFlagsWarning, ensureNamedSwitch, ensure
 import { buildFieldMonsterEvent } from "@/project/fieldMonsterTemplate";
 import { inMapBounds, requireMap, type Point } from "./mapHelpers";
 import { SHARED_OBJECT_TOOLS, prepareSharedObject } from "./sharedObjectTools";
-import { ToolError, type SimplePage, type ToolDefinition, type ToolExecResult } from "./types";
+import { activeToolLockRegion, ToolError, type SimplePage, type ToolDefinition, type ToolExecResult } from "./types";
 import { isFlushPassable, snapFlushToWall } from "./wallFlush";
 import { movementKeyProblems, movementKeyRejectMessage, pageKeyFindings, pageKeyRejectMessage, pageKeyWarning } from "./eventPageKeys";
 import { CHANGE_TILE_USAGE, changeTileProblems, collectChangeTileCommands } from "@/project/changeTileValidation";
@@ -1035,6 +1035,9 @@ export function resolveEventPlacement(
     readonly code: string;
   },
 ): { x: number; y: number; adjusted: boolean } {
+  const lock = activeToolLockRegion(project);
+  const inLock = (cx: number, cy: number): boolean =>
+    !lock || lock.mapId !== map.id || (cx >= lock.x && cy >= lock.y && cx < lock.x + lock.width && cy < lock.y + lock.height);
   const mustStandOnPassable = options.kind === "character" || options.steppable === true;
   // Existing-event moves must validate the whole body against the CURRENT draft.
   // A preceding move in the same assistant batch may have consumed this advice.
@@ -1043,6 +1046,7 @@ export function resolveEventPlacement(
     for (let radius = 0; radius <= 3; radius++) {
       for (let dy = -radius; dy <= radius; dy++) for (let dx = -radius; dx <= radius; dx++) {
         if (Math.max(Math.abs(dx), Math.abs(dy)) !== radius) continue;
+        if (!inLock(x + dx, y + dy)) continue;
         const moved = { ...options.event, x: x + dx, y: y + dy };
         if (!analysis.validDestination(moved, mustStandOnPassable, options.from)) continue;
         return { x: moved.x, y: moved.y, adjusted: radius !== 0 };
@@ -2491,6 +2495,9 @@ function nearestPassableCellWhere(
   const totalWalkableEstimate = map.width * map.height > 25 ? 5 : 1;
   // 차도·선로 칸(칩셋 이름표·태그) — 사람은 그 한가운데 서서 말하지 않는다(2026-10-25 사용자 규칙, 시타마치 판정).
   const lanes = laneCells(project, map);
+  const lock = activeToolLockRegion(project);
+  const inLock = (cx: number, cy: number): boolean =>
+    !lock || lock.mapId !== map.id || (cx >= lock.x && cy >= lock.y && cx < lock.x + lock.width && cy < lock.y + lock.height);
   const searchRadius = Math.max(maxRadius, 5);
   const candidates: Point[] = [];
   for (let radius = 0; radius <= searchRadius; radius += 1) {
@@ -2500,7 +2507,7 @@ function nearestPassableCellWhere(
         if (Math.max(Math.abs(dx), Math.abs(dy)) !== radius) continue;
         const cx = x + dx;
         const cy = y + dy;
-        if (!inMapBounds(map, cx, cy)) continue;
+        if (!inMapBounds(map, cx, cy) || !inLock(cx, cy)) continue;
         if (occupied.has(`${cx},${cy}`)) continue;
         if (!isPassable(project, map, cx, cy)) continue;
         if (componentSize(cx, cy) < totalWalkableEstimate) continue;
@@ -2525,7 +2532,7 @@ function nearestPassableCellWhere(
         if (Math.max(Math.abs(dx), Math.abs(dy)) !== radius) continue;
         const cx = x + dx;
         const cy = y + dy;
-        if (!inMapBounds(map, cx, cy)) continue;
+        if (!inMapBounds(map, cx, cy) || !inLock(cx, cy)) continue;
         if (occupied.has(`${cx},${cy}`)) continue;
         if (!isPassable(project, map, cx, cy)) continue;
         if (!talkable(cx, cy)) continue;

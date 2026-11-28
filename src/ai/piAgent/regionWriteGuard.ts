@@ -100,27 +100,113 @@ function outsideEventChanges(before: GameMap, after: GameMap, region: MapRunLock
   return bad;
 }
 
+function leadsToTargets(value: unknown, targets: ReadonlySet<string>): boolean {
+  if (Array.isArray(value)) return value.some((item) => leadsToTargets(item, targets));
+  if (!value || typeof value !== "object") return false;
+  const record = value as Record<string, unknown>;
+  if (typeof record.mapId === "string" && targets.has(record.mapId)
+    && (record.kind === "transfer" || record.kind === "timeGate" || "toX" in record || "x" in record)) {
+    return true;
+  }
+  return Object.values(record).some((item) => leadsToTargets(item, targets));
+}
+
+function isAllowedReturnDoorOnlyChange(prev: GameMap, next: GameMap, allowedTargets: ReadonlySet<string>): boolean {
+  const { events: prevEvents, ...prevRest } = prev;
+  const { events: nextEvents, ...nextRest } = next;
+  if (!jsonEqual(prevRest, nextRest)) return false;
+  if (nextEvents.length < prevEvents.length) return false;
+  const prevById = new Map(prevEvents.map((ev) => [ev.id, ev]));
+  for (const [id, oldEv] of prevById) {
+    const curEv = nextEvents.find((ev) => ev.id === id);
+    if (!curEv || !jsonEqual(oldEv, curEv)) return false;
+  }
+  const added = nextEvents.filter((ev) => !prevById.has(ev.id));
+  return added.length > 0 && added.every((ev) => leadsToTargets(ev.pages ?? ev.commands, allowedTargets));
+}
+
+function sameTilesetImage(
+  a: NonNullable<Project["tilesets"][string]>["image"],
+  b: NonNullable<Project["tilesets"][string]>["image"],
+): boolean {
+  if (a === b) return true;
+  if (a.type !== b.type) return false;
+  const ar = a as unknown as Record<string, unknown>;
+  const br = b as unknown as Record<string, unknown>;
+  return ar.id === br.id && ar.assetId === br.assetId && ar.dataUrl === br.dataUrl && ar.url === br.url;
+}
+
+function isAdditiveTilesetExtension(
+  prevTs: NonNullable<Project["tilesets"][string]>,
+  nextTs: NonNullable<Project["tilesets"][string]>,
+): boolean {
+  if (prevTs === nextTs) return true;
+  if (prevTs.id !== nextTs.id || prevTs.name !== nextTs.name || prevTs.tileSize !== nextTs.tileSize || prevTs.tilesPerRow !== nextTs.tilesPerRow) return false;
+  if (!sameTilesetImage(prevTs.image, nextTs.image)) return false;
+  if (nextTs.count < prevTs.count) return false;
+  const n = prevTs.count;
+  if (prevTs.passability !== nextTs.passability) {
+    for (let i = 0; i < n; i += 1) {
+      const pa = prevTs.passability[i];
+      const pb = nextTs.passability[i];
+      if (pa === pb) continue;
+      if (!pa || !pb || pa.up !== pb.up || pa.down !== pb.down || pa.left !== pb.left || pa.right !== pb.right) return false;
+    }
+  }
+  if (prevTs.priority !== nextTs.priority) {
+    for (let i = 0; i < n; i += 1) {
+      if (prevTs.priority[i] !== nextTs.priority[i]) return false;
+    }
+  }
+  if (prevTs.terrain !== nextTs.terrain) {
+    for (let i = 0; i < n; i += 1) {
+      if (prevTs.terrain[i] !== nextTs.terrain[i]) return false;
+    }
+  }
+  if ((prevTs.look || nextTs.look) && !jsonEqual(prevTs.look, nextTs.look)) return false;
+  if (prevTs.autotileGroups !== nextTs.autotileGroups && !jsonEqual(prevTs.autotileGroups, nextTs.autotileGroups)) return false;
+  const prevGrafts = prevTs.tileGrafts ?? [];
+  const nextGrafts = nextTs.tileGrafts ?? [];
+  if (nextGrafts.length < prevGrafts.length) return false;
+  for (const g of prevGrafts) {
+    const match = nextGrafts.find((ng) => ng.targetTile === g.targetTile);
+    if (!match || !jsonEqual(g, match)) return false;
+  }
+  return true;
+}
+
 /**
  * 드래그 영역으로 잠근 실행이 자기 영역 밖의 맵·칸·이벤트를 고쳤는지 검사한다.
  * 같은 맵의 겹치지 않는 영역끼리 병렬 실행할 때 다른 영역을 침범하지 않도록 쓰기 경로에서 강제한다.
+ * 단, 실내·던전 새 자식 맵 생성, 타일셋 끝 슬롯 이식(간판·수관 등), 대상 맵으로 돌아오는 왕복 문 추가는 허용한다.
  */
 export function findRegionWriteViolation(
   before: Project,
   after: Project,
   region: MapRunLockRegion,
   toolName: string,
+  turnStartMapIds?: ReadonlySet<string>,
 ): RegionWriteViolation | null {
   if (before === after) return null;
   const rectText = `(${region.x},${region.y} ${region.width}×${region.height})`;
 
-  // 1. 다른 기존 맵 수정·삭제 차단 (단일 맵 영역 락은 다른 맵을 잠그지 않는다).
+  const createdMapIds = Object.keys(after.maps).filter((id) =>
+    !(id in before.maps) || (turnStartMapIds !== undefined && !turnStartMapIds.has(id)),
+  );
+  const createdSet = new Set<string>(createdMapIds);
+  const allowedDoorTargets = new Set<string>([region.mapId, ...createdMapIds]);
+
+  // 1. 다른 기존 맵 수정·삭제 차단 (이번 드래그 턴에 새로 만든 실내·던전 자식 맵 편집 및 왕복 복귀 문 이벤트 추가만 허용).
   const otherMapIds = new Set([...Object.keys(before.maps), ...Object.keys(after.maps)]);
   const touchedOtherMaps: string[] = [];
   for (const mapId of otherMapIds) {
     if (mapId === region.mapId) continue;
+    if (createdSet.has(mapId)) continue;
     const prev = before.maps[mapId];
     const next = after.maps[mapId];
     if (prev === next) continue;
+    if (!prev && next) continue;
+    if (prev && next && isAllowedReturnDoorOnlyChange(prev, next, allowedDoorTargets)) continue;
     if (!jsonEqual(prev, next)) touchedOtherMaps.push(`${prev?.name ?? next?.name ?? mapId}(${mapId})`);
   }
   if (touchedOtherMaps.length > 0) {
@@ -130,7 +216,7 @@ export function findRegionWriteViolation(
     };
   }
 
-  // 2. 기존 맵이 참조하는 공유 타일셋 정의 변경·삭제 차단 (새 타일셋 추가는 허용).
+  // 2. 기존 맵이 참조하는 공유 타일셋 파괴적 변경·삭제 차단 (새 타일셋 추가 및 끝 슬롯 이식 추가는 허용).
   if (before.tilesets !== after.tilesets) {
     const referencedTilesetIds = new Set(Object.values(before.maps).map((map) => map.tilesetId));
     for (const tilesetId of referencedTilesetIds) {
@@ -138,7 +224,7 @@ export function findRegionWriteViolation(
       if (!prevTs) continue;
       const nextTs = after.tilesets[tilesetId];
       if (prevTs === nextTs) continue;
-      if (!nextTs || !jsonEqual(prevTs, nextTs)) {
+      if (!nextTs || !isAdditiveTilesetExtension(prevTs, nextTs)) {
         return {
           ok: false,
           summary: `${toolName} 호출을 되돌렸습니다: 드래그 영역 작업 중 공유 타일셋 '${tilesetId}' 정의를 변경하거나 삭제할 수 없습니다.`,

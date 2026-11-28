@@ -10,6 +10,7 @@ import type { SelectionZoneContext } from "./selectionIntentRank";
 export type DirectArchetypeCategory = "decor" | "nature" | "scene";
 
 export type DirectArchetypeId =
+  | "building_place"
   | "polish"
   | "street"
   | "market"
@@ -42,6 +43,20 @@ export const DIRECT_ARCHETYPE_CATEGORIES: readonly { readonly id: "rec" | Direct
 ] as const;
 
 export const DIRECT_ARCHETYPES: readonly DirectArchetypeDef[] = [
+  {
+    id: "building_place",
+    category: "decor",
+    icon: "🏠",
+    label: "시설·건물 시공",
+    summary: "상점·여관·집·입구 + 실내 연결",
+    memoPlaceholder: "예: 초보 모험가용 무기점, 외관·실내·주인까지 한 번에",
+    tools: ["build_region_place", "set_shop_stock", "get_database_records"],
+    specLines: [
+      "역할: 선택 영역 안에 건물 외관(상점·무기점·대장간·여관·집·예배당·빵집·약방·던전/동굴 입구 등)을 세우고 내부 맵·양방향 문·주인 NPC까지 원자적으로 연결한다(build_region_place).",
+      "필수 구성: 구역 면적과 주변 길 동선에 맞춰 출입구가 막히지 않게 배치하며, 상점·여관이면 현재 진행도에 맞는 실제 품목·숙박가를 연결한다.",
+      "보존: 선택 영역 밖 타일·이벤트와 기존 지형 높이·경사로·수심은 건드리지 않는다.",
+    ],
+  },
   {
     id: "polish",
     category: "decor",
@@ -237,31 +252,31 @@ export function recommendedDirectArchetypes(zone: SelectionZoneContext | null): 
   if (WATER_HINT_RE.test(label) || waterTotal >= 3 || (zone?.metrics.waterRatio ?? 0) >= 0.35) {
     order = [
       "waterfront", "polish", "lighting", "farm_forage",
-      "nature_detail", "street", "camp_ruin", "path_road",
+      "building_place", "nature_detail", "street", "camp_ruin", "path_road",
       "market", "interactive_props", "puzzle_gimmick", "interior_furnish",
     ];
   } else if (zone?.mapRole === "interior") {
     order = [
       "interior_furnish", "interactive_props", "lighting", "polish",
       "puzzle_gimmick", "market", "street", "camp_ruin",
-      "nature_detail", "path_road", "waterfront", "farm_forage",
+      "nature_detail", "path_road", "waterfront", "farm_forage", "building_place",
     ];
   } else if (zone?.mapRole === "dungeon" || DANGER_HINT_RE.test(label)) {
     order = [
       "puzzle_gimmick", "lighting", "camp_ruin", "interactive_props",
-      "nature_detail", "polish", "path_road", "waterfront",
+      "building_place", "nature_detail", "polish", "path_road", "waterfront",
       "farm_forage", "street", "market", "interior_furnish",
     ];
   } else if (FOREST_HINT_RE.test(label) || forestTotal >= 3 || zone?.mapRole === "field") {
     order = [
-      "nature_detail", "camp_ruin", "path_road", "polish",
-      "farm_forage", "interactive_props", "lighting", "puzzle_gimmick",
+      "nature_detail", "camp_ruin", "path_road", "building_place",
+      "polish", "farm_forage", "interactive_props", "lighting", "puzzle_gimmick",
       "waterfront", "street", "market", "interior_furnish",
     ];
   } else {
     order = [
-      "street", "market", "polish", "lighting",
-      "interactive_props", "path_road", "nature_detail", "camp_ruin",
+      "street", "building_place", "market", "polish",
+      "lighting", "interactive_props", "path_road", "nature_detail", "camp_ruin",
       "waterfront", "farm_forage", "puzzle_gimmick", "interior_furnish",
     ];
   }

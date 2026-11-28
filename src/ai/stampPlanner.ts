@@ -2181,19 +2181,19 @@ const EXTENDED_TOOL_MATCHERS: readonly { readonly tool: StampTool; readonly re: 
   { tool: "set_mood_weather", re: /(?:석양|노을|야경|밤하늘|새벽\s*안개|비\s*내리는\s*밤|눈\s*내리는\s*밤|조명과\s*날씨)(?:으로|로)?\s*(?:분위기|조명|날씨|바꿔|연출|맞춰)/u },
 ];
 
-const STANDARD_EQUIVALENTS: Readonly<Partial<Record<StampTool, readonly StampTool[]>>> = {
-  place_bridge: ["place_object", "stamp_object", "fill_region", "paint_tiles"],
-  build_market_bazaar: ["place_object", "stamp_object", "place_props"],
-  build_harbor_dock: ["place_object", "stamp_object", "fill_region"],
-  build_farm_ranch: ["fill_region", "place_object", "stamp_object", "place_props"],
-  place_inn: ["place_house", "place_terrain_house", "place_npc"],
-  place_church_healer: ["place_house", "place_terrain_house", "place_npc", "place_savepoint"],
-  place_guild_board: ["place_object", "stamp_object", "place_npc"],
-  place_camp_rest: ["place_object", "stamp_object", "place_props"],
-  repeat_line_or_grid: ["place_object", "stamp_object", "place_props", "paint_tiles"],
-  enclose_with_wall: ["build_wall", "place_object", "stamp_object"],
-  auto_connect_roads: ["paint_road", "fill_region", "paint_tiles"],
-  populate_crowd: ["place_npc", "make_villager"],
+const STANDARD_EQUIVALENT_GROUPS: Readonly<Partial<Record<StampTool, readonly (readonly StampTool[])[]>>> = {
+  place_bridge: [["place_object", "stamp_object", "fill_region", "paint_tiles"]],
+  build_market_bazaar: [["place_object", "stamp_object", "place_props"]],
+  build_harbor_dock: [["place_object", "stamp_object", "fill_region"]],
+  build_farm_ranch: [["fill_region", "place_object", "stamp_object", "place_props"]],
+  place_inn: [["place_house", "place_terrain_house"], ["place_npc"]],
+  place_church_healer: [["place_house", "place_terrain_house"], ["place_npc", "place_savepoint"]],
+  place_guild_board: [["place_object", "stamp_object"], ["place_npc"]],
+  place_camp_rest: [["place_object", "stamp_object", "place_props"]],
+  repeat_line_or_grid: [["place_object", "stamp_object", "place_props", "paint_tiles"]],
+  enclose_with_wall: [["build_wall", "place_object", "stamp_object"]],
+  auto_connect_roads: [["paint_road", "fill_region", "paint_tiles"]],
+  populate_crowd: [["place_npc", "make_villager"]],
 };
 
 export function extractCompoundFollowUpGoals(
@@ -2206,9 +2206,9 @@ export function extractCompoundFollowUpGoals(
   const matched: { tool: StampTool; label: string }[] = [];
   for (const m of rawMatches) {
     if (used.has(m.tool)) continue;
-    const eq = STANDARD_EQUIVALENTS[m.tool];
-    // 단일 목표 문장에서 1턴이 이미 동등 표준 도구로 배치를 마쳤으면 2턴 중복 LLM 호출을 막는다.
-    if (!isCompoundSentence && turn1Steps.length > 0 && eq?.some((t) => used.has(t))) continue;
+    const eqGroups = STANDARD_EQUIVALENT_GROUPS[m.tool];
+    // 단일 목표 문장에서 1턴이 이미 동등 표준 도구 묶음(복합 목표는 모든 필수 구성요소)을 다 마쳤으면 2턴 중복 LLM 호출을 막는다.
+    if (!isCompoundSentence && turn1Steps.length > 0 && eqGroups?.every((group) => group.some((t) => used.has(t)))) continue;
     matched.push({ tool: m.tool, label: TOOL_KO[m.tool] });
   }
   return matched;

@@ -225,7 +225,7 @@ const BEODEUL_ONLY_TOOLS: ReadonlySet<string> = new Set(["author_forest_route"])
 
 /** 작은 일의 처음 싣는 도구 글자 상한 — load_tools 설명(약 5천 자)을 더해 4만 자 안에 든다. */
 const SMALL_TOOL_CHARS = 34_000;
-const FAST_REGION_TOOL_CHARS = 44_000;
+const FAST_REGION_TOOL_CHARS = 58_000;
 const REGION_RECIPE_UP_FRONT: readonly string[] = [
   "build_region_place", "set_shop_stock", "build_hand_interior_room", "list_spatial_designs", "stamp_object",
   "place_npc", "add_people", "get_database_records", "inspect", "ask_user",
@@ -238,6 +238,29 @@ const REGION_DIRECT_UP_FRONT: readonly string[] = [
 function parseArchetypeRecommendedTools(task: string): string[] {
   const m = /\(권장 도구:\s*([^)\n]+)\)/u.exec(task);
   return m ? m[1]!.split(",").map((s) => s.trim()).filter(Boolean) : [];
+}
+/** 드래그 선택 영역 자유 지시의 JRPG 핵심 의도 도구 — load_tools 왕복 0회로 첫 턴부터 바로 쓸 수 있게 앞순위로 싣는다. */
+function regionIntentTools(task: string): string[] {
+  const out: string[] = [];
+  if (/퀘스트|의뢰|부탁|심부름|토벌|quest/iu.test(task)) {
+    out.push("create_quest", "declare_story_flag", "place_npc", "upsert_event");
+  }
+  if (/상자|보물|아이템|장비|무기|방패|갑옷|포션|회복약|상점|팔게|chest|loot|weapon|armor|item|shop/iu.test(task)) {
+    out.push("place_chest", "upsert_equipment", "upsert_item", "set_shop_stock");
+  }
+  if (/몬스터|슬라임|고블린|적\b|사냥터|전투|보스|무리|조우|밸런스|monster|enemy|troop|hunt|boss|battle/iu.test(task)) {
+    out.push("make_hunting_ground", "place_field_enemy", "place_battle_blocker", "upsert_enemy", "upsert_troop", "simulate_battle", "upsert_event");
+  }
+  if (/엔딩|결말|클리어|평화|타이틀|제목|ending|clear|title/iu.test(task)) {
+    out.push("define_ending", "list_endings", "set_title_screen", "upsert_event");
+  }
+  if (/시작\s*(?:지점|위치|곳|장소)|소지품|초기\s*(?:골드|돈|아이템)|동료|합류|영입|파티|start|companion|ally|party/iu.test(task)) {
+    out.push("set_start_position", "set_session_start", "add_companion", "upsert_actor", "set_party");
+  }
+  if (/레버|퍼즐|기믹|스위치|발판|자물쇠|암호|비밀|함정|세이브|저장|문\s*(?:열|잠|연결)|이동|lever|puzzle|save|trap|door/iu.test(task)) {
+    out.push("author_map_puzzle", "list_puzzle_presets", "place_trap", "place_savepoint", "lock_door", "create_transfer_pair");
+  }
+  return out;
 }
 /** 앞(급한 것)부터 상한 안에 드는 도구 이름 — 안 드는 것은 건너뛰고 필요할 때 싣는다. */
 function withinSmallBudget(ordered: readonly PiToolShape[], maxChars = SMALL_TOOL_CHARS): Set<string> {
@@ -286,9 +309,13 @@ export function exposeV2Tools(env: PiAssistantV2Env, allTools: readonly PiToolSh
   const placeLazy = lean || composedWorld || fastRegion;
   // 선택 영역 직행 턴: load_tools + call_tool 왕복을 없애기 위해 권장 도구·영역 시공 도구를 처음부터 바로 싣고 전체 맵 재작성 동사(make_place·write_blueprint)는 뒤로 뺀다.
   const regionNames = fastRegion
-    ? [...new Set(task.includes(REGION_PLACE_NOTE_MARK)
-      ? REGION_RECIPE_UP_FRONT
-      : [...parseArchetypeRecommendedTools(task), ...REGION_DIRECT_UP_FRONT, ...intent.smallTools])]
+    ? [...new Set([
+      ...parseArchetypeRecommendedTools(task),
+      ...(task.includes(REGION_PLACE_NOTE_MARK) ? REGION_RECIPE_UP_FRONT : []),
+      ...regionIntentTools(task),
+      ...intent.smallTools,
+      ...(task.includes(REGION_PLACE_NOTE_MARK) ? [] : REGION_DIRECT_UP_FRONT),
+    ])]
     : undefined;
   // 작은 일(고치기·질문·게임 하나를 잇지 않는 이어 하기): 그 일이 쓸 도구만 처음부터 싣는다(request/topics.ts smallJobTools). 청사진·장소 짓기·오프닝·엔딩 도구는 필요할 때.
   // 실측(2026-11-11): 「이 NPC를 두 칸 왼쪽으로 옮겨 줘」에 도구 43개·9.7만 자가 처음부터 실렸고 첫 도구가 write_blueprint 였다.

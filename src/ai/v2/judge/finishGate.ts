@@ -77,7 +77,10 @@ function gameFindings(before: Project, after: Project, task: string, writes?: St
  * 완료를 막지 않는다(2026-10-30 omo-loop-1030: 버들마을 출입구 그림 없음이 세 장면 모두 할 일이 됐다).
  */
 export function v2BaselineGameKeys(project: Project, task: string): Set<string> {
-  return new Set([...gameFindings(project, project, task), ...autoPlayFindings(project, task)].map(textKey));
+  const baselineGame = gameFindings(project, project, task).filter(
+    (f) => !(f.judge === "game" && /^\[게임 검사 [^\]]+\] 요청(?:에|은)(?=\s)/u.test(f.ko)),
+  );
+  return new Set([...baselineGame, ...autoPlayFindings(project, task)].map(textKey));
 }
 
 /** 끝까지 플레이되는가(2026-11-09 assistant-reward 기준선: 몬스터 수집 두 판이 «완료»인데 엔딩까지 걸어갈 길이 없었다) — 게임을 만드는 요청만. 열쇠는 막힌 실행·단계마다 하나다. */

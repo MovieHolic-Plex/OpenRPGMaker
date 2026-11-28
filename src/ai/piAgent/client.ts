@@ -295,11 +295,13 @@ export async function runPiAgentViaCompanion(request: PiAgentRequest, options: R
           const sent = restoreCheckpointProject(latestBase, event.project, event.unchangedKeys, event.unchangedTilesetIds);
           // 워커는 이 적용본(돌려준 프로젝트, 없으면 받은 체크포인트)을 accepted 로 삼는다 — 같은 것을 그림 되붙이기 기준으로 둔다.
           latestBase = project ?? sent;
-          // 병합·사람 편집 보존·정규화로 워커 사본(sent)과 달라진 경우에만 프로젝트를 되돌려 보낸다(같으면 워커가 자기 사본을 그대로 씀).
-          const ackProject = project && !jsonEqual(project, sent)
-            ? ((event.unchangedKeys?.length || event.unchangedTilesetIds?.length)
-              ? slimForAck(project, event.unchangedKeys ?? [], event.unchangedTilesetIds ?? [])
-              : project)
+          // 슬림 체크포인트는 무거운 키를 걷어낸 델타만 비교해 워커 사본과 같으면 생략하고, 비슬림 체크포인트는 accepted 사본을 그대로 돌려보낸다.
+          const hasSlimUnchanged = Boolean(event.unchangedKeys?.length || event.unchangedTilesetIds?.length);
+          const slimmedAck = project && hasSlimUnchanged
+            ? slimForAck(project, event.unchangedKeys ?? [], event.unchangedTilesetIds ?? [])
+            : undefined;
+          const ackProject = project
+            ? (hasSlimUnchanged ? (jsonEqual(slimmedAck, event.project) ? undefined : slimmedAck) : project)
             : undefined;
           options.onEvent?.({ type: "execution_status", name: "checkpoint.apply", summary: "단계 적용 완료", ok: true, data: { checkpointId: event.checkpointId } });
           const ackWire = await piRequestBody({ checkpointId: event.checkpointId, ok: true, ...(ackProject ? { project: ackProject } : {}) }, options.signal);

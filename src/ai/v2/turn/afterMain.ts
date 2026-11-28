@@ -27,6 +27,22 @@ import { classifyRequest } from "../request/intent";
 import { userText } from "../request/text";
 import { directV2Turn, fastApplyTurn, noteFastWarnings } from "./fastApply";
 
+const FATAL_FAST_REGION_GAME_IDS: ReadonlySet<string> = new Set([
+  "실행", "엔딩", "전투", "전투 난이도", "이동", "길막", "끊긴 고리", "시작", "잠긴 방",
+]);
+
+function isFatalFastRegionProblem(p: import("../judge/finishGate").V2GateProblem): boolean {
+  const f = p.finding;
+  if (!f) return false;
+  if (f.judge === "play") return true;
+  if (f.judge === "ship" && f.id === "no-healing") return true;
+  if (f.judge === "game") {
+    if (FATAL_FAST_REGION_GAME_IDS.has(f.id)) return true;
+    if (f.id === "깃발" && (f.variant === "undeclared" || f.variant === "self-switch")) return true;
+  }
+  return false;
+}
+
 /**
  * 새 게임의 첫 초안(MVP) 턴인가 — 시작 저장본에 청사진이 없었고, 이번에 mvp 청사진으로 게임 하나를 짓는다.
  * 초안은 10분 안에 나와야 한다(오너 2026-11-24 «초안이 10분안에는 나왔으면 좋겠군») — 첫 짓기 뒤 다듬기 고리(장면 글 손질·검토자 재검토·화면 재검수)가
@@ -64,8 +80,8 @@ export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRec
     state.liveEnv = env;
     if (store.initialized && store.openCount() > 0) state.textStops += 1;
     try {
-      const fastRegion = fastApplyTurn(env.request.task, env.ctx.project);
-      const direct = directV2Turn(env.ctx.project, env.request.task);
+      const fastRegion = fastApplyTurn(env.request.task, env.request.project);
+      const direct = directV2Turn(env.request.project, env.request.task);
       // 무-Todo 직행 턴은 todo 없이 바로 도구를 부른다 — 도구를 하나도 안 부르고 글로만 답했을 때만 한 번 재촉한다.
       if (direct && !store.initialized) {
         if (writeRequest && !calls.length && !session.questions.length && state.noTodoKicks < 1) {
@@ -127,13 +143,29 @@ export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRec
         } catch { /* 관문 계산 실패는 보고를 막지 않는다 */ }
         return undefined;
       }
-      // 영역 지시(편집 중 지시): 지은 그대로 돌려준다 — 실내 구역·관문·비평 다시 보기·검토자·화면 검수를 할 일로 되돌리지 않고 경고로만(fastApply.ts).
+      // 영역 지시(편집 중 지시): 사소한 장면·외형 지적은 경고로만 돌려주고(0 추가 왕복),
+      // 엔딩 미연결·0변경·전투 전멸·출구 길막 같은 치명적 플레이 불가 결함이 있을 때만 딱 1회 직행 보정을 허용한다.
       if (fastRegion) {
         if (!state.baselineKeys) { try { state.baselineKeys = v2BaselineGameKeys(env.request.project, env.request.task); } catch { state.baselineKeys = new Set(); } }
         let fastIndex; try { fastIndex = indexProject(env.ctx.project); } catch { fastIndex = undefined; }
         const problems = timed("v2GateProblems", () => v2GateProblems(session, env)).problems;
         const current = splitPreexisting(problems, state.baselineKeys, store.baseline, fastIndex, autoTouched).current;
-        state.directClean = current.length === 0;
+        const fatal = current.filter(isFatalFastRegionProblem);
+        if (fatal.length > 0 && state.directRepairs < 1) {
+          const prepared = prepareDirectGateRepair(fatal, toolNames, (name) => addRepairTool(env, name));
+          if (prepared.fixable.length > 0) {
+            state.directRepairs += 1;
+            state.reinjections += 1;
+            const toolNote = repairToolNote(env, prepared.loaded);
+            env.emit({ type: "execution_status", name: "v2.fast.repair", ok: false, summary: `영역 직행 치명적 플레이 결함 ${prepared.fixable.length}건 — 1회 보정 요청`, data: { count: prepared.fixable.length, loaded: prepared.loaded } });
+            env.requireToolNextTurn?.();
+            return [
+              `[Region playability check — 1 repair pass (do NOT call todo)] Fix these ${prepared.fixable.length} play-blocking issue(s) directly in one batch, then summarize briefly:${toolNote}`,
+              ...prepared.fixable.slice(0, 6).map((p, i) => `${i + 1}. ${(p.en ?? p.text).slice(0, 360)}`),
+            ].join("\n");
+          }
+        }
+        state.directClean = fatal.length === 0;
         noteFastWarnings(env, current, autoNotes);
         return undefined;
       }

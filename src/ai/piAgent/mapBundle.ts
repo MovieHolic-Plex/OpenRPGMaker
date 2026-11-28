@@ -251,7 +251,60 @@ function replaceOrAttachSubtree(
   target.children = [...(target.children ?? []), clone(resultNode)];
 }
 
-/** id 로 식별되는 레코드(id 를 가진 객체). 스위치·DB 레코드·엔딩 등 프로젝트 컬렉션의 공통 형태. */
+export interface MergeMapBundlesOptions {
+  /**
+   * 단일 사용자 드래그 영역 턴처럼 맵/타일셋 공간 경계만 잠그고,
+   * 데이터베이스 레코드 수정·세션 시작 골드/소지품·타이틀/엔딩/퀘스트 갱신은 3방향으로 보존할 때 true.
+   */
+  readonly allowRegionGlobals?: boolean;
+}
+
+/** id 또는 key 로 식별되는 레코드(퀘스트 등). */
+function recordKeyOf(entry: unknown): string | undefined {
+  if (!entry || typeof entry !== "object") return undefined;
+  const rec = entry as { id?: unknown; key?: unknown };
+  if (typeof rec.id === "string" && rec.id) return rec.id;
+  if (typeof rec.key === "string" && rec.key) return rec.key;
+  return undefined;
+}
+
+function mergeArrayByKey<T>(
+  started: readonly T[],
+  result: readonly T[],
+  target: readonly T[],
+  allowUpdates: boolean,
+): readonly T[] {
+  const startedMap = new Map<string, T>();
+  for (const item of started) {
+    const k = recordKeyOf(item);
+    if (k) startedMap.set(k, item);
+  }
+  const resultMap = new Map<string, T>();
+  for (const item of result) {
+    const k = recordKeyOf(item);
+    if (k) resultMap.set(k, item);
+  }
+  let changed = false;
+  const nextTarget = target.map((cur) => {
+    if (!allowUpdates) return cur;
+    const k = recordKeyOf(cur);
+    if (!k) return cur;
+    const resItem = resultMap.get(k);
+    const startItem = startedMap.get(k);
+    if (resItem && startItem && !same(resItem, startItem) && same(cur, startItem)) {
+      changed = true;
+      return clone(resItem);
+    }
+    return cur;
+  });
+  const known = new Set([...startedMap.keys(), ...target.map(recordKeyOf).filter((k): k is string => Boolean(k))]);
+  const added = result.filter((entry) => {
+    const k = recordKeyOf(entry);
+    return k !== undefined && !known.has(k);
+  });
+  if (!changed && added.length === 0) return target;
+  return [...nextTarget, ...clone(added)];
+}
 interface IdRecord {
   readonly id: string;
 }
@@ -405,6 +458,7 @@ function createdDatabaseEntries(
   started: Project["database"],
   result: Project["database"],
   target: Project["database"],
+  allowUpdates = false,
 ): Project["database"] {
   const merged = { ...target } as Record<string, unknown>;
   const startedRows = started as unknown as Record<string, unknown>;
@@ -413,10 +467,11 @@ function createdDatabaseEntries(
     const current = merged[key];
     if (!Array.isArray(rows) || !Array.isArray(current)) continue;
     const previous = startedRows[key];
-    merged[key] = createdById(
+    merged[key] = mergeArrayByKey(
       Array.isArray(previous) ? (previous as IdRecord[]) : [],
       rows as IdRecord[],
       current as IdRecord[],
+      allowUpdates,
     );
   }
   return merged as unknown as Project["database"];
@@ -424,15 +479,27 @@ function createdDatabaseEntries(
 
 /**
  * 묶음이 **만든** 정의를 병합본에 얹는다. 맵이 가리키는 정의가 묶음과 함께 오게 하려는 것이고,
- * 기존 정의의 수정·삭제는 옮기지 않는다(그건 범위 밖 편집이라 spill 보고 대상이다).
+ * allowRegionGlobals 가 켜진 사용자 드래그 영역 턴에서는 충돌 없는 기존 DB·세션·시스템·퀘스트·엔딩 갱신도 3방향 병합한다.
  */
-function carryCreatedEntries(merged: Project, started: Project, result: Project, conflicts: Set<string>): void {
-  merged.switches = createdById(started.switches, result.switches, merged.switches) as Project["switches"];
-  merged.variables = createdById(started.variables, result.variables, merged.variables) as Project["variables"];
-  merged.commonEvents = createdById(started.commonEvents, result.commonEvents, merged.commonEvents) as Project["commonEvents"];
-  // endings 는 optional 이다 — 없는 프로젝트에 빈 배열을 심으면 저작하지 않은 키가 diff 에 생긴다.
+function carryCreatedEntries(
+  merged: Project,
+  started: Project,
+  result: Project,
+  conflicts: Set<string>,
+  allowRegionGlobals = false,
+): void {
+  merged.switches = mergeArrayByKey(started.switches, result.switches, merged.switches, allowRegionGlobals) as Project["switches"];
+  merged.variables = mergeArrayByKey(started.variables, result.variables, merged.variables, allowRegionGlobals) as Project["variables"];
+  merged.commonEvents = mergeArrayByKey(started.commonEvents, result.commonEvents, merged.commonEvents, allowRegionGlobals) as Project["commonEvents"];
+  // endings · quests 는 optional 이다 — 없는 프로젝트에 빈 배열을 심으면 저작하지 않은 키가 diff 에 생긴다.
   if (merged.endings !== undefined || result.endings !== undefined) {
-    merged.endings = createdById(started.endings ?? [], result.endings ?? [], merged.endings ?? []) as Project["endings"];
+    merged.endings = mergeArrayByKey(started.endings ?? [], result.endings ?? [], merged.endings ?? [], allowRegionGlobals) as Project["endings"];
+  }
+  if (merged.quests !== undefined || result.quests !== undefined) {
+    merged.quests = mergeArrayByKey(started.quests ?? [], result.quests ?? [], merged.quests ?? [], allowRegionGlobals) as Project["quests"];
+  }
+  if (merged.storyFlags !== undefined || result.storyFlags !== undefined) {
+    merged.storyFlags = mergeArrayByKey(started.storyFlags ?? [], result.storyFlags ?? [], merged.storyFlags ?? [], allowRegionGlobals) as Project["storyFlags"];
   }
   merged.tilesets = createdByKey(started.tilesets, result.tilesets, merged.tilesets);
   carryCreatedGrafts(merged, started, result);
@@ -444,10 +511,43 @@ function carryCreatedEntries(merged: Project, started: Project, result: Project,
   // 「범위 밖 N건 버림」 경고가 성공 캡션에 붙는다.
   merged.session = {
     ...merged.session,
-    switches: createdByKey(started.session.switches, result.session.switches, merged.session.switches),
-    variables: createdByKey(started.session.variables, result.session.variables, merged.session.variables),
+    switches: allowRegionGlobals && !same(result.session.switches, started.session.switches) && same(merged.session.switches, started.session.switches)
+      ? clone(result.session.switches)
+      : createdByKey(started.session.switches, result.session.switches, merged.session.switches),
+    variables: allowRegionGlobals && !same(result.session.variables, started.session.variables) && same(merged.session.variables, started.session.variables)
+      ? clone(result.session.variables)
+      : createdByKey(started.session.variables, result.session.variables, merged.session.variables),
   };
-  merged.database = createdDatabaseEntries(started.database, result.database, merged.database);
+  if (allowRegionGlobals) {
+    for (const sKey of ["gold", "inventory", "partyActorIds", "followers"] as const) {
+      const sv = (started.session as unknown as Record<string, unknown>)[sKey];
+      const rv = (result.session as unknown as Record<string, unknown>)[sKey];
+      const tv = (merged.session as unknown as Record<string, unknown>)[sKey];
+      if (!same(rv, sv) && same(tv, sv)) {
+        (merged.session as unknown as Record<string, unknown>)[sKey] = clone(rv);
+      }
+    }
+    for (const sysKey of [
+      "titleScreen", "startActorIds", "startingGold", "currency", "bgm", "companions", "timeSystem", "peopleChipLock",
+      "opening", "gameOver", "fieldHud", "fieldMenu", "seCues", "dialogue", "battle", "factions", "actionCombat",
+    ] as const) {
+      const sv = (started.system as unknown as Record<string, unknown>)[sysKey];
+      const rv = (result.system as unknown as Record<string, unknown>)[sysKey];
+      const tv = (merged.system as unknown as Record<string, unknown>)[sysKey];
+      if (!same(rv, sv) && same(tv, sv)) {
+        merged.system = { ...merged.system, [sysKey]: clone(rv) };
+      }
+    }
+    for (const topKey of ["meta", "worldCanon", "characters", "dialogueDesk"] as const) {
+      const sv = (started as unknown as Record<string, unknown>)[topKey];
+      const rv = (result as unknown as Record<string, unknown>)[topKey];
+      const tv = (merged as unknown as Record<string, unknown>)[topKey];
+      if (!same(rv, sv) && same(tv, sv)) {
+        (merged as unknown as Record<string, unknown>)[topKey] = clone(rv);
+      }
+    }
+  }
+  merged.database = createdDatabaseEntries(started.database, result.database, merged.database, allowRegionGlobals);
   carryEnabledSystemFeatures(merged, started, result, conflicts);
   carryCreatedWorld(merged, started, result);
   carryCreatedWorldGraph(merged, started, result);
@@ -516,16 +616,21 @@ function carryReturnDoors(merged: Project, started: Project, result: Project, bu
  * (2026-09-28 재현: 팀 모드에서 들판 담당의 결과가 시작 맵 담당 병합 뒤 사라짐). 바꾼 맵이 그 사이
  * 남에게도 바뀌었으면 뒤의 것이 이기고 conflicts 로 알린다.
  */
-export function mergeMapBundles(base: Project, results: readonly MapBundleResult[]): MergeMapBundlesResult {
+export function mergeMapBundles(
+  base: Project,
+  results: readonly MapBundleResult[],
+  options?: MergeMapBundlesOptions,
+): MergeMapBundlesResult {
   const merged = cloneBase(base);
   const spills: MapBundleSpill[] = [];
   const claimed = new Set<string>();
   const conflicts = new Set<string>();
+  const allowRegionGlobals = options?.allowRegionGlobals === true;
   for (const result of results) {
     const started = result.base ?? base;
     const independent = result.independentMapIds ?? [];
     const rawKeys = mapBundleSpill(started, result.project, result.mapIds, independent);
-    carryCreatedEntries(merged, started, result.project, conflicts);
+    carryCreatedEntries(merged, started, result.project, conflicts, allowRegionGlobals);
     const bundle = new Set<string>();
     for (const id of result.mapIds) {
       for (const bid of mapBundleIds(result.project, id, independent)) bundle.add(bid);

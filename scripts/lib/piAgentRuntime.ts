@@ -959,9 +959,12 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
     ? async (messages, signal) => ({ text: await localCliChat(localCli, request.model)(messages, signal), model: request.model ?? "", provider: request.provider })
     : createWorkerDotTextChat(request, workerKeyFor));
   const base = request.project;
+  const lockRegion = mapRunRegion(request);
+  const turnStartMapIds = lockRegion ? new Set(Object.keys(base.maps)) : undefined;
   // 지금 보는 맵·승인 계열은 실행기의 칩셋 계열 검사와 create_map 기본 칩셋이 읽는다(ToolContext 주석).
   const ctx: ToolContext = {
     project: cloneProjectSharingSharedDictionaries(base),
+    ...(lockRegion ? { lockRegion } : {}),
     ...(request.currentMapId && base.maps[request.currentMapId] ? { currentMapId: request.currentMapId } : {}),
     ...(request.approvedTilesetFamilies?.length ? { approvedTilesetFamilies: [...request.approvedTilesetFamilies] } : {}),
     assistantRun: true,
@@ -1144,7 +1147,7 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
     }
     ckSlow("changedProjectKeys");
     const scoped = request.scopeStrict !== false && request.mapIds.length > 0;
-    const project = scoped ? mergeMapBundles(accepted, [{ mapIds: request.mapIds, project: ctx.project, ...(request.independentMapIds?.length ? { independentMapIds: request.independentMapIds } : {}) }]).project : ctx.project;
+    const project = scoped ? mergeMapBundles(accepted, [{ mapIds: request.mapIds, project: ctx.project, ...(request.independentMapIds?.length ? { independentMapIds: request.independentMapIds } : {}) }], { allowRegionGlobals: Boolean(lockRegion) }).project : ctx.project;
     if (scoped) authorMergedSpatialProposal(project, accepted);
     if (changedProjectKeys(accepted, project).length === 0) return;
     // 쓰기 도구는 매번 createDraft 로 전체를 복제하므로 정체성은 늘 다르다 — 내용으로 판정한다.
@@ -1388,7 +1391,6 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
   // 얼굴 그림 수(실행당 상한 — 한 장이 생성 브로커 한 번, 모델 호출과 실행 끝이 같이 쓴다).
   const PORTRAIT_RUN_BUDGET = 6;
   let portraitDraws = 0;
-  const lockRegion = mapRunRegion(request);
   const wrapCoreTool = (tool: PiToolShape): PiToolShape => !incremental && !lockRegion && !['show_map_region', 'show_spatial_design', 'inspect_interior_layout', 'show_opening_image', 'generate_opening_image', 'generate_map_background', 'generate_image_asset', 'run_ffmpeg', 'generate_opening_layer', 'preview_opening_animatic', 'preview_opening_reference', 'show_title_opening', 'list_npc_graphics', 'list_resources', 'generate_walk_chip', ITEM_ICON_TOOL, APPEARANCE_GENERATION_TOOL].includes(tool.name) ? tool : ({ ...tool,
     async execute(id, params, signal) {
       // The core owns ordering: consecutive reads overlap; writes hold an exclusive
@@ -1578,7 +1580,7 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
         } else result = await tool.execute(id, params, signal);
       }
       if (lockRegion && beforeRegionCheck && accepted === beforeAccepted && ctx.project !== beforeRegionCheck) {
-        const violation = findRegionWriteViolation(beforeRegionCheck, ctx.project, lockRegion, tool.name);
+        const violation = findRegionWriteViolation(beforeRegionCheck, ctx.project, lockRegion, tool.name, turnStartMapIds);
         if (violation) {
           ctx.project = beforeRegionCheck;
           emit({ type: "execution_status", name: "region_guard", ok: false, summary: violation.summary, data: { toolCallId: id } });
@@ -3009,7 +3011,8 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
       await agent.prompt('실내 완료 검사에서 다음 문제가 남았습니다. 완료라고 말하지 말고 실제 타일을 직접 수정하세요. 요청 조건을 줄이거나 가구로 빈칸만 메우지 마세요. 수정 후 같은 요구조건으로 inspect_interior_layout과 전체 show_map_region을 다시 호출하세요. 이 메시지는 오류 진단이며 정답 배치가 아닙니다.\n' + signature);
     }
     // 완성 뒤 대사 윤문 고리(src/ai/piAgent/dialoguePolishHook.ts) — 다른 완료 검사·고치기가 다 끝난 맨 끝에서 돈다(그 단계들도 글을 쓴다).
-    if (!fatal && !rejected && !options.signal?.aborted && dialoguePolishHookEnabled({
+    // 드래그 선택 영역 직행(lockRegion)은 명시 요청(request.dialoguePolish === true)이 없는 한 별도 대사 윤문 라운드를 돌리지 않는다.
+    if (!fatal && !rejected && !options.signal?.aborted && (!lockRegion || request.dialoguePolish === true) && dialoguePolishHookEnabled({
       requested: request.dialoguePolish, readOnly: request.readOnly || options.readOnlyTools, teamMember: !!options.subscribeTeamMessages,
       featurePolish: !!polish, env: process.env.OPRN_DIALOGUE_POLISH_HOOK,
     })) {

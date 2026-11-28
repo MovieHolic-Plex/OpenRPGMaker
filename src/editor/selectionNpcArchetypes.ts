@@ -17,6 +17,7 @@ export type NpcArchetypeId =
   | "quest"
   | "villager"
   | "companion"
+  | "start_point"
   | "storage"
   | "guard"
   | "boss"
@@ -106,7 +107,7 @@ export const NPC_ARCHETYPES: readonly NpcArchetypeDef[] = [
     label: "퀘스트",
     summary: "수락→진행→완료 3단계",
     memoPlaceholder: "예: 잃어버린 열쇠 찾기, 보상 200G",
-    tools: ["place_npc", "declare_story_flag", "upsert_event"],
+    tools: ["place_npc", "create_quest", "declare_story_flag", "upsert_event"],
     specLines: [
       "역할: 3단계 상태를 가진 퀘스트 의뢰인 NPC 1명을 배치한다.",
       "스위치 설계: declare_story_flag 로 수락 스위치와 완료 스위치를 명시 선언한다.",
@@ -142,6 +143,19 @@ export const NPC_ARCHETYPES: readonly NpcArchetypeDef[] = [
     ],
   },
   {
+    id: "start_point",
+    category: "story",
+    icon: "🚩",
+    label: "시작·오프닝",
+    summary: "주인공 시작 위치·초기 소지품",
+    memoPlaceholder: "예: 게임 시작 지점 설정 + 초기 골드 150G·포션 3개",
+    tools: ["set_start_position", "set_session_start", "place_npc", "upsert_event"],
+    specLines: [
+      "역할: 선택 영역 안의 안전한 통행 가능 칸을 게임 시작 지점(set_start_position)으로 설정하고 필요 시 초기 골드·소지품(set_session_start)이나 안내 인물을 구성한다.",
+      "필수 구성: 시작 칸 주변 동선이 막히지 않았는지 확인하고, 요청이 있으면 첫 목표를 알려 주는 안내 NPC나 짧은 시작 대사를 연결한다.",
+    ],
+  },
+  {
     id: "storage",
     category: "story",
     icon: "📦",
@@ -172,13 +186,13 @@ export const NPC_ARCHETYPES: readonly NpcArchetypeDef[] = [
     category: "adventure",
     icon: "⚔️",
     label: "보스·전투",
-    summary: "대화→전투→승리 분기",
-    memoPlaceholder: "예: 숲을 지키는 산적 두목, 승리 시 보상",
-    tools: ["place_npc", "upsert_event", "upsert_troop", "get_database_records"],
+    summary: "대화→전투→승리·엔딩 분기",
+    memoPlaceholder: "예: 동굴을 지키는 고블린 두목, 승리 시 평화 엔딩",
+    tools: ["place_npc", "upsert_event", "upsert_enemy", "upsert_troop", "define_ending", "get_database_records"],
     specLines: [
       "역할: 대화 후 전투가 시작되는 보스/강적/트레이너 NPC 1명을 배치한다.",
-      "필수 구성: 프로젝트 DB 트룹 중 이 맵 난이도에 맞는 적을 연결하고, 조우 도발 대사 → battleProcessing 이벤트 커맨드(승리·패배/도주 분기)를 구성한다.",
-      "승리 처리: 승리 시 셀프스위치 A ON + 보상·후속 대사를 실행하고, 2페이지에서 재전투가 일어나지 않도록 처리한다.",
+      "필수 구성: 프로젝트 DB 트룹 중 이 맵 난이도에 맞는 적을 연결(없으면 upsert_enemy + upsert_troop 생성)하고, 조우 도발 대사 → battleProcessing 이벤트 커맨드(승리·패배/도주 분기)를 구성한다.",
+      "승리 처리: 승리 시 셀프스위치 A ON + 보상·후속 대사를 실행하고(최종 보스·클리어 요청이면 define_ending 등록 후 triggerEnding 연결), 2페이지에서 재전투가 일어나지 않도록 처리한다.",
     ],
   },
   {
@@ -231,13 +245,13 @@ export function recommendedNpcArchetypes(zone: SelectionZoneContext | null): {
   const waterTotal = (zone?.metrics.insideCounts.water ?? 0) + (zone?.metrics.outsideCounts.water ?? 0);
 
   if (WATER_HINT_RE.test(label) || waterTotal >= 3) {
-    order = ["portal", "shop", "quest", "villager", "storage", "guard", "inn", "chest", "companion", "save", "healer", "boss"];
+    order = ["portal", "shop", "quest", "villager", "storage", "guard", "inn", "chest", "companion", "start_point", "save", "healer", "boss"];
   } else if (zone?.mapRole === "dungeon" || DANGER_HINT_RE.test(label)) {
-    order = ["boss", "chest", "save", "guard", "quest", "villager", "companion", "portal", "shop", "healer", "storage", "inn"];
+    order = ["boss", "chest", "save", "guard", "quest", "villager", "companion", "portal", "shop", "healer", "storage", "inn", "start_point"];
   } else if (zone?.mapRole === "interior") {
-    order = ["shop", "inn", "healer", "storage", "quest", "villager", "companion", "chest", "guard", "save", "portal", "boss"];
+    order = ["shop", "inn", "healer", "storage", "start_point", "quest", "villager", "companion", "chest", "guard", "save", "portal", "boss"];
   } else {
-    order = ["shop", "quest", "villager", "inn", "companion", "guard", "storage", "portal", "healer", "chest", "save", "boss"];
+    order = ["shop", "quest", "villager", "inn", "companion", "start_point", "guard", "storage", "portal", "healer", "chest", "save", "boss"];
   }
 
   return {

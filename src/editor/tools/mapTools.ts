@@ -2599,6 +2599,7 @@ const makeHuntingGround: ToolDefinition = {
       mapId: { type: "string" },
       area: rectSchema,
       troopId: { type: "string" },
+      troopIds: { type: "array", items: { type: "string" }, description: "troopId 대신 여러 적 무리 ID 목록을 줄 때 사용한다(첫 ID가 대표 스폰, 나머지도 조우·추가 스폰 후보)." },
       locationId: {
         type: "string",
         description:
@@ -2621,12 +2622,17 @@ const makeHuntingGround: ToolDefinition = {
       encounterEntries: { type: "array", items: encounterEntrySchema },
       encounterRate: { type: "integer", description: "생략하면 0일 때만 기본값으로 보정한다. 0을 명시하면 랜덤 인카운터를 끈다." },
     },
-    required: ["mapId", "area", "troopId"],
+    required: ["mapId", "area"],
   },
   run(draft, args): ToolExecResult {
     const map = requireMap(draft, args.mapId as string);
-    const troopId = args.troopId as string;
-    assertKnownTroop(draft, troopId);
+    const troopList = Array.isArray(args.troopIds)
+      ? args.troopIds.filter((t): t is string => typeof t === "string" && t.trim().length > 0).map((t) => t.trim())
+      : [];
+    const troopId = (typeof args.troopId === "string" && args.troopId.trim().length > 0 ? args.troopId.trim() : troopList[0]) ?? "";
+    if (!troopId) throw new ToolError("make_hunting_ground 는 troopId 또는 비어 있지 않은 troopIds 배열이 필요합니다.", { code: "invalid-args", mapId: map.id });
+    const allTroops = troopList.length > 0 ? [...new Set([troopId, ...troopList])] : [troopId];
+    for (const tid of allTroops) assertKnownTroop(draft, tid);
     const combat = resolveWikiCombatMode(draft, map.id)
       ?? (isActionCombatMap(draft, map) ? { mode: "action" as const, sourceId: "map.actionCombat" }
         : draft.system.genre === "adventure-jrpg" ? { mode: "contact" as const, sourceId: "system.genre" } : undefined);
@@ -2664,7 +2670,7 @@ const makeHuntingGround: ToolDefinition = {
     }
     const entries = args.encounterEntries !== undefined
       ? parseEncounterEntries(draft, map, args.encounterEntries)
-      : [{ troopId, weight: 1, conditions: { region: area } }];
+      : allTroops.map((tid) => ({ troopId: tid, weight: 1, conditions: { region: area } }));
     if (entries.length > 0) map.encounterTable = entries;
     else delete map.encounterTable;
     const rateNote = applyEncounterRate(map, args.encounterRate, entries.length > 0);

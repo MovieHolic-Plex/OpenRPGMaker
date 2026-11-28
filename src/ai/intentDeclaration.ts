@@ -608,12 +608,24 @@ const BEODEUL_ONLY_REGION_KINDS: ReadonlySet<RegionPlaceKind> = new Set([
   "bridge", "gate", "farm", "market", "forest", "windmill", "lighthouse",
 ]);
 
+const THEME_ENTRANCE_KIT_TILESETS: ReadonlySet<string> = new Set([
+  "beodeul_city",
+  COMBINED_TOWN_TILESET_ID,
+  "forest_harmony",
+  "joseon_baram",
+  "snow_north",
+  "desert_east",
+  "pirate_isles",
+  "steampunk_city",
+  "sengoku_edo",
+]);
+
 /** build_region_place 가 실제로 외관·구조 키트를 지원하는 칩셋인지 검사한다(미지원 칩셋에서 호출 거절 왕복 방지). */
 export function regionPlaceSupportedOnTileset(kind: RegionPlaceKind, tilesetId?: string | null): boolean {
   if (!tilesetId) return true;
   if (kind === "dungeon_entrance" || kind === "cave_entrance") return tilesetId !== "atlas_biome_interior";
   if (BEODEUL_ONLY_REGION_KINDS.has(kind)) return tilesetId === "beodeul_city";
-  return tilesetId === "beodeul_city" || tilesetId === COMBINED_TOWN_TILESET_ID || tilesetId === "forest_harmony";
+  return THEME_ENTRANCE_KIT_TILESETS.has(tilesetId);
 }
 
 export function formatRegionPlaceNote(scope: ScopeNoteInput, requestText: string, tilesetId?: string | null): string | null {

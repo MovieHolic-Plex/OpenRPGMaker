@@ -136,13 +136,15 @@ export function withTransferRelocation(tools: PiToolShape[]): PiToolShape[] {
  */
 export function withEncountersOnlyWhenAsked(tools: PiToolShape[], task: string): PiToolShape[] {
   if (asksForEncounters(task)) return tools;
-  return tools.map((tool) => tool.name !== "set_encounter_table" ? tool : {
+  return tools.map((tool) => tool.name !== "set_encounter_table" && tool.name !== "make_hunting_ground" ? tool : {
     ...tool,
     async execute(id, params, signal) {
       const args = (params && typeof params === "object" ? params : {}) as Record<string, unknown>;
       if (args.encounterRate !== undefined) return tool.execute(id, params, signal);
       const result = await tool.execute(id, { ...args, encounterRate: 0 }, signal);
-      const note = "[Encounters off] The request asks for no random encounters, so encounterRate was set to 0 (off) — the player never fights just by walking. Put fights in visible enemies (place_field_enemy) or event battles; if you really need random encounters, call again with encounterRate as a number (6-10 is typical).";
+      const note = tool.name === "make_hunting_ground"
+        ? "[Random encounters off] Visible hunting-ground spawns were placed, and encounterRate was set to 0 because the request did not ask for random walk encounters. Pass encounterRate (6-10) explicitly only if random encounters are also wanted."
+        : "[Encounters off] The request asks for no random encounters, so encounterRate was set to 0 (off) — the player never fights just by walking. Put fights in visible enemies (place_field_enemy) or event battles; if you really need random encounters, call again with encounterRate as a number (6-10 is typical).";
       return { ...result, content: [...result.content, { type: "text", text: note }] } as Awaited<ReturnType<PiToolShape["execute"]>>;
     },
   });

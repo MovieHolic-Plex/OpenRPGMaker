@@ -38,6 +38,7 @@ const declareStoryFlag: ToolDefinition = {
       newId: { type: "string", description: "action=rename 때 새 id" },
       kind: { type: "string", enum: STORY_FLAG_KINDS as unknown as string[] },
       description: { type: "string" },
+      name: { type: "string", description: "description 의 별칭" },
       questId: { type: "string" },
       targetId: { type: "string", description: "스위치/변수 id 또는 번호 문자열(예: sw_0003, S3, 3)" },
       tags: { type: "array", items: { type: "string" } },
@@ -189,11 +190,29 @@ function updateStoryFlagDescription(project: Project, args: Record<string, unkno
 
 function createStoryFlag(project: Project, args: Record<string, unknown>): ToolExecResult {
   const id = requiredStoryFlagId(args.id);
-  if (storyFlagById(project, id, { includeRetired: true })) {
+  const inferredKind = args.kind !== undefined
+    ? args.kind
+    : String(args.targetId ?? args.id ?? "").trim().startsWith("var_")
+      ? "variable"
+      : "switch";
+  const kind = parseKind(inferredKind);
+  const existing = storyFlagById(project, id, { includeRetired: true });
+  const requestedTarget = cleanOptionalString(args.targetId);
+  if (
+    existing
+    && !existing.retired
+    && existing.kind === kind
+    && (!requestedTarget || existing.targetId === requestedTarget)
+  ) {
+    return {
+      summary: `서사 플래그 이미 등록됨: ${storyFlagListLabel(project, existing)} — ${existing.description}`,
+      data: { flag: existing },
+    };
+  }
+  if (existing) {
     throw new ToolError(`story flag id가 이미 존재합니다: ${id}`, { code: "story-flag-duplicate-id" });
   }
-  const kind = parseKind(args.kind);
-  const description = requiredNonEmptyString(args.description, "description");
+  const description = requiredNonEmptyString(args.description ?? args.name, "description");
   const targetId = resolveTargetForDeclare(project, kind, args.targetId, args.id);
   if (storyFlagForTarget(project, kind, targetId, { includeRetired: true })) {
     throw new ToolError(`story flag target이 이미 등록되어 있습니다: ${storyFlagTargetKey(kind, targetId)}`, {

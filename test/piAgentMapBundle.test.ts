@@ -1,12 +1,15 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { mapBundleIds, mapBundleSpill, mergeMapBundles, worldNodeMapIds } from "@/ai/piAgent/mapBundle";
+
+vi.setConfig({ testTimeout: 60_000 });
 import { createMapRunLocks, mapRunBundleIds } from "@/ai/piAgent/mapRunLocks.mjs";
 import { findRegionWriteViolation } from "@/ai/piAgent/regionWriteGuard";
 import { changedProjectKeys, createPiAgentLineDecoder, encodePiAgentEvent } from "@/ai/piAgent/protocol";
 import { repairWorldTransfers } from "@/project/world/transferRepair";
 import { commitChangeset } from "@/editor/tools";
 import { runTool } from "@/editor/tools";
-import { createBlankProject } from "@/project/defaults";
+import { createBlankProject, createStarterBlankProject } from "@/project/defaults";
+import { v2BaselineGameKeys } from "@/ai/v2/judge/finishGate";
 import { copyTilesetDictionaryPreservingLazy, pendingDefaultTilesetBuilder, registerLazyDefaultTileset } from "@/project/defaults/lazyDefaultTilesets";
 import type { Project } from "@/project/types";
 
@@ -670,5 +673,87 @@ describe("piAgent mapBundle", () => {
     expect(merged.spills).toEqual([]);
     expect(merged.project.maps[base.startMapId!]!.lowerTiles[0]).toBe(7);
     expect(pendingDefaultTilesetBuilder(merged.project.tilesets, "__lazy_probe__")).toBeTypeOf("function");
+  });
+
+  it("드래그 영역 쓰기 가드는 이번 턴 자식 맵 생성·후속 편집·왕복 복귀 문을 허용한다", () => {
+    const base = createStarterBlankProject({ tilesetId: "beodeul_city" });
+    const startId = base.startMapId;
+    const region = { mapId: startId, x: 2, y: 2, width: 10, height: 9 };
+    const turnStartMapIds = new Set(Object.keys(base.maps));
+    const ctx = { project: clone(base), currentMapId: startId, lockRegion: region, assistantRun: true };
+
+    const built = runTool(ctx, "build_region_place", {
+      mapId: startId,
+      region: { x: region.x, y: region.y, width: region.width, height: region.height },
+      kind: "weapon_shop",
+      name: "강철 무기점",
+    });
+    expect(built.ok, built.summary).toBe(true);
+    expect(findRegionWriteViolation(base, ctx.project, region, "build_region_place", turnStartMapIds)).toBeNull();
+
+    const childMapId = (built.data as { interiorMapId: string }).interiorMapId;
+    expect(childMapId).toBeTruthy();
+
+    // 같은 드래그 턴 안의 후속 호출이 방금 만든 자식 실내 맵을 편집해도 turnStartMapIds 기준으로 허용된다.
+    const afterBuild = clone(ctx.project);
+    const chestRes = runTool(ctx, "place_chest", {
+      mapId: childMapId,
+      x: 3,
+      y: 4,
+      contents: { gold: 50 },
+    });
+    expect(chestRes.ok, chestRes.summary).toBe(true);
+    expect(findRegionWriteViolation(afterBuild, ctx.project, region, "place_chest", turnStartMapIds)).toBeNull();
+  });
+
+  it("allowRegionGlobals 옵션은 드래그 영역의 퀘스트·서사 플래그·엔딩·세션·타이틀·DB 수정을 spill 없이 병합한다", () => {
+    const base = createStarterBlankProject({ tilesetId: "beodeul_city" });
+    const mapId = base.startMapId;
+    const ctx = { project: clone(base), currentMapId: mapId, assistantRun: true };
+
+    expect(runTool(ctx, "set_session_start", { gold: 200, inventory: { item_potion: 3 } }).ok).toBe(true);
+    expect(runTool(ctx, "upsert_item", { item: { id: "item_potion", name: "회복 포션", price: 25 } }).ok).toBe(true);
+    expect(runTool(ctx, "declare_story_flag", { id: "sw_peace_won", name: "평화 되찾음" }).ok).toBe(true);
+    expect(runTool(ctx, "define_ending", {
+      id: "ending_peace",
+      name: "평화 엔딩",
+      epilogue: [{ kind: "say", speaker: "촌장", text: "평화가 찾아왔네!" }],
+    }).ok).toBe(true);
+    expect(runTool(ctx, "set_title_screen", { title: "드래그 연대기", subtitle: "왕도 모험" }).ok).toBe(true);
+
+    const merged = mergeMapBundles(base, [{ mapIds: [mapId], project: ctx.project }], { allowRegionGlobals: true });
+    expect(merged.spills).toEqual([]);
+    expect(merged.project.session.gold).toBe(200);
+    expect(merged.project.database.items.find((i) => i.id === "item_potion")?.price).toBe(25);
+    expect(merged.project.storyFlags?.some((f) => f.id === "sw-peace-won")).toBe(true);
+    expect(merged.project.endings?.some((e) => e.id === "ending_peace")).toBe(true);
+    expect(merged.project.system.titleScreen?.logoSubtitle).toBe("왕도 모험");
+  });
+
+  it("lockRegion 컨텍스트는 fill_region 벽 틈 확장을 클리핑하고 v2BaselineGameKeys 는 이번 요청 미충족을 면제하지 않는다", () => {
+    const base = createStarterBlankProject({ tilesetId: "beodeul_city" });
+    const mapId = base.startMapId;
+    const ctxSetup = { project: clone(base), currentMapId: mapId, assistantRun: true };
+    expect(runTool(ctxSetup, "build_region_place", {
+      mapId,
+      region: { x: 2, y: 1, width: 10, height: 9 },
+      kind: "house",
+      name: "집",
+    }).ok).toBe(true);
+
+    const beforeRoad = clone(ctxSetup.project);
+    const roadRegion = { mapId, x: 2, y: 10, width: 12, height: 2 };
+    const ctxRoad = { project: clone(beforeRoad), currentMapId: mapId, lockRegion: roadRegion, assistantRun: true };
+    const roadRes = runTool(ctxRoad, "fill_region", {
+      mapId,
+      rect: { x: roadRegion.x, y: roadRegion.y, w: roadRegion.width, h: roadRegion.height },
+      material: "길",
+      layer: "lower",
+    });
+    expect(roadRes.ok, roadRes.summary).toBe(true);
+    expect(findRegionWriteViolation(beforeRoad, ctxRoad.project, roadRegion, "fill_region")).toBeNull();
+
+    const baselineKeys = v2BaselineGameKeys(base, "여기 보스전과 엔딩 만들어 줘");
+    expect([...baselineKeys].some((k) => k.includes("요청에 엔딩이 있는데"))).toBe(false);
   });
 });

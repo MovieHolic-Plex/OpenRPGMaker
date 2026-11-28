@@ -847,7 +847,7 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
           else offerConstructionLogs(checkpoint.constructionLogs);
           // Parallel explicit map requests publish only their owned bundle on the latest accepted base.
           if (mergedFromBundles) {
-            const next = mergeMapBundles(publication.project, [{ mapIds, project: checkpoint.project }]).project;
+            const next = mergeMapBundles(publication.project, [{ mapIds, project: checkpoint.project }], { allowRegionGlobals: Boolean(lockRegion) }).project;
             authorMergedSpatialProposal(next, publication.project);
             return publication.publish({ ...checkpoint, project: next, spatialProof: exportSpatialToolProof(next) });
           } else return publication.publish(checkpoint);
@@ -909,7 +909,7 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
   // 팀 모드는 런타임이 이미 맵 묶음으로 병합해 돌려준다. 단일 범위 지정은 여기서 병합한다.
   //
   let merged = mergedFromBundles
-    ? mergeMapBundles(base, results.map((done, index) => ({ mapIds: groups[index]!, project: done.project })))
+    ? mergeMapBundles(base, results.map((done, index) => ({ mapIds: groups[index]!, project: done.project })), { allowRegionGlobals: Boolean(lockRegion) })
     : { project: results[0]!.project, spills: [], conflicts: [] as string[] };
   // 수용 게이트는 «도구가 만든 제안»이라는 증거를 요구하는데, 그 프루프는 객체 정체성에 살아
   // 동반 서비스(워커)에서 건너오지 못한다. 묶음을 여기서 병합했으면 살아있는 문서 위에 얹었다는
