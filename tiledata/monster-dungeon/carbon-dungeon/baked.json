@@ -1,0 +1,27 @@
+{
+"version": 1,
+"cells": {
+"carbon_mk_dungeon:mk-c-dn-gh-stairs:0,0": 1920,
+"carbon_mk_dungeon:mk-c-dn-gh-stairs:1,0": 1921,
+"carbon_mk_dungeon:mk-c-dn-gh-stairs:0,1": 1922,
+"carbon_mk_dungeon:mk-c-dn-gh-stairs:1,1": 1923,
+"carbon_mk_dungeon:mk-c-dn-pw-coil:0,0": 1924,
+"carbon_mk_dungeon:mk-c-dn-pw-coil:0,1": 1925,
+"carbon_mk_dungeon:mk-c-dn-pw-console:0,0": 1926,
+"carbon_mk_dungeon:mk-c-dn-pw-console:1,0": 1927,
+"carbon_mk_dungeon:mk-c-dn-pw-console:0,1": 1928,
+"carbon_mk_dungeon:mk-c-dn-pw-console:1,1": 1929,
+"carbon_mk_dungeon:mk-c-dn-pw-gen:0,0": 1930,
+"carbon_mk_dungeon:mk-c-dn-pw-gen:1,0": 1931,
+"carbon_mk_dungeon:mk-c-dn-pw-gen:0,1": 1932,
+"carbon_mk_dungeon:mk-c-dn-pw-gen:1,1": 1933,
+"carbon_mk_dungeon:mk-c-dn-ru-altar:0,0": 1934,
+"carbon_mk_dungeon:mk-c-dn-ru-altar:1,0": 1935,
+"carbon_mk_dungeon:mk-c-dn-ru-altar:0,1": 1936,
+"carbon_mk_dungeon:mk-c-dn-ru-altar:1,1": 1937,
+"carbon_mk_dungeon:mk-c-dn-ru-braille:0,0": 1938,
+"carbon_mk_dungeon:mk-c-dn-ru-braille:1,0": 1939,
+"carbon_mk_dungeon:mk-c-dn-ru-braille:0,1": 1940,
+"carbon_mk_dungeon:mk-c-dn-ru-braille:1,1": 1941
+}
+}

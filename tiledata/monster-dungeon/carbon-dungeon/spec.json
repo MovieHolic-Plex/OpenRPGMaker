@@ -1,0 +1,192 @@
+{
+ "_doc": "monster_dungeon Carbon Medium 원화",
+ "model": "gemini-4-carbon (thought_level: medium)",
+ "palette": "../../jp-city/fable-city/palette.json",
+ "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+ "items": [
+  {
+   "id": "mk-c-dn-gh-stairs",
+   "replaces": "mk-monster-dungeon-gh_stairs",
+   "type": "prop",
+   "name": "유령 탑 낡은 나무 계단(신형)",
+   "en": "mk c dn gh stairs",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "decal",
+   "tags": [
+    "몬스터",
+    "monster_dungeon",
+    "재작화"
+   ],
+   "words": [
+    "유령 탑 낡은 나무 계단(신형)",
+    "mk c dn gh stairs"
+   ],
+   "rule": "monster_dungeon 바닥에 배치한다.",
+   "pixelSha256": "07cddd70aeaef3e4f3b57a77b9dac2b22f752fb3debcfe07a9e5dc472138968e",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28"
+  },
+  {
+   "id": "mk-c-dn-pw-coil",
+   "replaces": "mk-monster-dungeon-pw_coil",
+   "type": "prop",
+   "name": "발전소 구리 고압 코일(신형)",
+   "en": "mk c dn pw coil",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_dungeon",
+    "재작화"
+   ],
+   "words": [
+    "발전소 구리 고압 코일(신형)",
+    "mk c dn pw coil"
+   ],
+   "rule": "monster_dungeon 바닥에 배치한다.",
+   "pixelSha256": "81c7e5a6bf2e42dee700a570f2890b89e71563e832d3c7d91111465a77c99548",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-dn-pw-console",
+   "replaces": "mk-monster-dungeon-pw_console",
+   "type": "prop",
+   "name": "발전소 제어 단말기(신형)",
+   "en": "mk c dn pw console",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_dungeon",
+    "재작화"
+   ],
+   "words": [
+    "발전소 제어 단말기(신형)",
+    "mk c dn pw console"
+   ],
+   "rule": "monster_dungeon 바닥에 배치한다.",
+   "pixelSha256": "61420de30acf97d439be3ef2dac6100c0a0316df63cf0e8df72d866b5e356977",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-dn-pw-gen",
+   "replaces": "mk-monster-dungeon-pw_gen",
+   "type": "prop",
+   "name": "발전소 대형 발전 터빈(신형)",
+   "en": "mk c dn pw gen",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_dungeon",
+    "재작화"
+   ],
+   "words": [
+    "발전소 대형 발전 터빈(신형)",
+    "mk c dn pw gen"
+   ],
+   "rule": "monster_dungeon 바닥에 배치한다.",
+   "pixelSha256": "706c94416d4fc9c6f509080e57277c45c858a912e41065222c7509e46a9d2055",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-dn-ru-altar",
+   "replaces": "mk-monster-dungeon-ru_altar",
+   "type": "prop",
+   "name": "고대 유적 돌 제단(신형)",
+   "en": "mk c dn ru altar",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_dungeon",
+    "재작화"
+   ],
+   "words": [
+    "고대 유적 돌 제단(신형)",
+    "mk c dn ru altar"
+   ],
+   "rule": "monster_dungeon 바닥에 배치한다.",
+   "pixelSha256": "e0577d25de295b84c5578f23a94faf49dcdb71c573ecfdedb108c9389ad06ce7",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-dn-ru-braille",
+   "replaces": "mk-monster-dungeon-ru_braille",
+   "type": "prop",
+   "name": "고대 유적 점자 석판(신형)",
+   "en": "mk c dn ru braille",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_dungeon",
+    "재작화"
+   ],
+   "words": [
+    "고대 유적 점자 석판(신형)",
+    "mk c dn ru braille"
+   ],
+   "rule": "monster_dungeon 바닥에 배치한다.",
+   "pixelSha256": "b5b968e8d60a22c6e54c6abcaca5d610ebf4cf3d9e2d9f8073f67cce222c79e0",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "_doc": "prehistoric Carbon Medium 원화",
+ "model": "gemini-4-carbon (thought_level: medium)",
+ "palette": "../../jp-city/fable-city/palette.json",
+ "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+ "items": [
+  {
+   "id": "ph-c-altar",
+   "replaces": "ph-altar",
+   "type": "prop",
+   "name": "선사 제단 돌판(신형)",
+   "en": "ph c altar",
+   "kind": "other",
+   "w": 2,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "prehistoric",
+    "재작화"
+   ],
+   "words": [
+    "선사 제단 돌판(신형)",
+    "ph c altar"
+   ],
+   "rule": "prehistoric 바닥에 배치한다.",
+   "pixelSha256": "b6bc63a99e530ee93f6e9fdbde93b46dd60308fb8b08f5e05043817e4929afc1",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "ph-c-knap-bench",
+   "replaces": "ph-knap-bench",
+   "type": "prop",
+   "name": "선사 석기 작업대(신형)",
+   "en": "ph c knap bench",
+   "kind": "other",
+   "w": 2,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "prehistoric",
+    "재작화"
+   ],
+   "words": [
+    "선사 석기 작업대(신형)",
+    "ph c knap bench"
+   ],
+   "rule": "prehistoric 바닥에 배치한다.",
+   "pixelSha256": "2f3249af6e8b0bb002857a708002e2dfd41f31be1664d9d1830cbc475f6a3714",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  }
+ ]
+}

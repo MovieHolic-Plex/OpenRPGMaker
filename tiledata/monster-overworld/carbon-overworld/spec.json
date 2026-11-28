@@ -1,0 +1,60 @@
+{
+ "_doc": "monster_overworld Carbon Medium 원화",
+ "model": "gemini-4-carbon (thought_level: medium)",
+ "palette": "../../jp-city/fable-city/palette.json",
+ "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+ "items": [
+  {
+   "id": "mk-c-ow-sign",
+   "replaces": "mk-monster-overworld-sign",
+   "type": "prop",
+   "name": "도로 안내 나무 팻말(신형)",
+   "en": "mk c ow sign",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_overworld",
+    "재작화"
+   ],
+   "words": [
+    "도로 안내 나무 팻말(신형)",
+    "mk c ow sign"
+   ],
+   "rule": "monster_overworld 바닥에 배치한다.",
+   "pixelSha256": "108faaefbaa69ea49540e6cda2d9a60a21b84cb0007fd07230e102dd14dbc7ae",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-ow-rock-stairs",
+   "replaces": "mk-monster-overworld-rock_stairs2",
+   "type": "prop",
+   "name": "산길 바위 돌계단(신형)",
+   "en": "mk c ow rock stairs",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "decal",
+   "tags": [
+    "몬스터",
+    "monster_overworld",
+    "재작화"
+   ],
+   "words": [
+    "산길 바위 돌계단(신형)",
+    "mk c ow rock stairs"
+   ],
+   "rule": "monster_overworld 바닥에 배치한다.",
+   "pixelSha256": "4546405c76696ff89c8e9e934960436c2fcafa1a9c3ddc743c383938bd4b7162",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28"
+  }
+ ]
+}

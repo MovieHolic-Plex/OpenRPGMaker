@@ -1,0 +1,100 @@
+{
+ "_doc": "atlas_biome_interior Carbon Medium 원화",
+ "model": "gemini-4-carbon (thought_level: medium)",
+ "palette": "../../jp-city/fable-city/palette.json",
+ "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+ "items": [
+  {
+   "id": "abi-c-altar",
+   "replaces": "hand-interior:altar",
+   "type": "prop",
+   "name": "보라 천 대리석 제단(신형)",
+   "en": "abi c altar",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "atlas_biome_interior",
+    "재작화"
+   ],
+   "words": [
+    "보라 천 대리석 제단(신형)",
+    "abi c altar"
+   ],
+   "rule": "atlas_biome_interior 바닥에 배치한다.",
+   "pixelSha256": "f6ab6757a4a834a685e6956697235e5b383c67cf0c6cc90c8b32ffa376712682",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "abi-c-control-console",
+   "replaces": "hand-interior:control console",
+   "type": "prop",
+   "name": "기관실 제어반(신형)",
+   "en": "abi c control console",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "atlas_biome_interior",
+    "재작화"
+   ],
+   "words": [
+    "기관실 제어반(신형)",
+    "abi c control console"
+   ],
+   "rule": "atlas_biome_interior 바닥에 배치한다.",
+   "pixelSha256": "d3ee0dbf01014006eac5fcc1fc678314a0fc2608edac8f946078b893cf62d9af",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "abi-c-gauge-panel",
+   "replaces": "hand-interior:gauge panel",
+   "type": "prop",
+   "name": "벽면 압력 계기판(신형)",
+   "en": "abi c gauge panel",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "atlas_biome_interior",
+    "재작화"
+   ],
+   "words": [
+    "벽면 압력 계기판(신형)",
+    "abi c gauge panel"
+   ],
+   "rule": "atlas_biome_interior 바닥에 배치한다.",
+   "pixelSha256": "b260af2f420360319e7b45766dc32513c1e13075577c4cae02cb0d6e0c333ccc",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+"version": 1,
+"cells": {
+"carbon_abi:abi-c-altar:0,0": 7693,
+"carbon_abi:abi-c-altar:1,0": 7694,
+"carbon_abi:abi-c-altar:0,1": 7695,
+"carbon_abi:abi-c-altar:1,1": 7696,
+"carbon_abi:abi-c-control-console:0,0": 7697,
+"carbon_abi:abi-c-control-console:1,0": 7698,
+"carbon_abi:abi-c-control-console:0,1": 7699,
+"carbon_abi:abi-c-control-console:1,1": 7700,
+"carbon_abi:abi-c-gauge-panel:0,0": 7701,
+"carbon_abi:abi-c-gauge-panel:0,1": 7702
+}
+}

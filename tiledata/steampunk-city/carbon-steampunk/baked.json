@@ -1,0 +1,27 @@
+{
+"version": 1,
+"cells": {
+"carbon_sp:sp-c-barge:0,0": 1355,
+"carbon_sp:sp-c-barge:1,0": 1356,
+"carbon_sp:sp-c-barge:2,0": 1357,
+"carbon_sp:sp-c-barge:3,0": 1358,
+"carbon_sp:sp-c-barge:4,0": 1359,
+"carbon_sp:sp-c-barge:0,1": 1360,
+"carbon_sp:sp-c-barge:1,1": 1361,
+"carbon_sp:sp-c-barge:2,1": 1362,
+"carbon_sp:sp-c-barge:3,1": 1363,
+"carbon_sp:sp-c-barge:4,1": 1364,
+"carbon_sp:sp-c-chair:0,0": 1365,
+"carbon_sp:sp-c-crate-in:0,0": 1366,
+"carbon_sp:sp-c-crates:0,0": 1367,
+"carbon_sp:sp-c-crates:1,0": 1368,
+"carbon_sp:sp-c-crates:0,1": 1369,
+"carbon_sp:sp-c-crates:1,1": 1370,
+"carbon_sp:sp-c-fence-v:0,0": 1371,
+"carbon_sp:sp-c-nightstand:0,0": 1372,
+"carbon_sp:sp-c-wardrobe:0,0": 1373,
+"carbon_sp:sp-c-wardrobe:1,0": 1374,
+"carbon_sp:sp-c-wardrobe:0,1": 1375,
+"carbon_sp:sp-c-wardrobe:1,1": 1376
+}
+}

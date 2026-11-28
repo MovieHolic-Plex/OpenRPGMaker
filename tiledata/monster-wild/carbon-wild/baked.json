@@ -1,0 +1,15 @@
+{
+"version": 1,
+"cells": {
+"carbon_mk_wild:mk-c-wild-cstairs:0,0": 2048,
+"carbon_mk_wild:mk-c-wild-cstairs:1,0": 2049,
+"carbon_mk_wild:mk-c-wild-cstairs:0,1": 2050,
+"carbon_mk_wild:mk-c-wild-cstairs:1,1": 2051,
+"carbon_mk_wild:mk-c-wild-cstairs1:0,0": 2052,
+"carbon_mk_wild:mk-c-wild-cstairs1:1,0": 2053,
+"carbon_mk_wild:mk-c-wild-gstairs:0,0": 2054,
+"carbon_mk_wild:mk-c-wild-gstairs:1,0": 2055,
+"carbon_mk_wild:mk-c-wild-gstairs:0,1": 2056,
+"carbon_mk_wild:mk-c-wild-gstairs:1,1": 2057
+}
+}
