@@ -867,9 +867,9 @@ function applyLayout(): void {
   const resizerWidth = leftResizer.offsetWidth || 6;
   if (aiSidebarWorkspace) {
     const collapsed = aiSidebarWorkspace.isCollapsed();
-    // AI 복원 레일만 예약한다. 작업 창은 지도 위에 펼쳐지므로 지도 폭은 그대로다.
-    const dockWidth = aiDockRoot ? 44 : 0;
-    if (aiDockRoot) aiDockRoot.style.width = `${dockWidth}px`;
+    // 조수 도크는 39-ai-floating-overhaul.css 의 0px 오버레이 앵커다 — 지도 폭에서 자리를 빼지 않는다.
+    const dockWidth = 0;
+    if (aiDockRoot) aiDockRoot.style.width = "";
     // 오른쪽 인스펙터는 CSS 가 보이기를 정한다(조수 펼침·좁은 창이면 숨음) — 보일 때만 폭을 뺀다.
     const inspectorWidth = rightInspector?.root.offsetWidth ?? 0;
     const room = usableWidth - dockWidth - inspectorWidth - MIN_CANVAS_WIDTH - resizerWidth;

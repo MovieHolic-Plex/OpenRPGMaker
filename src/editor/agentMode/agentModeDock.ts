@@ -34,9 +34,21 @@ export function mountAgentModeDock(host: HTMLElement): () => void {
       dataset: { testid: "agent-mode-tab-agent" }, on: { click: () => select(true) },
       children: [el("span", { text: "에이전트" }), setupLabel],
     });
+    const closeButton = el("button", {
+      class: "agent-mode-close",
+      text: "✕",
+      attrs: { type: "button", title: "조수 접기", "aria-label": "조수 접기" },
+      dataset: { testid: "agent-mode-close" },
+      on: {
+        click: () => {
+          host.querySelector<HTMLButtonElement>(".ai-chat-collapse")?.click();
+        },
+      },
+    });
     const tabs = el("div", {
-      class: "agent-mode-tabs", attrs: { role: "tablist", "aria-label": "AI 작업 방식" }, children: [assistantTab, agentTab],
+      class: "agent-mode-tabs", attrs: { role: "tablist", "aria-label": "AI 작업 방식" }, children: [assistantTab, agentTab, closeButton],
       on: { keydown: (event) => {
+        if ((event.target as HTMLElement | null)?.getAttribute("role") !== "tab") return;
         const key = (event as KeyboardEvent).key;
         if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(key)) return;
         event.preventDefault();

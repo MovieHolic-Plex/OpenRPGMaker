@@ -1,6 +1,7 @@
 import { el } from "@/util/dom";
 import { store } from "@/project/store";
 import { editorState } from "@/editor/editorState";
+import { openAiAssistantPanel } from "@/editor/aiAssistantBridge";
 import { focusProjectStartMap } from "@/editor/mapSelection";
 import { SEGMENT_STARTER_EVENT_ID } from "@/project/playableSegmentContract";
 import { DEFAULT_TILESET_ID } from "@/project/defaults/constants";
@@ -107,17 +108,21 @@ export function mountFirstRunGuide(dock: HTMLElement, layout: HTMLElement): () =
     }, edited && !tested) : undefined));
     if (tested) host.append(action("맵 꾸미기", "first-run-paint", () => { editorState.set({ tool: "paint", layer: "lower" }); dismiss(); }, true));
     host.append(el("footer", { class: "first-run-guide-ai", children: [el("h3", { text: "필요할 때 AI 조수" }),
-      el("p", { text: "다음 장면을 만드는 데 도움을 받을 수 있어요." }), action("조수 열기", "first-run-open-ai", dismiss),
+      el("p", { text: "다음 장면을 만드는 데 도움을 받을 수 있어요." }), action("조수 열기", "first-run-open-ai", () => { dismiss(); openAiAssistantPanel(); }),
     ] }));
   };
   const unsubscribe = store.subscribe(() => render());
+  const onAssistantOpen = () => {
+    if (store.getCurrent().flags.firstRunGuide === true) dismiss();
+  };
   const tested = (event: Event) => {
     const project = store.getCurrent();
     if (!project.flags.firstRunGuide || !project.flags.firstRunDialogueEdited || project.flags.firstRunTested) return;
     if ((event as CustomEvent<{ projectFingerprint?: string }>).detail?.projectFingerprint !== authoringProjectFingerprint(project)) return;
     store.update(p => { p.flags.firstRunTested = true; }, { scope: "project", label: "첫 테스트 플레이 확인", origin: "system" });
   };
+  window.addEventListener("oprn:ai-panel-open", onAssistantOpen);
   window.addEventListener(AUTHORING_TEST_BOOT_SUCCESS_EVENT, tested);
   render();
-  return () => { unsubscribe(); window.removeEventListener(AUTHORING_TEST_BOOT_SUCCESS_EVENT, tested); layout.classList.remove("has-first-run-guide"); host.remove(); };
+  return () => { unsubscribe(); window.removeEventListener("oprn:ai-panel-open", onAssistantOpen); window.removeEventListener(AUTHORING_TEST_BOOT_SUCCESS_EVENT, tested); layout.classList.remove("has-first-run-guide"); host.remove(); };
 }
