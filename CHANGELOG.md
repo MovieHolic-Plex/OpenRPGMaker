@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.440.0 — 2026-11-28
+
+### 주요 변경
+
+- **object-gen-v2** — Phases 1–7 — 420 Carbon Medium 3/4 sprites across 13 bundles, 4 RoomSpecs & 8 store packs (#5416) (`69ec5c9`)
+
+### 기능
+
+- **object-gen-v2** — Phases 1–7 — 420 Carbon Medium 3/4 sprites across 13 bundles, 4 RoomSpecs & 8 store packs (#5416) (`69ec5c9`)
+
 ## 0.439.1 — 2026-11-28
 
 ### 주요 변경
