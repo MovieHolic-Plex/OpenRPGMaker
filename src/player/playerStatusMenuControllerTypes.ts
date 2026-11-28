@@ -23,6 +23,8 @@ export type PlayerStatusMenuControllerOptions = {
 export type PlayerStatusMenuController = {
   readonly reset: () => void;
   readonly renderMenu: (message?: string, selectedCommand?: StatusMenuCommandId) => HTMLElement | null;
+  /** 열린 메뉴를 현재 뷰포트/무대 크기에 맞춰 다시 그린다. 닫혀 있으면 아무것도 하지 않는다. */
+  readonly relayout: () => void;
   readonly openSaveMenu: () => void;
   /** 이벤트의 「메뉴 화면 열기」(screen:monster-box)가 보관함(PC) 화면을 바로 연다. */
   readonly openMonsterBox: () => void;

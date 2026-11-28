@@ -440,16 +440,38 @@ export function createPlayerStatusMenuController(options: PlayerStatusMenuContro
         onToTitle: confirmToTitle,
       },
     };
+    const viewport = (options.getPlayStage() ?? options.layout).closest<HTMLElement>(".play-viewport");
+    const liveStageRes = (() => {
+      if (viewport?.dataset.windowPanel) {
+        const pw = Number.parseFloat(viewport.style.getPropertyValue("--panel-w")) || 320;
+        const ph = Number.parseFloat(viewport.style.getPropertyValue("--panel-h")) || 300;
+        return { width: Math.round(pw), height: Math.round(ph) };
+      }
+      const cssW = Number.parseFloat(viewport?.style.getPropertyValue("--play-logical-width") || "");
+      const cssH = Number.parseFloat(viewport?.style.getPropertyValue("--play-logical-height") || "");
+      if (Number.isFinite(cssW) && cssW > 0 && Number.isFinite(cssH) && cssH > 0) {
+        return { width: Math.round(cssW), height: Math.round(cssH) };
+      }
+      const st = options.getPlayStage();
+      if (st && st.clientWidth > 0 && st.clientHeight > 0) {
+        return { width: st.clientWidth, height: st.clientHeight };
+      }
+      return undefined;
+    })();
     const hub = hubMenuEnabled(project, session);
     if (hub && mode === "main" && !/^[tcs]\d/.test(hubFocus ?? "")) hubFocus = hubReturnFocus;
     const panel = hub
       ? renderHubMenu({
         ...menuOptions,
-        board: hubBoardFor(project, (options.getPlayStage() ?? options.layout).closest<HTMLElement>(".play-viewport")),
+        ...(liveStageRes ? { stageResolution: liveStageRes } : {}),
+        board: hubBoardFor(project, viewport),
         hubFocus, hubSel, hubCand, hubActorId,
         hubActions: { focus: focusHub, openPage: openHubPage, back: hubBack },
       })
-      : renderPlayerStatusMenu(menuOptions);
+      : renderPlayerStatusMenu({
+        ...menuOptions,
+        ...(liveStageRes ? { stageResolution: liveStageRes } : {}),
+      });
     panel.dataset.detailState = detailStateKey();
     const changedPage = currentMenu()?.dataset.detailState !== panel.dataset.detailState;
     const live = replaceMenu(panel);
@@ -1814,7 +1836,14 @@ export function createPlayerStatusMenuController(options: PlayerStatusMenuContro
 
   const isCapturingKey = (): boolean => capturingKeyAction !== undefined;
 
-  return { reset, renderMenu, openSaveMenu, openMonsterBox, openSkillScreen, openLifeRecoveryLedger, toggleMenu, handleKey, handleExtraKey, isCapturingKey };
+  const relayout = (): void => {
+    const existing = currentMenu();
+    if (!existing || existing.dataset.statusMenuClosing === "1") return;
+    const currentMsg = existing.querySelector<HTMLElement>("[data-testid='status-menu-message']")?.textContent?.trim() || undefined;
+    renderMenu(currentMsg, selectedCommand);
+  };
+
+  return { reset, renderMenu, relayout, openSaveMenu, openMonsterBox, openSkillScreen, openLifeRecoveryLedger, toggleMenu, handleKey, handleExtraKey, isCapturingKey };
 }
 
 function isRailNavKey(key: RuntimeMenuKey): boolean {

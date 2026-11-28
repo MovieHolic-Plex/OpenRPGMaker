@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { describe, expect, it } from "vitest";
-import { hubMenuEnabled, hubPageFor, renderHubMenu } from "@/player/hubMenu";
+import { hubBoardFor, hubMenuEnabled, hubPageFor, renderHubMenu } from "@/player/hubMenu";
 import type { PlayerStatusMenuActions } from "@/player/playerStatusMenuTypes";
 import { normalizeSystemRecords } from "@/project/databaseRecordModel";
 import { createBlankProject } from "@/project/defaults";
@@ -71,5 +71,43 @@ describe("ESC 허브 메뉴", () => {
     expect(panel.querySelector("[data-testid='hub-item-description']")?.textContent).toBe("첫 줄 설명이다. 둘째 줄도 잘리지 않고 끝까지 보여야 하는 긴 설명이다.");
     expect(panel.querySelector(`[data-testid='hub-item-${item.id}'] .hub-ic32, [data-testid='hub-item-${item.id}'] img`)).not.toBeNull();
     expect(panel.textContent).not.toContain("특수");
+  });
+
+  it("hubBoardFor 가 adaptive 무대 크기를 읽고 극단 비율에서도 잘리지 않게 맞춘다", () => {
+    const project = combatProject();
+    project.system.playResolution = { width: 480, height: 270 };
+    const mkViewport = (w: number, h: number, windowPanelH?: number): HTMLElement => {
+      const vp = document.createElement("div");
+      vp.className = "play-viewport";
+      vp.style.setProperty("--play-logical-width", `${w}px`);
+      vp.style.setProperty("--play-logical-height", `${h}px`);
+      if (windowPanelH !== undefined) {
+        vp.dataset.windowPanel = "true";
+        vp.style.setProperty("--panel-h", `${windowPanelH}px`);
+      }
+      return vp;
+    };
+
+    // UWQHD 3440×1440 (6x → 574×240): 가로 꽉 채움, zoom 1, 잘림 0
+    expect(hubBoardFor(project, mkViewport(574, 240))).toMatchObject({ w: 574, h: 240, zoom: 1, tall: false, offsetX: 0, offsetY: 0 });
+    // QHD 2560×1440 (5x → 512×288): 가로·세로 꽉 채움
+    expect(hubBoardFor(project, mkViewport(512, 288))).toMatchObject({ w: 512, h: 288, zoom: 1, tall: false, offsetX: 0, offsetY: 0 });
+    // HD 1280×720 (3x → 427×240): 가로 배치 유지 + 427×240 안에 축소 맞춤
+    const hd = hubBoardFor(project, mkViewport(427, 240));
+    expect(hd.tall).toBe(false);
+    expect(hd.w * hd.zoom).toBeLessThanOrEqual(427.5);
+    expect(hd.h * hd.zoom).toBeLessThanOrEqual(240.5);
+    // Super-ultrawide 5120×1440 (8x → 640×180): 세로 잘림 없이 중앙 축소 맞춤
+    const sw = hubBoardFor(project, mkViewport(640, 180));
+    expect(sw.tall).toBe(false);
+    expect(sw.w * sw.zoom).toBeLessThanOrEqual(640.5);
+    expect(sw.h * sw.zoom).toBeLessThanOrEqual(180.5);
+    // Narrow desktop 420×800 (2x → 210×400): 세로 tall 모드 + 210 폭 안에 맞춤
+    const narrow = hubBoardFor(project, mkViewport(210, 400));
+    expect(narrow.tall).toBe(true);
+    expect(narrow.w * narrow.zoom).toBeLessThanOrEqual(210.5);
+    expect(narrow.h * narrow.zoom).toBeLessThanOrEqual(400.5);
+    // Mobile portrait windowPanel: 320×panelH 그대로
+    expect(hubBoardFor(project, mkViewport(195, 230, 400))).toMatchObject({ w: 320, h: 400, zoom: 1, tall: true });
   });
 });

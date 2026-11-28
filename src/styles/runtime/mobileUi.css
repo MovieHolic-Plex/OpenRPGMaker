@@ -664,15 +664,14 @@
   opacity: 0;
   pointer-events: none;
 }
-/* 세로 전투(adaptive DS / fullbleed): 조이스틱을 숨겨 하단 덱 전체를 전투 파티·커맨드 터치 영역으로 쓴다. */
-.player-layout .play-viewport[data-adaptive="true"][data-touch-layout="portrait"]:has(.battle-scene) > .touch-pad {
+/* 세로 전투(adaptive DS / fullbleed): 조이스틱과 전체화면 토글을 숨겨 하단 덱 전체를 전투 파티·커맨드 터치 영역으로 쓴다.
+   전투 장면은 상단 정렬(battleStageScale.ts)되고, HUD 덱은 실제 그려진 전장 바닥 바로 아래에서 뷰포트 하단까지 뻗는다
+   (100% 는 .battle-scene 논리 높이 480px 로 풀려 HUD 가 200px 로 잘렸으므로 --play-viewport-height 를 쓴다). */
+.player-layout .play-viewport[data-adaptive="true"][data-touch-layout="portrait"]:has(.battle-scene) > :is(.touch-pad, .play-fullscreen-toggle) {
   display: none;
 }
 .player-layout .play-viewport[data-adaptive="true"][data-window-panel][data-touch-layout="portrait"] .battle-scene:is([data-battle-ui-style])[data-battle-skin][data-battle-skin-family][data-battle-layout] {
-  --hud-band-h: max(200px, calc(100% - var(--hud-band-top) - var(--touch-band-bottom, 0px) - 8px));
+  --hud-band-top: calc(var(--play-stage-top, 0px) + (var(--battle-stage-offset-y, 0px) + 480px * var(--battle-stage-scale, 0.305)) * var(--play-scale, 2) + 8px);
+  --hud-band-h: min(320px, max(236px, calc(var(--play-viewport-height, 844px) - var(--hud-band-top) - var(--touch-band-bottom, 0px) - 8px)));
   --hud-zoom: 0.82;
-}
-/* 풀블리드 세로 전투는 전장을 상단 44% 에 두고 하단 56% 를 전투 HUD 덱으로 쓴다. */
-.player-layout .play-viewport[data-adaptive="true"][data-portrait-layout="fullbleed"][data-window-panel][data-touch-layout="portrait"] .battle-scene:is([data-battle-ui-style])[data-battle-skin][data-battle-skin-family][data-battle-layout] {
-  --hud-band-top: calc(var(--play-viewport-height, 844px) * 0.44);
 }

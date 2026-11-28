@@ -97,5 +97,7 @@ export type PlayerStatusMenuOptions = {
   readonly capturingKeyAction?: RemappableAction;
   readonly saveEnabled?: boolean;
   readonly waitModeEnabled?: boolean;
+  /** 활성 무대 논리 크기(adaptive 포함). 생략하면 프로젝트 기준 해상도를 쓴다. */
+  readonly stageResolution?: { readonly width: number; readonly height: number };
   readonly actions: PlayerStatusMenuActions;
 };

@@ -61,19 +61,89 @@ export function hubPageFor(options: Pick<PlayerStatusMenuOptions, "mode" | "sele
   }
 }
 
-/** 메뉴 판의 논리 크기. 세로 창 칸이면 그 칸, 아니면 무대 해상도를 480×270 기준 정수배로 나눈 값. */
-export type HubBoard = { readonly w: number; readonly h: number; readonly zoom: number; readonly tall: boolean };
+/** 메뉴 판의 논리 크기. 세로 창 칸이면 그 칸, 아니면 실제 활성 무대(adaptive 포함)에 맞춰 480×270 기준으로 놓는다. */
+export type HubBoard = {
+  readonly w: number;
+  readonly h: number;
+  readonly zoom: number;
+  readonly tall: boolean;
+  readonly offsetX?: number;
+  readonly offsetY?: number;
+};
+
+const HUB_MIN_LANDSCAPE_W = 480;
+const HUB_MIN_LANDSCAPE_H = 236;
+const HUB_MAX_LANDSCAPE_W = 640;
+const HUB_MAX_LANDSCAPE_H = 380;
+const HUB_MIN_TALL_W = 320;
+const HUB_MIN_TALL_H = 300;
+const HUB_MAX_TALL_H = 440;
+
+function liveStageLogicalSize(project: Project, viewport: HTMLElement | null): { readonly width: number; readonly height: number } {
+  if (viewport) {
+    const cssW = Number.parseFloat(viewport.style.getPropertyValue("--play-logical-width"));
+    const cssH = Number.parseFloat(viewport.style.getPropertyValue("--play-logical-height"));
+    if (Number.isFinite(cssW) && cssW > 0 && Number.isFinite(cssH) && cssH > 0) {
+      return { width: Math.round(cssW), height: Math.round(cssH) };
+    }
+    const stage = viewport.querySelector<HTMLElement>(":scope > .play-stage");
+    if (stage && stage.clientWidth > 0 && stage.clientHeight > 0) {
+      return { width: stage.clientWidth, height: stage.clientHeight };
+    }
+  }
+  return resolvePlayResolution(project.system);
+}
 
 export function hubBoardFor(project: Project, viewport: HTMLElement | null): HubBoard {
   if (viewport?.dataset.windowPanel) {
     const h = Number.parseFloat(viewport.style.getPropertyValue("--panel-h")) || 300;
-    return { w: 320, h: Math.round(h), zoom: 1, tall: true };
+    return { w: 320, h: Math.round(h), zoom: 1, tall: true, offsetX: 0, offsetY: 0 };
   }
-  const res = resolvePlayResolution(project.system);
+  const res = liveStageLogicalSize(project, viewport);
   const fit = Math.min(res.width / 480, res.height / 270);
-  const zoom = Number.isFinite(fit) && fit >= 2 ? Math.floor(fit) : 1;
-  const w = Math.floor(res.width / zoom), h = Math.floor(res.height / zoom);
-  return { w, h, zoom, tall: w < 440 };
+  const intZoom = Number.isFinite(fit) && fit >= 2 ? Math.floor(fit) : 1;
+  const availW = Math.floor(res.width / intZoom);
+  const availH = Math.floor(res.height / intZoom);
+  // 실제 세로 비율(availW < availH)만 tall — 1280×720(427×240)·1024×768(342×256) 같은 가로 화면은 가로 배치 유지.
+  const tall = availW < availH;
+  if (tall) {
+    if (availW >= HUB_MIN_TALL_W && availH >= HUB_MIN_TALL_H) {
+      const w = Math.min(420, availW);
+      const h = Math.min(HUB_MAX_TALL_H, availH);
+      return {
+        w, h, zoom: intZoom, tall: true,
+        offsetX: Math.floor((res.width - w * intZoom) / 2),
+        offsetY: Math.floor((res.height - h * intZoom) / 2),
+      };
+    }
+    const s = Math.min(availW / HUB_MIN_TALL_W, availH / HUB_MIN_TALL_H);
+    const w = HUB_MIN_TALL_W;
+    const h = Math.min(HUB_MAX_TALL_H, Math.max(HUB_MIN_TALL_H, Math.round(availH / Math.max(s, 0.01))));
+    const scale = Math.min(res.width / w, res.height / h);
+    return {
+      w, h, zoom: scale, tall: true,
+      offsetX: Math.floor((res.width - w * scale) / 2),
+      offsetY: Math.floor((res.height - h * scale) / 2),
+    };
+  }
+  if (availW >= HUB_MIN_LANDSCAPE_W && availH >= HUB_MIN_LANDSCAPE_H) {
+    const w = Math.min(HUB_MAX_LANDSCAPE_W, availW);
+    const h = Math.min(HUB_MAX_LANDSCAPE_H, availH);
+    return {
+      w, h, zoom: intZoom, tall: false,
+      offsetX: Math.floor((res.width - w * intZoom) / 2),
+      offsetY: Math.floor((res.height - h * intZoom) / 2),
+    };
+  }
+  const s = Math.min(availW / HUB_MIN_LANDSCAPE_W, availH / 240);
+  const w = Math.min(HUB_MAX_LANDSCAPE_W, Math.max(HUB_MIN_LANDSCAPE_W, Math.round(availW / Math.max(s, 0.01))));
+  const h = Math.min(HUB_MAX_LANDSCAPE_H, Math.max(240, Math.round(availH / Math.max(s, 0.01))));
+  const scale = Math.min(res.width / w, res.height / h);
+  return {
+    w, h, zoom: scale, tall: false,
+    offsetX: Math.floor((res.width - w * scale) / 2),
+    offsetY: Math.floor((res.height - h * scale) / 2),
+  };
 }
 
 export type HubMenuOptions = PlayerStatusMenuOptions & {
@@ -120,17 +190,20 @@ export function renderHubMenu(options: HubMenuOptions): HTMLElement {
   panel.dataset.hubTall = String(board.tall);
   applyHubTheme(panel, project);
 
-  const stage = document.createElement("div");
-  stage.className = "hub-board";
-  stage.style.width = `${board.w}px`;
-  stage.style.height = `${board.h}px`;
-  if (board.zoom > 1) stage.style.transform = `scale(${board.zoom})`;
   const back = document.createElement("div");
   back.className = "hub-back";
   const titleArt = hubTitleArt(project);
   if (titleArt) back.style.backgroundImage = `linear-gradient(180deg, rgba(2,4,16,.2), rgba(2,4,16,.55)), ${cssUrl(titleArt)}`;
   else back.dataset.fallback = "true";
-  stage.append(back);
+  panel.append(back);
+
+  const stage = document.createElement("div");
+  stage.className = "hub-board";
+  stage.style.width = `${board.w}px`;
+  stage.style.height = `${board.h}px`;
+  if (board.offsetX) stage.style.left = `${board.offsetX}px`;
+  if (board.offsetY) stage.style.top = `${board.offsetY}px`;
+  if (Math.abs(board.zoom - 1) > 1e-4) stage.style.transform = `scale(${board.zoom})`;
 
   const ctx: Ctx = { options, snapshot, board, stage, page };
   if (page === "hub") drawHub(ctx);
@@ -357,22 +430,26 @@ function drawHub(ctx: Ctx): void {
   const others = commands.filter((command) => !isHubTileCommand(command));
   const party = snapshot.partyRows.slice(0, 4);
   const n = Math.max(1, party.length);
-  const sysH = tall ? 44 : 54;
+  const sysH = tall ? (others.length > 5 ? 54 : 44) : (H < 252 ? 50 : 54);
   let cx: number, cy: number, cw: number, ch: number, tx: number, ty: number, tw: number, th: number, sx: number, sy: number, sw: number, sh: number;
   if (!tall) {
     // 동료가 적으면 카드를 넓히지 않고(혼자면 판 절반이 빈다) 그 자리를 오른쪽 칸에 준다.
-    const cardsW = Math.min(Math.round((W - 2 * M) * (n >= 4 ? 0.56 : 0.48)), n * 150);
+    // 4인 파티는 480 폭에서 카드 폭 65px 이상 확보해 이름·HP 줄바꿈(H 514/51 / P 4)을 막는다.
+    const share = n >= 4 ? (W < 540 ? 0.60 : 0.56) : 0.48;
+    const cardsW = Math.min(Math.round((W - 2 * M) * share), n * 150);
     cw = Math.floor((cardsW - (n - 1) * G) / n); ch = H - 2 * M; cx = M; cy = M;
     tx = M + n * cw + n * G; tw = Math.floor((W - M - tx - G) / 2);
     th = Math.floor((H - 2 * M - sysH - 2 * G) / 2); ty = M;
     sx = tx; sy = M + 2 * th + 2 * G; sw = W - M - tx; sh = H - M - sy;
   } else {
-    cw = Math.floor((W - 2 * M - (n - 1) * G) / n); ch = H >= 330 ? 118 : 92; cx = M; cy = M;
+    cw = Math.floor((W - 2 * M - (n - 1) * G) / n); ch = H >= 330 ? 114 : 104; cx = M; cy = M;
     tx = M; ty = M + ch + G; tw = Math.floor((W - 2 * M - G) / 2);
     th = Math.floor((H - 2 * M - ch - G - sysH - 2 * G) / 2);
     sx = M; sy = ty + 2 * th + 2 * G; sw = W - 2 * M; sh = H - M - sy;
   }
   const big = !tall;
+  const faceSize = !big ? (ch >= 112 ? 32 : 24) : ch >= 252 ? 48 : ch >= 220 ? 36 : 28;
+  const walkScale: 0 | 1 | 2 = !big ? 0 : ch >= 252 ? 2 : ch >= 200 ? 1 : 0;
   const mpTerm = resolveTerms(project).mp || "MP";
   party.forEach((row, index) => {
     const actor = actorRecord(project, row.actorId);
@@ -380,14 +457,14 @@ function drawHub(ctx: Ctx): void {
     const stats = actor ? actorStats(project, session, actor, true) : undefined;
     const worn = actor ? wornEquipment(project, session, actor) : undefined;
     const weapon = worn?.weapon ? project.database.equipment.find((e) => e.id === worn.weapon) : undefined;
-    const html = `${faceHtml(project, row, big ? 48 : 32)}`
-      + `<div class="nm"><span class="ttl">${esc(row.name)}</span><span class="sm dim">Lv${row.level}</span></div>`
+    const html = `${faceHtml(project, row, faceSize)}`
+      + `<div class="nm"><span class="ttl nw">${esc(row.name)}</span><span class="sm dim nw">Lv${row.level}</span></div>`
       + `<div class="sm dim nw">${esc(row.className)}</div>`
-      + (big ? `<div class="sm">${row.stateNames.length ? `<span class="chip bad">${esc(row.stateNames[0]!)}</span>` : `<span class="faint">상태 정상</span>`}</div>` : "")
+      + (big ? `<div class="sm nw">${row.stateNames.length ? `<span class="chip bad">${esc(row.stateNames[0]!)}</span>` : `<span class="faint">상태 정상</span>`}</div>` : "")
       + vitHtml("HP", "var(--hub-hp)", v.hp, v.maxHp) + vitHtml(mpTerm, "var(--hub-mp)", v.mp, v.maxMp)
       + (big && stats ? `<div class="mini sm">${STAT_ROWS.map(([k, l]) => `<span><span class="dim">${l[0]}</span>${stats[k]}</span>`).join("")}</div>`
-        + `<div class="wp sm">${iconHtml(project, weapon?.iconResourceId ?? weapon?.imageResourceId, 16)}<span>${esc(weapon?.name ?? "맨손")}</span></div>`
-        + `<div class="walk">${walker(ctx, row.actorId, row.name, 2)}</div>` : "");
+        + `<div class="wp sm">${iconHtml(project, weapon?.iconResourceId ?? weapon?.imageResourceId, 16)}<span class="nw">${esc(weapon?.name ?? "맨손")}</span></div>`
+        + (walkScale > 0 ? `<div class="walk">${walker(ctx, row.actorId, row.name, walkScale)}</div>` : "") : "");
     const card = box(ctx, "hub-card", cx + index * (cw + G), cy, cw, ch, html, "button");
     card.dataset.hubK = `c${index}`;
     card.dataset.testid = `hub-card-${row.actorId}`;
@@ -632,8 +709,13 @@ function drawEquipment(ctx: Ctx): void {
   const tall = board.tall;
   const dollW = tall ? board.w - 2 * M : Math.min(224, board.w - M - (M + lw + 4) - 120);
   // 슬롯 두 줄기(왼쪽·오른쪽) 사이 또는 마지막 빈칸에 걷기 그림(2배 48×64)을 세운다.
+  const compactEquip = !tall && hh < 225;
+  const slotStep = compactEquip ? 31 : 34;
+  const eqWalkScale: 1 | 2 = compactEquip ? 1 : 2;
+  const eqWalkW = eqWalkScale * 24;
+  const eqWalkH = eqWalkScale * 32;
   const slotW = tall ? 104 : Math.floor((dollW - 8) / 2) - 2;
-  const pos = (i: number): [number, number] => [i % 2 === 0 ? 4 : dollW - 4 - slotW, 4 + Math.floor(i / 2) * 34];
+  const pos = (i: number): [number, number] => [i % 2 === 0 ? 4 : dollW - 4 - slotW, 4 + Math.floor(i / 2) * slotStep];
   const slotHtml = slots.map((slot, i) => {
     const eq = project.database.equipment.find((e) => e.id === worn[slot.id as keyof ActorInitialEquipment]);
     const [x, y] = pos(i);
@@ -642,16 +724,16 @@ function drawEquipment(ctx: Ctx): void {
   }).join("");
   const rowsUsed = Math.ceil(slots.length / 2);
   const odd = slots.length % 2 === 1;
-  const walkTop = tall ? 6 : odd ? 4 + (rowsUsed - 1) * 34 - 2 : 4 + rowsUsed * 34;
-  const walkLeft = tall || !odd ? Math.floor(dollW / 2) - 24 : dollW - 4 - Math.floor(slotW / 2) - 24;
-  const candTop = tall ? 4 + rowsUsed * 34 + 2 : walkTop + 70;
+  const walkTop = tall ? 6 : odd ? 4 + (rowsUsed - 1) * slotStep - 2 : 4 + rowsUsed * slotStep;
+  const walkLeft = tall || !odd ? Math.floor(dollW / 2) - Math.floor(eqWalkW / 2) : dollW - 4 - Math.floor(slotW / 2) - Math.floor(eqWalkW / 2);
+  const candTop = tall ? 4 + rowsUsed * slotStep + 2 : Math.max(4 + rowsUsed * slotStep + 2, walkTop + eqWalkH + 6);
   const candHtml = `<div class="sm dim cand-h" style="top:${candTop}px">${esc(slots[slotIndex]?.label ?? "")} 바꾸기 · 가방에서</div><div class="cands sm" style="top:${candTop + 14}px;width:${dollW - 8}px">${cands.length ? cands.map((entry, j) => {
     const unequip = entry.testId === "status-menu-equipment-item-none";
     const eq = unequip ? undefined : project.database.equipment.find((e) => entry.testId === `status-menu-equipment-item-${e.id}`);
     return `<button type="button" class="cand${j === options.hubCand ? " cur" : ""}" data-hub-k="n${j}" data-hub-preview="true" data-testid="hub-cand-${esc(entry.testId ?? String(j))}">${unequip ? "벗기" : `${iconHtml(project, eq?.iconResourceId ?? eq?.imageResourceId, 16)}${esc(entry.label)}`}</button>`;
   }).join("") : '<span class="faint">맞는 장비 없음</span>'}</div>`
     + (optimize && optimize.attributes?.equipmentGain && optimize.attributes.equipmentGain !== "0" ? `<button type="button" class="cand best" data-hub-k="o0" data-testid="hub-optimize" style="position:absolute;right:4px;top:${candTop - 2}px">최강 장비 ▲${esc(optimize.attributes.equipmentGain)}</button>` : "");
-  const doll = `<div class="walk" style="position:absolute;left:${walkLeft}px;top:${walkTop}px">${walker(ctx, actorId, actor.name, 2)}</div>${slotHtml}${candHtml}`;
+  const doll = `<div class="walk" style="position:absolute;left:${walkLeft}px;top:${walkTop}px">${walker(ctx, actorId, actor.name, eqWalkScale)}</div>${slotHtml}${candHtml}`;
 
   const deltas = cand?.statDelta ?? slotEntry?.statDelta ?? [];
   const show = candEq ?? (cand ? undefined : currentEq);

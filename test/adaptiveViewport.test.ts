@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { calculateAdaptiveViewport } from "@/player/playSurfaceScale";
 import { calculateTouchLayout } from "@/player/playSurface";
+import { BATTLE_WIDE_LOGICAL_WIDTH_MAX, calculateBattleAssetZoom, calculateBattleStageWidth } from "@/player/battleStageScale";
 import {
   normalizePlaySurfaceScale,
   normalizePortraitLayout,
@@ -122,5 +123,25 @@ describe("adaptive viewport & portrait layout modes", () => {
     expect(calculateAdaptiveViewport(1920, 1080, 640, 360)).toMatchObject({ scale: 3, logicalWidth: 640, logicalHeight: 360 });
     expect(calculateAdaptiveViewport(1920, 1080, 480, 270)).toMatchObject({ scale: 4, logicalWidth: 480, logicalHeight: 270 });
     expect(calculateAdaptiveViewport(1920, 1080, 384, 216)).toMatchObject({ scale: 5, logicalWidth: 384, logicalHeight: 216 });
+  });
+
+  it("keeps battle asset zoom bounded on narrow/superwide stages and supports 21:9 UWQHD battle width", () => {
+    // 좁은 세로 폰(stageScale ~0.305), 좁은 데스크톱(0.328), 초광폭(0.375)에서 1.33~1.64배 폭주를 막는다.
+    expect(calculateBattleAssetZoom(195 / 640).zoom).toBe(1);
+    expect(calculateBattleAssetZoom(210 / 640).zoom).toBe(1);
+    expect(calculateBattleAssetZoom(180 / 480).zoom).toBe(1);
+    expect(calculateBattleAssetZoom(0.406).zoom).toBe(1);
+    // 기존 표준 데스크톱 배율(320×240, 480×270, 640×360, 640×480)은 유지.
+    expect(calculateBattleAssetZoom(0.5).zoom).toBeCloseTo(1, 5);
+    expect(calculateBattleAssetZoom(0.5625).zoom).toBeCloseTo(1 / 1.125, 5);
+    expect(calculateBattleAssetZoom(0.75).zoom).toBeCloseTo(2 / 1.5, 5);
+    expect(calculateBattleAssetZoom(1).zoom).toBe(1);
+
+    // UWQHD 3440×1440 (574×240): 21:9 논리 폭 1148 로 좌우 필러박스 0
+    expect(calculateBattleStageWidth(574, 240, true)).toBe(1148);
+    // Super-ultrawide 5120×1440 (640×180): 최대 21.6:9 상한(1152)에서 절제
+    expect(calculateBattleStageWidth(640, 180, true)).toBe(BATTLE_WIDE_LOGICAL_WIDTH_MAX);
+    // 16:9 FHD (480×270): 기존과 동일한 853
+    expect(calculateBattleStageWidth(480, 270, true)).toBe(853);
   });
 });

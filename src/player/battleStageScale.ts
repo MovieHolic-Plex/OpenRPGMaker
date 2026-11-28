@@ -41,12 +41,16 @@ export const BATTLE_ASSET_PIXEL_SCALE = 2;
 export function calculateBattleAssetZoom(stageScale: number): { readonly zoom: number; readonly pixels: number } {
   const exact = BATTLE_ASSET_PIXEL_SCALE * stageScale;
   if (!Number.isFinite(exact) || exact <= 0) return { zoom: 1, pixels: BATTLE_ASSET_PIXEL_SCALE };
+  // 좁은 세로 무대(390×844 · 420×800)나 초광폭(5120×1440)에서 stageScale < 0.45 일 때
+  // pixels=1 로 강제 올리면 zoom 이 1.33~1.64배까지 커져 몬스터가 아군·화면 밖으로 넘친다.
+  // 이때는 배틀러 비율(zoom 1)을 유지한다(조상 --play-scale 이 이미 정수 배율로 키운다).
+  if (exact < 0.9) return { zoom: 1, pixels: BATTLE_ASSET_PIXEL_SCALE };
   const pixels = Math.max(1, Math.round(exact));
   return { zoom: pixels / exact, pixels };
 }
 
-/** 넓은 화면(16:9) 게임에서 도트 측면 전투가 쓰는 최대 논리 폭. 480 × 16/9 ≈ 853.3. */
-export const BATTLE_WIDE_LOGICAL_WIDTH_MAX = 854;
+/** 넓은 화면(16:9 ~ 21:9 울트라와이드) 게임에서 도트 측면 전투가 쓰는 최대 논리 폭. 480 × 21.6/9 = 1152. */
+export const BATTLE_WIDE_LOGICAL_WIDTH_MAX = 1152;
 
 /**
  * 전투 무대의 논리 폭. 높이는 480 으로 두고 폭만 host 비율을 따른다(640~854).
@@ -72,7 +76,8 @@ type ScaleBinding = { readonly sync: () => void; readonly cleanup: () => void };
  * host 크기를 관찰해 scene 에 `--battle-stage-scale` 과 중앙 정렬 오프셋을 세팅한다.
  * scene 은 CSS 에서 640×480 고정 + transform-origin: top left 를 전제로 한다.
  */
-export function bindBattleStageScale(host: HTMLElement, scene: HTMLElement): ScaleBinding {
+export function bindBattleStageScale(host: HTMLElement, scene: HTMLElement, onResize?: () => void): ScaleBinding {
+  let prevSignature = "";
   const sync = (): void => {
     // **레이아웃 크기**(clientWidth/Height)를 쓴다. getBoundingClientRect 는 조상의 transform 이
     // 곱해진 시각 크기를 돌려주는데, 실제 플레이 경로에서 host 는 `.play-stage`(레이아웃 320×240,
@@ -94,8 +99,15 @@ export function bindBattleStageScale(host: HTMLElement, scene: HTMLElement): Sca
     // battle-stage 바탕이 덮는다. 축소(플레이 경로의 0.5 등)는 조상 배율이 맞추므로 그대로 둔다.
     const scale = fit >= 1 ? Math.floor(fit * 4) / 4 : fit;
     // transform-origin 이 top left 라 스케일 후 남는 여백을 직접 반으로 나눠 중앙에 놓는다.
+    // 단, 모바일 세로 창 칸(data-window-panel)은 하단에 HUD 덱이 붙으므로 전장을 상단에 정렬해 위쪽 검은 띠와
+    // 풀블리드에서 HUD 가 전장을 덮는 겹침을 막는다.
+    const viewport = host.closest<HTMLElement>(".play-viewport");
+    const portraitPanel = Boolean(viewport?.dataset.windowPanel && viewport.dataset.touchLayout === "portrait");
+    const playScale = Number.parseFloat(viewport?.style.getPropertyValue("--play-scale") || "") || 1;
     const offsetX = Math.max(0, (width - logicalWidth * scale) / 2);
-    const offsetY = Math.max(0, (height - BATTLE_LOGICAL_HEIGHT * scale) / 2);
+    const offsetY = portraitPanel
+      ? (viewport?.dataset.portraitLayout === "fullbleed" ? Math.round(8 / Math.max(playScale, 1)) : 0)
+      : Math.max(0, (height - BATTLE_LOGICAL_HEIGHT * scale) / 2);
     scene.style.setProperty("--battle-stage-width", `${logicalWidth}px`);
     if (logicalWidth !== BATTLE_LOGICAL_WIDTH) scene.dataset.battleStageWide = "true";
     else delete scene.dataset.battleStageWide;
@@ -104,14 +116,19 @@ export function bindBattleStageScale(host: HTMLElement, scene: HTMLElement): Sca
     scene.style.setProperty("--battle-stage-offset-y", `${offsetY}px`);
     scene.dataset.battleStageScale = scale.toFixed(3);
     // 도트 측면 전투만: 배틀러 필드를 정수 배율로 맞춘다(calculateBattleAssetZoom).
+    let assetZoom = 1;
     if (scene.dataset.battleMotion === "retro") {
       const asset = calculateBattleAssetZoom(scale);
+      assetZoom = asset.zoom;
       scene.style.setProperty("--battle-asset-zoom", String(asset.zoom));
       scene.dataset.battleAssetScale = String(asset.pixels);
     } else {
       scene.style.removeProperty("--battle-asset-zoom");
       delete scene.dataset.battleAssetScale;
     }
+    const signature = `${logicalWidth}:${scale.toFixed(4)}:${assetZoom.toFixed(4)}`;
+    if (prevSignature && prevSignature !== signature) onResize?.();
+    prevSignature = signature;
   };
 
   sync();

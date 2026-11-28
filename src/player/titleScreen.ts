@@ -733,7 +733,7 @@ function renderTitleNodes(settings: TitleScreenSettings, project: Project): HTML
       dataset: { testid: "title-text" },
     });
     node.style.left = logicalX(settings.layout.titleX);
-    node.style.top = logicalY(settings.layout.titleY);
+    node.style.top = `max(6px, min(${logicalY(settings.layout.titleY)}, calc(100% - 128px)))`;
     node.style.setProperty("--title-left", logicalX(settings.layout.titleX));
     nodes.push(node);
   }
@@ -884,7 +884,10 @@ function renderMenu(
     }
     menu.dataset.belowLogo = "true";
   }
-  menu.style.top = logicalY(top);
+  const estMenuH = options.length > 0 ? options.length * 20 + 10 : 0;
+  menu.style.top = estMenuH > 0
+    ? `max(4px, min(${logicalY(top)}, calc(100% - ${estMenuH}px - 4px)))`
+    : logicalY(top);
   for (const [index, option] of options.entries()) {
     menu.append(
       titleOption(

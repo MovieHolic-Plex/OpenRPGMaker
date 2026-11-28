@@ -83,6 +83,13 @@ export function createPlaySurface(
   const syncCurrent = (): void => {
     const mode = effectiveScaleMode();
     viewport.dataset.scaleMode = mode;
+    if (mode === "adaptive") {
+      viewport.dataset.adaptive = "true";
+      viewport.dataset.portraitLayout = portraitLayout;
+    } else {
+      delete viewport.dataset.adaptive;
+      delete viewport.dataset.portraitLayout;
+    }
     syncPlaySurfaceMetrics(viewport, resolution, mode, topAlignPortrait, touchUi, portraitLayout, updateLogical);
   };
 
@@ -116,7 +123,7 @@ export function createPlaySurface(
  * 게임 px 12px 글자 기준으로 다시 잡았다: 320 급(창 칸·320×240 게임) = 작은 배치, 480×270·640×360 = 압축, 그보다 크면 넓은 배치.
  */
 function shopFitFor(resolution: Readonly<PlayResolution>): "tiny" | "compact" | "full" {
-  return resolution.width <= 360 ? "tiny" : resolution.width <= 640 || resolution.height <= 360 ? "compact" : "full";
+  return resolution.width <= 360 || resolution.height <= 200 ? "tiny" : resolution.width <= 640 || resolution.height <= 360 ? "compact" : "full";
 }
 
 /** 320×240 기준 UI 를 이 무대에서 몇 배로 키울지. 가로·세로 모두 1.5배 이상(1024×768 등)일 때만 키운다 — 세로 풀블리드(195×422)는 좁은 모바일이라 제외. */
