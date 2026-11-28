@@ -1838,7 +1838,7 @@ export function createPlayerStatusMenuController(options: PlayerStatusMenuContro
 
   const relayout = (): void => {
     const existing = currentMenu();
-    if (!existing || existing.dataset.statusMenuClosing === "1") return;
+    if (!existing || existing.dataset.statusMenuClosing === "1" || !existing.dataset.statusMenuScreen) return;
     const currentMsg = existing.querySelector<HTMLElement>("[data-testid='status-menu-message']")?.textContent?.trim() || undefined;
     renderMenu(currentMsg, selectedCommand);
   };

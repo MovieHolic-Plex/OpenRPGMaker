@@ -120,7 +120,7 @@
 .hub-menu .hub-tile .peek { display: flex; gap: 2px; }
 .hub-menu .hub-tile-line { display: flex; gap: 2px; align-items: center; }
 .hub-menu .hub-tile-state { display: flex; justify-content: space-between; }
-.hub-menu .hub-sys { display: flex; flex-direction: column; justify-content: center; gap: 3px; padding: 3px 6px; overflow: hidden; }
+.hub-menu .hub-sys { display: flex; flex-direction: column; justify-content: center; gap: 3px; padding: 3px 6px; overflow-y: auto; scrollbar-width: none; }
 .hub-menu .hub-sys .info { display: flex; gap: 8px; min-width: 0; }
 .hub-menu .hub-sys .info .tm { margin-left: auto; }
 .hub-menu .hub-sys .btns { display: flex; flex-wrap: wrap; gap: 2px 3px; }

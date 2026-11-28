@@ -192,7 +192,6 @@ function syncPlaySurfaceMetrics(
       devicePixelRatio: dpr,
     });
     const nextLogical: Readonly<PlayResolution> = { width: adaptive.logicalWidth, height: adaptive.logicalHeight };
-    onLogicalUpdate?.(nextLogical);
     const scale = adaptive.scale;
     const crop = calculatePlaySurfaceCropMetrics(bounds.width, bounds.height, scale, nextLogical.width, nextLogical.height);
     const left = Math.floor((bounds.width - adaptive.stageWidth) / 2);
@@ -213,6 +212,7 @@ function syncPlaySurfaceMetrics(
     viewport.style.setProperty("--play-stage-height", cssPx(adaptive.stageHeight));
     viewport.dataset.scale = scale.toFixed(3);
     syncMobileUiMetrics(viewport, bounds.width, bounds.height, scale);
+    onLogicalUpdate?.(nextLogical);
     return;
   }
   const scale = calculatePlaySurfaceScale(bounds.width, bounds.height, resolution.width, resolution.height, scaleMode, dpr);
@@ -646,7 +646,6 @@ function syncTouchLayout(
     windowPanel: windowPanelEnabled(),
   });
   const activeLogical: Readonly<PlayResolution> = { width: layout.logicalWidth, height: layout.logicalHeight };
-  onLogicalUpdate?.(activeLogical);
   const scale = layout.scale;
   viewport.dataset.layout = layout.mode;
   viewport.dataset.touchLayout = layout.mode;
@@ -702,6 +701,7 @@ function syncTouchLayout(
     delete viewport.dataset.windowPanel;
     for (const name of ["--panel-w", "--panel-h", "--panel-top", "--panel-left", "--panel-unscale", "--panel-scale", "--panel-cx", "--panel-cy", "--panel-room-top", "--panel-room-left", "--panel-room-w", "--panel-room-h"]) viewport.style.removeProperty(name);
   }
+  onLogicalUpdate?.(activeLogical);
   // 상점 배치: 창 칸 안이면 칸 크기(320×300 = 작은 배치), 아니면 논리 해상도로 고른다.
   viewport.dataset.shopFit = layout.panel ? "tiny" : shopFitFor(activeLogical);
   // 세로 풀블리드 또는 가로에서 무대가 조작 칸까지 넓어지면 조작은 무대 위에 반투명하게 얹힌다(mobileUi.css).

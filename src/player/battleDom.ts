@@ -270,7 +270,7 @@ export function mountBattleScene(options: BattleDomOptions): BattleDomController
           node.style.removeProperty("--battle-enemy-fit");
         }
       }
-      syncBattleField(field, options.runtime.snapshot(), undefined, lastFieldPresentation);
+      syncBattleField(field, withoutUnannouncedEnemies(options.runtime.snapshot()), undefined, lastFieldPresentation);
     });
   };
   const stageScale = emerald

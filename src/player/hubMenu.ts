@@ -430,7 +430,7 @@ function drawHub(ctx: Ctx): void {
   const others = commands.filter((command) => !isHubTileCommand(command));
   const party = snapshot.partyRows.slice(0, 4);
   const n = Math.max(1, party.length);
-  const sysH = tall ? (others.length > 5 ? 54 : 44) : (H < 252 ? 50 : 54);
+  const sysH = tall ? (others.length > 5 ? 54 : 44) : (H < 252 ? (others.length > 5 ? 60 : 50) : (others.length > 5 ? 64 : 54));
   let cx: number, cy: number, cw: number, ch: number, tx: number, ty: number, tw: number, th: number, sx: number, sy: number, sw: number, sh: number;
   if (!tall) {
     // 동료가 적으면 카드를 넓히지 않고(혼자면 판 절반이 빈다) 그 자리를 오른쪽 칸에 준다.

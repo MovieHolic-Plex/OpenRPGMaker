@@ -671,7 +671,11 @@
   display: none;
 }
 .player-layout .play-viewport[data-adaptive="true"][data-window-panel][data-touch-layout="portrait"] .battle-scene:is([data-battle-ui-style])[data-battle-skin][data-battle-skin-family][data-battle-layout] {
-  --hud-band-top: calc(var(--play-stage-top, 0px) + (var(--battle-stage-offset-y, 0px) + 480px * var(--battle-stage-scale, 0.305)) * var(--play-scale, 2) + 8px);
+  --battle-scene-h: 480px;
+  --hud-band-top: calc(var(--play-stage-top, 0px) + (var(--battle-stage-offset-y, 0px) + var(--battle-scene-h) * var(--battle-stage-scale, 0.305)) * var(--play-scale, 2) + 8px);
   --hud-band-h: min(320px, max(236px, calc(var(--play-viewport-height, 844px) - var(--hud-band-top) - var(--touch-band-bottom, 0px) - 8px)));
   --hud-zoom: 0.82;
+}
+.player-layout .play-viewport[data-adaptive="true"][data-window-panel][data-touch-layout="portrait"] .battle-scene[data-monster-style="emerald"]:is([data-battle-ui-style])[data-battle-skin][data-battle-skin-family][data-battle-layout] {
+  --battle-scene-h: 320px;
 }
