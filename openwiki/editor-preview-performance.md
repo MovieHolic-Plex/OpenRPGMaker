@@ -157,7 +157,7 @@ synthetic 2x/4x copies (90/180 maps). Full tables: http://mdc-server:18301/edito
 - Hover/click hit-tests used `findEventCoveringPoint(editorWorkingEvents(map.events), x, y)`, which
   `structuredClone`s every event on every pointer move. `findWorkingEventCoveringPoint` tests the raw
   events (the footprint ignores draft metadata) and strips the draft from the hit only.
-- `rightInspector.ts` resolved the BGM name through the whole music catalog on every cursor-cell repaint;
+- Map BGM label lookup (historically measured when the former inspector column was mounted; that column was removed in 2026-11-28) resolved the BGM name through the whole music catalog on every cursor-cell repaint;
   non-empty names are now memoized per project object (the store replaces the object on change).
 
 Not changed (ranked on the page): the boot-time `projectWithoutEventDrafts` structuredClone of the whole

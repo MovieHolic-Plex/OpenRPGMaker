@@ -1,5 +1,15 @@
 > 저장소 전환 안내(2026-09-21): 아래 옛 원격 DB·설정·명령은 과거 기록이다. 현재 저장·이관 지침은 [프로젝트 저장 전환](storage-retirement.md)과 AGENTS를 따른다.
 
+## 스레드 (2026-11-28)
+
+스레드 하나는 기존 대화(`ConversationRecord`, `ai_conversations` / `oprn-ai-records`) 한 건이며 새 SQLite 열·테이블을 만들지 않는다.
+
+- **집 맵(`homeMapId`) 규칙 (`src/ai/threadHome.ts`)**: 첫 사용자 발화의 `context.mapId` 가 그 스레드의 집 맵으로 굳는다(`decidedThreadHomeMapId`). `startThreadFor(null)`(「게임 전체」에서 시작)은 `homeMapId: null, homeDecided: true` 로 만들어 첫 발화 뒤에도 「게임 전체」에 남고, 부팅 직후 아직 확정되지 않은 빈 스레드는 첫 발화 순간의 현재 맵을 집으로 삼는다. 한 스레드가 다른 맵까지 함께 건드리면 그 맵 밑에는 흐린 꼬리표 줄 `↗ 〈제목〉`(`ai-thread-echo-<id>`)만 달리고, 누르면 원래 스레드가 열린다.
+- **여러 스레드 동시 실행 (`src/editor/panels/aiThread.ts`, `aiChatPanel.ts`)**: `AiThread` 가 로그 DOM·세션 제어기·진행 카드·중단 신호·선택 영역·대기열 표를 스레드마다 따로 쥔다. 다른 맵 스레드끼리는 `aiMapRunQueue` + `mapRunLocks` 위에서 동시에 돌고(같은 맵 안의 비분리 요청만 FIFO 대기), 스레드 사이를 오가도 돌던 턴을 끊지 않는다. 프로젝트 전환이나 패널 해제 때만 모든 스레드의 턴을 중단한다.
+- **왼쪽 열 스레드 목록 (`aiThreadList.ts`, `threadRows.ts`, `aiSidebarWorkspace.ts`, `mapList.ts`)**: 맨 위 `＋ 새로 시키기`(`ai-thread-new`) 아래 `게임 전체` 묶음(`ai-thread-gamewide`, 최신 3개 + `더 보기`)과 각 맵 줄 밑 자식 스레드 묶음(`ai-thread-group-<mapId>`, 최신 5개 + `더 보기`)을 그린다. 배지는 `확인 필요` > `작업 중` > `기다림` 순이며 맵 줄에는 가장 급한 배지 하나만 붙인다. 검색칸(`map-tree-filter`)은 맵 이름뿐 아니라 스레드 제목도 걸러 일치한 맵을 자동 펼친다. 왼쪽 열은 새 저장 키 `oprn:left-column-collapsed:v2` 로 첫 실행부터 펼쳐 시작한다.
+- **오른쪽 조수 창과 트레이·인스펙터 정리**: 예전 「다른 스레드」 트레이(`aiSideThreads`)와 오른쪽 인스펙터(`rightInspector`)를 걷었다. 조수 레일 머리(`ai-thread-head`)는 `〈제목|새 스레드〉 · 〈집 맵|게임 전체〉`를 보여 주고, 입력창 안내는 빈 스레드면 `〈집 맵|게임 전체〉에 시키기…`, 말이 있으면 `이 스레드에 이어서 시키기…`가 된다. 집이 맵인 스레드를 보면서 다른 맵으로 이동하면 컴포저 바로 위에 불일치 줄(`ai-thread-elsewhere`, `〈집 맵〉 스레드에 보냄 · 지금 보는 곳: 〈현재 맵〉` + `〈현재 맵〉에서 새로 시키기`)이 뜬다. 오른쪽 아래 `✦ 조수` 알약(`aiSelectionContextStrip.ts`)은 그대로 유지한다. 좁은 창(`MIN_CANVAS_WIDTH_FOR_LEFT_COLUMN = 580`)에서는 조수 창보다 왼쪽 열을 먼저 12px 손잡이로 자동 접으며 사용자의 저장 선호는 덮어쓰지 않는다.
+- **되돌리기 보호 (`aiChangeSummaryCard.ts`)**: 다른 스레드가 지금 그 맵(또는 전체 배타 슬롯)에서 일하는 중이면 변경 카드의 항목 되돌리기(`undoChangeItem`)를 막고 어떤 스레드가 작업 중인지 알린다. 확인 대화창을 띄운 사이 다른 스레드가 시작됐을 때도 적용 직전에 다시 검사하며, 이후 변경 덮어쓰기 경고 문구는 직접 수정뿐 아니라 다른 스레드 변경까지 함께 안내한다.
+
 ## 조수 v2 스위치 (2026-10-23, 2026-11-24 부터 기본 켜짐)
 
 2026-11-24 오너 결정(레인 fix1124-ai-gen)으로 기본이 v2 다. v1 기본이라 v2 다양화 수정(#4955·#4960~#4962)이 사용자 화면에 닿지 않았다.
@@ -132,12 +142,6 @@
   지금 보는 맵이 아닌 칩은 점선. 「멈춤」은 전체(`stopAllPresences`), 팝오버의 멈춤은 그 실행만(`stopPresence`). 받은함은 다른 맵 검토를
   「검토하기」로 해당 실행 카드(`.ai-map-run-card[data-ticket-id]`)에 데려가고, 실패는 「확인했어요」로 치운다(`dismissPresence`).
   증거: `scripts/qa/ai-presence-multimap.mjs`(6맵·7실행, 실제 대기열에 표를 올려 재생). 부하 높은 박스에서는 `unshare -rn` 로 dev 서버와 크로미움을 같이 띄운다.
-- **메인 스레드 분리 (2026-10-08)**: 오른쪽 도크의 로그는 사용자와 조수의 **하나뿐인 대화**다. 다른 맵에서 같이 도는 실행 카드(`aiMapRunCard`)는
-  더는 로그에 섞지 않고 `aiSideThreads` 의 「다른 스레드」 트레이(대화 바로 위, 기본 접힘, 머리말 「N개 진행 중 · 실패 N」)로 올린다.
-  로그에는 사용자 문장과 「↗ 「맵」 스레드에서 따로 진행해요」 한 줄만 남는다(`enqueueMapRun`). 트레이는 `createSideThreads()`(aiWorkspace 가 만들고 `sideThreads()` 로 조회)이며
-  대화 새로 시작·이전 대화 불러오기로 지워지지 않는다. 받은함 「검토하기」는 `sideThreads()?.reveal(ticketId)` 로 트레이를 펴서 그 카드로 간다.
-  카드가 사람의 선택을 받는 중이면 `data-review="1"`(트레이 테두리 앰버). 영역(드래그) 작업은 여전히 표시만 분리 — 실행 격리는 맵당 조수 하나 규칙과 부딪쳐 설계가 필요하다.
-  증거: `scripts/qa/ai-side-threads.mjs` → `verify-shots/ai-presence/09·10*.png`(로그 안 카드 0 · 트레이 3).
 - **옵션 정리 1차 (2026-10-08)**: 전수 조사(조작 약 235개·중복 묶음 11)에서 가장 가벼운 것부터. 「⋯」 메뉴(컴포저)는 자주 쓰는 `감독 지침 · 설정 · 완료 기준 다시 보기`만 펴 두고
   나머지(맥락 압축·저작 모달 5·설정집 정리·진단 보고서·사용 로그·전체 기록·도구 목록)는 「고급·진단」 `<details>` 한 칸으로 접는다(`createAiActionMenuItems` 가 `primary`/`advanced` 를 따로 돌려준다.
   숨은 헤더 메뉴는 옛 순서 `items` 유지). 저작 모달 5줄에 똑같이 붙던 「도구 350」 메타를 뺐다. 컴포저 「작업 설정」의 행 제목 「빠른 배치」를 「바로 깔기」로 통일.
@@ -794,21 +798,11 @@ x=8, y=278, 300×383으로 화면 안에 놓인다. 설정 변경·팀 메뉴 �
   도구 줄(`oprn-tile-toolbar`)·크기·모양·이웃 연결·구조 보조·선택 타일 칩·붓 보조/내 구조물은 모두 「붓 설정」 안에 있다(DOM 에는 늘 있고
   `hidden` 만 바뀐다 — 단축키·⌘K·제자리 갱신이 그대로 닿는다). 펼침은 `oprn:brush-settings-open` 에 저장(`brushSettingsDisclosure.ts`).
   검사 메뉴를 열면(`openSidebarInspection`) 먼저 편다. 맵 트리가 같은 열에 있으면 팔레트 머리의 맵 스위처(`sidebar-map-header`)는 그리지 않는다.
-- 접힘: 기본 접힘(`defaultCollapsed: true`, B×C 풀-블리드 캔버스 — `editor.ts`). 기본 접힘 모드에서는 이전 버전의 `oprn:left-column-collapsed` 저장값을 복원·기록하지 않아 항상 접힌 채로 시작하고, 톱바 레이어 전환(`oprn:ai-sidebar-tools`)·맵 보기(`oprn:ai-sidebar-maps`) 신호도 접힌 열을 자동으로 펼치지 않는다(이미 펼쳐진 열의 서랍만 메인으로 돌린다). 접히면 12px 펴기 손잡이(`left-column-restore`)만 남고, `1칸 → 원본 시트 ◧`·미니맵 `◧`·`⌘K`·서랍 열기로 필요할 때만 펼친다. 「보기 ▾」 메뉴의 패널 항목은
+- 접힘(2026-11-28 갱신): 새 저장 키 `oprn:left-column-collapsed:v2` 로 첫 실행부터 펼쳐 시작하며(`＋ 새로 시키기` · `게임 전체` · 맵 밑 스레드 목록 노출), 지도 유효 폭이 `MIN_CANVAS_WIDTH_FOR_LEFT_COLUMN`(580px) 아래로 좁아지면 조수 창보다 왼쪽 열을 먼저 12px 손잡이(`left-column-restore`)로 자동 접는다(사용자 저장 선호는 보존). 「보기 ▾」 메뉴의 패널 항목은
   열의 `[data-left-pane]` 단추(왼쪽 열·진행·기물)를 비춘다(`workspaceBar.syncPanelItems`).
 - 공방·스토어 큰 화면의 왼쪽 여백은 열의 실제 폭을 잰다(예전 고정 48px).
-- 스타일: 열 겉은 `18-assistant-deck.css` 「왼쪽 한 칸」 절(`left-column-*`), 두 섹션은 `map/left-column.css`.
-- 회귀: `test/leftActivityBar.test.ts`(배치·서랍·⌘K·접힘), e2e 는 붓 도구를 누르는 스펙이 `oprn:brush-settings-open=1` 로 시작한다.
-
-## 오른쪽 인스펙터 — 고른 것의 이름과 라벨/값 행 (2026-11-04)
-
-승인 목업의 오른쪽 300px 열이다. `src/editor/panels/rightInspector.ts` 의 `mountRightInspector(cursorDiagnostics)` 가 만들고, `editor.ts` 가 레이아웃에 `왼쪽 열 · 리사이저 · 캔버스 · 인스펙터 · 조수 도크` 순서로 붙인다.
-
-- **내용:** 머리는 지금 맵 이름과 「맵 · W × H 칸」이다. 그 아래 「기본(이름·타일셋·크기) · 소리(배경 음악·환경음) · 전투(적 출현·전투 배경) · 이 칸(마우스가 가리킨 칸의 타일·통행)」을 두고, 나머지 맵 설정 항목 9개(맵 배경·행동 제한·필드 스폰·미니맵·탈것·태양·기후·구름·환경 효과)는 접힌 「고급」에 둔다. 이벤트 레이어에서 이벤트를 고르면 그 이벤트의 이름·위치·실행 조건·페이지 수와 「이벤트 편집」이 나온다.
-- **편집은 기존 창에서 한다:** 행을 누르면 `openMapPropertiesDialog(mapId, name, { section })` 또는 `{ focus }` 로 맵 설정 창의 그 항목이 열린다. `section` 옵션은 이 열 때문에 추가했고, `map-props-tab-<항목>` 행을 눌러 설정을 연다. 값 계산과 저장 경로는 두 번 만들지 않았다. 「이 칸」 행은 읽기 전용이다.
-- **다시 그리기:** 프로젝트 저장 통지, 맵·선택 이벤트·레이어 변경, 진단 칸 `cursor-position` 의 칸 변경(MutationObserver)에 반응한다. 한 프레임에 한 번으로 접고, 보기 모델의 JSON 지문이 같으면 DOM 을 건드리지 않는다. 칠하는 동안 열이 깜박이지 않게 하려는 것이다.
-- **조수와의 관계(결정):** 조수를 펼치면 `.editor-layout.is-assistant-open` 이 붙고, 인스펙터는 숨어 조수 도크(380px)가 그 자리를 쓴다. 둘을 나란히 두면 1440 화면에서 캔버스가 약 460px 로 줄어 최소 폭 520 을 깨므로 택하지 않았다. 조수를 접으면 다시 보인다. 1200px 보다 좁은 창에서는 캔버스 폭을 지키려고 숨는다. `applyLayout` 은 인스펙터의 실제 `offsetWidth` 를 왼쪽 열 폭 예산에서 뺀다.
-- 스타일은 `src/styles/map/right-inspector.css`(표면 map, 접두사 `right-inspector-`) 에 있고, 테스트는 `test/rightInspector.test.ts` 다.
+- 스타일: 열 겉은 `18-assistant-deck.css` 「왼쪽 한 칸」 절(`left-column-*`), 두 섹션과 스레드 줄은 `map/left-column.css`.
+- 회귀: `test/leftActivityBar.test.ts` · `test/leftDockPanels.test.ts`(배치·서랍·⌘K·접힘·스레드 목록·좁은 창 자동 접기), e2e 는 붓 도구를 누르는 스펙이 `oprn:brush-settings-open=1` 로 시작한다.
 
 ## 오른쪽 AI 도크 + 왼쪽 활동 막대 (2026-09-26, 위 2026-11-03 절이 왼쪽을 대체)
 
