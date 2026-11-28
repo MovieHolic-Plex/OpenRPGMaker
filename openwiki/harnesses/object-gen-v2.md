@@ -12,7 +12,7 @@
 | **모노레포 서브레포 사본** | `harness/object-gen-v2/` (`scripts/oss/publicSet.mjs` 공개 제외) | 모든 워크트리·에이전트가 별도 클론 없이 즉시 실행하는 바이트 동일 사본 |
 | **양방향 동기화** | `npm run object-gen-v2:sync -- status \| export [--push] \| import` | `harness/object-gen-v2/` ↔ `~/object-gen-v2` 3-way git blob 동기화 |
 | **버전 고정 & 계약 검증** | `tiledata/gen-kits.lock.json` (`kits["object-gen-v2"]`) · `npm run gen-kits:sync` | CLI 동사(`verify`, `sheet`, `pack`, `init-batch`)·`oprn-store-pack/1` 스키마·지시문 지문 추적 |
-| **하네스 CLI** | `npm run harness -- object-gen-v2 <단계>` | `status` · `init-batch` · `verify` · `sheet` · `pack` · `test` · `sync` |
+| **하네스 CLI** | `npm run harness -- object-gen-v2 <단계>` | `status` · `init-batch` · `verify` · `sheet` · `pack` · `ledger` · `test` · `sync` |
 | **스킬** | `assistant-skills/object-gen-v2/SKILL.md` | 코딩 에이전트 및 조수 스킬 번들(`assistantSkills.json`) |
 
 ## 2. 실행 흐름 (`npm run harness -- object-gen-v2`)
@@ -21,9 +21,9 @@
 2. **Carbon Medium 1-Pass 병렬 저작:** 워커당 5~6개 기물씩 `harness/object-gen-v2/references/`의 골드 1배율 앵커 2~3장과 `harness/object-gen-v2/palettes/fable-city.json` 잠금 팔레트를 읽고 단일 Python(Pillow) 스크립트로 1배율 PNG 생성(중간 이미지 왕복 루프 금지).
 3. **기계 관문 (`verify`):** `npm run harness -- object-gen-v2 verify tiledata/<테마>/<배치명>/pieces` — 16px 격자 배수, `palette_violations == 0`, `alpha_violations == 0` (`0` 또는 `255`), `pure_black == 0`(`#000000` 금지) 검증.
 4. **4배율 검수판 (`sheet`):** `npm run harness -- object-gen-v2 sheet tiledata/<테마>/<배치명>/pieces --out tiledata/<테마>/<배치명>/qa --html` — 4배율 라벨 시트에서 시각 결함이 있는 항목만 선별 재실행.
-5. **패키지 컴파일 (`pack`) & 번들 굽기:** `npm run harness -- object-gen-v2 pack tiledata/<테마>/<배치명>/spec.json --out <dist>` 로 `oprn-store-pack/1` 생성. 번들 시트(`public/assets/...`)에 구울 때는 기존과 동일하게 `object-gate` 출구 규칙(`Opus 최종 판정` / `사람 허용` / 오너 명시 시 `owner-waive`)을 거친다.
+5. **패키지 컴파일 (`pack`) · 이력 원장 (`ledger`) · 번들 굽기:** `npm run harness -- object-gen-v2 pack tiledata/<테마>/<배치명>/spec.json --out <dist>` 로 `oprn-store-pack/1` 생성 후 `npm run harness -- object-gen-v2 ledger` 로 `harness-data/object-gen-v2/ledger.json` 에 화소 해시·생성 스크립트·사양 원문을 기록한다. 번들 시트(`public/assets/...`)에 구울 때는 `object-gate` 출구 규칙(`Opus 최종 판정` / `사람 허용` / 오너 명시 시 `owner-waive`)을 거치며, `bake_wz.py`·`bake_gm.py`·`bake_se.py` 재굽기 시에도 각 테마의 `object-gen-v2` 오버레이(`RoomSpec` 포함)가 자동 연쇄 적용된다.
 
-## 3. 수록 배치 현황 (`harness-data/object-gen-v2/seed.json`, 총 145종)
+## 3. 수록 배치 현황 (`harness-data/object-gen-v2/seed.json`, 총 17배치 · 565종)
 
 | 배치 ID | 경로 | 수량 | 번들 / 패키징 상태 |
 |---|---|---:|---|
@@ -36,3 +36,11 @@
 | `murim-ogv2` | `tiledata/murim-ogv2/` | 6 | `oprn-store-pack/1` 컴파일 완료 (무림 객잔·무관 기물) |
 | `farm-ogv2` | `tiledata/farm-ogv2/` | 6 | `oprn-store-pack/1` + `atlas_biome_interior` 번들 편입 (3/4 관문 미통과 — 오너 면제) |
 | `special-ogv2` | `tiledata/special-ogv2/` | 6 | `oprn-store-pack/1` + `sf_station`·`gothic_manor`·`modern_city` 번들 편입 (3/4 관문 미통과 — 오너 면제) |
+| `ogv2-phase1-kr-blds` | `tiledata/modern-city/ogv2-phase1-kr-blds/` | 60 | `oprn-store-pack/1` + `modern_city` 한국 주거·상가·공공·랜드마크 건물 60동 (3/4 관문 미통과 — 오너 면제) |
+| `ogv2-phase2-kr-complete` | `tiledata/modern-city/ogv2-phase2-kr-complete/` | 60 | `oprn-store-pack/1` + `modern_city` 한국 건물 59/59 완결·옥상·도로데칼·지하철·차량 60종 (3/4 관문 미통과 — 오너 면제) |
+| `ogv2-phase3-campus` | `tiledata/modern-campus/ogv2-phase3-campus/` | 60 | `oprn-store-pack/1` + `modern_campus` 한국 고교·대학 건물·특별실(`RoomSpec`)·대동제 60종 (3/4 관문 미통과 — 오너 면제) |
+| `ogv2-phase4-jp` | `tiledata/jp-city/ogv2-phase4-jp/` | 60 | `oprn-store-pack/1` 전용 컴파일 (가나 간판 점포·신사·전봇대/전선·노측대/주황30 노면표시 60종, 번들 미반영) |
+| `historical-ogv2-phase5` | `tiledata/historical-ogv2-phase5/` | 48 | `oprn-store-pack/1` + `sengoku_edo` 36종(`RoomSpec` +18)·`desert_east` 12종 (3/4 관문 미통과 — 오너 면제) |
+| `murim-ogv2-p5` | `tiledata/murim-ogv2-p5/` | 12 | `oprn-store-pack/1` 전용 컴파일 (무림 문파·객잔·장경각·연단로 12종, 번들 미반영) |
+| `scifi-ogv2-phase6` | `tiledata/scifi-ogv2-phase6/` | 60 | `oprn-store-pack/1` + `wasteland_ruins` 20·`steampunk_city` 20·`sf_station` 20 (3/4 관문 미통과 — 오너 면제) |
+| `fantasy-ogv2-phase7` | `tiledata/fantasy-ogv2-phase7/` | 60 | `oprn-store-pack/1` + `wizarding_world` 15(`RoomSpec` 개통)·`gothic_manor` 15(`RoomSpec` 개통)·4대 모험 바이옴 30 (3/4 관문 미통과 — 오너 면제) |

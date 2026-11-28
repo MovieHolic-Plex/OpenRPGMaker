@@ -1571,12 +1571,16 @@ def main() -> int:
         cv.save(out_path)
         rep = verify_sprite(out_path, allowed_rgb, forbid_pure_black=True)
         extra = ""
+        sprite_ok = rep.ok
+        errs = list(rep.errors)
         if filename == "gm-ogv2-bld-wrought-gatehouse.png":
             wt_ok, wt_bad = _verify_gatehouse_walkthrough(out_path)
             extra = f" | gate_walkthrough_clear={wt_ok} (non_alpha0={wt_bad})"
             if not wt_ok:
+                sprite_ok = False
+                errs.append(f"gatehouse_walkthrough_non_alpha0={wt_bad}")
                 all_ok = False
-        status = "PASS" if rep.ok else f"FAIL({rep.errors})"
+        status = "PASS" if sprite_ok else f"FAIL({errs})"
         print(
             f"{status} | {filename:38s} | {rep.width:3d}x{rep.height:<3d} | "
             f"opaque={rep.opaque_pixels:5d} | colors={rep.unique_colors:3d} | "

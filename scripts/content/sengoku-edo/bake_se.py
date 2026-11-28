@@ -183,6 +183,14 @@ def bake(dry=False):
     wr(P['sheet'], dict(count=count, tilesPerRow=TPR), separators=(',', ': '))
     pins.save()
     wr(P['report'], report, indent=1)
+    # object-gen-v2 Phase 5 전국·에도 건물·실내·야외 36종(sengokuEdoRoomSpec.json 포함) 자동 재적용
+    import importlib.util
+    p5_path = os.path.join(ROOT, 'scripts', 'content', 'ogv2-phase5', 'bake_ogv2_phase5.py')
+    if os.path.exists(p5_path):
+        spec_p5 = importlib.util.spec_from_file_location('bake_ogv2_phase5', p5_path)
+        mod_p5 = importlib.util.module_from_spec(spec_p5)
+        spec_p5.loader.exec_module(mod_p5)
+        mod_p5.bake_sengoku(dry=False)
     return out
 
 

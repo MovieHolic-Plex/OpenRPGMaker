@@ -663,6 +663,8 @@ if __name__ == "__main__":
     elif cmd == "gate":
         o, b = check_gate()
         print(f"open={len(o)} blocked={len(b)}")
+        if b:
+            raise SystemExit(1)
     elif cmd == "bake":
         bake(dry="--dry" in sys.argv[2:])
     else:

@@ -299,6 +299,15 @@ def bake(dry=False, take_all=False):
     d2 = json.load(open(P['tileset'], encoding='utf-8')); s2 = Image.open(P['png']).convert('RGBA')
     rep['reassembly_from_files'] = sum(1 for k in d2['structureKits'] if not BL.same_image(BL.reassemble(k, s2, TPR), expected[k['id']]))
     wr(P['report'], rep, indent=1)
+    # object-gen-v2 Phase 7 마법학교 건물·실내 15종(wizardingRoomSpec.json 포함) 자동 재적용
+    if not take_all:
+        import importlib.util
+        p7_path = os.path.join(ROOT, 'scripts', 'content', 'ogv2-phase7', 'bake_ogv2_phase7.py')
+        if os.path.exists(p7_path):
+            spec_p7 = importlib.util.spec_from_file_location('bake_ogv2_phase7', p7_path)
+            mod_p7 = importlib.util.module_from_spec(spec_p7)
+            spec_p7.loader.exec_module(mod_p7)
+            mod_p7.bake_theme('wizarding_world', dry=False)
     return out
 
 

@@ -623,6 +623,7 @@ GPT 6.1 sol high가 정지·걷기 12프레임을 전부 직접 저작하고 사
 - `verify` — 기계 관문: 1배율 PNG 들의 16px 배수 크기, 잠금 팔레트 위반(pv=0), 이진 알파(av=0), 순흑(#000000) 유무를 검사한다.
 - `sheet` — 4배율 검수판: 4× 최근접 확대 라벨 검수 시트(qa-sheet-*.png)와 전/후 비교 HTML 갤러리를 생성한다.
 - `pack` — 스토어 팩 컴파일: 검증 통과한 조각과 spec.json 을 표준 oprn-store-pack/1 폴더(manifest.json + blobs/)로 컴파일한다.
+- `ledger` — 이력 원장 갱신: seed.json 에 등록된 모든 배치의 스프라이트 화소 해시·파일 해시·생성 스크립트·사양 설명(프롬프트)·팩 블롭 해시를 harness-data/object-gen-v2/ledger.json 에 기록한다.
 - `test` — 자체 시험: 서브레포(harness/object-gen-v2/tests) 파이썬 파이프라인 단위 시험을 실행한다.
 - `sync` — 서브레포 동기화: harness/object-gen-v2/ 와 개별 저장소 MovieHolic-Plex/object-gen-v2 의 바이트 동기화(status|export|import)를 실행한다.
 
