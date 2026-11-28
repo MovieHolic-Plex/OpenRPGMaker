@@ -187,8 +187,7 @@ export function createAiSidebarWorkspace(
   });
 
   function currentFilterQuery(): string {
-    const external = typeof getMapFilterQuery === "function" ? getMapFilterQuery() : "";
-    return (external || search.value || "").trim();
+    return (typeof getMapFilterQuery === "function" ? getMapFilterQuery() : search.value).trim();
   }
 
   function renderGameWide(): void {

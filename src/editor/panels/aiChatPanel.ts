@@ -10,6 +10,7 @@ import { defaultYieldToUi } from "@/ai/yieldToUi";
 import { createAiLiveStatus } from "@/editor/panels/aiLiveStatus";
 import { createAiRunStream } from "@/editor/panels/aiRunStream";
 import { selectEditorMap } from "@/editor/mapSelection";
+import { clearMapDissolveVeil } from "@/editor/mapDissolveVeil";
 import { withAssistantViewTransition } from "@/editor/assistantViewSwitch";
 import { createAiReferenceView } from "@/editor/aiReferenceView";
 import { clearPromptInspection } from "@/ai/authoring/promptInspection";
@@ -809,7 +810,9 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   const viewedThreadPresentation = (): {
     readonly empty: boolean;
     readonly title: string;
+    readonly titleAuthored: boolean;
     readonly homeLabel: string;
+    readonly homeAuthored: boolean;
     readonly decidedMapHome: { readonly id: string; readonly name: string } | null;
     readonly viewingOtherMap: { readonly id: string; readonly name: string } | null;
   } => {
@@ -827,47 +830,76 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     const candidateTitle = derived && derived !== "(빈 대화)"
       ? derived
       : (viewed.workCardTitle.trim() || firstUserBubble.slice(0, 40));
-    const title = empty || !candidateTitle ? "새 스레드" : candidateTitle;
+    const titleAuthored = !empty && Boolean(candidateTitle);
+    const title = titleAuthored ? candidateTitle : "새 스레드";
 
     let homeLabel: string;
+    let homeAuthored = false;
     let decidedMapHome: { readonly id: string; readonly name: string } | null = null;
     if (viewed.homeDecided) {
       const map = viewed.homeMapId ? project.maps[viewed.homeMapId] : undefined;
       if (viewed.homeMapId && map) {
         homeLabel = map.name;
+        homeAuthored = true;
         decidedMapHome = { id: viewed.homeMapId, name: map.name };
       } else {
         homeLabel = "게임 전체";
       }
     } else {
       const fallbackMapId = currentMapId ?? (project.startMapId && project.maps[project.startMapId] ? project.startMapId : null);
-      homeLabel = fallbackMapId ? project.maps[fallbackMapId]!.name : "게임 전체";
+      if (fallbackMapId) {
+        homeLabel = project.maps[fallbackMapId]!.name;
+        homeAuthored = true;
+      } else {
+        homeLabel = "게임 전체";
+      }
     }
 
     const viewingOtherMap = decidedMapHome && currentMapId && currentMapId !== decidedMapHome.id
       ? { id: currentMapId, name: project.maps[currentMapId]!.name }
       : null;
 
-    return { empty, title, homeLabel, decidedMapHome, viewingOtherMap };
+    return { empty, title, titleAuthored, homeLabel, homeAuthored, decidedMapHome, viewingOtherMap };
   };
+  let lastHeadSig = "";
+  let lastElsewhereSig = "";
   const syncThreadChrome = (): void => {
     const info = viewedThreadPresentation();
-    const headText = `${info.title} · ${info.homeLabel}`;
-    if (threadHead.textContent !== headText) {
-      threadHead.textContent = headText;
-      threadHead.title = headText;
+    const headSig = `${info.titleAuthored ? "1" : "0"}:${info.title}\0${info.homeAuthored ? "1" : "0"}:${info.homeLabel}`;
+    if (headSig !== lastHeadSig) {
+      lastHeadSig = headSig;
+      const titleNode = el("span", {
+        text: info.title,
+        ...(info.titleAuthored ? { attrs: { translate: "no" } } : {}),
+      });
+      const homeNode = el("span", {
+        text: info.homeLabel,
+        ...(info.homeAuthored ? { attrs: { translate: "no" } } : {}),
+      });
+      threadHead.replaceChildren(titleNode, " · ", homeNode);
+      threadHead.title = `${info.title} · ${info.homeLabel}`;
     }
     if (info.decidedMapHome && info.viewingOtherMap && commandBarAnchor?.parentElement) {
       threadElsewhereTargetMapId = info.viewingOtherMap.id;
-      const msg = `${info.decidedMapHome.name} 스레드에 보냄 · 지금 보는 곳: ${info.viewingOtherMap.name}`;
-      const btnLabel = `${info.viewingOtherMap.name}에서 새로 시키기`;
-      if (threadElsewhereText.textContent !== msg) threadElsewhereText.textContent = msg;
-      if (threadElsewhereButton.textContent !== btnLabel) threadElsewhereButton.textContent = btnLabel;
+      const elsewhereSig = `${info.decidedMapHome.name}\0${info.viewingOtherMap.name}`;
+      if (elsewhereSig !== lastElsewhereSig) {
+        lastElsewhereSig = elsewhereSig;
+        threadElsewhereText.replaceChildren(
+          el("span", { text: info.decidedMapHome.name, attrs: { translate: "no" } }),
+          " 스레드에 보냄 · 지금 보는 곳: ",
+          el("span", { text: info.viewingOtherMap.name, attrs: { translate: "no" } }),
+        );
+        threadElsewhereButton.replaceChildren(
+          el("span", { text: info.viewingOtherMap.name, attrs: { translate: "no" } }),
+          "에서 새로 시키기",
+        );
+      }
       if (threadElsewhere.nextElementSibling !== commandBarAnchor) {
         commandBarAnchor.before(threadElsewhere);
       }
     } else {
       threadElsewhereTargetMapId = null;
+      lastElsewhereSig = "";
       if (threadElsewhere.parentElement) threadElsewhere.remove();
     }
   };
@@ -876,6 +908,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   // 않아 testid 로 세면 복원된 로그를 숨긴다. `:empty` 로도 못 잡는다 — 껍데기 안에 빈
   // .ai-chat-log 엘리먼트가 실제로 들어 있다.
   const syncConversationState = (): void => {
+    if (disposed) return;
     publishViewedAiThreadState({
       id: viewed.id,
       homeMapId: viewed.homeMapId,
@@ -1731,6 +1764,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     closeAiConversationHistoryModal();
     const focusHome = (thread: AiThread): void => {
       if (thread.homeMapId && store.getCurrent().maps[thread.homeMapId]) {
+        clearMapDissolveVeil();
         selectEditorMap(thread.homeMapId);
       }
     };

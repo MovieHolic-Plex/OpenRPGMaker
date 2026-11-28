@@ -867,14 +867,15 @@ function applyLayout(): void {
   if (aiSidebarWorkspace) {
     const assistantOpen = Boolean(layoutEl?.classList.contains("is-assistant-open"));
     const assistantReserve = assistantOpen ? ASSISTANT_FLOATING_RESERVE_WIDTH : 0;
-    const canvasIfLeftExpanded = usableWidth - assistantReserve - 220 - resizerWidth;
+    const room = usableWidth - MIN_CANVAS_WIDTH - resizerWidth;
+    // 목업 폭 260px(기본). 저장 폭은 220~340 안에서 쓴다.
+    const expandedWidth = Math.max(220, Math.min(340, leftWidth, room));
+    const canvasIfLeftExpanded = usableWidth - assistantReserve - expandedWidth - resizerWidth;
     aiSidebarWorkspace.setAutoCollapsed(canvasIfLeftExpanded < MIN_CANVAS_WIDTH_FOR_LEFT_COLUMN);
     const collapsed = aiSidebarWorkspace.isCollapsed();
     // 조수 도크는 39-ai-floating-overhaul.css 의 0px 오버레이 앵커다 — 레이아웃 흐름 폭에서는 자리를 빼지 않는다.
     if (aiDockRoot) aiDockRoot.style.width = "";
-    const room = usableWidth - MIN_CANVAS_WIDTH - resizerWidth;
-    // 목업 폭 260px(기본). 저장 폭은 220~340 안에서 쓴다.
-    const width = collapsed ? LEFT_COLUMN_HANDLE_WIDTH : Math.max(220, Math.min(340, leftWidth, room));
+    const width = collapsed ? LEFT_COLUMN_HANDLE_WIDTH : expandedWidth;
     aiSidebarWorkspace.root.style.width = `${width}px`;
     leftRoot.style.width = "100%";
     leftRoot.style.setProperty("--map-tree-height", `${effectiveMapTreeHeight()}px`);

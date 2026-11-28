@@ -4,6 +4,7 @@
 
 import { openAiAssistantPanel, openAiThread } from "@/editor/aiAssistantBridge";
 import type { ThreadRow, ThreadState } from "@/editor/aiThreadList";
+import { clearMapDissolveVeil } from "@/editor/mapDissolveVeil";
 import { selectEditorMap } from "@/editor/mapSelection";
 import { t } from "@/i18n";
 import { store } from "@/project/store";
@@ -100,6 +101,7 @@ export function renderThreadRow(
         event.stopPropagation();
         opts.onSelect?.();
         if (row.homeMapId && store.getCurrent().maps[row.homeMapId]) {
+          clearMapDissolveVeil();
           selectEditorMap(row.homeMapId);
         }
         if (!openAiThread(row.id)) {
