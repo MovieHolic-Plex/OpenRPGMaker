@@ -10,7 +10,7 @@ import { endsAtMvp, smallGame } from "../judge/blueprintScale";
 import { MVP_DONE_LINE, mvpNextSteps, nextStepsBlock } from "../../nextSteps";
 import { countQuests, RECOMMENDED_QUESTS } from "../judge/questCount";
 import type { TurnContext } from "./context";
-import { directV2Turn } from "./fastApply";
+import { directV2Turn, fastApplyTurn } from "./fastApply";
 import type { turnRecheck } from "./recheck";
 import { artGapsIn } from "@/project/artGap";
 
@@ -21,10 +21,11 @@ export function turnFinish(turn: TurnContext & Pick<ReturnType<typeof turnRechec
     // 최종 보고 — 할 일이 있으면 기계 표로(완료는 열림 0·막힘 0·확인 전부 ✓ 일 때만). 모델 글이 «했다»고 쓴 ✗ 항목은 기계 결과로 고친다.
     try {
       const env = state.liveEnv;
+      const fastRegionNoTodo = fastApplyTurn(turn.request.task, turn.request.project) && !store.items.length;
       const directNoTodo = directV2Turn(turn.request.project, turn.request.task) && !store.items.length;
       if (env && store.items.length) refreshChecks(env, true);
       if (env) stamp(env);
-      const left = directNoTodo ? [] : session.unresolved().filter((o) => o.rounds >= o.cap || !store.items.length);
+      const left = fastRegionNoTodo ? [] : session.unresolved().filter((o) => o.rounds >= o.cap || !store.items.length);
       const leftovers = left.flatMap((o) => o.problems.slice(0, 3).map((p) => `${o.name}(${o.mapId}): ${p.replace(/ — (dress_room|네가 설계한 방이다).*$/u, "").slice(0, 200)}`));
       // 작은 게임(청사진 scale)에는 권장 수 줄을 적지 않는다 — 요청이 청한 크기다(judge/blueprintScale.ts).
       try { if (env && buildsWholeGame(env.ctx.project, env.request.task) && !smallGame(env.ctx.project)) { const { counted } = countMaps(env.ctx.project); if (counted.length < RECOMMENDED_MAPS) autoNotes.push(`세는 맵 ${counted.length}/${RECOMMENDED_MAPS}장(권장) — ${RECOMMENDED_MAPS - counted.length}장 부족(차단 아님)`); } } catch { /* 이 줄이 없어도 최종 보고는 나간다 */ }
@@ -42,19 +43,34 @@ export function turnFinish(turn: TurnContext & Pick<ReturnType<typeof turnRechec
         const shown = firstVersion && env ? `${report.text}\n\n${MVP_DONE_LINE}\n\n${nextStepsBlock(mvpNextSteps(env.ctx.project))}` : report.text;
         if (store.items.length || /통과|없음|다\s*됐|완료/u.test(state.draft) || !state.draft) options.onEvent?.({ type: "assistant", text: shown });
       } else if (!(options.signal?.aborted) && !session.questions.length && directNoTodo) {
+        const complete = state.directClean === true && leftovers.length === 0 && !state.loopStop && !done.stoppedEarly && (done as { ok?: boolean }).ok !== false;
         if (writeRequest) {
-          const complete = state.directClean !== false && !state.loopStop && (done as { ok?: boolean }).ok !== false;
           options.onEvent?.({
             type: "execution_status",
             name: "v2.todo.final",
             ok: complete,
             at: Date.now(),
-            summary: complete ? "직접 실행 완료 — 기계 관문 통과" : "직접 실행 — 확인할 것 남음",
-            data: { complete, receipts: [], list: "", items: [], reinjections: state.reinjections, loopStop: state.loopStop },
+            summary: complete
+              ? "직접 실행 완료 — 기계 관문 통과"
+              : leftovers.length
+                ? `직접 실행 — 남은 장소 문제 ${leftovers.length}건`
+                : "직접 실행 — 확인할 것 남음",
+            data: { complete, receipts: [], list: "", items: [], leftovers, reinjections: state.reinjections, loopStop: state.loopStop },
           });
         }
-        if (dataChanges.length && state.draft.trim()) {
-          options.onEvent?.({ type: "assistant", text: [state.draft.trim(), "", "자료집에서 바뀐 것(요청 시작과 비교 — 기계 확인):", ...dataChanges.map((l) => `- ${l.slice(0, 400)}`)].join("\n") });
+        const extraBlocks: string[] = [];
+        if (leftovers.length) {
+          extraBlocks.push("남은 장소 문제(고치기 상한 도달 — 기계 확인):", ...leftovers.map((l) => `- ${l.slice(0, 400)}`));
+        }
+        if (dataChanges.length) {
+          if (extraBlocks.length) extraBlocks.push("");
+          extraBlocks.push("자료집에서 바뀐 것(요청 시작과 비교 — 기계 확인):", ...dataChanges.map((l) => `- ${l.slice(0, 400)}`));
+        }
+        if (extraBlocks.length && (state.draft.trim() || leftovers.length)) {
+          options.onEvent?.({
+            type: "assistant",
+            text: [...(state.draft.trim() ? [state.draft.trim(), ""] : []), ...extraBlocks].join("\n"),
+          });
         }
       } else if (!(options.signal?.aborted) && !session.questions.length && dataChanges.length && state.draft.trim()) {
         // 할 일 없이 자료집만 고친 턴(「적 HP 전부 1.5배」「자료집을 사이버펑크로」)도 기계가 센 변경을 답 끝에 붙인다 — 모델 글만으로는 몇 개를 고치고

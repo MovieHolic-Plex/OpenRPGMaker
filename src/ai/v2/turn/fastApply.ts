@@ -14,23 +14,28 @@ import type { PiAssistantV2Env } from "../shared/env";
 /** 결과 카드에 싣는 경고 수 상한 — 꼭 필요한 것만(오너: 적당히). 나머지는 보고에만. */
 export const FAST_WARNING_LIMIT = 3;
 
+export type FastApplyProject = Pick<Project, "maps" | "endings" | "gameBlueprint"> & Partial<Pick<Project, "database">>;
+
 /**
  * 선택 영역 빠른 적용 턴인가 — 영역 장소 레시피(REGION_PLACE_NOTE_MARK) 또는 일반 선택 영역([선택 영역] 사용자가 …) 요청.
- * 영역이 잡혀 있어도 게임 전체 제작을 시킨 요청(wholeGameAsk)은 전체 절차(todo·관문·화면 검수)를 그대로 탄다.
+ * 영역이 잡혀 있어도 게임 전체 제작·이어 하기 요청(buildsWholeGame / wholeGameAsk)은 전체 절차(todo·관문·화면 검수)를 그대로 탄다.
  */
-export function fastApplyTurn(task: unknown): boolean {
+export function fastApplyTurn(task: unknown, project?: FastApplyProject): boolean {
   if (typeof task !== "string") return false;
+  const wholeGame = project
+    ? buildsWholeGame(project as Project, task)
+    : wholeGameAsk(maskNames(userText(task))).asked;
+  if (wholeGame) return false;
   if (task.includes(REGION_PLACE_NOTE_MARK)) return true;
-  if (!task.includes(V2_REGION_SELECTION_MARK)) return false;
-  return !wholeGameAsk(maskNames(userText(task))).asked;
+  return task.includes(V2_REGION_SELECTION_MARK);
 }
 
 /**
  * 무-Todo 직행 턴인가(GPT-6.2 Sol+ 기준) — 선택 영역 턴이거나, 게임 전체 제작(buildsWholeGame)이 아닌 모든 일반 편집·오디오·단일 장소·질문 요청.
  * 구형 모델(Flash·DeepSeek·Terra)용 todo init/done 의식 왕복을 생략하고, 결정론적 끝맺음 관문 실패 시에만 최대 1회 보정한다.
  */
-export function directV2Turn(project: Pick<Project, "maps" | "endings" | "gameBlueprint"> & Partial<Pick<Project, "database">>, task: unknown): boolean {
-  if (fastApplyTurn(task)) return true;
+export function directV2Turn(project: FastApplyProject, task: unknown): boolean {
+  if (fastApplyTurn(task, project)) return true;
   return !buildsWholeGame(project as Project, typeof task === "string" ? task : "");
 }
 

@@ -41,7 +41,7 @@ export function createV2Tools(env: PiAssistantV2Env, session: V2Session): PiTool
   const c = makeVerbContext(env, session);
   const { task, lean, requestWorld } = c;
   // 사용자가 시드 시작 맵(map_blank_start) 위에서 직접 영역을 드래그해 시킨 턴이면 그 맵을 자리표시로 지우지 않는다.
-  const regionOnSeedMap = fastApplyTurn(task) && (env.request.currentMapId === SEED_START_MAP_ID || env.request.mapIds.includes(SEED_START_MAP_ID));
+  const regionOnSeedMap = fastApplyTurn(task, env.ctx.project) && (env.request.currentMapId === SEED_START_MAP_ID || env.request.mapIds.includes(SEED_START_MAP_ID));
   const seedWasStart = env.request.project.startMapId === SEED_START_MAP_ID && !regionOnSeedMap;
   const { readSpecs, roomPartsVerb, inspect, restoreEvent, askUser, askHelpers } = readVerbs(c);
   const { writeBlueprint, buildBlueprintPathVerb } = blueprintVerbs(c);
@@ -139,11 +139,12 @@ export function createV2Tools(env: PiAssistantV2Env, session: V2Session): PiTool
   // 나중에 싣는 도구를 가리키는 «같은 모양» 표시가 생기지 않는다. 게임 요청은 v2 도구 묶음 전부(v2ToolPool)를 같은 감싸개로 만들어 둔다.
   // 게임 도구 묶음은 요청 글과 프로젝트를 같이 본 기록에서 읽는다(게임 하나를 잇는 «계속» 도 받는다).
   const gameTools = classifyRequest(t, env.ctx.project).tools.game;
-  const pool = (gameTools || fastApplyTurn(t)) && !audioOnly(t);
+  const fastRegion = fastApplyTurn(t, env.ctx.project);
+  const pool = (gameTools || fastRegion) && !audioOnly(t);
   // 이 요청의 묶음에 없는 v2 도구(끝맺음 관문이 고치는 법으로 이른 것)를 같은 감싸개로 하나 만들어 준다 — 처음 불릴 때 한 번만 묶음 전체를 짓는다.
   let poolTools: Map<string, PiToolShape> | undefined;
   session.repairTool = (name) => (poolTools ??= new Map(createGameTools(gameEnv, t, { pool: true }).map((tool) => [tool.name, afterWrite(escalate(flattenWrapperTool(tool, gameEnv.record)))] as const))).get(name);
-  return gameTools || fastApplyTurn(t) || wantsMusicTools(t) || wantsTerrainTools(t) || wantsStoreTools(t) ? [...verbs, ...createGameTools(gameEnv, t, { pool }).map((tool) => afterWrite(escalate(flattenWrapperTool(tool, gameEnv.record))))] : verbs;
+  return gameTools || fastRegion || wantsMusicTools(t) || wantsTerrainTools(t) || wantsStoreTools(t) ? [...verbs, ...createGameTools(gameEnv, t, { pool }).map((tool) => afterWrite(escalate(flattenWrapperTool(tool, gameEnv.record))))] : verbs;
 }
 
 const FOUGHT_COPY_TOOLS: ReadonlySet<string> = new Set(["upsert_enemy", "tune_enemy", "upsert_troop", "simulate_battle"]);

@@ -1412,11 +1412,14 @@ describe("intentDeclaration", () => {
       expect(inside).not.toContain("create_map·duplicate_map 으로 새 맵을 만들지 말고");
       expect(formatV2RegionNote(scope, "여기 상점 만들어 줘")).toContain(call);
       expect(formatV2RegionNote(scope, "집 깔아줘", "beodeul_city")).toContain('kind:"house"');
+      expect(formatRegionPlaceNote(scope, "숲 조성해 줘", "beodeul_city")).toContain('kind:"forest"');
       expect(formatV2RegionNote(scope, "여기 상점 만들어 줘", "jp_city")).not.toContain("build_region_place");
       expect(formatV2RegionNote(scope, "[대상 구역] 「광장」 · 좌표 (2,3)~(9,8)\n[작업 종류] 🛒 상점 NPC 저작")).not.toContain("build_region_place");
       expect(formatV2RegionNote(scope, "여기 나무 심어 줘")).not.toContain("build_region_place");
       expect(formatV2RegionNote(scope, "여기 나무 심어 줘")).toContain("`map_start` 의 (2,3) 8×6 사각형");
       expect(formatRegionPlaceNote(scope, "상점 앞에 나무")).toBeNull();
+      expect(formatRegionPlaceNote(scope, "상점 앞에 나무 심어 줘")).toBeNull();
+      expect(formatRegionPlaceNote(scope, "상점 앞에 나무 놓아 줘")).toBeNull();
     });
 
     it("선택 영역 노트가 붙은 국소 v2 요청은 빠른 적용 턴이고, 전체 게임 제작·일반 채팅은 아니며 관문 줄은 짧은 경고가 된다(fast-apply)", () => {
@@ -1425,6 +1428,19 @@ describe("intentDeclaration", () => {
       expect(fastApplyTurn(composePiTask("여기 나무 심어 줘", formatV2RegionNote(scope, "여기 나무 심어 줘")))).toBe(true);
       expect(fastApplyTurn(composePiTask("추리 게임 하나 끝까지 만들어 줘", formatV2RegionNote(scope, "추리 게임 하나 끝까지 만들어 줘")))).toBe(false);
       expect(fastApplyTurn("마을에 상점 만들어 줘")).toBe(false);
+      const wholeGameProject = createBlankProject();
+      wholeGameProject.gameBlueprint = {
+        title: "별빛 추리",
+        premise: "추리 게임",
+        request: "짧은 추리 RPG 게임을 끝까지 만들어 줘",
+        places: [{ id: "p1", name: "광장", kind: "village" }],
+        steps: [{ id: "s1", place: "p1", goal: "단서 찾기" }],
+        ending: { name: "진실", condition: "s1" },
+      } as never;
+      const selectedContinue = composePiTask("계속", formatV2RegionNote(scope, "계속"));
+      expect(fastApplyTurn(selectedContinue, wholeGameProject)).toBe(false);
+      expect(directV2Turn(wholeGameProject, selectedContinue)).toBe(false);
+      expect(fastApplyTurn(composePiTask("여기 나무 심어 줘", formatV2RegionNote(scope, "여기 나무 심어 줘")), wholeGameProject)).toBe(true);
       const warnings = fastWarnings([
         { key: "g1", source: "gate", text: "[게임 검사 방 쓰임] 도구점: pharmacy_shop(가게) 에 찻상(붉은 천) 1×1(10,5) — 그 방의 쓰임에 안 맞는다. tile_erase 로 걷어 낸다" },
         { key: "g1", source: "gate", text: "같은 열쇠" },

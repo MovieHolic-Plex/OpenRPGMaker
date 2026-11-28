@@ -43,11 +43,14 @@ export async function detectLocalClis(options: { fresh?: boolean } = {}): Promis
       if (status.state === "ready") singleCache.set(`${id}\u0000${binary}`, { at: now, status });
       else singleCache.delete(`${id}\u0000${binary}`);
       return status;
-    }).catch((error): LocalCliStatus => ({
-      id, label: LOCAL_CLI_ADAPTERS[id].label, state: "error", stateLabel: "확인 실패", found: false, billing: "unknown", models: [],
-      defaults: { routine: "", deep: "" }, install: { command: "", help: "", url: "" }, login: { command: "", help: "" },
-      problem: error instanceof Error ? error.message : String(error),
-    }));
+    }).catch((error): LocalCliStatus => {
+      singleCache.delete(`${id}\u0000${binary}`);
+      return {
+        id, label: LOCAL_CLI_ADAPTERS[id].label, state: "error", stateLabel: "확인 실패", found: false, billing: "unknown", models: [],
+        defaults: { routine: "", deep: "" }, install: { command: "", help: "", url: "" }, login: { command: "", help: "" },
+        problem: error instanceof Error ? error.message : String(error),
+      };
+    });
   }));
   cache = { at: now, rows };
   return rows;

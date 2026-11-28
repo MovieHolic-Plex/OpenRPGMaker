@@ -546,11 +546,11 @@ export function buildPiRunRequest(input: {
     ...(input.readOnly ? { readOnly: true } : {}),
     ...(input.maxTurns === undefined ? {} : { maxTurns: input.maxTurns }),
     thinkingLevel: normalizePiThinkingLevel(effectiveProvider,
-      !input.readOnly && !input.planOnly && effectiveModel === ASSISTANT_CHATGPT_MODEL
+      !brainRun && !input.readOnly && effectiveModel === ASSISTANT_CHATGPT_MODEL
         ? resolveChatGptRunEffort(level, {
-          fastRegion: fastApplyTurn(input.executionTask),
+          fastRegion: fastApplyTurn(input.executionTask, input.project),
           regionRecipe: input.executionTask.includes(REGION_PLACE_NOTE_MARK),
-          smallEdit: input.project ? (() => { const it = classifyRequest(input.executionTask, input.project); return it.editOnly || it.scope === "audio"; })() : false,
+          smallEdit: input.project ? (() => { const it = classifyRequest(input.executionTask, input.project); return !it.wholeGame && (it.editOnly || it.scope === "audio"); })() : false,
           pinnedByUser: input.preferCallerThinking === false,
         })
         : level),

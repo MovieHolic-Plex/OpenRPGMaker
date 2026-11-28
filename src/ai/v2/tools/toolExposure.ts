@@ -282,7 +282,7 @@ export function exposeV2Tools(env: PiAssistantV2Env, allTools: readonly PiToolSh
     (!openingPolicy.allowAnimaticDirecting && HIGH_ONLY_OPENING_TOOLS.has(name))
     || (!openingPolicy.canGenerateImages && !intent.wholeGame && name === "generate_art");
   const lean = leanPromptFor(env.ctx.project, task);
-  const fastRegion = fastApplyTurn(task);
+  const fastRegion = fastApplyTurn(task, env.ctx.project);
   const placeLazy = lean || composedWorld || fastRegion;
   // 선택 영역 직행 턴: load_tools + call_tool 왕복을 없애기 위해 권장 도구·영역 시공 도구를 처음부터 바로 싣고 전체 맵 재작성 동사(make_place·write_blueprint)는 뒤로 뺀다.
   const regionNames = fastRegion

@@ -97,7 +97,7 @@ export function buildV2SystemPrompt(project: Project, currentMapId?: string, tas
   // 이 게임의 변주 — 첫 게임 하나를 짓는 턴에만(청사진이 있으면 장소는 이미 정해졌다). 세계 카드 바로 뒤.
   const picked = intent.wholeGame ? gameVariation(project, projectKey, task).variation : undefined;
   const variation = picked ? variationCard(picked, { lang: "en" }) : undefined;
-  const core = !todo?.initialized && fastApplyTurn(task)
+  const core = !todo?.initialized && fastApplyTurn(task, project)
     ? V2_FAST_REGION_CORE_PROMPT
     : !todo?.initialized && directV2Turn(project, task)
       ? V2_DIRECT_CORE_PROMPT

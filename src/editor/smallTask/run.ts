@@ -17,7 +17,10 @@ export async function runSmallTask(before: Project, target: SmallTaskTarget, req
   const config = loadAiConfig();
   const role = modelForRole(config, "deep");
   const thinkingLevel = role.model === ASSISTANT_CHATGPT_MODEL
-    ? resolveChatGptRunEffort(role.thinkingLevel, { fastRegion: true })
+    ? resolveChatGptRunEffort(role.thinkingLevel, {
+      fastRegion: true,
+      pinnedByUser: Boolean(config.modelSelectionOverrides?.deep),
+    })
     : role.thinkingLevel;
   const selection = editorState.get().selection;
   const rect = target.kind !== "dbEntry" && selection?.mapId === target.mapId

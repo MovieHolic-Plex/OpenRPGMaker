@@ -2208,7 +2208,7 @@ export function extractCompoundFollowUpGoals(
     if (used.has(m.tool)) continue;
     const eq = STANDARD_EQUIVALENTS[m.tool];
     // 단일 목표 문장에서 1턴이 이미 동등 표준 도구로 배치를 마쳤으면 2턴 중복 LLM 호출을 막는다.
-    if (!isCompoundSentence && turn1Steps.length > 0 && (!eq || eq.some((t) => used.has(t)))) continue;
+    if (!isCompoundSentence && turn1Steps.length > 0 && eq?.some((t) => used.has(t))) continue;
     matched.push({ tool: m.tool, label: TOOL_KO[m.tool] });
   }
   return matched;

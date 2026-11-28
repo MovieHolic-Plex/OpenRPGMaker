@@ -64,7 +64,7 @@ export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRec
     state.liveEnv = env;
     if (store.initialized && store.openCount() > 0) state.textStops += 1;
     try {
-      const fastRegion = fastApplyTurn(env.request.task);
+      const fastRegion = fastApplyTurn(env.request.task, env.ctx.project);
       const direct = directV2Turn(env.ctx.project, env.request.task);
       // 무-Todo 직행 턴은 todo 없이 바로 도구를 부른다 — 도구를 하나도 안 부르고 글로만 답했을 때만 한 번 재촉한다.
       if (direct && !store.initialized) {
@@ -159,11 +159,13 @@ export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRec
         const asksScene = /컷신|장면|연출|cutscene/iu.test(userText(env.request.task));
         const relevant = intent.editOnly && !asksScene ? split.current.filter((p) => !p.key.startsWith("scene:")) : split.current;
         const prepared = prepareDirectGateRepair(relevant, toolNames, (name) => addRepairTool(env, name));
+        const leftoverProblems = gate.leftovers.map((text, idx) => ({ key: `leftover:${idx}`, source: "gate" as const, text }));
         if (prepared.unfixable.length) {
           autoNotes.push(`이 요청에서 고칠 수 없는 지적 ${prepared.unfixable.length}건(완료를 막지 않음): ${prepared.unfixable.map((p) => p.text.slice(0, 120)).join(" / ")}`);
         }
         if (!prepared.fixable.length) {
-          state.directClean = true;
+          state.directClean = leftoverProblems.length === 0;
+          if (leftoverProblems.length) noteFastWarnings(env, leftoverProblems, autoNotes);
           return undefined;
         }
         if (state.directRepairs < 1) {
@@ -178,7 +180,7 @@ export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRec
           ].join("\n");
         }
         state.directClean = false;
-        noteFastWarnings(env, prepared.fixable, autoNotes);
+        noteFastWarnings(env, [...prepared.fixable, ...leftoverProblems], autoNotes);
         return undefined;
       }
       // ③b 이번 턴에 지은 설계 실내 맵마다 room_zones 항목(구역·초점·갈 이유·반복) — 조수가 안 달았으면 함수가 덧붙인다(roomZones.ts).
