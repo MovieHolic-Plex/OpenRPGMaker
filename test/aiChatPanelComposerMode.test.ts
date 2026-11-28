@@ -1132,4 +1132,126 @@ describe("Pi 실행 결과는 보낸 대화에 붙는다", () => {
     expect(findByTestId(panel, "ai-thread-head")?.textContent).toBe("새 스레드 · 게임 전체");
     expect(findByTestId(panel, "ai-input")?.getAttribute("placeholder")).toBe("게임 전체에 시키기…");
   });
+
+  it("opening a map thread highlights its changed region and never guesses when provenance is absent", async () => {
+    const { subscribeAgentFocusHighlight } = await import("@/editor/agentFocus");
+    const mapB = addSecondMap();
+    const project = store.getCurrent();
+    const mapA = project.startMapId;
+    project.maps[mapA]!.name = "광장";
+    project.maps[mapB]!.name = "숲길";
+    store.replace(project);
+    editorState.set({ currentMapId: mapA });
+
+    const highlights: Array<{ mapId: string; bounds: { x: number; y: number; width: number; height: number } }> = [];
+    const unsubscribeFocus = subscribeAgentFocusHighlight((target) => {
+      if (target?.bounds) {
+        highlights.push({ mapId: target.mapId, bounds: { ...target.bounds } });
+      }
+    });
+
+    try {
+      let threadWithDiffId = "";
+      vi.mocked(runPiCommand).mockImplementationOnce(async (command, surface) => {
+        threadWithDiffId = surface.threadId ?? "";
+        const before = structuredClone(store.getCurrent());
+        const after = structuredClone(before);
+        const map = after.maps[mapA]!;
+        // (5, 4) 주변 2×2 칸 변경
+        map.lowerTiles[4 * map.width + 5] = (map.lowerTiles[4 * map.width + 5] ?? 0) + 1;
+        map.lowerTiles[5 * map.width + 6] = (map.lowerTiles[5 * map.width + 6] ?? 0) + 1;
+        store.replace(after);
+        surface.showChangeReceipt?.({
+          before,
+          after,
+          mapId: mapA,
+          title: "분수 설치",
+          detail: "광장 중앙 분수",
+          chips: [],
+          toolNames: ["paint_tiles"],
+        });
+        surface.appendBubble("assistant", "분수를 놓았습니다.");
+        surface.onRunAudit?.([{ kind: "user", text: command.task }, { kind: "assistant", text: "분수를 놓았습니다." }]);
+        return true;
+      });
+
+      const panel = renderAiChatPanel({ clock: () => 40_000 }) as unknown as FakeElement;
+      await whenAiChatPanelSettled();
+      startThreadFor(mapA);
+      await send(panel, "광장에 분수 놓기");
+      expect(threadWithDiffId).toBeTruthy();
+
+      // 바꾼 자리 근거가 없는 질문 스레드(숲길)
+      let threadWithoutDiffId = "";
+      vi.mocked(runPiCommand).mockImplementationOnce(async (command, surface) => {
+        threadWithoutDiffId = surface.threadId ?? "";
+        surface.appendBubble("assistant", "숲길에는 이벤트가 없습니다.");
+        surface.onRunAudit?.([{ kind: "user", text: command.task }, { kind: "assistant", text: "숲길에는 이벤트가 없습니다." }]);
+        return true;
+      });
+      editorState.set({ currentMapId: mapB });
+      startThreadFor(mapB);
+      await send(panel, "숲길 상태 알려줘");
+      expect(threadWithoutDiffId).toBeTruthy();
+
+      highlights.length = 0;
+      await openThread(threadWithDiffId);
+      expect(editorState.get().currentMapId).toBe(mapA);
+      expect(highlights).toHaveLength(1);
+      expect(highlights[0]?.mapId).toBe(mapA);
+      expect(highlights[0]?.bounds).toEqual({ x: 4, y: 3, width: 4, height: 4 });
+
+      // 근거 없는 스레드를 열면 집 맵으로만 이동하고 임의 사각형은 절대 그리지 않는다.
+      highlights.length = 0;
+      await openThread(threadWithoutDiffId);
+      expect(editorState.get().currentMapId).toBe(mapB);
+      expect(highlights).toHaveLength(0);
+    } finally {
+      unsubscribeFocus();
+    }
+  });
+
+  it("opening a game-wide thread reveals the modified database item in the center", async () => {
+    const { selectedRecordIdForSession } = await import("@/editor/panels/databaseRecordViewSession");
+    let gameWideThreadId = "";
+    vi.mocked(runPiCommand).mockImplementationOnce(async (command, surface) => {
+      gameWideThreadId = surface.threadId ?? "";
+      const before = structuredClone(store.getCurrent());
+      const after = structuredClone(before);
+      const baseItem = after.database.items[0];
+      const addedItem = baseItem
+        ? { ...structuredClone(baseItem), id: "item_elixir_star", name: "별빛 비약" }
+        : ({ id: "item_elixir_star", name: "별빛 비약" } as ProjectItem);
+      after.database.items = [...after.database.items, addedItem as typeof after.database.items[number]];
+      store.replace(after);
+      surface.showChangeReceipt?.({
+        before,
+        after,
+        mapId: "",
+        title: "별빛 비약 추가",
+        detail: "아이템 1개 추가",
+        chips: [],
+        toolNames: ["create_item"],
+      });
+      surface.appendBubble("assistant", "별빛 비약을 추가했습니다.");
+      surface.onRunAudit?.([{ kind: "user", text: command.task }, { kind: "assistant", text: "별빛 비약을 추가했습니다." }]);
+      return true;
+    });
+    type ProjectItem = ReturnType<typeof store.getCurrent>["database"]["items"][number];
+
+    const mapA = store.getCurrent().startMapId;
+    const panel = renderAiChatPanel({ clock: () => 50_000 }) as unknown as FakeElement;
+    await whenAiChatPanelSettled();
+    startThreadFor(null);
+    await send(panel, "별빛 비약 아이템 만들어줘");
+    expect(gameWideThreadId).toBeTruthy();
+
+    startThreadFor(mapA);
+    await openThread(gameWideThreadId);
+    expect(selectedRecordIdForSession("items")).toBe("item_elixir_star");
+    const dbOpeningOrModal =
+      document.body.querySelector("[data-testid='database-modal']")
+      ?? document.body.querySelector("[data-testid='database-modal-opening']");
+    expect(dbOpeningOrModal).not.toBeNull();
+  });
 });

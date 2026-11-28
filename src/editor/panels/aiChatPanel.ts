@@ -48,7 +48,7 @@ import { announceAiPlacement } from "@/editor/aiPlacementPop";
 import { setSelectedRecordId } from "@/editor/panels/databaseRecordViewSession";
 import { openEventEditorModal } from "@/editor/panels/eventEditor/modal";
 import { prefersReducedMotion } from "@/util/reducedMotion";
-import { openDatabaseModalLazy } from "@/editor/panels/databaseModalLazy";
+import { closeDatabaseModalLazyIfOpen, openDatabaseModalLazy } from "@/editor/panels/databaseModalLazy";
 import type { DatabaseTab } from "@/editor/panels/database";
 import { showConfirm } from "@/editor/ui/modal";
 import {
@@ -161,7 +161,20 @@ import {
   saveConversation,
   type ConversationRecord,
 } from "@/ai/conversationStore";
-import { isConversationMapIndex, storedHomeMapId } from "@/ai/mapConversationStore";
+import {
+  extractStructuredChangedRegions,
+  isConversationMapIndex,
+  storedChangedRegions,
+  storedCustomTitle,
+  storedDatabaseTarget,
+  storedHomeMapId,
+  type ConversationMapIndex,
+} from "@/ai/mapConversationStore";
+import {
+  computePrimaryDatabaseTarget,
+  computeThreadChangedRegions,
+  extractDatabaseTargetFromEntries,
+} from "./aiThreadChangeTargets";
 import { noteAiChangeUndone } from "@/ai/preferenceSignals";
 import type { AuditEntry } from "@/ai/assistantSession";
 import type { ConversationTurnContext } from "@/ai/conversationTurnContext";
@@ -737,17 +750,36 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     if (!collapsed && savedFrom === viewed && viewed.id === id) {
       void markThreadSeen(scope, id, persistAt);
     }
+    const hasThreadMeta =
+      savedFrom.id === id && (
+        savedFrom.homeDecided
+        || Boolean(savedFrom.customTitle)
+        || Object.keys(savedFrom.changedRegions).length > 0
+        || Boolean(savedFrom.databaseTarget)
+      );
+    const seedMapIndex: ConversationMapIndex | undefined = hasThreadMeta
+      ? {
+        viewedMapIds: [],
+        targetMapIds: [],
+        mapAttribution: "unknown",
+        ...(savedFrom.homeDecided ? { homeMapId: savedFrom.homeMapId } : {}),
+        ...(savedFrom.customTitle ? { customTitle: savedFrom.customTitle } : {}),
+        ...(Object.keys(savedFrom.changedRegions).length > 0 ? { changedRegions: { ...savedFrom.changedRegions } } : {}),
+        ...(savedFrom.databaseTarget ? { databaseTarget: savedFrom.databaseTarget } : {}),
+      }
+      : undefined;
     // saveConversation 은 던지지 않는다(실측 2026-09-03: localStorage quota 예외가 툴콜 스트리밍 도중
     // 여기서 터져 「오류: Failed to execute 'setItem' …」 말풍선과 함께 턴이 끊겼다). 최신 1건도 못
     // 남긴 완전 실패만 사용자에게 알린다 — 조용히 메모리에만 남으면 새로 고친 뒤 대화가 사라진 이유를 모른다.
     void panelPendingWork.track(
       saveConversation({
         id,
-        title: deriveTitle(entries),
+        title: (savedFrom.id === id ? savedFrom.customTitle : null) ?? deriveTitle(entries),
         model: loadAiConfig().model,
         savedAt: persistAt,
         entries: [...entries],
         projectContextKey: scope,
+        ...(seedMapIndex ? { mapIndex: seedMapIndex } : {}),
       }).then((outcome) => {
         // IndexedDB 가 있는 브라우저인데 거기 남지 않았다 — 새로 고치면 사라진다는 사실을 한 번 알린다.
         // IndexedDB 자체가 없는 환경(Node 테스트)은 알릴 곳도, 잃을 것도 없다.
@@ -842,13 +874,15 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       || viewed.turnBusy
       || viewed.pendingSends.length > 0
       || Boolean(viewed.log.querySelector("[data-testid=ai-command-row-user], [data-testid=ai-command-row-assistant]"));
-    const empty = !hasSpoken;
+    const empty = !hasSpoken && !viewed.customTitle;
+    const customTitle = viewed.customTitle?.trim() ?? "";
     const derived = deriveTitle(entries).trim();
     const firstUserBubble = viewed.log.querySelector("[data-testid=ai-command-row-user]")?.textContent?.replace(/\s+/gu, " ").trim() ?? "";
-    const candidateTitle = derived && derived !== "(빈 대화)"
-      ? derived
-      : (viewed.workCardTitle.trim() || firstUserBubble.slice(0, 40));
-    const titleAuthored = !empty && Boolean(candidateTitle);
+    const candidateTitle = customTitle
+      || (derived && derived !== "(빈 대화)"
+        ? derived
+        : (viewed.workCardTitle.trim() || firstUserBubble.slice(0, 40)));
+    const titleAuthored = (!empty || Boolean(customTitle)) && Boolean(candidateTitle);
     const title = titleAuthored ? candidateTitle : "새 스레드";
 
     let homeLabel: string;
@@ -992,6 +1026,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   const knownThreadTitle = (threadId: string): string | null => {
     const holder = threads.get(threadId);
     if (!holder) return null;
+    if (holder.customTitle?.trim()) return holder.customTitle.trim();
     const title = deriveTitle(threadEntriesWithPending(holder));
     return title && title !== "(빈 대화)" ? title : null;
   };
@@ -1248,6 +1283,14 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   };
 
   const recordAiMapFreshness = (thread: AiThread, before: Project, after: Project): void => {
+    const regions = computeThreadChangedRegions(before, after);
+    if (regions) {
+      thread.changedRegions = { ...thread.changedRegions, ...regions };
+    }
+    const dbTarget = computePrimaryDatabaseTarget(before, after);
+    if (dbTarget) {
+      thread.databaseTarget = dbTarget;
+    }
     const sites = computeChangeSites(before, after, { pad: 1 });
     if (sites.length === 0) return;
     const currentMapId = editorState.get().currentMapId;
@@ -1305,6 +1348,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     };
     studioShell?.setChangePreview(lastStudioChange);
     ensureWorkCard(legacyThread()).attachChange(lastStudioChange);
+    persistThread(legacyThread());
   };
 
   /**
@@ -1683,13 +1727,19 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   };
   /** 저장된 대화에서 스레드를 만든다(로그까지 그린다). 범위는 기록의 것, 없으면 지금 프로젝트의 것. */
   const threadFromRecord = (record: ConversationRecord, announce: boolean): AiThread => {
-    const stored = isConversationMapIndex(record.mapIndex) ? storedHomeMapId(record.mapIndex) : undefined;
+    const index = isConversationMapIndex(record.mapIndex) ? record.mapIndex : undefined;
+    const stored = storedHomeMapId(index);
     const decided = stored !== undefined ? stored : decidedThreadHomeMapId(record.entries);
+    const changedRegions = storedChangedRegions(index) ?? extractStructuredChangedRegions(record.entries);
+    const databaseTarget = storedDatabaseTarget(index) ?? extractDatabaseTargetFromEntries(record.entries) ?? null;
     const thread = newThread({
       id: record.id,
       scope: record.projectContextKey ?? conversationScopeKey(store.getProjectIdentity(), store.getCurrent()),
       homeMapId: decided ?? null,
       homeDecided: decided !== undefined,
+      customTitle: storedCustomTitle(index) ?? null,
+      ...(changedRegions ? { changedRegions } : {}),
+      databaseTarget,
       entries: record.entries,
     });
     paintRecordIntoThread(thread, record, announce);
@@ -1802,22 +1852,44 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     return thread;
   };
 
-  /** 스레드를 연다 — 메모리에 들고 있으면 즉시 바꾸고, 없으면 저장소에서 읽어 복원한다. 집 맵이 있으면 지도도 옮긴다. */
+  /** 스레드를 연다 — 메모리에 들고 있으면 즉시 바꾸고, 없으면 저장소에서 읽어 복원한다. 집 맵·바꾼 영역·자료집 항목도 함께 비춘다. */
   const openPanelThread = (id: string): Promise<void> => {
     if (disposed) return Promise.resolve();
     workspace.showChat();
     restoreCollapsed();
     closeAiConversationHistoryModal();
     const focusHome = (thread: AiThread): void => {
+      const entries = threadEntriesWithPending(thread);
       if (thread.homeMapId && store.getCurrent().maps[thread.homeMapId]) {
+        closeDatabaseModalLazyIfOpen();
         clearMapDissolveVeil();
-        selectEditorMap(thread.homeMapId);
+        const region = thread.changedRegions[thread.homeMapId]
+          ?? extractStructuredChangedRegions(entries)?.[thread.homeMapId];
+        if (region) {
+          focusEditorRegion(
+            { mapId: thread.homeMapId, x: region.x, y: region.y, w: region.width, h: region.height },
+            { highlight: true },
+          );
+        } else {
+          selectEditorMap(thread.homeMapId);
+        }
+        return;
+      }
+      if (thread.homeDecided && thread.homeMapId === null) {
+        const dbTarget = thread.databaseTarget ?? extractDatabaseTargetFromEntries(entries) ?? null;
+        if (dbTarget) {
+          if (dbTarget.collection && dbTarget.recordId) {
+            setSelectedRecordId(dbTarget.collection as DatabaseCollection, dbTarget.recordId, { reveal: true });
+          }
+          openDatabaseModalLazy(dbTarget.tab as DatabaseTab);
+        }
       }
     };
     const existing = threads.get(id);
     if (existing) {
       if (existing !== viewed) persistThread(viewed);
       viewThread(existing);
+      void markThreadSeen(scopeOf(existing), existing.id, now());
       focusHome(existing);
       return Promise.resolve();
     }

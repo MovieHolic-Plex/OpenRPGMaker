@@ -228,3 +228,11 @@ export function openDatabaseModalLazy(
     if (serial === pending?.serial) showOpeningFailure(token);
   });
 }
+
+/** 열려 있는 자료집 창이 있으면 닫기 요청을 보낸다(미저장 편집이 있으면 기존 확인 절차를 따른다). */
+export function closeDatabaseModalLazyIfOpen(): void {
+  if (shell?.isConnected) dismissShell(shellToken);
+  if (readyModule && typeof document !== "undefined" && document.querySelector("[data-testid='database-modal']")) {
+    readyModule.requestDatabaseModalClose("backdrop");
+  }
+}
