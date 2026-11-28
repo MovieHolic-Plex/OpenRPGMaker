@@ -309,7 +309,7 @@ test.describe("adjustable assistant glass - real editor", () => {
         await expect(page.getByTestId("ai-chat-log")).toContainText(SENTINEL);
         log.push({ action: "reload-restores-native-preference-and-actual-transcript", value: 79 });
         await scrollMatrix(page, id, log, backgrounds);
-        for (const testid of ["ai-new-chat", "ai-open-conversations", "ai-command-menu-toggle", "ai-collapse"]) {
+        for (const testid of ["ai-new-chat", "ai-command-menu-toggle", "ai-collapse"]) {
           const button = page.getByTestId(testid);
           await expect(button).toHaveAccessibleName(/\S/);
           await expect(button.locator("svg")).toHaveCount(1);
@@ -333,8 +333,10 @@ test.describe("adjustable assistant glass - real editor", () => {
         await page.getByTestId("ai-command-menu-toggle").press("Enter");
         await page.getByTestId("ai-new-chat").press("Enter");
         await page.getByTestId("ai-input").focus(); await noPromotions(page);
-        await page.getByTestId("ai-open-conversations").press("Enter");
-        const history = page.getByTestId("ai-history-open").filter({ hasText: "GLASS_P2_LONG_TRANSCRIPT" });
+        if (await page.getByTestId("editor-ai-sidebar").evaluate((n) => n.classList.contains("is-collapsed")).catch(() => false)) {
+          await page.getByTestId("left-column-restore").click();
+        }
+        const history = page.locator("[data-testid^='ai-thread-row-']").filter({ hasText: "GLASS_P2_LONG_TRANSCRIPT" }).first();
         await expect(history).toBeVisible();
         await screenshot(page, `${id}-history`, log);
         await history.click();

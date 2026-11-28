@@ -308,7 +308,6 @@
       "test/aiContextMeter.test.ts",
       "test/aiContinueUserAction.test.ts",
       "test/aiConversation.test.ts",
-      "test/aiConversationHistoryStartup.test.ts",
       "test/aiCreationCards.test.ts",
       "test/aiDeckIcons.test.ts",
       "test/aiDeckMove.test.ts",

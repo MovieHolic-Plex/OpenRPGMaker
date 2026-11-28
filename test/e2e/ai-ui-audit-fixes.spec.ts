@@ -215,32 +215,24 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 1024, height: 768
       await expect(page.getByTestId("ai-settings-modal")).toBeHidden();
     });
 
-    for (const kind of ["settings", "history"]) {
-      test(`F7 ${kind} contains focus and restores opener`, async ({ page }) => {
-        // 설정의 진입점은 ⌘K 명령이다(2026-11 톱바 개편) — 열어 준 팔레트 입력칸이 사라지므로 초점 복귀 단언은 기록 창만 한다.
-        const opener = page.getByTestId("ai-open-conversations");
-        if (kind === "settings") await openTopbarAiSettings(page);
-        else await opener.click();
-        await page.getByTestId(`ai-${kind}-close`).focus();
-        await page.keyboard.press("Shift+Tab");
-        const inside = await page.getByTestId(`ai-${kind}-modal`).evaluate((n) => n.contains(document.activeElement));
-        expect(inside).toBe(true);
-        await page.keyboard.press("Tab");
-        await expect(page.getByTestId(`ai-${kind}-close`)).toBeFocused();
-        if (kind === "settings") {
-          // The select and settings each own one Escape(겹쳐 뜨는 고급 시트는 2026-11-23 에 없앴다).
-          await page.getByTestId("ai-settings-tab-display").click();
-          await page.locator("[data-custom-select-for='ai-font-size']").click();
-          await expect(page.locator(".event-custom-select-options")).toBeVisible();
-          await page.keyboard.press("Escape");
-          await expect(page.locator(".event-custom-select-options")).toBeHidden();
-          await expect(page.getByTestId("ai-settings-modal")).toBeVisible();
-        }
-        await page.keyboard.press("Escape");
-        await expect(page.getByTestId(`ai-${kind}-modal`)).toBeHidden();
-        if (kind === "history") await expect(opener).toBeFocused();
-      });
-    }
+    test("F7 settings contains focus and closes with Escape", async ({ page }) => {
+      await openTopbarAiSettings(page);
+      await page.getByTestId("ai-settings-close").focus();
+      await page.keyboard.press("Shift+Tab");
+      const inside = await page.getByTestId("ai-settings-modal").evaluate((n) => n.contains(document.activeElement));
+      expect(inside).toBe(true);
+      await page.keyboard.press("Tab");
+      await expect(page.getByTestId("ai-settings-close")).toBeFocused();
+      // The select and settings each own one Escape(겹쳐 뜨는 고급 시트는 2026-11-23 에 없앴다).
+      await page.getByTestId("ai-settings-tab-display").click();
+      await page.locator("[data-custom-select-for='ai-font-size']").click();
+      await expect(page.locator(".event-custom-select-options")).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(page.locator(".event-custom-select-options")).toBeHidden();
+      await expect(page.getByTestId("ai-settings-modal")).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(page.getByTestId("ai-settings-modal")).toBeHidden();
+    });
 
     test("F8 neither settings entry exposes the retired idle-screen choices", async ({ page }) => {
       for (const entry of ["topbar", "panel"]) {
@@ -306,10 +298,11 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 1024, height: 768
       // 메뉴 항목(내보내기)을 누르면 메뉴가 닫힌다 — 「새 대화」 도 ⋯ 메뉴 안이므로 다시 연다(버튼 줄이기 2회차).
       await page.getByTestId("ai-command-menu-toggle").click();
       await page.getByTestId("ai-new-chat").click();
-      // 「새 대화」 는 ⋯ 메뉴 안이고 누르면 메뉴가 닫힌다(버튼 줄이기 2회차) — 이전 대화는 메뉴를 다시 열어 고른다.
-      await page.getByTestId("ai-command-menu-toggle").click();
-      await page.getByTestId("ai-open-conversations").click();
-      await page.getByTestId("ai-history-open").first().click();
+      // 이전 스레드는 왼쪽 열 스레드 목록에서 고른다.
+      if (await page.getByTestId("editor-ai-sidebar").evaluate((n) => n.classList.contains("is-collapsed")).catch(() => false)) {
+        await page.getByTestId("left-column-restore").click();
+      }
+      await page.locator("[data-testid^='ai-thread-row-']").filter({ hasText: "UI_FIX_TRANSCRIPT" }).first().click();
       await expect(page.getByTestId("ai-chat-log")).toContainText(sentinel);
     });
 

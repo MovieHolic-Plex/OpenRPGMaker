@@ -6,7 +6,10 @@
 
 - **집 맵(`homeMapId`) 규칙 (`src/ai/threadHome.ts`)**: 첫 사용자 발화의 `context.mapId` 가 그 스레드의 집 맵으로 굳는다(`decidedThreadHomeMapId`). `startThreadFor(null)`(「게임 전체」에서 시작)은 `homeMapId: null, homeDecided: true` 로 만들어 첫 발화 뒤에도 「게임 전체」에 남고, 부팅 직후 아직 확정되지 않은 빈 스레드는 첫 발화 순간의 현재 맵을 집으로 삼는다. 한 스레드가 다른 맵까지 함께 건드리면 그 맵 밑에는 흐린 꼬리표 줄 `↗ 〈제목〉`(`ai-thread-echo-<id>`)만 달리고, 누르면 원래 스레드가 열린다.
 - **여러 스레드 동시 실행 (`src/editor/panels/aiThread.ts`, `aiChatPanel.ts`)**: `AiThread` 가 로그 DOM·세션 제어기·진행 카드·중단 신호·선택 영역·대기열 표를 스레드마다 따로 쥔다. 다른 맵 스레드끼리는 `aiMapRunQueue` + `mapRunLocks` 위에서 동시에 돌고(같은 맵 안의 비분리 요청만 FIFO 대기), 스레드 사이를 오가도 돌던 턴을 끊지 않는다. 프로젝트 전환이나 패널 해제 때만 모든 스레드의 턴을 중단한다.
-- **왼쪽 열 스레드 목록 (`aiThreadList.ts`, `threadRows.ts`, `aiSidebarWorkspace.ts`, `mapList.ts`)**: 맨 위 `＋ 새로 시키기`(`ai-thread-new`) 아래 `게임 전체` 묶음(`ai-thread-gamewide`, 최신 3개 + `더 보기`)과 각 맵 줄 밑 자식 스레드 묶음(`ai-thread-group-<mapId>`, 최신 5개 + `더 보기`)을 그린다. 배지는 `확인 필요` > `작업 중` > `기다림` 순이며 맵 줄에는 가장 급한 배지 하나만 붙인다. 검색칸(`map-tree-filter`)은 맵 이름뿐 아니라 스레드 제목도 걸러 일치한 맵을 자동 펼친다. 왼쪽 열은 새 저장 키 `oprn:left-column-collapsed:v2` 로 첫 실행부터 펼쳐 시작한다.
+- **왼쪽 열 스레드 목록 (`aiThreadList.ts`, `aiThreadSeen.ts`, `threadRows.ts`, `aiSidebarWorkspace.ts`, `mapList.ts`)**: 맨 위 `＋ 새로 시키기`(`ai-thread-new`) 아래 `게임 전체` 묶음(`ai-thread-gamewide`, 최신 3개 + `더 보기`)과 각 맵 줄 밑 자식 스레드 묶음(`ai-thread-group-<mapId>`, 최신 5개 + `더 보기`)을 그린다. 검색칸(`map-tree-filter`)은 맵 이름뿐 아니라 스레드 제목도 걸러 일치한 맵을 자동 펼친다. 왼쪽 열은 새 저장 키 `oprn:left-column-collapsed:v2` 로 첫 실행부터 펼쳐 시작한다.
+  - **배지와 마지막 봄 기록 (`src/editor/aiThreadSeen.ts`, IndexedDB `oprn-ai-records` v5 `threadSeen`)**: 사용자 기기 로컬에만 열람 시각을 남긴다(`project.sqlite` 에는 넣지 않는다). 결과가 있는 스레드나 조수가 만든 맵을 아직 한 번도 열지 않았으면 `새로`, 마지막으로 연 뒤 조수가 다시 고쳤으면 `바뀜`을 붙이고 열람 즉시 지운다. 개별 스레드는 활성 실행 상태(`확인 필요` > `작업 중` > `기다림`)가 신선도(`바뀜` > `새로`)보다 앞서고, 맵 줄 집계 배지(`highestMapThreadBadge`)는 `작업 중` > `확인 필요` > `기다림` > `바뀜` > `새로` 순으로 하나만 달린다.
+  - **우클릭 메뉴·원격 복구 이관·옛 창 제거**: 스레드 줄 우클릭(및 `F2` / `Delete`)으로 `이름 바꾸기`(`renameConversationForScope`, `mapIndex.customTitle` 로 뒤이은 턴 저장에서도 유지)와 `삭제`(`deleteConversationForScope` + 보이는 스레드면 실행 정리 후 새 스레드 전환)를 제공한다. 명시적 원격 복구(`hydrateConversationArchive`)는 조수 `⋯` → `고급·진단` 의 `서버에서 대화 기록 가져오기`(`ai-command-menu-recover-conversations`)로 옮기고, 예전 `이전 대화` 모달(`aiConversationHistoryModal.ts`, `ai-open-conversations`)은 걷었다.
+- **가운데 화면 연동 (`aiThreadChangeTargets.ts`, `aiChatPanel.ts`)**: 맵 스레드를 누르면 집 맵으로 이동하며, 전/후 타일·이벤트 diff(`computeChangeSites`)나 구조화된 쓰기 도구 좌표(`mapIndex.changedRegions`)가 있을 때만 `focusEditorRegion(..., { highlight: true })` 로 바꾼 자리를 비춘다(근거가 없으면 임의 사각형을 그리지 않는다). `게임 전체` 스레드를 눌렀을 때 바뀐 자료집 대상(`mapIndex.databaseTarget`)이 있으면 `setSelectedRecordId(..., { reveal: true })` + `openDatabaseModalLazy` 로 해당 탭과 줄을 가운데에 바로 연다.
 - **오른쪽 조수 창과 트레이·인스펙터 정리**: 예전 「다른 스레드」 트레이(`aiSideThreads`)와 오른쪽 인스펙터(`rightInspector`)를 걷었다. 조수 레일 머리(`ai-thread-head`)는 `〈제목|새 스레드〉 · 〈집 맵|게임 전체〉`를 보여 주고, 입력창 안내는 빈 스레드면 `〈집 맵|게임 전체〉에 시키기…`, 말이 있으면 `이 스레드에 이어서 시키기…`가 된다. 집이 맵인 스레드를 보면서 다른 맵으로 이동하면 컴포저 바로 위에 불일치 줄(`ai-thread-elsewhere`, `〈집 맵〉 스레드에 보냄 · 지금 보는 곳: 〈현재 맵〉` + `〈현재 맵〉에서 새로 시키기`)이 뜬다. 오른쪽 아래 `✦ 조수` 알약(`aiSelectionContextStrip.ts`)은 그대로 유지한다. 좁은 창(`MIN_CANVAS_WIDTH_FOR_LEFT_COLUMN = 580`)에서는 조수 창보다 왼쪽 열을 먼저 12px 손잡이로 자동 접으며 사용자의 저장 선호는 덮어쓰지 않는다.
 - **되돌리기 보호 (`aiChangeSummaryCard.ts`)**: 다른 스레드가 지금 그 맵(또는 전체 배타 슬롯)에서 일하는 중이면 변경 카드의 항목 되돌리기(`undoChangeItem`)를 막고 어떤 스레드가 작업 중인지 알린다. 확인 대화창을 띄운 사이 다른 스레드가 시작됐을 때도 적용 직전에 다시 검사하며, 이후 변경 덮어쓰기 경고 문구는 직접 수정뿐 아니라 다른 스레드 변경까지 함께 안내한다.
 
@@ -1834,6 +1837,8 @@ The recovery race regressions exercise native IndexedDB transactions and the mem
 backend. Browser/live remote evidence is lead-owned.
 
 ### Editor history surface
+
+> **2026-11-28 대체됨:** `aiConversationHistoryModal.ts` 와 `ai-open-conversations` 는 왼쪽 열 스레드 목록·우클릭(`이름 바꾸기`·`삭제`)·`⋯` 고급 메뉴의 `서버에서 대화 기록 가져오기`로 이관한 뒤 제거했다(위 `## 스레드` 절이 현행 정본). 아래는 과거 기록이다.
 
 The existing assistant clock (`ai-open-conversations`) opens the same history
 modal, initially filtered to the current map. Its visible clock glyph also exposes

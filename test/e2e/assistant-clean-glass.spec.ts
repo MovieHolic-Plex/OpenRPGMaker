@@ -286,13 +286,13 @@ test.describe("assistant clean glass - real editor lifecycle", () => {
         await page.getByTestId("ai-input").focus();
         await noPromotions(page);
         await expect(page.getByTestId("ai-chat-log")).not.toContainText(FINAL);
-        await page.getByTestId("ai-open-conversations").click();
-        await expect(page.getByTestId("ai-history-modal")).toBeVisible();
-        const row = page.getByTestId("ai-history-open").filter({ hasText: instruction });
+        if (await page.getByTestId("editor-ai-sidebar").evaluate((n) => n.classList.contains("is-collapsed")).catch(() => false)) {
+          await page.getByTestId("left-column-restore").click();
+        }
+        const row = page.locator("[data-testid^='ai-thread-row-']").filter({ hasText: instruction }).first();
         await expect(row).toBeVisible();
         await shot(page, `${id}-history`, log);
         await row.click();
-        await expect(page.getByTestId("ai-history-modal")).toBeHidden();
         await expect(page.getByTestId("ai-chat-log")).toContainText(FINAL);
         await expect(page.getByTestId("ai-chat-log")).toContainText(FOLLOWUP);
         await clean(page);

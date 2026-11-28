@@ -11,7 +11,7 @@ import { AI_CONFIG_STORAGE_KEY, defaultAiConfig, loadAiConfig, saveAiConfig } fr
 import { openAiThread } from "@/editor/aiAssistantBridge";
 import { editorState } from "@/editor/editorState";
 import { openAssistantDecisions, requestAssistantDecision } from "@/editor/panels/aiDecisionPrompt";
-import { openThread, renderAiChatPanel, startThreadFor, teardownAiChatPanel, whenAiChatPanelSettled } from "@/editor/panels/aiChatPanel";
+import { deleteThread, openThread, renameThread, renderAiChatPanel, startThreadFor, teardownAiChatPanel, whenAiChatPanelSettled } from "@/editor/panels/aiChatPanel";
 import { renderEventAiAssist } from "@/editor/panels/eventEditor/aiAssist";
 import { activeTools } from "@/editor/tools";
 import type { IntentDeclaration } from "@/ai/intentDeclaration";
@@ -24,15 +24,6 @@ import { findByTestId, installFakeDom, type FakeElement } from "./fakeDom";
 vi.mock("@/editor/panels/aiPiAgentCommand", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/editor/panels/aiPiAgentCommand")>()),
   runPiCommand: vi.fn(async () => true),
-}));
-
-// 「이전 대화 열기」 모달은 띄우지 않고, 패널이 넘긴 열기 함수(onOpen)만 붙잡는다 — 테스트가 고른 기록으로 직접 부른다.
-const historyModal = vi.hoisted(() => ({ onOpen: null as ((record: import("@/ai/conversationStore").ConversationRecord) => void) | null }));
-vi.mock("@/editor/panels/aiConversationHistoryModal", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@/editor/panels/aiConversationHistoryModal")>()),
-  openAiConversationHistoryModal: vi.fn((options: { readonly onOpen: (record: import("@/ai/conversationStore").ConversationRecord) => void }) => {
-    historyModal.onOpen = options.onOpen;
-  }),
 }));
 
 // 의도 선언의 판정만 고정한다 — 나머지(buildIntentFacts·createLlmIntentDeclarer)는 실물을 쓴다.
@@ -670,13 +661,10 @@ describe("Pi 실행 결과는 보낸 대화에 붙는다", () => {
     });
     return () => release();
   };
-  const openConversation = async (panel: FakeElement, id: string): Promise<void> => {
-    historyModal.onOpen = null;
-    findByTestId(panel, "ai-open-conversations")!.click();
+  const openConversation = async (_panel: FakeElement, id: string): Promise<void> => {
     const record = await loadConversation(id);
     expect(record, id).toBeTruthy();
-    expect(historyModal.onOpen).not.toBeNull();
-    historyModal.onOpen!(record!);
+    await openThread(id);
   };
   const waitForSenderResult = async (senderId: string): Promise<void> => {
     await vi.waitFor(async () => {
@@ -1131,5 +1119,178 @@ describe("Pi 실행 결과는 보낸 대화에 붙는다", () => {
     startThreadFor(null);
     expect(findByTestId(panel, "ai-thread-head")?.textContent).toBe("새 스레드 · 게임 전체");
     expect(findByTestId(panel, "ai-input")?.getAttribute("placeholder")).toBe("게임 전체에 시키기…");
+  });
+
+  it("opening a map thread highlights its changed region and never guesses when provenance is absent", async () => {
+    const { subscribeAgentFocusHighlight } = await import("@/editor/agentFocus");
+    const mapB = addSecondMap();
+    const project = store.getCurrent();
+    const mapA = project.startMapId;
+    project.maps[mapA]!.name = "광장";
+    project.maps[mapB]!.name = "숲길";
+    store.replace(project);
+    editorState.set({ currentMapId: mapA });
+
+    const highlights: Array<{ mapId: string; bounds: { x: number; y: number; width: number; height: number } }> = [];
+    const unsubscribeFocus = subscribeAgentFocusHighlight((target) => {
+      if (target?.bounds) {
+        highlights.push({ mapId: target.mapId, bounds: { ...target.bounds } });
+      }
+    });
+
+    try {
+      let threadWithDiffId = "";
+      vi.mocked(runPiCommand).mockImplementationOnce(async (command, surface) => {
+        threadWithDiffId = surface.threadId ?? "";
+        const before = structuredClone(store.getCurrent());
+        const after = structuredClone(before);
+        const map = after.maps[mapA]!;
+        // (5, 4) 주변 2×2 칸 변경
+        map.lowerTiles[4 * map.width + 5] = (map.lowerTiles[4 * map.width + 5] ?? 0) + 1;
+        map.lowerTiles[5 * map.width + 6] = (map.lowerTiles[5 * map.width + 6] ?? 0) + 1;
+        store.replace(after);
+        surface.showChangeReceipt?.({
+          before,
+          after,
+          mapId: mapA,
+          title: "분수 설치",
+          detail: "광장 중앙 분수",
+          chips: [],
+          toolNames: ["paint_tiles"],
+        });
+        surface.appendBubble("assistant", "분수를 놓았습니다.");
+        surface.onRunAudit?.([{ kind: "user", text: command.task }, { kind: "assistant", text: "분수를 놓았습니다." }]);
+        return true;
+      });
+
+      const panel = renderAiChatPanel({ clock: () => 40_000 }) as unknown as FakeElement;
+      await whenAiChatPanelSettled();
+      startThreadFor(mapA);
+      await send(panel, "광장에 분수 놓기");
+      expect(threadWithDiffId).toBeTruthy();
+
+      // 바꾼 자리 근거가 없는 질문 스레드(숲길)
+      let threadWithoutDiffId = "";
+      vi.mocked(runPiCommand).mockImplementationOnce(async (command, surface) => {
+        threadWithoutDiffId = surface.threadId ?? "";
+        surface.appendBubble("assistant", "숲길에는 이벤트가 없습니다.");
+        surface.onRunAudit?.([{ kind: "user", text: command.task }, { kind: "assistant", text: "숲길에는 이벤트가 없습니다." }]);
+        return true;
+      });
+      editorState.set({ currentMapId: mapB });
+      startThreadFor(mapB);
+      await send(panel, "숲길 상태 알려줘");
+      expect(threadWithoutDiffId).toBeTruthy();
+
+      highlights.length = 0;
+      await openThread(threadWithDiffId);
+      expect(editorState.get().currentMapId).toBe(mapA);
+      expect(highlights).toHaveLength(1);
+      expect(highlights[0]?.mapId).toBe(mapA);
+      expect(highlights[0]?.bounds).toEqual({ x: 4, y: 3, width: 4, height: 4 });
+
+      // 근거 없는 스레드를 열면 집 맵으로만 이동하고 임의 사각형은 절대 그리지 않는다.
+      highlights.length = 0;
+      await openThread(threadWithoutDiffId);
+      expect(editorState.get().currentMapId).toBe(mapB);
+      expect(highlights).toHaveLength(0);
+    } finally {
+      unsubscribeFocus();
+    }
+  });
+
+  it("opening a game-wide thread reveals the modified database item in the center", async () => {
+    const { selectedRecordIdForSession } = await import("@/editor/panels/databaseRecordViewSession");
+    let gameWideThreadId = "";
+    vi.mocked(runPiCommand).mockImplementationOnce(async (command, surface) => {
+      gameWideThreadId = surface.threadId ?? "";
+      const before = structuredClone(store.getCurrent());
+      const after = structuredClone(before);
+      const baseItem = after.database.items[0];
+      const addedItem = baseItem
+        ? { ...structuredClone(baseItem), id: "item_elixir_star", name: "별빛 비약" }
+        : ({ id: "item_elixir_star", name: "별빛 비약" } as ProjectItem);
+      after.database.items = [...after.database.items, addedItem as typeof after.database.items[number]];
+      store.replace(after);
+      surface.showChangeReceipt?.({
+        before,
+        after,
+        mapId: "",
+        title: "별빛 비약 추가",
+        detail: "아이템 1개 추가",
+        chips: [],
+        toolNames: ["create_item"],
+      });
+      surface.appendBubble("assistant", "별빛 비약을 추가했습니다.");
+      surface.onRunAudit?.([{ kind: "user", text: command.task }, { kind: "assistant", text: "별빛 비약을 추가했습니다." }]);
+      return true;
+    });
+    type ProjectItem = ReturnType<typeof store.getCurrent>["database"]["items"][number];
+
+    const mapA = store.getCurrent().startMapId;
+    const panel = renderAiChatPanel({ clock: () => 50_000 }) as unknown as FakeElement;
+    await whenAiChatPanelSettled();
+    startThreadFor(null);
+    await send(panel, "별빛 비약 아이템 만들어줘");
+    expect(gameWideThreadId).toBeTruthy();
+
+    startThreadFor(mapA);
+    await openThread(gameWideThreadId);
+    expect(selectedRecordIdForSession("items")).toBe("item_elixir_star");
+    const dbOpeningOrModal =
+      document.body.querySelector("[data-testid='database-modal']")
+      ?? document.body.querySelector("[data-testid='database-modal-opening']");
+    expect(dbOpeningOrModal).not.toBeNull();
+  });
+
+  it("renaming a thread updates ai-thread-head and preserves customTitle across later saves, and deleting resets viewed thread", async () => {
+    const project = store.getCurrent();
+    const mapA = project.startMapId;
+    project.maps[mapA]!.name = "광장";
+    store.replace(project);
+    editorState.set({ currentMapId: mapA });
+
+    const panel = renderAiChatPanel({ clock: () => 60_000 }) as unknown as FakeElement;
+    await whenAiChatPanelSettled();
+    const created = startThreadFor(mapA)!;
+    await send(panel, "첫 요청 문장");
+    expect(findByTestId(panel, "ai-thread-head")?.textContent).toBe("첫 요청 문장 · 광장");
+
+    await renameThread(created.id, "광장 분수 설계안");
+    await whenAiChatPanelSettled();
+    expect(findByTestId(panel, "ai-thread-head")?.textContent).toBe("광장 분수 설계안 · 광장");
+    expect((await loadConversation(created.id))?.title).toBe("광장 분수 설계안");
+
+    // 이어서 대화를 보내도 사용자가 지정한 이름이 deriveTitle 로 덮어써지지 않는다.
+    await send(panel, "가로등도 추가해줘");
+    expect(findByTestId(panel, "ai-thread-head")?.textContent).toBe("광장 분수 설계안 · 광장");
+    expect((await loadConversation(created.id))?.title).toBe("광장 분수 설계안");
+
+    // 현재 보고 있는 스레드를 지우면 저장소에서 사라지고 새 빈 스레드로 바뀐다.
+    await deleteThread(created.id);
+    await whenAiChatPanelSettled();
+    expect(await loadConversation(created.id)).toBeNull();
+    expect(panel.dataset.aiConversationId).not.toBe(created.id);
+    expect(findByTestId(panel, "ai-thread-head")?.textContent).toBe("새 스레드 · 광장");
+  });
+
+  it("⋯ 고급 메뉴의 서버에서 대화 기록 가져오기가 hydrateConversationArchive 를 호출한다", async () => {
+    const conversationsMod = await import("@/ai/conversationStore");
+    const hydrateSpy = vi.spyOn(conversationsMod, "hydrateConversationArchive").mockResolvedValueOnce({
+      imported: 2,
+      skipped: 1,
+      rejected: 0,
+      durable: true,
+    });
+    const panel = renderAiChatPanel({ clock: () => 70_000 }) as unknown as FakeElement;
+    await whenAiChatPanelSettled();
+    const recoverBtn = findByTestId(panel, "ai-command-menu-recover-conversations");
+    expect(recoverBtn).not.toBeNull();
+    recoverBtn!.click();
+    await whenAiChatPanelSettled();
+    expect(hydrateSpy).toHaveBeenCalledTimes(1);
+    expect(hydrateSpy).toHaveBeenCalledWith(expect.objectContaining({
+      projectContextKey: conversationScopeKey(store.getProjectIdentity(), store.getCurrent()),
+    }));
   });
 });

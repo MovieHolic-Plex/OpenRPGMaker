@@ -479,4 +479,42 @@ describe("왼쪽 열 조수 스레드 목록", () => {
     expect(sidebar?.classList.contains("is-collapsed")).toBe(false);
     expect(sidebar?.style.width).not.toBe("12px");
   });
+
+  it("renders 새로 and 바뀜 badges on thread and map rows with priority working > needs-answer > changed > new", async () => {
+    const { root, workspace, mapA, mapB } = await setupSidebarWithThreads(({ mapA: startId, mapB: secondId }) => [
+      { id: "gw_new", title: "새 캐릭터 초기 능력치", savedAt: 400, homeMapId: null, freshness: "new" },
+      { id: "ma_changed", title: "광장 분수 보강", savedAt: 300, homeMapId: startId, freshness: "changed" },
+      { id: "ma_new", title: "광장 가로등 추가", savedAt: 200, homeMapId: startId, freshness: "new" },
+      { id: "mb_new", title: "달빛 숲 초안", savedAt: 100, homeMapId: secondId, freshness: "new" },
+    ]);
+    try {
+      expect(findByTestId(root, "ai-thread-badge-gw_new")?.textContent).toBe("새로");
+      expect(findByTestId(root, "ai-thread-badge-ma_changed")?.textContent).toBe("바뀜");
+      expect(findByTestId(root, "ai-thread-badge-ma_new")?.textContent).toBe("새로");
+      // 같은 맵에 바뀜과 새로가 함께 있으면 맵 줄 배지는 바뀜이 이긴다(작업 중 > 확인 필요 > 바뀜 > 새로).
+      expect(findByTestId(root, `ai-thread-map-badge-${mapA}`)?.textContent).toBe("바뀜");
+      expect(findByTestId(root, `ai-thread-map-badge-${mapB}`)?.textContent).toBe("새로");
+    } finally {
+      workspace.dispose();
+    }
+  });
+
+  it("thread row context menu exposes 이름 바꾸기 and 삭제 actions", async () => {
+    const { closeMapContextMenu } = await import("@/editor/panels/mapContextMenu");
+    const { root, workspace } = await setupSidebarWithThreads([
+      { id: "gw_ctx", title: "전투 밸런스 조정", savedAt: 400, homeMapId: null },
+    ]);
+    try {
+      const row = findByTestId(root, "ai-thread-row-gw_ctx");
+      expect(row).not.toBeNull();
+      row!.dispatchEvent(new Event("contextmenu", { bubbles: true, cancelable: true }));
+      const menu = findByTestId(fake(document.body), "map-context-menu-thread-gw_ctx");
+      expect(menu).not.toBeNull();
+      expect(findByTestId(menu!, "ai-thread-menu-rename-gw_ctx")?.textContent).toContain("이름 바꾸기");
+      expect(findByTestId(menu!, "ai-thread-menu-delete-gw_ctx")?.textContent).toContain("삭제");
+    } finally {
+      closeMapContextMenu();
+      workspace.dispose();
+    }
+  });
 });

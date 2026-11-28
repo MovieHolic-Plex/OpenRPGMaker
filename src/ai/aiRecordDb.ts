@@ -11,8 +11,12 @@
 // 산다. 호출자는 `writeAiRecords` 가 돌려주는 backend 종류로 «새로 고침 뒤에도 남는가» 를 안다.
 
 export const AI_RECORD_DB_NAME = "oprn-ai-records";
-export const AI_RECORD_DB_VERSION = 4;
-export const AI_RECORD_STORES = { conversations: "conversations", runCheckpoints: "runCheckpoints" } as const;
+export const AI_RECORD_DB_VERSION = 5;
+export const AI_RECORD_STORES = {
+  conversations: "conversations",
+  runCheckpoints: "runCheckpoints",
+  threadSeen: "threadSeen",
+} as const;
 export type AiRecordStoreName = (typeof AI_RECORD_STORES)[keyof typeof AI_RECORD_STORES];
 export type AiRecordBackendKind = "indexeddb" | "memory";
 
@@ -23,8 +27,8 @@ const memoryTombstones = new Set<string>();
 const tombstoneKey = (id: string, scope: string | null): string => JSON.stringify([scope, id]);
 
 const SUMMARIES = "conversationSummaries", SUMMARY_META = "conversationSummaryMeta";
-/** Bump when the projected summary shape changes; a stale "ready" marker rebuilds once (v2: homeMapId, Pi scope targets). */
-const SUMMARY_PROJECTION_VERSION = 2;
+/** Bump when the projected summary shape changes; a stale "ready" marker rebuilds once (v4: hasResult, resultAt, customTitle, changedRegions, databaseTarget). */
+const SUMMARY_PROJECTION_VERSION = 4;
 interface SummaryValue extends ScopedAiRecordRow { readonly mapIds: readonly string[]; readonly mapAttribution: string }
 interface SummaryRow { id: string; scope: string; orderAt: number; attribution: string; mapOrderKeys: IDBValidKey[]; summary: SummaryValue }
 let summaryProjector: ((row: unknown) => SummaryValue | null) | undefined;
@@ -106,6 +110,9 @@ function upgrade(db: IDBDatabase): void {
     summaries.createIndex("attributionOrder", ["scope", "attribution", "orderAt", "id"]);
     summaries.createIndex("mapOrder", "mapOrderKeys", { multiEntry: true });
     db.createObjectStore(SUMMARY_META, { keyPath: "id" });
+  }
+  if (!db.objectStoreNames.contains(AI_RECORD_STORES.threadSeen)) {
+    db.createObjectStore(AI_RECORD_STORES.threadSeen, { keyPath: "id" });
   }
 }
 

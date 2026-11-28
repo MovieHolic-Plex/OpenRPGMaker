@@ -1,5 +1,7 @@
+import { conversationScopeKey } from "@/ai/conversationStore";
 import { subscribeViewedAiThread } from "@/editor/aiAssistantBridge";
 import { aiThreadList } from "@/editor/aiThreadList";
+import { markMapSeen, subscribeThreadSeen } from "@/editor/aiThreadSeen";
 import { el } from "@/util/dom";
 import { editorState } from "@/editor/editorState";
 import { isTileCellChange, store } from "@/project/store";
@@ -19,7 +21,9 @@ export function createMapSidebarSection(search: HTMLInputElement | null = null):
   const list = el("div", { class: "map-sidebar-list", dataset: { testid: "map-sidebar-list" } });
   const root = el("section", { class: "map-sidebar-section", attrs: { "aria-label": "맵" }, dataset: { testid: "map-sidebar-section" }, children: [list] });
   const isRenamingInside = (): boolean => {
-    const active = typeof document !== "undefined" ? document.activeElement : null;
+    if (typeof document === "undefined") return false;
+    if (document.querySelector(".map-context-menu")) return true;
+    const active = document.activeElement;
     return Boolean(active && active.tagName === "INPUT" && root.contains(active));
   };
   function refresh(): void {
@@ -63,12 +67,23 @@ export function createMapSidebarSection(search: HTMLInputElement | null = null):
       if (pendingRefresh && !root.hidden && !isRenamingInside()) refresh();
     });
   };
-  root.addEventListener("focusout", onFocusOut);
+  const markCurrentMapSeen = (id: string | null | undefined): void => {
+    const project = store.getCurrent();
+    if (!id || !project.maps[id]) return;
+    void markMapSeen(conversationScopeKey(store.getProjectIdentity(), project), id);
+  };
+  markCurrentMapSeen(mapId);
+  if (typeof document !== "undefined") document.addEventListener("focusout", onFocusOut);
   const unsubscribeThreads = aiThreadList().subscribe(refreshUnlessRenaming);
   const unsubscribeViewed = subscribeViewedAiThread(refreshUnlessRenaming);
+  const unsubscribeSeen = subscribeThreadSeen(refreshUnlessRenaming);
   const unsubscribeEditor = editorState.subscribe(() => {
     const next = editorState.get().currentMapId;
-    if (next !== mapId) { mapId = next; refresh(); }
+    if (next !== mapId) {
+      mapId = next;
+      markCurrentMapSeen(next);
+      refresh();
+    }
   });
   const unsubscribeStore = store.subscribe((_project, change) => {
     if (root.hidden) return;
@@ -93,9 +108,10 @@ export function createMapSidebarSection(search: HTMLInputElement | null = null):
     show: refresh,
     dispose: () => {
       if (settleTimer !== null) clearTimeout(settleTimer);
-      root.removeEventListener("focusout", onFocusOut);
+      if (typeof document !== "undefined") document.removeEventListener("focusout", onFocusOut);
       unsubscribeThreads();
       unsubscribeViewed();
+      unsubscribeSeen();
       unsubscribeEditor();
       unsubscribeStore();
     },
