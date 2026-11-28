@@ -701,14 +701,14 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   // identity 를 발급받으므로, 이 표식이 없으면 전환 리셋이 방금 붙은 「적용됨」 카드와
   // 그 턴의 대화를 통째로 지운다(스토어 구독은 applyProposal 안에서 동기로 터진다).
   let applyingProposal = false;
-  type ConversationPersistTarget = ConversationPersistTargetContract;
+  type ConversationPersistTarget = ConversationPersistTargetContract & { readonly thread?: AiThread };
   // 현재까지의 전체 대화(폐기된 세션 + 현재 세션)를 대화 기록 저장소에 저장한다.
   // 캡처한 id/scope를 지정할 때는 같은 시점의 entries도 반드시 함께 넘겨 대화 간 오염을 막는다.
   // 저장 공간 고갈 안내는 패널 수명 동안 한 번 — 매 툴콜마다 저장하므로 그대로 두면 토스트가 쏟아진다.
   let storageFailureToasted = false;
   // 대상을 안 주면 보이는 스레드(옛 세션 경로 턴이 돌면 그 턴의 스레드)를 저장한다 — 그 스레드에서 도는 앞 턴의 꼬리(사용자 말·«실행 중» 표지)도 함께.
   const persistConversation = (target?: ConversationPersistTarget): void => {
-    const savedFrom = legacyThread();
+    const savedFrom = target?.thread ?? legacyThread();
     const owner = savedFrom.controller.session;
     const operation = owner?.getRunOperation();
     const id = target?.id ?? savedFrom.id;
@@ -730,7 +730,10 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
         // IndexedDB 가 있는 브라우저인데 거기 남지 않았다 — 새로 고치면 사라진다는 사실을 한 번 알린다.
         // IndexedDB 자체가 없는 환경(Node 테스트)은 알릴 곳도, 잃을 것도 없다.
         const lostOnReload = !outcome.ok || (!outcome.durable && typeof indexedDB !== "undefined");
-        if (disposed || viewed !== savedFrom || savedFrom.id !== id || savedFrom.controller.session !== owner || owner?.getRunOperation() !== operation) {
+        const stillOwned = target?.thread
+          ? threads.get(id) === savedFrom
+          : (viewed === savedFrom && savedFrom.id === id && savedFrom.controller.session === owner && owner?.getRunOperation() === operation);
+        if (disposed || !stillOwned) {
           if (lostOnReload) console.warn("[aiConversation] Retired owner's conversation could not be persisted", id);
           return;
         }
@@ -744,7 +747,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   };
   /** 스레드 하나를 그 스레드의 id·범위로 저장한다(도는 앞 턴의 꼬리 포함). */
   const persistThread = (thread: AiThread): void =>
-    persistConversation({ id: thread.id, scope: scopeOf(thread), entries: threadEntriesWithPending(thread) });
+    persistConversation({ id: thread.id, scope: scopeOf(thread), entries: threadEntriesWithPending(thread), thread });
   /** 보낸 맵의 문맥 — 대화의 집 맵(threadHomeMapId)이 첫 사용자 글에서 읽는다. */
   const turnMapContext = (runMapId: string | null): ConversationTurnContext => ({ mapId: runMapId, mapName: runMapId ? store.getCurrent().maps[runMapId]?.name ?? null : null });
   /** Pi 실행 기록(activityLog)의 사용자 줄은 맵 문맥이 없다 — 보낸 맵 문맥을 싣는다. */
@@ -1398,11 +1401,15 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     if (thread.creationFeed) (thread.liveStatus?.root ?? bar).before(thread.creationFeed.root);
   };
 
+  let clearDeferredProposal: () => void = () => {};
+  let threadViewGeneration = 0;
+
   /**
    * 보이는 스레드를 바꾼다 — 보여 주기만 바꾼다. 숨는 스레드의 Pi 턴은 계속 돌고 말풍선은 그 스레드 로그에 쌓인다.
    * 로그 자리에 이 스레드의 로그를 끼우고, 창 겉모양(상태 글·중단 단추·작업 스트림·종료 4축·사용량·data-ai-conversation-id)을 이 스레드로 맞춘다.
    */
   const viewThread = (thread: AiThread): void => {
+    threadViewGeneration += 1;
     if (!threads.has(thread.id)) threads.set(thread.id, thread);
     const prev = viewed;
     if (thread === prev) return;
@@ -1415,6 +1422,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     retireMaintenance();
     clearWorkPlanSurface(); // 스레드 전환 — 다른 대화의 할 일 목록이 남으면 안 된다(스테일 상태 방지).
     // 제안 알림은 옛 세션의 초안에 매인다 — 세션을 걷으면 적용할 초안도 없다(예전 대화 전환과 같다).
+    clearDeferredProposal();
     setPendingProposalMessage(null);
     setLastAppliedProposalMessage(null);
     proposalNoticeHost.replaceChildren();
@@ -1595,6 +1603,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     closeAiAuthoringModal();
     clearPromptInspection();
     if (isBlankIdleThread(viewed) && viewed.homeDecided && viewed.homeMapId === homeMapId) {
+      threadViewGeneration += 1;
       return viewed;
     }
     persistThread(viewed);
@@ -1632,10 +1641,11 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     }
     const capturedScope = scopeOf(viewed);
     const capturedIdentityId = projectIdentityId;
+    const capturedGeneration = ++threadViewGeneration;
     return panelPendingWork.track((async () => {
       const record = (await loadConversationForScope(id, capturedScope)) ?? (await loadConversation(id));
-      if (!record || disposed || projectIdentityId !== capturedIdentityId) return;
-      if (record.projectContextKey !== undefined && record.projectContextKey !== capturedScope) return;
+      if (!record || disposed || projectIdentityId !== capturedIdentityId || capturedGeneration !== threadViewGeneration) return;
+      if ((record.projectContextKey ?? null) !== capturedScope) return;
       restoreConversationRecord(record, "manual");
       focusHome(viewed);
     })());
@@ -2501,6 +2511,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     readonly after: Project;
     readonly summary: string;
   } | null = null;
+  clearDeferredProposal = () => { deferredProposal = null; };
 
   const holdProposal = (calls: readonly ProposedCall[], assistantBubble?: HTMLElement | null): void => {
     const session = legacyController.session;
@@ -2779,8 +2790,19 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     const unsubscribeCreations = store.subscribe((project) => turnCreations.observe(project));
     setThreadBusy(thread, true);
     refreshSendEnabled();
-    await progress.paint();
-    if (disposed || thread.canvasProgress !== progress) {
+    const identityAtPaint = projectIdentityId;
+    let paintedOk = false;
+    try {
+      await progress.paint();
+      paintedOk = !disposed && thread.canvasProgress === progress && projectIdentityId === identityAtPaint;
+    } finally {
+      if (!paintedOk) {
+        unsubscribeCreations();
+        thread.creationFeedRelease?.();
+        thread.creationFeedRelease = null;
+      }
+    }
+    if (!paintedOk) {
       thread.pendingTails.delete(withInFlight);
       if (!auditRecorded) thread.controller.auditHistory.push(turnUserEntry);
       persistThread(thread);
@@ -2904,8 +2926,6 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       turnReference.finish();
       if (thread.canvasProgress === progress) thread.canvasProgress = null;
       finishWorkCard({ ok: phase !== "실패" && phase !== "중단", message: phase === "검토 대기" ? "검토 필요" : phase === "실패" ? "실패" : phase === "중단" ? "중단" : undefined }, thread);
-      // 다음 턴이 이번 4축을 물고 가지 않게 한다 — 세션 경로 beginWorkPlanTurn 의 슬롯 클리어와 같은 수명.
-      thread.piRunOutcome = null;
       if (thread.abort === piRun) thread.abort = null;
       if (thread.piRun === piRun) thread.piRun = null;
       setThreadBusy(thread, false);
@@ -3026,8 +3046,10 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     readonly priorEntries?: readonly AuditEntry[];
     /** 보낸 스레드 — 앞선 요청 메모와 「의도 읽는 중」 상태가 이 스레드 것이다. 없으면 보이는 스레드. */
     readonly thread?: AiThread;
+    readonly signal?: AbortSignal;
   }): Promise<PlainPiTurn> => {
     const thread = turnOptions?.thread ?? viewed;
+    const identityAtClassify = projectIdentityId;
     const turnMapId = turnOptions?.mapId !== undefined ? turnOptions.mapId : editorState.get().currentMapId ?? null;
     // 기록기는 턴당 하나고 의도 선언부터 산다 — 사용자가 기다리는 시간은 엔터를 누른 순간부터고, 선언 한 번이
     // 실제로 1.2~7.5s 를 삼킨다(2026-09-16 실측). 이걸 벽시계 밖에 두면 표의 total 이 그만큼 짧게 나와
@@ -3077,7 +3099,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     }
     // 포켓몬 낱말이 없어도 몬스터 수집 의도면 손대지 않은 빈 시작 맵을 몬스터 키트로 옮겨 열고 장르 잠금(monster-collect)을 건다 — 칩셋 계열은 첫 맵에서 정해진다.
     // 이미 다른 계열 맵이 있는 프로젝트는 건드리지 않는다(applyMonsterIntentStart). 분류 중 프로젝트가 바뀌었으면 새 프로젝트를 건드리지 않는다.
-    if (!disposed && threads.get(thread.id) === thread && classified.monsterKit && needsMonsterKitStart(store.getCurrent())) {
+    if (!disposed && !turnOptions?.signal?.aborted && projectIdentityId === identityAtClassify && threads.get(thread.id) === thread && classified.monsterKit && needsMonsterKitStart(store.getCurrent())) {
       store.update((draft) => { applyMonsterIntentStart(draft); }, { scope: "project", label: "몬스터 수집 의도: 시작 맵을 몬스터 키트로 + 장르 잠금", origin: "system" });
     }
     return {
@@ -3322,7 +3344,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       let classified: PlainPiTurn;
       try {
         classified = await plainPiTurn(runText, {
-          thread, mapId: runMapId, selection: turnSelection,
+          thread, mapId: runMapId, selection: turnSelection, signal: turnGate.signal,
           ...(req.handoff?.team ? { team: true } : {}),
           ...(req.handoff?.images?.length ? { hasUserImages: true } : {}),
         });
@@ -4364,6 +4386,10 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     }
     dismissedSelectionKey = null;
     selectionTaskActive = true;
+    // 다른 맵에 묶인 스레드를 보고 있으면 드래그 영역의 맵에서 새 스레드를 연다 — 안 그러면 집 맵과 어긋나 영역이 버려진다.
+    if (viewed.homeDecided && viewed.homeMapId !== detail.mapId && store.getCurrent().maps[detail.mapId]) {
+      startPanelThreadFor(detail.mapId);
+    }
     refreshContextChips();
     workspace.showChat();
     restoreCollapsed();
@@ -5323,6 +5349,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
         if (current()) {
           if (!thread.abort) setThreadBusy(thread, false);
           refreshSendEnabled();
+          if (!thread.turnBusy && thread.pendingSends.length > 0) drainPendingSends(thread);
         }
       }
     },
@@ -5333,8 +5360,9 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   // 움직였으면(입력·전송·프로젝트 전환) 복원하지 않는다. 진행 중인 새 대화를 덮어쓰는 것이 더 나쁘다.
   // Transcript adoption is not execution admission; an interrupted request must not be resent at boot.
   const restoreLatestForBoot = async (): Promise<void> => {
+    const bootGeneration = threadViewGeneration;
     const record = await loadLatestConversationForScope(currentProjectContextKey);
-    if (disposed || !record) return;
+    if (disposed || !record || bootGeneration !== threadViewGeneration) return;
     if (scopeOf(viewed) !== currentProjectContextKey) return; // 프로젝트가 바뀌었다 — adopt 가 처리했다.
     if (viewed.turnBusy || viewed.controller.session !== null || viewed.controller.auditHistory.length > 0 || input.value.trim().length > 0) return;
     restoreConversationRecord(record, "auto");

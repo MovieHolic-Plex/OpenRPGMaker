@@ -189,12 +189,17 @@ export interface ChangeSummaryCardDeps extends ChangeUndoDeps {
  * 다른 스레드가 그 맵에서 일하는 중이면 막고, 실행 뒤 또 바뀌었으면 먼저 묻는다. 적용했으면 true.
  */
 export async function undoChangeItem(item: ChangeItem, before: Project, after: Project, deps: ChangeUndoDeps): Promise<boolean> {
-  const holder = deps.busyBy?.(item) ?? null;
-  if (holder) {
+  const blockIfBusy = (): boolean => {
+    const holder = deps.busyBy?.(item) ?? null;
+    if (!holder) return false;
     deps.notify?.(`${holder}이(가) 이 맵에서 일하는 중이에요. 끝난 뒤 되돌릴 수 있어요`);
-    return false;
+    return true;
+  };
+  if (blockIfBusy()) return false;
+  if (changedSinceRun(item, after, deps.getCurrent())) {
+    if (!await deps.confirmOverwrite(item)) return false;
+    if (blockIfBusy()) return false;
   }
-  if (changedSinceRun(item, after, deps.getCurrent()) && !await deps.confirmOverwrite(item)) return false;
   return deps.commit(revertChangeItem(deps.getCurrent(), before, item), `조수 변경 되돌림 — ${CHANGE_KIND_LABEL[item.kind]} ${item.label}`);
 }
 
