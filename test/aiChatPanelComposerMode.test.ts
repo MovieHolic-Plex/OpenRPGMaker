@@ -1074,4 +1074,62 @@ describe("Pi 실행 결과는 보낸 대화에 붙는다", () => {
     expect(panel.dataset.aiConversationId).toBe(threadA.id);
     expect(editorState.get().currentMapId).toBe(mapA);
   });
+
+  it("head shows title and home", async () => {
+    const project = createBlankProject();
+    const mapA = project.startMapId;
+    project.maps[mapA]!.name = "광장";
+    store.replace(project);
+    editorState.set({ currentMapId: mapA });
+
+    const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
+    await whenAiChatPanelSettled();
+    startThreadFor(mapA);
+    expect(findByTestId(panel, "ai-thread-head")?.textContent).toBe("새 스레드 · 광장");
+    expect(findByTestId(panel, "ai-input")?.getAttribute("placeholder")).toBe("광장에 시키기…");
+
+    await send(panel, "광장에 우물");
+    expect(findByTestId(panel, "ai-thread-head")?.textContent).toBe("광장에 우물 · 광장");
+    expect(findByTestId(panel, "ai-input")?.getAttribute("placeholder")).toBe("이 스레드에 이어서 시키기…");
+  });
+
+  it("elsewhere strip appears only when viewing another map", async () => {
+    const mapB = addSecondMap();
+    const project = store.getCurrent();
+    const mapA = project.startMapId;
+    project.maps[mapA]!.name = "광장";
+    project.maps[mapB]!.name = "숲길";
+    store.replace(project);
+    editorState.set({ currentMapId: mapA });
+
+    const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
+    await whenAiChatPanelSettled();
+    startThreadFor(mapA);
+    await send(panel, "광장에 우물");
+    expect(findByTestId(panel, "ai-thread-elsewhere")).toBeNull();
+
+    editorState.set({ currentMapId: mapB });
+    const strip = findByTestId(panel, "ai-thread-elsewhere");
+    expect(strip).not.toBeNull();
+    expect(strip?.textContent).toContain("광장 스레드에 보냄 · 지금 보는 곳: 숲길");
+    const newBtn = findByTestId(panel, "ai-thread-elsewhere-new");
+    expect(newBtn?.textContent).toBe("숲길에서 새로 시키기");
+
+    editorState.set({ currentMapId: mapA });
+    expect(findByTestId(panel, "ai-thread-elsewhere")).toBeNull();
+
+    editorState.set({ currentMapId: mapB });
+    findByTestId(panel, "ai-thread-elsewhere-new")?.click();
+    expect(findByTestId(panel, "ai-thread-elsewhere")).toBeNull();
+    expect(findByTestId(panel, "ai-thread-head")?.textContent).toBe("새 스레드 · 숲길");
+    expect(findByTestId(panel, "ai-input")?.getAttribute("placeholder")).toBe("숲길에 시키기…");
+  });
+
+  it("placeholder for an empty game-wide thread", async () => {
+    const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
+    await whenAiChatPanelSettled();
+    startThreadFor(null);
+    expect(findByTestId(panel, "ai-thread-head")?.textContent).toBe("새 스레드 · 게임 전체");
+    expect(findByTestId(panel, "ai-input")?.getAttribute("placeholder")).toBe("게임 전체에 시키기…");
+  });
 });
