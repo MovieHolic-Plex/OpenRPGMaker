@@ -26,8 +26,6 @@ for (const entry of manifest.cases) {
     : entry.brief
     ? await createProjectStartSeed(entry.brief.presetId, entry.label, 'ai', 'wide')
     : createBlankProject();
-  // 처음 만드는 게임 안내(firstRunGuide)는 조수 입력창을 덮는다 — 입력창 과제에서는 끈다(예제 마을은 그대로).
-  if (entry.startExample) delete project.flags.firstRunGuide;
   if (entry.brief) project.gameDesignBrief = { ...normalizeGameDesignBrief(entry.brief), generationPending: true };
   project.meta.title = `조수 장르 제작 실측 · ${entry.label}`;
   const store = await initLocalProjectStore({ projectDir });

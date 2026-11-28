@@ -3,7 +3,6 @@
 import { afterEach, expect, it, vi, describe, beforeEach } from "vitest";
 import { mountAgentModeDock } from "@/editor/agentMode/agentModeDock";
 import { openAiAssistantPanel } from "@/editor/aiAssistantBridge";
-import { mountFirstRunGuide } from "@/editor/panels/firstRunGuide";
 import { refreshAiConnectionStatus, resetAiConnectionStatusCache } from "@/editor/panels/aiConnectionStatus";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -133,9 +132,8 @@ describe("editorPanelsSuite", () => {
       expect(onCollapse).toHaveBeenCalledTimes(1);
     });
 
-    it("dismisses firstRunGuide and re-syncs dock classes when openAiAssistantPanel is invoked", async () => {
+    it("re-syncs dock classes when openAiAssistantPanel is invoked even if already remembered as open", async () => {
       const project = createBlankProject();
-      project.flags.firstRunGuide = true;
       store.replace(project);
       editorState.set({ currentMapId: project.startMapId, selection: null });
 
@@ -145,7 +143,6 @@ describe("editorPanelsSuite", () => {
       layout.append(dock);
       document.body.append(layout);
 
-      const disposeGuide = mountFirstRunGuide(dock, layout);
       const panel = renderAiChatPanel();
       dock.append(panel);
       let collapseEvents = 0;
@@ -155,22 +152,18 @@ describe("editorPanelsSuite", () => {
       });
 
       try {
-        expect(layout.classList.contains("has-first-run-guide")).toBe(true);
         expect(openAiAssistantPanel()).toBe(true);
-        expect(store.getCurrent().flags.firstRunGuide).toBe(false);
-        expect(layout.classList.contains("has-first-run-guide")).toBe(false);
         expect(panel.classList.contains("is-collapsed")).toBe(false);
         expect(dock.classList.contains("is-collapsed")).toBe(false);
 
         // Even if the panel is already remembered as open, invoking openAiAssistantPanel re-emits collapse sync
-        // and clears any stale dock collapse or first-run-guide block.
+        // and clears any stale dock collapse state.
         dock.classList.add("is-collapsed");
         const before = collapseEvents;
         expect(openAiAssistantPanel()).toBe(true);
         expect(collapseEvents).toBeGreaterThan(before);
         expect(dock.classList.contains("is-collapsed")).toBe(false);
       } finally {
-        disposeGuide();
         teardownAiChatPanel();
         await whenAiChatPanelSettled();
       }
