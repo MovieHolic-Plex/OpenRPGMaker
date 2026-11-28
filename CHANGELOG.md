@@ -6,6 +6,25 @@
 
 <!-- releases -->
 
+## 0.434.1 — 2026-11-28
+
+### 주요 변경
+
+- **editor** — 드래그 영역 AI 지시 입력·전송 타이밍에 맞춰 플로팅 바와 선택 스코프 해제 (#5399) (`5c9cdd4`)
+
+### 수정
+
+- **editor** — 드래그 영역 AI 지시 입력·전송 타이밍에 맞춰 플로팅 바와 선택 스코프 해제 (#5399) (`5c9cdd4`)
+
+<details>
+<summary>개발</summary>
+
+### 잡무
+
+- **charsets** — extract easyrpg-charset generator & raw picks to char-gen-v2 repo (#5400) (`c256085`)
+
+</details>
+
 ## 0.434.0 — 2026-11-28
 
 ### 주요 변경
