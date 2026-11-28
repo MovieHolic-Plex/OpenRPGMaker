@@ -208,6 +208,7 @@ import {
 import {
   isAiAssistantBridgeConnected,
   openAiAssistantPanel,
+  publishViewedAiThreadState,
   registerAiAssistantBridge,
   setAiBridgeLastStatus,
   unregisterAiAssistantBridge,
@@ -217,6 +218,7 @@ import {
   type AiBridgeSendOptions,
   type AiBridgeTurnResult,
 } from "@/editor/aiAssistantBridge";
+import { aiThreadList } from "@/editor/aiThreadList";
 import { registerAiBootIntentTarget, type AiBootIntentRunOptions } from "@/editor/aiBootIntent";
 import { createChatResizeChrome } from "./aiChatResizeChrome";
 import {
@@ -494,6 +496,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   });
   const initialProjectIdentity = store.getProjectIdentity();
   const currentProjectContextKey = conversationScopeKey(initialProjectIdentity, store.getCurrent());
+  aiThreadList().setScope(currentProjectContextKey);
   // ── 스레드 ──
   // 창은 스레드(= 저장된 대화) 여러 개를 함께 들고, 그중 하나(viewed)를 보여 준다. 대화에 딸린 상태는 전부 스레드에 있다(aiThread.ts).
   // 스레드를 바꾸는 것은 보여 주기만 바꾼다 — 숨은 스레드의 턴은 계속 돌고 말풍선은 그 스레드 로그에 쌓인다.
@@ -784,6 +787,12 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   // 않아 testid 로 세면 복원된 로그를 숨긴다. `:empty` 로도 못 잡는다 — 껍데기 안에 빈
   // .ai-chat-log 엘리먼트가 실제로 들어 있다.
   const syncConversationState = (): void => {
+    publishViewedAiThreadState({
+      id: viewed.id,
+      homeMapId: viewed.homeMapId,
+      homeDecided: viewed.homeDecided,
+      empty: isBlankIdleThread(viewed),
+    });
     if (!panelRoot) return;
     panelRoot.dataset.aiConversation = viewed.log.childElementCount > 0 ? "active" : "empty";
     panelRoot.dataset.aiConversationId = viewed.id;
@@ -1582,6 +1591,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     const nextIdentity = store.getProjectIdentity();
     projectIdentityId = nextIdentity.id;
     const nextScope = conversationScopeKey(nextIdentity, store.getCurrent());
+    aiThreadList().setScope(nextScope);
     // 이어받을 대화가 있으면 그 스레드로 곧장 간다 — 버릴 id 를 발급하지 않는다.
     viewThread(resumeTarget
       ? threadFromRecord({ ...resumeTarget, projectContextKey: resumeTarget.projectContextKey ?? nextScope }, false)
@@ -3455,6 +3465,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     if (!thread.homeDecided) {
       thread.homeMapId = editorState.get().currentMapId ?? null;
       thread.homeDecided = true;
+      syncConversationState();
     }
     const project = store.getCurrent();
     const runMapId = thread.homeMapId && project.maps[thread.homeMapId] ? thread.homeMapId : null;

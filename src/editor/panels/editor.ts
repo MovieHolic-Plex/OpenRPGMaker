@@ -334,7 +334,7 @@ export function renderEditor(main: HTMLElement): void {
   disposeCanvasPortalBadges?.();
   disposeCanvasPortalBadges = mountCanvasPortalBadges(canvasArea, phaserContainer);
   aiSidebarWorkspace?.dispose();
-  aiSidebarWorkspace = createAiSidebarWorkspace(left, null, () => { applyLayout(); scheduleFitCanvas(); }, { defaultCollapsed: true });
+  aiSidebarWorkspace = createAiSidebarWorkspace(left, null, () => { applyLayout(); scheduleFitCanvas(); });
   // Right conversation dock: folding releases width without unmounting the session.
   const aiDock = el("aside", {
     class: "ai-right-dock",

@@ -1,3 +1,5 @@
+import { subscribeViewedAiThread } from "@/editor/aiAssistantBridge";
+import { aiThreadList } from "@/editor/aiThreadList";
 import { el } from "@/util/dom";
 import { editorState } from "@/editor/editorState";
 import { isTileCellChange, store } from "@/project/store";
@@ -23,8 +25,18 @@ export function createMapSidebarSection(search: HTMLInputElement | null = null):
     if (search && document.activeElement !== search && search.value !== getMapFilterQuery()) search.value = getMapFilterQuery();
     // 맵이 하나뿐이면 거를 것이 없다 — 검색칸을 걷는다(버튼 줄이기 2회차). 글자가 남아 있으면 지울 수 있게 둔다.
     const searchBox = search?.parentElement;
-    if (searchBox) searchBox.hidden = Object.keys(store.getCurrent().maps).length <= 1 && !search.value;
+    if (searchBox) {
+      const threads = aiThreadList().snapshot();
+      const hasThreads = threads.gameWide.length > 0 || threads.byMap.size > 0 || threads.echoes.size > 0;
+      searchBox.hidden = Object.keys(store.getCurrent().maps).length <= 1 && !hasThreads && !search.value;
+    }
   }
+  const refreshIfIdle = (): void => {
+    if (root.hidden || root.contains(document.activeElement)) return;
+    refresh();
+  };
+  const unsubscribeThreads = aiThreadList().subscribe(refreshIfIdle);
+  const unsubscribeViewed = subscribeViewedAiThread(refreshIfIdle);
   const unsubscribeEditor = editorState.subscribe(() => {
     const next = editorState.get().currentMapId;
     if (next !== mapId) { mapId = next; refresh(); }
@@ -45,6 +57,8 @@ export function createMapSidebarSection(search: HTMLInputElement | null = null):
     show: refresh,
     dispose: () => {
       if (settleTimer !== null) clearTimeout(settleTimer);
+      unsubscribeThreads();
+      unsubscribeViewed();
       unsubscribeEditor();
       unsubscribeStore();
     },

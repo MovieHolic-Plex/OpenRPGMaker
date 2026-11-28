@@ -1,5 +1,7 @@
 import { el } from "@/util/dom";
+import { startAiThread, subscribeViewedAiThread, viewedAiThreadState } from "@/editor/aiAssistantBridge";
 import { AI_STUDIO_CHANGE_EVENT, readStudioMode, requestAiStudioToggle } from "@/editor/aiStudioMode";
+import { aiThreadList } from "@/editor/aiThreadList";
 import { closeAssetStore, isAssetStoreOpen } from "@/editor/assetStore/storeWorkspace";
 import { closeWorkshop, isWorkshopOpen } from "@/editor/workshop/workshopWorkspace";
 import { deckIcon, type DeckIconName } from "./aiDeckIcons";
@@ -8,7 +10,7 @@ import { editorState } from "@/editor/editorState";
 import { COMMAND_PALETTE_OPEN_EVENT } from "@/editor/panels/commandPalette";
 import { selectSidebarLayer } from "@/editor/panels/leftLayerSwitcher";
 import { isLeftDrawerId, LEFT_COLUMN_TOGGLE_EVENT, LEFT_DRAWER_EVENT, LEFT_INSPECT_EVENT, type LeftDrawerId } from "@/editor/panels/leftColumnDrawer";
-import { setMapFilterQuery } from "@/editor/panels/mapList";
+import { getMapFilterQuery, setMapFilterQuery } from "@/editor/panels/mapList";
 import { openMapEventSearchModal } from "@/editor/panels/mapEventSearchModal";
 import { ruleAuditViolationCountCached, RULE_AUDIT_UPDATED_EVENT } from "@/editor/panels/ruleAuditPanel";
 import { closeSidebarSurface } from "@/editor/panels/sidebarSurface";
@@ -22,8 +24,9 @@ import { createLeftProgressPane } from "./leftProgressPane";
 import { createLeftStorePane } from "./leftStorePane";
 import { createLeftWorkshopPane } from "./leftWorkshopPane";
 import { createMapSidebarSection } from "./mapSidebarSection";
+import { renderThreadRow, subscribeThreadSearchChange, threadTitleMatches } from "./threadRows";
 
-const COLLAPSED_KEY = "oprn:left-column-collapsed";
+const COLLAPSED_KEY = "oprn:left-column-collapsed:v2";
 const NARROW_START_WIDTH = 700;
 type PaneSurface = { readonly root: HTMLElement; show(): void; dispose(): void };
 
@@ -88,6 +91,7 @@ export function createAiSidebarWorkspace(
   const commitSearch = (): void => {
     if (search.dataset.composing === "1") return;
     setMapFilterQuery(search.value);
+    renderGameWide();
   };
   search.addEventListener("compositionstart", () => { search.dataset.composing = "1"; });
   search.addEventListener("compositionend", () => { delete search.dataset.composing; commitSearch(); });
@@ -103,6 +107,7 @@ export function createAiSidebarWorkspace(
       event.stopPropagation();
       search.value = "";
       setMapFilterQuery("");
+      renderGameWide();
     }
   });
   const shortcut = el("button", {
@@ -135,6 +140,87 @@ export function createAiSidebarWorkspace(
     ],
   });
 
+  let selectedScope: "map" | "gamewide" = "map";
+  let expandedGameWide = false;
+  let lastCurrentMapId = editorState.get().currentMapId;
+
+  const newThreadButton = el("button", {
+    class: "ai-thread-new",
+    text: "＋ 새로 시키기",
+    attrs: { type: "button" },
+    dataset: { testid: "ai-thread-new" },
+    on: {
+      click: () => {
+        const currentMapId = editorState.get().currentMapId;
+        const target = selectedScope === "gamewide" || !currentMapId || !store.getCurrent().maps[currentMapId]
+          ? null
+          : currentMapId;
+        startAiThread(target);
+      },
+    },
+  });
+
+  const gameWideList = el("div", { class: "ai-thread-gamewide-list", attrs: { role: "group" } });
+  const gameWideHead = el("button", {
+    class: "ai-thread-gamewide-head",
+    text: "게임 전체",
+    attrs: { type: "button" },
+    dataset: { testid: "ai-thread-gamewide-head" },
+    on: {
+      click: () => {
+        selectedScope = "gamewide";
+        const viewed = viewedAiThreadState();
+        if (!(viewed.empty && viewed.homeDecided && viewed.homeMapId === null)) {
+          startAiThread(null);
+        }
+        renderGameWide();
+      },
+    },
+  });
+  const gameWideSection = el("section", {
+    class: "ai-thread-gamewide",
+    attrs: { "aria-label": "게임 전체" },
+    dataset: { testid: "ai-thread-gamewide" },
+    children: [gameWideHead, gameWideList],
+  });
+
+  function currentFilterQuery(): string {
+    const external = typeof getMapFilterQuery === "function" ? getMapFilterQuery() : "";
+    return (external || search.value || "").trim();
+  }
+
+  function renderGameWide(): void {
+    const query = currentFilterQuery();
+    const allRows = aiThreadList().snapshot().gameWide;
+    const filtered = query ? allRows.filter((row) => threadTitleMatches(row.title, query)) : allRows;
+    const shown = !query && filtered.length > 3 && !expandedGameWide ? filtered.slice(0, 3) : filtered;
+    const viewedId = viewedAiThreadState().id;
+    const nodes: HTMLElement[] = shown.map((row) =>
+      renderThreadRow(row, {
+        selected: viewedId === row.id,
+        onSelect: () => { selectedScope = "gamewide"; },
+      }),
+    );
+    if (!query && filtered.length > shown.length) {
+      nodes.push(
+        el("button", {
+          class: "ai-thread-more",
+          text: "더 보기",
+          attrs: { type: "button" },
+          dataset: { testid: "ai-thread-gamewide-more" },
+          on: {
+            click: () => {
+              expandedGameWide = true;
+              renderGameWide();
+            },
+          },
+        }),
+      );
+    }
+    gameWideList.replaceChildren(...nodes);
+    gameWideHead.classList.toggle("is-active", selectedScope === "gamewide");
+  }
+
   const back = el("button", {
     class: "left-column-drawer-back",
     attrs: { type: "button", title: "맵·타일로 돌아가기" },
@@ -150,7 +236,7 @@ export function createAiSidebarWorkspace(
   const content = el("div", {
     class: "ai-chat-sidebar-content left-column-body",
     attrs: { id: "ai-sidebar-content" },
-    children: [maps.root, tools, drawerShell],
+    children: [gameWideSection, maps.root, tools, drawerShell],
   });
 
   const link = (id: "progress" | "props", icon: DeckIconName, label: string): HTMLButtonElement => el("button", {
@@ -186,7 +272,7 @@ export function createAiSidebarWorkspace(
     class: "ai-chat-sidebar left-column",
     attrs: { "aria-label": "왼쪽 열" },
     dataset: { testid: "editor-ai-sidebar" },
-    children: [head, content, nav, restore],
+    children: [newThreadButton, head, content, nav, restore],
   });
 
   function closeAuxiliaryOverlays(except?: LeftDrawerId): void {
@@ -226,6 +312,8 @@ export function createAiSidebarWorkspace(
       closeSidebarSurface();
       closeSidebarInspectionMenus();
     }
+    newThreadButton.hidden = hideMain;
+    gameWideSection.hidden = hideMain;
     tools.hidden = hideMain;
     maps.root.hidden = hideMain;
     drawerShell.hidden = collapsed || drawer === null;
@@ -243,7 +331,10 @@ export function createAiSidebarWorkspace(
   function reveal(): void {
     if (collapsed) return;
     if (drawer) drawers[drawer].show();
-    else maps.show();
+    else {
+      renderGameWide();
+      maps.show();
+    }
   }
   function persist(): void {
     if (!persistCollapse) return;
@@ -296,6 +387,27 @@ export function createAiSidebarWorkspace(
       closeSidebarInspectionMenus();
     }
   };
+  const unsubscribeThreads = aiThreadList().subscribe(() => {
+    if (!collapsed && drawer === null) renderGameWide();
+  });
+  const unsubscribeThreadSearch = subscribeThreadSearchChange(() => {
+    if (!collapsed && drawer === null) renderGameWide();
+  });
+  const unsubscribeViewedThread = subscribeViewedAiThread(() => {
+    const viewed = viewedAiThreadState();
+    if (viewed.homeDecided) {
+      selectedScope = viewed.homeMapId === null ? "gamewide" : "map";
+    }
+    if (!collapsed && drawer === null) renderGameWide();
+  });
+  const unsubscribeEditorScope = editorState.subscribe(() => {
+    const nextMapId = editorState.get().currentMapId;
+    if (nextMapId !== lastCurrentMapId) {
+      lastCurrentMapId = nextMapId;
+      if (nextMapId) selectedScope = "map";
+      if (!collapsed && drawer === null) renderGameWide();
+    }
+  });
   window.addEventListener("oprn:ai-sidebar-tools", showMain);
   window.addEventListener("oprn:ai-sidebar-maps", showMain);
   window.addEventListener(LEFT_DRAWER_EVENT, onDrawerRequest);
@@ -309,6 +421,10 @@ export function createAiSidebarWorkspace(
   reveal();
   installDelayedTooltips(root);
   return { root, isCollapsed: () => collapsed, dispose: () => {
+    unsubscribeThreads();
+    unsubscribeThreadSearch();
+    unsubscribeViewedThread();
+    unsubscribeEditorScope();
     maps.dispose();
     for (const surface of Object.values(drawers)) surface.dispose();
     window.removeEventListener("oprn:ai-sidebar-tools", showMain);

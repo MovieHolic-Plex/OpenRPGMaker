@@ -182,6 +182,7 @@
         "ghost-",
         "ai-ghost-",
         "ai-activity-",
+        "ai-thread-",
         "agent-",
         "runtime-overlay-",
         "runtime-debug-",

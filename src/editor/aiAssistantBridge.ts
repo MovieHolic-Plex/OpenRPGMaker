@@ -66,6 +66,45 @@ export type AiBridgeTurnResult = {
   readonly lastAssistantText?: string;
 };
 
+export interface ViewedAiThreadInfo {
+  readonly id: string | null;
+  readonly homeMapId: string | null;
+  readonly homeDecided: boolean;
+  readonly empty: boolean;
+}
+
+const EMPTY_VIEWED_THREAD: ViewedAiThreadInfo = {
+  id: null,
+  homeMapId: null,
+  homeDecided: false,
+  empty: true,
+};
+
+let viewedThreadInfo: ViewedAiThreadInfo = EMPTY_VIEWED_THREAD;
+const viewedThreadListeners = new Set<() => void>();
+
+export function viewedAiThreadState(): ViewedAiThreadInfo {
+  return viewedThreadInfo;
+}
+
+export function publishViewedAiThreadState(next: ViewedAiThreadInfo): void {
+  if (
+    viewedThreadInfo.id === next.id &&
+    viewedThreadInfo.homeMapId === next.homeMapId &&
+    viewedThreadInfo.homeDecided === next.homeDecided &&
+    viewedThreadInfo.empty === next.empty
+  ) {
+    return;
+  }
+  viewedThreadInfo = next;
+  for (const listener of [...viewedThreadListeners]) listener();
+}
+
+export function subscribeViewedAiThread(listener: () => void): () => void {
+  viewedThreadListeners.add(listener);
+  return () => { viewedThreadListeners.delete(listener); };
+}
+
 export type AiAssistantBridgeHandlers = {
   readonly send: (text: string, options?: AiBridgeSendOptions) => Promise<AiBridgeTurnResult>;
   /** 미뤄 둔 초안을 커밋한다. 성공하면 null, 실패하면 사유 한 줄. */
@@ -142,6 +181,7 @@ export function unregisterAiAssistantBridge(): void {
   registration.retire();
   commandResults.clear();
   handlers = null;
+  publishViewedAiThreadState(EMPTY_VIEWED_THREAD);
   stopBridgeClient();
   if (typeof window !== "undefined") {
     delete window.__oprnAiBridge;
