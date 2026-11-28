@@ -1296,4 +1296,140 @@ export const FACILITIES_B: readonly FacilityVenue[] = [
         ],
       }),
     ] }),
+  facility({ cat: "오락시설", p: "mc_board_escape", map: "board-escape-cafe", ko: "보드게임카페",
+    aliases: ["방탈출카페", "방탈출", "보드게임방"],
+    shape: "L자형", entrance: "be-hall", hall: false, plainDoorways: true,
+    rows: [["be-escape", "~"], ["be-hall", "be-bar"]],
+    open: [["be-hall", "be-bar"]],
+    rooms: [
+      R("be-escape", 14, 9, F.dark, W.brick, {
+        hang: ["m:wall-clock", "sp-ogv2-gallery-triptych"],
+        at: [
+          ["kr2-escape-puzzle-wall", 2, 2], ["kr2-escape-puzzle-wall", 8, 2],
+          ["sp-ogv2-gallery-vitrine", 2, 5], ["sp-ogv2-gallery-statue-ropes", 9, 5],
+        ],
+      }),
+      R("be-hall", 18, 10, F.oak, W.home, {
+        hang: ["m:menu-board", "m:ac-wall", "m:wall-clock"],
+        at: [
+          ["kr2-boardgame-shelf", 1, 2], ["kr2-boardgame-shelf", 6, 2], ["kr2-boardgame-shelf", 13, 2],
+          ["kr2-boardgame-table", 2, 5], ["kr2-boardgame-table", 8, 5], ["kr2-boardgame-table", 13, 5],
+          ["kr2-boardgame-table", 2, 8], ["kr2-boardgame-table", 13, 8],
+        ],
+      }),
+      R("be-bar", 12, 8, F.oak, W.store, {
+        hang: ["m:menu-board", "m:art-frame"],
+        at: [
+          ["kr2-boardgame-shelf", 1, 2], ["m:cooler", 9, 2],
+          ["mc-ogv2-cafe-espresso-bar", 2, 5], ["lounge-sofa-cream", 8, 5],
+        ],
+      }),
+    ] }),
+  facility({ cat: "기타 시설", p: "mc_kr_salon", map: "korean-hair-salon", ko: "헤어살롱",
+    aliases: ["네일샵", "미용실네일", "뷰티살롱", "헤어샵"],
+    shape: "계단형", entrance: "sl-styling", hall: false, plainDoorways: true,
+    rows: [["~", "sl-shampoo"], ["sl-styling", "sl-nail"]],
+    open: [["sl-shampoo", "sl-styling"], ["sl-styling", "sl-nail"]],
+    rooms: [
+      R("sl-shampoo", 12, 8, F.tile, W.tile, {
+        hang: ["m:art-frame", "m:ac-wall"],
+        at: [
+          ["m:shelf-office", 0, 2], ["m:coffee-station", 9, 2],
+          ["kr2-salon-shampoo-bed", 3, 3], ["kr2-salon-shampoo-bed", 7, 3],
+        ],
+      }),
+      R("sl-styling", 18, 11, F.stone, W.lobby, {
+        hang: ["m:art-frame", "m:wall-clock", "m:window-curtain"],
+        at: [
+          ["m:coffee-station", 1, 2], ["m:shelf-office", 15, 2],
+          ["kr2-salon-mirror-station", 2, 4], ["kr2-salon-mirror-station", 8, 4], ["kr2-salon-mirror-station", 13, 4],
+          ["m:reception", 2, 8], ["lounge-sofa-cream", 13, 8],
+        ],
+        pl: [0, 9],
+      }),
+      R("sl-nail", 14, 9, F.oak, W.home, {
+        hang: ["m:art-frame", "m:window-curtain"],
+        at: [
+          ["kr2-daiso-peg-rack", 1, 2], ["m:shelf-office", 11, 2],
+          ["kr2-nail-bar-station", 2, 5], ["kr2-nail-bar-station", 8, 5],
+        ],
+      }),
+    ] }),
+  facility({ cat: "기타 시설", p: "mc_wedding_hall", map: "korean-wedding-hall", ko: "예식장",
+    aliases: ["결혼식장", "웨딩홀", "장례식장", "연회장"],
+    shape: "ㅗ자형", entrance: "wh-lobby", hall: false, plainDoorways: true,
+    rows: [["~", "wh-chapel", "~"], ["wh-banquet", "wh-lobby", "wh-bride"]],
+    open: [["wh-chapel", "wh-lobby"], ["wh-banquet", "wh-lobby"]],
+    rooms: [
+      R("wh-chapel", 18, 11, F.stone, W.lobby, {
+        hang: ["m:art-frame", "m:art-frame"],
+        at: [
+          ["kr2-wedding-arch-stage", 7, 2],
+          ["m:wait-bench", 2, 5], ["m:wait-bench", 13, 5],
+          ["m:wait-bench", 2, 8], ["m:wait-bench", 13, 8],
+        ],
+      }),
+      R("wh-banquet", 16, 10, F.carpet, W.lobby, {
+        hang: ["sp-ogv2-gallery-triptych", "m:wall-clock"],
+        at: [
+          ["mc-ogv2-cafe-espresso-bar", 1, 2], ["m:cooler", 13, 2],
+          ["kr2-banquet-round-8", 2, 4], ["kr2-banquet-round-8", 10, 4],
+          ["kr2-banquet-round-8", 2, 7], ["kr2-banquet-round-8", 10, 7],
+        ],
+      }),
+      R("wh-lobby", 14, 10, F.stone, W.lobby, {
+        hang: ["m:art-frame", "m:wall-clock"],
+        at: [
+          ["m:elevator", 1, 2], ["mc-ogv2-vending-duo", 11, 2],
+          ["kr2-gift-reception-desk", 1, 5], ["kr2-gift-reception-desk", 9, 5],
+          ["lounge-sofa-cream", 2, 8], ["lounge-sofa-cream", 10, 8],
+        ],
+        pl: [0, 8],
+      }),
+      R("wh-bride", 10, 8, F.carpet, W.home, {
+        hang: ["m:window-curtain", "m:art-frame"],
+        at: [
+          ["mc-ogv2-wardrobe-mirror", 0, 2], ["m:coffee-station", 7, 2],
+          ["lounge-sofa-cream", 3, 5], ["m:coffee-table", 3, 7],
+        ],
+        pl: [8, 7],
+      }),
+    ] }),
+  facility({ cat: "공공시설", p: "mc_barracks_px", map: "military-barracks-px", ko: "군부대 생활관",
+    aliases: ["내무반", "생활관", "군마트", "충성마트", "군대PX"],
+    shape: "L자형", entrance: "bx-hall", hall: false, plainDoorways: true,
+    rows: [["bx-admin", "~"], ["bx-dorm", "bx-hall", "bx-px"]],
+    open: [["bx-dorm", "bx-hall"], ["bx-hall", "bx-px"]],
+    rooms: [
+      R("bx-admin", 14, 8, F.conc, W.office, {
+        hang: ["m:wall-clock", "m:notice-board"],
+        at: [
+          ["kr2-barracks-armory-rack", 1, 2], ["kr2-barracks-armory-rack", 6, 2], ["m:filing", 11, 2],
+          ["m:desk-pc", 2, 5], ["m:desk-pc", 8, 5],
+        ],
+      }),
+      R("bx-dorm", 16, 9, F.vinyl, W.office, {
+        hang: ["m:tv-wall", "m:ac-wall", "m:wall-clock"],
+        at: [
+          ["kr2-barracks-bunk-locker", 1, 2], ["kr2-barracks-bunk-locker", 5, 2],
+          ["kr2-barracks-bunk-locker", 9, 2], ["kr2-barracks-bunk-locker", 13, 2],
+          ["m:bench-metal", 3, 6], ["m:bench-metal", 10, 6],
+        ],
+      }),
+      R("bx-hall", 10, 9, F.conc, W.office, {
+        hang: ["m:notice-board", "m:wall-clock"],
+        at: [
+          ["sento-shoe-locker", 0, 2], ["mc-ogv2-vending-duo", 8, 2],
+          ["m:wait-bench", 2, 5],
+        ],
+      }),
+      R("bx-px", 14, 9, F.vinyl, W.store, {
+        hang: ["m:menu-board", "m:ac-wall"],
+        at: [
+          ["mc-ogv2-konbini-open-chill", 1, 2], ["m:cooler", 11, 2],
+          ["kr2-px-freezer-counter", 2, 5], ["mc-ogv2-konbini-gondola", 8, 5],
+          ["m:counter-register", 2, 7],
+        ],
+      }),
+    ] }),
 ];

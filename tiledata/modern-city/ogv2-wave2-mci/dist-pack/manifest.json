@@ -1,0 +1,3285 @@
+{
+  "schema": "oprn-store-pack/1",
+  "title": "Modern City Top-24 Shared Base Props Remake (object-gen-v2 Carbon Medium)",
+  "summary": "24 top-frequency modern_city shared base props (clocks, art frames, menu boards, windows, benches, office desks, elevators, receptions, coolers, racks) remade v",
+  "description": "Generated with object-gen-v2 0.1.0 (gemini-4-carbon (thought_level: medium)).",
+  "tags": [
+    "modern-city",
+    "mci",
+    "remake",
+    "object-gen-v2",
+    "3/4"
+  ],
+  "kind": "tileset",
+  "license": "CC0",
+  "aiGenerated": true,
+  "credits": "object-gen-v2 (gemini-4-carbon (thought_level: medium))",
+  "content": {
+    "assets": {
+      "tex_modern-city-ogv2-wave2-mci": {
+        "id": "tex_modern-city-ogv2-wave2-mci",
+        "name": "modern-city-ogv2-wave2-mci.png",
+        "kind": "tileset",
+        "blob": "1ffa8c1ce5d34b39be0750ba29a8e01757cf09d3e60e2de07d8bae543b9cb009",
+        "mime": "image/png",
+        "meta": {
+          "width": 256,
+          "height": 96,
+          "tileSize": 16,
+          "tilesPerRow": 16,
+          "frameCount": 92
+        },
+        "generation": {
+          "method": "generative-model",
+          "engine": "object-gen-v2 0.1.0",
+          "model": "gemini-4-carbon (thought_level: medium)"
+        }
+      }
+    },
+    "tilesets": {
+      "ts_modern-city-ogv2-wave2-mci": {
+        "id": "ts_modern-city-ogv2-wave2-mci",
+        "name": "Modern City Top-24 Shared Base Props Remake (object-gen-v2 Carbon Medium)",
+        "image": {
+          "type": "uploaded",
+          "id": "tex_modern-city-ogv2-wave2-mci"
+        },
+        "kind": "custom",
+        "tileSize": 16,
+        "tilesPerRow": 16,
+        "count": 92,
+        "passability": [
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          }
+        ],
+        "priority": [
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower"
+        ],
+        "terrain": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tileMeta": [
+          {
+            "label": "벽시계 & 미니 달력 (1,1)",
+            "description": "Part of kit mci-wall-clock. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "시계",
+              "벽시계",
+              "실내"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "벽시계 & 미니 달력 (1,2)",
+            "description": "Part of kit mci-wall-clock. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "시계",
+              "벽시계",
+              "실내"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "갤러리 조명 풍경화 액자 (1,1)",
+            "description": "Part of kit mci-art-frame. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "액자",
+              "그림",
+              "인테리어"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "갤러리 조명 풍경화 액자 (2,1)",
+            "description": "Part of kit mci-art-frame. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "액자",
+              "그림",
+              "인테리어"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "갤러리 조명 풍경화 액자 (1,2)",
+            "description": "Part of kit mci-art-frame. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "액자",
+              "그림",
+              "인테리어"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "갤러리 조명 풍경화 액자 (2,2)",
+            "description": "Part of kit mci-art-frame. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "액자",
+              "그림",
+              "인테리어"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "원목 프레임 카페 메뉴 칠판 (1,1)",
+            "description": "Part of kit mci-menu-board. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "메뉴판",
+              "칠판",
+              "카페"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "원목 프레임 카페 메뉴 칠판 (2,1)",
+            "description": "Part of kit mci-menu-board. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "메뉴판",
+              "칠판",
+              "카페"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "원목 프레임 카페 메뉴 칠판 (1,2)",
+            "description": "Part of kit mci-menu-board. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "메뉴판",
+              "칠판",
+              "카페"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "원목 프레임 카페 메뉴 칠판 (2,2)",
+            "description": "Part of kit mci-menu-board. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "메뉴판",
+              "칠판",
+              "카페"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "코르크 안내 게시판 (1,1)",
+            "description": "Part of kit mci-notice-board. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "게시판",
+              "안내판",
+              "사무실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "코르크 안내 게시판 (1,2)",
+            "description": "Part of kit mci-notice-board. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "게시판",
+              "안내판",
+              "사무실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "55인치 벽걸이 스마트TV & 사운드바 (1,1)",
+            "description": "Part of kit mci-tv-wall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "TV",
+              "모니터",
+              "벽걸이"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "55인치 벽걸이 스마트TV & 사운드바 (2,1)",
+            "description": "Part of kit mci-tv-wall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "TV",
+              "모니터",
+              "벽걸이"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "55인치 벽걸이 스마트TV & 사운드바 (1,2)",
+            "description": "Part of kit mci-tv-wall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "TV",
+              "모니터",
+              "벽걸이"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "55인치 벽걸이 스마트TV & 사운드바 (2,2)",
+            "description": "Part of kit mci-tv-wall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "TV",
+              "모니터",
+              "벽걸이"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "실내 대형 관엽식물 화분 (1,1)",
+            "description": "Part of kit mci-plant-tall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "화분",
+              "식물",
+              "인테리어"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "실내 대형 관엽식물 화분 (1,2)",
+            "description": "Part of kit mci-plant-tall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "화분",
+              "식물",
+              "인테리어"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "타이백 커튼 양개 창문 (1,1)",
+            "description": "Part of kit mci-window-curtain. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "창문",
+              "커튼",
+              "주거"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "타이백 커튼 양개 창문 (2,1)",
+            "description": "Part of kit mci-window-curtain. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "창문",
+              "커튼",
+              "주거"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "타이백 커튼 양개 창문 (1,2)",
+            "description": "Part of kit mci-window-curtain. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "창문",
+              "커튼",
+              "주거"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "타이백 커튼 양개 창문 (2,2)",
+            "description": "Part of kit mci-window-curtain. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "창문",
+              "커튼",
+              "주거"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "야경 스카이라인 파노라마 창 (1,1)",
+            "description": "Part of kit mci-window-city. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "창문",
+              "야경",
+              "오피스"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "야경 스카이라인 파노라마 창 (2,1)",
+            "description": "Part of kit mci-window-city. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "창문",
+              "야경",
+              "오피스"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "야경 스카이라인 파노라마 창 (1,2)",
+            "description": "Part of kit mci-window-city. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "창문",
+              "야경",
+              "오피스"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "야경 스카이라인 파노라마 창 (2,2)",
+            "description": "Part of kit mci-window-city. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "창문",
+              "야경",
+              "오피스"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "우드·알루미늄 블라인드 창 (1,1)",
+            "description": "Part of kit mci-window-blind. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "창문",
+              "블라인드",
+              "사무실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "우드·알루미늄 블라인드 창 (2,1)",
+            "description": "Part of kit mci-window-blind. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "창문",
+              "블라인드",
+              "사무실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "우드·알루미늄 블라인드 창 (1,2)",
+            "description": "Part of kit mci-window-blind. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "창문",
+              "블라인드",
+              "사무실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "우드·알루미늄 블라인드 창 (2,2)",
+            "description": "Part of kit mci-window-blind. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "창문",
+              "블라인드",
+              "사무실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "3인 로비 대기 벤치 (1,1)",
+            "description": "Part of kit mci-wait-bench. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "대기의자",
+              "벤치",
+              "로비"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "3인 로비 대기 벤치 (2,1)",
+            "description": "Part of kit mci-wait-bench. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "대기의자",
+              "벤치",
+              "로비"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "3인 로비 대기 벤치 (3,1)",
+            "description": "Part of kit mci-wait-bench. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "대기의자",
+              "벤치",
+              "로비"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "3인 로비 대기 벤치 (1,2)",
+            "description": "Part of kit mci-wait-bench. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "대기의자",
+              "벤치",
+              "로비"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "3인 로비 대기 벤치 (2,2)",
+            "description": "Part of kit mci-wait-bench. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "대기의자",
+              "벤치",
+              "로비"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "3인 로비 대기 벤치 (3,2)",
+            "description": "Part of kit mci-wait-bench. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "대기의자",
+              "벤치",
+              "로비"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "스테인리스·우드 슬랫 벤치 (1,1)",
+            "description": "Part of kit mci-bench-metal. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "벤치",
+              "대합실",
+              "의자"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "스테인리스·우드 슬랫 벤치 (2,1)",
+            "description": "Part of kit mci-bench-metal. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "벤치",
+              "대합실",
+              "의자"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "월넛 라운지 커피 테이블 (1,1)",
+            "description": "Part of kit mci-coffee-table. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "테이블",
+              "탁자",
+              "거실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "월넛 라운지 커피 테이블 (2,1)",
+            "description": "Part of kit mci-coffee-table. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "테이블",
+              "탁자",
+              "거실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "서류 바인더 오피스 책장 (1,1)",
+            "description": "Part of kit mci-shelf-office. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "서가",
+              "책장",
+              "사무실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "서류 바인더 오피스 책장 (2,1)",
+            "description": "Part of kit mci-shelf-office. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "서가",
+              "책장",
+              "사무실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "서류 바인더 오피스 책장 (1,2)",
+            "description": "Part of kit mci-shelf-office. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "서가",
+              "책장",
+              "사무실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "서류 바인더 오피스 책장 (2,2)",
+            "description": "Part of kit mci-shelf-office. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "서가",
+              "책장",
+              "사무실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "스틸 2열 서류 캐비닛 (1,1)",
+            "description": "Part of kit mci-filing. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "캐비닛",
+              "서류함",
+              "사무실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "스틸 2열 서류 캐비닛 (2,1)",
+            "description": "Part of kit mci-filing. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "캐비닛",
+              "서류함",
+              "사무실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "스틸 2열 서류 캐비닛 (1,2)",
+            "description": "Part of kit mci-filing. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "캐비닛",
+              "서류함",
+              "사무실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "스틸 2열 서류 캐비닛 (2,2)",
+            "description": "Part of kit mci-filing. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "캐비닛",
+              "서류함",
+              "사무실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "탕비실 에스프레소·정수기 바 (1,1)",
+            "description": "Part of kit mci-coffee-station. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "탕비실",
+              "정수기",
+              "커피"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "탕비실 에스프레소·정수기 바 (2,1)",
+            "description": "Part of kit mci-coffee-station. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "탕비실",
+              "정수기",
+              "커피"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "탕비실 에스프레소·정수기 바 (1,2)",
+            "description": "Part of kit mci-coffee-station. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "탕비실",
+              "정수기",
+              "커피"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "탕비실 에스프레소·정수기 바 (2,2)",
+            "description": "Part of kit mci-coffee-station. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "탕비실",
+              "정수기",
+              "커피"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "모던 오피스 PC 워크스테이션 (1,1)",
+            "description": "Part of kit mci-desk-pc. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "책상",
+              "컴퓨터",
+              "사무실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "모던 오피스 PC 워크스테이션 (2,1)",
+            "description": "Part of kit mci-desk-pc. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "책상",
+              "컴퓨터",
+              "사무실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "모던 오피스 PC 워크스테이션 (1,2)",
+            "description": "Part of kit mci-desk-pc. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "책상",
+              "컴퓨터",
+              "사무실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "모던 오피스 PC 워크스테이션 (2,2)",
+            "description": "Part of kit mci-desk-pc. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "책상",
+              "컴퓨터",
+              "사무실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "스테인리스 엘리베이터 홀 도어 (1,1)",
+            "description": "Part of kit mci-elevator. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "엘리베이터",
+              "승강기",
+              "로비"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "스테인리스 엘리베이터 홀 도어 (2,1)",
+            "description": "Part of kit mci-elevator. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "엘리베이터",
+              "승강기",
+              "로비"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "스테인리스 엘리베이터 홀 도어 (1,2)",
+            "description": "Part of kit mci-elevator. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "엘리베이터",
+              "승강기",
+              "로비"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "스테인리스 엘리베이터 홀 도어 (2,2)",
+            "description": "Part of kit mci-elevator. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "엘리베이터",
+              "승강기",
+              "로비"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "대리석·월넛 로비 안내 데스크 (1,1)",
+            "description": "Part of kit mci-reception. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "접수대",
+              "안내데스크",
+              "로비"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "대리석·월넛 로비 안내 데스크 (2,1)",
+            "description": "Part of kit mci-reception. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "접수대",
+              "안내데스크",
+              "로비"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "대리석·월넛 로비 안내 데스크 (3,1)",
+            "description": "Part of kit mci-reception. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "접수대",
+              "안내데스크",
+              "로비"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "대리석·월넛 로비 안내 데스크 (1,2)",
+            "description": "Part of kit mci-reception. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "접수대",
+              "안내데스크",
+              "로비"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "대리석·월넛 로비 안내 데스크 (2,2)",
+            "description": "Part of kit mci-reception. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "접수대",
+              "안내데스크",
+              "로비"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "대리석·월넛 로비 안내 데스크 (3,2)",
+            "description": "Part of kit mci-reception. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "접수대",
+              "안내데스크",
+              "로비"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "매장 POS 계산 카운터 (1,1)",
+            "description": "Part of kit mci-counter-register. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "계산대",
+              "카운터",
+              "상점"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "매장 POS 계산 카운터 (2,1)",
+            "description": "Part of kit mci-counter-register. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "계산대",
+              "카운터",
+              "상점"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "매장 POS 계산 카운터 (3,1)",
+            "description": "Part of kit mci-counter-register. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "계산대",
+              "카운터",
+              "상점"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "매장 POS 계산 카운터 (1,2)",
+            "description": "Part of kit mci-counter-register. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "계산대",
+              "카운터",
+              "상점"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "매장 POS 계산 카운터 (2,2)",
+            "description": "Part of kit mci-counter-register. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "계산대",
+              "카운터",
+              "상점"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "매장 POS 계산 카운터 (3,2)",
+            "description": "Part of kit mci-counter-register. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "계산대",
+              "카운터",
+              "상점"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "크림 가죽 2인 라운지 소파 (1,1)",
+            "description": "Part of kit lounge-sofa-cream. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "소파",
+              "라운지",
+              "거실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "크림 가죽 2인 라운지 소파 (2,1)",
+            "description": "Part of kit lounge-sofa-cream. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "소파",
+              "라운지",
+              "거실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "크림 가죽 2인 라운지 소파 (1,2)",
+            "description": "Part of kit lounge-sofa-cream. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "소파",
+              "라운지",
+              "거실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "크림 가죽 2인 라운지 소파 (2,2)",
+            "description": "Part of kit lounge-sofa-cream. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "소파",
+              "라운지",
+              "거실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "2도어 메탈 냉장고 (1,1)",
+            "description": "Part of kit mci-fridge. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "냉장고",
+              "주방",
+              "가전"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "2도어 메탈 냉장고 (1,2)",
+            "description": "Part of kit mci-fridge. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "냉장고",
+              "주방",
+              "가전"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "업소용 2도어 음료 쇼케이스 (1,1)",
+            "description": "Part of kit mci-cooler. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "음료냉장고",
+              "쇼케이스",
+              "매장"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "업소용 2도어 음료 쇼케이스 (2,1)",
+            "description": "Part of kit mci-cooler. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "음료냉장고",
+              "쇼케이스",
+              "매장"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "업소용 2도어 음료 쇼케이스 (1,2)",
+            "description": "Part of kit mci-cooler. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "음료냉장고",
+              "쇼케이스",
+              "매장"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "업소용 2도어 음료 쇼케이스 (2,2)",
+            "description": "Part of kit mci-cooler. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "음료냉장고",
+              "쇼케이스",
+              "매장"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "중량 철제 창고 랙 선반 (1,1)",
+            "description": "Part of kit mci-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "창고",
+              "선반",
+              "랙"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "중량 철제 창고 랙 선반 (2,1)",
+            "description": "Part of kit mci-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "창고",
+              "선반",
+              "랙"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "중량 철제 창고 랙 선반 (3,1)",
+            "description": "Part of kit mci-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "창고",
+              "선반",
+              "랙"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "중량 철제 창고 랙 선반 (1,2)",
+            "description": "Part of kit mci-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "창고",
+              "선반",
+              "랙"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "중량 철제 창고 랙 선반 (2,2)",
+            "description": "Part of kit mci-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "창고",
+              "선반",
+              "랙"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "중량 철제 창고 랙 선반 (3,2)",
+            "description": "Part of kit mci-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "창고",
+              "선반",
+              "랙"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "원목 다칸 신발장 (1,1)",
+            "description": "Part of kit sento-shoe-locker. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "신발장",
+              "락커",
+              "현관"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "원목 다칸 신발장 (2,1)",
+            "description": "Part of kit sento-shoe-locker. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "신발장",
+              "락커",
+              "현관"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "원목 다칸 신발장 (1,2)",
+            "description": "Part of kit sento-shoe-locker. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "신발장",
+              "락커",
+              "현관"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "원목 다칸 신발장 (2,2)",
+            "description": "Part of kit sento-shoe-locker. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "신발장",
+              "락커",
+              "현관"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          }
+        ],
+        "tileGroups": [],
+        "autotileGroups": [],
+        "structureKits": [
+          {
+            "id": "mci-wall-clock",
+            "kind": "section",
+            "name": "벽시계 & 미니 달력",
+            "width": 1,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  0
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "벽시계 & 미니 달력 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "시계",
+                "벽시계",
+                "실내"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mci-art-frame",
+            "kind": "section",
+            "name": "갤러리 조명 풍경화 액자",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  2,
+                  3
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  4,
+                  5
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "갤러리 조명 풍경화 액자 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "액자",
+                "그림",
+                "인테리어"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mci-menu-board",
+            "kind": "section",
+            "name": "원목 프레임 카페 메뉴 칠판",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  6,
+                  7
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  8,
+                  9
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "원목 프레임 카페 메뉴 칠판 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "메뉴판",
+                "칠판",
+                "카페"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mci-notice-board",
+            "kind": "section",
+            "name": "코르크 안내 게시판",
+            "width": 1,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  10
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  11
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "코르크 안내 게시판 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "게시판",
+                "안내판",
+                "사무실"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mci-tv-wall",
+            "kind": "section",
+            "name": "55인치 벽걸이 스마트TV & 사운드바",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  12,
+                  13
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  14,
+                  15
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "55인치 벽걸이 스마트TV & 사운드바 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "TV",
+                "모니터",
+                "벽걸이"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mci-plant-tall",
+            "kind": "section",
+            "name": "실내 대형 관엽식물 화분",
+            "width": 1,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  16
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  17
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "실내 대형 관엽식물 화분 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "화분",
+                "식물",
+                "인테리어"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mci-window-curtain",
+            "kind": "section",
+            "name": "타이백 커튼 양개 창문",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  18,
+                  19
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  20,
+                  21
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "타이백 커튼 양개 창문 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "창문",
+                "커튼",
+                "주거"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mci-window-city",
+            "kind": "section",
+            "name": "야경 스카이라인 파노라마 창",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  22,
+                  23
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  24,
+                  25
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "야경 스카이라인 파노라마 창 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "창문",
+                "야경",
+                "오피스"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mci-window-blind",
+            "kind": "section",
+            "name": "우드·알루미늄 블라인드 창",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  26,
+                  27
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  28,
+                  29
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "우드·알루미늄 블라인드 창 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "창문",
+                "블라인드",
+                "사무실"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mci-wait-bench",
+            "kind": "section",
+            "name": "3인 로비 대기 벤치",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  30,
+                  31,
+                  32
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  33,
+                  34,
+                  35
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "3인 로비 대기 벤치 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "대기의자",
+                "벤치",
+                "로비"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mci-bench-metal",
+            "kind": "section",
+            "name": "스테인리스·우드 슬랫 벤치",
+            "width": 2,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  36,
+                  37
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "스테인리스·우드 슬랫 벤치 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "벤치",
+                "대합실",
+                "의자"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "mci-coffee-table",
+            "kind": "section",
+            "name": "월넛 라운지 커피 테이블",
+            "width": 2,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  38,
+                  39
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "월넛 라운지 커피 테이블 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "테이블",
+                "탁자",
+                "거실"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "mci-shelf-office",
+            "kind": "section",
+            "name": "서류 바인더 오피스 책장",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  40,
+                  41
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  42,
+                  43
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "서류 바인더 오피스 책장 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "서가",
+                "책장",
+                "사무실"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mci-filing",
+            "kind": "section",
+            "name": "스틸 2열 서류 캐비닛",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  44,
+                  45
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  46,
+                  47
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "스틸 2열 서류 캐비닛 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "캐비닛",
+                "서류함",
+                "사무실"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mci-coffee-station",
+            "kind": "section",
+            "name": "탕비실 에스프레소·정수기 바",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  48,
+                  49
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  50,
+                  51
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "탕비실 에스프레소·정수기 바 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "탕비실",
+                "정수기",
+                "커피"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mci-desk-pc",
+            "kind": "section",
+            "name": "모던 오피스 PC 워크스테이션",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  52,
+                  53
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  54,
+                  55
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "모던 오피스 PC 워크스테이션 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "책상",
+                "컴퓨터",
+                "사무실"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mci-elevator",
+            "kind": "section",
+            "name": "스테인리스 엘리베이터 홀 도어",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  56,
+                  57
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  58,
+                  59
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "스테인리스 엘리베이터 홀 도어 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "엘리베이터",
+                "승강기",
+                "로비"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mci-reception",
+            "kind": "section",
+            "name": "대리석·월넛 로비 안내 데스크",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  60,
+                  61,
+                  62
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  63,
+                  64,
+                  65
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "대리석·월넛 로비 안내 데스크 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "접수대",
+                "안내데스크",
+                "로비"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mci-counter-register",
+            "kind": "section",
+            "name": "매장 POS 계산 카운터",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  66,
+                  67,
+                  68
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  69,
+                  70,
+                  71
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "매장 POS 계산 카운터 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "계산대",
+                "카운터",
+                "상점"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "lounge-sofa-cream",
+            "kind": "section",
+            "name": "크림 가죽 2인 라운지 소파",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  72,
+                  73
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  74,
+                  75
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "크림 가죽 2인 라운지 소파 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "소파",
+                "라운지",
+                "거실"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mci-fridge",
+            "kind": "section",
+            "name": "2도어 메탈 냉장고",
+            "width": 1,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  76
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  77
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "2도어 메탈 냉장고 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "냉장고",
+                "주방",
+                "가전"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mci-cooler",
+            "kind": "section",
+            "name": "업소용 2도어 음료 쇼케이스",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  78,
+                  79
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  80,
+                  81
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "업소용 2도어 음료 쇼케이스 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "음료냉장고",
+                "쇼케이스",
+                "매장"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mci-rack",
+            "kind": "section",
+            "name": "중량 철제 창고 랙 선반",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  82,
+                  83,
+                  84
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  85,
+                  86,
+                  87
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "중량 철제 창고 랙 선반 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "창고",
+                "선반",
+                "랙"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "sento-shoe-locker",
+            "kind": "section",
+            "name": "원목 다칸 신발장",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  88,
+                  89
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  90,
+                  91
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "원목 다칸 신발장 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "신발장",
+                "락커",
+                "현관"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "previews": [
+    "9ca023367f6893ce35de389f72fa3346711fb2b8e6233cc5cda243c2e1020cfc"
+  ],
+  "blobs": [
+    {
+      "sha256": "1ffa8c1ce5d34b39be0750ba29a8e01757cf09d3e60e2de07d8bae543b9cb009",
+      "mime": "image/png",
+      "bytes": 20085
+    },
+    {
+      "sha256": "9ca023367f6893ce35de389f72fa3346711fb2b8e6233cc5cda243c2e1020cfc",
+      "mime": "image/png",
+      "bytes": 24054
+    }
+  ]
+}

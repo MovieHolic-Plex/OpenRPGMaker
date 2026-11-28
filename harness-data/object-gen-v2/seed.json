@@ -49,6 +49,34 @@
       "piecesDir": "tiledata/special-ogv2/pieces",
       "packDir": "tiledata/special-ogv2/dist-pack",
       "count": 6
+    },
+    {
+      "id": "modern-city-ogv2-wave2-mci",
+      "spec": "tiledata/modern-city/ogv2-wave2-mci/spec.json",
+      "piecesDir": "tiledata/modern-city/ogv2-wave2-mci/pieces",
+      "packDir": "tiledata/modern-city/ogv2-wave2-mci/dist-pack",
+      "count": 24
+    },
+    {
+      "id": "modern-city-ogv2-wave2-venues",
+      "spec": "tiledata/modern-city/ogv2-wave2-venues/spec.json",
+      "piecesDir": "tiledata/modern-city/ogv2-wave2-venues/pieces",
+      "packDir": "tiledata/modern-city/ogv2-wave2-venues/dist-pack",
+      "count": 18
+    },
+    {
+      "id": "modern-city-ogv2-kr-street",
+      "spec": "tiledata/modern-city/ogv2-kr-street/spec.json",
+      "piecesDir": "tiledata/modern-city/ogv2-kr-street/pieces",
+      "packDir": "tiledata/modern-city/ogv2-kr-street/dist-pack",
+      "count": 12
+    },
+    {
+      "id": "genre-boost-ogv2",
+      "spec": "tiledata/genre-boost-ogv2/spec.json",
+      "piecesDir": "tiledata/genre-boost-ogv2/pieces",
+      "packDir": "tiledata/genre-boost-ogv2/dist-pack",
+      "count": 6
     }
   ]
 }

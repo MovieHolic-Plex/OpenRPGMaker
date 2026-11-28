@@ -829,4 +829,70 @@ export const FACILITIES_A: readonly FacilityVenue[] = [
         ],
       }),
     ] }),
+  facility({ cat: "상점", p: "mc_olive_daiso", map: "korean-drugstore", ko: "올리브영",
+    aliases: ["다이소", "한국드럭스토어", "생활용품점", "화장품가게", "뷰티스토어"],
+    shape: "L자형", entrance: "od-beauty", hall: false, plainDoorways: true,
+    rows: [["od-daiso", "~"], ["od-beauty", "od-checkout"]],
+    open: [["od-daiso", "od-beauty"], ["od-beauty", "od-checkout"]],
+    rooms: [
+      R("od-daiso", 16, 9, F.vinyl, W.store, {
+        hang: ["m:menu-board", "m:ac-wall", "m:wall-clock"],
+        at: [
+          ["kr2-daiso-peg-rack", 1, 2], ["kr2-daiso-peg-rack", 6, 2], ["kr2-daiso-peg-rack", 11, 2],
+          ["mc-ogv2-konbini-gondola", 2, 5], ["mc-ogv2-konbini-gondola", 10, 5],
+        ],
+      }),
+      R("od-beauty", 18, 11, F.stone, W.store, {
+        hang: ["m:art-frame", "m:ac-wall", "m:art-frame"],
+        at: [
+          ["kr2-daiso-peg-rack", 1, 2], ["mc-ogv2-konbini-open-chill", 13, 2],
+          ["kr2-olive-island", 2, 5], ["kr2-olive-island", 8, 5], ["kr2-olive-island", 13, 5],
+          ["kr2-olive-island", 2, 8], ["kr2-olive-island", 13, 8],
+        ],
+      }),
+      R("od-checkout", 12, 9, F.stone, W.store, {
+        hang: ["m:menu-board", "m:wall-clock"],
+        at: [
+          ["kr2-daiso-peg-rack", 1, 2], ["m:cooler", 9, 2],
+          ["m:counter-register", 1, 5], ["kr2-self-checkout-duo", 7, 5],
+        ],
+      }),
+    ] }),
+  facility({ cat: "교육시설", p: "mc_hagwon", map: "korean-hagwon", ko: "종합학원",
+    aliases: ["수학학원", "영어학원", "미술학원", "피아노학원", "음악학원", "보습학원"],
+    shape: "ㅗ자형", entrance: "hg-lobby", hall: false, plainDoorways: true,
+    rows: [["~", "hg-lecture", "~"], ["hg-art", "hg-lobby", "hg-music"]],
+    open: [["hg-lecture", "hg-lobby"]],
+    rooms: [
+      R("hg-lecture", 18, 9, F.carpet, W.office, {
+        hang: ["m:wall-clock", "m:window-blind", "m:ac-wall"],
+        at: [
+          ["kr2-hagwon-podium-board", 3, 2], ["m:shelf-office", 14, 2],
+          ["kr-study-carrel-row", 2, 5], ["kr-study-carrel-row", 11, 5],
+          ["kr-study-carrel-row", 2, 7], ["kr-study-carrel-row", 11, 7],
+        ],
+      }),
+      R("hg-art", 14, 9, F.oak, W.home, {
+        hang: ["m:art-frame", "m:window-curtain", "m:art-frame"],
+        at: [
+          ["m:shelf-office", 1, 2], ["m:shelf-office", 10, 2],
+          ["kr2-art-easel-bust", 2, 4], ["kr2-art-easel-bust", 8, 4],
+        ],
+      }),
+      R("hg-lobby", 12, 10, F.stone, W.lobby, {
+        hang: ["m:notice-board", "m:wall-clock", "m:art-frame"],
+        at: [
+          ["m:coffee-station", 1, 2], ["mc-ogv2-vending-duo", 9, 2],
+          ["m:reception", 1, 5], ["m:wait-bench", 7, 7],
+        ],
+        pl: [0, 8],
+      }),
+      R("hg-music", 14, 9, F.carpet, W.home, {
+        hang: ["m:art-frame", "m:wall-clock"],
+        at: [
+          ["kr2-piano-booth", 1, 2], ["kr2-piano-booth", 5, 2], ["kr2-piano-booth", 10, 2],
+          ["m:wait-bench", 2, 7], ["kr2-piano-booth", 10, 6],
+        ],
+      }),
+    ] }),
 ];

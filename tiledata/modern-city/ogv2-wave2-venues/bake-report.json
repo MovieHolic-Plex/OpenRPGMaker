@@ -1,0 +1,21 @@
+{
+  "gate": {
+    "bundle_open": 57,
+    "owner_waiver": {
+      "batch": "owner-ogv2-wave2-2026-11-28",
+      "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
+      "count": 57
+    }
+  },
+  "tiles_before": 14818,
+  "tiles_after": 14818,
+  "tiles_added_or_updated": 449,
+  "sheet_size": [
+    768,
+    4944
+  ],
+  "mci_remakes": 24,
+  "new_interiors": 21,
+  "kr_buildings": 6,
+  "kr_street_props": 6
+}

@@ -133,7 +133,7 @@ export interface RoomSpec {
 }
 
 const WALL_ONLY_RE = /vending|locker|ticket-machine|atm|cooler|fridge|mci-shelf|filing|bookshelf|cabinet|vault-door|board|tv|plant-tall|dispenser|pallet|basket-stack|rack|glass-showcase|med-cart|stone-lantern/u;
-const FLOOR_GONDOLA_RE = /stationery-rack|clothing-rack/u;
+const FLOOR_GONDOLA_RE = /stationery-rack|clothing-rack|boardgame-table|power-rack/u;
 
 export type FRoom = Venue["rooms"][number] & { readonly openFloor?: boolean };
 

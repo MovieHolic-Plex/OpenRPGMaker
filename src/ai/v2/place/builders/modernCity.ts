@@ -47,6 +47,12 @@ const PROGRAM_RULES: readonly Rule[] = [
   [/코인\s*노래방|동전\s*노래방|코노|노래\s*연습장|당구장/iu, "mc_coin_karaoke"],
   [/스터디\s*카페|독서실|헬스장|피트니스|pt\s*샵/iu, "mc_studycafe"],
   [/찜질방|불가마|한증막|사우나/iu, "mc_jjimjilbang"],
+  [/올리브영|다이소|드럭\s*스토어|생활\s*용품점|화장품\s*가게/iu, "mc_olive_daiso"],
+  [/입시\s*학원|수학\s*학원|영어\s*학원|미술\s*학원|피아노\s*학원|음악\s*학원|종합\s*학원|보습\s*학원|학원/iu, "mc_hagwon"],
+  [/보드\s*게임\s*카페|보드\s*게임방|방탈출\s*카페|방탈출/iu, "mc_board_escape"],
+  [/헤어\s*살롱|헤어샵|미용실|네일샵|뷰티\s*살롱/iu, "mc_kr_salon"],
+  [/예식장|결혼식장|웨딩홀|장례식장|연회장/iu, "mc_wedding_hall"],
+  [/군부대|생활관|내무반|충성\s*마트|군\s*마트|\bpx\b/iu, "mc_barracks_px"],
   [/bakery|빵집|베이커리/i, "mc_bakery_cafe"], [/cafe|café|coffee|카페|커피|찻집|바리스타/i, "cafe"], [/konbini|convenience|편의점/i, "konbini"],
   [/subway|metro|지하철|전철|승강장|역사|(?:^|\s)역(?:$|\s)/i, "subway-station"], [/concourse|대합실|환승/i, "concourse"],
   [/department|백화점/i, "department-store"], [/super|mart|마트|슈퍼/i, "supermarket-mart"], [/hospital|병원|병동/i, "hospital-ward"], [/clinic|의원|내과|치과/i, "clinic"],
@@ -57,6 +63,10 @@ const PROGRAM_RULES: readonly Rule[] = [
 
 // A general request for these venues keeps the existing floor plan. A more specific catalog name can select a larger facility.
 const DEFAULT_VENUES = new Set(["cafe", "konbini", "cinema-arcade", "warehouse"]);
+const KR_PRIORITY_VENUES = new Set([
+  "mc_pcbang", "mc_kbbq", "mc_pocha", "mc_bunsik", "mc_coin_karaoke", "mc_studycafe", "mc_jjimjilbang",
+  "mc_olive_daiso", "mc_hagwon", "mc_board_escape", "mc_kr_salon", "mc_wedding_hall", "mc_barracks_px",
+]);
 const venueNameSize = (name: string) => name.replace(/[^\p{L}\p{N}]/gu, "").length;
 const flexibleSpacing = (name: string): RegExp | undefined => {
   if (!/^[가-힣\s]+$/u.test(name)) return undefined;
@@ -74,7 +84,7 @@ function matchProgram(text: string): { program: string; fallback?: string } | un
   for (const [rule, program] of PROGRAM_RULES) {
     const match = rule.exec(text);
     if (!match) continue;
-    const precise = facility && (!DEFAULT_VENUES.has(program) || facility.size > venueNameSize(match[0]));
+    const precise = facility && !KR_PRIORITY_VENUES.has(program) && (!DEFAULT_VENUES.has(program) || facility.size > venueNameSize(match[0]));
     return { program: precise ? facility.program : program, fallback: program };
   }
   return facility ? { program: facility.program } : undefined;

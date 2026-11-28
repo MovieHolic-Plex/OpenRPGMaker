@@ -1,0 +1,45 @@
+{
+  "waiver": "owner-ogv2-genres18-2026-11-28",
+  "bundles": {
+    "sf_station": {
+      "before": 1192,
+      "after": 1213,
+      "kits_added": 3
+    },
+    "wasteland_ruins": {
+      "before": 2776,
+      "after": 2784,
+      "kits_added": 1
+    },
+    "sky_island": {
+      "before": 695,
+      "after": 704,
+      "kits_added": 1
+    },
+    "prehistoric": {
+      "before": 774,
+      "after": 783,
+      "kits_added": 1
+    },
+    "steampunk_city": {
+      "before": 1355,
+      "after": 1364,
+      "kits_added": 1
+    },
+    "gothic_manor": {
+      "before": 1605,
+      "after": 1635,
+      "kits_added": 4
+    },
+    "pirate_isles": {
+      "before": 1243,
+      "after": 1249,
+      "kits_added": 1
+    },
+    "atlas_biome_interior": {
+      "before": 7693,
+      "after": 7730,
+      "kits_added": 6
+    }
+  }
+}

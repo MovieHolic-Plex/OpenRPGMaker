@@ -1,0 +1,5886 @@
+{
+  "schema": "oprn-store-pack/1",
+  "title": "Korean Street Sangga Buildings & Alley Props (object-gen-v2 Carbon Medium)",
+  "summary": "6 Korean 3/4 street sangga buildings (mc-bld-kr-*) with green urethane rooftops & signboards + 6 iconic Korean street/alley props (bungeoppang cart, parcel lock",
+  "description": "Generated with object-gen-v2 0.1.0 (gemini-4-carbon (thought_level: medium)).",
+  "tags": [
+    "modern-city",
+    "korean-street",
+    "buildings",
+    "object-gen-v2",
+    "3/4"
+  ],
+  "kind": "tileset",
+  "license": "CC0",
+  "aiGenerated": true,
+  "credits": "object-gen-v2 (gemini-4-carbon (thought_level: medium))",
+  "content": {
+    "assets": {
+      "tex_modern-city-ogv2-kr-street": {
+        "id": "tex_modern-city-ogv2-kr-street",
+        "name": "modern-city-ogv2-kr-street.png",
+        "kind": "tileset",
+        "blob": "188e078931c4f2940f0fdcda07ee98f7350721b7df83affb0a669c6a5fbf279b",
+        "mime": "image/png",
+        "meta": {
+          "width": 256,
+          "height": 208,
+          "tileSize": 16,
+          "tilesPerRow": 16,
+          "frameCount": 207
+        },
+        "generation": {
+          "method": "generative-model",
+          "engine": "object-gen-v2 0.1.0",
+          "model": "gemini-4-carbon (thought_level: medium)"
+        }
+      }
+    },
+    "tilesets": {
+      "ts_modern-city-ogv2-kr-street": {
+        "id": "ts_modern-city-ogv2-kr-street",
+        "name": "Korean Street Sangga Buildings & Alley Props (object-gen-v2 Carbon Medium)",
+        "image": {
+          "type": "uploaded",
+          "id": "tex_modern-city-ogv2-kr-street"
+        },
+        "kind": "custom",
+        "tileSize": 16,
+        "tilesPerRow": 16,
+        "count": 207,
+        "passability": [
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          }
+        ],
+        "priority": [
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower"
+        ],
+        "terrain": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tileMeta": [
+          {
+            "label": "한국 2층 분식집·원룸 상가 (1,1)",
+            "description": "Part of kit mc-bld-kr-bunsik. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "분식집",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 분식집·원룸 상가 (2,1)",
+            "description": "Part of kit mc-bld-kr-bunsik. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "분식집",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 분식집·원룸 상가 (3,1)",
+            "description": "Part of kit mc-bld-kr-bunsik. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "분식집",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 분식집·원룸 상가 (4,1)",
+            "description": "Part of kit mc-bld-kr-bunsik. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "분식집",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 분식집·원룸 상가 (1,2)",
+            "description": "Part of kit mc-bld-kr-bunsik. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "분식집",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 분식집·원룸 상가 (2,2)",
+            "description": "Part of kit mc-bld-kr-bunsik. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "분식집",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 분식집·원룸 상가 (3,2)",
+            "description": "Part of kit mc-bld-kr-bunsik. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "분식집",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 분식집·원룸 상가 (4,2)",
+            "description": "Part of kit mc-bld-kr-bunsik. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "분식집",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 분식집·원룸 상가 (1,3)",
+            "description": "Part of kit mc-bld-kr-bunsik. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "분식집",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 분식집·원룸 상가 (2,3)",
+            "description": "Part of kit mc-bld-kr-bunsik. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "분식집",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 분식집·원룸 상가 (3,3)",
+            "description": "Part of kit mc-bld-kr-bunsik. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "분식집",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 분식집·원룸 상가 (4,3)",
+            "description": "Part of kit mc-bld-kr-bunsik. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "분식집",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 분식집·원룸 상가 (1,4)",
+            "description": "Part of kit mc-bld-kr-bunsik. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "분식집",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 분식집·원룸 상가 (2,4)",
+            "description": "Part of kit mc-bld-kr-bunsik. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "분식집",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 분식집·원룸 상가 (3,4)",
+            "description": "Part of kit mc-bld-kr-bunsik. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "분식집",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 분식집·원룸 상가 (4,4)",
+            "description": "Part of kit mc-bld-kr-bunsik. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "분식집",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 분식집·원룸 상가 (1,5)",
+            "description": "Part of kit mc-bld-kr-bunsik. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "분식집",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 분식집·원룸 상가 (2,5)",
+            "description": "Part of kit mc-bld-kr-bunsik. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "분식집",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 분식집·원룸 상가 (3,5)",
+            "description": "Part of kit mc-bld-kr-bunsik. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "분식집",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 분식집·원룸 상가 (4,5)",
+            "description": "Part of kit mc-bld-kr-bunsik. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "분식집",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 분식집·원룸 상가 (1,6)",
+            "description": "Part of kit mc-bld-kr-bunsik. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "분식집",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 분식집·원룸 상가 (2,6)",
+            "description": "Part of kit mc-bld-kr-bunsik. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "분식집",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 분식집·원룸 상가 (3,6)",
+            "description": "Part of kit mc-bld-kr-bunsik. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "분식집",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 분식집·원룸 상가 (4,6)",
+            "description": "Part of kit mc-bld-kr-bunsik. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "분식집",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 치킨호프·당구장 상가 (1,1)",
+            "description": "Part of kit mc-bld-kr-chicken. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "치킨집",
+              "당구장",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 치킨호프·당구장 상가 (2,1)",
+            "description": "Part of kit mc-bld-kr-chicken. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "치킨집",
+              "당구장",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 치킨호프·당구장 상가 (3,1)",
+            "description": "Part of kit mc-bld-kr-chicken. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "치킨집",
+              "당구장",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 치킨호프·당구장 상가 (4,1)",
+            "description": "Part of kit mc-bld-kr-chicken. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "치킨집",
+              "당구장",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 치킨호프·당구장 상가 (1,2)",
+            "description": "Part of kit mc-bld-kr-chicken. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "치킨집",
+              "당구장",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 치킨호프·당구장 상가 (2,2)",
+            "description": "Part of kit mc-bld-kr-chicken. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "치킨집",
+              "당구장",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 치킨호프·당구장 상가 (3,2)",
+            "description": "Part of kit mc-bld-kr-chicken. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "치킨집",
+              "당구장",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 치킨호프·당구장 상가 (4,2)",
+            "description": "Part of kit mc-bld-kr-chicken. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "치킨집",
+              "당구장",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 치킨호프·당구장 상가 (1,3)",
+            "description": "Part of kit mc-bld-kr-chicken. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "치킨집",
+              "당구장",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 치킨호프·당구장 상가 (2,3)",
+            "description": "Part of kit mc-bld-kr-chicken. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "치킨집",
+              "당구장",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 치킨호프·당구장 상가 (3,3)",
+            "description": "Part of kit mc-bld-kr-chicken. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "치킨집",
+              "당구장",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 치킨호프·당구장 상가 (4,3)",
+            "description": "Part of kit mc-bld-kr-chicken. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "치킨집",
+              "당구장",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 치킨호프·당구장 상가 (1,4)",
+            "description": "Part of kit mc-bld-kr-chicken. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "치킨집",
+              "당구장",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 치킨호프·당구장 상가 (2,4)",
+            "description": "Part of kit mc-bld-kr-chicken. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "치킨집",
+              "당구장",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 치킨호프·당구장 상가 (3,4)",
+            "description": "Part of kit mc-bld-kr-chicken. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "치킨집",
+              "당구장",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 치킨호프·당구장 상가 (4,4)",
+            "description": "Part of kit mc-bld-kr-chicken. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "치킨집",
+              "당구장",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 치킨호프·당구장 상가 (1,5)",
+            "description": "Part of kit mc-bld-kr-chicken. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "치킨집",
+              "당구장",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 치킨호프·당구장 상가 (2,5)",
+            "description": "Part of kit mc-bld-kr-chicken. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "치킨집",
+              "당구장",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 치킨호프·당구장 상가 (3,5)",
+            "description": "Part of kit mc-bld-kr-chicken. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "치킨집",
+              "당구장",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 치킨호프·당구장 상가 (4,5)",
+            "description": "Part of kit mc-bld-kr-chicken. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "치킨집",
+              "당구장",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 치킨호프·당구장 상가 (1,6)",
+            "description": "Part of kit mc-bld-kr-chicken. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "치킨집",
+              "당구장",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 치킨호프·당구장 상가 (2,6)",
+            "description": "Part of kit mc-bld-kr-chicken. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "치킨집",
+              "당구장",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 치킨호프·당구장 상가 (3,6)",
+            "description": "Part of kit mc-bld-kr-chicken. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "치킨집",
+              "당구장",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 치킨호프·당구장 상가 (4,6)",
+            "description": "Part of kit mc-bld-kr-chicken. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "치킨집",
+              "당구장",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 약국·내과의원 상가 (1,1)",
+            "description": "Part of kit mc-bld-kr-pharmacy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "약국",
+              "의원",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 약국·내과의원 상가 (2,1)",
+            "description": "Part of kit mc-bld-kr-pharmacy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "약국",
+              "의원",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 약국·내과의원 상가 (3,1)",
+            "description": "Part of kit mc-bld-kr-pharmacy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "약국",
+              "의원",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 약국·내과의원 상가 (4,1)",
+            "description": "Part of kit mc-bld-kr-pharmacy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "약국",
+              "의원",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 약국·내과의원 상가 (1,2)",
+            "description": "Part of kit mc-bld-kr-pharmacy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "약국",
+              "의원",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 약국·내과의원 상가 (2,2)",
+            "description": "Part of kit mc-bld-kr-pharmacy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "약국",
+              "의원",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 약국·내과의원 상가 (3,2)",
+            "description": "Part of kit mc-bld-kr-pharmacy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "약국",
+              "의원",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 약국·내과의원 상가 (4,2)",
+            "description": "Part of kit mc-bld-kr-pharmacy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "약국",
+              "의원",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 약국·내과의원 상가 (1,3)",
+            "description": "Part of kit mc-bld-kr-pharmacy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "약국",
+              "의원",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 약국·내과의원 상가 (2,3)",
+            "description": "Part of kit mc-bld-kr-pharmacy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "약국",
+              "의원",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 약국·내과의원 상가 (3,3)",
+            "description": "Part of kit mc-bld-kr-pharmacy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "약국",
+              "의원",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 약국·내과의원 상가 (4,3)",
+            "description": "Part of kit mc-bld-kr-pharmacy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "약국",
+              "의원",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 약국·내과의원 상가 (1,4)",
+            "description": "Part of kit mc-bld-kr-pharmacy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "약국",
+              "의원",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 약국·내과의원 상가 (2,4)",
+            "description": "Part of kit mc-bld-kr-pharmacy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "약국",
+              "의원",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 약국·내과의원 상가 (3,4)",
+            "description": "Part of kit mc-bld-kr-pharmacy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "약국",
+              "의원",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 약국·내과의원 상가 (4,4)",
+            "description": "Part of kit mc-bld-kr-pharmacy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "약국",
+              "의원",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 약국·내과의원 상가 (1,5)",
+            "description": "Part of kit mc-bld-kr-pharmacy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "약국",
+              "의원",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 약국·내과의원 상가 (2,5)",
+            "description": "Part of kit mc-bld-kr-pharmacy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "약국",
+              "의원",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 약국·내과의원 상가 (3,5)",
+            "description": "Part of kit mc-bld-kr-pharmacy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "약국",
+              "의원",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 약국·내과의원 상가 (4,5)",
+            "description": "Part of kit mc-bld-kr-pharmacy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "약국",
+              "의원",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 약국·내과의원 상가 (1,6)",
+            "description": "Part of kit mc-bld-kr-pharmacy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "약국",
+              "의원",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 약국·내과의원 상가 (2,6)",
+            "description": "Part of kit mc-bld-kr-pharmacy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "약국",
+              "의원",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 약국·내과의원 상가 (3,6)",
+            "description": "Part of kit mc-bld-kr-pharmacy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "약국",
+              "의원",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 약국·내과의원 상가 (4,6)",
+            "description": "Part of kit mc-bld-kr-pharmacy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "약국",
+              "의원",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 미용실·네일샵 상가 (1,1)",
+            "description": "Part of kit mc-bld-kr-salon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "미용실",
+              "네일샵",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 미용실·네일샵 상가 (2,1)",
+            "description": "Part of kit mc-bld-kr-salon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "미용실",
+              "네일샵",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 미용실·네일샵 상가 (3,1)",
+            "description": "Part of kit mc-bld-kr-salon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "미용실",
+              "네일샵",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 미용실·네일샵 상가 (4,1)",
+            "description": "Part of kit mc-bld-kr-salon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "미용실",
+              "네일샵",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 미용실·네일샵 상가 (1,2)",
+            "description": "Part of kit mc-bld-kr-salon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "미용실",
+              "네일샵",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 미용실·네일샵 상가 (2,2)",
+            "description": "Part of kit mc-bld-kr-salon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "미용실",
+              "네일샵",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 미용실·네일샵 상가 (3,2)",
+            "description": "Part of kit mc-bld-kr-salon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "미용실",
+              "네일샵",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 미용실·네일샵 상가 (4,2)",
+            "description": "Part of kit mc-bld-kr-salon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "미용실",
+              "네일샵",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 미용실·네일샵 상가 (1,3)",
+            "description": "Part of kit mc-bld-kr-salon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "미용실",
+              "네일샵",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 미용실·네일샵 상가 (2,3)",
+            "description": "Part of kit mc-bld-kr-salon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "미용실",
+              "네일샵",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 미용실·네일샵 상가 (3,3)",
+            "description": "Part of kit mc-bld-kr-salon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "미용실",
+              "네일샵",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 미용실·네일샵 상가 (4,3)",
+            "description": "Part of kit mc-bld-kr-salon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "미용실",
+              "네일샵",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 미용실·네일샵 상가 (1,4)",
+            "description": "Part of kit mc-bld-kr-salon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "미용실",
+              "네일샵",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 미용실·네일샵 상가 (2,4)",
+            "description": "Part of kit mc-bld-kr-salon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "미용실",
+              "네일샵",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 미용실·네일샵 상가 (3,4)",
+            "description": "Part of kit mc-bld-kr-salon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "미용실",
+              "네일샵",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 미용실·네일샵 상가 (4,4)",
+            "description": "Part of kit mc-bld-kr-salon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "미용실",
+              "네일샵",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 미용실·네일샵 상가 (1,5)",
+            "description": "Part of kit mc-bld-kr-salon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "미용실",
+              "네일샵",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 미용실·네일샵 상가 (2,5)",
+            "description": "Part of kit mc-bld-kr-salon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "미용실",
+              "네일샵",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 미용실·네일샵 상가 (3,5)",
+            "description": "Part of kit mc-bld-kr-salon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "미용실",
+              "네일샵",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 미용실·네일샵 상가 (4,5)",
+            "description": "Part of kit mc-bld-kr-salon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "미용실",
+              "네일샵",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 미용실·네일샵 상가 (1,6)",
+            "description": "Part of kit mc-bld-kr-salon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "미용실",
+              "네일샵",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 미용실·네일샵 상가 (2,6)",
+            "description": "Part of kit mc-bld-kr-salon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "미용실",
+              "네일샵",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 미용실·네일샵 상가 (3,6)",
+            "description": "Part of kit mc-bld-kr-salon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "미용실",
+              "네일샵",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 2층 미용실·네일샵 상가 (4,6)",
+            "description": "Part of kit mc-bld-kr-salon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "미용실",
+              "네일샵",
+              "건물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 PC방·코노 복합상가 (1,1)",
+            "description": "Part of kit mc-bld-kr-pcnorae. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "PC방",
+              "코인노래방",
+              "복합상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 PC방·코노 복합상가 (2,1)",
+            "description": "Part of kit mc-bld-kr-pcnorae. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "PC방",
+              "코인노래방",
+              "복합상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 PC방·코노 복합상가 (3,1)",
+            "description": "Part of kit mc-bld-kr-pcnorae. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "PC방",
+              "코인노래방",
+              "복합상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 PC방·코노 복합상가 (4,1)",
+            "description": "Part of kit mc-bld-kr-pcnorae. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "PC방",
+              "코인노래방",
+              "복합상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 PC방·코노 복합상가 (5,1)",
+            "description": "Part of kit mc-bld-kr-pcnorae. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "PC방",
+              "코인노래방",
+              "복합상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 PC방·코노 복합상가 (1,2)",
+            "description": "Part of kit mc-bld-kr-pcnorae. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "PC방",
+              "코인노래방",
+              "복합상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 PC방·코노 복합상가 (2,2)",
+            "description": "Part of kit mc-bld-kr-pcnorae. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "PC방",
+              "코인노래방",
+              "복합상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 PC방·코노 복합상가 (3,2)",
+            "description": "Part of kit mc-bld-kr-pcnorae. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "PC방",
+              "코인노래방",
+              "복합상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 PC방·코노 복합상가 (4,2)",
+            "description": "Part of kit mc-bld-kr-pcnorae. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "PC방",
+              "코인노래방",
+              "복합상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 PC방·코노 복합상가 (5,2)",
+            "description": "Part of kit mc-bld-kr-pcnorae. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "PC방",
+              "코인노래방",
+              "복합상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 PC방·코노 복합상가 (1,3)",
+            "description": "Part of kit mc-bld-kr-pcnorae. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "PC방",
+              "코인노래방",
+              "복합상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 PC방·코노 복합상가 (2,3)",
+            "description": "Part of kit mc-bld-kr-pcnorae. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "PC방",
+              "코인노래방",
+              "복합상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 PC방·코노 복합상가 (3,3)",
+            "description": "Part of kit mc-bld-kr-pcnorae. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "PC방",
+              "코인노래방",
+              "복합상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 PC방·코노 복합상가 (4,3)",
+            "description": "Part of kit mc-bld-kr-pcnorae. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "PC방",
+              "코인노래방",
+              "복합상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 PC방·코노 복합상가 (5,3)",
+            "description": "Part of kit mc-bld-kr-pcnorae. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "PC방",
+              "코인노래방",
+              "복합상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 PC방·코노 복합상가 (1,4)",
+            "description": "Part of kit mc-bld-kr-pcnorae. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "PC방",
+              "코인노래방",
+              "복합상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 PC방·코노 복합상가 (2,4)",
+            "description": "Part of kit mc-bld-kr-pcnorae. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "PC방",
+              "코인노래방",
+              "복합상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 PC방·코노 복합상가 (3,4)",
+            "description": "Part of kit mc-bld-kr-pcnorae. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "PC방",
+              "코인노래방",
+              "복합상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 PC방·코노 복합상가 (4,4)",
+            "description": "Part of kit mc-bld-kr-pcnorae. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "PC방",
+              "코인노래방",
+              "복합상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 PC방·코노 복합상가 (5,4)",
+            "description": "Part of kit mc-bld-kr-pcnorae. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "PC방",
+              "코인노래방",
+              "복합상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 PC방·코노 복합상가 (1,5)",
+            "description": "Part of kit mc-bld-kr-pcnorae. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "PC방",
+              "코인노래방",
+              "복합상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 PC방·코노 복합상가 (2,5)",
+            "description": "Part of kit mc-bld-kr-pcnorae. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "PC방",
+              "코인노래방",
+              "복합상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 PC방·코노 복합상가 (3,5)",
+            "description": "Part of kit mc-bld-kr-pcnorae. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "PC방",
+              "코인노래방",
+              "복합상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 PC방·코노 복합상가 (4,5)",
+            "description": "Part of kit mc-bld-kr-pcnorae. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "PC방",
+              "코인노래방",
+              "복합상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 PC방·코노 복합상가 (5,5)",
+            "description": "Part of kit mc-bld-kr-pcnorae. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "PC방",
+              "코인노래방",
+              "복합상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 PC방·코노 복합상가 (1,6)",
+            "description": "Part of kit mc-bld-kr-pcnorae. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "PC방",
+              "코인노래방",
+              "복합상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 PC방·코노 복합상가 (2,6)",
+            "description": "Part of kit mc-bld-kr-pcnorae. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "PC방",
+              "코인노래방",
+              "복합상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 PC방·코노 복합상가 (3,6)",
+            "description": "Part of kit mc-bld-kr-pcnorae. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "PC방",
+              "코인노래방",
+              "복합상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 PC방·코노 복합상가 (4,6)",
+            "description": "Part of kit mc-bld-kr-pcnorae. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "PC방",
+              "코인노래방",
+              "복합상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 PC방·코노 복합상가 (5,6)",
+            "description": "Part of kit mc-bld-kr-pcnorae. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "PC방",
+              "코인노래방",
+              "복합상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 PC방·코노 복합상가 (1,7)",
+            "description": "Part of kit mc-bld-kr-pcnorae. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "PC방",
+              "코인노래방",
+              "복합상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 PC방·코노 복합상가 (2,7)",
+            "description": "Part of kit mc-bld-kr-pcnorae. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "PC방",
+              "코인노래방",
+              "복합상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 PC방·코노 복합상가 (3,7)",
+            "description": "Part of kit mc-bld-kr-pcnorae. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "PC방",
+              "코인노래방",
+              "복합상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 PC방·코노 복합상가 (4,7)",
+            "description": "Part of kit mc-bld-kr-pcnorae. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "PC방",
+              "코인노래방",
+              "복합상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 PC방·코노 복합상가 (5,7)",
+            "description": "Part of kit mc-bld-kr-pcnorae. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "PC방",
+              "코인노래방",
+              "복합상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 PC방·코노 복합상가 (1,8)",
+            "description": "Part of kit mc-bld-kr-pcnorae. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "PC방",
+              "코인노래방",
+              "복합상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 PC방·코노 복합상가 (2,8)",
+            "description": "Part of kit mc-bld-kr-pcnorae. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "PC방",
+              "코인노래방",
+              "복합상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 PC방·코노 복합상가 (3,8)",
+            "description": "Part of kit mc-bld-kr-pcnorae. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "PC방",
+              "코인노래방",
+              "복합상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 PC방·코노 복합상가 (4,8)",
+            "description": "Part of kit mc-bld-kr-pcnorae. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "PC방",
+              "코인노래방",
+              "복합상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 PC방·코노 복합상가 (5,8)",
+            "description": "Part of kit mc-bld-kr-pcnorae. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "PC방",
+              "코인노래방",
+              "복합상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 입시학원·스터디카페 빌딩 (1,1)",
+            "description": "Part of kit mc-bld-kr-hagwon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "학원가",
+              "스터디카페",
+              "빌딩"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 입시학원·스터디카페 빌딩 (2,1)",
+            "description": "Part of kit mc-bld-kr-hagwon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "학원가",
+              "스터디카페",
+              "빌딩"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 입시학원·스터디카페 빌딩 (3,1)",
+            "description": "Part of kit mc-bld-kr-hagwon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "학원가",
+              "스터디카페",
+              "빌딩"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 입시학원·스터디카페 빌딩 (4,1)",
+            "description": "Part of kit mc-bld-kr-hagwon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "학원가",
+              "스터디카페",
+              "빌딩"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 입시학원·스터디카페 빌딩 (5,1)",
+            "description": "Part of kit mc-bld-kr-hagwon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "학원가",
+              "스터디카페",
+              "빌딩"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 입시학원·스터디카페 빌딩 (1,2)",
+            "description": "Part of kit mc-bld-kr-hagwon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "학원가",
+              "스터디카페",
+              "빌딩"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 입시학원·스터디카페 빌딩 (2,2)",
+            "description": "Part of kit mc-bld-kr-hagwon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "학원가",
+              "스터디카페",
+              "빌딩"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 입시학원·스터디카페 빌딩 (3,2)",
+            "description": "Part of kit mc-bld-kr-hagwon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "학원가",
+              "스터디카페",
+              "빌딩"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 입시학원·스터디카페 빌딩 (4,2)",
+            "description": "Part of kit mc-bld-kr-hagwon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "학원가",
+              "스터디카페",
+              "빌딩"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 입시학원·스터디카페 빌딩 (5,2)",
+            "description": "Part of kit mc-bld-kr-hagwon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "학원가",
+              "스터디카페",
+              "빌딩"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 입시학원·스터디카페 빌딩 (1,3)",
+            "description": "Part of kit mc-bld-kr-hagwon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "학원가",
+              "스터디카페",
+              "빌딩"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 입시학원·스터디카페 빌딩 (2,3)",
+            "description": "Part of kit mc-bld-kr-hagwon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "학원가",
+              "스터디카페",
+              "빌딩"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 입시학원·스터디카페 빌딩 (3,3)",
+            "description": "Part of kit mc-bld-kr-hagwon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "학원가",
+              "스터디카페",
+              "빌딩"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 입시학원·스터디카페 빌딩 (4,3)",
+            "description": "Part of kit mc-bld-kr-hagwon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "학원가",
+              "스터디카페",
+              "빌딩"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 입시학원·스터디카페 빌딩 (5,3)",
+            "description": "Part of kit mc-bld-kr-hagwon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "학원가",
+              "스터디카페",
+              "빌딩"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 입시학원·스터디카페 빌딩 (1,4)",
+            "description": "Part of kit mc-bld-kr-hagwon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "학원가",
+              "스터디카페",
+              "빌딩"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 입시학원·스터디카페 빌딩 (2,4)",
+            "description": "Part of kit mc-bld-kr-hagwon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "학원가",
+              "스터디카페",
+              "빌딩"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 입시학원·스터디카페 빌딩 (3,4)",
+            "description": "Part of kit mc-bld-kr-hagwon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "학원가",
+              "스터디카페",
+              "빌딩"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 입시학원·스터디카페 빌딩 (4,4)",
+            "description": "Part of kit mc-bld-kr-hagwon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "학원가",
+              "스터디카페",
+              "빌딩"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 입시학원·스터디카페 빌딩 (5,4)",
+            "description": "Part of kit mc-bld-kr-hagwon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "학원가",
+              "스터디카페",
+              "빌딩"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 입시학원·스터디카페 빌딩 (1,5)",
+            "description": "Part of kit mc-bld-kr-hagwon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "학원가",
+              "스터디카페",
+              "빌딩"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 입시학원·스터디카페 빌딩 (2,5)",
+            "description": "Part of kit mc-bld-kr-hagwon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "학원가",
+              "스터디카페",
+              "빌딩"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 입시학원·스터디카페 빌딩 (3,5)",
+            "description": "Part of kit mc-bld-kr-hagwon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "학원가",
+              "스터디카페",
+              "빌딩"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 입시학원·스터디카페 빌딩 (4,5)",
+            "description": "Part of kit mc-bld-kr-hagwon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "학원가",
+              "스터디카페",
+              "빌딩"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 입시학원·스터디카페 빌딩 (5,5)",
+            "description": "Part of kit mc-bld-kr-hagwon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "학원가",
+              "스터디카페",
+              "빌딩"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 입시학원·스터디카페 빌딩 (1,6)",
+            "description": "Part of kit mc-bld-kr-hagwon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "학원가",
+              "스터디카페",
+              "빌딩"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 입시학원·스터디카페 빌딩 (2,6)",
+            "description": "Part of kit mc-bld-kr-hagwon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "학원가",
+              "스터디카페",
+              "빌딩"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 입시학원·스터디카페 빌딩 (3,6)",
+            "description": "Part of kit mc-bld-kr-hagwon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "학원가",
+              "스터디카페",
+              "빌딩"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 입시학원·스터디카페 빌딩 (4,6)",
+            "description": "Part of kit mc-bld-kr-hagwon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "학원가",
+              "스터디카페",
+              "빌딩"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 입시학원·스터디카페 빌딩 (5,6)",
+            "description": "Part of kit mc-bld-kr-hagwon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "학원가",
+              "스터디카페",
+              "빌딩"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 입시학원·스터디카페 빌딩 (1,7)",
+            "description": "Part of kit mc-bld-kr-hagwon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "학원가",
+              "스터디카페",
+              "빌딩"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 입시학원·스터디카페 빌딩 (2,7)",
+            "description": "Part of kit mc-bld-kr-hagwon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "학원가",
+              "스터디카페",
+              "빌딩"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 입시학원·스터디카페 빌딩 (3,7)",
+            "description": "Part of kit mc-bld-kr-hagwon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "학원가",
+              "스터디카페",
+              "빌딩"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 입시학원·스터디카페 빌딩 (4,7)",
+            "description": "Part of kit mc-bld-kr-hagwon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "학원가",
+              "스터디카페",
+              "빌딩"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 입시학원·스터디카페 빌딩 (5,7)",
+            "description": "Part of kit mc-bld-kr-hagwon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "학원가",
+              "스터디카페",
+              "빌딩"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 입시학원·스터디카페 빌딩 (1,8)",
+            "description": "Part of kit mc-bld-kr-hagwon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "학원가",
+              "스터디카페",
+              "빌딩"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 입시학원·스터디카페 빌딩 (2,8)",
+            "description": "Part of kit mc-bld-kr-hagwon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "학원가",
+              "스터디카페",
+              "빌딩"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 입시학원·스터디카페 빌딩 (3,8)",
+            "description": "Part of kit mc-bld-kr-hagwon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "학원가",
+              "스터디카페",
+              "빌딩"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 입시학원·스터디카페 빌딩 (4,8)",
+            "description": "Part of kit mc-bld-kr-hagwon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "학원가",
+              "스터디카페",
+              "빌딩"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 4층 입시학원·스터디카페 빌딩 (5,8)",
+            "description": "Part of kit mc-bld-kr-hagwon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "한국상가",
+              "학원가",
+              "스터디카페",
+              "빌딩"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붕어빵·어묵 포장마차 수레 (1,1)",
+            "description": "Part of kit mc-prop-kr-bungeoppang-cart. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "길거리",
+              "붕어빵",
+              "포장마차"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붕어빵·어묵 포장마차 수레 (2,1)",
+            "description": "Part of kit mc-prop-kr-bungeoppang-cart. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "길거리",
+              "붕어빵",
+              "포장마차"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붕어빵·어묵 포장마차 수레 (3,1)",
+            "description": "Part of kit mc-prop-kr-bungeoppang-cart. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "길거리",
+              "붕어빵",
+              "포장마차"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붕어빵·어묵 포장마차 수레 (1,2)",
+            "description": "Part of kit mc-prop-kr-bungeoppang-cart. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "길거리",
+              "붕어빵",
+              "포장마차"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붕어빵·어묵 포장마차 수레 (2,2)",
+            "description": "Part of kit mc-prop-kr-bungeoppang-cart. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "길거리",
+              "붕어빵",
+              "포장마차"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붕어빵·어묵 포장마차 수레 (3,2)",
+            "description": "Part of kit mc-prop-kr-bungeoppang-cart. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "길거리",
+              "붕어빵",
+              "포장마차"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무인택배함 & 동네 의류수거함 (1,1)",
+            "description": "Part of kit mc-prop-kr-parcel-lockers. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "빌라촌",
+              "무인택배함",
+              "의류수거함"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무인택배함 & 동네 의류수거함 (2,1)",
+            "description": "Part of kit mc-prop-kr-parcel-lockers. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "빌라촌",
+              "무인택배함",
+              "의류수거함"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무인택배함 & 동네 의류수거함 (1,2)",
+            "description": "Part of kit mc-prop-kr-parcel-lockers. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "빌라촌",
+              "무인택배함",
+              "의류수거함"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무인택배함 & 동네 의류수거함 (2,2)",
+            "description": "Part of kit mc-prop-kr-parcel-lockers. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "빌라촌",
+              "무인택배함",
+              "의류수거함"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동네 골목 원목 평상 & 고추화분 (1,1)",
+            "description": "Part of kit mc-prop-kr-pyeongsang. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "골목",
+              "평상",
+              "화분"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동네 골목 원목 평상 & 고추화분 (2,1)",
+            "description": "Part of kit mc-prop-kr-pyeongsang. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "골목",
+              "평상",
+              "화분"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동네 골목 원목 평상 & 고추화분 (3,1)",
+            "description": "Part of kit mc-prop-kr-pyeongsang. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "골목",
+              "평상",
+              "화분"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동네 골목 원목 평상 & 고추화분 (1,2)",
+            "description": "Part of kit mc-prop-kr-pyeongsang. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "골목",
+              "평상",
+              "화분"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동네 골목 원목 평상 & 고추화분 (2,2)",
+            "description": "Part of kit mc-prop-kr-pyeongsang. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "골목",
+              "평상",
+              "화분"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동네 골목 원목 평상 & 고추화분 (3,2)",
+            "description": "Part of kit mc-prop-kr-pyeongsang. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "골목",
+              "평상",
+              "화분"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "배달 오토바이 & 보온통 (1,1)",
+            "description": "Part of kit mc-prop-kr-scooter-delivery. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "거리",
+              "배달오토바이",
+              "스쿠터"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "배달 오토바이 & 보온통 (2,1)",
+            "description": "Part of kit mc-prop-kr-scooter-delivery. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "거리",
+              "배달오토바이",
+              "스쿠터"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "배달 오토바이 & 보온통 (1,2)",
+            "description": "Part of kit mc-prop-kr-scooter-delivery. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "거리",
+              "배달오토바이",
+              "스쿠터"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "배달 오토바이 & 보온통 (2,2)",
+            "description": "Part of kit mc-prop-kr-scooter-delivery. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "거리",
+              "배달오토바이",
+              "스쿠터"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공공자전거 따릉이 거치대 (1,1)",
+            "description": "Part of kit mc-prop-kr-bike-share. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "보도",
+              "따릉이",
+              "자전거"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공공자전거 따릉이 거치대 (2,1)",
+            "description": "Part of kit mc-prop-kr-bike-share. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "보도",
+              "따릉이",
+              "자전거"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공공자전거 따릉이 거치대 (3,1)",
+            "description": "Part of kit mc-prop-kr-bike-share. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "보도",
+              "따릉이",
+              "자전거"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공공자전거 따릉이 거치대 (1,2)",
+            "description": "Part of kit mc-prop-kr-bike-share. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "보도",
+              "따릉이",
+              "자전거"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공공자전거 따릉이 거치대 (2,2)",
+            "description": "Part of kit mc-prop-kr-bike-share. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "보도",
+              "따릉이",
+              "자전거"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공공자전거 따릉이 거치대 (3,2)",
+            "description": "Part of kit mc-prop-kr-bike-share. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "보도",
+              "따릉이",
+              "자전거"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "상가 에어간판 풍선기둥 & 입간판 (1,1)",
+            "description": "Part of kit mc-prop-kr-air-banner-pair. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "상가골목",
+              "에어간판",
+              "입간판"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "상가 에어간판 풍선기둥 & 입간판 (1,2)",
+            "description": "Part of kit mc-prop-kr-air-banner-pair. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "상가골목",
+              "에어간판",
+              "입간판"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "상가 에어간판 풍선기둥 & 입간판 (2,2)",
+            "description": "Part of kit mc-prop-kr-air-banner-pair. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "상가골목",
+              "에어간판",
+              "입간판"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "상가 에어간판 풍선기둥 & 입간판 (1,3)",
+            "description": "Part of kit mc-prop-kr-air-banner-pair. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "상가골목",
+              "에어간판",
+              "입간판"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "상가 에어간판 풍선기둥 & 입간판 (2,3)",
+            "description": "Part of kit mc-prop-kr-air-banner-pair. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "상가골목",
+              "에어간판",
+              "입간판"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          }
+        ],
+        "tileGroups": [],
+        "autotileGroups": [],
+        "structureKits": [
+          {
+            "id": "mc-bld-kr-bunsik",
+            "kind": "section",
+            "name": "한국 2층 분식집·원룸 상가",
+            "width": 4,
+            "height": 6,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  8,
+                  9,
+                  10,
+                  11
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  12,
+                  13,
+                  14,
+                  15
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  16,
+                  17,
+                  18,
+                  19
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  20,
+                  21,
+                  22,
+                  23
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "한국 2층 분식집·원룸 상가 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "한국상가",
+                "분식집",
+                "건물"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 5
+              }
+            }
+          },
+          {
+            "id": "mc-bld-kr-chicken",
+            "kind": "section",
+            "name": "한국 2층 치킨호프·당구장 상가",
+            "width": 4,
+            "height": 6,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  24,
+                  25,
+                  26,
+                  27
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  28,
+                  29,
+                  30,
+                  31
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  32,
+                  33,
+                  34,
+                  35
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  36,
+                  37,
+                  38,
+                  39
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  40,
+                  41,
+                  42,
+                  43
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  44,
+                  45,
+                  46,
+                  47
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "한국 2층 치킨호프·당구장 상가 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "한국상가",
+                "치킨집",
+                "당구장",
+                "건물"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 5
+              }
+            }
+          },
+          {
+            "id": "mc-bld-kr-pharmacy",
+            "kind": "section",
+            "name": "한국 2층 약국·내과의원 상가",
+            "width": 4,
+            "height": 6,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  48,
+                  49,
+                  50,
+                  51
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  52,
+                  53,
+                  54,
+                  55
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  56,
+                  57,
+                  58,
+                  59
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  60,
+                  61,
+                  62,
+                  63
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  64,
+                  65,
+                  66,
+                  67
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  68,
+                  69,
+                  70,
+                  71
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "한국 2층 약국·내과의원 상가 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "한국상가",
+                "약국",
+                "의원",
+                "건물"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 5
+              }
+            }
+          },
+          {
+            "id": "mc-bld-kr-salon",
+            "kind": "section",
+            "name": "한국 2층 미용실·네일샵 상가",
+            "width": 4,
+            "height": 6,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  72,
+                  73,
+                  74,
+                  75
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  76,
+                  77,
+                  78,
+                  79
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  80,
+                  81,
+                  82,
+                  83
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  84,
+                  85,
+                  86,
+                  87
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  88,
+                  89,
+                  90,
+                  91
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  92,
+                  93,
+                  94,
+                  95
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "한국 2층 미용실·네일샵 상가 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "한국상가",
+                "미용실",
+                "네일샵",
+                "건물"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 5
+              }
+            }
+          },
+          {
+            "id": "mc-bld-kr-pcnorae",
+            "kind": "section",
+            "name": "한국 4층 PC방·코노 복합상가",
+            "width": 5,
+            "height": 8,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  96,
+                  97,
+                  98,
+                  99,
+                  100
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  101,
+                  102,
+                  103,
+                  104,
+                  105
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  106,
+                  107,
+                  108,
+                  109,
+                  110
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  111,
+                  112,
+                  113,
+                  114,
+                  115
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  116,
+                  117,
+                  118,
+                  119,
+                  120
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  121,
+                  122,
+                  123,
+                  124,
+                  125
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  126,
+                  127,
+                  128,
+                  129,
+                  130
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  131,
+                  132,
+                  133,
+                  134,
+                  135
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "한국 4층 PC방·코노 복합상가 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "한국상가",
+                "PC방",
+                "코인노래방",
+                "복합상가"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 7
+              }
+            }
+          },
+          {
+            "id": "mc-bld-kr-hagwon",
+            "kind": "section",
+            "name": "한국 4층 입시학원·스터디카페 빌딩",
+            "width": 5,
+            "height": 8,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  136,
+                  137,
+                  138,
+                  139,
+                  140
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  141,
+                  142,
+                  143,
+                  144,
+                  145
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  146,
+                  147,
+                  148,
+                  149,
+                  150
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  151,
+                  152,
+                  153,
+                  154,
+                  155
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  156,
+                  157,
+                  158,
+                  159,
+                  160
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  161,
+                  162,
+                  163,
+                  164,
+                  165
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  166,
+                  167,
+                  168,
+                  169,
+                  170
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  171,
+                  172,
+                  173,
+                  174,
+                  175
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "한국 4층 입시학원·스터디카페 빌딩 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "한국상가",
+                "학원가",
+                "스터디카페",
+                "빌딩"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 7
+              }
+            }
+          },
+          {
+            "id": "mc-prop-kr-bungeoppang-cart",
+            "kind": "section",
+            "name": "붕어빵·어묵 포장마차 수레",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  176,
+                  177,
+                  178
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  179,
+                  180,
+                  181
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "붕어빵·어묵 포장마차 수레 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "길거리",
+                "붕어빵",
+                "포장마차"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mc-prop-kr-parcel-lockers",
+            "kind": "section",
+            "name": "무인택배함 & 동네 의류수거함",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  182,
+                  183
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  184,
+                  185
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "무인택배함 & 동네 의류수거함 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "빌라촌",
+                "무인택배함",
+                "의류수거함"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mc-prop-kr-pyeongsang",
+            "kind": "section",
+            "name": "동네 골목 원목 평상 & 고추화분",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  186,
+                  187,
+                  188
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  189,
+                  190,
+                  191
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "동네 골목 원목 평상 & 고추화분 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "골목",
+                "평상",
+                "화분"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mc-prop-kr-scooter-delivery",
+            "kind": "section",
+            "name": "배달 오토바이 & 보온통",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  192,
+                  193
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  194,
+                  195
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "배달 오토바이 & 보온통 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "거리",
+                "배달오토바이",
+                "스쿠터"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mc-prop-kr-bike-share",
+            "kind": "section",
+            "name": "공공자전거 따릉이 거치대",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  196,
+                  197,
+                  198
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  199,
+                  200,
+                  201
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "공공자전거 따릉이 거치대 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "보도",
+                "따릉이",
+                "자전거"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mc-prop-kr-air-banner-pair",
+            "kind": "section",
+            "name": "상가 에어간판 풍선기둥 & 입간판",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  202,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  203,
+                  204
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  205,
+                  206
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "상가 에어간판 풍선기둥 & 입간판 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "상가골목",
+                "에어간판",
+                "입간판"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "previews": [
+    "b612bc5957baf7c101ff612b44ea0f0514ea43f33c84f9a240f07ad73de1063c"
+  ],
+  "blobs": [
+    {
+      "sha256": "188e078931c4f2940f0fdcda07ee98f7350721b7df83affb0a669c6a5fbf279b",
+      "mime": "image/png",
+      "bytes": 31218
+    },
+    {
+      "sha256": "b612bc5957baf7c101ff612b44ea0f0514ea43f33c84f9a240f07ad73de1063c",
+      "mime": "image/png",
+      "bytes": 36984
+    }
+  ]
+}

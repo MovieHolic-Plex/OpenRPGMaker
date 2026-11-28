@@ -1,0 +1,861 @@
+{
+ "schema": "oprn-object-gate-owner-waiver/1",
+ "id": "owner-ogv2-genres18-2026-11-28",
+ "owner": "전부 다 해",
+ "decidedAt": "2026-11-28",
+ "recordedBy": "Antigravity (gemini-4-carbon) — 사용자 대화 직접 지시 (2026-11-28)",
+ "contexts": [
+  "bundle",
+  "shared"
+ ],
+ "note": "object-gen-v2 저밀도 테마 번들 8종(sf_station·wasteland_ruins·sky_island·prehistoric·steampunk_city·gothic_manor·pirate_isles·atlas_biome_interior) 18키트 편입 (3/4 관문 미통과 — 오너 면제)",
+ "items": [
+  {
+   "pixelSha256": "a3bcb88f3d11fd6bae42f65a524b025013add6d867ac10e1b8be503007b1d23e",
+   "kind": "tall_furniture",
+   "label": "sf_station/sf-ogv2-stasis-pod",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "3020968e76888da7",
+     "49d9654fbc37a8e7",
+     "5e12389e8c5f5ef1",
+     "a609557fc15b15a9",
+     "d872f3b9e312a0db",
+     "f2333b6742dea4c0"
+    ],
+    "24": [
+     "003da9d8b71a1283",
+     "1f92869446884c96",
+     "237af729440e0f7c",
+     "2b7a50e938056626",
+     "2d8fb35a45ec9d51",
+     "320f707106cee9b3",
+     "7340252520e2f9ac",
+     "740e38ff837e8cbb",
+     "8692b09fe216e33d",
+     "9743e67d1cb4d31a",
+     "d875b9398ec5b59c",
+     "e70201b51a6740a0"
+    ],
+    "32": [
+     "06171ed4428eaf07",
+     "2a4de28f77e89b6e",
+     "58fb53d8211832c8",
+     "d28262721e68e487"
+    ],
+    "48": [
+     "79cb8b4155349503",
+     "9e0cd657297cb000",
+     "f33b224acbdb1b19"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "787f6c1ac14e54e16d025f9b0285e02100ae5646d48da8d82c42020f38e92678",
+   "kind": "low_furniture",
+   "label": "sf_station/sf-ogv2-holo-console",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "227c15f90a80ab10",
+     "3de10911b62b1097",
+     "933e0f3494bf44ff",
+     "c95e8cfce400e59d",
+     "f10242156342909d",
+     "fa70faa38650f919"
+    ],
+    "24": [
+     "053540eb00cf37e2",
+     "1a0f6b3f19f3f8d2",
+     "1e64edd9b15de424",
+     "60ab9c3d50303b4f",
+     "6b626101c3fccd0e",
+     "88dc1d67985c9ab1",
+     "b3a1304fafab809c",
+     "cd549277055fa010"
+    ],
+    "32": [
+     "5a9847ca2f157e1a",
+     "7917d0e4a545efbd",
+     "819cb1b857e6f474",
+     "a274fc178233d176",
+     "a358bf0d1f6ae2b4",
+     "d4b5a87a51fa72ed"
+    ],
+    "48": [
+     "6b1e9b633bfd4db1",
+     "aaeb344202eba5a3"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c6c8a4e4810da5e4d813710748f4168145ecaf8f86a65b39200f1b65faf6df44",
+   "kind": "structure",
+   "label": "sf_station/sf-ogv2-reactor-core",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0862edf043edae11",
+     "4004824ee1a41772",
+     "4d423c820e1d50c9",
+     "4f1cad5d9048c961",
+     "5070a5335677f847",
+     "58ac6428b7b094a0",
+     "73e5da942db9b588",
+     "85c7cfa96fcbf5d5",
+     "b35d568dd3cca8a6"
+    ],
+    "24": [
+     "6bf95571f96ee5b9",
+     "714317db4a33291f",
+     "91e7573141d780c6",
+     "b78da1d45e2de9b0"
+    ],
+    "32": [
+     "02fc1ed58a13bc16",
+     "0c344aa4025931e8",
+     "29386f553b72b36d",
+     "303a6540eeff38e9",
+     "36e70bef45770765",
+     "4232e0058e354a1b",
+     "4bf8b3f746ae10f6",
+     "4d8b9ad11eba20ee",
+     "545a864b7b587a92",
+     "5ba47bdf9a7f0d58",
+     "62812957a0183dac",
+     "79bfbf5ad2bf3361",
+     "7fd137ca310a0958",
+     "883384d02d8d37aa",
+     "9552ab0d0f8ca0fd",
+     "a5dd9a58c9b6d3bb",
+     "b244fba66e106c6f",
+     "c2c97dff7d83f4d1",
+     "d16ea90373d56211",
+     "e3f9372730559afa",
+     "e502edf026704d07",
+     "e787249f5488e633",
+     "f85055a13dfdcc11",
+     "f8f57d7c22de8e8f"
+    ],
+    "48": [
+     "671ae03f10a4e2a3"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8409215b86c55e64360e4d4915d9f51581c59def20d7dfa63c4dcdac48184ea6",
+   "kind": "low_furniture",
+   "label": "wasteland_ruins/wl-ogv2-scrap-generator",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "08d476aafa84ce64",
+     "4ada73730104799b",
+     "5db4e66e01904efa",
+     "7ea0864e43241957",
+     "bc587797d842a43c",
+     "c8ab13d8296fb29f",
+     "d2fc424d9d106d54",
+     "f63f8ad0e25f88d1"
+    ],
+    "24": [
+     "7cab5023df640c18",
+     "8b180c8dd2183cf2",
+     "96c52620a1be464f",
+     "d8c340b12c5eb130"
+    ],
+    "32": [
+     "049bac5db3a93b40",
+     "0c4cad263dad24e7",
+     "17cbce69d3da71f7",
+     "236f75dc778c6b10",
+     "455ba8d8d6a10267",
+     "517a749013f63466",
+     "5df9afd222f27b6a",
+     "6a9ae96515071d14",
+     "80f1914573e2ca84",
+     "928648377c40f3bb",
+     "93f23db833ad9473",
+     "9b8c5d68cbb3adeb",
+     "a87201bb1f6ca14e",
+     "a8948c63749e9686",
+     "a98f83362d2bf9ca",
+     "b5809a790b003dfb",
+     "bd64d125cc38bc24",
+     "c6c0df63d675ecf7",
+     "c77555419474310a",
+     "c9e783d3ca44a65c",
+     "d84e20ba025032d0",
+     "ebb0ed1be31198c5",
+     "ec4ea93b07cde0eb"
+    ],
+    "48": [
+     "df994fa099910673"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "45691656f5eac9a06cd388e80d748864d40994aa0d21c689fbdbcc85059e6c1d",
+   "kind": "structure",
+   "label": "sky_island/si-ogv2-aether-waystone",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "3b97fa4abf60131b",
+     "3bc4236213559f28",
+     "3f0db3d41c30f2ac",
+     "50cdf756724a841e",
+     "561f6c39422d2599",
+     "8ac11c7b98b6ad4a",
+     "98e5e818edec917a",
+     "aebe76939c1bbb3a",
+     "b19ac13505499591"
+    ],
+    "24": [
+     "43982c61b29a7591",
+     "a49c6a09fca7113c",
+     "ec2733c1b853f0f6",
+     "f13f82d826a78397"
+    ],
+    "32": [
+     "0d91a799de26c5fe",
+     "0ffb4c9f265efa97",
+     "10e5f7b99775b307",
+     "1916fd26fc0aad1b",
+     "2ceeaca1cf4fe647",
+     "41ffd10baeb7152e",
+     "54290231e9d170e9",
+     "71c537bfe4394383",
+     "77286ccc5ed6f42f",
+     "7ffd7c948e4daeb6",
+     "80370608786d4493",
+     "a6dcbadb13f90024",
+     "b69667704c5cb8e6",
+     "b951513f77b2a81c",
+     "c2b61d0ef569c90d",
+     "c34624e577792a2c",
+     "cb3e569f5f2b9c27",
+     "cc61d6a79e92d8cb",
+     "cd08fe0344ffae0e",
+     "dd8e7c094331a4ee",
+     "e2fed70542d8be18",
+     "e5645a050b83c4c2",
+     "e67383711a4da095",
+     "f9be03221b798d1f"
+    ],
+    "48": [
+     "73518c2dff1cfff8"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "5f2ef2dd7d81df35a8388703fb3a7ca94dfd2cfda6596a471a3bfb42d531a25f",
+   "kind": "structure",
+   "label": "prehistoric/ph-ogv2-mammoth-totem-fire",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "214d4d732139e434",
+     "344ca4ad37c3e524",
+     "5f9f00195899c4b0",
+     "87768bb24a7f2a06",
+     "b816e397827eb611",
+     "df67e34ccc6cecf3",
+     "e8f930f1fd1de8c6",
+     "fe0a59c02379e6bc",
+     "ffd2e6d09e4f5d0f"
+    ],
+    "24": [
+     "3d1accb8dd6f58fd",
+     "72bdde6e6f663d7e",
+     "e22c1d8871ef8eb1",
+     "fd8e0226f6a62083"
+    ],
+    "32": [
+     "04d8f64038f7077a",
+     "17f9e8d6b63a9cff",
+     "1bfc4def4faa26db",
+     "1d420d4854c3bc78",
+     "2165f6bb7ee98c04",
+     "28f9aa7f65d31bb1",
+     "36c85dd11929f01c",
+     "3851bd9a0e28dde3",
+     "42f2dd87a00e3725",
+     "4d0c1a323e224f0b",
+     "5b72d4b6a8415e2a",
+     "5d822e7fc97cb769",
+     "6698829c30a0e8b8",
+     "68875e4dc245e676",
+     "72922c282cd7dfbf",
+     "737b79a5e38bfafd",
+     "738876cc17796a41",
+     "7edfa4a5fdd445f8",
+     "cd7e9799345287bc",
+     "e4bf472dbc7288c2",
+     "eb5f443dc8668c12",
+     "ee1f2f9d3684baa8",
+     "f3c5bd41600cb97a",
+     "fc37d97404bd5357"
+    ],
+    "48": [
+     "58592faf7fad4fb9"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "35de5e604e7bc443853058de1d85b588be188d5f82f4739f0f77cb6a9f85a146",
+   "kind": "structure",
+   "label": "steampunk_city/sp-ogv2-brass-boiler-engine",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "1c0de6d5f98518c8",
+     "4efc6292db0884ac",
+     "717022b834369a4a",
+     "74575b661276b7b6",
+     "78f9a3ea8e4edaa8",
+     "a27f4afcbd8afe6f",
+     "ae9a70e7ee3bf298",
+     "c32ef840b9a54e99",
+     "f7a488ea8478909d"
+    ],
+    "24": [
+     "424bed2acee0d499",
+     "818234d356fa63ca",
+     "b869e94f7617ab0a",
+     "e653d2620094cd68"
+    ],
+    "32": [
+     "0403b7e9ffb13c53",
+     "0521f9855b1d8987",
+     "0f344abf3b142740",
+     "11df78a1099662d1",
+     "25054eb309a6e269",
+     "2e3b5c89d29439a5",
+     "329da895b18cf6b4",
+     "45f848a257b1ddad",
+     "5adbe3f48ea67480",
+     "6869d9d21200d4da",
+     "6c39099f4dd530e6",
+     "6cdd02554e0122f1",
+     "865a9ec88e3bc4c9",
+     "9aa2f046ff41a6d6",
+     "b30b1c3144514d3c",
+     "b4dc265edb67a165",
+     "b942179fd7edc0b8",
+     "d9650cd8b46ff5e2",
+     "dfe4757622633c63",
+     "e4e966bd83084f2b",
+     "e69d2ae147d1fd6f",
+     "e77bec57bf874b3c",
+     "ef71254a51e4e9a0",
+     "f9ab4a9dc211aff2"
+    ],
+    "48": [
+     "c933d1cc738c424d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b8be5e40caf44543f2138f4cf7042224d4151a3d391b0020710c3b99e7bb3b99",
+   "kind": "tall_furniture",
+   "label": "gothic_manor/gm-ogv2-pipe-organ-altar",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "123f45101f99a847",
+     "263edc3d8dfd213b",
+     "3da23ddb06d6b7bb",
+     "53101caa438a307f",
+     "7db19a743e2f463e",
+     "7f36309ee696f0e0",
+     "b5f01aa508213e62",
+     "e0af22215a503b7c",
+     "ee2bc657d3f210af"
+    ],
+    "24": [
+     "2dd26a1a318fd6aa",
+     "b605160733022a11",
+     "bfb3f4d051c41b3a",
+     "e86aa67ab3b66320"
+    ],
+    "32": [
+     "0086a59b94ef5eef",
+     "08fb167ac91d66ce",
+     "11d2de3e9487a19b",
+     "1bb32a65f133013c",
+     "1fd11ce2d91aa693",
+     "2ee2ba8d672f83b7",
+     "3fa949f00180a129",
+     "60b530dbf5046503",
+     "8110b1e90588db03",
+     "87754ec3d9516594",
+     "8e8d6ff4d3dac553",
+     "b4cfb6e3a7a48a27",
+     "be8aa5a446aabc27",
+     "bed7c2644bd97108",
+     "c3ed91a61beb4256",
+     "c5ed6439f868125c",
+     "c5f56e334e88ee2e",
+     "c8beed22246a6ec2",
+     "cc0bcebeaebf4531",
+     "d20644c4fb7d735c",
+     "d2f3fe503ed0ab57",
+     "d406dc3491df9986",
+     "f2963469882724b9",
+     "f87688182487d435"
+    ],
+    "48": [
+     "9331a897f6426d65"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "83e95ad6239a6ae2bf7b15dd3db5ef51f95c4a82af3a1d8a62625845ba5001c5",
+   "kind": "wall_mounted",
+   "label": "gothic_manor/gm-ogv2-gallery-triptych",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0a0fc6888905374d",
+     "79897ca74d14920e",
+     "9a76b72552a88034",
+     "af98f6d5d72c518d",
+     "bef65c2368a32616",
+     "c31af3a52719b6ae"
+    ],
+    "24": [
+     "34d3a0eb7d7b5ba9",
+     "3b26d8acacd9b9bd",
+     "5340b8e6be45636c",
+     "74a0a6fa5ddac875",
+     "8e915d114f587f2a",
+     "dbf04e98984c3f3f",
+     "dfa570a5832a05bc",
+     "ea91b2b59f9c5d92"
+    ],
+    "32": [
+     "662c5648159a1105",
+     "85c0de8102988183",
+     "a4437a4031b1d30e",
+     "b56339367cf9a613",
+     "d31104d526141684",
+     "d88018eaa9e54af4"
+    ],
+    "48": [
+     "36b2cd08b44b153f",
+     "95954a657fa64955"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "7ab064990da3f8c4529ef77783c109531a89144fc92b42907d58e98a8dd71ecc",
+   "kind": "tall_furniture",
+   "label": "gothic_manor/gm-ogv2-gallery-vitrine",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "035cf6f7ceacfbd5",
+     "11d0fa5ceabe4682",
+     "d5e2c7c35ef5e74c",
+     "f275aac25208b8f6",
+     "f66f9fda3c3553b4",
+     "fc207d67606a62d2"
+    ],
+    "24": [
+     "13284113ea15c0d3",
+     "145f2a63415d6c3e",
+     "36a9d8e53ec558e6",
+     "39764f11e4a40ddc",
+     "8be9272d51765142",
+     "965d754b7b126865",
+     "9f327992d7270cf6",
+     "ad034d364d88d5df",
+     "add46369bfa1a685",
+     "d36c88a7bd97148d",
+     "dbcb34803386eab6",
+     "dfb141c0fb76042c"
+    ],
+    "32": [
+     "4b3b4e868c081c45",
+     "6aab73ccc9d4a974",
+     "853782696b4ca1dd",
+     "e9833e9e852d5f40"
+    ],
+    "48": [
+     "1940e658a348753d",
+     "871ae1b6f299ef21",
+     "a73448580b8be7c2"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c41f73b934267730105c58f3e53f6474fe805bc36452bb71acd1d3ac819769d7",
+   "kind": "tall_furniture",
+   "label": "gothic_manor/gm-ogv2-gallery-statue-ropes",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "228010de35bb97b1",
+     "2da6a4b3a09b343e",
+     "4adba49e16c1b0f1",
+     "836908ee1704e755",
+     "9bdc34427fc24fce",
+     "a086466b405351a5",
+     "b068e3126cbf6d69",
+     "d918ca30daeef524",
+     "f03f7d588067b25f"
+    ],
+    "24": [
+     "7810d5380c0265dd",
+     "a8c9f3113f7270eb",
+     "ba3e4d75eff3a0fb",
+     "cb33eb13f3221c3f"
+    ],
+    "32": [
+     "003cb2bed1cffa3b",
+     "054f280b3391c67d",
+     "17bc7cd790b5cc79",
+     "18c43ce0ff7da2b5",
+     "23e4e1062972d95f",
+     "25e233f6e8b9452b",
+     "295062fa6d059941",
+     "3e904e1c4d71b8a0",
+     "445c804fa6ae02de",
+     "569f76afa5a4b720",
+     "598bbc0000406a1d",
+     "5a73f991ae9837c2",
+     "7545f32e3f83ca89",
+     "844168caa25ebe24",
+     "90c4a0f4e0cc7f03",
+     "a1ff5f9ee70dbaa8",
+     "aac5e7c02ef51f85",
+     "bbbe4f77f045139d",
+     "c14e63e0a30be910",
+     "c2e4df733cf2ac98",
+     "cdcce79c3a86742f",
+     "d3e59f65165208ac",
+     "d5a125db4e14076c",
+     "ec5a3d2a14ac68e2"
+    ],
+    "48": [
+     "1df47905e77fc170"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "cc86790a6b4bccaba8ded0d875649cb29d36380378a59d790fca758adb8a0cbd",
+   "kind": "low_furniture",
+   "label": "pirate_isles/pi-ogv2-captain-chart-chest",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0d9844d1d2f6e0f8",
+     "0e64f33551ec5112",
+     "942509b5815dbfd4",
+     "c0392f77b508f29b",
+     "c65770710f7143c9",
+     "fec8e8a4020bc287"
+    ],
+    "24": [
+     "15d0dff8446e18bd",
+     "3c873db176b39ca6",
+     "46eb8491e7ab9f74",
+     "53134645b065ac30",
+     "6972bfd4419a25a7",
+     "93d0a0ce056dff42",
+     "a3bb56d6e84ff428",
+     "e8029166e1493de9"
+    ],
+    "32": [
+     "1a0cd8d78ab669b7",
+     "56bb8a2485b1d5ad",
+     "720d8f7f08180036",
+     "b8e1586e99271ca5",
+     "ee7ace6c9fb40909",
+     "fef408c62afbbcc8"
+    ],
+    "48": [
+     "7582c10f2bbb0745",
+     "c30623a7328bfb30"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "866610a256b6b0c8f5412ad1d626069981220ee98744c02052194ba8388e5fa6",
+   "kind": "container",
+   "label": "atlas_biome_interior/hand-interior:ogv2:shipping-bin",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0fd2730b9ceca05f",
+     "23777add12ab4dc0",
+     "3b5fb0941acfbc2c",
+     "7dc2248926adb714",
+     "b0bf4bd2d489e8a7",
+     "c5eda61ad13b3a8f"
+    ],
+    "24": [
+     "42f4645843263889",
+     "5784faee24e85e2f",
+     "5df089dc82e40051",
+     "69ad280697c5dab0",
+     "9075e4c32960e6b7",
+     "cdc2f064b0b1c548",
+     "e4cadb774fe3a734",
+     "f0623d47c7c00b40"
+    ],
+    "32": [
+     "27a27586628e5a1e",
+     "28acaff865f38a42",
+     "3a1ee8c04ac34f41",
+     "3baf98d039dc1fd9",
+     "5e3c4e1839cb4280",
+     "a045fc1e7637bc23"
+    ],
+    "48": [
+     "463508c2eddd0308",
+     "baa61d726dd447a4"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c4a1439bc3e30e1332a599f36349818dab5411e7fde21a2d668d063e3b015e3a",
+   "kind": "low_furniture",
+   "label": "atlas_biome_interior/hand-interior:ogv2:artisan-kegs",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "02df18632b5dfd6f",
+     "0eb1c46ee5aafe9d",
+     "758e0d91e82b8bea",
+     "a026dd041070238c",
+     "b98261733e77dc8b",
+     "ce82e433d59d1e03"
+    ],
+    "24": [
+     "0a9164b6300c64de",
+     "235e8bd26b89640d",
+     "355448ffd55f23c6",
+     "398a49e2c8383bd1",
+     "7081265e08415214",
+     "8098de1f4a45ec89",
+     "9664773bb6c15293",
+     "b5175b56aec1c23e"
+    ],
+    "32": [
+     "593de5eb64576860",
+     "9a24f16f50bb7124",
+     "c4bd6611bf073aef",
+     "d1b8b643d0c9a0b4",
+     "e2ffdd3a41e2128e",
+     "f7ea9ea628a33acf"
+    ],
+    "48": [
+     "7bcbdd09887c82ba",
+     "f5e59d6bdfc12b52"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4fe79afc6737a36007295a53d2abfef127a5cf551fe24fdafd831a506352626a",
+   "kind": "low_furniture",
+   "label": "atlas_biome_interior/hand-interior:ogv2:cheese-butter-churn",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "5962f0c762ed2fe2",
+     "a327fe9b5ced5a62",
+     "e641aed596de079c",
+     "f1d5129565f169d2"
+    ],
+    "24": [
+     "08b86722a5ab893f",
+     "1152e16ea2c2dcf0",
+     "191faa1a561a6377",
+     "27458d0be590674e",
+     "2be6108f8022dbb7",
+     "2e23cb4cc341e459",
+     "3209042ed59b5e8b",
+     "3f32736b5784447b",
+     "470ff21bec84b690",
+     "54d808291d406519",
+     "64e7bd033c71493c",
+     "651a732308476586",
+     "6cc7f952b2fd6be8",
+     "6d12116f8ec90567",
+     "75a128e2a22576ee",
+     "77990754c2b53ca0",
+     "795d304bd952f962",
+     "8163f30b4b0abee7",
+     "820140375a69b1ba",
+     "93f2306477e8d5e4",
+     "97ca85e49ccf1f84",
+     "c47da747e47f6bcb",
+     "e179acf30ecced42",
+     "fc676ad6bb1f9615"
+    ],
+    "32": [
+     "b1df73e2e205f85b"
+    ],
+    "48": [
+     "259d21ce1df34f2f",
+     "6633dc3b149e7f06",
+     "893946fb5e81ad5a",
+     "927c20b82cbb8860",
+     "e7fdc66e0c83555c",
+     "fe52a97186a90b6e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "538de3e3b557579df21108a58ab021a2e42c6871841599c1e4966642cc0eb6ee",
+   "kind": "low_furniture",
+   "label": "atlas_biome_interior/hand-interior:ogv2:seed-potting-bench",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "5f824c17305ad474",
+     "6bfd387d092c3236",
+     "8c2fb826634b11c8",
+     "8f6a984b4198e2ff",
+     "8fde1af069119587",
+     "a2d86aecc9747c45"
+    ],
+    "24": [
+     "173d869fdfbcefd9",
+     "1c223851873cb1ed",
+     "410b73786bcfd02e",
+     "42dab21e4e3dc1e8",
+     "476f09630e5303c9",
+     "5b8ffbede4584651",
+     "d0fcfdf763f5687d",
+     "fc52922b363e2e2a"
+    ],
+    "32": [
+     "2e0b673ccd4d49ce",
+     "2f3922adf46665b1",
+     "47e0f7adbb8e5336",
+     "5850137c00102b38",
+     "883ba390cf6a1884",
+     "c7b4e9339681481b"
+    ],
+    "48": [
+     "7098b57b5202e8a6",
+     "9aa57115c5e6e4b8"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "78c86275d011b847723e5e91f36d96e8ba9496af19418dd17d74e1625812e513",
+   "kind": "structure",
+   "label": "atlas_biome_interior/hand-interior:ogv2:chicken-coop",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "03d19b782063c700",
+     "56d13d867e39c95a",
+     "5a77d4346297254d",
+     "720f6aa3c1d51154",
+     "7455b97e667df61b",
+     "78d99c139e358e30",
+     "a742f7fc978a0bf1",
+     "dadb00d53529db6e",
+     "e105009931cfca1a"
+    ],
+    "24": [
+     "06e3692ef32bd0e2",
+     "1c32ed36ebe86e3b",
+     "3e3d9d9a649be5b9",
+     "b5fc5a4a0fe2ecc8"
+    ],
+    "32": [
+     "033d7fafc4a76250",
+     "03c9096fa7de25a6",
+     "0bd9be4296ee9c51",
+     "22e81b47a7559f34",
+     "2ad231a38fe9b9bd",
+     "2d6cd29852ebd3d9",
+     "36e75fe5005c4cd3",
+     "4afe44c108ab5fac",
+     "537ce4db8ca90cb3",
+     "54f2dcccbf1993a1",
+     "5d83b8dc66381ddc",
+     "6230f9f02a0b7c91",
+     "71ef89349e929b54",
+     "77ebf196190347f0",
+     "807e34f490e7f451",
+     "85eb46e845ece3fb",
+     "8d0f47cdbd2c1561",
+     "907bc114f9b907ef",
+     "988c50d00d29232d",
+     "ad56380e04ab9530",
+     "d97b6ccb417bfbec",
+     "e6ea4e237a57b3ea",
+     "ea96e5752838bc70",
+     "fbbc536e55d625f8"
+    ],
+    "48": [
+     "6f97ce5bf2f93d93"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f8139411d270763c5db72f41ab7225bc05a723e5447fba2765045886aa1ff1de",
+   "kind": "low_furniture",
+   "label": "atlas_biome_interior/hand-interior:ogv2:hay-trough",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "6eee2ce0be437331",
+     "8f5752dd6758eda6",
+     "9cb471017a4c9660",
+     "c527d788051371b8",
+     "d00f27781fbbb652",
+     "ea5ac6a0017cc211"
+    ],
+    "24": [
+     "15dcb434404bbbe1",
+     "372f06bc2f59ac2e",
+     "76c8ed0f25b3f558",
+     "963cc99a48ca38f3",
+     "a2549efc5ecc52d1",
+     "ba88483e5a71b61a",
+     "e55246a867e06388",
+     "f3632909e38b2ee3"
+    ],
+    "32": [
+     "23e6993a43b569c7",
+     "7a0d1604fd9922d1",
+     "87f5618f6044930e",
+     "98b996209f7fed7b",
+     "d2ab90186fd5f5cc",
+     "e492f95abc7937f8"
+    ],
+    "48": [
+     "13c1a9a102271ccd",
+     "bfb6dc63a56471b5"
+    ]
+   }
+  }
+ ]
+}
