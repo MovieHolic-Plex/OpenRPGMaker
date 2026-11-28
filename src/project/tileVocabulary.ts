@@ -492,7 +492,11 @@ export function resolveMaterialByLabel(
 
   // 그룹 필수였는데 타일 매칭이 단일 타일에만 걸린 경우 — 타일셋의 채울 수 있는 그룹 이름을 한 번 더 대조한다(예: "길" → "버들항 길 포석").
   if (options.requireAutotileGroup) {
-    const groupCandidates = scoredGroupCandidates(tileset, terms).filter((g) => g.score >= 55);
+    const groupCandidates = scoredGroupCandidates(tileset, terms).filter((g) => {
+      if (g.score < 55) return false;
+      const labelNorm = normalizeMaterialQuery(g.label);
+      return Boolean(labelNorm) && terms.some((term) => Boolean(term) && labelNorm.includes(term));
+    });
     groupCandidates.sort((a, b) => b.score - a.score || a.tileId - b.tileId);
     for (const cand of groupCandidates) {
       const group = groupContainingTile(tileset, cand.tileId);

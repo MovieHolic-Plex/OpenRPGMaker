@@ -2637,23 +2637,36 @@ const makeHuntingGround: ToolDefinition = {
       ?? (isActionCombatMap(draft, map) ? { mode: "action" as const, sourceId: "map.actionCombat" }
         : draft.system.genre === "adventure-jrpg" ? { mode: "contact" as const, sourceId: "system.genre" } : undefined);
     const area = parseRect(args.area, "area", map);
-    const spawn = parseFieldSpawn(draft, map, {
-      id: nextFieldSpawnId(map, troopId),
-      troopId,
-      area,
-      ...(args.locationId !== undefined ? { locationId: args.locationId } : {}),
-      ...(args.maxAlive !== undefined ? { maxAlive: args.maxAlive } : {}),
-      ...(args.respawnSec !== undefined ? { respawnSec: args.respawnSec } : {}),
-      chase: args.chase !== false,
-      ...(args.graphic !== undefined ? { graphic: args.graphic } : {}),
-      ...(args.factionId !== undefined ? { factionId: args.factionId } : {}),
-      ...(args.footprint !== undefined ? { footprint: args.footprint } : {}),
-      ...(args.passRows !== undefined ? { passRows: args.passRows } : {}),
-      ...(args.persistKill !== undefined ? { persistKill: args.persistKill } : {}),
-      ...(args.onKillSwitchId !== undefined ? { onKillSwitchId: args.onKillSwitchId } : {}),
-      ...(args.timePhases !== undefined ? { timePhases: args.timePhases } : {}),
-    }, "fieldSpawn");
-    map.fieldSpawns = [...(map.fieldSpawns ?? []), spawn];
+    const rawMaxAlive = args.maxAlive !== undefined ? Math.max(1, Math.trunc(Number(args.maxAlive))) : undefined;
+    map.fieldSpawns = [...(map.fieldSpawns ?? [])];
+    const spawns: NonNullable<typeof map.fieldSpawns> = [];
+    for (let i = 0; i < allTroops.length; i += 1) {
+      const tid = allTroops[i]!;
+      const perMaxAlive = rawMaxAlive !== undefined
+        ? (allTroops.length === 1
+          ? rawMaxAlive
+          : Math.max(1, Math.floor(Math.max(allTroops.length, rawMaxAlive) / allTroops.length) + (i < (Math.max(allTroops.length, rawMaxAlive) % allTroops.length) ? 1 : 0)))
+        : undefined;
+      const s = parseFieldSpawn(draft, map, {
+        id: nextFieldSpawnId(map, tid),
+        troopId: tid,
+        area,
+        ...(args.locationId !== undefined ? { locationId: args.locationId } : {}),
+        ...(perMaxAlive !== undefined ? { maxAlive: perMaxAlive } : {}),
+        ...(args.respawnSec !== undefined ? { respawnSec: args.respawnSec } : {}),
+        chase: args.chase !== false,
+        ...(args.graphic !== undefined ? { graphic: args.graphic } : {}),
+        ...(args.factionId !== undefined ? { factionId: args.factionId } : {}),
+        ...(args.footprint !== undefined ? { footprint: args.footprint } : {}),
+        ...(args.passRows !== undefined ? { passRows: args.passRows } : {}),
+        ...(args.persistKill !== undefined ? { persistKill: args.persistKill } : {}),
+        ...(args.onKillSwitchId !== undefined ? { onKillSwitchId: args.onKillSwitchId } : {}),
+        ...(args.timePhases !== undefined ? { timePhases: args.timePhases } : {}),
+      }, "fieldSpawn");
+      map.fieldSpawns.push(s);
+      spawns.push(s);
+    }
+    const spawn = spawns[0]!;
     const phaseWarnings = spawn.timePhases && !draft.system.timeSystem?.enabled
       ? [`timePhases(${spawn.timePhases.join(",")}) 는 시간 시스템이 켜져야 듣는다. 지금은 늘 나온다 — configure_time_system {enabled:true} 로 켜라.`]
       : [];
@@ -2664,7 +2677,7 @@ const makeHuntingGround: ToolDefinition = {
       delete map.encounterTable;
       return {
         summary: `${map.name} — 보이는 몬스터 배치 (${combat.mode === "action" ? "맵 위 직접 전투" : "접촉 시 전투 화면"})`,
-        data: { mapId: map.id, fieldSpawn: spawn, encounterRate: 0, combatMode: combat.mode, sourceId: combat.sourceId },
+        data: { mapId: map.id, fieldSpawn: spawn, fieldSpawns: spawns, encounterRate: 0, combatMode: combat.mode, sourceId: combat.sourceId },
         ...(phaseWarnings.length ? { warnings: phaseWarnings } : {}),
       };
     }
@@ -2675,8 +2688,8 @@ const makeHuntingGround: ToolDefinition = {
     else delete map.encounterTable;
     const rateNote = applyEncounterRate(map, args.encounterRate, entries.length > 0);
     return {
-      summary: `${map.name} 사냥터 구성 — 스폰 ${spawn.id}, 트룹 ${troopId}, 인카운터 ${entries.length}개${rateNote === undefined ? "" : ` — ${rateNote}`}`,
-      data: { mapId: map.id, fieldSpawn: spawn, encounterTable: entries, encounterRate: map.encounterRate ?? 0 },
+      summary: `${map.name} 사냥터 구성 — 스폰 ${spawns.map((s) => s.id).join(",")}, 트룹 ${allTroops.join(",")}, 인카운터 ${entries.length}개${rateNote === undefined ? "" : ` — ${rateNote}`}`,
+      data: { mapId: map.id, fieldSpawn: spawn, fieldSpawns: spawns, encounterTable: entries, encounterRate: map.encounterRate ?? 0 },
       ...(phaseWarnings.length ? { warnings: phaseWarnings } : {}),
     };
   },

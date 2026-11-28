@@ -46,13 +46,19 @@ const declareStoryFlag: ToolDefinition = {
     required: ["id"],
   },
   run(project, args): ToolExecResult {
-    const action = parseAction(args.action);
+    const normalizedArgs = typeof args.name === "string"
+      ? (() => {
+        const { name, ...rest } = args;
+        return rest.description === undefined ? { ...rest, description: name } : rest;
+      })()
+      : args;
+    const action = parseAction(normalizedArgs.action);
     // 없는 플래그를 update 하면서 kind·description 을 주면 새로 선언하려던 것이다(2026-10-24 v2 스위트 「story flag를 찾을 수 없습니다」).
-    if (action === "update" && args.kind && typeof args.id === "string" && !storyFlagById(project, requiredStoryFlagId(args.id), { includeRetired: true })) return createStoryFlag(project, args);
-    if (action === "update") return updateStoryFlagDescription(project, args);
-    if (action === "rename") return renameStoryFlag(project, args);
-    if (action === "retire") return retireStoryFlag(project, args);
-    return createStoryFlag(project, args);
+    if (action === "update" && normalizedArgs.kind && typeof normalizedArgs.id === "string" && !storyFlagById(project, requiredStoryFlagId(normalizedArgs.id), { includeRetired: true })) return createStoryFlag(project, normalizedArgs);
+    if (action === "update") return updateStoryFlagDescription(project, normalizedArgs);
+    if (action === "rename") return renameStoryFlag(project, normalizedArgs);
+    if (action === "retire") return retireStoryFlag(project, normalizedArgs);
+    return createStoryFlag(project, normalizedArgs);
   },
 };
 

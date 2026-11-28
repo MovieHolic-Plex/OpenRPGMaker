@@ -1178,15 +1178,15 @@ const fillRegion: ToolDefinition = {
     };
     const reshaped = autotile && reshapeView
       ? resolveAutotile(autotile, exit.cells, reshapeView, canReshape) : 0;
-    // 1층을 채운 칸은 2층 장식도 비웠으므로 둘레 2층 장식의 가장자리를 다시 잡는다(2층이 있는 맵만). 영역 잠금 중에는 바깥 칸 번짐을 막는다.
-    if (!lockActive && layerNo === 1 && map.lowerOverlayTiles) {
+    // 1층을 채운 칸은 2층 장식도 비웠으므로 둘레 2층 장식의 가장자리를 다시 잡는다(2층이 있는 맵만). 영역 잠금 중에는 잠금 영역 안 칸만 재계산한다.
+    if (layerNo === 1 && map.lowerOverlayTiles) {
       const overlay = autotileLayerView(map, 2);
-      for (const group of autotileGroupsForTileset(tileset)) shapeAutotileGroupAround(overlay, group, exit.cells);
+      for (const group of autotileGroupsForTileset(tileset)) shapeAutotileGroupAround(overlay, group, exit.cells, inLockRegion);
     }
     // MV 팩 재료는 서로 다른 오토타일끼리 맞닿으면 양쪽이 가장자리를 그린다 — 흙 속 잔디·보도 속 화단의
     // 둘레 흙·보도 칸도 다시 맞춘다. 내장 타일셋은 기존 결과(재료 자신만 재계산)를 그대로 둔다.
-    const neighborsReshaped = !lockActive && (tileset.mvPack || tileset.autotileGroups?.some(candidate=>candidate.id.startsWith('worldmap-brush-')))
-      ? shapeAllAutotileGroupsAround(map, autotileGroupsForTileset(tileset).filter((candidate) => candidate.id !== autotile?.id), exit.cells)
+    const neighborsReshaped = (tileset.mvPack || tileset.autotileGroups?.some(candidate=>candidate.id.startsWith('worldmap-brush-')))
+      ? shapeAllAutotileGroupsAround(map, autotileGroupsForTileset(tileset).filter((candidate) => candidate.id !== autotile?.id), exit.cells, inLockRegion)
       : 0;
     // 3×3 테두리 바닥은 채운 면의 가장자리에 테두리를, 안쪽에 몸통을 둔다(1칸 폭 줄은 몸통 그대로).
     const nine = !autotile ? flatNineSlice(group) : undefined;

@@ -28,7 +28,7 @@ import { userText } from "../request/text";
 import { directV2Turn, fastApplyTurn, noteFastWarnings } from "./fastApply";
 
 const FATAL_FAST_REGION_GAME_IDS: ReadonlySet<string> = new Set([
-  "실행", "엔딩", "전투", "전투 난이도", "이동", "길막", "끊긴 고리", "시작", "잠긴 방",
+  "실행", "엔딩", "전투", "전투 난이도", "전투 세기", "이동", "길막", "끊긴 고리", "시작", "잠긴 방",
 ]);
 
 function isFatalFastRegionProblem(p: import("../judge/finishGate").V2GateProblem): boolean {

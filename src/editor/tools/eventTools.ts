@@ -1067,7 +1067,7 @@ export function resolveEventPlacement(
   // 사람(character)은 걸어 와 말을 걸 수 있어야 한다 — 통행 칸이어도 입구에서 닿지 않는 덤불 주머니면 근처 닿는 칸으로 옮긴다
   // (2026-10-31 이세계 고딩 왕도 근위병). 입구가 없는 새 맵은 판단 보류(npcStandReach 가 null).
   const unreachablePerson = options.kind === "character" && !options.steppable && !(npcStandReach(project, map)?.talkable(x, y) ?? true);
-  const keepRequested = !requestedReserved && !occupiedRequested && !unreachablePerson;
+  const keepRequested = !requestedReserved && !occupiedRequested && !unreachablePerson && inLock(x, y);
   if (keepRequested && isPassable(project, map, x, y)) return { x, y, adjusted: false };
   if (keepRequested && !mustStandOnPassable && passableLanding(project, map, x, y)) return { x, y, adjusted: false };
   const landing = nearestPassableCell(project, map, x, y, 3, options.ignoreEventId, options.reserved);

@@ -292,12 +292,24 @@ const addCompanion: ToolDefinition = {
         ? ({ kind: "removeFollower", all: true } as Command)
         : ({ kind: "removeFollower", name } as Command);
     const join: Command[] = joinParty && who?.kind === "actor" ? [{ kind: "changeParty", actorId: who.actorId, action: "add" } as Command] : [];
+    const beforeLines: string[] = typeof args.dialogue === "string"
+      ? [args.dialogue.trim()].filter(Boolean)
+      : Array.isArray(args.dialogue)
+        ? args.dialogue.filter((l): l is string => typeof l === "string" && l.trim().length > 0)
+        : typeof args.dialogue === "object" && args.dialogue !== null && Array.isArray((args.dialogue as { before?: unknown }).before)
+          ? ((args.dialogue as { before: unknown[] }).before).filter((l): l is string => typeof l === "string" && l.trim().length > 0)
+          : [];
+    const joinedLines: string[] = typeof args.dialogue === "object" && args.dialogue !== null && !Array.isArray(args.dialogue) && Array.isArray((args.dialogue as { joined?: unknown }).joined)
+      ? ((args.dialogue as { joined: unknown[] }).joined).filter((l): l is string => typeof l === "string" && l.trim().length > 0)
+      : [];
+    const beforeCmds: Command[] = beforeLines.map((body) => (name ? { kind: "text", speaker: name, body } : { kind: "text", body }) as Command);
+    const joinedCmds: Command[] = joinedLines.map((body) => ({ kind: "text", body } as Command));
 
     if (existing) {
       const { map, event } = existing;
       const pages = event.pages ?? [];
       const commands = sink ? (sink.commands ??= []) : (event.commands ??= []);
-      commands.push(command, ...join);
+      commands.push(...beforeCmds, command, ...join, ...joinedCmds);
       if (joinParty && sink) commands.push(leaveAfterJoining(draft, event, sink));
       const warnings = action === "add" && !joinParty ? partyJoinWarning(event, who) : [];
       const where = sink
@@ -358,25 +370,13 @@ const addCompanion: ToolDefinition = {
           overlapForbidden: false,
           animationType: "fixedGraphic",
           movement: PASSIVE,
-          commands: [command, ...join, { kind: "setSwitch", switchId, value: true } as Command],
+          commands: [...beforeCmds, command, ...join, ...joinedCmds, { kind: "setSwitch", switchId, value: true } as Command],
         },
       ];
     } else {
       // 합류한 NPC 가 제자리에 남으면 중복 합류로 읽힌다 — 셀프 스위치 페이지로 사라지게 한다.
       const trigger: Trigger = { kind: "action" };
       // 뒤 페이지가 이긴다 — 「합류 후」 페이지가 뒤에 있어야 합류한 사람이 사라진다(앞에 두면 조건 없는 합류 페이지에 영원히 가려졌다).
-      const beforeLines: string[] = typeof args.dialogue === "string"
-        ? [args.dialogue.trim()].filter(Boolean)
-        : Array.isArray(args.dialogue)
-          ? args.dialogue.filter((l): l is string => typeof l === "string" && l.trim().length > 0)
-          : typeof args.dialogue === "object" && args.dialogue !== null && Array.isArray((args.dialogue as { before?: unknown }).before)
-            ? ((args.dialogue as { before: unknown[] }).before).filter((l): l is string => typeof l === "string" && l.trim().length > 0)
-            : [];
-      const joinedLines: string[] = typeof args.dialogue === "object" && args.dialogue !== null && !Array.isArray(args.dialogue) && Array.isArray((args.dialogue as { joined?: unknown }).joined)
-        ? ((args.dialogue as { joined: unknown[] }).joined).filter((l): l is string => typeof l === "string" && l.trim().length > 0)
-        : [];
-      const beforeCmds: Command[] = beforeLines.map((body) => ({ kind: "text", speaker: name, body } as Command));
-      const joinedCmds: Command[] = joinedLines.map((body) => ({ kind: "text", body } as Command));
       pages = [
         {
           id: `${id}_page`,

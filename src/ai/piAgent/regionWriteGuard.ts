@@ -168,9 +168,13 @@ function isAdditiveTilesetExtension(
   const prevGrafts = prevTs.tileGrafts ?? [];
   const nextGrafts = nextTs.tileGrafts ?? [];
   if (nextGrafts.length < prevGrafts.length) return false;
+  const prevByTarget = new Map(prevGrafts.map((g) => [g.targetTile, g]));
   for (const g of prevGrafts) {
     const match = nextGrafts.find((ng) => ng.targetTile === g.targetTile);
     if (!match || !jsonEqual(g, match)) return false;
+  }
+  for (const ng of nextGrafts) {
+    if (!prevByTarget.has(ng.targetTile) && ng.targetTile < prevTs.count) return false;
   }
   return true;
 }

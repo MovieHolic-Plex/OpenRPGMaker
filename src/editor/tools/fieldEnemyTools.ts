@@ -655,8 +655,9 @@ export const FIELD_ENEMY_TOOLS: readonly ToolDefinition[] = [
         throw new ToolError(`정의되지 않은 진영입니다: ${explicitFaction} — set_factions 로 먼저 진영과 태도(서로 -1 이하 = 싸움)를 정하세요. 있는 진영: ${[...declaredFactions].join(', ') || '없음'}`, { code: 'unknown-faction', mapId: map.id });
       }
       const fieldFactionId = explicitFaction ?? (lead?.factionId && declaredFactions.has(lead.factionId) ? lead.factionId : undefined);
+      const eventName = typeof args.name === 'string' && args.name.trim() ? args.name.trim() : undefined;
       const event: GameEvent = {
-        id, x: start.x, y: start.y, trigger: { kind: 'eventTouch' }, commands: [],
+        id, ...(eventName ? { name: eventName } : {}), x: start.x, y: start.y, trigger: { kind: 'eventTouch' }, commands: [],
         pages: fieldEnemyPages({ id, troopId, graphic, clearSwitchId, movement, alert, canEscape, respawnSec, appearSwitchId, vanishSwitchId }),
         ...(fieldFactionId ? { fieldFactionId } : {}),
       };

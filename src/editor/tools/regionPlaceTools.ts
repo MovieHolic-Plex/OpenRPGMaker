@@ -409,30 +409,71 @@ function unburyStartPositionIfNeeded(project: Project, mapId: MapId, region: Rec
   }
 }
 
-function clearRegionUpperObstacles(work: Project, mapId: MapId, region: Rect): Project {
+function clearCellsUpperObstacles(
+  work: Project,
+  mapId: MapId,
+  region: Rect,
+  targetRect: Rect = region,
+  extraCells: readonly { x: number; y: number }[] = [],
+): Project {
   const cleared = forkProject(work);
   const map = requireMap(cleared, mapId);
   const locked = new Set<number>(map.terrainDesign?.lockedCells ?? []);
   const occupiedEvents = new Set(map.events.map((ev) => `${ev.x},${ev.y}`));
-  for (let y = region.y; y < region.y + region.height; y += 1) {
-    for (let x = region.x; x < region.x + region.width; x += 1) {
-      const idx = y * map.width + x;
-      if (locked.has(idx) || occupiedEvents.has(`${x},${y}`)) continue;
-      map.upperTiles[idx] = -1;
-      if (map.upperOverlayTiles) map.upperOverlayTiles[idx] = -1;
-      if (map.upperTileStacks) delete map.upperTileStacks[idx];
-      if (map.shadowBits) map.shadowBits[idx] = 0;
+  const targetCells = new Set<string>();
+  for (let y = targetRect.y; y < targetRect.y + targetRect.height; y += 1) {
+    for (let x = targetRect.x; x < targetRect.x + targetRect.width; x += 1) {
+      if (inside(region, x, y)) targetCells.add(`${x},${y}`);
+    }
+  }
+  for (const c of extraCells) {
+    if (inside(region, c.x, c.y)) targetCells.add(`${c.x},${c.y}`);
+  }
+  const protectedCells = new Set<string>();
+  for (const r of map.layoutPlan?.regions ?? []) {
+    if (r.role !== "house") continue;
+    for (let y = Math.max(0, r.y - 1); y < Math.min(map.height, r.y + r.h); y += 1) {
+      for (let x = Math.max(0, r.x); x < Math.min(map.width, r.x + r.w); x += 1) {
+        protectedCells.add(`${x},${y}`);
+      }
     }
   }
   if (map.structurePlacements?.length) {
     map.structurePlacements = map.structurePlacements.filter((sp) => {
       const sx = (sp as { x?: number }).x ?? 0;
       const sy = (sp as { y?: number }).y ?? 0;
-      const sw = (sp as { width?: number }).width ?? 1;
-      const sh = (sp as { height?: number }).height ?? 1;
-      const overlaps = sx < region.x + region.width && sx + sw > region.x && sy < region.y + region.height && sy + sh > region.y;
-      return !overlaps;
+      const sw = (sp as { w?: number; width?: number }).w ?? (sp as { width?: number }).width ?? 1;
+      const sh = (sp as { h?: number; height?: number }).h ?? (sp as { height?: number }).height ?? 1;
+      let whollyCleared = true;
+      for (let y = sy; y < sy + sh && whollyCleared; y += 1) {
+        for (let x = sx; x < sx + sw; x += 1) {
+          const idx = y * map.width + x;
+          if (!targetCells.has(`${x},${y}`) || locked.has(idx) || occupiedEvents.has(`${x},${y}`)) {
+            whollyCleared = false;
+            break;
+          }
+        }
+      }
+      if (!whollyCleared) {
+        for (let y = sy; y < sy + sh; y += 1) {
+          for (let x = sx; x < sx + sw; x += 1) protectedCells.add(`${x},${y}`);
+        }
+        return true;
+      }
+      return false;
     });
+  }
+  for (const key of targetCells) {
+    if (occupiedEvents.has(key) || protectedCells.has(key)) continue;
+    const [xs, ys] = key.split(",");
+    const x = Number(xs);
+    const y = Number(ys);
+    const idx = y * map.width + x;
+    if (locked.has(idx)) continue;
+    map.upperTiles[idx] = -1;
+    if (map.upperOverlayTiles) map.upperOverlayTiles[idx] = -1;
+    if (map.upperTileStacks) delete map.upperTileStacks[idx];
+    if (map.shadowBits) map.shadowBits[idx] = 0;
   }
   return cleared;
 }
@@ -481,6 +522,7 @@ function placeKitExterior(work: Project, mapId: MapId, region: Rect, kitIds: rea
       y: front.y - 1 - kit.door.dy,
     };
     if (origin.y < region.y) { failures.push(`${kit.id}: 영역 위로 넘친다`); continue; }
+    if (origin.y + kit.height - 1 > region.y + region.height - 1) { failures.push(`${kit.id}: 영역 아래로 넘친다`); continue; }
     const trial = forkProject(work);
     try {
       callTool(trial, "stamp_object", { objectId: `kit:${tilesetId}/${kit.id}`, mapId, x: origin.x, y: origin.y });
@@ -608,9 +650,37 @@ function placeExterior(work: Project, mapId: MapId, region: Rect, recipe: Pick<B
   const failures: string[] = [];
   const direct = placeExteriorOnce(work, mapId, region, recipe, failures);
   if (direct) return direct;
-  // 영역 안에 나무·덤불·상단 소품이 있어 건물 앉히기가 막혔다면 상단 소품만 걷어 내고 한 번 더 시도한다.
-  const cleared = placeExteriorOnce(clearRegionUpperObstacles(work, mapId, region), mapId, region, recipe, failures);
-  if (cleared) return cleared;
+  // 영역 안에 나무·덤불·상단 소품이 있어 건물 앉히기가 막혔다면, 먼저 놓일 건물 발자국을 찾은 뒤 그 자리의 상단 소품만 걷어 내고 앉힌다.
+  const probe = placeExteriorOnce(clearCellsUpperObstacles(work, mapId, region), mapId, region, recipe, failures);
+  if (probe) {
+    const narrowRecipe = recipe.kits?.length && recipe.kits.includes(probe.exterior.how)
+      ? { ...recipe, kits: [probe.exterior.how] }
+      : recipe;
+    const narrow = placeExteriorOnce(
+      clearCellsUpperObstacles(work, mapId, region, probe.exterior.box, [probe.exterior.front]),
+      mapId,
+      region,
+      narrowRecipe,
+      [],
+    );
+    if (narrow) return narrow;
+    const minX = Math.max(region.x, probe.exterior.box.x - 1);
+    const minY = Math.max(region.y, probe.exterior.box.y - 1);
+    const paddedBox: Rect = {
+      x: minX,
+      y: minY,
+      width: Math.min(region.x + region.width, probe.exterior.box.x + probe.exterior.box.width + 1) - minX,
+      height: Math.min(region.y + region.height, probe.exterior.box.y + probe.exterior.box.height + 1) - minY,
+    };
+    const padded = placeExteriorOnce(
+      clearCellsUpperObstacles(work, mapId, region, paddedBox, [probe.exterior.front]),
+      mapId,
+      region,
+      narrowRecipe,
+      [],
+    );
+    return padded ?? probe;
+  }
   throw new ToolError(
     `영역 (${region.x},${region.y}) ${region.width}×${region.height} 안에 외관과 문 앞 칸이 함께 서는 건물 자리가 없다 — 영역을 더 넓게(가로 7·세로 8 이상) 잡거나 평평한 빈 땅을 고른다.${failures.length ? ` 시도: ${failures.slice(0, 3).join(" / ")}` : ""}`,
     { code: "region-too-small", mapId },

@@ -174,6 +174,10 @@ function canonicalizeBattleCommand(command: RecordValue): string | undefined {
     command.branchOnResult = true;
     fixes.push("battleProcessing 에 결과 분기가 있어 branchOnResult:true 를 채웠습니다.");
   }
+  if (command.canLose === undefined && Array.isArray(command.defeatBranch) && command.defeatBranch.length > 0) {
+    command.canLose = true;
+    fixes.push("battleProcessing 에 패배 분기(defeatBranch)가 있어 canLose:true 를 채웠습니다.");
+  }
   const filled = (Object.keys(BATTLE_FLAG_DEFAULTS) as (keyof typeof BATTLE_FLAG_DEFAULTS)[]).filter(key => command[key] === undefined);
   for (const key of filled) command[key] = BATTLE_FLAG_DEFAULTS[key];
   if (filled.length > 0) fixes.push(`battleProcessing 에 빠진 ${filled.map(key => `${key}:${BATTLE_FLAG_DEFAULTS[key]}`).join(", ")} 기본값을 채웠습니다.`);
