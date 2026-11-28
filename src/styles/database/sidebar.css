@@ -1,7 +1,10 @@
 /* ============================================================================
-   DB 사이드바 — Database Studio (2026-08)
+   DB 사이드바 — Database Studio (2026-11 단일 통합 레일 · 반응형 4모드)
    .database-modal-backdrop 하위에만 스코프. --db-studio-* 토큰 소비.
-   Labeled rail from 800px, compact icon rail below.
+   1) 넓은 창(>=798px): 196px 단일 통합 레일 (수동 토글 시 52px 아이콘 레일)
+   2) 중간 창(600~797px): 56px 중앙 정렬 아이콘 레일
+   3) 휴대 폭(<=599px): 상단 1줄 스위처 바 + 2열 바텀 시트
+   4) 사이드 도크(.is-docked): 모든 해상도에서 48px 중앙 정렬 아이콘 레일
    ========================================================================= */
 
 /* container for width query — window itself becomes container */
@@ -20,15 +23,15 @@
 /* ---- sidebar shell ---------------------------------------------------- */
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-tabs {
-  background: var(--db-studio-surface, var(--db-light-bg-surface, #FFFFFF));
+  background: var(--db-studio-surface);
   border-bottom: none;
-  border-right: 1px solid var(--db-studio-border-default, rgba(15,23,42,.10));
+  border-right: 1px solid var(--db-studio-border-default);
   box-shadow: none;
   box-sizing: border-box;
   display: flex;
-  flex: 0 0 220px;
+  flex: 0 0 196px;
   flex-direction: column;
-  gap: 2px;
+  gap: 1px;
   height: auto;
   margin: 0;
   max-height: none;
@@ -36,19 +39,33 @@
   min-width: 0;
   overflow-x: hidden;
   overflow-y: auto;
-  padding: 8px 8px 12px;
+  padding: 0 10px 12px;
   position: relative;
-  width: 220px;
+  width: 196px;
   scrollbar-gutter: stable;
-  /* 고정된 접기 버튼(34px)·탭 검색(40px)·구획 머리 아래로 활성 탭을 드러낸다 — scrollIntoView(nearest)가
-     위로 올릴 때 행이 고정 머리 밑에 숨지 않게. */
-  scroll-padding-top: 108px;
+  /* 상단 고정 영역(78px) + 고정 구획 머리(34px) 아래로 활성 탭을 드러낸다. */
+  scroll-padding-top: 112px;
   scroll-padding-bottom: 12px;
-  /* ‘모든 자료’를 펼치면 사이드바 내용이 200px 냘게 넘치는데, 오버레이 스크롤바는
-     스크롤 전에 보이지 않아 마지막 항목이 그냥 쟘린 듯이 끝났다 — 스크롤바를 상시
-     노출해 더 내릴 수 있다는 것을 알린다. */
   scrollbar-width: thin;
-  scrollbar-color: var(--db-studio-border-default, rgba(15, 23, 42, 0.24)) transparent;
+  scrollbar-color: var(--db-studio-border-default) transparent;
+}
+
+/* 상단 고정 컨트롤(메뉴 접기 + 탭 검색) 뒤를 덮는 불투명 배경판.
+   box-shadow 확산 핵을 쓰면 아래 검색창 테두리·포커스 링을 잘라먹거나 포커스 시 가림막이
+   사라져 스크롤 행이 비치므로, 의사 요소 판 하나로 깔끔하게 가린다(DOM 직계 자식 계약 불변). */
+.database-modal-backdrop .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-tabs::before {
+  background: var(--db-studio-surface);
+  border-bottom: 1px solid var(--db-studio-border-subtle);
+  box-sizing: border-box;
+  content: "";
+  display: block;
+  flex: 0 0 78px;
+  height: 78px;
+  margin: 0 -10px -79px;
+  pointer-events: none;
+  position: sticky;
+  top: 0;
+  z-index: 2;
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body > .db-body.db-shared-workspace {
@@ -93,110 +110,6 @@
   overflow: hidden !important;
 }
 
-/* 800px 이상 모달의 기본 단일 통합 레일은 196px(접히면 52px). 좁은 창(799px 이하)은 56px 아이콘 레일. */
-@container db-modal (min-width: 800px) {
-  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body:not([data-rail-collapsed="1"]) > .db-tabs {
-    flex: 0 0 196px !important;
-    width: 196px !important;
-  }
-}
-
-.database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body:not([data-rail-collapsed="1"]) > .db-tabs > .db-tab {
-  /* font 단축을 쓰지 않는다 — !important 단축은 font-weight 도 강제해 활성 행의 600 이 진다.
-     글꼴은 .db-tab 기본 규칙의 var(--font-ui) 를 그대로 받는다. */
-  font-size: 13px !important;
-  line-height: 1.4 !important;
-  /* 한 줄은 32px, 긴 라벨은 줄 수에 맞춰 늘어난다. */
-  height: auto !important;
-  min-height: 32px;
-  justify-content: flex-start !important;
-  margin: 0 !important;
-  padding: 4px 10px !important;
-  width: 100% !important;
-}
-
-/* 글자색·굵기는 강제하지 않는다 — 활성 행(.db-tab.active)의 인디고·600 이 이겨야 한다. */
-.database-modal-backdrop .database-modal-window:has(.db-shared-workspace) .db-tabs > .db-tab:not(.active) {
-  color: var(--db-studio-text-2, var(--text-2));
-  font-weight: 500;
-}
-
-/* 아이콘은 모든 폭에서 라벨과 함께 남는다. 접힌 56px 레일은 라벨만 사라진
-   같은 디자인이 되고, 220px 라벨 레일도 한글 텍스트 벽이 되지 않는다. */
-@container db-modal (min-width: 800px) {
-  .database-modal-backdrop .database-modal-window:has(.db-shared-workspace) .db-tabs > .db-tab > .db-tab-icon {
-    opacity: 0.72;
-  }
-}
-
-/* 위 컨테이너 쿼리의 미디어 폴백 — 둘이 같은 값을 내야 한다. 예전에는 이 쪽만
-   글리프를 죽이고 있어서 컨테이너 쿼리를 고쳐도 데스크톱 아이콘이 살아나지 않았다. */
-@media (min-width: 800px) {
-  .database-modal-backdrop .database-modal-window:has(.db-shared-workspace) .db-tabs > .db-tab > .db-tab-icon {
-    opacity: 0.72;
-  }
-}
-
-/* Collapsed icon rail: center the glyph in a fixed-size target. */
-@container db-modal (max-width: 799px) {
-  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .db-tabs > .db-tab {
-    color: transparent !important;
-    font-size: 0 !important;
-    gap: 0;
-    height: 40px !important;
-    justify-content: center !important;
-    max-width: 40px !important;
-    padding: 0 !important;
-    width: 40px !important;
-  }
-  .database-modal-backdrop .database-modal-window:has(.db-shared-workspace) .db-tabs > .db-tab > .db-tab-icon {
-    height: 20px;
-    opacity: 1;
-    width: 20px;
-  }
-  .database-modal-backdrop .database-modal-window:has(.db-shared-workspace) .db-tabs > .db-tab[data-count]::after {
-    display: none !important;
-  }
-}
-
-@media (max-width: 799px) {
-  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .db-tabs > .db-tab {
-    color: transparent !important;
-    font-size: 0 !important;
-    gap: 0;
-    height: 40px !important;
-    justify-content: center !important;
-    max-width: 40px !important;
-    padding: 0 !important;
-    width: 40px !important;
-  }
-  .database-modal-backdrop .database-modal-window:has(.db-shared-workspace) .db-tabs > .db-tab > .db-tab-icon {
-    height: 20px;
-    opacity: 1;
-    width: 20px;
-  }
-  .database-modal-backdrop .database-modal-window:has(.db-shared-workspace) .db-tabs > .db-tab[data-count]::after {
-    display: none !important;
-  }
-}
-
-/* 좁은 창의 아이콘 레일은 한 줄·세로 스크롤이다 — tabs-a 의 620px 이하 flex-wrap:wrap 이 아이콘을 두 줄로 세웠다. */
-@container db-modal (max-width: 799px) {
-  .database-modal-backdrop .database-modal-window:has(.db-shared-workspace) .db-tabs {
-    flex: 0 0 56px !important;
-    flex-wrap: nowrap;
-    width: 56px !important;
-  }
-}
-
-@media (max-width: 799px) {
-  .database-modal-backdrop .database-modal-window:has(.db-shared-workspace) .db-tabs {
-    flex: 0 0 56px !important;
-    flex-wrap: nowrap;
-    width: 56px !important;
-  }
-}
-
 .database-modal-backdrop .database-modal-window:has(.db-shared-workspace) .database-modal-footer {
   box-sizing: border-box;
   flex: 0 0 52px !important;
@@ -206,7 +119,7 @@
 }
 
 /* 확인 줄은 푸터 버튼과 같은 52px 줄에 있으면 폭이 0으로 줄고 선택지가 잘린다.
-   그때 닫기는 화면상 아무 일도 안 한 것처럼 보인다. 프롬프트가 있을 때만 줄을 늘린다. */
+   프롬프트가 있을 때만 줄을 늘린다. */
 .database-modal-backdrop .database-modal-window:has(.db-shared-workspace) .database-modal-footer:has(.database-modal-dirty-prompt) {
   align-items: stretch;
   flex: 0 0 auto !important;
@@ -222,30 +135,47 @@
   order: -1;
 }
 
-/* container query wins when supported; media fallback below */
-@container db-modal (max-width: 799px) {
-  .database-modal-backdrop .database-modal-window .database-modal-body .db-tabs {
-    flex: 0 0 56px;
-    width: 56px;
-    padding: 8px 6px 12px;
-    align-items: center;
-    gap: 4px;
+/* ---- 넓은 창(>=798px, 800px 창에서 1px 좌우 테두리 제외 폭) 기본 단일 통합 레일 ---- */
+@container db-modal (min-width: 798px) {
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body:not([data-rail-collapsed="1"]) > .db-tabs {
+    align-items: stretch;
+    flex: 0 0 196px !important;
+    padding: 0 10px 12px;
+    width: 196px !important;
+  }
+
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body:not([data-rail-collapsed="1"]) > .db-tabs > .db-tab {
+    /* font 단축을 쓰지 않는다 — !important 단축은 font-weight 도 강제해 활성 행의 600 이 진다. */
+    font-size: 13px !important;
+    height: auto !important;
+    justify-content: flex-start !important;
+    line-height: 1.4 !important;
+    margin: 0 !important;
+    min-height: 32px;
+    padding: 4px 10px !important;
+    width: 100% !important;
+  }
+
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body:not([data-rail-collapsed="1"]) > .db-tabs > .db-tab-search {
+    background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='%2394A3B8' stroke-width='1.6'%3E%3Ccircle cx='7' cy='7' r='4.2'/%3E%3Cpath d='M10.2 10.2 14 14'/%3E%3C/svg%3E");
+    background-position: 10px center;
+    background-repeat: no-repeat;
+    background-size: 14px 14px;
+    padding-left: 30px;
+  }
+
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .db-tabs > .db-tab > .db-tab-icon {
+    opacity: 0.76;
   }
 }
 
-@media (max-width: 799px) {
-  .database-modal-backdrop .database-modal-window .database-modal-body .db-tabs {
-    flex: 0 0 56px;
-    width: 56px;
-    padding: 8px 6px 12px;
-    align-items: center;
-    gap: 4px;
-  }
+/* 글자색·굵기는 강제하지 않는다 — 활성 행(.db-tab.active)의 액센트·600 이 이겨야 한다. */
+.database-modal-backdrop .database-modal-window:has(.db-shared-workspace) .db-tabs > .db-tab:not(.active) {
+  color: var(--db-studio-text-2, var(--text-2));
+  font-weight: 500;
 }
 
-/* 빈 항목 다이어트: 레코드가 0개인 탭은 시선을 덜 가져가도록 낮춘다.
-   초보 내비의 '모든 자료'에는 0개 탭이 11개나 들어 있어, 데이터가 있는 탭과 같은
-   무게로 보이면 볼 것이 있는 탭이 묻힌다. 탐색과 클릭은 그대로 가능하다. */
+/* 빈 항목 다이어트: 레코드가 0개인 탭은 시선을 덜 가져가도록 낮춘다. */
 .database-modal-backdrop .database-modal-window .database-modal-body .db-tab[data-count="0"] {
   opacity: 0.5;
 }
@@ -261,42 +191,23 @@
 .database-modal-backdrop .database-modal-window .database-modal-body .db-tab-group {
   align-items: center;
   align-self: stretch;
-  background: var(--db-studio-surface, #FFFFFF);
+  background: var(--db-studio-surface);
   box-sizing: border-box;
-  width: 100%;
-  cursor: pointer;
+  cursor: default;
   display: flex;
+  margin: 0;
   position: sticky;
   text-align: left;
-  /* 상단 접기 버튼(34px) + 탭 검색(40px) 밑에 붙는다. */
-  top: 74px;
-  z-index: 1;
-  margin: 0;
+  /* 상단 고정 영역(78px) 바로 아래에 붙는다. */
+  top: 78px;
   white-space: normal;
+  width: 100%;
+  z-index: 1;
 }
 
-.database-modal-backdrop .database-modal-window .database-modal-body .db-tab-group:first-of-type {
-  padding-top: 4px;
-}
-
-@container db-modal (max-width: 799px) {
-  .database-modal-backdrop .database-modal-window .database-modal-body .db-tab-group {
-    display: none;
-  }
-}
-
-@media (max-width: 799px) {
-  .database-modal-backdrop .database-modal-window .database-modal-body .db-tab-group {
-    display: none;
-  }
-}
-
-
-/* 그룹 머리는 구획 제목이다(2026-09-24 개선안 C) — 모든 그룹이 늘 펼쳐져 있으므로 셰브론·합계
-   배지가 없다. 합계는 단위가 다른 것을 더한 수였다(맵 716 = 타일 27 + 오브젝트 549 + …).
-   숨은 빈 탭이 있을 때만 누를 거리가 있으므로 그때만 포인터를 준다. */
-.database-modal-backdrop .database-modal-window .database-modal-body .db-tab-group {
-  cursor: default;
+.database-modal-backdrop .database-modal-window .database-modal-body .db-tabs > .db-tab-group ~ .db-tab-group {
+  border-top: 1px solid var(--db-studio-border-subtle);
+  margin-top: 6px;
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-tab-group[aria-expanded="false"] {
@@ -307,12 +218,62 @@
   color: var(--db-studio-text-2, var(--text-2));
 }
 
+.database-modal-backdrop .database-modal-window .database-modal-body .db-tab-group-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ---- 단일 통합 레일 접기 버튼 (2026-11-28, 안 B) -------------------------- */
+.database-modal-backdrop .database-modal-window .database-modal-body button.db-rail-collapse-btn {
+  align-items: center;
+  background: var(--db-studio-surface);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  box-shadow: none;
+  color: var(--db-studio-text-3);
+  cursor: pointer;
+  display: inline-flex;
+  flex: 0 0 auto;
+  font: 600 11.5px/1 var(--font-ui);
+  gap: 6px;
+  height: 26px;
+  justify-content: flex-start;
+  margin: 8px 0 4px;
+  padding: 0 8px;
+  position: sticky;
+  top: 8px;
+  width: 100%;
+  z-index: 3;
+}
+
+.database-modal-backdrop .database-modal-window .database-modal-body button.db-rail-collapse-btn:hover,
+.database-modal-backdrop .database-modal-window .database-modal-body button.db-rail-collapse-btn:active {
+  background: var(--db-studio-inset);
+  border-color: var(--db-studio-border-subtle);
+  color: var(--db-studio-text-1);
+}
+
+.database-modal-backdrop .database-modal-window .database-modal-body button.db-rail-collapse-btn:focus-visible {
+  outline: 2px solid var(--db-studio-accent);
+  outline-offset: 1px;
+}
+
+.database-modal-backdrop .database-modal-window .database-modal-body .db-rail-collapse-icon {
+  font-size: 13px;
+  line-height: 1;
+}
+
+.database-modal-backdrop .database-modal-window .database-modal-body .db-rail-collapse-label {
+  white-space: nowrap;
+}
+
 /* ---- search field — readable ----------------------------------------- */
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-tab-search {
-  background: var(--db-studio-inset, #F1F5F9);
-  border: 1px solid var(--db-studio-border-default, rgba(15,23,42,.10));
+  background-color: var(--db-studio-inset);
+  border: 1px solid var(--db-studio-border-default);
   border-radius: 6px;
+  box-shadow: none;
   box-sizing: border-box;
   color: var(--db-studio-text-1, var(--text-1));
   flex: 0 0 auto;
@@ -320,14 +281,12 @@
   height: 32px;
   margin: 0 0 8px;
   padding: 0 10px;
-  width: 100%;
-  text-align: left;
-  /* 레일이 넘쳐 아래 탭으로 스크롤해도 검색 칸이 상단 접기 버튼 아래에 고정된다.
-     그림자는 칸 둘레의 여백을 레일 바탕으로 덮어 밑으로 지나가는 행이 비치지 않게 한다. */
   position: sticky;
-  top: 34px;
-  z-index: 2;
-  box-shadow: 0 0 0 8px var(--db-studio-surface, #FFFFFF);
+  text-align: left;
+  /* 접기 버튼(8 + 26 + 4 + 1 = 39px) 바로 아래에 고정된다. */
+  top: 39px;
+  width: 100%;
+  z-index: 3;
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-tab-search::placeholder {
@@ -336,23 +295,33 @@
   opacity: 1;
 }
 
-/* 탭 검색 무결과 안내. 사이드바가 통째로 빈 공백이 되던 자리를 채운다. */
+.database-modal-backdrop .database-modal-window .database-modal-body .db-tab-search:focus {
+  border-color: var(--db-studio-accent, var(--accent));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 18%, transparent);
+  outline: none;
+}
+
+.database-modal-backdrop .database-modal-window .database-modal-body .db-tab-search:focus-visible {
+  outline: 2px solid var(--db-studio-accent, var(--accent));
+  outline-offset: 1px;
+}
+
+/* 탭 검색 무결과 안내. */
 .database-modal-backdrop .database-modal-window .database-modal-body .db-tab-search-empty {
   color: var(--db-studio-text-2);
   font: 400 12px/1.5 var(--font-ui);
-  margin: 4px 2px 0;
+  margin: 6px 4px 0;
 }
 
-/* 길찾기 (2026-10-17) — 레일 맨 위 「최근」 줄과 검색 결과의 「구획 바로가기」 행.
-   둘 다 `.db-tab` 이 아니다(탭 버튼 계약 밖). 탭보다 낮은 목소리로, 눌린 상태는 탭과 같은 인디고. */
+/* 길찾기 (2026-10-17) — 레일 맨 위 「최근」 줄과 검색 결과의 「구획 바로가기」 행. */
 .database-modal-backdrop .database-modal-window .database-modal-body .db-recent-tabs {
   align-items: center;
   display: flex;
   flex: 0 0 auto;
   flex-wrap: wrap;
   gap: 4px;
-  margin: 2px 0 4px;
-  padding: 0 4px;
+  margin: 4px 0 4px;
+  padding: 0 2px;
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-recent-tabs[hidden],
@@ -366,7 +335,7 @@
   margin-right: 2px;
 }
 
-.database-modal-backdrop .database-modal-window .database-modal-body .db-recent-tab {
+.database-modal-backdrop .database-modal-window .database-modal-body button.db-recent-tab {
   background: var(--db-studio-inset);
   border: 1px solid transparent;
   border-radius: 999px;
@@ -379,14 +348,17 @@
   white-space: normal;
 }
 
-.database-modal-backdrop .database-modal-window .database-modal-body .db-recent-tab:hover,
-.database-modal-backdrop .database-modal-window .database-modal-body .db-search-dest:hover {
+.database-modal-backdrop .database-modal-window .database-modal-body button.db-recent-tab:hover,
+.database-modal-backdrop .database-modal-window .database-modal-body button.db-recent-tab:active,
+.database-modal-backdrop .database-modal-window .database-modal-body button.db-search-dest:hover,
+.database-modal-backdrop .database-modal-window .database-modal-body button.db-search-dest:active {
   background: var(--db-studio-accent-soft, var(--db-studio-inset));
+  border-color: transparent;
   color: var(--db-studio-accent-text, var(--db-studio-text-1));
 }
 
-.database-modal-backdrop .database-modal-window .database-modal-body .db-recent-tab:focus-visible,
-.database-modal-backdrop .database-modal-window .database-modal-body .db-search-dest:focus-visible {
+.database-modal-backdrop .database-modal-window .database-modal-body button.db-recent-tab:focus-visible,
+.database-modal-backdrop .database-modal-window .database-modal-body button.db-search-dest:focus-visible {
   outline: 2px solid var(--db-studio-accent, var(--accent));
   outline-offset: 1px;
 }
@@ -401,7 +373,7 @@
   text-align: left;
 }
 
-.database-modal-backdrop .database-modal-window .database-modal-body .db-search-dest {
+.database-modal-backdrop .database-modal-window .database-modal-body button.db-search-dest {
   align-items: flex-start;
   background: transparent;
   border: 1px solid transparent;
@@ -433,72 +405,16 @@
   align-items: center;
   color: var(--db-studio-text-3);
   display: flex;
-  font: 400 11.5px/1.3 var(--font-ui);
   flex-wrap: wrap;
+  font: 400 11.5px/1.3 var(--font-ui);
   gap: 0 4px;
   max-width: 100%;
   overflow: hidden;
 }
 
-/* 접힌 56px 아이콘 레일에는 글자 행이 들어갈 자리가 없다 — 검색·최근 줄은 넓은 레일 전용이다. */
-@container db-modal (max-width: 799px) {
-  .database-modal-backdrop .database-modal-window .database-modal-body .db-recent-tabs,
-  .database-modal-backdrop .database-modal-window .database-modal-body .db-search-dest,
-  .database-modal-backdrop .database-modal-window .database-modal-body .db-search-dest-head {
-    display: none;
-  }
-}
-
-.database-modal-backdrop .database-modal-window .database-modal-body .db-tab-search:focus {
-  border-color: var(--db-studio-accent, var(--accent));
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 16%, transparent), 0 0 0 10px var(--db-studio-surface, #FFFFFF);
-  outline: none;
-}
-
-.database-modal-backdrop .database-modal-window .database-modal-body .db-tab-search:focus-visible {
-  outline: 2px solid var(--db-studio-accent, var(--accent));
-  outline-offset: 1px;
-}
-
-/* Collapsed rail: a 40px input cannot fit the placeholder, so swap the text
-   for a centered magnifier mark; the real label stays on placeholder/title. */
-@container db-modal (max-width: 799px) {
-  .database-modal-backdrop .database-modal-window .database-modal-body .db-tab-search {
-    height: 36px;
-    width: 40px;
-    padding: 0;
-    text-align: center;
-    font-size: 13px;
-    background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='%2394A3B8' stroke-width='1.6'%3E%3Ccircle cx='7' cy='7' r='4.2'/%3E%3Cpath d='M10.2 10.2 14 14'/%3E%3C/svg%3E");
-    background-position: center;
-    background-repeat: no-repeat;
-  }
-  .database-modal-backdrop .database-modal-window .database-modal-body .db-tab-search::placeholder {
-    color: transparent;
-  }
-  .database-modal-backdrop .database-modal-window .database-modal-body .db-tab-search:focus,
-  .database-modal-backdrop .database-modal-window .database-modal-body .db-tab-search:not(:placeholder-shown) {
-    background-image: none;
-  }
-}
-
-@media (max-width: 799px) {
-  .database-modal-backdrop .database-modal-window .database-modal-body .db-tab-search {
-    height: 36px;
-    width: 40px;
-    padding: 0;
-    text-align: center;
-    background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='%2394A3B8' stroke-width='1.6'%3E%3Ccircle cx='7' cy='7' r='4.2'/%3E%3Cpath d='M10.2 10.2 14 14'/%3E%3C/svg%3E");
-    background-position: center;
-    background-repeat: no-repeat;
-  }
-  .database-modal-backdrop .database-modal-window .database-modal-body .db-tab-search::placeholder {
-    color: transparent;
-  }
-  .database-modal-backdrop .database-modal-window .database-modal-body .db-tab-search:focus,
-  .database-modal-backdrop .database-modal-window .database-modal-body .db-tab-search:not(:placeholder-shown) {
-    background-image: none;
-  }
+.database-modal-backdrop .database-modal-window .database-modal-body .db-search-dest-sep {
+  color: var(--db-studio-text-3);
+  margin: 0 2px;
 }
 
 /* hidden filtered tabs */
@@ -515,27 +431,27 @@
 }
 
 .database-modal-backdrop .db-map-context-nav {
+  align-items: center;
+  background: var(--bg-raised);
+  border-bottom: 1px solid var(--border-default);
   display: flex;
   flex: 0 0 auto;
   flex-wrap: wrap;
-  align-items: center;
   gap: 8px;
   padding: 8px 12px;
-  border-bottom: 1px solid var(--border-default);
-  background: var(--bg-raised);
 }
 
 .database-modal-backdrop .db-map-context-nav .btn {
-  white-space: normal;
   min-height: 32px;
+  white-space: normal;
 }
 
 .database-modal-backdrop .db-map-content {
   display: flex;
-  flex-direction: column;
   flex: 1 1 auto;
-  min-width: 0;
+  flex-direction: column;
   min-height: 0;
+  min-width: 0;
   overflow: auto;
 }
 
@@ -557,9 +473,9 @@
   font: 500 13px/1.4 var(--font-ui);
   gap: 8px;
   height: auto;
-  min-height: 32px;
   justify-content: flex-start;
   margin: 0;
+  min-height: 32px;
   min-width: 0;
   overflow: visible;
   padding: 4px 8px;
@@ -567,11 +483,6 @@
   width: 100%;
 }
 
-/* 아이콘은 `databaseTabIcons.ts` 가 심는 <svg class="db-tab-icon"> 다. CSS `content` 글리프가
-   아닌 이유: per-testid 규칙 24줄로는 29개 탭을 덮지 못해 5개가 한글 첫 글자로 떨어졌고,
-   system-studio.css 가 같은 ::before 를 content:none 으로 덮어 시스템 탭에서 전멸했다.
-   `color` 를 자식에 직접 선언하는 게 핵심 — 접힌 레일의 `.db-tab { color: transparent }` 는
-   상속이므로 자식의 일반 선언에 진다(!important 불필요). */
 .database-modal-backdrop .database-modal-window .database-modal-body .db-tab > .db-tab-icon {
   color: var(--db-studio-text-2, var(--text-2));
   flex: 0 0 auto;
@@ -583,20 +494,27 @@
   color: var(--db-studio-accent-text, var(--accent));
 }
 
-/* count badge — quiet pill */
+.database-modal-backdrop .database-modal-window .database-modal-body .db-tabs > .db-tab > .db-tab-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  word-break: keep-all;
+}
+
+/* count badge — quiet right-aligned tabular number */
 .database-modal-backdrop .database-modal-window .database-modal-body .db-tab[data-count]::after {
-  /* 개선안: 개수는 배지가 아니라 오른쪽 흐린 숫자다. */
+  align-items: center;
   background: transparent;
   border: 0;
   border-radius: 999px;
   color: var(--db-studio-text-3);
   content: attr(data-count);
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
   flex: 0 0 auto;
   font: 500 11.5px/1 var(--font-ui);
   font-variant-numeric: tabular-nums;
+  justify-content: center;
   margin-left: auto;
   min-width: 0;
   padding: 0;
@@ -608,7 +526,7 @@
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-tab:hover {
-  background: var(--db-studio-inset, #F1F5F9);
+  background: var(--db-studio-inset);
   color: var(--db-studio-text-1, var(--text-1));
 }
 
@@ -617,7 +535,6 @@
   outline-offset: -2px;
 }
 
-/* selected: 옅은 인디고 칸 + 진한 인디고 글자(개선안). 왼쪽 막대는 뺐다 — 칸 색만으로 충분하다. */
 .database-modal-backdrop .database-modal-window .database-modal-body .db-tab.active {
   background: var(--db-studio-accent-soft, color-mix(in srgb, var(--accent) 8%, transparent));
   border-color: transparent;
@@ -631,54 +548,6 @@
   color: var(--db-studio-accent-text, var(--accent));
 }
 
-/* collapsed icon+tooltip mode — hide label via transparent color + clip */
-@container db-modal (max-width: 799px) {
-  .database-modal-backdrop .database-modal-window .database-modal-body .db-tab {
-    border-radius: 8px;
-    color: transparent;
-    font-size: 0;
-    gap: 0;
-    justify-content: center;
-    height: 40px;
-    max-width: 40px;
-    padding: 0;
-    width: 40px;
-  }
-  .database-modal-backdrop .database-modal-window .database-modal-body .db-tab > .db-tab-icon {
-    height: 20px;
-    width: 20px;
-  }
-  .database-modal-backdrop .database-modal-window .database-modal-body .db-tab[data-count]::after {
-    display: none;
-  }
-}
-
-@media (max-width: 799px) {
-  .database-modal-backdrop .database-modal-window .database-modal-body .db-tab {
-    border-radius: 8px;
-    color: transparent;
-    font-size: 0;
-    gap: 0;
-    justify-content: center;
-    height: 40px;
-    max-width: 40px;
-    padding: 0;
-    width: 40px;
-  }
-  .database-modal-backdrop .database-modal-window .database-modal-body .db-tab > .db-tab-icon {
-    height: 20px;
-    width: 20px;
-  }
-  .database-modal-backdrop .database-modal-window .database-modal-body .db-tab[data-count]::after {
-    display: none;
-  }
-}
-
-/* per-testid 글리프 24줄은 삭제됐다 — 아이콘은 `databaseTabIcons.ts` 가 소유한다.
-   그 방식은 29개 탭 중 24개만 덮어서 생활 탭 5개가 한글 첫 글자로 떨어졌고,
-   system-studio.css 가 같은 ::before 를 content:none 으로 이겨서 시스템 탭에서는
-   전부 사라졌다. 아이콘을 CSS 선택자로 배분하지 말 것. */
-
 /* ---- body pane ------------------------------------------------------- */
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-body {
@@ -688,37 +557,30 @@
   min-width: 0;
 }
 
-/* ---- dock variant ---------------------------------------------------- */
-
-.database-modal-backdrop.is-docked .database-modal-window .database-modal-body .db-tabs {
-  flex: 0 0 48px;
-  padding: 8px 4px 12px;
-  width: 48px;
+/* ---- 레일 소제목 (.db-tab-subhead) ------------------------------------ */
+.database-modal-backdrop .database-modal-window .database-modal-body .db-tab-subhead {
+  align-self: stretch;
+  box-sizing: border-box;
+  color: var(--db-studio-text-3, var(--text-3));
+  font: 600 11px/1.3 var(--font-ui);
+  letter-spacing: 0.02em;
+  margin: 0;
+  padding: 8px 10px 2px;
+  text-align: left;
+  user-select: none;
+  width: 100%;
 }
 
-.database-modal-backdrop.is-docked .database-modal-window .database-modal-body .db-tab-group {
+/* 구획 머리 바로 뒤에 오는 첫 소제목(예: 전투 › 적)은 머리 아래 여백과 합쳐 과도하게 벌어지지 않게 한다. */
+.database-modal-backdrop .database-modal-window .database-modal-body .db-tab-group + .db-tab-subhead {
+  padding-top: 2px;
+}
+
+.database-modal-backdrop .database-modal-window .database-modal-body .db-tab-subhead[hidden] {
   display: none;
 }
 
-.database-modal-backdrop.is-docked .database-modal-window .database-modal-body .db-tab {
-  color: transparent;
-  font-size: 0;
-  gap: 0;
-  height: 32px;
-  justify-content: center;
-  padding: 0;
-  text-align: center;
-  max-width: 40px;
-}
-
-.database-modal-backdrop.is-docked .database-modal-window .database-modal-body .db-tab > .db-tab-icon {
-  height: 20px;
-  width: 20px;
-}
-
-/* 빈 탭 접기 줄 (2026-09-24 개선안 C → 2026-10-28 단추 목록).
-   레코드가 0 인 목록 탭은 그룹마다 이 묶음으로 모인다. 머리글 「빈 탭 N개」 아래에 탭마다 작은 단추가 있고,
-   누르면 그 탭이 열린다 — 가운뎃점으로 이은 회색 줄글은 무엇을 눌러야 켜지는지 말하지 않았다(V-database-09). */
+/* ---- 빈 탭 접기 줄 (.db-tab-fold) ------------------------------------- */
 .database-modal-backdrop .database-modal-window .database-modal-body .db-tab-fold {
   align-items: stretch;
   box-sizing: border-box;
@@ -726,7 +588,7 @@
   flex: 0 0 auto;
   flex-direction: column;
   gap: 1px;
-  margin: 6px 0 0;
+  margin: 4px 0 0;
   padding: 0;
   width: 100%;
 }
@@ -763,26 +625,28 @@
   content: "+ ";
 }
 
-.database-modal-backdrop .database-modal-window .database-modal-body .db-tab-fold-tab:hover,
-.database-modal-backdrop .database-modal-window .database-modal-body .db-tab-fold-tab:focus-visible,
-.database-modal-backdrop .database-modal-window .database-modal-body .db-tab-fold-all:hover {
-  background: var(--db-studio-inset);
-  color: var(--db-studio-text-1, var(--text-1));
-}
-
-.database-modal-backdrop .database-modal-window .database-modal-body .db-tab-fold-all {
+.database-modal-backdrop .database-modal-window .database-modal-body button.db-tab-fold-all {
+  align-items: center;
   background: transparent;
-  border: 0;
+  border: 1px dashed var(--db-studio-border-subtle);
   border-radius: 6px;
   color: var(--db-studio-text-3);
   cursor: pointer;
   display: inline-flex;
-  align-items: center;
   font: 500 11.5px/1 var(--font-ui);
   min-height: 26px;
   padding: 0 8px;
   text-align: left;
   width: 100%;
+}
+
+.database-modal-backdrop .database-modal-window .database-modal-body button.db-tab-fold-tab:hover,
+.database-modal-backdrop .database-modal-window .database-modal-body button.db-tab-fold-tab:focus-visible,
+.database-modal-backdrop .database-modal-window .database-modal-body button.db-tab-fold-all:hover,
+.database-modal-backdrop .database-modal-window .database-modal-body button.db-tab-fold-all:active {
+  background: var(--db-studio-inset);
+  border-color: var(--db-studio-border-default);
+  color: var(--db-studio-text-1, var(--text-1));
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-tab-fold-all::before {
@@ -797,180 +661,299 @@
   content: ")";
 }
 
-/* 좁은 창·도크의 56/48px 아이콘 레인에서는 「+N」만 표시한다. */
-@container db-modal (max-width: 799px) {
-  .database-modal-backdrop .database-modal-window .database-modal-body .db-tab-fold { align-items: center; width: 40px; }
-  .database-modal-backdrop .database-modal-window .database-modal-body .db-tab-fold-all {
-    color: var(--db-studio-text-2); display: block; font-size: 12px; font-weight: 600; min-height: 28px; padding: 0; text-align: center; width: 40px;
+/* ---- 넓은 창 수동 접기 (data-rail-collapsed="1" -> 52px 아이콘 레일) --- */
+@container db-modal (min-width: 798px) {
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-collapsed="1"] > .db-tabs {
+    align-items: center;
+    flex: 0 0 52px !important;
+    gap: 3px;
+    padding: 0 0 12px;
+    scrollbar-gutter: auto;
+    scrollbar-width: none;
+    width: 52px !important;
   }
-  .database-modal-backdrop .database-modal-window .database-modal-body .db-tab-fold-all::before,
-  .database-modal-backdrop .database-modal-window .database-modal-body .db-tab-fold-all::after { content: none; }
-}
 
-@media (max-width: 799px) {
-  .database-modal-backdrop .database-modal-window .database-modal-body .db-tab-fold { align-items: center; width: 40px; }
-  .database-modal-backdrop .database-modal-window .database-modal-body .db-tab-fold-all {
-    color: var(--db-studio-text-2); display: block; font-size: 12px; font-weight: 600; min-height: 28px; padding: 0; text-align: center; width: 40px;
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-collapsed="1"] > .db-tabs::-webkit-scrollbar {
+    display: none;
   }
-  .database-modal-backdrop .database-modal-window .database-modal-body .db-tab-fold-all::before,
-  .database-modal-backdrop .database-modal-window .database-modal-body .db-tab-fold-all::after { content: none; }
+
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-collapsed="1"] > .db-tabs::before {
+    flex: 0 0 84px;
+    height: 84px;
+    margin: 0 0 -87px;
+    width: 100%;
+  }
+
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-collapsed="1"] > .db-tabs > button.db-rail-collapse-btn {
+    border-color: var(--db-studio-border-subtle);
+    height: 32px;
+    justify-content: center;
+    margin: 8px 0 2px;
+    padding: 0;
+    top: 8px;
+    width: 36px;
+  }
+
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-collapsed="1"] > .db-tabs > .db-rail-collapse-btn > .db-rail-collapse-label,
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-collapsed="1"] > .db-tabs > .db-tab-group,
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-collapsed="1"] > .db-tabs > .db-tab-subhead,
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-collapsed="1"] > .db-tabs > .db-recent-tabs,
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-collapsed="1"] > .db-tabs > .db-search-dest-head,
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-collapsed="1"] > .db-tabs > .db-search-dest,
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-collapsed="1"] > .db-tabs > .db-tab-search-empty,
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-collapsed="1"] > .db-tabs > .db-tab-fold,
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-collapsed="1"] > .db-tabs > .db-tab > .db-tab-label,
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-collapsed="1"] > .db-tabs > .db-tab[data-count]::after {
+    display: none;
+  }
+
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-collapsed="1"] > .db-tabs > .db-tab-search {
+    background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 16 16' fill='none' stroke='%2394A3B8' stroke-width='1.6'%3E%3Ccircle cx='7' cy='7' r='4.2'/%3E%3Cpath d='M10.2 10.2 14 14'/%3E%3C/svg%3E");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 15px 15px;
+    color: transparent;
+    cursor: pointer;
+    height: 32px;
+    margin: 0 0 8px;
+    padding: 0;
+    top: 45px;
+    width: 36px;
+  }
+
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-collapsed="1"] > .db-tabs > .db-tab-search::placeholder {
+    color: transparent;
+  }
+
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-collapsed="1"] > .db-tabs > .db-tab {
+    color: transparent;
+    font-size: 0;
+    gap: 0;
+    height: 36px;
+    justify-content: center;
+    max-width: 36px;
+    min-height: 36px;
+    padding: 0;
+    width: 36px;
+  }
+
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-collapsed="1"] > .db-tabs > .db-tab > .db-tab-icon {
+    height: 18px;
+    opacity: 1;
+    width: 18px;
+  }
 }
 
-.database-modal-backdrop.is-docked .database-modal-window .database-modal-body .db-tab-fold { align-items: center; width: 40px; }
-.database-modal-backdrop.is-docked .database-modal-window .database-modal-body .db-tab-fold-all {
-  color: var(--db-studio-text-2); display: block; font-size: 12px; font-weight: 600; min-height: 28px; padding: 0; text-align: center; width: 40px;
-}
-.database-modal-backdrop.is-docked .database-modal-window .database-modal-body .db-tab-fold-all::before,
-.database-modal-backdrop.is-docked .database-modal-window .database-modal-body .db-tab-fold-all::after { content: none; }
+/* ---- 중간 창(600px ~ 797px) 자동 56px 중앙 정렬 아이콘 레일 ------------ */
+@container db-modal (min-width: 600px) and (max-width: 797px) {
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-tabs {
+    align-items: center;
+    flex: 0 0 56px !important;
+    flex-wrap: nowrap;
+    gap: 4px;
+    padding: 0 0 12px;
+    scrollbar-gutter: auto;
+    scrollbar-width: none;
+    width: 56px !important;
+  }
 
-.database-modal-backdrop .database-modal-window .database-modal-body .db-tab-group-label {
-  min-width: 0;
-  overflow-wrap: anywhere;
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-tabs::before {
+    flex: 0 0 52px;
+    height: 52px;
+    margin: 0 0 -56px;
+    width: 100%;
+  }
+
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-tabs > .db-rail-collapse-btn,
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-tabs > .db-tab-group,
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-tabs > .db-tab-subhead,
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-tabs > .db-recent-tabs,
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-tabs > .db-search-dest-head,
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-tabs > .db-search-dest,
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-tabs > .db-tab-search-empty,
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-tabs > .db-tab > .db-tab-label,
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-tabs > .db-tab[data-count]::after {
+    display: none;
+  }
+
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-tabs > .db-tab-search {
+    background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='%2394A3B8' stroke-width='1.6'%3E%3Ccircle cx='7' cy='7' r='4.2'/%3E%3Cpath d='M10.2 10.2 14 14'/%3E%3C/svg%3E");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 15px 15px;
+    font-size: 13px;
+    height: 36px;
+    margin: 8px 0 8px;
+    padding: 0;
+    text-align: center;
+    top: 8px;
+    width: 38px;
+  }
+
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-tabs > .db-tab-search::placeholder {
+    color: transparent;
+  }
+
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-tabs > .db-tab-search:focus,
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-tabs > .db-tab-search:not(:placeholder-shown) {
+    background-image: none;
+  }
+
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-tabs > .db-tab {
+    border-radius: 8px;
+    color: transparent;
+    font-size: 0;
+    gap: 0;
+    height: 38px;
+    justify-content: center;
+    max-width: 38px;
+    min-height: 38px;
+    padding: 0;
+    width: 38px;
+  }
+
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-tabs > .db-tab > .db-tab-icon {
+    height: 20px;
+    opacity: 1;
+    width: 20px;
+  }
+
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-tabs > .db-tab-fold {
+    align-items: center;
+    margin: 2px 0;
+    width: 38px;
+  }
+
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-tabs > .db-tab-fold > button.db-tab-fold-all {
+    align-items: center;
+    color: var(--db-studio-text-2);
+    display: inline-flex;
+    font-size: 11.5px;
+    font-weight: 600;
+    justify-content: center;
+    min-height: 26px;
+    padding: 0;
+    text-align: center;
+    width: 38px;
+  }
+
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-tabs > .db-tab-fold > .db-tab-fold-all::before,
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-tabs > .db-tab-fold > .db-tab-fold-all::after {
+    content: none;
+  }
 }
 
-/* ---- 단일 통합 레일 접기 버튼 (2026-11-28, 안 B) --------------------------
-   기존 2단 구조(64px 그룹 띠 + 196px 오버레이 드로어)를 폐지하고 단일 196px 레일을
-   기본으로 둔다. 넓은 편집 폭이 필요할 때 상단 토글로 52px 아이콘 레일로 접고 펼친다. */
-.database-modal-backdrop .database-modal-window .database-modal-body .db-rail-collapse-btn {
+/* ---- 사이드 도크(.is-docked): 모든 해상도에서 48px 중앙 정렬 아이콘 레일 ---- */
+.database-modal-backdrop.is-docked .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-tabs {
   align-items: center;
-  background: var(--db-studio-surface);
-  border: 1px solid var(--db-studio-border-subtle);
-  border-radius: 6px;
-  box-shadow: 0 0 0 12px var(--db-studio-surface);
-  color: var(--db-studio-text-2);
-  cursor: pointer;
-  display: inline-flex;
-  flex: 0 0 auto;
-  font: 600 11.5px/1 var(--font-ui);
-  height: 26px;
-  justify-content: space-between;
-  margin: 0 0 6px;
-  padding: 0 8px;
-  position: sticky;
-  top: 0;
-  width: 100%;
-  z-index: 3;
+  flex: 0 0 48px;
+  flex-wrap: nowrap;
+  gap: 3px;
+  padding: 0 0 12px;
+  scrollbar-gutter: auto;
+  scrollbar-width: none;
+  width: 48px;
 }
 
-.database-modal-backdrop .database-modal-window .database-modal-body .db-rail-collapse-btn:hover {
-  background: var(--db-studio-inset);
-  border-color: var(--db-studio-border-default);
-  color: var(--db-studio-text-1);
-}
-
-.database-modal-backdrop .database-modal-window .database-modal-body .db-rail-collapse-btn:focus-visible {
-  outline: 2px solid var(--db-studio-accent);
-  outline-offset: 1px;
-}
-
-.database-modal-backdrop .database-modal-window .database-modal-body .db-rail-collapse-icon {
-  font-size: 13px;
-  line-height: 1;
-}
-
-.database-modal-backdrop .database-modal-window .database-modal-body .db-rail-collapse-label {
-  white-space: nowrap;
-}
-
-@container db-modal (max-width: 799px) {
-  .database-modal-backdrop .database-modal-window .database-modal-body .db-rail-collapse-btn {
-    display: none;
-  }
-  .database-modal-backdrop .database-modal-window .database-modal-body .db-tab-search {
-    top: 0;
-  }
-}
-
-@media (max-width: 799px) {
-  .database-modal-backdrop .database-modal-window .database-modal-body .db-rail-collapse-btn {
-    display: none;
-  }
-  .database-modal-backdrop .database-modal-window .database-modal-body .db-tab-search {
-    top: 0;
-  }
-}
-
-.database-modal-backdrop.is-docked .database-modal-window .database-modal-body .db-rail-collapse-btn {
+.database-modal-backdrop.is-docked .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-tabs::-webkit-scrollbar {
   display: none;
 }
 
-.database-modal-backdrop.is-docked .database-modal-window .database-modal-body .db-tab-search {
-  top: 0;
-}
-
-/* ---- PR-3 레일 소제목 (.db-tab-subhead) & 경로 구분자 -------------------- */
-.database-modal-backdrop .database-modal-window .database-modal-body .db-tab-subhead {
-  align-self: stretch;
-  box-sizing: border-box;
-  color: var(--db-studio-text-3, var(--text-3));
-  font: 600 11px/1.3 var(--font-ui);
-  letter-spacing: 0.02em;
-  margin: 0;
-  padding: 8px 10px 2px;
-  text-align: left;
-  user-select: none;
+.database-modal-backdrop.is-docked .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-tabs::before {
+  flex: 0 0 50px;
+  height: 50px;
+  margin: 0 0 -53px;
   width: 100%;
 }
 
-.database-modal-backdrop .database-modal-window .database-modal-body .db-tab-subhead[hidden] {
-  display: none;
-}
-
-@container db-modal (max-width: 799px) {
-  .database-modal-backdrop .database-modal-window .database-modal-body .db-tab-subhead {
-    display: none;
-  }
-}
-
-@media (max-width: 799px) {
-  .database-modal-backdrop .database-modal-window .database-modal-body .db-tab-subhead {
-    display: none;
-  }
-}
-
-.database-modal-backdrop.is-docked .database-modal-window .database-modal-body .db-tab-subhead {
-  display: none;
-}
-
-.database-modal-backdrop .database-modal-window .database-modal-body .db-search-dest-sep {
-  color: var(--db-studio-text-3);
-  margin: 0 2px;
-}
-
-/* Keep the count and icon fixed while the label wraps within the rail. */
-.database-modal-backdrop .database-modal-window .database-modal-body .db-tabs > .db-tab > .db-tab-label {
-  flex: 1 1 auto;
-  min-width: 0;
-  overflow-wrap: anywhere;
-  white-space: normal;
-  word-break: keep-all;
-}
-
-@container db-modal (max-width: 799px) {
-  .database-modal-backdrop .database-modal-window .database-modal-body .db-tab > .db-tab-label {
-    display: none;
-  }
-}
-
-@media (max-width: 799px) {
-  .database-modal-backdrop .database-modal-window .database-modal-body .db-tab > .db-tab-label {
-    display: none;
-  }
-}
-
+.database-modal-backdrop.is-docked .database-modal-window .database-modal-body .db-rail-collapse-btn,
+.database-modal-backdrop.is-docked .database-modal-window .database-modal-body .db-tab-group,
+.database-modal-backdrop.is-docked .database-modal-window .database-modal-body .db-tab-subhead,
+.database-modal-backdrop.is-docked .database-modal-window .database-modal-body .db-recent-tabs,
+.database-modal-backdrop.is-docked .database-modal-window .database-modal-body .db-search-dest-head,
+.database-modal-backdrop.is-docked .database-modal-window .database-modal-body .db-search-dest,
+.database-modal-backdrop.is-docked .database-modal-window .database-modal-body .db-tab-search-empty,
 .database-modal-backdrop.is-docked .database-modal-window .database-modal-body .db-tab > .db-tab-label,
 .database-modal-backdrop.is-docked .database-modal-window .database-modal-body .db-tab[data-count]::after {
   display: none;
 }
 
-/* 창 둘레 틈으로 뒤 편집기 글자가 반쯤 잘려 비치지 않게 바탕을 균일한 스크림으로 덮는다(V-database-27).
-   도크(맵과 함께 쓰는 패널)와 미리 만들어 둔 숨은 창은 제외한다. */
+.database-modal-backdrop.is-docked .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-tabs > .db-tab-search {
+  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 16 16' fill='none' stroke='%2394A3B8' stroke-width='1.6'%3E%3Ccircle cx='7' cy='7' r='4.2'/%3E%3Cpath d='M10.2 10.2 14 14'/%3E%3C/svg%3E");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 15px 15px;
+  height: 34px;
+  margin: 8px 0 8px;
+  padding: 0;
+  text-align: center;
+  top: 8px;
+  width: 36px;
+}
+
+.database-modal-backdrop.is-docked .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-tabs > .db-tab-search::placeholder {
+  color: transparent;
+}
+
+.database-modal-backdrop.is-docked .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-tabs > .db-tab-search:focus,
+.database-modal-backdrop.is-docked .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-tabs > .db-tab-search:not(:placeholder-shown) {
+  background-image: none;
+}
+
+.database-modal-backdrop.is-docked .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-tabs > .db-tab {
+  border-radius: 8px;
+  color: transparent;
+  font-size: 0;
+  gap: 0;
+  height: 34px;
+  justify-content: center;
+  max-width: 36px;
+  min-height: 34px;
+  padding: 0;
+  text-align: center;
+  width: 36px;
+}
+
+.database-modal-backdrop.is-docked .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-tabs > .db-tab > .db-tab-icon {
+  height: 19px;
+  opacity: 1;
+  width: 19px;
+}
+
+.database-modal-backdrop.is-docked .database-modal-window .database-modal-body .db-tab-fold {
+  align-items: center;
+  margin: 2px 0;
+  width: 36px;
+}
+
+.database-modal-backdrop.is-docked .database-modal-window .database-modal-body button.db-tab-fold-all {
+  align-items: center;
+  color: var(--db-studio-text-2);
+  display: inline-flex;
+  font-size: 11px;
+  font-weight: 600;
+  justify-content: center;
+  min-height: 24px;
+  padding: 0;
+  text-align: center;
+  width: 36px;
+}
+
+.database-modal-backdrop.is-docked .database-modal-window .database-modal-body .db-tab-fold-all::before,
+.database-modal-backdrop.is-docked .database-modal-window .database-modal-body .db-tab-fold-all::after {
+  content: none;
+}
+
+/* 창 둘레 틈으로 뒤 편집기 글자가 반쯤 잘려 비치지 않게 바탕을 균일한 스크림으로 덮는다. */
 .database-modal-backdrop:not(.is-docked):not(.is-parked) {
   background: rgba(15, 23, 42, 0.88);
 }
 
-/* 작은 창(가로 1100px·세로 720px 이하)에서는 창이 화면을 가득 채운다 — 둘레 24px 도 목록 한 줄이다
-   (J-p7-small-window-01). 끌어 옮긴 창·전체 화면은 각자의 기하를 유지한다. */
+/* 작은 창(가로 1100px·세로 720px 이하)에서는 창이 화면을 가득 채운다. */
 @media (max-width: 1100px), (max-height: 720px) {
   .database-modal-backdrop:not(.is-docked):not(.is-parked) {
     padding: 0;
@@ -985,84 +968,7 @@
   }
 }
 
-/* 단일 통합 레일 수동 접기 (2026-11-28, 안 B) — 800px 이상 모달에서 사용자가 접으면 52px 아이콘 레일로
-   축소된다(본문 가림 0px). 검색 돋보기를 누르면 자동으로 다시 펼쳐진다. */
-@container db-modal (min-width: 800px) {
-  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-collapsed="1"] > .db-tabs {
-    align-items: center;
-    flex: 0 0 52px;
-    gap: 3px;
-    padding: 8px 6px 12px;
-    width: 52px;
-  }
-
-  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-collapsed="1"] > .db-tabs > .db-rail-collapse-btn {
-    justify-content: center;
-    padding: 0;
-    width: 36px;
-  }
-
-  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-collapsed="1"] > .db-tabs > .db-rail-collapse-btn > .db-rail-collapse-label,
-  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-collapsed="1"] > .db-tabs > .db-tab-group,
-  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-collapsed="1"] > .db-tabs > .db-tab-subhead,
-  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-collapsed="1"] > .db-tabs > .db-recent-tabs,
-  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-collapsed="1"] > .db-tabs > .db-tab-fold,
-  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-collapsed="1"] > .db-tabs > .db-tab > .db-tab-label,
-  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-collapsed="1"] > .db-tabs > .db-tab[data-count]::after {
-    display: none;
-  }
-
-  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-collapsed="1"] > .db-tabs > .db-tab-search {
-    background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 16 16' fill='none' stroke='%2364748B' stroke-width='1.6'%3E%3Ccircle cx='7' cy='7' r='4.2'/%3E%3Cpath d='M10.2 10.2 14 14'/%3E%3C/svg%3E");
-    background-position: center;
-    background-repeat: no-repeat;
-    color: transparent;
-    height: 32px;
-    padding: 0;
-    width: 36px;
-  }
-
-  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-collapsed="1"] > .db-tabs > .db-tab-search::placeholder {
-    color: transparent;
-  }
-
-  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-collapsed="1"] > .db-tabs > .db-tab {
-    gap: 0;
-    height: 36px;
-    justify-content: center;
-    min-height: 36px;
-    padding: 0;
-    width: 36px;
-  }
-}
-
-/* 휴대 폭(599px 이하) 머리줄: 「자료집 | 전투 › 적 그룹」 경로가 한 글자(「전」)로, 저장 안내가 「이 탭에만 있어요」에서
-   끊겨 읽을 수 없었다(vm-qa15 #25). 왼쪽 레일의 강조 아이콘이 이미 위치를 말하므로 경로는 접고, 안내는 두 줄로 감싼다. */
-@media (max-width: 599px) {
-  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-crumb {
-    display: none;
-  }
-  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-heading {
-    flex: 0 0 auto;
-  }
-  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-header > .database-footer-status {
-    flex: 1 1 0;
-    font-size: 11px;
-    line-height: 1.25;
-  }
-  /* 「말로 고치기」는 아이콘만 남긴다(이름은 aria-label·title 에 있다) — 저장 안내가 읽힐 자리를 만든다. */
-  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-ai-toggle > .database-ai-toggle-label {
-    display: none;
-  }
-  /* 칩 자체의 nowrap 은 studio-theme 의 !important 라 안쪽 글자 줄에서 푼다. */
-  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-header > .database-footer-status > span {
-    white-space: normal;
-  }
-}
-
-/* 휴대 폭 전용 상단 바 + 2열 바텀 시트 (2026-11-28) — 넓은 창·도크에서는 숨긴다.
-   599px 이하에서는 상단 44px 1줄(「파티 › 주인공 ▾」 + 빠른 검색)만 차지해 본문을 밀지 않고,
-   열면 어두운 스크림 위로 그룹 머리·개수 배지가 살아 있는 2열 바텀 시트가 올라온다. */
+/* ---- 휴대 폭(<=599px): 전용 상단 바 + 2열 바텀 시트 --------------------- */
 .database-modal-backdrop .database-modal-window .database-modal-body > .db-phone-bar,
 .database-modal-backdrop .database-modal-window .database-modal-body > .db-rail-scrim,
 .database-modal-backdrop .database-modal-window .database-modal-body .db-tabs > .db-sheet-head {
@@ -1070,21 +976,46 @@
 }
 
 @container db-modal (max-width: 599px) {
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-crumb {
+    display: none;
+  }
+
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-heading {
+    flex: 0 0 auto;
+  }
+
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-header > .database-footer-status {
+    flex: 1 1 0;
+    font-size: 11px;
+    line-height: 1.25;
+  }
+
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-ai-toggle > .database-ai-toggle-label {
+    display: none;
+  }
+
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-header > .database-footer-status > span {
+    white-space: normal;
+  }
+
   .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body {
     flex-direction: column !important;
     position: relative;
   }
+
   .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-phone-bar {
     align-items: center;
     background: var(--db-studio-surface);
     border-bottom: 1px solid var(--db-studio-border-default);
+    box-sizing: border-box;
     display: flex;
     flex: 0 0 auto;
     gap: 8px;
     padding: 6px 10px;
     width: 100%;
   }
-  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-phone-bar > .db-tab-switcher {
+
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-phone-bar > button.db-tab-switcher {
     align-items: center;
     background: var(--db-studio-inset);
     border: 1px solid var(--db-studio-border-subtle);
@@ -1100,21 +1031,29 @@
     min-width: 0;
     padding: 0 10px;
   }
+
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-phone-bar > button.db-tab-switcher:active {
+    border-color: var(--db-studio-border-default);
+  }
+
   .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .db-tab-switcher > .db-tab-icon {
     color: var(--db-studio-accent-text);
     flex: 0 0 auto;
     height: 17px;
     width: 17px;
   }
+
   .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .db-tab-switcher > .db-tab-switcher-group {
     color: var(--db-studio-text-2);
     flex: 0 0 auto;
     font-weight: 500;
   }
+
   .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .db-tab-switcher > .db-tab-switcher-sep {
     color: var(--db-studio-text-3);
     flex: 0 0 auto;
   }
+
   .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .db-tab-switcher > .db-tab-switcher-label {
     flex: 1 1 auto;
     overflow: hidden;
@@ -1122,12 +1061,14 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+
   .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .db-tab-switcher > .db-tab-switcher-chevron {
     color: var(--db-studio-text-2);
     flex: 0 0 auto;
     font-size: 12px;
   }
-  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .db-phone-search-btn {
+
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body button.db-phone-search-btn {
     align-items: center;
     background: var(--db-studio-inset);
     border: 1px solid var(--db-studio-border-subtle);
@@ -1140,55 +1081,82 @@
     justify-content: center;
     width: 36px;
   }
+
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body button.db-phone-search-btn:active {
+    border-color: var(--db-studio-border-default);
+  }
+
   .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .db-phone-search-icon {
     height: 16px;
     width: 16px;
   }
+
   .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-body.db-shared-workspace {
     flex: 1 1 0;
     width: auto;
   }
-  /* 닫혀 있으면 시트와 스크림을 숨겨 본문이 전체 높이를 쓴다. */
+
   .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body:not([data-rail-open="1"]) > .db-tabs {
     display: none;
   }
+
   .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-open="1"] > .db-rail-scrim {
-    background: color-mix(in srgb, var(--db-studio-text-1) 46%, transparent);
+    background: var(--bg-scrim);
     display: block;
     inset: 0;
     position: absolute;
     z-index: 30;
   }
+
   /* 바텀 시트(2열 카드 그리드) — 본문을 밀지 않고 하단에서 스크림 위로 올라온다. */
   .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-open="1"] > .db-tabs {
     align-content: start;
     align-items: stretch;
     background: var(--db-studio-surface);
+    border-radius: 16px 16px 0 0;
     border-right: none;
     border-top: 1px solid var(--db-studio-border-default);
-    border-radius: 16px 16px 0 0;
     bottom: 0;
-    box-shadow: 0 -8px 28px color-mix(in srgb, var(--db-studio-text-1) 24%, transparent);
+    box-shadow: var(--db-studio-shadow-pop);
     display: grid;
     gap: 6px;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     left: 0;
     max-height: 82%;
     overflow-y: auto;
-    padding: 8px 12px 18px;
+    padding: 0 12px 18px;
     position: absolute;
     right: 0;
+    scrollbar-gutter: auto;
     width: 100% !important;
     z-index: 40;
   }
+
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-open="1"] > .db-tabs::before {
+    content: none;
+    display: none;
+  }
+
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-open="1"] > .db-tabs > .db-rail-collapse-btn,
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-open="1"] > .db-tabs > .db-tab-subhead {
+    display: none;
+  }
+
   .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-open="1"] > .db-tabs > .db-sheet-head {
     align-items: center;
+    background: var(--db-studio-surface);
+    border-bottom: 1px solid var(--db-studio-border-subtle);
     display: grid;
     gap: 6px 8px;
     grid-column: 1 / -1;
     grid-template-columns: 1fr auto;
-    padding-bottom: 2px;
+    margin: 0 -12px 2px;
+    padding: 8px 12px 8px;
+    position: sticky;
+    top: 0;
+    z-index: 4;
   }
+
   .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .db-sheet-handle {
     background: var(--db-studio-border-default);
     border-radius: 999px;
@@ -1197,12 +1165,14 @@
     justify-self: center;
     width: 36px;
   }
+
   .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .db-sheet-title {
     color: var(--db-studio-text-1);
     font-size: 13.5px;
     font-weight: 700;
   }
-  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .db-sheet-close {
+
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body button.db-sheet-close {
     align-items: center;
     background: var(--db-studio-inset);
     border: 0;
@@ -1215,26 +1185,35 @@
     justify-content: center;
     width: 28px;
   }
+
   .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-open="1"] > .db-tabs > .db-tab-search {
     background-image: none;
     box-shadow: none;
     grid-column: 1 / -1;
     height: 36px;
-    margin: 0 0 2px;
+    margin: 2px 0;
     padding: 0 10px;
     position: static;
     text-align: left;
     width: 100%;
   }
+
   .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-open="1"] > .db-tabs > .db-tab-search::placeholder {
     color: var(--db-studio-text-3);
   }
+
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-open="1"] > .db-tabs > .db-tab[data-testid="db-tab-overview"] {
+    grid-column: 1 / -1;
+  }
+
   .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-open="1"] > .db-tabs > .db-tab-group {
     display: flex;
     grid-column: 1 / -1;
-    padding: 8px 2px 2px;
+    margin-top: 2px;
+    padding: 8px 2px 2px !important;
     position: static;
   }
+
   .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-open="1"] > .db-tabs > .db-recent-tabs,
   .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-open="1"] > .db-tabs > .db-search-dest-head,
   .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-open="1"] > .db-tabs > .db-search-dest,
@@ -1242,56 +1221,58 @@
     display: flex;
     grid-column: 1 / -1;
   }
+
   .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-open="1"] > .db-tabs > .db-tab-fold {
     align-items: stretch;
     grid-column: 1 / -1;
     margin: 0;
     width: 100%;
   }
-  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-open="1"] > .db-tabs > .db-tab-fold > .db-tab-fold-all {
+
+  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-open="1"] > .db-tabs > .db-tab-fold > button.db-tab-fold-all {
+    align-items: center;
     border: 1px dashed var(--db-studio-border-default);
+    display: inline-flex;
     font-size: 12px;
     font-weight: 500;
+    justify-content: center;
     min-height: 34px;
     padding: 0 10px;
     text-align: center;
     width: 100%;
   }
-  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-open="1"] > .db-tabs > .db-tab-fold > .db-tab-fold-all::before {
-    content: "빈 탭 펼치기 (";
-  }
-  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-open="1"] > .db-tabs > .db-tab-fold > .db-tab-fold-all[data-fold-kind="profile"]::before {
-    content: "숨긴 탭 펼치기 (";
-  }
-  .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-open="1"] > .db-tabs > .db-tab-fold > .db-tab-fold-all::after {
-    content: ")";
-  }
+
   .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-open="1"] > .db-tabs > .db-tab {
     background: var(--db-studio-canvas);
     border-color: var(--db-studio-border-subtle);
     border-radius: 10px;
-    color: var(--db-studio-text-1) !important;
-    font-size: 13px !important;
+    color: var(--db-studio-text-1);
+    font-size: 13px;
     gap: 7px;
-    justify-content: flex-start !important;
-    max-width: none !important;
+    justify-content: flex-start;
+    max-width: none;
     min-height: 40px;
-    padding: 6px 10px !important;
-    width: 100% !important;
+    padding: 6px 10px;
+    width: 100%;
   }
+
   .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-open="1"] > .db-tabs > .db-tab.active {
     background: var(--db-studio-accent-soft);
     border-color: var(--db-studio-accent);
-    color: var(--db-studio-accent-text) !important;
+    color: var(--db-studio-accent-text);
   }
+
   .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-open="1"] > .db-tabs > .db-tab > .db-tab-icon {
     height: 16px;
+    opacity: 1;
     width: 16px;
   }
+
   .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-open="1"] > .db-tabs > .db-tab > .db-tab-label {
     display: inline;
   }
+
   .database-modal-backdrop:not(.is-docked) .database-modal-window:has(.db-shared-workspace) .database-modal-body[data-rail-open="1"] > .db-tabs > .db-tab[data-count]::after {
-    display: inline-flex !important;
+    display: inline-flex;
   }
 }
