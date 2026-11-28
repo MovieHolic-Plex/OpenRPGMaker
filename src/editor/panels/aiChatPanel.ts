@@ -1927,27 +1927,30 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     if (disposed || !trimmed) return Promise.resolve(false);
     const holder = threads.get(id);
     const scope = holder ? scopeOf(holder) : scopeOf(viewed);
-    if (holder) {
+    const applyHolderTitle = (): void => {
+      if (!holder) return;
       holder.customTitle = trimmed;
       if (holder === viewed) {
         syncConversationState();
         refreshComposerPlaceholderHook();
       }
-    }
+    };
     return panelPendingWork.track((async () => {
-      const renamed = await renameConversationForScope(id, scope, trimmed);
-      if (renamed.ok) {
+      const existing = await loadConversationForScope(id, scope);
+      if (existing) {
+        const renamed = await renameConversationForScope(id, scope, trimmed);
+        if (!renamed.ok) return false;
+        applyHolderTitle();
         if (!disposed) await aiThreadList().refresh();
         return true;
       }
-      if (holder) {
-        if (threadEntriesWithPending(holder).length > 0) {
-          persistThread(holder);
-          if (!disposed) await aiThreadList().refresh();
-        }
-        return true;
+      if (!holder) return false;
+      applyHolderTitle();
+      if (threadEntriesWithPending(holder).length > 0) {
+        persistThread(holder);
+        if (!disposed) await aiThreadList().refresh();
       }
-      return false;
+      return true;
     })());
   };
 
