@@ -1,11 +1,68 @@
 /* 에이전트 모드 패널 — src/editor/agentMode/agentModePanel.ts */
-.agent-mode-tabs { display: flex; gap: 4px; padding: 6px 8px 0; background: var(--bg-raised); border-bottom: 1px solid var(--border-subtle); }
+.agent-mode-tabs { display: flex; align-items: stretch; gap: 4px; padding: 6px 8px 0; background: var(--bg-raised); border-bottom: 1px solid var(--border-subtle); }
 .agent-mode-tab { flex: 1; padding: 6px 8px; border: 1px solid var(--border-subtle); border-bottom: 0; border-radius: 6px 6px 0 0; background: transparent; color: var(--text-2); font: inherit; font-size: 12px; cursor: pointer; }
 .agent-mode-tab[aria-selected="true"] { background: var(--bg-surface); color: var(--text-1); font-weight: 600; }
+.agent-mode-close { flex: 0 0 auto; align-self: center; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; margin-bottom: 4px; padding: 0; border: 0; border-radius: var(--radius-s); background: transparent; color: var(--text-2); font: inherit; font-size: 13px; cursor: pointer; }
+.agent-mode-close:hover { background: var(--bg-hover); color: var(--text-1); }
+.agent-mode-close:focus-visible { outline: var(--focus-outline); }
 .ai-chat-float-host.has-agent-mode { flex-direction: column; }
 .ai-chat-float-host.has-agent-mode > .ai-chat-panel { flex: 1; min-height: 0; }
-/* 작업 공간 조수는 도크 위에 절대 위치로 겹친다(32-ai-workspace.css) — 탭 줄 아래부터 덮게 한다. 안 그러면 탭이 가려진다. */
-.ai-right-dock .ai-chat-float-host.has-agent-mode > .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio):not(.is-collapsed) { inset: calc(var(--agent-mode-tabs-h) + var(--agent-mode-route-h, 0px)) 0 0 auto; height: auto; }
+/* 39-ai-floating-overhaul.css 의 0px 오버레이 앵커(.ai-right-dock) 안에서 에이전트 탭·패널과 조수 패널을 하나의 우하단 플로팅 카드로 묶는다. */
+.ai-right-dock:not(.is-collapsed) > .ai-chat-float-host.ai-chat-sidebar-host.has-agent-mode:not(:has(> .ai-chat-panel.is-studio)) {
+  display: flex;
+  position: fixed;
+  top: auto;
+  left: auto;
+  right: 14px;
+  bottom: 22px;
+  width: min(392px, calc(100vw - 28px));
+  height: min(636px, calc(100vh - 96px));
+  max-width: calc(100vw - 28px);
+  max-height: calc(100vh - 84px);
+  border-radius: 14px;
+  border: 1px solid var(--border-default);
+  background: color-mix(in srgb, var(--bg-overlay) 95%, transparent);
+  box-shadow: var(--shadow-pop);
+  overflow: hidden;
+  pointer-events: auto;
+  z-index: 44;
+}
+@media (max-width: 960px) {
+  .ai-right-dock:not(.is-collapsed) > .ai-chat-float-host.ai-chat-sidebar-host.has-agent-mode:not(:has(> .ai-chat-panel.is-studio)) {
+    width: min(360px, calc(100vw - 24px));
+    height: min(580px, calc(100vh - 88px));
+    right: 12px;
+    bottom: 16px;
+  }
+}
+.ai-right-dock.is-collapsed > .ai-chat-float-host.ai-chat-sidebar-host.has-agent-mode {
+  display: none;
+  pointer-events: none;
+}
+.ai-right-dock .ai-chat-float-host.has-agent-mode > .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio):not(.is-collapsed) {
+  position: relative;
+  inset: auto;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  left: auto;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  flex: 1 1 0;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  z-index: auto;
+}
+.ai-chat-float-host.has-agent-mode:has(> .ai-chat-panel.is-studio) > .agent-mode-tabs,
+.ai-chat-float-host.has-agent-mode:has(> .ai-chat-panel.is-studio) > .agent-mode-route,
+.ai-chat-float-host.has-agent-mode:has(> .ai-chat-panel.is-studio) > .agent-mode-panel {
+  display: none;
+}
 .ai-chat-float-host.has-agent-mode { --agent-mode-tabs-h: 37px; }
 .ai-chat-float-host.is-chatgpt-agent { --agent-mode-route-h: 42px; }
 .agent-mode-route:not([hidden]) {
