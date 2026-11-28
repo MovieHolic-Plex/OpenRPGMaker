@@ -73,10 +73,19 @@ export function createPlaySurface(
     : null;
   filterObserver?.observe(stage, { childList: true });
 
+  let lastPanelKey = "";
   const updateLogical = (next: Readonly<PlayResolution>): void => {
-    if (next.width === activeLogical.width && next.height === activeLogical.height) return;
-    activeLogical = { width: next.width, height: next.height };
-    applyPlaySurfaceResolution(viewport, stage, phaserContainer, activeLogical);
+    const panelKey = viewport.dataset.windowPanel === "true"
+      ? `${viewport.style.getPropertyValue("--panel-w")}x${viewport.style.getPropertyValue("--panel-h")}`
+      : "";
+    const logicalChanged = next.width !== activeLogical.width || next.height !== activeLogical.height;
+    const panelChanged = panelKey !== lastPanelKey;
+    if (!logicalChanged && !panelChanged) return;
+    lastPanelKey = panelKey;
+    if (logicalChanged) {
+      activeLogical = { width: next.width, height: next.height };
+      applyPlaySurfaceResolution(viewport, stage, phaserContainer, activeLogical);
+    }
     options.onLogicalResize?.(activeLogical);
   };
 
