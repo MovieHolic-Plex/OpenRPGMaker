@@ -88,7 +88,6 @@ import { OPEN_AUTHORING_JOURNEY_EVENT, renderAuthoringJourney } from "@/editor/p
 import { mountCanvasStatus } from "@/editor/panels/canvasToolPill";
 import { installPointerStrokeGate, runWhenPointerReleased } from "@/editor/pointerStrokeGate";
 import { mountEventAiQueueView, unmountEventAiQueueView } from "@/editor/eventAiQueue/eventAiQueueView";
-import { mountFirstRunGuide } from "./firstRunGuide";
 import { mountAiTeamWing } from "./aiTeamWing";
 
 /** 자동 연결 선택·한도 전환 감시는 편집기 수명 동안 한 번만 건다(편집기를 다시 열어도 중복되지 않게). */
@@ -189,7 +188,6 @@ let unsubMapBackgroundPreview: (() => void) | null = null;
 /** 마지막으로 툴바·패널에 반영한 레이어 켜짐. 드래그 중 재렌더를 걸러내는 기준이다. */
 let lastRenderedLocationLayerEnabled: boolean | null = null;
 let unsubWorkspace: (() => void) | null = null;
-let disposeFirstRunGuide: (() => void) | null = null;
 let disposeFirstBuildTheater: (() => void) | null = null;
 let disposeAgentModeDock: (() => void) | null = null;
 // 좌측 도크 마운트 — 패널 호스트를 레이아웃 데이터에서 만든 결과. 구성이 바뀔 때만 다시 짓는다.
@@ -370,8 +368,6 @@ export function renderEditor(main: HTMLElement): void {
   void import("@/editor/workshop/queue/queueDock").then(({ mountWorkshopQueueDock }) => mountWorkshopQueueDock()).catch((error: unknown) => {
     console.warn("[workshop-queue] 작업 줄을 붙이지 못했다:", error);
   });
-  disposeFirstRunGuide?.();
-  disposeFirstRunGuide = mountFirstRunGuide(aiDock, layout);
   disposeFirstBuildTheater?.();
   disposeFirstBuildTheater = mountAiTeamWing(aiPanel, canvasArea, layout, () => { applyLayout(); scheduleFitCanvas(); });
 
@@ -587,8 +583,6 @@ function applyLeftDockLayout(): void {
 
 export function teardownEditor(): void {
   void import("@/editor/workshop/queue/queueDock").then(({ unmountWorkshopQueueDock }) => unmountWorkshopQueueDock()).catch(() => undefined);
-  disposeFirstRunGuide?.();
-  disposeFirstRunGuide = null;
   disposeFirstBuildTheater?.();
   disposeFirstBuildTheater = null;
   panelRefreshEpoch += 1;

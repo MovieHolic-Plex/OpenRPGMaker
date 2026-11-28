@@ -1,5 +1,5 @@
 // editor/content/beodeulStarterMap.ts
-// 「예제로 시작」·첫 실행 안내 「작은 마을 추가하기」의 시작 마을 — 버들항(beodeul_city) 블록 조립 마을.
+// 「예제로 시작」의 시작 마을 — 버들항(beodeul_city) 블록 조립 마을.
 //
 // 왜 있나(2026-10-01): EasyRPG 계열 칩셋 폐기(2026-09-29) 뒤에도 두 경로는 합본 마을 칸 번호로 꾸민
 // createStarterMap(defaultMaps.ts)을 썼다. 새 프로젝트 기본이 버들항이 되면서(#1789) 첫 맵만 옛 칩셋으로 남았다.

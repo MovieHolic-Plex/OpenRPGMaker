@@ -5003,7 +5003,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   };
   const restoreCollapsed = (): void => {
     // 공개 진입점("조수 열기" · openAiAssistantPanel · 브리지 open)이 여기로 온다.
-    // 이미 열림(!collapsed)으로 기억돼 있어도 firstRunGuide·도크 불일치 등으로 가려져 있을 수 있으므로
+    // 이미 열림(!collapsed)으로 기억돼 있어도 도크 불일치 등으로 가려져 있을 수 있으므로
     // 열기 신호를 보내고 DOM 상태를 다시 맞춘다.
     if (typeof window !== "undefined") window.dispatchEvent(new Event("oprn:ai-panel-open"));
     if (!collapsed) {
