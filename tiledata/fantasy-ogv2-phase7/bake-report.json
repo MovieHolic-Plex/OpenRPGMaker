@@ -1,0 +1,66 @@
+{
+  "batch": "owner-ogv2-fantasy60-2026-11-28",
+  "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
+  "themes": {
+    "wizarding_world": {
+      "tiles_before": 2677,
+      "tiles_after": 2870,
+      "kits_added": 15,
+      "room_objects_total": 12,
+      "sheet_size": [
+        768,
+        960
+      ]
+    },
+    "gothic_manor": {
+      "tiles_before": 1653,
+      "tiles_after": 1853,
+      "kits_added": 15,
+      "room_objects_total": 12,
+      "sheet_size": [
+        768,
+        624
+      ]
+    },
+    "sky_island": {
+      "tiles_before": 713,
+      "tiles_after": 872,
+      "kits_added": 8,
+      "room_objects_total": null,
+      "sheet_size": [
+        768,
+        304
+      ]
+    },
+    "prehistoric": {
+      "tiles_before": 787,
+      "tiles_after": 883,
+      "kits_added": 7,
+      "room_objects_total": null,
+      "sheet_size": [
+        768,
+        304
+      ]
+    },
+    "snow_north": {
+      "tiles_before": 1043,
+      "tiles_after": 1180,
+      "kits_added": 8,
+      "room_objects_total": null,
+      "sheet_size": [
+        768,
+        400
+      ]
+    },
+    "pirate_isles": {
+      "tiles_before": 1255,
+      "tiles_after": 1417,
+      "kits_added": 7,
+      "room_objects_total": null,
+      "sheet_size": [
+        768,
+        480
+      ]
+    }
+  }
+}

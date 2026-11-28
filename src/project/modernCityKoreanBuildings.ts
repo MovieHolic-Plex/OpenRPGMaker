@@ -20,7 +20,8 @@ export function koreanBuildingCatalog(pal: MCPalette): KRCand[] {
     const tag = (head: string) => tags.find((t) => t.startsWith(head))?.slice(head.length);
     if (id.startsWith("mc-bld-kr-")) {
       const program = tag("program:");
-      out.push({ id, type: `kr-${id.slice(10)}`, tier: (tag("tier:") as KRTier | undefined) ?? "medium", w: kit.width, h: kit.height, name: kit.name ?? id.slice(10), ...(program ? { program } : {}) });
+      const rawType = id.slice(10).replace(/-[A-Za-z]$/, "");
+      out.push({ id, type: `kr-${rawType}`, tier: (tag("tier:") as KRTier | undefined) ?? "medium", w: kit.width, h: kit.height, name: kit.name ?? rawType, ...(program ? { program } : {}) });
       continue;
     }
     const m = /^mc-bld-(.+?)-[A-C](?:-.+)?$/.exec(id); if (!m) continue;

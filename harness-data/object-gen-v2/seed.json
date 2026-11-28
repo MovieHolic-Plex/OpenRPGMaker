@@ -77,6 +77,62 @@
       "piecesDir": "tiledata/genre-boost-ogv2/pieces",
       "packDir": "tiledata/genre-boost-ogv2/dist-pack",
       "count": 6
+    },
+    {
+      "id": "ogv2-phase1-kr-blds",
+      "spec": "tiledata/modern-city/ogv2-phase1-kr-blds/spec.json",
+      "piecesDir": "tiledata/modern-city/ogv2-phase1-kr-blds/pieces",
+      "packDir": "tiledata/modern-city/ogv2-phase1-kr-blds/dist-pack",
+      "count": 60
+    },
+    {
+      "id": "ogv2-phase2-kr-complete",
+      "spec": "tiledata/modern-city/ogv2-phase2-kr-complete/spec.json",
+      "piecesDir": "tiledata/modern-city/ogv2-phase2-kr-complete/pieces",
+      "packDir": "tiledata/modern-city/ogv2-phase2-kr-complete/dist-pack",
+      "count": 60
+    },
+    {
+      "id": "ogv2-phase3-campus",
+      "spec": "tiledata/modern-campus/ogv2-phase3-campus/spec.json",
+      "piecesDir": "tiledata/modern-campus/ogv2-phase3-campus/pieces",
+      "packDir": "tiledata/modern-campus/ogv2-phase3-campus/dist-pack",
+      "count": 60
+    },
+    {
+      "id": "ogv2-phase4-jp",
+      "spec": "tiledata/jp-city/ogv2-phase4-jp/spec.json",
+      "piecesDir": "tiledata/jp-city/ogv2-phase4-jp/pieces",
+      "packDir": "tiledata/jp-city/ogv2-phase4-jp/dist-pack",
+      "count": 60
+    },
+    {
+      "id": "historical-ogv2-phase5",
+      "spec": "tiledata/historical-ogv2-phase5/spec.json",
+      "piecesDir": "tiledata/historical-ogv2-phase5/pieces",
+      "packDir": "tiledata/historical-ogv2-phase5/dist-pack",
+      "count": 48
+    },
+    {
+      "id": "murim-ogv2-p5",
+      "spec": "tiledata/murim-ogv2-p5/spec.json",
+      "piecesDir": "tiledata/murim-ogv2-p5/pieces",
+      "packDir": "tiledata/murim-ogv2-p5/dist-pack",
+      "count": 12
+    },
+    {
+      "id": "scifi-ogv2-phase6",
+      "spec": "tiledata/scifi-ogv2-phase6/spec.json",
+      "piecesDir": "tiledata/scifi-ogv2-phase6/pieces",
+      "packDir": "tiledata/scifi-ogv2-phase6/dist-pack",
+      "count": 60
+    },
+    {
+      "id": "fantasy-ogv2-phase7",
+      "spec": "tiledata/fantasy-ogv2-phase7/spec.json",
+      "piecesDir": "tiledata/fantasy-ogv2-phase7/pieces",
+      "packDir": "tiledata/fantasy-ogv2-phase7/dist-pack",
+      "count": 60
     }
   ]
 }

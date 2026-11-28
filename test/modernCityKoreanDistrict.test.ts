@@ -232,13 +232,26 @@ describe("한국 도시 지구 구성기", () => {
     }
   });
 
-  // 한국 건물 키트(mc-bld-kr-*)는 다른 일꾼이 굽는다 — 여기서는 있는 키트를 그 이름·태그로 베껴 급·제자리·옥상 규칙만 잰다.
+  it("구운 한국 건물 시트에서 역 앞에는 역사·터미널·지하철역사가, 대학가에는 대학 본관이 제자리에 선다", () => {
+    for (const seed of [1, 2, 3]) {
+      expect(composeModernCityStreet({ width: W, height: H, seed, district: { korean: true, kind: "station-front" } }, pal).buildings.some((d) => ["kr-ktx", "kr-terminal", "kr-subway"].includes(d.kind)), `station-front s${seed}`).toBe(true);
+      expect(composeModernCityStreet({ width: W, height: H, seed, district: { korean: true, kind: "campus-town" } }, pal).buildings.some((d) => d.kind === "kr-univ"), `campus-town s${seed}`).toBe(true);
+    }
+  });
+
+  // 한국 건물 키트(mc-bld-kr-*) 단건 픽스처 — 기본 시트의 한국 키트를 비우고 지정한 여덟 키트만 복제해 급·제자리·옥상 규칙만 따로 잰다.
   describe("한국 건물 키트가 시트에 있을 때", () => {
     const ts2 = createModernCityTileset();
+    (ts2 as { structureKits: { id: string }[] }).structureKits = ts2.structureKits!.filter((k) => !k.id.startsWith("mc-bld-kr-") && !k.id.startsWith("mc-roof-kr-"));
     const kits = ts2.structureKits as unknown as { id: string; name: string; width: number; height: number; ai?: Record<string, unknown> }[];
     const first = (type: string) => kits.find((k) => new RegExp(`^mc-bld-${type}-[A-C]`).test(k.id))!;
     // tags 는 준 그대로 붙인다(나라 표시를 여기서 덧붙이지 않는다) — 다른 나라 키트의 대역이 country:kr 을 달면 안 된다.
-    const clone = (from: { id: string }, id: string, tags: string[], extra: Record<string, unknown> = {}) => { const k = kits.find((x) => x.id === from.id)!; kits.push({ ...k, id, name: id, ai: { ...(k.ai ?? {}), tags, ...extra } }); };
+    const clone = (from: { id: string }, id: string, tags: string[], extra: Record<string, unknown> = {}) => {
+      const k = kits.find((x) => x.id === from.id)!;
+      const existing = kits.findIndex((x) => x.id === id);
+      if (existing >= 0) kits.splice(existing, 1);
+      kits.push({ ...k, id, name: id, ai: { ...(k.ai ?? {}), tags, ...extra } });
+    };
     for (const [type, kr, tier, prog] of [["conv", "conv", "small", "mc_konbini"], ["low3", "sangga3", "medium", "mc_restaurant"], ["dept", "dept", "xlarge", "mc_clothing"], ["school", "ktx", "xlarge", "mc_school_building"], ["office-wide", "univ", "xlarge", "mc_school_building"], ["tower10", "tower", "landmark", "mc_office"]] as const)
       clone(first(type), `mc-bld-kr-${kr}`, ["country:kr", `tier:${tier}`, `program:${prog}`]);
     const bakery = first("bakery");

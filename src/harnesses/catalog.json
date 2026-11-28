@@ -1825,6 +1825,11 @@
           "summary": "검증 통과한 조각과 spec.json 을 표준 oprn-store-pack/1 폴더(manifest.json + blobs/)로 컴파일한다."
         },
         {
+          "id": "ledger",
+          "title": "이력 원장 갱신",
+          "summary": "seed.json 에 등록된 모든 배치의 스프라이트 화소 해시·파일 해시·생성 스크립트·사양 설명(프롬프트)·팩 블롭 해시를 harness-data/object-gen-v2/ledger.json 에 기록한다."
+        },
+        {
           "id": "test",
           "title": "자체 시험",
           "summary": "서브레포(harness/object-gen-v2/tests) 파이썬 파이프라인 단위 시험을 실행한다."

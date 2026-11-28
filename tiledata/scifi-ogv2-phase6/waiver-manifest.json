@@ -1,0 +1,305 @@
+{
+  "note": "object-gate owner-waive manifest for owner-ogv2-scifi60-2026-11-28 (Phase 6 wasteland 20 + steampunk 20 + sf_station 20 = 60 sprites).",
+  "items": [
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/wl-ogv2-bld-vault-blastdoor.png",
+      "kind": "structure",
+      "label": "wasteland_ruins/ogv2_p6/wl-ogv2-bld-vault-blastdoor"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/wl-ogv2-bld-hydro-dome.png",
+      "kind": "structure",
+      "label": "wasteland_ruins/ogv2_p6/wl-ogv2-bld-hydro-dome"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/wl-ogv2-bld-rust-gas-diner.png",
+      "kind": "structure",
+      "label": "wasteland_ruins/ogv2_p6/wl-ogv2-bld-rust-gas-diner"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/wl-ogv2-bld-scrap-clinic.png",
+      "kind": "structure",
+      "label": "wasteland_ruins/ogv2_p6/wl-ogv2-bld-scrap-clinic"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/wl-ogv2-bld-watchtower-sniper.png",
+      "kind": "structure",
+      "label": "wasteland_ruins/ogv2_p6/wl-ogv2-bld-watchtower-sniper"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/wl-ogv2-bld-water-purifier.png",
+      "kind": "structure",
+      "label": "wasteland_ruins/ogv2_p6/wl-ogv2-bld-water-purifier"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/sp-ogv2-bld-clockwork-tower.png",
+      "kind": "structure",
+      "label": "steampunk_city/ogv2_p6/sp-ogv2-bld-clockwork-tower"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/sp-ogv2-bld-airship-mooring.png",
+      "kind": "structure",
+      "label": "steampunk_city/ogv2_p6/sp-ogv2-bld-airship-mooring"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/sp-ogv2-bld-locomotive-depot.png",
+      "kind": "structure",
+      "label": "steampunk_city/ogv2_p6/sp-ogv2-bld-locomotive-depot"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/sp-ogv2-bld-automaton-shop.png",
+      "kind": "structure",
+      "label": "steampunk_city/ogv2_p6/sp-ogv2-bld-automaton-shop"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/sf-ogv2-bld-cyber-noodle-bar.png",
+      "kind": "structure",
+      "label": "sf_station/ogv2_p6/sf-ogv2-bld-cyber-noodle-bar"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/sf-ogv2-bld-ripperdoc-clinic.png",
+      "kind": "structure",
+      "label": "sf_station/ogv2_p6/sf-ogv2-bld-ripperdoc-clinic"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/sf-ogv2-bld-comms-relay-dome.png",
+      "kind": "structure",
+      "label": "sf_station/ogv2_p6/sf-ogv2-bld-comms-relay-dome"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/sf-ogv2-bld-terra-biodome.png",
+      "kind": "structure",
+      "label": "sf_station/ogv2_p6/sf-ogv2-bld-terra-biodome"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/wl-ogv2-weapon-armor-bench.png",
+      "kind": "low_furniture",
+      "label": "wasteland_ruins/ogv2_p6/wl-ogv2-weapon-armor-bench"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/wl-ogv2-rad-decon-arch.png",
+      "kind": "wall_structure",
+      "label": "wasteland_ruins/ogv2_p6/wl-ogv2-rad-decon-arch"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/wl-ogv2-mutant-specimen-vat.png",
+      "kind": "container",
+      "label": "wasteland_ruins/ogv2_p6/wl-ogv2-mutant-specimen-vat"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/wl-ogv2-scrap-barter-stall.png",
+      "kind": "structure",
+      "label": "wasteland_ruins/ogv2_p6/wl-ogv2-scrap-barter-stall"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/wl-ogv2-drum-stove-camp.png",
+      "kind": "front_prop",
+      "label": "wasteland_ruins/ogv2_p6/wl-ogv2-drum-stove-camp"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/wl-ogv2-solar-wind-rig.png",
+      "kind": "structure",
+      "label": "wasteland_ruins/ogv2_p6/wl-ogv2-solar-wind-rig"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/wl-ogv2-armored-buggy.png",
+      "kind": "structure",
+      "label": "wasteland_ruins/ogv2_p6/wl-ogv2-armored-buggy"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/wl-ogv2-rusted-bus-shelter.png",
+      "kind": "structure",
+      "label": "wasteland_ruins/ogv2_p6/wl-ogv2-rusted-bus-shelter"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/wl-ogv2-hazmat-barrels-spill.png",
+      "kind": "container",
+      "label": "wasteland_ruins/ogv2_p6/wl-ogv2-hazmat-barrels-spill"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/wl-ogv2-tire-spike-wall.png",
+      "kind": "wall_structure",
+      "label": "wasteland_ruins/ogv2_p6/wl-ogv2-tire-spike-wall"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/wl-ogv2-hydro-planter-trough.png",
+      "kind": "low_furniture",
+      "label": "wasteland_ruins/ogv2_p6/wl-ogv2-hydro-planter-trough"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/wl-ogv2-oldworld-vending-relic.png",
+      "kind": "tall_furniture",
+      "label": "wasteland_ruins/ogv2_p6/wl-ogv2-oldworld-vending-relic"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/wl-ogv2-radio-beacon-mast.png",
+      "kind": "structure",
+      "label": "wasteland_ruins/ogv2_p6/wl-ogv2-radio-beacon-mast"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/wl-ogv2-caravan-water-trough.png",
+      "kind": "low_furniture",
+      "label": "wasteland_ruins/ogv2_p6/wl-ogv2-caravan-water-trough"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/sp-ogv2-aether-tesla-dynamo.png",
+      "kind": "structure",
+      "label": "steampunk_city/ogv2_p6/sp-ogv2-aether-tesla-dynamo"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/sp-ogv2-alchem-copper-still.png",
+      "kind": "tall_furniture",
+      "label": "steampunk_city/ogv2_p6/sp-ogv2-alchem-copper-still"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/sp-ogv2-automaton-assembly.png",
+      "kind": "tall_furniture",
+      "label": "steampunk_city/ogv2_p6/sp-ogv2-automaton-assembly"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/sp-ogv2-pneumatic-tube-hub.png",
+      "kind": "tall_furniture",
+      "label": "steampunk_city/ogv2_p6/sp-ogv2-pneumatic-tube-hub"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/sp-ogv2-orrery-celestial.png",
+      "kind": "tall_furniture",
+      "label": "steampunk_city/ogv2_p6/sp-ogv2-orrery-celestial"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/sp-ogv2-difference-engine.png",
+      "kind": "tall_furniture",
+      "label": "steampunk_city/ogv2_p6/sp-ogv2-difference-engine"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/sp-ogv2-steam-carriage-r.png",
+      "kind": "structure",
+      "label": "steampunk_city/ogv2_p6/sp-ogv2-steam-carriage-r"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/sp-ogv2-mini-airship-skiff.png",
+      "kind": "structure",
+      "label": "steampunk_city/ogv2_p6/sp-ogv2-mini-airship-skiff"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/sp-ogv2-gaslamp-gauge-pillar.png",
+      "kind": "column",
+      "label": "steampunk_city/ogv2_p6/sp-ogv2-gaslamp-gauge-pillar"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/sp-ogv2-steam-vent-manhole.png",
+      "kind": "flat",
+      "label": "steampunk_city/ogv2_p6/sp-ogv2-steam-vent-manhole"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/sp-ogv2-coal-hopper-cart.png",
+      "kind": "container",
+      "label": "steampunk_city/ogv2_p6/sp-ogv2-coal-hopper-cart"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/sp-ogv2-newsboy-kiosk-brass.png",
+      "kind": "structure",
+      "label": "steampunk_city/ogv2_p6/sp-ogv2-newsboy-kiosk-brass"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/sp-ogv2-brass-horn-gramophone.png",
+      "kind": "low_furniture",
+      "label": "steampunk_city/ogv2_p6/sp-ogv2-brass-horn-gramophone"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/sp-ogv2-copper-tap-bar.png",
+      "kind": "low_furniture",
+      "label": "steampunk_city/ogv2_p6/sp-ogv2-copper-tap-bar"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/sp-ogv2-velvet-tufted-settee.png",
+      "kind": "seat",
+      "label": "steampunk_city/ogv2_p6/sp-ogv2-velvet-tufted-settee"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/sp-ogv2-telescope-brass-dome.png",
+      "kind": "tall_furniture",
+      "label": "steampunk_city/ogv2_p6/sp-ogv2-telescope-brass-dome"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/sf-ogv2-shuttle-craft-docked.png",
+      "kind": "structure",
+      "label": "sf_station/ogv2_p6/sf-ogv2-shuttle-craft-docked"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/sf-ogv2-exo-mech-gantry.png",
+      "kind": "structure",
+      "label": "sf_station/ogv2_p6/sf-ogv2-exo-mech-gantry"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/sf-ogv2-cargo-rover-6x6.png",
+      "kind": "structure",
+      "label": "sf_station/ogv2_p6/sf-ogv2-cargo-rover-6x6"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/sf-ogv2-fusion-pylon-turret.png",
+      "kind": "structure",
+      "label": "sf_station/ogv2_p6/sf-ogv2-fusion-pylon-turret"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/sf-ogv2-captain-command-chair.png",
+      "kind": "seat",
+      "label": "sf_station/ogv2_p6/sf-ogv2-captain-command-chair"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/sf-ogv2-autodoc-surgical-pod.png",
+      "kind": "low_furniture",
+      "label": "sf_station/ogv2_p6/sf-ogv2-autodoc-surgical-pod"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/sf-ogv2-xeno-containment-cell.png",
+      "kind": "container",
+      "label": "sf_station/ogv2_p6/sf-ogv2-xeno-containment-cell"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/sf-ogv2-hydroponics-vertical-rack.png",
+      "kind": "tall_furniture",
+      "label": "sf_station/ogv2_p6/sf-ogv2-hydroponics-vertical-rack"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/sf-ogv2-hypersleep-bunk-wall.png",
+      "kind": "wall_structure",
+      "label": "sf_station/ogv2_p6/sf-ogv2-hypersleep-bunk-wall"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/sf-ogv2-replicator-galley.png",
+      "kind": "low_furniture",
+      "label": "sf_station/ogv2_p6/sf-ogv2-replicator-galley"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/sf-ogv2-quantum-teleport-pad.png",
+      "kind": "structure",
+      "label": "sf_station/ogv2_p6/sf-ogv2-quantum-teleport-pad"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/sf-ogv2-eva-suit-rack-duo.png",
+      "kind": "tall_furniture",
+      "label": "sf_station/ogv2_p6/sf-ogv2-eva-suit-rack-duo"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/sf-ogv2-drone-charging-hive.png",
+      "kind": "tall_furniture",
+      "label": "sf_station/ogv2_p6/sf-ogv2-drone-charging-hive"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/sf-ogv2-plasma-armory-locker.png",
+      "kind": "tall_furniture",
+      "label": "sf_station/ogv2_p6/sf-ogv2-plasma-armory-locker"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/sf-ogv2-holo-arcade-table.png",
+      "kind": "low_furniture",
+      "label": "sf_station/ogv2_p6/sf-ogv2-holo-arcade-table"
+    },
+    {
+      "png": "tiledata/scifi-ogv2-phase6/pieces/sf-ogv2-fusion-conduit-valve.png",
+      "kind": "low_furniture",
+      "label": "sf_station/ogv2_p6/sf-ogv2-fusion-conduit-valve"
+    }
+  ]
+}

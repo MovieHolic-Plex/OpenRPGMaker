@@ -1,0 +1,245 @@
+{
+  "note": "object-gate owner-waive manifest for owner-ogv2-hist48-2026-11-28 (Phase 5 sengoku_edo 36 + desert_east 12 = 48 sprites).",
+  "items": [
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/se-ogv2-bld-kabuki-za.png",
+      "kind": "structure",
+      "label": "sengoku_edo/ogv2_p5/se-ogv2-bld-kabuki-za"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/se-ogv2-bld-bugyosho.png",
+      "kind": "structure",
+      "label": "sengoku_edo/ogv2_p5/se-ogv2-bld-bugyosho"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/se-ogv2-bld-watchtower-hikeshi.png",
+      "kind": "structure",
+      "label": "sengoku_edo/ogv2_p5/se-ogv2-bld-watchtower-hikeshi"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/se-ogv2-bld-ryotei-river.png",
+      "kind": "structure",
+      "label": "sengoku_edo/ogv2_p5/se-ogv2-bld-ryotei-river"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/se-ogv2-bld-kusuri-tonya.png",
+      "kind": "structure",
+      "label": "sengoku_edo/ogv2_p5/se-ogv2-bld-kusuri-tonya"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/se-ogv2-bld-arched-drum-bridge.png",
+      "kind": "structure",
+      "label": "sengoku_edo/ogv2_p5/se-ogv2-bld-arched-drum-bridge"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/se-ogv2-gold-byobu-tiger.png",
+      "kind": "tall_furniture",
+      "label": "sengoku_edo/ogv2_p5/se-ogv2-gold-byobu-tiger"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/se-ogv2-war-camp-map-table.png",
+      "kind": "low_furniture",
+      "label": "sengoku_edo/ogv2_p5/se-ogv2-war-camp-map-table"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/se-ogv2-tanegashima-gun-rack.png",
+      "kind": "tall_furniture",
+      "label": "sengoku_edo/ogv2_p5/se-ogv2-tanegashima-gun-rack"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/se-ogv2-yumi-ya-stand.png",
+      "kind": "tall_furniture",
+      "label": "sengoku_edo/ogv2_p5/se-ogv2-yumi-ya-stand"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/se-ogv2-chigaidana-shelf.png",
+      "kind": "tall_furniture",
+      "label": "sengoku_edo/ogv2_p5/se-ogv2-chigaidana-shelf"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/se-ogv2-shokudai-pair.png",
+      "kind": "front_prop",
+      "label": "sengoku_edo/ogv2_p5/se-ogv2-shokudai-pair"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/se-ogv2-karakuri-revolving-wall.png",
+      "kind": "wall_structure",
+      "label": "sengoku_edo/ogv2_p5/se-ogv2-karakuri-revolving-wall"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/se-ogv2-hidden-floor-trapdoor.png",
+      "kind": "low_furniture",
+      "label": "sengoku_edo/ogv2_p5/se-ogv2-hidden-floor-trapdoor"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/se-ogv2-katana-forge-bellows.png",
+      "kind": "low_furniture",
+      "label": "sengoku_edo/ogv2_p5/se-ogv2-katana-forge-bellows"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/se-ogv2-sword-anvil-quench.png",
+      "kind": "low_furniture",
+      "label": "sengoku_edo/ogv2_p5/se-ogv2-sword-anvil-quench"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/se-ogv2-katana-polishing-bench.png",
+      "kind": "low_furniture",
+      "label": "sengoku_edo/ogv2_p5/se-ogv2-katana-polishing-bench"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/se-ogv2-kaidan-tansu.png",
+      "kind": "tall_furniture",
+      "label": "sengoku_edo/ogv2_p5/se-ogv2-kaidan-tansu"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/se-ogv2-chaya-red-bench.png",
+      "kind": "seat",
+      "label": "sengoku_edo/ogv2_p5/se-ogv2-chaya-red-bench"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/se-ogv2-komodaru-stack.png",
+      "kind": "container",
+      "label": "sengoku_edo/ogv2_p5/se-ogv2-komodaru-stack"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/se-ogv2-apothecary-hyakumi.png",
+      "kind": "tall_furniture",
+      "label": "sengoku_edo/ogv2_p5/se-ogv2-apothecary-hyakumi"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/se-ogv2-sobaya-noodle-boiler.png",
+      "kind": "low_furniture",
+      "label": "sengoku_edo/ogv2_p5/se-ogv2-sobaya-noodle-boiler"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/se-ogv2-rotenburo-rock-bath.png",
+      "kind": "structure",
+      "label": "sengoku_edo/ogv2_p5/se-ogv2-rotenburo-rock-bath"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/se-ogv2-shamisen-koto-corner.png",
+      "kind": "low_furniture",
+      "label": "sengoku_edo/ogv2_p5/se-ogv2-shamisen-koto-corner"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/se-ogv2-kago-palanquin.png",
+      "kind": "structure",
+      "label": "sengoku_edo/ogv2_p5/se-ogv2-kago-palanquin"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/se-ogv2-yatai-sushi-soba.png",
+      "kind": "structure",
+      "label": "sengoku_edo/ogv2_p5/se-ogv2-yatai-sushi-soba"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/se-ogv2-kosatsu-noticeboard.png",
+      "kind": "structure",
+      "label": "sengoku_edo/ogv2_p5/se-ogv2-kosatsu-noticeboard"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/se-ogv2-sekisho-barrier.png",
+      "kind": "wall_structure",
+      "label": "sengoku_edo/ogv2_p5/se-ogv2-sekisho-barrier"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/se-ogv2-fire-water-tubs.png",
+      "kind": "container",
+      "label": "sengoku_edo/ogv2_p5/se-ogv2-fire-water-tubs"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/se-ogv2-matsuri-yagura-drum.png",
+      "kind": "structure",
+      "label": "sengoku_edo/ogv2_p5/se-ogv2-matsuri-yagura-drum"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/se-ogv2-jinmaku-curtain.png",
+      "kind": "wall_structure",
+      "label": "sengoku_edo/ogv2_p5/se-ogv2-jinmaku-curtain"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/se-ogv2-nobori-banner-row.png",
+      "kind": "front_prop",
+      "label": "sengoku_edo/ogv2_p5/se-ogv2-nobori-banner-row"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/se-ogv2-kagaribi-brazier.png",
+      "kind": "front_prop",
+      "label": "sengoku_edo/ogv2_p5/se-ogv2-kagaribi-brazier"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/se-ogv2-bamboo-taba-shield.png",
+      "kind": "wall_structure",
+      "label": "sengoku_edo/ogv2_p5/se-ogv2-bamboo-taba-shield"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/se-ogv2-horse-tether-trough.png",
+      "kind": "low_furniture",
+      "label": "sengoku_edo/ogv2_p5/se-ogv2-horse-tether-trough"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/se-ogv2-camp-war-gong.png",
+      "kind": "front_prop",
+      "label": "sengoku_edo/ogv2_p5/se-ogv2-camp-war-gong"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/de-ogv2-bld-turquoise-madrasa.png",
+      "kind": "structure",
+      "label": "desert_east/ogv2_p5/de-ogv2-bld-turquoise-madrasa"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/de-ogv2-bld-caravanserai-inn.png",
+      "kind": "structure",
+      "label": "desert_east/ogv2_p5/de-ogv2-bld-caravanserai-inn"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/de-ogv2-bld-hammam-bath.png",
+      "kind": "structure",
+      "label": "desert_east/ogv2_p5/de-ogv2-bld-hammam-bath"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/de-ogv2-bld-astrologer-tower.png",
+      "kind": "structure",
+      "label": "desert_east/ogv2_p5/de-ogv2-bld-astrologer-tower"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/de-ogv2-bld-bazaar-vault-hall.png",
+      "kind": "structure",
+      "label": "desert_east/ogv2_p5/de-ogv2-bld-bazaar-vault-hall"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/de-ogv2-bld-qanat-waterhouse.png",
+      "kind": "structure",
+      "label": "desert_east/ogv2_p5/de-ogv2-bld-qanat-waterhouse"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/de-ogv2-camel-resting-pack.png",
+      "kind": "figure",
+      "label": "desert_east/ogv2_p5/de-ogv2-camel-resting-pack"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/de-ogv2-spice-sacks-scales.png",
+      "kind": "container",
+      "label": "desert_east/ogv2_p5/de-ogv2-spice-sacks-scales"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/de-ogv2-brass-tea-divan.png",
+      "kind": "seat",
+      "label": "desert_east/ogv2_p5/de-ogv2-brass-tea-divan"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/de-ogv2-carpet-loom-vertical.png",
+      "kind": "tall_furniture",
+      "label": "desert_east/ogv2_p5/de-ogv2-carpet-loom-vertical"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/de-ogv2-oasis-noria-wheel.png",
+      "kind": "structure",
+      "label": "desert_east/ogv2_p5/de-ogv2-oasis-noria-wheel"
+    },
+    {
+      "png": "tiledata/historical-ogv2-phase5/pieces/de-ogv2-sultan-canopy-throne.png",
+      "kind": "seat",
+      "label": "desert_east/ogv2_p5/de-ogv2-sultan-canopy-throne"
+    }
+  ]
+}

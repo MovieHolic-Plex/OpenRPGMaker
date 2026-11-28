@@ -31,7 +31,7 @@ export const MODERN_KR_CARD =
   "[Modern Korea type:street|house, style kr-modern] Use for Seoul or modern Korea. " +
   "street = Korean district, sized to the requested shops. For a specific setting use hints.district: sangga-alley, villa-town, apt-complex, blvd-office, market, campus-town, riverside, station-front. " +
   "features can request shops: 편의점, 카페, 은행, 병원, 사무실, 호텔, 백화점, 아파트, 주택, 빵집, 우체국, 경찰서. " +
-  "house = one interior in that city: PC방 (PC bang: gaming seats, counter, snack bar) · 고깃집/삼겹살집 (Korean BBQ) · 실내포차/치킨호프 (pocha, draft beer) · 분식집/국밥집 (tteokbokki, kimbap, gukbap) · 코인노래방/당구장 (coin karaoke, billiards) · 스터디카페/헬스장 (study cafe, fitness gym) · 찜질방/불가마 (Korean sauna) · 카페 (bar counter, seats) · 편의점 · 지하철역 (subway station) · 사무실 · 아파트 · 빌딩 로비 (lobby) · 은행 · 병원 · 마트 · 백화점 · 영화관 (cinema) · 식당 (restaurant) · 미술관 (gallery) · 도서관 (library) · 시청 (city hall) · 의원 (clinic) · 빵집 카페 · 창고 (warehouse). Use the full venue name or hints.program.";
+  "house = one interior in that city: PC방 · 고깃집/삼겹살집 · 실내포차/치킨호프 · 분식집/국밥집 · 코인노래방/당구장 · 스터디카페/헬스장 · 찜질방/불가마 · 올리브영/다이소 · 학원 · 보드게임카페/방탈출 · 미용실 · 예식장 · 군부대 PX · 카페 · 편의점 · 지하철역 · 사무실 · 아파트 · 빌딩 로비 · 은행 · 병원 · 마트 · 백화점 · 영화관 · 식당 · 미술관 · 도서관 · 시청 · 의원 · 빵집 카페 · 창고. Use the full venue name or hints.program.";
 
 type Rule = readonly [RegExp, string];
 const has = (text: string, re: RegExp): boolean => re.test(text);

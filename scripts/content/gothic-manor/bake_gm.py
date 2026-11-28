@@ -44,8 +44,10 @@ MODULES = ['terrain', 'bld_manor', 'bld_chapel', 'bld_misc', 'yard2', 'gy_props'
 
 # ───────────────────────── 핀 ─────────────────────────
 class Pins:
-    def __init__(self, path):
+    def __init__(self, path, reserved_path=None):
         prev = json.load(open(path, encoding='utf-8')) if os.path.exists(path) else {}
+        res_doc = json.load(open(reserved_path, encoding='utf-8')) if (reserved_path and os.path.exists(reserved_path)) else {}
+        self.reserved = set((res_doc.get('cells') or {}).values())
         self.map = dict(prev.get('cells', {})); self.strips = dict(prev.get('strips', {}))
         used = list(self.map.values()) + [b + n - 1 for b, n in self.strips.values()]
         self.next_id = max(used) + 1 if used else 1        # 0 번은 빈 칸으로 남긴다
@@ -53,14 +55,18 @@ class Pins:
 
     def one(self, key):
         self.used.add(key)
-        if key not in self.map: self.map[key] = self.next_id; self.next_id += 1
+        if key not in self.map:
+            while self.next_id in self.reserved:
+                self.next_id += 1
+            self.map[key] = self.next_id; self.next_id += 1
         return self.map[key]
 
     def block(self, key, n):
         """한 행 안의 연속 n 칸. 반환 첫 번호."""
         self.used.add(key)
         if key in self.strips and self.strips[key][1] == n: return self.strips[key][0]
-        if self.next_id % TPR + n > TPR: self.next_id += TPR - self.next_id % TPR
+        while (self.next_id % TPR + n > TPR) or any((self.next_id + i) in self.reserved for i in range(n)):
+            self.next_id += (TPR - self.next_id % TPR) if (self.next_id % TPR + n > TPR) else 1
         self.strips[key] = [self.next_id, n]; self.next_id += n
         return self.strips[key][0]
 
@@ -115,7 +121,8 @@ def adopted():
 # ───────────────────────── 굽기 ─────────────────────────
 def bake(dry=False):
     regs, pieces, autos, runs, rejected, asm = adopted()
-    pins = Pins(P['pins'])
+    p7_own = os.path.join(ROOT, 'tiledata', 'fantasy-ogv2-phase7', 'baked-gothic.json')
+    pins = Pins(P['pins'], reserved_path=p7_own)
     img, info = {}, {}
     dedupe = {}
     strips = []
@@ -280,9 +287,21 @@ def bake(dry=False):
     rep['by_module'] = {m: by_mod.get(m, 0) for m in MODULES}
     rep['assembled'] = asm
     rep['rejected'] = rejected
-    rep['roomkit'] = dict(floors=len(room_spec['floors']), walls=len(room_spec['walls']))
+    rep['roomkit'] = dict(floors=len(room_spec['floors']), walls=len(room_spec['walls']), objects=len(room_spec.get('objects', {})))
     out = dict(data=data, sheet=sheet, report=rep, room_spec=room_spec, piece_cells=piece_cells)
-    if dry: return out
+    p7_path = os.path.join(ROOT, 'scripts', 'content', 'ogv2-phase7', 'bake_ogv2_phase7.py')
+    if dry:
+        if os.path.exists(p7_path):
+            import importlib.util
+            spec_p7 = importlib.util.spec_from_file_location('bake_ogv2_phase7', p7_path)
+            mod_p7 = importlib.util.module_from_spec(spec_p7)
+            spec_p7.loader.exec_module(mod_p7)
+            p7_res = mod_p7.bake_theme('gothic_manor', dry=True)
+            final_c = max(count, p7_res['tiles_after'])
+            rep['ogv2_phase7'] = p7_res
+            rep['tiles'].update(count=final_c, rows=math.ceil(final_c / TPR), sheetPx=[TPR * 16, math.ceil(final_c / TPR) * 16], kits=len(kits) + p7_res['kits_added'])
+            rep['roomkit']['objects'] = len(room_spec.get('objects', {})) + sum(1 for t_n, *_ in mod_p7.INTERIORS if t_n == 'gothic_manor')
+        return out
     os.makedirs(os.path.dirname(P['png']), exist_ok=True)
     sheet.save(P['png'], optimize=True)
     wr = lambda path, obj, **kw: open(path, 'w', encoding='utf-8').write(json.dumps(obj, ensure_ascii=False, **kw) + '\n')
@@ -293,6 +312,19 @@ def bake(dry=False):
     wr(P['pins'], pins_out, indent=0)
     d2 = json.load(open(P['tileset'], encoding='utf-8')); s2 = Image.open(P['png']).convert('RGBA')
     rep['reassembly_from_files'] = sum(1 for k in d2['structureKits'] if not BL.same_image(BL.reassemble(k, s2, TPR), expected[k['id']]))
+    # object-gen-v2 Phase 7 고딕 저택 건물·실내 15종(gothicManorRoomSpec.json 포함) 자동 재적용 후 최종 수치를 보고서에 기록
+    if os.path.exists(p7_path):
+        import importlib.util
+        spec_p7 = importlib.util.spec_from_file_location('bake_ogv2_phase7', p7_path)
+        mod_p7 = importlib.util.module_from_spec(spec_p7)
+        spec_p7.loader.exec_module(mod_p7)
+        p7_res = mod_p7.bake_theme('gothic_manor', dry=False)
+        d_final = json.load(open(P['tileset'], encoding='utf-8'))
+        rs_final = json.load(open(P['roomspec'], encoding='utf-8'))
+        fc = d_final['count']
+        rep['ogv2_phase7'] = p7_res
+        rep['tiles'].update(count=fc, rows=math.ceil(fc / TPR), sheetPx=[TPR * 16, math.ceil(fc / TPR) * 16], kits=len(d_final['structureKits']))
+        rep['roomkit']['objects'] = len(rs_final.get('objects', {}))
     wr(P['report'], rep, indent=1)
     return out
 

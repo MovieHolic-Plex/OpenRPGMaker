@@ -1,0 +1,20 @@
+{
+  "gate": {
+    "bundle_open": 120,
+    "owner_waiver": {
+      "batch": "owner-ogv2-kr120-2026-11-28",
+      "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
+      "count": 120
+    }
+  },
+  "tiles_before": 15719,
+  "tiles_after": 18629,
+  "tiles_added_or_updated": 2910,
+  "sheet_size": [
+    768,
+    6224
+  ],
+  "kr_buildings_added": 66,
+  "kr_roof_props_added": 4,
+  "kr_street_props_added": 50
+}

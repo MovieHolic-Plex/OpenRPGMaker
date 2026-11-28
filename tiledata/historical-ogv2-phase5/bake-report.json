@@ -1,0 +1,24 @@
+{
+  "batch": "owner-ogv2-hist48-2026-11-28",
+  "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
+  "sengoku_edo": {
+    "tiles_before": 1281,
+    "tiles_after": 1701,
+    "kits_added": 36,
+    "room_objects_total": 53,
+    "sheet_size": [
+      768,
+      576
+    ]
+  },
+  "desert_east": {
+    "tiles_before": 1631,
+    "tiles_after": 1874,
+    "kits_added": 12,
+    "sheet_size": [
+      768,
+      640
+    ]
+  },
+  "murim_store_pack": "tiledata/murim-ogv2-p5/dist-pack"
+}

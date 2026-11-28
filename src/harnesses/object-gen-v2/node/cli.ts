@@ -67,6 +67,138 @@ export async function run(argv: string[]): Promise<number> {
     return runPy(["pack", ...rest]);
   }
 
+  if (stage === "ledger") {
+    const pyScript = `
+import hashlib, json, os, sys
+from pathlib import Path
+from PIL import Image
+from objectgen_v2.palette import pixel_sha256
+
+root = Path(${JSON.stringify(ROOT)})
+seed_p = root / "harness-data/object-gen-v2/seed.json"
+seed = json.loads(seed_p.read_text(encoding="utf-8"))
+
+# 1) Validate every seeded batch upfront before collecting or writing ledger.json
+for b in seed["batches"]:
+    spec_p = root / b["spec"]
+    pdir = root / b["piecesDir"]
+    if not spec_p.is_file():
+        sys.stderr.write(f"[object-gen-v2 ledger] missing spec file for {b['id']}: {b['spec']}\\n")
+        raise SystemExit(1)
+    if not pdir.is_dir():
+        sys.stderr.write(f"[object-gen-v2 ledger] missing piecesDir for {b['id']}: {b['piecesDir']}\\n")
+        raise SystemExit(1)
+    spec_doc = json.loads(spec_p.read_text(encoding="utf-8"))
+    expected_ids = {it["id"] for it in spec_doc.get("items", []) if isinstance(it, dict) and isinstance(it.get("id"), str)}
+    found_ids = {p.stem for p in pdir.glob("*.png")}
+    if not found_ids:
+        sys.stderr.write(f"[object-gen-v2 ledger] empty piecesDir for {b['id']}: {b['piecesDir']}\\n")
+        raise SystemExit(1)
+    missing_ids = sorted(expected_ids - found_ids)
+    if missing_ids:
+        sys.stderr.write(f"[object-gen-v2 ledger] missing expected PNGs in {b['id']}: {missing_ids[:10]}\\n")
+        raise SystemExit(1)
+
+# 2) Map sprite stem -> actual PNG generator script (exclude pack_*/bake_*/assemble*/render_*/build_map* scripts)
+NON_GEN_PREFIXES = ("pack_", "bake_", "assemble", "build_map", "render_", "run_all")
+script_candidates = []
+for sc_dir in sorted((root / "scripts/content").glob("*")):
+    if not sc_dir.is_dir() or sc_dir.name in ("dungeon-pilot", "fable-vs-carbon"):
+        continue
+    for py in sorted(sc_dir.rglob("*.py")):
+        if py.name.startswith(NON_GEN_PREFIXES):
+            continue
+        txt = py.read_text(encoding="utf-8", errors="ignore")
+        writes_png = (".save(" in txt) or ("save_png" in txt) or ("Image.fromarray" in txt)
+        script_candidates.append((0 if writes_png else 1, str(py.relative_to(root)), txt))
+script_candidates.sort(key=lambda t: (t[0], t[1]))
+
+script_of = {}
+for b in seed["batches"]:
+    pdir = root / b["piecesDir"]
+    for png in sorted(pdir.glob("*.png")):
+        key = f"{b['id']}:{png.stem}"
+        for _rank, rel_py, txt in script_candidates:
+            if (png.name in txt) or (f'"{png.stem}"' in txt) or (f"'{png.stem}'" in txt):
+                script_of[key] = rel_py
+                break
+
+batches_out = []
+total_items = 0
+for b in seed["batches"]:
+    spec_p = root / b["spec"]
+    spec = json.loads(spec_p.read_text(encoding="utf-8"))
+    pack_mf_p = root / b["packDir"] / "manifest.json"
+    pack_mf = json.loads(pack_mf_p.read_text(encoding="utf-8")) if pack_mf_p.exists() else {}
+    content = pack_mf.get("content") or {}
+    assets = content.get("assets") or {}
+    tilesets = content.get("tilesets") or {}
+    asset_id, asset_obj = next(iter(assets.items()), (None, {}))
+    sheet_blob = asset_obj.get("blob") if isinstance(asset_obj, dict) else None
+    ts_id, ts_obj = next(iter(tilesets.items()), (None, {}))
+    kit_ids = {
+        k["id"]
+        for k in (ts_obj.get("structureKits") or [])
+        if isinstance(k, dict) and isinstance(k.get("id"), str)
+    } if isinstance(ts_obj, dict) else set()
+
+    spec_by_id = {it["id"]: it for it in spec.get("items", []) if isinstance(it, dict) and "id" in it}
+    pdir = root / b["piecesDir"]
+    entries = []
+    for png in sorted(pdir.glob("*.png")):
+        stem = png.stem
+        im = Image.open(png).convert("RGBA")
+        f_sha = hashlib.sha256(png.read_bytes()).hexdigest()
+        p_sha = pixel_sha256(png)
+        s_it = spec_by_id.get(stem, {})
+        pack_ref = None
+        if sheet_blob and asset_id and ts_id:
+            pack_ref = {
+                "tilesetId": ts_id,
+                "assetId": asset_id,
+                "sheetBlob": sheet_blob,
+                "kitId": stem if stem in kit_ids else None,
+            }
+        entries.append({
+            "id": stem,
+            "png": str(png.relative_to(root)),
+            "width": im.width,
+            "height": im.height,
+            "pixelSha256": p_sha,
+            "fileSha256": f_sha,
+            "generatorScript": script_of.get(f"{b['id']}:{stem}"),
+            "promptBrief": s_it.get("description") or s_it.get("name") or stem,
+            "packRef": pack_ref,
+        })
+    total_items += len(entries)
+    batches_out.append({
+        "id": b["id"],
+        "spec": b["spec"],
+        "palette": spec.get("palette", seed.get("defaultPalette")),
+        "model": spec.get("model", "gemini-4-carbon (thought_level: medium)"),
+        "count": len(entries),
+        "items": entries,
+    })
+
+out_p = root / "harness-data/object-gen-v2/ledger.json"
+out_p.write_text(json.dumps({
+    "schema": "oprn-object-gen-v2-ledger/1",
+    "seed": "harness-data/object-gen-v2/seed.json",
+    "palette": seed.get("defaultPalette"),
+    "totalBatches": len(batches_out),
+    "totalSprites": total_items,
+    "batches": batches_out,
+}, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+print(f"[object-gen-v2] wrote ledger: {len(batches_out)} batches, {total_items} sprites -> {out_p.relative_to(root)}")
+`;
+    const res = spawnSync("python3", ["-c", pyScript], {
+      cwd: ROOT,
+      stdio: "inherit",
+      env: { ...process.env, PYTHONPATH: SUBREPO },
+    });
+    return res.status ?? 1;
+  }
+
   if (stage === "test") {
     const res = spawnSync("python3", ["-m", "unittest", "discover", "-s", join(SUBREPO, "tests"), "-v"], {
       cwd: SUBREPO,
@@ -84,6 +216,6 @@ export async function run(argv: string[]): Promise<number> {
     return res.status ?? 1;
   }
 
-  console.error(`알 수 없는 단계: ${stage} (허용: status | init-batch | verify | sheet | pack | test | sync)`);
+  console.error(`알 수 없는 단계: ${stage} (허용: status | init-batch | verify | sheet | pack | ledger | test | sync)`);
   return 2;
 }

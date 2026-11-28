@@ -1,0 +1,33 @@
+{
+  "batch": "owner-ogv2-scifi60-2026-11-28",
+  "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
+  "themes": {
+    "wasteland_ruins": {
+      "tiles_before": 2792,
+      "tiles_after": 3098,
+      "kits_added": 20,
+      "sheet_size": [
+        768,
+        1040
+      ]
+    },
+    "steampunk_city": {
+      "tiles_before": 1386,
+      "tiles_after": 1662,
+      "kits_added": 20,
+      "sheet_size": [
+        768,
+        560
+      ]
+    },
+    "sf_station": {
+      "tiles_before": 1225,
+      "tiles_after": 1532,
+      "kits_added": 20,
+      "sheet_size": [
+        768,
+        512
+      ]
+    }
+  }
+}

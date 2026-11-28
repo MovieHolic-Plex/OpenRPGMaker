@@ -117,7 +117,8 @@ def void_cell():
 def bake(dry=False):
     report = collections.OrderedDict()
     covers = _assembled()
-    pins = TB.Pins(P['pins'], TPR)
+    p5_own = os.path.join(ROOT, 'tiledata', 'historical-ogv2-phase5', 'baked-sengoku.json')
+    pins = TB.Pins(P['pins'], TPR, reserved_path=p5_own)
     O = TB.Outdoor(pins, TPR, 'se', '전국·에도')
     O.keep_old_cells(P['png'], P['tileset'])   # 옛 칸은 옛 그림 그대로, 바뀐 그림은 새 칸(이미 깔린 맵 보존)
     pieces = build_outdoor_pieces(report, covers)
@@ -174,7 +175,22 @@ def bake(dry=False):
                            interior_walls=len(spec['walls']), colors_outside_palette=len(off))
     report.update(ver)
     out = dict(data=data, sheet=sheet, spec=spec, report=report)
-    if dry: return out
+    p5_path = os.path.join(ROOT, 'scripts', 'content', 'ogv2-phase5', 'bake_ogv2_phase5.py')
+    if dry:
+        if os.path.exists(p5_path):
+            import importlib.util
+            spec_p5 = importlib.util.spec_from_file_location('bake_ogv2_phase5', p5_path)
+            mod_p5 = importlib.util.module_from_spec(spec_p5)
+            spec_p5.loader.exec_module(mod_p5)
+            p5_res = mod_p5.bake_sengoku(dry=True)
+            fc = max(count, p5_res['tiles_after'])
+            base_obj_ids = set(spec['objects'].keys())
+            p5_int_new = sum(1 for oid, *_ in mod_p5.SE_INTERIORS if oid not in base_obj_ids)
+            report['ogv2_phase5'] = p5_res
+            report['tiles'].update(count=fc, rows=-(-fc // TPR), sheetPx=[TPR * 16, -(-fc // TPR) * 16],
+                                   kits=len(data['structureKits']) + p5_res['kits_added'],
+                                   interior_objects=len(spec['objects']) + p5_int_new)
+        return out
     os.makedirs(os.path.dirname(P['png']), exist_ok=True)
     sheet.save(P['png'], optimize=True)
     wr = lambda path, obj, **kw: open(path, 'w', encoding='utf-8').write(json.dumps(obj, ensure_ascii=False, **kw) + '\n')
@@ -182,6 +198,19 @@ def bake(dry=False):
     wr(P['roomspec'], spec, separators=(',', ':'))
     wr(P['sheet'], dict(count=count, tilesPerRow=TPR), separators=(',', ': '))
     pins.save()
+    # object-gen-v2 Phase 5 전국·에도 건물·실내·야외 36종(sengokuEdoRoomSpec.json 포함) 자동 재적용 후 최종 수치를 보고서에 기록
+    if os.path.exists(p5_path):
+        import importlib.util
+        spec_p5 = importlib.util.spec_from_file_location('bake_ogv2_phase5', p5_path)
+        mod_p5 = importlib.util.module_from_spec(spec_p5)
+        spec_p5.loader.exec_module(mod_p5)
+        p5_res = mod_p5.bake_sengoku(dry=False)
+        d_final = json.load(open(P['tileset'], encoding='utf-8'))
+        rs_final = json.load(open(P['roomspec'], encoding='utf-8'))
+        fc = d_final['count']
+        report['ogv2_phase5'] = p5_res
+        report['tiles'].update(count=fc, rows=-(-fc // TPR), sheetPx=[TPR * 16, -(-fc // TPR) * 16],
+                               kits=len(d_final['structureKits']), interior_objects=len(rs_final['objects']))
     wr(P['report'], report, indent=1)
     return out
 
