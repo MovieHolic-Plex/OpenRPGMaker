@@ -6,6 +6,25 @@
 
 <!-- releases -->
 
+## 0.437.0 — 2026-11-28
+
+### 주요 변경
+
+- **database** — 자료집 개요를 '플레이어의 첫 10초' 보드로 개편 (#5407) (`59df99b`)
+
+### 기능
+
+- **database** — 자료집 개요를 '플레이어의 첫 10초' 보드로 개편 (#5407) (`59df99b`)
+
+<details>
+<summary>개발</summary>
+
+### 기타
+
+- **carbon** — bake remaining 307 Carbon Medium 1-pass remakes across jp_city (174), monster_* (78), and 9 themes (55) (#5406) (`c00ba97`)
+
+</details>
+
 ## 0.436.0 — 2026-11-28
 
 ### 주요 변경
