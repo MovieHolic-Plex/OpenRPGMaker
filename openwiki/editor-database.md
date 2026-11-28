@@ -8,14 +8,14 @@
 - **주인공 목록·인스펙터 UX**: `databaseActorStudio.ts`에 빠른 필터 칩(`전체`·`시작 파티`·`초상화 없음`·`인간형`·`몬스터·탈것`)과 격자 전환 버튼을 추가하고, `18-party-simplify.css`에 `data-column-count="1"` 열 규칙을 보강했다. 인스펙터 내부 탭(`actorSectionTabForSession`)은 다른 주인공으로 이동해도 유지되며, 히어로에 직업 바로 열기(`db-actor-hero-open-class`) 칩을 붙였다.
 - **Monster4~6 및 잔여 누락 43명 초상화 보완**: `sharedCharacterGraphics.json`에 `monster4/5/6` 24행을 등록하고(`sharedCharacterGraphicsSchema.ts` `BUNDLED_FORWARD_FILL` 확장), 신규 48×48 시트 4장(`missing-party-people` 9명·`missing-party-monster1` 16종·`missing-party-monster2` 10종·`missing-party-vehicles` 8종, `scripts/slice-faceset-sheets.mjs`로 낱장 분할)과 `faceLooks.ts`·`visualFamily.ts`·`assetLicenseAudit.ts`를 등록해 기본 파티 136명 전체가 중복·누락 없이 전용 초상화를 갖도록 했다. `retroRoster.ts`의 스프라이트와 불일치하던 이름 12건도 외형에 맞게 교정했다(`classId` 유지).
 
-## 자료집 좌측 단일 통합 레일 (2026-11-28, 2단 그룹 띠·오버레이 폐지)
+## 자료집 좌측 단일 통합 레일 (2026-11-28, 2단 그룹 띠·오버레이 폐지 및 4모드 CSS 수리)
 
 - **원인 실측:** 기존 2단 구조(64px `.db-group-strip` + 196px `position: absolute` 오버레이 `.db-tabs`)는 (1) 서랍이 열릴 때 본문 레코드 목록을 43~100% 가렸고(`시스템`은 3단 세로 메뉴 충돌), (2) 닫힌 초기 상태에서 검색·개요·최근 탭과 펼침 단서가 모두 사라졌으며, (3) `setRailOpen`이 넣은 인라인 `style="left: 64px"`가 닫기·리사이즈·도크 전환 후에도 남아 768px·도크·390px에서 레일이 본문 위로 64px 밀려 충돌했다.
-- **변경(`database.ts`·`sidebar.css`):**
-  - `.db-group-strip`(64px 띠)과 넓은 창의 오버레이 접기(`position: absolute` + `header.style.left`)를 제거하고, **단일 196px 좌측 통합 레일(`.db-tabs`)**에 검색·개요·모든 활성 구획 탭을 상시 노출한다(본문 가림 0px).
-  - 넓은 창(800px 이상)에서는 레일 상단 고정 버튼(`db-rail-collapse-toggle`, `oprn:database.railCollapsed`)으로 **196px ↔ 52px 아이콘 레일**을 수동 토글할 수 있으며, 접힌 상태에서 검색 입력에 포커스하면 자동으로 펼쳐진다.
-  - 빈 탭 묶음(`.db-tab-fold`)은 1줄 버튼(`빈 탭 펼치기 (+N)`)으로 압축하고(DOM 계약 `.db-tab-fold-count`/`.db-tab-fold-tab` 유지), 닫힌 `생활` 구획 머리는 `LIFE_SIM_ENABLED === false`일 때 숨긴다.
-  - 599px 이하 휴대 폭은 전용 상단 바(`db-phone-bar`: `파티 › 주인공 ▾` + 빠른 검색 `db-phone-search-btn`)와 본문을 밀지 않는 **2열 바텀 시트**(`.db-tabs` 오버레이 + `db-rail-scrim` 스크림 + `db-sheet-head`)로 분리해, 그룹 머리·개수 배지·빈 탭 펼치기 문구를 모두 보존한다.
+- **후속 CSS 충돌 수리(`sidebar.css`):** 초기 단일 레일 개편 직후 `:not([data-rail-collapsed="1"]) > .db-tabs > .db-tab`의 무범위 `!important`가 600~799px 아이콘 레일의 탭 폭을 25px로 찌그러뜨리고, 상단 `box-shadow` 확산 핵이 접힌 레일 검색 테두리·포커스 링을 잘라먹으며 포커스 스크롤 시 뒷글자가 비치고, `scrollbar-gutter: stable`이 52/56/48px 아이콘 레일을 좌측으로 치우치게 만들며, 와이드 도크(`>=2000px`)에서 `최근` 칩이 세로 1글자씩 터지고, 다크 바텀 시트 스크림(`--db-studio-text-1` 혼합)이 흰 안개로 반전되던 결함 7건을 수리했다.
+- **현재 계약(`database.ts`·`sidebar.css`):**
+  - `db-modal` 컨테이너 폭 기준 배타적 3구간(`min-width: 798px` 196px 단일 레일·수동 52px 아이콘 레일 / `600~797px` 56px 중앙 정렬 아이콘 레일 / `max-width: 599px` 상단 1줄 스위처 바 + 2열 바텀 시트)과 해상도 무관 `.is-docked` 48px 아이콘 레일로 분리해 규칙 간섭과 가로 넘침을 없앴다(`!important` 23건·hex 7건 감축).
+  - 상단 고정 영역은 `box-shadow` 확산 대신 `.db-tabs::before` 불투명 고정 배경판(78px/84px/52px/50px)으로 가려 포커스 링 절단과 스크롤 비침을 모두 제거했다.
+  - 599px 이하 바텀 시트는 `--bg-scrim`·`--db-studio-shadow-pop`으로 다크 테마를 정합화하고, `.db-sheet-head`를 시트 상단에 `sticky`로 고정하며 `개요` 카드를 2열 전폭(`1 / -1`)으로 배치했다.
 
 ## 이야기 › 대사 탭 「대본」 보기 — 이야기 순서 시나리오 (2026-10-25)
 
