@@ -198,10 +198,8 @@ export function mountFirstBuildTheater(
   const applyFocusChrome = (focused: boolean): void => {
     const leftSidebar = layout.querySelector<HTMLElement>(":scope > .ai-chat-sidebar");
     const leftResizer = layout.querySelector<HTMLElement>(":scope > .resizer-left");
-    const rightInspector = layout.querySelector<HTMLElement>(":scope > .right-inspector");
     if (leftSidebar) leftSidebar.style.display = focused ? "none" : "";
     if (leftResizer) leftResizer.style.display = focused ? "none" : "";
-    if (rightInspector) rightInspector.style.display = focused ? "none" : "";
   };
 
   const syncStatusBarHidden = (hideStatusBar: boolean): void => {

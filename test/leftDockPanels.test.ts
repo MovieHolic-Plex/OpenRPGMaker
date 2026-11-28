@@ -443,4 +443,40 @@ describe("왼쪽 열 조수 스레드 목록", () => {
       workspace.dispose();
     }
   });
+
+  it("layout has no right inspector", async () => {
+    const root = await mountEditor();
+    expect(findByTestId(root, "right-inspector")).toBeNull();
+    expect(root.querySelector(".right-inspector")).toBeNull();
+  });
+
+  it("narrow layout collapses the left column before the assistant", async () => {
+    storage.removeItem("oprn:left-column-collapsed:v2");
+    (window as { innerWidth: number }).innerWidth = 1366;
+    const root = await mountEditor();
+    const sidebar = findByTestId(root, "editor-ai-sidebar");
+    const aiPanel = findByTestId(root, "ai-panel");
+    expect(sidebar?.classList.contains("is-collapsed")).toBe(false);
+    expect(sidebar?.style.width).not.toBe("12px");
+    expect(aiPanel?.classList.contains("is-collapsed")).toBe(false);
+
+    const resizeHandlers = vi.mocked(window.addEventListener).mock.calls
+      .filter(([type]) => type === "resize")
+      .map(([, fn]) => fn as () => void);
+    expect(resizeHandlers.length).toBeGreaterThan(0);
+
+    (window as { innerWidth: number }).innerWidth = 1100;
+    for (const fn of resizeHandlers) fn();
+
+    expect(sidebar?.classList.contains("is-collapsed")).toBe(true);
+    expect(sidebar?.style.width).toBe("12px");
+    expect(aiPanel?.classList.contains("is-collapsed")).toBe(false);
+    expect(storage.getItem("oprn:left-column-collapsed:v2")).toBeNull();
+
+    (window as { innerWidth: number }).innerWidth = 1366;
+    for (const fn of resizeHandlers) fn();
+
+    expect(sidebar?.classList.contains("is-collapsed")).toBe(false);
+    expect(sidebar?.style.width).not.toBe("12px");
+  });
 });
