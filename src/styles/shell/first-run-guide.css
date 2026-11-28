@@ -1,6 +1,9 @@
 @layer shell {
-  .first-run-guide { height: 100%; overflow: auto; box-sizing: border-box; padding: 24px 20px; background: var(--bg-surface); color: var(--text-1); word-break: keep-all; }
+  .first-run-guide { position: fixed; right: 14px; bottom: 22px; width: min(392px, calc(100vw - 28px)); height: auto; max-height: calc(100vh - 96px); overflow: auto; box-sizing: border-box; padding: 24px 20px; border-radius: 14px; border: 1px solid var(--border-default); background: var(--bg-surface); box-shadow: var(--shadow-pop); color: var(--text-1); word-break: keep-all; pointer-events: auto; z-index: 44; }
   .first-run-guide[hidden] { display: none; }
+  @media (max-width: 960px) {
+    .first-run-guide { width: min(360px, calc(100vw - 24px)); max-height: calc(100vh - 88px); right: 12px; bottom: 16px; }
+  }
   .has-first-run-guide .ai-chat-float-host, .has-first-run-guide .ai-team-sidebar, .has-first-run-guide .ai-suggestion-peek { display: none !important; }
   .first-run-guide-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .first-run-guide h2 { margin: 0; font-size: 16px; }

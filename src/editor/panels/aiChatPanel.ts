@@ -4382,9 +4382,13 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   // 접힌 패널을 AI 작업용으로 펼친다. 이미 열려 있으면 폭만 유지하고 종료 후 재접기 플래그는 유지.
   // 자동 경로 — 사용자의 저장된 접힘 선택(savePanelCollapsed)은 건드리지 않는다.
   expandForAiWork = (): void => {
+    if (typeof window !== "undefined") window.dispatchEvent(new Event("oprn:ai-panel-open"));
     clearAutoCollapseTimer();
     workspace.showChat();
-    if (!collapsed) return;
+    if (!collapsed) {
+      applyCollapsed();
+      return;
+    }
     collapsed = false;
     if (studio) applyStudio(false);
     applyCollapsed();
@@ -4410,7 +4414,14 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   };
   const restoreCollapsed = (): void => {
     // 공개 진입점("조수 열기" · openAiAssistantPanel · 브리지 open)이 여기로 온다.
-    if (!collapsed) return;
+    // 이미 열림(!collapsed)으로 기억돼 있어도 firstRunGuide·도크 불일치 등으로 가려져 있을 수 있으므로
+    // 열기 신호를 보내고 DOM 상태를 다시 맞춘다.
+    if (typeof window !== "undefined") window.dispatchEvent(new Event("oprn:ai-panel-open"));
+    if (!collapsed) {
+      applyCollapsed();
+      (input.disabled ? collapseButton : input).focus({ preventScroll: true });
+      return;
+    }
     clearAutoCollapseTimer();
     collapsed = false;
     collapseAfterAiWork = false; // 레일 클릭으로 연 직후 타이머에 다시 접히지 않게

@@ -2,6 +2,8 @@
 
 import { afterEach, expect, it, vi, describe, beforeEach } from "vitest";
 import { mountAgentModeDock } from "@/editor/agentMode/agentModeDock";
+import { openAiAssistantPanel } from "@/editor/aiAssistantBridge";
+import { mountFirstRunGuide } from "@/editor/panels/firstRunGuide";
 import { refreshAiConnectionStatus, resetAiConnectionStatusCache } from "@/editor/panels/aiConnectionStatus";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -124,6 +126,57 @@ describe("editorPanelsSuite", () => {
       expect(host.classList.contains("is-agent-mode")).toBe(true);
       switchRoute.click();
       expect(host.classList.contains("is-agent-mode")).toBe(false);
+
+      const collapse = document.createElement("button");
+      collapse.className = "ai-chat-collapse";
+      const onCollapse = vi.fn();
+      collapse.addEventListener("click", onCollapse);
+      host.append(collapse);
+      host.querySelector<HTMLButtonElement>("[data-testid='agent-mode-close']")!.click();
+      expect(onCollapse).toHaveBeenCalledTimes(1);
+    });
+
+    it("dismisses firstRunGuide and re-syncs dock classes when openAiAssistantPanel is invoked", async () => {
+      const project = createBlankProject();
+      project.flags.firstRunGuide = true;
+      store.replace(project);
+      editorState.set({ currentMapId: project.startMapId, selection: null });
+
+      const layout = document.createElement("div");
+      const dock = document.createElement("aside");
+      dock.className = "ai-right-dock is-collapsed";
+      layout.append(dock);
+      document.body.append(layout);
+
+      const disposeGuide = mountFirstRunGuide(dock, layout);
+      const panel = renderAiChatPanel();
+      dock.append(panel);
+      let collapseEvents = 0;
+      panel.addEventListener("oprn:ai-panel-collapse", () => {
+        collapseEvents += 1;
+        dock.classList.toggle("is-collapsed", panel.classList.contains("is-collapsed"));
+      });
+
+      try {
+        expect(layout.classList.contains("has-first-run-guide")).toBe(true);
+        expect(openAiAssistantPanel()).toBe(true);
+        expect(store.getCurrent().flags.firstRunGuide).toBe(false);
+        expect(layout.classList.contains("has-first-run-guide")).toBe(false);
+        expect(panel.classList.contains("is-collapsed")).toBe(false);
+        expect(dock.classList.contains("is-collapsed")).toBe(false);
+
+        // Even if the panel is already remembered as open, invoking openAiAssistantPanel re-emits collapse sync
+        // and clears any stale dock collapse or first-run-guide block.
+        dock.classList.add("is-collapsed");
+        const before = collapseEvents;
+        expect(openAiAssistantPanel()).toBe(true);
+        expect(collapseEvents).toBeGreaterThan(before);
+        expect(dock.classList.contains("is-collapsed")).toBe(false);
+      } finally {
+        disposeGuide();
+        teardownAiChatPanel();
+        await whenAiChatPanelSettled();
+      }
     });
   });
   describe("aiCollapsedUndoReach", () => {
