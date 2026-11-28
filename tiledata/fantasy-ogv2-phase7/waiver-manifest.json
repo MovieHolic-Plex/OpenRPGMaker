@@ -1,0 +1,305 @@
+{
+  "note": "object-gate owner-waive manifest for owner-ogv2-fantasy60-2026-11-28 (Phase 7 fantasy & adventure 60 sprites).",
+  "items": [
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/wz-ogv2-bld-wand-shop.png",
+      "kind": "structure",
+      "label": "wizarding_world/ogv2_p7/wz-ogv2-bld-wand-shop"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/wz-ogv2-bld-apothecary-magic.png",
+      "kind": "structure",
+      "label": "wizarding_world/ogv2_p7/wz-ogv2-bld-apothecary-magic"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/wz-ogv2-bld-owl-post-tower.png",
+      "kind": "structure",
+      "label": "wizarding_world/ogv2_p7/wz-ogv2-bld-owl-post-tower"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/gm-ogv2-bld-mausoleum-crypt.png",
+      "kind": "structure",
+      "label": "gothic_manor/ogv2_p7/gm-ogv2-bld-mausoleum-crypt"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/gm-ogv2-bld-gargoyle-chapel.png",
+      "kind": "structure",
+      "label": "gothic_manor/ogv2_p7/gm-ogv2-bld-gargoyle-chapel"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/gm-ogv2-bld-wrought-gatehouse.png",
+      "kind": "structure",
+      "label": "gothic_manor/ogv2_p7/gm-ogv2-bld-wrought-gatehouse"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/si-ogv2-bld-wind-windmill.png",
+      "kind": "structure",
+      "label": "sky_island/ogv2_p7/si-ogv2-bld-wind-windmill"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/si-ogv2-bld-celestial-sanctum.png",
+      "kind": "structure",
+      "label": "sky_island/ogv2_p7/si-ogv2-bld-celestial-sanctum"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/si-ogv2-bld-skyship-dock.png",
+      "kind": "structure",
+      "label": "sky_island/ogv2_p7/si-ogv2-bld-skyship-dock"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/ph-ogv2-bld-mammoth-rib-chieftain.png",
+      "kind": "structure",
+      "label": "prehistoric/ogv2_p7/ph-ogv2-bld-mammoth-rib-chieftain"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/ph-ogv2-bld-shaman-cave-shrine.png",
+      "kind": "structure",
+      "label": "prehistoric/ogv2_p7/ph-ogv2-bld-shaman-cave-shrine"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/sn-ogv2-bld-viking-meadhall.png",
+      "kind": "structure",
+      "label": "snow_north/ogv2_p7/sn-ogv2-bld-viking-meadhall"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/sn-ogv2-bld-igloo-ice-dome.png",
+      "kind": "structure",
+      "label": "snow_north/ogv2_p7/sn-ogv2-bld-igloo-ice-dome"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/sn-ogv2-bld-nordic-sauna.png",
+      "kind": "structure",
+      "label": "snow_north/ogv2_p7/sn-ogv2-bld-nordic-sauna"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/pi-ogv2-bld-smuggler-tavern.png",
+      "kind": "structure",
+      "label": "pirate_isles/ogv2_p7/pi-ogv2-bld-smuggler-tavern"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/pi-ogv2-bld-governor-fort.png",
+      "kind": "structure",
+      "label": "pirate_isles/ogv2_p7/pi-ogv2-bld-governor-fort"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/pi-ogv2-bld-shipwright-slipway.png",
+      "kind": "structure",
+      "label": "pirate_isles/ogv2_p7/pi-ogv2-bld-shipwright-slipway"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/wz-ogv2-great-hall-feast-table.png",
+      "kind": "low_furniture",
+      "label": "wizarding_world/ogv2_p7/wz-ogv2-great-hall-feast-table"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/wz-ogv2-house-hourglass-pedestal.png",
+      "kind": "tall_furniture",
+      "label": "wizarding_world/ogv2_p7/wz-ogv2-house-hourglass-pedestal"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/wz-ogv2-sorting-lectern-owl.png",
+      "kind": "tall_furniture",
+      "label": "wizarding_world/ogv2_p7/wz-ogv2-sorting-lectern-owl"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/wz-ogv2-cauldron-brewing-bench.png",
+      "kind": "low_furniture",
+      "label": "wizarding_world/ogv2_p7/wz-ogv2-cauldron-brewing-bench"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/wz-ogv2-potion-vial-cabinet.png",
+      "kind": "tall_furniture",
+      "label": "wizarding_world/ogv2_p7/wz-ogv2-potion-vial-cabinet"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/wz-ogv2-mandrake-potting-table.png",
+      "kind": "low_furniture",
+      "label": "wizarding_world/ogv2_p7/wz-ogv2-mandrake-potting-table"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/wz-ogv2-wand-boxes-counter.png",
+      "kind": "tall_furniture",
+      "label": "wizarding_world/ogv2_p7/wz-ogv2-wand-boxes-counter"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/wz-ogv2-chained-grimoire-shelves.png",
+      "kind": "tall_furniture",
+      "label": "wizarding_world/ogv2_p7/wz-ogv2-chained-grimoire-shelves"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/wz-ogv2-pensieve-basin-stand.png",
+      "kind": "low_furniture",
+      "label": "wizarding_world/ogv2_p7/wz-ogv2-pensieve-basin-stand"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/wz-ogv2-fourposter-magic-bed.png",
+      "kind": "low_furniture",
+      "label": "wizarding_world/ogv2_p7/wz-ogv2-fourposter-magic-bed"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/wz-ogv2-owl-perch-roost.png",
+      "kind": "tall_furniture",
+      "label": "wizarding_world/ogv2_p7/wz-ogv2-owl-perch-roost"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/wz-ogv2-floating-candelabra-hearth.png",
+      "kind": "wall_structure",
+      "label": "wizarding_world/ogv2_p7/wz-ogv2-floating-candelabra-hearth"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/gm-ogv2-vampire-banquet-table.png",
+      "kind": "low_furniture",
+      "label": "gothic_manor/ogv2_p7/gm-ogv2-vampire-banquet-table"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/gm-ogv2-canopy-coffin-bed.png",
+      "kind": "tall_furniture",
+      "label": "gothic_manor/ogv2_p7/gm-ogv2-canopy-coffin-bed"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/gm-ogv2-gargoyle-fireplace.png",
+      "kind": "wall_structure",
+      "label": "gothic_manor/ogv2_p7/gm-ogv2-gargoyle-fireplace"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/gm-ogv2-grandfather-pendulum-clock.png",
+      "kind": "tall_furniture",
+      "label": "gothic_manor/ogv2_p7/gm-ogv2-grandfather-pendulum-clock"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/gm-ogv2-cursed-armor-halberd.png",
+      "kind": "figure",
+      "label": "gothic_manor/ogv2_p7/gm-ogv2-cursed-armor-halberd"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/gm-ogv2-harpsichord-candelabra.png",
+      "kind": "tall_furniture",
+      "label": "gothic_manor/ogv2_p7/gm-ogv2-harpsichord-candelabra"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/gm-ogv2-marble-sarcophagus.png",
+      "kind": "low_furniture",
+      "label": "gothic_manor/ogv2_p7/gm-ogv2-marble-sarcophagus"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/gm-ogv2-occult-orrery-desk.png",
+      "kind": "low_furniture",
+      "label": "gothic_manor/ogv2_p7/gm-ogv2-occult-orrery-desk"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/gm-ogv2-iron-maiden-reliquary.png",
+      "kind": "tall_furniture",
+      "label": "gothic_manor/ogv2_p7/gm-ogv2-iron-maiden-reliquary"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/gm-ogv2-stained-rose-altar.png",
+      "kind": "tall_furniture",
+      "label": "gothic_manor/ogv2_p7/gm-ogv2-stained-rose-altar"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/gm-ogv2-velvet-chaise-portrait.png",
+      "kind": "seat",
+      "label": "gothic_manor/ogv2_p7/gm-ogv2-velvet-chaise-portrait"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/gm-ogv2-blood-chalice-sideboard.png",
+      "kind": "low_furniture",
+      "label": "gothic_manor/ogv2_p7/gm-ogv2-blood-chalice-sideboard"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/si-ogv2-cloud-skiff-vessel.png",
+      "kind": "structure",
+      "label": "sky_island/ogv2_p7/si-ogv2-cloud-skiff-vessel"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/si-ogv2-sunstone-astrolabe.png",
+      "kind": "structure",
+      "label": "sky_island/ogv2_p7/si-ogv2-sunstone-astrolabe"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/si-ogv2-floating-crystal-fountain.png",
+      "kind": "structure",
+      "label": "sky_island/ogv2_p7/si-ogv2-floating-crystal-fountain"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/si-ogv2-harpy-feather-totem.png",
+      "kind": "column",
+      "label": "sky_island/ogv2_p7/si-ogv2-harpy-feather-totem"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/si-ogv2-aether-bridge-arch.png",
+      "kind": "structure",
+      "label": "sky_island/ogv2_p7/si-ogv2-aether-bridge-arch"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/ph-ogv2-dino-egg-nest.png",
+      "kind": "organic",
+      "label": "prehistoric/ogv2_p7/ph-ogv2-dino-egg-nest"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/ph-ogv2-obsidian-knapping-pit.png",
+      "kind": "low_furniture",
+      "label": "prehistoric/ogv2_p7/ph-ogv2-obsidian-knapping-pit"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/ph-ogv2-megalith-dolmen-gate.png",
+      "kind": "structure",
+      "label": "prehistoric/ogv2_p7/ph-ogv2-megalith-dolmen-gate"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/ph-ogv2-hide-tanning-rack.png",
+      "kind": "tall_furniture",
+      "label": "prehistoric/ogv2_p7/ph-ogv2-hide-tanning-rack"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/ph-ogv2-amber-tar-seep.png",
+      "kind": "terrain",
+      "label": "prehistoric/ogv2_p7/ph-ogv2-amber-tar-seep"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/sn-ogv2-husky-dogsled.png",
+      "kind": "structure",
+      "label": "snow_north/ogv2_p7/sn-ogv2-husky-dogsled"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/sn-ogv2-ice-fishing-hole-tent.png",
+      "kind": "structure",
+      "label": "snow_north/ogv2_p7/sn-ogv2-ice-fishing-hole-tent"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/sn-ogv2-aurora-runestone-shrine.png",
+      "kind": "column",
+      "label": "snow_north/ogv2_p7/sn-ogv2-aurora-runestone-shrine"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/sn-ogv2-hot-spring-snow-tub.png",
+      "kind": "structure",
+      "label": "snow_north/ogv2_p7/sn-ogv2-hot-spring-snow-tub"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/sn-ogv2-mammoth-fur-drying-rack.png",
+      "kind": "tall_furniture",
+      "label": "snow_north/ogv2_p7/sn-ogv2-mammoth-fur-drying-rack"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/pi-ogv2-cannon-broadside-battery.png",
+      "kind": "structure",
+      "label": "pirate_isles/ogv2_p7/pi-ogv2-cannon-broadside-battery"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/pi-ogv2-rum-barrel-bar.png",
+      "kind": "low_furniture",
+      "label": "pirate_isles/ogv2_p7/pi-ogv2-rum-barrel-bar"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/pi-ogv2-kraken-figurehead-altar.png",
+      "kind": "structure",
+      "label": "pirate_isles/ogv2_p7/pi-ogv2-kraken-figurehead-altar"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-phase7/pieces/pi-ogv2-jolly-treasure-hoard.png",
+      "kind": "container",
+      "label": "pirate_isles/ogv2_p7/pi-ogv2-jolly-treasure-hoard"
+    }
+  ]
+}

@@ -238,7 +238,12 @@ describe("한국 도시 지구 구성기", () => {
     const kits = ts2.structureKits as unknown as { id: string; name: string; width: number; height: number; ai?: Record<string, unknown> }[];
     const first = (type: string) => kits.find((k) => new RegExp(`^mc-bld-${type}-[A-C]`).test(k.id))!;
     // tags 는 준 그대로 붙인다(나라 표시를 여기서 덧붙이지 않는다) — 다른 나라 키트의 대역이 country:kr 을 달면 안 된다.
-    const clone = (from: { id: string }, id: string, tags: string[], extra: Record<string, unknown> = {}) => { const k = kits.find((x) => x.id === from.id)!; kits.push({ ...k, id, name: id, ai: { ...(k.ai ?? {}), tags, ...extra } }); };
+    const clone = (from: { id: string }, id: string, tags: string[], extra: Record<string, unknown> = {}) => {
+      const k = kits.find((x) => x.id === from.id)!;
+      const existing = kits.findIndex((x) => x.id === id);
+      if (existing >= 0) kits.splice(existing, 1);
+      kits.push({ ...k, id, name: id, ai: { ...(k.ai ?? {}), tags, ...extra } });
+    };
     for (const [type, kr, tier, prog] of [["conv", "conv", "small", "mc_konbini"], ["low3", "sangga3", "medium", "mc_restaurant"], ["dept", "dept", "xlarge", "mc_clothing"], ["school", "ktx", "xlarge", "mc_school_building"], ["office-wide", "univ", "xlarge", "mc_school_building"], ["tower10", "tower", "landmark", "mc_office"]] as const)
       clone(first(type), `mc-bld-kr-${kr}`, ["country:kr", `tier:${tier}`, `program:${prog}`]);
     const bakery = first("bakery");

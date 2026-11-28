@@ -1,0 +1,305 @@
+{
+  "note": "object-gate owner-waive manifest for owner-ogv2-campus60-2026-11-28 (Phase 3 modern_campus 60 sprites).",
+  "items": [
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-bld-kr-highschool.png",
+      "kind": "structure",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-bld-kr-highschool"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-bld-kr-science-wing.png",
+      "kind": "structure",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-bld-kr-science-wing"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-bld-kr-art-music-hall.png",
+      "kind": "structure",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-bld-kr-art-music-hall"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-bld-kr-maejeom-pavilion.png",
+      "kind": "structure",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-bld-kr-maejeom-pavilion"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-bld-kr-amphitheater-stage.png",
+      "kind": "structure",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-bld-kr-amphitheater-stage"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-bld-kr-univ-gate.png",
+      "kind": "structure",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-bld-kr-univ-gate"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-bld-kr-engineering.png",
+      "kind": "structure",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-bld-kr-engineering"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-bld-kr-law-humanities.png",
+      "kind": "structure",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-bld-kr-law-humanities"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-bld-kr-student-plaza.png",
+      "kind": "structure",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-bld-kr-student-plaza"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-bld-kr-central-lib.png",
+      "kind": "structure",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-bld-kr-central-lib"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-bld-kr-indoor-arena.png",
+      "kind": "structure",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-bld-kr-indoor-arena"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-bld-kr-dorm-tower.png",
+      "kind": "structure",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-bld-kr-dorm-tower"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-chem-fume-hood.png",
+      "kind": "tall_furniture",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-chem-fume-hood"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-sci-lab-island.png",
+      "kind": "low_furniture",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-sci-lab-island"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-bio-skeleton-case.png",
+      "kind": "tall_furniture",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-bio-skeleton-case"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-coding-desk-row.png",
+      "kind": "low_furniture",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-coding-desk-row"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-maker-3dprinter-bench.png",
+      "kind": "low_furniture",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-maker-3dprinter-bench"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-campus-server-rack.png",
+      "kind": "tall_furniture",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-campus-server-rack"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-art-sink-canvas-rack.png",
+      "kind": "low_furniture",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-art-sink-canvas-rack"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-pottery-wheel-kiln.png",
+      "kind": "low_furniture",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-pottery-wheel-kiln"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-grand-piano-stage.png",
+      "kind": "low_furniture",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-grand-piano-stage"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-band-drum-amps.png",
+      "kind": "tall_furniture",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-band-drum-amps"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-broadcast-mixer-desk.png",
+      "kind": "low_furniture",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-broadcast-mixer-desk"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-broadcast-onair-wall.png",
+      "kind": "wall_mounted",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-broadcast-onair-wall"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-geupsik-bain-marie.png",
+      "kind": "low_furniture",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-geupsik-bain-marie"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-geupsik-sterilizer.png",
+      "kind": "tall_furniture",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-geupsik-sterilizer"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-geupsik-tray-return.png",
+      "kind": "low_furniture",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-geupsik-tray-return"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-maejeom-bread-shelf.png",
+      "kind": "tall_furniture",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-maejeom-bread-shelf"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-maejeom-drink-micro.png",
+      "kind": "tall_furniture",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-maejeom-drink-micro"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-student-kiosk-bar.png",
+      "kind": "low_furniture",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-student-kiosk-bar"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-lib-rfid-gates.png",
+      "kind": "low_furniture",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-lib-rfid-gates"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-lib-compact-stacks.png",
+      "kind": "tall_furniture",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-lib-compact-stacks"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-yaja-carrel-row.png",
+      "kind": "tall_furniture",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-yaja-carrel-row"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-staff-island-4.png",
+      "kind": "low_furniture",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-staff-island-4"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-infirmary-curtain-beds.png",
+      "kind": "low_furniture",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-infirmary-curtain-beds"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-counseling-tea-set.png",
+      "kind": "low_furniture",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-counseling-tea-set"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-gym-vault-ballcage.png",
+      "kind": "low_furniture",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-gym-vault-ballcage"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-gym-wall-pads-hoop.png",
+      "kind": "tall_furniture",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-gym-wall-pads-hoop"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-stage-podium-flag.png",
+      "kind": "tall_furniture",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-stage-podium-flag"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-clubroom-clutter-set.png",
+      "kind": "low_furniture",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-clubroom-clutter-set"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-dorm-washer-tower.png",
+      "kind": "tall_furniture",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-dorm-washer-tower"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-dorm-lobby-gate-locker.png",
+      "kind": "low_furniture",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-dorm-lobby-gate-locker"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-tiered-lecture-arc.png",
+      "kind": "low_furniture",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-tiered-lecture-arc"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-smart-e-podium.png",
+      "kind": "low_furniture",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-smart-e-podium"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-seminar-u-table.png",
+      "kind": "low_furniture",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-seminar-u-table"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-campus-goods-display.png",
+      "kind": "tall_furniture",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-campus-goods-display"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-cert-kiosk-duo.png",
+      "kind": "tall_furniture",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-cert-kiosk-duo"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-grad-gown-rack.png",
+      "kind": "low_furniture",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-grad-gown-rack"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-fest-tent-booth.png",
+      "kind": "structure",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-fest-tent-booth"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-fest-snack-cart.png",
+      "kind": "low_furniture",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-fest-snack-cart"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-grad-photo-wall.png",
+      "kind": "structure",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-grad-photo-wall"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-welcome-arch-banner.png",
+      "kind": "structure",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-welcome-arch-banner"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-amphitheater-step-bench.png",
+      "kind": "low_furniture",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-amphitheater-step-bench"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-campus-mobility-dock.png",
+      "kind": "low_furniture",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-campus-mobility-dock"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-track-hurdles-pair.png",
+      "kind": "low_furniture",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-track-hurdles-pair"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-baseball-backstop.png",
+      "kind": "structure",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-baseball-backstop"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-tennis-net-umpire.png",
+      "kind": "low_furniture",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-tennis-net-umpire"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-weather-stevenson-box.png",
+      "kind": "low_furniture",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-weather-stevenson-box"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-botany-greenhouse-pod.png",
+      "kind": "structure",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-botany-greenhouse-pod"
+    },
+    {
+      "png": "tiledata/modern-campus/ogv2-phase3-campus/pieces/mc-ogv2-shuttle-stop-totem.png",
+      "kind": "structure",
+      "label": "modern_campus/ogv2_p3/mc-ogv2-shuttle-stop-totem"
+    }
+  ]
+}
