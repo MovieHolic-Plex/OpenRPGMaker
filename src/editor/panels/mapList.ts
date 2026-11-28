@@ -1,4 +1,8 @@
+import { conversationScopeKey } from "@/ai/conversationStore";
 import { addMapFolder, duplicateMap, moveMapInTree, moveMapsInTree, renameMap, setStartMap } from "@/editor/actions";
+import { startAiThread, viewedAiThreadState } from "@/editor/aiAssistantBridge";
+import { aiThreadList, type ThreadFreshness, type ThreadListSnapshot, type ThreadRow } from "@/editor/aiThreadList";
+import { mapFreshnessFor } from "@/editor/aiThreadSeen";
 import { clearMapDissolveVeil } from "@/editor/mapDissolveVeil";
 import { attachDelayedTooltip } from "@/editor/delayedTooltip";
 import { confirmAndDeleteMap, confirmAndDeleteMapRecursive, confirmAndDeleteMaps, confirmAndDissolveFolder } from "@/editor/mapDeleteConfirm";
@@ -34,13 +38,23 @@ import { isJpCityMap, openJpCityPinRepairDialog } from "@/editor/jpCityPinRepair
 import type { MapId, MapTreeNode, Project } from "@/project/types";
 import { clearChildren, el } from "@/util/dom";
 import { isMapPanelCollapsed, setMapPanelCollapsed, toggleMapPanelCollapsed } from "@/editor/workspace/mapPanelSection";
+import {
+  highestMapThreadBadge,
+  notifyThreadSearchChange,
+  renderThreadRow,
+  THREAD_STATE_BADGE_TEXT,
+  threadTitleMatches,
+} from "./threadRows";
 
 type RenderNodeContext = {
   readonly activeId: string;
   /** 맵 id → 「조수 작업 중 / 잠금 대기」 배지(mapTreeAiBadges). */
   readonly aiBadges: ReadonlyMap<string, readonly MapAiBadge[]>;
   readonly canDeleteMap: boolean;
+  readonly mapFreshness: (mapId: MapId) => ThreadFreshness | undefined;
   readonly startMapId: MapId;
+  readonly threads: ThreadListSnapshot;
+  readonly viewedThreadId: string | null;
   readonly visibleIds: ReadonlySet<MapId>;
 };
 
@@ -91,7 +105,32 @@ let draggingMapId: MapId | null = null;
 let draggingMapIds: MapId[] = [];
 let renamingMapId: MapId | null = null;
 const selectedMapIds = new Set<MapId>();
+const expandedThreadMaps = new Set<MapId>();
 let lastClickedMapId: MapId | null = null;
+const EMPTY_THREAD_SNAPSHOT: ThreadListSnapshot = { gameWide: [], byMap: new Map(), echoes: new Map() };
+
+function mapThreadBadgeElements(
+  rows: readonly ThreadRow[] | undefined,
+  mapId: MapId,
+  mapFreshness?: ThreadFreshness,
+  aiBadges?: readonly MapAiBadge[],
+): HTMLElement[] {
+  const top = highestMapThreadBadge(rows, mapFreshness);
+  if (!top) return [];
+  if (
+    (top === "working" && aiBadges?.some((badge) => badge.kind === "working"))
+    || (top === "waiting" && aiBadges?.some((badge) => badge.kind === "waiting"))
+  ) {
+    return [];
+  }
+  return [
+    el("span", {
+      class: `ai-thread-map-badge is-${top}`,
+      text: THREAD_STATE_BADGE_TEXT[top],
+      dataset: { testid: `ai-thread-map-badge-${mapId}`, state: top },
+    }),
+  ];
+}
 // Navigation notifies editor-state subscribers synchronously. Track the actual
 // container render so subscribed panes and standalone switchers both refresh once.
 const mapListRenderVersions = new WeakMap<HTMLElement, number>();
@@ -108,11 +147,12 @@ export function renderMapList(container: HTMLElement, options?: MapListOptions):
     expandPathToMap(project.mapTree, activeId);
     lastExpandedMapId = activeId;
   }
-  if (mapFilterQuery.trim()) expandMatchingAncestors(project.mapTree, mapFilterQuery);
-
   const isBasic = currentMapListVariant !== "panel";
+  const threads = isBasic ? EMPTY_THREAD_SNAPSHOT : aiThreadList().snapshot();
+  if (mapFilterQuery.trim()) expandMatchingAncestors(project.mapTree, mapFilterQuery, threads);
+
   const mapCount = Object.keys(project.maps).length;
-  const visibleIds = visibleMapIds(project.mapTree, mapFilterQuery, mapFilterFacet);
+  const visibleIds = visibleMapIds(project.mapTree, mapFilterQuery, mapFilterFacet, threads);
   const section = el("div", {
     class: "panel-section map-tree-panel" + (isBasic ? " is-basic-flyout" : ""),
     dataset: { testid: "map-tree", mapListVariant: currentMapListVariant },
@@ -159,7 +199,7 @@ export function renderMapList(container: HTMLElement, options?: MapListOptions):
             }),
         ],
       }));
-      node.append(makeMapTreeHeaderActions(project.mapTree, mapCount));
+      node.append(makeMapTreeHeaderActions(project.mapTree, mapCount, threads));
       return node;
     })();
 
@@ -178,8 +218,18 @@ export function renderMapList(container: HTMLElement, options?: MapListOptions):
       pointerdown: (event) => beginTreeBoxSelect(event, tree),
     },
   });
+  const scopeKey = isBasic ? null : (threads.scope ?? conversationScopeKey(store.getProjectIdentity(), project));
   renderNode({
-    context: { activeId, aiBadges: watchMapAiBadges(), canDeleteMap: mapCount > 1, startMapId: project.startMapId, visibleIds },
+    context: {
+      activeId,
+      aiBadges: watchMapAiBadges(),
+      canDeleteMap: mapCount > 1,
+      mapFreshness: (mapId) => (scopeKey ? mapFreshnessFor(scopeKey, mapId) : undefined),
+      startMapId: project.startMapId,
+      threads,
+      viewedThreadId: viewedAiThreadState().id,
+      visibleIds,
+    },
     depth: 0,
     host: tree,
     node: project.mapTree,
@@ -201,6 +251,7 @@ export function renderMapList(container: HTMLElement, options?: MapListOptions):
             click: () => {
               mapFilterQuery = "";
               mapFilterFacet = "all";
+              notifyThreadSearchChange();
               rerenderMapList();
             },
           },
@@ -386,6 +437,7 @@ function commitMapFilterQuery(source: HTMLInputElement): void {
   }
   const caret = source.selectionStart ?? value.length;
   mapFilterQuery = value;
+  notifyThreadSearchChange();
   rerenderMapList();
   const input = currentMapListContainer?.querySelector<HTMLInputElement>("[data-testid='map-tree-filter']");
   input?.focus();
@@ -472,8 +524,13 @@ function renderNode(spec: RenderNodeSpec): void {
   const map = project.maps[node.mapId];
   const isFolder = isMapTreeFolder(node);
   const isStart = context.startMapId === node.mapId;
-  const hasChildren = node.children.length > 0;
-  const isCollapsed = collapsedMapIds.has(node.mapId) && !mapFilterQuery.trim() && mapFilterFacet === "all";
+  const query = mapFilterQuery.trim();
+  const allMapThreads = isFolder ? [] : (context.threads.byMap.get(node.mapId) ?? []);
+  const allMapEchoes = isFolder ? [] : (context.threads.echoes.get(node.mapId) ?? []);
+  const mapThreads = query ? allMapThreads.filter((row) => threadTitleMatches(row.title, query)) : allMapThreads;
+  const mapEchoes = query ? allMapEchoes.filter((row) => threadTitleMatches(row.title, query)) : allMapEchoes;
+  const hasChildren = node.children.length > 0 || mapThreads.length > 0 || mapEchoes.length > 0;
+  const isCollapsed = collapsedMapIds.has(node.mapId) && !query && mapFilterFacet === "all";
   const icon = isFolder || depth === 0 || hasChildren ? "folder" : "map-node";
   const actionContext: MapActionContext = {
     canDelete: isFolder || context.canDeleteMap,
@@ -606,6 +663,12 @@ function renderNode(spec: RenderNodeSpec): void {
           })]
           : []),
         ...mapAiBadgeElements(context.aiBadges.get(node.mapId), node.mapId),
+        ...mapThreadBadgeElements(
+          allMapThreads,
+          node.mapId,
+          context.mapFreshness(node.mapId),
+          context.aiBadges.get(node.mapId),
+        ),
       ],
     });
     // 한 텍스트 노드로 붙이면 `{0}×{1} · 이벤트 {2}` 가 뒤의 「N개 · 문 M개」까지
@@ -674,6 +737,40 @@ function renderNode(spec: RenderNodeSpec): void {
     const group = el("div", { attrs: { role: "group" } });
     for (const child of node.children) {
       renderNode({ context, depth: depth + 1, host: group, node: child });
+    }
+    if (mapThreads.length > 0 || mapEchoes.length > 0) {
+      const threadGroup = el("div", {
+        class: "ai-thread-group",
+        attrs: { role: "group", style: `--map-depth:${depth + 1};` },
+        dataset: { testid: `ai-thread-group-${node.mapId}` },
+      });
+      const shownThreads = !query && mapThreads.length > 5 && !expandedThreadMaps.has(node.mapId)
+        ? mapThreads.slice(0, 5)
+        : mapThreads;
+      for (const row of shownThreads) {
+        threadGroup.append(renderThreadRow(row, { selected: context.viewedThreadId === row.id }));
+      }
+      if (!query && mapThreads.length > shownThreads.length) {
+        threadGroup.append(
+          el("button", {
+            class: "ai-thread-more",
+            text: "더 보기",
+            attrs: { type: "button", style: `--map-depth:${depth + 1};` },
+            dataset: { testid: `ai-thread-more-${node.mapId}` },
+            on: {
+              click: (event) => {
+                event.stopPropagation();
+                expandedThreadMaps.add(node.mapId);
+                rerenderMapList();
+              },
+            },
+          }),
+        );
+      }
+      for (const echo of mapEchoes) {
+        threadGroup.append(renderThreadRow(echo, { echo: true, selected: context.viewedThreadId === echo.id }));
+      }
+      group.append(threadGroup);
     }
     if (group.childNodes.length > 0) host.append(group);
   }
@@ -875,8 +972,8 @@ function treeToggle(mapId: MapId, hasChildren: boolean, isCollapsed: boolean): H
   }) as HTMLButtonElement;
 }
 
-function makeMapTreeHeaderActions(root: MapTreeNode, mapCount: number): HTMLElement {
-  const allCollapsed = areAllBranchesCollapsed(root);
+function makeMapTreeHeaderActions(root: MapTreeNode, mapCount: number, threads: ThreadListSnapshot = EMPTY_THREAD_SNAPSHOT): HTMLElement {
+  const allCollapsed = areAllBranchesCollapsed(root, threads);
   return el("div", {
     class: "map-tree-header-actions",
     children: [
@@ -919,8 +1016,9 @@ function makeMapTreeHeaderActions(root: MapTreeNode, mapCount: number): HTMLElem
       }),
       treeAction({
         action: () => {
-          if (allCollapsed) expandAllMapTree(root);
-          else collapseAllMapTree(root);
+          const currentThreads = aiThreadList().snapshot();
+          if (areAllBranchesCollapsed(root, currentThreads)) expandAllMapTree(root, currentThreads);
+          else collapseAllMapTree(root, currentThreads);
           persistCollapsed();
           rerenderMapList();
         },
@@ -992,28 +1090,29 @@ function renameField(mapId: MapId, currentName: string): HTMLInputElement {
   }) as HTMLInputElement;
 }
 
-function areAllBranchesCollapsed(root: MapTreeNode): boolean {
-  const branches = branchMapIds(root);
+function areAllBranchesCollapsed(root: MapTreeNode, threads: ThreadListSnapshot = EMPTY_THREAD_SNAPSHOT): boolean {
+  const branches = branchMapIds(root, threads);
   return branches.length > 0 && branches.every((mapId) => collapsedMapIds.has(mapId));
 }
 
-function collapseAllMapTree(root: MapTreeNode): void {
-  for (const mapId of branchMapIds(root)) collapsedMapIds.add(mapId);
+function collapseAllMapTree(root: MapTreeNode, threads: ThreadListSnapshot = EMPTY_THREAD_SNAPSHOT): void {
+  for (const mapId of branchMapIds(root, threads)) collapsedMapIds.add(mapId);
 }
 
-function expandAllMapTree(root: MapTreeNode): void {
-  for (const mapId of branchMapIds(root)) collapsedMapIds.delete(mapId);
+function expandAllMapTree(root: MapTreeNode, threads: ThreadListSnapshot = EMPTY_THREAD_SNAPSHOT): void {
+  for (const mapId of branchMapIds(root, threads)) collapsedMapIds.delete(mapId);
 }
 
-function branchMapIds(root: MapTreeNode): readonly MapId[] {
+function branchMapIds(root: MapTreeNode, threads: ThreadListSnapshot = EMPTY_THREAD_SNAPSHOT): readonly MapId[] {
   const ids: MapId[] = [];
-  collectBranchMapIds(root, ids);
+  collectBranchMapIds(root, ids, threads);
   return ids;
 }
 
-function collectBranchMapIds(node: MapTreeNode, ids: MapId[]): void {
-  if (node.children.length > 0) ids.push(node.mapId);
-  for (const child of node.children) collectBranchMapIds(child, ids);
+function collectBranchMapIds(node: MapTreeNode, ids: MapId[], threads: ThreadListSnapshot): void {
+  const hasThreads = (threads.byMap.get(node.mapId)?.length ?? 0) > 0 || (threads.echoes.get(node.mapId)?.length ?? 0) > 0;
+  if (node.children.length > 0 || hasThreads) ids.push(node.mapId);
+  for (const child of node.children) collectBranchMapIds(child, ids, threads);
 }
 
 function expandPathToMap(root: MapTreeNode, mapId: MapId): void {
@@ -1021,12 +1120,19 @@ function expandPathToMap(root: MapTreeNode, mapId: MapId): void {
   for (const ancestor of path.slice(0, -1)) collapsedMapIds.delete(ancestor);
 }
 
-function expandMatchingAncestors(root: MapTreeNode, query: string): void {
+function mapThreadsMatchQuery(mapId: MapId, query: string, threads: ThreadListSnapshot): boolean {
+  return (threads.byMap.get(mapId) ?? []).some((row) => threadTitleMatches(row.title, query))
+    || (threads.echoes.get(mapId) ?? []).some((row) => threadTitleMatches(row.title, query));
+}
+
+function expandMatchingAncestors(root: MapTreeNode, query: string, threads: ThreadListSnapshot = EMPTY_THREAD_SNAPSHOT): void {
   const maps = store.getCurrent().maps;
   const walk = (node: MapTreeNode, path: MapId[]): void => {
     const nextPath = [...path, node.mapId];
-    if (nameMatches(maps[node.mapId]?.name ?? "", node.mapId, query)) {
+    const threadHit = mapThreadsMatchQuery(node.mapId, query, threads);
+    if (nameMatches(maps[node.mapId]?.name ?? "", node.mapId, query) || threadHit) {
       for (const ancestor of path) collapsedMapIds.delete(ancestor);
+      if (threadHit) collapsedMapIds.delete(node.mapId);
     }
     for (const child of node.children) walk(child, nextPath);
   };
@@ -1037,6 +1143,7 @@ function visibleMapIds(
   root: MapTreeNode,
   query: string,
   facet: MapFilterFacet,
+  threads: ThreadListSnapshot = EMPTY_THREAD_SNAPSHOT,
 ): Set<MapId> {
   const project = store.getCurrent();
   const trimmed = query.trim();
@@ -1044,7 +1151,9 @@ function visibleMapIds(
   const walk = (node: MapTreeNode, path: MapId[]): boolean => {
     const map = project.maps[node.mapId];
     const label = mapTreeNodeLabel(node, project.maps);
-    const textHit = !trimmed || nameMatches(label, node.mapId, trimmed);
+    const textHit = !trimmed
+      || nameMatches(label, node.mapId, trimmed)
+      || (!isMapTreeFolder(node) && mapThreadsMatchQuery(node.mapId, trimmed, threads));
     const facetHit = facet === "all" || (map ? mapMatchesFacet(map, node.mapId, facet) : false);
     const self = textHit && facetHit;
     let childHit = false;
@@ -1103,13 +1212,17 @@ function refreshAiBadgesInPlace(): void {
   const container = currentMapListContainer;
   if (!container?.isConnected) return;
   const badges = currentMapAiBadges(isProjectMap);
+  const threads = currentMapListVariant === "panel" ? aiThreadList().snapshot() : EMPTY_THREAD_SNAPSHOT;
   const prefix = "map-tree-node-";
   for (const row of container.querySelectorAll<HTMLElement>(`.map-item[data-testid^="${prefix}"]`)) {
     const mapId = row.dataset.testid!.slice(prefix.length);
     const line = row.querySelector(".map-tree-name-line");
     if (!line) continue;
-    for (const old of line.querySelectorAll(".map-tree-ai-badge")) old.remove();
-    line.append(...mapAiBadgeElements(badges.get(mapId), mapId));
+    for (const old of line.querySelectorAll(".map-tree-ai-badge, .ai-thread-map-badge")) old.remove();
+    line.append(
+      ...mapAiBadgeElements(badges.get(mapId), mapId),
+      ...mapThreadBadgeElements(threads.byMap.get(mapId), mapId),
+    );
   }
 }
 
@@ -1123,6 +1236,7 @@ function rerenderMapList(): void {
 export function setMapFilterQuery(value: string): void {
   if (value === mapFilterQuery) return;
   mapFilterQuery = value;
+  notifyThreadSearchChange();
   rerenderMapList();
 }
 
@@ -1135,6 +1249,7 @@ export function revealMapInDock(mapId: MapId): void {
   setMapPanelCollapsed(false);
   mapFilterQuery = '';
   mapFilterFacet = 'all';
+  notifyThreadSearchChange();
   expandPathToMap(store.getCurrent().mapTree, mapId);
   if (typeof window !== 'undefined' && document.querySelector('[data-testid="map-sidebar-section"]')) {
     window.dispatchEvent(new Event('oprn:ai-sidebar-maps'));
@@ -1454,8 +1569,18 @@ function applyTreeSelection(mapId: MapId, event: Event, isFolder: boolean): void
   const container = currentMapListContainer;
   const variant = currentMapListVariant;
   const externalFilter = currentExternalFilter;
+  if (!shift && !chord && variant === "panel" && collapsedMapIds.has(mapId)) {
+    collapsedMapIds.delete(mapId);
+    persistCollapsed();
+  }
   const renderedBeforeSelection = container ? mapListRenderVersions.get(container) : undefined;
   selectEditorMap(mapId);
+  if (!shift && !chord && variant === "panel") {
+    const viewed = viewedAiThreadState();
+    if (!(viewed.empty && viewed.homeDecided && viewed.homeMapId === mapId)) {
+      startAiThread(mapId);
+    }
+  }
   // Same-map/chord selection and unsubscribed surfaces still need an explicit
   // refresh. A different-map click in the activity pane has already refreshed it.
   if (container && mapListRenderVersions.get(container) === renderedBeforeSelection) {
@@ -1551,6 +1676,8 @@ export function resetMapListUiStateForTests(): void {
   draggingMapIds = [];
   renamingMapId = null;
   selectedMapIds.clear();
+  expandedThreadMaps.clear();
   lastClickedMapId = null;
   collapsedMapIds.clear();
+  notifyThreadSearchChange();
 }

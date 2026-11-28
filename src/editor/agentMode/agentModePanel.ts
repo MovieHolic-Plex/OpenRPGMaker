@@ -35,12 +35,27 @@ const STATUS_TEXT: Readonly<Record<string, string>> = { pending: "대기", in_pr
 const OPTION_TEXT: Readonly<Record<string, string>> = { allow_once: "한 번 허용", allow_always: "항상 허용", reject_once: "거절", reject_always: "항상 거절" };
 
 function toolNameOf(title: string): string {
-  return title.replace(/^mcp__oprn__/u, "").replace(/^oprn\//u, "").replace(/^oprn_(?!tools$|schema$|call$)/u, "");
+  return title
+    .replace(/^mcp__oprn__/u, "")
+    .replace(/^mcp\.oprn\./u, "")
+    .replace(/^oprn\//u, "")
+    .replace(/^oprn_(?!tools$|schema$|call$)/u, "");
+}
+
+/** codex-acp 는 MCP rawInput 을 `{ server: "oprn", tool: "...", arguments: {...} }` 로 감싸 보낸다. */
+function unwrapToolInput(title: string, rawInput: unknown): { readonly name: string; readonly input: Record<string, unknown> } {
+  const input = rawInput && typeof rawInput === "object" && !Array.isArray(rawInput) ? rawInput as Record<string, unknown> : {};
+  if (input.server === "oprn" && typeof input.tool === "string") {
+    const inner = input.arguments && typeof input.arguments === "object" && !Array.isArray(input.arguments)
+      ? input.arguments as Record<string, unknown>
+      : {};
+    return { name: toolNameOf(input.tool), input: inner };
+  }
+  return { name: toolNameOf(title), input };
 }
 
 function readableTool(title: string, rawInput: unknown): string {
-  const name = toolNameOf(title);
-  const input = rawInput && typeof rawInput === "object" ? rawInput as Record<string, unknown> : {};
+  const { name, input } = unwrapToolInput(title, rawInput);
   if (name === "oprn_call" && typeof input.name === "string") return TOOL_LABELS[input.name] ? `${TOOL_LABELS[input.name]} (${input.name})` : `도구 실행 · ${input.name}`;
   if (name === "oprn_tools" && typeof input.query === "string") return `도구 찾기 「${input.query}」`;
   if (name === "oprn_schema" && typeof input.name === "string") return `도구 설명 읽기 · ${input.name}`;
@@ -49,24 +64,38 @@ function readableTool(title: string, rawInput: unknown): string {
 
 /** 읽기만 하는 호출은 묻지 않는다 — 승인은 맵을 바꾸는 호출에만 뜬다. 셸 명령 인자가 섞인 호출은 자동 승인하지 않는다. */
 function isReadOnlyCall(title: string, rawInput: unknown): boolean {
-  const input = rawInput && typeof rawInput === "object" ? rawInput as Record<string, unknown> : {};
+  const raw = rawInput && typeof rawInput === "object" && !Array.isArray(rawInput) ? rawInput as Record<string, unknown> : {};
+  if (typeof raw.CommandLine === "string" || typeof raw.command === "string") return false;
+  const { name, input } = unwrapToolInput(title, rawInput);
   if (typeof input.CommandLine === "string" || typeof input.command === "string") return false;
-  const name = toolNameOf(title);
   if (name === "oprn_tools" || name === "oprn_schema") return true;
   const target = name === "oprn_call" && typeof input.name === "string" ? input.name : name;
   return getTool(target)?.mode === "read";
 }
 
-function outputText(update: Record<string, unknown>): string {
-  const raw = update.rawOutput;
-  const parts = Array.isArray(raw) ? raw : Array.isArray(update.content) ? update.content : [];
+function firstReadablePart(parts: readonly unknown[]): string {
   for (const part of parts) {
-    const item = part as { text?: unknown; content?: { text?: unknown } };
-    const text = typeof item.text === "string" ? item.text : typeof item.content?.text === "string" ? item.content.text : null;
+    const item = part as { text?: unknown; content?: { text?: unknown } } | null;
+    const text = typeof item?.text === "string" ? item.text : typeof item?.content?.text === "string" ? item.content.text : null;
     const line = text?.split("\n").map((value) => value.trim()).find((value) => value && !value.startsWith("```"));
     if (line) return line.slice(0, 200);
   }
-  if (raw && typeof raw === "object" && typeof (raw as { output?: unknown }).output === "string") return String((raw as { output: string }).output).split("\n")[0]!.slice(0, 200);
+  return "";
+}
+
+function outputText(update: Record<string, unknown>): string {
+  const raw = update.rawOutput;
+  const direct = firstReadablePart(Array.isArray(raw) ? raw : Array.isArray(update.content) ? update.content : []);
+  if (direct) return direct;
+  if (raw && typeof raw === "object" && !Array.isArray(raw)) {
+    const rec = raw as { output?: unknown; error?: unknown; result?: { content?: unknown } };
+    if (Array.isArray(rec.result?.content)) {
+      const nested = firstReadablePart(rec.result.content);
+      if (nested) return nested;
+    }
+    if (typeof rec.error === "string" && rec.error.trim()) return rec.error.trim().slice(0, 200);
+    if (typeof rec.output === "string") return rec.output.split("\n")[0]!.slice(0, 200);
+  }
   return typeof raw === "string" ? raw.slice(0, 200) : "";
 }
 
@@ -98,10 +127,14 @@ export function renderAgentModePanel(bridge: OprnAgentBridge, onReadyChange?: (r
   const undoButton = el("button", { class: "agent-mode-btn", text: "↶ 이번 턴 되돌리기", attrs: { type: "button", title: "에이전트가 이번 턴에 바꾼 것 전부를 한 번에 되돌립니다" }, dataset: { testid: "agent-mode-undo" } }) as HTMLButtonElement;
 
   const scroll = (): void => { log.scrollTop = log.scrollHeight; };
+  const usable = (agent: Availability): boolean => agent.ready && agent.loggedIn !== false;
+  let connecting = false;
   const refreshButtons = (): void => {
+    const anyReady = agentsNow.some(usable);
     sendButton.disabled = !connected || busy || !input.value.trim();
     stopButton.disabled = !busy;
     undoButton.disabled = busy || !(turn?.recorded);
+    connectButton.disabled = connecting || !anyReady;
     connectButton.textContent = connected ? "다시 연결" : "연결";
     connectButton.classList.toggle("primary", !connected);
   };
@@ -111,8 +144,6 @@ export function renderAgentModePanel(bridge: OprnAgentBridge, onReadyChange?: (r
     scroll();
     return node;
   };
-
-  const usable = (agent: Availability): boolean => agent.ready && agent.loggedIn !== false;
   const call = (action: Promise<unknown> | undefined, agentId: string): void => {
     void action?.catch((error: unknown) => {
       setupStates.set(agentId, { phase: "install-failed", message: error instanceof Error ? error.message : String(error) });
@@ -186,6 +217,7 @@ export function renderAgentModePanel(bridge: OprnAgentBridge, onReadyChange?: (r
     const anyReady = agents.some(usable);
     if (availWrap && !anyReady) availWrap.open = true;
     if (!connected) statusLine.textContent = anyReady ? "에이전트를 고르고 연결하세요." : canInstall ? "아래에서 에이전트를 설치하고 로그인하세요. 터미널은 필요 없습니다." : "이 PC 에 쓸 수 있는 에이전트가 없습니다.";
+    refreshButtons();
     onReadyChange?.(anyReady);
   };
   const refreshDetect = async (): Promise<void> => {
@@ -348,6 +380,13 @@ export function renderAgentModePanel(bridge: OprnAgentBridge, onReadyChange?: (r
         }
         break;
       }
+      case "log": {
+        const text = String(event.text ?? "").trim();
+        if (text && /error|fail|warn|denied|not supported|unauth|login|enoent|eperm/iu.test(text)) {
+          bubble("system", text.slice(0, 300));
+        }
+        break;
+      }
       default: break;
     }
     refreshButtons();
@@ -371,12 +410,14 @@ export function renderAgentModePanel(bridge: OprnAgentBridge, onReadyChange?: (r
   };
 
   connectButton.addEventListener("click", () => {
-    connectButton.disabled = true;
+    if (connecting || !agentsNow.some(usable)) return;
+    connecting = true;
+    refreshButtons();
     statusLine.textContent = "시작하는 중…";
     void bridge.start({ agent: agentSelect.value }).then(
       () => { connected = true; },
       (error: unknown) => { statusLine.textContent = error instanceof Error ? error.message : String(error); },
-    ).finally(() => { connectButton.disabled = false; refreshButtons(); });
+    ).finally(() => { connecting = false; refreshButtons(); });
   });
   const send = (): void => {
     const text = input.value.trim();

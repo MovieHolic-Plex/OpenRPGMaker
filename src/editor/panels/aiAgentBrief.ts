@@ -128,8 +128,15 @@ export function readAgentBrief(): AgentBrief {
  * 지시를 쓰고 보낸 뒤에야 — "의도 읽는 중…" 에서 멈춘 뒤에야 — 로그인이 필요하다는 걸 알았다.
  * 할 수 없는 일을 하라고 안내하지 않는다.
  */
-export function formatComposerPlaceholder(aiReady = true): string {
-  return aiReady ? "한 문장으로 지시" : "AI 연결 후 지시할 수 있어요";
+export type ComposerThreadHint = {
+  readonly empty: boolean;
+  readonly homeLabel: string;
+};
+
+export function formatComposerPlaceholder(aiReady = true, thread?: ComposerThreadHint): string {
+  if (!aiReady) return "AI 연결 후 지시할 수 있어요";
+  if (!thread) return "한 문장으로 지시";
+  return thread.empty ? `${thread.homeLabel}에 시키기…` : "이 스레드에 이어서 시키기…";
 }
 
 export function idlePresenceLine(brief: AgentBrief): string {

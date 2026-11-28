@@ -152,9 +152,10 @@ describe("AI 패널 크롬", () => {
     expect(deck?.contains(rail!)).toBe(true);
     expect(deck?.contains(body!)).toBe(true);
     expect(deck?.contains(bar!)).toBe(true);
-    for (const testid of ["ai-context-meter", "ai-new-chat", "ai-open-conversations", "ai-preference-toggle", "ai-command-menu-toggle", "ai-collapse", "ai-status"]) {
+    for (const testid of ["ai-context-meter", "ai-new-chat", "ai-preference-toggle", "ai-command-menu-toggle", "ai-collapse", "ai-status"]) {
       expect(rail?.contains(findByTestId(panel, testid)!), testid).toBe(true);
     }
+    expect(findByTestId(panel, "ai-open-conversations")).toBeNull();
     // 상태는 세 표면이 같은 값을 든다.
     expect(panel.dataset.aiState).toBe("idle");
     expect(rail?.dataset.aiState).toBe("idle");
@@ -354,7 +355,8 @@ describe("AI 패널 크롬", () => {
     expect(panel.querySelectorAll(".ai-composer-chip")).toHaveLength(0);
     expect(findByTestId(panel, "ai-authoring-examples")).toBeNull();
     expect(findByTestId(panel, "ai-start-visual-gallery")).toBeNull();
-    expect(input?.getAttribute("placeholder")).toBe(formatComposerPlaceholder());
+    const startMapName = store.getCurrent().maps[store.getCurrent().startMapId]?.name ?? "게임 전체";
+    expect(input?.getAttribute("placeholder")).toBe(formatComposerPlaceholder(true, { empty: true, homeLabel: startMapName }));
   });
 
   it("복귀 타깃으로 펼치면 저장값이 0이 된다", () => {

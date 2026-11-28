@@ -31,6 +31,7 @@ export interface AiActionMenuActions {
   readonly compactContext: () => void;
   readonly openSettings: () => void;
   readonly refreshWiki?: () => void;
+  readonly recoverConversations?: () => void;
   readonly showAcceptanceChecklist?: () => void;
 }
 
@@ -49,7 +50,7 @@ export interface AiActionMenuItems {
 export type AiActionMenuMeta = Partial<Record<"compact" | "instructions" | "tools" | "settings", () => string | null>>;
 
 interface ItemSpec {
-  readonly key: keyof AiActionMenuMeta | "export" | "usage-log" | "history" | "wiki" | "acceptance" | "authoring";
+  readonly key: keyof AiActionMenuMeta | "export" | "usage-log" | "history" | "wiki" | "recover-conversations" | "acceptance" | "authoring";
   readonly label: string;
   readonly icon: DeckIconName;
   readonly testid: string | null;
@@ -68,7 +69,16 @@ export function createAiActionMenuItems(options: {
   const itemClass = header ? "ai-more-menu-item" : "ai-command-menu-item";
   // 데크(2026-09-03): 아이콘 + 라벨 + 오른쪽 메타. 텍스트만 있던 6줄 목록이 640px 팝오버의 절반을 비웠다.
   const build = (spec: ItemSpec): HTMLButtonElement => {
-    const metaText = spec.key === "export" || spec.key === "usage-log" || spec.key === "history" || spec.key === "wiki" || spec.key === "acceptance" || spec.key === "authoring" ? null : options.meta?.[spec.key]?.() ?? null;
+    const metaText =
+      spec.key === "export"
+      || spec.key === "usage-log"
+      || spec.key === "history"
+      || spec.key === "wiki"
+      || spec.key === "recover-conversations"
+      || spec.key === "acceptance"
+      || spec.key === "authoring"
+        ? null
+        : options.meta?.[spec.key]?.() ?? null;
     return el("button", {
       class: itemClass,
       attrs: {
@@ -177,8 +187,16 @@ export function createAiActionMenuItems(options: {
     testid: header ? "ai-more-wiki" : "ai-command-menu-wiki",
     run: options.actions.refreshWiki,
   })] : [];
+  const recoverConversations = options.actions.recoverConversations ? [build({
+    key: "recover-conversations",
+    icon: "clock",
+    label: "서버에서 대화 기록 가져오기",
+    testid: header ? "ai-more-recover-conversations" : "ai-command-menu-recover-conversations",
+    title: "이 프로젝트의 서버 저장 대화 기록을 가져옵니다(모델 호출 없음)",
+    run: options.actions.recoverConversations,
+  })] : [];
   const primary = [instructions, settings, ...(acceptance ? [acceptance] : [])];
-  const advanced = [compact, ...authoring, ...wiki, exportItem, usageLog, history, tools];
+  const advanced = [compact, ...authoring, ...wiki, ...recoverConversations, exportItem, usageLog, history, tools];
 
   return {
     setHistoryOpen,
@@ -186,6 +204,6 @@ export function createAiActionMenuItems(options: {
     primary,
     advanced,
     // 헤더(숨은 툴바) 메뉴는 예전 순서를 유지한다.
-    items: [compact, instructions, ...authoring, ...wiki, exportItem, usageLog, history, tools, settings, ...(acceptance ? [acceptance] : [])],
+    items: [compact, instructions, ...authoring, ...wiki, ...recoverConversations, exportItem, usageLog, history, tools, settings, ...(acceptance ? [acceptance] : [])],
   };
 }

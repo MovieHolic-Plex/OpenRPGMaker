@@ -66,6 +66,45 @@ export type AiBridgeTurnResult = {
   readonly lastAssistantText?: string;
 };
 
+export interface ViewedAiThreadInfo {
+  readonly id: string | null;
+  readonly homeMapId: string | null;
+  readonly homeDecided: boolean;
+  readonly empty: boolean;
+}
+
+const EMPTY_VIEWED_THREAD: ViewedAiThreadInfo = {
+  id: null,
+  homeMapId: null,
+  homeDecided: false,
+  empty: true,
+};
+
+let viewedThreadInfo: ViewedAiThreadInfo = EMPTY_VIEWED_THREAD;
+const viewedThreadListeners = new Set<() => void>();
+
+export function viewedAiThreadState(): ViewedAiThreadInfo {
+  return viewedThreadInfo;
+}
+
+export function publishViewedAiThreadState(next: ViewedAiThreadInfo): void {
+  if (
+    viewedThreadInfo.id === next.id &&
+    viewedThreadInfo.homeMapId === next.homeMapId &&
+    viewedThreadInfo.homeDecided === next.homeDecided &&
+    viewedThreadInfo.empty === next.empty
+  ) {
+    return;
+  }
+  viewedThreadInfo = next;
+  for (const listener of [...viewedThreadListeners]) listener();
+}
+
+export function subscribeViewedAiThread(listener: () => void): () => void {
+  viewedThreadListeners.add(listener);
+  return () => { viewedThreadListeners.delete(listener); };
+}
+
 export type AiAssistantBridgeHandlers = {
   readonly send: (text: string, options?: AiBridgeSendOptions) => Promise<AiBridgeTurnResult>;
   /** 미뤄 둔 초안을 커밋한다. 성공하면 null, 실패하면 사유 한 줄. */
@@ -83,6 +122,10 @@ export type AiAssistantBridgeHandlers = {
   readonly openThread?: (id: string) => void;
   /** 지정한 집 맵(`null` = 게임 전체)에서 새 스레드를 시작한다. */
   readonly startThread?: (homeMapId: string | null) => void;
+  /** 스레드 이름을 바꾼다(저장소 + 열린 대화 머리). */
+  readonly renameThread?: (id: string, title: string) => Promise<boolean> | boolean;
+  /** 스레드를 삭제한다(돌던 실행 정리 + 열린 스레드면 새 대화 전환). */
+  readonly deleteThread?: (id: string) => Promise<boolean> | boolean;
   /** Local user action only; not a transport command or MCP/LLM tool. */
   readonly withdrawRequirement?: (action: RequirementWithdrawalAction) => boolean;
 };
@@ -142,6 +185,7 @@ export function unregisterAiAssistantBridge(): void {
   registration.retire();
   commandResults.clear();
   handlers = null;
+  publishViewedAiThreadState(EMPTY_VIEWED_THREAD);
   stopBridgeClient();
   if (typeof window !== "undefined") {
     delete window.__oprnAiBridge;
@@ -190,6 +234,18 @@ export function startAiThread(homeMapId: string | null): boolean {
   if (!handlers?.startThread) return false;
   handlers.startThread(homeMapId);
   return true;
+}
+
+/** 스레드 이름을 바꾼다. 패널 미마운트/미지원이면 false. */
+export async function renameAiThread(id: string, title: string): Promise<boolean> {
+  if (!handlers?.renameThread) return false;
+  return await handlers.renameThread(id, title);
+}
+
+/** 스레드를 삭제한다. 패널 미마운트/미지원이면 false. */
+export async function deleteAiThread(id: string): Promise<boolean> {
+  if (!handlers?.deleteThread) return false;
+  return await handlers.deleteThread(id);
 }
 
 // DB 모달 AI 바처럼 채팅 패널 **밖**에서 진행 중인 턴을 그리는 표면용 읽기 API.

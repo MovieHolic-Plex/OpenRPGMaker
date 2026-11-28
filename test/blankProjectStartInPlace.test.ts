@@ -17,7 +17,7 @@ describe("빈 프로젝트 시작 인계를 제자리로 얹기", () => {
       expect(withoutTilesetBodies(inPlace)).toBe(withoutTilesetBodies(seed));
       expect(JSON.stringify(inPlace.tilesets)).toBe(JSON.stringify(seed.tilesets));
       expect(inPlace.meta.title).toBe("별빛 마을");
-      expect(inPlace.flags.firstRunGuide).toBe(true);
+      expect(inPlace.flags.firstRunGuide).toBeUndefined();
     });
   }
 });

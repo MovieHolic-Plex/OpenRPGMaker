@@ -2400,6 +2400,52 @@ describe("editorPanelsSuite23", () => {
           vi.useRealTimers();
         }
       });
+      it("freshness: marks unseen result threads as new, clears on markThreadSeen, and marks later saves as changed", async () => {
+        const {
+          markThreadSeen,
+          mapFreshnessFor,
+          markMapSeen,
+          recordAiMapTouches,
+          resetAiThreadSeenForTests,
+          threadFreshnessFor,
+          whenAiThreadSeenSettled,
+        } = await import("@/editor/aiThreadSeen");
+        resetAiThreadSeenForTests();
+        try {
+          const scopeKey = "remote:freshness-spec";
+          const noResult = { ...summary("t_empty", 100, "map_a"), hasResult: false };
+          const firstResult = { ...summary("t_res", 200, "map_a"), hasResult: true };
+          expect(threadFreshnessFor(scopeKey, noResult)).toBeUndefined();
+          expect(threadFreshnessFor(scopeKey, firstResult)).toBe("new");
+
+          await markThreadSeen(scopeKey, "t_res", 200);
+          await whenAiThreadSeenSettled();
+          expect(threadFreshnessFor(scopeKey, firstResult)).toBeUndefined();
+
+          const updatedResult = { ...summary("t_res", 350, "map_a"), hasResult: true };
+          expect(threadFreshnessFor(scopeKey, updatedResult)).toBe("changed");
+
+          await markThreadSeen(scopeKey, "t_res", 400);
+          await whenAiThreadSeenSettled();
+          expect(threadFreshnessFor(scopeKey, updatedResult)).toBeUndefined();
+
+          await recordAiMapTouches(scopeKey, [
+            { mapId: "map_created", created: true, viewedNow: false },
+            { mapId: "map_edited", created: false, viewedNow: false },
+          ], 500);
+          await whenAiThreadSeenSettled();
+          expect(mapFreshnessFor(scopeKey, "map_created")).toBe("new");
+          expect(mapFreshnessFor(scopeKey, "map_edited")).toBe("changed");
+
+          await markMapSeen(scopeKey, "map_created", 600);
+          await markMapSeen(scopeKey, "map_edited", 600);
+          await whenAiThreadSeenSettled();
+          expect(mapFreshnessFor(scopeKey, "map_created")).toBeUndefined();
+          expect(mapFreshnessFor(scopeKey, "map_edited")).toBeUndefined();
+        } finally {
+          resetAiThreadSeenForTests();
+        }
+      });
     });
   });
   // 전투 자원·감정·장비 부여·장비 강화의 편집기 노출(#7 #9 #16 #21 #23). 폼에서 바꾼 값이 저장값에 닿는지 본다.

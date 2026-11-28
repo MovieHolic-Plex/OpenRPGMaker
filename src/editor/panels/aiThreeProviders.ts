@@ -458,18 +458,25 @@ export function renderAiThreeProviders(options: AiThreeProvidersOptions): AiThre
   }
 
   function buildModelListNote(family: LiveModelFamily, live: ReturnType<typeof getLiveModelState>, extra: number): HTMLElement {
-    const text = live.status === "loading"
-      ? "서버에서 모델 목록을 받는 중…"
+    const textSpans: HTMLElement[] = live.status === "loading"
+      ? [el("span", { text: "서버에서 모델 목록을 받는 중… " })]
       : live.status === "ok"
-        ? `서버 목록 ${live.models.length}개를 확인했어요${extra ? ` · 새 모델 ${extra}개를 목록에 더했어요` : ""}.`
+        ? [el("span", {
+          text: extra
+            ? `서버 목록 ${live.models.length}개를 확인했어요 · 새 모델 ${extra}개를 목록에 더했어요. `
+            : `서버 목록 ${live.models.length}개를 확인했어요. `,
+        })]
         : live.status === "failed"
-          ? `${live.message ?? "모델 목록을 받지 못했어요."} ${live.models.length ? "마지막으로 받은 목록을 쓰고 있어요." : "기본 목록을 쓰고 있어요."}`
-          : "";
+          ? [
+            el("span", { text: `${live.message ?? "모델 목록을 받지 못했어요."} ` }),
+            el("span", { text: `${live.models.length ? "마지막으로 받은 목록을 쓰고 있어요." : "기본 목록을 쓰고 있어요."} ` }),
+          ]
+          : [];
     return el("p", {
       class: "ai-config-help ai-three-note",
       dataset: { testid: `ai-provider-models-note-${family}`, status: live.status },
       children: [
-        ...(text ? [el("span", { text: `${text} ` })] : []),
+        ...textSpans,
         el("button", {
           class: "ai-settings-link",
           attrs: { type: "button" },

@@ -7,6 +7,7 @@
 // 창 전체의 겉모양(상태 글·중단 단추·패널 클래스·캔버스 진행)은 창이 갖고, 보이는 스레드일 때만 바꾼다.
 // 스레드의 로그는 붙어 있지 않을 수도 있다 — 숨은 스레드의 실행은 자기 로그에 말풍선을 계속 쌓고, 다시 보면 그대로 보인다.
 import type { AuditEntry } from "@/ai/assistantSession";
+import type { ConversationChangedRegion, ConversationDatabaseTarget } from "@/ai/mapConversationStore";
 import type { RunOutcome } from "@/ai/runOutcome";
 import type { AiCanvasProgress } from "@/editor/aiCanvasProgress";
 import type { MapRunRegion } from "@/editor/aiMapRunQueue";
@@ -67,6 +68,12 @@ export interface AiThread {
   homeMapId: string | null;
   /** 집 맵이 이미 정해졌는가. `startThreadFor(null)` 이나 기록에서 확정된 null 은 true 라 첫 사용자 말에서도 바뀌지 않는다. */
   homeDecided: boolean;
+  /** 사용자가 우클릭 「이름 바꾸기」로 직접 정한 제목(없으면 null). 자동 제목이 덮어쓰지 않는다. */
+  customTitle: string | null;
+  /** 맵별로 조수가 바꾼 확실한 영역(타일·이벤트 diff 또는 구조화된 도구 인자). 짐작값은 넣지 않는다. */
+  changedRegions: Record<string, ConversationChangedRegion>;
+  /** 조수가 바꾼 자료집 항목(「게임 전체」 스레드를 열 때 해당 줄을 보여 준다). */
+  databaseTarget: ConversationDatabaseTarget | null;
   readonly controller: ChatController;
   /** 이 스레드 전용 로그. 보이는 스레드만 창에 붙는다. */
   readonly log: HTMLElement;
@@ -135,6 +142,9 @@ export interface AiThreadInit {
   readonly scope: string | null;
   readonly homeMapId: string | null;
   readonly homeDecided?: boolean;
+  readonly customTitle?: string | null;
+  readonly changedRegions?: Readonly<Record<string, ConversationChangedRegion>>;
+  readonly databaseTarget?: ConversationDatabaseTarget | null;
   readonly entries?: readonly AuditEntry[];
 }
 
@@ -157,6 +167,9 @@ export function createAiThread(init: AiThreadInit, hooks: AiThreadHooks = {}): A
     scope: init.scope,
     homeMapId: init.homeMapId,
     homeDecided: init.homeDecided ?? init.homeMapId !== null,
+    customTitle: init.customTitle?.trim() || null,
+    changedRegions: init.changedRegions ? { ...init.changedRegions } : {},
+    databaseTarget: init.databaseTarget ?? null,
     controller: { session: null, auditHistory: [...(init.entries ?? [])], statusTimeline: [] },
     log,
     logHost: null,
@@ -208,9 +221,10 @@ export function createAiThread(init: AiThreadInit, hooks: AiThreadHooks = {}): A
   return done;
 }
 
-/** 이 스레드에 남길 것이 아직 없다(기록·로그·턴·대기 전송 모두 비었다) — 보던 스레드를 떠날 때 버려도 된다. */
+/** 이 스레드에 남길 것이 아직 없다(기록·로그·턴·대기 전송·지정 제목 모두 비었다) — 보던 스레드를 떠날 때 버려도 된다. */
 export function isBlankIdleThread(thread: AiThread): boolean {
   return !thread.turnBusy && thread.pendingSends.length === 0 && thread.pendingTails.size === 0
+    && !thread.customTitle
     && thread.controller.auditHistory.length === 0 && (thread.controller.session?.getAuditEntries().length ?? 0) === 0
     && thread.log.childElementCount === 0;
 }

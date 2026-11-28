@@ -41,6 +41,8 @@ type AgentSpec = {
   readonly cli: string;
   readonly adapter: string;
   readonly adapterArgs: readonly string[];
+  /** 어댑터 패키지 자체가 공식 CLI 를 함께 싣고 실행하는가(예: codex-acp → @openai/codex). */
+  readonly adapterBundlesCli?: boolean;
   readonly installable: boolean;
   readonly installHint: string;
   readonly loginHint: string;
@@ -53,7 +55,7 @@ const AGENT_SPECS: readonly AgentSpec[] = [
     loginHint: "Claude 공식 로그인 창(브라우저)에서 본인 계정으로 로그인합니다. OPRN 은 로그인 정보를 보지 않습니다.",
   },
   {
-    id: "codex", label: "Codex", cli: "codex", adapter: "codex-acp", adapterArgs: [], installable: true,
+    id: "codex", label: "Codex", cli: "codex", adapter: "codex-acp", adapterArgs: [], adapterBundlesCli: true, installable: true,
     installHint: "npm install -g @agentclientprotocol/codex-acp",
     loginHint: "Codex 공식 로그인 창(브라우저)에서 본인 ChatGPT 계정으로 로그인합니다.",
   },
@@ -103,8 +105,8 @@ function childAgentEnv(hostEnv: NodeJS.ProcessEnv, launchEnv: Readonly<Record<st
 
 export function detectAgents(env: NodeJS.ProcessEnv = process.env): readonly AgentAvailability[] {
   return AGENT_SPECS.map((spec) => {
-    const cliFound = findAgentExecutable(spec.cli, env) !== null;
     const adapterFound = findAgentExecutable(spec.adapter, env) !== null;
+    const cliFound = findAgentExecutable(spec.cli, env) !== null || (spec.adapterBundlesCli === true && adapterFound);
     return {
       id: spec.id, label: spec.label, cliFound, adapterFound, ready: cliFound && adapterFound,
       installHint: spec.installHint, loginHint: spec.loginHint, appInstalled: false, canInstall: false, loggedIn: null,
@@ -378,17 +380,22 @@ export function createAgentHost(options: AgentHostOptions) {
         const created = await rpcRequest("session/new", {
           cwd: options.workDir,
           mcpServers: [{ name: "oprn", command: options.mcpCommand.command, args: [...options.mcpCommand.args], env: Object.entries(mcpEnv).map(([name, value]) => ({ name, value })) }],
-          // claude-agent-acp: 내장 파일·셸 도구를 끄고 OPRN 지시를 덧붙인다. 다른 어댑터는 모르는 _meta 를 무시한다.
+          // codex-acp 는 최상위 systemPrompt(append) 를 읽고, claude-agent-acp 는 _meta.systemPrompt.append·disableBuiltInTools 를 읽는다.
+          ...(kind === "codex" ? { systemPrompt: { mode: "append", content: [{ type: "text", text: AGENT_SYSTEM_APPEND }] } } : {}),
           _meta: { disableBuiltInTools: true, systemPrompt: { append: AGENT_SYSTEM_APPEND } },
         }) as { sessionId: string };
         sessionId = created.sessionId;
         push({ type: "status", state: "ready", detail: spec.label });
         return { sessionId: created.sessionId };
       } catch (error) {
-        const detail = error instanceof Error ? error.message : String(error);
+        const code = typeof (error as { code?: unknown } | null)?.code === "number" ? (error as { code: number }).code : undefined;
+        const raw = error instanceof Error ? error.message : String(error);
+        const detail = code === -32000 || /auth[_ -]?required/iu.test(raw)
+          ? `${spec.label} 로그인이 필요합니다. 아래에서 로그인하거나 터미널에서 로그인한 뒤 다시 연결하세요.`
+          : raw;
         push({ type: "status", state: "error", detail });
         stopChild();
-        throw error;
+        throw new Error(detail);
       }
     },
 

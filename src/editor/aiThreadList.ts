@@ -13,12 +13,19 @@ import {
 } from "@/ai/conversationStore";
 import { mapRunQueue, type MapRunQueue, type MapRunTicket } from "@/editor/aiMapRunQueue";
 import {
+  ensureThreadSeenScope,
+  subscribeThreadSeen,
+  threadFreshnessFor,
+  type ThreadFreshness,
+} from "@/editor/aiThreadSeen";
+import {
   openAssistantDecisions,
   subscribeAssistantDecisions,
   type OpenAssistantDecision,
 } from "@/editor/panels/aiDecisionPrompt";
 import { store } from "@/project/store";
 
+export type { ThreadFreshness } from "@/editor/aiThreadSeen";
 export type ThreadState = "working" | "waiting" | "needs-answer";
 export interface ThreadRow {
   readonly id: string;
@@ -27,6 +34,8 @@ export interface ThreadRow {
   /** 실제로 보일 집 맵. 저장된 집 맵이 지금 없으면 null(게임 전체). */
   readonly homeMapId: string | null;
   readonly state?: ThreadState;
+  /** 「새로」·「바뀜」 — 아직 안 열어 본 결과나 마지막 열람 뒤 갱신된 결과. */
+  readonly freshness?: ThreadFreshness;
 }
 export interface ThreadListSnapshot {
   /** 집이 게임 전체인 스레드, 최신순. */
@@ -35,6 +44,8 @@ export interface ThreadListSnapshot {
   readonly byMap: ReadonlyMap<string, readonly ThreadRow[]>;
   /** 집 밖에서 고친 맵(targetMapIds)별 — 그 맵 밑에 「↗ 제목」 꼬리표로 한 번 더 비친다. 최신순. */
   readonly echoes: ReadonlyMap<string, readonly ThreadRow[]>;
+  /** 이 스냅샷이 속한 프로젝트 범위 키(있으면). */
+  readonly scope?: string | null;
 }
 
 /** 목록에 읽어 오는 최근 스레드 수. */
@@ -42,7 +53,7 @@ export const THREAD_LIST_LIMIT = 200;
 /** 저장 알림을 모아 다시 읽는 간격. 매 도구 호출마다 저장되므로 묶는다. */
 export const THREAD_LIST_DEBOUNCE_MS = 100;
 
-const EMPTY_SNAPSHOT: ThreadListSnapshot = { gameWide: [], byMap: new Map(), echoes: new Map() };
+const EMPTY_SNAPSHOT: ThreadListSnapshot = { gameWide: [], byMap: new Map(), echoes: new Map(), scope: null };
 
 const newestFirst = (a: ThreadRow, b: ThreadRow): number => b.savedAt - a.savedAt || a.id.localeCompare(b.id);
 function push(map: Map<string, ThreadRow[]>, key: string, row: ThreadRow): void {
@@ -51,8 +62,13 @@ function push(map: Map<string, ThreadRow[]>, key: string, row: ThreadRow): void 
 }
 
 /** 순수: 요약을 집 맵·게임 전체·꼬리표로 묶는다. 지금 없는 맵은 집으로도 꼬리표로도 쓰지 않는다. */
-export function groupThreads(rows: readonly ConversationArchiveSummary[], mapExists: (id: string) => boolean,
-  states: ReadonlyMap<string, ThreadState>): ThreadListSnapshot {
+export function groupThreads(
+  rows: readonly ConversationArchiveSummary[],
+  mapExists: (id: string) => boolean,
+  states: ReadonlyMap<string, ThreadState>,
+  freshness?: (summary: ConversationArchiveSummary) => ThreadFreshness | undefined,
+  scope?: string | null,
+): ThreadListSnapshot {
   const gameWide: ThreadRow[] = [];
   const byMap = new Map<string, ThreadRow[]>();
   const echoes = new Map<string, ThreadRow[]>();
@@ -63,7 +79,15 @@ export function groupThreads(rows: readonly ConversationArchiveSummary[], mapExi
     const stored = summary.homeMapId ?? null;
     const homeMapId = stored !== null && mapExists(stored) ? stored : null;
     const state = states.get(summary.id);
-    const row: ThreadRow = { id: summary.id, title: summary.title, savedAt: summary.savedAt, homeMapId, ...(state ? { state } : {}) };
+    const fresh = freshness?.(summary);
+    const row: ThreadRow = {
+      id: summary.id,
+      title: summary.title,
+      savedAt: summary.savedAt,
+      homeMapId,
+      ...(state ? { state } : {}),
+      ...(fresh ? { freshness: fresh } : {}),
+    };
     if (homeMapId === null) gameWide.push(row); else push(byMap, homeMapId, row);
     for (const target of new Set(summary.targetMapIds)) {
       if (target !== homeMapId && mapExists(target)) push(echoes, target, row);
@@ -72,7 +96,7 @@ export function groupThreads(rows: readonly ConversationArchiveSummary[], mapExi
   gameWide.sort(newestFirst);
   for (const list of byMap.values()) list.sort(newestFirst);
   for (const list of echoes.values()) list.sort(newestFirst);
-  return { gameWide, byMap, echoes };
+  return { gameWide, byMap, echoes, ...(scope === undefined ? {} : { scope }) };
 }
 
 const STATE_RANK: Record<ThreadState, number> = { waiting: 1, working: 2, "needs-answer": 3 };
@@ -111,6 +135,9 @@ export interface AiThreadListDeps {
   readonly decisions?: () => readonly OpenAssistantDecision[];
   readonly subscribeDecisions?: (fn: () => void) => () => void;
   readonly onSaved?: (fn: (id: string) => void) => () => void;
+  readonly freshness?: (scope: string, summary: ConversationArchiveSummary) => ThreadFreshness | undefined;
+  readonly subscribeSeen?: (fn: () => void) => () => void;
+  readonly ensureSeenScope?: (scope: string | null) => void;
   readonly debounceMs?: number;
 }
 
@@ -122,14 +149,24 @@ export function createAiThreadList(deps: AiThreadListDeps = {}): AiThreadList & 
   const mapsToken = deps.mapsToken ?? (() => store.getCurrent().maps);
   const queue = deps.queue ?? mapRunQueue;
   const decisions = deps.decisions ?? openAssistantDecisions;
+  const freshness = deps.freshness ?? ((key: string, summary: ConversationArchiveSummary) => threadFreshnessFor(key, summary));
+  const ensureSeen = deps.ensureSeenScope ?? ((key: string | null) => { void ensureThreadSeenScope(key); });
   const debounceMs = deps.debounceMs ?? THREAD_LIST_DEBOUNCE_MS;
 
   const listeners = new Set<() => void>();
   let scope: string | null = null;
   let rows: readonly ConversationArchiveSummary[] = [];
   let generation = 0;
+  let seenRevision = 0;
   let states = threadStates(queue().tickets(), decisions());
-  let cached: { snapshot: ThreadListSnapshot; rows: readonly ConversationArchiveSummary[]; states: ReadonlyMap<string, ThreadState>; token: unknown } | null = null;
+  let cached: {
+    snapshot: ThreadListSnapshot;
+    rows: readonly ConversationArchiveSummary[];
+    states: ReadonlyMap<string, ThreadState>;
+    token: unknown;
+    seenRevision: number;
+    scope: string | null;
+  } | null = null;
   let timer: ReturnType<typeof setTimeout> | null = null;
 
   const emit = (): void => {
@@ -167,15 +204,35 @@ export function createAiThreadList(deps: AiThreadListDeps = {}): AiThreadList & 
     (deps.onSaved ?? onConversationSaved)(() => { if (scope !== null) schedule(); }),
     queue().subscribe(restate),
     (deps.subscribeDecisions ?? subscribeAssistantDecisions)(restate),
+    (deps.subscribeSeen ?? subscribeThreadSeen)(() => {
+      seenRevision += 1;
+      emit();
+    }),
   ];
 
   return {
     snapshot() {
       if (scope === null && rows.length === 0) return EMPTY_SNAPSHOT;
       const token = mapsToken();
-      if (cached && cached.rows === rows && cached.states === states && cached.token === token) return cached.snapshot;
-      const snapshot = groupThreads(rows, mapExists, states);
-      cached = { snapshot, rows, states, token };
+      if (
+        cached &&
+        cached.rows === rows &&
+        cached.states === states &&
+        cached.token === token &&
+        cached.seenRevision === seenRevision &&
+        cached.scope === scope
+      ) {
+        return cached.snapshot;
+      }
+      const activeScope = scope;
+      const snapshot = groupThreads(
+        rows,
+        mapExists,
+        states,
+        activeScope ? (summary) => freshness(activeScope, summary) : undefined,
+        activeScope,
+      );
+      cached = { snapshot, rows, states, token, seenRevision, scope };
       return snapshot;
     },
     subscribe(fn) {
@@ -188,6 +245,7 @@ export function createAiThreadList(deps: AiThreadListDeps = {}): AiThreadList & 
       scope = projectContextKey;
       rows = [];
       if (timer !== null) { clearTimeout(timer); timer = null; }
+      ensureSeen(projectContextKey);
       void refresh();
     },
     dispose() {

@@ -66,7 +66,6 @@ export interface ComposerElements {
   readonly commandMenu: HTMLElement;
   /** 레일용 버튼들 — 행에는 없다. 패널이 레일 슬롯에 넣는다. */
   readonly newChatButton: HTMLButtonElement;
-  readonly conversationsButton: HTMLButtonElement | null;
   readonly menuToggle: HTMLButtonElement;
   /** 성향 팝오버 토글. `preferenceContent` 를 주지 않았으면 null. */
   readonly preferenceToggle: HTMLButtonElement | null;
@@ -113,8 +112,6 @@ export interface ComposerOptions {
   readonly contextMeterButton?: HTMLButtonElement;
   readonly contextMeterPopover?: HTMLElement;
   readonly onNewChat: () => void;
-  /** 이전 대화 목록 열기. 주지 않으면 버튼을 만들지 않는다(preferenceContent 와 같은 주입 규칙). */
-  readonly onOpenConversations?: () => void;
   readonly onPopoverChange?: (kind: ComposerPopover | null) => void;
   /**
    * "AI 가 기억한 내 성향" 팝오버의 내용. **주입으로 받는다** — 컴포저가
@@ -201,27 +198,6 @@ export function createComposerElements(options: ComposerOptions): ComposerElemen
     testid: "ai-new-chat",
     onClick: options.onNewChat,
   });
-
-  const onOpenConversations = options.onOpenConversations;
-  const conversationsButton = onOpenConversations
-    ? iconButton({
-      class: "ai-open-conversations",
-      icon: "clock",
-      label: "이전 대화 열기",
-      title: "이전 대화 — 지금 대화는 기록에 저장되고, 골라 이어서 엽니다",
-      testid: "ai-open-conversations",
-      attrs: { "aria-haspopup": "dialog" },
-      onClick: onOpenConversations,
-    })
-    : null;
-  if (conversationsButton) {
-    const glyph = conversationsButton.querySelector("svg");
-    if (glyph) glyph.setAttribute("data-testid", "ai-map-history-open");
-    conversationsButton.append(el("span", {
-      attrs: { hidden: "" },
-      text: "맵별 이전 대화",
-    }));
-  }
 
   const commandMenu = el("div", {
     class: "ai-composer-popover ai-command-menu",
@@ -653,7 +629,6 @@ export function createComposerElements(options: ComposerOptions): ComposerElemen
     actions,
     commandMenu,
     newChatButton,
-    conversationsButton,
     menuToggle,
     preferenceToggle,
     preferencePopover,

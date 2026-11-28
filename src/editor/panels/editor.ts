@@ -47,7 +47,6 @@ import { mountCanvasBottomDock } from "@/editor/panels/canvasBottomDock";
 import { mountAiSelectionContextStrip } from "@/editor/panels/aiSelectionContextStrip";
 import { mountWorldBoardHotkeys } from "@/editor/panels/worldBoardModal";
 import { mountCanvasPortalBadges } from "@/editor/panels/canvasPortalBadges";
-import { mountRightInspector, type RightInspectorMount } from "@/editor/panels/rightInspector";
 import { closeSidebarSurface, teardownSidebarSurfaces } from '@/editor/panels/sidebarSurface';
 import { refreshAiConnectionStatus, resetAiConnectionStatusCache } from "@/editor/panels/aiConnectionStatus";
 import { installAutoProviderSwitching } from "@/editor/panels/aiAutoProvider";
@@ -89,7 +88,6 @@ import { OPEN_AUTHORING_JOURNEY_EVENT, renderAuthoringJourney } from "@/editor/p
 import { mountCanvasStatus } from "@/editor/panels/canvasToolPill";
 import { installPointerStrokeGate, runWhenPointerReleased } from "@/editor/pointerStrokeGate";
 import { mountEventAiQueueView, unmountEventAiQueueView } from "@/editor/eventAiQueue/eventAiQueueView";
-import { mountFirstRunGuide } from "./firstRunGuide";
 import { mountAiTeamWing } from "./aiTeamWing";
 
 /** 자동 연결 선택·한도 전환 감시는 편집기 수명 동안 한 번만 건다(편집기를 다시 열어도 중복되지 않게). */
@@ -99,6 +97,12 @@ const LEFT_PANEL_DEFAULT_WIDTH = 260;
 const LEFT_PANEL_MIN_WIDTH = 184;
 const LEFT_PANEL_MAX_WIDTH = 640;
 const MIN_CANVAS_WIDTH = 520;
+/**
+ * 좁은 창에서 조수보다 왼쪽 열을 먼저 12px 손잡이로 접는 최소 지도 폭(1366→734px 펼침, 1100→468px 접힘 실측).
+ * 열린 조수 카드(392px + 오른쪽 여백 14px = 406px)와 왼쪽 열 최소 폭(220px + 리사이저)을 뺀 유효 지도 폭으로 비교한다.
+ */
+export const MIN_CANVAS_WIDTH_FOR_LEFT_COLUMN = 580;
+const ASSISTANT_FLOATING_RESERVE_WIDTH = 406;
 /** 접힌 왼쪽 열은 펴기 손잡이만 남는다. */
 const LEFT_COLUMN_HANDLE_WIDTH = 12;
 const MAP_TREE_DEFAULT_HEIGHT = 300;
@@ -155,7 +159,6 @@ let chatFloatRoot: HTMLElement | null = null;
 let aiChatPanelRoot: HTMLElement | null = null;
 let aiSidebarWorkspace: ReturnType<typeof createAiSidebarWorkspace> | null = null;
 let aiDockRoot: HTMLElement | null = null;
-let rightInspector: RightInspectorMount | null = null;
 let mapLockBannerRoot: HTMLElement | null = null;
 let authoringJourneyRoot: HTMLElement | null = null;
 let disposeCanvasStatus: (() => void) | null = null;
@@ -185,7 +188,6 @@ let unsubMapBackgroundPreview: (() => void) | null = null;
 /** 마지막으로 툴바·패널에 반영한 레이어 켜짐. 드래그 중 재렌더를 걸러내는 기준이다. */
 let lastRenderedLocationLayerEnabled: boolean | null = null;
 let unsubWorkspace: (() => void) | null = null;
-let disposeFirstRunGuide: (() => void) | null = null;
 let disposeFirstBuildTheater: (() => void) | null = null;
 let disposeAgentModeDock: (() => void) | null = null;
 // 좌측 도크 마운트 — 패널 호스트를 레이아웃 데이터에서 만든 결과. 구성이 바뀔 때만 다시 짓는다.
@@ -334,7 +336,7 @@ export function renderEditor(main: HTMLElement): void {
   disposeCanvasPortalBadges?.();
   disposeCanvasPortalBadges = mountCanvasPortalBadges(canvasArea, phaserContainer);
   aiSidebarWorkspace?.dispose();
-  aiSidebarWorkspace = createAiSidebarWorkspace(left, null, () => { applyLayout(); scheduleFitCanvas(); }, { defaultCollapsed: true });
+  aiSidebarWorkspace = createAiSidebarWorkspace(left, null, () => { applyLayout(); scheduleFitCanvas(); });
   // Right conversation dock: folding releases width without unmounting the session.
   const aiDock = el("aside", {
     class: "ai-right-dock",
@@ -343,10 +345,7 @@ export function renderEditor(main: HTMLElement): void {
     children: [chatFloatHost],
   });
   aiDockRoot = aiDock;
-  // 오른쪽 인스펙터(목업 300px 열). 조수를 펼치면 레이아웃에 is-assistant-open 이 붙어 이 열은 숨고 조수 도크가 그 자리를 쓴다.
-  rightInspector?.dispose();
-  rightInspector = mountRightInspector(cursorDiagnostics);
-  layout.append(aiSidebarWorkspace.root, leftResizer, canvasArea, rightInspector.root, aiDock);
+  layout.append(aiSidebarWorkspace.root, leftResizer, canvasArea, aiDock);
   const aiPanel = renderAiChatPanel();
   disposeAiSelectionContextStrip?.();
   disposeAiSelectionContextStrip = mountAiSelectionContextStrip(aiPanel, canvasArea);
@@ -369,8 +368,6 @@ export function renderEditor(main: HTMLElement): void {
   void import("@/editor/workshop/queue/queueDock").then(({ mountWorkshopQueueDock }) => mountWorkshopQueueDock()).catch((error: unknown) => {
     console.warn("[workshop-queue] 작업 줄을 붙이지 못했다:", error);
   });
-  disposeFirstRunGuide?.();
-  disposeFirstRunGuide = mountFirstRunGuide(aiDock, layout);
   disposeFirstBuildTheater?.();
   disposeFirstBuildTheater = mountAiTeamWing(aiPanel, canvasArea, layout, () => { applyLayout(); scheduleFitCanvas(); });
 
@@ -586,8 +583,6 @@ function applyLeftDockLayout(): void {
 
 export function teardownEditor(): void {
   void import("@/editor/workshop/queue/queueDock").then(({ unmountWorkshopQueueDock }) => unmountWorkshopQueueDock()).catch(() => undefined);
-  disposeFirstRunGuide?.();
-  disposeFirstRunGuide = null;
   disposeFirstBuildTheater?.();
   disposeFirstBuildTheater = null;
   panelRefreshEpoch += 1;
@@ -665,8 +660,6 @@ export function teardownEditor(): void {
   disposeAgentModeDock = null;
   chatFloatRoot = null;
   aiDockRoot = null;
-  rightInspector?.dispose();
-  rightInspector = null;
   aiChatPanelRoot = null;
   mapLockBannerRoot = null;
   authoringJourneyRoot = null;
@@ -866,15 +859,17 @@ function applyLayout(): void {
   }
   const resizerWidth = leftResizer.offsetWidth || 6;
   if (aiSidebarWorkspace) {
-    const collapsed = aiSidebarWorkspace.isCollapsed();
-    // 조수 도크는 39-ai-floating-overhaul.css 의 0px 오버레이 앵커다 — 지도 폭에서 자리를 빼지 않는다.
-    const dockWidth = 0;
-    if (aiDockRoot) aiDockRoot.style.width = "";
-    // 오른쪽 인스펙터는 CSS 가 보이기를 정한다(조수 펼침·좁은 창이면 숨음) — 보일 때만 폭을 뺀다.
-    const inspectorWidth = rightInspector?.root.offsetWidth ?? 0;
-    const room = usableWidth - dockWidth - inspectorWidth - MIN_CANVAS_WIDTH - resizerWidth;
+    const assistantOpen = Boolean(layoutEl?.classList.contains("is-assistant-open"));
+    const assistantReserve = assistantOpen ? ASSISTANT_FLOATING_RESERVE_WIDTH : 0;
+    const room = usableWidth - MIN_CANVAS_WIDTH - resizerWidth;
     // 목업 폭 260px(기본). 저장 폭은 220~340 안에서 쓴다.
-    const width = collapsed ? LEFT_COLUMN_HANDLE_WIDTH : Math.max(220, Math.min(340, leftWidth, room));
+    const expandedWidth = Math.max(220, Math.min(340, leftWidth, room));
+    const canvasIfLeftExpanded = usableWidth - assistantReserve - expandedWidth - resizerWidth;
+    aiSidebarWorkspace.setAutoCollapsed(canvasIfLeftExpanded < MIN_CANVAS_WIDTH_FOR_LEFT_COLUMN);
+    const collapsed = aiSidebarWorkspace.isCollapsed();
+    // 조수 도크는 39-ai-floating-overhaul.css 의 0px 오버레이 앵커다 — 레이아웃 흐름 폭에서는 자리를 빼지 않는다.
+    if (aiDockRoot) aiDockRoot.style.width = "";
+    const width = collapsed ? LEFT_COLUMN_HANDLE_WIDTH : expandedWidth;
     aiSidebarWorkspace.root.style.width = `${width}px`;
     leftRoot.style.width = "100%";
     leftRoot.style.setProperty("--map-tree-height", `${effectiveMapTreeHeight()}px`);

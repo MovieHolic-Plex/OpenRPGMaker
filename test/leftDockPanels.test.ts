@@ -243,3 +243,278 @@ describe("패널 메뉴는 왼쪽 열의 패널 단추를 그대로 비춘다", 
     expect(findByTestId(bodyRoot, "workspace-panel-toggle-maps")?.getAttribute("aria-checked")).toBe("false");
   }, 120_000);
 });
+
+describe("왼쪽 열 조수 스레드 목록", () => {
+  type ThreadRow = import("@/editor/aiThreadList").ThreadRow;
+  async function setupSidebarWithThreads(
+    rowsOrFactory: readonly ThreadRow[] | ((ids: { mapA: string; mapB: string }) => readonly ThreadRow[]),
+    options?: {
+      echoes?: ReadonlyMap<string, readonly ThreadRow[]>;
+    },
+  ): Promise<{
+    readonly root: FakeElement;
+    readonly workspace: { root: HTMLElement; isCollapsed(): boolean; dispose(): void };
+    readonly openThreadSpy: ReturnType<typeof vi.fn>;
+    readonly startThreadSpy: ReturnType<typeof vi.fn>;
+    readonly setFilterQuery: (q: string) => void;
+    readonly mapA: string;
+    readonly mapB: string;
+  }> {
+    vi.doUnmock("@/editor/panels/mapList");
+    const project = createBlankProject();
+    const mapA = project.startMapId;
+    const src = project.maps[mapA]!;
+    src.name = "시장 마을";
+    const mapB = "map_b";
+    project.maps[mapB] = { ...structuredClone(src), id: mapB, name: "달빛 숲" };
+    project.mapTree = { mapId: mapA, children: [{ mapId: mapB, children: [] }] };
+    store.replace(project);
+    const rows = typeof rowsOrFactory === "function" ? rowsOrFactory({ mapA, mapB }) : rowsOrFactory;
+
+    const { editorState } = await import("@/editor/editorState");
+    editorState.set({ currentMapId: mapA, selection: null });
+
+    const { registerAiAssistantBridge } = await import("@/editor/aiAssistantBridge");
+    const openThreadSpy = vi.fn();
+    const startThreadSpy = vi.fn();
+    registerAiAssistantBridge({
+      send: async () => ({
+        ok: true,
+        status: { ready: true, turnBusy: false, configReady: true, lastStatus: "대기", bridgeConnected: false, panelMounted: true },
+        audit: [],
+        harness: null,
+      }),
+      getStatus: () => ({ ready: true, turnBusy: false, configReady: true, lastStatus: "대기", bridgeConnected: false, panelMounted: true }),
+      getAudit: () => [],
+      getHarness: () => null,
+      abort: () => {},
+      openPanel: () => {},
+      openThread: openThreadSpy,
+      startThread: startThreadSpy,
+    });
+
+    const { aiThreadList } = await import("@/editor/aiThreadList");
+    const gameWide = rows.filter((r) => r.homeMapId === null);
+    const byMap = new Map<string, import("@/editor/aiThreadList").ThreadRow[]>();
+    for (const row of rows) {
+      if (row.homeMapId !== null) {
+        const list = byMap.get(row.homeMapId) ?? [];
+        list.push(row);
+        byMap.set(row.homeMapId, list);
+      }
+    }
+    const snapshot: import("@/editor/aiThreadList").ThreadListSnapshot = {
+      gameWide,
+      byMap,
+      echoes: options?.echoes ?? new Map(),
+    };
+    vi.spyOn(aiThreadList(), "snapshot").mockReturnValue(snapshot);
+
+    const { resetMapListUiStateForTests, setMapFilterQuery } = await import("@/editor/panels/mapList");
+    resetMapListUiStateForTests();
+    const { createAiSidebarWorkspace } = await import("@/editor/panels/aiSidebarWorkspace");
+    const tools = document.createElement("div");
+    tools.dataset.testid = "left-palette-root";
+    const workspace = createAiSidebarWorkspace(tools);
+    document.body.append(workspace.root);
+    return {
+      root: fake(workspace.root),
+      workspace,
+      openThreadSpy,
+      startThreadSpy,
+      setFilterQuery: setMapFilterQuery,
+      mapA,
+      mapB,
+    };
+  }
+
+  it("renders game-wide threads above the map tree and map threads under their map", async () => {
+    const { root, workspace, mapA } = await setupSidebarWithThreads(({ mapA: startId }) => [
+      { id: "gw_1", title: "전체 능력치 조정", savedAt: 200, homeMapId: null, state: "working" },
+      { id: "ma_1", title: "광장에 분수 놓기", savedAt: 100, homeMapId: startId, state: "needs-answer" },
+    ]);
+    try {
+      const gamewide = findByTestId(root, "ai-thread-gamewide");
+      expect(gamewide).not.toBeNull();
+      expect(findByTestId(gamewide!, "ai-thread-row-gw_1")?.textContent).toContain("전체 능력치 조정");
+      expect(findByTestId(gamewide!, "ai-thread-badge-gw_1")?.textContent).toBe("작업 중");
+
+      const groupA = findByTestId(root, `ai-thread-group-${mapA}`);
+      expect(groupA).not.toBeNull();
+      expect(findByTestId(groupA!, "ai-thread-row-ma_1")?.textContent).toContain("광장에 분수 놓기");
+      expect(findByTestId(root, `ai-thread-map-badge-${mapA}`)?.textContent).toBe("확인 필요");
+      expect(findByTestId(root, "ai-thread-new")?.textContent).toBe("＋ 새로 시키기");
+    } finally {
+      workspace.dispose();
+    }
+  });
+
+  it("game-wide shows 3 then 더 보기", async () => {
+    const { root, workspace } = await setupSidebarWithThreads([
+      { id: "gw_1", title: "스레드 1", savedAt: 500, homeMapId: null },
+      { id: "gw_2", title: "스레드 2", savedAt: 400, homeMapId: null },
+      { id: "gw_3", title: "스레드 3", savedAt: 300, homeMapId: null },
+      { id: "gw_4", title: "스레드 4", savedAt: 200, homeMapId: null },
+      { id: "gw_5", title: "스레드 5", savedAt: 100, homeMapId: null },
+    ]);
+    try {
+      const gamewide = findByTestId(root, "ai-thread-gamewide")!;
+      expect(gamewide.querySelectorAll(".ai-thread-row")).toHaveLength(3);
+      const more = findByTestId(gamewide, "ai-thread-gamewide-more");
+      expect(more).not.toBeNull();
+      more!.click();
+      expect(gamewide.querySelectorAll(".ai-thread-row")).toHaveLength(5);
+      expect(findByTestId(gamewide, "ai-thread-gamewide-more")).toBeNull();
+    } finally {
+      workspace.dispose();
+    }
+  });
+
+  it("echo row appears under a touched map and opens the original thread", async () => {
+    const project = createBlankProject();
+    const mapA = project.startMapId;
+    const origRow: import("@/editor/aiThreadList").ThreadRow = {
+      id: "orig_1",
+      title: "마을과 숲 잇기",
+      savedAt: 300,
+      homeMapId: mapA,
+    };
+    const echoes = new Map([["map_b", [origRow]]]);
+    const { root, workspace, openThreadSpy } = await setupSidebarWithThreads([origRow], { echoes });
+    try {
+      const groupB = findByTestId(root, "ai-thread-group-map_b");
+      expect(groupB).not.toBeNull();
+      const echo = findByTestId(groupB!, "ai-thread-echo-orig_1");
+      expect(echo).not.toBeNull();
+      expect(echo?.textContent).toContain("↗ 마을과 숲 잇기");
+      echo!.click();
+      expect(openThreadSpy).toHaveBeenCalledWith("orig_1");
+    } finally {
+      workspace.dispose();
+    }
+  });
+
+  it("thread rows do not break map row selectors", async () => {
+    const { root, workspace, mapA } = await setupSidebarWithThreads(({ mapA: startId }) => [
+      { id: "gw_1", title: "세계관 다듬기", savedAt: 300, homeMapId: null },
+      { id: "ma_1", title: "분수 시공", savedAt: 200, homeMapId: startId },
+      { id: "mb_1", title: "표지판 시공", savedAt: 100, homeMapId: "map_b" },
+    ]);
+    try {
+      const { mapRunQueue } = await import("@/editor/aiMapRunQueue");
+      let release!: () => void;
+      mapRunQueue().enqueue({ mapKey: mapA, label: "run", start: () => new Promise<void>((r) => { release = r; }) });
+      expect(root.querySelectorAll(".map-item")).toHaveLength(2);
+      expect(root.querySelectorAll("[data-testid^='map-tree-node-']")).toHaveLength(2);
+      release();
+    } finally {
+      workspace.dispose();
+    }
+  });
+
+  it("search box also filters thread rows by title", async () => {
+    const { root, workspace, setFilterQuery } = await setupSidebarWithThreads([
+      { id: "gw_1", title: "전투 공식 다듬기", savedAt: 300, homeMapId: null },
+      { id: "mb_1", title: "숲속 우물 파기", savedAt: 200, homeMapId: "map_b" },
+      { id: "mb_2", title: "숲속 가로등 놓기", savedAt: 100, homeMapId: "map_b" },
+    ]);
+    try {
+      // 먼저 map_b 를 접어 둔 뒤 검색하면 스레드 제목 일치로 다시 펼쳐져야 한다.
+      findByTestId(root, "map-toggle-map_b")?.click();
+      expect(findByTestId(root, "ai-thread-group-map_b")).toBeNull();
+
+      setFilterQuery("우물");
+      const rows = root.querySelectorAll(".ai-thread-row");
+      expect(rows).toHaveLength(1);
+      expect(rows[0]?.textContent).toContain("숲속 우물 파기");
+      expect(findByTestId(root, "map-tree-node-map_b")?.getAttribute("aria-expanded")).toBe("true");
+    } finally {
+      workspace.dispose();
+    }
+  });
+
+  it("left column starts expanded on first run with the new key", async () => {
+    storage.removeItem("oprn:left-column-collapsed:v2");
+    storage.setItem("oprn:left-column-collapsed", "1");
+    const { workspace } = await setupSidebarWithThreads([]);
+    try {
+      expect(workspace.isCollapsed()).toBe(false);
+    } finally {
+      workspace.dispose();
+    }
+  });
+
+  it("layout has no right inspector", async () => {
+    const root = await mountEditor();
+    expect(findByTestId(root, "right-inspector")).toBeNull();
+    expect(root.querySelector(".right-inspector")).toBeNull();
+  });
+
+  it("narrow layout collapses the left column before the assistant", async () => {
+    storage.removeItem("oprn:left-column-collapsed:v2");
+    (window as { innerWidth: number }).innerWidth = 1366;
+    const root = await mountEditor();
+    const sidebar = findByTestId(root, "editor-ai-sidebar");
+    const aiPanel = findByTestId(root, "ai-panel");
+    expect(sidebar?.classList.contains("is-collapsed")).toBe(false);
+    expect(sidebar?.style.width).not.toBe("12px");
+    expect(aiPanel?.classList.contains("is-collapsed")).toBe(false);
+
+    const resizeHandlers = vi.mocked(window.addEventListener).mock.calls
+      .filter(([type]) => type === "resize")
+      .map(([, fn]) => fn as () => void);
+    expect(resizeHandlers.length).toBeGreaterThan(0);
+
+    (window as { innerWidth: number }).innerWidth = 1100;
+    for (const fn of resizeHandlers) fn();
+
+    expect(sidebar?.classList.contains("is-collapsed")).toBe(true);
+    expect(sidebar?.style.width).toBe("12px");
+    expect(aiPanel?.classList.contains("is-collapsed")).toBe(false);
+    expect(storage.getItem("oprn:left-column-collapsed:v2")).toBeNull();
+
+    (window as { innerWidth: number }).innerWidth = 1366;
+    for (const fn of resizeHandlers) fn();
+
+    expect(sidebar?.classList.contains("is-collapsed")).toBe(false);
+    expect(sidebar?.style.width).not.toBe("12px");
+  });
+
+  it("renders 새로 and 바뀜 badges on thread and map rows with priority working > needs-answer > changed > new", async () => {
+    const { root, workspace, mapA, mapB } = await setupSidebarWithThreads(({ mapA: startId, mapB: secondId }) => [
+      { id: "gw_new", title: "새 캐릭터 초기 능력치", savedAt: 400, homeMapId: null, freshness: "new" },
+      { id: "ma_changed", title: "광장 분수 보강", savedAt: 300, homeMapId: startId, freshness: "changed" },
+      { id: "ma_new", title: "광장 가로등 추가", savedAt: 200, homeMapId: startId, freshness: "new" },
+      { id: "mb_new", title: "달빛 숲 초안", savedAt: 100, homeMapId: secondId, freshness: "new" },
+    ]);
+    try {
+      expect(findByTestId(root, "ai-thread-badge-gw_new")?.textContent).toBe("새로");
+      expect(findByTestId(root, "ai-thread-badge-ma_changed")?.textContent).toBe("바뀜");
+      expect(findByTestId(root, "ai-thread-badge-ma_new")?.textContent).toBe("새로");
+      // 같은 맵에 바뀜과 새로가 함께 있으면 맵 줄 배지는 바뀜이 이긴다(작업 중 > 확인 필요 > 바뀜 > 새로).
+      expect(findByTestId(root, `ai-thread-map-badge-${mapA}`)?.textContent).toBe("바뀜");
+      expect(findByTestId(root, `ai-thread-map-badge-${mapB}`)?.textContent).toBe("새로");
+    } finally {
+      workspace.dispose();
+    }
+  });
+
+  it("thread row context menu exposes 이름 바꾸기 and 삭제 actions", async () => {
+    const { closeMapContextMenu } = await import("@/editor/panels/mapContextMenu");
+    const { root, workspace } = await setupSidebarWithThreads([
+      { id: "gw_ctx", title: "전투 밸런스 조정", savedAt: 400, homeMapId: null },
+    ]);
+    try {
+      const row = findByTestId(root, "ai-thread-row-gw_ctx");
+      expect(row).not.toBeNull();
+      row!.dispatchEvent(new Event("contextmenu", { bubbles: true, cancelable: true }));
+      const menu = findByTestId(fake(document.body), "map-context-menu-thread-gw_ctx");
+      expect(menu).not.toBeNull();
+      expect(findByTestId(menu!, "ai-thread-menu-rename-gw_ctx")?.textContent).toContain("이름 바꾸기");
+      expect(findByTestId(menu!, "ai-thread-menu-delete-gw_ctx")?.textContent).toContain("삭제");
+    } finally {
+      closeMapContextMenu();
+      workspace.dispose();
+    }
+  });
+});

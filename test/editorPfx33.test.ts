@@ -3,7 +3,6 @@
 import { afterEach, expect, it, vi, describe, beforeEach } from "vitest";
 import { mountAgentModeDock } from "@/editor/agentMode/agentModeDock";
 import { openAiAssistantPanel } from "@/editor/aiAssistantBridge";
-import { mountFirstRunGuide } from "@/editor/panels/firstRunGuide";
 import { refreshAiConnectionStatus, resetAiConnectionStatusCache } from "@/editor/panels/aiConnectionStatus";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -95,7 +94,7 @@ describe("editorPanelsSuite", () => {
       localStorage.clear();
       vi.unstubAllGlobals();
     });
-    it("uses the editor's companion composer when ChatGPT is ready and none of the local agents are installed", async () => {
+    it("opens the local ACP agent panel directly on the Agent tab even when ChatGPT OAuth is ready", async () => {
       const detect = vi.fn(async () => ({
         agents: ["codex", "claude", "opencode"].map(id => ({
           id, label: id, cliFound: false, adapterFound: false, ready: false, installHint: "", loginHint: "",
@@ -112,19 +111,16 @@ describe("editorPanelsSuite", () => {
       dispose = mountAgentModeDock(host);
       await vi.waitFor(() => expect(detect).toHaveBeenCalled());
       const tab = host.querySelector<HTMLButtonElement>("[data-testid='agent-mode-tab-agent']")!;
+      const assistantTab = host.querySelector<HTMLButtonElement>("[data-testid='agent-mode-tab-assistant']")!;
       tab.click();
       await refreshAiConnectionStatus();
       expect(tab.getAttribute("aria-selected")).toBe("true");
-      expect(tab.querySelector<HTMLElement>(".agent-mode-tab-setup")?.hidden).toBe(true);
-      expect(tab.title).toBe("");
-      expect(host.querySelector<HTMLElement>("[data-testid='agent-mode-chatgpt-ready']")?.hidden).toBe(false);
-      expect(host.classList.contains("is-agent-mode")).toBe(false);
+      expect(tab.querySelector<HTMLElement>(".agent-mode-tab-setup")?.hidden).toBe(false);
+      expect(host.classList.contains("is-agent-mode")).toBe(true);
+      expect(host.querySelector<HTMLButtonElement>("[data-testid='agent-mode-connect']")?.disabled).toBe(true);
       expect(start).not.toHaveBeenCalled();
 
-      const switchRoute = host.querySelector<HTMLButtonElement>("[data-testid='agent-mode-switch-route']")!;
-      switchRoute.click();
-      expect(host.classList.contains("is-agent-mode")).toBe(true);
-      switchRoute.click();
+      assistantTab.click();
       expect(host.classList.contains("is-agent-mode")).toBe(false);
 
       const collapse = document.createElement("button");
@@ -136,9 +132,8 @@ describe("editorPanelsSuite", () => {
       expect(onCollapse).toHaveBeenCalledTimes(1);
     });
 
-    it("dismisses firstRunGuide and re-syncs dock classes when openAiAssistantPanel is invoked", async () => {
+    it("re-syncs dock classes when openAiAssistantPanel is invoked even if already remembered as open", async () => {
       const project = createBlankProject();
-      project.flags.firstRunGuide = true;
       store.replace(project);
       editorState.set({ currentMapId: project.startMapId, selection: null });
 
@@ -148,7 +143,6 @@ describe("editorPanelsSuite", () => {
       layout.append(dock);
       document.body.append(layout);
 
-      const disposeGuide = mountFirstRunGuide(dock, layout);
       const panel = renderAiChatPanel();
       dock.append(panel);
       let collapseEvents = 0;
@@ -158,22 +152,18 @@ describe("editorPanelsSuite", () => {
       });
 
       try {
-        expect(layout.classList.contains("has-first-run-guide")).toBe(true);
         expect(openAiAssistantPanel()).toBe(true);
-        expect(store.getCurrent().flags.firstRunGuide).toBe(false);
-        expect(layout.classList.contains("has-first-run-guide")).toBe(false);
         expect(panel.classList.contains("is-collapsed")).toBe(false);
         expect(dock.classList.contains("is-collapsed")).toBe(false);
 
         // Even if the panel is already remembered as open, invoking openAiAssistantPanel re-emits collapse sync
-        // and clears any stale dock collapse or first-run-guide block.
+        // and clears any stale dock collapse state.
         dock.classList.add("is-collapsed");
         const before = collapseEvents;
         expect(openAiAssistantPanel()).toBe(true);
         expect(collapseEvents).toBeGreaterThan(before);
         expect(dock.classList.contains("is-collapsed")).toBe(false);
       } finally {
-        disposeGuide();
         teardownAiChatPanel();
         await whenAiChatPanelSettled();
       }

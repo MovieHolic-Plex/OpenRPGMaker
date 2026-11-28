@@ -97,6 +97,62 @@ html[data-ai-render="heavy"] .ai-right-dock .ai-chat-panel.is-workspace.is-left-
   font-weight: 700;
   color: var(--text-1);
   letter-spacing: -0.01em;
+  flex: none;
+}
+
+.ai-chat-thread-head {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ai-chat-thread-elsewhere {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  background: var(--accent-muted);
+  border-top: 1px solid var(--accent-border);
+  font: 500 11.5px/1.35 var(--font-ui);
+  color: var(--text-1);
+  flex: 0 0 auto;
+}
+
+.ai-chat-thread-elsewhere-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ai-chat-thread-elsewhere-btn {
+  flex: none;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: var(--radius-s);
+  border: 1px solid var(--accent-border);
+  background: var(--bg-surface);
+  color: var(--accent);
+  font: 600 11px/1 var(--font-ui);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ai-chat-thread-elsewhere-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-1);
+}
+
+.ai-chat-thread-elsewhere-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
 }
 
 .ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-deck-rail-actions {

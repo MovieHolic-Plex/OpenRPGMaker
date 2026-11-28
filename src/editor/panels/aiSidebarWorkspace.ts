@@ -1,5 +1,7 @@
 import { el } from "@/util/dom";
+import { startAiThread, subscribeViewedAiThread, viewedAiThreadState } from "@/editor/aiAssistantBridge";
 import { AI_STUDIO_CHANGE_EVENT, readStudioMode, requestAiStudioToggle } from "@/editor/aiStudioMode";
+import { aiThreadList } from "@/editor/aiThreadList";
 import { closeAssetStore, isAssetStoreOpen } from "@/editor/assetStore/storeWorkspace";
 import { closeWorkshop, isWorkshopOpen } from "@/editor/workshop/workshopWorkspace";
 import { deckIcon, type DeckIconName } from "./aiDeckIcons";
@@ -8,7 +10,7 @@ import { editorState } from "@/editor/editorState";
 import { COMMAND_PALETTE_OPEN_EVENT } from "@/editor/panels/commandPalette";
 import { selectSidebarLayer } from "@/editor/panels/leftLayerSwitcher";
 import { isLeftDrawerId, LEFT_COLUMN_TOGGLE_EVENT, LEFT_DRAWER_EVENT, LEFT_INSPECT_EVENT, type LeftDrawerId } from "@/editor/panels/leftColumnDrawer";
-import { setMapFilterQuery } from "@/editor/panels/mapList";
+import { getMapFilterQuery, setMapFilterQuery } from "@/editor/panels/mapList";
 import { openMapEventSearchModal } from "@/editor/panels/mapEventSearchModal";
 import { ruleAuditViolationCountCached, RULE_AUDIT_UPDATED_EVENT } from "@/editor/panels/ruleAuditPanel";
 import { closeSidebarSurface } from "@/editor/panels/sidebarSurface";
@@ -22,8 +24,9 @@ import { createLeftProgressPane } from "./leftProgressPane";
 import { createLeftStorePane } from "./leftStorePane";
 import { createLeftWorkshopPane } from "./leftWorkshopPane";
 import { createMapSidebarSection } from "./mapSidebarSection";
+import { renderThreadRow, subscribeThreadSearchChange, threadTitleMatches } from "./threadRows";
 
-const COLLAPSED_KEY = "oprn:left-column-collapsed";
+const COLLAPSED_KEY = "oprn:left-column-collapsed:v2";
 const NARROW_START_WIDTH = 700;
 type PaneSurface = { readonly root: HTMLElement; show(): void; dispose(): void };
 
@@ -55,20 +58,22 @@ export function createAiSidebarWorkspace(
   _host: HTMLElement | null = null,
   onResize: () => void = () => {},
   options: AiSidebarWorkspaceOptions = {},
-): { root: HTMLElement; isCollapsed(): boolean; dispose(): void } {
+): { root: HTMLElement; isCollapsed(): boolean; setAutoCollapsed(narrow: boolean): void; dispose(): void } {
   const persistCollapse = !options.defaultCollapsed;
-  let collapsed = options.defaultCollapsed ?? false;
+  let userCollapsed = options.defaultCollapsed ?? false;
   let drawer: LeftDrawerId | null = null;
   if (persistCollapse) {
     try {
       const saved = localStorage.getItem(COLLAPSED_KEY);
-      if (saved === "1") collapsed = true;
-      else if (saved === "0") collapsed = false;
+      if (saved === "1") userCollapsed = true;
+      else if (saved === "0") userCollapsed = false;
     } catch { /* restricted storage */ }
   }
-  // 폰 폭(390)에서 왼쪽 열 최소 220px 가 캔버스를 약 160px 로 눌러 맵을 그릴 수 없었다(2026-11-08 autopilot-usability E1).
-  // 좁은 창으로 시작하면 접힌 채로 연다 — 저장된 선호는 덮지 않으므로(persist 안 함) 넓은 창에서는 그대로다.
-  if (typeof window !== "undefined" && window.innerWidth > 0 && window.innerWidth < NARROW_START_WIDTH) collapsed = true;
+  // 폰 폭(390)이나 좁은 창에서 왼쪽 열 최소 220px 가 캔버스를 누르지 않게 자동 접힘 축을 따로 둔다.
+  // 저장된 사용자 선호(userCollapsed)는 덮지 않으므로 넓은 창으로 돌아오면 원래 상태로 펴진다.
+  let autoCollapsed = typeof window !== "undefined" && window.innerWidth > 0 && window.innerWidth < NARROW_START_WIDTH;
+  let manualExpandOverride = false;
+  const isEffectiveCollapsed = (): boolean => userCollapsed || (autoCollapsed && !manualExpandOverride);
 
   const search = el("input", {
     class: "left-column-search-input",
@@ -88,6 +93,7 @@ export function createAiSidebarWorkspace(
   const commitSearch = (): void => {
     if (search.dataset.composing === "1") return;
     setMapFilterQuery(search.value);
+    renderGameWide();
   };
   search.addEventListener("compositionstart", () => { search.dataset.composing = "1"; });
   search.addEventListener("compositionend", () => { delete search.dataset.composing; commitSearch(); });
@@ -103,6 +109,7 @@ export function createAiSidebarWorkspace(
       event.stopPropagation();
       search.value = "";
       setMapFilterQuery("");
+      renderGameWide();
     }
   });
   const shortcut = el("button", {
@@ -135,6 +142,98 @@ export function createAiSidebarWorkspace(
     ],
   });
 
+  let selectedScope: "map" | "gamewide" = "map";
+  let expandedGameWide = false;
+  let lastCurrentMapId = editorState.get().currentMapId;
+
+  const newThreadButton = el("button", {
+    class: "ai-thread-new",
+    text: "＋ 새로 시키기",
+    attrs: { type: "button" },
+    dataset: { testid: "ai-thread-new" },
+    on: {
+      click: () => {
+        const currentMapId = editorState.get().currentMapId;
+        const target = selectedScope === "gamewide" || !currentMapId || !store.getCurrent().maps[currentMapId]
+          ? null
+          : currentMapId;
+        startAiThread(target);
+      },
+    },
+  });
+
+  const gameWideList = el("div", { class: "ai-thread-gamewide-list", attrs: { role: "group" } });
+  const gameWideHead = el("button", {
+    class: "ai-thread-gamewide-head",
+    text: "게임 전체",
+    attrs: { type: "button" },
+    dataset: { testid: "ai-thread-gamewide-head" },
+    on: {
+      click: () => {
+        selectedScope = "gamewide";
+        const viewed = viewedAiThreadState();
+        if (!(viewed.empty && viewed.homeDecided && viewed.homeMapId === null)) {
+          startAiThread(null);
+        }
+        renderGameWide();
+      },
+    },
+  });
+  const gameWideSection = el("section", {
+    class: "ai-thread-gamewide",
+    attrs: { "aria-label": "게임 전체" },
+    dataset: { testid: "ai-thread-gamewide" },
+    children: [gameWideHead, gameWideList],
+  });
+
+  function currentFilterQuery(): string {
+    return (typeof getMapFilterQuery === "function" ? getMapFilterQuery() : search.value).trim();
+  }
+
+  function renderGameWide(): void {
+    const query = currentFilterQuery();
+    const allRows = aiThreadList().snapshot().gameWide;
+    const filtered = query ? allRows.filter((row) => threadTitleMatches(row.title, query)) : allRows;
+    const shown = !query && filtered.length > 3 && !expandedGameWide ? filtered.slice(0, 3) : filtered;
+    const viewedId = viewedAiThreadState().id;
+    const nodes: HTMLElement[] = shown.map((row) =>
+      renderThreadRow(row, {
+        selected: viewedId === row.id,
+        onSelect: () => { selectedScope = "gamewide"; },
+      }),
+    );
+    if (!query && filtered.length > shown.length) {
+      nodes.push(
+        el("button", {
+          class: "ai-thread-more",
+          text: "더 보기",
+          attrs: { type: "button" },
+          dataset: { testid: "ai-thread-gamewide-more" },
+          on: {
+            click: () => {
+              expandedGameWide = true;
+              renderGameWide();
+            },
+          },
+        }),
+      );
+    }
+    const active = typeof document !== "undefined" ? document.activeElement : null;
+    const focusedTestId = active instanceof HTMLElement && gameWideList.contains(active)
+      ? active.dataset.testid ?? null
+      : null;
+    gameWideList.replaceChildren(...nodes);
+    if (focusedTestId) {
+      const replacement = gameWideList.querySelector<HTMLElement>(`[data-testid="${focusedTestId}"]`);
+      try {
+        replacement?.focus({ preventScroll: true });
+      } catch {
+        // headless DOM may not support focus options
+      }
+    }
+    gameWideHead.classList.toggle("is-active", selectedScope === "gamewide");
+  }
+
   const back = el("button", {
     class: "left-column-drawer-back",
     attrs: { type: "button", title: "맵·타일로 돌아가기" },
@@ -150,7 +249,7 @@ export function createAiSidebarWorkspace(
   const content = el("div", {
     class: "ai-chat-sidebar-content left-column-body",
     attrs: { id: "ai-sidebar-content" },
-    children: [maps.root, tools, drawerShell],
+    children: [gameWideSection, maps.root, tools, drawerShell],
   });
 
   const link = (id: "progress" | "props", icon: DeckIconName, label: string): HTMLButtonElement => el("button", {
@@ -169,7 +268,7 @@ export function createAiSidebarWorkspace(
     attrs: { type: "button", "aria-label": "왼쪽 열", title: "왼쪽 열 접기" },
     dataset: { testid: "left-column-collapse", leftPane: "column" },
     children: [deckIcon("sidebar")],
-    on: { click: () => setCollapsed(!collapsed) },
+    on: { click: () => setCollapsed(!isEffectiveCollapsed()) },
   });
   const nav = el("nav", {
     class: "left-column-links",
@@ -186,7 +285,7 @@ export function createAiSidebarWorkspace(
     class: "ai-chat-sidebar left-column",
     attrs: { "aria-label": "왼쪽 열" },
     dataset: { testid: "editor-ai-sidebar" },
-    children: [head, content, nav, restore],
+    children: [newThreadButton, head, content, nav, restore],
   });
 
   function closeAuxiliaryOverlays(except?: LeftDrawerId): void {
@@ -215,6 +314,7 @@ export function createAiSidebarWorkspace(
     inspectChip.dataset.count = String(count);
   }
   function sync(): void {
+    const collapsed = isEffectiveCollapsed();
     root.classList.toggle("is-collapsed", collapsed);
     root.classList.toggle("has-drawer", drawer !== null);
     head.hidden = collapsed;
@@ -226,6 +326,8 @@ export function createAiSidebarWorkspace(
       closeSidebarSurface();
       closeSidebarInspectionMenus();
     }
+    newThreadButton.hidden = hideMain;
+    gameWideSection.hidden = hideMain;
     tools.hidden = hideMain;
     maps.root.hidden = hideMain;
     drawerShell.hidden = collapsed || drawer === null;
@@ -241,39 +343,54 @@ export function createAiSidebarWorkspace(
     collapseButton.setAttribute("aria-pressed", String(!collapsed));
   }
   function reveal(): void {
-    if (collapsed) return;
+    if (isEffectiveCollapsed()) return;
     if (drawer) drawers[drawer].show();
-    else maps.show();
+    else {
+      renderGameWide();
+      maps.show();
+    }
   }
   function persist(): void {
     if (!persistCollapse) return;
-    try { localStorage.setItem(COLLAPSED_KEY, collapsed ? "1" : "0"); } catch { /* restricted storage */ }
+    try { localStorage.setItem(COLLAPSED_KEY, userCollapsed ? "1" : "0"); } catch { /* restricted storage */ }
   }
   function setCollapsed(next: boolean): void {
-    if (collapsed === next) return;
-    collapsed = next;
-    sync();
+    const wasCollapsed = isEffectiveCollapsed();
+    userCollapsed = next;
+    manualExpandOverride = !next && autoCollapsed;
     persist();
+    if (isEffectiveCollapsed() === wasCollapsed) return;
+    sync();
     reveal();
     onResize();
+  }
+  function setAutoCollapsed(narrow: boolean): void {
+    const wasCollapsed = isEffectiveCollapsed();
+    autoCollapsed = narrow;
+    if (!narrow) manualExpandOverride = false;
+    if (isEffectiveCollapsed() === wasCollapsed) return;
+    sync();
+    reveal();
   }
   function openDrawer(next: LeftDrawerId): void {
     closeAuxiliaryOverlays(next);
     drawer = next;
-    const wasCollapsed = collapsed;
-    collapsed = false;
+    const wasCollapsed = isEffectiveCollapsed();
+    userCollapsed = false;
+    if (autoCollapsed) manualExpandOverride = true;
     sync();
     persist();
     reveal();
     if (wasCollapsed) onResize();
   }
   function closeDrawer(): void {
-    const wasCollapsed = collapsed;
-    if (drawer === null && !collapsed) return;
+    const wasCollapsed = isEffectiveCollapsed();
+    if (drawer === null && !wasCollapsed) return;
     if (drawer === "workshop" && isWorkshopOpen()) closeWorkshop();
     if (drawer === "store" && isAssetStoreOpen()) closeAssetStore();
     drawer = null;
-    collapsed = false;
+    userCollapsed = false;
+    if (autoCollapsed) manualExpandOverride = true;
     sync();
     persist();
     reveal();
@@ -282,20 +399,41 @@ export function createAiSidebarWorkspace(
   // 레이어 전환(바닥/상위/이벤트/지형)·맵 보기 신호는 이미 펼쳐진 왼쪽 열의 서랍만 닫고
   // 메인으로 돌린다. 접힌 왼쪽 열을 자동으로 펼치지 않는다.
   const showMain = (): void => {
-    if (collapsed) return;
+    if (isEffectiveCollapsed()) return;
     closeDrawer();
   };
   const onDrawerRequest = (event: Event): void => {
     const id = event instanceof CustomEvent ? event.detail : null;
     if (isLeftDrawerId(id)) openDrawer(id);
   };
-  const onToggle = (): void => setCollapsed(!collapsed);
+  const onToggle = (): void => setCollapsed(!isEffectiveCollapsed());
   const onStudioChange = (event: Event): void => {
     if (event instanceof CustomEvent && event.detail?.open) {
       closeSidebarSurface();
       closeSidebarInspectionMenus();
     }
   };
+  const unsubscribeThreads = aiThreadList().subscribe(() => {
+    if (!isEffectiveCollapsed() && drawer === null) renderGameWide();
+  });
+  const unsubscribeThreadSearch = subscribeThreadSearchChange(() => {
+    if (!isEffectiveCollapsed() && drawer === null) renderGameWide();
+  });
+  const unsubscribeViewedThread = subscribeViewedAiThread(() => {
+    const viewed = viewedAiThreadState();
+    if (viewed.homeDecided) {
+      selectedScope = viewed.homeMapId === null ? "gamewide" : "map";
+    }
+    if (!isEffectiveCollapsed() && drawer === null) renderGameWide();
+  });
+  const unsubscribeEditorScope = editorState.subscribe(() => {
+    const nextMapId = editorState.get().currentMapId;
+    if (nextMapId !== lastCurrentMapId) {
+      lastCurrentMapId = nextMapId;
+      if (nextMapId) selectedScope = "map";
+      if (!isEffectiveCollapsed() && drawer === null) renderGameWide();
+    }
+  });
   window.addEventListener("oprn:ai-sidebar-tools", showMain);
   window.addEventListener("oprn:ai-sidebar-maps", showMain);
   window.addEventListener(LEFT_DRAWER_EVENT, onDrawerRequest);
@@ -308,7 +446,11 @@ export function createAiSidebarWorkspace(
   // 도구줄 ⋯ 배지가 같은 캐시를 데우고 그 알림을 낸다.
   reveal();
   installDelayedTooltips(root);
-  return { root, isCollapsed: () => collapsed, dispose: () => {
+  return { root, isCollapsed: isEffectiveCollapsed, setAutoCollapsed, dispose: () => {
+    unsubscribeThreads();
+    unsubscribeThreadSearch();
+    unsubscribeViewedThread();
+    unsubscribeEditorScope();
     maps.dispose();
     for (const surface of Object.values(drawers)) surface.dispose();
     window.removeEventListener("oprn:ai-sidebar-tools", showMain);

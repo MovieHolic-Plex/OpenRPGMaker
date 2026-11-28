@@ -714,9 +714,9 @@ describe("conversationStore", () => {
       expect(await aiRecordBackendKind()).toBe("indexeddb");
       const db = await opened();
       try {
-        // v4 가 대화 요약 저장소 둘을 더했다(src/ai/aiRecordDb.ts AI_RECORD_DB_VERSION, public baseline 0d4f13e7c8).
-        expect(db.version).toBe(4);
-        expect([...db.objectStoreNames]).toEqual(["conversationSummaries", "conversationSummaryMeta", "conversationTombstones", "conversations", "runCheckpoints"]);
+        // v4 가 대화 요약 저장소 둘을 더했고, v5 가 스레드·맵 열람 기록(threadSeen)을 더했다(src/ai/aiRecordDb.ts AI_RECORD_DB_VERSION).
+        expect(db.version).toBe(5);
+        expect([...db.objectStoreNames]).toEqual(["conversationSummaries", "conversationSummaryMeta", "conversationTombstones", "conversations", "runCheckpoints", "threadSeen"]);
         const transaction = db.transaction(["conversations", checkpointStore], "readonly");
         const done = new Promise<void>((resolve, reject) => {
           transaction.oncomplete = () => resolve(); transaction.onabort = () => reject(transaction.error);
