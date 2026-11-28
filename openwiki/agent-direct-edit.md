@@ -86,14 +86,14 @@ claude --mcp-config '{"mcpServers":{"oprn":{"command":"node","args":["scripts/op
 ## 에이전트 모드 (2026-11-06)
 
 데스크톱 앱(과 이 PC 의 루프백 호스트)에서는 조수 창 위에 「조수 | 에이전트」 탭이 기본으로 생긴다. 설정 → 동작 「에이전트 모드」에서 끌 수 있다(`localStorage oprn:agent-mode` = `"off"` 만 끔 — 처음 PR 의 `"on"` 값도 켬으로 읽는다).
-처음엔 조수 탭이 열리고, 쓸 수 있는(설치+로그인) 에이전트가 생기면 사용자가 탭을 직접 누르기 전까지 에이전트 탭을 기본으로 연다(`agentModeDock.ts` 의 `onReadyChange`).
+「조수」 탭은 내장 Pi 조수를, 「에이전트」 탭은 ChatGPT 연결 여부와 무관하게 항상 로컬 ACP 에이전트 패널을 연다. 처음엔 조수 탭이 열리고, 쓸 수 있는(설치+로그인) 에이전트가 생기면 사용자가 탭을 직접 누르기 전까지 에이전트 탭을 기본으로 연다(`agentModeDock.ts` 의 `onReadyChange`).
 
 ### 앱 안 설치·로그인 (터미널 없음)
 
 - 설치기: `electron/main/agentInstaller.ts`. 에이전트 탭 「에이전트 설치·로그인」 카드에서 「설치」→ 앱이 **자기 실행 파일(Electron, `ELECTRON_RUN_AS_NODE=1`)로 앱에 실은 npm**(`dist-electron/agent-npm`, `scripts/build-electron.mjs` 가 npm 12.2.2 를 무결성 검증해 싣는다, asarUnpack)을 돌려 공식 npm 패키지를 받는다. 시스템 node·npm 이 필요 없다.
 - 위치: 윈도 `%LOCALAPPDATA%\OPRN Studio\agents\<에이전트>`, 그 밖은 `userData/agents`. `--ignore-scripts` 로 받고 실행 파일은 플랫폼 패키지에서 직접 찾는다(`resolveInstalled`).
   - Claude: `@agentclientprotocol/claude-agent-acp`(구 `@zed-industries/claude-agent-acp`) 하나. 공식 `claude` 실행 파일이 `@anthropic-ai/claude-agent-sdk-<플랫폼>` 에 함께 온다(`@anthropic-ai/claude-code` 의 바이너리와 동일, 2.1.318 실측) → 어댑터에 `CLAUDE_CODE_EXECUTABLE` 로 넘긴다.
-  - Codex: `@agentclientprotocol/codex-acp`(구 `@zed-industries/codex-acp` 은 폐기) — 공식 `@openai/codex` 를 의존성으로 받는다.
+  - Codex: `@agentclientprotocol/codex-acp@2.12.1`(구 `@zed-industries/codex-acp` 은 폐기) — 공식 `@openai/codex`(0.172+) 를 의존성으로 받아 ChatGPT 계정의 `gpt-6.2-*` 모델을 지원한다. PATH 감지도 `codex-acp` 단독 존재로 `ready` 판정한다(`adapterBundlesCli`).
   - opencode: `opencode-ai` 의 플랫폼 패키지(`opencode-windows-x64[-baseline]`) 실행 파일을 직접 `acp` 로 띄운다. 로그인 없이 무료 모델로 돈다.
 - 로그인: 「설치」가 끝나고 로그아웃 상태면 **공식 로그인 명령**(`claude auth login --claudeai`, `codex login`)을 자동으로 띄운다. 브라우저는 그 명령이 열고(로컬 콜백으로 끝남), 명령이 찍은 주소를 패널 「로그인 페이지 열기」 링크로 옮긴다. 명령이 코드를 물으면 사용자가 붙여 넣은 값을 그 명령의 stdin 으로만 흘린다. 로그인 여부는 `claude auth status` / `codex login status` 로만 묻는다 — **토큰을 읽거나 저장하지 않는다**(Anthropic 정책: 우리 앱이 Claude 로그인을 대신 받지 않는다).
 - 「다시 설치」(폴더를 지우고 같은 고정 판을 받음)·「지우기」. npm 오류는 `explainInstallError` 가 한국어 한 문장으로(인터넷·프록시·인증서·디스크·백신).
@@ -101,8 +101,8 @@ claude --mcp-config '{"mcpServers":{"oprn":{"command":"node","args":["scripts/op
 사용자 PC 의 코딩 에이전트를 **ACP(Agent Client Protocol)** 로 띄운다 — Claude Code(`claude-agent-acp`), Codex(`codex-acp`), opencode(`opencode acp`).
 
 - 호스트: `electron/main/agentHost.ts`. 데스크톱은 IPC, 루프백 `oprn-serve` 는 `/__oprn/bridge` 의 `oprn:agent.*` 채널로 같은 본문(`dispatchAgentChannel`)을 부른다. 공유(LAN·공개) 호스트에서는 거절한다.
-- 세션: `session/new` 에 MCP 서버 `oprn`(= `scripts/oprn-agent-mode-mcp.mjs`, 데스크톱은 Electron 바이너리 + `ELECTRON_RUN_AS_NODE`)을 넘긴다. claude-agent-acp 에는 `_meta.disableBuiltInTools` 로 파일·셸 도구를 끈다.
-- 도구: MCP 호출은 호스트 → 패널 poll 이벤트 → **렌더러가 자기 스토어에서** `runTool` 로 실행(`src/editor/agentMode/agentModeTools.ts`). 직접 도구 12개 + `oprn_tools`/`oprn_schema`/`oprn_call`. MCP 프로세스는 프로젝트 파일을 읽지도 쓰지도 않는다 — 저장은 편집기 자동 저장(브리지)이다.
+- 세션: `session/new` 에 MCP 서버 `oprn`(= `scripts/oprn-agent-mode-mcp.mjs`, 데스크톱은 Electron 바이너리 + `ELECTRON_RUN_AS_NODE`)을 넘긴다. `claude-agent-acp` 에는 `_meta.disableBuiltInTools`·`_meta.systemPrompt.append`, `codex-acp` 에는 최상위 `systemPrompt`(`mode: "append"`)로 지시를 덧붙인다.
+- 도구: MCP 호출은 호스트 → 패널 poll 이벤트 → **렌더러가 자기 스토어에서** `runTool` 로 실행(`src/editor/agentMode/agentModeTools.ts`). 직접 도구 12개 + `oprn_tools`/`oprn_schema`/`oprn_call`. `codex-acp` 의 `mcp.oprn.*` 이름·`rawInput.arguments`·`rawOutput.result.content` 형식과 어댑터 `stderr` 오류 로그를 패널에서 처리한다. MCP 프로세스는 프로젝트 파일을 읽지도 쓰지도 않는다 — 저장은 편집기 자동 저장(브리지)이다.
 - 한 턴 = 되돌리기 한 번: `applyProjectInAgentTurn` 이 턴의 첫 쓰기에만 기록을 만든다. 바뀐 칸은 `focusAcceptedAgentChanges` 로 「✓ 반영됨」 강조.
 - 승인: 읽기 도구는 자동 허용, 쓰기만 「한 번 허용 / 항상 허용 / 거절」. 중지는 `session/cancel`.
 - 로그인: 각 에이전트가 갖는다. OPRN 은 토큰을 읽지 않는다(Claude 구독 로그인은 「설치한 Claude Code 를 그대로 실행」으로만 지원).

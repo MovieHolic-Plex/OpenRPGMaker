@@ -19,7 +19,8 @@ export const AGENT_PACKAGES: Readonly<Record<InstallableAgent, { readonly packag
   // (@anthropic-ai/claude-code 의 실행 파일과 바이트까지 같다 — 2.1.318 실측). 그래서 claude-code 를 따로 받지 않는다(약 320MB 절약).
   claude: { packages: ["@agentclientprotocol/claude-agent-acp@0.101.0"], approxFetches: 230, approxMb: 270 },
   // codex-acp 2.x 는 공식 @openai/codex 를 의존성으로 받고, 그 codex 로 app-server 를 띄운다.
-  codex: { packages: ["@agentclientprotocol/codex-acp@2.5.0"], approxFetches: 40, approxMb: 180 },
+  // 2.5.0(codex 0.165)은 ChatGPT 계정의 gpt-6.2-* 모델을 거절하므로 2.12.1(codex 0.172+)로 고정한다.
+  codex: { packages: ["@agentclientprotocol/codex-acp@2.12.1"], approxFetches: 40, approxMb: 180 },
   opencode: { packages: ["opencode-ai@1.19.5"], approxFetches: 6, approxMb: 160 },
 };
 

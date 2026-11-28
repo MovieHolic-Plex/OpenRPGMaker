@@ -95,7 +95,7 @@ describe("editorPanelsSuite", () => {
       localStorage.clear();
       vi.unstubAllGlobals();
     });
-    it("uses the editor's companion composer when ChatGPT is ready and none of the local agents are installed", async () => {
+    it("opens the local ACP agent panel directly on the Agent tab even when ChatGPT OAuth is ready", async () => {
       const detect = vi.fn(async () => ({
         agents: ["codex", "claude", "opencode"].map(id => ({
           id, label: id, cliFound: false, adapterFound: false, ready: false, installHint: "", loginHint: "",
@@ -112,19 +112,16 @@ describe("editorPanelsSuite", () => {
       dispose = mountAgentModeDock(host);
       await vi.waitFor(() => expect(detect).toHaveBeenCalled());
       const tab = host.querySelector<HTMLButtonElement>("[data-testid='agent-mode-tab-agent']")!;
+      const assistantTab = host.querySelector<HTMLButtonElement>("[data-testid='agent-mode-tab-assistant']")!;
       tab.click();
       await refreshAiConnectionStatus();
       expect(tab.getAttribute("aria-selected")).toBe("true");
-      expect(tab.querySelector<HTMLElement>(".agent-mode-tab-setup")?.hidden).toBe(true);
-      expect(tab.title).toBe("");
-      expect(host.querySelector<HTMLElement>("[data-testid='agent-mode-chatgpt-ready']")?.hidden).toBe(false);
-      expect(host.classList.contains("is-agent-mode")).toBe(false);
+      expect(tab.querySelector<HTMLElement>(".agent-mode-tab-setup")?.hidden).toBe(false);
+      expect(host.classList.contains("is-agent-mode")).toBe(true);
+      expect(host.querySelector<HTMLButtonElement>("[data-testid='agent-mode-connect']")?.disabled).toBe(true);
       expect(start).not.toHaveBeenCalled();
 
-      const switchRoute = host.querySelector<HTMLButtonElement>("[data-testid='agent-mode-switch-route']")!;
-      switchRoute.click();
-      expect(host.classList.contains("is-agent-mode")).toBe(true);
-      switchRoute.click();
+      assistantTab.click();
       expect(host.classList.contains("is-agent-mode")).toBe(false);
 
       const collapse = document.createElement("button");
