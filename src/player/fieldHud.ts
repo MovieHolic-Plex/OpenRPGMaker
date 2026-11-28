@@ -56,7 +56,8 @@ export class FieldHud {
     const config = this.config, modern = config.theme !== "legacy";
     writeDataset(this.host, "fieldHud", config.theme);
     writeDataset(this.host, "hudObjective", String(!modern || config.objective));
-    const uiScale = String(Math.max(1, Math.round((resolvePlayResolution(project.system).height / 240) * 100) / 100));
+    const size = liveHudStageSize(this.host, project);
+    const uiScale = String(Math.max(1, Math.round((size.height / 240) * 100) / 100));
     if (this.host.style.getPropertyValue("--play-ui-scale") !== uiScale) this.host.style.setProperty("--play-ui-scale", uiScale);
     writeDataset(this.root, "theme", config.theme);
     const font = config.font && config.font !== "auto" ? config.font : recommendedHudFont(config.theme);
@@ -74,7 +75,6 @@ export class FieldHud {
       if (this.host.dataset.hudHp !== undefined) delete this.host.dataset.hudHp;
       return;
     }
-    const size = resolvePlayResolution(project.system);
     const action = isActionCombatMap(project, project.maps[session.currentMapId]);
     const now = performance.now();
     let staminaOwned = false, hpOwned = false;
@@ -187,6 +187,22 @@ export class FieldHud {
     this.root.remove(); this.mounts.clear();
     for (const key of ["fieldHud", "hudFont", "hudObjectiveFont", "hudPanel", "hudObjective", "hudStamina", "hudHp"]) delete this.host.dataset[key];
   }
+}
+
+/** 반응형(adaptive) 무대에서 실제 논리 크기(--play-logical-width/height 또는 host 크기)를 우선 읽는다. */
+function liveHudStageSize(host: HTMLElement, project: Project): { readonly width: number; readonly height: number } {
+  const viewport = host.closest<HTMLElement>(".play-viewport");
+  if (viewport) {
+    const cssW = Number.parseFloat(viewport.style.getPropertyValue("--play-logical-width"));
+    const cssH = Number.parseFloat(viewport.style.getPropertyValue("--play-logical-height"));
+    if (Number.isFinite(cssW) && cssW > 0 && Number.isFinite(cssH) && cssH > 0) {
+      return { width: Math.round(cssW), height: Math.round(cssH) };
+    }
+  }
+  if (host.clientWidth > 0 && host.clientHeight > 0) {
+    return { width: host.clientWidth, height: host.clientHeight };
+  }
+  return resolvePlayResolution(project.system);
 }
 
 /** 앵커와 저작 좌표에서 칸의 왼쪽 위 — 화면 논리 px, 가장자리 4px 안쪽. 예산 검사(test/fieldHudBudget.test.ts)가 같은 셈으로 프리셋의 자리를 잰다. */

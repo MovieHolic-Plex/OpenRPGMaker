@@ -396,6 +396,7 @@ export function renderPlayer(main: HTMLElement, options: RenderPlayerOptions = {
       currentProject.system.displayFilter,
       surfaceOptionsFor(currentProject, (next) => {
         activeScene()?.resizeViewport(next.width, next.height);
+        statusMenu.relayout();
       }),
     );
     playStage = surface.stage;

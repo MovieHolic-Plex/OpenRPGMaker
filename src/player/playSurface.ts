@@ -73,16 +73,32 @@ export function createPlaySurface(
     : null;
   filterObserver?.observe(stage, { childList: true });
 
+  let lastPanelKey = "";
   const updateLogical = (next: Readonly<PlayResolution>): void => {
-    if (next.width === activeLogical.width && next.height === activeLogical.height) return;
-    activeLogical = { width: next.width, height: next.height };
-    applyPlaySurfaceResolution(viewport, stage, phaserContainer, activeLogical);
+    const panelKey = viewport.dataset.windowPanel === "true"
+      ? `${viewport.style.getPropertyValue("--panel-w")}x${viewport.style.getPropertyValue("--panel-h")}`
+      : "";
+    const logicalChanged = next.width !== activeLogical.width || next.height !== activeLogical.height;
+    const panelChanged = panelKey !== lastPanelKey;
+    if (!logicalChanged && !panelChanged) return;
+    lastPanelKey = panelKey;
+    if (logicalChanged) {
+      activeLogical = { width: next.width, height: next.height };
+      applyPlaySurfaceResolution(viewport, stage, phaserContainer, activeLogical);
+    }
     options.onLogicalResize?.(activeLogical);
   };
 
   const syncCurrent = (): void => {
     const mode = effectiveScaleMode();
     viewport.dataset.scaleMode = mode;
+    if (mode === "adaptive") {
+      viewport.dataset.adaptive = "true";
+      viewport.dataset.portraitLayout = portraitLayout;
+    } else {
+      delete viewport.dataset.adaptive;
+      delete viewport.dataset.portraitLayout;
+    }
     syncPlaySurfaceMetrics(viewport, resolution, mode, topAlignPortrait, touchUi, portraitLayout, updateLogical);
   };
 
@@ -116,7 +132,7 @@ export function createPlaySurface(
  * 게임 px 12px 글자 기준으로 다시 잡았다: 320 급(창 칸·320×240 게임) = 작은 배치, 480×270·640×360 = 압축, 그보다 크면 넓은 배치.
  */
 function shopFitFor(resolution: Readonly<PlayResolution>): "tiny" | "compact" | "full" {
-  return resolution.width <= 360 ? "tiny" : resolution.width <= 640 || resolution.height <= 360 ? "compact" : "full";
+  return resolution.width <= 360 || resolution.height <= 200 ? "tiny" : resolution.width <= 640 || resolution.height <= 360 ? "compact" : "full";
 }
 
 /** 320×240 기준 UI 를 이 무대에서 몇 배로 키울지. 가로·세로 모두 1.5배 이상(1024×768 등)일 때만 키운다 — 세로 풀블리드(195×422)는 좁은 모바일이라 제외. */
@@ -139,6 +155,12 @@ function applyPlaySurfaceResolution(
   viewport.style.setProperty("--play-logical-half-height", `${resolution.height / 2}px`);
   // 상점 창의 배치(넓은·압축·작은)는 화면 크기가 아니라 논리 해상도로 고른다 — 기기·방향이 달라도 같은 배치(shop.css).
   viewport.dataset.shopFit = shopFitFor(resolution);
+  // 초광폭(32:9 등) 적응형 무대는 논리 높이가 210px 미만(예: 640×180)으로 낮아지므로 타이틀 메뉴 등의 세로 밀도를 줄인다.
+  if (resolution.height < 210) {
+    viewport.dataset.stageShort = "true";
+  } else {
+    delete viewport.dataset.stageShort;
+  }
   // 고해상도 무대(1024×768 등)에서는 320×240 기준으로 만든 글자 UI(타이틀 글·대사창·오프닝 내레이션·건너뛰기 안내)가
   // 3분의 1 크기로 보였다(장부 hud #98·#101·#106, assembly #19·#21·#22). 높이/240 이 1.5 이상이면 그 UI 를 CSS zoom 으로 키운다
   // (playSurface.css [data-hires-ui]). 480×270·480×320 같은 보통 무대는 손대지 않는다 — 도트 글꼴 격자가 깨진다.
@@ -179,7 +201,6 @@ function syncPlaySurfaceMetrics(
       devicePixelRatio: dpr,
     });
     const nextLogical: Readonly<PlayResolution> = { width: adaptive.logicalWidth, height: adaptive.logicalHeight };
-    onLogicalUpdate?.(nextLogical);
     const scale = adaptive.scale;
     const crop = calculatePlaySurfaceCropMetrics(bounds.width, bounds.height, scale, nextLogical.width, nextLogical.height);
     const left = Math.floor((bounds.width - adaptive.stageWidth) / 2);
@@ -200,6 +221,7 @@ function syncPlaySurfaceMetrics(
     viewport.style.setProperty("--play-stage-height", cssPx(adaptive.stageHeight));
     viewport.dataset.scale = scale.toFixed(3);
     syncMobileUiMetrics(viewport, bounds.width, bounds.height, scale);
+    onLogicalUpdate?.(nextLogical);
     return;
   }
   const scale = calculatePlaySurfaceScale(bounds.width, bounds.height, resolution.width, resolution.height, scaleMode, dpr);
@@ -633,7 +655,6 @@ function syncTouchLayout(
     windowPanel: windowPanelEnabled(),
   });
   const activeLogical: Readonly<PlayResolution> = { width: layout.logicalWidth, height: layout.logicalHeight };
-  onLogicalUpdate?.(activeLogical);
   const scale = layout.scale;
   viewport.dataset.layout = layout.mode;
   viewport.dataset.touchLayout = layout.mode;
@@ -689,6 +710,7 @@ function syncTouchLayout(
     delete viewport.dataset.windowPanel;
     for (const name of ["--panel-w", "--panel-h", "--panel-top", "--panel-left", "--panel-unscale", "--panel-scale", "--panel-cx", "--panel-cy", "--panel-room-top", "--panel-room-left", "--panel-room-w", "--panel-room-h"]) viewport.style.removeProperty(name);
   }
+  onLogicalUpdate?.(activeLogical);
   // 상점 배치: 창 칸 안이면 칸 크기(320×300 = 작은 배치), 아니면 논리 해상도로 고른다.
   viewport.dataset.shopFit = layout.panel ? "tiny" : shopFitFor(activeLogical);
   // 세로 풀블리드 또는 가로에서 무대가 조작 칸까지 넓어지면 조작은 무대 위에 반투명하게 얹힌다(mobileUi.css).

@@ -1010,3 +1010,17 @@
   padding-top: 1px;
   padding-bottom: 1px;
 }
+
+/* 32:9 초광폭 적응형 무대(논리 높이 < 210px, 예: 640×180) — 인라인 top 비율을 유지한 채 메뉴 줄 밀도를 낮춰 하단 잘림을 막는다. */
+.player-layout.system-shell .play-viewport[data-stage-short="true"] .rm-title-screen-editorial .rm-title-menu,
+.play-viewport[data-stage-short="true"] .rm-title-screen .rm-title-menu {
+  gap: 1px;
+  padding: 2px 4px;
+}
+.player-layout.system-shell .play-viewport[data-stage-short="true"] .rm-title-screen-editorial .rm-title-menu-button,
+.play-viewport[data-stage-short="true"] .rm-title-screen .rm-title-menu-button {
+  font-size: var(--rm-title-menu-font, 10px);
+  line-height: 1.1;
+  min-height: 13px;
+  padding: 1px 6px 1px 10px;
+}
