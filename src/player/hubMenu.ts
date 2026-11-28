@@ -464,7 +464,7 @@ function drawHub(ctx: Ctx): void {
       + vitHtml("HP", "var(--hub-hp)", v.hp, v.maxHp) + vitHtml(mpTerm, "var(--hub-mp)", v.mp, v.maxMp)
       + (big && stats ? `<div class="mini sm">${STAT_ROWS.map(([k, l]) => `<span><span class="dim">${l[0]}</span>${stats[k]}</span>`).join("")}</div>`
         + `<div class="wp sm">${iconHtml(project, weapon?.iconResourceId ?? weapon?.imageResourceId, 16)}<span class="nw">${esc(weapon?.name ?? "맨손")}</span></div>`
-        + (walkScale > 0 ? `<div class="walk">${walker(ctx, row.actorId, row.name, walkScale)}</div>` : "") : "");
+        + (walkScale !== 0 ? `<div class="walk">${walker(ctx, row.actorId, row.name, walkScale)}</div>` : "") : "");
     const card = box(ctx, "hub-card", cx + index * (cw + G), cy, cw, ch, html, "button");
     card.dataset.hubK = `c${index}`;
     card.dataset.testid = `hub-card-${row.actorId}`;
