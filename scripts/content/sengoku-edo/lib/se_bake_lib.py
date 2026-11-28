@@ -44,20 +44,26 @@ def gate_status(png, kind):
 
 class Pins:
     """자리 키 → 칸 번호(덧붙이기 전용). 애니메이션 블록은 한 줄 안 연속 n 칸."""
-    def __init__(self, path, tpr):
+    def __init__(self, path, tpr, reserved_path=None):
         self.path, self.tpr = path, tpr
         prev = json.load(open(path, encoding='utf-8')) if os.path.exists(path) else {}
+        res_doc = json.load(open(reserved_path, encoding='utf-8')) if (reserved_path and os.path.exists(reserved_path)) else {}
+        self.reserved = set((res_doc.get('cells') or {}).values())
         self.map = dict(prev.get('cells', {})); self.strips = dict(prev.get('strips', {}))
         used = list(self.map.values()) + [b + n - 1 for b, n in self.strips.values()]
         self.next_id = max(used) + 1 if used else 1          # 0 번은 빈 칸
 
     def one(self, key):
-        if key not in self.map: self.map[key] = self.next_id; self.next_id += 1
+        if key not in self.map:
+            while self.next_id in self.reserved:
+                self.next_id += 1
+            self.map[key] = self.next_id; self.next_id += 1
         return self.map[key]
 
     def block(self, key, n):
         if key in self.strips and self.strips[key][1] == n: return self.strips[key][0]
-        if self.next_id % self.tpr + n > self.tpr: self.next_id += self.tpr - self.next_id % self.tpr
+        while (self.next_id % self.tpr + n > self.tpr) or any((self.next_id + i) in self.reserved for i in range(n)):
+            self.next_id += (self.tpr - self.next_id % self.tpr) if (self.next_id % self.tpr + n > self.tpr) else 1
         self.strips[key] = [self.next_id, n]; self.next_id += n
         return self.strips[key][0]
 
