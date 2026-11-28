@@ -218,7 +218,19 @@ export function createAiSidebarWorkspace(
         }),
       );
     }
+    const active = typeof document !== "undefined" ? document.activeElement : null;
+    const focusedTestId = active instanceof HTMLElement && gameWideList.contains(active)
+      ? active.dataset.testid ?? null
+      : null;
     gameWideList.replaceChildren(...nodes);
+    if (focusedTestId) {
+      const replacement = gameWideList.querySelector<HTMLElement>(`[data-testid="${focusedTestId}"]`);
+      try {
+        replacement?.focus({ preventScroll: true });
+      } catch {
+        // headless DOM may not support focus options
+      }
+    }
     gameWideHead.classList.toggle("is-active", selectedScope === "gamewide");
   }
 

@@ -27,12 +27,12 @@ export function createMapSidebarSection(search: HTMLInputElement | null = null):
     if (settleTimer !== null) { clearTimeout(settleTimer); settleTimer = null; }
     if (root.hidden) return;
     const active = typeof document !== "undefined" ? document.activeElement : null;
-    const focusedThreadTestId = active instanceof HTMLElement && list.contains(active)
+    const focusedTestId = active instanceof HTMLElement && list.contains(active)
       ? active.dataset.testid ?? null
       : null;
     renderMapList(list, { externalFilter: search !== null });
-    if (focusedThreadTestId && focusedThreadTestId.startsWith("ai-thread-")) {
-      const replacement = list.querySelector<HTMLElement>(`[data-testid="${focusedThreadTestId}"]`);
+    if (focusedTestId) {
+      const replacement = list.querySelector<HTMLElement>(`[data-testid="${focusedTestId}"]`);
       try {
         replacement?.focus({ preventScroll: true });
       } catch {
