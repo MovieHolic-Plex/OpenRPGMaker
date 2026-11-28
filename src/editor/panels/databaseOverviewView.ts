@@ -220,7 +220,7 @@ function renderCanonBanner(project: ReturnType<typeof store.getCurrent>, nav: Ov
   }
 
   return el("button", {
-    class: `db-overview-lore-card db-overview-canon${authored ? "" : " is-slot"}`,
+    class: `db-overview-lore-card${authored ? "" : " is-slot"}`,
     attrs: { type: "button", title: "자료집 「세계 개요」 탭 열기" },
     dataset: { testid: "db-overview-canon" },
     on: { click: () => nav.jumpToTab("worldCanon") },
@@ -251,7 +251,7 @@ function renderCodexBanner(project: ReturnType<typeof store.getCurrent>, nav: Ov
   const entities = project.world?.entities ?? [];
   const sampleNames = entities.slice(0, 4).map((entity) => entity.name).filter(Boolean);
   return el("button", {
-    class: `db-overview-lore-card db-overview-codex${entities.length > 0 ? "" : " is-slot"}`,
+    class: `db-overview-lore-card${entities.length > 0 ? "" : " is-slot"}`,
     attrs: { type: "button", title: "자료집 「설정집」 탭 열기" },
     dataset: { testid: "db-overview-codex" },
     on: { click: () => nav.jumpToTab("worldCodex") },

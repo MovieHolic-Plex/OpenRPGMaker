@@ -75,7 +75,7 @@ function bgmPreviewPill(
       class: "db-overview-bgm-static",
       dataset: { testid },
       attrs: { title: rawName },
-      children: [el("span", { class: "db-overview-bgm-note", attrs: { "aria-hidden": "true" }, text: "♪" }), authored("span", label)],
+      children: [el("span", { class: "db-overview-bgm-icon", attrs: { "aria-hidden": "true" }, text: "♪" }), authored("span", label)],
     });
   }
 
