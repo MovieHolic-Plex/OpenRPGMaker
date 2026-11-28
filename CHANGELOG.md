@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.439.1 — 2026-11-28
+
+### 주요 변경
+
+- **player** — adapt ESC menus, battle stage, HUD, shop, and title to all resolutions (#5417) (`5e00a9c`)
+
+### 수정
+
+- **player** — adapt ESC menus, battle stage, HUD, shop, and title to all resolutions (#5417) (`5e00a9c`)
+
 ## 0.439.0 — 2026-11-28
 
 ### 주요 변경
