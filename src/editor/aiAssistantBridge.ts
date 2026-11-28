@@ -122,6 +122,10 @@ export type AiAssistantBridgeHandlers = {
   readonly openThread?: (id: string) => void;
   /** 지정한 집 맵(`null` = 게임 전체)에서 새 스레드를 시작한다. */
   readonly startThread?: (homeMapId: string | null) => void;
+  /** 스레드 이름을 바꾼다(저장소 + 열린 대화 머리). */
+  readonly renameThread?: (id: string, title: string) => Promise<boolean> | boolean;
+  /** 스레드를 삭제한다(돌던 실행 정리 + 열린 스레드면 새 대화 전환). */
+  readonly deleteThread?: (id: string) => Promise<boolean> | boolean;
   /** Local user action only; not a transport command or MCP/LLM tool. */
   readonly withdrawRequirement?: (action: RequirementWithdrawalAction) => boolean;
 };
@@ -230,6 +234,18 @@ export function startAiThread(homeMapId: string | null): boolean {
   if (!handlers?.startThread) return false;
   handlers.startThread(homeMapId);
   return true;
+}
+
+/** 스레드 이름을 바꾼다. 패널 미마운트/미지원이면 false. */
+export async function renameAiThread(id: string, title: string): Promise<boolean> {
+  if (!handlers?.renameThread) return false;
+  return await handlers.renameThread(id, title);
+}
+
+/** 스레드를 삭제한다. 패널 미마운트/미지원이면 false. */
+export async function deleteAiThread(id: string): Promise<boolean> {
+  if (!handlers?.deleteThread) return false;
+  return await handlers.deleteThread(id);
 }
 
 // DB 모달 AI 바처럼 채팅 패널 **밖**에서 진행 중인 턴을 그리는 표면용 읽기 API.

@@ -2,12 +2,26 @@
 // 왼쪽 열의 조수 스레드 줄(`ai-thread-row-<id>`)과 집 밖 변경 꼬리표 줄(`ai-thread-echo-<id>`).
 // 맵 줄 선택자(`.map-item`, `[data-testid^="map-tree-node-"]`)와 섞이지 않게 별도 클래스·접두어를 쓴다.
 
-import { openAiAssistantPanel, openAiThread } from "@/editor/aiAssistantBridge";
-import type { ThreadFreshness, ThreadRow, ThreadState } from "@/editor/aiThreadList";
+import {
+  conversationScopeKey,
+  deleteConversationForScope,
+  renameConversationForScope,
+} from "@/ai/conversationStore";
+import {
+  deleteAiThread,
+  openAiAssistantPanel,
+  openAiThread,
+  renameAiThread,
+} from "@/editor/aiAssistantBridge";
+import { aiThreadList, type ThreadFreshness, type ThreadRow, type ThreadState } from "@/editor/aiThreadList";
+import { forgetThreadSeen } from "@/editor/aiThreadSeen";
 import { clearMapDissolveVeil } from "@/editor/mapDissolveVeil";
 import { selectEditorMap } from "@/editor/mapSelection";
+import { openMapContextMenu, type MapContextMenuPoint } from "@/editor/panels/mapContextMenu";
+import { showConfirm, showPromptInput } from "@/editor/ui/modal";
 import { t } from "@/i18n";
 import { store } from "@/project/store";
+import type { MapId } from "@/project/types";
 import { el } from "@/util/dom";
 
 export type ThreadBadgeKind = ThreadState | ThreadFreshness;
@@ -86,6 +100,76 @@ export function subscribeThreadSearchChange(listener: () => void): () => void {
   return () => { searchListeners.delete(listener); };
 }
 
+async function promptRenameThread(id: string, currentLabel: string): Promise<void> {
+  const next = await showPromptInput({
+    title: "스레드 이름 바꾸기",
+    message: "왼쪽 목록과 조수 창 머리에 보일 스레드 이름을 입력하세요.",
+    defaultValue: currentLabel,
+    confirmLabel: "바꾸기",
+  });
+  if (next === null) return;
+  const trimmed = next.trim();
+  if (!trimmed || trimmed === currentLabel) return;
+  if (await renameAiThread(id, trimmed)) return;
+  const scope = conversationScopeKey(store.getProjectIdentity(), store.getCurrent());
+  await renameConversationForScope(id, scope, trimmed);
+  await aiThreadList().refresh();
+}
+
+async function confirmDeleteThread(id: string, currentLabel: string): Promise<void> {
+  const confirmed = await showConfirm({
+    title: "스레드 삭제",
+    message: `「${currentLabel}」 스레드를 이 브라우저에서 지울까요? 이미 지도에 반영된 내용은 그대로 남습니다.`,
+    confirmLabel: "삭제",
+    danger: true,
+  });
+  if (!confirmed) return;
+  if (await deleteAiThread(id)) return;
+  const scope = conversationScopeKey(store.getProjectIdentity(), store.getCurrent());
+  await deleteConversationForScope(id, scope);
+  await forgetThreadSeen(scope, id);
+  await aiThreadList().refresh();
+}
+
+function pointBelowElement(element: HTMLElement): MapContextMenuPoint {
+  const rect = element.getBoundingClientRect();
+  return { x: Math.round(rect.left + 12), y: Math.round(rect.bottom + 2) };
+}
+
+function openThreadContextMenu(row: ThreadRow, label: string, point: MapContextMenuPoint, button: HTMLElement): void {
+  openMapContextMenu({
+    mapId: `thread-${row.id}` as MapId,
+    mapName: label,
+    point,
+    restoreFocus: () => {
+      try {
+        button.focus({ preventScroll: true });
+      } catch {
+        // headless DOM may not support focus options
+      }
+    },
+    items: [
+      {
+        id: "rename",
+        icon: "",
+        label: "이름 바꾸기",
+        shortcut: "F2",
+        testId: `ai-thread-menu-rename-${row.id}`,
+        action: () => { void promptRenameThread(row.id, label); },
+      },
+      {
+        id: "delete",
+        icon: "",
+        label: "삭제",
+        shortcut: "Del",
+        separatorBefore: true,
+        testId: `ai-thread-menu-delete-${row.id}`,
+        action: () => { void confirmDeleteThread(row.id, label); },
+      },
+    ],
+  });
+}
+
 export function renderThreadRow(
   row: ThreadRow,
   opts: { readonly echo?: boolean; readonly selected: boolean; readonly onSelect?: () => void },
@@ -118,7 +202,7 @@ export function renderThreadRow(
     );
   }
 
-  return el("button", {
+  const button = el("button", {
     class: classes,
     attrs: {
       type: "button",
@@ -142,6 +226,38 @@ export function renderThreadRow(
           openAiAssistantPanel();
         }
       },
+      ...(echo
+        ? {}
+        : {
+          contextmenu: (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            const mouse = event instanceof MouseEvent ? { x: event.clientX, y: event.clientY } : pointBelowElement(button);
+            openThreadContextMenu(row, label, mouse, button);
+          },
+          keydown: (event) => {
+            if (!(event instanceof KeyboardEvent)) return;
+            if (event.key === "F2") {
+              event.preventDefault();
+              event.stopPropagation();
+              void promptRenameThread(row.id, label);
+              return;
+            }
+            if (event.key === "Delete") {
+              event.preventDefault();
+              event.stopPropagation();
+              void confirmDeleteThread(row.id, label);
+              return;
+            }
+            if (event.key === "ContextMenu" || (event.shiftKey && event.key === "F10")) {
+              event.preventDefault();
+              event.stopPropagation();
+              openThreadContextMenu(row, label, pointBelowElement(button), button);
+            }
+          },
+        }),
     },
   });
+
+  return button;
 }

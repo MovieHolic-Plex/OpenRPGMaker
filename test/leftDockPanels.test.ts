@@ -498,4 +498,23 @@ describe("왼쪽 열 조수 스레드 목록", () => {
       workspace.dispose();
     }
   });
+
+  it("thread row context menu exposes 이름 바꾸기 and 삭제 actions", async () => {
+    const { closeMapContextMenu } = await import("@/editor/panels/mapContextMenu");
+    const { root, workspace } = await setupSidebarWithThreads([
+      { id: "gw_ctx", title: "전투 밸런스 조정", savedAt: 400, homeMapId: null },
+    ]);
+    try {
+      const row = findByTestId(root, "ai-thread-row-gw_ctx");
+      expect(row).not.toBeNull();
+      row!.dispatchEvent(new Event("contextmenu", { bubbles: true, cancelable: true }));
+      const menu = findByTestId(fake(document.body), "map-context-menu-thread-gw_ctx");
+      expect(menu).not.toBeNull();
+      expect(findByTestId(menu!, "ai-thread-menu-rename-gw_ctx")?.textContent).toContain("이름 바꾸기");
+      expect(findByTestId(menu!, "ai-thread-menu-delete-gw_ctx")?.textContent).toContain("삭제");
+    } finally {
+      closeMapContextMenu();
+      workspace.dispose();
+    }
+  });
 });

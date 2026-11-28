@@ -154,10 +154,13 @@ import { renderToolImages } from "@/ai/toolImageRenderer";
 import { getEditorMapViewport } from "@/editor/editorMapViewport";
 import {
   conversationScopeKey,
+  deleteConversationForScope,
   deriveTitle,
+  hydrateConversationArchive,
   loadConversation,
   loadConversationForScope,
   loadLatestConversationForScope,
+  renameConversationForScope,
   saveConversation,
   type ConversationRecord,
 } from "@/ai/conversationStore";
@@ -183,7 +186,6 @@ import { createProjectWikiCoordinator } from "@/editor/projectWikiCoordinator";
 import { RunOperation } from "@/ai/runOperation";
 import { EMPTY_SESSION_USAGE, formatTokenCount } from "@/ai/sessionUsage";
 import { createAiContextMeter, type AiContextMeterHandle, type AiContextSnapshot } from "./aiContextMeter";
-import { closeAiConversationHistoryModal, openAiConversationHistoryModal } from "./aiConversationHistoryModal";
 import { openAiInstructionsModal } from "./aiInstructionsModal";
 import { aiActivityPersistenceState, extractCommitIdsFromAudit } from "@/ai/activityLog";
 import { recordPiIntentFailure } from "@/ai/piAgent/activityLog";
@@ -235,6 +237,7 @@ import {
 import { aiThreadList } from "@/editor/aiThreadList";
 import {
   ensureThreadSeenScope,
+  forgetThreadSeen,
   markMapSeen,
   markThreadSeen,
   recordAiMapTouches,
@@ -440,6 +443,8 @@ let activeAiChatPanelCleanup: (() => void) | null = null;
 let activePanelThreads: {
   readonly startThreadFor: (homeMapId: string | null) => AiThread;
   readonly openThread: (id: string) => Promise<void>;
+  readonly renameThread: (id: string, title: string) => Promise<boolean>;
+  readonly deleteThread: (id: string) => Promise<boolean>;
 } | null = null;
 // 패널이 띄운 비동기 저장·복원 작업. 대화 기록이 IndexedDB 로 가면서 «렌더 직후» 에는 아직 복원이
 // 안 끝나 있다 — 테스트·헤드리스 하네스는 이걸로 정착을 기다린다.
@@ -484,6 +489,16 @@ export function startThreadFor(homeMapId: string | null): AiThread | null {
 /** 마운트된 조수 창에서 지정한 스레드(대화 id)를 연다. */
 export function openThread(id: string): Promise<void> {
   return activePanelThreads ? activePanelThreads.openThread(id) : Promise.resolve();
+}
+
+/** 마운트된 조수 창에서 스레드 이름을 바꾼다(저장소 + 열린 대화 머리 갱신). */
+export function renameThread(id: string, title: string): Promise<boolean> {
+  return activePanelThreads ? activePanelThreads.renameThread(id, title) : Promise.resolve(false);
+}
+
+/** 마운트된 조수 창에서 스레드를 지운다(실행 정리 + 보이는 스레드면 새 대화 전환). */
+export function deleteThread(id: string): Promise<boolean> {
+  return activePanelThreads ? activePanelThreads.deleteThread(id) : Promise.resolve(false);
 }
 
 export function teardownAiChatPanel(): void {
@@ -1775,8 +1790,13 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
    *
    * 반환값은 "버릴 이야기가 있었는가" 다 — 호출자가 안내 문구를 정한다. 이 함수는 안내(toast)를 하지 않는다.
    */
+  let hydrateAbort: AbortController | null = null;
+  const cancelConversationRecovery = (): void => {
+    hydrateAbort?.abort();
+    hydrateAbort = null;
+  };
   const resetConversationState = (reason: "project-switch", resumeTarget: ConversationRecord | null = null): boolean => {
-    closeAiConversationHistoryModal();
+    cancelConversationRecovery();
     closeAiAuthoringModal();
     clearPromptInspection();
     clearRecovery();
@@ -1829,7 +1849,6 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   const startPanelThreadFor = (homeMapId: string | null): AiThread => {
     workspace.showChat();
     restoreCollapsed();
-    closeAiConversationHistoryModal();
     closeAiAuthoringModal();
     clearPromptInspection();
     if (isBlankIdleThread(viewed) && viewed.homeDecided && viewed.homeMapId === homeMapId) {
@@ -1857,7 +1876,6 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     if (disposed) return Promise.resolve();
     workspace.showChat();
     restoreCollapsed();
-    closeAiConversationHistoryModal();
     const focusHome = (thread: AiThread): void => {
       const entries = threadEntriesWithPending(thread);
       if (thread.homeMapId && store.getCurrent().maps[thread.homeMapId]) {
@@ -1904,7 +1922,74 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       focusHome(viewed);
     })());
   };
-  activePanelThreads = { startThreadFor: startPanelThreadFor, openThread: openPanelThread };
+  const renamePanelThread = (id: string, nextTitle: string): Promise<boolean> => {
+    const trimmed = nextTitle.trim().slice(0, 80);
+    if (disposed || !trimmed) return Promise.resolve(false);
+    const holder = threads.get(id);
+    const scope = holder ? scopeOf(holder) : scopeOf(viewed);
+    if (holder) {
+      holder.customTitle = trimmed;
+      if (holder === viewed) {
+        syncConversationState();
+        refreshComposerPlaceholderHook();
+      }
+      if (threadEntriesWithPending(holder).length > 0) {
+        persistThread(holder);
+      }
+    }
+    return panelPendingWork.track((async () => {
+      await renameConversationForScope(id, scope, trimmed);
+      if (!disposed) await aiThreadList().refresh();
+      return true;
+    })());
+  };
+
+  const deletePanelThread = (id: string): Promise<boolean> => {
+    if (disposed) return Promise.resolve(false);
+    const holder = threads.get(id);
+    const scope = holder ? scopeOf(holder) : scopeOf(viewed);
+    const wasViewed = viewed.id === id;
+    recordAiUiEvent({
+      surface: "panel",
+      action: AI_UI_ACTIONS.conversationDelete,
+      testid: "ai-thread-menu-delete",
+      detail: { conversationId: id, wasCurrent: wasViewed, wholeConversation: true },
+    });
+    if (holder) {
+      retireThreadTurn(holder);
+      holder.scroll.dispose();
+      holder.creationFeedRelease?.();
+      holder.creationFeedRelease = null;
+      threads.delete(id);
+      if (wasViewed) {
+        const project = store.getCurrent();
+        const rawMapId = editorState.get().currentMapId;
+        const homeMapId = rawMapId && project.maps[rawMapId] ? rawMapId : null;
+        const replacement = newThread({
+          id: genId("conv"),
+          scope,
+          homeMapId,
+          homeDecided: homeMapId !== null,
+        });
+        viewThread(replacement);
+        ensureStartScreen();
+        setStatus("새 대화");
+      }
+    }
+    return panelPendingWork.track((async () => {
+      await deleteConversationForScope(id, scope);
+      await forgetThreadSeen(scope, id);
+      if (!disposed) await aiThreadList().refresh();
+      return true;
+    })());
+  };
+
+  activePanelThreads = {
+    startThreadFor: startPanelThreadFor,
+    openThread: openPanelThread,
+    renameThread: renamePanelThread,
+    deleteThread: deletePanelThread,
+  };
   triggerStartPanelThreadFor = (homeMapId) => { startPanelThreadFor(homeMapId); };
 
   /**
@@ -1916,7 +2001,6 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
    */
   const startNewConversation = (reason: "manual"): void => {
     workspace.showChat();
-    closeAiConversationHistoryModal();
     closeAiAuthoringModal();
     clearPromptInspection();
     const prev = viewed;
@@ -1946,7 +2030,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
    */
   let adoptGeneration = 0;
   const adoptConversationForCurrentProject = async (): Promise<void> => {
-    closeAiConversationHistoryModal();
+    cancelConversationRecovery();
     // 새 스코프를 먼저 읽어 이어받을 대화를 정한다 — 리셋이 그 사실을 알아야 버릴 id·시작 화면·
     // 거짓 계측을 만들지 않는다. 리셋 자체는 여전히 **옛** scope/id 로 닫히는 대화를 보관한다.
     // 조회는 비동기(IndexedDB)다. 그 사이 또 전환됐으면 뒤의 전환이 처리한다 — 낡은 결과로 리셋하지 않는다.
@@ -1965,35 +2049,47 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     }
   };
 
-  // 수동 대화 복원의 호출 지점. 감독 콘솔 전환에서 오버레이 시작 화면의 '이전 대화 이어가기'
-  // 버튼과 기록 검색 카드가 함께 사라져 `loadConversation`/`searchConversations` 가 죽은 코드로
-  // 남아 있었다(저장 쪽은 계속 돌고 있었다). 모달이 그 조합을 되살린다.
-  const openConversationHistory = (): void => {
-    // 지금 대화를 먼저 보관한다 — 목록이 방금까지의 턴을 보여야 한다(도는 턴의 꼬리 포함).
+  // 명시적 원격 복구 — ⋯ 메뉴의 「서버에서 대화 기록 가져오기」가 부른다.
+  const recoverConversationsFromRemote = (): void => {
+    if (hydrateAbort) return;
     persistThread(viewed);
     const capturedScope = scopeOf(viewed);
     const capturedIdentityId = projectIdentityId;
-    const historyIdentity = store.getProjectIdentity().id;
-    const historyConversationId = viewed.id;
-    const project = store.getCurrent();
-    const stateMapId = editorState.get().currentMapId;
-    const currentMapId = stateMapId && project.maps[stateMapId] ? stateMapId : project.startMapId;
-    openAiConversationHistoryModal({
-      scopeKey: capturedScope,
-      currentConversationId: historyConversationId,
-      currentMapId,
-      knownMaps: Object.values(project.maps).map((map) => ({ id: map.id, name: map.name })),
-      isCurrent: () => !disposed && store.getProjectIdentity().id === historyIdentity &&
-        conversationScopeKey(store.getProjectIdentity(), store.getCurrent()) === capturedScope &&
-        viewed.id === historyConversationId,
-      onOpen: (record) => {
-        if (disposed) return;
-        if (projectIdentityId !== capturedIdentityId) return;
-        if (scopeOf(viewed) !== capturedScope) return;
-        if ((record.projectContextKey ?? null) !== capturedScope) return;
-        restoreConversationRecord(record, "manual");
-      },
-    });
+    const controller = new AbortController();
+    hydrateAbort = controller;
+    const isCurrent = () =>
+      !disposed
+      && hydrateAbort === controller
+      && projectIdentityId === capturedIdentityId
+      && conversationScopeKey(store.getProjectIdentity(), store.getCurrent()) === capturedScope;
+    setStatus("기록 가져오는 중…", false);
+    void panelPendingWork.track((async () => {
+      try {
+        const result = await hydrateConversationArchive({
+          projectContextKey: capturedScope,
+          signal: controller.signal,
+          isCurrent,
+        });
+        if (!isCurrent()) return;
+        await aiThreadList().refresh();
+        const summary = [
+          result.rejected > 0 ? "가져오기 일부 누락" : "가져오기 완료",
+          `가져옴 ${result.imported}`,
+          `건너뜀 ${result.skipped}`,
+          ...(result.rejected > 0 ? [`거부 ${result.rejected}`] : []),
+        ].join(" · ");
+        setStatus("대기", false);
+        toast(summary, result.rejected > 0 ? "error" : "ok");
+      } catch (error) {
+        if (!isCurrent()) return;
+        if (error instanceof Error && error.name === "AbortError") return;
+        const message = error instanceof Error && error.message.trim() ? error.message : "서버 기록을 가져오지 못했습니다.";
+        setStatus("대기", false);
+        toast(message, "error");
+      } finally {
+        if (hydrateAbort === controller) hydrateAbort = null;
+      }
+    })());
   };
 
   // 수동 압축은 요약 LLM 콜 1회다 — 진행 중 턴과 겹치면 같은 messages 배열을 두 곳이 만진다.
@@ -4132,7 +4228,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     }
     // 스토어가 로드 중 여러 번 알리므로 표식을 먼저 갱신해 같은 전환이 여러 번 채택되지 않게 한다.
     projectIdentityId = identity.id;
-    closeAiConversationHistoryModal();
+    cancelConversationRecovery();
     // Settle the outgoing owners before async history loading. A new project's draft may
     // arrive during that lookup and must survive the later chat reset/restore. 도는 턴은 스레드마다 있다 — 모두 끊는다.
     for (const thread of new Set([...threads.values(), viewed])) {
@@ -4438,6 +4534,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       }).finally(() => { if (owns()) retireMaintenance(); }));
     },
     openSettings: () => openAiSettings("first"),
+    recoverConversations: () => recoverConversationsFromRemote(),
     exportAudit,
     downloadUsageLog: () => {
       downloadAiUsageLogText();
@@ -4588,7 +4685,6 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     contextMeterButton: contextMeter.button,
     contextMeterPopover: contextMeter.popover,
     onNewChat: () => startNewConversation("manual"),
-    onOpenConversations: () => openConversationHistory(),
     onPopoverChange: () => syncCommandBarClearance(),
     preferenceContent: preferenceMemory.element,
     // 대화 중 증류가 목록을 바꾼다 — 열 때마다 다시 읽어야 방금 배운 성향이 보인다.
@@ -4791,7 +4887,6 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   const secondaryActions = el("div", { class: "ai-chat-secondary-actions" });
   for (const [button, label] of [
     [composerShell.newChatButton, "새 대화"],
-    [composerShell.conversationsButton, "이전 대화"],
     [composerShell.preferenceToggle, "AI가 기억한 취향"],
     [composerShell.planningToggle, "저장한 기획"],
   ] as const) {
@@ -5538,6 +5633,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     abort: () => abortActiveTurn(),
     openThread: (id) => { void openPanelThread(id); },
     startThread: (homeMapId) => { startPanelThreadFor(homeMapId); },
+    renameThread: (id, title) => renamePanelThread(id, title),
+    deleteThread: (id) => deletePanelThread(id),
     // DB 모달 AI 바 등 외부 진입점이 "채팅 도크 열기"를 요청할 때 — 접힘만 해제한다.
     openPanel: () => {
       restoreCollapsed();
@@ -5658,9 +5755,9 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       thread.canvasProgress = null;
     }
     lockScrim.dispose();
+    cancelConversationRecovery();
     closeAiAuthoringModal();
     clearPromptInspection();
-    closeAiConversationHistoryModal();
     unregisterSettingsPanel();
     // 모든 스레드를 보관하고(도는 턴의 꼬리 포함) 턴을 접는다.
     for (const thread of allThreads) persistThread(thread);

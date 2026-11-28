@@ -11,7 +11,7 @@ import { AI_CONFIG_STORAGE_KEY, defaultAiConfig, loadAiConfig, saveAiConfig } fr
 import { openAiThread } from "@/editor/aiAssistantBridge";
 import { editorState } from "@/editor/editorState";
 import { openAssistantDecisions, requestAssistantDecision } from "@/editor/panels/aiDecisionPrompt";
-import { openThread, renderAiChatPanel, startThreadFor, teardownAiChatPanel, whenAiChatPanelSettled } from "@/editor/panels/aiChatPanel";
+import { deleteThread, openThread, renameThread, renderAiChatPanel, startThreadFor, teardownAiChatPanel, whenAiChatPanelSettled } from "@/editor/panels/aiChatPanel";
 import { renderEventAiAssist } from "@/editor/panels/eventEditor/aiAssist";
 import { activeTools } from "@/editor/tools";
 import type { IntentDeclaration } from "@/ai/intentDeclaration";
@@ -24,15 +24,6 @@ import { findByTestId, installFakeDom, type FakeElement } from "./fakeDom";
 vi.mock("@/editor/panels/aiPiAgentCommand", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/editor/panels/aiPiAgentCommand")>()),
   runPiCommand: vi.fn(async () => true),
-}));
-
-// 「이전 대화 열기」 모달은 띄우지 않고, 패널이 넘긴 열기 함수(onOpen)만 붙잡는다 — 테스트가 고른 기록으로 직접 부른다.
-const historyModal = vi.hoisted(() => ({ onOpen: null as ((record: import("@/ai/conversationStore").ConversationRecord) => void) | null }));
-vi.mock("@/editor/panels/aiConversationHistoryModal", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@/editor/panels/aiConversationHistoryModal")>()),
-  openAiConversationHistoryModal: vi.fn((options: { readonly onOpen: (record: import("@/ai/conversationStore").ConversationRecord) => void }) => {
-    historyModal.onOpen = options.onOpen;
-  }),
 }));
 
 // 의도 선언의 판정만 고정한다 — 나머지(buildIntentFacts·createLlmIntentDeclarer)는 실물을 쓴다.
@@ -670,13 +661,10 @@ describe("Pi 실행 결과는 보낸 대화에 붙는다", () => {
     });
     return () => release();
   };
-  const openConversation = async (panel: FakeElement, id: string): Promise<void> => {
-    historyModal.onOpen = null;
-    findByTestId(panel, "ai-open-conversations")!.click();
+  const openConversation = async (_panel: FakeElement, id: string): Promise<void> => {
     const record = await loadConversation(id);
     expect(record, id).toBeTruthy();
-    expect(historyModal.onOpen).not.toBeNull();
-    historyModal.onOpen!(record!);
+    await openThread(id);
   };
   const waitForSenderResult = async (senderId: string): Promise<void> => {
     await vi.waitFor(async () => {
@@ -1253,5 +1241,56 @@ describe("Pi 실행 결과는 보낸 대화에 붙는다", () => {
       document.body.querySelector("[data-testid='database-modal']")
       ?? document.body.querySelector("[data-testid='database-modal-opening']");
     expect(dbOpeningOrModal).not.toBeNull();
+  });
+
+  it("renaming a thread updates ai-thread-head and preserves customTitle across later saves, and deleting resets viewed thread", async () => {
+    const project = store.getCurrent();
+    const mapA = project.startMapId;
+    project.maps[mapA]!.name = "광장";
+    store.replace(project);
+    editorState.set({ currentMapId: mapA });
+
+    const panel = renderAiChatPanel({ clock: () => 60_000 }) as unknown as FakeElement;
+    await whenAiChatPanelSettled();
+    const created = startThreadFor(mapA)!;
+    await send(panel, "첫 요청 문장");
+    expect(findByTestId(panel, "ai-thread-head")?.textContent).toBe("첫 요청 문장 · 광장");
+
+    await renameThread(created.id, "광장 분수 설계안");
+    await whenAiChatPanelSettled();
+    expect(findByTestId(panel, "ai-thread-head")?.textContent).toBe("광장 분수 설계안 · 광장");
+    expect((await loadConversation(created.id))?.title).toBe("광장 분수 설계안");
+
+    // 이어서 대화를 보내도 사용자가 지정한 이름이 deriveTitle 로 덮어써지지 않는다.
+    await send(panel, "가로등도 추가해줘");
+    expect(findByTestId(panel, "ai-thread-head")?.textContent).toBe("광장 분수 설계안 · 광장");
+    expect((await loadConversation(created.id))?.title).toBe("광장 분수 설계안");
+
+    // 현재 보고 있는 스레드를 지우면 저장소에서 사라지고 새 빈 스레드로 바뀐다.
+    await deleteThread(created.id);
+    await whenAiChatPanelSettled();
+    expect(await loadConversation(created.id)).toBeNull();
+    expect(panel.dataset.aiConversationId).not.toBe(created.id);
+    expect(findByTestId(panel, "ai-thread-head")?.textContent).toBe("새 스레드 · 광장");
+  });
+
+  it("⋯ 고급 메뉴의 서버에서 대화 기록 가져오기가 hydrateConversationArchive 를 호출한다", async () => {
+    const conversationsMod = await import("@/ai/conversationStore");
+    const hydrateSpy = vi.spyOn(conversationsMod, "hydrateConversationArchive").mockResolvedValueOnce({
+      imported: 2,
+      skipped: 1,
+      rejected: 0,
+      durable: true,
+    });
+    const panel = renderAiChatPanel({ clock: () => 70_000 }) as unknown as FakeElement;
+    await whenAiChatPanelSettled();
+    const recoverBtn = findByTestId(panel, "ai-command-menu-recover-conversations");
+    expect(recoverBtn).not.toBeNull();
+    recoverBtn!.click();
+    await whenAiChatPanelSettled();
+    expect(hydrateSpy).toHaveBeenCalledTimes(1);
+    expect(hydrateSpy).toHaveBeenCalledWith(expect.objectContaining({
+      projectContextKey: conversationScopeKey(store.getProjectIdentity(), store.getCurrent()),
+    }));
   });
 });
