@@ -1294,7 +1294,7 @@
    "id": "mc-c-campus-pc-cart",
    "replaces": "mc-in-mc-pc-cart",
    "type": "prop",
-   "name": "노트북 충전 카트(AV 트롤리)",
+   "name": "노트북 충전 카트(영상 트롤리)",
    "en": "rolling laptop charging cart",
    "kind": "box",
    "w": 1,

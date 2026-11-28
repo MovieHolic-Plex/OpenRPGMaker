@@ -1,0 +1,54 @@
+{
+ "_doc": "monster_coast Carbon Medium 원화",
+ "model": "gemini-4-carbon (thought_level: medium)",
+ "palette": "../../jp-city/fable-city/palette.json",
+ "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+ "items": [
+  {
+   "id": "mk-c-coast-towel-blue",
+   "replaces": "mk-monster-coast-towel_blue",
+   "type": "prop",
+   "name": "해변 파란 줄무늬 비치타월(신형)",
+   "en": "mk c coast towel blue",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "decal",
+   "tags": [
+    "몬스터",
+    "monster_coast",
+    "재작화"
+   ],
+   "words": [
+    "해변 파란 줄무늬 비치타월(신형)",
+    "mk c coast towel blue"
+   ],
+   "rule": "monster_coast 바닥에 배치한다.",
+   "pixelSha256": "1e1fdc3b86744ed002b611ec213ca359209ae252d5f69f412098683016b578a7",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28"
+  },
+  {
+   "id": "mk-c-coast-towel-red",
+   "replaces": "mk-monster-coast-towel_red",
+   "type": "prop",
+   "name": "해변 빨간 줄무늬 비치타월(신형)",
+   "en": "mk c coast towel red",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "decal",
+   "tags": [
+    "몬스터",
+    "monster_coast",
+    "재작화"
+   ],
+   "words": [
+    "해변 빨간 줄무늬 비치타월(신형)",
+    "mk c coast towel red"
+   ],
+   "rule": "monster_coast 바닥에 배치한다.",
+   "pixelSha256": "81bc5c887aa22c4fbb2d77aa97d5d7db3ed047274548f0b59519d3162efc2677",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28"
+  }
+ ]
+}

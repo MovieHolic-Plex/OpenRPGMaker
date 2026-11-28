@@ -347,15 +347,20 @@ def bake(dry: bool = False) -> None:
         rs["objects"][oid]["cells"] = new_cells
         kid = f"mc-in-{oid}"
         existing_kit = next((k for k in ts.get("structureKits", []) if k.get("id") == kid), None)
+        distinct_ko = {
+            "lounge-sofa-cream": "크림 가죽 2인 라운지 소파",
+            "sento-shoe-locker": "편백 다칸 신발장",
+        }.get(oid, ko)
         if existing_kit:
             updated = dict(existing_kit)
+            updated["name"] = distinct_ko
             updated["rows"] = krows
             new_kits.append(updated)
         else:
             new_kits.append({
                 "id": kid,
                 "kind": "section",
-                "name": ko,
+                "name": distinct_ko,
                 "width": w,
                 "height": rows_px,
                 "tileSize": 16,

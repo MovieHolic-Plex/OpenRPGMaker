@@ -79,6 +79,10 @@ export type AiAssistantBridgeHandlers = {
   readonly abort: () => void;
   /** 채팅 패널이 접혀 있으면 펼친다(도크 열기). 선택 — 구 등록부 호환. */
   readonly openPanel?: () => void;
+  /** 지정한 스레드(대화 id)를 조수 창에 연다. */
+  readonly openThread?: (id: string) => void;
+  /** 지정한 집 맵(`null` = 게임 전체)에서 새 스레드를 시작한다. */
+  readonly startThread?: (homeMapId: string | null) => void;
   /** Local user action only; not a transport command or MCP/LLM tool. */
   readonly withdrawRequirement?: (action: RequirementWithdrawalAction) => boolean;
 };
@@ -171,6 +175,20 @@ export function getAiAssistantPendingProposal(): AiBridgePendingProposal | null 
 export function openAiAssistantPanel(): boolean {
   if (!handlers?.openPanel) return false;
   handlers.openPanel();
+  return true;
+}
+
+/** 지정한 스레드(대화 id)를 조수 창에 연다. 패널 미마운트면 false. */
+export function openAiThread(id: string): boolean {
+  if (!handlers?.openThread) return false;
+  handlers.openThread(id);
+  return true;
+}
+
+/** 지정한 집 맵(`null` = 게임 전체)에서 새 스레드를 시작한다. 패널 미마운트면 false. */
+export function startAiThread(homeMapId: string | null): boolean {
+  if (!handlers?.startThread) return false;
+  handlers.startThread(homeMapId);
   return true;
 }
 

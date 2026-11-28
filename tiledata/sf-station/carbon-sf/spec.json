@@ -1,0 +1,204 @@
+{
+ "_doc": "sf_station Carbon Medium 원화",
+ "model": "gemini-4-carbon (thought_level: medium)",
+ "palette": "../../jp-city/fable-city/palette.json",
+ "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+ "items": [
+  {
+   "id": "sf-c-landing-plate",
+   "replaces": "sf-landing-plate",
+   "type": "prop",
+   "name": "착륙장 유도판(신형)",
+   "en": "sf c landing plate",
+   "kind": "other",
+   "w": 2,
+   "h": 1,
+   "place": "decal",
+   "tags": [
+    "sf_station",
+    "재작화"
+   ],
+   "words": [
+    "착륙장 유도판(신형)",
+    "sf c landing plate"
+   ],
+   "rule": "sf_station 바닥에 배치한다.",
+   "pixelSha256": "eb5d2f8f208a8d61649ec990fc4f6dbc5948866bd0bda3f2aa0e51a14598c6ea",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28"
+  },
+  {
+   "id": "sf-c-mess-table",
+   "replaces": "sf-mess-table",
+   "type": "prop",
+   "name": "정거장 식당 탁자(신형)",
+   "en": "sf c mess table",
+   "kind": "other",
+   "w": 2,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "sf_station",
+    "재작화"
+   ],
+   "words": [
+    "정거장 식당 탁자(신형)",
+    "sf c mess table"
+   ],
+   "rule": "sf_station 바닥에 배치한다.",
+   "pixelSha256": "cfcc2fb9343073ba2db3e452ebf0e26f5e48ad1e8b2676cb436d287893634d1b",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sf-c-microscope-station",
+   "replaces": "sf-microscope-station",
+   "type": "prop",
+   "name": "연구실 현미경 작업대(신형)",
+   "en": "sf c microscope station",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "sf_station",
+    "재작화"
+   ],
+   "words": [
+    "연구실 현미경 작업대(신형)",
+    "sf c microscope station"
+   ],
+   "rule": "sf_station 바닥에 배치한다.",
+   "pixelSha256": "1dcc1a0f644aa2bfc2fb5173f62b3b3e4dcbb4c308677d80364329596dc81fde",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sf-c-street-bench-neon",
+   "replaces": "sf-street-bench-neon",
+   "type": "prop",
+   "name": "거리 네온 벤치(신형)",
+   "en": "sf c street bench neon",
+   "kind": "other",
+   "w": 2,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "sf_station",
+    "재작화"
+   ],
+   "words": [
+    "거리 네온 벤치(신형)",
+    "sf c street bench neon"
+   ],
+   "rule": "sf_station 바닥에 배치한다.",
+   "pixelSha256": "14f750e22b20a4f630fd6c5aaf5715213915f680c70eacea150a2429b3b42a87",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sf-c-street-neon-bars-wall",
+   "replaces": "sf-street-neon-bars-wall",
+   "type": "prop",
+   "name": "벽면 네온 막대 간판(신형)",
+   "en": "sf c street neon bars wall",
+   "kind": "other",
+   "w": 2,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "sf_station",
+    "재작화"
+   ],
+   "words": [
+    "벽면 네온 막대 간판(신형)",
+    "sf c street neon bars wall"
+   ],
+   "rule": "sf_station 바닥에 배치한다.",
+   "pixelSha256": "bad996bfca39a84c2a7359e01683939a5b23ea61c4a56e20712758d4206292e8",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sf-c-street-neon-flat-strip",
+   "replaces": "sf-street-neon-flat-strip",
+   "type": "prop",
+   "name": "바닥 네온 유도선(신형)",
+   "en": "sf c street neon flat strip",
+   "kind": "other",
+   "w": 2,
+   "h": 1,
+   "place": "decal",
+   "tags": [
+    "sf_station",
+    "재작화"
+   ],
+   "words": [
+    "바닥 네온 유도선(신형)",
+    "sf c street neon flat strip"
+   ],
+   "rule": "sf_station 바닥에 배치한다.",
+   "pixelSha256": "9a2ad2acff51ae1770b79b04d5f82737bacf261453ef83cfdfe438c6f56e9e91",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28"
+  },
+  {
+   "id": "sf-c-vent-grill",
+   "replaces": "sf-vent-grill",
+   "type": "prop",
+   "name": "벽면 환기 격자(신형)",
+   "en": "sf c vent grill",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "sf_station",
+    "재작화"
+   ],
+   "words": [
+    "벽면 환기 격자(신형)",
+    "sf c vent grill"
+   ],
+   "rule": "sf_station 바닥에 배치한다.",
+   "pixelSha256": "f1e3361c44b1a99014c3f14013242e3f16a48c4a1161ba04bbd878bced5a8993",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ]
+   ]
+  }
+ ]
+}

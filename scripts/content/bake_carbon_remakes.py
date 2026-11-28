@@ -70,6 +70,210 @@ BUNDLES = [
         group_name='Carbon 재작화(캠퍼스)',
         pin_prefix='carbon_campus',
     ),
+    dict(
+        tileset='monster_rooms',
+        theme_ko='몬스터 수집 실내',
+        spec='tiledata/monster-rooms/carbon-rooms/spec.json',
+        png='public/assets/monster-kit/monster-rooms.png',
+        mirror_png='public/assets/emerald-monster/tiles/rooms.png',
+        def_json='src/assets/monsterKit/monster-rooms.json',
+        sheet_json=None,
+        pins_json=None,
+        group_id='mk:carbon-rooms',
+        group_name='Carbon 재작화(몬스터 실내)',
+        pin_prefix='carbon_mk_rooms',
+        pad_rows=True,
+        monster_index_id='monster_rooms',
+        emerald_index_id='emerald_monster_rooms',
+    ),
+    dict(
+        tileset='monster_gyms',
+        theme_ko='몬스터 수집 체육관',
+        spec='tiledata/monster-gyms/carbon-gyms/spec.json',
+        png='public/assets/monster-kit/monster-gyms.png',
+        mirror_png='public/assets/emerald-monster/tiles/gyms.png',
+        def_json='src/assets/monsterKit/monster-gyms.json',
+        sheet_json=None,
+        pins_json=None,
+        group_id='mk:carbon-gyms',
+        group_name='Carbon 재작화(몬스터 체육관)',
+        pin_prefix='carbon_mk_gyms',
+        pad_rows=True,
+        monster_index_id='monster_gyms',
+        emerald_index_id='emerald_monster_gyms',
+    ),
+    dict(
+        tileset='monster_dungeon',
+        theme_ko='몬스터 수집 던전',
+        spec='tiledata/monster-dungeon/carbon-dungeon/spec.json',
+        png='public/assets/monster-kit/monster-dungeon.png',
+        mirror_png='public/assets/emerald-monster/tiles/dungeon.png',
+        def_json='src/assets/monsterKit/monster-dungeon.json',
+        sheet_json=None,
+        pins_json=None,
+        group_id='mk:carbon-dungeon',
+        group_name='Carbon 재작화(몬스터 던전)',
+        pin_prefix='carbon_mk_dungeon',
+        pad_rows=True,
+        monster_index_id='monster_dungeon',
+        emerald_index_id='emerald_monster_dungeon',
+    ),
+    dict(
+        tileset='monster_overworld',
+        theme_ko='몬스터 수집 야외',
+        spec='tiledata/monster-overworld/carbon-overworld/spec.json',
+        png='public/assets/monster-kit/monster-overworld.png',
+        mirror_png='public/assets/emerald-monster/tiles/overworld.png',
+        def_json='src/assets/monsterKit/monster-overworld.json',
+        sheet_json=None,
+        pins_json=None,
+        group_id='mk:carbon-overworld',
+        group_name='Carbon 재작화(몬스터 야외)',
+        pin_prefix='carbon_mk_overworld',
+        pad_rows=True,
+        monster_index_id='monster_overworld',
+        emerald_index_id='emerald_monster_overworld',
+    ),
+    dict(
+        tileset='monster_coast',
+        theme_ko='몬스터 수집 해안',
+        spec='tiledata/monster-coast/carbon-coast/spec.json',
+        png='public/assets/monster-kit/monster-coast.png',
+        mirror_png='public/assets/emerald-monster/tiles/coast.png',
+        def_json='src/assets/monsterKit/monster-coast.json',
+        sheet_json=None,
+        pins_json=None,
+        group_id='mk:carbon-coast',
+        group_name='Carbon 재작화(몬스터 해안)',
+        pin_prefix='carbon_mk_coast',
+        pad_rows=True,
+        monster_index_id='monster_coast',
+        emerald_index_id='emerald_monster_coast',
+    ),
+    dict(
+        tileset='monster_wild',
+        theme_ko='몬스터 수집 야생',
+        spec='tiledata/monster-wild/carbon-wild/spec.json',
+        png='public/assets/monster-kit/monster-wild.png',
+        mirror_png='public/assets/emerald-monster/tiles/wild.png',
+        def_json='src/assets/monsterKit/monster-wild.json',
+        sheet_json=None,
+        pins_json=None,
+        group_id='mk:carbon-wild',
+        group_name='Carbon 재작화(몬스터 야생)',
+        pin_prefix='carbon_mk_wild',
+        pad_rows=True,
+        monster_index_id='monster_wild',
+        emerald_index_id='emerald_monster_wild',
+    ),
+    dict(
+        tileset='sf_station',
+        theme_ko='SF 정거장',
+        spec='tiledata/sf-station/carbon-sf/spec.json',
+        png='public/assets/sf-station/sf-station-chipset.png',
+        def_json='src/assets/sfStationTileset.json',
+        sheet_json='src/assets/sfStationSheet.json',
+        pins_json=None,
+        group_id='sf:carbon-remake',
+        group_name='Carbon 재작화(SF 정거장)',
+        pin_prefix='carbon_sf',
+    ),
+    dict(
+        tileset='steampunk_city',
+        theme_ko='스팀펑크 도시',
+        spec='tiledata/steampunk-city/carbon-steampunk/spec.json',
+        png='public/assets/steampunk-city/steampunk-city-chipset.png',
+        def_json='src/assets/steampunkCityTileset.json',
+        sheet_json='src/assets/steampunkCitySheet.json',
+        pins_json=None,
+        group_id='sp:carbon-remake',
+        group_name='Carbon 재작화(스팀펑크)',
+        pin_prefix='carbon_sp',
+    ),
+    dict(
+        tileset='gothic_manor',
+        theme_ko='고딕 저택',
+        spec='tiledata/gothic-manor/carbon-gothic/spec.json',
+        png='public/assets/gothic-manor/gothic-manor-chipset.png',
+        def_json='src/assets/gothicManorTileset.json',
+        sheet_json='src/assets/gothicManorSheet.json',
+        pins_json=None,
+        group_id='gm:carbon-remake',
+        group_name='Carbon 재작화(고딕 저택)',
+        pin_prefix='carbon_gm',
+    ),
+    dict(
+        tileset='prehistoric',
+        theme_ko='선사 시대',
+        spec='tiledata/prehistoric/carbon-prehistoric/spec.json',
+        png='public/assets/prehistoric/prehistoric-chipset.png',
+        def_json='src/assets/prehistoricTileset.json',
+        sheet_json='src/assets/prehistoricSheet.json',
+        pins_json=None,
+        group_id='ph:carbon-remake',
+        group_name='Carbon 재작화(선사 시대)',
+        pin_prefix='carbon_ph',
+    ),
+    dict(
+        tileset='desert_east',
+        theme_ko='동방 사막',
+        spec='tiledata/desert-east/carbon-desert/spec.json',
+        png='public/assets/desert-east/desert-east-chipset.png',
+        def_json='src/assets/desertEastTileset.json',
+        sheet_json='src/assets/desertEastSheet.json',
+        pins_json=None,
+        group_id='de:carbon-remake',
+        group_name='Carbon 재작화(동방 사막)',
+        pin_prefix='carbon_de',
+    ),
+    dict(
+        tileset='sengoku_edo',
+        theme_ko='전국·에도',
+        spec='tiledata/sengoku-edo/carbon-sengoku/spec.json',
+        png='public/assets/sengoku-edo/sengoku-edo-chipset.png',
+        def_json='src/assets/sengokuEdoTileset.json',
+        sheet_json='src/assets/sengokuEdoSheet.json',
+        pins_json=None,
+        group_id='se:carbon-remake',
+        group_name='Carbon 재작화(전국·에도)',
+        pin_prefix='carbon_se',
+    ),
+    dict(
+        tileset='atlas_biome_interior',
+        theme_ko='아틀라스 실내',
+        spec='tiledata/atlas-biome-interior/carbon-interior/spec.json',
+        png='public/assets/atlas-interior/interior-chipset.png',
+        def_json='src/assets/atlasBiomeInteriorTileset.json',
+        sheet_json='src/assets/atlasBiomeInteriorSheet.json',
+        pins_json=None,
+        group_id='abi:carbon-remake',
+        group_name='Carbon 재작화(아틀라스 실내)',
+        pin_prefix='carbon_abi',
+    ),
+    dict(
+        tileset='beodeul_city',
+        theme_ko='버들항',
+        spec='tiledata/beodeul-city/carbon-beodeul/spec.json',
+        png='public/assets/beodeul-city/beodeul-city-chipset.png',
+        def_json='src/assets/beodeulCityTileset.json',
+        sheet_json='src/assets/beodeulCitySheet.json',
+        pins_json=None,
+        group_id='bd:carbon-remake',
+        group_name='Carbon 재작화(버들항)',
+        pin_prefix='carbon_bd',
+    ),
+    dict(
+        tileset='joseon_baram',
+        theme_ko='조선',
+        spec='tiledata/joseon-baram/carbon-joseon/spec.json',
+        png='public/assets/joseon-baram/joseon-baram-chipset.png',
+        def_json='src/assets/joseonBaramTileset.json',
+        sheet_json='src/assets/joseonBaramSheet.json',
+        pins_json=None,
+        group_id='jb:carbon-remake',
+        group_name='Carbon 재작화(조선)',
+        pin_prefix='carbon_jb',
+    ),
 ]
 
 
@@ -132,8 +336,9 @@ def bake_bundle(bundle, dry=False):
             raise SystemExit(f"3/4 관문 출구 막힘 {bundle['tileset']}/{it['id']}: {why}")
 
     def_path = os.path.join(ROOT, bundle['def_json'])
-    sheet_path = os.path.join(ROOT, bundle['sheet_json'])
+    sheet_path = os.path.join(ROOT, bundle['sheet_json']) if bundle.get('sheet_json') else None
     png_path = os.path.join(ROOT, bundle['png'])
+    mirror_png_path = os.path.join(ROOT, bundle['mirror_png']) if bundle.get('mirror_png') else None
     own_path = os.path.join(base_dir, 'baked.json')
     pins_path = os.path.join(ROOT, bundle['pins_json']) if bundle['pins_json'] else None
 
@@ -224,6 +429,8 @@ def bake_bundle(bundle, dry=False):
 
     old = Image.open(png_path).convert('RGBA')
     rows_n = math.ceil(count / tpr)
+    if bundle.get('pad_rows'):
+        count = rows_n * tpr
     assert rows_n * T <= 8192, (bundle['tileset'], rows_n * T)
     sheet = Image.new('RGBA', (tpr * T, max(rows_n * T, old.height)), (0, 0, 0, 0))
     sheet.paste(old, (0, 0))
@@ -245,6 +452,27 @@ def bake_bundle(bundle, dry=False):
         )
     ]
     assert not changed, (bundle['tileset'], '앞 번호 그림이 바뀌었다', changed[:10])
+
+    mirror_sheet = None
+    if mirror_png_path and os.path.exists(mirror_png_path):
+        mold = Image.open(mirror_png_path).convert('RGBA')
+        mirror_sheet = Image.new('RGBA', (tpr * T, max(rows_n * T, mold.height)), (0, 0, 0, 0))
+        mirror_sheet.paste(mold, (0, 0))
+        for tid, (cell, *_rest) in mine.items():
+            x, y = (tid % tpr) * T, (tid // tpr) * T
+            mirror_sheet.paste(Image.new('RGBA', (T, T), (0, 0, 0, 0)), (x, y))
+            mirror_sheet.paste(cell, (x, y))
+        ma0 = np.asarray(mold)
+        ma1 = np.asarray(mirror_sheet)[:mold.height]
+        mprior = min(count0, (mold.height // T) * tpr)
+        mchanged = [
+            t for t in range(mprior)
+            if not np.array_equal(
+                ma0[(t // tpr) * T:(t // tpr) * T + T, (t % tpr) * T:(t % tpr) * T + T],
+                ma1[(t // tpr) * T:(t // tpr) * T + T, (t % tpr) * T:(t % tpr) * T + T],
+            )
+        ]
+        assert not mchanged, (bundle['tileset'], 'mirror 앞 번호 그림이 바뀌었다', mchanged[:10])
 
     for key in ('passability', 'priority', 'terrain', 'tileMeta'):
         while len(data[key]) < count:
@@ -280,19 +508,20 @@ def bake_bundle(bundle, dry=False):
     gid = bundle['group_id']
     waiver_ids = list(dict.fromkeys(it.get('waiver') or waiver_id for it, _ in pcs))
     group_waiver = f"3/4 관문 미통과 — 오너 면제 그림({', '.join(waiver_ids)})."
-    data['tileGroups'] = [g for g in data['tileGroups'] if g['id'] != gid]
-    data['tileGroups'].append(dict(
-        id=gid,
-        name=bundle['group_name'],
-        role='prop',
-        defaultLayer='upper',
-        tileIds=sorted(mine),
-        description=f"Carbon Medium 재작화 키트({len(kit_defs)}종): " + ' · '.join(it['name'] for it, _ in pcs) + f". {group_waiver}",
-        placementRules='키트째 위층에 찍는다. 낱칸으로 칠하지 않는다.',
-        source='bundled-default',
-        confidence='high',
-        layerHome='upper',
-    ))
+    if 'tileGroups' in data and isinstance(data['tileGroups'], list):
+        data['tileGroups'] = [g for g in data['tileGroups'] if g['id'] != gid]
+        data['tileGroups'].append(dict(
+            id=gid,
+            name=bundle['group_name'],
+            role='prop',
+            defaultLayer='upper',
+            tileIds=sorted(mine),
+            description=f"Carbon Medium 재작화 키트({len(kit_defs)}종): " + ' · '.join(it['name'] for it, _ in pcs) + f". {group_waiver}",
+            placementRules='키트째 위층에 찍는다. 낱칸으로 칠하지 않는다.',
+            source='bundled-default',
+            confidence='high',
+            layerHome='upper',
+        ))
 
     ids = {k['id'] for k in kit_defs}
     data['structureKits'] = [k for k in data['structureKits'] if k['id'] not in ids] + kit_defs
@@ -309,10 +538,29 @@ def bake_bundle(bundle, dry=False):
     )
     if not dry:
         sheet.save(png_path, optimize=True)
+        if mirror_sheet is not None and mirror_png_path is not None:
+            mirror_sheet.save(mirror_png_path, optimize=True)
         with open(def_path, 'w', encoding='utf-8') as f:
             f.write(json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n')
-        with open(sheet_path, 'w', encoding='utf-8') as f:
-            f.write(json.dumps(dict(count=data['count'], tilesPerRow=tpr), ensure_ascii=False, separators=(',', ': ')) + '\n')
+        if sheet_path is not None:
+            with open(sheet_path, 'w', encoding='utf-8') as f:
+                f.write(json.dumps(dict(count=data['count'], tilesPerRow=tpr), ensure_ascii=False, separators=(',', ': ')) + '\n')
+        if bundle.get('monster_index_id'):
+            idx_p = os.path.join(ROOT, 'src/assets/monsterKit/index.json')
+            idx = json.load(open(idx_p, encoding='utf-8'))
+            for row in idx:
+                if row.get('id') == bundle['monster_index_id']:
+                    row['count'] = data['count']
+            with open(idx_p, 'w', encoding='utf-8') as f:
+                f.write(json.dumps(idx, ensure_ascii=False, indent=1) + '\n')
+        if bundle.get('emerald_index_id'):
+            eidx_p = os.path.join(ROOT, 'src/assets/emeraldMonsterKitIndex.json')
+            eidx = json.load(open(eidx_p, encoding='utf-8'))
+            for row in eidx:
+                if row.get('id') == bundle['emerald_index_id']:
+                    row['count'] = data['count']
+            with open(eidx_p, 'w', encoding='utf-8') as f:
+                f.write(json.dumps(eidx, ensure_ascii=False, indent=2) + '\n')
         if pins is not None and pins_path is not None:
             pins['count'] = max(pins.get('count', 0), data['count'])
             with open(pins_path, 'w', encoding='utf-8') as f:

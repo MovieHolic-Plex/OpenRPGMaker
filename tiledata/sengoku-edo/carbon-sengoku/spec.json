@@ -1,0 +1,30 @@
+{
+ "_doc": "sengoku_edo Carbon Medium 원화",
+ "model": "gemini-4-carbon (thought_level: medium)",
+ "palette": "../../jp-city/fable-city/palette.json",
+ "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+ "items": [
+  {
+   "id": "se-c-in-zabuton",
+   "replaces": "se-in-zabuton",
+   "type": "prop",
+   "name": "쪽빛 방석(신형)",
+   "en": "se c in zabuton",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "decal",
+   "tags": [
+    "sengoku_edo",
+    "재작화"
+   ],
+   "words": [
+    "쪽빛 방석(신형)",
+    "se c in zabuton"
+   ],
+   "rule": "sengoku_edo 바닥에 배치한다.",
+   "pixelSha256": "5d467e2f8da04f1de9799335da8c24d263545e0dd9b2aa5a96516933b7fa0d6c",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28"
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "_doc": "monster_wild Carbon Medium 원화",
+ "model": "gemini-4-carbon (thought_level: medium)",
+ "palette": "../../jp-city/fable-city/palette.json",
+ "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+ "items": [
+  {
+   "id": "mk-c-wild-cstairs",
+   "replaces": "mk-monster-wild-cstairs",
+   "type": "prop",
+   "name": "동굴 깊은 돌계단(신형)",
+   "en": "mk c wild cstairs",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "decal",
+   "tags": [
+    "몬스터",
+    "monster_wild",
+    "재작화"
+   ],
+   "words": [
+    "동굴 깊은 돌계단(신형)",
+    "mk c wild cstairs"
+   ],
+   "rule": "monster_wild 바닥에 배치한다.",
+   "pixelSha256": "774f66ae568123078f0fc4a8d0e53a66faf01cc5e361a8f868722415945677b2",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28"
+  },
+  {
+   "id": "mk-c-wild-cstairs1",
+   "replaces": "mk-monster-wild-cstairs1",
+   "type": "prop",
+   "name": "동굴 낮은 돌계단(신형)",
+   "en": "mk c wild cstairs1",
+   "kind": "other",
+   "w": 2,
+   "h": 1,
+   "place": "decal",
+   "tags": [
+    "몬스터",
+    "monster_wild",
+    "재작화"
+   ],
+   "words": [
+    "동굴 낮은 돌계단(신형)",
+    "mk c wild cstairs1"
+   ],
+   "rule": "monster_wild 바닥에 배치한다.",
+   "pixelSha256": "73098e21ddd36893189c7f2b3e32d06c88109c626a5ab75c49b481559bcb15be",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28"
+  },
+  {
+   "id": "mk-c-wild-gstairs",
+   "replaces": "mk-monster-wild-gstairs",
+   "type": "prop",
+   "name": "풀밭 언덕 나무 계단(신형)",
+   "en": "mk c wild gstairs",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "decal",
+   "tags": [
+    "몬스터",
+    "monster_wild",
+    "재작화"
+   ],
+   "words": [
+    "풀밭 언덕 나무 계단(신형)",
+    "mk c wild gstairs"
+   ],
+   "rule": "monster_wild 바닥에 배치한다.",
+   "pixelSha256": "747e81d405dca7421f8e6d1d71a495ee11b5a57c4608ed9f74dc711e59ef701d",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28"
+  }
+ ]
+}

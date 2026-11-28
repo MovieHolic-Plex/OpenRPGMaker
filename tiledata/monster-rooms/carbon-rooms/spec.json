@@ -76,6 +76,1637 @@
    ],
    "rule": "몬스터 백화점·상점 내부 판매 구역에 배치. 아랫줄 3칸 막힘.",
    "pixelSha256": "aa32dfef0b9a5ad80c6777e74ec35d50888c040e769ecb295c68dc1640e8961f"
+  },
+  {
+   "id": "mk-c-c-counter",
+   "replaces": "mk-monster-rooms-c_counter",
+   "type": "prop",
+   "name": "몬스터 센터 안내 카운터(신형)",
+   "en": "mk c c counter",
+   "kind": "other",
+   "w": 7,
+   "h": 3,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "몬스터 센터 안내 카운터(신형)",
+    "mk c c counter"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "c96452a20ca1b0752924fa48e6ed871ea5009cb376dd7b13aaf184d2824003a9",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     6,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-c-escalator",
+   "replaces": "mk-monster-rooms-c_escalator",
+   "type": "prop",
+   "name": "몬스터 센터 상행 에스컬레이터(신형)",
+   "en": "mk c c escalator",
+   "kind": "other",
+   "w": 2,
+   "h": 3,
+   "place": "decal",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "몬스터 센터 상행 에스컬레이터(신형)",
+    "mk c c escalator"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "eba3e12ce50b3ab3b549cc5405993acf02126740134df71cd382d2961faad6d1",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28"
+  },
+  {
+   "id": "mk-c-c-escalator-dn",
+   "replaces": "mk-monster-rooms-c_escalator_dn",
+   "type": "prop",
+   "name": "몬스터 센터 하행 에스컬레이터(신형)",
+   "en": "mk c c escalator dn",
+   "kind": "other",
+   "w": 2,
+   "h": 3,
+   "place": "decal",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "몬스터 센터 하행 에스컬레이터(신형)",
+    "mk c c escalator dn"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "feb088a7d6d745b60f53371bdf6f0cef37a8965d3ac9c324ae98e8034148639f",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28"
+  },
+  {
+   "id": "mk-c-c-screen",
+   "replaces": "mk-monster-rooms-c_screen",
+   "type": "prop",
+   "name": "몬스터 센터 전광판 모니터(신형)",
+   "en": "mk c c screen",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "몬스터 센터 전광판 모니터(신형)",
+    "mk c c screen"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "1bf64bcc5426d1d8407cc457b192ce423375282c28cfe85ffa069477d16fbb27",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-c-sofa-b",
+   "replaces": "mk-monster-rooms-c_sofa_b",
+   "type": "prop",
+   "name": "몬스터 센터 파란 소파(신형)",
+   "en": "mk c c sofa b",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "몬스터 센터 파란 소파(신형)",
+    "mk c c sofa b"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "7e3e7d49c3b3e01069038db8c09c669135bd4c8b6d194cb0f49882a94fd6862a",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-c-sofa-y",
+   "replaces": "mk-monster-rooms-c_sofa_y",
+   "type": "prop",
+   "name": "몬스터 센터 노란 소파(신형)",
+   "en": "mk c c sofa y",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "몬스터 센터 노란 소파(신형)",
+    "mk c c sofa y"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "fc67278cfcbef3d064aa951804dceca4a474f396de182195d572255d23a7424f",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-m-counter",
+   "replaces": "mk-monster-rooms-m_counter",
+   "type": "prop",
+   "name": "몬스터 상점 계산 카운터(신형)",
+   "en": "mk c m counter",
+   "kind": "other",
+   "w": 3,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "몬스터 상점 계산 카운터(신형)",
+    "mk c m counter"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "1c573eb599566c1b09bb066d9f30209d9ff48f4dfe8a1676d7ff44e9e661db1d",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-m-fridge",
+   "replaces": "mk-monster-rooms-m_fridge",
+   "type": "prop",
+   "name": "몬스터 상점 음료 냉장고(신형)",
+   "en": "mk c m fridge",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "몬스터 상점 음료 냉장고(신형)",
+    "mk c m fridge"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "243ae67f8094e806bed0ec648a96e892ff797292714562a3ff030b08e2b2c8bb",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-m-gondola",
+   "replaces": "mk-monster-rooms-m_gondola",
+   "type": "prop",
+   "name": "몬스터 상점 상품 진열대(신형)",
+   "en": "mk c m gondola",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "몬스터 상점 상품 진열대(신형)",
+    "mk c m gondola"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "5ceedbde45951076587478be79505eac4d441d5a3a27477fbe73572660bf9db9",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-m-poster",
+   "replaces": "mk-monster-rooms-m_poster",
+   "type": "prop",
+   "name": "몬스터 상점 벽면 행사 포스터(신형)",
+   "en": "mk c m poster",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "몬스터 상점 벽면 행사 포스터(신형)",
+    "mk c m poster"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "c4b9a42cccbe876aab6ca53f8bd1ad93fc54b2c141fd24d1288f5ddf571e64e9",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-h-bed",
+   "replaces": "mk-monster-rooms-h_bed",
+   "type": "prop",
+   "name": "주인공 방 나무 침대(신형)",
+   "en": "mk c h bed",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "주인공 방 나무 침대(신형)",
+    "mk c h bed"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "8a5d8326deac4f20f125b717fab99cef65ded5f020ba8be8e10d743c0b15a169",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-h-bin",
+   "replaces": "mk-monster-rooms-h_bin",
+   "type": "prop",
+   "name": "주인공 방 쓰레기통(신형)",
+   "en": "mk c h bin",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "주인공 방 쓰레기통(신형)",
+    "mk c h bin"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "5c1f3448dd37bda0d56abb419166f16e7e12e64eed8d5cb8f800260ab40552c9",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-h-console",
+   "replaces": "mk-monster-rooms-h_console",
+   "type": "prop",
+   "name": "주인공 방 가정용 게임기(신형)",
+   "en": "mk c h console",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "주인공 방 가정용 게임기(신형)",
+    "mk c h console"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "496c8194d5bf61eae918a884b28a617a65edd855d06675ea845ce2a00bdf37ef",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-h-desk",
+   "replaces": "mk-monster-rooms-h_desk",
+   "type": "prop",
+   "name": "주인공 방 컴퓨터 책상(신형)",
+   "en": "mk c h desk",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "주인공 방 컴퓨터 책상(신형)",
+    "mk c h desk"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "89eacf5fbeeae3155a579aad1ab576b5dae16e37e36a6b76cf27f7df699f48d6",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-h-kitchen",
+   "replaces": "mk-monster-rooms-h_kitchen",
+   "type": "prop",
+   "name": "주인공 집 부엌 조리대(신형)",
+   "en": "mk c h kitchen",
+   "kind": "other",
+   "w": 3,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "주인공 집 부엌 조리대(신형)",
+    "mk c h kitchen"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "e4d039426e99de52b3accb6ecba5685db795f65d68fb50e1233e994ab0b49751",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-h-lamp",
+   "replaces": "mk-monster-rooms-h_lamp",
+   "type": "prop",
+   "name": "주인공 집 스탠드 조명(신형)",
+   "en": "mk c h lamp",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "주인공 집 스탠드 조명(신형)",
+    "mk c h lamp"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "a53b30a13fc779d96a4d31483dff69d5538f2259793c3fbd2c7675590012c8e1",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-h-mat",
+   "replaces": "mk-monster-rooms-h_mat",
+   "type": "prop",
+   "name": "주인공 집 현관 발판 매트(신형)",
+   "en": "mk c h mat",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "decal",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "주인공 집 현관 발판 매트(신형)",
+    "mk c h mat"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "fbbd49e2515528a0a2cb7ed833961bc5e1c39cb5b97b6764b49b1abdef08ee84",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28"
+  },
+  {
+   "id": "mk-c-h-poster",
+   "replaces": "mk-monster-rooms-h_poster",
+   "type": "prop",
+   "name": "주인공 방 벽면 지도 포스터(신형)",
+   "en": "mk c h poster",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "주인공 방 벽면 지도 포스터(신형)",
+    "mk c h poster"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "a112d682d8e433bcc30c9fc82214c992ffa64409add21566174ada4a4bfbdfc0",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-h-rug",
+   "replaces": "mk-monster-rooms-h_rug",
+   "type": "prop",
+   "name": "주인공 집 거실 문양 러그(신형)",
+   "en": "mk c h rug",
+   "kind": "other",
+   "w": 6,
+   "h": 4,
+   "place": "decal",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "주인공 집 거실 문양 러그(신형)",
+    "mk c h rug"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "b8210728e0109a9c7f742fd2663fc27c54b00605238f0f54205f3b9c1ec26e5c",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28"
+  },
+  {
+   "id": "mk-c-h-sofa",
+   "replaces": "mk-monster-rooms-h_sofa",
+   "type": "prop",
+   "name": "주인공 집 거실 소파(신형)",
+   "en": "mk c h sofa",
+   "kind": "other",
+   "w": 2,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "주인공 집 거실 소파(신형)",
+    "mk c h sofa"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "3c09f8a2cf4e18660324828c74a6e1fa2cb7e04b36153f1f6af85226c3d12358",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-h-stairs",
+   "replaces": "mk-monster-rooms-h_stairs",
+   "type": "prop",
+   "name": "주인공 집 상행 나무 계단(신형)",
+   "en": "mk c h stairs",
+   "kind": "other",
+   "w": 2,
+   "h": 3,
+   "place": "decal",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "주인공 집 상행 나무 계단(신형)",
+    "mk c h stairs"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "7162b43e7185eb108fa228474b5f4b13ceff57c965ba36d18141ed649ec7b6e2",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28"
+  },
+  {
+   "id": "mk-c-h-stairs-dn",
+   "replaces": "mk-monster-rooms-h_stairs_dn",
+   "type": "prop",
+   "name": "주인공 집 하행 나무 계단(신형)",
+   "en": "mk c h stairs dn",
+   "kind": "other",
+   "w": 2,
+   "h": 3,
+   "place": "decal",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "주인공 집 하행 나무 계단(신형)",
+    "mk c h stairs dn"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "c838f5d6219aebfcbde7566efbbf9ec63a102ffe777d4cb88c94b7af133dc147",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28"
+  },
+  {
+   "id": "mk-c-h-wardrobe",
+   "replaces": "mk-monster-rooms-h_wardrobe",
+   "type": "prop",
+   "name": "주인공 집 원목 옷장(신형)",
+   "en": "mk c h wardrobe",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "주인공 집 원목 옷장(신형)",
+    "mk c h wardrobe"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "c2a9d09fd7e0f6bc2f4d6e8e1a3a77ba79188d6fa12f17d4299f84af2d83b662",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-dp-counter",
+   "replaces": "mk-monster-rooms-dp_counter",
+   "type": "prop",
+   "name": "백화점 대형 판매 카운터(신형)",
+   "en": "mk c dp counter",
+   "kind": "other",
+   "w": 5,
+   "h": 3,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "백화점 대형 판매 카운터(신형)",
+    "mk c dp counter"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "2ec9aec490c8aab609914943c2c6bf81b7c515a91319da55b8543e59d848c999",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-dp-directory",
+   "replaces": "mk-monster-rooms-dp_directory",
+   "type": "prop",
+   "name": "백화점 층별 안내판(신형)",
+   "en": "mk c dp directory",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "백화점 층별 안내판(신형)",
+    "mk c dp directory"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "f1a092dfa64045a5bb3e26a6b02a2927ec66b10d404faa0da4d0daa8a09d0f86",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-dp-elevator",
+   "replaces": "mk-monster-rooms-dp_elevator",
+   "type": "prop",
+   "name": "백화점 금장 승강기 문(신형)",
+   "en": "mk c dp elevator",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "백화점 금장 승강기 문(신형)",
+    "mk c dp elevator"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "6703b16859e6ae04d28d45e3f832c19a86eb35d92168f280cb13dfeb6d96fd08",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-dp-elevfoot",
+   "replaces": "mk-monster-rooms-dp_elevfoot",
+   "type": "prop",
+   "name": "백화점 승강기 앞 발판(신형)",
+   "en": "mk c dp elevfoot",
+   "kind": "other",
+   "w": 2,
+   "h": 1,
+   "place": "decal",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "백화점 승강기 앞 발판(신형)",
+    "mk c dp elevfoot"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "46244c9bc436465d7a574a8153b72f4cf31fcd3d8fe623498b0212f023187492",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28"
+  },
+  {
+   "id": "mk-c-dp-escalator",
+   "replaces": "mk-monster-rooms-dp_escalator",
+   "type": "prop",
+   "name": "백화점 에스컬레이터(신형)",
+   "en": "mk c dp escalator",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "decal",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "백화점 에스컬레이터(신형)",
+    "mk c dp escalator"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "f409d679a6151272790ae4289fc9921adaeddca1f4bf9c53cdc3cc8ebdc9d214",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28"
+  },
+  {
+   "id": "mk-c-dp-escfoot",
+   "replaces": "mk-monster-rooms-dp_escfoot",
+   "type": "prop",
+   "name": "백화점 에스컬레이터 앞 발판(신형)",
+   "en": "mk c dp escfoot",
+   "kind": "other",
+   "w": 2,
+   "h": 1,
+   "place": "decal",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "백화점 에스컬레이터 앞 발판(신형)",
+    "mk c dp escfoot"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "9b6172b24801adff73645a3caee60233f4732acf6ccf2abd7d7023d07fbf3b1f",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28"
+  },
+  {
+   "id": "mk-c-dp-rack",
+   "replaces": "mk-monster-rooms-dp_rack",
+   "type": "prop",
+   "name": "백화점 의류 진열대(신형)",
+   "en": "mk c dp rack",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "백화점 의류 진열대(신형)",
+    "mk c dp rack"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "bd7b16c12a1b1346c6b6c2d07bcd60be3ec5c729763ee3a67fd6214a1919ef78",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-dp-shelf",
+   "replaces": "mk-monster-rooms-dp_shelf",
+   "type": "prop",
+   "name": "백화점 인형 선물 선반(신형)",
+   "en": "mk c dp shelf",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "백화점 인형 선물 선반(신형)",
+    "mk c dp shelf"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "d5c0adacf5e4b643ebb0816c77669da9e9228023ec6bddd27c47a78ae3b0fc35",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-lab-chair",
+   "replaces": "mk-monster-rooms-lab_chair",
+   "type": "prop",
+   "name": "연구소 회전 의자(신형)",
+   "en": "mk c lab chair",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "연구소 회전 의자(신형)",
+    "mk c lab chair"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "fa7f86cb18818991886ece53db39cd308b58917031f69fcb9c75e4abf79dae7b",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-lab-machine",
+   "replaces": "mk-monster-rooms-lab_machine",
+   "type": "prop",
+   "name": "연구소 몬스터 분석 장치(신형)",
+   "en": "mk c lab machine",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "연구소 몬스터 분석 장치(신형)",
+    "mk c lab machine"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "ce076c86cf97eb45d7e9b675a1594b2ea9baa45a7b79bfa34466000e9f575266",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-lab-server",
+   "replaces": "mk-monster-rooms-lab_server",
+   "type": "prop",
+   "name": "연구소 대형 서버 랙(신형)",
+   "en": "mk c lab server",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "연구소 대형 서버 랙(신형)",
+    "mk c lab server"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "f4e1cb6a429170d21f5bfe143626bf8e0c55c484bf1d1c83e8f7771858f92d11",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-lab-shelf",
+   "replaces": "mk-monster-rooms-lab_shelf",
+   "type": "prop",
+   "name": "연구소 자료 책장(신형)",
+   "en": "mk c lab shelf",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "연구소 자료 책장(신형)",
+    "mk c lab shelf"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "9a27a357d4b345fc64c2055d8a4f1b73493f84de1ff92a23803fcc9c6b8bd037",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-lab-shelf-free",
+   "replaces": "mk-monster-rooms-lab_shelf_free",
+   "type": "prop",
+   "name": "연구소 독립 실험 선반(신형)",
+   "en": "mk c lab shelf free",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "연구소 독립 실험 선반(신형)",
+    "mk c lab shelf free"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "5f6e5e2a25f969a34d59cf0db80270f3191c152ee29bd40faa6c4810b4c82cd5",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-lg-door",
+   "replaces": "mk-monster-rooms-lg_door",
+   "type": "prop",
+   "name": "리그 회관 대형 이중 문(신형)",
+   "en": "mk c lg door",
+   "kind": "other",
+   "w": 3,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "리그 회관 대형 이중 문(신형)",
+    "mk c lg door"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "918679058de57c0d81211ae536cd4c592a32bf35a9492b04df2e5b78a942cba1",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-mu-fossil",
+   "replaces": "mk-monster-rooms-mu_fossil",
+   "type": "prop",
+   "name": "박물관 고대 화석 전시대(신형)",
+   "en": "mk c mu fossil",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "박물관 고대 화석 전시대(신형)",
+    "mk c mu fossil"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "ca16fceb058d38a854d90bd784ce690df7e9aab58df7ea8fa51428ccb0d0f7ad",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-mu-plaque",
+   "replaces": "mk-monster-rooms-mu_plaque",
+   "type": "prop",
+   "name": "박물관 전시 설명 명판(신형)",
+   "en": "mk c mu plaque",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "박물관 전시 설명 명판(신형)",
+    "mk c mu plaque"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "8f2d57b66c8682a5cd73ed59d2084cf1ff0f121dbcebbadff6b6e088c5ccb0d9",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-mu-sign",
+   "replaces": "mk-monster-rooms-mu_sign",
+   "type": "prop",
+   "name": "박물관 전시관 안내 표지(신형)",
+   "en": "mk c mu sign",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "박물관 전시관 안내 표지(신형)",
+    "mk c mu sign"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "da4a5f648be8bc4519dfa0bbc26b4d87419918cf0ab8f422dac1d904dd6ab7b2",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-mu-tank",
+   "replaces": "mk-monster-rooms-mu_tank",
+   "type": "prop",
+   "name": "박물관 대형 수조 전시관(신형)",
+   "en": "mk c mu tank",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "박물관 대형 수조 전시관(신형)",
+    "mk c mu tank"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "1d99fbcd284d72ec176b63b672021523396aac297daf6d7f2c52b5d5eb0349d0",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-mu-udesk",
+   "replaces": "mk-monster-rooms-mu_udesk",
+   "type": "prop",
+   "name": "박물관 안내 접수 데스크(신형)",
+   "en": "mk c mu udesk",
+   "kind": "other",
+   "w": 3,
+   "h": 3,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "박물관 안내 접수 데스크(신형)",
+    "mk c mu udesk"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "d9def7398063e21107e43f87b442f4088d2e0df02e80e30971047088e7fb3d30",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-mu-vitrine",
+   "replaces": "mk-monster-rooms-mu_vitrine",
+   "type": "prop",
+   "name": "박물관 유물 유리 전시관(신형)",
+   "en": "mk c mu vitrine",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "박물관 유물 유리 전시관(신형)",
+    "mk c mu vitrine"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "f7197a48edf11330000b1b9d1c544ce2c44b46688f6032b51e72abeb9b63dd6a",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-sc-board",
+   "replaces": "mk-monster-rooms-sc_board",
+   "type": "prop",
+   "name": "트레이너 학교 칠판(신형)",
+   "en": "mk c sc board",
+   "kind": "other",
+   "w": 3,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "트레이너 학교 칠판(신형)",
+    "mk c sc board"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "6f8fb81617aa3ad4cda2c4fa7b34cc2e3ce08dd67a15c5dc5cada4bbf2b2b322",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-sc-bulletin",
+   "replaces": "mk-monster-rooms-sc_bulletin",
+   "type": "prop",
+   "name": "트레이너 학교 게시판(신형)",
+   "en": "mk c sc bulletin",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "트레이너 학교 게시판(신형)",
+    "mk c sc bulletin"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "5832f0e41e586f51ec67541b156ed4b449194449793ca5801dbad65e06bbcb66",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-sc-dais",
+   "replaces": "mk-monster-rooms-sc_dais",
+   "type": "prop",
+   "name": "트레이너 학교 교단 단상(신형)",
+   "en": "mk c sc dais",
+   "kind": "other",
+   "w": 5,
+   "h": 1,
+   "place": "decal",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "트레이너 학교 교단 단상(신형)",
+    "mk c sc dais"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "b15825bcd347b7b791e4d2ae9b386742af72e3b7a09b1a95249a99925b1f5625",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28"
+  },
+  {
+   "id": "mk-c-sc-desk",
+   "replaces": "mk-monster-rooms-sc_desk",
+   "type": "prop",
+   "name": "트레이너 학교 학생 책걸상(신형)",
+   "en": "mk c sc desk",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "트레이너 학교 학생 책걸상(신형)",
+    "mk c sc desk"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "72bba26c755b6428c47e1a735a0c1b526ce10c394caf43008b51898a0c47016e",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-sc-lectern",
+   "replaces": "mk-monster-rooms-sc_lectern",
+   "type": "prop",
+   "name": "트레이너 학교 교탁(신형)",
+   "en": "mk c sc lectern",
+   "kind": "other",
+   "w": 3,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "트레이너 학교 교탁(신형)",
+    "mk c sc lectern"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "d9711c1c8f512077d8ba92207eba3d084b66e69159c848008a0ed1bcda7bc6b2",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-sh-bed",
+   "replaces": "mk-monster-rooms-sh_bed",
+   "type": "prop",
+   "name": "여객선 선실 나무 침대(신형)",
+   "en": "mk c sh bed",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "여객선 선실 나무 침대(신형)",
+    "mk c sh bed"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "ef4e981409993272187728724c3ec1e775d85940a3cf7a97c5593e407b9c38d8",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-sh-bench",
+   "replaces": "mk-monster-rooms-sh_bench",
+   "type": "prop",
+   "name": "여객선 선실 쿠션 벤치(신형)",
+   "en": "mk c sh bench",
+   "kind": "other",
+   "w": 2,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "여객선 선실 쿠션 벤치(신형)",
+    "mk c sh bench"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "53193f7df2279f07d9a128094217217bed99d5bf108201e8aa0822e3e4d37d54",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-sh-door",
+   "replaces": "mk-monster-rooms-sh_door",
+   "type": "prop",
+   "name": "여객선 원형 창 선실 문(신형)",
+   "en": "mk c sh door",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "여객선 원형 창 선실 문(신형)",
+    "mk c sh door"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "ae8147d0e15d84a3002d2d54b230c8a473898814685d5e6d33fa513199f90027",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-sh-stairs",
+   "replaces": "mk-monster-rooms-sh_stairs",
+   "type": "prop",
+   "name": "여객선 놋쇠 난간 계단(신형)",
+   "en": "mk c sh stairs",
+   "kind": "other",
+   "w": 2,
+   "h": 3,
+   "place": "decal",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "여객선 놋쇠 난간 계단(신형)",
+    "mk c sh stairs"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "398e144d069a0b1a2b9ecfac2063b853a5a8feb3a43188db82f1cb27fa87f853",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28"
+  },
+  {
+   "id": "mk-c-sh-table",
+   "replaces": "mk-monster-rooms-sh_table",
+   "type": "prop",
+   "name": "여객선 선실 고정 탁자(신형)",
+   "en": "mk c sh table",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_rooms",
+    "재작화"
+   ],
+   "words": [
+    "여객선 선실 고정 탁자(신형)",
+    "mk c sh table"
+   ],
+   "rule": "monster_rooms 바닥에 배치한다.",
+   "pixelSha256": "cbdec3565a4a29bb3bbc68511f334afcadddebe9d2c8f91b43e81fc6a8bbf489",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
   }
  ]
 }

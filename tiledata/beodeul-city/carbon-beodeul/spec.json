@@ -1,0 +1,838 @@
+{
+ "_doc": "beodeul_city Carbon Medium 원화",
+ "model": "gemini-4-carbon (thought_level: medium)",
+ "palette": "../../jp-city/fable-city/palette.json",
+ "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+ "items": [
+  {
+   "id": "bd-c-bush-small-round",
+   "replaces": "bd-object:bush_small_round",
+   "type": "prop",
+   "name": "둥근 작은 덤불(신형)",
+   "en": "bd c bush small round",
+   "kind": "other",
+   "w": 2,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "beodeul_city",
+    "재작화"
+   ],
+   "words": [
+    "둥근 작은 덤불(신형)",
+    "bd c bush small round"
+   ],
+   "rule": "beodeul_city 바닥에 배치한다.",
+   "pixelSha256": "36ef5b9fde14c42b4c097642b1a38647813cba704592e864e613b695b0d0f466",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "bd-c-city-compact-car",
+   "replaces": "bd-object:city_car2_compact_car",
+   "type": "prop",
+   "name": "도시 소형 승용차(신형)",
+   "en": "bd c city compact car",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "beodeul_city",
+    "재작화"
+   ],
+   "words": [
+    "도시 소형 승용차(신형)",
+    "bd c city compact car"
+   ],
+   "rule": "beodeul_city 바닥에 배치한다.",
+   "pixelSha256": "6d2473a037cf14a4411d3d18bc16191b08ef26d8929561dad07c479140b38425",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bd-c-recyc-bottle-return",
+   "replaces": "bd-object:city_recyc_bottle_return_machine",
+   "type": "prop",
+   "name": "빈병 회수 자판기(신형)",
+   "en": "bd c recyc bottle return",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "beodeul_city",
+    "재작화"
+   ],
+   "words": [
+    "빈병 회수 자판기(신형)",
+    "bd c recyc bottle return"
+   ],
+   "rule": "beodeul_city 바닥에 배치한다.",
+   "pixelSha256": "fe024b6e7cd1b0d823d7f4d3ce400ed29f5c43023d185fe3f945527a92d3d905",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bd-c-recyc-can-crusher",
+   "replaces": "bd-object:city_recyc_can_crusher_machine",
+   "type": "prop",
+   "name": "재활용 캔 압축기(신형)",
+   "en": "bd c recyc can crusher",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "beodeul_city",
+    "재작화"
+   ],
+   "words": [
+    "재활용 캔 압축기(신형)",
+    "bd c recyc can crusher"
+   ],
+   "rule": "beodeul_city 바닥에 배치한다.",
+   "pixelSha256": "89e13a8849062f861d6502e6f88fd7cc8b1c9b9cc60527c4847fcb661328d52d",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bd-c-recyc-clothes-box",
+   "replaces": "bd-object:city_recyc_clothes_donation_box",
+   "type": "prop",
+   "name": "헌옷 수거함(신형)",
+   "en": "bd c recyc clothes box",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "beodeul_city",
+    "재작화"
+   ],
+   "words": [
+    "헌옷 수거함(신형)",
+    "bd c recyc clothes box"
+   ],
+   "rule": "beodeul_city 바닥에 배치한다.",
+   "pixelSha256": "5fd7a881113359f3acb11c32be979341eb326867d4d324480322e9ba7184caa2",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bd-c-recyc-pallet-stack",
+   "replaces": "bd-object:city_recyc_pallet_stack_low",
+   "type": "prop",
+   "name": "낮은 나무 파렛트 더미(신형)",
+   "en": "bd c recyc pallet stack",
+   "kind": "other",
+   "w": 2,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "beodeul_city",
+    "재작화"
+   ],
+   "words": [
+    "낮은 나무 파렛트 더미(신형)",
+    "bd c recyc pallet stack"
+   ],
+   "rule": "beodeul_city 바닥에 배치한다.",
+   "pixelSha256": "e8844c2159d71b0273841290b83693e22e8b1f461326c6c86f3200ea6d12e1af",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "bd-c-recyc-crate-tower",
+   "replaces": "bd-object:city_recyc_plastic_crate_tower",
+   "type": "prop",
+   "name": "쌓은 플라스틱 상자 탑(신형)",
+   "en": "bd c recyc crate tower",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "beodeul_city",
+    "재작화"
+   ],
+   "words": [
+    "쌓은 플라스틱 상자 탑(신형)",
+    "bd c recyc crate tower"
+   ],
+   "rule": "beodeul_city 바닥에 배치한다.",
+   "pixelSha256": "748243fd95aa43c36cbb036f611215b735d04801bc849f16c901b58d8f691e3b",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bd-c-recyc-weigh-scale",
+   "replaces": "bd-object:city_recyc_weigh_scale_platform",
+   "type": "prop",
+   "name": "재활용 바닥 계근대(신형)",
+   "en": "bd c recyc weigh scale",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "beodeul_city",
+    "재작화"
+   ],
+   "words": [
+    "재활용 바닥 계근대(신형)",
+    "bd c recyc weigh scale"
+   ],
+   "rule": "beodeul_city 바닥에 배치한다.",
+   "pixelSha256": "e907e5e09fdfadc1527a10db2bb32afc6e6345ca51b936542d782b59193f1031",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bd-c-sewer-altar-cult",
+   "replaces": "bd-pick-aqueduct-sewer-altar-cult",
+   "type": "prop",
+   "name": "하수도 교단 제단(신형)",
+   "en": "bd c sewer altar cult",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "beodeul_city",
+    "재작화"
+   ],
+   "words": [
+    "하수도 교단 제단(신형)",
+    "bd c sewer altar cult"
+   ],
+   "rule": "beodeul_city 바닥에 배치한다.",
+   "pixelSha256": "0f40a37a8b70d31c2e2a474e556352cd1351cfaec8a4f03416802b00a80ddf85",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bd-c-sewer-banner-cult",
+   "replaces": "bd-pick-aqueduct-sewer-banner-cult",
+   "type": "prop",
+   "name": "하수도 교단 깃발(신형)",
+   "en": "bd c sewer banner cult",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "beodeul_city",
+    "재작화"
+   ],
+   "words": [
+    "하수도 교단 깃발(신형)",
+    "bd c sewer banner cult"
+   ],
+   "rule": "beodeul_city 바닥에 배치한다.",
+   "pixelSha256": "5eb1df0fc7a566c36013667a79f268f9fb1f96196633b61bf9763f63388b0ee0",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bd-c-sewer-chains",
+   "replaces": "bd-pick-aqueduct-sewer-chains",
+   "type": "prop",
+   "name": "지하 벽면 사슬 수갑(신형)",
+   "en": "bd c sewer chains",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "beodeul_city",
+    "재작화"
+   ],
+   "words": [
+    "지하 벽면 사슬 수갑(신형)",
+    "bd c sewer chains"
+   ],
+   "rule": "beodeul_city 바닥에 배치한다.",
+   "pixelSha256": "2a5a726ec68874a3b29d9d9da3614c4762388c64cf78f6a12736a9bc28d5c0c6",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "bd-c-sewer-coffin",
+   "replaces": "bd-pick-aqueduct-sewer-coffin",
+   "type": "prop",
+   "name": "지하 석관(신형)",
+   "en": "bd c sewer coffin",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "beodeul_city",
+    "재작화"
+   ],
+   "words": [
+    "지하 석관(신형)",
+    "bd c sewer coffin"
+   ],
+   "rule": "beodeul_city 바닥에 배치한다.",
+   "pixelSha256": "d82cb078a94f836971512bb4b93ef6e5524de90e4d912378ce952a705e54d7ab",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bd-c-sewer-crate",
+   "replaces": "bd-pick-aqueduct-sewer-crate",
+   "type": "prop",
+   "name": "지하 나무 상자(신형)",
+   "en": "bd c sewer crate",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "beodeul_city",
+    "재작화"
+   ],
+   "words": [
+    "지하 나무 상자(신형)",
+    "bd c sewer crate"
+   ],
+   "rule": "beodeul_city 바닥에 배치한다.",
+   "pixelSha256": "49370220c1d7dfa1f1ade800398a3b6e2579f8962333d84127ba5eb7c82a3314",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "bd-c-sewer-crate-stack",
+   "replaces": "bd-pick-aqueduct-sewer-crate-stack",
+   "type": "prop",
+   "name": "쌓은 지하 나무 상자(신형)",
+   "en": "bd c sewer crate stack",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "beodeul_city",
+    "재작화"
+   ],
+   "words": [
+    "쌓은 지하 나무 상자(신형)",
+    "bd c sewer crate stack"
+   ],
+   "rule": "beodeul_city 바닥에 배치한다.",
+   "pixelSha256": "940e077ebdca72096631a58a5ade58d0918838b66f0218f00983bd89eeb81334",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bd-c-sewer-lantern-post",
+   "replaces": "bd-pick-aqueduct-sewer-lantern-post",
+   "type": "prop",
+   "name": "지하 등불 기둥(신형)",
+   "en": "bd c sewer lantern post",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "beodeul_city",
+    "재작화"
+   ],
+   "words": [
+    "지하 등불 기둥(신형)",
+    "bd c sewer lantern post"
+   ],
+   "rule": "beodeul_city 바닥에 배치한다.",
+   "pixelSha256": "173619440f01acad7b8018230ef111766a92a8ebbed09071390ad8a45755ee4c",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bd-c-sewer-stairs-up",
+   "replaces": "bd-pick-aqueduct-sewer-stairs-up-face",
+   "type": "prop",
+   "name": "지하 벽면 상행 계단(신형)",
+   "en": "bd c sewer stairs up",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "decal",
+   "tags": [
+    "beodeul_city",
+    "재작화"
+   ],
+   "words": [
+    "지하 벽면 상행 계단(신형)",
+    "bd c sewer stairs up"
+   ],
+   "rule": "beodeul_city 바닥에 배치한다.",
+   "pixelSha256": "bb0a8cbc675c13046d349b50f25f0f2578be6eda40ca4a3af762b8a28ea46875",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28"
+  },
+  {
+   "id": "bd-c-sewer-straw-bed",
+   "replaces": "bd-pick-aqueduct-sewer-straw-bed",
+   "type": "prop",
+   "name": "감옥 짚 침상(신형)",
+   "en": "bd c sewer straw bed",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "decal",
+   "tags": [
+    "beodeul_city",
+    "재작화"
+   ],
+   "words": [
+    "감옥 짚 침상(신형)",
+    "bd c sewer straw bed"
+   ],
+   "rule": "beodeul_city 바닥에 배치한다.",
+   "pixelSha256": "5c525b1517e3dd370c6bd22c91034a00d0d1c9891d689d1bf112b0b302fd8d0c",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28"
+  },
+  {
+   "id": "bd-c-catacomb-altar-stone",
+   "replaces": "bd-pick-castle-catacombs-altar-stone",
+   "type": "prop",
+   "name": "카타콤 돌 제단(신형)",
+   "en": "bd c catacomb altar stone",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "beodeul_city",
+    "재작화"
+   ],
+   "words": [
+    "카타콤 돌 제단(신형)",
+    "bd c catacomb altar stone"
+   ],
+   "rule": "beodeul_city 바닥에 배치한다.",
+   "pixelSha256": "ee4d2c773590d16e1189b6eb517a73cea724fb0bf6ee46af567ec66cb118730b",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bd-c-coast-driftwood",
+   "replaces": "bd-pick-coast-cliff-road-driftwood",
+   "type": "prop",
+   "name": "해안 유목 통나무(신형)",
+   "en": "bd c coast driftwood",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "beodeul_city",
+    "재작화"
+   ],
+   "words": [
+    "해안 유목 통나무(신형)",
+    "bd c coast driftwood"
+   ],
+   "rule": "beodeul_city 바닥에 배치한다.",
+   "pixelSha256": "35dbb9b802781663bc57a4578b5a6a2f6382f83e2e46cee5e4768826772058cc",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "bd-c-desert-bones",
+   "replaces": "bd-pick-desert-oasis-bones",
+   "type": "prop",
+   "name": "사막 짐승 뼈(신형)",
+   "en": "bd c desert bones",
+   "kind": "other",
+   "w": 2,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "beodeul_city",
+    "재작화"
+   ],
+   "words": [
+    "사막 짐승 뼈(신형)",
+    "bd c desert bones"
+   ],
+   "rule": "beodeul_city 바닥에 배치한다.",
+   "pixelSha256": "54f9ff4d40a4a7876975fb864fe0c27991df50ad075c13608e21bb866b041e30",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "bd-c-desert-grave",
+   "replaces": "bd-pick-desert-oasis-grave",
+   "type": "prop",
+   "name": "사막 오아시스 무덤(신형)",
+   "en": "bd c desert grave",
+   "kind": "other",
+   "w": 2,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "beodeul_city",
+    "재작화"
+   ],
+   "words": [
+    "사막 오아시스 무덤(신형)",
+    "bd c desert grave"
+   ],
+   "rule": "beodeul_city 바닥에 배치한다.",
+   "pixelSha256": "de6fb1271369d0f73b3e0a4995645d930daf46b1b5a55f6c2cbbbdf4f3ede9fa",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "bd-c-seacave-fish-net",
+   "replaces": "bd-pick-sea-cave-fish-net",
+   "type": "prop",
+   "name": "바다 동굴 어망(신형)",
+   "en": "bd c seacave fish net",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "beodeul_city",
+    "재작화"
+   ],
+   "words": [
+    "바다 동굴 어망(신형)",
+    "bd c seacave fish net"
+   ],
+   "rule": "beodeul_city 바닥에 배치한다.",
+   "pixelSha256": "27fecc270fa1796f0c9951f1f0121bd67cc4b940c96a3832fc3830bbcd52b200",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "bd-c-reef-rib-small",
+   "replaces": "bd-pick-shipwreck-reef-rib-small",
+   "type": "prop",
+   "name": "난파선 작은 늑골(신형)",
+   "en": "bd c reef rib small",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "beodeul_city",
+    "재작화"
+   ],
+   "words": [
+    "난파선 작은 늑골(신형)",
+    "bd c reef rib small"
+   ],
+   "rule": "beodeul_city 바닥에 배치한다.",
+   "pixelSha256": "6114e8fe0ac46c7ee5579d50a9ac474ac0105cf05af7cd51968508d6286c0124",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bd-c-snow-fishcrates",
+   "replaces": "bd-pick-snowfield-fishcrates",
+   "type": "prop",
+   "name": "설원 생선 상자(신형)",
+   "en": "bd c snow fishcrates",
+   "kind": "other",
+   "w": 2,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "beodeul_city",
+    "재작화"
+   ],
+   "words": [
+    "설원 생선 상자(신형)",
+    "bd c snow fishcrates"
+   ],
+   "rule": "beodeul_city 바닥에 배치한다.",
+   "pixelSha256": "46d565561ae019d9f0e673d047b834967f4cd3a4c06f60bf2c40948100408129",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "bd-c-snow-stool",
+   "replaces": "bd-pick-snowfield-stool",
+   "type": "prop",
+   "name": "설원 나무 걸상(신형)",
+   "en": "bd c snow stool",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "beodeul_city",
+    "재작화"
+   ],
+   "words": [
+    "설원 나무 걸상(신형)",
+    "bd c snow stool"
+   ],
+   "rule": "beodeul_city 바닥에 배치한다.",
+   "pixelSha256": "d14fcac30637f5b6d27339fcb35e06081a7d6a401087ff0583f28017ee776f70",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bd-c-ruins-stairs-down",
+   "replaces": "bd-pick-temple-ruins-stairs-down",
+   "type": "prop",
+   "name": "신전 폐허 하행 계단(신형)",
+   "en": "bd c ruins stairs down",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "decal",
+   "tags": [
+    "beodeul_city",
+    "재작화"
+   ],
+   "words": [
+    "신전 폐허 하행 계단(신형)",
+    "bd c ruins stairs down"
+   ],
+   "rule": "beodeul_city 바닥에 배치한다.",
+   "pixelSha256": "f3c57a8b8ead3a1461997de9402b5926297b61374746028d66a81121b31748ca",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28"
+  },
+  {
+   "id": "bd-c-wheat-patch",
+   "replaces": "bd-pick-wheat-roman-road-wheat-b",
+   "type": "prop",
+   "name": "황금 밀밭 묶음 가(신형)",
+   "en": "bd c wheat patch",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "decal",
+   "tags": [
+    "beodeul_city",
+    "재작화"
+   ],
+   "words": [
+    "황금 밀밭 묶음 가(신형)",
+    "bd c wheat patch"
+   ],
+   "rule": "beodeul_city 바닥에 배치한다.",
+   "pixelSha256": "962ff0e61031a866d90cb01cbeae90b0863477cefa4a51911a819d3cfcdfbd86",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28"
+  },
+  {
+   "id": "bd-c-wheat-patch-c",
+   "replaces": "bd-pick-wheat-roman-road-wheat-c",
+   "type": "prop",
+   "name": "황금 밀밭 묶음 나(신형)",
+   "en": "bd c wheat patch c",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "decal",
+   "tags": [
+    "beodeul_city",
+    "재작화"
+   ],
+   "words": [
+    "황금 밀밭 묶음 나(신형)",
+    "bd c wheat patch c"
+   ],
+   "rule": "beodeul_city 바닥에 배치한다.",
+   "pixelSha256": "172ff3e755e9911f192f1196ace990a0df49e95b2533baa0b8edf4992908c251",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28"
+  },
+  {
+   "id": "bd-c-wizard-low-wall",
+   "replaces": "bd-pick-wizard-tower-low-wall",
+   "type": "prop",
+   "name": "마법사 탑 낮은 돌담(신형)",
+   "en": "bd c wizard low wall",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "beodeul_city",
+    "재작화"
+   ],
+   "words": [
+    "마법사 탑 낮은 돌담(신형)",
+    "bd c wizard low wall"
+   ],
+   "rule": "beodeul_city 바닥에 배치한다.",
+   "pixelSha256": "d5d905be58b8bbdc87a40064cb101ed4fc7bde7c9f7a1cf4894739acf6d01a4b",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  }
+ ]
+}

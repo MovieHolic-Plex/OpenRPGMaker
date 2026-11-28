@@ -1,0 +1,250 @@
+{
+ "_doc": "monster_gyms Carbon Medium 원화",
+ "model": "gemini-4-carbon (thought_level: medium)",
+ "palette": "../../jp-city/fable-city/palette.json",
+ "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+ "items": [
+  {
+   "id": "mk-c-g-dais",
+   "replaces": "mk-monster-gyms-g_dais",
+   "type": "prop",
+   "name": "체육관 관장 대리석 단상(신형)",
+   "en": "mk c g dais",
+   "kind": "other",
+   "w": 3,
+   "h": 3,
+   "place": "decal",
+   "tags": [
+    "몬스터",
+    "monster_gyms",
+    "재작화"
+   ],
+   "words": [
+    "체육관 관장 대리석 단상(신형)",
+    "mk c g dais"
+   ],
+   "rule": "monster_gyms 바닥에 배치한다.",
+   "pixelSha256": "31dd4ed013221c6a64d7cccce91aff55661d1f31da15de020bc15961f144182a",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28"
+  },
+  {
+   "id": "mk-c-g-edais",
+   "replaces": "mk-monster-gyms-g_edais",
+   "type": "prop",
+   "name": "사천왕 격투장 대형 단상(신형)",
+   "en": "mk c g edais",
+   "kind": "other",
+   "w": 4,
+   "h": 2,
+   "place": "decal",
+   "tags": [
+    "몬스터",
+    "monster_gyms",
+    "재작화"
+   ],
+   "words": [
+    "사천왕 격투장 대형 단상(신형)",
+    "mk c g edais"
+   ],
+   "rule": "monster_gyms 바닥에 배치한다.",
+   "pixelSha256": "e355fbd065d41b074ef311a48a7d9567e2a31d8679d4f0304ce10848d1b57fd0",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28"
+  },
+  {
+   "id": "mk-c-g-leader-mat",
+   "replaces": "mk-monster-gyms-g_leader_mat",
+   "type": "prop",
+   "name": "체육관 관장 문양 매트(신형)",
+   "en": "mk c g leader mat",
+   "kind": "other",
+   "w": 3,
+   "h": 2,
+   "place": "decal",
+   "tags": [
+    "몬스터",
+    "monster_gyms",
+    "재작화"
+   ],
+   "words": [
+    "체육관 관장 문양 매트(신형)",
+    "mk c g leader mat"
+   ],
+   "rule": "monster_gyms 바닥에 배치한다.",
+   "pixelSha256": "702652a2ded7d5b4f4e9a810d7e20b015288e8599f6cb97b3c5fd38bb955cdd7",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28"
+  },
+  {
+   "id": "mk-c-gyd-dais-dragon",
+   "replaces": "mk-monster-gyms-gyd_dais_dragon",
+   "type": "prop",
+   "name": "용 속성 체육관 단상(신형)",
+   "en": "mk c gyd dais dragon",
+   "kind": "other",
+   "w": 3,
+   "h": 3,
+   "place": "decal",
+   "tags": [
+    "몬스터",
+    "monster_gyms",
+    "재작화"
+   ],
+   "words": [
+    "용 속성 체육관 단상(신형)",
+    "mk c gyd dais dragon"
+   ],
+   "rule": "monster_gyms 바닥에 배치한다.",
+   "pixelSha256": "ccc5138422e1bf6b3414e4cb70bb1058b88ee61a09b65856412c350fb49097a0",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28"
+  },
+  {
+   "id": "mk-c-gyd-dais-fire",
+   "replaces": "mk-monster-gyms-gyd_dais_fire",
+   "type": "prop",
+   "name": "불꽃 속성 체육관 단상(신형)",
+   "en": "mk c gyd dais fire",
+   "kind": "other",
+   "w": 3,
+   "h": 2,
+   "place": "decal",
+   "tags": [
+    "몬스터",
+    "monster_gyms",
+    "재작화"
+   ],
+   "words": [
+    "불꽃 속성 체육관 단상(신형)",
+    "mk c gyd dais fire"
+   ],
+   "rule": "monster_gyms 바닥에 배치한다.",
+   "pixelSha256": "eb2d5ecb42559ca473a8b98bf97078dbd3d9785aa80fbd03ab22302c65a61aee",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28"
+  },
+  {
+   "id": "mk-c-gyd-dais-ghost",
+   "replaces": "mk-monster-gyms-gyd_dais_ghost",
+   "type": "prop",
+   "name": "고스트 속성 체육관 단상(신형)",
+   "en": "mk c gyd dais ghost",
+   "kind": "other",
+   "w": 3,
+   "h": 2,
+   "place": "decal",
+   "tags": [
+    "몬스터",
+    "monster_gyms",
+    "재작화"
+   ],
+   "words": [
+    "고스트 속성 체육관 단상(신형)",
+    "mk c gyd dais ghost"
+   ],
+   "rule": "monster_gyms 바닥에 배치한다.",
+   "pixelSha256": "aceb5786893ce6dd736d46723c041fed344be28e55781eafd2d4ce6d1d359012",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28"
+  },
+  {
+   "id": "mk-c-gyd-dais-grass",
+   "replaces": "mk-monster-gyms-gyd_dais_grass",
+   "type": "prop",
+   "name": "풀 속성 체육관 단상(신형)",
+   "en": "mk c gyd dais grass",
+   "kind": "other",
+   "w": 3,
+   "h": 2,
+   "place": "decal",
+   "tags": [
+    "몬스터",
+    "monster_gyms",
+    "재작화"
+   ],
+   "words": [
+    "풀 속성 체육관 단상(신형)",
+    "mk c gyd dais grass"
+   ],
+   "rule": "monster_gyms 바닥에 배치한다.",
+   "pixelSha256": "dcebfc07012589181853f65617d07b3c06fefe0dc489bb3c3f1b12fdde6ebdda",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28"
+  },
+  {
+   "id": "mk-c-gyd-dais-ice",
+   "replaces": "mk-monster-gyms-gyd_dais_ice",
+   "type": "prop",
+   "name": "얼음 속성 체육관 단상(신형)",
+   "en": "mk c gyd dais ice",
+   "kind": "other",
+   "w": 3,
+   "h": 2,
+   "place": "decal",
+   "tags": [
+    "몬스터",
+    "monster_gyms",
+    "재작화"
+   ],
+   "words": [
+    "얼음 속성 체육관 단상(신형)",
+    "mk c gyd dais ice"
+   ],
+   "rule": "monster_gyms 바닥에 배치한다.",
+   "pixelSha256": "58778d9e5a01cfff9a0bf307cf7570325b93ec336b37df0a50dd9e7f45f81f1b",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28"
+  },
+  {
+   "id": "mk-c-gyp-dive",
+   "replaces": "mk-monster-gyms-gyp_dive",
+   "type": "prop",
+   "name": "물 속성 체육관 옥빛 기둥(신형)",
+   "en": "mk c gyp dive",
+   "kind": "other",
+   "w": 1,
+   "h": 3,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_gyms",
+    "재작화"
+   ],
+   "words": [
+    "물 속성 체육관 옥빛 기둥(신형)",
+    "mk c gyp dive"
+   ],
+   "rule": "monster_gyms 바닥에 배치한다.",
+   "pixelSha256": "b9d8e1fbe1b0a8f49efee0ed752cb086055ab825b08b05b2cdc82530656f9652",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "mk-c-gyp-port",
+   "replaces": "mk-monster-gyms-gyp_port",
+   "type": "prop",
+   "name": "항구 체육관 무쇠 계선주(신형)",
+   "en": "mk c gyp port",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "몬스터",
+    "monster_gyms",
+    "재작화"
+   ],
+   "words": [
+    "항구 체육관 무쇠 계선주(신형)",
+    "mk c gyp port"
+   ],
+   "rule": "monster_gyms 바닥에 배치한다.",
+   "pixelSha256": "460b14a8fff2ebebc555e1138839887217ff86914bde797f78354d882150c424",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  }
+ ]
+}

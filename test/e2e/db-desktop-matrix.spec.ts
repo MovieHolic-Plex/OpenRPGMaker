@@ -125,9 +125,11 @@ for (const { width, height } of VIEWPORTS) {
     await expect(fireWaterChip).not.toHaveAttribute("data-value", initialValue ?? "");
     await shot("06-typechart");
 
-    // ── 7. overview 대시보드 (idle 이후 차트 등장) ──
+    // ── 7. overview 대시보드 (첫 10초 + 접이식 밸런스 서랍) ──
     await revealDbRailTab(page, "overview");
     await page.getByTestId("db-tab-overview").click();
+    await expect(page.getByTestId("db-overview-first10")).toBeVisible();
+    await page.getByTestId("db-overview-balance-toggle").click();
     await expect(page.getByTestId("db-overview-stat-items")).toBeVisible();
     // 곡선/산점도는 requestIdleCallback(폴백 200ms) 뒤 주입된다 — 요소 가시성만 대기한다.
     await expect(page.getByTestId("db-overview-curve")).toBeVisible({ timeout: 10_000 });

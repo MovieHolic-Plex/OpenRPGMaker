@@ -40,13 +40,13 @@ out.cards = await page.evaluate(() => {
   return { article: pick("article.db-overview-pulse-card"), button: pick("button.db-overview-pulse-card"),
            stat: pick(".db-overview-stat") };
 });
-const canon = page.locator(".db-overview-canon").first();
+const canon = page.locator('[data-testid="db-overview-canon"]').first();
 if (await canon.count()) {
   await canon.hover().catch(() => {});
   await page.waitForTimeout(500);
   await canon.screenshot({ path: `${OUT}/canon-hover-${label}.png` }).catch(() => {});
   out.hover = await page.evaluate(() => {
-    const el = document.querySelector(".db-overview-canon"); if (!el) return null;
+    const el = document.querySelector('[data-testid="db-overview-canon"]'); if (!el) return null;
     const cs = getComputedStyle(el);
     return { background: cs.backgroundColor, borderColor: cs.borderTopColor, cursor: cs.cursor };
   });
