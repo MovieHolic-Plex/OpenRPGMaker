@@ -1,5 +1,5 @@
 import { describe, expect, it, afterEach, beforeEach, vi } from "vitest";
-import { changeCountsLine, changedSinceRun, listChangeItems, revertChangeItem } from "@/editor/panels/aiChangeSummaryCard";
+import { changeCountsLine, changedSinceRun, listChangeItems, revertChangeItem, undoChangeItem } from "@/editor/panels/aiChangeSummaryCard";
 import { runTool } from "@/editor/tools";
 import { createBlankProject } from "@/project/defaults";
 import type { GameMap, Project, Command, GameEvent } from "@/project/types";
@@ -92,6 +92,29 @@ describe("aiChangeSummaryCard", () => {
       const item = listChangeItems(before, after)[0]!;
       expect(changedSinceRun(item, after, after)).toBe(false);
       expect(changedSinceRun(item, after, withMap(after, "map_east", { events: [npc("ev_a", 5, 4, "촌장")] }))).toBe(true);
+    });
+  });
+  describe("undoChangeItem", () => {
+    it("undoChangeItem refuses while another thread holds the map", async () => {
+      const before = seed();
+      const after = withMap(before, "map_east", { events: [npc("ev_a", 4, 4, "촌장")] });
+      const item = listChangeItems(before, after)[0]!;
+      const commit = vi.fn(() => true);
+      const confirmOverwrite = vi.fn(() => true);
+      const notify = vi.fn();
+
+      const ok = await undoChangeItem(item, before, after, {
+        getCurrent: () => after,
+        commit,
+        confirmOverwrite,
+        busyBy: () => "북쪽 숲 길 잇기",
+        notify,
+      });
+
+      expect(ok).toBe(false);
+      expect(commit).not.toHaveBeenCalled();
+      expect(confirmOverwrite).not.toHaveBeenCalled();
+      expect(notify).toHaveBeenCalledWith("북쪽 숲 길 잇기이(가) 이 맵에서 일하는 중이에요. 끝난 뒤 되돌릴 수 있어요");
     });
   });
 });
