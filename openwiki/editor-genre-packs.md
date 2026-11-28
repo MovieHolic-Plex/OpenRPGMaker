@@ -221,7 +221,7 @@ When extending packs, add capability requirements that the shared runtime alread
 - 씨앗: `editor/projectStartSeed.ts`. 기존 `createStarterMap`과 `withVerifiedPlayableSegment`를 재사용한다.
   새 타일 조립법을 만들지 않는다. 판정을 통과하지 못하면 생성 오류를 보여 준다.
   예제는 작은 마을 → 장르별 길 → 구간 끝이며 새 SQLite 폴더에 저장한다.
-- 첫 편집 안내(`panels/firstRunGuide.ts`): 2026-11-28 제거. 빈 프로젝트·예제 진입 시 첫 편집 안내 카드가 조수를 덮지 않고 바로 편집기와 조수가 열린다(`flags.firstRunGuide` 더 이상 시드하지 않음).
+- 첫 편집 안내(`panels/firstRunGuide.ts`): 2026-11-28 제거. 빈 프로젝트·예제 진입 시 첫 편집 안내 카드가 조수를 가리지 않으며, 조수 도크는 저장된 접힘 상태(기본 접힘) 그대로 마운트돼 바로 열 수 있다(`flags.firstRunGuide` 더 이상 시드하지 않음).
 - 인터뷰: `projectInterviewDialog.ts`가 답변 영수증, 다섯 기획 항목의 진행, 누적 답변을 표시한다.
   기본 1200ms의 읽기 시간과 450ms의 다음 질문 인계를 사용한다. 실제 자유 답변 추출과 읽기 시간은 함께 진행한다.
   로컬 선택 확인은 AI가 생성한 해석으로 표시하지 않는다. 추출 실패는 기존 답변을 보존하고 나머지를 직접 묻는다.
