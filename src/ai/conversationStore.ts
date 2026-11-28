@@ -14,7 +14,18 @@ import {
   conversationSummaryMapIds,
 } from "@/ai/aiRecordDb";
 import { isConversationTurnContext } from "@/ai/conversationTurnContext";
-import { conversationTranscriptCompacted, indexConversationMaps, isConversationMapIndex, storedHomeMapId, type ConversationMapIndex } from "@/ai/mapConversationStore";
+import {
+  conversationTranscriptCompacted,
+  indexConversationMaps,
+  isConversationMapIndex,
+  storedChangedRegions,
+  storedCustomTitle,
+  storedDatabaseTarget,
+  storedHomeMapId,
+  type ConversationChangedRegion,
+  type ConversationDatabaseTarget,
+  type ConversationMapIndex,
+} from "@/ai/mapConversationStore";
 import { decidedThreadHomeMapId, threadHomeMapId } from "@/ai/threadHome";
 import { enqueueRemoteWrite, registerRemoteOutboxSender } from "@/project/remoteOutbox";
 import type { ProjectIdentity } from "@/project/store";
@@ -218,8 +229,14 @@ function compactRecord(record: ConversationRecord): ConversationRecord & { mapIn
   // 근거가 없으면 비워 둔다 — Pi 앞 턴의 첫 저장(실행 중 표지)에는 아직 범위 줄이 없다.
   const kept = storedHomeMapId(previous);
   const homeMapId = kept !== undefined ? kept : decidedThreadHomeMapId(record.entries);
+  const customTitle = storedCustomTitle(previous);
   const index = indexConversationMaps(record.entries, previous);
-  return { ...record, mapIndex: homeMapId === undefined ? index : { ...index, homeMapId }, entries: fitEntriesToBudget(record.entries) };
+  return {
+    ...record,
+    title: customTitle ?? record.title,
+    mapIndex: homeMapId === undefined ? index : { ...index, homeMapId },
+    entries: fitEntriesToBudget(record.entries),
+  };
 }
 
 // ── 레거시 이관 ──────────────────────────────────────────────────────────────────
@@ -291,11 +308,30 @@ async function persistLocalConversation(record: ConversationRecord & { mapIndex:
     // 이미 저장된 집 맵이 이긴다 — 뒤 저장의 entries 가 접혀 첫 발화가 바뀌어도 스레드는 제자리에 있다.
     const priorHome = storedHomeMapId(prior);
     const homeMapId = priorHome !== undefined ? priorHome : storedHomeMapId(record.mapIndex);
+    const customTitle = storedCustomTitle(record.mapIndex) ?? storedCustomTitle(prior);
+    const priorRegions = storedChangedRegions(prior);
+    const nextRegions = storedChangedRegions(record.mapIndex);
+    const changedRegions: Readonly<Record<string, ConversationChangedRegion>> | undefined =
+      priorRegions || nextRegions ? { ...(priorRegions ?? {}), ...(nextRegions ?? {}) } : undefined;
+    const databaseTarget: ConversationDatabaseTarget | undefined =
+      storedDatabaseTarget(record.mapIndex) ?? storedDatabaseTarget(prior);
     const viewedMapIds = [...new Set([...record.mapIndex.viewedMapIds, ...(prior?.viewedMapIds ?? [])])].sort();
     const targetMapIds = [...new Set([...record.mapIndex.targetMapIds, ...(prior?.targetMapIds ?? [])])].sort();
     const mapAttribution = viewedMapIds.length + targetMapIds.length === 0 ? "unknown"
       : record.mapIndex.mapAttribution === "complete" && (!prior || prior.mapAttribution === "complete") ? "complete" : "partial";
-    return { ...record, mapIndex: { viewedMapIds, targetMapIds, mapAttribution, ...(homeMapId === undefined ? {} : { homeMapId }) } };
+    return {
+      ...record,
+      title: customTitle ?? record.title,
+      mapIndex: {
+        viewedMapIds,
+        targetMapIds,
+        mapAttribution,
+        ...(homeMapId === undefined ? {} : { homeMapId }),
+        ...(customTitle === undefined ? {} : { customTitle }),
+        ...(changedRegions === undefined ? {} : { changedRegions }),
+        ...(databaseTarget === undefined ? {} : { databaseTarget }),
+      },
+    };
   });
 }
 
@@ -512,6 +548,17 @@ export interface ConversationArchiveSummary extends ConversationSummary, Convers
   readonly homeMapId: string | null;
   readonly mapIds: readonly string[];
   readonly transcriptCompacted: boolean;
+  /** 조수 답변이나 성공한 도구 실행이 하나라도 있는가 — 「새로」·「바뀜」 배지의 재료. */
+  readonly hasResult?: boolean;
+}
+
+/** 대화 기록에 조수의 결과(답변 또는 성공한 도구 실행)가 있는지 판정한다. */
+export function conversationHasResult(entries: readonly AuditEntry[]): boolean {
+  for (const entry of entries) {
+    if (entry.kind === "assistant" && entry.text.trim().length > 0) return true;
+    if (entry.kind === "tool" && entry.ok) return true;
+  }
+  return false;
 }
 
 export interface ConversationArchiveQuery {
@@ -559,6 +606,43 @@ export async function deleteConversationForScope(id: string, projectContextKey: 
   if (result.written) emitConversationSaved(id);
   if (result.written && projectContextKey) await deleteTerminalRunCheckpointsForConversation(id, projectContextKey);
   return { durable: result.backend === "indexeddb" };
+}
+
+const CUSTOM_TITLE_LIMIT = 80;
+
+/**
+ * 스레드 제목을 사용자가 정한 이름으로 바꾼다 — `savedAt` 은 그대로 두어 정렬 순서와 「바뀜」 배지를
+ * 거짓으로 흔들지 않고, `mapIndex.customTitle` 에 남겨 뒤이은 턴 저장이 자동 제목으로 덮어쓰지 않게 한다.
+ */
+export async function renameConversationForScope(
+  id: string,
+  projectContextKey: string | null,
+  nextTitle: string,
+): Promise<{ readonly ok: boolean; readonly durable: boolean }> {
+  const trimmed = nextTitle.trim().slice(0, CUSTOM_TITLE_LIMIT);
+  if (!trimmed) return { ok: false, durable: false };
+  try {
+    await ensureLegacyMigrated();
+    const existing = await loadConversationForScope(id, projectContextKey);
+    if (!existing) return { ok: false, durable: false };
+    const result = await mutateScopedAiRecord<ConversationRecord>(
+      { store: STORE, id, scope: projectContextKey, replaceEqual: true },
+      (current) => {
+        if (!current) return { ...existing, title: trimmed };
+        const baseIndex = isConversationMapIndex(current.mapIndex) ? current.mapIndex : indexConversationMaps(current.entries);
+        return {
+          ...current,
+          title: trimmed,
+          mapIndex: { ...baseIndex, customTitle: trimmed },
+        };
+      },
+    );
+    if (result.written) emitConversationSaved(id);
+    return { ok: result.written, durable: result.backend === "indexeddb" };
+  } catch (error) {
+    console.warn("[ai-conversation] 대화 이름을 바꾸지 못했습니다:", error);
+    return { ok: false, durable: false };
+  }
 }
 
 export interface ConversationArchiveHydrationOptions {
@@ -632,6 +716,16 @@ registerConversationSummaryProjector(value => {
   const index = isConversationMapIndex(value.mapIndex) ? value.mapIndex : indexConversationMaps(value.entries);
   const stored = storedHomeMapId(index);
   const homeMapId = stored !== undefined ? stored : threadHomeMapId(value.entries);
-  return { ...toSummary(value), ...(value.projectContextKey === undefined ? {} : { projectContextKey: value.projectContextKey }), ...index, homeMapId, mapIds: [...new Set([...index.viewedMapIds, ...index.targetMapIds])].sort(),
-    transcriptCompacted: conversationTranscriptCompacted(value.entries) };
+  const customTitle = storedCustomTitle(index);
+  const summary = toSummary(value);
+  return {
+    ...summary,
+    title: customTitle ?? summary.title,
+    ...(value.projectContextKey === undefined ? {} : { projectContextKey: value.projectContextKey }),
+    ...index,
+    homeMapId,
+    mapIds: [...new Set([...index.viewedMapIds, ...index.targetMapIds])].sort(),
+    transcriptCompacted: conversationTranscriptCompacted(value.entries),
+    hasResult: conversationHasResult(value.entries),
+  };
 });

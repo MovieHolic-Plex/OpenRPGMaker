@@ -208,6 +208,14 @@
 .ai-thread-map-badge.is-needs-answer {
   background: color-mix(in srgb, var(--warning) 18%, transparent); color: var(--warning);
 }
+.ai-thread-row-badge.is-changed,
+.ai-thread-map-badge.is-changed {
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg-inset)); color: var(--accent-hover);
+}
+.ai-thread-row-badge.is-new,
+.ai-thread-map-badge.is-new {
+  background: var(--success-muted); color: var(--success);
+}
 
 .ai-thread-more {
   --thread-row-indent: clamp(8px, calc(var(--map-depth, 1) * 12px + 8px), 76px);

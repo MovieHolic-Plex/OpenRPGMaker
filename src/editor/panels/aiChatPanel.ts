@@ -220,6 +220,14 @@ import {
   type AiBridgeTurnResult,
 } from "@/editor/aiAssistantBridge";
 import { aiThreadList } from "@/editor/aiThreadList";
+import {
+  ensureThreadSeenScope,
+  markMapSeen,
+  markThreadSeen,
+  recordAiMapTouches,
+  type AiMapTouch,
+} from "@/editor/aiThreadSeen";
+import { computeChangeSites } from "@/project/changeSites";
 import { registerAiBootIntentTarget, type AiBootIntentRunOptions } from "@/editor/aiBootIntent";
 import { createChatResizeChrome } from "./aiChatResizeChrome";
 import {
@@ -496,8 +504,14 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     return () => globalThis.clearTimeout(timer);
   });
   const initialProjectIdentity = store.getProjectIdentity();
-  const currentProjectContextKey = conversationScopeKey(initialProjectIdentity, store.getCurrent());
+  const initialProject = store.getCurrent();
+  const currentProjectContextKey = conversationScopeKey(initialProjectIdentity, initialProject);
   aiThreadList().setScope(currentProjectContextKey);
+  void panelPendingWork.track(ensureThreadSeenScope(currentProjectContextKey));
+  const initialCurrentMapId = editorState.get().currentMapId;
+  if (initialCurrentMapId && initialProject.maps[initialCurrentMapId]) {
+    void markMapSeen(currentProjectContextKey, initialCurrentMapId, now());
+  }
   // ── 스레드 ──
   // 창은 스레드(= 저장된 대화) 여러 개를 함께 들고, 그중 하나(viewed)를 보여 준다. 대화에 딸린 상태는 전부 스레드에 있다(aiThread.ts).
   // 스레드를 바꾸는 것은 보여 주기만 바꾼다 — 숨은 스레드의 턴은 계속 돌고 말풍선은 그 스레드 로그에 쌓인다.
@@ -719,6 +733,10 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     const scope = target?.scope ?? scopeOf(savedFrom);
     const entries = target ? [...target.entries] : threadEntriesWithPending(savedFrom);
     if (entries.length === 0) return;
+    const persistAt = now();
+    if (!collapsed && savedFrom === viewed && viewed.id === id) {
+      void markThreadSeen(scope, id, persistAt);
+    }
     // saveConversation 은 던지지 않는다(실측 2026-09-03: localStorage quota 예외가 툴콜 스트리밍 도중
     // 여기서 터져 「오류: Failed to execute 'setItem' …」 말풍선과 함께 턴이 끊겼다). 최신 1건도 못
     // 남긴 완전 실패만 사용자에게 알린다 — 조용히 메모리에만 남으면 새로 고친 뒤 대화가 사라진 이유를 모른다.
@@ -727,7 +745,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
         id,
         title: deriveTitle(entries),
         model: loadAiConfig().model,
-        savedAt: Date.now(),
+        savedAt: persistAt,
         entries: [...entries],
         projectContextKey: scope,
       }).then((outcome) => {
@@ -1229,6 +1247,25 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     );
   };
 
+  const recordAiMapFreshness = (thread: AiThread, before: Project, after: Project): void => {
+    const sites = computeChangeSites(before, after, { pad: 1 });
+    if (sites.length === 0) return;
+    const currentMapId = editorState.get().currentMapId;
+    const byMap = new Map<string, AiMapTouch>();
+    for (const site of sites) {
+      if (site.kind === "map-removed" || !after.maps[site.mapId]) continue;
+      const prev = byMap.get(site.mapId);
+      byMap.set(site.mapId, {
+        mapId: site.mapId,
+        created: prev?.created === true || site.kind === "map-added",
+        viewedNow: currentMapId === site.mapId,
+      });
+    }
+    if (byMap.size > 0) {
+      void recordAiMapTouches(scopeOf(thread), [...byMap.values()], now());
+    }
+  };
+
   // 사용자가 보고 싶은 것은 툴 호출 목록이 아니라 “무엇이 어떻게 바뀌었는가” 다. 자동 적용·수동
   // 재생 없이 상통 상태로 넘어가는 모든 적용 경로가 이 카드 하나로 모인다.
   const emitChangeCard = (input: {
@@ -1239,6 +1276,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     readonly detail?: string;
     readonly calls: readonly ProposedCall[];
   }): void => {
+    recordAiMapFreshness(legacyThread(), input.before, input.after);
     const diffs = input.calls
       .map((call) => call.result?.diff)
       .filter((diff): diff is ChangeSummary => Boolean(diff));
@@ -1278,6 +1316,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
    * 그 카드에는 조수 v2 가 알린 경고(thread.regionWarnings, v2.fast.warnings)가 실린다.
    */
   const showPiChangeReceipt = (thread: AiThread, input: PiChangeReceipt, targetCard?: AiWorkCard): void => {
+    recordAiMapFreshness(thread, input.before, input.after);
     // 맵이 안 바뀐 실행은 그릴 영역이 없다 — 칩만 남은 가짜 카드를 만들지 않는다.
     const summary = createChangeSummaryCard(input.before, input.after, {
       ...changeUndoDepsFor(thread),
@@ -1576,6 +1615,9 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     }
     mountTurnChrome(thread);
     syncViewedCanvasProgress();
+    if (!collapsed && !isBlankIdleThread(thread)) {
+      void markThreadSeen(scopeOf(thread), thread.id, now());
+    }
     // 세션을 걷은 스레드로 돌아오면 다음 세션이 지난 대화를 알아야 한다(복원과 같은 기록 주입).
     if (!thread.controller.session && thread.pendingPriorTranscript === null && thread.controller.auditHistory.length > 0) {
       thread.pendingPriorTranscript = serializeAuditTranscript(thread.controller.auditHistory) || null;
@@ -1664,6 +1706,9 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     const existing = threads.get(record.id);
     const thread = existing ?? threadFromRecord(record, source === "manual");
     viewThread(thread);
+    if (source === "manual" || !collapsed) {
+      void markThreadSeen(scopeOf(thread), thread.id, Math.max(now(), record.savedAt));
+    }
     if (!existing) setStatusFor(thread, source === "manual" ? "이전 대화" : "대화 복원됨");
   };
 
@@ -1716,6 +1761,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     projectIdentityId = nextIdentity.id;
     const nextScope = conversationScopeKey(nextIdentity, store.getCurrent());
     aiThreadList().setScope(nextScope);
+    void panelPendingWork.track(ensureThreadSeenScope(nextScope));
     // 이어받을 대화가 있으면 그 스레드로 곧장 간다 — 버릴 id 를 발급하지 않는다.
     viewThread(resumeTarget
       ? threadFromRecord({ ...resumeTarget, projectContextKey: resumeTarget.projectContextKey ?? nextScope }, false)
@@ -3953,7 +3999,12 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     refreshComposerPlaceholder();
     // 패널 표면(폭·여백 변수·핸들 위치)은 편집기 상태를 읽지 않는다 — 데크 크기 변화는 ResizeObserver 가,
     // 팝오버는 onPopoverChange 가 따로 맞춘다. 맵을 바꿀 때만 다시 맞추고 그 밖의 통지에서는 강제 레이아웃(rect 읽기)을 피한다.
-    if (previous.currentMapId !== state.currentMapId) applyAssistantViewPolicy();
+    if (previous.currentMapId !== state.currentMapId) {
+      if (state.currentMapId && store.getCurrent().maps[state.currentMapId]) {
+        void markMapSeen(scopeOf(viewed), state.currentMapId, now());
+      }
+      applyAssistantViewPolicy();
+    }
     if (studioShell?.attached()) {
       studioShell.refreshScenes();
       studioShell.refreshMonitor();
@@ -5006,6 +5057,9 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     // 이미 열림(!collapsed)으로 기억돼 있어도 firstRunGuide·도크 불일치 등으로 가려져 있을 수 있으므로
     // 열기 신호를 보내고 DOM 상태를 다시 맞춘다.
     if (typeof window !== "undefined") window.dispatchEvent(new Event("oprn:ai-panel-open"));
+    if (!isBlankIdleThread(viewed)) {
+      void markThreadSeen(scopeOf(viewed), viewed.id, now());
+    }
     if (!collapsed) {
       applyCollapsed();
       (input.disabled ? collapseButton : input).focus({ preventScroll: true });

@@ -3,17 +3,21 @@
 // 맵 줄 선택자(`.map-item`, `[data-testid^="map-tree-node-"]`)와 섞이지 않게 별도 클래스·접두어를 쓴다.
 
 import { openAiAssistantPanel, openAiThread } from "@/editor/aiAssistantBridge";
-import type { ThreadRow, ThreadState } from "@/editor/aiThreadList";
+import type { ThreadFreshness, ThreadRow, ThreadState } from "@/editor/aiThreadList";
 import { clearMapDissolveVeil } from "@/editor/mapDissolveVeil";
 import { selectEditorMap } from "@/editor/mapSelection";
 import { t } from "@/i18n";
 import { store } from "@/project/store";
 import { el } from "@/util/dom";
 
-export const THREAD_STATE_BADGE_TEXT: Readonly<Record<ThreadState, string>> = {
+export type ThreadBadgeKind = ThreadState | ThreadFreshness;
+
+export const THREAD_STATE_BADGE_TEXT: Readonly<Record<ThreadBadgeKind, string>> = {
   working: "작업 중",
   waiting: "기다림",
   "needs-answer": "확인 필요",
+  changed: "바뀜",
+  new: "새로",
 };
 
 const STATE_PRIORITY: Readonly<Record<ThreadState, number>> = {
@@ -22,13 +26,42 @@ const STATE_PRIORITY: Readonly<Record<ThreadState, number>> = {
   "needs-answer": 3,
 };
 
-/** 스레드 묶음 중 가장 급한 상태 하나(확인 필요 > 작업 중 > 기다림). */
+/**
+ * 맵 줄 집계 우선순위(설계 §5.2): 작업 중 > 확인 필요 > 기다림 > 바뀜 > 새로.
+ * 개별 스레드 줄 안에서 실행 중 되묻기가 오면 threadStates 가 `needs-answer` 로 올린다.
+ */
+const MAP_BADGE_PRIORITY: Readonly<Record<ThreadBadgeKind, number>> = {
+  new: 1,
+  changed: 2,
+  waiting: 3,
+  "needs-answer": 4,
+  working: 5,
+};
+
+/** 스레드 묶음 중 가장 급한 실행 상태 하나(확인 필요 > 작업 중 > 기다림). */
 export function highestThreadState(rows: readonly ThreadRow[] | undefined): ThreadState | null {
   if (!rows || rows.length === 0) return null;
   let best: ThreadState | null = null;
   for (const row of rows) {
     if (!row.state) continue;
     if (!best || STATE_PRIORITY[row.state] > STATE_PRIORITY[best]) best = row.state;
+  }
+  return best;
+}
+
+/** 맵 줄에 올릴 배지 하나(맵 스레드들의 상태·신선도 + 맵 자체 신선도 중 최우선). */
+export function highestMapThreadBadge(
+  rows: readonly ThreadRow[] | undefined,
+  mapFreshness?: ThreadFreshness,
+): ThreadBadgeKind | null {
+  let best: ThreadBadgeKind | null = mapFreshness ?? null;
+  const consider = (kind: ThreadBadgeKind | undefined): void => {
+    if (!kind) return;
+    if (!best || MAP_BADGE_PRIORITY[kind] > MAP_BADGE_PRIORITY[best]) best = kind;
+  };
+  for (const row of rows ?? []) {
+    consider(row.state);
+    consider(row.freshness);
   }
   return best;
 }
@@ -59,11 +92,12 @@ export function renderThreadRow(
 ): HTMLElement {
   const echo = opts.echo === true;
   const label = row.title.trim() || "새 스레드";
+  const badgeKind: ThreadBadgeKind | undefined = !echo ? (row.state ?? row.freshness) : undefined;
   const classes = [
     "ai-thread-row",
     echo ? "ai-thread-echo" : "",
     opts.selected ? "is-selected" : "",
-    !echo && row.state ? `is-${row.state}` : "",
+    badgeKind ? `is-${badgeKind}` : "",
   ].filter(Boolean).join(" ");
 
   const children: HTMLElement[] = [
@@ -74,12 +108,12 @@ export function renderThreadRow(
     }),
   ];
 
-  if (!echo && row.state) {
+  if (badgeKind) {
     children.push(
       el("span", {
-        class: `ai-thread-row-badge is-${row.state}`,
-        text: THREAD_STATE_BADGE_TEXT[row.state],
-        dataset: { testid: `ai-thread-badge-${row.id}`, state: row.state },
+        class: `ai-thread-row-badge is-${badgeKind}`,
+        text: THREAD_STATE_BADGE_TEXT[badgeKind],
+        dataset: { testid: `ai-thread-badge-${row.id}`, state: badgeKind },
       }),
     );
   }

@@ -1,6 +1,8 @@
+import { conversationScopeKey } from "@/ai/conversationStore";
 import { addMapFolder, duplicateMap, moveMapInTree, moveMapsInTree, renameMap, setStartMap } from "@/editor/actions";
 import { startAiThread, viewedAiThreadState } from "@/editor/aiAssistantBridge";
-import { aiThreadList, type ThreadListSnapshot, type ThreadRow } from "@/editor/aiThreadList";
+import { aiThreadList, type ThreadFreshness, type ThreadListSnapshot, type ThreadRow } from "@/editor/aiThreadList";
+import { mapFreshnessFor } from "@/editor/aiThreadSeen";
 import { clearMapDissolveVeil } from "@/editor/mapDissolveVeil";
 import { attachDelayedTooltip } from "@/editor/delayedTooltip";
 import { confirmAndDeleteMap, confirmAndDeleteMapRecursive, confirmAndDeleteMaps, confirmAndDissolveFolder } from "@/editor/mapDeleteConfirm";
@@ -37,7 +39,7 @@ import type { MapId, MapTreeNode, Project } from "@/project/types";
 import { clearChildren, el } from "@/util/dom";
 import { isMapPanelCollapsed, setMapPanelCollapsed, toggleMapPanelCollapsed } from "@/editor/workspace/mapPanelSection";
 import {
-  highestThreadState,
+  highestMapThreadBadge,
   notifyThreadSearchChange,
   renderThreadRow,
   THREAD_STATE_BADGE_TEXT,
@@ -49,6 +51,7 @@ type RenderNodeContext = {
   /** 맵 id → 「조수 작업 중 / 잠금 대기」 배지(mapTreeAiBadges). */
   readonly aiBadges: ReadonlyMap<string, readonly MapAiBadge[]>;
   readonly canDeleteMap: boolean;
+  readonly mapFreshness: (mapId: MapId) => ThreadFreshness | undefined;
   readonly startMapId: MapId;
   readonly threads: ThreadListSnapshot;
   readonly viewedThreadId: string | null;
@@ -106,9 +109,20 @@ const expandedThreadMaps = new Set<MapId>();
 let lastClickedMapId: MapId | null = null;
 const EMPTY_THREAD_SNAPSHOT: ThreadListSnapshot = { gameWide: [], byMap: new Map(), echoes: new Map() };
 
-function mapThreadBadgeElements(rows: readonly ThreadRow[] | undefined, mapId: MapId): HTMLElement[] {
-  const top = highestThreadState(rows);
+function mapThreadBadgeElements(
+  rows: readonly ThreadRow[] | undefined,
+  mapId: MapId,
+  mapFreshness?: ThreadFreshness,
+  aiBadges?: readonly MapAiBadge[],
+): HTMLElement[] {
+  const top = highestMapThreadBadge(rows, mapFreshness);
   if (!top) return [];
+  if (
+    (top === "working" && aiBadges?.some((badge) => badge.kind === "working"))
+    || (top === "waiting" && aiBadges?.some((badge) => badge.kind === "waiting"))
+  ) {
+    return [];
+  }
   return [
     el("span", {
       class: `ai-thread-map-badge is-${top}`,
@@ -204,11 +218,13 @@ export function renderMapList(container: HTMLElement, options?: MapListOptions):
       pointerdown: (event) => beginTreeBoxSelect(event, tree),
     },
   });
+  const scopeKey = isBasic ? null : (threads.scope ?? conversationScopeKey(store.getProjectIdentity(), project));
   renderNode({
     context: {
       activeId,
       aiBadges: watchMapAiBadges(),
       canDeleteMap: mapCount > 1,
+      mapFreshness: (mapId) => (scopeKey ? mapFreshnessFor(scopeKey, mapId) : undefined),
       startMapId: project.startMapId,
       threads,
       viewedThreadId: viewedAiThreadState().id,
@@ -647,7 +663,12 @@ function renderNode(spec: RenderNodeSpec): void {
           })]
           : []),
         ...mapAiBadgeElements(context.aiBadges.get(node.mapId), node.mapId),
-        ...mapThreadBadgeElements(allMapThreads, node.mapId),
+        ...mapThreadBadgeElements(
+          allMapThreads,
+          node.mapId,
+          context.mapFreshness(node.mapId),
+          context.aiBadges.get(node.mapId),
+        ),
       ],
     });
     // 한 텍스트 노드로 붙이면 `{0}×{1} · 이벤트 {2}` 가 뒤의 「N개 · 문 M개」까지

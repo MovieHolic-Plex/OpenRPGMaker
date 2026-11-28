@@ -1,5 +1,7 @@
+import { conversationScopeKey } from "@/ai/conversationStore";
 import { subscribeViewedAiThread } from "@/editor/aiAssistantBridge";
 import { aiThreadList } from "@/editor/aiThreadList";
+import { markMapSeen, subscribeThreadSeen } from "@/editor/aiThreadSeen";
 import { el } from "@/util/dom";
 import { editorState } from "@/editor/editorState";
 import { isTileCellChange, store } from "@/project/store";
@@ -63,12 +65,23 @@ export function createMapSidebarSection(search: HTMLInputElement | null = null):
       if (pendingRefresh && !root.hidden && !isRenamingInside()) refresh();
     });
   };
+  const markCurrentMapSeen = (id: string | null | undefined): void => {
+    const project = store.getCurrent();
+    if (!id || !project.maps[id]) return;
+    void markMapSeen(conversationScopeKey(store.getProjectIdentity(), project), id);
+  };
+  markCurrentMapSeen(mapId);
   root.addEventListener("focusout", onFocusOut);
   const unsubscribeThreads = aiThreadList().subscribe(refreshUnlessRenaming);
   const unsubscribeViewed = subscribeViewedAiThread(refreshUnlessRenaming);
+  const unsubscribeSeen = subscribeThreadSeen(refreshUnlessRenaming);
   const unsubscribeEditor = editorState.subscribe(() => {
     const next = editorState.get().currentMapId;
-    if (next !== mapId) { mapId = next; refresh(); }
+    if (next !== mapId) {
+      mapId = next;
+      markCurrentMapSeen(next);
+      refresh();
+    }
   });
   const unsubscribeStore = store.subscribe((_project, change) => {
     if (root.hidden) return;
@@ -96,6 +109,7 @@ export function createMapSidebarSection(search: HTMLInputElement | null = null):
       root.removeEventListener("focusout", onFocusOut);
       unsubscribeThreads();
       unsubscribeViewed();
+      unsubscribeSeen();
       unsubscribeEditor();
       unsubscribeStore();
     },
