@@ -584,6 +584,17 @@ describe("piAgent mapBundle", () => {
     const changedTileset = clone(base);
     changedTileset.maps[root]!.tilesetId = "other_tileset";
     expect(findRegionWriteViolation(base, changedTileset, region, "set_map_tileset")?.ok).toBe(false);
+
+    const changedTileSize = clone(base);
+    changedTileSize.maps[root]!.tileSize = (base.maps[root]!.tileSize ?? 16) + 16;
+    expect(findRegionWriteViolation(base, changedTileSize, region, "resize_tile")?.ok).toBe(false);
+
+    const sharedTilesetId = base.maps[root]!.tilesetId;
+    if (base.tilesets[sharedTilesetId]) {
+      const modifiedSharedTileset = clone(base);
+      modifiedSharedTileset.tilesets[sharedTilesetId] = { ...modifiedSharedTileset.tilesets[sharedTilesetId]!, tileSize: 32 };
+      expect(findRegionWriteViolation(base, modifiedSharedTileset, region, "edit_tileset")?.ok).toBe(false);
+    }
   });
 
   it("시작 맵 담당이 따로 맡은 세계 노드를 바꾼 것은 옮기지 않고, 그 맵 담당의 결과를 남긴다", () => {

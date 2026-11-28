@@ -1582,7 +1582,7 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
         if (violation) {
           ctx.project = beforeRegionCheck;
           emit({ type: "execution_status", name: "region_guard", ok: false, summary: violation.summary, data: { toolCallId: id } });
-          return { content: [{ type: "text", text: JSON.stringify(violation) }], details: violation };
+          throw new Error(JSON.stringify(violation));
         }
       }
       if (tool.name === 'show_opening_image' || tool.name === 'generate_opening_image' || tool.name === 'generate_opening_layer') {

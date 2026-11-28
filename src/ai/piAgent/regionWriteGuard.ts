@@ -130,7 +130,24 @@ export function findRegionWriteViolation(
     };
   }
 
-  // 2. 대상 맵의 크기 변경·삭제 차단.
+  // 2. 기존 맵이 참조하는 공유 타일셋 정의 변경·삭제 차단 (새 타일셋 추가는 허용).
+  if (before.tilesets !== after.tilesets) {
+    const referencedTilesetIds = new Set(Object.values(before.maps).map((map) => map.tilesetId));
+    for (const tilesetId of referencedTilesetIds) {
+      const prevTs = before.tilesets[tilesetId];
+      if (!prevTs) continue;
+      const nextTs = after.tilesets[tilesetId];
+      if (prevTs === nextTs) continue;
+      if (!nextTs || !jsonEqual(prevTs, nextTs)) {
+        return {
+          ok: false,
+          summary: `${toolName} 호출을 되돌렸습니다: 드래그 영역 작업 중 공유 타일셋 '${tilesetId}' 정의를 변경하거나 삭제할 수 없습니다.`,
+        };
+      }
+    }
+  }
+
+  // 3. 대상 맵의 크기·타일 크기·타일셋 변경·삭제 차단.
   const prevMap = before.maps[region.mapId];
   const nextMap = after.maps[region.mapId];
   if (prevMap === nextMap) return null;
@@ -144,6 +161,12 @@ export function findRegionWriteViolation(
     return {
       ok: false,
       summary: `${toolName} 호출을 되돌렸습니다: 드래그 영역 작업 중 맵 크기(${prevMap.width}×${prevMap.height} → ${nextMap.width}×${nextMap.height})를 바꿀 수 없습니다.`,
+    };
+  }
+  if (prevMap.tileSize !== nextMap.tileSize) {
+    return {
+      ok: false,
+      summary: `${toolName} 호출을 되돌렸습니다: 드래그 영역 작업 중 맵 타일 크기(${prevMap.tileSize} → ${nextMap.tileSize})를 바꿀 수 없습니다.`,
     };
   }
   if (prevMap.tilesetId !== nextMap.tilesetId) {
