@@ -1396,6 +1396,7 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
       if (rejected) throw new Error("적용이 중단되었습니다.");
       signal?.throwIfAborted();
       const beforeRegionCheck = lockRegion ? ctx.project : null;
+      const beforeAccepted = accepted;
       let result: Awaited<ReturnType<PiToolShape["execute"]>>;
       {
         if (tool.name === 'run_ffmpeg') {
@@ -1576,7 +1577,7 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
           }
         } else result = await tool.execute(id, params, signal);
       }
-      if (lockRegion && beforeRegionCheck && ctx.project !== beforeRegionCheck) {
+      if (lockRegion && beforeRegionCheck && accepted === beforeAccepted && ctx.project !== beforeRegionCheck) {
         const violation = findRegionWriteViolation(beforeRegionCheck, ctx.project, lockRegion, tool.name);
         if (violation) {
           ctx.project = beforeRegionCheck;

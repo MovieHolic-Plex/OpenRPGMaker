@@ -1006,9 +1006,12 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
   // 여기서 성공 어휘를 끊는다 — 무엇이 왜 버려졌는지 말하고, 실행 기록에도 실패로 남긴다.
   const droppedEverything = changedCount === 0 && spilledKeys.length > 0 && !options.planOnly;
   // 되돌려 달라는 턴: 다른 변경이 없을 때만 편집기 히스토리를 실제로 되돌린다(변경이 섞였으면 그 변경이 최신 스냅샷이라 순서가 뒤엉킨다).
+  // 드래그 영역 실행(lockRegion)은 다른 병렬 영역의 히스토리를 되돌릴 수 있으므로 전역 undoMapEdit 를 실행하지 않는다.
   let undoneSteps = 0;
-  if (changedCount === 0 && pendingClientUndo && !options.planOnly) {
+  if (changedCount === 0 && pendingClientUndo && !options.planOnly && !lockRegion) {
     while (undoneSteps < pendingClientUndo && undoMapEdit()) undoneSteps += 1;
+  } else if (changedCount === 0 && pendingClientUndo && !options.planOnly && lockRegion) {
+    surface.appendProcess?.("드래그 영역 실행에서는 전역 되돌리기를 실행할 수 없어요. 선택 영역을 해제한 뒤 요청해 주세요.");
   }
   if (changedCount === 0) {
     const answer = lastAssistantText.trim();

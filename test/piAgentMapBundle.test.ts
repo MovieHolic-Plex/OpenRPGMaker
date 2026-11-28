@@ -576,10 +576,14 @@ describe("piAgent mapBundle", () => {
     } as unknown as Project["maps"][string]["events"][number]];
     expect(findRegionWriteViolation(base, outsideEvent, region, "create_event")?.ok).toBe(false);
 
-    // 다른 맵 수정도 거부.
+    // 다른 맵 수정 및 대상 맵 타일셋 변경도 거부.
     const otherMap = clone(base);
     otherMap.maps.map_east!.name = "바뀐 동쪽";
     expect(findRegionWriteViolation(base, otherMap, region, "rename_map")?.ok).toBe(false);
+
+    const changedTileset = clone(base);
+    changedTileset.maps[root]!.tilesetId = "other_tileset";
+    expect(findRegionWriteViolation(base, changedTileset, region, "set_map_tileset")?.ok).toBe(false);
   });
 
   it("시작 맵 담당이 따로 맡은 세계 노드를 바꾼 것은 옮기지 않고, 그 맵 담당의 결과를 남긴다", () => {

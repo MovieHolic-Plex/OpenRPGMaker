@@ -146,6 +146,12 @@ export function findRegionWriteViolation(
       summary: `${toolName} 호출을 되돌렸습니다: 드래그 영역 작업 중 맵 크기(${prevMap.width}×${prevMap.height} → ${nextMap.width}×${nextMap.height})를 바꿀 수 없습니다.`,
     };
   }
+  if (prevMap.tilesetId !== nextMap.tilesetId) {
+    return {
+      ok: false,
+      summary: `${toolName} 호출을 되돌렸습니다: 드래그 영역 작업 중 맵 타일셋(${prevMap.tilesetId} → ${nextMap.tilesetId})을 바꿀 수 없습니다.`,
+    };
+  }
 
   // 3. 영역 밖 타일·오버레이·그림자·스택·지형 높이 변경 차단.
   let outsideCells = 0;
