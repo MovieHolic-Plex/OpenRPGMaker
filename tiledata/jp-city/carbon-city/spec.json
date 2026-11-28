@@ -274,6 +274,6043 @@
    ],
    "rule": "슈퍼마켓·대형 점포 입구 안쪽 또는 처마 아래 배치. 아랫줄 2칸 막힘.",
    "pixelSha256": "0935aede29f702df2e223095d16f188a2dcdace214d0b4276ded44b77268e180"
+  },
+  {
+   "id": "jp-c-ac-unit",
+   "replaces": "jp-ac-unit",
+   "type": "prop",
+   "name": "에어컨 실외기(신형)",
+   "en": "ac unit",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "실외기",
+    "생활"
+   ],
+   "words": [
+    "에어컨 실외기(신형)",
+    "ac unit"
+   ],
+   "rule": "집·가게 옆벽 앞이나 골목.",
+   "pixelSha256": "a8dd6b92d50b680fbb808f336220815ac43f2b5c68d99137d6f9972a8262a050",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-bike-shelter",
+   "replaces": "jp-bike-shelter",
+   "type": "prop",
+   "name": "自転車置き場 교직원 자전거 보관대(지붕)(신형)",
+   "en": "bike shelter",
+   "kind": "other",
+   "w": 6,
+   "h": 3,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "학교",
+    "자전거",
+    "보관대"
+   ],
+   "words": [
+    "自転車置き場 교직원 자전거 보관대(지붕)(신형)",
+    "bike shelter"
+   ],
+   "rule": "정문 안쪽·교사 옆(교직원·고학년용). 지붕 밑 두 줄은 뒤로 지나간다, 아래 줄 막힘.",
+   "pixelSha256": "6c94d261b883f5b3a05ea8668f0ea2695ac1b5ee4679edab1965bec20ff9fc3e",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-biotope",
+   "replaces": "jp-biotope",
+   "type": "prop",
+   "name": "ビオトープ 학교 연못(돌 둘레·부들·수련)(신형)",
+   "en": "biotope",
+   "kind": "other",
+   "w": 6,
+   "h": 4,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "학교",
+    "연못",
+    "관찰"
+   ],
+   "words": [
+    "ビオトープ 학교 연못(돌 둘레·부들·수련)(신형)",
+    "biotope"
+   ],
+   "rule": "교정 구석·관찰 구역. 가운데 물 칸(1..4 × 1..2, 1층 solidfloor)은 막힘, 둘레 돌·흙은 걷는다. 부들은 3층 ★(뒤로 지나감).",
+   "pixelSha256": "6c20aa6317b9ac1f9b83dcc7852a2f18e8a39559cd8f47ae03e5f65861ebef57",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-bus-stop",
+   "replaces": "jp-bus-stop",
+   "type": "prop",
+   "name": "バス停 버스 정류장 표지(신형)",
+   "en": "bus stop",
+   "kind": "other",
+   "w": 1,
+   "h": 3,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "버스",
+    "정류장",
+    "가로 시설"
+   ],
+   "words": [
+    "バス停 버스 정류장 표지(신형)",
+    "bus stop"
+   ],
+   "rule": "간선·역 앞 보도 가장자리. 둥근 표지판 + 시간표 판 + 무거운 받침.",
+   "pixelSha256": "97f8047a5f494df4bb6fb63874afb39bb4167a70c51ae748c8ca65ae80d03b4b",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-carport",
+   "replaces": "jp-carport",
+   "type": "prop",
+   "name": "カーポート 알루미늄 카포트(신형)",
+   "en": "carport",
+   "kind": "other",
+   "w": 4,
+   "h": 3,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "카포트",
+    "주차",
+    "주택가"
+   ],
+   "words": [
+    "カーポート 알루미늄 카포트(신형)",
+    "carport"
+   ],
+   "rule": "교외 집 앞마당(길과 집 사이 4×3칸). 지붕 밑은 지나갈 수 있다 — 차 소품(jp-prop-car-*)은 지붕 밑 줄에 둔다. 앞 기둥 둘만 막힘.",
+   "pixelSha256": "e5a2dc3f08793dd1cc79ff472247c12c516940c09e54538a672c311c5517318d",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-chorei-dai",
+   "replaces": "jp-chorei-dai",
+   "type": "prop",
+   "name": "朝礼台 조례대(신형)",
+   "en": "chorei dai",
+   "kind": "other",
+   "w": 3,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "학교",
+    "조례대"
+   ],
+   "words": [
+    "朝礼台 조례대(신형)",
+    "chorei dai"
+   ],
+   "rule": "운동장 북쪽 가운데(교사 앞), 트랙을 바라본다. 아래 줄 막힘.",
+   "pixelSha256": "0fb6728eef4f0e11cf061cf36c81396aca67cf7ee16bdc8b862718402a9e3d03",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-flagpoles",
+   "replaces": "jp-flagpoles",
+   "type": "prop",
+   "name": "国旗掲揚台 게양대 셋(가운데 국기)(신형)",
+   "en": "flagpoles",
+   "kind": "other",
+   "w": 3,
+   "h": 6,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "학교",
+    "국기",
+    "게양대"
+   ],
+   "words": [
+    "国旗掲揚台 게양대 셋(가운데 국기)(신형)",
+    "flagpoles"
+   ],
+   "rule": "교사 앞·운동장 북쪽 모퉁이. 받침(아래 줄)만 막힘.",
+   "pixelSha256": "3b0cac1095df34ef7620d92eb6821594c0770aface38218bc6f92a6062357b66",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     5
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-footbridge-stairs",
+   "replaces": "jp-footbridge-stairs",
+   "type": "prop",
+   "name": "육교 계단(신형)",
+   "en": "footbridge stairs",
+   "kind": "other",
+   "w": 4,
+   "h": 5,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "육교",
+    "계단",
+    "보행교",
+    "키트"
+   ],
+   "words": [
+    "육교 계단(신형)",
+    "footbridge stairs"
+   ],
+   "rule": "큰 도로 옆 보도에 놓는다. 계단 아래 칸(키트 맨 아래 줄 가운데 두 칸)으로 접근한다. 윗줄(난간·바닥)은 지나갈 수 있는 위층이고 바닥 앞면은 막힌다. 계단 안은 걸을 수 있고 워프 이벤트를 심는다.",
+   "pixelSha256": "06b02345d229144f2d8456c2007388d4442f628c4eed96f33ef8a6407f8a7d46",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     4
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-gakkyuen",
+   "replaces": "jp-gakkyuen",
+   "type": "prop",
+   "name": "学級園 학급 밭(이랑·새싹·나무 팻말)(신형)",
+   "en": "gakkyuen",
+   "kind": "other",
+   "w": 5,
+   "h": 3,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "학교",
+    "밭",
+    "학급원"
+   ],
+   "words": [
+    "学級園 학급 밭(이랑·새싹·나무 팻말)(신형)",
+    "gakkyuen"
+   ],
+   "rule": "교정 가장자리·정문 길 곁. 낮은 나무 테두리 안 이랑 셋. 윗줄(뒤 팻말 줄)만 지나간다.",
+   "pixelSha256": "e17648751a5cfb8c46955481426d81ca2683834c2d1f1f99e31699b64c18bce8",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-gas-canopy",
+   "replaces": "jp-gas-canopy",
+   "type": "prop",
+   "name": "給油所 캐노피 + 주유기 둘(신형)",
+   "en": "gas canopy",
+   "kind": "other",
+   "w": 7,
+   "h": 4,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "주유소",
+    "캐노피"
+   ],
+   "words": [
+    "給油所 캐노피 + 주유기 둘(신형)",
+    "gas canopy"
+   ],
+   "rule": "간선 길가. 캐노피 밑(위 세 줄)은 차가 들어가는 바닥이다. 주유기 섬 두 개와 기둥이 맨 아래 줄을 막는다. 뒤(북쪽)에 給油所 사무소(jp-bldg-gas-office).",
+   "pixelSha256": "b328bfa6b4dc1962f7da5b84d4e01183c244df7b5fcb3cba2dad871d65b3ec9b",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     6,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-gate",
+   "replaces": "jp-gate",
+   "type": "prop",
+   "name": "門扉 알루미늄 대문(두 칸)(신형)",
+   "en": "gate",
+   "kind": "other",
+   "w": 2,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "대문",
+    "주택가"
+   ],
+   "words": [
+    "門扉 알루미늄 대문(두 칸)(신형)",
+    "gate"
+   ],
+   "rule": "gatepost 옆 2칸. 닫힌 대문이라 막힘 — 들어가는 길이 필요하면 대신 비워 둔다.",
+   "pixelSha256": "de8d54581f2b5375a69fd9d0938f9b8ae5c77198a83f693d434af5f033ab4e5c",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-gatepost",
+   "replaces": "jp-gatepost",
+   "type": "prop",
+   "name": "門柱 대문 기둥(표찰·인터폰·우편함)(신형)",
+   "en": "gatepost",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "대문",
+    "주택가"
+   ],
+   "words": [
+    "門柱 대문 기둥(표찰·인터폰·우편함)(신형)",
+    "gatepost"
+   ],
+   "rule": "블록 담이 끊긴 대문 자리 한쪽(담과 같은 줄). 반대쪽 칸은 걸어 들어가는 길로 비우거나 gate 를 둔다.",
+   "pixelSha256": "69434a0ee13c833beeb0f79a3ab867e101dcbb17415b4e15f0bd519c85a290cd",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-glory",
+   "replaces": "jp-glory",
+   "type": "prop",
+   "name": "나팔꽃 덩굴(벽 덧그림, 1×2)(신형)",
+   "en": "glory",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "식물",
+    "나팔꽃",
+    "벽"
+   ],
+   "words": [
+    "나팔꽃 덩굴(벽 덧그림, 1×2)(신형)",
+    "glory"
+   ],
+   "rule": "건물 벽 앞 4층(위 덧그림)에 세로로 얹는다.",
+   "pixelSha256": "700e530ab9aa695cad242c684e3b849f27b90a8e9c6da889a645f7f4bbf00d7b",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-gomi-box",
+   "replaces": "jp-gomi-box",
+   "type": "prop",
+   "name": "ゴミ集積所 접이식 철망 상자(신형)",
+   "en": "gomi box",
+   "kind": "other",
+   "w": 2,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "쓰레기",
+    "생활",
+    "주택가"
+   ],
+   "words": [
+    "ゴミ集積所 접이식 철망 상자(신형)",
+    "gomi box"
+   ],
+   "rule": "골목 길가(전봇대 곁). 녹색 철망 상자 + 자치회 명패.",
+   "pixelSha256": "3bd0ee1eb43e01792fb6515918817778b4e2dad30ba06c475f32981f987a6046",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-hyakuyoubako",
+   "replaces": "jp-hyakuyoubako",
+   "type": "prop",
+   "name": "百葉箱 백엽상(신형)",
+   "en": "hyakuyoubako",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "학교",
+    "관찰"
+   ],
+   "words": [
+    "百葉箱 백엽상(신형)",
+    "hyakuyoubako"
+   ],
+   "rule": "교정 잔디·화단 곁(교사에서 떨어진 곳). 막힘.",
+   "pixelSha256": "73ed32bd1a2f6a0d272c9524893098b5d8ac5ecbc71b9363c4f5f51ce979d595",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-ichirinsha",
+   "replaces": "jp-ichirinsha",
+   "type": "prop",
+   "name": "一輪車ラック 외발자전거 걸이(색색 일곱 대)(신형)",
+   "en": "ichirinsha",
+   "kind": "other",
+   "w": 4,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "학교",
+    "놀이",
+    "외발자전거"
+   ],
+   "words": [
+    "一輪車ラック 외발자전거 걸이(색색 일곱 대)(신형)",
+    "ichirinsha"
+   ],
+   "rule": "교사 앞·놀이 구역 가장자리. 아래 줄 막힘.",
+   "pixelSha256": "15df3a211830f6c06e7ed814c381d1bff60e36e4646910414481661a765506c7",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-am-arcade-back",
+   "replaces": "jp-in-am-arcade-back",
+   "type": "prop",
+   "name": "대전 게임 기기(뒷면)(신형)",
+   "en": "in am arcade back",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "게임 센터",
+    "ゲームセンター",
+    "오락실",
+    "game center",
+    "비디오 게임"
+   ],
+   "words": [
+    "대전 게임 기기(뒷면)(신형)",
+    "in am arcade back"
+   ],
+   "rule": "대전 기기 줄의 북쪽 줄 — am-arcade-n 바로 북쪽에 등을 맞댄다. 이 기기의 손님은 북쪽 의자(am-arcade-stool)에 앉아 남쪽을 본다.",
+   "pixelSha256": "8dc40796ab1dc36bfd56652e59bdae3a4510913d2585aeae6b51d3433c6d2370",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-am-ball-box",
+   "replaces": "jp-in-am-ball-box",
+   "type": "prop",
+   "name": "구슬 상자 더미(신형)",
+   "en": "in am ball box",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "파친코",
+    "パチンコ",
+    "pachinko",
+    "구슬",
+    "ドル箱"
+   ],
+   "words": [
+    "구슬 상자 더미(신형)",
+    "in am ball box"
+   ],
+   "rule": "파친코 의자 옆 통로 쪽·경품 카운터 앞 구슬 계수기 곁에 하나씩(통로를 막지 않게 섬 끝·벽 곁).",
+   "pixelSha256": "e26a52cafbcaa4f1c38cd5c6fc689c6870fca4efb1ee41f9e49affe77b0d2378",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-am-ball-counter",
+   "replaces": "jp-in-am-ball-counter",
+   "type": "prop",
+   "name": "구슬 계수기(신형)",
+   "en": "in am ball counter",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "파친코",
+    "パチンコ",
+    "pachinko",
+    "구슬",
+    "計数機"
+   ],
+   "words": [
+    "구슬 계수기(신형)",
+    "in am ball counter"
+   ],
+   "rule": "경품 카운터 앞 손님 자리 곁이나 섬 끝 판 옆 — 구슬 상자를 쏟아 세는 기계.",
+   "pixelSha256": "5510c6fa18a5a31874be0aad4068c81e5356be19d9ce4b8bf9e2a8eac7c02844",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-am-pachinko-back",
+   "replaces": "jp-in-am-pachinko-back",
+   "type": "prop",
+   "name": "파친코 섬 뒷면(신형)",
+   "en": "in am pachinko back",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "파친코",
+    "パチンコ",
+    "pachinko",
+    "파친코 기기",
+    "島"
+   ],
+   "words": [
+    "파친코 섬 뒷면(신형)",
+    "in am pachinko back"
+   ],
+   "rule": "파친코 섬의 북쪽 줄 — am-pachinko-n 줄 바로 북쪽에 등을 맞대 같은 길이로. 이 줄 손님은 북쪽 의자(am-pachinko-stool)에 앉아 남쪽을 본다.",
+   "pixelSha256": "249f8ba09eac726a8b5125f8e5bc2456aae4c8b7e3a21b419b89dbf6b2a5e78c",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-am-pachinko-island-end",
+   "replaces": "jp-in-am-pachinko-island-end",
+   "type": "prop",
+   "name": "파친코 섬 끝 판(신형)",
+   "en": "in am pachinko island end",
+   "kind": "other",
+   "w": 1,
+   "h": 3,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "파친코",
+    "パチンコ",
+    "pachinko",
+    "島",
+    "섬 끝"
+   ],
+   "words": [
+    "파친코 섬 끝 판(신형)",
+    "in am pachinko island end"
+   ],
+   "rule": "파친코 섬(뒷면 줄 + 기기 줄 두 줄)의 서쪽·동쪽 끝에 세로 2칸으로 세운다.",
+   "pixelSha256": "0ccc04ce40736eb465fab0256045bef9880991393dad1fa3d47fbc80880484b6",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-am-smoke-eater",
+   "replaces": "jp-in-am-smoke-eater",
+   "type": "prop",
+   "name": "공기 청정기(흡연실)(신형)",
+   "en": "in am smoke eater",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "파친코",
+    "パチンコ",
+    "pachinko",
+    "흡연실",
+    "空気清浄機"
+   ],
+   "words": [
+    "공기 청정기(흡연실)(신형)",
+    "in am smoke eater"
+   ],
+   "rule": "흡연실 북쪽 벽면 윗줄.",
+   "pixelSha256": "36028dd70c795aa6a85f516d98427f0f19d72608705836d5f98fd6dc9a0c8f8c",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-cs-cement-bags",
+   "replaces": "jp-in-cs-cement-bags",
+   "type": "prop",
+   "name": "시멘트 포대 더미(신형)",
+   "en": "in cs cement bags",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "공사장",
+    "공사 중 빌딩",
+    "工事現場",
+    "construction",
+    "던전"
+   ],
+   "words": [
+    "시멘트 포대 더미(신형)",
+    "in cs cement bags"
+   ],
+   "rule": "자재 야적, 파레트째. 철근·H빔 곁.",
+   "pixelSha256": "22e2b8b101f81399fe3a7179cd70afa55da395ba7f79f1c4d0c216fbcb1f0283",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-cs-column-bare",
+   "replaces": "jp-in-cs-column-bare",
+   "type": "prop",
+   "name": "맨 콘크리트 기둥(신형)",
+   "en": "in cs column bare",
+   "kind": "other",
+   "w": 1,
+   "h": 3,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "공사장",
+    "공사 중 빌딩",
+    "工事現場",
+    "construction",
+    "던전"
+   ],
+   "words": [
+    "맨 콘크리트 기둥(신형)",
+    "in cs column bare"
+   ],
+   "rule": "벽 없는 위층·공사장 바닥에 3~4칸 간격. 기둥 사이를 비계·바리케이드로 막아 길을 짠다.",
+   "pixelSha256": "910c1564f025bb3afab2754ace55a194cf189249ae5f18f2869c10d2ad8cf703",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-cs-exit-light",
+   "replaces": "jp-in-cs-exit-light",
+   "type": "prop",
+   "name": "비상구 등(초록)(신형)",
+   "en": "in cs exit light",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "지하 주차장",
+    "地下駐車場",
+    "parking",
+    "던전",
+    "공사장"
+   ],
+   "words": [
+    "비상구 등(초록)(신형)",
+    "in cs exit light"
+   ],
+   "rule": "계단·출구 쪽 벽면 윗줄, 출구 방향으로. 어두운 맵에서 길잡이.",
+   "pixelSha256": "625a47e41af83e4ec3fa3a5c938121dc9d5072fc6249e1c721a6bc567183153c",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-cs-rebar",
+   "replaces": "jp-in-cs-rebar",
+   "type": "prop",
+   "name": "철근 묶음(신형)",
+   "en": "in cs rebar",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "공사장",
+    "공사 중 빌딩",
+    "工事現場",
+    "construction",
+    "던전"
+   ],
+   "words": [
+    "철근 묶음(신형)",
+    "in cs rebar"
+   ],
+   "rule": "자재 야적(입구 가까운 넓은 곳), 받침목 위. 벽을 따라 또는 통로 가장자리에.",
+   "pixelSha256": "444b69805046b4fdd4369fd42f822f3cfe63b00e434fe62ce102947e8308c854",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-cs-site-office",
+   "replaces": "jp-in-cs-site-office",
+   "type": "prop",
+   "name": "현장 사무실 컨테이너(신형)",
+   "en": "in cs site office",
+   "kind": "other",
+   "w": 3,
+   "h": 3,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "공사장",
+    "공사 중 빌딩",
+    "工事現場",
+    "construction",
+    "던전"
+   ],
+   "words": [
+    "현장 사무실 컨테이너(신형)",
+    "in cs site office"
+   ],
+   "rule": "공사장 북쪽 벽 바로 아래(벽 붙이). 앞(남쪽) 한 줄을 비워 문 앞에 선다. 곁 막다른 곳에 안전모 선반·공구함.",
+   "pixelSha256": "5126f07c9a7ae7b4a7c525cacdbd2aaf176a8ddf151bd97338ed43746da7f587",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-cv-cart",
+   "replaces": "jp-in-cv-cart",
+   "type": "prop",
+   "name": "쇼핑 카트(신형)",
+   "en": "in cv cart",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "슈퍼",
+    "카트",
+    "입구"
+   ],
+   "words": [
+    "쇼핑 카트(신형)",
+    "in cv cart"
+   ],
+   "rule": "슈퍼 입구 안쪽, 계산대 옆",
+   "pixelSha256": "42133601ec7fcc4bca4886b71766a99e72b459c8c2afca21a72093f713c37fab",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-cv-hotcase",
+   "replaces": "jp-in-cv-hotcase",
+   "type": "prop",
+   "name": "핫 쇼케이스(신형)",
+   "en": "in cv hotcase",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "편의점",
+    "카운터",
+    "튀김"
+   ],
+   "words": [
+    "핫 쇼케이스(신형)",
+    "in cv hotcase"
+   ],
+   "rule": "계산대 옆 카운터 줄",
+   "pixelSha256": "7f1ed0a4b74b365a4d0289d430d3c07714589136a6439c8e62e65ac403c137a5",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-cv-produce",
+   "replaces": "jp-in-cv-produce",
+   "type": "prop",
+   "name": "채소·과일 진열대(신형)",
+   "en": "in cv produce",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "슈퍼",
+    "농산물",
+    "과일",
+    "채소"
+   ],
+   "words": [
+    "채소·과일 진열대(신형)",
+    "in cv produce"
+   ],
+   "rule": "슈퍼 입구에서 보이는 앞줄 또는 정육 케이스 맞은편",
+   "pixelSha256": "28daeeeb7036ff8741c320e0e35e27bed2f3d0b8b7980a262e40e9d4b4dbffce",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-jizo",
+   "replaces": "jp-jizo",
+   "type": "prop",
+   "name": "お地蔵さん 길가 祠(신형)",
+   "en": "jizo",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "지장",
+    "祠",
+    "골목"
+   ],
+   "words": [
+    "お地蔵さん 길가 祠(신형)",
+    "jizo"
+   ],
+   "rule": "골목 모퉁이·담 곁. 빨간 턱받이와 모자를 쓴 돌 지장 + 작은 나무 사당.",
+   "pixelSha256": "2e3e8c6f94ae60e6568eab1caffa3971e7dbd5e2e3f745d8b8e6d1b1852e497c",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-jungle-gym",
+   "replaces": "jp-jungle-gym",
+   "type": "prop",
+   "name": "ジャングルジム 정글짐(신형)",
+   "en": "jungle gym",
+   "kind": "other",
+   "w": 3,
+   "h": 4,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "학교",
+    "놀이",
+    "정글짐"
+   ],
+   "words": [
+    "ジャングルジム 정글짐(신형)",
+    "jungle gym"
+   ],
+   "rule": "교정·공원 놀이 구역. 아래 두 줄(앞면) 막힘, 위 두 줄(윗면·뒤)은 뒤로 지나간다.",
+   "pixelSha256": "20b9b0b873c5bbf907242b531da88e68eb0f00e1b0669237199fbeba5f3585b2",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-keijiban",
+   "replaces": "jp-keijiban",
+   "type": "prop",
+   "name": "町内会 掲示板(신형)",
+   "en": "keijiban",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "게시판",
+    "町内会",
+    "생활"
+   ],
+   "words": [
+    "町内会 掲示板(신형)",
+    "keijiban"
+   ],
+   "rule": "골목 모퉁이·공원 입구·신사 앞. 다리 둘, 차양, 유리 안 종이.",
+   "pixelSha256": "e5dbbd5b2487387e7fb864cca0714467eddbccdf0d9cdec7a1b37321342504b0",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-lot-cabin",
+   "replaces": "jp-lot-cabin",
+   "type": "prop",
+   "name": "공사장 현장 사무소(조립식, 3×3)(신형)",
+   "en": "lot cabin",
+   "kind": "other",
+   "w": 3,
+   "h": 3,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "공사",
+    "사무소",
+    "빈터"
+   ],
+   "words": [
+    "공사장 현장 사무소(조립식, 3×3)(신형)",
+    "lot cabin"
+   ],
+   "rule": "공사 빈터 안쪽(뒤쪽). 문은 남쪽 아래 줄 가운데.",
+   "pixelSha256": "818d40d01f18256a83d4b3d7cdc2dd92763cb01745c759923e501e182eda3816",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-lot-clock",
+   "replaces": "jp-lot-clock",
+   "type": "prop",
+   "name": "광장 시계탑(돌 받침·기둥·네모 시계, 1×4)(신형)",
+   "en": "lot clock",
+   "kind": "other",
+   "w": 1,
+   "h": 4,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "시계",
+    "광장",
+    "역 앞"
+   ],
+   "words": [
+    "광장 시계탑(돌 받침·기둥·네모 시계, 1×4)(신형)",
+    "lot clock"
+   ],
+   "rule": "광장 한가운데·역 앞 로터리 섬. 글자 없는 둥근 시계판.",
+   "pixelSha256": "1900a2593f5ba0fd869a9836edf63abf17e19fed447f8c1db9c4b8443e8e2690",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-lot-planter",
+   "replaces": "jp-lot-planter",
+   "type": "prop",
+   "name": "광장 화단(콘크리트 틀·꽃, 2×2)(신형)",
+   "en": "lot planter",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "화단",
+    "광장",
+    "로터리"
+   ],
+   "words": [
+    "광장 화단(콘크리트 틀·꽃, 2×2)(신형)",
+    "lot planter"
+   ],
+   "rule": "광장·역 앞 로터리·보도 넓은 곳. 여럿을 한 칸 띄워 줄짓는다.",
+   "pixelSha256": "40ef8466e95252596da2f24ca7b2d57e8b7f304e726a3689578fbb1543c460b7",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-monohoshi",
+   "replaces": "jp-monohoshi",
+   "type": "prop",
+   "name": "物干し 빨래 장대(마당)(신형)",
+   "en": "monohoshi",
+   "kind": "other",
+   "w": 3,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "빨래",
+    "생활",
+    "주택가"
+   ],
+   "words": [
+    "物干し 빨래 장대(마당)(신형)",
+    "monohoshi"
+   ],
+   "rule": "집 앞마당이나 아파트 1층 앞. 양 끝 받침만 막힘.",
+   "pixelSha256": "4d48da510b4c95d9808405640e1ee4263e87f653869e0af3f3b3bc2bac85d77f",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-ninomiya",
+   "replaces": "jp-ninomiya",
+   "type": "prop",
+   "name": "二宮金次郎像(장작 지고 책 읽는 동상)(신형)",
+   "en": "ninomiya",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "학교",
+    "동상"
+   ],
+   "words": [
+    "二宮金次郎像(장작 지고 책 읽는 동상)(신형)",
+    "ninomiya"
+   ],
+   "rule": "교정 화단 곁·정문 안쪽. 막힘.",
+   "pixelSha256": "3301d27ff7ebffb8125b798b508d7ac9738bb6bf1b5dbd2700d21cc6d5c4a578",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-noboribou",
+   "replaces": "jp-noboribou",
+   "type": "prop",
+   "name": "登り棒 오르기 봉(봉 다섯·위 가로대)(신형)",
+   "en": "noboribou",
+   "kind": "other",
+   "w": 3,
+   "h": 3,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "학교",
+    "놀이",
+    "오르기 봉"
+   ],
+   "words": [
+    "登り棒 오르기 봉(봉 다섯·위 가로대)(신형)",
+    "noboribou"
+   ],
+   "rule": "교정 놀이 구역(철봉·운제 곁). 아래 줄(밑동) 막힘, 위 두 줄은 뒤로 지나간다.",
+   "pixelSha256": "7bb757993157275009904f5145668f5fd3db36ea65cd30835106bd1601a1aba3",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-prop-coin-p",
+   "replaces": "jp-prop-coin-p",
+   "type": "prop",
+   "name": "코인 파킹 표지(신형)",
+   "en": "prop coin p",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "jp-city",
+    "prop",
+    "코인 파킹 표지",
+    "coin_p"
+   ],
+   "words": [
+    "코인 파킹 표지(신형)",
+    "prop coin p"
+   ],
+   "rule": "바닥(보도·도로·잔디) 위에 키트 하나로 찍는다(낱칸으로 칠하지 않는다). 막힌 칸이 길을 막지 않는 자리에 둔다.",
+   "pixelSha256": "1f4aa4d75175871f76b83e008edcdbef43a0f61e1880a6d2cd2cd863b8815762",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-propane",
+   "replaces": "jp-propane",
+   "type": "prop",
+   "name": "プロパン 가스통 두 개(신형)",
+   "en": "propane",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "가스",
+    "생활",
+    "주택가"
+   ],
+   "words": [
+    "プロパン 가스통 두 개(신형)",
+    "propane"
+   ],
+   "rule": "도시가스가 없는 동네의 집 옆벽 앞(건물 키트 바로 아래 줄 옆 칸).",
+   "pixelSha256": "50cc6401865cbebba53d1985873e994bb58ca424cca51a1672153d3bc94fbb2c",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-rail-xing",
+   "replaces": "jp-rail-xing",
+   "type": "prop",
+   "name": "건널목 노면 판(1×4)(신형)",
+   "en": "rail xing",
+   "kind": "other",
+   "w": 1,
+   "h": 4,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "철도",
+    "건널목"
+   ],
+   "words": [
+    "건널목 노면 판(1×4)(신형)",
+    "rail xing"
+   ],
+   "rule": "선로 띠를 가로지르는 도로 폭 칸마다 선로 위에 덮어 찍는다.",
+   "pixelSha256": "2f285cfcb0cebcf4bc241d1b14da3cbb2d0677d6079cf930a501d30cc31977a9",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-road-sign-coin",
+   "replaces": "jp-road-sign-coin",
+   "type": "prop",
+   "name": "코인 파킹 표지(신형 2)",
+   "en": "road sign coin",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "표지",
+    "주차",
+    "키트"
+   ],
+   "words": [
+    "코인 파킹 표지(신형 2)",
+    "road sign coin"
+   ],
+   "rule": "길가 표지(1×2: 윗칸은 걸어 지나갈 수 있고 아래 기둥 받침은 막힌다). 보도 가장자리나 도로 모퉁이에 한 개씩 세운다.",
+   "pixelSha256": "903d68ee2d55a4cf5b2ff991c349f9d76b3ed82aae198da7d7cf14bcb15ce530",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-sat-dish",
+   "replaces": "jp-sat-dish",
+   "type": "prop",
+   "name": "위성 안테나(옥상 받침 위, 1×1)(신형)",
+   "en": "sat dish",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "옥상",
+    "안테나"
+   ],
+   "words": [
+    "위성 안테나(옥상 받침 위, 1×1)(신형)",
+    "sat dish"
+   ],
+   "rule": "옥상 칸 위에 하나.",
+   "pixelSha256": "371c2193c688981942159418e87be1f50b7d3aa25c320b3de19e5c593acfecb2",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-school-gate-l",
+   "replaces": "jp-school-gate-l",
+   "type": "prop",
+   "name": "正門 小学校 정문(높은 기둥·접힌 철문, 너비 4칸)(신형)",
+   "en": "school gate l",
+   "kind": "other",
+   "w": 8,
+   "h": 3,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "학교",
+    "정문"
+   ],
+   "words": [
+    "正門 小学校 정문(높은 기둥·접힌 철문, 너비 4칸)(신형)",
+    "school gate l"
+   ],
+   "rule": "학교 담(철망·블록 담)의 정문 자리. 가운데 네 칸(x 2~5)이 열린 문(진입로 폭 4칸과 맞춘다), 양 기둥·접힌 철문 칸은 막힘. 오른쪽 기둥에 세로 명판(글자 없음).",
+   "pixelSha256": "7e1e32cbf5a51870976f0e45836bd4621ee79289c3ca2e702732cffdd51b83b1",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     7,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-shiiku-goya",
+   "replaces": "jp-shiiku-goya",
+   "type": "prop",
+   "name": "飼育小屋 사육장(토끼)(신형)",
+   "en": "shiiku goya",
+   "kind": "other",
+   "w": 4,
+   "h": 3,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "학교",
+    "사육장",
+    "동물"
+   ],
+   "words": [
+    "飼育小屋 사육장(토끼)(신형)",
+    "shiiku goya"
+   ],
+   "rule": "교사 뒤·교정 구석. 지붕 줄은 뒤로 지나갈 수 있다. 막힘.",
+   "pixelSha256": "83fe45197c30bc8f2fc5558f5466e92dca731d61e4060be150475575f16a94fe",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-souko",
+   "replaces": "jp-souko",
+   "type": "prop",
+   "name": "体育倉庫 체육 창고(셔터)(신형)",
+   "en": "souko",
+   "kind": "other",
+   "w": 4,
+   "h": 3,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "학교",
+    "창고"
+   ],
+   "words": [
+    "体育倉庫 체육 창고(셔터)(신형)",
+    "souko"
+   ],
+   "rule": "운동장 모퉁이(체육관 곁). 지붕 줄(맨 위)은 뒤로 지나갈 수 있다. 셔터는 닫힘 — 실내 이동 이벤트를 두려면 셔터 아래 칸.",
+   "pixelSha256": "8161c76713fa8b1be0079dcdb124a3c1d36cd145572210e19ca9522bec2b4e25",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-subway-bench",
+   "replaces": "jp-subway-bench",
+   "type": "prop",
+   "name": "승강장 의자 4석(신형)",
+   "en": "subway bench",
+   "kind": "other",
+   "w": 3,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "지하철",
+    "승강장",
+    "의자"
+   ],
+   "words": [
+    "승강장 의자 4석(신형)",
+    "subway bench"
+   ],
+   "rule": "승강장 바닥, 기둥 사이에 놓는다. 점자 블록 위에는 놓지 않는다.",
+   "pixelSha256": "dc06c84e728e0f5524eac8d205313743ef28733484addb93b563b8b4fa7b2a01",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-subway-extinguisher",
+   "replaces": "jp-subway-extinguisher",
+   "type": "prop",
+   "name": "벽 소화기 상자(빨강)(신형)",
+   "en": "subway extinguisher",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "지하철",
+    "승강장",
+    "소화기",
+    "벽"
+   ],
+   "words": [
+    "벽 소화기 상자(빨강)(신형)",
+    "subway extinguisher"
+   ],
+   "rule": "벽에 붙는 장식(겹침 칸, 막힘 없음 — 밑의 벽이 이미 막는다). 승강장에서는 뒷벽(jp-subway-backwall 3줄)의 아래 두 줄(둘째·셋째)에 겹쳐 둔다. 아래 칸이 선로·바닥 줄로 내려오면 안 된다. 광고판·역 이름판 칸과 겹치지 않게 그 사이 빈 벽에.",
+   "pixelSha256": "999dc6a816273091f062a32b5dd9616d8827cc6ab52e469b264d1bb919b17220",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-subway-led",
+   "replaces": "jp-subway-led",
+   "type": "prop",
+   "name": "천장 매단 발차 안내 발광판",
+   "en": "subway led",
+   "kind": "other",
+   "w": 3,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "지하철",
+    "승강장",
+    "안내판",
+    "LED"
+   ],
+   "words": [
+    "천장 매단 발차 안내 발광판",
+    "subway led"
+   ],
+   "rule": "승강장 바닥 위 천장에 매단다. 겹침(별) 칸.",
+   "pixelSha256": "d1e9bca104961aaf22c9dc780eba23d72dd0b7302b205230eafe943252d7750e",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-subway-office",
+   "replaces": "jp-subway-office",
+   "type": "prop",
+   "name": "역무실 창구(신형)",
+   "en": "subway office",
+   "kind": "other",
+   "w": 4,
+   "h": 3,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "지하철",
+    "역",
+    "역무실",
+    "창구"
+   ],
+   "words": [
+    "역무실 창구(신형)",
+    "subway office"
+   ],
+   "rule": "개찰구 옆 벽 줄에 붙인다. 위 2줄은 벽을 품는다. 창구 앞 한 칸을 비운다.",
+   "pixelSha256": "05041f56a4a95c557a8d74dd6bb7fc68f2e44a6d696c21d9d3f40e1d6b69dfdc",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-subway-pillar",
+   "replaces": "jp-subway-pillar",
+   "type": "prop",
+   "name": "승강장 네모 타일 기둥(번호판)(신형)",
+   "en": "subway pillar",
+   "kind": "other",
+   "w": 1,
+   "h": 3,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "지하철",
+    "승강장",
+    "기둥"
+   ],
+   "words": [
+    "승강장 네모 타일 기둥(번호판)(신형)",
+    "subway pillar"
+   ],
+   "rule": "승강장 전용(번호판은 승강장 위치 번호). 맨 아래 칸만 막힌다. 점자 블록 줄보다 안쪽(선로 반대쪽)에 6~12칸 간격으로.",
+   "pixelSha256": "0cb98649ca0ad54d2911f0c2952afb7dd290197528c9d7501a75fc12c09c6f3e",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-subway-recycle",
+   "replaces": "jp-subway-recycle",
+   "type": "prop",
+   "name": "승강장 분별 쓰레기통 3칸(병·캔/페트/종이)(신형)",
+   "en": "subway recycle",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "지하철",
+    "승강장",
+    "쓰레기통",
+    "분리수거"
+   ],
+   "words": [
+    "승강장 분별 쓰레기통 3칸(병·캔/페트/종이)(신형)",
+    "subway recycle"
+   ],
+   "rule": "승강장 바닥, 기둥 옆이나 의자 끝에 붙여 놓는다. 아래 줄 2칸이 막힌다. 점자 블록 위·계단 입구 앞에는 놓지 않는다.",
+   "pixelSha256": "3dfd166c72ec0aa5bdb5c8516dafed6fd264d7f22ca00f9ab8c2085646c455de",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-subway-vending",
+   "replaces": "jp-subway-vending",
+   "type": "prop",
+   "name": "승강장 음료 자판기(신형)",
+   "en": "subway vending",
+   "kind": "other",
+   "w": 2,
+   "h": 3,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "지하철",
+    "승강장",
+    "자판기",
+    "음료"
+   ],
+   "words": [
+    "승강장 음료 자판기(신형)",
+    "subway vending"
+   ],
+   "rule": "승강장 바닥 기둥 사이에 홀로 세운다(뒷벽에 붙이지 않는다). 아래 줄 2칸이 막힌다. 앞(남쪽) 1칸은 비워 사람이 설 자리. 점자 블록 줄에서 1칸 이상 떨어진 안쪽.",
+   "pixelSha256": "daffd880d4d02d1bc31e3263b2f27387b9d321cd971d7591ccc7f56c819418ce",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-teaarai",
+   "replaces": "jp-teaarai",
+   "type": "prop",
+   "name": "手洗い場 수돗가(긴 개수대·수도꼭지 줄)(신형)",
+   "en": "teaarai",
+   "kind": "other",
+   "w": 4,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "학교",
+    "수돗가"
+   ],
+   "words": [
+    "手洗い場 수돗가(긴 개수대·수도꼭지 줄)(신형)",
+    "teaarai"
+   ],
+   "rule": "교사·운동장 사이, 정문 길 곁. 아래 줄 막힘(개수대), 윗줄은 뒤 배관이라 뒤로 지나간다.",
+   "pixelSha256": "c3c67bd4e3ee32f45a89359aaaeaacb7b8572e6ef3fff5227d8c6fa88da904cf",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-tetsubo",
+   "replaces": "jp-tetsubo",
+   "type": "prop",
+   "name": "鉄棒 철봉(높이 셋)(신형)",
+   "en": "tetsubo",
+   "kind": "other",
+   "w": 5,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "학교",
+    "철봉",
+    "체육"
+   ],
+   "words": [
+    "鉄棒 철봉(높이 셋)(신형)",
+    "tetsubo"
+   ],
+   "rule": "교정 가장자리(교사 앞·담 곁). 아래 줄 전부 막힘. 낮은 쪽이 왼쪽.",
+   "pixelSha256": "5b0e1ef4c94530dbb946119b6b97217ec8c97212e5d9b88720a0a4215f847234",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-tires",
+   "replaces": "jp-tires",
+   "type": "prop",
+   "name": "タイヤ跳び 반쯤 묻은 타이어 줄(신형)",
+   "en": "tires",
+   "kind": "other",
+   "w": 4,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "학교",
+    "놀이",
+    "타이어"
+   ],
+   "words": [
+    "タイヤ跳び 반쯤 묻은 타이어 줄(신형)",
+    "tires"
+   ],
+   "rule": "교정 가장자리. 막힘.",
+   "pixelSha256": "b66fec7ebfa3eb245a74f89a5bf75abad129d31dd090b6436b6d784b25172d75",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-train-car-a",
+   "replaces": "jp-train-car-a",
+   "type": "prop",
+   "name": "통근 열차 한 량 A(크림+청회색, 초록 줄, 4×3)(신형)",
+   "en": "train car a",
+   "kind": "other",
+   "w": 4,
+   "h": 3,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "철도",
+    "열차",
+    "탈것"
+   ],
+   "words": [
+    "통근 열차 한 량 A(크림+청회색, 초록 줄, 4×3)(신형)",
+    "train car a"
+   ],
+   "rule": "선로(jp-rail-h) 위에 4칸 단위로 이어 4량 편성(A B A B). 좌우 이음 화소가 이어진다.",
+   "pixelSha256": "c34d662a7811067de9af0651f4298e19917f9504e51c6c137d8c130511a526b2",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-train-car-b",
+   "replaces": "jp-train-car-b",
+   "type": "prop",
+   "name": "통근 열차 한 량 B(팬터그래프, 4×3)(신형)",
+   "en": "train car b",
+   "kind": "other",
+   "w": 4,
+   "h": 3,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "철도",
+    "열차",
+    "탈것"
+   ],
+   "words": [
+    "통근 열차 한 량 B(팬터그래프, 4×3)(신형)",
+    "train car b"
+   ],
+   "rule": "A 사이에 낀다.",
+   "pixelSha256": "272aa4f9719b059649fc6ae50a676fdc2022ee2cb0229099096501a496c2fde3",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-tram-ped-signal",
+   "replaces": "jp-tram-ped-signal",
+   "type": "prop",
+   "name": "보행자 신호기(신형)",
+   "en": "tram ped signal",
+   "kind": "other",
+   "w": 1,
+   "h": 3,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "신호기",
+    "보행자",
+    "횡단보도",
+    "정류장"
+   ],
+   "words": [
+    "보행자 신호기(신형)",
+    "tram ped signal"
+   ],
+   "rule": "횡단보도 끝 보도 칸에 둔다(밑동 칸 = 보도 맨 아랫행, 횡단보도 줄무늬 바로 옆). 일본식 네모 등 2개(위: 빨강 렌즈에 선 사람이 켜짐, 아래: 청록 렌즈에 걷는 사람이 꺼진 채 희미 — 차가 지나는 장면). 밑동 칸만 막힘. 횡단보도 양 끝 보도에 대각 한 쌍.",
+   "pixelSha256": "e16b6a03cd2ff24e1c47f3cfa2883f627fd759a402a49d2d3fc44d6b3a0e2274",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-tram-pole-c",
+   "replaces": "jp-tram-pole-c",
+   "type": "prop",
+   "name": "노면전차 센터 전주(복선 사이)(신형)",
+   "en": "tram pole c",
+   "kind": "other",
+   "w": 1,
+   "h": 8,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "노면전차",
+    "전주",
+    "가선",
+    "기둥",
+    "센터폴"
+   ],
+   "words": [
+    "노면전차 센터 전주(복선 사이)(신형)",
+    "tram pole c"
+   ],
+   "rule": "가운데 띠(동행 궤도와 서행 궤도 사이 3행: 동행 섬 2행 + 전주 행)의 아랫행에 밑동, 16~24칸 간격. 키트 윗행 = 동행 궤도 윗행 −3(동행 가선 행 −1), 밑동 칸 = 동행 궤도 윗행 +4. 위 팔은 동행 전차선(궤도 윗행 29px 위), 아래 팔은 서행 전차선 높이에 애자가 닿는다. 보도에는 세우지 않는다. 밑동 칸만 막힘.",
+   "pixelSha256": "dfa7a87a077b8a432cc7c13d8ff94890c26c5a3a5c26ed6c2e94231f654a9bbe",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     7
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-tram-rail-end",
+   "replaces": "jp-tram-rail-end",
+   "type": "prop",
+   "name": "노면전차 차막이(신형)",
+   "en": "tram rail end",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "노면전차",
+    "레일",
+    "종점",
+    "차막이"
+   ],
+   "words": [
+    "노면전차 차막이(신형)",
+    "tram rail end"
+   ],
+   "rule": "단선 종점 전용 — 복선 장면에는 쓰지 않는다. 종점 선로의 동쪽 끝에만 붙인다(왼쪽에서 레일이 들어온다). 오른쪽 열은 막힘. 이 키트 동쪽에는 그 선로를 더 깔지 않는다(다른 선로는 그대로 지나간다).",
+   "pixelSha256": "0028f7c6ebf8c3e5904e20d5dfd4f7d2c4e988d24893ef12bb005811136e503f",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-unte",
+   "replaces": "jp-unte",
+   "type": "prop",
+   "name": "雲梯 운제(구름사다리)(신형)",
+   "en": "unte",
+   "kind": "other",
+   "w": 5,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "학교",
+    "놀이",
+    "운제"
+   ],
+   "words": [
+    "雲梯 운제(구름사다리)(신형)",
+    "unte"
+   ],
+   "rule": "교정 놀이 구역. 양 끝 기둥 칸만 막힘(가운데 밑은 지나간다 — 사다리가 머리 위).",
+   "pixelSha256": "221bd7e555f7c478351d766f0a2a7507ae1e6e5cbf2ecbd9780d61f351b24f02",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-water-tank",
+   "replaces": "jp-water-tank",
+   "type": "prop",
+   "name": "옥상 급수탱크(원통 윗면, 1×2)(신형)",
+   "en": "water tank",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "옥상",
+    "탱크"
+   ],
+   "words": [
+    "옥상 급수탱크(원통 윗면, 1×2)(신형)",
+    "water tank"
+   ],
+   "rule": "옥상 칸 위에 하나.",
+   "pixelSha256": "99c8739f611989099609f4dfc8997e2ccdd9c2a606f0556e3012f88196ca85d2",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-ac-unit",
+   "replaces": "jp-in-ac-unit",
+   "type": "prop",
+   "name": "에어컨(신형)",
+   "en": "in ac unit",
+   "kind": "other",
+   "w": 2,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "벽걸이",
+    "에어컨",
+    "가전",
+    "エアコン"
+   ],
+   "words": [
+    "에어컨(신형)",
+    "in ac unit"
+   ],
+   "rule": "거실·방 벽면 윗줄",
+   "pixelSha256": "d0c675e14e4b43f8aded1a9c10cc19d09ae13b338ba17678a08a12de4ba7e751",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-bath-mat",
+   "replaces": "jp-in-bath-mat",
+   "type": "prop",
+   "name": "욕실 발매트(신형)",
+   "en": "in bath mat",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "decal",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "탈의실",
+    "욕실"
+   ],
+   "words": [
+    "욕실 발매트(신형)",
+    "in bath mat"
+   ],
+   "rule": "욕조 앞·탈의실 문 앞",
+   "pixelSha256": "d247dac7c8865e7a27c068d69f282a651a88be8b5e3e299686b2214cfae154c7",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28"
+  },
+  {
+   "id": "jp-c-in-bath-mirror",
+   "replaces": "jp-in-bath-mirror",
+   "type": "prop",
+   "name": "욕실 거울(신형)",
+   "en": "in bath mirror",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "욕실"
+   ],
+   "words": [
+    "욕실 거울(신형)",
+    "in bath mirror"
+   ],
+   "rule": "욕실 벽",
+   "pixelSha256": "532d7119bf8bad71af834435bb00190ffcca075aaca55d2e43914d79c9586d6d",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-bunk-bed",
+   "replaces": "jp-in-bunk-bed",
+   "type": "prop",
+   "name": "이층침대(신형)",
+   "en": "in bunk bed",
+   "kind": "other",
+   "w": 1,
+   "h": 4,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "아이방"
+   ],
+   "words": [
+    "이층침대(신형)",
+    "in bunk bed"
+   ],
+   "rule": "아이방 북쪽 벽 아래",
+   "pixelSha256": "ac32b2a0fc71584a8dc14f674d707f18215c87c8c830e05b9feb6aabe1daf548",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-calendar",
+   "replaces": "jp-in-calendar",
+   "type": "prop",
+   "name": "달력(신형)",
+   "en": "in calendar",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "벽걸이",
+    "달력",
+    "カレンダー"
+   ],
+   "words": [
+    "달력(신형)",
+    "in calendar"
+   ],
+   "rule": "벽면",
+   "pixelSha256": "7990a9f9f450fed04d7cbe4d8204d9eeb3c212da574e30da616c25586ae716bd",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-chair-dining",
+   "replaces": "jp-in-chair-dining-s",
+   "type": "prop",
+   "name": "식탁 나무 의자(남향)(신형)",
+   "en": "in chair dining",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp"
+   ],
+   "words": [
+    "식탁 나무 의자(남향)(신형)",
+    "in chair dining"
+   ],
+   "rule": "일본 도시 실내·거리 바닥에 배치한다.",
+   "pixelSha256": "5c6a3beacd33dafee4b45df5fcfed5fa754686507e342102402407edf46cb939",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-closet-doors",
+   "replaces": "jp-in-closet-doors",
+   "type": "prop",
+   "name": "붙박이장 문(신형)",
+   "en": "in closet doors",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "침실",
+    "아이방"
+   ],
+   "words": [
+    "붙박이장 문(신형)",
+    "in closet doors"
+   ],
+   "rule": "침실 벽면(옷장 자리)",
+   "pixelSha256": "3696d28ebb7972acac38f0329a5da771a6e08ad851fdcce087f50b97d1e05734",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-cupboard",
+   "replaces": "jp-in-cupboard",
+   "type": "prop",
+   "name": "식기장(신형)",
+   "en": "in cupboard",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "부엌",
+    "다이닝"
+   ],
+   "words": [
+    "식기장(신형)",
+    "in cupboard"
+   ],
+   "rule": "북쪽 벽면 아래, 냉장고 옆이나 식탁 쪽 벽",
+   "pixelSha256": "67816dd9cdad601968daf6990764147a074699cad9315d602746e5dc6b9d0fc4",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-curtain-window",
+   "replaces": "jp-in-curtain-window",
+   "type": "prop",
+   "name": "두꺼운 커튼 창(신형)",
+   "en": "in curtain window",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "창",
+    "커튼",
+    "침실",
+    "거실",
+    "カーテン"
+   ],
+   "words": [
+    "두꺼운 커튼 창(신형)",
+    "in curtain window"
+   ],
+   "rule": "침실·거실 벽면",
+   "pixelSha256": "1cd70e5761b782653f9e5d573d0a0579113657714f0eb096132b1896fc796d3d",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-cv-autodoor",
+   "replaces": "jp-in-cv-autodoor",
+   "type": "prop",
+   "name": "자동문 문턱(신형)",
+   "en": "in cv autodoor",
+   "kind": "other",
+   "w": 2,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "편의점",
+    "슈퍼",
+    "입구",
+    "문"
+   ],
+   "words": [
+    "자동문 문턱(신형)",
+    "in cv autodoor"
+   ],
+   "rule": "맨 아래 줄 출입구 틈 두 칸",
+   "pixelSha256": "dc08e0e47b65213692ef23a397444f4c6e0c9d7ca5e8a2f2b24107ae101ed339",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-cv-basket-stack",
+   "replaces": "jp-in-cv-basket-stack",
+   "type": "prop",
+   "name": "바구니 보관 스탠드(신형)",
+   "en": "in cv basket stack",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "슈퍼",
+    "바구니",
+    "입구"
+   ],
+   "words": [
+    "바구니 보관 스탠드(신형)",
+    "in cv basket stack"
+   ],
+   "rule": "카트 보관대 옆, 자동문 안쪽",
+   "pixelSha256": "ded11ef2f9e915084d4f3c47d3b6cc70bcfb32aa13cce548a6790b16103a50e9",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-cv-copier",
+   "replaces": "jp-in-cv-copier",
+   "type": "prop",
+   "name": "복합 복사기(신형)",
+   "en": "in cv copier",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "편의점",
+    "복사기",
+    "설비"
+   ],
+   "words": [
+    "복합 복사기(신형)",
+    "in cv copier"
+   ],
+   "rule": "입구 안쪽 벽 곁, ATM 옆",
+   "pixelSha256": "f860c7b3a7a80a7e18b01eca9fd10f8e4e3c77cde43cb0c939dea05d77a9cd16",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-cv-counter",
+   "replaces": "jp-in-cv-counter",
+   "type": "prop",
+   "name": "카운터 몸통(신형)",
+   "en": "in cv counter",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "편의점",
+    "카운터"
+   ],
+   "words": [
+    "카운터 몸통(신형)",
+    "in cv counter"
+   ],
+   "rule": "출입구 가까이 가로로 이어서",
+   "pixelSha256": "85c1bd05e2326a49eb6a43042a4210022201ea2faf7b3f82a1bf5a3b4f37363c",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-cv-freezer",
+   "replaces": "jp-in-cv-freezer",
+   "type": "prop",
+   "name": "아이스크림 냉동고(신형)",
+   "en": "in cv freezer",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "편의점",
+    "아이스크림",
+    "냉동"
+   ],
+   "words": [
+    "아이스크림 냉동고(신형)",
+    "in cv freezer"
+   ],
+   "rule": "매장 구석 또는 곤돌라 줄 끝",
+   "pixelSha256": "441b94aa2febcc04f05a7ae5f00804170d79053fb22e36f4a22387d454c48635",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-cv-magazine",
+   "replaces": "jp-in-cv-magazine",
+   "type": "prop",
+   "name": "잡지 진열대(신형)",
+   "en": "in cv magazine",
+   "kind": "other",
+   "w": 2,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "편의점",
+    "잡지",
+    "창가"
+   ],
+   "words": [
+    "잡지 진열대(신형)",
+    "in cv magazine"
+   ],
+   "rule": "입구 옆 유리창 아래 벽면",
+   "pixelSha256": "9889e191d3200d780814b94c242862a3981768cae8950701d8c1fce37e73db44",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-desk-chair",
+   "replaces": "jp-in-desk-chair-s",
+   "type": "prop",
+   "name": "책상 회전 의자(남향)(신형)",
+   "en": "in desk chair",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp"
+   ],
+   "words": [
+    "책상 회전 의자(남향)(신형)",
+    "in desk chair"
+   ],
+   "rule": "일본 도시 실내·거리 바닥에 배치한다.",
+   "pixelSha256": "7f538d61d317949d4300c43bad240cacfbbf415ec7b412e67ac4b9a881aee5f6",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-door-side-sliding",
+   "replaces": "jp-in-door-side-sliding",
+   "type": "prop",
+   "name": "미닫이 옆문(열림)(신형)",
+   "en": "in door side sliding",
+   "kind": "other",
+   "w": 1,
+   "h": 3,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "문",
+    "욕실",
+    "탈의실",
+    "화실",
+    "미닫이"
+   ],
+   "words": [
+    "미닫이 옆문(열림)(신형)",
+    "in door side sliding"
+   ],
+   "rule": "세로 칸막이 3줄 틈의 통로 칸(셋째 줄)",
+   "pixelSha256": "f7023a5eef72e29971e7b2b883183f3d4f1511f9e8dacb8c0d550d0d3e32a3f6",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-door-side-western",
+   "replaces": "jp-in-door-side-western",
+   "type": "prop",
+   "name": "옆문(열림)(신형)",
+   "en": "in door side western",
+   "kind": "other",
+   "w": 1,
+   "h": 3,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "문",
+    "방",
+    "복도",
+    "탈의실",
+    "거실"
+   ],
+   "words": [
+    "옆문(열림)(신형)",
+    "in door side western"
+   ],
+   "rule": "세로 칸막이 3줄 틈의 통로 칸(셋째 줄)",
+   "pixelSha256": "aa5392b57a78fd8e9e1c23e2472890c53d0762e49bbdfacdf4e2913557cce5b4",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-fd-chair",
+   "replaces": "jp-in-fd-chair-s",
+   "type": "prop",
+   "name": "패스트푸드 의자(남향)(신형)",
+   "en": "in fd chair",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp"
+   ],
+   "words": [
+    "패스트푸드 의자(남향)(신형)",
+    "in fd chair"
+   ],
+   "rule": "일본 도시 실내·거리 바닥에 배치한다.",
+   "pixelSha256": "cbd43377c6b77b787469f9f00108fee6005a7c9c08301acee862336d0d26ee60",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-fd-cutting-block",
+   "replaces": "jp-in-fd-cutting-block",
+   "type": "prop",
+   "name": "초밥 도마(신형)",
+   "en": "in fd cutting block",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "초밥",
+    "주방"
+   ],
+   "words": [
+    "초밥 도마(신형)",
+    "in fd cutting block"
+   ],
+   "rule": "초밥집 동쪽 벽 곁 세로 주방 줄 끝 — 카운터 쪽을 본다(도마).",
+   "pixelSha256": "da35e5d7dfba272f45f3d9f3297ee93f551b5ce5294883bbb5d7b3bc825fa963",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-fd-fryer",
+   "replaces": "jp-in-fd-fryer",
+   "type": "prop",
+   "name": "튀김기(신형)",
+   "en": "in fd fryer",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "주방",
+    "튀김"
+   ],
+   "words": [
+    "튀김기(신형)",
+    "in fd fryer"
+   ],
+   "rule": "주방 북쪽 벽 줄, 조리대 옆(튀김).",
+   "pixelSha256": "acc78dbd7093036cf1236b46bb04c9dddc9586763a19e1236d0ae6f0f59c9db1",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-fd-grill-range",
+   "replaces": "jp-in-fd-grill-range",
+   "type": "prop",
+   "name": "초밥집 화구(신형)",
+   "en": "in fd grill range",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "초밥",
+    "주방"
+   ],
+   "words": [
+    "초밥집 화구(신형)",
+    "in fd grill range"
+   ],
+   "rule": "초밥집 동쪽 벽 곁 세로 주방 줄 — 밥통·도마와 같은 열(국·계란말이).",
+   "pixelSha256": "0224807fd16cad3c114cf9e4edff451955a4576491ee3f57c2104ec092e2aa65",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-fd-kutsunugi",
+   "replaces": "jp-in-fd-kutsunugi",
+   "type": "prop",
+   "name": "신발 벗는 디딤돌(2×1)(신형)",
+   "en": "in fd kutsunugi",
+   "kind": "other",
+   "w": 2,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "이자카야",
+    "신발",
+    "현관"
+   ],
+   "words": [
+    "신발 벗는 디딤돌(2×1)(신형)",
+    "in fd kutsunugi"
+   ],
+   "rule": "자시키 단 바로 남쪽 앞 바닥의 디딤돌(2×1, 신발 한 켤레 포함) — 좌탁 앞 두 칸에.",
+   "pixelSha256": "59047c33f3ea758b9f2e7fc8af1201fbd7e1ff06b21beacad2b11a62fdf00a91",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-fd-prep",
+   "replaces": "jp-in-fd-prep",
+   "type": "prop",
+   "name": "조리 작업대(신형)",
+   "en": "in fd prep",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "주방",
+    "작업대"
+   ],
+   "words": [
+    "조리 작업대(신형)",
+    "in fd prep"
+   ],
+   "rule": "주방 북쪽 벽 첫 바닥 줄 — 개수대·화구와 한 줄로 붙인다(카운터 안쪽, 손님이 못 들어오는 쪽).",
+   "pixelSha256": "5ee9f00616e2c52476fd6639684066f634d42f04991f38ed3f295fefa4e44f7c",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-fd-rice-tub",
+   "replaces": "jp-in-fd-rice-tub",
+   "type": "prop",
+   "name": "초밥 밥통(신형)",
+   "en": "in fd rice tub",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "초밥",
+    "주방"
+   ],
+   "words": [
+    "초밥 밥통(신형)",
+    "in fd rice tub"
+   ],
+   "rule": "초밥집 동쪽 벽 곁 세로 주방 줄(냉장고 아래 칸부터 아래로) — 도마·화구와 한 줄로 쌓는다.",
+   "pixelSha256": "87eb00930984047ea9da6c65bcaaa4de6589e45b43801eb1bd13e912eb06eaab",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-fd-sink",
+   "replaces": "jp-in-fd-sink",
+   "type": "prop",
+   "name": "조리 싱크(신형)",
+   "en": "in fd sink",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "주방",
+    "싱크"
+   ],
+   "words": [
+    "조리 싱크(신형)",
+    "in fd sink"
+   ],
+   "rule": "주방 북쪽 벽 첫 바닥 줄, 조리대 옆.",
+   "pixelSha256": "0a18e89c7bfec2240343e061fac9e73fb54fd66ae230091b401788307d49cc99",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-fr-booth",
+   "replaces": "jp-in-fr-booth-s",
+   "type": "prop",
+   "name": "패밀리레스토랑 부스 소파(남향)(신형)",
+   "en": "in fr booth",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp"
+   ],
+   "words": [
+    "패밀리레스토랑 부스 소파(남향)(신형)",
+    "in fr booth"
+   ],
+   "rule": "일본 도시 실내·거리 바닥에 배치한다.",
+   "pixelSha256": "7fe8d8427296eea80b2a8a55d09d86a195b9ffb4b59567d4b329d7861fda7b35",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-fr-rice-jar",
+   "replaces": "jp-in-fr-rice-jar",
+   "type": "prop",
+   "name": "밥 보온통(신형)",
+   "en": "in fr rice jar",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "규동",
+    "주방",
+    "밥"
+   ],
+   "words": [
+    "밥 보온통(신형)",
+    "in fr rice jar"
+   ],
+   "rule": "규동집 주방 북쪽 벽 줄, 소고기 냄비대 옆.",
+   "pixelSha256": "f49c19bd69ff44005d967dd2031351003373466a92cf8ae84502584eb348e76e",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-fr-waiting-bench",
+   "replaces": "jp-in-fr-waiting-bench",
+   "type": "prop",
+   "name": "대기 의자(신형)",
+   "en": "in fr waiting bench",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "패밀리 레스토랑",
+    "대기",
+    "입구",
+    "의자"
+   ],
+   "words": [
+    "대기 의자(신형)",
+    "in fr waiting bench"
+   ],
+   "rule": "입구 안쪽 벽을 따라(계산대 맞은편), 출입구 칸을 막지 않게.",
+   "pixelSha256": "8066d93397410ee264ce2ceacaadf5b22bc241b0023f58eb26d2b3df1718d9c3",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-futon-folded",
+   "replaces": "jp-in-futon-folded",
+   "type": "prop",
+   "name": "갠 이불(신형)",
+   "en": "in futon folded",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "화실",
+    "침실"
+   ],
+   "words": [
+    "갠 이불(신형)",
+    "in futon folded"
+   ],
+   "rule": "방 한쪽 구석이나 오시이레 곁",
+   "pixelSha256": "477cacd40cbe04d5d7785fe03da7a14b06d3adcf4169bb8e49954f428bf9f865",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-gy-bench",
+   "replaces": "jp-in-gy-bench",
+   "type": "prop",
+   "name": "체육관 긴 의자(신형)",
+   "en": "in gy bench",
+   "kind": "other",
+   "w": 2,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "체육관"
+   ],
+   "words": [
+    "체육관 긴 의자(신형)",
+    "in gy bench"
+   ],
+   "rule": "코트 바깥 벽 곁",
+   "pixelSha256": "6f0f9eea4d3a7b92c3775c7e9eac386200f4826d4057db8a77a0e8a9b2bde301",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-gy-blocks-mat",
+   "replaces": "jp-in-gy-blocks-mat",
+   "type": "prop",
+   "name": "놀이 매트(퍼즐)(신형)",
+   "en": "in gy blocks mat",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "decal",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "유치원",
+    "놀이방"
+   ],
+   "words": [
+    "놀이 매트(퍼즐)(신형)",
+    "in gy blocks mat"
+   ],
+   "rule": "놀이방 빈 바닥 한가운데",
+   "pixelSha256": "57c4cafa58844f80d3ebf8e891157a19807df2283606718c09aafb1e6971158f",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28"
+  },
+  {
+   "id": "jp-c-in-gy-clock-cage",
+   "replaces": "jp-in-gy-clock-cage",
+   "type": "prop",
+   "name": "망 씌운 벽시계(신형)",
+   "en": "in gy clock cage",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "체육관"
+   ],
+   "words": [
+    "망 씌운 벽시계(신형)",
+    "in gy clock cage"
+   ],
+   "rule": "체육관 벽면 윗줄(공이 맞지 않게 철망 덮개)",
+   "pixelSha256": "ee7e2a4636faf8a239da321cb27407dc0aa07ec43fa39897b37313e57ca1985d",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-gy-kid-chair",
+   "replaces": "jp-in-gy-kid-chair-s",
+   "type": "prop",
+   "name": "어린이집 유아 의자(남향)(신형)",
+   "en": "in gy kid chair",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp"
+   ],
+   "words": [
+    "어린이집 유아 의자(남향)(신형)",
+    "in gy kid chair"
+   ],
+   "rule": "일본 도시 실내·거리 바닥에 배치한다.",
+   "pixelSha256": "9058250b0e4eb7b25671855c192037588bec7bd2c6d8d60f4dcede3256aaf774",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-gy-kids-sink",
+   "replaces": "jp-in-gy-kids-sink",
+   "type": "prop",
+   "name": "아이 세면대(낮은 줄)(신형)",
+   "en": "in gy kids sink",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "유치원",
+    "세면"
+   ],
+   "words": [
+    "아이 세면대(낮은 줄)(신형)",
+    "in gy kids sink"
+   ],
+   "rule": "세면·화장실 북쪽 벽 바로 아래 첫 바닥 줄",
+   "pixelSha256": "12c3c6029f53ea9a2cde86459303010a6e9a7d501c838199dd02b60334e041a6",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-gy-mat-stack",
+   "replaces": "jp-in-gy-mat-stack",
+   "type": "prop",
+   "name": "쌓은 체육 매트(신형)",
+   "en": "in gy mat stack",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "decal",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "체육관",
+    "창고"
+   ],
+   "words": [
+    "쌓은 체육 매트(신형)",
+    "in gy mat stack"
+   ],
+   "rule": "체육 창고 벽 곁",
+   "pixelSha256": "73c5b602957f16dae15e9e3f0cc22bfaf2a3b7b6190ca29fb362808032d5e374",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28"
+  },
+  {
+   "id": "jp-c-in-gy-mat",
+   "replaces": "jp-in-gy-mat",
+   "type": "prop",
+   "name": "체육 매트(깐 것)(신형)",
+   "en": "in gy mat",
+   "kind": "other",
+   "w": 2,
+   "h": 1,
+   "place": "decal",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "체육관"
+   ],
+   "words": [
+    "체육 매트(깐 것)(신형)",
+    "in gy mat"
+   ],
+   "rule": "코트 가장자리·무대 앞 빈 바닥",
+   "pixelSha256": "1fa06b0bb4482ec7222a779b616b68c29afa56d21ebfadd52833a15b60a833c1",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28"
+  },
+  {
+   "id": "jp-c-in-gy-nap-futon",
+   "replaces": "jp-in-gy-nap-futon",
+   "type": "prop",
+   "name": "낮잠 이불(아이)(신형)",
+   "en": "in gy nap futon",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "유치원",
+    "낮잠"
+   ],
+   "words": [
+    "낮잠 이불(아이)(신형)",
+    "in gy nap futon"
+   ],
+   "rule": "낮잠 방 바닥에 줄지어",
+   "pixelSha256": "ffe8c9f1cd26e25be5a6436c118bd40bc822d683caa5adbe91802a7f2b166a11",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-gy-picture-books",
+   "replaces": "jp-in-gy-picture-books",
+   "type": "prop",
+   "name": "그림책 낮은 선반(신형)",
+   "en": "in gy picture books",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "유치원",
+    "놀이방",
+    "도서"
+   ],
+   "words": [
+    "그림책 낮은 선반(신형)",
+    "in gy picture books"
+   ],
+   "rule": "놀이방 북쪽 벽 바로 아래 첫 바닥 줄",
+   "pixelSha256": "891c8d02be72ff3e438026bb9727069f8bbd1d6a5f297bd1a4a46004cf7972f8",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-gy-pipe-chair",
+   "replaces": "jp-in-gy-pipe-chair",
+   "type": "prop",
+   "name": "접이 의자 수레(신형)",
+   "en": "in gy pipe chair",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "체육관",
+    "창고"
+   ],
+   "words": [
+    "접이 의자 수레(신형)",
+    "in gy pipe chair"
+   ],
+   "rule": "체육 창고·무대 옆",
+   "pixelSha256": "cdb9a804440367ee1f74d42200f83355e8f4da1c6a6a26fa88845d373196a2ba",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-gy-stage-steps",
+   "replaces": "jp-in-gy-stage-steps",
+   "type": "prop",
+   "name": "무대 계단(3단)(신형)",
+   "en": "in gy stage steps",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "체육관",
+    "강당",
+    "무대"
+   ],
+   "words": [
+    "무대 계단(3단)(신형)",
+    "in gy stage steps"
+   ],
+   "rule": "무대(gy-stage) 바로 남쪽, 무대 가장자리",
+   "pixelSha256": "8633d0b5e412f0c1d7fba2ad818f6c12270f4747831d2deaf934ec75e226abd0",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-gy-toy-box",
+   "replaces": "jp-in-gy-toy-box",
+   "type": "prop",
+   "name": "장난감 상자(신형)",
+   "en": "in gy toy box",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "유치원",
+    "놀이방"
+   ],
+   "words": [
+    "장난감 상자(신형)",
+    "in gy toy box"
+   ],
+   "rule": "놀이방 구석·매트 곁",
+   "pixelSha256": "fce7dd1149faf36968f0836688df838067f29be6af92ce3e6dc03595faeb07c3",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-h2-bed-side",
+   "replaces": "jp-in-h2-bed-side",
+   "type": "prop",
+   "name": "침대 옆 수납(신형)",
+   "en": "in h2 bed side",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "맨션",
+    "침실",
+    "수납"
+   ],
+   "words": [
+    "침대 옆 수납(신형)",
+    "in h2 bed side"
+   ],
+   "rule": "침대 머리 옆",
+   "pixelSha256": "2a54c2e7cfb2df72b320f75bb1d0d3d1f69e4f71b3938014ef166c2b3a9888d7",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-h2-cardboard",
+   "replaces": "jp-in-h2-cardboard",
+   "type": "prop",
+   "name": "쌓아 둔 박스(신형)",
+   "en": "in h2 cardboard",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "박스",
+    "짐",
+    "목조아파트"
+   ],
+   "words": [
+    "쌓아 둔 박스(신형)",
+    "in h2 cardboard"
+   ],
+   "rule": "목조 아파트 구석",
+   "pixelSha256": "90562d29fcc189f097c70abe2967bff40731a618b9db5da1d2e1f5b18087c45f",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-h2-futon-dry",
+   "replaces": "jp-in-h2-futon-dry",
+   "type": "prop",
+   "name": "창가에 넌 이불(신형)",
+   "en": "in h2 futon dry",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "목조아파트",
+    "이불",
+    "창"
+   ],
+   "words": [
+    "창가에 넌 이불(신형)",
+    "in h2 futon dry"
+   ],
+   "rule": "창 아래 벽면(목조 아파트)",
+   "pixelSha256": "f674504737eb15c371dc2b8e770cabcb44cdd9c3322f00d8c7842a39f205c6da",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-h2-hanger-rail",
+   "replaces": "jp-in-h2-hanger-rail",
+   "type": "prop",
+   "name": "옷 걸린 행거(신형)",
+   "en": "in h2 hanger rail",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "목조아파트",
+    "행거",
+    "옷"
+   ],
+   "words": [
+    "옷 걸린 행거(신형)",
+    "in h2 hanger rail"
+   ],
+   "rule": "목조 아파트 벽쪽",
+   "pixelSha256": "165b6762e714415ba5562d65b8d985c53dad44b5ee77d646b9d43b102afc1303",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-h2-old-fridge",
+   "replaces": "jp-in-h2-old-fridge",
+   "type": "prop",
+   "name": "작은 2도어 냉장고(신형)",
+   "en": "in h2 old fridge",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "목조아파트",
+    "냉장고",
+    "부엌"
+   ],
+   "words": [
+    "작은 2도어 냉장고(신형)",
+    "in h2 old fridge"
+   ],
+   "rule": "목조 아파트 부엌 옆",
+   "pixelSha256": "3c141b0fa1f6479ef1e4078513b6293e256620821431b5b19a10f88bab296545",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-h2-sash-door",
+   "replaces": "jp-in-h2-sash-door",
+   "type": "prop",
+   "name": "베란다 유리 미닫이 문턱(신형)",
+   "en": "in h2 sash door",
+   "kind": "other",
+   "w": 2,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "베란다",
+    "미닫이",
+    "문턱",
+    "유리"
+   ],
+   "words": [
+    "베란다 유리 미닫이 문턱(신형)",
+    "in h2 sash door"
+   ],
+   "rule": "실내와 베란다 사이 칸막이 틈",
+   "pixelSha256": "22e68d9adf894df48ba7fdb74104c1c2c08732dc7143325bd027c2056e4533f3",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-h2-shoe-closet",
+   "replaces": "jp-in-h2-shoe-closet",
+   "type": "prop",
+   "name": "신발장(맨션 키 큰)(신형)",
+   "en": "in h2 shoe closet",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "맨션",
+    "현관",
+    "신발장",
+    "수납"
+   ],
+   "words": [
+    "신발장(맨션 키 큰)(신형)",
+    "in h2 shoe closet"
+   ],
+   "rule": "맨션 현관 옆 벽",
+   "pixelSha256": "5381db23136aa4b0f241ae005e996a68c9af59a64a8f6d871e49ae6b5adce26c",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-ht-lobby-sofa",
+   "replaces": "jp-in-ht-lobby-sofa-s",
+   "type": "prop",
+   "name": "호텔 로비 소파(남향)(신형)",
+   "en": "in ht lobby sofa",
+   "kind": "other",
+   "w": 1,
+   "h": 3,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp"
+   ],
+   "words": [
+    "호텔 로비 소파(남향)(신형)",
+    "in ht lobby sofa"
+   ],
+   "rule": "일본 도시 실내·거리 바닥에 배치한다.",
+   "pixelSha256": "aca947d8f6e37443dea4417181085364aae9937273da2ed5f1ad30c2f349c711",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-ht-ryokan-front",
+   "replaces": "jp-in-ht-ryokan-front",
+   "type": "prop",
+   "name": "료칸 나무 접수대(신형)",
+   "en": "in ht ryokan front",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "료칸",
+    "旅館",
+    "여관",
+    "숙박",
+    "온천"
+   ],
+   "words": [
+    "료칸 나무 접수대(신형)",
+    "in ht ryokan front"
+   ],
+   "rule": "현관 마루 곁 접수 자리에 가로로 이어 붙인다. 직원은 북쪽, 손님은 남쪽 두 줄. 줄 끝 한 칸은 직원 틈.",
+   "pixelSha256": "849815e475845d18216454666e1e53a1d7065dc0e14417aa0d246ca42385ee7b",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-ht-unit-bath-door",
+   "replaces": "jp-in-ht-unit-bath-door",
+   "type": "prop",
+   "name": "유닛 배스 문(신형)",
+   "en": "in ht unit bath door",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "비즈니스 호텔",
+    "호텔",
+    "ホテル",
+    "ビジネスホテル",
+    "여관"
+   ],
+   "words": [
+    "유닛 배스 문(신형)",
+    "in ht unit bath door"
+   ],
+   "rule": "객실 북쪽 벽면 윗줄, 앞 바닥 한 칸은 비운다(들어가지 않는 문 — 조사 이벤트 자리)",
+   "pixelSha256": "99ef3da27c8f6fb2c7ceda890bab160c3d777e1dae9e4b0b45b6ad1c8cba4d82",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-intercom",
+   "replaces": "jp-in-intercom",
+   "type": "prop",
+   "name": "인터폰(신형)",
+   "en": "in intercom",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "벽걸이",
+    "인터폰",
+    "インターホン"
+   ],
+   "words": [
+    "인터폰(신형)",
+    "in intercom"
+   ],
+   "rule": "현관 문 옆 벽면",
+   "pixelSha256": "e1f8d8fceb59c20382199e858770eeb756b97fb92cd8aedfde18bdd92bb84777",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-kotatsu",
+   "replaces": "jp-in-kotatsu",
+   "type": "prop",
+   "name": "고타쓰(신형)",
+   "en": "in kotatsu",
+   "kind": "other",
+   "w": 2,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "화실",
+    "거실",
+    "겨울"
+   ],
+   "words": [
+    "고타쓰(신형)",
+    "in kotatsu"
+   ],
+   "rule": "화실 한가운데, 방석 4장이 둘러 놓인다",
+   "pixelSha256": "7acbe3847a371faa85d35bdcea52840529d6827b7a1dd6d4f7822843b68e811d",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-kr-drink-bar",
+   "replaces": "jp-in-kr-drink-bar",
+   "type": "prop",
+   "name": "드링크 바(신형)",
+   "en": "in kr drink bar",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "노래방",
+    "カラオケ",
+    "드링크 바",
+    "음료",
+    "만화 카페"
+   ],
+   "words": [
+    "드링크 바(신형)",
+    "in kr drink bar"
+   ],
+   "rule": "로비·복도 끝의 북쪽 벽 바로 아래(손님이 앞에 서는 자리 한 줄을 비운다)",
+   "pixelSha256": "d250523cf1757a64370f53842c4869b890f744ed2adaf8ae504ef8a08e982076",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-kr-front",
+   "replaces": "jp-in-kr-front",
+   "type": "prop",
+   "name": "노래방 프런트 카운터(신형)",
+   "en": "in kr front",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "노래방",
+    "カラオケ",
+    "프런트",
+    "카운터",
+    "접수"
+   ],
+   "words": [
+    "노래방 프런트 카운터(신형)",
+    "in kr front"
+   ],
+   "rule": "입구 안쪽 — 가로로 이어 붙여 직원 쪽(북)과 손님 쪽(남)을 가른다. 줄 끝 한 칸은 직원 길로 비운다",
+   "pixelSha256": "721790543f5f8ded9b5424f3f11d121620c80b81a9687a577742f56d2f671527",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-kr-ice-cream",
+   "replaces": "jp-in-kr-ice-cream",
+   "type": "prop",
+   "name": "소프트아이스크림 기계(신형)",
+   "en": "in kr ice cream",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "만화 카페",
+    "漫画喫茶",
+    "넷카페",
+    "드링크 바",
+    "아이스크림"
+   ],
+   "words": [
+    "소프트아이스크림 기계(신형)",
+    "in kr ice cream"
+   ],
+   "rule": "드링크 바 옆, 북쪽 벽 바로 아래",
+   "pixelSha256": "72084dabda73832cba3ecb1b3f2e098070ec75949cd2d9447b3c960bfc17fcc4",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-kr-sofa",
+   "replaces": "jp-in-kr-sofa-s",
+   "type": "prop",
+   "name": "노래방 부스 소파(남향)(신형)",
+   "en": "in kr sofa",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp"
+   ],
+   "words": [
+    "노래방 부스 소파(남향)(신형)",
+    "in kr sofa"
+   ],
+   "rule": "일본 도시 실내·거리 바닥에 배치한다.",
+   "pixelSha256": "a593aa99a008417069b8d55b8adaf6c7302bdd9dcf9c7eeb4669ddf79b15a8b1",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-low-table",
+   "replaces": "jp-in-low-table",
+   "type": "prop",
+   "name": "좌탁(신형)",
+   "en": "in low table",
+   "kind": "other",
+   "w": 2,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "거실"
+   ],
+   "words": [
+    "좌탁(신형)",
+    "in low table"
+   ],
+   "rule": "소파와 TV보드 사이",
+   "pixelSha256": "9c2df627e574bdab07e55c3dfb7bdb4ee6f0862b18a4abbf193c53ab5dd09e32",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-mirror-stand",
+   "replaces": "jp-in-mirror-stand",
+   "type": "prop",
+   "name": "스탠드 거울(신형)",
+   "en": "in mirror stand",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "침실",
+    "아이방"
+   ],
+   "words": [
+    "스탠드 거울(신형)",
+    "in mirror stand"
+   ],
+   "rule": "옷장·서랍장 옆",
+   "pixelSha256": "eba375787146509e29e8edf2b2ed262641949da349f32a952ccdd692636f6421",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-ml-concession-counter",
+   "replaces": "jp-in-ml-concession-counter",
+   "type": "prop",
+   "name": "매점 카운터(과자 진열)(신형)",
+   "en": "in ml concession counter",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "영화관",
+    "映画館",
+    "극장",
+    "시네마",
+    "매점"
+   ],
+   "words": [
+    "매점 카운터(과자 진열)(신형)",
+    "in ml concession counter"
+   ],
+   "rule": "매점 뒤 설비(ml-concession) 앞 한 줄 띄우고 가로로 이어 붙임, 앞 손님 자리 두 줄, 줄 끝 한 칸은 직원 틈",
+   "pixelSha256": "d5cbed1ff3456bbb89a174971ea4a7445ffd48e04762b30118dfe9d1addfc909",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-ml-gadget-table",
+   "replaces": "jp-in-ml-gadget-table",
+   "type": "prop",
+   "name": "휴대폰·태블릿 체험대(신형)",
+   "en": "in ml gadget table",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "쇼핑몰",
+    "ショッピングモール",
+    "몰",
+    "전자 매장",
+    "휴대폰"
+   ],
+   "words": [
+    "휴대폰·태블릿 체험대(신형)",
+    "in ml gadget table"
+   ],
+   "rule": "전자 매장 가운데 — 둘레 1칸 이상 비워 손님이 만진다",
+   "pixelSha256": "c9785b921b65573a538e9b5d165b2e0e1f0ff8056acc83f18e95e22deecbab14",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-ml-mall-passage",
+   "replaces": "jp-in-ml-mall-passage",
+   "type": "prop",
+   "name": "몰로 나가는 통로(신형)",
+   "en": "in ml mall passage",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "영화관",
+    "映画館",
+    "극장",
+    "시네마",
+    "쇼핑몰"
+   ],
+   "words": [
+    "몰로 나가는 통로(신형)",
+    "in ml mall passage"
+   ],
+   "rule": "영화관 로비 북쪽 벽면 윗줄 — 바로 앞 두 칸이 몰 위층으로 돌아가는 칸(links)",
+   "pixelSha256": "416ab8f269cf2545092abde78e407c77f9eaee1b2e936a3dca589b5a747ec5cd",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-ml-seat-row",
+   "replaces": "jp-in-ml-seat-row",
+   "type": "prop",
+   "name": "극장 좌석(신형)",
+   "en": "in ml seat row",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "영화관",
+    "映画館",
+    "극장",
+    "시네마",
+    "좌석"
+   ],
+   "words": [
+    "극장 좌석(신형)",
+    "in ml seat row"
+   ],
+   "rule": "상영관 — 스크린을 보게(북향) 좌우로 이어 붙여 줄, 줄을 남쪽으로 빈틈 없이 5~6줄(뒤 줄이 앞 줄 등받이 위로 한 단씩 높아 보인다). 한 덩이 폭 4칸까지, 양옆·가운데 통로",
+   "pixelSha256": "25326f4ee0bba4498ce05e4f9bb7190f51d9a4b95932256e7329212912013b0f",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-ml-ticket-counter",
+   "replaces": "jp-in-ml-ticket-counter",
+   "type": "prop",
+   "name": "매표 카운터(신형)",
+   "en": "in ml ticket counter",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "영화관",
+    "映画館",
+    "극장",
+    "시네마",
+    "매표소"
+   ],
+   "words": [
+    "매표 카운터(신형)",
+    "in ml ticket counter"
+   ],
+   "rule": "영화관 로비 — 1×1 을 2~4칸 이어 붙인 줄, 앞 손님 자리 두 줄, 줄 끝 한 칸은 직원 틈",
+   "pixelSha256": "413e3dd049386651e2a2d557278f2eeac5f846fccbe85712b1bb936a92403702",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-ml-ticket-gate",
+   "replaces": "jp-in-ml-ticket-gate",
+   "type": "prop",
+   "name": "검표대(신형)",
+   "en": "in ml ticket gate",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "영화관",
+    "映画館",
+    "극장",
+    "시네마",
+    "검표"
+   ],
+   "words": [
+    "검표대(신형)",
+    "in ml ticket gate"
+   ],
+   "rule": "로비에서 상영관으로 가는 길목 옆 — 통로(2칸)를 막지 않게 한쪽에",
+   "pixelSha256": "6e9163312c10549de5c78e713a7962ef33ae3f9345752999bae76d778d7a396a",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-sofa",
+   "replaces": "jp-in-sofa-s",
+   "type": "prop",
+   "name": "거실 패브릭 소파(남향)(신형)",
+   "en": "in sofa",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp"
+   ],
+   "words": [
+    "거실 패브릭 소파(남향)(신형)",
+    "in sofa"
+   ],
+   "rule": "일본 도시 실내·거리 바닥에 배치한다.",
+   "pixelSha256": "d4881e30e8e9b9008ab6af6099eda33b430b94e71512847ad4e45d1f92c8b6f1",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-toilet-slippers",
+   "replaces": "jp-in-toilet-slippers",
+   "type": "prop",
+   "name": "화장실 슬리퍼(신형)",
+   "en": "in toilet slippers",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "decal",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "화장실"
+   ],
+   "words": [
+    "화장실 슬리퍼(신형)",
+    "in toilet slippers"
+   ],
+   "rule": "화장실 문 앞",
+   "pixelSha256": "c6532bf9b529eb1b4504ed5d808c500058ed2124a5d92f38fc4cbe3abc695301",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28"
+  },
+  {
+   "id": "jp-c-in-zabuton",
+   "replaces": "jp-in-zabuton",
+   "type": "prop",
+   "name": "방석(신형)",
+   "en": "in zabuton",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "decal",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "화실",
+    "거실"
+   ],
+   "words": [
+    "방석(신형)",
+    "in zabuton"
+   ],
+   "rule": "차부다이·고타쓰·자타쿠 둘레",
+   "pixelSha256": "33e25abbf036cc635ebb3a20ffbf6b992b555d1b0d72015397027ca927a2043d",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28"
+  },
+  {
+   "id": "jp-c-in-zaisu",
+   "replaces": "jp-in-zaisu-s",
+   "type": "prop",
+   "name": "일본식 좌식 의자(남향)(신형)",
+   "en": "in zaisu",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp"
+   ],
+   "words": [
+    "일본식 좌식 의자(남향)(신형)",
+    "in zaisu"
+   ],
+   "rule": "일본 도시 실내·거리 바닥에 배치한다.",
+   "pixelSha256": "315d81903bcdc5c6debe35ebd3395b2c5c965dadf06aea5934e9c44b23e48fcc",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-agarikamachi",
+   "replaces": "jp-in-agarikamachi",
+   "type": "prop",
+   "name": "현관 단(上がり框)(신형)",
+   "en": "in agarikamachi",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "decal",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "현관",
+    "단",
+    "玄関"
+   ],
+   "words": [
+    "현관 단(上がり框)(신형)",
+    "in agarikamachi"
+   ],
+   "rule": "마루 바닥 맨 아랫줄(타타키와 맞닿는 줄)에 가로로 이어 깐다",
+   "pixelSha256": "756908ad41c544e56892a129c51a0749ac66dc748db24dc383345bf166152eca",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28"
+  },
+  {
+   "id": "jp-c-in-am-counter",
+   "replaces": "jp-in-am-counter",
+   "type": "prop",
+   "name": "경품 카운터(신형)",
+   "en": "in am counter",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "파친코",
+    "パチンコ",
+    "pachinko",
+    "게임 센터",
+    "ゲームセンター"
+   ],
+   "words": [
+    "경품 카운터(신형)",
+    "in am counter"
+   ],
+   "rule": "경품 선반(am-prize-shelf) 앞 한 줄 — 가로로 이어 붙이고 계산기(am-register)를 한 칸 끼운다. 줄 끝 한 칸은 직원 틈. 앞(남쪽)에 손님 자리 2줄.",
+   "pixelSha256": "b6a4419cf55cf7d82ce5e11a2ef566418a69ec6c1e4ff91a19926743266a462d",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-cs-light-off",
+   "replaces": "jp-in-cs-light-off",
+   "type": "prop",
+   "name": "꺼진 형광등(신형)",
+   "en": "in cs light off",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "지하 주차장",
+    "地下駐車場",
+    "parking",
+    "던전",
+    "공사장"
+   ],
+   "words": [
+    "꺼진 형광등(신형)",
+    "in cs light off"
+   ],
+   "rule": "북쪽 벽면 윗줄. 어두운 구역에 드문드문.",
+   "pixelSha256": "8fb9626b623ee511774885edc4972eac2ef332b2ba862abd71b248b8ecd617ee",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-cs-site-gate",
+   "replaces": "jp-in-cs-site-gate",
+   "type": "prop",
+   "name": "가설 출입문 레일(신형)",
+   "en": "in cs site gate",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "공사장",
+    "공사 중 빌딩",
+    "工事現場",
+    "construction",
+    "던전"
+   ],
+   "words": [
+    "가설 출입문 레일(신형)",
+    "in cs site gate"
+   ],
+   "rule": "공사장 맨 아래 출입구 틈 칸(거리와 잇는 칸). 출입구가 2칸이면 두 칸 모두.",
+   "pixelSha256": "848e2a2f1805815308a19b38445c71917587a529e336f16fa89abdbfc22bfd98",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-cs-wheel-stop",
+   "replaces": "jp-in-cs-wheel-stop",
+   "type": "prop",
+   "name": "바퀴 멈춤턱(신형)",
+   "en": "in cs wheel stop",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "decal",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "지하 주차장",
+    "地下駐車場",
+    "parking",
+    "던전",
+    "주차 칸"
+   ],
+   "words": [
+    "바퀴 멈춤턱(신형)",
+    "in cs wheel stop"
+   ],
+   "rule": "빈 주차 칸 안쪽(북쪽 벽 쪽) 끝, 칸 하나에 두 개(바퀴마다).",
+   "pixelSha256": "78be4766e621d417aaf753aafcb8abd4236d608b71738e8b7b7ccafe60240788",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28"
+  },
+  {
+   "id": "jp-c-in-mc-unit-door",
+   "replaces": "jp-in-mc-unit-door",
+   "type": "prop",
+   "name": "세대 현관문(외복도)(신형)",
+   "en": "in mc unit door",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "맨션",
+    "외복도",
+    "현관문"
+   ],
+   "words": [
+    "세대 현관문(외복도)(신형)",
+    "in mc unit door"
+   ],
+   "rule": "외복도 북쪽 벽면 — 세대마다 하나(장식, 잇지 않는다)",
+   "pixelSha256": "d66edc8db0f43b09a636236d31fe4fbd4a4f830fe94472072940b9d8e053a844",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-of-desk",
+   "replaces": "jp-in-of-desk",
+   "type": "prop",
+   "name": "사무 책상(빈 상판)(신형)",
+   "en": "in of desk",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "사무실",
+    "사무 빌딩",
+    "オフィス",
+    "office",
+    "책상"
+   ],
+   "words": [
+    "사무 책상(빈 상판)(신형)",
+    "in of desk"
+   ],
+   "rule": "섬 끝·창가·회의실 옆 보조 책상. 위에 노트북·서류·머그·전화를 놓는다.",
+   "pixelSha256": "993ccc8263054b03cb1f586d402e4583f03459ccfc1302318fb9cb3c5e473a58",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-of-elevator",
+   "replaces": "jp-in-of-elevator",
+   "type": "prop",
+   "name": "엘리베이터(신형)",
+   "en": "in of elevator",
+   "kind": "other",
+   "w": 2,
+   "h": 3,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "사무실",
+    "사무 빌딩",
+    "オフィス",
+    "office",
+    "엘리베이터"
+   ],
+   "words": [
+    "엘리베이터(신형)",
+    "in of elevator"
+   ],
+   "rule": "로비·각 층 엘리베이터 홀 북쪽 벽 바로 아래. 2대면 나란히, 사이에 호출 버튼(of-elevator-button). 문 앞 칸(발밑)에 층 이동(links)을 단다.",
+   "pixelSha256": "1b7a9f13248ef32312d886139e472fbce8a04e01aa79143443bb54bf12fbc3b5",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-of-fridge-small",
+   "replaces": "jp-in-of-fridge-small",
+   "type": "prop",
+   "name": "소형 냉장고(신형)",
+   "en": "in of fridge small",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "사무실",
+    "사무 빌딩",
+    "オフィス",
+    "office",
+    "급탕실"
+   ],
+   "words": [
+    "소형 냉장고(신형)",
+    "in of fridge small"
+   ],
+   "rule": "급탕실 개수대 옆 벽",
+   "pixelSha256": "ce93f0aaca45c18977d8ca8c7c8fc3fc105904918a4f9cb9f617a00558928522",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-of-lobby-sofa",
+   "replaces": "jp-in-of-lobby-sofa-s",
+   "type": "prop",
+   "name": "오피스 로비 가죽 소파(남향)(신형)",
+   "en": "in of lobby sofa",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp"
+   ],
+   "words": [
+    "오피스 로비 가죽 소파(남향)(신형)",
+    "in of lobby sofa"
+   ],
+   "rule": "일본 도시 실내·거리 바닥에 배치한다.",
+   "pixelSha256": "e3f0016dbb6b22ccb10089043caee2f80a7566f3fccb0709e8a08af949acf4c0",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-of-pantry-sink",
+   "replaces": "jp-in-of-pantry-sink",
+   "type": "prop",
+   "name": "급탕실 개수대·전기 포트(신형)",
+   "en": "in of pantry sink",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "사무실",
+    "사무 빌딩",
+    "オフィス",
+    "office",
+    "급탕실"
+   ],
+   "words": [
+    "급탕실 개수대·전기 포트(신형)",
+    "in of pantry sink"
+   ],
+   "rule": "급탕실 북쪽 벽 아래",
+   "pixelSha256": "9e631d6a37fec06048d1e13ca95009d313c2180852053acf4ba52e17afa804df",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-of-reception",
+   "replaces": "jp-in-of-reception",
+   "type": "prop",
+   "name": "로비 접수 카운터(신형)",
+   "en": "in of reception",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "사무실",
+    "사무 빌딩",
+    "オフィス",
+    "office",
+    "로비"
+   ],
+   "words": [
+    "로비 접수 카운터(신형)",
+    "in of reception"
+   ],
+   "rule": "로비 안쪽, 가로로 이어 붙임(3~4칸). 남쪽(손님 쪽) 2줄을 비운다.",
+   "pixelSha256": "adcac5859d0598ee9f64e77ff419e62e74082b52f21d79a97bea1ffdd2cf11c0",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-of-security-gate",
+   "replaces": "jp-in-of-security-gate",
+   "type": "prop",
+   "name": "보안 게이트(신형)",
+   "en": "in of security gate",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "사무실",
+    "사무 빌딩",
+    "オフィス",
+    "office",
+    "로비"
+   ],
+   "words": [
+    "보안 게이트(신형)",
+    "in of security gate"
+   ],
+   "rule": "로비와 엘리베이터 홀 사이를 가로지르는 한 줄 — 게이트 · 1칸 통로 · 게이트 · 1칸 통로 … 로 번갈아 놓는다.",
+   "pixelSha256": "b7d0861fea49d601ab05575e0fa9b2215300194443a44201a428a60974546a3e",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-pb-bench",
+   "replaces": "jp-in-pb-bench",
+   "type": "prop",
+   "name": "대기 벤치(신형)",
+   "en": "in pb bench",
+   "kind": "other",
+   "w": 2,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "코인세탁"
+   ],
+   "words": [
+    "대기 벤치(신형)",
+    "in pb bench"
+   ],
+   "rule": "세탁실 입구 옆",
+   "pixelSha256": "eb955140ea17d84754a25d8841176eacf69ed84c6f648eb7a18a2dec51d6bd55",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-pb-fold-table",
+   "replaces": "jp-in-pb-fold-table",
+   "type": "prop",
+   "name": "빨래 개는 탁자(신형)",
+   "en": "in pb fold table",
+   "kind": "other",
+   "w": 2,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "코인세탁"
+   ],
+   "words": [
+    "빨래 개는 탁자(신형)",
+    "in pb fold table"
+   ],
+   "rule": "세탁실 한가운데",
+   "pixelSha256": "49332b99d9fad34e978c56397d87990689689acddadf87eb452fc24020099949",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-pb-police-desk",
+   "replaces": "jp-in-pb-police-desk",
+   "type": "prop",
+   "name": "경찰 책상(신형)",
+   "en": "in pb police desk",
+   "kind": "other",
+   "w": 2,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "파출소"
+   ],
+   "words": [
+    "경찰 책상(신형)",
+    "in pb police desk"
+   ],
+   "rule": "파출소 입구 가까이",
+   "pixelSha256": "41cc13543bb25e8eacb73c9638e73b2d060fd96d349974cae6dab8e376010c6e",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-pb-reception",
+   "replaces": "jp-in-pb-reception",
+   "type": "prop",
+   "name": "접수 카운터(신형)",
+   "en": "in pb reception",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "의원"
+   ],
+   "words": [
+    "접수 카운터(신형)",
+    "in pb reception"
+   ],
+   "rule": "대기실 앞, 가로로 이어 붙임",
+   "pixelSha256": "186c0da353de85145bcea1e7f6e5349ea4fe67a33f1add4b0e16485a43c1c155",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-pb-waiting-sofa",
+   "replaces": "jp-in-pb-waiting-sofa-s",
+   "type": "prop",
+   "name": "공공기관 대기 소파(남향)(신형)",
+   "en": "in pb waiting sofa",
+   "kind": "other",
+   "w": 3,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp"
+   ],
+   "words": [
+    "공공기관 대기 소파(남향)(신형)",
+    "in pb waiting sofa"
+   ],
+   "rule": "일본 도시 실내·거리 바닥에 배치한다.",
+   "pixelSha256": "5984e749c165c17e75c0146eb77251c87372070edaf8b2830d7fa61015cd5b48",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-po-bench",
+   "replaces": "jp-in-po-bench-s",
+   "type": "prop",
+   "name": "우체국 대기 벤치(남향)(신형)",
+   "en": "in po bench",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp"
+   ],
+   "words": [
+    "우체국 대기 벤치(남향)(신형)",
+    "in po bench"
+   ],
+   "rule": "일본 도시 실내·거리 바닥에 배치한다.",
+   "pixelSha256": "70c205b7f32e3d75d6cf56a2d960d9f107921a77500b8dbbd738ef39041fc2ef",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-po-counter-end",
+   "replaces": "jp-in-po-counter-end",
+   "type": "prop",
+   "name": "창구 끝 여닫이 칸(신형)",
+   "en": "in po counter end",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "우체국",
+    "창구",
+    "직원"
+   ],
+   "words": [
+    "창구 끝 여닫이 칸(신형)",
+    "in po counter end"
+   ],
+   "rule": "창구 카운터 줄의 맨 끝 한 칸 — 창구 안쪽과 로비를 잇는 직원 길",
+   "pixelSha256": "b46e024caeafc4c37c1879c73b8c957a42d401c9e5d1c46d551eeca6630f5e89",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-sc-curtain",
+   "replaces": "jp-in-sc-curtain",
+   "type": "prop",
+   "name": "보건실 커튼 칸막이(신형)",
+   "en": "in sc curtain",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "보건실",
+    "학교"
+   ],
+   "words": [
+    "보건실 커튼 칸막이(신형)",
+    "in sc curtain"
+   ],
+   "rule": "보건실 침대와 침대 사이, 또는 침대 남쪽",
+   "pixelSha256": "107a6765f80d6c3b055abf0aed904b8106541a39732fd2558fc04b1e7cd60ae9",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-sc-lib-counter",
+   "replaces": "jp-in-sc-lib-counter",
+   "type": "prop",
+   "name": "대출 카운터(신형)",
+   "en": "in sc lib counter",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "도서실",
+    "학교"
+   ],
+   "words": [
+    "대출 카운터(신형)",
+    "in sc lib counter"
+   ],
+   "rule": "도서실 입구 옆, 이어 붙여 2~3칸",
+   "pixelSha256": "cbb52066a416bde6f7a6d020cd088539e04890b293d79e52e98805c49d6e7e15",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-sc-teacher-desk",
+   "replaces": "jp-in-sc-teacher-desk",
+   "type": "prop",
+   "name": "교탁(신형)",
+   "en": "in sc teacher desk",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "교실",
+    "학교"
+   ],
+   "words": [
+    "교탁(신형)",
+    "in sc teacher desk"
+   ],
+   "rule": "교단 바로 남쪽, 교실 가운데 앞",
+   "pixelSha256": "fcdff01621403f7c259db4dd6e313f748a85a8378639afdc0ab12a0d47c066af",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-sh-counter",
+   "replaces": "jp-in-sh-counter",
+   "type": "prop",
+   "name": "계산대(신형)",
+   "en": "in sh counter",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "계산대",
+    "가게",
+    "빵집",
+    "서점",
+    "약국"
+   ],
+   "words": [
+    "계산대(신형)",
+    "in sh counter"
+   ],
+   "rule": "가게 입구 쪽 가로로 2~4칸 이어서, 직원 쪽 통로를 한 칸 남긴다",
+   "pixelSha256": "c38d0902e841940ce4ccfa32b021dabaf69e497c17024fc4f8d14c867d2e203b",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-sh-towel-rack",
+   "replaces": "jp-in-sh-towel-rack",
+   "type": "prop",
+   "name": "수건 건조대(신형)",
+   "en": "in sh towel rack",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "이발소",
+    "수건",
+    "건조대",
+    "뒷방"
+   ],
+   "words": [
+    "수건 건조대(신형)",
+    "in sh towel rack"
+   ],
+   "rule": "뒷방 한쪽, 세탁기 옆",
+   "pixelSha256": "bed3138c8d551b52cac08d436463913f93c69cc5587073f1a3d10b646ac7e6ab",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-sh-wall-shelf",
+   "replaces": "jp-in-sh-wall-shelf",
+   "type": "prop",
+   "name": "벽 선반(빈 것)(신형)",
+   "en": "in sh wall shelf",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "선반",
+    "가게"
+   ],
+   "words": [
+    "벽 선반(빈 것)(신형)",
+    "in sh wall shelf"
+   ],
+   "rule": "북쪽 벽면 아래, 다른 가게 선반 옆에",
+   "pixelSha256": "959ba50ad1a92fd0fb70b6127075fbf2ba75b9a99173a5ae64d3ee9573b7befb",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-st-bench",
+   "replaces": "jp-in-st-bench",
+   "type": "prop",
+   "name": "대합실 벤치(신형)",
+   "en": "in st bench",
+   "kind": "other",
+   "w": 2,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "역",
+    "역사",
+    "대합실"
+   ],
+   "words": [
+    "대합실 벤치(신형)",
+    "in st bench"
+   ],
+   "rule": "개찰 밖 대합실, 벽이나 매점 근처에 한두 개",
+   "pixelSha256": "df2d5c7e6051297a06bf3a70300ff269283a96070bed1dc9118fc930168574da",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-st-fence",
+   "replaces": "jp-in-st-fence",
+   "type": "prop",
+   "name": "개찰 옆 낮은 칸막이(신형)",
+   "en": "in st fence",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "역",
+    "역사",
+    "개찰구"
+   ],
+   "words": [
+    "개찰 옆 낮은 칸막이(신형)",
+    "in st fence"
+   ],
+   "rule": "개찰 줄 양 끝에서 벽·창구까지 같은 줄로 잇는다",
+   "pixelSha256": "fbbb35e9c58e17b9f2e17a59c8704530c422120da017c5f6affa3817147cc3d1",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-st-platform-bench",
+   "replaces": "jp-in-st-platform-bench",
+   "type": "prop",
+   "name": "승강장 의자(신형)",
+   "en": "in st platform bench",
+   "kind": "other",
+   "w": 2,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "역",
+    "승강장",
+    "의자"
+   ],
+   "words": [
+    "승강장 의자(신형)",
+    "in st platform bench"
+   ],
+   "rule": "승강장 가운데 줄, 기둥 사이(점자 블록 위는 피한다) — 선로 쪽을 본다",
+   "pixelSha256": "538512358ab9b9d46371af015ee46925b8ce4f6af8ec954471d34c3210306424",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-ug-point-machine",
+   "replaces": "jp-in-ug-point-machine",
+   "type": "prop",
+   "name": "선로 전환기 상자(신형)",
+   "en": "in ug point machine",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "지하철",
+    "터널",
+    "보선 통로",
+    "던전",
+    "분기"
+   ],
+   "words": [
+    "선로 전환기 상자(신형)",
+    "in ug point machine"
+   ],
+   "rule": "선로가 갈라지는 곳 바로 옆 통로 줄",
+   "pixelSha256": "7fbe136c028ea42e0c37c2def73d22ec7b43d67b8bb806402e04e9b4e0128f3f",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-ug-walkway-rail",
+   "replaces": "jp-in-ug-walkway-rail",
+   "type": "prop",
+   "name": "보선 통로 난간(신형)",
+   "en": "in ug walkway rail",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "지하철",
+    "터널",
+    "보선 통로",
+    "던전",
+    "난간"
+   ],
+   "words": [
+    "보선 통로 난간(신형)",
+    "in ug walkway rail"
+   ],
+   "rule": "선로(ug-track) 바로 남쪽 줄에 가로로 이어 붙인다 — 건널목 앞 칸만 비운다",
+   "pixelSha256": "0276fbed96fe3278ba082cc542d55129b98518a2487a4116d686f458c0c8d565",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-wh-cart-abandoned",
+   "replaces": "jp-in-wh-cart-abandoned",
+   "type": "prop",
+   "name": "버려진 대차(손수레)(신형)",
+   "en": "in wh cart abandoned",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "지하상가",
+    "地下街",
+    "던전",
+    "밤",
+    "항만 창고"
+   ],
+   "words": [
+    "버려진 대차(손수레)(신형)",
+    "in wh cart abandoned"
+   ],
+   "rule": "통로 가장자리·가게 앞에 버려진 것 — 통로 1칸은 남긴다",
+   "pixelSha256": "f154b043d9721773522be308f23ac05d97a49b1b9577f1331a258aac36b6f71b",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-wh-item-firstaid",
+   "replaces": "jp-in-wh-item-firstaid",
+   "type": "prop",
+   "name": "구급함(벽걸이)(신형)",
+   "en": "in wh item firstaid",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "지하상가",
+    "地下街",
+    "던전",
+    "밤",
+    "항만 창고"
+   ],
+   "words": [
+    "구급함(벽걸이)(신형)",
+    "in wh item firstaid"
+   ],
+   "rule": "경비실·사무 칸·기계실 북쪽 벽면 윗줄",
+   "pixelSha256": "0dd230a3d9f68c02a4581fdb004707a193deda82236b4589cc5cdd49a3789faf",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-wh-item-locker",
+   "replaces": "jp-in-wh-item-locker",
+   "type": "prop",
+   "name": "경비실 사물함(열쇠 자리)(신형)",
+   "en": "in wh item locker",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "지하상가",
+    "地下街",
+    "던전",
+    "밤",
+    "항만 창고"
+   ],
+   "words": [
+    "경비실 사물함(열쇠 자리)(신형)",
+    "in wh item locker"
+   ],
+   "rule": "경비실·직원 휴게실 북쪽 벽 바로 아래 줄(막다른 방)",
+   "pixelSha256": "2e73bf2d4a9c9aad185076222a573caba8ad6090299414b85e7e15bdfa1539df",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-wh-item-toolbox",
+   "replaces": "jp-in-wh-item-toolbox",
+   "type": "prop",
+   "name": "빨간 공구함(보물)(신형)",
+   "en": "in wh item toolbox",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "항만 창고",
+    "倉庫",
+    "창고",
+    "던전",
+    "부두"
+   ],
+   "words": [
+    "빨간 공구함(보물)(신형)",
+    "in wh item toolbox"
+   ],
+   "rule": "기계실·창고 막다른 곳 — 조사 자리",
+   "pixelSha256": "97051e440723cd979d08ef3ce553afda469f1d5b6bcd99ce56df03d4b090ad81",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-wh-light-off",
+   "replaces": "jp-in-wh-light-off",
+   "type": "prop",
+   "name": "매단 창고 등(꺼짐)(신형)",
+   "en": "in wh light off",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "항만 창고",
+    "倉庫",
+    "창고",
+    "던전",
+    "부두"
+   ],
+   "words": [
+    "매단 창고 등(꺼짐)(신형)",
+    "in wh light off"
+   ],
+   "rule": "창고 북쪽 벽면 윗줄 — 두세 칸 간격",
+   "pixelSha256": "bc40fa334b524a71fb3eb6350963ec47b7877b4cb26650913472d53cdb2e3c25",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-wh-pump",
+   "replaces": "jp-in-wh-pump",
+   "type": "prop",
+   "name": "양수 펌프(멈춤)(신형)",
+   "en": "in wh pump",
+   "kind": "other",
+   "w": 2,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "지하상가",
+    "地下街",
+    "던전",
+    "밤",
+    "기계실"
+   ],
+   "words": [
+    "양수 펌프(멈춤)(신형)",
+    "in wh pump"
+   ],
+   "rule": "기계실 바닥 — 벽에서 한 칸 띄워(뒤로 배관이 지나간다)",
+   "pixelSha256": "4bb6de1e92f8a10f3fd4181551fdbdac8aa0384f77c9cfceefb7a2f0278ffe4e",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-in-wh-toppled-shelf",
+   "replaces": "jp-in-wh-toppled-shelf",
+   "type": "prop",
+   "name": "넘어진 진열대(신형)",
+   "en": "in wh toppled shelf",
+   "kind": "other",
+   "w": 2,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "실내",
+    "country:jp",
+    "지하상가",
+    "地下街",
+    "던전",
+    "밤",
+    "잔해"
+   ],
+   "words": [
+    "넘어진 진열대(신형)",
+    "in wh toppled shelf"
+   ],
+   "rule": "통로·빈 가게 바닥 — 길을 막거나 좁힌다",
+   "pixelSha256": "bb4faffb8073ffb66f0904a698dc4b18bb79c086b3924ce3dd153e0d2a84e1f8",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-subway-fence",
+   "replaces": "jp-subway-fence",
+   "type": "prop",
+   "name": "개찰 옆 낮은 스테인리스 칸막이(ラチ)(신형)",
+   "en": "subway fence",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "지하철",
+    "역",
+    "개찰구",
+    "칸막이",
+    "ラチ"
+   ],
+   "words": [
+    "개찰 옆 낮은 스테인리스 칸막이(ラチ)(신형)",
+    "subway fence"
+   ],
+   "rule": "개찰구(jp-subway-gates)의 막힌 줄(아래 줄)과 같은 줄에, 개찰구 양끝에서 벽·기둥까지 가로로 잇는다.",
+   "pixelSha256": "0f58b3dbdfc280df5f216ecdaa3ed5e87b3c7ef5f67f2727b3bf799cd8c11ea4",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jp-c-subway-pillar-plain",
+   "replaces": "jp-subway-pillar-plain",
+   "type": "prop",
+   "name": "콘코스 네모 타일 기둥(번호판 없음)(신형)",
+   "en": "subway pillar plain",
+   "kind": "other",
+   "w": 1,
+   "h": 3,
+   "place": "prop",
+   "tags": [
+    "일본",
+    "야외",
+    "country:jp",
+    "지하철",
+    "역",
+    "콘코스",
+    "기둥"
+   ],
+   "words": [
+    "콘코스 네모 타일 기둥(번호판 없음)(신형)",
+    "subway pillar plain"
+   ],
+   "rule": "콘코스 전용. 맨 아래 칸만 막힌다. 천장 보(jp-subway-ceiling) 줄 바로 밑에서 시작하게 세운다.",
+   "pixelSha256": "d3dc7757b2a313d9e8b2543bb18adb671e3ba5155d3d9b9600d3b90e67c5e8a2",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     2
+    ]
+   ]
   }
  ],
  "waiver": "carbon-remake-w1-3-2026-11-28"

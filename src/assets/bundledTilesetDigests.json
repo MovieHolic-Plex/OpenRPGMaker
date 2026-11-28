@@ -1,7 +1,7 @@
 {
   "atlas_biome_interior": {
-    "digest": "0c55cf9752494de5171a765dc025927878c97e2769b0c522a508b9a48ab57d8d",
-    "count": 7693
+    "digest": "d78a381f491531d45869c44f8fb7a4fd6d52b0f7872e069d24285578b793faf5",
+    "count": 7703
   },
   "atlas_cartography": {
     "digest": "dd7dcdcaf2ca22403eefea37dfdb5d3d5743b15dfb4012cdeaa842e60af56d9d",
@@ -12,7 +12,7 @@
     "count": 336
   },
   "beodeul_city": {
-    "digest": "9843fa993da4c4f83a514536791cd9b2265d616b0637fc3a48eb4aedcfe4c460",
+    "digest": "6b1f2dd3e1347bec03ee79aeeb9c7ecd86d9a35e783a9ba09947ca90b1934727",
     "count": 70528
   },
   "beodeul_door": {
@@ -56,48 +56,48 @@
     "count": 15770
   },
   "desert_east": {
-    "digest": "d8728cb91a00aa3328fdab204389dc70390f2d4f1a7dba2755ef5d014def48c2",
-    "count": 1630
+    "digest": "0f712d68ef8784fa1ce353bd62b704a1f65779634b069d3187376f79cc9753d6",
+    "count": 1631
   },
   "emerald_monster_climate": {
     "digest": "19c80e8a77c62bd04cf46527efd6ea334a556c3b4d3cd163af38a5731b7a47f8",
     "count": 2560
   },
   "emerald_monster_coast": {
-    "digest": "2068ed087351668de8d542276160d319b7ba1a7903343dd2a234ee58ef3ce8f6",
-    "count": 2528
+    "digest": "04a127ab1a8a44ef1a01a885cb464c527db900aa4943baa557b25607b34d9c2b",
+    "count": 2544
   },
   "emerald_monster_dungeon": {
-    "digest": "4a5d1606cb3b7faf6525d4fd9ee898a4b6ebede4c1285657cedc49e8b8617b17",
-    "count": 1920
+    "digest": "bc54f798d9bcacab895455d3617b4b9c3b7a59f49ec617d1f3d2c10371e2a81b",
+    "count": 1952
   },
   "emerald_monster_gyms": {
-    "digest": "d88cb0e09333dd21129be245cecd3e12649770a8e019971e5ab8578a853d00bc",
-    "count": 2144
+    "digest": "61044b9161bed54c1f8df7cd59a73b050670d6cd7e98d29e0d7d27af1a09260a",
+    "count": 2208
   },
   "emerald_monster_overworld": {
-    "digest": "e74c2d4f2ebf3658f5bbf0b0dc9c58d38377107a42c16a3f3cb3c0974bcd9cb5",
-    "count": 2256
+    "digest": "c50a0f83ea1f85db68df6396f0d995ffc1975b31878d455d1777a718e41d6c48",
+    "count": 2272
   },
   "emerald_monster_rooms": {
-    "digest": "86fa911091d84d850a739f95b2854c78391b3067cb5f2abe0b49d1a8e22040fa",
-    "count": 1136
+    "digest": "f03f4b0021a1c22c54750e5aac746d4bd8364ff456c0da5491d58871ec4bc302",
+    "count": 1392
   },
   "emerald_monster_wild": {
-    "digest": "86c564ec9b8fcdf973876915cd7dbf01c6dd04a1b9666fad1f900a71d8d368c6",
-    "count": 2048
+    "digest": "dc21938f5ea72f3cdce1ce66a286931be36a6702d23f1471047582697fa2c217",
+    "count": 2064
   },
   "gothic_manor": {
-    "digest": "9b0d22b3b25f038d018d714982577ea074072dd257eca6a42a37e13fb3105115",
-    "count": 1605
+    "digest": "881e1701028e62e5f27e7f6530e957c619ad38dcc41f2ab0ef10f22f6eee0928",
+    "count": 1623
   },
   "joseon_baram": {
-    "digest": "2671e06d0f6440c59e7df8f5ef2276b010735e657679112a2b2c04c1ec9059e1",
-    "count": 16776
+    "digest": "dac0f704b470f494ec817118357f6409f406f1632caadf7e4e6e8531790c2fed",
+    "count": 16780
   },
   "jp_city": {
-    "digest": "5bfe8bdc9004195b3a5ce7b1398a2a79849613b72dbd15d0d67091be4c29b29b",
-    "count": 32733
+    "digest": "3933dad9fd56df4765281a8d57be648ae234eeb3f15efa6ac4f5df0e37fc2953",
+    "count": 33390
   },
   "modern_campus": {
     "digest": "d737f7d187e5c5d746d81199fe3305539f5ecfcd5261acb4e5e9a01d29302f34",
@@ -112,28 +112,28 @@
     "count": 2560
   },
   "monster_coast": {
-    "digest": "b464dc9f2e70a77a62a8ee88cc9b776025aa3c9832f42ae728b9fc4bb8d0c16a",
-    "count": 2528
+    "digest": "a3c91153ba4000aa7d005f584eaf13cb07f4b67540e2299cc16c0fa58646026b",
+    "count": 2544
   },
   "monster_dungeon": {
-    "digest": "dc50d7bd197b9e6b89783e4c4897bb2c060bc4187b8081d531f16e2fb0685f7b",
-    "count": 1920
+    "digest": "00288ba41d857cfe3c9887920863bd3709bcabb48022ac6afd88fd095e67839c",
+    "count": 1952
   },
   "monster_gyms": {
-    "digest": "9472cd12a6fa0604539746312e578e1798aeb5396c806746c96d993f89f26b48",
-    "count": 2144
+    "digest": "b79d9b28c9c3d6bc0fd0c4d698cf27cb58dfce96d9cd983623f197ffd26ba70e",
+    "count": 2208
   },
   "monster_overworld": {
-    "digest": "3761b61f50ea98c66b1529e191565e1ea9de7b12df2eb333eedbe13f74b51b74",
-    "count": 2256
+    "digest": "5a7de30c46939da49532ddd9e81521145db14dbd72158289957c8a7551dcbf85",
+    "count": 2272
   },
   "monster_rooms": {
-    "digest": "31b4225de8a6520ae18cf7648dad86bc94d50bc71f191f889407f6ff1efe6e6e",
-    "count": 1136
+    "digest": "73161000286879afd35e0adfec22a22f3e6790cc2acd1d926756e9053ee856f4",
+    "count": 1392
   },
   "monster_wild": {
-    "digest": "8088c9aceeb625e1e2a1bff7638240c77f320b4d9a5b147e2d0eeae664e88d1b",
-    "count": 2048
+    "digest": "0f2e5db976d3ac9a41290d355f637afcab37d71df3195bc6d821b93ad4b37a05",
+    "count": 2064
   },
   "oprn_atlas_vehicles": {
     "digest": "5aaddb37d853b08d5e7a8c2b225262dd144a8900e22d781729e3af6e41a2b489",
@@ -144,8 +144,8 @@
     "count": 1243
   },
   "prehistoric": {
-    "digest": "cb73ceefde2425791a762f5a8b0056b0ef5b24f479bfc45712d9e79ebe2109bb",
-    "count": 774
+    "digest": "28df19982ef9595052b33a0f2ab690c0439796dd20f94415cd41e765443106da",
+    "count": 778
   },
   "scarloxy_chipset_grassland": {
     "digest": "ae3a7e39f6a37be7ee8985995924f5e924a5e67432285f7466d4a008cd7c4616",
@@ -160,12 +160,12 @@
     "count": 480
   },
   "sengoku_edo": {
-    "digest": "49461946e37cd46917a9bb6cd84266652d67c079da0a0cd14ca8eea142194917",
-    "count": 1280
+    "digest": "8260e9f7d37bc5ad03c1811f3bf9ffea3e477a6167cefde74f21ebe14f7bbb1c",
+    "count": 1281
   },
   "sf_station": {
-    "digest": "8cc0940c897db012fb690c49f3b76914e524e4624affb19b7ab6b9634a5873bb",
-    "count": 1192
+    "digest": "07224405ca06563aeaa765bc90400d9f3b54f283ecc4d31951fd4e0a509c2dd4",
+    "count": 1204
   },
   "sky_island": {
     "digest": "74d60b397da1ba51cb4e0664dd3f2a02f91bf20cff574421d45815181f9c243a",
@@ -176,8 +176,8 @@
     "count": 1043
   },
   "steampunk_city": {
-    "digest": "8b216b5e386d821222d5fac56ab2e67e5bea229dd32464a8a6e87fa4fca98a86",
-    "count": 1355
+    "digest": "55b68b4972953cdd05fb6cd8572d06cda92347d17a7296ffa26c7c8f633004c4",
+    "count": 1377
   },
   "wasteland_ruins": {
     "digest": "b2b56b2ba9f4b6e3d836c60d96fa886bf869e4ca00e04d1d838c75d997677d10",

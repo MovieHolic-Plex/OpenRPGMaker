@@ -1,0 +1,68 @@
+{
+ "_doc": "joseon_baram Carbon Medium 원화",
+ "model": "gemini-4-carbon (thought_level: medium)",
+ "palette": "../../jp-city/fable-city/palette.json",
+ "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+ "items": [
+  {
+   "id": "jb-c-chimney",
+   "replaces": "jb-chimney",
+   "type": "prop",
+   "name": "조선 기와 굴뚝(신형)",
+   "en": "jb c chimney",
+   "kind": "other",
+   "w": 1,
+   "h": 2,
+   "place": "prop",
+   "tags": [
+    "joseon_baram",
+    "재작화"
+   ],
+   "words": [
+    "조선 기와 굴뚝(신형)",
+    "jb c chimney"
+   ],
+   "rule": "joseon_baram 바닥에 배치한다.",
+   "pixelSha256": "914659d028a03b5d360e828e38d14d4d8f9c25c878f4dae39c78cc45d44c988e",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "jb-c-sarip-stone",
+   "replaces": "jb-gn_sarip_stone",
+   "type": "prop",
+   "name": "조선 국내성 돌기둥 문(신형)",
+   "en": "jb c sarip stone",
+   "kind": "other",
+   "w": 3,
+   "h": 1,
+   "place": "prop",
+   "tags": [
+    "joseon_baram",
+    "재작화"
+   ],
+   "words": [
+    "조선 국내성 돌기둥 문(신형)",
+    "jb c sarip stone"
+   ],
+   "rule": "joseon_baram 바닥에 배치한다.",
+   "pixelSha256": "479fa74adb079b701dcae2c9cd5e9eccf3ad4f41258eaf97ef320f3c289c32ed",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+   "block": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "_doc": "desert_east Carbon Medium 원화",
+ "model": "gemini-4-carbon (thought_level: medium)",
+ "palette": "../../jp-city/fable-city/palette.json",
+ "waiver": "carbon-remake-w10-14-all-305-2026-11-28",
+ "items": [
+  {
+   "id": "de-c-cushion-seat",
+   "replaces": "de-cushion-seat",
+   "type": "prop",
+   "name": "사막 비단 큰 방석(신형)",
+   "en": "de c cushion seat",
+   "kind": "other",
+   "w": 1,
+   "h": 1,
+   "place": "decal",
+   "tags": [
+    "desert_east",
+    "재작화"
+   ],
+   "words": [
+    "사막 비단 큰 방석(신형)",
+    "de c cushion seat"
+   ],
+   "rule": "desert_east 바닥에 배치한다.",
+   "pixelSha256": "5a6fffa4b73e81806a112a677a56958140b2494fd97686845885442b4e334242",
+   "waiver": "carbon-remake-w10-14-all-305-2026-11-28"
+  }
+ ]
+}
