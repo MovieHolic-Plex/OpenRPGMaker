@@ -16,6 +16,7 @@ import { audioName } from "@/editor/panels/eventEditor/commandSummary";
 import { createMapThumbnail } from "@/editor/panels/mapThumbnail";
 import { resolveGameOverSettings } from "@/project/cinematicSettings";
 import { defaultTitleScreenSettings } from "@/project/defaults/defaultDatabase";
+import { pageAtStart } from "@/project/eventPageNow";
 import { resolveMapBgm } from "@/project/mapMusic";
 import type { Command, GameEvent, GameMap, MapId, Project } from "@/project/types";
 import { el } from "@/util/dom";
@@ -134,7 +135,10 @@ export function extractFirstSpokenLine(project: Project): FirstSpokenLine | null
   const startMap = project.maps[project.startMapId];
   if (!startMap) return null;
 
-  const autoEvents = startMap.events.filter((ev) => firstPageTrigger(ev) === "auto" || firstPageTrigger(ev) === "parallel");
+  const autoEvents = startMap.events.filter((ev) => {
+    const trigger = startPageTrigger(project, ev);
+    return trigger === "auto" || trigger === "parallel";
+  });
   const otherEvents = startMap.events.filter((ev) => !autoEvents.includes(ev));
 
   for (const group of [
@@ -142,7 +146,7 @@ export function extractFirstSpokenLine(project: Project): FirstSpokenLine | null
     { events: otherEvents, source: "시작 맵 인물 대사" },
   ]) {
     for (const ev of group.events) {
-      const found = findFirstMessageInCommands(ev.pages?.[0]?.commands ?? []);
+      const found = findFirstMessageInCommands(pageAtStart(project, ev)?.commands ?? []);
       if (found) {
         return {
           source: group.source,
@@ -157,8 +161,8 @@ export function extractFirstSpokenLine(project: Project): FirstSpokenLine | null
   return null;
 }
 
-function firstPageTrigger(ev: GameEvent): string | undefined {
-  return ev.pages?.[0]?.trigger?.kind;
+function startPageTrigger(project: Project, ev: GameEvent): string | undefined {
+  return pageAtStart(project, ev)?.trigger?.kind;
 }
 
 function findFirstMessageInCommands(commands: readonly Command[]): { readonly speaker?: string; readonly text: string } | null {
@@ -224,9 +228,9 @@ function startMapNeighbors(project: Project, startMap: GameMap | undefined): rea
   return out;
 }
 
-function startMapAutoEvent(startMap: GameMap | undefined): GameEvent | undefined {
+function startMapAutoEvent(project: Project, startMap: GameMap | undefined): GameEvent | undefined {
   if (!startMap) return undefined;
-  return startMap.events.find((ev) => firstPageTrigger(ev) === "auto");
+  return startMap.events.find((ev) => startPageTrigger(project, ev) === "auto");
 }
 
 /** 0초 타이틀 · 3초 오프닝 · 6초 첫 맵 3단 스토리보드 + 첫 대사 원문 바. */
@@ -269,8 +273,15 @@ function renderTitleStageCard(project: Project, nav: OverviewNavActions): HTMLEl
   const titleText = titleScreen.title?.trim();
   const metaTitle = project.meta.title?.trim();
   const gameTitle = (titleText && titleText !== "새 프로젝트" ? titleText : metaTitle || titleText || "새 프로젝트").trim();
-  const newGameLabel = titleScreen.menuLabels?.newGame?.trim() || "새 게임";
-  const continueLabel = titleScreen.menuLabels?.continueGame?.trim() || "불러오기";
+  const menuVisibility = titleScreen.menuVisibility;
+  const visibleLabels: string[] = [];
+  if (menuVisibility?.newGame !== false) visibleLabels.push(titleScreen.menuLabels?.newGame?.trim() || "새 게임");
+  if (menuVisibility?.continueGame !== false) visibleLabels.push(titleScreen.menuLabels?.continueGame?.trim() || "불러오기");
+  const menuChildren: HTMLElement[] = [];
+  visibleLabels.forEach((label, index) => {
+    if (index > 0) menuChildren.push(el("span", { text: " · " }));
+    menuChildren.push(authored("span", label));
+  });
 
   const thumb = el("div", {
     class: `db-overview-stage-thumb${bgUrl ? "" : " is-empty"}`,
@@ -283,10 +294,9 @@ function renderTitleStageCard(project: Project, nav: OverviewNavActions): HTMLEl
         class: "db-overview-title-overlay",
         children: [
           authored("strong", gameTitle, "db-overview-title-overlay-name"),
-          el("span", {
-            class: "db-overview-title-overlay-menu",
-            children: [authored("span", newGameLabel), el("span", { text: " · " }), authored("span", continueLabel)],
-          }),
+          ...(menuChildren.length > 0
+            ? [el("span", { class: "db-overview-title-overlay-menu", children: menuChildren })]
+            : []),
         ],
       }),
     ],
@@ -400,7 +410,7 @@ function renderOpeningStageCard(project: Project, nav: OverviewNavActions): HTML
 
 function renderStartMapStageCard(project: Project): HTMLElement {
   const startMap = project.maps[project.startMapId];
-  const autoEvent = startMapAutoEvent(startMap);
+  const autoEvent = startMapAutoEvent(project, startMap);
   const neighbors = startMapNeighbors(project, startMap);
   const bgm = startMap ? resolveMapBgm(project, startMap.id) : { kind: "silence" as const };
 
