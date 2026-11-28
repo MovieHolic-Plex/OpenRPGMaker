@@ -88,9 +88,15 @@ for b in seed["batches"]:
     if not pdir.is_dir():
         sys.stderr.write(f"[object-gen-v2 ledger] missing piecesDir for {b['id']}: {b['piecesDir']}\\n")
         raise SystemExit(1)
-    pngs = sorted(pdir.glob("*.png"))
-    if not pngs:
+    spec_doc = json.loads(spec_p.read_text(encoding="utf-8"))
+    expected_ids = {it["id"] for it in spec_doc.get("items", []) if isinstance(it, dict) and isinstance(it.get("id"), str)}
+    found_ids = {p.stem for p in pdir.glob("*.png")}
+    if not found_ids:
         sys.stderr.write(f"[object-gen-v2 ledger] empty piecesDir for {b['id']}: {b['piecesDir']}\\n")
+        raise SystemExit(1)
+    missing_ids = sorted(expected_ids - found_ids)
+    if missing_ids:
+        sys.stderr.write(f"[object-gen-v2 ledger] missing expected PNGs in {b['id']}: {missing_ids[:10]}\\n")
         raise SystemExit(1)
 
 # 2) Map sprite stem -> actual PNG generator script (exclude pack_*/bake_*/assemble*/render_*/build_map* scripts)
