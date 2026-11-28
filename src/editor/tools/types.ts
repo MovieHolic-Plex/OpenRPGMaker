@@ -40,9 +40,39 @@ export interface ToolResult {
   data?: unknown; // 읽기 툴 반환값
 }
 
+export interface ToolLockRegion {
+  readonly mapId: string;
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+}
+
+const ACTIVE_TOOL_LOCK_REGION = new WeakMap<Project, ToolLockRegion>();
+
+export function withActiveToolLockRegion<T>(
+  project: Project,
+  lockRegion: ToolLockRegion | null | undefined,
+  fn: () => T,
+): T {
+  if (!lockRegion) return fn();
+  ACTIVE_TOOL_LOCK_REGION.set(project, lockRegion);
+  try {
+    return fn();
+  } finally {
+    ACTIVE_TOOL_LOCK_REGION.delete(project);
+  }
+}
+
+export function activeToolLockRegion(project: Project): ToolLockRegion | undefined {
+  return ACTIVE_TOOL_LOCK_REGION.get(project);
+}
+
 // 순수 실행 컨텍스트. 브라우저/스토어 접근 금지.
 export interface ToolContext {
   project: Project;
+  /** 드래그 선택 영역 잠금: 켜져 있으면 fill_region 벽 틈 확장·이벤트 자동 착지가 영역 밖으로 번지지 않게 클리핑한다. */
+  readonly lockRegion?: ToolLockRegion | null;
   /**
    * 사용자가 지금 보고 있는 맵(2026-09-25). 실행기가 칩셋 계열 검사의 기준으로 쓰고, create_map 이 tilesetId 없이
    * 불리면 이 맵의 칩셋을 넣는다. 없으면 두 동작 모두 꺼진다(옛 호출자·헤드리스 스크립트 동작 그대로).

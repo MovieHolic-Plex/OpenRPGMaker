@@ -29,7 +29,8 @@ import { buildIntentFacts, createLlmIntentDeclarer as productionDeclarer, declar
 import { requiresVisualReview, tilesetVisualContent } from "@/ai/mapVisualEvidence";
 import { AssistantImageEvidence } from "@/ai/assistantImageEvidence";
 import { isolateTimers } from "./mergedTeardown";
-import { fastApplyTurn, fastWarnings } from "@/ai/v2/turn/fastApply";
+import { directV2Turn, fastApplyTurn, fastWarnings } from "@/ai/v2/turn/fastApply";
+import { createV2Turn } from "@/ai/v2/turn/turn";
 import { composePiTask } from "@/ai/piAgent/executionRoute";
 
 // Autonomy-level core model mapping: level id -> LLM/session knobs.
@@ -1410,16 +1411,36 @@ describe("intentDeclaration", () => {
       expect(inside).toContain(call);
       expect(inside).not.toContain("create_map·duplicate_map 으로 새 맵을 만들지 말고");
       expect(formatV2RegionNote(scope, "여기 상점 만들어 줘")).toContain(call);
+      expect(formatV2RegionNote(scope, "집 깔아줘", "beodeul_city")).toContain('kind:"house"');
+      expect(formatRegionPlaceNote(scope, "숲 조성해 줘", "beodeul_city")).toContain('kind:"forest"');
+      expect(formatV2RegionNote(scope, "여기 상점 만들어 줘", "jp_city")).not.toContain("build_region_place");
+      expect(formatV2RegionNote(scope, "[대상 구역] 「광장」 · 좌표 (2,3)~(9,8)\n[작업 종류] 🛒 상점 NPC 저작")).not.toContain("build_region_place");
       expect(formatV2RegionNote(scope, "여기 나무 심어 줘")).not.toContain("build_region_place");
       expect(formatV2RegionNote(scope, "여기 나무 심어 줘")).toContain("`map_start` 의 (2,3) 8×6 사각형");
       expect(formatRegionPlaceNote(scope, "상점 앞에 나무")).toBeNull();
+      expect(formatRegionPlaceNote(scope, "상점 앞에 나무 심어 줘")).toBeNull();
+      expect(formatRegionPlaceNote(scope, "상점 앞에 나무 놓아 줘")).toBeNull();
     });
 
-    it("영역 장소 노트가 붙은 v2 요청만 빠른 적용 턴이고, 관문 줄은 카드용 짧은 경고가 된다(fast-apply)", () => {
+    it("선택 영역 노트가 붙은 국소 v2 요청은 빠른 적용 턴이고, 전체 게임 제작·일반 채팅은 아니며 관문 줄은 짧은 경고가 된다(fast-apply)", () => {
       const scope = { mapId: "map_start", region: { x: 2, y: 3, width: 8, height: 6 } };
       expect(fastApplyTurn(composePiTask("여기 상점 만들어 줘", formatV2RegionNote(scope, "여기 상점 만들어 줘")))).toBe(true);
-      expect(fastApplyTurn(composePiTask("여기 나무 심어 줘", formatV2RegionNote(scope, "여기 나무 심어 줘")))).toBe(false);
+      expect(fastApplyTurn(composePiTask("여기 나무 심어 줘", formatV2RegionNote(scope, "여기 나무 심어 줘")))).toBe(true);
+      expect(fastApplyTurn(composePiTask("추리 게임 하나 끝까지 만들어 줘", formatV2RegionNote(scope, "추리 게임 하나 끝까지 만들어 줘")))).toBe(false);
       expect(fastApplyTurn("마을에 상점 만들어 줘")).toBe(false);
+      const wholeGameProject = createBlankProject();
+      wholeGameProject.gameBlueprint = {
+        title: "별빛 추리",
+        premise: "추리 게임",
+        request: "짧은 추리 RPG 게임을 끝까지 만들어 줘",
+        places: [{ id: "p1", name: "광장", kind: "village" }],
+        steps: [{ id: "s1", place: "p1", goal: "단서 찾기" }],
+        ending: { name: "진실", condition: "s1" },
+      } as never;
+      const selectedContinue = composePiTask("계속", formatV2RegionNote(scope, "계속"));
+      expect(fastApplyTurn(selectedContinue, wholeGameProject)).toBe(false);
+      expect(directV2Turn(wholeGameProject, selectedContinue)).toBe(false);
+      expect(fastApplyTurn(composePiTask("여기 나무 심어 줘", formatV2RegionNote(scope, "여기 나무 심어 줘")), wholeGameProject)).toBe(true);
       const warnings = fastWarnings([
         { key: "g1", source: "gate", text: "[게임 검사 방 쓰임] 도구점: pharmacy_shop(가게) 에 찻상(붉은 천) 1×1(10,5) — 그 방의 쓰임에 안 맞는다. tile_erase 로 걷어 낸다" },
         { key: "g1", source: "gate", text: "같은 열쇠" },
@@ -1427,6 +1448,39 @@ describe("intentDeclaration", () => {
       expect(warnings).toHaveLength(1);
       expect(warnings[0]!.text).toBe("도구점: pharmacy_shop(가게) 에 찻상(붉은 천) 1×1(10,5)");
       expect(warnings[0]!.detail).toContain("tile_erase");
+    });
+
+    it("비-게임전체 일반 요청(edit·audio·place)은 directV2Turn 으로 todo 강제·노출 없이 돌고, 게임 전체 제작만 todo 를 싣는다", () => {
+      const project = createBlankProject();
+      expect(directV2Turn(project, "포션 가격을 30골드로 바꿔 줘")).toBe(true);
+      expect(directV2Turn(project, "브금을 잔잔한 마을 음악으로 바꿔 줘")).toBe(true);
+      expect(directV2Turn(project, "촌장 집 맵을 만들어 줘")).toBe(true);
+      expect(directV2Turn(project, "짧은 추리 RPG 게임을 끝까지 만들어 줘")).toBe(false);
+
+      let requiredTool: string | undefined;
+      const editReq = { task: "포션 가격을 30골드로 바꿔 줘", provider: "local-cli:codex", mapIds: [], project, currentMapId: project.startMapId } as never;
+      const editTurn = createV2Turn(editReq, {}, { captureVqaShots: async () => ({ shots: [], failed: [] }) });
+      const editEnv = {
+        ctx: { project, currentMapId: project.startMapId, assistantRun: true },
+        request: editReq,
+        emit: () => {},
+        record: () => {},
+        checkpoint: async () => {},
+        sideChat: async () => "{}",
+        requireToolNextTurn: (name?: string) => { requiredTool = name ?? "*"; },
+      };
+      const editListed = editTurn.hooks.tools(editEnv as never).map((t) => t.name);
+      editTurn.hooks.beforeFirstPrompt?.(editEnv as never);
+      expect(editListed).not.toContain("todo");
+      expect(requiredTool).toBeUndefined();
+
+      const gameReq = { task: "짧은 추리 RPG 게임을 끝까지 만들어 줘", provider: "local-cli:codex", mapIds: [], project, currentMapId: project.startMapId } as never;
+      const gameTurn = createV2Turn(gameReq, {}, { captureVqaShots: async () => ({ shots: [], failed: [] }) });
+      const gameEnv = { ...editEnv, request: gameReq };
+      const gameListed = gameTurn.hooks.tools(gameEnv as never).map((t) => t.name);
+      gameTurn.hooks.beforeFirstPrompt?.(gameEnv as never);
+      expect(gameListed).toContain("todo");
+      expect(requiredTool).toBe("todo");
     });
 
     it("감사 한 줄에 출처·모드·공간·시설·툴·소요가 실린다", () => {

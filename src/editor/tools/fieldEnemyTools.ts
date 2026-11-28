@@ -500,6 +500,7 @@ export const FIELD_ENEMY_TOOLS: readonly ToolDefinition[] = [
       vanishSwitchId: { type: 'string', description: '이 스위치가 켜지면 사라진다(추격을 끝내는 안전 지점·도망 성공). appearSwitchId 와 같이 쓴다' },
       checkpointOnEntry: { type: 'boolean', description: '이 맵에 처음 들어선 자리에 진입 체크포인트를 둔다(맵당 하나). 이 적에게 져서 게임 오버가 되면 「다시 시작」이 타이틀 대신 그 자리에서, 진행·HP 회복한 채로 이어진다. 세게 맞춘 순찰·추격 적이 있는 맵에 준다' },
       factionId: { type: 'string', description: '진영(set_factions 로 정의한 id). 적대(태도 -1 이하) 진영의 보이는 적과 2칸 안에서 마주치면 맵 위에서 짧게 부딪히고 전력이 약한 쪽이 사라진다(맵에 다시 들어오면 돌아온다). 플레이어는 두 진영 모두에게 덮쳐진다. 생략 = 선두 적 레코드의 factionId(있고 정의된 진영일 때), 그것도 없으면 진영 싸움 없음' },
+      name: { type: 'string', description: '선택 필드 적 이벤트 표시 이름' },
       id: { type: 'string' },
     }, ['mapId', 'x', 'y']),
     invalidArgsExample: { mapId: 'map_dungeon_1', x: 12, y: 8, troopId: 'troop_bat', behavior: 'chase', sightRange: 4, pace: 'normal' },
@@ -654,8 +655,9 @@ export const FIELD_ENEMY_TOOLS: readonly ToolDefinition[] = [
         throw new ToolError(`정의되지 않은 진영입니다: ${explicitFaction} — set_factions 로 먼저 진영과 태도(서로 -1 이하 = 싸움)를 정하세요. 있는 진영: ${[...declaredFactions].join(', ') || '없음'}`, { code: 'unknown-faction', mapId: map.id });
       }
       const fieldFactionId = explicitFaction ?? (lead?.factionId && declaredFactions.has(lead.factionId) ? lead.factionId : undefined);
+      const eventName = typeof args.name === 'string' && args.name.trim() ? args.name.trim() : undefined;
       const event: GameEvent = {
-        id, x: start.x, y: start.y, trigger: { kind: 'eventTouch' }, commands: [],
+        id, ...(eventName ? { name: eventName } : {}), x: start.x, y: start.y, trigger: { kind: 'eventTouch' }, commands: [],
         pages: fieldEnemyPages({ id, troopId, graphic, clearSwitchId, movement, alert, canEscape, respawnSec, appearSwitchId, vanishSwitchId }),
         ...(fieldFactionId ? { fieldFactionId } : {}),
       };

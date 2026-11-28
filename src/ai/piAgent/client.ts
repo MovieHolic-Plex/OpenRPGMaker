@@ -16,6 +16,7 @@ import { assistantEngineLead, loadAssistantEngine } from '../localCliEngine';
 import { leadForRequest } from '../v2/turn/split';
 import { loadTeamLead } from '../teamLeadStore';
 import { otherGameLooks, rememberGameLooks } from './gameLooks';
+import { jsonEqual } from "../../util/structuralJson";
 
 export interface RunPiAgentClientOptions {
   /** Campaign supervisor retains the partial result to repair it; it must inspect production issues before completion. */
@@ -291,18 +292,33 @@ export async function runPiAgentViaCompanion(request: PiAgentRequest, options: R
           await defaultYieldToUi();
           options.signal?.throwIfAborted();
           project = await options.onCheckpoint(event);
+          const sent = restoreCheckpointProject(latestBase, event.project, event.unchangedKeys, event.unchangedTilesetIds);
           // 워커는 이 적용본(돌려준 프로젝트, 없으면 받은 체크포인트)을 accepted 로 삼는다 — 같은 것을 그림 되붙이기 기준으로 둔다.
-          latestBase = project ?? restoreCheckpointProject(latestBase, event.project, event.unchangedKeys, event.unchangedTilesetIds);
+          latestBase = project ?? sent;
+          // 슬림 체크포인트는 무거운 키를 걷어낸 델타만 비교해 워커 사본과 같으면 생략하고, 비슬림 체크포인트는 accepted 사본을 그대로 돌려보낸다.
+          const hasSlimUnchanged = Boolean(event.unchangedKeys?.length || event.unchangedTilesetIds?.length);
+          const slimmedAck = project && hasSlimUnchanged
+            ? slimForAck(project, event.unchangedKeys ?? [], event.unchangedTilesetIds ?? [])
+            : undefined;
+          const ackProject = project
+            ? (hasSlimUnchanged ? (jsonEqual(slimmedAck, event.project) ? undefined : slimmedAck) : project)
+            : undefined;
+          options.onEvent?.({ type: "execution_status", name: "checkpoint.apply", summary: "단계 적용 완료", ok: true, data: { checkpointId: event.checkpointId } });
+          const ackWire = await piRequestBody({ checkpointId: event.checkpointId, ok: true, ...(ackProject ? { project: ackProject } : {}) }, options.signal);
+          const ack = await postAck(() => fetchCompanion(companionAuthUrl("/v1/agent/checkpoint", request.provider), {
+            method: "POST",
+            ...ackWire,
+            headers: ackWire.headers,
+            signal: ackSignal(120_000),
+          }, { fetchImpl: doFetch }));
+          if (!ack.ok) throw new PiAgentClientError(stale ? `적용 응답을 전달하지 못했습니다(${ack.status}) — 워커 연결이 먼저 끊겼습니다.` : `적용 응답을 전달하지 못했습니다(${ack.status}).`, ack.status);
+          return;
         } catch (error) {
           checkpointError = error;
           issue = error instanceof Error ? error.message : String(error);
         }
-        options.onEvent?.({ type: "execution_status", name: "checkpoint.apply", summary: issue ? "단계 적용 실패" : "단계 적용 완료", ok: issue === undefined, data: { checkpointId: event.checkpointId, issue } });
-        // 받은 모양 그대로 돌려준다 — 워커가 뺀 키·타일셋을 자기 사본에서 다시 붙인다.
-        const ackProject = project && (event.unchangedKeys?.length || event.unchangedTilesetIds?.length)
-          ? slimForAck(project, event.unchangedKeys ?? [], event.unchangedTilesetIds ?? [])
-          : project;
-        const ackWire = await piRequestBody({ checkpointId: event.checkpointId, ok: issue === undefined, issue, project: ackProject }, options.signal);
+        options.onEvent?.({ type: "execution_status", name: "checkpoint.apply", summary: "단계 적용 실패", ok: false, data: { checkpointId: event.checkpointId, issue } });
+        const ackWire = await piRequestBody({ checkpointId: event.checkpointId, ok: false, issue }, options.signal);
         const ack = await postAck(() => fetchCompanion(companionAuthUrl("/v1/agent/checkpoint", request.provider), {
           method: "POST",
           ...ackWire,

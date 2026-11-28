@@ -490,8 +490,20 @@ export function resolveMaterialByLabel(
     if (!group || bagGroup) return materialAccessForTile(tileset, hit);
   }
 
-  // 그룹 필수였는데 실패 → 단일 타일 폴백(산포) 또는 missing
+  // 그룹 필수였는데 타일 매칭이 단일 타일에만 걸린 경우 — 타일셋의 채울 수 있는 그룹 이름을 한 번 더 대조한다(예: "길" → "버들항 길 포석").
   if (options.requireAutotileGroup) {
+    const groupCandidates = scoredGroupCandidates(tileset, terms).filter((g) => {
+      if (g.score < 55) return false;
+      const labelNorm = normalizeMaterialQuery(g.label);
+      return Boolean(labelNorm) && terms.some((term) => Boolean(term) && labelNorm.includes(term));
+    });
+    groupCandidates.sort((a, b) => b.score - a.score || a.tileId - b.tileId);
+    for (const cand of groupCandidates) {
+      const group = groupContainingTile(tileset, cand.tileId);
+      if (group && isFillRegionGroup(tileset, group)) {
+        return materialAccessForGroup(tileset, group, cand);
+      }
+    }
     // 라벨은 있는데(정확 그룹명 또는 강한 라벨 매칭) 면 채우기 그룹이 아니다 — 같은 라벨을 다시 추천하면
     // 모델이 같은 실패를 반복한다. 이유와 채울 수 있는 재료를 준다.
     if (exactGroup || strong.length > 0) {

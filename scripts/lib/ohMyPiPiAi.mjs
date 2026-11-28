@@ -125,6 +125,7 @@ export function markOhMyPiWorkerStale() {
 function startWorker() {
   if (workerStale) stopOhMyPiWorker();
   if (workerPortPromise) return workerPortPromise;
+  workerSentHashes.clear();
   let syncFailed = false;
   let promise;
   promise = new Promise((resolve, reject) => {
@@ -227,6 +228,7 @@ function startWorker() {
         console.error(`[oh-my-pi-worker] exited: code=${code ?? "none"}, signal=${signal ?? "none"}`);
         workerChild = null;
         workerPortPromise = null;
+        workerSentHashes.clear();
       }
       fail(new Error(startupLog
         ? `oh-my-pi worker exited (${code ?? "?"}): ${startupLog}`
@@ -311,11 +313,14 @@ function withHeavyRaw(envelope, entries) {
   return `${envelope.slice(0, -1)}${envelope.length > 2 ? "," : ""}"heavyRaw":{${raw}}}`;
 }
 
+const workerSentHashes = new Set();
+
 export function stopOhMyPiWorker() {
   workerChild?.kill();
   workerChild = null;
   workerPortPromise = null;
   workerStale = false;
+  workerSentHashes.clear();
 }
 
 export async function createOhMyPiAdapters() {
@@ -495,16 +500,23 @@ export async function createOhMyPiAdapters() {
         body: raw.length ? withHeavyRaw(envelope, raw.map((hash) => [hash, heavy.blobs[hash]])) : envelope,
         ...(options.signal ? { signal: options.signal } : {}),
       });
-      // 무거운 키는 해시만 보내고 워커가 파싱해 둔 것을 쓴다. 워커가 모르면(막 떴거나 밀어냈으면) 409 로 그 해시만 받는다.
-      let response = await post([]);
+      // 무거운 키는 해시만 보내고 워커가 파싱해 둔 것을 쓴다. 이번 워커 프로세스에 아직 안 보낸 해시는 첫 요청에 바로 실어 이중 409 왕복을 막는다.
+      const unsent = heavy
+        ? [...new Set(Object.values(heavy.refs))].filter((hash) => !workerSentHashes.has(hash) && typeof heavy.blobs[hash] === "string")
+        : [];
+      let response = await post(unsent);
       if (heavy && response.status === 409) {
         const payload = await response.json().catch(() => ({}));
         if (payload?.error !== "heavy-missing" || !Array.isArray(payload.missing)) {
           throw Object.assign(new Error(payload?.error || "oh-my-pi worker 409"), { status: 409 });
         }
+        for (const hash of payload.missing) workerSentHashes.delete(hash);
         const missing = payload.missing.filter((hash) => typeof heavy.blobs[hash] === "string");
         timer.mark("workerMissing", `${missing.length}`);
         response = await post(missing);
+      }
+      if (heavy && response.ok && response.headers.get("X-Oprn-Heavy-Refs") === "1") {
+        for (const hash of Object.values(heavy.refs)) workerSentHashes.add(hash);
       }
       if (heavy && response.ok && response.headers.get("X-Oprn-Heavy-Refs") !== "1") {
         // 해시를 모르는 옛 워커(패키지 빌드가 어긋난 경우) — 빈 키로 돌고 있다. 끊고 되살린 프로젝트로 다시 보낸다.

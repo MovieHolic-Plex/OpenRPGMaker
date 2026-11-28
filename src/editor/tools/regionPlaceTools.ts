@@ -12,6 +12,8 @@
 // - 영역 밖에서 생기는 것은 **새 맵**(실내·던전)과 그 맵의 이벤트뿐이다. 결과 data.createdMapIds 로 알린다.
 // - 복제본에서 다 지은 뒤 한 번에 반영한다 — 중간에 실패하면 아무것도 남지 않는다.
 // - 품목은 이 게임의 데이터베이스에서 고른다(없는 아이템을 만들지 않는다). 고를 것이 없으면 경고로 알린다.
+import { isPassable } from "@/project/collision";
+import { preloadRegionReferenceScene } from "@/project/regionReferenceImport";
 import type { MapId, MapTreeNode, Project } from "@/project/types";
 import { COMBINED_TOWN_TILESET_ID } from "@/project/defaults/constants";
 import { requireMap } from "./mapHelpers";
@@ -239,13 +241,14 @@ function outdoorRecipe(work: Project, mapId: MapId, region: Rect, recipe: Outdoo
   }
   const project = forkProject(work);
   const built = recipe.build(project, mapId, region);
+  unburyStartPositionIfNeeded(project, mapId, region);
   const eventIds: string[] = [];
   let keeper: { eventId: string; x: number; y: number; service: string } | null = null;
   if (built.npc && inside(region, built.npc.x, built.npc.y)) {
-    const npc = callTool(project, "place_npc", {
-      mapId, x: built.npc.x, y: built.npc.y, name: built.npc.name, graphic: { query: built.npc.graphic },
+    const npc = placeSafeNpc(project, {
+      mapId, x: built.npc.x, y: built.npc.y, name: built.npc.name, graphicQuery: built.npc.graphic,
       pages: [{ lines: built.npc.lines, commands: built.npc.commands ?? [] }],
-    }).data as { eventId: string; x: number; y: number };
+    });
     if (!inside(region, npc.x, npc.y)) throw new ToolError(`${built.npc.name} 이(가) 영역 밖(${npc.x},${npc.y})에 섰다`, { code: "npc-outside-region" });
     eventIds.push(npc.eventId);
     keeper = { eventId: npc.eventId, x: npc.x, y: npc.y, service: built.npc.commands?.length ? "상점" : "대화" };
@@ -326,6 +329,155 @@ function nestUnder(project: Project, parentId: string, childIds: readonly string
   }
 }
 
+function keeperGraphicCandidates(query: string): string[] {
+  const table: Record<string, readonly string[]> = {
+    신부: ["신부", "승려", "수녀", "학자", "노인", "중절모 신사", "마을 사람", "청년 남성", "젊은 여성", "villager"],
+    대장장이: ["대장장이", "대머리 남성 주민", "중년 남성", "상인", "청년 남성", "마을 사람", "villager"],
+    여관: ["여관", "젊은 여성", "중년 여성", "상인", "마을 사람", "villager"],
+    상인: ["상인", "청년 남성", "젊은 여성", "중년 남성", "마을 사람", "villager"],
+    학자: ["학자", "중절모 신사", "노인", "청년 남성", "마을 사람", "villager"],
+    병사: ["병사", "경비", "청년 남성", "마을 사람", "villager"],
+  };
+  return [...new Set([...(table[query] ?? []), query, "마을 사람", "청년 남성", "젊은 여성", "villager"])];
+}
+
+function placeSafeNpc(
+  project: Project,
+  args: { mapId: MapId; x: number; y: number; name: string; graphicQuery: string; pages: Record<string, unknown>[] },
+): { eventId: string; x: number; y: number } {
+  let lastError: unknown;
+  for (const candidate of keeperGraphicCandidates(args.graphicQuery)) {
+    const trial = forkProject(project);
+    try {
+      const res = callTool(trial, "place_npc", {
+        mapId: args.mapId,
+        x: args.x,
+        y: args.y,
+        name: args.name,
+        graphic: { query: candidate },
+        pages: args.pages,
+      });
+      for (const key of Object.keys(trial) as (keyof Project)[]) {
+        (project as unknown as Record<string, unknown>)[key] = trial[key];
+      }
+      return res.data as { eventId: string; x: number; y: number };
+    } catch (err) {
+      lastError = err;
+    }
+  }
+  throw lastError instanceof Error ? lastError : new ToolError(`주인 NPC(${args.name}) 배치 실패`, { code: "npc-failed" });
+}
+
+function ensureWalkableCell(project: Project, mapId: MapId, x: number, y: number): void {
+  const map = requireMap(project, mapId);
+  if (x < 0 || y < 0 || x >= map.width || y >= map.height) return;
+  const idx = y * map.width + x;
+  if (isPassable(project, map, x, y)) return;
+  let fallbackTile = 0;
+  for (let i = 0; i < map.lowerTiles.length; i += 1) {
+    const t = map.lowerTiles[i] ?? -1;
+    const pf = t >= 0 ? project.tilesets[map.tilesetId]?.passability?.[t] : undefined;
+    if (t >= 0 && (!pf || pf.up || pf.down || pf.left || pf.right)) {
+      fallbackTile = t;
+      break;
+    }
+  }
+  map.lowerTiles[idx] = fallbackTile;
+  map.upperTiles[idx] = -1;
+  if (map.upperOverlayTiles) map.upperOverlayTiles[idx] = -1;
+  if (map.upperTileStacks) delete map.upperTileStacks[idx];
+}
+
+function unburyStartPositionIfNeeded(project: Project, mapId: MapId, region: Rect, preferred?: { x: number; y: number }): void {
+  if (project.startMapId !== mapId) return;
+  const map = requireMap(project, mapId);
+  if (isPassable(project, map, project.startPos.x, project.startPos.y)) return;
+  if (preferred && inside(region, preferred.x, preferred.y)) {
+    ensureWalkableCell(project, mapId, preferred.x, preferred.y);
+    if (isPassable(project, map, preferred.x, preferred.y)) {
+      project.startPos = { ...project.startPos, x: preferred.x, y: preferred.y };
+      return;
+    }
+  }
+  for (let y = region.y + region.height - 1; y >= region.y; y -= 1) {
+    for (let x = region.x; x < region.x + region.width; x += 1) {
+      if (isPassable(project, map, x, y)) {
+        project.startPos = { ...project.startPos, x, y };
+        return;
+      }
+    }
+  }
+}
+
+function clearCellsUpperObstacles(
+  work: Project,
+  mapId: MapId,
+  region: Rect,
+  targetRect: Rect = region,
+  extraCells: readonly { x: number; y: number }[] = [],
+): Project {
+  const cleared = forkProject(work);
+  const map = requireMap(cleared, mapId);
+  const locked = new Set<number>(map.terrainDesign?.lockedCells ?? []);
+  const occupiedEvents = new Set(map.events.map((ev) => `${ev.x},${ev.y}`));
+  const targetCells = new Set<string>();
+  for (let y = targetRect.y; y < targetRect.y + targetRect.height; y += 1) {
+    for (let x = targetRect.x; x < targetRect.x + targetRect.width; x += 1) {
+      if (inside(region, x, y)) targetCells.add(`${x},${y}`);
+    }
+  }
+  for (const c of extraCells) {
+    if (inside(region, c.x, c.y)) targetCells.add(`${c.x},${c.y}`);
+  }
+  const protectedCells = new Set<string>();
+  for (const r of map.layoutPlan?.regions ?? []) {
+    if (r.role !== "house") continue;
+    for (let y = Math.max(0, r.y - 1); y < Math.min(map.height, r.y + r.h); y += 1) {
+      for (let x = Math.max(0, r.x); x < Math.min(map.width, r.x + r.w); x += 1) {
+        protectedCells.add(`${x},${y}`);
+      }
+    }
+  }
+  if (map.structurePlacements?.length) {
+    map.structurePlacements = map.structurePlacements.filter((sp) => {
+      const sx = (sp as { x?: number }).x ?? 0;
+      const sy = (sp as { y?: number }).y ?? 0;
+      const sw = (sp as { w?: number; width?: number }).w ?? (sp as { width?: number }).width ?? 1;
+      const sh = (sp as { h?: number; height?: number }).h ?? (sp as { height?: number }).height ?? 1;
+      let whollyCleared = true;
+      for (let y = sy; y < sy + sh && whollyCleared; y += 1) {
+        for (let x = sx; x < sx + sw; x += 1) {
+          const idx = y * map.width + x;
+          if (!targetCells.has(`${x},${y}`) || locked.has(idx) || occupiedEvents.has(`${x},${y}`)) {
+            whollyCleared = false;
+            break;
+          }
+        }
+      }
+      if (!whollyCleared) {
+        for (let y = sy; y < sy + sh; y += 1) {
+          for (let x = sx; x < sx + sw; x += 1) protectedCells.add(`${x},${y}`);
+        }
+        return true;
+      }
+      return false;
+    });
+  }
+  for (const key of targetCells) {
+    if (occupiedEvents.has(key) || protectedCells.has(key)) continue;
+    const [xs, ys] = key.split(",");
+    const x = Number(xs);
+    const y = Number(ys);
+    const idx = y * map.width + x;
+    if (locked.has(idx)) continue;
+    map.upperTiles[idx] = -1;
+    if (map.upperOverlayTiles) map.upperOverlayTiles[idx] = -1;
+    if (map.upperTileStacks) delete map.upperTileStacks[idx];
+    if (map.shadowBits) map.shadowBits[idx] = 0;
+  }
+  return cleared;
+}
+
 function inside(rect: Rect, x: number, y: number): boolean {
   return x >= rect.x && y >= rect.y && x < rect.x + rect.width && y < rect.y + rect.height;
 }
@@ -370,6 +522,7 @@ function placeKitExterior(work: Project, mapId: MapId, region: Rect, kitIds: rea
       y: front.y - 1 - kit.door.dy,
     };
     if (origin.y < region.y) { failures.push(`${kit.id}: 영역 위로 넘친다`); continue; }
+    if (origin.y + kit.height - 1 > region.y + region.height - 1) { failures.push(`${kit.id}: 영역 아래로 넘친다`); continue; }
     const trial = forkProject(work);
     try {
       callTool(trial, "stamp_object", { objectId: `kit:${tilesetId}/${kit.id}`, mapId, x: origin.x, y: origin.y });
@@ -382,22 +535,49 @@ function placeKitExterior(work: Project, mapId: MapId, region: Rect, kitIds: rea
   return null;
 }
 
-function placeExterior(work: Project, mapId: MapId, region: Rect, recipe: Pick<BuildingRecipe, "big" | "kits" | "onlyKits" | "label">): { project: Project; exterior: Exterior } {
+function tilesetEntranceKitIds(work: Project, tilesetId: string, kind: RegionPlaceKind, big: boolean): string[] {
+  const kits = (work.tilesets[tilesetId]?.structureKits ?? []) as {
+    id: string;
+    name?: string;
+    width?: number;
+    height?: number;
+    parts?: { kind: string; dx: number; dy: number }[];
+  }[];
+  const withDoor = kits.filter((k) => k.width && k.height && k.parts?.some((p) => p.kind === "entrance"));
+  const keywordByKind: Partial<Record<RegionPlaceKind, RegExp>> = {
+    shop: /shop|store|mart|market|상점|가게|잡화|전방|주막/iu,
+    weapon_shop: /weapon|arm|smith|forge|무기|대장간/iu,
+    smithy: /smith|forge|대장간/iu,
+    inn: /inn|hotel|ryokan|lodge|여관|객잔|주막|숙소/iu,
+    tavern: /tavern|bar|izakaya|pub|주점|술집|주막/iu,
+    bakery: /cafe|bakery|bread|food|빵|다방|식당/iu,
+    pharmacy: /pharm|clinic|herb|약방|의원|약국/iu,
+    chapel: /chapel|church|shrine|temple|교회|신사|사당|성당/iu,
+    school: /school|academy|seodang|학교|서당|학당/iu,
+    guard_post: /guard|police|post|barracks|초소|관아|파출소|병영/iu,
+    warehouse: /ware|shed|barn|storage|창고|헛간|곳간/iu,
+    house: /house|home|cabin|hut|giwa|choga|apt|집|주택|민가|오두막|기와|초가/iu,
+  };
+  const kw = keywordByKind[kind];
+  const area = (k: { width?: number; height?: number }) => (k.width ?? 1) * (k.height ?? 1);
+  return [...withDoor]
+    .sort((a, b) => {
+      const aMatch = kw && kw.test(`${a.id} ${a.name ?? ""}`) ? 1 : 0;
+      const bMatch = kw && kw.test(`${b.id} ${b.name ?? ""}`) ? 1 : 0;
+      if (aMatch !== bMatch) return bMatch - aMatch;
+      return big ? area(b) - area(a) : Math.abs(area(a) - 36) - Math.abs(area(b) - 36);
+    })
+    .map((k) => k.id);
+}
+
+function placeExteriorOnce(work: Project, mapId: MapId, region: Rect, recipe: Pick<BuildingRecipe, "kind" | "big" | "kits" | "onlyKits" | "label">, failures: string[]): { project: Project; exterior: Exterior } | null {
   const map = requireMap(work, mapId);
   const tilesetId = map.tilesetId;
-  const failures: string[] = [];
   const big = recipe.big;
   if (recipe.kits?.length) {
     const placed = placeKitExterior(work, mapId, region, recipe.kits, failures);
     if (placed) return placed;
-    if (recipe.onlyKits) {
-      throw new ToolError(
-        tilesetId === "beodeul_city"
-          ? `영역 (${region.x},${region.y}) ${region.width}×${region.height} 안에 ${recipe.label} 외관이 서지 않는다 — 영역을 더 넓고 높게 잡는다. 시도: ${failures.slice(0, 3).join(" / ")}`
-          : `맵 '${map.name}' 의 칩셋 '${tilesetId}' 에는 ${recipe.label} 외관 키트가 없다(버들항 칩셋만). 그 칩셋의 구성 도구로 짓는다.`,
-        { code: tilesetId === "beodeul_city" ? "region-too-small" : "unsupported-tileset", mapId },
-      );
-    }
+    if (recipe.onlyKits) return null;
   }
   if (tilesetId === "beodeul_city") {
     const centerX = region.x + Math.floor(region.width / 2);
@@ -423,7 +603,14 @@ function placeExterior(work: Project, mapId: MapId, region: Rect, recipe: Pick<B
         }
       }
     }
-  } else if (tilesetId === COMBINED_TOWN_TILESET_ID || tilesetId === "forest_harmony") {
+    const fallbackKitIds = tilesetEntranceKitIds(work, tilesetId, recipe.kind, big);
+    if (fallbackKitIds.length > 0) {
+      const placed = placeKitExterior(work, mapId, region, fallbackKitIds, failures);
+      if (placed) return placed;
+    }
+    return null;
+  }
+  if (tilesetId === COMBINED_TOWN_TILESET_ID || tilesetId === "forest_harmony") {
     const width = Math.min(region.width, big ? 11 : 8);
     const height = Math.min(region.height - 1, big ? 9 : 8);
     if (width >= 5 && height >= 6) {
@@ -440,11 +627,59 @@ function placeExterior(work: Project, mapId: MapId, region: Rect, recipe: Pick<B
         failures.push(`build_house: ${(error as Error).message.slice(0, 80)}`);
       }
     }
-  } else {
+    return null;
+  }
+  const themeKitIds = tilesetEntranceKitIds(work, tilesetId, recipe.kind, big);
+  if (themeKitIds.length > 0) {
+    return placeKitExterior(work, mapId, region, themeKitIds, failures);
+  }
+  return null;
+}
+
+function placeExterior(work: Project, mapId: MapId, region: Rect, recipe: Pick<BuildingRecipe, "kind" | "big" | "kits" | "onlyKits" | "label">): { project: Project; exterior: Exterior } {
+  const map = requireMap(work, mapId);
+  const tilesetId = map.tilesetId;
+  const hasThemeKits = tilesetEntranceKitIds(work, tilesetId, recipe.kind, recipe.big).length > 0;
+  const supported = tilesetId === "beodeul_city" || tilesetId === COMBINED_TOWN_TILESET_ID || tilesetId === "forest_harmony" || hasThemeKits;
+  if (!supported && !(recipe.kits?.length && recipeKits(work, tilesetId, recipe.kits).length > 0)) {
     throw new ToolError(
-      `맵 '${map.name}' 의 칩셋 '${tilesetId}' 에는 영역 레시피가 쓸 외관 도구가 아직 없다(버들항·기본 마을 칩셋만). 그 칩셋의 구성 도구로 외관을 짓고 link_*_interior 로 잇는다.`,
+      `맵 '${map.name}' 의 칩셋 '${tilesetId}' 에는 영역 레시피가 쓸 외관 도구가 아직 없다(입구 있는 구조물 키트·버들항·기본 마을 칩셋만). 그 칩셋의 구성 도구로 외관을 짓고 link_*_interior 로 잇는다.`,
       { code: "unsupported-tileset", mapId },
     );
+  }
+  const failures: string[] = [];
+  const direct = placeExteriorOnce(work, mapId, region, recipe, failures);
+  if (direct) return direct;
+  // 영역 안에 나무·덤불·상단 소품이 있어 건물 앉히기가 막혔다면, 먼저 놓일 건물 발자국을 찾은 뒤 그 자리의 상단 소품만 걷어 내고 앉힌다.
+  const probe = placeExteriorOnce(clearCellsUpperObstacles(work, mapId, region), mapId, region, recipe, failures);
+  if (probe) {
+    const narrowRecipe = recipe.kits?.length && recipe.kits.includes(probe.exterior.how)
+      ? { ...recipe, kits: [probe.exterior.how] }
+      : recipe;
+    const narrow = placeExteriorOnce(
+      clearCellsUpperObstacles(work, mapId, region, probe.exterior.box, [probe.exterior.front]),
+      mapId,
+      region,
+      narrowRecipe,
+      [],
+    );
+    if (narrow) return narrow;
+    const minX = Math.max(region.x, probe.exterior.box.x - 1);
+    const minY = Math.max(region.y, probe.exterior.box.y - 1);
+    const paddedBox: Rect = {
+      x: minX,
+      y: minY,
+      width: Math.min(region.x + region.width, probe.exterior.box.x + probe.exterior.box.width + 1) - minX,
+      height: Math.min(region.y + region.height, probe.exterior.box.y + probe.exterior.box.height + 1) - minY,
+    };
+    const padded = placeExteriorOnce(
+      clearCellsUpperObstacles(work, mapId, region, paddedBox, [probe.exterior.front]),
+      mapId,
+      region,
+      narrowRecipe,
+      [],
+    );
+    return padded ?? probe;
   }
   throw new ToolError(
     `영역 (${region.x},${region.y}) ${region.width}×${region.height} 안에 외관과 문 앞 칸이 함께 서는 건물 자리가 없다 — 영역을 더 넓게(가로 7·세로 8 이상) 잡거나 평평한 빈 땅을 고른다.${failures.length ? ` 시도: ${failures.slice(0, 3).join(" / ")}` : ""}`,
@@ -452,19 +687,75 @@ function placeExterior(work: Project, mapId: MapId, region: Rect, recipe: Pick<B
   );
 }
 
+function seedStarterArmsIfSparse(project: Project): void {
+  const equippedIds = new Set(
+    (project.database.actors ?? []).flatMap((a) =>
+      Object.values(a.initialEquipment ?? {}).filter((v): v is string => typeof v === "string"),
+    ),
+  );
+  const unequippedCount = (project.database.equipment ?? []).filter((e) => (e.price ?? 0) > 0 && !equippedIds.has(e.id)).length;
+  if (unequippedCount >= 3) return;
+  const presets: Record<string, unknown>[] = [
+    { id: "equip_shop_iron_sword", name: "강철 검", slot: "weapon", price: 110, statBonuses: { attack: 9 }, description: "단단하게 벼려낸 모험가용 강철 검." },
+    { id: "equip_shop_hunter_dagger", name: "사냥꾼의 단검", slot: "weapon", price: 85, statBonuses: { attack: 6, agility: 5 }, description: "가볍고 날렵해 선제공격에 유리한 단검." },
+    { id: "equip_shop_oak_shield", name: "참나무 방패", slot: "shield", price: 75, statBonuses: { defense: 5 }, description: "초보 모험가를 든든히 지켜주는 나무 방패." },
+    { id: "equip_shop_traveler_cloak", name: "여행자의 망토", slot: "armor", price: 95, statBonuses: { defense: 5, mind: 4 }, description: "비바람과 마법 충격을 덜어주는 튼튼한 망토." },
+    { id: "equip_shop_bronze_helm", name: "청동 투구", slot: "helmet", price: 70, statBonuses: { defense: 4 }, description: "급소를 보호하는 가벼운 청동 투구." },
+  ];
+  const addedIds: string[] = [];
+  for (const preset of presets) {
+    if ((project.database.equipment ?? []).some((e) => e.id === preset.id)) continue;
+    try {
+      callTool(project, "upsert_equipment", { equipment: preset });
+      addedIds.push(String(preset.id));
+    } catch { /* 개별 프리셋 실패는 건너뜀 */ }
+  }
+  if (addedIds.length > 0) {
+    for (const klass of project.database.classes ?? []) {
+      if (!klass.equipmentPermissions) continue;
+      const set = new Set(klass.equipmentPermissions.equipmentIds);
+      for (const id of addedIds) set.add(id);
+      klass.equipmentPermissions = { ...klass.equipmentPermissions, equipmentIds: [...set] };
+    }
+  }
+}
+
+function seedStarterFoodIfSparse(project: Project): void {
+  const foodRe = /빵|고기|술|차|음식|수프|과일|우유|파이|스튜|도시락|food|bread|meal|ale|tea|soup|pie/i;
+  const existingFood = (project.database.items ?? []).filter((item) => item.consumable && (item.price ?? 0) > 0 && foodRe.test(`${item.name} ${item.description ?? ""}`));
+  if (existingFood.length >= 2) return;
+  const presets: Record<string, unknown>[] = [
+    { id: "item_shop_fresh_bread", name: "갓 구운 빵", type: "medicine", scope: "ally", price: 20, consumable: true, occasion: "always", hpRecovery: { flat: 35, percentMax: 0 }, description: "고소한 버터 향이 나는 따뜻한 빵. HP를 35 회복한다." },
+    { id: "item_shop_herb_soup", name: "약초 수프", type: "medicine", scope: "ally", price: 45, consumable: true, occasion: "always", hpRecovery: { flat: 75, percentMax: 0 }, mpRecovery: { flat: 10, percentMax: 0 }, description: "따끈하게 끓여낸 영양 수프. HP 75, MP 10 회복." },
+    { id: "item_shop_honey_pie", name: "꿀 사과 파이", type: "medicine", scope: "ally", price: 65, consumable: true, occasion: "always", hpRecovery: { flat: 110, percentMax: 0 }, description: "달콤한 꿀과 사과를 넣어 구운 파이. HP를 110 회복한다." },
+  ];
+  for (const preset of presets) {
+    if ((project.database.items ?? []).some((i) => i.id === preset.id)) continue;
+    try { callTool(project, "upsert_item", { item: preset }); } catch { /* 개별 프리셋 실패는 건너뜀 */ }
+  }
+}
+
 function pickGoods(project: Project, goods: Goods): string[] {
   if (goods === "none") return [];
+  if (goods === "arms") seedStarterArmsIfSparse(project);
+  if (goods === "food") seedStarterFoodIfSparse(project);
   const items = project.database.items ?? [];
   const sellable = items.filter((item) => (item.price ?? 0) > 0 && item.type !== "special" && item.type !== "switch");
   const armsTypes = new Set(["weapon", "shield", "armor", "helmet", "accessory", "body"]);
   if (goods === "arms") {
-    const equipment = (project.database.equipment ?? []).filter((e) => (e.price ?? 0) > 0).map((e) => e.id);
+    const equippedIds = new Set(
+      (project.database.actors ?? []).flatMap((a) =>
+        Object.values(a.initialEquipment ?? {}).filter((v): v is string => typeof v === "string"),
+      ),
+    );
+    const allEquip = (project.database.equipment ?? []).filter((e) => (e.price ?? 0) > 0);
+    const upgradesFirst = [...allEquip.filter((e) => !equippedIds.has(e.id)), ...allEquip.filter((e) => equippedIds.has(e.id))].map((e) => e.id);
     const armItems = sellable.filter((item) => armsTypes.has(item.type)).map((item) => item.id);
-    return [...equipment, ...armItems].slice(0, 8);
+    return [...upgradesFirst, ...armItems].slice(0, 8);
   }
   const consumable = sellable.filter((item) => item.consumable && !armsTypes.has(item.type));
   if (goods === "food") {
-    const food = consumable.filter((item) => /빵|고기|술|차|음식|수프|과일|우유|food|bread|meal|ale|tea/i.test(`${item.name} ${item.description ?? ""}`));
+    const food = consumable.filter((item) => /빵|고기|술|차|음식|수프|과일|우유|파이|스튜|도시락|food|bread|meal|ale|tea|soup|pie/i.test(`${item.name} ${item.description ?? ""}`));
     return (food.length > 0 ? food : consumable).slice(0, 8).map((item) => item.id);
   }
   return consumable.slice(0, 8).map((item) => item.id);
@@ -483,12 +774,80 @@ interface InteriorData {
   layout?: { rooms?: { kind: string; x0: number; y0: number; x1: number; y1: number }[] };
 }
 
-function keeperSpot(interior: InteriorData, recipe: BuildingRecipe): { x: number; y: number } {
+function keeperSpot(project: Project, interior: InteriorData, recipe: BuildingRecipe): { x: number; y: number } {
   const rooms = interior.layout?.rooms ?? [];
   const room = rooms.find((r) => recipe.counterRoom.test(r.kind)) ?? rooms[0];
-  if (room) return { x: Math.floor((room.x0 + room.x1) / 2), y: Math.min(room.y1, room.y0 + 3) };
-  const exit = interior.exits[0]!;
-  return { x: exit.x, y: Math.max(1, exit.y - 4) };
+  const map = project.maps[interior.mapId];
+  const exits = interior.exits ?? [];
+  const baseSpot = room
+    ? { x: Math.floor((room.x0 + room.x1) / 2), y: Math.min(room.y1, room.y0 + 3) }
+    : { x: exits[0]!.x, y: Math.max(1, exits[0]!.y - 4) };
+  if (!map || recipe.keeper === "shop" || recipe.keeper === "inn") return baseSpot;
+  // 살림집·예배당 등 카운터 뒤가 아닌 주인은 출구 앞·좁은 1칸 통로(길목)를 막지 않는 열린 바닥 칸에 세운다.
+  const xMin = room ? Math.max(1, room.x0) : 1;
+  const xMax = room ? Math.min(map.width - 2, room.x1) : map.width - 2;
+  const yMin = room ? Math.max(1, room.y0) : 1;
+  const yMax = room ? Math.min(map.height - 2, room.y1) : map.height - 2;
+  let best: { x: number; y: number; score: number } | null = null;
+  for (let y = yMin; y <= yMax; y += 1) {
+    for (let x = xMin; x <= xMax; x += 1) {
+      if (!isPassable(project, map, x, y)) continue;
+      if (map.events.some((ev) => ev.x === x && ev.y === y)) continue;
+      const nearExit = exits.some((ex) => Math.abs(x - ex.x) + Math.abs(y - ex.y) < 3 || (x === ex.x && Math.abs(y - ex.y) <= 3));
+      if (nearExit) continue;
+      let openNeighbors = 0;
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
+        if (x + dx >= 0 && y + dy >= 0 && x + dx < map.width && y + dy < map.height && isPassable(project, map, x + dx, y + dy)) {
+          openNeighbors += 1;
+        }
+      }
+      if (openNeighbors < 3) continue;
+      const distToBase = Math.abs(x - baseSpot.x) + Math.abs(y - baseSpot.y);
+      const score = openNeighbors * 10 - distToBase;
+      if (!best || score > best.score) best = { x, y, score };
+    }
+  }
+  return best ? { x: best.x, y: best.y } : baseSpot;
+}
+
+function joseonInteriorPlaceFor(kind: RegionPlaceKind): string {
+  if (kind === "inn" || kind === "tavern" || kind === "bakery") return "joseon-in-inn-22x16";
+  if (kind === "smithy" || kind === "weapon_shop") return "joseon-in-smith-12x10";
+  if (kind === "pharmacy" || kind === "shop") return "joseon-in-pharmacy-12x10";
+  if (kind === "school" || kind === "chapel") return "joseon-in-school-16x14";
+  if (kind === "guard_post") return "joseon-in-office-17x15";
+  return "joseon-in-house-15x15";
+}
+
+function buildSameFamilySimpleRoom(project: Project, tilesetId: string, name: string): InteriorData {
+  const created = callTool(project, "create_map", { name, width: 12, height: 10, tilesetId, border: "none" }).data as { mapId: string };
+  const room = requireMap(project, created.mapId);
+  const ts = project.tilesets[tilesetId];
+  let floorTile = 0;
+  let wallTile = -1;
+  if (ts) {
+    for (let i = 0; i < ts.count; i += 1) {
+      const pf = ts.passability[i];
+      const canWalk = !pf || pf.up || pf.down || pf.left || pf.right;
+      if (floorTile === 0 && canWalk) floorTile = i;
+      if (wallTile < 0 && !canWalk) wallTile = i;
+      if (floorTile !== 0 && wallTile >= 0) break;
+    }
+  }
+  for (let y = 0; y < room.height; y += 1) {
+    for (let x = 0; x < room.width; x += 1) {
+      const idx = y * room.width + x;
+      const isBorder = y === 0 || x === 0 || x === room.width - 1 || (y === room.height - 1 && x !== 5 && x !== 6);
+      room.lowerTiles[idx] = isBorder && wallTile >= 0 ? wallTile : floorTile;
+      room.upperTiles[idx] = -1;
+    }
+  }
+  room.mapRole = "interior";
+  return {
+    mapId: created.mapId,
+    exits: [{ x: 5, y: room.height - 1 }],
+    layout: { rooms: [{ kind: "shop", x0: 2, y0: 2, x1: 9, y1: 7 }] },
+  };
 }
 
 function buildingRecipe(work: Project, mapId: MapId, region: Rect, recipe: BuildingRecipe, name: string): ToolExecResult & { project: Project } {
@@ -496,14 +855,51 @@ function buildingRecipe(work: Project, mapId: MapId, region: Rect, recipe: Build
   const placed = placeExterior(work, mapId, region, recipe);
   let project = placed.project;
   const { exterior } = placed;
-  const interior = callTool(project, "build_hand_interior_room", { name, layout: recipe.layout }).data as InteriorData;
-  const exit = interior.exits?.[0];
-  if (!interior.mapId || !exit) throw new ToolError(`${recipe.label} 실내에 출구가 없다`, { code: "interior-no-exit" });
-  const pair = callTool(project, "create_transfer_pair", {
-    a: { mapId, x: exterior.door.x, y: exterior.door.y },
-    b: { mapId: interior.mapId, x: exit.x, y: exit.y },
-  }).data as { eventIdA: string; eventIdB: string };
-  const spot = keeperSpot(interior, recipe);
+  ensureWalkableCell(project, mapId, exterior.front.x, exterior.front.y);
+  unburyStartPositionIfNeeded(project, mapId, region, exterior.front);
+  const outerTilesetId = requireMap(project, mapId).tilesetId;
+  let interior: InteriorData;
+  let pair: { eventIdA: string; eventIdB: string };
+  if (outerTilesetId === "joseon_baram") {
+    let linked: { interiorMapId: string; enterEventId: string; exitEventIds: string[]; entryLanding: { x: number; y: number } } | null = null;
+    try {
+      const trial = forkProject(project);
+      const res = callTool(trial, "link_joseon_interior", {
+        mapId,
+        door: exterior.door,
+        place: joseonInteriorPlaceFor(recipe.kind),
+        name,
+        replace: true,
+      });
+      project = trial;
+      linked = res.data as { interiorMapId: string; enterEventId: string; exitEventIds: string[]; entryLanding: { x: number; y: number } };
+    } catch {
+      const fallbackRoom = buildSameFamilySimpleRoom(project, outerTilesetId, name);
+      const res = callTool(project, "link_joseon_interior", {
+        mapId,
+        door: exterior.door,
+        interiorMapId: fallbackRoom.mapId,
+        replace: true,
+      });
+      linked = res.data as { interiorMapId: string; enterEventId: string; exitEventIds: string[]; entryLanding: { x: number; y: number } };
+    }
+    const rMap = requireMap(project, linked.interiorMapId);
+    interior = {
+      mapId: linked.interiorMapId,
+      exits: [{ x: linked.entryLanding.x, y: Math.min(rMap.height - 1, linked.entryLanding.y + 1) }],
+      layout: { rooms: [{ kind: "shop", x0: 2, y0: 2, x1: Math.max(3, rMap.width - 3), y1: Math.max(3, rMap.height - 3) }] },
+    };
+    pair = { eventIdA: linked.enterEventId, eventIdB: linked.exitEventIds[0] ?? linked.enterEventId };
+  } else {
+    interior = callTool(project, "build_hand_interior_room", { name, layout: recipe.layout }).data as InteriorData;
+    const exit = interior.exits?.[0];
+    if (!interior.mapId || !exit) throw new ToolError(`${recipe.label} 실내에 출구가 없다`, { code: "interior-no-exit" });
+    pair = callTool(project, "create_transfer_pair", {
+      a: { mapId, x: exterior.door.x, y: exterior.door.y },
+      b: { mapId: interior.mapId, x: exit.x, y: exit.y },
+    }).data as { eventIdA: string; eventIdB: string };
+  }
+  const spot = keeperSpot(project, interior, recipe);
   const commands: Record<string, unknown>[] = [];
   if (recipe.keeper === "shop") {
     const itemIds = pickGoods(project, recipe.goods);
@@ -511,11 +907,16 @@ function buildingRecipe(work: Project, mapId: MapId, region: Rect, recipe: Build
     else warnings.push(`이 게임 데이터베이스에 ${recipe.label}에서 팔 만한 물건(가격 있는 ${recipe.goods === "arms" ? "무기·방어구" : "소모품"})이 없어 주인은 인사만 한다 — 아이템을 만든 뒤 set_shop_stock 으로 채운다`);
   } else if (recipe.keeper === "inn") {
     commands.push({ kind: "inn", price: innPrice(project) });
+  } else if (recipe.kind === "chapel" || recipe.kind === "house") {
+    commands.push(
+      { kind: "recoverAll" },
+      { kind: "text", speaker: recipe.keeperName, body: recipe.kind === "chapel" ? "빛의 축복으로 지친 몸과 마음이 모두 치유되었습니다." : "따뜻하게 쉬어 가렴. 기운이 다 돌아왔단다." },
+    );
   }
-  const npc = callTool(project, "place_npc", {
-    mapId: interior.mapId, x: spot.x, y: spot.y, name: recipe.keeperName, graphic: { query: recipe.keeperGraphic },
+  const npc = placeSafeNpc(project, {
+    mapId: interior.mapId, x: spot.x, y: spot.y, name: recipe.keeperName, graphicQuery: recipe.keeperGraphic,
     pages: [{ lines: [recipe.greeting], commands }],
-  }).data as { eventId: string; x: number; y: number };
+  });
   const eventIds = [pair.eventIdA, pair.eventIdB, npc.eventId];
   if (recipe.savepoint) {
     const save = callTool(project, "place_savepoint", { mapId: interior.mapId, x: spot.x + 2, y: spot.y }).data as { eventId?: string } | undefined;
@@ -572,6 +973,14 @@ const buildRegionPlace: ToolDefinition = {
   // 실측(2026-11-25 assistant-measure-r2 영역 6판): 6판 모두 첫 호출이 「캐릭터 그림 선택을 되돌렸습니다」로 거절돼
   // list_npc_graphics + 재호출로 모델 두 차례를 더 썼다.
   choosesOwnGraphic: true,
+  prepare: (args, project) => {
+    const mapId = typeof args.mapId === "string" ? args.mapId : "";
+    const kind = args.kind as RegionPlaceKind | undefined;
+    if (project?.maps?.[mapId]?.tilesetId === "joseon_baram" && kind && BUILDINGS.some((b) => b.kind === kind)) {
+      return preloadRegionReferenceScene(joseonInteriorPlaceFor(kind)).then(() => undefined, () => undefined);
+    }
+    return Promise.resolve();
+  },
   description:
     "사용자가 맵에서 고른 영역(region) 한 곳에 장소 하나를 통째로 짓는다 — 「여기 상점 만들어 줘」 한 번으로 외관(지붕·벽·문) + 실내 맵(방·가구·계산대) + 문 왕복 이동 + 주인 NPC(상점은 이 게임 DB 품목으로 상점 명령, 여관은 숙박 명령, 교회는 세이브 포인트) 까지 끝낸다. "
     + "kind: shop 도구점·상점 · weapon_shop 무기점 · smithy 대장간 · inn 여관 · tavern 주점 · house 집 · chapel 교회 · bakery 빵집 · pharmacy 약방 · warehouse 창고 · stable 마구간 · school 학교 · guard_post 경비 초소 · windmill 풍차 · lighthouse 등대 · bridge 다리(강이 없으면 영역 안에 남북 강을 낸다) · gate 성문(성문루+양쪽 성벽) · farm 농장(밭+울타리+농부) · market 시장(노점 블록+상인) · forest 숲(나무+가운데 오솔길) · dungeon_entrance 던전 입구(새 던전 맵) · cave_entrance 동굴 입구(새 동굴 맵). "

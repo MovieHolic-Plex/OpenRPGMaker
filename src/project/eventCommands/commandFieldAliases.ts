@@ -150,11 +150,33 @@ function canonicalizeBattleCommand(command: RecordValue): string | undefined {
     delete command.battleProcessing;
     fixes.push(`battleProcessing 안의 battleProcessing 객체를 풀었습니다${moved.length ? `(${moved.join(", ")} 옮김)` : ""}.`);
   }
+  // onWin/onLose/onEscape 등 흔한 전투 결과 분기 별칭을 정본 victoryBranch/defeatBranch/escapeBranch 로 옮긴다.
+  const branchAliases: readonly (readonly [string, "victoryBranch" | "defeatBranch" | "escapeBranch"])[] = [
+    ["onWin", "victoryBranch"],
+    ["onVictory", "victoryBranch"],
+    ["winBranch", "victoryBranch"],
+    ["onLose", "defeatBranch"],
+    ["onDefeat", "defeatBranch"],
+    ["loseBranch", "defeatBranch"],
+    ["onEscape", "escapeBranch"],
+    ["onFlee", "escapeBranch"],
+  ];
+  for (const [alias, canonical] of branchAliases) {
+    if (command[canonical] === undefined && Array.isArray(command[alias])) {
+      command[canonical] = command[alias];
+      delete command[alias];
+      fixes.push(`battleProcessing.${alias} 를 ${canonical} 로 옮겼습니다.`);
+    }
+  }
   // 결과 분기를 써 놓고 branchOnResult 를 빠뜨린 사례(같은 r2: 첫 관장의 승리 분기에 배지·엔딩) — 런타임은 branchOnResult 가
   // 참일 때만 분기를 돌려 배지도 엔딩도 나오지 않았다. 분기에 명령이 있으면 분기하려는 뜻이다.
   if (command.branchOnResult === undefined && (["victoryBranch", "defeatBranch", "escapeBranch"] as const).some(key => Array.isArray(command[key]) && (command[key] as unknown[]).length > 0)) {
     command.branchOnResult = true;
     fixes.push("battleProcessing 에 결과 분기가 있어 branchOnResult:true 를 채웠습니다.");
+  }
+  if (command.canLose === undefined && Array.isArray(command.defeatBranch) && command.defeatBranch.length > 0) {
+    command.canLose = true;
+    fixes.push("battleProcessing 에 패배 분기(defeatBranch)가 있어 canLose:true 를 채웠습니다.");
   }
   const filled = (Object.keys(BATTLE_FLAG_DEFAULTS) as (keyof typeof BATTLE_FLAG_DEFAULTS)[]).filter(key => command[key] === undefined);
   for (const key of filled) command[key] = BATTLE_FLAG_DEFAULTS[key];

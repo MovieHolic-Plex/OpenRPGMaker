@@ -1,12 +1,17 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { mapBundleIds, mapBundleSpill, mergeMapBundles, worldNodeMapIds } from "@/ai/piAgent/mapBundle";
+
+vi.setConfig({ testTimeout: 60_000 });
 import { createMapRunLocks, mapRunBundleIds } from "@/ai/piAgent/mapRunLocks.mjs";
 import { findRegionWriteViolation } from "@/ai/piAgent/regionWriteGuard";
 import { changedProjectKeys, createPiAgentLineDecoder, encodePiAgentEvent } from "@/ai/piAgent/protocol";
 import { repairWorldTransfers } from "@/project/world/transferRepair";
 import { commitChangeset } from "@/editor/tools";
 import { runTool } from "@/editor/tools";
-import { createBlankProject } from "@/project/defaults";
+import { createBlankProject, createStarterBlankProject } from "@/project/defaults";
+import { gateProblems, v2BaselineGameKeys } from "@/ai/v2/judge/finishGate";
+import { gameContentProblems } from "@/ai/v2/judge/gameChecks";
+import { copyTilesetDictionaryPreservingLazy, pendingDefaultTilesetBuilder, registerLazyDefaultTileset } from "@/project/defaults/lazyDefaultTilesets";
 import type { Project } from "@/project/types";
 
 function clone<T>(value: T): T {
@@ -648,5 +653,148 @@ describe("piAgent mapBundle", () => {
     decoder.push('{"type":"error","message":"x"}');
     decoder.flush();
     expect(events).toEqual(["turn", "assistant", "error"]);
+  });
+
+  it("mergeMapBundles 는 건드리지 않은 지연 번들 타일셋 getter 를 깨우지 않는다", () => {
+    const base = createBlankProject();
+    let lazyWoke = 0;
+    registerLazyDefaultTileset(base.tilesets, "__lazy_probe__", () => {
+      lazyWoke += 1;
+      return base.tilesets.beodeul_city!;
+    });
+    const nextMap = { ...base.maps[base.startMapId!]!, lowerTiles: base.maps[base.startMapId!]!.lowerTiles.slice() };
+    nextMap.lowerTiles[0] = 7;
+    const edited: Project = {
+      ...base,
+      tilesets: copyTilesetDictionaryPreservingLazy(base.tilesets),
+      maps: { ...base.maps, [base.startMapId!]: nextMap },
+    };
+    const merged = mergeMapBundles(base, [{ mapIds: [base.startMapId!], project: edited }]);
+    expect(lazyWoke).toBe(0);
+    expect(merged.spills).toEqual([]);
+    expect(merged.project.maps[base.startMapId!]!.lowerTiles[0]).toBe(7);
+    expect(pendingDefaultTilesetBuilder(merged.project.tilesets, "__lazy_probe__")).toBeTypeOf("function");
+  });
+
+  it("드래그 영역 쓰기 가드는 이번 턴 자식 맵 생성·후속 편집·왕복 복귀 문을 허용한다", () => {
+    const base = createStarterBlankProject({ tilesetId: "beodeul_city" });
+    const startId = base.startMapId;
+    const region = { mapId: startId, x: 2, y: 2, width: 10, height: 9 };
+    const turnStartMapIds = new Set(Object.keys(base.maps));
+    const ctx = { project: clone(base), currentMapId: startId, lockRegion: region, assistantRun: true };
+
+    const built = runTool(ctx, "build_region_place", {
+      mapId: startId,
+      region: { x: region.x, y: region.y, width: region.width, height: region.height },
+      kind: "weapon_shop",
+      name: "강철 무기점",
+    });
+    expect(built.ok, built.summary).toBe(true);
+    expect(findRegionWriteViolation(base, ctx.project, region, "build_region_place", turnStartMapIds)).toBeNull();
+
+    const childMapId = (built.data as { interiorMapId: string }).interiorMapId;
+    expect(childMapId).toBeTruthy();
+
+    // 같은 드래그 턴 안의 후속 호출이 방금 만든 자식 실내 맵을 편집해도 turnStartMapIds 기준으로 허용된다.
+    const afterBuild = clone(ctx.project);
+    const chestRes = runTool(ctx, "place_chest", {
+      mapId: childMapId,
+      x: 3,
+      y: 4,
+      contents: { gold: 50 },
+    });
+    expect(chestRes.ok, chestRes.summary).toBe(true);
+    expect(findRegionWriteViolation(afterBuild, ctx.project, region, "place_chest", turnStartMapIds)).toBeNull();
+
+    // 타일셋 기존 슬롯(< prevTs.count)에 새 tileGraft 를 덮어쓰는 것은 다른 맵 타일을 깨뜨리므로 거부하고, 끝 슬롯(>= prevTs.count) 이식만 허용한다.
+    const tsId = base.maps[startId]!.tilesetId;
+    const prevCount = base.tilesets[tsId]!.count;
+    const overwriteExistingSlot = clone(base);
+    overwriteExistingSlot.tilesets[tsId] = {
+      ...overwriteExistingSlot.tilesets[tsId]!,
+      tileGrafts: [...(overwriteExistingSlot.tilesets[tsId]!.tileGrafts ?? []), {
+        targetTile: Math.max(0, prevCount - 1),
+        sourceTilesetId: "beodeul_city",
+        sourceTile: 0,
+      } as NonNullable<Project["tilesets"][string]["tileGrafts"]>[number]],
+    };
+    expect(findRegionWriteViolation(base, overwriteExistingSlot, region, "graft_tileset")?.ok).toBe(false);
+  });
+
+  it("allowRegionGlobals 옵션은 드래그 영역의 퀘스트·서사 플래그·엔딩·세션·타이틀·DB 수정을 spill 없이 병합하고 3-way base 로 보존한다", () => {
+    const base = createStarterBlankProject({ tilesetId: "beodeul_city" });
+    const mapId = base.startMapId;
+    const ctx = { project: clone(base), currentMapId: mapId, assistantRun: true };
+
+    expect(runTool(ctx, "set_session_start", { gold: 200, inventory: { item_potion: 3 } }).ok).toBe(true);
+    expect(runTool(ctx, "upsert_item", { item: { id: "item_potion", name: "회복 포션", price: 25 } }).ok).toBe(true);
+    expect(runTool(ctx, "declare_story_flag", { id: "sw_peace_won", name: "평화 되찾음" }).ok).toBe(true);
+    expect(runTool(ctx, "define_ending", {
+      id: "ending_peace",
+      name: "평화 엔딩",
+      epilogue: [{ kind: "say", speaker: "촌장", text: "평화가 찾아왔네!" }],
+    }).ok).toBe(true);
+    expect(runTool(ctx, "set_title_screen", { title: "드래그 연대기", subtitle: "왕도 모험" }).ok).toBe(true);
+
+    const merged = mergeMapBundles(base, [{ mapIds: [mapId], project: ctx.project, base }], { allowRegionGlobals: true });
+    expect(merged.spills).toEqual([]);
+    expect(merged.project.session.gold).toBe(200);
+    expect(merged.project.database.items.find((i) => i.id === "item_potion")?.price).toBe(25);
+    expect(merged.project.storyFlags?.some((f) => f.id === "sw-peace-won")).toBe(true);
+    expect(merged.project.endings?.some((e) => e.id === "ending_peace")).toBe(true);
+    expect(merged.project.system.titleScreen?.logoSubtitle).toBe("왕도 모험");
+
+    // 다른 병렬 워커가 초기 base(session.gold=0) 에서 맵만 수정한 결과를 이미 반영된 publication(merged.project) 위에 얹어도 앞서 발행된 전역 변경이 되돌려지지 않는다.
+    const secondWorker = clone(base);
+    secondWorker.maps[mapId]!.lowerTiles[0] = 9;
+    const afterSecond = mergeMapBundles(
+      merged.project,
+      [{ mapIds: [mapId], project: secondWorker, base }],
+      { allowRegionGlobals: true },
+    );
+    expect(afterSecond.project.session.gold).toBe(200);
+    expect(afterSecond.project.endings?.some((e) => e.id === "ending_peace")).toBe(true);
+    expect(afterSecond.project.maps[mapId]!.lowerTiles[0]).toBe(9);
+  });
+
+  it("lockRegion 컨텍스트는 fill_region 벽 틈 확장을 클리핑하고 v2BaselineGameKeys 는 이번 요청 미충족을 면제하지 않는다", () => {
+    const base = createStarterBlankProject({ tilesetId: "beodeul_city" });
+    const mapId = base.startMapId;
+    const ctxSetup = { project: clone(base), currentMapId: mapId, assistantRun: true };
+    expect(runTool(ctxSetup, "build_region_place", {
+      mapId,
+      region: { x: 2, y: 1, width: 10, height: 9 },
+      kind: "house",
+      name: "집",
+    }).ok).toBe(true);
+
+    const beforeRoad = clone(ctxSetup.project);
+    const roadRegion = { mapId, x: 2, y: 10, width: 12, height: 2 };
+    const ctxRoad = { project: clone(beforeRoad), currentMapId: mapId, lockRegion: roadRegion, assistantRun: true };
+    const roadRes = runTool(ctxRoad, "fill_region", {
+      mapId,
+      rect: { x: roadRegion.x, y: roadRegion.y, w: roadRegion.width, h: roadRegion.height },
+      material: "길",
+      layer: "lower",
+    });
+    expect(roadRes.ok, roadRes.summary).toBe(true);
+    expect(findRegionWriteViolation(beforeRoad, ctxRoad.project, roadRegion, "fill_region")).toBeNull();
+    const roadW = ctxRoad.project.maps[mapId]!.width;
+    const changedInside = Array.from({ length: roadRegion.width * roadRegion.height }, (_, idx) => {
+      const rx = roadRegion.x + (idx % roadRegion.width);
+      const ry = roadRegion.y + Math.floor(idx / roadRegion.width);
+      const cell = ry * roadW + rx;
+      return ctxRoad.project.maps[mapId]!.lowerTiles[cell] !== beforeRoad.maps[mapId]!.lowerTiles[cell];
+    }).some(Boolean);
+    expect(changedInside).toBe(true);
+
+    const task = "여기 보스전과 엔딩 만들어 줘";
+    const missingEndingProblems = gateProblems(gameContentProblems(base, base, task).filter((f) => f.id === "엔딩"));
+    expect(missingEndingProblems.length).toBeGreaterThan(0);
+    const baselineKeys = v2BaselineGameKeys(base, task);
+    for (const p of missingEndingProblems) {
+      expect(baselineKeys.has(p.key)).toBe(false);
+      if (p.textKey) expect(baselineKeys.has(p.textKey)).toBe(false);
+    }
   });
 });

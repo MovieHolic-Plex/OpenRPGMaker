@@ -18,16 +18,41 @@ export function localCliBinary(id: LocalCliId): string {
 }
 
 let cache: { at: number; rows: LocalCliStatus[] } | undefined;
+const singleCache = new Map<string, { at: number; status: LocalCliStatus }>();
+const DETECT_CACHE_TTL_MS = 30_000;
+
+/** 단일 CLI 상태 확인(30초 캐시 — 매 실행·비평·검토마다 동기 spawnSync 2회를 되풀이하지 않게, 준비 상태만 캐시). */
+export async function detectLocalCli(id: LocalCliId, binary = localCliBinary(id)): Promise<LocalCliStatus> {
+  const now = Date.now();
+  const key = `${id}\u0000${binary}`;
+  const hit = singleCache.get(key);
+  if (hit && now - hit.at < DETECT_CACHE_TTL_MS) return hit.status;
+  const status = await LOCAL_CLI_ADAPTERS[id].detect(binary);
+  if (status.state === "ready") singleCache.set(key, { at: now, status });
+  else singleCache.delete(key);
+  return status;
+}
 
 /** 설치·로그인 상태 전부. 30초 동안은 같은 답(설정 화면이 여러 번 물어도 CLI 를 매번 띄우지 않게). */
 export async function detectLocalClis(options: { fresh?: boolean } = {}): Promise<LocalCliStatus[]> {
-  if (!options.fresh && cache && Date.now() - cache.at < 30_000) return cache.rows;
-  const rows = await Promise.all(LOCAL_CLI_IDS.map((id) => LOCAL_CLI_ADAPTERS[id].detect(localCliBinary(id)).catch((error): LocalCliStatus => ({
-    id, label: LOCAL_CLI_ADAPTERS[id].label, state: "error", stateLabel: "확인 실패", found: false, billing: "unknown", models: [],
-    defaults: { routine: "", deep: "" }, install: { command: "", help: "", url: "" }, login: { command: "", help: "" },
-    problem: error instanceof Error ? error.message : String(error),
-  }))));
-  cache = { at: Date.now(), rows };
+  if (!options.fresh && cache && Date.now() - cache.at < DETECT_CACHE_TTL_MS) return cache.rows;
+  const now = Date.now();
+  const rows = await Promise.all(LOCAL_CLI_IDS.map((id) => {
+    const binary = localCliBinary(id);
+    return LOCAL_CLI_ADAPTERS[id].detect(binary).then((status) => {
+      if (status.state === "ready") singleCache.set(`${id}\u0000${binary}`, { at: now, status });
+      else singleCache.delete(`${id}\u0000${binary}`);
+      return status;
+    }).catch((error): LocalCliStatus => {
+      singleCache.delete(`${id}\u0000${binary}`);
+      return {
+        id, label: LOCAL_CLI_ADAPTERS[id].label, state: "error", stateLabel: "확인 실패", found: false, billing: "unknown", models: [],
+        defaults: { routine: "", deep: "" }, install: { command: "", help: "", url: "" }, login: { command: "", help: "" },
+        problem: error instanceof Error ? error.message : String(error),
+      };
+    });
+  }));
+  cache = { at: now, rows };
   return rows;
 }
 

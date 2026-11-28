@@ -1,4 +1,4 @@
-import { ASSISTANT_CHATGPT_MODEL, atLeastMediumEffort } from "@/ai/chatgptDefault";
+import { ASSISTANT_CHATGPT_MODEL, resolveChatGptRunEffort } from "@/ai/chatgptDefault";
 import { loadAiConfig } from "@/ai/llmClient";
 import { modelForRole } from "@/ai/modelRoles";
 import { runPiAgentViaCompanion } from "@/ai/piAgent/client";
@@ -16,7 +16,12 @@ import { SmallTaskError, type SmallTaskTarget } from "./target";
 export async function runSmallTask(before: Project, target: SmallTaskTarget, request: string, signal: AbortSignal, live?: Project): Promise<Project> {
   const config = loadAiConfig();
   const role = modelForRole(config, "deep");
-  const thinkingLevel = role.model === ASSISTANT_CHATGPT_MODEL ? atLeastMediumEffort(role.thinkingLevel) : role.thinkingLevel;
+  const thinkingLevel = role.model === ASSISTANT_CHATGPT_MODEL
+    ? resolveChatGptRunEffort(role.thinkingLevel, {
+      fastRegion: true,
+      pinnedByUser: Boolean(config.modelSelectionOverrides?.deep),
+    })
+    : role.thinkingLevel;
   const selection = editorState.get().selection;
   const rect = target.kind !== "dbEntry" && selection?.mapId === target.mapId
     ? { x: selection.x, y: selection.y, w: selection.width, h: selection.height }

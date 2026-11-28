@@ -106,9 +106,9 @@ export const SELECTION_CHIP_PRESETS: readonly SelectionChipPreset[] = [
 ] as const;
 
 export const SELECTION_PLACE_PRESETS: readonly SelectionChipPreset[] = [
-  { id: "village", label: "마을", title: "이 자리에 마을 — 지형은 둔 채 집·길만", instruction: "이 선택 영역 안에만 마을을 지어 줘. 집·길·울타리·소품만 깔고 높이·경사로·물은 그대로 둠다." },
+  { id: "village", label: "마을", title: "이 자리에 마을 — 지형은 둔 채 집·길만", instruction: "이 선택 영역 안에만 마을을 지어 줘. 집·길·울타리·소품만 깔고 높이·경사로·물은 그대로 둔다." },
   { id: "dungeon", label: "던전", title: "이 자리에 던전 입구 — 안쪽은 새 던전 맵", instruction: "이 선택 영역 안에 던전 입구를 두고, 그 입구로 이어지는 새 던전 맵을 만들어 줘(author_dungeon 의 entrance 로 이 맵의 그 칸을 가리킨다). 이 맵의 높이·경사로·물은 그대로 둔다." },
-  { id: "forest", label: "숲", title: "이 자리에 숲 — 나무·빈터·오솛길", instruction: "이 선택 영역 안에만 숲을 만들어 줘. 나무 군집·빈터·오솛길만 깔고 절벽 칸·물은 피하며 높이·경사로·물은 그대로 둔다." },
+  { id: "forest", label: "숲", title: "이 자리에 숲 — 나무·빈터·오솔길", instruction: "이 선택 영역 안에만 숲을 만들어 줘. 나무 군집·빈터·오솔길만 깔고 절벽 칸·물은 피하며 높이·경사로·물은 그대로 둔다." },
   { id: "harbor", label: "항구", title: "이 자리에 항구 — 물가에 부두·배", instruction: "이 선택 영역 안에만 항구를 만들어 줘. 물가에 부두·배·창고를 놓고, 물이 없으면 물가를 포함해 다시 고르라고 알려 줘. 높이·경사로·물은 그대로 둔다." },
 ] as const;
 

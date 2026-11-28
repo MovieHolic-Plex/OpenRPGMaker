@@ -229,6 +229,21 @@ const addCompanion: ToolDefinition = {
       name: { type: "string", description: "동료 표시 이름. 생략 시 액터명/검색어" },
       hidden: { type: "boolean", description: "true 면 투명 동료(그래픽 지정 경로만)" },
       joinParty: { type: "boolean", description: "true = also joins the battle party (changeParty add). Needs who.actorId — or, with target.eventId, leave who out to make the actor from that NPC. The existing NPC gets a final page so it leaves the map after joining." },
+      dialogue: {
+        description: "선택 합류 대사(문자열 배열 또는 {before?:string[], joined?:string[]})",
+        oneOf: [
+          { type: "string" },
+          { type: "array", items: { type: "string" } },
+          {
+            type: "object",
+            properties: {
+              before: { type: "array", items: { type: "string" } },
+              joined: { type: "array", items: { type: "string" } },
+            },
+            additionalProperties: false,
+          },
+        ],
+      },
       all: { type: "boolean", description: "action:\"remove\" 에서 전원 해제" },
     },
     required: ["target"],
@@ -277,12 +292,24 @@ const addCompanion: ToolDefinition = {
         ? ({ kind: "removeFollower", all: true } as Command)
         : ({ kind: "removeFollower", name } as Command);
     const join: Command[] = joinParty && who?.kind === "actor" ? [{ kind: "changeParty", actorId: who.actorId, action: "add" } as Command] : [];
+    const beforeLines: string[] = typeof args.dialogue === "string"
+      ? [args.dialogue.trim()].filter(Boolean)
+      : Array.isArray(args.dialogue)
+        ? args.dialogue.filter((l): l is string => typeof l === "string" && l.trim().length > 0)
+        : typeof args.dialogue === "object" && args.dialogue !== null && Array.isArray((args.dialogue as { before?: unknown }).before)
+          ? ((args.dialogue as { before: unknown[] }).before).filter((l): l is string => typeof l === "string" && l.trim().length > 0)
+          : [];
+    const joinedLines: string[] = typeof args.dialogue === "object" && args.dialogue !== null && !Array.isArray(args.dialogue) && Array.isArray((args.dialogue as { joined?: unknown }).joined)
+      ? ((args.dialogue as { joined: unknown[] }).joined).filter((l): l is string => typeof l === "string" && l.trim().length > 0)
+      : [];
+    const beforeCmds: Command[] = beforeLines.map((body) => (name ? { kind: "text", speaker: name, body } : { kind: "text", body }) as Command);
+    const joinedCmds: Command[] = joinedLines.map((body) => ({ kind: "text", body } as Command));
 
     if (existing) {
       const { map, event } = existing;
       const pages = event.pages ?? [];
       const commands = sink ? (sink.commands ??= []) : (event.commands ??= []);
-      commands.push(command, ...join);
+      commands.push(...beforeCmds, command, ...join, ...joinedCmds);
       if (joinParty && sink) commands.push(leaveAfterJoining(draft, event, sink));
       const warnings = action === "add" && !joinParty ? partyJoinWarning(event, who) : [];
       const where = sink
@@ -343,7 +370,7 @@ const addCompanion: ToolDefinition = {
           overlapForbidden: false,
           animationType: "fixedGraphic",
           movement: PASSIVE,
-          commands: [command, ...join, { kind: "setSwitch", switchId, value: true } as Command],
+          commands: [...beforeCmds, command, ...join, ...joinedCmds, { kind: "setSwitch", switchId, value: true } as Command],
         },
       ];
     } else {
@@ -361,7 +388,7 @@ const addCompanion: ToolDefinition = {
           overlapForbidden: true,
           animationType: "fixedGraphic",
           movement: PASSIVE,
-          commands: [command, ...join, { kind: "setSelfSwitch", key: "A", value: true } as Command],
+          commands: [...beforeCmds, command, ...join, ...joinedCmds, { kind: "setSelfSwitch", key: "A", value: true } as Command],
         },
         {
           id: `${id}_page_joined`,

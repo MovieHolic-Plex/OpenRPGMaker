@@ -23,6 +23,7 @@ import type { PiCommandSurface } from "./aiPiAgentCommand";
 export function createPiPublication(base: Project, mode: PiApplyMode, surface: PiCommandSurface, presentation?: {
   humanEdits?: import("@/editor/assistantHumanEdits").AssistantHumanEdits;
   lockRegion?: MapRunLockRegion | null;
+  turnStartMapIds?: ReadonlySet<string>;
   beforeApply(before: Project, next: Project): Promise<void>;
   afterApply(project: Project): void;
 }) {
@@ -70,7 +71,7 @@ export function createPiPublication(base: Project, mode: PiApplyMode, surface: P
     const next = restoreCheckpointProject(project, checkpoint.project, checkpoint.unchangedKeys, checkpoint.unchangedTilesetIds);
     if (!changedProjectKeys(project, next).length) return project;
     if (presentation?.lockRegion) {
-      const violation = findRegionWriteViolation(project, next, presentation.lockRegion, checkpoint.toolName);
+      const violation = findRegionWriteViolation(project, next, presentation.lockRegion, checkpoint.toolName, presentation.turnStartMapIds);
       if (violation) throw new Error(violation.summary);
     }
     if (mode === "step") await approveStage(next, checkpoint.label);

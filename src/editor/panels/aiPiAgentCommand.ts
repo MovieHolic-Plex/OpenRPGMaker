@@ -1,6 +1,6 @@
 import { observeActivitySave } from "./aiActivitySave";
 import { el } from "@/util/dom";
-import { ASSISTANT_CHATGPT_MODEL, atLeastMediumEffort } from "@/ai/chatgptDefault";
+import { ASSISTANT_CHATGPT_MODEL, resolveChatGptRunEffort } from "@/ai/chatgptDefault";
 import { formatLocalCliCost } from "@/ai/localCliEngine";
 import { activityNote, activityPhase, recordActivityEvent } from "@/ai/activityTrace";
 import { createPiPublication } from "./aiPiPublication";
@@ -41,7 +41,7 @@ import { storeCardFromEvent } from "./aiStoreCard";
 import type { StoreCardRequest } from "@/editor/tools/storeTools";
 import { mergeMapBundles } from "@/ai/piAgent/mapBundle";
 import { USER_IMAGES_DROPPED_STATUS } from "@/ai/piAgent/userImages";
-import { changedProjectKeys, type PiAgentDoneEvent, type PiAgentEvent, type PiAgentMode, type PiAgentStats, type PiAgentThinkingLevel } from "@/ai/piAgent/protocol";
+import { changedProjectKeys, restoreCheckpointProject, type PiAgentDoneEvent, type PiAgentEvent, type PiAgentMode, type PiAgentStats, type PiAgentThinkingLevel } from "@/ai/piAgent/protocol";
 import {
   createTeamBoardState,
   markTeamBoardAborted,
@@ -433,9 +433,11 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
   const config = loadAiConfig();
   const applyMode = normalizePiApplyMode(config.piApply);
   const lockRegion = command.mode !== "team" && command.region ? command.region : null;
+  const turnStartMapIds = lockRegion ? new Set(Object.keys(base.maps)) : undefined;
   const publication = createPiPublication(base, applyMode, surface, {
     humanEdits,
     lockRegion,
+    turnStartMapIds,
     beforeApply: (before, next) => ghost.present(before, next, surface.signal),
     afterApply: project => ghost.accept(project),
   });
@@ -457,7 +459,8 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
   /** 수리 실행은 `buildPiRunRequest` 를 안 거쳐 요청을 직접 짜는다 — 실행 턴과 같은 강도를 들도록 같은 판정을 한 번 더 한다. */
   const requestedThinking = preferCallerThinking && options.thinkingLevel ? options.thinkingLevel : deep.thinkingLevel;
   const execThinkingLevel: PiAgentThinkingLevel = deep.model === ASSISTANT_CHATGPT_MODEL
-    ? atLeastMediumEffort(requestedThinking) : requestedThinking;
+    ? resolveChatGptRunEffort(requestedThinking, { pinnedByUser: Boolean(config.modelSelectionOverrides?.[configuredRole]) })
+    : requestedThinking;
   /**
    * 단계 하나를 계측한다. finally 로 닫는 이유: 실행이 중간에 던져도(중단·턴 상한·프로바이더 오류) 그
    * 단계는 닫혀야 한다 — 열린 채 남으면 그 구간이 표에서 통째로 빠져, 정작 알아야 하는 「실패한 턴이 어디서
@@ -746,6 +749,7 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
   };
 
   let results: PiAgentDoneEvent[];
+  const workerBases: Project[] = groups.map(() => base);
   const spendStats: PiAgentStats[] = [];
   const reportSpend = (): void => {
     let turns = 0;
@@ -846,10 +850,24 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
           else offerConstructionLogs(checkpoint.constructionLogs);
           // Parallel explicit map requests publish only their owned bundle on the latest accepted base.
           if (mergedFromBundles) {
-            const next = mergeMapBundles(publication.project, [{ mapIds, project: checkpoint.project }]).project;
+            const workerBase = workerBases[index]!;
+            const workerDraft = restoreCheckpointProject(workerBase, checkpoint.project, checkpoint.unchangedKeys, checkpoint.unchangedTilesetIds);
+            const next = mergeMapBundles(publication.project, [{ mapIds, project: workerDraft, base: workerBase }], { allowRegionGlobals: Boolean(lockRegion) }).project;
             authorMergedSpatialProposal(next, publication.project);
-            return publication.publish({ ...checkpoint, project: next, spatialProof: exportSpatialToolProof(next) });
-          } else return publication.publish(checkpoint);
+            const published = await publication.publish({
+              ...checkpoint,
+              project: next,
+              unchangedKeys: undefined,
+              unchangedTilesetIds: undefined,
+              spatialProof: exportSpatialToolProof(next),
+            });
+            workerBases[index] = published;
+            return published;
+          } else {
+            const published = await publication.publish(checkpoint);
+            workerBases[index] = published;
+            return published;
+          }
         }),
       },
     ))));
@@ -907,15 +925,20 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
   }
   // 팀 모드는 런타임이 이미 맵 묶음으로 병합해 돌려준다. 단일 범위 지정은 여기서 병합한다.
   //
+  const mergeTarget = publication.count > 0 ? publication.project : base;
   let merged = mergedFromBundles
-    ? mergeMapBundles(base, results.map((done, index) => ({ mapIds: groups[index]!, project: done.project })))
+    ? mergeMapBundles(
+        mergeTarget,
+        results.map((done, index) => ({ mapIds: groups[index]!, project: done.project, base: workerBases[index]! })),
+        { allowRegionGlobals: Boolean(lockRegion) },
+      )
     : { project: results[0]!.project, spills: [], conflicts: [] as string[] };
   // 수용 게이트는 «도구가 만든 제안»이라는 증거를 요구하는데, 그 프루프는 객체 정체성에 살아
   // 동반 서비스(워커)에서 건너오지 못한다. 묶음을 여기서 병합했으면 살아있는 문서 위에 얹었다는
   // 증거를 다시 찍고, 워커 결과를 그대로 적용하는 경우(팀·전체 범위)는 워커가 실어 보낸
   // 다이제스트를 되붙인다 — 없으면 게이트가 정당하게 거절한다.
-  if (mergedFromBundles) authorMergedSpatialProposal(merged.project, base);
-  else adoptSpatialToolProof(merged.project, results[0]!.spatialProof, base);
+  if (mergedFromBundles) authorMergedSpatialProposal(merged.project, mergeTarget);
+  else adoptSpatialToolProof(merged.project, results[0]!.spatialProof, mergeTarget);
   if (merged.conflicts.length > 0) {
     surface.appendBubble("system", "여러 팀원이 같은 맵이나 설정을 바꿔 마지막 변경을 선택했어요. 적용할 내용을 확인해 주세요.");
     surface.appendProcess?.(`에이전트 둘 이상이 같은 맵·설정을 바꿨습니다(뒤의 결과 채택): ${merged.conflicts.map((id) => `\`${id}\``).join(", ")}`);
@@ -1287,7 +1310,7 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
     ghost.dispose();
     const alreadyPublished = publication.count > 0 && changedProjectKeys(publication.project, merged.project).length === 0;
     if (!alreadyPublished && lockRegion) {
-      const violation = findRegionWriteViolation(publication.count ? publication.project : base, merged.project, lockRegion, "pi_agent");
+      const violation = findRegionWriteViolation(publication.count ? publication.project : base, merged.project, lockRegion, "pi_agent", turnStartMapIds);
       if (violation) {
         publishFinalOutcome();
         boardState = markTeamBoardFailed(boardState, violation.summary); sync();

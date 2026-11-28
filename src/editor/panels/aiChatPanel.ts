@@ -3422,15 +3422,16 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     // 실제로 1.2~7.5s 를 삼킨다(2026-09-16 실측). 이걸 벽시계 밖에 두면 표의 total 이 그만큼 짧게 나와
     // 「어느 단계도 오래 안 걸렸는데 턴은 느렸다」는 모순이 생긴다.
     const timing = createTurnTiming();
-    // 장르 프리셋 첫 생성과 첫 MVP(빈 프로젝트에서 게임 하나)는 팀이다 — 몬스터 수집만 v2 단일(firstMvpRoute.ts).
-    const team = turnOptions?.team === true || firstMvpRoute(store.getCurrent(), text).team;
+    const selection = turnOptions?.selection !== undefined ? turnOptions.selection : activeTurnSelection();
+    // 장르 프리셋 첫 생성과 첫 MVP(빈 프로젝트에서 게임 하나)는 팀이다 — 단, 선택 영역 드래그 국소 작업은 팀으로 가로채지 않는다.
+    const team = turnOptions?.team === true || (!selection && firstMvpRoute(store.getCurrent(), text).team);
     // 조수 v2(기본 켜짐): 의도 선언 모델 호출을 건너뛴다 — v2 는 실행 모델이 요청을 짓기 명세로 바로 해석한다(src/ai/v2).
     if (isAssistantV2Enabled() && !team) {
       // 앞선 요청을 메모로 싣는다 — 실행마다 새 세션이라 「처음에 부탁한 대로」가 가리킬 곳이 없었다(J70).
       const priorNote = priorRequestsNote(turnOptions?.priorEntries ?? threadEntries(thread), text);
       // 영역에 시킨 턴이면 그 사각형을 알린다 — v2 는 의도 선언(범위 노트)을 건너뛰어 「여기 상점」의 「여기」가 모델에 닿지 않았다.
-      const selection = turnOptions?.selection !== undefined ? turnOptions.selection : activeTurnSelection();
-      const regionNote = selection ? formatV2RegionNote({ mapId: selection.mapId, region: selection }, text) : null;
+      const selTilesetId = selection ? store.getCurrent().maps[selection.mapId]?.tilesetId ?? null : null;
+      const regionNote = selection ? formatV2RegionNote({ mapId: selection.mapId, region: selection }, text, selTilesetId) : null;
       const intentNote = [priorNote, regionNote].filter((note): note is string => !!note).join("\n") || null;
       return { command: plainPiCommand(text, "single", turnMapId), plan: { ...resolvePiRunPlan(currentAutonomy()), routingAudit: "assistant-v2" }, questionPromoted: false, intentNote, timing };
     }

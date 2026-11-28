@@ -168,6 +168,25 @@ describe("editorPanelsSuite", () => {
         await whenAiChatPanelSettled();
       }
     });
+
+    it("keeps the Assistant tab active by default even when a local CLI agent is detected ready", async () => {
+      const detect = vi.fn(async () => ({
+        agents: [{ id: "codex", label: "Codex", cliFound: true, adapterFound: true, ready: true, loggedIn: true, installHint: "", loginHint: "" }],
+        state: { running: false, busy: false, seq: 0 },
+      }));
+      vi.stubGlobal("oprn", { agent: { detect, start: vi.fn(), poll: () => new Promise(() => {}) } });
+      vi.stubGlobal("fetch", async () => Response.json({ connected: false }));
+
+      const host = document.createElement("div");
+      document.body.append(host);
+      dispose = mountAgentModeDock(host);
+      await vi.waitFor(() => expect(detect).toHaveBeenCalled());
+      const assistantTab = host.querySelector<HTMLButtonElement>("[data-testid='agent-mode-tab-assistant']")!;
+      const agentTab = host.querySelector<HTMLButtonElement>("[data-testid='agent-mode-tab-agent']")!;
+      expect(assistantTab.getAttribute("aria-selected")).toBe("true");
+      expect(agentTab.getAttribute("aria-selected")).toBe("false");
+      expect(host.classList.contains("is-agent-mode")).toBe(false);
+    });
   });
   describe("aiCollapsedUndoReach", () => {
     isolateTimers();

@@ -10,6 +10,7 @@ import type { SelectionZoneContext } from "./selectionIntentRank";
 export type DirectArchetypeCategory = "decor" | "nature" | "scene";
 
 export type DirectArchetypeId =
+  | "building_place"
   | "polish"
   | "street"
   | "market"
@@ -43,13 +44,27 @@ export const DIRECT_ARCHETYPE_CATEGORIES: readonly { readonly id: "rec" | Direct
 
 export const DIRECT_ARCHETYPES: readonly DirectArchetypeDef[] = [
   {
+    id: "building_place",
+    category: "decor",
+    icon: "🏠",
+    label: "시설·건물 시공",
+    summary: "상점·여관·집·입구 + 실내 연결",
+    memoPlaceholder: "예: 초보 모험가용 무기점, 외관·실내·주인까지 한 번에",
+    tools: ["build_region_place", "set_shop_stock", "get_database_records"],
+    specLines: [
+      "역할: 선택 영역 안에 건물 외관(상점·무기점·대장간·여관·집·예배당·빵집·약방·던전/동굴 입구 등)을 세우고 내부 맵·양방향 문·주인 NPC까지 원자적으로 연결한다(build_region_place).",
+      "필수 구성: 구역 면적과 주변 길 동선에 맞춰 출입구가 막히지 않게 배치하며, 상점·여관이면 현재 진행도에 맞는 실제 품목·숙박가를 연결한다.",
+      "보존: 선택 영역 밖 타일·이벤트와 기존 지형 높이·경사로·수심은 건드리지 않는다.",
+    ],
+  },
+  {
     id: "polish",
     category: "decor",
     icon: "✨",
     label: "주변 다듬기",
     summary: "경계·바닥·소품 정돈",
     memoPlaceholder: "예: 어색한 잔디 경계를 자연스럽게 정리",
-    tools: ["furnish_outdoor_area", "lay_beodeul_grass", "place_props"],
+    tools: ["furnish_outdoor_area", "lay_beodeul_grass", "stamp_object", "list_spatial_designs"],
     specLines: [
       "역할: 선택 영역의 바닥 질감·경계·소품 밀도를 주변 타일·건물·길과 어우러지게 정돈한다.",
       "필수 구성: 반복되는 단조로운 바닥에는 잔디 변주(lay_beodeul_grass)나 자연스러운 소품 군집을 더하되, 중앙 보행 동선은 여유 있게 비워 둔다.",
@@ -63,7 +78,7 @@ export const DIRECT_ARCHETYPES: readonly DirectArchetypeDef[] = [
     label: "거리·광장",
     summary: "가로등·벤치·화분·표지판",
     memoPlaceholder: "예: 따뜻한 가로등과 꽃 화분, 나무 벤치",
-    tools: ["place_props", "stamp_object", "list_spatial_designs"],
+    tools: ["list_spatial_designs", "stamp_object", "furnish_outdoor_area"],
     specLines: [
       "역할: 거리·광장·건물 앞을 살아 숨 쉬는 마을 공간으로 꾸민다.",
       "필수 구성: list_spatial_designs 로 이 타일셋에 실존하는 가로등·벤치·화분·우물·표지판을 조회해 길 가장자리와 건물 옆에 리듬감 있게 배치한다.",
@@ -77,10 +92,10 @@ export const DIRECT_ARCHETYPES: readonly DirectArchetypeDef[] = [
     label: "장터·좌판",
     summary: "노점·천막·화물·진열대",
     memoPlaceholder: "예: 과일과 약초를 파는 활기찬 노점 두 곳",
-    tools: ["stamp_object", "place_props", "list_spatial_designs"],
+    tools: ["list_spatial_designs", "stamp_object", "place_examine_hotspots"],
     specLines: [
       "역할: 선택 영역을 활기찬 장터·노점·상업 구획으로 연출한다.",
-      "필수 구성: 이 타일셋의 좌판·천막·나무 상자·바구니·등불을 조합해 정면에서 접근 가능한 상점 진열 구도를 만든다.",
+      "필수 구성: 이 타일셋의 좌판·천막·나무 상자·바구니·등불을 조합해 정면에서 접근 가능한 진열 구도를 만든다.",
       "동선: 각 좌판 앞에는 손님과 플레이어가 서서 대화할 수 있는 통행 가능 칸을 남긴다.",
     ],
   },
@@ -91,7 +106,7 @@ export const DIRECT_ARCHETYPES: readonly DirectArchetypeDef[] = [
     label: "실내 가구",
     summary: "테이블·책장·러그·장식",
     memoPlaceholder: "예: 아늑한 여관 로비 테이블과 벽난로",
-    tools: ["stamp_object", "place_props", "place_interactive_props"],
+    tools: ["list_spatial_designs", "stamp_object", "place_interactive_props"],
     specLines: [
       "역할: 실내 구역의 용도(상점·여관·집·서재·주점 등)에 어울리는 가구와 생활 소품을 채운다.",
       "필수 구성: 북쪽 벽면에는 책장·선반·창문·벽걸이를, 바닥에는 카운터·테이블·의자·러그를 생활 동선에 맞춰 배치한다.",
@@ -105,7 +120,7 @@ export const DIRECT_ARCHETYPES: readonly DirectArchetypeDef[] = [
     label: "숲·바위·풀",
     summary: "나무 군집·바위·꽃·이끼",
     memoPlaceholder: "예: 전나무 군집과 이끼 낀 바위, 들꽃 몇 송이",
-    tools: ["furnish_outdoor_area", "lay_beodeul_grass", "place_props"],
+    tools: ["furnish_outdoor_area", "lay_beodeul_grass", "list_spatial_designs", "stamp_object"],
     specLines: [
       "역할: 빈 들판이나 숲 가장자리에 자연 식생(나무·덤불·바위·풀·꽃)을 유기적으로 배치한다.",
       "필수 구성: 격자형 균일 배치를 피하고, 큰 나무 주변에 작은 덤불·바위·풀을 묶어 자연스러운 군집과 여백을 만든다.",
@@ -119,7 +134,7 @@ export const DIRECT_ARCHETYPES: readonly DirectArchetypeDef[] = [
     label: "길·오솔길",
     summary: "포석·흙길·이정표 연결",
     memoPlaceholder: "예: 북쪽 숲으로 자연스럽게 굽어지는 흙길",
-    tools: ["lay_path", "paint_road", "place_props"],
+    tools: ["fill_region", "paint_road", "lay_path", "stamp_object"],
     specLines: [
       "역할: 선택 영역을 가로지르거나 주변 길·문 앞과 이어지는 자연스러운 보행로를 시공한다.",
       "필수 구성: 구역 분위기에 맞는 길 재질(포석·흙길·오솔길)을 깔고, 갈림길이나 가장자리에 이정표·작은 돌·가로등으로 시선을 유도한다.",
@@ -133,7 +148,7 @@ export const DIRECT_ARCHETYPES: readonly DirectArchetypeDef[] = [
     label: "물가·부두",
     summary: "부두·다리·난간·배·등불",
     memoPlaceholder: "예: 물가로 뻗은 나무 부두와 화물 상자, 등불",
-    tools: ["stamp_object", "place_props", "list_spatial_designs"],
+    tools: ["list_spatial_designs", "stamp_object"],
     specLines: [
       "역할: 해안·호수·강가 선택 영역에 물가 분위기의 부두·다리·난간·선착장 소품을 꾸민다.",
       "필수 구성: 물과 땅의 경계에 맞춰 부두 데크·말뚝·화물·등불 또는 건널 수 있는 나무 다리를 배치한다.",
@@ -147,7 +162,7 @@ export const DIRECT_ARCHETYPES: readonly DirectArchetypeDef[] = [
     label: "야영·유적",
     summary: "모닥불·천막 / 이끼 폐허",
     memoPlaceholder: "예: 모험가들이 쉬어가는 모닥불과 통나무 의자",
-    tools: ["stamp_object", "place_props", "set_lighting_volume"],
+    tools: ["list_spatial_designs", "stamp_object", "set_lighting_volume"],
     specLines: [
       "역할: 탐험 도중 이야기가 느껴지는 야영지(모닥불·천막·통나무) 또는 오래된 유적·폐허(무너진 석주·이끼 바위)를 조성한다.",
       "필수 구성: 중심 오브젝트(모닥불 또는 석상·기둥)를 먼저 놓고, 그 주변에 둘러앉는 소품·잔해를 배치해 시선 집중점을 만든다.",
@@ -200,14 +215,14 @@ export const DIRECT_ARCHETYPES: readonly DirectArchetypeDef[] = [
     id: "farm_forage",
     category: "scene",
     icon: "🌾",
-    label: "농지·채집·낚시",
-    summary: "경작지·채집 스팟·낚시터",
-    memoPlaceholder: "예: 약초와 버섯이 자라는 계절 채집 구역",
-    tools: ["create_farm_plot", "configure_seasonal_forage", "configure_fishing"],
+    label: "채집·야외 자원",
+    summary: "약초·버섯·광맥 채집 스팟",
+    memoPlaceholder: "예: 약초와 버섯을 채집할 수 있는 수풀 구역",
+    tools: ["place_examine_hotspots", "list_spatial_designs", "stamp_object", "get_database_records"],
     specLines: [
-      "역할: 선택 영역을 플레이어가 실제로 상호작용할 수 있는 생활 콘텐츠 구역으로 지정한다.",
-      "필수 구성: 평지·들판이면 경작지(create_farm_plot) 또는 계절 채집 구역(configure_seasonal_forage), 물가·수면이면 낚시터(configure_fishing)를 연결한다.",
-      "정합성: 드롭 아이템·작물·물고기는 실존 DB 아이템 ID를 확인하거나 필요한 최소 기록을 먼저 생성한 뒤 연결한다.",
+      "역할: 선택 영역을 플레이어가 조사해 약초·버섯·광석 등 자원을 얻을 수 있는 야외 채집 구역으로 꾸민다.",
+      "필수 구성: list_spatial_designs → stamp_object 로 어울리는 수풀·꽃·광맥 오브젝트를 놓고 place_examine_hotspots(또는 place_chest)로 상호작용 수집 이벤트를 연결한다.",
+      "정합성: 지급 아이템은 get_database_records 로 실존 DB 아이템 ID를 확인하거나 upsert_item 으로 먼저 만든 뒤 연결한다.",
     ],
   },
 ] as const;
@@ -237,31 +252,31 @@ export function recommendedDirectArchetypes(zone: SelectionZoneContext | null): 
   if (WATER_HINT_RE.test(label) || waterTotal >= 3 || (zone?.metrics.waterRatio ?? 0) >= 0.35) {
     order = [
       "waterfront", "polish", "lighting", "farm_forage",
-      "nature_detail", "street", "camp_ruin", "path_road",
+      "building_place", "nature_detail", "street", "camp_ruin", "path_road",
       "market", "interactive_props", "puzzle_gimmick", "interior_furnish",
     ];
   } else if (zone?.mapRole === "interior") {
     order = [
       "interior_furnish", "interactive_props", "lighting", "polish",
       "puzzle_gimmick", "market", "street", "camp_ruin",
-      "nature_detail", "path_road", "waterfront", "farm_forage",
+      "nature_detail", "path_road", "waterfront", "farm_forage", "building_place",
     ];
   } else if (zone?.mapRole === "dungeon" || DANGER_HINT_RE.test(label)) {
     order = [
       "puzzle_gimmick", "lighting", "camp_ruin", "interactive_props",
-      "nature_detail", "polish", "path_road", "waterfront",
+      "building_place", "nature_detail", "polish", "path_road", "waterfront",
       "farm_forage", "street", "market", "interior_furnish",
     ];
   } else if (FOREST_HINT_RE.test(label) || forestTotal >= 3 || zone?.mapRole === "field") {
     order = [
-      "nature_detail", "camp_ruin", "path_road", "polish",
-      "farm_forage", "interactive_props", "lighting", "puzzle_gimmick",
+      "nature_detail", "camp_ruin", "path_road", "building_place",
+      "polish", "farm_forage", "interactive_props", "lighting", "puzzle_gimmick",
       "waterfront", "street", "market", "interior_furnish",
     ];
   } else {
     order = [
-      "street", "market", "polish", "lighting",
-      "interactive_props", "path_road", "nature_detail", "camp_ruin",
+      "street", "building_place", "market", "polish",
+      "lighting", "interactive_props", "path_road", "nature_detail", "camp_ruin",
       "waterfront", "farm_forage", "puzzle_gimmick", "interior_furnish",
     ];
   }

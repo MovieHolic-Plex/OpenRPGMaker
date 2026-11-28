@@ -2181,16 +2181,35 @@ const EXTENDED_TOOL_MATCHERS: readonly { readonly tool: StampTool; readonly re: 
   { tool: "set_mood_weather", re: /(?:석양|노을|야경|밤하늘|새벽\s*안개|비\s*내리는\s*밤|눈\s*내리는\s*밤|조명과\s*날씨)(?:으로|로)?\s*(?:분위기|조명|날씨|바꿔|연출|맞춰)/u },
 ];
 
+const STANDARD_EQUIVALENT_GROUPS: Readonly<Partial<Record<StampTool, readonly (readonly StampTool[])[]>>> = {
+  place_bridge: [["place_object", "stamp_object", "fill_region", "paint_tiles"]],
+  build_market_bazaar: [["place_object", "stamp_object", "place_props"]],
+  build_harbor_dock: [["place_object", "stamp_object", "fill_region"]],
+  build_farm_ranch: [["fill_region", "place_object", "stamp_object", "place_props"]],
+  place_inn: [["place_house", "place_terrain_house"], ["place_npc"]],
+  place_church_healer: [["place_house", "place_terrain_house"], ["place_npc", "place_savepoint"]],
+  place_guild_board: [["place_object", "stamp_object"], ["place_npc"]],
+  place_camp_rest: [["place_object", "stamp_object", "place_props"]],
+  repeat_line_or_grid: [["place_object", "stamp_object", "place_props", "paint_tiles"]],
+  enclose_with_wall: [["build_wall", "place_object", "stamp_object"]],
+  auto_connect_roads: [["paint_road", "fill_region", "paint_tiles"]],
+  populate_crowd: [["place_npc", "make_villager"]],
+};
+
 export function extractCompoundFollowUpGoals(
   text: string,
   turn1Steps: readonly StampStep[],
 ): { readonly tool: StampTool; readonly label: string }[] {
   const used = new Set<StampTool>(turn1Steps.map((s) => s.tool));
+  const rawMatches = EXTENDED_TOOL_MATCHERS.filter((m) => m.re.test(text));
+  const isCompoundSentence = rawMatches.length >= 2 || /그리고|그\s*다음|뒤에|이어서|함께|추가로/u.test(text);
   const matched: { tool: StampTool; label: string }[] = [];
-  for (const m of EXTENDED_TOOL_MATCHERS) {
-    if (m.re.test(text) && !used.has(m.tool)) {
-      matched.push({ tool: m.tool, label: TOOL_KO[m.tool] });
-    }
+  for (const m of rawMatches) {
+    if (used.has(m.tool)) continue;
+    const eqGroups = STANDARD_EQUIVALENT_GROUPS[m.tool];
+    // 단일 목표 문장에서 1턴이 이미 동등 표준 도구 묶음(복합 목표는 모든 필수 구성요소)을 다 마쳤으면 2턴 중복 LLM 호출을 막는다.
+    if (!isCompoundSentence && turn1Steps.length > 0 && eqGroups?.every((group) => group.some((t) => used.has(t)))) continue;
+    matched.push({ tool: m.tool, label: TOOL_KO[m.tool] });
   }
   return matched;
 }
@@ -2201,7 +2220,7 @@ export function inferMaxStampLlmTurns(text: string, requestedMaxTurns?: number):
     return clamped as 1 | 2 | 3 | 4;
   }
   const t = text.trim();
-  if (!t) return 2;
+  if (!t) return 1;
   const hasStage1Foundation = /성채|왕성|성곽|요새|폭포|연못|호수|강|돌다리|다리|항구|부두|선착장/u.test(t);
   const hasStage2Town = /여관|성당|예배당|치유\s*사제|상점|무기점|물약\s*상점|길드|의뢰\s*게시판|장터|바자회|농장|목장|도로망|자동\s*연결/u.test(t);
   const hasStage3Dungeon = /던전|폐허|성벽으로\s*둘러|담장|포위|레버|강철\s*성문|철문|배회하는\s*몬스터|심볼\s*몬스터|몬스터|야영지|캠프파이어|미믹|반짝이|보물상자/u.test(t);
@@ -2213,7 +2232,8 @@ export function inferMaxStampLlmTurns(text: string, requestedMaxTurns?: number):
   }
   if (/4\s*턴|4\s*단계|월드빌딩|지역\s*전체\s*시공/u.test(t) || stageCount >= 4 || matchedTools >= 7) return 4;
   if (/3\s*턴|3\s*단계/u.test(t) || stageCount === 3 || matchedTools >= 5) return 3;
-  return 2;
+  if (/2\s*턴|2\s*단계|그리고|그\s*다음|뒤에|이어서|함께|추가로/u.test(t) || stageCount >= 2 || matchedTools >= 2) return 2;
+  return 1;
 }
 
 export function shouldRunStampTurn2(

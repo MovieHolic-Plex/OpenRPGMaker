@@ -63,7 +63,7 @@ import { naturalnessArg, naturalnessLabel, rngForTool } from "../naturalToolArgs
 import { placePropsOnDraft } from "../placePropsDomain";
 import { type ScatterPacking } from "../placementTools";
 import { rejectOnSceneStage } from "../sceneStageGuard";
-import { ToolError, type ToolDefinition, type ToolExecResult } from "../types";
+import { activeToolLockRegion, ToolError, type ToolDefinition, type ToolExecResult } from "../types";
 import { coerceInt, coercePoint, coercePointArray, failWithExample } from "../toolArgCoerce";
 import { tilesetGrammarProfile } from "./grammarProfiles";
 import {
@@ -1091,7 +1091,7 @@ const fillRegion: ToolDefinition = {
     // 단일 타일로 잡혀 fill-needs-group 으로 실패했다(2026-09-27 실측). 시트의 물 오토타일 그룹으로 바로 간다.
     const waterGroup = plainWaterMaterialGroup(tileset, args.material);
     const { group, softConfirm } = waterGroup ? { group: waterGroup, softConfirm: undefined }
-      : requireMaterialGroup(tileset, args.material, shapeExample, { preferRoles: ["water", "terrain"], requireAutotileGroup: true });
+      : requireMaterialGroup(tileset, args.material, shapeExample, { preferRoles: ["water", "terrain", "road"], requireAutotileGroup: true });
     const autotile = autotileGroupForVocab(tileset, group);
     // 겹침 오토타일(울타리·주차선)은 3층이 집이다 — layer 를 안 주면 거기에 깐다(바닥을 지우지 않는다).
     const layerNo: TileLayerNo = args.layer === undefined && autotile && autotileGroupLayer(autotile) === "upper" ? 3 : parsedLayer;
@@ -1109,8 +1109,13 @@ const fillRegion: ToolDefinition = {
     // 벽과의 1칸 틈 메우기는 MV 팩에서 끈다 — 건물·울타리·물체가 모두 「벽」이라 옥상이 울타리 쪽으로 혹처럼 자라고
     // 이웃 건물과 붙어 버린다(2026-09-25 헤드리스 실측: 7×3 옥상이 30칸). 조수가 준 사각형 그대로 칠한다.
     // _exactCells(내부 호출 전용, 스키마에 없다): 마을 시공기가 성문 길처럼 정확한 칸만 칠할 때 — 틈 메우기가 옆 칸에 길 가장자리를 번지게 했다
+    const lock = activeToolLockRegion(draft);
+    const lockActive = Boolean(lock && lock.mapId === map.id);
+    const inLockRegion = (x: number, y: number): boolean =>
+      !lockActive || (x >= lock!.x && y >= lock!.y && x < lock!.x + lock!.width && y < lock!.y + lock!.height);
     const allCells = tileset.mvPack || tileset.autotileGroups?.some(g => g.id === 'worldmap-brush-grass-sea') || (args as { _exactCells?: unknown })._exactCells === true
-      ? maskCells : expandCellsAgainstWalls(draft, map, maskCells);
+      ? maskCells
+      : expandCellsAgainstWalls(draft, map, maskCells).filter((c) => inLockRegion(c.x, c.y));
     const gapCells = allCells.length - maskCells.length;
     if (allCells.length === 0) {
       throw new ToolError(
@@ -1165,6 +1170,7 @@ const fillRegion: ToolDefinition = {
     // 재료 칸이라는 이유만으로 열어 두면 집 안 모래·지붕 밑 모래가 다시 깎였다(houseProtectionFill 이웃 보호 계약).
     const otherLayerTiles = layerNo === 3 ? map.lowerTiles : map.upperTiles;
     const canReshape = (x: number, y: number): boolean => {
+      if (!inLockRegion(x, y)) return false;
       if (houses.has(pointKey({ x, y }))) return false;
       if (protectedReason({ x, y }) === null) return true;
       return autotileMembers.has(reshapeView!.lowerTiles[y * map.width + x]!)
@@ -1172,15 +1178,15 @@ const fillRegion: ToolDefinition = {
     };
     const reshaped = autotile && reshapeView
       ? resolveAutotile(autotile, exit.cells, reshapeView, canReshape) : 0;
-    // 1층을 채운 칸은 2층 장식도 비웠으므로 둘레 2층 장식의 가장자리를 다시 잡는다(2층이 있는 맵만).
+    // 1층을 채운 칸은 2층 장식도 비웠으므로 둘레 2층 장식의 가장자리를 다시 잡는다(2층이 있는 맵만). 영역 잠금 중에는 잠금 영역 안 칸만 재계산한다.
     if (layerNo === 1 && map.lowerOverlayTiles) {
       const overlay = autotileLayerView(map, 2);
-      for (const group of autotileGroupsForTileset(tileset)) shapeAutotileGroupAround(overlay, group, exit.cells);
+      for (const group of autotileGroupsForTileset(tileset)) shapeAutotileGroupAround(overlay, group, exit.cells, inLockRegion);
     }
     // MV 팩 재료는 서로 다른 오토타일끼리 맞닿으면 양쪽이 가장자리를 그린다 — 흙 속 잔디·보도 속 화단의
     // 둘레 흙·보도 칸도 다시 맞춘다. 내장 타일셋은 기존 결과(재료 자신만 재계산)를 그대로 둔다.
     const neighborsReshaped = (tileset.mvPack || tileset.autotileGroups?.some(candidate=>candidate.id.startsWith('worldmap-brush-')))
-      ? shapeAllAutotileGroupsAround(map, autotileGroupsForTileset(tileset).filter((candidate) => candidate.id !== autotile?.id), exit.cells)
+      ? shapeAllAutotileGroupsAround(map, autotileGroupsForTileset(tileset).filter((candidate) => candidate.id !== autotile?.id), exit.cells, inLockRegion)
       : 0;
     // 3×3 테두리 바닥은 채운 면의 가장자리에 테두리를, 안쪽에 몸통을 둔다(1칸 폭 줄은 몸통 그대로).
     const nine = !autotile ? flatNineSlice(group) : undefined;

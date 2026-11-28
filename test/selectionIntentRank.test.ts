@@ -6,11 +6,13 @@ import { editorState } from "@/editor/editorState";
 import { resetMapEditHistory } from "@/editor/mapEditHistory";
 import { addMapLocation } from "@/project/mapNamedLocations";
 import { analyzeSelectionIntent } from "@/editor/selectionIntentRank";
-import { buildNpcArchetypePrompt, recommendedNpcArchetypes } from "@/editor/selectionNpcArchetypes";
-import { buildDirectArchetypePrompt, recommendedDirectArchetypes } from "@/editor/selectionDirectArchetypes";
-import { buildEncounterArchetypePrompt, recommendedEncounterArchetypes } from "@/editor/selectionEncounterArchetypes";
+import { buildNpcArchetypePrompt, NPC_ARCHETYPES, recommendedNpcArchetypes } from "@/editor/selectionNpcArchetypes";
+import { buildDirectArchetypePrompt, DIRECT_ARCHETYPES, recommendedDirectArchetypes } from "@/editor/selectionDirectArchetypes";
+import { buildEncounterArchetypePrompt, ENCOUNTER_ARCHETYPES, recommendedEncounterArchetypes } from "@/editor/selectionEncounterArchetypes";
 import { renderSelectionActionChips } from "@/editor/selectionActionChips";
 import { AI_CONFIG_STORAGE_KEY, defaultAiConfig } from "@/ai/llmClient";
+import { getTool } from "@/editor/tools/toolRegistry";
+import { v2ToolPool } from "@/ai/v2/request/toolGroups";
 
 describe("analyzeSelectionIntent — 드래그 영역 0ms 맥락 판별 및 우선순위", () => {
   it("저장된 구역 태그(map.locations)를 최우선으로 읽고 마을 광장 소형 영역은 NPC 추가를 1순위로 둔다", () => {
@@ -285,5 +287,19 @@ describe("renderSelectionActionChips — 컨텍스트 우선순위 HUD & 구역 
     expect(encPrompt).toContain("configure_time_system");
     expect(encPrompt).toContain("서리 봉인");
     expect(encPrompt).toContain("밤에만 나오는 서리 유령 무리");
+  });
+
+  it("모든 드래그 아키타입의 권장 도구는 실제 레지스트리/v2 풀에 존재하고 닫힌 생활 도구나 원시 이벤트 명령 이름을 섞지 않는다", () => {
+    const v2Verbs = new Set(["add_people", "add_event", "place_object", "move_object", "inspect", "ask_user"]);
+    const pool = new Set(v2ToolPool());
+    for (const arch of [...DIRECT_ARCHETYPES, ...NPC_ARCHETYPES, ...ENCOUNTER_ARCHETYPES]) {
+      expect(arch.tools.length).toBeGreaterThan(0);
+      for (const name of arch.tools) {
+        expect(Boolean(getTool(name)) || v2Verbs.has(name), `${arch.id}: ${name} must exist`).toBe(true);
+        if (!v2Verbs.has(name)) {
+          expect(pool.has(name), `${arch.id}: ${name} must be in v2ToolPool`).toBe(true);
+        }
+      }
+    }
   });
 });

@@ -15,7 +15,7 @@ import { capResultImages, compactCliToolList, CLI_CONTEXT_EXHAUSTED_PREFIX, isCl
 import type { PiToolShape } from "../../../src/ai/piAgent/toolAdapter.ts";
 import { CLI_CALL_TOOL, CLI_CALL_TOOL_SPEC, callToolFailureText, cliListNeedsAnnounce, cliToolFreezeOn, unwrapCallTool } from "../../../src/ai/piAgent/cliToolFreeze.ts";
 import { startLocalMcpServer, type LocalMcpContent, type LocalMcpServer } from "./mcpHttpServer.ts";
-import { localCliBinary, LOCAL_CLI_ADAPTERS } from "./registry.ts";
+import { detectLocalCli, localCliBinary, LOCAL_CLI_ADAPTERS } from "./registry.ts";
 import type { LocalCliBilling, LocalCliEvent, LocalCliId, LocalCliSession, LocalCliUsage } from "./types.ts";
 
 type CoreEvent = { type: string; [key: string]: unknown };
@@ -122,7 +122,7 @@ function mcpToolOf(tool: PiToolShape): { name: string; description: string; inpu
 export async function createLocalCliLoop(setup: LocalCliLoopSetup): Promise<LocalCliLoop> {
   const adapter = LOCAL_CLI_ADAPTERS[setup.cli];
   const binary = localCliBinary(setup.cli);
-  const status = await adapter.detect(binary);
+  const status = await detectLocalCli(setup.cli, binary);
   if (status.state !== "ready") {
     throw Object.assign(new Error(`${status.label}: ${status.stateLabel}${status.problem ? ` — ${status.problem}` : ""}. ${status.state === "not-installed" ? status.install.help : status.login.help}`), { status: 412 });
   }

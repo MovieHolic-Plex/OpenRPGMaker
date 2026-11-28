@@ -10,11 +10,9 @@ export function mountAgentModeDock(host: HTMLElement): () => void {
     const bridge = window.oprn?.agent;
     if (unmount || !bridge) return;
     let selectedAgent = false;
-    let userPicked = false;
     let localReady: boolean | undefined;
 
     const select = (agent: boolean): void => {
-      userPicked = true;
       selectedAgent = agent;
       render();
     };
@@ -63,9 +61,9 @@ export function mountAgentModeDock(host: HTMLElement): () => void {
       agentTab.title = needsSetup ? "에이전트 설치·로그인이 필요합니다" : "";
     }
 
+    // 기본 활성 탭은 언제나 「조수」다 — 로컬 CLI 에이전트가 감지돼도 사용자가 직접 「에이전트」 탭을 누르기 전에는 전환하지 않는다.
     const panel = renderAgentModePanel(bridge, (ready) => {
       localReady = ready;
-      if (!userPicked && ready) selectedAgent = true;
       render();
     });
     host.classList.add("has-agent-mode");

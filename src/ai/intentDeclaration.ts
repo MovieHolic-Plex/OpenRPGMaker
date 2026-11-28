@@ -9,7 +9,8 @@
 // 경계: 「무엇을 원하나」(수정/생성, 실내/야외, 시설, 되묻기, 계획 필요, 쓸 툴)는 이 선언이 정한다.
 // 「무엇이 사실인가」(열린 모달, 선택 사각형, 현재 맵, 타일셋 라벨)와 「지켜졌나」(승인·클립·스펙·검증)는
 // 코드가 그대로 맡는다. 이 모듈은 순수 함수만 둔다 — 네트워크는 intentDeclarationClient 가 안다.
-import { regionPlaceRequest } from "./regionPlaceIntent";
+import { regionPlaceRequest, type RegionPlaceKind } from "./regionPlaceIntent";
+import { COMBINED_TOWN_TILESET_ID } from "@/project/defaults/constants";
 import { parseFunctionalRequirements, parseFunctionalRefinements, type FunctionalCriterion, type FunctionalRefinement, type UnresolvedFunctionalRequirement } from "./functionalAcceptance";
 import type { AdventureRequirements } from "./adventureCompletion";
 import { ADVENTURE_AUTHORING_GUIDE } from "./adventureCompletion";
@@ -601,10 +602,35 @@ export interface ScopeNoteInput {
  * 「새 맵 금지」도 「참고용」도 아니다. 장소 짓기 지시가 아니면 null.
  */
 export const REGION_PLACE_NOTE_MARK = "에 장소를 지어 달라고 했다.";
+export const V2_REGION_SELECTION_MARK = "[선택 영역] 사용자가 ";
 
-export function formatRegionPlaceNote(scope: ScopeNoteInput, requestText: string): string | null {
+const BEODEUL_ONLY_REGION_KINDS: ReadonlySet<RegionPlaceKind> = new Set([
+  "bridge", "gate", "farm", "market", "forest", "windmill", "lighthouse",
+]);
+
+const THEME_ENTRANCE_KIT_TILESETS: ReadonlySet<string> = new Set([
+  "beodeul_city",
+  COMBINED_TOWN_TILESET_ID,
+  "forest_harmony",
+  "joseon_baram",
+  "snow_north",
+  "desert_east",
+  "pirate_isles",
+  "steampunk_city",
+  "sengoku_edo",
+]);
+
+/** build_region_place 가 실제로 외관·구조 키트를 지원하는 칩셋인지 검사한다(미지원 칩셋에서 호출 거절 왕복 방지). */
+export function regionPlaceSupportedOnTileset(kind: RegionPlaceKind, tilesetId?: string | null): boolean {
+  if (!tilesetId) return true;
+  if (kind === "dungeon_entrance" || kind === "cave_entrance") return tilesetId !== "atlas_biome_interior";
+  if (BEODEUL_ONLY_REGION_KINDS.has(kind)) return tilesetId === "beodeul_city";
+  return THEME_ENTRANCE_KIT_TILESETS.has(tilesetId);
+}
+
+export function formatRegionPlaceNote(scope: ScopeNoteInput, requestText: string, tilesetId?: string | null): string | null {
   const place = regionPlaceRequest(requestText);
-  if (!place) return null;
+  if (!place || !regionPlaceSupportedOnTileset(place, tilesetId)) return null;
   const { mapId, region } = scope;
   const where = `맵 \`${mapId}\` 의 (${region.x},${region.y}) ${region.width}×${region.height}`;
   return [
@@ -620,8 +646,8 @@ export function formatRegionPlaceNote(scope: ScopeNoteInput, requestText: string
  * 조수 v2 턴의 선택 영역 노트. v2 는 의도 선언을 건너뛰므로 선택 사각형이 모델에 전혀 닿지 않았다(「여기에」가 가리킬 곳이 없었다).
  * 장소 짓기면 레시피 노트, 아니면 「이 사각형이 대상, 나머지는 보존」.
  */
-export function formatV2RegionNote(scope: ScopeNoteInput, requestText: string): string {
-  const place = formatRegionPlaceNote(scope, requestText);
+export function formatV2RegionNote(scope: ScopeNoteInput, requestText: string, tilesetId?: string | null): string {
+  const place = formatRegionPlaceNote(scope, requestText, tilesetId);
   if (place) return place;
   const { mapId, region } = scope;
   return [
@@ -635,10 +661,10 @@ export function formatV2RegionNote(scope: ScopeNoteInput, requestText: string): 
  * 마을 시공 시그니처를, 새 맵/실내 시공이면 참고용임을 알린다. 옛 가이드의 키워드 분기(bare 집 → 야외 집
  * 강제)는 없다 — 「수집 이벤트 놔줘」가 집 시공 지시를 받던 경로다.
  */
-export function formatScopeNote(scope: ScopeNoteInput, intent: IntentDeclaration, requestText?: string): string {
+export function formatScopeNote(scope: ScopeNoteInput, intent: IntentDeclaration, requestText?: string, tilesetId?: string | null): string {
   const { mapId, region } = scope;
   const where = `맵 \`${mapId}\` 의 (${region.x},${region.y}) ${region.width}×${region.height}`;
-  const place = requestText ? formatRegionPlaceNote(scope, requestText) : null;
+  const place = requestText ? formatRegionPlaceNote(scope, requestText, tilesetId) : null;
   if (place) return place;
   const inside = intent.source !== "llm" || intent.useSelection;
   if (inside) {

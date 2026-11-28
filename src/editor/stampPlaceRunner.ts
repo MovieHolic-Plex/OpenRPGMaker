@@ -76,6 +76,8 @@ export {
 import { describeStampEffect, eventHasVisibleArt, hasVisibleChange, measureStampEffect, type StampEffect } from "@/editor/stampEffect";
 import { expandSceneStep, stampSceneMenu } from "@/editor/stampScenes";
 import { forestTreeKindFromResolvedMaterial } from "@/editor/tools/forestDensity";
+import { ASSISTANT_CHATGPT_MODEL } from "@/ai/chatgptDefault";
+import { isLocalCliProviderId } from "@/ai/localCliEngine";
 import { getAiConnectionStatus } from "@/editor/panels/aiConnectionStatus";
 import { applyToolSequenceToStore } from "@/editor/tools/applyChangesetToStore";
 import type { ToolResult } from "@/editor/tools/types";
@@ -548,13 +550,22 @@ async function callModel(
   signal: AbortSignal | undefined,
 ): Promise<string> {
   if (signal?.aborted) throw new StampAborted();
+  const base = configForLiteModel(deps.getConfig());
+  // 로컬 CLI(codex exec)는 프로세스 기동 시간이 붙어 20초 벽에서 응답 직전에 잘리고 2회 재시도(40초)로 이어진다.
+  const effectiveTimeoutMs = deps.timeoutMs === STAMP_PLAN_TIMEOUT_MS && isLocalCliProviderId(base.providerId)
+    ? 45_000
+    : deps.timeoutMs;
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), deps.timeoutMs);
+  const timer = setTimeout(() => controller.abort(), effectiveTimeoutMs);
   const onOuterAbort = (): void => controller.abort();
   signal?.addEventListener("abort", onOuterAbort, { once: true });
   try {
-    const base = configForLiteModel(deps.getConfig());
-    const config: AiConfig = { ...base, reasoningEffort: "off", maxTokens: Math.min(base.maxTokens, 4096) };
+    // gpt-6.2-sol 은 off 가 null 로 매핑되어 기본 추론으로 돌아가므로 최소 유효 강도인 low 를 직접 지정한다.
+    const config: AiConfig = {
+      ...base,
+      reasoningEffort: base.model === ASSISTANT_CHATGPT_MODEL ? "low" : "off",
+      maxTokens: Math.min(base.maxTokens, 4096),
+    };
     const result = await deps.chat(config, {
       messages,
       response_format: { type: "json_object" },
@@ -565,7 +576,7 @@ async function callModel(
     return contentText(result);
   } catch (cause) {
     if (signal?.aborted) throw new StampAborted();
-    if (controller.signal.aborted) throw new Error(`시간 초과(${deps.timeoutMs}ms)`);
+    if (controller.signal.aborted) throw new Error(`시간 초과(${effectiveTimeoutMs}ms)`);
     throw cause;
   } finally {
     clearTimeout(timer);

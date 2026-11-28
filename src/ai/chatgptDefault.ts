@@ -22,3 +22,20 @@ export function isLegacyTerraModel(model: unknown): boolean {
 export function atLeastMediumEffort<T extends string>(effort: T | undefined): T | "medium" {
   return effort === "medium" || effort === "high" || effort === "xhigh" || effort === "max" ? effort : "medium";
 }
+
+/**
+ * 실행 턴의 ChatGPT(gpt-6.2-sol) 추론 강도:
+ * - 사용자가 다이얼을 「빠르게」(low)로 내렸으면 그대로 존중한다(low 는 OpenAI 의 gpt-6.2-sol 공식 기본 강도).
+ * - 선택 영역 직행 턴은 사용자가 강도를 직접 고정하지 않았으면 레시피 턴은 low, 일반 영역 시공은 medium 으로 내려 불필요한 20초 장고를 줄인다.
+ * - 그 밖의 전체 게임·일반 채팅·벤치마크 턴은 high 기본을 유지한다.
+ */
+export function resolveChatGptRunEffort<T extends string>(
+  effort: T | undefined,
+  options?: { readonly fastRegion?: boolean; readonly regionRecipe?: boolean; readonly smallEdit?: boolean; readonly pinnedByUser?: boolean },
+): T | "low" | "medium" {
+  if (effort === "low") return effort;
+  if ((options?.fastRegion || options?.smallEdit) && !options.pinnedByUser && (effort === "high" || effort === undefined)) {
+    return options.regionRecipe ? "low" : "medium";
+  }
+  return effort === "medium" || effort === "high" || effort === "xhigh" || effort === "max" ? effort : "medium";
+}

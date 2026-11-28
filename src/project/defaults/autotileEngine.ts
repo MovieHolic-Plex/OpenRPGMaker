@@ -304,11 +304,12 @@ export function shapeAllAutotileGroupsAround(
   map: { readonly width: number; readonly height: number; readonly lowerTiles: number[]; readonly upperTiles: number[] },
   groups: readonly AutotileGroup[],
   points: readonly AutotilePoint[],
+  canWrite?: (x: number, y: number) => boolean,
 ): number {
   if (points.length === 0) return 0;
   const lowerBefore = map.lowerTiles.slice();
   const upperBefore = map.upperTiles.slice();
-  for (const group of groups) shapeAutotileGroupAround(autotileGroupLayerView(map, group), group, points);
+  for (const group of groups) shapeAutotileGroupAround(autotileGroupLayerView(map, group), group, points, canWrite);
   let changed = 0;
   for (let index = 0; index < lowerBefore.length; index += 1) {
     if (lowerBefore[index] !== map.lowerTiles[index] || upperBefore[index] !== map.upperTiles[index]) changed += 1;
