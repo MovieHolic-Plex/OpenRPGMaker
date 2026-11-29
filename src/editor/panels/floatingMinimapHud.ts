@@ -782,12 +782,24 @@ export function mountFloatingMinimapHud(canvasArea: HTMLElement): () => void {
         const h = Math.max(minSide, bottom - top);
         const x = Math.max(fit.x, Math.min(fit.x + fit.w - w, left));
         const y = Math.max(fit.y, Math.min(fit.y + fit.h - h, top));
+        // 선은 경로 중앙에 그려진다. 맵 가장자리와 썸네일 가장자리가 같으면 어두운 바깥 선이
+        // 풀 위에 한 줄 남아 오른쪽 끝이 검은 띠로 보인다. 맞춤 사각형 안으로 넣는다.
+        const inset = 1.6;
+        const ix = x + inset;
+        const iy = y + inset;
+        const iw = Math.max(1, w - inset * 2);
+        const ih = Math.max(1, h - inset * 2);
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(fit.x, fit.y, fit.w, fit.h);
+        ctx.clip();
         ctx.strokeStyle = "rgba(15, 23, 42, 0.85)";
         ctx.lineWidth = 2.6;
-        ctx.strokeRect(x, y, w, h);
+        ctx.strokeRect(ix, iy, iw, ih);
         ctx.strokeStyle = "#ffffff";
         ctx.lineWidth = 1.4;
-        ctx.strokeRect(x, y, w, h);
+        ctx.strokeRect(ix, iy, iw, ih);
+        ctx.restore();
       }
     }
   }

@@ -129,7 +129,7 @@ describe("aiOpeningAuthoring", () => {
       expect(result.review?.status).toBe("approved");
       const toolEvents = events.filter((event): event is Extract<SessionEvent, { type: "tool_call" }> => event.type === "tool_call");
       expect(toolEvents.map((event) => event.name)).toEqual(["list_opening_media", "set_opening"]);
-    }, 120000);   // 실제 AssistantSession 한 바퀴(빈 프로젝트 직렬화·검토 포함) — 호스티드 러너에서 29~32초라 30초 경계에서 흔들렸다(PR #5468 run 46253564987). 다른 실세션 시험과 같은 120초.
+    }, 90000);
 
     it("keeps a rejected media id recoverable for the next model round", async () => {
       const project = mediaProject();
@@ -165,7 +165,7 @@ describe("aiOpeningAuthoring", () => {
       expect(session.getProposedProject().system.opening?.scenes).toEqual([
         { id: "opening-scene-1", kind: "text", narration: "다시 시도", durationMs: 0 },
       ]);
-    }, 120000);   // 실제 AssistantSession 한 바퀴(빈 프로젝트 직렬화·검토 포함) — 호스티드 러너에서 29~32초라 30초 경계에서 흔들렸다(PR #5468 run 46253564987). 다른 실세션 시험과 같은 120초.
+    }, 30000);
   });
 });
 
