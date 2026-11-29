@@ -211,8 +211,49 @@ def stamp_kit(d: dict, kit_id: str, x: int, y: int) -> dict:
     return k
 
 
+def clear_rect_to_ground(d: dict, r: dict, ground_tid: int) -> None:
+    W, H = d["width"], d["height"]
+    for ry in range(r["h"]):
+        for rx in range(r["w"]):
+            X, Y = r["x"] + rx, r["y"] + ry
+            if 0 <= X < W and 0 <= Y < H:
+                d["lower"][Y * W + X] = ground_tid
+                d["upper"][Y * W + X] = -1
+
+
+def validate_indoor(sc: dict) -> list[tuple[str, int, int]]:
+    W, H = sc["width"], sc["height"]
+    layers = [sc["lower"], sc["lowerOverlay"], sc["upper"], sc["upperOverlay"]]
+
+    def walk_cell(x: int, y: int) -> bool:
+        idx = y * W + x
+        lo = sc["lower"][idx]
+        if lo < 0 or not passable(lo):
+            return False
+        for ov in layers[1:]:
+            if idx < len(ov):
+                t = ov[idx]
+                if t >= 0 and not star(t) and not passable(t):
+                    return False
+        return True
+
+    errs: list[tuple[str, int, int]] = []
+    # Check south exit row (y = H - 1) and entry row immediately above (y = H - 2)
+    exit_xs = [x for x in range(W) if sc["lower"][(H - 1) * W + x] != RSPEC["void"] and passable(sc["lower"][(H - 1) * W + x])]
+    if not exit_xs:
+        errs.append(("E_NO_EXIT", W // 2, H - 1))
+        return errs
+    for x in exit_xs:
+        if not walk_cell(x, H - 1):
+            errs.append(("E_EXIT_BLOCKED", x, H - 1))
+        elif H >= 2 and not walk_cell(x, H - 2):
+            errs.append(("E_EXIT_BLOCKED", x, H - 2))
+    return errs
+
+
 def build_outdoor_tampers(d: dict) -> list[tuple[str, str, dict, list[tuple[int, int, int, int]]]]:
     out = []
+    grass_tid = next(g["tileIds"][0] for g in DATA["tileGroups"] if g["id"] == "wz:wz-v2-ter-highland-grass-a")
     b0 = d["buildings"][0]
     # 1) 문 앞 접근칸 막힘
     t1 = json.loads(json.dumps(d))
@@ -220,16 +261,20 @@ def build_outdoor_tampers(d: dict) -> list[tuple[str, str, dict, list[tuple[int,
     stamp_kit(t1, "wz-v2-prop-courtyard-fountain", a["x"] - 1, a["y"] - 3)
     t1["props"].append({"kit": "wz-v2-prop-courtyard-fountain", "x": a["x"] - 1, "y": a["y"] - 3})
     out.append(("door-blocked", f"{b0['name']} 문 앞 접근칸 ({a['x']},{a['y']})에 석조 분수대 배치", t1, [(a["x"] - 1, a["y"] - 3, 4, 4)]))
-    # 2) 건물 맵 밖 이탈
+    # 2) 건물 맵 밖 이탈 (실제 타일 배열도 함께 이동)
     t2 = json.loads(json.dumps(d))
     bb = t2["buildings"][-1]
+    clear_rect_to_ground(t2, bb["rect"], grass_tid)
     bb["rect"]["x"] = d["width"] - 2
+    stamp_kit(t2, bb["kit"], bb["rect"]["x"], bb["rect"]["y"])
     out.append(("bounds", f"{bb['name']}을 오른쪽 경계 밖({bb['rect']['x']},{bb['rect']['y']})으로 밀어냄", t2, [(bb["rect"]["x"], bb["rect"]["y"], 2, bb["rect"]["h"])]))
-    # 3) 건물 겹침
+    # 3) 건물 겹침 (실제 타일 배열도 함께 이동)
     t3 = json.loads(json.dumps(d))
     b1, b2 = t3["buildings"][0], t3["buildings"][1]
+    clear_rect_to_ground(t3, b2["rect"], grass_tid)
     b2["rect"]["x"] = b1["rect"]["x"] + 1
     b2["rect"]["y"] = b1["rect"]["y"]
+    stamp_kit(t3, b2["kit"], b2["rect"]["x"], b2["rect"]["y"])
     out.append(("overlap", f"{b2['name']}을 {b1['name']} 위({b2['rect']['x']},{b2['rect']['y']})에 겹쳐 찍음", t3, [(b2["rect"]["x"], b2["rect"]["y"], b2["rect"]["w"], b2["rect"]["h"])]))
     # 4) 검은 호수 물줄기로 가로막고 다리 제거(시작 칸에서 북쪽 본관 고립)
     t4 = json.loads(json.dumps(d))
@@ -427,22 +472,31 @@ def main() -> None:
         ])
         in_example_docs.append({"id": f"wz-interior-ex-{prog}", "name": f"마법학교 실내 완성 예제 · {title}", "markdown": in_ex_md})
 
-    # Indoor normal vs error side-by-side image
+    # Indoor normal vs error side-by-side image (validated across all 4 layers)
     gh_sc = scenes["indoor"]["wz-great-hall"]
+    if validate_indoor(gh_sc):
+        raise RuntimeError(f"Normal indoor scene failed validation: {validate_indoor(gh_sc)}")
     iW, iH = gh_sc["width"], gh_sc["height"]
     gh_ok_im = render_layers(iW, iH, [gh_sc["lower"], gh_sc["lowerOverlay"], gh_sc["upper"], gh_sc["upperOverlay"]])
     gh_bad = json.loads(json.dumps(gh_sc))
-    exit_xs = [x for x in range(iW) if cell_ok(gh_bad["lower"][(iH - 1) * iW + x], gh_bad["upper"][(iH - 1) * iW + x])]
+    exit_xs = [x for x in range(iW) if gh_bad["lower"][(iH - 1) * iW + x] != RSPEC["void"] and passable(gh_bad["lower"][(iH - 1) * iW + x])]
     ex0 = exit_xs[0]
     trunk_kit = next(k for k in indoor_kits if k["id"] == "wz-v2-in-steamer-trunk")
     for ry, row in enumerate(trunk_kit["rows"]):
-        for cx, tid in enumerate(row["upperTiles"]):
+        for cx in range(trunk_kit["width"]):
             X, Y = ex0 + cx, iH - 2 + ry
-            if 0 <= X < iW and 0 <= Y < iH and tid >= 0:
-                gh_bad["upper"][Y * iW + X] = tid
+            if 0 <= X < iW and 0 <= Y < iH:
+                if row["tiles"][cx] >= 0:
+                    gh_bad["lower"][Y * iW + X] = row["tiles"][cx]
+                if row["upperTiles"][cx] >= 0:
+                    gh_bad["upper"][Y * iW + X] = row["upperTiles"][cx]
+    in_errs = validate_indoor(gh_bad)
+    if not any(code == "E_EXIT_BLOCKED" for code, _, _ in in_errs):
+        raise RuntimeError(f"Indoor blocked-exit tamper did not trigger E_EXIT_BLOCKED: {in_errs}")
+    first_in_err = next(e for e in in_errs if e[0] == "E_EXIT_BLOCKED")
     gh_bad_im = render_layers(iW, iH, [gh_bad["lower"], gh_bad["lowerOverlay"], gh_bad["upper"], gh_bad["upperOverlay"]])
     dr_in = ImageDraw.Draw(gh_bad_im)
-    dr_in.rectangle([ex0 * 16, (iH - 2) * 16, (ex0 + 2) * 16 - 1, iH * 16 - 1], outline=(255, 36, 36, 255), width=2)
+    dr_in.rectangle([ex0 * 16, (iH - 2) * 16, (ex0 + trunk_kit["width"]) * 16 - 1, iH * 16 - 1], outline=(255, 36, 36, 255), width=2)
     in_cmp = Image.new("RGBA", (iW * 16 * 2 + 12, iH * 16), (20, 18, 28, 255))
     in_cmp.paste(gh_ok_im, (0, 0))
     in_cmp.paste(gh_bad_im, (iW * 16 + 12, 0))
@@ -458,7 +512,7 @@ def main() -> None:
         "",
         HEAD,
         "",
-        "왼쪽은 `build_hand_interior_room` 정상 출력이고, 오른쪽은 남쪽 출입구 틈(`y = H-1`) 바로 위에 막힘 트렁크(`wz-v2-in-steamer-trunk`)를 잘못 얹어 출입구가 막힌 오류(`E_EXIT_BLOCKED`)다 (`v2-interior-err-compare.png`).",
+        f"왼쪽은 `build_hand_interior_room` 정상 출력(검증 오류 0건)이고, 오른쪽은 남쪽 출입구 틈(`({first_in_err[1]},{first_in_err[2]})`) 위에 막힘 트렁크(`wz-v2-in-steamer-trunk`)를 잘못 얹어 검출된 `{first_in_err[0]}` 오류다 (`v2-interior-err-compare.png`).",
         "- 규칙: 남쪽 출입구 틈과 그 바로 위 2칸은 항상 비워 두며, 벽장·칠판·거울(`snap: \"wall-north\"`)은 북쪽 벽 아래 첫 바닥 줄에만 놓는다.",
     ])
 

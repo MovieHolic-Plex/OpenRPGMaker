@@ -319,8 +319,7 @@ def ensure_sliced_terrains() -> list[tuple[str, Path, str, list[str], bool]]:
         assert_clean_fable_sprite(src, prefix)
         for suf, cx, cy, ko_num in [("a", 0, 0, "일"), ("b", 1, 0, "이"), ("c", 0, 1, "삼"), ("d", 1, 1, "사")]:
             sp = SLICED_DIR / f"{prefix}-{suf}.png"
-            if not sp.exists():
-                src.crop((cx * T, cy * T, (cx + 1) * T, (cy + 1) * T)).save(sp)
+            src.crop((cx * T, cy * T, (cx + 1) * T, (cy + 1) * T)).save(sp)
             out.append((f"{prefix}-{suf}", sp, f"{ko_base} 조각 {ko_num}", tags, blocked))
     return out
 
@@ -589,10 +588,10 @@ def build_room_templates() -> dict:
     }
 
 
-def bake_v2(dry: bool = False) -> dict:
-    sliced = ensure_sliced_terrains()
-
-    # 1) Fail-closed object-gate / owner-waiver check across all 84 PNGs
+def verify_v2_gate(sliced: list[tuple[str, Path, str, list[str], bool]] | None = None) -> tuple[int, int, int]:
+    """Fail-closed object-gate / owner-waiver check across all 84 PNGs before writing any outputs."""
+    if sliced is None:
+        sliced = ensure_sliced_terrains()
     passed_cnt = 0
     prov_cnt = 0
     waived_cnt = 0
@@ -629,6 +628,12 @@ def bake_v2(dry: bool = False) -> dict:
     if blocked:
         sys.stderr.write(f"[bake_wz_v2] BLOCKED sprites ({len(blocked)}): {blocked[:5]}\n")
         raise SystemExit(1)
+    return passed_cnt, prov_cnt, waived_cnt
+
+
+def bake_v2(dry: bool = False) -> dict:
+    sliced = ensure_sliced_terrains()
+    passed_cnt, prov_cnt, waived_cnt = verify_v2_gate(sliced)
 
     sheet0 = Image.open(PATHS["png"]).convert("RGBA")
     ts = json.loads(PATHS["tileset"].read_text(encoding="utf-8"))
@@ -1142,14 +1147,19 @@ def bake_v2(dry: bool = False) -> dict:
             "confidence": "high",
         })
 
-    # Assemble updated sheet & tileset arrays
+    # Assemble updated sheet & tileset arrays (preserving ALL previous pinned cells & metadata!)
     total_rows = math.ceil(count / TPR)
-    assert total_rows * T <= BL.MAX_H, f"Sheet height exceeded: {total_rows * T}"
+    if total_rows * T > BL.MAX_H:
+        raise RuntimeError(f"Sheet height exceeded: {total_rows * T}")
     out_sheet = Image.new("RGBA", (TPR * T, total_rows * T), (0, 0, 0, 0))
-    # Copy base 0..base_count cells from sheet0
-    base_h = min(sheet0.height, math.ceil(base_count / TPR) * T)
-    out_sheet.paste(sheet0.crop((0, 0, TPR * T, base_h)), (0, 0))
+    prev_h = min(sheet0.height, total_rows * T)
+    out_sheet.paste(sheet0.crop((0, 0, TPR * T, prev_h)), (0, 0))
 
+    if len(ts["passability"]) > count:
+        ts["passability"] = ts["passability"][:count]
+        ts["priority"] = ts["priority"][:count]
+        ts["terrain"] = ts["terrain"][:count]
+        ts["tileMeta"] = ts["tileMeta"][:count]
     while len(ts["passability"]) < count:
         ts["passability"].append(dict(SOLID))
         ts["priority"].append("lower")

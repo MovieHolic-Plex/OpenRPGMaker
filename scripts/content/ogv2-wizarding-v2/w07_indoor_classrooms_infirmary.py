@@ -1445,17 +1445,18 @@ def main() -> None:
 
         for filename, expected_size, fn in builders:
             cv = fn()
-            assert (cv.w, cv.h) == expected_size, (
-                f"{filename}: got {(cv.w, cv.h)}, expected {expected_size}"
-            )
+            if (cv.w, cv.h) != expected_size:
+                raise RuntimeError(f"{filename}: got {(cv.w, cv.h)}, expected {expected_size}")
             stage_path = stage_dir / filename
             cv.im.save(stage_path, format="PNG")
             rep = verify_sprite(stage_path, allowed_rgb, forbid_pure_black=True)
-            assert rep.ok, f"{filename} failed verify_sprite: {rep.errors}"
-            assert rep.opaque_pixels < rep.width * rep.height, (
-                f"{filename} lacks transparent silhouette: "
-                f"opaque={rep.opaque_pixels} == {rep.width * rep.height}"
-            )
+            if not rep.ok:
+                raise RuntimeError(f"{filename} failed verify_sprite: {rep.errors}")
+            if rep.opaque_pixels >= rep.width * rep.height:
+                raise RuntimeError(
+                    f"{filename} lacks transparent silhouette: "
+                    f"opaque={rep.opaque_pixels} == {rep.width * rep.height}"
+                )
             reports.append((filename, stage_path, rep))
 
         OUT_DIR.mkdir(parents=True, exist_ok=True)

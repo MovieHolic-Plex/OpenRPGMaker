@@ -227,13 +227,49 @@ export const LINK_WIZARDING_WORLD_INTERIOR_TOOL: ToolDefinition = {
     }
     const ex = interiorExit(draft, inner);
     if (ex.runs !== 1 || ex.cells.length < 1 || ex.cells.length > 4) throw new ToolError(`실내 맵 '${inner.name}' 맨 아래 줄 출입구 틈이 한 군데(1~4칸)가 아니다`, { code: "bad-interior-exit", mapId: inner.id });
-    const enterTo = ex.cells.map((c) => ({ x: c.x, y: c.y - 1 })).find((c) => walkable(draft, inner, c.x, c.y));
+    const enterTo = ex.cells.map((c) => ({ x: c.x, y: c.y - 1 })).find((c, i) => walkable(draft, inner, c.x, c.y) && canMove(draft, inner, c.x, c.y, ex.cells[i]!.x, ex.cells[i]!.y));
     if (!enterTo) throw new ToolError(`실내 출입구 바로 위 칸이 막혀 있다`, { code: "interior-entry-blocked", mapId: inner.id });
-    const leaveTo: Cell = { x: access[0]!.x, y: access[0]!.y + 1 };
-    const safeLeave = walkable(draft, outer, leaveTo.x, leaveTo.y) ? leaveTo : access[0]!;
+
+    const inPrefix = `ev_wz_in_${inner.id}`;
+    const accessKeys = new Set(access.map((c) => `${c.x},${c.y}`));
+    const hasActiveTouchTransfer = (map: GameMap, c: Cell): boolean =>
+      (map.events ?? []).some((e) => {
+        if (e.x !== c.x || e.y !== c.y) return false;
+        if (args.replace === true && e.id.startsWith(inPrefix)) return false;
+        if (e.trigger?.kind === "playerTouch" && (e.commands ?? []).some((cmd) => cmd.kind === "transfer")) return true;
+        return (e.pages ?? []).some((pg) => pg.trigger?.kind === "playerTouch" && (pg.commands ?? []).some((cmd) => cmd.kind === "transfer"));
+      });
+
+    let safeLeave: Cell | undefined;
+    for (const a of access) {
+      for (const cand of [{ x: a.x, y: a.y + 1 }, { x: a.x - 1, y: a.y }, { x: a.x + 1, y: a.y }]) {
+        if (accessKeys.has(`${cand.x},${cand.y}`)) continue;
+        if (walkable(draft, outer, cand.x, cand.y) && canMove(draft, outer, a.x, a.y, cand.x, cand.y) && !hasActiveTouchTransfer(outer, cand)) {
+          safeLeave = cand;
+          break;
+        }
+      }
+      if (safeLeave) break;
+    }
+    if (!safeLeave) {
+      throw new ToolError(`문 접근칸 옆에 재진입(playerTouch) 없는 도착 칸이 없다`, { code: "transfer-retrigger", mapId });
+    }
+
     if (args.replace !== true) {
+      for (const m of Object.values(draft.maps)) {
+        if (m.id !== outer.id && (m.events ?? []).some((e) => e.id.startsWith(inPrefix))) {
+          throw new ToolError(`실내 '${inner.name}' 이 이미 다른 야외 맵 '${m.name}' 에 연결되어 있다 (replace:true 로 교체)`, { code: "already-linked", mapId: m.id });
+        }
+      }
       for (const c of access) if (eventAt(outer, c)) throw new ToolError(`문 앞 (${c.x},${c.y}) 에 이미 이벤트가 있다`, { code: "event-collision", mapId });
       for (const c of ex.cells) if (eventAt(inner, c)) throw new ToolError(`실내 출구 (${c.x},${c.y}) 에 이미 이벤트가 있다`, { code: "event-collision", mapId: inner.id });
+    } else {
+      for (const m of Object.values(draft.maps)) {
+        if (m.events?.some((e) => e.id.startsWith(inPrefix))) {
+          m.events = m.events.filter((e) => !e.id.startsWith(inPrefix));
+        }
+      }
+      inner.events = (inner.events ?? []).filter((e) => !e.id.startsWith("ev_wz_out_"));
     }
     outer.events = (outer.events ?? []).filter((e) => !access.some((c) => c.x === e.x && c.y === e.y));
     inner.events = (inner.events ?? []).filter((e) => !ex.cells.some((c) => c.x === e.x && c.y === e.y));

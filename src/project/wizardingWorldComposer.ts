@@ -22,7 +22,7 @@ export const WIZARDING_STYLE_KO: Readonly<Record<WizardingOutdoorStyle, string>>
 
 export const WIZARDING_MIN_SIZE: Readonly<Record<WizardingOutdoorStyle, { readonly w: number; readonly h: number }>> = {
   castle_courtyard: { w: 46, h: 38 },
-  hogsmeade_village: { w: 48, h: 36 },
+  hogsmeade_village: { w: 48, h: 40 },
   quidditch_pitch: { w: 48, h: 36 },
   black_lake: { w: 46, h: 36 },
   forbidden_forest: { w: 44, h: 36 },
@@ -305,17 +305,18 @@ export function composeWizardingWorld(spec: WizardingSpec, pal: WizardingPalette
     b.placeProp("wz-v2-prop-magic-streetlamp", cx + 4, cy + 3, ["stone"], 0);
     b.scatterTrees(["wz-v2-nat-forbidden-pine", "wz-v2-nat-whomping-willow"], 12);
   } else if (style === "hogsmeade_village") {
-    // Snow-Dusted Hogsmeade Wizard Shopping High Street (7 distinct Carbon Medium storefronts!)
-    const northSt = 12;
-    const southSt = H - 9;
+    // Snow-Dusted Hogsmeade Wizard Shopping High Street (8 distinct Carbon Medium storefronts!)
+    const northSt = 11;
+    const southSt = H - 8;
+    const midY = Math.max(northSt + 2, cy - 7);
     b.roadLine(4, northSt, W - 5, northSt, 3, "snow");
     b.roadLine(4, southSt, W - 5, southSt, 3, "snow");
-    b.placeBuilding("wz-v2-bld-three-broomsticks", 6, 3, northSt, "snow");
-    b.placeBuilding("wz-v2-bld-honeydukes", 15, 4, northSt, "snow");
-    b.placeBuilding("wz-ogv2-bld-wand-shop", cx + 3, 3, northSt, "snow");
-    b.placeBuilding("wz-ogv2-bld-apothecary-magic", W - 13, 3, northSt, "snow");
-    b.placeBuilding("wz-v2-bld-tome-scroll-shop", 7, cy - 7, cy, "snow");
-    b.placeBuilding("wz-v2-bld-joke-shop", W - 13, cy - 7, cy, "snow");
+    b.placeBuilding("wz-v2-bld-three-broomsticks", 5, 2, northSt, "snow");
+    b.placeBuilding("wz-v2-bld-honeydukes", 14, 3, northSt, "snow");
+    b.placeBuilding("wz-ogv2-bld-wand-shop", cx + 3, 2, northSt, "snow");
+    b.placeBuilding("wz-ogv2-bld-apothecary-magic", W - 11, 2, northSt, "snow");
+    b.placeBuilding("wz-v2-bld-tome-scroll-shop", 7, midY, cy, "snow");
+    b.placeBuilding("wz-v2-bld-joke-shop", W - 13, midY, cy, "snow");
     b.placeBuilding("wz-ogv2-bld-owl-post-tower", 9, cy + 2, southSt, "snow");
     b.placeBuilding("wz-v2-bld-hagrid-hut", W - 14, cy + 3, southSt, "snow");
     b.placeProp("wz-v2-prop-thestral-carriage", cx + 4, cy + 4, ["grass", "snow"], 1);

@@ -292,6 +292,15 @@ def bake(dry=False, take_all=False):
     rep['roomkit'] = dict(floors=len(room_spec['floors']), walls=len(room_spec['walls']), objects=len(room_spec.get('objects', {})))
     out = dict(data=data, sheet=sheet, report=rep, chars=char_meta, char_sheets=sheets, examples=ex_out, room_spec=room_spec)
     p7_path = os.path.join(ROOT, 'scripts', 'content', 'ogv2-phase7', 'bake_ogv2_phase7.py')
+    v2_path = os.path.join(HERE, 'bake_wz_v2.py')
+    mod_v2 = None
+    if (not take_all) and os.path.exists(v2_path):
+        import importlib.util
+        spec_v2 = importlib.util.spec_from_file_location('bake_wz_v2', v2_path)
+        mod_v2 = importlib.util.module_from_spec(spec_v2)
+        spec_v2.loader.exec_module(mod_v2)
+        # Fail-closed v2 gate check BEFORE writing any base/Phase 7 files to disk!
+        mod_v2.verify_v2_gate()
     if dry:
         if (not take_all) and os.path.exists(p7_path):
             import importlib.util
@@ -304,6 +313,8 @@ def bake(dry=False, take_all=False):
             rep['tiles'].update(count=fc, rows=math.ceil(fc / TPR), sheetPx=[TPR * 16, math.ceil(fc / TPR) * 16], kits=len(kits) + p7_res['kits_added'])
             rep['roomkit']['objects'] = len(room_spec.get('objects', {})) + sum(1 for t_n, *_ in mod_p7.INTERIORS if t_n == 'wizarding_world')
         return out
+    prev_sheet_im = Image.open(P['png']).convert('RGBA') if os.path.exists(P['png']) else None
+    prev_ts_doc = json.load(open(P['tileset'], encoding='utf-8')) if os.path.exists(P['tileset']) else None
     for k in ('png',): os.makedirs(os.path.dirname(P[k]), exist_ok=True)
     os.makedirs(P['charpng'], exist_ok=True); os.makedirs(P['examples'], exist_ok=True)
     sheet.save(P['png'], optimize=True)
@@ -322,7 +333,6 @@ def bake(dry=False, take_all=False):
     d2 = json.load(open(P['tileset'], encoding='utf-8')); s2 = Image.open(P['png']).convert('RGBA')
     rep['reassembly_from_files'] = sum(1 for k in d2['structureKits'] if not BL.same_image(BL.reassemble(k, s2, TPR), expected[k['id']]))
     # object-gen-v2 Phase 7 마법학교 15종 + v2 전면 리뉴얼 64종(wizardingRoomSpec.json·wizardingRoomTemplates.json 포함) 자동 재적용
-    v2_path = os.path.join(HERE, 'bake_wz_v2.py')
     if (not take_all) and os.path.exists(p7_path):
         import importlib.util
         spec_p7 = importlib.util.spec_from_file_location('bake_ogv2_phase7', p7_path)
@@ -330,10 +340,23 @@ def bake(dry=False, take_all=False):
         spec_p7.loader.exec_module(mod_p7)
         p7_res = mod_p7.bake_theme('wizarding_world', dry=False)
         rep['ogv2_phase7'] = p7_res
-        if os.path.exists(v2_path):
-            spec_v2 = importlib.util.spec_from_file_location('bake_wz_v2', v2_path)
-            mod_v2 = importlib.util.module_from_spec(spec_v2)
-            spec_v2.loader.exec_module(mod_v2)
+        if mod_v2 is not None:
+            # Carry forward any previously baked v2 pinned slots onto P['png']/P['tileset'] before bake_v2 overlays active slots
+            if prev_sheet_im is not None and prev_ts_doc is not None:
+                cur_sheet = Image.open(P['png']).convert('RGBA')
+                cur_ts = json.load(open(P['tileset'], encoding='utf-8'))
+                if prev_ts_doc.get('count', 0) > cur_ts['count']:
+                    merged_h = max(cur_sheet.height, prev_sheet_im.height)
+                    merged_im = Image.new('RGBA', (TPR * 16, merged_h), (0, 0, 0, 0))
+                    merged_im.paste(prev_sheet_im, (0, 0))
+                    merged_im.paste(cur_sheet, (0, 0))
+                    merged_im.save(P['png'], optimize=True)
+                    old_n = cur_ts['count']
+                    for fld in ('passability', 'priority', 'terrain', 'tileMeta'):
+                        cur_ts[fld].extend(prev_ts_doc[fld][old_n:])
+                    cur_ts['count'] = prev_ts_doc['count']
+                    cur_ts['libraryEnd'] = prev_ts_doc['count']
+                    wr(P['tileset'], cur_ts, separators=(',', ':'))
             rep['ogv2_v2'] = mod_v2.bake_v2(dry=False)
         d_final = json.load(open(P['tileset'], encoding='utf-8'))
         rs_final = json.load(open(P['roomspec'], encoding='utf-8'))

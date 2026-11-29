@@ -6,7 +6,9 @@ Note: Owner waivers for bundled/shared gating live separately under harness-data
 from __future__ import annotations
 
 import json
+import shutil
 import subprocess
+import tempfile
 from pathlib import Path
 from PIL import Image
 
@@ -167,16 +169,19 @@ def main() -> None:
     SPEC_PATH.write_text(json.dumps(spec_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote {SPEC_PATH} ({len(items)} items)")
 
-    blobs_dir = BUNDLE_DIR / "dist-pack" / "blobs"
-    if blobs_dir.is_dir():
-        for old_blob in blobs_dir.glob("*.png"):
-            old_blob.unlink()
-
-    subprocess.run(
-        ["npm", "run", "-s", "harness", "--", "object-gen-v2", "pack", str(SPEC_PATH.relative_to(ROOT)), "--out", "tiledata/wizarding-ogv2-v2/dist-pack"],
-        cwd=ROOT,
-        check=True,
-    )
+    dist_dir = BUNDLE_DIR / "dist-pack"
+    with tempfile.TemporaryDirectory(prefix="dist-pack-stage-", dir=str(BUNDLE_DIR)) as tmp_str:
+        stage_out = Path(tmp_str) / "dist-pack"
+        subprocess.run(
+            ["npm", "run", "-s", "harness", "--", "object-gen-v2", "pack", str(SPEC_PATH.relative_to(ROOT)), "--out", str(stage_out.relative_to(ROOT))],
+            cwd=ROOT,
+            check=True,
+        )
+        if not (stage_out / "manifest.json").is_file():
+            raise RuntimeError("Pack failed to produce manifest.json in staging directory")
+        if dist_dir.exists():
+            shutil.rmtree(dist_dir)
+        shutil.move(str(stage_out), str(dist_dir))
 
     seed = json.loads(SEED_PATH.read_text(encoding="utf-8"))
     seed["batches"] = [b for b in seed["batches"] if b["id"] != "wizarding-ogv2-v2"]

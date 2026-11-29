@@ -1206,13 +1206,11 @@ def build_butterbeer_bar() -> Canvas:
 
     # --- Back-Bar Shelf 1 (y=7..14): Two Oak Butterbeer Casks + Glowing Amber Bottles ---
     for cx0 in (9, 19):
-        # Horizontal oak cask on wooden cradle (w=8, h=6: y=8..13)
-        cv.rect(cx0, 8, cx0 + 7, 13, c("wood", 4))
+        # Horizontal oak cask on wooden cradle (w=8, h=6: y=8..13; top row omits corners to keep oak backing)
+        cv.rect(cx0, 9, cx0 + 7, 13, c("wood", 4))
         cv.hline(cx0 + 1, cx0 + 6, 8, c("floorwood", 4))
         cv.hline(cx0 + 1, cx0 + 6, 9, c("cedar", 5))  # stave highlight
         cv.hline(cx0, cx0 + 7, 13, c("darkwood", 2))
-        cv.clear(cx0, 8)
-        cv.clear(cx0 + 7, 8)
         # Iron barrel hoops
         cv.vline(cx0 + 1, 8, 13, c("steel", 2))
         cv.vline(cx0 + 6, 8, 13, c("steel", 1))
@@ -1481,18 +1479,19 @@ def main() -> None:
 
         for filename, expected_size, fn in builders:
             cv = fn()
-            assert (cv.w, cv.h) == expected_size, (
-                f"{filename}: got {(cv.w, cv.h)}, expected {expected_size}"
-            )
+            if (cv.w, cv.h) != expected_size:
+                raise RuntimeError(f"{filename}: got {(cv.w, cv.h)}, expected {expected_size}")
             stage_path = tmp_dir / filename
             cv.im.save(stage_path, format="PNG")
 
             rep = verify_sprite(stage_path, allowed_rgb, forbid_pure_black=True)
             total_px = rep.width * rep.height
-            assert rep.ok, f"{filename} failed verify_sprite: {rep.errors}"
-            assert rep.opaque_pixels < total_px, (
-                f"{filename} lacks transparent silhouette: {rep.opaque_pixels}/{total_px}"
-            )
+            if not rep.ok:
+                raise RuntimeError(f"{filename} failed verify_sprite: {rep.errors}")
+            if rep.opaque_pixels >= total_px:
+                raise RuntimeError(
+                    f"{filename} lacks transparent silhouette: {rep.opaque_pixels}/{total_px}"
+                )
             staged_files.append((stage_path, filename))
             reports.append((filename, rep))
 

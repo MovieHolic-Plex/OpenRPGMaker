@@ -156,7 +156,7 @@ export const VILLAGE_TYPES: readonly VillageType[] = [
     words: /드워프\S*\s*(?:산악\s*)?(?:마을|요새|도시)?|난쟁이\s*마을|dwarf|dwarven/iu,
     gap: "드워프 바위 문·산속 요새 그림이 없다", gapId: "dwarf-kit", nearest: ["mountain-village"] }),
   T({ id: "wizard-village", ko: "마법사 마을(호그스미드풍)", era: "fantasy", chipset: "wizarding_world", status: "ready",
-    recipe: "create_map({tilesetId:\"wizarding_world\"}) → compose_wizarding_world_map({style:\"hogsmeade_village\"})",
+    recipe: "create_map({id:\"<new_map_id>\", tilesetId:\"wizarding_world\"}) → compose_wizarding_world_map({mapId:\"<new_map_id>\", style:\"hogsmeade_village\"})",
     words: /마법\s*(?:사\s*)?마을|호그스미드|마법사의?\s*마을|wizard\s*village|hogsmeade/iu }),
 
   // ── 동아시아 옛날 ──
