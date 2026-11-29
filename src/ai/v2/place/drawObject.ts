@@ -78,7 +78,7 @@ export function drawObject(run: BuildRun, spec: ObjectSpec): DrawObjectResult {
   if (footprint) { args.tilesW = footprint.w; args.cellsTall = footprint.foot + footprint.over; args.tilesH = footprint.foot; }
   if (spec.notThese?.length) args.notThese = [...spec.notThese];
   // 자리는 지금 정한다(자리 낱말이 없으면 시작 근처) — 그림이 끝난 뒤 다시 정하면 그 사이 맵이 바뀌어 크기에 맞는 빈 바닥이 없을 수 있다.
-  const resolveSpot = (fp: Footprint | undefined) => resolveWhere(run.ctx.project, map, spec.where, { ...(spec.at ? { at: spec.at } : {}), ...(fp ? { footprint: fp } : {}) });
+  const resolveSpot = (fp: Footprint | undefined) => resolveWhere(run.ctx.project, map, spec.where, { ...(spec.at ? { at: spec.at } : {}), ...(fp ? { footprint: fp } : {}), lockRegion: run.ctx.lockRegion });
   let spot = objectKind === "hang" && !spec.where && !spec.at ? undefined : resolveSpot(footprint);
   if (spot) args.base = { x: spot.cell.x, y: spot.cell.y };
 

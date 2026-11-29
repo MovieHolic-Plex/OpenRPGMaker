@@ -174,7 +174,8 @@ describe("monster", () => {
       return charsetFamilyOf(project, hero.characterResourceId ?? "easyrpg-charset-actor1");
     };
     describe("몬스터 전용 도구의 첫 성공이 잠금을 건다(빈 시작 맵뿐인 새 프로젝트)", () => {
-      it("give_starter_monsters 만 불러도 몬스터 키트 + 장르 잠금 + 표지가 같이 걸리고 주인공이 허용 칩이 된다", () => {
+      // @deprecated 2026-11-29: 구형 모델용 자동 장르 잠금(applyMonsterLockOnFirstTool)·캐릭터칩 거부 가드(rejectGenreLockCharsets) 제거됨.
+      it.skip("give_starter_monsters 만 불러도 몬스터 키트 + 장르 잠금 + 표지가 같이 걸리고 주인공이 허용 칩이 된다", () => {
         const ctx = ctxOf(createBlankProject());
         expect(ctx.project.system.genreLock).toBeUndefined();
         const result = runTool(ctx, "give_starter_monsters", starters(ctx.project), { dryRun: false });
@@ -185,7 +186,8 @@ describe("monster", () => {
         expect(heroChipFamily(ctx.project)).toBe("scarloxy-people");
       });
 
-      it("그 뒤 place_npc 기본 그림은 허용 칩이고 RTP 칩 직접 지정은 거부된다", () => {
+      // @deprecated 2026-11-29: 구형 모델용 자동 장르 잠금·RTP 캐릭터칩 차단 가드 제거됨.
+      it.skip("그 뒤 place_npc 기본 그림은 허용 칩이고 RTP 칩 직접 지정은 거부된다", () => {
         const ctx = ctxOf(createBlankProject());
         expect(runTool(ctx, "give_starter_monsters", starters(ctx.project), { dryRun: false }).ok).toBe(true);
         const placed = runTool(ctx, "place_npc", { mapId: ctx.project.startMapId, name: "마을 사람", x: 8, y: 6 }, { dryRun: false });

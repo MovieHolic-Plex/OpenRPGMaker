@@ -36,7 +36,8 @@ describe("peopleChipLock", () => {
     runTool(ctx, "place_npc", { mapId: ctx.project.startMapId, x, y: 3, name, ...(graphic ? { graphic } : {}), pages: [{ lines: ["안녕"] }] }, { dryRun: false });
   const FANTASY = { textureKey: "oprn-charset-fantasy-people1", characterIndex: 0 };
   const RTP = { textureKey: "easyrpg-charset-people1", characterIndex: 2 };
-  describe("사람 칩 계열 잠금", () => {
+  // @deprecated 2026-11-29: 구형 약한 모델용 사람 칩 계열 잠금 가드(toolRunner.rejectPeopleChips)는 해제됐다.
+  describe.skip("사람 칩 계열 잠금", () => {
     it("첫 사람 칩이 기본 계열을 정하고, 다른 계열 사람 칩을 이름으로 고르면 그대로 쓰고 알린다", () => {
       const ctx = ctxOf(createBlankProject());
       expect(npc(ctx, 3, "여관 주인", FANTASY).ok).toBe(true);

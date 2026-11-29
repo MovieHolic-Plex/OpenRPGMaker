@@ -1,5 +1,6 @@
 // 조수 v2 — 자리 고르기: 자리 낱말(입구·문 앞·«X 옆»…)이나 칸을 «실제로 걸어 닿고 길을 막지 않는 칸»으로 옮긴다. 사람·사건·물건·옮기기가 이 규칙 하나를 쓴다.
 import type { Dir, GameMap, Project } from "@/project/types";
+import { activeToolLockRegion, type ToolLockRegion } from "@/editor/tools/types";
 import { isPassable } from "@/project/collision";
 import { terrainReachability } from "@/project/terrainReachability";
 import { counterSide, exitThroats, isCounterArt, isShopkeeperName, laneCells } from "./placementRules";
@@ -261,9 +262,12 @@ export function resolveWhere(
   project: Project,
   map: GameMap,
   word: string | undefined,
-  opts: { at?: Cell; avoid?: readonly Cell[]; keepFree?: readonly Cell[]; footprint?: Footprint; role?: string; exceptId?: string; /** at 이 길 위여도 그대로 쓴다 — 부른 쪽이 정한 자리다(제 집 문 옆: place/program.ts programAnchor 가 길을 끊지 않는 칸만 준다). */ roadOk?: boolean } = {},
+  opts: { at?: Cell; avoid?: readonly Cell[]; keepFree?: readonly Cell[]; footprint?: Footprint; role?: string; exceptId?: string; /** at 이 길 위여도 그대로 쓴다 — 부른 쪽이 정한 자리다(제 집 문 옆: place/program.ts programAnchor 가 길을 끊지 않는 칸만 준다). */ roadOk?: boolean; lockRegion?: ToolLockRegion | null } = {},
 ): WhereResolution {
   const w = map.width;
+  const rawLock = opts.lockRegion !== undefined ? opts.lockRegion : activeToolLockRegion(project);
+  const lock = rawLock && rawLock.mapId === map.id ? rawLock : null;
+  const lockCenter = lock ? { x: Math.floor(lock.x + lock.width / 2), y: Math.floor(lock.y + lock.height / 2) } : null;
   const start = walkStart(project, map);
   const blockers = eventBlockers(map, opts.exceptId);
   const bodies = eventBodyCells(map, opts.exceptId);
@@ -282,7 +286,9 @@ export function resolveWhere(
   // 계단·앉는 가구·창이 놓인 칸 — 칩셋이 적어 둔 것과 물건 이름으로(place/entrances.ts placeMarks).
   const marks = placeMarks(project, map);
 
-  const inside = (c: Cell): boolean => c.x >= 0 && c.y >= 0 && c.x < w && c.y < map.height;
+  const inMap = (c: Cell): boolean => c.x >= 0 && c.y >= 0 && c.x < w && c.y < map.height;
+  const inLock = (c: Cell): boolean => !lock || (c.x >= lock.x && c.y >= lock.y && c.x < lock.x + lock.width && c.y < lock.y + lock.height);
+  const inside = (c: Cell): boolean => inMap(c) && inLock(c);
   // 사람은 차도·선로 칸과 하나뿐인 출구 길목에 서지 않는다(2026-10-25 사용자 규칙·J5). 물건(footprint)도 차도에 놓지 않는다.
   const lanes = laneCells(project, map);
   const throats = fp ? new Set<number>() : exitThroats(project, map);
@@ -414,7 +420,7 @@ export function resolveWhere(
   };
   const touches = (b: Cell, mask: Uint8Array): boolean => footCells(b).some((c) => DIRS.some(([dx, dy]) => {
     const n = { x: c.x + dx, y: c.y + dy };
-    return inside(n) && !!mask[n.y * w + n.x];
+    return inMap(n) && !!mask[n.y * w + n.x];
   }));
 
   const intent = parseWhere(map, word);
@@ -503,7 +509,7 @@ export function resolveWhere(
       }
     }
   } else if (intent.kind === "plaza") {
-    const centre = { x: Math.floor(w / 2), y: Math.floor(map.height / 2) };
+    const centre = lockCenter ?? { x: Math.floor(w / 2), y: Math.floor(map.height / 2) };
     const c = pick((q) => -openness(reach, map, q, 2) + dist(q, centre) * 0.4);
     if (c) return done(c, { anchor: centre, how: "광장(트인 한가운데)" });
   } else if (intent.kind === "door") {
@@ -573,14 +579,14 @@ export function resolveWhere(
   // 기본: 들어서는 칸 근처(3~4칸), 트인 곳. 시작 맵이 아니면 «시작» 은 가장 큰 걸음 덩이의 왼쪽 위 칸일 뿐이라 들어오는 칸에서 잰다 — 건물 뒤 띠는 피한다.
   // 청사진 단계 이벤트(role "event")는 전처럼 start 에서 잰다 — 종류를 안 적은 옛 청사진의 단계가 전부 문 앞 한 줄에 모였다(명세 은행 jrpg-v2: 길 60칸 → 13칸).
   // 방 안도 전과 같다 — 지붕 뒤 띠는 바깥 맵의 일이고, 방에서는 문 앞으로 당겨진 사람이 단계 사람 곁을 막았다(jrpg-x1 「강지기의 집」).
-  const arrive = playerStart || opts.role === "event" || indoor ? start : incomingLandings(project, map.id).find((q) => inside(q) && reach[q.y * w + q.x]) ?? start;
+  const arrive = lockCenter ?? (playerStart || opts.role === "event" || indoor ? start : incomingLandings(project, map.id).find((q) => inside(q) && reach[q.y * w + q.x]) ?? start);
   const strip = indoor ? undefined : behindBuildingStrip(project, map);
-  const c = pick((q) => Math.abs(dist(q, arrive) - 3.5) - Math.min(openness(reach, map, q), 14) * 0.05 + (objectAt(map, q) ? 3 : 0) + (strip?.[q.y * w + q.x] ? 12 : 0));
+  const c = pick((q) => (lockCenter ? dist(q, lockCenter) : Math.abs(dist(q, arrive) - 3.5)) - Math.min(openness(reach, map, q), 14) * 0.05 + (objectAt(map, q) ? 3 : 0) + (strip?.[q.y * w + q.x] ? 12 : 0));
   if (c) {
     const miss = intent.kind === "default" ? (word ? `자리 낱말 '${word}' 을 몰라` : undefined) : `'${word}' 자리를 이 맵에서 못 찾아`;
-    return done(c, { how: "시작 근처", ...(miss ? { note: `${miss} 시작 지점 근처 (${c.x},${c.y}) 에 두었다.`, fallback: true as const } : {}) });
+    return done(c, { how: lockCenter ? "선택 영역 안" : "시작 근처", ...(miss ? { note: `${miss} ${lockCenter ? "선택 영역 안" : "시작 지점 근처"} (${c.x},${c.y}) 에 두었다.`, fallback: true as const } : {}) });
   }
-  return done(start, { note: fp ? `${fp.w}×${fp.foot + fp.over} 물건을 길을 막지 않고 놓을 빈 바닥을 못 찾았다.` : "걸어 닿는 빈 칸을 못 찾았다.", fallback: true });
+  return done(lockCenter ?? start, { note: fp ? `${fp.w}×${fp.foot + fp.over} 물건을 길을 막지 않고 놓을 빈 바닥을 못 찾았다.` : "걸어 닿는 빈 칸을 못 찾았다.", fallback: true });
 }
 
 function dirTowardCell(from: Cell, to: Cell): Dir {

@@ -325,7 +325,16 @@ export type AiStatusTone = "idle" | "running" | "error" | "ok";
 export function statusToneOf(text: string): AiStatusTone {
   const t = text.trim();
   if (!t) return "idle";
-  if (t === "오류" || t.startsWith("오류") || t.includes("실패")) return "error";
+  if (
+    t === "오류" ||
+    t.startsWith("오류") ||
+    t.includes("실패") ||
+    t.includes("마치지 못했") ||
+    t.includes("끝내지 못했")
+  ) {
+    return "error";
+  }
+  if (t.includes("중단했") || t.includes("중단됨")) return "idle";
   if (
     t === "적용됨" ||
     t === "완료" ||
@@ -345,7 +354,7 @@ export function statusToneOf(text: string): AiStatusTone {
     t.includes("작업") ||
     t.includes("읽는") ||
     t.includes("준비") ||
-    t.includes("중단") ||
+    t.includes("중단 중") ||
     t.endsWith("중") ||
     t.endsWith("중…") ||
     t.endsWith("중...")

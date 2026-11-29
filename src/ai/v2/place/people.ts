@@ -447,7 +447,7 @@ export function buildPeople(run: BuildRun, people: readonly PersonSpec[], mapId?
     // at {x:0,y:0} 은 모델이 빈 칸을 채운 자리표시다(2026-10-29 room-vig6 tavern: 셋 다 at (0,0) → 맵 왼쪽 위에서 가장 가까운 칸 (6,4)·(7,4)·(6,5) 에 몰렸다).
     // (0,0) 은 어느 맵에서나 벽·가장자리 칸이라 진짜 자리로 쓰지 않는다 — 자리 낱말(where)로 푼다.
     const at = person.at && !(person.at.x === 0 && person.at.y === 0) ? person.at : undefined;
-    const where = resolveWhere(run.ctx.project, map, person.where, { at, avoid, role: `${person.role} ${person.name ?? ""}` });
+    const where = resolveWhere(run.ctx.project, map, person.where, { at, avoid, role: `${person.role} ${person.name ?? ""}`, lockRegion: run.ctx.lockRegion });
     if (where.note) warnings.push(`${label}: ${where.note}`);
     const cell = where.cell;
 

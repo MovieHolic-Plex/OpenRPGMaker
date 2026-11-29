@@ -291,7 +291,8 @@ describe("jpCity", () => {
         expect(hit.summary).toContain("kit:jp_city/jp-recipe-machiya-izakaya");
       });
     });
-    describe("새 맵 길", () => {
+    // @deprecated 2026-11-29: 구형 약한 모델용 칩셋 계열 차단 가드는 toolRunner에서 해제됐다.
+    describe.skip("새 맵 길", () => {
       it("다른 계열 맵을 보는 중이면 create_map 이 계열 변경으로 거부하고 ask_tileset_change 를 가리킨다", () => {
         // 빈 시작 맵은 그림체 선택이 아니다(toolRunner.isBlankCanvasMap) — 한 칸 칠해 사용자가 깐 버들항 맵으로 만든다.
         const project = createBlankProject();

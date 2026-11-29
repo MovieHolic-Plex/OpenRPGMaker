@@ -1,3 +1,6 @@
+/**
+ * @deprecated 2026-11-29 — 구형 약한 모델용 캐릭터 칩 잠금 가드. `toolRunner` 실행 차단은 해제됐다.
+ */
 // project/genreLockCharsets.ts
 // 장르 잠금의 캐릭터 칩 쪽 판정(2026-10-16) — genreLock.ts(표·허용 판정)의 짝이다.
 // 맵 칩셋 잠금(assertGenreLock)과 같은 방식: 도구 실행이 만든 draft 에서 **새로 생기거나 바뀐** 걷기 그림만 보고, 허용 계열 밖이면 거부 + 가장 가까운 허용 대안을 알린다.

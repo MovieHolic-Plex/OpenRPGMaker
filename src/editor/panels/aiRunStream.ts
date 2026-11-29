@@ -196,6 +196,7 @@ export function createAiRunStream(options: AiRunStreamOptions): AiRunStream {
     segLanes.setAttribute("aria-pressed", String(view === "lanes"));
     segTime.setAttribute("aria-pressed", String(view === "time"));
     segRow.hidden = snap.lanes.length < 2;
+    head.hidden = snap.finishedAt !== null && snap.lanes.length < 2;
     paintTodos(snap);
     paintPreviews(snap);
     if (view === "lanes" || snap.lanes.length < 2) body.replaceChildren(...snap.lanes.map((lane) => laneBlock(lane, snap.rows, lanesById)));
@@ -203,6 +204,7 @@ export function createAiRunStream(options: AiRunStreamOptions): AiRunStream {
       const all = visibleRows(snap.rows, TIME_ROW_LIMIT);
       body.replaceChildren(el("ul", { class: "ai-run-rows is-timeline", children: all.rows.map((row) => rowElement(row, lanesById, true)) }));
     }
+    body.hidden = body.childElementCount === 0;
     paintEnd(snap);
     root.dataset.state = snap.finishedAt === null ? "running" : snap.outcome?.ok ? "done" : "failed";
     if (options.onPaint && typeof performance !== "undefined") options.onPaint(performance.now() - paintStart);

@@ -1,3 +1,6 @@
+/**
+ * @deprecated 2026-11-29 — 구형 약한 모델용 장르 잠금 가드. `toolRunner`·`toolAdapter` 실행 차단은 해제됐다.
+ */
 // project/genreLock.ts
 // 장르 잠금(2026-10-15) — 프로젝트 단위로 「이 게임은 이 장르의 칩셋 계열만 새로 쓴다」를 강제한다.
 // 옵트인이다: `system.genreLock` 이 없으면 아무 동작도 바뀌지 않고 저장 바이트도 그대로다.
@@ -573,7 +576,7 @@ export function genreLockShortNote(project: Project): string | null {
 export const MONSTER_MARKER_GENRE = "monster-collect" as const;
 
 /**
- * 몬스터 전용 도구(configure_monster_system(enabled:true)·build_monster_*·define_monster_*·place_trainer·set_encounter_table …)가 성공했는데
+ * 몬스터 전용 도구(configure_monster_system(enabled:true)·build_monster_*·define_monster_*·place_trainer …)가 성공했는데
  * 프로젝트에 선언 장르가 없으면 system.genre 만 적어 둔다. 맵·칩셋·그림은 건드리지 않고, 다른 장르가 이미 선언돼 있으면 덮지 않는다.
  * 빈 시작 맵 조건(잠금은 빈 프로젝트에서만 걸린다) 때문에 잠금이 못 걸리는 프로젝트도 「몬스터 수집 게임」이라는 기록은 남는다.
  */
@@ -598,7 +601,7 @@ export function monsterToolStartsLock(toolName: string): boolean {
 }
 const MONSTER_MARKER_TOOLS: ReadonlySet<string> = new Set([
   "build_monster_game", "build_monster_tournament", "build_monster_expedition", "define_monster_species", "define_monster_families", "rename_monster_species",
-  "give_starter_monsters", "place_trainer", "place_monster_center", "place_monster_pc", "set_encounter_table", "configure_monster_style",
+  "give_starter_monsters", "place_trainer", "place_monster_center", "place_monster_pc", "configure_monster_style",
 ]);
 
 /**

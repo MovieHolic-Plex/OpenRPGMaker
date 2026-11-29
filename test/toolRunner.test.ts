@@ -397,4 +397,16 @@ describe("assistantRewriteGuard", () => {
       expect("replacePages" in event).toBe(false);
     });
   });
+
+  describe("deprecated legacy weak-model guards", () => {
+    it("allows creating a map with another tileset family without legacy tileset-family-change refusal", () => {
+      const project = createBlankProject();
+      const startMapId = Object.keys(project.maps)[0]!;
+      project.maps[startMapId]!.lowerTiles[0] = (project.maps[startMapId]!.lowerTiles[0] ?? 0) + 1;
+      const ctx: ToolContext = { project, currentMapId: startMapId, assistantRun: true };
+      const result = runTool(ctx, "create_map", { id: "map_jp_free", name: "상가", width: 20, height: 15, tilesetId: "jp_city" }, { dryRun: false });
+      expect(result.ok, result.summary).toBe(true);
+      expect(ctx.project.maps.map_jp_free?.tilesetId).toBe("jp_city");
+    });
+  });
 });

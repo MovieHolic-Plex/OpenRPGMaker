@@ -599,6 +599,26 @@ describe("piAgent mapBundle", () => {
       const modifiedSharedTileset = clone(base);
       modifiedSharedTileset.tilesets[sharedTilesetId] = { ...modifiedSharedTileset.tilesets[sharedTilesetId]!, tileSize: 32 };
       expect(findRegionWriteViolation(base, modifiedSharedTileset, region, "edit_tileset")?.ok).toBe(false);
+
+      // 빈 맵 첫 저작 때 settleProjectLook 이 최초 1회 부여하는 look 은 허용하고, 기존 look 변경·삭제만 차단한다.
+      const baseNoLook = clone(base);
+      delete baseNoLook.tilesets[sharedTilesetId]!.look;
+      const firstLookAssigned = clone(baseNoLook);
+      firstLookAssigned.tilesets[sharedTilesetId] = {
+        ...firstLookAssigned.tilesets[sharedTilesetId]!,
+        look: { textureKey: "beodeul_city_looks", surface: "meadow" },
+      };
+      firstLookAssigned.maps[root]!.events = [...firstLookAssigned.maps[root]!.events, {
+        id: "ev_first_npc", name: "주민", x: 2, y: 2, trigger: { kind: "action" }, commands: [],
+      } as unknown as Project["maps"][string]["events"][number]];
+      expect(findRegionWriteViolation(baseNoLook, firstLookAssigned, region, "add_people")).toBeNull();
+
+      const mutatedExistingLook = clone(firstLookAssigned);
+      mutatedExistingLook.tilesets[sharedTilesetId] = {
+        ...mutatedExistingLook.tilesets[sharedTilesetId]!,
+        look: { textureKey: "beodeul_city_looks", surface: "autumn" },
+      };
+      expect(findRegionWriteViolation(firstLookAssigned, mutatedExistingLook, region, "edit_tileset")?.ok).toBe(false);
     }
   });
 

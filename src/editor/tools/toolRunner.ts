@@ -14,25 +14,14 @@ import { normalizePlaceToolArgs } from "./spatialPlaceContract";
 
 import type { LintIssue } from "@/project/lint/projectLint";
 import type { Project } from "@/project/types";
-import { sameFamilyTilesets, tilesetFamily, tilesetFamilyLabel } from "@/project/tilesetFamily";
-import { assertGenreLock, enforcingGenreLock, GENRE_LOCK_EXEMPT_TOOLS, GenreLockError, genreLockAllowsTileset, genreLockDefaultTileset, genreLockHidesTool, genreLockHiddenToolMessage, markMonsterGenre, monsterMarkerTool, monsterToolStartsLock } from "@/project/genreLock";
-import { applyMonsterIntentStart } from "@/project/genrePresets";
-import { noteToolChosenGraphic } from "./toolChosenGraphics";
-import { charsetFrameIndex } from "@/assets/easyrpgRtp";
-import { isRomanceTitleTarget, romanceTitleMismatch, romanceTitleMismatchMessage } from "@/project/romanceTitleArt";
-import { assertGenreLockCharsets, genreLockCharsetCatalogFilter, GenreLockCharsetError } from "@/project/genreLockCharsets";
-import { enforceGenreLockVisuals, genreLockVisualCatalogFilter, GenreLockVisualError, withGenreLockVisualCatalog, type VisualCatalogFilter } from "@/project/genreLockVisuals";
-import { isMonsterOnlyTool, monsterAssetsAllowed, monsterToolArgViolation, monsterToolRejection, withMonsterTurn } from "@/project/genreLockMonsterAssets";
-import { assertMonsterAssetLock, monsterAssetCatalogFilters, MonsterAssetLockError } from "@/project/genreLockMonsterAssetsDiff";
-import { withNpcGraphicCatalogFilter } from "@/assets/charsetQuery";
+import { tilesetFamily } from "@/project/tilesetFamily";
+import { markMonsterGenre, monsterMarkerTool } from "@/project/genreLock";
 import { withGraphicResolveProject } from "./eventCompile";
 import { withKitLook } from "@/project/kitLook";
 import { projectTilesetLook, settleProjectLook } from "@/project/tilesetLook";
 import { pruneBeodeulGrassGrain } from "./beodeulGrassGrain";
-import { PeopleChipLockError, settlePeopleChipLock } from "@/project/peopleChipLock";
-import { isRetiredEasyRpgTileset, LIBRARY_IMPORT_TOOLS, retiredEasyRpgMessage } from "@/project/retiredEasyRpgTilesets";
 import { guardWholeRecordRewrite } from "./assistantRewriteGuard";
-import { familyBaselineMap, isWorldmapKitMap } from "@/project/tilesetBaseline";
+import { familyBaselineMap } from "@/project/tilesetBaseline";
 import { beginSpatialToolProposal, sealSpatialToolProposal } from "./spatialToolState";
 import { verifyPostTilePlacement } from "@/project/lint/postTileVerify";
 import { newScenePolishIssues } from "@/project/lint/scenePolishLint";
@@ -43,8 +32,6 @@ import { commitChangeset, createDraft, finishDraftTilesets, shareUnchangedTilese
 import { normalizeArgsForSchema, validateArgs } from "./jsonSchema";
 import { applyArgAliases, describeArgError } from "./argRepair";
 import { getTool } from "./toolRegistry";
-import { authoringWritePrerequisite } from '../../harnesses/_core/authoringRegistry';
-import { rejectUnavailablePackStills } from "./stillPackGuard";
 import { formatTerrainFrameViolations, terrainFrameViolations } from "@/project/terrainFrame";
 import { ToolError, withActiveToolLockRegion, type JsonSchema, type ToolContext, type ToolDefinition, type ToolResult } from "./types";
 import { LIFE_SIM_ENABLED } from "../../../electron/shared/lifeSim";
@@ -85,203 +72,17 @@ function rejectUploadedTilesetSwap(before: Project, draft: Project, name: string
 }
 
 
-/** 계열 검사 메시지에 싣는 같은 계열 후보 수 상한. */
-const FAMILY_CANDIDATE_LIMIT = 8;
-
 /**
- * 조수가 사용자가 보는 맵과 다른 그림체(칩셋 계열)로 맵을 만들거나 칩셋을 바꾸면 거부한다(2026-09-25 사용자 결정).
- * 기준 = ctx.currentMapId 맵의 칩셋 계열. 대상 = 이번에 새로 생긴 맵 + tilesetId 가 바뀐 맵.
- * 사용자가 이 대화에서 승인한 계열(ctx.approvedTilesetFamilies)은 통과한다. currentMapId 가 없으면 검사하지 않는다.
- * 같은 계열 후보를 알려 주고, 없으면 ask_tileset_change 로 견본을 보여 묻고 턴을 끝내라고 지시한다.
+ * 게임 열쇠(ctx.lookKey)와 첫 맵 겉모습(projectTilesetLook)을 동기 도구 실행 구간에만 연다.
+ * 구형 모델용 장르·몬스터·사람칩 카탈로그 차단 가드는 2026-11-29 부로 deprecated 및 제거됐다.
  */
-/**
- * 조수 실행이 폐기된 EasyRPG 계열 칩셋으로 새 맵을 만들거나 맵 칩셋을 그 칩셋으로 바꾸면 거부한다(2026-10-06 「대체품이 생기기 전까지 막고」).
- * 이미 그 칩셋인 맵을 고치는 것과 등록 장소 가져오기(LIBRARY_IMPORT_TOOLS)는 통과한다. 계열 검사보다 먼저 돌아 폐기 사유를 말한다.
- */
-/** 지금 보는 맵과 같은 계열의 칩셋 — 폐기 칩셋 대신 고를 자리. 실측(2026-10-06): 포켓몬풍 게임 조수가 동굴·체육관을 EasyRPG 던전으로 만들려다 거부만 받았다. */
-function sameFamilyHint(ctx: ToolContext, before: Project): string {
-  const viewed = ctx.currentMapId ? before.maps[ctx.currentMapId] : undefined;
-  if (!viewed || isRetiredEasyRpgTileset(before, viewed.tilesetId)) return "";
-  const choices = sameFamilyTilesets(before, tilesetFamily(before, viewed.tilesetId)).slice(0, 12);
-  return choices.length > 1 ? ` 지금 보는 맵과 같은 계열 칩셋에서 고르세요: ${choices.map(t => `${t.id}(${t.name})`).join(", ")}.` : "";
-}
-
-function rejectRetiredEasyRpgMaps(ctx: ToolContext, before: Project, draft: Project, name: string): void {
-  if (!ctx.assistantRun || LIBRARY_IMPORT_TOOLS.has(name)) return;
-  for (const [id, next] of Object.entries(draft.maps)) {
-    const previous = before.maps[id];
-    if (previous && previous.tilesetId === next.tilesetId) continue;
-    if (!isRetiredEasyRpgTileset(draft, next.tilesetId)) continue;
-    throw new ToolError(retiredEasyRpgMessage(next.tilesetId, name) + sameFamilyHint(ctx, before), { code: "retired-easyrpg-tileset", mapId: id });
-  }
-}
-
-function rejectTilesetFamilyChange(ctx: ToolContext, before: Project, draft: Project, name: string): void {
-  const viewed = ctx.currentMapId ? before.maps[ctx.currentMapId] : undefined;
-  if (!viewed) return;
-  const currentMap = familyBaselineMap(before, viewed);
-  if (!currentMap) return;
-  const baseFamily = tilesetFamily(before, currentMap.tilesetId);
-  const approved = new Set(ctx.approvedTilesetFamilies ?? []);
-  for (const [id, next] of Object.entries(draft.maps)) {
-    const previous = before.maps[id];
-    if (previous && previous.tilesetId === next.tilesetId) continue;
-    // 세계 지도를 만들거나 다시 빌드하는 것도 그림체를 바꾸는 게 아니다. 실측(2026-10-03 조선 시험): 버들항 빈 맵을 보던 조수의
-    // edit_world_terrain 이 여기서 거부되고, 없는 타일셋으로 ask_tileset_change 를 부르다 턴을 끝냈다.
-    if (isWorldmapKitMap(next)) continue;
-    // Requested atlases own their newly created navigation maps. Dedicated
-    // cartography does not replace the viewed town's tileset.
-    if (!previous && name === 'author_worldmap_structure' && next.tilesetId === 'atlas_cartography'
-      && draft.worldAtlases?.some(atlas => atlas.overviewMapId === id || atlas.nodes.some(node => node.mapId === id))) continue;
-    const family = tilesetFamily(draft, next.tilesetId);
-    if (family === baseFamily || approved.has(family)) continue;
-    // 장르 잠금 중 기준 맵이 잠금 밖(켜기 전부터 있던 다른 계열 맵)이면 그 맵의 계열이 「맞는 그림체」가 아니다 — 허용 칩셋으로 새 맵을 만드는 것은 막지 않는다.
-    // 기준 맵이 허용 계열이면 이 검사가 그대로 돈다(밝은 monster_* 와 에메랄드풍은 섞지 않는다 — 2026-10-06 연속성 결정).
-    if (enforcingGenreLock(draft) && !genreLockAllowsTileset(draft, currentMap.tilesetId) && genreLockAllowsTileset(draft, next.tilesetId)) continue;
-    const fromName = before.tilesets[currentMap.tilesetId]?.name ?? currentMap.tilesetId;
-    const toName = draft.tilesets[next.tilesetId]?.name ?? next.tilesetId;
-    const candidates = sameFamilyTilesets(before, baseFamily).slice(0, FAMILY_CANDIDATE_LIMIT)
-      .map((tileset) => `${tileset.id}(${tileset.name})`);
-    const fromLabel = tilesetFamilyLabel(before, baseFamily);
-    const toLabel = tilesetFamilyLabel(draft, family);
-    throw new ToolError(
-      `${currentMap === viewed ? "사용자가 보고 있는 맵" : "프로젝트에서 칠한 맵"} ${currentMap.id} 의 칩셋은 「${fromName}」(${currentMap.tilesetId}, ${fromLabel} 계열)인데 `
-      + `${name} 이 맵 ${id} 에 「${toName}」(${next.tilesetId}, ${toLabel} 계열)을 쓰려 해 거부했다 — 사용자 승인 없이 타일 그림체를 바꾸지 않는다. `
-      + `같은 계열 후보: ${candidates.length ? candidates.join(", ") : "없음"}. `
-      + `같은 계열 후보 중 맞는 것을 tilesetId 로 지정해 다시 불러라(이 도구가 tilesetId 를 못 받으면 create_map(tilesetId=후보) 로 빈 맵을 만든 뒤 칠하기 도구로 직접 깔아라). `
-      + `맞는 후보가 없으면 칠하지 말고 ask_tileset_change(toTilesetId="${next.tilesetId}") 로 사용자에게 견본을 보여 묻고 턴을 끝내라.`,
-      { code: "tileset-family-change", mapId: id },
-    );
-  }
-}
-
-/**
- * 장르 잠금(project/genreLock.ts): 조수·도구가 새 맵을 만들거나 맵 칩셋을 바꿔 허용 계열 밖이 되면 거부한다. 판정은 assertGenreLock 하나.
- * 편집기 직접 편집·예제·콘텐츠 스크립트(ctx.assistantRun 아님)는 막지 않는다. warn 모드는 경고만 돌려준다.
- */
-function rejectGenreLockViolation(ctx: ToolContext, before: Project, draft: Project, name: string): string[] {
-  if (!ctx.assistantRun || !draft.system.genreLock) return [];
-  try {
-    return assertGenreLock(before, draft, { toolName: name, approved: ctx.approvedTilesetFamilies ?? [] });
-  } catch (cause) {
-    if (cause instanceof GenreLockError) throw new ToolError(cause.message, { code: "genre-lock", mapId: cause.mapId });
-    throw cause;
-  }
-}
-
-/**
- * 장르 잠금(캐릭터 칩): 조수·도구가 새로 고르거나 바꾼 걷기 그림(이벤트 페이지·배우)이 허용 계열 밖이면 거부한다 — 판정은 assertGenreLockCharsets 하나.
- * 캠페인 생성·장소 가져오기처럼 프로젝트 내용을 통째로 들이는 도구(placesCuratedCast·allowsTilesetChange·라이브러리 가져오기)는 막지 않고 개수만 경고한다.
- * 이미 있던 그림은 건드리지 않는다. 편집기 직접 편집·콘텐츠 스크립트(ctx.assistantRun 아님)는 막지 않는다.
- */
-function rejectGenreLockCharsets(ctx: ToolContext, tool: ToolDefinition, before: Project, draft: Project): string[] {
-  if (!ctx.assistantRun || !draft.system.genreLock) return [];
-  try {
-    return assertGenreLockCharsets(before, draft, {
-      toolName: tool.name,
-      lenient: tool.placesCuratedCast === true || tool.allowsTilesetChange === true || LIBRARY_IMPORT_TOOLS.has(tool.name),
-    });
-  } catch (cause) {
-    if (cause instanceof GenreLockCharsetError) throw new ToolError(cause.message, { code: "genre-lock" });
-    throw cause;
-  }
-}
-
-/**
- * 장르 잠금(얼굴·전투 그림): 조수·도구가 새로 고르거나 바꾼 얼굴·몬스터 전투 그림·트레이너 전투 그림·전투 배경이 허용 계열 밖이면, 가장 가까운 허용 그림이 있을 때는 거부하고
- * 맞는 허용 그림이 없는 칸은 비워 「생성 대기」로 저장한다(경고로 알린다) — 판정은 enforceGenreLockVisuals 하나. 그림 없이 새로 생긴 트레이너 적 그룹에는 근거가 확실한 번들 그림을 채운다.
- * 통째로 들이는 도구(placesCuratedCast·allowsTilesetChange·라이브러리 가져오기)는 막지 않고 개수만 경고한다. 이미 있던 그림·편집기 직접 편집(ctx.assistantRun 아님)은 건드리지 않는다.
- */
-function rejectGenreLockVisuals(ctx: ToolContext, tool: ToolDefinition, before: Project, draft: Project): string[] {
-  if (!ctx.assistantRun || !draft.system.genreLock) return [];
-  try {
-    return enforceGenreLockVisuals(before, draft, {
-      toolName: tool.name,
-      lenient: tool.placesCuratedCast === true || tool.allowsTilesetChange === true || LIBRARY_IMPORT_TOOLS.has(tool.name),
-    });
-  } catch (cause) {
-    if (cause instanceof GenreLockVisualError) throw new ToolError(cause.message, { code: "genre-lock" });
-    throw cause;
-  }
-}
-
-/**
- * 몬스터 자산 역방향 잠금: 몬스터 프로젝트가 아니고 이번 요청도 몬스터 수집 요청이 아닐 때, 조수·도구가 새로 고르거나 바꾼 몬스터 전용 칩셋·시스템 설정·캐릭터 칩·얼굴·전투 그림을 거부한다.
- * 판정은 assertMonsterAssetLock 하나. 통째로 들이는 도구(캠페인 생성·장소 가져오기)의 그림은 막지 않고 개수만 경고한다(칩셋·시스템 설정은 항상 거부). 이미 있던 것·손 편집(ctx.assistantRun 아님)은 건드리지 않는다.
- */
-function rejectMonsterAssets(ctx: ToolContext, tool: ToolDefinition, before: Project, draft: Project): string[] {
-  if (!ctx.assistantRun) return [];
-  try {
-    return assertMonsterAssetLock(before, draft, {
-      toolName: tool.name, turn: ctx,
-      lenient: tool.placesCuratedCast === true || tool.allowsTilesetChange === true || LIBRARY_IMPORT_TOOLS.has(tool.name),
-    });
-  } catch (cause) {
-    if (cause instanceof MonsterAssetLockError) throw new ToolError(cause.message, { code: "genre-lock" });
-    throw cause;
-  }
-}
-
-/**
- * 사람 칩 계열 잠금: 조수·도구가 새로 놓은 사람 칩이 이 프로젝트의 사람 칩 계열 밖이면 거부한다. 계열이 아직 없으면 이번에 놓인 사람 칩으로 잠근다 — 판정은 settlePeopleChipLock 하나.
- * 통째로 들이는 도구(placesCuratedCast·allowsTilesetChange·라이브러리 가져오기)는 막지 않고 개수만 경고한다. 장르 잠금이 캐릭터 칩을 맡은 프로젝트·손 편집(ctx.assistantRun 아님)은 건드리지 않는다.
- */
-function rejectPeopleChips(ctx: ToolContext, tool: ToolDefinition, before: Project, draft: Project): string[] {
-  if (!ctx.assistantRun) return [];
-  try {
-    return settlePeopleChipLock(before, draft, {
-      toolName: tool.name,
-      lenient: tool.placesCuratedCast === true || tool.allowsTilesetChange === true || LIBRARY_IMPORT_TOOLS.has(tool.name),
-    });
-  } catch (cause) {
-    if (cause instanceof PeopleChipLockError) throw new ToolError(cause.message, { code: "genre-lock" });
-    throw cause;
-  }
-}
-
-/**
- * 조수 실행 중 장르 잠금이 캐릭터 칩·얼굴·전투 그림을 잠그면 그림 검색·기본 선택을 허용 그림으로 좁힌다(동기 도구 실행 구간만).
- * 몬스터 프로젝트가 아니면 몬스터 전용 그림(Scarloxy 트레이너 칩·몬스터 전투 그림·트레이너·몬스터 배경)도 같은 방식으로 뺀다 — 두 필터를 모두 만족해야 보인다.
- * 이 구간 동안 ctx.monsterTurn 도 켜 두어 find_tools·목록 도구가 ctx 없이 같은 판정을 쓴다(withMonsterTurn).
- */
-function withCharsetCatalog<T>(ctx: ToolContext, project: Project, run: () => T): T {
-  const forwardChars = ctx.assistantRun ? genreLockCharsetCatalogFilter(project) : undefined;
-  const forwardVisual = ctx.assistantRun ? genreLockVisualCatalogFilter(project) : undefined;
-  const reverse = ctx.assistantRun ? monsterAssetCatalogFilters(project, ctx) : undefined;
-  const filter = forwardChars && reverse ? (entry: { readonly textureKey: string }) => forwardChars(entry) && reverse.charset(entry) : forwardChars ?? reverse?.charset;
-  const visual: VisualCatalogFilter | undefined = forwardVisual && reverse
-    ? { face: (id) => forwardVisual.face(id) && reverse.visual.face(id), battler: (id) => forwardVisual.battler(id) && reverse.visual.battler(id), backdrop: (id) => forwardVisual.backdrop(id) && reverse.visual.backdrop(id) }
-    : forwardVisual ?? reverse?.visual;
-  const inner = filter ? () => withNpcGraphicCatalogFilter(filter, run) : run;
-  const scoped = visual ? () => withGenreLockVisualCatalog(visual, inner) : inner;
-  // 게임 열쇠(ctx.lookKey)도 이 구간에만 켠다 — 킷을 푸는 놓기 도구가 ctx 없이 그 게임의 변형 그림을 고른다(project/kitLook.ts).
-  // 집 벌처럼 «이번 도구가 그 칩셋의 첫 맵을 지으면 쓰게 될 겉모습» 도 같은 구간에 넘긴다(도구 시작 때의 프로젝트로 한 번만 계산 — 짓는 도중에는 맵이 이미 손댄 맵이 된다).
+function withToolLook<T>(ctx: ToolContext, project: Project, run: () => T): T {
   const pending = new Map<string, ReturnType<typeof projectTilesetLook>>();
-  const lookOf = (tilesetId: string) => { if (!pending.has(tilesetId)) pending.set(tilesetId, projectTilesetLook(project, tilesetId, ctx.lookKey, ctx.lookTaken)); return pending.get(tilesetId); };
-  return withKitLook(ctx.assistantRun ? ctx.lookKey : undefined, () => withMonsterTurn(ctx.assistantRun ? { monsterTurn: ctx.monsterTurn === true } : undefined, scoped), lookOf);
-}
-
-/**
- * 장르 잠금 중 tilesetId 를 생략한 create_map 류 호출의 기본 칩셋이 허용 밖이면(보는 맵이 잠금 이전부터 있던 다른 계열이어도) 허용 칩셋으로 대체하고 경고를 남긴다.
- * 모델이 tilesetId 를 직접 적었으면 건드리지 않는다 — 그것은 아래 거부 경로가 막는다(무음 대체 금지).
- */
-/** 연애 게임의 타이틀 배경을 농장·모험 같은 어울리지 않는 번들 그림으로 바꾸는 호출은 거부한다(romanceTitleArt.ts). 이미 그렇던 것은 건드리지 않는다. */
-function rejectRomanceTitleMismatch(ctx: ToolContext, before: Project, draft: Project): void {
-  if (!ctx.assistantRun || !isRomanceTitleTarget(draft)) return;
-  const next = draft.system.titleScreen?.backgroundResourceId;
-  if (next === before.system.titleScreen?.backgroundResourceId) return;
-  const mismatch = romanceTitleMismatch(next);
-  if (mismatch) throw new ToolError(romanceTitleMismatchMessage(mismatch), { code: "romance-title-art" });
-}
-
-function genreLockedDefaultTileset(ctx: ToolContext, tool: ToolDefinition, original: Record<string, unknown>, args: Record<string, unknown>): { args: Record<string, unknown>; note?: string } {
-  if (!ctx.assistantRun || !tool.defaultTilesetId || !enforcingGenreLock(ctx.project)) return { args };
-  if (typeof original.tilesetId === "string" && original.tilesetId.trim().length > 0) return { args };
-  if (typeof args.themeScene === "string" && args.themeScene.trim().length > 0) return { args };
-  const effective = typeof args.tilesetId === "string" && args.tilesetId.trim().length > 0 ? args.tilesetId : tool.defaultTilesetId(ctx.project);
-  const hint = `${tool.name} ${typeof args.name === "string" ? args.name : ""} ${typeof args.theme === "string" ? args.theme : ""} ${typeof args.purpose === "string" ? args.purpose : ""}`;
-  const swap = genreLockDefaultTileset(ctx.project, effective, hint);
-  return swap ? { args: { ...args, tilesetId: swap.tilesetId }, note: swap.note } : { args };
+  const lookOf = (tilesetId: string) => {
+    if (!pending.has(tilesetId)) pending.set(tilesetId, projectTilesetLook(project, tilesetId, ctx.lookKey, ctx.lookTaken));
+    return pending.get(tilesetId);
+  };
+  return withKitLook(ctx.assistantRun ? ctx.lookKey : undefined, run, lookOf);
 }
 
 /**
@@ -480,33 +281,16 @@ export function runToolDefinition(
 ): ToolResult {
   const name = tool.name;
 
-  // 장르 잠금 중 허용 계열 밖 칩셋 전용 파이프라인은 조수에게 보이지 않는다(find_tools·Pi 도구 목록). 이미 알고 있는 이름으로 부르는 경우의 마지막 방어선.
-  if (ctx.assistantRun && genreLockHidesTool(ctx.project, name)) {
-    const message = genreLockHiddenToolMessage(ctx.project, name);
-    return { ok: false, summary: `'${name}' 장르 잠금으로 거부`, issues: [{ severity: "error", code: "genre-lock", message }] };
-  }
-
-  // 몬스터 자산 역방향 잠금: 몬스터 프로젝트가 아니고 이번 요청도 몬스터 수집 요청이 아니면 포켓몬식 전용 도구는 실행하지 않는다(목록·find_tools 에서도 빠져 있다).
-  // 일반 도구가 몬스터 전용 인자 값(genre:monster-collect·battleModel:gen1 …)을 받는 경우도 여기서 막는다. 판정은 genreLockMonsterAssets.ts 하나.
-  if (ctx.assistantRun && !monsterAssetsAllowed(ctx.project, ctx)) {
-    const argMessage = isMonsterOnlyTool(name) ? undefined : monsterToolArgViolation(name, args);
-    if (isMonsterOnlyTool(name) || argMessage) {
-      return { ok: false, summary: `'${name}' 몬스터 수집 잠금으로 거부`, issues: [{ severity: "error", code: "genre-lock", message: argMessage ?? monsterToolRejection(name) }] };
-    }
-  }
-
   const prunedPaths: string[] = [];
   // 모호하지 않은 인자 별칭(table→collection 등)은 옮기고 「X 는 Y 입니다」 경고를 남긴다(argRepair.ts) — 조용한 교정 금지.
   const aliased = applyArgAliases(name, tool.parameters, args);
   const filledArgs = argsWithCurrentMapTileset(ctx, tool,
     normalizeArgsForSchema(tool.parameters, normalizePlaceToolArgs(tool.name, stripResourceSearchIdPrefixes(
       ctx.assistantRun ? pruneEmptyOptionalArgs(tool.parameters, aliased.args, "", prunedPaths, storedRecordReader(ctx.project, aliased.args)) as Record<string, unknown> : aliased.args))) as Record<string, unknown>);
-  const lockedDefault = genreLockedDefaultTileset(ctx, tool, aliased.args, filledArgs);
   // get_database_records 가 붙인 목록 번호(position)는 레코드 칸이 아니다 — 읽은 레코드를 그대로 돌려보내도 말없이 뺀다(2026-11-16).
-  const normalizedArgs = withoutListPosition(tool.name, lockedDefault.args);
+  const normalizedArgs = withoutListPosition(tool.name, filledArgs);
   const prunedNote = [
     ...aliased.notes,
-    ...(lockedDefault.note ? [lockedDefault.note] : []),
     ...(prunedPaths.length
       ? [`Not applied: optional fields sent empty ("" · null · {}) were treated as not sent — ${prunedPaths.slice(0, 8).join(", ")}${prunedPaths.length > 8 ? " …" : ""}. To clear a stored value send the empty value only for a record that has one (or use the tool's clear option).`]
       : []),
@@ -538,7 +322,7 @@ export function runToolDefinition(
     try {
       const exec = withActiveToolLockRegion(ctx.project, ctx.lockRegion, () =>
         withGraphicResolveProject(ctx.project, () =>
-          withCharsetCatalog(ctx, ctx.project, () => tool.run(ctx.project, normalizedArgs))));
+          withToolLook(ctx, ctx.project, () => tool.run(ctx.project, normalizedArgs))));
       const warnings = [...(prunedNote ? [prunedNote] : []), ...(exec.warnings ?? [])];
       return {
         ok: true,
@@ -554,12 +338,6 @@ export function runToolDefinition(
   }
 
   // 쓰기 툴: draft에 적용.
-  const prerequisite = authoringWritePrerequisite(ctx.project);
-  if (prerequisite && name !== prerequisite && name !== 'set_build_spec' && name !== 'set_romance_stage'
-    && tool.domains?.some(domain => domain === 'event' || domain === 'map' || domain === 'tile')) {
-    return { ok: false, summary: '첫 대화를 먼저 작성하세요.', issues: [{ severity: 'error', code: 'authoring-prerequisite',
-      message: `${prerequisite}으로 확정한 두 선택의 대사를 먼저 작성한 뒤 장소를 꾸미세요. 임시 초안을 두고 배경 시공부터 시작하지 않습니다.` }] };
-  }
   const before = ctx.project;
   const draft = createDraft(before);
   let exec;
@@ -570,24 +348,16 @@ export function runToolDefinition(
     // 조수만: 기존 레코드를 통째로 다시 보내면 이벤트 페이지는 바뀐 commands 만(페이지 수가 같을 때, 아니면 거부), DB 레코드는 바뀐 칸만 남긴다(assistantRewriteGuard.ts).
     const guarded = ctx.assistantRun ? guardWholeRecordRewrite(before, name, normalizedArgs) : undefined;
     beginSpatialToolProposal(draft, before);
-    // 라우팅이 몬스터 의도를 놓친 자유 경로: 빈 시작 맵뿐인 프로젝트에서 몬스터 전용 도구가 처음 불리면, 도구가 NPC·트레이너를 놓기 전에 몬스터 키트 시작 + 장르 잠금을 건다.
-    // 도구가 실패하면 draft 째로 버려지므로 「처음 성공하면」이다. 선언 장르가 이미 있거나(풀어 둔 프로젝트 포함) 맵이 있는 프로젝트는 건드리지 않는다.
-    // 역방향 잠금: 일반 도구(set_encounter_table)는 몬스터 프로젝트·몬스터 요청 턴에서만 표지·키트 시작을 건다 — JRPG 의 랜덤 조우 한 줄이 프로젝트를 몬스터 게임으로 바꾸지 못하게 한다.
-    const markerAllowed = !ctx.assistantRun || monsterAssetsAllowed(before, ctx);
-    const lockProject: Project = ctx.assistantRun && markerAllowed && monsterToolStartsLock(name) && draft.system.genre === undefined && !draft.system.genreLock && applyMonsterIntentStart(draft).locked ? draft : before;
-    // 이 호출 안에서 잠금이 갈아 끼운 출연진 걷기 칩은 모델이 고른 것이 아니다 — 칩 관문(모델이 본 칩만)이 배우마다 되돌리지 않게 도구 선택으로 적는다
-    // (2026-11-12 셋째 묶음 Terra `trainer-sight-blank`: 빈 프로젝트의 place_trainer 가 배우 여덟 명의 칩으로 여덟 번 거절됐다).
-    if (lockProject === draft) for (const actor of draft.database.actors) if (actor.characterResourceId) noteToolChosenGraphic({ sprite: { type: "bundled", id: actor.characterResourceId }, pattern: charsetFrameIndex({ characterIndex: actor.characterIndex ?? 0, pattern: 0, direction: "down" }) });
     // 자료집 upsert(조수만): 모르는 칸은 빼고 알리고, listOps 를 풀고, 결과 글이 새로 만들었나/고쳤나·줄어든 목록을 말한다(dbUpsertEnvelope.ts).
     // listOps 는 모든 호출자에게 푼다(스키마가 모두에게 내놓는다 — 조수 밖에서 보내면 말없이 무시되던 자리).
     const dbEnvelope = DB_UPSERT_TOOLS[name] && (ctx.assistantRun || (guarded?.args ?? normalizedArgs as Record<string, unknown>)?.listOps !== undefined)
       ? beforeDbUpsert(before, name, (guarded?.args ?? normalizedArgs) as Record<string, unknown>, (tool.parameters.properties?.[DB_UPSERT_TOOLS[name]?.arg ?? ""]), !!ctx.assistantRun) : undefined;
     exec = withActiveToolLockRegion(draft, ctx.lockRegion, () =>
       withGraphicResolveProject(draft, () =>
-        withCharsetCatalog(ctx, lockProject, () => tool.run(draft, dbEnvelope?.args ?? guarded?.args ?? normalizedArgs))));
+        withToolLook(ctx, before, () => tool.run(draft, dbEnvelope?.args ?? guarded?.args ?? normalizedArgs))));
     if (dbEnvelope && ctx.assistantRun) { const told = afterDbUpsert(before, draft, dbEnvelope); exec = { ...exec, summary: `${told.head} ${exec.summary}`, warnings: [...told.warnings, ...(exec.warnings ?? [])] }; }
-    // 몬스터 수집 전용 도구가 성공하면 장르 표지(system.genre)를 남긴다 — 잠금(빈 시작 맵에서만 걸린다)을 소급해 걸지 않는 대신 기록만 한다.
-    if (markerAllowed && monsterMarkerTool(name, normalizedArgs)) markMonsterGenre(draft);
+    // 몬스터 수집 전용 도구가 성공하면 장르 표지(system.genre)를 남긴다.
+    if (monsterMarkerTool(name, normalizedArgs)) markMonsterGenre(draft);
     // 연애: 호감 대화 인물이 둘 이상이 되면 프리셋이 깔아 둔 기한 판정에 인물별 엔딩을 얹는다(rom-c·rom-a: 모델이 set_deadline_ending 을 안 불러 인물 엔딩이 영영 없었다).
     if (name === "place_npc" || name === "make_villager" || name === "upsert_event" || name === "patch_event_page" || name === "define_ending" || name === "set_deadline_ending") {
       const made = syncHeroineDeadline(draft);
@@ -600,21 +370,6 @@ export function runToolDefinition(
     compactTouchedMapLayers(before, draft);
     // 게임마다 한 가지 겉모습: 이 호출이 그 칩셋의 첫 맵을 지었으면 바닥·길·나무 겉모습을 게임 열쇠로 골라 타일셋에 적는다(project/tilesetLook.ts — 칸 번호는 그대로, 그림만).
     if (ctx.assistantRun) settleProjectLook(before, draft, ctx.lookKey, ctx.lookTaken);
-    // 장르 잠금은 계열 검사보다 먼저 돈다(허용 칩셋 목록·대안을 알리는 더 구체적인 거부). allowsTilesetChange 도구(예제 통째 가져오기 등)도 거친다 — 프로젝트를 통째로 되돌리거나 갈아 끼우는 도구만 빠진다.
-    if (!GENRE_LOCK_EXEMPT_TOOLS.has(name)) {
-      const lockWarnings = rejectGenreLockViolation(ctx, before, draft, name);
-      if (lockWarnings.length) exec = { ...exec, warnings: [...lockWarnings, ...(exec.warnings ?? [])] };
-      const charsetWarnings = rejectGenreLockCharsets(ctx, tool, before, draft);
-      if (charsetWarnings.length) exec = { ...exec, warnings: [...charsetWarnings, ...(exec.warnings ?? [])] };
-      const visualWarnings = rejectGenreLockVisuals(ctx, tool, before, draft);
-      if (visualWarnings.length) exec = { ...exec, warnings: [...visualWarnings, ...(exec.warnings ?? [])] };
-      rejectRomanceTitleMismatch(ctx, before, draft);
-      if (ctx.assistantRun) rejectUnavailablePackStills(before, draft);
-      const monsterWarnings = rejectMonsterAssets(ctx, tool, before, draft);
-      if (monsterWarnings.length) exec = { ...exec, warnings: [...monsterWarnings, ...(exec.warnings ?? [])] };
-      const peopleWarnings = rejectPeopleChips(ctx, tool, before, draft);
-      if (peopleWarnings.length) exec = { ...exec, warnings: [...peopleWarnings, ...(exec.warnings ?? [])] };
-    }
     // 생활(농사·낚시·동물) 시스템이 닫혀 있는 동안 조수는 어느 도구로도 생활 컬렉션을 쓰지 못한다 — 범용 기록 도구(delete·duplicate·reorder·bulk_edit·prune)도 여기서 막힌다. 읽기는 이 줄을 지나지 않는다.
     if (ctx.assistantRun && !LIFE_SIM_ENABLED) {
       const touched = lifeRecordCollectionsChanged(before, draft);
@@ -622,8 +377,6 @@ export function runToolDefinition(
     }
     if (!tool.allowsTilesetChange) {
       rejectUploadedTilesetSwap(before, draft, name, normalizedArgs);
-      rejectRetiredEasyRpgMaps(ctx, before, draft, name);
-      rejectTilesetFamilyChange(ctx, before, draft, name);
     }
     // 앞 호출이 지켜 되붙인 쓰기(keptWrites)를 이번 호출이 다른 곳에 새로 만들었으면 되붙인 사본을 걷는다 — 옮기기가 두 번 주기가 되지 않게.
     carried = settleCarriedWrites(ctx, before, draft);
