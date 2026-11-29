@@ -161,7 +161,7 @@ export function structureKitLayerHome(kit: SectionStructureKitDef): "lower" | "u
 }
 
 /** 킷 → 팔레트 스탬프(기존 드래그 스탬프 페인트 경로 재사용 — TilePaintEngine.applyPaletteStamp). */
-export function paletteStampFromKit(kit: SectionStructureKitDef): PaletteStamp {
+export function paletteStampFromKit(kit: SectionStructureKitDef, tilesetId?: string): PaletteStamp {
   const cells = structureKitUnitCells(kit);
   const { width, height } = structureKitSize(kit);
   const firstTile = cells[0]?.tile ?? 0;
@@ -174,7 +174,7 @@ export function paletteStampFromKit(kit: SectionStructureKitDef): PaletteStamp {
     height,
     width,
     kitId: kit.id,
-    source: { endTile: firstTile, startTile: firstTile },
+    source: { endTile: firstTile, startTile: firstTile, ...(tilesetId ? { tilesetId } : {}) },
   };
 }
 

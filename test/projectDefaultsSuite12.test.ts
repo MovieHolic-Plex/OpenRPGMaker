@@ -1,8 +1,23 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { resetMapEditHistory } from "@/editor/mapEditHistory";
 import { runTool } from "@/editor/tools/toolRunner";
 import type { ToolContext, ToolResult } from "@/editor/tools/types";
-import { createBlankProject, createBlankProject as createBlankDefaultProject } from "@/project/defaults";
+import { createBlankMap, createBlankProject, createBlankProject as createBlankDefaultProject } from "@/project/defaults";
+import { defaultTilesets, ensureBundledTilesets } from "@/project/defaults/defaultAssets";
+import { createJoseonBaramTileset, ensureJoseonBaramTileset } from "@/project/defaults/joseonBaram";
+import { createModernCampusTileset } from "@/project/defaults/modernCampus";
+import { createMonsterKitTileset, ensureMonsterKitTileset } from "@/project/defaults/monsterKit";
+import { deserialize, serialize } from "@/project/io";
+import { validateProjectReferences } from "@/project/io/references";
+import {
+  BEODEUL_OBJECTS_SOURCE_ID,
+  installSharedPrefabOnTileset,
+  querySharedPrefabsForTileset,
+  sharedInstalledKitId,
+  sharedPrefabCatalogReady,
+} from "@/project/sharedPrefabCatalog";
+import { tilesetArtStyleGroup } from "@/project/tilesetArtStyleGroup";
+import type { TilesetDef } from "@/project/types";
 import { DEFAULT_TILESET_ID, TILE } from "@/project/defaults/constants";
 import { applyGenrePreset } from "@/project/genrePresets";
 import { tilesetFamily } from "@/project/tilesetFamily";
@@ -683,6 +698,140 @@ describe("retiredEasyRpgTilesets", () => {
       expect(result.ok, result.summary).toBe(true);
       expect(ctx.project.maps.map_town?.tilesetId).toBe(DEFAULT_TILESET_ID);
       expect(ctx.project.maps.map_cave?.tilesetId).toBe(DEFAULT_TILESET_ID);
+    });
+  });
+
+  describe("sharedPrefabCatalog", () => {
+    let bundled: Record<string, TilesetDef>;
+
+    beforeAll(() => {
+      bundled = defaultTilesets();
+    });
+
+    it("classifies all 50 bundled tilesets into beodeul(29), monster(17), and non-field(4)", () => {
+      const beodeul: string[] = [];
+      const monster: string[] = [];
+      const excluded: string[] = [];
+
+      for (const id of Object.keys(bundled)) {
+        const style = tilesetArtStyleGroup(bundled[id]);
+        if (style === "beodeul") beodeul.push(id);
+        else if (style === "monster") monster.push(id);
+        else excluded.push(id);
+      }
+
+      expect(beodeul).toHaveLength(29);
+      expect(monster).toHaveLength(17);
+      expect(excluded.sort()).toEqual(
+        ["atlas_cartography", "beodeul_wave_places", "worldmap_authoring", "worldmap_selected"]
+          .filter((id) => id in bundled)
+          .sort(),
+      );
+    });
+
+    it("queries cross-tileset prefabs within the same art style without mixing styles", () => {
+      expect(sharedPrefabCatalogReady()).toBe(true);
+      const campus = createModernCampusTileset();
+      const beodeulPool = querySharedPrefabsForTileset(campus, { theme: "all" });
+      expect(beodeulPool.total).toBeGreaterThan(1000);
+      expect(beodeulPool.entries.every((entry) => entry.artStyle === "beodeul")).toBe(true);
+      expect(beodeulPool.entries.some((entry) => entry.sourceTilesetId === "modern_campus")).toBe(false);
+      expect(beodeulPool.entries.some((entry) => entry.sourceTilesetId === "jp_city")).toBe(true);
+      expect(beodeulPool.entries.some((entry) => entry.sourceTilesetId === BEODEUL_OBJECTS_SOURCE_ID)).toBe(true);
+
+      const monsterOverworld = createMonsterKitTileset("tex_monster_overworld");
+      const monsterPool = querySharedPrefabsForTileset(monsterOverworld, { theme: "all" });
+      expect(monsterPool.total).toBeGreaterThan(100);
+      expect(monsterPool.entries.every((entry) => entry.artStyle === "monster")).toBe(true);
+      expect(monsterPool.entries.some((entry) => entry.sourceTilesetId.startsWith("emerald_monster_"))).toBe(false);
+    });
+
+    it("installs one representative prefab from every source sheet in both art styles without out-of-bounds tiles", () => {
+      const campus = createModernCampusTileset();
+      const seenBeodeulSources = new Set<string>();
+      for (const entry of querySharedPrefabsForTileset(campus, { theme: "all" }).entries) {
+        if (seenBeodeulSources.has(entry.sourceTilesetId)) continue;
+        seenBeodeulSources.add(entry.sourceTilesetId);
+        const installed = installSharedPrefabOnTileset(campus, entry);
+        expect(installed).toBeDefined();
+        for (const row of installed!.rows) {
+          for (const tile of [...row.tiles, ...(row.upperTiles ?? [])]) {
+            expect(tile).toBeLessThan(campus.count);
+          }
+        }
+      }
+      expect(seenBeodeulSources.size).toBeGreaterThanOrEqual(20);
+
+      const monsterTarget = createMonsterKitTileset("tex_monster_overworld");
+      const seenMonsterSources = new Set<string>();
+      for (const entry of [
+        ...querySharedPrefabsForTileset(monsterTarget, { theme: "all" }).entries,
+        ...querySharedPrefabsForTileset(monsterTarget, { theme: "monster-emerald" }).entries,
+      ]) {
+        if (seenMonsterSources.has(entry.sourceTilesetId)) continue;
+        seenMonsterSources.add(entry.sourceTilesetId);
+        const installed = installSharedPrefabOnTileset(monsterTarget, entry);
+        expect(installed).toBeDefined();
+        expect(installed!.id).toBe(sharedInstalledKitId(entry.sourceTilesetId, entry.kitId));
+        for (const row of installed!.rows) {
+          for (const tile of [...row.tiles, ...(row.upperTiles ?? [])]) {
+            expect(tile).toBeLessThan(monsterTarget.count);
+          }
+        }
+      }
+      expect(seenMonsterSources.size).toBe(13);
+    });
+
+    it("preserves cross-grafted kits on Joseon, Monster, and atlas_biome_interior across serialize/deserialize + ensureBundledTilesets", () => {
+      const joseon = createJoseonBaramTileset();
+      const beodeulObj = querySharedPrefabsForTileset(joseon, { theme: "beodeul" }).entries.find(
+        (entry) => entry.sourceTilesetId === BEODEUL_OBJECTS_SOURCE_ID,
+      )!;
+      const installedOnJoseon = installSharedPrefabOnTileset(joseon, beodeulObj)!;
+      joseon.tileGroups = [
+        ...(joseon.tileGroups ?? []),
+        { id: "author-base-group", name: "저자 기본 묶음", tileIds: [0, 1] },
+      ];
+      joseon.structureKits = (joseon.structureKits ?? []).filter((k) => !k.id.startsWith("jb-") || k.id !== joseon.structureKits![0]!.id);
+      ensureJoseonBaramTileset(joseon, { tilesets: { [joseon.id]: joseon } });
+      expect(joseon.structureKits?.some((k) => k.id === installedOnJoseon.id)).toBe(true);
+      expect(joseon.tileGroups?.some((g) => g.id === "author-base-group")).toBe(true);
+      expect(ensureJoseonBaramTileset(joseon, { tilesets: { [joseon.id]: joseon } })).toBe(false);
+
+      const overworld = createMonsterKitTileset("tex_monster_overworld");
+      const indoorEntry = querySharedPrefabsForTileset(overworld, { theme: "monster-indoor" }).entries.find(
+        (entry) => entry.sourceTilesetId === "monster_rooms",
+      )!;
+      const installedOnMonster = installSharedPrefabOnTileset(overworld, indoorEntry)!;
+      overworld.tileGroups = [{ id: "author-monster-group", name: "저자 몬스터 묶음", tileIds: [0, 1] }];
+      overworld.structureKits = (overworld.structureKits ?? []).slice(1);
+      ensureMonsterKitTileset(overworld, { tilesets: { [overworld.id]: overworld } });
+      expect(overworld.structureKits?.some((k) => k.id === installedOnMonster.id)).toBe(true);
+      expect(overworld.tileGroups?.some((g) => g.id === "author-monster-group")).toBe(true);
+      expect(ensureMonsterKitTileset(overworld, { tilesets: { [overworld.id]: overworld } })).toBe(false);
+
+      const project = createBlankProject();
+      const interiorMap = createBlankMap("실내 테스트", 16, 16, "atlas_biome_interior");
+      project.maps[interiorMap.id] = interiorMap;
+      const interiorTs = project.tilesets.atlas_biome_interior!;
+      const picks = querySharedPrefabsForTileset(interiorTs, { theme: "jp" }).entries.slice(0, 3);
+      const installedIds = picks.map((pick) => installSharedPrefabOnTileset(interiorTs, pick)!.id);
+
+      const reloaded = deserialize(serialize(project));
+      ensureBundledTilesets(reloaded);
+      validateProjectReferences(reloaded);
+      const afterInterior = reloaded.tilesets.atlas_biome_interior!;
+      for (const id of installedIds) {
+        const kit = afterInterior.structureKits?.find((k) => k.id === id);
+        expect(kit).toBeDefined();
+        if (kit?.kind === "section") {
+          for (const row of kit.rows) {
+            for (const tile of [...row.tiles, ...(row.upperTiles ?? [])]) {
+              expect(tile).toBeLessThan(afterInterior.count);
+            }
+          }
+        }
+      }
     });
   });
 });

@@ -1,4 +1,5 @@
 import { editorState, type EditorState } from "@/editor/editorState";
+import { paletteStampFromKit } from "@/editor/harnessSuggestion/structureKitModel";
 import { checkoutMapForEditing } from "@/editor/mapEditLocks";
 import { exceedsMapDimensionLimit, mapSizeLimitMessage } from "@/project/mapSizeLimits";
 import { store } from "@/project/store";
@@ -38,7 +39,19 @@ export function selectEditorMap(mapId: MapId, options: SelectEditorMapOptions = 
   const clearEventSelection = options.clearEventSelection ?? true;
   const state = editorState.get();
   const patch: Partial<EditorState> = {};
-  if (state.currentMapId !== mapId) patch.currentMapId = mapId;
+  if (state.currentMapId !== mapId) {
+    patch.currentMapId = mapId;
+    const stamp = state.activePaletteStamp;
+    if (stamp?.source.tilesetId && stamp.source.tilesetId !== map.tilesetId) {
+      const targetTileset = project.tilesets[map.tilesetId];
+      const existingKit = stamp.kitId
+        ? targetTileset?.structureKits?.find((k) => k.kind === "section" && k.id === stamp.kitId)
+        : undefined;
+      patch.activePaletteStamp = existingKit && existingKit.kind === "section"
+        ? paletteStampFromKit(existingKit, map.tilesetId)
+        : null;
+    }
+  }
   if (clearEventSelection) {
     patch.selectedEventId = null;
     patch.selectedEventPageId = null;
