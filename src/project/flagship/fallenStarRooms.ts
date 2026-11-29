@@ -643,6 +643,23 @@ export function rebuildFallenRooms(project: Project, exec: Exec, ids: { hub: str
   place(obs, "ev_fs_hanel", { x: 24, y: 20 });   // 서재 벽난로 앞 깔개 서쪽(말 거는 자리 (24,21))
   const scope = place(obs, "ev_fs_scope", { x: 13, y: 11 });   // 망원경 받침 앞줄 가운데 — (13,12)에서 위를 보고 말 건다
   for (const page of scope.pages ?? []) page.priority = "same";
+  // 대형 망원경 경통(행 8~9) 상층 오버행이 통과 가능해 캐릭터가 경통 안으로 걸어 들어가 책장과 겹치는 것을 막는다(v1.48 QA).
+  const scopeBarrelBlocks: readonly Cell[] = [
+    { x: 10, y: 9 }, { x: 11, y: 9 }, { x: 12, y: 9 }, { x: 13, y: 9 },
+    { x: 11, y: 8 }, { x: 12, y: 8 }, { x: 13, y: 8 },
+  ];
+  obs.events = obs.events.filter((e) => !String(e.id).startsWith("ev_fs_scope_block_"));
+  scopeBarrelBlocks.forEach((cell, i) => {
+    obs.events.push({
+      id: `ev_fs_scope_block_${i}`,
+      name: "",
+      x: cell.x,
+      y: cell.y,
+      trigger: { kind: "action" },
+      commands: [],
+      pages: [quietPage(`ev_fs_scope_block_${i}_p`, "막힘", [], "action", [], "same")],
+    } as unknown as GameEvent);
+  });
 
   // ── 네 화로의 방 ──
   const gate = M(ids.gate);
