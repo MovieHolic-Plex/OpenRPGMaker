@@ -7,8 +7,8 @@
   align-items: center;
   gap: 2px;
   max-width: calc(100vw - 16px);
-  padding: 4px;
-  border-radius: 10px;
+  padding: 3px;
+  border-radius: 9px;
   background: var(--bg-raised);
   box-shadow: 0 0 0 1px var(--border-subtle), var(--shadow-pop);
   font: 500 12px/1 var(--font-ui);
@@ -18,7 +18,7 @@
 }
 
 .structure-object-bar-name {
-  max-width: 140px;
+  max-width: 112px;
   overflow: hidden;
   padding: 0 6px 0 8px;
   color: var(--text-1);
@@ -37,9 +37,10 @@
 .structure-object-bar-btn {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  justify-content: center;
+  width: 28px;
   height: 28px;
-  padding: 0 8px;
+  padding: 0;
   border: 0;
   border-radius: 6px;
   background: transparent;
@@ -52,7 +53,7 @@
   width: 15px;
   height: 15px;
   flex: 0 0 auto;
-  color: var(--text-3);
+  color: var(--text-2);
 }
 
 .structure-object-bar-btn:hover:not(:disabled) {
@@ -73,42 +74,4 @@
 .structure-object-bar-btn.is-danger,
 .structure-object-bar-btn.is-danger svg {
   color: var(--danger);
-}
-
-@media (max-width: 1119px) {
-  .structure-object-bar-btn .structure-object-bar-label {
-    display: none;
-  }
-  .structure-object-bar-name {
-    display: none;
-  }
-}
-
-@media (max-width: 1119px) {
-  .structure-object-bar-name + .structure-object-bar-sep {
-    display: none;
-  }
-}
-
-/* 이름 옆 작은 구성 표시: 「● 바닥 2 ● 상위 4」 — 점 색은 캔버스 둘레선과 같다. */
-.structure-object-bar-parts {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 0 6px 0 2px;
-  color: var(--text-3);
-  font-weight: 500;
-  font-size: 11.5px;
-}
-
-.structure-object-bar-part {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.structure-object-bar-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 2px;
 }

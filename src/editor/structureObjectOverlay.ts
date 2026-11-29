@@ -19,7 +19,6 @@ const BLOCKED = 0xdc3c34;
 /** 기물을 이루는 층: 바닥 타일 칸은 호박색, 상위 타일 칸은 보라 — 잔디(초록)·선택(파랑)·막힘(빨강)과 겹치지 않는 두 색. */
 export const STRUCTURE_GROUND_COLOR = 0xe0a030;
 export const STRUCTURE_UPPER_COLOR = 0x8b5cf6;
-const cssHex = (color: number): string => `#${color.toString(16).padStart(6, "0")}`;
 
 type Cell = { readonly x: number; readonly y: number };
 /** 기물이 실제로 칠한 칸을 층별로 — 「기물은 바닥·상위 타일의 묶음」을 그대로 보인다. */
@@ -212,11 +211,60 @@ function overlapArea(a: ScreenRect, b: ScreenRect): number {
   return w > 0 && h > 0 ? w * h : 0;
 }
 
+/** 「바닥 6칸 · 상위 14칸」 — 이름 툴팁의 구성 한 줄(캔버스 호박/보라 둘레선과 같은 말). */
+export function structureCompositionText(groundCells: number, upperCells: number): string {
+  const parts = [groundCells > 0 ? `바닥 ${groundCells}칸` : "", upperCells > 0 ? `상위 ${upperCells}칸` : ""].filter(Boolean);
+  return parts.join(" · ");
+}
+
+/**
+ * 동작 바 자리. 후보: 상자 위·아래(가운데·왼끝·오른끝 맞춤과 캔버스 폭을 훑는 가로 자리), 상자 왼쪽·오른쪽.
+ * 점수 = 자기 상자를 덮은 넓이 ×4 + 다른 기물을 덮은 넓이. 하나도 안 덮는 자리가 있으면 그중 「위 가운데」에 가장 가까운 곳,
+ * 없으면 덮는 넓이가 가장 작은 곳. 모든 좌표는 뷰포트 px.
+ */
+export function structureBarPosition(
+  bar: { readonly width: number; readonly height: number },
+  anchor: ScreenRect,
+  canvas: ScreenRect,
+  avoid: readonly ScreenRect[],
+): { left: number; top: number } {
+  const { width, height } = bar;
+  const gap = 8;
+  const clampLeft = (value: number): number => Math.round(Math.max(canvas.left + 6, Math.min(value, canvas.left + canvas.width - width - 6)));
+  const clampTop = (value: number): number => Math.round(Math.max(canvas.top + 6, Math.min(value, canvas.top + canvas.height - height - 6)));
+  const centered = anchor.left + anchor.width / 2 - width / 2;
+  const preferred = { left: clampLeft(centered), top: clampTop(anchor.top - gap - height) };
+  const lefts = new Set<number>([centered, anchor.left, anchor.left + anchor.width - width]);
+  for (let x = canvas.left; x <= canvas.left + canvas.width - width; x += 24) lefts.add(x);
+  const candidates: { left: number; top: number }[] = [];
+  for (const top of [anchor.top - gap - height, anchor.top + anchor.height + gap]) {
+    for (const x of lefts) candidates.push({ left: clampLeft(x), top: clampTop(top) });
+  }
+  for (const x of [anchor.left - gap - width, anchor.left + anchor.width + gap]) {
+    for (const y of [anchor.top, anchor.top + anchor.height / 2 - height / 2, anchor.top + anchor.height - height]) {
+      candidates.push({ left: clampLeft(x), top: clampTop(y) });
+    }
+  }
+  let best = preferred;
+  let bestCost = Number.POSITIVE_INFINITY;
+  let bestDistance = Number.POSITIVE_INFINITY;
+  for (const candidate of candidates) {
+    const rect = { ...candidate, width, height };
+    const cost = overlapArea(rect, anchor) * 4 + avoid.reduce((sum, other) => sum + overlapArea(rect, other), 0);
+    const distance = Math.hypot(candidate.left - preferred.left, candidate.top - preferred.top);
+    if (cost < bestCost || (cost === bestCost && distance < bestDistance)) {
+      best = candidate;
+      bestCost = cost;
+      bestDistance = distance;
+    }
+  }
+  return best;
+}
+
 /** 고른 기물 위에 뜨는 동작 바. 노드는 한 번 만들고 상태·자리만 고쳐 쓴다. */
 export class StructureObjectActionBar {
   private root: HTMLElement | null = null;
   private title: HTMLElement | null = null;
-  private parts: HTMLElement | null = null;
   private buttons = new Map<StructureObjectAction, HTMLButtonElement>();
   private key = "";
 
@@ -233,8 +281,8 @@ export class StructureObjectActionBar {
       attrs: { role: "toolbar", "aria-label": "기물 동작" },
       dataset: { testid: "structure-object-bar" },
     });
-    const parts = el("span", { class: "structure-object-bar-parts", dataset: { testid: "structure-object-parts" } });
-    root.append(title, parts, el("span", { class: "structure-object-bar-sep", attrs: { "aria-hidden": "true" } }));
+    // 짧은 이름 + 아이콘 단추만 — 글자 이름표·구성 수는 그리지 않는다(구성은 이름 툴팁에, 캔버스에는 호박/보라 둘레선).
+    root.append(title, el("span", { class: "structure-object-bar-sep", attrs: { "aria-hidden": "true" } }));
     const order: readonly (StructureObjectAction | "|")[] = ["duplicate", "flip", "front", "back", "|", "unpack", "|", "delete"];
     for (const action of order) {
       if (action === "|") {
@@ -243,9 +291,8 @@ export class StructureObjectActionBar {
       }
       const button = el("button", {
         class: `structure-object-bar-btn${action === "delete" ? " is-danger" : ""}`,
-        attrs: { type: "button", title: TITLES[action] },
+        attrs: { type: "button", title: TITLES[action], "aria-label": LABELS[action] },
         dataset: { testid: `structure-object-${action}` },
-        children: [el("span", { class: "structure-object-bar-label", text: LABELS[action] })],
         on: {
           click: (event: Event) => {
             event.stopPropagation();
@@ -262,7 +309,6 @@ export class StructureObjectActionBar {
     }
     root.addEventListener("pointerdown", (event) => event.stopPropagation());
     this.title = title;
-    this.parts = parts;
     return root;
   }
 
@@ -291,19 +337,10 @@ export class StructureObjectActionBar {
       root.dataset.placementId = state.placementId;
       if (this.title) {
         this.title.textContent = state.label;
-        this.title.title = state.label;
-      }
-      if (this.parts) {
-        const part = (color: number, text: string, count: number): HTMLElement[] => count > 0 ? [el("span", {
-          class: "structure-object-bar-part",
-          children: [el("i", { class: "structure-object-bar-dot", attrs: { "aria-hidden": "true", style: `background:${cssHex(color)}` } }), el("span", { text: `${text} ${count}` })],
-        })] : [];
-        this.parts.replaceChildren(
-          ...part(STRUCTURE_GROUND_COLOR, "바닥", state.groundCells),
-          ...part(STRUCTURE_UPPER_COLOR, "상위", state.upperCells),
-        );
-        this.parts.title = `이 기물은 바닥 타일 ${state.groundCells}칸 · 상위 타일 ${state.upperCells}칸으로 이뤄져 있습니다`;
-        this.parts.hidden = state.groundCells + state.upperCells === 0;
+        const composition = structureCompositionText(state.groundCells, state.upperCells);
+        this.title.title = composition ? `${state.label}\n${composition}` : state.label;
+        root.dataset.groundCells = String(state.groundCells);
+        root.dataset.upperCells = String(state.upperCells);
       }
       const setDisabled = (action: StructureObjectAction, disabled: boolean, reason?: string): void => {
         const button = this.buttons.get(action);
@@ -317,22 +354,9 @@ export class StructureObjectActionBar {
       setDisabled("front", !state.hasKit || !state.canFront, state.hasKit ? "위에 겹친 기물이 없습니다" : "원본 기물 정의가 없습니다");
       setDisabled("back", !state.hasKit || !state.canBack, state.hasKit ? "아래에 겹친 기물이 없습니다" : "원본 기물 정의가 없습니다");
     }
-    const width = root.offsetWidth || 420;
-    const height = root.offsetHeight || 38;
-    const gap = 10;
-    const minLeft = canvas.left + 6;
-    const maxLeft = canvas.left + canvas.width - width - 6;
-    const centered = anchor.left + anchor.width / 2 - width / 2;
-    const left = Math.round(Math.max(minLeft, Math.min(maxLeft, centered)));
-    const clampTop = (value: number): number => Math.round(Math.max(canvas.top + 6, Math.min(value, canvas.top + canvas.height - height - 6)));
-    const above = clampTop(anchor.top - gap - height);
-    const below = clampTop(anchor.top + anchor.height + gap);
-    const cost = (candidate: number): number => {
-      const bar = { left, top: candidate, width, height };
-      // 자기 상자를 덮는 것이 가장 나쁘다 — 그다음이 이웃 기물.
-      return overlapArea(bar, anchor) * 4 + avoid.reduce((sum, rect) => sum + overlapArea(bar, rect), 0);
-    };
-    const top = cost(below) < cost(above) ? below : above;
+    const width = root.offsetWidth || 240;
+    const height = root.offsetHeight || 34;
+    const { left, top } = structureBarPosition({ width, height }, anchor, canvas, avoid);
     const nextLeft = `${left}px`;
     const nextTop = `${top}px`;
     if (root.style.left !== nextLeft) root.style.left = nextLeft;
