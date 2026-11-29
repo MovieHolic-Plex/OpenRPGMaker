@@ -1,6 +1,6 @@
 import type Phaser from "phaser";
 import { getLoadedPhaser } from "@/app/phaserRuntime";
-import { tilesetTextureKey } from "@/editor/tilesetImage";
+import { tilesetAnimationKeyForTile, tilesetTextureKey } from "@/editor/tilesetImage";
 import { applyStoredCameraState } from "@/player/playSceneCamera";
 import { ensureFilterShaderNode } from "@/player/playSceneFilterShader";
 import { mapTileContentRevision, setUpperStructureCellsCameraHidden } from "@/player/playSceneMapRuntime";
@@ -349,6 +349,8 @@ function upperTilesAtCell(map: GameMap, index: number): UpperTileEntry[] {
 
 function isElevatedStructureTile(tileset: TilesetDef, tile: number): boolean {
   if (tile < 0) return false;
+  // 애니메이션 상층 타일(깜빡이는 가로등·간판·불꽃 등)은 정적 빌보드로 굽지 않고 원본 애니메이션 스프라이트를 유지한다.
+  if (tilesetAnimationKeyForTile(tileset, tile)) return false;
   const meta = tileset.tileMeta?.[tile];
   if (meta) {
     if (meta.tags?.some((tag) => FLAT_UPPER_TAGS.has(tag))) return false;
@@ -700,8 +702,11 @@ function attachAltitudeControls(scene: PlaySceneContext, state: Mode7State): voi
     return event.code === "KeyE" || event.code === "KeyQ" || event.code === "PageUp" || event.code === "PageDown";
   };
   // capture 단계에서 먼저 가로채 E 키가 input.ts 의 확인(착륙) 동작과 겹치지 않게 차단한다.
+  // 단, 탑승 직전 확인 키로 눌려 있던 KeyE 의 keyup 은 input.ts(RuntimeKeyHoldTracker)로 통과시켜야 actionKeys 가 고착되지 않는다.
+  const interceptedCodes = new Set<string>();
   const onKeyDown = (event: KeyboardEvent): void => {
     if (!shouldIntercept(event)) return;
+    interceptedCodes.add(event.code);
     event.preventDefault();
     event.stopImmediatePropagation();
     if (event.repeat) return;
@@ -709,15 +714,21 @@ function attachAltitudeControls(scene: PlaySceneContext, state: Mode7State): voi
     else if (event.code === "KeyQ" || event.code === "PageDown") state.targetAltitude = 1;
   };
   const onKeyUp = (event: KeyboardEvent): void => {
-    if (!shouldIntercept(event)) return;
+    if (!interceptedCodes.delete(event.code)) return;
     event.preventDefault();
     event.stopImmediatePropagation();
   };
+  const onBlur = (): void => {
+    interceptedCodes.clear();
+  };
   window.addEventListener("keydown", onKeyDown, true);
   window.addEventListener("keyup", onKeyUp, true);
+  window.addEventListener("blur", onBlur);
   state.keyCleanup = () => {
+    interceptedCodes.clear();
     window.removeEventListener("keydown", onKeyDown, true);
     window.removeEventListener("keyup", onKeyUp, true);
+    window.removeEventListener("blur", onBlur);
   };
 }
 
