@@ -981,7 +981,6 @@ function mountCardWindow<T>(
     }));
     return;
   }
-  const rowCount = Math.ceil(items.length / columns);
   const spacer = el("div", { class: "palette-card-spacer", dataset: { itemCount: String(items.length) } });
   const windowEl = el("div", {
     class: "palette-card-window is-brush",
