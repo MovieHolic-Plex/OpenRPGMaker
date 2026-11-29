@@ -1925,9 +1925,9 @@ function buildChronoBellFlagshipDemo(): FlagshipDemoBuildResult {
       if (rec.kind !== "text" || !rec.body) continue;
       if (rec.body.startsWith("석판: 「")) {
         list.splice(i, 1,
-          say("석판", "네 화로에 차례로 불을 옮겨라.\n틀리면 불은 모두 꺼진다."),
-          say("석판", "첫 불은 동쪽 두 화로 가운데 하나에 붙인다."),
-          say("석판", "북서는 남서와 북동보다 먼저 탄다.\n남서는 셋째가 아니다."),
+          say("석판", "별지기의 쇠창살은 네 화로에 차례로 불을 옮겨야 열린다.\n순서가 어긋나면 불길은 모두 꺼진다."),
+          say("석판", "첫 불씨는 동쪽 아래(남동) 화로에서 깨어나,\n곧장 대각선 맞은편으로 건너뛴다."),
+          say("석판", "세 번째 불은 북쪽의 남은 화로를 밝히고,\n마지막 불이 남쪽의 남은 화로를 닫는다."),
         );
       } else if (rec.body.startsWith("불길이 역류해 화로가 모두 꺼진다")) {
         // VQA 2026-10-31: 엘레나가 석판 답을 그대로 읊어 추론이 사라졌다 — 석판으로 돌려보내기만 한다.

@@ -509,7 +509,15 @@ const LIGHTS: Record<string, { radius: number; dy: number; w?: number; flicker?:
   "paschal candle": { radius: 1.8, dy: 0, flicker: true },
   "candle": { radius: 1.4, dy: 0, flicker: true },
 };
-export function lightRoom(project: Project, exec: Exec, mapId: string, spec: RoomSpec, ambient: number, color: string, extra: Array<Cell & { radius: number; color: string; intensity?: number }> = []): void {
+export function lightRoom(
+  project: Project,
+  exec: Exec,
+  mapId: string,
+  spec: RoomSpec,
+  ambient: number,
+  color: string,
+  extra: Array<Record<string, unknown>> = [],
+): void {
   const sources: Array<Record<string, unknown>> = [];
   spec.objects.forEach((o, i) => {
     const l = LIGHTS[o.id];
@@ -518,7 +526,10 @@ export function lightRoom(project: Project, exec: Exec, mapId: string, spec: Roo
       sources.push({ id: `l${i}${dx ? `_${dx}` : ""}`, at: { x: o.x + dx, y: o.y + l.dy }, radius: l.radius, intensity: l.intensity ?? 0.9, color: l.color ?? "#ffcf8a", ...(l.flicker ? { flicker: true } : {}) });
     }
   });
-  extra.forEach((e, i) => sources.push({ id: `x${i}`, at: { x: e.x, y: e.y }, radius: e.radius, intensity: e.intensity ?? 0.8, color: e.color }));
+  extra.forEach((e, i) => {
+    if ("at" in e) sources.push({ id: `x${i}`, intensity: 0.8, ...e });
+    else sources.push({ id: `x${i}`, at: { x: e.x, y: e.y }, radius: e.radius, intensity: e.intensity ?? 0.8, color: e.color, ...(e.flicker ? { flicker: true } : {}) });
+  });
   exec(project, "set_lighting_volume", { mapId, ambient, color, sources, applyMode: "map" });
 }
 
@@ -585,7 +596,16 @@ function rewirePuzzleTiles(project: Project, gate: GameMap): void {
       }
       if (c.kind === "m2Command" && brazier >= 0) {
         const f = c.fields as Record<string, unknown> | undefined;
-        if (f && typeof f.x === "number" && typeof f.y === "number") { f.x = BRAZIERS[brazier]!.x; f.y = BRAZIERS[brazier]!.y - 1; }
+        if (f && typeof f.x === "number" && typeof f.y === "number") {
+          const b = BRAZIERS[brazier]!;
+          f.x = b.x;
+          f.y = b.y - 1;
+          if (f.preset === "fire") f.sizePercent = 120;
+          const twin = JSON.parse(JSON.stringify(c)) as Record<string, unknown>;
+          (twin.fields as Record<string, unknown>).x = b.x + 1;
+          list.splice(i + 1, 0, twin as unknown as Command);
+          i += 1;
+        }
       }
       if (c.kind !== "playAudio" && c.kind !== "m2Command") brazier = -1;
     }
@@ -615,7 +635,18 @@ export function rebuildFallenRooms(project: Project, exec: Exec, ids: { hub: str
   // 단(dais stone)과 그 앞 턱·계단(dais riser/steps stone)은 뺐다 — 바둑판 단이 투명 자리표시처럼 읽혔다.
   lightRoom(project, exec, ids.observatory, OBS_ROOM, 0.45, "#1c1830");
   // VQA r10: 0.55 는 꺼진 화로가 검은 기둥으로 묻혔다. VQA r16: 꺼진 화로가 빈 검은 항아리로 읽혔다 → 가운데 별 원의 옅은 빛이 장작을 비춘다.
-  lightRoom(project, exec, ids.gate, GATE_ROOM, 0.72, "#141420", [{ x: 15, y: 9, radius: 4.2, color: "#c8d4ff", intensity: 0.5 }]);
+  // 네 화로 각각은 켜질 때만 ev_fs_braziers_flame_0..3 가 활성화돼 일렁이는 불빛과 타오르는 불꽃 애니메이션을 동시에 켠다.
+  lightRoom(project, exec, ids.gate, GATE_ROOM, 0.72, "#141420", [
+    { x: 15, y: 9, radius: 4.2, color: "#c8d4ff", intensity: 0.5 },
+    ...BRAZIERS.map((_, n) => ({
+      id: `brazier_lit_${n}`,
+      at: { eventId: `ev_fs_braziers_flame_${n}` },
+      radius: 4.0,
+      color: "#ffaa52",
+      intensity: 1.15,
+      flicker: true,
+    })),
+  ]);
   lightRoom(project, exec, ids.vault, VAULT_ROOM, 0.62, "#141c40", [{ x: 15, y: 5, radius: 4.5, color: "#a8d8f0" }, { x: 10, y: 15, radius: 2.5, color: "#88b3ca" }, { x: 27, y: 8, radius: 2.2, color: "#c8a8f0" }]);
 
   // ── 천문대 ──
@@ -672,6 +703,63 @@ export function rebuildFallenRooms(project: Project, exec: Exec, ids: { hub: str
     const source = gate.events.find((e) => e.id === `ev_fs_braziers_brazier_${n}`)!;
     for (let dx = 1; dx < BRAZIER_W; dx += 1) cloneAt(gate, source, `r${dx}`, { x: b.x + dx, y: b.y });
   });
+  // 켜진 화로마다 타오르는 불꽃 애니메이션(병렬 fire 파티클 루프) + 일렁이는 불빛 앵커(스위치 꺼짐 시 dormant → 자동 소등).
+  const fireStep = (x: number, y: number, durationMs = 950, sizePercent = 115): Command => ({
+    kind: "m2Command",
+    commandId: "m2-224-particle-effect",
+    fields: { preset: "fire", target: "tile", x, y, durationMs, sizePercent, wait: false },
+  } as unknown as Command);
+  const waitMs = (ms: number): Command => ({ kind: "wait", ms } as unknown as Command);
+  gate.events = gate.events.filter((e) => !String(e.id).startsWith("ev_fs_braziers_flame_") && e.id !== "ev_fs_gate_altar_flames");
+  BRAZIERS.forEach((b, n) => {
+    const id = `ev_fs_braziers_flame_${n}`;
+    gate.events.push({
+      id,
+      name: `화로 불꽃 ${n + 1}`,
+      x: b.x,
+      y: b.y - 1,
+      trigger: { kind: "parallel" },
+      commands: [],
+      pages: [{
+        id: `${id}_lit`,
+        name: "타오름",
+        conditions: [{ kind: "switch", switchId: `sw_fs_braziers_brazier_${n}_lit`, value: true }],
+        graphic: {},
+        trigger: { kind: "parallel" },
+        priority: "below",
+        overlapForbidden: false,
+        footprint: { width: BRAZIER_W, height: 1 },
+        animationType: "fixedGraphic",
+        movement: { type: "fixed", speed: 3, frequency: 3 },
+        commands: [fireStep(b.x, b.y - 1, 950, 115), fireStep(b.x + 1, b.y - 1, 950, 115), waitMs(650)],
+      }],
+    } as unknown as GameEvent);
+  });
+  // 남쪽 불씨 사당의 상시 켜진 화로 둘(11,16 · 19,16)도 같은 불꽃 애니메이션으로 타오르게 한다.
+  gate.events.push({
+    id: "ev_fs_gate_altar_flames",
+    name: "사당 화로 불꽃",
+    x: 0,
+    y: 0,
+    trigger: { kind: "parallel" },
+    commands: [],
+    pages: [{
+      id: "ev_fs_gate_altar_flames_p",
+      name: "타오름",
+      conditions: [],
+      graphic: { transparent: true },
+      trigger: { kind: "parallel" },
+      priority: "below",
+      overlapForbidden: false,
+      animationType: "fixedGraphic",
+      movement: { type: "fixed", speed: 3, frequency: 3 },
+      commands: [
+        fireStep(11, 15, 950, 110), fireStep(12, 15, 950, 110),
+        fireStep(19, 15, 950, 110), fireStep(20, 15, 950, 110),
+        waitMs(700),
+      ],
+    }],
+  } as unknown as GameEvent);
   const solved = { kind: "switch", switchId: "sw_puzzle_fs_braziers_solved", value: true } as const;
   gate.events = gate.events.filter((e) => !String(e.id).startsWith("ev_fs_vault_gate_"));
   GATE_STAIRS.forEach((cell, i) => gate.events.push(touchDoor(`ev_fs_vault_gate_up${i}`, cell, { mapId: ids.observatory, x: 4, y: 18, direction: "up" })));
@@ -714,6 +802,32 @@ export function rebuildFallenRooms(project: Project, exec: Exec, ids: { hub: str
   vault.events = vault.events.filter((e) => e.id !== "ev_fs_vault_crystal_plate");
   const boss = vault.events.find((e) => (e.pages ?? []).some((p) => JSON.stringify(p.commands).includes("battleProcessing")) && e.id.includes("kill"));
   if (boss) { boss.x = FS_VAULT_BOSS.x; boss.y = FS_VAULT_BOSS.y; }
+  // 옛 별지기의 방에 켜져 있는 돌 화로 넷(11,14 · 20,14 · 14,25 · 17,25)에도 타오르는 불꽃 애니메이션을 붙인다.
+  vault.events = vault.events.filter((e) => e.id !== "ev_fs_vault_brazier_flames");
+  vault.events.push({
+    id: "ev_fs_vault_brazier_flames",
+    name: "화로 불꽃",
+    x: 0,
+    y: 0,
+    trigger: { kind: "parallel" },
+    commands: [],
+    pages: [{
+      id: "ev_fs_vault_brazier_flames_p",
+      name: "타오름",
+      conditions: [],
+      graphic: { transparent: true },
+      trigger: { kind: "parallel" },
+      priority: "below",
+      overlapForbidden: false,
+      animationType: "fixedGraphic",
+      movement: { type: "fixed", speed: 3, frequency: 3 },
+      commands: [
+        fireStep(11, 13, 950, 100), fireStep(20, 13, 950, 100),
+        fireStep(14, 24, 950, 100), fireStep(17, 24, 950, 100),
+        waitMs(700),
+      ],
+    }],
+  } as unknown as GameEvent);
 
   // 별자리표(1×3) 맨 아래 칸은 액자 아랫테 한 줄뿐인데, 벽면이 두 줄이라 그 칸이 바닥에 놓여 액자가 바닥에 선 깃발처럼 읽혔다
   // (scene-hang-on-floor). 바닥 칸에 떨어진 아랫테 칸만 걷는다 — 액자 몸통 두 칸은 벽면에 그대로 남는다.
