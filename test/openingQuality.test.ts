@@ -130,7 +130,7 @@ describe("opening renderer VQA fixes", () => {
     const fitted = fitTextLines(ctx, long, s => `${s}px`, 16, 8, 200, 60, 1.25);
     expect(fitted.size).toBeLessThan(16);
     for (const line of fitted.lines) expect(line.length * fitted.size * 0.6).toBeLessThanOrEqual(200 + 1e-6);
-    expect(fitted.lines.length * fitted.size * 1.25).toBeLessThanOrEqual(60 + 1e-6);
+    expect(fitted.size + (fitted.lines.length - 1) * fitted.size * 1.25).toBeLessThanOrEqual(60 + 1e-6); // 첫 줄 글자 높이 + 나머지 줄 간격
     const crushed = fitTextLines(ctx, long.repeat(5), s => `${s}px`, 16, 12, 200, 30, 1.25, 2);
     expect(crushed.lines.length).toBeLessThanOrEqual(2);
     expect(crushed.lines.at(-1)?.endsWith("…")).toBe(true);
