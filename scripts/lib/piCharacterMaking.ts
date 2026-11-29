@@ -102,11 +102,13 @@ export interface MakeCharactersDeps {
   readonly deadline?: number;
 }
 
-function nextTextSpeaker(list: readonly Command[], startIndex: number): string | undefined {
+function nextTextSpeaker(list: readonly Command[], startIndex: number): string | null | undefined {
   for (let i = startIndex + 1; i < list.length; i += 1) {
     const command = list[i]!;
     if (command.kind === 'changeFace') return undefined;
     if (command.kind === 'text') return command.speaker?.trim() || undefined;
+    // 분기(choices·conditional 등)를 넘어가면 갈래 안의 다른 화자 대사를 건너뛸 수 있으므로 화자 미상으로 중단한다.
+    if (nestedCommandLists(command).length > 0) return null;
   }
   return undefined;
 }
@@ -122,6 +124,7 @@ export function pointFacesAtAppearance(project: Project, mapId: string, eventId:
       for (const nested of nestedCommandLists(command)) walk(nested as Command[]);
       if (command.kind !== 'changeFace' || command.appearanceId || !command.resourceId) continue;
       const speaker = nextTextSpeaker(list, i);
+      if (speaker === null) continue;
       if (speaker && selfNames.size > 0 && !selfNames.has(speaker)) continue;
       list[i] = { ...command, appearanceId, resourceId: '' };
       changed += 1;

@@ -67,6 +67,7 @@ import {
   compileSimplePages,
   crystalGraphic,
   graphicSpecArg,
+  placeSpeakerFace,
   resolveGraphic,
   resolveGraphicQuery,
   usedCharsetGraphicKeysOnMap,
@@ -205,13 +206,47 @@ function resolvePlaceNpcFaceArg(
 }
 const LOW_LEVEL_TOOL_DESCRIPTION_PREFIX = "먼저 위 고수준 툴이 목적에 맞는지 확인하라(트랩=place_trap, 퍼즐=compile_puzzle, 컷신=script_cutscene 등). 이 툴은 커스텀 로직 전용.";
 
-function nextPageTextSpeaker(commands: readonly Command[], startIndex: number): string | undefined {
-  for (let i = startIndex + 1; i < commands.length; i += 1) {
+function collectPageFollowingSpeakers(
+  commands: readonly Command[],
+  startIndex: number,
+  out: { speakers: Set<string>; hasUnnamed: boolean; crossedBranch: boolean },
+): void {
+  for (let i = startIndex; i < commands.length; i += 1) {
     const command = commands[i]!;
-    if (command.kind === "changeFace") return undefined;
-    if (command.kind === "text") return command.speaker?.trim() || undefined;
+    if (command.kind === "changeFace") return;
+    if (command.kind === "text") {
+      const speaker = command.speaker?.trim();
+      if (speaker) out.speakers.add(speaker);
+      else out.hasUnnamed = true;
+      return;
+    }
+    const branches = nestedCommandLists(command);
+    if (branches.length > 0) {
+      out.crossedBranch = true;
+      for (const branch of branches) collectPageFollowingSpeakers(branch, 0, out);
+      return;
+    }
   }
-  return undefined;
+}
+
+function pagePortraitBelongsToOwner(commands: readonly Command[], index: number, owner: string): boolean {
+  const seen = { speakers: new Set<string>(), hasUnnamed: false, crossedBranch: false };
+  collectPageFollowingSpeakers(commands, index + 1, seen);
+  for (const speaker of seen.speakers) {
+    if (speaker !== owner) return false;
+  }
+  if (seen.speakers.has(owner)) return true;
+  if (seen.crossedBranch) return false;
+  return true;
+}
+
+function commandsHaveKind(commands: readonly Command[], kind: Command["kind"]): boolean {
+  return commands.some((command) => command.kind === kind || nestedCommandLists(command).some((branch) => commandsHaveKind(branch, kind)));
+}
+
+function commandsHaveSpeakerText(commands: readonly Command[], speaker: string): boolean {
+  return commands.some((command) => (command.kind === "text" && command.speaker?.trim() === speaker)
+    || nestedCommandLists(command).some((branch) => commandsHaveSpeakerText(branch, speaker)));
 }
 
 /** Change this NPC's portrait commands while retaining authored dialogue, narration resets, other speakers, conditions, and quest branches. */
@@ -221,28 +256,35 @@ function updateNpcPagePortrait(
   template: Extract<Command, { kind: "changeFace" }> | undefined,
   warnings: string[],
   speakerName?: string,
+  preserveMatchingExisting = false,
 ): void {
   const hasDialogue = (commands: readonly Command[]): boolean => commands.some(command =>
     DIALOGUE_COMMAND_KINDS.has(command.kind) || nestedCommandLists(command).some(hasDialogue));
   if (!hasDialogue(page.commands)) return;
   let face = template ? { ...template } : undefined;
   const graphic = page.graphic ? resolveEventAppearanceGraphic(project, page.graphic) : undefined;
-  if (face?.resourceId && graphic?.sprite?.type === "bundled") {
-    const checked = reconcileFaceWithCharset(face.resourceId, graphic.sprite.id, decodeCharsetFrameIndex(graphic.pattern ?? 0).characterIndex);
+  const bundledCharset = graphic && !graphic.transparent && graphic.sprite?.type === "bundled" && graphic.sprite.id
+    ? { id: graphic.sprite.id, characterIndex: decodeCharsetFrameIndex(graphic.pattern ?? 0).characterIndex }
+    : undefined;
+  if (face?.resourceId && bundledCharset) {
+    const checked = reconcileFaceWithCharset(face.resourceId, bundledCharset.id, bundledCharset.characterIndex);
     if (checked.warning) warnings.push(checked.warning);
     face = checked.faceResourceId ? { ...face, resourceId: checked.faceResourceId } : undefined;
   }
   const owner = speakerName?.trim();
-  let replaced = 0;
+  let matched = 0;
   const reconcileAll = (commands: Command[]): void => {
     for (let i = 0; i < commands.length; i += 1) {
       const command = commands[i]!;
       if (command.kind === "changeFace") {
-        // 빈 내레이션 초기화(resourceId "" & appearanceId 없음)와 다른 화자 초상은 보존한다.
+        // 빈 내레이션 초기화(resourceId "" & appearanceId 없음)와 다른 화자·미확정 분기 초상은 보존한다.
         if (!command.resourceId && !command.appearanceId) continue;
-        if (owner) {
-          const nextSpeaker = nextPageTextSpeaker(commands, i);
-          if (nextSpeaker && nextSpeaker !== owner) continue;
+        if (owner && !pagePortraitBelongsToOwner(commands, i, owner)) continue;
+        matched += 1;
+        // 그래픽만 바꾼 경우, 새 칩과 여전히 일치하는 기존 초상(공용 흉상·표정 파생·표시 옵션 등)은 유지한다.
+        if (preserveMatchingExisting && command.resourceId && !command.appearanceId && !face?.appearanceId && bundledCharset) {
+          const existingCheck = reconcileFaceWithCharset(command.resourceId, bundledCharset.id, bundledCharset.characterIndex);
+          if (existingCheck.faceResourceId === command.resourceId) continue;
         }
         if (face) {
           commands[i] = { ...face };
@@ -250,14 +292,19 @@ function updateNpcPagePortrait(
           commands.splice(i, 1);
           i -= 1;
         }
-        replaced += 1;
         continue;
       }
       for (const branch of nestedCommandLists(command)) reconcileAll(branch as Command[]);
     }
   };
   reconcileAll(page.commands);
-  if (replaced === 0 && face) page.commands.unshift(face);
+  if (matched === 0 && face) {
+    if (owner && !commandsHaveKind(page.commands, "changeFace") && commandsHaveSpeakerText(page.commands, owner)) {
+      page.commands = placeSpeakerFace(page.commands, owner, face);
+    } else {
+      page.commands.unshift(face);
+    }
+  }
 }
 const UPSERT_EVENT_NPC_HINT = "NPC 배치가 목적이면 place_npc {mapId,x,y,name,pages}를 사용하세요.";
 const PLACE_NPC_OBJECT_GIMMICK_HINT = "보물상자·보관 상자·세이브포인트 등 오브젝트 기믹은 place_chest/place_storage_chest/place_savepoint를 사용하세요 — place_npc로 흉내내지 마세요.";
@@ -2048,7 +2095,7 @@ const makeVillager: ToolDefinition = {
                 const face = sharedFaceFromEventGraphic(graphic);
                 return face ? { kind: "changeFace" as const, ...face } : undefined;
               })();
-            updateNpcPagePortrait(draft, page, paired, warnings, event.name || name);
+            updateNpcPagePortrait(draft, page, paired, warnings, event.name || name, true);
           }
         }
       }

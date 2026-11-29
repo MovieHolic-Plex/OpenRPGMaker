@@ -61,13 +61,39 @@ function repairPageFace(project: Project, eventName: string | undefined, page: E
 
 type FaceCommand = Extract<Command, { kind: "changeFace" }>;
 
-function nextTextSpeakerInList(commands: readonly Command[], startIndex: number): string | undefined {
-  for (let i = startIndex + 1; i < commands.length; i += 1) {
+function collectFollowingSpeakers(
+  commands: readonly Command[],
+  startIndex: number,
+  out: { speakers: Set<string>; hasUnnamed: boolean; crossedBranch: boolean },
+): void {
+  for (let i = startIndex; i < commands.length; i += 1) {
     const command = commands[i]!;
-    if (command.kind === "changeFace") return undefined;
-    if (command.kind === "text") return command.speaker?.trim() || undefined;
+    if (command.kind === "changeFace") return;
+    if (command.kind === "text") {
+      const speaker = command.speaker?.trim();
+      if (speaker) out.speakers.add(speaker);
+      else out.hasUnnamed = true;
+      return;
+    }
+    const branches = nestedCommandLists(command);
+    if (branches.length > 0) {
+      out.crossedBranch = true;
+      for (const branch of branches) collectFollowingSpeakers(branch, 0, out);
+      return;
+    }
   }
-  return undefined;
+}
+
+function portraitBelongsToEventAfterReset(commands: readonly Command[], index: number, eventName: string): boolean {
+  const seen = { speakers: new Set<string>(), hasUnnamed: false, crossedBranch: false };
+  collectFollowingSpeakers(commands, index + 1, seen);
+  for (const speaker of seen.speakers) {
+    if (speaker !== eventName) return false;
+  }
+  if (seen.speakers.has(eventName)) return true;
+  // 분기 너머로 화자가 확정되지 않았으면 다른 화자 초상일 수 있으므로 보존한다.
+  if (seen.crossedBranch) return false;
+  return seen.hasUnnamed;
 }
 
 /** 실행 순서상 첫 비어 있지 않은 changeFace. 앞쪽 내레이션 초기화(resourceId "") 뒤에는 이 이벤트 화자의 대사 얼굴만 고친다. */
@@ -83,9 +109,8 @@ function firstFace(
         state.seenReset = true;
         continue;
       }
-      if (state.seenReset && eventName) {
-        const speaker = nextTextSpeakerInList(commands, index);
-        if (speaker && speaker !== eventName) continue;
+      if (state.seenReset && eventName && !portraitBelongsToEventAfterReset(commands, index, eventName)) {
+        continue;
       }
       return { list: commands, index, command };
     }

@@ -311,10 +311,8 @@ function appearanceChipState(appearanceId: string | undefined): { readonly state
   if (!matching.length) return null;
   // 다시 시도(retry)된 이전 작업이 진행 중일 수 있으므로 생성 시각보다 활성 상태를 우선 본다.
   if (matching.some((view) => !["installed", "failed", "cancelled"].includes(view.state))) return { state: "making" };
-  // 이미 한 번이라도 새 걷기 칩이 설치됐다면 임시 칩 상태가 아니다.
-  if (matching.some((view) => view.state === "installed")) return null;
   const latest = [...matching].sort((a, b) => b.job.createdAt - a.job.createdAt)[0];
-  if (!latest) return null;
+  if (!latest || latest.state === "installed") return null;
   if (latest.state === "failed" || latest.state === "cancelled") {
     const error = latest.state === "cancelled" ? "걷기 칩 작업이 취소되었습니다." : latest.job.error ?? undefined;
     return { state: "failed", ...(error ? { error } : {}) };
