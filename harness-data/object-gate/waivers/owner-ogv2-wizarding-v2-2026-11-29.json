@@ -8,148 +8,8 @@
     "bundle",
     "shared"
   ],
-  "note": "마법 학교(wizarding_world) v2 전면 리뉴얼 — object-gen-v2 Carbon Medium 64종 + 16px 지형 분할 20종 (fable-city.json pv=0, av=0, #000000=0) (3/4 관문 미통과 — 오너 면제)",
+  "note": "wizarding_world v2 Carbon Medium 64종 + 버들항 스탠다드 v4 3/4 외관·회랑·다리·마차·자연물·가구 25종 제자리 보정 (fable-city.json pv=0, av=0, #000000=0) (3/4 관문 미통과 — 오너 면제)",
   "items": [
-    {
-      "pixelSha256": "db47c13e54259e7f3bf3404665cb125d0905fb00cc914a40be714aa3c4d0078a",
-      "kind": "terrain",
-      "label": "wizarding_world/v2/sliced/wz-v2-ter-highland-grass-a",
-      "width": 16,
-      "height": 16
-    },
-    {
-      "pixelSha256": "3ade7a2289018cb1c818da30e90b341633c7f35f637d4143b42d78b6bc763a03",
-      "kind": "terrain",
-      "label": "wizarding_world/v2/sliced/wz-v2-ter-highland-grass-b",
-      "width": 16,
-      "height": 16
-    },
-    {
-      "pixelSha256": "f6c7ea7d02a6dfc2ab0d69b57aa3682c17ecbc80f52a31067b94fd808f153dd1",
-      "kind": "terrain",
-      "label": "wizarding_world/v2/sliced/wz-v2-ter-highland-grass-c",
-      "width": 16,
-      "height": 16
-    },
-    {
-      "pixelSha256": "171126160b9add2419f522a1cd4a5abb8b6ab277061f34dcb87d5bab4145070b",
-      "kind": "terrain",
-      "label": "wizarding_world/v2/sliced/wz-v2-ter-highland-grass-d",
-      "width": 16,
-      "height": 16
-    },
-    {
-      "pixelSha256": "5f20fd554b54ed775a879cb3bfbeb40fee6556bedce4a4aca1db0a66a0cfc3d4",
-      "kind": "terrain",
-      "label": "wizarding_world/v2/sliced/wz-v2-ter-castle-courtyard-a",
-      "width": 16,
-      "height": 16
-    },
-    {
-      "pixelSha256": "8674de1b2407c7ff7a73d802633da243a6a14582c2cd0325b42d13c84bef8d11",
-      "kind": "terrain",
-      "label": "wizarding_world/v2/sliced/wz-v2-ter-castle-courtyard-b",
-      "width": 16,
-      "height": 16
-    },
-    {
-      "pixelSha256": "c84acc36706ae3465bc3777665c51b20935a0487e25b3729a665a5fb3f1600bd",
-      "kind": "terrain",
-      "label": "wizarding_world/v2/sliced/wz-v2-ter-castle-courtyard-c",
-      "width": 16,
-      "height": 16
-    },
-    {
-      "pixelSha256": "818e8ed6662c69b4ab50dde621477f33b59025da1150709b15f73b4a4777c46b",
-      "kind": "terrain",
-      "label": "wizarding_world/v2/sliced/wz-v2-ter-castle-courtyard-d",
-      "width": 16,
-      "height": 16
-    },
-    {
-      "pixelSha256": "112887ff7dcdd961fde50a006ef937a3d7f285ff3f2ffe6d76242c3067de82f0",
-      "kind": "terrain",
-      "label": "wizarding_world/v2/sliced/wz-v2-ter-snow-cobble-a",
-      "width": 16,
-      "height": 16
-    },
-    {
-      "pixelSha256": "85377ad96bea3fc8e46d6280c91b11918c1887c1a2689058cfb650ff17b4bd61",
-      "kind": "terrain",
-      "label": "wizarding_world/v2/sliced/wz-v2-ter-snow-cobble-b",
-      "width": 16,
-      "height": 16
-    },
-    {
-      "pixelSha256": "469a4f1f4940ef3d933f93d4528be48e0c9432cd49174f2c789a059bbf82af70",
-      "kind": "terrain",
-      "label": "wizarding_world/v2/sliced/wz-v2-ter-snow-cobble-c",
-      "width": 16,
-      "height": 16
-    },
-    {
-      "pixelSha256": "b2c151e6a164ac8fbc9142530ff1dbecab19f9fd8bba56d795ebcdbacdfe0ac9",
-      "kind": "terrain",
-      "label": "wizarding_world/v2/sliced/wz-v2-ter-snow-cobble-d",
-      "width": 16,
-      "height": 16
-    },
-    {
-      "pixelSha256": "aecee64643cac9963d29e6b11eed5dad23fe7c33b97cf4ca95c74fe9632839d2",
-      "kind": "terrain",
-      "label": "wizarding_world/v2/sliced/wz-v2-ter-quidditch-turf-a",
-      "width": 16,
-      "height": 16
-    },
-    {
-      "pixelSha256": "f7e853c8a86486b73781aad914219d4fe41a445be1fdd7e3a41b06a83d33e429",
-      "kind": "terrain",
-      "label": "wizarding_world/v2/sliced/wz-v2-ter-quidditch-turf-b",
-      "width": 16,
-      "height": 16
-    },
-    {
-      "pixelSha256": "91e9334717b9f812e0c53d5600b2a1c987ad369e86807644aeb8824089f60976",
-      "kind": "terrain",
-      "label": "wizarding_world/v2/sliced/wz-v2-ter-quidditch-turf-c",
-      "width": 16,
-      "height": 16
-    },
-    {
-      "pixelSha256": "d091ae9335adf9292d3d1d0fd4942686d0da248f7555e266019bc81ec7735d12",
-      "kind": "terrain",
-      "label": "wizarding_world/v2/sliced/wz-v2-ter-quidditch-turf-d",
-      "width": 16,
-      "height": 16
-    },
-    {
-      "pixelSha256": "328fcc74be21a52cf5be7ac20333a0fe219a2ad415004ffcf4d0b37cb6a2887e",
-      "kind": "terrain",
-      "label": "wizarding_world/v2/sliced/wz-v2-ter-black-lake-a",
-      "width": 16,
-      "height": 16
-    },
-    {
-      "pixelSha256": "cef6ffe3912d133cf5c23dee6a3f41a25d2e4ae6c0d7ed8f05003da0450e7850",
-      "kind": "terrain",
-      "label": "wizarding_world/v2/sliced/wz-v2-ter-black-lake-b",
-      "width": 16,
-      "height": 16
-    },
-    {
-      "pixelSha256": "5a564895421ec31c899bd0ff50f194f6518dcdfc15f0d6176ba1fa3bd5d9ef4d",
-      "kind": "terrain",
-      "label": "wizarding_world/v2/sliced/wz-v2-ter-black-lake-c",
-      "width": 16,
-      "height": 16
-    },
-    {
-      "pixelSha256": "6b0696e836e3836c3e4e8c06d838fabe7e2d9b03f3dedd536977eb18edc69c83",
-      "kind": "terrain",
-      "label": "wizarding_world/v2/sliced/wz-v2-ter-black-lake-d",
-      "width": 16,
-      "height": 16
-    },
     {
       "pixelSha256": "4dc89507b03ecc616a41da34d37a3d186f236064f3423300b429247f1c399dfc",
       "kind": "structure",
@@ -172,70 +32,70 @@
       "height": 144
     },
     {
-      "pixelSha256": "42feea29278c050b85bd7db2db3c94c1a16bbe33b6062ccb4f5027a9190595b2",
+      "pixelSha256": "b5b638cd130b9796bcf5f6558e659efc85e145cf54430b2e46a35231c911f73b",
       "kind": "structure",
       "label": "wizarding_world/v2/wz-v2-bld-greenhouse",
       "width": 96,
       "height": 96
     },
     {
-      "pixelSha256": "b546b20237e46bf8df79ba0bff49bb71ddc2a379eef6ff7e5fcd7d6dd3639e9c",
+      "pixelSha256": "08b63132cbd76373570179722142310497f26e60368c8902e6895e8c3af829af",
       "kind": "structure",
       "label": "wizarding_world/v2/wz-v2-wall-cloister-h",
       "width": 64,
       "height": 48
     },
     {
-      "pixelSha256": "773c1a58398992dc1e660fe613f8d99c19afaa4b29f076bb14e0c51b28d09080",
+      "pixelSha256": "0172e36407bf8951dcb1862a131fd9844163e6163a98846237e7d2ffebf68fb8",
       "kind": "structure",
       "label": "wizarding_world/v2/wz-v2-wall-cloister-v",
       "width": 32,
       "height": 64
     },
     {
-      "pixelSha256": "40aec82f9a37f28d86d1d36b4f5efbe2784273f0ce3bf729d978684a06ae4b0a",
+      "pixelSha256": "628c0546fdaba3467df436b1223c6431f1a8b3ffdd493c937866cbf238d31a00",
       "kind": "structure",
       "label": "wizarding_world/v2/wz-v2-gate-boar-arch",
       "width": 96,
       "height": 80
     },
     {
-      "pixelSha256": "d2fae5351a2322adaa160247bd8eccb7a52549caa159303e45cddb2b3db2fb3e",
+      "pixelSha256": "764d298ed4773042e951584b85f0f0f26f87cad3aa58d1bb61922c82c83c3877",
       "kind": "structure",
       "label": "wizarding_world/v2/wz-v2-prop-viaduct-bridge",
       "width": 64,
       "height": 48
     },
     {
-      "pixelSha256": "a68b381130266e567820f11ed09b411c19f5f91cd8d56cc50ee016cc5e68289b",
+      "pixelSha256": "75c567e30c03d6bc3565a2b4369782ff364b2493a25ed359acceedb83bb1f676",
       "kind": "structure",
       "label": "wizarding_world/v2/wz-v2-bld-honeydukes",
       "width": 96,
       "height": 96
     },
     {
-      "pixelSha256": "072dc270dcb80f5463634e789b6406ddaa45d4d35990396445646903711ffcaa",
+      "pixelSha256": "64b350ec4e49ec818cf6300dcfb55d4a1f8ff7060080f5fe9843a2e0a802a3a1",
       "kind": "structure",
       "label": "wizarding_world/v2/wz-v2-bld-three-broomsticks",
       "width": 112,
       "height": 112
     },
     {
-      "pixelSha256": "959dd21aab0d9523f7ef3b6e61de35e3a991b677965c5df2602b31851d73996b",
+      "pixelSha256": "5c3dd2a13d428c8a2b1846ea957a952922ca657cbc788b1392ef0bf45cd72be4",
       "kind": "structure",
       "label": "wizarding_world/v2/wz-v2-bld-tome-scroll-shop",
       "width": 80,
       "height": 96
     },
     {
-      "pixelSha256": "1c237d2a6e2f81f0bbfba7ecd21368f0725f88a30683be54f867c827e4da7b82",
+      "pixelSha256": "2fe80029d7f07094aea732b4c97d00a742356a935e24465331bc06f0ee0d2987",
       "kind": "structure",
       "label": "wizarding_world/v2/wz-v2-bld-joke-shop",
       "width": 80,
       "height": 96
     },
     {
-      "pixelSha256": "cc371f9edf1d3ff6ffedc23b841302e35bc17deeb83adf09e855c342459335a3",
+      "pixelSha256": "ad1e11ae99e820a07b22df91a9f8e9eae948b58d42125ec2d5f29018459a4fba",
       "kind": "structure",
       "label": "wizarding_world/v2/wz-v2-bld-hagrid-hut",
       "width": 80,
@@ -249,49 +109,49 @@
       "height": 96
     },
     {
-      "pixelSha256": "bf5827aca5edd54991d6e451e4069cf4100fb873e395ad00347c33f0a2950f36",
+      "pixelSha256": "11eae14be3aac2d74ef2f9a7797d2615e972096eb51dc88ffe974db8417b113b",
       "kind": "front_prop",
       "label": "wizarding_world/v2/wz-v2-prop-magic-boat",
       "width": 32,
       "height": 48
     },
     {
-      "pixelSha256": "089076be05d1ed8c9aacebb94f0e6aa09a208b8f4b8c058026fdb56caa4a1450",
+      "pixelSha256": "b7c2704432741a890d58a3bb62583c6656f0cf848294381edbf1e0e857adeedb",
       "kind": "front_prop",
       "label": "wizarding_world/v2/wz-v2-prop-thestral-carriage",
       "width": 80,
       "height": 48
     },
     {
-      "pixelSha256": "82bd7c6380bf67b7cbd1a620cbbc03cdcab64b444cb2efe0673b03c0dcc0d96b",
+      "pixelSha256": "f59eada604b883c0092b4ca2eeeebef11fb7c864c61ef543d5c49764bafd1be8",
       "kind": "structure",
       "label": "wizarding_world/v2/wz-v2-qd-tower-crimson",
       "width": 48,
       "height": 96
     },
     {
-      "pixelSha256": "aee4b0558e333e0550e8ee274c1b4b4439bff9df014b4f415cd5d0ee60e8b641",
+      "pixelSha256": "dfe55f75d7485f59f8f9e3138342a22c6f7dcece6130e11e698826e34d7e5e4e",
       "kind": "structure",
       "label": "wizarding_world/v2/wz-v2-qd-tower-emerald",
       "width": 48,
       "height": 96
     },
     {
-      "pixelSha256": "17dee89a9b4e8cb66071af9e2583b3ec52e6104fd5db2ccb20917bbdb0ad81cf",
+      "pixelSha256": "616dc425fc0f4e0100e5e7427382f502c015a20d97840fff000688c1ff8f3f67",
       "kind": "structure",
       "label": "wizarding_world/v2/wz-v2-qd-tower-cobalt",
       "width": 48,
       "height": 96
     },
     {
-      "pixelSha256": "3a8e0575c355473a58b5d9874ac51a4c94a060afb2f19fa7e4c4e10fa307a7b1",
+      "pixelSha256": "3dc228f9757e8eb2d556af657428296f36eabff750ff4eed78974185bc466249",
       "kind": "structure",
       "label": "wizarding_world/v2/wz-v2-qd-tower-amber",
       "width": 48,
       "height": 96
     },
     {
-      "pixelSha256": "32ccccd65ed9aed0d694d1c0d88f33640352fe8e9c9b8bb10d5594790d10b68b",
+      "pixelSha256": "c6e9807f5f41dc7a5cd3de7ff00f09fdf0eea4c609100cf53522981fcff7fc90",
       "kind": "front_prop",
       "label": "wizarding_world/v2/wz-v2-qd-goal-hoops",
       "width": 80,
@@ -305,7 +165,7 @@
       "height": 32
     },
     {
-      "pixelSha256": "0840163bf956c0727ebb52d02caf559254512f19fea8921c4206eea2293b4c4f",
+      "pixelSha256": "f5ee1654dc23954ad0076aa66ce53441d4d8b61a0bd03c6abb975d8cb8fc3ff9",
       "kind": "structure",
       "label": "wizarding_world/v2/wz-v2-prop-courtyard-fountain",
       "width": 64,
@@ -354,21 +214,21 @@
       "height": 32
     },
     {
-      "pixelSha256": "1599c44736f2a856085e0ec4e5fcf849f1d6d7970d10b0fa50b5db964218bfc9",
+      "pixelSha256": "93d3ec96ad7ed1277862971eb78e6b6bc4b54fd2a1c4122e60c2bd7914c2321c",
       "kind": "organic",
       "label": "wizarding_world/v2/wz-v2-nat-whomping-willow",
       "width": 64,
       "height": 64
     },
     {
-      "pixelSha256": "e980a968f79a420a433ea6a9e806208a8c5237ec5396de6ec77da3d3e891f4ac",
+      "pixelSha256": "420b813d718d383cab82c05237a401b33dbd2971dfb2c40e7724f7147cb6c69e",
       "kind": "organic",
       "label": "wizarding_world/v2/wz-v2-nat-forbidden-pine",
       "width": 48,
       "height": 64
     },
     {
-      "pixelSha256": "b1da24107d2976091a60399679e1fbdb970d498c0f639df2039a41dec10b7ac3",
+      "pixelSha256": "fe1428aa681c919b352cf0fc1b7683a6606e7b0078f62849cca0582d54473b54",
       "kind": "front_prop",
       "label": "wizarding_world/v2/wz-v2-nat-pumpkin-patch",
       "width": 48,
@@ -452,7 +312,7 @@
       "height": 32
     },
     {
-      "pixelSha256": "786224034d8e8e47a543ab71f904241fe7cb3d59aa627f8dc18a66af73b0bf71",
+      "pixelSha256": "af1832647f7e30698cdbfb113990759514ffd6d8379259e2efe942bfc7f03f13",
       "kind": "structure",
       "label": "wizarding_world/v2/wz-v2-in-door-gothic",
       "width": 16,
@@ -522,7 +382,7 @@
       "height": 32
     },
     {
-      "pixelSha256": "6d8061c7c396b9dbbde72924908e4797c34cad0630e13b9fa2670bf10130b6c0",
+      "pixelSha256": "2b1ad7a5f5ed864d672a19985690124dbd1a61fcd7e6acf5de7106aeaf9e86d0",
       "kind": "low_furniture",
       "label": "wizarding_world/v2/wz-v2-in-infirmary-bed",
       "width": 32,
@@ -571,14 +431,14 @@
       "height": 48
     },
     {
-      "pixelSha256": "15a3159b2dec94c38ed576fc70916348316e6b03eb5574dc284a2eb2e9b6a752",
+      "pixelSha256": "8f284ef516f96a284c9d3e814a1f4432de44beabed0f254faa845935dadf6fd0",
       "kind": "tall_furniture",
       "label": "wizarding_world/v2/wz-v2-in-candy-shelves",
       "width": 48,
       "height": 48
     },
     {
-      "pixelSha256": "c7492cf2b1dccae736e13c4eaa0d53759dfe6ccd6f04666490ca14dce87c4a3e",
+      "pixelSha256": "5ab7b72e6fb66bc12b59fe57e10fbeef5459e8203bba7ba05495e558f50fbdea",
       "kind": "low_furniture",
       "label": "wizarding_world/v2/wz-v2-in-candy-table",
       "width": 48,
@@ -597,6 +457,146 @@
       "label": "wizarding_world/v2/wz-v2-in-tavern-booth",
       "width": 48,
       "height": 32
+    },
+    {
+      "pixelSha256": "db47c13e54259e7f3bf3404665cb125d0905fb00cc914a40be714aa3c4d0078a",
+      "kind": "terrain",
+      "label": "wizarding_world/v2/wz-v2-ter-highland-grass-a",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "3ade7a2289018cb1c818da30e90b341633c7f35f637d4143b42d78b6bc763a03",
+      "kind": "terrain",
+      "label": "wizarding_world/v2/wz-v2-ter-highland-grass-b",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "f6c7ea7d02a6dfc2ab0d69b57aa3682c17ecbc80f52a31067b94fd808f153dd1",
+      "kind": "terrain",
+      "label": "wizarding_world/v2/wz-v2-ter-highland-grass-c",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "171126160b9add2419f522a1cd4a5abb8b6ab277061f34dcb87d5bab4145070b",
+      "kind": "terrain",
+      "label": "wizarding_world/v2/wz-v2-ter-highland-grass-d",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "5f20fd554b54ed775a879cb3bfbeb40fee6556bedce4a4aca1db0a66a0cfc3d4",
+      "kind": "terrain",
+      "label": "wizarding_world/v2/wz-v2-ter-castle-courtyard-a",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "8674de1b2407c7ff7a73d802633da243a6a14582c2cd0325b42d13c84bef8d11",
+      "kind": "terrain",
+      "label": "wizarding_world/v2/wz-v2-ter-castle-courtyard-b",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c84acc36706ae3465bc3777665c51b20935a0487e25b3729a665a5fb3f1600bd",
+      "kind": "terrain",
+      "label": "wizarding_world/v2/wz-v2-ter-castle-courtyard-c",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "818e8ed6662c69b4ab50dde621477f33b59025da1150709b15f73b4a4777c46b",
+      "kind": "terrain",
+      "label": "wizarding_world/v2/wz-v2-ter-castle-courtyard-d",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "112887ff7dcdd961fde50a006ef937a3d7f285ff3f2ffe6d76242c3067de82f0",
+      "kind": "terrain",
+      "label": "wizarding_world/v2/wz-v2-ter-snow-cobble-a",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "85377ad96bea3fc8e46d6280c91b11918c1887c1a2689058cfb650ff17b4bd61",
+      "kind": "terrain",
+      "label": "wizarding_world/v2/wz-v2-ter-snow-cobble-b",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "469a4f1f4940ef3d933f93d4528be48e0c9432cd49174f2c789a059bbf82af70",
+      "kind": "terrain",
+      "label": "wizarding_world/v2/wz-v2-ter-snow-cobble-c",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "b2c151e6a164ac8fbc9142530ff1dbecab19f9fd8bba56d795ebcdbacdfe0ac9",
+      "kind": "terrain",
+      "label": "wizarding_world/v2/wz-v2-ter-snow-cobble-d",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "aecee64643cac9963d29e6b11eed5dad23fe7c33b97cf4ca95c74fe9632839d2",
+      "kind": "terrain",
+      "label": "wizarding_world/v2/wz-v2-ter-quidditch-turf-a",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "f7e853c8a86486b73781aad914219d4fe41a445be1fdd7e3a41b06a83d33e429",
+      "kind": "terrain",
+      "label": "wizarding_world/v2/wz-v2-ter-quidditch-turf-b",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "91e9334717b9f812e0c53d5600b2a1c987ad369e86807644aeb8824089f60976",
+      "kind": "terrain",
+      "label": "wizarding_world/v2/wz-v2-ter-quidditch-turf-c",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "d091ae9335adf9292d3d1d0fd4942686d0da248f7555e266019bc81ec7735d12",
+      "kind": "terrain",
+      "label": "wizarding_world/v2/wz-v2-ter-quidditch-turf-d",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "328fcc74be21a52cf5be7ac20333a0fe219a2ad415004ffcf4d0b37cb6a2887e",
+      "kind": "terrain",
+      "label": "wizarding_world/v2/wz-v2-ter-black-lake-a",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "cef6ffe3912d133cf5c23dee6a3f41a25d2e4ae6c0d7ed8f05003da0450e7850",
+      "kind": "terrain",
+      "label": "wizarding_world/v2/wz-v2-ter-black-lake-b",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "5a564895421ec31c899bd0ff50f194f6518dcdfc15f0d6176ba1fa3bd5d9ef4d",
+      "kind": "terrain",
+      "label": "wizarding_world/v2/wz-v2-ter-black-lake-c",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "6b0696e836e3836c3e4e8c06d838fabe7e2d9b03f3dedd536977eb18edc69c83",
+      "kind": "terrain",
+      "label": "wizarding_world/v2/wz-v2-ter-black-lake-d",
+      "width": 16,
+      "height": 16
     }
   ]
 }
