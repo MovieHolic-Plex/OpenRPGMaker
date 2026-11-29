@@ -955,6 +955,9 @@ describe("상태 자료집 카드", () => {
     expect(detail?.textContent).toContain("행동 불가");
     expect(detail?.textContent).toContain("부활로 풀림");
     expect(findByTestId(host as unknown as FakeElement, "db-state-gen1-major-status")).toBeNull();
+    const before = store.getCurrent().database.states.length;
+    findByTestId(host as unknown as FakeElement, "db-duplicate-record")?.click();
+    expect(store.getCurrent().database.states).toHaveLength(before);
   });
 
   it("선택한 상태의 편집 화면이 효과 칩으로 시작한다", () => {
@@ -979,7 +982,7 @@ describe("상태 자료집 카드", () => {
     const stun = starter.database.states.find((state) => state.id === "state_stun");
     if (!confusion || !stun) throw new Error("missing starter states");
     expect(stateBehavior(confusion).forcedAction).toBe("attackRandom");
-    expect(stateBehavior(confusion).maxTurns).toBe(3);
+    expect(stateBehavior(confusion).maxTurns).toBe(4);
     expect(stateBehavior(stun).restrictsAction).toBe(true);
     const custom = createBlankProject();
     custom.database.states = [{ id: "state_custom", name: "고유" }];

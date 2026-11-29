@@ -153,6 +153,7 @@ export function renderRecordTab(host: HTMLElement, collection: DatabaseCollectio
     statesBuiltinOpen = false;
     setSelectedRecordId(collection, id);
     syncDeleteControl(collection);
+    syncStateDuplicateControl(listPane);
     markActiveRow(listEl, id);
     setKnockoutPressed(listPane, false);
     renderDetail(id);
@@ -240,6 +241,7 @@ export function renderRecordTab(host: HTMLElement, collection: DatabaseCollectio
       ...(collection === "states" ? [knockoutCard(() => {
         statesBuiltinOpen = true;
         syncDeleteControl(collection);
+        syncStateDuplicateControl(listPane);
         markActiveRow(listEl, "");
         setKnockoutPressed(listPane, true);
         detailPane.replaceChildren(phoneBack, knockoutDetail());
@@ -269,6 +271,19 @@ export function renderRecordTab(host: HTMLElement, collection: DatabaseCollectio
 // 활성 레코드 행/카드만 갱신한다(다른 행/카드는 그대로 두어 스크롤/포커스 유지).
 // 갤러리 카드(.db-gallery-card)와 리스트 행(.db-list-row)을 함께 다룬다. fake DOM 의
 // 단일 클래스 셀렉터 한계 때문에 콤마 셀렉터 대신 별도 query 로 합친다.
+function syncStateDuplicateControl(root: ParentNode | undefined): void {
+  const button = root?.querySelector?.("[data-testid='db-duplicate-record']");
+  if (!button || !("setAttribute" in button)) return;
+  const node = button as HTMLElement;
+  if (statesBuiltinOpen) {
+    node.setAttribute("aria-disabled", "true");
+    node.setAttribute("aria-label", "전투불능은 복제할 수 없습니다");
+  } else {
+    node.removeAttribute("aria-disabled");
+    node.removeAttribute("aria-label");
+  }
+}
+
 function setKnockoutPressed(listPane: HTMLElement | undefined, pressed: boolean): void {
   const card = listPane?.querySelector("[data-testid='db-state-builtin-death']");
   if (!card || !("classList" in card)) return;
@@ -359,6 +374,7 @@ function toolbar(collection: DatabaseCollection, rerender: () => void): HTMLElem
         dataset: { testid: "db-duplicate-record" },
         on: {
           click: () => {
+            if (collection === "states" && statesBuiltinOpen) return;
             const selected = selectedRecordIdForSession(collection);
             if (!selected) return;
             setSelectedRecordId(collection, duplicateDatabaseRecord(collection, selected), { reveal: true });

@@ -160,8 +160,9 @@ export function defaultStateRecords(): StateRecord[] {
     // ── 기믹 상태(2차 로스터 기믹 명시화, 2026-09-29). 크로노 트리거·FF6·FFT 의 시간·방어막·약점 만들기 ──
     // 암흑: 통상 공격 명중 절반(연막·먹물).
     { id: "state_blind", name: "암흑", battleAura: "dark-fog", restriction: "없음", removalCondition: "전투 종료", accuracyModifier: 50, recoverNaturallyFromTurn: 3, recoverNaturallyChance: 30, runtimeEffects: { removeOnBattleEnd: true } },
-    // 혼란: 일반 전투는 무작위 상대를 통상 공격(3턴). 몬스터 대치(gen1)는 volatileStatus 로 자해 판정을 쓴다.
-    { id: "state_confusion", name: "혼란", battleAura: "berserk-pulse", restriction: "없음", removalCondition: "전투 종료", volatileStatus: "confusion", recoverNaturallyFromTurn: 3, recoverNaturallyChance: 40, runtimeEffects: { forcedAction: "attackRandom", maxTurns: 3, removeOnBattleEnd: true } },
+    // 혼란: 업킵이 행동보다 먼저라 maxTurns 4 가 강제 공격을 세 번 남긴다. 자연 회복은 그 뒤에만 굴린다.
+    // 몬스터 대치(gen1)는 volatileStatus 로 자해 판정을 쓴다.
+    { id: "state_confusion", name: "혼란", battleAura: "berserk-pulse", restriction: "없음", removalCondition: "전투 종료", volatileStatus: "confusion", recoverNaturallyFromTurn: 5, recoverNaturallyChance: 40, runtimeEffects: { forcedAction: "attackRandom", maxTurns: 4, removeOnBattleEnd: true } },
     // 스톱: 게이지가 멈추고 행동 불가. 짧게(2턴부터 50%) 풀린다.
     { id: "state_stop", name: "스톱", battleAura: "freeze-grey", restriction: "행동 불가", removalCondition: "턴 경과", recoverNaturallyFromTurn: 2, recoverNaturallyChance: 50, runtimeEffects: { freezesGauge: true, restrictsAction: true, removeOnBattleEnd: true } },
     // 프로텍트: 공격력 계열 피해를 ⅔ 로(방어 배율 1.5).

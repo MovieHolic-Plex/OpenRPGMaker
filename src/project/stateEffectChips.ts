@@ -46,6 +46,9 @@ export function stateEffectChips(record: StateRecord, limit = 3): StateEffectChi
     pushChip(effects, `명중 ${formatNumber(record.accuracyModifier)}%`, record.accuracyModifier < 100 ? "harm" : "buff");
   }
   if (behavior.evasionChance > 0) pushChip(effects, `회피 ${formatNumber(behavior.evasionChance)}%`, "buff");
+  if (behavior.counterChance > 0) pushChip(effects, `반격 ${formatNumber(behavior.counterChance)}%`, "buff");
+  if (behavior.cover) pushChip(effects, "대신 맞음", "buff");
+  if (behavior.reraisePercent > 0) pushChip(effects, `쓰러지면 HP ${formatNumber(behavior.reraisePercent)}%`, "buff");
   if (behavior.reflect) pushChip(effects, "마법 반사", "buff");
   if (behavior.taunt) pushChip(effects, "도발", "neutral");
   if (behavior.doomTurns > 0) pushChip(effects, `${behavior.doomTurns}턴 뒤 전투불능`, "harm");
@@ -54,9 +57,11 @@ export function stateEffectChips(record: StateRecord, limit = 3): StateEffectChi
   if (behavior.magicDefenseMultiplier !== 1) pushChip(effects, `마법 방어 ×${formatNumber(behavior.magicDefenseMultiplier)}`, "buff");
 
   if (behavior.maxTurns > 0) pushChip(times, `${behavior.maxTurns}턴`, "time");
-  else if (behavior.recoverNaturallyFromTurn > 0 && behavior.recoverNaturallyChance >= 100 && behavior.restrictsAction) {
-    // 다음 차례 업킵 전에는 행동을 막고, 그 다음 차례에 반드시 풀린다 — 기절 1회.
+  else if (behavior.recoverNaturallyFromTurn === 2 && behavior.recoverNaturallyChance >= 100 && behavior.restrictsAction) {
+    // 2턴째 업킵에서 반드시 풀린다. 게이지 전투에서는 그 전에 행동을 한 번 막는다.
     pushChip(times, "1회", "time");
+  } else if (behavior.recoverNaturallyFromTurn > 0 && behavior.recoverNaturallyChance >= 100 && behavior.restrictsAction) {
+    pushChip(times, `${behavior.recoverNaturallyFromTurn}턴째 풀림`, "time");
   } else if (behavior.recoverNaturallyFromTurn > 0 && behavior.recoverNaturallyChance > 0) {
     pushChip(times, `${behavior.recoverNaturallyFromTurn}턴~`, "time");
   }

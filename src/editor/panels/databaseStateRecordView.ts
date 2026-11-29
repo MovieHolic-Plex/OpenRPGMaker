@@ -44,7 +44,8 @@ export function renderStateRecordForm(form: HTMLElement, state: StateRecord, onR
   const paintChips = (): void => {
     const current = store.getCurrent().database.states.find((entry) => entry.id === state.id) ?? state;
     chipHost.replaceChildren(...stateEffectChipNodes(current, 6));
-    const listed = chipHost.ownerDocument?.querySelector(`[data-testid="db-state-chips-${state.id}"]`);
+    const listed = [...(chipHost.ownerDocument?.querySelectorAll(".db-state-chip-row") ?? [])]
+      .find((node) => (node as HTMLElement).dataset?.testid === `db-state-chips-${state.id}`);
     if (listed) listed.replaceChildren(...stateEffectChipNodes(current, 2));
   };
   const update = (patch: Partial<StateRecord>): void => {
