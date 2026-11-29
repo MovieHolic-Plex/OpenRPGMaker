@@ -45,8 +45,11 @@ NATIVE_CHARS = [  # 데모가 쓴 승인 native 걷기 시트(72×128, 행 위·
 class Pins:
     def __init__(self, path, reserved_path=None):
         prev = json.load(open(path, encoding='utf-8')) if os.path.exists(path) else {}
-        res_doc = json.load(open(reserved_path, encoding='utf-8')) if (reserved_path and os.path.exists(reserved_path)) else {}
-        self.reserved = set((res_doc.get('cells') or {}).values())
+        rpaths = (reserved_path if isinstance(reserved_path, (list, tuple)) else [reserved_path]) if reserved_path else []
+        self.reserved = set()
+        for rp in rpaths:
+            if rp and os.path.exists(rp):
+                self.reserved |= set((json.load(open(rp, encoding='utf-8')).get('cells') or {}).values())
         self.map = dict(prev.get('cells', {})); self.strips = dict(prev.get('strips', {}))
         used = list(self.map.values()) + [b + n - 1 for b, n in self.strips.values()]
         self.next_id = max(used) + 1 if used else 1        # 0 번은 빈 칸으로 남긴다
@@ -112,7 +115,8 @@ def bake(dry=False, take_all=False):
     regs, load_errs = loader.load_all(quiet=True)
     pieces, autos, chars, rejected = adopted(regs, take_all)
     p7_own = os.path.join(ROOT, 'tiledata', 'fantasy-ogv2-phase7', 'baked-wizarding.json')
-    pins = Pins(P['pins'], reserved_path=p7_own)
+    v2_own = os.path.join(wzlib.TD, 'v2-pins.json')
+    pins = Pins(P['pins'], reserved_path=[p7_own, v2_own])
     img, info = {}, {}              # tid → Image, tid → dict(pc,label,desc,role,tags,rep)
     dedupe = {}                     # (bytes, pc) → tid
     strips = []
@@ -317,19 +321,25 @@ def bake(dry=False, take_all=False):
     # 파일에서 다시 읽어 한 번 더
     d2 = json.load(open(P['tileset'], encoding='utf-8')); s2 = Image.open(P['png']).convert('RGBA')
     rep['reassembly_from_files'] = sum(1 for k in d2['structureKits'] if not BL.same_image(BL.reassemble(k, s2, TPR), expected[k['id']]))
-    # object-gen-v2 Phase 7 마법학교 건물·실내 15종(wizardingRoomSpec.json 포함) 자동 재적용 후 최종 수치를 보고서에 기록
+    # object-gen-v2 Phase 7 마법학교 15종 + v2 전면 리뉴얼 64종(wizardingRoomSpec.json·wizardingRoomTemplates.json 포함) 자동 재적용
+    v2_path = os.path.join(HERE, 'bake_wz_v2.py')
     if (not take_all) and os.path.exists(p7_path):
         import importlib.util
         spec_p7 = importlib.util.spec_from_file_location('bake_ogv2_phase7', p7_path)
         mod_p7 = importlib.util.module_from_spec(spec_p7)
         spec_p7.loader.exec_module(mod_p7)
         p7_res = mod_p7.bake_theme('wizarding_world', dry=False)
+        rep['ogv2_phase7'] = p7_res
+        if os.path.exists(v2_path):
+            spec_v2 = importlib.util.spec_from_file_location('bake_wz_v2', v2_path)
+            mod_v2 = importlib.util.module_from_spec(spec_v2)
+            spec_v2.loader.exec_module(mod_v2)
+            rep['ogv2_v2'] = mod_v2.bake_v2(dry=False)
         d_final = json.load(open(P['tileset'], encoding='utf-8'))
         rs_final = json.load(open(P['roomspec'], encoding='utf-8'))
         fc = d_final['count']
-        rep['ogv2_phase7'] = p7_res
         rep['tiles'].update(count=fc, rows=math.ceil(fc / TPR), sheetPx=[TPR * 16, math.ceil(fc / TPR) * 16], kits=len(d_final['structureKits']))
-        rep['roomkit']['objects'] = len(rs_final.get('objects', {}))
+        rep['roomkit'] = dict(floors=len(rs_final.get('floors', {})), walls=len(rs_final.get('walls', {})), objects=len(rs_final.get('objects', {})))
     wr(P['report'], rep, indent=1)
     return out
 

@@ -99,14 +99,15 @@ function layerSignature(t: Pick<TilesetDef, "priority" | "passability" | "tileMe
  * 그때는 칸 수나 층 표도 함께 바뀌는 굽기 규약이다.
  */
 function shapeSignature(t: Pick<TilesetDef, "priority" | "passability" | "tileMeta" | "tileGroups" | "autotileGroups" | "animationStrips" | "structureKits">): string {
+  const ownedGroups = (t.tileGroups ?? []).filter((group) => group.id.startsWith("wz:") || isOwned(group.id));
   const ownedAutotiles = (t.autotileGroups ?? []).filter((group) => isOwned(group.id)).length;
   const ownedKits = (t.structureKits ?? []).filter((kit) => isOwned(kit.id)).length;
   // 그룹 층(`defaultLayer`·`layerHome`)도 센다 — 칸 층 표가 같아도 굽기 규칙이 그룹 선언을 바로잡으면(2026-10-04 층 정정 13그룹) 기존 사본이 갱신돼야 한다.
-  const groupLayers = (t.tileGroups ?? []).map((group) => {
+  const groupLayers = ownedGroups.map((group) => {
     const g = group as { defaultLayer?: string; layerHome?: string };
     return `${(g.defaultLayer ?? "-")[0]}${(g.layerHome ?? "-")[0]}`;
   }).join("");
-  return `${layerSignature(t)}|${t.tileGroups?.length ?? 0}|${groupLayers}|${ownedAutotiles}|${t.animationStrips?.length ?? 0}|${ownedKits}`;
+  return `${layerSignature(t)}|${ownedGroups.length}|${groupLayers}|${ownedAutotiles}|${t.animationStrips?.length ?? 0}|${ownedKits}`;
 }
 let bundledShape: string | undefined;
 function bundleShape(): string {
@@ -141,11 +142,13 @@ export function ensureWizardingWorldTileset(tileset: TilesetDef, project?: Reloc
     if (tileset.count > sheet.count) return changed;
     if (tileset.count === sheet.count && shapeSignature(tileset) === bundleShape()) return changed;
     const fresh = createWizardingWorldTileset();
+    const authoredGroups = (tileset.tileGroups ?? []).filter((group) => !group.id.startsWith("wz:") && !isOwned(group.id));
     const authoredKits = (tileset.structureKits ?? []).filter((kit) => !isOwned(kit.id));
     const authoredAutotiles = (tileset.autotileGroups ?? []).filter((group) => !isOwned(group.id));
-    for (const key of ["count", "passability", "priority", "terrain", "tileMeta", "tileGroups", "animationStrips"] as const) {
+    for (const key of ["count", "passability", "priority", "terrain", "tileMeta", "animationStrips"] as const) {
       (tileset as unknown as Record<string, unknown>)[key] = fresh[key];
     }
+    tileset.tileGroups = [...(fresh.tileGroups ?? []), ...authoredGroups];
     tileset.autotileGroups = [...(fresh.autotileGroups ?? []), ...authoredAutotiles];
     tileset.structureKits = [...(fresh.structureKits ?? []), ...authoredKits];
     return true;
