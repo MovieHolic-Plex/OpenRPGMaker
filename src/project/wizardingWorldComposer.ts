@@ -1,5 +1,6 @@
-// 마법 학교 · 호그스미드 (wizarding_world v2) 결정론 야외 작곡기 — Carbon Medium 1-pass 키트 기반 6대 야외 스타일.
-import type { StructureKitDef, TilesetDef } from "./types";
+// 마법 학교 · 호그스미드 (wizarding_world v3) 결정론 야외 작곡기 —
+// Carbon Medium 4x4(64px) 저대비 토로이달 심리스 바닥 + 47-모양 256-마스크 블롭 오토타일 + 6대 야외 스타일.
+import type { AutotileGroup, StructureKitDef, TilesetDef } from "./types";
 
 export const WIZARDING_OUTDOOR_STYLES = [
   "castle_courtyard",
@@ -61,23 +62,48 @@ export interface WizardingResult {
   readonly props: { readonly kit: string; readonly x: number; readonly y: number }[];
 }
 
+export interface WizardingAutotilePalette {
+  readonly variantMap: Readonly<Record<string, number>>;
+  readonly bodies16?: readonly number[];
+}
+
 export interface WizardingPalette {
   readonly ground: Readonly<Record<string, number>>;
+  readonly base4x4?: Readonly<Record<string, readonly number[]>>;
+  readonly autotiles?: Readonly<Record<string, WizardingAutotilePalette>>;
   readonly kit: (id: string) => StructureKitDef | undefined;
 }
 
-export function wizardingPaletteFromTileset(ts: Pick<TilesetDef, "tileGroups" | "structureKits">): WizardingPalette {
+export function wizardingPaletteFromTileset(
+  ts: Pick<TilesetDef, "tileGroups" | "structureKits"> & { readonly autotileGroups?: readonly AutotileGroup[] },
+): WizardingPalette {
   const ground: Record<string, number> = {};
+  const base4x4: Record<string, readonly number[]> = {};
   for (const g of ts.tileGroups ?? []) {
-    if ((g.role === "terrain" || g.role === "water") && g.tileIds.length >= 1 && g.id.startsWith("wz:wz-v2-ter-")) {
-      ground[g.id.slice(3)] = g.tileIds[0]!;
+    if ((g.role === "terrain" || g.role === "water") && g.tileIds.length >= 1) {
+      if (g.id.startsWith("wz:wz-v2-ter-")) {
+        ground[g.id.slice(3)] = g.tileIds[0]!;
+      } else if (g.id.startsWith("wz:wz-v3-ter-") && g.tileIds.length === 16) {
+        base4x4[g.id.slice(3)] = g.tileIds;
+        ground[`${g.id.slice(3)}-a`] = g.tileIds[0]!;
+      }
+    }
+  }
+  const autotiles: Record<string, WizardingAutotilePalette> = {};
+  for (const ag of ts.autotileGroups ?? []) {
+    if (ag.id.startsWith("wz-v3-at-")) {
+      const b16 = ag.interiorVariants?.[0];
+      autotiles[ag.id] = {
+        variantMap: ag.variantMap,
+        ...(b16 && b16.length === 16 ? { bodies16: b16 } : {}),
+      };
     }
   }
   const kits = new Map<string, StructureKitDef>();
   for (const k of ts.structureKits ?? []) {
     kits.set(k.id, k);
   }
-  return { ground, kit: (id) => kits.get(id) };
+  return { ground, base4x4, autotiles, kit: (id) => kits.get(id) };
 }
 
 function mulberry(seed: number): () => number {
@@ -96,13 +122,34 @@ function hashCell(x: number, y: number, seed: number): number {
   return (h ^ (h >>> 16)) >>> 0;
 }
 
-type Use = "grass" | "stone" | "snow" | "turf" | "water" | "building" | "prop" | "wall" | "bridge";
+type GroundMat = "grass" | "snowfield" | "stone" | "snow" | "dirt" | "turf" | "water";
+type Use = GroundMat | "building" | "prop" | "wall" | "bridge";
+
+function canonMask8(m: number): number {
+  const n = m & 1, e = m & 2, s = m & 4, w = m & 8;
+  let out = m & 15;
+  if (n && e) out |= m & 16;
+  if (s && e) out |= m & 32;
+  if (s && w) out |= m & 64;
+  if (n && w) out |= m & 128;
+  return out;
+}
+
+const AT_ID_OF: Readonly<Record<Exclude<GroundMat, "grass" | "snowfield">, string>> = {
+  water: "wz-v3-at-black-lake",
+  stone: "wz-v3-at-flagstone-road",
+  snow: "wz-v3-at-snow-cobble",
+  dirt: "wz-v3-at-forest-dirt",
+  turf: "wz-v3-at-quidditch-turf",
+};
 
 class Board {
   readonly W: number;
   readonly H: number;
   readonly lower: number[];
   readonly upper: number[];
+  readonly groundMat: GroundMat[];
+  readonly fixedLower: boolean[];
   readonly use: Use[];
   readonly reserved: boolean[];
   readonly buildings: WizardingPlacedBuilding[] = [];
@@ -114,52 +161,71 @@ class Board {
     readonly pal: WizardingPalette,
     readonly rng: () => number,
     readonly seed: number,
+    readonly baseMat: "grass" | "snowfield" = "grass",
   ) {
     this.W = w;
     this.H = h;
     this.lower = new Array<number>(w * h).fill(0);
     this.upper = new Array<number>(w * h).fill(-1);
-    this.use = new Array<Use>(w * h).fill("grass");
+    this.groundMat = new Array<GroundMat>(w * h).fill(baseMat);
+    this.fixedLower = new Array<boolean>(w * h).fill(false);
+    this.use = new Array<Use>(w * h).fill(baseMat);
     this.reserved = new Array<boolean>(w * h).fill(false);
-    for (let y = 0; y < h; y++) {
-      for (let x = 0; x < w; x++) {
-        this.lower[y * w + x] = this.terrainTile("wz-v2-ter-highland-grass", x, y);
-      }
-    }
   }
 
   inBounds(x: number, y: number): boolean {
     return x >= 0 && y >= 0 && x < this.W && y < this.H;
   }
 
-  terrainTile(prefix: string, x: number, y: number): number {
+  private fallbackTile(mat: GroundMat, x: number, y: number): number {
     const sfx = (["a", "b", "c", "d"] as const)[hashCell(x, y, this.seed) % 4]!;
+    const v2Prefix =
+      mat === "stone" ? "wz-v2-ter-castle-courtyard"
+      : mat === "snow" || mat === "snowfield" ? "wz-v2-ter-snow-cobble"
+      : mat === "turf" ? "wz-v2-ter-quidditch-turf"
+      : mat === "water" ? "wz-v2-ter-black-lake"
+      : "wz-v2-ter-highland-grass";
     return (
-      this.pal.ground[`${prefix}-${sfx}`]
-      ?? this.pal.ground[`${prefix}-a`]
+      this.pal.ground[`${v2Prefix}-${sfx}`]
+      ?? this.pal.ground[`${v2Prefix}-a`]
       ?? this.pal.ground["wz-v2-ter-highland-grass-a"]
       ?? 1
     );
   }
 
-  paintCell(x: number, y: number, kind: "grass" | "stone" | "snow" | "turf" | "water"): void {
-    if (!this.inBounds(x, y)) return;
-    const i = y * this.W + x;
-    if (this.use[i] === "building" || this.use[i] === "prop" || this.use[i] === "wall" || this.use[i] === "bridge") return;
-    const prefix =
-      kind === "stone" ? "wz-v2-ter-castle-courtyard"
-      : kind === "snow" ? "wz-v2-ter-snow-cobble"
-      : kind === "turf" ? "wz-v2-ter-quidditch-turf"
-      : kind === "water" ? "wz-v2-ter-black-lake"
-      : "wz-v2-ter-highland-grass";
-    this.lower[i] = this.terrainTile(prefix, x, y);
-    this.use[i] = kind;
+  private baseGroundTile(mat: "grass" | "snowfield", x: number, y: number): number {
+    const key = mat === "snowfield" ? "wz-v3-ter-snowfield" : "wz-v3-ter-highland-grass";
+    const grid = this.pal.base4x4?.[key];
+    if (grid && grid.length === 16) {
+      return grid[(y % 4) * 4 + (x % 4)]!;
+    }
+    return this.fallbackTile(mat, x, y);
   }
 
-  paint(r: WizardingRect, kind: "grass" | "stone" | "snow" | "turf" | "water"): void {
+  paintCell(x: number, y: number, kind: GroundMat): void {
+    if (!this.inBounds(x, y)) return;
+    const i = y * this.W + x;
+    this.groundMat[i] = kind;
+    if (this.use[i] !== "building" && this.use[i] !== "prop" && this.use[i] !== "wall" && this.use[i] !== "bridge") {
+      this.use[i] = kind;
+    }
+  }
+
+  paint(r: WizardingRect, kind: GroundMat): void {
     for (let y = r.y; y < r.y + r.h; y++) {
       for (let x = r.x; x < r.x + r.w; x++) {
         this.paintCell(x, y, kind);
+      }
+    }
+  }
+
+  paintRounded(r: WizardingRect, kind: GroundMat, cornerCut = 2): void {
+    for (let dy = 0; dy < r.h; dy++) {
+      const distY = Math.min(dy, r.h - 1 - dy);
+      for (let dx = 0; dx < r.w; dx++) {
+        const distX = Math.min(dx, r.w - 1 - dx);
+        if (distX + distY < cornerCut) continue;
+        this.paintCell(r.x + dx, r.y + dy, kind);
       }
     }
   }
@@ -172,7 +238,7 @@ class Board {
     }
   }
 
-  roadLine(x0: number, y0: number, x1: number, y1: number, width: number, mat: "stone" | "snow" | "turf" = "stone"): void {
+  roadLine(x0: number, y0: number, x1: number, y1: number, width: number, mat: GroundMat = "stone"): void {
     const half = Math.floor(width / 2);
     if (x0 === x1) {
       const ya = Math.min(y0, y1), yb = Math.max(y0, y1);
@@ -213,7 +279,10 @@ class Board {
         const idx = Y * this.W + X;
         const lo = row.tiles[dx] ?? -1;
         const up = row.upperTiles?.[dx] ?? -1;
-        if (lo >= 0) this.lower[idx] = lo;
+        if (lo >= 0) {
+          this.lower[idx] = lo;
+          this.fixedLower[idx] = true;
+        }
         if (up >= 0) this.upper[idx] = up;
         if (lo >= 0 || up >= 0) this.use[idx] = mark;
       }
@@ -221,11 +290,17 @@ class Board {
     return kit;
   }
 
-  placeBuilding(kitId: string, x: number, y: number, roadY?: number, roadMat: "stone" | "snow" = "stone"): WizardingPlacedBuilding | undefined {
+  placeBuilding(
+    kitId: string,
+    x: number,
+    y: number,
+    roadY?: number,
+    roadMat: GroundMat = "stone",
+  ): WizardingPlacedBuilding | undefined {
     const kit = this.pal.kit(kitId);
     if (!kit) return undefined;
     const r: WizardingRect = { x, y, w: kit.width, h: kit.height };
-    if (!this.canPlace(r, 1, ["grass", "stone", "snow", "turf"])) return undefined;
+    if (!this.canPlace(r, 1, ["grass", "snowfield", "stone", "snow", "dirt", "turf"])) return undefined;
     const ent = (kit.parts ?? []).find((p) => p.kind === "entrance");
     const dxs = ent
       ? Array.from({ length: ent.w ?? 1 }, (_, k) => ent.dx + k)
@@ -251,7 +326,13 @@ class Board {
     return placed;
   }
 
-  placeProp(kitId: string, x: number, y: number, allow: readonly Use[] = ["grass", "stone", "snow", "turf"], margin = 1): boolean {
+  placeProp(
+    kitId: string,
+    x: number,
+    y: number,
+    allow: readonly Use[] = ["grass", "snowfield", "stone", "snow", "dirt", "turf"],
+    margin = 1,
+  ): boolean {
     const kit = this.pal.kit(kitId);
     if (!kit) return false;
     if (!this.canPlace({ x, y, w: kit.width, h: kit.height }, margin, allow)) return false;
@@ -267,7 +348,46 @@ class Board {
       if (!kit) continue;
       const x = 1 + Math.floor(this.rng() * (this.W - kit.width - 2));
       const y = 1 + Math.floor(this.rng() * (this.H - kit.height - 2));
-      if (this.placeProp(id, x, y, ["grass"], 1)) count--;
+      if (this.placeProp(id, x, y, ["grass", "snowfield"], 1)) count--;
+    }
+  }
+
+  finalizeGround(): void {
+    for (let y = 0; y < this.H; y++) {
+      for (let x = 0; x < this.W; x++) {
+        const idx = y * this.W + x;
+        if (this.fixedLower[idx]) continue;
+        const mat = this.groundMat[idx]!;
+        if (mat === "grass" || mat === "snowfield") {
+          this.lower[idx] = this.baseGroundTile(mat, x, y);
+          continue;
+        }
+        const atId = AT_ID_OF[mat];
+        const at = this.pal.autotiles?.[atId];
+        if (!at) {
+          this.lower[idx] = this.fallbackTile(mat, x, y);
+          continue;
+        }
+        const sameAt = (nx: number, ny: number): boolean => {
+          if (!this.inBounds(nx, ny)) return true; // edgeConnects: true
+          return this.groundMat[ny * this.W + nx] === mat;
+        };
+        let mask = 0;
+        if (sameAt(x, y - 1)) mask |= 1;
+        if (sameAt(x + 1, y)) mask |= 2;
+        if (sameAt(x, y + 1)) mask |= 4;
+        if (sameAt(x - 1, y)) mask |= 8;
+        if (sameAt(x + 1, y - 1)) mask |= 16;
+        if (sameAt(x + 1, y + 1)) mask |= 32;
+        if (sameAt(x - 1, y + 1)) mask |= 64;
+        if (sameAt(x - 1, y - 1)) mask |= 128;
+        const cm = canonMask8(mask);
+        if (cm === 255 && at.bodies16 && at.bodies16.length === 16) {
+          this.lower[idx] = at.bodies16[(y % 4) * 4 + (x % 4)]!;
+        } else {
+          this.lower[idx] = at.variantMap[String(cm)] ?? at.variantMap["255"] ?? this.fallbackTile(mat, x, y);
+        }
+      }
     }
   }
 }
@@ -276,28 +396,30 @@ export function composeWizardingWorld(spec: WizardingSpec, pal: WizardingPalette
   const { width: W, height: H, style } = spec;
   const seed = spec.seed ?? 1;
   const rng = mulberry(seed * 7919 + 313);
-  const b = new Board(W, H, pal, rng, seed);
+  const baseMat: "grass" | "snowfield" = style === "hogsmeade_village" ? "snowfield" : "grass";
+  const b = new Board(W, H, pal, rng, seed, baseMat);
   const cx = Math.floor(W / 2);
   const cy = Math.floor(H / 2);
 
-  const mainMat: "stone" | "snow" = style === "hogsmeade_village" ? "snow" : "stone";
+  const mainMat: GroundMat =
+    style === "hogsmeade_village" ? "snow"
+    : style === "forbidden_forest" ? "dirt"
+    : "stone";
   const northStop = style === "castle_courtyard" ? 12 : 0;
   b.roadLine(cx, H - 1, cx, northStop, 3, mainMat);
   b.roadLine(0, cy, W - 1, cy, 3, mainMat);
 
   if (style === "castle_courtyard") {
-    // Grand Hogwarts Gothic Courtyard with Great Hall, Clocktower, Astronomy Turret, Conservatory & Fountain
-    b.paint({ x: 9, y: 8, w: W - 18, h: H - 17 }, "stone");
+    // Grand Hogwarts Gothic Courtyard with rounded limestone terrace, Great Hall, Clocktower, Astronomy Turret & Fountain
+    b.paintRounded({ x: 9, y: 8, w: W - 18, h: H - 17 }, "stone", 3);
     b.placeBuilding("wz-v2-bld-great-hall", cx - 4, 2, 13, "stone");
     b.placeBuilding("wz-v2-bld-clocktower", 10, 4, 15, "stone");
     b.placeBuilding("wz-v2-bld-astronomy-tower", W - 15, 4, 15, "stone");
     b.placeBuilding("wz-v2-bld-greenhouse", 10, cy + 3, cy, "stone");
     b.placeBuilding("wz-ogv2-bld-owl-post-tower", W - 15, cy + 3, cy, "stone");
-    // Winged-boar school gatehouse arch centered on south approach (dx=2..3 walkable!)
     const gateY = H - 8;
     b.stampRaw("wz-v2-gate-boar-arch", cx - 3, gateY, "wall");
     b.reserve({ x: cx - 1, y: gateY, w: 2, h: 6 });
-    // Cloister walls framing south courtyard wings
     b.placeProp("wz-v2-wall-cloister-h", 12, H - 9, ["grass", "stone"], 0);
     b.placeProp("wz-v2-wall-cloister-h", W - 16, H - 9, ["grass", "stone"], 0);
     b.placeProp("wz-v2-prop-courtyard-fountain", cx + 3, 14, ["stone"], 1);
@@ -305,12 +427,13 @@ export function composeWizardingWorld(spec: WizardingSpec, pal: WizardingPalette
     b.placeProp("wz-v2-prop-magic-streetlamp", cx + 4, cy + 3, ["stone"], 0);
     b.scatterTrees(["wz-v2-nat-forbidden-pine", "wz-v2-nat-whomping-willow"], 12);
   } else if (style === "hogsmeade_village") {
-    // Snow-Dusted Hogsmeade Wizard Shopping High Street (8 distinct Carbon Medium storefronts!)
+    // Snow-Blanketed Hogsmeade Wizard Shopping High Street (snowfield base + 47-blob snowbank cobble lanes!)
     const northSt = 11;
     const southSt = H - 8;
     const midY = Math.max(northSt + 2, cy - 7);
     b.roadLine(4, northSt, W - 5, northSt, 3, "snow");
     b.roadLine(4, southSt, W - 5, southSt, 3, "snow");
+    b.paintRounded({ x: cx - 5, y: cy - 3, w: 11, h: 7 }, "snow", 2);
     b.placeBuilding("wz-v2-bld-three-broomsticks", 5, 2, northSt, "snow");
     b.placeBuilding("wz-v2-bld-honeydukes", 14, 3, northSt, "snow");
     b.placeBuilding("wz-ogv2-bld-wand-shop", cx + 3, 2, northSt, "snow");
@@ -319,81 +442,89 @@ export function composeWizardingWorld(spec: WizardingSpec, pal: WizardingPalette
     b.placeBuilding("wz-v2-bld-joke-shop", W - 13, midY, cy, "snow");
     b.placeBuilding("wz-ogv2-bld-owl-post-tower", 9, cy + 2, southSt, "snow");
     b.placeBuilding("wz-v2-bld-hagrid-hut", W - 14, cy + 3, southSt, "snow");
-    b.placeProp("wz-v2-prop-thestral-carriage", cx + 4, cy + 4, ["grass", "snow"], 1);
-    b.placeProp("wz-v2-prop-magic-streetlamp", cx - 4, northSt + 2, ["grass", "snow"], 0);
-    b.placeProp("wz-v2-prop-magic-streetlamp", cx + 3, southSt - 4, ["grass", "snow"], 0);
+    b.placeProp("wz-v2-prop-thestral-carriage", cx + 4, cy + 4, ["snowfield", "snow"], 1);
+    b.placeProp("wz-v2-prop-magic-streetlamp", cx - 4, northSt + 2, ["snowfield", "snow"], 0);
+    b.placeProp("wz-v2-prop-magic-streetlamp", cx + 3, southSt - 4, ["snowfield", "snow"], 0);
     b.scatterTrees(["wz-v2-nat-forbidden-pine"], 14);
   } else if (style === "quidditch_pitch") {
-    // True Outdoor Quidditch Pitch: manicured lawn pitch, 4 house spectator towers, twin triple goal hoops & pavilion
+    // Unbroken Rounded-Oval Outdoor Quidditch Pitch framed by stone perimeter track, 4 house towers & triple goal hoops
     const pitchW = W - 20;
     const pitchH = H - 16;
-    b.paint({ x: 9, y: 7, w: pitchW + 2, h: pitchH + 2 }, "stone");
-    b.paint({ x: 10, y: 8, w: pitchW, h: pitchH }, "turf");
-    // Restore cardinal walk crossroad strips cleanly
     b.roadLine(cx, H - 1, cx, 0, 2, "stone");
     b.roadLine(0, cy, W - 1, cy, 2, "stone");
-    // Buildings outside pitch perimeter so indoor rooms (locker/tower) can connect
+    b.paintRounded({ x: 9, y: 7, w: pitchW + 2, h: pitchH + 2 }, "stone", 4);
+    b.paintRounded({ x: 10, y: 8, w: pitchW, h: pitchH }, "turf", 4);
     b.placeBuilding("wz-v2-bld-clocktower", 3, 3, cy, "stone");
     b.placeBuilding("wz-v2-bld-hagrid-hut", W - 8, 4, cy, "stone");
-    // 4 House Spectator Towers around the pitch
     b.placeProp("wz-v2-qd-tower-crimson", 11, 4, ["grass", "stone", "turf"], 0);
     b.placeProp("wz-v2-qd-tower-emerald", W - 14, 4, ["grass", "stone", "turf"], 0);
     b.placeProp("wz-v2-qd-tower-cobalt", 11, cy + 3, ["grass", "stone", "turf"], 0);
     b.placeProp("wz-v2-qd-tower-amber", W - 14, cy + 3, ["grass", "stone", "turf"], 0);
-    // West & East Triple Goal Hoops facing across the pitch
     b.placeProp("wz-v2-qd-goal-hoops", 16, cy - 5, ["turf", "stone"], 1);
     b.placeProp("wz-v2-qd-goal-hoops", W - 21, cy - 5, ["turf", "stone"], 1);
     b.placeProp("wz-v2-qd-trunk-rack", cx + 3, H - 7, ["grass", "stone"], 0);
     b.scatterTrees(["wz-v2-nat-forbidden-pine"], 8);
   } else if (style === "black_lake") {
-    // Scottish Black Lake Shore, Viaduct Bridge, Gothic Boathouse & Lantern Rowboats
-    const lakeX = 16;
-    b.paint({ x: lakeX - 1, y: 0, w: 6, h: cy - 2 }, "water");
-    b.paint({ x: lakeX, y: cy - 2, w: 4, h: 5 }, "water");
-    b.paint({ x: lakeX - 1, y: cy + 3, w: 6, h: H - (cy + 3) }, "water");
-    // Single 4x3 viaduct bridge spanning the 4-cell strait at cy - 1 (walkable deck row y = cy!)
+    // Organic curving Scottish Loch with coves, narrowing cleanly to 4 cells under the Viaduct Bridge!
+    const lakeX = Math.max(13, Math.floor(W * 0.30));
+    for (let y = 0; y < H; y++) {
+      if (y >= cy - 2 && y <= cy + 2) {
+        // Strait for the 4x3 viaduct stone bridge
+        b.paint({ x: lakeX, y, w: 4, h: 1 }, "water");
+      } else {
+        const distFromStrait = y < cy - 2 ? (cy - 2 - y) : (y - (cy + 2));
+        const widen = Math.min(3, Math.floor(distFromStrait / 3));
+        const drift = Math.round(Math.sin((y + seed) * 0.35));
+        const xLeft = Math.max(10, lakeX - widen + Math.min(0, drift));
+        const xRight = Math.min(cx - 2, lakeX + 4 + widen + Math.max(0, drift));
+        b.paint({ x: xLeft, y, w: Math.max(5, xRight - xLeft), h: 1 }, "water");
+      }
+    }
     b.stampRaw("wz-v2-prop-viaduct-bridge", lakeX, cy - 1, "bridge");
     b.reserve({ x: lakeX - 1, y: cy - 1, w: 6, h: 3 });
-    b.paint({ x: cx - 2, y: 8, w: W - cx - 4, h: 10 }, "stone");
+    b.paintRounded({ x: cx - 1, y: 8, w: W - cx - 4, h: 10 }, "stone", 3);
     b.placeBuilding("wz-v2-bld-boathouse", cx + 2, 4, 13, "stone");
     b.placeBuilding("wz-v2-bld-astronomy-tower", W - 12, 4, 15, "stone");
     b.placeBuilding("wz-v2-bld-great-hall", cx + 2, cy + 2, cy, "stone");
-    b.placeBuilding("wz-v2-bld-hagrid-hut", 5, 5, cy, "stone");
-    // Enchanted lantern boats floating on the Black Lake!
+    b.placeBuilding("wz-v2-bld-hagrid-hut", 3, 5, cy, "stone");
     b.placeProp("wz-v2-prop-magic-boat", lakeX, 7, ["water"], 0);
     b.placeProp("wz-v2-prop-magic-boat", lakeX + 1, cy + 6, ["water"], 0);
-    b.placeProp("wz-v2-nat-whomping-willow", 6, cy + 4, ["grass"], 1);
+    b.placeProp("wz-v2-nat-whomping-willow", 3, cy + 4, ["grass"], 1);
     b.scatterTrees(["wz-v2-nat-forbidden-pine"], 12);
   } else if (style === "forbidden_forest") {
-    // Forbidden Forest Edge: Gamekeeper's Hut, Giant Pumpkin Patch, Whomping Willows & Horseless Coaches
+    // Forbidden Forest Edge: Mossy woodland dirt paths (47-blob), Gamekeeper's Hut, Pumpkin Patch & Coaches
     const clearY = 12;
-    b.roadLine(6, clearY, W - 7, clearY, 2, "stone");
-    b.placeBuilding("wz-v2-bld-hagrid-hut", 9, 5, clearY, "stone");
-    b.placeBuilding("wz-v2-bld-greenhouse", cx + 3, 4, clearY, "stone");
-    b.placeBuilding("wz-ogv2-bld-owl-post-tower", W - 12, 3, clearY, "stone");
-    b.placeBuilding("wz-v2-bld-three-broomsticks", 9, cy + 3, cy, "stone");
+    b.roadLine(6, clearY, W - 7, clearY, 3, "dirt");
+    b.paintRounded({ x: cx - 4, y: cy - 3, w: 9, h: 7 }, "dirt", 2);
+    b.placeBuilding("wz-v2-bld-hagrid-hut", 9, 5, clearY, "dirt");
+    b.placeBuilding("wz-v2-bld-greenhouse", cx + 3, 4, clearY, "dirt");
+    b.placeBuilding("wz-ogv2-bld-owl-post-tower", W - 12, 3, clearY, "dirt");
+    b.placeBuilding("wz-v2-bld-three-broomsticks", 9, cy + 3, cy, "dirt");
     const gateY = H - 8;
     b.stampRaw("wz-v2-gate-boar-arch", cx - 3, gateY, "wall");
     b.reserve({ x: cx - 1, y: gateY, w: 2, h: 6 });
-    b.placeProp("wz-v2-nat-pumpkin-patch", 15, 7, ["grass", "stone"], 0);
-    b.placeProp("wz-v2-nat-pumpkin-patch", 15, 10, ["grass", "stone"], 0);
-    b.placeProp("wz-v2-prop-thestral-carriage", cx + 4, cy + 4, ["grass", "stone"], 1);
-    b.placeProp("wz-v2-prop-thestral-carriage", cx + 11, cy + 4, ["grass", "stone"], 1);
+    b.placeProp("wz-v2-nat-pumpkin-patch", 15, 7, ["grass", "dirt"], 0);
+    b.placeProp("wz-v2-nat-pumpkin-patch", 15, 10, ["grass", "dirt"], 0);
+    b.placeProp("wz-v2-prop-thestral-carriage", cx + 4, cy + 4, ["grass", "dirt"], 1);
+    b.placeProp("wz-v2-prop-thestral-carriage", cx + 11, cy + 4, ["grass", "dirt"], 1);
     b.placeProp("wz-v2-nat-whomping-willow", W - 14, cy + 3, ["grass"], 1);
     b.scatterTrees(["wz-v2-nat-forbidden-pine", "wz-v2-nat-whomping-willow"], 22);
   } else {
-    // greenhouse_grounds: Herbology Conservatory Complex, Apothecary & Courtyard Gardens
-    b.paint({ x: 8, y: 8, w: W - 16, h: H - 16 }, "stone");
+    // greenhouse_grounds: Herbology Conservatory Complex with stone walks & recessed loam garden beds
+    b.paintRounded({ x: 8, y: 8, w: W - 16, h: H - 16 }, "stone", 3);
+    b.paintRounded({ x: cx + 2, y: cy + 2, w: 10, h: 7 }, "dirt", 2);
     b.placeBuilding("wz-v2-bld-greenhouse", 9, 4, 13, "stone");
     b.placeBuilding("wz-v2-bld-greenhouse", cx + 2, 4, 13, "stone");
     b.placeBuilding("wz-ogv2-bld-apothecary-magic", W - 14, 4, 14, "stone");
     b.placeBuilding("wz-v2-bld-clocktower", 10, cy + 2, cy, "stone");
     b.placeBuilding("wz-v2-bld-tome-scroll-shop", W - 15, cy + 3, cy, "stone");
     b.placeProp("wz-v2-prop-courtyard-fountain", cx - 5, 13, ["stone"], 1);
-    b.placeProp("wz-v2-nat-pumpkin-patch", cx + 4, cy + 3, ["stone", "grass"], 1);
-    b.placeProp("wz-v2-nat-whomping-willow", cx + 3, H - 10, ["grass", "stone"], 0);
+    b.placeProp("wz-v2-nat-pumpkin-patch", cx + 4, cy + 3, ["stone", "dirt", "grass"], 1);
+    b.placeProp("wz-v2-nat-whomping-willow", cx + 3, H - 10, ["grass", "stone", "dirt"], 0);
     b.scatterTrees(["wz-v2-nat-forbidden-pine"], 12);
   }
+
+  b.finalizeGround();
 
   const start: WizardingCell = { x: cx, y: H - 2 };
   return { lower: b.lower, upper: b.upper, buildings: b.buildings, start, props: b.props };
