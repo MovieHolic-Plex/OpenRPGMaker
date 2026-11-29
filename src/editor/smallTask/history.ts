@@ -48,15 +48,20 @@ function draftReferencesNewDatabaseRows(live: Project, before: Project, after: P
 }
 
 export function commitSmallTask(live: Project, before: Project, after: Project, target: SmallTaskTarget) {
-  if (store.getCurrent() !== live) throw new SmallTaskError("작업 중 프로젝트가 바뀌었어요. 다시 요청해 주세요.");
+  const current = store.getCurrent();
+  // 편집기 닫힘(discardEventDraft)처럼 초안 래퍼만 바뀐 경우는 통과시키고, 실제 저작 변경이 있었을 때만 거절한다.
+  if (current !== live && !jsonEqual(smallTaskBase(live, target), smallTaskBase(current, target))) {
+    throw new SmallTaskError("작업 중 프로젝트가 바뀌었어요. 다시 요청해 주세요.");
+  }
+  const activeLive = current;
   if (jsonEqual(before, after)) return null;
-  for (const check of smallTaskHost.beforeCommonEvents) check(live, before, after, target);
+  for (const check of smallTaskHost.beforeCommonEvents) check(activeLive, before, after, target);
   if (before.commonEvents !== after.commonEvents) {
     const remaining = new Set(after.commonEvents.map(event => event.id));
     try {
       for (const event of before.commonEvents) {
         if (!remaining.has(event.id)) {
-          for (const check of smallTaskHost.onRemovedCommonEvent) check(after, event.id, live);
+          for (const check of smallTaskHost.onRemovedCommonEvent) check(after, event.id, activeLive);
         }
       }
     } catch (error) {
@@ -66,36 +71,36 @@ export function commitSmallTask(live: Project, before: Project, after: Project, 
   }
   if (target.kind === "dbEntry") {
     const { collection, id } = target;
-    if (before !== live) {
-      for (const check of smallTaskHost.beforeDbEntryGuards) check(before, after, target, live);
+    if (before !== activeLive) {
+      for (const check of smallTaskHost.beforeDbEntryGuards) check(before, after, target, activeLive);
     }
     // The worker saw saved events. Keep publication from breaking or redirecting open draft references.
-    if (draftReferencesNewDatabaseRows(live, before, after, collection)) {
+    if (draftReferencesNewDatabaseRows(activeLive, before, after, collection)) {
       throw new SmallTaskError("열린 이벤트가 새 항목과 같은 식별자를 쓰고 있어요. 이벤트의 연결을 먼저 확인해 주세요.");
     }
     if (before.database[collection]?.some(row => row.id === id)
       && !after.database[collection]?.some(row => row.id === id)
-      && removedDatabaseReference(before, after, [{ collection, id }], live)) {
+      && removedDatabaseReference(before, after, [{ collection, id }], activeLive)) {
       throw new SmallTaskError("이벤트 편집에서 쓰는 자료집 항목은 삭제할 수 없어요. 열린 이벤트의 연결을 확인해 주세요.");
     }
-    if (live !== before) {
-      for (const check of smallTaskHost.afterDbEntryGuards) check(before, after, live, target);
+    if (activeLive !== before) {
+      for (const check of smallTaskHost.afterDbEntryGuards) check(before, after, activeLive, target);
     }
   }
-  const event = target.kind === "event" ? live.maps[target.mapId].events.find(e => e.id === target.eventId) : undefined;
+  const event = target.kind === "event" ? activeLive.maps[target.mapId].events.find(e => e.id === target.eventId) : undefined;
   let proposal = after;
   if (target.kind === "event" && event?.draft) {
     const edited = after.maps[target.mapId].events.find(e => e.id === event.id);
     if (!edited) throw new SmallTaskError("편집 중인 이벤트를 찾을 수 없어요.");
     // A clean editor reflects the new canonical event. Keep unsaved hand edits/new events in their original draft.
-    const clean = event.draft.kind === "edit" && !event.draft.conflict && !eventDraftHasUserChanges(live, target.mapId, event.id);
+    const clean = event.draft.kind === "edit" && !event.draft.conflict && !eventDraftHasUserChanges(activeLive, target.mapId, event.id);
     const draft = clean ? { ...event.draft, original: eventWithoutDraft(edited) } : event.draft;
     proposal = withEvent(after, target.mapId, { ...edited, draft });
   }
   const mapId = target.kind === "dbEntry" ? undefined : target.mapId;
   if (target.kind === "map" && !after.maps[target.mapId]) {
     for (const explain of smallTaskHost.onRemovedMap) {
-      const error = explain(before, target.mapId, live);
+      const error = explain(before, target.mapId, activeLive);
       if (error) throw new SmallTaskError(error);
     }
   }
