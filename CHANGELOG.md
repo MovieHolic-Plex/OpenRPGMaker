@@ -6,6 +6,32 @@
 
 <!-- releases -->
 
+## 0.450.0 — 2026-11-29
+
+### 주요 변경
+
+- **beodeul-city** — overhaul outdoor 11 & indoor 7 floor tilesets with 4x4 low-contrast textures and 47-blob autotiles (#5477) (`3d8a109`)
+- **release** — auto-release GitHub 5xx/504 일시 오류 재시도 및 라벨 실패 비치명화 (#5492) (`8c92de0`)
+- **ci** — resolve pre-existing related-tests NEW-FAILs at the source (#5483) (`0003259`)
+
+### 기능
+
+- **beodeul-city** — overhaul outdoor 11 & indoor 7 floor tilesets with 4x4 low-contrast textures and 47-blob autotiles (#5477) (`3d8a109`)
+
+### 수정
+
+- **release** — auto-release GitHub 5xx/504 일시 오류 재시도 및 라벨 실패 비치명화 (#5492) (`8c92de0`)
+- **ci** — resolve pre-existing related-tests NEW-FAILs at the source (#5483) (`0003259`)
+
+<details>
+<summary>개발</summary>
+
+### 문서
+
+- **charsets** — document char-gen-v2 seed-image and ref-check commands (#5489) (`c10be5c`)
+
+</details>
+
 ## 0.449.1 — 2026-11-29
 
 ### 주요 변경
