@@ -15,6 +15,7 @@
 
 import { eventCommandGateNotice } from "@/ai/aiGateNotice";
 import { consumeEventAiDockOpen } from "./aiDockOpenRequest";
+import { settleAfterAbort } from "@/editor/panels/aiComposerLock";
 import { sendAiAssistantMessage, getAiAssistantStatus, abortAiAssistantTurn } from "@/editor/aiAssistantBridge";
 import { checkEventCommandScope } from "@/ai/eventCommandScope";
 import { resolveAssistScope } from "@/ai/eventCommandAssist";
@@ -485,7 +486,11 @@ export function renderEventAiAssist(options: EventAiAssistOptions): HTMLDetailsE
       const target = { mapId, eventId, pageId: page.id, selection,
         selectionLabel: selectedCommandName(cmdList, page.commands, options.selectionPath) ?? undefined,
         mode: scope === "append" ? "append" as const : "edit" as const };
-      const response = await sendAiAssistantMessage(prompt, { deferApply: true, eventCommandScope: target });
+      // 조수 요청이 중단을 무시하고 멈추지 않으면 유예 뒤에 거절해서 생성 버튼을 다시 연다.
+      const response = await settleAfterAbort(
+        sendAiAssistantMessage(prompt, { deferApply: true, eventCommandScope: target }),
+        () => request.cancelled,
+      );
       if (request.cancelled) throw new Error("중단했습니다.");
       if (!response.ok) throw new Error(response.error ?? "조수 실행에 실패했습니다.");
       const proposal = response.pendingProposal;

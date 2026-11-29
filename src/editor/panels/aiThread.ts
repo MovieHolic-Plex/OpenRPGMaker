@@ -81,6 +81,11 @@ export interface AiThread {
   /** 로그의 따라가기·「새 응답 보기」 단추. */
   readonly scroll: ConversationScroll;
   turnBusy: boolean;
+  /**
+   * 이 스레드의 컴포저 잠금을 연 턴의 번호. 0 이면 잠금이 없다.
+   * 늦게 끝난 턴은 자기 번호일 때만 잠금을 푼다(aiComposerLock).
+   */
+  composerOwner: number;
   /** 앞 턴이 도는 동안 들어온 전송 — 턴이 끝나면 차례로 보낸다. */
   readonly pendingSends: AiThreadPendingSend[];
   /** 이 스레드가 대기열(aiMapRunQueue)에 올려 둔 활성 표 번호(돌거나 기다리는 중). */
@@ -175,6 +180,7 @@ export function createAiThread(init: AiThreadInit, hooks: AiThreadHooks = {}): A
     logHost: null,
     scroll: conversationScroll(log),
     turnBusy: false,
+    composerOwner: 0,
     pendingSends: [],
     ticketIds: new Set(),
     ticketReleases: new Map(),
