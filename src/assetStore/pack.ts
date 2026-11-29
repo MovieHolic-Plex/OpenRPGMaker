@@ -87,6 +87,9 @@ export function closeSelection(project: Project, selection: PackSelection): { ti
     for (const bundledId of plugin.manifest.bundledAssetIds ?? []) {
       if (uploaded.has(bundledId)) assetIds.add(bundledId);
     }
+    for (const mappedId of Object.values(plugin.bundledAssetMap ?? {})) {
+      if (uploaded.has(mappedId)) assetIds.add(mappedId);
+    }
   }
   for (const id of tilesetIds) for (const assetId of tilesetUploadedAssetIds(project.tilesets[id]!, uploaded)) assetIds.add(assetId);
   // 몬스터 초상의 전투 도트 시트(meta.pixelEnemySheet)는 meta 로만 이어진 그림이라 따로 딸려 보낸다.
@@ -220,11 +223,23 @@ export async function buildPack(project: Project, selection: PackSelection, meta
   for (const pid of selection.pluginIds ?? []) {
     const found = (project.plugins ?? []).find((p) => p.id === pid);
     if (!found) continue;
+    const exportedAliases: Record<string, string> = {};
+    for (const [authoredId, installedId] of Object.entries(found.bundledAssetMap ?? {})) {
+      if (
+        authoredId !== "__proto__"
+        && authoredId !== "constructor"
+        && authoredId !== "prototype"
+        && Object.hasOwn(assets, installedId)
+      ) {
+        exportedAliases[authoredId] = installedId;
+      }
+    }
     // Security L1: ship TS source + manifest only (NEVER precompiled JS).
     plugins.push({
       id: found.id,
       source: found.source,
       manifest: structuredClone(found.manifest),
+      ...(Object.keys(exportedAliases).length > 0 ? { bundledAssetMap: exportedAliases } : {}),
     });
   }
   const previewShas: string[] = [];
@@ -633,6 +648,14 @@ function preparePackPlugins(
     const bundledAssetMap: Record<string, string> = {};
     for (const [origId, installedId] of assetIdMap.entries()) {
       if (origId !== installedId) bundledAssetMap[origId] = installedId;
+    }
+    // Preserve prior authored -> packAssetId aliases across re-shared packs by composing through assetIdMap.
+    for (const [authoredId, packAssetId] of Object.entries(packPlugin.bundledAssetMap ?? {})) {
+      if (authoredId === "__proto__" || authoredId === "constructor" || authoredId === "prototype") continue;
+      const installedId = assetIdMap.get(packAssetId);
+      if (installedId && authoredId !== installedId) {
+        bundledAssetMap[authoredId] = installedId;
+      }
     }
 
     const record: ProjectPlugin = {

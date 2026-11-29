@@ -245,6 +245,8 @@ export interface StorePackPlugin {
   readonly id: string;
   readonly source: string;
   readonly manifest: PluginManifest;
+  /** 재배포(re-share) 시 원본 저작 에셋 ID → 이 팩 안 content.assets 키 매핑. */
+  readonly bundledAssetMap?: Readonly<Record<string, string>>;
   readonly readme?: string;
 }
 
@@ -842,6 +844,31 @@ export function validateManifest(input: unknown): Validation<StorePackManifest> 
             errors.push(`같은 플러그인 id 가 중복되었습니다: ${validated.manifest.id}`);
           }
           seenPluginIds.add(validated.manifest.id);
+          if (rawPlugin.bundledAssetMap !== undefined) {
+            if (!isRecord(rawPlugin.bundledAssetMap)) {
+              errors.push(`플러그인 ${validated.manifest.id}: bundledAssetMap 은 객체여야 합니다.`);
+            } else {
+              const entries = Object.entries(rawPlugin.bundledAssetMap);
+              if (entries.length > 64) {
+                errors.push(`플러그인 ${validated.manifest.id}: bundledAssetMap 은 64개 이하여야 합니다.`);
+              }
+              for (const [origId, targetId] of entries) {
+                if (
+                  !isString(origId, 128, 1)
+                  || origId === "__proto__"
+                  || origId === "constructor"
+                  || origId === "prototype"
+                ) {
+                  errors.push(`플러그인 ${validated.manifest.id}: bundledAssetMap 키가 올바르지 않습니다.`);
+                  break;
+                }
+                if (!isString(targetId, 128, 1) || !assetIds.has(targetId)) {
+                  errors.push(`플러그인 ${validated.manifest.id}: bundledAssetMap 대상 에셋(${String(targetId)})이 팩에 없습니다.`);
+                  break;
+                }
+              }
+            }
+          }
         }
       }
     }

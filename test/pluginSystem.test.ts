@@ -230,23 +230,61 @@ describe("OPRN Plugin System (Phase 1–4 & Security L1–L5)", () => {
       host2.dispose();
     }
 
-    // Battle runtime honors pluginHooks.onModifyDamage
-    const troop = project.database.troops[0];
-    if (troop) {
-      let called = false;
+    // Battle runtime honors pluginHooks.onBattleStart & pluginHooks.onModifyDamage
+    const battleProj = structuredClone(project);
+    const troop = battleProj.database.troops[0];
+    expect(troop).toBeDefined();
+    const enemyRecord = battleProj.database.enemies.find((e) => e.id === troop!.enemyIds[0]);
+    expect(enemyRecord).toBeDefined();
+    enemyRecord!.stats = { ...enemyRecord!.stats, maxHp: 9999 };
+    const firstActorId = battleProj.database.actors[0]!.id;
+
+    const runOneAttack = (pluginHooks?: Parameters<typeof createBattleRuntime>[0]["pluginHooks"]): number => {
       const runtime = createBattleRuntime({
-        project,
-        troopId: troop.id,
+        project: battleProj,
+        troopId: troop!.id,
+        battleFlow: "gauge",
         canEscape: true,
         canLose: true,
-        pluginHooks: {
-          onBattleStart: () => { called = true; },
-          onModifyDamage: (ctx) => Math.round(ctx.damage * 2),
+        rng: () => 0.5,
+        party: {
+          levels: { [firstActorId]: 1 },
+          experience: {},
+          vitals: { [firstActorId]: { hp: 9999, mp: 100 } },
+          partyActorIds: [firstActorId],
         },
+        pluginHooks,
       });
-      expect(called).toBe(true);
-      expect(runtime.snapshot().troopId).toBe(troop.id);
-    }
+      for (let i = 0; i < 40 && runtime.snapshot().phase !== "actorCommand" && !runtime.snapshot().result; i += 1) {
+        runtime.tick(1_000);
+      }
+      const snapBefore = runtime.snapshot();
+      expect(snapBefore.phase).toBe("actorCommand");
+      const targetEnemy = snapBefore.enemies[0]!;
+      const hpBefore = targetEnemy.hp;
+      runtime.performActorCommand({ kind: "attack", targetEnemyId: targetEnemy.id });
+      const hpAfter = runtime.snapshot().enemies.find((e) => e.id === targetEnemy.id)!.hp;
+      return hpBefore - hpAfter;
+    };
+
+    const baseDamage = runOneAttack();
+    expect(baseDamage).toBeGreaterThan(0);
+
+    let startCalled = false;
+    let modifyCalled = false;
+    const boostedDamage = runOneAttack({
+      onBattleStart: () => { startCalled = true; },
+      onModifyDamage: (ctx) => {
+        if (ctx.attackerSide === "actor") {
+          modifyCalled = true;
+          return Math.round(ctx.damage * 2);
+        }
+        return ctx.damage;
+      },
+    });
+    expect(startCalled).toBe(true);
+    expect(modifyCalled).toBe(true);
+    expect(boostedDamage).toBe(baseDamage * 2);
   });
 
   it("Security L3 Circuit Breaker: isolates infinite loop / crashing plugins after 3 failures without crashing host", () => {
@@ -416,6 +454,86 @@ describe("OPRN Plugin System (Phase 1–4 & Security L1–L5)", () => {
     const undone = undoStoreAdd(target, snap);
     expect(undone.ok).toBe(true);
     expect(target.plugins).toBeUndefined();
+
+    // Re-sharing a plugin with bundledAssetMap preserves authored resource aliases on reinstall.
+    const aliasSource = `export default definePlugin({
+      id: "alias-pic-plugin",
+      name: "Alias Pic",
+      version: "1.0.0",
+      permissions: ["runtime:hud"],
+      bundledAssetIds: ["authored_pic"],
+      hooks: {
+        onHud() {
+          return { slot: "hud.topLeft", node: { kind: "icon", resourceId: "authored_pic", size: 16 } };
+        },
+      },
+    });`;
+    const repackSourceProj = createBlankProject();
+    repackSourceProj.assets.uploaded["prev_installed_pic"] = {
+      id: "prev_installed_pic",
+      name: "pic.png",
+      kind: "picture",
+      dataUrl: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+      meta: {},
+    };
+    const aliasCompiled = compilePlugin(aliasSource, { project: repackSourceProj });
+    expect(aliasCompiled.ok).toBe(true);
+    const aliasRecord = buildProjectPluginRecord(aliasSource, aliasCompiled, { order: 0 });
+    aliasRecord.manifest = { ...aliasRecord.manifest, bundledAssetIds: ["prev_installed_pic"] };
+    aliasRecord.bundledAssetMap = { authored_pic: "prev_installed_pic" };
+    repackSourceProj.plugins = [aliasRecord];
+
+    const repacked = await buildPack(
+      repackSourceProj,
+      { tilesetIds: [], assetIds: [], pluginIds: ["alias-pic-plugin"] },
+      {
+        title: "Repacked Alias Plugin",
+        summary: "Preserves authored bundled asset aliases",
+        description: "Test pack for bundledAssetMap export and composition",
+        tags: ["plugin"],
+        kind: "plugin",
+        license: "CC0",
+        aiGenerated: false,
+        credits: "Tester",
+      },
+      {
+        readAsset: async () => png1x1,
+        sha256: async () => "2".repeat(64),
+      },
+    );
+    expect(validateManifest(repacked.manifest).ok).toBe(true);
+    expect(repacked.manifest.content.plugins?.[0]?.bundledAssetMap).toEqual({ authored_pic: "prev_installed_pic" });
+
+    const repackTarget = createBlankProject();
+    applyPackToProject(repackTarget, repacked.manifest, {
+      slug: "repacked-alias-pack",
+      version: 1,
+      author: "tester",
+      storeUrl: "https://store.openrpgmaker.com",
+      itemUrl: "https://store.openrpgmaker.com/items/repacked-alias-pack",
+      blob: () => png1x1,
+      approvedNewPluginPermissions: new Map([["alias-pic-plugin", ["runtime:hud"]]]),
+      compilePluginSource: (src, existingPerms) => {
+        const r = compilePlugin(src, { project: repackTarget, existingPermissions: existingPerms });
+        return { ok: r.ok, compiled: r.compiled, manifest: r.manifest, sourceHash: r.sourceHash };
+      },
+    });
+    const reinstalled = repackTarget.plugins?.find((p) => p.id === "alias-pic-plugin");
+    const installedPicId = Object.keys(repackTarget.assets.uploaded)[0];
+    expect(installedPicId).toBeDefined();
+    expect(reinstalled?.enabled).toBe(true);
+    expect(reinstalled?.bundledAssetMap?.authored_pic).toBe(installedPicId);
+    expect(reinstalled?.bundledAssetMap?.prev_installed_pic).toBe(installedPicId);
+
+    const repackSession = startSession(repackTarget);
+    const repackHost = new PluginHost(repackTarget, repackSession, { storage: null });
+    try {
+      const hudNodes = repackHost.collectHud(new Set(Object.keys(repackTarget.assets.uploaded)));
+      expect(hudNodes).toHaveLength(1);
+      expect(hudNodes[0]?.node).toEqual({ kind: "icon", resourceId: installedPicId, size: 16 });
+    } finally {
+      repackHost.dispose();
+    }
   });
 
   it("Phase 4 Editor Extensions & AI Tools: runs editor.actions, custom DB tabs, editor.lint, and editor.aiTools transactionally", async () => {
