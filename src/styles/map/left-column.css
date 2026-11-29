@@ -65,6 +65,36 @@
 .editor-layout .map-sidebar-section .map-tree-panel .map-item.active .map-tree-name { font-weight: 500; }
 .editor-layout .map-sidebar-section .map-tree-panel .map-tree-filter.is-facets-only { padding: 0 6px 4px; }
 
+/* 맵 트리와 타일 팔레트를 나눈다. 팔레트가 열의 74%(드래그 48–78%)를 갖고, 맵 목록은 나머지를 스크롤한다.
+   1280×800에서 분류 칩과 브러시 카드 두 줄·낱장 세 줄이 들어가게 잡은 기본값이다.
+   왼쪽 도크 격자(팔레트 1fr + 빈 맵 트리 300px)는 이 열 안에서는 쓰지 않는다 — 맵은 위의 섹션이다. */
+.editor-layout .ai-chat-sidebar.left-column .left-column-body { --left-palette-share: 74%; }
+.editor-layout .ai-chat-sidebar.left-column .left-column-body > .ai-thread-gamewide {
+  flex: 0 0 auto; max-height: 16%; min-height: 0; overflow: auto;
+}
+.editor-layout .ai-chat-sidebar.left-column .left-column-body > .map-sidebar-section {
+  flex: 1 1 0; min-height: 56px; overflow: auto;
+}
+.editor-layout .ai-chat-sidebar.left-column .left-column-body > .left-column-split {
+  flex: 0 0 8px; height: 8px; cursor: row-resize; position: relative; background: transparent;
+}
+.editor-layout .ai-chat-sidebar.left-column .left-column-body > .left-column-split::after {
+  content: ""; position: absolute; left: 18%; right: 18%; top: 3px; height: 2px; border-radius: 1px;
+  background: var(--border-subtle);
+}
+.editor-layout .ai-chat-sidebar.left-column .left-column-body > .left-column-split:hover::after,
+.editor-layout .ai-chat-sidebar.left-column .left-column-body > .left-column-split:focus-visible::after {
+  background: var(--accent);
+}
+.editor-layout .ai-chat-sidebar.left-column .left-column-body > .left-panel.ai-chat-sidebar-tools {
+  flex: 0 0 var(--left-palette-share); min-height: 0; width: 100%; max-width: none;
+  display: flex; flex-direction: column; grid-template-rows: none; overflow: hidden;
+  padding: 0; background: transparent; border: 0;
+}
+.editor-layout .ai-chat-sidebar.left-column .left-panel > .left-panel-stack {
+  flex: 1 1 auto; min-height: 0; height: 100%; overflow: hidden;
+}
+
 /* 타일 섹션 — 옛 2열 격자 대신 위에서 아래로 쌓는다. 그림 칸이 남는 높이를 다 가진다. */
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] { background: transparent; border: 0; box-shadow: none; padding: 0; border-radius: 0; }
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-work-pane.is-paint:has(> .tile-section-head),

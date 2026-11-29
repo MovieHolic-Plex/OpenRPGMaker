@@ -317,8 +317,13 @@ export function makePaletteAdvancedBrowser(
 function ensureDefaultExpanded(groups: ReadonlyMap<PaletteUseGroupId, readonly number[]>): void {
   if (useChip !== "all" || expandedUses.size > 0) return;
   const order: readonly PaletteUseGroupId[] = ["earth", "water", "path", "structure", "decor", "special"];
-  const id = order.find((key) => (groups.get(key)?.length ?? 0) > 0);
-  if (id) expandedUses.add(id);
+  let opened = 0;
+  for (const id of order) {
+    if ((groups.get(id)?.length ?? 0) === 0) continue;
+    expandedUses.add(id);
+    opened += 1;
+    if (opened >= 2) break;
+  }
 }
 
 function makeGroupHeader(
@@ -727,26 +732,31 @@ function singleThumb(tileset: TilesetDef, tile: number): HTMLElement {
   });
 }
 
-function mosaicThumb(tileset: TilesetDef, mosaic: { readonly columns: number; readonly tiles: readonly number[] }): HTMLElement {
+function mosaicThumb(tileset: TilesetDef, mosaic: { readonly columns: number; readonly tiles: readonly number[]; readonly overlays?: readonly number[] }): HTMLElement {
   const columns = Math.max(1, mosaic.columns);
+  const rows = Math.max(1, Math.ceil(mosaic.tiles.length / columns));
   const thumb = el("span", {
     class: "palette-card-thumb is-mosaic",
     attrs: { "aria-hidden": "true" },
   });
   thumb.style.gridTemplateColumns = `repeat(${columns}, minmax(0, 1fr))`;
-  for (const tile of mosaic.tiles) thumb.append(tileCell(tileset, tile));
+  thumb.style.setProperty("--palette-preview-rows", String(rows));
+  mosaic.tiles.forEach((tile, index) => thumb.append(tileCell(tileset, tile, mosaic.overlays?.[index] ?? -1)));
   return thumb;
 }
 
-function tileCell(tileset: TilesetDef, tile: number): HTMLElement {
-  if (tile < 0) return el("span", { class: "palette-card-cell is-empty", attrs: { "aria-hidden": "true" } });
+function tileCell(tileset: TilesetDef, tile: number, overlay = -1): HTMLElement {
+  const sprites: HTMLElement[] = [];
+  if (tile >= 0) sprites.push(tileSprite(tileset, tile, false));
+  if (overlay >= 0) sprites.push(tileSprite(tileset, overlay, true));
+  if (sprites.length === 0) return el("span", { class: "palette-card-cell is-empty", attrs: { "aria-hidden": "true" } });
+  return el("span", { class: "palette-card-cell", attrs: { "aria-hidden": "true" }, children: sprites });
+}
+
+function tileSprite(tileset: TilesetDef, tile: number, overlay: boolean): HTMLElement {
   return el("span", {
-    class: "palette-card-cell",
-    attrs: { "aria-hidden": "true" },
-    children: [el("span", {
-      class: "palette-card-sprite",
-      attrs: { "aria-hidden": "true", style: tilesetTileBackgroundStyle(tileset, tile, PALETTE_THUMB_PX) },
-    })],
+    class: overlay ? "palette-card-sprite is-overlay" : "palette-card-sprite",
+    attrs: { "aria-hidden": "true", style: tilesetTileBackgroundStyle(tileset, tile, PALETTE_THUMB_PX) },
   });
 }
 
@@ -971,9 +981,12 @@ function showPaletteTileTip(anchor: HTMLElement, text: string): void {
   tipEl.hidden = false;
   const rect = anchor.getBoundingClientRect();
   const width = tipEl.offsetWidth || 72;
-  const left = rect.right + 8 + width > window.innerWidth - 8 ? rect.left : rect.right + 8;
-  tipEl.style.left = `${Math.max(8, left)}px`;
-  tipEl.style.top = `${Math.max(8, rect.top)}px`;
+  const height = tipEl.offsetHeight || 24;
+  const above = rect.top - height - 6;
+  const top = above >= 8 ? above : rect.bottom + 6;
+  const left = Math.min(Math.max(8, rect.left + rect.width / 2 - width / 2), window.innerWidth - width - 8);
+  tipEl.style.left = `${left}px`;
+  tipEl.style.top = `${top}px`;
 }
 
 function hidePaletteTileTip(): void {

@@ -8,7 +8,7 @@
 // 메타데이터가 없는 타일셋은 카드가 0장이다. 호출부가 그때 예전 격자만 보여 준다.
 
 import { autotileRepresentativeTile } from "@/editor/panels/tilePaletteGrid";
-import { autotileGroupLayer } from "@/project/defaults/autotileEngine";
+import { autotileGroupLayer, autotileVariantForMask, AUTOTILE_DIR } from "@/project/defaults/autotileEngine";
 import { autotileGroupsForTileset } from "@/project/defaults/autotileGroups";
 import type {
   AutotileGroup,
@@ -415,68 +415,189 @@ function pickForestKit(cards: readonly PrefabCard[]): string | null {
   return best?.id ?? null;
 }
 
-const PREVIEW_COLUMNS = 4;
-const PREVIEW_ROWS = 3;
+export type BrushPreview = {
+  readonly columns: number;
+  readonly tiles: readonly number[];
+  /** 같은 칸의 윗그림. 없으면 -1. 풀 위의 꽃·나무처럼 두 장을 겹친다. */
+  readonly overlays: readonly number[];
+};
 
-/** 브러시 카드 윗면. 오토타일 변형을 작은 모양으로 이어 붙이거나, 묶음·킷의 칸을 격자으로 깐다. */
-export function brushPreviewMosaic(tileset: TilesetDef, card: BrushCard): { readonly columns: number; readonly tiles: readonly number[] } {
-  if (card.prefab) return kitPreviewMosaic(card.prefab);
+const SCENE_W = 6;
+const SCENE_H = 4;
+
+/** 브러시 카드 윗면. 풀 위에 오토타일 마스크로 강·길을 얹거나, 킷을 두 그루 찍는다. */
+export function brushPreviewMosaic(tileset: TilesetDef, card: BrushCard): BrushPreview {
+  const ground = previewGroundTile(tileset, card.paintTile);
+  if (card.prefab && (card.title === "숲 심기" || /나무|숲/.test(`${card.title} ${card.prefab.name}`))) {
+    return forestScene(tileset, card.prefab, ground);
+  }
   const terrain = card.terrain;
   if (terrain?.kind === "autotile" && terrain.autotileGroupId) {
     const group = tileset.autotileGroups?.find((item) => item.id === terrain.autotileGroupId);
-    if (group) return autotilePreviewMosaic(group.variantMap, card.paintTile, card.use);
+      if (group && card.use === "water") return shapedAutotile(tileset, group, ground, ["..W...", "WWWWWW", "..W...", "..W..."]);
+    if (group && card.use === "path") return shapedAutotile(tileset, group, ground, ["......", ".PPPP.", ".PPPP.", "......"]);
+    if (group && card.use === "earth") return grassScene(tileset, ground);
   }
-  if (terrain?.tileGroupId) {
-    const group = tileset.tileGroups?.find((item) => item.id === terrain.tileGroupId);
-    const ids = (group?.tileIds ?? []).filter((id) => id >= 0);
-    if (ids.length > 0) return fillPreview(ids);
-  }
-  return fillPreview([card.paintTile]);
+  if (card.use === "earth" || /풀밭|잔디/.test(card.title)) return grassScene(tileset, ground);
+  if (card.prefab) return forestScene(tileset, card.prefab, ground);
+  return flatScene(ground);
 }
 
-function autotilePreviewMosaic(
-  variantMap: Readonly<Record<string, number>>,
-  fallback: number,
-  use: PaletteUseGroupId,
-): { readonly columns: number; readonly tiles: readonly number[] } {
-  const body = variantTile(variantMap, 255) ?? variantTile(variantMap, 15) ?? fallback;
-  const north = variantTile(variantMap, 14) ?? body;
-  const south = variantTile(variantMap, 11) ?? body;
-  const west = variantTile(variantMap, 7) ?? body;
-  const east = variantTile(variantMap, 13) ?? body;
-  if (use === "water") return { columns: PREVIEW_COLUMNS, tiles: [north, body, body, north, west, body, body, east, south, body, body, south] };
-  if (use === "path") return { columns: PREVIEW_COLUMNS, tiles: [west, body, body, east, west, body, body, east, west, body, body, east] };
-  return { columns: PREVIEW_COLUMNS, tiles: [north, north, north, north, west, body, body, east, south, south, south, south] };
-}
-
-function variantTile(variantMap: Readonly<Record<string, number>>, mask: number): number | undefined {
-  const value = variantMap[String(mask)];
-  return typeof value === "number" && value >= 0 ? value : undefined;
-}
-
-function fillPreview(ids: readonly number[]): { readonly columns: number; readonly tiles: readonly number[] } {
-  const source = ids.filter((id) => id >= 0);
+function shapedAutotile(tileset: TilesetDef, group: AutotileGroup, ground: number, rows: readonly string[]): BrushPreview {
+  const columns = rows[0]?.length ?? SCENE_W;
+  const on = rows.map((row) => [...row].map((ch) => ch === "W" || ch === "P"));
+  const eight = group.variantMap["255"] !== undefined;
   const tiles: number[] = [];
-  const count = PREVIEW_COLUMNS * PREVIEW_ROWS;
-  for (let index = 0; index < count; index += 1) tiles.push(source[index % Math.max(1, source.length)] ?? -1);
-  return { columns: PREVIEW_COLUMNS, tiles };
-}
-
-function kitPreviewMosaic(card: PrefabCard): { readonly columns: number; readonly tiles: readonly number[] } {
-  const kit = card.kit;
-  const columns = Math.min(PREVIEW_COLUMNS, Math.max(1, kit.width || kit.rows[0]?.tiles.length || 1));
-  const rows = Math.min(PREVIEW_ROWS, Math.max(1, kit.height || kit.rows.length || 1));
-  const tiles: number[] = [];
-  for (let y = 0; y < rows; y += 1) {
-    const row = kit.rows[y];
+  const overlays: number[] = [];
+  let cell = 0;
+  for (let y = 0; y < on.length; y += 1) {
     for (let x = 0; x < columns; x += 1) {
-      const upper = row?.upperTiles?.[x];
-      const lower = row?.tiles[x];
-      const picked = typeof upper === "number" && upper >= 0 ? upper : lower;
-      tiles.push(typeof picked === "number" ? picked : -1);
+      if (!on[y]?.[x]) tiles.push(grassAt(tileset, ground, cell));
+      else tiles.push(autotileVariantForMask(group, sceneMask(on, x, y, eight), x, y) ?? ground);
+      overlays.push(-1);
+      cell += 1;
     }
   }
-  return { columns, tiles };
+  return { columns, tiles, overlays };
+}
+
+function sceneMask(on: readonly (readonly boolean[])[], x: number, y: number, eight: boolean): number {
+  const { N, E, S, W, NE, SE, SW, NW } = AUTOTILE_DIR;
+  const hit = (dx: number, dy: number): boolean => Boolean(on[y + dy]?.[x + dx]);
+  let mask = 0;
+  if (hit(0, -1)) mask |= N;
+  if (hit(1, 0)) mask |= E;
+  if (hit(0, 1)) mask |= S;
+  if (hit(-1, 0)) mask |= W;
+  if (eight) {
+    if (hit(1, -1)) mask |= NE;
+    if (hit(1, 1)) mask |= SE;
+    if (hit(-1, 1)) mask |= SW;
+    if (hit(-1, -1)) mask |= NW;
+  }
+  return mask;
+}
+
+function grassScene(tileset: TilesetDef, ground: number): BrushPreview {
+  const tiles = Array.from({ length: SCENE_W * SCENE_H }, (_, index) => grassAt(tileset, ground, index));
+  const overlays = Array.from({ length: tiles.length }, () => -1);
+  const flowers = flowerDecals(tileset);
+  const spots = [2, SCENE_W + 4, SCENE_W * 2 + 1];
+  flowers.forEach((tile, index) => {
+    const at = spots[index];
+    if (at !== undefined && at < overlays.length) overlays[at] = tile;
+  });
+  bakedFlowerGrass(tileset).forEach((tile, index) => {
+    const at = [SCENE_W + 1, SCENE_W * 2 + 4][index];
+    if (at !== undefined && at < tiles.length && overlays[at] < 0) tiles[at] = tile;
+  });
+  return { columns: SCENE_W, tiles, overlays };
+}
+
+function forestScene(tileset: TilesetDef, card: PrefabCard, ground: number): BrushPreview {
+  const kit = card.kit;
+  const kitW = Math.max(1, kit.width || kit.rows[0]?.tiles.length || 1);
+  const kitH = Math.max(1, kit.height || kit.rows.length || 1);
+  const columns = kitW * 2 + 1;
+  const tiles = Array.from({ length: columns * kitH }, (_, index) => grassAt(tileset, ground, index));
+  const overlays = Array.from({ length: tiles.length }, () => -1);
+  stampKit(tiles, overlays, kit, columns, 0, 0, ground);
+  stampKit(tiles, overlays, kit, columns, kitW + 1, 0, ground);
+  return { columns, tiles, overlays };
+}
+
+function stampKit(
+  tiles: number[],
+  overlays: number[],
+  kit: PrefabCard["kit"],
+  columns: number,
+  originX: number,
+  originY: number,
+  ground: number,
+): void {
+  const height = Math.max(1, kit.height || kit.rows.length);
+  const width = Math.max(1, kit.width || kit.rows[0]?.tiles.length || 1);
+  for (let y = 0; y < height; y += 1) {
+    const row = kit.rows[y];
+    for (let x = 0; x < width; x += 1) {
+      const gx = originX + x;
+      const gy = originY + y;
+      if (gx < 0 || gy < 0 || gx >= columns) continue;
+      const index = gy * columns + gx;
+      if (index >= tiles.length) continue;
+      const upper = row?.upperTiles?.[x];
+      const lower = row?.tiles[x];
+      if (typeof upper === "number" && upper >= 0) {
+        tiles[index] = typeof lower === "number" && lower >= 0 ? lower : ground;
+        overlays[index] = upper;
+      } else if (typeof lower === "number" && lower >= 0) {
+        tiles[index] = lower;
+      }
+    }
+  }
+}
+
+function flatScene(ground: number): BrushPreview {
+  return {
+    columns: SCENE_W,
+    tiles: Array.from({ length: SCENE_W * SCENE_H }, () => ground),
+    overlays: Array.from({ length: SCENE_W * SCENE_H }, () => -1),
+  };
+}
+
+function previewGroundTile(tileset: TilesetDef, fallback: number): number {
+  const id = grassIds(tileset)[0];
+  return typeof id === "number" ? id : fallback;
+}
+
+const grassIdCache = new WeakMap<TilesetDef, readonly number[]>();
+
+function grassIds(tileset: TilesetDef): readonly number[] {
+  const cached = grassIdCache.get(tileset);
+  if (cached) return cached;
+  const grass = tileset.tileGroups?.find((group) => /풀밭|grass/i.test(`${group.name ?? ""} ${group.id}`));
+  const ids = (grass?.tileIds ?? []).filter((tile) => tile >= 0).slice(0, 4);
+  grassIdCache.set(tileset, ids);
+  return ids;
+}
+
+function grassAt(tileset: TilesetDef, ground: number, index: number): number {
+  const ids = grassIds(tileset);
+  if (ids.length === 0) return ground;
+  const mix = [0, 1, 0, 2, 0, 1, 3, 0, 2, 0, 1, 0];
+  return ids[mix[index % mix.length] % ids.length] ?? ground;
+}
+
+const flowerCache = new WeakMap<TilesetDef, { readonly decals: readonly number[]; readonly baked: readonly number[] }>();
+
+function flowerSets(tileset: TilesetDef): { readonly decals: readonly number[]; readonly baked: readonly number[] } {
+  const cached = flowerCache.get(tileset);
+  if (cached) return cached;
+  const decals: number[] = [];
+  const baked: number[] = [];
+  const meta = tileset.tileMeta ?? [];
+  const limit = Math.min(meta.length, tileset.count);
+  for (let index = 0; index < limit && (decals.length < 3 || baked.length < 2); index += 1) {
+    const item = meta[index];
+    if (!item) continue;
+    const blob = `${item.label ?? ""} ${(item.tags ?? []).join(" ")}`;
+    if (/던전|실내|기물|화단|창|수레|이랑/.test(blob)) continue;
+    if (!/들꽃|꽃 무더기|꽃무더기/.test(blob)) continue;
+    const tags = item.tags ?? [];
+    if (tags.includes("decal") && decals.length < 3) decals.push(index);
+    else if ((tags.includes("grass") || /풀밭/.test(blob)) && baked.length < 2) baked.push(index);
+  }
+  const found = { decals, baked };
+  flowerCache.set(tileset, found);
+  return found;
+}
+
+function flowerDecals(tileset: TilesetDef): readonly number[] {
+  return flowerSets(tileset).decals;
+}
+
+function bakedFlowerGrass(tileset: TilesetDef): readonly number[] {
+  return flowerSets(tileset).baked;
 }
 
 /** 낱장 탭에 기본으로 꺼내는 재료 수. 변형 칸은 접어 둔다. */

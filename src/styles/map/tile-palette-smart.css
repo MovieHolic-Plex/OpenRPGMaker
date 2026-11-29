@@ -230,6 +230,7 @@
    오프셋이 아니라 정렬 비율이라 큰 시트에서 칸이 통째로 화면 밖으로 나간다. */
 .palette-card-cell {
   container-type: size;
+  position: relative;
   display: block;
   min-width: 0;
   min-height: 0;
@@ -248,6 +249,12 @@
   transform: scale(calc(max(100cqw, 100cqh) / 32px));
   background-repeat: no-repeat;
   image-rendering: pixelated;
+}
+
+.palette-card-sprite.is-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
 }
 
 .palette-card-name {
@@ -422,7 +429,8 @@
   display: grid;
   grid-auto-rows: minmax(0, 1fr);
   width: 100%;
-  aspect-ratio: 16 / 10;
+  height: 72px;
+  aspect-ratio: auto;
   overflow: hidden;
   border-radius: 8px;
   background: var(--bg-inset);
