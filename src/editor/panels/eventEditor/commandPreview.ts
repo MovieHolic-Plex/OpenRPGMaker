@@ -99,6 +99,7 @@ export function renderCommandPreview(cmd: Command, context?: CommandPreviewConte
 }
 
 function commandPreviewCaption(cmd: Command): string {
+  if (cmd.kind === "chance") return "미리보기";
   if (cmd.kind === "m2Command") {
     return m2CommandById(cmd.commandId)?.label ?? cmd.commandId;
   }

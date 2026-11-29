@@ -17,7 +17,7 @@ export function previewChanceFlow(cmd: Extract<Command, { kind: "chance" }>, con
     el("div", {
       class: "ecp-fork-eval is-undetermined",
       dataset: { testid: "ecp-chance-eval" },
-      text: "플레이에서 하나 뽑힘 — 미리보기는 어느 쪽도 단정하지 않음",
+      text: "실행 전에는 단정하지 않음",
     }),
   );
   const percents = chancePercents(cmd.branches);
@@ -33,8 +33,7 @@ export function previewChanceFlow(cmd: Extract<Command, { kind: "chance" }>, con
           class: `ecp-fork-branch ${active ? "is-possible" : "is-zero"}`,
           children: [
             el("span", { class: "ecp-fork-branch-label", text: `${name} ${formatChancePercent(percent)}%` }),
-            el("span", { class: "ecp-fork-branch-count", text: `${branch.then.length}개 명령` }),
-            el("span", { class: "ecp-fork-branch-hint", text: active ? "가능한 결과" : "뽑지 않음" }),
+            el("span", { class: "ecp-fork-branch-count", text: `명령 ${branch.then.length}개` }),
           ],
         });
       }),
