@@ -14,7 +14,7 @@ import {
   ensureBundledProjectTextures,
   ensureUploadedCharsetTextures,
   loadBundledAssets,
-  mapNeedsUnloadedGraftSources,
+  unloadedGraftSourcesForMap,
   registerBundledFrames,
   TILE_SIZE,
 } from "@/assets/bundled";
@@ -1312,7 +1312,9 @@ export class EditScene extends PhaserRuntime.Scene {
   // 부팅은 맵이 쓰지 않는 이식 소스 칩셋을 싣지 않는다(bundled.ts unusedGraftSourceTextureKeys). 칠하기·맵 편집이 이식 칸을 처음 두면
   // 프레임당 한 번만 확인해 그때 싣는다. 싣는 동안 그 칸은 가져오기 길과 같이 바탕 시트로 그려지고, 끝나면 다시 굽는다.
   private graftSourceCheckQueued = false;
-  private readonly graftSourcesRequested = new WeakSet<object>();
+  // 이미 싣기를 부탁한 소스 칩셋 키. 타일셋 객체로 기억하면 같은 타일셋에서 두 번째로 새 소스가 필요해질 때
+  // (기물을 하나 더 찍을 때) 다시 부탁하지 않아 그 기물이 빈 칸으로 그려졌다 — 소스 키 단위로 기억한다.
+  private readonly graftSourcesRequested = new Set<string>();
   private queueGraftSourceCheck(): void {
     if (this.graftSourceCheckQueued) return;
     this.graftSourceCheckQueued = true;
@@ -1322,9 +1324,11 @@ export class EditScene extends PhaserRuntime.Scene {
       const mapId = this.mapId();
       const map = mapId ? project.maps[mapId] : undefined;
       const tileset = map ? project.tilesets[map.tilesetId] : undefined;
-      if (!map || !tileset || this.graftSourcesRequested.has(tileset)) return;
-      if (!mapNeedsUnloadedGraftSources(map, tileset, (key) => this.textures.exists(key))) return;
-      this.graftSourcesRequested.add(tileset);
+      if (!map || !tileset) return;
+      const missing = unloadedGraftSourcesForMap(map, tileset, (key) => this.textures.exists(key))
+        .filter((key) => !this.graftSourcesRequested.has(key));
+      if (missing.length === 0) return;
+      for (const key of missing) this.graftSourcesRequested.add(key);
       ensureBundledProjectTextures(this, project, this.requestTextureRedraw);
     });
   }

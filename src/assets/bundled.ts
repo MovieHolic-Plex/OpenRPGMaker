@@ -967,6 +967,11 @@ const graftUseCache = new WeakMap<object, readonly { readonly targetTile: number
  * EditScene 이 ensureBundledProjectTextures 를 부를지 정한다(unusedGraftSourceTextureKeys 가 부팅에서 뺀 것을 그때 싣는다).
  */
 export function mapNeedsUnloadedGraftSources(map: GameMap, tileset: TilesetDef, loaded: (textureKey: string) => boolean): boolean {
+  return unloadedGraftSourcesForMap(map, tileset, loaded).length > 0;
+}
+
+/** 맵이 쓰는 이식 칸 가운데 소스 칩셋이 아직 안 실린 것들의 소스 키(중복 없음). */
+export function unloadedGraftSourcesForMap(map: GameMap, tileset: TilesetDef, loaded: (textureKey: string) => boolean): string[] {
   let grafts = graftUseCache.get(tileset);
   if (!grafts) {
     grafts = activeTileGrafts(tileset)
@@ -974,15 +979,17 @@ export function mapNeedsUnloadedGraftSources(map: GameMap, tileset: TilesetDef, 
       .map((graft) => ({ targetTile: graft.targetTile, sourceChipset: graft.sourceChipset }));
     graftUseCache.set(tileset, grafts);
   }
-  if (grafts.length === 0) return false;
+  if (grafts.length === 0) return [];
   const numbers = new Set<number>();
   collectProjectNumbers(map, numbers);
+  const missing = new Set<string>();
   for (const graft of grafts) {
+    if (missing.has(graft.sourceChipset)) continue;
     if (numbers.has(graft.targetTile) && !loaded(graft.sourceChipset) && !loaded(rawChipsetTextureKey(graft.sourceChipset))) {
-      return true;
+      missing.add(graft.sourceChipset);
     }
   }
-  return false;
+  return [...missing];
 }
 
 const BUNDLED_CHIPSET_TEXTURE_KEYS: ReadonlySet<string> = new Set([...BUNDLED_EASYRPG_CHIPSET_ASSETS, ...BUNDLED_REFERENCE_CHIPSET_ASSETS].map((asset) => asset.textureKey));
