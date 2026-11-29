@@ -45,8 +45,8 @@ import {
   installPaletteTileContextMenu,
   isRawPaletteSheetOpen,
   makePaletteAdvancedBrowser,
+  makePaletteContextChrome,
   makePaletteSmartBody,
-  makePaletteSmartTabs,
   PALETTE_SMART_PANEL_ID,
   preparePaletteTileReveal,
   setRawPaletteSheetOpen,
@@ -728,7 +728,7 @@ function makePaletteSurface(input: {
     resetChipsetScroll = true;
     renderPalettePreservingViewport();
   };
-  if (smart) root.append(makePaletteSmartTabs(tileset, rerenderPalette));
+  if (smart) root.append(makePaletteContextChrome(tileset, rerenderPalette));
   if (smart && smartView !== "tiles") {
     const catalogBody = makePaletteSmartBody(tileset, renderPalettePreservingViewport, selectPaletteTile);
     root.append(catalogBody);

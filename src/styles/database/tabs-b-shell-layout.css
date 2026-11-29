@@ -25,7 +25,7 @@
   --mono: var(--font-mono);
   --status-warning: var(--warning);
   --status-success: var(--success);
-  --pixel-grid: rgba(42, 37, 33, 0.08);
+  --pixel-grid: rgba(22, 36, 58, 0.08);
 }
 /* button.btn 은 editor/core.part-1.css:97 이 단독 소유한다. 여기 있던 블록은 삭제된
    RM2K3/Win2k 셸 스킨(0864daf9)의 잔재인데, 이 파일이 index.css 상 core 보다 뒤에

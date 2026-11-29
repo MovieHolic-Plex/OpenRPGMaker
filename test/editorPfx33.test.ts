@@ -1740,7 +1740,9 @@ describe("editorPanelsSuite10", () => {
         mount(smartTileset());
         expect(find("palette-tab-brush")?.getAttribute("aria-selected")).toBe("true");
         expect(find("palette-tab-brush")?.textContent).toBe("브러시");
-        expect(find("palette-tab-tiles")?.textContent).toBe("낱장 타일(고급)");
+        expect(find("palette-tab-tiles")?.textContent).toBe("낱장 타일 보기");
+        expect(find("palette-context-name")).not.toBeNull();
+        expect(find("palette-smart-chips")?.hidden).toBe(true);
         expect(find("tile-palette")).toBeNull();
         const card = find("palette-brush-auto:dirt-road");
         expect(card?.querySelector(".palette-card-name")?.textContent).toContain("흙길");

@@ -190,6 +190,8 @@
 }
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-catalog-search { padding-left: 28px; }
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-smart-tabs { background: transparent; padding: 0 6px; }
+/* 맥락 공개형: 옛 「타일 · 타일셋」 머리는 숨기고, 이름·검색·⋯ 가 그 자리를 대신한다. */
+.palette-work-pane.is-paint:has(.palette-context-head) > .tile-section-head { display: none; }
 
 /* 폰 폭: 펼친 왼쪽 열(aside)이 캔버스 위에 덮도록 기준 상자를 만든다 — 덮는 규칙은 18-assistant-deck.css(vm-qa15 묶음 1). */
 @media (max-width: 699px) {

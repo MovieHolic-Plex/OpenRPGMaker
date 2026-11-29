@@ -15,29 +15,29 @@ for(const m of s.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) console.log(`| \`${m[1]
 ## 1. 토큰 값 (자동 생성)
 | 토큰 | 값 |
 |---|---|
-| `--bg-base` | `#FFFFFF` |
-| `--bg-surface` | `#F7F7F5` |
+| `--bg-base` | `#F5F8FC` |
+| `--bg-surface` | `#FFFFFF` |
 | `--bg-raised` | `#FFFFFF` |
 | `--bg-overlay` | `#FFFFFF` |
-| `--bg-inset` | `#F2F2F0` |
-| `--bg-canvas` | `#E9E9E7` |
+| `--bg-inset` | `#F3F6FB` |
+| `--bg-canvas` | `#E6EDF6` |
 | `--bg-glass` | `rgba(255, 255, 255, 0.92)` |
 | `--bg-glass-panel` | `rgba(255, 255, 255, 0.78)` |
 | `--glass-blur-panel` | `blur(24px) saturate(1.08)` |
 | `--bg-scrim` | `rgba(15, 15, 15, 0.40)` |
-| `--bg-hover` | `rgba(55, 53, 47, 0.06)` |
-| `--bg-active` | `rgba(55, 53, 47, 0.10)` |
-| `--control-bg` | `rgba(55, 53, 47, 0.04)` |
-| `--control-bg-hover` | `rgba(55, 53, 47, 0.08)` |
-| `--control-bg-active` | `rgba(55, 53, 47, 0.12)` |
-| `--border-subtle` | `rgba(55, 53, 47, 0.09)` |
-| `--border-default` | `rgba(55, 53, 47, 0.16)` |
-| `--border-strong` | `rgba(55, 53, 47, 0.56)` |
-| `--text-1` | `#1F1F1E` |
-| `--text-2` | `#5F5E5B` |
-| `--text-3` | `#656460` |
-| `--text-placeholder` | `#656460` |
-| `--text-disabled` | `#A3A29E` |
+| `--bg-hover` | `rgba(22, 36, 58, 0.06)` |
+| `--bg-active` | `rgba(22, 36, 58, 0.10)` |
+| `--control-bg` | `rgba(22, 36, 58, 0.04)` |
+| `--control-bg-hover` | `rgba(22, 36, 58, 0.08)` |
+| `--control-bg-active` | `rgba(22, 36, 58, 0.12)` |
+| `--border-subtle` | `rgba(22, 36, 58, 0.10)` |
+| `--border-default` | `rgba(22, 36, 58, 0.16)` |
+| `--border-strong` | `rgba(22, 36, 58, 0.56)` |
+| `--text-1` | `#172033` |
+| `--text-2` | `#3A4A60` |
+| `--text-3` | `#4E5E74` |
+| `--text-placeholder` | `#4E5E74` |
+| `--text-disabled` | `#8B98A8` |
 | `--accent` | `#1F6FC5` |
 | `--accent-hover` | `#185BA3` |
 | `--accent-active` | `#164F8E` |
@@ -92,8 +92,8 @@ for(const m of s.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) console.log(`| \`${m[1]
 | `--space-4` | `16px` |
 | `--space-5` | `24px` |
 | `--space-6` | `32px` |
-| `--shadow-pop` | `0 4px 12px rgba(15, 15, 15, 0.08), 0 12px 32px rgba(15, 15, 15, 0.10)` |
-| `--shadow-modal` | `0 8px 24px rgba(15, 15, 15, 0.10), 0 24px 64px rgba(15, 15, 15, 0.14)` |
+| `--shadow-pop` | `0 1px 2px rgba(22, 36, 58, 0.06), 0 8px 24px rgba(22, 36, 58, 0.08)` |
+| `--shadow-modal` | `0 8px 24px rgba(22, 36, 58, 0.10), 0 24px 64px rgba(22, 36, 58, 0.14)` |
 | `--shadow-control` | `0 0.5px 1px color-mix(in srgb, var(--black-soft) 8%, transparent), 0 2px 4px color-mix(in srgb, var(--black-soft) 6%, transparent)` |
 | `--focus-color` | `var(--accent)` |
 | `--focus-ring` | `0 0 0 2px var(--focus-color)` |

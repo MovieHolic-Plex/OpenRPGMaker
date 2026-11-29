@@ -34,6 +34,7 @@ import { paletteStampFromKit } from "@/editor/harnessSuggestion/structureKitMode
 import { store } from "@/project/store";
 import type { TilesetDef } from "@/project/types";
 import { el } from "@/util/dom";
+import { setBrushSettingsOpen } from "@/editor/panels/brushSettingsDisclosure";
 import { toast } from "@/util/toast";
 
 export type PaletteViewId = "brush" | "tiles";
@@ -58,7 +59,10 @@ const viewByTileset = new Map<string, PaletteViewId>();
 let useChip: PaletteUseId = "all";
 let catalogQuery = "";
 let activeTerrainId: string | null = null;
-let showFavorites = false;
+let searchOpen = false;
+let filterOpen = false;
+let favoritesManage = false;
+let menuOpen = false;
 let rawSheetOpen = false;
 let hoverLabel: string | null = null;
 let searchTimer: ReturnType<typeof setTimeout> | null = null;
@@ -76,7 +80,10 @@ export function resetSmartPaletteForTests(): void {
   useChip = "all";
   catalogQuery = "";
   activeTerrainId = null;
-  showFavorites = false;
+  searchOpen = false;
+  filterOpen = false;
+  favoritesManage = false;
+  menuOpen = false;
   rawSheetOpen = false;
   hoverLabel = null;
   expandedUses.clear();
@@ -114,7 +121,10 @@ export function smartPaletteInputToken(tileset: TilesetDef): string {
     currentPaletteView(tileset),
     useChip,
     catalogQuery,
-    showFavorites ? "fav" : "",
+    searchOpen ? "search" : "",
+    filterOpen ? "filter" : "",
+    favoritesManage ? "manage" : "",
+    menuOpen ? "menu" : "",
     rawSheetOpen ? "raw" : "",
     activeTerrainId ?? "",
     hoverLabel ?? "",
@@ -137,6 +147,120 @@ export function isRawPaletteSheetOpen(): boolean {
 
 export function setRawPaletteSheetOpen(next: boolean): void {
   rawSheetOpen = next;
+}
+
+function shortTilesetHeading(name: string): string {
+  return name.replace(/\s*\([^)]*\)\s*/gu, " ").replace(/\s*도시\s*$/u, "").replace(/\s+/g, " ").trim();
+}
+
+/** 맥락 공개형 머리. 기본은 타일셋 이름·검색·⋯ 뿐이고, 나머지 조절은 ⋯ 안에 둔다. */
+export function makePaletteContextChrome(tileset: TilesetDef, onRerender: () => void): HTMLElement {
+  const view = currentPaletteView(tileset);
+  const search = makeCatalogSearch(onRerender, view === "tiles" ? "라벨·태그 검색" : "브러시·타일 이름 검색");
+  search.hidden = !searchOpen && catalogQuery.trim().length === 0;
+  const menu = el("div", {
+    class: "palette-more-menu",
+    attrs: { role: "menu", "aria-label": "타일 팔레트 메뉴" },
+    dataset: { testid: "palette-more-menu" },
+  });
+  menu.hidden = !menuOpen;
+  const item = (testId: string, label: string, onClick: () => void, pressed?: boolean): HTMLButtonElement => el("button", {
+    class: "palette-more-item" + (pressed ? " is-active" : ""),
+    text: label,
+    attrs: {
+      type: "button",
+      role: "menuitem",
+      "aria-pressed": pressed === undefined ? "false" : String(pressed),
+      "aria-selected": pressed ? "true" : "false",
+    },
+    dataset: { testid: testId },
+    on: {
+      click: () => {
+        menuOpen = false;
+        onClick();
+      },
+    },
+  });
+  menu.append(
+    item("palette-tab-tiles", "낱장 타일 보기", () => {
+      catalogQuery = "";
+      searchOpen = false;
+      viewByTileset.set(tileset.id, "tiles");
+      onRerender();
+    }, view === "tiles"),
+    item("palette-filter-toggle", "분류로 거르기", () => {
+      filterOpen = !filterOpen;
+      onRerender();
+    }, filterOpen),
+    item("palette-favorites-manage", "즐겨찾기 관리", () => {
+      favoritesManage = !favoritesManage;
+      onRerender();
+    }, favoritesManage),
+    el("hr", { class: "palette-more-rule" }),
+    item("palette-change-tileset", "타일셋 바꾸기", () => {
+      document.querySelector<HTMLButtonElement>('[data-testid="palette-tileset-name"]')?.click();
+    }),
+    item("palette-menu-brush-settings", "붓 설정", () => setBrushSettingsOpen(true)),
+    item("palette-tab-brush", "브러시", () => {
+      catalogQuery = "";
+      searchOpen = false;
+      viewByTileset.set(tileset.id, "brush");
+      onRerender();
+    }, view === "brush"),
+  );
+  const backToBrush = menu.querySelector<HTMLElement>('[data-testid="palette-tab-brush"]');
+  if (backToBrush) backToBrush.hidden = view === "brush";
+  const searchButton = el("button", {
+    class: "palette-icon-button" + (searchOpen || catalogQuery.trim().length > 0 ? " is-active" : ""),
+    attrs: { type: "button", "aria-label": "검색", "aria-expanded": String(!search.hidden), title: "검색" },
+    dataset: { testid: "palette-search-toggle" },
+    children: [searchIcon()],
+    on: {
+      click: () => {
+        searchOpen = Boolean(search.hidden);
+        menuOpen = false;
+        onRerender();
+        if (searchOpen) requestAnimationFrame(() => document.querySelector<HTMLInputElement>('[data-testid="palette-catalog-search"]')?.focus());
+      },
+    },
+  });
+  const more = el("button", {
+    class: "palette-icon-button palette-more-button" + (menuOpen ? " is-active" : ""),
+    text: "⋯",
+    attrs: { type: "button", "aria-label": "더 보기", "aria-expanded": String(menuOpen), "aria-haspopup": "menu", title: "더 보기" },
+    dataset: { testid: "palette-more" },
+    on: {
+      click: (event) => {
+        event.stopPropagation();
+        menuOpen = !menuOpen;
+        onRerender();
+      },
+    },
+  });
+  const head = el("div", {
+    class: "palette-context-head",
+    dataset: { testid: "palette-context-head" },
+    children: [
+      el("span", { class: "palette-context-name", text: shortTilesetHeading(tileset.name), attrs: { translate: "no" }, dataset: { testid: "palette-context-name" } }),
+      searchButton,
+      more,
+      menu,
+    ],
+  });
+  const chrome = el("div", { class: "palette-context-chrome", dataset: { testid: "palette-context-chrome" }, children: [head, search] });
+  if (menuOpen) {
+    queueMicrotask(() => {
+      const close = (event: Event): void => {
+        const target = event.target;
+        if (target instanceof Node && chrome.contains(target)) return;
+        menuOpen = false;
+        document.removeEventListener("pointerdown", close);
+        onRerender();
+      };
+      document.addEventListener("pointerdown", close);
+    });
+  }
+  return chrome;
 }
 
 export function makePaletteSmartTabs(tileset: TilesetDef, onRerender: () => void): HTMLElement {
@@ -215,9 +339,10 @@ export function makePaletteSmartBody(
     class: "palette-smart",
     dataset: { testid: "palette-smart", paletteView: "brush" },
   });
-  shell.append(makeCatalogSearch(onRerender, "브러시·타일 이름 검색"));
-  shell.append(makeShortcutRow(tileset, onSelectTile, onRerender));
-  shell.append(makeUseChips(tileset, "brush", onRerender));
+  shell.append(makeFrequentRow(tileset, onSelectTile, onRerender));
+  const chips = makeUseChips(tileset, "brush", onRerender);
+  chips.hidden = !filterOpen;
+  shell.append(chips);
   const query = catalogQuery.trim();
   if (query.length > 0) {
     shell.append(makeSearchResults(tileset, query, onRerender, onSelectTile));
@@ -246,9 +371,9 @@ export function makePaletteAdvancedBrowser(
     class: "palette-smart palette-advanced",
     dataset: { testid: "palette-advanced", paletteView: "tiles" },
   });
-  shell.append(makeCatalogSearch(onRerender, "라벨·태그 검색"));
-  shell.append(makeShortcutRow(tileset, onSelectTile, onRerender));
-  shell.append(makeUseChips(tileset, "tiles", onRerender));
+  const chips = makeUseChips(tileset, "tiles", onRerender);
+  chips.hidden = !filterOpen;
+  shell.append(chips);
   const body = el("div", {
     class: "palette-smart-body palette-advanced-body",
     attrs: { id: PALETTE_SMART_PANEL_ID, role: "tabpanel" },
@@ -464,39 +589,46 @@ function searchIcon(): HTMLElement {
   return wrap;
 }
 
-function makeShortcutRow(
+function makeFrequentRow(
   tileset: TilesetDef,
   onSelectTile: (index: number) => void,
   onRerender: () => void,
 ): HTMLElement {
   const row = el("div", { class: "palette-shortcut-row", dataset: { testid: "palette-shortcut-row" } });
-  row.append(el("span", { class: "palette-shortcut-label", text: "최근 사용" }));
-  const tiles = el("div", { class: "palette-recent-tiles", attrs: { role: "list", "aria-label": "최근 사용" } });
-  const recent = recentTilesOrDefaults(tileset);
-  for (const index of recent) tiles.append(makeMiniTile(tileset, index, `palette-recent-${index}`, onSelectTile));
-  row.append(tiles);
-  row.append(el("button", {
-    class: "palette-fav-toggle" + (showFavorites ? " is-active" : ""),
-    text: "★ 즐겨찾기",
-    attrs: { type: "button", "aria-pressed": showFavorites ? "true" : "false" },
-    dataset: { testid: "palette-favorites-toggle" },
-    on: {
-      click: () => {
-        showFavorites = !showFavorites;
+  row.append(el("span", { class: "palette-shortcut-label", text: "자주 쓰는", dataset: { testid: "palette-shortcut-label" } }));
+  const tiles = el("div", { class: "palette-recent-tiles", attrs: { role: "list", "aria-label": "자주 쓰는" } });
+  for (const index of frequentTiles(tileset)) {
+    const button = makeMiniTile(tileset, index, `palette-recent-${index}`, onSelectTile);
+    if (isFavoriteTile(index)) button.classList.add("is-favorite");
+    if (favoritesManage) {
+      button.append(el("span", {
+        class: "palette-frequent-star" + (isFavoriteTile(index) ? " is-on" : ""),
+        text: "★",
+        attrs: { "aria-hidden": "true" },
+      }));
+      button.addEventListener("click", (event) => {
+        event.stopPropagation();
+        toggleFavoriteTile(index);
         onRerender();
-      },
-    },
-  }));
-  const wrap = el("div", { class: "palette-shortcut-wrap" });
-  wrap.append(row);
-  if (showFavorites) {
-    const favRow = el("div", { class: "palette-recent-tiles palette-fav-tiles", attrs: { role: "list", "aria-label": "즐겨찾기" }, dataset: { testid: "palette-favorites" } });
-    const favorites = favoriteTilesSnapshot().filter((index) => index >= 0 && index < tileset.count);
-    if (favorites.length === 0) favRow.append(el("span", { class: "palette-shortcut-empty", text: "별을 누르면 여기에 모입니다" }));
-    for (const index of favorites) favRow.append(makeMiniTile(tileset, index, `palette-favorite-${index}`, onSelectTile));
-    wrap.append(favRow);
+      }, true);
+    }
+    tiles.append(button);
   }
-  return wrap;
+  row.append(tiles);
+  return row;
+}
+
+function frequentTiles(tileset: TilesetDef): number[] {
+  const out: number[] = [];
+  const seen = new Set<number>();
+  const push = (index: number): void => {
+    if (index < 0 || index >= tileset.count || seen.has(index) || out.length >= RECENT_ROW) return;
+    seen.add(index);
+    out.push(index);
+  };
+  for (const index of favoriteTilesSnapshot()) push(index);
+  for (const index of recentTilesOrDefaults(tileset)) push(index);
+  return out;
 }
 
 function recentTilesOrDefaults(tileset: TilesetDef): number[] {
