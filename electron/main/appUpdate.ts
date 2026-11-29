@@ -29,11 +29,6 @@ import {
   type AppUpdateWhatsNew,
 } from "../shared/appUpdate";
 
-export interface RegisterAppUpdateOptions {
-  /** 설치기 실행·종료 직전에 AI 워커·호스트·보조 창을 먼저 정리하는 훅(Windows 파일 잠금 지연 방지). */
-  readonly beforeInstall?: () => void;
-}
-
 type Updater = typeof import("electron-updater").autoUpdater;
 
 interface StoredPrefs {
@@ -52,7 +47,6 @@ let timer: ReturnType<typeof setInterval> | null = null;
 let installing = false;
 let manualCheckInFlight = false;
 let manualDownloadOwned = false;
-let beforeInstallHook: (() => void) | null = null;
 /** 켜질 때의 경로 환경 변수. 이 모듈은 main.ts 가 import 할 때 평가되므로 startApp 이 값을 쓰기 전이다. */
 const launchEnv = snapshotLaunchEnv(process.env);
 
@@ -327,7 +321,9 @@ async function attachUpdater(): Promise<void> {
     });
     autoUpdater.on("error", (error) => {
       console.warn("[update] 오류:", error instanceof Error ? error.message : String(error));
-      const reportToUser = manualCheckInFlight || manualDownloadOwned || state.kind === "checking";
+      const wasInstalling = installing;
+      if (wasInstalling) installing = false;
+      const reportToUser = wasInstalling || manualCheckInFlight || manualDownloadOwned || state.kind === "checking";
       manualDownloadOwned = false;
       if (reportToUser) {
         setState({ kind: "error", message: friendlyUpdateError(error) });
@@ -404,17 +400,13 @@ export function installAppUpdate(): boolean {
   // 새 판은 이 실행의 process.env 를 물려받는다 — 이 실행이 쓴 워커·렌더러 경로를 떼야 새 판이 자기 경로를 찾는다.
   restoreLaunchEnv(process.env, launchEnv);
   e2eNote("install");
-  // 설치기가 파일을 덮어쓰기 전에 AI 워커(OPRN Studio.exe)·호스트·보조 창을 먼저 종료시킨다(Windows 파일 잠금 방지).
-  try {
-    beforeInstallHook?.();
-  } catch (error) {
-    console.warn("[update] 설치 전 정리 실패:", error);
-  }
   const { isSilent, isForceRunAfter } = appUpdateQuitAndInstallOptions({
     platform: process.platform,
     e2e: Boolean(e2eLog()),
   });
   // 다음 틱에 quitAndInstall 을 호출해 IPC 응답이 즉시 돌아가게 한다(Linux 동기 mv 중 렌더러 블로킹 방지).
+  // 워커·호스트·창 정리는 quitAndInstall 이 성공해 app.quit() → before-quit 에 진입한 뒤에만 수행한다
+  // (설치 실패 시 서비스가 닫힌 채 앱이 계속 떠 있지 않도록 보장).
   // AppImage 는 새 파일을 바로 띄우므로 그 실행이 아직 이 실행의 한 번만 실행 잠금과 겹친다 —
   // 새 실행은 APPIMAGE_SILENT_INSTALL 표시를 보고 잠금이 풀릴 때까지 기다린다(boot.ts).
   setImmediate(() => {
@@ -433,8 +425,7 @@ export function isInstallingAppUpdate(): boolean {
   return installing;
 }
 
-export function registerAppUpdate(options: RegisterAppUpdateOptions = {}): void {
-  beforeInstallHook = options.beforeInstall ?? null;
+export function registerAppUpdate(): void {
   mode = appUpdateModeFor({ platform: process.platform, isPackaged: app.isPackaged, env: process.env });
   prefs = readPrefs();
   adoptWhatsNew();

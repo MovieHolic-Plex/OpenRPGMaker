@@ -1274,6 +1274,9 @@ export function renderAppUpdateControl(options: AppUpdateControlOptions = {}): {
       detail.textContent = "최신 버전을 확인하고 있어요.";
       void update.check().then((next) => {
         publish(next);
+        if (next.state.kind === "available" || next.state.kind === "downloading" || next.state.kind === "ready") {
+          activeDialogOpener?.();
+        }
       }, (error: unknown) => {
         const message = error instanceof Error ? error.message : "업데이트를 확인하지 못했어요.";
         detail.textContent = message;

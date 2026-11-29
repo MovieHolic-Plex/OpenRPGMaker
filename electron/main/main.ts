@@ -1441,14 +1441,7 @@ export async function startApp(boot: BootContext): Promise<void> {
   }
   registerAssetBrowser();
   registerAssetStore({ hasProject: (webContentsId) => sessions.get(webContentsId) !== null });
-  registerAppUpdate({
-    beforeInstall: () => {
-      void companionServer?.close();
-      agentHost?.close();
-      for (const host of teamHosts.values()) void host.close();
-      destroyAuxiliaryChildren();
-    },
-  });
+  registerAppUpdate();
   registerDeepLinkProtocol();
   mainMark("handlersRegistered");
   // 첫 실행 인자(Windows·Linux)와 본체를 읽기 전에 온 링크·두 번째 실행을 이제 처리한다. 이후 것은 바로 받는다.
@@ -1504,9 +1497,22 @@ export async function startApp(boot: BootContext): Promise<void> {
   });
 }
 
+function closeBackgroundServices(): void {
+  const companion = companionServer;
+  companionServer = null;
+  void companion?.close();
+  const host = agentHost;
+  agentHost = null;
+  host?.close();
+  for (const teamHost of teamHosts.values()) void teamHost.close();
+  teamHosts.clear();
+}
+
 app.on("before-quit", (event) => {
   // 업데이트 칩으로 재시작: 렌더러가 저장을 마친 뒤 부른다. 저장 확인을 다시 거치면 설치기가 기다리다 끝난다.
+  // quitAndInstall 이 성공해 app.quit() 에 들어온 시점이므로 AI 워커·호스트·창을 즉시 함께 정리한다.
   if (isInstallingAppUpdate()) {
+    closeBackgroundServices();
     destroyAuxiliaryChildren();
     for (const window of appWindows) if (!window.isDestroyed()) window.destroy();
     return;
@@ -1528,7 +1534,5 @@ app.on("window-all-closed", () => {
 });
 
 app.on("will-quit", () => {
-  void companionServer?.close();
-  agentHost?.close();
-  for (const host of teamHosts.values()) void host.close();
+  closeBackgroundServices();
 });
