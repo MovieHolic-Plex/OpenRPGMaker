@@ -82,7 +82,9 @@ describe("wizarding_world v2 outdoor composer & multi-room interiors", () => {
     const r1 = BUILD_HAND_INTERIOR_ROOM_TOOL.run(project, {
       tileset: "wizarding_world",
       name: "본관 홀",
-      layout: { program: "wz-great-hall", seed: 1 },
+      rooms: [{ id: "hall", x0: 1, y0: 1, x1: 8, y1: 6, floor: "wz-v2-in-floor-limestone", wall: "wz-v2-in-wall-castle-arch" }],
+      exit: { room: "hall", width: 2 },
+      exitWidth: 2,
     });
     const baseRawId = (r1.data as { mapId: string }).mapId;
     const hallId = "map_hall";
@@ -99,12 +101,33 @@ describe("wizarding_world v2 outdoor composer & multi-room interiors", () => {
     project.maps[annexId] = { ...project.maps[annexRawId]!, id: annexId };
     delete project.maps[annexRawId];
 
+    // Authored portal with matching suffix length (e.g. ev_custom_portals_2) must NOT be misclassified as generated!
+    project.maps[outId]!.events.push({
+      id: "ev_custom_portals_2",
+      name: "작성자 포탈",
+      x: 1,
+      y: 1,
+      pages: [{
+        id: "p1",
+        conditions: {},
+        graphic: { kind: "none" },
+        moveType: "fixed",
+        moveSpeed: 3,
+        moveFrequency: 3,
+        options: { walkAnime: false, stepAnime: false, directionFix: true, through: false },
+        priority: "belowCharacters",
+        trigger: { kind: "actionButton" },
+        commands: [{ id: "c1", kind: "transfer", mode: "direct", mapId: hallId, x: 2, y: 2, direction: "retain", fade: "black" }],
+      }],
+    } as never);
+
     const firstHallLink = LINK_WIZARDING_WORLD_INTERIOR_TOOL.run(project, {
       mapId: outId,
       door: door1,
       interiorMapId: hallId,
     });
     const firstEnterTo = (firstHallLink.data as { enterTo: { x: number; y: number }; exitCells: { x: number; y: number }[] });
+    expect(firstEnterTo.exitCells).toHaveLength(2);
 
     LINK_WIZARDING_WORLD_INTERIOR_TOOL.run(project, {
       mapId: outId,
@@ -112,27 +135,25 @@ describe("wizarding_world v2 outdoor composer & multi-room interiors", () => {
       interiorMapId: annexId,
     });
 
-    // Place a playerTouch transfer on the first enterTo cell of map_hall so relink must pick the next exit lane or fail cleanly
-    if (firstEnterTo.exitCells.length >= 2) {
-      project.maps[hallId]!.events.push({
-        id: "ev_custom_stair",
-        name: "계단 이동",
-        x: firstEnterTo.enterTo.x,
-        y: firstEnterTo.enterTo.y,
-        pages: [{
-          id: "p1",
-          conditions: {},
-          graphic: { kind: "none" },
-          moveType: "fixed",
-          moveSpeed: 3,
-          moveFrequency: 3,
-          options: { walkAnime: false, stepAnime: false, directionFix: true, through: false },
-          priority: "belowCharacters",
-          trigger: { kind: "playerTouch" },
-          commands: [{ id: "c1", kind: "transfer", mode: "direct", mapId: annexId, x: 2, y: 2, direction: "retain", fade: "black" }],
-        }],
-      } as never);
-    }
+    // Place a playerTouch transfer on the first enterTo cell of map_hall so relink must pick the available second lane
+    project.maps[hallId]!.events.push({
+      id: "ev_custom_stair",
+      name: "계단 이동",
+      x: firstEnterTo.enterTo.x,
+      y: firstEnterTo.enterTo.y,
+      pages: [{
+        id: "p1",
+        conditions: {},
+        graphic: { kind: "none" },
+        moveType: "fixed",
+        moveSpeed: 3,
+        moveFrequency: 3,
+        options: { walkAnime: false, stepAnime: false, directionFix: true, through: false },
+        priority: "belowCharacters",
+        trigger: { kind: "playerTouch" },
+        commands: [{ id: "c1", kind: "transfer", mode: "direct", mapId: annexId, x: 2, y: 2, direction: "retain", fade: "black" }],
+      }],
+    } as never);
 
     const relinkHall = LINK_WIZARDING_WORLD_INTERIOR_TOOL.run(project, {
       mapId: outId,
@@ -141,13 +162,12 @@ describe("wizarding_world v2 outdoor composer & multi-room interiors", () => {
       replace: true,
     });
     const relinkData = relinkHall.data as { enterTo: { x: number; y: number } };
-    if (firstEnterTo.exitCells.length >= 2) {
-      expect(relinkData.enterTo).not.toEqual(firstEnterTo.enterTo);
-    }
-    // Annex entrance on outdoor map must still exist!
+    expect(relinkData.enterTo).not.toEqual(firstEnterTo.enterTo);
+    // Annex entrance and authored portal on outdoor map must still exist!
     expect((project.maps[outId]!.events ?? []).some((e) => e.id === `ev_wz_in_${annexId}`)).toBe(true);
+    expect((project.maps[outId]!.events ?? []).some((e) => e.id === "ev_custom_portals_2")).toBe(true);
 
-    // Blocking every candidate enterTo cell with a playerTouch transfer rejects with interior-entry-blocked
+    // Blocking every remaining candidate enterTo cell with a playerTouch transfer rejects with interior-entry-blocked
     for (const ec of firstEnterTo.exitCells) {
       project.maps[hallId]!.events.push({
         id: `ev_touch_block_${ec.x}`,

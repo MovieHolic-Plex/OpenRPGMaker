@@ -231,7 +231,7 @@ export const LINK_WIZARDING_WORLD_INTERIOR_TOOL: ToolDefinition = {
     const inBase = `ev_wz_in_${inner.id}`;
     const isGeneratedEntranceFor = (e: GameEvent, targetInteriorId: string): boolean => {
       const base = `ev_wz_in_${targetInteriorId}`;
-      const idMatch = e.id === base || /^_\d+$/u.test(e.id.slice(base.length));
+      const idMatch = e.id === base || (e.id.startsWith(`${base}_`) && /^\d+$/u.test(e.id.slice(base.length + 1)));
       if (!idMatch) return false;
       return (e.pages ?? []).some((pg) => (pg.commands ?? []).some((cmd) => cmd.kind === "transfer" && cmd.mapId === targetInteriorId));
     };
