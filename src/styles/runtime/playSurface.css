@@ -91,8 +91,7 @@
    특이도는 위 기본·hover 규칙과 같은 접두를 써서 이긴다. 터치 배치는 토글이 무대 밖이라 이 규칙이 닿지 않는다. */
 [data-play-input-owner="keyboard-only"] .play-viewport:has(:is([data-testid="main-menu"], .runtime-shop-overlay)) > [data-play-input-owner="host-fullscreen"].play-fullscreen-toggle,
 [data-play-input-owner="keyboard-only"] .play-viewport:has(:is([data-testid="main-menu"], .runtime-shop-overlay)) > [data-play-input-owner="host-fullscreen"].play-fullscreen-toggle:hover {
-  opacity: 0;
-  pointer-events: none;
+  display: none;
 }
 /* 컷신 건너뛰기 안내는 토글이 있을 때만 그 폭(22px + 여백 8px = 30 화면 px)만큼 왼쪽으로 비킨다 — 토글은 화면 px, 안내는 무대 논리 px 라 배율로 환산한다
    (1.36 VQA #30). 토글이 없는 게임은 그대로. */

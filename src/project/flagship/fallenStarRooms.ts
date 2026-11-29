@@ -657,7 +657,7 @@ export function rebuildFallenRooms(project: Project, exec: Exec, ids: { hub: str
       y: cell.y,
       trigger: { kind: "action" },
       commands: [],
-      pages: [quietPage(`ev_fs_scope_block_${i}_p`, "막힘", [], "action", [], "same")],
+      pages: [{ ...quietPage(`ev_fs_scope_block_${i}_p`, "막힘", [], "action", [], "same"), overlapForbidden: true }],
     } as unknown as GameEvent);
   });
 
