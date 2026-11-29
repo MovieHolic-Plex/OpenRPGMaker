@@ -600,17 +600,4 @@ export function buildAuthoredPropStrip(input: AuthorPropPixelsInput): AuthoredPr
   };
 }
 
-/** 프로젝트의 `assets.uploaded` 에 저장된 커스텀 인터랙티브 프롭 엔트리를 복원한다. */
-export function extractCustomInteractivePropsFromUploaded(
-  uploaded: Readonly<Record<string, { readonly id: string; readonly dataUrl?: string; readonly meta?: Record<string, unknown> }>> | undefined,
-): InteractivePropEntry[] {
-  if (!uploaded) return [];
-  const out: InteractivePropEntry[] = [];
-  for (const asset of Object.values(uploaded)) {
-    const raw = asset?.meta?.interactiveProp as InteractivePropEntry | undefined;
-    if (raw && typeof raw.id === "string" && typeof raw.frameWidth === "number" && typeof raw.frames === "number") {
-      out.push(raw);
-    }
-  }
-  return out;
-}
+export { extractCustomInteractivePropsFromUploaded } from "@/project/interactiveProps";
