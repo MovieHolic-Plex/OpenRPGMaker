@@ -6,7 +6,7 @@ export const WORLD_MAP_CONCEPT = [
   "[World map]",
   "An overworld is its own map type, not a larger village. It is about 64×48 cells: ocean around continents, with snow, desert, forest and mountains. The character is drawn at half size and walks at half town speed. The map has its own looping world-map BGM and a minimap.",
   "Map hierarchy: the world map is the parent. A town and a dungeon are separate maps. An entrance is a two-way transfer — the cell in front of the town or cave on the world map, and the door cell inside that map. Walking either way changes the map, the walk speed and the BGM.",
-  "Build it with author_world_map or make_place {type:\"world\", name}. Those tools place the continents and both transfers. Do not paint a town and call it a world map. The entrance stays on the cell in front of the town or cave picture — do not move it to the map edge if a scene note asks for a door tile.",
+  "Build it with author_world_map or make_place {type:\"world\", name}. Those tools place the continents and both transfers. Do not paint a town and call it a world map. The transfer sits on the icon's entrance cell. The cell in front is where the player comes back. Do not move the transfer onto bare ground.",
 ].join("\n");
 
 export const V2_CORE_PROMPT = [

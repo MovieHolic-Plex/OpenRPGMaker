@@ -79,6 +79,13 @@ const stamp: ToolDefinition = {
       mapping.set(tile, id);
     }
     if (grafts.length) target.tileGrafts = grafts;
+    const entranceSource = icon.rows[icon.height - 1]![Math.floor(icon.width / 2)]!;
+    const entranceTile = mapping.get(entranceSource);
+    const entranceMeta = entranceTile === undefined ? undefined : target.tileMeta?.[entranceTile];
+    if (entranceMeta && !`${entranceMeta.label ?? ""} ${(entranceMeta.tags ?? []).join(" ")}`.includes("입구")) {
+      entranceMeta.label = `${entranceMeta.label ?? icon.name} 입구`;
+      entranceMeta.tags = [...(entranceMeta.tags ?? []), "입구"];
+    }
     for (let dy = 0; dy < icon.height; dy++) for (let dx = 0; dx < icon.width; dx++) {
       map.upperTiles[(at.y + dy) * map.width + at.x + dx] = mapping.get(icon.rows[dy]![dx]!)!;
     }

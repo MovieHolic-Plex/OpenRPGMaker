@@ -2,6 +2,8 @@ import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { createBlankProject } from "@/project/defaults/blankProject";
 import { isPassable } from "@/project/collision";
+import { isDoorArtCell } from "@/project/staging/doorCells";
+import { newScenePolishIssues } from "@/project/lint/scenePolishLint";
 import { resolveMapBgm } from "@/project/mapMusic";
 import { exceedsMapDimensionLimit } from "@/project/mapSizeLimits";
 import { isWorldPaceMap } from "@/project/worldMapPace";
@@ -42,10 +44,12 @@ describe("authorWorldMap", () => {
     expect(refused.summary).toContain("월드맵 빌드가 실행되지 않았다");
   });
 
-  it("조수 실행기로 월드맵을 지으면 마을·던전 왕복 이동이 통행 칸에 남는다", () => {
-    const project = createBlankProject();
-    const result = runTool({ project, assistantRun: true, currentMapId: project.startMapId }, "author_world_map", { name: "시험 세계", seed: 11 });
+  it("조수 실행기로 월드맵을 지으면 마을·던전 왕복 이동이 입구 칸에 남는다", () => {
+    const before = createBlankProject();
+    const ctx = { project: before, assistantRun: true as const, currentMapId: before.startMapId };
+    const result = runTool(ctx, "author_world_map", { name: "시험 세계", seed: 11 });
     expect(result.ok).toBe(true);
+    const project = ctx.project;
     const world = Object.values(project.maps).find((map) => map.mapRole === "world")!;
     const town = Object.values(project.maps).find((map) => map.name === "바람마을")!;
     const dungeon = Object.values(project.maps).find((map) => map.name === "바위굴")!;
@@ -64,6 +68,13 @@ describe("authorWorldMap", () => {
     expect(transfer(town.events[0]!).mapId).toBe(world.id);
     expect(transfer(world.events[1]!).mapId).toBe(dungeon.id);
     expect(transfer(dungeon.events[0]!).mapId).toBe(world.id);
+    expect(isDoorArtCell(project, world, world.events[0]!.x, world.events[0]!.y)).toBe(true);
+    expect(isDoorArtCell(project, world, world.events[1]!.x, world.events[1]!.y)).toBe(true);
+    expect(newScenePolishIssues(before, project).some((issue) => issue.code === "scene-transfer-off-door")).toBe(false);
+    const coastCenter = project.tilesets[world.tilesetId]?.autotileGroups?.find((group) => group.id === "worldmap-brush-grass-sea")?.variantMap?.["15"];
+    const landTiles = world.lowerTiles.filter((tile) => tile !== world.lowerTiles[0]);
+    const dotted = landTiles.filter((tile) => tile === coastCenter).length;
+    expect(dotted).toBeLessThan(landTiles.length * 0.05);
   });
 
   it("월드맵 곡 파일이 레포에 있다", () => {
