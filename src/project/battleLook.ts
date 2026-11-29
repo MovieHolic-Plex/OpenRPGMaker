@@ -192,10 +192,7 @@ export function normalizeBattleLook(value: unknown): BattleLookSettings | undefi
   pick("enemyHp", (v): v is boolean => typeof v === "boolean");
   pick("letterbox", (v): v is boolean => typeof v === "boolean");
   pick("grade", (v): v is boolean => typeof v === "boolean");
-  const monsterFontDefault = out.monsterTheme ? MONSTER_BATTLE_THEMES[out.monsterTheme].font : undefined;
-  if (isFontFamilyId(raw.font) && (raw.font !== base.font || (out.monsterTheme !== undefined && raw.font !== monsterFontDefault))) {
-    out.font = raw.font;
-  }
+  if (isFontFamilyId(raw.font)) out.font = raw.font;
   pick("accent", (v): v is string => isBattleAccentColor(v));
   for (const key of ["light", "dust", "vignette", "blur"] as const) pick(key, isLevel);
   return Object.keys(out).length ? out : undefined;
