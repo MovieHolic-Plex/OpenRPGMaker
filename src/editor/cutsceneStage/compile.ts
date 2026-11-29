@@ -227,7 +227,7 @@ export function compileStage(input: StageInput): StageResult {
   /** 한 걸음 시퀀스 → 시각 표. 시작 시각 t0. */
   const moveEvents = (a: ActorState, to: { x: number; y: number }, ms: number, ease: keyof typeof EASE, anim: "walk" | "bob" | "none" | undefined, t0: number, order: { n: number }): TimedEvent[] => {
     const events: TimedEvent[] = [];
-    const walkFrames = a.spec.walk ? a.spec.walk?.[directionOf(to.x - a.x, to.y - a.y)] : undefined;
+    const walkFrames = anim === "none" ? undefined : (a.spec.walk ? a.spec.walk?.[directionOf(to.x - a.x, to.y - a.y)] : undefined);
     const travel = Math.hypot(to.x - a.x, to.y - a.y);
     const bob = !walkFrames && shouldAutoBob(a, travel, ms, anim);
     if (!walkFrames && !bob) {
@@ -467,7 +467,7 @@ export function compileStage(input: StageInput): StageResult {
           const dir = step.dir ?? lastImpactDir.get(a.spec.name) ?? (a.spec.facing === "left" ? "left" : "right");
           if (a.spec.ghost || a.spec.mapTarget !== undefined) {
             if (a.spec.mapTarget !== undefined) {
-              events.push({ t: impactDelay, order: order.n++, beat: { kind: "look", target: a.spec.mapTarget, pose: "fallen", angle: dir === "left" ? -90 : 90 } });
+              events.push({ t: impactDelay, order: order.n++, beat: { kind: "look", target: a.spec.mapTarget, pose: dir === "left" ? "fallenLeft" : "fallen" } });
             }
             a.shown = false;
             end(impactDelay + ms);

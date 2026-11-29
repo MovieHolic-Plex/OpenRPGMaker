@@ -53,7 +53,7 @@ description: Use when directing picture-layer action cutscenes in OPRN Studio wi
    - 인물이 횡단보도 가운데까지 `anim:"walk"` 로 걸어간 뒤 → `pose:"right"`(트럭이 오른쪽에서 올 때)로 돌아보고 → 경적 `se` + 짧은 외침(`autoAdvance:true`) 또는 `wait: 220` → 트럭 `enter` (`ms: 480~550`).
    - 이 짧은 전조가 있어야 트럭이 갑자기 화면에 나타난 느낌이 아니라 «보고 피하지 못한 순간»으로 읽힌다.
 5. **화면을 덮고 끝내지 않는다**:
-   - `whiteout` 뒤 다른 맵으로 넘어가면 `transfer` 를 붙인다(컴파일러가 `pic90` 흰 막을 도착 맵에서 걷어 준다).
+   - `whiteout` 뒤 다른 맵으로 넘어가면 일반 맵 이벤트는 `transfer` 시점에 종료되므로, 도착 맵에 `trigger:"auto"`(`once:true`) 이벤트를 두어 `pic90` 흰 막을 페이드아웃·지우기(`erase`)로 걷어 준다(같은 맵에 머물면 `dewhite` 사용).
    - `fade` `out` 으로 끝냈다면 반드시 `fade` `in` 이나 `transfer` 로 복구한다.
    - 대사창이 인물을 가리지 않게 `say.position` 은 기본 `auto` 로 두거나, 인물이 아래쪽(도로)에 있으면 `top` 을 쓴다.
 
@@ -73,7 +73,7 @@ description: Use when directing picture-layer action cutscenes in OPRN Studio wi
     { "do": "say", "speaker": "", "text": "오늘도 야근이었다. 얼른 집에 가야지.", "context": "thought", "position": "top" },
     { "do": "move", "actor": "인물", "to": { "fx": 0.5, "fy": 0.68 }, "ms": 1200, "anim": "walk" },
     { "do": "pose", "actor": "인물", "pose": "right" },
-    { "do": "se", "resourceId": "cc0-se-horn-or-alert" },
+    { "do": "se", "resourceId": "cc0-se-osx-bell-01" },
     { "do": "say", "text": "빠아아아앙——!!", "context": "shout", "autoAdvance": true, "position": "top" },
     { "do": "wait", "ms": 200 },
     { "do": "enter", "actor": "트럭", "from": "right", "to": { "touch": "인물", "overlap": 0.35, "dy": 6 }, "ms": 500, "anim": "none" },

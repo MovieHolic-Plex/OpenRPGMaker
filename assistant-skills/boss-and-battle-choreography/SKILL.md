@@ -33,7 +33,7 @@ description: Use when authoring or tuning boss fights, battle pages, phases, tel
 ### 레시피 A — 2페이즈 보스·전조 차단·배경·보스곡·모의전
 ```ts
 upsert_skill({skill:{id:"sk_blast",name:"붕괴파",scope:"allEnemies",power:90,elementId:"fire",chargeTurns:1,chargeBreak:{damage:200,elementIds:["ice"],stagger:true},retroChoreographyId:"skill_mon_fire_breath"}})
-upsert_enemy({role:"boss",enemy:{id:"en_boss",name:"수문장",collapseEffect:"bossSink",elementRates:{ice:"A"},actions:[{skillId:"sk_blast",priority:8,condition:{kind:"switch",switchId:"sw_p2",value:true}}]}})
+upsert_enemy({role:"boss",enemy:{id:"en_boss",name:"수문장",collapseEffect:"bossSink",elementRates:{ice:"A"},actions:[{skillId:"",priority:1,condition:{kind:"always"}},{skillId:"sk_blast",priority:8,condition:{kind:"switch",switchId:"sw_p2",value:true}}]}})
 upsert_troop({troop:{id:"tr_boss",name:"수문장",members:[{enemyId:"en_boss",x:110,y:150},{enemyId:"en_wisp",x:165,y:125,hidden:true}],backdropLayers:[{preset:"embers",opacity:75,blendMode:"add"}],victoryBanner:"봉인 해제!"}})
 author_boss_phases({troopId:"tr_boss",enemyId:"en_boss",phases:[{atHpPercent:65,message:"과열!",enrageStateId:"state_rage",switchId:"sw_p2"},{atHpPercent:30,healPercent:15,summonEnemyId:"en_wisp"}]})
 generate_battle_backdrop({troopId:"tr_boss",mapId:"map_furnace",target:"troop"})

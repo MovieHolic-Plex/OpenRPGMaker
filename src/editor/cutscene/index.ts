@@ -1138,6 +1138,8 @@ function parallelWaitMs(beat: CutsceneBeat): number {
   if (beat.kind === "picture" && (beat.wait === true || beat.waitForPicture === true)) return durationMs(beat.durationMs, 0);
   if (beat.kind === "camera" && beat.wait === true) return durationMs(beat.durationMs, 300);
   if (beat.kind === "fade" && beat.wait === true) return durationMs(beat.durationMs, 300);
+  if (beat.kind === "flash" && beat.wait !== false) return durationMs(beat.durationMs, 300);
+  if (beat.kind === "shake" && beat.wait !== false) return durationMs(beat.durationMs, 400);
   if (beat.kind === "tint" && beat.wait === true) return durationMs(beat.durationMs, 0);
   if (beat.kind === "distort" && beat.wait === true) return durationMs(beat.durationMs, 0);
   if (beat.kind === "letterbox" && beat.wait === true) return durationMs(beat.durationMs, 400);

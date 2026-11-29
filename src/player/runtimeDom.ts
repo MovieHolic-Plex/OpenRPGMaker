@@ -576,7 +576,10 @@ export class RuntimeDomOverlay {
     }
     // 섞기 방식이 바뀌면 그 방식의 층으로 옮긴다(슬롯·트윈 상태는 그대로).
     if (slot.container.parentElement !== layer) layer.append(slot.container);
+    const prevMedia = slot.img ?? slot.sprite;
     this.syncPictureMedia(slot, picture, project, actorGraphic);
+    const currentMedia = slot.img ?? slot.sprite;
+    const mediaReplaced = !created && prevMedia !== currentMedia;
     slot.container.style.zIndex = String(20 + pictureZIndex(picture.pictureId));
     const duration = picture.durationMs ?? 0;
     const transitionRequested = takePendingPictureTransition(picture);
@@ -588,20 +591,24 @@ export class RuntimeDomOverlay {
       slot.durationMs = duration;
       slot.easing = picture.easing;
       slot.displayed = from;
-      applyPictureTransform(slot.container, from, slot.img ?? slot.sprite);
+      applyPictureTransform(slot.container, from, currentMedia);
     } else if (duration > 0 && transitionRequested && !pictureTransformsEqual(slot.to, target)) {
       slot.from = slot.displayed;
       slot.to = target;
       slot.startedAt = this.pictureNow();
       slot.durationMs = duration;
       slot.easing = picture.easing;
+      if (mediaReplaced) applyPictureTransform(slot.container, slot.displayed, currentMedia);
     } else if (created || !pictureTransformsEqual(slot.to, target) || (duration <= 0 && slot.durationMs > 0)) {
       // 정지한 픽처는 목표가 같으면 스타일을 다시 쓰지 않는다(매 프레임 불리는 경로다).
       slot.from = target;
       slot.to = target;
       slot.durationMs = 0;
       slot.displayed = target;
-      applyPictureTransform(slot.container, target, slot.img ?? slot.sprite);
+      applyPictureTransform(slot.container, target, currentMedia);
+    } else if (mediaReplaced) {
+      // 이미지↔actor 스프라이트 교체로 미디어 노드가 바뀌면 현재 회전·변환을 새 노드에 다시 입힌다(진행 중 트윈은 유지).
+      applyPictureTransform(slot.container, slot.displayed, currentMedia);
     }
   }
 

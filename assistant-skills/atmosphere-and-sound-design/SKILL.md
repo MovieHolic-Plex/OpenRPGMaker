@@ -54,7 +54,7 @@ set_scene_mood({mapId:"map_keep",applyMode:"map",weather:{kind:"snow",intensity:
 ### 레시피 B — 원곡 합성 + 모자이크·비 회상 컷신과 복원
 ```ts
 generate_original_bgm({name:"처마 오르골",brief:"비 오는 회상용 D단조 오르골 루프.",
-  score:{tempo:76,bars:8,loop:true,tracks:[{instrument:"bell",gain:0.42,pan:-0.15,notes:[{pitch:74,beat:0,duration:2,velocity:0.75},{pitch:81,beat:2,duration:2,velocity:0.8}]}]}})
+  score:{tempo:76,bars:4,loop:true,tracks:[{instrument:"bell",gain:0.42,pan:-0.15,notes:[{pitch:74,beat:0,duration:2,velocity:0.75},{pitch:81,beat:2,duration:2,velocity:0.8},{pitch:77,beat:4,duration:2,velocity:0.74},{pitch:76,beat:6,duration:2,velocity:0.72},{pitch:74,beat:8,duration:2,velocity:0.76},{pitch:79,beat:10,duration:2,velocity:0.78},{pitch:77,beat:12,duration:2,velocity:0.74},{pitch:76,beat:14,duration:2,velocity:0.7}]}]}})
 script_cutscene({mapId:"map_station",eventId:"ev_memory",trigger:"auto",once:true,skippable:true,beats:[
   {kind:"distort",effect:"mosaic",amount:12,durationMs:450,wait:true},{kind:"tint",color:"sepia",durationMs:0},{kind:"weather",weather:"rain",intensity:0.6,durationMs:400},
   {kind:"music",action:"bgm",resourceId:"<bgm>",loop:true},{kind:"distort",effect:"clear",durationMs:450,wait:true},
