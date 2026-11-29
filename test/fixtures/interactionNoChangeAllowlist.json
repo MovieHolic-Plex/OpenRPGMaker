@@ -21,6 +21,9 @@
    "battle-processing-troop-select",
    "battle-processing-troop-source"
   ],
+  "chance": [
+    "chance-result-variable>select#0"
+  ],
   "changeActorHp": [
    "change-actor-hp-actor-select"
   ],

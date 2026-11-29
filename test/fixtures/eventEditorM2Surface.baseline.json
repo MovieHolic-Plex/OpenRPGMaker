@@ -21779,6 +21779,7 @@
    "event-command-edit-summary",
    "event-variable-picker-open",
    "m2-command-body-m2-211-weighted-branch",
+   "m2-command-deprecated-notice",
    "weighted-branch-add-row",
    "weighted-branch-all-zero",
    "weighted-branch-chance-0",
@@ -21806,6 +21807,7 @@
    "ee-icon-arrowRight",
    "ee-icon-plus",
    "ee-icon-trash",
+   "empty-hint",
    "event-record-modal-select",
    "event-record-picker-trigger",
    "event-record-select",
@@ -21875,7 +21877,7 @@
   ],
   "tags": {
    "button": 4,
-   "div": 13,
+   "div": 14,
    "input": 4,
    "label": 4,
    "option": 21,
@@ -21889,6 +21891,7 @@
    "event-command-edit-summary": "div",
    "event-variable-picker-open": "button",
    "m2-command-body-m2-211-weighted-branch": "div",
+   "m2-command-deprecated-notice": "div",
    "weighted-branch-add-row": "button",
    "weighted-branch-all-zero": "span",
    "weighted-branch-chance-0": "input",
@@ -21910,7 +21913,7 @@
   "texts": {
    "event-command-edit-summary": "기타 명령"
   },
-  "testidCount": 20,
+  "testidCount": 21,
   "controlCount": 9
  },
  "m2-212-cutscene-control": {
