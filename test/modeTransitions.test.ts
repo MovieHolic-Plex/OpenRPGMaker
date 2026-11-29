@@ -110,6 +110,9 @@ describe("mode transitions", () => {
       installMapUrlSync: vi.fn(),
       restoreMapFromUrl: vi.fn(() => false),
     }));
+    vi.doMock("@/editor/editorNavigationGuard", () => ({
+      installEditorNavigationGuard: vi.fn(() => () => {}),
+    }));
     vi.doMock("@/editor/teamWorkflowUi", () => ({
       ensureGuestIdentityForAiSurface: vi.fn(),
       openLoginModalIfNeeded: vi.fn(),

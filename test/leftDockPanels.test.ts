@@ -517,4 +517,57 @@ describe("왼쪽 열 조수 스레드 목록", () => {
       workspace.dispose();
     }
   });
+
+  it("renders numeric LLM icon to the left of the map name without duplicating 작업 중 on in-place refresh", async () => {
+    const { mapRunQueue, resetMapRunQueueForTests } = await import("@/editor/aiMapRunQueue");
+    resetMapRunQueueForTests();
+    const { root, workspace, mapA, mapB } = await setupSidebarWithThreads(({ mapA: startId, mapB: secondId }) => [
+      { id: "ma_1", title: "꽃밭 만들기", savedAt: 300, homeMapId: startId, state: "working" },
+      { id: "ma_2", title: "연못 만들기", savedAt: 200, homeMapId: startId, state: "working" },
+      { id: "mb_1", title: "달빛 숲 초안", savedAt: 100, homeMapId: secondId, freshness: "changed" },
+    ]);
+    const releases: Array<() => void> = [];
+    try {
+      mapRunQueue().enqueue({
+        mapKey: mapA,
+        label: "꽃밭 만들기",
+        threadId: "ma_1",
+        region: { x: 1, y: 1, width: 4, height: 4 },
+        start: () => new Promise<void>((r) => { releases.push(r); }),
+      });
+      mapRunQueue().enqueue({
+        mapKey: mapA,
+        label: "연못 만들기",
+        threadId: "ma_2",
+        region: { x: 8, y: 1, width: 4, height: 4 },
+        start: () => new Promise<void>((r) => { releases.push(r); }),
+      });
+
+      const nodeA = findByTestId(root, `map-tree-node-${mapA}`)!;
+      const lineA = nodeA.querySelector(".map-tree-name-line")!;
+      const badgeA = findByTestId(nodeA, `map-tree-ai-badge-${mapA}`);
+      const nameA = lineA.querySelector(".map-tree-name");
+      expect(badgeA?.textContent).toBe("2");
+      expect(badgeA?.dataset.count).toBe("2");
+      expect(badgeA?.dataset.kind).toBe("working");
+      expect(Array.from(lineA.children).indexOf(badgeA!)).toBeLessThan(Array.from(lineA.children).indexOf(nameA!));
+      // 왼쪽 숫자 아이콘이 실행 중 상태를 표시하므로 오른쪽에 중복 "작업 중" 배지를 붙이지 않는다.
+      expect(findByTestId(nodeA, `ai-thread-map-badge-${mapA}`)).toBeNull();
+      // 부모 맵 스레드 묶음은 하위 맵 줄보다 먼저(부모 맵 바로 아래) 붙는다.
+      const groupA = findByTestId(root, `ai-thread-group-${mapA}`);
+      const nodeB = findByTestId(root, `map-tree-node-${mapB}`);
+      expect(groupA).not.toBeNull();
+      expect(nodeB).not.toBeNull();
+      const groupParent = groupA!.parentElement;
+      expect(groupParent).not.toBeNull();
+      expect(nodeB!.parentElement).toBe(groupParent);
+      expect(Array.from(groupParent!.children).indexOf(groupA!)).toBeLessThan(Array.from(groupParent!.children).indexOf(nodeB!));
+      // 다른 맵의 신선도 배지("바뀜")는 제자리 갱신 뒤에도 유지된다.
+      expect(findByTestId(root, `ai-thread-map-badge-${mapB}`)?.textContent).toBe("바뀜");
+    } finally {
+      for (const release of releases) release();
+      resetMapRunQueueForTests();
+      workspace.dispose();
+    }
+  });
 });

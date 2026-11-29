@@ -5,6 +5,7 @@
 // 규칙: 조각 칸은 모두 비고(위층 그림·이벤트 없음)·걸을 수 있고 길(흔한 바닥이 아닌 칸)을 덮지 않는다 — 사방 7칸 넘게 트인 흙 마당은 예외.
 // 조각 사이 1칸, 앞줄(아래 한 줄)은 걸을 수 있다. 찍을 때마다 통행을 다시 재서 원래 닿던 칸을 끊으면 되돌린다. 놓기 규칙·높이 단은 stamp_object 가 그대로 본다.
 import { isPassable } from "@/project/collision";
+import { readTileset } from "@/project/lazyTilesetRead";
 import { BEODEUL_YARD_BASE } from "@/project/defaults/beodeulCity";
 import type { GameMap, Project } from "@/project/types";
 import { SHARED_OBJECT_TOOLS } from "./sharedObjectTools";
@@ -131,7 +132,7 @@ function buildGrids(project: Project, map: GameMap, reach: Set<number>): { ok: U
   let covered = 0;
   for (const [tile, n] of [...counts.entries()].sort((p, q) => q[1] - p[1])) { if (covered >= walkN / 2) break; grass.add(tile); covered += n; }
   // 같은 바닥의 변주(눈밭 물결·발자국·마른 풀 끝 등)도 풀밭이다 — tileMeta 태그 앞 네 개가 같으면 같은 바닥. 실측(설원): 눈밭 1번만 풀밭으로 치면 2·3·4번 변주가 «길»로 잡혀 7×5 장옥 자리가 하나도 없었다.
-  const meta = (project.tilesets[map.tilesetId] as unknown as { tileMeta?: readonly ({ tags?: readonly string[] } | null)[] }).tileMeta ?? [];
+  const meta = (readTileset(project.tilesets, map.tilesetId) as unknown as { tileMeta?: readonly ({ tags?: readonly string[] } | null)[] }).tileMeta ?? [];
   const sig = (t: number) => { const tags = t >= 0 ? meta[t]?.tags : undefined; return tags && tags.length >= 3 ? tags.slice(0, 4).join("|") : null; };
   const grassSigs = new Set([...grass].map(sig).filter((k): k is string => !!k));
   if (grassSigs.size) for (const tile of counts.keys()) { const k = sig(tile); if (k && grassSigs.has(k)) grass.add(tile); }
@@ -188,7 +189,7 @@ function packSlot(grid: Uint8Array, walk: Uint8Array, taken: Uint8Array, W: numb
 }
 
 function kitSize(project: Project, tilesetId: string, kitId: string): { w: number; h: number } | null {
-  const kit = project.tilesets[tilesetId]?.structureKits?.find((k) => k.id === kitId);
+  const kit = readTileset(project.tilesets, tilesetId)?.structureKits?.find((k) => k.id === kitId);
   return kit ? { w: kit.width, h: kit.height } : null;
 }
 
@@ -197,7 +198,7 @@ type TileMetaRow = { readonly tags?: readonly string[] } | null | undefined;
 /** 장터 마당 내기: 큰길에 맞닿은 풀밭(나무·덤불만)을 골라 나무를 통째로 걷고 마당 흙을 깐다. 고른 사각형 또는 null. */
 function openPlaza(draft: Project, map: GameMap, plaza: NonNullable<QuarterDef["plaza"]>, near: { x: number; y: number } | null): Box | null {
   const W = map.width, H = map.height;
-  const meta = (draft.tilesets[map.tilesetId] as unknown as { tileMeta?: readonly TileMetaRow[] }).tileMeta ?? [];
+  const meta = (readTileset(draft.tilesets, map.tilesetId) as unknown as { tileMeta?: readonly TileMetaRow[] }).tileMeta ?? [];
   const kind = (t: number) => (t >= 0 ? meta[t]?.tags?.[1] : undefined);
   const grass = new Set(plaza.grass), soft = new Set(plaza.soft);
   const eventAt = new Set(map.events.map((e) => e.y * W + e.x));
@@ -496,7 +497,7 @@ function fdTile(members: readonly number[], role: string, x: number, y: number):
   return members[8 + base];
 }
 function layFlagIsland(draft: Project, map: GameMap, box: Box, dirt: YardGroup): YardGroup | null {
-  const ts = draft.tilesets[map.tilesetId] as unknown as { autotileGroups?: YardGroup[] };
+  const ts = readTileset(draft.tilesets, map.tilesetId) as unknown as { autotileGroups?: YardGroup[] };
   const fd = ts.autotileGroups?.find((g) => g.id === "beodeul_yard_flag_dirt");
   if (!fd || fd.memberTileIds.length < 8 + 13 + 60 + 56) return null;
   const W = map.width, H = map.height, dirtSet = new Set(dirt.memberTileIds);
@@ -577,7 +578,7 @@ function layFlagIsland(draft: Project, map: GameMap, box: Box, dirt: YardGroup):
 function overgrowYard(draft: Project, mapId: string, box: Box, placed: readonly Box[], flag?: YardGroup): void {
   const map = draft.maps[mapId]!; const W = map.width, up = map.upperTiles;
   // 버들항 장소 덧그림(위층, 한 칸): 무너진 대리석·돌 부스러기, 작은 고사리, 낮은 헤더 덤불, 자갈 — 큰 덤불·나무 조각은 쓰지 않는다.
-  const meta = (draft.tilesets[map.tilesetId] as unknown as { tileMeta?: readonly TileMetaRow[] }).tileMeta ?? [];
+  const meta = (readTileset(draft.tilesets, map.tilesetId) as unknown as { tileMeta?: readonly TileMetaRow[] }).tileMeta ?? [];
   const pool = [26956, 26956, 26666, 27542, 27542, 27511, 27512, 27513, 27598].filter((t) => meta[t]?.tags?.[2] === "decal");
   if (!pool.length) return;
   let st = ((box.x * 374761393) ^ (box.y * 668265263) ^ W) >>> 0;
@@ -587,7 +588,7 @@ function overgrowYard(draft: Project, mapId: string, box: Box, placed: readonly 
   // 풀은 마당 가장자리(연석 쪽)에 더 많이, 가운데엔 드물게 — 무너진 판석 사이로 풀이 밀고 들어온 모양.
   const seeds = Array.from({ length: 4 + Math.floor(rnd() * 3) }, () => ({ x: box.x + rnd() * box.w, y: box.y + rnd() * box.h }));
   // 가장자리 = 실제 마당 윤곽(깎인 홈 포함). 상자 기준으로 재면 홈 안쪽 연석은 «가운데»로 쳐져 맨살로 남았다(r8).
-  const ts = draft.tilesets[map.tilesetId] as unknown as { autotileGroups?: YardGroup[] };
+  const ts = readTileset(draft.tilesets, map.tilesetId) as unknown as { autotileGroups?: YardGroup[] };
   const members = new Set([...(flag?.memberTileIds ?? []), ...(ts.autotileGroups?.find((g) => g.id === "beodeul_yard_dirt")?.memberTileIds ?? [])]);
   const inYard = (x: number, y: number) => x >= 0 && y >= 0 && x < W && y < map.height && members.has(map.lowerTiles[y * W + x]!);
   // 가장자리 = 판석이 끝나는 곳(흙으로 무너진 고리·바깥 풀밭과 맞닿은 판석 칸, 그리고 흙 고리 칸 자신).
@@ -612,7 +613,7 @@ type YardGroup = { id: string; memberTileIds: number[]; connectTileIds?: number[
 
 /** 버들항 마당 그룹과 그 맵에서 개간할 땅(plaza 정의). 그룹이 없으면 null. */
 function yardPlaza(draft: Project, map: GameMap, yard: NonNullable<QuarterDef["yard"]>): { plaza: NonNullable<QuarterDef["plaza"]>; group: YardGroup } | null {
-  const ts = draft.tilesets[map.tilesetId] as unknown as { autotileGroups?: YardGroup[]; tileMeta?: readonly TileMetaRow[]; tileGrafts?: readonly { targetTile: number; sourceChipset: string }[] };
+  const ts = readTileset(draft.tilesets, map.tilesetId) as unknown as { autotileGroups?: YardGroup[]; tileMeta?: readonly TileMetaRow[]; tileGrafts?: readonly { targetTile: number; sourceChipset: string }[] };
   const group = ts.autotileGroups?.find((g) => g.id === yard.group);
   if (!group) return null;
   const meta = ts.tileMeta ?? [];
@@ -799,7 +800,7 @@ export function dressVillageQuarter(draft: Project, mapId: string, quarterId: st
       const mm = draft.maps[map.id]!;
       // 어깨 칸(갱구 옆 두 줄)은 지형 다듬기가 낮출 수 있어 풀로 덮지 않는다 — 풀 칸이 땅바닥에 남아 네모 풀 조각으로 보였다.
       // r10: 풀 윗면만으로는 얇은 테두리 친 «유리판»으로 읽혔다 — 뒤 칸 윗면에 고사리·헤더 덤불·자갈 덧칠을 흩어 언덕 결을 준다.
-      const hillMeta = (draft.tilesets[map.tilesetId] as unknown as { tileMeta?: readonly TileMetaRow[] }).tileMeta ?? [];
+      const hillMeta = (readTileset(draft.tilesets, map.tilesetId) as unknown as { tileMeta?: readonly TileMetaRow[] }).tileMeta ?? [];
       const hillPool = [27542, 27542, 27511, 27512, 27513, 27598].filter((t) => hillMeta[t]?.tags?.[2] === "decal");
       for (const i of mound.cells) {
         mm.relief!.levels[i] = mound.base + 2; taken[i] = 1; mm.upperTiles[i] = -1;
@@ -835,7 +836,7 @@ export function dressVillageQuarter(draft: Project, mapId: string, quarterId: st
   const trackCells: number[] = [];
   const layAditTrack = (adit: Box): void => {
     const mm = draft.maps[map.id]!;
-    const meta = (draft.tilesets[map.tilesetId] as unknown as { tileMeta?: readonly TileMetaRow[] }).tileMeta ?? [];
+    const meta = (readTileset(draft.tilesets, map.tilesetId) as unknown as { tileMeta?: readonly TileMetaRow[] }).tileMeta ?? [];
     const V = 32935;
     if (!meta[V]?.tags?.includes("rails-ew")) return;
     const x = adit.x + Math.floor(adit.w / 2);
@@ -872,7 +873,7 @@ export function dressVillageQuarter(draft: Project, mapId: string, quarterId: st
    * 갱구 둔덕 계획(적용하지 않는다): 갱구 뒤 2~depth 줄 + 갱구 위 두 줄 높이의 양 어깨(좌우 1~2칸)를 relief 2단으로 올릴 칸.
    * 둔덕 칸과 갱구 상자를 막힌 칸으로 친 BFS 로 원래 통행 칸이 하나도 끊기지 않을 때만 돌려준다.
    */
-  const tsMeta = (draft.tilesets[map.tilesetId] as unknown as { tileMeta?: readonly TileMetaRow[] }).tileMeta ?? [];
+  const tsMeta = (readTileset(draft.tilesets, map.tilesetId) as unknown as { tileMeta?: readonly TileMetaRow[] }).tileMeta ?? [];
   const roadAt = (i: number) => { const t = draft.maps[map.id]!.lowerTiles[i]!; if (t < 0 || yardMembers?.has(t)) return false; const g = tsMeta[t]?.tags ?? []; return (BEODEUL_YARD_ROADS as readonly string[]).some((r) => g[1] === r || g[2] === r); };
   const planMound = (adit: Box, depth: number): { cells: Set<number>; base: number; top: number; grass?: number } | null => {
     const m = draft.maps[map.id]!; const relief = m.relief;
@@ -929,7 +930,7 @@ export function dressVillageQuarter(draft: Project, mapId: string, quarterId: st
   };
   let mound: { cells: Set<number>; base: number; top: number; grass?: number } | null = null;
   const houseCells = protectedSet(map);
-  const kitRows = (id: string) => draft.tilesets[quarter.tilesetId]?.structureKits?.find((k) => k.id === id)?.rows ?? [];
+  const kitRows = (id: string) => readTileset(draft.tilesets, quarter.tilesetId)?.structureKits?.find((k) => k.id === id)?.rows ?? [];
   // 갱구 둘레 흙 칸에 산길 돌 부스러기 덧그림(위층) — 바위 땅을 깔았더니 회색 콘크리트 판으로 읽혀(r7 시험) 부스러기만 남겼다.
   const screeAround = (adit: Box): void => {
     const scree = ["bd-pick-mountain-pass-scree-a", "bd-pick-mountain-pass-scree-b"].flatMap((id) => kitRows(id).flatMap((r) => [...(r.upperTiles ?? []), ...(r.tiles ?? [])].filter((t): t is number => typeof t === "number" && t >= 0)));
@@ -965,7 +966,7 @@ export function dressVillageQuarter(draft: Project, mapId: string, quarterId: st
    */
   const fillVineRows = (box: Box): { vines: number[]; lane: number[] } => {
     const mm = draft.maps[map.id]!;
-    const meta = (draft.tilesets[map.tilesetId] as unknown as { tileMeta?: readonly TileMetaRow[] }).tileMeta ?? [];
+    const meta = (readTileset(draft.tilesets, map.tilesetId) as unknown as { tileMeta?: readonly TileMetaRow[] }).tileMeta ?? [];
     const V0 = BEODEUL_YARD_BASE + 71;
     if (!meta[V0 + 15]?.tags?.includes("vine")) return { vines: [], lane: [] };
     const MID = [V0 + 1, V0 + 3, V0 + 4, V0 + 6], POST = [V0 + 2, V0 + 5];

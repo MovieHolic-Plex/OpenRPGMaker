@@ -7,10 +7,9 @@ import type { Project } from "@/project/types";
 import { offlineChatResponse } from "./fixtures/offlineChatResponse";
 import { approvedReviewResponse } from "./independentReviewFixture";
 import { fixedDeclarer } from "./intentFixture";
-import { renderAiChatPanel, renderEmptyProposalNotice, EMPTY_PROPOSAL_NOTICE_DISMISS_MS } from "@/editor/panels/aiChatPanel";
+import { renderAiChatPanel, renderEmptyProposalNotice, EMPTY_PROPOSAL_NOTICE_DISMISS_MS, teardownAiChatPanel } from "@/editor/panels/aiChatPanel";
 import { AI_SELECTION_CHIPS_DISMISS_EVENT } from "@/editor/aiRegionHandoff";
-import { setStampPlaceOn } from "@/editor/stampPlaceMode";
-import { stampOrderQueue } from "@/editor/stampOrderQueue";
+import { resetMapRunQueueForTests } from "@/editor/aiMapRunQueue";
 import { editorState } from "@/editor/editorState";
 import { store } from "@/project/store";
 import { findByTestId, installFakeDom, FakeElement, renderWithFakeDom } from "./fakeDom";
@@ -546,6 +545,8 @@ describe("aiPanelGlassResize", () => {
         document.body.append(renderAiChatPanel());
       });
       afterEach(() => {
+        teardownAiChatPanel();
+        resetMapRunQueueForTests();
         editorState.set({ selection: null });
         restore();
       });
@@ -575,6 +576,19 @@ describe("aiPanelGlassResize", () => {
 
         const onDismissChips = vi.fn();
         window.addEventListener(AI_SELECTION_CHIPS_DISMISS_EVENT, onDismissChips);
+        const prevLocalStorage = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+        const mem = new Map<string, string>();
+        Object.defineProperty(globalThis, "localStorage", {
+          configurable: true,
+          writable: true,
+          value: {
+            getItem: (k: string) => mem.get(k) ?? null,
+            setItem: (k: string, v: string) => void mem.set(k, String(v)),
+            removeItem: (k: string) => void mem.delete(k),
+            clear: () => mem.clear(),
+          },
+        });
+        saveAiConfig({ ...loadAiConfig(), provider: "openai", apiKey: "test-key", model: "gpt-4o-mini" });
         try {
           const input = findByTestId(document.body as unknown as FakeElement, "ai-input") as unknown as HTMLTextAreaElement;
           const sendBtn = findByTestId(document.body as unknown as FakeElement, "ai-send") as unknown as HTMLButtonElement;
@@ -586,15 +600,16 @@ describe("aiPanelGlassResize", () => {
           expect(chip()).toBeTruthy();
           expect(editorState.get().selection).toEqual({ mapId, x: 2, y: 2, width: 4, height: 3 });
 
-          // 바로 깔기 전송이 수락되면 소비된 선택과 선택 칩이 즉시 해제된다.
-          setStampPlaceOn(true);
+          // 일반 지시 전송이 수락되면 소비된 선택과 선택 칩이 즉시 해제된다.
           sendBtn.click();
           expect(chip()).toBeFalsy();
           expect(editorState.get().selection).toBeNull();
         } finally {
           window.removeEventListener(AI_SELECTION_CHIPS_DISMISS_EVENT, onDismissChips);
-          setStampPlaceOn(false);
-          stampOrderQueue().cancelAll();
+          teardownAiChatPanel();
+          resetMapRunQueueForTests();
+          if (prevLocalStorage) Object.defineProperty(globalThis, "localStorage", prevLocalStorage);
+          else Reflect.deleteProperty(globalThis, "localStorage");
         }
       });
     });

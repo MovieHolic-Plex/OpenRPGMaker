@@ -6,6 +6,71 @@
 
 <!-- releases -->
 
+## 0.446.1 — 2026-11-29
+
+### 주요 변경
+
+- **ai** — AI 조수 NPC 얼굴·캐릭터칩 불일치 차단 및 공방 걷기 칩 실패·대조·UI 동기화 보강 (#5451) (`c5b4f1d`)
+- **editor** — release the assistant composer when a turn does not settle (#5456) (`c7119e4`)
+
+### 수정
+
+- **ai** — AI 조수 NPC 얼굴·캐릭터칩 불일치 차단 및 공방 걷기 칩 실패·대조·UI 동기화 보강 (#5451) (`c5b4f1d`)
+- **editor** — release the assistant composer when a turn does not settle (#5456) (`c7119e4`)
+
+## 0.446.0 — 2026-11-29
+
+### 주요 변경
+
+- **wizarding-world** — full Carbon Medium v2 overhaul (64 sprites, 6 outdoor styles, 11 multi-room interiors) (#5441) (`a3877ee`)
+- **player,fallen-star** — fix cutscene skip route settlement, runtime UI defects, and opening polish (#5442) (`302b0c6`)
+- **release,ci** — 2차 배포·CI 병목 일괄 최적화 (chrono-bell 4.8x, 패키징·ci-fast·related-tests) (#5450) (`c3c09eb`)
+
+### 기능
+
+- **wizarding-world** — full Carbon Medium v2 overhaul (64 sprites, 6 outdoor styles, 11 multi-room interiors) (#5441) (`a3877ee`)
+
+### 수정
+
+- **player,fallen-star** — fix cutscene skip route settlement, runtime UI defects, and opening polish (#5442) (`302b0c6`)
+
+### 성능
+
+- **release,ci** — 2차 배포·CI 병목 일괄 최적화 (chrono-bell 4.8x, 패키징·ci-fast·related-tests) (#5450) (`c3c09eb`)
+
+<details>
+<summary>개발</summary>
+
+### 기타
+
+- **faceset** — 판타지 초상·48px 표정 도트화 및 현대 일러스트 피커 그룹 분리 (#5454) (`96ca1ce`)
+
+</details>
+
+## 0.445.0 — 2026-11-29
+
+### 주요 변경
+
+- **editor** — 영역 드래그 동시 스레드 분기·맵 왼쪽 LLM 숫자 배지·바로 깔기 삭제 및 동시성 버그 수정 (#5433) (`c2a72d7`)
+- **editor** — 맵을 키울 때 출입구 바닥과 천장 테두리가 되풀이되지 않게 한다 (#5452) (`62ac63f`)
+- **editor** — raise pointer targets to 24px (#5447) (`d1b61fe`)
+- **editor** — keep database rail labels on one line and scroll event settings (#5446) (`5ef41ae`)
+- **editor** — speed up project search and image pickers (#5444) (`1993952`)
+
+### 기능
+
+- **editor** — 영역 드래그 동시 스레드 분기·맵 왼쪽 LLM 숫자 배지·바로 깔기 삭제 및 동시성 버그 수정 (#5433) (`c2a72d7`)
+
+### 수정
+
+- **editor** — 맵을 키울 때 출입구 바닥과 천장 테두리가 되풀이되지 않게 한다 (#5452) (`62ac63f`)
+- **editor** — raise pointer targets to 24px (#5447) (`d1b61fe`)
+- **editor** — keep database rail labels on one line and scroll event settings (#5446) (`5ef41ae`)
+
+### 성능
+
+- **editor** — speed up project search and image pickers (#5444) (`1993952`)
+
 ## 0.444.0 — 2026-11-29
 
 ### 주요 변경

@@ -47,7 +47,7 @@ export function buildWorkshop(project: Project, exec: Exec): void {
     { kind: "openCraftShop", recipeIds: FS_WORKSHOP_RECIPES.map((r) => r.id), title: "니나의 공방", speaker: NINA } satisfies Command,
     say(NINA, "숲에서 주운 건 버리지 말고 가져와."),
   ];
-  putEvent(room, "ev_fs_workshop_nina", NINA, { x: exitCell.x, y: exitCell.y - 4 }, [
+  putEvent(room, "ev_fs_workshop_nina", NINA, { x: exitCell.x, y: exitCell.y - 3 }, [
     page("ev_fs_workshop_nina_first", "첫 만남", [], [
       say(NINA, "어서 와. 재료 공방이야.\n송곳니, 가죽, 비단, 불씨. 주워 오면 쓸 만한 걸로 바꿔 줄게."),
       say(NINA, "두 가지 섞는 건 가방 「조합」에서 네 손으로도 돼.\n셋 넘게 드는 건 내가 해 줄게."),

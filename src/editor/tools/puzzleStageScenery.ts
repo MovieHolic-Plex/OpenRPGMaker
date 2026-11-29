@@ -7,6 +7,8 @@ import { charsetFrameIndex } from "@/assets/easyrpgRtp";
 import { chestOpenCommands } from "@/editor/lootFeedback";
 import { changeTileProblems } from "@/project/changeTileValidation";
 import { isPassable } from "@/project/collision";
+import { readTileset } from "@/project/lazyTilesetRead";
+import { readOnlyTilesetsView } from "./changeset";
 import { M2_COMMAND_CATALOG } from "@/project/eventCommands/m2Catalog";
 import { supportSurfaceOf } from "@/project/groundSupport";
 import type {
@@ -128,7 +130,7 @@ function findTileByPredicate(
   pred: (tile: number) => boolean,
   fallback: number,
 ): number {
-  const ts = project.tilesets[map.tilesetId];
+  const ts = readTileset(project.tilesets, map.tilesetId);
   if (!ts) return fallback;
   for (let t = 0; t < ts.count; t += 1) {
     if (pred(t)) return t;
@@ -137,7 +139,7 @@ function findTileByPredicate(
 }
 
 function resolveGenericPalette(project: Project, map: GameMap): StageTilePalette {
-  const ts = project.tilesets[map.tilesetId];
+  const ts = readTileset(project.tilesets, map.tilesetId);
   const isPassLower = (t: number): boolean => {
     if (!ts || t < 0 || t >= ts.count) return false;
     const p = ts.passability[t];
@@ -222,7 +224,7 @@ function setMapTileBefore(
 ): void {
   if (x < 0 || y < 0 || x >= map.width || y >= map.height) return;
   const idx = y * map.width + x;
-  const ts = project.tilesets[map.tilesetId];
+  const ts = readTileset(project.tilesets, map.tilesetId);
   const validTile = (t: number): boolean => Boolean(ts && t >= -1 && t < ts.count);
 
   if (opts.clearOverlays !== false) {
@@ -262,7 +264,7 @@ function pushVerifiedChangeTile(
     y,
     tile,
   };
-  if (changeTileProblems(cmd, project).length === 0) {
+  if (changeTileProblems(cmd, readOnlyTilesetsView(project)).length === 0) {
     out.push(cmd);
   }
 }
@@ -447,7 +449,7 @@ function paveStageFoundationAndConnectOrigin(
 
   // Clear upper obstacles across the 9×8 stage [cx-4..cx+4] × [cy-4..cy+3];
   // only replace lowerTiles on cells whose current lowerTile is impassable so the map's native ground pattern stays seamless.
-  const ts = project.tilesets[map.tilesetId];
+  const ts = readTileset(project.tilesets, map.tilesetId);
   const isWalkableLower = (t: number): boolean => {
     if (!ts || t < 0 || t >= ts.count) return false;
     const p = ts.passability[t];

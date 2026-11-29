@@ -140,6 +140,20 @@
       "piecesDir": "tiledata/murim-ogv2-bundle/pieces",
       "packDir": "tiledata/murim-ogv2-bundle/dist-pack",
       "count": 60
+    },
+    {
+      "id": "wizarding-ogv2-v2",
+      "spec": "tiledata/wizarding-ogv2-v2/spec.json",
+      "piecesDir": "tiledata/wizarding-ogv2-v2/pieces",
+      "packDir": "tiledata/wizarding-ogv2-v2/dist-pack",
+      "count": 64
+    },
+    {
+      "id": "wizarding-ogv2-v3",
+      "spec": "tiledata/wizarding-ogv2-v3/spec.json",
+      "piecesDir": "tiledata/wizarding-ogv2-v3/pieces",
+      "packDir": "tiledata/wizarding-ogv2-v3/dist-pack",
+      "count": 15
     }
   ]
 }

@@ -214,6 +214,29 @@ describe("event editor command board", () => {
     expect(live()).toEqual([{ kind: "text", body: "A" }, { kind: "text", body: "B" }]);
   });
 
+  it("reopens the one-line input when a stop is ignored by the assistant request", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      const mapId = seedNestedProject();
+      vi.spyOn(assistantBridge, "sendAiAssistantMessage").mockImplementation(() => new Promise(() => {}));
+      vi.spyOn(assistantBridge, "abortAiAssistantTurn").mockImplementation(() => {});
+      renderEventEditorDynamic(host, mapId, NESTED_EVENT_ID);
+      const input = host.querySelector<HTMLInputElement>('[data-testid="event-edit-line-input"]')!;
+      input.value = "대사를 바꿔 줘";
+      input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+      await vi.waitFor(() => expect(input.disabled).toBe(true));
+      const stop = host.querySelector<HTMLButtonElement>('[data-testid="event-edit-line-stop"]')!;
+      expect(stop.hidden).toBe(false);
+      stop.click();
+      await vi.advanceTimersByTimeAsync(4_500);
+      const live = host.querySelector<HTMLInputElement>('[data-testid="event-edit-line-input"]')!;
+      expect(live.disabled).toBe(false);
+      expect(host.querySelector('[data-testid="event-edit-line-summary"]')?.textContent).toContain("고치기를 멈췄어요");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("changes nothing and says why when the draft reaches outside this event", async () => {
     const mapId = seedNestedProject();
     const before = store.getCurrent();

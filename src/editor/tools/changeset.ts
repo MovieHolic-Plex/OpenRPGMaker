@@ -4,7 +4,12 @@
 
 import { transferDetachedDraftMemory } from "@/editor/detachedDraftMemory";
 import { cloneProjectForMutation, finishProjectMutation } from "@/project/projectClone";
-import { registerLazyMaps, unregisterLazyMaps } from "@/project/lazyTilesetRead";
+import {
+  freshDefaultTilesetBuilder,
+  pendingDefaultTilesetBuilder,
+  registerLazyDefaultTileset,
+} from "@/project/defaults/lazyDefaultTilesets";
+import { readMap, readTileset, registerLazyMaps, unregisterLazyMaps } from "@/project/lazyTilesetRead";
 import { assertSpatialToolChange } from "./spatialToolState";
 import { ToolError } from "./types";
 import { ProjectFormatError } from "@/project/io/errors";
@@ -35,6 +40,79 @@ export interface CreateDraftOptions {
 }
 
 const lazyMapOriginals = new WeakMap<object, Project["maps"]>();
+const draftTilesetOriginals = new WeakMap<object, Project["tilesets"]>();
+const lazyRootStates = new WeakMap<object, Map<string, unknown>>();
+const lazySubtreeStates = new WeakMap<object, Record<string, unknown>>();
+
+/**
+ * `lazyMaps` 초안에서 함께 지연 복제할 최상위 객체 키.
+ * `database`(약 4MB)·`resourceProfiles`(465KB)·`world`·`commonEvents` 등을 도구가 실제로 읽을 때만 복제한다.
+ * `database` 는 1단계 하위 사전(`items`, `skills`, `actors`, …)도 지연 복제해 한 컬렉션 읽기/쓰기가
+ * 나머지 컬렉션을 전부 `structuredClone` 하지 않게 한다.
+ */
+const LAZY_ROOT_KEYS: readonly string[] = [
+  "database",
+  "resourceProfiles",
+  "world",
+  "meta",
+  "commonEvents",
+  "switches",
+  "system",
+  "endings",
+  "quests",
+  "worldCanon",
+  "session",
+  "variables",
+  "characters",
+  "mapTree",
+  "worldGraph",
+  "spatialAuthoring",
+];
+
+function isPlainRecord(value: unknown): value is Record<string, unknown> {
+  if (value === null || typeof value !== "object" || Array.isArray(value)) return false;
+  const proto = Object.getPrototypeOf(value);
+  return proto === Object.prototype || proto === null;
+}
+
+function lazySubtreeRecord(originals: Record<string, unknown>): Record<string, unknown> {
+  const dictionary: Record<string, unknown> = {};
+  const settle = (key: string, value: unknown): void => {
+    Object.defineProperty(dictionary, key, { value, writable: true, enumerable: true, configurable: true });
+  };
+  for (const key of Object.keys(originals)) {
+    const original = originals[key];
+    if (original === null || typeof original !== "object") {
+      settle(key, original);
+      continue;
+    }
+    Object.defineProperty(dictionary, key, {
+      enumerable: true,
+      configurable: true,
+      get(): unknown {
+        const copy = structuredClone(original);
+        settle(key, copy);
+        return copy;
+      },
+      set(value: unknown) {
+        settle(key, value);
+      },
+    });
+  }
+  lazySubtreeStates.set(dictionary, originals);
+  return dictionary;
+}
+
+function finishLazySubtreeRecord(dictionary: Record<string, unknown>): void {
+  const originals = lazySubtreeStates.get(dictionary);
+  if (!originals) return;
+  lazySubtreeStates.delete(dictionary);
+  for (const key of Object.keys(dictionary)) {
+    if (Object.getOwnPropertyDescriptor(dictionary, key)?.get) {
+      Object.defineProperty(dictionary, key, { value: originals[key], writable: true, enumerable: true, configurable: true });
+    }
+  }
+}
 
 function cloneSingleMap(source: GameMap): GameMap {
   const cloned = structuredClone(mapWithoutTileBuffers(source)) as GameMap;
@@ -67,32 +145,254 @@ function lazyMapDictionary(originals: Project["maps"]): Project["maps"] {
 }
 
 /**
- * `createDraft(..., { lazyMaps: true })` 의 지연 맵 사전을 보통 객체로 확정한다.
- * 도구가 끝날 때까지 읽지 않은 맵은 복제하지 않고 원본 객체를 그대로 가리키게 된다.
+ * `createDraft(..., { lazyMaps: true })` 의 지연 맵 사전과 지연 최상위 가지를 보통 객체로 확정한다.
+ * 도구가 끝날 때까지 읽지 않은 맵·컬렉션·가지는 복제하지 않고 원본 객체를 그대로 가리키게 된다.
  */
 export function finishDraftMaps(draft: Project): void {
   const maps = draft.maps;
   const originals = lazyMapOriginals.get(maps);
-  if (!originals) return;
-  lazyMapOriginals.delete(maps);
-  unregisterLazyMaps(maps);
-  for (const id of Object.keys(maps)) {
-    if (Object.getOwnPropertyDescriptor(maps, id)?.get) {
-      Object.defineProperty(maps, id, { value: originals[id]!, writable: true, enumerable: true, configurable: true });
+  if (originals) {
+    lazyMapOriginals.delete(maps);
+    unregisterLazyMaps(maps);
+    for (const id of Object.keys(maps)) {
+      if (Object.getOwnPropertyDescriptor(maps, id)?.get) {
+        Object.defineProperty(maps, id, { value: originals[id]!, writable: true, enumerable: true, configurable: true });
+      }
+    }
+  }
+  const lazyRoots = lazyRootStates.get(draft);
+  if (lazyRoots) {
+    lazyRootStates.delete(draft);
+    const root = draft as unknown as Record<string, unknown>;
+    for (const [key, original] of lazyRoots) {
+      if (!Object.prototype.hasOwnProperty.call(root, key)) continue;
+      const desc = Object.getOwnPropertyDescriptor(root, key);
+      if (desc?.get) {
+        Object.defineProperty(root, key, { value: original, writable: true, enumerable: true, configurable: true });
+        continue;
+      }
+      const value = desc?.value;
+      if (value && typeof value === "object" && lazySubtreeStates.has(value)) {
+        finishLazySubtreeRecord(value as Record<string, unknown>);
+      }
     }
   }
 }
 
+const readOnlyTilesetsProxyCache = new WeakMap<object, Project["tilesets"]>();
+function readOnlyTilesetsDict(tilesets: Project["tilesets"]): Project["tilesets"] {
+  const cached = readOnlyTilesetsProxyCache.get(tilesets);
+  if (cached) return cached;
+  const proxy = new Proxy(tilesets, {
+    get(target, prop, receiver) {
+      if (typeof prop === "string" && Object.prototype.hasOwnProperty.call(target, prop)) {
+        return readTileset(target, prop);
+      }
+      return Reflect.get(target, prop, receiver);
+    },
+  });
+  readOnlyTilesetsProxyCache.set(tilesets, proxy);
+  return proxy;
+}
+
+const readOnlyMapsProxyCache = new WeakMap<object, Project["maps"]>();
+function readOnlyMapsDict(maps: Project["maps"]): Project["maps"] {
+  const cached = readOnlyMapsProxyCache.get(maps);
+  if (cached) return cached;
+  const proxy = new Proxy(maps, {
+    get(target, prop, receiver) {
+      if (typeof prop === "string" && Object.prototype.hasOwnProperty.call(target, prop)) {
+        return readMap(target, prop);
+      }
+      return Reflect.get(target, prop, receiver);
+    },
+  });
+  readOnlyMapsProxyCache.set(maps, proxy);
+  return proxy;
+}
+
+const readOnlySubtreeProxyCache = new WeakMap<object, Record<string, unknown>>();
+function readOnlySubtreeDict(dict: Record<string, unknown>): Record<string, unknown> {
+  if (!lazySubtreeStates.has(dict)) return dict;
+  const cached = readOnlySubtreeProxyCache.get(dict);
+  if (cached) return cached;
+  const proxy = new Proxy(dict, {
+    get(target, prop, receiver) {
+      if (typeof prop === "string" && Object.prototype.hasOwnProperty.call(target, prop)) {
+        const orig = lazySubtreeStates.get(target);
+        if (orig && Object.getOwnPropertyDescriptor(target, prop)?.get) return orig[prop];
+      }
+      return Reflect.get(target, prop, receiver);
+    },
+  });
+  readOnlySubtreeProxyCache.set(dict, proxy);
+  return proxy;
+}
+
+const readOnlyTilesetsViewCache = new WeakMap<Project, Project>();
+/**
+ * 타일셋 읽기만 지연 복제를 건너뛰는 얕은 읽기 뷰(`readTileset` 경유).
+ * `laneCells`·`inferMapDoor`·`changeTileProblems` 등 타일셋을 수정하지 않는 외부 검사기에 `draft` 를 넘길 때 쓴다.
+ */
+export function readOnlyTilesetsView(project: Project): Project {
+  const cached = readOnlyTilesetsViewCache.get(project);
+  if (cached) return cached;
+  const view = new Proxy(project, {
+    get(target, prop, receiver) {
+      if (prop === "tilesets" && target.tilesets) return readOnlyTilesetsDict(target.tilesets);
+      return Reflect.get(target, prop, receiver);
+    },
+  });
+  readOnlyTilesetsViewCache.set(project, view);
+  return view;
+}
+
+const readOnlyProjectViewCache = new WeakMap<Project, Project>();
+/**
+ * 타일셋·맵·지연 최상위 가지를 복제 없이 읽기 전용으로 조회하는 얕은 뷰.
+ * 절대 반환 객체 내부를 수정하지 않는 순수 검사·조회 헬퍼에만 넘긴다.
+ */
+export function readOnlyProjectView(project: Project): Project {
+  const cached = readOnlyProjectViewCache.get(project);
+  if (cached) return cached;
+  const view = new Proxy(project, {
+    get(target, prop) {
+      if (prop === "tilesets" && target.tilesets) return readOnlyTilesetsDict(target.tilesets);
+      if (prop === "maps" && target.maps) return readOnlyMapsDict(target.maps);
+      if (typeof prop === "string") {
+        const roots = lazyRootStates.get(target);
+        if (roots && roots.has(prop)) {
+          const desc = Object.getOwnPropertyDescriptor(target, prop);
+          if (desc?.get) return roots.get(prop);
+          const value = desc?.value;
+          if (value && typeof value === "object" && lazySubtreeStates.has(value)) {
+            return readOnlySubtreeDict(value as Record<string, unknown>);
+          }
+          return value;
+        }
+      }
+      return Reflect.get(target, prop, target);
+    },
+  });
+  readOnlyProjectViewCache.set(project, view);
+  return view;
+}
+
+/** 지연 맵 사전을 복제 없이 순회해 모든 맵을 읽는다(읽기 전용). */
+export function readMapsValues(project: Project): GameMap[] {
+  const maps = project.maps;
+  if (!lazyMapOriginals.has(maps)) return Object.values(maps);
+  const out: GameMap[] = [];
+  for (const id of Object.keys(maps)) {
+    const map = readMap(maps, id);
+    if (map) out.push(map);
+  }
+  return out;
+}
+
+/** 중첩 runTool(예: forestRouteTool.call)이 이미 지연 사전인 draft 를 넘길 때, 겹쳐진 getter 체인을 풀어 바깥 지연 복제가 터지지 않게 한다. */
+function unwrapNestedTilesets(tilesets: Project["tilesets"]): Project["tilesets"] {
+  const outerOriginals = draftTilesetOriginals.get(tilesets);
+  if (!outerOriginals) return tilesets;
+  const flat: Project["tilesets"] = {};
+  for (const id of Object.keys(tilesets)) {
+    const desc = Object.getOwnPropertyDescriptor(tilesets, id);
+    if (desc?.get) {
+      const defaultBuild = pendingDefaultTilesetBuilder(outerOriginals, id);
+      if (defaultBuild) registerLazyDefaultTileset(flat, id, freshDefaultTilesetBuilder(defaultBuild));
+      else flat[id] = outerOriginals[id]!;
+    } else if (desc) {
+      flat[id] = desc.value;
+    }
+  }
+  return flat;
+}
+
+function unwrapNestedMaps(maps: Project["maps"]): Project["maps"] {
+  const outerOriginals = lazyMapOriginals.get(maps);
+  if (!outerOriginals) return maps;
+  const flat: Project["maps"] = {};
+  for (const id of Object.keys(maps)) {
+    const desc = Object.getOwnPropertyDescriptor(maps, id);
+    if (desc?.get) flat[id] = outerOriginals[id]!;
+    else if (desc) flat[id] = desc.value;
+  }
+  return flat;
+}
+
+function unwrapNestedSubtree(value: unknown): unknown {
+  if (!value || typeof value !== "object") return value;
+  const outerOriginals = lazySubtreeStates.get(value);
+  if (!outerOriginals) return value;
+  const record = value as Record<string, unknown>;
+  const flat: Record<string, unknown> = {};
+  for (const key of Object.keys(record)) {
+    const desc = Object.getOwnPropertyDescriptor(record, key);
+    if (desc?.get) flat[key] = outerOriginals[key];
+    else if (desc) flat[key] = desc.value;
+  }
+  return flat;
+}
+
 export function createDraft(project: Project, options: CreateDraftOptions = {}): Project {
   if (options.lazyMaps) {
-    const clone = cloneProjectForMutation({ ...project, maps: {} });
-    clone.maps = lazyMapDictionary(project.maps);
+    const root = project as unknown as Record<string, unknown>;
+    const outerRoots = lazyRootStates.get(project);
+    const lazyRoots = new Map<string, unknown>();
+    const shell: Record<string, unknown> = {};
+    for (const key of Object.keys(root)) {
+      if (key === "maps") {
+        shell[key] = {};
+        continue;
+      }
+      if (key === "tilesets") {
+        shell[key] = unwrapNestedTilesets(project.tilesets);
+        continue;
+      }
+      if (LAZY_ROOT_KEYS.includes(key)) {
+        const desc = Object.getOwnPropertyDescriptor(root, key);
+        const raw = desc?.get && outerRoots?.has(key) ? outerRoots.get(key) : unwrapNestedSubtree(root[key]);
+        if (raw !== null && typeof raw === "object") {
+          lazyRoots.set(key, raw);
+          shell[key] = null;
+          continue;
+        }
+        shell[key] = raw;
+        continue;
+      }
+      shell[key] = root[key];
+    }
+    const baseTilesets = shell.tilesets as Project["tilesets"];
+    const clone = cloneProjectForMutation(shell as unknown as Project);
+    draftTilesetOriginals.set(clone.tilesets, baseTilesets);
+    clone.maps = lazyMapDictionary(unwrapNestedMaps(project.maps));
+    for (const [key, original] of lazyRoots) {
+      const settle = (value: unknown): void => {
+        Object.defineProperty(clone, key, { value, writable: true, enumerable: true, configurable: true });
+      };
+      const isDepth1 = key === "database" && isPlainRecord(original);
+      Object.defineProperty(clone, key, {
+        enumerable: true,
+        configurable: true,
+        get(): unknown {
+          const copy = isDepth1 ? lazySubtreeRecord(original as Record<string, unknown>) : structuredClone(original);
+          settle(copy);
+          return copy;
+        },
+        set(value: unknown) {
+          settle(value);
+        },
+      });
+    }
+    lazyRootStates.set(clone, lazyRoots);
     transferDetachedDraftMemory(project, clone);
     return clone;
   }
   const maps: Record<string, GameMap> = {};
   for (const [id, map] of Object.entries(project.maps)) maps[id] = mapWithoutTileBuffers(map);
-  const clone = cloneProjectForMutation({ ...project, maps });
+  const baseTilesets = unwrapNestedTilesets(project.tilesets);
+  const clone = cloneProjectForMutation({ ...project, tilesets: baseTilesets, maps });
+  draftTilesetOriginals.set(clone.tilesets, baseTilesets);
   for (const [id, map] of Object.entries(clone.maps)) {
     const source = project.maps[id];
     if (source) copyTileBuffers(source, map);
@@ -120,7 +420,7 @@ export function finishDraftTilesets(draft: Project): void {
  */
 export function shareUnchangedTilesets(before: Project, draft: Project): void {
   for (const [id, tileset] of Object.entries(draft.tilesets)) {
-    const original = before.tilesets[id];
+    const original = readTileset(before.tilesets, id);
     if (original !== undefined && original !== tileset && jsonEqual(tileset, original)) draft.tilesets[id] = original;
   }
 }

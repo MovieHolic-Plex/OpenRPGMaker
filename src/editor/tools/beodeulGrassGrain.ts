@@ -58,7 +58,7 @@ const inArea = (area: Area | undefined, x: number, y: number): boolean => !area 
 
 /** 풀 결을 걷는다(area 를 주면 그 안만). 걷은 칸 수. 다른 2층 그림(그림자·둑·풀밭 얼룩)은 건드리지 않는다. */
 export function clearBeodeulGrassGrain(project: Project, map: GameMap, area?: Area): number {
-  const grain = standGrainTile(project.tilesets[map.tilesetId]);
+  const grain = standGrainTile(readTileset(project.tilesets, map.tilesetId));
   let n = 0;
   for (let c = 0; c < map.width * map.height; c += 1) {
     if (!inArea(area, c % map.width, Math.floor(c / map.width))) continue;

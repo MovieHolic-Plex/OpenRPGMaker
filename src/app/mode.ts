@@ -254,6 +254,10 @@ async function finishEditorBoot(startedAt: number): Promise<void> {
     const { focusProjectStartMap } = await import("@/editor/mapSelection");
     focusProjectStartMap();
   }
+  // 맵 URL 을 먼저 적은 뒤에 바닥·센티넬을 얹는다. 옆 단추·Alt+←·스와이프가
+  // 시작 화면으로 나가지 않게 하고, 옆 단추는 실행 취소/다시 실행으로 쓴다.
+  const { installEditorNavigationGuard } = await import("@/editor/editorNavigationGuard");
+  installEditorNavigationGuard();
 
   await renderTopbar();
   // 브리핑이 첫 화면을 맡을 때는 웰컴이 덮을 때까지 로더를 남긴다(아래) — 그 밖에는 셸 DOM 이 붙는 즉시 보인다.

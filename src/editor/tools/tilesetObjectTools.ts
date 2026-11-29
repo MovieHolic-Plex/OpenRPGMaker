@@ -7,6 +7,7 @@
 
 import type { GameMap, Project, SectionStructureKitDef, TilesetDef } from "@/project/types";
 import { isPassable } from "@/project/collision";
+import { readTileset } from "@/project/lazyTilesetRead";
 import { lookKit } from "@/project/kitLook";
 import { footprintFromUpper, footprintRefusal } from "@/project/objectFootprint";
 import { checkKitPlacement } from "@/project/kitPlacementRules";
@@ -25,7 +26,7 @@ function packObjects(tileset: TilesetDef | undefined): SectionStructureKitDef[] 
 
 /** 이 맵에서 찍을 수 있는 물체: 타일셋 자기 것 + 같은 계열 기물 묶음 중 아직 없는 것(찍을 때 이식). */
 function listableObjects(project: Project, map: GameMap): { kit: SectionStructureKitDef; source: "tileset" | "family" }[] {
-  const tileset = project.tilesets[map.tilesetId];
+  const tileset = readTileset(project.tilesets, map.tilesetId);
   const own = packObjects(tileset).map(kit => ({ kit, source: "tileset" as const }));
   const ids = new Set((tileset?.structureKits ?? []).map(kit => kit.id));
   const family = familyObjectBundlesFor(project, map.tilesetId)
@@ -35,12 +36,15 @@ function listableObjects(project: Project, map: GameMap): { kit: SectionStructur
 
 /** 계열 묶음에서 id·정확한 이름으로 고른 킷을 이 맵 타일셋에 이식해 단다. */
 function installFamilyObject(project: Project, map: GameMap, query: string): SectionStructureKitDef | undefined {
-  const tileset = project.tilesets[map.tilesetId];
-  if (!tileset || tileset.structureKits?.some(kit => kit.id === query)) return undefined;
+  const readonlyTileset = readTileset(project.tilesets, map.tilesetId);
+  if (!readonlyTileset || readonlyTileset.structureKits?.some(kit => kit.id === query)) return undefined;
   for (const bundle of familyObjectBundlesFor(project, map.tilesetId)) {
     const kits = bundle.kits();
     const kit = kits.find(entry => entry.id === query) ?? kits.find(entry => entry.name === query);
-    if (kit) return bundle.install(tileset, kit.id);
+    if (kit) {
+      const tileset = project.tilesets[map.tilesetId];
+      return tileset ? bundle.install(tileset, kit.id) : undefined;
+    }
   }
   return undefined;
 }
@@ -108,7 +112,7 @@ function positiveInt(value: unknown, name: string, fallback: number): number {
 }
 
 function roadUnder(project: Project, map: GameMap, x: number, y: number): boolean {
-  const tileset = project.tilesets[map.tilesetId];
+  const tileset = readTileset(project.tilesets, map.tilesetId);
   const tile = map.lowerTiles[y * map.width + x] ?? -1;
   const meta = tile >= 0 ? tileset?.tileMeta?.[tile] : undefined;
   if (!meta || (/보도|인도|광장/u.test(meta.label ?? "") && !/횡단보도/u.test(meta.label ?? ""))) return false;
@@ -116,7 +120,7 @@ function roadUnder(project: Project, map: GameMap, x: number, y: number): boolea
 }
 
 function wallUnder(project: Project, map: GameMap, x: number, y: number): boolean {
-  const tileset = project.tilesets[map.tilesetId];
+  const tileset = readTileset(project.tilesets, map.tilesetId);
   const tile = map.lowerTiles[y * map.width + x] ?? -1;
   const role = tile >= 0 ? tileset?.tileMeta?.[tile]?.role : undefined;
   return role === "wall" || role === "roof";
@@ -286,7 +290,7 @@ const stampTilesetObject: ToolDefinition = {
   run(draft, args): ToolExecResult {
     const map = requireMap(draft, args.mapId as string);
     const familyInstalled = installFamilyObject(draft, map, String(args.objectId ?? "").trim());
-    const tileset = draft.tilesets[map.tilesetId];
+    const tileset = readTileset(draft.tilesets, map.tilesetId);
     // 조수 실행이면 이 게임의 변형 그림으로(같은 칸 크기·같은 막힌 칸) — 이름으로 찾은 «우물» 도 그 게임의 우물이 된다. 사람 편집은 고른 킷 그대로.
     const spot = (args.at ?? args.base) as { x?: unknown; y?: unknown } | undefined;   // 집 벌의 집마다 변형을 고르는 씨(자리)
     const kit = lookKit(tileset, findObject(tileset, String(args.objectId ?? ""), args.direction), undefined, `${map.id}|${String(spot?.x)}|${String(spot?.y)}`) as SectionStructureKitDef;
@@ -389,7 +393,7 @@ const stampTilesetObject: ToolDefinition = {
     // 땅에 서는 물체의 막힌 칸이 옥상·외벽·물 위면 거부한다 — 좌표를 「서 있는 칸」으로 착각한 흔한 실수다
     // (2026-09-24 헤드리스 실측: 보도 가로등 at 을 밑칸으로 줘서 건물 옥상 위에 세웠다).
     if ((kind === "prop" || kind === "tall") && !onWaterKit) {
-      const tileset = draft.tilesets[map.tilesetId];
+      const tileset = readTileset(draft.tilesets, map.tilesetId);
       const kitLabel = `${kit.id} ${kit.name ?? ""}`;
       const isBridge = /\bbridge\b|footbridge|다리|널다리|돌다리/iu.test(kitLabel) && !/말뚝|기둥|post|pier-hut/iu.test(kitLabel);
       const isWallMount = /torch-wall|벽 횃불|횃불|arch-bars|arch-dark|arch-open|arch-water|벽 아치|철창 아치|stairs-up-face|올라가는 계단|banner|현수막|niche|벽감|chains|사슬|vines|담쟁이/iu.test(kitLabel);

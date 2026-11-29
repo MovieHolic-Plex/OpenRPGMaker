@@ -15,6 +15,7 @@
  *
  * Usage: npm run check:runtime-assets
  */
+import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import runtimeAssetInventory from "../src/player/runtimeAssets.json" with { type: "json" };
@@ -36,11 +37,34 @@ const FIXTURES = ["test/fixtures/projects/editor-authored-demo-v3.json"];
 const missing = new Map<string, Set<string>>();
 let checked = 0;
 
+/**
+ * Sparse-checkout CI mode (`OPRN_RUNTIME_ASSETS_GIT_TREE=1`): check file presence against
+ * `HEAD`'s git tree under `public/` instead of requiring ~940MB of media blobs on disk.
+ * Local runs keep checking the working tree (`existsSync`) so uncommitted edits are validated.
+ */
+function loadPublicGitTree(): Set<string> | null {
+  if (process.env.OPRN_RUNTIME_ASSETS_GIT_TREE !== "1") return null;
+  const raw = execFileSync("git", ["-C", ROOT, "ls-tree", "-r", "--name-only", "-z", "HEAD", "--", "public"], {
+    encoding: "utf8",
+    maxBuffer: 64 * 1024 * 1024,
+  });
+  const paths = new Set<string>();
+  for (const entry of raw.split("\0")) {
+    if (entry.startsWith("public/")) paths.add(entry.slice("public/".length));
+  }
+  if (paths.size === 0) {
+    throw new Error("OPRN_RUNTIME_ASSETS_GIT_TREE=1: git ls-tree returned 0 entries under public/");
+  }
+  return paths;
+}
+
+const publicGitTree = loadPublicGitTree();
+
 function check(path: string, source: string): void {
   if (/^(?:https?:|data:)/i.test(path)) return;
   checked += 1;
-  const local = path.replace(/^\//, "");
-  if (existsSync(resolve(ROOT, "public", local))) return;
+  const local = path.replace(/^\//, "").replace(/\\/g, "/");
+  if (publicGitTree ? publicGitTree.has(local) : existsSync(resolve(ROOT, "public", local))) return;
   const sources = missing.get(local) ?? new Set<string>();
   sources.add(source);
   missing.set(local, sources);
@@ -112,4 +136,4 @@ if (missing.size > 0) {
   console.error("\nRestore the file, or drop the declaration. Deleted art belongs in src/assets/retiredAssets.ts.");
 }
 if (missing.size > 0 || undeclared.size > 0 || unresolved.length > 0) process.exit(1);
-console.log(`OK: ${checked} declared runtime asset references, all present under public/.`);
+console.log(`OK: ${checked} declared runtime asset references, all present under public/${publicGitTree ? " (git HEAD tree)" : ""}.`);

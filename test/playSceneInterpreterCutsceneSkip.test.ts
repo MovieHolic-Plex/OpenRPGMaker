@@ -595,4 +595,69 @@ describe("cutscene skip owner decisions (2026-11-26 D1-D4)", () => {
     endCutsceneControl(session, "ev_other");
     expect(isCutsceneInputLocked(session)).toBe(false);
   });
+
+  it("D5: settles setThrough/changeOpacity/setSwitch march routes during fast-forward so switch-wait loops break and later rewards stay", async () => {
+    const fixture = createFixture();
+    Object.assign(fixture.scene, {
+      pageMoveRouteEventIds: new Set(),
+      eventOpacityOverrides: new Map(),
+      tileX: 0,
+      tileY: 0,
+    });
+    const map = fixture.project.maps[fixture.project.startMapId]!;
+    map.events.push({
+      id: "ev_valen", name: "발렌", x: 3, y: 3, trigger: { kind: "action" }, commands: [],
+      pages: [{ id: "p_valen", name: "p", conditions: [], graphic: { spriteId: "actor1" } as never, trigger: { kind: "action" }, priority: "same", movement: { type: "fixed", speed: 3, frequency: 3 }, commands: [] }],
+    } as unknown as GameEvent);
+    fixture.scene.session.switches.sw_valen_gone = false;
+    fixture.scene.session.switches.sw_elena_gift = false;
+
+    await skipThrough(fixture, [
+      { kind: "cutsceneControl", mode: "begin", skippable: true },
+      cameraWait,
+      {
+        kind: "moveEvent",
+        eventId: "ev_valen",
+        route: {
+          moves: [
+            { kind: "setThrough", enabled: true },
+            { kind: "move", dir: "right" },
+            { kind: "move", dir: "right" },
+            { kind: "changeOpacity", delta: -255 },
+            { kind: "setSwitch", switchId: "sw_valen_gone", value: true },
+          ],
+          repeat: false,
+          wait: false,
+        },
+      } as unknown as Command,
+      {
+        kind: "loop",
+        body: [
+          { kind: "fork", condition: { kind: "switch", switchId: "sw_valen_gone", value: true }, then: [{ kind: "breakLoop" }] },
+          { kind: "wait", ms: 250 },
+        ],
+      } as unknown as Command,
+      { kind: "setSwitch", switchId: "sw_elena_gift", value: true },
+      { kind: "label", name: CUTSCENE_END_LABEL },
+      { kind: "cutsceneControl", mode: "end" },
+    ]);
+
+    expect(fixture.scene.eventPositions.ev_valen).toMatchObject({ x: 5, y: 3, direction: "right" });
+    expect(fixture.scene.session.switches.sw_valen_gone).toBe(true);
+    expect(fixture.scene.session.switches.sw_elena_gift).toBe(true);
+  });
+
+  it("D6: fast-forwards skippable cutscenes that end with cutsceneControl(end) even without a cutscene_end label", async () => {
+    const fixture = createFixture();
+    await skipThrough(fixture, [
+      { kind: "cutsceneControl", mode: "begin", skippable: true },
+      cameraWait,
+      { kind: "setSwitch", switchId: SKIPPED_SWITCH, value: true },
+      { kind: "cutsceneControl", mode: "end" },
+      { kind: "setSwitch", switchId: FINISHED_SWITCH, value: true },
+    ]);
+    expect(fixture.scene.session.switches[SKIPPED_SWITCH]).toBe(true);
+    expect(fixture.scene.session.switches[FINISHED_SWITCH]).toBe(true);
+    expect(isCutsceneInputLocked(fixture.scene.session)).toBe(false);
+  });
 });

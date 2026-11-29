@@ -425,7 +425,21 @@ function wireTitleSequenceSkip(title: HTMLElement, totalMs: number): void {
     event.stopImmediatePropagation();
     finish();
   };
+  const isVisibleMenuClick = (event: Event): boolean => {
+    if (title.dataset.pressStart === "waiting") return false;
+    const target = event.target;
+    if (!(target instanceof Element)) return false;
+    const btn = target.closest(".rm-title-menu-button");
+    if (!btn) return false;
+    const view = title.ownerDocument?.defaultView;
+    const op = view ? parseFloat(view.getComputedStyle(btn).opacity) : NaN;
+    return Number.isFinite(op) && op > 0.01;
+  };
   const onPointer = (event: Event): void => {
+    if (isVisibleMenuClick(event)) {
+      finish();
+      return;
+    }
     event.preventDefault();
     event.stopImmediatePropagation();
     swallowClick = true;
