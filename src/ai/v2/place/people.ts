@@ -306,14 +306,14 @@ export function pickPersonGraphic(project: Project, map: GameMap, role: string |
   // 「한 게임 한 화풍」은 구성기가 스스로 고를 때의 기본값이다(2026-11-16 명세 은행: «농부»·«중년 여인 상인» 이 RTP 맵에 인형 화풍 칩으로 섞여 섰다).
   const free = (lookWanted.chips ?? []).filter((e) => usable(e) && !misfitFor(e) && !heroes.has(`${resKey(e.textureKey)}#${e.characterIndex}`)
     && (familyFits(map, e.textureKey, hostileOk) || named(e)));
-  const isHeroTwin = (e: Entry): boolean => heroLooks.has(lookOfChip(e.textureKey, e.characterIndex) ?? "") || heroBusts.has(bustOfChip(e.textureKey, e.characterIndex) ?? "");
-  const isUnusedChip = (e: Entry): boolean => !used.has(`${e.textureKey}#${e.characterIndex}`) && !usedElsewhere.has(`${e.textureKey}#${e.characterIndex}`);
-  const unused = free.find((e) => isUnusedChip(e) && !heldBusts.has(bustOfChip(e.textureKey, e.characterIndex) ?? "") && !isHeroTwin(e))
-    ?? free.find((e) => isUnusedChip(e) && !heldBusts.has(bustOfChip(e.textureKey, e.characterIndex) ?? ""));
-  const exact = unused ?? (ownFace && !pick.shared ? undefined : (free.find((e) => isUnusedChip(e) && !isHeroTwin(e)) ?? free.find(isUnusedChip) ?? free[0]));
-  if (!exact) return free.length ? pick : { ...pick, wanted: lookWanted.label };
+  if (!free.length) return { ...pick, wanted: lookWanted.label };
+  // 바란 칩이 모두 이 게임에 이미 섰으면, 고른 칩이 아직 안 선 칩일 때는 그 칩을 둔다 — 이름 있는 두 사람이 한 칩으로 서지 않게.
+  // 왜(2026-11-29): FantasyPeople 칩에 얼굴이 생긴 뒤 사막 「낙타꾼(남자 상인)」이 이미 선 「여관 주인」 칩으로 shared 표시 없이 섰다.
+  const unused = free.find((e) => !used.has(`${e.textureKey}#${e.characterIndex}`) && !usedElsewhere.has(`${e.textureKey}#${e.characterIndex}`));
+  if (!unused && !pick.shared) return pick;
+  const exact = unused ?? free[0]!;
   const row = sharedCharsetRow(exact.textureKey, exact.characterIndex);
-  return { textureKey: exact.textureKey, characterIndex: exact.characterIndex, label: exact.label, query: pick.query, ...(row?.status === "mapped" && row.faceResourceId ? { faceResourceId: row.faceResourceId } : {}) };
+  return { textureKey: exact.textureKey, characterIndex: exact.characterIndex, label: exact.label, query: pick.query, ...(row?.status === "mapped" && row.faceResourceId ? { faceResourceId: row.faceResourceId } : {}), ...(unused ? {} : { shared: true as const }) };
 }
 
 /** 같은 사람인지 견주는 이름 — 끝의 괄호는 그 사람이 선 자리일 뿐이다(«농부 말순 (집)» = «농부 말순»). */

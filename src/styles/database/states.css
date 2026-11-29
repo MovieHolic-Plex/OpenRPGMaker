@@ -21,34 +21,11 @@
 }
 
 .database-modal-body .oprn-detail-states {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 10px;
-  grid-template-rows: 54px minmax(0, 1fr);
-}
-
-.database-modal-body .oprn-detail-states > .db-field:first-child {
-  align-items: center;
-  background: var(--bg-raised);
-  border: 1px solid var(--db-modern-line, var(--border-subtle));
-  border-radius: 5px;
-  display: grid;
-  gap: 12px;
-  grid-column: 1 / -1;
-  grid-template-columns: 42px minmax(0, 1fr);
-  margin: 0;
-  min-height: 54px;
-  padding: 10px 12px;
-  width: min(620px, 100%);
-}
-
-.database-modal-body .oprn-detail-states > .db-field:first-child > span {
-  color: var(--text-1);
-  font: 700 14px/20px var(--font-ui);
-}
-
-.database-modal-body .oprn-detail-states > .db-field:first-child > input {
-  height: 32px;
-  min-width: 240px;
+  min-height: 0;
+  overflow: auto;
 }
 
 .database-modal-body .db-state-oprn-workbench > .db-state-panel {
@@ -218,6 +195,156 @@
   height: 112px;
   overflow: auto;
   padding: 4px 6px;
+}
+
+/* 상태 행: 아이콘, 이름(잘리지 않음), 칩은 오른쪽. #n 은 목록에서 빼 둔다. */
+.database-modal-backdrop .database-modal-window .database-modal-body .db-list-row.db-state-card {
+  align-items: center;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  height: 36px;
+  min-height: 36px;
+}
+
+.database-modal-backdrop .database-modal-window .database-modal-body .db-state-card > .db-list-thumb {
+  flex: 0 0 24px;
+  order: 0;
+}
+
+.database-modal-backdrop .database-modal-window .database-modal-body .db-state-card > .db-list-name {
+  flex: 0 0 auto;
+  min-width: max-content;
+  order: 1;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+.database-modal-backdrop .database-modal-window .database-modal-body .db-state-card > .db-state-chip-row {
+  flex: 1 1 auto;
+  justify-content: flex-end;
+  margin-left: auto;
+  min-width: 0;
+  order: 2;
+}
+
+.database-modal-backdrop .database-modal-window .database-modal-body .db-state-card > .db-list-number {
+  display: none;
+}
+
+.database-modal-backdrop .database-modal-window .database-modal-body .db-state-panel-base > legend {
+  float: none;
+  max-width: none;
+  padding: 0 4px 6px;
+  width: 100%;
+}
+
+.database-modal-backdrop .database-modal-window .database-modal-body .db-state-panel-base > legend > input.db-state-title {
+  background: var(--db-studio-surface);
+  border: 1px solid var(--db-studio-border-default);
+  border-radius: 8px;
+  box-sizing: border-box;
+  color: var(--db-studio-text-1);
+  font-weight: 700;
+  height: auto;
+  line-height: 1.3;
+  min-height: 36px;
+  padding: 6px 10px;
+  text-align: left;
+  width: min(280px, 100%);
+}
+
+/* 기본 칸의 값은 글자처럼 비우지 않고, 왼쪽 정렬된 입력·선택으로 둔다. */
+.database-modal-backdrop .database-modal-window .database-modal-body .db-state-panel-base .db-field select,
+.database-modal-backdrop .database-modal-window .database-modal-body .db-state-panel-base .db-field .db-number-stepper {
+  background: var(--db-studio-surface);
+  border: 1px solid var(--db-studio-border-default);
+}
+
+.database-modal-backdrop .database-modal-window .database-modal-body .db-state-panel-base .db-field select:not(:focus):not(:hover):not(:disabled) {
+  appearance: auto;
+  background: var(--db-studio-surface);
+  border-color: var(--db-studio-border-default);
+}
+
+.database-modal-backdrop .database-modal-window .database-modal-body .db-state-panel-base .db-number-stepper > input[type="number"] {
+  text-align: left;
+}
+
+.database-modal-backdrop .database-modal-window .database-modal-body .db-state-panel-base .db-field .db-number-stepper:not(:focus-within):not(:hover) {
+  background: var(--db-studio-surface);
+  border-color: var(--db-studio-border-default);
+}
+
+.database-modal-backdrop .database-modal-window .database-modal-body .db-state-panel-base .db-field .db-number-stepper:not(:focus-within):not(:hover) .db-number-stepper-button {
+  display: inline-flex;
+}
+
+.database-modal-body .db-state-builtin {
+  margin: 0 0 6px;
+  width: 100%;
+}
+
+.database-modal-body .db-state-mark {
+  color: var(--on-accent);
+  font: 700 12px/1 var(--font-ui);
+  text-shadow: 0 1px 1px rgb(0 0 0 / 40%);
+}
+
+.database-modal-body .db-state-ref-more > summary {
+  color: var(--accent);
+  cursor: pointer;
+  font: 600 12px/18px var(--font-ui);
+}
+
+.database-modal-body .db-state-chip-row,
+.database-modal-body .db-state-effect-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+}
+
+.database-modal-body .db-state-chip-row {
+  flex-wrap: nowrap;
+  margin-left: auto;
+  overflow: hidden;
+}
+
+.database-modal-body .db-state-chip {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border-radius: 999px;
+  color: var(--accent);
+  flex: none;
+  font: 600 11px/18px var(--font-ui);
+  padding: 0 7px;
+  white-space: nowrap;
+}
+
+.database-modal-body .db-state-chip.is-harm {
+  background: var(--danger-muted);
+  color: var(--danger-strong);
+}
+
+.database-modal-body .db-state-chip.is-buff {
+  background: var(--success-muted);
+  color: var(--success);
+}
+
+.database-modal-body .db-state-chip.is-time,
+.database-modal-body .db-state-chip.is-neutral {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+}
+
+.database-modal-body .db-state-effect-chips {
+  grid-column: 1 / -1;
+  margin: 0 0 4px;
+}
+
+.database-modal-body .db-state-builtin-title {
+  font: 700 16px/1.3 var(--font-ui);
+  margin: 0 0 8px;
 }
 
 @media (max-width: 980px) {
