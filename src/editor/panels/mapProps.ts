@@ -407,7 +407,7 @@ function renderGeneralTab(host: HTMLElement, map: import("@/project/types").Game
   roleSelect.value = map.mapRole ?? "";
   roleSelect.addEventListener("change", () => setMapRole(map.id, isMapRoleKind(roleSelect.value) ? roleSelect.value : undefined));
   section.append(fieldRow("맵 성격", roleSelect));
-  section.append(el("p", { class: "map-props-hint", text: "AI 조수가 이 값을 기준으로 배치합니다. 마을·실내면 함정·몬스터를 요청 없이 두지 않고 상자 보상을 낮춥니다." }));
+  section.append(el("p", { class: "map-props-hint", text: "AI 조수가 이 값을 기준으로 배치 맥락과 상자 보상 수준을 맞춥니다." }));
 
   // 캐릭터 크기 — 월드맵처럼 칸이 작은 지도에서 걷는 캐릭터를 줄이는 선택 옵션
   const sizeSelect = el("select", {

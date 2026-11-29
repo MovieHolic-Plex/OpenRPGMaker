@@ -161,12 +161,28 @@ export function mapAiBadgeElements(badges: readonly MapAiBadge[] | undefined, ma
   }));
 }
 
-let watching = false;
+let watchingPresence = false;
+let watchedQueue: ReturnType<typeof mapRunQueue> | null = null;
+let unsubscribeQueue: (() => void) | null = null;
 let snapshot: ReadonlyMap<string, readonly MapAiBadge[]> = new Map();
 let isMapRef: (mapId: string) => boolean = () => false;
 const changeListeners = new Set<() => void>();
 
+function ensureSubscriptions(): void {
+  if (!watchingPresence) {
+    watchingPresence = true;
+    subscribeAiPresence(() => recompute());
+  }
+  const queue = mapRunQueue();
+  if (watchedQueue !== queue) {
+    unsubscribeQueue?.();
+    watchedQueue = queue;
+    unsubscribeQueue = queue.subscribe(() => recompute());
+  }
+}
+
 function recompute(): void {
+  ensureSubscriptions();
   const next = mapAiBadges(currentPresences(), mapRunQueue().tickets(), isMapRef);
   if (sameBadges(snapshot, next)) return;
   snapshot = next;
@@ -196,11 +212,7 @@ function sameBadges(a: ReadonlyMap<string, readonly MapAiBadge[]>, b: ReadonlyMa
 /** 지금 배지(맵 목록이 행을 그릴 때 읽는다). 처음 부르면 두 원천을 구독한다 — 편집기 수명 동안 붙어 있다. */
 export function currentMapAiBadges(isMap: (mapId: string) => boolean): ReadonlyMap<string, readonly MapAiBadge[]> {
   isMapRef = isMap;
-  if (!watching) {
-    watching = true;
-    subscribeAiPresence(() => recompute());
-    mapRunQueue().subscribe(() => recompute());
-  }
+  ensureSubscriptions();
   recompute();
   return snapshot;
 }

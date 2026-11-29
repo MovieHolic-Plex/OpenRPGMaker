@@ -1365,6 +1365,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     const scoped = thread.regionTurn;
     const isScopedRegionTurn = Boolean(scoped && (scoped.mapId === input.mapId || regionTurnTouched(input.before, input.after, scoped.mapId, scoped.region)));
     const createdNewMaps = Object.keys(input.after.maps).some((id) => !input.before.maps[id]);
+    const receiptLineage = store.getVersionToken().lineage;
     const preview: ChangePreviewInput = {
       before: input.before,
       after: input.after,
@@ -1374,9 +1375,13 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       chips: [...input.chips],
       ...(input.ledger ? { ledger: input.ledger } : {}),
       onUndo: () => {
+        if (store.getVersionToken().lineage !== receiptLineage) {
+          toast("다른 프로젝트로 바뀌어 이 변경을 되돌릴 수 없어요", "info");
+          return;
+        }
         noteAiChangeUndone({ toolNames: [...input.toolNames] });
         if (isScopedRegionTurn && scoped && !createdNewMaps) {
-          // 동시 실행된 다른 영역 작업을 덮어쓰지 않도록 이 선택 영역의 타일·이벤트만 실행 전 상태로 되돌린다.
+          // 동시 실행된 다른 영역 작업을 덮어쓰지 않도록 이 선택 영역의 타일·고저·이벤트만 실행 전 상태로 되돌린다.
           const reverted = revertRegionChanges(store.getCurrent(), input.before, scoped.mapId, scoped.region);
           if (reverted) {
             applyProjectWithHistory(reverted, `영역 지시 되돌림 · ${scoped.instruction.slice(0, 24)}`);
@@ -1392,6 +1397,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
             toast("선택 영역을 되돌렸어요. 새 실내 맵은 다른 변경 보호를 위해 그대로 두었어요.", "info");
             return;
           }
+          toast("이 영역은 이미 실행 전 상태예요", "info");
+          return;
         }
         undoMapEdit();
       },
@@ -1413,9 +1420,21 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
         before: input.before,
         after: input.after,
         onUndo: preview.onUndo!,
-        onRetry: () => requestAiRegionHandoff({ mapId: scoped.mapId, region: scoped.region, instruction: scoped.instruction, autoRun: true }),
+        onRetry: () => {
+          if (store.getVersionToken().lineage !== receiptLineage) {
+            toast("다른 프로젝트로 바뀌어 이 영역 지시를 다시 실행할 수 없어요", "info");
+            return;
+          }
+          requestAiRegionHandoff({ mapId: scoped.mapId, region: scoped.region, instruction: scoped.instruction, autoRun: true });
+        },
         warnings: thread.regionWarnings,
-        onFix: (warnings: readonly RegionWarning[]) => requestAiRegionHandoff({ mapId: scoped.mapId, region: scoped.region, instruction: regionFixInstruction(warnings), autoRun: true }),
+        onFix: (warnings: readonly RegionWarning[]) => {
+          if (store.getVersionToken().lineage !== receiptLineage) {
+            toast("다른 프로젝트로 바뀌어 이 영역을 고칠 수 없어요", "info");
+            return;
+          }
+          requestAiRegionHandoff({ mapId: scoped.mapId, region: scoped.region, instruction: regionFixInstruction(warnings), autoRun: true });
+        },
       };
       // 턴이 실내·던전 맵으로 화면을 옮겨 두었으면 영역 맵으로 돌아와 카드를 띄운다(돌아오는 것도 조수 화면 전환이다).
       if (editorState.get().currentMapId === scoped.mapId) showRegionResultCard(card);

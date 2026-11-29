@@ -12,6 +12,7 @@ import { editorState } from "@/editor/editorState";
 import { resolveRegionClientRect } from "@/editor/regionClientRect";
 import { renderRegionSnapshot } from "@/editor/regionSnapshot";
 import type { RegionRect } from "@/editor/regionTask/clipToRegion";
+import { store } from "@/project/store";
 import type { MapId, Project } from "@/project/types";
 import { el } from "@/util/dom";
 import { REGION_FIX_PREFIX } from "@/ai/regionPlaceIntent";
@@ -78,7 +79,12 @@ export function countRegionChanges(before: Project, after: Project, mapId: MapId
     for (let y = Math.max(0, region.y); y < y1; y += 1) {
       for (let x = Math.max(0, region.x); x < x1; x += 1) {
         const i = y * base.width + x;
-        if (base.lowerTiles[i] !== next.lowerTiles[i] || base.upperTiles[i] !== next.upperTiles[i]) cells += 1;
+        if (
+          base.lowerTiles[i] !== next.lowerTiles[i]
+          || base.upperTiles[i] !== next.upperTiles[i]
+          || (base.relief?.levels?.[i] ?? 0) !== (next.relief?.levels?.[i] ?? 0)
+          || (base.relief?.ramps?.[i] ?? 0) !== (next.relief?.ramps?.[i] ?? 0)
+        ) cells += 1;
       }
     }
   }
@@ -172,6 +178,31 @@ export function revertRegionChanges(
   const lowerTileStacks = restoreStacks(curMap.lowerTileStacks, prevMap.lowerTileStacks);
   const upperTileStacks = restoreStacks(curMap.upperTileStacks, prevMap.upperTileStacks);
 
+  const curRelief = curMap.relief;
+  const prevRelief = prevMap.relief;
+  let nextRelief = curRelief;
+  if (curRelief || prevRelief) {
+    const changedBeforeRelief = changed;
+    const levels = restoreLayer(curRelief?.levels, prevRelief?.levels, 0);
+    const ramps = restoreLayer(curRelief?.ramps, prevRelief?.ramps, 0);
+    if (changed !== changedBeforeRelief) {
+      const hasLevels = Boolean(levels && levels.some((v) => v !== 0));
+      const hasRamps = Boolean(ramps && ramps.some((v) => v !== 0));
+      if (!hasLevels && !hasRamps && !curRelief?.wallDecor?.length && !curRelief?.falls?.length && !prevRelief) {
+        nextRelief = undefined;
+      } else {
+        const baseRelief = curRelief ?? prevRelief!;
+        nextRelief = {
+          ...baseRelief,
+          width: curMap.width,
+          height: curMap.height,
+          levels: levels ?? new Array<number>(curMap.width * curMap.height).fill(0),
+          ...(hasRamps ? { ramps } : { ramps: undefined }),
+        };
+      }
+    }
+  }
+
   const prevInsideEvents = prevMap.events.filter((e) => inside(e.x, e.y));
   const curOutsideEvents = curMap.events.filter((e) => !inside(e.x, e.y));
   const prevInsideIds = new Set(prevInsideEvents.map((e) => e.id));
@@ -194,6 +225,7 @@ export function revertRegionChanges(
     ...(shadowBits !== undefined ? { shadowBits } : {}),
     ...(lowerTileStacks !== undefined ? { lowerTileStacks } : { lowerTileStacks: undefined }),
     ...(upperTileStacks !== undefined ? { upperTileStacks } : { upperTileStacks: undefined }),
+    ...(nextRelief !== curRelief ? { relief: nextRelief } : {}),
     events: nextEvents,
   };
   return { ...current, maps: { ...current.maps, [mapId]: nextMap } };
@@ -381,11 +413,15 @@ export function showRegionResultCard(input: RegionResultInput, host?: HTMLElemen
     // 결과 카드가 열린 채 사용자가 새 영역을 드래그하면 카드를 닫아 새 선택 액션 바(selection-action-chips)가 가려지지 않게 한다.
     if (state.selection && !sameSelection(state.selection, initialSelection)) close();
   });
+  const unsubscribeStore = store.subscribe((_project, change) => {
+    if (change.projectSwitch) close();
+  });
   const close = (): void => {
     if (current?.root !== root) return;
     current = null;
     cancelAnimationFrame(frameHandle);
     unsubscribe();
+    unsubscribeStore();
     root.remove();
     document.body.classList.remove("canvas-region-result-open");
   };

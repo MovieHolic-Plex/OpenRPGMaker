@@ -725,8 +725,8 @@ describe("piAgent mapBundle", () => {
     const initLook = clone(base);
     initLook.tilesets[tsId] = { ...initLook.tilesets[tsId]!, look: { textureKey: "tex_beodeul_looks", surface: "terra" } as NonNullable<Project["tilesets"][string]["look"]> };
     expect(findRegionWriteViolation(base, initLook, region, "fill_region")?.ok).toBe(false);
-    const lockedCtx = { project: clone(base), currentMapId: mapId, assistantRun: true, lockRegion: region, lookKey: "test-game-key" };
-    const lockedRes = runTool(lockedCtx, "fill_region", { mapId, rect: { x: region.x, y: region.y, w: 3, h: 3 }, material: "길", layer: "lower" });
+    const lockedCtx = { project: clone(base), currentMapId: startId, assistantRun: true, lockRegion: region, lookKey: "test-game-key" };
+    const lockedRes = runTool(lockedCtx, "fill_region", { mapId: startId, rect: { x: region.x, y: region.y, w: 3, h: 3 }, material: "길", layer: "lower" });
     expect(lockedRes.ok, lockedRes.summary).toBe(true);
     expect(lockedCtx.project.tilesets[tsId]!.look).toBeUndefined();
     expect(findRegionWriteViolation(base, lockedCtx.project, region, "fill_region")).toBeNull();

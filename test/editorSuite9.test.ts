@@ -513,5 +513,34 @@ describe("regionResultCard", () => {
       expect(reverted!.maps.m1!.lowerTiles[3]).toBe(7);
       expect(reverted!.maps.m1!.events.map((e) => e.id)).toEqual(["ev_b"]);
     });
+
+    it("revertRegionChanges restores relief.levels and relief.ramps inside the region while preserving outside relief", () => {
+      const before = project(base);
+      const afterRelief = project(base);
+      const levels = new Array<number>(16).fill(0);
+      const ramps = new Array<number>(16).fill(0);
+      // inside (0,0)-(1,1): cell 0 level=2, cell 1 ramp=3
+      levels[0] = 2;
+      ramps[1] = 3;
+      // outside (3,0): cell 3 level=4, ramp=2 (concurrent edit to preserve)
+      levels[3] = 4;
+      ramps[3] = 2;
+      afterRelief.maps.m1!.relief = { width: 4, height: 4, levels, ramps };
+      expect(countRegionChanges(before, afterRelief, "m1", { x: 0, y: 0, width: 2, height: 2 }).cells).toBe(2);
+      const reverted = revertRegionChanges(afterRelief, before, "m1", { x: 0, y: 0, width: 2, height: 2 });
+      expect(reverted).not.toBeNull();
+      expect(reverted!.maps.m1!.relief?.levels[0]).toBe(0);
+      expect(reverted!.maps.m1!.relief?.ramps?.[1]).toBe(0);
+      expect(reverted!.maps.m1!.relief?.levels[3]).toBe(4);
+      expect(reverted!.maps.m1!.relief?.ramps?.[3]).toBe(2);
+      // Pure relief-only edit with no outside relief clears relief back to undefined.
+      const onlyInside = project(base);
+      const inLevels = new Array<number>(16).fill(0);
+      inLevels[0] = 1;
+      onlyInside.maps.m1!.relief = { width: 4, height: 4, levels: inLevels };
+      const cleared = revertRegionChanges(onlyInside, before, "m1", { x: 0, y: 0, width: 2, height: 2 });
+      expect(cleared).not.toBeNull();
+      expect(cleared!.maps.m1!.relief).toBeUndefined();
+    });
   });
 });

@@ -272,6 +272,20 @@ export function npcGraphicNamedBy(text: string, entry: CharsetSemanticEntry): bo
     && traits.some((t) => t === term || (term.length >= 2 && t.includes(term)) || (t.length >= 2 && term.includes(t))));
 }
 
+/** 부분 문자열 우연 일치 제외 쌍(예: 「석상」이 보석 상인 「보석상」에 걸리지 않게). */
+const FALSE_PARTIAL_COMPOUNDS: Readonly<Record<string, readonly string[]>> = {
+  석상: ["보석상"],
+};
+
+function partialIncludes(haystack: string, needle: string): boolean {
+  if (!haystack.includes(needle)) return false;
+  const masked = FALSE_PARTIAL_COMPOUNDS[needle];
+  if (!masked) return true;
+  let cleaned = haystack;
+  for (const compound of masked) cleaned = cleaned.split(compound).join(" ");
+  return cleaned.includes(needle);
+}
+
 function textMatchScore(term: string, entry: CharsetSemanticEntry): number {
   const normalized = normalizeQuery(term);
   if (!normalized) return 0;
@@ -282,11 +296,11 @@ function textMatchScore(term: string, entry: CharsetSemanticEntry): number {
   const labelWords = label.split(/[\s()（）·,/]+/u).filter(Boolean);
   let score = 0;
   if (label === normalized) score += 120;
-  else if (labelWords.includes(normalized) || (partial && label.includes(normalized))) score += 55;
+  else if (labelWords.includes(normalized) || (partial && partialIncludes(label, normalized))) score += 55;
   for (const tag of entry.tags) {
     const tagLower = tag.toLowerCase();
     if (tagLower === normalized) score += 45;
-    else if (partial && tagLower.includes(normalized)) score += 20;
+    else if (partial && partialIncludes(tagLower, normalized)) score += 20;
   }
   if (entry.appearance && appearanceHits(normalized, entry.appearance)) score += 12;
   return score;
@@ -318,7 +332,7 @@ function appearanceHits(term: string, appearance: string): boolean {
   const words = text.split(/[\s,.·()/]+/u).filter(Boolean);
   const group = colourGroupOf(term);
   if (group) return group.some((colour) => colour.length >= 2 ? text.includes(colour) : words.some((word) => word === colour || word.startsWith(colour)));
-  return term.length >= 2 ? text.includes(term) : words.includes(term);
+  return term.length >= 2 ? partialIncludes(text, term) : words.includes(term);
 }
 
 /** 질의에서 성별·나이·역할 같은 의도로 읽힌 낱말 — 라벨에 없어도 의도 검사를 통과했으면 맞은 것으로 친다. */

@@ -145,12 +145,10 @@ function renderPop(presence: Presence): void {
 function resolveOpenAnchor(): HTMLElement | null {
   if (openAnchor?.isConnected) return openAnchor;
   if (!openId) return null;
-  const escaped = typeof CSS !== "undefined" && typeof CSS.escape === "function" ? CSS.escape(openId) : openId;
-  if (openSource === "map") {
-    return document.querySelector<HTMLElement>(`.ai-map-region-tag[data-presence-id="${escaped}"]`);
-  }
-  if (openSource === "bar") {
-    return document.querySelector<HTMLElement>(`.ai-status-chip[data-presence-id="${escaped}"]`);
+  const selector = openSource === "map" ? ".ai-map-region-tag" : openSource === "bar" ? ".ai-status-chip" : null;
+  if (!selector) return null;
+  for (const node of document.querySelectorAll<HTMLElement>(selector)) {
+    if (node.dataset.presenceId === openId) return node;
   }
   return null;
 }
