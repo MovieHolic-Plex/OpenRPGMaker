@@ -138,10 +138,29 @@ describe("buildEventAssistPrompt", () => {
     expect(prompt).toContain("sw_0001: 보물상자 열림");
     // 출력 규약.
     expect(prompt).toContain("JSON 배열");
+    expect(prompt).not.toContain("## 보상 교체");
     // 충격은 대사보다 앞. 화면을 덮는 마법 id 가 목록에 있어야 조수가 문장만 쓰지 않는다.
     expect(prompt).toContain("## 충격 연출(문장만 두지 말 것)");
     expect(prompt).toContain("wait:true");
     expect(prompt).toMatch(/anim_magic: .+ \(화면을 덮음\)/u);
+  });
+
+  it.each([
+    ["골드 말고 특이한 아이템으로", "낡은 열쇠"],
+    ["350G 대신 포션", "회복약"],
+    ["보상 바꿔줘", "낡은 열쇠"],
+  ] as const)("tells the generator which database item replaces gold for %s", (request, itemName) => {
+    const project = testProject();
+    const prompt = buildEventAssistPrompt({
+      project, mapId: project.startMapId, page: testPage([{ kind: "changeGold", op: "+=", amount: 350 }, { kind: "text", body: "350G를 얻었다." }]),
+      requestText: request,
+    });
+    const item = project.database.items.find((entry) => entry.name === itemName);
+    expect(item).toBeTruthy();
+    expect(prompt).toContain("## 보상 교체");
+    expect(prompt).toContain(item!.id);
+    expect(prompt).toContain(`「${itemName}」`);
+    expect(prompt).toContain("changeGold");
   });
 
   it("AI 저작 표면에서 제외된 명령은 kind 목록과 예시에 노출하지 않는다", () => {

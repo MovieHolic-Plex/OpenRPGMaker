@@ -4885,8 +4885,12 @@ export class AssistantSession {
       onEvent({ type: "assistant_message", content });
     };
     const finishScopedFailure = (failure: ToolResult): TurnResult => {
-      const detail = failure.issues?.find(issue => issue.severity === "error")?.message ?? failure.summary;
-      const error = `명령 초안을 만들지 못했어요. 추가하거나 바꿀 명령을 구체적으로 적고 다시 시도해 주세요. — ${detail}`;
+      const issue = failure.issues?.find(entry => entry.severity === "error");
+      const detail = issue?.message ?? failure.summary;
+      // 명령이 빠져 거절된 경우·긴 페이지는 이미 사용자 문장이다. 모드 이름이나 생성기용 재시도 말을 앞에 붙이지 않는다.
+      const error = issue?.code === "event-assist-dropped-commands" || issue?.code === "event-assist-scope"
+        ? detail
+        : `명령 초안을 만들지 못했어요. 추가하거나 바꿀 명령을 구체적으로 적고 다시 시도해 주세요. — ${detail}`;
       this.runExecution = "failed";
       publishFinalText(error);
       this.pushAudit({ kind: "status", text: `턴 종료(error) — 이벤트 명령 시도 ${scopedAttempts}건` });

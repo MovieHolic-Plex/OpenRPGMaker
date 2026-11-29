@@ -37,6 +37,7 @@ import { collectResourceIds } from "@/project/io/resourceReferenceValidation";
 import { validateCommandArray } from "@/project/io/shapeCommandFields";
 import type { Command, EventPage, GameEvent, GameMap, Project } from "@/project/types";
 import { resolveSurfaceAiConfig } from "./assistantEndpoint";
+import { rewardReplacementHint } from "./commandLossIntent";
 import { animationCatalogSection, EVENT_BEAT_STAGING_BLOCK } from "./eventBeatStaging";
 import { eventAudioPromptSection } from "./eventAudioPrompt";
 import {
@@ -314,6 +315,10 @@ export function buildEventAssistPrompt(context: EventAssistContext): string {
   sections.push(existingCommandsSection(page, scope));
   sections.push(catalog.resources);
   sections.push(outputContractSection(scope));
+  if (scope === "page") {
+    const replacement = rewardReplacementHint(project, context.requestText ?? "");
+    if (replacement) sections.push(replacement);
+  }
 
   return sections.join("\n\n");
 }
