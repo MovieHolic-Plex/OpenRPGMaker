@@ -321,7 +321,7 @@ export function ensureBundledTilesets(project: { tilesets: Record<string, Tilese
       }
       // 조선 · 바람의나라풍 (tiledata/joseon-village): 번들 칸 표와 참고문서를 옛 사본에도 맞춘다.
       if (asset.textureKey === JOSEON_BARAM_TEXTURE) {
-        changed = ensureJoseonBaramTileset(project.tilesets[id]) || changed;
+        changed = ensureJoseonBaramTileset(project.tilesets[id], project) || changed;
         changed = ensureJoseonBaramReferences(project.tilesets[id]) || changed;
       }
       // 현대 도시 · 도쿄풍 (modern-chipset 하네스 굽기): 번들 칸 표와 참고문서를 옛 사본에도 맞춘다(칸 번호는 덧붙이기 전용).
@@ -406,7 +406,7 @@ export function ensureBundledTilesets(project: { tilesets: Record<string, Tilese
       }
       if (asset.textureKey === ATLAS_VEHICLES_TEXTURE) changed = ensureAtlasVehiclesReferences(project.tilesets[id]) || changed;
       // 몬스터 수집 손 도트 시트(지역별): 다시 구운 시트면 칸 표를 번들 것으로, 아니면 빠진 번들 킷만 더한다.
-      if (isMonsterKitTexture(asset.textureKey)) changed = ensureMonsterKitTileset(project.tilesets[id]) || changed;
+      if (isMonsterKitTexture(asset.textureKey)) changed = ensureMonsterKitTileset(project.tilesets[id], project) || changed;
       if (isEmeraldMonsterKitTexture(asset.textureKey)) changed = ensureEmeraldMonsterKitTileset(project.tilesets[id]) || changed;
       // 생성 칩셋 공용 실내(손 도트 v5): 옛 정의(Tibo 번호 기반)는 새 정의로 통째로 바꾼다. 옛 칩셋을 쓰던 맵은 그대로 두고 경고만.
       if (asset.textureKey === ATLAS_BIOME_INTERIOR_TEXTURE) changed = ensureAtlasBiomeInteriorCurrent(project, id) || changed;

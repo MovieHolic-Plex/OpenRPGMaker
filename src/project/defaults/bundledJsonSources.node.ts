@@ -42,6 +42,7 @@ const ASSET_FILES: Readonly<Record<BundledJsonKey, string>> = {
   beodeulMassingCatalog: "../../assets/beodeulMassingCatalog.json",
   beodeulNatureCatalog: "../../assets/beodeulNatureCatalog.json",
   jpCityStreetCatalog: "../../assets/jpCityStreetCatalog.json",
+  sharedPrefabCatalog: "../../assets/sharedPrefabCatalog.json",
 };
 
 export type { BundledJsonData, BundledJsonKey, BundledJsonReader };
