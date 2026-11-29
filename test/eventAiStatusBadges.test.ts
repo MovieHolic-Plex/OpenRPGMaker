@@ -8,6 +8,7 @@ import { editorState } from "@/editor/editorState";
 import { eventAiQueue } from "@/editor/eventAiQueue/eventAiQueue";
 import { mountEventAiQueueView, unmountEventAiQueueView } from "@/editor/eventAiQueue/eventAiQueueView";
 import {
+  cancelEventAiRuns,
   eventAiBadgeForEvent,
   eventAiBadgesForMap,
   registerEventAiRun,
@@ -204,5 +205,62 @@ describe("eventAiStatusBadges", () => {
 
   it("에디터 공용 eventAiQueue 는 완료 즉시 자동 배치되도록 기본 autoPlace 가 켜져 있다", () => {
     expect(eventAiQueue.settings.autoPlace).toBe(true);
+  });
+
+  it("같은 이벤트의 실행 중+대기 중 요청을 중단할 때 대기 요청이 시작되지 않는다", async () => {
+    const started: string[] = [];
+    const resolvers: Array<() => void> = [];
+    setEventAiEditExecutorForTest(async (request) => {
+      started.push(request.prompt);
+      await new Promise<void>((resolve) => { resolvers.push(resolve); });
+      return { ok: true, after: structuredClone(request.before) };
+    });
+
+    const host = document.createElement("div");
+    document.body.append(host);
+    renderEventEditorDynamic(host, mapId, "ev_a");
+    const input = host.querySelector<HTMLInputElement>('[data-testid="event-edit-line-input"]')!;
+
+    input.value = "요청1";
+    input.dispatchEvent(new Event("input"));
+    input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+
+    input.value = "요청2";
+    input.dispatchEvent(new Event("input"));
+    input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+
+    await vi.waitFor(() => expect(started).toEqual(["요청1"]));
+    cancelEventAiRuns(mapId, "ev_a");
+    resolvers.shift()?.();
+    await new Promise((r) => setTimeout(r, 10));
+
+    expect(started).toEqual(["요청1"]);
+    expect(eventAiBadgeForEvent(mapId, "ev_a")).toBeNull();
+  });
+
+  it("헤더 숫자 아이콘을 누르면 포커스 가능한 중단 버튼이 든 상태 팝오버가 열리고, 대기 중에는 숨은 배지에 초점이 가지 않는다", () => {
+    openEventEditorModal(mapId, "ev_a");
+    const headerBadge = document.querySelector<HTMLButtonElement>('[data-testid="event-editor-ai-badge"]')!;
+    expect(headerBadge.hidden).toBe(true);
+    expect(document.activeElement).not.toBe(headerBadge);
+
+    const handle = registerEventAiRun({
+      mapId,
+      eventId: "ev_a",
+      kind: "small-task",
+      prompt: "상자 보상 변경",
+    });
+    expect(headerBadge.hidden).toBe(false);
+    headerBadge.click();
+    const pop = document.querySelector<HTMLElement>('[data-testid="event-editor-ai-status-pop"]');
+    const stopBtn = document.querySelector<HTMLButtonElement>('[data-testid="event-editor-ai-stop"]');
+    expect(pop?.hidden).toBe(false);
+    expect(stopBtn).not.toBeNull();
+    expect(document.activeElement).toBe(stopBtn);
+
+    stopBtn?.click();
+    expect(pop?.hidden).toBe(true);
+    expect(eventAiBadgeForEvent(mapId, "ev_a")).toBeNull();
+    handle.dismiss();
   });
 });

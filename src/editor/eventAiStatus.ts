@@ -13,6 +13,9 @@ import { JOB_TONE_CSS, jobTone } from "@/editor/aiJobNumbers";
 import { eventAiQueue, type EventAiJob } from "@/editor/eventAiQueue/eventAiQueue";
 import { store } from "@/project/store";
 import type { MapId, Project } from "@/project/types";
+import { createLogger } from "@/util/logger";
+
+const log = createLogger("event-ai-status");
 
 export type EventAiRunKind = "edit" | "small-task" | "create";
 export type EventAiRunState = "queued" | "running" | "done" | "error";
@@ -89,6 +92,7 @@ const recentPlaced = new Map<string, { readonly mapId: MapId; readonly eventId: 
 const seenPlacedJobIds = new Set<number>();
 const listeners = new Set<Listener>();
 const toneByKey = new Map<string, number>();
+const eventTurnTail = new Map<string, Promise<void>>();
 let nextToneSeed = 1;
 
 let queueUnsub: (() => void) | null = null;
@@ -104,7 +108,7 @@ function toneForKey(key: string): number {
 
 function emit(): void {
   for (const listener of [...listeners]) {
-    try { listener(); } catch (error) { console.warn("[eventAiStatus] listener", error); }
+    try { listener(); } catch (error) { log.warn("status listener failed", error); }
   }
 }
 
@@ -181,8 +185,45 @@ function clearAllRuns(): void {
   seenPlacedJobIds.clear();
   runs.clear();
   toneByKey.clear();
+  eventTurnTail.clear();
   nextToneSeed = 1;
   emit();
+}
+
+/**
+ * 같은 이벤트에 대한 모든 AI 진입점(한 줄 고치기·조수에게 맡기기 등)이 차례대로 실행되도록
+ * 공용 이벤트별 FIFO 슬롯을 예약한다. 서로 다른 이벤트는 서로 기다리지 않고 병렬로 돈다.
+ */
+export function scheduleEventAiTurn<T>(
+  mapId: MapId,
+  eventId: string,
+  signal: AbortSignal,
+  run: () => Promise<T>,
+): Promise<T> {
+  const key = `${mapId}:${eventId}`;
+  const prev = eventTurnTail.get(key) ?? Promise.resolve();
+  let release!: () => void;
+  const currentDone = new Promise<void>((resolve) => { release = resolve; });
+  const nextTail = prev.then(() => currentDone);
+  eventTurnTail.set(key, nextTail);
+
+  const waitPrev = new Promise<void>((resolve, reject) => {
+    if (signal.aborted) { reject(signal.reason ?? new DOMException("Aborted", "AbortError")); return; }
+    const onAbort = () => reject(signal.reason ?? new DOMException("Aborted", "AbortError"));
+    signal.addEventListener("abort", onAbort, { once: true });
+    void prev.then(() => {
+      signal.removeEventListener("abort", onAbort);
+      if (signal.aborted) reject(signal.reason ?? new DOMException("Aborted", "AbortError"));
+      else resolve();
+    });
+  });
+
+  return waitPrev
+    .then(() => run())
+    .finally(() => {
+      release();
+      if (eventTurnTail.get(key) === nextTail) eventTurnTail.delete(key);
+    });
 }
 
 export function subscribeEventAiStatus(listener: Listener): () => void {
@@ -267,17 +308,25 @@ export function registerEventAiRun(input: RegisterEventAiRunInput): EventAiRunHa
 }
 
 export function cancelEventAiRuns(mapId: MapId, eventId: string): void {
-  let changed = false;
-  for (const [id, run] of [...runs]) {
-    if (run.mapId !== mapId || run.eventId !== eventId) continue;
-    if (run.state === "running" || run.state === "queued") {
-      try { run.cancel?.(); } catch { /* ignore */ }
-    }
+  const matching = [...runs.entries()].filter(([, run]) => run.mapId === mapId && run.eventId === eventId);
+  if (matching.length === 0) return;
+  // 대기 중(queued) 작업을 먼저 빼고 나서 실행 중(running) 작업을 중단해야,
+  // 실행 중 중단이 대기열을 pump 해 취소 대상 대기 작업을 시작해 버리는 경쟁을 막는다.
+  const ordered = [
+    ...matching.filter(([, run]) => run.state === "queued"),
+    ...matching.filter(([, run]) => run.state === "running"),
+    ...matching.filter(([, run]) => run.state !== "queued" && run.state !== "running"),
+  ];
+  for (const [id] of ordered) {
     clearTimer(id);
     runs.delete(id);
-    changed = true;
   }
-  if (changed) emit();
+  for (const [, run] of ordered) {
+    if (run.state === "queued" || run.state === "running") {
+      try { run.cancel?.(); } catch { /* ignore */ }
+    }
+  }
+  emit();
 }
 
 export function dismissEventAiStatus(mapId: MapId, eventId: string): void {
@@ -469,6 +518,7 @@ export function resetEventAiStatusForTest(): void {
   seenPlacedJobIds.clear();
   runs.clear();
   toneByKey.clear();
+  eventTurnTail.clear();
   nextToneSeed = 1;
   nextRunId = 1;
   emit();

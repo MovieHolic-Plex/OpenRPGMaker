@@ -117,9 +117,9 @@ export class EventAiQueue {
     return this.jobs.find((job) => job.id === id);
   }
 
-  /** 그 칸의 살아 있는 작업(배치됨 포함). 같은 칸에 두 번 부탁하지 않게 한다. */
+  /** 그 칸의 진행 중·대기·확인/오류 작업. 이미 배치된(placed) 작업은 되돌리기(Ctrl+Z) 뒤 다시 부탁할 수 있게 칸을 비워 둔다. */
   jobAt(mapId: MapId, x: number, y: number): EventAiJob | undefined {
-    return this.jobs.find((job) => job.mapId === mapId && job.x === x && job.y === y);
+    return this.jobs.find((job) => job.mapId === mapId && job.x === x && job.y === y && job.state !== "placed");
   }
 
   counts(): Readonly<Record<EventAiJobState, number>> {

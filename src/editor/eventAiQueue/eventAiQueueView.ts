@@ -44,9 +44,15 @@ let lastPrompt = PROMPT_EXAMPLES[0]!.prompt;
 let unsubscribeStatus: (() => void) | null = null;
 let unsubscribeEditor: (() => void) | null = null;
 let unsubscribeStore: (() => void) | null = null;
+let mounted = false;
+let mountEpoch = 0;
 const gestureYield: { off: (() => void) | null; timer: ReturnType<typeof setTimeout> | null } = { off: null, timer: null };
 const refreshBatch = createFrameBatch(() => {
-  yieldWhileGesture(() => { renderBadges(); }, gestureYield);
+  const epoch = mountEpoch;
+  yieldWhileGesture(() => {
+    if (!mounted || epoch !== mountEpoch) return;
+    renderBadges();
+  }, gestureYield);
 });
 
 const badgeNodes = new Map<string, HTMLButtonElement>();
@@ -123,7 +129,10 @@ function openStatusPopoverForBadge(badge: EventAiBadge): void {
   registerModal(statusPopover, closeEventAiStatusPopover);
 }
 
-function buildStatusPopover(badge: EventAiBadge): HTMLElement {
+function populateStatusPopover(container: HTMLElement, badge: EventAiBadge): void {
+  const focusedTestId = document.activeElement instanceof HTMLElement && container.contains(document.activeElement)
+    ? document.activeElement.dataset.testid
+    : undefined;
   const map = store.getCurrent().maps[badge.mapId];
   const ev = badge.eventId ? map?.events.find((entry) => entry.id === badge.eventId) : undefined;
   const heading = ev ? (ev.name?.trim() || "이벤트") : `새 이벤트 (${badge.x},${badge.y})`;
@@ -195,22 +204,34 @@ function buildStatusPopover(badge: EventAiBadge): HTMLElement {
   }
   actions.append(el("span", { class: "event-ai-spacer" }), btn("닫기", "event-ai-status-close", closeEventAiStatusPopover));
 
-  return el("section", {
+  container.setAttribute("aria-label", `${heading} AI 상태`);
+  container.dataset.x = String(badge.x);
+  container.dataset.y = String(badge.y);
+  container.dataset.badgeKey = badge.key;
+  container.replaceChildren(
+    el("div", {
+      class: "map-event-ai-status-head",
+      children: [
+        el("strong", { text: heading }),
+        el("span", { class: "map-event-ai-status-pill", dataset: { state: badge.state }, text: stateText }),
+      ],
+    }),
+    el("ul", { class: "map-event-ai-status-list", children: items }),
+    actions,
+  );
+  if (focusedTestId) {
+    container.querySelector<HTMLElement>(`[data-testid="${focusedTestId}"]`)?.focus({ preventScroll: true });
+  }
+}
+
+function buildStatusPopover(badge: EventAiBadge): HTMLElement {
+  const container = el("section", {
     class: "map-event-ai-status-pop",
-    attrs: { role: "dialog", "aria-label": `${heading} AI 상태` },
-    dataset: { testid: "event-ai-status-pop", x: String(badge.x), y: String(badge.y), badgeKey: badge.key },
-    children: [
-      el("div", {
-        class: "map-event-ai-status-head",
-        children: [
-          el("strong", { text: heading }),
-          el("span", { class: "map-event-ai-status-pill", dataset: { state: badge.state }, text: stateText }),
-        ],
-      }),
-      el("ul", { class: "map-event-ai-status-list", children: items }),
-      actions,
-    ],
+    attrs: { role: "dialog" },
+    dataset: { testid: "event-ai-status-pop" },
   });
+  populateStatusPopover(container, badge);
+  return container;
 }
 
 function renderBadges(): void {
@@ -288,21 +309,14 @@ function renderBadges(): void {
 
   lastBadges = nextMap;
 
-  // 열려 있던 상태 팝오버가 있으면 최신 내용으로 갱신하고, 작업이 사라졌으면 닫는다.
+  // 열려 있던 상태 팝오버가 있으면 모달 스택 순서를 바꾸지 않고 제자리 내용만 갱신한다.
   if (statusPopover && statusPopoverKey) {
     const updated = nextMap.get(statusPopoverKey);
     if (!updated) {
       closeEventAiStatusPopover();
     } else {
-      const host = canvasHost();
-      if (host) {
-        unregisterModal(statusPopover);
-        const replacement = buildStatusPopover(updated);
-        statusPopover.replaceWith(replacement);
-        statusPopover = replacement;
-        placeFloatingNearCell(statusPopover, updated.x, updated.y);
-        registerModal(statusPopover, closeEventAiStatusPopover);
-      }
+      populateStatusPopover(statusPopover, updated);
+      placeFloatingNearCell(statusPopover, updated.x, updated.y);
     }
   }
 
@@ -446,6 +460,8 @@ export function openEventAiJob(id: number): void {
 
 /** 편집기 부팅에서 부른다. 두 번 불러도 한 번만 붙는다. */
 export function mountEventAiQueueView(): void {
+  mounted = true;
+  mountEpoch += 1;
   watchEventAiQueueProject();
   ensureBadgeLayer();
   if (!unsubscribeStatus) {
@@ -457,7 +473,10 @@ export function mountEventAiQueueView(): void {
         closeEventAiPromptPopover();
         closeEventAiStatusPopover();
       }
-      if (change.scope === "map" || change.projectSwitch === true) refreshBatch.schedule();
+      // Undo(restoreSnapshot) 는 scope:"project" 로 이벤트 위치를 되돌리므로 project 변경도 함께 갱신한다.
+      if (change.scope === "map" || change.scope === "project" || change.projectSwitch === true) {
+        refreshBatch.schedule();
+      }
     });
   }
   if (!unsubscribeEditor) {
@@ -474,7 +493,15 @@ export function mountEventAiQueueView(): void {
 }
 
 export function unmountEventAiQueueView(): void {
+  mounted = false;
+  mountEpoch += 1;
   refreshBatch.cancel();
+  gestureYield.off?.();
+  gestureYield.off = null;
+  if (gestureYield.timer !== null) {
+    clearTimeout(gestureYield.timer);
+    gestureYield.timer = null;
+  }
   badgeNodes.clear();
   cellFrameNodes.clear();
   lastBadges.clear();
