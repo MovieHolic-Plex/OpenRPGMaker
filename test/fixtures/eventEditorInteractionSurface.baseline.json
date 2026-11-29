@@ -15276,7 +15276,7 @@
     "reactions": {
       "chance-label-0": "no-change",
       "chance-label-1": "no-change",
-      "chance-result-variable>select#0": "라벨 소실 1개 [결과를 저장할 변수 선택(선택)] | 라벨 신규 1개 [(이름 없음)]",
+      "chance-result-variable>select#0": "라벨 소실 1개 [결과를 저장할 변수 선택] | 라벨 신규 1개 [(이름 없음)]",
       "chance-weight-0": "no-change",
       "chance-weight-1": "no-change"
     },
@@ -15309,7 +15309,6 @@
         "cream-command-form-head",
         "ee-icon",
         "ee-icon-arrowDown",
-        "ee-icon-arrowRight",
         "ee-icon-plus",
         "ee-icon-trash",
         "event-record-modal-select",
@@ -15375,7 +15374,7 @@
         "결과 1",
         "결과 2",
         "결과 추가",
-        "결과를 저장할 변수 선택(선택)",
+        "결과를 저장할 변수 선택",
         "확률%"
       ],
       "tags": {
@@ -15385,10 +15384,10 @@
         "label": 4,
         "option": 21,
         "output": 2,
-        "path": 6,
+        "path": 4,
         "select": 1,
         "span": 18,
-        "svg": 6
+        "svg": 4
       },
       "tagByTestid": {
         "chance-add-row": "button",
@@ -15424,7 +15423,6 @@
       "cream-command-form-head",
       "ee-icon",
       "ee-icon-arrowDown",
-      "ee-icon-arrowRight",
       "ee-icon-plus",
       "ee-icon-trash",
       "event-record-modal-select",
