@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Deterministically synthesize the 5 Wizarding World v3 47-blob + 16-body autotiles
-and their 288x240 assembled sample sheets from the 64x64 procedural terrain pieces
-produced by scripts/content/ogv2-wizarding-v3/f01..f02_*.py.
+"""Deterministically synthesize the 5 Wizarding World Beodeul-standard low-contrast
+47-blob + 16-body autotiles and their 288x240 assembled sample sheets from the 64x64
+procedural terrain pieces produced by scripts/content/ogv2-wizarding-v3/f01..f02_*.py.
 """
 from __future__ import annotations
 
@@ -21,86 +21,11 @@ AUTOTILE_DIR = BUNDLE_DIR / "autotile"
 ASSEMBLED_DIR = BUNDLE_DIR / "assembled"
 
 AUTOTILE_SPECS: list[tuple[str, str, str, dict[str, object]]] = [
-    (
-        "black-lake",
-        "wz-v3-ter-black-lake",
-        "wz-v3-ter-highland-grass",
-        {
-            "inset": {"N": 4, "E": 3, "S": 2, "W": 3},
-            "amp": 2,
-            "R": 4,
-            "seed": 11,
-            "in_mode": "calm",
-            "north_face_cols": [("soil", 1), ("soil", 2), ("flagstone", 2)],
-            "rim_light_col": ("moss", 2),
-            "rim_dark_col": ("lawn", 1),
-            "inner_shadow_col": ("navy", 0),
-        },
-    ),
-    (
-        "flagstone-road",
-        "wz-v3-ter-flagstone-road",
-        "wz-v3-ter-highland-grass",
-        {
-            "inset": {"N": 3, "E": 2, "S": 2, "W": 2},
-            "amp": 1,
-            "R": 3,
-            "seed": 23,
-            "in_mode": "flagstone",
-            "north_face_cols": [("pavement", 2), ("lane", 0)],
-            "rim_light_col": ("lawn", 3),
-            "rim_dark_col": ("lawn", 1),
-            "inner_shadow_col": ("lane", 0),
-        },
-    ),
-    (
-        "snow-cobble",
-        "wz-v3-ter-snow-cobble",
-        "wz-v3-ter-snowfield",
-        {
-            "inset": {"N": 4, "E": 3, "S": 2, "W": 3},
-            "amp": 2,
-            "R": 4,
-            "seed": 37,
-            "in_mode": "cobble",
-            "north_face_cols": [("coolwhite", 1), ("coolwhite", 2), ("coolwhite", 3)],
-            "rim_light_col": ("coolwhite", 5),
-            "rim_dark_col": ("coolwhite", 2),
-            "inner_shadow_col": ("pavement", 2),
-        },
-    ),
-    (
-        "forest-dirt",
-        "wz-v3-ter-forest-dirt",
-        "wz-v3-ter-highland-grass",
-        {
-            "inset": {"N": 3, "E": 3, "S": 2, "W": 3},
-            "amp": 2,
-            "R": 4,
-            "seed": 53,
-            "in_mode": "calm",
-            "north_face_cols": [("soil", 1), ("earth", 0)],
-            "rim_light_col": ("moss", 2),
-            "rim_dark_col": ("lawn", 1),
-            "inner_shadow_col": ("soil", 1),
-        },
-    ),
-    (
-        "quidditch-turf",
-        "wz-v3-ter-quidditch-turf",
-        "wz-v3-ter-highland-grass",
-        {
-            "inset": {"N": 3, "E": 3, "S": 2, "W": 3},
-            "amp": 0,
-            "R": 4,
-            "seed": 71,
-            "in_mode": "calm",
-            "north_face_cols": [("earth", 2), ("straw", 3)],
-            "rim_light_col": ("cream", 3),
-            "rim_dark_col": ("earth", 2),
-            "inner_shadow_col": ("lawn", 1),
-        },
-    ),
+    ("black-lake", "wz-v3-ter-black-lake", "wz-v3-ter-highland-grass", {"mode": "black-lake"}),
+    ("flagstone-road", "wz-v3-ter-flagstone-road", "wz-v3-ter-highland-grass", {"mode": "flagstone-road"}),
+    ("snow-cobble", "wz-v3-ter-snow-cobble", "wz-v3-ter-snowfield", {"mode": "snow-cobble"}),
+    ("forest-dirt", "wz-v3-ter-forest-dirt", "wz-v3-ter-highland-grass", {"mode": "forest-dirt"}),
+    ("quidditch-turf", "wz-v3-ter-quidditch-turf", "wz-v3-ter-highland-grass", {"mode": "quidditch-turf"}),
 ]
 
 
