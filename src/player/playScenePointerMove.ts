@@ -143,7 +143,11 @@ export function handlePointerMove(scene: PlaySceneContext, tile: { x: number; y:
     x >= view.bodyRect.left && x <= view.bodyRect.right && y >= view.bodyRect.top && y <= view.bodyRect.bottom;
   const hasFigure = (view: (typeof views)[number]): boolean => Boolean(view.page?.graphic?.sprite || view.page?.graphic?.appearanceId) && !view.transparent;
   // 사람 그림은 한 칸보다 키가 커서(24×32) 머리가 윗칸에 걸친다 — 머리를 탭해도 그 사람이다.
-  const exactEvent = views.find((view) => view.page && within(view, tile.x, tile.y))
+  // 같은 칸에 빈 투명 마커와 대화 가능한 NPC 가 겹쳐 있으면 실행 가능한 대상을 먼저 고른다.
+  const exactEvent =
+    views.find((view) => view.page && within(view, tile.x, tile.y) && hasActionableBehavior(view))
+    ?? views.find((view) => view.page && hasFigure(view) && within(view, tile.x, tile.y + 1) && hasActionableBehavior(view))
+    ?? views.find((view) => view.page && within(view, tile.x, tile.y))
     ?? views.find((view) => view.page && hasFigure(view) && within(view, tile.x, tile.y + 1));
   // 칸을 빗나갔어도 손가락 반지름 안에 사람이 있으면 그 사람이다 — 버튼처럼 44px 눌림 영역을 준다.
   const nearEvent = (): (typeof views)[number] | undefined => {
