@@ -129,7 +129,9 @@ export function tileCountWithGrafts(
 export function createGraftedTilesetCanvas(
   tileset: Pick<TilesetDef, "count" | "tileSize" | "tilesPerRow" | "tileGrafts">,
   base: GraftSource,
-  resolveSourceImage: (sourceChipset: string) => GraftSource | null
+  resolveSourceImage: (sourceChipset: string) => GraftSource | null,
+  // 일부러 싣지 않은 소스(맵이 안 쓰는 이식 — unusedGraftSourceTextureKeysForProject). 건너뛰되 경고하지 않는다.
+  expectedMissing?: ReadonlySet<string>
 ): HTMLCanvasElement | null {
   const grafts = activeTileGrafts(tileset);
   const tileSize = tileset.tileSize;
@@ -149,7 +151,7 @@ export function createGraftedTilesetCanvas(
     const graft = grafts[index]!;
     const source = resolveSourceImage(graft.sourceChipset);
     if (!source) {
-      missing.set(graft.sourceChipset, (missing.get(graft.sourceChipset) ?? 0) + 1);
+      if (!expectedMissing?.has(graft.sourceChipset)) missing.set(graft.sourceChipset, (missing.get(graft.sourceChipset) ?? 0) + 1);
       index += 1;
       continue;
     }
