@@ -134,6 +134,18 @@ const MISSING_FACE_NAMES = {
     "왕립 지도제작사", "전서구 통신병 소녀", "왕실 숲 여사냥꾼", "지하감옥 철쇠 간수장",
     "영지 징세관 집달관", "빈 칸", "빈 칸", "빈 칸",
   ],
+  "missing-scarloxy-people1": [
+    "열혈 에이스 카이", "약초 원예사 플로라", "일렉트릭 보더 볼트", "몬스터 치유사 세레나",
+    "곤충채집 소년 레오", "몬스터 생태박사 시더", "설산 무녀 관장 유키", "고대유적 탐사가 바위",
+    "화염 관장 볼케이노", "심해 관장 코랄", "일렉트로 관장 비트", "격투 사범 강철",
+    "점성술 관장 루나", "강철 관장 아이언", "드래곤 관장 드레이크", "페어리 스타 리본",
+  ],
+  "missing-scarloxy-people2": [
+    "냉혹한 라이벌 실버", "명랑 라이벌 벨라", "네뷸라단 단원 남", "네뷸라단 단원 여",
+    "네뷸라단 간부 아레스", "몬스터 레인저 레온", "폭주 배틀러 스파크", "영계 영매사 미즈키",
+    "상점 점원 민트", "몬스터 브리더 하나", "배틀 카페 셰프 피에르", "항구 선원 마린",
+    "신사 수집가 아서", "트레이너 스쿨 유나", "박물관 학예사 올리비아", "마을 순찰경관 제니",
+  ],
 };
 
 const SHEETS = [
@@ -163,6 +175,9 @@ const SHEETS = [
   sheet("assets/generated/faceset/missing-fantasy-people7.png", "generated-faceset-missing-fantasy-people7", "missing"),
   sheet("assets/generated/faceset/missing-fantasy-people8.png", "generated-faceset-missing-fantasy-people8", "missing"),
   sheet("assets/generated/faceset/missing-fantasy-people9.png", "generated-faceset-missing-fantasy-people9", "missing"),
+  // 2026-11-29: ScarloxyPeople 15~18 짝 얼굴 (1:1 48x48 무왜곡 클로즈업, #82b9e4 배경 — 5표정 64px 흉상과 1:1 쌍).
+  sheet("assets/generated/faceset/missing-scarloxy-people1.png", "generated-faceset-missing-scarloxy-people1", "missing"),
+  sheet("assets/generated/faceset/missing-scarloxy-people2.png", "generated-faceset-missing-scarloxy-people2", "missing"),
 ];
 
 function sheet(sheetPath, sheetResourceId, origin) {

@@ -4955,6 +4955,486 @@
       "faceResourceId": "generated-faceset-missing-fantasy-people9-12",
       "quality": "exact",
       "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people18#4."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people15",
+      "characterIndex": 0,
+      "label": "열혈 에이스 카이",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "에이스 트레이너"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people1-00",
+      "quality": "exact",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people15#0."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people15",
+      "characterIndex": 1,
+      "label": "약초 원예사 플로라",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "role": "식물 연구가·원예사"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people1-01",
+      "quality": "exact",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people15#1."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people15",
+      "characterIndex": 2,
+      "label": "일렉트릭 보더 볼트",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "스케이터 트레이너"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people1-02",
+      "quality": "exact",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people15#2."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people15",
+      "characterIndex": 3,
+      "label": "몬스터 치유사 세레나",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "role": "센터 직원·간호사"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people1-03",
+      "quality": "exact",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people15#3."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people15",
+      "characterIndex": 4,
+      "label": "곤충채집 소년 레오",
+      "attributes": {
+        "kind": "사람",
+        "age": "어린이",
+        "gender": "남성",
+        "role": "곤충채집 소년"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people1-04",
+      "quality": "exact",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people15#4."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people15",
+      "characterIndex": 5,
+      "label": "몬스터 생태박사 시더",
+      "attributes": {
+        "kind": "사람",
+        "age": "중년",
+        "gender": "남성",
+        "role": "몬스터 박사·연구원"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people1-05",
+      "quality": "exact",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people15#5."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people15",
+      "characterIndex": 6,
+      "label": "설산 무녀 관장 유키",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "role": "얼음 도장 관장"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people1-06",
+      "quality": "exact",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people15#6."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people15",
+      "characterIndex": 7,
+      "label": "고대유적 탐사가 바위",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "유적 탐사가·등산가"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people1-07",
+      "quality": "exact",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people15#7."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people16",
+      "characterIndex": 0,
+      "label": "화염 관장 볼케이노",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "불 도장 관장"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people1-08",
+      "quality": "exact",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people16#0."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people16",
+      "characterIndex": 1,
+      "label": "심해 관장 코랄",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "role": "물 도장 관장"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people1-09",
+      "quality": "exact",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people16#1."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people16",
+      "characterIndex": 2,
+      "label": "일렉트로 관장 비트",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "전기 도장 관장"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people1-10",
+      "quality": "exact",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people16#2."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people16",
+      "characterIndex": 3,
+      "label": "격투 사범 강철",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "격투 도장 관장"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people1-11",
+      "quality": "exact",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people16#3."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people16",
+      "characterIndex": 4,
+      "label": "점성술 관장 루나",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "role": "에스퍼 도장 관장"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people1-12",
+      "quality": "exact",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people16#4."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people16",
+      "characterIndex": 5,
+      "label": "강철 관장 아이언",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "강철 도장 관장"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people1-13",
+      "quality": "exact",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people16#5."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people16",
+      "characterIndex": 6,
+      "label": "드래곤 관장 드레이크",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "드래곤 도장 관장"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people1-14",
+      "quality": "exact",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people16#6."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people16",
+      "characterIndex": 7,
+      "label": "페어리 스타 리본",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "role": "페어리 도장 관장·아이돌"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people1-15",
+      "quality": "exact",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people16#7."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people17",
+      "characterIndex": 0,
+      "label": "냉혹한 라이벌 실버",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "라이벌 트레이너"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people2-00",
+      "quality": "exact",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people17#0."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people17",
+      "characterIndex": 1,
+      "label": "명랑 라이벌 벨라",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "role": "라이벌 트레이너"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people2-01",
+      "quality": "exact",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people17#1."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people17",
+      "characterIndex": 2,
+      "label": "네뷸라단 단원 남",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "악당 조직 단원"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people2-02",
+      "quality": "exact",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people17#2."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people17",
+      "characterIndex": 3,
+      "label": "네뷸라단 단원 여",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "role": "악당 조직 단원"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people2-03",
+      "quality": "exact",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people17#3."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people17",
+      "characterIndex": 4,
+      "label": "네뷸라단 간부 아레스",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "악당 조직 간부"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people2-04",
+      "quality": "exact",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people17#4."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people17",
+      "characterIndex": 5,
+      "label": "몬스터 레인저 레온",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "몬스터 레인저"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people2-05",
+      "quality": "exact",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people17#5."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people17",
+      "characterIndex": 6,
+      "label": "폭주 배틀러 스파크",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "라이더·폭주족 배틀러"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people2-06",
+      "quality": "exact",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people17#6."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people17",
+      "characterIndex": 7,
+      "label": "영계 영매사 미즈키",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "role": "영매사·고스트 술사"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people2-07",
+      "quality": "exact",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people17#7."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people18",
+      "characterIndex": 0,
+      "label": "상점 점원 민트",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "프렌들리숍 점원"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people2-08",
+      "quality": "exact",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people18#0."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people18",
+      "characterIndex": 1,
+      "label": "몬스터 브리더 하나",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "role": "몬스터 사육사·브리더"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people2-09",
+      "quality": "exact",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people18#1."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people18",
+      "characterIndex": 2,
+      "label": "배틀 카페 셰프 피에르",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "요리사·카페 셰프"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people2-10",
+      "quality": "exact",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people18#2."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people18",
+      "characterIndex": 3,
+      "label": "항구 선원 마린",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "뱃사람·항구 선원"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people2-11",
+      "quality": "exact",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people18#3."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people18",
+      "characterIndex": 4,
+      "label": "신사 수집가 아서",
+      "attributes": {
+        "kind": "사람",
+        "age": "중년",
+        "gender": "남성",
+        "role": "신사·수집가"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people2-12",
+      "quality": "exact",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people18#4."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people18",
+      "characterIndex": 5,
+      "label": "트레이너 스쿨 유나",
+      "attributes": {
+        "kind": "사람",
+        "age": "어린이",
+        "gender": "여성",
+        "role": "학생·어린이 트레이너"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people2-13",
+      "quality": "exact",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people18#5."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people18",
+      "characterIndex": 6,
+      "label": "박물관 학예사 올리비아",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "role": "박물관 학예사·고고학자"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people2-14",
+      "quality": "exact",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people18#6."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people18",
+      "characterIndex": 7,
+      "label": "마을 순찰경관 제니",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "role": "경찰·순찰경관"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people2-15",
+      "quality": "exact",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people18#7."
     }
   ],
   "faces": [
@@ -8122,6 +8602,358 @@
         "age": "중년",
         "gender": "남성",
         "role": "징세관·관원"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people1-00",
+      "label": "열혈 에이스 카이",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people15#0.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "에이스 트레이너"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people1-01",
+      "label": "약초 원예사 플로라",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people15#1.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "role": "식물 연구가·원예사"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people1-02",
+      "label": "일렉트릭 보더 볼트",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people15#2.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "스케이터 트레이너"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people1-03",
+      "label": "몬스터 치유사 세레나",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people15#3.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "role": "센터 직원·간호사"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people1-04",
+      "label": "곤충채집 소년 레오",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people15#4.",
+      "attributes": {
+        "kind": "사람",
+        "age": "어린이",
+        "gender": "남성",
+        "role": "곤충채집 소년"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people1-05",
+      "label": "몬스터 생태박사 시더",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people15#5.",
+      "attributes": {
+        "kind": "사람",
+        "age": "중년",
+        "gender": "남성",
+        "role": "몬스터 박사·연구원"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people1-06",
+      "label": "설산 무녀 관장 유키",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people15#6.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "role": "얼음 도장 관장"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people1-07",
+      "label": "고대유적 탐사가 바위",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people15#7.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "유적 탐사가·등산가"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people1-08",
+      "label": "화염 관장 볼케이노",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people16#0.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "불 도장 관장"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people1-09",
+      "label": "심해 관장 코랄",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people16#1.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "role": "물 도장 관장"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people1-10",
+      "label": "일렉트로 관장 비트",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people16#2.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "전기 도장 관장"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people1-11",
+      "label": "격투 사범 강철",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people16#3.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "격투 도장 관장"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people1-12",
+      "label": "점성술 관장 루나",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people16#4.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "role": "에스퍼 도장 관장"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people1-13",
+      "label": "강철 관장 아이언",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people16#5.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "강철 도장 관장"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people1-14",
+      "label": "드래곤 관장 드레이크",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people16#6.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "드래곤 도장 관장"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people1-15",
+      "label": "페어리 스타 리본",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people16#7.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "role": "페어리 도장 관장·아이돌"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people2-00",
+      "label": "냉혹한 라이벌 실버",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people17#0.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "라이벌 트레이너"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people2-01",
+      "label": "명랑 라이벌 벨라",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people17#1.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "role": "라이벌 트레이너"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people2-02",
+      "label": "네뷸라단 단원 남",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people17#2.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "악당 조직 단원"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people2-03",
+      "label": "네뷸라단 단원 여",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people17#3.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "role": "악당 조직 단원"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people2-04",
+      "label": "네뷸라단 간부 아레스",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people17#4.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "악당 조직 간부"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people2-05",
+      "label": "몬스터 레인저 레온",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people17#5.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "몬스터 레인저"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people2-06",
+      "label": "폭주 배틀러 스파크",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people17#6.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "라이더·폭주족 배틀러"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people2-07",
+      "label": "영계 영매사 미즈키",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people17#7.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "role": "영매사·고스트 술사"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people2-08",
+      "label": "상점 점원 민트",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people18#0.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "프렌들리숍 점원"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people2-09",
+      "label": "몬스터 브리더 하나",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people18#1.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "role": "몬스터 사육사·브리더"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people2-10",
+      "label": "배틀 카페 셰프 피에르",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people18#2.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "요리사·카페 셰프"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people2-11",
+      "label": "항구 선원 마린",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people18#3.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "뱃사람·항구 선원"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people2-12",
+      "label": "신사 수집가 아서",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people18#4.",
+      "attributes": {
+        "kind": "사람",
+        "age": "중년",
+        "gender": "남성",
+        "role": "신사·수집가"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people2-13",
+      "label": "트레이너 스쿨 유나",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people18#5.",
+      "attributes": {
+        "kind": "사람",
+        "age": "어린이",
+        "gender": "여성",
+        "role": "학생·어린이 트레이너"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people2-14",
+      "label": "박물관 학예사 올리비아",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people18#6.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "role": "박물관 학예사·고고학자"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people2-15",
+      "label": "마을 순찰경관 제니",
+      "note": "2026-11-29 ScarloxyPeople15~18 짝 1:1 얼굴·5표정 64px 흉상 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people18#7.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "role": "경찰·순찰경관"
       }
     }
   ]
