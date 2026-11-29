@@ -9,6 +9,7 @@ import {
   evaluateAppUpdateE2eNeed,
   evaluateReleaseCiFastReuse,
   isManifestDiffOnlyRootVersion,
+  isTransientGhError,
   layerBaselines,
   runCompleteness,
   selectUserFacingCommits,
@@ -717,6 +718,16 @@ describe("releaseTooling", () => {
           waitForBase: false,
         });
       }
+    });
+
+    it("isTransientGhError 는 GitHub 5xx/504 및 네트워크 일시 오류만 재시도 대상으로 본다", () => {
+      expect(isTransientGhError("HTTP 504: 504 Gateway Timeout (https://api.github.com/graphql)")).toBe(true);
+      expect(isTransientGhError("error fetching labels: non-200 OK status code: 504 Gateway Timeout body: <html>")).toBe(true);
+      expect(isTransientGhError("HTTP 502: Bad Gateway")).toBe(true);
+      expect(isTransientGhError("Post https://api.github.com/graphql: net/http: TLS handshake timeout")).toBe(true);
+      expect(isTransientGhError("HTTP 422: Validation Failed")).toBe(false);
+      expect(isTransientGhError("HTTP 403: Resource not accessible by integration")).toBe(false);
+      expect(isTransientGhError("")).toBe(false);
     });
   });
 
