@@ -602,10 +602,10 @@ describe("추가한 현대 명령을 실제 해석기로 실행", () => {
     expect(() => runPrimitive(project, target, "m2.208.insert", { questId: "순찰", text })).toThrow(PrimitiveError);
   });
 
-  it("확률 결과는 0보다 큰 가중치 줄에 매긴 0부터의 번호로 저장한다", () => {
+  it("확률 결과는 0보다 큰 가중치 줄에 매긴 1부터의 번호로 저장한다", () => {
     const { play, interpreter } = runtime("m2.211.insert", { table: "없음=0\n열쇠=5", resultVariableId: VAR });
     expect(interpreter.start()).toEqual({ kind: "done" });
-    expect(play.variables[VAR]).toBe(0);
+    expect(play.variables[VAR]).toBe(1);
   });
 
   it("식 계산은 소지금과 곱셈 우선순위를 반영한다", () => {
