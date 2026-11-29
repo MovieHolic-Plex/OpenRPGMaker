@@ -294,6 +294,9 @@ type HostGeometry = {
   readonly hostTop: number;
 };
 
+/** 기물 단축키가 이미 처리한 키 이벤트(중복 처리 방지). */
+const handledStructureKeyEvents = new WeakSet<KeyboardEvent>();
+
 export class EditScene extends PhaserRuntime.Scene {
   private tileLayer: Phaser.GameObjects.Container | null = null;
   /** 상위(덧그림) 타일 컨테이너 — tileLayer 뒤에 와서 upper가 항상 lower 위에 그려진다. */
@@ -2085,18 +2088,22 @@ export class EditScene extends PhaserRuntime.Scene {
 
   /** 기물 모드의 키: Delete·Backspace 지우기, Ctrl/⌘+D 복제, Esc 고르기 해제. 처리했으면 true. */
   private handleStructureObjectKey(event: KeyboardEvent): boolean {
+    // 같은 키 이벤트가 두 번 들어와도(편집 씬이 둘 살아 있는 순간 등) 한 번만 — Ctrl+D 한 번에 복제가 둘 생겼다(실측).
+    if (handledStructureKeyEvents.has(event)) return true;
     const state = editorState.get();
     if (!isObjectEditMode(state) || !state.selectedStructureId) return false;
     const key = keyboardEventKey(event);
     const mod = event.ctrlKey || event.metaKey;
     if (!mod && (key === "Delete" || key === "Backspace")) {
       event.preventDefault();
+      handledStructureKeyEvents.add(event);
       this.runStructureObjectAction("delete", state.selectedStructureId);
       return true;
     }
     if (mod && !event.shiftKey && !event.altKey && (key === "d" || key === "D")) {
       event.preventDefault();
-      this.runStructureObjectAction("duplicate", state.selectedStructureId);
+      handledStructureKeyEvents.add(event);
+      if (!event.repeat) this.runStructureObjectAction("duplicate", state.selectedStructureId);
       return true;
     }
     if (!mod && key === "Escape") {
