@@ -1,5 +1,5 @@
 // editor/panels/canvasBottomDock.ts
-// 캔버스 좌하단 「빠른 배치 독」: [오브젝트 O | NPC·이벤트 U].
+// 캔버스 좌하단 「빠른 배치 독」: [기물 O | NPC·이벤트 U].
 // 상단 바(지형·바닥·상위·이벤트)는 레이어/모드 전환을 담당하고,
 // 좌하단 독은 완성 개체(스탬프·상호작용 프롭·NPC/이벤트)를 플로팅 창으로 바로 꺼내 까는 역할만 맡는다.
 
@@ -25,7 +25,7 @@ export function mountCanvasBottomDock(canvasArea: HTMLElement): () => void {
       on: { click: onClick },
     }) as HTMLButtonElement;
 
-  const doodadBtn = makeDockButton("doodad", "오브젝트", "O", "플로팅 오브젝트 팔레트 열기/닫기 (O / D)", () => {
+  const doodadBtn = makeDockButton("doodad", "기물", "O", "플로팅 기물 팔레트 열기/닫기 (O / D)", () => {
     unitWin?.setOpen(false);
     doodadWin?.toggle();
     sync();
