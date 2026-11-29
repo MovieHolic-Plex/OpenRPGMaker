@@ -90,6 +90,7 @@ function facesetGroupForId(id: string, project: Project): string {
   if (id.startsWith("easyrpg-faceset-people")) return "People";
   if (id.startsWith("easyrpg-faceset-monster")) return "Monster";
   if (id.startsWith("generated-faceset-missing-")) return "생성 짝";
+  if (findSharedPortrait(id)?.rendering === "smooth") return "현대 일러스트";
   if (id.startsWith("shared-") || Boolean(findSharedPortrait(id))) return "표정·초상";
   if (project.assets.uploaded?.[id]) return "내 이미지";
   return "기타";
