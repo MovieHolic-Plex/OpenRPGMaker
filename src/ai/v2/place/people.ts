@@ -306,8 +306,11 @@ export function pickPersonGraphic(project: Project, map: GameMap, role: string |
   // 「한 게임 한 화풍」은 구성기가 스스로 고를 때의 기본값이다(2026-11-16 명세 은행: «농부»·«중년 여인 상인» 이 RTP 맵에 인형 화풍 칩으로 섞여 섰다).
   const free = (lookWanted.chips ?? []).filter((e) => usable(e) && !misfitFor(e) && !heroes.has(`${resKey(e.textureKey)}#${e.characterIndex}`)
     && (familyFits(map, e.textureKey, hostileOk) || named(e)));
-  const unused = free.find((e) => !used.has(`${e.textureKey}#${e.characterIndex}`) && !usedElsewhere.has(`${e.textureKey}#${e.characterIndex}`) && !heldBusts.has(bustOfChip(e.textureKey, e.characterIndex) ?? ""));
-  const exact = unused ?? (ownFace && !pick.shared ? undefined : free[0]);
+  const isHeroTwin = (e: Entry): boolean => heroLooks.has(lookOfChip(e.textureKey, e.characterIndex) ?? "") || heroBusts.has(bustOfChip(e.textureKey, e.characterIndex) ?? "");
+  const isUnusedChip = (e: Entry): boolean => !used.has(`${e.textureKey}#${e.characterIndex}`) && !usedElsewhere.has(`${e.textureKey}#${e.characterIndex}`);
+  const unused = free.find((e) => isUnusedChip(e) && !heldBusts.has(bustOfChip(e.textureKey, e.characterIndex) ?? "") && !isHeroTwin(e))
+    ?? free.find((e) => isUnusedChip(e) && !heldBusts.has(bustOfChip(e.textureKey, e.characterIndex) ?? ""));
+  const exact = unused ?? (ownFace && !pick.shared ? undefined : (free.find((e) => isUnusedChip(e) && !isHeroTwin(e)) ?? free.find(isUnusedChip) ?? free[0]));
   if (!exact) return free.length ? pick : { ...pick, wanted: lookWanted.label };
   const row = sharedCharsetRow(exact.textureKey, exact.characterIndex);
   return { textureKey: exact.textureKey, characterIndex: exact.characterIndex, label: exact.label, query: pick.query, ...(row?.status === "mapped" && row.faceResourceId ? { faceResourceId: row.faceResourceId } : {}) };
