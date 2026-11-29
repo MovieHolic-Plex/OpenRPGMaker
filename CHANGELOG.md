@@ -6,6 +6,20 @@
 
 <!-- releases -->
 
+## 0.448.1 — 2026-11-29
+
+### 주요 변경
+
+- **editor** — remove the canvas status strip and style assistant choice buttons (#5449) (`c205ca4`)
+- **editor** — tidy the assistant header, menu, and error card (#5457) (`3f5222f`)
+- **battle** — overlap the intro with a shorter cover (#5468) (`d909c53`)
+
+### 수정
+
+- **editor** — remove the canvas status strip and style assistant choice buttons (#5449) (`c205ca4`)
+- **editor** — tidy the assistant header, menu, and error card (#5457) (`3f5222f`)
+- **battle** — overlap the intro with a shorter cover (#5468) (`d909c53`)
+
 ## 0.448.0 — 2026-11-29
 
 ### 주요 변경
