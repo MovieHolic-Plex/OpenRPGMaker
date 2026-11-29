@@ -220,16 +220,24 @@ export function placeAtRouteEnd(scene: PlaySceneContext, target: string, end: Ro
  */
 export function settleInFlightCutsceneRoutes(scene: PlaySceneContext): void {
   const playerRoute = scene.playerRoute;
-  if (playerRoute && !playerRoute.repeat && !playerRoute.pointer && !playerRoute.yieldsToEvents) {
-    const remaining = playerRoute.moves.slice(Math.max(0, playerRoute.index));
+  if (
+    playerRoute &&
+    !playerRoute.repeat &&
+    !playerRoute.pointer &&
+    !playerRoute.yieldsToEvents &&
+    Array.isArray(playerRoute.moves)
+  ) {
+    const startIdx = typeof playerRoute.index === "number" ? Math.max(0, playerRoute.index) : 0;
+    const remaining = playerRoute.moves.slice(startIdx);
     const end = cutsceneRouteEnd(scene, PLAYER_MOVE_TARGET, remaining, { through: playerRoute.through === true });
     if (end) placeAtRouteEnd(scene, PLAYER_MOVE_TARGET, end);
   }
   const activeIds = [...(scene.commandMoveRouteEventIds ?? [])];
   for (const eventId of activeIds) {
     const mover = scene.autonomousNPCs?.get(eventId);
-    if (!mover || mover.repeat) continue;
-    const remaining = mover.moves.slice(Math.max(0, mover.step));
+    if (!mover || mover.repeat || !Array.isArray(mover.moves)) continue;
+    const startStep = typeof mover.step === "number" ? Math.max(0, mover.step) : 0;
+    const remaining = mover.moves.slice(startStep);
     const start = mover.activeMove ? { x: mover.activeMove.toX, y: mover.activeMove.toY } : undefined;
     const end = cutsceneRouteEnd(scene, eventId, remaining, {
       ...(start ? { start } : {}),
