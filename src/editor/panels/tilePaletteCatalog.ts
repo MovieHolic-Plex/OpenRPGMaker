@@ -422,8 +422,8 @@ export type BrushPreview = {
   readonly overlays: readonly number[];
 };
 
-const SCENE_W = 6;
-const SCENE_H = 4;
+const SCENE_W = 8;
+const SCENE_H = 8;
 
 /** 브러시 카드 윗면. 풀 위에 오토타일 마스크로 강·길을 얹거나, 킷을 두 그루 찍는다. */
 export function brushPreviewMosaic(tileset: TilesetDef, card: BrushCard): BrushPreview {
@@ -434,8 +434,26 @@ export function brushPreviewMosaic(tileset: TilesetDef, card: BrushCard): BrushP
   const terrain = card.terrain;
   if (terrain?.kind === "autotile" && terrain.autotileGroupId) {
     const group = tileset.autotileGroups?.find((item) => item.id === terrain.autotileGroupId);
-      if (group && card.use === "water") return shapedAutotile(group, ground, ["......", "WWWWWW", "WWWWWW", "......"]);
-    if (group && card.use === "path") return shapedAutotile(group, ground, ["......", ".PPPP.", ".PPPP.", "......"]);
+      if (group && card.use === "water") return shapedAutotile(group, ground, [
+        "........",
+        "...WW...",
+        "...WW...",
+        "WWWWWWWW",
+        "WWWWWWWW",
+        "...WW...",
+        "...WW...",
+        "........",
+      ]);
+    if (group && card.use === "path") return shapedAutotile(group, ground, [
+        "........",
+        ".PP.....",
+        ".PP.....",
+        ".PPPPPP.",
+        ".PPPPPP.",
+        "........",
+        "........",
+        "........",
+      ]);
     if (group && card.use === "earth") return grassScene(tileset, ground);
   }
   if (card.use === "earth" || /풀밭|잔디/.test(card.title)) return grassScene(tileset, ground);
@@ -486,7 +504,7 @@ function grassScene(tileset: TilesetDef, ground: number): BrushPreview {
   const tiles = Array.from({ length: SCENE_W * SCENE_H }, () => ground);
   const overlays = Array.from({ length: tiles.length }, () => -1);
   const flowers = flowerDecals(tileset);
-  const spots = [SCENE_W + 2, SCENE_W * 2 + 4];
+  const spots = [SCENE_W + 2, SCENE_W * 3 + 5, SCENE_W * 5 + 3];
   flowers.slice(0, spots.length).forEach((tile, index) => {
     const at = spots[index];
     if (at !== undefined && at < overlays.length) overlays[at] = tile;
@@ -497,12 +515,11 @@ function grassScene(tileset: TilesetDef, ground: number): BrushPreview {
 function forestScene(card: PrefabCard, ground: number): BrushPreview {
   const kit = card.kit;
   const kitW = Math.max(1, kit.width || kit.rows[0]?.tiles.length || 1);
-  const kitH = Math.max(1, kit.height || kit.rows.length || 1);
-  const columns = kitW * 2 + 1;
-  const tiles = Array.from({ length: columns * kitH }, () => ground);
+  const columns = SCENE_W;
+  const tiles = Array.from({ length: columns * SCENE_H }, () => ground);
   const overlays = Array.from({ length: tiles.length }, () => -1);
-  stampKit(tiles, overlays, kit, columns, 0, 0, ground);
-  stampKit(tiles, overlays, kit, columns, kitW + 1, 0, ground);
+  stampKit(tiles, overlays, kit, columns, 0, 1, ground);
+  stampKit(tiles, overlays, kit, columns, Math.max(kitW + 1, 4), 2, ground);
   return { columns, tiles, overlays };
 }
 
@@ -569,7 +586,7 @@ function flowerDecals(tileset: TilesetDef): readonly number[] {
   const decals: number[] = [];
   const meta = tileset.tileMeta ?? [];
   const limit = Math.min(meta.length, tileset.count);
-  for (let index = 0; index < limit && decals.length < 2; index += 1) {
+  for (let index = 0; index < limit && decals.length < 3; index += 1) {
     const item = meta[index];
     if (!item || !(item.tags ?? []).includes("decal")) continue;
     const blob = `${item.label ?? ""} ${(item.tags ?? []).join(" ")}`;

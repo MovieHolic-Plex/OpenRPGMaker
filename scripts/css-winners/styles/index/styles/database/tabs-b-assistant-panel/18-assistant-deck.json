@@ -1138,7 +1138,7 @@
   "f68cc392854a": "[database] flex",
   "f6e2007270f3": "[database] none",
   "f6e3daf422b1": "[database] 12px",
-  "f6f93b3fd520": "[database] 1 1 var(--left-palette-share, 74%)",
+  "f6f93b3fd520": "[database] 0 1 var(--left-palette-share, 74%)",
   "f77d8ea5e40f": "[database] 10px",
   "f7955e61f995": "[database] 1 1 0",
   "f7edc13d2dbf": "[database] inline-flex",

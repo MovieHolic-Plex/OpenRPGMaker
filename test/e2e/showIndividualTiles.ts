@@ -7,6 +7,7 @@ import { expect, type Page } from "@playwright/test";
 export async function showIndividualTiles(page: Page): Promise<void> {
   const palette = page.getByTestId("tile-palette");
   const more = page.getByTestId("palette-more");
+  await expect(more.or(palette).first()).toBeVisible({ timeout: 20_000 });
   if (await more.count()) {
     const tab = page.getByTestId("palette-tab-tiles");
     if ((await tab.getAttribute("aria-selected")) !== "true") {

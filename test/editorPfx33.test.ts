@@ -68,7 +68,7 @@ import { mutateWorkingSpace, workingProject } from "@/editor/panels/spatialSpace
 import { identityAuthoringController, reconstructDraft } from "./support/spatialAuthoringIdentity";
 import { clearFavoriteTilesForTest, isFavoriteTile, recordRecentTile, reloadTileShortcutsFromStorage, TILE_SHORTCUTS_STORAGE_KEY, toggleFavoriteTile } from "@/editor/panels/tileBrushTools";
 import { renderTilePalette } from "@/editor/panels/tilePalette";
-import { BRUSH_CARD_ROW_PX, BRUSH_COLUMNS, PALETTE_CARD_WINDOW, PALETTE_THUMB_PX, resetSmartPaletteForTests } from "@/editor/panels/tilePaletteSmart";
+import { BRUSH_CARD_ROW_PX, BRUSH_COLUMNS, PALETTE_CARD_WINDOW, resetSmartPaletteForTests } from "@/editor/panels/tilePaletteSmart";
 import { AI_REGION_HANDOFF_EVENT } from "@/editor/aiRegionHandoff";
 import { openResourceModal } from "@/editor/panels/resourceModal";
 import { historyHotkeyOwnedByPanel } from "@/editor/hotkeys";
@@ -1742,14 +1742,15 @@ describe("editorPanelsSuite10", () => {
         expect(find("palette-tab-brush")?.textContent).toBe("브러시");
         expect(find("palette-tab-tiles")?.textContent).toBe("낱장 타일 보기");
         expect(find("palette-context-name")).not.toBeNull();
-        expect(find("palette-smart-chips")?.hidden).toBe(true);
+        expect(find("palette-use-chips")?.hidden).toBe(true);
         expect(find("tile-palette")).toBeNull();
         const card = find("palette-brush-auto:dirt-road");
         expect(card?.querySelector(".palette-card-name")?.textContent).toContain("흙길");
         expect(card?.getAttribute("aria-label")).toContain("경계 자동");
-        const sprite = card?.querySelector<HTMLElement>(".palette-card-sprite");
-        expect(sprite?.getAttribute("style")).toContain(`calc(-1 * ${PALETTE_THUMB_PX}px)`);
-        expect(sprite?.getAttribute("style")).not.toContain("100%");
+        const scene = card?.querySelector("canvas.palette-brush-scene");
+        expect(scene).not.toBeNull();
+        expect(Number(scene?.getAttribute("width")) % 16).toBe(0);
+        expect(Number(scene?.getAttribute("height")) % 16).toBe(0);
         editorState.set({ activePaletteStamp: { width: 1, height: 1, cells: [], source: { startTile: 0, endTile: 0 } } });
         card?.click();
         expect(editorState.get()).toMatchObject({

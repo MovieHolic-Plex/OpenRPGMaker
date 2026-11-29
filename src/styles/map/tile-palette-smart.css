@@ -444,6 +444,14 @@
   height: 100%;
 }
 
+.palette-brush-scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
 .palette-brush-copy {
   display: flex;
   flex: 1 1 auto;

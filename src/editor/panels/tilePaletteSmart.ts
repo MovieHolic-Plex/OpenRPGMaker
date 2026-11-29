@@ -29,7 +29,7 @@ import {
   recentTilesView,
   toggleFavoriteTile,
 } from "@/editor/panels/tileBrushTools";
-import { tilesetTileBackgroundStyle } from "@/editor/tilesetImage";
+import { tilesetImageUrl, tilesetTileBackgroundStyle } from "@/editor/tilesetImage";
 import { paletteStampFromKit } from "@/editor/harnessSuggestion/structureKitModel";
 import { store } from "@/project/store";
 import type { TilesetDef } from "@/project/types";
@@ -74,6 +74,13 @@ let tipEl: HTMLElement | null = null;
 let hoverTipEl: HTMLElement | null = null;
 let hoverCaptionNode: Text | null = null;
 let hoverInstalled = false;
+let dismissMenu: ((event: Event) => void) | null = null;
+
+function clearMenuDismiss(): void {
+  if (!dismissMenu || typeof document === "undefined") return;
+  document.removeEventListener("pointerdown", dismissMenu);
+  dismissMenu = null;
+}
 
 export function resetSmartPaletteForTests(): void {
   viewByTileset.clear();
@@ -94,6 +101,7 @@ export function resetSmartPaletteForTests(): void {
     searchTimer = null;
   }
   closePaletteTileMenu();
+  clearMenuDismiss();
   hidePaletteTileTip();
   hoverTipEl?.remove();
   hoverTipEl = null;
@@ -248,16 +256,17 @@ export function makePaletteContextChrome(tileset: TilesetDef, onRerender: () => 
     ],
   });
   const chrome = el("div", { class: "palette-context-chrome", dataset: { testid: "palette-context-chrome" }, children: [head, search] });
-  if (menuOpen) {
+  clearMenuDismiss();
+  if (menuOpen && typeof document !== "undefined") {
+    dismissMenu = (event: Event): void => {
+      const target = event.target;
+      if (target instanceof Node && chrome.contains(target)) return;
+      clearMenuDismiss();
+      menuOpen = false;
+      onRerender();
+    };
     queueMicrotask(() => {
-      const close = (event: Event): void => {
-        const target = event.target;
-        if (target instanceof Node && chrome.contains(target)) return;
-        menuOpen = false;
-        document.removeEventListener("pointerdown", close);
-        onRerender();
-      };
-      document.addEventListener("pointerdown", close);
+      if (dismissMenu) document.addEventListener("pointerdown", dismissMenu);
     });
   }
   return chrome;
@@ -787,8 +796,7 @@ function makeBrushCard(tileset: TilesetDef, card: BrushCard, onRerender: () => v
       },
     },
   });
-  const preview = mosaicThumb(tileset, brushPreviewMosaic(tileset, card));
-  preview.classList.add("palette-brush-preview");
+  const preview = brushScene(tileset, brushPreviewMosaic(tileset, card));
   button.append(preview, el("span", { class: "palette-card-name", text: card.title }));
   return button;
 }
@@ -873,17 +881,51 @@ function singleThumb(tileset: TilesetDef, tile: number): HTMLElement {
   });
 }
 
-function mosaicThumb(tileset: TilesetDef, mosaic: { readonly columns: number; readonly tiles: readonly number[]; readonly overlays?: readonly number[] }): HTMLElement {
+const tilesetBitmapCache = new Map<string, HTMLImageElement>();
+
+function tilesetBitmap(url: string): HTMLImageElement {
+  const cached = tilesetBitmapCache.get(url);
+  if (cached) return cached;
+  const image = new Image();
+  image.src = url;
+  tilesetBitmapCache.set(url, image);
+  return image;
+}
+
+/** 브러시 미리보기는 칸을 CSS 격자로 늘리지 않는다. 정수 화소로 한 장에 그린 뒤 픽셀 배율로 키운다. */
+function brushScene(tileset: TilesetDef, mosaic: { readonly columns: number; readonly tiles: readonly number[]; readonly overlays?: readonly number[] }): HTMLElement {
   const columns = Math.max(1, mosaic.columns);
   const rows = Math.max(1, Math.ceil(mosaic.tiles.length / columns));
-  const thumb = el("span", {
-    class: "palette-card-thumb is-mosaic",
-    attrs: { "aria-hidden": "true" },
-  });
-  thumb.style.gridTemplateColumns = `repeat(${columns}, minmax(0, 1fr))`;
-  thumb.style.setProperty("--palette-preview-rows", String(rows));
-  mosaic.tiles.forEach((tile, index) => thumb.append(tileCell(tileset, tile, mosaic.overlays?.[index] ?? -1)));
-  return thumb;
+  const cell = Math.max(1, tileset.tileSize || 16);
+  const canvas = document.createElement("canvas");
+  canvas.className = "palette-brush-scene";
+  canvas.width = columns * cell;
+  canvas.height = rows * cell;
+  canvas.setAttribute("aria-hidden", "true");
+  const frame = el("span", { class: "palette-brush-preview", attrs: { "aria-hidden": "true" } });
+  frame.style.aspectRatio = `${columns} / ${rows}`;
+  frame.append(canvas);
+  const paint = (image: CanvasImageSource): void => {
+    const context = canvas.getContext("2d");
+    if (!context) return;
+    context.imageSmoothingEnabled = false;
+    const drawTile = (tile: number, dx: number, dy: number): void => {
+      if (tile < 0) return;
+      const sx = (tile % tileset.tilesPerRow) * cell;
+      const sy = Math.floor(tile / tileset.tilesPerRow) * cell;
+      context.drawImage(image, sx, sy, cell, cell, dx, dy, cell, cell);
+    };
+    mosaic.tiles.forEach((tile, index) => {
+      const dx = (index % columns) * cell;
+      const dy = Math.floor(index / columns) * cell;
+      drawTile(tile, dx, dy);
+      drawTile(mosaic.overlays?.[index] ?? -1, dx, dy);
+    });
+  };
+  const image = tilesetBitmap(tilesetImageUrl(tileset));
+  if (image.complete && image.naturalWidth > 0) paint(image);
+  else image.addEventListener("load", () => paint(image), { once: true });
+  return frame;
 }
 
 function tileCell(tileset: TilesetDef, tile: number, overlay = -1): HTMLElement {

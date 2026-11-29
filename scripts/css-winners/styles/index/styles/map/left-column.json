@@ -145,7 +145,7 @@
   "5cf61406b861": "[map] 0 8px",
   "5d1d005f0752": "[map] 8px",
   "5db2b47b0acb": "[map] clamp(8px, calc(var(--map-depth, 1) * 12px + 8px), 76px)",
-  "5e6e7bd76f2b": "[map] 1 1 var(--left-palette-share)",
+  "5e6e7bd76f2b": "[map] 0 1 var(--left-palette-share)",
   "5fd5b1c8ef89": "[map] hidden",
   "60641cb6c344": "[map] \"\"",
   "60d6e68b4b82": "[map] 0",
