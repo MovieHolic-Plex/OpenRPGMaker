@@ -99,8 +99,12 @@ describe("atlasBiomeInterior", () => {
         expect(t.family).toBe("oprn-atlas");
         expect(t.count).toBe(ATLAS_BIOME_INTERIOR_COUNT);
         expect(t.tilesPerRow).toBe(48);
-        expect(t.structureKits!.length).toBe(Object.keys(HAND_INTERIOR_SPEC.objects).length);   // 사양 기물마다 킷 하나(527 → 635, handInteriorSpec.json 이 자랐다)
-        expect(t.structureKits!.every((k) => k.id.startsWith("hand-interior:"))).toBe(true);
+        // 사양 기물마다 킷 하나(527 → 635 → 643, handInteriorSpec.json 이 자랐다). 같은 번들에 Carbon 기물 킷(abi-c-* · hand-interior:ogv2:*,
+        // #5390·#5406)도 함께 실리므로 «사양 킷 전부가 있다» 를 본다 — 번들 킷 수가 사양 수와 같아야 하는 것은 아니다.
+        const kitIds = new Set(t.structureKits!.map((k) => k.id));
+        const missingSpecKits = Object.keys(HAND_INTERIOR_SPEC.objects).filter((id) => !kitIds.has(`hand-interior:${id}`));
+        expect(missingSpecKits).toEqual([]);
+        expect(kitIds.size).toBe(t.structureKits!.length);
         expect(t.referenceDocuments!.map((c) => c.id)).toContain("hand-interior-v5");
         // strips are 12 frames and never cross a sheet row
         for (const s of t.animationStrips ?? []) expect((s.baseTile % 48) + s.frames).toBeLessThanOrEqual(48);
