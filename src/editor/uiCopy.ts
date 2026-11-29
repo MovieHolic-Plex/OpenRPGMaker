@@ -11,6 +11,7 @@ export type UiCopyKey =
   | "layerRelief"
   | "layerLower"
   | "layerUpper"
+  | "layerObjects"
   | "layerEvent"
   | "onlineSave"
   | "resources"
@@ -43,6 +44,8 @@ const UI_COPY: Record<UiCopyKey, Record<UiCopyStyle, string>> = {
   layerRelief: { plain: "지형", technical: "지형" },
   layerLower: { plain: "바닥", technical: "바닥" },
   layerUpper: { plain: "상위", technical: "상위" },
+  // 레이어가 아니라 바닥·상위 타일 묶음(찍힌 기물)을 단위로 고르는 보기 — 전환 줄에 함께 선다.
+  layerObjects: { plain: "기물", technical: "기물" },
   layerEvent: { plain: "이벤트", technical: "이벤트" },
   onlineSave: { plain: "온라인 저장", technical: "온라인 저장" },
   // `resources.plain` 은 2026-08-26 까지 `"자료"` 였다 — `databaseShort.plain` 과 글자까지 같아서

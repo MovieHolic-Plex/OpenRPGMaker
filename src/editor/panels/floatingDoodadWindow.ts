@@ -483,7 +483,7 @@ export function mountFloatingDoodadWindow(
     class: "fdw-style-lock is-locked",
     attrs: {
       type: "button",
-      title: "현재 맵 화풍에 맞는 오브젝트만 표시 (클릭 시 전체 화풍 잠금 해제)",
+      title: "현재 맵 화풍에 맞는 기물만 표시 (클릭 시 전체 화풍 잠금 해제)",
       "aria-pressed": "true",
     },
     dataset: { testid: "floating-object-style-lock" },
@@ -514,7 +514,7 @@ export function mountFloatingDoodadWindow(
 
   const closeBtn = el("button", {
     class: "fdw-head-btn",
-    attrs: { type: "button", title: "오브젝트 팔레트 닫기 (Esc)", "aria-label": "오브젝트 팔레트 닫기" },
+    attrs: { type: "button", title: "기물 팔레트 닫기 (Esc)", "aria-label": "기물 팔레트 닫기" },
     dataset: { testid: "floating-doodad-close" },
     text: "✕",
     on: { click: () => setOpen(false) },
@@ -527,7 +527,7 @@ export function mountFloatingDoodadWindow(
       el("div", {
         class: "fdw-title",
         children: [
-          el("span", { text: "오브젝트 팔레트" }),
+          el("span", { text: "기물 팔레트" }),
           el("kbd", { class: "fdw-kbd", text: "O" }),
         ],
       }),
@@ -537,11 +537,11 @@ export function mountFloatingDoodadWindow(
 
   const searchInput = el("input", {
     class: "fdw-search",
-    attrs: { type: "search", placeholder: "집·나무·치료소·상자·계단 찾기…", "aria-label": "오브젝트 찾기", autocomplete: "off", spellcheck: "false" },
+    attrs: { type: "search", placeholder: "집·나무·치료소·상자·계단 찾기…", "aria-label": "기물 찾기", autocomplete: "off", spellcheck: "false" },
     dataset: { testid: "floating-doodad-search" },
   }) as HTMLInputElement;
 
-  const tabBar = el("div", { class: "fdw-tabs", attrs: { role: "tablist", "aria-label": "오브젝트 분류" } });
+  const tabBar = el("div", { class: "fdw-tabs", attrs: { role: "tablist", "aria-label": "기물 분류" } });
   const tabButtons = new Map<DoodadTabId, HTMLButtonElement>();
   for (const tab of TABS) {
     const btn = el("button", {
@@ -685,7 +685,7 @@ export function mountFloatingDoodadWindow(
       ? "🏠 드래그 집 짓기 활성 · 빈 땅을 끌어 원하는 크기로 집을 세우세요"
       : activeItem
         ? `${activeItem.name} (${activeItem.sizeLabel}) · 맵 클릭으로 배치`
-        : `오브젝트 ${itemCount}개 · 클릭 후 맵에 배치`;
+        : `기물 ${itemCount}개 · 클릭 후 맵에 배치`;
     if (statusName.textContent !== nextStatus) statusName.textContent = nextStatus;
     const nextClearHidden = !activeItem && !houseModeActive;
     if (clearPickBtn.hidden !== nextClearHidden) clearPickBtn.hidden = nextClearHidden;
