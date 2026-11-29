@@ -1441,7 +1441,14 @@ export async function startApp(boot: BootContext): Promise<void> {
   }
   registerAssetBrowser();
   registerAssetStore({ hasProject: (webContentsId) => sessions.get(webContentsId) !== null });
-  registerAppUpdate();
+  registerAppUpdate({
+    beforeInstall: () => {
+      void companionServer?.close();
+      agentHost?.close();
+      for (const host of teamHosts.values()) void host.close();
+      destroyAuxiliaryChildren();
+    },
+  });
   registerDeepLinkProtocol();
   mainMark("handlersRegistered");
   // 첫 실행 인자(Windows·Linux)와 본체를 읽기 전에 온 링크·두 번째 실행을 이제 처리한다. 이후 것은 바로 받는다.

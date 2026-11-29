@@ -7,10 +7,12 @@ import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs
 import { join } from "node:path";
 import { OPRN_CHANNELS } from "../shared/channels";
 import {
+  APP_UPDATE_CHECK_TIMEOUT_MS,
   APP_UPDATE_FIRST_CHECK_MS,
   APP_UPDATE_INTERVAL_MS,
   APP_UPDATE_REPO,
   appUpdateModeFor,
+  appUpdateQuitAndInstallOptions,
   compareSemver,
   isSafeReleaseDownloadUrl,
   portableDownloadUrl,
@@ -26,6 +28,11 @@ import {
   type AppUpdateStatus,
   type AppUpdateWhatsNew,
 } from "../shared/appUpdate";
+
+export interface RegisterAppUpdateOptions {
+  /** 설치기 실행·종료 직전에 AI 워커·호스트·보조 창을 먼저 정리하는 훅(Windows 파일 잠금 지연 방지). */
+  readonly beforeInstall?: () => void;
+}
 
 type Updater = typeof import("electron-updater").autoUpdater;
 
@@ -45,6 +52,7 @@ let timer: ReturnType<typeof setInterval> | null = null;
 let installing = false;
 let manualCheckInFlight = false;
 let manualDownloadOwned = false;
+let beforeInstallHook: (() => void) | null = null;
 /** 켜질 때의 경로 환경 변수. 이 모듈은 main.ts 가 import 할 때 평가되므로 startApp 이 값을 쓰기 전이다. */
 const launchEnv = snapshotLaunchEnv(process.env);
 
@@ -255,6 +263,7 @@ async function attachUpdater(): Promise<void> {
     autoUpdater.logger = { info: () => {}, debug: () => {}, warn: (m: unknown) => console.warn("[update]", m), error: (m: unknown) => console.warn("[update]", m) };
     autoUpdater.autoDownload = mode === "auto";
     autoUpdater.autoInstallOnAppQuit = mode === "auto" && prefs.enabled;
+    autoUpdater.autoRunAppAfterInstall = true;
     autoUpdater.allowPrerelease = false;
     autoUpdater.allowDowngrade = false;
     autoUpdater.on("update-available", (info) => {
@@ -269,10 +278,10 @@ async function attachUpdater(): Promise<void> {
         });
       } else {
         manualDownloadOwned = manualCheckInFlight;
+        // 첫 download-progress 가 오기 전(blockmap 차등 계산)에는 percent 를 비워 「준비 중…」으로 알린다(0% 정체 방지).
         setState({
           kind: "downloading",
           version: info.version,
-          percent: 0,
           ...(releaseNotes.length > 0 ? { releaseNotes } : {}),
         });
       }
@@ -359,14 +368,23 @@ export async function checkForAppUpdateNow(): Promise<AppUpdateStatus> {
   }
   manualCheckInFlight = true;
   setState({ kind: "checking" });
+  let checkTimeout: ReturnType<typeof setTimeout> | null = null;
   try {
-    await updater.checkForUpdates();
+    await Promise.race([
+      updater.checkForUpdates(),
+      new Promise<never>((_resolve, reject) => {
+        checkTimeout = setTimeout(() => {
+          reject(new Error("ETIMEDOUT: update check timed out"));
+        }, APP_UPDATE_CHECK_TIMEOUT_MS);
+      }),
+    ]);
   } catch (error) {
     console.warn("[update] 수동 확인 실패:", error instanceof Error ? error.message : String(error));
     if (state.kind === "checking" || state.kind === "downloading") {
       setState({ kind: "error", message: friendlyUpdateError(error) });
     }
   } finally {
+    if (checkTimeout) clearTimeout(checkTimeout);
     manualCheckInFlight = false;
     if (state.kind === "checking") {
       setState({ kind: "up-to-date", checkedAt: Date.now() });
@@ -381,14 +399,33 @@ export async function checkForAppUpdateNow(): Promise<AppUpdateStatus> {
  */
 export function installAppUpdate(): boolean {
   if (!updater || state.kind !== "ready" || installing) return false;
+  const activeUpdater = updater;
   installing = true;
   // 새 판은 이 실행의 process.env 를 물려받는다 — 이 실행이 쓴 워커·렌더러 경로를 떼야 새 판이 자기 경로를 찾는다.
   restoreLaunchEnv(process.env, launchEnv);
   e2eNote("install");
-  // 설치 후 새 판을 띄운다. AppImage 는 새 파일을 바로 띄우므로 그 실행이 아직 이 실행의 한 번만 실행 잠금과 겹친다 —
-  // 새 실행은 APPIMAGE_SILENT_INSTALL 표시를 보고 잠금이 풀릴 때까지 기다린다(boot.ts). app.relaunch 는 쓰지 않는다:
-  // 마운트된(FUSE) 옛 바이너리에서 띄운 재실행 도우미는 옛 실행이 끝나며 마운트가 풀릴 때 같이 사라졌다(2026-11-24 CI).
-  updater.quitAndInstall(true, true);
+  // 설치기가 파일을 덮어쓰기 전에 AI 워커(OPRN Studio.exe)·호스트·보조 창을 먼저 종료시킨다(Windows 파일 잠금 방지).
+  try {
+    beforeInstallHook?.();
+  } catch (error) {
+    console.warn("[update] 설치 전 정리 실패:", error);
+  }
+  const { isSilent, isForceRunAfter } = appUpdateQuitAndInstallOptions({
+    platform: process.platform,
+    e2e: Boolean(e2eLog()),
+  });
+  // 다음 틱에 quitAndInstall 을 호출해 IPC 응답이 즉시 돌아가게 한다(Linux 동기 mv 중 렌더러 블로킹 방지).
+  // AppImage 는 새 파일을 바로 띄우므로 그 실행이 아직 이 실행의 한 번만 실행 잠금과 겹친다 —
+  // 새 실행은 APPIMAGE_SILENT_INSTALL 표시를 보고 잠금이 풀릴 때까지 기다린다(boot.ts).
+  setImmediate(() => {
+    try {
+      activeUpdater.quitAndInstall(isSilent, isForceRunAfter);
+    } catch (error) {
+      installing = false;
+      console.warn("[update] 설치 시작 실패:", error);
+      setState({ kind: "error", message: friendlyUpdateError(error) });
+    }
+  });
   return true;
 }
 
@@ -396,7 +433,8 @@ export function isInstallingAppUpdate(): boolean {
   return installing;
 }
 
-export function registerAppUpdate(): void {
+export function registerAppUpdate(options: RegisterAppUpdateOptions = {}): void {
+  beforeInstallHook = options.beforeInstall ?? null;
   mode = appUpdateModeFor({ platform: process.platform, isPackaged: app.isPackaged, env: process.env });
   prefs = readPrefs();
   adoptWhatsNew();
