@@ -2,8 +2,8 @@
   "schema": "oprn-object-gen-v2-ledger/1",
   "seed": "harness-data/object-gen-v2/seed.json",
   "palette": "harness/object-gen-v2/palettes/fable-city.json",
-  "totalBatches": 18,
-  "totalSprites": 625,
+  "totalBatches": 20,
+  "totalSprites": 704,
   "batches": [
     {
       "id": "pcbang-ogv2",
@@ -10163,6 +10163,1288 @@
             "assetId": "tex_murim-ogv2-bundle",
             "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
             "kitId": "mu-wall-courtyard-v"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wizarding-ogv2-v2",
+      "spec": "tiledata/wizarding-ogv2-v2/spec.json",
+      "palette": "../../harness/object-gen-v2/palettes/fable-city.json",
+      "model": "gemini-4-carbon (thought_level: medium)",
+      "count": 64,
+      "items": [
+        {
+          "id": "wz-v2-bld-astronomy-tower",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-bld-astronomy-tower.png",
+          "width": 80,
+          "height": 144,
+          "pixelSha256": "d635e55097df0715d60daced4e5ebdd34c96cefa52e656d15f680c28016b197e",
+          "fileSha256": "0ffa45b907cd738df2c78f526310ee3f666484cb31a4a917aa82f83c428e5c1c",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w01_castle_architecture.py",
+          "promptBrief": "청록색 구리 돔과 황동 천체망원경 관측 난간을 머리에 인 마법학교 최고층 천문탑.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-bld-astronomy-tower"
+          }
+        },
+        {
+          "id": "wz-v2-bld-boathouse",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-bld-boathouse.png",
+          "width": 96,
+          "height": 96,
+          "pixelSha256": "87f6a33740bd63f58151d2fce0a21248d768d0c5fd96be3c46aade637444b918",
+          "fileSha256": "ea63425f5a382cc548d7195a69691e1641b189918fb444d710667f67898bf586",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w02_hogsmeade_forest_blds.py",
+          "promptBrief": "호수 수면 위로 고딕 석조 수문 아치와 등불 계류장이 열린 성채 보트 선착장.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-bld-boathouse"
+          }
+        },
+        {
+          "id": "wz-v2-bld-clocktower",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-bld-clocktower.png",
+          "width": 80,
+          "height": 144,
+          "pixelSha256": "2bcd39a8c1b139baa584b79f60b890e51f574044404bb0058213d64f96b78afb",
+          "fileSha256": "6bfd628d1b95c116b83563762549a9602b9014452abd84b792816f15c853b074",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w01_castle_architecture.py",
+          "promptBrief": "거대한 황금 룬 시계판과 가고일 부벽, 아치 출입문이 우뚝 솟은 성채 시계탑.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-bld-clocktower"
+          }
+        },
+        {
+          "id": "wz-v2-bld-great-hall",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-bld-great-hall.png",
+          "width": 128,
+          "height": 128,
+          "pixelSha256": "6e594506f162c7b1ab23655597ff83a15a4201499bd38e40185bde6fe4c13ab8",
+          "fileSha256": "3299d44c92c6d11b53313a4217ded6def1a879d52b7550a95506cc4dc8785fc7",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w01_castle_architecture.py",
+          "promptBrief": "높은 슬레이트 박공지붕과 스테인드글라스 장미창, 쌍아치 참나무 정문을 갖춘 마법학교 대연회장 외관.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-bld-great-hall"
+          }
+        },
+        {
+          "id": "wz-v2-bld-greenhouse",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-bld-greenhouse.png",
+          "width": 96,
+          "height": 96,
+          "pixelSha256": "14a0e5508527b798d55d4b2ee60ecc1f9a20f0b704cd2d2ecfbc86bd05d95ed6",
+          "fileSha256": "a4cc99668b779a1ba52751bd70b2f6025f5e2e39f7cda093111e0da345318705",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w01_castle_architecture.py",
+          "promptBrief": "연철 격자 유리 지붕 너머로 푸른 마법 식물과 약초 화분이 비치는 약초학 온실 건물.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-bld-greenhouse"
+          }
+        },
+        {
+          "id": "wz-v2-bld-hagrid-hut",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-bld-hagrid-hut.png",
+          "width": 80,
+          "height": 80,
+          "pixelSha256": "b09f16b85ce38f1905e2961b2b445499782cce833cb06ebcff39369fc117743e",
+          "fileSha256": "eb530e6f6bd68989531fc00f672bf07836a19799e9b4cf85ac364f5ed4d33ceb",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w02_hogsmeade_forest_blds.py",
+          "promptBrief": "연기 피어오르는 굴뚝과 둥근 거친 돌담, 큼지막한 호박이 놓인 숲지기 오두막.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-bld-hagrid-hut"
+          }
+        },
+        {
+          "id": "wz-v2-bld-honeydukes",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-bld-honeydukes.png",
+          "width": 96,
+          "height": 96,
+          "pixelSha256": "ce9cc8b57c34cc746a8d95226c46953a9e7d16ac95240eaf43cad9fcf436a6bf",
+          "fileSha256": "753ab32901058e1bf9fb63b87275db6ca8cfbafd1f701a0f6655dc955a60b4c7",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w02_hogsmeade_forest_blds.py",
+          "promptBrief": "민트색 지붕과 분홍 줄무늬 차양 아래 형형색색 사탕 병이 가득 진열된 마법 과자점.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-bld-honeydukes"
+          }
+        },
+        {
+          "id": "wz-v2-bld-joke-shop",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-bld-joke-shop.png",
+          "width": 80,
+          "height": 96,
+          "pixelSha256": "9279bb38eabce09b379afd98766b11b21b96b24d061da49ca37571d5be1732e9",
+          "fileSha256": "de1efbdb9d9c566544fa7c37b4031d763fd8cf1f15950f70f4861b08299365c1",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w02_hogsmeade_forest_blds.py",
+          "promptBrief": "화려한 보라·주황 외벽과 별빛 폭죽 쇼윈도가 시선을 끄는 마법 장난감 가게.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-bld-joke-shop"
+          }
+        },
+        {
+          "id": "wz-v2-bld-three-broomsticks",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-bld-three-broomsticks.png",
+          "width": 112,
+          "height": 112,
+          "pixelSha256": "beac190f28cd0926f7541b5fc2db836e205f0c8b2e8876b951bc6ab4aa0206e5",
+          "fileSha256": "53f310a7187cd57a003df63087dc58e07dd1166f653488fb190a97e47b8c8f14",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w02_hogsmeade_forest_blds.py",
+          "promptBrief": "소복이 눈 쌓인 급경사 지붕과 세 자루 빗자루 간판, 따뜻한 호박빛 창문이 반기는 마을 여관 주점.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-bld-three-broomsticks"
+          }
+        },
+        {
+          "id": "wz-v2-bld-tome-scroll-shop",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-bld-tome-scroll-shop.png",
+          "width": 80,
+          "height": 96,
+          "pixelSha256": "05bbd2ffc951ae78edb829e327ab09420892a7c63002088b7426b848ad231b05",
+          "fileSha256": "421d37019e5f00b3e15f6878f2c3ea419201906d6a013f641595c6603a5858be",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w02_hogsmeade_forest_blds.py",
+          "promptBrief": "깃펜 간판과 가죽 장정 마도서·두루마리가 쇼윈도에 쌓인 마법 서적 상점.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-bld-tome-scroll-shop"
+          }
+        },
+        {
+          "id": "wz-v2-gate-boar-arch",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-gate-boar-arch.png",
+          "width": 96,
+          "height": 80,
+          "pixelSha256": "f5c9a14f5480fb887daf6b65ffd9f969730464086c749b6b1d37c7bfe3703c7b",
+          "fileSha256": "ded93e204ce96ad5bb383f85b483fae427e84f81ad6d7b41287ee687ca5fc929",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w01_castle_architecture.py",
+          "promptBrief": "양쪽 석주 위에 날개 달린 청동 멧돼지 수호상을 올리고 연철 문짝을 활짝 연 교문 아치.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-gate-boar-arch"
+          }
+        },
+        {
+          "id": "wz-v2-in-banners-four",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-in-banners-four.png",
+          "width": 64,
+          "height": 32,
+          "pixelSha256": "976e2fd7d504d30dce4e1f6d26bcd4ad725995b205422346b6f50aff48856d56",
+          "fileSha256": "de8a87f4bf39f74566a11a00f001c1a920d37bd0d0cb568c4323891d5dd58dd0",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w06_indoor_walls_b_hall.py",
+          "promptBrief": "사자·뱀·독수리·오소리 네 기숙사 금실 문장이 나란히 걸린 대연회장 벽면 휘장.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-in-banners-four"
+          }
+        },
+        {
+          "id": "wz-v2-in-boggart-wardrobe",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-in-boggart-wardrobe.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "c752b954ba91aecf6a5b328c2c1385ee736bf8fd00d6099a97e507d9b76255e2",
+          "fileSha256": "5b1785d12f89ef182ea610d2052408187ae06d552153d9d1963e3d4c47836c1d",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w07_indoor_classrooms_infirmary.py",
+          "promptBrief": "깎은 빗면 거울과 황동 열쇠 구멍이 달린 묵직한 고풍 보가트 실습 옷장.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-in-boggart-wardrobe"
+          }
+        },
+        {
+          "id": "wz-v2-in-butterbeer-bar",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-in-butterbeer-bar.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "edda2c1ca799eda84419967c4be41eefec2fe04c5622c2ef7ea5cd8c41528ded",
+          "fileSha256": "e5f7a3c6f18e606fccf662196313557214f435e9f9f127e3843896b238e31fe1",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w08_indoor_dorm_shops.py",
+          "promptBrief": "참나무 맥주통 탭과 거품 넘치는 버터맥주 잔들이 늘어선 호그스미드 주점 바 카운터.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-in-butterbeer-bar"
+          }
+        },
+        {
+          "id": "wz-v2-in-candy-shelves",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-in-candy-shelves.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "47f9aecfae537c8563b39418cc52480881f8190c6664a02555d9b565eb7c37b2",
+          "fileSha256": "c2b19e925b924d549cc51df01869109d350a262c86dd8b4243b9403dbbc47224",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w08_indoor_dorm_shops.py",
+          "promptBrief": "민트색 목조 장식장 가득 온갖 맛 강낭콩 젤리 병과 개구리 초콜릿 상자가 진열된 선반.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-in-candy-shelves"
+          }
+        },
+        {
+          "id": "wz-v2-in-candy-table",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-in-candy-table.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "69cadb55d8c004483801ce92107324c1d4f253d0b9f597b286e328abc9b6c640",
+          "fileSha256": "375ed0ae57242e8cc93f23de2bc90e713ac3a3591a4e28e5eb82466b8d27c737",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w08_indoor_dorm_shops.py",
+          "promptBrief": "분홍·크림 줄무늬 식탁보 위에 막대사탕 병과 케이크 상자를 풍성히 올린 중앙 매대.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-in-candy-table"
+          }
+        },
+        {
+          "id": "wz-v2-in-chalkboard-orrery",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-in-chalkboard-orrery.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "0a12c8ec9339eadc7703d1ab95f13740854056b6826abc22e0c99a5795699f4b",
+          "fileSha256": "16dc0578bd6b990aa34ca4de4a6a6b961c89d777e3babf0bab7208ead3e4517e",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w07_indoor_classrooms_infirmary.py",
+          "promptBrief": "별자리 룬 도형이 그려진 대형 흑칠판과 회전하는 황동 행성 모형 혼천의.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-in-chalkboard-orrery"
+          }
+        },
+        {
+          "id": "wz-v2-in-divination-table",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-in-divination-table.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "e5dc1e879af9fe64e505d403b51e2bed541b24624910ff54d4608a9ea66ccd11",
+          "fileSha256": "118a37feb313863d7faa3fbe12b181430baeab4add082678b43eb09d70cf9e1a",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w07_indoor_classrooms_infirmary.py",
+          "promptBrief": "금술 달린 진홍 벨벳 덮개 위로 푸른 빛 수정구슬과 찻잎 점 찻잔이 놓인 원탁.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-in-divination-table"
+          }
+        },
+        {
+          "id": "wz-v2-in-door-gothic",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-in-door-gothic.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "7dddef6d0e990619c1becfff4282dc45982f1770f1fa05c0a5fbbb1746d54722",
+          "fileSha256": "20fe77102ca15e243a74f0503727c9821fa9b202bba0822282e4e82ed738ad0e",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w06_indoor_walls_b_hall.py",
+          "promptBrief": "석조 첨두 아치 문틀 안쪽으로 참나무 문짝이 열려 방과 방을 잇는 고딕 실내 문.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-in-door-gothic"
+          }
+        },
+        {
+          "id": "wz-v2-in-floor-candy-check",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-in-floor-candy-check.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "c53e01c7f104fb95580643bb6de33e2b6298b2c13815adfda45748417d806db1",
+          "fileSha256": "8980d5e9bcf8932bcf7b901d0a50a95c34adc2db8536706772bbe3db2f84645e",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w05_indoor_floors_walls_a.py",
+          "promptBrief": "사탕 가게 분위기를 살려 주는 산뜻한 파스텔 분홍과 크림색 대리석 체크 바닥.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-in-floor-candy-check"
+          }
+        },
+        {
+          "id": "wz-v2-in-floor-carpet-crimson",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-in-floor-carpet-crimson.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "8f7a511bb8bb0e8f79f1ea4a3dac0ad3e3f0d9de95995fc72e32e057d82f90f1",
+          "fileSha256": "9549cbbc4e66758ce7f28330d06b99bdb751b5b4e93952daa205185d7c2eee36",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w05_indoor_floors_walls_a.py",
+          "promptBrief": "황금 마름모 문양을 촘촘히 수놓은 포근한 기숙사 휴게실·침실 진홍 융단.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-in-floor-carpet-crimson"
+          }
+        },
+        {
+          "id": "wz-v2-in-floor-dungeon",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-in-floor-dungeon.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "abbe03501898bb574b68b2fb9c33c20f97439be428f59919377fcadc902d772a",
+          "fileSha256": "4b04aa8f71db6d589b9ad7df380daee51be1d1986b708a6c9bdb060bb5db9e0c",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w05_indoor_floors_walls_a.py",
+          "promptBrief": "차갑고 묵직한 청회색 암석 틈새로 에메랄드 이끼 기운이 감도는 지하 교실 바닥.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-in-floor-dungeon"
+          }
+        },
+        {
+          "id": "wz-v2-in-floor-limestone",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-in-floor-limestone.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "7a9041aca9cce00a7f2cc9ccaa27fb002c5e8ea8f2bb6242aa1b0f0c2016b733",
+          "fileSha256": "c6b32c9096e195aadf5146ba951aae4c208a70af04b5b2072687e24798742e78",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w05_indoor_floors_walls_a.py",
+          "promptBrief": "대연회장과 성채 복도를 밝히는 따뜻한 크림빛 석회암 마름모·직교 판석 바닥.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-in-floor-limestone"
+          }
+        },
+        {
+          "id": "wz-v2-in-floor-oak",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-in-floor-oak.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "76d4f5da5648eb1642198ef57434e7d74624db316c8cc28b601b80028a865c73",
+          "fileSha256": "62ffe5dcbf57cd0b35f46186affcde66fb4787511a66cbf71b0b53345ba43e36",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w05_indoor_floors_walls_a.py",
+          "promptBrief": "윤기 나는 황갈색 참나무 쪽널을 엇갈려 깐 도서관·상점·주점 실내 마루.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-in-floor-oak"
+          }
+        },
+        {
+          "id": "wz-v2-in-floor-terracotta",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-in-floor-terracotta.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "100a5421284a420b6fca0d1a835f615adb9ecf9a1eee19e0af829e69aa6c9eae",
+          "fileSha256": "b702a0dc8b38c9cbd3b87144b635259782adea843354c2488528bb6845d08ce4",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w05_indoor_floors_walls_a.py",
+          "promptBrief": "흙기운과 풀잎 조각이 자연스럽게 어우러진 온실 전용 구운 점토 벽돌 바닥.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-in-floor-terracotta"
+          }
+        },
+        {
+          "id": "wz-v2-in-folding-screen",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-in-folding-screen.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "32c4d4129098559b8e56bcbcfc8af0fd5e359f67db706a8ea9d6a8eb21e29a60",
+          "fileSha256": "45524446b3eb70003a9dfc1c1eacd37dcd41a9c80a15c5aae08a9e429b9efb40",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w07_indoor_classrooms_infirmary.py",
+          "promptBrief": "환자 침상을 아늑하게 가려 주는 크림색 천과 참나무 틀의 3폭 접이식 가림막.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-in-folding-screen"
+          }
+        },
+        {
+          "id": "wz-v2-in-herb-planter",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-in-herb-planter.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "f7da129f425bba619b623b48c2ddcba628d95e94eaf31a90b0ae1dc6fc13282a",
+          "fileSha256": "0238c277b1817bb31a10605a1503722d62680d16be20bc132f07466f8f2e572b",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w07_indoor_classrooms_infirmary.py",
+          "promptBrief": "붉은 벽돌과 나무 틀 안에 푸른 약초와 빛나는 황금 열매 덩굴이 자라는 긴 화단.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-in-herb-planter"
+          }
+        },
+        {
+          "id": "wz-v2-in-infirmary-bed",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-in-infirmary-bed.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "0cd904c6c90c2b4a7f642d9e673e0e6a80e367d7c297e6b5d4de08f1062f1049",
+          "fileSha256": "42cd1f20e011ff11385ad76e2bb36f68244ed5236f075ff77a0e4c672a64fe52",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w07_indoor_classrooms_infirmary.py",
+          "promptBrief": "황동 구슬 장식 흰 철제 프레임에 빳빳한 흰 시트와 담요를 정돈한 병동 침대.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-in-infirmary-bed"
+          }
+        },
+        {
+          "id": "wz-v2-in-knight-armor",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-in-knight-armor.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "10c219ce607ff3b6a469a05a590c464afecbe0386d183ad5f6272f369d49fb9c",
+          "fileSha256": "c324d21ec611ca9c52459ae1aa14d950b669e77b03796a3f5e9db6f5013b88c2",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w06_indoor_walls_b_hall.py",
+          "promptBrief": "석조 받침대 위 진홍 깃털 투구와 미늘창을 쥔 채 복도를 지키는 은빛 판금 갑주.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-in-knight-armor"
+          }
+        },
+        {
+          "id": "wz-v2-in-library-reading",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-in-library-reading.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "e33fa5a93cd03e6a7030a38103cf21e88d366a1f8bb020ea0cefee426564a844",
+          "fileSha256": "af75d5c95cbd8ed6c6a40ed1704a72b0b7cc0583fe2075524fa26985f90b5785",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w07_indoor_classrooms_infirmary.py",
+          "promptBrief": "에메랄드 유리 갓 스탠드 불빛 아래 두꺼운 마법서와 책더미가 놓인 도서관 열람상.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-in-library-reading"
+          }
+        },
+        {
+          "id": "wz-v2-in-mirror-erised",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-in-mirror-erised.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "58913cd3977448eabe48b6a93f7da631b61fa17649c873498268c477a797bb44",
+          "fileSha256": "66795589dfcad45b7e7ce694ba8a898eb23dad7fc9d792acfd5ddedd538c39ea",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w08_indoor_dorm_shops.py",
+          "promptBrief": "고대 명문이 새겨진 화려한 황금 첨탑 테두리와 발톱 받침을 갖춘 신비한 전신 거울.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-in-mirror-erised"
+          }
+        },
+        {
+          "id": "wz-v2-in-plush-sofa",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-in-plush-sofa.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "67327a0de2773d41ae3fe9e512ecd4860b02c8189a4f5448613132396943be5e",
+          "fileSha256": "3d7d8604c089183198a6bca5cf73df7d4733339cbf5139a83d4862b5f7bb0495",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w08_indoor_dorm_shops.py",
+          "promptBrief": "벽난로 앞에 놓기 좋은 황금 쿠션과 진홍 단추 누빔 벨벳 3인용 푹신한 소파.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-in-plush-sofa"
+          }
+        },
+        {
+          "id": "wz-v2-in-steamer-trunk",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-in-steamer-trunk.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "569ba7b7ee9637e8dcc56ae9e48b0d28c203483b885b3770ad58d83913b25710",
+          "fileSha256": "0ce4222a510fb0d14e0404e5905a6ced48435ff14f725879ab8ba756dfc54eab",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w08_indoor_dorm_shops.py",
+          "promptBrief": "기숙사 목도리와 책이 삐져나온 가죽 학기 트렁크 위에 흰 올빼미 황동 새장을 얹은 짐.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-in-steamer-trunk"
+          }
+        },
+        {
+          "id": "wz-v2-in-student-desk",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-in-student-desk.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "dcde938596c50a5a591b853c6fb1166313b4a0f01d36877b043aa756e7fdb1c8",
+          "fileSha256": "3ebb8d072b9adf660d2e59e7c8e28b0f40822472235be28be79a2fec7504d6eb",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w07_indoor_classrooms_infirmary.py",
+          "promptBrief": "펼친 양피지 두루마리와 흰 깃펜, 주문서가 놓인 2인용 참나무 수업 책상과 벤치.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-in-student-desk"
+          }
+        },
+        {
+          "id": "wz-v2-in-talking-gargoyle",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-in-talking-gargoyle.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "43710a9ece104c61773755389593995475818a305101cbe2e05da4dc4a482f2b",
+          "fileSha256": "782bbab312e1d16f970175170714046dea832937feb68c83e8bceb7c61fd9a51",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w06_indoor_walls_b_hall.py",
+          "promptBrief": "암호를 말하면 길을 비켜 주는 날개 편 회백색 고딕 수호 가고일 석상.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-in-talking-gargoyle"
+          }
+        },
+        {
+          "id": "wz-v2-in-tavern-booth",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-in-tavern-booth.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "b4f06a894315837d7281517a64023313c42766a9d54dd1fdcb572fe0febcafd2",
+          "fileSha256": "26476ce7615109a082d4335f86a00b883c17ad6acff6c668da73c2688093c8d2",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w08_indoor_dorm_shops.py",
+          "promptBrief": "등받이 긴 나무 벤치 사이 참나무 식탁 위 거품 가득한 버터맥주 잔이 놓인 주점 좌석.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-in-tavern-booth"
+          }
+        },
+        {
+          "id": "wz-v2-in-trophy-case",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-in-trophy-case.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "5ddc1f9b335f9fa24ef151bcf54bd5995f6dec5dc48249dbfedc8170eae98e83",
+          "fileSha256": "d822073d6d5eeef1855dc2269bc32dca9822fb38140bbd4fab7a7cba52f52836",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w06_indoor_walls_b_hall.py",
+          "promptBrief": "역대 퀴디치 우승컵과 기숙사 상패, 메달이 반짝이는 참나무 유리 진열장.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-in-trophy-case"
+          }
+        },
+        {
+          "id": "wz-v2-in-wall-castle-arch",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-in-wall-castle-arch.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "67c757cab234470cd70e5cf1b7b41adb4d57e108d94fef93ac521d597a484ea1",
+          "fileSha256": "6e77c7b4317a75dc242275e194e7190b086cef965f7c5b9939afb65806d7965e",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w05_indoor_floors_walls_a.py",
+          "promptBrief": "푸른 밤하늘이 비치는 고딕 스테인드글라스 창과 조각 석회암 성채 실내 벽면.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-in-wall-castle-arch"
+          }
+        },
+        {
+          "id": "wz-v2-in-wall-dungeon",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-in-wall-dungeon.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "c18fdf74737382cc4baa9ed2626973bb246542f1b6eebcb492f31d81018590ee",
+          "fileSha256": "49a3167f08a596ff87298b7c4f54d2c9e03d1fabfbb683d62b7f69d73f06cf31",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w06_indoor_walls_b_hall.py",
+          "promptBrief": "거친 어두운 석벽에 에메랄드빛 마법 불꽃 촛대가 걸린 지하 교실 벽면.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-in-wall-dungeon"
+          }
+        },
+        {
+          "id": "wz-v2-in-wall-greenhouse",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-in-wall-greenhouse.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "1ad15767d8126682dad1871bdc288c21e65eb2150c95e1feff8b1ddbdc5c9a79",
+          "fileSha256": "9e95487bba92689c5d659b2de36b16f344bc9b6d0082d5ab86ffd523d1b00f17",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w06_indoor_walls_b_hall.py",
+          "promptBrief": "붉은 벽돌 하단 위로 연철 유리창 너머 푸른 덩굴이 우거진 온실 실내 벽면.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-in-wall-greenhouse"
+          }
+        },
+        {
+          "id": "wz-v2-in-wall-portrait",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-in-wall-portrait.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "bce53253386db00cf909fba3af17623612e2c059963d668611be7e168faffe20",
+          "fileSha256": "cf39dd0ab19dd7cfcfa8da15fd69502155df547fa02593c4676bfbbceadf81bf",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w05_indoor_floors_walls_a.py",
+          "promptBrief": "참나무 허리판 위로 금테 액자 속 마법사 초상화가 걸린 기숙사·도서관 벽면.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-in-wall-portrait"
+          }
+        },
+        {
+          "id": "wz-v2-in-wall-sweetshop",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-in-wall-sweetshop.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "3a0ccddcd946c3dec9224f4342b3d801a29cb50b58eeba60ee32e296afed9cd1",
+          "fileSha256": "bc941057d4b9ccfafc67757adcdd5b6f2cc55009f8c5dfda927a38984713aa44",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w06_indoor_walls_b_hall.py",
+          "promptBrief": "민트색 세로 줄무늬 벽지와 분홍·금테 몰딩으로 꾸민 화사한 마법 과자점 벽면.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-in-wall-sweetshop"
+          }
+        },
+        {
+          "id": "wz-v2-in-wizard-chess",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-in-wizard-chess.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "b7a70df4fddf5fd7735ac404a57280244d0871e068e4afa87e7750b4e2c67879",
+          "fileSha256": "89a842356487509f6a3dce3c024c3914300b5c4230d8d4a67c0cc652091c61c5",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w08_indoor_dorm_shops.py",
+          "promptBrief": "대리석 체스판 위에서 홍·백 기사 말들이 살아 움직이는 호두나무 게임 탁자.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-in-wizard-chess"
+          }
+        },
+        {
+          "id": "wz-v2-nat-forbidden-pine",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-nat-forbidden-pine.png",
+          "width": 48,
+          "height": 64,
+          "pixelSha256": "03b8209ebbcc0bd7f3d161d67a4fcc04c2c770e60b5421719aa7339cd2effa83",
+          "fileSha256": "bf9d6ddd117a754114b6626bf826d7f021c8ed0153a2f338ff22880eff2dfed1",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w04_terrain_nature.py",
+          "promptBrief": "짙푸른 침엽 층과 이끼 낀 뿌리 옆 발광 버섯이 자라는 금지된 숲 거목.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-nat-forbidden-pine"
+          }
+        },
+        {
+          "id": "wz-v2-nat-pumpkin-patch",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-nat-pumpkin-patch.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "0a5084f54f395c12c06dd84770f2d366b1737249301e9f75e5a5f997a50472ae",
+          "fileSha256": "03bf6569c0ee8a488a46b92f4dd9c0aa4de56332c7272a033b1465f57d61df44",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w04_terrain_nature.py",
+          "promptBrief": "탐스럽게 익은 주황색 대왕 호박들과 푸른 덩굴 잎이 어우러진 텃밭 소품.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-nat-pumpkin-patch"
+          }
+        },
+        {
+          "id": "wz-v2-nat-whomping-willow",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-nat-whomping-willow.png",
+          "width": 64,
+          "height": 64,
+          "pixelSha256": "89901c2e958a426b47d08066f0d7b8cbe4609974630f0cb0d2dc53d81852b78e",
+          "fileSha256": "572756028389c6b306a52e2061b7e7018f383e5ebf0f7465c14b1fd6e26a2640",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w04_terrain_nature.py",
+          "promptBrief": "굵고 옹이 진 고목 줄기와 묵직하게 늘어진 가지가 위압감을 주는 마법 버드나무.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-nat-whomping-willow"
+          }
+        },
+        {
+          "id": "wz-v2-prop-courtyard-fountain",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-prop-courtyard-fountain.png",
+          "width": 64,
+          "height": 64,
+          "pixelSha256": "dec373e71191dc25144c359930d86928cc09776d8be6b7dd8acc2eefc29b7d6f",
+          "fileSha256": "635dac12c21a5afb6b763f8f654266780d18c0f66de5ca8c8c77d10cf1d89099",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w03_quidditch_courtyard_props.py",
+          "promptBrief": "팔각 석회암 수반 한가운데 날개 편 석상에서 맑은 물줄기가 솟는 성채 안뜰 분수.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-prop-courtyard-fountain"
+          }
+        },
+        {
+          "id": "wz-v2-prop-magic-boat",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-prop-magic-boat.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "1556ee8de922b28197cc23b192ff85b84339c45f6dbbb0f2614f21c2b7034242",
+          "fileSha256": "67d26cc977d3ca160220afc9670085690699435849c51fb557fee87f1c5b08c6",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w02_hogsmeade_forest_blds.py",
+          "promptBrief": "뱃머리 연철 등불이 은은히 빛나는 신입생 도하용 참나무 마법 나룻배.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-prop-magic-boat"
+          }
+        },
+        {
+          "id": "wz-v2-prop-magic-streetlamp",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-prop-magic-streetlamp.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "5be5cb8cd0dc138bef28633407f8e3c06dfbfecb31d313582d10add91b259195",
+          "fileSha256": "9fd4f7c36a3fa414205a04a0c6aeb0d43d65e1184ade46a6a3e6a2d1c70e67a8",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w03_quidditch_courtyard_props.py",
+          "promptBrief": "따뜻한 황금 등불과 나무 방향 표지판 위에 흰 부엉이가 앉아 있는 연철 가로등.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-prop-magic-streetlamp"
+          }
+        },
+        {
+          "id": "wz-v2-prop-thestral-carriage",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-prop-thestral-carriage.png",
+          "width": 80,
+          "height": 48,
+          "pixelSha256": "f16816f1e1468ba394eab5c8ea1d91b2a0a0fcf552980183c7d3d65b51594b81",
+          "fileSha256": "ea24f5478db85951a33c3ba098a4d1c62edf88972144ce2aec95d0ac525e47cd",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w02_hogsmeade_forest_blds.py",
+          "promptBrief": "진홍 벨벳 좌석과 금테 큰 바퀴, 따뜻한 황동 초롱을 단 고풍스러운 검은 마차.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-prop-thestral-carriage"
+          }
+        },
+        {
+          "id": "wz-v2-prop-viaduct-bridge",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-prop-viaduct-bridge.png",
+          "width": 64,
+          "height": 48,
+          "pixelSha256": "e6b5ab2d3436be9e0ab7110ba13bc9b93e5f1c66eefc814c3a561a26f5ef457c",
+          "fileSha256": "ef4b3cb476452ed6fad4cedbe22c500e89e83395882f7ff93fc13174c3aa7eb7",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w01_castle_architecture.py",
+          "promptBrief": "이끼 낀 아치 교각과 석조 난간 사이로 판석 길이 이어지는 호수·해자 석교.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-prop-viaduct-bridge"
+          }
+        },
+        {
+          "id": "wz-v2-qd-goal-hoops",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-qd-goal-hoops.png",
+          "width": 80,
+          "height": 64,
+          "pixelSha256": "448ff9e187c2248abd458ff3b6de4a0e56b219a6b82d2a8d60214bcd9bc5b764",
+          "fileSha256": "2a194c1d83276dd1948f6772c2bba8beedb0965c8daff83c4ec9b5aca1e00a10",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w03_quidditch_courtyard_props.py",
+          "promptBrief": "석조 받침대 위로 높이가 다른 세 개의 황금 원형 링이 솟은 퀴디치 득점 골대.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-qd-goal-hoops"
+          }
+        },
+        {
+          "id": "wz-v2-qd-tower-amber",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-qd-tower-amber.png",
+          "width": 48,
+          "height": 96,
+          "pixelSha256": "cda299c0256fd2b1ec70305b0738c497339207e321ed54246e8d893f172b4a28",
+          "fileSha256": "db956a1e34502f495121157546d1c6427ff06dfc7208e308e41c59ea4977776e",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w03_quidditch_courtyard_props.py",
+          "promptBrief": "따뜻한 황금빛과 흑갈색 배너로 치장한 퀴디치 경기장 기숙사 응원 관람탑.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-qd-tower-amber"
+          }
+        },
+        {
+          "id": "wz-v2-qd-tower-cobalt",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-qd-tower-cobalt.png",
+          "width": 48,
+          "height": 96,
+          "pixelSha256": "7283cce9ee87867c44e751b8ff46039768c4470a5f2767db5049b537adf20180",
+          "fileSha256": "31d5b2f7accd6a9c15cd141af6507b270de1e016cc5bec35b927f54f115198a7",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w03_quidditch_courtyard_props.py",
+          "promptBrief": "푸른 코발트와 청동 깃발이 펄럭이는 퀴디치 경기장 기숙사 응원 관람탑.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-qd-tower-cobalt"
+          }
+        },
+        {
+          "id": "wz-v2-qd-tower-crimson",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-qd-tower-crimson.png",
+          "width": 48,
+          "height": 96,
+          "pixelSha256": "a8d5fe3abfb5e5653445d4110e03e97881243d0929abc9d6e43bfa11d7d27981",
+          "fileSha256": "c7d0397e5e96edebe6e3d1efbf269f2c0ff3133f592cc0d1e24a2f9c26f7b5e4",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w03_quidditch_courtyard_props.py",
+          "promptBrief": "진홍과 황금 줄무늬 천막을 두른 높은 퀴디치 경기장 목조·석조 응원 관람탑.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-qd-tower-crimson"
+          }
+        },
+        {
+          "id": "wz-v2-qd-tower-emerald",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-qd-tower-emerald.png",
+          "width": 48,
+          "height": 96,
+          "pixelSha256": "69205894a40bf9ced543aef3879d08a4cb58015b2b882a1541dc67435ce56ebd",
+          "fileSha256": "d6b606e9d048c336d2a8dc0348d29df6a84e23d2d9c5327da07eac33893bbcdf",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w03_quidditch_courtyard_props.py",
+          "promptBrief": "에메랄드와 은빛 휘장을 두른 퀴디치 경기장 기숙사 응원 관람탑.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-qd-tower-emerald"
+          }
+        },
+        {
+          "id": "wz-v2-qd-trunk-rack",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-qd-trunk-rack.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "b263c13f52b8b6a24bb5d41b695e06e4bc624a759c9b8f371c63ecb6d2908b58",
+          "fileSha256": "fbbe2646c84f9997a6b83c5eb5e902ac37edeb22fb2a8ea5a7ce33b3dea0fa71",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w03_quidditch_courtyard_props.py",
+          "promptBrief": "가죽 벨트로 묶인 퀴디치 공 궤짝과 윤기 나는 비행 빗자루 네 자루 거치대.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-qd-trunk-rack"
+          }
+        },
+        {
+          "id": "wz-v2-ter-black-lake",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-ter-black-lake.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "6492846d165ea3e82a675e325914c7ef41d54b1f923f458a605af79ef138ef75",
+          "fileSha256": "2ab2ae21559eb2f59a3ebcd305a0b91ba0ebf551e53b0e840b8b20241397780a",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w04_terrain_nature.py",
+          "promptBrief": "깊고 푸른 심연 위로 은은한 청록빛 잔물결이 일렁이는 검은 호수 수면.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-ter-black-lake"
+          }
+        },
+        {
+          "id": "wz-v2-ter-castle-courtyard",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-ter-castle-courtyard.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "8fd0a77d8d594d40fd2fc1ac62acb735f046a761c567fd589cde6c89b96deda1",
+          "fileSha256": "55d53fe8b0397e924dddd9d86558379c0cd88c3212229d1da71edea6472c5175",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w04_terrain_nature.py",
+          "promptBrief": "모서리에 살짝 이끼가 낀 따뜻한 황백색 석회암 안뜰 판석 길 바닥.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-ter-castle-courtyard"
+          }
+        },
+        {
+          "id": "wz-v2-ter-highland-grass",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-ter-highland-grass.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "ef401a61564e4c1246f7acdc3fdeded8181a7afaa752aedc42a88b7a74bad4eb",
+          "fileSha256": "539d2fc029748ca20dcdf7369191cc533be709e0fb0128935321e16f6329f0c2",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w04_terrain_nature.py",
+          "promptBrief": "고원 이끼와 잔풀, 작은 야생화가 자연스럽게 섞인 성채 바깥 초원 바닥.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-ter-highland-grass"
+          }
+        },
+        {
+          "id": "wz-v2-ter-quidditch-turf",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-ter-quidditch-turf.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "a11c0ad3f6019627d726d9c5953968844b2a3b21e5ac0b1113b4eff0700d6c35",
+          "fileSha256": "341306693de6452993a02237adaf5b261acdea60480cbf5cf6fd5e33631ae807",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w04_terrain_nature.py",
+          "promptBrief": "선명하게 깎은 초록 경기장 잔디 위로 흰 석회 경기선이 그어진 구장 바닥.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-ter-quidditch-turf"
+          }
+        },
+        {
+          "id": "wz-v2-ter-snow-cobble",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-ter-snow-cobble.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "88fef7dc78acc120da6571d23b588196359a9f3e35f564499df209d4c76c11a1",
+          "fileSha256": "40c660c7a27d66993c0a086bf5f965faefd5c0503aadb400b48aaf1654593012",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w04_terrain_nature.py",
+          "promptBrief": "틈새마다 하얀 눈이 소복하게 내려앉은 호그스미드 마을 조약돌 포석 길.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-ter-snow-cobble"
+          }
+        },
+        {
+          "id": "wz-v2-wall-cloister-h",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-wall-cloister-h.png",
+          "width": 64,
+          "height": 48,
+          "pixelSha256": "b734ac3dcf98c02554024814f163c46339a8f73d1a3772f3c413e4af20075ddc",
+          "fileSha256": "e0f5b8d3237aa1213a0b5fcd8c8e52e0355aa90e36571533af37663c91868f1d",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w01_castle_architecture.py",
+          "promptBrief": "트레이서리 아치 창과 슬레이트 지붕을 얹은 석회암 성채 가로 회랑 담장.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-wall-cloister-h"
+          }
+        },
+        {
+          "id": "wz-v2-wall-cloister-v",
+          "png": "tiledata/wizarding-ogv2-v2/pieces/wz-v2-wall-cloister-v.png",
+          "width": 32,
+          "height": 64,
+          "pixelSha256": "e8c81cecf05eae742731d4d10b2baa491f6c677d4615dd6a2a51e8f28746a250",
+          "fileSha256": "ac3e8b054a81822f84838238e4c65b475c49c054c188117b124607cde447c522",
+          "generatorScript": "scripts/content/ogv2-wizarding-v2/w01_castle_architecture.py",
+          "promptBrief": "남북으로 이어지는 슬레이트 용마루와 석회암 부벽 성채 세로 회랑 담장.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v2",
+            "assetId": "tex_wizarding-ogv2-v2",
+            "sheetBlob": "0970c0ccddaca0770ecab54afc6f32fc9c850752ac01756a4ff99a073aa19fa6",
+            "kitId": "wz-v2-wall-cloister-v"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wizarding-ogv2-v3",
+      "spec": "tiledata/wizarding-ogv2-v3/spec.json",
+      "palette": "../../harness/object-gen-v2/palettes/fable-city.json",
+      "model": "gemini-4-carbon (thought_level: medium)",
+      "count": 15,
+      "items": [
+        {
+          "id": "wz-v3-in-floor-carpet-burgundy",
+          "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-in-floor-carpet-burgundy.png",
+          "width": 64,
+          "height": 64,
+          "pixelSha256": "673481fd5a38fbaa5d492d7d65e87e43cbeab6a0674fd4bd30ce6a14915fb4bd",
+          "fileSha256": "b94dc221d8adcefccc037147d07e910c8b542381dfa2c6d8638a6ae49af8e8fb",
+          "generatorScript": "scripts/content/ogv2-wizarding-v3/f03_indoor_floors_castle.py",
+          "promptBrief": "은은한 능직 마름모 결과 깊은 버건디 색감으로 침대·소파를 살려주는 양탄자.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v3",
+            "assetId": "tex_wizarding-ogv2-v3",
+            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "kitId": "wz-v3-in-floor-carpet-burgundy"
+          }
+        },
+        {
+          "id": "wz-v3-in-floor-dungeon-slate",
+          "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-in-floor-dungeon-slate.png",
+          "width": 64,
+          "height": 64,
+          "pixelSha256": "2db1808f546c9c4463c994596e409e57f392a04d3d88831a2d47590401ff93e7",
+          "fileSha256": "de011c8f13d50b716c34f5b93653cba92f49883d1984e1cdd1c7fd56b322826e",
+          "generatorScript": "scripts/content/ogv2-wizarding-v3/f03_indoor_floors_castle.py",
+          "promptBrief": "차분한 청록·남회색 석판이 넓게 맞물린 지하 연금술 연구실 점판암 바닥.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v3",
+            "assetId": "tex_wizarding-ogv2-v3",
+            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "kitId": "wz-v3-in-floor-dungeon-slate"
+          }
+        },
+        {
+          "id": "wz-v3-in-floor-flagstone",
+          "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-in-floor-flagstone.png",
+          "width": 64,
+          "height": 64,
+          "pixelSha256": "fa51e829e36d34370cc30ee6361ff64f9f126845d28ad281e28b61cd047e7b54",
+          "fileSha256": "20fd3626069ba204b01fdcb5da910ba955eb0ae98c924f00dceb3c24b56b664b",
+          "generatorScript": "scripts/content/ogv2-wizarding-v3/f03_indoor_floors_castle.py",
+          "promptBrief": "가구를 해치지 않는 은은한 줄눈의 4×4(64px) 엇갈림 회백색 석회암 바닥.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v3",
+            "assetId": "tex_wizarding-ogv2-v3",
+            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "kitId": "wz-v3-in-floor-flagstone"
+          }
+        },
+        {
+          "id": "wz-v3-in-floor-greenhouse-loam",
+          "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-in-floor-greenhouse-loam.png",
+          "width": 64,
+          "height": 64,
+          "pixelSha256": "1ea8ef0f271e74bf8e4ea8281ed358b4000d7ada7f8bd6b4446c7ef24afbbd76",
+          "fileSha256": "2432761d3e8ec69305cb7578ee9ca7b02fc5305fe280d587f05f9b74c13a33a8",
+          "generatorScript": "scripts/content/ogv2-wizarding-v3/f04_indoor_floors_shops.py",
+          "promptBrief": "다진 온실 흙 위로 둥근 테라코타 디딤돌과 이끼가 자연스럽게 놓인 바닥.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v3",
+            "assetId": "tex_wizarding-ogv2-v3",
+            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "kitId": "wz-v3-in-floor-greenhouse-loam"
+          }
+        },
+        {
+          "id": "wz-v3-in-floor-infirmary-marble",
+          "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-in-floor-infirmary-marble.png",
+          "width": 64,
+          "height": 64,
+          "pixelSha256": "5ad8c1b0e527e37a1a0ae8de61af46faea62d5c4fbf3d588f51462b99fe28a7b",
+          "fileSha256": "031030bfb85fad95431a72f327f4e714a1b49e71c07a8695f820dd054189d311",
+          "generatorScript": "scripts/content/ogv2-wizarding-v3/f04_indoor_floors_shops.py",
+          "promptBrief": "은은한 광물 결이 흐르는 청결하고 차분한 병동 연마 대리석 슬래브 바닥.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v3",
+            "assetId": "tex_wizarding-ogv2-v3",
+            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "kitId": "wz-v3-in-floor-infirmary-marble"
+          }
+        },
+        {
+          "id": "wz-v3-in-floor-oak-wide",
+          "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-in-floor-oak-wide.png",
+          "width": 64,
+          "height": 64,
+          "pixelSha256": "4ab135efc4cf33e102793f835a61be14c46e8b4f34ed3e5e9da728763978d77f",
+          "fileSha256": "0fc9139014e5fbdc0eb92256d3b8a2be0fe28ecbd0d33a6fe6560c32e47f7027",
+          "generatorScript": "scripts/content/ogv2-wizarding-v3/f03_indoor_floors_castle.py",
+          "promptBrief": "검은 테두리 없이 따뜻한 꿀빛 나무결이 길게 흐르는 4×4(64px) 참나무 마루.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v3",
+            "assetId": "tex_wizarding-ogv2-v3",
+            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "kitId": "wz-v3-in-floor-oak-wide"
+          }
+        },
+        {
+          "id": "wz-v3-in-floor-sweet-terrazzo",
+          "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-in-floor-sweet-terrazzo.png",
+          "width": 64,
+          "height": 64,
+          "pixelSha256": "762d80a1a3ea473de2d570e6ded3b5976e3c176d6dd4897b06b78bfeb12f76fa",
+          "fileSha256": "90fdb1c1f2fe3285515cff7a9fa74bb1aa5ad8725c991d6e019bbb4709ef7779",
+          "generatorScript": "scripts/content/ogv2-wizarding-v3/f04_indoor_floors_shops.py",
+          "promptBrief": "부드러운 크림과 연분홍 대각선 타일이 잔잔하게 이어지는 과자점 바닥.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v3",
+            "assetId": "tex_wizarding-ogv2-v3",
+            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "kitId": "wz-v3-in-floor-sweet-terrazzo"
+          }
+        },
+        {
+          "id": "wz-v3-in-floor-walnut-herringbone",
+          "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-in-floor-walnut-herringbone.png",
+          "width": 64,
+          "height": 64,
+          "pixelSha256": "46ab0fa456ac27a960e9cd09d8440948e59b481f234dfc22995ffa753a5d65e6",
+          "fileSha256": "2f86cf7e8e60bf16555314a9ed4b597746ae5c993c57c92bc5056116749d672f",
+          "generatorScript": "scripts/content/ogv2-wizarding-v3/f04_indoor_floors_shops.py",
+          "promptBrief": "황동 기구와 마도서가 돋보이는 중후한 짙은 호두나무 헤링본 마루.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v3",
+            "assetId": "tex_wizarding-ogv2-v3",
+            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "kitId": "wz-v3-in-floor-walnut-herringbone"
+          }
+        },
+        {
+          "id": "wz-v3-ter-black-lake",
+          "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-ter-black-lake.png",
+          "width": 64,
+          "height": 64,
+          "pixelSha256": "1f400fd8c89b72bb4274f85734ae819aa0d7f136eff286d1de5d6d939aaba905",
+          "fileSha256": "cf7564ade91ef5ab07a6bbc3eda78fd4b4bb3e19b857d8cbef48508072d59a3a",
+          "generatorScript": "scripts/content/ogv2-wizarding-v3/build_autotiles_v3.py",
+          "promptBrief": "고딕 보트하우스와 나룻배 등불이 선명히 비치는 4×4(64px) 깊은 남색 호수 수면.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v3",
+            "assetId": "tex_wizarding-ogv2-v3",
+            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "kitId": "wz-v3-ter-black-lake"
+          }
+        },
+        {
+          "id": "wz-v3-ter-flagstone-road",
+          "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-ter-flagstone-road.png",
+          "width": 64,
+          "height": 64,
+          "pixelSha256": "2f3c8d8d26be1010b7fac581de64c637ed062a6b37afe0ec88f77b31d5169020",
+          "fileSha256": "9220e7f85fd55eb6beb729ad5e652dbb05361fcdcdf073278abc292c9ca48778",
+          "generatorScript": "scripts/content/ogv2-wizarding-v3/build_autotiles_v3.py",
+          "promptBrief": "16px 격자를 가로질러 넓게 엇갈린 저대비 고성 석회암 판석 포장.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v3",
+            "assetId": "tex_wizarding-ogv2-v3",
+            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "kitId": "wz-v3-ter-flagstone-road"
+          }
+        },
+        {
+          "id": "wz-v3-ter-forest-dirt",
+          "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-ter-forest-dirt.png",
+          "width": 64,
+          "height": 64,
+          "pixelSha256": "018cd48a49af6e3f38d9f915c5eb050cb8b414b547428d43f416764f59cad7e0",
+          "fileSha256": "83cbe35787b7acd6aca8c48c889813d68d6b109e245e6c03e468cd2fe9cb1d51",
+          "generatorScript": "scripts/content/ogv2-wizarding-v3/build_autotiles_v3.py",
+          "promptBrief": "전나무 숲 가장자리로 이어지는 4×4(64px) 촉촉한 갈색 산길 흙바닥.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v3",
+            "assetId": "tex_wizarding-ogv2-v3",
+            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "kitId": "wz-v3-ter-forest-dirt"
+          }
+        },
+        {
+          "id": "wz-v3-ter-highland-grass",
+          "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-ter-highland-grass.png",
+          "width": 64,
+          "height": 64,
+          "pixelSha256": "4e14bd70dcbc9c122f3b16a7d3d1de34a55de6a3adc33eec673319255f19d25e",
+          "fileSha256": "32e823cc76ff03369eb05b39c409248483e0da18807e8a159a078a35be67026d",
+          "generatorScript": "scripts/content/ogv2-wizarding-v3/build_autotiles_v3.py",
+          "promptBrief": "4×4(64px) 주기로 부드럽게 이어지는 저대비 스코틀랜드 고원 잔디 바탕.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v3",
+            "assetId": "tex_wizarding-ogv2-v3",
+            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "kitId": "wz-v3-ter-highland-grass"
+          }
+        },
+        {
+          "id": "wz-v3-ter-quidditch-turf",
+          "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-ter-quidditch-turf.png",
+          "width": 64,
+          "height": 64,
+          "pixelSha256": "6830cab53d4fa46c6b49168a03082909afa17e3d5c5a650942afd418a2abb0b1",
+          "fileSha256": "f0af8b81c3d51dcc017c0a3e7c10c1c9c3fd728feec02f069a72d4bada471e60",
+          "generatorScript": "scripts/content/ogv2-wizarding-v3/build_autotiles_v3.py",
+          "promptBrief": "넓은 2칸 폭 줄깎기 명암으로 정돈된 차분한 야외 퀴디치 구장 잔디.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v3",
+            "assetId": "tex_wizarding-ogv2-v3",
+            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "kitId": "wz-v3-ter-quidditch-turf"
+          }
+        },
+        {
+          "id": "wz-v3-ter-snow-cobble",
+          "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-ter-snow-cobble.png",
+          "width": 64,
+          "height": 64,
+          "pixelSha256": "161c165b260d332edf078d516ca9e459ef60ad061ffe4b55112afa37ac53f677",
+          "fileSha256": "8f5736d4aac8e97259bf556a05afbc8c41218478563f72a7edc129ac5c8f0ea0",
+          "generatorScript": "scripts/content/ogv2-wizarding-v3/build_autotiles_v3.py",
+          "promptBrief": "서리 낀 틈새와 따뜻한 회갈색 조약돌이 4×4(64px) 주기로 맞물린 마을 거리.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v3",
+            "assetId": "tex_wizarding-ogv2-v3",
+            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "kitId": "wz-v3-ter-snow-cobble"
+          }
+        },
+        {
+          "id": "wz-v3-ter-snowfield",
+          "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-ter-snowfield.png",
+          "width": 64,
+          "height": 64,
+          "pixelSha256": "3b6638e35958c7c94b9cccc860139666ec2894d88a2b349862bf0833360d69ed",
+          "fileSha256": "c5986ef7cc714f69879e5e0e95de418e0288050998fe7da823ed89bb28646222",
+          "generatorScript": "scripts/content/ogv2-wizarding-v3/build_autotiles_v3.py",
+          "promptBrief": "눈 덮인 상점 지붕과 조화롭게 어우러지는 4×4(64px) 차분한 겨울 눈밭 바탕.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v3",
+            "assetId": "tex_wizarding-ogv2-v3",
+            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "kitId": "wz-v3-ter-snowfield"
           }
         }
       ]

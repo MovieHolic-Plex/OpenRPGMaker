@@ -64,7 +64,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      # tiledata/(593MB, 작업용 PNG/픽셀 시트)는 fast(워커 컴파일·타입체크·캐릭터 하네스·앱 빌드)에서 쓰지 않는다.
+      # fast(워커 컴파일·타입체크·캐릭터 하네스 verify.py·앱 빌드)에 필요한 파일만 받는다(48,453파일·1.81GB → 7,343파일·250MB).
+      # - public/assets/** 는 src 가 정적 import 하는 JSON 9개와 charset-actor verify.py 가 읽는 걷기 시트·라이선스만 포함.
+      # - test/·openwiki/·docs/·tiledata/·harness-data(2파일 제외)·assets(bgm-release-v1.json 제외)·대형 스크립트 폴더는 미사용.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
@@ -73,10 +75,46 @@ jobs:
           sparse-checkout: |
             /*
             !tiledata/**
+            !harness-data/**
+            !public/**
+            !assets/**
+            !report-assets/**
+            !verify-shots/**
+            !examples/**
+            !showcase/**
+            !openwiki/**
+            !docs/**
+            !test/**
+            !evals/**
+            !scripts/content/**
+            !scripts/qa/**
+            !scripts/asset-gen/**
+            !scripts/css-winners/**
+            !scripts/experiments/**
+            !*.png
+            !*.gif
+            !*.mp3
+            !*.ogg
+            !*.wav
+            !*.webp
+            !*.jpg
+            !*.jpeg
+            harness-data/game-concepts/seed.json
+            harness-data/charset-actor/*.json
+            harness-data/charset-actor/lawn16.png
+            assets/bgm-release-v1.json
+            public/**/*.json
+            !public/assets/region-references/**
+            public/assets/ATTRIBUTION.md
+            public/assets/easyrpg/AUTHORS.md
+            public/assets/easyrpg/COPYING
+            public/assets/easyrpg/charset/*.png
+            public/assets/scarloxy/*.png
+            public/assets/farming/animals/*.png
+            public/assets/generated/charsets/Monster*.png
 
+      # build-ai-worker.ts 는 순수 Node+esbuild ESM 번들이라 Bun 설치가 불필요하다(2026-11-28 @earendil-works/pi-ai 전환).
       - uses: ./.github/actions/linux-ci
-        with:
-          bun-version: '1.4.2' # 데스크톱 릴리스와 같은 컴파일러
 
       # 증분 타입체크 기록(tsbuildinfo)을 main 판에서 받는다 (2026-11-25 dev-bottlenecks).
       # 호스티드 러너는 매번 빈 디스크라 `--incremental` 이 늘 처음부터 돈다(타입체크 p50 76초·스토어 중계 72초, 임계 경로).
@@ -98,6 +136,8 @@ jobs:
       - name: 워커 컴파일 · 타입체크 · 앱 빌드 · 캐릭터 하네스 (병렬)
         env:
           NODE_OPTIONS: --max-old-space-size=8192
+          # fast 잡은 번들 컴파일 성공 여부만 확인하고 dist/ 를 폐기하므로 public/ 복사를 건너뛴다.
+          OPRN_SKIP_PUBLIC_COPY: "1"
         run: |
           set -euo pipefail
           charset() {
@@ -161,9 +201,8 @@ jobs:
       matrix:
         shard: [1, 2]
     steps:
-      # 그림·소리(png 1.09GB·mp3·ogg·wav·gif, 트리 2.25GB 의 절반)는 받지 않는다 (2026-11-26 dev-bottlenecks-r2).
-      # parity 는 src 의 코드와 JSON 만 import 한다(src 에 png·소리 import 0, glob 0). png 는 압축이 안 돼 받는 바이트의 대부분이다.
-      # 1회차 #5150 은 json 위주 폴더(압축 잘 됨)를 빼서 차이가 없었다.
+      # parity 는 test/parity + src 코드·JSON 만 import 한다(test/parity 내 파일 읽기 0).
+      # 그림·소리·대형 데이터 폴더(tiledata·harness-data·public/assets/region-references 407MB 등)를 빼 체크아웃을 줄인다.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
@@ -171,11 +210,33 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /*
+            !tiledata/**
+            !harness-data/**
+            !public/**
+            !assets/**
+            !report-assets/**
+            !verify-shots/**
+            !examples/**
+            !showcase/**
+            !openwiki/**
+            !docs/**
+            !scripts/content/**
+            !scripts/qa/**
+            !scripts/asset-gen/**
+            !scripts/css-winners/**
+            !scripts/experiments/**
             !*.png
             !*.gif
             !*.mp3
             !*.ogg
             !*.wav
+            !*.webp
+            !*.jpg
+            !*.jpeg
+            harness-data/game-concepts/seed.json
+            assets/bgm-release-v1.json
+            public/**/*.json
+            !public/assets/region-references/**
 
       - uses: ./.github/actions/linux-ci
 
@@ -194,7 +255,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      # tiledata/(593MB) 중 jp-city/pins.json 한 파일만 쓰므로 나머지는 받지 않는다.
+      # fast-static 은 정적·JSON 검사만 돈다(48,454파일·1.81GB → 15,342파일·388MB).
+      # - check:runtime-assets 는 OPRN_RUNTIME_ASSETS_GIT_TREE=1 로 git HEAD 트리의 public/ 목록을 검사하므로 public/ 미디어가 불필요하다.
+      # - openwiki-index.mjs 는 git ls-files 로 추적 경로를 대조한다.
+      # - tiledata/jp-city/pins.json · harness-data/game-concepts/seed.json · assets/bgm-release-v1.json · src 정적 import JSON 9개만 유지.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 2   # jp_city 핀 검사가 HEAD~1 의 pins.json 과 비교한다
@@ -204,7 +268,26 @@ jobs:
           sparse-checkout: |
             /*
             !tiledata/**
+            !harness-data/**
+            !public/**
+            !assets/**
+            !report-assets/**
+            !verify-shots/**
+            !examples/**
+            !showcase/**
+            !*.png
+            !*.gif
+            !*.mp3
+            !*.ogg
+            !*.wav
+            !*.webp
+            !*.jpg
+            !*.jpeg
             tiledata/jp-city/pins.json
+            harness-data/game-concepts/seed.json
+            assets/bgm-release-v1.json
+            public/**/*.json
+            !public/assets/region-references/**
 
       - uses: ./.github/actions/linux-ci
 
@@ -283,6 +366,8 @@ jobs:
       - name: 런타임 에셋 · 구운 타일셋 요약·새 타일셋 보기 · CSS 래칫 · openwiki 색인 (병렬)
         env:
           NODE_OPTIONS: --max-old-space-size=6144
+          # sparse-checkout 으로 public/ 미디어가 작업 트리에 없으므로 HEAD 의 git 트리로 실존을 검사한다.
+          OPRN_RUNTIME_ASSETS_GIT_TREE: "1"
         run: |
           set -euo pipefail
           # 독립적인 정적 검사들을 4코어 VM 에서 동시에 실행한다.

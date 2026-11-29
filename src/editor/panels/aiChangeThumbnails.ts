@@ -6,7 +6,7 @@ import { renderRegionSnapshot } from "@/editor/regionSnapshot";
 import type { Project } from "@/project/types";
 import { el } from "@/util/dom";
 import { recordCollectionOf, type ChangeItem } from "./aiChangeSummaryCard";
-import { eventCharsetGraphic, walkingCharset, withoutPlaceholder } from "./aiCreationCards";
+import { resolvedEventCharset, walkingCharset, withoutPlaceholder } from "./aiCreationCards";
 
 const THUMB = 32;
 const MAP_THUMB_WIDTH = 56;
@@ -30,9 +30,9 @@ export function changeItemThumbnail(project: Project, item: ChangeItem): HTMLEle
     const map = item.mapId ? project.maps[item.mapId] : undefined;
     const event = map?.events.find((entry) => entry.id === item.id);
     if (!map || !event) return null;
-    const graphic = eventCharsetGraphic(event);
-    if (graphic?.sprite?.id) {
-      const walk = walkingCharset(project, graphic.sprite.id, 0, THUMB, "ai-change-thumb-walk");
+    const chip = resolvedEventCharset(project, event);
+    if (chip) {
+      const walk = walkingCharset(project, chip.resourceId, chip.characterIndex, THUMB, "ai-change-thumb-walk");
       if (walk) return walk;
     }
     const x = Math.max(0, event.x - EVENT_CROP_RADIUS);

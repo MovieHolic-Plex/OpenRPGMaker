@@ -15,6 +15,7 @@
 // 제안 칩은 범용 문장 4개(맵 연결·이벤트 흐름…)가 아니라 **지금 보는 탭과 선택 레코드**로
 // 만든다. DB 창 안에서 맵 동선을 물어볼 사람은 없다.
 
+import { COMPOSER_ABORT_GRACE_MS } from "./aiComposerLock";
 import {
   abortAiAssistantTurn,
   applyAiAssistantProposal,
@@ -502,6 +503,9 @@ export function createDatabaseAiBar(options: DatabaseAiBarOptions): DatabaseAiBa
   bar.hidden = true;
 
   let cancelPoll: (() => void) | null = null;
+  let dbTurnSerial = 0;
+  let dbActiveTurn = 0;
+  let dbAbortTimer: ReturnType<typeof setTimeout> | null = null;
   let busy = false;
   let lastToolCount = 0;
   let pendingChanges: readonly DatabaseRecordChange[] = [];
@@ -710,6 +714,10 @@ export function createDatabaseAiBar(options: DatabaseAiBarOptions): DatabaseAiBa
     lastToolCount = -1;
     paintCards(null);
     setBusy(true);
+    const turnId = ++dbTurnSerial;
+    dbActiveTurn = turnId;
+    if (dbAbortTimer !== null) clearTimeout(dbAbortTimer);
+    dbAbortTimer = null;
     // 브리지 audit 은 세션 누적이다 — 이 턴의 시작 지점을 잡아 그 뒤만 그린다.
     const startIndex = readAudit().length;
     const sliceAudit = (entries: readonly AiBridgeAuditEntry[]): readonly AiBridgeAuditEntry[] =>
@@ -733,7 +741,10 @@ export function createDatabaseAiBar(options: DatabaseAiBarOptions): DatabaseAiBa
     cancelPoll = schedule(poll, POLL_MS);
     void send(message, { deferApply: true })
       .then((result) => {
+        if (dbActiveTurn !== turnId) return;
         settled = true;
+        if (dbAbortTimer !== null) clearTimeout(dbAbortTimer);
+        dbAbortTimer = null;
         stopPolling();
         const entries = result.audit.length > 0 ? sliceAudit(result.audit) : sliceAudit(readAudit());
         const withAnswer = result.lastAssistantText && !entries.some((entry) => entry.kind === "assistant" && entry.text?.trim())
@@ -750,7 +761,10 @@ export function createDatabaseAiBar(options: DatabaseAiBarOptions): DatabaseAiBa
         setBusy(false);
       })
       .catch((cause: unknown) => {
+        if (dbActiveTurn !== turnId) return;
         settled = true;
+        if (dbAbortTimer !== null) clearTimeout(dbAbortTimer);
+        dbAbortTimer = null;
         stopPolling();
         paintCards(null);
         paintSummary(summarizeDatabaseAiTurn([], { busy: false, error: cause instanceof Error ? cause.message : String(cause) }));
@@ -777,6 +791,16 @@ export function createDatabaseAiBar(options: DatabaseAiBarOptions): DatabaseAiBa
   abortButton.addEventListener("click", () => {
     abort();
     statusText.textContent = "중단하는 중…";
+    const watched = dbActiveTurn;
+    if (dbAbortTimer !== null) clearTimeout(dbAbortTimer);
+    dbAbortTimer = setTimeout(() => {
+      dbAbortTimer = null;
+      if (dbActiveTurn !== watched) return;
+      dbActiveTurn = 0;
+      stopPolling();
+      setBusy(false);
+      statusText.textContent = "응답이 끝나지 않아 입력을 다시 열었어요.";
+    }, COMPOSER_ABORT_GRACE_MS);
   });
   applyButton.addEventListener("click", () => {
     if (applyButton.disabled) return;

@@ -127,15 +127,19 @@ export function syncMapSkirt(scene: SkirtScene): void {
       return tile !== dominant && (counts.get(tile) ?? 0) <= MAX_EXIT_RUN && open(cell.x - dx, cell.y - dy) && tileSeamless(scene, textureKey, tile, dx !== 0 ? "x" : "y");
     });
     // 출구는 좁은 토막이다(통로 바닥 + 양옆 벽, 넉 칸까지). 긴 토막은 ㄱ자 방의 옆벽 같은 것이라 잇지 않는다(마법학교 기숙사 동쪽 벽이 창살처럼 이어졌다).
+    // 밟을 수 있는 출구 바닥이 하나도 없는 토막(빈 허공 양옆 모서리 벽만 남은 경우)은 잇지 않는다.
     for (let start = 0; start < cells.length; start += 1) {
       if (!picked[start]) continue;
       let end = start;
       while (end + 1 < cells.length && picked[end + 1]) end += 1;
       if (end - start + 1 <= MAX_EXIT_RUN) {
-        for (let index = start; index <= end; index += 1) {
-          const cell = cells[index]!;
-          const tile = lower(cell.x, cell.y);
-          for (let step = 1; step <= SKIRT_TILES; step += 1) draw(cell.x + dx * step, cell.y + dy * step, tile);
+        const hasOpenCell = cells.slice(start, end + 1).some((cell) => open(cell.x, cell.y));
+        if (hasOpenCell) {
+          for (let index = start; index <= end; index += 1) {
+            const cell = cells[index]!;
+            const tile = lower(cell.x, cell.y);
+            for (let step = 1; step <= SKIRT_TILES; step += 1) draw(cell.x + dx * step, cell.y + dy * step, tile);
+          }
         }
       }
       start = end;
@@ -395,10 +399,39 @@ function tileSeamless(scene: SkirtScene, textureKey: string, tile: number, axis:
     diff += (Math.abs(a.red - b.red) + Math.abs(a.green - b.green) + Math.abs(a.blue - b.blue)) / 3;
     n += 1;
   }
-  const result = n > 0 && diff / n <= SEAM_MAX_DIFF;
+  let result = n > 0 && diff / n <= SEAM_MAX_DIFF;
+  // 양 끝 줄이 우연히 같더라도 타일 안쪽에 진행 방향을 가로지르는 밝은 벽 테두리 띠(ㄱ/ㄴ 문틀 모서리 등)가 있으면
+  // 반복했을 때 사다리·철로 같은 가로 줄무늬가 생기므로 잇지 않는다.
+  if (result) {
+    const length = axis === "x" ? frame.width : frame.height;
+    const cross = axis === "x" ? frame.height : frame.width;
+    const sliceMeans: number[] = [];
+    for (let k = 0; k < length; k += 1) {
+      let sum = 0, count = 0;
+      for (let c = 0; c < cross; c += 1) {
+        const px = axis === "x" ? pixelAt(scene, k, c, textureKey, frameName) : pixelAt(scene, c, k, textureKey, frameName);
+        if (!px || px.alpha < 128) continue;
+        sum += 0.299 * px.red + 0.587 * px.green + 0.114 * px.blue;
+        count += 1;
+      }
+      if (count > 0) sliceMeans.push(sum / count);
+    }
+    if (sliceMeans.length >= 2) {
+      const min = Math.min(...sliceMeans);
+      const max = Math.max(...sliceMeans);
+      const edgeMean = (sliceMeans[0]! + sliceMeans[sliceMeans.length - 1]!) / 2;
+      const maxFromEdge = Math.max(...sliceMeans.map((v) => Math.abs(v - edgeMean)));
+      if (max - min > TRANSVERSE_BAR_MIN_SPAN && maxFromEdge > TRANSVERSE_BAR_MAX_EDGE_DEV) {
+        result = false;
+      }
+    }
+  }
   seamCache.set(key, result);
   return result;
 }
 
 /** 이음매 판정 상한(채널 평균 차이, 0~255). */
 const SEAM_MAX_DIFF = 28;
+/** 진행 방향을 가로지르는 벽 테두리 띠(사다리 번짐) 차단 기준(휘도 0~255). */
+const TRANSVERSE_BAR_MIN_SPAN = 38;
+const TRANSVERSE_BAR_MAX_EDGE_DEV = 28;

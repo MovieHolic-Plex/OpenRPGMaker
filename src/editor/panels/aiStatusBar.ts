@@ -15,7 +15,6 @@
 import { el } from "@/util/dom";
 import { createFrameBatch } from "@/util/frameBatch";
 import { editorState } from "@/editor/editorState";
-import { peekStampOrderQueue, subscribeStampOrders } from "@/editor/stampOrderQueue";
 import { AI_STUDIO_CHANGE_EVENT } from "@/editor/aiStudioMode";
 import { currentJobSummary, subscribeJobSummary } from "./aiJobList";
 import { markJobListEntry, syncJobListEntry, toggleAiJobList } from "./aiJobListView";
@@ -36,7 +35,6 @@ export function mountAiStatusBar(): () => void {
   let hiddenBySettle = false;
   let lastChipSignature = "";
   let lastSummarySig = "";
-  let lastStampSig = "";
   /** 줄 폭에서 나온 칩 수 상한. 폭은 앉히기(프레임 시작)에서만 읽고 여기 캐시한다 — 이벤트 처리 중 레이아웃을 읽지 않는다. */
   let budgetCache = MAX_CHIPS;
 
@@ -48,8 +46,6 @@ export function mountAiStatusBar(): () => void {
   markJobListEntry(summary);
   const offSummaryEntry = syncJobListEntry(summary);
   const chips = el("div", { class: "ai-status-chips", dataset: { testid: "ai-status-chips" } });
-  // 바로 깔기 주문(드래그 → Enter)은 aiPresence 와 별개 파이프라인(stampOrderQueue)이다 — 개수만 여기서 함께 말한다.
-  const stampChip = el("span", { class: "ai-status-stamp", dataset: { testid: "ai-status-stamp" }, attrs: { hidden: "", title: "바로 깔기 주문 — 지도 위 번호 상자에서 위치를 볼 수 있어요" } });
   const elapsed = el("span", { class: "ai-status-elapsed", dataset: { testid: "ai-status-elapsed" } });
   const log = el("button", {
     class: "ai-status-btn", text: "작업 기록", attrs: { type: "button", title: "실행 기록·로그 내려받기를 엽니다" },
@@ -59,12 +55,12 @@ export function mountAiStatusBar(): () => void {
   const stop = el("button", {
     class: "ai-status-btn is-stop", text: "■ 멈춤", attrs: { type: "button", title: "지금 도는 AI 작업을 모두 멈춥니다" },
     dataset: { testid: "ai-status-stop" },
-    on: { click: () => { stopAllPresences(); peekStampOrderQueue()?.cancelAll(); } },
+    on: { click: () => { stopAllPresences(); } },
   });
   const root = el("aside", {
     class: "ai-status-bar", attrs: { role: "status", "aria-live": "polite", "aria-label": "AI 작업 상태", hidden: "" },
     dataset: { testid: "ai-status-bar", attention: "none" },
-    children: [summary, chips, stampChip, el("span", { class: "ai-status-spacer" }), elapsed, log, stop],
+    children: [summary, chips, el("span", { class: "ai-status-spacer" }), elapsed, log, stop],
   });
   document.body.append(root);
 
@@ -130,9 +126,8 @@ export function mountAiStatusBar(): () => void {
   const bottomBarEnabled = false;
 
   function renderNow(box: { left: number; width: number; rect: DOMRect } | null): void {
-    const stamp = peekStampOrderQueue()?.summary() ?? { waiting: 0, running: 0, total: 0 };
     const live = summarizeJobs(presences);
-    // 바로 깔기 주문·이벤트 AI 작업은 aiPresence 밖의 줄기다 — 작업 목록이 함께 센다(jobs.total).
+    // 이벤트 AI 작업은 aiPresence 밖의 줄기다 — 작업 목록이 함께 센다(jobs.total).
     const others = Math.max(0, jobs.total - live.total);
     const coveredByRightDock = (conversationCardCovers(presences) || teamWingCovers()) && others === 0;
     const visible = bottomBarEnabled && ((presences.length > 0 && !hiddenBySettle) || others > 0) && !coveredByRightDock;
@@ -154,15 +149,6 @@ export function mountAiStatusBar(): () => void {
       summary.hidden = !showSummary;
       summary.replaceChildren(...(showSummary ? pieces.flatMap((text, i) => [...(i ? [el("i", { text: " · ", attrs: { "aria-hidden": "true" } })] : []), el("span", { text })]) : []));
       summary.dataset.top = jobs.top ?? "";
-    }
-    const stampSig = `${stamp.running}|${stamp.waiting}`;
-    if (stampSig !== lastStampSig) {
-      lastStampSig = stampSig;
-      stampChip.hidden = stamp.total === 0;
-      stampChip.replaceChildren(...(stamp.total === 0 ? [] : [
-        el("span", { text: `바로 깔기 ${stamp.running}개 진행` }),
-        ...(stamp.waiting > 0 ? [el("i", { text: " · ", attrs: { "aria-hidden": "true" } }), el("span", { text: `${stamp.waiting}개 대기` })] : []),
-      ]));
     }
     const budget = budgetCache;
     const shown = ordered.length > budget ? ordered.slice(0, Math.max(1, budget - 1)) : ordered;
@@ -192,7 +178,7 @@ export function mountAiStatusBar(): () => void {
         on: { click: (event) => toggleAiJobList(event.currentTarget as HTMLElement) },
       })] : []));
     }
-    stop.hidden = !presences.some(isActive) && stamp.total === 0;
+    stop.hidden = !presences.some(isActive);
     placeNow(box);
     tick();
   }
@@ -223,7 +209,6 @@ export function mountAiStatusBar(): () => void {
     render();
   });
   const offJobs = subscribeJobSummary(next => { jobs = next; render(); });
-  const offStamp = subscribeStampOrders(() => render());
   const timer = window.setInterval(tick, 1000);
   const onResize = (): void => render(); // 폭이 바뀌면 칩 개수도 다시 정한다(프레임 묶음이 읽고 앉힌다).
   // 도크를 접고 펼치거나 스튜디오가 열리고 닫히면 「대화 카드가 보이나」가 바뀐다 — 줄을 다시 판단한다.
@@ -242,7 +227,6 @@ export function mountAiStatusBar(): () => void {
     off();
     offPopover();
     offJobs();
-    offStamp();
     offSummaryEntry();
     closePresencePopoverBySource("bar");
     frame.cancel();

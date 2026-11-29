@@ -1204,6 +1204,9 @@ function syncCustomPaletteSelectionFilter(
   }
   const status = root.querySelector<HTMLElement>('[data-testid="palette-filter-status"] span');
   if (status) setPaletteText(status, `${paletteMatchCount(tileset, layer, selectedTile, visibleTiles)}칸 표시`);
+  // 최근 목록은 고를 때마다 바뀐다. 결과 목록을 그대로 두면 밀려난 타일이 검색 결과에 남는다.
+  const bar = root.querySelector<HTMLElement>('[data-testid="palette-filter-bar"]');
+  if (bar) syncTileSearchResults(bar, tileset);
   return true;
 }
 

@@ -4,6 +4,7 @@
 // 마지막 단계 「마왕」의 엔딩 페이지는 그 보스의 클리어 스위치를 조건으로 기다렸고, 그 스위치를 켜는 것은 그 보스뿐이었다 —
 // 판정자는 보스를 이기고도 엔딩 페이지가 영영 안 열려 「시작 마을로 돌아가자」만 따라 헤맸다(엔딩 못 봄).
 import { isScriptCommand, scriptHasDynamic, scriptWrites } from "@/project/script/effects";
+import { readMapsValues, readOnlyProjectView } from "./changeset";
 import type { GameEvent, Project } from "@/project/types";
 
 type Node = Record<string, unknown>;
@@ -47,27 +48,28 @@ export function strandedByRemoval(project: Project, mapId: string, eventId: stri
   // 나머지 전체에서 켜는 것 — 그 이벤트만 빼고 프로젝트 전체(맵 이벤트, 공통 이벤트, 적 그룹 페이지 등)를 훑는다.
   const elsewhere = new Set<string>();
   let dynamicElsewhere = false;
-  for (const [key, value] of Object.entries(project as unknown as Node)) {
+  const roProject = readOnlyProjectView(project);
+  for (const [key, value] of Object.entries(roProject as unknown as Node)) {
     if (key === "maps" || key === "tilesets" || key === "assets") continue;
-    for (const id of switchesSetIn(value, project)) elsewhere.add(id);
-    if (key !== "scriptLibrary" && dynamicSwitchWriterIn(value, project)) dynamicElsewhere = true;
+    for (const id of switchesSetIn(value, roProject)) elsewhere.add(id);
+    if (key !== "scriptLibrary" && dynamicSwitchWriterIn(value, roProject)) dynamicElsewhere = true;
   }
-  for (const m of Object.values(project.maps)) {
+  for (const m of readMapsValues(project)) {
     for (const ev of m.events ?? []) if (!(m.id === mapId && ev.id === eventId)) {
-      for (const id of switchesSetIn(ev, project)) elsewhere.add(id);
-      if (dynamicSwitchWriterIn(ev, project)) dynamicElsewhere = true;
+      for (const id of switchesSetIn(ev, roProject)) elsewhere.add(id);
+      if (dynamicSwitchWriterIn(ev, roProject)) dynamicElsewhere = true;
     }
     const rest = { ...(m as unknown as Node) }; delete rest.events;
-    for (const id of switchesSetIn(rest, project)) elsewhere.add(id);
+    for (const id of switchesSetIn(rest, roProject)) elsewhere.add(id);
   }
   // 남는 스크립트가 계산된 id 로 스위치를 쓰면 「다른 곳은 안 켠다」를 증명할 수 없다 — 거절하지 않는다.
   if (dynamicElsewhere) return [];
-  const names = new Map<string, string>(((project.database as unknown as { switches?: { id: string; name?: string }[] })?.switches ?? []).map((s) => [s.id, String(s.name ?? "")]));
+  const names = new Map<string, string>(((roProject.database as unknown as { switches?: { id: string; name?: string }[] })?.switches ?? []).map((s) => [s.id, String(s.name ?? "")]));
   const out: StrandedSwitch[] = [];
   for (const id of mine) {
     if (elsewhere.has(id)) continue;
     const readers: StrandedSwitch["readers"] = [];
-    for (const m of Object.values(project.maps)) for (const ev of m.events ?? []) {
+    for (const m of readMapsValues(project)) for (const ev of m.events ?? []) {
       if (m.id === mapId && ev.id === eventId) continue;
       const waits = (ev.pages ?? []).some((p) => ((p.conditions ?? []) as { kind?: string; switchId?: string; value?: unknown }[]).some((c) => c.kind === "switch" && c.switchId === id && c.value !== false));
       if (waits) readers.push({ mapId: m.id, mapName: m.name, eventId: ev.id, eventName: (ev as GameEvent & { name?: string }).name });

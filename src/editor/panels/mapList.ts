@@ -115,14 +115,20 @@ function mapThreadBadgeElements(
   mapFreshness?: ThreadFreshness,
   aiBadges?: readonly MapAiBadge[],
 ): HTMLElement[] {
+  const hasActiveAi = aiBadges?.some((badge) => badge.kind === "working" || badge.kind === "waiting") ?? false;
+  if (hasActiveAi) {
+    // 맵 이름 왼쪽 숫자 아이콘이 실행/대기 LLM 개수를 이미 보여 준다 — 오른쪽에는 확인 필요만 남긴다.
+    if (!rows?.some((row) => row.state === "needs-answer")) return [];
+    return [
+      el("span", {
+        class: "ai-thread-map-badge is-needs-answer",
+        text: THREAD_STATE_BADGE_TEXT["needs-answer"],
+        dataset: { testid: `ai-thread-map-badge-${mapId}`, state: "needs-answer" },
+      }),
+    ];
+  }
   const top = highestMapThreadBadge(rows, mapFreshness);
   if (!top) return [];
-  if (
-    (top === "working" && aiBadges?.some((badge) => badge.kind === "working"))
-    || (top === "waiting" && aiBadges?.some((badge) => badge.kind === "waiting"))
-  ) {
-    return [];
-  }
   return [
     el("span", {
       class: `ai-thread-map-badge is-${top}`,
@@ -654,6 +660,7 @@ function renderNode(spec: RenderNodeSpec): void {
     const nameLine = el("div", {
       class: "map-tree-name-line",
       children: [
+        ...mapAiBadgeElements(context.aiBadges.get(node.mapId), node.mapId),
         name,
         ...(isStart
           ? [el("span", {
@@ -662,7 +669,6 @@ function renderNode(spec: RenderNodeSpec): void {
             attrs: { title: "시작 맵" },
           })]
           : []),
-        ...mapAiBadgeElements(context.aiBadges.get(node.mapId), node.mapId),
         ...mapThreadBadgeElements(
           allMapThreads,
           node.mapId,
@@ -735,18 +741,23 @@ function renderNode(spec: RenderNodeSpec): void {
 
   if (!isCollapsed) {
     const group = el("div", { attrs: { role: "group" } });
-    for (const child of node.children) {
-      renderNode({ context, depth: depth + 1, host: group, node: child });
-    }
+    // 이 맵에 속한 스레드를 하위 맵보다 먼저 바로 아래에 배치해 소속 맵이 한눈에 읽히게 한다.
     if (mapThreads.length > 0 || mapEchoes.length > 0) {
       const threadGroup = el("div", {
         class: "ai-thread-group",
         attrs: { role: "group", style: `--map-depth:${depth + 1};` },
         dataset: { testid: `ai-thread-group-${node.mapId}` },
       });
-      const shownThreads = !query && mapThreads.length > 5 && !expandedThreadMaps.has(node.mapId)
-        ? mapThreads.slice(0, 5)
-        : mapThreads;
+      let shownThreads: readonly ThreadRow[];
+      if (!query && mapThreads.length > 5 && !expandedThreadMaps.has(node.mapId)) {
+        const head = mapThreads.slice(0, 5);
+        const headIds = new Set(head.map((row) => row.id));
+        // 실행 중·기다림·확인 필요·현재 선택된 스레드는 5개 초과로 접혀 있어도 항상 드러낸다.
+        const pinned = mapThreads.filter((row) => !headIds.has(row.id) && (row.state !== undefined || row.id === context.viewedThreadId));
+        shownThreads = pinned.length > 0 ? [...head, ...pinned] : head;
+      } else {
+        shownThreads = mapThreads;
+      }
       for (const row of shownThreads) {
         threadGroup.append(renderThreadRow(row, { selected: context.viewedThreadId === row.id }));
       }
@@ -771,6 +782,9 @@ function renderNode(spec: RenderNodeSpec): void {
         threadGroup.append(renderThreadRow(echo, { echo: true, selected: context.viewedThreadId === echo.id }));
       }
       group.append(threadGroup);
+    }
+    for (const child of node.children) {
+      renderNode({ context, depth: depth + 1, host: group, node: child });
     }
     if (group.childNodes.length > 0) host.append(group);
   }
@@ -1212,17 +1226,27 @@ function refreshAiBadgesInPlace(): void {
   const container = currentMapListContainer;
   if (!container?.isConnected) return;
   const badges = currentMapAiBadges(isProjectMap);
-  const threads = currentMapListVariant === "panel" ? aiThreadList().snapshot() : EMPTY_THREAD_SNAPSHOT;
+  const isPanel = currentMapListVariant === "panel";
+  const threads = isPanel ? aiThreadList().snapshot() : EMPTY_THREAD_SNAPSHOT;
+  const project = store.getCurrent();
+  const scopeKey = isPanel ? (threads.scope ?? conversationScopeKey(store.getProjectIdentity(), project)) : null;
   const prefix = "map-tree-node-";
   for (const row of container.querySelectorAll<HTMLElement>(`.map-item[data-testid^="${prefix}"]`)) {
     const mapId = row.dataset.testid!.slice(prefix.length);
     const line = row.querySelector(".map-tree-name-line");
     if (!line) continue;
     for (const old of line.querySelectorAll(".map-tree-ai-badge, .ai-thread-map-badge")) old.remove();
-    line.append(
-      ...mapAiBadgeElements(badges.get(mapId), mapId),
-      ...mapThreadBadgeElements(threads.byMap.get(mapId), mapId),
-    );
+    const mapBadges = badges.get(mapId);
+    const badgeEls = mapAiBadgeElements(mapBadges, mapId);
+    const nameEl = line.querySelector(".map-tree-name");
+    if (nameEl) {
+      for (const badgeEl of badgeEls) line.insertBefore(badgeEl, nameEl);
+    } else {
+      line.prepend(...badgeEls);
+    }
+    const mapThreads = isPanel ? threads.byMap.get(mapId) : undefined;
+    const freshness = scopeKey ? mapFreshnessFor(scopeKey, mapId) : undefined;
+    line.append(...mapThreadBadgeElements(mapThreads, mapId, freshness, mapBadges));
   }
 }
 

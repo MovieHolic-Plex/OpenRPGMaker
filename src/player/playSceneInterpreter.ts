@@ -52,7 +52,7 @@ import { characterSpriteY, footprintSpriteX } from "@/player/characterDepth";
 import { waitForEventKey } from "@/player/eventInput";
 import { abortHop, PLAYER_SHADOW_KEY } from "@/player/characterHopRuntime";
 import { applyCameraControl, interruptCameraForCutsceneSkip, restoreCameraAfterCutsceneSkip } from "@/player/playSceneCamera";
-import { cutsceneRouteEnd, placeAtRouteEnd } from "@/player/cutsceneInstantMove";
+import { cutsceneRouteEnd, placeAtRouteEnd, settleInFlightCutsceneRoutes } from "@/player/cutsceneInstantMove";
 import { fastForwardAction, withoutWait } from "@/player/cutsceneFastForward";
 import { cameraViewOrigin } from "@/player/cameraScreen";
 import { applyLightingStep } from "@/player/playSceneLighting";
@@ -435,6 +435,21 @@ function createCutsceneSkipController(scene: PlaySceneContext, interpreter: Inte
     waiters = [];
     for (const resolve of pending) resolve();
   };
+  const triggerSkip = (): void => {
+    if (!isCutsceneSkippable(scene.session) || result || choosing) return;
+    // 라벨(또는 cutsceneControl end)까지 빨리 감는다(cutsceneFastForward.ts) — 라벨이 없는 장면만 예전처럼 끝낸다.
+    if (interpreter.beginFastForward(CUTSCENE_END_LABEL)) {
+      onFastForwardBegin();
+      interruptCameraForCutsceneSkip(scene);
+      settleInFlightCutsceneRoutes(scene);
+    } else {
+      settleInFlightCutsceneRoutes(scene);
+      result = interpreter.jumpToLabel(CUTSCENE_END_LABEL);
+      restoreCameraAfterCutsceneSkip(scene);
+    }
+    scene.refreshRuntimeSurfaces();
+    notify();
+  };
   const requestSkip = (event: KeyboardEvent): void => {
     if (event.key !== "Escape" || !isCutsceneSkippable(scene.session) || result) return;
     if (choosing) { lastEscapeAt = -Infinity; return; }
@@ -445,21 +460,23 @@ function createCutsceneSkipController(scene: PlaySceneContext, interpreter: Inte
     // 한 번 건너뛴 뒤 연타의 셋째 Esc 가 다음 건너뛰기의 「첫 번」이 되지 않게 새로 시작한다.
     lastEscapeAt = -Infinity;
     event.preventDefault();
-    // 라벨까지 빨리 감는다(cutsceneFastForward.ts) — 라벨이 없는 장면만 예전처럼 끝낸다.
-    if (interpreter.beginFastForward(CUTSCENE_END_LABEL)) {
-      onFastForwardBegin();
-      interruptCameraForCutsceneSkip(scene);
-    } else {
-      result = interpreter.jumpToLabel(CUTSCENE_END_LABEL);
-      restoreCameraAfterCutsceneSkip(scene);
-    }
-    scene.refreshRuntimeSurfaces();
-    notify();
+    event.stopImmediatePropagation();
+    triggerSkip();
   };
-  document.addEventListener("keydown", requestSkip);
+  const onHintPointer = (event: Event): void => {
+    const target = event.target;
+    if (!(target instanceof Element) || !target.closest('[data-testid="cutscene-skip-hint"]')) return;
+    if (!isCutsceneSkippable(scene.session) || result || choosing) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    triggerSkip();
+  };
+  document.addEventListener("keydown", requestSkip, true);
+  document.addEventListener("pointerup", onHintPointer, true);
   return {
     dispose(): void {
-      document.removeEventListener("keydown", requestSkip);
+      document.removeEventListener("keydown", requestSkip, true);
+      document.removeEventListener("pointerup", onHintPointer, true);
       waiters = [];
     },
     takeResult(): StepResult | null {
@@ -840,15 +857,25 @@ async function consumeBlockingStep(
       if (step.channel === undefined || step.channel === "bgm") scene.clearRuntimeOverlay("audio-indicator");
       scene.syncRuntimeState();
       return resumeInterpreter(interpreter);
-    case "flashScreen":
-      await scene.flashScreen(step);
+    case "flashScreen": {
+      await Promise.race([scene.flashScreen(step), skipController.waitForSkip()]);
+      const skipped = skipController.takeResult();
+      if (skipped) return skipped;
       return resumeAfterSurface(scene, interpreter);
-    case "shakeScreen":
-      await scene.shakeScreen(step);
+    }
+    case "shakeScreen": {
+      await Promise.race([scene.shakeScreen(step), skipController.waitForSkip()]);
+      const skipped = skipController.takeResult();
+      if (skipped) return skipped;
       return resumeAfterSurface(scene, interpreter);
+    }
     case "particleEffect": {
       const done = playParticleEffect(scene, step, currentEventId);
-      if (step.wait) await done;
+      if (step.wait) {
+        await Promise.race([done, skipController.waitForSkip()]);
+        const skipped = skipController.takeResult();
+        if (skipped) return skipped;
+      }
       return resumeAfterSurface(scene, interpreter);
     }
     case "spriteLook":
@@ -856,21 +883,31 @@ async function consumeBlockingStep(
       return resumeAfterSurface(scene, interpreter);
     case "liftRide": {
       const done = playLiftRide(scene, step);
-      if (step.wait) await done;
+      if (step.wait) {
+        await Promise.race([done, skipController.waitForSkip()]);
+        const skipped = skipController.takeResult();
+        if (skipped) return skipped;
+      }
       return resumeAfterSurface(scene, interpreter);
     }
-    case "scrollMap":
-      await scene.panScreen(step);
+    case "scrollMap": {
+      await Promise.race([scene.panScreen(step), skipController.waitForSkip()]);
+      const skipped = skipController.takeResult();
+      if (skipped) return skipped;
       return resumeAfterSurface(scene, interpreter);
+    }
     case "cameraControl": {
       await Promise.race([applyCameraControl(scene, step), skipController.waitForSkip()]);
       const skipped = skipController.takeResult();
       if (skipped) return skipped;
       return resumeAfterSurface(scene, interpreter);
     }
-    case "setLighting":
-      await applyLightingStep(scene, step);
+    case "setLighting": {
+      await Promise.race([applyLightingStep(scene, step), skipController.waitForSkip()]);
+      const skipped = skipController.takeResult();
+      if (skipped) return skipped;
       return resumeAfterSurface(scene, interpreter);
+    }
     case "setWeather":
       applyWeatherStep(scene, step);
       return resumeAfterSurface(scene, interpreter);

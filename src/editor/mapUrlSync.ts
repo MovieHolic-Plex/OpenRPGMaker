@@ -6,6 +6,7 @@
 // - 부팅 시 URL의 `?map=` 파라미터를 읽어 해당 맵을 복원.
 // - project URL 파라미터와 공존: `?project=xxx&map=yyy`
 
+import { editorMapHistoryState } from "@/editor/editorHistoryState";
 import { editorState } from "@/editor/editorState";
 import { selectEditorMap } from "@/editor/mapSelection";
 import { store } from "@/project/store";
@@ -63,11 +64,13 @@ export function installMapUrlSync(): () => void {
     unsub();
     window.removeEventListener("popstate", onPopState);
     installed = false;
+    firstMapNav = true;
   };
 }
 
 /** 현재 URL에 map 파라미터를 기록한다.
- *  첫 맵 진입(부팅)은 replaceState — 뒤로가기가 에디터를 깔끔히 벗어나도록.
+ *  첫 맵 진입(부팅)은 replaceState — 부팅만으로 히스토리 칸을 늘리지 않는다.
+ *  문서 밖으로 나가는 뒤로가기는 editorNavigationGuard 가 막는다.
  *  이후 맵 전환은 pushState — 맵 간 뒤로/앞으로 탐색은 유지한다. */
 function pushMapToUrl(mapId: MapId): void {
   if (typeof window === "undefined" || !window.history?.pushState) return;
@@ -77,10 +80,11 @@ function pushMapToUrl(mapId: MapId): void {
     if (current === mapId) return; // 동일 맵이면 스킵
     url.searchParams.set(MAP_URL_PARAM, mapId);
     const next = `${url.pathname}${url.search}${url.hash}`;
+    const state = editorMapHistoryState(mapId);
     if (firstMapNav && typeof window.history.replaceState === "function") {
-      window.history.replaceState({ mapId }, "", next);
+      window.history.replaceState(state, "", next);
     } else {
-      window.history.pushState({ mapId }, "", next);
+      window.history.pushState(state, "", next);
     }
     firstMapNav = false;
   } catch {

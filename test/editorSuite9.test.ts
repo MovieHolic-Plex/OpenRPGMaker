@@ -9,7 +9,7 @@ import { createBlankProject } from "@/project/defaults";
 import { store } from "@/project/store";
 import { editorState } from "@/editor/editorState";
 import type { CharacterFootprint, EventPage, GameEvent, GameMap, Project } from "@/project/types";
-import { closeRegionResultCard, countRegionChanges, regionFixInstruction, regionResultSummary, regionTurnTouched, regionWarningsFromEvent, showRegionResultCard, showRegionResultCardOnRegionMap } from "@/editor/regionResultCard";
+import { closeRegionResultCard, countRegionChanges, regionFixInstruction, regionResultSummary, regionTurnTouched, regionWarningsFromEvent, revertRegionChanges, showRegionResultCard, showRegionResultCardOnRegionMap } from "@/editor/regionResultCard";
 import { regionPlaceRequest } from "@/ai/regionPlaceIntent";
 import { isolateTimers } from "./mergedTeardown";
 
@@ -485,6 +485,64 @@ describe("regionResultCard", () => {
       expect(card.querySelector("[data-testid=region-result-warnings]")).toBeNull();
       closeRegionResultCard();
       host.remove();
+    });
+
+    it("closes the open result card when the user drags a new selection so the selection bar is never hidden", () => {
+      const host = document.createElement("div");
+      document.body.append(host);
+      editorState.set({ currentMapId: "m1", selection: null });
+      showRegionResultCard({ mapId: "m1", region: { x: 0, y: 0, width: 2, height: 2 }, instruction: "연못", before: project(base), after: project(base), onUndo: () => {} }, host);
+      expect(document.body.classList.contains("canvas-region-result-open")).toBe(true);
+      editorState.set({ selection: { mapId: "m1", x: 2, y: 0, width: 2, height: 2 } });
+      expect(document.body.classList.contains("canvas-region-result-open")).toBe(false);
+      expect(host.querySelector("[data-testid=region-result-card]")).toBeNull();
+      editorState.set({ selection: null });
+      host.remove();
+    });
+
+    it("revertRegionChanges reverts only target region tiles and events while preserving concurrent edits outside", () => {
+      const before = project(base);
+      const afterBoth = project(base.map((t, i) => (i === 0 ? 9 : i === 3 ? 7 : t)));
+      afterBoth.maps.m1!.events = [
+        { id: "ev_a", name: "연못 표지판", x: 0, y: 0, pages: [] } as never,
+        { id: "ev_b", name: "꽃밭 표지판", x: 3, y: 0, pages: [] } as never,
+      ];
+      const reverted = revertRegionChanges(afterBoth, before, "m1", { x: 0, y: 0, width: 2, height: 2 });
+      expect(reverted).not.toBeNull();
+      expect(reverted!.maps.m1!.lowerTiles[0]).toBe(1);
+      expect(reverted!.maps.m1!.lowerTiles[3]).toBe(7);
+      expect(reverted!.maps.m1!.events.map((e) => e.id)).toEqual(["ev_b"]);
+    });
+
+    it("revertRegionChanges restores relief.levels and relief.ramps inside the region while preserving outside relief", () => {
+      const before = project(base);
+      const afterRelief = project(base.map((t, i) => (i === 0 ? 9 : i === 3 ? 7 : t)));
+      const levels = new Array<number>(16).fill(0);
+      const ramps = new Array<number>(16).fill(0);
+      // inside (0,0)-(1,1): cell 0 tile+level=2, cell 1 ramp=3
+      levels[0] = 2;
+      ramps[1] = 3;
+      // outside (3,0): cell 3 tile+level=4, ramp=2 (concurrent edit to preserve)
+      levels[3] = 4;
+      ramps[3] = 2;
+      afterRelief.maps.m1!.relief = { width: 4, height: 4, levels, ramps };
+      expect(countRegionChanges(before, afterRelief, "m1", { x: 0, y: 0, width: 2, height: 2 }).cells).toBe(2);
+      const reverted = revertRegionChanges(afterRelief, before, "m1", { x: 0, y: 0, width: 2, height: 2 });
+      expect(reverted).not.toBeNull();
+      expect(reverted!.maps.m1!.lowerTiles[0]).toBe(1);
+      expect(reverted!.maps.m1!.lowerTiles[3]).toBe(7);
+      expect(reverted!.maps.m1!.relief?.levels[0]).toBe(0);
+      expect(reverted!.maps.m1!.relief?.ramps?.[1]).toBe(0);
+      expect(reverted!.maps.m1!.relief?.levels[3]).toBe(4);
+      expect(reverted!.maps.m1!.relief?.ramps?.[3]).toBe(2);
+      // Pure relief-only edit with no outside relief clears relief back to undefined.
+      const onlyInside = project(base);
+      const inLevels = new Array<number>(16).fill(0);
+      inLevels[0] = 1;
+      onlyInside.maps.m1!.relief = { width: 4, height: 4, levels: inLevels };
+      const cleared = revertRegionChanges(onlyInside, before, "m1", { x: 0, y: 0, width: 2, height: 2 });
+      expect(cleared).not.toBeNull();
+      expect(cleared!.maps.m1!.relief).toBeUndefined();
     });
   });
 });
