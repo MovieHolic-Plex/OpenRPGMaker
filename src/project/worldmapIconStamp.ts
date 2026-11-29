@@ -58,6 +58,9 @@ export function stampSelectedWorldmapIcon(project: Project, mapId: string, iconI
     const pass = tilePassability(target, ground(index), upper);
     if (!pass.up || !pass.down || !pass.left || !pass.right) throw new WorldmapIconStampError("입구 바로 아래 접근 칸이 막혔습니다.", "blocked-approach", approach.x, approach.y);
   }
+  for (const tile of icon.rows.flat()) {
+    if (!source.tileMeta?.[tile] || !source.passability?.[tile]) throw new WorldmapIconStampError("아이콘 원본 칸의 메타·통행이 없습니다.", "incompatible-tileset");
+  }
   const owned = cloneTilesetSharingReferenceDocuments(target);
   project.tilesets[map.tilesetId] = owned;
   const grafts = [...(owned.tileGrafts ?? [])];
