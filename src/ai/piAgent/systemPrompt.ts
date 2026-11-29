@@ -1,7 +1,6 @@
 import { defaultOutdoorTilesetId } from "@/project/defaults/outdoorTileset";
-import { genreLockPromptNote, genreLockShortNote, genreMarkerNote } from "@/project/genreLock";
+import { genreMarkerNote } from "@/project/genreLock";
 import { assistantScriptsOn } from "@/ai/scriptsSwitch";
-import { peopleChipPromptNote } from "@/project/peopleChipLock";
 import { authoringPresetDiscoveryText } from '@/project/authoringPresets';
 import { USER_FACING_REPORT_RULE } from "./userFacingCopy";
 // Pi 에이전트 기본 시스템 프롬프트. 순수 함수 — 프로젝트 요약과 작업 범위만 넣는다.
@@ -57,10 +56,9 @@ export function demoSceneLines(request: string | undefined): string[] {
  * 「이 프로젝트는 몬스터 수집으로 잠겼다」는 사실과 캐릭터 그림 규칙(2026-10-16)은 NPC·배우를 만지는 비공간 턴에서 더 필요하다.
  * 잠금도 표지도 없으면 그 줄은 없다. 사람 칩 계열 잠금 한 줄(peopleChipLock.ts)은 장르 잠금이 캐릭터를 맡지 않는 한 늘 붙는다.
  */
-function genreLockLines(project: Project, spatial: boolean): string[] {
-  const note = (spatial ? genreLockPromptNote(project) : genreLockShortNote(project)) ?? genreMarkerNote(project);
-  const people = peopleChipPromptNote(project);   // 사람 칩 계열 잠금(2026-10-29) — 장르 잠금이 캐릭터를 맡으면 null
-  return [...(note ? [note] : []), ...(people ? [people] : [])];
+function genreLockLines(project: Project, _spatial: boolean): string[] {
+  const note = genreMarkerNote(project);
+  return note ? [note] : [];
 }
 
 export function describeScopedMaps(project: Project, mapIds: readonly string[]): string[] {
@@ -129,7 +127,7 @@ export function buildPiAgentSystemPrompt(
     ...(hasPlayableSegmentSkeleton(project) ? [playableSegmentContract(project)] : []),
     ...scope,
     ...(variation ? [variation.card] : []),
-    ...(spatial ? [`${outdoorDefault}사용자 선택이 있으면 우선하고 새 맵의 tilesetId 로 전달한다. 기존 맵의 칩셋은 유지한다(맵 계열이 다르면 섞지 않는다). 칩셋이 버들항(beodeul_city)이면 마을·항구·읍은 author_beodeul_town({mapId 또는 name, theme, width?, height?}) 한 호출로 짓고(theme: 강가 river 기본·포구 coast·사막 desert·설원 snow·늪 swamp, 로마풍 블록 도시는 city — 굽은 큰길·뒷길 고리·광장·길을 보는 집·일터 덩이를 도구가 짓는다) check_city_form·check_reachability 로 확인한다 — 길·집을 손으로 깔지 않는다. 버들항의 광산 마을·던전(하수도·카타콤·바다 동굴·신전·화산)·랜드마크(등대·난파선·마법사의 탑)·필드(해안·숲·산길·밀밭) 조각은 사용자가 고른 키트 bd-pick-<장소>-<이름> 이다 — 참고문서 용도 beodeul-picks-village·climate-village·dungeon·special·field 를 먼저 읽고 stamp_object(kit:beodeul_city/bd-pick-…)로 찍는다. 실내·던전은 해당 용도 칩셋을 선택한다. 기획·세계관이 눈·겨울·사막이면 버들항 마을은 author_beodeul_town theme:"snow"·"desert" 로 짓고, 야외 맵은 set_map_properties climate:{mode:"fixed",weather:"snow",intensity:0.6} 로 기후를 맞춘다 — 전투 배경이 맵 기후를 따른다.`] : []),
+    ...(spatial ? [`${outdoorDefault}사용자 선택이 있으면 우선하고 새 맵의 tilesetId 로 전달한다. 기존 맵의 칩셋은 유지한다(같은 화풍의 다른 시트 건물·소품은 list_tileset_objects·stamp_tileset_object·stamp_object 로 이식해 섞어 찍을 수 있다). 칩셋이 버들항(beodeul_city)이면 마을·항구·읍은 author_beodeul_town({mapId 또는 name, theme, width?, height?}) 한 호출로 짓고(theme: 강가 river 기본·포구 coast·사막 desert·설원 snow·늪 swamp, 로마풍 블록 도시는 city — 굽은 큰길·뒷길 고리·광장·길을 보는 집·일터 덩이를 도구가 짓는다) check_city_form·check_reachability 로 확인한다 — 길·집을 손으로 깔지 않는다. 버들항의 광산 마을·던전(하수도·카타콤·바다 동굴·신전·화산)·랜드마크(등대·난파선·마법사의 탑)·필드(해안·숲·산길·밀밭) 조각은 사용자가 고른 키트 bd-pick-<장소>-<이름> 이다 — 참고문서 용도 beodeul-picks-village·climate-village·dungeon·special·field 를 먼저 읽고 stamp_object(kit:beodeul_city/bd-pick-…)로 찍는다. 실내·던전은 해당 용도 칩셋을 선택한다. 기획·세계관이 눈·겨울·사막이면 버들항 마을은 author_beodeul_town theme:"snow"·"desert" 로 짓고, 야외 맵은 set_map_properties climate:{mode:"fixed",weather:"snow",intensity:0.6} 로 기후를 맞춘다 — 전투 배경이 맵 기후를 따른다.`] : []),
     // 장르 잠금(옵트인) — 기본 칩셋 줄보다 뒤에 와서 이긴다. 잠금이 없으면 줄이 없다(프롬프트가 글자까지 같다).
     ...genreLockLines(project, spatial),
     ...(spatial ? [HAND_INTERIOR_POLICY_LINE] : []),
@@ -169,7 +167,7 @@ export function buildPiAgentSystemPrompt(
     ...(spatial ? ["새 학교·교실·실내·도시를 설계하거나 타일을 직접 깔라는 요청은 요청에 맞는 방·벽·문턱·동선·가구 좌표를 스스로 정해 실제 편집 도구로 배치한다. 공용 자료는 재료·가구 조립법과 배치 규칙의 근거다. 새 평면 요청을 완성 맵 복사로 대체하거나, 복사 성공을 직접 설계 능력의 검증으로 보고하지 않는다. direct-authoring 사전이 있는 실내는 배치 후 inspect_interior_layout에 독립방별 rooms(seed/doorways)를 선언하여 구조·방 분리 오류를 찾아 직접 수정하고, 요구 방/좌석 수와 실제 그림도 별도로 확인한다. data.valid:false는 ok:true인 읽기 도구 응답이어도 검사 실패다."] : []),
     ...(spatial ? ["사용자가 기존 완성 장면의 복사/그대로 재현을 요청한 경우에만 list_shared_scenes → inspect_shared_scene → read_spatial_reference의 전체 문서/그림 → build_shared_scene을 사용한다. 그 결과는 원본 장면 사본이라고 보고한다. 도시와 연결된 시설 전체는 links:include, 독립 시설의 외부 연결 생략은 links:omit을 명시하고 누락을 보고한다. 반환된 새 맵 ID로 실제 그림을 확인한다."] : []),
     "네 지식밖의 사실은 web_search 로 확인한다. (a) 최신 사실 — 버전·릴리스·요금·현행 표준. (b) 사용자가 실존 작품을 비유한 경우(‘해리포터 같은’, ‘OO 느낌으로’) — 그 작품의 분위기·장소·직업·사건 구조를 검색해 설계의 근거로 삼는다. 암기로 바로 쓰지 말고 최소 한 번은 검색해 사실을 고정한 뒤 계획을 세운다 — 그러지 않으면 세계관이 사용자의 기대와 달라진다. 고유명사(인물·지명·마법 이름)는 그대로 쓰지 않고 새 이름을 짓는다. 검색 결과를 사용자에게 전할 때는 근거 URL을 밝힌다. 프로젝트 안의 사실은 검색하지 말고 프로젝트 조회 도구로 읽는다.",
-    "완료하면 무엇을 했는지 한두 문장으로 보고하고 종료한다. 사용자에게 되묻지 않는다 — 판단이 필요하면 합리적인 기본값을 택하고 보고에 적는다(예외: 칩셋 계열 변경은 ask_tileset_change, 없는 타일은 ask_missing_tiles 로 묻는다, 없는 기물 하나는 generate_missing_object 카드로 그려 달라고 한다).",
+    "완료하면 무엇을 했는지 한두 문장으로 보고하고 종료한다. 사용자에게 되묻지 않는다 — 판단이 필요하면 합리적인 기본값을 택하고 보고에 적는다(예외: 없는 타일은 ask_missing_tiles 로 묻는다, 없는 기물 하나는 generate_missing_object 카드로 그려 달라고 한다).",
     ...(spatial ? [TILESET_FAMILY_POLICY_LINE] : []),
     ...(spatial ? [STORE_TILE_SOURCE_POLICY_LINE, OBJECT_GEN_POLICY_LINE] : []),
   ];
