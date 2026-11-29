@@ -220,11 +220,11 @@ source expands mechanically to a complete grid, with no shape generation or twee
 
 ### FantasyPeople Paired Facesets & Pixel Portraits (2026-11-29)
 
-- AI-generated via Antigravity `image-generator` at the user's request so bundled `FantasyPeople1`–`FantasyPeople4` (32/32) walking sprites have matching 48×48 faces, 72px dialogue busts, and 144px full-body pixel-art portraits (24-color chroma-preserving palette, binary alpha on busts/fulls, `#76b8f2` RM2000 sky-blue background on 48×48 faces).
-- Inputs: 8× front+side sprite sheets from `generated/charsets/FantasyPeople1.png`–`FantasyPeople4.png` plus the house pixel-art bust/full style sheet.
-- Runtime facesets: `generated/faceset/missing-fantasy-people1.png` and `missing-fantasy-people2.png` (32 active cells across 2 full 4×4 sheets); standalone faces sliced via `node scripts/slice-faceset-sheets.mjs`.
-- Runtime portraits: `shared/portraits/fp-*/{bust,full}-base.png` (64 PNGs across 32 characters).
-- Pairing: `src/assets/sharedCharacterGraphics.json` (`tex_oprn_charset_fantasy_people1..4`) and `src/assets/sharedPortraitAssets.ts` (`FANTASY_PEOPLE_PORTRAIT_SETS`).
+- AI-generated via Antigravity `image-generator` at the user's request so bundled `FantasyPeople1`–`FantasyPeople6` (48/48) walking sprites have matching 48×48 faces, 72px dialogue busts, and 144px full-body pixel-art portraits (24-color chroma-preserving palette, binary alpha on busts/fulls, `#76b8f2` RM2000 sky-blue background on 48×48 faces).
+- Inputs: 8× front+side sprite sheets from `generated/charsets/FantasyPeople1.png`–`FantasyPeople6.png` plus the house pixel-art bust/full style sheet.
+- Runtime facesets: `generated/faceset/missing-fantasy-people1.png`–`missing-fantasy-people3.png` (48 active cells across 3 full 4×4 sheets); standalone faces sliced via `node scripts/slice-faceset-sheets.mjs`.
+- Runtime portraits: `shared/portraits/fp-*/{bust,full}-base.png` (96 PNGs across 48 characters).
+- Pairing: `src/assets/sharedCharacterGraphics.json` (`tex_oprn_charset_fantasy_people1..6`) and `src/assets/sharedPortraitAssets.ts` (`FANTASY_PEOPLE_PORTRAIT_SETS`).
 
 
 ## Generated bust and full-body portraits for the common expression library (2026-10-01)

@@ -92,6 +92,12 @@ const MISSING_FACE_NAMES = {
     "용인족 진홍 창기사", "칠흑 가면 마검사", "암흑 교단 사령술사", "탄광 곡괭이 광부",
     "항구 노선원 어부", "황금 사자 국왕", "사파이어 왕비", "푸른 왕세자",
   ],
+  "missing-fantasy-people3": [
+    "장미 에메랄드 왕녀", "왕국 근위대장", "왕국 재상", "성문 경비병",
+    "은발 저택 노집사", "홍련 화염 마도사", "빙결 수정 마녀", "뇌전 마도 술사",
+    "전통 뿔 소환사 소녀", "마법 도서관 사서", "성좌 연금술사", "그림자 암살 자객",
+    "방랑 카드 도박사", "황야 현상금 사냥꾼", "할리퀸 궁정 광대", "인자한 마을 촌장",
+  ],
 };
 
 const SHEETS = [
@@ -114,6 +120,7 @@ const SHEETS = [
   // 2026-11-29: FantasyPeople 1~2 짝 얼굴 (48x48, 24색 도트화 — 흉상·전신 초상과 1:1 쌍).
   sheet("assets/generated/faceset/missing-fantasy-people1.png", "generated-faceset-missing-fantasy-people1", "missing"),
   sheet("assets/generated/faceset/missing-fantasy-people2.png", "generated-faceset-missing-fantasy-people2", "missing"),
+  sheet("assets/generated/faceset/missing-fantasy-people3.png", "generated-faceset-missing-fantasy-people3", "missing"),
 ];
 
 function sheet(sheetPath, sheetResourceId, origin) {
