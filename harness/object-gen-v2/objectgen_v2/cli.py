@@ -28,7 +28,13 @@ def cmd_verify(args: argparse.Namespace) -> int:
     failed = 0
     rows = []
     for p in pngs:
-        rep = verify_sprite(p, allowed, forbid_pure_black=args.no_pure_black)
+        rep = verify_sprite(
+            p,
+            allowed,
+            forbid_pure_black=args.no_pure_black,
+            max_oklab_dl=args.max_oklab_dl,
+            max_adj_dl=args.max_adj_dl,
+        )
         rows.append(rep)
         status = "PASS" if rep.ok else "FAIL"
         if not rep.ok:
@@ -36,7 +42,8 @@ def cmd_verify(args: argparse.Namespace) -> int:
         err_s = f" | {'; '.join(rep.errors)}" if rep.errors else ""
         print(
             f"[{status}] {p.name:36s} {rep.width:3d}x{rep.height:<3d} "
-            f"colors={rep.unique_colors:2d} pv={rep.palette_violations} av={rep.alpha_violations} "
+            f"colors={rep.unique_colors:2d} dL={rep.oklab_dl_span:4.1f} adj={rep.adj_oklab_dl:4.2f} "
+            f"pv={rep.palette_violations} av={rep.alpha_violations} "
             f"sha={rep.pixel_sha256[:12]}{err_s}"
         )
     print(f"Summary: {len(rows) - failed}/{len(rows)} PASS")
@@ -114,6 +121,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_ver.add_argument("path", help="Directory of 1x PNGs or a single PNG file")
     p_ver.add_argument("--palette", help="Locked palette .json or .pal file")
     p_ver.add_argument("--no-pure-black", action="store_true", help="Fail if any #000000 pixel is present")
+    p_ver.add_argument("--max-oklab-dl", type=float, help="Max allowed OKLab lightness span (0..100); use <=20.0 for terrains/floors")
+    p_ver.add_argument("--max-adj-dl", type=float, help="Max allowed mean adjacent-pixel OKLab |dL|; use <=3.2 for terrains/floors")
     p_ver.set_defaults(func=cmd_verify)
 
     p_sh = sub.add_parser("sheet", help="Build 4x QA contact sheet PNGs (+ optional HTML gallery)")

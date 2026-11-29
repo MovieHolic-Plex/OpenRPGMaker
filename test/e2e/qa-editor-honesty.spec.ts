@@ -1,8 +1,8 @@
-import { expect, test, type Locator, type Page } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { revealDbRailTab } from "./dbRail";
 
-// QA 네 건: 탭 전용 저장 표시, ChatGPT 안내와 줌 막대 겹침, 조수에게 맡기기의 런타임 오류, 칭호·영어·가져오기 토스트.
-// 동반 서비스가 없어도 안내 띠가 뜨게 로그인 없음으로 응답한다. 작은 일은 409 다음 500(Bun 없음)을 흉내 낸다.
+// QA 네 건: 탭 전용 저장 표시, AI 설정은 프로젝트 메뉴, 조수에게 맡기기의 런타임 오류, 칭호·영어·가져오기 토스트.
+// 캔버스 위 임시 세션·그림 안내 띠는 없다. 작은 일은 409 다음 500(Bun 없음)을 흉내 낸다.
 
 const BUN_ERROR = "bun 이 필요합니다. oh-my-pi 제공자 로그인/전송은 Bun 에서만 로드됩니다.";
 const RUNTIME_KO = "AI 실행 환경을 쓸 수 없어요. Bun 런타임이 설치되지 않았거나 시작되지 않았습니다.";
@@ -33,15 +33,6 @@ async function openEditor(page: Page, search: string): Promise<void> {
   await expect(page.getByTestId("toolbar-save")).toBeVisible({ timeout: 30_000 });
 }
 
-async function hitTestId(page: Page, target: Locator): Promise<string | null> {
-  const box = await target.boundingBox();
-  expect(box).not.toBeNull();
-  return page.evaluate(({ x, y }) => {
-    const node = document.elementFromPoint(x, y);
-    return node?.closest("[data-testid]")?.getAttribute("data-testid") ?? node?.tagName ?? null;
-  }, { x: box!.x + box!.width / 2, y: box!.y + box!.height / 2 });
-}
-
 test.describe("QA editor honesty", () => {
   test.describe.configure({ mode: "serial" });
   test.setTimeout(240_000);
@@ -57,10 +48,12 @@ test.describe("QA editor honesty", () => {
     await expect(page.getByTestId("toolbar-save-autosave")).toContainText("저장 안 됨 · 이 탭에만 있어요");
     await page.screenshot({ path: "/opt/cursor/artifacts/after-save-chip-ko.png" });
 
-    const noticeButton = page.getByTestId("image-generation-notice-action");
-    await expect(noticeButton).toBeVisible({ timeout: 20_000 });
-    expect(await hitTestId(page, noticeButton)).toBe("image-generation-notice-action");
-    await noticeButton.click();
+    await expect(page.getByTestId("save-skip-banner")).toHaveCount(0);
+    await expect(page.getByTestId("image-generation-notice")).toHaveCount(0);
+    await page.getByTestId("menu-project").click();
+    const settingsItem = page.getByTestId("topbar-ai-settings");
+    await expect(settingsItem).toBeVisible({ timeout: 20_000 });
+    await settingsItem.click();
     await expect(page.getByTestId("ai-settings-modal")).toBeVisible({ timeout: 20_000 });
     await page.screenshot({ path: "/opt/cursor/artifacts/after-notice-settings-ko.png" });
     await page.getByTestId("ai-settings-close").click();
@@ -128,17 +121,13 @@ test.describe("QA editor honesty", () => {
     await expect(save).not.toHaveClass(/is-failing/);
     await page.screenshot({ path: "/opt/cursor/artifacts/after-save-chip-en.png" });
 
-    const noticeButton = page.getByTestId("image-generation-notice-action");
-    await expect(noticeButton).toBeVisible({ timeout: 20_000 });
-    expect(await hitTestId(page, noticeButton)).toBe("image-generation-notice-action");
-    const noticeBox = await page.getByTestId("image-generation-notice").boundingBox();
-    if (noticeBox) {
-      await page.screenshot({
-        path: "/opt/cursor/artifacts/after-notice-en.png",
-        clip: { x: 0, y: Math.max(0, noticeBox.y - 8), width: 1440, height: Math.min(220, noticeBox.height + 80) },
-      });
-    }
-    await noticeButton.click();
+    await expect(page.getByTestId("save-skip-banner")).toHaveCount(0);
+    await expect(page.getByTestId("image-generation-notice")).toHaveCount(0);
+    await page.getByTestId("menu-project").click();
+    const settingsItem = page.getByTestId("topbar-ai-settings");
+    await expect(settingsItem).toBeVisible({ timeout: 20_000 });
+    await page.screenshot({ path: "/opt/cursor/artifacts/after-notice-en.png" });
+    await settingsItem.click();
     await expect(page.getByTestId("ai-settings-modal")).toBeVisible({ timeout: 20_000 });
     await page.getByTestId("ai-settings-close").click();
 

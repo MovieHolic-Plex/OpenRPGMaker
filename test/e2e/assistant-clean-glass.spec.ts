@@ -342,7 +342,10 @@ test.describe("assistant clean glass - real editor lifecycle", () => {
         await expect(page.getByTestId("ai-chat-log")).toContainText(ending === "no-write" ? FINAL : RETAINED);
         await expect(page.getByTestId("ghost-inline-accept")).toBeVisible();
         await expect(page.getByTestId("ghost-inline-hold-origin")).toBeVisible();
-        if (ending === "error") await expect(page.getByTestId("ai-error-open-settings")).toBeVisible();
+        if (ending === "error") {
+          await page.getByTestId("ai-error-more").locator("summary").click();
+          await expect(page.getByTestId("ai-error-open-settings")).toBeVisible();
+        }
         await shot(page, `${ending}-settled-region-preserved`, log);
         if (ending === "error") {
           await expect(page.getByTestId("ai-gate-modal")).toHaveAttribute("data-gate-kind", "turn-error");

@@ -34,7 +34,7 @@ export function applyCharsetFrameCropWhenVisible(
   target.style.width = `${CHARSET_FRAME_WIDTH * scale}px`;
   target.style.height = `${CHARSET_FRAME_HEIGHT * scale}px`;
   const paint = (): void => applyCharsetFrameCrop(target, imagePath, selection, scale);
-  const testDom = typeof navigator !== "undefined" && /happy-dom|jsdom/i.test(navigator.userAgent);
+  const testDom = typeof navigator !== "undefined" && /happy-?dom|jsdom/i.test(navigator.userAgent);
   if (testDom || typeof IntersectionObserver !== "function") {
     paint();
     return;

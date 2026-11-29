@@ -1914,3 +1914,10 @@ a = main `ba9fceeca`, b = `0e577d7fe`. 54편 모두 양쪽에서 지어졌고 �
 **3/4 관문:** 스크립트가 새로 찍은 조각 199장(`gate-items.jsonl`, `gate_items.py` 가 이름으로 종류를 정함)을 `object-gate review` 에 냈다. 프로필 4d8774b517f41638 은 rejected(미보정)라 영수증은 조언이다 — 이 그림은 **3/4 관문 미통과**로 다룬다. main 반영 전에 사람·감독 허용이 필요하다.
 
 **남은 것:** 문·출구·적 이벤트 없음(그림뿐). 빙하기 설원 물체 통행은 원본 분할이라 거칠다. 『폴른 스타』 2막 연결(act2Places.ts 의 평면도 맵을 이 장소로 바꾸기)은 하지 않았다.
+
+## 이식 원본 그림 로드(내보내기·하위 폴더, 2026-11-29)
+
+- `tileGraftImageCache` 는 이식 원본 그림을 `withInlineAsset("/assets/…")` 로 연다. 전에는 루트 절대경로로 열어 하위 폴더에 올린 게임에서 404가 났고, 맵 화면(`map-view:`) 오프닝 배경 미리 굽기가 실패했다.
+- 내보내기 모드(`isExportAssetMode`)에서는 프로젝트가 쓰지 않는 원본(`unusedGraftSourceTextureKeysForProject`)을 굽기 목록에서 뺀다. 내보내기에 싣지 않는 그림이라 요청하면 항상 404다(`setSkippedGraftSourceResolver`).
+- `createGraftedTilesetCanvas`·`bakeTilesetTextureCanvas` 의 `expectedMissing` 에 든 원본은 없어도 경고하지 않는다(「…장을 찾지 못해」 부팅 경고 제거).
+- `bundledJsonKeysForProject` 는 `beodeul_city` 타일셋을 쓰면 `beodeulStands`·`beodeulHouseSets` 룩 JSON 을 미리 읽는다. 첫 필드 진입 때 동기 XHR 경고(`[bundled-look-json]`)가 나지 않는다.

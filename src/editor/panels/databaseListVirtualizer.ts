@@ -211,6 +211,8 @@ export function createVirtualList<T>(options: VirtualListOptions<T>): VirtualLis
     render();
   };
   container.addEventListener("scroll", onScroll);
+  // 행을 누르는 순간 브라우저가 포커스 스크롤로 scrollTop 을 끌어올린다. 누르기 직전 자리를 붙잡아 둔다.
+  keepScrollOnPress(container);
   // 렌더 폭 변화(모달 리사이즈 등)에 따라 열 수를 다시 계산한다. 브라우저 전용 —
   // fake DOM(테스트)에는 ResizeObserver 가 없어 무시되고, 테스트는 clientWidth 를
   // 주입한 뒤 scroll 이벤트로 render() 를 트리거해 결정적으로 검증한다.
@@ -260,6 +262,52 @@ export function createVirtualList<T>(options: VirtualListOptions<T>): VirtualLis
       rowsHost.replaceChildren();
     },
   };
+}
+
+/**
+ * 스크롤 상자 안의 항목을 누르면(포커스 기본 동작) 상자가 맨 위로 튀지 않게 한다.
+ * 스크롤바를 잡는 누르기는 상자 자신이 대상이라 그대로 둔다.
+ * 목록을 통째로 다시 만드는 경로는 이 함수가 아니라, 만들기 전에 읽어 둔 scrollTop 을 새 상자에 넣어야 한다.
+ */
+export function keepScrollOnPress(scroller: HTMLElement): void {
+  scroller.addEventListener("pointerdown", (event) => {
+    if (event.target === scroller) return;
+    const top = scroller.scrollTop;
+    const left = scroller.scrollLeft;
+    const pressed = event.target instanceof Node ? event.target : null;
+    const doc = scroller.ownerDocument;
+    // 누르기 직전에 포커스를 가진 요소. 브라우저가 기본 포커스를 옮기기 전에 microtask 가 먼저 돌 수 있어,
+    // 그대로 남아 있는 이 요소를 «포커스가 떠났다»로 읽으면 누른 컨트롤로 가는 포커스 스크롤을 되돌리지 못한다.
+    const initialActive = doc.activeElement;
+    let cancelled = false;
+    // 누른 컨트롤로 가는 포커스는 이 누르기의 스크롤이라 되돌린다.
+    // 그 뒤 방향키로 다른 행에 포커스가 가면, 아직 남은 프레임이 그 스크롤을 덮으면 안 된다.
+    const focusLeftThePress = (): boolean => {
+      const active = doc.activeElement;
+      if (!(active instanceof Node) || !pressed || active === doc.body || active === initialActive) return false;
+      if (active === pressed || pressed.contains(active)) return false;
+      return !(active instanceof Element && active.contains(pressed));
+    };
+    const onFocus = (focusEvent: Event): void => {
+      const next = focusEvent.target;
+      if (!(next instanceof Node) || !pressed) return;
+      if (next === pressed || pressed.contains(next) || (next instanceof Element && next.contains(pressed))) return;
+      cancelled = true;
+    };
+    doc.addEventListener("focusin", onFocus, true);
+    let remaining = typeof requestAnimationFrame === "function" ? 2 : 1;
+    const restore = (): void => {
+      if (focusLeftThePress()) cancelled = true;
+      if (!cancelled && scroller.isConnected) {
+        if (scroller.scrollTop !== top) scroller.scrollTop = top;
+        if (scroller.scrollLeft !== left) scroller.scrollLeft = left;
+      }
+      remaining -= 1;
+      if (remaining <= 0) doc.removeEventListener("focusin", onFocus, true);
+    };
+    queueMicrotask(restore);
+    if (typeof requestAnimationFrame === "function") requestAnimationFrame(restore);
+  }, true);
 }
 
 function readNumber(node: HTMLElement, key: "scrollTop" | "clientHeight"): number {

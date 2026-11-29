@@ -98,7 +98,7 @@ import { createLlmIntentDeclarer, type IntentDeclarer } from "@/ai/intentDeclara
 import type { SessionTurnScope } from "@/ai/assistantSession";
 import { AUTONOMY_LEVELS, resolveAutonomy, type AutonomyLevel, type AutonomyResolution } from "@/ai/autonomyLevels";
 import { configWithQuickModel } from "@/ai/quickModelSwitch";
-import { isAutonomyLevel, loadAiConfig, reportTransportHealth, saveAiConfig, type AiConfig } from "@/ai/llmClient";
+import { AI_CONFIG_CHANGED_EVENT, isAutonomyLevel, loadAiConfig, reportTransportHealth, saveAiConfig, type AiConfig } from "@/ai/llmClient";
 import { getOhMyPiProvider, parseOhMyPiProvider } from "@/ai/ohMyPiProviders";
 import { quotaStatusLine } from "@/ai/providerQuota";
 import { imagePlanBuildNote, type ImagePlanRead, type ImagePlanScene } from "@/ai/imagePlan";
@@ -209,7 +209,9 @@ import { createAiActionMenuItems, type AiActionMenuActions } from "./aiActionMen
 import { downloadAiUsageLogText } from "./aiUsageLogDownload";
 import { createComposerElements, type ComposerElements, type ComposerMode, type ComposerPopover } from "./aiComposer";
 import { createPlanningReuseControl, type PlanningReuseControl } from "./aiPlanningReuse";
-import { describePlanningReuse } from "@/project/mapPlanningItems";
+import { activePlanningItems, describePlanningReuse } from "@/project/mapPlanningItems";
+import { listMapPlanningItems } from "@/editor/mapPlanningActions";
+import { currentPlanningMapId } from "@/editor/panels/aiPlanningList";
 import { deckIcon } from "./aiDeckIcons";
 import { createDeckMoveChrome } from "./aiDeckMoveChrome";
 import { createDeckRail, deckStateOfTone, type DeckState } from "./aiDeckRail";
@@ -1551,7 +1553,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
           }));
         } },
       }));
-      else notice.append(el("button", { text: recovery.kind === "needs-reconciliation" ? "현재 프로젝트 확인" : "새 요청 입력",
+      else notice.append(el("button", { class: "ai-assistant-action", text: recovery.kind === "needs-reconciliation" ? "현재 프로젝트 확인" : "새 요청 입력",
         attrs: { type: "button" }, dataset: { testid: "ai-run-recovery-choice" }, on: { click: () => { clearRecovery(thread); input.focus(); } } }));
       thread.log.append(notice);
     };
@@ -1801,10 +1803,10 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
           thread.pendingResume = { from: journal.key, task: text.trim(), doneMapIds };
           input.value = text; input.dispatchEvent(new Event("input")); void send();
         };
-        notice.append(el("button", { text: "이어 하기", attrs: { type: "button" }, dataset: { testid: "ai-run-resume" },
+        notice.append(el("button", { class: "ai-assistant-action is-primary", text: "이어 하기", attrs: { type: "button" }, dataset: { testid: "ai-run-resume" },
           on: { click: () => { void resumeOnOriginalProvider(journal, notice, sendResume); } } }));
       }
-      notice.append(el("button", { text: "다시 보내기", attrs: { type: "button" }, dataset: { testid: "ai-run-resend" },
+      notice.append(el("button", { class: "ai-assistant-action", text: "다시 보내기", attrs: { type: "button" }, dataset: { testid: "ai-run-resend" },
         on: { click: () => { if (thread !== viewed) return; clearRecovery(thread); input.value = interrupted.request; input.dispatchEvent(new Event("input")); void send(); } } }));
       thread.recoveryNotice = notice;
       thread.log.append(notice);
@@ -3126,8 +3128,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       const original = `${decision.providerId}${journal.model ? ` · ${journal.model}` : ""}`;
       notice.replaceChildren(
         el("span", { text: `원래 연결(${original})을 지금 쓸 수 없습니다(${decision.reason === "limited" ? "사용 한도" : "연결 안 됨"}). 연결을 고치거나 지금 연결로 이어 할지 고르세요.` }),
-        el("button", { text: "AI 설정 열기", attrs: { type: "button" }, dataset: { testid: "ai-run-resume-settings" }, on: { click: () => openAiSettings("first") } }),
-        el("button", { text: "지금 연결로 이어 하기", attrs: { type: "button" }, dataset: { testid: "ai-run-resume-current" }, on: { click: proceed } }),
+        el("button", { class: "ai-assistant-action", text: "AI 설정 열기", attrs: { type: "button" }, dataset: { testid: "ai-run-resume-settings" }, on: { click: () => openAiSettings("first") } }),
+        el("button", { class: "ai-assistant-action is-primary", text: "지금 연결로 이어 하기", attrs: { type: "button" }, dataset: { testid: "ai-run-resume-current" }, on: { click: proceed } }),
       );
       return;
     }
@@ -4144,6 +4146,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   // 선택 영역 칩 자동 부착(스펙 §4 3-C): 새 선택은 자동 활성, ×로 끈 선택은 키가 같는 동안 재부착 금지.
   const selectionKeyOf = (sel: { mapId: string; x: number; y: number; width: number; height: number } | null): string | null =>
     sel ? `${sel.mapId}:${sel.x}:${sel.y}:${sel.width}:${sel.height}` : null;
+  let syncPlanningMenu = (): void => {};
   const refreshContextChips = (): void => {
     if (typeof document === "undefined") return; // fakeDom 해제 후 잔존 구독 가드(테스트).
     const state = editorState.get();
@@ -4173,6 +4176,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       const reuseCount = planningReuseControl.resolvedItems().length;
       planningReuseControl.chip.hidden = reuseCount === 0;
       if (reuseCount > 0) chips.push(planningReuseControl.chip);
+      syncPlanningMenu();
     }
     // idle 상태는 컨텍스트 칩을 숨기지만, 선택 스코프가 붙어 있으면 그 칩만은 보여야 한다 —
     // 안 보이면 사용자는 스코프가 붙는지 모르고 ×도 누를 수 없다(2026-09-03 실측 7건 전부 display:none).
@@ -4657,6 +4661,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
 
   // 맥락 게이지: 숫자는 전부 세션이 계산한다(자동 압축 임계와 동일 입력). 세션이 아직 없으면
   // usage 는 null 이고 게이지는 "맥락 —" 으로 남는다.
+  let compactChip: HTMLButtonElement | null = null;
   contextMeter = createAiContextMeter({
     read: readContextSnapshot,
     onCompact: () => {
@@ -4667,6 +4672,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       openComposerPopover?.(composerPopoverKind?.() === "context" ? null : "context");
       contextMeter?.refresh();
     },
+    onTone: (tone) => { if (compactChip) compactChip.hidden = tone !== "near" && tone !== "warn"; },
   });
 
   // 하단 컴포저: 입력 + 고정 액션 행 한 줄(세로 레일 없음).
@@ -4902,26 +4908,29 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   const dockJobEntry = createJobEntry("dock");
   const railJobEntry = createJobEntry("rail");
   // 버튼 줄이기 2회차: 「새 대화」·모델 칩은 ⋯ 메뉴 안으로(아래 secondaryActions). 레일 머리는 ⋯ 와 접기만 남는다.
-  rail.actions.append(dockJobEntry.button, peek.headerButton, composerShell.menuToggle, collapseButton);
+  rail.actions.append(dockJobEntry.button, composerShell.menuToggle, collapseButton);
   peek.headerButton.addEventListener("click", () => suggestions.refresh());
-  const secondaryActions = el("div", { class: "ai-chat-secondary-actions" });
-  for (const [button, label] of [
-    [composerShell.newChatButton, "새 대화"],
-    [composerShell.preferenceToggle, "AI가 기억한 취향"],
-    [composerShell.planningToggle, "저장한 기획"],
-  ] as const) {
-    if (!button) continue;
-    button.append(el("span", { text: label }));
-    secondaryActions.append(button);
-  }
-  secondaryActions.append(contextMeter.button);
+  const menuLabeled = (button: HTMLElement | null, label: string): void => {
+    if (!button || button.querySelector(".ai-command-menu-label")) return;
+    button.classList.add("ai-assistant-menu-row");
+    button.append(el("span", { class: "ai-command-menu-label", text: label }));
+  };
+  menuLabeled(composerShell.newChatButton, "새 대화");
+  menuLabeled(composerShell.preferenceToggle, "AI가 기억한 취향");
+  menuLabeled(composerShell.planningToggle, "저장한 기획");
+  const planningMenuItem = composerShell.planningToggle;
+  syncPlanningMenu = (): void => {
+    if (!planningMenuItem) return;
+    planningMenuItem.hidden = activePlanningItems(listMapPlanningItems(currentPlanningMapId())).length === 0;
+  };
+  syncPlanningMenu();
   // 메뉴 안에서 새 대화를 시작하면 메뉴를 닫는다 — 빈 대화 위에 메뉴가 남아 입력칸을 가리지 않게.
   composerShell.newChatButton.addEventListener("click", () => { if (composerPopoverKind() === "menu") openComposerPopover(null); });
   // 상태 문장은 레일이 든다 — 컴포저 행의 상태 그룹은 멈추기 버튼 자리만 남는다.
   rail.statusSlot.append(status);
   const quotaChip = renderAiQuotaChip(() => openAiSettings("first"));
-  // 모델·연결 칩은 ⋯ 메뉴 안의 한 줄이다(버튼 줄이기 2회차) — 레일에는 상태 문장만 남는다. 연결이 없을 때는 잠금 막의 「AI 연결하기」가 같은 창을 연다.
-  secondaryActions.append(quotaChip.element);
+  // 모델 이름은 설정 시트 맨 위에만 둔다. 연결이 없을 때는 잠금 막의 「AI 연결하기」가 같은 창을 연다.
+  void quotaChip;
   // ⋯ 메뉴·성향·맥락 팝오버는 토글이 있는 레일 아래 오른쪽에 붙는다 — 열림/닫힘 기계는 컴포저 것 그대로.
   // 컴포저 위로 띄우면 기록과 레일을 덮어 토글 자신이 가려진다(실측 2026-09-03).
   rail.root.append(commandMenu, composerShell.preferencePopover, composerShell.planningPopover, contextMeter.popover);
@@ -5423,10 +5432,105 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     mountResizeHandle();
   };
   applyAssistantViewPolicy();
-  // 자주 쓰는 것만 펴 두고, 진단·저작 모달·유지보수는 「고급·진단」 한 칸으로 접는다(2026-10-08 옵션 정리).
-  const advancedMenu = el("details", { class: "ai-command-menu-advanced", dataset: { testid: "ai-command-menu-advanced" } });
-  advancedMenu.append(el("summary", { class: "ai-command-menu-advanced-summary", children: [el("span", { text: "고급·진단" }), el("span", { class: "ai-command-menu-meta", text: ` ${composerMenu.advanced.length}` })] }), ...composerMenu.advanced);
-  commandMenu.replaceChildren(secondaryActions, ...composerMenu.primary, advancedMenu);
+  // ⋯ 는 네 줄만. 나머지(지침·프리셋·진단)는 설정 시트. 모델 이름은 그 시트 맨 위.
+  const byTestId = (id: string): HTMLElement | null => composerMenu.items.find((item) => item.dataset.testid === id) ?? null;
+  const promoted = ["ai-command-menu-instructions", "ai-command-menu-acceptance-show", "feature16-open-quests-composer", "feature16-open-presets-composer", "feature16-open-library-composer"];
+  const promotedItems = promoted.flatMap((id) => { const node = byTestId(id); return node ? [node] : []; });
+  const devItems = composerMenu.advanced.filter((item) => !promoted.includes(item.dataset.testid ?? ""));
+  const compactItem = devItems.find((item) => item.dataset.testid === "ai-command-menu-compact");
+  if (compactItem) compactItem.hidden = true;
+  let sheet: HTMLElement | null = null;
+  let onSettingsEscape: (event: KeyboardEvent) => void = () => {};
+  const closeSheet = (): void => {
+    if (!sheet || sheet.hidden) return;
+    sheet.hidden = true;
+    document.removeEventListener("keydown", onSettingsEscape);
+  };
+  const dev = el("details", { class: "ai-command-menu-advanced ai-assistant-settings-dev", dataset: { testid: "ai-command-menu-advanced" } });
+  dev.append(
+    el("summary", { class: "ai-command-menu-advanced-summary", children: [el("span", { text: "고급·진단" })] }),
+    ...devItems,
+    el("button", {
+      class: "ai-command-menu-item",
+      attrs: { type: "button", role: "menuitem" },
+      dataset: { testid: "ai-command-menu-wide" },
+      children: [deckIcon("expand"), el("span", { class: "ai-command-menu-label", text: "크게 보기" })],
+      on: { click: () => { closeSheet(); panel.querySelector<HTMLButtonElement>("[data-testid='ai-wide-open']")?.click(); } },
+    }),
+    el("button", {
+      class: "ai-command-menu-item",
+      attrs: { type: "button", role: "menuitem" },
+      dataset: { testid: "ai-debug-meta-toggle" },
+      children: [deckIcon("eye"), el("span", { class: "ai-command-menu-label", text: "실행 정보" })],
+      on: { click: () => { const on = panel.dataset.aiDebug === "1"; if (on) delete panel.dataset.aiDebug; else panel.dataset.aiDebug = "1"; } },
+    }),
+  );
+  const modelLine = el("button", {
+    class: "ai-assistant-settings-model",
+    attrs: { type: "button", "aria-label": "AI 설정 열기" },
+    dataset: { testid: "ai-assistant-settings-model" },
+    on: { click: () => { closeSheet(); openAiSettings("first"); } },
+  }) as HTMLButtonElement;
+  const paintModelLine = (): void => { modelLine.textContent = modelChipLabel() ?? "모델"; };
+  paintModelLine();
+  if (typeof window !== "undefined") window.addEventListener(AI_CONFIG_CHANGED_EVENT, paintModelLine);
+  quotaChip.element.hidden = true;
+  const settingsSheet = el("div", {
+    class: "ai-composer-popover ai-assistant-settings-sheet",
+    attrs: { hidden: "", role: "dialog", "aria-label": "설정" },
+    dataset: { testid: "ai-assistant-settings-sheet" },
+    children: [modelLine, ...promotedItems, dev, quotaChip.element],
+  });
+  sheet = settingsSheet;
+  settingsSheet.hidden = true;
+  const settingsItem = el("button", {
+    class: "ai-command-menu-item ai-assistant-menu-row",
+    attrs: { type: "button", role: "menuitem", "aria-label": "설정" },
+    dataset: { testid: "ai-command-menu-settings" },
+    children: [deckIcon("gear"), el("span", { class: "ai-command-menu-label", text: "설정" })],
+    on: { click: () => {
+      closeCommandMenu();
+      settingsSheet.hidden = false;
+      document.addEventListener("keydown", onSettingsEscape);
+    } },
+  });
+  onSettingsEscape = (event: KeyboardEvent): void => {
+    if (event.key !== "Escape" || settingsSheet.hidden) return;
+    event.preventDefault();
+    closeSheet();
+    composerShell.menuToggle.focus();
+  };
+  const logItem = el("button", {
+    class: "ai-command-menu-item ai-assistant-menu-row",
+    attrs: { type: "button", role: "menuitem" },
+    dataset: { testid: "ai-command-menu-logs" },
+    children: [deckIcon("export"), el("span", { class: "ai-command-menu-label", text: "로그" })],
+    on: { click: () => { closeCommandMenu(); panel.querySelector<HTMLButtonElement>("[data-testid='ai-workspace-logs-toggle']")?.click(); } },
+  });
+  commandMenu.replaceChildren(
+    composerShell.newChatButton,
+    settingsItem,
+    ...(composerShell.preferenceToggle ? [composerShell.preferenceToggle] : []),
+    logItem,
+    ...(planningMenuItem ? [planningMenuItem] : []),
+  );
+  rail.root.append(settingsSheet);
+  const onSettingsPointerDown = (event: Event): void => {
+    if (settingsSheet.hidden) return;
+    const target = event.target;
+    if (target instanceof Node && (settingsSheet.contains(target) || settingsItem.contains(target))) return;
+    closeSheet();
+  };
+  if (typeof document !== "undefined") document.addEventListener("pointerdown", onSettingsPointerDown);
+  compactChip = el("button", {
+    class: "ai-context-compact-chip",
+    text: "맥락 압축",
+    attrs: { type: "button", hidden: "", title: "맥락 압축" },
+    dataset: { testid: "ai-context-compact-chip" },
+    on: { click: () => { void compactContextNow(); } },
+  }) as HTMLButtonElement;
+  const composerBox = commandBar.querySelector(".ai-composer");
+  if (composerBox) commandBar.insertBefore(compactChip, composerBox);
   syncGlassIdle();
 
   // 초기 적용: 스튜디오가 켜져 있으면 스튜디오가 이기고, 아니면 기록 패널은 숨긴다.
@@ -5832,6 +5936,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     teamPanel.dispose();
 
     if (typeof window !== "undefined") {
+      window.removeEventListener(AI_CONFIG_CHANGED_EVENT, paintModelLine);
       window.removeEventListener(AI_SELECTION_CONTEXT_EVENT, handleSelectionContextEvent);
       window.removeEventListener(AI_REGION_HANDOFF_EVENT, handleRegionHandoff);
       window.removeEventListener(MAP_EDIT_HISTORY_EVENT, refreshUndoLastButton);
@@ -5847,7 +5952,9 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     }
     if (typeof document !== "undefined") {
       document.removeEventListener("pointerdown", onMoreMenuPointerDown);
+      document.removeEventListener("pointerdown", onSettingsPointerDown);
       document.removeEventListener("keydown", onMoreMenuKeyDown);
+      document.removeEventListener("keydown", onSettingsEscape);
       document.body?.classList.remove("ai-command-bar-active", "ai-panel-docked", "ai-studio-open", "ai-dock-collapsed", "has-assistant-open");
     }
 
