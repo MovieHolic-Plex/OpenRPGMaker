@@ -19,6 +19,7 @@ import { selectTileRegion } from "@/editor/mapClipboard";
 import { canEditMap, toastMapEditLockNotice } from "@/editor/mapEditLocks";
 import { appendCellCountToLatestMapEdit, getMapEditHistoryMarker, recordMapEditIfChanged } from "@/editor/mapEditHistory";
 import { beginKitStampCapture, checkKitStampConditions, commitKitStampCapture } from "@/editor/structurePlacementActions";
+import { paletteStampFromKit } from "@/editor/harnessSuggestion/structureKitModel";
 import { paletteStampOrigin, type PaletteStamp } from "@/editor/tilePaletteStamp";
 import { beodeulPlaceableObjectForKit } from "@/assets/beodeulPlaceableObjects";
 import { layerTilePickAt, visibleTilePickAt, type VisibleTilePick } from "@/editor/tilePicking";
@@ -145,6 +146,7 @@ export class TilePaintEngine {
     this.deps.updatePointerStatus(ptr);
 
     const tool = editorState.get().tool;
+    if (tool === "wfc") return;
     const layer = editorState.get().layer;
     if (!canEditMap(mid) && toolCanMutateMap(tool)) {
       this.deps.setPaintState({ isPainting: false, lastPaintKey: "" });
@@ -226,11 +228,43 @@ export class TilePaintEngine {
           if (activePaletteStamp) {
             // Combo Brush 경계 판정 — 미리보기와 **같은** 모델(evaluateComboBrushPlacement)을 탄다.
             // 발자국이 통째로 맵 밖이면 아무 칸도 쓰지 않고 진단만 돌려준다 — 패턴이 반쪽만 남지 않는다.
+            let stamp = activePaletteStamp;
             const comboMap = store.getCurrent().maps[mid];
+            const comboTileset = comboMap ? store.getCurrent().tilesets[comboMap.tilesetId] : undefined;
+            if (
+              comboMap &&
+              (!comboTileset ||
+                (stamp.source.tilesetId && stamp.source.tilesetId !== comboMap.tilesetId))
+            ) {
+              editorState.set({ activePaletteStamp: null });
+              return;
+            }
+            if (comboTileset && stamp.kitId) {
+              const currentKit = comboTileset.structureKits?.find((k) => k.id === stamp.kitId);
+              if (!currentKit) {
+                editorState.set({ activePaletteStamp: null });
+                return;
+              }
+              const rebound = paletteStampFromKit(currentKit, comboTileset.id);
+              if (
+                stamp.cells.length !== rebound.cells.length ||
+                stamp.cells.some((cell, index) => {
+                  const next = rebound.cells[index];
+                  return !next || cell.dx !== next.dx || cell.dy !== next.dy || cell.layer !== next.layer || cell.tile !== next.tile;
+                })
+              ) {
+                stamp = rebound;
+                editorState.set({ activePaletteStamp: rebound });
+              }
+            }
+            if (comboTileset && stamp.cells.some((c) => c.tile >= comboTileset.count)) {
+              editorState.set({ activePaletteStamp: null });
+              return;
+            }
             if (comboMap) {
               const verdict = evaluateComboBrushPlacement({
                 bounds: { height: comboMap.height, width: comboMap.width },
-                stamp: activePaletteStamp,
+                stamp,
                 x,
                 y,
               });
@@ -250,8 +284,8 @@ export class TilePaintEngine {
             // hard 를 어기면 **칠하지 않는다**. 예전에는 조건이 산문뿐이라 아무 일도 일어나지 않았고,
             // 「화덕은 북벽에 붙는다」 같은 말이 지켜지는지 확인할 방법이 없었다.
             // 토스트는 스트로크 첫 타일에서만 — 드래그로 같은 말을 수십 번 띄우지 않는다.
-            const origin = paletteStampOrigin(activePaletteStamp, x, y);
-            const kitId = activePaletteStamp.kitId;
+            const origin = paletteStampOrigin(stamp, x, y);
+            const kitId = stamp.kitId;
             if (comboMap && kitId && beodeulPlaceableObjectForKit(kitId)?.surface === "water") {
               const tileset = store.getCurrent().tilesets[comboMap.tilesetId];
               const kit = tileset?.structureKits?.find(candidate => candidate.id === kitId);
@@ -264,7 +298,7 @@ export class TilePaintEngine {
                 return;
               }
             }
-            const conditions = checkKitStampConditions(mid, activePaletteStamp, origin.x, origin.y);
+            const conditions = checkKitStampConditions(mid, stamp, origin.x, origin.y);
             if (conditions && conditions.verdict.blocked.length > 0) {
               // 스트로크 첫 타일이 아니라 **첫 거부**에서 알린다. 유효한 자리에서 드래그를 시작해
               // 안 되는 자리로 넘어가면 예전 규칙(firstStrokeTile)에서는 아무 말도 없이 칠이 멈춰,
@@ -284,20 +318,20 @@ export class TilePaintEngine {
               toast(conditions.verdict.warnings.map((failure) => failure.text).join(" / "), "info");
             }
             // 계단 키트: 들어서는 앞 칸이 막혔으면 알린다(찍기는 막지 않는다 — 앞 칸을 나중에 비울 수 있다). project/stairs/placement.ts
-            if (firstStrokeTile && activePaletteStamp.kitId && !this.placementNoticeShown && comboMap) {
+            if (firstStrokeTile && stamp.kitId && !this.placementNoticeShown && comboMap) {
               const ts = store.getCurrent().tilesets[comboMap.tilesetId];
-              const kit = ts?.structureKits?.find((k) => k.id === activePaletteStamp.kitId);
+              const kit = ts?.structureKits?.find((k) => k.id === stamp.kitId);
               const stairProblem = ts && kit ? stairApproachProblem(comboMap, ts, kit, origin.x, origin.y) : null;
               if (stairProblem) { this.placementNoticeShown = true; toast(stairProblem, "info"); }
             }
             // 구조물 배치 기록은 **스트로크의 첫 타일에서 한 번만** — 드래그로 배치가 수십 개 생기는 것을 막는다.
             // 구조물 킷이 아닌 스탬프(일반 드래그 선택·실내 오브젝트)는 beginKitStampCapture 가 null 을 준다.
-            const capture = firstStrokeTile ? beginKitStampCapture(mid, activePaletteStamp, origin.x, origin.y) : null;
+            const capture = firstStrokeTile ? beginKitStampCapture(mid, stamp, origin.x, origin.y) : null;
             applyPaletteStamp({
               autoConnect: autoConnectMode,
               bounds: comboMap ? { height: comboMap.height, width: comboMap.width } : null,
               mapId: mid,
-              stamp: activePaletteStamp,
+              stamp,
               x,
               y,
             });

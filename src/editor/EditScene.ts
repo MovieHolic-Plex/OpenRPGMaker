@@ -1512,7 +1512,7 @@ export class EditScene extends PhaserRuntime.Scene {
     const state = editorState.get();
     // Select's unoccupied outside-map target is neutral. Inside-map selection,
     // paint/event tools, existing selections and placement previews own their drag.
-    if (ptr.button !== 0 || state.tool !== "select" || state.selection || state.activePaletteStamp
+    if (ptr.button !== 0 || (state.tool !== "select" && state.tool !== "wfc") || state.selection || state.activePaletteStamp
       || shouldDeferCameraFocus(this.pointerGestureState())) return false;
     const mapId = this.mapId();
     const map = mapId && store.getCurrent().maps[mapId];

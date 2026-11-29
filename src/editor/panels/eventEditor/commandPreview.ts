@@ -2098,6 +2098,8 @@ function describeRuntimeEffect(cmd: Command, simState: PreviewSimState, _hostEve
       return `일정표 ${cmd.scheduleId} 실행`;
     case "script":
       return `스크립트 실행${cmd.summary ? ` — ${cmd.summary}` : ""}`;
+    case "pluginCommand":
+      return `플러그인 명령 — ${cmd.pluginId || "(미선택)"}.${cmd.command || "(미선택)"}`;
     case "callMapEvent":
       return `맵 이벤트 ${cmd.eventId} 호출`;
     case "setLighting":

@@ -39,6 +39,7 @@ export const TOOL_LABELS: Readonly<Record<string, ToolLabelEntry>> = {
   paint_road: build("길 놓기", "road"),
   paint_tiles: build("타일 칠하기", "grid"),
   fill_region: build("영역 채우기", "grid"),
+  fill_region_wfc: build("영역 자동 채우기", "tree"),
   clear_region: build("영역 비우기", "grid"),
   place_props: build("소품 놓기", "box"),
   place_door: build("문 달기", "door"),
@@ -627,6 +628,13 @@ export const TOOL_LABELS: Readonly<Record<string, ToolLabelEntry>> = {
   read_team_messages: inspect("팀 메시지 읽기", "link"),
   wait_team_messages: inspect("팀 메시지 기다리기", "clock"),
   acknowledge_team_message: system("팀 메시지 반영 확인", "check"),
+  // ── 플러그인(Phase 1~4) ──
+  list_plugins: inspect("플러그인 목록 보기", "list"),
+  upsert_plugin: system("플러그인 설치·수정", "spark"),
+  configure_plugin: system("플러그인 설정 바꾸기", "gear"),
+  remove_plugin: system("플러그인 제거", "gear"),
+  dry_run_plugin: inspect("플러그인 검사·드라이런", "eye"),
+  run_plugin_editor_action: system("플러그인 에디터 액션 실행", "spark"),
 };
 
 const READ_PREFIXES = ["get_", "show_", "find_", "list_", "query_", "check_", "lint_", "evaluate_", "explain_", "analyze_", "look_"] as const;

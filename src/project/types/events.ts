@@ -762,6 +762,16 @@ export type Command =
     }
   | {
       /**
+       * Invokes a command declared by an installed sandboxed plugin (openwiki/plugins.md).
+       * Runs inside the plugin's isolated QuickJS-wasm runtime; awaitable game.* calls execute as child commands.
+       */
+      kind: "pluginCommand";
+      pluginId: string;
+      command: string;
+      args?: Record<string, string | number | boolean>;
+    }
+  | {
+      /**
        * 전술(격자) 전투. 파티와 적 그룹을 작은 격자 양 끝에 세우고 이동력(칸) 안 이동 + 인접 공격을
        * 번갈아 하다 한쪽이 전멸하면 끝난다. 결과는 세션 battleResult 와 victoryBranch/defeatBranch 로 이어진다.
        * canLose=false 인데 지면 게임 오버. player/tacticsBattle.ts.

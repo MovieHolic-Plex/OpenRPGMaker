@@ -64,10 +64,14 @@ function readable(map: GameMap, key: string, name: string, at: Cell, commands: C
   } as unknown as GameEvent);
 }
 
+export function isBeodeulSandPathLabel(label: string | undefined): boolean {
+  return Boolean(label && (label.startsWith("버들항 · 모랫길") || label.startsWith("버들항 v2 바닥 · 버들항 모랫길")));
+}
+
 function trailOf(project: Project, map: GameMap): Set<number> {
   const meta = (project.tilesets[map.tilesetId] as unknown as { tileMeta?: ({ label?: string } | null)[] }).tileMeta ?? [];
   const out = new Set<number>();
-  for (let i = 0; i < map.lowerTiles.length; i += 1) if ((meta[map.lowerTiles[i]!]?.label ?? "").startsWith("버들항 · 모랫길")) out.add(i);
+  for (let i = 0; i < map.lowerTiles.length; i += 1) if (isBeodeulSandPathLabel(meta[map.lowerTiles[i]!]?.label)) out.add(i);
   return out;
 }
 

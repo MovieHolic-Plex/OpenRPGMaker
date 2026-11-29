@@ -23,6 +23,7 @@ import { applyGeneratedBattleEffectSkillBindings } from "./generatedBattleEffect
 import { normalizeBattleAnimationRecord } from "../databaseAnimationRecordModel";
 import { normalizeSkillRecord } from "../databaseRecordModel";
 import { DEFAULT_ANIMATION_ID, DEFAULT_SKILL_ID, DEFAULT_STATE_ID } from "./constants";
+import { withDefaultStateIcons } from "./stateIcons";
 import { retroClassSkillRecords } from "./retroClassSkillRecords";
 import { retroMonsterSkillRecords } from "./retroMonsterSkillRecords";
 import { retroRosterSkillRecords } from "./retroRosterRecords";
@@ -122,7 +123,7 @@ export function defaultSkillRecords(): SkillRecord[] {
 }
 
 export function defaultStateRecords(): StateRecord[] {
-  return [
+  return withDefaultStateIcons([
     // 독: 매 턴 지속 피해, 전투 종료 후에도 유지(해독 필요). 3턴째부터 자연 회복 시도.
     { id: DEFAULT_STATE_ID, name: "독", battleAura: "poison-bubble", restriction: "없음", removalCondition: "전투 종료 후 유지", recoverNaturallyFromTurn: 3, recoverNaturallyChance: 20 },
     // 수면: 행동 불가, 피격 시 50% 해제, 전투 종료 시 해제.
@@ -148,6 +149,8 @@ export function defaultStateRecords(): StateRecord[] {
     { id: "state_agility_down", name: "민첩 하락", restriction: "없음", removalCondition: "전투 종료", recoverNaturallyFromTurn: 4, recoverNaturallyChance: 25, runtimeEffects: { agilityMultiplier: 0.5, removeOnBattleEnd: true } },
     // 마비: 행동을 막지만 2턴부터 35% 확률로 자연 회복한다.
     { id: "state_paralysis", name: "마비", restriction: "행동 불가", removalCondition: "턴 경과", recoverNaturallyFromTurn: 2, recoverNaturallyChance: 35, runtimeEffects: { restrictsAction: true, removeOnBattleEnd: true } },
+    // 기절: 다음 차례 한 번을 막고, 그 다음 차례 업킵에서 반드시 풀린다.
+    { id: "state_stun", name: "기절", battleAura: "freeze-grey", restriction: "행동 불가", removalCondition: "턴 경과", recoverNaturallyFromTurn: 2, recoverNaturallyChance: 100, runtimeEffects: { restrictsAction: true, removeOnBattleEnd: true } },
     // 맹독: 독보다 강한 턴당 최대 HP 12% 피해, 치료 전까지 유지한다.
     { id: "state_deep_poison", name: "맹독", battleAura: "poison-bubble", restriction: "없음", removalCondition: "전투 종료 후 유지", recoverNaturallyFromTurn: 4, recoverNaturallyChance: 10, runtimeEffects: { hpDamagePercentPerTurn: 12, removeOnBattleEnd: false } },
     // 재생: 턴당 최대 HP 8%를 회복하고 전투 종료 시 해제한다.
@@ -157,6 +160,9 @@ export function defaultStateRecords(): StateRecord[] {
     // ── 기믹 상태(2차 로스터 기믹 명시화, 2026-09-29). 크로노 트리거·FF6·FFT 의 시간·방어막·약점 만들기 ──
     // 암흑: 통상 공격 명중 절반(연막·먹물).
     { id: "state_blind", name: "암흑", battleAura: "dark-fog", restriction: "없음", removalCondition: "전투 종료", accuracyModifier: 50, recoverNaturallyFromTurn: 3, recoverNaturallyChance: 30, runtimeEffects: { removeOnBattleEnd: true } },
+    // 혼란: 업킵이 행동보다 먼저라 maxTurns 4 가 강제 공격을 세 번 남긴다. 자연 회복은 그 뒤에만 굴린다.
+    // 몬스터 대치(gen1)는 volatileStatus 로 자해 판정을 쓴다.
+    { id: "state_confusion", name: "혼란", battleAura: "berserk-pulse", restriction: "없음", removalCondition: "전투 종료", volatileStatus: "confusion", recoverNaturallyFromTurn: 5, recoverNaturallyChance: 40, runtimeEffects: { forcedAction: "attackRandom", maxTurns: 4, removeOnBattleEnd: true } },
     // 스톱: 게이지가 멈추고 행동 불가. 짧게(2턴부터 50%) 풀린다.
     { id: "state_stop", name: "스톱", battleAura: "freeze-grey", restriction: "행동 불가", removalCondition: "턴 경과", recoverNaturallyFromTurn: 2, recoverNaturallyChance: 50, runtimeEffects: { freezesGauge: true, restrictsAction: true, removeOnBattleEnd: true } },
     // 프로텍트: 공격력 계열 피해를 ⅔ 로(방어 배율 1.5).
@@ -192,7 +198,7 @@ export function defaultStateRecords(): StateRecord[] {
     // 바위 둔갑(변신): 그림이 이끼 골렘 9칸 시트로 바뀌고 단단해지는 대신 느려진다. 너구리 「둔갑」.
     { id: "state_form_stone", name: "바위 둔갑", restriction: "없음", removalCondition: "전투 종료", recoverNaturallyFromTurn: 4, recoverNaturallyChance: 30, runtimeEffects: { transformResourceId: "party-pixel-monster4-5", defenseMultiplier: 1.8, agilityMultiplier: 0.7, removeOnBattleEnd: true } },
     { id: "state_doom", name: "선고", battleAura: "dark-fog", restriction: "없음", removalCondition: "전투 종료", runtimeEffects: { doomTurns: 3, removeOnBattleEnd: true } },
-  ];
+  ]);
 }
 
 export function defaultBattleAnimationRecords(): BattleAnimationRecord[] {

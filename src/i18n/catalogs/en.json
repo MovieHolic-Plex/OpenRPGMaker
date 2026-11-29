@@ -12476,6 +12476,7 @@
 "영역 안에서는 전권이다:":"Within the region, everything goes:",
 "영역 옮기기":"Move region",
 "영역 읽기":"Read region",
+"영역 자동 채우기":"Auto-fill region",
 "영역 자르기/다듬기로 검수한 초안이 바뀌어 적용하지 않았습니다. 영역 안에서 다시 요청해 주세요.":"The draft checked with crop/trim was modified and not applied. Please request again within the region.",
 "영역 작업":"Region operations",
 "영역 작업 감사·툴 로그 JSON 복사 (실행 시 localStorage/DB에도 자동 저장)":"Copy region operation audit/tool log as JSON (also auto-saved to localStorage/DB on run)",

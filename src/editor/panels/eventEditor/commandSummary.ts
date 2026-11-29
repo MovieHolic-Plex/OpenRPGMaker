@@ -228,6 +228,10 @@ const commandSummaryPartHandlers: CommandSummaryPartHandlers = {
     const sentence = cmd.explanation && cmd.explanation.sourceHash === scriptSourceHash(cmd.source) ? cmd.explanation.lines[0] : undefined;
     return sentence ? commandLine("스크립트", valuePart(title), plainPart(` — ${sentence}`)) : commandLine("스크립트", valuePart(title));
   },
+  pluginCommand: (cmd) => {
+    const label = cmd.pluginId && cmd.command ? `${cmd.pluginId}.${cmd.command}` : cmd.pluginId || "미선택";
+    return commandLine("플러그인 명령", valuePart(label));
+  },
   callMapEvent: (cmd) => commandLine("맵 위 이벤트 부르기", valuePart(mapEventName(cmd.eventId))),
   battleProcessing: (cmd) => commandLine(
     "전투",

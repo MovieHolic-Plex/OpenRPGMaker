@@ -340,23 +340,23 @@ function summitScenes(project: Project, exec: Exec): void {
   const win: Command[] = [setSw(FS2_SW_B13_WON), setSw(SW_BOSS_LOST, false)];
   const lose: Command[] = [
     fadeOut(900), { kind: "recoverAll" } as unknown as Command, setSw(SW_BOSS_LOST), fadeIn(700),
-    say(HANEL, "…일어나라. 숨부터 고르고 장비도 챙겨라. 준비되면 발렌에게 말을 걸어."),
+    say(HANEL, "…일어나거라. 숨부터 고르고 장비도 챙기게. 준비되면 발렌에게 말을 걸도록."),
     { kind: "transfer", mapId: FS2_TOP, x: TOP.kael.x, y: TOP.kael.y, direction: "up", fade: "black" } as unknown as Command,
   ];
   const fight: Command[] = [
     { kind: "recoverAll" } as unknown as Command,
     cutBegin(),
-    say(VALEN, "내가 저지른 판이야. 내 칼로 막는다."),
+    say(VALEN, "내가 벌인 일이다. 내 검으로 끝을 맺겠다."),
     cutLabel(), cutEnd(),
     { kind: "choices", prompt: "발렌에게 뭐라고 할까?", cancelBehavior: "disallow", options: [
       { text: "같이 막아요. 혼자 떠안지 말고", branch: [
         say(KAEL, "같이 막아요. 여기서 혼자 쓰러질 셈이에요?"),
-        say(VALEN, "…어린 별지기한테 잔소리까지 듣네.\n알았다. 뒤는 맡겨."),
+        say(VALEN, "…어린 별지기에게 훈계를 들을 줄이야.\n알았다. 뒤는 내게 맡겨라."),
         setSw(SW_VALEN_GUEST),
       ] },
       { text: "뒤에서 단말을 지켜 주세요", branch: [
         say(KAEL, "단말 쪽을 막아 주세요.\n거부 신호가 더 나가지 않게."),
-        say(VALEN, "알았다. 너희가 밀리면 내가 바로 뛰어든다."),
+        say(VALEN, "알았다. 너희가 밀리면 내가 곧바로 나서겠다."),
         setSw(SW_VALEN_GUEST, false),
       ] },
     ] } as unknown as Command,
@@ -367,15 +367,15 @@ function summitScenes(project: Project, exec: Exec): void {
 
   // 발렌 — 처음엔 렌즈를 본다(등). 패배 뒤엔 재도전 창구. 회수자를 쓰러뜨린 뒤엔 렌즈 곁.
   addEv(project, FS2_TOP, "ev_fs2_top_valen", VALEN, TOP.valen, [
-    page("ev_fs2_top_valen_p", "단말 앞", [], [say(VALEN, "…비켜 서. 손이 떨려서 말을 안 들어.")], { graphic: valenFacing("up"), priority: "same", overlapForbidden: true }),
+    page("ev_fs2_top_valen_p", "단말 앞", [], [say(VALEN, "…물러서라. 손이 떨려 검을 잡기조차 버겁군.")], { graphic: valenFacing("up"), priority: "same", overlapForbidden: true }),
     page("ev_fs2_top_valen_retry", "재도전", [sw(FS2_SW_B12_DONE), sw(SW_BOSS_LOST)], [
-      say(VALEN, "숨은 골랐나? 다시 막아 서자."),
+      say(VALEN, "숨은 골랐느냐. 다시 막아 서자."),
       { kind: "choices", prompt: "재의 회수자에게 다시 도전할까?", cancelBehavior: "choice2", options: [
         { text: "지금 맞선다", branch: [setSw(SW_BOSS_LOST, false), ...fight] },
-        { text: "조금 더 정비한다", branch: [say(VALEN, "서두를 것 없다. 4층 수정에서 숨 돌리고 와도 돼.")] },
+        { text: "조금 더 정비한다", branch: [say(VALEN, "서두를 것 없다. 4층 수정에서 숨을 고르고 와도 좋다.")] },
       ] } as unknown as Command,
     ], { graphic: valenFacing("down"), priority: "same", overlapForbidden: true }),
-    page("ev_fs2_top_valen_after", "렌즈 곁", [sw(FS2_SW_STOP_B13)], [say(VALEN, "…세린은 문을 세 번 두드렸지.\n이번엔 열어 둘게. 그 정도는 해야지.")], { graphic: valenFacing("down"), priority: "same", overlapForbidden: true }),
+    page("ev_fs2_top_valen_after", "렌즈 곁", [sw(FS2_SW_STOP_B13)], [say(VALEN, "…세린은 문을 세 번 두드렸지.\n이번에는 열어 두마. 그 정도는 해야 하지 않겠나.")], { graphic: valenFacing("down"), priority: "same", overlapForbidden: true }),
   ]);
   addEv(project, FS2_TOP, "ev_fs2_top_hanel", HANEL, TOP.hanel, [
     page("ev_fs2_top_hanel_none", "없음", [], [], { priority: "below" }),
@@ -394,11 +394,11 @@ function summitScenes(project: Project, exec: Exec): void {
     camTo("ev_fs2_top_valen", 1300, 2, 16),
     se("cc0-se-osx-machine-03"),
     narrate("거대한 렌즈 앞. 발렌이 단말에 손을 얹고 있다.\n렌즈 안쪽으로 붉은 글자가 쉼 없이 흐른다."),
-    say(VALEN, "절반은 보냈어. 나머지 반만 밀어 넣으면\n달은 다시는 아이를 내려보내지 않아."),
+    say(VALEN, "절반은 이미 보냈다. 나머지 반만 밀어 넣으면\n달은 다시는 아이를 내려보내지 않는다."),
     say(KAEL, "그 신호, 이리스한테\n다신 오지 말라고 내쫓는 거잖아요!"),
     say(IRIS, "들려요… 오지 말래요. 대답하지 말래요.\n…너무 차가워요."),
     face("ev_fs2_top_valen", "down"),
-    say(VALEN, "서른 해 전에 새벽샘이 불탔다.\n대답한 대가였지. 두 번은 못 겪어."),
+    say(VALEN, "서른 해 전, 새벽샘이 불탔다.\n하늘에 대답한 대가였다. 두 번은 용납 못 한다."),
     say(SARAH, "발렌 님, 손 떼십시오.\n…명령 따위는 아닙니다. 부탁드리는 겁니다."),
     wait(400),
     setSw(SW_HANEL_COME),
@@ -412,18 +412,18 @@ function summitScenes(project: Project, exec: Exec): void {
     say(VALEN, "…선생님?"),
     say(BRAM, "계단 오르다 숨 넘어가는 줄 알았네.\n하넬, 숨겨 둔 말 지금 다 털어놔."),
     camTo("ev_fs2_top_hanel", 1000, 2, 12),
-    say(HANEL, "거부 신호를 보낸 건 나다, 발렌.\n별지기 회의가 정했고, 내 손으로 눌렀어. 떨리지도 않았지."),
+    say(HANEL, "거부 신호를 보낸 건 나다, 발렌.\n별지기 회의가 정했고, 내 손으로 눌렀다. 떨리지도 않았지."),
     say(VALEN, "그럼 그날 밤 그 아이가 두드린 문은…\n선생님이 보낸 답장이었단 말입니까?"),
-    say(HANEL, "그래. 그래서 서른 해 내내\n네한테 별 이름밖에 못 가르쳤다."),
+    say(HANEL, "그래. 그래서 서른 해 내내\n네게 별 이름밖에 가르치지 못했다."),
     say(HANEL, "…다른 걸 입에 올릴 낯이 없어서."),
     camTo("ev_fs2_top_valen", 900, 2, 16),
     narrate("발렌이 왼손 장갑을 꽉 쥐었다 편다."),
     fork(sw("sw_fs2_valen_serin"), [
       say(VALEN, "…얼음 위에서 네가 보여 준 그 이름, 세린."),
-      say(VALEN, "닫힌 문 너머에서 부르던 이름… 그게 전부 선생님이 보낸 답장이었군."),
+      say(VALEN, "닫힌 문 너머에서 부르던 이름… 그것이 모두 선생님이 보낸 답장이었군."),
     ], [
       say(VALEN, "세린."),
-      say(VALEN, "…닫힌 문 너머에서 부르던 이름, 세린이었어."),
+      say(VALEN, "…닫힌 문 너머에서 부르던 이름, 세린이었다."),
     ]),
     wait(600),
     se("cc0-se-osx-machine-03"), flash("red", 400), shake(4, 900),
@@ -452,7 +452,7 @@ function summitScenes(project: Project, exec: Exec): void {
     say(HANEL, "…서른 해 늦었지. 그래도 내 손도 보태마."),
     face("ev_fs2_top_valen", "up"),
     narrate("발렌이 왼손 장갑을 천천히 벗어 렌즈 위에 올려둔다."),
-    say(VALEN, "…세린. 이번엔 문 열어 둘게."),
+    say(VALEN, "…세린. 이번에는 문을 열어 두마."),
     wait(500),
     say(KAEL, "잘 지내. …오늘도."),
     se("easyrpg-sound-recovery7"), flash("white", 700),

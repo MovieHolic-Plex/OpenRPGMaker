@@ -25,6 +25,7 @@ import { AUTHORING_HARNESS_TOOLS } from '../../harnesses/_core/authoringRegistry
 import { INTERIOR_PLACEMENT_TOOLS } from "./interiorPlacementTools";
 import { KIT_AREA_TOOLS } from "./kitAreaTools";
 import { TILESET_REFERENCE_TOOLS, withTilesetReferencePurpose } from "./tilesetReferenceTools";
+import { FILL_REGION_WFC_TOOL } from "./wfcFillTool";
 // editor/tools/toolRegistry.ts
 // 모든 툴(읽기+쓰기)의 단일 레지스트리. 툴 추가 = 각 *Tools.ts 배열에 한 줄 추가로 끝난다.
 // toOpenAiTools()로 OpenAI function calling `tools` 배열을 자동 파생한다.
@@ -62,6 +63,7 @@ import { ASSISTANT_SKILL_TOOLS } from "./assistantSkillTools";
 import { DIALOGUE_TOOLS } from "./dialogueTools";
 import { DIALOGUE_LINT_TOOLS } from "./dialogueLintTool";
 import { SCRIPT_TOOLS } from "./scriptTools";
+import { PLUGIN_TOOLS } from "./pluginTools";
 import { SCRIPT_UNWRAP_TOOLS } from "./scriptUnwrapTool";
 import { SCRIPT_TOOL_NAMES, assistantScriptsOn } from "@/ai/scriptsSwitch";
 import { NPC_CAST_TOOLS } from "./npcCastTools";
@@ -310,6 +312,7 @@ export const TOOL_REGISTRY: readonly ToolDefinition[] = withoutClosedLifeTools(t
   ...BESTIARY_TOOLS,
   ...SCENE_SETTING_TOOLS,
   ...withDomain(CONSTRUCTION_TOOLS_V3, "tile"),
+  ...withDomain([FILL_REGION_WFC_TOOL], "tile"),
   ...withDomain(HOUSE_VISION_TOOLS, "tile"),
   ...TIMED_ESCAPE_TOOLS,
   // 손 도트 실내 v5 — 실내를 까는 유일한 조수 경로(2026-09-29). 옛 EasyRPG·Tibo 실내 방 세션·던전 방 파이프라인·팩 마을·
@@ -428,6 +431,8 @@ export const TOOL_REGISTRY: readonly ToolDefinition[] = withoutClosedLifeTools(t
   // TypeScript 이벤트 스크립트(openwiki/script-sandbox.md) — 검사·작성·수정·헤드리스 시험·API·공용 모듈·페이지를 코드로 읽고 쓰기.
   // 컴파일러·QuickJS 는 prepare 에서 지연 로드한다(run 은 동기).
   ...withDomain(SCRIPT_TOOLS, "event"),
+  // 샌드박스 플러그인(Phase 1–4, openwiki/plugins.md) — 목록·컴파일/설치·설정·제거·헤드리스 시험·에디터 액션.
+  ...withDomain(PLUGIN_TOOLS, "system"),
   // 스크립트 → 일반 명령(명령으로 풀기) — 동작이 같을 때만(src/editor/script/scriptToEvent.ts).
   ...withDomain(SCRIPT_UNWRAP_TOOLS, "event"),
   ...withDomain(LIFE_FLOWER_TOOLS, "event"),

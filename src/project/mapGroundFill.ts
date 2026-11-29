@@ -57,7 +57,18 @@ export function mapBaseGroundTile(map: GroundFillSource, isFeature: (tile: numbe
 export function groundFeaturePredicate(map: Pick<GameMap, "tilesetId">, tilesets: Record<string, unknown> | undefined): (tile: number) => boolean {
   // 읽기만 한다 — 도구 초안의 지연 타일셋을 복제하지 않는다(lazyTilesetRead.ts).
   const tileset = (tilesets ? readTileset(tilesets as Project["tilesets"], map.tilesetId) : undefined) as Parameters<typeof isLakeAutotileTile>[1];
-  return (tile) => isRoadTile(tile) || isLakeAutotileTile(tile, tileset);
+  // 길·호수 id 표는 기본 합본 칩셋의 칸 번호다. 다른 시트(손 도트 실내 등)에서는 같은 번호가 천장·벽일 수 있다 —
+  // 그 칸을 «물·길»로 보고 바탕으로 끊으면 실내를 키울 때 늘어난 줄이 공허가 아니라 천장 조각이 된다(#5452 시험).
+  // 시트의 메타가 그 칸을 구조물(벽·천장·지붕·가구)이라고 하면 메타를 믿는다.
+  const meta = tilesets ? readTileset(tilesets as Project["tilesets"], map.tilesetId)?.tileMeta : undefined;
+  return (tile) => (isRoadTile(tile) || isLakeAutotileTile(tile, tileset)) && !isStructureMeta(meta?.[tile]);
+}
+
+function isStructureMeta(meta: TileMeta): boolean {
+  if (!meta) return false;
+  const tags = meta.tags ?? [];
+  return meta.role === "wall" || meta.role === "roof" || meta.role === "building" || meta.role === "furniture"
+    || tags.includes("천장") || tags.includes("벽");
 }
 
 /** 공허(건물 밖)는 역할이 벽이어도 복제해도 되는 바탕이다. 천장 이웃 칸(«이웃NN»)은 여기 넣지 않는다. */

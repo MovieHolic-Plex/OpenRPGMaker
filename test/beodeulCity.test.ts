@@ -48,7 +48,7 @@ describe("beodeulGraftRelocation", () => {
         commonEvents: [{ id: "c", commands: [{ kind: "changeTile", mapId: "m1", layer: "lower", x: 1, y: 1, tile: end }] }],
       };
       expect(ensureBeodeulCityTileset(ts, project as never)).toBe(true);
-      const shift = BEODEUL_CITY_TILE_COUNT - end;
+      const shift = Math.ceil((BEODEUL_CITY_TILE_COUNT - end) / ts.tilesPerRow) * ts.tilesPerRow;
       expect(ts.tileGrafts!.map((g) => g.targetTile)).toEqual([0, 1, 2, 3].map((k) => end + shift + k));
       expect(ts.passability[end + shift + 1]).toEqual({ up: false, down: false, left: false, right: false });
       expect(ts.priority[end + shift + 2]).toBe("upper");

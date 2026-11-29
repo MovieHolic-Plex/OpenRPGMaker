@@ -420,14 +420,23 @@ export function composeWizardingWorld(spec: WizardingSpec, pal: WizardingPalette
     const gateY = H - 8;
     b.stampRaw("wz-v2-gate-boar-arch", cx - 3, gateY, "wall");
     b.reserve({ x: cx - 1, y: gateY, w: 2, h: 6 });
-    b.placeProp("wz-v2-wall-cloister-h", 12, H - 9, ["grass", "stone"], 0);
-    b.placeProp("wz-v2-wall-cloister-h", W - 16, H - 9, ["grass", "stone"], 0);
-    b.placeProp("wz-v2-prop-courtyard-fountain", cx + 3, 14, ["stone"], 1);
+    // Continuous south & side cloister framing around the Gothic courtyard terrace
+    for (let x = 10; x + 4 <= cx - 3; x += 4) {
+      b.placeProp("wz-v2-wall-cloister-h", x, gateY + 1, ["grass", "stone"], 0);
+    }
+    for (let x = cx + 3; x + 4 <= W - 10; x += 4) {
+      b.placeProp("wz-v2-wall-cloister-h", x, gateY + 1, ["grass", "stone"], 0);
+    }
+    b.placeProp("wz-v2-wall-cloister-v", 8, 14, ["grass", "stone"], 0);
+    b.placeProp("wz-v2-wall-cloister-v", W - 10, 14, ["grass", "stone"], 0);
+    b.placeProp("wz-v4-nat-courtyard-hedge", cx - 8, 12, ["stone"], 0);
+    b.placeProp("wz-v4-nat-courtyard-hedge", cx + 5, 12, ["stone"], 0);
+    b.placeProp("wz-v2-prop-courtyard-fountain", cx + 3, 15, ["stone"], 1);
     b.placeProp("wz-v2-prop-magic-streetlamp", cx - 5, 15, ["stone"], 0);
     b.placeProp("wz-v2-prop-magic-streetlamp", cx + 4, cy + 3, ["stone"], 0);
-    b.scatterTrees(["wz-v2-nat-forbidden-pine", "wz-v2-nat-whomping-willow"], 12);
+    b.scatterTrees(["wz-v2-nat-forbidden-pine", "wz-v4-nat-highland-oak", "wz-v2-nat-whomping-willow"], 12);
   } else if (style === "hogsmeade_village") {
-    // Snow-Blanketed Hogsmeade Wizard Shopping High Street (snowfield base + 47-blob snowbank cobble lanes!)
+    // Snow-Blanketed Hogsmeade Wizard Shopping High Street (snowfield base + 47-blob snowbank cobble lanes + winter snow pines!)
     const northSt = 11;
     const southSt = H - 8;
     const midY = Math.max(northSt + 2, cy - 7);
@@ -445,7 +454,10 @@ export function composeWizardingWorld(spec: WizardingSpec, pal: WizardingPalette
     b.placeProp("wz-v2-prop-thestral-carriage", cx + 4, cy + 4, ["snowfield", "snow"], 1);
     b.placeProp("wz-v2-prop-magic-streetlamp", cx - 4, northSt + 2, ["snowfield", "snow"], 0);
     b.placeProp("wz-v2-prop-magic-streetlamp", cx + 3, southSt - 4, ["snowfield", "snow"], 0);
-    b.scatterTrees(["wz-v2-nat-forbidden-pine"], 14);
+    const winterTrees = pal.kit("wz-v4-nat-snow-pine")
+      ? ["wz-v4-nat-snow-pine", "wz-v4-nat-snow-pine-small"]
+      : ["wz-v2-nat-forbidden-pine"];
+    b.scatterTrees(winterTrees, 15);
   } else if (style === "quidditch_pitch") {
     // Unbroken Rounded-Oval Outdoor Quidditch Pitch framed by stone perimeter track, 4 house towers & triple goal hoops
     const pitchW = W - 20;
@@ -463,7 +475,7 @@ export function composeWizardingWorld(spec: WizardingSpec, pal: WizardingPalette
     b.placeProp("wz-v2-qd-goal-hoops", 16, cy - 5, ["turf", "stone"], 1);
     b.placeProp("wz-v2-qd-goal-hoops", W - 21, cy - 5, ["turf", "stone"], 1);
     b.placeProp("wz-v2-qd-trunk-rack", cx + 3, H - 7, ["grass", "stone"], 0);
-    b.scatterTrees(["wz-v2-nat-forbidden-pine"], 8);
+    b.scatterTrees(["wz-v2-nat-forbidden-pine", "wz-v4-nat-highland-oak"], 9);
   } else if (style === "black_lake") {
     // Organic curving Scottish Loch with coves, narrowing cleanly to 4 cells under the Viaduct Bridge!
     const lakeX = Math.max(13, Math.floor(W * 0.30));
@@ -489,8 +501,10 @@ export function composeWizardingWorld(spec: WizardingSpec, pal: WizardingPalette
     b.placeBuilding("wz-v2-bld-hagrid-hut", 3, 5, cy, "stone");
     b.placeProp("wz-v2-prop-magic-boat", lakeX, 7, ["water"], 0);
     b.placeProp("wz-v2-prop-magic-boat", lakeX + 1, cy + 6, ["water"], 0);
+    b.placeProp("wz-v4-nat-lake-reeds-rock", lakeX - 3, 9, ["grass"], 0);
+    b.placeProp("wz-v4-nat-lake-reeds-rock", lakeX + 5, cy + 5, ["grass"], 0);
     b.placeProp("wz-v2-nat-whomping-willow", 3, cy + 4, ["grass"], 1);
-    b.scatterTrees(["wz-v2-nat-forbidden-pine"], 12);
+    b.scatterTrees(["wz-v2-nat-forbidden-pine", "wz-v4-nat-highland-oak"], 12);
   } else if (style === "forbidden_forest") {
     // Forbidden Forest Edge: Mossy woodland dirt paths (47-blob), Gamekeeper's Hut, Pumpkin Patch & Coaches
     const clearY = 12;
@@ -505,12 +519,13 @@ export function composeWizardingWorld(spec: WizardingSpec, pal: WizardingPalette
     b.reserve({ x: cx - 1, y: gateY, w: 2, h: 6 });
     b.placeProp("wz-v2-nat-pumpkin-patch", 15, 7, ["grass", "dirt"], 0);
     b.placeProp("wz-v2-nat-pumpkin-patch", 15, 10, ["grass", "dirt"], 0);
+    b.placeProp("wz-v4-nat-lake-reeds-rock", 6, 8, ["grass", "dirt"], 0);
     b.placeProp("wz-v2-prop-thestral-carriage", cx + 4, cy + 4, ["grass", "dirt"], 1);
     b.placeProp("wz-v2-prop-thestral-carriage", cx + 11, cy + 4, ["grass", "dirt"], 1);
     b.placeProp("wz-v2-nat-whomping-willow", W - 14, cy + 3, ["grass"], 1);
-    b.scatterTrees(["wz-v2-nat-forbidden-pine", "wz-v2-nat-whomping-willow"], 22);
+    b.scatterTrees(["wz-v2-nat-forbidden-pine", "wz-v4-nat-highland-oak", "wz-v2-nat-whomping-willow"], 22);
   } else {
-    // greenhouse_grounds: Herbology Conservatory Complex with stone walks & recessed loam garden beds
+    // greenhouse_grounds: Herbology Conservatory Complex with stone walks, topiary hedges & recessed loam garden beds
     b.paintRounded({ x: 8, y: 8, w: W - 16, h: H - 16 }, "stone", 3);
     b.paintRounded({ x: cx + 2, y: cy + 2, w: 10, h: 7 }, "dirt", 2);
     b.placeBuilding("wz-v2-bld-greenhouse", 9, 4, 13, "stone");
@@ -518,10 +533,12 @@ export function composeWizardingWorld(spec: WizardingSpec, pal: WizardingPalette
     b.placeBuilding("wz-ogv2-bld-apothecary-magic", W - 14, 4, 14, "stone");
     b.placeBuilding("wz-v2-bld-clocktower", 10, cy + 2, cy, "stone");
     b.placeBuilding("wz-v2-bld-tome-scroll-shop", W - 15, cy + 3, cy, "stone");
+    b.placeProp("wz-v4-nat-courtyard-hedge", 10, 12, ["stone"], 0);
+    b.placeProp("wz-v4-nat-courtyard-hedge", cx + 3, 12, ["stone"], 0);
     b.placeProp("wz-v2-prop-courtyard-fountain", cx - 5, 13, ["stone"], 1);
     b.placeProp("wz-v2-nat-pumpkin-patch", cx + 4, cy + 3, ["stone", "dirt", "grass"], 1);
     b.placeProp("wz-v2-nat-whomping-willow", cx + 3, H - 10, ["grass", "stone", "dirt"], 0);
-    b.scatterTrees(["wz-v2-nat-forbidden-pine"], 12);
+    b.scatterTrees(["wz-v2-nat-forbidden-pine", "wz-v4-nat-highland-oak"], 12);
   }
 
   b.finalizeGround();

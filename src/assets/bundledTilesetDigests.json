@@ -1,7 +1,7 @@
 {
   "atlas_biome_interior": {
-    "digest": "d67cd7a98bffe07978b0ecb700dc7e811ad596c79394496dfe43f5c95eb971f9",
-    "count": 7740
+    "digest": "bfdc8fa687f602879f1bd93e99bcd357d4f0b062c74fe403f9339e7a0d8ea5ed",
+    "count": 7971
   },
   "atlas_cartography": {
     "digest": "dd7dcdcaf2ca22403eefea37dfdb5d3d5743b15dfb4012cdeaa842e60af56d9d",
@@ -12,8 +12,8 @@
     "count": 336
   },
   "beodeul_city": {
-    "digest": "785ad9eb74f7854dfa5bddd1b7fea5f0025a41f3b26304042bed421a3d9798c2",
-    "count": 70528
+    "digest": "e1f7fde1cfc9532b5e111ed2d40fb51911ab12602b2c501f2539c70f60a2d9da",
+    "count": 71040
   },
   "beodeul_door": {
     "digest": "d1e6862bfe6557d935e782e84774154eeccee78ea65fe822daacd4c34a532302",
@@ -188,8 +188,8 @@
     "count": 3098
   },
   "wizarding_world": {
-    "digest": "1f6c10cbff1daa30642c69a6b7d309109c1d40bce10db38f2a109347bce16701",
-    "count": 4623
+    "digest": "e40e9489edecd38c34ea7db5b0223f67a938ec10750ed07004e7d4297b15ee6d",
+    "count": 5102
   },
   "worldmap_authoring": {
     "digest": "b7e3eacb94e83521c65d87a44c4c7c13b1d0af20bfdb357bb5a99c502f9354ec",

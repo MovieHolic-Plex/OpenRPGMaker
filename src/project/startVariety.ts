@@ -199,17 +199,20 @@ const KIT_BUILD_LINES: Readonly<Record<string, string>> = {
 };
 
 /** AI 에게 주는 첫 장소 구상 블록. 보존 대상은 연결 계약뿐이고 맵 모양은 아니라는 것을 분명히 한다. */
-export function startPlanPrompt(plan: StartPlan): string {
+export function startPlanPrompt(plan: StartPlan, options: { readonly hasSkeleton?: boolean } = {}): string {
+  const hasSkeleton = options.hasSkeleton !== false;
   const kit = KIT_BUILD_LINES[plan.tilesetId];
   const common = [
-    "뼈대가 지키는 것은 「핵심 행동 → 문 → 길 → 구간 끝」의 연결뿐이다. 마을·거리의 모양·광장·십자 길·가운데 앵커는 보존 대상이 아니다. 문(시작 맵 동쪽 끝)과 길 맵 연결, 뼈대 이벤트 id 는 유지한다.",
+    ...(hasSkeleton ? ["뼈대가 지키는 것은 「핵심 행동 → 문 → 길 → 구간 끝」의 연결뿐이다. 마을·거리의 모양·광장·십자 길·가운데 앵커는 보존 대상이 아니다. 문(시작 맵 동쪽 끝)과 길 맵 연결, 뼈대 이벤트 id 는 유지한다."] : []),
     "광장·십자 길·한가운데 건물을 기본으로 두지 않는다. 앵커(시작 NPC·핵심 건물)는 「왜 거기에 있는지」가 있는 자리에 둔다 — 물가·길목·언덕 위처럼 지형이 말해 주는 곳.",
   ];
   if (kit && plan.composeKit) {
     const campus = plan.composeKit === "modern_campus";
     return [
       `[첫 장소 구상 — 씨앗 ${plan.seed}]`,
-      `시작 맵은 코드가 칩셋 구성기(${campus ? "compose_campus_grounds" : "compose_modern_city_street"}, 씨앗 ${plan.seed})로 이미 ${campus ? "캠퍼스 교정(건물·길·분수·교문·소품)" : "도시 거리(도로·건물·공원·소품)"}를 깔아 열려 있다. 길 맵(${plan.routeW}×${plan.routeH})도 같은 칩셋의 길이다. 이 맵을 지우거나 풀밭으로 덮지 않는다 — 단색 잔디에서 다시 시작하지 않고 이어서 만든다.`,
+      hasSkeleton
+        ? `시작 맵은 코드가 칩셋 구성기(${campus ? "compose_campus_grounds" : "compose_modern_city_street"}, 씨앗 ${plan.seed})로 이미 ${campus ? "캠퍼스 교정(건물·길·분수·교문·소품)" : "도시 거리(도로·건물·공원·소품)"}를 깔아 열려 있다. 길 맵(${plan.routeW}×${plan.routeH})도 같은 칩셋의 길이다. 이 맵을 지우거나 풀밭으로 덮지 않는다 — 단색 잔디에서 다시 시작하지 않고 이어서 만든다.`
+        : `기획에 맞는 칩셋은 ${plan.tilesetId}(${campus ? "캠퍼스 교정" : "도시 거리"})이다. 이 칩셋 구성기로 기획의 무대를 짓는다.`,
       kit,
       "해야 할 일: ① list_map_locations 로 건물 이름표(문 칸)를 읽고 show_map_region 으로 본다. ② 기획의 핵심 장소를 문마다 골라 실내를 짓고(build_hand_interior_room) 문과 잇는다(" + (campus ? "link_campus_interior" : "link_modern_city_interior") + "). ③ 실내와 거리에 기획의 인물·단서·이벤트를 둔다. 건물을 다시 깔려면 구성기를 replace:true 로 다시 부르되 시작 맵·문 연결은 유지한다.",
       ...common,
@@ -218,23 +221,29 @@ export function startPlanPrompt(plan: StartPlan): string {
   if (kit && plan.composeStreet) {
     return [
       `[첫 장소 구상 — 씨앗 ${plan.seed}]`,
-      `시작 맵은 코드의 거리 구성기가 이 씨앗으로 짠 일본 도시 거리(뒷줄·앞줄 건물, 보도, 도로, 횡단보도, 가로등·자판기·노보리)로 이미 열려 있다. 길 맵(${plan.routeW}×${plan.routeH})은 그 칩셋의 길이다. 이 거리를 지우거나 풀밭으로 덮지 않는다.`,
+      hasSkeleton
+        ? `시작 맵은 코드의 거리 구성기가 이 씨앗으로 짠 일본 도시 거리(뒷줄·앞줄 건물, 보도, 도로, 횡단보도, 가로등·자판기·노보리)로 이미 열려 있다. 길 맵(${plan.routeW}×${plan.routeH})은 그 칩셋의 길이다. 이 거리를 지우거나 풀밭으로 덮지 않는다.`
+        : `기획에 맞는 칩셋은 jp_city(일본 도시 거리)이다. 거리 구성기(compose_jp_city_street)와 실내 연결(link_jp_city_interior)로 기획의 무대를 짓는다.`,
       "해야 할 일: ① list_map_locations 로 건물 이름표(어느 문이 편의점·카페·아파트인지, 문 좌표)를 읽고 show_map_region 으로 거리를 본다. ② 기획의 가게와 안 맞으면 compose_jp_city_street({mapId, seed:다른 값, style, shops:[기획의 가게…], replace:true}) 로 다시 짜거나 build_jp_city_building 으로 건물 몇 채만 고친다(문 앞 접근칸을 유지). ③ 기획의 핵심 장소를 문마다 골라 link_jp_city_interior 로 완성 실내를 잇는다 — 장소 id 예: jp-city-konbini-14x12, jp-city-ramen-9x9, jp-city-izakaya-14x14, jp-city-kissaten-10x9, jp-city-bakery-10x14, jp-city-bookstore-11x14, jp-city-pharmacy-11x13, jp-city-clinic-14x9, jp-city-koban-14x9, jp-city-house-interior-21x15. 문은 이름표의 종류가 그 가게와 맞는 건물에서 고른다(편의점 실내 → konbini 건물 문). ④ 실내에 기획의 인물·단서·이벤트를 둔다.",
-      "뼈대가 지키는 것은 핵심 행동 → 시작 맵 동쪽 끝 문 → 길 맵 → 구간 끝의 연결이다. 이벤트 id 와 문은 유지한다.",
+      ...(hasSkeleton ? ["뼈대가 지키는 것은 핵심 행동 → 시작 맵 동쪽 끝 문 → 길 맵 → 구간 끝의 연결이다. 이벤트 id 와 문은 유지한다."] : []),
     ].join("\n");
   }
   if (kit && plan.placeId) {
     return [
       `[첫 장소 구상 — 씨앗 ${plan.seed}]`,
-      `시작 맵은 이미 완성된 일본 도시 장소(${plan.placeId}, 건물·도로·소품·문 앞 접근칸이 짜여 있다)로 열려 있다. 길 맵(${plan.routeW}×${plan.routeH})은 그 칩셋의 길로 깔려 있다. 이 맵을 지우거나 풀밭으로 다시 칠하지 않는다(fill_region 으로 잔디·큰 면을 덮지 말 것 — 보도·도로·광장이 사라진다) — 기획에 맞게 이어서 만든다.`,
+      hasSkeleton
+        ? `시작 맵은 이미 완성된 일본 도시 장소(${plan.placeId}, 건물·도로·소품·문 앞 접근칸이 짜여 있다)로 열려 있다. 길 맵(${plan.routeW}×${plan.routeH})은 그 칩셋의 길로 깔려 있다. 이 맵을 지우거나 풀밭으로 다시 칠하지 않는다(fill_region 으로 잔디·큰 면을 덮지 말 것 — 보도·도로·광장이 사라진다) — 기획에 맞게 이어서 만든다.`
+        : `기획에 맞는 완성 일본 도시 장소 후보(${plan.placeId})와 jp_city 칩셋으로 무대를 구성한다.`,
       "해야 할 일: ① get_map_region/show_map_region 으로 건물 문 칸을 읽는다. ② 기획의 핵심 장소(가게·집·역 등)를 문마다 하나씩 골라 link_jp_city_interior 로 완성 실내를 잇는다 — 장소 id 예: jp-city-konbini-14x12, jp-city-ramen-9x9, jp-city-izakaya-14x14, jp-city-kissaten-10x9, jp-city-bakery-10x14, jp-city-bookstore-11x14, jp-city-pharmacy-11x13, jp-city-clinic-14x9, jp-city-koban-14x9, jp-city-house-interior-21x15 (list_spatial_designs({kind:\"place\", query:\"일본\"}) 로 전체). 문은 간판·차양·외형이 그 가게와 어울리는 건물에서 고른다(show_map_region 으로 건물을 보고 — 아파트 문에 편의점을 잇지 않는다). 기획에 없는 가게는 건드리지 않아도 된다. ③ 실내에 기획의 인물·단서·이벤트를 둔다. ④ 필요한 부분만 build_jp_city_building·fill_region 으로 고친다.",
-      "뼈대가 지키는 것은 핵심 행동 → 시작 맵 동쪽 끝 문 → 길 맵 → 구간 끝의 연결이다. 이벤트 id 와 문은 유지한다.",
+      ...(hasSkeleton ? ["뼈대가 지키는 것은 핵심 행동 → 시작 맵 동쪽 끝 문 → 길 맵 → 구간 끝의 연결이다. 이벤트 id 와 문은 유지한다."] : []),
     ].join("\n");
   }
   if (kit) {
     return [
       `[첫 장소 구상 — 씨앗 ${plan.seed}]`,
-      `컨셉이 고른 칩셋은 ${plan.tilesetId} 이다. 시작 맵은 이미 그 칩셋의 빈 땅으로 열려 있고, 길 맵(${plan.routeW}×${plan.routeH}, 입구 줄 ${plan.entryY}, 구간 끝 줄 ${plan.endY})은 그 칩셋의 길·마당으로 깔려 있다. 이 칩셋 안에서 시작 맵을 짓는다.`,
+      hasSkeleton
+        ? `컨셉이 고른 칩셋은 ${plan.tilesetId} 이다. 시작 맵은 이미 그 칩셋의 빈 땅으로 열려 있고, 길 맵(${plan.routeW}×${plan.routeH}, 입구 줄 ${plan.entryY}, 구간 끝 줄 ${plan.endY})은 그 칩셋의 길·마당으로 깔려 있다. 이 칩셋 안에서 시작 맵을 짓는다.`
+        : `컨셉이 고른 칩셋은 ${plan.tilesetId} 이다. 이 칩셋으로 기획에 맞는 시작 장소와 이어지는 장소를 짓는다.`,
       kit,
       `거리·마을의 형태 참고: ${START_FORM_LABEL[plan.form]}(길가 = 큰길 한 줄 양옆, 흩어진 = 골목과 빈터가 번갈아, 물가 띠 = 물가를 따라 긴 띠). 이 형태에서 시작해 기획의 무대에 맞게 바꾼다.`,
       ...common,
@@ -242,7 +251,9 @@ export function startPlanPrompt(plan: StartPlan): string {
   }
   return [
     `[첫 장소 구상 — 씨앗 ${plan.seed}]`,
-    `코드가 이 기획에서 뽑은 첫 마을의 구상: ${START_THEME_LABEL[plan.theme]} · ${START_FORM_LABEL[plan.form]} · 지형 ${START_TERRAIN_LABEL[plan.terrain]}. 길 맵은 ${plan.routeW}×${plan.routeH}, 입구 줄 ${plan.entryY}, 구간 끝 줄 ${plan.endY}.`,
+    hasSkeleton
+      ? `코드가 이 기획에서 뽑은 첫 마을의 구상: ${START_THEME_LABEL[plan.theme]} · ${START_FORM_LABEL[plan.form]} · 지형 ${START_TERRAIN_LABEL[plan.terrain]}. 길 맵은 ${plan.routeW}×${plan.routeH}, 입구 줄 ${plan.entryY}, 구간 끝 줄 ${plan.endY}.`
+      : `기획에 맞는 야외 무대 참고: ${START_THEME_LABEL[plan.theme]} · ${START_FORM_LABEL[plan.form]} · 지형 ${START_TERRAIN_LABEL[plan.terrain]}.`,
     "시작 맵이 이미 이 구상대로 지어져 있으면(풀밭 한 장이 아니면) 먼저 읽고 그 위에서 기획에 맞게 고친다. 아직 빈 풀밭이면 이 구상으로 author_beodeul_town({theme, form, terrain, seed}) 를 불러 먼저 짓는다. 기획의 무대·분위기가 구상과 어긋나면 theme/form/terrain 을 직접 골라 다시 짓는다.",
     ...common,
   ].join("\n");

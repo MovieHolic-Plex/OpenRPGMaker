@@ -10,6 +10,8 @@
 import { autotileRepresentativeTile } from "@/editor/panels/tilePaletteGrid";
 import { autotileGroupLayer, autotileVariantForMask, AUTOTILE_DIR, canonicalAutotileMask8 } from "@/project/defaults/autotileEngine";
 import { autotileGroupsForTileset } from "@/project/defaults/autotileGroups";
+import { isRetiredObject } from "@/project/retiredObjects";
+import { tilesetArtStyleGroup } from "@/project/tilesetArtStyleGroup";
 import type {
   AutotileGroup,
   SectionStructureKitDef,
@@ -109,7 +111,7 @@ const SEARCH_CAP = 40;
 
 type CacheEntry = { readonly token: string; readonly catalog: PaletteCatalog };
 const catalogCache = new WeakMap<TilesetDef, CacheEntry>();
-const tileIndexCache = new WeakMap<TilesetDef, readonly TileSearchEntry[]>();
+const tileIndexCache = new WeakMap<TilesetDef, { readonly token: string; readonly entries: readonly TileSearchEntry[] }>();
 
 type TileSearchEntry = { readonly index: number; readonly label: string; readonly blob: string };
 
@@ -124,7 +126,7 @@ export function paletteCatalogFor(tileset: TilesetDef): PaletteCatalog {
 
 export function paletteHasSmartCatalog(tileset: TilesetDef): boolean {
   const catalog = paletteCatalogFor(tileset);
-  return catalog.terrain.length > 0 || catalog.prefabs.length > 0;
+  return catalog.terrain.length > 0 || catalog.prefabs.length > 0 || tilesetArtStyleGroup(tileset) !== null;
 }
 
 export function defaultPaletteView(tileset: TilesetDef): "terrain" | "prefab" | "tiles" {
@@ -310,15 +312,51 @@ export function brushMatchesUse(card: BrushCard, use: PaletteUseId): boolean {
 }
 
 const tileUseCache = new WeakMap<TilesetDef, { readonly token: string; readonly groups: ReadonlyMap<PaletteUseGroupId, readonly number[]> }>();
+const retiredTilesCache = new WeakMap<TilesetDef, { readonly token: string; readonly tiles: ReadonlySet<number> }>();
+
+function retiredOnlyTiles(tileset: TilesetDef): ReadonlySet<number> {
+  const token = `${catalogToken(tileset)}|${tileset.tileMeta?.length ?? 0}`;
+  const cached = retiredTilesCache.get(tileset);
+  if (cached && cached.token === token) return cached.tiles;
+  const active = new Set<number>();
+  for (const ag of autotileGroupsForTileset(tileset)) {
+    for (const id of ag.memberTileIds) if (id >= 0) active.add(id);
+  }
+  for (const tg of tileset.tileGroups ?? []) {
+    for (const id of tg.tileIds) if (id >= 0) active.add(id);
+  }
+  const retiredCandidates = new Set<number>();
+  for (const kit of tileset.structureKits ?? []) {
+    if (kit.kind !== "section") continue;
+    const retired = isRetiredObject(tileset.id, kit.id);
+    const bucket = retired ? retiredCandidates : active;
+    for (const row of kit.rows) {
+      for (const id of row.tiles) if (id >= 0) bucket.add(id);
+      for (const id of row.upperTiles ?? []) if (id >= 0) bucket.add(id);
+    }
+  }
+  const meta = tileset.tileMeta ?? [];
+  const limit = Math.min(meta.length, tileset.count);
+  for (let i = 0; i < limit; i += 1) {
+    const m = meta[i];
+    if (!m) continue;
+    if (m.label === "빈 칸" || (m.tags ?? []).includes("retired")) retiredCandidates.add(i);
+  }
+  for (const id of active) retiredCandidates.delete(id);
+  retiredTilesCache.set(tileset, { token, tiles: retiredCandidates });
+  return retiredCandidates;
+}
 
 /** 낱장 타일을 용도별로 묶는다. 라벨이 없는 칸도 특수(또는 추정 용도)에 들어간다. */
 export function paletteTilesByUse(tileset: TilesetDef): ReadonlyMap<PaletteUseGroupId, readonly number[]> {
   const token = `${catalogToken(tileset)}|${tileset.tileMeta?.length ?? 0}`;
   const cached = tileUseCache.get(tileset);
   if (cached && cached.token === token) return cached.groups;
+  const hidden = retiredOnlyTiles(tileset);
   const buckets = new Map<PaletteUseGroupId, number[]>(PALETTE_USE_CHIPS.filter((chip) => chip.id !== "all").map((chip) => [chip.id as PaletteUseGroupId, []]));
   const meta = tileset.tileMeta;
   for (let index = 0; index < tileset.count; index += 1) {
+    if (hidden.has(index)) continue;
     const item = meta?.[index];
     const use = classifyPaletteUse({
       name: item?.label,
@@ -385,9 +423,11 @@ function brushFromPrefab(card: PrefabCard, forest: boolean): BrushCard {
 }
 
 const BRUSH_LABEL_BY_ID: Readonly<Record<string, string>> = {
+  "auto:beodeul_meadow_4x4": "풀밭 4×4",
   "group:beodeul:grass": "풀밭",
   "auto:beodeul_canal_lake_47": "강",
   "auto:beodeul_road_autotile": "포석길",
+  "auto:beodeul_plaza_autotile": "광장",
   "auto:farmland": "마른 밭",
   "auto:farmland_watered": "물 대 밭",
   "auto:beodeul_farm_lane": "흙길",
@@ -646,7 +686,8 @@ function forestTreeKits(tileset: TilesetDef, primary: SectionStructureKitDef): r
   };
   consider(primary);
   for (const kit of tileset.structureKits ?? []) {
-    if (kit.kind !== "section" || !kit.id.startsWith("bd-tree-")) continue;
+    if (kit.kind !== "section" || isRetiredObject(tileset.id, kit.id)) continue;
+    if (!kit.id.startsWith("bd-tree-") && !kit.id.startsWith("wz-v2-nat-") && !kit.id.startsWith("wz-v4-nat-")) continue;
     consider(kit);
   }
   return kits.length > 0 ? kits : [primary];
@@ -832,9 +873,11 @@ function materialScore(key: string, use: PaletteUseGroupId): number {
 
 function brushRank(card: BrushCard, forestId: string | null): number {
   const dungeon = /던전|dungeon/.test(`${card.subtitle} ${card.id}`);
-  const lead = card.id === "group:beodeul:grass" ? 0
+  const lead = card.id === "auto:beodeul_meadow_4x4" ? 0
+    : card.id === "group:beodeul:grass" ? 0.5
     : card.id === "auto:beodeul_canal_lake_47" ? 1
     : card.id === "auto:beodeul_road_autotile" ? 2
+    : card.id === "auto:beodeul_plaza_autotile" ? 2.5
     : card.id === forestId ? 3
     : card.kind === "autotile" ? 10
     : card.kind === "group" ? 16
@@ -932,7 +975,7 @@ function buildPaletteCatalog(tileset: TilesetDef): PaletteCatalog {
   }
   const prefabs: PrefabCard[] = [];
   for (const kit of tileset.structureKits ?? []) {
-    if (kit.kind !== "section") continue;
+    if (kit.kind !== "section" || isRetiredObject(tileset.id, kit.id)) continue;
     const paintTile = firstKitTile(kit, tileset.count);
     if (paintTile === undefined) continue;
     prefabs.push(prefabCard(kit, paintTile));
@@ -1066,12 +1109,71 @@ function inRange(tile: number | undefined, tileCount: number): tile is number {
   return typeof tile === "number" && tile >= 0 && tile < tileCount;
 }
 
+function fnvMix(hash: number, value: number): number {
+  return Math.imul((hash ^ value) >>> 0, 0x01000193) >>> 0;
+}
+
+function fnvMixStr(hash: number, text: string | undefined): number {
+  let h = fnvMix(hash, text ? text.length : 0);
+  if (!text) return h;
+  for (let i = 0; i < text.length; i += 1) {
+    h = fnvMix(h, text.charCodeAt(i));
+  }
+  return h;
+}
+
 function catalogToken(tileset: TilesetDef): string {
+  let sig = 0x811c9dc5;
+  sig = fnvMixStr(sig, tileset.id);
+  sig = fnvMix(sig, tileset.count);
+  for (const ag of tileset.autotileGroups ?? []) {
+    sig = fnvMixStr(sig, ag.id);
+    sig = fnvMix(sig, ag.memberTileIds.length);
+    for (const id of ag.memberTileIds) sig = fnvMix(sig, id + 2);
+  }
+  for (const tg of tileset.tileGroups ?? []) {
+    sig = fnvMixStr(sig, tg.id);
+    sig = fnvMix(sig, tg.tileIds.length);
+    for (const id of tg.tileIds) sig = fnvMix(sig, id + 2);
+  }
+  for (const kit of tileset.structureKits ?? []) {
+    sig = fnvMixStr(sig, kit.id);
+    sig = fnvMixStr(sig, kit.kind);
+    if (kit.kind === "section") {
+      sig = fnvMix(sig, kit.rows.length);
+      for (const row of kit.rows) {
+        sig = fnvMix(sig, row.tiles.length);
+        for (const id of row.tiles) sig = fnvMix(sig, id + 2);
+        const upper = row.upperTiles ?? [];
+        sig = fnvMix(sig, upper.length);
+        for (const id of upper) sig = fnvMix(sig, id + 2);
+      }
+    }
+  }
+  const meta = tileset.tileMeta ?? [];
+  const metaLen = Math.min(meta.length, tileset.count);
+  sig = fnvMix(sig, meta.length);
+  for (let i = 0; i < metaLen; i += 1) {
+    const m = meta[i];
+    if (!m) {
+      sig = fnvMix(sig, 0);
+      continue;
+    }
+    sig = fnvMixStr(sig, m.label);
+    sig = fnvMixStr(sig, m.role);
+    const tags = m.tags;
+    sig = fnvMix(sig, tags ? tags.length : 0);
+    if (tags) {
+      for (const tag of tags) sig = fnvMixStr(sig, tag);
+    }
+  }
   return [
     tileset.count,
     tileset.autotileGroups?.length ?? 0,
     tileset.tileGroups?.length ?? 0,
     tileset.structureKits?.length ?? 0,
+    meta.length,
+    sig.toString(16),
   ].join("|");
 }
 
@@ -1094,13 +1196,16 @@ function rank<T extends { readonly score: number | null }>(items: readonly T[]):
 }
 
 function tileSearchEntries(tileset: TilesetDef): readonly TileSearchEntry[] {
+  const token = catalogToken(tileset);
   const cached = tileIndexCache.get(tileset);
-  if (cached) return cached;
+  if (cached && cached.token === token) return cached.entries;
+  const hidden = retiredOnlyTiles(tileset);
   const entries: TileSearchEntry[] = [];
   const meta = tileset.tileMeta;
   if (Array.isArray(meta)) {
     const limit = Math.min(meta.length, tileset.count);
     for (let index = 0; index < limit; index += 1) {
+      if (hidden.has(index)) continue;
       const item = meta[index];
       if (!item) continue;
       const label = item.label?.trim() ?? "";
@@ -1114,6 +1219,6 @@ function tileSearchEntries(tileset: TilesetDef): readonly TileSearchEntry[] {
       });
     }
   }
-  tileIndexCache.set(tileset, entries);
+  tileIndexCache.set(tileset, { token, entries });
   return entries;
 }

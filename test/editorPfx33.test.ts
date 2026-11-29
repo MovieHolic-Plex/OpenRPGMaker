@@ -8,7 +8,8 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { createCollapsedUndoButton } from "@/editor/panels/aiDirectorChrome";
 import { renderAiChatPanel, teardownAiChatPanel, whenAiChatPanelSettled } from "@/editor/panels/aiChatPanel";
-import { createBlankProject } from "@/project/defaults";
+import { createBlankMap, createBlankProject } from "@/project/defaults";
+import { selectEditorMap } from "@/editor/mapSelection";
 import { store } from "@/project/store";
 import { editorState } from "@/editor/editorState";
 import { localDiagnostics } from "@/editor/localDiagnostics";
@@ -1915,6 +1916,36 @@ describe("editorPanelsSuite10", () => {
 
         expect(find("relief-side-panel")).toBe(relief);
         expect(host.querySelectorAll('[data-testid="palette-work-shell"]')).toHaveLength(1);
+      });
+
+      it("browses and stamps cross-tileset prefabs within the same art style", () => {
+        const ts = { ...smartTileset(), family: "oprn-campus" };
+        mount(ts);
+        expect(find("palette-style-scope-chips")).not.toBeNull();
+        expect(find("palette-scope-map")?.getAttribute("aria-pressed")).toBe("true");
+
+        find("palette-scope-joseon")?.click();
+        expect(find("palette-scope-joseon")?.getAttribute("aria-pressed")).toBe("true");
+        const sharedCard = host.querySelector<HTMLButtonElement>('[data-source-tileset="joseon_baram"]');
+        expect(sharedCard).not.toBeNull();
+
+        editorState.set({ activeInteractivePropId: "prop_chest_wood" });
+        sharedCard?.click();
+        const stamp = editorState.get().activePaletteStamp;
+        expect(stamp?.kitId).toContain("shared:joseon_baram:");
+        expect(editorState.get().activeInteractivePropId).toBeNull();
+        expect((store.getCurrent().tilesets[ts.id]?.tileGrafts ?? []).length).toBeGreaterThan(0);
+
+        const activeCard = host.querySelector<HTMLButtonElement>('[data-source-tileset="joseon_baram"].is-active');
+        expect(activeCard).not.toBeNull();
+
+        // Switching to a map with a different tileset that lacks this kit clears activePaletteStamp safely
+        const otherMap = createBlankMap("다른 맵", 12, 12, "monster_overworld");
+        store.update((p) => {
+          p.maps[otherMap.id] = otherMap;
+        });
+        selectEditorMap(otherMap.id, { checkoutForEditing: false });
+        expect(editorState.get().activePaletteStamp).toBeNull();
       });
     });
   });

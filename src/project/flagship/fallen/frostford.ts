@@ -327,7 +327,7 @@ function frostford(project: Project, exec: Exec, hubId: string): void {
   placeNpc(project, exec, FS2_FROST_INN_ID, { x: 10, y: 7 }, {
     id: "ev_fs2_frost_innkeeper", name: OSA, graphic: { textureKey: "tex_easyrpg_charset_people2", characterIndex: 4 },
     pages: [
-      { name: "기본", commands: [say(OSA, "장작을 다 뺏겨서 방이 좀 차요.\n대신 담요는 두툼해요. 하룻밤에 20골드."), { kind: "inn", price: 20 }] },
+      { name: "기본", commands: [say(OSA, "장작을 다 뺏겨서 방이 좀 차요.\n대신 담요는 두툼해요. 하룻밤에 20골드예요."), { kind: "inn", price: 20 }] },
       { name: "썰매 뒤", conditions: [sw(SW_Q6_DONE)], commands: [say(OSA, "썰매 찾아 준 손님한테 돈 받았다간\n하르마 할머니한테 혼나요. 그냥 주무세요."), { kind: "inn", price: 0 }] },
     ],
   });
@@ -448,7 +448,7 @@ function frostford(project: Project, exec: Exec, hubId: string): void {
     id: "ev_fs2_frost_requisition", name: "징발대 병사", graphic: knight,
     pages: [
       { name: "썰매 지킴", commands: [
-        say("징발대 병사", "물러서. 이 썰매와 장작은\n하늘탑 수비대 몫이다."),
+        say("징발대 병사", "물러서라. 이 썰매와 장작은\n하늘탑 수비대의 몫이다."),
         say(SARAH, "북문 기사 새라다. 탑 수비대는\n장작이 남아돈다. 이건 마을에 돌려놔라.\n발렌 님께는 내가 말하겠다."),
         say("징발대 병사", "새, 새라 님…! 북문에 계신 줄만 알았는데…\n알겠습니다. 바로 돌려놓겠습니다."),
         fadeOut(600),
@@ -474,7 +474,7 @@ function frostford(project: Project, exec: Exec, hubId: string): void {
         say("탑 문 기사", "여기부터 하늘탑이다. 심문회 명령으로\n해 지기 전엔 아무도 못 들인다."),
         say("탑 문 기사", "얼음 위로 여기까지 왔나? 미끄러지기 전에\n마을로 돌아가라."),
       ] : [
-        say("탑 문 기사", "발렌 님 명령이다. 돌아가."),
+        say("탑 문 기사", "발렌 님의 명이다. 물러가라."),
         say(SARAH, "발렌 님은 탑 안에 계신가?"),
         say("탑 문 기사", "새라 님…? 그건 말씀드릴 수 없습니다."),
       ] }],
@@ -787,7 +787,7 @@ function lanternNightEvents(project: Project): void {
         { kind: "openSaveMenu" } as unknown as Command,
       ], { graphic: look })
       : page("ev_fs2_frost_innkeeper_night", "밤을 기다림", [sw(SW_HARMA)], [
-        say(OSA, "밤에 얼음 위로 나가시게요?\n하르마 할머니가 등 얘기를 했나 보네.\n준비됐으면 불 앞에서 몸 녹이고 해 질 때까지 기다려요."),
+        say(OSA, "밤에 얼음 위로 나가시게요?\n하르마 할머니께 등 이야기를 들으셨나 봐요.\n준비되시면 불 앞에서 몸을 녹이며 해 질 때까지 기다리세요."),
         { kind: "choices", prompt: "서리나루의 밤을 기다릴까? (밤이 되면 마을 가게와 의뢰는 이용할 수 없다)", cancelBehavior: "choice2", options: [
           { text: "몸을 녹이고 밤을 기다린다", branch: [
             { kind: "recoverAll" } as unknown as Command,

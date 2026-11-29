@@ -6,6 +6,138 @@
 
 <!-- releases -->
 
+## 0.455.0 — 2026-11-29
+
+### 주요 변경
+
+- **editor** — WFC region fill brush with forest density styles (#5443) (`5f5dcce`)
+- **fallen-star,runtime** — craft shop UI, facesets, dialogue registers, cult fanatic art, brazier quiz & flame animation (#5510) (`90d5240`)
+
+### 기능
+
+- **editor** — WFC region fill brush with forest density styles (#5443) (`5f5dcce`)
+
+### 수정
+
+- **fallen-star,runtime** — craft shop UI, facesets, dialogue registers, cult fanatic art, brazier quiz & flame animation (#5510) (`90d5240`)
+
+## 0.454.0 — 2026-11-29
+
+### 주요 변경
+
+- **portraits** — add fp11_1 + FantasyPeople 15-18#4 (30 chars: 48px faces, 72px busts, 144px fulls) (#5508) (`88255b7`)
+- **editor** — 이벤트 내 AI 오른쪽 조수 분리·이벤트 왼쪽 위 숫자 아이콘 통일 및 병렬 실행 (#5507) (`3f78c08`)
+
+### 기능
+
+- **portraits** — add fp11_1 + FantasyPeople 15-18#4 (30 chars: 48px faces, 72px busts, 144px fulls) (#5508) (`88255b7`)
+- **editor** — 이벤트 내 AI 오른쪽 조수 분리·이벤트 왼쪽 위 숫자 아이콘 통일 및 병렬 실행 (#5507) (`3f78c08`)
+
+## 0.453.0 — 2026-11-29
+
+### 주요 변경
+
+- **wizarding-world** — overhaul tileset, room architecture, and palettes to Beodeul standard (#5490) (`601c883`)
+- **ci,release** — PR 조건부 bake:demos 사전 차단 가드 및 실패 초안 자동 복구 디스패치 (#5501) (`c02b41a`)
+
+### 기능
+
+- **wizarding-world** — overhaul tileset, room architecture, and palettes to Beodeul standard (#5490) (`601c883`)
+- **ci,release** — PR 조건부 bake:demos 사전 차단 가드 및 실패 초안 자동 복구 디스패치 (#5501) (`c02b41a`)
+
+<details>
+<summary>개발</summary>
+
+### 테스트
+
+- **event** — refresh portal surface baseline for the plugin command picker entry (#5511) (`dc6b5f9`)
+
+</details>
+
+## 0.452.0 — 2026-11-29
+
+### 주요 변경
+
+- **portraits** — add FantasyPeople 11-14 (31 chars: 48px faces, 72px busts, 144px fulls) (#5505) (`e8c866d`)
+- **portraits** — add FantasyPeople 7-10 (32 chars: 48px faces, 72px busts, 144px fulls) (#5504) (`d46b5bb`)
+
+### 기능
+
+- **portraits** — add FantasyPeople 11-14 (31 chars: 48px faces, 72px busts, 144px fulls) (#5505) (`e8c866d`)
+- **portraits** — add FantasyPeople 7-10 (32 chars: 48px faces, 72px busts, 144px fulls) (#5504) (`d46b5bb`)
+
+## 0.451.0 — 2026-11-29
+
+### 주요 변경
+
+- **portraits** — add FantasyPeople 5-6 (16 chars: 48px faces, 72px busts, 144px fulls) (#5475) (`5da659b`)
+- **editor** — unify same-style prefabs across 2 art styles in tile palette (#5496) (`d5e81a5`)
+- **plugins** — OPRN 샌드박스 플러그인 시스템(Phase 1~4), 스타터 10종 및 게임 화풍 네이티브 UI 통합 (#5480) (`ce90e0e`)
+- **flagship** — recognize Beodeul v2 sand-path labels in forest trail guard (#5497) (`9caebb0`)
+- **editor** — make the states database show what each state does (#5462) (`2392df7`)
+
+### 기능
+
+- **portraits** — add FantasyPeople 5-6 (16 chars: 48px faces, 72px busts, 144px fulls) (#5475) (`5da659b`)
+- **editor** — unify same-style prefabs across 2 art styles in tile palette (#5496) (`d5e81a5`)
+- **plugins** — OPRN 샌드박스 플러그인 시스템(Phase 1~4), 스타터 10종 및 게임 화풍 네이티브 UI 통합 (#5480) (`ce90e0e`)
+
+### 수정
+
+- **flagship** — recognize Beodeul v2 sand-path labels in forest trail guard (#5497) (`9caebb0`)
+- **editor** — make the states database show what each state does (#5462) (`2392df7`)
+
+<details>
+<summary>개발</summary>
+
+### 문서
+
+- **readme** — document sandboxed plugin system across all four READMEs (#5498) (`bfd634b`)
+
+### 기타
+
+- **fallen-star,object-gen-v2** — remake all 132 low-quality objects (P0+P1+P2) via Carbon Medium (#5482) (`14aea19`)
+
+</details>
+
+## 0.450.0 — 2026-11-29
+
+### 주요 변경
+
+- **beodeul-city** — overhaul outdoor 11 & indoor 7 floor tilesets with 4x4 low-contrast textures and 47-blob autotiles (#5477) (`3d8a109`)
+- **release** — auto-release GitHub 5xx/504 일시 오류 재시도 및 라벨 실패 비치명화 (#5492) (`8c92de0`)
+- **ci** — resolve pre-existing related-tests NEW-FAILs at the source (#5483) (`0003259`)
+
+### 기능
+
+- **beodeul-city** — overhaul outdoor 11 & indoor 7 floor tilesets with 4x4 low-contrast textures and 47-blob autotiles (#5477) (`3d8a109`)
+
+### 수정
+
+- **release** — auto-release GitHub 5xx/504 일시 오류 재시도 및 라벨 실패 비치명화 (#5492) (`8c92de0`)
+- **ci** — resolve pre-existing related-tests NEW-FAILs at the source (#5483) (`0003259`)
+
+<details>
+<summary>개발</summary>
+
+### 문서
+
+- **charsets** — document char-gen-v2 seed-image and ref-check commands (#5489) (`c10be5c`)
+
+</details>
+
+## 0.449.1 — 2026-11-29
+
+### 주요 변경
+
+- **editor,project,assets** — AI 출입구·문 연결 버그 11건 수정 및 beodeul_city 건물 문 좌표 14건 보정 (#5486) (`45d02f8`)
+- **editor** — accept Korean replace phrasing in the event line (#5453) (`707150e`)
+
+### 수정
+
+- **editor,project,assets** — AI 출입구·문 연결 버그 11건 수정 및 beodeul_city 건물 문 좌표 14건 보정 (#5486) (`45d02f8`)
+- **editor** — accept Korean replace phrasing in the event line (#5453) (`707150e`)
+
 ## 0.449.0 — 2026-11-29
 
 ### 주요 변경

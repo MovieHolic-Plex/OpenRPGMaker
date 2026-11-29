@@ -379,6 +379,10 @@ npm run release:auto -- --dry-run    # 계획만 (아무것도 쓰지 않음)
 `release-auto --skip-propose`(태그·초안) → `desktop-release` 디스패치(`OPRN_BAKE_DEMOS_CACHE_SCOPE=flagship` + 3타깃 병렬 압축 + 9병렬 업로드, 검증 뒤 발행). 발행하거나 도중에 멈추면
 이슈 «자동 릴리스 기록» 에 한 줄 남긴다(리드가 보는 한 곳).
 
+**사전 차단 및 자가 복구 가드 (2026-11-29):**
+- **PR 조건부 `bake:demos` 가드 (`.github/workflows/ci-fast.yml`)**: 데모·번들 타일셋(`*Tileset.json` 등)·직렬화·충돌 코어 파일을 건드린 PR 에서만 `bake-flagship-demos.mjs --no-bgm --no-cache` 를 돌려 데모 굽기 깨짐이 `main` 으로 들어오는 일을 머지 전에 막는다(무관한 일반 PR 은 0초 스킵).
+- **실패 초안 자동 복구 (`evaluateDraftRecovery` · `scripts/release-scheduled.mjs`)**: `desktop-release` 실패·디스패치 누락으로 `draft` 초안이 남아 있을 때 `hold-release` 가 없고 새 `ci-fast` 초록 `origin/main` 커밋이 감지되면(커밋 SHA 당 최대 1회) `desktop-release -f tag=<초안> -f source_ref=<mainSha>` 를 자동 디스패치해 무인 복구한다.
+
 판정만 보려면: `node scripts/release-scheduled.mjs --dry-run` (로컬, gh 인증) 또는
 `gh workflow run auto-release.yml` (수동 실행의 기본이 건조 실행이다).
 
