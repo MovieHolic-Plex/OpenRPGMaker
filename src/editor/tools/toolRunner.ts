@@ -1,4 +1,5 @@
 import { stripResourceSearchIdPrefixes } from "./resourceSearchIdArgs";
+import { assistantInventedPortraitError } from "@/editor/assistantPortraitPolicy";
 import { DB_UPSERT_TOOLS, afterDbUpsert, beforeDbUpsert } from "./dbUpsertEnvelope";
 import { NOT_IN_RECORD, changesStored, storedAt, storedRecordFor } from "./dbRecordStored";
 import { adoptBuiltMapAsStart, seedMapPlacementNote } from "./startOnBuiltMap";
@@ -351,6 +352,13 @@ export function runToolDefinition(
   }
 
   // 쓰기 툴: draft에 적용.
+  if (ctx.assistantRun && name === "upsert_resource") {
+    const resource = (normalizedArgs.resource ?? {}) as { kind?: unknown; dataUrl?: unknown };
+    const invented = assistantInventedPortraitError(resource.kind, resource.dataUrl);
+    if (invented) {
+      return { ok: false, summary: invented, issues: [{ severity: "error", code: "placeholder-forbidden", message: invented }] };
+    }
+  }
   const before = ctx.project;
   const advisory = options.advisory !== false;
   const commitLint = options.commitLint !== false;

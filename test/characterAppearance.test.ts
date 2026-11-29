@@ -41,7 +41,7 @@ describe("characterAppearanceGeneration", () => {
       update,
       recordSnapshot: snapshot,
       generateImage,
-      references: async () => [],
+      references: async () => ({ images: [], identityCount: 0, styleCount: 0 }),
     });
     return { controller, result, started, generateImage, snapshot, update };
   }
@@ -302,10 +302,12 @@ describe("characterAppearanceReferences", () => {
       expect(reader).toHaveBeenNthCalledWith(1, "data:image/png;base64,c2hlZXQ=",
         charsetFrameSource({ characterIndex: 6, direction: "down", pattern: 1 }), signal);
       expect(reader).toHaveBeenNthCalledWith(2, "data:image/png;base64,ZmFjZQ==", undefined, signal);
-      expect(references).toEqual([
+      expect(references.images).toEqual([
         { mimeType: "image/png", data: "Y3JvcA==" },
         { mimeType: "image/png", data: "ZmFjZQ==" },
       ]);
+      expect(references.identityCount).toBe(2);
+      expect(references.styleCount).toBe(0);
       expect(JSON.stringify({ project, record })).toBe(before);
     });
 
@@ -315,7 +317,7 @@ describe("characterAppearanceReferences", () => {
 
       const result = await collectAppearanceReferences(createBlankProject(), record, new AbortController().signal, reader);
 
-      expect(result).toEqual([]);
+      expect(result).toEqual({ images: [], identityCount: 0, styleCount: 0 });
       expect(reader).not.toHaveBeenCalled();
     });
 

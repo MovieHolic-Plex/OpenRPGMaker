@@ -3,6 +3,7 @@ import { parseImageReferences, type ImageReference } from "@/ai/imageReferences"
 import { loadKeyedCharsetImage } from "@/ai/toolImageCanvas";
 import { charsetFrameSource, type CharsetFrameSource } from "@/assets/easyrpgRtp";
 import { resolveAssetResourceUrl } from "@/assets/generatedAssetResourceResolver";
+import { collectAppearanceStyleExemplarIds } from "@/editor/appearanceArtStyle";
 import type { CharacterAppearanceRecord, Project } from "@/project/types";
 
 export type AppearanceReferenceReader = (
@@ -77,29 +78,69 @@ function loadRawImage(url: string, bounded: AbortSignal): Promise<HTMLImageEleme
   });
 }
 
+export interface AppearanceReferenceSet {
+  readonly images: readonly ImageReference[];
+  readonly identityCount: number;
+  readonly styleCount: number;
+}
+
+export interface CollectAppearanceReferencesOptions {
+  readonly slot?: "face" | "bust";
+  readonly includeStyleExemplars?: boolean;
+}
+
+async function readReferencePart(
+  url: string,
+  crop: CharsetFrameSource | undefined,
+  signal: AbortSignal,
+  readImage: AppearanceReferenceReader,
+): Promise<{ mimeType: string; data: string } | undefined> {
+  try {
+    const dataUrl = await readImage(url, crop, signal);
+    const match = /^data:(image\/(?:png|jpeg|webp));base64,(.+)$/.exec(dataUrl);
+    if (!match) return undefined;
+    return { mimeType: match[1], data: match[2] };
+  } catch {
+    if (signal.aborted) throw signal.reason instanceof Error ? signal.reason : new Error("aborted");
+    return undefined;
+  }
+}
+
 export async function collectAppearanceReferences(
   project: Project,
   record: CharacterAppearanceRecord,
   signal: AbortSignal,
   readImage: AppearanceReferenceReader = readAppearanceReference,
-): Promise<readonly ImageReference[]> {
-  const sources: { url: string; crop?: CharsetFrameSource }[] = [];
+  options: CollectAppearanceReferencesOptions = {},
+): Promise<AppearanceReferenceSet> {
+  const identity: { url: string; crop?: CharsetFrameSource }[] = [];
   if (record.charset) {
     const url = resolveAssetResourceUrl(record.charset.resourceId, { project });
-    if (url) sources.push({
+    if (url) identity.push({
       url,
       crop: charsetFrameSource({ characterIndex: record.charset.characterIndex, direction: "down", pattern: 1 }),
     });
   }
   if (record.face) {
     const url = resolveAssetResourceUrl(record.face.resourceId, { project });
-    if (url) sources.push({ url });
+    if (url) identity.push({ url });
   }
-  const images = await Promise.all(sources.map(async ({ url, crop }) => {
-    const dataUrl = await readImage(url, crop, signal);
-    const match = /^data:(image\/(?:png|jpeg|webp));base64,(.+)$/.exec(dataUrl);
-    if (!match) throw new ImageGenerationError("참조 그림 데이터가 올바르지 않습니다.");
-    return { mimeType: match[1], data: match[2] };
-  }));
-  return parseImageReferences(images);
+  if (record.bust && options.slot === "bust") {
+    const url = resolveAssetResourceUrl(record.bust.resourceId, { project });
+    if (url) identity.push({ url });
+  }
+  const style: { url: string; crop?: CharsetFrameSource }[] = [];
+  if (options.includeStyleExemplars) {
+    for (const id of collectAppearanceStyleExemplarIds(project, record, options.slot ?? "face")) {
+      const url = resolveAssetResourceUrl(id, { project });
+      if (url) style.push({ url });
+    }
+  }
+  const identityParts = (await Promise.all(identity.map(({ url, crop }) => readReferencePart(url, crop, signal, readImage)))).filter((part): part is { mimeType: string; data: string } => part !== undefined);
+  const styleParts = (await Promise.all(style.map(({ url, crop }) => readReferencePart(url, crop, signal, readImage)))).filter((part): part is { mimeType: string; data: string } => part !== undefined);
+  return {
+    images: parseImageReferences([...identityParts, ...styleParts]),
+    identityCount: identityParts.length,
+    styleCount: styleParts.length,
+  };
 }
