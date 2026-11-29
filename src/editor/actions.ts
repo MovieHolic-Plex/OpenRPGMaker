@@ -41,7 +41,7 @@ import {
 import { applyMapDeletions, planMapDeletion, planMapDeletions, type MapDeletionBatchOptions, type MapDeletionImpact } from "@/project/mapDeletion";
 import { resizedTileStacks } from "@/project/mapOverlayTiles";
 import { remapExtraLayers } from "@/project/mapLayers";
-import { extendedLowerTiles, groundFeaturePredicate } from "@/project/mapGroundFill";
+import { extendMapLower, refitExtendedMapEdges } from "@/project/mapGroundFill";
 export {
   eraseTile,
   eraseTilesBulk,
@@ -283,8 +283,8 @@ function applyResizeMap(mapId: MapId, width: number, height: number): void {
     const oldUpperStacks = m.upperTileStacks;
     const oldW = m.width;
     const oldH = m.height;
-    // 새로 생기는 아래층 칸은 가장자리 바탕 타일을 이어 채운다(검은 빈칸 금지). 위층·확장 레이어는 비운다.
-    const newLower = extendedLowerTiles(m, width, height, groundFeaturePredicate(m, p.tilesets));
+    // 새로 생기는 아래층은 이어지는 바탕만 채운다. 출입구 틈·천장 테두리는 복제하지 않는다. 위층은 비운다.
+    const newLower = extendMapLower(m, p.tilesets, width, height);
     const newUpper = new Array<number>(width * height).fill(TILE.EMPTY);
     const minW = Math.min(oldW, width);
     const minH = Math.min(m.height, height);
@@ -316,6 +316,9 @@ function applyResizeMap(mapId: MapId, width: number, height: number): void {
       p.startPos.x = Math.min(p.startPos.x, width - 1);
       p.startPos.y = Math.min(p.startPos.y, height - 1);
     }
+    // 출입 이벤트는 키울 때 좌표를 옮기지 않는다(위에서 clamp 는 줄일 때만 안쪽으로 붙인다).
+    // 새 칸과 맞닿은 천장·지형 오토타일만 이웃에 맞게 다시 고른다.
+    refitExtendedMapEdges(m, p.tilesets, 0, 0, oldW, oldH);
     // 명명 로케이션은 새 크기 안으로 자르고 **지우지 않는다** — 이벤트 조건·인카운터 참조가
     // 조용히 끊기면 안 된다. 완전히 밖으로 나간 것은 경계 1×1 로 남고 lint 가 알린다.
     clampLocationsToMapSize(m, width, height);
