@@ -1,8 +1,10 @@
 import { newM2Command } from "@/editor/eventCommandFactory";
 import type { JsonSchema } from "@/editor/tools/types";
+import { chanceFromWeightedBranchFields, isWeightedBranchM2, parseChanceTable, type ChanceCommand } from "@/project/eventCommands/chanceCommand";
 import { M2_COMMAND_CATALOG, type M2CommandCatalogEntry, type M2CommandFieldSpec } from "@/project/eventCommands/m2Catalog";
 import { EventCommandEditError, eventCommandHash, insertEventCommand, updateEventCommand } from "@/project/eventCommands/singleCommandOps";
-import type { M2CommandFields } from "@/project/types";
+import { validateCommandArray } from "@/project/io/shapeCommandFields";
+import type { Command, EventPage, M2CommandFields } from "@/project/types";
 import { commandListAt, insertAtIndex, koreanSentence, scopedPage, updateScopedPage } from "../core/helpers";
 import { PrimitiveError, STALE_COMMAND_LIST } from "../errors";
 import type { SmallTaskUnitHost } from "../host";
@@ -161,8 +163,142 @@ const checkpointInsert: SmallTaskPrimitive<Position & Record<string, unknown>> =
   },
 };
 
+function tableFromChance(command: ChanceCommand): string {
+  return command.branches.map(branch => `${branch.label ?? ""}=${branch.weight}`).join("\n");
+}
+
+function asChanceCommand(command: Command): ChanceCommand | undefined {
+  if (command.kind === "chance") return command;
+  if (isWeightedBranchM2(command)) return chanceFromWeightedBranchFields(command.fields);
+  return undefined;
+}
+
+function applyChanceTable(current: ChanceCommand, table: string): ChanceCommand {
+  const rows = parseChanceTable(table);
+  const used = new Set<number>();
+  const branches = rows.map(row => {
+    const match = current.branches.findIndex((branch, index) => !used.has(index) && (branch.label ?? "") === row.label);
+    if (match >= 0) {
+      used.add(match);
+      return { label: row.label, weight: row.weight, then: current.branches[match]!.then };
+    }
+    return { label: row.label, weight: row.weight, then: [] };
+  });
+  if (current.branches.some((branch, index) => !used.has(index) && branch.then.length > 0)) {
+    throw new PrimitiveError("분기 안에 명령이 남아 있어 이 결과를 지울 수 없습니다.");
+  }
+  return { ...current, branches };
+}
+
+function chanceValidationFields(command: ChanceCommand): M2CommandFields {
+  return {
+    table: tableFromChance(command),
+    ...(command.resultVariableId ? { resultVariableId: command.resultVariableId } : {}),
+  };
+}
+
+function resolveChanceCommand(args: Record<string, unknown>, current?: ChanceCommand): ChanceCommand {
+  const base = current ?? chanceFromWeightedBranchFields({
+    table: String(args.table ?? ""),
+    resultVariableId: String(args.resultVariableId ?? "").trim(),
+  });
+  let command = base;
+  if (current && Object.hasOwn(args, "table")) command = applyChanceTable(command, String(args.table ?? ""));
+  if (Object.hasOwn(args, "resultVariableId")) {
+    const resultVariableId = String(args.resultVariableId ?? "").trim();
+    command = resultVariableId ? { ...command, resultVariableId } : { kind: "chance", branches: command.branches };
+  }
+  return command;
+}
+
+const chanceRow = ROWS[211]!;
+const chanceFieldProperties = {
+  table: { type: "string" as const, description: chanceRow.descriptions?.table },
+  resultVariableId: { type: "string" as const, description: chanceRow.descriptions?.resultVariableId },
+};
+
+function writeChanceCommand(page: EventPage, path: number[], command: ChanceCommand, hash?: string) {
+  if (hash === undefined) return insertEventCommand(page, path, command);
+  const nextPage = structuredClone(page);
+  const list = commandListAt(nextPage, path.slice(0, -1));
+  const index = path.at(-1)!;
+  const current = list[index];
+  if (!current) throw new EventCommandEditError("그 위치에 명령 줄이 없습니다.");
+  if (eventCommandHash(current) !== hash) throw new EventCommandEditError(STALE_COMMAND_LIST, "stale-event-command");
+  try {
+    validateCommandArray("명령", [command]);
+  } catch (error) {
+    throw new EventCommandEditError(error instanceof Error ? error.message : "명령 형식이 올바르지 않습니다.");
+  }
+  list[index] = structuredClone(command);
+  return nextPage;
+}
+
+function chanceEdit(update: boolean): SmallTaskPrimitive<Position & Record<string, unknown>> {
+  const verb = update ? "수정" : "추가";
+  return {
+    id: `m2.211.${update ? "update" : "insert"}`,
+    unit: UNIT,
+    title: `${chanceRow.title} ${verb}`,
+    covers: { m2Ids: ["m2-211"] },
+    targets: ["event"],
+    args: {
+      type: "object",
+      additionalProperties: false,
+      properties: {
+        index: update ? { ...insertIndex, description: "고칠 줄의 위치입니다. 첫 줄은 0입니다." } : insertIndex,
+        branchPath: branchPathSchema,
+        ...(update ? { expectedHash: { type: "string", minLength: 1, description: "이벤트를 읽을 때 수정할 줄에서 받은 확인값입니다." } } : {}),
+        ...chanceFieldProperties,
+      },
+      required: update ? ["index", "expectedHash"] : (chanceRow.required ?? []),
+    },
+    scope,
+    describe(ctx, args) {
+      const prepared = prepareChance(ctx, args, update);
+      return koreanSentence(`${chanceRow.detail(ctx, prepared.validationFields)} 명령을 ${verb}합니다.`);
+    },
+    apply(ctx, args) {
+      const prepared = prepareChance(ctx, args, update);
+      chanceRow.validate?.(ctx, prepared.validationFields, args);
+      try {
+        return updateScopedPage(ctx, page => writeChanceCommand(page, prepared.path, prepared.command, prepared.hash));
+      } catch (error) {
+        if (!(error instanceof EventCommandEditError) || error.code === "stale-event-command") throw error;
+        throw new PrimitiveError("명령 줄 위치나 입력값을 다시 확인해 주세요.");
+      }
+    },
+  };
+}
+
+function prepareChance(ctx: PrimitiveContext, args: Record<string, unknown>, update: boolean) {
+  const { page } = scopedPage(ctx);
+  const branchPath = (args.branchPath ?? []) as number[];
+  const list = commandListAt(page, branchPath);
+  const index = (args.index ?? list.length) as number;
+  if (!Number.isSafeInteger(index) || index < 0 || index > list.length || (update && index === list.length)) {
+    throw new PrimitiveError("그 위치에 명령 줄이 없습니다. 이벤트 페이지를 다시 확인해 주세요.");
+  }
+  const path = [...branchPath, index];
+  if (!update) {
+    const command = resolveChanceCommand(args);
+    return { path, command, validationFields: chanceValidationFields(command), hash: undefined as string | undefined };
+  }
+  const current = list[index]!;
+  const asChance = asChanceCommand(current);
+  if (!asChance) throw new PrimitiveError("범위 밖: 선택한 줄은 이 동작으로 수정할 수 없는 명령입니다.");
+  const hash = eventCommandHash(current);
+  if (args.expectedHash !== hash) throw new PrimitiveError(STALE_COMMAND_LIST);
+  if (!Object.hasOwn(args, "table") && !Object.hasOwn(args, "resultVariableId")) {
+    throw new PrimitiveError("바꿀 명령 항목을 한 가지 이상 입력해 주세요.");
+  }
+  const command = resolveChanceCommand(args, asChance);
+  return { path, command, validationFields: chanceValidationFields(command), hash };
+}
+
 export const PRIMITIVES: readonly SmallTaskPrimitive[] = M2_COMMAND_CATALOG.flatMap(entry => {
   if (entry.index === 213) return [checkpointInsert];
+  if (entry.index === 211) return [chanceEdit(false), chanceEdit(true)];
   const row = ROWS[entry.index];
   return row ? [commandEdit(entry, row, false), commandEdit(entry, row, true)] : [];
 });
