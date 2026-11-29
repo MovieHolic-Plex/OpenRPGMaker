@@ -98,6 +98,18 @@ const MISSING_FACE_NAMES = {
     "전통 뿔 소환사 소녀", "마법 도서관 사서", "성좌 연금술사", "그림자 암살 자객",
     "방랑 카드 도박사", "황야 현상금 사냥꾼", "할리퀸 궁정 광대", "인자한 마을 촌장",
   ],
+  "missing-fantasy-people4": [
+    "해바라기 빵집 소녀", "그리핀 기사단 성전사", "수도원 수련 수녀", "순례 수도승",
+    "대성당 종지기 소년", "제국 해군 제독", "산호 진주 잠수사", "조선소 선박 목수",
+    "비단길 대상인", "설원 부족 족장", "오로라 무희", "고원 매사냥꾼",
+    "설원 순록지기 소녀", "궁정 바이올린 연주가", "스테인드글라스 유리공예가", "청록 모자 유랑 음유시인",
+  ],
+  "missing-fantasy-people5": [
+    "왕실 조향사 숙녀", "고대 유적 고고학자", "진홍 마수 조련사", "비취 연꽃 권법가",
+    "약초 다관 여주인", "천공 비공정 함장", "비공정 항법사", "증기 기관 정비공",
+    "비공정 신호수 소년", "고대수 대드루이드", "꽃숲 수호 처녀", "황금벌꿀 양봉가",
+    "버섯 채집꾼 소녀", "사막 신기루 검무사", "오아시스 물의 무녀", "대상단 호위무사",
+  ],
 };
 
 const SHEETS = [
@@ -121,6 +133,8 @@ const SHEETS = [
   sheet("assets/generated/faceset/missing-fantasy-people1.png", "generated-faceset-missing-fantasy-people1", "missing"),
   sheet("assets/generated/faceset/missing-fantasy-people2.png", "generated-faceset-missing-fantasy-people2", "missing"),
   sheet("assets/generated/faceset/missing-fantasy-people3.png", "generated-faceset-missing-fantasy-people3", "missing"),
+  sheet("assets/generated/faceset/missing-fantasy-people4.png", "generated-faceset-missing-fantasy-people4", "missing"),
+  sheet("assets/generated/faceset/missing-fantasy-people5.png", "generated-faceset-missing-fantasy-people5", "missing"),
 ];
 
 function sheet(sheetPath, sheetResourceId, origin) {
