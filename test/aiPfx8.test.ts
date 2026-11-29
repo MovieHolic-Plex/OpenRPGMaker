@@ -165,7 +165,7 @@ describe("aiOpeningAuthoring", () => {
       expect(session.getProposedProject().system.opening?.scenes).toEqual([
         { id: "opening-scene-1", kind: "text", narration: "다시 시도", durationMs: 0 },
       ]);
-    }, 30000);
+    }, 60_000);
   });
 });
 

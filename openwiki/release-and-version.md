@@ -356,27 +356,27 @@ npm run release:auto -- --dry-run    # 계획만 (아무것도 쓰지 않음)
 
 `desktop-release` 가 빨간 동안에는 새 버전을 발행하지 않는다. 초안이 쌓여도 `latest` 는 안전하다.
 
-## 조건 기반 자동 릴리스 (2026-11-24 도입 · 2026-11-28 초고속 30분 자동 배포)
+## 조건 기반 자동 릴리스 (2026-11-24 도입 · 2026-11-28 30분 주기 · 2026-11-29 병목 해소)
 
-오너: «자동 주기 릴리즈 조건을 기반으로 해라 니추천대로»(2026-11-24) → «급하니까 30분 주기로 바꾸자»(2026-11-28).
-`.github/workflows/auto-release.yml` 이 **15분마다**(매시 7·22·37·52분) 호스티드 러너에서 `scripts/release-scheduled.mjs` 를 돌린다(빌드 ~12분 + 쿨다운 15분 = 실질 ~30분 주기). 아래가 **모두** 맞을 때만 발행한다.
+오너: «자동 주기 릴리즈 조건을 기반으로 해라 니추천대로»(2026-11-24) → «급하니까 30분 주기로 바꾸자»(2026-11-28) → «릴리즈가 느린거같애 / 병목 해소»(2026-11-29).
+`.github/workflows/auto-release.yml` 이 **5분마다**(매시 2·7·12·…·57분) 자체 `mdc2-fast` 러너에서 `scripts/release-scheduled.mjs` 를 돌린다(빌드 ~5.5분 + 쿨다운 10분 + 5분 크론 = 실질 ~15~18분 주기). 아래가 **모두** 맞을 때만 발행한다.
 숫자는 `scripts/lib/releaseGate.mjs` 의 `AUTO_RELEASE_RULES` 한 곳에 있다.
 
 | 조건 | 기준 |
 |---|---|
 | 사용자 체감 변경 | 마지막 발행 태그 이후 feat·fix 커밋 **1개 이상** (범위가 test·ci·docs 뿐인 것은 안 센다) |
-| 간격 | 마지막 발행(`published_at`)에서 **15분(0.25시간) 이상** |
+| 간격 | 마지막 발행(`published_at`)에서 **10분 이상** |
 | 보류 | 열린 PR 에 `hold-release` 라벨 없음 |
-| 하루 상한 | 최근 24시간에 만든 릴리스 **48판 미만** |
+| 하루 상한 | 최근 24시간에 만든 릴리스 **72판 미만** |
 | 꼬임 방지 | 산출물 대기 중인 초안 없음, 열린 `release/next` PR 없음 |
-| ci-full | 게이트 분리(`requireCiFull: false`) — 밤 1회 회귀 감시로 두고 릴리스 전에는 `ci-fast` + 필요 시 `app-update-e2e` 로 검증 |
+| ci-full | 게이트 분리(`requireCiFull: false`) — 밤 1회 회귀 감시로 두고 릴리스 전에는 `origin/main` 의 `ci-fast` 초록 재사용(또는 `release/next` `ci-fast`) + 필요 시 `app-update-e2e` 로 검증 |
 
 안 맞으면 아무것도 쓰지 않고 그 실행의 요약과 아티팩트 `auto-release-decision`(JSON)에 이유만 남긴다.
 맞으면 새 발행기를 만들지 않고 기존 경로를 탄다: `release-auto --skip-publish`(PR·사용자 말 CHANGELOG, PR 본문 GraphQL 일괄 조회) →
-`ci-fast` 를 `release/next` 에 디스패치(GITHUB_TOKEN 푸시는 워크플로를 깨우지 않는다; `ci-related-tests` 는 각 기능 PR 머지 전에 이미 통과했으므로 버전 범프 전용 `release/next` 에서 중복 실행하지 않는다) →
+`release/next` 가 `package.json`·`package-lock.json`(루트 version 전용)·`CHANGELOG.md` 만 바꾸고 `origin/main` 이 이미 `ci-fast` 초록이면 중복 디스패치를 생략해 호스티드 큐 대기를 없앤다(진행 중이면 그 판을 기다리고, 미실행·실패·취소·`main` 이동 시에는 기존대로 `release/next` 에 `ci-fast` 를 디스패치) →
 직전 태그(`>= v0.420.0`) 이후 `electron/`·패키징·업데이트·의존성 변경이 있거나 최근 14일 내 통과 기록이 없을 때만
-`app-update-e2e` 를 디스패치해 초록을 기다림 → `merge-pr.mjs`(`ci-fast` 확인 뒤 머지) →
-`release-auto --skip-propose`(태그·초안) → `desktop-release` 디스패치(`OPRN_BAKE_DEMOS_CACHE_SCOPE=flagship` + 압축 레벨 1·12스레드, 검증 뒤 발행). 발행하거나 도중에 멈추면
+`app-update-e2e` 를 디스패치해 초록을 기다림 → 재사용 조건 충족 시 `--match-head-commit` 으로 즉시 squash(아니면 `merge-pr.mjs` 로 `ci-fast` 확인 뒤 머지) →
+`release-auto --skip-propose`(태그·초안) → `desktop-release` 디스패치(`OPRN_BAKE_DEMOS_CACHE_SCOPE=flagship` + 3타깃 병렬 압축 + 9병렬 업로드, 검증 뒤 발행). 발행하거나 도중에 멈추면
 이슈 «자동 릴리스 기록» 에 한 줄 남긴다(리드가 보는 한 곳).
 
 판정만 보려면: `node scripts/release-scheduled.mjs --dry-run` (로컬, gh 인증) 또는

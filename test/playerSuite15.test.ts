@@ -16,7 +16,9 @@ import { EXTENDED_POSE_FRAME, POSE_FRAME, type BattleBattlerPose } from "@/battl
 import { readFileSync } from "node:fs";
 import type { Project } from "@/project/types";
 import { isolateTimers } from "./mergedTeardown";
-import { BATTLE_INTRO_MS } from "@/player/battleSequencer";
+import { BATTLE_ENTRY_FEEL_MS, BATTLE_INTRO_MS } from "@/player/battleSequencer";
+import { collectBattleStageImageUrls } from "@/player/battleReadiness";
+import { retroBattleFxUrls } from "@/player/retroSkillChoreography";
 import { createScarloxyPokemonDemoProject } from "./support/scarloxyPokemonProject";
 import { applyHopFrame, finishHop, type HopVisualScene } from "@/player/characterHopRuntime";
 import { HOP_SQUASH_MS } from "@/player/characterHop";
@@ -787,7 +789,7 @@ describe("battleFieldDom", () => {
 // 실측(2026-09-28): 명령 상태로 syncView → 버튼 focus()(강제 레이아웃 약 64ms) → 곧바로 인트로로 갈아엎음.
 describe("battleIntroMountCost", () => {
   isolateTimers();
-  function mount(introHold: boolean) {
+  function mount(introHold: boolean, extra: { readonly deferFocus?: boolean; readonly introElapsedMs?: () => number } = {}) {
     const project = createScarloxyPokemonDemoProject();
     store.replace(project);
     const host = document.createElement("div");
@@ -799,7 +801,7 @@ describe("battleIntroMountCost", () => {
       focused.push(this.dataset.testid ?? this.className);
       return original.call(this, options);
     });
-    const controller = mountBattleScene({ host, runtime, onResult: () => undefined, introHold });
+    const controller = mountBattleScene({ host, runtime, onResult: () => undefined, introHold, ...extra });
     return { controller, runtime, focused, spy, host };
   }
   describe("첫 전투 마운트", () => {
@@ -820,6 +822,62 @@ describe("battleIntroMountCost", () => {
         host.remove();
         vi.useRealTimers();
       }
+    });
+
+    it("커버에 이미 쓴 시간은 첫 명령 예산에서 뺀다", () => {
+      vi.useFakeTimers();
+      const project = deserialize(JSON.stringify(battleFixture));
+      store.replace(project);
+      const host = document.createElement("div");
+      document.body.append(host);
+      const troopId = project.database.troops.find((troop) => (troop.members?.length ?? troop.enemyIds?.length ?? 0) > 0)?.id ?? project.database.troops[0].id;
+      const runtime = createBattleRuntime({ project, troopId, canEscape: true, canLose: true, rng: () => 0.5 });
+      const controller = mountBattleScene({ host, runtime, onResult: () => undefined, introElapsedMs: () => 500 });
+      try {
+        expect(controller.root.dataset.battleDirectorStep).toBe("intro");
+        vi.advanceTimersByTime(BATTLE_ENTRY_FEEL_MS - 500 - 1);
+        expect(controller.root.dataset.battleDirectorStep).toBe("intro");
+        vi.advanceTimersByTime(2);
+        // 게이지 흐름은 인트로가 끝나는 즉시 적 행동(acting)으로 간다. 명령 화면이 아니어도 홀드는 끝난 것이다.
+        expect(controller.root.dataset.battleDirectorStep).not.toBe("intro");
+      } finally {
+        controller.destroy();
+        runtime.cancel();
+        host.remove();
+        vi.useRealTimers();
+      }
+    });
+
+    it("포커스를 미루면 마운트 중 씬을 포커스하지 않는다", () => {
+      const { controller, focused, spy, host } = mount(true, { deferFocus: true });
+      try {
+        expect(focused).not.toContain("battle-scene");
+      } finally {
+        controller.destroy();
+        spy.mockRestore();
+        host.remove();
+      }
+    });
+
+    it("무대 그림은 인라인 URL만 모으고 계산 스타일을 읽지 않는다", () => {
+      const root = document.createElement("div");
+      const sprite = document.createElement("div");
+      sprite.style.backgroundImage = "url(\"https://example.test/hero.png\")";
+      sprite.dataset.battlerSheetUrl = "https://example.test/sheet.png";
+      const image = document.createElement("img");
+      image.src = "https://example.test/face.png";
+      root.append(sprite, image);
+      const spy = vi.spyOn(window, "getComputedStyle");
+      const urls = [...collectBattleStageImageUrls(root)];
+      expect(spy).not.toHaveBeenCalled();
+      expect(urls.some((url) => url.includes("hero.png"))).toBe(true);
+      expect(urls.some((url) => url.includes("sheet.png"))).toBe(true);
+      expect(urls.some((url) => url.includes("face.png"))).toBe(true);
+      spy.mockRestore();
+    });
+
+    it("도트 연출 예열은 빈 파티에서 시트를 고르지 않는다", () => {
+      expect(retroBattleFxUrls([])).toEqual([]);
     });
 
     it("인트로 없는 전투는 마운트 즉시 명령 화면이고 커서 버튼이 포커스를 갖는다", () => {

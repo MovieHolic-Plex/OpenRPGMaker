@@ -737,6 +737,10 @@
   gap: var(--space-3);
 }
 
+.database-modal-backdrop .database-modal-window .db-battle-preview-foot .db-ws-btn-primary {
+  margin-inline-start: auto;
+}
+
 .database-modal-backdrop .database-modal-window .db-battle-preview-status {
   color: var(--db-studio-text-2);
   font: 12px/1.4 var(--font-ui);

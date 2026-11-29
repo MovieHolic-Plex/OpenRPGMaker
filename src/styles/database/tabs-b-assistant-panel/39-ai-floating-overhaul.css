@@ -169,7 +169,7 @@ html[data-ai-render="heavy"] .ai-right-dock .ai-chat-panel.is-workspace.is-left-
   flex: 0 0 auto;
 }
 
-.ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-deck-rail-actions button:not(.ai-status-jobs-entry) {
+.ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-deck-rail-actions button:not(.ai-status-jobs-entry):not(.ai-workspace-log-trigger):not(.ai-deck-wide-open):not(.ai-suggestion-peek-header) {
   width: 28px;
   height: 28px;
   padding: 0;
@@ -181,7 +181,7 @@ html[data-ai-render="heavy"] .ai-right-dock .ai-chat-panel.is-workspace.is-left-
   background: transparent;
 }
 
-.ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-deck-rail-actions button:not(.ai-status-jobs-entry):hover {
+.ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-deck-rail-actions button:not(.ai-status-jobs-entry):not(.ai-workspace-log-trigger):not(.ai-deck-wide-open):not(.ai-suggestion-peek-header):hover {
   background: var(--bg-hover);
   color: var(--text-1);
 }
