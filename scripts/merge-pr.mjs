@@ -113,9 +113,9 @@ export function evaluateFastChecks(runs) {
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function main() {
+  const startedAt = Date.now();
   const options = parseArgs(process.argv.slice(2));
   const repo = repoSlug();
-  const startedAt = Date.now();
   let pollStartedAt = startedAt;
   let lastSha = null;
   const deadline = startedAt + options.timeoutMin * 60_000;

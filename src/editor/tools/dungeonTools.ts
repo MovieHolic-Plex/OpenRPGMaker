@@ -114,7 +114,7 @@ function buildFloor(draft: Project, args: Record<string, unknown>, floor: FloorO
     throw error;
   }
   const tilesetId = route.tilesetId;
-  const tileset = readTileset(draft.tilesets, tilesetId)!;
+  const tileset = draft.tilesets[tilesetId]!;
   if (composed.width > MAX_TOOL_MAP_DIMENSION || composed.height > MAX_TOOL_MAP_DIMENSION) {
     throw new ToolError(`방 배치가 ${composed.width}×${composed.height} 라 한 맵 한도(${MAX_TOOL_MAP_DIMENSION})를 넘는다 — 방 수나 크기를 줄여라.`, { code: "invalid-args" });
   }
