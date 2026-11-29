@@ -11,7 +11,7 @@ import type { PaletteStamp } from "@/editor/tilePaletteStamp";
 import type { TerrainPoint, TerrainSymmetry } from "./terrainDesignGeometry";
 export type TerrainDesignTool = "contour" | "road" | "house" | "ridge" | "valley" | "lake" | "mix" | "mixedCluster" | "stamp" | "lock" | "route" | "finish";
 
-export type Tool = "paint" | "fill" | "collision" | "event" | "erase" | "select" | "eyedropper" | "pan" | "relief";
+export type Tool = "paint" | "fill" | "collision" | "event" | "erase" | "select" | "eyedropper" | "pan" | "relief" | "wfc";
 export type PaintShape = "pen" | "rect" | "round";
 export type Layer = "lower" | "upper" | "event";
 export type AutoConnectMode = boolean;
@@ -170,6 +170,10 @@ export interface EditorState {
   pastePreview: { x: number; y: number } | null;
   showGrid: boolean;
   showLayoutBboxes: boolean;
+  /** Prototype WFC fill is running on the worker. */
+  wfcBusy: boolean;
+  /** Bumps when a fill finishes so the canvas pill can show reroll. */
+  wfcSerial: number;
   // 배틀 애니메이션 에디터 — 현재 편집 중인 애니메이션의 선택 프레임/셀 인덱스.
   selectedAnimationFrameIndex: number;
   selectedAnimationCellIndex: number;
@@ -254,6 +258,8 @@ class EditorStateStore {
     pastePreview: null,
     showGrid: true,
     showLayoutBboxes: false,
+    wfcBusy: false,
+    wfcSerial: 0,
     selectedAnimationFrameIndex: 0,
     selectedAnimationCellIndex: 0,
   };
