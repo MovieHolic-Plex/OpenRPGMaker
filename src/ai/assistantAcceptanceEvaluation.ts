@@ -10,6 +10,7 @@ import { ACCEPTANCE_EXAMPLES, type AcceptanceIssue, type AcceptanceCriterion, ty
 import type { ToolVerificationEvidence } from "./toolVerificationEvidence";
 import { collectionRecords, type DbCollection } from "@/editor/tools/queryTools";
 import { jsonContentDigest, withContentDigestEpoch, withTrustedSharedEntries } from "@/project/persistence/core/contentDigest";
+import { mapVisualRenderContent } from "./mapVisualEvidence";
 
 type Evidence = AcceptanceItemSnapshot["evidence"][number];
 export function acceptanceFingerprint(value: unknown): string {
@@ -87,9 +88,11 @@ export function scopedMapContent(map: GameMap, region?: AcceptanceRegion): unkno
   return { tilesetId: map.tilesetId, tileSize: map.tileSize, cells, events: map.events.filter(event => contains(region, event)) };
 }
 export function visualFingerprint(project: Project, map: GameMap): string {
-  // 캡처 영수증과 대조 모두 이 함수만 쓴다. 업로드 자산(수십 MB)까지 정렬 직렬화하던 지문 대신 노드 기억을 가진 요약을 쓴다 —
-  // 같은 판정(키 순서 무시·값 정확)이고, 스토어 통지마다 영수증 수만큼 돌던 비용이 바뀐 가지만큼으로 준다.
-  return jsonContentDigest([map, project.tilesets[map.tilesetId] ?? null, project.assets]) ?? "";
+  // 캡처 영수증과 대조 모두 이 함수만 쓴다. 판정은 requiresVisualReview 와 같은 렌더 투영이다 —
+  // 맵의 보이는 칸·쓰는 타일셋의 그림/이식/업로드 바이트만 보고, 이름·통과·DB 레코드·쓰지 않는 자산은
+  // 지문을 바꾸지 않는다. 그래서 upsert_skill 같은 글만 쓰는 호출이 맵 그림 영수증을 폐기하지 않는다.
+  // 업로드 자산 전체(수십 MB)를 싣던 예전 지문도 같은 이유로 버렸다. 요약은 노드 기억으로 바뀐 가지만 다시 해시한다.
+  return jsonContentDigest(mapVisualRenderContent(project, map)) ?? "";
 }
 export function criterionTargets(criterion: AcceptanceCriterion): readonly AcceptanceTarget[] {
   switch (criterion.kind) {

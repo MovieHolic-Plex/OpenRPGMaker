@@ -6,6 +6,18 @@
 
 <!-- releases -->
 
+## 0.449.1 — 2026-11-29
+
+### 주요 변경
+
+- **editor,project,assets** — AI 출입구·문 연결 버그 11건 수정 및 beodeul_city 건물 문 좌표 14건 보정 (#5486) (`45d02f8`)
+- **editor** — accept Korean replace phrasing in the event line (#5453) (`707150e`)
+
+### 수정
+
+- **editor,project,assets** — AI 출입구·문 연결 버그 11건 수정 및 beodeul_city 건물 문 좌표 14건 보정 (#5486) (`45d02f8`)
+- **editor** — accept Korean replace phrasing in the event line (#5453) (`707150e`)
+
 ## 0.449.0 — 2026-11-29
 
 ### 주요 변경
