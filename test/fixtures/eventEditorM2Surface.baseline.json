@@ -16428,6 +16428,7 @@
     "wizarding_world",
     "pirate_isles",
     "sengoku_edo",
+    "murim_wuxia",
     "sky_island",
     "beodeul_wave_places",
     "steampunk_city",
@@ -16466,7 +16467,7 @@
   "tags": {
    "div": 10,
    "optgroup": 3,
-   "option": 50,
+   "option": 51,
    "p": 3,
    "select": 1,
    "span": 4

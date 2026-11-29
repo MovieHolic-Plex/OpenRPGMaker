@@ -7,7 +7,7 @@ import { store } from "@/project/store";
 import type { ResourceKind, ResourceProfile, UploadedAsset } from "@/project/types";
 import { disposeResourceWorkbench, renderResourceWorkbench, resourceManagerMonsterCount, RESOURCE_GALLERY_PAGE_SIZE } from "@/editor/panels/resourceManagerViews";
 import { disposeResourceManager, renderResourceManager } from "@/editor/panels/resourceManager";
-import { registerModal, resetModalStackForTest, unregisterModal } from "@/editor/ui/modalStack";
+import { resetModalStackForTest } from "@/editor/ui/modalStack";
 
 vi.mock("@/assets/monsterResourceCatalog", async importOriginal => {
   const actual = await importOriginal<typeof import("@/assets/monsterResourceCatalog")>();
@@ -225,43 +225,18 @@ describe("resource workbench catalog and DOM boundaries", () => {
   });
 });
 
-describe("charset viewport ticker ownership", () => {
-  it("draws only intersecting cards, honors hidden/reduced/obscured states and disposes on replacement", () => {
-    vi.useFakeTimers(); let hidden = false, reduced = false;
-    vi.spyOn(document, "hidden", "get").mockImplementation(() => hidden);
-    vi.spyOn(window, "matchMedia").mockReturnValue({ get matches() { return reduced; } } as MediaQueryList);
-    const intersections: Array<{ callback: IntersectionObserverCallback; node?: Element; root: Element | Document | null; disconnect: ReturnType<typeof vi.fn> }> = [];
-    vi.stubGlobal("IntersectionObserver", class {
-      private entry: (typeof intersections)[number];
-      constructor(callback: IntersectionObserverCallback, options: IntersectionObserverInit) {
-        this.entry = { callback, root: options.root ?? null, disconnect: vi.fn() }; intersections.push(this.entry);
-      }
-      observe(node: Element) { this.entry.node = node; }
-      disconnect() { this.entry.disconnect(); }
-    });
-    vi.stubGlobal("Image", class { complete = true; naturalWidth = 288; crossOrigin = ""; src = ""; });
-    const draws = vi.fn();
-    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue({ clearRect() {}, drawImage: draws } as unknown as CanvasRenderingContext2D);
+// #5444 가 캐릭터셋 카드의 걷기 시계를 지웠다 — 카드마다 정지 프레임 한 칸만 그린다. 시계·관찰자를 남기지 않는 것이 이 표면의 계약이다.
+describe("charset grid cards", () => {
+  it("draws one still frame per card and leaves no walk ticker behind", () => {
+    vi.useFakeTimers();
     render("charset", [0, 1].map(i => ({ kind: "charset", name: `sheet-${i}`, assetId: `easyrpg-charset-actor${i + 1}` })), []);
     const grid = root.querySelector<HTMLButtonElement>('[aria-label="그리드 뷰"]')!;
     if (!grid.classList.contains("active")) grid.click();
-    expect(intersections).toHaveLength(2);
-    expect(intersections[0]!.node?.classList.contains("rm-charset-characters-strip")).toBe(true);
-    expect(intersections[0]!.root).toBe(root.querySelector('[data-testid="resource-entry-list"]'));
-    const intersect = (index: number, visible: boolean) => intersections[index]!.callback([
-      { target: intersections[index]!.node!, isIntersecting: visible } as IntersectionObserverEntry,
-    ], {} as IntersectionObserver);
-    intersect(0, true); vi.advanceTimersByTime(260); expect(draws).toHaveBeenCalledTimes(8);
-    vi.advanceTimersByTime(260); expect(draws).toHaveBeenCalledTimes(16);
-    intersect(0, false); vi.advanceTimersByTime(520); expect(draws).toHaveBeenCalledTimes(16);
-    intersect(1, true); reduced = true; vi.advanceTimersByTime(520); expect(draws).toHaveBeenCalledTimes(24);
-    hidden = true; reduced = false; vi.advanceTimersByTime(520); expect(draws).toHaveBeenCalledTimes(24);
-    hidden = false; root.dataset.testid = "resource-modal"; registerModal(root, () => {});
-    const overlay = document.createElement("div"); document.body.append(overlay); registerModal(overlay, () => {});
-    vi.advanceTimersByTime(520); expect(draws).toHaveBeenCalledTimes(24);
-    unregisterModal(overlay); overlay.remove(); vi.advanceTimersByTime(260); expect(draws).toHaveBeenCalledTimes(32);
+    const crops = [...root.querySelectorAll<HTMLElement>(".rm-charset-sheet-crop")];
+    expect(crops).toHaveLength(2);
+    expect(crops.map(crop => crop.getAttribute("aria-label"))).toEqual(["sheet-0", "sheet-1"]);
+    for (const crop of crops) expect(crop.style.backgroundPosition).not.toBe("");
     disposeResourceWorkbench(root);
-    expect(intersections.every(entry => entry.disconnect.mock.calls.length === 1)).toBe(true);
     expect(vi.getTimerCount()).toBe(0);
   });
 });

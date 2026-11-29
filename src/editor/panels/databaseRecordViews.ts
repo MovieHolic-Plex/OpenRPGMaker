@@ -245,6 +245,9 @@ export function renderRecordTab(host: HTMLElement, collection: DatabaseCollectio
         markActiveRow(listEl, "");
         setKnockoutPressed(listPane, true);
         detailPane.replaceChildren(phoneBack, knockoutDetail());
+        // 레코드 행과 같이 휴대 폭에서는 편집 화면으로 넘어간다 — 목록에 머물면 카드를 눌러도 아무것도 안 보인다.
+        phoneDetailCollection = collection;
+        workspace.dataset.phonePane = "detail";
       })] : []),
       listEl,
       toolbar(collection, rerender),

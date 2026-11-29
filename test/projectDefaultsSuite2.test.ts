@@ -99,8 +99,11 @@ describe("atlasBiomeInterior", () => {
         expect(t.family).toBe("oprn-atlas");
         expect(t.count).toBe(ATLAS_BIOME_INTERIOR_COUNT);
         expect(t.tilesPerRow).toBe(48);
-        expect(t.structureKits!.length).toBe(Object.keys(HAND_INTERIOR_SPEC.objects).length);   // 사양 기물마다 킷 하나(527 → 635, handInteriorSpec.json 이 자랐다)
-        expect(t.structureKits!.every((k) => k.id.startsWith("hand-interior:"))).toBe(true);
+        // 사양 기물마다 킷 하나(527 → 635, handInteriorSpec.json 이 자랐다). #5390 부터 같은 시트에 ogv2 장르 기물(hand-interior:ogv2:*)과
+        // Carbon 실내 킷(abi-c-*)도 구워져 실린다 — 그 둘은 손 도트 사양 밖이라 따로 센다.
+        const specKits = t.structureKits!.filter((k) => k.id.startsWith("hand-interior:") && !k.id.startsWith("hand-interior:ogv2:"));
+        expect(specKits.length).toBe(Object.keys(HAND_INTERIOR_SPEC.objects).length);
+        expect(t.structureKits!.every((k) => k.id.startsWith("hand-interior:") || k.id.startsWith("abi-c-"))).toBe(true);
         expect(t.referenceDocuments!.map((c) => c.id)).toContain("hand-interior-v5");
         // strips are 12 frames and never cross a sheet row
         for (const s of t.animationStrips ?? []) expect((s.baseTile % 48) + s.frames).toBeLessThanOrEqual(48);

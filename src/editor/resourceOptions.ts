@@ -126,6 +126,8 @@ export function listDatabaseResourceOptions(
   kind: DatabaseResourcePickerKind,
   project: Project
 ): readonly DatabaseResourceOption[] {
+  // 음악·효과음 목록은 프로젝트 밖 상태(설치된 BGM 팩·CDN 설정)로도 바뀐다 — 프로젝트 도장으로 캐시하면 설치 뒤에도 옛 목록이 남는다.
+  if (kind === "music" || kind === "sound") return buildDatabaseResourceOptions(kind, project);
   const stamp = resourceOptionStamp(project);
   const cached = resourceOptionCache.get(project);
   if (cached?.stamp === stamp) {
