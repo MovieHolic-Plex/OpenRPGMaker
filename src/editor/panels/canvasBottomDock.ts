@@ -16,12 +16,10 @@ export function mountCanvasBottomDock(canvasArea: HTMLElement): () => void {
   const makeDockButton = (id: string, label: string, hotkey: string, title: string, onClick: () => void): HTMLButtonElement =>
     el("button", {
       class: "cbd-btn",
-      attrs: { type: "button", title, "aria-pressed": "false" },
       dataset: { testid: `canvas-dock-${id}` },
-      children: [
-        el("span", { text: label }),
-        el("kbd", { class: "cbd-btn-kbd", text: hotkey }),
-      ],
+      // 단축키 글자(O·U)는 단추 안에 그리지 않는다 — 「기물 O」가 「기물 0개」로 읽혔다. 단축키는 title·aria-keyshortcuts 에 남는다.
+      attrs: { type: "button", title, "aria-pressed": "false", "aria-keyshortcuts": hotkey },
+      children: [el("span", { text: label })],
       on: { click: onClick },
     }) as HTMLButtonElement;
 
