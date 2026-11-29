@@ -47,6 +47,7 @@ describe("세계 고르기", () => {
     expect(pickWorld(project, key(1), "좀비 아포칼립스 게임 만들어 줘")?.id).toBe("wasteland");
     expect(pickWorld(project, key(1), "조선 시대 게임 하나 만들어 줘")?.id).toBe("joseon_baram");
     expect(pickWorld(project, key(1), "호그와트 같은 마법 학교 RPG 게임 만들어 줘")?.id).toBe("wizarding_world");
+    expect(pickWorld(project, key(1), "wizarding_world 칩셋으로 게임 만들어 줘")?.id).toBe("wizarding_world");
     expect(pickWorld(project, key(1), "고딕 호러 저택과 공동묘지 게임 만들어 줘")?.id).toBe("gothic_manor");
     expect(pickWorld(project, key(1), "무림 강호 무협 RPG 게임 만들어 줘")?.id).toBe("murim_wuxia");
     expect(pickWorld(project, key(1), "무림 무관 수련 게임 만들어 줘")?.id).toBe("murim_wuxia");
