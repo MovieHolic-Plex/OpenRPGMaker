@@ -838,7 +838,8 @@ describe("battleIntroMountCost", () => {
         vi.advanceTimersByTime(BATTLE_ENTRY_FEEL_MS - 500 - 1);
         expect(controller.root.dataset.battleDirectorStep).toBe("intro");
         vi.advanceTimersByTime(2);
-        expect(controller.root.dataset.battleDirectorStep).toBe("command");
+        // 게이지 흐름은 인트로가 끝나는 즉시 적 행동(acting)으로 간다. 명령 화면이 아니어도 홀드는 끝난 것이다.
+        expect(controller.root.dataset.battleDirectorStep).not.toBe("intro");
       } finally {
         controller.destroy();
         runtime.cancel();

@@ -99,7 +99,17 @@ describe("atlasBiomeInterior", () => {
         expect(t.family).toBe("oprn-atlas");
         expect(t.count).toBe(ATLAS_BIOME_INTERIOR_COUNT);
         expect(t.tilesPerRow).toBe(48);
-        expect(t.structureKits!.length).toBe(Object.keys(HAND_INTERIOR_SPEC.objects).length);   // 사양 기물마다 킷 하나(527 → 635, handInteriorSpec.json 이 자랐다)
+        // 사양 기물마다 킷이 있다. abi-c 조종대 3종과 ogv2 농가 6종은 사양 객체 없이 킷만 덧붙는다.
+        const extraInteriorKits = [
+          "abi-c-altar", "abi-c-control-console", "abi-c-gauge-panel",
+          "hand-interior:ogv2:shipping-bin", "hand-interior:ogv2:artisan-kegs", "hand-interior:ogv2:cheese-butter-churn",
+          "hand-interior:ogv2:seed-potting-bench", "hand-interior:ogv2:chicken-coop", "hand-interior:ogv2:hay-trough",
+        ];
+        const specIds = new Set(Object.keys(HAND_INTERIOR_SPEC.objects));
+        const bare = (id: string) => id.startsWith("hand-interior:") ? id.slice("hand-interior:".length) : id;
+        const kitIds = t.structureKits!.map((kit) => kit.id);
+        expect(kitIds.filter((id) => specIds.has(bare(id))).length).toBe(specIds.size);
+        expect(kitIds.filter((id) => !specIds.has(bare(id))).sort()).toEqual([...extraInteriorKits].sort());
         expect(t.structureKits!.every((k) => k.id.startsWith("hand-interior:"))).toBe(true);
         expect(t.referenceDocuments!.map((c) => c.id)).toContain("hand-interior-v5");
         // strips are 12 frames and never cross a sheet row
