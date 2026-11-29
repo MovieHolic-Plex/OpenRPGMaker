@@ -81,6 +81,7 @@ import { MYSTERY_CASE_TOOLS } from "./mysteryCaseTool";
 import { NARRATIVE_HORROR_TEMPLATE_TOOLS } from "./narrativeHorrorTemplateTools";
 import { CUTSCENE_ART_TOOLS } from "./cutsceneArtTools";
 import { WORLD_TERRAIN_TOOLS } from "./worldTerrainTools";
+import { AUTHOR_WORLD_MAP_TOOL } from "./authorWorldMapTool";
 import { WORLD_VARIANT_TOOLS } from "./worldVariantTools";
 import { WORLD_ATLAS_TOOLS } from "./worldAtlasTools";
 import { WORLDMAP_ICON_TOOLS } from "./worldmapIconTools";
@@ -410,6 +411,7 @@ export const TOOL_REGISTRY: readonly ToolDefinition[] = withoutClosedLifeTools(t
   ...withDomain(NARRATIVE_HORROR_TEMPLATE_TOOLS, "event"),
   ...withDomain(CUTSCENE_ART_TOOLS, "event"),
   ...withDomain(WORLD_TERRAIN_TOOLS, "world"),
+  AUTHOR_WORLD_MAP_TOOL,
   ...withDomain(WORLD_VARIANT_TOOLS, "world"),
   ...withDomain(WORLD_ATLAS_TOOLS, "world"),
   ...withDomain(WORLDMAP_ICON_TOOLS, "world"),

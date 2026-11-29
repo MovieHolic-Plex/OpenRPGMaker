@@ -198,6 +198,7 @@ export const TOOL_LABELS: Readonly<Record<string, ToolLabelEntry>> = {
   upsert_world_codex: world("설정집 쓰기", "book"),
   set_party: system("파티 구성"),
   get_world_structure_rules: inspect("월드 지형 규칙 읽기", "map"),
+  author_world_map: world("월드맵 만들기", "map"),
   author_world_bridge: world("다리 놓기", "road"),
   author_world_mountain: world("산 쌓기", "map"),
   read_region_reference: inspect("지역 예시 읽기", "map"),

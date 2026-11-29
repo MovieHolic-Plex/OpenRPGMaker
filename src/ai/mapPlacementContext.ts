@@ -14,7 +14,7 @@ import type { Command, GameEvent, GameMap, Project } from "@/project/types";
 export type RewardScope = "map" | "neighbor" | "project" | "none";
 
 /** 맵 성격 — 명시 필드가 없어 신호로 추정한다. town 이면 적대 배치를 막고 보상을 낮춘다. */
-export type MapRole = "town" | "dungeon" | "field" | "interior" | "unknown";
+export type MapRole = "town" | "dungeon" | "field" | "interior" | "world" | "unknown";
 
 export interface MapRoleGuess {
   readonly role: MapRole;
@@ -274,6 +274,7 @@ const INTERIOR_WORDS = /집|방(?!어|패|향|위|랑|해|벽|금|침|송|문|�
 export function guessMapRole(project: Project, map: GameMap): MapRoleGuess {
   // 저작자가 맵 속성에서 고른 값이 정본 — 추정보다 늘 먼저(2026-09-27 사용자 요청: 추정이 틀리면 마을 규칙이 통째로 빠진다).
   if (map.mapRole) return { role: map.mapRole, reason: "맵 속성에서 지정", explicit: true };
+  if (map.worldmapSource) return { role: "world", reason: "세계 지도", explicit: false };
   const hostile = mapTroopIds(map).length > 0 && (map.encounterRate ?? 0) > 0 || (map.fieldSpawns?.length ?? 0) > 0;
   const commands = map.events.flatMap((event) => eventCommands(event));
   const shops = commands.filter((command) => command.kind === "shop").length;
