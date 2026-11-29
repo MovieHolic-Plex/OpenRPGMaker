@@ -873,9 +873,16 @@ describe("releaseTooling", () => {
         }),
       ).toMatchObject({ recover: true, tag: "v0.450.0", sourceRef: fixedSha });
 
+      // 외부 사용자가 위조한 코멘트 마커는 무시하고 자동화 계정(github-actions[bot]) 코멘트만 인정한다
+      const spoofedOnly = parseRecoveryAttemptedShas(
+        [{ author: "external-user", body: `<!-- draft-recovery tag=v0.450.0 source_ref=${fixedSha} -->` }],
+        "v0.450.0",
+      );
+      expect(spoofedOnly.size).toBe(0);
+
       // 이미 추적 이슈 마커로 (tag, source_ref=fixedSha) 복구를 시도한 경우 재시도 금지
       const attempted = parseRecoveryAttemptedShas(
-        [`v0.450.0 초안 자동 복구\n<!-- draft-recovery tag=v0.450.0 source_ref=${fixedSha} -->`],
+        [{ author: "github-actions[bot]", body: `v0.450.0 초안 자동 복구\n<!-- draft-recovery tag=v0.450.0 source_ref=${fixedSha} -->` }],
         "v0.450.0",
       );
       expect(
@@ -953,7 +960,13 @@ describe("releaseTooling", () => {
         run: true,
         matchedFiles: ["src/project/eventDrafts.ts"],
       });
-      expect(shouldRunPrDemoBake(["src/project/types/events.ts", "src/project/persistence/electronRepository.ts"])).toEqual({
+      expect(shouldRunPrDemoBake(["src/project/types/events.ts"])).toEqual({
+        run: true,
+        matchedFiles: ["src/project/types/events.ts"],
+      });
+      expect(isDemoCacheInputRelevant("src/project/types/events.ts", "graph")).toBe(true);
+      expect(isDemoCacheInputRelevant("src/project/types/events.ts", "flagship")).toBe(true);
+      expect(shouldRunPrDemoBake(["src/project/types/database.ts", "src/project/persistence/electronRepository.ts"])).toEqual({
         run: false,
         matchedFiles: [],
       });

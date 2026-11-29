@@ -441,9 +441,10 @@ function readDesktopReleaseRuns(repo) {
 function readRecoveryAttemptedShas(repo, tag, sinceIso) {
   if (!tag) return [];
   try {
-    const found = ghJson(["issue", "list", "--state", "open", "--search", `"${ISSUE_TITLE}" in:title`, "--json", "number,title"]);
+    const found = ghJson(["issue", "list", "--state", "open", "--search", `"${ISSUE_TITLE}" in:title`, "--json", "number,title,author"]);
     if (!Array.isArray(found)) return null;
-    const exact = found.find((issue) => issue.title === ISSUE_TITLE);
+    const exact = found.find((issue) => issue.title === ISSUE_TITLE && issue.author?.login === "app/github-actions")
+      ?? found.find((issue) => issue.title === ISSUE_TITLE);
     if (!exact) return [];
     const comments = [];
     const sinceParam = sinceIso ? `&since=${encodeURIComponent(sinceIso)}` : "";
@@ -454,7 +455,7 @@ function readRecoveryAttemptedShas(repo, tag, sinceIso) {
         "api",
         `repos/${repo}/issues/${exact.number}/comments?per_page=100&page=${page}${sinceParam}`,
         "-q",
-        "[.[].body]",
+        "[.[] | {author: .user.login, body: .body}]",
       ]);
       if (!Array.isArray(batch)) return null;
       comments.push(...batch);

@@ -227,16 +227,27 @@ export function evaluateReleaseCiFastReuse({
   };
 }
 
+const TRUSTED_RECOVERY_MARKER_AUTHORS = new Set(["github-actions[bot]"]);
+
 /**
- * 추적 이슈 코멘트 본문에서 특정 초안 태그에 대해 이미 복구 디스패치한 source_ref SHA 목록을 뽑는다.
+ * 추적 이슈 코멘트에서 특정 초안 태그에 대해 자동화 계정이 이미 복구 디스패치한 source_ref SHA 목록을 뽑는다.
+ * `{ author, body }` 객체를 받으면 신뢰된 자동화 작성자(`github-actions[bot]`)의 코멘트만 인정해 외부 위조를 차단한다.
  * 형식: `<!-- draft-recovery tag=v0.450.0 source_ref=<40-hex> -->`
  */
-export function parseRecoveryAttemptedShas(commentBodies = [], tag = "") {
+export function parseRecoveryAttemptedShas(comments = [], tag = "", trustedAuthors = TRUSTED_RECOVERY_MARKER_AUTHORS) {
   const out = new Set();
-  if (!tag || !Array.isArray(commentBodies)) return out;
+  if (!tag || !Array.isArray(comments)) return out;
   const pattern = /<!--\s*draft-recovery\s+tag=(v\d+\.\d+\.\d+)\s+source_ref=([0-9a-f]{40})\s*-->/giu;
-  for (const body of commentBodies) {
-    if (typeof body !== "string") continue;
+  for (const item of comments) {
+    let body = null;
+    if (typeof item === "string") {
+      body = item;
+    } else if (item && typeof item === "object") {
+      const author = typeof item.author === "string" ? item.author.trim().toLowerCase() : "";
+      if (!trustedAuthors.has(author)) continue;
+      body = typeof item.body === "string" ? item.body : null;
+    }
+    if (!body) continue;
     for (const match of body.matchAll(pattern)) {
       if (match[1] === tag) out.add(match[2].toLowerCase());
     }

@@ -38,6 +38,13 @@ const DEMO_CACHE_IGNORED_PREFIXES = Object.freeze([
   "src/project/types/",
 ]);
 
+/** `src/project/types/` 아래지만 런타임 상수·함수를 내보내 직렬화/데모 굽기에 직접 영향을 주는 파일. */
+const DEMO_CACHE_RUNTIME_TYPE_FILES = new Set([
+  "src/project/types/base.ts",
+  "src/project/types/events.ts",
+  "src/project/types/conceptBundle.ts",
+]);
+
 /** `OPRN_BAKE_DEMOS_CACHE_SCOPE=flagship` 일 때 데모 산출물을 실제로 바꾸는 핵심 경로만 추적한다. */
 const DEMO_CACHE_FLAGSHIP_PREFIXES = Object.freeze([
   "src/project/flagship/",
@@ -98,8 +105,10 @@ export function resolveDemoCacheScope(raw = process.env.OPRN_BAKE_DEMOS_CACHE_SC
 export function isDemoCacheInputRelevant(relPath, scope = "graph") {
   const normalized = String(relPath ?? "").replace(/\\/g, "/").replace(/^\.\//, "");
   if (!normalized) return false;
-  if (DEMO_CACHE_IGNORED_PREFIXES.some((prefix) => normalized.startsWith(prefix))) return false;
+  const isRuntimeTypeFile = DEMO_CACHE_RUNTIME_TYPE_FILES.has(normalized);
+  if (!isRuntimeTypeFile && DEMO_CACHE_IGNORED_PREFIXES.some((prefix) => normalized.startsWith(prefix))) return false;
   if (scope !== "flagship") return true;
+  if (isRuntimeTypeFile) return true;
   if (DEMO_CACHE_FLAGSHIP_EXACT.has(normalized)) return true;
   return DEMO_CACHE_FLAGSHIP_PREFIXES.some((prefix) => normalized.startsWith(prefix));
 }
