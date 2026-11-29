@@ -151,11 +151,40 @@ export function settleLocalTail(tileset: TilesetDef, bundleCount: number, projec
   return { start, moved: null };
 }
 
+function bundleGroupOwnership(
+  fresh: TilesetDef,
+  owned: (id: string) => boolean,
+  ownedGroup?: (id: string) => boolean,
+): (id: string) => boolean {
+  const shippedGroups = new Set((fresh.tileGroups ?? []).map((group) => group.id));
+  const shippedColonPrefixes = new Set(
+    (fresh.tileGroups ?? [])
+      .map((group) => {
+        const colon = group.id.indexOf(":");
+        return colon > 0 ? group.id.slice(0, colon + 1) : "";
+      })
+      .filter(Boolean),
+  );
+  return (id: string): boolean => {
+    if (shippedGroups.has(id) || owned(id) || (ownedGroup?.(id) ?? false)) return true;
+    for (const prefix of shippedColonPrefixes) {
+      if (id.startsWith(prefix)) return true;
+    }
+    return false;
+  };
+}
+
 /**
  * 번들 구간 [0, fresh.count) 의 칸 표를 번들 것으로 바꾸고 그 뒤(빈 틈·프로젝트 이식 꼬리)는 그대로 둔다. 칸 수는 줄이지 않는다.
- * 묶음·띠는 번들 것 + 꼬리(start 이후 칸)를 가리키는 사본 것, 킷·오토타일은 번들 것 + 저자 것(owned 가 아닌 id).
+ * 묶음·킷·오토타일은 번들 것 + 저자 것(번들 소유 id 가 아닌 것, 앞 칸을 가리켜도 보존), 애니메이션 띠는 번들 것 + 꼬리(start 이후 칸).
  */
-export function adoptBundleBeforeTail(tileset: TilesetDef, fresh: TilesetDef, start: number, owned: (id: string) => boolean): void {
+export function adoptBundleBeforeTail(
+  tileset: TilesetDef,
+  fresh: TilesetDef,
+  start: number,
+  owned: (id: string) => boolean,
+  ownedGroup?: (id: string) => boolean,
+): void {
   const n = fresh.count;
   const splice = <T>(mine: readonly T[] | undefined, theirs: readonly T[], blank: () => T): T[] => {
     const tail = (mine ?? []).slice(n);
@@ -166,8 +195,11 @@ export function adoptBundleBeforeTail(tileset: TilesetDef, fresh: TilesetDef, st
   tileset.priority = splice(tileset.priority, fresh.priority, () => "lower" as const);
   tileset.terrain = splice(tileset.terrain, fresh.terrain, () => 0);
   if (fresh.tileMeta) tileset.tileMeta = splice(tileset.tileMeta, fresh.tileMeta, () => ({ label: "", description: "" }));
-  const shippedGroups = new Set((fresh.tileGroups ?? []).map((group) => group.id));
-  tileset.tileGroups = [...(fresh.tileGroups ?? []), ...(tileset.tileGroups ?? []).filter((group) => !shippedGroups.has(group.id) && group.tileIds.some((tile) => tile >= start))];
+  const isOwnedGroup = bundleGroupOwnership(fresh, owned, ownedGroup);
+  const authorGroups = (tileset.tileGroups ?? []).filter((group) => !isOwnedGroup(group.id));
+  if (fresh.tileGroups || authorGroups.length > 0) {
+    tileset.tileGroups = [...(fresh.tileGroups ?? []), ...authorGroups];
+  }
   tileset.animationStrips = [...(fresh.animationStrips ?? []), ...(tileset.animationStrips ?? []).filter((strip) => strip.baseTile >= start)];
   tileset.autotileGroups = [...(fresh.autotileGroups ?? []), ...(tileset.autotileGroups ?? []).filter((group) => !owned(group.id))];
   tileset.structureKits = [...(fresh.structureKits ?? []), ...(tileset.structureKits ?? []).filter((kit) => !owned(kit.id))];
@@ -179,6 +211,7 @@ export interface ThemeBundle {
   readonly count: number;
   readonly fresh: () => TilesetDef;
   readonly owned: (id: string) => boolean;
+  readonly ownedGroup?: (id: string) => boolean;
   readonly signature: (view: BundleShapeView) => string;
   readonly bundleSignature: () => string;
 }
@@ -191,15 +224,17 @@ export function settleThemeBundleTail(tileset: TilesetDef, project: RelocationPr
   const tail = settleLocalTail(tileset, bundle.count, project);
   if (tail === null) return undefined;
   if (tail === "kept") return false;
+  const fresh = bundle.fresh();
   if (!tail.moved) {
     const n = bundle.count;
+    const isOwnedGroup = bundleGroupOwnership(fresh, bundle.owned, bundle.ownedGroup);
     const bundlePart = bundle.signature({
       priority: tileset.priority.slice(0, n), passability: tileset.passability.slice(0, n), tileMeta: tileset.tileMeta?.slice(0, n),
-      tileGroups: (tileset.tileGroups ?? []).filter((group) => !group.tileIds.some((tile) => tile >= tail.start)), autotileGroups: tileset.autotileGroups,
+      tileGroups: (tileset.tileGroups ?? []).filter((group) => isOwnedGroup(group.id) && !group.tileIds.some((tile) => tile >= tail.start)), autotileGroups: tileset.autotileGroups,
       animationStrips: (tileset.animationStrips ?? []).filter((strip) => strip.baseTile < tail.start), structureKits: tileset.structureKits,
     });
     if (bundlePart === bundle.bundleSignature()) return false;
   }
-  adoptBundleBeforeTail(tileset, bundle.fresh(), tail.start, bundle.owned);
+  adoptBundleBeforeTail(tileset, fresh, tail.start, bundle.owned, bundle.ownedGroup);
   return true;
 }

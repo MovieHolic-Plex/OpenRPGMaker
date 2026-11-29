@@ -11,6 +11,7 @@ import { autotileRepresentativeTile } from "@/editor/panels/tilePaletteGrid";
 import { autotileGroupLayer, autotileVariantForMask, AUTOTILE_DIR, canonicalAutotileMask8 } from "@/project/defaults/autotileEngine";
 import { autotileGroupsForTileset } from "@/project/defaults/autotileGroups";
 import { isRetiredObject } from "@/project/retiredObjects";
+import { tilesetArtStyleGroup } from "@/project/tilesetArtStyleGroup";
 import type {
   AutotileGroup,
   SectionStructureKitDef,
@@ -125,7 +126,7 @@ export function paletteCatalogFor(tileset: TilesetDef): PaletteCatalog {
 
 export function paletteHasSmartCatalog(tileset: TilesetDef): boolean {
   const catalog = paletteCatalogFor(tileset);
-  return catalog.terrain.length > 0 || catalog.prefabs.length > 0;
+  return catalog.terrain.length > 0 || catalog.prefabs.length > 0 || tilesetArtStyleGroup(tileset) !== null;
 }
 
 export function defaultPaletteView(tileset: TilesetDef): "terrain" | "prefab" | "tiles" {
