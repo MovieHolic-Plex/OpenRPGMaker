@@ -7,7 +7,7 @@
   --db-studio-dark-2: #262a2f;
   --db-studio-dark-3: #30353b;
   --db-studio-line: rgba(255, 255, 255, 0.12);
-  --db-studio-text: #f4f0e8;
+  --db-studio-text: var(--bg-inset);
   --db-studio-muted: #b9b3aa;
   --db-studio-live: #c2e85b;
   --db-studio-timing: #e0a648;

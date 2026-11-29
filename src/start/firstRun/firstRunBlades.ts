@@ -16,8 +16,10 @@ export type FirstRunBlade = {
   readonly title: string;
   /** 한 줄 소개. */
   readonly desc: string;
-  /** 실제 OPRN 도트 장면 에셋 경로. */
+  /** 실제 OPRN 도트 장면 배경 경로. */
   readonly image: string;
+  /** 펼친 블레이드 상단에 띄우는 실제 엔진 연출 배지. */
+  readonly liveLabel: string;
   /** 활성 블레이드 바닥 헤어라인·잠금 강조색. */
   readonly tone: string;
   /** 같은 presetId(예: action-rpg) 안에서 결을 뚜렷이 할 때 덧붙이는 톤 지시. */
@@ -45,7 +47,8 @@ export const FIRST_RUN_BLADES: readonly FirstRunBlade[] = [
     kicker: "파티 · 턴제 · 던전",
     title: "왕도 판타지 RPG",
     desc: "동료와 마을을 떠나 던전 깊은 곳으로 향한다.",
-    image: "/assets/start/builtin/fallen-field.webp",
+    image: "/assets/start/blades/bg-rpg.png",
+    liveLabel: "실제 엔진 턴제 전투",
     tone: "#93c5fd",
   },
   {
@@ -55,7 +58,8 @@ export const FIRST_RUN_BLADES: readonly FirstRunBlade[] = [
     kicker: "파트너 · 조우 · 포획",
     title: "몬스터 수집 모험",
     desc: "첫 파트너와 풀숲에서 새로운 동료를 만난다.",
-    image: "/assets/start/builtin/astra-lab.webp",
+    image: "/assets/start/blades/bg-monster.png",
+    liveLabel: "실제 엔진 1:1 배틀",
     tone: "#6ee7b7",
   },
   {
@@ -65,7 +69,8 @@ export const FIRST_RUN_BLADES: readonly FirstRunBlade[] = [
     kicker: "전투 없음 · 컷신 · 여운",
     title: "기억을 걷는 스토리",
     desc: "대사와 음악, 컷신 호흡으로 오래 남는 이야기를 쓴다.",
-    image: "/assets/start/builtin/firstlove-flashback.webp",
+    image: "/assets/start/blades/bg-story.png",
+    liveLabel: "실제 엔진 컷신 무대",
     tone: "#d8b4fe",
   },
   {
@@ -75,7 +80,8 @@ export const FIRST_RUN_BLADES: readonly FirstRunBlade[] = [
     kicker: "회피 · 패링 · 보스전",
     title: "고난이도 액션 RPG",
     desc: "화톳불에서 다시 일어나 거대 보스의 패턴을 돌파한다.",
-    image: "/assets/concepts/the-dancheong-girl-s-goblin-palace-1nq8dq.full.webp",
+    image: "/assets/start/blades/bg-souls.png",
+    liveLabel: "실제 엔진 보스 액션",
     tone: "#fdba74",
     toneDirective: "화톳불·체크포인트에서 거듭 도전하며 회피와 패링으로 거대 보스의 패턴을 파훼하는 고난이도 2D 실시간 액션 RPG.",
   },
@@ -86,7 +92,8 @@ export const FIRST_RUN_BLADES: readonly FirstRunBlade[] = [
     kicker: "손전등 · 숨기 · 탈출",
     title: "심야 추격 호러",
     desc: "어두운 복도에서 다가오는 존재를 피해 탈출한다.",
-    image: "/assets/concepts/night-patrol-at-the-cursed-academy-of-magic-rjjscz.full.webp",
+    image: "/assets/start/blades/bg-horror.png",
+    liveLabel: "실제 엔진 암전 라이팅",
     tone: "#fda4af",
   },
 ] as const;

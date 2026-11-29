@@ -7,6 +7,11 @@
    4) 사이드 도크(.is-docked): 모든 해상도에서 48px 중앙 정렬 아이콘 레일
    ========================================================================= */
 
+/* 자료집 포인터 표적 바닥. */
+.database-modal-window button {
+  min-height: 24px;
+}
+
 /* container for width query — window itself becomes container */
 .database-modal-backdrop .database-modal-window {
   container-type: inline-size;
@@ -220,7 +225,9 @@
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-tab-group-label {
   min-width: 0;
-  overflow-wrap: anywhere;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* ---- 단일 통합 레일 접기 버튼 (2026-11-28, 안 B) -------------------------- */
@@ -497,9 +504,9 @@
 .database-modal-backdrop .database-modal-window .database-modal-body .db-tabs > .db-tab > .db-tab-label {
   flex: 1 1 auto;
   min-width: 0;
-  overflow-wrap: anywhere;
-  white-space: normal;
-  word-break: keep-all;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* count badge — quiet right-aligned tabular number */
@@ -562,12 +569,15 @@
   align-self: stretch;
   box-sizing: border-box;
   color: var(--db-studio-text-3, var(--text-3));
-  font: 600 11px/1.3 var(--font-ui);
+  font: 600 12px/1.3 var(--font-ui);
   letter-spacing: 0.02em;
   margin: 0;
+  overflow: hidden;
   padding: 8px 10px 2px;
   text-align: left;
+  text-overflow: ellipsis;
   user-select: none;
+  white-space: nowrap;
   width: 100%;
 }
 
@@ -614,10 +624,11 @@
   display: none;
   font: 400 12.5px/1.35 var(--font-ui);
   min-height: 28px;
-  overflow-wrap: anywhere;
+  overflow: hidden;
   padding: 4px 10px;
   text-align: left;
-  white-space: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   width: 100%;
 }
 
@@ -633,10 +644,13 @@
   color: var(--db-studio-text-3);
   cursor: pointer;
   display: inline-flex;
-  font: 500 11.5px/1 var(--font-ui);
-  min-height: 26px;
+  font: 500 12px/1 var(--font-ui);
+  min-height: 28px;
+  overflow: hidden;
   padding: 0 8px;
   text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   width: 100%;
 }
 

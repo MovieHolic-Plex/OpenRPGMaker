@@ -20,7 +20,7 @@
   "a18d4b4822d5": "[database] var(--bg-inset)",
   "b589550f33b5": "[database] var(--bg-base)",
   "b82a1bf53c55": "[database] var(--control-bg)",
-  "bc11ac1ce52e": "[database] rgba(42, 37, 33, 0.08)",
+  "bc11ac1ce52e": "[database] rgba(22, 36, 58, 0.08)",
   "e3c08e740650": "[database] var(--text-2)",
   "ebf48ad91e80": "[database] var(--bg-base)",
   "f91bd4fb710a": "[database] var(--font-mono)"

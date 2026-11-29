@@ -1,0 +1,96 @@
+/**
+ * 오프닝 완성도 판정 — 형식(해상도·도트 격자 여부)이 아니라 「실제로 움직이는 그림 장면이 충분히 있는가」만 본다.
+ *
+ * 왜(2026-11-29 오너 「오프닝을 강제로 렌더링 다운그레이드」): 완료 검사가 pixelGrid(384×216) 샷만 세어서
+ * compose_opening(480×270, 격자 없음)·폴른 스타 같은 고해상도 오프닝을 「미완」으로 떨어뜨리고, 모델을 64색 도트 격자로 밀었다.
+ * 이제 도트 격자·고해상도 일러스트·시차 파노라마 무엇이든 움직이는 그림 샷이면 똑같이 센다.
+ */
+import type { CinematicScene, CinematicSequence } from "@/project/cinematicSettings";
+import type { AnimaticKey, OpeningAnimatic } from "@/project/openingAnimatic";
+
+/** 움직이는 그림 샷이 이만큼은 있어야 「도입」이다(compose_opening 중간 등급이 2–4샷). */
+export const MIN_MOVING_OPENING_SHOTS = 2;
+/** 움직이는 샷 길이의 합 하한(ms). 제목 카드 한 장(4초)으로 끝내지 못하게. */
+export const MIN_MOVING_OPENING_MS = 8_000;
+/** 엔진 무대(author_opening_stage)는 길이를 미리 모른다 — 움직이는 샷 하나, 이만큼으로 친다. */
+const STAGE_NOMINAL_MS = 8_000;
+
+type AnimaticScene = Extract<CinematicScene, { kind: "animatic" }>;
+
+const changes = (keys: readonly AnimaticKey[] | undefined): boolean =>
+  !!keys && keys.length > 1 && keys.some((k) => Math.abs(k.value - keys[0]!.value) > 1e-6);
+
+/** 카메라가 움직이는가(이동·줌·회전 키가 실제로 바뀌거나 흔들림). */
+export function animaticCameraMoves(a: OpeningAnimatic): boolean {
+  const c = a.camera;
+  if (!c) return false;
+  if (c.shake && c.shake.amplitude > 0 && c.shake.durationMs > 0) return true;
+  return changes(c.keys?.x) || changes(c.keys?.y) || changes(c.keys?.zoom) || changes(c.keys?.rotation);
+}
+
+/** 샷 안에서 무엇이든 움직이는가 — 카메라, 키프레임, 스프라이트 루프·걷기, 입자·빛기둥·맥동 빛, 영역 루프. */
+export function animaticHasMotion(a: OpeningAnimatic): boolean {
+  if (animaticCameraMoves(a)) return true;
+  return a.layers.some((l) =>
+    Object.values(l.keys ?? {}).some((track) => changes(track))
+    || (l.sheet ? l.sheet.fps > 0 && l.sheet.count > 1 : false)
+    || !!l.walk
+    || !!l.region
+    || l.kind === "particles"
+    || l.kind === "shaft"
+    || (l.kind === "glow" && !!l.glow?.pulse && (l.glow.pulse.amount ?? 0) > 0)
+    || l.kind === "emote");
+}
+
+/** 그림이 있는 샷인가 — 검은 화면에 글자만 있는 카드는 아니다. */
+export function animaticHasPicture(a: OpeningAnimatic): boolean {
+  return a.layers.some((l) => l.kind === "image");
+}
+
+/** 형식과 무관하게 「움직이는 그림 샷」으로 세는 장면. */
+export function isMovingPictureShot(scene: CinematicScene): scene is AnimaticScene {
+  return scene.kind === "animatic" && !!scene.composition && animaticHasPicture(scene.composition) && animaticHasMotion(scene.composition);
+}
+
+export type OpeningQuality = {
+  readonly movingShots: readonly string[];
+  readonly movingMs: number;
+  readonly hasStage: boolean;
+  readonly hasStoryText: boolean;
+  /** 도트 격자 샷 수 — 판정에는 쓰지 않는다(참고용). */
+  readonly gridShots: number;
+  readonly ok: boolean;
+  /** ok 가 아닐 때 무엇이 모자란지(한국어 한 줄씩). */
+  readonly shortfalls: readonly string[];
+};
+
+export function assessOpeningQuality(opening: CinematicSequence | undefined): OpeningQuality {
+  const scenes = opening?.scenes ?? [];
+  const moving = scenes.filter(isMovingPictureShot);
+  const hasStage = !!opening?.stage;
+  const movingMs = moving.reduce((sum, s) => sum + Math.max(0, s.durationMs || 0), 0) + (hasStage ? STAGE_NOMINAL_MS : 0);
+  const units = moving.length + (hasStage ? 1 : 0);
+  const hasStoryText = hasStage || scenes.some((s) => (s.narration ?? "").trim().length > 0
+    || (s.kind === "animatic" && s.composition.layers.some((l) => (l.kind === "caption" && (l.caption?.cues.length ?? 0) > 0) || (l.kind === "text" && (l.text ?? "").trim().length > 0))));
+  const shortfalls: string[] = [];
+  if (units < MIN_MOVING_OPENING_SHOTS) shortfalls.push(`움직이는 그림 샷이 ${units}개입니다(최소 ${MIN_MOVING_OPENING_SHOTS}개)`);
+  if (movingMs < MIN_MOVING_OPENING_MS) shortfalls.push(`움직이는 샷 길이 합이 ${(movingMs / 1000).toFixed(1)}초입니다(최소 ${MIN_MOVING_OPENING_MS / 1000}초)`);
+  if (!hasStoryText) shortfalls.push("자막·내레이션이 한 줄도 없습니다");
+  return {
+    movingShots: moving.map((s) => s.id),
+    movingMs,
+    hasStage,
+    hasStoryText,
+    gridShots: scenes.filter((s) => s.kind === "animatic" && !!s.composition?.pixelGrid).length,
+    ok: shortfalls.length === 0,
+    shortfalls,
+  };
+}
+
+/** 모델에게 줄 공통 안내 — 화풍은 게임 분위기에 맞춰 고른다(도트 격자를 기본으로 강제하지 않는다). */
+export const OPENING_STYLE_GUIDE =
+  "오프닝 화풍은 게임 분위기에 맞춰 고르세요(형식은 판정하지 않고, 움직이는 그림 샷이 충분한지만 봅니다): "
+  + "① 고해상도 일러스트/CG — compose_opening{shots:[key-cg|map-tour|title-card…]} 480×270 풀블리드, Ken Burns 카메라(폴른 스타처럼; 판타지·드라마·로맨스 기본 추천) "
+  + "② 시차 파노라마 — compose_opening 의 day-sky/night-sky/cloud-sea 등 여러 겹 배경이 깊이별로 흐르는 장면(모험·여행의 시작) "
+  + "③ 엔진 무대 — author_opening_stage 로 실제 맵에서 인물이 걷고 말한다(마을 일상·코미디) "
+  + "④ 도트 격자 — create_opening_animatic_shot 384×216 + set_opening_pixel_grid(레트로 8/16비트를 분명히 원할 때만; 64색으로 눌리고 정수배 확대).";

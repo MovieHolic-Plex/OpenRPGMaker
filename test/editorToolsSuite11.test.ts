@@ -621,10 +621,12 @@ describe("handInterior", () => {
         expect(() => composeHandInteriorRooms([{ id: "a", x0: 1, y0: 1, x1: 4, y1: 4 }, { id: "b", x0: 7, y0: 1, x1: 9, y1: 4 }], [{ a: "a", b: "b" }], undefined, S)).toThrow(/1칸 칸막이가 아니다/);
         expect(() => composeHandInteriorRooms([{ id: "a", x0: 1, y0: 1, x1: 4, y1: 2 }], [], undefined, S)).toThrow(/3줄 이상/);
         expect(() => composeHandInteriorRooms([{ id: "a", x0: 1, y0: 1, x1: 4, y1: 4 }, { id: "b", x0: 6, y0: 1, x1: 8, y1: 8 }], [], { room: "a" }, S)).toThrow(/맨 아래/);
-        // 마법 학교에는 문 기물이 없다 — 틈만 연다
+        // 마법 학교는 고딕 실내 문 기물(wz-v2-in-door-gothic)을 틈에 달고, door:"none" 이면 틈만 연다
         const c = composeHandInteriorRooms([{ id: "a", x0: 1, y0: 1, x1: 4, y1: 4 }, { id: "b", x0: 1, y0: 6, x1: 4, y1: 9 }], [{ a: "a", b: "b" }], undefined, S);
-        expect(c.doors).toEqual([]);
+        expect(c.doors).toEqual([{ id: "wz-v2-in-door-gothic", x: 2, y: 5 }]);
         expect(c.plan[5]).toBe("##.###");
+        const cPlain = composeHandInteriorRooms([{ id: "a", x0: 1, y0: 1, x1: 4, y1: 4 }, { id: "b", x0: 1, y0: 6, x1: 4, y1: 9 }], [{ a: "a", b: "b", door: "none" }], undefined, S);
+        expect(cPlain.doors).toEqual([]);
       });
     });
     describe("build_hand_interior_room rooms 입력", () => {

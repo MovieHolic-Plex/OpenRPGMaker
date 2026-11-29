@@ -20,6 +20,7 @@ import {
   type FirstRunBladeSelection,
 } from "./firstRunBlades";
 import { BUILTIN_GAMES, type BuiltinGameId } from "../home/builtinGames";
+import { buildBladeScene } from "./bladeScene";
 import type { AiStatusSummary } from "../settings/localAgents";
 import { MAX_USER_IMAGES } from "@/ai/piAgent/userImages";
 import { shrinkReferenceImage } from "./referenceImage";
@@ -380,7 +381,13 @@ export function createPromptHome(actions: PromptHomeActions): PromptHome {
       dataset: { testid: `${PROMPT_HOME_TESTIDS.blade}-${blade.id}`, bladeId: blade.id },
       children: [
         el("div", { class: "fr-blade-inner", children: [
-          el("div", { class: "fr-blade-art", attrs: { "aria-hidden": "true" } }),
+          el("div", { class: `fr-blade-art is-${blade.id}`, attrs: { "aria-hidden": "true" } }),
+          buildBladeScene(blade.id),
+          el("div", {
+            class: "fr-blade-live-tag",
+            attrs: { "aria-hidden": "true" },
+            children: [el("span", { class: "fr-blade-live-dot" }), el("span", { text: blade.liveLabel })],
+          }),
           el("div", { class: "fr-blade-vignette", attrs: { "aria-hidden": "true" } }),
           el("div", { class: "fr-blade-line", attrs: { "aria-hidden": "true" } }),
           el("div", { class: "fr-blade-spine", attrs: { "aria-hidden": "true" }, children: [el("span", { text: blade.spine })] }),

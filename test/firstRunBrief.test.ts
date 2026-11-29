@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { normalizeGameDesignBrief } from "@/project/gameDesignBrief";
@@ -87,5 +87,19 @@ describe("첫 사용자 프롬프트 — AI 없이 장르 고르기", () => {
     const lastRight = Number(/\.fr-blade:last-child\s+\.fr-blade-copy\s*\{\s*right:\s*(\d+)px/.exec(css)?.[1]);
     expect(firstLeft - (trackOut + innerOut)).toBeGreaterThanOrEqual(24);
     expect(lastRight - (trackOut + innerOut)).toBeGreaterThanOrEqual(24);
+  });
+
+  it("5개 블레이드 배경과 라이브 씬 스프라이트는 public/assets/start/blades 아래 실제 파일로 존재한다", () => {
+    for (const blade of FIRST_RUN_BLADES) {
+      expect(blade.image.startsWith("/assets/start/blades/")).toBe(true);
+      expect(blade.liveLabel.trim().length).toBeGreaterThan(0);
+      expect(existsSync(resolve(process.cwd(), "public", blade.image.replace(/^\//, "")))).toBe(true);
+    }
+    const sceneSrc = readFileSync(resolve(process.cwd(), "src/start/firstRun/bladeScene.ts"), "utf8");
+    const pngRefs = [...sceneSrc.matchAll(/"([a-z0-9-]+\.png)"/g)].map((m) => m[1]!);
+    expect(pngRefs.length).toBeGreaterThanOrEqual(15);
+    for (const file of pngRefs) {
+      expect(existsSync(resolve(process.cwd(), "public/assets/start/blades", file))).toBe(true);
+    }
   });
 });

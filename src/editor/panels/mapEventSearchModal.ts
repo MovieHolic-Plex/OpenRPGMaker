@@ -19,6 +19,7 @@ import { el } from "@/util/dom";
 import { makeSvgIcon } from "@/editor/panels/tileToolbarIcons";
 
 const RESULT_KIND_ORDER: readonly SearchKind[] = ["map", "mapEvent", "commonEvent", "switch", "variable"];
+const SEARCH_INPUT_DELAY_MS = 100;
 // 무엇을 찾는지는 빈 상태 한 곳에서만 말한다 — 자리표시·요약·빈 상태 제목이 같은 안내를 네 번 되풀이했다.
 const EMPTY_QUERY_COPY = "맵·이벤트·공통 이벤트·스위치·변수를 이름이나 ID로 찾습니다.";
 const EMPTY_RESULT_COPY = "일치하는 항목이 없습니다. 맵·이벤트 이름이나 스위치·변수 이름과 ID를 확인해 보세요.";
@@ -37,6 +38,7 @@ export function openMapEventSearchModal(options: OpenMapEventSearchOptions = {})
   let scope: SearchScope = "all";
   let results: readonly SearchResult[] = [];
   let activeIndex = 0;
+  let searchTimer: ReturnType<typeof setTimeout> | null = null;
   const expandedRecords = new Set<string>();
 
   const input = el("input", {
@@ -127,6 +129,7 @@ export function openMapEventSearchModal(options: OpenMapEventSearchOptions = {})
   const close = (): void => {
     if (closed) return;
     closed = true;
+    if (searchTimer !== null) clearTimeout(searchTimer);
     closeActiveModal = null;
     unregisterModal(backdrop);
     backdrop.remove();
@@ -342,6 +345,7 @@ export function openMapEventSearchModal(options: OpenMapEventSearchOptions = {})
       return;
     }
     if (event.key === "Enter") {
+      flushSearch();
       const active = resultButtons()[activeIndex];
       if (!active) return;
       event.preventDefault();
@@ -366,7 +370,20 @@ export function openMapEventSearchModal(options: OpenMapEventSearchOptions = {})
     }
   };
 
-  input.addEventListener("input", applySearch);
+  const scheduleSearch = (): void => {
+    if (searchTimer !== null) clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      searchTimer = null;
+      applySearch();
+    }, SEARCH_INPUT_DELAY_MS);
+  };
+  const flushSearch = (): void => {
+    if (searchTimer === null) return;
+    clearTimeout(searchTimer);
+    searchTimer = null;
+    applySearch();
+  };
+  input.addEventListener("input", scheduleSearch);
   input.addEventListener("keydown", handleNavigationKey);
   resultsPane.addEventListener("keydown", handleNavigationKey);
   dialog.addEventListener("keydown", trapFocus);

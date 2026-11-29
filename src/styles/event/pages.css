@@ -1,15 +1,24 @@
 /* event 표면 — pages.css. 규칙 순서는 2026-09 세대 접기 전 유효 순서(event/index.css 평탄 순서)를 보존한다. */
 
+/* 포인터 표적 바닥. height 가 더 작아도 min-height 가 이긴다. */
+.event-editor button,
+.event-editor summary {
+  min-height: 24px;
+}
+
 /* 이벤트 ID 는 기본으로 접힌 「고급 정보」 안에 있다(eventIdReadout.ts). */
 .event-id-readout {
   min-width: 0;
 }
 
 .event-id-readout-summary {
+  align-items: center;
   color: var(--text-dim, unset);
   cursor: pointer;
+  display: inline-flex;
   font-size: 11px;
   font-weight: 600;
+  min-height: 24px;
   width: fit-content;
 }
 
@@ -82,7 +91,7 @@
   grid-column: 2;
   grid-row: 1;
   justify-content: center;
-  min-height: 20px;
+  min-height: 24px;
   padding: 2px 8px;
   white-space: nowrap;
 }

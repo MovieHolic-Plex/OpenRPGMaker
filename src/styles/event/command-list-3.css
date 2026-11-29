@@ -530,7 +530,7 @@
 
 .event-storyboard-card { --storyboard-accent: #626b7d; appearance: none; position: relative; z-index: 1; width: 100%; min-width: 0; display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 8px; align-items: center; text-align: left; padding: 6px 9px; border-radius: 8px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-1); cursor: pointer; }
 
-.event-storyboard-card:hover { border-color: var(--border-strong); background: var(--bg-raised); transform: translateY(-1px); box-shadow: 0 3px 10px rgba(42,37,33,.08); }
+.event-storyboard-card:hover { border-color: var(--border-strong); background: var(--bg-raised); transform: translateY(-1px); box-shadow: 0 3px 10px color-mix(in srgb, var(--text-1) 8%, transparent); }
 
 .event-storyboard-card.is-selected { background: var(--accent-muted); }
 

@@ -810,7 +810,7 @@
   margin: 0;
   padding: 14px;
   border-radius: 10px;
-  background: var(--db-studio-inset, #f4f1e9);
+  background: var(--db-studio-inset, var(--bg-inset));
   max-height: 420px;
   overflow: auto;
 }

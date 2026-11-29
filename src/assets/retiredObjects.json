@@ -3318,6 +3318,1892 @@
     "gallery": 9890,
     "reason": "줄눈·명암·외곽 묘사 없이 회색 노이즈만 채운 밋밋한 세로 직사각형 조각"
    }
+  },
+  "wizarding_world": {
+   "wz-car-canopy": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-car-carriage-door-closed": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-car-carriage-door-open": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-car-carriage-down": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-car-carriage-left": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-car-carriage-right": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-car-carriage-up": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-car-fence-corner": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-car-fence-end": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-car-fence-v": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-car-harness-hook": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-car-harness-s": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-car-lantern-post": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-car-noticeboard": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-car-rut-h": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-car-rut-v": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-car-step": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-car-trunk": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-castle-door-s": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-castle-door1-closed": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-castle-door1-locked": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-castle-door1-open": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-castle-door2-closed": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-castle-door2-locked": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-castle-door2-open": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-castle-passage1": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-castle-passage2": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-castle-rail-end": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-castle-rug-blue": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-castle-rug-red": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-castle-runner-ew": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-castle-runner-n-end": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-castle-runner-ns": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-castle-runner-s-end": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-castle-sconce": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-castle-threshold-oak-stone": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-castle-threshold-stone-oak": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-castle-wall-n": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-castle-wall-n-buttress-ext": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-castle-wall-n-end-l": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-castle-wall-n-end-r": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-castle-wall-n-moss": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-castle-wall-n-pillar": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-castle-wall-n-repair": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-castle-wall-n-window": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-castle-wall-n-window2": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-castle-wall-ne": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-castle-wall-nw": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-castle-wall-s": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-castle-wall-s-window": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-castle-wall-se": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-castle-wall-sw": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-castle-wall-t-e": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-castle-wall-t-w": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-clock-axle-h": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-clock-axle-v": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-clock-balcony": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-clock-crank": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-clock-dial-back": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-clock-door-closed": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-clock-door-locked": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-clock-door-open": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-clock-gear-l": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-clock-gear-l-spin": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-clock-gear-m": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-clock-gear-m-spin": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-clock-gear-s": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-clock-gear-s-spin": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-clock-oil-a": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-clock-oil-b": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-clock-oilcan": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-clock-rail": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-clock-rail-end": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-clock-stool": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-clock-toolchest": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-clock-toolrack": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-clock-wall": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-clock-wall-gear": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-cre-frog-pack": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-cre-owl-barn-land": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-cre-owl-barn-mail": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-cre-owl-barn-perch": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-cre-owl-eagle-land": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-cre-owl-eagle-mail": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-cre-owl-eagle-perch": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-cre-owl-snowy-land": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-cre-owl-snowy-mail": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-cre-owl-snowy-perch": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-cre-thestral-down": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-cre-thestral-harness": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-cre-thestral-harness-unseen": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-cre-thestral-left": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-cre-thestral-right": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-cre-thestral-up": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-cre-thestral-walk": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-cre-thestral-wings": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-dorm-bed-green-closed": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-dorm-bed-red": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-dorm-lamp-green": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-dorm-mirror": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-dorm-nightstand": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-dorm-rug-green": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-dorm-trunk": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-dorm-wardrobe": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-furn-banner-badger": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-furn-banner-eagle": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-furn-banner-lion": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-furn-banner-snake": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-furn-barrel": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-furn-bench-long": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-furn-bench-seat": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-furn-bookshelf": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-furn-bookshelf-low": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-furn-cabinet-closed": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-furn-cabinet-open": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-furn-candlestick": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-furn-chair-back-down": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-furn-chair-back-left": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-furn-chair-back-right": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-furn-chair-back-up": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-furn-crate-a": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-furn-crate-b": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-furn-crate-stack": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-furn-curtain-closed": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-furn-curtain-open": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-furn-lantern-hanging": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-furn-prop-book-closed": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-furn-prop-book-open": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-furn-prop-bottles": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-furn-prop-inkwell": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-furn-prop-quill": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-furn-prop-scroll": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-furn-rug": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-furn-table-small": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-fx-bludger-trail": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-fx-boat-ripple": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-fx-book-tremble": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-fx-broom-stop-dust": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-fx-candle-flame": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-fx-candy-wrap": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-fx-cauldron-green": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-fx-cauldron-violet": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-fx-chain-tension": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-fx-dust-motes": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-fx-fireplace": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-fx-forest-fog": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-fx-gear-oil-glint": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-fx-launch-ripple": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-fx-magic-seal": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-fx-mandrake-scream": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-fx-owl-feather": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-fx-page-wind": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-fx-potion-reaction": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-fx-seal-afterglow": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-fx-snitch-wings": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-fx-snow-shake": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-fx-string-tie": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-fx-vial-vapor": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-fx-wand-glow": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-fx-wand-test": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-fx-ward-heal": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-fx-watering-stream": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-fx-wheel-dust": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-gh-corner-ne": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-gh-corner-nw": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-gh-corner-se": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-gh-corner-sw": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-gh-door-closed": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-gh-door-locked": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-gh-door-open": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-gh-earmuff-basket": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-gh-earmuff-rack": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-gh-mandrake-pot": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-gh-mandrake-pulled": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-gh-mandrake-pulled-f": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-gh-mandrake-replant": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-gh-pot-empty": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-gh-pot-full": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-gh-pot-row": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-gh-purplethorn": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-gh-roof": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-gh-seedtray": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-gh-shovel": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-gh-soil-a": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-gh-soil-b": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-gh-soilbox": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-gh-tentaclevine": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-gh-toothflower": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-gh-vent-closed": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-gh-vent-open": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-gh-vine-bush": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-gh-vine-wall": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-gh-wall-n": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-gh-wall-s": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-gh-water-a": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-gh-water-b": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-gh-watercan": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-gh-workbench": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-hd-beam-h": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-hd-beam-v": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-hd-beam-x": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-hd-box-beans": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-hd-box-frog": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-hd-floor-packing": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-hd-jar-green": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-hd-jar-red": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-hd-jar-violet": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-hd-panel-closed": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-hd-panel-moving": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-hd-panel-open": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-hd-paper-roll": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-hd-passage-threshold": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-hd-scale": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-hd-shelf": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-hd-stack-1x2": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-hd-stack-2x2": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-hd-tub": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-hd-twine-ball": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-hd-wall-n": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-hd-workbench": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-inf-bandage": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-inf-basin": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-inf-bed-empty": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-inf-bed-patient": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-inf-bed-shadow": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-inf-candle": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-inf-cart": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-inf-chart": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-inf-curtain-closed": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-inf-curtain-open": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-inf-door-closed": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-inf-door-locked": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-inf-door-open": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-inf-screen": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-inf-shelf": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-inf-splint": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-inf-table": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-inf-wall-n": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-inf-wall-n-window": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-inf-wall-n-window-big": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-inf-wall-ne": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-inf-wall-nw": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-inf-wall-s": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-inf-wall-se": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-inf-wall-sw": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lake-bh-door": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lake-bh-end-l": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lake-bh-end-r": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lake-bh-wall": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lake-boat-down": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lake-boat-down-oars": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lake-boat-left": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lake-boat-left-oars": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lake-boat-right": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lake-boat-right-oars": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lake-boat-up": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lake-boat-up-oars": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lake-boathouse": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lake-boathouse-5": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lake-bollard": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lake-dock-band": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lake-dock-end": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lake-dock-h": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lake-dock-join": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lake-dock-piles": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lake-dock-v": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lake-lamp-post": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lake-oar-crossed": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lake-oar-single": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lake-pebble": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lake-plank-wet": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lake-railing": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lake-ramp": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lake-ropehook": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lake-shore-edge-n": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lake-water-deep": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lake-water-shallow": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lib-arch": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lib-fence": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lib-fence-end": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lib-gate-closed": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lib-gate-locked": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lib-gate-open": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lib-grimoire-locked": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lib-grimoire-open": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lib-keyring": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lib-ladder": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lib-lectern": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lib-record-table": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lib-shelf-chain-2x3": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lib-shelf-chain-3x3": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-lib-shelf-plain-2x3": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nat-broadleaf-old": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nat-bush": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nat-bush-snow": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nat-bush-wide": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nat-bush-wide-snow": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nat-conifer-large": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nat-conifer-large-snow": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nat-conifer-small": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nat-conifer-small-snow": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nat-fern-a": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nat-fern-b": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nat-grass-tuft": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nat-leaves-a": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nat-leaves-b": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nat-leaves-c": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nat-mushrooms": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nat-reeds": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nat-reeds-big": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nat-rock-moss": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nat-rock-moss-big": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nat-rock-wet": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nat-root-mass": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nat-twisted-old": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nat-water-lilies": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-botanical-ingredients-cut": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-botanical-ingredients-dried": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-botanical-ingredients-measured-pouch": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-botanical-ingredients-root": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-glass-reagents-amber": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-glass-reagents-finished": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-glass-reagents-flask": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-glass-reagents-green": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-glass-reagents-purple": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-glass-reagents-stoppered": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-glass-reagents-stored": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-hood-lighting-candle-anim": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-hood-lighting-hood": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-ingredient-storage-drawers": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-ingredient-storage-dried-herbs": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-ingredient-storage-glass-display": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-iron-cauldrons-cauldron-burner-stirrer": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-low-window-window": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-mixing-tools-knife-board": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-mixing-tools-mortar-pestle": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-mixing-tools-scale": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-mixing-tools-tray": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-potion-response-amber-anim": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-potion-response-bottle-anim": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-potion-response-bubble-anim": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-potion-response-green-anim": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-potion-response-purple-anim": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-potion-response-steam-anim": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-prep-bench-bench": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-r9-arched-prep-door-closed": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-r9-arched-prep-door-locked": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-r9-arched-prep-door-open": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v2-stone-floor-center": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v2-stone-floor-drain": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v2-stone-floor-drain-groove": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v2-stone-floor-e": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v2-stone-floor-inner-ne": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v2-stone-floor-inner-nw": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v2-stone-floor-inner-se": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v2-stone-floor-inner-sw": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v2-stone-floor-n": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v2-stone-floor-outer-ne": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v2-stone-floor-outer-nw": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v2-stone-floor-outer-se": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v2-stone-floor-outer-sw": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v2-stone-floor-quiet-48x32": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v2-stone-floor-reagent-stain": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v2-stone-floor-s": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v2-stone-floor-threshold": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v2-stone-floor-w": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v2-stone-floor-wet": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v2-stone-floor-worn": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v3-connected-stone-wall-door-e": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v3-connected-stone-wall-door-n": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v3-connected-stone-wall-door-s": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v3-connected-stone-wall-door-w": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v3-connected-stone-wall-e": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v3-connected-stone-wall-e-course": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v3-connected-stone-wall-end-e": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v3-connected-stone-wall-end-n": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v3-connected-stone-wall-end-s": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v3-connected-stone-wall-end-w": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v3-connected-stone-wall-inner-ne": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v3-connected-stone-wall-inner-nw": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v3-connected-stone-wall-inner-se": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v3-connected-stone-wall-inner-sw": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v3-connected-stone-wall-junction-cross": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v3-connected-stone-wall-junction-t": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v3-connected-stone-wall-n": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v3-connected-stone-wall-north-large-0": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v3-connected-stone-wall-north-large-1": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v3-connected-stone-wall-north-large-2": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v3-connected-stone-wall-north32": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v3-connected-stone-wall-outer-ne": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v3-connected-stone-wall-outer-nw": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v3-connected-stone-wall-outer-se": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v3-connected-stone-wall-outer-sw": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v3-connected-stone-wall-s": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v3-connected-stone-wall-s-course": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v3-connected-stone-wall-w": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-repair-v3-connected-stone-wall-w-course": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-south-stair-stair": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-stair-transition-down": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-stair-transition-inactive": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-stair-transition-return": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-stone-wash-drying-hanger": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-stone-wash-idle": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-stone-wash-rinse-anim": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-teaching-kit-blackboard": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-teaching-kit-book-parchment": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-teaching-kit-table": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-pot-work-benches-bench": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-aged-dark-boards-plain-a": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-aged-dark-boards-plain-b": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-aged-dark-boards-transition": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-aged-dark-boards-worn": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-brass-measure-and-record-measure-coiled": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-brass-measure-and-record-measure-extended": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-dark-timber-wall-e-cap": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-dark-timber-wall-e-end": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-dark-timber-wall-entry-jamb": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-dark-timber-wall-inner-ne": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-dark-timber-wall-inner-nw": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-dark-timber-wall-inner-se": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-dark-timber-wall-inner-sw": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-dark-timber-wall-n-base": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-dark-timber-wall-n-end": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-dark-timber-wall-n-face": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-dark-timber-wall-ne-base": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-dark-timber-wall-nw-base": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-dark-timber-wall-outer-e": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-dark-timber-wall-outer-n": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-dark-timber-wall-outer-ne": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-dark-timber-wall-outer-nw": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-dark-timber-wall-outer-s": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-dark-timber-wall-outer-se": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-dark-timber-wall-outer-sw": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-dark-timber-wall-outer-w": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-dark-timber-wall-partition": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-dark-timber-wall-partition-end": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-dark-timber-wall-s-cap": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-dark-timber-wall-s-end": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-dark-timber-wall-staff-jamb": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-dark-timber-wall-t-e": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-dark-timber-wall-t-join": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-dark-timber-wall-t-w": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-dark-timber-wall-w-cap": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-dark-timber-wall-w-end": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-deep-display-window-recess": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-stock-ladder-ladder": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-timber-ceiling-cutaway-mask-0": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-timber-ceiling-cutaway-mask-1": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-timber-ceiling-cutaway-mask-10": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-timber-ceiling-cutaway-mask-11": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-timber-ceiling-cutaway-mask-12": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-timber-ceiling-cutaway-mask-13": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-timber-ceiling-cutaway-mask-14": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-timber-ceiling-cutaway-mask-15": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-timber-ceiling-cutaway-mask-2": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-timber-ceiling-cutaway-mask-3": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-timber-ceiling-cutaway-mask-4": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-timber-ceiling-cutaway-mask-5": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-timber-ceiling-cutaway-mask-6": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-timber-ceiling-cutaway-mask-7": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-timber-ceiling-cutaway-mask-8": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-timber-ceiling-cutaway-mask-9": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-wand-response-extra-seq-anim": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-wand-testing-table-height16-table": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-wand-third-and-rack-rack": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-wand-third-and-rack-third-wand": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-wandtrial-boxes-closed": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-wandtrial-boxes-open": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-wandtrial-boxes-stack": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-wandtrial-lights-east": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-wandtrial-lights-west": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-wandtrial-response-seq-anim": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-wandtrial-shelves-east-run": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-wandtrial-shelves-west-run": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-wandtrial-target-target": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-wandtrial-traces-traces": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-wandtrial-wands-pair": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-wood-service-counter-counter": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-wood-shop-doors-r2-entry-closed": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-wood-shop-doors-r2-entry-locked": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-wood-shop-doors-r2-entry-open": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-wood-shop-doors-r2-staff-closed": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-wood-shop-doors-r2-staff-locked": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-nv-wand-wood-shop-doors-r2-staff-open": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-owl-door-closed": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-owl-door-locked": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-owl-door-open": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-owl-droppings": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-owl-feathers": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-owl-letters": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-owl-mail-sack": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-owl-mailbox": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-owl-pellets": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-owl-perch-1x3": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-owl-perch-2x3": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-owl-rail-corner-ne": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-owl-rail-corner-nw": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-owl-rail-corner-se": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-owl-rail-corner-sw": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-owl-straw": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-owl-wall-e": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-owl-wall-n": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-owl-wall-n-beam": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-owl-wall-n-stained": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-owl-wall-ne": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-owl-wall-nw": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-owl-wall-s": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-owl-wall-se": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-owl-wall-sw": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-owl-wall-w": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-owl-water-dish": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-owl-window": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-owl-window-bare": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-post-barrel": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-post-bay": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-post-chimney": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-post-counter": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-post-crate": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-post-door-ajar": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-post-door-closed": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-post-door-open": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-post-eave-l": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-post-eave-m": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-post-eave-r": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-post-gable": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-post-iwall": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-post-iwall-win": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-post-kit-house": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-post-kit-office": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-post-lamp": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-post-letters": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-post-mailbox": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-post-parcel": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-post-parcels": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-post-perch": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-post-print-a": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-post-print-b": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-post-puddle": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-post-roof-l": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-post-roof-r": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-post-roof-ridge": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-post-roof-ridge-l": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-post-roof-ridge-r": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-post-sack": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-post-sign": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-post-slot": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-post-sort": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-post-threshold": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-post-wall-l": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-post-wall-m": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-post-wall-r": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-post-wall-w": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-post-window": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-pot-basin": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-pot-bottles": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-pot-burner": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-pot-cauldron-bench-green": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-pot-cauldron-bench-violet": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-pot-cauldron-rod": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-pot-door-closed": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-pot-door-locked": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-pot-door-open": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-pot-drain-h": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-pot-drain-v": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-pot-drain-x": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-pot-herb-hanger": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-pot-hood": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-pot-knife-board": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-pot-mortar": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-pot-prep-bench": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-pot-root-basket": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-pot-scale": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-pot-shelf": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-pot-stain-green": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-pot-stain-teal": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-pot-stain-violet": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-pot-vault-arch-2x4": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-pot-vault-arch-pillar": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-pot-wall-lamp": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-pot-window-low": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-qd-ball-bludger": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-qd-ball-crate": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-qd-ball-crate-open": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-qd-ball-quaffle": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-qd-ball-snitch": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-qd-broom-lying": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-qd-broom-rack": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-qd-door-g": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-qd-door-h": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-qd-door-locked": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-qd-door-open": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-qd-door-r": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-qd-door-s": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-qd-fence-corner-ne": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-qd-fence-corner-nw": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-qd-fence-corner-se": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-qd-fence-corner-sw": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-qd-fence-end-e": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-qd-fence-end-w": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-qd-fence-g": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-qd-fence-h": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-qd-fence-r": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-qd-fence-s": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-qd-fence-v": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-qd-goal-4": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-qd-goal-5": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-qd-goal-6": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-qd-goal-kit": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-qd-locker-g": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-qd-locker-h": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-qd-locker-r": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-qd-locker-s": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-qd-mark-circle": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-qd-stands-front": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-qd-target": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-qd-tunnel-arch": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-qd-tunnel-wall4": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-wand-box-wall": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-wand-display-1": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-wand-display-2": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-wand-display-3": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-wand-scorch-1": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-wand-scorch-2": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-wand-scorch-3": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-wand-tape": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-wand-testdoor-closed": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-wand-testdoor-locked": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   },
+   "wz-wand-testdoor-open": {
+    "reason": "wizarding_world v2 Carbon Medium 1-pass 전면 리뉴얼(2026-11-29)로 은퇴한 구형 42색 파편 키트"
+   }
   }
  }
 }

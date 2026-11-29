@@ -681,6 +681,14 @@ function placeExterior(work: Project, mapId: MapId, region: Rect, recipe: Pick<B
     );
     return padded ?? probe;
   }
+  if (recipe.onlyKits) {
+    throw new ToolError(
+      tilesetId === "beodeul_city"
+        ? `영역 (${region.x},${region.y}) ${region.width}×${region.height} 안에 ${recipe.label} 외관이 서지 않는다 — 영역을 더 넓고 높게 잡는다.${failures.length ? ` 시도: ${failures.slice(0, 3).join(" / ")}` : ""}`
+        : `맵 '${map.name}' 의 칩셋 '${tilesetId}' 에는 ${recipe.label} 외관 키트가 없다(버들항 칩셋만). 그 칩셋의 구성 도구로 짓는다.`,
+      { code: tilesetId === "beodeul_city" ? "region-too-small" : "unsupported-tileset", mapId },
+    );
+  }
   throw new ToolError(
     `영역 (${region.x},${region.y}) ${region.width}×${region.height} 안에 외관과 문 앞 칸이 함께 서는 건물 자리가 없다 — 영역을 더 넓게(가로 7·세로 8 이상) 잡거나 평평한 빈 땅을 고른다.${failures.length ? ` 시도: ${failures.slice(0, 3).join(" / ")}` : ""}`,
     { code: "region-too-small", mapId },

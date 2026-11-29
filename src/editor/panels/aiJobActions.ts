@@ -7,7 +7,6 @@ import { openAiThread } from "@/editor/aiAssistantBridge";
 import { mapRunQueue } from "@/editor/aiMapRunQueue";
 import { focusEditorRegion } from "@/editor/editorReferenceNavigation";
 import { selectEditorMap } from "@/editor/mapSelection";
-import { peekStampOrderQueue } from "@/editor/stampOrderQueue";
 import { el } from "@/util/dom";
 import type { JobRow } from "./aiJobList";
 import { stopPresence, type Presence } from "./aiPresence";
@@ -22,7 +21,6 @@ export function locateRow(row: JobRow): void {
 /** 멈출 수 있는 일(도는 일)을 멈춘다. 이벤트 작업은 「보이기만」이라 여기서 멈추지 않는다(작업함 패널에서 취소). */
 export function stopRow(row: JobRow): void {
   if (row.source.type === "presence") stopPresence(row.source.presence);
-  else if (row.source.type === "stamp") peekStampOrderQueue()?.cancel(row.source.orderId);
 }
 
 export function canStopRow(row: JobRow): boolean {

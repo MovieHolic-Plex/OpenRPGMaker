@@ -10,7 +10,8 @@ import { listMonsterResources, RETIRED_MONSTER_IDS, type MonsterResource } from 
 import { EASYRPG_MONSTER_ASSETS } from "@/assets/easyrpgRtp";
 import { SCARLOXY_MONSTER_ASSETS } from "@/assets/scarloxyPack";
 import { GENERATED_ASSET_PLAN } from "@/assets/oprnGeneratedAssetPlan";
-import { hasOpenModalLayer, isTopModal, registerModal } from "@/editor/ui/modalStack";
+import { applyCharsetFrameCropWhenVisible } from "@/assets/charsetFrameCrop";
+import { registerModal } from "@/editor/ui/modalStack";
 import { store } from "@/project/store";
 import { getResourceProfileSpec } from "@/project/resourceProfiles";
 import { uploadedAssetUrl } from "@/project/persistence/assetAccessors";
@@ -129,7 +130,6 @@ function profilePreviewUrl(profile: ResourceProfile, project: Project): string |
 }
 const workbenches = new WeakMap<HTMLElement, ResourceWorkbenchOptions>();
 const galleryCleanups = new WeakMap<HTMLElement, () => void>();
-const charsetCleanups = new WeakMap<HTMLElement, () => void>();
 export function disposeResourceWorkbench(container: HTMLElement): void {
   for (const gallery of container.querySelectorAll<HTMLElement>(".rm-modern-gallery-container")) galleryCleanups.get(gallery)?.();
   workbenches.delete(container);
@@ -519,7 +519,13 @@ function resourceEntryList(
   let initial = true;
   let activeNode: HTMLElement | undefined;
   let cleanups: Array<() => void> = [];
-  const cleanup = () => { for (const dispose of cleanups) dispose(); cleanups = []; };
+  let searchTimer: ReturnType<typeof setTimeout> | null = null;
+  const cleanup = () => {
+    if (searchTimer !== null) clearTimeout(searchTimer);
+    searchTimer = null;
+    for (const dispose of cleanups) dispose();
+    cleanups = [];
+  };
   galleryCleanups.set(container, cleanup);
   const sameItem = (a: ResourceItem | null, b: ResourceItem) => a?.type === b.type &&
     (a.type === "uploaded" && b.type === "uploaded" ? a.asset.id === b.asset.id
@@ -594,60 +600,26 @@ function resourceEntryList(
         ? renderUploadedCard(item.asset, selected, select, item.asset.id === recentAssetId)
         : uploadedAssetRow(item.asset, actions, selected, select, item.asset.id === recentAssetId);
       else node = currentViewMode === "grid" ? (charset
-        ? renderCharsetRowCard(item.profile, selected, select, list)
+        ? renderCharsetRowCard(item.profile, selected, select)
         : renderProfileCard(item.profile, selected, select)) : resourceProfileRow(item.profile, selected, select);
       node.setAttribute("aria-selected", String(selected));
       if (selected) activeNode = node;
-      const dispose = charsetCleanups.get(node); if (dispose) cleanups.push(dispose);
       host.append(node);
     }
     if (host !== list) list.append(host);
   };
-  search.addEventListener("input", () => { page = 0; renderList(); });
+  search.addEventListener("input", () => {
+    if (searchTimer !== null) clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      searchTimer = null;
+      page = 0;
+      renderList();
+    }, 100);
+  });
   renderList(); container.append(toolbar, list, pager); return container;
 }
 
-/**
- * 캐릭터셋 카드의 걷기 미리보기 시계. **카드당 인터벌 하나**이고, 카드가 DOM 에서 떨어지면 스스로 멈춘다.
- *
- * 왜 (2026-09-25 실측): 예전에는 캐릭터 8칸마다 `setInterval` 을 하나씩 만들고 정리를 `card.addEventListener("remove")`
- * 에 걸어 두었는데, `"remove"` 이벤트를 발화하는 곳이 저장소에 **한 곳도 없다**. 그래서 자원 관리자를 한 번 열면
- * 인터벌 336개가 영구히 남아 3~4.5Hz 로 캔버스를 그렸다(카드 105장 · 닫은 뒤에도 그대로). 목록은 프로젝트/자산
- * 변경마다 다시 그려지므로 렌더마다 누적됐다.
- */
-function startCharsetRowTicker(card: HTMLElement, scroller: HTMLElement, draw: (animate: boolean) => void, drawable: HTMLElement = card): () => void {
-  let mounted = false, waitedTicks = 0, intersecting = false, disposed = false;
-  const motion = typeof window.matchMedia === "function" ? window.matchMedia("(prefers-reduced-motion: reduce)") : undefined;
-  const observer = typeof IntersectionObserver === "function" ? new IntersectionObserver(entries => {
-    for (const entry of entries) if (entry.target === drawable) intersecting = entry.isIntersecting;
-  }, { root: scroller }) : undefined;
-  observer?.observe(drawable);
-  const dispose = () => { if (disposed) return; disposed = true; window.clearInterval(timer); observer?.disconnect(); charsetCleanups.delete(card); };
-  const timer = window.setInterval(() => {
-    if (!card.isConnected) {
-      if (!mounted && waitedTicks++ < CHARSET_ROW_ATTACH_TICKS) return;
-      dispose(); return;
-    }
-    mounted = true;
-    if (document.hidden || card.closest("[hidden],[aria-hidden='true'],.is-parked")) return;
-    const modal = card.closest('[data-testid="resource-modal"]');
-    if (modal && hasOpenModalLayer() && !isTopModal(modal)) return;
-    if (!observer) {
-      const a = drawable.getBoundingClientRect(), b = scroller.getBoundingClientRect();
-      intersecting = a.bottom > b.top && a.top < b.bottom && a.right > b.left && a.left < b.right;
-    }
-    if (intersecting) draw(!motion?.matches);
-  }, CHARSET_ROW_TICK_MS);
-  charsetCleanups.set(card, dispose); return dispose;
-}
-
-/** 붙기를 기다리는 최대 톱 수. 이 안에 붙지 않으면 버려진 카드로 보고 시계를 거둔다. */
-const CHARSET_ROW_ATTACH_TICKS = 4;
-
-/** 8칸을 한 시계로 돌린다. 예전의 칸별 220~325ms 대신 한 박자로 맞춘다. */
-const CHARSET_ROW_TICK_MS = 260;
-
-function renderCharsetRowCard(profile: ResourceProfile, isSelected: boolean, onSelect: () => void, scroller: HTMLElement): HTMLElement {
+function renderCharsetRowCard(profile: ResourceProfile, isSelected: boolean, onSelect: () => void): HTMLElement {
   const project = store.getCurrent();
   const previewUrl = resolveAssetResourceUrl(profile.assetId, { project });
   const dims = profile.imageWidth && profile.imageHeight ? `${profile.imageWidth}×${profile.imageHeight}` : "";
@@ -670,68 +642,10 @@ function renderCharsetRowCard(profile: ResourceProfile, isSelected: boolean, onS
   });
 
   const charactersStrip = el("div", { class: "rm-charset-characters-strip" });
-  const advanceFns: Array<() => void> = [];
-  const drawFns: Array<() => void> = [];
-  
   if (previewUrl) {
-    const sheetImg = new Image();
-    sheetImg.crossOrigin = "anonymous";
-    let loading = false;
-    let drawn = false;
-
-    // 8 characters in RM2K3 sheet (4 across, 2 down)
-    const DIRECTIONS = ["down", "left", "up", "right"] as const;
-
-    for (let charIdx = 0; charIdx < 8; charIdx++) {
-      const charBox = el("div", { class: "rm-char-mini-slot", attrs: { title: `캐릭터 #${charIdx + 1}` } });
-      const canvas = el("canvas", { class: "rm-char-mini-canvas" }) as HTMLCanvasElement;
-      canvas.width = 24;
-      canvas.height = 32;
-      charBox.append(canvas);
-
-      const charCol = charIdx % 4; // 0..3
-      const charRow = Math.floor(charIdx / 4); // 0..1
-
-      let dirIdx = 0;
-      let walkPattern = 1;
-
-      const drawFrame = () => {
-        const ctx = canvas.getContext("2d");
-        if (!ctx || !sheetImg.complete || !sheetImg.naturalWidth) return;
-        ctx.imageSmoothingEnabled = false;
-        ctx.clearRect(0, 0, 24, 32);
-
-        // Direction row inside character (down:0, left:1, right:2, up:3)
-        let dirRowOffset = 0;
-        if (DIRECTIONS[dirIdx] === "down") dirRowOffset = 0;
-        else if (DIRECTIONS[dirIdx] === "left") dirRowOffset = 1;
-        else if (DIRECTIONS[dirIdx] === "right") dirRowOffset = 2;
-        else if (DIRECTIONS[dirIdx] === "up") dirRowOffset = 3;
-
-        const srcX = (charCol * 3 + (walkPattern % 3)) * 24;
-        const srcY = (charRow * 4 + dirRowOffset) * 32;
-
-        ctx.drawImage(sheetImg, srcX, srcY, 24, 32, 0, 0, 24, 32);
-      };
-
-      drawFns.push(drawFrame);
-
-      // Continuous 4-direction walk rotation loop
-      advanceFns.push(() => {
-        walkPattern = (walkPattern + 1) % 3;
-        if (walkPattern === 0) {
-          dirIdx = (dirIdx + 1) % 4; // rotate direction
-        }
-        drawFrame();
-      });
-      charactersStrip.append(charBox);
-    }
-    startCharsetRowTicker(card, scroller, animate => {
-      if (!loading) { loading = true; sheetImg.src = previewUrl; }
-      if (!sheetImg.complete || !sheetImg.naturalWidth) return;
-      if (!drawn) { for (const draw of drawFns) draw(); drawn = true; }
-      else if (animate) for (const advance of advanceFns) advance();
-    }, charactersStrip);
+    const thumb = el("span", { class: "rm-charset-sheet-crop", attrs: { role: "img", "aria-label": profile.name } });
+    charactersStrip.append(thumb);
+    applyCharsetFrameCropWhenVisible(thumb, previewUrl, { characterIndex: 0, direction: "down", pattern: 1 }, 1, charactersStrip);
   }
 
   card.append(header, charactersStrip);

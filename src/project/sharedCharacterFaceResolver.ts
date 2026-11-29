@@ -8,6 +8,11 @@ import { defaultSharedCharacterGraphics, parseSharedCharacterGraphicsDocument, S
 // Synchronous tool compilation consumes the last accepted host catalog. Headless callers
 // start with the same reviewed catalog the host serves on a fresh installation.
 let catalog = defaultSharedCharacterGraphics();
+let faceByResourceId = indexFaces(catalog);
+
+function indexFaces(document: CharacterGraphicsDocument): Map<string, CharacterFace> {
+  return new Map(document.faces.map((face) => [face.resourceId, face]));
+}
 
 /** The accepted host catalog is also the source used by assistant search. */
 export function sharedCharacterGraphicsCatalog(): Readonly<CharacterGraphicsDocument> {
@@ -16,6 +21,7 @@ export function sharedCharacterGraphicsCatalog(): Readonly<CharacterGraphicsDocu
 
 export function acceptSharedCharacterGraphics(value: unknown): void {
   catalog = parseSharedCharacterGraphicsDocument(value);
+  faceByResourceId = indexFaces(catalog);
 }
 
 export async function refreshSharedCharacterGraphics(signal?: AbortSignal): Promise<void> {
@@ -49,7 +55,7 @@ export function sharedCharsetRow(textureKeyOrId: string, characterIndex = 0): Ch
 
 /** Read-only shared face row for the appearance slots. Uploaded/AI faces are absent. */
 export function sharedFaceRow(resourceId: string): CharacterFace | null {
-  return catalog.faces.find((entry) => entry.resourceId === resourceId) ?? null;
+  return faceByResourceId.get(resourceId) ?? null;
 }
 
 /** Editor authoring and search must consult the same accepted host mapping. */

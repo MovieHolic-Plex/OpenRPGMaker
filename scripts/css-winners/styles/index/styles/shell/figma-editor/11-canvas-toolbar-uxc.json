@@ -5,7 +5,7 @@
  "winners": {
   "040cd250ef78": "[shell] 220px",
   "1d27490871c7": "[shell] auto",
-  "446a7cc195ad": "[shell] var(--danger, var(--danger))",
+  "446a7cc195ad": "[shell] var(--danger)",
   "44bfd9406eaa": "[shell] var(--status-success, var(--success))",
   "48f08b614953": "[shell] var(--text-2)",
   "a99cd698ff9d": "[shell] var(--text-2)",

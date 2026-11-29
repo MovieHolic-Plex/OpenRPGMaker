@@ -96,8 +96,8 @@ export function openDatabaseResourcePickerDialog(options: OpenDatabaseResourcePi
   const list = el("div", {
     class: iconGrid
       ? options.kind === "faceset"
-        ? "db-resource-picker-list db-resource-picker-list-icons db-resource-picker-list-faces"
-        : "db-resource-picker-list db-resource-picker-list-icons"
+        ? "db-resource-picker-list db-resource-picker-list-icons db-resource-picker-list-faces is-windowed"
+        : "db-resource-picker-list db-resource-picker-list-icons is-windowed"
       : "db-resource-picker-list",
     dataset: { testid: `${prefix}-list` },
   });
@@ -117,10 +117,15 @@ export function openDatabaseResourcePickerDialog(options: OpenDatabaseResourcePi
       characterIndex: options.kind === "charset" ? characterIndex : undefined,
     });
   };
+  const markSelected = (): void => {
+    for (const node of list.querySelectorAll<HTMLElement>("button[data-resource-id]")) {
+      node.classList.toggle("active", node.dataset.resourceId === selectedId);
+    }
+  };
   const selectEntry = (entry: DatabaseResourceOption): void => {
     if (isUnsupportedAudio(entry.id)) return;
     selectedId = entry.id;
-    refreshList();
+    markSelected();
     refreshPreview();
     refreshIndexPanel();
   };
@@ -141,11 +146,21 @@ export function openDatabaseResourcePickerDialog(options: OpenDatabaseResourcePi
       () => confirmEntry(entry),
       prefix
     );
-  // BGM 281곡처럼 긴 한 줄 목록만 창으로 그린다. 아이콘 격자는 auto-fill 열·줄바꿈 이름표라
-  // 행 높이가 균일하지 않아 가상화 계약(databaseListVirtualizer measureRows)을 만족하지 못한다.
-  const virtualList = iconGrid
-    ? null
-    : createVirtualList<DatabaseResourceOption>({ items: [], container: list, measureRows: true, rowHeight: 48, renderRow: renderOption });
+  // 얼굴·아이콘은 칸 높이를 고정해 같은 창으로 그린다. 이름표는 두 줄에서 잘린다.
+  const ICON_CELL_PX = 96;
+  const ICON_GAP_PX = 6;
+  const ICON_VIEWPORT_PX = 360;
+  const virtualList = createVirtualList<DatabaseResourceOption>({
+    items: [],
+    container: list,
+    measureRows: !iconGrid,
+    rowHeight: iconGrid ? ICON_CELL_PX + ICON_GAP_PX : 48,
+    fallbackViewportHeight: iconGrid ? ICON_VIEWPORT_PX : undefined,
+    columns: iconGrid
+      ? (host) => Math.max(1, Math.floor(((host.clientWidth || 360) - 12) / 90))
+      : 1,
+    renderRow: renderOption,
+  });
   const emptyHint = el("div", { class: "db-resource-picker-empty", text: "일치하는 리소스가 없습니다." });
   // 묶음이 있는 목록(몬스터 수집 종족)만 「모두 · 에메랄드 v4」 칩을 단다.
   let groupFilter: string | undefined;
@@ -176,21 +191,15 @@ export function openDatabaseResourcePickerDialog(options: OpenDatabaseResourcePi
     });
     filteredEntries = filtered;
     const hadFocus = list.contains(document.activeElement);
-    if (virtualList) {
-      virtualList.setItems(filtered);
-      if (filtered.length === 0) list.append(emptyHint);
-      else emptyHint.remove();
-    } else {
-      list.replaceChildren(...filtered.map(renderOption));
-      if (filtered.length === 0) list.append(emptyHint);
-    }
+    virtualList.setItems(filtered);
+    if (filtered.length === 0) list.append(emptyHint);
+    else emptyHint.remove();
     // 행을 다시 그리면 누른 버튼이 사라진다 — 키보드 사용자가 목록 밖으로 튕기지 않게 선택 행에 초점을 되돌린다.
     if (hadFocus && !list.contains(document.activeElement)) {
       list.querySelector<HTMLElement>("button.active")?.focus({ preventScroll: true });
     }
   };
   const revealSelected = (): void => {
-    if (!virtualList) return;
     const index = filteredEntries.findIndex((entry) => entry.id === selectedId);
     if (index >= 0) virtualList.scrollToIndex(index);
     else virtualList.render();
@@ -223,12 +232,22 @@ export function openDatabaseResourcePickerDialog(options: OpenDatabaseResourcePi
     // 적 색조 슬라이더는 전투가 색조를 읽지 않아(2026-10-02) 지웠다.
   };
 
+  let searchTimer: ReturnType<typeof setTimeout> | null = null;
   search.addEventListener("input", () => {
-    refreshList();
-    refreshPreview();
+    const run = (): void => {
+      refreshList();
+      refreshPreview();
+    };
+    if (!iconGrid) {
+      run();
+      return;
+    }
+    if (searchTimer !== null) clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      searchTimer = null;
+      run();
+    }, 100);
   });
-  // 목록은 창이 문서에 붙은 뒤 채운다 — 떨어진 상태에서는 뷰포트 높이가 0 이라 가상 목록이 전부 그린다.
-  if (!virtualList) refreshList();
   refreshPreview();
   refreshIndexPanel();
 
@@ -267,7 +286,11 @@ export function openDatabaseResourcePickerDialog(options: OpenDatabaseResourcePi
     ...(installBanner ? [installBanner] : []),
     el("div", { class: "db-resource-picker-grid", children: [list, preview] }),
     indexPanel,
-  ], actions, undefined, () => { unsubscribe?.(); audioPreview?.dispose(); });
+  ], actions, undefined, () => {
+    if (searchTimer !== null) clearTimeout(searchTimer);
+    unsubscribe?.();
+    audioPreview?.dispose();
+  });
   closeDialogRef = closeDialog;
   if (virtualList) {
     refreshList();

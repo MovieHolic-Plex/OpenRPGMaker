@@ -11,7 +11,7 @@
   "249a6ab1e99d": "[shell] 2px",
   "24f7bff658c3": "[shell] hidden",
   "29a365030606": "[shell] 0 0 auto",
-  "2a7db1537687": "[shell] 1px solid rgba(42, 37, 33, 0.20)",
+  "2a7db1537687": "[shell] 1px solid color-mix(in srgb, var(--text-1) 20%, transparent)",
   "36cdf9b5fb8e": "[shell] flex",
   "392c5a1f393a": "[shell] 0",
   "3e74a8824553": "[shell] thin",

@@ -1,5 +1,5 @@
 import { TILE } from "@/project/defaults";
-import { extendedLowerTiles, groundFeaturePredicate } from "@/project/mapGroundFill";
+import { extendMapLower, refitExtendedMapEdges } from "@/project/mapGroundFill";
 import { remapExtraLayers } from "@/project/mapLayers";
 import { shiftMapLocations } from "@/project/mapNamedLocations";
 import { store } from "@/project/store";
@@ -24,10 +24,12 @@ export function applyMapShift(project: Project, mapId: MapId, offset: MapShiftOf
   const map = project.maps[mapId];
   if (!map) return false;
   const spec: ShiftSpec = { dx, dy, height: map.height, width: map.width };
-  // 밀려서 생긴 왼쪽·위 빈 칸은 잔디 고정이 아니라 가장자리 바탕 타일을 이어 채운다(resizeMap 과 같은 규칙).
-  map.lowerTiles = extendedLowerTiles(map, spec.width, spec.height, groundFeaturePredicate(map, project.tilesets), dx, dy);
+  // 밀려서 생긴 왼쪽·위 빈 칸은 잔디 고정이 아니라 가장자리 바탕을 잇는다(resizeMap 과 같은 규칙).
+  // 출입구 틈·천장 테두리는 복제하지 않는다.
+  map.lowerTiles = extendMapLower(map, project.tilesets, spec.width, spec.height, dx, dy);
   map.upperTiles = shiftedTiles(map.upperTiles, spec, TILE.EMPTY);
   replaceShiftedStacks(map, spec);
+  refitExtendedMapEdges(map, project.tilesets, dx, dy, spec.width, spec.height);
   remapExtraLayers(map, spec.width, spec.height, (target) => {
     const x = (target % spec.width) - spec.dx;
     const y = Math.floor(target / spec.width) - spec.dy;

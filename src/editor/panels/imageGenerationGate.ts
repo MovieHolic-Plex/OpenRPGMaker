@@ -26,12 +26,15 @@ export function createImageGenerationNotice(options: { readonly onOpenSettings: 
     attrs: { role: "status", "aria-live": "polite", hidden: "" },
     dataset: { testid: IMAGE_GENERATION_NOTICE_TESTIDS.host },
     children: [
-      el("span", { class: "image-generation-notice-text", text: IMAGE_GENERATION_UNAVAILABLE_NOTICE }),
+      el("span", {
+        class: "image-generation-notice-text",
+        attrs: { "aria-label": IMAGE_GENERATION_UNAVAILABLE_NOTICE },
+      }),
       el("button", {
         class: "image-generation-notice-action",
-        attrs: { type: "button" },
+        attrs: { type: "button", title: IMAGE_GENERATION_UNAVAILABLE_NOTICE },
         dataset: { testid: IMAGE_GENERATION_NOTICE_TESTIDS.action },
-        text: "AI 설정 열기",
+        text: "AI 설정",
         on: { click: () => options.onOpenSettings() },
       }),
     ],

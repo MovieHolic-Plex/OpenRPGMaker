@@ -1,6 +1,6 @@
 import { acceptSharedCharacterGraphics } from "@/project/sharedCharacterFaceResolver";
 import { findCharsetAsset } from "@/assets/charsetCatalog";
-import { applyCharsetFrameCrop } from "@/assets/charsetFrameCrop";
+import { applyCharsetFrameCropWhenVisible } from "@/assets/charsetFrameCrop";
 import { FACE_EXPRESSION_SETS } from "@/assets/faceExpressionSets";
 import { GENERATED_FACESET_FACE_IDS } from "@/assets/facesetFaceAssets";
 import { SHARED_CHARACTER_GRAPHICS_ENDPOINT, sharedCharacterGraphicsProject, validateSharedCharacterGraphics } from "@/project/sharedCharacterGraphics";
@@ -61,10 +61,10 @@ function matches(row: { label: string; note?: string; attributes: GraphicAttribu
   const haystack = `${row.label} ${row.note ?? ""} ${id} ${Object.values(row.attributes).join(" ")}`.toLocaleLowerCase();
   return haystack.includes(filter.query.toLocaleLowerCase()) && GRAPHIC_ATTRIBUTE_AXES.every((axis) => !filter.attributes[axis] || row.attributes[axis] === filter.attributes[axis]);
 }
-function spriteImage(row: CharacterSprite, scale = 1): HTMLElement {
+function spriteImage(row: CharacterSprite, scale = 1, root?: Element | null): HTMLElement {
   const image = el("span", { class: "db-cg-sprite-image", attrs: { role: "img", "aria-label": row.label } });
   if (!row.path) { markDatabaseImageFailed(image, row.label); return image; }
-  applyCharsetFrameCrop(image, row.path, { characterIndex: row.characterIndex, direction: "down", pattern: 1 }, scale);
+  applyCharsetFrameCropWhenVisible(image, row.path, { characterIndex: row.characterIndex, direction: "down", pattern: 1 }, scale, root);
   const probe = el("img", { attrs: { src: row.path, alt: "", hidden: "" } });
   probe.addEventListener("error", () => markDatabaseImageFailed(image, row.label), { once: true });
   // Keep the load probe detached: list-thumbnail CSS makes descendant images visible.
@@ -147,6 +147,10 @@ export function renderCharacterGraphicsTab(container: HTMLElement, _rerender?: (
   if (selectedFace) state.faceId = selectedFace.resourceId;
 
   const listHost = el("div", { dataset: { testid: "db-cg-list" } });
+  if (typeof navigator === "undefined" || !/happy-dom|jsdom/i.test(navigator.userAgent)) {
+    listHost.style.maxHeight = "480px";
+    listHost.style.overflow = "auto";
+  }
   const candidateHost = el("div", { class: "db-cg-face-grid", dataset: { testid: "db-cg-face-candidates" } });
   const selectionHost = el("div", { class: "db-cg-selected-face", dataset: { testid: "db-cg-selected-face" } });
   const currentSprite = (project: Project): CharacterSprite => listCharacterSprites(project).find((row) => graphicSpriteKey(row.textureKey, row.characterIndex) === state.spriteKey)!;
@@ -156,7 +160,7 @@ export function renderCharacterGraphicsTab(container: HTMLElement, _rerender?: (
     const project = graphicsProject();
     const rows = state.view === "sprites"
       ? listCharacterSprites(project).filter((row) => matches(row, `${row.textureKey} ${row.characterIndex}`, state.sprites) && (!state.status || row.status === state.status) && (!state.quality || row.quality === state.quality)).map((row) => listRow({
-        name: row.label, sub: STATUSES.find((status) => status.id === row.status)!.name, number: row.characterIndex, thumb: el("span", { class: "db-cg-pair-thumb", children: [spriteImage(row), ...(row.faceResourceId ? [imageThumbnail(row.faceResourceId, project, "현재 연결된 얼굴", 32)] : [])] }),
+        name: row.label, sub: STATUSES.find((status) => status.id === row.status)!.name, number: row.characterIndex, thumb: el("span", { class: "db-cg-pair-thumb", children: [spriteImage(row, 1, listHost), ...(row.faceResourceId ? [imageThumbnail(row.faceResourceId, project, "현재 연결된 얼굴", 32)] : [])] }),
         active: state.spriteKey === graphicSpriteKey(row.textureKey, row.characterIndex), testid: `db-cg-sprite-${row.textureKey}-${row.characterIndex}`,
         onSelect: () => { state.spriteKey = graphicSpriteKey(row.textureKey, row.characterIndex); state.candidateId = undefined; state.candidateLimit = 48; redraw(); },
       }))

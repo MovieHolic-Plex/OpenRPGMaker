@@ -355,7 +355,7 @@
   "43c37ef26f63": "[database] background-color var(--transition-fast, 120ms ease), border-color var(--transition-fast, 120ms ease)",
   "43d8e78c8cef": "[database] 22px",
   "445ea5aa672e": "[database] var(--db-studio-accent-border)",
-  "4492570d8ff4": "[database] var(--db-studio-inset, #f4f1e9)",
+  "4492570d8ff4": "[database] var(--db-studio-inset, var(--bg-inset))",
   "44bd07ebd16d": "[database] auto",
   "44ef04bdbd4b": "[database] var(--db-studio-canvas)",
   "4540c49c5c00": "[database] 0",

@@ -84,7 +84,7 @@ import { tileLayerHome } from "@/editor/tileLayerClassification";
 import { tileBackingTile } from "@/editor/tileLayerPolicy";
 import { COMBINED_TOWN_TILESET_ID, TILE } from "@/project/defaults/constants";
 import { withRetiredEasyRpgTilesets } from "./support/retiredEasyRpgTilesets";
-import { autotilePaintTile, classifyTerrainChip, paletteCatalogFor, paletteHasSmartCatalog, prefabChips, prefabThumbTiles, searchPaletteCatalog } from "@/editor/panels/tilePaletteCatalog";
+import { autotilePaintTile, brushPreviewMosaic, classifyPaletteUse, classifyTerrainChip, paletteBrushCards, paletteCatalogFor, paletteHasSmartCatalog, prefabChips, prefabThumbTiles, representativeMaterials, searchPaletteCatalog, shortPaletteName } from "@/editor/panels/tilePaletteCatalog";
 import { createBeodeulCityTileset } from "@/project/defaults/beodeulCity";
 import { createJoseonBaramTileset } from "@/project/defaults/joseonBaram";
 import { autotileRepresentativeTile, buildCustomPaletteModel, buildGridPaletteModel, CUSTOM_PALETTE_MIN_CELL_SIZE, makeCustomPalette, makeGridPalette, GRID_PALETTE_COLUMNS, gridPaletteDisplayTile } from "@/editor/panels/tilePaletteGrid";
@@ -2218,6 +2218,28 @@ describe("editorPanelsSuite23", () => {
         expect(bySwitch.references).toContainEqual(expect.objectContaining({ eventId: "ev_gate", name: "문지기 한솔" }));
         expect(byName.some((entry) => entry.name === "페이지 1")).toBe(false);
       });
+
+      it("기본 sw_/var_ id 는 숫자만·sw·var 로 맞추지 않고, 전체 id 와 참조는 찾는다", () => {
+        const project = fixture();
+        project.switches.push({ id: "sw_0001", name: "" });
+        project.variables.push({ id: "var_0002", name: "" });
+        const gate = project.maps[project.startMapId]!.events[0]!;
+        gate.pages![0]!.commands = [{ kind: "setSwitch", switchId: "sw_0001", value: true }];
+
+        expect(searchProject({ project, selectedMapId: project.startMapId, query: "0", scope: "all" })
+          .some((entry) => entry.kind === "switch" || entry.kind === "variable")).toBe(false);
+        expect(searchProject({ project, selectedMapId: project.startMapId, query: "sw", scope: "all" })
+          .some((entry) => entry.detail === "sw_0001")).toBe(false);
+        expect(searchProject({ project, selectedMapId: project.startMapId, query: "var", scope: "all" })
+          .some((entry) => entry.detail === "var_0002")).toBe(false);
+        const byFullId = searchProject({ project, selectedMapId: project.startMapId, query: "sw_0001", scope: "all" })
+          .find((entry) => entry.kind === "switch");
+        expect(byFullId?.kind).toBe("switch");
+        if (byFullId?.kind !== "switch") return;
+        expect(byFullId.references).toContainEqual(expect.objectContaining({ eventId: "ev_gate" }));
+        expect(searchProject({ project, selectedMapId: project.startMapId, query: "sw_moon", scope: "all" })
+          .some((entry) => entry.detail === "sw_moon_gate")).toBe(true);
+      });
     });
   });
   describe("mapTreeAiBadges", () => {
@@ -2233,16 +2255,37 @@ describe("editorPanelsSuite23", () => {
         action: "", steps: 0, startedAt: undefined, recent: [], ...extra };
     }
     describe("mapAiBadges", () => {
-      it("shows who holds a map and which maps are waiting for its lock", () => {
+      it("shows concurrent running count and waiting-only count as numeric icons", () => {
         const badges = mapAiBadges([], [ticket(1, "map_a", "running"), ticket(2, "map_a", "waiting"), ticket(3, "map_a", "waiting", { ahead: 1 })], isMap);
-        expect(badges.get("map_a")!.map((b) => [b.kind, b.text])).toEqual([["working", "조수 작업 중"], ["waiting", "대기 2"]]);
+        expect(badges.get("map_a")).toEqual([expect.objectContaining({ kind: "working", count: 1, waitingCount: 2, text: "1" })]);
+        expect(badges.get("map_a")?.[0]?.title).toContain("AI 1개 실행 중 · 2개 대기 중");
         const queued = mapAiBadges([], [ticket(4, "map_b", "waiting", { wait: "exclusive" })], isMap);
-        expect(queued.get("map_b")!.map((b) => [b.kind, b.text])).toEqual([["waiting", "잠금 대기"]]);
+        expect(queued.get("map_b")).toEqual([expect.objectContaining({ kind: "waiting", count: 1, waitingCount: 1, text: "1" })]);
       });
 
-      it("names the team worker that owns a map, with its job colour", () => {
-        const badges = mapAiBadges([presence({ name: "시공 1", tone: 1, mapId: "map_b" }), presence({ id: "r", name: "검수", readsOnly: true, mapId: "map_c" })], [], isMap);
-        expect(badges.get("map_b")).toEqual([expect.objectContaining({ kind: "working", text: "시공 1 작업 중", tone: 1 })]);
+      it("counts multiple concurrent non-overlapping region runs without double-counting presences", () => {
+        const tickets = [
+          ticket(1, "map_a", "running", { foreground: true, label: "꽃밭", region: { x: 1, y: 1, width: 4, height: 4 } }),
+          ticket(2, "map_a", "running", { foreground: false, label: "연못", region: { x: 8, y: 1, width: 4, height: 4 } }),
+          ticket(3, "map_a", "waiting", { foreground: false, label: "울타리", region: { x: 2, y: 2, width: 3, height: 3 } }),
+        ];
+        const presences = [
+          presence({ id: "run", source: "chat", tone: 0, mapId: "map_a", action: "꽃밭 만드는 중" }),
+          presence({ id: "bg2", source: "background", ticketId: 2, tone: 1, mapId: "map_a", action: "연못 만드는 중" }),
+          presence({ id: "bg3", source: "background", ticketId: 3, tone: 2, state: "waiting", mapId: "map_a", action: "기다리는 중" }),
+        ];
+        const badges = mapAiBadges(presences, tickets, isMap);
+        expect(badges.get("map_a")).toEqual([expect.objectContaining({ kind: "working", count: 2, waitingCount: 1, text: "2", tone: 0 })]);
+        expect(badges.get("map_a")?.[0]?.title).toBe("AI 2개 실행 중 · 1개 대기 중 · 꽃밭, 연못");
+      });
+
+      it("counts team workers owning a map with job colour and ignores read-only reviewers", () => {
+        const badges = mapAiBadges([
+          presence({ id: "b1", name: "시공 1", tone: 1, mapId: "map_b" }),
+          presence({ id: "b2", name: "시공 2", tone: 2, mapId: "map_b" }),
+          presence({ id: "r", name: "검수", readsOnly: true, mapId: "map_c" }),
+        ], [], isMap);
+        expect(badges.get("map_b")).toEqual([expect.objectContaining({ kind: "working", count: 2, text: "2", tone: 1 })]);
         expect(badges.has("map_c")).toBe(false);
       });
 
@@ -3483,9 +3526,57 @@ describe("editorPanelsSuite25", () => {
         });
 
         it("builds beodeul prefabs and a named road card", () => {
-          const catalog = paletteCatalogFor(createBeodeulCityTileset());
+          const tileset = createBeodeulCityTileset();
+          const catalog = paletteCatalogFor(tileset);
           expect(catalog.prefabs.length).toBeGreaterThan(100);
           expect(catalog.terrain.some((card) => card.name.includes("버들항 길"))).toBe(true);
+          expect(shortPaletteName("버들항 · 풀밭")).toBe("풀밭");
+          expect(classifyPaletteUse({ name: "모랫길", tags: ["sand"] })).toBe("earth");
+          expect(classifyPaletteUse({ name: "길 포석" })).toBe("path");
+          expect(classifyPaletteUse({ name: "알 수 없는 칸" })).toBe("special");
+          expect(classifyPaletteUse({ name: "붉은 벽돌 벽", tags: ["brick"] })).toBe("structure");
+          expect(representativeMaterials(tileset, "earth").length).toBeLessThanOrEqual(6);
+          const englishGrass = {
+            id: "english-grass",
+            name: "English grass",
+            count: 2,
+            tileSize: 16,
+            tilesPerRow: 2,
+            image: { id: "english-grass", type: "bundled" as const },
+            kind: "custom" as const,
+            passability: [],
+            priority: [],
+            terrain: [],
+            tileMeta: [
+              { label: "Grass", tags: ["grass"] },
+              { label: "바닥", role: "floor", tags: ["floor"] },
+            ],
+          } as TilesetDef;
+          expect(representativeMaterials(englishGrass, "earth").map((item) => item.label)).toContain("Grass");
+          expect(representativeMaterials(englishGrass, "path").map((item) => item.label)).toContain("바닥");
+          expect(representativeMaterials(tileset, "water").length).toBeLessThanOrEqual(3);
+          expect(representativeMaterials(tileset, "path").length).toBeLessThanOrEqual(4);
+          const brushes = paletteBrushCards(tileset);
+          expect(brushes.slice(0, 4).map((card) => card.title)).toEqual(expect.arrayContaining(["풀밭", "강", "포석길"]));
+          expect(brushes.some((card) => card.title === "숲" && card.badge === "stamp")).toBe(true);
+          expect(brushes.find((card) => card.title === "강")?.badge).toBe("auto");
+          expect(new Set(brushes.map((card) => card.title)).size).toBe(brushes.length);
+          expect(brushes.every((card) => [...card.title].length <= 6 && !card.title.includes("\n"))).toBe(true);
+          const byTitle = (title: string) => brushes.find((card) => card.title === title);
+          const grass = brushPreviewMosaic(tileset, byTitle("풀밭")!);
+          const grassTiles = new Set(grass.tiles);
+          expect(grass.overlays.some((tile) => tile >= 0)).toBe(true);
+          const river = brushPreviewMosaic(tileset, byTitle("강")!);
+          const riverWater = river.tiles.filter((tile) => !grassTiles.has(tile));
+          expect(river.tiles.some((tile) => grassTiles.has(tile))).toBe(true);
+          expect(new Set(riverWater).size).toBeGreaterThan(1);
+          expect(river.columns).toBeGreaterThan(grass.columns);
+          const path = brushPreviewMosaic(tileset, byTitle("포석길")!);
+          expect(path.tiles.some((tile) => grassTiles.has(tile))).toBe(true);
+          expect(new Set(path.tiles.filter((tile) => !grassTiles.has(tile))).size).toBeGreaterThan(1);
+          const forest = brushPreviewMosaic(tileset, byTitle("숲")!);
+          expect(forest.tiles.some((tile) => grassTiles.has(tile))).toBe(true);
+          expect((forest.stacks ?? []).reduce((count, pile) => count + pile.length, 0)).toBeGreaterThan(8);
         });
       });
     });

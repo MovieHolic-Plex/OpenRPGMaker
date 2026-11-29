@@ -42,6 +42,15 @@ describe("database resource picker catalog", () => {
     expect(titles.length).toBeGreaterThan(0);
   });
 
+  it("reuses the faceset catalog until uploaded resources change", () => {
+    const project = createBlankProject();
+    const first = listDatabaseResourceOptionsForTest("faceset", project);
+    expect(listDatabaseResourceOptionsForTest("faceset", project)).toBe(first);
+    project.assets.uploaded.face_extra = { id: "face_extra", name: "추가 얼굴", kind: "faceset", dataUrl: "data:image/png;base64,AA==", meta: {} };
+    expect(listDatabaseResourceOptionsForTest("faceset", project)).not.toBe(first);
+    expect(listDatabaseResourceOptionsForTest("faceset", project).some((entry) => entry.id === "face_extra")).toBe(true);
+  });
+
   it("lists facesets and charsets for actor sheet picking", () => {
     const project = createBlankProject();
     const faces = listDatabaseResourceOptionsForTest("faceset", project);
@@ -75,7 +84,11 @@ describe("faceset picker dialog", () => {
     const body = document.body as unknown as FakeNode;
     expect(findByTestId(body, "face-pick")).not.toBeNull();
     expect(findByTestId(body, "face-pick-option-easyrpg-faceset-actor1-07")).not.toBeNull();
-    expect(findByTestId(body, "face-pick-option-easyrpg-faceset-people1-15")).not.toBeNull();
+    // 얼굴 격자는 고정 칸으로 창만 그린다. 첫 화면 밖의 얼굴은 스크롤 전에 DOM 에 없다.
+    expect(findByTestId(body, "face-pick-option-easyrpg-faceset-people1-15")).toBeNull();
+    const rendered = findByTestId(body, "face-pick-list")?.querySelectorAll("button").length ?? 0;
+    expect(rendered).toBeGreaterThan(0);
+    expect(rendered).toBeLessThan(listDatabaseResourceOptionsForTest("faceset", store.getCurrent()).length);
     expect(findByTestId(body, "face-pick-option-easyrpg-faceset-actor1")).toBeNull();
     expect(findByTestId(body, "face-pick-face-index")).toBeNull();
   });

@@ -12,6 +12,7 @@ import { editorState } from "@/editor/editorState";
 import { resolveRegionClientRect } from "@/editor/regionClientRect";
 import { renderRegionSnapshot } from "@/editor/regionSnapshot";
 import type { RegionRect } from "@/editor/regionTask/clipToRegion";
+import { store } from "@/project/store";
 import type { MapId, Project } from "@/project/types";
 import { el } from "@/util/dom";
 import { REGION_FIX_PREFIX } from "@/ai/regionPlaceIntent";
@@ -78,7 +79,12 @@ export function countRegionChanges(before: Project, after: Project, mapId: MapId
     for (let y = Math.max(0, region.y); y < y1; y += 1) {
       for (let x = Math.max(0, region.x); x < x1; x += 1) {
         const i = y * base.width + x;
-        if (base.lowerTiles[i] !== next.lowerTiles[i] || base.upperTiles[i] !== next.upperTiles[i]) cells += 1;
+        if (
+          base.lowerTiles[i] !== next.lowerTiles[i]
+          || base.upperTiles[i] !== next.upperTiles[i]
+          || (base.relief?.levels?.[i] ?? 0) !== (next.relief?.levels?.[i] ?? 0)
+          || (base.relief?.ramps?.[i] ?? 0) !== (next.relief?.ramps?.[i] ?? 0)
+        ) cells += 1;
       }
     }
   }
@@ -93,6 +99,139 @@ export function countRegionChanges(before: Project, after: Project, mapId: MapId
   for (const [id, event] of beforeEvents) if (!afterEvents.has(id) && inside(event.x, event.y)) events += 1;
   const newMaps = Object.keys(after.maps).filter((id) => !before.maps[id]).map((id) => after.maps[id]!.name || id);
   return newMaps.length > 0 ? { cells, events, newMaps } : { cells, events };
+}
+
+/**
+ * 선택 영역 안의 타일·이벤트만 실행 전(`before`) 상태로 되돌린다.
+ * 같은 맵에서 다른 동시 실행이나 수동 편집이 영역 밖을 고쳤더라도 그 변경은 건드리지 않는다.
+ * 바뀐 칸·이벤트가 하나도 없으면 null.
+ */
+export function revertRegionChanges(
+  current: Project,
+  before: Project,
+  mapId: MapId,
+  region: RegionRect,
+): Project | null {
+  const curMap = current.maps[mapId];
+  const prevMap = before.maps[mapId];
+  if (!curMap || !prevMap || curMap.width !== prevMap.width || curMap.height !== prevMap.height) return null;
+  const x0 = Math.max(0, region.x);
+  const y0 = Math.max(0, region.y);
+  const x1 = Math.min(curMap.width, region.x + region.width);
+  const y1 = Math.min(curMap.height, region.y + region.height);
+  if (x0 >= x1 || y0 >= y1) return null;
+  const inside = (x: number, y: number): boolean => x >= x0 && y >= y0 && x < x1 && y < y1;
+
+  let changed = false;
+  const restoreLayer = (
+    cur: readonly number[] | undefined,
+    prev: readonly number[] | undefined,
+    fallback: number,
+  ): number[] | undefined => {
+    if (!cur && !prev) return undefined;
+    const len = curMap.width * curMap.height;
+    let out: number[] | null = null;
+    for (let y = y0; y < y1; y += 1) {
+      for (let x = x0; x < x1; x += 1) {
+        const i = y * curMap.width + x;
+        const curVal = cur?.[i] ?? fallback;
+        const prevVal = prev?.[i] ?? fallback;
+        if (curVal !== prevVal) {
+          out ??= cur ? [...cur] : new Array<number>(len).fill(fallback);
+          out[i] = prevVal;
+          changed = true;
+        }
+      }
+    }
+    return out ?? (cur ? [...cur] : undefined);
+  };
+
+  const lowerTiles = restoreLayer(curMap.lowerTiles, prevMap.lowerTiles, 0) ?? curMap.lowerTiles;
+  const upperTiles = restoreLayer(curMap.upperTiles, prevMap.upperTiles, -1) ?? curMap.upperTiles;
+  const lowerOverlayTiles = restoreLayer(curMap.lowerOverlayTiles, prevMap.lowerOverlayTiles, -1);
+  const upperOverlayTiles = restoreLayer(curMap.upperOverlayTiles, prevMap.upperOverlayTiles, -1);
+  const shadowBits = restoreLayer(curMap.shadowBits, prevMap.shadowBits, 0);
+
+  const restoreStacks = (
+    cur: Record<number, number[]> | undefined,
+    prev: Record<number, number[]> | undefined,
+  ): Record<number, number[]> | undefined => {
+    if (!cur && !prev) return undefined;
+    const nextStacks: Record<number, number[]> = cur ? { ...cur } : {};
+    let stackChanged = false;
+    for (let y = y0; y < y1; y += 1) {
+      for (let x = x0; x < x1; x += 1) {
+        const idx = y * curMap.width + x;
+        const curStack = cur?.[idx];
+        const prevStack = prev?.[idx];
+        if (JSON.stringify(curStack ?? null) !== JSON.stringify(prevStack ?? null)) {
+          stackChanged = true;
+          changed = true;
+          if (prevStack && prevStack.length > 0) nextStacks[idx] = [...prevStack];
+          else delete nextStacks[idx];
+        }
+      }
+    }
+    if (!stackChanged) return cur;
+    return Object.keys(nextStacks).length > 0 ? nextStacks : undefined;
+  };
+  const lowerTileStacks = restoreStacks(curMap.lowerTileStacks, prevMap.lowerTileStacks);
+  const upperTileStacks = restoreStacks(curMap.upperTileStacks, prevMap.upperTileStacks);
+
+  const curRelief = curMap.relief;
+  const prevRelief = prevMap.relief;
+  let nextRelief = curRelief;
+  if (curRelief || prevRelief) {
+    const changedBeforeRelief = changed;
+    changed = false;
+    const levels = restoreLayer(curRelief?.levels, prevRelief?.levels, 0);
+    const ramps = restoreLayer(curRelief?.ramps, prevRelief?.ramps, 0);
+    const reliefChanged = changed;
+    changed = changedBeforeRelief || reliefChanged;
+    if (reliefChanged) {
+      const hasLevels = Boolean(levels && levels.some((v) => v !== 0));
+      const hasRamps = Boolean(ramps && ramps.some((v) => v !== 0));
+      if (!hasLevels && !hasRamps && !curRelief?.wallDecor?.length && !curRelief?.falls?.length && !prevRelief) {
+        nextRelief = undefined;
+      } else {
+        const baseRelief = curRelief ?? prevRelief!;
+        nextRelief = {
+          ...baseRelief,
+          width: curMap.width,
+          height: curMap.height,
+          levels: levels ?? new Array<number>(curMap.width * curMap.height).fill(0),
+          ...(hasRamps ? { ramps } : { ramps: undefined }),
+        };
+      }
+    }
+  }
+
+  const prevInsideEvents = prevMap.events.filter((e) => inside(e.x, e.y));
+  const curOutsideEvents = curMap.events.filter((e) => !inside(e.x, e.y));
+  const prevInsideIds = new Set(prevInsideEvents.map((e) => e.id));
+  const nextEvents = [
+    ...curOutsideEvents.filter((e) => !prevInsideIds.has(e.id)),
+    ...prevInsideEvents.map((e) => structuredClone(e)),
+  ];
+  const curInsideEvents = curMap.events.filter((e) => inside(e.x, e.y));
+  if (JSON.stringify(curInsideEvents) !== JSON.stringify(prevInsideEvents) || nextEvents.length !== curMap.events.length) {
+    changed = true;
+  }
+
+  if (!changed) return null;
+  const nextMap = {
+    ...curMap,
+    lowerTiles,
+    upperTiles,
+    ...(lowerOverlayTiles !== undefined ? { lowerOverlayTiles } : {}),
+    ...(upperOverlayTiles !== undefined ? { upperOverlayTiles } : {}),
+    ...(shadowBits !== undefined ? { shadowBits } : {}),
+    ...(lowerTileStacks !== undefined ? { lowerTileStacks } : { lowerTileStacks: undefined }),
+    ...(upperTileStacks !== undefined ? { upperTileStacks } : { upperTileStacks: undefined }),
+    ...(nextRelief !== curRelief ? { relief: nextRelief } : {}),
+    events: nextEvents,
+  };
+  return { ...current, maps: { ...current.maps, [mapId]: nextMap } };
 }
 
 /** 이 턴이 영역 맵을 바꿨거나 새 맵을 만들었으면 맵 위 카드를 띄운다(영수증이 실내 맵을 가리켜도). */
@@ -237,7 +376,14 @@ export function showRegionResultCard(input: RegionResultInput, host?: HTMLElemen
     if (rect) {
       const left = Math.round(rect.x - box.left), top = Math.round(rect.y - box.top);
       const width = Math.round(rect.width), height = Math.round(rect.height);
-      const key = `${left},${top},${width},${height},${Math.round(box.width)},${Math.round(box.height)}`;
+      const cardHeight = card.offsetHeight || 64, cardWidth = card.offsetWidth || 240;
+      // 열려 있는 오른쪽 AI 도크(.ai-chat-panel) 아래에 카드 단추(다시·되돌리기)가 가리지 않도록 가용 우측 한계를 좁힌다.
+      const dock = typeof document !== "undefined"
+        ? document.querySelector<HTMLElement>(".ai-right-dock .ai-chat-panel:not(.is-collapsed)")
+        : null;
+      const dockLimit = dock ? Math.round(dock.getBoundingClientRect().left - box.left) : box.width;
+      const maxRight = dockLimit > cardWidth + 16 ? Math.min(box.width, dockLimit) : box.width;
+      const key = `${left},${top},${width},${height},${Math.round(box.width)},${Math.round(box.height)},${Math.round(maxRight)}`;
       if (key !== lastKey) {
         lastKey = key;
         for (const node of [beforeLayer, frame]) {
@@ -245,11 +391,10 @@ export function showRegionResultCard(input: RegionResultInput, host?: HTMLElemen
           node.style.width = `${width}px`; node.style.height = `${height}px`;
         }
         // 카드는 영역 아래. 아래 공간이 모자라면 영역 위로, 그래도 모자라면 화면 안쪽에 붙인다.
-        const cardHeight = card.offsetHeight || 64, cardWidth = card.offsetWidth || 240;
         let cardTop = top + height + 8;
         if (cardTop + cardHeight > box.height - 8) cardTop = top - cardHeight - 8;
         cardTop = Math.max(8, Math.min(cardTop, box.height - cardHeight - 8));
-        const cardLeft = Math.max(8, Math.min(left, box.width - cardWidth - 8));
+        const cardLeft = Math.max(8, Math.min(left, maxRight - cardWidth - 8));
         card.style.left = `${cardLeft}px`;
         card.style.top = `${cardTop}px`;
       }
@@ -257,14 +402,29 @@ export function showRegionResultCard(input: RegionResultInput, host?: HTMLElemen
     frameHandle = requestAnimationFrame(place);
   };
 
+  const sameSelection = (
+    a: ReturnType<typeof editorState.get>["selection"],
+    b: ReturnType<typeof editorState.get>["selection"],
+  ): boolean => {
+    if (a === b) return true;
+    if (!a || !b) return false;
+    return a.mapId === b.mapId && a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height;
+  };
+  const initialSelection = editorState.get().selection;
   const unsubscribe = editorState.subscribe((state) => {
-    if (state.currentMapId !== input.mapId) close();
+    if (state.currentMapId !== input.mapId) { close(); return; }
+    // 결과 카드가 열린 채 사용자가 새 영역을 드래그하면 카드를 닫아 새 선택 액션 바(selection-action-chips)가 가려지지 않게 한다.
+    if (state.selection && !sameSelection(state.selection, initialSelection)) close();
+  });
+  const unsubscribeStore = store.subscribe((_project, change) => {
+    if (change.projectSwitch) close();
   });
   const close = (): void => {
     if (current?.root !== root) return;
     current = null;
     cancelAnimationFrame(frameHandle);
     unsubscribe();
+    unsubscribeStore();
     root.remove();
     document.body.classList.remove("canvas-region-result-open");
   };

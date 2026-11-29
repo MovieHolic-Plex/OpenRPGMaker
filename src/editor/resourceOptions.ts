@@ -30,7 +30,7 @@ import {
   SCARLOXY_UI_ICON_ASSETS,
 } from "@/assets/scarloxyPack";
 import type { Project, ResourceKind } from "@/project/types";
-import { faceReferenceMetadata, isAuthorableFaceReference } from "@/project/faceReferenceMetadata";
+import { faceReferenceMetadata, isAuthorableFaceReference, withFaceProfileIndex } from "@/project/faceReferenceMetadata";
 
 export type DatabaseResourcePickerKind =
   | "icon"
@@ -99,7 +99,46 @@ function facesetGroupForId(id: string, project: Project): string {
  * 데이터베이스 피커와 이벤트 명령 폼, 그리고 AI 오프닝 툴이 함께 쓰는 리소스 목록의 단일 정본이다.
  * 표시 순서와 장면어 검색 태그가 저작 표면마다 어긋나지 않게 한다.
  */
+type ResourceOptionCache = { stamp: string; byKind: Map<string, readonly DatabaseResourceOption[]> };
+const resourceOptionCache = new WeakMap<Project, ResourceOptionCache>();
+
+function resourceOptionStamp(project: Project): string {
+  const uploaded = project.assets.uploaded ?? {};
+  let stamp = "";
+  for (const id of Object.keys(uploaded)) {
+    const asset = uploaded[id];
+    stamp += `${id}\u0000${asset?.kind ?? ""}\u0000${asset?.name ?? ""}\u0000${asset?.dataUrl?.length ?? 0};`;
+  }
+  stamp += "|";
+  for (const row of project.resourceProfiles) {
+    stamp += `${row.kind}\u0000${row.assetId ?? ""}\u0000${row.name}\u0000${row.graphicNote ?? ""}\u0000${Object.keys(row.graphicAttributes ?? {}).length};`;
+  }
+  stamp += "|";
+  const metadata = project.monsterMetadata;
+  if (metadata) {
+    for (const id of Object.keys(metadata)) stamp += `${id}\u0000${metadata[id]?.name ?? ""};`;
+  }
+  return stamp;
+}
+
 export function listDatabaseResourceOptions(
+  kind: DatabaseResourcePickerKind,
+  project: Project
+): readonly DatabaseResourceOption[] {
+  const stamp = resourceOptionStamp(project);
+  const cached = resourceOptionCache.get(project);
+  if (cached?.stamp === stamp) {
+    const hit = cached.byKind.get(kind);
+    if (hit) return hit;
+  }
+  const built = withFaceProfileIndex(project.resourceProfiles, () => buildDatabaseResourceOptions(kind, project));
+  const bucket = cached?.stamp === stamp ? cached : { stamp, byKind: new Map<string, readonly DatabaseResourceOption[]>() };
+  bucket.byKind.set(kind, built);
+  resourceOptionCache.set(project, bucket);
+  return built;
+}
+
+function buildDatabaseResourceOptions(
   kind: DatabaseResourcePickerKind,
   project: Project
 ): readonly DatabaseResourceOption[] {

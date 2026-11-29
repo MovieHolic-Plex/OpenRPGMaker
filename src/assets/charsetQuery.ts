@@ -282,19 +282,18 @@ export function npcGraphicNamedBy(text: string, entry: CharsetSemanticEntry): bo
     && traits.some((t) => t === term || (term.length >= 2 && t.includes(term)) || (t.length >= 2 && term.includes(t))));
 }
 
-function partialTextIncludes(text: string, normalized: string): boolean {
-  if (!text.includes(normalized)) return false;
-  if (normalized.includes(" ")) return true;
-  const words = text.split(/[\s()（）·,/]+/u).filter(Boolean);
-  return words.some((word) => {
-    if (!word.includes(normalized)) return false;
-    // 3음절 한국어 "XX상"(보석상·만물상·무역상·보부상)은 "XX+상"이라 뒤 2음절("석상" 등) 부분 일치를 허용하지 않는다.
-    if (/^[가-힣]{3}$/u.test(word) && /^[가-힣]상$/u.test(normalized) && word.endsWith(normalized) && !word.startsWith(normalized)) {
-      return false;
-    }
-    if (word === "부상자" && normalized === "상자") return false;
-    return true;
-  });
+/** 부분 문자열 우연 일치 제외 쌍(예: 「석상」이 보석 상인 「보석상」에 걸리지 않게). */
+const FALSE_PARTIAL_COMPOUNDS: ReadonlyMap<string, readonly string[]> = new Map([
+  ["석상", ["보석상"]],
+]);
+
+function partialIncludes(haystack: string, needle: string): boolean {
+  if (!haystack.includes(needle)) return false;
+  const masked = FALSE_PARTIAL_COMPOUNDS.get(needle);
+  if (!masked) return true;
+  let cleaned = haystack;
+  for (const compound of masked) cleaned = cleaned.split(compound).join(" ");
+  return cleaned.includes(needle);
 }
 
 function textMatchScore(term: string, entry: CharsetSemanticEntry): number {
@@ -307,11 +306,11 @@ function textMatchScore(term: string, entry: CharsetSemanticEntry): number {
   const labelWords = label.split(/[\s()（）·,/]+/u).filter(Boolean);
   let score = 0;
   if (label === normalized) score += 120;
-  else if (labelWords.includes(normalized) || (partial && partialTextIncludes(label, normalized))) score += 55;
+  else if (labelWords.includes(normalized) || (partial && partialIncludes(label, normalized))) score += 55;
   for (const tag of entry.tags) {
     const tagLower = tag.toLowerCase();
     if (tagLower === normalized) score += 45;
-    else if (partial && partialTextIncludes(tagLower, normalized)) score += 20;
+    else if (partial && partialIncludes(tagLower, normalized)) score += 20;
   }
   if (entry.appearance && appearanceHits(normalized, entry.appearance)) score += 12;
   return score;
@@ -342,8 +341,8 @@ function appearanceHits(term: string, appearance: string): boolean {
   const text = appearance.toLowerCase();
   const words = text.split(/[\s,.·()/]+/u).filter(Boolean);
   const group = colourGroupOf(term);
-  if (group) return group.some((colour) => colour.length >= 2 ? partialTextIncludes(text, colour) : words.some((word) => word === colour || word.startsWith(colour)));
-  return term.length >= 2 ? partialTextIncludes(text, term) : words.includes(term);
+  if (group) return group.some((colour) => colour.length >= 2 ? text.includes(colour) : words.some((word) => word === colour || word.startsWith(colour)));
+  return term.length >= 2 ? partialIncludes(text, term) : words.includes(term);
 }
 
 /** 질의에서 성별·나이·분류 의도로 읽힌 낱말 — satisfiesIntent 가 직접 거르므로 라벨에 없어도 맞은 것으로 친다.

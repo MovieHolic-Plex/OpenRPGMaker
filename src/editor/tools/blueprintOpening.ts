@@ -298,6 +298,9 @@ export function applyBlueprintOpening(project: Project): string[] {
   try { shots.forEach((shot, i) => {
     const shotId = `${BLUEPRINT_OPENING_SHOT_PREFIX}${i + 1}`;
     run(project, "create_opening_animatic_shot", { shotId, durationMs: SHOT_MS, width: STAGE.width, height: STAGE.height, narration: (captions.get(i) ?? []).join(" ") });
+    // 맵 화면은 그 자체가 도트 그림이다 — 64색 격자로 다시 누르지 않고 정수배 nearest 로만 키운다(2026-11-29 격자 강제 해제).
+    const created = project.system.opening?.scenes.find((scene) => scene.id === shotId);
+    if (created?.kind === "animatic") created.composition.upscale = "nearest";
     run(project, "place_opening_background", { shotId, layerId: "bg", mapId: shot.map.id, focus: shot.focus, zoom: shot.zoom });
     // 배경을 자막 띠 사이에만 다시 깐다(같은 레이어 id) — 띠 밑에 깔린 맵 줄은 어차피 안 보이고, 가장자리 줄에 선 사람을 가린다.
     run(project, "upsert_opening_layer", { shotId, layer: { id: "bg", kind: "image", role: "background", resourceId: openingMapViewResourceId(shot.map.id),
