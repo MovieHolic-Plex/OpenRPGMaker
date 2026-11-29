@@ -5498,7 +5498,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     if (event.key !== "Escape" || settingsSheet.hidden) return;
     event.preventDefault();
     closeSheet();
-    settingsItem.focus();
+    composerShell.menuToggle.focus();
   };
   const logItem = el("button", {
     class: "ai-command-menu-item ai-assistant-menu-row",
