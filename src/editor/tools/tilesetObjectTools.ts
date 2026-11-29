@@ -187,6 +187,7 @@ const listTilesetObjects: ToolDefinition = {
     + "같은 그림체 계열 칩셋(예: 버들항과 실내 v5) 맵에서는 계열 기물 묶음(버들항풍 기물, source:family)도 나온다 — 찍으면 그 칸만 이 타일셋에 이식된다. "
     + "id·이름·크기·태그·놓는 면·종류(decal 바닥 표시/prop 막힘/tall 밑줄만 막힘/wallmount 벽·옥상 부착/door 문/overhead 머리 위)·이어 찍기 축. "
     + "place(장소·용도)·surface(floor/water/wall)·maxWidth·maxHeight 로 거르고, 이름·태그가 질의와 정확히 같은 물체부터 보여 준다. "
+    + "같은 이름(또는 이름 A·B·C) 변형은 한 행으로 접고 variantIds 에 남긴다. 행 id 를 지정 없이 찍으면 도구가 프로젝트 열쇠와 자리로 변형을 고른다. "
     + "응답 = 요약(총 수·많은 태그) + 앞 limit 개(기본 40) + nextOffset. 놓을 때는 stamp_tileset_object.",
   mode: "read",
   parameters: {
