@@ -82,7 +82,7 @@ describe("wizarding_world v2 outdoor composer & multi-room interiors", () => {
     const r1 = BUILD_HAND_INTERIOR_ROOM_TOOL.run(project, {
       tileset: "wizarding_world",
       name: "본관 홀",
-      rooms: [{ id: "hall", x0: 1, y0: 1, x1: 8, y1: 6, floor: "wz-v2-in-floor-limestone", wall: "wz-v2-in-wall-castle-arch" }],
+      rooms: [{ id: "hall", x0: 1, y0: 1, x1: 8, y1: 6, floor: "wz-v3-in-floor-flagstone", wall: "wz-v2-in-wall-castle-arch" }],
       exit: { room: "hall", width: 2 },
       exitWidth: 2,
     });
