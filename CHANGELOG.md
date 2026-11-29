@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.442.0 — 2026-11-29
+
+### 주요 변경
+
+- **world,murim** — ship murim_wuxia bundled chipset and wire 4 JRPG worlds into v2 WORLDS (#5429) (`358ceb9`)
+
+### 기능
+
+- **world,murim** — ship murim_wuxia bundled chipset and wire 4 JRPG worlds into v2 WORLDS (#5429) (`358ceb9`)
+
 ## 0.441.2 — 2026-11-29
 
 ### 주요 변경
