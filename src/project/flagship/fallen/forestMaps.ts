@@ -64,10 +64,34 @@ function readable(map: GameMap, key: string, name: string, at: Cell, commands: C
   } as unknown as GameEvent);
 }
 
+const BEODEUL_SAND_LABEL = /^(?:버들항\s*·\s*모랫길|버들항\s+v2\s+바닥\s*·\s*버들항\s+모랫길)/;
+
+/** 버들항 모랫길 판별기 — 옛 오토타일(`버들항 · 모랫길`)과 v2 바닥(`beodeul_sand_autotile`, 59,916~59,977)을 함께 잡는다. */
+export function beodeulSandTiles(tileset: Project["tilesets"][string] | undefined): { readonly isSand: (tileId: number) => boolean; readonly bodyTile: number } {
+  const ts = tileset as unknown as {
+    tileMeta?: ({ label?: string } | null)[];
+    autotileGroups?: ReadonlyArray<{ id: string; memberTileIds?: readonly number[]; variantMap?: Record<string, number>; phaseVariants?: { maps?: readonly Record<string, number>[] } }>;
+  } | undefined;
+  const meta = ts?.tileMeta ?? [];
+  const ids = new Set<number>();
+  const group = ts?.autotileGroups?.find((g) => g.id === "beodeul_sand_autotile");
+  if (group) {
+    for (const id of group.memberTileIds ?? []) ids.add(id);
+    for (const id of Object.values(group.variantMap ?? {})) ids.add(id);
+    for (const m of group.phaseVariants?.maps ?? []) for (const id of Object.values(m)) ids.add(id);
+  }
+  const legacyBody = meta.findIndex((m) => m?.label === "버들항 · 모랫길 오토타일 · 사방 이어짐(몸통)");
+  const bodyTile = group?.variantMap?.["255"] ?? (legacyBody >= 0 ? legacyBody : 23175);
+  return {
+    isSand: (tileId: number) => tileId >= 0 && (ids.has(tileId) || BEODEUL_SAND_LABEL.test(meta[tileId]?.label ?? "")),
+    bodyTile,
+  };
+}
+
 function trailOf(project: Project, map: GameMap): Set<number> {
-  const meta = (project.tilesets[map.tilesetId] as unknown as { tileMeta?: ({ label?: string } | null)[] }).tileMeta ?? [];
+  const { isSand } = beodeulSandTiles(project.tilesets[map.tilesetId]);
   const out = new Set<number>();
-  for (let i = 0; i < map.lowerTiles.length; i += 1) if ((meta[map.lowerTiles[i]!]?.label ?? "").startsWith("버들항 · 모랫길")) out.add(i);
+  for (let i = 0; i < map.lowerTiles.length; i += 1) if (isSand(map.lowerTiles[i]!)) out.add(i);
   return out;
 }
 
