@@ -99,8 +99,8 @@ describe("ESC 허브 메뉴", () => {
     const lead = project.database.actors.find((a) => a.id === leadId)!;
     const cls = project.database.classes.find((c) => c.id === lead.classId);
     const skillId = project.database.skills[0]?.id;
-    if (cls && skillId && !cls.learnings.some((l) => l.skillId === skillId)) {
-      cls.learnings.push({ level: 1, skillId });
+    if (cls && skillId && !(cls.learnedSkills ?? []).some((l) => l.skillId === skillId)) {
+      cls.learnedSkills = [...(cls.learnedSkills ?? []), { level: 1, skillId }];
     }
     session.actorSkillIds = {};
     const panel = renderHubMenu({

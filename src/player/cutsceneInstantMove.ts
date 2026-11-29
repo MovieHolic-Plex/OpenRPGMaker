@@ -195,7 +195,6 @@ export function placeAtRouteEnd(scene: PlaySceneContext, target: string, end: Ro
     return;
   }
   scene.commandMoveRouteEventIds?.delete(target);
-  scene.autonomousNPCs?.delete(target);
   applyEventRelocationStep(scene, { kind: "relocateEvents", eventIds: [target] });
   const before = scene.eventPositions[target];
   const direction = end.facing ?? before?.direction;

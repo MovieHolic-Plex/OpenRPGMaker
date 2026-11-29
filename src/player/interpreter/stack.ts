@@ -142,15 +142,33 @@ export function hasLabel(stack: Frame[], name: string): boolean {
   return stack.some((frame) => frame !== undefined && labelIndex(frame.commands).first.has(name));
 }
 
-/** 현재 실행 위치 이후 스택 안에 `cutsceneControl(mode: "end")` 가 있는가. */
+function listHasCutsceneEndControl(commands: readonly Command[], fromIndex = 0): boolean {
+  for (let pc = Math.max(0, fromIndex); pc < commands.length; pc += 1) {
+    const cmd = commands[pc];
+    if (!cmd) continue;
+    if (cmd.kind === "cutsceneControl" && cmd.mode !== "begin") return true;
+    const rec = cmd as unknown as Record<string, unknown>;
+    for (const key of ["then", "else", "body", "cancelBranch", "commands"]) {
+      const nested = rec[key];
+      if (Array.isArray(nested) && listHasCutsceneEndControl(nested as Command[])) return true;
+    }
+    const options = rec.options;
+    if (Array.isArray(options)) {
+      for (const option of options) {
+        const branch = (option as { branch?: unknown } | null)?.branch;
+        if (Array.isArray(branch) && listHasCutsceneEndControl(branch as Command[])) return true;
+      }
+    }
+  }
+  return false;
+}
+
+/** 현재 실행 위치 이후 스택 안에 `cutsceneControl(mode: "end")` 가 있는가(분기·루프 안 포함). */
 export function hasCutsceneEndControl(stack: Frame[]): boolean {
   for (let i = stack.length - 1; i >= 0; i -= 1) {
     const frame = stack[i];
     if (!frame) continue;
-    for (let pc = Math.max(0, frame.pc); pc < frame.commands.length; pc += 1) {
-      const cmd = frame.commands[pc];
-      if (cmd?.kind === "cutsceneControl" && cmd.mode !== "begin") return true;
-    }
+    if (listHasCutsceneEndControl(frame.commands, frame.pc)) return true;
   }
   return false;
 }
