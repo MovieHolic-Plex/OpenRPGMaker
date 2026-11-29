@@ -8,7 +8,7 @@
   "bundle",
   "shared"
  ],
- "note": "beodeul_city 정본 바닥 4종(#737,#3221,#1509,#23175) 및 beodeul-looks 14종 재질 저대비(ΔL<=42, pv=0, av=0) 재작화 (3/4 관문 미통과 — 오너 면제)",
+ "note": "beodeul_city 정본 바닥 4종(#737,#3221,#1509,#23175) 및 beodeul-looks 14종 재질 저대비(OKLab ΔL<=20, pv=0, av=0) 재작화 (3/4 관문 미통과 — 오너 면제)",
  "items": [
   {
    "pixelSha256": "f68cf41502020ab8e7bc4bbea20be69f3b8562fb904db70a34019a3e0c6b8f5a",
@@ -99,42 +99,6 @@
    }
   },
   {
-   "pixelSha256": "9f08ea7952d0bda57d7c0530f70633be04de31556116aba9fcf2f609d28391b5",
-   "kind": "terrain",
-   "label": "beodeul_ground_v1/bd-g-paving-roman",
-   "width": 16,
-   "height": 16,
-   "cells": {
-    "16": [
-     "45c78dfda8efe5ed"
-    ],
-    "24": [
-     "21589ffc9946e274",
-     "3534480fa88f143d",
-     "69841e7d81cd04c9",
-     "6bd2d7c718444275",
-     "dcd0557356fef924",
-     "f82e3b12b30857fc"
-    ],
-    "32": [
-     "34004804368ecf3f",
-     "3706722aff66a702",
-     "384726b61035bf43",
-     "5afcab2a36eedfea",
-     "79496b049d08741a",
-     "fe5a7740d4dcaa1a"
-    ],
-    "48": [
-     "12eac6d8dc67b8f9",
-     "4aacca0fc08fb0d5",
-     "9c0af26671914ebb",
-     "9d5eca29ed2df99e",
-     "cd8ce26bc8af6086",
-     "d3c89a0c48a505ff"
-    ]
-   }
-  },
-  {
    "pixelSha256": "77ab1e49a0400d998cc24e79caa3c9f7ba86c0b2fbe2c23a65c51a34ede2f95f",
    "kind": "terrain",
    "label": "beodeul_ground_v1/bd-g-paving-macro",
@@ -183,6 +147,42 @@
      "a281440b0884b907",
      "d1ec8191a7289dd8",
      "f29e657104fed95d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9f08ea7952d0bda57d7c0530f70633be04de31556116aba9fcf2f609d28391b5",
+   "kind": "terrain",
+   "label": "beodeul_ground_v1/bd-g-paving-roman",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "45c78dfda8efe5ed"
+    ],
+    "24": [
+     "21589ffc9946e274",
+     "3534480fa88f143d",
+     "69841e7d81cd04c9",
+     "6bd2d7c718444275",
+     "dcd0557356fef924",
+     "f82e3b12b30857fc"
+    ],
+    "32": [
+     "34004804368ecf3f",
+     "3706722aff66a702",
+     "384726b61035bf43",
+     "5afcab2a36eedfea",
+     "79496b049d08741a",
+     "fe5a7740d4dcaa1a"
+    ],
+    "48": [
+     "12eac6d8dc67b8f9",
+     "4aacca0fc08fb0d5",
+     "9c0af26671914ebb",
+     "9d5eca29ed2df99e",
+     "cd8ce26bc8af6086",
+     "d3c89a0c48a505ff"
     ]
    }
   },
@@ -311,54 +311,54 @@
    }
   },
   {
-   "pixelSha256": "1505a534423dbb69a8a2668c93e068c9fe534fb5cf92942c96deecd528e730e2",
+   "pixelSha256": "fda90506ca6b23b76a5302b0f5486dfcdc0c9a8945a0908490024055b464f6be",
    "kind": "terrain",
-   "label": "beodeul_ground_v1/bd-g-yard-flag",
+   "label": "beodeul_ground_v1/bd-g-yard-cobble",
    "width": 32,
    "height": 32,
    "cells": {
     "16": [
-     "192f296dac2b8d6b",
-     "5dfcb80e1ff189e6",
-     "b0c00635c3e5e9f1",
-     "b714a6f7a3222f57"
+     "4f3413f32a4c23cd",
+     "b4825e979d204659",
+     "c77e68227fb7970a",
+     "d9b7733998da9a02"
     ],
     "24": [
-     "25fab57b42d696cb",
-     "296ba3bd9c3612e5",
-     "3c9140b76baef231",
-     "3edeecf5b745b224",
-     "3f35ac779834baa8",
-     "422f1827dd23586b",
-     "4cbc6b4fcb951dfc",
-     "76817efc658ffd71",
-     "7e62e5644bf8495e",
-     "82d99ee0f194180a",
-     "89a2dd313d0e90ad",
-     "8ec5710e641a9e27",
-     "8ff99b17752c2b8d",
-     "976938ab82a1472b",
-     "9b5623d4fbb15a01",
-     "a715551a295a2ace",
-     "c3124f072f28896a",
-     "c4a674849e99d6a2",
-     "c792c3880513ed38",
-     "c7e1bb7051d1eb1c",
-     "cb8cecd6b56b10dc",
-     "de7da56116136ce5",
-     "ed68f3f0ca537809",
-     "fa508b1530143ca1"
+     "03948e13ca231a69",
+     "0f574c954141b15d",
+     "23d2dc22706c59c6",
+     "252995c7f4bd9fc7",
+     "38e2e219031e02c3",
+     "3da2e54ea0fa5fea",
+     "411123e0a50a8359",
+     "74b5db1db1a14fb3",
+     "856d83dbb56461a3",
+     "8bbfe5b4f0e08ef1",
+     "8e5c9cdc15407b13",
+     "8e76f675bac5ceaa",
+     "913c079b3a4c4036",
+     "a93cabade31e2d2b",
+     "af5e46272207a051",
+     "c34f32ee243f28e2",
+     "e0ecf3528e4dab7a",
+     "e10e9d2e1a0de3f4",
+     "e9dc108705eaf5cc",
+     "ea4f0115d86ae108",
+     "f54c080aee0b48ea",
+     "f6b4e2003407d46c",
+     "f6d0893493f51717",
+     "fcdd69b4391947eb"
     ],
     "32": [
-     "2cc3f4ebcf2caad7"
+     "c735fd07fc2cdb2d"
     ],
     "48": [
-     "19e04abcaadf19ec",
-     "42b7471b6980009b",
-     "4c6938e96cfe535e",
-     "61807183a996feda",
-     "addeb70f433185d1",
-     "f8d390fa69feffec"
+     "0b9e762fd031d79d",
+     "157a9e57c313f66a",
+     "334e5b3a656fd2ad",
+     "aa8a942b937c85c7",
+     "dcf1bf1ae0d39fca",
+     "e3b8fbc488612cca"
     ]
    }
   },
@@ -415,54 +415,54 @@
    }
   },
   {
-   "pixelSha256": "fda90506ca6b23b76a5302b0f5486dfcdc0c9a8945a0908490024055b464f6be",
+   "pixelSha256": "1505a534423dbb69a8a2668c93e068c9fe534fb5cf92942c96deecd528e730e2",
    "kind": "terrain",
-   "label": "beodeul_ground_v1/bd-g-yard-cobble",
+   "label": "beodeul_ground_v1/bd-g-yard-flag",
    "width": 32,
    "height": 32,
    "cells": {
     "16": [
-     "4f3413f32a4c23cd",
-     "b4825e979d204659",
-     "c77e68227fb7970a",
-     "d9b7733998da9a02"
+     "192f296dac2b8d6b",
+     "5dfcb80e1ff189e6",
+     "b0c00635c3e5e9f1",
+     "b714a6f7a3222f57"
     ],
     "24": [
-     "03948e13ca231a69",
-     "0f574c954141b15d",
-     "23d2dc22706c59c6",
-     "252995c7f4bd9fc7",
-     "38e2e219031e02c3",
-     "3da2e54ea0fa5fea",
-     "411123e0a50a8359",
-     "74b5db1db1a14fb3",
-     "856d83dbb56461a3",
-     "8bbfe5b4f0e08ef1",
-     "8e5c9cdc15407b13",
-     "8e76f675bac5ceaa",
-     "913c079b3a4c4036",
-     "a93cabade31e2d2b",
-     "af5e46272207a051",
-     "c34f32ee243f28e2",
-     "e0ecf3528e4dab7a",
-     "e10e9d2e1a0de3f4",
-     "e9dc108705eaf5cc",
-     "ea4f0115d86ae108",
-     "f54c080aee0b48ea",
-     "f6b4e2003407d46c",
-     "f6d0893493f51717",
-     "fcdd69b4391947eb"
+     "25fab57b42d696cb",
+     "296ba3bd9c3612e5",
+     "3c9140b76baef231",
+     "3edeecf5b745b224",
+     "3f35ac779834baa8",
+     "422f1827dd23586b",
+     "4cbc6b4fcb951dfc",
+     "76817efc658ffd71",
+     "7e62e5644bf8495e",
+     "82d99ee0f194180a",
+     "89a2dd313d0e90ad",
+     "8ec5710e641a9e27",
+     "8ff99b17752c2b8d",
+     "976938ab82a1472b",
+     "9b5623d4fbb15a01",
+     "a715551a295a2ace",
+     "c3124f072f28896a",
+     "c4a674849e99d6a2",
+     "c792c3880513ed38",
+     "c7e1bb7051d1eb1c",
+     "cb8cecd6b56b10dc",
+     "de7da56116136ce5",
+     "ed68f3f0ca537809",
+     "fa508b1530143ca1"
     ],
     "32": [
-     "c735fd07fc2cdb2d"
+     "2cc3f4ebcf2caad7"
     ],
     "48": [
-     "0b9e762fd031d79d",
-     "157a9e57c313f66a",
-     "334e5b3a656fd2ad",
-     "aa8a942b937c85c7",
-     "dcf1bf1ae0d39fca",
-     "e3b8fbc488612cca"
+     "19e04abcaadf19ec",
+     "42b7471b6980009b",
+     "4c6938e96cfe535e",
+     "61807183a996feda",
+     "addeb70f433185d1",
+     "f8d390fa69feffec"
     ]
    }
   },
@@ -683,6 +683,114 @@
    }
   },
   {
+   "pixelSha256": "cecb2e255ee43f679ada7fcc10b24cfee6f92a607b2f9b8ae1d3a7d2f7145624",
+   "kind": "terrain",
+   "label": "beodeul_ground_v1/looks-plaza-cobble",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "b7493c1d02f86d2d"
+    ],
+    "24": [
+     "3532fee44d1574c2",
+     "387e1aada667a499",
+     "57bc337589fee3a4",
+     "76b8dbaf25d30fac",
+     "a6b6a415232427c7",
+     "dd51804ab53ea14d"
+    ],
+    "32": [
+     "1dfdc166e49f43e8",
+     "498b29440020ab19",
+     "9d6bda6dbeff617a",
+     "ab0db1798f4f26ff",
+     "b2dd3c2daf10f159",
+     "d883d80d4c9e95a9"
+    ],
+    "48": [
+     "2fbeb24f7b2f63d0",
+     "329d343cfaafede3",
+     "56e4abf5de8e85fb",
+     "57c06e297945370b",
+     "7881a309ea335148",
+     "ee333279a7ec9651"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "fa17ab0e56ef292f5df48bbcf7a7fb24b329faffeafed966b1d52cf46b5d8dea",
+   "kind": "terrain",
+   "label": "beodeul_ground_v1/looks-plaza-herring",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "2ff3e217681c318d"
+    ],
+    "24": [
+     "9547c719014ea800",
+     "b20552c867a32949",
+     "b7cceeb81b5f065d",
+     "df710c00c206f3d2",
+     "df95680b3394de46",
+     "e685b5e7c60b611e"
+    ],
+    "32": [
+     "7791f2bf258b26b6",
+     "a1ce6a20b633a8f8",
+     "b0994689b2d8acdf",
+     "cb11f7a33352aa9d",
+     "e63029e937746f79",
+     "ec0816513ddfcd36"
+    ],
+    "48": [
+     "16452ecb9d434095",
+     "6ff0d2cd711694f8",
+     "7872fdfc90e2dfd8",
+     "a1cf5efd4bcae682",
+     "dde43edd3d943af2",
+     "f582ae14a68810e3"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "7ea924ecb7f6a34b0db6907e72b03463019bbd9740847b3de818547390d91296",
+   "kind": "terrain",
+   "label": "beodeul_ground_v1/looks-plaza-slate",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "2f87d2f7d0189a69"
+    ],
+    "24": [
+     "12f29eeac8e37901",
+     "17c00de20a5a2959",
+     "1911f409a3036773",
+     "9e99ea28847945d8",
+     "b14eb89a4ae42a46",
+     "ece09e34a2d235b3"
+    ],
+    "32": [
+     "3eb0d8c17ca56e92",
+     "3fefc87d00d3d5fd",
+     "48c09b9aa2f40de9",
+     "753bf6e70caaeec7",
+     "99c85551a528b0f2",
+     "bc4c6cf815777365"
+    ],
+    "48": [
+     "6e08d3e2e92b79fa",
+     "71b0e4274652e630",
+     "ae2f4f7a56b9c18b",
+     "b4859280a08684c7",
+     "f178de0a0332447b",
+     "f2631f5eee3bd919"
+    ]
+   }
+  },
+  {
    "pixelSha256": "f3bd8f51b86ebc74a51b56d86d4f927d34fddfae7c5ff26d720ced2da76f4b33",
    "kind": "terrain",
    "label": "beodeul_ground_v1/looks-road-brick",
@@ -859,114 +967,6 @@
      "9d3abb638af472af",
      "d029fb17ee416fa9",
      "f7f5f2cd67888f38"
-    ]
-   }
-  },
-  {
-   "pixelSha256": "cecb2e255ee43f679ada7fcc10b24cfee6f92a607b2f9b8ae1d3a7d2f7145624",
-   "kind": "terrain",
-   "label": "beodeul_ground_v1/looks-plaza-cobble",
-   "width": 16,
-   "height": 16,
-   "cells": {
-    "16": [
-     "b7493c1d02f86d2d"
-    ],
-    "24": [
-     "3532fee44d1574c2",
-     "387e1aada667a499",
-     "57bc337589fee3a4",
-     "76b8dbaf25d30fac",
-     "a6b6a415232427c7",
-     "dd51804ab53ea14d"
-    ],
-    "32": [
-     "1dfdc166e49f43e8",
-     "498b29440020ab19",
-     "9d6bda6dbeff617a",
-     "ab0db1798f4f26ff",
-     "b2dd3c2daf10f159",
-     "d883d80d4c9e95a9"
-    ],
-    "48": [
-     "2fbeb24f7b2f63d0",
-     "329d343cfaafede3",
-     "56e4abf5de8e85fb",
-     "57c06e297945370b",
-     "7881a309ea335148",
-     "ee333279a7ec9651"
-    ]
-   }
-  },
-  {
-   "pixelSha256": "fa17ab0e56ef292f5df48bbcf7a7fb24b329faffeafed966b1d52cf46b5d8dea",
-   "kind": "terrain",
-   "label": "beodeul_ground_v1/looks-plaza-herring",
-   "width": 16,
-   "height": 16,
-   "cells": {
-    "16": [
-     "2ff3e217681c318d"
-    ],
-    "24": [
-     "9547c719014ea800",
-     "b20552c867a32949",
-     "b7cceeb81b5f065d",
-     "df710c00c206f3d2",
-     "df95680b3394de46",
-     "e685b5e7c60b611e"
-    ],
-    "32": [
-     "7791f2bf258b26b6",
-     "a1ce6a20b633a8f8",
-     "b0994689b2d8acdf",
-     "cb11f7a33352aa9d",
-     "e63029e937746f79",
-     "ec0816513ddfcd36"
-    ],
-    "48": [
-     "16452ecb9d434095",
-     "6ff0d2cd711694f8",
-     "7872fdfc90e2dfd8",
-     "a1cf5efd4bcae682",
-     "dde43edd3d943af2",
-     "f582ae14a68810e3"
-    ]
-   }
-  },
-  {
-   "pixelSha256": "7ea924ecb7f6a34b0db6907e72b03463019bbd9740847b3de818547390d91296",
-   "kind": "terrain",
-   "label": "beodeul_ground_v1/looks-plaza-slate",
-   "width": 16,
-   "height": 16,
-   "cells": {
-    "16": [
-     "2f87d2f7d0189a69"
-    ],
-    "24": [
-     "12f29eeac8e37901",
-     "17c00de20a5a2959",
-     "1911f409a3036773",
-     "9e99ea28847945d8",
-     "b14eb89a4ae42a46",
-     "ece09e34a2d235b3"
-    ],
-    "32": [
-     "3eb0d8c17ca56e92",
-     "3fefc87d00d3d5fd",
-     "48c09b9aa2f40de9",
-     "753bf6e70caaeec7",
-     "99c85551a528b0f2",
-     "bc4c6cf815777365"
-    ],
-    "48": [
-     "6e08d3e2e92b79fa",
-     "71b0e4274652e630",
-     "ae2f4f7a56b9c18b",
-     "b4859280a08684c7",
-     "f178de0a0332447b",
-     "f2631f5eee3bd919"
     ]
    }
   }

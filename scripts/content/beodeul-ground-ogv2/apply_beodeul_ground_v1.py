@@ -152,24 +152,47 @@ def main() -> None:
         sm_clean = sm & ~masks["tex_beodeul_city"][part]
         city_out[sm_clean] = np.broadcast_to(sh_new[None], city_out.shape)[sm_clean]
 
-    # Warm-soften glaring cold-grey 2px curbs ONLY on tiles that contain road pixels (or road autotile members)
+    # Warm-soften glaring cold-grey 2px curbs ONLY inside the explicit road-adjacent curb footprint
+    def near4(mask2d: np.ndarray) -> np.ndarray:
+        p = np.pad(mask2d, 1)
+        return p[:-2, 1:-1] | p[2:, 1:-1] | p[1:-1, :-2] | p[1:-1, 2:]
+
+    def near_curb(mask2d: np.ndarray) -> np.ndarray:
+        n1 = near4(mask2d)
+        return n1 | near4(n1)
+
     ts_data = json.loads((ROOT / "src/assets/beodeulCityTileset.json").read_text(encoding="utf-8"))
     road_group = next(g for g in ts_data["autotileGroups"] if g["id"] == "beodeul_road_autotile")
-    road_auto_tids = set(road_group["variantMap"].values())
+    road_auto_tids = {t for k, t in road_group["variantMap"].items() if k.isdigit() and int(k) < 16 and t < 35200}
     has_road_any = masks["tex_beodeul_city"]["road"].any((1, 2)) | sh_masks["road"][0].any((1, 2))
     for tid in road_auto_tids:
-        has_road_any[tid] = True
+        if tid < len(has_road_any):
+            has_road_any[tid] = True
+
+    all_body_city = (
+        masks["tex_beodeul_city"]["road"]
+        | masks["tex_beodeul_city"]["ground"]
+        | masks["tex_beodeul_city"]["plaza"]
+        | masks["tex_beodeul_city"]["track"]
+    )
+    all_shadow_city = sh_masks["ground"][0] | sh_masks["road"][0] | sh_masks["plaza"][0]
+    curb_footprint = np.zeros_like(all_body_city)
 
     curb_tiles = np.nonzero(has_road_any)[0]
     curb_softened = 0
     for tid in curb_tiles:
         c = city_out[tid]
-        not_body = ~(masks["tex_beodeul_city"]["road"][tid] | masks["tex_beodeul_city"]["ground"][tid] | masks["tex_beodeul_city"]["plaza"][tid] | masks["tex_beodeul_city"]["track"][tid])
+        road_here = masks["tex_beodeul_city"]["road"][tid] | sh_masks["road"][0][tid]
+        # Explicit curb footprint: within 2px 4-connected distance of road pixels (or border-only road autotile cell),
+        # strictly excluding all ground/road/plaza/track/shadow masks, and matching neutral stone curb luminance/chroma.
+        adj_zone = near_curb(road_here) if road_here.any() else np.ones((T, T), dtype=bool)
+        not_body_or_shadow = ~(all_body_city[tid] | all_shadow_city[tid])
         rgb = c[:, :, :3].astype(int)
         lum = 0.2126 * rgb[:, :, 0] + 0.7152 * rgb[:, :, 1] + 0.0722 * rgb[:, :, 2]
-        neutral = (np.abs(rgb[:, :, 0] - rgb[:, :, 1]) <= 12) & (np.abs(rgb[:, :, 1] - rgb[:, :, 2]) <= 14) & (c[:, :, 3] == 255)
-        hi_curb = not_body & neutral & (lum >= 172)
-        mid_curb = not_body & neutral & (lum >= 135) & (lum < 172)
+        neutral = (np.abs(rgb[:, :, 0] - rgb[:, :, 1]) <= 12) & (np.abs(rgb[:, :, 1] - rgb[:, :, 2]) <= 18) & (c[:, :, 3] == 255)
+        hi_curb = adj_zone & not_body_or_shadow & neutral & (lum >= 165)
+        mid_curb = adj_zone & not_body_or_shadow & neutral & (lum >= 135) & (lum < 165)
+        curb_footprint[tid] = hi_curb | mid_curb
         if hi_curb.any():
             c[hi_curb] = np.array([181, 172, 154, 255], dtype=np.uint8)  # warm limestone curb top (disjoint from plaza_ashlar)
             curb_softened += int(hi_curb.sum())
@@ -184,19 +207,11 @@ def main() -> None:
             diff_tiles = np.nonzero((re_m != masks[key][part]).any((1, 2)))[0]
             assert len(diff_tiles) == 0, f"Mask drift on {key}/{part} at tiles {diff_tiles[:10]}"
 
-    # INVARIANT CHECK 2: Carbon remake slots (61312..61375) & untouched non-ground tiles must have 0 diff!
-    untouched = ~(
-        masks["tex_beodeul_city"]["ground"].any((1, 2))
-        | masks["tex_beodeul_city"]["road"].any((1, 2))
-        | masks["tex_beodeul_city"]["plaza"].any((1, 2))
-        | masks["tex_beodeul_city"]["track"].any((1, 2))
-        | sh_masks["ground"][0].any((1, 2))
-        | sh_masks["road"][0].any((1, 2))
-        | sh_masks["plaza"][0].any((1, 2))
-        | has_road_any
-    )
-    mutated_untouched = np.nonzero((out_sheets["tex_beodeul_city"] != sheets["tex_beodeul_city"]).any((1, 2, 3)) & untouched)[0]
-    assert len(mutated_untouched) == 0, f"Unexpected mutation on non-ground tiles: {mutated_untouched[:10]}"
+    # INVARIANT CHECK 2: Pixel-level preservation across ALL tiles (including road-bearing tiles outside curb_footprint)!
+    allowed_city_change = all_body_city | all_shadow_city | curb_footprint
+    changed_city = (out_sheets["tex_beodeul_city"] != sheets["tex_beodeul_city"]).any(-1)
+    illegal_px = changed_city & ~allowed_city_change
+    assert not illegal_px.any(), f"Unexpected pixel mutation outside allowed masks on tiles: {np.nonzero(illegal_px.any((1, 2)))[0][:10]}"
 
     summary = {
         key: {part: int(masks[key][part].any((1, 2)).sum()) for part in REF_TILES}
@@ -209,16 +224,24 @@ def main() -> None:
         print("DRY RUN OK — invariants verified, no files written.")
         return
 
-    for key, (path, _cols) in SOURCES.items():
-        save_tiles(out_sheets[key], shapes[key], path)
+    target_paths = [path for path, _cols in SOURCES.values()] + [GROUND_ATLAS_4X]
+    originals = {p: (p.read_bytes() if p.exists() else None) for p in target_paths}
+    try:
+        for key, (path, _cols) in SOURCES.items():
+            save_tiles(out_sheets[key], shapes[key], path)
 
-    # Refresh 4x preview atlas for beodeul-ground
-    g_im = Image.open(SOURCES["tex_beodeul_ground"][0]).convert("RGBA")
-    g_im.resize((g_im.width * 4, g_im.height * 4), Image.Resampling.NEAREST).save(GROUND_ATLAS_4X)
+        # Refresh 4x preview atlas for beodeul-ground
+        g_im = Image.open(SOURCES["tex_beodeul_ground"][0]).convert("RGBA")
+        g_im.resize((g_im.width * 4, g_im.height * 4), Image.Resampling.NEAREST).save(GROUND_ATLAS_4X)
 
-    # RTP attribution check on modified bundled sheets
-    require_credit(SOURCES["tex_beodeul_city"][0])
-    require_credit(SOURCES["tex_beodeul_ground"][0])
+        # RTP attribution check on modified bundled sheets
+        require_credit(SOURCES["tex_beodeul_city"][0])
+        require_credit(SOURCES["tex_beodeul_ground"][0])
+    except Exception:
+        for p, raw_bytes in originals.items():
+            if raw_bytes is not None:
+                p.write_bytes(raw_bytes)
+        raise
     print("Applied ogv2-ground-v1 to tex_beodeul_city, tex_beodeul_nature, and tex_beodeul_ground.")
 
 

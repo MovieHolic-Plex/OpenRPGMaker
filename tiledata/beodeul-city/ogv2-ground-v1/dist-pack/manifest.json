@@ -1,8 +1,8 @@
 {
   "schema": "oprn-store-pack/1",
   "title": "버들항 저대비 바닥·포석·겉모습 재질 v1",
-  "summary": "Carbon Medium 1-Pass mid-tone clamped ground & paving textures for beodeul_city and beodeul-looks",
-  "description": "Generated with object-gen-v2 0.1.0 (gemini-4-carbon (thought_level: medium)).",
+  "summary": "Procedurally generated mid-tone clamped ground & paving textures for beodeul_city (#737/#3221/#1509/#23175) and beodeul-looks",
+  "description": "Procedurally generated Beodeul ground & look textures (scripts/content/beodeul-ground-ogv2/generate_beodeul_ground_v1.py).",
   "tags": [
     "objects",
     "3/4",
@@ -10,8 +10,8 @@
   ],
   "kind": "tileset",
   "license": "CC0",
-  "aiGenerated": true,
-  "credits": "object-gen-v2 (gemini-4-carbon (thought_level: medium))",
+  "aiGenerated": false,
+  "credits": "scripts/content/beodeul-ground-ogv2/generate_beodeul_ground_v1.py",
   "content": {
     "assets": {
       "tex_beodeul-ogv2-ground-v1": {
@@ -28,9 +28,8 @@
           "frameCount": 42
         },
         "generation": {
-          "method": "generative-model",
-          "engine": "object-gen-v2 0.1.0",
-          "model": "gemini-4-carbon (thought_level: medium)"
+          "method": "procedural",
+          "engine": "scripts/content/beodeul-ground-ogv2/generate_beodeul_ground_v1.py"
         }
       }
     },
@@ -1093,7 +1092,7 @@
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "2×2 매크로 잔디 원판(32×32)",
+              "description": "2×2 매크로 잔디 참조 원판(32×32, 배포 팩 수록용 — 정본 4×4 풀밭은 beodeul-ogv2-v2 가 적용)",
               "placementRules": "",
               "tags": [
                 "beodeul_city",
@@ -1183,7 +1182,7 @@
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "길 포석 2×2 매크로 원판(32×32)",
+              "description": "길 포석 2×2 매크로 참조 원판(32×32, 배포 팩 수록용 — 정본 47-블롭 길 포석은 beodeul-ogv2-v2 가 적용)",
               "placementRules": "",
               "tags": [
                 "beodeul_city",
@@ -1273,7 +1272,7 @@
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "광장 판석 2×2 매크로 원판(32×32)",
+              "description": "광장 판석 2×2 매크로 참조 원판(32×32, 배포 팩 수록용 — 정본 47-블롭 광장 판석은 beodeul-ogv2-v2 가 적용)",
               "placementRules": "",
               "tags": [
                 "beodeul_city",
@@ -1363,7 +1362,7 @@
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "마당 판석(#33194~) 몸통 변종 교체용 32×32",
+              "description": "마당 판석 2×2 참조 원판(32×32, 배포 팩 전용 — 정본 시트 마당 오토타일은 beodeul-ogv2-v2 가 교체)",
               "placementRules": "",
               "tags": [
                 "beodeul_city",
@@ -1414,7 +1413,7 @@
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "마당 다진 흙(#33173~) 몸통 변종 교체용 32×32",
+              "description": "마당 다진 흙 2×2 참조 원판(32×32, 배포 팩 전용 — 정본 시트 마당 오토타일은 beodeul-ogv2-v2 가 교체)",
               "placementRules": "",
               "tags": [
                 "beodeul_city",
@@ -1465,7 +1464,7 @@
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "마당 자갈(#33152~) 저대비 교체용 32×32",
+              "description": "마당 자갈 2×2 참조 원판(32×32, 배포 팩 전용 — 정본 시트 마당 오토타일은 beodeul-ogv2-v2 가 교체)",
               "placementRules": "",
               "tags": [
                 "beodeul_city",

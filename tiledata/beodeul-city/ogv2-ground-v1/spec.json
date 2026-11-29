@@ -1,10 +1,13 @@
 {
   "packId": "beodeul-ogv2-ground-v1",
   "title": "버들항 저대비 바닥·포석·겉모습 재질 v1",
-  "summary": "Carbon Medium 1-Pass mid-tone clamped ground & paving textures for beodeul_city and beodeul-looks",
-  "model": "gemini-4-carbon (thought_level: medium)",
+  "summary": "Procedurally generated mid-tone clamped ground & paving textures for beodeul_city (#737/#3221/#1509/#23175) and beodeul-looks",
+  "method": "procedural",
+  "aiGenerated": false,
+  "engine": "scripts/content/beodeul-ground-ogv2/generate_beodeul_ground_v1.py",
+  "credits": "scripts/content/beodeul-ground-ogv2/generate_beodeul_ground_v1.py",
   "license": "CC0",
-  "palette": "../../../harness/object-gen-v2/palettes/beodeul-ground.json",
+  "palette": "palette.json",
   "waiver": "owner-ogv2-beodeul-ground-2026-11-29",
   "piecesDir": "pieces",
   "items": [
@@ -26,7 +29,7 @@
     {
       "id": "bd-g-meadow-macro",
       "name": "버들항 햇볕 풀밭 매크로 32×32",
-      "description": "2×2 매크로 잔디 원판(32×32)",
+      "description": "2×2 매크로 잔디 참조 원판(32×32, 배포 팩 수록용 — 정본 4×4 풀밭은 beodeul-ogv2-v2 가 적용)",
       "w": 2,
       "h": 2,
       "place": "ground",
@@ -56,7 +59,7 @@
     {
       "id": "bd-g-paving-macro",
       "name": "버들항 로마 석회암 길 포석 매크로 32×32",
-      "description": "길 포석 2×2 매크로 원판(32×32)",
+      "description": "길 포석 2×2 매크로 참조 원판(32×32, 배포 팩 수록용 — 정본 47-블롭 길 포석은 beodeul-ogv2-v2 가 적용)",
       "w": 2,
       "h": 2,
       "place": "ground",
@@ -86,7 +89,7 @@
     {
       "id": "bd-g-plaza-macro",
       "name": "버들항 광장 사암 판석 매크로 32×32",
-      "description": "광장 판석 2×2 매크로 원판(32×32)",
+      "description": "광장 판석 2×2 매크로 참조 원판(32×32, 배포 팩 수록용 — 정본 47-블롭 광장 판석은 beodeul-ogv2-v2 가 적용)",
       "w": 2,
       "h": 2,
       "place": "ground",
@@ -116,7 +119,7 @@
     {
       "id": "bd-g-yard-flag",
       "name": "버들항 마당 판석 32×32",
-      "description": "마당 판석(#33194~) 몸통 변종 교체용 32×32",
+      "description": "마당 판석 2×2 참조 원판(32×32, 배포 팩 전용 — 정본 시트 마당 오토타일은 beodeul-ogv2-v2 가 교체)",
       "w": 2,
       "h": 2,
       "place": "ground",
@@ -131,7 +134,7 @@
     {
       "id": "bd-g-yard-dirt",
       "name": "버들항 마당 다진 흙 32×32",
-      "description": "마당 다진 흙(#33173~) 몸통 변종 교체용 32×32",
+      "description": "마당 다진 흙 2×2 참조 원판(32×32, 배포 팩 전용 — 정본 시트 마당 오토타일은 beodeul-ogv2-v2 가 교체)",
       "w": 2,
       "h": 2,
       "place": "ground",
@@ -146,7 +149,7 @@
     {
       "id": "bd-g-yard-cobble",
       "name": "버들항 마당 둥근 돌 32×32",
-      "description": "마당 자갈(#33152~) 저대비 교체용 32×32",
+      "description": "마당 자갈 2×2 참조 원판(32×32, 배포 팩 전용 — 정본 시트 마당 오토타일은 beodeul-ogv2-v2 가 교체)",
       "w": 2,
       "h": 2,
       "place": "ground",

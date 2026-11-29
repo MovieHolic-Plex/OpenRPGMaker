@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Carbon Medium 1-Pass Beodeul Ground Batch Generator (ogv2-ground-v1).
+"""Procedural Beodeul Ground Batch Generator (ogv2-ground-v1).
 
 Produces calm, toroidal-seamless, mid-tone clamped ground & paving textures for `beodeul_city`
-and `beodeul-looks`, strictly verified against `harness/object-gen-v2/palettes/beodeul-ground.json`
-with `terrain_mode=True` (`pv=0`, `av=0`, `pure_black=0`, `dL <= 42`, `4.5 <= std <= 22`,
-`grad <= 14`, `seam_ratio <= 1.08`).
+and `beodeul-looks`, strictly verified against `tiledata/beodeul-city/ogv2-ground-v1/palette.json`
+with `max_oklab_dl=20.0`, `max_adj_dl=4.8` (`pv=0`, `av=0`, `pure_black=0`).
 """
 from __future__ import annotations
 
 import json
 import math
+import shutil
 import sys
+import tempfile
 from collections import Counter
 from pathlib import Path
 from PIL import Image
@@ -20,8 +21,8 @@ sys.path.insert(0, str(ROOT / "harness" / "object-gen-v2"))
 
 from objectgen_v2.palette import load_palette, pixel_sha256, verify_sprite  # noqa: E402
 
-PALETTE_PATH = ROOT / "harness" / "object-gen-v2" / "palettes" / "beodeul-ground.json"
 BATCH_DIR = ROOT / "tiledata" / "beodeul-city" / "ogv2-ground-v1"
+PALETTE_PATH = BATCH_DIR / "palette.json"
 PIECES_DIR = BATCH_DIR / "pieces"
 LOOKS_TEX_DIR = ROOT / "tiledata" / "beodeul-looks" / "textures"
 
@@ -324,7 +325,7 @@ def build_all() -> None:
             "bd-g-meadow-macro",
             "버들항 햇볕 풀밭 매크로 32×32",
             make_organic_ground(32, 32, R["beodeul_meadow"][1:5], 107, rx=3, ry=1, tuft_density=7),
-            "2×2 매크로 잔디 원판(32×32)",
+            "2×2 매크로 잔디 참조 원판(32×32, 배포 팩 수록용 — 정본 4×4 풀밭은 beodeul-ogv2-v2 가 적용)",
         ),
         (
             "bd-g-paving-roman",
@@ -350,7 +351,7 @@ def build_all() -> None:
                 209,
                 broken_mortar_mod=4,
             ),
-            "길 포석 2×2 매크로 원판(32×32)",
+            "길 포석 2×2 매크로 참조 원판(32×32, 배포 팩 수록용 — 정본 47-블롭 길 포석은 beodeul-ogv2-v2 가 적용)",
         ),
         (
             "bd-g-plaza-ashlar",
@@ -376,7 +377,7 @@ def build_all() -> None:
                 307,
                 broken_mortar_mod=5,
             ),
-            "광장 판석 2×2 매크로 원판(32×32)",
+            "광장 판석 2×2 매크로 참조 원판(32×32, 배포 팩 수록용 — 정본 47-블롭 광장 판석은 beodeul-ogv2-v2 가 적용)",
         ),
         (
             "bd-g-track-earth",
@@ -395,46 +396,49 @@ def build_all() -> None:
                 501,
                 broken_mortar_mod=5,
             ),
-            "마당 판석(#33194~) 몸통 변종 교체용 32×32",
+            "마당 판석 2×2 참조 원판(32×32, 배포 팩 전용 — 정본 시트 마당 오토타일은 beodeul-ogv2-v2 가 교체)",
         ),
         (
             "bd-g-yard-dirt",
             "버들항 마당 다진 흙 32×32",
             make_organic_ground(32, 32, R["packed_earth"][0:4], 509, rx=3, ry=1, tuft_density=0),
-            "마당 다진 흙(#33173~) 몸통 변종 교체용 32×32",
+            "마당 다진 흙 2×2 참조 원판(32×32, 배포 팩 전용 — 정본 시트 마당 오토타일은 beodeul-ogv2-v2 가 교체)",
         ),
         (
             "bd-g-yard-cobble",
             "버들항 마당 둥근 돌 32×32",
             make_soft_cobble(32, 32, R["soft_cobble"][1:5], 521),
-            "마당 자갈(#33152~) 저대비 교체용 32×32",
+            "마당 자갈 2×2 참조 원판(32×32, 배포 팩 전용 — 정본 시트 마당 오토타일은 beodeul-ogv2-v2 가 교체)",
         ),
     ]
 
-    # 2) All 14 beodeul-looks 16x16 textures (also saved into pieces/ as looks-<id>.png)
-    looks_textures: list[tuple[str, str, Image.Image]] = [
-        ("ground-clover", "이끼·토끼풀 바닥", make_organic_ground(16, 16, R["moss_clover"][1:5], 601, rx=2, ry=1, tuft_density=3)),
-        ("ground-dry", "마른 짧은 풀", make_organic_ground(16, 16, R["dry_steppe"][1:5], 607, rx=2, ry=1, tuft_density=2)),
-        ("ground-earth", "다져진 맨흙", make_organic_ground(16, 16, R["packed_earth"][1:5], 613, rx=3, ry=1, tuft_density=0)),
-        ("ground-lush", "짙은 풀 바닥", make_organic_ground(16, 16, R["lush_meadow"][1:5], 619, rx=2, ry=1, tuft_density=3)),
-        ("ground-sand", "바닷가 모래", make_organic_ground(16, 16, R["coastal_sand"][1:5], 631, rx=3, ry=1, tuft_density=0)),
-        ("ground-terra", "붉은 흙 바닥", make_organic_ground(16, 16, R["terra_red"][1:5], 641, rx=3, ry=1, tuft_density=0)),
+    # 2) All 14 beodeul-looks 16x16 textures (explicit piece IDs for ledger provenance tracking)
+    looks_textures: list[tuple[str, str, str, Image.Image]] = [
+        ("looks-ground-clover", "ground-clover", "이끼·토끼풀 바닥", make_organic_ground(16, 16, R["moss_clover"][1:5], 601, rx=2, ry=1, tuft_density=3)),
+        ("looks-ground-dry", "ground-dry", "마른 짧은 풀", make_organic_ground(16, 16, R["dry_steppe"][1:5], 607, rx=2, ry=1, tuft_density=2)),
+        ("looks-ground-earth", "ground-earth", "다져진 맨흙", make_organic_ground(16, 16, R["packed_earth"][1:5], 613, rx=3, ry=1, tuft_density=0)),
+        ("looks-ground-lush", "ground-lush", "짙은 풀 바닥", make_organic_ground(16, 16, R["lush_meadow"][1:5], 619, rx=2, ry=1, tuft_density=3)),
+        ("looks-ground-sand", "ground-sand", "바닷가 모래", make_organic_ground(16, 16, R["coastal_sand"][1:5], 631, rx=3, ry=1, tuft_density=0)),
+        ("looks-ground-terra", "ground-terra", "붉은 흙 바닥", make_organic_ground(16, 16, R["terra_red"][1:5], 641, rx=3, ry=1, tuft_density=0)),
         (
+            "looks-road-brick",
             "road-brick",
             "붉은 벽돌 길",
             make_ashlar_courses(16, 16, R["herring_brick"][1:5], [(3, 5, [4, 12]), (8, 6, [1, 9]), (14, 5, [6, 14])], 701, broken_mortar_mod=4),
         ),
-        ("road-dirt", "다진 흙길", make_organic_ground(16, 16, R["packed_earth"][0:4], 709, rx=3, ry=1, tuft_density=0)),
+        ("looks-road-dirt", "road-dirt", "다진 흙길", make_organic_ground(16, 16, R["packed_earth"][0:4], 709, rx=3, ry=1, tuft_density=0)),
         (
+            "looks-road-flag",
             "road-flag",
             "옅은 판석 길",
             make_ashlar_courses(16, 16, R["pale_flagstone"][1:5], [(4, 8, [5, 13]), (12, 8, [2, 10])], 719, broken_mortar_mod=5),
         ),
-        ("road-gravel", "부드러운 자갈길", make_soft_cobble(16, 16, R["soft_cobble"][1:5], 727)),
-        ("road-plank", "목재 널길", make_plank_road(16, 16, R["oak_plank"][1:5], 733)),
-        ("plaza-cobble", "둥근 자갈 광장", make_soft_cobble(16, 16, R["roman_road"][1:5], 739)),
-        ("plaza-herring", "엇갈린 벽돌 광장", make_herringbone(16, 16, R["herring_brick"][1:5], 743)),
+        ("looks-road-gravel", "road-gravel", "부드러운 자갈길", make_soft_cobble(16, 16, R["soft_cobble"][1:5], 727)),
+        ("looks-road-plank", "road-plank", "목재 널길", make_plank_road(16, 16, R["oak_plank"][1:5], 733)),
+        ("looks-plaza-cobble", "plaza-cobble", "둥근 자갈 광장", make_soft_cobble(16, 16, R["roman_road"][1:5], 739)),
+        ("looks-plaza-herring", "plaza-herring", "엇갈린 벽돌 광장", make_herringbone(16, 16, R["herring_brick"][1:5], 743)),
         (
+            "looks-plaza-slate",
             "plaza-slate",
             "점판암 광장",
             make_ashlar_courses(16, 16, R["warm_slate"][1:5], [(5, 8, [6, 14]), (13, 8, [2, 10])], 751, broken_mortar_mod=5),
@@ -444,59 +448,70 @@ def build_all() -> None:
     spec_items = []
     all_ok = True
 
-    for pid, ko_name, im, desc in pieces:
-        out_p = PIECES_DIR / f"{pid}.png"
-        im.save(out_p)
-        rep = verify_sprite(out_p, allowed, forbid_pure_black=True, terrain_mode=True)
-        if not rep.ok:
-            print(f"[FAIL] {pid}: {rep.errors}", file=sys.stderr)
-            all_ok = False
-        spec_items.append(
-            {
-                "id": pid,
-                "name": ko_name,
-                "description": desc,
-                "w": im.width // 16,
-                "h": im.height // 16,
-                "place": "ground",
-                "tags": ["beodeul_city", "ground", "terrain", "low-contrast"],
-                "pixelSha256": rep.pixel_sha256,
-            }
-        )
+    with tempfile.TemporaryDirectory(prefix="bd-ground-v1-stage-") as tmp_str:
+        tmp = Path(tmp_str)
+        staged_publishes: list[tuple[Path, list[Path]]] = []
 
-    for tid, ko_name, im in looks_textures:
-        pid = f"looks-{tid}"
-        out_p = PIECES_DIR / f"{pid}.png"
-        looks_p = LOOKS_TEX_DIR / f"{tid}.png"
-        im.save(out_p)
-        im.save(looks_p)
-        rep = verify_sprite(out_p, allowed, forbid_pure_black=True, terrain_mode=True)
-        if not rep.ok:
-            print(f"[FAIL] {pid}: {rep.errors}", file=sys.stderr)
-            all_ok = False
-        spec_items.append(
-            {
-                "id": pid,
-                "name": f"겉모습 · {ko_name}",
-                "description": f"beodeul-looks/{tid}.png 저대비 토로이달 재질 (16×16)",
-                "w": 1,
-                "h": 1,
-                "place": "ground",
-                "tags": ["beodeul_looks", "ground", "terrain", tid],
-                "pixelSha256": pixel_sha256(looks_p),
-            }
-        )
+        for pid, ko_name, im, desc in pieces:
+            tmp_p = tmp / f"{pid}.png"
+            im.save(tmp_p)
+            rep = verify_sprite(tmp_p, allowed, forbid_pure_black=True, max_oklab_dl=20.0, max_adj_dl=4.8)
+            if not rep.ok or rep.opaque_pixels != im.width * im.height:
+                print(f"[FAIL] {pid}: {rep.errors}", file=sys.stderr)
+                all_ok = False
+            staged_publishes.append((tmp_p, [PIECES_DIR / f"{pid}.png"]))
+            spec_items.append(
+                {
+                    "id": pid,
+                    "name": ko_name,
+                    "description": desc,
+                    "w": im.width // 16,
+                    "h": im.height // 16,
+                    "place": "ground",
+                    "tags": ["beodeul_city", "ground", "terrain", "low-contrast"],
+                    "pixelSha256": rep.pixel_sha256,
+                }
+            )
 
-    if not all_ok:
-        raise SystemExit(1)
+        for pid, tid, ko_name, im in looks_textures:
+            tmp_p = tmp / f"{pid}.png"
+            im.save(tmp_p)
+            rep = verify_sprite(tmp_p, allowed, forbid_pure_black=True, max_oklab_dl=20.0, max_adj_dl=4.8)
+            if not rep.ok or rep.opaque_pixels != im.width * im.height:
+                print(f"[FAIL] {pid}: {rep.errors}", file=sys.stderr)
+                all_ok = False
+            staged_publishes.append((tmp_p, [PIECES_DIR / f"{pid}.png", LOOKS_TEX_DIR / f"{tid}.png"]))
+            spec_items.append(
+                {
+                    "id": pid,
+                    "name": f"겉모습 · {ko_name}",
+                    "description": f"beodeul-looks/{tid}.png 저대비 토로이달 재질 (16×16)",
+                    "w": 1,
+                    "h": 1,
+                    "place": "ground",
+                    "tags": ["beodeul_looks", "ground", "terrain", tid],
+                    "pixelSha256": pixel_sha256(tmp_p),
+                }
+            )
 
+        if not all_ok:
+            raise SystemExit(1)
+
+        for src_p, dst_list in staged_publishes:
+            for dst_p in dst_list:
+                shutil.copyfile(src_p, dst_p)
+
+    gen_script = "scripts/content/beodeul-ground-ogv2/generate_beodeul_ground_v1.py"
     spec = {
         "packId": "beodeul-ogv2-ground-v1",
         "title": "버들항 저대비 바닥·포석·겉모습 재질 v1",
-        "summary": "Carbon Medium 1-Pass mid-tone clamped ground & paving textures for beodeul_city and beodeul-looks",
-        "model": "gemini-4-carbon (thought_level: medium)",
+        "summary": "Procedurally generated mid-tone clamped ground & paving textures for beodeul_city (#737/#3221/#1509/#23175) and beodeul-looks",
+        "method": "procedural",
+        "aiGenerated": False,
+        "engine": gen_script,
+        "credits": gen_script,
         "license": "CC0",
-        "palette": "../../../harness/object-gen-v2/palettes/beodeul-ground.json",
+        "palette": "palette.json",
         "waiver": "owner-ogv2-beodeul-ground-2026-11-29",
         "piecesDir": "pieces",
         "items": spec_items,

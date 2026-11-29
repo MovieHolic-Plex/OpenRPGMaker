@@ -161,6 +161,13 @@
       "piecesDir": "tiledata/beodeul-city/ogv2-ground-v1/pieces",
       "packDir": "tiledata/beodeul-city/ogv2-ground-v1/dist-pack",
       "count": 24
+    },
+    {
+      "id": "beodeul-ogv2-v2",
+      "spec": "tiledata/beodeul-ogv2-v2/spec.json",
+      "piecesDir": "tiledata/beodeul-ogv2-v2/pieces",
+      "packDir": "tiledata/beodeul-ogv2-v2/dist-pack",
+      "count": 17
     }
   ]
 }
