@@ -106,7 +106,7 @@ function buildFloor(draft: Project, args: Record<string, unknown>, floor: FloorO
       text: `${typeof args.name === "string" ? args.name : ""} ${typeof args.inspiration === "string" ? args.inspiration : ""}`.trim() || undefined,
       ...(requestedMapId ? { mapId: requestedMapId } : {}),
     });
-    const tileset = route.addTileset ?? readTileset(draft.tilesets, route.tilesetId)!;
+    const tileset = route.addTileset ?? draft.tilesets[route.tilesetId]!;
     composed = composeRouted(route, tileset, spec);
     if (route.addTileset) draft.tilesets[route.addTileset.id] = route.addTileset;
   } catch (error) {
