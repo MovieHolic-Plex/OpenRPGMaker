@@ -112,6 +112,7 @@ describe("eventEditorCommandLabels", () => {
     "choices",
     "presentItem",
     "fork",
+    "chance",
     "setSwitch",
     "setVariable",
     "timer",
