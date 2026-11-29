@@ -6,6 +6,18 @@
 
 <!-- releases -->
 
+## 0.441.2 — 2026-11-29
+
+### 주요 변경
+
+- **start** — 첫 실행 사선 블레이드 양 끝 텍스트·선택 버튼 잘림 수정 (#5426) (`aeaced0`)
+- **player** — decouple extractCustomInteractivePropsFromUploaded from AI authoring module to fix build:player (#5427) (`ee96845`)
+
+### 수정
+
+- **start** — 첫 실행 사선 블레이드 양 끝 텍스트·선택 버튼 잘림 수정 (#5426) (`aeaced0`)
+- **player** — decouple extractCustomInteractivePropsFromUploaded from AI authoring module to fix build:player (#5427) (`ee96845`)
+
 ## 0.441.1 — 2026-11-29
 
 ### 주요 변경
