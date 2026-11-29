@@ -225,9 +225,9 @@ describe("resource workbench catalog and DOM boundaries", () => {
   });
 });
 
-// #5444 가 캐릭터셋 카드의 걷기 시계를 지웠다 — 카드마다 정지 프레임 한 칸만 그린다. 시계·관찰자를 남기지 않는 것이 이 표면의 계약이다.
+// #5444 가 캐릭터셋 카드의 걷기 시계를 지웠다 — 카드마다 정지 프레임 한 칸만 둔다(그림은 보일 때 잘라 그린다). 시계·관찰자를 남기지 않는 것이 이 표면의 계약이다.
 describe("charset grid cards", () => {
-  it("draws one still frame per card and leaves no walk ticker behind", () => {
+  it("keeps one still frame slot per card and leaves no walk ticker behind", () => {
     vi.useFakeTimers();
     render("charset", [0, 1].map(i => ({ kind: "charset", name: `sheet-${i}`, assetId: `easyrpg-charset-actor${i + 1}` })), []);
     const grid = root.querySelector<HTMLButtonElement>('[aria-label="그리드 뷰"]')!;
@@ -235,7 +235,6 @@ describe("charset grid cards", () => {
     const crops = [...root.querySelectorAll<HTMLElement>(".rm-charset-sheet-crop")];
     expect(crops).toHaveLength(2);
     expect(crops.map(crop => crop.getAttribute("aria-label"))).toEqual(["sheet-0", "sheet-1"]);
-    for (const crop of crops) expect(crop.style.backgroundPosition).not.toBe("");
     disposeResourceWorkbench(root);
     expect(vi.getTimerCount()).toBe(0);
   });
