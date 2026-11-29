@@ -771,6 +771,10 @@ function containsCommandKind(commands: readonly Command[], kind: Command["kind"]
     || (command.kind === "choices" && (command.options.some((option) => containsCommandKind(option.branch, kind)) || containsCommandKind(command.cancelBranch ?? [], kind))));
 }
 
+function speakerFaceIdentity(face: Pick<Extract<Command, { kind: "changeFace" }>, "resourceId" | "appearanceId">): string {
+  return face.appearanceId ? `appearance:${face.appearanceId}` : face.resourceId;
+}
+
 /**
  * 얼굴을 `speaker` 가 말하는 줄 바로 앞에만 둔다. 내레이션(화자 없음)·다른 화자 줄 앞에서는 얼굴을 지운다(resourceId "").
  * 바뀔 때만 넣는다. 선택지 갈래는 갈래마다 따로 따지고, 갈래 뒤 첫 줄은 다시 정한다.
@@ -778,10 +782,15 @@ function containsCommandKind(commands: readonly Command[], kind: Command["kind"]
 export function placeSpeakerFace(commands: readonly Command[], speaker: string, face: Extract<Command, { kind: "changeFace" }>, start: string | undefined = ""): Command[] {
   const out: Command[] = [];
   let current: string | undefined = start;
+  const targetKey = speakerFaceIdentity(face);
+  const { appearanceId: _omitAppearance, ...clearBase } = face;
   for (const command of commands) {
     if (command.kind === "text") {
-      const want = speaker && command.speaker === speaker ? face.resourceId : "";
-      if (want !== current) { out.push({ ...face, resourceId: want }); current = want; }
+      const want = speaker && command.speaker === speaker ? targetKey : "";
+      if (want !== current) {
+        out.push(want ? { ...face } : { ...clearBase, resourceId: "" });
+        current = want;
+      }
       out.push(command);
     } else if (command.kind === "choices") {
       // 앞 선택지 뒤에는 걸린 얼굴을 모른다 — 모르는 채로 넘겨 갈래의 첫 줄이 다시 정하게 한다.
@@ -804,7 +813,7 @@ export function placeSpeakerFace(commands: readonly Command[], speaker: string, 
  */
 export function relocateLeadingFace(commands: readonly Command[], speaker: string): Command[] | undefined {
   const first = commands[0];
-  if (!speaker || first?.kind !== "changeFace" || !first.resourceId) return undefined;
+  if (!speaker || first?.kind !== "changeFace" || (!first.resourceId && !first.appearanceId)) return undefined;
   const rest = commands.slice(1);
   if (containsCommandKind(rest, "changeFace")) return undefined;
   const speaks = (list: readonly Command[]): boolean => list.some((c) => (c.kind === "text" && c.speaker === speaker)

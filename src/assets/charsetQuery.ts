@@ -72,11 +72,11 @@ const SYNONYMS: readonly {
   { terms: ["herbalist", "약초상", "약초사", "약초꾼"], tags: ["약초", "약초사", "약초꾼"] },
   { terms: ["apothecary", "약사", "약제사"], tags: ["약제사", "약초"] },
   { terms: ["alchemist", "연금술사"], tags: ["연금술사", "연금술"] },
-  { terms: ["item shop", "general store", "도구상", "도구점", "잡화상", "잡화점", "만물상"], tags: ["도구점", "만물상", "잡화", "행상", "상인"] },
-  { terms: ["weapon shop", "weaponsmith", "무기상", "무기점"], tags: ["무기", "무기점", "대장장이", "검"] },
+  { terms: ["item shop", "general store", "도구상", "도구점", "만물상"], tags: ["도구점", "만물상"] },
+  { terms: ["weapon shop", "weaponsmith", "무기상", "무기점"], tags: ["무기점", "대장장이"] },
   { terms: ["armor shop", "armorsmith", "방어구상", "방어구점", "갑옷상", "갑옷점"], tags: ["방어구", "방어구점", "갑옷", "방패", "대장장이"] },
   { terms: ["blacksmith", "smith", "대장장이", "대장간"], tags: ["대장장이", "모루", "망치"] },
-  { terms: ["florist", "flower seller", "꽃집", "꽃장수", "꽃가게", "플로리스트"], tags: ["꽃집", "꽃바구니", "꽃", "정원사"] },
+  { terms: ["florist", "flower seller", "꽃집", "꽃장수", "꽃가게", "플로리스트"], tags: ["꽃집", "꽃바구니", "꽃장수", "정원사"] },
   { terms: ["fisherman", "fisher", "sailor", "어부", "낚시꾼", "뱃사람", "선원"], tags: ["어부", "선원", "항구", "포구", "낚시"] },
   { terms: ["bard", "minstrel", "musician", "음유시인", "악사", "가수"], tags: ["음유시인", "악사", "류트", "하프"] },
   { terms: ["soldier", "guard", "병사"], tags: ["병사"] },
@@ -282,6 +282,21 @@ export function npcGraphicNamedBy(text: string, entry: CharsetSemanticEntry): bo
     && traits.some((t) => t === term || (term.length >= 2 && t.includes(term)) || (t.length >= 2 && term.includes(t))));
 }
 
+function partialTextIncludes(text: string, normalized: string): boolean {
+  if (!text.includes(normalized)) return false;
+  if (normalized.includes(" ")) return true;
+  const words = text.split(/[\s()（）·,/]+/u).filter(Boolean);
+  return words.some((word) => {
+    if (!word.includes(normalized)) return false;
+    // 3음절 한국어 "XX상"(보석상·만물상·무역상·보부상)은 "XX+상"이라 뒤 2음절("석상" 등) 부분 일치를 허용하지 않는다.
+    if (/^[가-힣]{3}$/u.test(word) && /^[가-힣]상$/u.test(normalized) && word.endsWith(normalized) && !word.startsWith(normalized)) {
+      return false;
+    }
+    if (word === "부상자" && normalized === "상자") return false;
+    return true;
+  });
+}
+
 function textMatchScore(term: string, entry: CharsetSemanticEntry): number {
   const normalized = normalizeQuery(term);
   if (!normalized) return 0;
@@ -292,11 +307,11 @@ function textMatchScore(term: string, entry: CharsetSemanticEntry): number {
   const labelWords = label.split(/[\s()（）·,/]+/u).filter(Boolean);
   let score = 0;
   if (label === normalized) score += 120;
-  else if (labelWords.includes(normalized) || (partial && label.includes(normalized))) score += 55;
+  else if (labelWords.includes(normalized) || (partial && partialTextIncludes(label, normalized))) score += 55;
   for (const tag of entry.tags) {
     const tagLower = tag.toLowerCase();
     if (tagLower === normalized) score += 45;
-    else if (partial && tagLower.includes(normalized)) score += 20;
+    else if (partial && partialTextIncludes(tagLower, normalized)) score += 20;
   }
   if (entry.appearance && appearanceHits(normalized, entry.appearance)) score += 12;
   return score;
@@ -327,8 +342,8 @@ function appearanceHits(term: string, appearance: string): boolean {
   const text = appearance.toLowerCase();
   const words = text.split(/[\s,.·()/]+/u).filter(Boolean);
   const group = colourGroupOf(term);
-  if (group) return group.some((colour) => colour.length >= 2 ? text.includes(colour) : words.some((word) => word === colour || word.startsWith(colour)));
-  return term.length >= 2 ? text.includes(term) : words.includes(term);
+  if (group) return group.some((colour) => colour.length >= 2 ? partialTextIncludes(text, colour) : words.some((word) => word === colour || word.startsWith(colour)));
+  return term.length >= 2 ? partialTextIncludes(text, term) : words.includes(term);
 }
 
 /** 질의에서 성별·나이·분류 의도로 읽힌 낱말 — satisfiesIntent 가 직접 거르므로 라벨에 없어도 맞은 것으로 친다.
@@ -495,7 +510,8 @@ export function findNpcGraphicMatches(
   // 하얀 드레스 여자 자리에 놓았다 — 판정자 눈에 고무 오리였다. 의도 낱말이 아닌 낱말이 하나는 맞아야 한다.
   // 고르기(pickNpcGraphic · resolveNpcGraphic)는 이 칸들을 받지 않는다: 같은 함수를 타던 동안 graphic:{query:"고양이 석상"} 이 살아 있는 고양이로,
   // 「나무 통」 이 나무 보물상자로 조용히 섰다(2026-11-15 — 2026-09-27 전수 조사의 못 placementMatchingAudit 이 그때부터 빨갰다).
-  const described = queryTerms.filter((term) => !intentTerms.has(term));
+  const nonSynonymTerms = queryTerms.filter((term) => !intentTerms.has(term) && !roleTags.has(term));
+  const described = nonSynonymTerms.length > 0 ? nonSynonymTerms : queryTerms.filter((term) => !intentTerms.has(term));
   return catalog
     .map((entry) => {
       if (!satisfiesIntent(entry, intent)) return { entry, score: 0 };

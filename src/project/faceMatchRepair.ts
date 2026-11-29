@@ -38,18 +38,18 @@ export function repairFaceMatches(project: Project): FaceMatchRepairResult {
   for (const map of Object.values(project.maps)) {
     for (const event of map.events) {
       for (const page of event.pages ?? []) {
-        if (repairPageFace(project, page)) eventFaces += 1;
+        if (repairPageFace(project, event.name, page)) eventFaces += 1;
       }
     }
   }
   return { actors, eventFaces };
 }
 
-function repairPageFace(project: Project, page: EventPage): boolean {
+function repairPageFace(project: Project, eventName: string | undefined, page: EventPage): boolean {
   const graphic = page.graphic ? resolveEventAppearanceGraphic(project, page.graphic) : undefined;
   const sprite = graphic && !graphic.transparent ? graphic.sprite : undefined;
   if (!sprite || sprite.type !== "bundled" || !sprite.id) return false;
-  const found = firstFace(page.commands);
+  const found = firstFace(page.commands, eventName?.trim() || "");
   if (!found || !found.command.resourceId || found.command.appearanceId) return false;
   const characterIndex = decodeCharsetFrameIndex(graphic!.pattern ?? 0).characterIndex;
   const reconciled = reconcileFaceWithCharset(found.command.resourceId, sprite.id, characterIndex);
@@ -61,13 +61,36 @@ function repairPageFace(project: Project, page: EventPage): boolean {
 
 type FaceCommand = Extract<Command, { kind: "changeFace" }>;
 
-/** 실행 순서상 첫 비어 있지 않은 changeFace. 앞쪽 내레이션 초기화(resourceId "")는 건너뛴다. */
-function firstFace(commands: Command[]): { readonly list: Command[]; readonly index: number; readonly command: FaceCommand } | undefined {
+function nextTextSpeakerInList(commands: readonly Command[], startIndex: number): string | undefined {
+  for (let i = startIndex + 1; i < commands.length; i += 1) {
+    const command = commands[i]!;
+    if (command.kind === "changeFace") return undefined;
+    if (command.kind === "text") return command.speaker?.trim() || undefined;
+  }
+  return undefined;
+}
+
+/** 실행 순서상 첫 비어 있지 않은 changeFace. 앞쪽 내레이션 초기화(resourceId "") 뒤에는 이 이벤트 화자의 대사 얼굴만 고친다. */
+function firstFace(
+  commands: Command[],
+  eventName: string,
+  state: { seenReset: boolean } = { seenReset: false },
+): { readonly list: Command[]; readonly index: number; readonly command: FaceCommand } | undefined {
   for (let index = 0; index < commands.length; index += 1) {
     const command = commands[index]!;
-    if (command.kind === "changeFace" && (command.resourceId || command.appearanceId)) return { list: commands, index, command };
+    if (command.kind === "changeFace") {
+      if (!command.resourceId && !command.appearanceId) {
+        state.seenReset = true;
+        continue;
+      }
+      if (state.seenReset && eventName) {
+        const speaker = nextTextSpeakerInList(commands, index);
+        if (speaker && speaker !== eventName) continue;
+      }
+      return { list: commands, index, command };
+    }
     for (const branch of nestedCommandLists(command)) {
-      const nested = firstFace(branch as Command[]);
+      const nested = firstFace(branch as Command[], eventName, state);
       if (nested) return nested;
     }
   }

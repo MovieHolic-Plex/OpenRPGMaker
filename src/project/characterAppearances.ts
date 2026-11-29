@@ -1,5 +1,5 @@
 import { charsetFrameIndex, decodeCharsetFrameIndex } from "@/assets/easyrpgRtp";
-import { reviewedFaceIdForCharset } from "@/assets/reviewedCharsetFaces";
+import { reconcileFaceWithCharset, reviewedFaceIdForCharset } from "@/assets/reviewedCharsetFaces";
 import { dialogueFaceForEmotion, findSharedPortrait, sharedPortraitId } from "@/assets/sharedPortraitAssets";
 import { nestedCommandLists } from "./authoredCommandIndex";
 import type { ActorRecord, CharacterAppearanceRecord, Command, EventPageGraphic, FaceGraphic, Project } from "./types";
@@ -97,9 +97,15 @@ export function resolveActorAppearance(project: Project, actor: ActorRecord): Ac
   if (appearance.face) {
     resolved.faceResourceId = appearance.face.resourceId;
   } else if (appearance.charset) {
-    const paired = reviewedFaceIdForCharset(appearance.charset.resourceId, appearance.charset.characterIndex);
-    if (paired) resolved.faceResourceId = paired;
-    else delete resolved.faceResourceId;
+    if (actor.faceResourceId) {
+      const checked = reconcileFaceWithCharset(actor.faceResourceId, appearance.charset.resourceId, appearance.charset.characterIndex);
+      if (checked.faceResourceId) resolved.faceResourceId = checked.faceResourceId;
+      else delete resolved.faceResourceId;
+    } else {
+      const paired = reviewedFaceIdForCharset(appearance.charset.resourceId, appearance.charset.characterIndex);
+      if (paired) resolved.faceResourceId = paired;
+      else delete resolved.faceResourceId;
+    }
   }
   return resolved;
 }

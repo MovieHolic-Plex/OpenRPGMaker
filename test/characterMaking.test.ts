@@ -4,11 +4,12 @@ import { createBlankProject } from "@/project/defaults";
 import type { Command, Project } from "@/project/types";
 import type { CinematicStillResult } from "@/editor/openingImageGeneration";
 import type { ToolContext } from "@/editor/tools/types";
-import { facelessFitCharacters, facelessNewAppearances, makeCharacters, misfitCharacters, drawFaces } from "../scripts/lib/piCharacterMaking";
+import { facelessFitCharacters, facelessNewAppearances, makeCharacters, misfitCharacters, drawFaces, pointFacesAtAppearance } from "../scripts/lib/piCharacterMaking";
 import { reconcileFaceWithCharset, reviewedCharsetFaceRow } from "@/assets/reviewedCharsetFaces";
 import { reconcileSharedFaceWithCharset } from "@/project/sharedCharacterFaceResolver";
 import { queryNpcGraphics, resolveNpcGraphic, unmatchedNpcGraphicTerms, withNpcGraphicCatalogFilter } from "@/assets/charsetQuery";
-import { chipFitsRole, charsetEntryOf } from "@/ai/characterFit";
+import { characterRoleOf, chipFitsRole, charsetEntryOf } from "@/ai/characterFit";
+import { compileSimplePage } from "@/editor/tools/eventCompile";
 import { resolveActorAppearance } from "@/project/characterAppearances";
 import { repairFaceMatches } from "@/project/faceMatchRepair";
 import { pointPairedFacesAtAppearance } from "@/editor/characterAppearanceGeneration";
@@ -216,16 +217,22 @@ describe("characterMaking", () => {
       expect(unmatchedNpcGraphicTerms("약초상 여자", charsetEntryOf("tex_easyrpg_charset_people1", 3)!)).toEqual(["약초상"]);
       expect(withNpcGraphicCatalogFilter((e) => e.textureKey.startsWith("tex_easyrpg_charset_"), () => resolveNpcGraphic("약초상 여자"))).toBeNull();
       expect(chipFitsRole(charsetEntryOf("tex_oprn_charset_fantasy_people2", 2), "약초상 다라").fits).toBe(false);
+      expect(characterRoleOf("어린이 마법사", "어린이 마법사")?.child).toBe(true);
     });
 
-    it("resolveActorAppearance 와 repairFaceMatches 가 옛 얼굴·선행 내레이션 뒤 불일치 얼굴을 정리한다", () => {
+    it("resolveActorAppearance·repairFaceMatches·placeSpeakerFace·pointFacesAtAppearance 가 외형·다른 화자 경계를 지킨다", () => {
       const project = createBlankProject();
       project.database.characterAppearances = [
         { id: "app_fp", name: "영웅", description: "", charset: { resourceId: "tex_oprn_charset_fantasy_people1", characterIndex: 0 } },
+        { id: "app_old", name: "노인", description: "", charset: { resourceId: "tex_easyrpg_charset_people1", characterIndex: 6 } },
       ];
       project.database.actors[0]!.appearanceId = "app_fp";
       project.database.actors[0]!.faceResourceId = "easyrpg-faceset-actor1-00";
       expect(resolveActorAppearance(project, project.database.actors[0]!).faceResourceId).toBeUndefined();
+      // 같은 인물의 공용 흉상 파생은 유지한다.
+      project.database.actors[0]!.appearanceId = "app_old";
+      project.database.actors[0]!.faceResourceId = "shared-people1-old-man-expressions-bust-base";
+      expect(resolveActorAppearance(project, project.database.actors[0]!).faceResourceId).toBe("shared-people1-old-man-expressions-bust-base");
 
       const map = project.maps[project.startMapId]!;
       map.events.push({
@@ -244,13 +251,38 @@ describe("characterMaking", () => {
           commands: [
             { kind: "changeFace", resourceId: "", position: "left", flipHorizontally: false },
             { kind: "text", body: "바람이 분다." },
+            { kind: "changeFace", resourceId: "easyrpg-faceset-people1-00", position: "left", flipHorizontally: false },
+            { kind: "text", speaker: "다른NPC", body: "안녕." },
             { kind: "changeFace", resourceId: "easyrpg-faceset-monster-00", position: "left", flipHorizontally: false },
-            { kind: "text", speaker: "노인", body: "안녕." },
+            { kind: "text", speaker: "노인", body: "어서 오게." },
           ],
         }],
       });
       const fixed = repairFaceMatches(project);
       expect(fixed.eventFaces).toBeGreaterThanOrEqual(1);
+      const ev = map.events.find((e) => e.id === "ev_narration_mismatch")!;
+      expect((ev.pages[0]!.commands[2] as Extract<Command, { kind: "changeFace" }>).resourceId).toBe("easyrpg-faceset-people1-00");
+      expect((ev.pages[0]!.commands[4] as Extract<Command, { kind: "changeFace" }>).resourceId).not.toBe("easyrpg-faceset-monster-00");
+
+      // pointFacesAtAppearance 도 다른 화자의 초상은 건드리지 않는다.
+      pointFacesAtAppearance(project, project.startMapId, "ev_narration_mismatch", "app_old");
+      expect((ev.pages[0]!.commands[2] as Extract<Command, { kind: "changeFace" }>).appearanceId).toBeUndefined();
+      expect((ev.pages[0]!.commands[4] as Extract<Command, { kind: "changeFace" }>).appearanceId).toBe("app_old");
+
+      // compileSimplePage 는 appearanceId 기반 changeFace 를 삽입하고 내레이션에서는 appearanceId 를 비운다.
+      const compiled = compileSimplePage("p_app", "다라", {
+        commands: [
+          { kind: "text", speaker: "다라", body: "안녕" },
+          { kind: "text", body: "내레이션" },
+          { kind: "text", speaker: "다라", body: "다시 안녕" },
+        ],
+      }, { appearanceId: "app_old", sprite: { type: "bundled", id: "tex_easyrpg_charset_people1" }, pattern: 0, direction: "down", transparent: false });
+      const faceCmds = compiled.commands.filter((c): c is Extract<Command, { kind: "changeFace" }> => c.kind === "changeFace");
+      expect(faceCmds).toHaveLength(3);
+      expect(faceCmds[0]!.appearanceId).toBe("app_old");
+      expect(faceCmds[1]!.appearanceId).toBeUndefined();
+      expect(faceCmds[1]!.resourceId).toBe("");
+      expect(faceCmds[2]!.appearanceId).toBe("app_old");
     });
   });
 });

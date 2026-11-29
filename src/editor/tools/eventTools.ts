@@ -205,8 +205,23 @@ function resolvePlaceNpcFaceArg(
 }
 const LOW_LEVEL_TOOL_DESCRIPTION_PREFIX = "먼저 위 고수준 툴이 목적에 맞는지 확인하라(트랩=place_trap, 퍼즐=compile_puzzle, 컷신=script_cutscene 등). 이 툴은 커스텀 로직 전용.";
 
-/** Change this NPC's first portrait while retaining authored dialogue, conditions, and quest branches. */
-function updateNpcPagePortrait(project: Project, page: EventPage, template: Extract<Command, { kind: "changeFace" }> | undefined, warnings: string[]): void {
+function nextPageTextSpeaker(commands: readonly Command[], startIndex: number): string | undefined {
+  for (let i = startIndex + 1; i < commands.length; i += 1) {
+    const command = commands[i]!;
+    if (command.kind === "changeFace") return undefined;
+    if (command.kind === "text") return command.speaker?.trim() || undefined;
+  }
+  return undefined;
+}
+
+/** Change this NPC's portrait commands while retaining authored dialogue, narration resets, other speakers, conditions, and quest branches. */
+function updateNpcPagePortrait(
+  project: Project,
+  page: EventPage,
+  template: Extract<Command, { kind: "changeFace" }> | undefined,
+  warnings: string[],
+  speakerName?: string,
+): void {
   const hasDialogue = (commands: readonly Command[]): boolean => commands.some(command =>
     DIALOGUE_COMMAND_KINDS.has(command.kind) || nestedCommandLists(command).some(hasDialogue));
   if (!hasDialogue(page.commands)) return;
@@ -217,18 +232,32 @@ function updateNpcPagePortrait(project: Project, page: EventPage, template: Extr
     if (checked.warning) warnings.push(checked.warning);
     face = checked.faceResourceId ? { ...face, resourceId: checked.faceResourceId } : undefined;
   }
-  const replaceFirst = (commands: Command[]): boolean => {
+  const owner = speakerName?.trim();
+  let replaced = 0;
+  const reconcileAll = (commands: Command[]): void => {
     for (let i = 0; i < commands.length; i += 1) {
       const command = commands[i]!;
       if (command.kind === "changeFace") {
-        commands.splice(i, 1, ...(face ? [face] : []));
-        return true;
+        // 빈 내레이션 초기화(resourceId "" & appearanceId 없음)와 다른 화자 초상은 보존한다.
+        if (!command.resourceId && !command.appearanceId) continue;
+        if (owner) {
+          const nextSpeaker = nextPageTextSpeaker(commands, i);
+          if (nextSpeaker && nextSpeaker !== owner) continue;
+        }
+        if (face) {
+          commands[i] = { ...face };
+        } else {
+          commands.splice(i, 1);
+          i -= 1;
+        }
+        replaced += 1;
+        continue;
       }
-      for (const branch of nestedCommandLists(command)) if (replaceFirst(branch as Command[])) return true;
+      for (const branch of nestedCommandLists(command)) reconcileAll(branch as Command[]);
     }
-    return false;
   };
-  if (!replaceFirst(page.commands) && face) page.commands.unshift(face);
+  reconcileAll(page.commands);
+  if (replaced === 0 && face) page.commands.unshift(face);
 }
 const UPSERT_EVENT_NPC_HINT = "NPC 배치가 목적이면 place_npc {mapId,x,y,name,pages}를 사용하세요.";
 const PLACE_NPC_OBJECT_GIMMICK_HINT = "보물상자·보관 상자·세이브포인트 등 오브젝트 기믹은 place_chest/place_storage_chest/place_savepoint를 사용하세요 — place_npc로 흉내내지 마세요.";
@@ -2019,7 +2048,7 @@ const makeVillager: ToolDefinition = {
                 const face = sharedFaceFromEventGraphic(graphic);
                 return face ? { kind: "changeFace" as const, ...face } : undefined;
               })();
-            updateNpcPagePortrait(draft, page, paired, warnings);
+            updateNpcPagePortrait(draft, page, paired, warnings, event.name || name);
           }
         }
       }
@@ -2027,7 +2056,7 @@ const makeVillager: ToolDefinition = {
         const requestedFace = resolvePlaceNpcFaceArg(args.face);
         if (requestedFace === undefined) throw new ToolError("face에는 resourceId 또는 검토된 textureKey/characterIndex가 필요합니다.", { code: "invalid-args" });
         const template = requestedFace ? { kind: "changeFace" as const, ...requestedFace } : undefined;
-        for (const page of event.pages ?? []) updateNpcPagePortrait(draft, page, template, warnings);
+        for (const page of event.pages ?? []) updateNpcPagePortrait(draft, page, template, warnings, event.name || name);
         warnings.push("초상 갱신 → 기존 대사·조건·퀘스트 분기 유지");
       }
       if (shopStock) setShopStockOnEvent(event, shopStock);

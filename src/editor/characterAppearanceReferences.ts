@@ -18,7 +18,12 @@ export const readAppearanceReference: AppearanceReferenceReader = async (url, cr
   let image: HTMLImageElement;
   if (crop) {
     // RTP 걷기 칩은 왼쪽 위 픽셀(청록 등)이 투명 키다 — 키아웃하지 않으면 청록 배경 상자가 참조 그림으로 들어간다.
-    image = await loadKeyedCharsetImage(url).catch(() => loadRawImage(url, bounded));
+    try {
+      image = await awaitWithSignal(loadKeyedCharsetImage(url), bounded);
+    } catch {
+      bounded.throwIfAborted();
+      image = await loadRawImage(url, bounded);
+    }
   } else {
     image = await loadRawImage(url, bounded);
   }
@@ -40,7 +45,20 @@ export const readAppearanceReference: AppearanceReferenceReader = async (url, cr
   return canvas.toDataURL("image/png");
 };
 
+function awaitWithSignal<T>(promise: Promise<T>, signal: AbortSignal): Promise<T> {
+  if (signal.aborted) return Promise.reject(signal.reason);
+  return new Promise<T>((resolve, reject) => {
+    const onAbort = () => reject(signal.reason);
+    signal.addEventListener("abort", onAbort, { once: true });
+    promise.then(
+      (value) => { signal.removeEventListener("abort", onAbort); resolve(value); },
+      (error) => { signal.removeEventListener("abort", onAbort); reject(error); },
+    );
+  });
+}
+
 function loadRawImage(url: string, bounded: AbortSignal): Promise<HTMLImageElement> {
+  if (bounded.aborted) return Promise.reject(bounded.reason);
   const image = new Image();
   image.crossOrigin = "anonymous";
   return new Promise<HTMLImageElement>((resolve, reject) => {

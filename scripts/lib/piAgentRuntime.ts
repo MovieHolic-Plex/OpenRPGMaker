@@ -1585,18 +1585,22 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
             const role = characterRoleOf(`${name} ${want.description}`, `${name} ${want.description}`);
             if (role) want.description = `${want.description} — ${characterBrief(name, role)}`.slice(0, 600);
             let started: { ok: boolean; note: string };
+            const eventArgs = Array.isArray((params as { events?: unknown })?.events) ? (params as { events: { mapId?: unknown; eventId?: unknown }[] }).events : [];
             try {
               if (!renderToEditor) throw new Error('편집기 연결이 없다');
               await renderToEditor(ctx.project, 'generate_walk_chip', { appearanceId: want.appearanceId, description: want.description, name }, signal ?? options.signal);
               walkChipStarts += 1;
               startedWalkChipAppearanceIds.add(want.appearanceId);
+              failedWalkChipAppearanceIds.delete(want.appearanceId);
+              for (const ref of eventArgs) {
+                if (typeof ref?.mapId === 'string' && typeof ref?.eventId === 'string') failedWalkChipEventKeys.delete(`${ref.mapId}/${ref.eventId}`);
+              }
               // 실행 끝 얼굴 그리기(facelessNewAppearances)가 걷기 칩과 같은 보강 설명을 보도록 외형 설명도 맞춘다.
               if (appRecord) appRecord.description = want.description;
               started = { ok: true, note: `편집기 공방 작업 줄에서 걷기 칩을 만들기 시작했다(보통 5~12분). 다 되면 외형 칩이 저절로 바뀌고 이은 배우·이벤트도 함께 바뀐다 — 기다리지 말고 다음 작업을 계속한다.` };
             } catch (error) {
               ctx.project = beforeWalkChipLink;
               failedWalkChipAppearanceIds.add(want.appearanceId);
-              const eventArgs = Array.isArray((params as { events?: unknown })?.events) ? (params as { events: { mapId?: unknown; eventId?: unknown }[] }).events : [];
               for (const ref of eventArgs) {
                 if (typeof ref?.mapId === 'string' && typeof ref?.eventId === 'string') failedWalkChipEventKeys.add(`${ref.mapId}/${ref.eventId}`);
               }
@@ -1605,6 +1609,9 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
             const execution = started.ok
               ? { ...linked, ok: true, summary: `${linked?.summary ?? ''} ${started.note}`.trim(), data: { ...want, status: 'generating' as const } }
               : { ok: false, summary: started.note, data: { status: 'failed' as const, error: started.note } };
+            if (!started.ok) {
+              pendingSummaries.set(id, { ok: false, summary: trimText(started.note, 400), result: activityPayload(execution) });
+            }
             emit({ type: 'execution_status', name: 'walkchip.started', ok: started.ok, summary: started.note, data: { toolCallId: id, ...(started.ok ? { appearanceId: want.appearanceId } : {}) } });
             result = { content: [{ type: 'text', text: JSON.stringify(execution) }], details: execution };
           }

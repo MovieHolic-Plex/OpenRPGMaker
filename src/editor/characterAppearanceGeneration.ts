@@ -83,14 +83,20 @@ export async function generateAppearancePortraitStill(
   try {
     options.signal?.throwIfAborted();
     let referenceImages: readonly ImageReference[] | undefined;
-    if (target.charset && options.project) {
+    if (target.charset) {
+      if (!options.project) {
+        return { ok: false, code: "image-generation-failed", summary: `「${target.name}」 걷기 칩 참조를 읽을 프로젝트가 없어 얼굴을 그리지 않았습니다.` };
+      }
       const refSignal = options.signal ?? new AbortController().signal;
       const refs = await (options.references ?? collectAppearanceReferences)(
         options.project,
         { id: "appearance-portrait-ref", name: target.name, description: target.description, charset: target.charset },
         refSignal,
-      ).catch(() => undefined);
-      if (refs?.length) referenceImages = refs;
+      );
+      if (!refs.length) {
+        return { ok: false, code: "image-generation-failed", summary: `「${target.name}」 걷기 칩 참조 그림을 읽지 못해 얼굴을 그리지 않았습니다.` };
+      }
+      referenceImages = refs;
     }
     options.signal?.throwIfAborted();
     const image = await (options.generateImage ?? generateAiImage)({

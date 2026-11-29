@@ -1,5 +1,4 @@
 import { findCharsetAsset } from "@/assets/charsetCatalog";
-import { AUTHORABLE_FACESET_FACE_ASSETS } from "@/assets/facesetFaceAssets";
 import { findSharedPortrait, sharedExpressionSetIdOf } from "@/assets/sharedPortraitAssets";
 import reviewedCatalog from "@/assets/sharedCharacterGraphics.json" with { type: "json" };
 
@@ -30,7 +29,6 @@ const ROWS = new Map<string, ReviewedCharsetFace>(
 );
 /** 대응표가 얼굴로 쓰는 id 집합 — 저장본 교정이 "번들 얼굴인가" 를 판정할 때 쓴다. */
 const REVIEWED_FACE_IDS = new Set((reviewedCatalog.faces as readonly { resourceId: string }[]).map((face) => face.resourceId));
-const AUTHORABLE_FACE_IDS = new Set(AUTHORABLE_FACESET_FACE_ASSETS.map((face) => face.id));
 
 /** 리소스 id 표기(easyrpg-charset-actor2)와 텍스처 키(tex_easyrpg_charset_actor2) 모두 받는다. */
 export function canonicalCharsetTextureKey(idOrTextureKey: string): string {
@@ -57,10 +55,9 @@ export function reviewedFaceIdForCharset(idOrTextureKey: string, characterIndex 
   return row?.status === "mapped" ? row.faceResourceId : undefined;
 }
 
-/** 번들 대응표·공용 초상·공용 표정 세트가 다루는 얼굴 id 인가(업로드·생성 얼굴은 false). */
+/** 번들 대응표·공용 흉상/전신 초상이 다루는 얼굴 id 인가(대응표 밖 생성 표정 세트·업로드·생성 얼굴은 false). */
 export function isReviewedBundledFaceId(resourceId: string): boolean {
   return REVIEWED_FACE_IDS.has(resourceId)
-    || AUTHORABLE_FACE_IDS.has(resourceId)
     || findSharedPortrait(resourceId) !== undefined
     || resourceId.startsWith("generated-face-");
 }

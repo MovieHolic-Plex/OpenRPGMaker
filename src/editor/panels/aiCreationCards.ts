@@ -180,20 +180,24 @@ function baseCreationCardModel(project: Project, item: ChangeItem): CreationCard
 
 /** 이 이벤트·배우의 외형이 공방에서 걷기 칩을 그리는 중인가 — 작업 줄 상태로 본다. */
 export function eventAppearanceId(project: Project, item: ChangeItem): string | undefined {
-  if (item.kind === "event") return eventOf(project, item)?.pages?.find((page) => page.graphic?.appearanceId)?.graphic.appearanceId;
+  if (item.kind === "event") {
+    const event = eventOf(project, item);
+    if (!event) return undefined;
+    return eventCharsetGraphic(event)?.appearanceId ?? event.pages?.find((page) => page.graphic?.appearanceId)?.graphic.appearanceId;
+  }
   if (item.kind === "actor") return recordOf<ActorRecord>(project, "actors", item.id)?.appearanceId;
   return undefined;
 }
 
 export function eventCharsetGraphic(event: GameEvent): EventPageGraphic | undefined {
   const pages = event.pages ?? [];
-  return pages.find((page) => page.graphic?.sprite?.id && !page.graphic.transparent)?.graphic
-    ?? pages.find((page) => page.graphic?.sprite?.id)?.graphic;
+  return pages.find((page) => !page.graphic?.transparent && (page.graphic?.sprite?.id || page.graphic?.appearanceId))?.graphic
+    ?? pages.find((page) => page.graphic?.sprite?.id || page.graphic?.appearanceId)?.graphic;
 }
 
 /** 이벤트의 실제 걷기 칩(외형 appearanceId 포함)과 칸 번호. */
 export function resolvedEventCharset(project: Project, event: GameEvent): { readonly resourceId: string; readonly characterIndex: number } | null {
-  const raw = eventCharsetGraphic(event) ?? event.pages?.find((page) => page.graphic?.appearanceId && !page.graphic.transparent)?.graphic;
+  const raw = eventCharsetGraphic(event);
   if (!raw) return null;
   const graphic = resolveEventAppearanceGraphic(project, raw);
   if (!graphic.sprite?.id) return null;
@@ -242,7 +246,7 @@ function cardArt(project: Project, model: CreationCardModel, chipStatus: Appeara
   }
   if (item.kind === "event") {
     const event = eventOf(project, item);
-    const raw = event ? eventCharsetGraphic(event) ?? event.pages?.find((page) => page.graphic?.appearanceId)?.graphic : undefined;
+    const raw = event ? eventCharsetGraphic(event) : undefined;
     const graphic = raw ? resolveEventAppearanceGraphic(project, raw) : undefined;
     const faceId = getCharacterAppearance(project, raw?.appearanceId)?.face?.resourceId;
     const faceUrl = faceId ? resolveAssetResourceUrl(faceId, { project }) : undefined;

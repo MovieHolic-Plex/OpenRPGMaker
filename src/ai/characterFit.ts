@@ -36,7 +36,7 @@ const ROLE_RULES: readonly RoleRule[] = [
 ];
 
 const ELDER = /할아버지|할머니|노인|노파|영감|은퇴|늙은|백발|old man|old woman|elder|retired|grandpa|grandma/iu;
-const CHILD = /소녀|소년|아이|꼬마|girl|boy|kid|child/iu;
+const CHILD = /소녀|소년|아이|어린이|꼬마|girl|boy|kid|child/iu;
 const FEMALE = /소녀|할머니|노파|아주머니|아줌마|여자|여성|아가씨|부인|마녀|수녀|girl|woman|lady|witch|nun/iu;
 const MALE = /소년|할아버지|영감|아저씨|남자|남성|신부|boy|old man|grandpa|\bman\b/iu;
 

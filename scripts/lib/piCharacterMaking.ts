@@ -102,14 +102,27 @@ export interface MakeCharactersDeps {
   readonly deadline?: number;
 }
 
+function nextTextSpeaker(list: readonly Command[], startIndex: number): string | undefined {
+  for (let i = startIndex + 1; i < list.length; i += 1) {
+    const command = list[i]!;
+    if (command.kind === 'changeFace') return undefined;
+    if (command.kind === 'text') return command.speaker?.trim() || undefined;
+  }
+  return undefined;
+}
+
 export function pointFacesAtAppearance(project: Project, mapId: string, eventId: string, appearanceId: string): number {
   const event = project.maps[mapId]?.events.find(entry => entry.id === eventId);
+  const appearanceName = project.database.characterAppearances?.find(entry => entry.id === appearanceId)?.name?.trim();
+  const selfNames = new Set([event?.name?.trim(), appearanceName].filter((name): name is string => Boolean(name)));
   let changed = 0;
   const walk = (list: Command[]): void => {
     for (let i = 0; i < list.length; i += 1) {
       const command = list[i]!;
       for (const nested of nestedCommandLists(command)) walk(nested as Command[]);
       if (command.kind !== 'changeFace' || command.appearanceId || !command.resourceId) continue;
+      const speaker = nextTextSpeaker(list, i);
+      if (speaker && selfNames.size > 0 && !selfNames.has(speaker)) continue;
       list[i] = { ...command, appearanceId, resourceId: '' };
       changed += 1;
     }
