@@ -38,6 +38,13 @@ const DEMO_CACHE_IGNORED_PREFIXES = Object.freeze([
   "src/project/types/",
 ]);
 
+/** `src/project/types/` 아래지만 런타임 상수·함수를 내보내 직렬화/데모 굽기에 직접 영향을 주는 파일. */
+const DEMO_CACHE_RUNTIME_TYPE_FILES = new Set([
+  "src/project/types/base.ts",
+  "src/project/types/events.ts",
+  "src/project/types/conceptBundle.ts",
+]);
+
 /** `OPRN_BAKE_DEMOS_CACHE_SCOPE=flagship` 일 때 데모 산출물을 실제로 바꾸는 핵심 경로만 추적한다. */
 const DEMO_CACHE_FLAGSHIP_PREFIXES = Object.freeze([
   "src/project/flagship/",
@@ -54,6 +61,37 @@ const DEMO_CACHE_FLAGSHIP_EXACT = new Set([
   "assets/bgm-release-v1.json",
 ]);
 
+/** PR ci-fast 조건부 bake:demos 가드가 추가로 감시하는 번들 타일셋 JSON·에디터 데모 빌더·실행 가능한 src/project 코어 모듈. */
+const PR_DEMO_BAKE_ASSET_PATTERN = /^src\/assets\/[^/]+(?:Tileset|Sheet|Looks|Spec)\.json$/u;
+const PR_DEMO_BAKE_EXTRA_PREFIXES = Object.freeze([
+  "src/editor/tools/",
+]);
+const PR_DEMO_BAKE_EXTRA_EXACT = new Set([
+  "src/editor/lootFeedback.ts",
+]);
+
+/**
+ * PR 변경 파일 목록을 보고 ci-fast 단계에서 대표 데모 굽기(`bake:demos --no-bgm`)를 돌려야 하는지 판정한다.
+ * 타일셋·데모·에디터 빌더 도구·실행 가능한 src/project 코어와 무관한 일반 UI/문서/타입 전용 PR 은 0초 건너뛴다.
+ */
+export function shouldRunPrDemoBake(changedFiles = []) {
+  const matchedFiles = [];
+  for (const raw of changedFiles ?? []) {
+    const normalized = String(raw ?? "").replace(/\\/g, "/").replace(/^\.\//, "").trim();
+    if (!normalized) continue;
+    if (
+      isDemoCacheInputRelevant(normalized, "flagship")
+      || (normalized.startsWith("src/project/") && isDemoCacheInputRelevant(normalized, "graph"))
+      || PR_DEMO_BAKE_ASSET_PATTERN.test(normalized)
+      || PR_DEMO_BAKE_EXTRA_PREFIXES.some((prefix) => normalized.startsWith(prefix))
+      || PR_DEMO_BAKE_EXTRA_EXACT.has(normalized)
+    ) {
+      matchedFiles.push(normalized);
+    }
+  }
+  return { run: matchedFiles.length > 0, matchedFiles };
+}
+
 export function resolveDemoCacheScope(raw = process.env.OPRN_BAKE_DEMOS_CACHE_SCOPE) {
   return String(raw ?? "").trim().toLowerCase() === "flagship" ? "flagship" : "graph";
 }
@@ -67,8 +105,10 @@ export function resolveDemoCacheScope(raw = process.env.OPRN_BAKE_DEMOS_CACHE_SC
 export function isDemoCacheInputRelevant(relPath, scope = "graph") {
   const normalized = String(relPath ?? "").replace(/\\/g, "/").replace(/^\.\//, "");
   if (!normalized) return false;
-  if (DEMO_CACHE_IGNORED_PREFIXES.some((prefix) => normalized.startsWith(prefix))) return false;
+  const isRuntimeTypeFile = DEMO_CACHE_RUNTIME_TYPE_FILES.has(normalized);
+  if (!isRuntimeTypeFile && DEMO_CACHE_IGNORED_PREFIXES.some((prefix) => normalized.startsWith(prefix))) return false;
   if (scope !== "flagship") return true;
+  if (isRuntimeTypeFile) return true;
   if (DEMO_CACHE_FLAGSHIP_EXACT.has(normalized)) return true;
   return DEMO_CACHE_FLAGSHIP_PREFIXES.some((prefix) => normalized.startsWith(prefix));
 }

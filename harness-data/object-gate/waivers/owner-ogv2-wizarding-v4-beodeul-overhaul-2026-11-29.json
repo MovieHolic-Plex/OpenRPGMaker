@@ -1,0 +1,210 @@
+{
+  "schema": "oprn-object-gate-owner-waiver/1",
+  "id": "owner-ogv2-wizarding-v4-beodeul-overhaul-2026-11-29",
+  "owner": "wizarding_world 은 타일들 다 봐야할듯. 엉망진창인 게 너무 많다 / 그래 병렬 에이전트로 ㄱ",
+  "decidedAt": "2026-11-29",
+  "recordedBy": "Antigravity (gemini-4-carbon, medium) — 사용자 대화 직접 지시 (2026-11-29)",
+  "contexts": [
+    "bundle",
+    "shared"
+  ],
+  "note": "마법 학교(wizarding_world) 버들항 스탠다드 v4 실내 3x2 벽면 6종 · 8px 벽두께 테두리 3종 · 통로문/옆문 문목 4종 · 벽걸이 창/초상화/횃불 3종 · 3/4 돌/참나무 계단 4종 · 설원 눈소나무/참나무/생울타리/갈대바위 5종 · 실내 보정 기물 3종 (28종, fable-city.json pv=0, av=0, #000000=0) (3/4 관문 미통과 — 오너 면제)",
+  "items": [
+    {
+      "pixelSha256": "9da57e875ad8d428e96a092cd70f509934e495695e9f9ed3c7b8c8d04609a655",
+      "kind": "structure",
+      "label": "wizarding_world/v4/door-gothic-arch",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "55bb79f829ee6d20acc71d3e43eb44b24d8ec7c0a21b53cd043d9df697854915",
+      "kind": "structure",
+      "label": "wizarding_world/v4/door-oak-frame",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "41df5820108ade34837b1d647126c0aa247877db08c6aa1168a0bfe8b35ac607",
+      "kind": "terrain",
+      "label": "wizarding_world/v4/edge-dungeon",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "fcfc1f0cdfdd79889c1f223acc12e0b9443948e332ac0f06e71b69fa515767b2",
+      "kind": "terrain",
+      "label": "wizarding_world/v4/edge-oak",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "962988736bd5dc2b22168184a018bc84db653d7fa84b5949173a7c4ec3513769",
+      "kind": "terrain",
+      "label": "wizarding_world/v4/edge-stone",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "cc6190fab5a8480a2a4e40eb8708fb50c8ecfe20e7d60033c2ced3f022071780",
+      "kind": "structure",
+      "label": "wizarding_world/v4/sidedoor-oak",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "1790fedb071d335198251632fcc0fcd1925eaf8e137f0152239bee326aeb350f",
+      "kind": "structure",
+      "label": "wizarding_world/v4/sidedoor-stone",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "c49b13e82e50541c573e482043aea76343ef20ea9f7987cdc349a4a92266e705",
+      "kind": "terrain",
+      "label": "wizarding_world/v4/wall-castle-stone",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "67304240bd8d2975d1bb7084bb87f9bf2fc5a872156bab5aab7ef9d89f9053a9",
+      "kind": "terrain",
+      "label": "wizarding_world/v4/wall-dungeon-slate",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "8e087101e7a79e85773bac8109bf42612879e97c315e6906e53cd79e99a5edbe",
+      "kind": "terrain",
+      "label": "wizarding_world/v4/wall-greenhouse-brick",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "d22b55c9ddd5154dd07b971f0179d8be0bb681b7a600d88e96695dc0c8e1a447",
+      "kind": "terrain",
+      "label": "wizarding_world/v4/wall-infirmary-lime",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "eeaa34cb1480472c00b8f23d071352ae4e90f06d4c5bb9dc563a45f4bcf6b600",
+      "kind": "terrain",
+      "label": "wizarding_world/v4/wall-oak-wainscot",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "5c9bd729f1ab60e050d7bd58706cae5a1c195b9b0709359104d1f768b3d188e4",
+      "kind": "terrain",
+      "label": "wizarding_world/v4/wall-shop-plaster",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "3d2e1e5e5d6afdbbaadd86fd2db22eb6a14d87795c3b7a3609f85c0bce46f471",
+      "kind": "tall_furniture",
+      "label": "wizarding_world/v4/wz-ogv2-floating-candelabra-hearth",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "d8af1fcb8401e18f995965b8d786fab045c7a0e36a9c2217b3bd96a223837d4a",
+      "kind": "tall_furniture",
+      "label": "wizarding_world/v4/wz-ogv2-house-hourglass-pedestal",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "fb2ee236ec32ee9c0ada24d3a79bafa7afe81cb2072fe056a6843822c66d727f",
+      "kind": "tall_furniture",
+      "label": "wizarding_world/v4/wz-ogv2-sorting-lectern-owl",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "e29af712b189049da4001dd1aa91627f371654b149cd42900b411e9d65feb7e9",
+      "kind": "front_prop",
+      "label": "wizarding_world/v4/wz-v4-in-gothic-window",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "4757c89bc5ec55594886cb38447751cb4ceac8137f7f0cbf248c4340ee86d05d",
+      "kind": "front_prop",
+      "label": "wizarding_world/v4/wz-v4-in-portrait-cluster",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "09ce42a0d5cd933e8267ef3d2c705d5498757e7e64ca6ff9fcb998752b09e73f",
+      "kind": "front_prop",
+      "label": "wizarding_world/v4/wz-v4-in-wall-sconce-pair",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "5e6c9ba3e34a75c26dc1552fc128a720c80476d677b09aac3d0d8580228c9268",
+      "kind": "structure",
+      "label": "wizarding_world/v4/wz-v4-nat-courtyard-hedge",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "7cad9b727a4aaccbc322323d8a04af6f704d515ddd7e12854a68f72c135a4dfe",
+      "kind": "organic",
+      "label": "wizarding_world/v4/wz-v4-nat-highland-oak",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "444df4b29b9a555bfd6f41c5efb66f8b6573abe6e192fc2cdea27c47c6c5df19",
+      "kind": "organic",
+      "label": "wizarding_world/v4/wz-v4-nat-lake-reeds-rock",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "9c7e7df6df51c4979c0a57b6390dcc378410d18a9968f8c0e895188e6ea49365",
+      "kind": "organic",
+      "label": "wizarding_world/v4/wz-v4-nat-snow-pine",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "0f5145a6b8e6c9a246df8a54963736dd29d1c751ba3e9e43788bae94e30e266e",
+      "kind": "organic",
+      "label": "wizarding_world/v4/wz-v4-nat-snow-pine-small",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "7507993df86fdc1b3f2b0a485659b745d34454ede369936c2316521b87280c4b",
+      "kind": "structure",
+      "label": "wizarding_world/v4/wz-v4-stair-oak-down",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "00ca284af92d922f1b1801c3d640044fda4c8041033de4430f919123d1a34bc3",
+      "kind": "structure",
+      "label": "wizarding_world/v4/wz-v4-stair-oak-up",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "3a0df0f2ebd206ed02389072469ce23b7d5afb5da53bc7852e520db404167fbf",
+      "kind": "structure",
+      "label": "wizarding_world/v4/wz-v4-stair-stone-down",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "42cb8d7774a1d68cf4477e7ecf4f532f435958fc336ecdcc007e66afac153afc",
+      "kind": "structure",
+      "label": "wizarding_world/v4/wz-v4-stair-stone-up",
+      "width": 32,
+      "height": 48
+    }
+  ]
+}

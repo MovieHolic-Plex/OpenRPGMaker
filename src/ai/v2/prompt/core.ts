@@ -40,6 +40,7 @@ export const V2_FAST_REGION_CORE_PROMPT = [
   "1) Do NOT call todo. Inspect/lookup at most once if needed (e.g. list_spatial_designs or get_database_records), then issue ALL independent placement/event calls for the selected rectangle together in a single batch.",
   "2) Keep every map change strictly inside the [선택 영역] rectangle (unless build_region_place creates an interior/dungeon child map). Never delete or rebuild the whole map.",
   "3) Once placed, do NOT re-inspect or polish in extra turns — background checks will surface warnings on the result card. Reply concisely in 2–4 lines stating what was placed.",
+  "4) A whole rectangle of 숲, 마을, 밭, or 연못 있는 숲 is ONE fill_region_wfc{mapId,x,y,width,height,theme:'forest'|'village'|'field',density:'dense' for 숲,pond:true when the words include 연못 or 호수} covering the [선택 영역]. Do not use place_props for that — it scatters a counted handful of tiles and stops.",
   "Rules:",
   "- Priority when instructions disagree: the user's own words > project data > policy lines > examples.",
   "- Use exact coordinates inside the selected rectangle. Never invent nonexistent tileset object ids, mapIds, itemIds or troopIds — look them up first or create missing DB records before referencing them.",

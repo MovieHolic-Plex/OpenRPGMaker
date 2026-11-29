@@ -269,7 +269,7 @@ function applyCrossActBonds(project: Project): void {
               fork(sw("sw_fs_iris_joined"), [
                 say("이리스", "카엘, 나뭇잎 스치는 소리… 파도 소리랑 닮았어요.\n기억은 안 나는데 이상하게 포근해요."),
                 say("카엘", "집에 돌아가기 전까지 좋은 소리 많이 들려 줄게."),
-                say("이리스", "응. 잊어버려도 괜찮게, 꼭 적어 둘게요."),
+                say("이리스", "네. 잊어버려도 괜찮게, 꼭 적어 둘게요."),
                 addVar(VAR_FS_BOND_IRIS, 1),
                 setSw(SW_FS_SHRINE_BOND),
                 narrate("이리스와 한결 가까워졌다.", { context: "system" }),

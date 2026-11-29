@@ -34,8 +34,9 @@ import { renderEventEditorDynamic } from "@/editor/panels/eventEditor/content";
 import { FORK_THEN_BRANCH_INDEX } from "@/editor/eventCommandPaths";
 import { buildSceneCards, conditionQuestion, SCENE_COMMENT_COMMAND_ID } from "@/editor/panels/eventEditor/sceneCards";
 import { resetViewLevelHintForTest, VIEW_LEVEL_HINT_QUIET_MS, viewLevelHintFor } from "@/editor/panels/eventEditor/viewLevelHint";
-import { editStepSummary, eventCommandChanges, linkedMapEvents, noteViewLevelSignal, pruneUndoneSteps, resetEventEditLineForTest, type EditStep } from "@/editor/panels/eventEditor/eventEditLine";
-import { registerAiAssistantBridge, unregisterAiAssistantBridge, type AiBridgeSendOptions } from "@/editor/aiAssistantBridge";
+import { editStepSummary, eventCommandChanges, linkedMapEvents, noteViewLevelSignal, pruneUndoneSteps, resetEventEditLineForTest, setEventAiEditExecutorForTest, type EditStep, type EventAiEditExecutionRequest } from "@/editor/panels/eventEditor/eventEditLine";
+import { resetEventAiStatusForTest } from "@/editor/eventAiStatus";
+import { registerAiAssistantBridge, unregisterAiAssistantBridge } from "@/editor/aiAssistantBridge";
 import { saveEventDraft } from "@/editor/eventDraftActions";
 import { _resetEventDraftVaultForTest } from "@/project/eventDraftVault";
 import { openFieldMonsterTemplateDialog } from "@/editor/panels/eventEditor/fieldMonsterTemplateDialog";
@@ -1475,11 +1476,12 @@ describe("panelsEventEditorSuite4", () => {
       afterEach(() => {
         unregisterAiAssistantBridge();
         resetEventEditLineForTest();
+        resetEventAiStatusForTest();
         document.body.replaceChildren();
         clearCommandInspector();
       });
 
-      it("Enter 는 지금 페이지 범위(eventCommandScope)로 보내고, 이어진 이벤트가 없으면 한 번만 부른다", async () => {
+      it("Enter 는 오른쪽 조수(bridge)를 거치지 않고 페이지 범위로 독립 실행하며, 이어진 이벤트가 없으면 한 번만 부른다", async () => {
         setEventEditorViewLevel("easy");
         const project = createBlankProject();
         const mapId = Object.keys(project.maps)[0]!;
@@ -1491,19 +1493,21 @@ describe("panelsEventEditorSuite4", () => {
         project.maps[mapId]!.events.push({ id: "ev_line", name: "오든", x: 1, y: 1, trigger: { kind: "action" }, commands: [], pages: [page] });
         store.replace(project);
         editorState.set({ currentMapId: mapId, selectedEventPageId: "p1" });
-        const calls: { text: string; options?: AiBridgeSendOptions }[] = [];
+        const bridgeSend = vi.fn();
         registerAiAssistantBridge({
-          send: async (text, options) => {
-            calls.push({ text, options });
-            const before = store.getCurrent();
-            const after = structuredClone(before);
-            (after.maps[mapId]!.events.find((event) => event.id === "ev_line")!.pages![0]!.commands[0] as { body: string }).body = "어서 와.";
-            return { ok: true, pendingProposal: { callCount: 1, summary: "", before, after }, status: { ready: true, turnBusy: false } as never, audit: [], harness: null };
-          },
-          getStatus: () => ({ ready: true, turnBusy: false }) as never,
+          send: bridgeSend as never,
+          // 오른쪽 조수가 바쁘더라도 이벤트 AI 는 막히지 않아야 한다.
+          getStatus: () => ({ ready: true, turnBusy: true }) as never,
           getAudit: () => [],
           getHarness: () => null,
           abort: () => {},
+        });
+        const calls: EventAiEditExecutionRequest[] = [];
+        setEventAiEditExecutorForTest(async (request) => {
+          calls.push(request);
+          const after = structuredClone(request.before);
+          (after.maps[mapId]!.events.find((event) => event.id === "ev_line")!.pages![0]!.commands[0] as { body: string }).body = "어서 와.";
+          return { ok: true, after };
         });
         const host = document.createElement("div");
         document.body.append(host);
@@ -1513,12 +1517,15 @@ describe("panelsEventEditorSuite4", () => {
         input.dispatchEvent(new Event("input"));
         input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
         await vi.waitFor(() => expect(store.getCurrent().maps[mapId]!.events.find((event) => event.id === "ev_line")!.pages![0]!.commands[0]).toMatchObject({ body: "어서 와." }));
+        expect(bridgeSend).not.toHaveBeenCalled();
         expect(calls).toHaveLength(1);
-        expect(calls[0]!.text).toBe("반말로");
-        expect(calls[0]!.options).toMatchObject({ deferApply: true, eventCommandScope: { mapId, eventId: "ev_line", pageId: "p1", mode: "edit" } });
+        expect(calls[0]!.mode).toBe("page");
+        expect(calls[0]!.prompt).toBe("반말로");
+        expect(calls[0]!.eventId).toBe("ev_line");
+        expect(calls[0]!.pageId).toBe("p1");
       });
 
-      it("페이지 범위가 실패로 끝나도 이어진 이벤트가 있으면 전체 길로 한 번 더 보낸다(퍼즐 손잡이)", async () => {
+      it("페이지 범위가 실패로 끝나도 이어진 이벤트가 있으면 독립 linked 경로로 한 번 더 보낸다(퍼즐 손잡이)", async () => {
         // 2026-11-25 fast-apply: 「퍼즐 정답을 2번으로」 의 범위 턴이 ok:false 로 끝나 전체 길을 타지 않고 바로 실패했다.
         setEventEditorViewLevel("easy");
         const project = createBlankProject();
@@ -1533,20 +1540,13 @@ describe("panelsEventEditorSuite4", () => {
         );
         store.replace(project);
         editorState.set({ currentMapId: mapId, selectedEventPageId: "moon_p1" });
-        const calls: { text: string; options?: AiBridgeSendOptions }[] = [];
-        registerAiAssistantBridge({
-          send: async (text, options) => {
-            calls.push({ text, options });
-            if (options?.eventCommandScope) return { ok: false, error: "명령 4개가 사라져 적용하지 않았습니다", status: { ready: true, turnBusy: false } as never, audit: [], harness: null };
-            const before = store.getCurrent();
-            const after = structuredClone(before);
-            (after.maps[mapId]!.events.find((event) => event.id === "ev_moon")!.pages![0]!.commands[0] as { body: string }).body = "달 문양, 먼저";
-            return { ok: true, pendingProposal: { callCount: 1, summary: "", before, after }, status: { ready: true, turnBusy: false } as never, audit: [], harness: null };
-          },
-          getStatus: () => ({ ready: true, turnBusy: false }) as never,
-          getAudit: () => [],
-          getHarness: () => null,
-          abort: () => {},
+        const calls: EventAiEditExecutionRequest[] = [];
+        setEventAiEditExecutorForTest(async (request) => {
+          calls.push(request);
+          if (request.mode === "page") return { ok: false, error: "명령 4개가 사라져 적용하지 않았습니다" };
+          const after = structuredClone(request.before);
+          (after.maps[mapId]!.events.find((event) => event.id === "ev_moon")!.pages![0]!.commands[0] as { body: string }).body = "달 문양, 먼저";
+          return { ok: true, after };
         });
         const host = document.createElement("div");
         document.body.append(host);
@@ -1556,8 +1556,8 @@ describe("panelsEventEditorSuite4", () => {
         input.dispatchEvent(new Event("input"));
         input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
         await vi.waitFor(() => expect(calls).toHaveLength(2));
-        expect(calls[0]!.options?.eventCommandScope).toBeDefined();
-        expect(calls[1]!.options?.eventCommandScope).toBeUndefined();
+        expect(calls[0]!.mode).toBe("page");
+        expect(calls[1]!.mode).toBe("linked");
         await vi.waitFor(() => expect(store.getCurrent().maps[mapId]!.events.find((event) => event.id === "ev_moon")!.pages![0]!.commands[0]).toMatchObject({ body: "달 문양, 먼저" }));
       });
     });

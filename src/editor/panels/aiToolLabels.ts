@@ -39,6 +39,7 @@ export const TOOL_LABELS: Readonly<Record<string, ToolLabelEntry>> = {
   paint_road: build("길 놓기", "road"),
   paint_tiles: build("타일 칠하기", "grid"),
   fill_region: build("영역 채우기", "grid"),
+  fill_region_wfc: build("영역 자동 채우기", "tree"),
   clear_region: build("영역 비우기", "grid"),
   place_props: build("소품 놓기", "box"),
   place_door: build("문 달기", "door"),

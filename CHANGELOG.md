@@ -6,6 +6,39 @@
 
 <!-- releases -->
 
+## 0.454.0 — 2026-11-29
+
+### 주요 변경
+
+- **portraits** — add fp11_1 + FantasyPeople 15-18#4 (30 chars: 48px faces, 72px busts, 144px fulls) (#5508) (`88255b7`)
+- **editor** — 이벤트 내 AI 오른쪽 조수 분리·이벤트 왼쪽 위 숫자 아이콘 통일 및 병렬 실행 (#5507) (`3f78c08`)
+
+### 기능
+
+- **portraits** — add fp11_1 + FantasyPeople 15-18#4 (30 chars: 48px faces, 72px busts, 144px fulls) (#5508) (`88255b7`)
+- **editor** — 이벤트 내 AI 오른쪽 조수 분리·이벤트 왼쪽 위 숫자 아이콘 통일 및 병렬 실행 (#5507) (`3f78c08`)
+
+## 0.453.0 — 2026-11-29
+
+### 주요 변경
+
+- **wizarding-world** — overhaul tileset, room architecture, and palettes to Beodeul standard (#5490) (`601c883`)
+- **ci,release** — PR 조건부 bake:demos 사전 차단 가드 및 실패 초안 자동 복구 디스패치 (#5501) (`c02b41a`)
+
+### 기능
+
+- **wizarding-world** — overhaul tileset, room architecture, and palettes to Beodeul standard (#5490) (`601c883`)
+- **ci,release** — PR 조건부 bake:demos 사전 차단 가드 및 실패 초안 자동 복구 디스패치 (#5501) (`c02b41a`)
+
+<details>
+<summary>개발</summary>
+
+### 테스트
+
+- **event** — refresh portal surface baseline for the plugin command picker entry (#5511) (`dc6b5f9`)
+
+</details>
+
 ## 0.452.0 — 2026-11-29
 
 ### 주요 변경

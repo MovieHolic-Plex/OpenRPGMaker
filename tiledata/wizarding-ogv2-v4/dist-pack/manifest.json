@@ -1,0 +1,5657 @@
+{
+  "schema": "oprn-store-pack/1",
+  "title": "마법학교·호그스미드 v4 버들항 표준 실내 건축·계단·설원 자연물 28종 팩",
+  "summary": "Beodeul-standard 3x2 calm indoor walls (6), 8px wall-top edges (3), doors & open sidedoors (4), wall hangings (3), 3/4 stone/oak stairs (4), winter snow pines &",
+  "description": "Generated with object-gen-v2 0.1.0 (gemini-4-carbon (thought_level: medium)).",
+  "tags": [
+    "objects",
+    "3/4",
+    "object-gen-v2"
+  ],
+  "kind": "tileset",
+  "license": "CC0",
+  "aiGenerated": true,
+  "credits": "object-gen-v2 (gemini-4-carbon (thought_level: medium))",
+  "content": {
+    "assets": {
+      "tex_wizarding-ogv2-v4": {
+        "id": "tex_wizarding-ogv2-v4",
+        "name": "wizarding-ogv2-v4.png",
+        "kind": "tileset",
+        "blob": "95cced615c1b1ae447848bdec9a8d3501b8a45d965fb8d57c49534bdb02023f5",
+        "mime": "image/png",
+        "meta": {
+          "width": 256,
+          "height": 176,
+          "tileSize": 16,
+          "tilesPerRow": 16,
+          "frameCount": 174
+        },
+        "generation": {
+          "method": "generative-model",
+          "engine": "object-gen-v2 0.1.0",
+          "model": "gemini-4-carbon (thought_level: medium)"
+        }
+      }
+    },
+    "tilesets": {
+      "ts_wizarding-ogv2-v4": {
+        "id": "ts_wizarding-ogv2-v4",
+        "name": "마법학교·호그스미드 v4 버들항 표준 실내 건축·계단·설원 자연물 28종 팩",
+        "image": {
+          "type": "uploaded",
+          "id": "tex_wizarding-ogv2-v4"
+        },
+        "kind": "custom",
+        "tileSize": 16,
+        "tilesPerRow": 16,
+        "count": 174,
+        "passability": [
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          }
+        ],
+        "priority": [
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower"
+        ],
+        "terrain": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tileMeta": [
+          {
+            "label": "마법학교 다듬은 석회암 성벽 (1,1)",
+            "description": "Part of kit wall-castle-stone. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "성벽",
+              "석회암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 다듬은 석회암 성벽 (2,1)",
+            "description": "Part of kit wall-castle-stone. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "성벽",
+              "석회암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 다듬은 석회암 성벽 (3,1)",
+            "description": "Part of kit wall-castle-stone. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "성벽",
+              "석회암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 다듬은 석회암 성벽 (1,2)",
+            "description": "Part of kit wall-castle-stone. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "성벽",
+              "석회암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 다듬은 석회암 성벽 (2,2)",
+            "description": "Part of kit wall-castle-stone. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "성벽",
+              "석회암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 다듬은 석회암 성벽 (3,2)",
+            "description": "Part of kit wall-castle-stone. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "성벽",
+              "석회암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 회벽과 참나무 웨인스코팅 벽면 (1,1)",
+            "description": "Part of kit wall-oak-wainscot. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "웨인스코팅",
+              "참나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 회벽과 참나무 웨인스코팅 벽면 (2,1)",
+            "description": "Part of kit wall-oak-wainscot. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "웨인스코팅",
+              "참나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 회벽과 참나무 웨인스코팅 벽면 (3,1)",
+            "description": "Part of kit wall-oak-wainscot. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "웨인스코팅",
+              "참나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 회벽과 참나무 웨인스코팅 벽면 (1,2)",
+            "description": "Part of kit wall-oak-wainscot. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "웨인스코팅",
+              "참나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 회벽과 참나무 웨인스코팅 벽면 (2,2)",
+            "description": "Part of kit wall-oak-wainscot. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "웨인스코팅",
+              "참나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 회벽과 참나무 웨인스코팅 벽면 (3,2)",
+            "description": "Part of kit wall-oak-wainscot. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "웨인스코팅",
+              "참나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "약초학 온실 연철 유리창과 벽돌 벽면 (1,1)",
+            "description": "Part of kit wall-greenhouse-brick. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "온실",
+              "벽돌"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "약초학 온실 연철 유리창과 벽돌 벽면 (2,1)",
+            "description": "Part of kit wall-greenhouse-brick. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "온실",
+              "벽돌"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "약초학 온실 연철 유리창과 벽돌 벽면 (3,1)",
+            "description": "Part of kit wall-greenhouse-brick. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "온실",
+              "벽돌"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "약초학 온실 연철 유리창과 벽돌 벽면 (1,2)",
+            "description": "Part of kit wall-greenhouse-brick. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "온실",
+              "벽돌"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "약초학 온실 연철 유리창과 벽돌 벽면 (2,2)",
+            "description": "Part of kit wall-greenhouse-brick. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "온실",
+              "벽돌"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "약초학 온실 연철 유리창과 벽돌 벽면 (3,2)",
+            "description": "Part of kit wall-greenhouse-brick. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "온실",
+              "벽돌"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호그스미드 상점 따뜻한 회벽·목재 징두리 벽면 (1,1)",
+            "description": "Part of kit wall-shop-plaster. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "상점",
+              "호그스미드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호그스미드 상점 따뜻한 회벽·목재 징두리 벽면 (2,1)",
+            "description": "Part of kit wall-shop-plaster. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "상점",
+              "호그스미드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호그스미드 상점 따뜻한 회벽·목재 징두리 벽면 (3,1)",
+            "description": "Part of kit wall-shop-plaster. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "상점",
+              "호그스미드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호그스미드 상점 따뜻한 회벽·목재 징두리 벽면 (1,2)",
+            "description": "Part of kit wall-shop-plaster. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "상점",
+              "호그스미드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호그스미드 상점 따뜻한 회벽·목재 징두리 벽면 (2,2)",
+            "description": "Part of kit wall-shop-plaster. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "상점",
+              "호그스미드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호그스미드 상점 따뜻한 회벽·목재 징두리 벽면 (3,2)",
+            "description": "Part of kit wall-shop-plaster. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "상점",
+              "호그스미드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "지하 마법약 교실 청회색 점판암 석벽 (1,1)",
+            "description": "Part of kit wall-dungeon-slate. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "지하",
+              "점판암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "지하 마법약 교실 청회색 점판암 석벽 (2,1)",
+            "description": "Part of kit wall-dungeon-slate. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "지하",
+              "점판암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "지하 마법약 교실 청회색 점판암 석벽 (3,1)",
+            "description": "Part of kit wall-dungeon-slate. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "지하",
+              "점판암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "지하 마법약 교실 청회색 점판암 석벽 (1,2)",
+            "description": "Part of kit wall-dungeon-slate. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "지하",
+              "점판암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "지하 마법약 교실 청회색 점판암 석벽 (2,2)",
+            "description": "Part of kit wall-dungeon-slate. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "지하",
+              "점판암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "지하 마법약 교실 청회색 점판암 석벽 (3,2)",
+            "description": "Part of kit wall-dungeon-slate. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "지하",
+              "점판암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "성채 병동 밝은 회백 석회암 벽면 (1,1)",
+            "description": "Part of kit wall-infirmary-lime. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "병동",
+              "석회암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "성채 병동 밝은 회백 석회암 벽면 (2,1)",
+            "description": "Part of kit wall-infirmary-lime. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "병동",
+              "석회암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "성채 병동 밝은 회백 석회암 벽면 (3,1)",
+            "description": "Part of kit wall-infirmary-lime. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "병동",
+              "석회암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "성채 병동 밝은 회백 석회암 벽면 (1,2)",
+            "description": "Part of kit wall-infirmary-lime. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "병동",
+              "석회암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "성채 병동 밝은 회백 석회암 벽면 (2,2)",
+            "description": "Part of kit wall-infirmary-lime. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "병동",
+              "석회암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "성채 병동 밝은 회백 석회암 벽면 (3,2)",
+            "description": "Part of kit wall-infirmary-lime. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "병동",
+              "석회암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 석조 벽 윗면 8px 테두리 (1,1)",
+            "description": "Part of kit edge-stone. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "테두리",
+              "석조"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 석조 벽 윗면 8px 테두리 (2,1)",
+            "description": "Part of kit edge-stone. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "테두리",
+              "석조"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 석조 벽 윗면 8px 테두리 (3,1)",
+            "description": "Part of kit edge-stone. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "테두리",
+              "석조"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 석조 벽 윗면 8px 테두리 (1,2)",
+            "description": "Part of kit edge-stone. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "테두리",
+              "석조"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 석조 벽 윗면 8px 테두리 (3,2)",
+            "description": "Part of kit edge-stone. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "테두리",
+              "석조"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 석조 벽 윗면 8px 테두리 (1,3)",
+            "description": "Part of kit edge-stone. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "테두리",
+              "석조"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 석조 벽 윗면 8px 테두리 (2,3)",
+            "description": "Part of kit edge-stone. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "테두리",
+              "석조"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 석조 벽 윗면 8px 테두리 (3,3)",
+            "description": "Part of kit edge-stone. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "테두리",
+              "석조"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 참나무 벽 윗면 8px 테두리 (1,1)",
+            "description": "Part of kit edge-oak. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "테두리",
+              "참나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 참나무 벽 윗면 8px 테두리 (2,1)",
+            "description": "Part of kit edge-oak. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "테두리",
+              "참나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 참나무 벽 윗면 8px 테두리 (3,1)",
+            "description": "Part of kit edge-oak. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "테두리",
+              "참나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 참나무 벽 윗면 8px 테두리 (1,2)",
+            "description": "Part of kit edge-oak. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "테두리",
+              "참나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 참나무 벽 윗면 8px 테두리 (3,2)",
+            "description": "Part of kit edge-oak. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "테두리",
+              "참나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 참나무 벽 윗면 8px 테두리 (1,3)",
+            "description": "Part of kit edge-oak. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "테두리",
+              "참나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 참나무 벽 윗면 8px 테두리 (2,3)",
+            "description": "Part of kit edge-oak. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "테두리",
+              "참나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 참나무 벽 윗면 8px 테두리 (3,3)",
+            "description": "Part of kit edge-oak. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "테두리",
+              "참나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 지하 점판암 벽 윗면 8px 테두리 (1,1)",
+            "description": "Part of kit edge-dungeon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "테두리",
+              "지하"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 지하 점판암 벽 윗면 8px 테두리 (2,1)",
+            "description": "Part of kit edge-dungeon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "테두리",
+              "지하"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 지하 점판암 벽 윗면 8px 테두리 (3,1)",
+            "description": "Part of kit edge-dungeon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "테두리",
+              "지하"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 지하 점판암 벽 윗면 8px 테두리 (1,2)",
+            "description": "Part of kit edge-dungeon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "테두리",
+              "지하"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 지하 점판암 벽 윗면 8px 테두리 (3,2)",
+            "description": "Part of kit edge-dungeon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "테두리",
+              "지하"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 지하 점판암 벽 윗면 8px 테두리 (1,3)",
+            "description": "Part of kit edge-dungeon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "테두리",
+              "지하"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 지하 점판암 벽 윗면 8px 테두리 (2,3)",
+            "description": "Part of kit edge-dungeon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "테두리",
+              "지하"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 지하 점판암 벽 윗면 8px 테두리 (3,3)",
+            "description": "Part of kit edge-dungeon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "실내",
+              "테두리",
+              "지하"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 석조 고딕 아치 실내 통로문 (1,1)",
+            "description": "Part of kit door-gothic-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "문",
+              "고딕문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 석조 고딕 아치 실내 통로문 (1,2)",
+            "description": "Part of kit door-gothic-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "문",
+              "고딕문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 석조 고딕 아치 실내 통로문 (1,3)",
+            "description": "Part of kit door-gothic-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "문",
+              "고딕문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 참나무 문틀 실내 통로문 (1,1)",
+            "description": "Part of kit door-oak-frame. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "문",
+              "참나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 참나무 문틀 실내 통로문 (1,2)",
+            "description": "Part of kit door-oak-frame. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "문",
+              "참나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 참나무 문틀 실내 통로문 (1,3)",
+            "description": "Part of kit door-oak-frame. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "문",
+              "참나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 석조 옆 칸막이 트인 문목 (1,1)",
+            "description": "Part of kit sidedoor-stone. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "옆문",
+              "문목"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 석조 옆 칸막이 트인 문목 (1,2)",
+            "description": "Part of kit sidedoor-stone. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "옆문",
+              "문목"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 석조 옆 칸막이 트인 문목 (1,3)",
+            "description": "Part of kit sidedoor-stone. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "옆문",
+              "문목"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 참나무 옆 칸막이 트인 문목 (1,1)",
+            "description": "Part of kit sidedoor-oak. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "옆문",
+              "문목"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 참나무 옆 칸막이 트인 문목 (1,2)",
+            "description": "Part of kit sidedoor-oak. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "옆문",
+              "문목"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 참나무 옆 칸막이 트인 문목 (1,3)",
+            "description": "Part of kit sidedoor-oak. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "옆문",
+              "문목"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 고딕 첨두 스테인드글라스 창 (1,1)",
+            "description": "Part of kit wz-v4-in-gothic-window. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "창문",
+              "고딕"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 고딕 첨두 스테인드글라스 창 (2,1)",
+            "description": "Part of kit wz-v4-in-gothic-window. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "창문",
+              "고딕"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 고딕 첨두 스테인드글라스 창 (1,2)",
+            "description": "Part of kit wz-v4-in-gothic-window. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "창문",
+              "고딕"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 고딕 첨두 스테인드글라스 창 (2,2)",
+            "description": "Part of kit wz-v4-in-gothic-window. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "창문",
+              "고딕"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 비대칭 마법사 초상화 액자 묶음 (1,1)",
+            "description": "Part of kit wz-v4-in-portrait-cluster. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "초상화",
+              "액자"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 비대칭 마법사 초상화 액자 묶음 (2,1)",
+            "description": "Part of kit wz-v4-in-portrait-cluster. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "초상화",
+              "액자"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 비대칭 마법사 초상화 액자 묶음 (3,1)",
+            "description": "Part of kit wz-v4-in-portrait-cluster. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "초상화",
+              "액자"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 비대칭 마법사 초상화 액자 묶음 (1,2)",
+            "description": "Part of kit wz-v4-in-portrait-cluster. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "초상화",
+              "액자"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 비대칭 마법사 초상화 액자 묶음 (2,2)",
+            "description": "Part of kit wz-v4-in-portrait-cluster. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "초상화",
+              "액자"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 비대칭 마법사 초상화 액자 묶음 (3,2)",
+            "description": "Part of kit wz-v4-in-portrait-cluster. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "초상화",
+              "액자"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 연철 쌍횃불 벽걸이 촛대 (1,1)",
+            "description": "Part of kit wz-v4-in-wall-sconce-pair. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "횃불",
+              "조명"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 연철 쌍횃불 벽걸이 촛대 (2,1)",
+            "description": "Part of kit wz-v4-in-wall-sconce-pair. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "횃불",
+              "조명"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 연철 쌍횃불 벽걸이 촛대 (1,2)",
+            "description": "Part of kit wz-v4-in-wall-sconce-pair. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "횃불",
+              "조명"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 연철 쌍횃불 벽걸이 촛대 (2,2)",
+            "description": "Part of kit wz-v4-in-wall-sconce-pair. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "횃불",
+              "조명"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 성채 석조 오르막 계단 (1,1)",
+            "description": "Part of kit wz-v4-stair-stone-up. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "계단",
+              "석조",
+              "성채"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 성채 석조 오르막 계단 (2,1)",
+            "description": "Part of kit wz-v4-stair-stone-up. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "계단",
+              "석조",
+              "성채"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 성채 석조 오르막 계단 (1,2)",
+            "description": "Part of kit wz-v4-stair-stone-up. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "계단",
+              "석조",
+              "성채"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 성채 석조 오르막 계단 (2,2)",
+            "description": "Part of kit wz-v4-stair-stone-up. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "계단",
+              "석조",
+              "성채"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 성채 석조 오르막 계단 (1,3)",
+            "description": "Part of kit wz-v4-stair-stone-up. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "계단",
+              "석조",
+              "성채"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 성채 석조 오르막 계단 (2,3)",
+            "description": "Part of kit wz-v4-stair-stone-up. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "계단",
+              "석조",
+              "성채"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 성채 석조 내리막 계단 (1,1)",
+            "description": "Part of kit wz-v4-stair-stone-down. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "계단",
+              "석조",
+              "지하"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 성채 석조 내리막 계단 (2,1)",
+            "description": "Part of kit wz-v4-stair-stone-down. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "계단",
+              "석조",
+              "지하"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 성채 석조 내리막 계단 (1,2)",
+            "description": "Part of kit wz-v4-stair-stone-down. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "계단",
+              "석조",
+              "지하"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 성채 석조 내리막 계단 (2,2)",
+            "description": "Part of kit wz-v4-stair-stone-down. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "계단",
+              "석조",
+              "지하"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호그스미드·기숙사 참나무 오르막 계단 (1,1)",
+            "description": "Part of kit wz-v4-stair-oak-up. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "계단",
+              "참나무",
+              "실내"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호그스미드·기숙사 참나무 오르막 계단 (2,1)",
+            "description": "Part of kit wz-v4-stair-oak-up. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "계단",
+              "참나무",
+              "실내"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호그스미드·기숙사 참나무 오르막 계단 (1,2)",
+            "description": "Part of kit wz-v4-stair-oak-up. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "계단",
+              "참나무",
+              "실내"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호그스미드·기숙사 참나무 오르막 계단 (2,2)",
+            "description": "Part of kit wz-v4-stair-oak-up. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "계단",
+              "참나무",
+              "실내"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호그스미드·기숙사 참나무 오르막 계단 (1,3)",
+            "description": "Part of kit wz-v4-stair-oak-up. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "계단",
+              "참나무",
+              "실내"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호그스미드·기숙사 참나무 오르막 계단 (2,3)",
+            "description": "Part of kit wz-v4-stair-oak-up. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "계단",
+              "참나무",
+              "실내"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호그스미드·기숙사 참나무 내리막 계단 (1,1)",
+            "description": "Part of kit wz-v4-stair-oak-down. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "계단",
+              "참나무",
+              "지하"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호그스미드·기숙사 참나무 내리막 계단 (2,1)",
+            "description": "Part of kit wz-v4-stair-oak-down. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "계단",
+              "참나무",
+              "지하"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호그스미드·기숙사 참나무 내리막 계단 (1,2)",
+            "description": "Part of kit wz-v4-stair-oak-down. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "계단",
+              "참나무",
+              "지하"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호그스미드·기숙사 참나무 내리막 계단 (2,2)",
+            "description": "Part of kit wz-v4-stair-oak-down. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "계단",
+              "참나무",
+              "지하"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호그스미드 눈 덮인 고대 전나무 (2,1)",
+            "description": "Part of kit wz-v4-nat-snow-pine. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "호그스미드",
+              "눈소나무",
+              "나무",
+              "설원"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호그스미드 눈 덮인 고대 전나무 (3,1)",
+            "description": "Part of kit wz-v4-nat-snow-pine. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "호그스미드",
+              "눈소나무",
+              "나무",
+              "설원"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호그스미드 눈 덮인 고대 전나무 (1,2)",
+            "description": "Part of kit wz-v4-nat-snow-pine. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "호그스미드",
+              "눈소나무",
+              "나무",
+              "설원"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호그스미드 눈 덮인 고대 전나무 (2,2)",
+            "description": "Part of kit wz-v4-nat-snow-pine. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "호그스미드",
+              "눈소나무",
+              "나무",
+              "설원"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호그스미드 눈 덮인 고대 전나무 (3,2)",
+            "description": "Part of kit wz-v4-nat-snow-pine. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "호그스미드",
+              "눈소나무",
+              "나무",
+              "설원"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호그스미드 눈 덮인 고대 전나무 (1,3)",
+            "description": "Part of kit wz-v4-nat-snow-pine. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "호그스미드",
+              "눈소나무",
+              "나무",
+              "설원"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호그스미드 눈 덮인 고대 전나무 (2,3)",
+            "description": "Part of kit wz-v4-nat-snow-pine. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "호그스미드",
+              "눈소나무",
+              "나무",
+              "설원"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호그스미드 눈 덮인 고대 전나무 (3,3)",
+            "description": "Part of kit wz-v4-nat-snow-pine. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "호그스미드",
+              "눈소나무",
+              "나무",
+              "설원"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호그스미드 눈 덮인 고대 전나무 (1,4)",
+            "description": "Part of kit wz-v4-nat-snow-pine. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "호그스미드",
+              "눈소나무",
+              "나무",
+              "설원"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호그스미드 눈 덮인 고대 전나무 (2,4)",
+            "description": "Part of kit wz-v4-nat-snow-pine. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "호그스미드",
+              "눈소나무",
+              "나무",
+              "설원"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호그스미드 눈 덮인 고대 전나무 (3,4)",
+            "description": "Part of kit wz-v4-nat-snow-pine. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "호그스미드",
+              "눈소나무",
+              "나무",
+              "설원"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호그스미드 작은 눈 덮인 가문비나무 (1,1)",
+            "description": "Part of kit wz-v4-nat-snow-pine-small. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "호그스미드",
+              "눈소나무",
+              "나무",
+              "설원"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호그스미드 작은 눈 덮인 가문비나무 (2,1)",
+            "description": "Part of kit wz-v4-nat-snow-pine-small. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "호그스미드",
+              "눈소나무",
+              "나무",
+              "설원"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호그스미드 작은 눈 덮인 가문비나무 (1,2)",
+            "description": "Part of kit wz-v4-nat-snow-pine-small. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "호그스미드",
+              "눈소나무",
+              "나무",
+              "설원"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호그스미드 작은 눈 덮인 가문비나무 (2,2)",
+            "description": "Part of kit wz-v4-nat-snow-pine-small. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "호그스미드",
+              "눈소나무",
+              "나무",
+              "설원"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호그스미드 작은 눈 덮인 가문비나무 (1,3)",
+            "description": "Part of kit wz-v4-nat-snow-pine-small. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "호그스미드",
+              "눈소나무",
+              "나무",
+              "설원"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호그스미드 작은 눈 덮인 가문비나무 (2,3)",
+            "description": "Part of kit wz-v4-nat-snow-pine-small. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "호그스미드",
+              "눈소나무",
+              "나무",
+              "설원"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "스코틀랜드 고원 거대 참나무 (1,1)",
+            "description": "Part of kit wz-v4-nat-highland-oak. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "마법학교",
+              "참나무",
+              "나무",
+              "숲"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "스코틀랜드 고원 거대 참나무 (2,1)",
+            "description": "Part of kit wz-v4-nat-highland-oak. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "마법학교",
+              "참나무",
+              "나무",
+              "숲"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "스코틀랜드 고원 거대 참나무 (3,1)",
+            "description": "Part of kit wz-v4-nat-highland-oak. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "마법학교",
+              "참나무",
+              "나무",
+              "숲"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "스코틀랜드 고원 거대 참나무 (4,1)",
+            "description": "Part of kit wz-v4-nat-highland-oak. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "마법학교",
+              "참나무",
+              "나무",
+              "숲"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "스코틀랜드 고원 거대 참나무 (1,2)",
+            "description": "Part of kit wz-v4-nat-highland-oak. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "마법학교",
+              "참나무",
+              "나무",
+              "숲"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "스코틀랜드 고원 거대 참나무 (2,2)",
+            "description": "Part of kit wz-v4-nat-highland-oak. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "마법학교",
+              "참나무",
+              "나무",
+              "숲"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "스코틀랜드 고원 거대 참나무 (3,2)",
+            "description": "Part of kit wz-v4-nat-highland-oak. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "마법학교",
+              "참나무",
+              "나무",
+              "숲"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "스코틀랜드 고원 거대 참나무 (4,2)",
+            "description": "Part of kit wz-v4-nat-highland-oak. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "마법학교",
+              "참나무",
+              "나무",
+              "숲"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "스코틀랜드 고원 거대 참나무 (1,3)",
+            "description": "Part of kit wz-v4-nat-highland-oak. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "마법학교",
+              "참나무",
+              "나무",
+              "숲"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "스코틀랜드 고원 거대 참나무 (2,3)",
+            "description": "Part of kit wz-v4-nat-highland-oak. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "마법학교",
+              "참나무",
+              "나무",
+              "숲"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "스코틀랜드 고원 거대 참나무 (3,3)",
+            "description": "Part of kit wz-v4-nat-highland-oak. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "마법학교",
+              "참나무",
+              "나무",
+              "숲"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "스코틀랜드 고원 거대 참나무 (4,3)",
+            "description": "Part of kit wz-v4-nat-highland-oak. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "마법학교",
+              "참나무",
+              "나무",
+              "숲"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "스코틀랜드 고원 거대 참나무 (2,4)",
+            "description": "Part of kit wz-v4-nat-highland-oak. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "마법학교",
+              "참나무",
+              "나무",
+              "숲"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "스코틀랜드 고원 거대 참나무 (3,4)",
+            "description": "Part of kit wz-v4-nat-highland-oak. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "마법학교",
+              "참나무",
+              "나무",
+              "숲"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "성채 안뜰 석조 연석 회양목 생울타리 (1,1)",
+            "description": "Part of kit wz-v4-nat-courtyard-hedge. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "마법학교",
+              "생울타리",
+              "정원",
+              "안뜰"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "성채 안뜰 석조 연석 회양목 생울타리 (2,1)",
+            "description": "Part of kit wz-v4-nat-courtyard-hedge. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "마법학교",
+              "생울타리",
+              "정원",
+              "안뜰"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "성채 안뜰 석조 연석 회양목 생울타리 (3,1)",
+            "description": "Part of kit wz-v4-nat-courtyard-hedge. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "마법학교",
+              "생울타리",
+              "정원",
+              "안뜰"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "성채 안뜰 석조 연석 회양목 생울타리 (1,2)",
+            "description": "Part of kit wz-v4-nat-courtyard-hedge. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "마법학교",
+              "생울타리",
+              "정원",
+              "안뜰"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "성채 안뜰 석조 연석 회양목 생울타리 (2,2)",
+            "description": "Part of kit wz-v4-nat-courtyard-hedge. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "마법학교",
+              "생울타리",
+              "정원",
+              "안뜰"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "성채 안뜰 석조 연석 회양목 생울타리 (3,2)",
+            "description": "Part of kit wz-v4-nat-courtyard-hedge. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "마법학교",
+              "생울타리",
+              "정원",
+              "안뜰"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "검은 호수 물가 갈대와 이끼 바위 (1,1)",
+            "description": "Part of kit wz-v4-nat-lake-reeds-rock. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "검은호수",
+              "바위",
+              "갈대",
+              "자연"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "검은 호수 물가 갈대와 이끼 바위 (2,1)",
+            "description": "Part of kit wz-v4-nat-lake-reeds-rock. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "검은호수",
+              "바위",
+              "갈대",
+              "자연"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "검은 호수 물가 갈대와 이끼 바위 (1,2)",
+            "description": "Part of kit wz-v4-nat-lake-reeds-rock. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "검은호수",
+              "바위",
+              "갈대",
+              "자연"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "검은 호수 물가 갈대와 이끼 바위 (2,2)",
+            "description": "Part of kit wz-v4-nat-lake-reeds-rock. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "검은호수",
+              "바위",
+              "갈대",
+              "자연"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 사대 기숙사 보석 점수 모래시계대 (1,1)",
+            "description": "Part of kit wz-ogv2-house-hourglass-pedestal. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "대연회장",
+              "모래시계"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 사대 기숙사 보석 점수 모래시계대 (2,1)",
+            "description": "Part of kit wz-ogv2-house-hourglass-pedestal. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "대연회장",
+              "모래시계"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 사대 기숙사 보석 점수 모래시계대 (3,1)",
+            "description": "Part of kit wz-ogv2-house-hourglass-pedestal. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "대연회장",
+              "모래시계"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 사대 기숙사 보석 점수 모래시계대 (1,2)",
+            "description": "Part of kit wz-ogv2-house-hourglass-pedestal. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "대연회장",
+              "모래시계"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 사대 기숙사 보석 점수 모래시계대 (2,2)",
+            "description": "Part of kit wz-ogv2-house-hourglass-pedestal. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "대연회장",
+              "모래시계"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 사대 기숙사 보석 점수 모래시계대 (3,2)",
+            "description": "Part of kit wz-ogv2-house-hourglass-pedestal. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "대연회장",
+              "모래시계"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 사대 기숙사 보석 점수 모래시계대 (1,3)",
+            "description": "Part of kit wz-ogv2-house-hourglass-pedestal. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "대연회장",
+              "모래시계"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 사대 기숙사 보석 점수 모래시계대 (2,3)",
+            "description": "Part of kit wz-ogv2-house-hourglass-pedestal. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "대연회장",
+              "모래시계"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 사대 기숙사 보석 점수 모래시계대 (3,3)",
+            "description": "Part of kit wz-ogv2-house-hourglass-pedestal. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "대연회장",
+              "모래시계"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "기숙사 휴게실 마법 불꽃 석조 벽난로 (1,1)",
+            "description": "Part of kit wz-ogv2-floating-candelabra-hearth. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "기숙사",
+              "벽난로",
+              "조명"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "기숙사 휴게실 마법 불꽃 석조 벽난로 (2,1)",
+            "description": "Part of kit wz-ogv2-floating-candelabra-hearth. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "기숙사",
+              "벽난로",
+              "조명"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "기숙사 휴게실 마법 불꽃 석조 벽난로 (3,1)",
+            "description": "Part of kit wz-ogv2-floating-candelabra-hearth. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "기숙사",
+              "벽난로",
+              "조명"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "기숙사 휴게실 마법 불꽃 석조 벽난로 (1,2)",
+            "description": "Part of kit wz-ogv2-floating-candelabra-hearth. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "기숙사",
+              "벽난로",
+              "조명"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "기숙사 휴게실 마법 불꽃 석조 벽난로 (2,2)",
+            "description": "Part of kit wz-ogv2-floating-candelabra-hearth. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "기숙사",
+              "벽난로",
+              "조명"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "기숙사 휴게실 마법 불꽃 석조 벽난로 (3,2)",
+            "description": "Part of kit wz-ogv2-floating-candelabra-hearth. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "기숙사",
+              "벽난로",
+              "조명"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "기숙사 휴게실 마법 불꽃 석조 벽난로 (1,3)",
+            "description": "Part of kit wz-ogv2-floating-candelabra-hearth. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "기숙사",
+              "벽난로",
+              "조명"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "기숙사 휴게실 마법 불꽃 석조 벽난로 (2,3)",
+            "description": "Part of kit wz-ogv2-floating-candelabra-hearth. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "기숙사",
+              "벽난로",
+              "조명"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "기숙사 휴게실 마법 불꽃 석조 벽난로 (3,3)",
+            "description": "Part of kit wz-ogv2-floating-candelabra-hearth. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "기숙사",
+              "벽난로",
+              "조명"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 청동 부엉이 교장 연단 (1,1)",
+            "description": "Part of kit wz-ogv2-sorting-lectern-owl. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "대연회장",
+              "연단"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 청동 부엉이 교장 연단 (2,1)",
+            "description": "Part of kit wz-ogv2-sorting-lectern-owl. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "대연회장",
+              "연단"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 청동 부엉이 교장 연단 (3,1)",
+            "description": "Part of kit wz-ogv2-sorting-lectern-owl. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "대연회장",
+              "연단"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 청동 부엉이 교장 연단 (1,2)",
+            "description": "Part of kit wz-ogv2-sorting-lectern-owl. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "대연회장",
+              "연단"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 청동 부엉이 교장 연단 (2,2)",
+            "description": "Part of kit wz-ogv2-sorting-lectern-owl. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "대연회장",
+              "연단"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 청동 부엉이 교장 연단 (3,2)",
+            "description": "Part of kit wz-ogv2-sorting-lectern-owl. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "대연회장",
+              "연단"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 청동 부엉이 교장 연단 (1,3)",
+            "description": "Part of kit wz-ogv2-sorting-lectern-owl. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "대연회장",
+              "연단"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 청동 부엉이 교장 연단 (2,3)",
+            "description": "Part of kit wz-ogv2-sorting-lectern-owl. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "대연회장",
+              "연단"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법학교 청동 부엉이 교장 연단 (3,3)",
+            "description": "Part of kit wz-ogv2-sorting-lectern-owl. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "실내",
+              "대연회장",
+              "연단"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          }
+        ],
+        "tileGroups": [],
+        "autotileGroups": [],
+        "structureKits": [
+          {
+            "id": "wall-castle-stone",
+            "kind": "section",
+            "name": "마법학교 다듬은 석회암 성벽",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  0,
+                  1,
+                  2
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  3,
+                  4,
+                  5
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "48×32 3열 주기의 고요한 스코틀랜드 석회암 성채 실내 벽면.",
+              "placementRules": "",
+              "tags": [
+                "실내",
+                "성벽",
+                "석회암",
+                "마법학교 다듬은 석회암 성벽",
+                "wall-castle-stone"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "wall-oak-wainscot",
+            "kind": "section",
+            "name": "마법학교 회벽과 참나무 웨인스코팅 벽면",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  6,
+                  7,
+                  8
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  9,
+                  10,
+                  11
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "따뜻한 회벽 상단과 참나무 패널 허리판이 조화를 이루는 기숙사·도서관 벽면.",
+              "placementRules": "",
+              "tags": [
+                "실내",
+                "웨인스코팅",
+                "참나무",
+                "마법학교 회벽과 참나무 웨인스코팅 벽면",
+                "wall-oak-wainscot"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "wall-greenhouse-brick",
+            "kind": "section",
+            "name": "약초학 온실 연철 유리창과 벽돌 벽면",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  12,
+                  13,
+                  14
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  15,
+                  16,
+                  17
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "차분한 연철 격자 유리창과 적갈색 벽돌 하단으로 구성된 온실 실내 벽면.",
+              "placementRules": "",
+              "tags": [
+                "실내",
+                "온실",
+                "벽돌",
+                "약초학 온실 연철 유리창과 벽돌 벽면",
+                "wall-greenhouse-brick"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "wall-shop-plaster",
+            "kind": "section",
+            "name": "호그스미드 상점 따뜻한 회벽·목재 징두리 벽면",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  18,
+                  19,
+                  20
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  21,
+                  22,
+                  23
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "부드러운 크림 회벽과 차분한 목재 허리판으로 마감한 마법 상점 벽면.",
+              "placementRules": "",
+              "tags": [
+                "실내",
+                "상점",
+                "호그스미드",
+                "호그스미드 상점 따뜻한 회벽·목재 징두리 벽면",
+                "wall-shop-plaster"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "wall-dungeon-slate",
+            "kind": "section",
+            "name": "지하 마법약 교실 청회색 점판암 석벽",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  24,
+                  25,
+                  26
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  27,
+                  28,
+                  29
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "은은한 이끼 줄눈이 흐르는 청회색 지하 연금술 연구실 석벽.",
+              "placementRules": "",
+              "tags": [
+                "실내",
+                "지하",
+                "점판암",
+                "지하 마법약 교실 청회색 점판암 석벽",
+                "wall-dungeon-slate"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "wall-infirmary-lime",
+            "kind": "section",
+            "name": "성채 병동 밝은 회백 석회암 벽면",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  30,
+                  31,
+                  32
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  33,
+                  34,
+                  35
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "단정하고 차분한 회백색 회벽과 다듬은 석재 하단 병동 벽면.",
+              "placementRules": "",
+              "tags": [
+                "실내",
+                "병동",
+                "석회암",
+                "성채 병동 밝은 회백 석회암 벽면",
+                "wall-infirmary-lime"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "edge-stone",
+            "kind": "section",
+            "name": "마법학교 석조 벽 윗면 8px 테두리",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  36,
+                  37,
+                  38
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  39,
+                  -1,
+                  40
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  41,
+                  42,
+                  43
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "방 둘레 위에서 본 8px 두께의 다듬은 성채 돌벽 윗면 테두리 9조각.",
+              "placementRules": "",
+              "tags": [
+                "실내",
+                "테두리",
+                "석조",
+                "마법학교 석조 벽 윗면 8px 테두리",
+                "edge-stone"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "edge-oak",
+            "kind": "section",
+            "name": "마법학교 참나무 벽 윗면 8px 테두리",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  44,
+                  45,
+                  46
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  47,
+                  -1,
+                  48
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  49,
+                  50,
+                  51
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "방 둘레 위에서 본 8px 두께의 참나무 들보 벽 윗면 테두리 9조각.",
+              "placementRules": "",
+              "tags": [
+                "실내",
+                "테두리",
+                "참나무",
+                "마법학교 참나무 벽 윗면 8px 테두리",
+                "edge-oak"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "edge-dungeon",
+            "kind": "section",
+            "name": "마법학교 지하 점판암 벽 윗면 8px 테두리",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  52,
+                  53,
+                  54
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  55,
+                  -1,
+                  56
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  57,
+                  58,
+                  59
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "방 둘레 위에서 본 8px 두께의 어두운 점판암 벽 윗면 테두리 9조각.",
+              "placementRules": "",
+              "tags": [
+                "실내",
+                "테두리",
+                "지하",
+                "마법학교 지하 점판암 벽 윗면 8px 테두리",
+                "edge-dungeon"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "door-gothic-arch",
+            "kind": "section",
+            "name": "마법학교 석조 고딕 아치 실내 통로문",
+            "width": 1,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  60
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  61
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  62
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "위·아래 방 사이 가로 칸막이에 다는 3칸 높이 석조 고딕 첨두 아치 통로문.",
+              "placementRules": "",
+              "tags": [
+                "실내",
+                "문",
+                "고딕문",
+                "마법학교 석조 고딕 아치 실내 통로문",
+                "door-gothic-arch"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "door-oak-frame",
+            "kind": "section",
+            "name": "마법학교 참나무 문틀 실내 통로문",
+            "width": 1,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  63
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  64
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  65
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "위·아래 방 사이 가로 칸막이에 다는 3칸 높이 참나무 문틀 통로문.",
+              "placementRules": "",
+              "tags": [
+                "실내",
+                "문",
+                "참나무",
+                "마법학교 참나무 문틀 실내 통로문",
+                "door-oak-frame"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "sidedoor-stone",
+            "kind": "section",
+            "name": "마법학교 석조 옆 칸막이 트인 문목",
+            "width": 1,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  66
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  67
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  68
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "왼·오른 방 사이 세로 칸막이 3줄 틈에 다는 석조 벽 끝머리와 돌 문지방.",
+              "placementRules": "",
+              "tags": [
+                "실내",
+                "옆문",
+                "문목",
+                "마법학교 석조 옆 칸막이 트인 문목",
+                "sidedoor-stone"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "sidedoor-oak",
+            "kind": "section",
+            "name": "마법학교 참나무 옆 칸막이 트인 문목",
+            "width": 1,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  69
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  70
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  71
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "왼·오른 방 사이 세로 칸막이 3줄 틈에 다는 참나무 벽 끝머리와 나무 문지방.",
+              "placementRules": "",
+              "tags": [
+                "실내",
+                "옆문",
+                "문목",
+                "마법학교 참나무 옆 칸막이 트인 문목",
+                "sidedoor-oak"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "wz-v4-in-gothic-window",
+            "kind": "section",
+            "name": "마법학교 고딕 첨두 스테인드글라스 창",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  72,
+                  73
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  74,
+                  75
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "북쪽 석벽에 선택적으로 거는 밤하늘 빛 고딕 첨두 스테인드글라스 창문.",
+              "placementRules": "",
+              "tags": [
+                "실내",
+                "창문",
+                "고딕",
+                "마법학교 고딕 첨두 스테인드글라스 창",
+                "wz-v4-in-gothic-window"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "wz-v4-in-portrait-cluster",
+            "kind": "section",
+            "name": "마법학교 비대칭 마법사 초상화 액자 묶음",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  76,
+                  77,
+                  78
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  79,
+                  80,
+                  81
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "크기와 구도가 다른 세 점의 금테 마법사 초상화·풍경화 벽걸이 묶음.",
+              "placementRules": "",
+              "tags": [
+                "실내",
+                "초상화",
+                "액자",
+                "마법학교 비대칭 마법사 초상화 액자 묶음",
+                "wz-v4-in-portrait-cluster"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "wz-v4-in-wall-sconce-pair",
+            "kind": "section",
+            "name": "마법학교 연철 쌍횃불 벽걸이 촛대",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  82,
+                  83
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  84,
+                  85
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "북쪽 석벽에 거는 따뜻한 불꽃의 연철 벽걸이 쌍횃불.",
+              "placementRules": "",
+              "tags": [
+                "실내",
+                "횃불",
+                "조명",
+                "마법학교 연철 쌍횃불 벽걸이 촛대",
+                "wz-v4-in-wall-sconce-pair"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "wz-v4-stair-stone-up",
+            "kind": "section",
+            "name": "마법학교 성채 석조 오르막 계단",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  86,
+                  87
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  88,
+                  89
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  90,
+                  91
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "조각 석조 난간과 디딤돌이 북쪽으로 오르는 3/4 성채 돌계단.",
+              "placementRules": "",
+              "tags": [
+                "계단",
+                "석조",
+                "성채",
+                "마법학교 성채 석조 오르막 계단",
+                "wz-v4-stair-stone-up"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "wz-v4-stair-stone-down",
+            "kind": "section",
+            "name": "마법학교 성채 석조 내리막 계단",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  92,
+                  93
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  94,
+                  95
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "석조 난간 턱 안쪽으로 지하 층계참이 내려가는 3/4 성채 내리막 돌계단.",
+              "placementRules": "",
+              "tags": [
+                "계단",
+                "석조",
+                "지하",
+                "마법학교 성채 석조 내리막 계단",
+                "wz-v4-stair-stone-down"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "wz-v4-stair-oak-up",
+            "kind": "section",
+            "name": "호그스미드·기숙사 참나무 오르막 계단",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  96,
+                  97
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  98,
+                  99
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  100,
+                  101
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "깎은 기둥 난간과 따뜻한 참나무 디딤판으로 위층에 오르는 3/4 나무 계단.",
+              "placementRules": "",
+              "tags": [
+                "계단",
+                "참나무",
+                "실내",
+                "호그스미드·기숙사 참나무 오르막 계단",
+                "wz-v4-stair-oak-up"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "wz-v4-stair-oak-down",
+            "kind": "section",
+            "name": "호그스미드·기숙사 참나무 내리막 계단",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  102,
+                  103
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  104,
+                  105
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "참나무 난간 턱 너머 아래층으로 내려가는 3/4 나무 내리막 계단.",
+              "placementRules": "",
+              "tags": [
+                "계단",
+                "참나무",
+                "지하",
+                "호그스미드·기숙사 참나무 내리막 계단",
+                "wz-v4-stair-oak-down"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "wz-v4-nat-snow-pine",
+            "kind": "section",
+            "name": "호그스미드 눈 덮인 고대 전나무",
+            "width": 3,
+            "height": 4,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  106,
+                  107
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  108,
+                  109,
+                  110
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  111,
+                  112,
+                  113
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  114,
+                  115,
+                  116
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "소복한 흰 눈더미가 짙푸른 침엽 가지 위에 얹혀 설원에 자연스럽게 녹아드는 전나무.",
+              "placementRules": "",
+              "tags": [
+                "호그스미드",
+                "눈소나무",
+                "나무",
+                "설원",
+                "호그스미드 눈 덮인 고대 전나무",
+                "wz-v4-nat-snow-pine"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 3
+              }
+            }
+          },
+          {
+            "id": "wz-v4-nat-snow-pine-small",
+            "kind": "section",
+            "name": "호그스미드 작은 눈 덮인 가문비나무",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  117,
+                  118
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  119,
+                  120
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  121,
+                  122
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "상점가 골목과 눈밭 가장자리를 채우는 아담한 눈 덮인 가문비나무.",
+              "placementRules": "",
+              "tags": [
+                "호그스미드",
+                "눈소나무",
+                "나무",
+                "설원",
+                "호그스미드 작은 눈 덮인 가문비나무",
+                "wz-v4-nat-snow-pine-small"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "wz-v4-nat-highland-oak",
+            "kind": "section",
+            "name": "스코틀랜드 고원 거대 참나무",
+            "width": 4,
+            "height": 4,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  123,
+                  124,
+                  125,
+                  126
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  127,
+                  128,
+                  129,
+                  130
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  131,
+                  132,
+                  133,
+                  134
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  135,
+                  136,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "풍성한 3/4 다층 수관과 묵직한 뿌리 밑동을 갖춘 고원 활엽 거목.",
+              "placementRules": "",
+              "tags": [
+                "마법학교",
+                "참나무",
+                "나무",
+                "숲",
+                "스코틀랜드 고원 거대 참나무",
+                "wz-v4-nat-highland-oak"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 3
+              }
+            }
+          },
+          {
+            "id": "wz-v4-nat-courtyard-hedge",
+            "kind": "section",
+            "name": "성채 안뜰 석조 연석 회양목 생울타리",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  137,
+                  138,
+                  139
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  140,
+                  141,
+                  142
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "다듬은 석회암 화단 연석 위에 단정히 깎은 3/4 회양목 생울타리.",
+              "placementRules": "",
+              "tags": [
+                "마법학교",
+                "생울타리",
+                "정원",
+                "안뜰",
+                "성채 안뜰 석조 연석 회양목 생울타리",
+                "wz-v4-nat-courtyard-hedge"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "wz-v4-nat-lake-reeds-rock",
+            "kind": "section",
+            "name": "검은 호수 물가 갈대와 이끼 바위",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  143,
+                  144
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  145,
+                  146
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "이끼 낀 고원 암석과 물가 부들·갈대 수풀이 어우러진 호숫가 자연물.",
+              "placementRules": "",
+              "tags": [
+                "검은호수",
+                "바위",
+                "갈대",
+                "자연",
+                "검은 호수 물가 갈대와 이끼 바위",
+                "wz-v4-nat-lake-reeds-rock"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "wz-ogv2-house-hourglass-pedestal",
+            "kind": "section",
+            "name": "마법학교 사대 기숙사 보석 점수 모래시계대",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  147,
+                  148,
+                  149
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  150,
+                  151,
+                  152
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  153,
+                  154,
+                  155
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "조각 석회암 기단과 고풍 청동 기둥 안에 루비·에메랄드·사파이어·호박 보석 모래가 담긴 점수대.",
+              "placementRules": "",
+              "tags": [
+                "실내",
+                "대연회장",
+                "모래시계",
+                "마법학교 사대 기숙사 보석 점수 모래시계대",
+                "wz-ogv2-house-hourglass-pedestal"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "wz-ogv2-floating-candelabra-hearth",
+            "kind": "section",
+            "name": "기숙사 휴게실 마법 불꽃 석조 벽난로",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  156,
+                  157,
+                  158
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  159,
+                  160,
+                  161
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  162,
+                  163,
+                  164
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "문장 부조가 새겨진 깊은 석조 벽난로와 에메랄드·호박빛 마법 불꽃 및 황동 촛대.",
+              "placementRules": "",
+              "tags": [
+                "실내",
+                "기숙사",
+                "벽난로",
+                "조명",
+                "기숙사 휴게실 마법 불꽃 석조 벽난로",
+                "wz-ogv2-floating-candelabra-hearth"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "wz-ogv2-sorting-lectern-owl",
+            "kind": "section",
+            "name": "마법학교 청동 부엉이 교장 연단",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  165,
+                  166,
+                  167
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  168,
+                  169,
+                  170
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  171,
+                  172,
+                  173
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "버건디 양탄자가 깔린 석조 단상 위에 고풍 청동 부엉이 독서대와 마법서를 올린 연단.",
+              "placementRules": "",
+              "tags": [
+                "실내",
+                "대연회장",
+                "연단",
+                "마법학교 청동 부엉이 교장 연단",
+                "wz-ogv2-sorting-lectern-owl"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "previews": [
+    "cd8bf3f9d829b2503772210e322c4ca4259ae44c7ee12555f59b6f3af2fca715"
+  ],
+  "blobs": [
+    {
+      "sha256": "95cced615c1b1ae447848bdec9a8d3501b8a45d965fb8d57c49534bdb02023f5",
+      "mime": "image/png",
+      "bytes": 21800
+    },
+    {
+      "sha256": "cd8bf3f9d829b2503772210e322c4ca4259ae44c7ee12555f59b6f3af2fca715",
+      "mime": "image/png",
+      "bytes": 25687
+    }
+  ]
+}
