@@ -51,7 +51,7 @@ import { runtimePageContext } from "@/project/runtimeEventState";
 import { runtimeMap } from "@/project/runtimeMap";
 import { collectResourceIds } from "@/project/io/resourceReferenceValidation";
 import type { CommandExecution, Frame, InterpreterState, PendingStep, StagingTarget, StepResult } from "@/player/interpreter/types";
-import { breakLoop, gotoLabel, pushFrame, pushLoopFrame } from "@/player/interpreter/stack";
+import { breakLoop, gotoLabel, hasLabel, pushFrame, pushLoopFrame } from "@/player/interpreter/stack";
 import { executeScriptCommand } from "@/player/interpreter/scriptCommand";
 import { choiceView, choicesHaveConditions, MAX_SHOWN_CHOICES } from "@/project/choiceView";
 import { presentableItems } from "@/player/interpreter/presentItem";
@@ -62,7 +62,7 @@ import { recordSoundLayer, removeEventId, waitConditionMet } from "@/player/inte
 import { ensureM2Runtime } from "@/player/interpreter/m2RuntimeState";
 import { HIDE_SHOW_SCREEN_FADE_MS, planScreenEffect } from "@/player/interpreter/screenEffectPlan";
 import type { RuntimeCameraTarget } from "@/project/sessionRuntimeTypes"
-import { beginCutsceneControl, endCutsceneControl } from "@/player/cutsceneControl";
+import { CUTSCENE_END_LABEL, beginCutsceneControl, endCutsceneControl } from "@/player/cutsceneControl";
 import { saveSessionCheckpoint } from "@/player/checkpoints";
 import { compileCutscene, CutsceneValidationError, withoutEndingBeats, type CutsceneBeat } from "@/editor/cutscene";
 import { addFollowerToSession, removeFollowerFromSession, syncPartyFollowers } from "@/project/followers";
@@ -903,7 +903,14 @@ export function executeCommand(
       return pause("stopAudio", command.channel === undefined ? { kind: "stopAudio" } : { kind: "stopAudio", channel: command.channel });
     case "cutsceneControl":
       if (command.mode === "begin") beginCutsceneControl(state.session, state.currentEventId, command.skippable === true);
-      else endCutsceneControl(state.session, state.currentEventId);
+      else {
+        endCutsceneControl(state.session, state.currentEventId);
+        // `cutscene_end` 라벨 없이 `cutsceneControl(end)` 만 둔 컷신도 끝까지 빨리 감은 뒤 정상 해제한다.
+        if (state.fastForwardLabel === CUTSCENE_END_LABEL && !hasLabel(state.stack, CUTSCENE_END_LABEL)) {
+          state.fastForwardLabel = undefined;
+          state.onFastForwardEnd?.();
+        }
+      }
       return resumeNext(frame);
     case "displayTextSettings": {
       state.session.messageWindowSettings = {

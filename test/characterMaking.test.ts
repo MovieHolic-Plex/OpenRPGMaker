@@ -4,7 +4,14 @@ import { createBlankProject } from "@/project/defaults";
 import type { Command, Project } from "@/project/types";
 import type { CinematicStillResult } from "@/editor/openingImageGeneration";
 import type { ToolContext } from "@/editor/tools/types";
-import { facelessFitCharacters, facelessNewAppearances, makeCharacters, misfitCharacters, drawFaces } from "../scripts/lib/piCharacterMaking";
+import { facelessFitCharacters, facelessNewAppearances, makeCharacters, misfitCharacters, drawFaces, pointFacesAtAppearance } from "../scripts/lib/piCharacterMaking";
+import { reconcileFaceWithCharset, reviewedCharsetFaceRow } from "@/assets/reviewedCharsetFaces";
+import { reconcileSharedFaceWithCharset } from "@/project/sharedCharacterFaceResolver";
+import { queryNpcGraphics, resolveNpcGraphic, unmatchedNpcGraphicTerms, withNpcGraphicCatalogFilter } from "@/assets/charsetQuery";
+import { characterRoleOf, chipFitsRole, charsetEntryOf } from "@/ai/characterFit";
+import { compileSimplePage } from "@/editor/tools/eventCompile";
+import { resolveActorAppearance } from "@/project/characterAppearances";
+import { repairFaceMatches } from "@/project/faceMatchRepair";
 import { pointPairedFacesAtAppearance } from "@/editor/characterAppearanceGeneration";
 import { resizeMap } from "@/editor/actions";
 import { editorState } from "@/editor/editorState";
@@ -72,7 +79,7 @@ describe("characterMaking", () => {
       const ctx: ToolContext = { project: structuredClone(base) };
       villager(ctx, "ev_a", "무기점 주인 A", VILLAGER_WOMAN);
       villager(ctx, "ev_b", "꽃집 소녀 B", VILLAGER_WOMAN);
-      const made = await makeCharacters(misfitCharacters(ctx.project, base), { ctx, runTool: (c, n, a) => runTool(c, n, a, { dryRun: false }), chipsLeft: 1, drawFace: async () => drew("appearance-face_t2") });
+      const made = await makeCharacters(misfitCharacters(ctx.project, base), { ctx, runTool: (c, n, a) => runTool(c, n, a, { dryRun: false }), chipsLeft: 1, startChip: async () => {}, drawFace: async () => drew("appearance-face_t2") });
       expect(made).toHaveLength(1);
       const chip = runTool(ctx, "generate_walk_chip", { name: "어부 할아버지", description: "old fisherman, straw hat", events: [{ mapId: ctx.project.startMapId, eventId: "ev_b" }] }, { dryRun: false });
       expect(chip.ok, chip.summary).toBe(true);
@@ -86,7 +93,7 @@ describe("characterMaking", () => {
       const base = createBlankProject();
       const ctx: ToolContext = { project: structuredClone(base) };
       villager(ctx, "ev_weapon", "무기점 주인 도르간", VILLAGER_WOMAN, { textureKey: "tex_easyrpg_charset_people1", characterIndex: 5 });
-      const [made] = await makeCharacters(misfitCharacters(ctx.project, base), { ctx, runTool: (c, n, a) => runTool(c, n, a, { dryRun: false }), chipsLeft: 5, drawFace: async () => drew("appearance-face_t4") });
+      const [made] = await makeCharacters(misfitCharacters(ctx.project, base), { ctx, runTool: (c, n, a) => runTool(c, n, a, { dryRun: false }), chipsLeft: 5, startChip: async () => {}, drawFace: async () => drew("appearance-face_t4") });
       const again = runTool(ctx, "make_villager", { mapId: ctx.project.startMapId, id: "ev_weapon", name: "무기점 주인 도르간", home: { x: 2, y: 3 }, movement: "fixed" }, { dryRun: false });
       expect(again.ok, again.summary).toBe(true);
       expect(faces(ctx.project, "ev_weapon").some((command) => command.appearanceId === made!.appearanceId)).toBe(true);
@@ -119,7 +126,7 @@ describe("characterMaking", () => {
       const base = createBlankProject();
       const ctx: ToolContext = { project: structuredClone(base) };
       villager(ctx, "ev_weapon", "무기점 주인 도르간", VILLAGER_WOMAN);
-      const [made] = await makeCharacters(misfitCharacters(ctx.project, base), { ctx, runTool: (c, n, a) => runTool(c, n, a, { dryRun: false }), chipsLeft: 5, drawFace: async () => drew("opening-still_x") });
+      const [made] = await makeCharacters(misfitCharacters(ctx.project, base), { ctx, runTool: (c, n, a) => runTool(c, n, a, { dryRun: false }), chipsLeft: 5, startChip: async () => {}, drawFace: async () => drew("opening-still_x") });
       expect(made!.faceResourceId).toBeUndefined();
       expect(ctx.project.assets.uploaded["opening-still_x"]).toBeUndefined();
     });
@@ -155,10 +162,127 @@ describe("characterMaking", () => {
       const targets = facelessFitCharacters(ctx.project, base);
       expect(targets).toHaveLength(1);
       let draws = 0;
-      const [made] = await makeCharacters(targets, { ctx, runTool: (c, n, a) => runTool(c, n, a, { dryRun: false }), chipsLeft: 5, faceOnly: true, drawFace: async () => { draws += 1; return drew("appearance-face_t7"); } });
+      const seenTargets: unknown[] = [];
+      const [made] = await makeCharacters(targets, { ctx, runTool: (c, n, a) => runTool(c, n, a, { dryRun: false }), chipsLeft: 5, faceOnly: true, drawFace: async (args) => { draws += 1; seenTargets.push(args.appearancePortrait); return drew("appearance-face_t7"); } });
       expect(draws).toBe(1);
+      expect((seenTargets[0] as { charset?: { resourceId: string; characterIndex: number } }).charset).toEqual({ resourceId: "tex_oprn_charset_fantasy_people1", characterIndex: 3 });
       const wearing = ctx.project.maps[ctx.project.startMapId]!.events.filter((event) => event.pages?.some((page) => page.graphic?.appearanceId === made!.appearanceId));
       expect(wearing.map((event) => event.id).sort()).toEqual(["ev_bard1", "ev_bard2"]);
+    });
+
+    it("걷기 칩 시작이 실패하거나 경로가 없으면 외형 연결을 되돌리고 새 얼굴을 그리지 않는다", async () => {
+      const base = createBlankProject();
+      const ctx: ToolContext = { project: structuredClone(base) };
+      villager(ctx, "ev_herb", "약초상 다라", "charset:tex_easyrpg_charset_people5:6", { textureKey: "tex_easyrpg_charset_people5", characterIndex: 6 });
+      const beforeFaces = faces(ctx.project, "ev_herb").map((command) => command.resourceId);
+      let drawCalls = 0;
+      const [failed] = await makeCharacters(misfitCharacters(ctx.project, base), {
+        ctx,
+        runTool: (c, n, a) => runTool(c, n, a, { dryRun: false }),
+        chipsLeft: 5,
+        startChip: async () => { throw new Error("char-gen 생성기가 이 컴퓨터에 없어요."); },
+        drawFace: async () => { drawCalls += 1; return drew("appearance-face_should_not_exist"); },
+      });
+      expect(drawCalls).toBe(0);
+      expect(failed!.chipStarted).toBe(false);
+      expect(failed!.faceResourceId).toBeUndefined();
+      expect(ctx.project.database.characterAppearances ?? []).toHaveLength(0);
+      expect(ctx.project.maps[ctx.project.startMapId]!.events.find((e) => e.id === "ev_herb")?.pages?.[0]?.graphic?.appearanceId).toBeUndefined();
+      expect(faces(ctx.project, "ev_herb").map((command) => command.resourceId)).toEqual(beforeFaces);
+
+      const [noPath] = await makeCharacters(misfitCharacters(ctx.project, base), {
+        ctx,
+        runTool: (c, n, a) => runTool(c, n, a, { dryRun: false }),
+        chipsLeft: 5,
+        drawFace: async () => { drawCalls += 1; return drew("appearance-face_should_not_exist_2"); },
+      });
+      expect(drawCalls).toBe(0);
+      expect(noPath!.chipStarted).toBe(false);
+      expect(ctx.project.database.characterAppearances ?? []).toHaveLength(0);
+    });
+
+    it("대응표에 행이 없는 번들 차셋(FantasyPeople·Heroes)과 공용 흉상 파생도 짝 대조를 통과하지 않는다", () => {
+      expect(reviewedCharsetFaceRow("tex_oprn_charset_fantasy_people1", 0)?.status).toBe("no-face");
+      expect(reconcileFaceWithCharset("easyrpg-faceset-people1-03", "tex_oprn_charset_fantasy_people1", 0).faceResourceId).toBeNull();
+      expect(reconcileSharedFaceWithCharset("easyrpg-faceset-people1-03", "tex_oprn_charset_heroes1", 0).faceResourceId).toBeNull();
+      expect(reconcileSharedFaceWithCharset("shared-purple-mage-expressions-bust-base", "tex_easyrpg_charset_people5", 6).faceResourceId).toBe("generated-faceset-missing-party-people-07");
+      expect(reconcileSharedFaceWithCharset("shared-people1-old-man-expressions-bust-base", "tex_easyrpg_charset_people1", 6).faceResourceId).toBe("shared-people1-old-man-expressions-bust-base");
+    });
+
+    it("역할 동의어(약초상·연금술사·도구상 등)는 태그 일치와 나이 제약을 지킨다", () => {
+      expect(queryNpcGraphics("연금술사", 3)[0]?.entry.label).toContain("연금술");
+      const herbFemale = queryNpcGraphics("약초상 여자", 20);
+      expect(herbFemale.length).toBeGreaterThan(0);
+      expect(herbFemale.every((m) => m.entry.gender === "female")).toBe(true);
+      expect(unmatchedNpcGraphicTerms("약초상 여자", charsetEntryOf("tex_easyrpg_charset_people1", 3)!)).toEqual(["약초상"]);
+      expect(withNpcGraphicCatalogFilter((e) => e.textureKey.startsWith("tex_easyrpg_charset_"), () => resolveNpcGraphic("약초상 여자"))).toBeNull();
+      expect(chipFitsRole(charsetEntryOf("tex_oprn_charset_fantasy_people2", 2), "약초상 다라").fits).toBe(false);
+      expect(characterRoleOf("어린이 마법사", "어린이 마법사")?.child).toBe(true);
+    });
+
+    it("resolveActorAppearance·repairFaceMatches·placeSpeakerFace·pointFacesAtAppearance 가 외형·다른 화자 경계를 지킨다", () => {
+      const project = createBlankProject();
+      project.database.characterAppearances = [
+        { id: "app_fp", name: "영웅", description: "", charset: { resourceId: "tex_oprn_charset_fantasy_people1", characterIndex: 0 } },
+        { id: "app_old", name: "노인", description: "", charset: { resourceId: "tex_easyrpg_charset_people1", characterIndex: 6 } },
+      ];
+      project.database.actors[0]!.appearanceId = "app_fp";
+      project.database.actors[0]!.faceResourceId = "easyrpg-faceset-actor1-00";
+      expect(resolveActorAppearance(project, project.database.actors[0]!).faceResourceId).toBeUndefined();
+      // 같은 인물의 공용 흉상 파생은 유지한다.
+      project.database.actors[0]!.appearanceId = "app_old";
+      project.database.actors[0]!.faceResourceId = "shared-people1-old-man-expressions-bust-base";
+      expect(resolveActorAppearance(project, project.database.actors[0]!).faceResourceId).toBe("shared-people1-old-man-expressions-bust-base");
+
+      const map = project.maps[project.startMapId]!;
+      map.events.push({
+        id: "ev_narration_mismatch",
+        name: "노인",
+        x: 3,
+        y: 3,
+        pages: [{
+          id: "p1",
+          conditions: [],
+          graphic: { sprite: { type: "bundled", id: "tex_easyrpg_charset_people1" }, pattern: 6 * 3 + 1 },
+          trigger: { kind: "action" },
+          priority: "same",
+          overlapForbidden: true,
+          movement: { type: "fixed", speed: 3, frequency: 3 },
+          commands: [
+            { kind: "changeFace", resourceId: "", position: "left", flipHorizontally: false },
+            { kind: "text", body: "바람이 분다." },
+            { kind: "changeFace", resourceId: "easyrpg-faceset-people1-00", position: "left", flipHorizontally: false },
+            { kind: "text", speaker: "다른NPC", body: "안녕." },
+            { kind: "changeFace", resourceId: "easyrpg-faceset-monster-00", position: "left", flipHorizontally: false },
+            { kind: "text", speaker: "노인", body: "어서 오게." },
+          ],
+        }],
+      });
+      const fixed = repairFaceMatches(project);
+      expect(fixed.eventFaces).toBeGreaterThanOrEqual(1);
+      const ev = map.events.find((e) => e.id === "ev_narration_mismatch")!;
+      expect((ev.pages[0]!.commands[2] as Extract<Command, { kind: "changeFace" }>).resourceId).toBe("easyrpg-faceset-people1-00");
+      expect((ev.pages[0]!.commands[4] as Extract<Command, { kind: "changeFace" }>).resourceId).not.toBe("easyrpg-faceset-monster-00");
+
+      // pointFacesAtAppearance 도 다른 화자의 초상은 건드리지 않는다.
+      pointFacesAtAppearance(project, project.startMapId, "ev_narration_mismatch", "app_old");
+      expect((ev.pages[0]!.commands[2] as Extract<Command, { kind: "changeFace" }>).appearanceId).toBeUndefined();
+      expect((ev.pages[0]!.commands[4] as Extract<Command, { kind: "changeFace" }>).appearanceId).toBe("app_old");
+
+      // compileSimplePage 는 appearanceId 기반 changeFace 를 삽입하고 내레이션에서는 appearanceId 를 비운다.
+      const compiled = compileSimplePage("p_app", "다라", {
+        commands: [
+          { kind: "text", speaker: "다라", body: "안녕" },
+          { kind: "text", body: "내레이션" },
+          { kind: "text", speaker: "다라", body: "다시 안녕" },
+        ],
+      }, { appearanceId: "app_old", sprite: { type: "bundled", id: "tex_easyrpg_charset_people1" }, pattern: 0, direction: "down", transparent: false });
+      const faceCmds = compiled.commands.filter((c): c is Extract<Command, { kind: "changeFace" }> => c.kind === "changeFace");
+      expect(faceCmds).toHaveLength(3);
+      expect(faceCmds[0]!.appearanceId).toBe("app_old");
+      expect(faceCmds[1]!.appearanceId).toBeUndefined();
+      expect(faceCmds[1]!.resourceId).toBe("");
+      expect(faceCmds[2]!.appearanceId).toBe("app_old");
     });
   });
 });

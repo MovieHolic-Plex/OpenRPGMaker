@@ -12,7 +12,9 @@
 // 자동 플레이와 플레이어 어느 쪽에서도 그 문을 밟지 못해 엔딩이 실질적으로 잠겼다. touch 문 칸을
 // 차단으로 보고 가장 큰 통행 묶음에 문이 실제로 접하는지 본다(→ transferGatesStayApproachable).
 import { canMove, isPassable } from "@/project/collision";
+import { readMap } from "@/project/lazyTilesetRead";
 import type { GameEvent, GameMap, Project } from "@/project/types";
+import { readOnlyProjectView, readOnlyTilesetsView } from "./changeset";
 import { inMapBounds, type Point } from "./mapHelpers";
 import { handInteriorMapExits } from '@/editor/handInterior/exits';
 import { ToolError } from './types';
@@ -22,11 +24,12 @@ const NON_EDGE_RADIUS = 8;
 /** doorAt는 한 칸 문 그림의 하단이다. 넓게 열린 실내를 그 문에 연결해 성공시키지 않는다. */
 export function assertDoorExitWidths(project: Project, a: GameMap, gateA: Point, b: GameMap, gateB: Point, doorA?: Point, doorB?: Point): void {
   if (!doorA && !doorB) return;
+  const roProject = readOnlyTilesetsView(project);
   const width = (map: GameMap, gate: Point, door?: Point): number | undefined => {
     if (door) return 1;
     if (map.tilesetId !== 'atlas_biome_interior' && !(map.tilesetId === 'jp_city' && map.climate?.mode === 'indoor')) return undefined;
     if (gate.y !== map.height - 1) return undefined;
-    return handInteriorMapExits(project, map).find(span => gate.x >= span.x && gate.x < span.x + span.width)?.width;
+    return handInteriorMapExits(roProject, map).find(span => gate.x >= span.x && gate.x < span.x + span.width)?.width;
   };
   const wa = width(a, gateA, doorA), wb = width(b, gateB, doorB);
   if (wa !== undefined && wb !== undefined && wa !== wb) throw new ToolError(`문과 실내 출구의 가로 폭이 다릅니다: ${a.name} ${wa}칸 ↔ ${b.name} ${wb}칸. 한 칸 문이면 실내 남쪽 출구도 한 칸만 열고 다시 연결하세요.`, { code: 'transfer-door-width' });
@@ -164,20 +167,42 @@ export function transferGatesStayApproachable(
 export function playerAnchors(project: Project, map: GameMap): Point[] {
   const anchors: Point[] = [];
   if (project.startMapId === map.id && project.startPos) anchors.push({ x: project.startPos.x, y: project.startPos.y });
-  const visit = (node: unknown): void => {
-    if (Array.isArray(node)) { for (const item of node) visit(item); return; }
+  const targetMapId = map.id;
+  const visitCommands = (node: unknown): void => {
+    if (Array.isArray(node)) {
+      for (let i = 0; i < node.length; i += 1) visitCommands(node[i]);
+      return;
+    }
     if (!node || typeof node !== "object") return;
     const record = node as Record<string, unknown>;
-    if (record.kind === "transfer" && record.mapId === map.id && typeof record.x === "number" && typeof record.y === "number") {
-      anchors.push({ x: record.x, y: record.y });
+    if (record.kind === "transfer") {
+      if (record.mapId === targetMapId && typeof record.x === "number" && typeof record.y === "number") {
+        anchors.push({ x: record.x, y: record.y });
+      }
+      return;
     }
-    for (const value of Object.values(record)) if (value && typeof value === "object") visit(value);
+    for (const key in record) {
+      if (key === "conditions" || key === "condition" || key === "graphic" || key === "route" || key === "moveRoute") continue;
+      const value = record[key];
+      if (value && typeof value === "object") visitCommands(value);
+    }
   };
-  for (const other of Object.values(project.maps)) {
-    if (other.id === map.id) continue;
-    for (const event of other.events) visit(event.pages ?? event.commands);
+  for (const id of Object.keys(project.maps)) {
+    if (id === targetMapId) continue;
+    const other = readMap(project.maps, id);
+    if (!other) continue;
+    for (const event of other.events) {
+      if (event.pages) {
+        for (const page of event.pages) visitCommands(page.commands);
+      } else if (event.commands) {
+        visitCommands(event.commands);
+      }
+    }
   }
-  for (const common of project.commonEvents ?? []) visit(common);
+  const commonEvents = readOnlyProjectView(project).commonEvents;
+  if (commonEvents) {
+    for (const common of commonEvents) visitCommands(common.commands);
+  }
   return anchors.filter((point) => inMapBounds(map, point.x, point.y));
 }
 

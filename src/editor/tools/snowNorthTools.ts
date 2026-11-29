@@ -4,6 +4,7 @@
 // 모양은 prehistoricTools 와 같다.
 import { isSnowNorthTilesetDef, SNOW_NORTH_TILESET_ID } from "@/ai/snowNorthPolicy";
 import { isPassable } from "@/project/collision";
+import { readTileset } from "@/project/lazyTilesetRead";
 import { EXIT_SIDES_SCHEMA, exitSidesArg } from "@/project/composerExitRoads";
 import { setLayerTileAt } from "@/project/mapLayers";
 import { clearTileStack } from "@/project/mapOverlayTiles";
@@ -14,6 +15,7 @@ import {
   SNOW_NORTH_MIN_SIZE, SNOW_NORTH_OUTDOOR_STYLES, SNOW_NORTH_ROOM_STYLES, composeSnowNorth, snowNorthPaletteFromTileset, type SnowNorthStyle,
 } from "@/project/snowNorthComposer";
 import type { GameEvent, GameMap, MapId, Project } from "@/project/types";
+import { readMapsValues, readOnlyTilesetsView } from "./changeset";
 import { requireMap } from "./mapHelpers";
 import { ToolError, type ToolDefinition, type ToolExecResult } from "./types";
 
@@ -75,7 +77,7 @@ export const COMPOSE_SNOW_NORTH_MAP_TOOL: ToolDefinition = {
   run(draft: Project, args): ToolExecResult {
     const style = typeof args.style === "string" && ALL_STYLES.includes(args.style) ? args.style as SnowNorthStyle : null;
     if (!style) throw new ToolError(`style 은 ${ALL_STYLES.join("|")} 중 하나다`, { code: "invalid-args" });
-    const tileset = draft.tilesets[SNOW_NORTH_TILESET_ID];
+    const tileset = readTileset(draft.tilesets, SNOW_NORTH_TILESET_ID);
     if (!tileset || !isSnowNorthTilesetDef(tileset)) throw new ToolError("이 프로젝트에 북방 설원 칩셋(snow_north)이 없다", { code: "tileset-not-found" });
     const min = SNOW_NORTH_MIN_SIZE[style];
     const seed = typeof args.seed === "number" && Number.isInteger(args.seed) ? args.seed : 0;
@@ -95,7 +97,7 @@ export const COMPOSE_SNOW_NORTH_MAP_TOOL: ToolDefinition = {
     }
     if (!mapId) throw new ToolError("mapId 가 없고 지금 보는 맵도 없다 — 북방 설원 맵 id 를 주거나 newMap:{name} 으로 새 맵을 만든다", { code: "map-not-found" });
     const map = created ?? requireMap(draft, mapId);
-    if (!created && !isSnowNorthTilesetDef(draft.tilesets[map.tilesetId])) throw new ToolError(`맵 '${map.name}'(${mapId}) 의 칩셋 '${map.tilesetId}' 은 북방 설원 칩셋(snow_north)이 아니다 — newMap:{name} 을 주면 새 북방 설원 맵을 만들어 짓는다`, { code: "wrong-tileset", mapId });
+    if (!created && !isSnowNorthTilesetDef(readTileset(draft.tilesets, map.tilesetId))) throw new ToolError(`맵 '${map.name}'(${mapId}) 의 칩셋 '${map.tilesetId}' 은 북방 설원 칩셋(snow_north)이 아니다 — newMap:{name} 을 주면 새 북방 설원 맵을 만들어 짓는다`, { code: "wrong-tileset", mapId });
     if (map.width < min.w || map.height < min.h) throw new ToolError(`맵이 작다(${map.width}×${map.height}) — ${style} 는 ${min.w}×${min.h} 이상이어야 한다. resize_map 하거나 newMap 으로 새로 만든다`, { code: "map-too-small", mapId });
     if (!created && !isUntouched(map) && args.replace !== true) throw new ToolError("이미 칠한 맵이다 — 지우고 다시 깔려면 replace:true 를 준다(이벤트는 남는다)", { code: "map-not-blank", mapId });
     let r;
@@ -103,20 +105,19 @@ export const COMPOSE_SNOW_NORTH_MAP_TOOL: ToolDefinition = {
     try { r = composeSnowNorth({ width: map.width, height: map.height, style, seed, ...(exits.length ? { exits } : {}) }, pal); }
     catch (e) { throw new ToolError(`북방 설원 맵을 짜지 못했다 — ${(e as Error).message}`, { code: "compose-failed", mapId }); }
 
-    const next = structuredClone(draft);
-    if (created) next.maps[mapId] = structuredClone(created);
-    const target = next.maps[mapId]!;
+    const target = structuredClone(created ?? map) as GameMap;
+    const roView = readOnlyTilesetsView(draft);
     for (let i = 0; i < target.lowerTiles.length; i++) { setLayerTileAt(target, 3, i, -1); setLayerTileAt(target, 4, i, -1); clearTileStack(target, "upper", i); }
     target.lowerTiles = [...r.lower];
     target.upperTiles = [...r.upper];
     const errs: string[] = [];
     const W = target.width;
-    if (!walkable(next, target, r.start.x, r.start.y)) errs.push(`시작 칸 (${r.start.x},${r.start.y}) 이 막혔다`);
-    const seen = walkable(next, target, r.start.x, r.start.y) ? reachable(next, target, r.start) : new Set<number>();
+    if (!walkable(roView, target, r.start.x, r.start.y)) errs.push(`시작 칸 (${r.start.x},${r.start.y}) 이 막혔다`);
+    const seen = walkable(roView, target, r.start.x, r.start.y) ? reachable(roView, target, r.start) : new Set<number>();
     for (const d of r.buildings) {
-      for (const c of d.doors) if (walkable(next, target, c.x, c.y)) errs.push(`${d.name} 문 칸 (${c.x},${c.y}) 이 열려 있다`);
+      for (const c of d.doors) if (walkable(roView, target, c.x, c.y)) errs.push(`${d.name} 문 칸 (${c.x},${c.y}) 이 열려 있다`);
       for (const c of d.access) {
-        if (!walkable(next, target, c.x, c.y)) errs.push(`${d.name} 접근칸 (${c.x},${c.y}) 이 막혔다`);
+        if (!walkable(roView, target, c.x, c.y)) errs.push(`${d.name} 접근칸 (${c.x},${c.y}) 이 막혔다`);
         else if (!seen.has(c.y * W + c.x)) errs.push(`${d.name} 접근칸 (${c.x},${c.y}) 에 시작 칸에서 닿지 못한다`);
       }
     }
@@ -129,13 +130,15 @@ export const COMPOSE_SNOW_NORTH_MAP_TOOL: ToolDefinition = {
       addMapLocation(target, { name: `${d.name}`, x: d.rect.x, y: d.rect.y, w: d.rect.w, h: d.rect.h, note: `문 (${door.x},${door.y}) 외 ${d.doors.length - 1}칸 · 접근칸 (${acc.x},${acc.y}) — 실내는 compose_snow_north_map({style:"cabin"|"longhall"|"tavern"|"sauna"|"ice-cave", newMap}) 으로 짓고 link_snow_north_interior 로 잇는다`, tags: ["snow-north-building", d.kit] });
     }
     for (const z of r.zones) addMapLocation(target, { name: z.name, ...z.rect, note: z.use, tags: ["snow-north-zone", COMPOSED_LAYOUT_TAG] });
-    if (created) {
-      const parent = parentId && next.maps[parentId] ? parentId : "";
-      if (!insertTreeNode(next.mapTree, { mapId: mapId as MapId, children: [] }, parent as MapId)) insertTreeNode(next.mapTree, { mapId: mapId as MapId, children: [] }, "" as MapId);
-      if (!next.maps[next.mapTree.mapId]) next.mapTree = { mapId: mapId as MapId, children: [] };
+    let nextMapTree = created ? structuredClone(draft.mapTree) : undefined;
+    if (created && nextMapTree) {
+      const hasMap = (id: string) => id === mapId || Object.prototype.hasOwnProperty.call(draft.maps, id);
+      const parent = parentId && hasMap(parentId) ? parentId : "";
+      if (!insertTreeNode(nextMapTree, { mapId: mapId as MapId, children: [] }, parent as MapId)) insertTreeNode(nextMapTree, { mapId: mapId as MapId, children: [] }, "" as MapId);
+      if (!hasMap(nextMapTree.mapId)) nextMapTree = { mapId: mapId as MapId, children: [] };
     }
-    const blocked = (target.events ?? []).filter((e) => !walkable(next, target, e.x, e.y)).map((e) => `${e.name ?? e.id}(${e.x},${e.y})`);
-    if (created) { draft.maps[mapId] = target; draft.mapTree = next.mapTree; }
+    const blocked = (target.events ?? []).filter((e) => !walkable(roView, target, e.x, e.y)).map((e) => `${e.name ?? e.id}(${e.x},${e.y})`);
+    if (created && nextMapTree) { draft.maps[mapId] = target; draft.mapTree = nextMapTree; }
     else draft.maps[mapId] = target;
     const indoor = (SNOW_NORTH_ROOM_STYLES as readonly string[]).includes(style);
     return {
@@ -155,7 +158,7 @@ function gateEvent(id: string, name: string, at: Cell, to: { mapId: string; x: n
   } as GameEvent;
 }
 function uniqueEventId(project: Project, base: string): string {
-  const used = new Set(Object.values(project.maps).flatMap((m) => (m.events ?? []).map((e) => e.id)));
+  const used = new Set(readMapsValues(project).flatMap((m) => (m.events ?? []).map((e) => e.id)));
   let id = base, n = 2;
   while (used.has(id)) id = `${base}_${n++}`;
   return id;
@@ -193,7 +196,7 @@ export const LINK_SNOW_NORTH_INTERIOR_TOOL: ToolDefinition = {
     const mapId = typeof args.mapId === "string" && args.mapId.trim() ? args.mapId.trim() : "";
     if (!mapId) throw new ToolError("mapId 가 없고 지금 보는 맵도 없다 — 야외 북방 설원 맵 id 를 준다", { code: "map-not-found" });
     const outer = requireMap(draft, mapId);
-    if (!isSnowNorthTilesetDef(draft.tilesets[outer.tilesetId])) throw new ToolError(`맵 ${mapId} 의 칩셋 ${outer.tilesetId} 는 snow_north 가 아니다 — 북방 설원 야외 맵에서만 쓴다`, { code: "tileset-family-mismatch", mapId });
+    if (!isSnowNorthTilesetDef(readTileset(draft.tilesets, outer.tilesetId))) throw new ToolError(`맵 ${mapId} 의 칩셋 ${outer.tilesetId} 는 snow_north 가 아니다 — 북방 설원 야외 맵에서만 쓴다`, { code: "tileset-family-mismatch", mapId });
     const interiorId = typeof args.interiorMapId === "string" ? args.interiorMapId.trim() : "";
     const interior = requireMap(draft, interiorId);
     if (interior.id === outer.id) throw new ToolError("실내 맵이 야외 맵과 같다", { code: "invalid-args" });

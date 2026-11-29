@@ -18,6 +18,7 @@ import { createPlayerStatusMenuSnapshot, statusMenuCommandLabel, listStatusMenuC
 import { usesMonsterParty } from "@/player/playerMonsterPartyModel";
 import type { PlayerStatusMenuOptions } from "@/player/playerStatusMenuTypes";
 import { statusMenuDetailOptions } from "@/player/playerStatusMenu";
+import { isTouchUiHost } from "@/player/touchTap";
 import { isEmeraldMonsterStyle } from "@/project/emeraldMonsterStyle";
 import { usesRelationshipMenu } from "@/project/relationshipMenu";
 import { gameHasCombat } from "@/project/combatPresence";
@@ -25,6 +26,7 @@ import { canEquip, effectiveActorEquipment } from "@/project/equipmentRules";
 import { equipmentSlots } from "@/project/equipmentSlots";
 import { normalizeActorRecord } from "@/project/actorModel";
 import { effectiveActorClassId } from "@/project/sessionClass";
+import { actorOwnedSkillIds } from "@/project/growth/runtime";
 import { resolvePlayResolution } from "@/project/playResolution";
 import { resolveTerms } from "@/project/terms";
 import type { PlaySession } from "@/project/session";
@@ -69,6 +71,7 @@ export type HubBoard = {
   readonly h: number;
   readonly zoom: number;
   readonly tall: boolean;
+  readonly touch?: boolean;
   readonly offsetX?: number;
   readonly offsetY?: number;
 };
@@ -97,9 +100,11 @@ function liveStageLogicalSize(project: Project, viewport: HTMLElement | null): {
 }
 
 export function hubBoardFor(project: Project, viewport: HTMLElement | null): HubBoard {
+  const touch = isTouchUiHost(viewport);
+  const withTouch = (b: HubBoard): HubBoard => (touch ? { ...b, touch: true } : b);
   if (viewport?.dataset.windowPanel) {
     const h = Number.parseFloat(viewport.style.getPropertyValue("--panel-h")) || 300;
-    return { w: 320, h: Math.round(h), zoom: 1, tall: true, offsetX: 0, offsetY: 0 };
+    return withTouch({ w: 320, h: Math.round(h), zoom: 1, tall: true, offsetX: 0, offsetY: 0 });
   }
   const res = liveStageLogicalSize(project, viewport);
   const fit = Math.min(res.width / 480, res.height / 270);
@@ -112,40 +117,40 @@ export function hubBoardFor(project: Project, viewport: HTMLElement | null): Hub
     if (availW >= HUB_MIN_TALL_W && availH >= HUB_MIN_TALL_H) {
       const w = Math.min(420, availW);
       const h = Math.min(HUB_MAX_TALL_H, availH);
-      return {
+      return withTouch({
         w, h, zoom: intZoom, tall: true,
         offsetX: Math.floor((res.width - w * intZoom) / 2),
         offsetY: Math.floor((res.height - h * intZoom) / 2),
-      };
+      });
     }
     const s = Math.min(availW / HUB_MIN_TALL_W, availH / HUB_MIN_TALL_H);
     const w = HUB_MIN_TALL_W;
     const h = Math.min(HUB_MAX_TALL_H, Math.max(HUB_MIN_TALL_H, Math.round(availH / Math.max(s, 0.01))));
     const scale = Math.min(res.width / w, res.height / h);
-    return {
+    return withTouch({
       w, h, zoom: scale, tall: true,
       offsetX: Math.floor((res.width - w * scale) / 2),
       offsetY: Math.floor((res.height - h * scale) / 2),
-    };
+    });
   }
   if (availW >= HUB_MIN_LANDSCAPE_W && availH >= HUB_MIN_LANDSCAPE_H) {
     const w = Math.min(HUB_MAX_LANDSCAPE_W, availW);
     const h = Math.min(HUB_MAX_LANDSCAPE_H, availH);
-    return {
+    return withTouch({
       w, h, zoom: intZoom, tall: false,
       offsetX: Math.floor((res.width - w * intZoom) / 2),
       offsetY: Math.floor((res.height - h * intZoom) / 2),
-    };
+    });
   }
   const s = Math.min(availW / HUB_MIN_LANDSCAPE_W, availH / 240);
   const w = Math.min(HUB_MAX_LANDSCAPE_W, Math.max(HUB_MIN_LANDSCAPE_W, Math.round(availW / Math.max(s, 0.01))));
   const h = Math.min(HUB_MAX_LANDSCAPE_H, Math.max(240, Math.round(availH / Math.max(s, 0.01))));
   const scale = Math.min(res.width / w, res.height / h);
-  return {
+  return withTouch({
     w, h, zoom: scale, tall: false,
     offsetX: Math.floor((res.width - w * scale) / 2),
     offsetY: Math.floor((res.height - h * scale) / 2),
-  };
+  });
 }
 
 export type HubMenuOptions = PlayerStatusMenuOptions & {
@@ -391,10 +396,11 @@ function bind(node: HTMLElement | null, run: (() => void) | undefined): void {
 
 function drawHead(ctx: Ctx, title: string, actorKeys: boolean): void {
   const { board } = ctx;
+  const touch = Boolean(board.touch);
   box(ctx, "hub-head", M, M, board.w - 2 * M, 18,
     `<button type="button" class="ttl" data-hub-k="back" data-hub-back="true" data-testid="hub-back">‹ ${esc(title)}</button>`
-    + `<span class="sm faint hub-head-hint">Esc 돌아가기</span>`
-    + (actorKeys && ctx.options.session.partyActorIds.length > 1 ? `<span class="kb">Q</span><span class="kb">E</span><span class="sm faint">동료</span>` : ""));
+    + `<span class="sm faint hub-head-hint">${touch ? "B 돌아가기" : "Esc 돌아가기"}</span>`
+    + (!touch && actorKeys && ctx.options.session.partyActorIds.length > 1 ? `<span class="kb">Q</span><span class="kb">E</span><span class="sm faint">동료</span>` : ""));
 }
 
 type WhoRow = { readonly html?: string; readonly cls?: string; readonly run?: () => void; readonly reason?: string; readonly testId?: string };
@@ -474,7 +480,8 @@ function drawHub(ctx: Ctx): void {
   });
 
   tiles.forEach((command, index) => {
-    const html = `<div class="t ttl"><span class="hand"></span>${esc(statusMenuCommandLabel(command, options.waitModeEnabled ?? true, project))}<span class="sm faint k">${index + 1}</span></div>${tileSummary(ctx, command)}`;
+    const keyHint = board.touch ? "" : `<span class="sm faint k">${index + 1}</span>`;
+    const html = `<div class="t ttl"><span class="hand"></span>${esc(statusMenuCommandLabel(command, options.waitModeEnabled ?? true, project))}${keyHint}</div>${tileSummary(ctx, command)}`;
     const tile = box(ctx, "hub-tile", tx + (index % 2) * (tw + G), ty + Math.floor(index / 2) * (th + G), tw, th, html, "button");
     tile.dataset.hubK = `t${index}`;
     tile.dataset.hubGo = command;
@@ -482,7 +489,10 @@ function drawHub(ctx: Ctx): void {
     if (index === 0) tile.dataset.hubDefault = "true";
   });
 
-  const info = `<div class="info">${snapshot.showGold ?? true ? `<span class="acc" data-testid="status-menu-gold">${esc(snapshot.goldLabel)}</span>` : ""}<span class="dim nw">${esc(project.maps[session.currentMapId]?.name ?? "")}</span>${snapshot.chapterLabel ? `<span class="dim nw">${esc(snapshot.chapterLabel)}</span>` : ""}<span class="dim tm" data-testid="status-menu-time">${esc(snapshot.timeLabel)}</span></div>`;
+  const mapName = project.maps[session.currentMapId]?.name ?? "";
+  const chapter = snapshot.chapterLabel ?? "";
+  const showMap = mapName.length > 0 && !chapter.includes(mapName);
+  const info = `<div class="info">${snapshot.showGold ?? true ? `<span class="acc" data-testid="status-menu-gold">${esc(snapshot.goldLabel)}</span>` : ""}${showMap ? `<span class="dim nw">${esc(mapName)}</span>` : ""}${chapter ? `<span class="dim nw">${esc(chapter)}</span>` : ""}<span class="dim tm" data-testid="status-menu-time">${esc(snapshot.timeLabel)}</span></div>`;
   const sys = box(ctx, "hub-sys sm", sx, sy, sw, sh, info);
   const btns = document.createElement("div");
   btns.className = "btns";
@@ -523,12 +533,12 @@ function tileSummary(ctx: Ctx, command: HubTileCommand): string {
   }
   if (command === "skills") {
     const rows = ctx.snapshot.partyRows.flatMap((row) => {
-      const ids = new Set(session.actorSkillIds[row.actorId] ?? []);
+      const ids = new Set(actorOwnedSkillIds(project, session, row.actorId));
       return project.database.skills.filter((skill) => ids.has(skill.id) && skill.fieldCommonEventId).map((skill) => ({ row, skill }));
     });
     if (rows.length === 0) {
       const lead = ctx.snapshot.partyRows[0];
-      const count = lead ? (session.actorSkillIds[lead.actorId] ?? []).length : 0;
+      const count = lead ? actorOwnedSkillIds(project, session, lead.actorId).length : 0;
       return `<div class="sm nw">${lead ? `${esc(lead.name)} 기술 ${count}개` : ""}</div><div class="sm faint nw">필드에서 쓸 기술 없음</div>`;
     }
     return rows.slice(0, 2).map(({ row, skill }) => `<div class="sm nw">${esc(skill.name)} <span class="dim">${esc(row.name)}</span></div>`).join("") + `<div class="sm faint nw">필드에서 쓰는 기술</div>`;
@@ -638,9 +648,10 @@ function itemDetailHtml(ctx: Ctx, entry: StatusMenuDetailEntry, targeting: boole
   const eligibility = entry.facts?.find((fact) => fact.id === "eligibility");
   const description = (entry.description ?? "").replace(/\n/g, " ");
   const reason = entry.unavailableReason;
+  const confirmKey = ctx.board.touch ? "A" : "Enter";
   const go = targeting
     ? `<span class="hand"></span>누구에게? 초록 테두리 = 효과 있음`
-    : reason ? `<span class="faint">${esc(reason)}</span>` : entry.onActivate ? `<span class="hand"></span>Enter 사용` : `<span class="faint">쓰는 물건이 아닙니다</span>`;
+    : reason ? `<span class="faint">${esc(reason)}</span>` : entry.onActivate ? `<span class="hand"></span>${confirmKey} 사용` : `<span class="faint">쓰는 물건이 아닙니다</span>`;
   void session;
   return `<div class="dh">${iconHtml(project, entry.icon?.resourceId, 32, entry.label)}<div><div class="ttl" data-testid="hub-item-name">${esc(entry.label)}</div><div class="sm dim">${esc(kind)} · ${esc(entry.value)}${price ? ` · ${price}${esc(resolveTerms(project).gold)}` : ""}</div></div></div>`
     + `<p class="sm wrap" data-testid="hub-item-description">${esc(description)}</p>`
@@ -672,15 +683,17 @@ function drawSkills(ctx: Ctx): void {
     return `<button type="button" class="sk sm${field ? "" : " off"}${i === sel ? " cur" : ""}" data-hub-k="k${i}" data-hub-preview="true" data-testid="hub-skill-${esc(entry.testId ?? String(i))}"${i === sel ? ' data-hub-default="true"' : ""}><span class="nw">${esc(entry.label)}</span><span class="dim nw">${esc(cost.replace(/^[^\d]*\s/, ""))}</span></button>`;
   }).join("")}</div>`;
   const field = s ? Boolean(skillOf(s)?.fieldCommonEventId) : false;
+  const confirmKey = board.touch ? "A" : "Enter";
   const det = s
-    ? `<div class="ttl">${esc(s.label)}</div><div class="sm dim">${esc(s.value)}</div><p class="sm wrap">${esc((s.description ?? "").replace(/\n/g, " "))}</p><div class="go sm">${s.unavailableReason ? `<span class="faint">${esc(s.unavailableReason)}</span>` : field ? `<span class="hand"></span>Enter 필드에서 사용` : `<span class="faint">전투에서 씁니다</span>`}</div>`
+    ? `<div class="ttl">${esc(s.label)}</div><div class="sm dim">${esc(s.value)}</div><p class="sm wrap">${esc((s.description ?? "").replace(/\n/g, " "))}</p><div class="go sm">${s.unavailableReason ? `<span class="faint">${esc(s.unavailableReason)}</span>` : field ? `<span class="hand"></span>${confirmKey} 필드에서 사용` : `<span class="faint">전투에서 씁니다</span>`}</div>`
     : `<span class="faint sm">${esc(d.emptyLabel ?? "기술이 없습니다")}</span>`;
   const lw = 124;
   if (board.tall) {
-    cycleActorWho(ctx, M, y0, board.w - 2 * M, 48, actorId, true);
-    const gh = Math.floor((hh - 52) * 0.6);
-    box(ctx, "hub-skills-grid", M, y0 + 52, board.w - 2 * M, gh, grid);
-    box(ctx, "hub-detail", M, y0 + 56 + gh, board.w - 2 * M, hh - 56 - gh, det);
+    const whoH = 54;
+    cycleActorWho(ctx, M, y0, board.w - 2 * M, whoH, actorId, true);
+    const gh = Math.floor((hh - (whoH + 4)) * 0.6);
+    box(ctx, "hub-skills-grid", M, y0 + whoH + 4, board.w - 2 * M, gh, grid);
+    box(ctx, "hub-detail", M, y0 + whoH + 8 + gh, board.w - 2 * M, hh - (whoH + 8) - gh, det);
   } else {
     const rx = M + lw + 4;
     const gw = Math.min(200, Math.floor((board.w - rx - M) * 0.58));
@@ -757,13 +770,15 @@ function drawEquipment(ctx: Ctx): void {
   }).join("")}</div>`;
   const title = cand ? (cand.testId === "status-menu-equipment-item-none" ? "벗기" : cand.label) : show?.name ?? slots[slotIndex]?.label ?? "";
   const sub = cand ? `${currentEq?.name ?? "없음"} → ${candEq?.name ?? "없음"}` : "지금 장비";
-  const det = `<div class="dh">${iconHtml(project, show?.iconResourceId ?? show?.imageResourceId, 32)}<div><div class="ttl">${esc(title)}</div><div class="sm dim">${esc(sub)}</div></div></div>${compare}${show?.description ? `<p class="sm wrap clamp" style="--clamp:${tall ? 3 : 6}">${esc(show.description.replace(/\n/g, " "))}</p>` : ""}${cand ? '<div class="go sm"><span class="hand"></span>Enter 장착</div>' : ""}`;
+  const confirmKey = board.touch ? "A" : "Enter";
+  const det = `<div class="dh">${iconHtml(project, show?.iconResourceId ?? show?.imageResourceId, 32)}<div><div class="ttl">${esc(title)}</div><div class="sm dim">${esc(sub)}</div></div></div>${compare}${show?.description ? `<p class="sm wrap clamp" style="--clamp:${tall ? 3 : 6}">${esc(show.description.replace(/\n/g, " "))}</p>` : ""}${cand ? `<div class="go sm"><span class="hand"></span>${confirmKey} 장착</div>` : ""}`;
 
   if (tall) {
-    cycleActorWho(ctx, M, y0, board.w - 2 * M, 48, actorId, true, (row) => (who && !who.has(row.actorId) ? { cls: "no" } : {}));
-    const dh = Math.min(150, Math.floor((hh - 52) * 0.5));
-    box(ctx, "hub-doll", M, y0 + 52, board.w - 2 * M, dh, doll);
-    box(ctx, "hub-detail", M, y0 + 56 + dh, board.w - 2 * M, hh - 56 - dh, det);
+    const whoH = 54;
+    cycleActorWho(ctx, M, y0, board.w - 2 * M, whoH, actorId, true, (row) => (who && !who.has(row.actorId) ? { cls: "no" } : {}));
+    const dh = Math.min(150, Math.floor((hh - (whoH + 4)) * 0.5));
+    box(ctx, "hub-doll", M, y0 + whoH + 4, board.w - 2 * M, dh, doll);
+    box(ctx, "hub-detail", M, y0 + whoH + 8 + dh, board.w - 2 * M, hh - (whoH + 8) - dh, det);
   } else {
     const rx = M + lw + 4;
     cycleActorWho(ctx, M, y0, lw, hh, actorId, false, (row) => (who && !who.has(row.actorId) ? { cls: "no" } : {}));
@@ -803,8 +818,9 @@ function drawStatus(ctx: Ctx): void {
     }).join("")}</div>`;
   const y0 = M + 22, hh = board.h - y0 - M;
   if (board.tall) {
-    cycleActorWho(ctx, M, y0, board.w - 2 * M, 48, row.actorId, true);
-    box(ctx, "hub-status", M, y0 + 52, board.w - 2 * M, hh - 52, main);
+    const whoH = 54;
+    cycleActorWho(ctx, M, y0, board.w - 2 * M, whoH, row.actorId, true);
+    box(ctx, "hub-status", M, y0 + whoH + 4, board.w - 2 * M, hh - (whoH + 4), main);
   } else {
     const lw = 124, rx = M + lw + 4;
     cycleActorWho(ctx, M, y0, lw, hh, row.actorId, false);

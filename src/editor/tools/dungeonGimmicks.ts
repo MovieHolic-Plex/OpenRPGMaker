@@ -9,6 +9,7 @@
 // 그림: 새 테마 그림(TK)이 구워져 있으면 그것, 없으면 기존 버들항 키트로 물러선다(아무 그림 없이 보이지 않는 장치를 두지 않는다).
 
 import { isPassable } from "@/project/collision";
+import { readTileset } from "@/project/lazyTilesetRead";
 import { checkGroundSupportForStamp } from "@/project/groundSupport";
 import type { Command, GameEvent, GameMap, Project, TilesetDef } from "@/project/types";
 import type { DungeonType } from "../dungeonKit/types";
@@ -230,7 +231,7 @@ function leverTiles(ts: TilesetDef): { up: number; down: number } | null {
  * 반환: 이벤트 칸·레버 앞 바닥 칸.
  */
 export function placeLever(draft: Project, map: GameMap, floorCands: readonly Pt[], id: string, name: string, sw: string, pull: readonly Command[], idleText: string, doneText: string): { at: Pt; floor: Pt; wall: boolean } | null {
-  const ts = draft.tilesets[map.tilesetId]!;
+  const ts = readTileset(draft.tilesets, map.tilesetId)!;
   const W = map.width;
   const lv = leverTiles(ts);
   const evAt = (p: Pt) => map.events.some((e) => e.x === p.x && e.y === p.y);
@@ -580,7 +581,7 @@ function placeChokeLever(c: Ctx, entranceOk = true): string {
  * 그 뒤로는 1층 ↔ 꼭대기를 오간다(되돌아가는 지름길). 꼭대기 층은 방이 둘뿐이라 한 층 안 마법진 쌍은 자리가 없었다(tower-b).
  */
 export function placeTowerWarp(draft: Project, bottom: GameMap, bottomData: Record<string, unknown>, top: GameMap, topData: Record<string, unknown>, type: DungeonType): string {
-  const mk = (map: GameMap, data: Record<string, unknown>): Ctx => ({ draft, map, ts: draft.tilesets[map.tilesetId]!, data, rooms: roomsOf(data), type, warnings: [], start: { x: 0, y: 0 } });
+  const mk = (map: GameMap, data: Record<string, unknown>): Ctx => ({ draft, map, ts: readTileset(draft.tilesets, map.tilesetId)!, data, rooms: roomsOf(data), type, warnings: [], start: { x: 0, y: 0 } });
   const a = mk(bottom, bottomData), b = mk(top, topData);
   const kitId = firstKit(a.ts, [TK("teleport-circle"), TK("arcane-circle"), "bd-pick-temple-ruins-mosaic-medallion-5x5"]);
   if (!kitId) return "";
@@ -612,7 +613,7 @@ export function placeTowerWarp(draft: Project, bottom: GameMap, bottomData: Reco
 
 export function placeThemeGimmick(draft: Project, map: GameMap, data: Record<string, unknown>, type: DungeonType, want: DungeonGimmick | undefined, seed: number,
   warnings: string[], leverFallback: () => string): { gimmick: DungeonGimmick | null; line: string; after: () => void } {
-  const ts = draft.tilesets[map.tilesetId]!;
+  const ts = readTileset(draft.tilesets, map.tilesetId)!;
   const entry = asCell(field(field(data, "entryStair"), "front")) ?? asCell(field(data, "entrance")) ?? { x: 0, y: 0 };
   const later: (() => void)[] = [];
   const after = () => { for (const f of later.splice(0)) f(); };

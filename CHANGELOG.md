@@ -6,6 +6,85 @@
 
 <!-- releases -->
 
+## 0.448.0 — 2026-11-29
+
+### 주요 변경
+
+- **editor,player** — 자료집 전투 화면 1스크린 컴팩트·보편화, 외부 브랜드명 제거 및 몬스터 대치 4종 테마 추가 (#5471) (`57cb66b`)
+- **portraits** — complete FantasyPeople 1-4 (21 remaining chars: FP2 #3-#7, FP3, FP4) (#5474) (`c01b359`)
+- **editor** — stop the map jump and the black strip above the canvas (#5464) (`e163005`)
+- **editor** — fill the left sidebar with the tile palette (#5460) (`5b19b7d`)
+
+### 기능
+
+- **editor,player** — 자료집 전투 화면 1스크린 컴팩트·보편화, 외부 브랜드명 제거 및 몬스터 대치 4종 테마 추가 (#5471) (`57cb66b`)
+- **portraits** — complete FantasyPeople 1-4 (21 remaining chars: FP2 #3-#7, FP3, FP4) (#5474) (`c01b359`)
+
+### 수정
+
+- **editor** — stop the map jump and the black strip above the canvas (#5464) (`e163005`)
+- **editor** — fill the left sidebar with the tile palette (#5460) (`5b19b7d`)
+
+## 0.447.0 — 2026-11-29
+
+### 주요 변경
+
+- **portraits** — add 48px face + 72px bust + 144px full pixel portraits for FantasyPeople1 (8/8) and FantasyPeople2 (#0-#2) (#5463) (`a9020b2`)
+- **wizarding-world** — overhaul floor tilesets with 4x4 calm textures and 47-blob autotiles (#5466) (`f44a6a4`)
+- **player,fallen-star** — fix indoor skirt ladder extension, mobile dialogue/hub UX, desktop skip click, and observatory/workshop collisions (#5470) (`267be01`)
+- **player** — opening VQA fixes — sharp upscale, aligned dither, median-cut palette, text fit, unskippable advance (#5465) (`e36b25c`)
+
+### 기능
+
+- **portraits** — add 48px face + 72px bust + 144px full pixel portraits for FantasyPeople1 (8/8) and FantasyPeople2 (#0-#2) (#5463) (`a9020b2`)
+- **wizarding-world** — overhaul floor tilesets with 4x4 calm textures and 47-blob autotiles (#5466) (`f44a6a4`)
+
+### 수정
+
+- **player,fallen-star** — fix indoor skirt ladder extension, mobile dialogue/hub UX, desktop skip click, and observatory/workshop collisions (#5470) (`267be01`)
+- **player** — opening VQA fixes — sharp upscale, aligned dither, median-cut palette, text fit, unskippable advance (#5465) (`e36b25c`)
+
+## 0.446.1 — 2026-11-29
+
+### 주요 변경
+
+- **ai** — AI 조수 NPC 얼굴·캐릭터칩 불일치 차단 및 공방 걷기 칩 실패·대조·UI 동기화 보강 (#5451) (`c5b4f1d`)
+- **editor** — release the assistant composer when a turn does not settle (#5456) (`c7119e4`)
+
+### 수정
+
+- **ai** — AI 조수 NPC 얼굴·캐릭터칩 불일치 차단 및 공방 걷기 칩 실패·대조·UI 동기화 보강 (#5451) (`c5b4f1d`)
+- **editor** — release the assistant composer when a turn does not settle (#5456) (`c7119e4`)
+
+## 0.446.0 — 2026-11-29
+
+### 주요 변경
+
+- **wizarding-world** — full Carbon Medium v2 overhaul (64 sprites, 6 outdoor styles, 11 multi-room interiors) (#5441) (`a3877ee`)
+- **player,fallen-star** — fix cutscene skip route settlement, runtime UI defects, and opening polish (#5442) (`302b0c6`)
+- **release,ci** — 2차 배포·CI 병목 일괄 최적화 (chrono-bell 4.8x, 패키징·ci-fast·related-tests) (#5450) (`c3c09eb`)
+
+### 기능
+
+- **wizarding-world** — full Carbon Medium v2 overhaul (64 sprites, 6 outdoor styles, 11 multi-room interiors) (#5441) (`a3877ee`)
+
+### 수정
+
+- **player,fallen-star** — fix cutscene skip route settlement, runtime UI defects, and opening polish (#5442) (`302b0c6`)
+
+### 성능
+
+- **release,ci** — 2차 배포·CI 병목 일괄 최적화 (chrono-bell 4.8x, 패키징·ci-fast·related-tests) (#5450) (`c3c09eb`)
+
+<details>
+<summary>개발</summary>
+
+### 기타
+
+- **faceset** — 판타지 초상·48px 표정 도트화 및 현대 일러스트 피커 그룹 분리 (#5454) (`96ca1ce`)
+
+</details>
+
 ## 0.445.0 — 2026-11-29
 
 ### 주요 변경

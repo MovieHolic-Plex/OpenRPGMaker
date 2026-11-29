@@ -6,7 +6,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import {
-  applyBudget, findDirectImporters, findLiteralReferences, importCandidates, isSafetyNet, isVitestFile, literalKeys, parseSpecifiers, planChunks, selectRelated,
+  applyBudget, buildVitestResultsCache, findDirectImporters, findLiteralReferences, importCandidates, isSafetyNet, isVitestFile, literalKeys, parseSpecifiers, planChunks, selectRelated, VITEST_RESULTS_CACHE_RELPATH,
 } from "./vitest-related.mjs";
 import { buildGraph } from "./lib/testImportGraph.mjs";
 
@@ -242,4 +242,62 @@ test("a hub path sends the PR to the wide mode regardless of reach (WIDE_HUBS)",
   assert.match(result.wideReasons.join(" "), /허브 파일 1개/u);
   const narrow = selectRelated({ changed: ["src/util/other.ts"], testSources: new Map(), exists: () => true });
   assert.equal(narrow.mode, "narrow");
+});
+
+test("planChunks minimizes per-chunk multi-worker makespan instead of only total cost", () => {
+  // 2워커 조각 2개: a(200) 이 들어간 조각 1의 두 번째 워커는 200초 여유가 있으므로 d(100)·e(100) 를 모두 흡수해도 makespan 이 200초로 유지된다.
+  // 총 cost 만 보던 이전 로직은 e(100) 을 조각 2([120, 120]) 에 넣어 makespan 을 220초로 늘렸다.
+  const entries = [["a", 200], ["b", 120], ["c", 120], ["d", 100], ["e", 100]].map(([name, sec]) => ({ file: `test/${name}.test.ts`, sec }));
+  const chunks = planChunks(entries, 2, { perFileSeconds: 0, factor: 1, workers: 2, startupSeconds: 0 });
+  assert.equal(Math.max(...chunks.map((chunk) => chunk.estWallSeconds)), 200);
+  assert.deepEqual(chunks.map((chunk) => chunk.files), [
+    ["test/a.test.ts", "test/d.test.ts", "test/e.test.ts"],
+    ["test/b.test.ts", "test/c.test.ts"],
+  ]);
+});
+
+test("buildVitestResultsCache emits Vitest v1 cache for BaseSequencer longest-first ordering", () => {
+  assert.equal(VITEST_RESULTS_CACHE_RELPATH, "node_modules/.vite/vitest/da39a3ee5e6b4b0d3255bfef95601890afd80709/results.json");
+  const cache = buildVitestResultsCache([
+    { file: "test/slow.test.ts", sec: 171.3 },
+    { file: "test/zero.test.ts", sec: 0 },
+    { file: "test/unknown.test.ts" },
+  ], { defaultSeconds: 45 });
+  assert.deepEqual(cache, {
+    version: 1,
+    projects: {
+      "": {
+        files: {
+          "test/slow.test.ts": { failed: false, duration: 171300 },
+          "test/unknown.test.ts": { failed: false, duration: 45000 },
+          "test/zero.test.ts": { failed: false, duration: 1 },
+        },
+      },
+    },
+  });
+});
+
+test("CLI --matrix also writes vitest-results-cache.json alongside chunk lists", () => {
+  const script = join(dirname(fileURLToPath(import.meta.url)), "vitest-related.mjs");
+  const dir = mkdtempSync(join(tmpdir(), "vitest-related-matrix-"));
+  try {
+    const git = (...args) => execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.com", ...args], { cwd: dir, encoding: "utf8" });
+    const put = (path, text) => { mkdirSync(dirname(join(dir, path)), { recursive: true }); writeFileSync(join(dir, path), text); };
+    git("init", "-q", "-b", "main");
+    put("src/a.ts", "export const a = 1;\n");
+    put("test/a.test.ts", 'import "../src/a";\n');
+    put(".omo/test-timings.json", JSON.stringify({ version: 1, files: { "test/a.test.ts": { sec: 42.5 } } }));
+    git("add", "-A");
+    git("commit", "-q", "-m", "base");
+    put("src/a.ts", "export const a = 2;\n");
+    git("add", "-A");
+    git("commit", "-q", "-m", "change");
+    const outDir = join(dir, "out");
+    mkdirSync(outDir, { recursive: true });
+    execFileSync("node", [script, "--base", "HEAD~1", "--matrix", join(outDir, "matrix.json")], { cwd: dir, encoding: "utf8" });
+    const cache = JSON.parse(readFileSync(join(outDir, "vitest-results-cache.json"), "utf8"));
+    assert.deepEqual(cache.projects[""].files["test/a.test.ts"], { failed: false, duration: 42500 });
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

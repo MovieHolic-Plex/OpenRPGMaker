@@ -9,6 +9,7 @@
 //   4) 기술머신·비전머신 아이템(몬스터 파티 게임에서는 파티 몬스터에게 가르친다). 누가 주는지는 호출자가 이벤트로 연결한다.
 // 자동 플레이(qa:game check)는 같은 partyKnowsSkill 게이트와 changeTile 을 읽어 「기술을 익히는 이벤트 → 장애물 앞에서 쓰기」를 알아서 밟는다.
 import { canMove, isPassable } from '@/project/collision';
+import { readTileset } from '@/project/lazyTilesetRead';
 import { normalizeItemRecord, normalizeSkillRecord } from '@/project/databaseRecordModel';
 import { entryCells } from '@/project/eventPassageBlock';
 import type { ChangeTileLayer, Command, Dir, EventPage, GameEvent, GameMap, ItemRecord, Project, SkillRecord } from '@/project/types';
@@ -59,14 +60,14 @@ function rejectUnknownKeys(args: Record<string, unknown>): void {
 
 /** 이 칩셋에서 라벨이 패턴에 맞는 칸 번호들(번호순). */
 function tilesByLabel(project: Project, map: GameMap, pattern: RegExp): number[] {
-  const meta = project.tilesets[map.tilesetId]?.tileMeta ?? [];
+  const meta = readTileset(project.tilesets, map.tilesetId)?.tileMeta ?? [];
   const out: number[] = [];
   meta.forEach((entry, index) => { if (entry && pattern.test(entry.label ?? '')) out.push(index); });
   return out;
 }
 
 function tileLayerOf(project: Project, map: GameMap, tile: number): ChangeTileLayer {
-  return project.tilesets[map.tilesetId]?.tileMeta?.[tile]?.defaultLayer === 'lower' ? 'lower' : 'upper';
+  return readTileset(project.tilesets, map.tilesetId)?.tileMeta?.[tile]?.defaultLayer === 'lower' ? 'lower' : 'upper';
 }
 
 function readLayer(map: GameMap, layer: ChangeTileLayer, index: number): number {
@@ -489,8 +490,8 @@ export const FIELD_OBSTACLE_TOOLS: readonly ToolDefinition[] = [
       let bypass: boolean | undefined;
       if (k === 'rock' || k === 'tree') {
         if (!isPassable(draft, map, x, y)) throw new ToolError(`(${x}, ${y}) 는 이미 막힌 칸입니다 — 바위·덩굴은 걸어갈 수 있는 길 칸에 놓아 길을 막습니다. get_map_region 으로 길 칸을 확인하세요.`, { code: 'obstacle-not-on-path', mapId: map.id, x, y });
-        usedTile = chosenTile(args.tile, 'tile', draft.tilesets[map.tilesetId]?.count) ?? tilesByLabel(draft, map, base.tile!)[0];
-        tileAbove = chosenTile(args.tileAbove, 'tileAbove', draft.tilesets[map.tilesetId]?.count);
+        usedTile = chosenTile(args.tile, 'tile', readTileset(draft.tilesets, map.tilesetId)?.count) ?? tilesByLabel(draft, map, base.tile!)[0];
+        tileAbove = chosenTile(args.tileAbove, 'tileAbove', readTileset(draft.tilesets, map.tilesetId)?.count);
         if (usedTile === undefined) throw new ToolError(`칩셋 '${map.tilesetId}' 에 ${k === 'tree' ? '자르기 나무' : '깨지는 바위'} 칸이 없습니다 — tile 로 막는 칸 번호를 직접 주세요(tile_query 로 '${k === 'tree' ? '나무·덤불' : '바위'}' 검색). 이 장애물은 monster_wild 칩셋 맵에서 그림까지 자동으로 깔립니다.`, { code: 'obstacle-tile-missing', mapId: map.id });
         // 막는 줄의 축: direction 이 있으면 그 축, 없으면 도로 폭이 좁은 쪽(도로는 긴 쪽으로 달린다).
         const horizontalRun = walkableRun(draft, map, x, y, true);
@@ -564,7 +565,7 @@ export const FIELD_OBSTACLE_TOOLS: readonly ToolDefinition[] = [
         if (open.length === cells.length) throw new ToolError(`(${x}, ${y}) 부터 ${length} 칸은 이미 걸어갈 수 있습니다 — 물·폭포로 막힌 칸에서 시작하세요(paint_tiles 로 물·폭포를 먼저 칠하거나 get_map_region 으로 확인).`, { code: 'obstacle-not-blocked', mapId: map.id, x, y });
         if (open.length) warnings.push(`건널 칸 중 ${open.length} 칸은 이미 걸을 수 있습니다: ${open.slice(0, 3).map((cell) => `(${cell.x},${cell.y})`).join(', ')}.`);
         const bridges = tilesByLabel(draft, map, base.pass!);
-        usedTile = chosenTile(args.passTile, 'passTile', draft.tilesets[map.tilesetId]?.count) ?? (k === 'water' && (direction === 'up' || direction === 'down') && bridges.length > 1 ? bridges[1] : bridges[0]);
+        usedTile = chosenTile(args.passTile, 'passTile', readTileset(draft.tilesets, map.tilesetId)?.count) ?? (k === 'water' && (direction === 'up' || direction === 'down') && bridges.length > 1 ? bridges[1] : bridges[0]);
         if (usedTile === undefined) throw new ToolError(`칩셋 '${map.tilesetId}' 에 ${k === 'water' ? '나무다리' : '디딤돌'} 칸이 없습니다 — passTile 로 놓을 통행 가능한 칸 번호를 주세요(tile_query).`, { code: 'obstacle-tile-missing', mapId: map.id });
         const layer: ChangeTileLayer = 'upper';
         for (const cell of cells) {

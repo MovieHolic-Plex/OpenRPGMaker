@@ -5,7 +5,8 @@ import { executeCommand } from "@/player/interpreter/commandCatalog";
 import { advanceResume } from "@/player/interpreter/resume";
 import { createSafetyStop } from "@/player/runtimeSafetyStop";
 import { disposeScriptRuns } from "@/player/interpreter/scriptCommand";
-import { advanceCompletedFrame, gotoLabel, hasLabel, topFrame, withLabelIndexPass, invalidateLabelIndexPass } from "@/player/interpreter/stack";
+import { CUTSCENE_END_LABEL } from "@/player/cutsceneControl";
+import { advanceCompletedFrame, gotoLabel, hasCutsceneEndControl, hasLabel, topFrame, withLabelIndexPass, invalidateLabelIndexPass } from "@/player/interpreter/stack";
 import type { PlaySessionLike } from "@/project/sessionRuntimeTypes"
 import type {
   Interpreter,
@@ -157,7 +158,8 @@ export function createInterpreter(
       return run();
     },
     beginFastForward(name: string): boolean {
-      if (done || !hasLabel(state.stack, name)) return false;
+      if (done) return false;
+      if (!hasLabel(state.stack, name) && !(name === CUTSCENE_END_LABEL && hasCutsceneEndControl(state.stack))) return false;
       state.waitUntil = undefined;
       state.fastForwardLabel = name;
       return true;

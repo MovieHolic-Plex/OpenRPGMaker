@@ -3,15 +3,16 @@ import { ToolError } from './types';
 import type { Project, GameMap, Dir } from '@/project/types';
 import { canMove } from '@/project/collision';
 import { eventAlwaysBlocks, eventsCutOffBy } from '@/project/eventPassageBlock';
+import { readMapsValues, readOnlyProjectView } from './changeset';
 const directions:Record<Dir,readonly[number,number]>={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
 const schema=(properties:Record<string,JsonSchema>,required:string[]):JsonSchema=>({type:'object',additionalProperties:false,properties,required});
 function commandsVisit(commands:readonly unknown[],visit:(command:Record<string,unknown>)=>void):void{
-  for(const raw of commands){if(!raw||typeof raw!=='object')continue;const command=raw as Record<string,unknown>;visit(command);for(const value of Object.values(command)){if(Array.isArray(value))commandsVisit(value,visit);else if(value&&typeof value==='object')for(const inner of Object.values(value))if(Array.isArray(inner))commandsVisit(inner,visit);}}
+  for(let i=0;i<commands.length;i+=1){const raw=commands[i];if(!raw||typeof raw!=='object')continue;const command=raw as Record<string,unknown>;visit(command);for(const k in command){const value=command[k];if(Array.isArray(value))commandsVisit(value,visit);else if(value&&typeof value==='object'){const rec=value as Record<string,unknown>;for(const ik in rec){const inner=rec[ik];if(Array.isArray(inner))commandsVisit(inner,visit);}}}}
 }
 export function protectedCells(p:Project,map:GameMap):{x:number;y:number}[]{
   const cells:{x:number;y:number}[]=[];
   if(map.id===p.startMapId)cells.push(p.startPos);
-  for(const source of Object.values(p.maps))for(const event of source.events)for(const page of event.pages??[])commandsVisit(page.commands,command=>{
+  for(const source of readMapsValues(p))for(const event of source.events)for(const page of event.pages??[])commandsVisit(page.commands,command=>{
     if(command.kind==='transfer'){
       if(source.id===map.id)cells.push({x:event.x,y:event.y});
       if(command.mapId===map.id&&typeof command.x==='number'&&typeof command.y==='number')cells.push({x:command.x,y:command.y});
@@ -73,7 +74,7 @@ export const NPC_PATROL_TOOLS:readonly ToolDefinition[]=[
      if(cell.x<2||cell.y<2||cell.x>=map.width-2||cell.y>=map.height-2||protectedAt.some(entry=>Math.abs(entry.x-cell.x)+Math.abs(entry.y-cell.y)<=2))throw new ToolError('출입구/시작점/안내 주변 보호 구역입니다: '+JSON.stringify({cell,near:protectedAt.filter(entry=>Math.abs(entry.x-cell.x)+Math.abs(entry.y-cell.y)<=2)}),{code:'unsafe-patrol'});
      if(Object.values(directions).filter(([dx,dy])=>canMove(p,map,cell.x,cell.y,cell.x+dx,cell.y+dy)).length<3)throw new ToolError('좁은 통로에서 순찰할 수 없습니다.',{code:'unsafe-patrol'});
      if(occupied.has(`${cell.x},${cell.y}`))throw new ToolError('다른 NPC 또는 순찰 경유 칸과 겹칩니다.',{code:'unsafe-patrol'});
-     const candidate={...event,x:cell.x,y:cell.y};const cut=eventsCutOffBy(p,map,candidate);if(cut.length)throw new ToolError('다른 이벤트에 닿지 못하는 순찰입니다: '+cut.map(other=>other.id).join(','),{code:'unsafe-patrol'});
+     const candidate={...event,x:cell.x,y:cell.y};const cut=eventsCutOffBy(readOnlyProjectView(p),map,candidate);if(cut.length)throw new ToolError('다른 이벤트에 닿지 못하는 순찰입니다: '+cut.map(other=>other.id).join(','),{code:'unsafe-patrol'});
    }
    event.x=x;event.y=y;for(const page of event.pages)page.movement={type:'custom',speed:2,frequency:2,moveIntervalMs:interval,route:{repeat:true,skippable:false,moves:[...(route as Dir[]).map(dir=>({kind:'move' as const,dir})),{kind:'wait' as const}]}};
    return {summary:'출입구를 피하는 닫힌 순찰을 저장했습니다. 막힌 걸음은 기다립니다.',data:{mapId:map.id,eventId:event.id,cells,intervalMs:interval,nativePlaybackVerified:false}};
