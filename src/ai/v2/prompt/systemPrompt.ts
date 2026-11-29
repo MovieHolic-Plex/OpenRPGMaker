@@ -27,7 +27,7 @@ import { classifyRequest, type RequestIntent } from "../request/intent";
 import { INTERIOR_WORDS } from "../request/place";
 import { MONSTER_WORDS, CHOICE_SCENE_WORDS } from "../request/genre";
 import { directV2Turn, fastApplyTurn } from "../turn/fastApply";
-import { V2_CORE_PROMPT, V2_DIRECT_CORE_PROMPT, V2_FAST_REGION_CORE_PROMPT } from "./core";
+import { V2_CORE_PROMPT, V2_DIRECT_CORE_PROMPT, V2_FAST_REGION_CORE_PROMPT, WORLD_MAP_CONCEPT } from "./core";
 import { v2Cards, PlaceSpecKind, PLACE_SPEC_INDEX, interiorCatalogCard } from "./placeSpecs";
 import { projectBrief } from "./projectBrief";
 import { lifeSimClosedCard } from "@/editor/tools/lifeSimClosure";
@@ -102,5 +102,5 @@ export function buildV2SystemPrompt(project: Project, currentMapId?: string, tas
     : !todo?.initialized && directV2Turn(project, task)
       ? V2_DIRECT_CORE_PROMPT
       : V2_CORE_PROMPT;
-  return [core, ...carried, ...blueprintPin(project), "[Knowledge cards]", ...(blueprintCard ? [BLUEPRINT_CARD] : []), ...(world ? [worldCard(world)] : []), ...(variation ? [variation] : []), ...cards, ...conditionalCards(project, currentMapId, task, lean || composed, projectKey ?? "", options), projectBrief(project, currentMapId)];
+  return [core, WORLD_MAP_CONCEPT, ...carried, ...blueprintPin(project), "[Knowledge cards]", ...(blueprintCard ? [BLUEPRINT_CARD] : []), ...(world ? [worldCard(world)] : []), ...(variation ? [variation] : []), ...cards, ...conditionalCards(project, currentMapId, task, lean || composed, projectKey ?? "", options), projectBrief(project, currentMapId)];
 }

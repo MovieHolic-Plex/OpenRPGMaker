@@ -1,4 +1,5 @@
 import { MAP_CHARACTER_SCALE_MIN } from "@/project/characterScale";
+import { worldMapDefaultBgm } from "@/assets/worldmapBgmAssets";
 import { patchSunlight } from "@/project/sunlight";
 import { CINEMATIC_COMBO_PRESETS, patchPostFx, resolveComboLighting, type CinematicComboId } from "@/project/postFx";
 import { normalizeAtmosphereEffects } from "@/project/atmosphere";
@@ -485,6 +486,7 @@ export function setMapRole(mapId: MapId, role: import("@/project/types").MapRole
     const map = p.maps[mapId];
     if (!map) return;
     if (role) map.mapRole = role; else delete map.mapRole;
+    if (role === "world" && !map.bgm) map.bgm = worldMapDefaultBgm();
   }, { scope: "map", mapId });
 }
 

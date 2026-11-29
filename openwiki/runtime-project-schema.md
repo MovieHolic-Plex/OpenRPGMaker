@@ -28,6 +28,10 @@ store.update 안에서 루트 키 **삭제**는 반영되지 않으므로 쓰기
 맵 삭제는 해당 노드/연결/핀을 정리한다. 발견·클리어·능력·핀의 현재 상태는 기존 session.switches와
 세이브 슬롯에 저장한다. 도구·런타임·SQLite 재로드 근거는 [세계 지도 이동 구조](worldmap-navigation-structures.md).
 
+## 월드맵 걸음·기본곡 — `map.mapRole: "world"` 또는 `map.worldmapSource` (2026-11-29)
+
+월드맵(맵 성격 월드맵, 또는 세계 지도 생성본)에서는 주인공 한 칸이 보통 걸음의 두 배다(속도 50%). 배율은 지금 맵에서만 읽고 `moveDurationMs` 에 굽지 않는다. 대시(1.8배)·탈것(비행선·대형선·초코보·수레 2배)은 그 위에 곱한다. 마을·던전으로 나가면 그 맵의 속도로 돌아온다. 곡을 안 정한 월드맵은 `oprn-bgm-world-field`(모험의 초원)를 튼다. `bgm.mode: "none"` 은 무음, `"parent"` 는 조상 곡. 곡 12곡은 `public/assets/oprn-worldmap-bgm/`(내장 합성, `scripts/content/render-worldmap-bgm.mts`). 조수는 `author_world_map` 또는 `make_place` type `world` 로 대륙 지도를 짓는다.
+
 ## 맵 캐릭터 크기 — 선택 필드 `map.characterScale` (2026-10-03)
 
 0.25~1 배율. 없으면 1(기존과 같음). 그 맵에서 걷는 주인공·동료·탈것·캐릭터 칩 이벤트에만 곱한다(상자·그림 이벤트는 칸 크기 그대로).

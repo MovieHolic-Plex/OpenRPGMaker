@@ -41,6 +41,7 @@ import { BGM_CATALOG } from "@/assets/bgmCatalog";
 import { CC0_MUSIC_ASSETS, CC0_SOUND_ASSETS } from "@/assets/cc0AudioAssets";
 import { EASYRPG_MUSIC_ASSETS, EASYRPG_SOUND_ASSETS } from "@/assets/easyrpgRtp";
 import { OPRN_BGM_ASSETS } from "@/assets/oprnBgmAssets";
+import { WORLDMAP_BGM_ASSETS } from "@/assets/worldmapBgmAssets";
 import { SE_CATALOG } from "@/assets/seCatalog";
 import { moodTagsForAsset } from "@/assets/resourceMoodTags";
 import { searchResources } from "@/assets/resourceSearch";
@@ -1179,7 +1180,7 @@ describe("editorPanelsSuite", () => {
 
       it.each(["music", "sound"] as const)("preserves builtin ordering and tags for %s", kind => {
         const sources = {
-          music: [...BGM_CATALOG, ...CC0_MUSIC_ASSETS, ...OPRN_BGM_ASSETS, ...EASYRPG_MUSIC_ASSETS],
+          music: [...BGM_CATALOG, ...CC0_MUSIC_ASSETS, ...OPRN_BGM_ASSETS, ...WORLDMAP_BGM_ASSETS, ...EASYRPG_MUSIC_ASSETS],
           sound: [...SE_CATALOG, ...CC0_SOUND_ASSETS, ...EASYRPG_SOUND_ASSETS],
         };
         const ids = [...new Set(sources[kind].map(entry => entry.id))];

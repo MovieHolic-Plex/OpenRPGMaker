@@ -58,7 +58,7 @@ export function validateMaps(value: unknown): Record<string, unknown> {
     if (map.lowerTileStacks !== undefined) validateTileStacks(`map ${id}.lowerTileStacks`, map.lowerTileStacks, expected);
     if (map.upperTileStacks !== undefined) validateTileStacks(`map ${id}.upperTileStacks`, map.upperTileStacks, expected);
     if (map.mapRole !== undefined && !isMapRoleKind(map.mapRole)) {
-      console.warn(`[맵 성격] map ${id}: mapRole ${JSON.stringify(map.mapRole)} 은 모르는 값이라 버리고 불러온다(town/dungeon/field/interior).`);
+      console.warn(`[맵 성격] map ${id}: mapRole ${JSON.stringify(map.mapRole)} 은 모르는 값이라 버리고 불러온다(town/dungeon/field/interior/world).`);
       delete map.mapRole;
     }
     if (map.encounterRate !== undefined) requireNumber(`map ${id}.encounterRate`, map.encounterRate);

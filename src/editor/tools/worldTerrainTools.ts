@@ -9,6 +9,7 @@
  * 작업 문법·검사의 정본: oprn-worldmap-kit 저장소 tiledata/worldmap-kit/kit/lib/kit_terrain.py (이 파일의 스키마는 그 거울).
  */
 import { mapCharacterSizeFactor } from "@/project/characterScale";
+import { worldMapDefaultBgm } from "@/assets/worldmapBgmAssets";
 import type { GameMap, MapId, MapNamedLocation, Project, TilesetId, WorldmapVariantSpec } from "@/project/types";
 import {
   buildWorldmap, WORLDMAP_BASES, WORLDMAP_GROUNDS, WORLDMAP_OPS, WORLDMAP_REGIONS, WORLDMAP_STYLES,
@@ -318,6 +319,8 @@ export function applyWorldmap(
     delete (map as Partial<GameMap>).upperOverlayTiles;
     delete (map as Partial<GameMap>).shadowBits;
   }
+  if (!map.mapRole) map.mapRole = "world";
+  if (!map.bgm) map.bgm = worldMapDefaultBgm();
   draft.maps[mapId] = map;
   if (!existing) {
     if (!draft.maps[draft.mapTree.mapId]) draft.mapTree = { mapId, children: [] };
