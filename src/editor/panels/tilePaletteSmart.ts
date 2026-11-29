@@ -31,13 +31,31 @@ import {
 } from "@/editor/panels/tileBrushTools";
 import { tilesetImageUrl, tilesetTileBackgroundStyle } from "@/editor/tilesetImage";
 import { paletteStampFromKit } from "@/editor/harnessSuggestion/structureKitModel";
+import {
+  ensureSharedPrefabCatalogReady,
+  installSharedPrefabOnTileset,
+  preloadSharedPrefabSource,
+  querySharedPrefabsForTileset,
+  sharedPrefabCatalogReady,
+  sharedPrefabSourceReady,
+  type SharedPrefabEntry,
+} from "@/project/sharedPrefabCatalog";
 import { store } from "@/project/store";
-import type { TilesetDef } from "@/project/types";
+import {
+  artStyleGroupLabel,
+  sharedThemeChipsForStyle,
+  sharedThemeGroupForTilesetId,
+  tilesetArtStyleGroup,
+  type ArtStyleGroupId,
+  type SharedThemeGroupId,
+} from "@/project/tilesetArtStyleGroup";
+import type { SectionStructureKitDef, TilesetDef } from "@/project/types";
 import { el } from "@/util/dom";
 import { setBrushSettingsOpen } from "@/editor/panels/brushSettingsDisclosure";
 import { toast } from "@/util/toast";
 
 export type PaletteViewId = "brush" | "tiles";
+export type PaletteStyleScope = "map" | "all" | SharedThemeGroupId;
 
 /** 한 화면에 만드는 카드 수. 나머지는 스크롤할 때 채운다. */
 export const PALETTE_CARD_WINDOW = 24;
@@ -57,6 +75,7 @@ export const PALETTE_SMART_PANEL_ID = "palette-smart-panel";
 
 const viewByTileset = new Map<string, PaletteViewId>();
 let useChip: PaletteUseId = "all";
+let styleScope: PaletteStyleScope = "map";
 let catalogQuery = "";
 let activeTerrainId: string | null = null;
 let searchOpen = false;
@@ -85,6 +104,7 @@ function clearMenuDismiss(): void {
 export function resetSmartPaletteForTests(): void {
   viewByTileset.clear();
   useChip = "all";
+  styleScope = "map";
   catalogQuery = "";
   activeTerrainId = null;
   searchOpen = false;
@@ -109,25 +129,27 @@ export function resetSmartPaletteForTests(): void {
 }
 
 export function currentPaletteView(tileset: TilesetDef): PaletteViewId {
-  if (paletteBrushCards(tileset).length === 0) return "tiles";
+  if (paletteBrushCards(tileset).length === 0 && !tilesetArtStyleGroup(tileset)) return "tiles";
   const stored = viewByTileset.get(tileset.id);
   return stored === "tiles" ? "tiles" : "brush";
 }
 
 /** 「팔레트에서 위치 보기」. 이름 있는 묶음은 그 칸을 숨기므로, 칸 격자를 연 뒤에 기존 리빌이 찾는다. */
 export function preparePaletteTileReveal(tileset: TilesetDef): void {
-  if (paletteBrushCards(tileset).length === 0) return;
+  if (paletteBrushCards(tileset).length === 0 && !tilesetArtStyleGroup(tileset)) return;
   viewByTileset.set(tileset.id, "tiles");
   rawSheetOpen = true;
 }
 
 /** refreshTilePalette 가 같은 화면을 다시 그리지 않게 하는 토큰. */
 export function smartPaletteInputToken(tileset: TilesetDef): string {
-  if (paletteBrushCards(tileset).length === 0) return "raw";
+  if (paletteBrushCards(tileset).length === 0 && !tilesetArtStyleGroup(tileset)) return "raw";
   const open = [...expandedUses].sort().join(",");
   return [
     currentPaletteView(tileset),
     useChip,
+    styleScope,
+    sharedPrefabCatalogReady() ? "sharedReady" : "",
     catalogQuery,
     searchOpen ? "search" : "",
     filterOpen ? "filter" : "",
@@ -326,8 +348,58 @@ function movePaletteTabFocus(tabs: HTMLElement, event: Event): void {
   buttons[next]?.focus();
 }
 
+type PaletteBrushDisplayItem =
+  | { readonly kind: "own"; readonly card: BrushCard }
+  | { readonly kind: "shared"; readonly entry: SharedPrefabEntry };
+
+function resolveEffectiveStyleScope(
+  style: ArtStyleGroupId | null,
+  ownCount: number,
+): PaletteStyleScope {
+  if (!style) return "map";
+  if (styleScope === "map") return ownCount > 0 ? "map" : "all";
+  if (styleScope === "all") return "all";
+  return sharedThemeChipsForStyle(style).some((chip) => chip.id === styleScope)
+    ? styleScope
+    : ownCount > 0 ? "map" : "all";
+}
+
+function makeStyleScopeChips(
+  style: ArtStyleGroupId,
+  effectiveScope: PaletteStyleScope,
+  ownCount: number,
+  onRerender: () => void,
+): HTMLElement {
+  const row = el("div", {
+    class: "palette-smart-chips",
+    attrs: { role: "toolbar", "aria-label": "화풍 테마 범위" },
+    dataset: { testid: "palette-style-scope-chips" },
+  });
+  const addChip = (id: PaletteStyleScope, label: string): void => {
+    const selected = effectiveScope === id;
+    row.append(el("button", {
+      class: "palette-smart-chip" + (selected ? " is-active" : ""),
+      text: label,
+      attrs: { type: "button", "aria-pressed": selected ? "true" : "false" },
+      dataset: { testid: `palette-scope-${id}`, paletteScope: id },
+      on: {
+        click: () => {
+          styleScope = id;
+          onRerender();
+        },
+      },
+    }));
+  };
+  if (ownCount > 0) addChip("map", "현재 맵");
+  addChip("all", `${artStyleGroupLabel(style)} 전체`);
+  for (const chip of sharedThemeChipsForStyle(style)) {
+    addChip(chip.id, chip.label);
+  }
+  return row;
+}
+
 /**
- * 브러시 탭. 검색·최근·즐겨찾기·용도 칩·카드.
+ * 브러시 탭. 검색·최근·즐겨찾기·화풍 범위 칩·용도 칩·카드.
  * 낱장 탭은 makePaletteAdvancedBrowser.
  */
 export function makePaletteSmartBody(
@@ -339,6 +411,9 @@ export function makePaletteSmartBody(
     class: "palette-smart",
     dataset: { testid: "palette-smart", paletteView: "brush" },
   });
+  const ownAllCards = paletteBrushCards(tileset);
+  const style = tilesetArtStyleGroup(tileset);
+  const effectiveScope = resolveEffectiveStyleScope(style, ownAllCards.length);
   const row = makeFrequentRow(tileset, onSelectTile, onRerender);
   const chrome = makePaletteContextChrome(tileset, onRerender);
   const head = chrome.querySelector<HTMLElement>(".palette-context-head");
@@ -347,12 +422,15 @@ export function makePaletteSmartBody(
     row.append(head);
   }
   shell.append(row, chrome);
-  const chips = makeUseChips(tileset, "brush", onRerender);
+  if (style) {
+    shell.append(makeStyleScopeChips(style, effectiveScope, ownAllCards.length, onRerender));
+  }
+  const chips = makeUseChips(tileset, "brush", onRerender, effectiveScope);
   chips.hidden = !filterOpen;
   shell.append(chips);
   const query = catalogQuery.trim();
   if (query.length > 0) {
-    shell.append(makeSearchResults(tileset, query, onRerender, onSelectTile));
+    shell.append(makeSearchResults(tileset, query, onRerender, onSelectTile, effectiveScope));
     installPaletteTileContextMenu(shell, tileset, onSelectTile, onRerender);
     return shell;
   }
@@ -361,8 +439,34 @@ export function makePaletteSmartBody(
     attrs: { id: PALETTE_SMART_PANEL_ID, role: "tabpanel" },
     dataset: { testid: "palette-smart-body" },
   });
-  const cards = paletteBrushCards(tileset).filter((card) => brushMatchesUse(card, useChip));
-  mountCardWindow(body, cards, BRUSH_COLUMNS, BRUSH_CARD_ROW_PX, (card) => makeBrushCard(tileset, card, onRerender), "이 분류에 해당하는 브러시가 없습니다.");
+  const ownCards = ownAllCards.filter((card) => brushMatchesUse(card, useChip));
+  if (effectiveScope === "map") {
+    mountCardWindow(body, ownCards, BRUSH_COLUMNS, BRUSH_CARD_ROW_PX, (card) => makeBrushCard(tileset, card, onRerender), "이 분류에 해당하는 브러시가 없습니다.");
+  } else if (!ensureSharedPrefabCatalogReady(onRerender)) {
+    body.append(el("p", {
+      class: "palette-smart-note",
+      text: "같은 화풍 프리팹 목록을 불러오는 중…",
+      dataset: { testid: "palette-smart-loading" },
+    }));
+  } else {
+    const includeOwn = effectiveScope === "all" || sharedThemeGroupForTilesetId(tileset.id) === effectiveScope;
+    const shared = querySharedPrefabsForTileset(tileset, {
+      theme: effectiveScope === "all" ? "all" : effectiveScope,
+      use: useChip,
+    }).entries;
+    const items: PaletteBrushDisplayItem[] = [
+      ...(includeOwn ? ownCards.map((card): PaletteBrushDisplayItem => ({ kind: "own", card })) : []),
+      ...shared.map((entry): PaletteBrushDisplayItem => ({ kind: "shared", entry })),
+    ];
+    mountCardWindow(
+      body,
+      items,
+      BRUSH_COLUMNS,
+      BRUSH_CARD_ROW_PX,
+      (item) => item.kind === "own" ? makeBrushCard(tileset, item.card, onRerender) : makeSharedPrefabCard(tileset, item.entry, onRerender),
+      "이 분류에 해당하는 브러시·프리팹이 없습니다.",
+    );
+  }
   shell.append(body);
   installPaletteTileContextMenu(shell, tileset, onSelectTile, onRerender);
   return shell;
@@ -677,19 +781,28 @@ function makeMiniTile(
   });
 }
 
-function makeUseChips(tileset: TilesetDef, view: PaletteViewId, onRerender: () => void): HTMLElement {
+function makeUseChips(
+  tileset: TilesetDef,
+  view: PaletteViewId,
+  onRerender: () => void,
+  effectiveScope: PaletteStyleScope = "map",
+): HTMLElement {
   const row = el("div", {
     class: "palette-smart-chips",
     attrs: { role: "toolbar", "aria-label": "타일 용도" },
     dataset: { testid: "palette-use-chips" },
   });
   const brush = view === "brush" ? paletteBrushCards(tileset) : null;
+  const sharedByUse = view === "brush" && effectiveScope !== "map" && sharedPrefabCatalogReady()
+    ? querySharedPrefabsForTileset(tileset, { theme: effectiveScope === "all" ? "all" : effectiveScope }).entries
+    : null;
   for (const chip of PALETTE_USE_CHIPS) {
     if (chip.id !== "all") {
-      const count = brush
+      const ownCount = brush
         ? brush.filter((card) => card.use === chip.id).length
         : representativeMaterials(tileset, chip.id).length;
-      if (count === 0) continue;
+      const sharedCount = sharedByUse ? sharedByUse.filter((entry) => entry.use === chip.id).length : 0;
+      if (ownCount + sharedCount === 0) continue;
     }
     const selected = useChip === chip.id;
     row.append(el("button", {
@@ -713,17 +826,30 @@ function makeSearchResults(
   query: string,
   onRerender: () => void,
   onSelectTile: (index: number) => void,
+  effectiveScope: PaletteStyleScope = "map",
 ): HTMLElement {
   const result = searchPaletteCatalog(tileset, query);
+  const style = tilesetArtStyleGroup(tileset);
+  const sharedReady = style ? ensureSharedPrefabCatalogReady(onRerender) : false;
+  const shared = style && sharedReady
+    ? querySharedPrefabsForTileset(tileset, {
+      theme: effectiveScope !== "map" && effectiveScope !== "all" ? effectiveScope : "all",
+      query,
+      limit: 36,
+    })
+    : { entries: [] as readonly SharedPrefabEntry[], total: 0 };
   const body = el("div", {
     class: "palette-smart-body",
     attrs: { id: PALETTE_SMART_PANEL_ID, role: "tabpanel" },
     dataset: { testid: "palette-search-results" },
   });
-  const total = result.terrainTotal + result.groupTotal + result.prefabTotal + result.tileTotal;
+  const total = result.terrainTotal + result.groupTotal + result.prefabTotal + result.tileTotal + shared.total;
+  const summaryText = shared.total > 0
+    ? `${searchSummary(result)} · 같은 화풍 ${shared.total}`
+    : searchSummary(result);
   body.append(el("p", {
     class: "palette-smart-note",
-    text: total === 0 ? "맞는 브러시·타일이 없습니다." : searchSummary(result),
+    text: total === 0 ? "맞는 브러시·타일이 없습니다." : summaryText,
     dataset: { testid: "palette-search-summary" },
   }));
   appendSearchSection(body, "브러시", result.terrain, result.terrainTotal, (hit) => {
@@ -740,6 +866,16 @@ function makeSearchResults(
     const card = paletteBrushCards(tileset).find((item) => item.prefab?.id === hit.card.id);
     return card ? makeBrushCard(tileset, card, onRerender) : makeNamedTile(tileset, hit.card.paintTile, hit.card.name, onSelectTile);
   });
+  if (shared.entries.length > 0 && style) {
+    const extra = shared.total > shared.entries.length ? ` · ${shared.total - shared.entries.length}개 더 있음` : "";
+    const title = `같은 화풍 프리팹 (${artStyleGroupLabel(style)})${extra}`;
+    body.append(el("h4", { class: "palette-smart-section", text: title }));
+    const grid = el("div", { class: "palette-card-grid palette-card-window is-brush", attrs: { role: "listbox", "aria-label": title } });
+    installCardRoving(grid, BRUSH_COLUMNS);
+    for (const entry of shared.entries) grid.append(makeSharedPrefabCard(tileset, entry, onRerender));
+    syncCardTabStop(grid);
+    body.append(grid);
+  }
   appendSearchSection(body, "개별 타일", result.tiles, result.tileTotal, (hit) => {
     if (hit.kind !== "tile") return el("span");
     return makeNamedTile(tileset, hit.index, hit.label, onSelectTile);
@@ -790,7 +926,7 @@ function makeBrushCard(tileset: TilesetDef, card: BrushCard, onRerender: () => v
       click: () => {
         if (document.activeElement === button) restoreCardFocus = `palette-brush-${card.id}`;
         if (card.terrain) selectTerrainCard(card);
-        else if (card.prefab) selectPrefabCard(card);
+        else if (card.prefab) selectPrefabCard(tileset, card);
         onRerender();
       },
     },
@@ -852,7 +988,86 @@ function selectTerrainCard(card: BrushCard): void {
   }
 }
 
-function selectPrefabCard(card: BrushCard): void {
+function activateSharedPrefabStamp(tilesetId: string, entry: SharedPrefabEntry): void {
+  let installed: SectionStructureKitDef | undefined;
+  store.update((project) => {
+    const target = project.tilesets[tilesetId];
+    if (!target) return;
+    installed = installSharedPrefabOnTileset(target, entry);
+  });
+  if (!installed) {
+    toast("이 프리팹을 현재 맵에 설치하지 못했습니다.", "error");
+    return;
+  }
+  dismissLocationDrawModeForTool("paint");
+  activeTerrainId = null;
+  hoverLabel = `${entry.title} (${entry.sourceTilesetName})`;
+  editorState.set({
+    activePaletteStamp: paletteStampFromKit(installed, tilesetId),
+    tool: "paint",
+    paintShape: "pen",
+  });
+}
+
+function selectSharedPrefabCard(tileset: TilesetDef, entry: SharedPrefabEntry, onRerender: () => void): void {
+  const active = editorState.get().activePaletteStamp?.kitId === entry.installedKitId;
+  activeTerrainId = null;
+  if (active) {
+    hoverLabel = null;
+    editorState.set({ activePaletteStamp: null });
+    onRerender();
+    return;
+  }
+  if (!sharedPrefabSourceReady(entry)) {
+    const wait = preloadSharedPrefabSource(entry);
+    if (wait) {
+      void wait.then(() => {
+        activateSharedPrefabStamp(tileset.id, entry);
+        onRerender();
+      });
+      return;
+    }
+  }
+  activateSharedPrefabStamp(tileset.id, entry);
+  onRerender();
+}
+
+function makeSharedPrefabCard(tileset: TilesetDef, entry: SharedPrefabEntry, onRerender: () => void): HTMLElement {
+  const active = editorState.get().activePaletteStamp?.kitId === entry.installedKitId;
+  const fullName = `${entry.title} — ${entry.sourceTilesetName} (${entry.width}×${entry.height})`;
+  const testId = `palette-shared-${entry.uid}`;
+  const button = el("button", {
+    class: "palette-card palette-brush-card" + (active ? " is-active" : ""),
+    attrs: {
+      type: "button",
+      role: "option",
+      title: fullName,
+      "aria-label": `${fullName}, 한 번에 배치`,
+      "aria-selected": active ? "true" : "false",
+      tabindex: "-1",
+    },
+    dataset: {
+      testid: testId,
+      brushKind: "prefab",
+      sourceTileset: entry.sourceTilesetId,
+    },
+    on: {
+      click: () => {
+        if (document.activeElement === button) restoreCardFocus = testId;
+        selectSharedPrefabCard(tileset, entry, onRerender);
+      },
+    },
+  });
+  const preview = brushSceneFromImageUrl(entry.previewImageUrl, 16, entry.previewTilesPerRow, {
+    columns: entry.previewColumns,
+    tiles: entry.previewTiles,
+    overlays: entry.previewOverlays,
+  });
+  button.append(preview, el("span", { class: "palette-card-name", text: entry.title }));
+  return button;
+}
+
+function selectPrefabCard(tileset: TilesetDef, card: BrushCard): void {
   const prefab = card.prefab;
   if (!prefab) return;
   const active = editorState.get().activePaletteStamp?.kitId === prefab.id;
@@ -866,7 +1081,7 @@ function selectPrefabCard(card: BrushCard): void {
   hoverLabel = card.title;
   recordRecentTile(prefab.paintTile);
   editorState.set({
-    activePaletteStamp: paletteStampFromKit(prefab.kit),
+    activePaletteStamp: paletteStampFromKit(prefab.kit, tileset.id),
     tool: "paint",
     paintShape: "pen",
   });
@@ -906,9 +1121,19 @@ function fitBrushCanvas(frame: HTMLElement, canvas: HTMLCanvasElement): void {
 
 /** 브러시 미리보기는 칸을 CSS 격자로 늘리지 않는다. 정수 화소로 한 장에 그린 뒤 픽셀 배율로 키운다. */
 function brushScene(tileset: TilesetDef, mosaic: { readonly columns: number; readonly tiles: readonly number[]; readonly overlays?: readonly number[]; readonly stacks?: readonly (readonly number[])[] }): HTMLElement {
+  return brushSceneFromImageUrl(tilesetImageUrl(tileset), Math.max(1, tileset.tileSize || 16), tileset.tilesPerRow, mosaic);
+}
+
+function brushSceneFromImageUrl(
+  imageUrl: string,
+  tileSize: number,
+  tilesPerRow: number,
+  mosaic: { readonly columns: number; readonly tiles: readonly number[]; readonly overlays?: readonly number[]; readonly stacks?: readonly (readonly number[])[] },
+): HTMLElement {
   const columns = Math.max(1, mosaic.columns);
   const rows = Math.max(1, Math.ceil(mosaic.tiles.length / columns));
-  const source = Math.max(1, tileset.tileSize || 16);
+  const source = Math.max(1, tileSize || 16);
+  const safePerRow = Math.max(1, tilesPerRow || 1);
   let draw = source;
   while (Math.max(columns, rows) * draw > 64 && draw % 2 === 0) draw /= 2;
   const canvas = document.createElement("canvas");
@@ -932,8 +1157,8 @@ function brushScene(tileset: TilesetDef, mosaic: { readonly columns: number; rea
     context.imageSmoothingEnabled = false;
     const drawTile = (tile: number, dx: number, dy: number): void => {
       if (tile < 0) return;
-      const sx = (tile % tileset.tilesPerRow) * source;
-      const sy = Math.floor(tile / tileset.tilesPerRow) * source;
+      const sx = (tile % safePerRow) * source;
+      const sy = Math.floor(tile / safePerRow) * source;
       context.drawImage(image, sx, sy, source, source, dx, dy, draw, draw);
     };
     mosaic.tiles.forEach((tile, index) => {
@@ -944,7 +1169,7 @@ function brushScene(tileset: TilesetDef, mosaic: { readonly columns: number; rea
       drawTile(mosaic.overlays?.[index] ?? -1, dx, dy);
     });
   };
-  const image = tilesetBitmap(tilesetImageUrl(tileset));
+  const image = tilesetBitmap(imageUrl);
   if (image.complete && image.naturalWidth > 0) paint(image);
   else image.addEventListener("load", () => paint(image), { once: true });
   return frame;

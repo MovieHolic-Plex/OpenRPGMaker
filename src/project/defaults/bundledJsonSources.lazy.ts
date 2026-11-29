@@ -36,6 +36,7 @@ import beodeulReviewedCatalogUrl from "@/assets/beodeulReviewedCatalog.json?url"
 import beodeulMassingCatalogUrl from "@/assets/beodeulMassingCatalog.json?url";
 import beodeulNatureCatalogUrl from "@/assets/beodeulNatureCatalog.json?url";
 import jpCityStreetCatalogUrl from "@/assets/jpCityStreetCatalog.json?url";
+import sharedPrefabCatalogUrl from "@/assets/sharedPrefabCatalog.json?url";
 
 const URLS: Record<BundledJsonKey, string> = {
   jpCityTileset: jpCityTilesetUrl,
@@ -70,6 +71,7 @@ const URLS: Record<BundledJsonKey, string> = {
   beodeulMassingCatalog: beodeulMassingCatalogUrl,
   beodeulNatureCatalog: beodeulNatureCatalogUrl,
   jpCityStreetCatalog: jpCityStreetCatalogUrl,
+  sharedPrefabCatalog: sharedPrefabCatalogUrl,
 };
 
 export type { BundledJsonData, BundledJsonKey, BundledJsonReader };

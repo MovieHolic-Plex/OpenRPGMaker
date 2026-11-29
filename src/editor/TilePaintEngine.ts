@@ -227,6 +227,16 @@ export class TilePaintEngine {
             // Combo Brush 경계 판정 — 미리보기와 **같은** 모델(evaluateComboBrushPlacement)을 탄다.
             // 발자국이 통째로 맵 밖이면 아무 칸도 쓰지 않고 진단만 돌려준다 — 패턴이 반쪽만 남지 않는다.
             const comboMap = store.getCurrent().maps[mid];
+            const comboTileset = comboMap ? store.getCurrent().tilesets[comboMap.tilesetId] : undefined;
+            if (
+              comboMap &&
+              (!comboTileset ||
+                (activePaletteStamp.source.tilesetId && activePaletteStamp.source.tilesetId !== comboMap.tilesetId) ||
+                activePaletteStamp.cells.some((c) => c.tile >= comboTileset.count))
+            ) {
+              editorState.set({ activePaletteStamp: null });
+              return;
+            }
             if (comboMap) {
               const verdict = evaluateComboBrushPlacement({
                 bounds: { height: comboMap.height, width: comboMap.width },
