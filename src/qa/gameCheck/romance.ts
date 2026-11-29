@@ -19,6 +19,7 @@ import type { Command, EventPage, GameEvent, GameMap, Project, TilesetDef } from
 import { briefTextOf } from "./brief";
 import type { Finding } from "./types";
 import { openingIsOnlyTitleCard } from "./jrpgCompletion";
+import { OPENING_STYLE_GUIDE } from "@/project/openingQuality";
 import { checkEndingNpcReachable, checkHeroineEndingsCalled, checkPerHeroineEndings, checkSplitHeroineIds, checkRomanceEndings } from "./romanceEndings";
 import { allPages, commandList, visitPageCommands } from "./walk";
 import { stripSpeakerEcho } from "@/project/dialogueSpeakerEcho";
@@ -201,7 +202,7 @@ export function checkRomance(project: Project, briefText = briefTextOf(project))
   if (openingEmpty || openingIsOnlyTitleCard(opening, project.system?.titleScreen?.title ?? project.meta?.title)) {
     findings.push({
       severity: "warning", code: "romance-opening-title-card",
-      message: `오프닝이 ${openingEmpty ? "비어 있습니다" : stillSlides.length ? `정지 그림 슬라이드(${stillSlides.join("·")})와 글 카드뿐입니다 — 도트 애니메틱 장면이 하나도 없습니다` : "제목 카드·단문 카드 한 장뿐입니다"} — 새 게임을 누르면 바로 걷거나 검은 화면에 제목만 뜹니다. plan_opening/set_opening 및 #2852 도트 애니메틱 도구(create_opening_animatic_shot 384×216 → set_opening_pixel_grid 384×216 → place_opening_background → place_opening_charset_actor 번들 24×32 캐릭터 칩 → set_opening_caption → set_opening → preview_opening_animatic → review_opening)로 이 게임의 도입을 여러 장면(무대·주인공·첫 만남의 계기)으로 써 넣으세요.`,
+      message: `오프닝이 ${openingEmpty ? "비어 있습니다" : stillSlides.length ? `정지 그림 슬라이드(${stillSlides.join("·")})와 글 카드뿐입니다 — 움직이는 그림 장면이 하나도 없습니다` : "제목 카드·단문 카드 한 장뿐입니다"} — 새 게임을 누르면 바로 걷거나 검은 화면에 제목만 뜹니다. 이 게임의 도입을 여러 움직이는 장면(무대·주인공·첫 만남의 계기)으로 써 넣으세요. ${OPENING_STYLE_GUIDE}`,
     });
   }
 

@@ -2,6 +2,7 @@ import { resolveAssetResourceUrl } from '@/assets/generatedAssetResourceResolver
 import { parseCssColor, resolveAnimaticCameraAxis, sampleAnimaticTrack, animaticCueVolume, animaticPulseValue, type OpeningAnimatic, type AnimaticLayer, type AnimaticRegionLoop } from '@/project/openingAnimatic';
 import type { Project } from '@/project/types';
 import { openingMapViewMapId } from '@/project/openingMapView';
+import { animaticCameraMoves } from '@/project/openingQuality';
 import { renderMapViewCanvas } from '@/player/mapBackgroundMapView';
 
 export type AnimaticImages = Map<string, HTMLImageElement>;
@@ -358,6 +359,33 @@ function shaftBody(l: AnimaticLayer, intensity: number, cell: number, column: nu
   bodies.set(key, canvas);
   return canvas;
 }
+/**
+ * 도트 격자 무대의 빛기둥·빛 칸 무늬를 (레이어, 세기 1/32 단계) 마다 한 번 칸 해상도로 그려 두고 붙인다.
+ * 예전에는 매 프레임 칸마다 fillRect(수천 번)를 해서 격자 샷 한 프레임이 15~29ms 걸렸다(2026-11-29 폴른 스타 격자 실측).
+ */
+const GRID_CELL_STEPS = 32, GRID_CELL_CACHE = GRID_CELL_STEPS * 2 + 2;
+const gridCellBodies = new WeakMap<AnimaticLayer, Map<string, HTMLCanvasElement>>();
+function gridCellBody(l: AnimaticLayer, key: string, cell: number, width: number, height: number, paint: (ctx: CanvasRenderingContext2D) => void): HTMLCanvasElement | null {
+  let bodies = gridCellBodies.get(l);
+  if (!bodies) gridCellBodies.set(l, (bodies = new Map()));
+  const hit = bodies.get(key);
+  if (hit) { bodies.delete(key); bodies.set(key, hit); return hit; }
+  if (typeof document === 'undefined') return null;
+  const scale = 1 / cell, canvas = document.createElement('canvas');
+  canvas.width = Math.max(1, Math.ceil(width * scale)); canvas.height = Math.max(1, Math.ceil(height * scale));
+  const body = canvas.getContext('2d'); if (!body) return null;
+  body.scale(scale, scale);
+  paint(body);
+  if (bodies.size >= GRID_CELL_CACHE) bodies.delete(bodies.keys().next().value as string);
+  bodies.set(key, canvas);
+  return canvas;
+}
+const gridStep = (intensity: number) => Math.round(intensity * GRID_CELL_STEPS) / GRID_CELL_STEPS;
+const blitCells = (ctx: CanvasRenderingContext2D, body: HTMLCanvasElement, cell: number) => {
+  const smoothing = ctx.imageSmoothingEnabled; ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(body, 0, 0, body.width * cell, body.height * cell);
+  ctx.imageSmoothingEnabled = smoothing;
+};
 function drawShaftCells(ctx: CanvasRenderingContext2D, l: AnimaticLayer, intensity: number, cell: number, column: number, snapping: number): void {
   const shaft = l.shaft ?? {}, width = l.width, height = l.height, spread = shaft.spread ?? 0.6, softness = shaft.softness ?? 0.7;
   const color = l.color ?? '#ffffff';
@@ -392,6 +420,10 @@ function drawShaft(ctx: CanvasRenderingContext2D, l: AnimaticLayer, t: number, r
     ctx.globalAlpha = alpha * Math.min(1, intensity / level);
     ctx.drawImage(body, 0, 0, body.width * cell, body.height * cell);
     ctx.globalAlpha = alpha; ctx.imageSmoothingEnabled = smoothing;
+  } else if (snapping > 0 && intensity > 0) {
+    const q = gridStep(intensity);
+    const cells = gridCellBody(l, `shaft:${q}:${cell}:${column}:${snapping}`, cell, width, height, (b) => drawShaftCells(b, l, q, cell, column, snapping));
+    if (cells) blitCells(ctx, cells, cell); else drawShaftCells(ctx, l, intensity, cell, column, snapping);
   } else drawShaftCells(ctx, l, intensity, cell, column, snapping);
   if (!shaft.dust) return;
   const dust = shaft.dust, seconds = (reduced ? 0 : t - (l.startMs ?? 0)) / 1000;
@@ -422,7 +454,13 @@ function drawGlow(ctx: CanvasRenderingContext2D, l: AnimaticLayer, t: number): v
 }
 /** Grid mode: the halo is an ordered dithered cell field, like the reference's crystal glow — no soft gradient pixels. */
 function drawGlowPixel(ctx: CanvasRenderingContext2D, l: AnimaticLayer, t: number, snapping: number): void {
-  const glow = l.glow ?? {}, width = Math.round(l.width), height = Math.round(l.height), intensity = animaticPulseValue(glow.pulse, t, l.startMs ?? 0);
+  const intensity = gridStep(animaticPulseValue(l.glow?.pulse, t, l.startMs ?? 0)), cell = 1 / snapping;
+  if (intensity <= 0) return;
+  const cells = gridCellBody(l, `glow:${intensity}:${snapping}`, cell, Math.round(l.width), Math.round(l.height), (b) => drawGlowPixelCells(b, l, intensity, snapping));
+  if (cells) blitCells(ctx, cells, cell); else drawGlowPixelCells(ctx, l, intensity, snapping);
+}
+function drawGlowPixelCells(ctx: CanvasRenderingContext2D, l: AnimaticLayer, intensity: number, snapping: number): void {
+  const glow = l.glow ?? {}, width = Math.round(l.width), height = Math.round(l.height);
   const cx = width / 2, cy = height / 2, radius = Math.max(1, Math.min(width, height) / 2), inner = Math.max(0.02, glow.inner ?? 0.2), color = l.color ?? '#ffffff';
   const cell = 1 / snapping;
   for (let ly = 0; ly < height; ly += cell) {
@@ -663,7 +701,8 @@ function walkFrame(l: AnimaticLayer, at: number): number {
 const overlayLayer = (l: AnimaticLayer) => l.kind === 'caption';
 /** Fixed 4×4×4 family palette: every pixel-grid frame has at most 64 opaque RGB colours. */
 type PixelRgb = readonly [number, number, number];
-type PixelGridPaletteCache = { readonly palette: readonly PixelRgb[]; readonly lut: Uint8Array };
+type PixelGridPaletteCache = { readonly palette: readonly PixelRgb[]; readonly lut: Uint8Array; readonly packed: Uint32Array };
+const LITTLE_ENDIAN = new Uint8Array(new Uint32Array([1]).buffer)[0] === 1;
 const gridPalettes = new WeakMap<OpeningAnimatic, PixelGridPaletteCache>();
 
 /** 5-bit RGB(32×32×32 = 32,768) 룩업 테이블 — 픽셀마다 64색 선형 스캔(369만 회/프레임)을 O(1) 조회로 바꾼다. */
@@ -693,40 +732,78 @@ function buildPixelGridLut(palette: readonly PixelRgb[]): Uint8Array {
   return lut;
 }
 
-function quantizePixelGrid(canvas: HTMLCanvasElement, composition: OpeningAnimatic): void {
-  const ctx = canvas.getContext('2d', { willReadFrequently: true });
-  if (!ctx) return;
-  const image = ctx.getImageData(0, 0, canvas.width, canvas.height);
-  const data = image.data;
-  let cached = gridPalettes.get(composition);
-  if (!cached) {
-    const counts = new Map<number, number>();
+/** 샷 전체에서 고른 몇 장면의 색을 모아 64색 팔레트를 만든다(예전에는 전환 직후 한 장면만 봐서 뒤에 나오는 불덩이·빛·제목 색이 엉뚱한 색으로 눌렸다). */
+function buildGridPalette(samples: readonly Uint8ClampedArray[], composition: OpeningAnimatic): PixelGridPaletteCache {
+  const counts = new Map<number, number>();
+  for (const data of samples) {
     for (let i = 0; i < data.length; i += 4) {
       if (data[i + 3] === 0) continue;
       const key = (data[i]! << 16) | (data[i + 1]! << 8) | data[i + 2]!;
       counts.set(key, (counts.get(key) ?? 0) + 1);
     }
-    const fixed: PixelRgb[] = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 44).map(([key]) => [(key >> 16) & 255, (key >> 8) & 255, key & 255] as const);
-    for (const layer of composition.layers) {
-      const parsed = layer.color ? parseCssColor(layer.color) : null;
-      if (parsed) {
-        fixed.push([parsed[0], parsed[1], parsed[2]], [Math.round(parsed[0] * 0.68), Math.round(parsed[1] * 0.68), Math.round(parsed[2] * 0.68)]);
-      }
-    }
-    for (let r = 0; r < 2; r += 1) for (let g = 0; g < 2; g += 1) for (let b = 0; b < 4; b += 1) fixed.push([r * 255, g * 255, b * 85] as const);
-    fixed.splice(-3, 3, [192, 80, 80], [80, 192, 80], [80, 80, 192]);
-    const palette = fixed.slice(0, 64);
-    cached = { palette, lut: buildPixelGridLut(palette) };
-    gridPalettes.set(composition, cached);
   }
-  const { palette, lut } = cached;
-  for (let i = 0; i < data.length; i += 4) {
-    if (data[i + 3] === 0) continue;
-    const key = ((data[i]! >> 3) << 10) | ((data[i + 1]! >> 3) << 5) | (data[i + 2]! >> 3);
-    const color = palette[lut[key]!] ?? palette[0] ?? [0, 0, 0];
-    data[i] = color[0]; data[i + 1] = color[1]; data[i + 2] = color[2];
+  const fixed: PixelRgb[] = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 44).map(([key]) => [(key >> 16) & 255, (key >> 8) & 255, key & 255] as const);
+  for (const layer of composition.layers) {
+    const parsed = layer.color ? parseCssColor(layer.color) : null;
+    if (parsed) {
+      fixed.push([parsed[0], parsed[1], parsed[2]], [Math.round(parsed[0] * 0.68), Math.round(parsed[1] * 0.68), Math.round(parsed[2] * 0.68)]);
+    }
+  }
+  for (let r = 0; r < 2; r += 1) for (let g = 0; g < 2; g += 1) for (let b = 0; b < 4; b += 1) fixed.push([r * 255, g * 255, b * 85] as const);
+  fixed.splice(-3, 3, [192, 80, 80], [80, 192, 80], [80, 80, 192]);
+  const palette = fixed.slice(0, 64);
+  const lut = buildPixelGridLut(palette);
+  // 화소 하나를 32비트로 한 번에 바꾸는 표(알파는 원본 유지) — 바이트 셋을 따로 쓰던 것보다 빠르다.
+  const packed = new Uint32Array(lut.length);
+  for (let k = 0; k < lut.length; k += 1) {
+    const [r, g, b] = palette[lut[k]!] ?? palette[0] ?? [0, 0, 0];
+    packed[k] = LITTLE_ENDIAN ? ((b << 16) | (g << 8) | r) >>> 0 : ((r << 24) | (g << 16) | (b << 8)) >>> 0;
+  }
+  return { palette, lut, packed };
+}
+
+function quantizePixelGrid(canvas: HTMLCanvasElement, composition: OpeningAnimatic): void {
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  if (!ctx) return;
+  const cached = gridPalettes.get(composition);
+  if (!cached) return;
+  const image = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  if (LITTLE_ENDIAN) {
+    const px = new Uint32Array(image.data.buffer, image.data.byteOffset, image.data.byteLength >> 2), packed = cached.packed;
+    let lastIn = -1, lastOut = 0;
+    for (let i = 0; i < px.length; i += 1) {
+      const v = px[i]!;
+      if (v === lastIn) { px[i] = lastOut; continue; }
+      if ((v >>> 24) === 0) continue;
+      const key = (((v & 0xff) >> 3) << 10) | ((((v >> 8) & 0xff) >> 3) << 5) | (((v >> 16) & 0xff) >> 3);
+      const out = ((packed[key]! & 0x00ffffff) | (v & 0xff000000)) >>> 0;
+      lastIn = v; lastOut = out; px[i] = out;
+    }
+  } else {
+    const data = image.data, { palette, lut } = cached;
+    for (let i = 0; i < data.length; i += 4) {
+      if (data[i + 3] === 0) continue;
+      const key = ((data[i]! >> 3) << 10) | ((data[i + 1]! >> 3) << 5) | (data[i + 2]! >> 3);
+      const color = palette[lut[key]!] ?? palette[0] ?? [0, 0, 0];
+      data[i] = color[0]; data[i + 1] = color[1]; data[i + 2] = color[2];
+    }
   }
   ctx.putImageData(image, 0, 0);
+}
+
+/** 팔레트를 뽑을 시각 — 전환이 끝난 뒤부터 샷 끝까지 고르게 여섯 장면. */
+export function gridPaletteSampleTimes(a: OpeningAnimatic, durationMs: number | undefined): number[] {
+  const start = Math.max(0, a.transition?.durationMs ?? 0);
+  const end = Math.max(start, durationMs ?? start + 1000);
+  const n = 6;
+  return Array.from({ length: n }, (_, i) => Math.round(start + (end - start) * (i + 0.5) / n));
+}
+
+/** 격자 무대를 캔버스에 놓는 배율 — 정수배가 화면을 충분히(85%+) 채우면 정수배, 아니면(예: 480×270 캔버스에 384×216 격자 → 1배 = 80%) 꽉 채운다. */
+export function gridFitScale(canvasW: number, canvasH: number, gridW: number, gridH: number): number {
+  const fit = Math.min(canvasW / gridW, canvasH / gridH);
+  const integer = Math.max(1, Math.floor(fit));
+  return integer / fit >= 0.85 ? integer : fit;
 }
 
 type DrawOptions = {
@@ -792,19 +869,18 @@ export function drawAnimaticFrame(canvas: HTMLCanvasElement, a: OpeningAnimatic,
   // getImageData 를 매 프레임 부르므로 최초 생성부터 willReadFrequently: true 로 컨텍스트를 연다(GPU→CPU readback 스톨 방지).
   const scene = scratchCanvas(`stage-read:${grid.width}x${grid.height}`, grid.width, grid.height, true);
   const sceneCtx = scene.getContext('2d', { willReadFrequently: true })!;
-  let quantizedCurrentFrame = false;
+  const gx = grid.width / a.width, gy = grid.height / a.height;
   if (!gridPalettes.has(a)) {
-    const paletteAt = Math.min(options.durationMs ?? a.transition?.durationMs ?? 0, (a.transition?.durationMs ?? 0) + 1000);
-    drawStage(sceneCtx, grid.width / a.width, grid.height / a.height, grid.width / a.width, a, images, paletteAt, options);
-    quantizePixelGrid(scene, a);
-    quantizedCurrentFrame = paletteAt === atMs;
+    const samples = gridPaletteSampleTimes(a, options.durationMs).map((t) => {
+      drawStage(sceneCtx, gx, gy, gx, a, images, t, options);
+      return sceneCtx.getImageData(0, 0, grid.width, grid.height).data;
+    });
+    gridPalettes.set(a, buildGridPalette(samples, a));
   }
-  if (!quantizedCurrentFrame) {
-    drawStage(sceneCtx, grid.width / a.width, grid.height / a.height, grid.width / a.width, a, images, atMs, options);
-    quantizePixelGrid(scene, a);
-  }
-  const scale = Math.max(1, Math.floor(Math.min(canvas.width / grid.width, canvas.height / grid.height)));
-  const width = grid.width * scale, height = grid.height * scale;
+  drawStage(sceneCtx, gx, gy, gx, a, images, atMs, options);
+  quantizePixelGrid(scene, a);
+  const scale = gridFitScale(canvas.width, canvas.height, grid.width, grid.height);
+  const width = Math.round(grid.width * scale), height = Math.round(grid.height * scale);
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
   ctx.imageSmoothingEnabled = false;
   ctx.fillStyle = a.background ?? '#000000'; ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -828,6 +904,7 @@ function drawStage(ctx: CanvasRenderingContext2D, sx: number, sy: number, snappi
   }
   cy += animaticBandClearance(a, options.bottomInset?.() ?? 0, options.durationMs ?? 0).shift;
   cx = snap(cx); cy = snap(cy);
+  const cameraStatic = !animaticCameraMoves(a) && (c?.zoom ?? 1) === 1 && !(c?.rotation);
   ctx.save(); try { ctx.setTransform(sx, 0, 0, sy, 0, 0); ctx.clearRect(0, 0, a.width, a.height);
   ctx.fillStyle = a.background ?? '#000000'; ctx.fillRect(0, 0, a.width, a.height);
   const transition = a.transition;
@@ -844,7 +921,8 @@ function drawStage(ctx: CanvasRenderingContext2D, sx: number, sy: number, snappi
     if (overlayLayer(l)) continue;
     if (t < (l.startMs ?? 0) || l.endMs !== undefined && t >= l.endMs) continue;
     const at = reduced ? l.startMs ?? 0 : t, sample = (property: keyof NonNullable<AnimaticLayer['keys']>, fallback: number) => sampleAnimaticTrack(l.keys?.[property], at, fallback);
-    const lockGridBg = snapping > 0 && l.role === 'background' && l.kind === 'image' && l.width >= a.width && l.height >= a.height;
+    // 카메라가 움직이는 샷에서는 배경도 카메라를 따른다(격자 칸에 맞춘 cx·cy) — 예전에는 배경만 (0,0)에 박혀 줌·팬·시차가 사라지고 인물만 움직였다.
+    const lockGridBg = snapping > 0 && cameraStatic && l.role === 'background' && l.kind === 'image' && l.width >= a.width && l.height >= a.height;
     ctx.save(); try {
     if (l.space !== 'screen' && !lockGridBg) { const p = l.parallax ?? 1; ctx.translate(a.width / 2, a.height / 2); ctx.rotate(-radians(rotation * p)); ctx.scale(zoom ** p, zoom ** p); ctx.translate(-(a.width / 2 + (cx - a.width / 2) * p), -(a.height / 2 + (cy - a.height / 2) * p)); }
     const rawX = lockGridBg ? 0 : sample('x', l.x);
@@ -1049,6 +1127,13 @@ export function playOpeningAnimatic(options: { project: Project; canvas: HTMLCan
           canvas.height = Math.max(a.height, Math.round(a.height * nativeScale));
           canvas.style.imageRendering = '';
         }
+      } else if (a.pixelGrid && box.width > 0 && box.height > 0) {
+        // 도트 격자: 격자의 정수배 캔버스 + pixelated. 예전에는 무대 크기(480×270) 캔버스를 브라우저가 부드럽게(bilinear) 늘려 도트가 흐려졌고,
+        // 격자(384×216)가 무대보다 작으면 1배로 가운데 박혀 사방 20% 검은 테두리가 생겼다.
+        const k = Math.max(1, Math.min(8, Math.floor(Math.min(box.width * dpr / a.pixelGrid.width, box.height * dpr / a.pixelGrid.height))));
+        canvas.width = a.pixelGrid.width * k;
+        canvas.height = a.pixelGrid.height * k;
+        canvas.style.imageRendering = 'pixelated';
       } else {
         canvas.width = a.width;
         canvas.height = a.height;

@@ -298,7 +298,7 @@ export const OPENING_ANIMATIC_TOOLS: readonly ToolDefinition[] = [
     },
     boundaries: '2D animatic, sprite loops and registered video supported. No skeletal animation, 3D actor rig, automatic pose invention or synthetic voice promised.',
     pixelOpening: {
-      what: '새 게임 오프닝을 정수 픽셀 무대(384×216) 위의 다층 레이어 샷 목록으로 만드는 법. 정지 그림 한 장 + 효과 하나가 아니라, 한 샷 안에서 배경·전경·군중/배우·지역 루프·카메라 하강/팬이 동시에 살아 움직인다.',
+      what: '(화풍 선택지 중 «레트로 도트 격자» — 게임이 분명히 8/16비트 도트일 때만. 일반 판타지·드라마는 compose_opening 480×270 고해상도/시차 파노라마를 먼저 고른다) 새 게임 오프닝을 정수 픽셀 무대(384×216) 위의 다층 레이어 샷 목록으로 만드는 법. 정지 그림 한 장 + 효과 하나가 아니라, 한 샷 안에서 배경·전경·군중/배우·지역 루프·카메라 하강/팬이 동시에 살아 움직인다.',
       stage: '모든 샷을 width:384, height:216 으로 만들고 set_opening_pixel_grid({shotId,width:384,height:216})을 부른다. 배경은 place_opening_background({shotId, layerId, resourceId}) 로 깐다 — 레이어 x,y 는 «앵커 점»의 자리이고 기본 앵커가 0.5(중심)라, 직접 upsert 하면서 x:0,y:0 만 넣으면 무대의 한 사분면만 덮인다(2026-10-16 run-3 실측: 여섯 샷 배경이 모두 좌상단 사분면만 칠해졌다). 레터박스는 letterbox:0.15(216의 32px — 참조 도입부 KNIGHT OF LUMERIA 실측 32/216), 가시 영역 y:32..184. 샷 길이는 반드시 6000~9500ms(6~9.5초)로 맞춘다.',
       shots: '샷 목록은 7~8개(총 52~64초): (1) 밤하늘·성좌에서 수정 왕국 전경으로 카메라 하강(하늘/구름 레이어 + 빛기둥 + 카메라 y 하강), (2) 대성당 제단과 스테인드글라스 아래 진홍 기사단 대열(place_opening_charset_actor로 기사 5~7명을 2열 대열로 배치 + 대장 전진 보행 + 대각 빛줄기 shaft 2개 + 제단 glow), (3) 지하 동굴의 황금 수호 수정과 오른편에서 눈을 뜨는 거대한 마젠타 타락의 눈(독립 전경 레이어 role:foreground로 마젠타 눈/덩굴을 얹어 opacity/scale 키로 서서히 깨어나게 연출 + 수정 glow + 마젠타 입자), (4) 분수대가 있는 새벽의 평화로운 마을 광장(분수 수면 region palette-cycle + place_opening_charset_actor로 주민 5~6명 광장 배치 및 산책 + 주민 머리 위 12×14 소형 말풍선 2~3개만), (5) 노을빛 들판 길을 걷는 주인공과 절벽 위 검 발광(하늘·언덕·길 시차 레이어 + 주인공 보행 + 절벽 끝에서 검을 치켜들고 빛기둥/번개 flash), (6) 다크 크림슨 배경 위 황금 검 문장과 타이틀 로고 충격파(상단 y:18..46 문장 소품 + 중앙 제목/부제 텍스트 + 황금 입자 + 발광 고리). 마지막 로고 샷 뒤에 여분 맵 전환 샷을 만들지 않는다.',
       backgroundDiscipline: '배경은 place_opening_background({shotId, layerId, resourceId}) 로 깐다(x,y 는 «앵커 점»의 자리라 손으로 0,0 을 넣으면 중심 앵커 때문에 사분면만 덮인다). 배경 그림은 반드시 generate_opening_image(role:"backdrop") 로 이 오프닝 전용으로 만들고 프롬프트에 "16-bit SNES JRPG pixel art, crisp pixel clusters, unified 32-color dark fantasy palette, empty environment only, no people or characters in background"와 cast:"nobody"를 넣는다 — 번들 스틸(oprn-still-*, battle-scenery-*, title_art_*)은 인물이 그려진 부드러운 일러스트라 도트 배우와 화풍이 갈리고 배경 인물과 겹친다.',
@@ -412,7 +412,8 @@ export const OPENING_ANIMATIC_TOOLS: readonly ToolDefinition[] = [
       id, kind: 'animatic', durationMs: duration, narration: String(args.narration ?? ''),
       composition: {
         width, height, background: bgIsResource || !rawBg ? '#000000' : rawBg,
-        ...(width === 384 && height === 216 ? { pixelGrid: { width: 384, height: 216 }, letterbox: 0.15 } : {}),
+        // 도트 격자는 저절로 켜지 않는다 — 레트로 화풍을 고른 때만 set_opening_pixel_grid 로 명시한다(2026-11-29 격자 강제 해제).
+        ...(width === 384 && height === 216 ? { letterbox: 0.15 } : {}),
         ...(defaultTransition ? { transition: defaultTransition } : {}),
         layers: initialLayers,
       },
