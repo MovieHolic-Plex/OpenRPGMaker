@@ -5,7 +5,9 @@ import { renderEquipmentRecordForm } from "@/editor/panels/databaseEquipmentReco
 import { renderStateRecordForm } from "@/editor/panels/databaseStateRecordView";
 import { resetMapEditHistory, undoMapEdit } from "@/editor/mapEditHistory";
 import { normalizeEquipmentRecord } from "@/project/databaseRecordModel";
-import { createBlankProject } from "@/project/defaults";
+import { createBlankProject, createStarterBlankProject } from "@/project/defaults";
+import { seedStarterStatesIfEmpty } from "@/project/defaults/starterStates";
+import { stateBehavior } from "@/battle/battleStates";
 import { store } from "@/project/store";
 import { el } from "@/util/dom";
 import { FakeElement, findByTestId, installFakeDom, FakeNode } from "./fakeDom";
@@ -920,5 +922,74 @@ describe("equipmentSlotHistory", () => {
       expect(undoMapEdit()).toBe(true);
       expect(store.getCurrent().database).toEqual(before);
     });
+  });
+});
+
+describe("상태 자료집 카드", () => {
+  let restoreDom: (() => void) | undefined;
+  beforeEach(() => {
+    restoreDom = installFakeDom();
+    store.replace(createBlankProject());
+  });
+  afterEach(() => {
+    restoreDom?.();
+    resetDatabaseRecordViewSession();
+  });
+
+  it("독 카드에 턴마다 HP 와 전투 후 유지가 보인다", () => {
+    const host = document.createElement("div");
+    renderRecordTab(host, "states", () => undefined);
+    const chips = host.querySelector("[data-testid='db-state-chips-state_poison']");
+    expect(chips?.textContent).toContain("턴마다 HP -6%");
+    expect(chips?.textContent).toContain("3턴~");
+    expect(chips?.textContent).not.toContain("#");
+    expect(host.querySelector("[data-testid='db-state-builtin-death']")?.textContent).toContain("전투불능");
+    expect(host.querySelector("[data-testid='db-state-builtin-death']")?.textContent).toContain("HP 0");
+  });
+
+  it("전투불능 카드는 편집 폼 대신 칩만 연다", () => {
+    const host = document.createElement("div");
+    renderRecordTab(host, "states", () => undefined);
+    findByTestId(host as unknown as FakeElement, "db-state-builtin-death")?.click();
+    const detail = findByTestId(host as unknown as FakeElement, "db-state-builtin-detail");
+    expect(detail?.textContent).toContain("행동 불가");
+    expect(detail?.textContent).toContain("부활로 풀림");
+    expect(findByTestId(host as unknown as FakeElement, "db-state-gen1-major-status")).toBeNull();
+    const before = store.getCurrent().database.states.length;
+    findByTestId(host as unknown as FakeElement, "db-duplicate-record")?.click();
+    expect(store.getCurrent().database.states).toHaveLength(before);
+  });
+
+  it("선택한 상태의 편집 화면이 효과 칩으로 시작한다", () => {
+    const form = document.createElement("div");
+    const state = store.getCurrent().database.states.find((entry) => entry.id === "state_poison");
+    if (!state) throw new Error("missing poison");
+    renderStateRecordForm(form, state);
+    expect(form.querySelector("[data-testid='db-state-effect-chips']")?.textContent).toContain("턴마다 HP -6%");
+    expect(form.querySelector("[data-testid='db-state-advanced-toggle']")).toBeTruthy();
+  });
+
+  it("새 빈 프로젝트는 흔한 상태를 아이콘과 함께 갖고, 이미 있는 목록은 그대로 둔다", () => {
+    const starter = createStarterBlankProject();
+    const ids = starter.database.states.map((state) => state.id);
+    expect(ids).toEqual([
+      "state_poison", "state_blind", "state_silence", "state_confusion",
+      "state_sleep", "state_paralysis", "state_stun",
+      "state_attack_up", "state_defense_up", "state_regen",
+    ]);
+    expect(starter.database.states.every((state) => state.iconResourceId)).toBe(true);
+    const confusion = starter.database.states.find((state) => state.id === "state_confusion");
+    const stun = starter.database.states.find((state) => state.id === "state_stun");
+    if (!confusion || !stun) throw new Error("missing starter states");
+    expect(stateBehavior(confusion).forcedAction).toBe("attackRandom");
+    expect(stateBehavior(confusion).maxTurns).toBe(4);
+    expect(stateBehavior(stun).restrictsAction).toBe(true);
+    const custom = createBlankProject();
+    custom.database.states = [{ id: "state_custom", name: "고유" }];
+    expect(seedStarterStatesIfEmpty(custom)).toBe(false);
+    expect(custom.database.states.map((state) => state.id)).toEqual(["state_custom"]);
+    custom.database.states = [];
+    expect(seedStarterStatesIfEmpty(custom)).toBe(true);
+    expect(custom.database.states.map((state) => state.id)).toContain("state_poison");
   });
 });
