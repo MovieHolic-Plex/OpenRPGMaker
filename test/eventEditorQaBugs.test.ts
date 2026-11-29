@@ -86,6 +86,8 @@ describe("event editor QA regressions", () => {
     input.dispatchEvent(key);
     expect(key.defaultPrevented).toBe(true);
     expect(onModalKeyDown).not.toHaveBeenCalled();
+    // submit 핸들러가 run/history/plainSummary 를 동적 import 한다. 바쁜 샤드에서는
+    // 기본 waitFor(1s) 안에 import 가 안 끝나 상태가 「작업 중…」에 머문다.
     await vi.waitFor(
       () => expect(modal.querySelector(".small-task-status")?.textContent).toBe("바뀐 내용이 없어요."),
       { timeout: 8_000 },

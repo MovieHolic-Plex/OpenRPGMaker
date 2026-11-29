@@ -1553,7 +1553,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
           }));
         } },
       }));
-      else notice.append(el("button", { text: recovery.kind === "needs-reconciliation" ? "현재 프로젝트 확인" : "새 요청 입력",
+      else notice.append(el("button", { class: "ai-assistant-action", text: recovery.kind === "needs-reconciliation" ? "현재 프로젝트 확인" : "새 요청 입력",
         attrs: { type: "button" }, dataset: { testid: "ai-run-recovery-choice" }, on: { click: () => { clearRecovery(thread); input.focus(); } } }));
       thread.log.append(notice);
     };
@@ -1803,10 +1803,10 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
           thread.pendingResume = { from: journal.key, task: text.trim(), doneMapIds };
           input.value = text; input.dispatchEvent(new Event("input")); void send();
         };
-        notice.append(el("button", { text: "이어 하기", attrs: { type: "button" }, dataset: { testid: "ai-run-resume" },
+        notice.append(el("button", { class: "ai-assistant-action is-primary", text: "이어 하기", attrs: { type: "button" }, dataset: { testid: "ai-run-resume" },
           on: { click: () => { void resumeOnOriginalProvider(journal, notice, sendResume); } } }));
       }
-      notice.append(el("button", { text: "다시 보내기", attrs: { type: "button" }, dataset: { testid: "ai-run-resend" },
+      notice.append(el("button", { class: "ai-assistant-action", text: "다시 보내기", attrs: { type: "button" }, dataset: { testid: "ai-run-resend" },
         on: { click: () => { if (thread !== viewed) return; clearRecovery(thread); input.value = interrupted.request; input.dispatchEvent(new Event("input")); void send(); } } }));
       thread.recoveryNotice = notice;
       thread.log.append(notice);
@@ -3128,8 +3128,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       const original = `${decision.providerId}${journal.model ? ` · ${journal.model}` : ""}`;
       notice.replaceChildren(
         el("span", { text: `원래 연결(${original})을 지금 쓸 수 없습니다(${decision.reason === "limited" ? "사용 한도" : "연결 안 됨"}). 연결을 고치거나 지금 연결로 이어 할지 고르세요.` }),
-        el("button", { text: "AI 설정 열기", attrs: { type: "button" }, dataset: { testid: "ai-run-resume-settings" }, on: { click: () => openAiSettings("first") } }),
-        el("button", { text: "지금 연결로 이어 하기", attrs: { type: "button" }, dataset: { testid: "ai-run-resume-current" }, on: { click: proceed } }),
+        el("button", { class: "ai-assistant-action", text: "AI 설정 열기", attrs: { type: "button" }, dataset: { testid: "ai-run-resume-settings" }, on: { click: () => openAiSettings("first") } }),
+        el("button", { class: "ai-assistant-action is-primary", text: "지금 연결로 이어 하기", attrs: { type: "button" }, dataset: { testid: "ai-run-resume-current" }, on: { click: proceed } }),
       );
       return;
     }
