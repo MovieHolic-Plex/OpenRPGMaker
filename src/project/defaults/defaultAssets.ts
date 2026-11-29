@@ -20,6 +20,7 @@ import { JP_CITY_TEXTURE, createJpCityTileset, ensureJpCityReferences, ensureJpC
 import { WIZARDING_WORLD_TEXTURE, createWizardingWorldTileset, ensureWizardingWorldReferences, ensureWizardingWorldTileset, wizardingWorldBundledReferenceDocuments } from "./wizardingWorld";
 import { PIRATE_ISLES_TEXTURE, createPirateIslesTileset, ensurePirateIslesReferences, ensurePirateIslesTileset, pirateIslesBundledReferenceDocuments } from "./pirateIsles";
 import { SENGOKU_EDO_TEXTURE, createSengokuEdoTileset, ensureSengokuEdoReferences, ensureSengokuEdoTileset, sengokuEdoBundledReferenceDocuments } from "./sengokuEdo";
+import { MURIM_WUXIA_TEXTURE, createMurimWuxiaTileset, ensureMurimWuxiaReferences, ensureMurimWuxiaTileset, murimWuxiaBundledReferenceDocuments } from "./murimWuxia";
 import { SKY_ISLAND_TEXTURE, createSkyIslandTileset, ensureSkyIslandReferences, ensureSkyIslandTileset, skyIslandBundledReferenceDocuments } from "./skyIsland";
 import { BEODEUL_WAVE_PLACES_TEXTURE, beodeulWavePlacesBundledReferenceDocuments, createBeodeulWavePlacesTileset, ensureBeodeulWavePlacesReferences, ensureBeodeulWavePlacesTileset } from "./beodeulWavePlaces";
 import { STEAMPUNK_CITY_TEXTURE, createSteampunkCityTileset, ensureSteampunkCityReferences, ensureSteampunkCityTileset, steampunkCityBundledReferenceDocuments } from "./steampunkCity";
@@ -229,6 +230,7 @@ const REFERENCE_DOCS_WITHOUT_DEFINITION: Readonly<Record<string, () => TilesetRe
   [SF_STATION_TEXTURE]: sfStationBundledReferenceDocuments,
   [WASTELAND_RUINS_TEXTURE]: wastelandRuinsBundledReferenceDocuments,
   [SENGOKU_EDO_TEXTURE]: sengokuEdoBundledReferenceDocuments,
+  [MURIM_WUXIA_TEXTURE]: murimWuxiaBundledReferenceDocuments,
   [MODERN_CAMPUS_TEXTURE]: modernCampusBundledReferenceDocuments,
   [STEAMPUNK_CITY_TEXTURE]: steampunkCityBundledReferenceDocuments,
   [SNOW_NORTH_TEXTURE]: snowNorthBundledReferenceDocuments,
@@ -345,6 +347,11 @@ export function ensureBundledTilesets(project: { tilesets: Record<string, Tilese
       if (asset.textureKey === SENGOKU_EDO_TEXTURE) {
         changed = ensureSengokuEdoTileset(project.tilesets[id], project) || changed;
         changed = ensureSengokuEdoReferences(project.tilesets[id]) || changed;
+      }
+      // 무림 강호 · 중원 협객 (murim_wuxia 굽기): 번들 칸 표·`mu-` 부품·참고문서를 옛 사본에도 맞춘다.
+      if (asset.textureKey === MURIM_WUXIA_TEXTURE) {
+        changed = ensureMurimWuxiaTileset(project.tilesets[id], project) || changed;
+        changed = ensureMurimWuxiaReferences(project.tilesets[id]) || changed;
       }
       // 하늘섬 (sky_island 굽기): 번들 칸 표·`si-` 부품·참고문서를 옛 사본에도 맞춘다(칸 번호는 덧붙이기 전용).
       if (asset.textureKey === SKY_ISLAND_TEXTURE) {
@@ -572,6 +579,7 @@ function bundledEasyRpgTilesetBase(asset: (typeof BUNDLED_EASYRPG_CHIPSET_ASSETS
   if (asset.textureKey === WIZARDING_WORLD_TEXTURE) return createWizardingWorldTileset();
   if (asset.textureKey === PIRATE_ISLES_TEXTURE) return createPirateIslesTileset();
   if (asset.textureKey === SENGOKU_EDO_TEXTURE) return createSengokuEdoTileset();
+  if (asset.textureKey === MURIM_WUXIA_TEXTURE) return createMurimWuxiaTileset();
   if (asset.textureKey === SKY_ISLAND_TEXTURE) return createSkyIslandTileset();
   if (asset.textureKey === BEODEUL_WAVE_PLACES_TEXTURE) return createBeodeulWavePlacesTileset();
   if (asset.textureKey === STEAMPUNK_CITY_TEXTURE) return createSteampunkCityTileset();

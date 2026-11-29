@@ -21,6 +21,7 @@ const ASSET_FILES: Readonly<Record<BundledJsonKey, string>> = {
   sfStationTileset: "../../assets/sfStationTileset.json",
   wastelandRuinsTileset: "../../assets/wastelandRuinsTileset.json",
   sengokuEdoTileset: "../../assets/sengokuEdoTileset.json",
+  murimWuxiaTileset: "../../assets/murimWuxiaTileset.json",
   modernCampusTileset: "../../assets/modernCampusTileset.json",
   steampunkCityTileset: "../../assets/steampunkCityTileset.json",
   snowNorthTileset: "../../assets/snowNorthTileset.json",

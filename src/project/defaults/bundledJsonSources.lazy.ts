@@ -15,6 +15,7 @@ import pirateIslesTilesetUrl from "@/assets/pirateIslesTileset.json?url";
 import sfStationTilesetUrl from "@/assets/sfStationTileset.json?url";
 import wastelandRuinsTilesetUrl from "@/assets/wastelandRuinsTileset.json?url";
 import sengokuEdoTilesetUrl from "@/assets/sengokuEdoTileset.json?url";
+import murimWuxiaTilesetUrl from "@/assets/murimWuxiaTileset.json?url";
 import modernCampusTilesetUrl from "@/assets/modernCampusTileset.json?url";
 import steampunkCityTilesetUrl from "@/assets/steampunkCityTileset.json?url";
 import snowNorthTilesetUrl from "@/assets/snowNorthTileset.json?url";
@@ -48,6 +49,7 @@ const URLS: Record<BundledJsonKey, string> = {
   sfStationTileset: sfStationTilesetUrl,
   wastelandRuinsTileset: wastelandRuinsTilesetUrl,
   sengokuEdoTileset: sengokuEdoTilesetUrl,
+  murimWuxiaTileset: murimWuxiaTilesetUrl,
   modernCampusTileset: modernCampusTilesetUrl,
   steampunkCityTileset: steampunkCityTilesetUrl,
   snowNorthTileset: snowNorthTilesetUrl,

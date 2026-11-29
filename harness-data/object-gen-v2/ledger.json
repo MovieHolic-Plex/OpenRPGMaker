@@ -2,8 +2,8 @@
   "schema": "oprn-object-gen-v2-ledger/1",
   "seed": "harness-data/object-gen-v2/seed.json",
   "palette": "harness/object-gen-v2/palettes/fable-city.json",
-  "totalBatches": 17,
-  "totalSprites": 565,
+  "totalBatches": 18,
+  "totalSprites": 625,
   "batches": [
     {
       "id": "pcbang-ogv2",
@@ -9194,6 +9194,975 @@
             "assetId": "tex_fantasy-ogv2-phase7",
             "sheetBlob": "f39853a5328566bc37d4a540f35d86c94f6b6571ce2f38b788cb7c8d876fa92c",
             "kitId": "wz-ogv2-wand-boxes-counter"
+          }
+        }
+      ]
+    },
+    {
+      "id": "murim-ogv2-bundle",
+      "spec": "tiledata/murim-ogv2-bundle/spec.json",
+      "palette": "../../harness/object-gen-v2/palettes/fable-city.json",
+      "model": "gemini-4-carbon (thought_level: medium)",
+      "count": 60,
+      "items": [
+        {
+          "id": "mu-bld-beggar-hut",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-bld-beggar-hut.png",
+          "width": 64,
+          "height": 64,
+          "pixelSha256": "c52833603c014f51a5773860df3aa8ed344b362d3651cb8c511f273af31379fb",
+          "fileSha256": "e169035237ba101a5d1aa350a3a98dd42fc2ce522baa9ad2863c372e93e0407b",
+          "generatorScript": "scripts/content/ogv2-murim/w04_town_buildings.py",
+          "promptBrief": "호리병과 대나무 지팡이가 기대어진 소박한 강호 초가집.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-bld-beggar-hut"
+          }
+        },
+        {
+          "id": "mu-bld-demon-hall",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-bld-demon-hall.png",
+          "width": 112,
+          "height": 96,
+          "pixelSha256": "61f00e5664c158410d3537e892da8243069e9e03b1c528918bf453ba1410a9e4",
+          "fileSha256": "1e15d8ef1fd2a32d401034a2e17a017fbaa1196ce26f785f8b55876ba1ff321d",
+          "generatorScript": "scripts/content/ogv2-murim/w03_sect_buildings.py",
+          "promptBrief": "검붉은 겹처마와 화염 화로가 늘어선 마교 총단 대전.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-bld-demon-hall"
+          }
+        },
+        {
+          "id": "mu-bld-martial-dojo",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-bld-martial-dojo.png",
+          "width": 96,
+          "height": 96,
+          "pixelSha256": "47b3ef73b4394a8ecc8e334532ba9bc2a9961fb419df131e01d0d493432b0ed5",
+          "fileSha256": "9bbbfa542229f22ac6e393dd55f49704a10826aa0701dbb71f69d0b6d4240cb3",
+          "generatorScript": "scripts/content/ogv2-murim/w03_sect_buildings.py",
+          "promptBrief": "넓은 청기와 지붕과 격자창, 홍등을 갖춘 무림 연무관 본채.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-bld-martial-dojo"
+          }
+        },
+        {
+          "id": "mu-bld-medicine-hall",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-bld-medicine-hall.png",
+          "width": 80,
+          "height": 80,
+          "pixelSha256": "15e7abfd5ff9c9d99fdc9dc6d3906e9843f9c4cc77c1df2e53a922ce68013e7e",
+          "fileSha256": "9048c74322232176486a40f6b19e07bae9cbea9a2150c327508c4114801fd105",
+          "generatorScript": "scripts/content/ogv2-murim/w03_sect_buildings.py",
+          "promptBrief": "처마 밑 약초 다발과 호리병 표식이 걸린 강호 의관 약방.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-bld-medicine-hall"
+          }
+        },
+        {
+          "id": "mu-bld-qianzhuang",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-bld-qianzhuang.png",
+          "width": 80,
+          "height": 80,
+          "pixelSha256": "7a914688946453656a0d68167f47928f632c828d781d5c049b7aadf47cd5a930",
+          "fileSha256": "83315b99d43e2725e1f18c7b4a0e479513b6087aba6e37ed2ccf3d2112080acf",
+          "generatorScript": "scripts/content/ogv2-murim/w04_town_buildings.py",
+          "promptBrief": "엽전 표식과 철창 격자 창구를 갖춘 강호 전장 전당포.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-bld-qianzhuang"
+          }
+        },
+        {
+          "id": "mu-bld-river-tavern",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-bld-river-tavern.png",
+          "width": 96,
+          "height": 80,
+          "pixelSha256": "77cb8c57f213a47996ff7c1017c6bacc71bab1c361d2986ff43daea4f8bec341",
+          "fileSha256": "dd915e60ec575a84320673224b0da0ef37a09ea8186d6db15b220923c4d034b8",
+          "generatorScript": "scripts/content/ogv2-murim/w04_town_buildings.py",
+          "promptBrief": "이층 난간과 술 깃발, 봉인 술독이 늘어선 강변 주루.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-bld-river-tavern"
+          }
+        },
+        {
+          "id": "mu-bld-scholar-home",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-bld-scholar-home.png",
+          "width": 80,
+          "height": 80,
+          "pixelSha256": "c92f86b0d7aa0f83bd5fcae3e8b9aac100052d1a089f5b69b2b1f61263d1ae0c",
+          "fileSha256": "f1dba6c3244b2f7b1c63506d2c0c3f0e9c464f735c4bcaed8289fb86eb4540e4",
+          "generatorScript": "scripts/content/ogv2-murim/w04_town_buildings.py",
+          "promptBrief": "계단식 마두벽과 대나무 화분이 어우러진 강남 백벽 민가.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-bld-scholar-home"
+          }
+        },
+        {
+          "id": "mu-bld-shanmen-pailou",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-bld-shanmen-pailou.png",
+          "width": 96,
+          "height": 80,
+          "pixelSha256": "2d4ef9d5f527a351daddac96c6dfc08a014b1596fdf3a202eba5e87ec14a4227",
+          "fileSha256": "875070f4d4afcddf168891342eccaa861817773ccd8cf69f2dfde993fc822516",
+          "generatorScript": "scripts/content/ogv2-murim/w02_walls_gates.py",
+          "promptBrief": "겹처마 청기와와 주홍 기둥으로 세운 문파 입구 대산문 패루.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-bld-shanmen-pailou"
+          }
+        },
+        {
+          "id": "mu-bld-silk-shop",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-bld-silk-shop.png",
+          "width": 80,
+          "height": 80,
+          "pixelSha256": "a5f8f705042a5c2c9c9d19c46586e5b69839abb95881629dd223cf7fdba38db8",
+          "fileSha256": "26f0a443c4bdc0ad300213e8b2dc789dbf9352284e078f49102d7711e3a356ad",
+          "generatorScript": "scripts/content/ogv2-murim/w04_town_buildings.py",
+          "promptBrief": "난간마다 오색 비단 필을 걸어 둔 강남 포목 의상방.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-bld-silk-shop"
+          }
+        },
+        {
+          "id": "mu-bld-sword-forge",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-bld-sword-forge.png",
+          "width": 96,
+          "height": 80,
+          "pixelSha256": "764082abee443a154ad112c6d900ce12c52f19ab2e73cfcf63102f84bc8f6c47",
+          "fileSha256": "5e98c453cfee97dc9ae1a00ea9e83d34656cdca5b912d8f96373c9aeec940650",
+          "generatorScript": "scripts/content/ogv2-murim/w03_sect_buildings.py",
+          "promptBrief": "붉게 달아오른 야철 화로와 모루가 놓인 명검 주조 대장간.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-bld-sword-forge"
+          }
+        },
+        {
+          "id": "mu-bld-teahouse",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-bld-teahouse.png",
+          "width": 80,
+          "height": 80,
+          "pixelSha256": "ede8822a7ef05833dfd6c3fa223904a0784d754557dcd1fe83415a5ab0bde2e4",
+          "fileSha256": "65ba79ec813b3ddebaa16a00be132663605c270018667db3cd844f6f3472ade8",
+          "generatorScript": "scripts/content/ogv2-murim/w03_sect_buildings.py",
+          "promptBrief": "푸른 차 깃발과 다기 진열대가 반기는 강호 길목 다관.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-bld-teahouse"
+          }
+        },
+        {
+          "id": "mu-bld-weapon-shop",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-bld-weapon-shop.png",
+          "width": 80,
+          "height": 80,
+          "pixelSha256": "0f44be7cfce37ec8dcaae876a91909ca8fdfddf95fd1771f91696219eb858f43",
+          "fileSha256": "6911bd1ecc60a8ff80ea64fd6f1291aa6d7c1cdc0e206f3f7a9a5ca8ece16717",
+          "generatorScript": "scripts/content/ogv2-murim/w04_town_buildings.py",
+          "promptBrief": "마두벽 회벽 아래 도검과 창을 진열한 강호 병기 상점.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-bld-weapon-shop"
+          }
+        },
+        {
+          "id": "mu-bld-zhangmen-hall",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-bld-zhangmen-hall.png",
+          "width": 96,
+          "height": 80,
+          "pixelSha256": "6b26a0dac3b4320c9016bfab40dd8bc021f9e8f50c256f5d98e30bd9223dc064",
+          "fileSha256": "c3010481cd945487899903ab686cf7a43961ed236048ea4d9e260cdff846fd3f",
+          "generatorScript": "scripts/content/ogv2-murim/w03_sect_buildings.py",
+          "promptBrief": "비취 유리기와 지붕과 둥근 달창이 돋보이는 장문인 거처.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-bld-zhangmen-hall"
+          }
+        },
+        {
+          "id": "mu-dojo-archery-targets",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-dojo-archery-targets.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "af7d0af756fa576adf614d300b02c808065e1f3d3bd9a93d66d5a3f249d71e49",
+          "fileSha256": "3c3a69c40e03ac7301698ecfeee741cb9a90232c4e218990bf54eae121700feb",
+          "generatorScript": "scripts/content/ogv2-murim/w05_dojo_props.py",
+          "promptBrief": "화살과 비도가 꽂힌 짚단 동심원 과녁판 한 쌍.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-dojo-archery-targets"
+          }
+        },
+        {
+          "id": "mu-dojo-drum-rack",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-dojo-drum-rack.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "dbe07cdf360968cb71f4f7e9fa80e8f201ab1ac1f9d9ad83912449790d23e9b7",
+          "fileSha256": "3e5425208c31ab4ec2b6c84b28f77511cbf0f53f799a098b67edca014060c50a",
+          "generatorScript": "scripts/content/ogv2-murim/w05_dojo_props.py",
+          "promptBrief": "용머리 나무 틀에 매단 주홍 칠 연무장 큰북.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-dojo-drum-rack"
+          }
+        },
+        {
+          "id": "mu-dojo-meditation-dais",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-dojo-meditation-dais.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "bba68dfa5d49296957627c3257e3105f3e877c3bace4e34bd843f563dd7657bb",
+          "fileSha256": "7220a7fbb884a325433c5a339c22b2f906d15b1fabee8bd99221f7848839e2da",
+          "generatorScript": "scripts/content/ogv2-murim/w05_dojo_props.py",
+          "promptBrief": "낮은 목조 단 위에 둥근 짚 방석과 소형 향로를 둔 좌선석.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-dojo-meditation-dais"
+          }
+        },
+        {
+          "id": "mu-dojo-sandbag-frame",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-dojo-sandbag-frame.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "aab49629c63e289fb6ee52c21d1a9294685377123f9b05e5bc102d48ca4324cc",
+          "fileSha256": "cdb114d28b46ba502b23d47407ae6ead0e55fa8e411d3b5f84592f038e7b28c3",
+          "generatorScript": "scripts/content/ogv2-murim/w05_dojo_props.py",
+          "promptBrief": "굵은 나무 틀에 매단 모래주머니 한 쌍과 철사 화로.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-dojo-sandbag-frame"
+          }
+        },
+        {
+          "id": "mu-dojo-stone-lions",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-dojo-stone-lions.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "a5bb8a1c1ace2c59bb9aaa1a3e73ca526699638a45e2713a898d0447a886c2d6",
+          "fileSha256": "19008443a26e583a46ca04b6e9ae57e5d83753b9f170282c5316a539c1d1280a",
+          "generatorScript": "scripts/content/ogv2-murim/w05_dojo_props.py",
+          "promptBrief": "여의주를 밟고 앉은 문파 정문 수호 돌사자 한 쌍.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-dojo-stone-lions"
+          }
+        },
+        {
+          "id": "mu-dojo-stone-locks",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-dojo-stone-locks.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "9d7093ee104e9686a2116c7d302647642c3686b3a2ae62f3730ca599828fcc36",
+          "fileSha256": "dd5243c0d7f4aa7f061b801eb5fcd5d62d2e457157878d169ab763192da40234",
+          "generatorScript": "scripts/content/ogv2-murim/w05_dojo_props.py",
+          "promptBrief": "손잡이가 파인 대소 수련용 돌자물쇠 석쇄와 청동 추.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-dojo-stone-locks"
+          }
+        },
+        {
+          "id": "mu-in-canopy-bed",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-in-canopy-bed.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "a5cdcda8569c52ab960b078777c578730e6282b86d125bd36744b7d01b5cb1f8",
+          "fileSha256": "a186fb0ea4c3a7a05aa872f52252ad5166fa900f11b89cb90cc1ec708f780adb",
+          "generatorScript": "scripts/content/ogv2-murim/w10_indoor_inn_furniture.py",
+          "promptBrief": "붉은 비단 휘장과 자수 이불을 갖춘 전통 조각 가자상 침대.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-in-canopy-bed"
+          }
+        },
+        {
+          "id": "mu-in-eight-immortals-table",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-in-eight-immortals-table.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "5a32255b5277c27ab2949c0bc50865b016b5d7623c3826336f8c56c4e00d4edc",
+          "fileSha256": "0ffd011e1ddbfd31519c611598ae729c1225f4ed9145371af6446ecec7a2dc41",
+          "generatorScript": "scripts/content/ogv2-murim/w10_indoor_inn_furniture.py",
+          "promptBrief": "청화백자 술병과 안주 접시, 걸상이 놓인 사각 팔선탁.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-in-eight-immortals-table"
+          }
+        },
+        {
+          "id": "mu-in-floor-carpet",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-in-floor-carpet.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "5fce490aa504beea93d77675dcbea6bfbaf6ea9946e72a8588bb7d436d1e7847",
+          "fileSha256": "1b78525766e3fcdc40aeadf8645e7338e7359ed7df8830f40d0286a1ce01faf7",
+          "generatorScript": "scripts/content/ogv2-murim/w08_indoor_surfaces.py",
+          "promptBrief": "금빛 구름 뇌문 테두리를 수놓은 진홍색 실내 융단.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-in-floor-carpet"
+          }
+        },
+        {
+          "id": "mu-in-floor-stone",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-in-floor-stone.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "c394e9b151ce67d053558c9be85fefb5c79ebb90f83ca9bfdffdcece02fea483",
+          "fileSha256": "92637c2ef820c7d5b2348f70c317be8703c978ab6ee9c9299fdd1adfc526de14",
+          "generatorScript": "scripts/content/ogv2-murim/w08_indoor_surfaces.py",
+          "promptBrief": "매끄럽게 다듬은 문파 대전·장경각 청석 타일 바닥.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-in-floor-stone"
+          }
+        },
+        {
+          "id": "mu-in-floor-wood",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-in-floor-wood.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "d4c850867ac9138f0df7a80041b593ea94bef208fd62e6ac384c3a2c67b3c23e",
+          "fileSha256": "8dfe6f949239f24e1c3fd781ab0dbceb3e9a630552f74775cb55c477c8bd3b2b",
+          "generatorScript": "scripts/content/ogv2-murim/w08_indoor_surfaces.py",
+          "promptBrief": "따뜻한 나뭇결이 살아 있는 객잔·무관 실내 널마루.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-in-floor-wood"
+          }
+        },
+        {
+          "id": "mu-in-guqin-table",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-in-guqin-table.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "14317b9ac5585661069aa3868e16921a39835d9d1d5e1ead2cc7605eceee77d8",
+          "fileSha256": "3d304bdb7526688b4ec315298a6e1793fac1cedeb40bd742c2c746b373da5239",
+          "generatorScript": "scripts/content/ogv2-murim/w09_indoor_sect_furniture.py",
+          "promptBrief": "일곱 줄 칠현금과 청자 향로를 올려 둔 고풍스러운 금탁.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-in-guqin-table"
+          }
+        },
+        {
+          "id": "mu-in-herb-cabinet",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-in-herb-cabinet.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "00f1a3d8e971149ce91e65c37788058dec6260b1973dbc72be28966f804d02eb",
+          "fileSha256": "489ee36d0df240168991cb04d5c0a9feab6ff04c35d4ebf94a22630f9ecdd053",
+          "generatorScript": "scripts/content/ogv2-murim/w09_indoor_sect_furniture.py",
+          "promptBrief": "수십 칸 약재 서랍과 백자 약단지, 약절구를 얹은 한약장.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-in-herb-cabinet"
+          }
+        },
+        {
+          "id": "mu-in-inn-counter",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-in-inn-counter.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "159e1bb9d75fa812a4589de6626a8de79ec2e56caae203b50f26e7c51d6c82da",
+          "fileSha256": "4ebd9b39e2dabbe02fb54c8d3113a7738f2d729f9ff9e8e9666144b2e2eb82b0",
+          "generatorScript": "scripts/content/ogv2-murim/w10_indoor_inn_furniture.py",
+          "promptBrief": "붉은 봉인 소흥주 술독 선반과 황동 주판이 놓인 객잔 장궤.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-in-inn-counter"
+          }
+        },
+        {
+          "id": "mu-in-palace-lantern",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-in-palace-lantern.png",
+          "width": 16,
+          "height": 48,
+          "pixelSha256": "a193743f75fdf2bf64262a378c54cb4b667d9bceffff6d748658ea908130f7de",
+          "fileSha256": "448de85be9863b215392f86749357685a23b7762db35746a71625c85c4c6c8f8",
+          "generatorScript": "scripts/content/ogv2-murim/w10_indoor_inn_furniture.py",
+          "promptBrief": "붉은 술이 달린 육각 비단 궁등을 매단 실내 흑단 등가.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-in-palace-lantern"
+          }
+        },
+        {
+          "id": "mu-in-scholar-desk",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-in-scholar-desk.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "656715ca644621d5d21d540b6440329b76e1cf5ea88f0fd33a5bbbcef6181300",
+          "fileSha256": "15b3bd16ce99c91c3c357f7da8c2ea0521a3c50de9a98d360e644a6a40ded00a",
+          "generatorScript": "scripts/content/ogv2-murim/w09_indoor_sect_furniture.py",
+          "promptBrief": "펼친 화선지 두루마리와 벼루, 붓걸이를 갖춘 문방사우 서안.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-in-scholar-desk"
+          }
+        },
+        {
+          "id": "mu-in-screen-dragon",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-in-screen-dragon.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "f5befeca1b52bce2cdfca84a0cad0c075078da832c161be10a97bf1bc36250bc",
+          "fileSha256": "cdebb5da7f6a05e7587459cbaea695fde74b5382a4ed184df3a94c57570d1f62",
+          "generatorScript": "scripts/content/ogv2-murim/w08_indoor_surfaces.py",
+          "promptBrief": "청록 산수와 금빛 구름용을 그린 여섯 폭 흑단 병풍.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-in-screen-dragon"
+          }
+        },
+        {
+          "id": "mu-in-scroll-shelf",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-in-scroll-shelf.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "23b12d5578514c7282291f2de370c85e9b45a6e25ca7f879e5d26c104293fb90",
+          "fileSha256": "20732ea40ec8b0f0067dcaa729528a90b5b5cd7f8d9ed0a74e0d542476eec9e0",
+          "generatorScript": "scripts/content/ogv2-murim/w09_indoor_sect_furniture.py",
+          "promptBrief": "선장본 비급책과 비단 두루마리가 가득 꽂힌 장경각 서가.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-in-scroll-shelf"
+          }
+        },
+        {
+          "id": "mu-in-sect-throne",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-in-sect-throne.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "77ac7c82a44fa2495681f8bd66608358c21e3e2acd0e933f38f05246d22629fa",
+          "fileSha256": "62fcde1ac411b964f5aac418d6b241f93b722f0fd92d4865b7f7541537284b16",
+          "generatorScript": "scripts/content/ogv2-murim/w09_indoor_sect_furniture.py",
+          "promptBrief": "호랑이 가죽을 걸친 흑단 태사의와 향로를 올린 장문인 단상.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-in-sect-throne"
+          }
+        },
+        {
+          "id": "mu-in-sword-altar",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-in-sword-altar.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "364ca681eb0bdeb5d7d5c275153e67093f1e0d3f37f3760bf37a5cbc0f6dcc82",
+          "fileSha256": "4f490cab239d21b337b64c35d41dcc306276ffa6f9e55dc2edc950c4fa241b76",
+          "generatorScript": "scripts/content/ogv2-murim/w09_indoor_sect_furniture.py",
+          "promptBrief": "조사 위패와 전승 보검, 붉은 촛대를 모신 문파 제단.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-in-sword-altar"
+          }
+        },
+        {
+          "id": "mu-in-treasure-chest",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-in-treasure-chest.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "0b2d32c2882b9ff84dd86184f7b48f57afa46878eaf683f3e20f694d8363e6bc",
+          "fileSha256": "ba862e705606784e3329f119442f3edce8d741d20c025d3b41b96215a2271635",
+          "generatorScript": "scripts/content/ogv2-murim/w10_indoor_inn_furniture.py",
+          "promptBrief": "황동 구름 자물쇠와 모서리 장식을 단 주홍 칠 보물상자.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-in-treasure-chest"
+          }
+        },
+        {
+          "id": "mu-in-wall-inn",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-in-wall-inn.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "ca725710ee17f52a331c374289d4cd5dd85f7c3949ceae0418db0720b7500b9e",
+          "fileSha256": "6d46e17e42aa463e9f77840c4acab1fa505bb1a3edfcf417d6f6e950ccbecfe3",
+          "generatorScript": "scripts/content/ogv2-murim/w08_indoor_surfaces.py",
+          "promptBrief": "나무 격자창과 목조 허리판이 있는 객잔 백회 실내 벽면.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-in-wall-inn"
+          }
+        },
+        {
+          "id": "mu-in-wall-sect",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-in-wall-sect.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "079bf27d6128f25e6d3f14c31eada50d5b97d3402ddfa7962cd6993cf301213d",
+          "fileSha256": "6c3307ce6e40273cccb9bbede839230cd5a373e96934d786f0e6e88ab512aee7",
+          "generatorScript": "scripts/content/ogv2-murim/w08_indoor_surfaces.py",
+          "promptBrief": "주홍 칠 원기둥과 금테 비단 벽판으로 꾸민 문파 대전 실내 벽면.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-in-wall-sect"
+          }
+        },
+        {
+          "id": "mu-in-wok-hearth",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-in-wok-hearth.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "b202190abdf32c4d6ed6edb196e491c68e7fcfcb3072468c62e67e17de343277",
+          "fileSha256": "457da16d29f74273b3bb551ec2df4ae9c8114c1b3102d4d260d2fef494462c2a",
+          "generatorScript": "scripts/content/ogv2-murim/w10_indoor_inn_furniture.py",
+          "promptBrief": "장작불 아궁이 위로 무쇠 중식 솥과 대나무 찜통이 오른 화덕.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-in-wok-hearth"
+          }
+        },
+        {
+          "id": "mu-nat-bamboo-grove",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-nat-bamboo-grove.png",
+          "width": 48,
+          "height": 64,
+          "pixelSha256": "d335741b26f00b8e2d58c13bc074d9a314b1ae2c3a4941d4f3e9960195c52cf4",
+          "fileSha256": "66dfcd4e262acfc800dc1740135e87d4ca1f7906bcfb596dbcfbea75360cd2c2",
+          "generatorScript": "scripts/content/ogv2-murim/w06_nature_outdoor.py",
+          "promptBrief": "마디가 선명한 푸른 대줄기와 댓잎이 우거진 대나무 군락.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-nat-bamboo-grove"
+          }
+        },
+        {
+          "id": "mu-nat-bixi-stele",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-nat-bixi-stele.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "6854cb82551c150b253c48a4b081f7b55e3956cfcccc6db575ca3356149f00a8",
+          "fileSha256": "c09e4b0542ea0ec202619a7c1e1d6626237db3df1ec43339e7b92cf7e24fd583",
+          "generatorScript": "scripts/content/ogv2-murim/w06_nature_outdoor.py",
+          "promptBrief": "돌거북 귀부 위에 운룡 머릿돌을 얹은 고대 문파 비석.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-nat-bixi-stele"
+          }
+        },
+        {
+          "id": "mu-nat-cliff-pine",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-nat-cliff-pine.png",
+          "width": 48,
+          "height": 64,
+          "pixelSha256": "ed2abce134bf5075f97d0ea4e83f31da8d43fa6d9b7656448336c32e3046555f",
+          "fileSha256": "4126d54e32e85c8ccd67c86153eba4cc0e8f30e5170d8e5d01723d043e0ee390",
+          "generatorScript": "scripts/content/ogv2-murim/w06_nature_outdoor.py",
+          "promptBrief": "구름처럼 층진 솔잎과 뒤틀린 줄기의 산악 기암 노송.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-nat-cliff-pine"
+          }
+        },
+        {
+          "id": "mu-nat-peach-tree",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-nat-peach-tree.png",
+          "width": 48,
+          "height": 64,
+          "pixelSha256": "727f2b16e2b59cbcf819377200cf79f2442986d51b45521c5b1348b9116034b6",
+          "fileSha256": "d463e78c9fc12b7a4990b3bcc4e3735032e5fbc23e9d1808440be13535fa802f",
+          "generatorScript": "scripts/content/ogv2-murim/w06_nature_outdoor.py",
+          "promptBrief": "분홍 꽃구름이 만개하고 꽃잎이 흩날리는 도화림 나무.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-nat-peach-tree"
+          }
+        },
+        {
+          "id": "mu-nat-stone-lantern",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-nat-stone-lantern.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "9a9379070e2c2363c57a78924ce8cb9c86ef5e2851b680f5733e385c4ebb4299",
+          "fileSha256": "08c6d6b4aa81602aa34929af452210a53e01e8cbe1ee5e7c1935a9d6b259355e",
+          "generatorScript": "scripts/content/ogv2-murim/w06_nature_outdoor.py",
+          "promptBrief": "따스한 등불이 비치는 육각 지붕 화강암 석등.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-nat-stone-lantern"
+          }
+        },
+        {
+          "id": "mu-nat-taihu-rock",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-nat-taihu-rock.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "3d924d00c45103b7fed3cf0616974b1a502c6e05b4331de15362eee708d2f030",
+          "fileSha256": "e473a70134b08fd89de473112c9c53e457c8e824bb487a556bfef1f8feaadde6",
+          "generatorScript": "scripts/content/ogv2-murim/w06_nature_outdoor.py",
+          "promptBrief": "바람과 물에 깎인 구멍과 이끼가 멋스러운 정원 태호석.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-nat-taihu-rock"
+          }
+        },
+        {
+          "id": "mu-prop-arch-bridge",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-prop-arch-bridge.png",
+          "width": 64,
+          "height": 48,
+          "pixelSha256": "15c8070647ba09949d0c4eacb37ef21a9eea4792c4d9bfd8efe03b48fc998ded",
+          "fileSha256": "bc99cf8ab22e1786aaa51022492809ef2eb0aff30cb0646554522c984738dd61",
+          "generatorScript": "scripts/content/ogv2-murim/w01_terrain_bridge.py",
+          "promptBrief": "백옥 아치 석축 위에 주홍 목조 난간을 올린 강호 무지개다리.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-prop-arch-bridge"
+          }
+        },
+        {
+          "id": "mu-prop-baozi-stall",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-prop-baozi-stall.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "e0fe1eb400d34a2aedbb21138a5d3d67abb63cd940d5bc54a0161e5619833d38",
+          "fileSha256": "23106825e0da6d921f959061056003608134417c9fbce0900407fdbef2aa852d",
+          "generatorScript": "scripts/content/ogv2-murim/w07_street_courtyard_props.py",
+          "promptBrief": "대나무 찜통에서 김이 피어오르는 강호 길거리 만두 국수 가판.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-prop-baozi-stall"
+          }
+        },
+        {
+          "id": "mu-prop-bronze-ding",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-prop-bronze-ding.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "2317b02929662c53858ec718e2e9ec335ecf9c68a9f9a2e0dc6de017b5e14ffe",
+          "fileSha256": "1e8dc39b858b8bcd162e8561379106ac41e65e27aac900bca322c49db8c6dae1",
+          "generatorScript": "scripts/content/ogv2-murim/w07_street_courtyard_props.py",
+          "promptBrief": "연기가 피어오르는 문파 대전 앞마당 세 발 청동 정 향로.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-prop-bronze-ding"
+          }
+        },
+        {
+          "id": "mu-prop-cliff-stairs",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-prop-cliff-stairs.png",
+          "width": 48,
+          "height": 64,
+          "pixelSha256": "4fdf21b8fa087556da19b785ab4868f20e2a50679d31b4434f0534343c007ed9",
+          "fileSha256": "81386f20d9cb294b446c3637d65ec632712994508a3d98275622058bc26022a4",
+          "generatorScript": "scripts/content/ogv2-murim/w02_walls_gates.py",
+          "promptBrief": "백석 난간 기둥을 양옆에 둔 문파 산문 오름 돌계단.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-prop-cliff-stairs"
+          }
+        },
+        {
+          "id": "mu-prop-courtyard-well",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-prop-courtyard-well.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "fa9421486f1f6b2168e0ff75b94ceed94b0dfc1e1188ca5fb958e97615dabbb5",
+          "fileSha256": "8beaf0d6c1e73e45f42ba418bfdf0f2354d53b9ffdfc434f482aaad00c6d43a6",
+          "generatorScript": "scripts/content/ogv2-murim/w07_street_courtyard_props.py",
+          "promptBrief": "작은 청기와 지붕과 두레박 물레를 얹은 팔각 돌우물.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-prop-courtyard-well"
+          }
+        },
+        {
+          "id": "mu-prop-escort-cart",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-prop-escort-cart.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "e2ffe321642be97c152f5b4dd1b2aa089f96e75fd86d4125d169b7527d379e7a",
+          "fileSha256": "6610154b480009d33986fa0b35bbb7153e402babd398420acae1c3924086bdb6",
+          "generatorScript": "scripts/content/ogv2-murim/w07_street_courtyard_props.py",
+          "promptBrief": "철테 보물 궤짝과 표국 삼각 깃발을 실은 호송 수레.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-prop-escort-cart"
+          }
+        },
+        {
+          "id": "mu-prop-leitai-stage",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-prop-leitai-stage.png",
+          "width": 64,
+          "height": 64,
+          "pixelSha256": "7166661f747c62df830bb187beae82bfdac9e492159c919b230eb9e1e98776fe",
+          "fileSha256": "32bd427ed757e547b7d84bc04680cbf544ec2bd5d9ca2e940ab221684e499fcc",
+          "generatorScript": "scripts/content/ogv2-murim/w07_street_courtyard_props.py",
+          "promptBrief": "태극 문양 청석 상판과 주홍 기둥 계단을 갖춘 무림 비무대.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-prop-leitai-stage"
+          }
+        },
+        {
+          "id": "mu-prop-sect-banners",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-prop-sect-banners.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "4c706c264264456bbaedaa9a186b76496197b65aaa37c2c23d1bbd7f2242bec0",
+          "fileSha256": "e30d3f89ba38e819217ca739448e70276bcf58974b71a8651e37d013baf541ea",
+          "generatorScript": "scripts/content/ogv2-murim/w07_street_courtyard_props.py",
+          "promptBrief": "붉고 푸른 톱니 문파 대장기가 펄럭이는 쌍깃대.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-prop-sect-banners"
+          }
+        },
+        {
+          "id": "mu-prop-sect-monolith",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-prop-sect-monolith.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "a30beac9d93937ff2182a1fe6b139141f43155b039d579ab543604d9295afdb5",
+          "fileSha256": "0d317c6ca05e82168c0a87cc0a25d4202c3ab94707bbb312334f0ab81eef6cd9",
+          "generatorScript": "scripts/content/ogv2-murim/w02_walls_gates.py",
+          "promptBrief": "붉은 부적 천이 묶인 자연석 문파 경계 비석.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-prop-sect-monolith"
+          }
+        },
+        {
+          "id": "mu-terrain-bluestone-court",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-terrain-bluestone-court.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "1f2e5164e7e45b0c91260630c7973602aea683c09d05e654ac90d6c745c24b5d",
+          "fileSha256": "f8b8d14a29108eabc2bf39a8cccae21ca8b4a7b9e15b693a0b233c8be9f3d5f8",
+          "generatorScript": "scripts/content/ogv2-murim/w01_terrain_bridge.py",
+          "promptBrief": "반듯하게 맞물린 문파 연무장 청석 판석 바닥.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-terrain-bluestone-court"
+          }
+        },
+        {
+          "id": "mu-terrain-cliff-rock",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-terrain-cliff-rock.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "eb95305240181bfab792ddf0c9937fe8d3ffabf42bd4f60330d31b39f74d6618",
+          "fileSha256": "45651c2307fc12a9f74029b7a3fb1c7bdccd05af8ead9a3d967b36f510aa346d",
+          "generatorScript": "scripts/content/ogv2-murim/w01_terrain_bridge.py",
+          "promptBrief": "윗면 바위턱과 수직 단층 결이 드러난 산악 절벽.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-terrain-cliff-rock"
+          }
+        },
+        {
+          "id": "mu-terrain-dirt-path",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-terrain-dirt-path.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "d32ec3193d71f0fdf27e74aaae32235d709ffa31767b7252845e630d105de806",
+          "fileSha256": "518e12ced379b457fb5e743cd75cc16610aa4c4758dd0a3417f15f3bb26356b3",
+          "generatorScript": "scripts/content/ogv2-murim/w01_terrain_bridge.py",
+          "promptBrief": "잔자갈과 수레 자국이 배어 있는 다진 황토 길.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-terrain-dirt-path"
+          }
+        },
+        {
+          "id": "mu-terrain-grass-lush",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-terrain-grass-lush.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "4f553027b44dc38862d5dabfdd25805468f4a03994a117f424c5a5bd37967a44",
+          "fileSha256": "8b591fc6eb2af59e7816a8dc50f99c1544192628864941cf642f38575b954c67",
+          "generatorScript": "scripts/content/ogv2-murim/w01_terrain_bridge.py",
+          "promptBrief": "푸른 강호 산야의 클로버와 풀포기가 어우러진 잔디 바닥.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-terrain-grass-lush"
+          }
+        },
+        {
+          "id": "mu-terrain-lotus-water",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-terrain-lotus-water.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "0b58dae873197c4ca840a2f8a0c8e5b2573fab0500afb9d6407fa960c932736a",
+          "fileSha256": "5cba1dce59728f098dce099ef7a8cf7d6a2cde6cbc730bfd603b32fd69b298ae",
+          "generatorScript": "scripts/content/ogv2-murim/w01_terrain_bridge.py",
+          "promptBrief": "비취빛 물결 위로 연잎과 분홍 연꽃이 떠 있는 석조 연못.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-terrain-lotus-water"
+          }
+        },
+        {
+          "id": "mu-wall-bamboo-fence",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-wall-bamboo-fence.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "f4a8ec8cef72be8a4fa7cee863a8c9ccdaa9bc448bb2775c39edbb8cf28aa92b",
+          "fileSha256": "ddca0682bafd5608e9a732c0a63da59d82763a896efa27e21f2c4965007f5204",
+          "generatorScript": "scripts/content/ogv2-murim/w02_walls_gates.py",
+          "promptBrief": "푸른 대나무 줄기를 엮어 묶은 은거지 대나무 울타리.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-wall-bamboo-fence"
+          }
+        },
+        {
+          "id": "mu-wall-courtyard-h",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-wall-courtyard-h.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "e7deba6d7cb11c44a7a3ba5c535c9f671f42a459af007b3faeca401756705ed4",
+          "fileSha256": "68e122544bcfc545367c0aeaed97b1b481aa70fa2d0809fd9f3981f5f6d0e922",
+          "generatorScript": "scripts/content/ogv2-murim/w02_walls_gates.py",
+          "promptBrief": "청기와 지붕을 얹은 백회 회벽과 투창 격자 가로 담장.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-wall-courtyard-h"
+          }
+        },
+        {
+          "id": "mu-wall-courtyard-v",
+          "png": "tiledata/murim-ogv2-bundle/pieces/mu-wall-courtyard-v.png",
+          "width": 16,
+          "height": 48,
+          "pixelSha256": "521c805de2ce7baf614714175fcf076f3922d050f59b33346625cf9b04b106b7",
+          "fileSha256": "14bc0f21459545af776c5e14e5eb0b369c73ddfeb63f4bf8e551a9b0698ee231",
+          "generatorScript": "scripts/content/ogv2-murim/w02_walls_gates.py",
+          "promptBrief": "남북으로 이어지는 청기와 용마루 백회 세로 담장.",
+          "packRef": {
+            "tilesetId": "ts_murim-ogv2-bundle",
+            "assetId": "tex_murim-ogv2-bundle",
+            "sheetBlob": "c861957f6985859f2482dfee74e536daac6ba59011b512cf0f629fa12df497dc",
+            "kitId": "mu-wall-courtyard-v"
           }
         }
       ]

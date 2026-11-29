@@ -7,6 +7,7 @@ import jpCitySheet from "./jpCitySheet.json" with { type: "json" };
 import wizardingWorldSheet from "./wizardingWorldSheet.json" with { type: "json" };
 import pirateIslesSheet from "./pirateIslesSheet.json" with { type: "json" };
 import sengokuEdoSheet from "./sengokuEdoSheet.json" with { type: "json" };
+import murimWuxiaSheet from "./murimWuxiaSheet.json" with { type: "json" };
 import skyIslandSheet from "./skyIslandSheet.json" with { type: "json" };
 import beodeulWavePlacesSheet from "./beodeulWavePlacesSheet.json" with { type: "json" };
 import steampunkCitySheet from "./steampunkCitySheet.json" with { type: "json" };
@@ -85,6 +86,7 @@ export function bundledChipsetTilesPerRow(key: string): number {
   if (key === "tex_wizarding_world") return wizardingWorldSheet.tilesPerRow;
   if (key === "tex_pirate_isles") return pirateIslesSheet.tilesPerRow;
   if (key === "tex_sengoku_edo") return sengokuEdoSheet.tilesPerRow;
+  if (key === "tex_murim_wuxia") return murimWuxiaSheet.tilesPerRow;
   if (key === "tex_sky_island") return skyIslandSheet.tilesPerRow;
   if (key === "tex_beodeul_wave_places") return beodeulWavePlacesSheet.tilesPerRow;
   if (key === "tex_steampunk_city") return steampunkCitySheet.tilesPerRow;

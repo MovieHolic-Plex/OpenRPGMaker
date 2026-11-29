@@ -19,6 +19,7 @@ import type { SettlementDecl, SettlementProgram } from "@/project/settlementProg
 import { describesPiratePlace } from "@/ai/pirateIslesPolicy";
 import { describesPrehistoric } from "@/ai/prehistoricPolicy";
 import { describesSengoku } from "@/ai/sengokuEdoPolicy";
+import { describesMurim } from "@/ai/murimWuxiaPolicy";
 import { describesSfPlace } from "@/ai/sfStationPolicy";
 import { describesSkyIsland } from "@/ai/skyIslandPolicy";
 import { describesSnowNorth } from "@/ai/snowNorthPolicy";
@@ -26,7 +27,11 @@ import { describesSteampunk } from "@/ai/steampunkCityPolicy";
 import { hasThemeWord, projectKeyHash } from "@/ai/villageChipsetPool";
 import type { PlaceSpec } from "../shared/types";
 import { WASTELAND_WORDS, BEODEUL_WORDS, FANTASY_WORDS, fitsAnyWorld } from "../request/genre";
+import { JOSEON_WORDS } from "./builders/joseon";
 import { MVP_PLACES } from "../judge/blueprintScale";
+
+const WIZARDING_WORLD_WORDS = /호그와트|호그스미드|마법\s*학교|마법학교|마법\s*학원|마법\s*수업|마법약\s*(?:교실|수업)|퀴디치|\b(?:wizarding|hogwarts|hogsmeade|quidditch|magic\s*school|wizard\s*academy)\b/iu;
+const GOTHIC_WORLD_WORDS = /고딕|흉가|폐성|공동묘지|납골당|악마성|흡혈귀|뱀파이어|드라큘라|\b(?:gothic|castlevania|vampire|dracula|haunted\s*manor)\b|(?:호러|공포|괴담|유령)\s*저택|저택\s*(?:호러|공포|괴담)/iu;
 
 /** 구성기 호출 하나로 짓는 종류 — 맵 크기는 구성기가 받는 크기(실내는 방 크기 그대로). */
 interface ComposedKind {
@@ -85,7 +90,7 @@ export interface WorldSetting {
   readonly pool: "fantasy" | "open" | "named";
   /** 이 세계의 구성기(종류마다 value 만 다르다). newMap = 구성기가 칩셋·크기를 맞춘 새 맵을 스스로 만든다. */
   /** exits: 그 구성 도구가 `exits`(다른 맵으로 나가는 변까지 길 내기)를 받는가. */
-  readonly composer?: { readonly tool: string; readonly param: "style" | "kind"; readonly newMap?: true; readonly exits?: true };
+  readonly composer?: { readonly tool: string; readonly param: "style" | "kind" | "space" | "place" | "id"; readonly newMap?: true; readonly exits?: true };
   /**
    * 목적표로 짓는 세계(place/program.ts): 번들의 선언(역할·키트·방), 목적표가 정하는 맵 크기, 그리고 모델 카드에 없는 실내 종류의 방 크기
    * (가게 10×8 은 세는 맵이 못 되어 kinds 에 없지만 목적표가 짓는 가게 안은 이 크기로 짓는다). 없으면 그 세계는 예전처럼 고정 크기로 짓는다.
@@ -268,6 +273,86 @@ export const WORLDS: readonly WorldSetting[] = [
       out("settlement", "생존자 정착지", "walled survivors' settlement", [40, 30]),
       out("shanty", "판잣집 촌", "shanty town", [36, 28]),
       out("ruined-city", "폐허 도시", "ruined city blocks", [40, 30], { danger: true }),
+    ],
+  },
+  {
+    id: "wizarding_world", tilesetId: "wizarding_world", name: "School of Witchcraft & Wizardry", ko: "마법 학교", pool: "fantasy", named: (t) => WIZARDING_WORLD_WORDS.test(t),
+    pitch: "A stone castle of floating candles, house dormitories, potion dungeons, a forbidden library and a lake dock; classes, rivalries and vanished professors.",
+    composer: { tool: "build_wizarding_space", param: "space", newMap: true },
+    kinds: [
+      out("carriage", "숲 마차 승차장", "forest carriage path arriving at the school gates", [30, 22]),
+      out("boathouse", "호수 보트 선착장", "black lake boathouse dock", [30, 22], { danger: true }),
+      out("quidditch", "퀴디치 경기장", "quidditch pitch and player tunnel", [32, 24]),
+      out("great-hall", "성채 대연회장", "grand candlelit dining hall with doors to the castle wings", [30, 22], { value: "shared" }),
+      out("corridor", "성채 복도", "stone portrait corridor with classroom doors", [10, 22], { value: "shared:corridor" }),
+      room("common-room", "기숙사 휴게실", "house common room with fireplace and sofas", [20, 14], /castle-door|성채 문/u, { value: "shared:common", home: true }),
+      room("dorm", "기숙사 침실", "four-poster dormitory with trunks", [18, 14], /castle-door|성채 문/u, { value: "shared:dorm" }),
+      room("potions", "지하 마법약 교실", "dungeon potions classroom with cauldrons", [24, 17], /castle-door|성채 문/u, { danger: true }),
+      room("library", "도서관 제한 구역", "tall bookshelves and restricted section", [24, 20], /castle-door|성채 문/u, { danger: true }),
+      room("greenhouse", "약초학 온실", "glass greenhouse of mandrakes and magical plants", [24, 17], /castle-door|성채 문/u),
+      room("owlery", "부엉이 탑", "circular owlery tower with perches", [22, 16], /castle-door|성채 문/u),
+      room("clocktower", "시계탑 기어실", "clocktower gear room and pendulum", [18, 15], /castle-door|성채 문/u, { danger: true }),
+      room("infirmary", "병동", "castle hospital wing with ward beds", [26, 18], /castle-door|성채 문/u),
+      room("wandshop", "지팡이 가게", "wandmaker shop stacked with wand boxes", [20, 15], /castle-door|성채 문/u),
+      room("postoffice", "부엉이 우체국", "owl post office counter and parcel shelves", [20, 15], /castle-door|성채 문/u),
+      room("honeydukes", "과자점 지하 창고", "sweetshop cellar passage with crates and barrels", [18, 14], /castle-door|성채 문/u, { danger: true }),
+    ],
+  },
+  {
+    id: "gothic_manor", tilesetId: "gothic_manor", name: "Gothic Manor & Graveyard", ko: "고딕 저택", pool: "named", named: (t) => GOTHIC_WORLD_WORDS.test(t),
+    pitch: "An iron-fenced manor in the fog, a chapel graveyard and a cursed gallery; family secrets, candlelight and things stirring in the crypt.",
+    composer: { tool: "build_gothic_place", param: "place", newMap: true },
+    kinds: [
+      out("manor-grounds", "흉가 저택과 정원", "iron-fenced manor grounds with carriage house and greenhouse", [42, 34]),
+      out("graveyard", "공동묘지와 예배당", "foggy cemetery with chapel, mausoleum and crypt", [38, 32], { danger: true }),
+      out("gallery-plaza", "미술관 앞마당", "gothic art gallery forecourt", [36, 28]),
+      room("hall", "저택 현관 홀", "grand manor entrance hall with stairs", [16, 12], /manor|저택/u),
+      room("dining", "저택 식당", "long banquet dining room", [16, 12], /manor|저택|carriage|마차/u, { value: "hall:dining" }),
+      room("bedroom", "저택 침실", "manor master bedroom with canopy bed", [16, 12], /manor|저택|cottage|오두막/u, { home: true }),
+      room("library", "저택 서재", "candlelit manor study and bookshelves", [18, 13], /manor|저택|belltower|종탑/u),
+      room("kitchen", "저택 부엌", "manor kitchen and pantry", [16, 12], /carriage|마차|cottage|greenhouse|온실/u),
+      room("cellar", "지하실 창고", "wine cellar beneath the manor", [16, 12], /carriage|마차|manor|저택/u, { danger: true }),
+      room("chapel", "예배당 안", "stained-glass gothic chapel interior", [17, 16], /chapel|예배당|mausoleum|영묘/u),
+      room("crypt", "지하 납골당", "stone burial crypt with sarcophagi", [16, 13], /crypt|납골당|mausoleum|영묘/u, { danger: true }),
+      room("gallery", "미술관 전시실", "cursed portrait and sculpture gallery hall", [20, 13], /gallery|미술관/u, { danger: true }),
+    ],
+  },
+  {
+    id: "joseon_baram", tilesetId: "joseon_baram", name: "Joseon Dynasty", ko: "조선 시대", pool: "open", named: (t) => JOSEON_WORDS.test(t),
+    pitch: "Thatched and tiled hanok villages, a walled capital, taverns, magistrates and mountain hunting grounds; secret royal inspectors, conspiracies and tiger passes.",
+    composer: { tool: "import_region_reference", param: "id", newMap: true },
+    kinds: [
+      out("village", "조선 마을", "hanok village of twenty thatched and tiled households", [64, 56], { value: "joseon-v20-64x56" }),
+      out("capital", "성곽 도성", "walled fortress capital with gates, shrines and magistrate", [96, 96], { value: "gungnae-96x96" }),
+      out("field", "사냥터 들판", "mountain hunting ground and pine pass", [96, 96], { value: "joseon-field-96x96", danger: true }),
+      out("cave", "산속 동굴", "rocky mountain cave hideout", [48, 48], { value: "joseon-cave-48x48", danger: true }),
+      room("house", "민가 안", "commoner hanok room with ondol floor", [15, 15], /thatch_hut|thatch_house|민가|초가/u, { value: "joseon-in-house-15x15", home: true }),
+      room("inn", "주막 안", "roadside jumak tavern interior", [22, 16], /jumak|thatch_house_4|gn_thatch|주막|초가/u, { value: "joseon-in-inn-22x16" }),
+      room("office", "관아 동헌", "magistrate court and government office hall", [17, 15], /gwanah|giwa_house_6|관아|기와집 6/u, { value: "joseon-in-office-17x15" }),
+      room("school", "서당 안", "village confucian schoolroom", [16, 14], /seodang|seowon|giwa_numa|giwa_sadang|서당|서원|기와/u, { value: "joseon-in-school-16x14" }),
+      room("pharmacy", "약방 안", "herbal apothecary clinic", [12, 10], /giwa_house_4|giwa_house_3|기와집/u, { value: "joseon-in-pharmacy-12x10" }),
+      room("smith", "대장간 안", "village blacksmith workshop", [12, 10], /thatch_gotgan|smith|곳간|초가/u, { value: "joseon-in-smith-12x10" }),
+      room("throne", "궁궐 어좌전", "royal palace throne hall", [24, 24], /gwanah|giwa_house_6|관아/u, { value: "joseon-in-throne-24x24", danger: true }),
+      room("library", "궁궐 서고", "royal archive and scroll library", [20, 12], /giwa_sadang|giwa_house|사당|기와/u, { value: "joseon-in-library-20x12" }),
+    ],
+  },
+  {
+    id: "murim_wuxia", tilesetId: "murim_wuxia", name: "Jianghu · Wuxia Martial World", ko: "무림 강호", pool: "open", named: (t) => describesMurim(t),
+    pitch: "Mountain martial-arts sects, bustling jianghu inns, armed escort agencies, bamboo hermitages and a blood-cult fortress; secret manuals, duels on the leitai and sworn brotherhoods.",
+    composer: { tool: "compose_murim_wuxia_map", param: "style" },
+    kinds: [
+      out("sect-mountain", "명문정파 본산", "mountain sect headquarters with shanmen arch, bluestone plaza, main hall and scripture tower", [54, 46], { value: "sect_mountain" }),
+      out("jianghu-town", "강호 객잔 거리", "crossroads inn street with wine tower, escort agency, weapon shop and steamed-bun stalls", [56, 42], { value: "jianghu_town" }),
+      out("bamboo-hermitage", "죽림 은거지", "bamboo and peach-blossom retreat with lotus pond, arch bridge and sword pavilion", [48, 38], { value: "bamboo_hermitage" }),
+      out("martial-dojo", "무관 비무장", "walled martial training compound with leitai stage and wooden dummies", [50, 40], { value: "martial_dojo", danger: true }),
+      out("scholar-quarter", "강남 사합원 거리", "white-walled Jiangnan canal street with silk shop, moneychanger and courtyard homes", [52, 40], { value: "scholar_quarter" }),
+      out("demon-sanctum", "마교 혈마전 총단", "unorthodox blood-cult fortress amidst mountain crags", [52, 42], { value: "demon_sanctum", danger: true }),
+      room("quarters", "사합원 거처 안", "courtyard residence bedroom and calligraphy study", [12, 14], /scholar-home|beggar-hut|사합원|오두막/u, { value: "mu-quarters", tool: ROOM_PROGRAM_TOOL, home: true }),
+      room("inn", "객잔 안", "jianghu inn tavern hall with wine shelves, banquet tables and wok kitchen", [13, 15], /inn-keshe|river-tavern|teahouse|객잔|주루|다관/u, { value: "mu-inn-1f", tool: ROOM_PROGRAM_TOOL }),
+      room("sect-hall", "문파 대웅전 안", "sect master tiger-skin throne hall and secret manual archive", [15, 16], /sect-main-hall|zhangmen-hall|scripture-tower|demon-hall|대웅전|정심원|장경각|혈마전/u, { value: "mu-sect-hall", tool: ROOM_PROGRAM_TOOL, danger: true }),
+      room("dojo", "무관 연무관 안", "indoor martial training hall with weapon racks, sword shrine and wooden dummies", [13, 15], /martial-dojo|biaoju-gate|연무관|표국/u, { value: "mu-dojo", tool: ROOM_PROGRAM_TOOL }),
+      room("elixir-hall", "의관 단약방 안", "herbal apothecary and pill-refining clinic", [12, 14], /elixir-hall|medicine-hall|단약방|의관/u, { value: "mu-elixir-hall", tool: ROOM_PROGRAM_TOOL }),
+      room("shop", "신병각 전장 안", "jianghu weapon shop and silver exchange counter", [12, 14], /weapon-shop|qianzhuang|silk-shop|sword-forge|병기점|전장|포목점|대장간/u, { value: "mu-shop", tool: ROOM_PROGRAM_TOOL }),
     ],
   },
 ];

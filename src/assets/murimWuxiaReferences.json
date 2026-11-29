@@ -1,0 +1,47 @@
+[
+  {
+    "id": "mu-outdoor",
+    "name": "murim_wuxia · 무림 강호 야외 (순서 · 사전 · 키트 시트)",
+    "description": "명문정파 본산·강호 객잔 거리·죽림 은거지·무관·강남 사합원·마교 총단을 짓는 법과 바닥·건물·소품 키트 사전.",
+    "documents": [
+      {
+        "id": "mu-howto",
+        "name": "murim_wuxia 야외 · 배치 순서와 규칙(먼저 읽는다)",
+        "markdown": "# murim_wuxia · 무림 강호 야외 배치 — 순서와 규칙 (먼저 읽는다)\n\ntilesetId `murim_wuxia` · 그림 `public/assets/murim-wuxia/murim-wuxia-chipset.png`(텍스처 `tex_murim_wuxia`, **1013칸**, 16px 칸, 시트 768×352px, 한 줄 **48칸**). 계열 `oprn-murim` — 다른 칩셋(조선 `joseon_baram`, 전국·에도 `sengoku_edo`, 버들항)의 칸 번호와 섞지 않는다. 팔레트는 잠긴 `fable-city.json` (Carbon Medium 1-pass), 시점은 3/4 탑뷰.\n\n## 야외 구성기 (`compose_murim_wuxia_map`)\n- `create_map({ name, tilesetId: \"murim_wuxia\", width: 54, height: 46 })` 후 `compose_murim_wuxia_map({ mapId, style, seed })` 한 번으로 짠다.\n- `style`: `sect_mountain`(명문정파 본산) · `jianghu_town`(강호 객잔 거리) · `bamboo_hermitage`(죽림·도화 은거지) · `martial_dojo`(무관·비무대) · `scholar_quarter`(강남 사합원 상점가) · `demon_sanctum`(마교 혈마전 총단).\n- 모든 건물은 남향이며 문 칸(`doors`)은 막힘, 바로 아래 접근칸(`access`)은 걸을 수 있는 바닥이다. 실내 이음은 `link_murim_wuxia_interior` 또는 `create_transfer_pair` 를 쓴다.\n- 특정 소품을 더 찍을 때만 `stamp_tileset_object({ mapId, objectId: \"mu-...\", referencePurpose: \"mu-outdoor\" })` 를 쓴다."
+      },
+      {
+        "id": "mu-dictionary",
+        "name": "murim_wuxia 야외 · 바닥 & 조립 키트 사전",
+        "markdown": "# murim_wuxia · 야외 바닥 & 조립 키트 사전\n\ntilesetId `murim_wuxia` · 그림 `public/assets/murim-wuxia/murim-wuxia-chipset.png`(텍스처 `tex_murim_wuxia`, **1013칸**, 16px 칸, 시트 768×352px, 한 줄 **48칸**). 계열 `oprn-murim` — 다른 칩셋(조선 `joseon_baram`, 전국·에도 `sengoku_edo`, 버들항)의 칸 번호와 섞지 않는다. 팔레트는 잠긴 `fable-city.json` (Carbon Medium 1-pass), 시점은 3/4 탑뷰.\n\n## 1칸 바닥 조각\n| 이름 | 조각 id | 칸 번호 | 통행 |\n|---|---|---|---|\n| 강호 산야 풀밭 조각 일 | `mu-grass-a` | 1 | 걷는다 |\n| 강호 산야 풀밭 조각 이 | `mu-grass-b` | 2 | 걷는다 |\n| 강호 산야 풀밭 조각 삼 | `mu-grass-c` | 3 | 걷는다 |\n| 강호 산야 풀밭 조각 사 | `mu-grass-d` | 4 | 걷는다 |\n| 강호 황토 산길 조각 일 | `mu-dirt-a` | 5 | 걷는다 |\n| 강호 황토 산길 조각 이 | `mu-dirt-b` | 6 | 걷는다 |\n| 강호 황토 산길 조각 삼 | `mu-dirt-c` | 7 | 걷는다 |\n| 강호 황토 산길 조각 사 | `mu-dirt-d` | 8 | 걷는다 |\n| 연무장 청석 박석 조각 일 | `mu-stone-a` | 9 | 걷는다 |\n| 연무장 청석 박석 조각 이 | `mu-stone-b` | 10 | 걷는다 |\n| 연무장 청석 박석 조각 삼 | `mu-stone-c` | 11 | 걷는다 |\n| 연무장 청석 박석 조각 사 | `mu-stone-d` | 12 | 걷는다 |\n| 무림 기암 절벽 조각 일 | `mu-cliff-a` | 13 | 막힘 |\n| 무림 기암 절벽 조각 이 | `mu-cliff-b` | 14 | 막힘 |\n| 무림 기암 절벽 조각 삼 | `mu-cliff-c` | 15 | 막힘 |\n| 무림 기암 절벽 조각 사 | `mu-cliff-d` | 16 | 막힘 |\n| 강호 비취 청류 물결 조각 일 | `mu-water-a` | 1011 | 막힘 |\n| 강호 비취 청류 물결 조각 이 | `mu-water-b` | 1012 | 막힘 |\n\n## 다중 칸 조립 키트 (`stamp_tileset_object`)\n| 키트 id | 이름 | 크기 | 남쪽 문 칸 |\n|---|---|---|---|\n| `mu-terrain-lotus-water` | 강호 비취 연못과 연꽃 | 3×3 | - |\n| `mu-terrain-cliff-rock` | 무림 기암 절벽 바위턱 | 2×2 | - |\n| `mu-prop-arch-bridge` | 강호 주홍 난간 백옥 무지개다리 | 4×3 | - |\n| `mu-prop-cliff-stairs` | 문파 산문 백석 돌계단 | 3×4 | - |\n| `mu-wall-courtyard-h` | 강호 백회 기와담 가로채 | 3×2 | - |\n| `mu-wall-courtyard-v` | 강호 백회 기와담 세로채 | 1×3 | - |\n| `mu-wall-bamboo-fence` | 죽림 청죽 엮음 울타리 | 3×2 | - |\n| `mu-bld-shanmen-pailou` | 명문정파 삼간 산문 패루 | 6×5 | - |\n| `mu-bld-sect-main-hall` | 무림 정파 청기와 대웅전 | 7×7 | dx=3..3, dy=6 |\n| `mu-bld-inn-keshe` | 무림 강호 중층 객잔 | 6×7 | dx=2..3, dy=6 |\n| `mu-bld-pavilion-sword` | 산정 육각 논검정 정자 | 4×5 | dx=1..2, dy=4 |\n| `mu-bld-scripture-tower` | 무림 삼층 팔각 장경각 | 5×8 | dx=2..2, dy=7 |\n| `mu-bld-biaoju-gate` | 강호 표국 정문 대문채 | 6×5 | dx=2..3, dy=4 |\n| `mu-bld-elixir-hall` | 문파 연단 단약방 전각 | 5×6 | dx=2..2, dy=5 |\n| `mu-bld-martial-dojo` | 무림 정파 대연무관 무관 | 6×6 | dx=2..3, dy=5 |\n| `mu-bld-zhangmen-hall` | 문파 장문인 거처 정심원 | 6×5 | dx=2..3, dy=4 |\n| `mu-bld-sword-forge` | 주검방 명검 화로 대장간 | 6×5 | dx=2..2, dy=4 |\n| `mu-bld-medicine-hall` | 약왕곡 약초 건조 의관 | 5×5 | dx=2..2, dy=4 |\n| `mu-bld-demon-hall` | 마교 흑요 주홍 혈마전 | 7×6 | dx=3..3, dy=5 |\n| `mu-bld-teahouse` | 강호 길목 죽림 다관 | 5×5 | dx=2..2, dy=4 |\n| `mu-bld-weapon-shop` | 신병각 도검 병기 상점 | 5×5 | dx=2..2, dy=4 |\n| `mu-bld-qianzhuang` | 강호 은자 환전 전장 | 5×5 | dx=2..2, dy=4 |\n| `mu-bld-silk-shop` | 강남 금수 비단 포목점 | 5×5 | dx=2..2, dy=4 |\n| `mu-bld-scholar-home` | 강남 마두벽 백벽 사합원 | 5×5 | dx=2..2, dy=4 |\n| `mu-bld-beggar-hut` | 강호 볏짚 초가 오두막 | 4×4 | dx=1..1, dy=3 |\n| `mu-bld-river-tavern` | 취선루 강변 이층 주루 | 6×5 | dx=2..3, dy=4 |\n| `mu-nat-bamboo-grove` | 취죽림 푸른 대나무 군락 | 3×4 | - |\n| `mu-nat-cliff-pine` | 무림 절벽 기암 노송 | 3×4 | - |\n| `mu-nat-peach-tree` | 도화림 만개한 복숭아나무 | 3×4 | - |\n| `mu-nat-taihu-rock` | 문파 후원 구멍 뚫린 태호석 | 2×3 | - |\n| `mu-nat-stone-lantern` | 강호 후원 육각 석등 | 1×2 | - |\n| `mu-nat-bixi-stele` | 문파 고전 귀부 거북 비석 | 2×3 | - |\n| `mu-dojo-sandbag-frame` | 무관 철사장 모래주머니 수련틀 | 3×3 | - |\n| `mu-dojo-stone-locks` | 무관 역사 수련 석쇄 묶음 | 2×2 | - |\n| `mu-dojo-archery-targets` | 강호 궁술 암기 짚단 과녁판 | 3×2 | - |\n| `mu-dojo-stone-lions` | 문파 산문 수호 석사자 한쌍 | 3×2 | - |\n| `mu-dojo-meditation-dais` | 문파 단전호흡 좌선 포단 | 2×2 | - |\n| `mu-dojo-drum-rack` | 연무장 용틀 주홍 대고 | 2×3 | - |\n| `mu-prop-leitai-stage` | 강호 태극 문양 비무대 뇌대 | 4×4 | - |\n| `mu-prop-baozi-stall` | 강호 김 모락 만두 국수 노점 | 3×3 | - |\n| `mu-prop-sect-banners` | 문파 운문 대장기 쌍깃대 | 3×3 | - |\n| `mu-prop-bronze-ding` | 대전 앞마당 청동 삼족 대향로 | 2×3 | - |\n| `mu-prop-escort-cart` | 강호 표국 표기 보물 운송 마차 | 3×2 | - |\n| `mu-prop-courtyard-well` | 강호 기와지붕 팔각 돌우물 | 2×2 | - |\n| `mu-alchemy-pill-furnace` | 무림 구룡 삼족 청동 연단로 | 3×3 | - |\n| `mu-ancient-sword-stele` | 검총 이끼 낀 고검 석비 | 3×3 | - |\n| `mu-eighteen-weapons-rack` | 연무장 십팔반병기 거치대 | 4×2 | - |\n| `mu-inn-wine-jars-counter` | 강호 객잔 주막 술독 매대 | 3×2 | - |\n| `mu-plum-blossom-poles` | 경공 수련 매화장 나무말뚝 | 3×2 | - |\n| `mu-wooden-dummy-trio` | 소림 목인장 삼연 수련대 | 3×2 | - |"
+      }
+    ],
+    "images": [
+      {
+        "id": "mu-img-outdoor-kits",
+        "name": "outdoor-kits.png",
+        "caption": "무림 강호 야외 키트 전체 2배율 도감(Carbon Medium 잠금 팔레트).",
+        "dataUrl": "/assets/murim-wuxia-references/outdoor-kits.png"
+      }
+    ]
+  },
+  {
+    "id": "mu-interior",
+    "name": "murim_wuxia · 무림 강호 실내 (방 짓기 사양 · 가구 시트)",
+    "description": "객잔·대전·장경각·무관·단약방·사합원 실내 방을 build_hand_interior_room 으로 짓는 바닥·벽면·가구·프로그램 안내.",
+    "documents": [
+      {
+        "id": "mu-interior-howto",
+        "name": "murim_wuxia 실내 · 방 짓기 규칙과 가구 목록",
+        "markdown": "# murim_wuxia · 무림 강호 실내 방 짓기 (`build_hand_interior_room`)\n\ntilesetId `murim_wuxia` · 그림 `public/assets/murim-wuxia/murim-wuxia-chipset.png`(텍스처 `tex_murim_wuxia`, **1013칸**, 16px 칸, 시트 768×352px, 한 줄 **48칸**). 계열 `oprn-murim` — 다른 칩셋(조선 `joseon_baram`, 전국·에도 `sengoku_edo`, 버들항)의 칸 번호와 섞지 않는다. 팔레트는 잠긴 `fable-city.json` (Carbon Medium 1-pass), 시점은 3/4 탑뷰.\n\n- 실내 짓기: `build_hand_interior_room({ tileset: \"murim_wuxia\", name, floor: \"mu-in-floor-wood\", wall: \"mu-in-wall-inn\", layout: { program: \"mu-inn-1f\" } })`.\n- 바닥(`floor`): `mu-in-floor-wood`(무림 객잔 광택 널마루 바닥), `mu-in-floor-stone`(문파 대전 연마 청석 바닥), `mu-in-floor-carpet`(대전 금문 운문 진홍 융단).\n- 벽면(`wall`): `mu-in-wall-inn`(객잔 전통 격자창 백회 벽면), `mu-in-wall-sect`(문파 대전 주칠 기둥 비단 벽면).\n- 방 구성(`layout.program`): `mu-inn-1f`(객잔 1층) · `mu-quarters`(사합원 침실·서재) · `mu-sect-hall`(문파 대전·장경각) · `mu-dojo`(무관 실내) · `mu-elixir-hall`(약왕곡 단약방) · `mu-shop`(강호 병기점·전장).\n- 가구(`objects`, 20종): `mu-door-lattice`(무림 전통 열린 격자 사이문), `mu-in-scroll-shelf`(장경각 무공 비급 두루마리 서가), `mu-in-herb-cabinet`(약왕곡 백초 서랍 약재장), `mu-in-sword-altar`(문파 조사 패위 보검 봉안 제단), `mu-in-inn-counter`(객잔 장궤 주판 술독 계산대), `mu-in-wine-shelf`(무림 객잔 봉인 술독과 주방 선반), `mu-in-weapon-rack`(무관 흑단 병장기 걸이대), `mu-in-sect-throne`(장문인 호피 태사의 진홍 단상), `mu-in-screen-dragon`(산수 운룡 육폭 접이 병풍), `mu-in-guqin-table`(은거 고수 칠현금 향로 탁자), `mu-in-scholar-desk`(문파 군사 문방사우 서안 책상), `mu-in-canopy-bed`(강호 객잔 주홍 휘장 조각 침상), `mu-in-eight-immortals-table`(객잔 청화백자 주안상 팔선탁), `mu-in-round-banquet`(무림 객잔 원탁 연회석), `mu-in-abacus-desk`(객잔 장원 주판 장부 계산대), `mu-in-wok-hearth`(객잔 주방 무쇠솥 대나무찜통 화덕), `mu-in-treasure-chest`(무림 금장 주홍 칠 비급 보물궤), `mu-in-palace-lantern`(실내 흑단 육각 홍등 스탠드), `mu-in-wooden-dummy`(실내 무관 수련용 목인장 쌍기), `mu-in-dojo-censer`(실내 대연무장 청동 대향로)."
+      }
+    ],
+    "images": [
+      {
+        "id": "mu-img-indoor-kits",
+        "name": "indoor-kits.png",
+        "caption": "무림 강호 실내 가구 키트 2배율 도감(Carbon Medium 잠금 팔레트).",
+        "dataUrl": "/assets/murim-wuxia-references/indoor-kits.png"
+      }
+    ]
+  }
+]

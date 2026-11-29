@@ -125,7 +125,7 @@ export function uiLookHint(project: LookProject, seed: string, worldTilesetId?: 
 /** 칩셋 계열 → 시대. 목록에 없는 계열(업로드 칩셋 등)은 시대를 모른다 — 시대를 가리지 않는 세트만 후보가 된다. */
 export const UI_LOOK_ERA_BY_FAMILY: Readonly<Record<string, UiLookEra>> = {
   "oprn-atlas": "fantasy", "oprn-atlas-wave": "fantasy", "oprn-snow": "fantasy", "oprn-desert-east": "fantasy", "oprn-sky": "fantasy", "oprn-pirate": "fantasy", "oprn-wizard": "fantasy",
-  "oprn-joseon": "eastern", "oprn-sengoku": "eastern",
+  "oprn-joseon": "eastern", "oprn-sengoku": "eastern", "oprn-murim": "eastern",
   "oprn-steampunk": "industrial",
   "oprn-gothic": "gothic",
   "oprn-modern": "modern", "oprn-jp": "modern", "oprn-campus": "modern",

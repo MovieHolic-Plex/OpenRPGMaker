@@ -1,0 +1,665 @@
+{
+  "schema": "oprn-object-gate-owner-waiver/1",
+  "id": "owner-ogv2-murim-bundle-2026-11-29",
+  "owner": "묶어서 하되, carbon medium 으로 병렬 에이전트 여러개만들어서 진행해야 좀 빠를듯",
+  "decidedAt": "2026-11-29",
+  "recordedBy": "Antigravity (gemini-4-carbon, medium) — 사용자 대화 직접 지시 (2026-11-29)",
+  "contexts": [
+    "bundle",
+    "shared"
+  ],
+  "note": "무림 강호(murim_wuxia) 정식 번들 칩셋 신규 편입 — object-gen-v2 Carbon Medium (fable-city.json pv=0, av=0, #000000=0) (3/4 관문 미통과 — 오너 면제)",
+  "items": [
+    {
+      "pixelSha256": "41d50da986e8e6fdefdd32308655fa409b6b52e2e5d08c89d7355d3371f064b4",
+      "kind": "terrain",
+      "label": "murim_wuxia/outdoor/mu-grass-a",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "acbc068498fb11b3048ad5d4876407853ee1fca844c646b36eccba1a276e5efe",
+      "kind": "terrain",
+      "label": "murim_wuxia/outdoor/mu-grass-b",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "dead7555750b440b2ae2c8d4c1a0845fe2a1c7513e618b0d7f66ad5f5af12ec8",
+      "kind": "terrain",
+      "label": "murim_wuxia/outdoor/mu-grass-c",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "22b561ed379ce3d0824c006bc5f09a70413f91942502d76cfe27b3357a836a4c",
+      "kind": "terrain",
+      "label": "murim_wuxia/outdoor/mu-grass-d",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "6a9d8d4cd9cc471c03bda0dea816bb97e5b158a97ced68f14c6c86883b18eeac",
+      "kind": "terrain",
+      "label": "murim_wuxia/outdoor/mu-dirt-a",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a732921467ca0cfc9673a93b7d63e8771472833ed789122d76738566d70221ca",
+      "kind": "terrain",
+      "label": "murim_wuxia/outdoor/mu-dirt-b",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "985b773d68099d449eb4f8aaae5e659c0de1266c608488d6ab0334f16ff52883",
+      "kind": "terrain",
+      "label": "murim_wuxia/outdoor/mu-dirt-c",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "ad3f20bdc14607e258d853521920af172e07ead31402c88a9d122aeddc6b2622",
+      "kind": "terrain",
+      "label": "murim_wuxia/outdoor/mu-dirt-d",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "ee9d768a19afa849fe25d5902e6ce9899918a75164c14e11291cf84cd5b15688",
+      "kind": "terrain",
+      "label": "murim_wuxia/outdoor/mu-stone-a",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "655ce5dd78cbbefb121a52b3f1eb0b09d9e6ad99b662e360747e3aeee2ef894d",
+      "kind": "terrain",
+      "label": "murim_wuxia/outdoor/mu-stone-b",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "9ed1fe3f69b37f432b8f3408257067f99e5530551c77a876b7a5bcb759739c29",
+      "kind": "terrain",
+      "label": "murim_wuxia/outdoor/mu-stone-c",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "04a043ed44a74d6a4c1f6c6f26c5c38e4396f5e033f62b9a88dd4b19bee41358",
+      "kind": "terrain",
+      "label": "murim_wuxia/outdoor/mu-stone-d",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c35dab0190d695e1088fffb29378daf98bca0846b95c5a765fdd513c3c01095b",
+      "kind": "terrain",
+      "label": "murim_wuxia/outdoor/mu-cliff-a",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "54849a6277506f33d0111e0d69e032a5c094a51cc6d78bc774dffe3218fc3f3f",
+      "kind": "terrain",
+      "label": "murim_wuxia/outdoor/mu-cliff-b",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "7e14bf32ca1186e94d6aa763bef8c92a6ee3feee3b5f0789964aab750a7cb129",
+      "kind": "terrain",
+      "label": "murim_wuxia/outdoor/mu-cliff-c",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e7eef9e9b0c3c8d482885ef544d8e28d90dadf67e32fdc49c5c944784c5dfd85",
+      "kind": "terrain",
+      "label": "murim_wuxia/outdoor/mu-cliff-d",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "87bd7c8524eb22c1c1e010476ea49f1c5b8aff8b236dde9ca75dc0085d3e7bea",
+      "kind": "terrain",
+      "label": "murim_wuxia/outdoor/mu-water-a",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "ad4fe80115db38fc11367ba284a30f3d072db7b00f57239f130696ac196d5f07",
+      "kind": "terrain",
+      "label": "murim_wuxia/outdoor/mu-water-b",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "cffd0487d28df812da34cd6b140f4942effe00e1a0ad9bdd527e24264b6d568e",
+      "kind": "terrain",
+      "label": "murim_wuxia/outdoor/mu-terrain-lotus-water",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "c8f4e613aa9a2973d24a8454842cecaa319aa68de8feee90c8f4c705967eac89",
+      "kind": "terrain",
+      "label": "murim_wuxia/outdoor/mu-terrain-cliff-rock",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "dcf19c4b6bee4314cdc7ac7aebefcc07eefefc6afea289fe3fdc4815d6c8491c",
+      "kind": "structure",
+      "label": "murim_wuxia/outdoor/mu-prop-arch-bridge",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "358641ee8541fad1f5ddc2be0d8739492332087c2fa5d8a990acf5e3cbf56046",
+      "kind": "structure",
+      "label": "murim_wuxia/outdoor/mu-prop-cliff-stairs",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "ae73bb83029c45199206251230e2606b228d635fb16c4cc2f888d17bb7f410ac",
+      "kind": "structure",
+      "label": "murim_wuxia/outdoor/mu-wall-courtyard-h",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "58e395a8632b945c698de06dd2798bf46ba1f1845118f4520be93e24433df9c5",
+      "kind": "structure",
+      "label": "murim_wuxia/outdoor/mu-wall-courtyard-v",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "5cf9c79968567a49c3376d1a4baf7e3ec431beb1c8533f7dfc517e591ddad698",
+      "kind": "structure",
+      "label": "murim_wuxia/outdoor/mu-wall-bamboo-fence",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "37b8ac35661ba0734ef01f82c6d6281ba5b78af769d4d8dddd747b777e4688a1",
+      "kind": "structure",
+      "label": "murim_wuxia/outdoor/mu-bld-shanmen-pailou",
+      "width": 96,
+      "height": 80
+    },
+    {
+      "pixelSha256": "f1d354c19592959dc769db540d129d00ff7f951d8a29cc3d5355fa130c34f3ba",
+      "kind": "structure",
+      "label": "murim_wuxia/outdoor/mu-bld-sect-main-hall",
+      "width": 112,
+      "height": 112
+    },
+    {
+      "pixelSha256": "584ca9f0c205c2d07fc7f6e0c422c8a52bb41757f21a425ae0c3f4be145625c6",
+      "kind": "structure",
+      "label": "murim_wuxia/outdoor/mu-bld-inn-keshe",
+      "width": 96,
+      "height": 112
+    },
+    {
+      "pixelSha256": "75506eba029977f6c6fad9597e92f60f2ece4ba45a9f59c4f6ef8cc92e200b45",
+      "kind": "structure",
+      "label": "murim_wuxia/outdoor/mu-bld-pavilion-sword",
+      "width": 64,
+      "height": 80
+    },
+    {
+      "pixelSha256": "b7afb883a59257c959ad52a773d33d88c181ba0fb0c83f2079d99e310f69a44c",
+      "kind": "structure",
+      "label": "murim_wuxia/outdoor/mu-bld-scripture-tower",
+      "width": 80,
+      "height": 128
+    },
+    {
+      "pixelSha256": "471514b953ab427980115331c068f9ec1c5fff6bcec489eacb4d33ae95a764c1",
+      "kind": "structure",
+      "label": "murim_wuxia/outdoor/mu-bld-biaoju-gate",
+      "width": 96,
+      "height": 80
+    },
+    {
+      "pixelSha256": "437b9b4e31bddd3364615e5750d3490296dd94639b2eb545bd7f44967b4295b3",
+      "kind": "structure",
+      "label": "murim_wuxia/outdoor/mu-bld-elixir-hall",
+      "width": 80,
+      "height": 96
+    },
+    {
+      "pixelSha256": "fdb5753ff6e871c6809bcbe4d85b273c8bfd4748cc2b384d8b3f5fefffae338c",
+      "kind": "structure",
+      "label": "murim_wuxia/outdoor/mu-bld-martial-dojo",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "pixelSha256": "7a7721e1a0bc65c26a62d3f4afc7808f3ce6c57a3d346a4b41f782ccfb7c6cb4",
+      "kind": "structure",
+      "label": "murim_wuxia/outdoor/mu-bld-zhangmen-hall",
+      "width": 96,
+      "height": 80
+    },
+    {
+      "pixelSha256": "83f6c9fb6f7d178efdaffc6603ca139171590e374e15193a6a73bf52e5679a84",
+      "kind": "structure",
+      "label": "murim_wuxia/outdoor/mu-bld-sword-forge",
+      "width": 96,
+      "height": 80
+    },
+    {
+      "pixelSha256": "18e173769035f7bde63e97c495c60cca0015848dc3a18e98a85fdadf5dab2360",
+      "kind": "structure",
+      "label": "murim_wuxia/outdoor/mu-bld-medicine-hall",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "pixelSha256": "f39008e115fc8100a93805e3520915c5ba3a518130207e627e63b76776ff04d1",
+      "kind": "structure",
+      "label": "murim_wuxia/outdoor/mu-bld-demon-hall",
+      "width": 112,
+      "height": 96
+    },
+    {
+      "pixelSha256": "0a4c63f30281a8e329d769a3a9a91f21b899014852d7bc71103ace53c0cd0a94",
+      "kind": "structure",
+      "label": "murim_wuxia/outdoor/mu-bld-teahouse",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "pixelSha256": "6c81cd9875e6d305b8102c101dbaa16a45cd36c0957bebfcac752273e310d4cf",
+      "kind": "structure",
+      "label": "murim_wuxia/outdoor/mu-bld-weapon-shop",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "pixelSha256": "c8faff2ca659d33ead8dd78ee6ab04844b41505ac96d952dc8ebc011fc24ad77",
+      "kind": "structure",
+      "label": "murim_wuxia/outdoor/mu-bld-qianzhuang",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "pixelSha256": "0d157baa302765fb56f65c6fd24f8a3ed9d56be80fe391f168eaab40d479d5b7",
+      "kind": "structure",
+      "label": "murim_wuxia/outdoor/mu-bld-silk-shop",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "pixelSha256": "99421a4be0c79996f895e5dda591efa1f290295a89e6732407adf62ab18b610d",
+      "kind": "structure",
+      "label": "murim_wuxia/outdoor/mu-bld-scholar-home",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "pixelSha256": "376d9dc6b89e8948efb1cd45e03568dd9e62e4f0735ab3f19cce8da95c2fd0b6",
+      "kind": "structure",
+      "label": "murim_wuxia/outdoor/mu-bld-beggar-hut",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "d219e0a66451f9f9c5c1c8b42c041bad3156598ee10654b72d4b6e6a9dbdf1ba",
+      "kind": "structure",
+      "label": "murim_wuxia/outdoor/mu-bld-river-tavern",
+      "width": 96,
+      "height": 80
+    },
+    {
+      "pixelSha256": "7a6c7a23e8f9d5699c7afecc75f72af60c144a853860d1b264cd433bb9a5d0bf",
+      "kind": "organic",
+      "label": "murim_wuxia/outdoor/mu-nat-bamboo-grove",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "c65964989ba9e8cdab3894af3d3017027263dadb4cbd986df82b0593c1fc2473",
+      "kind": "organic",
+      "label": "murim_wuxia/outdoor/mu-nat-cliff-pine",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "f3697b5622a4529052876a678c8ba34d1343e58ef9ee373f0f2530ce666c7082",
+      "kind": "organic",
+      "label": "murim_wuxia/outdoor/mu-nat-peach-tree",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "9fb1eb777a5c2f6697cf6ae4d7290db31eb7c6e553fb8773ac61418a56b705b8",
+      "kind": "front_prop",
+      "label": "murim_wuxia/outdoor/mu-nat-taihu-rock",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "3d9a78653c50b91ca646b60f3014064502cabed03f3b551dff3444bc7f03eb93",
+      "kind": "front_prop",
+      "label": "murim_wuxia/outdoor/mu-nat-stone-lantern",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "bb4bae6c7000159732a518161ddbcad9390dea761117b4879fa450ea0bb8e104",
+      "kind": "front_prop",
+      "label": "murim_wuxia/outdoor/mu-nat-bixi-stele",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "6705a380b290ecf66d8b8648e4d8afdcc71fe76bba630d1afac345dfc8ffd0e3",
+      "kind": "front_prop",
+      "label": "murim_wuxia/outdoor/mu-dojo-sandbag-frame",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "4bc6c5aa7a095f732175551f60b9a001351783d2436815afebba5c2e0f6237d9",
+      "kind": "front_prop",
+      "label": "murim_wuxia/outdoor/mu-dojo-stone-locks",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "3bdf654c6a837e7af6cdd91a7a90c5d4822e0aa3f0e2e16fa1a7336263b315dc",
+      "kind": "front_prop",
+      "label": "murim_wuxia/outdoor/mu-dojo-archery-targets",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "238010f38bcfac1dac6dc27b9a3fd0aeae636b469142756df0f93d2543f48412",
+      "kind": "front_prop",
+      "label": "murim_wuxia/outdoor/mu-dojo-stone-lions",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "bece7964e0e0138639f29b08eb0052363b6e35e69c9e2433fa4eaf36ed5c2a93",
+      "kind": "low_furniture",
+      "label": "murim_wuxia/outdoor/mu-dojo-meditation-dais",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "58a1c7dd957c34ca42bc9eba28599339cbdc76c1be7ae97525c85b4cc0355e64",
+      "kind": "front_prop",
+      "label": "murim_wuxia/outdoor/mu-dojo-drum-rack",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "37951a9b039f6ba7638c7907a1762073ad2e1f588a83ec6b29febb3c8e342270",
+      "kind": "structure",
+      "label": "murim_wuxia/outdoor/mu-prop-leitai-stage",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "1e0a73ef4c078552424352e7ccfae26e3b73c2d71a05a9280fbcba25a5d217e0",
+      "kind": "front_prop",
+      "label": "murim_wuxia/outdoor/mu-prop-baozi-stall",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "b0f031301b93bc819287f37725ee176cb1a40eea8c1a5222aff089e76d51e9f6",
+      "kind": "front_prop",
+      "label": "murim_wuxia/outdoor/mu-prop-sect-banners",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "67edaa6960a3ad0ecb09aeb30f5c0664e760c58f77228ba09646667225170b0b",
+      "kind": "front_prop",
+      "label": "murim_wuxia/outdoor/mu-prop-bronze-ding",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "0daee2855da20e84ccf6de65eab992c52df4af7b71a116c1c97f2fcdca92b7f0",
+      "kind": "front_prop",
+      "label": "murim_wuxia/outdoor/mu-prop-escort-cart",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "bdab53821a54f5ff239d41084159910b46aa19f1d59864bf6373e33173d3dd4f",
+      "kind": "front_prop",
+      "label": "murim_wuxia/outdoor/mu-prop-courtyard-well",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "f6a2656d5174efd24bbfac71177a53d8b66304e245b13725ce56f83112442900",
+      "kind": "front_prop",
+      "label": "murim_wuxia/outdoor/mu-alchemy-pill-furnace",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "66adeb43da19edbd55d9f2ecddd3cfb58531a41f822bc2ecc61fa8155550924a",
+      "kind": "front_prop",
+      "label": "murim_wuxia/outdoor/mu-ancient-sword-stele",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "751ea248a12c0319b38c49ef65d4120e95fb3c982804f4693020615233f95a43",
+      "kind": "front_prop",
+      "label": "murim_wuxia/outdoor/mu-eighteen-weapons-rack",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "23fde4c8aec41a6e22bb8fb2596cb723158ef245a8315030453cb8f0c5f39352",
+      "kind": "low_furniture",
+      "label": "murim_wuxia/outdoor/mu-inn-wine-jars-counter",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "536cc1fc93774917b2545edbec6ebf3fcf8bb40d6a4cde7af749d24882066d4c",
+      "kind": "front_prop",
+      "label": "murim_wuxia/outdoor/mu-plum-blossom-poles",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "c12f5c64d5ff88ead4be955d260cc5520e3d92174b3dafc0579a34f9094a73b1",
+      "kind": "front_prop",
+      "label": "murim_wuxia/outdoor/mu-wooden-dummy-trio",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "3f78a87bb5a4e543d8c319aecb8194c0fd7b2ebe224f2c39267c0ac6ea75cf03",
+      "kind": "terrain",
+      "label": "murim_wuxia/indoor/mu-in-floor-wood",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "5dce5cd08339491d774d671ca729adfc31598db23c8948f0667aedb3ec8950f1",
+      "kind": "terrain",
+      "label": "murim_wuxia/indoor/mu-in-floor-stone",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "b46fef1f91f5663c2b880dd07e363451172dee4144ce3c96593e593980ff3226",
+      "kind": "terrain",
+      "label": "murim_wuxia/indoor/mu-in-floor-carpet",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "5503ee15b6e27f2db773e3136c1f493e81192d10a962a22043fd6e0274ee95a1",
+      "kind": "structure",
+      "label": "murim_wuxia/indoor/mu-in-wall-inn",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "7930e456130f9f46b231f136cded184eccc72643b0fbe6f2e2847921d156290b",
+      "kind": "structure",
+      "label": "murim_wuxia/indoor/mu-in-wall-sect",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "0acd703fd0eb35ee5576d0ee20c1a3bb406774b0f0f40a01bfeee0460d8ae25a",
+      "kind": "tall_furniture",
+      "label": "murim_wuxia/indoor/mu-in-scroll-shelf",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "47816f3f3b842e36b5b35b29b10eb2064639ff70d2deb82c542438f7488b28f7",
+      "kind": "tall_furniture",
+      "label": "murim_wuxia/indoor/mu-in-herb-cabinet",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "9a685021ecaf02e2a9841bc7d4bc89f13952a6161b16b910493d68f13613c2b4",
+      "kind": "tall_furniture",
+      "label": "murim_wuxia/indoor/mu-in-sword-altar",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "f1d97af2526f63b0cce758526374afbaa7a8aca79bfa21c99061d166caf1ae54",
+      "kind": "tall_furniture",
+      "label": "murim_wuxia/indoor/mu-in-inn-counter",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "24e7d90bef0ca9ac315c4b4e41cc3f51103170167df23aa48893122b2acd3c87",
+      "kind": "tall_furniture",
+      "label": "murim_wuxia/indoor/mu-in-wine-shelf",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "e3215fd8d4c72483fc00ddf04b7a40bff00bfb180288ac5ebd229dafbd045f31",
+      "kind": "tall_furniture",
+      "label": "murim_wuxia/indoor/mu-in-weapon-rack",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "f7779d51275a1c01ab981b1c6b1de95e686da34621f5fa8730796f06f2fd67ef",
+      "kind": "tall_furniture",
+      "label": "murim_wuxia/indoor/mu-in-sect-throne",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "03261a3ec075d6f5b53c5138e4140445a772cce79790b55bda0eed10bf1ef037",
+      "kind": "tall_furniture",
+      "label": "murim_wuxia/indoor/mu-in-screen-dragon",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "bdb06f3d8f64848237a735fd5c7cebd1b77c23314aeab709bea87194d3a5cb6b",
+      "kind": "low_furniture",
+      "label": "murim_wuxia/indoor/mu-in-guqin-table",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "1b5d54f88a97d94f2606a61e543e35840623979775b82bb25566abb99674c21d",
+      "kind": "low_furniture",
+      "label": "murim_wuxia/indoor/mu-in-scholar-desk",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "eff8362f30f5effcb65f4f740a079706b9f4c623234623f5fbd053075e63d6a4",
+      "kind": "tall_furniture",
+      "label": "murim_wuxia/indoor/mu-in-canopy-bed",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "bd2e289363b79fb58a73c1eb5e38d17cf38aa49aff70a9fa792e347177f64547",
+      "kind": "low_furniture",
+      "label": "murim_wuxia/indoor/mu-in-eight-immortals-table",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "9582a69a05553bf671412ee7fea6da4e9c7e2d8a383f6102a45f013d1f64df7f",
+      "kind": "low_furniture",
+      "label": "murim_wuxia/indoor/mu-in-round-banquet",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "828a4edacd2bd9f2b0bc09d2dd70205d3662bfcf3b21c2bc8522379e84958ee6",
+      "kind": "low_furniture",
+      "label": "murim_wuxia/indoor/mu-in-abacus-desk",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "e68d47677b499d023d43a1e307dff80ecf0a56a2aec4aae45177db7431e5dfda",
+      "kind": "low_furniture",
+      "label": "murim_wuxia/indoor/mu-in-wok-hearth",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "de8e54703ca78c2689d86c58a4aa9f59299383519dedae53a9d5ae833e08f45a",
+      "kind": "low_furniture",
+      "label": "murim_wuxia/indoor/mu-in-treasure-chest",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "faed6f661c9cd04888e78849bb44d6eedbb5ad1a6f663e4612a4351c54cb78eb",
+      "kind": "tall_furniture",
+      "label": "murim_wuxia/indoor/mu-in-palace-lantern",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "28b1019720c9f8d56b8ee1742823258f4a9fbc1740f03110af7fc7ca8f62b0f9",
+      "kind": "tall_furniture",
+      "label": "murim_wuxia/indoor/mu-in-wooden-dummy",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "26c177ee8ae622e168d469edefc2e795478f9709bdd9eb57eaa37c6948443d4e",
+      "kind": "tall_furniture",
+      "label": "murim_wuxia/indoor/mu-in-dojo-censer",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "5261deea0df2fcaa86a923218c148f940e6d6cf958c9ca1c64a38d4a14261d54",
+      "kind": "structure",
+      "label": "murim_wuxia/indoor/mu-door-lattice",
+      "width": 16,
+      "height": 32
+    }
+  ]
+}

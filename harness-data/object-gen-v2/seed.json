@@ -133,6 +133,13 @@
       "piecesDir": "tiledata/fantasy-ogv2-phase7/pieces",
       "packDir": "tiledata/fantasy-ogv2-phase7/dist-pack",
       "count": 60
+    },
+    {
+      "id": "murim-ogv2-bundle",
+      "spec": "tiledata/murim-ogv2-bundle/spec.json",
+      "piecesDir": "tiledata/murim-ogv2-bundle/pieces",
+      "packDir": "tiledata/murim-ogv2-bundle/dist-pack",
+      "count": 60
     }
   ]
 }

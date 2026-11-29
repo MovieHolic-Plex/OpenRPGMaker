@@ -27,6 +27,7 @@ const BUNDLED_PLAIN_GROUND_TILES: Record<string, number> = {
   pirate_isles: 1,
   // 1번 = 풀밭(반복 가능한 아래층 바닥).
   sengoku_edo: 1,
+  murim_wuxia: 1,
   // 3번 = 하늘섬 풀밭(반복 가능한 아래층 바닥). 섬·하늘은 compose_sky_island_map 이 깐다.
   sky_island: 3,
   // 스팀펑크 도시: 4번 = 판석 보도(반복 가능한 아래층 바닥, 굽기 핀 tiledata/steampunk-city/bake-pins.json 이 번호를 고정한다).
