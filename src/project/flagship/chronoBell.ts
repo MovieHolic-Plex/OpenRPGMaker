@@ -41,7 +41,7 @@ import { buildFallenTownInteriors } from "./fallenTownInteriors";
 import { buildFallenTownLife, ensureFallenTownDatabase } from "./fallen/townLife";
 import { applyFallenTownQuests, FS_QUEST_FACE_ALIASES } from "./fallen/townQuests";
 import { applyFallenInteractiveProps } from "./fallen/interactProps";
-import { buildFallenForestMaps } from "./fallen/forestMaps";
+import { buildFallenForestMaps, isBeodeulSandPathLabel } from "./fallen/forestMaps";
 import { applyFallenStoryPass } from "./fallen/storyPass";
 import { applyFallenStoryIndex } from "./fallen/storyIndex";
 import { applyFallenAct1Finale, applyFallenFieldRules, FS_HUB_SAVE_STONE } from "./fallen/act1Finale";
@@ -571,38 +571,59 @@ function applySpeakerFaces(project: Project, faces: Readonly<Record<string, stri
     const speaker = (cmd as { speaker?: string }).speaker?.trim();
     return speaker ? faces[speaker] ?? "" : "";
   };
-  const applyList = (list: Command[]): void => {
+  const ensureFaceBefore = (list: Command[], i: number, want: string): number => {
+    const prev = list[i - 1] as (Command & { resourceId?: string }) | undefined;
+    if (prev?.kind === "changeFace") {
+      if ((prev.resourceId ?? "") === want) return i;
+      if (!(prev as { appearanceId?: string }).appearanceId) { list[i - 1] = { ...prev, resourceId: want } as Command; return i; }
+    }
+    list.splice(i, 0, { kind: "changeFace", resourceId: want, position: "left", flipHorizontally: false } as Command);
+    return i + 1;
+  };
+  const applyList = (list: Command[], ownerFace = "", eventId = ""): void => {
     for (let i = 0; i < list.length; i += 1) {
       const cmd = list[i]!;
+      // 상점 배치 도구가 옛 칩 기준으로 박아 둔 잔존 얼굴(generated-faceset-missing-*)은 현재 주인의 흉상으로 교정한다.
+      if (cmd.kind === "changeFace") {
+        const rid = (cmd as { resourceId?: string }).resourceId ?? "";
+        if (rid.startsWith("generated-faceset-missing-") && ownerFace) {
+          list[i] = { ...cmd, resourceId: ownerFace } as Command;
+        }
+        continue;
+      }
+      if (cmd.kind === "shop" || cmd.kind === "openCraftShop") {
+        const want = faceOf(cmd) || ownerFace;
+        if (want) i = ensureFaceBefore(list, i, want);
+        continue;
+      }
       if (cmd.kind !== "text") continue;
       tagLineContext(cmd);
-      const want = faceOf(cmd);
-      const prev = list[i - 1] as (Command & { resourceId?: string }) | undefined;
-      if (prev?.kind === "changeFace") {
-        if ((prev.resourceId ?? "") === want) continue;
-        if (!(prev as { appearanceId?: string }).appearanceId) { list[i - 1] = { ...prev, resourceId: want } as Command; continue; }
-      }
-      list.splice(i, 0, { kind: "changeFace", resourceId: want, position: "left", flipHorizontally: false } as Command);
-      i += 1;
+      const speaker = (cmd as { speaker?: string }).speaker?.trim();
+      // ev_fs_rino 는 이름을 밝히기 전 두 줄을 "심문회 기사"로 말하고 셋째 줄부터 "리노"로 말한다 — 같은 대화에서 얼굴이 바뀌지 않게 리노 얼굴로 통일.
+      const textFace = speaker === "심문회 기사" && ownerFace && eventId === "ev_fs_rino" ? ownerFace : faceOf(cmd);
+      i = ensureFaceBefore(list, i, textFace);
     }
   };
-  const walkLists = (root: Command[]): void => {
-    applyList(root);
+  const walkLists = (root: Command[], ownerFace = ""): void => {
+    applyList(root, ownerFace);
     for (const cmd of root) {
       const rec = cmd as unknown as Record<string, unknown>;
       for (const key of ["then", "else", "cancelBranch", "commands", "victoryBranch", "defeatBranch", "escapeBranch"]) {
-        if (Array.isArray(rec[key])) walkLists(rec[key] as Command[]);
+        if (Array.isArray(rec[key])) walkLists(rec[key] as Command[], ownerFace);
       }
       if (Array.isArray(rec.options)) {
         for (const opt of rec.options as { branch?: Command[] }[]) {
-          if (Array.isArray(opt.branch)) walkLists(opt.branch);
+          if (Array.isArray(opt.branch)) walkLists(opt.branch, ownerFace);
         }
       }
     }
   };
   for (const map of Object.values(project.maps)) {
     for (const event of map.events) {
-      for (const list of eventCommandLists(event)) applyList(list);
+      const ownerFace = event.id === "ev_fs_rino"
+        ? (faces["리노"] ?? "")
+        : (event.name ? faces[event.name.trim()] ?? "" : "");
+      for (const list of eventCommandLists(event)) applyList(list, ownerFace, event.id);
     }
   }
   for (const ce of project.commonEvents ?? []) {
@@ -1246,7 +1267,7 @@ function joinForestTrail(project: Project, forestId: string): void {
     if (!map) return;
     const W = map.width, H = map.height;
     const meta = (project.tilesets[map.tilesetId] as unknown as { tileMeta?: ({ label?: string } | null)[] }).tileMeta ?? [];
-    const isTrail = (i: number): boolean => (meta[map.lowerTiles[i]!]?.label ?? "").startsWith("버들항 · 모랫길");
+    const isTrail = (i: number): boolean => isBeodeulSandPathLabel(meta[map.lowerTiles[i]!]?.label);
     const comp = new Int32Array(W * H).fill(-1);
     let count = 0;
     for (let i = 0; i < W * H; i += 1) {
@@ -1904,9 +1925,9 @@ function buildChronoBellFlagshipDemo(): FlagshipDemoBuildResult {
       if (rec.kind !== "text" || !rec.body) continue;
       if (rec.body.startsWith("석판: 「")) {
         list.splice(i, 1,
-          say("석판", "네 화로에 차례로 불을 옮겨라.\n틀리면 불은 모두 꺼진다."),
-          say("석판", "첫 불은 동쪽 두 화로 가운데 하나에 붙인다."),
-          say("석판", "북서는 남서와 북동보다 먼저 탄다.\n남서는 셋째가 아니다."),
+          say("석판", "별지기의 쇠창살은 네 화로에 차례로 불을 옮겨야 열린다.\n순서가 어긋나면 불길은 모두 꺼진다."),
+          say("석판", "첫 불씨는 동쪽 아래(남동) 화로에서 깨어나,\n곧장 대각선 맞은편으로 건너뛴다."),
+          say("석판", "세 번째 불은 북쪽의 남은 화로를 밝히고,\n마지막 불이 남쪽의 남은 화로를 닫는다."),
         );
       } else if (rec.body.startsWith("불길이 역류해 화로가 모두 꺼진다")) {
         // VQA 2026-10-31: 엘레나가 석판 답을 그대로 읊어 추론이 사라졌다 — 석판으로 돌려보내기만 한다.
@@ -1983,13 +2004,13 @@ function buildChronoBellFlagshipDemo(): FlagshipDemoBuildResult {
       const metaS = (project.tilesets[fm.tilesetId] as unknown as { tileMeta?: ({ label?: string } | null)[] }).tileMeta ?? [];
       const ground = (x: number, y: number): boolean => {
         const t = fm.lowerTiles[y * fm.width + x]!;
-        return grassish(y * fm.width + x) || (metaS[t]?.label ?? "").startsWith("버들항 · 모랫길");
+        return grassish(y * fm.width + x) || isBeodeulSandPathLabel(metaS[t]?.label);
       };
       // 옛 돌 관(하수도 관 2×2)은 구덩이 계산 전에 걷는다 — 남겨 두면 옛 관 자리가 「덧그림 있는 칸」으로 빠져 구덩이 북쪽에 풀 구멍이 났다.
       fm.upperTiles.forEach((t, i) => { if (t >= 26599 && t <= 26602) { fm.upperTiles[i] = -1; hadCoffin = true; } });
       // 맵 위 끝에 붙은 구덩이는 1배 화면 위 테두리에 뒷벽이 잘려 「빈터에 판 밭」으로 읽혔다(VQA r21 major) — 빈터가 허락하는
       // 만큼(최대 네 칸) 내려 구덩이 뒤로 숲이 보이게 한다. 잔돌·풀 포기 덧그림은 막지 않는다(큰 나무만 막는다).
-      const open = (x: number, y: number): boolean => ground(x, y) || ((grassFloor(y * fm.width + x) || (metaS[fm.lowerTiles[y * fm.width + x]!]?.label ?? "").startsWith("버들항 · 모랫길")) && !treeAt(y * fm.width + x));
+      const open = (x: number, y: number): boolean => ground(x, y) || ((grassFloor(y * fm.width + x) || isBeodeulSandPathLabel(metaS[fm.lowerTiles[y * fm.width + x]!]?.label)) && !treeAt(y * fm.width + x));
       // 새 버들항 수관 숲(#3259 플래너)은 빈터 아래가 트여 옛 숲(2칸)과 달리 4칸까지 내려가고, 내리면 관이 숲길 끝(15,8)을 막는다 —
       // 옛 설계 좌표(조사 칸 (15,7))와 같게 두 칸만 내린다.
       const SHIFT = [2].find((d) => {
@@ -2012,7 +2033,7 @@ function buildChronoBellFlagshipDemo(): FlagshipDemoBuildResult {
     const cx = pod.x + 0.5, cy = pod.y - 1, rx = 5.2, ry = 3.4; // 관(조사 칸 위 두 줄) 한가운데
     const pit = new Set<number>();
     const metaPit = (project.tilesets[fm.tilesetId] as unknown as { tileMeta?: ({ label?: string } | null)[] }).tileMeta ?? [];
-    const isSand = (i: number): boolean => (metaPit[fm.lowerTiles[i]!]?.label ?? "").startsWith("버들항 · 모랫길");
+    const isSand = (i: number): boolean => isBeodeulSandPathLabel(metaPit[fm.lowerTiles[i]!]?.label);
     for (let y = Math.max(1, Math.floor(cy - ry * 1.6)); y <= Math.min(fm.height - 2, Math.ceil(cy + ry * 1.6)); y += 1) {
       for (let x = Math.max(1, Math.floor(cx - rx * 1.6)); x <= Math.min(fm.width - 2, Math.ceil(cx + rx * 1.6)); x += 1) {
         const ex = (x + 0.5 - cx) / rx, ey = (y + 0.5 - cy) / ry, theta = Math.atan2(ey, ex) + Math.PI;
@@ -2116,7 +2137,7 @@ function buildChronoBellFlagshipDemo(): FlagshipDemoBuildResult {
     // 남쪽에서 이어지는 숲길 칸도 「안쪽」으로 쳐서 구덩이와 숲길 사이에 둑이 가로막지 않게 한다(숲길 자기 둑이 있는 칸은 rimPit 이 건너뛴다).
     const rimCells = new Set(pit);
     for (const c of pit) for (const k of [c - 1, c + 1, c - live.width, c + live.width]) {
-      if (!pit.has(k) && (metaPit[live.lowerTiles[k]!]?.label ?? "").startsWith("버들항 · 모랫길")) rimCells.add(k);
+      if (!pit.has(k) && isBeodeulSandPathLabel(metaPit[live.lowerTiles[k]!]?.label)) rimCells.add(k);
     }
     // 구덩이에 닿는 숲길 칸은 몸통 흙으로 — 숲길 오토타일 가장자리 칸이 제 윗변에 풀 띠를 그려 구덩이 바닥을 가로질렀다(VQA r8).
     for (const k of rimCells) if (!pit.has(k)) live.lowerTiles[k] = body >= 0 ? body : 23175;
@@ -2272,7 +2293,7 @@ function buildChronoBellFlagshipDemo(): FlagshipDemoBuildResult {
       const metaF = (project.tilesets[fz.tilesetId] as unknown as { tileMeta?: ({ label?: string } | null)[] }).tileMeta ?? [];
       for (let y = 0; y < top; y += 1) for (let x = Math.floor(cx - rx * 1.6); x <= Math.ceil(cx + rx * 1.6); x += 1) {
         const i = y * fz.width + x;
-        if (x >= 0 && x < fz.width && (metaF[fz.lowerTiles[i]!]?.label ?? "").startsWith("버들항 · 모랫길")) fz.lowerTiles[i] = groundTile;
+        if (x >= 0 && x < fz.width && isBeodeulSandPathLabel(metaF[fz.lowerTiles[i]!]?.label)) fz.lowerTiles[i] = groundTile;
       }
     }
   }
@@ -2547,10 +2568,23 @@ function buildChronoBellFlagshipDemo(): FlagshipDemoBuildResult {
   polishFallenCrashClearing(project, ids.forest);
   // 떨어진 별 — 관 그림 둘레 어디서든, 브람 전·퀘스트 전에도 조사된다(fallen/act1MapPolish.ts, 1.26 사용자 신고).
   makeFallenPodExaminable(project, ids.forest);
+  // 파티원 5명의 메뉴·전투 얼굴(actor.faceResourceId)을 대화창 흉상 세트와 1:1로 맞춘다.
+  const syncedActorFaces: Readonly<Record<string, string>> = {
+    [DEFAULT_ACTOR_ID]: "shared-brown-headband-expressions-00",
+    actor_fs_elena: "shared-blue-hat-woman-expressions-00",
+    actor_fs_iris: "shared-actor2-blue-hat-woman-expressions-00",
+    actor_fs2_sarah: "shared-helmet-blonde-expressions-00",
+    actor_fs2_valen_guest: "shared-fs-inquisitor-valen-expressions-bust-base",
+  };
+  for (const actor of project.database.actors) {
+    const face = syncedActorFaces[actor.id];
+    if (face) actor.faceResourceId = face;
+  }
   const speakerFaces: Record<string, string> = {
     [FS_NAMES.hero]: actorFace(DEFAULT_ACTOR_ID),
     엘레나: actorFace("actor_fs_elena"),
     이리스: actorFace("actor_fs_iris"),
+    새라: actorFace("actor_fs2_sarah"),
     "천문대장 하넬": "easyrpg-faceset-people2-04",
     // 발렌 — 칩(푸른 장발·금테·검은 갑옷·남색 망토)에 맞춰 같은 화풍으로 새로 그린 흉상(cast-portrait 하네스, 2026-10-25).
     "심문관 발렌": "shared-fs-inquisitor-valen-expressions-bust-base",
@@ -2559,22 +2593,52 @@ function buildChronoBellFlagshipDemo(): FlagshipDemoBuildResult {
     "교단 광신도": "shared-actor2-masked-expressions-bust-base",
     "광신도 설교자": "shared-actor2-masked-expressions-bust-base",
     "심문회 기사": "easyrpg-faceset-actor1-02",
+    // 리노 — 일반 투구 기사와 구분되는 젊은 심문회 기사 고유 흉상.
+    리노: "shared-actor2-brown-youth-expressions-bust-base",
     "숲지기 브람": "easyrpg-faceset-actor1-10",
-    "광장의 할머니": "easyrpg-faceset-people1-07",
+    // 여관 주인 마르타(people1 #5)와 공방 장인 니나를 분리해 마르타 42줄 무얼굴 충돌을 없앤다.
+    "여관 주인 마르타": "easyrpg-faceset-people1-05",
+    마르타: "easyrpg-faceset-people1-05",
+    "공방 장인 니나": "shared-people1-mint-woman-expressions-bust-base",
+    니나: "shared-people1-mint-woman-expressions-bust-base",
+    "광장의 할머니": "shared-people1-red-woman-expressions-bust-base",
     "꼬마 토비": "easyrpg-faceset-people1-00",
     "빵집 아주머니": "easyrpg-faceset-people1-03",
+    "빵집 아저씨 토마": "easyrpg-faceset-people1-04",
+    토마: "easyrpg-faceset-people1-04",
     "늙은 별지기 오스본": "easyrpg-faceset-people1-06",
     오스본: "easyrpg-faceset-people1-06",
     "나루지기 하르마": "easyrpg-faceset-people1-07",
     하르마: "easyrpg-faceset-people1-07",
-    "공방 장인 니나": "easyrpg-faceset-people1-05",
-    니나: "easyrpg-faceset-people1-05",
-    "여관 주인 오사": "easyrpg-faceset-people1-03",
-    오사: "easyrpg-faceset-people1-03",
+    // 서리나루 여관 주인 오사 — 아스텔 미레와 중복되던 얼굴을 고유 흉상으로 분리.
+    "여관 주인 오사": "shared-people2-blue-woman-expressions-bust-base",
+    오사: "shared-people2-blue-woman-expressions-bust-base",
     "떠돌이 행상 베른": "easyrpg-faceset-people1-02",
     베른: "easyrpg-faceset-people1-02",
     "하르마네 손주 나래": "easyrpg-faceset-people1-01",
     나래: "easyrpg-faceset-people1-01",
+    // 경비·문지기·서리나루·여관 조연 — 칩 대응 흉상이 비어 무얼굴이던 화자들에게 미사용 공용 흉상 배정.
+    "동문 문지기": "shared-people2-blue-guard-expressions-bust-base",
+    "북문 문지기": "shared-people2-blue-guard-expressions-bust-base",
+    순찰병: "shared-actor2-blue-man-expressions-bust-base",
+    "탑 문 기사": "shared-actor2-white-band-expressions-bust-base",
+    "징발대 병사": "shared-actor2-blonde-man-expressions-bust-base",
+    "어부 도윤": "shared-people2-mustache-expressions-bust-base",
+    "떠돌이 악사": "shared-green-bandana-expressions-bust-base",
+    길손: "shared-people2-auburn-man-expressions-bust-base",
+    "우물가 아낙": "shared-actor2-brown-woman-expressions-bust-base",
+    "그물 깁는 어부": "shared-people1-black-man-expressions-bust-base",
+    "얼음낚시 노인": "shared-blue-traveler-expressions-bust-base",
+    "장작 패는 청년": "shared-people1-black-wave-expressions-bust-base",
+    "눈사람 만드는 아이": "shared-green-cap-blonde-expressions-bust-base",
+    "광장의 아낙": "shared-actor2-mauve-woman-expressions-bust-base",
+    "광장의 상인": "shared-people1-blonde-wave-expressions-bust-base",
+    "광장의 노인": "shared-actor2-long-blue-expressions-bust-base",
+    "광장의 처녀": "shared-actor2-teal-woman-expressions-bust-base",
+    "광장의 청년": "shared-purple-mage-expressions-bust-base",
+    "농부네 꼬마": "shared-pink-hat-expressions-bust-base",
+    "술래 아이": "shared-orange-woman-expressions-bust-base",
+    "도망치는 아이": "shared-actor2-blonde-expressions-bust-base",
     // 지하 심문회 — 칩 짝 얼굴이 엉뚱한 사람이라 흉상을 직접 준다(fallen/vaultCombat.ts).
     ...FS_INQ_BUSTS,
   };

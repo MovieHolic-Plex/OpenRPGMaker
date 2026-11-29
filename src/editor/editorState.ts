@@ -11,9 +11,16 @@ import type { PaletteStamp } from "@/editor/tilePaletteStamp";
 import type { TerrainPoint, TerrainSymmetry } from "./terrainDesignGeometry";
 export type TerrainDesignTool = "contour" | "road" | "house" | "ridge" | "valley" | "lake" | "mix" | "mixedCluster" | "stamp" | "lock" | "route" | "finish";
 
-export type Tool = "paint" | "fill" | "collision" | "event" | "erase" | "select" | "eyedropper" | "pan" | "relief";
+export type Tool = "paint" | "fill" | "collision" | "event" | "erase" | "select" | "eyedropper" | "pan" | "relief" | "wfc";
 export type PaintShape = "pen" | "rect" | "round";
 export type Layer = "lower" | "upper" | "event";
+/**
+ * upper 층을 무엇으로 보는가 — 레이어 전환의 「상위」와 「기물」이 같은 upper 층을 나눠 쓴다.
+ * - "tile": 「상위」. 예전 상위 레이어처럼 칸마다 칠한다. 팔레트는 칩셋 타일. (기본)
+ * - "object": 「기물」. 찍힌 기물(map.structurePlacements) 하나 — 바닥·상위 타일의 묶음 — 를 통째로 고르고 옮기고 지운다.
+ * 바닥·이벤트 레이어는 이 값을 읽지 않는다.
+ */
+export type UpperEditUnit = "object" | "tile";
 export type AutoConnectMode = boolean;
 /**
  * 구조 보조(hard 클러스터 동반 배치)를 켜는가. **이웃 연결과 별개다** (OPRN-OUT-017).
@@ -164,12 +171,19 @@ export interface EditorState {
   terrainReachability: boolean;
   selectedEventPageId: string | null;
   selection: TileSelection | null;
+  /** 기물 단위 편집에서 고른 배치(map.structurePlacements[].id). 다른 맵의 id 는 무시된다. */
+  selectedStructureId: string | null;
+  upperEditUnit: UpperEditUnit;
   pendingEventCoordinate: PendingEventCoordinate | null;
   clipboard: TileClipboard | null;
   // 붙여넣기 미리보기 모드 — 클립보드 고스트가 커서를 추종하고 클릭으로 확정.
   pastePreview: { x: number; y: number } | null;
   showGrid: boolean;
   showLayoutBboxes: boolean;
+  /** Prototype WFC fill is running on the worker. */
+  wfcBusy: boolean;
+  /** Bumps when a fill finishes so the canvas pill can show reroll. */
+  wfcSerial: number;
   // 배틀 애니메이션 에디터 — 현재 편집 중인 애니메이션의 선택 프레임/셀 인덱스.
   selectedAnimationFrameIndex: number;
   selectedAnimationCellIndex: number;
@@ -249,11 +263,15 @@ class EditorStateStore {
     selectedEventId: null,
     selectedEventPageId: null,
     selection: null,
+    selectedStructureId: null,
+    upperEditUnit: "tile",
     pendingEventCoordinate: null,
     clipboard: null,
     pastePreview: null,
     showGrid: true,
     showLayoutBboxes: false,
+    wfcBusy: false,
+    wfcSerial: 0,
     selectedAnimationFrameIndex: 0,
     selectedAnimationCellIndex: 0,
   };
@@ -305,6 +323,7 @@ const CANVAS_OVERLAY_EDITOR_KEYS = new Set<keyof EditorState>([
   "terrainHouseDrag", "terrainLandRect",
   "terrainPoints", "terrainRoute", "terrainVisionPreview", "terrainVisionOrigin", "terrainRouteDoorId", "terrainRouteBody", "terrainRouteEvents", "terrainRouteDoors", "terrainRouteSwitches",
   "selection",
+  "selectedStructureId",
   "pastePreview",
   "clipboard",
 ]);
@@ -335,6 +354,7 @@ const PALETTE_REFRESH_KEYS = [
   "currentMapId",
   "tool",
   "layer",
+  "upperEditUnit",
   "paintShape",
   "selectedTile",
   "autoConnectMode",

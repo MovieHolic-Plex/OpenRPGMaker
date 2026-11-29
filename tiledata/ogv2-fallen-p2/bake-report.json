@@ -1,0 +1,26 @@
+{
+  "waiver": "owner-ogv2-fallen-p2-2026-11-29",
+  "atlas_biome_interior": {
+    "before_count": 7971,
+    "after_count": 7971,
+    "new_tiles": 43,
+    "repointed_kits": 21,
+    "prior_tiles_mutated": 0
+  },
+  "beodeul_city": {
+    "before_count": 61427,
+    "after_count": 61824,
+    "new_tiles": 338,
+    "repointed_kits": 43,
+    "sheet_height_px": 7728,
+    "prior_tiles_mutated": 0
+  },
+  "frozen_towns": {
+    "replaced_cells": 0,
+    "filled_new_upper_cells": 0
+  },
+  "workshop_vessel": {
+    "updated": true,
+    "png_bytes": 2031
+  }
+}

@@ -33,6 +33,7 @@ import { buildsHandInterior, designMissingRooms } from "../../place/designRooms"
 import { dropModelSeed } from "../../place/modelSeed";
 import { V2_MAX_REPAIR_ROUNDS } from "../../turn/session";
 import { SIZE, ROOM_DESIGN_SCHEMA, ZONE_SCHEMA, CONNECTIONS_SCHEMA, HINTS_SCHEMA, LAYOUT_SCHEMA, LAYOUT_PATCH_SCHEMA, PLACE_SPEC_SCHEMA, POINT } from "../placeSchema";
+import { authorWorldMap } from "@/project/authorWorldMap";
 import { OPP_SIDE, LAYOUT_BOUNCES, repairCap, HAND_LAYOUT_ROOM_TAG, text, INTERIOR_PLACE, CLEAR_DUNGEON, renderMap, recordWrite, adoptInterior, applyPatch, dropPatchFill, withSetupDefaults, placeVariety } from "../support";
 import { PAST_DESIGN_NOTE, composedRefusal, layoutPatchRefusal, noDesignRefusal, notRelaidRefusal } from "../placeMemory";
 import { runTodoItemCheck } from "../../judge/todoChecks";
@@ -115,7 +116,7 @@ export function placeVerbs(c: VerbContext) {
   };
   const makePlace: PiToolShape = {
     name: "make_place", label: "장소 짓기", concurrency: "exclusive",
-    description: "Build a place (interior, village, dungeon, cave, street, house) from one spec. Do not write cells, coordinates or tile numbers — the function builds it and returns the 1x picture, machine checks and an independent critique."
+    description: "Build a place from one spec. type world builds an overworld (ocean, continents, forests, mountains, town and dungeon entrances, world-map music, half walk speed) — use it for a world map. Other types: interior, village, dungeon, cave, street, house. Do not write cells, coordinates or tile numbers."
       + (bboxPlacesOn() ? " Exception: for a dungeon floor (type dungeon) and a village on code terrain the first call returns a card asking for your exact cell layout (spec.dungeonLayout / spec.villageLayout) — then write it as the card says." : ""),
     parameters: { type: "object", properties: { spec: PLACE_SPEC_SCHEMA }, required: ["spec"] },
     async execute(id, params) {
@@ -123,6 +124,24 @@ export function placeVerbs(c: VerbContext) {
       { const said = (params as { spec?: Partial<PlaceSpec> })?.spec; if (said?.name && said.type) session.notePlaceFact(said.name, { kind: said.type }); }
       const gate = await blueprintGate();
       if (gate) return text(gate);
+      {
+        const asked = (params as { spec?: Partial<PlaceSpec> })?.spec;
+        if (asked?.type === "world") {
+          if (asked.mapId) return text({ ok: false, summary: `A world map is a new map. make_place type world does not rebuild ${asked.mapId} in place — omit mapId.` });
+          const name = asked.name?.trim() || "세계";
+          try {
+            const made = authorWorldMap(run.ctx.project, { name });
+            const spec: PlaceSpec = { ...asked, type: "world", name };
+            return finishPlace(id, "make_place", params, spec, "world-map", {
+              ok: true, mapIds: [made.worldMapId, made.townMapId, made.dungeonMapId],
+              entrance: { mapId: made.worldMapId, x: made.start.x, y: made.start.y },
+              summary: made.summary, warnings: [], missingArt: [], calls: [],
+            }, 0);
+          } catch (error) {
+            return text({ ok: false, summary: error instanceof Error ? error.message : String(error) });
+          }
+        }
+      }
       // 구성기 세계의 게임이면 장소는 그 세계의 종류로 짓는다 — 다른 칩셋(버들항 마을·동굴)이 섞이지 않게 make_place 도 세계 짓기로 보낸다.
       {
         const asked = (params as { spec?: Partial<PlaceSpec> })?.spec;
@@ -576,7 +595,8 @@ export function placeVerbs(c: VerbContext) {
         }
         return res;
       }
-      const builder = builderFor(newLayout ? applyPatch(record.spec, patch) : record.spec)!;
+      const builder = builderFor(newLayout ? applyPatch(record.spec, patch) : record.spec);
+      if (!builder) return text({ ok: false, summary: `${patch.mapId} has no place builder. A world map (type world) is built once with make_place and is not rebuilt by edit_place.` });
       // 거절은 기록이 있던 자리에 한 바퀴로 적는다 — 앞 턴의 기록을 «이번 턴에 지은 것»으로 옮기지 않는다.
       const keepRecord = (r: PlaceRecord) => { for (const mapId of r.result.mapIds) (fromPast ? session.pastPlaces : session.places).set(mapId, r); };
       if (builder.onePass) {

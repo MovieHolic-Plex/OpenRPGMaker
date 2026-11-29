@@ -1,4 +1,5 @@
 import { reliefClimbAt } from "@/project/relief/walk";
+import { getSessionPluginHost } from "@/player/plugins/pluginHost";
 import { spriteReliefStepMotion } from "@/player/playSceneRelief";
 import { IDENTITY_RELIEF_STEP_MOTION, type ReliefStepMotion } from "@/project/relief/screen";
 import { updateFieldEnemyClashes } from "@/player/playSceneFieldEnemyClash";
@@ -83,6 +84,7 @@ import { interactionPromptLabel } from "@/player/zoneFeedback";
 import { tryActionCombatSwing, tryActionSkillCast, updateActionSkillCharge } from "@/player/playSceneActionCombat";
 import { applyBattleDefeat } from "@/player/playSceneDefeat";
 import { boardedVehicleId, vehicleCanEnter, vehicleSpeedFactor } from "@/project/vehicles";
+import { isWorldPaceMap, WORLD_MAP_STEP_FRAMES } from "@/project/worldMapPace";
 import { tryBoardVehicle, tryGetOffVehicle } from "@/player/playSceneVehicles";
 import { applySideViewLanding, isSideViewMap, planSideViewTick, resolveSideViewSettings, sideViewGridFor, sideViewStateFor } from "@/player/sideViewPhysics";
 import { playProjectSeCue } from "@/player/seCuePlayback";
@@ -216,9 +218,12 @@ function framesForDuration(durationMs: number): number {
   return Math.max(1, Math.round(durationMs / LOGIC_TICK_MS));
 }
 
-function stepFrames(scene: Pick<PlaySceneContext, "dashing" | "moveDurationMs" | "playerRoute" | "session">, durationFactor = 1): number {
-  const baseFrames = framesForDuration((scene.playerRoute?.moveDurationMs ?? scene.moveDurationMs) / (scene.dashing ? DASH_SPEED_FACTOR : 1) / vehicleSpeedFactor(scene.session));
-  return durationFactor === 1 ? baseFrames : Math.max(1, Math.round(baseFrames * durationFactor));
+function stepFrames(scene: Pick<PlaySceneContext, "dashing" | "map" | "moveDurationMs" | "playerRoute" | "session">, durationFactor = 1): number {
+  const pluginSpeed = getSessionPluginHost(scene.session)?.modifyMoveSpeed(1, scene.dashing) ?? 1;
+  const baseFrames = framesForDuration((scene.playerRoute?.moveDurationMs ?? scene.moveDurationMs) / (scene.dashing ? DASH_SPEED_FACTOR : 1) / vehicleSpeedFactor(scene.session) / pluginSpeed);
+  // 프레임을 먼저 자른 뒤 두 배로 늘린다. 160ms(10프레임)가 19프레임으로 줄어들지 않게.
+  const paced = isWorldPaceMap(scene.map) ? baseFrames * WORLD_MAP_STEP_FRAMES : baseFrames;
+  return durationFactor === 1 ? paced : Math.max(1, Math.round(paced * durationFactor));
 }
 
 function playerReliefStepMotion(
@@ -392,7 +397,8 @@ function advancePlayerStepFrame(scene: PlaySceneContext): void {
     return;
   }
   scene.walkTimer += LOGIC_TICK_MS;
-  const walkFrameMs = pushFrames ? 120 : WALK_FRAME_MS / (scene.dashing ? DASH_SPEED_FACTOR : 1);
+  const worldPace = isWorldPaceMap(scene.map) ? WORLD_MAP_STEP_FRAMES / vehicleSpeedFactor(scene.session) : 1;
+  const walkFrameMs = pushFrames ? 120 : WALK_FRAME_MS * worldPace / (scene.dashing ? DASH_SPEED_FACTOR : 1);
   while (scene.walkTimer >= walkFrameMs) {
     // 남은 시간을 버리지 않고 이월한다 — 프레임 길이와 무관하게 패턴 주기가 일정하다.
     scene.walkTimer -= walkFrameMs;

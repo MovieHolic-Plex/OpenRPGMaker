@@ -25,29 +25,59 @@ import {
   AUTO_RELEASE_RULES,
   decideAutoRelease,
   evaluateAppUpdateE2eNeed,
+  evaluateDraftRecovery,
   evaluateReleaseCiFastReuse,
   isManifestDiffOnlyRootVersion,
+  isTransientGhError,
+  parseRecoveryAttemptedShas,
   renderGateSummary,
   selectUserFacingCommits,
 } from "./lib/releaseGate.mjs";
+import { highestReleaseTag } from "./lib/releaseAssets.mjs";
 import { computeCiFullDiff, repoSlug } from "./ci-full-diff.mjs";
 import { evaluateFastChecks, pollIntervalMs } from "./merge-pr.mjs";
 
 const ISSUE_TITLE = "자동 릴리스 기록";
 
-function run(command, args, { allowFailure = false, inherit = false } = {}) {
-  try {
-    const out = execFileSync(command, args, { encoding: "utf8", stdio: ["ignore", inherit ? "inherit" : "pipe", "pipe"], maxBuffer: 64 * 1024 * 1024 });
-    return (out ?? "").trim();
-  } catch (error) {
-    if (allowFailure) return null;
-    const stderr = error?.stderr ? String(error.stderr).trim() : "";
-    throw new Error(`${command} ${args.join(" ")} 실패${stderr ? `: ${stderr.split("\n").slice(-3).join(" / ")}` : ""}`);
+function summarizeStderr(raw) {
+  const text = String(raw ?? "").trim();
+  if (!text) return "";
+  if (/<html[\s>]/iu.test(text)) {
+    const firstLine = text.split("\n").find((line) => line.trim() && !line.trim().startsWith("<")) ?? "";
+    const status = /\b50[0234]\s+[A-Za-z ]+/.exec(text)?.[0] ?? "HTML error response";
+    return firstLine ? `${firstLine.slice(0, 180)} (${status})` : status;
   }
+  return text.split("\n").slice(-3).join(" / ").slice(0, 400);
+}
+
+function run(command, args, { allowFailure = false, inherit = false, retryTransient = false } = {}) {
+  const maxAttempts = retryTransient ? 3 : 1;
+  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+    try {
+      const out = execFileSync(command, args, { encoding: "utf8", stdio: ["ignore", inherit ? "inherit" : "pipe", "pipe"], maxBuffer: 64 * 1024 * 1024 });
+      return (out ?? "").trim();
+    } catch (error) {
+      const stderr = error?.stderr ? String(error.stderr).trim() : "";
+      if (attempt < maxAttempts && isTransientGhError(stderr)) {
+        const delaySec = attempt * 3;
+        console.error(`[release-scheduled] ${command} 일시 오류(${attempt}/${maxAttempts}), ${delaySec}s 후 재시도: ${summarizeStderr(stderr)}`);
+        try {
+          execFileSync("sleep", [String(delaySec)], { stdio: "ignore" });
+        } catch {
+          /* ignore */
+        }
+        continue;
+      }
+      if (allowFailure) return null;
+      const summary = summarizeStderr(stderr);
+      throw new Error(`${command} ${args.join(" ")} 실패${summary ? `: ${summary}` : ""}`);
+    }
+  }
+  return null;
 }
 const git = (args, options) => run("git", args, options);
-const gh = (args, options) => run("gh", args, options);
-const ghJson = (args) => JSON.parse(gh(args) || "null");
+const gh = (args, options = {}) => run("gh", args, { retryTransient: true, ...options });
+const ghJson = (args, options = {}) => JSON.parse(gh(args, options) || "null");
 
 function parseArgs(argv) {
   const args = { dryRun: false, json: null, summary: null, now: null };
@@ -88,7 +118,10 @@ function gatherInputs(repo, now) {
   const lastPublished = published[0] ?? null;
   // 릴리스의 created_at 은 커밋 시각이다. 하루 상한은 발행 시각(published_at)으로 센다. 초안은 no-draft 검사가 따로 막는다.
   const recentReleaseTags = published.filter((release) => new Date(release.published_at).getTime() > dayAgo).map((release) => release.tag_name);
-  const draftTags = versioned.filter((release) => release.draft).map((release) => release.tag_name);
+  const draftReleases = versioned
+    .filter((release) => release.draft)
+    .map((release) => ({ tag: release.tag_name, createdAt: release.created_at ?? null }));
+  const draftTags = draftReleases.map((draft) => draft.tag);
 
   const sinceTag = lastPublished?.tag_name ?? null;
   git(["fetch", "origin", "main", "--tags", "--quiet"], { allowFailure: true });
@@ -107,6 +140,7 @@ function gatherInputs(repo, now) {
     commits,
     userCommits: selectUserFacingCommits(commits),
     recentReleaseTags,
+    draftReleases,
     draftTags,
     holdPrs,
     openReleasePr: openRelease
@@ -115,21 +149,28 @@ function gatherInputs(repo, now) {
   };
 }
 
+function findTrackingIssueNumber() {
+  const found = ghJson(["issue", "list", "--state", "open", "--search", `"${ISSUE_TITLE}" in:title`, "--json", "number,title,author"]);
+  if (!Array.isArray(found)) return undefined;
+  const exact = found.find((issue) => issue.title === ISSUE_TITLE && issue.author?.login === "app/github-actions")
+    ?? found.find((issue) => issue.title === ISSUE_TITLE);
+  return exact ? exact.number : null;
+}
+
 function trackingIssue(repo) {
-  const found = ghJson(["issue", "list", "--state", "open", "--search", `"${ISSUE_TITLE}" in:title`, "--json", "number,title"]) ?? [];
-  const exact = found.find((issue) => issue.title === ISSUE_TITLE);
-  if (exact) return exact.number;
+  const existing = findTrackingIssueNumber();
+  if (existing) return existing;
   gh(["label", "create", AUTO_RELEASE_RULES.autoLabel, "--color", "0e8a16", "--description", "조건 기반 자동 릴리스", "--force"], { allowFailure: true });
   const url = gh(["issue", "create", "--title", ISSUE_TITLE, "--label", AUTO_RELEASE_RULES.autoLabel, "--body",
-    `scripts/release-scheduled.mjs 가 자동 릴리스를 낼 때마다, 또는 도중에 멈출 때마다 여기에 한 줄 남긴다.\n넘어간 회차는 Actions 의 auto-release 실행 요약에만 남는다.\n발행을 막으려면 아무 열린 PR 에 \`${AUTO_RELEASE_RULES.holdLabel}\` 라벨을 붙인다.`]);
+    `scripts/release-scheduled.mjs 가 자동 릴리스를 낼 때마다, 또는 도중에 멈출 때마다 여기에 한 줄 남긴다.\n넘어간 회차는 Actions 의 auto-release 실행 요약에만 남는다.\n발행을 막으려면 아무 열린 PR 에 \`${AUTO_RELEASE_RULES.holdLabel}\` 라벨을 붙인다.`], { retryTransient: false });
   return Number(url.split("/").pop());
 }
 
-function notify(repo, text) {
+function notify(repo, text, { retryTransient = false } = {}) {
   try {
     const number = trackingIssue(repo);
     const runUrl = process.env.GITHUB_RUN_ID ? `${process.env.GITHUB_SERVER_URL}/${repo}/actions/runs/${process.env.GITHUB_RUN_ID}` : "";
-    gh(["issue", "comment", String(number), "--body", `${text}${runUrl ? `\n\n실행: ${runUrl}` : ""}`]);
+    gh(["issue", "comment", String(number), "--body", `${text}${runUrl ? `\n\n실행: ${runUrl}` : ""}`], { retryTransient });
     return number;
   } catch (error) {
     console.error(`[release-scheduled] 알림 실패: ${error.message}`);
@@ -286,14 +327,15 @@ function execute(repo, decision, inputs, now) {
   const pr = (ghJson(["pr", "list", "--state", "open", "--head", "release/next", "--json", "number,url,headRefOid,baseRefOid"]) ?? [])[0];
   if (!pr) throw new Error("release/next PR 이 열리지 않았다");
   gh(["label", "create", AUTO_RELEASE_RULES.autoLabel, "--color", "0e8a16", "--description", "조건 기반 자동 릴리스", "--force"], { allowFailure: true });
-  step("label", () => gh(["pr", "edit", String(pr.number), "--add-label", AUTO_RELEASE_RULES.autoLabel]) || `#${pr.number}`);
+  // 라벨 부착 실패(일시적 GitHub 504 등)로 이미 열린 release/next PR 을 라벨 없이 방치해 후속 릴리스를 영구 차단하지 않는다.
+  step("label", () => gh(["pr", "edit", String(pr.number), "--add-label", AUTO_RELEASE_RULES.autoLabel], { allowFailure: true }) ?? `라벨 생략 (#${pr.number})`);
 
   // 봇(GITHUB_TOKEN)이 연 PR 의 pull_request 런은 잡 0개로 멈췄다가 머지 때 실패로 닫힌다.
   // 각 기능 PR 은 머지 전에 이미 ci-related-tests 를 돌고 들어오므로, 버전 범프만 올리는 release/next 에서는
   // origin/main 이 이미 ci-fast 초록이면 중복 디스패치를 생략하고, 아닐 때만 ci-fast 를 돌린다.
   const e2eNeed = checkAppUpdateE2eNeed(repo, inputs.sinceTag, now);
   if (e2eNeed.required) {
-    step("app-update-e2e", () => gh(["workflow", "run", "app-update-e2e.yml", "--ref", "release/next"]) || `디스패치 (${e2eNeed.reason})`);
+    step("app-update-e2e", () => gh(["workflow", "run", "app-update-e2e.yml", "--ref", "release/next"], { retryTransient: false }) || `디스패치 (${e2eNeed.reason})`);
   } else {
     step("app-update-e2e", () => `건너뜀 (${e2eNeed.reason})`);
   }
@@ -305,7 +347,7 @@ function execute(repo, decision, inputs, now) {
     step("ci-fast", () => `건너뜀 (${ciFastPlan.reason})`);
   } else if (!ciFastPlan.waitForBase) {
     dispatchedCiFast = true;
-    step("ci-fast", () => gh(["workflow", "run", "ci-fast.yml", "--ref", "release/next"]) || `디스패치 (${ciFastPlan.reason})`);
+    step("ci-fast", () => gh(["workflow", "run", "ci-fast.yml", "--ref", "release/next"], { retryTransient: false }) || `디스패치 (${ciFastPlan.reason})`);
   } else {
     step("ci-fast", () => `대기 (${ciFastPlan.reason})`);
   }
@@ -321,7 +363,7 @@ function execute(repo, decision, inputs, now) {
       step("ci-fast-base-wait", () => waited.reason);
     } else {
       dispatchedCiFast = true;
-      step("ci-fast-fallback", () => gh(["workflow", "run", "ci-fast.yml", "--ref", "release/next"]) || `디스패치 (${waited.reason})`);
+      step("ci-fast-fallback", () => gh(["workflow", "run", "ci-fast.yml", "--ref", "release/next"], { retryTransient: false }) || `디스패치 (${waited.reason})`);
     }
   }
 
@@ -333,13 +375,11 @@ function execute(repo, decision, inputs, now) {
     const verified = waitForBaseCiFast(repo, pr, 20);
     if (verified.reuse) {
       for (let attempt = 0; attempt < 2 && !mergedViaReuse; attempt += 1) {
-        if (attempt > 0) {
-          run("sleep", ["3"]);
-          assertNoHold("merge");
-        }
+        if (attempt > 0) run("sleep", ["3"]);
         const latestMainSha = readRemoteMainSha(repo);
         if (!latestMainSha || latestMainSha !== pr.baseRefOid) break;
-        const merged = gh(["pr", "merge", String(pr.number), "--squash", "--match-head-commit", pr.headRefOid], { allowFailure: true });
+        assertNoHold("merge");
+        const merged = gh(["pr", "merge", String(pr.number), "--squash", "--match-head-commit", pr.headRefOid], { allowFailure: true, retryTransient: false });
         if (merged !== null) {
           mergedViaReuse = true;
           step("merge", () => `즉시 머지 (#${pr.number}, origin/main ${pr.baseRefOid.slice(0, 9)} ci-fast 초록 재사용)`);
@@ -351,7 +391,7 @@ function execute(repo, decision, inputs, now) {
     }
     if (!mergedViaReuse && !dispatchedCiFast) {
       dispatchedCiFast = true;
-      step("ci-fast-fallback", () => gh(["workflow", "run", "ci-fast.yml", "--ref", "release/next"]) || "즉시 머지 불가/main 변경 감지 — release/next ci-fast 디스패치");
+      step("ci-fast-fallback", () => gh(["workflow", "run", "ci-fast.yml", "--ref", "release/next"], { retryTransient: false }) || "즉시 머지 불가/main 변경 감지 — release/next ci-fast 디스패치");
     }
   }
   if (!mergedViaReuse) {
@@ -363,7 +403,7 @@ function execute(repo, decision, inputs, now) {
   git(["fetch", "origin", "--tags", "--quiet"], { allowFailure: true });
   const version = JSON.parse(git(["show", "origin/main:package.json"])).version;
   const tag = `v${version}`;
-  step("desktop-release", () => gh(["workflow", "run", "desktop-release.yml", "-f", `tag=${tag}`], { allowFailure: true }) ?? "디스패치 실패 — 30분 cron 이 집는다");
+  step("desktop-release", () => gh(["workflow", "run", "desktop-release.yml", "-f", `tag=${tag}`], { allowFailure: true, retryTransient: false }) ?? "디스패치 실패 — 30분 cron 이 집는다");
   return { tag, pr: pr.number, prUrl: pr.url, steps };
 }
 
@@ -388,6 +428,94 @@ const summary = renderGateSummary({ decision, at: record.at, dryRun: args.dryRun
 console.log(summary);
 if (args.summary) appendFileSync(args.summary, summary);
 
+function readDesktopReleaseRuns(repo) {
+  try {
+    const raw = ghJson(["api", `repos/${repo}/actions/workflows/desktop-release.yml/runs?per_page=15`, "-q", ".workflow_runs"]);
+    if (!Array.isArray(raw)) return null;
+    return raw.map((entry) => ({
+      id: entry.id,
+      status: entry.status,
+      conclusion: entry.conclusion,
+      headSha: entry.head_sha,
+      event: entry.event,
+      createdAt: entry.created_at,
+    }));
+  } catch {
+    return null;
+  }
+}
+
+function readRecoveryAttemptedShas(repo, tag, sinceIso) {
+  if (!tag) return [];
+  try {
+    const issueNumber = findTrackingIssueNumber();
+    if (issueNumber === undefined) return null;
+    if (issueNumber === null) return [];
+    const comments = [];
+    const sinceParam = sinceIso ? `&since=${encodeURIComponent(sinceIso)}` : "";
+    const maxPages = 50;
+    let truncated = false;
+    for (let page = 1; page <= maxPages; page += 1) {
+      const batch = ghJson([
+        "api",
+        `repos/${repo}/issues/${issueNumber}/comments?per_page=100&page=${page}${sinceParam}`,
+        "-q",
+        "[.[] | {author: .user.login, body: .body}]",
+      ]);
+      if (!Array.isArray(batch)) return null;
+      comments.push(...batch);
+      if (batch.length < 100) break;
+      if (page === maxPages) truncated = true;
+    }
+    if (truncated) return null;
+    return [...parseRecoveryAttemptedShas(comments, tag)];
+  } catch {
+    return null;
+  }
+}
+
+function tryRecoverDraft(repo, inputs, now, { dryRun }) {
+  const currentMainSha = readRemoteMainSha(repo);
+  const mainChecksEvaluation = currentMainSha ? readCommitFastChecks(repo, currentMainSha) : null;
+  const desktopRuns = readDesktopReleaseRuns(repo);
+  const targetTag = highestReleaseTag(inputs.draftReleases.map((draft) => draft.tag));
+  const targetDraft = inputs.draftReleases.find((draft) => draft.tag === targetTag) ?? null;
+  const draftCreatedMs = targetDraft?.createdAt ? new Date(targetDraft.createdAt).getTime() : Number.NaN;
+  const sinceIso = Number.isFinite(draftCreatedMs)
+    ? new Date(draftCreatedMs - 60_000).toISOString()
+    : new Date(now.getTime() - 7 * 24 * 3_600_000).toISOString();
+  const draftTagCommitSha = targetTag ? git(["rev-list", "-n", "1", targetTag], { allowFailure: true }) : null;
+  const attemptedSourceShas = readRecoveryAttemptedShas(repo, targetTag, sinceIso);
+  const plan = evaluateDraftRecovery({
+    draftReleases: inputs.draftReleases,
+    holdPrs: inputs.holdPrs,
+    currentMainSha,
+    draftTagCommitSha,
+    mainChecksEvaluation,
+    desktopRuns,
+    attemptedSourceShas,
+    now,
+  });
+  if (!plan.recover) return { ...plan, dispatched: false };
+  if (dryRun) return { ...plan, dispatched: false, dryRun: true };
+  assertNoHold("recover");
+  const dispatched = gh(["workflow", "run", "desktop-release.yml", "-f", `tag=${plan.tag}`, "-f", `source_ref=${plan.sourceRef}`], {
+    allowFailure: true,
+    retryTransient: false,
+  });
+  if (dispatched === null) {
+    return { ...plan, dispatched: false, error: "desktop-release 복구 디스패치 실패" };
+  }
+  // 디스패치 성공 직후, 선택적 요약 파일 기록보다 먼저 복구 마커를 영속 기록한다.
+  // 일시적 502/504 에도 마커가 누락되지 않도록 재시도하며(Set 기반 멱등), 실패한 디스패치는 기록하지 않는다.
+  const notifiedIssue = notify(
+    repo,
+    `${plan.tag} 초안 자동 복구: ${plan.reason}. desktop-release 를 source_ref=${plan.sourceRef.slice(0, 9)} 로 다시 실행한다.\n<!-- draft-recovery tag=${plan.tag} source_ref=${plan.sourceRef} -->`,
+    { retryTransient: true },
+  );
+  return { ...plan, dispatched: true, notifiedIssue };
+}
+
 let exitCode = 0;
 if (decision.release && !args.dryRun) {
   try {
@@ -400,6 +528,19 @@ if (decision.release && !args.dryRun) {
     record.error = error.message;
     record.notifiedIssue = notify(repo, `자동 릴리스가 도중에 멈춤: ${error.message}\n열린 release/next PR 이 있으면 다음 회차는 넘어간다. 사람이 확인해 머지하거나 닫는다.`);
     exitCode = 1;
+  }
+} else if (!decision.release && inputs.draftReleases.length > 0 && inputs.holdPrs.length === 0) {
+  try {
+    const recovery = tryRecoverDraft(repo, inputs, now, { dryRun: args.dryRun });
+    record.draftRecovery = recovery;
+    if (recovery.notifiedIssue) record.notifiedIssue = recovery.notifiedIssue;
+    const note = recovery.dispatched
+      ? `\n초안 자동 복구: ${recovery.tag} → desktop-release 디스패치 (source_ref=${recovery.sourceRef.slice(0, 9)}, ${recovery.reason})\n`
+      : `\n초안 복구 판정: ${recovery.recover ? "건조 실행(디스패치 생략)" : "대기/생략"} (${recovery.reason})\n`;
+    console.log(note.trim());
+    if (args.summary) appendFileSync(args.summary, note);
+  } catch (error) {
+    console.error(`[release-scheduled] 초안 복구 확인 실패: ${error.message}`);
   }
 }
 if (args.json) writeFileSync(args.json, `${JSON.stringify(record, null, 2)}\n`);

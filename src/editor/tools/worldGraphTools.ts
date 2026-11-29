@@ -2,7 +2,7 @@ import { defaultOutdoorTilesetId } from "@/project/defaults/outdoorTileset";
 // 선언형 월드 그래프 툴: plan_world / link_maps / build_world / lint_world.
 
 import { kitDoorOpenCommands } from "@/project/kitDoors";
-import { bindGateToDoor, recordDoorForGate } from "./mapDoorTools";
+import { bindGateToDoor, isWidenedDoorCloneId, recordDoorForGate } from "./mapDoorTools";
 import { resolveTransferEndpoint, upsertEventIntoMap } from "./eventTools";
 import { assertDoorExitWidths, transferGatesStayApproachable } from './transferReachability';
 import { COORD_SCHEMA } from './schemaShapes';
@@ -305,7 +305,8 @@ export function linkMapsInDraft(
   const eventIdA = stableId("ev_world_gate", idBase);
   const returnId = stableId("ev_world_gate", `${toMap.id}:${requestedB.x},${requestedB.y}->${fromMap.id}:${requestedA.x},${requestedA.y}`);
   const ownIds = new Set([eventIdA, returnId]);
-  const view = (map: GameMap): GameMap => ({ ...map, events: map.events.filter(event => !ownIds.has(event.id)) });
+  const isOwnEvent = (id: string): boolean => ownIds.has(id) || isWidenedDoorCloneId(id, eventIdA) || isWidenedDoorCloneId(id, returnId);
+  const view = (map: GameMap): GameMap => ({ ...map, events: map.events.filter((event) => !isOwnEvent(event.id)) });
   const viewA = view(fromMap), viewB = fromMap.id === toMap.id ? viewA : view(toMap);
   const projectView: Project = { ...draft, maps: { ...draft.maps, [fromMap.id]: viewA, [toMap.id]: viewB } };
   const warnings: string[] = [];
@@ -317,8 +318,16 @@ export function linkMapsInDraft(
   };
   const doorA = doorAt(options.from), doorB = doorAt(options.to);
   const exact = (endpoint: JsonRecord) => (endpoint.exact === true && typeof endpoint.x === "number" ? { exact: true } : {});
-  const endpointA = resolveTransferEndpoint(projectView, viewA, { ...requestedA, ...(doorA ? { doorAt: doorA } : {}), ...exact(options.from) }, 'A', warnings);
-  const endpointB = resolveTransferEndpoint(projectView, viewB, { ...requestedB, ...(doorB ? { doorAt: doorB } : {}), ...exact(options.to) }, 'B', warnings);
+  const endpointA = resolveTransferEndpoint(projectView, viewA, { ...requestedA, ...(doorA ? { doorAt: doorA, triggerOnDoor: true } : {}), ...exact(options.from) }, 'A', warnings);
+  const bResolveView = (() => {
+    if (fromMap.id !== toMap.id || !endpointA) return { project: projectView, map: viewB };
+    const reserve = [endpointA.gate, endpointA.landing].map((pt, idx) => ({
+      id: `__tmp_world_gate_a_${idx}`, x: pt.x, y: pt.y, trigger: { kind: "action" as const }, commands: [], pages: [],
+    } as unknown as GameEvent));
+    const reservedMap: GameMap = { ...viewB, events: [...viewB.events, ...reserve] };
+    return { project: { ...projectView, maps: { ...projectView.maps, [toMap.id]: reservedMap } }, map: reservedMap };
+  })();
+  const endpointB = resolveTransferEndpoint(bResolveView.project, bResolveView.map, { ...requestedB, ...(doorB ? { doorAt: doorB, triggerOnDoor: true } : {}), ...exact(options.to) }, 'B', warnings);
   if (!endpointA || !endpointB) throw new ToolError('출입구 인접에 왕복 통행 가능한 빈 착지 칸이 없습니다. 길·문앞을 먼저 비우세요.', { code: 'transfer-no-landing' });
   assertDoorExitWidths(projectView, viewA, endpointA.gate, viewB, endpointB.gate, doorA, doorB);
   // 문이 있으면 이벤트를 문 칸에 묶는다 — 문 앞 칸을 밟는 순간이 아니라 문 쪽으로 걸어 들어갈 때 옮기고,
@@ -335,6 +344,15 @@ export function linkMapsInDraft(
   const facing = (bound: typeof boundA, landing: Point | undefined, map: GameMap, gate: Point) =>
     bound && landing && landing.x === bound.landing.x && landing.y === bound.landing.y ? { direction: bound.direction } : landing ? gateArrivalFacing(projectView, map, gate, landing) : {};
 
+  // 이전 연결에서 widenDoorTriggers 로 복제된 반쪽 문 클론은 재연결 시 지워 유령 문이 남지 않게 한다.
+  fromMap.events = fromMap.events.filter((e) => !isWidenedDoorCloneId(e.id, eventIdA) && !isWidenedDoorCloneId(e.id, returnId));
+  if (toMap.id !== fromMap.id) {
+    toMap.events = toMap.events.filter((e) => !isWidenedDoorCloneId(e.id, eventIdA) && !isWidenedDoorCloneId(e.id, returnId));
+  }
+  const sealedBefore = new Set<string>();
+  for (const map of fromMap.id === toMap.id ? [fromMap] : [fromMap, toMap]) {
+    for (const entry of transferGatesStayApproachable(draft, map).sealed) sealedBefore.add(`${map.id}:${entry.replace(/\(.*$/u, "")}`);
+  }
   const outcomeA = upsertEventIntoMap(fromMap, transferGateEvent(eventIdA, gateA, {
     kind: "transfer",
     mapId: toMap.id,
@@ -362,7 +380,8 @@ export function linkMapsInDraft(
   if (eventIdB) recordDoorForGate(draft, toMap, gateB);
   for (const map of fromMap.id === toMap.id ? [fromMap] : [fromMap, toMap]) {
     const check = transferGatesStayApproachable(draft, map);
-    if (!check.ok) throw new ToolError(`출입구 설치로 문이 봉쇄됩니다: ${check.sealed.join(', ')}`, { code: 'transfer-sealed', mapId: map.id });
+    const fresh = check.sealed.filter((entry) => !sealedBefore.has(`${map.id}:${entry.replace(/\(.*$/u, "")}`));
+    if (fresh.length) throw new ToolError(`출입구 설치로 문이 봉쇄됩니다: ${fresh.join(', ')}`, { code: 'transfer-sealed', mapId: map.id });
   }
 
   if (options.registerEdge) {

@@ -207,6 +207,7 @@ const MAP_TOOLS_NOT_CALLED: Readonly<Record<string, string>> = {
   edit_world_terrain: "월드맵 빌드가 필요하다",
   derive_world_variant: "월드맵이 필요하다",
   link_world_entrance: "월드맵이 필요하다",
+  author_world_map: "맵 하나를 통째로 새로 까는 월드맵 전용 도구 — 시공은 authorWorldMap 시험이 본다",
   build_sheer_terrain: "깎아지른 지형 그림(setSheerArt)을 시험이 넣어야 한다 — 시공은 streetWalkers 시험이 본다",
 };
 

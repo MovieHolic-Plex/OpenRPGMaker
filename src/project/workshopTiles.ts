@@ -257,7 +257,16 @@ export function detachWorkshopTiles(tileset: TilesetDef, project?: ProjectLike):
  * from 이상 번호의 이식만 대상이다. 번들 정의를 새로 고친 뒤 attachWorkshopTiles 로 다시 붙인다.
  */
 export function detachGraftTail(tileset: TilesetDef, from: number): ParkedWorkshopTiles | null {
-  return detachGraftedTiles(tileset, (g) => !isWorkshopGraft(g) && g.targetTile >= from, () => false);
+  return detachGraftedTiles(
+    tileset,
+    (g) => !isWorkshopGraft(g) && g.targetTile >= from,
+    (kit) =>
+      kit.kind === "section" &&
+      !isWorkshopKit(kit) &&
+      kit.rows.some(
+        (row) => row.tiles.some((t) => t >= from) || (row.upperTiles ?? []).some((t) => t >= from),
+      ),
+  );
 }
 
 function detachGraftedTiles(tileset: TilesetDef, parks: (graft: TileGraft) => boolean, parksKit: (kit: SectionStructureKitDef) => boolean): ParkedWorkshopTiles | null {
@@ -315,7 +324,7 @@ export function attachWorkshopTiles(project: ProjectLike, tilesetId: string, par
     ? { ...kit, rows: kit.rows.map((row) => ({ tiles: row.tiles.map(re), ...(row.upperTiles ? { upperTiles: row.upperTiles.map(re) } : {}) })) }
     : { ...kit }));
   // 다시 붙이는 김에 옛 태그 킷을 설명서로 옮긴다(불러올 때마다 ensureBundledTilesets 가 지나가는 자리).
-  for (const kit of kits) migrateLegacyWorkshopKit(kit, tileset.tileSize);
+  for (const kit of kits) if (isWorkshopKit(kit)) migrateLegacyWorkshopKit(kit, tileset.tileSize);
   tileset.structureKits = [...(tileset.structureKits ?? []), ...kits];
   // 맵 칸: 떼면서 보관 번호로 비켜 둔 사본은 그 번호만 되돌린다(옛 번호 자리에 그사이 다른 칸이 옮겨 와 있을 수 있다). 아니면 예전처럼 옛 번호 → 새 번호.
   const reCell = parked.mapCellsParked ? (tile: number): number => unpark.get(tile) ?? tile : re;

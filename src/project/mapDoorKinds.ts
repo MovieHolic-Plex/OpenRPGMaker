@@ -120,10 +120,13 @@ const SLIDE = /미닫이|격자문|lattice|장지|shoji|후스마|fusuma|노렌|
 /** 여닫는 문짝이 없는 출구 — 통로·아치·성문 통로·계단·동굴·열린 그림. */
 const OPENING = /통로|passage|아치|arch|출입구 틈|입구|entrance|출구|exit|동굴|cave|계단|stair|사다리|ladder|구멍|hole|열린|열림|\bopen|포털|portal|문턱|threshold|창살|portcullis|걷어|성문|관문|gate(?!house)/iu;
 const DOUBLE = /대문|궁문|쌍문|양문|두 ?짝|double[- ]?door|큰 문/iu;
-const DOOR = /(?<![창주성관])문(?![양자서장제구화턱틀패루])|door/iu;
+/** 바닥 깔개·발깔개·매트는 태그에 «문 앞»·«doormat»이 들어 있어도 여닫는 문이 아니다 — 남쪽 출구 위 발깔개를 북향 여닫이문으로 오인하면 출구 밟기 발동이 막혀 방에 갇힌다. */
+const NON_DOOR_SURFACE = /발깔개|깔개|러그|카펫|양탄자|도어 ?매트|발 ?매트|현관 ?매트|\b(?:doormat|doorstep|rug|carpet)\b/iu;
+const DOOR = /(?<![창주성관])문(?![양자서장제구화턱틀패루]| ?앞)|door(?!mat|step|way|bell|knob)/iu;
 
 /** 이름표 하나의 문 종류(문이 아니면 null). 가게 정면(일체형 1층 정면 — 편의점·맨션 로비)은 유리 자동문. */
 export function classifyDoorLabel(label: string): Exclude<DoorKind, "kit"> | null {
+  if (NON_DOOR_SURFACE.test(label)) return null;
   if (STOREFRONT.test(label)) return "auto";
   if (AUTO.test(label)) return "auto";
   if (SHUTTER.test(label)) return "shutter";
@@ -139,10 +142,12 @@ function classifyCell(project: Project, map: GameMap, c: Cell): { kind: Exclude<
   // 통로 낱말 gate 에 걸려 「대문」(두 짝)이 문짝 없는 출구로 읽혔다(2026-10-30).
   const cells = labelsAt(project, map, c.x, c.y);
   for (const { label } of cells) {
+    if (NON_DOOR_SURFACE.test(label)) continue;
     const kind = classifyDoorLabel(label);
     if (kind) return { kind, label };
   }
   for (const { label, tags } of cells) {
+    if (NON_DOOR_SURFACE.test(label)) continue;
     const kind = classifyDoorLabel(tags);
     if (kind) return { kind, label: label || tags };
   }
@@ -287,7 +292,8 @@ export function inferMapDoor(project: Project, map: GameMap, at: Cell, opts: Inf
       while (x1 - x0 + 1 < 4 && same({ x: x1 + 1, y: bottom.y })) x1++;
       while (x1 - x0 + 1 < 4 && same({ x: x0 - 1, y: bottom.y })) x0--;
     }
-    const tall = inside(above) && !isPassable(project, map, above.x, above.y);
+    const aboveBottom = { x: bottom.x, y: bottom.y - 1 };
+    const tall = inside(aboveBottom) && !isPassable(project, map, aboveBottom.x, aboveBottom.y);
     rect = { x: x0, y: tall ? bottom.y - 1 : bottom.y, w: x1 - x0 + 1, h: tall ? 2 : 1 };
     how = `이름표 「${s || label}」${x1 > x0 ? ` 옆으로 ${x1 - x0 + 1}칸` : ""}`;
   }
@@ -322,6 +328,40 @@ export function removeMapDoorsOver(map: GameMap, rect: { x: number; y: number; w
   map.doors = (map.doors ?? []).filter((d) => !overlaps(d));
   if (map.doors.length === 0) delete map.doors;
   return before - (map.doors?.length ?? 0);
+}
+
+/** 맵을 (dx, dy)만큼 밀 때 map.doors 좌표도 함께 옮기고 맵 밖으로 완전히 나간 문 정의는 정리한다. */
+export function shiftMapDoors(map: GameMap, dx: number, dy: number): void {
+  if (!map.doors?.length) return;
+  const next: MapDoorDef[] = [];
+  for (const door of map.doors) {
+    const x = door.x + dx;
+    const y = door.y + dy;
+    const x0 = Math.max(0, x);
+    const y0 = Math.max(0, y);
+    const x1 = Math.min(map.width, x + door.w);
+    const y1 = Math.min(map.height, y + door.h);
+    if (x1 <= x0 || y1 <= y0) continue;
+    next.push({ ...door, x: x0, y: y0, w: x1 - x0, h: y1 - y0 });
+  }
+  if (next.length) map.doors = next;
+  else delete map.doors;
+}
+
+/** 맵 크기 변경 시 새 범위 밖으로 벗어난 map.doors 를 잘라내거나 제거한다. */
+export function clampMapDoorsToMapSize(map: GameMap, width: number, height: number): void {
+  if (!map.doors?.length) return;
+  const next: MapDoorDef[] = [];
+  for (const door of map.doors) {
+    const x0 = Math.max(0, door.x);
+    const y0 = Math.max(0, door.y);
+    const x1 = Math.min(width, door.x + door.w);
+    const y1 = Math.min(height, door.y + door.h);
+    if (x1 <= x0 || y1 <= y0) continue;
+    next.push({ ...door, x: x0, y: y0, w: x1 - x0, h: y1 - y0 });
+  }
+  if (next.length) map.doors = next;
+  else delete map.doors;
 }
 
 /**

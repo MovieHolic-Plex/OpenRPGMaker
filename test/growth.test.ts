@@ -292,6 +292,10 @@ describe("growthTypes", () => {
         if (record.iconResourceId?.startsWith('cc0-jetrel-')) delete record.iconResourceId;
         if (record.imageResourceId?.startsWith('cc0-jetrel-')) delete record.imageResourceId;
       }
+      // 기본 상태도 같은 번들 아이콘을 쓴다(stateIcons.ts) — 상태 아이콘이 성장 그림을 대신 실어 주지 않게 걷는다.
+      for (const record of project.database.states) {
+        if (record.iconResourceId?.startsWith('cc0-jetrel-')) delete record.iconResourceId;
+      }
       expect(JSON.stringify(project)).not.toContain('cc0-jetrel-');
       return project;
     }

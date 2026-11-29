@@ -1,4 +1,6 @@
 import { applyJournalLine } from "./journalCommands";
+import { executePluginCommand } from "./pluginCommand";
+import { getSessionPluginHost } from "@/player/plugins/pluginHost";
 import { normalizeLiftRide } from "@/project/eventCommands/liftRide";
 import { isParticlePreset, normalizeParticleDurationMs, normalizeParticleSizePercent, normalizeShakeDirection } from "@/project/eventCommands/cinematicStaging";
 import { playerChoiceText } from "@/project/choiceText";
@@ -551,6 +553,7 @@ function triggerEnding(
   }
 
   state.session.flags[`ending:${ending.id}`] = true;
+  getSessionPluginHost(state.session)?.dispatchHook("onEnding", { endingId: ending.id });
   const clear = { endingId: ending.id };
   const finalCommand: Command = { kind: "ending", title: ending.name, message: "", ...(ending.presentation ? { presentation: ending.presentation } : {}) };
   ENDING_CLEAR_COMMANDS.set(finalCommand, ending.id);
@@ -1321,6 +1324,8 @@ export function executeCommand(
     }
     case "script":
       return executeScriptCommand(state, frame, command, executeCommand);
+    case "pluginCommand":
+      return executePluginCommand(state, frame, command, executeCommand);
     default:
       console.warn("[interpreter] 알 수 없는 command kind, 이벤트 중단");
       return { kind: "done" };

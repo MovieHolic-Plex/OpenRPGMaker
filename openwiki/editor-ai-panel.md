@@ -201,7 +201,7 @@ B안 2단계. 드래그·팀·바로 깔기·이벤트·대화가 제각기 있�
 - **파일**: 모델 `panels/aiJobList.ts`(줄기 → `JobRow`), 화면 `panels/aiJobListView.ts`, 그 자리 동작 `panels/aiJobActions.ts`(`locateRow`·`stopRow`·`reviewButtons`), 번호 `editor/aiJobNumbers.ts`.
 - **번호 = 지도 상자 번호**: `aiJobNumbers.jobNumber(key)` 하나가 열쇠(`p:<presence id>` · `stamp:<주문 id>` · `event:<작업 id>`)마다 번호를 준다. 지도 위 영역 상자(`aiMapPresence` 의 `#N` 알약)·이벤트 핀·바로 깔기 주문 사각형·목록 행이 같은 번호·같은 색(`jobTone` = 번호에서 나옴, 4색 순환)을 쓴다. 살아 있는 열쇠가 하나도 없을 때만 1 부터 다시 센다.
 - **드래그 일 표시**: 드래그 AI 는 Pi 채팅 턴이라 `source: "chat"` 이다. `aiChatPanel.handleRegionHandoff` 가 `send()` 전에 `markDragOrigin` 으로 표시하고 `aiPresence` 가 `Presence.drag` 로 싣는다 → 행 종류 「드래그」.
-- **이벤트는 보이기만**: 이벤트 AI 작업함(`eventAiQueue`)은 행으로만 나온다(「열기」는 `openEventAiJob`). 우클릭 J/K 일괄 배치·별도 이벤트 패널·「적용 뒤 선택 유지」는 그대로.
+- **이벤트 내 AI 는 오른쪽 조수와 완전 분리(`eventAiStatus.ts`, `eventEditLine.ts`, `eventAiQueueView.ts`, `modal.ts`)**: 한 줄 고치기·경고 빠른 수리·⋯ 조수에게 맡기기·우클릭「AI로 여기에 이벤트」(`eventAiQueue`, 공용 큐 기본 `autoPlace: true`)는 오른쪽 조수 채팅/작업 목록에 뜨지 않고, 맵 위 이벤트(또는 생성 칸) 왼쪽 위와 열린 이벤트 편집기 헤더 왼쪽 위의 작은 숫자 아이콘(`.map-event-ai-badge`, `.event-editor-ai-badge`)으로만 표시된다. 서로 다른 이벤트는 같은 맵에서도 병렬 실행되고, 같은 이벤트의 연속 요청은 FIFO 로 차례대로 반영된다.
 
 ### 렉 방지 계약 (깨지 말 것)
 
@@ -1327,7 +1327,7 @@ import 하므로 베어 경로는 **다른 인스턴스**가 된다(실측: 게�
   `place_storage_chest`, `place_trap`, `place_battle_blocker`(troopId 는 `encounterTroops`=이 맵 조우 트룹만, 없는 id 는 이 맵 첫 트룹으로, 조우가 없으면 버림),
   `set_scene_mood`(날씨 none/rain/storm/snow/fog, applyMode map), `arrange_tall_grass`, `set_start_position`, `move_event`·`remove_event`(`occupied` 에 있는 id 만).
   `knownItemIds`·`itemPrices` 는 거르는 데만 쓰고 모델에게 보내지 않는다.
-- **맵 성격 (2026-09-27)**: `GameMap.mapRole`(town/dungeon/field/interior, 값·라벨은 `src/project/mapRole.ts`)을 맵 설정 → 기본 설정 「맵 성격」에서 고른다. 지정하면 `guessMapRole` 이 추정 없이 그 값을 쓴다(`explicit: true`, 이유 「맵 속성에서 지정」 — 조우가 있어도 이긴다). 「자동」은 필드를 지우고 추정 결과와 근거를 선택지에 보여 준다. 조수는 `set_map_properties {mapRole}`(`"auto"` 로 지움). 불러오기에서 모르는 값은 경고 후 버린다(프로젝트는 열린다). 런타임 동작은 바꾸지 않는다.
+- **맵 성격 (2026-09-27)**: `GameMap.mapRole`(town/dungeon/field/interior, 값·라벨은 `src/project/mapRole.ts`)을 맵 설정 → 기본 설정 「맵 성격」에서 고른다. 지정하면 `guessMapRole` 이 추정 없이 그 값을 쓴다(`explicit: true`, 이유 「맵 속성에서 지정」 — 조우가 있어도 이긴다). 「자동」은 필드를 지우고 추정 결과와 근거를 선택지에 보여 준다. 조수는 `set_map_properties {mapRole}`(`"auto"` 로 지움). 불러오기에서 모르는 값은 경고 후 버린다(프로젝트는 열린다). `world`(월드맵)만 런타임 걸음을 절반으로 한다(`worldMapPace.ts`). 나머지 값은 저작 보조 표지다.
 - **마을 (2026-09-27)**: `mapRole` 이 없으면 `guessMapRole`(`mapPlacementContext.ts`)이 신호로 추정한다 — 조우·필드 스폰이 있으면 던전/필드(이름이 「불타는 마을」이어도),
   없으면 레이아웃 종류(village/town/houses…) → 이름(마을·촌·시장·항구…) → 실내 설정/이름 → 상점·여관 수·주민 3명 이상·safeZones 순. 근거는 `role.reason` 에 남는다.
   마을·실내면: 상자 범위는 이 맵 기존 상자 → 이 맵 상점 물가 → **이웃 맵 기준의 1/4** → 프로젝트 기준의 절반(마을 상자에 던전급 금액 방지), 보상 후보에서 이웃 던전 드롭 제외,

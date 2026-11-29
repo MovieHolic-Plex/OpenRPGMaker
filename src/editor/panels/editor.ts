@@ -52,6 +52,7 @@ import { runStartupAiHealthCheck } from "@/editor/panels/aiStartupHealth";
 import { showConfirm } from "@/editor/ui/modal";
 import { renderCanvasToolbar } from "@/editor/panels/editorZoomToolbar";
 import { ensureReliefSidePanel, mountReliefToolbar } from "@/editor/panels/reliefToolbar";
+import { mountWfcRegionPrompt } from "@/editor/panels/wfcPrompt";
 import {
   closeTestPlayModal,
   openRandomTroopBattleTestModal,
@@ -147,6 +148,7 @@ let mapTreeResizer: HTMLElement | null = null;
 let phaserHost: HTMLElement | null = null;
 let canvasToolbarRoot: HTMLElement | null = null;
 let disposeReliefToolbar: (() => void) | null = null;
+let disposeWfcPrompt: (() => void) | null = null;
 let disposeFloatingMinimapHud: (() => void) | null = null;
 let disposeEditorMoodPreview: (() => void) | null = null;
 let disposeCanvasBottomDock: (() => void) | null = null;
@@ -316,6 +318,8 @@ export function renderEditor(main: HTMLElement): void {
   // 「지형」 막대·지형지물 팝업 — 지형 도구일 때만 보인다(reliefToolbar.ts).
   disposeReliefToolbar?.();
   disposeReliefToolbar = mountReliefToolbar(canvasArea);
+  disposeWfcPrompt?.();
+  disposeWfcPrompt = mountWfcRegionPrompt(canvasArea);
   disposeFloatingMinimapHud?.();
   disposeFloatingMinimapHud = mountFloatingMinimapHud(canvasArea);
   disposeEditorMoodPreview?.();
@@ -635,6 +639,8 @@ export function teardownEditor(): void {
   window.removeEventListener(OPEN_AUTHORING_JOURNEY_EVENT, onOpenAuthoringJourney);
   disposeReliefToolbar?.();
   disposeReliefToolbar = null;
+  disposeWfcPrompt?.();
+  disposeWfcPrompt = null;
   disposeFloatingMinimapHud?.();
   disposeFloatingMinimapHud = null;
   disposeEditorMoodPreview?.();

@@ -13,6 +13,7 @@ import { isDesktopBgmOnDemand } from "./bgmOnDemand";
 import { BGM_CATALOG, bgmTrackLabel } from "./bgmCatalog";
 import { CC0_AUDIO_ASSETS } from "./cc0AudioAssets";
 import { OPRN_BGM_ASSETS } from "./oprnBgmAssets";
+import { WORLDMAP_BGM_ASSETS } from "./worldmapBgmAssets";
 import { EASYRPG_MUSIC_ASSETS, EASYRPG_SOUND_ASSETS } from "./easyrpgRtp";
 import { builtinGeneratedResourceIds } from "./generatedAssetResourceResolver";
 import { GENERATED_ASSET_PLAN } from "./oprnGeneratedAssetPlan";
@@ -139,6 +140,15 @@ export function listAudioResources(
     add(asset.id, asset.name, {
       tags: ["oprn-bgm", "ai-generated", kind],
       description: `${asset.name} — ${asset.brief} (${asset.sourceName})`,
+      descriptionSource: "metadata-derived",
+    });
+  }
+
+  for (const asset of WORLDMAP_BGM_ASSETS) {
+    if (asset.kind !== kind) continue;
+    add(asset.id, asset.name, {
+      tags: ["oprn-bgm", "월드맵", asset.mood, "루프", kind],
+      description: `${asset.name} — ${asset.mood}. ${asset.brief}`,
       descriptionSource: "metadata-derived",
     });
   }

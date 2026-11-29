@@ -1,0 +1,1447 @@
+{
+ "schema": "oprn-object-gate-owner-waiver/1",
+ "id": "owner-ogv2-fallen-p0-2026-11-29",
+ "owner": "P0 만 object gen v2 로 고쳐봐 carbon 써서",
+ "decidedAt": "2026-11-29",
+ "recordedBy": "Antigravity (gemini-4-neon + gemini-4-carbon medium) — 사용자 대화 직접 지시 (2026-11-29)",
+ "contexts": [
+  "bundle",
+  "shared"
+ ],
+ "note": "폴른 스타(chrono-bell) atlas_biome_interior P0 최우선 실내 가구 36종 object-gen-v2 리메이크 (3/4 관문 미통과 — 오너 면제)",
+ "items": [
+  {
+   "pixelSha256": "154f1944d1c44ee964db27cdfedcd9826ca8707508f8ad1ec3561254545becfe",
+   "kind": "container",
+   "label": "atlas_biome_interior/hand-interior:barrel",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "c90d599b32502de8"
+    ],
+    "24": [
+     "103ec563a8bbd328",
+     "32a41fbbb070657f",
+     "372200a7f2419a18",
+     "439d4099558a8ec8",
+     "91b65ffc3c2d1681",
+     "9dbe5c0000236031"
+    ],
+    "32": [
+     "183b3d0bf9405d2c",
+     "33d038dbc6636f96",
+     "6a3938db77bc02a9",
+     "90e49c321fda3dcc",
+     "9174f4beadd92ec1",
+     "fb2ea7e3ee94b0fb"
+    ],
+    "48": [
+     "0af624f36f104392",
+     "39200c3a8475f8a6",
+     "50c4909df05b10cb",
+     "7c795a1b8554d863",
+     "94ca9654f8d83cc7",
+     "a7d25d83f144bf90"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8e9cb12ee1164858f3ea75c318eb845f667334c5a4f3d3e786198d24bbd2c5f3",
+   "kind": "container",
+   "label": "atlas_biome_interior/hand-interior:quench barrel",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "a0aec721381051c3"
+    ],
+    "24": [
+     "0233843fc63928d3",
+     "233ef410a1197639",
+     "41d6b6b0348c595a",
+     "b0c28de182d873b8",
+     "d9ab93e2a7e2ac8d",
+     "effec7fc119542a7"
+    ],
+    "32": [
+     "5c0e76b5a56a81f9",
+     "79b480f555c887ed",
+     "9cd901d58581346c",
+     "aaee0c7d7f6215d3",
+     "c904e5088ad1545f",
+     "e3405a4353a74bfa"
+    ],
+    "48": [
+     "163d71c17ad517a0",
+     "55a4d713069db2d5",
+     "5ae7b779c5bd6884",
+     "c763cbd332c32b13",
+     "f3cb2e31ee9b5d0d",
+     "f8f1d924228e45ce"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "aef1280460795438c5de9b15193022364f96d41ca95009be4c41a3a81e99647f",
+   "kind": "container",
+   "label": "atlas_biome_interior/hand-interior:crate",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "82379651b81e8003"
+    ],
+    "24": [
+     "56bde8bfd1d45bc0",
+     "5eebe173d07b06a7",
+     "64637dbdbebebc7e",
+     "7d384ed5d163ba6a",
+     "90221e6660771e1b",
+     "94bbc82b7164660f"
+    ],
+    "32": [
+     "362dd32d5b40baa0",
+     "3b3368c833749292",
+     "3ec6bd64f8bebbf0",
+     "6c163515745bbfb5",
+     "921d22b3375e38a6",
+     "fc536f15f08f75fa"
+    ],
+    "48": [
+     "05e289da18780407",
+     "5ef5e1c66236c518",
+     "5fdf3c30ff58d185",
+     "6c874c6ec26ee0c1",
+     "8d21945b4569f741",
+     "d82ae72b923285ed"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "58a625310aa6efc724cfca707e57b57b4a0978a6e9e445a4220b516dddd842ee",
+   "kind": "container",
+   "label": "atlas_biome_interior/hand-interior:chest",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "dde53ad1e24ef52c"
+    ],
+    "24": [
+     "1d03beeafc694809",
+     "5b209c01cfab4549",
+     "bc51624f4c34a5e0",
+     "c3d399c76945689c",
+     "c698fbcc14ba6579",
+     "f7611bd01c3b6c60"
+    ],
+    "32": [
+     "53bab994349d2f5a",
+     "55b7227c92e453b7",
+     "96892ac331ed9f1a",
+     "af86c879eb7b21f3",
+     "b21f5dfa7970da29",
+     "c9d485c0107ac47e"
+    ],
+    "48": [
+     "49c84edef3fb7b29",
+     "5102e1a3f47f0a6b",
+     "64b41216719cc95e",
+     "8526b0c2d31ac086",
+     "88a43cebf9fdad48",
+     "cb67f0ec29636f27"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8a54606982603c293921f1937c90170bd6a17d01540e96ef6af16210ee0b730e",
+   "kind": "tall_furniture",
+   "label": "atlas_biome_interior/hand-interior:cupboard",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "4040fe470b97e531",
+     "4f18b3bec54c78e9"
+    ],
+    "24": [
+     "04b4126275663f9e",
+     "47a421eb56d7fad0",
+     "5866b42d1962e751",
+     "5cafd0e4817d31a9",
+     "60846f67f1d9645b",
+     "620a09d0f89d488c",
+     "6c5d851706ee9922",
+     "95dbb7553dbe0b06",
+     "a0a8b3515c45b65f",
+     "a9733bd0ee0c6b5a",
+     "fd4a3bc51a93fd53",
+     "fdf564c3ec8356da"
+    ],
+    "32": [
+     "a25b5c904e5e8df8",
+     "e7574454d54e31df",
+     "fa5ff98cca0a6732"
+    ],
+    "48": [
+     "1b751da8da55b381",
+     "23628c9037553f6f",
+     "383b3da8a5e1df9f",
+     "72cee06b0af81f71",
+     "892d7d7dbfe3981d",
+     "da28e718e08dcae9"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "908b9e596ec5c3e9a88d6d0e960479b8fee2bfb798c66873803ad9c39a34f5aa",
+   "kind": "tall_furniture",
+   "label": "atlas_biome_interior/hand-interior:apothecary drawers",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1fbf27c415eee291",
+     "c7ec0bfbc3e79c27"
+    ],
+    "24": [
+     "0f64b10668702d24",
+     "14c90f03adbf6660",
+     "346732c6c99c6a6b",
+     "34b3f7615f6d08bb",
+     "48fd5493ae408ec0",
+     "55a8d8db78356119",
+     "869025fe2b821188",
+     "8f22c067b85db246",
+     "b2370e58a0908952",
+     "b618cb7128ad33f2",
+     "d88d8388f71bc0b9",
+     "dd8e1f0d493bdc67"
+    ],
+    "32": [
+     "964c567029e1d53e",
+     "c2c254ceb27832ef",
+     "d745aa960017e496"
+    ],
+    "48": [
+     "24d16328c8f307d2",
+     "485f77ed6be8f571",
+     "537735ceed51ec28",
+     "7d64589a597ae511",
+     "aa97a81259380734",
+     "af7d07838daf594c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b1ec6bf4a01de164af6f7801f14782255227a486af9b47a06330826c18e1a1fb",
+   "kind": "low_furniture",
+   "label": "atlas_biome_interior/hand-interior:stool",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "e20d32a4a3a7a874"
+    ],
+    "24": [
+     "0bb67630adfbda47",
+     "6ae125c3bbba2807",
+     "8afb0ddbd4d2e0fb",
+     "938a3fb50a466aed",
+     "a3b01851c269342e",
+     "b02a0e410078bf1b"
+    ],
+    "32": [
+     "14f3c0b40bb2f3c0",
+     "739d5f3030e76c96",
+     "89dc82a96d9c391e",
+     "c03261a7063ed8e8",
+     "e67bd841b445e288",
+     "f1abdf0b79555414"
+    ],
+    "48": [
+     "5e0a8478c93ddec2",
+     "b59bde6357a2810c",
+     "bcb9873321ed738d",
+     "e62bea6a57478c37",
+     "ed6241a56ad5431a",
+     "f4528fcae67e6da8"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e9367c3ee0c7a797a6d23a5cad77ae2931a019af2809eb370a6028f0db9bfc97",
+   "kind": "low_furniture",
+   "label": "atlas_biome_interior/hand-interior:chair N",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "2d567ceea70d3157"
+    ],
+    "24": [
+     "099436eaa5ceb9c8",
+     "3a4df3d821757500",
+     "3e9f691899893a7d",
+     "8ab2fde6a099e66b",
+     "91685a5dde71e714",
+     "acd5f35439cd55a9"
+    ],
+    "32": [
+     "500d5c8f9dd35195",
+     "6ea0d6388f546503",
+     "6eb014d89e66995e",
+     "719daa1702d16f6e",
+     "8edf081c9efe9348",
+     "d196348860ab0679"
+    ],
+    "48": [
+     "065a7e7fa717bd72",
+     "253af7e76bde69d0",
+     "6cc88f4401c4da17",
+     "80d37168a1576659",
+     "8958c66cc60c4706",
+     "e5e2796dcaf69dae"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "dc4b3e758efc00ca22f673bfceaddeee26f4f244166eba2e74fd6d11bc1f16d1",
+   "kind": "low_furniture",
+   "label": "atlas_biome_interior/hand-interior:chair S",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "54db84c0082f746c"
+    ],
+    "24": [
+     "0aada90237135b75",
+     "144d9d472b3cf806",
+     "27b91d3331f93f1b",
+     "b017a5b31250ab67",
+     "d35f384b8d389407",
+     "f874f30babb2832f"
+    ],
+    "32": [
+     "2f7273458ae5f169",
+     "44a1a8c51bd93aae",
+     "7b4723715f2eaf53",
+     "7bc1299040ac0063",
+     "ba86c7d71bfa79c6",
+     "bebc8089a596a262"
+    ],
+    "48": [
+     "009cd4914c68e5a5",
+     "0ef8a68627f1ed1b",
+     "1e1b3c25f4cbc9f9",
+     "201724599011625d",
+     "49ee4a182dcc81c4",
+     "a8ae20b839627fab"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "06605a04649d3ad5236e94c8097ce257a2891187149090e10e435ef28bad0a16",
+   "kind": "low_furniture",
+   "label": "atlas_biome_interior/hand-interior:chair W",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "320a668f60510dbd"
+    ],
+    "24": [
+     "040d1ee3abe83369",
+     "70c6589b9f947424",
+     "93951b6f37f20a77",
+     "a534cb99e5106393",
+     "c7a19637010a27c2",
+     "dffcdb453ad5f3c4"
+    ],
+    "32": [
+     "232826ab4b7acc43",
+     "3ddc5391a8fe2ea2",
+     "7e76a27976d21c48",
+     "9b6b92722a9b1389",
+     "f0473417bc761c7e",
+     "fc60d5ce3cd6b31c"
+    ],
+    "48": [
+     "1c9f074848d7c846",
+     "75426b15f26e6ac3",
+     "8ba4da9b4ad4ffdf",
+     "d7ffeda9966490a4",
+     "d8b65482e028f9f3",
+     "efe69a49f7e26041"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "719a943ba78805de53649d9927ab1c509cc784836c9d7fd1ec5d76f88568bf24",
+   "kind": "low_furniture",
+   "label": "atlas_biome_interior/hand-interior:chair E",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "b8f16a2289e4127e"
+    ],
+    "24": [
+     "02e78a6c84ce5c84",
+     "7076dbe72d03506f",
+     "994d78d8b0995bbf",
+     "c95c792f66e8c0ea",
+     "d67d861db40d4b01",
+     "d99f3a97d228e87b"
+    ],
+    "32": [
+     "0466f690658e2b4e",
+     "0c523411080831ba",
+     "3c7a322c8678c2ce",
+     "aa2e59600ebaf9cf",
+     "b6d85fe55aaf9ce2",
+     "f380e40dbe1d7452"
+    ],
+    "48": [
+     "18d27088eca0dda1",
+     "76a06c257cd0904e",
+     "77276f1c2c00227f",
+     "a5667bcadf8d6baf",
+     "b3568f3a55eea52e",
+     "e5ac080d532b3cf6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "00d17c21f45c85927a20e23c4e6baed89521a136f466f5112324d6e301005d55",
+   "kind": "low_furniture",
+   "label": "atlas_biome_interior/hand-interior:armchair",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "ae2f02c66e52f091"
+    ],
+    "24": [
+     "3bb18118b5453297",
+     "5b8cf287c8ab40b1",
+     "7a478dd6da351d53",
+     "bd8a42332d189e94",
+     "cc3a0ecc9045f771",
+     "e0aa2c7790c215ce"
+    ],
+    "32": [
+     "44e686a7f1c79cb5",
+     "935117296cabcde7",
+     "98eea59a3362d985",
+     "d73cf082558bc555",
+     "e21aa237872c9b49",
+     "f75e20fb07d97233"
+    ],
+    "48": [
+     "738c839c0780561d",
+     "97300a177a76caa6",
+     "98582a04f3d5dd51",
+     "c651075434a6a69f",
+     "f047849b97191867",
+     "f63f1d3eca171a1b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e8c961ed1741b0843194ad4d31c1272f0026b0f7f2b3aff6a4bdd5a2dc193500",
+   "kind": "low_furniture",
+   "label": "atlas_biome_interior/hand-interior:bench 2",
+   "width": 32,
+   "height": 16,
+   "cells": {
+    "16": [
+     "0d8c34eff9aa2cf1",
+     "7e11df417ce4cf8b"
+    ],
+    "24": [
+     "180cb0c0b5587d2c",
+     "4e384adf92b20ac1",
+     "56010489324fcd4f",
+     "666e07483fe29f0c",
+     "74332bc959248408",
+     "7884af999c9d4de1",
+     "819801ed35063ae4",
+     "942e16afd486aceb",
+     "9c0291aa561e54bd",
+     "ae7cd4cb9e0c585d",
+     "cdcbb1bb858a9e8f",
+     "d37ce7829242a05c"
+    ],
+    "32": [
+     "6d82a0e32e15f3cc",
+     "c83affb822550bbc"
+    ],
+    "48": [
+     "0979a1cce3fdda64",
+     "8d11c29414ccd863",
+     "c33b7326de5eb2ab",
+     "edcc874d82ac216f",
+     "f56c92f5a9ad72b8",
+     "f5e398a1e0d78941"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "592e0d5b2d7c066b93e8f596c84258ac682ad811188342de93a5016a3a5a2b35",
+   "kind": "low_furniture",
+   "label": "atlas_biome_interior/hand-interior:bench 3",
+   "width": 48,
+   "height": 16,
+   "cells": {
+    "16": [
+     "106e6b3fb55799f5",
+     "593ee19121b8f174",
+     "ebc80d55dc0f0ca3"
+    ],
+    "24": [
+     "18402216949a2190",
+     "370b69f93aa88376",
+     "3da607944675718c",
+     "574114f5bbc146a5"
+    ],
+    "32": [
+     "14d0e23f76a82a8a",
+     "2265df998a5f069c",
+     "64c2a7cd57ffa59f",
+     "75377f70a5267ce7",
+     "83d6ec31e6e1d863",
+     "849ba363b60217df",
+     "8b3b0e32c3481d5a",
+     "a44154851bbd82e8",
+     "b356f20679919fb7",
+     "b41040e3073be8a6",
+     "b48ce936e6b2dae7",
+     "fae232caa3daa13f"
+    ],
+    "48": [
+     "3d081e901e57c91a",
+     "deef2e52f210dc65"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "837a8dd5ff1b3ac40cf7dc6cc286724eb010995b03b8f55742c0c1f42b42c0f3",
+   "kind": "low_furniture",
+   "label": "atlas_biome_interior/hand-interior:sofa",
+   "width": 32,
+   "height": 16,
+   "cells": {
+    "16": [
+     "88d2fe31ea0a1f4e",
+     "9931a0f8e45194f7"
+    ],
+    "24": [
+     "17ce85f98239b31e",
+     "305cf4db7ae6fa74",
+     "3bc1c15f950c700a",
+     "3dc7d2196785b11e",
+     "495420a0e8915046",
+     "6995e268e54f958c",
+     "6d6c89968f397875",
+     "8d47e82da4658528",
+     "a02cfe5467336854",
+     "c66503378f82d4f7",
+     "da90236c72f5a6ab",
+     "ddee4deea3c0e09c"
+    ],
+    "32": [
+     "c63ebdcc07da8764",
+     "edbb5bddf0bebf4e"
+    ],
+    "48": [
+     "10019e91e738a61f",
+     "3969da37983ae10d",
+     "5dcb00dc367ddedc",
+     "940080eb5bdc3600",
+     "a677fc1f3ca3685a",
+     "b7117b91d43819ba"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f9b8a704fc012112dea270373a33cf8d8a5d6bdfb1560246a8123da9d953f329",
+   "kind": "low_furniture",
+   "label": "atlas_biome_interior/hand-interior:child bed",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "4fbccfa38a29d70d",
+     "e0ac8127119b42a3"
+    ],
+    "24": [
+     "001cdd0c95e93025",
+     "230be7128a800ac5",
+     "27c24a397d9fb168",
+     "3639a2a1ae4ec3cd",
+     "36b9d4c852bf3fb8",
+     "416bd8787f607b55",
+     "44f5afbf514428e4",
+     "4a7f4bed3b702315",
+     "8defe3bfe734a50b",
+     "a5da9283d2397a60",
+     "b57d2bf8cda69d58",
+     "cfe9125fd41d68e2"
+    ],
+    "32": [
+     "33e276018e00a14c",
+     "7511d05f26a895ee",
+     "aa89065cae48fd32"
+    ],
+    "48": [
+     "52a9b2a9ebe4a467",
+     "565d135ae231bbec",
+     "930d36cd9098ae6e",
+     "af006b469a932176",
+     "b12872e381c9787b",
+     "db98417a335857e7"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d6fee9ed53592a3c00dfd207078202793c36316c5b4fd38c8f2b67e00479f2bd",
+   "kind": "low_furniture",
+   "label": "atlas_biome_interior/hand-interior:bed blue",
+   "width": 16,
+   "height": 48,
+   "cells": {
+    "16": [
+     "31f134800a1e549f",
+     "508c2f8cb6cab9c1",
+     "fbccee3cdb6e46d0"
+    ],
+    "24": [
+     "313a54e3b80f142b",
+     "561c17a12bf1b245",
+     "6100b2eddab85d46",
+     "c00e1a9a071150b8",
+     "d4c97a04db813913",
+     "f70276c908e1a049"
+    ],
+    "32": [
+     "0b4d571dd71f346b",
+     "2a882723a0f8bb73",
+     "52fbbfe3bf9d382e",
+     "5410c6cca561a245",
+     "6f6bde536af9a001",
+     "74c8c537a5eefc9a",
+     "825d1900f6d88b24",
+     "8c1bfa73e2257fca",
+     "a2740de548b65140",
+     "ce2ece4d319ac674",
+     "d8e3a1670e14f0e1",
+     "dba46d8f484dd534"
+    ],
+    "48": [
+     "31efdaa60284c71e",
+     "ccc19b82b0155cd4",
+     "f65b608e5842b821"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d94c93a538e4b5916ec58f206d1796d604ec8a2a7c48102d88b7a1b30553adee",
+   "kind": "low_furniture",
+   "label": "atlas_biome_interior/hand-interior:bed green",
+   "width": 16,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0d68b53f92ab6270",
+     "77334675412ad354",
+     "fbccee3cdb6e46d0"
+    ],
+    "24": [
+     "00f1417ccb71bc8b",
+     "2cc7ce2b0676616d",
+     "bf87e824f298017d",
+     "c67164839b5f2456",
+     "eca3904e1e8de269",
+     "ef9720e7a8331a75"
+    ],
+    "32": [
+     "0c6122eb8e3647fd",
+     "2db762670f3ebb46",
+     "3157d832a2297262",
+     "734ad294ab3b8294",
+     "79b747405fba1ae8",
+     "7eb519962ea6d394",
+     "825d1900f6d88b24",
+     "82e02606b86238a3",
+     "92a92bafb2eacd80",
+     "bd8e9e62cff21ec4",
+     "ce2ece4d319ac674",
+     "d8e3a1670e14f0e1"
+    ],
+    "48": [
+     "78bf4fc222092fe7",
+     "813bd3a84452dda6",
+     "e6785fc06592a350"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "616d628c9eceb04b00353cd4fb58463f062ff1f5fdacad5a60ac35a697374b13",
+   "kind": "low_furniture",
+   "label": "atlas_biome_interior/hand-interior:bed red",
+   "width": 16,
+   "height": 48,
+   "cells": {
+    "16": [
+     "58e54af4002913ac",
+     "9c32ce1007bc084c",
+     "fbccee3cdb6e46d0"
+    ],
+    "24": [
+     "1ed66048907bb95c",
+     "4f3daa102de12481",
+     "6100b2eddab85d46",
+     "9a1a7b7dc684a0cb",
+     "c00e1a9a071150b8",
+     "d4c97a04db813913"
+    ],
+    "32": [
+     "318b00dedb934acd",
+     "5be888de6646d43d",
+     "729f13ff620d221d",
+     "731dc2f6de74acdc",
+     "81b05cc73666f4be",
+     "825d1900f6d88b24",
+     "8b41a5f3ff2b28a4",
+     "8effcccaa7b2cf08",
+     "8fc74b69677743f8",
+     "ce2ece4d319ac674",
+     "d8e3a1670e14f0e1",
+     "e3a92a0e46e24f29"
+    ],
+    "48": [
+     "0bfd6d0331f7b913",
+     "4c5df81760409f25",
+     "4e30cb20a74d1e6b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c552d0fffcc1edb3fc9a6a2c14f6ee24ce2c7406cae200a7f0dacbf207ef7580",
+   "kind": "tall_furniture",
+   "label": "atlas_biome_interior/hand-interior:bunk bed",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "2e0118f2ddc589e9",
+     "300fc7824a585d8a",
+     "3b008b67a0bdccf2",
+     "66cc774886d43c55",
+     "e26c23e535591f5f",
+     "fb88a335814a7c30"
+    ],
+    "24": [
+     "29899954d44ef00e",
+     "31fc03be2f017dfc",
+     "3581c80519bdddcd",
+     "3fdee17c965bb3e5",
+     "44b3eb926777b3e9",
+     "4b320fdc896c1774",
+     "515465908243829d",
+     "62d270a5ce89a598",
+     "7134b821aadbe51a",
+     "a0c9c91e7313456b",
+     "bb194eccd7d675a0",
+     "c7c9c8bf2411de39"
+    ],
+    "32": [
+     "68e7e8354973472b",
+     "a58360ff0b79c62f",
+     "bbdf87e9ac80f827",
+     "d5d18898d9dd2d71"
+    ],
+    "48": [
+     "33f46e4a5602f41b",
+     "ce4e58facfa3c075",
+     "e2ec24d27635df15"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d7b48f99d9de2f3808af832d443ce714a3688a20307fa66f646b88bb617abd74",
+   "kind": "tall_furniture",
+   "label": "atlas_biome_interior/hand-interior:bookshelf 3w",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "002f94c3bfa3b9f2",
+     "2596093e9c1a1414",
+     "373ce64e3651d1c5",
+     "5fb1df5e1d96eeb7",
+     "795fdbcc1712356e",
+     "8aee2fa5302e2c39",
+     "acf3666e11978b60",
+     "be5580b20da2f52c",
+     "e192cceb20c6fe5b"
+    ],
+    "24": [
+     "27ba1315957d0f33",
+     "30944dabe887c0a2",
+     "db9d7b73f357f8e0",
+     "e2b3c937e6b7c36a"
+    ],
+    "32": [
+     "0ff3386f19474237",
+     "1161e74fcfcfc103",
+     "195d42c529f296ae",
+     "1f134ed0d7893466",
+     "22fd9b4dbcf71363",
+     "25bd72ed520111de",
+     "3675c6f353b66a3a",
+     "423c9ff6b6e2dada",
+     "4f51669cfaa4ae49",
+     "6babdaab72bad28f",
+     "707f6610c85c2f6b",
+     "73fc6b8e12ecc25c",
+     "7b5e6f025a516662",
+     "97ecc85e2fef98d8",
+     "a0dd56be05ad3021",
+     "c4d15839aacf2400",
+     "d381c43c13b6923c",
+     "d5c1d3139bf873f1",
+     "d659833ece12b41b",
+     "d91f119f296f3a38",
+     "ebec632c48afcb32",
+     "ef329a41d30ae070",
+     "f693587e54fd78c0",
+     "f742286c16afcc8c"
+    ],
+    "48": [
+     "3d6abd27fbcbbd54"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "03699d43c235a85eef1ec60b32a5c86ac5e75854f288d37eb0d62c14348841d2",
+   "kind": "tall_furniture",
+   "label": "atlas_biome_interior/hand-interior:wardrobe",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "7b95a367cfef4e23",
+     "b7fa10f77efc7af2"
+    ],
+    "24": [
+     "1def51bbc83c9f91",
+     "2b88dce1942b5e93",
+     "3a9f3d97b622a650",
+     "3e9c4725139e070f",
+     "3f0476b1799db9d1",
+     "51fd20b40ae4ee03",
+     "70dfc10705c40091",
+     "941d12ecd2e82811",
+     "996c8743e56fd300",
+     "a3d4c3d4fd07a2bc",
+     "b9dbc9685b46dac6",
+     "c04ca4aad64dbe5f"
+    ],
+    "32": [
+     "256e946f835726d2",
+     "34f86e9c17285954",
+     "bd766326e286a8e5"
+    ],
+    "48": [
+     "391dc94015a4486f",
+     "44605a371cda5571",
+     "6aa384ece31ddb21",
+     "bc4f9e7eb39d2039",
+     "eb0ecefa608178f6",
+     "fee3322e880f958e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "3ab634fd23d18a8c1e714d71c56b9eecd754098a105e5a6d504b274893a3bc39",
+   "kind": "low_furniture",
+   "label": "atlas_biome_interior/hand-interior:dresser",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "6cfa0ec946782e83",
+     "81b7f798d3b35f5f",
+     "85dd4dd7c9a3e158",
+     "f7582f74c91a9bef"
+    ],
+    "24": [
+     "061a4d474511bb97",
+     "0a0f41f9ef020b5c",
+     "0bb68cf111d6baaa",
+     "21625cafda9d126d",
+     "23aa87dc7c914267",
+     "2a0e1e834cc6442d",
+     "36450f377ca4084e",
+     "46dec50bed3516e0",
+     "543f9b0651073194",
+     "55aabf6fa679bf93",
+     "9f44beebf051e4c2",
+     "acf22e5cbebc4faf",
+     "b57befdc421b43bb",
+     "bb0afe36db15725c",
+     "bb383329d412aeb6",
+     "bfd581eba38c6b23",
+     "c6181d13e36dc75c",
+     "cc2a96bb5142f8b1",
+     "d74580f77f7a5449",
+     "e667d7db36cabcff",
+     "e7616f088dd939dc",
+     "f89e8f0583bc3c08",
+     "fd5126ca4e930a2f",
+     "fd891dfb35e3bcdf"
+    ],
+    "32": [
+     "3bdb3796ec74650d"
+    ],
+    "48": [
+     "0311b824e1cbeb6f",
+     "2386e74bd7e78ee7",
+     "69ba89f92f3eafd2",
+     "9fa3b2820d6257a2",
+     "b8a3f10a781a0ec6",
+     "c560ee1736ee2db9"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ba8d4f0ef959bc8b8c2a26a913ebf349d7221a7f9832efbfa28dac19672ee849",
+   "kind": "tall_furniture",
+   "label": "atlas_biome_interior/hand-interior:clock",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "367ec0b5d335f088",
+     "6b9f63b6fc8a6009"
+    ],
+    "24": [
+     "2712e9ecbf31bc81",
+     "28e73646234abea6",
+     "2e867262e6add3b2",
+     "3159f455a2f76c73",
+     "35be982932375642",
+     "50c0b2a2f131a63c",
+     "51c47363040cef14",
+     "6ba96d657e9cecc4",
+     "730106d6419b0f3a",
+     "b5431efa6bf7921f",
+     "c00ff5e64506d052",
+     "fb69b5d563f13876"
+    ],
+    "32": [
+     "0416c30c60fc0c44",
+     "07f83e267692380d",
+     "11412aa319647f16"
+    ],
+    "48": [
+     "17ec4d32001a8452",
+     "6e11742c728bc3ec",
+     "78f06d1627a2a1f4",
+     "935165766c2c7c6f",
+     "a64400b49d144e6b",
+     "a739e4a280cc0eac"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "cdb9a50b0ef1b03f24b94af7f58eaa1e853b83a2db5636f1b585d822c4441d4c",
+   "kind": "tall_furniture",
+   "label": "atlas_biome_interior/hand-interior:lectern",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "824a4056dc9c3f78",
+     "f19a481f8cb479a4"
+    ],
+    "24": [
+     "00636ba2269778f7",
+     "2095ea6775e07a8e",
+     "215a49aafa4b74bb",
+     "29515716b08330b3",
+     "5f79682637147d3b",
+     "74333771cf4d1c21",
+     "7a98453bf2eb5faf",
+     "b7aaa63179a5f137",
+     "f312b70b00b4ec9b"
+    ],
+    "32": [
+     "483ed0bcce5da70b",
+     "82ba0330a01ff66b",
+     "887cda149e7891ea"
+    ],
+    "48": [
+     "19ee521cf0cd7694",
+     "24323ca980d745b5",
+     "319d7c03496d6159",
+     "3a2f54c6e2f8d083",
+     "7bd02b013a247c7f",
+     "9b2f6d85e30bdf95"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "542fea74ee16eb1e2c363a09a96bb4815830df40f16275f0211b1db6592b1c13",
+   "kind": "low_furniture",
+   "label": "atlas_biome_interior/hand-interior:counter 3x1",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "3407a05bc04cb833",
+     "4bb6a4220785ebfc",
+     "957d71b13ab211ec",
+     "a17e77778972aeed",
+     "bec155d0e1e6161e",
+     "e6d223faf7a3d30e"
+    ],
+    "24": [
+     "59085d78c5d0b2fe",
+     "5f3e1b501634d709",
+     "7cd92fdd15621a09",
+     "89e5e592bf0b58f1",
+     "969a5072d4701e80",
+     "be4a544e7339765a"
+    ],
+    "32": [
+     "1932604fa42d0abd",
+     "5f1b0793d48467fb",
+     "7098d54517daf2c4",
+     "717a70a5d77a0411",
+     "a6835e45e5f35461",
+     "f2eec806450ba7bc"
+    ],
+    "48": [
+     "1fc5b0f5a43a202a",
+     "68a7907cd1215e80"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "485ef5b1a872f4ed5a44290ddbcf3450cea4d542713e23485ef631b814020b71",
+   "kind": "low_furniture",
+   "label": "atlas_biome_interior/hand-interior:counter 4x1",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "3407a05bc04cb833",
+     "4bb6a4220785ebfc",
+     "5e466efb42cb4b59",
+     "66f8e4a3940c0ede",
+     "bec155d0e1e6161e",
+     "e6bc6446cedcbf96",
+     "e6d223faf7a3d30e",
+     "f243487e529752c5"
+    ],
+    "24": [
+     "05cad4910ecbe122",
+     "1b24685fa11d4279",
+     "1c428d69200a407c",
+     "216b70261d9785a9",
+     "265150c9c38faf3c",
+     "2e05f1fc5783ea30",
+     "3a28456e311820a9",
+     "3b75617c29286615",
+     "454bbfd2c36a86d8",
+     "469cae10071fde4b",
+     "483b695e2411dabb",
+     "4eb245ac8a2e75ed",
+     "59085d78c5d0b2fe",
+     "625e18dff96b0c7e",
+     "7cd92fdd15621a09",
+     "86198b35666ff5ac",
+     "8f74cfcb409e77e2",
+     "92001af12df9a274",
+     "928e3698ad6e8b44",
+     "969a5072d4701e80",
+     "9bcbb35e0bfdfd44",
+     "abaf499ddd926cb6",
+     "b3451252fdab247d",
+     "be4a544e7339765a",
+     "c2fba752a68aca0d",
+     "c7b7154634ba4936",
+     "f1fa1d1d3e268322"
+    ],
+    "32": [
+     "717a70a5d77a0411",
+     "b44a92ce4749ec22"
+    ],
+    "48": [
+     "14e17e0c3caa0c78",
+     "16fd7a275a9f20b2",
+     "1fe782add1d2a4e4",
+     "626a8de071c7a3dd",
+     "69df7f034637803b",
+     "6f7a35b0e6834b2a",
+     "b41d6c3d12e575d7",
+     "b4de787f5c5a4af5",
+     "ca4e62433241d839",
+     "d282a1d0ef6ee73c",
+     "d7f8dccd55415b53",
+     "fe86ed82fa85a64d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0ab95519cae730e21f2526f20e19a9c524a589dc11a6e90caad2b46587c2b7d0",
+   "kind": "low_furniture",
+   "label": "atlas_biome_interior/hand-interior:work 2x1",
+   "width": 32,
+   "height": 16,
+   "cells": {
+    "16": [
+     "8f4f669102e3657e",
+     "e1fc3b69fb5eafc5"
+    ],
+    "24": [
+     "17fa029dbc2b7882",
+     "2a1265582254e6cf",
+     "2bf87c467867824b",
+     "31f82422bac74034",
+     "523acd55b62a6e9e",
+     "7eed32fd4b4a8ddd",
+     "81f900508c6b0f4a",
+     "9b6dddeaace676f1",
+     "ab32425e95d5cf44",
+     "b4ff7c2a78f6d024",
+     "d7d06000658d723e",
+     "e90fd1299ddc9553"
+    ],
+    "32": [
+     "939dc1ab705593e6",
+     "9def1106bdc724de"
+    ],
+    "48": [
+     "16e385f3291433ad",
+     "50567d1b5466b697",
+     "5617e2ff3312f6fc",
+     "8c5aa18892b1e7c8",
+     "91f551c4cf0458a0",
+     "a28532eb3b41c340"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "1a31066e3ef5572759f10c05497611e11f49d3412184562861c995c2d143bef8",
+   "kind": "low_furniture",
+   "label": "atlas_biome_interior/hand-interior:work 3x1",
+   "width": 48,
+   "height": 16,
+   "cells": {
+    "16": [
+     "2095d04d837123bc",
+     "677df62d15450f2d",
+     "7c15afa8008daba6"
+    ],
+    "24": [
+     "4a87bad40d4622fb",
+     "9f716f0bc033cccc",
+     "ea792b420ceb5df3",
+     "f1cb8351488350f3"
+    ],
+    "32": [
+     "076489a22238d0fc",
+     "34c6af335d9f9925",
+     "7d3bb607a2729166",
+     "987df94c109dc119",
+     "9c1b01d6bf17f3d7",
+     "af62242c791746a0",
+     "b703b0b561289bbd",
+     "c1b8dcf98d476f78",
+     "d2540ec23eb67d94",
+     "daa4eb554b3c69a8",
+     "e017e955535b7dd0",
+     "fb24f21b7eec72b7"
+    ],
+    "48": [
+     "6df029e9ea460d5a",
+     "a3930a31dae7af89"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "2c9344fff1aa0d797b3bb69bba50f72746c85594abb59ec46179af8fae36b118",
+   "kind": "low_furniture",
+   "label": "atlas_biome_interior/hand-interior:work 3x2",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1d40816fdd656911",
+     "25ea622fc7200150",
+     "8b6761b05242e2e1",
+     "b6d7a9c7ac5a4883",
+     "c1a337c0c12d28d0",
+     "ef6d1c3edecc9290"
+    ],
+    "24": [
+     "2ca5801e86e59f1c",
+     "3627d60cb8f29508",
+     "42c4bb9b8c9f2f6c",
+     "4b71fae2717c399a",
+     "634ac13a774f084c",
+     "72e0204909ee2cc2",
+     "9ea2b27162e15d18",
+     "e9947b1259e0d994"
+    ],
+    "32": [
+     "4507410eec0a3312",
+     "907c15974e0b0045",
+     "a89631813f745c3f",
+     "b55aded79b21b408",
+     "f5d6f10dd6a3933b",
+     "f7320b700670daf1"
+    ],
+    "48": [
+     "71f2edbaa7e0e8c6",
+     "a5d3eae54f2c3780"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9a37f13b6f1560738fb0b42d681499578c8ffb8136f7dcc92ba46e3de75c2916",
+   "kind": "low_furniture",
+   "label": "atlas_biome_interior/hand-interior:dining 1x1",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "82ab912c30c4c08a"
+    ],
+    "24": [
+     "364be546bf931f91",
+     "7599103b7786a54e",
+     "80464b62d26b6f6a",
+     "973216d627baff0b",
+     "a54e4043c3c3e6ee",
+     "fbf520420d0ce319"
+    ],
+    "32": [
+     "035557172fcfce20",
+     "33af8df2b4c497c0",
+     "5d036e85fbcdc46e",
+     "822ff3f99fb67cee",
+     "b604fa3c21e98fb2",
+     "c2893104e0a49190"
+    ],
+    "48": [
+     "45d57ec43687d56d",
+     "85fc9aca972a7ae4",
+     "ac33d26c7d873108",
+     "b95f51962d02f4ea",
+     "cc2e47b0f85087bc",
+     "eec2c5309ffa570b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "283d9c42d214ff63cd59350518850119df21d5f93fa5b78e2786ccf9054df204",
+   "kind": "low_furniture",
+   "label": "atlas_biome_interior/hand-interior:dining 2x1",
+   "width": 32,
+   "height": 16,
+   "cells": {
+    "16": [
+     "855cbb636d953ab7",
+     "e0f0daf73a55ca9e"
+    ],
+    "24": [
+     "006a0822b66bf3df",
+     "0cd9ecef9e607e22",
+     "4b188dbdb3672811",
+     "658afc98ebc40bc2",
+     "8ab6f6d6832dc9bb",
+     "8cabaec27cb081fa",
+     "9136d685ff9a37f4",
+     "a11b99ea540aade5",
+     "ae1bf677d51c230b",
+     "d3ff4c3391f8fac3",
+     "f33315abcd23d8c7",
+     "fefca016587a1cb5"
+    ],
+    "32": [
+     "7b738c1fd373520c",
+     "f9eb46a60b48bd71"
+    ],
+    "48": [
+     "1896137b6f09e068",
+     "1dc2c164de4dc0ec",
+     "3adecfd15262e57b",
+     "5d77ad91fc5828a8",
+     "8e2e948469afef6c",
+     "98816b1229412455"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6498fb3978e2eafca29f8a7697e7df017e8635394ab36d8911c362bc3ce135c8",
+   "kind": "low_furniture",
+   "label": "atlas_biome_interior/hand-interior:dining 3x1",
+   "width": 48,
+   "height": 16,
+   "cells": {
+    "16": [
+     "6bbc73f691d35044",
+     "85554d50637b4da8",
+     "e9ce8b78f14eaa4f"
+    ],
+    "24": [
+     "0285bfcae31a8527",
+     "4328f8d8170e1f90",
+     "91dfe1a1e1c48f5d",
+     "b117fa39eb026736"
+    ],
+    "32": [
+     "125124e2339a463f",
+     "24535a89d8d9f5ed",
+     "331fce47182db67d",
+     "3438362d372734a2",
+     "381185be872a7a22",
+     "423b89ed3d60a3de",
+     "444911dcd97e3b76",
+     "4b94aa5fa7964688",
+     "68655cb454d76be5",
+     "b06b1b483abfae23",
+     "e27b99d7461fcb08",
+     "ec32bc3d7fcb9a17"
+    ],
+    "48": [
+     "0d76d4cb9177e69d",
+     "ff8d3a427de066b3"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "77e894f32566d7f6e0581e764af63b5baff46a3d07881e55909fb651ee9c33b4",
+   "kind": "low_furniture",
+   "label": "atlas_biome_interior/hand-interior:desk 2x1",
+   "width": 32,
+   "height": 16,
+   "cells": {
+    "16": [
+     "6012602a0d41e76e",
+     "d6c9fde89293cfa5"
+    ],
+    "24": [
+     "0f816b00c8c3ec9a",
+     "1b3414c982616731",
+     "2fde9a88f91e04b8",
+     "35a3a6ceadbf487a",
+     "7039e40262a16cdf",
+     "75371ddd35fc31f6",
+     "95eab5418f0f3f31",
+     "9f608e060908e2ec",
+     "b2ec2acfd2aef569",
+     "b9543dc878b4d9a2",
+     "c6ed5ada066268df",
+     "f624fdfe016057db"
+    ],
+    "32": [
+     "937776f3cbfe93e7",
+     "a36443a52fef2a51"
+    ],
+    "48": [
+     "1cf6ab10ec4b85aa",
+     "257239de003eb7f0",
+     "32d9df364461adf9",
+     "3a48165282b089a1",
+     "7fe84b887582fe03",
+     "c6df1e778e13f15b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "de3e7c103fbbbdc2fb89320c28d6d50c5f8785f55342a42e359905b7f86a93e5",
+   "kind": "low_furniture",
+   "label": "atlas_biome_interior/hand-interior:desk 3x1",
+   "width": 48,
+   "height": 16,
+   "cells": {
+    "16": [
+     "2bfa1924a8b34a71",
+     "3a1f3af1469ef4d8",
+     "fdf7058fd1a95bf3"
+    ],
+    "24": [
+     "3059abfa046873d0",
+     "752a709bf1c99b3d",
+     "dff2b84e2c1182bb",
+     "e79c4b67823fe60d"
+    ],
+    "32": [
+     "167ec60d7ebbd559",
+     "2dbb0bdec831cc0c",
+     "335ef4f977012f31",
+     "39eef114cc8b4f1c",
+     "3d212988e0ede76f",
+     "43d4c39a55b1448f",
+     "4e20391ffaf1b7fb",
+     "58f2cb55f58f9e17",
+     "8f15c8b6b83ea877",
+     "8f3e18c22444cdea",
+     "e9bf5bb131b016c8",
+     "fec672c5b965b61e"
+    ],
+    "48": [
+     "b978688ca124bb45",
+     "de7f1b785d0e762f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d949dec550762737ad4aa6542b876a823bb3f1dd83cd666599f912e23dc343fb",
+   "kind": "low_furniture",
+   "label": "atlas_biome_interior/hand-interior:desk 3x2",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1567aa22511e4437",
+     "22e339da6ab9c2f0",
+     "6676196b34ccb93f",
+     "6cca8c7512cd0cee",
+     "75bdd7d4c4e06cb5",
+     "a4e25ba12d756a39"
+    ],
+    "24": [
+     "240384a8aa14e041",
+     "3163423e5b82823d",
+     "3770a8ada53d0531",
+     "a6e9385febab3446",
+     "ac8c6f036c3f56f1",
+     "b0350a96a7dac6a1",
+     "e9f584d317ab180c",
+     "f36e31838ca213fe"
+    ],
+    "32": [
+     "14711e845e5a6e7a",
+     "6530ca1db90b1fc4",
+     "6e4db67dbc36f56a",
+     "831e006a9514d175",
+     "e47fa194fece13d6",
+     "ffe287839bbc4f3b"
+    ],
+    "48": [
+     "7999bb85fd8a8389",
+     "f64ba3e6dd9618b1"
+    ]
+   }
+  }
+ ]
+}

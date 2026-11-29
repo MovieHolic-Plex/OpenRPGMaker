@@ -85,6 +85,8 @@ The built-in `STATE_ONTOLOGY` covers the twelve default states (2026-10-15: `sta
 | `state_deep_poison` | 맹독 | 매 턴 최대 HP -12%, 전투 종료 후 유지 |
 | `state_regen` | 재생 | 매 턴 최대 HP +8% |
 | `state_silence` | 침묵 | 스킬 사용 불가, 기본 공격·아이템 허용 |
+| `state_confusion` | 혼란 | 일반 전투: 3턴 무작위 통상 공격. gen1: `volatileStatus: confusion` 자해 |
+| `state_stun` | 기절 | 행동 불가 1회(다음 차례에 풀림) |
 
 알 수 없는 id는 `stateOntologyFor`의 중립 템플릿(행동 제한·지속 효과 없음, 전투 종료 해제, 3턴부터 20% 자연 회복)을 받는다. 실제 런타임 효과가 필요한 출하 기본 상태는 반드시 명시적 `runtimeEffects` 또는 검증된 온톨로지 폴백을 가져야 한다.
 
@@ -92,17 +94,19 @@ The built-in `STATE_ONTOLOGY` covers the twelve default states (2026-10-15: `sta
 
 ## Default seed (new projects)
 
-`defaultStateRecords()` in `src/project/defaults/defaultDatabaseStarterRecords.ts` seeds the twelve records above into `createBlankProject` → `saveProjectToLegacyDb`. Per the DB-is-truth rule, `repairLegacyDbCurrentJson` no longer backfills missing records from these defaults on load — a sparse DB row loads as-is. Defaults only seed **new** projects.
+`defaultStateRecords()` in `src/project/defaults/defaultDatabaseStarterRecords.ts` seeds the catalog (ailments, buffs, and the retro gimmicks, plus `state_confusion`·`state_stun`) into `createBlankProject`. Per the DB-is-truth rule, load does not backfill missing records onto a project that already has states.
+
+Each default state carries a bundled icon (`stateIcons.ts`) so the list thumbnail and the editor picker show the same picture. The user-facing empty project (`createStarterBlankProject` / `slimStarterProject`) keeps a short common set from that catalog: 독, 암흑, 침묵, 혼란, 수면, 마비, 기절, 공격 상승, 방어 상승, 재생. `seedStarterStatesIfEmpty` fills the same set only when `database.states` is empty. 전투불능(`state_death`) stays an engine state tied to HP 0 — it is not a database row, and the states list pins a card for it.
 
 ## Editor surface
 
-`src/editor/panels/databaseStateRecordView.ts` renders the state DB record form (`renderStateRecordForm`). Layout is an RM2K3-style workbench (`.db-state-rm2k3-workbench`) with fieldsets: 기본 설정 / 명중률 보정 / 특수 / 상태 유효도 / 회복 방법 / 행동 제한 / HP / MP / 애니메이션 / 참조, plus the ontology summary line at the bottom.
+`src/editor/panels/databaseStateRecordView.ts` renders the state DB record form (`renderStateRecordForm`). The list (`databaseRecordViews.ts`) is cards: icon, name, and short effect chips from `stateEffectChips` (`src/project/stateEffectChips.ts`) — the same numbers battle uses (`턴마다 HP -6%`, `행동 불가`, `3턴`). The open form leads with those chips plus icon, removal, restriction, priority, turn HP, and natural recovery. Gen1 labels (주요 상태·휘발 상태), rates, and the combat-rule knobs stay behind 「고급」.
 
-- A top-of-form inline help box (`.db-state-info-help`, `data-testid=db-state-info-help`) explains what a State is and the definition-vs-application distinction. Keep it short and Korean; it is the user-facing answer to “상태가 뭔가요?”.
+- Do not add a paragraph explaining what a state is. The chips are the explanation.
 - `resolvedStateValues` is the single merge point — both the view and runtime should go through it rather than reading `StateRecord` fields directly when a value may be inherited from ontology.
 - `전투 규칙 (Gen1 knob)` 패널은 행동 불가, 스킬 봉쇄, 턴당 HP 피해·회복, 공격·방어·민첩 배율, 전투 종료 해제를 편집한다. 이름은 호환성을 위해 유지되지만 이 구조화 필드는 RM식 전투에서도 소비된다.
 - References panel lists skills/items whose `stateEffects[].stateId` matches this state (switch-effect skills are excluded — they manipulate switches, not states).
-- CSS lives in `src/styles/database/desktop-record-shell/06-states.css`. The workbench uses an explicit `grid-template-areas` layout at ≥981px; adding a new top-level child before the workbench (like the help box) is safe because it sits outside the grid.
+- CSS for the cards and chips is `src/styles/database/states.css`. The workbench grid is `src/styles/database/desktop-record-shell/06-states.css`. Chips sit inside the base panel so they do not add a grid child.
 
 ## Runtime application
 

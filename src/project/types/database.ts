@@ -38,6 +38,7 @@ export interface CharacterAppearanceRecord {
    * 스토어 캐릭터 팩(char-gen)의 칩↔초상 짝이 이리로 들어온다(2026-10-20).
    */
   portraitExpressions?: {
+    face?: Partial<Record<string, string>>;
     bust?: Partial<Record<string, string>>;
     full?: Partial<Record<string, string>>;
   };

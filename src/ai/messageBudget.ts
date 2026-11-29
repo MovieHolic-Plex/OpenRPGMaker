@@ -128,7 +128,11 @@ function compactUserParts(parts: ContentPart[]): ContentPart[] {
  * - 최근 KEEP_RECENT_MESSAGES 개는 무압축.
  * - 그 밖의 user/tool 메시지는 이미지 제거 / 툴 결과 요약.
  * - 그래도 초과하면 최근 창의 이전 이미지를 버리고 오래된 assistant/tool 짝을 줄인다.
- * - 최신 이미지는 그 뒤에도 예산에 들어가지 않을 때만 버린다(지시 문장은 남는다).
+ * - 최신 검수 이미지(방금 show_map_region 으로 붙인 그림)는 예산이 남아도 버리지 않는다.
+ *   지시를 잃는 것보다 예산을 넘기는 것이 낫다는 것과 같은 이유다 — 그림 영수증 전달이
+ *   실패하면 모델이 방금 본 맵을 다시 찍어야 하고, 시각 확인 장부가 통째로 무효가 된다.
+ *   (2026-11-29: 툴 스키마·시스템 프롬프트가 커지며 마지막 단계에서 최신 캡처가 잘려
+ *   deliveredImages=0 · 모든 맵이 미확인으로 남던 실패.)
  *
  * **user 메시지는 절대 버리지 않는다.** 예전 구현은 예산 초과 시 `index > 0` 인 첫 메시지를
  * 지웠는데 그게 곧 사용자 지시였다. 짧은 대화(5개)에서는 최근 창(6개)이 전체를 덮어
@@ -269,8 +273,7 @@ function clampMessagesToBudget(
       if (paired > 0) result.splice(paired, 1);
     }
   }
-  if (totalMessagesCharLength(result) > budgetChars && latestImage && Array.isArray(latestImage.content)) {
-    latestImage.content = compactUserParts(latestImage.content);
-  }
+  // 최신 검수 이미지는 여기서 버리지 않는다. 문자 예산은 공급자 검증용 최적화일 뿐이고,
+  // 방금 캡처한 맵 그림이 다음 요청에서 사라지면 전달 승인이 실패하고 시각 확인 장부가 비워진다.
   return result;
 }

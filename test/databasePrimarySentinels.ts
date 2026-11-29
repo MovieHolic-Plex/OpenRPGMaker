@@ -34,6 +34,7 @@ export const DATABASE_PRIMARY_SENTINELS: Readonly<Record<string, string>> = {
   gameOver: '[data-testid="db-cinematic-game-over"] [data-testid="db-cinematic-game-over-title"]',
   characterGraphics: '[data-testid="db-cg-message"]',
   terms: '[data-testid="db-terms-search"]',
+  plugins: '[data-testid="db-plugins-view"]',
   switches: '[data-testid="db-switch-search"]',
   variables: '[data-testid="db-variable-search"]',
 };

@@ -206,6 +206,8 @@ export function newCommand(kind: Command["kind"]): Command {
       return { kind: "fuseMonsters", instanceIdA: "", instanceIdB: "" };
     case "script":
       return { kind: "script", source: "", compiled: "" };
+    case "pluginCommand":
+      return { kind: "pluginCommand", pluginId: "", command: "" };
     default: {
       const _exhaustive: never = kind;
       void _exhaustive;

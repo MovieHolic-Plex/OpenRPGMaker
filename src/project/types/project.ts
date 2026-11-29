@@ -42,7 +42,7 @@ import type {
 import type { Season, TimePhase } from "../gameTime";
 
 /** 맵 성격 — 값 목록·라벨·판별은 `@/project/mapRole`(types 배럴은 타입만 내보낸다). */
-export type MapRoleKind = "town" | "dungeon" | "field" | "interior";
+export type MapRoleKind = "town" | "dungeon" | "field" | "interior" | "world";
 
 export interface GameMap {
   /** Unset inherits global weather; indoor suppresses presentation only. */
@@ -988,6 +988,10 @@ export interface Project {
   dialogueDesk?: import("../dialogueDesk").DialogueDesk;
   /** Shared TypeScript helper modules scripts import as `@lib/<id>` (openwiki/script-sandbox.md). Optional; no migration. */
   scriptLibrary?: import("../script/types").ScriptModule[];
+  /** Sandboxed OPRN Plugin v1 entries (Phase 1–4, openwiki/plugins.md). Optional; no migration. */
+  plugins?: import("../plugins/types").ProjectPlugin[];
+  /** Phase 4 plugin-owned project authoring data, keyed by pluginId. Optional; no migration. */
+  pluginData?: import("../plugins/types").PluginDataMap;
   mapTree: MapTreeNode;
   startMapId: MapId;
   startPos: { x: number; y: number };

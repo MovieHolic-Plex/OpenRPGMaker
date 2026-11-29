@@ -8,6 +8,7 @@ import { isRetiredInteriorTileset, retiredInteriorMessage } from "@/project/reti
 import { isRetiredEasyRpgTileset, retiredEasyRpgMessage } from "@/project/retiredEasyRpgTilesets";
 import { isMapLoop, mapLoopLabel, mapLoopsX, mapLoopsY, MAP_LOOP_VALUES } from "@/project/mapLoop";
 import { isMapRoleKind, MAP_ROLE_LABELS } from "@/project/mapRole";
+import { worldMapDefaultBgm } from "@/assets/worldmapBgmAssets";
 import { isCombinedTownCompatibleTileset } from "@/project/tilesetHarness";
 import { defaultOutdoorTilesetId, defaultToolTilesetId } from "@/project/defaults/outdoorTileset";
 import { validateMapClimateInput } from "./combatAuthoringValidation";
@@ -50,6 +51,7 @@ import { stampRectHouseKit } from "@/editor/houseKit";
 import { resizedTileStacks } from "@/project/mapOverlayTiles";
 import { EXTRA_LAYER_KEYS, compactMapLayers, cropExtraLayers, layerTileAt, setLayerTileAt, setShadowAt, shadowAt, type TileLayerNo } from "@/project/mapLayers";
 import { extendMapLower, refitExtendedMapEdges } from "@/project/mapGroundFill";
+import { clampMapDoorsToMapSize } from "@/project/mapDoorKinds";
 import { kitIdForSmallHouseMaterial, type SmallHouseMaterial } from "@/editor/content/dbExtractedHouseTemplate";
 import { recommendMapBgm } from "@/assets/bgmThemeRecommendation";
 import { isCatalogBgmAvailable } from '@/assets/audioResourceCatalog';
@@ -2255,8 +2257,8 @@ const setMapProperties: ToolDefinition = {
       clearBattleBackground: { type: "boolean" },
       mapRole: {
         type: "string",
-        enum: ["town", "dungeon", "field", "interior", "auto"],
-        description: "맵 성격 — 마을/던전/필드/실내. 배치 조수가 이 값을 먼저 믿고 배치 맥락과 상자 보상 수준을 맞춘다. \"auto\" 는 지워서 자동 추정으로 되돌린다.",
+        enum: ["town", "dungeon", "field", "interior", "world", "auto"],
+        description: "맵 성격 — 마을/던전/필드/실내/월드맵. 월드맵은 걸음이 절반이 되고, 곡이 비어 있으면 월드맵 기본곡을 넣는다. \"auto\" 는 지워서 자동 추정으로 되돌린다.",
       },
       flags: {
         type: "object",
@@ -2447,8 +2449,12 @@ const setMapProperties: ToolDefinition = {
       } else if (isMapRoleKind(args.mapRole)) {
         map.mapRole = args.mapRole;
         changed.push(`맵 성격=${MAP_ROLE_LABELS[args.mapRole]}`);
+        if (args.mapRole === "world" && !map.bgm && args.clearBgm !== true) {
+          map.bgm = worldMapDefaultBgm();
+          changed.push("BGM=월드맵 기본");
+        }
       } else {
-        throw new ToolError(`mapRole 은 town/dungeon/field/interior/auto 중 하나여야 합니다(받은 값: ${JSON.stringify(args.mapRole)}).`, { code: "map-role-invalid", mapId: map.id });
+        throw new ToolError(`mapRole 은 town/dungeon/field/interior/world/auto 중 하나여야 합니다(받은 값: ${JSON.stringify(args.mapRole)}).`, { code: "map-role-invalid", mapId: map.id });
       }
     }
     if (args.flags && typeof args.flags === "object" && !Array.isArray(args.flags)) {
@@ -2812,6 +2818,7 @@ const resizeMapTool: ToolDefinition = {
     if (nextUpperStacks) map.upperTileStacks = nextUpperStacks;
     else delete map.upperTileStacks;
     refitExtendedMapEdges(map, draft.tilesets, 0, 0, oldW, oldH);
+    clampMapDoorsToMapSize(map, width, height);
     return { summary: `${map.name} 크기 변경 ${oldW}×${oldH} → ${width}×${height}`, data: { mapId: map.id, width, height } };
   },
 };

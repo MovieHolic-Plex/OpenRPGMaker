@@ -149,4 +149,5 @@ export const MINIMAL_COMMANDS: Record<CommandKind, Command> = {
   tradeMonster: { kind: "tradeMonster", fromSpeciesId: "species1", toSpeciesId: "species2" },
   fuseMonsters: { kind: "fuseMonsters", instanceIdA: "monster_1", instanceIdB: "monster_2" },
   script: { kind: "script", source: "", compiled: "" },
+  pluginCommand: { kind: "pluginCommand", pluginId: "stamina-dash", command: "refill" },
 };

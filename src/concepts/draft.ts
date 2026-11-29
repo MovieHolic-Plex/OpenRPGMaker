@@ -4,7 +4,8 @@ import seed from "../../harness-data/game-concepts/seed.json" with { type: "json
 import { generateAiImage } from "@/ai/imageGenerationClient";
 import { chatCompletion, configForLiteModel, loadAiConfig } from "@/ai/llmClient";
 import { configForRole } from "@/ai/modelRoles";
-import { GAME_PRESET_IDS } from "@/project/gameDesignIds";
+import { GAME_PRESET_IDS, type GamePresetId } from "@/project/gameDesignIds";
+import { FIRST_RUN_DEFAULT_PRESET, pickFirstRunPreset } from "@/start/firstRun/firstRunBrief";
 import { conceptArtPrompt, conceptForbiddenNameHits } from "./art";
 import { CONCEPT_TAGS, UNBUILDABLE_CONCEPT_PRESETS, conceptSlug, isBuildableConcept, normalizeGameConcept, type GameConcept } from "./format";
 import { CONCEPT_FALLBACK_THUMB } from "./source";
@@ -19,6 +20,11 @@ export type DraftDeps = {
 const DRAFT_PRESETS = GAME_PRESET_IDS.filter((id) => !UNBUILDABLE_CONCEPT_PRESETS.includes(id));
 const FAILED = "컨셉을 만들지 못했습니다. 문장을 조금 바꿔 다시 시도해 주세요.";
 
+function fallbackBuildablePreset(text: string): GamePresetId {
+  const picked = pickFirstRunPreset(text);
+  return UNBUILDABLE_CONCEPT_PRESETS.includes(picked) ? FIRST_RUN_DEFAULT_PRESET : picked;
+}
+
 export function draftPrompt(text: string, avoid: readonly string[] = []): string {
   const guide = seed.presetGuide as Record<string, string>;
   return [
@@ -27,12 +33,14 @@ export function draftPrompt(text: string, avoid: readonly string[] = []): string
     "규칙:",
     ...seed.rules.map((rule) => `- ${rule}`),
     `- tags 는 1~4개. 쓸 수 있는 분류: ${CONCEPT_TAGS.join(", ")}`,
-    `- presetId 는 다음 중 하나: ${DRAFT_PRESETS.map((id) => `${id}(${guide[id] ?? ""})`).join("; ")}`,
+    `- presetId 는 사용자 문장의 플레이 방식에 가장 맞는 하나로 고른다(특정 값에 몰아주지 않는다): ${DRAFT_PRESETS.map((id) => `${id}(${guide[id] ?? ""})`).join("; ")}`,
     `- tilesetHint 는 반드시 다음 중 하나(지금 그림이 준비된 무대는 이것뿐이다): ${Object.entries(seed.tilesetHints).map(([where, id]) => `${where} → ${id}`).join("; ")}. 사용자 문장의 무대가 이 넷과 다르면 이야기를 살려 가장 가까운 무대로 옮겨 써라.`,
     ...(avoid.length ? [`- 다음 낱말은 원작 이름이라 쓰지 마라. 다른 이름으로 바꿔라: ${avoid.join(", ")}`] : []),
     "출력은 JSON 객체 하나뿐. 설명·코드 펜스 금지. 모양:",
     JSON.stringify({
-      title: "…", hook: "…", description: "…", tags: ["…"], presetId: "story-cutscene",
+      title: "…", hook: "…", description: "…", tags: ["…"],
+      presetId: DRAFT_PRESETS.join(" | "),
+      tilesetHint: "<위 tilesetHints 값 중 하나>",
       protagonist: "…", stage: "…", firstScene: "…",
       brief: { experience: "…", activity: "…", progression: "…", detail: "…", scope: "…" },
     }),
@@ -74,10 +82,10 @@ export async function draftConceptFromText(text: string, deps: DraftDeps = {}): 
       const raw = parseJsonObject(answer);
       const title = typeof raw.title === "string" ? raw.title : "";
       const slug = conceptSlug(title || text, now().toString(36));
-      const presetId = GAME_PRESET_IDS.includes(raw.presetId as GameConcept["presetId"]) ? raw.presetId as GameConcept["presetId"] : "story-cutscene";
+      const presetId = GAME_PRESET_IDS.includes(raw.presetId as GameConcept["presetId"]) ? raw.presetId as GameConcept["presetId"] : fallbackBuildablePreset(text);
       const fallback = CONCEPT_FALLBACK_THUMB[presetId];
       const concept = normalizeGameConcept({
-        ...raw, tilesetHint: typeof raw.tilesetHint === "string" ? raw.tilesetHint : undefined,
+        ...raw, presetId, tilesetHint: typeof raw.tilesetHint === "string" ? raw.tilesetHint : undefined,
         slug, source: "user", aiGenerated: true, thumb: { full: fallback, card: fallback },
       });
       if (!isBuildableConcept(concept)) continue; // 준비 안 된 무대·장르 틀 — 다시 묻는다

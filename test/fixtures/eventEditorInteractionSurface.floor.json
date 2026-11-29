@@ -472,5 +472,11 @@
   "reactingCount": 5,
   "classCount": 39,
   "initialTestidCount": 29
+ },
+ "pluginCommand": {
+  "probeCount": 2,
+  "reactingCount": 0,
+  "classCount": 1,
+  "initialTestidCount": 4
  }
 }

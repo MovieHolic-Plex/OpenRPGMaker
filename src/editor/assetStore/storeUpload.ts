@@ -7,7 +7,7 @@ import { uploadedAssetBytes } from "@/project/persistence/assetAccessors";
 import type { Project, TilesetDef, UploadedAsset } from "@/project/types";
 
 export interface UploadCandidate {
-  readonly kind: "tileset" | "asset";
+  readonly kind: "tileset" | "asset" | "plugin";
   readonly id: string;
   readonly name: string;
   readonly detail: string;
@@ -58,6 +58,18 @@ export function uploadCandidates(project: Project): UploadCandidate[] {
     out.push({
       kind: "asset", id: asset.id, name: asset.name, detail: asset.kind, withReferences: false, fromStore: Boolean(asset.origin),
       blocked: storePublishBlockReason(asset.id, asset.name, asset.origin) ?? sizeBlockReason(asset),
+    });
+  }
+  for (const plugin of project.plugins ?? []) {
+    const fromStore = plugin.origin?.source === "store";
+    out.push({
+      kind: "plugin",
+      id: plugin.id,
+      name: plugin.manifest.name,
+      detail: `플러그인 v${plugin.manifest.version} · 권한 ${plugin.manifest.permissions.length}개`,
+      withReferences: false,
+      fromStore,
+      blocked: fromStore ? "스토어에서 설치한 플러그인은 다시 올릴 수 없습니다." : null,
     });
   }
   return out.sort((a, b) => Number(Boolean(a.blocked)) - Number(Boolean(b.blocked)) || Number(b.withReferences) - Number(a.withReferences) || a.name.localeCompare(b.name, "ko"));

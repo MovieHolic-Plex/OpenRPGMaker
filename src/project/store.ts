@@ -23,6 +23,7 @@ import { hasPendingFacesetSheetRepair, repairUploadedFacesetSheets } from "@/ass
 import { separateInlineUploadedMedia } from "./persistence/inlineMediaRefs";
 import { repairInteriorTransparentPropLayers } from "./defaults/interiorTransparentPropLayerRepair";
 import { ensureDefaultDatabaseIconResources } from "./defaults/defaultDatabaseIconResources";
+import { seedStarterStatesIfEmpty } from "./defaults/starterStates";
 import { ensureBundledBattleAnimations, ensureRetroRosterRecords } from "./defaults/defaultDatabase";
 import { repairFaceMatches } from "./faceMatchRepair";
 import { canSaveDevProjectOverride, loadDevProjectOverride, saveDevProjectOverride } from "./devProjectPersistence";
@@ -2041,6 +2042,8 @@ class ProjectStore {
       // 팩 이전 스냅샷은 anim_gen_* 이 없어 스타터 아이템·스킬 참조가 끊긴다 —
       // 그대로 두면 fail-closed 재생 게이트가 ▶테스트를 조용히 막는다.
       ["bundledBattleAnimations", ensureBundledBattleAnimations(this.current)],
+      // 상태 목록이 비어 있을 때만 기본 상태(독·암흑·침묵·혼란·수면·마비·기절·강화)를 넣는다.
+      ["starterStates", seedStarterStatesIfEmpty(this.current)],
       // 로스터 직업·예비 배우·스킬·기믹 상태 8종 중 빠진 것만 심는다(저자 레코드·시작 파티는 그대로).
       ["retroRoster", ensureRetroRosterRecords(this.current)],
       // 기본 적이 쓰는 현행 몬스터 id 에 그 그림(초상 + 20칸 시트)을 넣는다 — 같은 id 업로드는 그대로(currentMonsterArt.ts).

@@ -170,6 +170,7 @@ function validateCommandReferences(command: Command, context: ReferenceContext):
   switch (command.kind) {
     // Script ids are checked by the script analyzer (warnings), not at load: a script may name an id it creates later.
     case "script":
+    case "pluginCommand":
     case "text":
     case "wait":
     case "inputWait":

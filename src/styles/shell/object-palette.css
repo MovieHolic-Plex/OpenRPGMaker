@@ -1,0 +1,55 @@
+/* 「기물」 팔레트: 기물 패널이 팔레트 칸을 채우고 그 안에서만 세로로 넘긴다. */
+.palette-work-pane.is-objects {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.palette-work-pane.is-objects > .left-props-pane {
+  flex: 1 1 auto;
+  padding: 2px 2px 12px;
+}
+
+/* 팔레트 맨 위 「기물 | 타일」 — 레이어 전환 줄과 같은 상태를 쓰는 두 칸 스위치. */
+.palette-kind-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  margin: 0 0 8px;
+  padding: 2px;
+  border-radius: var(--radius-s);
+  background: var(--bg-inset);
+  box-shadow: inset 0 0 0 1px var(--border-subtle);
+}
+
+.palette-kind-toggle[hidden] {
+  display: none;
+}
+
+.palette-kind-toggle-button {
+  min-height: 26px;
+  padding: 3px 8px;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--text-2);
+  font: 500 12px/1.4 var(--font-ui);
+  cursor: pointer;
+}
+
+.palette-kind-toggle-button:hover {
+  color: var(--text-1);
+}
+
+/* 켜진 칸은 강조색으로 채운다 — 흰 칸·옅은 테두리로는 어느 쪽이 켜졌는지 한눈에 안 보였다. */
+.palette-kind-toggle-button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.palette-kind-toggle-button[aria-pressed="true"]:hover {
+  color: var(--on-accent);
+}

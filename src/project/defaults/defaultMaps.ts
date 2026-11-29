@@ -21,8 +21,8 @@ const BUNDLED_PLAIN_GROUND_TILES: Record<string, number> = {
   joseon_baram: 0,
   modern_city: 17,
   jp_city: 725,
-  // 1번 오크 판자와 205번 수리용 석재는 고정 조각이라 반복 시 이음선이 튄다. 반복 가능한 성채 포석 577번을 쓴다.
-  wizarding_world: 577,
+  // 4x4 저대비 스코틀랜드 고원 잔디 바탕(wzv3:ter:wz-v3-ter-highland-grass:0_0 고정 핀 3764번).
+  wizarding_world: 3764,
   // 해적 군도: 맨 모래(pi-sand 첫 칸, 자리 키 핀 고정).
   pirate_isles: 1,
   // 1번 = 풀밭(반복 가능한 아래층 바닥).

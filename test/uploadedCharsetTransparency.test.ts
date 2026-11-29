@@ -235,22 +235,23 @@ describe("uploaded charset transparency", () => {
 
   // 실측 2026-09-23: 조수가 새 프로젝트 맵을 숲마을 칩셋(tex_forest_harmony)으로 바꾸자 편집 캔버스가
   // Phaser 의 "빠진 텍스처" 빗금(__MISSING)으로만 그려졌다. preload 는 부팅 때 쓰던 칩셋만 싣는다.
+  // 숲마을 칩셋 정의는 2026-10-07 지워졌다 — 지금도 번들에 있는 조선 칩셋으로 같은 경로를 잠근다.
   it("loads a bundled chipset the project starts using after scene boot and registers its frames", () => {
     const harness = fakeScene();
     const project = createBlankProject();
     const tileset = Object.values(project.tilesets)[0]!;
-    (tileset as { textureKey: string }).textureKey = "tex_forest_harmony";
+    (tileset as { textureKey: string }).textureKey = "tex_joseon_baram";
     let redrawn = 0;
 
     ensureBundledProjectTextures(harness.scene, project, () => { redrawn += 1; });
 
-    expect(harness.queued.map((entry) => entry.key)).toContain("tex_forest_harmony");
+    expect(harness.queued.map((entry) => entry.key)).toContain("tex_joseon_baram");
     expect(harness.started).toHaveLength(1);
 
-    harness.addTexture("tex_forest_harmony", sourceImage(480, 608));
+    harness.addTexture("tex_joseon_baram", sourceImage(480, 608));
     harness.completeLoad();
 
-    expect(harness.textures.get("tex_forest_harmony")!.frames.length).toBeGreaterThan(1140);
+    expect(harness.textures.get("tex_joseon_baram")!.frames.length).toBeGreaterThan(1140);
     expect(redrawn).toBe(1);
   });
 
@@ -258,15 +259,15 @@ describe("uploaded charset transparency", () => {
     const harness = fakeScene();
     const project = createBlankProject();
     const tileset = Object.values(project.tilesets)[0]!;
-    (tileset as { textureKey: string }).textureKey = "tex_forest_harmony";
+    (tileset as { textureKey: string }).textureKey = "tex_joseon_baram";
 
     ensureBundledProjectTextures(harness.scene, project);
     ensureBundledProjectTextures(harness.scene, project);
-    expect(harness.queued.filter((entry) => entry.key === "tex_forest_harmony")).toHaveLength(1);
+    expect(harness.queued.filter((entry) => entry.key === "tex_joseon_baram")).toHaveLength(1);
 
     const loaded = fakeScene();
-    loaded.addTexture("tex_forest_harmony", sourceImage(480, 608));
+    loaded.addTexture("tex_joseon_baram", sourceImage(480, 608));
     ensureBundledProjectTextures(loaded.scene, project);
-    expect(loaded.queued.map((entry) => entry.key)).not.toContain("tex_forest_harmony");
+    expect(loaded.queued.map((entry) => entry.key)).not.toContain("tex_joseon_baram");
   });
 });

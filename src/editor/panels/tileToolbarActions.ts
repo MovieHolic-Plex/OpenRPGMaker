@@ -19,6 +19,19 @@ const TOOL_PATCHES: Record<TileToolId, { readonly tool: Tool; readonly paintShap
   select: { tool: "select", paintShape: "pen" },
 };
 
+/** Prototype region fill. The rectangle drag is the select gesture; themes live on the canvas pill. */
+export function selectWfcTool(): void {
+  dismissLocationDrawModeForTool("wfc");
+  const current = editorState.get();
+  editorState.set({
+    activePaletteStamp: null,
+    activeInteractivePropId: null,
+    layer: current.layer === "event" ? "lower" : current.layer,
+    paintShape: "pen",
+    tool: "wfc",
+  });
+}
+
 export function selectTileTool(tool: TileToolId): void {
   dismissLocationDrawModeForTool(TOOL_PATCHES[tool].tool);
   const current = editorState.get();

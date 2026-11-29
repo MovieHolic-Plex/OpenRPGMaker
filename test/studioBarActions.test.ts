@@ -369,7 +369,7 @@ describe("스튜디오 바 — 한 줄, 집 하나", () => {
     await vi.waitFor(() => expect(mocks.openAiSettingsModal).toHaveBeenCalledTimes(1));
   });
 
-  it("가운데 칸은 편집 칸 한 분절이다 — 지형 · 바닥 · 상위 · 이벤트", () => {
+  it("가운데 칸은 편집 칸 한 분절이다 — 지형 · 바닥 · 상위 · 기물 · 이벤트", () => {
     const topbar = render();
     const center = findByTestId(topbar, "studio-bar-center") as FakeElement;
     const segment = findByTestId(center, "studio-layer-segment") as FakeElement;
@@ -380,6 +380,6 @@ describe("스튜디오 바 — 한 줄, 집 하나", () => {
       for (const child of node.children) walk(child);
     };
     walk(segment);
-    expect(ids).toEqual(["layer-relief", "layer-lower", "layer-upper", "layer-event"]);
+    expect(ids).toEqual(["layer-relief", "layer-lower", "layer-upper", "layer-objects", "layer-event"]);
   });
 });

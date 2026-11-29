@@ -63,7 +63,8 @@ import { actorBattlers, average, battlerSnapshot, enemyBattlers, monsterPartyBat
 import {
   accuracyByteFromPercent,
   scaledGen1Accuracy,
-  applySkillLike,
+  applySkillLike as rawApplySkillLike,
+  type SkillLikeEffect,
   createGen1ByteRng,
   resolveGen1DamagingMove,
   usesGen1Damage,
@@ -639,6 +640,26 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
   // 트룹 이벤트의 turn/everyRound 조건과 적 행동 패턴(turn)이 모델마다 다른 케이던스로
   // 발화했다(적대 리뷰: 적 3체 기준 gauge 의 "3턴"은 사실상 1라운드였다).
   let turn = 0;
+  let lastNotifiedGaugeTurn = battleFlow !== "strict" ? 1 : 0;
+
+  function applySkillLike(user: MutableBattler, target: MutableBattler, spec: SkillLikeEffect, skillId?: string) {
+    const modify = options.pluginHooks?.onModifyDamage;
+    if (!modify || spec.effect !== "damage") return rawApplySkillLike(user, target, spec);
+    return rawApplySkillLike(user, target, {
+      ...spec,
+      modifyDamage: (damage, critical) =>
+        modify({
+          attackerId: user.recordId,
+          attackerSide: battlerSide(user),
+          targetId: target.recordId,
+          targetSide: battlerSide(target),
+          ...(skillId ? { skillId } : {}),
+          damage,
+          critical,
+          magical: spec.statistic === "mind",
+        }),
+    });
+  }
   // 파티가 확정해 실행한 명령 수. 플레이어가 세는 「턴」의 정본이다 — gauge 의 turn 은 생존 배틀러
   // 전원이 한 번씩 행동해야 닫히므로, 적 게이지가 느리면 한 사이클에 파티가 여러 번 명령한다.
   // 실측(2026-10-23, scarloxy-demo): 7행동·15줄짜리 도주 전투와 2회 공격 승리 전투가 모두 turn 1 이었다.
@@ -746,6 +767,17 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
     friendship: "friendship" in sessionState ? { ...(sessionState.friendship ?? {}) } : undefined,
     relationships: "relationships" in sessionState ? { ...(sessionState.relationships ?? {}) } : undefined,
   };
+  function maybeNotifyGaugeTurnStart(): void {
+    if (battleFlow === "strict" || result || phase === "resolved") return;
+    if ((duelRoundLimit !== undefined && turn >= duelRoundLimit) || turn >= STRICT_MAX_ROUNDS) return;
+    const nextTurn = turn + 1;
+    if (nextTurn > lastNotifiedGaugeTurn) {
+      lastNotifiedGaugeTurn = nextTurn;
+      options.pluginHooks?.onTurnStart?.(nextTurn, options.troopId, battleEventState);
+    }
+  }
+  options.pluginHooks?.onBattleStart?.(options.troopId, battleEventState);
+  if (battleFlow !== "strict") options.pluginHooks?.onTurnStart?.(1, options.troopId, battleEventState);
   // 부위 손실(#8): 필드에서 이미 지니고 들어온 상태도 그 슬롯 보너스를 뺄다 — 전투 중 부여만 보면 영구 부상이 무기 보너스를 그대로 둔다.
   if (!usePartyMonsters) {
     for (const actor of actors) if (lostEquipSlots(actor).size > 0) refreshActorStats(actor);
@@ -1203,6 +1235,7 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
       readonly affects?: "hp" | "mp";
       /** SkillRecord.fixedDamage 를 푼 양. 있으면 피해 식·급소·날씨 대신 이 값(타입 무효면 0). */
       readonly fixedDamage?: number;
+      readonly skillId?: string;
     },
   ): { readonly hit: boolean; readonly amount: number; readonly critical: boolean; readonly effectiveness: number } {
     const magical = usesMagicalDefense(options.project, move.elementId);
@@ -1276,6 +1309,19 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
     // 고정 피해: 난수 바이트는 보통 기술과 똑같이 쓰고(명중·급소 굴림) 양만 바꾼다. 타입 무효(0 배)면 0.
     const fixedHit = move.fixedDamage !== undefined && resource === "hp";
     if (fixedHit) dealt = effectiveness === 0 ? 0 : move.fixedDamage!;
+    if (options.pluginHooks?.onModifyDamage && effectiveness > 0) {
+      const modded = options.pluginHooks.onModifyDamage({
+        attackerId: user.recordId,
+        attackerSide: battlerSide(user),
+        targetId: target.recordId,
+        targetSide: battlerSide(target),
+        ...(move.skillId ? { skillId: move.skillId } : {}),
+        damage: dealt,
+        critical: fixedHit ? false : resolved.critical,
+        magical,
+      });
+      if (Number.isFinite(modded)) dealt = Math.max(0, Math.round(modded));
+    }
     if (resource === "hp") {
       const endured = abilityEndureDamage(targetAbility, before, target.maxHp, dealt);
       if (endured.endured && targetAbility) {
@@ -1446,6 +1492,7 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
     resolveOutcome();
     if (result) { phase = "resolved"; return; }
     if (beginForcedSwitchIfNeeded()) return;
+    maybeNotifyGaugeTurnStart();
     if (!menuActor || menuActor.hp <= 0 || !canBattlerAct(options.project, menuActor) || !activeActorIds.includes(menuActor.recordId)) {
       if (menuActor) menuActor.gauge = 0;
       activeActorId = undefined;
@@ -1664,6 +1711,7 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
         if (switchCandidateActors().length === 0) {
           activeActorId = undefined;
           phase = battleFlow === "strict" ? "roundResolve" : "charging";
+          if (battleFlow !== "strict") maybeNotifyGaugeTurnStart();
         }
         return;
       }
@@ -1676,6 +1724,7 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
         if (!beginForcedSwitchIfNeeded()) prepareStrictActorCommands();
       } else {
         phase = "charging";
+        maybeNotifyGaugeTurnStart();
       }
       return;
     }
@@ -1729,12 +1778,14 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
       activeActorId = actor.recordId;
       currentActorCommandKind = undefined;
       phase = "actorCommand";
+      maybeNotifyGaugeTurnStart();
       return;
     }
     actor.gauge = 0;
     activeActorId = undefined;
     currentActorCommandKind = undefined;
     phase = "charging";
+    maybeNotifyGaugeTurnStart();
   }
 
   function commandScope(user: MutableBattler, command: TargetedActorCommand): BattleTargetScope {
@@ -2162,6 +2213,7 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
       activeActorId = undefined;
       currentActorCommandKind = undefined;
       phase = result ? "resolved" : "charging";
+      if (!result) maybeNotifyGaugeTurnStart();
     }, actionCycle ?? turn);
     return { kind: "used", skillId: skill.id };
   }
@@ -2254,6 +2306,7 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
       return;
     }
     strictRoundCount += 1;
+    options.pluginHooks?.onTurnStart?.(strictRoundCount, options.troopId, battleEventState);
     phase = "roundResolve";
     activeActorId = undefined;
     targetSelection = undefined;
@@ -2745,6 +2798,7 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
     resolveOutcome();
     if (!result && beginForcedSwitchIfNeeded()) return;
     phase = result ? "resolved" : "charging";
+    if (!result) maybeNotifyGaugeTurnStart();
   }
 
   // ── 힘 모으기(SkillRecord.chargeTurns, 2026-10-01) ──
@@ -4036,7 +4090,7 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
               target,
             ),
             rng,
-          })
+          }, skill.id)
         : {
             hit: true,
             amount: Math.min(before, Math.max(0, fixed)),
@@ -4695,7 +4749,7 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
       useMagicalDefense: isMagicalElement(skill?.elementId),
       gen1AttackerLevel: gen1AttackerLevel(user),
       rng,
-    });
+    }, skill?.id);
     // 좀비: HP 회복은 같은 양의 피해가 된다(MP 회복·부활 기술은 그대로).
     const zombieHeal = effectKind === "healing" && affects === "hp" && rawResult.hit && rawResult.amount > 0
       && hpBefore > 0 && invertsHealingForStates(options.project, target);
@@ -4793,6 +4847,7 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
           damageFormula: skill?.damageFormula,
           affects,
           fixedDamage: fixedDamageAmount(skill?.fixedDamage, user.level),
+          skillId: skill?.id,
         })
       : !accuracyHit
         ? { hit: false, amount: 0, critical: false, effectiveness: 1 }
@@ -4806,7 +4861,7 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
             hitMultiplier,
             damageFormula: skill?.damageFormula,
             rng,
-          });
+          }, skill?.id);
     const timelineKind: BattleTimelineEntrySnapshot["kind"] = !applied.hit
       ? "miss"
       : effectKind === "healing" || applied.amount < 0

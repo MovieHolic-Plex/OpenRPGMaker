@@ -28,6 +28,10 @@ store.update 안에서 루트 키 **삭제**는 반영되지 않으므로 쓰기
 맵 삭제는 해당 노드/연결/핀을 정리한다. 발견·클리어·능력·핀의 현재 상태는 기존 session.switches와
 세이브 슬롯에 저장한다. 도구·런타임·SQLite 재로드 근거는 [세계 지도 이동 구조](worldmap-navigation-structures.md).
 
+## 월드맵 걸음·기본곡 — `map.mapRole: "world"` 또는 `map.worldmapSource` (2026-11-29)
+
+월드맵(맵 성격 월드맵, 또는 세계 지도 생성본)에서는 주인공 한 칸이 보통 걸음의 두 배다(속도 50%). 배율은 지금 맵에서만 읽고 `moveDurationMs` 에 굽지 않는다. 대시(1.8배)·탈것(비행선·대형선·초코보·수레 2배)은 그 위에 곱한다. 마을·던전으로 나가면 그 맵의 속도로 돌아온다. 곡을 안 정한 월드맵은 `oprn-bgm-world-field`(모험의 초원)를 튼다. `bgm.mode: "none"` 은 무음, `"parent"` 는 조상 곡. 곡 12곡은 `public/assets/oprn-worldmap-bgm/`(내장 합성, `scripts/content/render-worldmap-bgm.mts`). 조수는 `author_world_map` 또는 `make_place` type `world` 로 대륙 지도를 짓는다.
+
 ## 맵 캐릭터 크기 — 선택 필드 `map.characterScale` (2026-10-03)
 
 0.25~1 배율. 없으면 1(기존과 같음). 그 맵에서 걷는 주인공·동료·탈것·캐릭터 칩 이벤트에만 곱한다(상자·그림 이벤트는 칸 크기 그대로).
@@ -42,7 +46,7 @@ store.update 안에서 루트 키 **삭제**는 반영되지 않으므로 쓰기
 `base` 는 `"shared-v9"`(손 대륙, 생략 시) 또는 `"generate"`(새 구조), `fitSalt` 는 생성 구조의 자동 맞춤 배치 번호 — 다시 빌드할 때 같은 세계를 낸다.
 `ops` 는 `worldmap-terrain/1` 작업 목록(테마 자체 지형 아래 깔림은 빼고 조수가 얹은 것만). 이 필드가 있으면
 그 맵은 「지도 그림 = 타일셋 `worldmap_<mapId>`(칸마다 한 타일, 통행은 키트 걷기 표)」이고, 다시 빌드하면 통째로 갈린다.
-없는 맵은 키트 지도가 아니며 도구가 덮어쓰지 않는다. 런타임은 이 필드를 읽지 않는다(편집 원본일 뿐).
+없는 맵은 키트 지도가 아니며 도구가 덮어쓰지 않는다. 런타임은 이 필드가 있으면 그 맵의 걸음을 절반으로 본다(`isWorldPaceMap`). 지형 작업 목록 자체는 편집 원본이다.
 자세한 흐름: `openwiki/worldmap-terrain-editing.md`.
 `variant?: { of, preset?, spec }`(2026-10-15, 선택) — `derive_world_variant` 가 파생한 변형 세계의 원본: `of` 는 기준 지도 id, `spec` 은 키트 `terrain.variant`
 (`WorldmapVariantSpec`: ops·palette·icon_preset·journey·protect_roads…). 없으면 일반 세계 지도. 옛 문서는 그대로 열린다(마이그레이션 없음).

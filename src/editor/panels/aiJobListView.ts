@@ -14,7 +14,6 @@ import { el } from "@/util/dom";
 import { canStopRow, locateRow, stopRow, reviewButtons } from "./aiJobActions";
 import { subscribeJobRows, type JobKind, type JobRow, subscribeJobSummary } from "./aiJobList";
 import { PRESENCE_LABEL, type JobSummary } from "./aiPresence";
-import { openEventAiJob } from "@/editor/eventAiQueue/eventAiQueueView";
 
 export const KIND_LABEL: Readonly<Record<JobKind, string>> = {
   chat: "대화",
@@ -22,7 +21,6 @@ export const KIND_LABEL: Readonly<Record<JobKind, string>> = {
   drag: "드래그",
   region: "영역 작업",
   background: "다른 맵",
-  event: "이벤트",
 };
 
 interface RowRefs {
@@ -118,17 +116,13 @@ function paint(entry: RowRefs, row: JobRow, force = false): void {
   paintActions(entry, row);
 }
 
-/** 그 자리 버튼 — 확인(검토 입구) · 열기(이벤트) · 멈춤. 종류·상태가 바뀔 때만 다시 만든다. */
+/** 그 자리 버튼 — 확인(검토 입구) · 멈춤. 종류·상태가 바뀔 때만 다시 만든다. */
 function paintActions(entry: RowRefs, row: JobRow): void {
-  const sig = `${row.source.type}|${row.state}|${row.source.type === "presence" ? row.source.presence.source : ""}`;
+  const sig = `${row.source.type}|${row.state}|${row.source.presence.source}`;
   if (entry.actsSig === sig) return;
   entry.actsSig = sig;
   const buttons: HTMLElement[] = [];
-  if (row.source.type === "presence" && row.state === "review") buttons.push(...reviewButtons(row.source.presence, () => close(true), "ai-job"));
-  if (row.source.type === "event" && (row.state === "review" || row.state === "failed")) {
-    const jobId = row.source.jobId;
-    buttons.push(el("button", { class: "ai-status-btn is-primary", text: "열기", attrs: { type: "button" }, dataset: { testid: "ai-job-open-event" }, on: { click: () => { close(true); openEventAiJob(jobId); } } }));
-  }
+  if (row.state === "review") buttons.push(...reviewButtons(row.source.presence, () => close(true), "ai-job"));
   if (canStopRow(row)) {
     buttons.push(el("button", { class: "ai-status-btn is-stop", text: "멈춤", attrs: { type: "button" }, dataset: { testid: "ai-job-stop" }, on: { click: () => stopRow(entry.row) } }));
   }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T10:12:51.640Z",
+  "generatedAt": "2026-11-29T14:49:46.625Z",
   "counts": {
     "tokens": {
       "important": 0,
@@ -2104,6 +2104,11 @@
     "R2|map/build-palette.css|.build-house-preset-button:hover|build-house-preset-button",
     "R2|map/build-palette.css|.build-house-preset-button|build-house-preset-button",
     "R2|map/build-palette.css|.build-house-preset-group|build-house-preset-group",
+    "R2|map/canvas-tool-pill.css|.wfc-region-prompt-input:focus|wfc-region-prompt-input",
+    "R2|map/canvas-tool-pill.css|.wfc-region-prompt-input|wfc-region-prompt-input",
+    "R2|map/canvas-tool-pill.css|.wfc-region-prompt-row|wfc-region-prompt-row",
+    "R2|map/canvas-tool-pill.css|.wfc-region-prompt[hidden]|wfc-region-prompt",
+    "R2|map/canvas-tool-pill.css|.wfc-region-prompt|wfc-region-prompt",
     "R2|map/core.part-1.css|.command-catalog-row|command-catalog-row",
     "R2|map/core.part-1.css|.editor-layout .canvas-area .phaser-container|phaser-container",
     "R2|map/core.part-1.css|.main|main",

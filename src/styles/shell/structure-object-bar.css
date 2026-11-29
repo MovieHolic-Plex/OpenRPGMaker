@@ -1,0 +1,77 @@
+/* 고른 기물 위에 뜨는 작은 동작 바(structureObjectOverlay.ts). 셸 크롬과 같은 흰 띄움 카드 —
+   강조색 채움은 쓰지 않는다(C-20). 위험 동작(삭제)만 글자를 위험색으로 둔다. */
+.structure-object-bar {
+  position: fixed;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  max-width: calc(100vw - 16px);
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--bg-raised);
+  box-shadow: 0 0 0 1px var(--border-subtle), var(--shadow-pop);
+  font: 500 12px/1 var(--font-ui);
+  color: var(--text-1);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.structure-object-bar-name {
+  max-width: 112px;
+  overflow: hidden;
+  padding: 0 6px 0 8px;
+  color: var(--text-1);
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+
+.structure-object-bar-sep {
+  flex: 0 0 auto;
+  width: 1px;
+  height: 16px;
+  margin: 0 3px;
+  background: var(--border-default);
+}
+
+.structure-object-bar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-1);
+  font: inherit;
+  cursor: pointer;
+}
+
+.structure-object-bar-btn svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+  color: var(--text-2);
+}
+
+.structure-object-bar-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+}
+
+.structure-object-bar-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.structure-object-bar-btn:disabled {
+  color: var(--text-3);
+  opacity: 0.55;
+  cursor: default;
+}
+
+.structure-object-bar-btn.is-danger,
+.structure-object-bar-btn.is-danger svg {
+  color: var(--danger);
+}
