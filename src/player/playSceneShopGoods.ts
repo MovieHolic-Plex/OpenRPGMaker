@@ -22,6 +22,10 @@ export type ShopGoods = {
   readonly id: string;
   readonly name: string;
   readonly price: number;
+  /** 플러그인 가격 수정 전 원본 가격(있으면 판매 기준가 산출의 입력). */
+  readonly authoredPrice?: number;
+  /** 플러그인 수정·상한이 반영된 확정 판매 단가(UI·흥정·정산 공유). */
+  readonly sellPrice?: number;
   readonly description: string;
   /** 어느 컬렉션에서 왔는지 — 상세 카드가 보여줄 정보가 갈린다. */
   readonly source: "item" | "equipment";

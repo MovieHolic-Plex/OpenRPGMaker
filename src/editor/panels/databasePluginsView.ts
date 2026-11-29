@@ -6,7 +6,6 @@ import {
   renderPluginEditorTab,
   runPluginEditorAction,
   runPluginEditorLintSync,
-  type EditorFilePickerBridge,
 } from "@/editor/plugins/editorPluginHost";
 import { recordProjectSnapshot } from "@/editor/mapEditHistory";
 import { renderPluginParamControl } from "@/editor/panels/eventEditor/commandBodyPlugin";
@@ -39,29 +38,51 @@ let activeDetailView: DetailView = "params";
 let statusBanner: { tone: "ok" | "error" | "info"; text: string } | null = null;
 let galleryOpen = true;
 let galleryCategory: GalleryCategory = "all";
+let projectEpoch = 0;
+let epochSubscribed = false;
 const draftSourceByPluginId = new Map<string, string>();
 let runningEditorAction = false;
+let pendingFocusTestId: string | null = null;
+
+function ensureProjectEpochSubscription(): void {
+  if (epochSubscribed) return;
+  epochSubscribed = true;
+  store.subscribe((_project, change) => {
+    if (change?.projectSwitch) {
+      projectEpoch += 1;
+      draftSourceByPluginId.clear();
+      statusBanner = null;
+      selectedPluginId = null;
+    }
+  });
+}
 
 function styled<T extends HTMLElement>(node: T, rules: Partial<CSSStyleDeclaration>): T {
   Object.assign(node.style, rules);
   return node;
 }
 
-function makeBrowserFileBridge(): EditorFilePickerBridge {
-  return {
-    saveTextFile(name, text, mime) {
-      if (typeof document === "undefined" || typeof Blob === "undefined") return;
-      const blob = new Blob([text], { type: mime ?? "text/plain;charset=utf-8" });
+function publishSavedTextFiles(
+  savedFiles: readonly { readonly name: string; readonly text: string; readonly mime: string }[],
+): string | null {
+  if (savedFiles.length === 0) return null;
+  if (typeof document === "undefined" || typeof Blob === "undefined") return null;
+  try {
+    for (const file of savedFiles) {
+      const blob = new Blob([file.text], { type: file.mime ?? "text/plain;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = name;
+      a.download = file.name;
       document.body.append(a);
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-    },
-  };
+    }
+    return null;
+  } catch (error) {
+    return error instanceof Error ? error.message : String(error);
+  }
 }
 
 function setStatus(tone: "ok" | "error" | "info", text: string, rerender: () => void): void {
@@ -74,9 +95,16 @@ async function installSourceToProject(
   originSource: "local" | "template",
   rerender: () => void,
   draftPluginId?: string,
+  expectedEpoch?: number,
 ): Promise<boolean> {
+  ensureProjectEpochSubscription();
+  const targetEpoch = expectedEpoch ?? projectEpoch;
   const initialProject = store.getCurrent();
   const res = await compilePluginAsync(source, { project: initialProject });
+  if (projectEpoch !== targetEpoch) {
+    setStatus("error", "다른 프로젝트로 전환되어 플러그인 설치를 취소했습니다.", rerender);
+    return false;
+  }
   if (!res.ok || !res.manifest) {
     if (draftPluginId) draftSourceByPluginId.set(draftPluginId, source);
     const first = res.diagnostics.find((d) => d.severity === "error");
@@ -84,7 +112,7 @@ async function installSourceToProject(
     return false;
   }
   const currentProject = store.getCurrent();
-  if (currentProject !== initialProject) {
+  if (expectedEpoch === undefined && currentProject !== initialProject) {
     setStatus("error", "다른 프로젝트로 전환되었거나 프로젝트가 변경되어 플러그인 설치를 취소했습니다.", rerender);
     return false;
   }
@@ -128,6 +156,7 @@ async function installSourceToProject(
 }
 
 export function renderPluginsTab(container: HTMLElement, rerender: () => void): void {
+  ensureProjectEpochSubscription();
   clearChildren(container);
   const project = store.getCurrent();
   const plugins = [...(project.plugins ?? [])].sort((a, b) => a.order - b.order);
@@ -182,8 +211,13 @@ export function renderPluginsTab(container: HTMLElement, rerender: () => void): 
     const file = fileInput.files?.[0];
     fileInput.value = "";
     if (!file) return;
+    const importEpoch = projectEpoch;
     const text = await file.text();
-    await installSourceToProject(text, "local", rerender);
+    if (projectEpoch !== importEpoch) {
+      setStatus("error", "파일을 읽는 중 다른 프로젝트로 전환되어 가져오기를 취소했습니다.", rerender);
+      return;
+    }
+    await installSourceToProject(text, "local", rerender, undefined, importEpoch);
   });
   const importBtn = styled(el("button", { text: "로컬 .ts 가져오기", attrs: { type: "button" }, dataset: { testid: "plugin-import-btn" } }), {
     padding: "5px 10px",
@@ -297,18 +331,30 @@ export function renderPluginsTab(container: HTMLElement, rerender: () => void): 
     );
     bundleBtn.addEventListener("click", async () => {
       const packIds = ["stamina-dash", "survival-hunger-torch", "roguelike-relics", "speedrun-timer", "balance-auditor"];
+      const bundleEpoch = projectEpoch;
       let added = 0;
       let failed = 0;
+      let switched = false;
       for (const id of packIds) {
+        if (projectEpoch !== bundleEpoch) {
+          switched = true;
+          break;
+        }
         if ((store.getCurrent().plugins ?? []).some((p) => p.id === id)) continue;
         const tpl = PLUGIN_STARTER_TEMPLATES.find((t) => t.id === id);
         if (tpl) {
-          const ok = await installSourceToProject(tpl.source, "template", () => {});
+          const ok = await installSourceToProject(tpl.source, "template", () => {}, undefined, bundleEpoch);
+          if (projectEpoch !== bundleEpoch) {
+            switched = true;
+            break;
+          }
           if (ok) added += 1;
           else failed += 1;
         }
       }
-      if (failed > 0) {
+      if (switched) {
+        setStatus("error", "프로젝트가 전환되어 추천 플러그인 일괄 설치를 중단했습니다.", rerender);
+      } else if (failed > 0) {
         setStatus("error", `추천 플러그인 ${added}종 설치, ${failed}종 실패했습니다.`, rerender);
       } else {
         setStatus("ok", added > 0 ? `추천 스타터 플러그인 ${added}종을 설치했습니다.` : "추천 5종이 이미 모두 설치되어 있습니다.", rerender);
@@ -449,8 +495,37 @@ export function renderPluginsTab(container: HTMLElement, rerender: () => void): 
         );
         rerender();
       });
-      const nameEl = styled(el("span", { text: p.manifest.name }), { fontWeight: "700", fontSize: "12.5px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" });
-      left.append(toggle, nameEl);
+      const selectBtn = styled(
+        el("button", {
+          text: p.manifest.name,
+          attrs: {
+            type: "button",
+            "aria-pressed": isSelected ? "true" : "false",
+          },
+          dataset: { testid: `plugin-select-${p.id}` },
+        }),
+        {
+          fontWeight: "700",
+          fontSize: "12.5px",
+          overflow: "hidden",
+          textOverflow: "ellipsis",
+          whiteSpace: "nowrap",
+          background: "transparent",
+          border: "none",
+          padding: "2px 4px",
+          borderRadius: "4px",
+          color: "inherit",
+          cursor: "pointer",
+          textAlign: "left",
+        },
+      );
+      selectBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        selectedPluginId = p.id;
+        pendingFocusTestId = `plugin-select-${p.id}`;
+        rerender();
+      });
+      left.append(toggle, selectBtn);
 
       const moveBtns = styled(el("div"), { display: "flex", gap: "3px" });
       const makeOrderBtn = (label: string, delta: number, disabled: boolean) => {
@@ -508,6 +583,12 @@ export function renderPluginsTab(container: HTMLElement, rerender: () => void): 
   split.append(listCol, detailCol);
   root.append(split);
   container.append(root);
+  if (pendingFocusTestId) {
+    const focusId = pendingFocusTestId;
+    pendingFocusTestId = null;
+    const focusEl = container.querySelector<HTMLElement>(`[data-testid="${CSS.escape(focusId)}"]`);
+    focusEl?.focus({ preventScroll: true });
+  }
 }
 
 function renderSelectedPluginDetail(host: HTMLElement, plugin: ProjectPlugin, rerender: () => void): void {
@@ -628,6 +709,10 @@ function renderSelectedPluginDetail(host: HTMLElement, plugin: ProjectPlugin, re
       host.append(styled(el("p", { text: "이 플러그인은 Phase 4 에디터 확장(액션·커스텀 탭·린트)을 선언하지 않았습니다." }), { fontSize: "12px", opacity: "0.75" }));
       return;
     }
+    if (!plugin.enabled) {
+      host.append(styled(el("p", { text: "이 플러그인이 비활성화되어 있어 에디터 확장을 실행할 수 없습니다. 왼쪽 목록에서 체크해 활성화해 주세요." }), { fontSize: "12px", opacity: "0.8" }));
+      return;
+    }
 
     // Actions
     if (ed.actions?.length) {
@@ -645,16 +730,16 @@ function renderSelectedPluginDetail(host: HTMLElement, plugin: ProjectPlugin, re
           runningEditorAction = true;
           try {
             const snapshotBefore = store.getCurrent();
-            const res = await runPluginEditorAction(snapshotBefore, plugin, action.id, {}, makeBrowserFileBridge());
+            const res = await runPluginEditorAction(snapshotBefore, plugin, action.id, {});
             if (!res.ok) {
               setStatus("error", `액션 실패: ${res.error}`, rerender);
               return;
             }
+            if (store.getCurrent() !== snapshotBefore) {
+              setStatus("error", "실행 중 프로젝트가 변경되어 액션 결과를 반영하지 않았습니다. 다시 실행해 주세요.", rerender);
+              return;
+            }
             if (res.changed && res.nextProject) {
-              if (store.getCurrent() !== snapshotBefore) {
-                setStatus("error", "실행 중 프로젝트가 변경되어 액션 결과를 반영하지 않았습니다. 다시 실행해 주세요.", rerender);
-                return;
-              }
               const label = `플러그인 액션: ${plugin.manifest.name} · ${action.label}`;
               recordProjectSnapshot(label);
               store.update(
@@ -663,6 +748,11 @@ function renderSelectedPluginDetail(host: HTMLElement, plugin: ProjectPlugin, re
                 },
                 { scope: "project", label, origin: "human" },
               );
+            }
+            const downloadErr = publishSavedTextFiles(res.savedFiles);
+            if (downloadErr) {
+              setStatus("error", `${res.summary ?? `${action.label} 반영 완료`} (파일 저장 실패: ${downloadErr})`, rerender);
+              return;
             }
             setStatus("ok", res.summary ?? `${action.label} 실행 완료`, rerender);
           } finally {
@@ -709,18 +799,28 @@ function renderSelectedPluginDetail(host: HTMLElement, plugin: ProjectPlugin, re
               resolveResourceUrl: (id) => store.getCurrent().assets.uploaded[id]?.dataUrl,
               onAction: async (actionId, payload) => {
                 const snapshotBefore = store.getCurrent();
-                const actRes = await dispatchPluginEditorTabAction(snapshotBefore, plugin, tab.id, actionId, payload, makeBrowserFileBridge());
-                if (actRes.ok && actRes.changed && actRes.nextProject) {
-                  if (store.getCurrent() === snapshotBefore) {
-                    const label = `플러그인 탭: ${plugin.manifest.name}`;
-                    recordProjectSnapshot(label);
-                    store.update(
-                      (doc) => {
-                        Object.assign(doc, actRes.nextProject);
-                      },
-                      { scope: "project", label, origin: "human" },
-                    );
-                  }
+                const actRes = await dispatchPluginEditorTabAction(snapshotBefore, plugin, tab.id, actionId, payload);
+                if (!actRes.ok) {
+                  setStatus("error", `탭 액션 실패: ${actRes.error}`, rerender);
+                  return;
+                }
+                if (store.getCurrent() !== snapshotBefore) {
+                  setStatus("error", "실행 중 프로젝트가 변경되어 탭 액션을 반영하지 않았습니다.", rerender);
+                  return;
+                }
+                if (actRes.changed && actRes.nextProject) {
+                  const label = `플러그인 탭: ${plugin.manifest.name}`;
+                  recordProjectSnapshot(label);
+                  store.update(
+                    (doc) => {
+                      Object.assign(doc, actRes.nextProject);
+                    },
+                    { scope: "project", label, origin: "human" },
+                  );
+                }
+                const downloadErr = publishSavedTextFiles(actRes.savedFiles);
+                if (downloadErr) {
+                  setStatus("error", `탭 액션 반영 후 파일 저장 실패: ${downloadErr}`, rerender);
                 }
                 await refreshTab();
               },
@@ -742,9 +842,14 @@ function renderSelectedPluginDetail(host: HTMLElement, plugin: ProjectPlugin, re
       });
       const lintOut = styled(el("div"), { fontSize: "11.5px" });
       lintBtn.addEventListener("click", async () => {
-        await preloadScriptEngine();
-        const issues = runPluginEditorLintSync(store.getCurrent()).filter((item) => item.pluginId === plugin.id);
         clearChildren(lintOut);
+        try {
+          await preloadScriptEngine();
+        } catch (error) {
+          lintOut.textContent = `린트 엔진 로드 실패: ${error instanceof Error ? error.message : String(error)}`;
+          return;
+        }
+        const issues = runPluginEditorLintSync(store.getCurrent()).filter((item) => item.pluginId === plugin.id);
         if (issues.length === 0) {
           lintOut.textContent = "경고 0건 — 이상 없음";
         } else {
@@ -772,9 +877,13 @@ function renderSelectedPluginDetail(host: HTMLElement, plugin: ProjectPlugin, re
     color: "#e2e8f0",
   });
   textarea.value = draftSourceByPluginId.get(plugin.id) ?? plugin.source;
+  textarea.addEventListener("input", () => {
+    if (textarea.value === plugin.source) draftSourceByPluginId.delete(plugin.id);
+    else draftSourceByPluginId.set(plugin.id, textarea.value);
+  });
 
+  const codeBtnRow = styled(el("div"), { display: "flex", gap: "8px", alignItems: "center" });
   const saveCodeBtn = styled(el("button", { text: "TypeScript 컴파일 & 저장", attrs: { type: "button" }, dataset: { testid: "plugin-compile-save-btn" } }), {
-    alignSelf: "flex-start",
     padding: "5px 12px",
     borderRadius: "6px",
     cursor: "pointer",
@@ -783,5 +892,17 @@ function renderSelectedPluginDetail(host: HTMLElement, plugin: ProjectPlugin, re
     void installSourceToProject(textarea.value, plugin.origin?.source === "template" ? "template" : "local", rerender, plugin.id);
   });
 
-  host.append(textarea, saveCodeBtn);
+  const discardBtn = styled(el("button", { text: "변경 취소", attrs: { type: "button" }, dataset: { testid: "plugin-discard-draft-btn" } }), {
+    padding: "5px 10px",
+    borderRadius: "6px",
+    cursor: "pointer",
+  });
+  discardBtn.addEventListener("click", () => {
+    draftSourceByPluginId.delete(plugin.id);
+    textarea.value = plugin.source;
+    setStatus("info", "저장되지 않은 소스 초안을 되돌렸습니다.", rerender);
+  });
+
+  codeBtnRow.append(saveCodeBtn, discardBtn);
+  host.append(textarea, codeBtnRow);
 }

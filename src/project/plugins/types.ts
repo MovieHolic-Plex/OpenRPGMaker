@@ -183,6 +183,8 @@ export interface ProjectPlugin {
   manifest: PluginManifest;
   params: PluginParamValues;
   origin?: PluginOrigin;
+  /** Maps original authored bundled asset IDs to store-prefixed installed project asset IDs. */
+  bundledAssetMap?: Readonly<Record<string, string>>;
 }
 
 export type PluginJsonPrimitive = string | number | boolean | null;

@@ -239,8 +239,8 @@ export async function playBattle(
         const pluginHost = getSessionPluginHost(session);
         if (!pluginHost) return undefined;
         return {
-          onBattleStart: (troopId) => pluginHost.dispatchHook("onBattleStart", { troopId }, 100),
-          onTurnStart: (turn, troopId) => pluginHost.dispatchHook("onTurnStart", { turn, troopId }, 100),
+          onBattleStart: (troopId, bs) => pluginHost.withBattleStateOverride(bs, () => pluginHost.dispatchHook("onBattleStart", { troopId }, 100)),
+          onTurnStart: (turn, troopId, bs) => pluginHost.withBattleStateOverride(bs, () => pluginHost.dispatchHook("onTurnStart", { turn, troopId }, 100)),
           onModifyDamage: (ctx) => pluginHost.modifyDamage(ctx),
           onBattleEnd: (res, troopId) => pluginHost.dispatchHook("onBattleEnd", { result: res, troopId }, 100),
         };

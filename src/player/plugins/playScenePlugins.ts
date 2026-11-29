@@ -34,8 +34,20 @@ function resolveUploadedUrl(resourceId: string): string | undefined {
   return asset?.dataUrl;
 }
 
+let cachedUploadedRef: Record<string, unknown> | null = null;
+let cachedUploadedCount = -1;
+let cachedAllowedIds: ReadonlySet<string> = new Set();
+
 function allowedResourceIds(): ReadonlySet<string> {
-  return new Set(Object.keys(store.getCurrent().assets.uploaded));
+  const uploaded = store.getCurrent().assets.uploaded;
+  const keys = Object.keys(uploaded);
+  if (uploaded === cachedUploadedRef && keys.length === cachedUploadedCount) {
+    return cachedAllowedIds;
+  }
+  cachedUploadedRef = uploaded;
+  cachedUploadedCount = keys.length;
+  cachedAllowedIds = new Set(keys);
+  return cachedAllowedIds;
 }
 
 function readStageHudState(stage: HTMLElement | null | undefined): { readonly hidden: boolean; readonly inBattle: boolean } {
@@ -84,13 +96,14 @@ function createBinding(scene: PluginSceneLike, isLoadedSession: boolean): SceneP
     });
   }
 
-  const hasSavedPluginState = Boolean(scene.session.pluginState && Object.keys(scene.session.pluginState).length > 0);
-  host.dispatchHook(isLoadedSession && hasSavedPluginState ? "onLoad" : "onNewGame");
+  host.dispatchHook(isLoadedSession ? "onLoad" : "onNewGame");
   host.dispatchHook("onMapEnter", { mapId: scene.map.id, x: scene.tileX, y: scene.tileY });
   const initial = readStageHudState(stage);
   overlay?.setVisible(!initial.hidden);
   overlay?.setInBattle(initial.inBattle);
-  if (!initial.hidden) overlay?.update(host.collectHud(allowedResourceIds(), { inBattle: initial.inBattle }));
+  if (!initial.hidden && host.hasHudPlugins) {
+    overlay?.update(host.collectHud(allowedResourceIds(), { inBattle: initial.inBattle }));
+  }
 
   const binding: ScenePluginBinding = {
     host,
@@ -156,10 +169,11 @@ export function updateScenePlugins(scene: PluginSceneLike, deltaMs: number): voi
   }
 
   host.tick(deltaMs, scene.map.id);
+  if (!overlay || !host.hasHudPlugins) return;
   const hudState = readStageHudState(binding.stage);
-  overlay?.setVisible(!hudState.hidden);
-  overlay?.setInBattle(hudState.inBattle);
+  overlay.setVisible(!hudState.hidden);
+  overlay.setInBattle(hudState.inBattle);
   if (!hudState.hidden) {
-    overlay?.update(host.collectHud(allowedResourceIds(), { inBattle: hudState.inBattle }));
+    overlay.update(host.collectHud(allowedResourceIds(), { inBattle: hudState.inBattle }));
   }
 }

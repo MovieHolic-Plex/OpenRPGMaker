@@ -69,6 +69,7 @@ function clampFinite(raw: unknown, fallback: number): number {
 
 export interface SanitizeUiOptions {
   readonly allowedResourceIds?: ReadonlySet<string>;
+  readonly resourceIdAliases?: Readonly<Record<string, string>>;
 }
 
 /**
@@ -145,7 +146,11 @@ export function sanitizeUiNode(raw: unknown, options: SanitizeUiOptions = {}): U
         };
       }
       case "icon": {
-        const resourceId = typeof obj.resourceId === "string" ? obj.resourceId.trim() : "";
+        const rawResourceId = typeof obj.resourceId === "string" ? obj.resourceId.trim() : "";
+        const resourceId =
+          rawResourceId && options.resourceIdAliases && Object.prototype.hasOwnProperty.call(options.resourceIdAliases, rawResourceId)
+            ? options.resourceIdAliases[rawResourceId]!.trim()
+            : rawResourceId;
         // Security: forbid external URLs / data URIs / javascript: schemes.
         if (!resourceId || /^https?:|^data:|^javascript:|^file:|\.\./iu.test(resourceId) || !SAFE_RESOURCE_ID.test(resourceId)) {
           return null;

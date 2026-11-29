@@ -21,7 +21,25 @@ import { sanitizeUiNode, type UiNode } from "@/project/plugins/uiDsl";
 import { coercePluginParams, sanitizePluginJsonObject } from "@/project/plugins/validate";
 import { textBodyOf } from "@/project/io/rewriteLegacyDialogue";
 import { setLayerTileAt } from "@/project/mapLayers";
-import type { Project } from "@/project/types";
+import {
+  BATTLE_DEFEAT_BRANCH_INDEX,
+  BATTLE_ESCAPE_BRANCH_INDEX,
+  BATTLE_VICTORY_BRANCH_INDEX,
+  CHOICE_CANCEL_BRANCH_INDEX,
+  FORK_ELSE_BRANCH_INDEX,
+  FORK_THEN_BRANCH_INDEX,
+  INN_CANCELLED_BRANCH_INDEX,
+  INN_NOT_ENOUGH_BRANCH_INDEX,
+  INN_STAYED_BRANCH_INDEX,
+  LOOP_BODY_BRANCH_INDEX,
+  PRESENT_OTHERWISE_BRANCH_INDEX,
+  PROMOTE_FAILURE_BRANCH_INDEX,
+  PROMOTE_SUCCESS_BRANCH_INDEX,
+  SHOP_FAILED_TRANSACTION_BRANCH_INDEX,
+  SHOP_TRANSACTION_BRANCH_INDEX,
+  resolveCommandAtPath,
+} from "@/editor/eventCommandPaths";
+import type { Command, Project } from "@/project/types";
 
 const UTF8_ENCODER = new TextEncoder();
 const utf8Bytes = (text: string): number => UTF8_ENCODER.encode(text).byteLength;
@@ -151,26 +169,98 @@ interface EditorInvocationResult {
   readonly savedFiles: Array<{ readonly name: string; readonly text: string; readonly mime: string }>;
 }
 
+function childBranchesOf(cmd: Command): Array<readonly [number, readonly Command[]]> {
+  const out: Array<readonly [number, readonly Command[]]> = [];
+  switch (cmd.kind) {
+    case "choices":
+      cmd.options.forEach((opt, idx) => {
+        if (opt.branch?.length) out.push([idx, opt.branch]);
+      });
+      if (cmd.cancelBranch?.length) out.push([CHOICE_CANCEL_BRANCH_INDEX, cmd.cancelBranch]);
+      break;
+    case "presentItem":
+      cmd.options.forEach((opt, idx) => {
+        if (opt.branch?.length) out.push([idx, opt.branch]);
+      });
+      if (cmd.otherwiseBranch?.length) out.push([PRESENT_OTHERWISE_BRANCH_INDEX, cmd.otherwiseBranch]);
+      if (cmd.cancelBranch?.length) out.push([CHOICE_CANCEL_BRANCH_INDEX, cmd.cancelBranch]);
+      break;
+    case "fork":
+      if (cmd.then?.length) out.push([FORK_THEN_BRANCH_INDEX, cmd.then]);
+      if (cmd.else?.length) out.push([FORK_ELSE_BRANCH_INDEX, cmd.else]);
+      break;
+    case "loop":
+      if (cmd.body?.length) out.push([LOOP_BODY_BRANCH_INDEX, cmd.body]);
+      break;
+    case "shop": {
+      if (cmd.transactionBranch?.length) out.push([SHOP_TRANSACTION_BRANCH_INDEX, cmd.transactionBranch]);
+      const failed = (cmd as { failedTransactionBranch?: readonly Command[] }).failedTransactionBranch;
+      if (failed?.length) out.push([SHOP_FAILED_TRANSACTION_BRANCH_INDEX, failed]);
+      break;
+    }
+    case "inn":
+      if (cmd.stayedBranch?.length) out.push([INN_STAYED_BRANCH_INDEX, cmd.stayedBranch]);
+      if (cmd.cancelledBranch?.length) out.push([INN_CANCELLED_BRANCH_INDEX, cmd.cancelledBranch]);
+      if (cmd.notEnoughBranch?.length) out.push([INN_NOT_ENOUGH_BRANCH_INDEX, cmd.notEnoughBranch]);
+      break;
+    case "promoteActor":
+    case "evolveMonster":
+      if (cmd.successBranch?.length) out.push([PROMOTE_SUCCESS_BRANCH_INDEX, cmd.successBranch]);
+      if (cmd.failureBranch?.length) out.push([PROMOTE_FAILURE_BRANCH_INDEX, cmd.failureBranch]);
+      break;
+    case "battleProcessing":
+      if (cmd.victoryBranch?.length) out.push([BATTLE_VICTORY_BRANCH_INDEX, cmd.victoryBranch]);
+      if (cmd.defeatBranch?.length) out.push([BATTLE_DEFEAT_BRANCH_INDEX, cmd.defeatBranch]);
+      if (cmd.escapeBranch?.length) out.push([BATTLE_ESCAPE_BRANCH_INDEX, cmd.escapeBranch]);
+      break;
+    case "tacticsBattle":
+      if (cmd.victoryBranch?.length) out.push([BATTLE_VICTORY_BRANCH_INDEX, cmd.victoryBranch]);
+      if (cmd.defeatBranch?.length) out.push([BATTLE_DEFEAT_BRANCH_INDEX, cmd.defeatBranch]);
+      break;
+    default:
+      break;
+  }
+  return out;
+}
+
 function listProjectDialogueLines(project: Project) {
-  const out: Array<{ mapId: string; eventId: string; pageIndex: number; commandIndex: number; speaker?: string; body: string }> = [];
+  const out: Array<{
+    mapId: string;
+    eventId: string;
+    pageIndex: number;
+    commandIndex: number;
+    commandPath: number[];
+    speaker?: string;
+    body: string;
+  }> = [];
+
+  const visit = (mapId: string, eventId: string, pageIndex: number, cmds: readonly Command[], prefix: readonly number[]): void => {
+    for (let ci = 0; ci < cmds.length; ci += 1) {
+      const cmd = cmds[ci];
+      if (!cmd) continue;
+      const path = [...prefix, ci];
+      if (cmd.kind === "text") {
+        out.push({
+          mapId,
+          eventId,
+          pageIndex,
+          commandIndex: path.length === 1 ? ci : -1,
+          commandPath: path,
+          ...(cmd.speaker ? { speaker: cmd.speaker } : {}),
+          body: textBodyOf(cmd),
+        });
+      }
+      for (const [branchIndex, branchCmds] of childBranchesOf(cmd)) {
+        visit(mapId, eventId, pageIndex, branchCmds, [...path, branchIndex]);
+      }
+    }
+  };
+
   for (const map of Object.values(project.maps)) {
     for (const event of map.events) {
       const pages = event.pages?.length ? event.pages : [{ commands: event.commands }];
       for (let pi = 0; pi < pages.length; pi += 1) {
-        const cmds = pages[pi]?.commands ?? [];
-        for (let ci = 0; ci < cmds.length; ci += 1) {
-          const cmd = cmds[ci];
-          if (cmd?.kind === "text") {
-            out.push({
-              mapId: map.id,
-              eventId: event.id,
-              pageIndex: pi,
-              commandIndex: ci,
-              ...(cmd.speaker ? { speaker: cmd.speaker } : {}),
-              body: textBodyOf(cmd),
-            });
-          }
-        }
+        visit(map.id, event.id, pi, pages[pi]?.commands ?? [], []);
       }
     }
   }
@@ -196,6 +286,9 @@ function runEditorVm(
   const mod = wasmModule ?? scriptEngineModule();
   if (!mod) {
     return { ok: false, error: "QuickJS engine is not loaded.", changed: false, draft, logs, savedFiles };
+  }
+  if (!plugin.enabled) {
+    return { ok: false, error: `Plugin "${plugin.id}" is disabled.`, changed: false, draft, logs, savedFiles };
   }
   if (!plugin.compiled.trim()) {
     return { ok: false, error: `Plugin "${plugin.id}" is not compiled.`, changed: false, draft, logs, savedFiles };
@@ -319,14 +412,20 @@ function runEditorVm(
         let applied = 0;
         for (const u of updates.slice(0, 10_000)) {
           if (!u || typeof u !== "object") continue;
-          const rec = u as { mapId?: unknown; eventId?: unknown; pageIndex?: unknown; commandIndex?: unknown; body?: unknown; speaker?: unknown };
+          const rec = u as { mapId?: unknown; eventId?: unknown; pageIndex?: unknown; commandIndex?: unknown; commandPath?: unknown; body?: unknown; speaker?: unknown };
           const map = draft.maps[String(rec.mapId ?? "")];
           const event = map?.events.find((e) => e.id === String(rec.eventId ?? ""));
           if (!event) continue;
           const pi = Math.trunc(Number(rec.pageIndex ?? 0));
-          const ci = Math.trunc(Number(rec.commandIndex ?? -1));
           const cmds = event.pages?.length ? event.pages[pi]?.commands : pi === 0 ? event.commands : undefined;
-          const cmd = cmds?.[ci];
+          if (!cmds) continue;
+          let cmd: Command | null | undefined;
+          if (Array.isArray(rec.commandPath) && rec.commandPath.length > 0 && rec.commandPath.every((n) => typeof n === "number" && Number.isInteger(n))) {
+            cmd = resolveCommandAtPath(cmds, rec.commandPath as number[]);
+          } else {
+            const ci = Math.trunc(Number(rec.commandIndex ?? -1));
+            cmd = cmds[ci];
+          }
           if (!cmd || cmd.kind !== "text") continue;
           if (typeof rec.body === "string") {
             cmd.body = rec.body.slice(0, 4000);
@@ -505,7 +604,10 @@ export async function renderPluginEditorTab(
   const res = runEditorVm(project, plugin, { method: "renderTab", args: [tabId], allowWrites: false });
   if (!res.ok) return { ok: false, node: null, error: res.error };
   const allowedResources = new Set(Object.keys(project.assets.uploaded));
-  return { ok: true, node: sanitizeUiNode(res.value, { allowedResourceIds: allowedResources }) };
+  return {
+    ok: true,
+    node: sanitizeUiNode(res.value, { allowedResourceIds: allowedResources, resourceIdAliases: plugin.bundledAssetMap }),
+  };
 }
 
 export async function dispatchPluginEditorTabAction(
@@ -549,7 +651,24 @@ export function runPluginEditorLintSync(project: Project): PluginLintIssue[] {
     if (!plugin.enabled || !plugin.manifest.editor?.hasLint) continue;
     if (!plugin.manifest.permissions.includes("editor:lint")) continue;
     const res = runEditorVm(project, plugin, { method: "runLint", args: [], allowWrites: false }, {}, mod);
-    if (!res.ok || !Array.isArray(res.value)) continue;
+    if (!res.ok) {
+      issues.push({
+        pluginId: plugin.id,
+        code: `plugin:${plugin.id}:lint-error`,
+        severity: "error",
+        message: `린트 실행 실패: ${res.error ?? "알 수 없는 오류"}`,
+      });
+      continue;
+    }
+    if (!Array.isArray(res.value)) {
+      issues.push({
+        pluginId: plugin.id,
+        code: `plugin:${plugin.id}:lint-invalid-result`,
+        severity: "error",
+        message: "린트 콜백이 배열을 반환하지 않았습니다.",
+      });
+      continue;
+    }
     for (const raw of res.value.slice(0, 64)) {
       if (!raw || typeof raw !== "object") continue;
       const r = raw as Record<string, unknown>;

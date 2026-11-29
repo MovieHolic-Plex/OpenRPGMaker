@@ -177,7 +177,7 @@ interface PluginEditorContext {
   getProjectSummary(): { readonly title: string; readonly mapIds: readonly string[]; readonly switchCount: number; readonly variableCount: number; readonly itemCount: number };
   listMaps(): readonly { readonly id: string; readonly name: string; readonly width: number; readonly height: number; readonly tilesetId: string; readonly eventCount: number }[];
   getMap(mapId: string): { readonly id: string; readonly name: string; readonly width: number; readonly height: number; readonly tilesetId: string; readonly lowerTiles: readonly number[]; readonly upperTiles: readonly number[] } | undefined;
-  listDialogueLines(): readonly { readonly mapId: string; readonly eventId: string; readonly pageIndex: number; readonly commandIndex: number; readonly speaker?: string; readonly body: string }[];
+  listDialogueLines(): readonly { readonly mapId: string; readonly eventId: string; readonly pageIndex: number; readonly commandIndex: number; readonly commandPath?: readonly number[]; readonly speaker?: string; readonly body: string }[];
   listDatabase(kind: "items" | "skills" | "actors" | "enemies" | "troops"): readonly { readonly id: string; readonly name: string }[];
   getPluginData(): PluginJsonObject;
   /** Requires "editor:writeDb". */
@@ -185,7 +185,7 @@ interface PluginEditorContext {
   /** Requires "editor:writeMap". */
   setMapTiles(mapId: string, changes: readonly { readonly x: number; readonly y: number; readonly layer?: "lower" | "upper"; readonly tile: number }[]): number;
   /** Requires "editor:writeEvents". */
-  updateDialogueLines(updates: readonly { readonly mapId: string; readonly eventId: string; readonly pageIndex: number; readonly commandIndex: number; readonly body: string; readonly speaker?: string }[]): number;
+  updateDialogueLines(updates: readonly { readonly mapId: string; readonly eventId: string; readonly pageIndex: number; readonly commandIndex: number; readonly commandPath?: readonly number[]; readonly body: string; readonly speaker?: string }[]): number;
   /** Requires "editor:filePicker". Host opens a native picker; filesystem path is never exposed. */
   pickTextFile(options?: { readonly accept?: string }): { readonly name: string; readonly text: string } | null;
   saveTextFile(name: string, text: string, mime?: string): void;

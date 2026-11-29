@@ -81,13 +81,21 @@ export function playShop(
   const emerald = isEmeraldMonsterStyle(store.getCurrent()) && !step.shopServiceKind && step.economy?.haggleEnabled !== true;
   const closed = shopIsClosed(scene.session, step);
   const pluginHost = getSessionPluginHost(scene.session);
-  const stockItems = pluginHost && pluginHost.activeCount > 0
-    ? shopItems(step).map((item) => ({
-        ...item,
-        price: pluginHost.modifyShopPrice({ mode: "buy", itemId: item.id, price: item.price }),
-      }))
-    : shopItems(step);
-  const terms = resolveTerms(store.getCurrent());
+  const project = store.getCurrent();
+  const rawStockItems = shopItems(step, project);
+  const stockItems: ShopGoods[] = rawStockItems.map((item) => {
+    const buyPrice = pluginHost && pluginHost.activeCount > 0
+      ? pluginHost.modifyShopPrice({ mode: "buy", itemId: item.id, price: item.price })
+      : item.price;
+    const sellPrice = resolveEffectiveSellUnitPrice(project, pluginHost, item.id, item.price, buyPrice);
+    return {
+      ...item,
+      price: buyPrice,
+      authoredPrice: item.price,
+      sellPrice,
+    };
+  });
+  const terms = resolveTerms(project);
   const failedResult = () => (step.branchOnFailedTransaction ? ("failed" as const) : false);
   if (closed) {
     return showShopNotice(scene, terms, closed).then(failedResult);
@@ -378,7 +386,7 @@ export function playShop(
       const qty = clampQuantity(count);
       const unit = result.unitPrice ?? agreed ?? (nextMode === "buy"
         ? item.price
-        : resolveShopSellUnitPrice(store.getCurrent(), item.id, item.price));
+        : (item.sellPrice ?? resolveShopSellUnitPrice(store.getCurrent(), item.id, item.authoredPrice ?? item.price)));
       if (nextMode === "buy") {
         accrueShopLoyalty(scene, step, unit * qty);
       }
@@ -399,7 +407,7 @@ export function playShop(
       const role = nextMode === "buy" ? "playerBuys" as const : "playerSells" as const;
       const reference = nextMode === "buy"
         ? item.price
-        : resolveShopSellUnitPrice(store.getCurrent(), item.id, item.price);
+        : (item.sellPrice ?? resolveEffectiveSellUnitPrice(store.getCurrent(), getSessionPluginHost(scene.session), item.id, item.authoredPrice ?? item.price, item.price));
       const reserve = resolveHaggleReserve({
         role,
         reference,
@@ -568,18 +576,40 @@ export function accrueShopLoyalty(scene: Pick<PlaySceneContext, "session" | "syn
   scene.syncRuntimeState();
 }
 
+function resolveEffectiveSellUnitPrice(
+  project: Project,
+  pluginHost: ReturnType<typeof getSessionPluginHost>,
+  itemId: string,
+  authoredBuyPrice: number,
+  effectiveBuyPrice: number,
+): number {
+  const baseSell = resolveShopSellUnitPrice(project, itemId, authoredBuyPrice);
+  const rawQuote = pluginHost && pluginHost.activeCount > 0
+    ? pluginHost.modifyShopPrice({ mode: "sell", itemId, price: baseSell })
+    : baseSell;
+  const ceiling = effectiveBuyPrice > 0 ? effectiveBuyPrice : authoredBuyPrice;
+  if (ceiling > 0) return Math.max(0, Math.min(rawQuote, ceiling - 1));
+  return Math.max(0, rawQuote);
+}
+
 /**
- * 판매 목록 = 지금 가진 물건. 진열품이면 상점이 매긴 가격을 그대로 써서 되팔기 값을 낸다.
- *
- * 아이템과 장비를 함께 훑는다(장비도 같은 `session.inventory` 에 담긴다). id 중복 프로젝트에서
- * 같은 물건이 두 줄로 나오던 문제를 goodsIndex 가 id 유일성으로 막는다.
+ * 판매 목록 = 지금 가진 물건. 진열품이면 상점이 매긴 원본 가격으로 판매 기준가를 계산하고,
+ * 플러그인 판매가 훅·되팔기 상한을 반영한 단가를 UI·흥정·정산에 동일하게 싣는다.
  */
 function sellableItems(scene: PlaySceneContext, stockItems: readonly ShopGoods[]): ShopGoods[] {
+  const project = store.getCurrent();
+  const pluginHost = getSessionPluginHost(scene.session);
   const priced = new Map(stockItems.map((item) => [item.id, item]));
   const owned: ShopGoods[] = [];
-  for (const goods of goodsIndex(store.getCurrent()).values()) {
+  for (const goods of goodsIndex(project).values()) {
     if ((scene.session.inventory[goods.id] ?? 0) <= 0) continue;
-    owned.push(priced.get(goods.id) ?? goods);
+    const stocked = priced.get(goods.id);
+    if (stocked) {
+      owned.push(stocked);
+    } else {
+      const sellPrice = resolveEffectiveSellUnitPrice(project, pluginHost, goods.id, goods.price, goods.price);
+      owned.push({ ...goods, authoredPrice: goods.price, sellPrice });
+    }
   }
   return owned;
 }
@@ -635,7 +665,13 @@ type ShopTransactionResult =
  * 거래에 필요한 최소 정보. ItemRecord·EquipmentRecord·ShopGoods 가 모두 이 모양을 만족하므로
  * 아이템만 다루던 기존 호출부와 단위 테스트를 그대로 두고 장비까지 거래할 수 있다.
  */
-export type ShopTradeable = { readonly id: string; readonly name: string; readonly price: number };
+export type ShopTradeable = {
+  readonly id: string;
+  readonly name: string;
+  readonly price: number;
+  readonly authoredPrice?: number;
+  readonly sellPrice?: number;
+};
 
 /** 구매 환불(마일리지 차감) — 성공 시에만 적립했으므로 환불 시 차감한다. */
 export function refundShopMileage(session: PlaySessionLike, cost: number, mileageRate: number | undefined): void {
@@ -666,13 +702,18 @@ export function handleShopTransaction(
       scene.syncRuntimeState();
       return { ok: false, status: "가진 개수가 부족합니다." };
     }
-    const baseSell = resolveShopSellUnitPrice(store.getCurrent(), item.id, item.price);
     const pluginHost = getSessionPluginHost(scene.session);
-    const listSell = pluginHost && pluginHost.activeCount > 0
-      ? pluginHost.modifyShopPrice({ mode: "sell", itemId: item.id, price: baseSell })
-      : baseSell;
+    const listSell = item.sellPrice !== undefined
+      ? item.sellPrice
+      : resolveEffectiveSellUnitPrice(
+          store.getCurrent(),
+          pluginHost,
+          item.id,
+          item.authoredPrice ?? item.price,
+          item.price,
+        );
     const unit = agreedPrice ?? listSell;
-    if (unit < listSell || (item.price > listSell && unit >= item.price)) {
+    if (unit < listSell || (item.price > 0 && unit >= item.price)) {
       scene.syncRuntimeState();
       return { ok: false, status: "거래를 처리할 수 없습니다." };
     }

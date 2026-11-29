@@ -674,7 +674,7 @@ export const PLUGIN_STARTER_TEMPLATES: readonly PluginStarterTemplate[] = [
   version: "1.0.0",
   author: "OPRN Starter",
   description: "플레이 기록에 따라 업적을 영구 해금하고 ESC 메뉴의 업적 보드와 좌측 하단 알림을 표시합니다.",
-  permissions: ["runtime:state", "runtime:globalMeta", "runtime:hud", "runtime:menu"],
+  permissions: ["runtime:state", "runtime:globalMeta", "runtime:battle", "runtime:hud", "runtime:menu"],
   params: {
     stepGoal: { type: "number", label: "첫 탐험 목표 걸음", default: 5, min: 1, max: 500 },
     goldGoal: { type: "number", label: "황금 지갑 목표 골드", default: 200, min: 10, max: 999999 },
@@ -702,6 +702,7 @@ export const PLUGIN_STARTER_TEMPLATES: readonly PluginStarterTemplate[] = [
         if (!list.includes(id)) {
           ctx.globalMeta.set("unlocked", [...list, id]);
           ctx.state.set("lastUnlocked", id);
+          ctx.state.set("lastUnlockedUntil", Date.now() + 4500);
         }
       },
     },

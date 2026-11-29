@@ -24,10 +24,10 @@ import {
   type ProjectPlugin,
 } from "@/project/plugins/types";
 import { sanitizeHudOutputs, sanitizeUiNode, type PluginHudSlot, type UiNode } from "@/project/plugins/uiDsl";
-import { coercePluginParams, sanitizeJsonValue, sanitizePluginJsonObject } from "@/project/plugins/validate";
+import { coercePluginParams, normalizeGlobalPluginMetaMap, sanitizeJsonValue, sanitizePluginJsonObject } from "@/project/plugins/validate";
 import { scriptEngineModule } from "@/player/script/engine";
 import { recordScriptLog } from "@/player/script/scriptLog";
-import { readPluginGlobalMeta, writePluginGlobalMeta } from "@/player/saveSlots";
+import { readPluginGlobalMeta, registerBeforeSaveSessionListener, writePluginGlobalMeta } from "@/player/saveSlots";
 import { HOST_API, type HostContext } from "@/player/script/hostApi";
 
 export interface DamageHookInput {
@@ -272,8 +272,41 @@ export function unregisterSessionPluginHost(session: PlaySessionLike): void {
   sessionHosts.delete(session);
 }
 
+registerBeforeSaveSessionListener((session) => {
+  sessionHosts.get(session)?.dispatchHook("onBeforeSave");
+});
+
+export interface BattleStateOverride {
+  switches: Record<string, boolean>;
+  variables: Record<string, number>;
+}
+
+function remapBundledAssetArgs(
+  plugin: ProjectPlugin,
+  apiName: string,
+  args: readonly unknown[],
+): readonly unknown[] {
+  const map = plugin.bundledAssetMap;
+  if (!map || args.length === 0) return args;
+  if (apiName === "playSe" || apiName === "playBgm" || apiName === "playSound") {
+    const first = args[0];
+    if (typeof first === "string" && Object.prototype.hasOwnProperty.call(map, first)) {
+      return [map[first]!, ...args.slice(1)];
+    }
+  }
+  return args;
+}
+
 /** Light direct sync game.* fallback when no active Interpreter HostContext is bound (e.g., during field hooks or battle). */
-function fallbackSyncGameCall(project: Project, session: PlaySession, name: string, args: readonly unknown[]): unknown {
+function fallbackSyncGameCall(
+  project: Project,
+  session: PlaySession,
+  name: string,
+  args: readonly unknown[],
+  battleStateOverride?: BattleStateOverride,
+): unknown {
+  const switches = battleStateOverride ? battleStateOverride.switches : session.switches;
+  const variables = battleStateOverride ? battleStateOverride.variables : session.variables;
   const resolveSwitchId = (raw: unknown): string => {
     const id = String(raw ?? "");
     if (!id) return "";
@@ -290,30 +323,30 @@ function fallbackSyncGameCall(project: Project, session: PlaySession, name: stri
   switch (name) {
     case "getSwitch": {
       const id = resolveSwitchId(args[0]);
-      return id ? session.switches[id] === true : false;
+      return id ? switches[id] === true : false;
     }
     case "setSwitch": {
       const id = resolveSwitchId(args[0]);
-      if (id) session.switches[id] = Boolean(args[1]);
+      if (id) switches[id] = Boolean(args[1]);
       return undefined;
     }
     case "getVar": {
       const id = resolveVarId(args[0]);
-      return id ? (session.variables[id] ?? 0) : 0;
+      return id ? (variables[id] ?? 0) : 0;
     }
     case "setVar": {
       const id = resolveVarId(args[0]);
       const val = Number(args[1]);
       if (!Number.isFinite(val)) throw new TypeError("game.setVar: value must be finite");
-      if (id) session.variables[id] = Math.trunc(val);
+      if (id) variables[id] = Math.trunc(val);
       return undefined;
     }
     case "addVar": {
       const id = resolveVarId(args[0]);
       const delta = Number(args[1]);
       if (!Number.isFinite(delta)) throw new TypeError("game.addVar: delta must be finite");
-      const next = (session.variables[id] ?? 0) + Math.trunc(delta);
-      if (id) session.variables[id] = next;
+      const next = (variables[id] ?? 0) + Math.trunc(delta);
+      if (id) variables[id] = next;
       return next;
     }
     case "getText": {
@@ -425,6 +458,7 @@ export class PluginHost {
   private globalMeta: GlobalPluginMetaMap;
   private tickAccumulatorMs = 0;
   private activeHostCtx: HostContext | undefined;
+  private battleStateOverride: BattleStateOverride | undefined;
   private queuedCommands: Command[] = [];
   private disposed = false;
 
@@ -476,7 +510,7 @@ export class PluginHost {
     const callGameFn = vm.newFunction("callGame", (nameH, argsH) => {
       const name = vm.getString(nameH);
       const rawArgs = JSON.parse(vm.getString(argsH)) as unknown;
-      const args = Array.isArray(rawArgs) ? rawArgs : [];
+      const args = remapBundledAssetArgs(inst.plugin, name, Array.isArray(rawArgs) ? rawArgs : []);
       if (WRITE_GAME_APIS.has(name) && !inst.permissions.has("runtime:state")) {
         throw new Error(`Permission denied: plugin "${inst.plugin.id}" needs "runtime:state" to call game.${name}().`);
       }
@@ -486,12 +520,12 @@ export class PluginHost {
       }
       const ctx = this.activeHostCtx ?? this.options.getHostContext?.();
       let result: unknown;
-      if (ctx) {
+      if (ctx && !this.battleStateOverride) {
         const impl = HOST_API[name as keyof typeof HOST_API];
         if (!impl) throw new Error(`Unknown game API: ${name}`);
         result = (impl as (c: HostContext, a: readonly unknown[]) => unknown)(ctx, args);
       } else {
-        result = fallbackSyncGameCall(this.project, this.session, name, args);
+        result = fallbackSyncGameCall(this.project, this.session, name, args, this.battleStateOverride);
       }
       return vm.newString(JSON.stringify({ v: result }));
     });
@@ -499,7 +533,7 @@ export class PluginHost {
     const queueAwaitFn = vm.newFunction("queueAwait", (nameH, argsH) => {
       const name = vm.getString(nameH);
       const rawArgs = JSON.parse(vm.getString(argsH)) as unknown;
-      const args = Array.isArray(rawArgs) ? rawArgs : [];
+      const args = remapBundledAssetArgs(inst.plugin, name, Array.isArray(rawArgs) ? rawArgs : []);
       const ctx = this.activeHostCtx ?? this.options.getHostContext?.();
       if (!ctx) {
         throw new Error(`game.${name}() can only be awaited inside a pluginCommand.`);
@@ -659,13 +693,23 @@ export class PluginHost {
       this.session.pluginState ??= {};
       this.session.pluginState[id] = checked.value;
     } else if (this.options.storage === null) {
-      this.globalMeta[id] = checked.value;
-    } else {
-      const candidate: GlobalPluginMetaMap = { ...this.globalMeta, [id]: checked.value };
-      if (!writePluginGlobalMeta(candidate, this.options.storage)) {
-        throw new Error(`Failed to persist globalMeta for plugin "${id}" (storage unavailable or quota exceeded).`);
+      if (!Object.prototype.hasOwnProperty.call(this.globalMeta, id) && Object.keys(this.globalMeta).length >= PLUGIN_LIMITS.maxPluginsPerProject) {
+        throw new Error(`Global metadata capacity (${PLUGIN_LIMITS.maxPluginsPerProject} plugins) reached; cannot store new plugin "${id}".`);
       }
       this.globalMeta[id] = checked.value;
+    } else {
+      if (!Object.prototype.hasOwnProperty.call(this.globalMeta, id) && Object.keys(this.globalMeta).length >= PLUGIN_LIMITS.maxPluginsPerProject) {
+        throw new Error(`Global metadata capacity (${PLUGIN_LIMITS.maxPluginsPerProject} plugins) reached; cannot store new plugin "${id}".`);
+      }
+      const candidate: GlobalPluginMetaMap = { ...this.globalMeta, [id]: checked.value };
+      const normalized = normalizeGlobalPluginMetaMap(candidate);
+      if (!Object.prototype.hasOwnProperty.call(normalized, id)) {
+        throw new Error(`Failed to persist globalMeta for plugin "${id}" (dropped by storage limits).`);
+      }
+      if (!writePluginGlobalMeta(normalized, this.options.storage)) {
+        throw new Error(`Failed to persist globalMeta for plugin "${id}" (storage unavailable or quota exceeded).`);
+      }
+      this.globalMeta = normalized;
     }
     return undefined;
   }
@@ -893,6 +937,20 @@ export class PluginHost {
     }
   }
 
+  get hasHudPlugins(): boolean {
+    return this.instances.some((inst) => !inst.isolated && Boolean(inst.vm) && inst.permissions.has("runtime:hud"));
+  }
+
+  withBattleStateOverride<T>(state: BattleStateOverride | undefined, fn: () => T): T {
+    const prev = this.battleStateOverride;
+    this.battleStateOverride = state;
+    try {
+      return fn();
+    } finally {
+      this.battleStateOverride = prev;
+    }
+  }
+
   /** Collects sanitized Phase 2 HUD/Overlay widgets from all active plugins with `"runtime:hud"`. */
   collectHud(
     allowedResourceIds?: ReadonlySet<string>,
@@ -903,7 +961,10 @@ export class PluginHost {
       if (!inst.permissions.has("runtime:hud")) continue;
       const res = this.invokeHook(inst, "onHud", undefined, PLUGIN_LIMITS.fieldHookCpuMs);
       if (!res.has || !res.value) continue;
-      const sanitized = sanitizeHudOutputs(res.value, { allowedResourceIds });
+      const sanitized = sanitizeHudOutputs(res.value, {
+        allowedResourceIds,
+        resourceIdAliases: inst.plugin.bundledAssetMap,
+      });
       for (const entry of sanitized) {
         const scene = entry.scene ?? (entry.slot === "overlay.battleHand" ? "battle" : "all");
         if (options?.inBattle === true && scene === "field") continue;
@@ -953,7 +1014,10 @@ export class PluginHost {
       } else {
         const raw = JSON.parse(vm.getString(res.value)) as unknown;
         res.value.dispose();
-        output = sanitizeUiNode(raw, { allowedResourceIds });
+        output = sanitizeUiNode(raw, {
+          allowedResourceIds,
+          resourceIdAliases: inst.plugin.bundledAssetMap,
+        });
         inst.failures = 0;
       }
     } catch (error) {

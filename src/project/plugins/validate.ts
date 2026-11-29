@@ -376,6 +376,17 @@ export function normalizeProjectPlugins(raw: unknown): ProjectPlugin[] | undefin
     const apiVersion = typeof r.apiVersion === "number" && Number.isInteger(r.apiVersion) ? r.apiVersion : validated.manifest.apiVersion;
     const params = coercePluginParams(validated.manifest.params, r.params);
     const origin = normalizeOrigin(r.origin);
+    let bundledAssetMap: Record<string, string> | undefined;
+    if (r.bundledAssetMap && typeof r.bundledAssetMap === "object" && !Array.isArray(r.bundledAssetMap)) {
+      const cleanMap: Record<string, string> = {};
+      for (const [origId, mappedId] of Object.entries(r.bundledAssetMap as Record<string, unknown>)) {
+        if (FORBIDDEN_KEYS.has(origId)) continue;
+        if (typeof origId === "string" && origId.trim() && typeof mappedId === "string" && mappedId.trim()) {
+          cleanMap[origId.trim().slice(0, 128)] = mappedId.trim().slice(0, 128);
+        }
+      }
+      if (Object.keys(cleanMap).length > 0) bundledAssetMap = cleanMap;
+    }
     out.push({
       id,
       enabled,
@@ -387,6 +398,7 @@ export function normalizeProjectPlugins(raw: unknown): ProjectPlugin[] | undefin
       manifest: validated.manifest,
       params,
       ...(origin ? { origin } : {}),
+      ...(bundledAssetMap ? { bundledAssetMap } : {}),
     });
   }
   out.sort((a, b) => a.order - b.order);

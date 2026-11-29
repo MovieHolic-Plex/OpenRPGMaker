@@ -197,9 +197,14 @@ export interface BattlePluginDamageContext {
   readonly magical: boolean;
 }
 
+export interface BattlePluginMutableState {
+  switches: Record<string, boolean>;
+  variables: Record<string, number>;
+}
+
 export interface BattlePluginHooks {
-  readonly onBattleStart?: (troopId: TroopId) => void;
-  readonly onTurnStart?: (turn: number, troopId: TroopId) => void;
+  readonly onBattleStart?: (troopId: TroopId, battleState?: BattlePluginMutableState) => void;
+  readonly onTurnStart?: (turn: number, troopId: TroopId, battleState?: BattlePluginMutableState) => void;
   readonly onModifyDamage?: (ctx: BattlePluginDamageContext) => number;
   readonly onBattleEnd?: (result: BattleResult, troopId: TroopId) => void;
 }

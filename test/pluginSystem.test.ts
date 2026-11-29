@@ -336,6 +336,8 @@ describe("OPRN Plugin System (Phase 1–4 & Security L1–L5)", () => {
     expect(applied.pluginIds).toEqual(["stamina-dash"]);
     expect(target.plugins?.[0]?.origin?.source).toBe("store");
     expect(target.plugins?.[0]?.compiled.length).toBeGreaterThan(20);
+    // Security CWE-863: new store plugin with compiled permissions stays disabled unless explicitly approved.
+    expect(target.plugins?.[0]?.enabled).toBe(false);
 
     // Permission escalation on upgrade must throw unless explicitly approved
     const escalatedManifest = structuredClone(built.manifest);

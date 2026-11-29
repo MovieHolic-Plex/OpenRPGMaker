@@ -524,7 +524,14 @@ export function adoptLegacyExportSaves(storage: Storage, namespace: string): num
   return copied;
 }
 
+let beforeSaveSessionListener: ((session: PlaySession) => void) | undefined;
+
+export function registerBeforeSaveSessionListener(listener: (session: PlaySession) => void): void {
+  beforeSaveSessionListener = listener;
+}
+
 export function createSaveSnapshot(project: Project, input: PlaySession): SaveSnapshot {
+  beforeSaveSessionListener?.(input);
   const session = prepareLifeSnapshot(project, input);
   const normalizedItems = normalizeItemTransitionState(session, project.database.items);
   const bundleReceiptIds = normalizedBundleReceiptIds(session.completedBundleIds, session.bundleRewardAppliedIds);

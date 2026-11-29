@@ -342,6 +342,8 @@ export interface ApplyContext {
   };
   /** 업데이트 시 권한 상승이 감지될 때 사용자가 명시 승인했는가. 기본 false(상승 시 거부). */
   readonly allowPermissionEscalation?: boolean;
+  /** 신규 플러그인 설치 시 컴파일된 권한을 사용자가 명시 승인했는가. 기본 false(권한 있는 신규 플러그인은 비활성화 상태로 설치). */
+  readonly approveNewPluginPermissions?: boolean;
 }
 
 export interface ApplyResult {
@@ -553,7 +555,12 @@ function applyPackPlugins(
       finalManifest = res.manifest;
       compiled = res.compiled;
       sourceHash = res.sourceHash;
-      enabled = existing?.enabled ?? true;
+      if (existing) {
+        enabled = existing.enabled;
+      } else {
+        // CWE-863: Never auto-enable a newly installed store plugin with unapproved compiled permissions.
+        enabled = finalManifest.permissions.length === 0 || context.approveNewPluginPermissions === true;
+      }
     }
 
     if (existing) {
@@ -567,6 +574,10 @@ function applyPackPlugins(
     const manifestWithAssets: PluginManifest = remappedAssets?.length
       ? { ...finalManifest, bundledAssetIds: remappedAssets }
       : finalManifest;
+    const bundledAssetMap: Record<string, string> = {};
+    for (const [origId, installedId] of assetIdMap.entries()) {
+      if (origId !== installedId) bundledAssetMap[origId] = installedId;
+    }
 
     const record: ProjectPlugin = {
       id: manifestWithAssets.id,
@@ -585,6 +596,7 @@ function applyPackPlugins(
         license: manifest.license,
         author: context.author,
       },
+      ...(Object.keys(bundledAssetMap).length > 0 ? { bundledAssetMap } : {}),
     };
     if (existingIdx >= 0) list[existingIdx] = record;
     else list.push(record);

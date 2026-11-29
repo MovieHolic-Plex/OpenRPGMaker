@@ -289,7 +289,31 @@ const dryRunPluginTool: ToolDefinition = {
   },
 };
 
-let pendingEditorResult: { key: string; result: { ok: boolean; summary?: string; data?: unknown; error?: string; changed: boolean; nextProject?: Project } } | undefined;
+type PreparedEditorEntry = {
+  readonly baseFingerprint: string;
+  readonly result: { ok: boolean; summary?: string; data?: unknown; error?: string; changed: boolean; nextProject?: Project };
+};
+
+const pendingEditorResults = new WeakMap<Project, Map<string, PreparedEditorEntry[]>>();
+
+function stableArgsKey(value: unknown): string {
+  if (value === null || typeof value !== "object") return JSON.stringify(value);
+  if (Array.isArray(value)) return `[${value.map(stableArgsKey).join(",")}]`;
+  const entries = Object.entries(value as Record<string, unknown>).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+  return `{${entries.map(([k, v]) => `${JSON.stringify(k)}:${stableArgsKey(v)}`).join(",")}}`;
+}
+
+function projectMutationFingerprint(project: Project): string {
+  const mapSig = Object.values(project.maps)
+    .map((m) => `${m.id}:${m.width}x${m.height}:${m.events.length}`)
+    .sort()
+    .join(",");
+  const pluginSig = (project.plugins ?? [])
+    .map((p) => `${p.id}:${p.enabled ? 1 : 0}:${p.sourceHash}`)
+    .join(",");
+  const db = project.database;
+  return `${mapSig}|${pluginSig}|i${db.items.length}:a${db.actors.length}:s${db.skills.length}:e${db.enemies.length}|${JSON.stringify(project.pluginData ?? null)}`;
+}
 
 const runPluginEditorActionTool: ToolDefinition = {
   name: "run_plugin_editor_action",
@@ -313,14 +337,26 @@ const runPluginEditorActionTool: ToolDefinition = {
     if (!plugin || !plugin.enabled) return;
     const actionId = str(args.actionId);
     const aiToolName = str(args.aiToolName);
-    const key = `${id}:${actionId}:${aiToolName}`;
+    const callArgs = (args.args as Record<string, unknown>) ?? {};
+    const key = `${id}:${actionId}:${aiToolName}:${stableArgsKey(callArgs)}`;
+    const baseFingerprint = projectMutationFingerprint(project);
+    let result: PreparedEditorEntry["result"] | undefined;
     if (aiToolName) {
-      const res = await runPluginEditorAiTool(project, plugin, aiToolName, (args.args as Record<string, unknown>) ?? {});
-      pendingEditorResult = { key, result: { ok: res.ok, data: res.data, error: res.error, changed: res.changed, nextProject: res.nextProject } };
+      const res = await runPluginEditorAiTool(project, plugin, aiToolName, callArgs);
+      result = { ok: res.ok, data: res.data, error: res.error, changed: res.changed, nextProject: res.nextProject };
     } else if (actionId) {
-      const res = await runPluginEditorAction(project, plugin, actionId, (args.args as Record<string, unknown>) ?? {});
-      pendingEditorResult = { key, result: { ok: res.ok, summary: res.summary, error: res.error, changed: res.changed, nextProject: res.nextProject } };
+      const res = await runPluginEditorAction(project, plugin, actionId, callArgs);
+      result = { ok: res.ok, summary: res.summary, error: res.error, changed: res.changed, nextProject: res.nextProject };
     }
+    if (!result) return;
+    let perProject = pendingEditorResults.get(project);
+    if (!perProject) {
+      perProject = new Map();
+      pendingEditorResults.set(project, perProject);
+    }
+    const queue = perProject.get(key) ?? [];
+    queue.push({ baseFingerprint, result });
+    perProject.set(key, queue);
   },
   run(project: Project, args): ToolExecResult {
     const id = str(args.pluginId);
@@ -332,16 +368,23 @@ const runPluginEditorActionTool: ToolDefinition = {
     if (!actionId && !aiToolName) {
       throw new ToolError("Provide either `actionId` or `aiToolName`.", { code: "invalid-args" });
     }
-    const key = `${id}:${actionId}:${aiToolName}`;
-    const prepared = pendingEditorResult?.key === key ? pendingEditorResult.result : undefined;
-    pendingEditorResult = undefined;
-    if (!prepared) {
-      throw new ToolError("Editor plugin action was not prepared. Retry the tool call.", { code: "not-prepared" });
+    const callArgs = (args.args as Record<string, unknown>) ?? {};
+    const key = `${id}:${actionId}:${aiToolName}:${stableArgsKey(callArgs)}`;
+    const perProject = pendingEditorResults.get(project);
+    const queue = perProject?.get(key);
+    const entry = queue?.shift();
+    if (queue && queue.length === 0) perProject?.delete(key);
+    if (!entry) {
+      throw new ToolError("Editor plugin action was not prepared for this project/arguments. Retry the tool call.", { code: "not-prepared" });
     }
+    const prepared = entry.result;
     if (!prepared.ok) {
       throw new ToolError(prepared.error ?? "Editor plugin action failed.", { code: "plugin-editor-error" });
     }
     if (prepared.changed && prepared.nextProject) {
+      if (projectMutationFingerprint(project) !== entry.baseFingerprint) {
+        throw new ToolError("Project changed between prepare and run; refusing stale plugin editor commit. Retry the tool call.", { code: "stale-prepare" });
+      }
       Object.assign(project, prepared.nextProject);
     }
     return {
