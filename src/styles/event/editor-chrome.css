@@ -2,6 +2,64 @@
    헤더를 이름 입력 한 칸으로 읽고, 페이지 동작·고급 설정은 ⋯ 와 접힘 뒤로 보낸다.
    노드는 지우지 않는다 — 고급에서 다시 보이고, 단위 테스트는 숨은 버튼도 누른다. */
 
+/* 이벤트 편집기 헤더 왼쪽 위 작은 AI 숫자 아이콘 (맵 위 배지·맵 목록 배지와 동일 규격) */
+.event-editor-modal-header .event-editor-ai-badge {
+  align-items: center;
+  background: var(--event-ai-tone, var(--accent));
+  border: var(--stroke-1) solid transparent;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--event-ai-tone, var(--accent)) 24%, transparent);
+  box-sizing: border-box;
+  color: var(--on-accent);
+  cursor: pointer;
+  display: inline-flex;
+  flex: 0 0 auto;
+  font: 700 10.5px/1 var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  height: 18px;
+  justify-content: center;
+  margin-right: 2px;
+  min-width: 18px;
+  padding: 0 5px;
+  white-space: nowrap;
+}
+
+.event-editor-modal-header .event-editor-ai-badge[hidden] {
+  display: none;
+}
+
+.event-editor-modal-header .event-editor-ai-badge[data-state="running"] {
+  animation: event-editor-ai-pulse 1.4s ease-in-out infinite;
+}
+
+.event-editor-modal-header .event-editor-ai-badge[data-state="queued"] {
+  background: var(--warning);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--warning) 26%, transparent);
+}
+
+.event-editor-modal-header .event-editor-ai-badge[data-state="done"] {
+  background: var(--success);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--success) 26%, transparent);
+}
+
+.event-editor-modal-header .event-editor-ai-badge[data-state="error"] {
+  background: var(--danger, var(--warning));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--danger, var(--warning)) 28%, transparent);
+}
+
+@keyframes event-editor-ai-pulse {
+  50% {
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--event-ai-tone, var(--accent)) 12%, transparent);
+    opacity: 0.88;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .event-editor-modal-header .event-editor-ai-badge[data-state="running"] {
+    animation: none;
+  }
+}
+
 .event-editor-modal-header .event-editor-name-field {
   align-items: center;
   display: flex;

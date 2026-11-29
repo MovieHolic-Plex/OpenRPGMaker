@@ -1,5 +1,6 @@
 import { AI_RUNTIME_UNAVAILABLE_SUMMARY, describeAiFailure, isAiRuntimeUnavailable } from "@/editor/panels/assistantErrorDetail";
 import { editorState } from "@/editor/editorState";
+import { registerEventAiRun, type EventAiRunHandle } from "@/editor/eventAiStatus";
 import { showConfirm } from "@/editor/ui/modal";
 import { isTopModal, registerModal, unregisterModal } from "@/editor/ui/modalStack";
 import { store } from "@/project/store";
@@ -198,6 +199,16 @@ function openCapsule(anchor: HTMLButtonElement, target: SmallTaskTarget | null):
     closeButton.textContent = "취소";
     status.textContent = "작업 중…";
     status.classList.add("is-working");
+    const eventRunHandle: EventAiRunHandle | null = target.kind === "event"
+      ? registerEventAiRun({
+          mapId: target.mapId,
+          eventId: target.eventId,
+          kind: "small-task",
+          prompt: request,
+          stage: "작업 중…",
+          cancel: () => owner.abort(),
+        })
+      : null;
     try {
       const [{ runSmallTask }, { smallTaskBase, commitSmallTask }, { plainSummary }] = await Promise.all([
         import("./run"), import("./history"), import("./plainSummary"),
@@ -206,22 +217,26 @@ function openCapsule(anchor: HTMLButtonElement, target: SmallTaskTarget | null):
       const before = smallTaskBase(live, target);
       const after = await runSmallTask(before, target, request, owner.signal, live);
       owner.signal.throwIfAborted();
-      if (!box.isConnected) { close(); return; }
+      if (!box.isConnected) { eventRunHandle?.dismiss(); close(); return; }
       const summary = plainSummary(before, after);
       if (shouldPreview) {
         if (!summary.lines.length) {
+          eventRunHandle?.dismiss();
           status.textContent = "바뀐 내용이 없어요.";
           return;
         }
+        eventRunHandle?.setStage("적용 확인 대기 중");
         const approved = await confirmPreview(summary);
         owner.signal.throwIfAborted();
         if (!approved) {
+          eventRunHandle?.dismiss();
           status.textContent = "취소했어요.";
           return;
         }
       }
       const receipt = commitSmallTask(live, before, after, target);
       if (receipt) {
+        eventRunHandle?.succeed(summary.headline);
         form.remove();
         title.textContent = summary.headline;
         title.setAttribute("data-i18n-skip", "");
@@ -250,11 +265,18 @@ function openCapsule(anchor: HTMLButtonElement, target: SmallTaskTarget | null):
         status.replaceChildren(...(details.length ? [el("ul", { children: details.map(text => el("li", { text, attrs: { "data-i18n-skip": "" } })) })] : []), undo);
         undo.focus();
         place();
-      } else status.textContent = "바뀐 내용이 없어요.";
+      } else {
+        eventRunHandle?.dismiss();
+        status.textContent = "바뀐 내용이 없어요.";
+      }
     } catch (error) {
-      if (!owner.signal.aborted) {
+      if (owner.signal.aborted) {
+        eventRunHandle?.dismiss();
+      } else {
         log.error("Request failed", error);
-        status.textContent = smallTaskErrorMessage(error);
+        const msg = smallTaskErrorMessage(error);
+        eventRunHandle?.fail(msg);
+        status.textContent = msg;
       }
     } finally {
       // 중단으로 상자가 남아 있으면 입력도 다시 연다. abort 면 잠금을 그대로 두던 경로가 있었다.

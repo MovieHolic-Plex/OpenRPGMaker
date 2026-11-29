@@ -92,9 +92,17 @@ export class EventAiQueue {
   private readonly controllers = new Map<number, AbortController>();
   private readonly listeners = new Set<Listener>();
   private seq = 0;
-  readonly settings: EventAiQueueSettings = { concurrency: DEFAULT_CONCURRENCY, autoPlace: false };
+  readonly settings: EventAiQueueSettings;
 
-  constructor(private readonly deps: EventAiQueueDeps = defaultDeps) {}
+  constructor(
+    private readonly deps: EventAiQueueDeps = defaultDeps,
+    initialSettings?: Partial<EventAiQueueSettings>,
+  ) {
+    this.settings = {
+      concurrency: initialSettings?.concurrency ?? DEFAULT_CONCURRENCY,
+      autoPlace: initialSettings?.autoPlace ?? false,
+    };
+  }
 
   subscribe(listener: Listener): () => void {
     this.listeners.add(listener);
@@ -274,7 +282,8 @@ export class EventAiQueue {
   }
 }
 
-export const eventAiQueue = new EventAiQueue();
+/** 에디터 공용 큐: 우클릭 「AI로 여기에 이벤트」는 완료 즉시 칸에 배치하고 왼쪽 위 숫자 배지로만 진행을 보인다. */
+export const eventAiQueue = new EventAiQueue(defaultDeps, { autoPlace: true });
 
 let projectWatch: (() => void) | null = null;
 /** 프로젝트 교체를 지켜보다 작업함을 비운다. 편집기 부팅에서 한 번 부른다. */

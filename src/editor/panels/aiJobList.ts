@@ -1,25 +1,23 @@
 // editor/panels/aiJobList.ts
-// 「작업 목록」의 모델 — 흩어진 AI 일의 다섯 줄기를 한 줄 목록(번호·종류·한 줄 요약·맵 좌표·상태)으로 모은다.
-//
-// 줄기: 대화·팀 레인·드래그 영역(aiPresence 의 chat/region) · 다른 맵에서 도는 실행(background) · 바로 깔기 주문(stampOrderQueue) · 이벤트 AI 작업함(eventAiQueue).
-// 새 관측을 만들지 않는다 — 각 줄기가 이미 가진 상태를 읽어 사람의 말로 바꿀 뿐이다. 이벤트는 「보이기만」: 우클릭 J/K 일괄 배치와 별도 작업함 패널은 그대로 두고 여기서는 행으로만 나온다.
+// 「작업 목록」의 모델 — 조수 패널(대화·팀 레인·드래그 영역·다른 맵 배경 실행)의 일을 한 줄 목록으로 모은다.
+// 이벤트 내 AI(한 줄 고치기·조수에게 맡기기·우클릭 AI로 이벤트)는 오른쪽 조수에 띄우지 않고
+// 이벤트 왼쪽 위의 작은 숫자 아이콘으로만 표시한다(eventAiStatus.ts).
 //
 // 렉 방지(핵심, 2026-10-16):
 //  - 조수 이벤트가 초당 수십 건 와도 이 모듈은 **프레임당 한 번만** 계산한다(`createFrameBatch`). 줄기 구독은 「바뀌었다」 표시만 한다.
 //  - 계산은 두 층이다. 요약(개수·가장 급한 상태)은 늘 — 접힌 도크·닫힌 목록이어도 상태 줄·레일 배지가 읽는다. 행(JobRow)은 **목록이 열려 있을 때만** 만든다(구독자가 있을 때).
 //  - 행은 시그니처가 같으면 직전 객체를 그대로 다시 쓴다. 보는 쪽이 `===` 로 바뀐 행만 고칠 수 있다(키 단위 diff).
-//  - 번호는 aiJobNumbers 하나다 — 지도 위 상자·핀·주문 사각형과 같은 번호·같은 색.
+//  - 번호는 aiJobNumbers 하나다 — 지도 위 상자·주문 사각형과 같은 번호·같은 색.
 
 import { jobNumber, jobTone, retainJobNumbers } from "@/editor/aiJobNumbers";
 import { editorState } from "@/editor/editorState";
 import { subscribeAgentGhostPreview } from "@/editor/agentGhostPreview";
 import { placedRegions } from "@/editor/aiMapPresence";
-import { eventAiQueue, type EventAiJob } from "@/editor/eventAiQueue/eventAiQueue";
 import { store } from "@/project/store";
 import { createFrameBatch } from "@/util/frameBatch";
 import { currentPresences, isActive, needsUser, subscribeAiPresence, summarizeJobs, type JobSummary, type Presence, type PresenceState } from "./aiPresence";
 
-export type JobKind = "chat" | "team" | "drag" | "region" | "background" | "event";
+export type JobKind = "chat" | "team" | "drag" | "region" | "background";
 
 export interface JobWhere {
   readonly x: number;
@@ -29,9 +27,9 @@ export interface JobWhere {
 }
 
 export interface JobRow {
-  /** 줄기를 가리지 않는 안정 열쇠: `p:<presence id>` · `event:<작업 id>`. */
+  /** 줄기를 가리지 않는 안정 열쇠: `p:<presence id>`. */
   readonly key: string;
-  /** 작업 번호 — 지도 위 상자·핀과 같다(aiJobNumbers). */
+  /** 작업 번호 — 지도 위 상자와 같다(aiJobNumbers). */
   readonly no: number;
   /** 번호에서 나온 색 번호(0~3). */
   readonly tone: number;
@@ -46,9 +44,7 @@ export interface JobRow {
   readonly where: JobWhere | null;
   /** 내 차례·실패일 때 이유. */
   readonly note: string;
-  readonly source:
-    | { readonly type: "presence"; readonly presence: Presence }
-    | { readonly type: "event"; readonly jobId: number };
+  readonly source: { readonly type: "presence"; readonly presence: Presence };
   /** 보이는 값이 같으면 같다. 행 재사용 판정에 쓴다. */
   readonly sig: string;
 }
@@ -71,35 +67,11 @@ function mapNameOf(mapId: string): string | null {
   return store.getCurrent().maps[mapId]?.name ?? null;
 }
 
-function eventState(job: EventAiJob): PresenceState | null {
-  switch (job.state) {
-    case "queued": return "waiting";
-    case "running": return "working";
-    case "ready": return "review";
-    case "failed": return "failed";
-    case "placed": return null;
-  }
-}
-
-function liveEventJobs(): readonly EventAiJob[] {
-  return eventAiQueue.list().filter(job => job.state !== "placed");
-}
-
 /** 상태 줄·레일이 읽는 요약. 끝난(적용됨) 일은 세지 않는다. */
 export function computeJobSummary(): JobSummary {
   const presences = summarizeJobs(currentPresences());
-  let eventRunning = 0; let eventReview = 0; let eventFailed = 0;
-  for (const job of liveEventJobs()) {
-    if (job.state === "queued" || job.state === "running") eventRunning += 1;
-    else if (job.state === "ready") eventReview += 1;
-    else if (job.state === "failed") eventFailed += 1;
-  }
-  const total = presences.total + eventRunning + eventReview + eventFailed;
-  if (total === 0) return EMPTY;
-  const review = presences.review + eventReview;
-  const failed = presences.failed + eventFailed;
-  const running = presences.running + eventRunning;
-  return { total, review, failed, running, top: review > 0 ? "review" : failed > 0 ? "failed" : running > 0 ? "running" : null };
+  if (presences.total === 0) return EMPTY;
+  return presences;
 }
 
 function whereSig(where: JobWhere | null): string {
@@ -134,25 +106,6 @@ function presenceRow(presence: Presence, kind: JobKind, where: JobWhere | null):
   });
 }
 
-function eventRow(job: EventAiJob): JobRow | null {
-  const state = eventState(job);
-  if (!state) return null;
-  const action = job.state === "ready" ? "배치 확인을 기다려요" : job.state === "failed" ? "만들지 못했어요" : job.stage || "만드는 중";
-  return row({
-    key: `event:${job.id}`,
-    no: jobNumber(`event:${job.id}`),
-    kind: "event",
-    state,
-    title: job.draft?.title ?? job.prompt,
-    action,
-    mapId: job.mapId,
-    mapName: mapNameOf(job.mapId),
-    where: { x: job.x, y: job.y, w: 1, h: 1 },
-    note: job.state === "failed" ? (job.error ?? "") : "",
-    source: { type: "event", jobId: job.id },
-  });
-}
-
 function kindOf(presence: Presence, chatCount: number): JobKind {
   if (presence.source === "region") return "region";
   if (presence.source === "background") return "background";
@@ -177,10 +130,6 @@ export function buildJobRows(previous: readonly JobRow[] = []): readonly JobRow[
     const where = regions.get(presence.id);
     out.push(presenceRow(presence, kindOf(presence, chatCount), where ? { x: where.x, y: where.y, w: where.width, h: where.height } : null));
   }
-  for (const job of liveEventJobs()) {
-    const built = eventRow(job);
-    if (built) out.push(built);
-  }
   out.sort(compareRows);
   // 시그니처가 같은 행은 직전 객체를 다시 쓴다.
   const before = new Map(previous.map(item => [item.key, item]));
@@ -197,7 +146,6 @@ function sameRows(a: readonly JobRow[], b: readonly JobRow[]): boolean {
 function liveKeys(): Set<string> {
   const live = new Set<string>();
   for (const presence of currentPresences()) live.add(`p:${presence.id}`);
-  for (const job of liveEventJobs()) live.add(`event:${job.id}`);
   return live;
 }
 
@@ -227,11 +175,8 @@ function markChanged(): void {
 
 function attach(): void {
   if (detach) return;
-  const offs = [
-    subscribeAiPresence(markChanged),
-    eventAiQueue.subscribe(markChanged),
-  ];
-  detach = () => { for (const off of offs) off(); detach = null; };
+  const off = subscribeAiPresence(markChanged);
+  detach = () => { off(); detach = null; };
 }
 
 function attachRows(): void {

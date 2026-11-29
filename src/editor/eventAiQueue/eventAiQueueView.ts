@@ -1,43 +1,33 @@
 // editor/eventAiQueue/eventAiQueueView.ts
-// 작업함의 화면 세 조각: 맵 칸 위 번호 핀, 칸 옆 한 줄 입력창, 캔버스 오른쪽의 작업함.
+// 맵 위 이벤트 AI 왼쪽 위 숫자 아이콘 레이어 + 우클릭 「AI로 여기에 이벤트」 한 줄 입력창.
 //
-// 흐름: 우클릭 → 「AI로 여기에 이벤트」 → 칸 옆 입력창에 한 줄 → Enter → 곧바로 다음 칸.
-// 결과를 기다리지 않는다. 끝난 것은 작업함 맨 위로 올라오고, 사람이 J/K 로 훑으며 Enter 로 배치한다.
-//
-// 핀은 DOM 이다(mapLocationLayer 와 같은 이유 — 번호 글자와 접근성을 Phaser 텍스처로 다시 만들
-// 이유가 없다). 좌표는 반드시 카메라 해석기(resolveRegionClientRect)로 바꾼다. 팬·줌 때마다
-// EditScene 이 repositionEventAiQueuePins() 를 불러 노드는 두고 좌표만 고쳐 쓴다.
+// 설계:
+//  - 이벤트 내부 AI(한 줄 고치기·경고 수리·조수에게 맡기기)와 우클릭 「AI로 여기에 이벤트」를
+//    오른쪽 조수나 별도 작업함 패널 없이 **맵 위 이벤트 타일 왼쪽 위의 작은 숫자 아이콘** 하나로 통일한다.
+//  - 아이콘은 DOM 이다(mapLocationLayer 와 같은 이유). 팬·줌 때마다 EditScene 이
+//    repositionEventAiQueuePins() 를 불러 노드는 두고 좌표만 고쳐 쓴다.
+//  - 아이콘을 누르면 그 칸 옆에 작은 상태 팝오버가 열려 진행 내용·중단·다시 시도·이벤트 열기를 할 수 있다.
 
 import { editorState } from "@/editor/editorState";
 import { focusEditorRegion } from "@/editor/editorReferenceNavigation";
-import { JOB_TONE_CSS, jobNumber, jobTone } from "@/editor/aiJobNumbers";
+import {
+  cancelEventAiRuns,
+  dismissEventAiStatus,
+  eventAiBadgesForMap,
+  subscribeEventAiStatus,
+  type EventAiBadge,
+} from "@/editor/eventAiStatus";
 import { yieldWhileGesture } from "@/editor/mapGestureState";
-import { createFrameBatch } from "@/util/frameBatch";
-import { resolveRegionClientRect } from "@/editor/regionClientRect";
 import { editorMapTileSize } from "@/editor/mapGeometry";
+import { openEventEditorModal } from "@/editor/panels/eventEditor/modal";
+import { resolveRegionClientRect } from "@/editor/regionClientRect";
 import { registerModal, unregisterModal } from "@/editor/ui/modalStack";
 import { store } from "@/project/store";
 import type { MapId } from "@/project/types";
 import { el } from "@/util/dom";
+import { createFrameBatch } from "@/util/frameBatch";
 import { toast } from "@/util/toast";
-import {
-  EVENT_AI_QUEUE_MAX_CONCURRENCY,
-  eventAiQueue,
-  watchEventAiQueueProject,
-  type EventAiJob,
-  type EventAiJobState,
-} from "./eventAiQueue";
-
-const STATE_LABEL: Readonly<Record<EventAiJobState, string>> = {
-  queued: "대기",
-  running: "만드는 중",
-  ready: "확인 대기",
-  failed: "막힘",
-  placed: "배치됨",
-};
-
-/** 사람이 먼저 봐야 하는 순서 — 막힘·확인이 위, 끝난 것은 아래. */
-const STATE_ORDER: Readonly<Record<EventAiJobState, number>> = { failed: 0, ready: 1, running: 2, queued: 3, placed: 4 };
+import { eventAiQueue, watchEventAiQueueProject } from "./eventAiQueue";
 
 const PROMPT_EXAMPLES: readonly { readonly label: string; readonly prompt: string }[] = [
   { label: "보물상자", prompt: "열면 회복약 2개를 주고, 이미 열었으면 «비어 있다»고 말한다" },
@@ -46,23 +36,22 @@ const PROMPT_EXAMPLES: readonly { readonly label: string; readonly prompt: strin
   { label: "한 번만 대화", prompt: "처음 말 걸면 인사하고, 두 번째부터는 «또 왔군» 이라고만 말하는 노인" },
 ];
 
-let pinLayer: HTMLElement | null = null;
-let tray: HTMLElement | null = null;
+let badgeLayer: HTMLElement | null = null;
 let popover: HTMLElement | null = null;
-let selectedJobId: number | null = null;
+let statusPopover: HTMLElement | null = null;
+let statusPopoverKey: string | null = null;
 let lastPrompt = PROMPT_EXAMPLES[0]!.prompt;
-let unsubscribe: (() => void) | null = null;
+let unsubscribeStatus: (() => void) | null = null;
 let unsubscribeEditor: (() => void) | null = null;
-let trayCollapsed = false;
+let unsubscribeStore: (() => void) | null = null;
 const gestureYield: { off: (() => void) | null; timer: ReturnType<typeof setTimeout> | null } = { off: null, timer: null };
 const refreshBatch = createFrameBatch(() => {
-  yieldWhileGesture(() => { renderTray(); renderPins(); }, gestureYield);
+  yieldWhileGesture(() => { renderBadges(); }, gestureYield);
 });
 
-/** 화면에 보이는 번호 — 작업 목록 행·지도 위 상자와 같은 번호(aiJobNumbers). 작업 id 와는 별개다. */
-function shownNumber(job: EventAiJob): number {
-  return jobNumber(`event:${job.id}`);
-}
+const badgeNodes = new Map<string, HTMLButtonElement>();
+const cellFrameNodes = new Map<string, HTMLElement>();
+let lastBadges = new Map<string, EventAiBadge>();
 
 function canvasHost(): HTMLElement | null {
   const host = document.querySelector<HTMLElement>('[data-testid="edit-canvas"]');
@@ -83,312 +72,275 @@ function cellRect(x: number, y: number, layer: HTMLElement, layerBounds?: DOMRec
   return { left: x * size, top: y * size, size };
 }
 
-function ensurePinLayer(): HTMLElement | null {
-  if (pinLayer?.isConnected) return pinLayer;
+function ensureBadgeLayer(): HTMLElement | null {
+  if (badgeLayer?.isConnected) return badgeLayer;
   const host = canvasHost();
   if (!host) return null;
-  pinLayer = el("div", { class: "event-ai-pin-layer", attrs: { "aria-hidden": "true" }, dataset: { testid: "event-ai-pin-layer" } });
-  host.append(pinLayer);
-  return pinLayer;
+  badgeLayer = el("div", {
+    class: "event-ai-pin-layer",
+    dataset: { testid: "event-ai-pin-layer" },
+  });
+  host.append(badgeLayer);
+  return badgeLayer;
 }
 
-/** 작업 id → 핀 노드. 핀이 달라지지 않은 이벤트는 DOM 을 건드리지 않는다(작업 20개가 단계마다 알려도 핀 20개를 다시 만들지 않는다). */
-const pinNodes = new Map<number, HTMLElement>();
+export function closeEventAiStatusPopover(): void {
+  if (!statusPopover) return;
+  unregisterModal(statusPopover);
+  statusPopover.remove();
+  statusPopover = null;
+  statusPopoverKey = null;
+}
 
-function renderPins(): void {
-  const layer = ensurePinLayer();
+function placeFloatingNearCell(node: HTMLElement, x: number, y: number): void {
+  const host = canvasHost();
+  const client = resolveRegionClientRect({ x, y, width: 1, height: 1 });
+  const bounds = host?.getBoundingClientRect?.();
+  if (!client || !bounds) return;
+  const width = node.offsetWidth || 280;
+  const height = node.offsetHeight || 130;
+  let left = client.x - bounds.left + client.width + 8;
+  if (left + width > bounds.width - 8) left = client.x - bounds.left - width - 8;
+  let top = client.y - bounds.top - 10;
+  top = Math.max(8, Math.min(top, bounds.height - height - 8));
+  node.style.left = Math.max(8, left) + "px";
+  node.style.top = top + "px";
+}
+
+function openStatusPopoverForBadge(badge: EventAiBadge): void {
+  closeEventAiPromptPopover();
+  if (statusPopover && statusPopoverKey === badge.key) {
+    closeEventAiStatusPopover();
+    return;
+  }
+  closeEventAiStatusPopover();
+  const host = canvasHost();
+  if (!host) return;
+  statusPopoverKey = badge.key;
+  statusPopover = buildStatusPopover(badge);
+  host.append(statusPopover);
+  placeFloatingNearCell(statusPopover, badge.x, badge.y);
+  registerModal(statusPopover, closeEventAiStatusPopover);
+}
+
+function buildStatusPopover(badge: EventAiBadge): HTMLElement {
+  const map = store.getCurrent().maps[badge.mapId];
+  const ev = badge.eventId ? map?.events.find((entry) => entry.id === badge.eventId) : undefined;
+  const heading = ev ? (ev.name?.trim() || "이벤트") : `새 이벤트 (${badge.x},${badge.y})`;
+  const stateText =
+    badge.state === "running"
+      ? (badge.queuedCount > 0 ? `실행 ${badge.runningCount} · 대기 ${badge.queuedCount}` : `AI ${badge.runningCount}개 실행 중`)
+      : badge.state === "queued"
+        ? `AI ${badge.queuedCount}개 대기 중`
+        : badge.state === "error"
+          ? "실패"
+          : "완료";
+
+  const items = badge.runs.map((run) => {
+    const sub = run.state === "error"
+      ? (run.error || "요청을 처리하지 못했어요.")
+      : run.stage || (run.state === "running" ? "작업 중…" : run.state === "queued" ? "앞선 요청을 기다리는 중" : "완료");
+    return el("li", {
+      class: "map-event-ai-status-item",
+      dataset: { state: run.state },
+      children: [
+        el("span", { class: "map-event-ai-status-prompt", text: run.prompt || heading }),
+        el("span", { class: "map-event-ai-status-sub", text: sub }),
+      ],
+    });
+  });
+
+  const actions = el("div", { class: "map-event-ai-status-actions" });
+  const btn = (text: string, testid: string, onClick: () => void, primary = false): HTMLButtonElement => el("button", {
+    class: "event-ai-btn" + (primary ? " is-primary" : ""),
+    attrs: { type: "button" },
+    dataset: { testid },
+    text,
+    on: { click: onClick },
+  }) as HTMLButtonElement;
+
+  if (badge.eventId) {
+    actions.append(btn("이벤트 열기", "event-ai-status-open", () => {
+      closeEventAiStatusPopover();
+      openEventEditorModal(badge.mapId, badge.eventId!);
+    }, true));
+  }
+  if (badge.cellJobId !== undefined) {
+    const job = eventAiQueue.get(badge.cellJobId);
+    if (job?.state === "ready") {
+      actions.append(btn("배치", "event-ai-status-place", () => {
+        eventAiQueue.place(job.id);
+        closeEventAiStatusPopover();
+      }, true));
+    }
+    if (job?.state === "failed") {
+      actions.append(btn("다시 시도", "event-ai-status-retry", () => {
+        eventAiQueue.retry(job.id);
+        closeEventAiStatusPopover();
+      }, true));
+    }
+  }
+  if (badge.activeCount > 0) {
+    actions.append(btn("중단", "event-ai-status-stop", () => {
+      if (badge.eventId) cancelEventAiRuns(badge.mapId, badge.eventId);
+      else if (badge.cellJobId !== undefined) eventAiQueue.discard(badge.cellJobId);
+      closeEventAiStatusPopover();
+    }));
+  } else if (badge.state === "error" || badge.state === "done") {
+    actions.append(btn("치우기", "event-ai-status-dismiss", () => {
+      if (badge.eventId) dismissEventAiStatus(badge.mapId, badge.eventId);
+      else if (badge.cellJobId !== undefined) eventAiQueue.discard(badge.cellJobId);
+      closeEventAiStatusPopover();
+    }));
+  }
+  actions.append(el("span", { class: "event-ai-spacer" }), btn("닫기", "event-ai-status-close", closeEventAiStatusPopover));
+
+  return el("section", {
+    class: "map-event-ai-status-pop",
+    attrs: { role: "dialog", "aria-label": `${heading} AI 상태` },
+    dataset: { testid: "event-ai-status-pop", x: String(badge.x), y: String(badge.y), badgeKey: badge.key },
+    children: [
+      el("div", {
+        class: "map-event-ai-status-head",
+        children: [
+          el("strong", { text: heading }),
+          el("span", { class: "map-event-ai-status-pill", dataset: { state: badge.state }, text: stateText }),
+        ],
+      }),
+      el("ul", { class: "map-event-ai-status-list", children: items }),
+      actions,
+    ],
+  });
+}
+
+function renderBadges(): void {
+  const layer = ensureBadgeLayer();
   if (!layer) return;
   const mapId = currentMapId();
-  const jobs = eventAiQueue.list().filter((job) => job.mapId === mapId && job.state !== "placed");
-  const live = new Set<number>();
+  const badges = eventAiBadgesForMap(mapId);
+  const nextMap = new Map<string, EventAiBadge>();
   let structural = false;
-  for (const job of jobs) {
-    live.add(job.id);
-    const no = shownNumber(job);
-    let pin = pinNodes.get(job.id);
-    if (!pin || !pin.isConnected) {
-      pin = el("span", { class: "event-ai-pin", dataset: { testid: "event-ai-pin", jobId: String(job.id), x: String(job.x), y: String(job.y) } });
-      pinNodes.set(job.id, pin);
-      layer.append(pin);
+
+  for (const badge of badges) {
+    nextMap.set(badge.key, badge);
+    let btn = badgeNodes.get(badge.key);
+    if (!btn || !btn.isConnected) {
+      btn = el("button", {
+        class: "map-event-ai-badge",
+        attrs: { type: "button", translate: "no" },
+        dataset: { testid: "event-ai-badge", badgeKey: badge.key },
+        on: {
+          click: (event) => {
+            event.stopPropagation();
+            const live = lastBadges.get(badge.key);
+            if (live) openStatusPopoverForBadge(live);
+          },
+        },
+      }) as HTMLButtonElement;
+      badgeNodes.set(badge.key, btn);
+      layer.append(btn);
       structural = true;
     }
-    const selected = job.id === selectedJobId;
-    if (pin.classList.contains("is-selected") !== selected) pin.classList.toggle("is-selected", selected);
-    if (pin.dataset.state !== job.state) pin.dataset.state = job.state;
-    const tone = jobTone(no);
-    if (pin.dataset.tone !== String(tone)) { pin.dataset.tone = String(tone); pin.style.setProperty("--event-ai-tone", JOB_TONE_CSS[tone]!); }
-    const text = String(no);
-    if (pin.textContent !== text) pin.textContent = text;
+    if (btn.dataset.x !== String(badge.x)) btn.dataset.x = String(badge.x);
+    if (btn.dataset.y !== String(badge.y)) btn.dataset.y = String(badge.y);
+    if (btn.dataset.state !== badge.state) btn.dataset.state = badge.state;
+    if (btn.dataset.count !== String(badge.activeCount)) btn.dataset.count = String(badge.activeCount);
+    if (badge.eventId && btn.dataset.eventId !== badge.eventId) btn.dataset.eventId = badge.eventId;
+    if (badge.cellJobId !== undefined && btn.dataset.jobId !== String(badge.cellJobId)) btn.dataset.jobId = String(badge.cellJobId);
+    btn.style.setProperty("--event-ai-tone", badge.toneCss);
+    if (btn.textContent !== badge.text) btn.textContent = badge.text;
+    if (btn.title !== badge.title) btn.title = badge.title;
+    if (btn.getAttribute("aria-label") !== badge.title) btn.setAttribute("aria-label", badge.title);
+
+    // 빈 칸 생성 작업(AI로 여기에 이벤트)은 해당 칸 윤곽도 은은히 표시해 어느 칸인지 알게 한다.
+    if (badge.cellJobId !== undefined) {
+      let frame = cellFrameNodes.get(badge.key);
+      if (!frame || !frame.isConnected) {
+        frame = el("span", {
+          class: "map-event-ai-cell-frame",
+          attrs: { "aria-hidden": "true" },
+          dataset: { testid: "event-ai-cell-frame", badgeKey: badge.key },
+        });
+        cellFrameNodes.set(badge.key, frame);
+        layer.prepend(frame);
+        structural = true;
+      }
+      if (frame.dataset.x !== String(badge.x)) frame.dataset.x = String(badge.x);
+      if (frame.dataset.y !== String(badge.y)) frame.dataset.y = String(badge.y);
+      if (frame.dataset.state !== badge.state) frame.dataset.state = badge.state;
+      frame.style.setProperty("--event-ai-tone", badge.toneCss);
+    }
   }
-  for (const [id, pin] of pinNodes) {
-    if (live.has(id)) continue;
-    pin.remove();
-    pinNodes.delete(id);
+
+  for (const [key, node] of badgeNodes) {
+    if (nextMap.has(key)) continue;
+    node.remove();
+    badgeNodes.delete(key);
     structural = true;
   }
-  if (structural || jobs.length > 0) repositionEventAiQueuePins();
+  for (const [key, frame] of cellFrameNodes) {
+    const live = nextMap.get(key);
+    if (live && live.cellJobId !== undefined) continue;
+    frame.remove();
+    cellFrameNodes.delete(key);
+    structural = true;
+  }
+
+  lastBadges = nextMap;
+
+  // 열려 있던 상태 팝오버가 있으면 최신 내용으로 갱신하고, 작업이 사라졌으면 닫는다.
+  if (statusPopover && statusPopoverKey) {
+    const updated = nextMap.get(statusPopoverKey);
+    if (!updated) {
+      closeEventAiStatusPopover();
+    } else {
+      const host = canvasHost();
+      if (host) {
+        unregisterModal(statusPopover);
+        const replacement = buildStatusPopover(updated);
+        statusPopover.replaceWith(replacement);
+        statusPopover = replacement;
+        placeFloatingNearCell(statusPopover, updated.x, updated.y);
+        registerModal(statusPopover, closeEventAiStatusPopover);
+      }
+    }
+  }
+
+  if (structural || badges.length > 0) repositionEventAiQueuePins();
 }
 
 /** 카메라가 움직이면 EditScene 이 부른다. 노드는 그대로, 좌표만. */
 export function repositionEventAiQueuePins(): void {
-  const layer = pinLayer;
+  const layer = badgeLayer;
   if (!layer?.isConnected) return;
-  const pins = layer.querySelectorAll<HTMLElement>(".event-ai-pin");
-  if (pins.length > 0) {
-    // 레이어 사각형은 한 번만 읽는다 — 핀마다 읽고 쓰면 핀 수만큼 강제 레이아웃이 돈다.
+  const badges = layer.querySelectorAll<HTMLElement>(".map-event-ai-badge");
+  const frames = layer.querySelectorAll<HTMLElement>(".map-event-ai-cell-frame");
+  if (badges.length > 0 || frames.length > 0) {
     const bounds = layer.getBoundingClientRect?.();
-    for (const pin of pins) {
-      const rect = cellRect(Number(pin.dataset.x), Number(pin.dataset.y), layer, bounds);
-      const left = rect.left + "px"; const top = rect.top + "px"; const size = rect.size + "px";
-      if (pin.style.left !== left) pin.style.left = left;
-      if (pin.style.top !== top) pin.style.top = top;
-      if (pin.style.width !== size) { pin.style.width = size; pin.style.height = size; }
+    for (const frame of frames) {
+      const rect = cellRect(Number(frame.dataset.x), Number(frame.dataset.y), layer, bounds);
+      const left = `${rect.left}px`;
+      const top = `${rect.top}px`;
+      const size = `${rect.size}px`;
+      if (frame.style.left !== left) frame.style.left = left;
+      if (frame.style.top !== top) frame.style.top = top;
+      if (frame.style.width !== size) { frame.style.width = size; frame.style.height = size; }
+    }
+    for (const badge of badges) {
+      const rect = cellRect(Number(badge.dataset.x), Number(badge.dataset.y), layer, bounds);
+      // 이벤트 칸의 왼쪽 위 코너에 작게 걸친다.
+      const left = `${Math.round(rect.left - 6)}px`;
+      const top = `${Math.round(rect.top - 6)}px`;
+      if (badge.style.left !== left) badge.style.left = left;
+      if (badge.style.top !== top) badge.style.top = top;
     }
   }
-  if (popover?.isConnected) placePopover(popover);
-}
-
-function sortedJobs(): EventAiJob[] {
-  return [...eventAiQueue.list()].sort((a, b) => STATE_ORDER[a.state] - STATE_ORDER[b.state] || a.id - b.id);
-}
-
-function selectJob(id: number | null, focus = false): void {
-  selectedJobId = id;
-  renderTray();
-  renderPins();
-  if (focus && id !== null) tray?.querySelector<HTMLElement>('[data-job-id="' + id + '"]')?.focus();
-}
-
-function nextAttentionJob(): EventAiJob | undefined {
-  return sortedJobs().find((job) => job.state === "ready" || job.state === "failed");
-}
-
-function actOnSelected(action: "place" | "discard" | "retry"): void {
-  const job = selectedJobId === null ? undefined : eventAiQueue.get(selectedJobId);
-  if (!job) return;
-  if (action === "place") {
-    if (!eventAiQueue.place(job.id)) return;
-  } else if (action === "discard") eventAiQueue.discard(job.id);
-  else eventAiQueue.retry(job.id);
-  selectedJobId = nextAttentionJob()?.id ?? (action === "place" ? job.id : null);
-  renderTray();
-  renderPins();
-  if (selectedJobId !== null) tray?.querySelector<HTMLElement>('[data-job-id="' + selectedJobId + '"]')?.focus();
-}
-
-function jobDetail(job: EventAiJob): HTMLElement {
-  const where = "(" + job.x + "," + job.y + ")";
-  const header = el("div", {
-    class: "event-ai-card-head",
-    children: [
-      el("strong", { text: shownNumber(job) + ". " + (job.draft?.title ?? "새 이벤트") }),
-      el("span", { text: where + " · " + STATE_LABEL[job.state] }),
-    ],
-  });
-  const prompt = el("p", { class: "event-ai-card-prompt", text: "«" + job.prompt + "»" });
-  const body: HTMLElement[] = [header, prompt];
-  if ((job.state === "ready" || job.state === "placed") && job.draft) {
-    body.push(el("ol", {
-      class: "event-ai-card-pages",
-      attrs: { "aria-label": "페이지" },
-      children: job.draft.pages.map((page, index) => el("li", {
-        children: [
-          el("span", { class: "event-ai-card-page-name", text: (index + 1) + " " + page.name }),
-          el("span", {
-            class: "event-ai-card-page-meta",
-            text: [page.graphicLabel, page.triggerLabel, page.conditionLabel, "명령 " + page.commandCount + "개"].filter(Boolean).join(" · "),
-          }),
-        ],
-      })),
-    }));
+  if (popover?.isConnected) {
+    placeFloatingNearCell(popover, Number(popover.dataset.x), Number(popover.dataset.y));
   }
-  if (job.state === "failed" && job.error) {
-    body.push(el("p", { class: "event-ai-card-error", attrs: { role: "alert" }, text: job.error }));
+  if (statusPopover?.isConnected) {
+    placeFloatingNearCell(statusPopover, Number(statusPopover.dataset.x), Number(statusPopover.dataset.y));
   }
-  if (job.state === "running" || job.state === "queued") {
-    body.push(el("p", { class: "event-ai-card-stage", text: job.stage }));
-  }
-  const actions = el("div", { class: "event-ai-card-actions" });
-  const button = (label: string, testid: string, onClick: () => void, primary = false, kbd?: string): HTMLButtonElement => el("button", {
-    class: "event-ai-btn" + (primary ? " is-primary" : ""),
-    attrs: { type: "button" },
-    dataset: { testid },
-    children: [label, ...(kbd ? [el("kbd", { text: kbd })] : [])],
-    on: { click: onClick },
-  }) as HTMLButtonElement;
-  if (job.state === "ready") {
-    actions.append(
-      button("배치", "event-ai-place", () => actOnSelected("place"), true, "Enter"),
-      button("다시", "event-ai-retry", () => actOnSelected("retry")),
-      el("span", { class: "event-ai-spacer" }),
-      button("버리기", "event-ai-discard", () => actOnSelected("discard"), false, "X"),
-    );
-  } else if (job.state === "failed") {
-    actions.append(
-      button("다시 만들기", "event-ai-retry", () => actOnSelected("retry"), true),
-      el("span", { class: "event-ai-spacer" }),
-      button("버리기", "event-ai-discard", () => actOnSelected("discard"), false, "X"),
-    );
-  } else if (job.state === "placed") {
-    actions.append(el("span", { class: "event-ai-card-note", text: "저장됨 · Ctrl+Z 로 이 이벤트만 되돌리기" }));
-  } else {
-    actions.append(el("span", { class: "event-ai-spacer" }), button("취소", "event-ai-discard", () => actOnSelected("discard")));
-  }
-  body.push(actions);
-  return el("section", { class: "event-ai-card", attrs: { "aria-label": "선택한 작업" }, dataset: { testid: "event-ai-card" }, children: body });
-}
-
-function renderTray(): void {
-  if (!tray) return;
-  const jobs = sortedJobs();
-  const counts = eventAiQueue.counts();
-  if (jobs.length === 0) {
-    tray.hidden = true;
-    return;
-  }
-  tray.hidden = false;
-  tray.classList.toggle("is-collapsed", trayCollapsed);
-  if (selectedJobId !== null && !eventAiQueue.get(selectedJobId)) selectedJobId = null;
-  if (selectedJobId === null) selectedJobId = nextAttentionJob()?.id ?? null;
-  const selected = selectedJobId === null ? undefined : eventAiQueue.get(selectedJobId);
-
-  const countLine = el("div", {
-    class: "event-ai-counts",
-    attrs: { "aria-live": "polite" },
-    dataset: { testid: "event-ai-counts" },
-    children: (["failed", "ready", "running", "queued", "placed"] as const).map((state) => el("span", {
-      class: "event-ai-count",
-      dataset: { state },
-      text: STATE_LABEL[state] + " " + counts[state],
-    })),
-  });
-  const concurrency = el("input", {
-    attrs: { type: "range", min: "1", max: String(EVENT_AI_QUEUE_MAX_CONCURRENCY), "aria-label": "동시 실행 수" },
-    value: eventAiQueue.settings.concurrency,
-    dataset: { testid: "event-ai-concurrency" },
-    on: { input: (event) => eventAiQueue.setConcurrency(Number((event.target as HTMLInputElement).value)) },
-  }) as HTMLInputElement;
-  const auto = el("input", {
-    attrs: { type: "checkbox" },
-    dataset: { testid: "event-ai-autoplace" },
-    on: { change: (event) => eventAiQueue.setAutoPlace((event.target as HTMLInputElement).checked) },
-  }) as HTMLInputElement;
-  auto.checked = eventAiQueue.settings.autoPlace;
-
-  const header = el("div", {
-    class: "event-ai-tray-head",
-    children: [
-      el("h2", { text: "AI 작업함" }),
-      el("span", { class: "event-ai-tray-total", text: "전체 " + jobs.length }),
-      el("button", {
-        class: "event-ai-icon-btn",
-        attrs: { type: "button", "aria-expanded": String(!trayCollapsed), "aria-label": trayCollapsed ? "작업함 펼치기" : "작업함 접기" },
-        dataset: { testid: "event-ai-tray-toggle" },
-        text: trayCollapsed ? "▸" : "▾",
-        on: { click: () => { trayCollapsed = !trayCollapsed; renderTray(); } },
-      }),
-    ],
-  });
-  const settings = el("div", {
-    class: "event-ai-settings",
-    children: [
-      el("label", { children: ["동시 " + eventAiQueue.settings.concurrency, concurrency] }),
-      el("label", { children: [auto, "검사 통과 시 바로 배치"] }),
-    ],
-  });
-  const list = el("div", {
-    class: "event-ai-list",
-    attrs: { role: "listbox", "aria-label": "작업 목록" },
-    dataset: { testid: "event-ai-list" },
-    children: jobs.map((job) => el("button", {
-      class: "event-ai-job" + (job.id === selectedJobId ? " is-selected" : ""),
-      attrs: { type: "button", role: "option", "aria-selected": String(job.id === selectedJobId) },
-      dataset: { jobId: String(job.id), state: job.state, testid: "event-ai-job" },
-      children: [
-        el("span", { class: "event-ai-job-no", dataset: { state: job.state }, attrs: { style: "--event-ai-tone:" + JOB_TONE_CSS[jobTone(shownNumber(job))]! }, text: String(shownNumber(job)) }),
-        el("span", { class: "event-ai-job-title", text: (job.draft?.title ?? job.prompt) + " · " + job.x + "," + job.y }),
-        el("span", { class: "event-ai-job-state", text: STATE_LABEL[job.state] }),
-      ],
-      // 다시 그리면 눌린 단추가 문서에서 빠져 초점이 body 로 샌다 — 새 단추로 초점을 옮겨야 J/K/Enter 가 이어진다.
-      on: { click: () => selectJob(job.id, true) },
-    })),
-  });
-  const footer = el("div", {
-    class: "event-ai-tray-foot",
-    children: [
-      el("button", {
-        class: "event-ai-btn is-primary",
-        attrs: { type: "button", ...(counts.ready === 0 ? { disabled: "true" } : {}) },
-        dataset: { testid: "event-ai-place-all" },
-        text: "확인 대기 " + counts.ready + "개 모두 배치",
-        on: { click: () => { const placed = eventAiQueue.placeAllReady(); if (placed > 0) toast("AI 이벤트 " + placed + "개를 배치했어요", "ok"); } },
-      }),
-      counts.placed > 0 ? el("button", {
-        class: "event-ai-btn",
-        attrs: { type: "button" },
-        dataset: { testid: "event-ai-clear-placed" },
-        text: "배치된 것 치우기",
-        on: { click: () => eventAiQueue.clearPlaced() },
-      }) : el("span"),
-      el("span", { class: "event-ai-keys", text: "J K 이동 · Enter 배치 · X 버리기" }),
-    ],
-  });
-  tray.replaceChildren(header, ...(trayCollapsed ? [countLine] : [countLine, settings, list, ...(selected ? [jobDetail(selected)] : []), footer]));
-}
-
-function onTrayKeyDown(event: KeyboardEvent): void {
-  const target = event.target as HTMLElement | null;
-  if (target?.matches("input, textarea")) return;
-  const jobs = sortedJobs();
-  const index = jobs.findIndex((job) => job.id === selectedJobId);
-  if (event.key === "j" || event.key === "k" || event.key === "ArrowDown" || event.key === "ArrowUp") {
-    event.preventDefault();
-    const step = event.key === "j" || event.key === "ArrowDown" ? 1 : -1;
-    const next = jobs[Math.max(0, Math.min(jobs.length - 1, index + step))];
-    if (next) selectJob(next.id, true);
-    return;
-  }
-  if (event.key === "Enter" && !target?.closest(".event-ai-card-actions, .event-ai-tray-foot, .event-ai-tray-head")) {
-    event.preventDefault();
-    actOnSelected("place");
-    return;
-  }
-  if (event.key === "x" || event.key === "X" || event.key === "Delete") {
-    event.preventDefault();
-    actOnSelected("discard");
-  }
-}
-
-function ensureTray(): HTMLElement | null {
-  if (tray?.isConnected) return tray;
-  const area = document.querySelector<HTMLElement>(".canvas-area");
-  if (!area) return null;
-  tray = el("aside", {
-    class: "event-ai-tray",
-    attrs: { "aria-label": "AI 작업함" },
-    dataset: { testid: "event-ai-tray" },
-  });
-  tray.hidden = true;
-  tray.addEventListener("keydown", onTrayKeyDown);
-  area.append(tray);
-  return tray;
-}
-
-function placePopover(node: HTMLElement): void {
-  const host = canvasHost();
-  const x = Number(node.dataset.x);
-  const y = Number(node.dataset.y);
-  const client = resolveRegionClientRect({ x, y, width: 1, height: 1 });
-  const bounds = host?.getBoundingClientRect?.();
-  if (!client || !bounds) return;
-  const width = node.offsetWidth || 320;
-  const height = node.offsetHeight || 150;
-  let left = client.x - bounds.left + client.width + 8;
-  if (left + width > bounds.width - 8) left = client.x - bounds.left - width - 8;
-  let top = client.y - bounds.top - 12;
-  top = Math.max(8, Math.min(top, bounds.height - height - 8));
-  node.style.left = Math.max(8, left) + "px";
-  node.style.top = top + "px";
 }
 
 export function closeEventAiPromptPopover(): void {
@@ -399,8 +351,9 @@ export function closeEventAiPromptPopover(): void {
   editorState.set({ pendingEventCoordinate: null });
 }
 
-/** 우클릭 메뉴의 「AI로 여기에 이벤트」. 칸 옆에 한 줄 입력창을 띄운다. */
+/** 우클릭 메뉴의 「AI로 여기에 이벤트」. 칸 옆에 한 줄 입력창을 띄우고, 맡기면 칸 왼쪽 위 숫자 아이콘으로 표시한다. */
 export function openEventAiPromptPopover(mapId: MapId, x: number, y: number): void {
+  closeEventAiStatusPopover();
   closeEventAiPromptPopover();
   const host = canvasHost();
   if (!host) return;
@@ -431,7 +384,7 @@ export function openEventAiPromptPopover(mapId: MapId, x: number, y: number): vo
     }
     lastPrompt = prompt;
     closeEventAiPromptPopover();
-    toast("(" + x + "," + y + ") 작업 " + job.id + "번을 맡겼어요. 다른 칸을 계속 누르세요.", "info");
+    toast(`(${x},${y})에 AI 이벤트를 만들고 있어요. 완료되면 바로 배치됩니다.`, "info");
   };
   input.addEventListener("keydown", (event) => {
     if (event.key === "Enter" && !event.isComposing) {
@@ -467,43 +420,45 @@ export function openEventAiPromptPopover(mapId: MapId, x: number, y: number): vo
       el("div", {
         class: "event-ai-prompt-actions",
         children: [
-          el("span", { class: "event-ai-prompt-note", text: "만드는 동안 다른 칸에 계속 부탁할 수 있어요" }),
-          el("button", { class: "event-ai-btn is-primary", attrs: { type: "button" }, dataset: { testid: "event-ai-prompt-submit" }, text: "맡기기", on: { click: submit } }),
+          el("span", { class: "event-ai-prompt-note", text: "완료되면 이 칸에 바로 배치돼요 · 다른 칸도 동시 가능" }),
+          el("button", { class: "event-ai-btn is-primary", attrs: { type: "button" }, dataset: { testid: "event-ai-prompt-submit" }, text: "만들기", on: { click: submit } }),
         ],
       }),
     ],
   });
   host.append(popover);
-  placePopover(popover);
+  placeFloatingNearCell(popover, x, y);
   editorState.set({ pendingEventCoordinate: { mapId, x, y } });
   registerModal(popover, closeEventAiPromptPopover);
   input.focus();
   input.select();
 }
 
-/**
- * 작업 목록 행의 「열기」 — 그 작업을 작업함에서 고르고 칸으로 간다(보이기만: 배치·버리기는 작업함의 J/K·Enter·X 흐름 그대로).
- * 다른 맵의 작업이면 그 맵으로 간다.
- */
+/** 특정 칸 생성 작업으로 시점을 옮기고 상태 팝오버를 연다. */
 export function openEventAiJob(id: number): void {
   const job = eventAiQueue.get(id);
   if (!job) return;
-  trayCollapsed = false;
-  selectedJobId = id;
-  renderTray();
-  renderPins();
   focusEditorRegion({ mapId: job.mapId, x: job.x, y: job.y, w: 1, h: 1 }, { highlight: true });
-  tray?.querySelector<HTMLElement>('[data-job-id="' + id + '"]')?.focus();
+  renderBadges();
+  const badge = lastBadges.get(`cell:${job.mapId}:${job.x},${job.y}`);
+  if (badge) openStatusPopoverForBadge(badge);
 }
 
 /** 편집기 부팅에서 부른다. 두 번 불러도 한 번만 붙는다. */
 export function mountEventAiQueueView(): void {
   watchEventAiQueueProject();
-  ensureTray();
-  ensurePinLayer();
-  if (!unsubscribe) {
-    // 작업 단계마다(생성 시작·검증·재시도…) 알림이 온다 — 한 프레임에 한 번만 그리고, 사람이 지도를 드래그하는 동안은 끝날 때까지 미룬다.
-    unsubscribe = eventAiQueue.subscribe(() => refreshBatch.schedule());
+  ensureBadgeLayer();
+  if (!unsubscribeStatus) {
+    unsubscribeStatus = subscribeEventAiStatus(() => refreshBatch.schedule());
+  }
+  if (!unsubscribeStore) {
+    unsubscribeStore = store.subscribe((_project, change) => {
+      if (change.projectSwitch === true) {
+        closeEventAiPromptPopover();
+        closeEventAiStatusPopover();
+      }
+      if (change.scope === "map" || change.projectSwitch === true) refreshBatch.schedule();
+    });
   }
   if (!unsubscribeEditor) {
     let lastMap = currentMapId();
@@ -511,23 +466,26 @@ export function mountEventAiQueueView(): void {
       if (state.currentMapId === lastMap) return;
       lastMap = state.currentMapId;
       closeEventAiPromptPopover();
-      renderPins();
+      closeEventAiStatusPopover();
+      renderBadges();
     });
   }
-  renderTray();
-  renderPins();
+  renderBadges();
 }
 
 export function unmountEventAiQueueView(): void {
   refreshBatch.cancel();
-  pinNodes.clear();
+  badgeNodes.clear();
+  cellFrameNodes.clear();
+  lastBadges.clear();
   closeEventAiPromptPopover();
-  unsubscribe?.();
-  unsubscribe = null;
+  closeEventAiStatusPopover();
+  unsubscribeStatus?.();
+  unsubscribeStatus = null;
+  unsubscribeStore?.();
+  unsubscribeStore = null;
   unsubscribeEditor?.();
   unsubscribeEditor = null;
-  tray?.remove();
-  tray = null;
-  pinLayer?.remove();
-  pinLayer = null;
+  badgeLayer?.remove();
+  badgeLayer = null;
 }

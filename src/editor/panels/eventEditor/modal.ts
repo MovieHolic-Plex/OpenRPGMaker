@@ -1,4 +1,10 @@
 import { eventSmallTask } from "@/editor/smallTask/capsule";
+import {
+  cancelEventAiRuns,
+  dismissEventAiStatus,
+  eventAiBadgeForEvent,
+  subscribeEventAiStatus,
+} from "@/editor/eventAiStatus";
 import "@/styles/event/index.css";
 import { preloadRuntimeStyles } from "@/app/runtimeStyles";
 import { warmEditorPickerAssets } from "@/assets/editorAssetWarmup";
@@ -628,6 +634,10 @@ function openDraftEventEditorModal(request: OpenEventEditorRequest): void {
     refreshModalFooterStatus(footer, request);
     refreshModalHeaderSaveState(header, footer);
   });
+  const unsubscribeAiStatus = subscribeEventAiStatus(() => {
+    refreshModalHeaderAiBadge(header, request.mapId, request.eventId);
+  });
+  refreshModalHeaderAiBadge(header, request.mapId, request.eventId);
   const checkpointTimer = globalThis.setInterval(() => {
     const diff = eventDraftDiffById(store.getCurrent(), request.mapId, request.eventId);
     if (diff && diff.changes.length > 0) checkpointEventDraft(request.mapId, request.eventId);
@@ -669,6 +679,7 @@ function openDraftEventEditorModal(request: OpenEventEditorRequest): void {
     unsubscribeEditor();
     unsubscribeViewLevel();
     unsubscribeAutoSave();
+    unsubscribeAiStatus();
     if (!saved) discardEventDraft(request.mapId, request.eventId);
     // Let all child cleanup listeners run while the parent remains attached.
     queueMicrotask(() => backdrop.remove());
@@ -934,10 +945,35 @@ function renderModalHeader(
   }) as HTMLDetailsElement;
   bindDetailsEscape(headerMore);
 
+  const aiBadge = el("button", {
+    class: "event-editor-ai-badge",
+    attrs: { type: "button", hidden: "", translate: "no" },
+    dataset: { testid: "event-editor-ai-badge" },
+    on: {
+      click: (event) => {
+        event.stopPropagation();
+        const badge = eventAiBadgeForEvent(mapId, eventId);
+        if (!badge) return;
+        if (badge.activeCount > 0) {
+          focusEventEditLine();
+          return;
+        }
+        dismissEventAiStatus(mapId, eventId);
+      },
+      contextmenu: (event) => {
+        const badge = eventAiBadgeForEvent(mapId, eventId);
+        if (!badge || badge.activeCount === 0) return;
+        event.preventDefault();
+        cancelEventAiRuns(mapId, eventId);
+      },
+    },
+  }) as HTMLButtonElement;
+
   const header = el("header", {
     class: "event-editor-modal-header",
     dataset: { testid: "event-editor-titlebar" },
     children: [
+      aiBadge,
       el("label", {
         class: "event-editor-name-field",
         children: [
@@ -1008,6 +1044,26 @@ function renderModalHeader(
     ],
   });
   return header;
+}
+
+function refreshModalHeaderAiBadge(header: HTMLElement, mapId: MapId, eventId: string): void {
+  const node = header.querySelector<HTMLButtonElement>('[data-testid="event-editor-ai-badge"]');
+  if (!node) return;
+  const badge = eventAiBadgeForEvent(mapId, eventId);
+  if (!badge) {
+    node.hidden = true;
+    node.textContent = "";
+    delete node.dataset.state;
+    delete node.dataset.count;
+    return;
+  }
+  node.hidden = false;
+  node.textContent = badge.text;
+  node.dataset.state = badge.state;
+  node.dataset.count = String(badge.activeCount);
+  node.style.setProperty("--event-ai-tone", badge.toneCss);
+  node.title = badge.activeCount > 0 ? `${badge.title} (우클릭 중단)` : badge.title;
+  node.setAttribute("aria-label", badge.title);
 }
 
 /**

@@ -1,14 +1,26 @@
-// 이벤트 편집기 맨 아래 「한 줄 고치기」(목업 v2). 조수 창 대신 한 줄에 적고 Enter 하면
-// 미리보기·확인 없이 이 이벤트가 바로 바뀐다. 바뀐 카드는 2.5초 노란 테두리, 위에 「무엇이 바뀌었나」 한 줄,
-// 옆에 되돌리기(남은 단계 수). 못 알아들으면 아무것도 바꾸지 않고 이유 한 줄만 남긴다.
+// 이벤트 편집기 맨 아래 「한 줄 고치기」. 오른쪽 조수 채팅 세션을 빌리지 않고 이벤트별 독립
+// 병렬 실행기(runToolAsync / runSmallTask)로 바로 고친다.
 //
-// 범위는 지금 연 이벤트(모든 페이지)와 같은 맵 다른 이벤트의 명령이다(퍼즐처럼 이벤트 여럿에 걸친 고치기).
-// 조수 초안(`deferApply`)이 그 밖(다른 맵·자료집·이벤트 모습·조건)을 건드리면 통째로 버린다.
-// 적용은 페이지마다 명령 기록(commandToolbarHistory)을 거치므로 Ctrl+Z 와 같은 기록에 쌓이고,
-// 여러 이벤트를 고친 한 번은 되돌리기 한 단계다.
-import { AI_PREWARM_EVENT } from "@/editor/aiPrewarm";
-import { settleAfterAbort } from "@/editor/panels/aiComposerLock";
-import { discardAiAssistantProposal, getAiAssistantStatus, sendAiAssistantMessage, abortAiAssistantTurn } from "@/editor/aiAssistantBridge";
+// 동시성 규칙:
+//  - 서로 다른 이벤트는 같은 맵에서도 동시에 병렬 실행된다(오른쪽 조수와 완전 분리).
+//  - 같은 이벤트에 연속 요청이 들어오면 이벤트별 FIFO 대기열로 차례대로 실행해 덮어쓰기를 막는다.
+//  - 편집기 창을 닫아도 실행은 끊지 않고 맵 위 이벤트 왼쪽 위 숫자 아이콘에 계속 표시되며,
+//    끝나면 맵 이벤트에 바로 반영된다(사람이 그 사이 직접 고쳤으면 덮지 않고 오류 배지로 알림).
+//  - 범위는 지금 연 이벤트(모든 페이지)와 같은 맵 다른 이벤트의 명령이다(퍼즐처럼 이벤트 여럿에 걸친 고치기).
+//    그 밖(다른 맵·자료집·이벤트 모습·조건)을 건드리면 통째로 버린다.
+import { conversationScopeKey } from "@/ai/conversationStore";
+import { isAssistantEndpointReady } from "@/ai/assistantEndpoint";
+import { loadAiConfig } from "@/ai/llmClient";
+import {
+  cancelEventAiRuns,
+  registerEventAiRun,
+  subscribeEventAiStatus,
+  type EventAiRunHandle,
+} from "@/editor/eventAiStatus";
+import { replaceEventPageCommands } from "@/editor/eventPages";
+import { recordProjectSnapshot } from "@/editor/mapEditHistory";
+import { runToolAsync } from "@/editor/tools/asyncToolRunner";
+import { EVENT_COMMAND_ASSIST_TOOL } from "@/editor/tools/eventCommandAssistTool";
 import { store } from "@/project/store";
 import type { Command, EventPage, GameEvent, MapId, Project } from "@/project/types";
 import { el } from "@/util/dom";
@@ -17,6 +29,7 @@ import { countCommandDiff, diffCommandLists, hasCommandDiffChanges, type Command
 import { viewLevelHintFor, type ViewLevelSignal } from "./viewLevelHint";
 
 export const EVENT_EDIT_HIGHLIGHT_MS = 2500;
+const EVENT_AI_EDIT_CONCURRENCY = 6;
 
 export interface EventEditPageChange {
   readonly eventId: string;
@@ -30,13 +43,44 @@ export interface EditStep {
   readonly summary: string;
 }
 
+export interface EventAiEditExecutionRequest {
+  readonly mode: "page" | "linked";
+  readonly mapId: MapId;
+  readonly eventId: string;
+  readonly pageId: string;
+  readonly prompt: string;
+  readonly before: Project;
+  readonly signal: AbortSignal;
+}
+
+export interface EventAiEditExecutionResult {
+  readonly ok: boolean;
+  readonly after?: Project;
+  readonly error?: string;
+  readonly summaryText?: string;
+}
+
+export type EventAiEditExecutor = (request: EventAiEditExecutionRequest) => Promise<EventAiEditExecutionResult>;
+
+interface QueuedEditTask {
+  readonly id: number;
+  readonly projectKey: string;
+  readonly eventKey: string;
+  readonly mapId: MapId;
+  readonly eventId: string;
+  readonly pageId: string;
+  readonly prompt: string;
+  readonly controller: AbortController;
+  readonly handle: EventAiRunHandle;
+  cancelled: boolean;
+  running: boolean;
+  startedAt: number;
+}
+
 interface LineState {
   steps: EditStep[];
   status: { text: string; kind: "ok" | "fail" | "busy" | "hint" | "" };
   draft: string;
-  busy: boolean;
-  /** 재렌더되어도 같은 요청의 중단을 본다. 렌더마다 새로 만든 플래그는 진행 중 요청이 못 읽는다. */
-  stopRequested: boolean;
   changed: Map<string, Set<string>>;
   changedAt: number;
   undoCount: number;
@@ -44,29 +88,74 @@ interface LineState {
 
 const states = new Map<string, LineState>();
 let statesProject = "";
+let nextTaskId = 1;
+const taskQueue: QueuedEditTask[] = [];
+const liveApplyByEvent = new Map<string, (eventId: string, pageId: string, commands: readonly Command[]) => void>();
+const liveSurfaceByEvent = new Map<string, () => void>();
 let liveInput: HTMLInputElement | null = null;
-let liveInputKey = "";
-let liveSetStatus: ((text: string, kind: LineState["status"]["kind"]) => void) | null = null;
-let liveRun: (() => Promise<void>) | null = null;
+let liveRun: (() => boolean) | null = null;
+let customExecutor: EventAiEditExecutor | null = null;
+let projectSwitchUnsub: (() => void) | null = null;
 const undoListeners = new Set<(eventKey: string, count: number) => void>();
 
-function keyOf(mapId: MapId, eventId: string): string {
+function currentProjectKey(): string {
   const identity = store.getProjectIdentity();
-  const project = `${identity.kind}:${identity.id}`;
+  return `${identity.kind}:${identity.id}`;
+}
+
+function keyOf(mapId: MapId, eventId: string): string {
+  const project = currentProjectKey();
   if (project !== statesProject) {
+    abortAllQueuedTasks();
     states.clear();
+    liveApplyByEvent.clear();
+    liveSurfaceByEvent.clear();
     statesProject = project;
   }
   return `${mapId}:${eventId}`;
 }
 
+function ensureProjectSwitchWatch(): void {
+  if (projectSwitchUnsub) return;
+  projectSwitchUnsub = store.subscribe((_project, change) => {
+    if (change.projectSwitch !== true) return;
+    abortAllQueuedTasks();
+    states.clear();
+    liveApplyByEvent.clear();
+    liveSurfaceByEvent.clear();
+    statesProject = currentProjectKey();
+  });
+}
+
 function stateOf(key: string): LineState {
   let state = states.get(key);
   if (!state) {
-    state = { steps: [], status: { text: "", kind: "" }, draft: "", busy: false, stopRequested: false, changed: new Map(), changedAt: 0, undoCount: 0 };
+    state = { steps: [], status: { text: "", kind: "" }, draft: "", changed: new Map(), changedAt: 0, undoCount: 0 };
     states.set(key, state);
   }
   return state;
+}
+
+function tasksForEvent(eventKey: string): QueuedEditTask[] {
+  return taskQueue.filter((task) => task.eventKey === eventKey && !task.cancelled);
+}
+
+function notifySurface(eventKey: string): void {
+  liveSurfaceByEvent.get(eventKey)?.();
+}
+
+function abortAllQueuedTasks(): void {
+  for (const task of [...taskQueue]) {
+    task.cancelled = true;
+    task.controller.abort();
+    task.handle.dismiss();
+  }
+  taskQueue.length = 0;
+}
+
+/** 테스트 전용: 이벤트 한 줄 고치기 실행기를 주입한다(null 로 복원). */
+export function setEventAiEditExecutorForTest(executor: EventAiEditExecutor | null): void {
+  customExecutor = executor;
 }
 
 /** 말로 고친 것을 되돌린 횟수(이 이벤트). 신호 기반 「보통」 제안이 듣는다. */
@@ -95,30 +184,35 @@ export function focusEventEditLine(): boolean {
  */
 export function submitEventEditLine(text: string): boolean {
   const trimmed = text.trim();
-  if (!trimmed || !liveInput?.isConnected || liveInput.disabled || !liveRun || getAiAssistantStatus().turnBusy) return false;
+  if (!trimmed || !liveInput?.isConnected || liveInput.disabled || !liveRun) return false;
   liveInput.value = trimmed;
   liveInput.dispatchEvent(new Event("input", { bubbles: true }));
   liveInput.focus();
-  void liveRun();
-  return true;
+  return liveRun();
 }
 
 /** 막히는 신호 하나. 보기 제안이 나오면(쉬움·보통, 14일 안 처음) 열린 편집기의 요약줄 자리에 한 줄 띄운다. */
 export function noteViewLevelSignal(signal: ViewLevelSignal): boolean {
-  if (!liveInput?.isConnected || !liveSetStatus) return false;
+  if (!liveInput?.isConnected) return false;
+  const eventKey = liveInput.dataset.eventKey;
+  if (!eventKey) return false;
   const hint = viewLevelHintFor(signal);
   if (!hint) return false;
-  liveSetStatus(hint, "hint");
+  const state = stateOf(eventKey);
+  state.status = { text: hint, kind: "hint" };
+  notifySurface(eventKey);
   return true;
 }
 
 export function resetEventEditLineForTest(): void {
+  abortAllQueuedTasks();
   states.clear();
+  liveApplyByEvent.clear();
+  liveSurfaceByEvent.clear();
   statesProject = "";
   liveInput = null;
-  liveInputKey = "";
-  liveSetStatus = null;
   liveRun = null;
+  customExecutor = null;
   undoListeners.clear();
 }
 
@@ -299,14 +393,15 @@ function eventName(mapId: MapId, eventId: string): string {
   return eventOf(store.getCurrent(), mapId, eventId)?.name?.trim() || eventId;
 }
 
-function promptFor(options: EventEditLineOptions, text: string): string {
-  const pages = options.pages.map((page, index) => `${index + 1}「${page.name?.trim() || `페이지 ${index + 1}`}」(pageId ${page.id})`).join(", ");
-  const active = options.pages.findIndex((page) => page.id === options.activePageId) + 1;
-  const linked = linkedMapEvents(store.getCurrent(), options.mapId, options.eventId)
+function linkedPromptFor(project: Project, mapId: MapId, eventId: string, activePageId: string, text: string): string {
+  const ev = eventOf(project, mapId, eventId);
+  const pages = (ev?.pages ?? []).map((page, index) => `${index + 1}「${page.name?.trim() || `페이지 ${index + 1}`}」(pageId ${page.id})`).join(", ");
+  const active = (ev?.pages ?? []).findIndex((page) => page.id === activePageId) + 1;
+  const linked = linkedMapEvents(project, mapId, eventId)
     .map((event) => `「${event.name?.trim() || event.id}」(eventId ${event.id})`);
   return [
-    `[이벤트 편집기 한 줄 고치기] 지금 연 이벤트: 「${eventName(options.mapId, options.eventId)}」 (mapId ${options.mapId}, eventId ${options.eventId}).`,
-    `페이지: ${pages}. 사용자가 보고 있는 페이지: ${active}.`,
+    `[이벤트 편집기 한 줄 고치기] 지금 연 이벤트: 「${ev?.name?.trim() || eventId}」 (mapId ${mapId}, eventId ${eventId}).`,
+    `페이지: ${pages}. 사용자가 보고 있는 페이지: ${Math.max(1, active)}.`,
     ...(linked.length > 0 ? [`같은 스위치·변수로 이어진 같은 맵 이벤트: ${linked.join(", ")}.`] : []),
     "이 이벤트의 페이지 명령을 고친다. 요청이 퍼즐 정답·순서처럼 이어진 이벤트에 걸리면 같은 맵 이벤트의 페이지 명령도 함께 고친다.",
     "다른 맵·자료집, 이벤트의 모습·조건·페이지 수는 바꾸지 않고 이벤트를 더하거나 지우지 않는다. 요청이 여러 페이지에 걸리면 해당 페이지를 모두 고친다.",
@@ -314,7 +409,238 @@ function promptFor(options: EventEditLineOptions, text: string): string {
   ].join("\n");
 }
 
+async function defaultExecuteEventEdit(request: EventAiEditExecutionRequest): Promise<EventAiEditExecutionResult> {
+  const config = loadAiConfig();
+  if (!isAssistantEndpointReady(config)) {
+    return {
+      ok: false,
+      error: config.authMode === "chatgpt"
+        ? "AI 설정에서 ChatGPT 연결과 모델을 먼저 확인하세요."
+        : "AI 설정에서 연결 방식(구독 로그인 또는 API 키)과 모델을 먼저 확인하세요.",
+    };
+  }
+  if (request.mode === "page") {
+    const ctx = { project: structuredClone(request.before), currentMapId: request.mapId };
+    const result = await runToolAsync(
+      ctx,
+      EVENT_COMMAND_ASSIST_TOOL,
+      {
+        mapId: request.mapId,
+        eventId: request.eventId,
+        pageId: request.pageId,
+        prompt: request.prompt,
+        mode: "edit",
+      },
+      {
+        config,
+        signal: request.signal,
+        projectScopeKey: conversationScopeKey(store.getProjectIdentity(), request.before),
+        eventCommandScope: { mapId: request.mapId, eventId: request.eventId, pageId: request.pageId, mode: "edit" },
+      },
+    );
+    if (!result.ok) {
+      return { ok: false, error: result.summary || "명령을 고치지 못했어요." };
+    }
+    return { ok: true, after: ctx.project };
+  }
+
+  // 이어진 이벤트(퍼즐 손잡이 등) 폴백도 오른쪽 조수 패널을 거치지 않고 독립 smallTask 워커로 돌린다.
+  const [{ runSmallTask }, { mapTarget }] = await Promise.all([
+    import("@/editor/smallTask/run"),
+    import("@/editor/smallTask/target"),
+  ]);
+  const target = mapTarget(request.before, request.mapId);
+  if (!target) return { ok: false, error: "대상 맵을 찾지 못했어요." };
+  const after = await runSmallTask(request.before, target, request.prompt, request.signal, request.before);
+  return { ok: true, after };
+}
+
+function pumpEditQueue(): void {
+  let runningTotal = 0;
+  const runningEvents = new Set<string>();
+  for (const task of taskQueue) {
+    if (task.running && !task.cancelled) {
+      runningTotal += 1;
+      runningEvents.add(task.eventKey);
+    }
+  }
+  for (const task of taskQueue) {
+    if (runningTotal >= EVENT_AI_EDIT_CONCURRENCY) break;
+    if (task.running || task.cancelled) continue;
+    // 같은 이벤트는 FIFO 직렬, 서로 다른 이벤트는 같은 맵에서도 동시 병렬 실행.
+    if (runningEvents.has(task.eventKey)) continue;
+    task.running = true;
+    task.startedAt = performance.now();
+    runningTotal += 1;
+    runningEvents.add(task.eventKey);
+    task.handle.setRunning("명령 고치는 중…");
+    notifySurface(task.eventKey);
+    void runQueuedTask(task);
+  }
+}
+
+async function runQueuedTask(task: QueuedEditTask): Promise<void> {
+  const executor = customExecutor ?? defaultExecuteEventEdit;
+  const state = stateOf(task.eventKey);
+  try {
+    if (task.cancelled || task.controller.signal.aborted) return;
+    if (currentProjectKey() !== task.projectKey) return;
+    const before = store.getCurrent();
+    const ev = eventOf(before, task.mapId, task.eventId);
+    if (!ev) {
+      task.handle.dismiss();
+      return;
+    }
+    const pages = ev.pages ?? [];
+    const targetPageId = pages.some((p) => p.id === task.pageId) ? task.pageId : (pages[0]?.id ?? task.pageId);
+
+    let result = await executor({
+      mode: "page",
+      mapId: task.mapId,
+      eventId: task.eventId,
+      pageId: targetPageId,
+      prompt: task.prompt,
+      before,
+      signal: task.controller.signal,
+    });
+    if (task.cancelled || task.controller.signal.aborted || currentProjectKey() !== task.projectKey) return;
+
+    const linked = linkedMapEvents(before, task.mapId, task.eventId);
+    const hasPageChanges = result.ok && result.after
+      ? (() => {
+          const checked = eventCommandChanges(before, result.after, task.mapId, task.eventId);
+          return checked.ok && checked.changes.length > 0;
+        })()
+      : false;
+
+    if (!hasPageChanges && linked.length > 0 && !/중단/u.test(result.error ?? "")) {
+      task.handle.setStage("이어진 이벤트까지 보고 있어요…");
+      notifySurface(task.eventKey);
+      result = await executor({
+        mode: "linked",
+        mapId: task.mapId,
+        eventId: task.eventId,
+        pageId: targetPageId,
+        prompt: linkedPromptFor(before, task.mapId, task.eventId, targetPageId, task.prompt),
+        before,
+        signal: task.controller.signal,
+      });
+      if (task.cancelled || task.controller.signal.aborted || currentProjectKey() !== task.projectKey) return;
+    }
+
+    if (!result.ok) throw new Error(result.error || "이벤트를 고치지 못했어요.");
+    if (!result.after) throw new Error("바꿀 곳을 찾지 못했어요. 무엇을 어디서 바꿀지 다시 말해 주세요.");
+
+    const checked = eventCommandChanges(before, result.after, task.mapId, task.eventId);
+    if (!checked.ok) throw new Error(checked.reason);
+    if (checked.changes.length === 0) throw new Error("바뀌는 것이 없었어요. 무엇을 어디서 바꿀지 다시 말해 주세요.");
+
+    for (const change of checked.changes) {
+      if (!jsonEqual(livePageCommands(task.mapId, change.eventId, change.pageId), change.before)) {
+        throw new Error("고치는 사이 이벤트가 바뀌었어요. 다시 Enter 하세요.");
+      }
+    }
+
+    const liveEvent = eventOf(store.getCurrent(), task.mapId, task.eventId);
+    if (!liveEvent) {
+      task.handle.dismiss();
+      return;
+    }
+    const line = editStepSummary(
+      checked.changes, liveEvent.pages ?? [], result.summaryText, task.eventId, (id) => eventName(task.mapId, id),
+    );
+    state.steps.push({ changes: checked.changes, summary: line });
+    state.changed = new Map(checked.changes
+      .filter((change) => change.eventId === task.eventId)
+      .map((change) => [change.pageId, changedTopLevelPaths(change.before, change.after)]));
+    state.changedAt = Date.now();
+    state.status = { text: line, kind: "ok" };
+
+    const openApply = liveApplyByEvent.get(task.eventKey);
+    if (openApply) {
+      for (const change of [...checked.changes].reverse()) openApply(change.eventId, change.pageId, change.after);
+    } else {
+      // 편집기 창이 닫힌 뒤 끝난 작업은 맵 되돌리기 한 칸과 함께 바로 반영한다.
+      recordProjectSnapshot("AI 이벤트 고치기: " + line, task.mapId, { kind: "map", mapId: task.mapId });
+      for (const change of [...checked.changes].reverse()) {
+        replaceEventPageCommands(task.mapId, change.eventId, change.pageId, change.after);
+      }
+    }
+    task.handle.succeed(line);
+    scheduleHighlightClear();
+    notifySurface(task.eventKey);
+  } catch (cause) {
+    if (task.cancelled || task.controller.signal.aborted) {
+      task.handle.dismiss();
+      state.status = { text: "고치기를 멈췄어요.", kind: "ok" };
+      notifySurface(task.eventKey);
+      return;
+    }
+    const reason = cause instanceof Error ? cause.message : String(cause);
+    state.status = { text: `못 고쳤어요: ${reason}`, kind: "fail" };
+    task.handle.fail(reason);
+    notifySurface(task.eventKey);
+  } finally {
+    const idx = taskQueue.indexOf(task);
+    if (idx >= 0) taskQueue.splice(idx, 1);
+    pumpEditQueue();
+    notifySurface(task.eventKey);
+  }
+}
+
+function enqueueEdit(mapId: MapId, eventId: string, pageId: string, prompt: string): boolean {
+  const trimmed = prompt.trim();
+  if (!trimmed) return false;
+  ensureProjectSwitchWatch();
+  const eventKey = keyOf(mapId, eventId);
+  const state = stateOf(eventKey);
+  const existingForEvent = tasksForEvent(eventKey);
+  const controller = new AbortController();
+  const taskId = nextTaskId++;
+  let taskRef: QueuedEditTask | null = null;
+  const cancelTask = (): void => {
+    if (!taskRef || taskRef.cancelled) return;
+    taskRef.cancelled = true;
+    taskRef.controller.abort();
+    const idx = taskQueue.indexOf(taskRef);
+    if (idx >= 0 && !taskRef.running) taskQueue.splice(idx, 1);
+    taskRef.handle.dismiss();
+    pumpEditQueue();
+    notifySurface(eventKey);
+  };
+  const handle = registerEventAiRun({
+    mapId,
+    eventId,
+    kind: "edit",
+    prompt: trimmed,
+    initialState: existingForEvent.length > 0 ? "queued" : "running",
+    stage: existingForEvent.length > 0 ? "앞선 요청을 기다리는 중" : "명령 고치는 중…",
+    cancel: cancelTask,
+  });
+  const task: QueuedEditTask = {
+    id: taskId,
+    projectKey: currentProjectKey(),
+    eventKey,
+    mapId,
+    eventId,
+    pageId,
+    prompt: trimmed,
+    controller,
+    handle,
+    cancelled: false,
+    running: false,
+    startedAt: performance.now(),
+  };
+  taskRef = task;
+  taskQueue.push(task);
+  state.draft = "";
+  pumpEditQueue();
+  notifySurface(eventKey);
+  return true;
+}
+
 export function renderEventEditLine(options: EventEditLineOptions): HTMLElement {
+  ensureProjectSwitchWatch();
   const key = keyOf(options.mapId, options.eventId);
   const state = stateOf(key);
   pruneUndoneSteps(state, options.mapId, options.undoPage);
@@ -325,7 +651,6 @@ export function renderEventEditLine(options: EventEditLineOptions): HTMLElement 
     attrs: { role: "status", "aria-live": "polite" },
     dataset: { testid: "event-edit-line-summary", kind: state.status.kind },
   });
-  summary.hidden = !state.status.text;
   const input = el("input", {
     class: "event-edit-line-input",
     attrs: {
@@ -334,18 +659,10 @@ export function renderEventEditLine(options: EventEditLineOptions): HTMLElement 
       "aria-label": "이 이벤트를 말로 고치기",
       enterkeyhint: "send",
     },
-    dataset: { testid: "event-edit-line-input" },
+    dataset: { testid: "event-edit-line-input", eventKey: key },
   }) as HTMLInputElement;
   input.value = state.draft;
-  input.disabled = state.busy;
-  const askStop = (): void => {
-    if (!state.busy) return;
-    state.stopRequested = true;
-    abortAiAssistantTurn();
-  };
-  // 편집기를 여는 동안 조수 세션을 미리 만든다 — 큰 프로젝트에서 엔터 뒤 수 초를 줄인다(없으면 아무 것도 안 함).
-  // 패널이 듣는 창 사건 — 브리지를 거치지 않아 패널이 없으면(시험·도크 없는 표면) 아무 일도 없다.
-  if (typeof window !== "undefined") setTimeout(() => { if (typeof window !== "undefined" && typeof window.dispatchEvent === "function") window.dispatchEvent(new Event(AI_PREWARM_EVENT)); }, 300);
+
   const undoCount = el("span", { class: "event-edit-line-undo-count", text: String(state.steps.length) });
   const undo = el("button", {
     class: "event-edit-line-undo",
@@ -353,7 +670,15 @@ export function renderEventEditLine(options: EventEditLineOptions): HTMLElement 
     dataset: { testid: "event-edit-line-undo" },
     children: [el("span", { class: "event-edit-line-undo-label", text: "되돌리기" }), undoCount],
   }) as HTMLButtonElement;
-  undo.hidden = state.steps.length === 0;
+
+  const askStop = (): void => {
+    const active = tasksForEvent(key);
+    if (active.length === 0) return;
+    cancelEventAiRuns(options.mapId, options.eventId);
+    state.status = { text: "고치기를 멈췄어요.", kind: "ok" };
+    syncView();
+  };
+
   const stop = el("button", {
     class: "event-edit-line-stop",
     attrs: { type: "button", title: "고치기를 멈춥니다", "aria-label": "한 줄 고치기 중단" },
@@ -361,104 +686,71 @@ export function renderEventEditLine(options: EventEditLineOptions): HTMLElement 
     text: "중단",
     on: { click: askStop },
   }) as HTMLButtonElement;
-  stop.hidden = !state.busy;
 
-  const setStatus = (text: string, kind: LineState["status"]["kind"]): void => {
-    state.status = { text, kind };
-    if (!summary.isConnected) return;
-    summary.textContent = text;
-    summary.dataset.kind = kind;
-    summary.hidden = !text;
+  let ticker: ReturnType<typeof setInterval> | null = null;
+  let unsubStatus: (() => void) | null = null;
+
+  const cleanupDetached = (): void => {
+    if (ticker !== null) { clearInterval(ticker); ticker = null; }
+    unsubStatus?.();
+    unsubStatus = null;
+    if (liveSurfaceByEvent.get(key) === syncView) liveSurfaceByEvent.delete(key);
+    if (liveApplyByEvent.get(key) === options.applyPage) liveApplyByEvent.delete(key);
   };
 
-  const run = async (): Promise<void> => {
-    const text = input.value.trim();
-    if (!text || state.busy) return;
-    if (getAiAssistantStatus().turnBusy) {
-      setStatus("조수가 다른 일을 하고 있어요. 끝난 뒤 다시 Enter 하세요.", "fail");
+  const syncView = (): void => {
+    if (!summary.isConnected && ticker !== null) {
+      cleanupDetached();
       return;
     }
-    state.busy = true;
-    state.stopRequested = false;
-    state.draft = text;
-    input.disabled = true;
-    stop.hidden = false;
-    const started = performance.now();
-    setStatus("고치는 중…", "busy");
-    const ticker = setInterval(() => {
-      if (state.busy) setStatus(`고치는 중… ${Math.floor((performance.now() - started) / 1000)}초`, "busy");
-    }, 1000);
-    try {
-      // 먼저 지금 페이지 범위의 빠른 길(eventCommandScope: 위키·의도 분류·플래너 없이 명령 도구 하나).
-      // 범위 없이 보내면 조수 v2 플래너로 가 15분을 넘겨다(실측 2026-11-25). 바뀐 것이 없고 이어진
-      // 이벤트(퍼즐 손잡이 등)가 있을 때만 같은 맵 전체 길로 한 번 더 보낸다.
-      let response = await settleAfterAbort(sendAiAssistantMessage(text, {
-        deferApply: true,
-        eventCommandScope: { mapId: options.mapId, eventId: options.eventId, pageId: options.activePageId, mode: "edit" },
-      }), () => state.stopRequested);
-      // 범위 턴이 실패로 끝난 경우(예: 퍼즐 정답 바꾸기 — 두 손잡이를 함께 고쳐야 해서 한 페이지 생성기가 명령을 지워 거절됨)도 넘긴다.
-      // 실측(2026-11-25 fast-apply): response.ok 가 false 라 이어진 이벤트가 있어도 전체 길로 가지 않고 바로 실패했다.
-      if (!response.pendingProposal && !/중단/u.test(response.error ?? "")
-        && linkedMapEvents(store.getCurrent(), options.mapId, options.eventId).length > 0) {
-        setStatus("이어진 이벤트까지 보고 있어요…", "busy");
-        response = await settleAfterAbort(
-          sendAiAssistantMessage(promptFor(options, text), { deferApply: true }),
-          () => state.stopRequested,
-        );
+    const active = tasksForEvent(key);
+    const runningTask = active.find((t) => t.running);
+    const queuedCount = active.filter((t) => !t.running).length;
+
+    if (active.length > 0) {
+      const elapsedSec = runningTask ? Math.floor((performance.now() - runningTask.startedAt) / 1000) : 0;
+      const base = runningTask
+        ? `고치는 중…${elapsedSec > 0 ? ` ${elapsedSec}초` : ""}`
+        : "차례를 기다리는 중…";
+      const suffix = queuedCount > 0 ? ` · 대기 ${queuedCount}` : "";
+      summary.textContent = `${base}${suffix} (창을 닫아도 계속 돌아요)`;
+      summary.dataset.kind = "busy";
+      summary.hidden = false;
+      stop.hidden = false;
+      if (ticker === null) {
+        ticker = setInterval(() => {
+          if (!summary.isConnected) { cleanupDetached(); return; }
+          syncView();
+        }, 1000);
       }
-      if (state.stopRequested) {
-        discardAiAssistantProposal();
-        throw new Error("고치기를 멈췄어요.");
-      }
-      if (!response.ok) throw new Error(response.error || "조수를 부르지 못했어요.");
-      const proposal = response.pendingProposal;
-      if (!proposal) throw new Error(response.lastAssistantText?.trim() || "바꿀 곳을 찾지 못했어요. 무엇을 어디서 바꿀지 다시 말해 주세요.");
-      const checked = eventCommandChanges(proposal.before, proposal.after, options.mapId, options.eventId);
-      discardAiAssistantProposal();
-      if (!checked.ok) throw new Error(checked.reason);
-      if (checked.changes.length === 0) throw new Error("바뀌는 것이 없었어요. 무엇을 어디서 바꿀지 다시 말해 주세요.");
-      for (const change of checked.changes) {
-        if (!jsonEqual(livePageCommands(options.mapId, change.eventId, change.pageId), change.before)) {
-          throw new Error("고치는 사이 이벤트가 바뀌었어요. 다시 Enter 하세요.");
-        }
-      }
-      const line = editStepSummary(
-        checked.changes, options.pages, response.lastAssistantText, options.eventId, (id) => eventName(options.mapId, id),
-      );
-      state.steps.push({ changes: checked.changes, summary: line });
-      state.changed = new Map(checked.changes
-        .filter((change) => change.eventId === options.eventId)
-        .map((change) => [change.pageId, changedTopLevelPaths(change.before, change.after)]));
-      state.changedAt = Date.now();
-      state.draft = "";
-      state.busy = false;
-      setStatus(line, "ok");
-      // 다른 이벤트를 먼저, 연 이벤트를 마지막에 — 마지막 적용이 본문을 다시 그릴 때 모두 들어가 있다.
-      for (const change of [...checked.changes].reverse()) options.applyPage(change.eventId, change.pageId, change.after);
-      scheduleHighlightClear();
-    } catch (cause) {
-      const reason = cause instanceof Error ? cause.message : String(cause);
-      setStatus(state.stopRequested ? "고치기를 멈췄어요." : `못 고쳤어요: ${reason}`, state.stopRequested ? "ok" : "fail");
-    } finally {
-      clearInterval(ticker);
-      state.busy = false;
-      // 적용이 스토어를 바꾸면 본문이 다시 그려져 이 입력칸은 문서에서 떨어진다. 같은 이벤트의 새 칸만 다시 연다.
-      const sameEvent = liveInputKey === key && liveInput?.isConnected === true;
-      const live = sameEvent ? liveInput : input.isConnected ? input : null;
-      if (!live) return;
-      live.disabled = false;
-      live.value = state.draft;
-      const liveStop = live.parentElement?.querySelector<HTMLButtonElement>('[data-testid="event-edit-line-stop"]');
-      if (liveStop) liveStop.hidden = true;
+    } else {
+      if (ticker !== null) { clearInterval(ticker); ticker = null; }
+      summary.textContent = state.status.text;
+      summary.dataset.kind = state.status.kind;
+      summary.hidden = !state.status.text;
       stop.hidden = true;
-      live.focus();
     }
+
+    undoCount.textContent = String(state.steps.length);
+    undo.setAttribute("aria-label", `되돌리기, ${state.steps.length}단계`);
+    undo.hidden = state.steps.length === 0;
+  };
+
+  const run = (): boolean => {
+    const text = input.value.trim();
+    if (!text) return false;
+    const queued = enqueueEdit(options.mapId, options.eventId, options.activePageId, text);
+    if (queued) {
+      input.value = "";
+      syncView();
+    }
+    return queued;
   };
 
   input.addEventListener("input", () => { state.draft = input.value; });
   input.addEventListener("keydown", (event) => {
     if (!(event instanceof KeyboardEvent)) return;
-    if (event.key === "Escape" && state.busy) {
+    if (event.key === "Escape" && tasksForEvent(key).length > 0) {
       event.preventDefault();
       event.stopPropagation();
       askStop();
@@ -466,7 +758,7 @@ export function renderEventEditLine(options: EventEditLineOptions): HTMLElement 
     }
     if (event.key === "Enter" && !event.isComposing) {
       event.preventDefault();
-      void run();
+      run();
     }
   });
   undo.addEventListener("click", () => {
@@ -475,16 +767,23 @@ export function renderEventEditLine(options: EventEditLineOptions): HTMLElement 
     if (!step) return;
     state.undoCount += 1;
     state.changed = new Map();
-    setStatus(`되돌렸어요: ${step.summary}`, "ok");
+    state.status = { text: `되돌렸어요: ${step.summary}`, kind: "ok" };
     for (const change of [...step.changes].reverse()) options.undoPage(change.eventId, change.pageId);
     for (const listener of [...undoListeners]) listener(key, state.undoCount);
     if (state.undoCount === 2) noteViewLevelSignal("undo-twice");
+    syncView();
   });
 
   liveInput = input;
-  liveInputKey = key;
-  liveSetStatus = setStatus;
   liveRun = run;
+  liveApplyByEvent.set(key, options.applyPage);
+  liveSurfaceByEvent.set(key, syncView);
+  unsubStatus = subscribeEventAiStatus(() => {
+    if (!summary.isConnected) { cleanupDetached(); return; }
+    syncView();
+  });
+  syncView();
+
   return el("div", {
     class: "event-edit-line",
     dataset: { testid: "event-edit-line" },
