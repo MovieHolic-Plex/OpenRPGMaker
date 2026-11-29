@@ -76,7 +76,7 @@
 /* chevron 밴드(오른쪽 7~17px) 확보 — 위 단축이 8px 로 덮어 글자가 화살표를 침범한다. */
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-enemy-workbench input[type="checkbox"] {
-  accent-color: var(--db-studio-accent, var(--db-studio-accent));
+  accent-color: var(--db-studio-accent);
   flex: 0 0 auto;
   height: 16px;
   margin: 0;
@@ -87,7 +87,7 @@
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-enemy-workbench .actor-check {
   align-items: center;
-  color: var(--db-studio-text-1, var(--db-studio-text-1));
+  color: var(--db-studio-text-1);
   display: inline-flex;
   font: 500 12px/1.4 var(--font-ui);
   gap: 8px;
@@ -262,7 +262,7 @@
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-enemy-workbench .db-capture-preview {
-  color: var(--db-studio-text-2, var(--db-studio-text-2));
+  color: var(--db-studio-text-2);
   font: 400 12px/1.5 var(--font-ui);
   margin: 0;
 }
@@ -301,7 +301,7 @@
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-enemy-rate-row > span {
-  color: var(--db-studio-text-1, var(--db-studio-text-1));
+  color: var(--db-studio-text-1);
   font: 400 12px/18px var(--font-ui);
   min-width: 0;
   order: 1;
@@ -320,7 +320,7 @@
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-enemy-rate-row.is-dangling > span {
-  color: var(--db-studio-danger, var(--db-studio-danger));
+  color: var(--db-studio-danger);
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-enemy-rate-row.is-dangling {
@@ -355,7 +355,7 @@
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-enemy-attack-table table {
   border-collapse: collapse;
-  color: var(--db-studio-text-1, var(--db-studio-text-1));
+  color: var(--db-studio-text-1);
   font: 400 13px/20px var(--font-ui);
   width: 100%;
 }
@@ -363,7 +363,7 @@
 .database-modal-backdrop .database-modal-window .database-modal-body .db-enemy-attack-table th {
   background: var(--db-studio-surface-2, rgba(15, 23, 42, 0.03));
   border-bottom: 1px solid var(--db-studio-border-subtle, rgba(15, 23, 42, 0.08));
-  color: var(--db-studio-text-2, var(--db-studio-text-2));
+  color: var(--db-studio-text-2);
   font: 700 12px/1.4 var(--font-ui);
   height: 30px;
   padding: 0 10px;
@@ -397,7 +397,7 @@
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-enemy-attack-table tbody tr.active td {
   background: var(--db-studio-accent-soft, color-mix(in srgb, var(--accent) 12%, transparent));
-  color: var(--db-studio-accent, var(--db-studio-accent));
+  color: var(--db-studio-accent);
   font-weight: 600;
 }
 
@@ -406,11 +406,11 @@
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-enemy-attack-table tbody tr.is-dangling td {
-  color: var(--db-studio-danger, var(--db-studio-danger));
+  color: var(--db-studio-danger);
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-enemy-attack-hint {
-  color: var(--db-studio-text-3, var(--db-studio-text-3));
+  color: var(--db-studio-text-3);
   font: 400 11px/1.5 var(--font-ui);
   margin: 0;
 }

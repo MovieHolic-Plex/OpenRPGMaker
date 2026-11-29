@@ -2,9 +2,9 @@
 
 /* ── 거래: 자료집 카탈로그는 접혀서 시작한다 ─────────────────── */
 .shop-processing-catalog-fold {
-  border: 1px solid var(--border-subtle, rgba(42, 37, 33, 0.18));
+  border: 1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 18%, transparent));
   border-radius: 10px;
-  background: color-mix(in srgb, var(--bg-raised, #FFFDF8) 94%, transparent);
+  background: color-mix(in srgb, var(--bg-raised) 94%, transparent);
   padding: 4px 8px;
 }
 
@@ -31,14 +31,14 @@
 
 .event-command-text-preview-card,
 .event-command-text-compose-card {
-  border: 1px solid var(--border-subtle, rgba(42,37,33,.16));
+  border: 1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 16%, transparent));
   border-radius: 12px;
   min-width: 0;
 }
 
 .event-command-text-preview-card {
   align-self: start;
-  background: color-mix(in srgb, var(--bg-inset, #EFE9DC) 76%, var(--bg-raised, #FFFDF8));
+  background: color-mix(in srgb, var(--bg-inset) 76%, var(--bg-raised));
   box-shadow: inset 0 1px 0 rgba(255,255,255,.65);
   overflow: hidden;
 }
@@ -58,7 +58,7 @@
 }
 
 .event-command-text-section-head strong {
-  color: var(--text-1, #2A2521);
+  color: var(--text-1);
   font: 750 12px/1.25 Inter, "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
 }
 
@@ -79,13 +79,13 @@
 }
 
 .event-command-text-preview-canvas {
-  border-top: 1px solid var(--border-subtle, rgba(42,37,33,.12));
+  border-top: 1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 12%, transparent));
   min-width: 0;
   padding: 10px;
 }
 
 .event-command-text-compose-card {
-  background: var(--bg-raised, #FFFDF8);
+  background: var(--bg-raised);
   display: grid;
   gap: 12px;
   /* 암묵 열은 「말하는 사람」 입력칸+「주인공 이름」 단추의 최소 내용 폭으로 늘어 폰 폭(390)에서 카드 밖으로 13px 잘렸다
@@ -114,10 +114,10 @@
 
 .event-command-text-speaker-field input,
 .event-command-text-editor textarea {
-  background: var(--bg-inset, #EFE9DC);
-  border: 1px solid var(--border-default, rgba(42,37,33,.20));
+  background: var(--bg-inset);
+  border: 1px solid var(--border-default, color-mix(in srgb, var(--text-1) 20%, transparent));
   border-radius: 8px;
-  color: var(--text-1, #2A2521);
+  color: var(--text-1);
   min-width: 0;
   width: 100%;
 }
@@ -202,8 +202,8 @@
 
 .event-command-text-tool {
   align-items: center;
-  background: var(--bg-inset, #EFE9DC);
-  border: 1px solid var(--border-subtle, rgba(42,37,33,.16));
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 16%, transparent));
   border-radius: 8px;
   color: var(--text-2, #5C5348);
   cursor: pointer;
@@ -216,8 +216,8 @@
 }
 
 .event-command-text-tool:hover {
-  background: color-mix(in srgb, var(--accent) 8%, var(--bg-raised, #FFFDF8));
-  border-color: color-mix(in srgb, var(--accent) 42%, var(--border-subtle, rgba(42,37,33,.16)));
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg-raised));
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--border-subtle, color-mix(in srgb, var(--text-1) 16%, transparent)));
   color: var(--accent);
 }
 
@@ -251,8 +251,8 @@
 
 .event-command-text-advanced,
 .event-command-text-control-details {
-  background: var(--bg-inset, #EFE9DC);
-  border: 1px solid var(--border-subtle, rgba(42,37,33,.16));
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 16%, transparent));
   border-radius: 8px;
   min-width: 0;
   overflow: hidden;
@@ -290,7 +290,7 @@
 }
 
 .event-command-text-control-summary-note {
-  background: var(--bg-raised, #FFFDF8);
+  background: var(--bg-raised);
   border-radius: 999px;
   color: var(--text-3, #766C60);
   font: 600 9px/1 Inter, "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
@@ -359,7 +359,7 @@
   background: var(--surface-panel, var(--bg-raised));
   border: 1px solid var(--border-soft, var(--border-subtle));
   border-radius: 6px;
-  color: var(--text-1, #2A2521);
+  color: var(--text-1);
   cursor: pointer;
 }
 
@@ -451,10 +451,10 @@
 
 .commerce-command-input,
 .shop-processing-message-select {
-  background: var(--bg-inset, #EFE9DC);
-  border: 1px solid var(--border-default, rgba(42,37,33,.20));
+  background: var(--bg-inset);
+  border: 1px solid var(--border-default, color-mix(in srgb, var(--text-1) 20%, transparent));
   border-radius: 6px;
-  color: var(--text-1, #2A2521);
+  color: var(--text-1);
   font: 500 13px/1.3 Inter, "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
   min-height: 32px;
   padding: 6px 10px;
@@ -502,8 +502,8 @@
 }
 
 .shop-processing-fieldset {
-  background: var(--bg-raised, #FFFDF8);
-  border: 1px solid var(--border-soft, var(--border-subtle, rgba(42,37,33,.20)));
+  background: var(--bg-raised);
+  border: 1px solid var(--border-soft, var(--border-subtle, color-mix(in srgb, var(--text-1) 20%, transparent)));
   border-radius: 8px;
   margin: 0;
   min-width: 0;
@@ -564,8 +564,8 @@
 /* 이 창에서 스크롤하는 건 여기 하나다. `<details>` 를 쓰지 않는 이유는
    commandBodyCommerce.ts 의 shopGoodsSection 주석 참고(UA ::details-content 함정). */
 .shop-goods {
-  background: var(--bg-inset, #EFE9DC);
-  border: 1px solid var(--border-default, rgba(42,37,33,.20));
+  background: var(--bg-inset);
+  border: 1px solid var(--border-default, color-mix(in srgb, var(--text-1) 20%, transparent));
   border-radius: 8px;
   min-height: 0;
   min-width: 0;
@@ -574,13 +574,13 @@
 }
 
 .shop-goods-group + .shop-goods-group {
-  border-top: 1px solid var(--border-subtle, rgba(42,37,33,.20));
+  border-top: 1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 20%, transparent));
 }
 
 .shop-goods-head {
   align-items: center;
-  background: var(--bg-inset, #EFE9DC);
-  border-bottom: 1px solid var(--border-subtle, rgba(42,37,33,.20));
+  background: var(--bg-inset);
+  border-bottom: 1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 20%, transparent));
   display: flex;
   gap: 8px;
   justify-content: space-between;
@@ -591,13 +591,13 @@
 }
 
 .shop-goods-head-label {
-  color: var(--text-1, #2A2521);
+  color: var(--text-1);
   font: 700 12px/1.2 Inter, "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
 }
 
 .shop-goods-head-count {
-  background: var(--bg-raised, #FFFDF8);
-  border: 1px solid var(--border-subtle, rgba(42,37,33,.20));
+  background: var(--bg-raised);
+  border: 1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 20%, transparent));
   border-radius: 999px;
   color: var(--text-2, #5C5348);
   font: 700 11px/1 Inter, "Segoe UI", system-ui, sans-serif;
@@ -651,7 +651,7 @@
   align-items: baseline;
   background: transparent;
   border: 0;
-  color: var(--text-1, #2A2521);
+  color: var(--text-1);
   cursor: pointer;
   display: flex;
   gap: 8px;
@@ -681,8 +681,8 @@
 }
 
 .shop-goods-move {
-  background: var(--bg-raised, #FFFDF8);
-  border: 1px solid var(--border-subtle, rgba(42,37,33,.20));
+  background: var(--bg-raised);
+  border: 1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 20%, transparent));
   border-radius: 5px;
   color: var(--text-2, #5C5348);
   cursor: pointer;
@@ -705,8 +705,8 @@
 /* 아이템 정보(왼쪽) + 계절·가격(오른쪽)을 나란히 놓아 상세 칸을 낮게 유지한다. */
 .shop-processing-item-detail {
   align-items: start;
-  background: color-mix(in srgb, var(--bg-raised, #FFFDF8) 92%, var(--accent-muted, color-mix(in srgb, var(--accent) 12%, transparent)));
-  border: 1px solid var(--border-soft, var(--border-subtle, rgba(42,37,33,.20)));
+  background: color-mix(in srgb, var(--bg-raised) 92%, var(--accent-muted, color-mix(in srgb, var(--accent) 12%, transparent)));
+  border: 1px solid var(--border-soft, var(--border-subtle, color-mix(in srgb, var(--text-1) 20%, transparent)));
   border-radius: 8px;
   column-gap: 14px;
   display: grid;
@@ -733,8 +733,8 @@
   height: 48px;
   place-items: center;
   width: 48px;
-  background: var(--bg-inset, #EFE9DC);
-  border: 1px solid var(--border-default, rgba(42,37,33,.20));
+  background: var(--bg-inset);
+  border: 1px solid var(--border-default, color-mix(in srgb, var(--text-1) 20%, transparent));
   border-radius: 8px;
 }
 
@@ -772,8 +772,8 @@
 }
 
 .shop-processing-badge {
-  background: var(--bg-inset, #EFE9DC);
-  border: 1px solid var(--border-subtle, rgba(42,37,33,.20));
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 20%, transparent));
   border-radius: 999px;
   color: var(--text-2, #5C5348);
   font: 700 10px/1 Inter, "Segoe UI", system-ui, sans-serif;
@@ -781,15 +781,15 @@
 }
 
 .shop-processing-item-detail-desc {
-  color: var(--text-1, #2A2521);
+  color: var(--text-1);
   font: 500 12px/1.45 Inter, "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
   margin: 8px 0 0;
 }
 
 /* ---- 거래 분기 컨트롤 ---- */
 .shop-processing-branch-controls {
-  background: var(--bg-raised, #FFFDF8);
-  border: 1px solid var(--border-soft, var(--border-subtle, rgba(42,37,33,.20)));
+  background: var(--bg-raised);
+  border: 1px solid var(--border-soft, var(--border-subtle, color-mix(in srgb, var(--text-1) 20%, transparent)));
   border-radius: 8px;
   display: flex;
   flex-direction: column;
@@ -877,8 +877,8 @@
 }
 
 .inn-command-card {
-  background: color-mix(in srgb, var(--bg-raised, #FFFDF8) 92%, var(--bg-canvas, #E7E0D0));
-  border: 1px solid var(--border-default, rgba(42,37,33,.20));
+  background: color-mix(in srgb, var(--bg-raised) 92%, var(--bg-canvas, var(--bg-inset)));
+  border: 1px solid var(--border-default, color-mix(in srgb, var(--text-1) 20%, transparent));
   border-radius: 10px;
   display: grid;
   gap: 10px;
@@ -979,7 +979,7 @@
    넘겨 두 번째 스크롤러가 생긴다(상품 목록이 창의 유일한 스크롤러여야 한다). */
 .shop-stock-editor {
   align-items: end;
-  border-top: 1px solid var(--border-subtle, rgba(42,37,33,.20));
+  border-top: 1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 20%, transparent));
   column-gap: 12px;
   display: grid;
   grid-template-columns: auto minmax(88px, 120px) minmax(0, 1fr);

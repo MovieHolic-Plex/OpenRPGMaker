@@ -39,69 +39,16 @@
 /* 좁은 창 미리보기 단추 — 넓은 창에서는 없다. */
 .event-editor-modal-window .event-editor-preview-toggle { display: none; }
 
+/* ≤1100: 미리보기를 32px 세로 띠로 남기면 글자가 세로로 깔리고 명령 칸이 눌린다.
+   설정·명령은 두 열, 미리보기는 아래 한 줄(접힌 채)이다. */
 @media (max-width: 1100px) {
   .event-editor-modal-window .event-editor.event-editor-command-focused .event-editor-workbench,
   .event-editor-modal-window .event-editor.event-editor-command-focused .event-editor-workbench.has-command-inspector,
   .event-editor-modal-window .event-editor.event-editor-command-focused .event-editor-workbench:has(.event-contents-fieldset > .cmd-list:not([hidden]), .event-storyboard-host > .event-storyboard:not([hidden])) {
-    grid-template-columns: 200px 6px minmax(0, 1fr) 260px 32px;
+    grid-template-columns: minmax(188px, 240px) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    overflow: hidden;
   }
-}
-
-/* 좁은 창(801~1100px)은 미리보기 열을 접은 채 시작한다. 1024 에서 미리보기(260px)가 남아 설정 열이
-   190px 로 눌려 라벨이 3~4줄로 꺾이고 명령 툴바가 칼럼 밖으로 넘쳤다(UI 감사 07-eventcmd-03·07-eventcmd-01).
-   오른쪽 32px 단추(content.ts renderNarrowPreviewToggle)로 펼친다. */
-@media (min-width: 801px) and (max-width: 1100px) {
-  .event-editor-modal-window .event-editor.event-editor-command-focused .event-editor-workbench:not(.is-preview-open),
-  .event-editor-modal-window .event-editor.event-editor-command-focused .event-editor-workbench.has-command-inspector:not(.is-preview-open),
-  .event-editor-modal-window .event-editor.event-editor-command-focused .event-editor-workbench:not(.is-preview-open):has(.event-contents-fieldset > .cmd-list:not([hidden]), .event-storyboard-host > .event-storyboard:not([hidden])) {
-    grid-template-columns: minmax(240px, var(--event-editor-settings-track)) 6px minmax(0, 1fr) 32px;
-  }
-
-  .event-editor-modal-window .event-editor.event-editor-command-focused .event-editor-workbench:not(.is-preview-open) > .event-editor-inspector-column {
-    display: none;
-  }
-
-  .event-editor-modal-window .event-editor-workbench > .event-editor-preview-toggle {
-    align-items: center;
-    appearance: none;
-    background: var(--bg-surface);
-    border: 0;
-    border-left: 1px solid var(--border-default);
-    color: var(--text-2);
-    cursor: pointer;
-    display: flex;
-    font: 600 12px/1 var(--font-ui);
-    grid-column: -2;
-    grid-row: 1;
-    justify-content: center;
-    letter-spacing: 0.02em;
-    min-width: 0;
-    padding: 12px 0;
-    writing-mode: vertical-rl;
-  }
-
-  .event-editor-modal-window .event-editor-workbench > .event-editor-preview-toggle:hover,
-  .event-editor-modal-window .event-editor-workbench > .event-editor-preview-toggle:focus-visible {
-    background: var(--bg-hover);
-    color: var(--text-1);
-  }
-
-  .event-editor-modal-window .event-editor-workbench > .event-editor-preview-toggle:focus-visible {
-    outline: var(--focus-outline);
-    outline-offset: -2px;
-  }
-}
-@media (max-width: 800px) {
-  .event-editor-modal-window .event-editor.event-editor-command-focused .event-editor-workbench,
-  .event-editor-modal-window .event-editor.event-editor-command-focused .event-editor-workbench.has-command-inspector,
-  .event-editor-modal-window .event-editor.event-editor-command-focused .event-editor-workbench:has(.event-contents-fieldset > .cmd-list:not([hidden]), .event-storyboard-host > .event-storyboard:not([hidden])) {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto auto auto;
-    overflow: auto;
-  }
-  /* 줄을 고르면 미리보기(240px)가 목록 아래에 끼어들어 줄이 위로 밀렸다 — 두 번째 클릭이 다른 줄이나
-     미리보기에 떨어져 더블클릭 편집이 열리지 않았다(명령 검토 a, 390 에서 40 중 23). 801~1100 처럼 접은 채
-     시작하고 아래 「미리보기 펼치기」 단추로만 연다. */
   .event-editor-modal-window .event-editor.event-editor-command-focused .event-editor-workbench:not(.is-preview-open) > .event-editor-inspector-column { display: none; }
   .event-editor-modal-window .event-editor-workbench > .event-editor-preview-toggle {
     appearance: none;
@@ -112,15 +59,25 @@
     cursor: pointer;
     display: flex;
     font: 600 12px/1 var(--font-ui);
-    grid-column: 1;
-    grid-row: 4;
+    grid-column: 1 / -1;
+    grid-row: 3;
     justify-content: center;
+    min-height: 32px;
     padding: 10px 0;
+    writing-mode: horizontal-tb;
   }
-  .event-editor-modal-window .event-editor.event-editor-command-focused .event-editor-settings-column { grid-column: 1; grid-row: 1; max-height: 200px; }
+  .event-editor-modal-window .event-editor.event-editor-command-focused .event-editor-settings-column { grid-column: 1; grid-row: 1; max-height: none; min-height: 0; overflow: auto; }
   .event-editor-modal-window .event-editor.event-editor-command-focused .event-editor-column-resizer { display: none; }
-  .event-editor-modal-window .event-editor.event-editor-command-focused .event-editor-workbench > .event-editor-commands-column { grid-column: 1; grid-row: 2; min-height: 320px; }
-  .event-editor-modal-window .event-editor.event-editor-command-focused .event-editor-workbench > .event-editor-inspector-column { grid-column: 1; grid-row: 3; min-height: 240px; }
+  .event-editor-modal-window .event-editor.event-editor-command-focused .event-editor-workbench > .event-editor-commands-column { grid-column: 2; grid-row: 1; min-height: 0; min-width: 0; }
+  .event-editor-modal-window .event-editor.event-editor-command-focused .event-editor-workbench > .event-editor-inspector-column {
+    border-left: 0;
+    border-top: 1px solid var(--border-default);
+    grid-column: 1 / -1;
+    grid-row: 2;
+    max-height: 220px;
+    min-height: 0;
+    writing-mode: horizontal-tb;
+  }
 }
 
 /* Keep command rows in one scroll surface. */

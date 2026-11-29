@@ -10,7 +10,7 @@
 .rm-title-screen {
 
   --oprn-title-sky-glow: rgba(255, 255, 255, 0.12);
-  --oprn-title-vignette: rgba(42, 37, 33, 0.14);
+  --oprn-title-vignette: color-mix(in srgb, var(--text-1) 14%, transparent);
   --oprn-title-window-hi: #4a5a8a;
   --oprn-title-window: #243058;
   --oprn-title-window-deep: #121a34;
@@ -47,13 +47,13 @@
 .rm-title-screen::before {
   background:
     radial-gradient(circle at 50% 12%, rgba(255, 255, 255, 0.05), transparent 30%),
-    linear-gradient(180deg, rgba(42, 37, 33, 0.06), transparent 42%);
+    linear-gradient(180deg, color-mix(in srgb, var(--text-1) 6%, transparent), transparent 42%);
   opacity: 0.4;
 }
 .rm-title-screen::after {
   background:
-    linear-gradient(90deg, rgba(42, 37, 33, 0.14), transparent 12%, transparent 88%, rgba(42, 37, 33, 0.14)),
-    linear-gradient(180deg, transparent 72%, rgba(42, 37, 33, 0.14));
+    linear-gradient(90deg, color-mix(in srgb, var(--text-1) 14%, transparent), transparent 12%, transparent 88%, color-mix(in srgb, var(--text-1) 14%, transparent)),
+    linear-gradient(180deg, transparent 72%, color-mix(in srgb, var(--text-1) 14%, transparent));
   opacity: 0.55;
 }
 .rm-title-screen .rm-title-screen-title {

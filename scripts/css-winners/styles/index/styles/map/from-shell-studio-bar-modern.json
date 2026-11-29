@@ -71,7 +71,7 @@
   "8d817e84c3dd": "[map] none",
   "8dfa6bfb30ac": "[map] 0 9px",
   "9150e63abdb5": "[map] 2px solid var(--accent)",
-  "9297a537aabe": "[map] 0 6px 20px rgba(42, 37, 33, 0.12)",
+  "9297a537aabe": "[map] 0 6px 20px color-mix(in srgb, var(--text-1) 12%, transparent)",
   "954fa577a78b": "[map] var(--radius-m)",
   "964e1e6d593e": "[map] 0 8px",
   "970045833f74": "[map] var(--bg-raised)",

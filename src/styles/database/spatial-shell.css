@@ -1,7 +1,7 @@
 /* Spatial authoring shell — cream studio tokens, large thumbs, little prose. */
 .database-modal-body {
   /* 투명 체커보드 크림 격자 — 썸네일·보드·종류 미리보기가 공유한다. */
-  --spatial-checker-a: #efe7d6;
+  --spatial-checker-a: var(--bg-inset);
   --spatial-checker-b: #f7f1e3;
 }
 .database-modal-backdrop .db-map-content:has(> .spatial-shell) {

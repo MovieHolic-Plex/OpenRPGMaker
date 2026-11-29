@@ -242,17 +242,17 @@
   gap: 10px;
   align-items: start;
   border-radius: 10px;
-  border: 1px solid var(--border-default, rgba(42,37,33,.20));
+  border: 1px solid var(--border-default, color-mix(in srgb, var(--text-1) 20%, transparent));
   padding: 10px;
 }
 
 .event-condition-eval.is-true {
-  border-color: color-mix(in srgb, var(--success, #18764F) 55%, var(--border-default, rgba(42,37,33,.20)));
+  border-color: color-mix(in srgb, var(--success, #18764F) 55%, var(--border-default, color-mix(in srgb, var(--text-1) 20%, transparent)));
   background: color-mix(in srgb, var(--success, #18764F) 10%, transparent);
 }
 
 .event-condition-eval.is-false {
-  border-color: color-mix(in srgb, var(--danger, #C6403D) 55%, var(--border-default, rgba(42,37,33,.20)));
+  border-color: color-mix(in srgb, var(--danger, #C6403D) 55%, var(--border-default, color-mix(in srgb, var(--text-1) 20%, transparent)));
   background: color-mix(in srgb, var(--danger, #C6403D) 10%, transparent);
 }
 
@@ -269,7 +269,7 @@
 
 .event-condition-eval-summary {
   font: 600 12px/1.35 Inter, "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
-  color: var(--text-1, #2A2521);
+  color: var(--text-1);
   word-break: break-word;
 }
 
@@ -286,13 +286,13 @@
 }
 
 .event-condition-group-item {
-  border: 1px solid var(--border-default, rgba(42,37,33,.20));
+  border: 1px solid var(--border-default, color-mix(in srgb, var(--text-1) 20%, transparent));
   border-radius: 10px;
   padding: 10px;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  background: color-mix(in srgb, var(--bg-raised, #FFFDF8) 80%, transparent);
+  background: color-mix(in srgb, var(--bg-raised) 80%, transparent);
 }
 
 .event-condition-group-item-title {

@@ -145,17 +145,18 @@
 
 .event-editor .event-contents-fieldset > .toolbar.event-editor-command-toolbar
   > .event-editor-command-search-field {
-  flex: 1 1 140px;
+  flex: 1 1 120px;
   max-width: 320px;
-  /* 감싸개 안에는 지우기 버튼·「N개 일치」도 산다 — 96px 이면 입력칸이 22px 알약으로 눌렸다.
-     그보다 좁아지면 줄을 바꾼다(아래 flex-wrap). */
-  min-width: 176px;
+  /* 감싸개 안에는 지우기 버튼·「N개 일치」도 산다. 176px 최소는 명령 칸이 480px 일 때
+     보기 전환을 둘째 줄로 밀어 빈 상태 카드 위에 겹쳤다. 칸은 줄고, 줄은 한 줄이다. */
+  min-width: 120px;
 }
 
-/* 최대화·미리보기로 칼럼이 좁아지면 컨트롤을 자르거나 눌러 담지 않고 다음 줄로 넘긴다
-   (VQA am3685 B06: 보기 토글·AI 버튼이 오른쪽에서 잘림). */
+/* 한 줄이 계약이다. 둘째 줄은 목록·빈 상태 위로 떨어졌다(1280 은 한 줄, 900 은 80px 로 두 줄).
+   칸이 더 좁으면 가로 스크롤이지, 목록 위로 겹치지 않는다. */
 .event-editor .event-contents-fieldset > .toolbar.event-editor-command-toolbar {
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  overflow-x: auto;
   padding-block: 4px;
   row-gap: 4px;
 }
