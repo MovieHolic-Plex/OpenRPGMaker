@@ -946,6 +946,8 @@ Terra 네 판의 화면 검수 장부 57줄 가운데 15줄이 끝맺음이 깐 
 | 첫 순간이 점무늬·번쩍임 | 같은 파일 | 도트 무대의 기본 전환(차례대로 fade·dither·flash)을 `cut` 으로 바꾼다. 검수 표본의 첫 순간(0ms)이 늘 전환 한가운데였다 |
 
 재는 법(모델 없음, dev 서버 필요): `bun scripts/qa/assistant-v2/openingShots.mts <project.json|판 폴더> <outPrefix> [--rebuild]` — 검수자가 받는 것과 같은 그림을 PNG 로 낸다. `--rebuild` 는 저장본의 오프닝을 지금 빌더로 다시 깐다.
+- **카메라 흐름(2026-11-29)**: 맵 화면 장면은 `set_opening_transition` 뒤에 `animate_opening_camera` 로 장면 길이 동안 줌 1→1.05(홀수 장면은 1.05→1)를 건다. 정지 맵 샷만 있으면 `assessOpeningQuality` 의 「움직이는 그림 샷」 기준에 걸렸다. 줌은 1 밑으로 내려가지 않아 오린 창 밖이 보이지 않는다. 증거 `test/blueprintOpeningCast.test.ts`.
+
 Terra 세 판의 저장본에서 다시 깐 결과: 사막 fun-x1 장면 4·자막 4·선 사람 6(전 0), 버들항 jrpg-x1 4·4·3, 설원 fun-w3 4·4·6. 증거 `test/blueprintOpeningCast.test.ts`.
 
 **알려진 한계.** 사람은 맵에 선 자리 그대로라 맵에서 붙어 선 두 사람은 오프닝에서도 붙어 있다. 사람이 없는 맵의 장면은 빈 풍경이다. 무대보다 작은 맵(실내)은 1.2배로 늘어난다(전과 같다). 화면 검수는 표본의 첫 순간을 0ms 에서 찍는다(`judge/vqa.ts`) — 모델이 fade 로 여는 장면을 지으면 그 순간은 여전히 전환 한가운데다.
