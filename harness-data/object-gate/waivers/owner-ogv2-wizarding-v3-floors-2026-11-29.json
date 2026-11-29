@@ -32,7 +32,7 @@
       "height": 64
     },
     {
-      "pixelSha256": "29a5e1eabc73bf9dab3ad8ebafd231722b25d3ce294255a919ba99b53d8a1d33",
+      "pixelSha256": "3c0e4a7546de115716a47041cfc26333f4955d50fdae0e5ff7daf53d9678ba2c",
       "kind": "terrain",
       "label": "wizarding_world/v3/wz-v3-in-floor-greenhouse-loam",
       "width": 64,
@@ -81,7 +81,7 @@
       "height": 64
     },
     {
-      "pixelSha256": "176d87a2c746e6a2f188ca3bc4cdc5ebc6aa830f363245deaff284263e878139",
+      "pixelSha256": "a244d00b34e8c4203383ad9352609fe40596d08fb86d2f23c809a53e07db2441",
       "kind": "terrain",
       "label": "wizarding_world/v3/wz-v3-ter-forest-dirt",
       "width": 64,
@@ -123,14 +123,14 @@
       "height": 240
     },
     {
-      "pixelSha256": "50e29a0caf7723b99aafa1fe7646ed1499dc5ec209ed31b681e1e5d9332ab78f",
+      "pixelSha256": "8900923db5c86b7e916dd697f1eff663287339c177cab80584f61dda7e4d7de6",
       "kind": "terrain",
       "label": "wizarding_world/v3/wz-v3-at-flagstone-road",
       "width": 288,
       "height": 240
     },
     {
-      "pixelSha256": "1cfe15e323c9f0bf97c93e9e0a0982b7dbca78d9842120d10541c91d09ff744f",
+      "pixelSha256": "063b56c13240da096babfe7c794f2d53a951de9d94476a4480bfcff3a0d4a2a9",
       "kind": "terrain",
       "label": "wizarding_world/v3/wz-v3-at-forest-dirt",
       "width": 288,

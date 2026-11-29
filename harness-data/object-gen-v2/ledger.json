@@ -11219,7 +11219,7 @@
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "c25087a3699c1cf7d812d1182f768949eee5508bb7b28e059d4407d74d501627",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-in-floor-carpet-burgundy"
           }
         },
@@ -11235,7 +11235,7 @@
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "c25087a3699c1cf7d812d1182f768949eee5508bb7b28e059d4407d74d501627",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-in-floor-dungeon-slate"
           }
         },
@@ -11251,7 +11251,7 @@
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "c25087a3699c1cf7d812d1182f768949eee5508bb7b28e059d4407d74d501627",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-in-floor-flagstone"
           }
         },
@@ -11260,14 +11260,14 @@
           "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-in-floor-greenhouse-loam.png",
           "width": 64,
           "height": 64,
-          "pixelSha256": "71d08a2c3bc63a21bf54432652c6036b8dfd30a708528f7ca5205472e0fb47b7",
-          "fileSha256": "90d10970ad7a44fcb333922e6f350580a2ffa2bd47cb0411725f336abdc6dc1e",
+          "pixelSha256": "a9a7b108bb2e594315f96c0b7ccebe214d7ac9d64ecb53db05ac23d85a05d1ae",
+          "fileSha256": "4f3daf8954e5031f27bf1bbd11b602380af311c7537bc2546edf2d53b8f6bde5",
           "generatorScript": "scripts/content/ogv2-wizarding-v3/f04_indoor_floors_shops.py",
           "promptBrief": "다진 온실 흙 위로 둥근 테라코타 디딤돌과 이끼가 자연스럽게 놓인 바닥.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "c25087a3699c1cf7d812d1182f768949eee5508bb7b28e059d4407d74d501627",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-in-floor-greenhouse-loam"
           }
         },
@@ -11283,7 +11283,7 @@
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "c25087a3699c1cf7d812d1182f768949eee5508bb7b28e059d4407d74d501627",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-in-floor-infirmary-marble"
           }
         },
@@ -11299,7 +11299,7 @@
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "c25087a3699c1cf7d812d1182f768949eee5508bb7b28e059d4407d74d501627",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-in-floor-oak-wide"
           }
         },
@@ -11315,7 +11315,7 @@
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "c25087a3699c1cf7d812d1182f768949eee5508bb7b28e059d4407d74d501627",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-in-floor-sweet-terrazzo"
           }
         },
@@ -11331,7 +11331,7 @@
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "c25087a3699c1cf7d812d1182f768949eee5508bb7b28e059d4407d74d501627",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-in-floor-walnut-herringbone"
           }
         },
@@ -11347,7 +11347,7 @@
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "c25087a3699c1cf7d812d1182f768949eee5508bb7b28e059d4407d74d501627",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-ter-black-lake"
           }
         },
@@ -11363,7 +11363,7 @@
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "c25087a3699c1cf7d812d1182f768949eee5508bb7b28e059d4407d74d501627",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-ter-flagstone-road"
           }
         },
@@ -11372,14 +11372,14 @@
           "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-ter-forest-dirt.png",
           "width": 64,
           "height": 64,
-          "pixelSha256": "73bd6e01f6183141cd6111d7106ee0596bdba1f7d28305ef8edf2b9640c8cf17",
-          "fileSha256": "efc1d398c3e7367f9154235b2fd88894947ea866bd6e482eeeb48d38ae128deb",
+          "pixelSha256": "15db11a8367a404c7c13e65ead0546f1c4e3afaf62fa2168ee61e54a5042d97b",
+          "fileSha256": "9d735ec25934812dd83c0966a3e6e97b55d43d25ab246f6dcbdcaf27e42823fb",
           "generatorScript": "scripts/content/ogv2-wizarding-v3/f01_outdoor_natural.py",
           "promptBrief": "전나무 숲 가장자리로 이어지는 4×4(64px) 촉촉한 갈색 산길 흙바닥.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "c25087a3699c1cf7d812d1182f768949eee5508bb7b28e059d4407d74d501627",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-ter-forest-dirt"
           }
         },
@@ -11395,7 +11395,7 @@
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "c25087a3699c1cf7d812d1182f768949eee5508bb7b28e059d4407d74d501627",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-ter-highland-grass"
           }
         },
@@ -11411,7 +11411,7 @@
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "c25087a3699c1cf7d812d1182f768949eee5508bb7b28e059d4407d74d501627",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-ter-quidditch-turf"
           }
         },
@@ -11427,7 +11427,7 @@
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "c25087a3699c1cf7d812d1182f768949eee5508bb7b28e059d4407d74d501627",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-ter-snow-cobble"
           }
         },
@@ -11443,7 +11443,7 @@
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "c25087a3699c1cf7d812d1182f768949eee5508bb7b28e059d4407d74d501627",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-ter-snowfield"
           }
         }

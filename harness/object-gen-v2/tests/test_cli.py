@@ -121,6 +121,17 @@ class ObjectGenV2CliTest(unittest.TestCase):
             self.assertEqual(ts["tileMeta"][0]["passage"], "blocked")
             self.assertFalse(any(ts["passability"][0].values()))
 
+            # Ground item with explicit `block` coordinates (no `passage: blocked`) also emits blocked lower cells
+            spec["items"] = [{"id": "lake", "name": "LakeBlock", "w": 1, "h": 1, "place": "ground", "block": [[0, 0]]}]
+            spec_path.write_text(json.dumps(spec, ensure_ascii=False, indent=2), encoding="utf-8")
+            pack_dir2 = t / "lake-block-pack"
+            self.assertEqual(main(["pack", str(spec_path), "--out", str(pack_dir2)]), 0)
+            mf2 = json.loads((pack_dir2 / "manifest.json").read_text(encoding="utf-8"))
+            ts2 = mf2["content"]["tilesets"]["ts_lake-batch"]
+            self.assertEqual(ts2["tileMeta"][0]["defaultLayer"], "lower")
+            self.assertEqual(ts2["tileMeta"][0]["passage"], "blocked")
+            self.assertFalse(any(ts2["passability"][0].values()))
+
 
 if __name__ == "__main__":
     unittest.main()

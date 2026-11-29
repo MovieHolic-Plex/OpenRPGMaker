@@ -1,17 +1,34 @@
 """Reusable Beodeul-standard low-contrast 47-blob 8-direction autotile synthesizer.
 
-Outer pixels beyond the 3D stone curb / wavy snowbank / scalloped shoreline use the exact
-16x16-periodic base ground weave (`grass_weave_16` / `snow_weave_16`), eliminating any
-rectangular border halo on `lowerTiles` while maintaining `av=0` (`opaque=256`).
+Outer pixels beyond the 3D stone curb / wavy snowbank / scalloped shoreline share the exact
+16x16-periodic base ground weaves (`grass_weave_16` / `snow_weave_16`) from `f01_outdoor_natural`,
+eliminating any rectangular border halo on `lowerTiles` while maintaining `av=0` (`opaque=256`).
 """
 from __future__ import annotations
 
 import json
 import math
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 from PIL import Image
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from f01_outdoor_natural import (  # noqa: E402
+    BD_GRASS_16,
+    G0,
+    G1,
+    G2,
+    G3,
+    PALETTE_PATH,
+    SN_BASE,
+    SN_DIP,
+    SN_SPARK,
+    grass_weave_16,
+    hx,
+    snow_weave_16,
+)
 
 TILE_SIZE = 16
 SHEET_COLS = 18
@@ -30,30 +47,8 @@ DIRS: dict[str, int] = {
     "NW": 128,
 }
 
-_ROOT = Path(__file__).resolve().parents[3]
-PALETTE_PATH = _ROOT / "harness" / "object-gen-v2" / "palettes" / "fable-city.json"
-
 Color = tuple[int, int, int, int]
 RGB = tuple[int, int, int]
-
-BD_GRASS_16: tuple[str, ...] = (
-    "0011111121111111",
-    "1112111111111111",
-    "1111111101001211",
-    "0110131110001111",
-    "1010120111011010",
-    "1011100111001010",
-    "1000101111100010",
-    "0111100111111110",
-    "1010111111112121",
-    "1111011112112112",
-    "2221111111223112",
-    "1111112111122111",
-    "1111211111210111",
-    "1111112121221111",
-    "1111111122111111",
-    "1111111111111111",
-)
 
 SHAPES: tuple[list[int], ...] = (
     [0, 0, 0, 1, 2, 2, 2, 1, 1, 0, 1, 1, 0, 0, 0, 0],
@@ -62,30 +57,7 @@ SHAPES: tuple[list[int], ...] = (
     [0, 0, 0, 0, 1, 2, 2, 2, 1, 1, 2, 1, 0, 0, 0, 0],
 )
 
-
-def hx(hex_str: str) -> Color:
-    s = hex_str.strip()
-    if len(s) != 7 or not s.startswith("#"):
-        raise ValueError(f"Invalid hex color: {hex_str!r}")
-    return (int(s[1:3], 16), int(s[3:5], 16), int(s[5:7], 16), 255)
-
-
-G0, G1, G2, G3 = hx("#3d7b39"), hx("#4b8c3c"), hx("#768644"), hx("#5c9c3d")
-G_PAL = {"0": G0, "1": G1, "2": G2, "3": G3}
-SN_DIP, SN_BASE, SN_SPARK = hx("#d0ccd4"), hx("#dde2e8"), hx("#eef2f2")
-
-
-def grass_weave_16(lx: int, ly: int) -> Color:
-    return G_PAL[BD_GRASS_16[ly % 16][lx % 16]]
-
-
-def snow_weave_16(lx: int, ly: int) -> Color:
-    x, y = lx % 16, ly % 16
-    if (x, y) in ((3, 4), (4, 4), (11, 12), (12, 12)):
-        return SN_SPARK
-    if (x, y) in ((3, 5), (4, 5), (11, 13)):
-        return SN_DIP
-    return SN_BASE
+_ = (BD_GRASS_16, G1, G3, SN_BASE)
 
 
 def canon(m: int) -> int:
@@ -305,8 +277,6 @@ def synthesize_autotile_set(
                     elif d >= -2.0:
                         joint = ((lx % 8 == 0) and eff in ("N", "S")) or ((ly % 8 == 0) and eff in ("E", "W"))
                         px[lx, ly] = c_sh if joint else (c_hi if (d < -1.0 and eff in ("N", "W")) else c_top)
-                    elif d >= -3.0:
-                        px[lx, ly] = G0
                     else:
                         px[lx, ly] = grass_weave_16(lx, ly)
                 elif mode == "snow-cobble":

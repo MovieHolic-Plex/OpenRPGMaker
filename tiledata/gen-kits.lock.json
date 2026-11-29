@@ -129,7 +129,7 @@
       "repo": "https://github.com/MovieHolic-Plex/object-gen-v2.git",
       "visibility": "private",
       "branch": "main",
-      "commit": "ecd01aacf582f54955e951e4d1dfb30b34049685",
+      "commit": "3f2dc963607d778d232c67508535aebbc697ae9c",
       "contract": [
         {
           "file": "objectgen_v2/pack.py",

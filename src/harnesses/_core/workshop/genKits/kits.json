@@ -37,14 +37,14 @@
   "object-gen-v2": {
    "repo": "https://github.com/MovieHolic-Plex/object-gen-v2.git",
    "visibility": "private",
-   "commit": "ecd01aacf582f54955e951e4d1dfb30b34049685",
+   "commit": "3f2dc963607d778d232c67508535aebbc697ae9c",
    "vendored": false,
    "contract": "ok",
    "fingerprint": {
     "SKILL.md": "307b0ce845078d14",
     "palettes/fable-city.json": "2d9cbba01dcec48e",
     "objectgen_v2/palette.py": "6bfda4eb5417505d",
-    "objectgen_v2/pack.py": "8e12f762bdfbacdb"
+    "objectgen_v2/pack.py": "4cfb4018d1b70073"
    }
   }
  }
