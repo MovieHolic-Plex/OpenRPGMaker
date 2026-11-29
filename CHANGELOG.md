@@ -6,6 +6,25 @@
 
 <!-- releases -->
 
+## 0.444.0 — 2026-11-29
+
+### 주요 변경
+
+- **start** — 첫 실행 사선 블레이드를 실제 OPRN 도트 에셋 라이브 씬 5종으로 전면 교체 (#5440) (`19bdde9`)
+- **editor** — named brush and tile palette (#5430) (`8558e70`)
+- **editor** — cool the bright studio and repair the advanced event layout (#5439) (`c77697e`)
+- **opening** — 오프닝 완료 검사는 형식이 아니라 움직임을 본다 — 도트 격자 강제 해제 + 격자 렌더 수리 (#5438) (`93960c8`)
+
+### 기능
+
+- **start** — 첫 실행 사선 블레이드를 실제 OPRN 도트 에셋 라이브 씬 5종으로 전면 교체 (#5440) (`19bdde9`)
+- **editor** — named brush and tile palette (#5430) (`8558e70`)
+
+### 수정
+
+- **editor** — cool the bright studio and repair the advanced event layout (#5439) (`c77697e`)
+- **opening** — 오프닝 완료 검사는 형식이 아니라 움직임을 본다 — 도트 격자 강제 해제 + 격자 렌더 수리 (#5438) (`93960c8`)
+
 ## 0.443.0 — 2026-11-29
 
 ### 주요 변경
