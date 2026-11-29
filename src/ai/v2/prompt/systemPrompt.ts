@@ -27,7 +27,8 @@ import { classifyRequest, type RequestIntent } from "../request/intent";
 import { INTERIOR_WORDS } from "../request/place";
 import { MONSTER_WORDS, CHOICE_SCENE_WORDS } from "../request/genre";
 import { directV2Turn, fastApplyTurn } from "../turn/fastApply";
-import { V2_CORE_PROMPT, V2_DIRECT_CORE_PROMPT, V2_FAST_REGION_CORE_PROMPT, WORLD_MAP_CONCEPT } from "./core";
+import { V2_CORE_PROMPT, V2_DIRECT_CORE_PROMPT, V2_FAST_REGION_CORE_PROMPT, WORLD_MAP_CONCEPT, WORLD_MAP_LINE, WORLD_MAP_WORDS } from "./core";
+import { isWorldPaceMap } from "@/project/worldMapPace";
 import { v2Cards, PlaceSpecKind, PLACE_SPEC_INDEX, interiorCatalogCard } from "./placeSpecs";
 import { projectBrief } from "./projectBrief";
 import { lifeSimClosedCard } from "@/editor/tools/lifeSimClosure";
@@ -102,5 +103,7 @@ export function buildV2SystemPrompt(project: Project, currentMapId?: string, tas
     : !todo?.initialized && directV2Turn(project, task)
       ? V2_DIRECT_CORE_PROMPT
       : V2_CORE_PROMPT;
-  return [core, WORLD_MAP_CONCEPT, ...carried, ...blueprintPin(project), "[Knowledge cards]", ...(blueprintCard ? [BLUEPRINT_CARD] : []), ...(world ? [worldCard(world)] : []), ...(variation ? [variation] : []), ...cards, ...conditionalCards(project, currentMapId, task, lean || composed, projectKey ?? "", options), projectBrief(project, currentMapId)];
+  // 월드맵 개념 전체는 월드맵을 말한 요청이나 월드맵이 있는 프로젝트에만 — 그 밖에는 한 줄(core.ts WORLD_MAP_LINE).
+  const worldMap = WORLD_MAP_WORDS.test(task ?? "") || Object.values(project.maps ?? {}).some(isWorldPaceMap) ? WORLD_MAP_CONCEPT : WORLD_MAP_LINE;
+  return [core, worldMap, ...carried, ...blueprintPin(project), "[Knowledge cards]", ...(blueprintCard ? [BLUEPRINT_CARD] : []), ...(world ? [worldCard(world)] : []), ...(variation ? [variation] : []), ...cards, ...conditionalCards(project, currentMapId, task, lean || composed, projectKey ?? "", options), projectBrief(project, currentMapId)];
 }

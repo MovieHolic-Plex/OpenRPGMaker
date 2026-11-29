@@ -1,7 +1,12 @@
 // 조수 v2 핵심 지시 — 역할·고리·규칙 한 쪽. 모든 요청에 맨 앞 블록으로 실린다(모델이 읽는 글은 영어).
 import { TODO_LOOP_LINE } from "@/ai/agentRules";
 
-/** 월드맵 개념. 요청 낱말로 켜지 않는다 — 매 턴 지식 카드로 싣는다. */
+/** 월드맵 한 줄 — 매 턴 싣는다. 게임 하나 지시문 상한(aiPfx10 38,024)이 남긴 자리가 60자라 도구 이름과 양방향 이동만 둔다. */
+export const WORLD_MAP_LINE = "[World map] author_world_map; doors: two-way transfer";
+
+/** 월드맵을 말한 요청이거나 프로젝트에 월드맵이 있을 때 한 줄 대신 싣는 개념 전체. */
+export const WORLD_MAP_WORDS = /월드\s*맵|세계\s*지도|필드\s*맵|대륙|지역\s*이동|world\s*map|overworld/i;
+
 export const WORLD_MAP_CONCEPT = [
   "[World map]",
   "An overworld is its own map type, not a larger village. It is about 64×48 cells: ocean around continents, with snow, desert, forest and mountains. The character is drawn at half size and walks at half town speed. The map has its own looping world-map BGM and a minimap.",

@@ -27,6 +27,9 @@ describe("authorWorldMap", () => {
     const asked = buildV2SystemPrompt(blank, undefined, "지역 이동 월드맵을 만들어라").join("\n");
     expect(unrelated).toContain("[World map]");
     expect(unrelated).toContain("two-way transfer");
+    // 개념 전체는 월드맵을 말한 요청에만 — 게임 하나 지시문 상한(aiPfx10)을 지킨다.
+    expect(unrelated).not.toContain("Map hierarchy");
+    expect(asked).toContain("Map hierarchy");
     expect(asked).toContain("author_world_map");
     const intent = classifyRequest("월드맵을 만들어라", blank);
     expect(intent.scope).toBe("place");
