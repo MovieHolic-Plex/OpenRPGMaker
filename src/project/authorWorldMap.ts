@@ -6,7 +6,7 @@ import { createBlankMap } from "@/project/defaults/defaultMaps";
 import { DEFAULT_TILESET_ID } from "@/project/defaults/constants";
 import { shapeAllAutotileGroupsAround } from "@/project/defaults/autotileEngine";
 import { WORLDMAP_AUTHORING_ID } from "@/project/defaults/worldmapAuthoring";
-import { WORLDMAP_SELECTED_ICONS } from "@/project/defaults/worldmapSelected";
+import { WORLDMAP_SELECTED_ICONS, WORLDMAP_SELECTED_ID } from "@/project/defaults/worldmapSelected";
 import { appendToTree } from "@/project/mapTree";
 import { worldMapDefaultBgm } from "@/assets/worldmapBgmAssets";
 import { EXTRA_LAYER_KEYS } from "@/project/mapLayers";
@@ -170,6 +170,7 @@ export function authorWorldMap(project: Project, options: { readonly name?: stri
   ensureBundledTilesets(project);
   const tileset = project.tilesets[WORLDMAP_AUTHORING_ID];
   if (!tileset) throw new Error("월드맵 연결 붓 타일셋이 없다.");
+  if (tileset.tileSize !== 16 || !project.tilesets[WORLDMAP_SELECTED_ID]) throw new Error("16px 월드맵 연결 붓과 아이콘 타일셋이 필요하다.");
   const seed = options.seed ?? 11;
   const width = AUTHORED_WORLD_WIDTH, height = AUTHORED_WORLD_HEIGHT;
   const map = createBlankMap(options.name?.trim() || "세계", width, height, WORLDMAP_AUTHORING_ID, 16, tileset);
@@ -273,6 +274,7 @@ export function authorWorldMap(project: Project, options: { readonly name?: stri
     const path: { x: number; y: number; px: number; py: number }[] = [];
     const seen = new Set<number>();
     let bendLeft = 0;
+    let reachedWater = false;
     for (let step = 0; step < 72; step++) {
       const i = y * width + x;
       if (seen.has(i) || !mask[i] || x < 3 || y < 3 || x >= width - 3 || y >= height - 3) break;
@@ -298,12 +300,12 @@ export function authorWorldMap(project: Project, options: { readonly name?: stri
         bendLeft = bendLeft > 0 ? bendLeft - 1 : 2;
       } else bendLeft = 0;
       path.push({ x, y, px: stepTo?.dx ?? 0, py: stepTo?.dy ?? 1 });
-      if (mouth && path.length > 12) break;
+      if (mouth && path.length > 12) { reachedWater = true; break; }
       if (!stepTo) break;
       x = stepTo.x;
       y = stepTo.y;
     }
-    if (path.length < 12) return;
+    if (!reachedWater) return;
     const mark = (cx: number, cy: number) => {
       if (cx < 3 || cy < 3 || cx >= width - 3 || cy >= height - 3 || !mask[cy * width + cx]) return;
       river[cy * width + cx] = 1;
@@ -556,7 +558,8 @@ export function authorWorldMap(project: Project, options: { readonly name?: stri
   const start = townPlace.approach;
   const starter = project.maps[project.startMapId];
   const overlayAuthored = !!starter && EXTRA_LAYER_KEYS.some((key) => starter[key]?.some((tile) => key === "shadowBits" ? tile !== 0 : tile >= 0));
-  const starterEmpty = !starter || (!overlayAuthored && starter.events.length === 0 && starter.lowerTiles.every((tile) => tile === starter.lowerTiles[0]) && starter.upperTiles.every((tile) => tile < 0));
+  const stacksAuthored = !!starter && [starter.lowerTileStacks, starter.upperTileStacks].some((stacks) => Object.keys(stacks ?? {}).length > 0);
+  const starterEmpty = !starter || (!overlayAuthored && !stacksAuthored && starter.events.length === 0 && starter.lowerTiles.every((tile) => tile === starter.lowerTiles[0]) && starter.upperTiles.every((tile) => tile < 0));
   if (starterEmpty) {
     project.startMapId = map.id;
     project.startPos = { x: start.x, y: start.y };
