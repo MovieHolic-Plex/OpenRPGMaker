@@ -4,7 +4,7 @@ import { createNewProjectSeed } from "@/editor/genrePacks";
 import { buildWelcomeFreeTextPrompt } from "@/editor/welcomeGenrePresets";
 import { firstMvpRoute } from "@/ai/piAgent/firstMvpRoute";
 import { checkTeamMvp, FIRST_MVP_TEAM_RULES } from "@/ai/piAgent/teamMvp";
-import { PI_TEAM_ROLES } from "@/ai/piAgent/team";
+import { FIRST_MVP_DATA_RULE, PI_TEAM_ROLES, PRESET_FIRST_BUILD_RULES } from "@/ai/piAgent/team";
 import { MVP_REACHED_SWITCH } from "@/project/gameBlueprint";
 
 describe("firstMvpRoute", () => {
@@ -67,6 +67,18 @@ describe("첫 MVP 팀 실행의 첫 판 약속", () => {
     const prompt = PI_TEAM_ROLES.orchestrator.systemPrompt(project, [], "이세계에 떨어진 마왕 살아남기 게임 만들어 줘").join("\n");
     expect(prompt).toContain(FIRST_MVP_TEAM_RULES[0]);
     expect(prompt).toContain(MVP_REACHED_SWITCH);
+  });
+
+  it("첫 MVP 팀으로 가는 장르 프리셋은 PRESET_FIRST_BUILD_RULES 와 FIRST_MVP_DATA_RULE 을 동시에 싣지 않는다", () => {
+    const jrpg = fresh();
+    jrpg.system.genre = "adventure-jrpg";
+    const mvpPrompt = PI_TEAM_ROLES.orchestrator.systemPrompt(jrpg, [], "장르 프리셋: 모험 JRPG\n\n확정 기획 요약:\n사용자 문장: 사막 유적을 탐험하는 모험").join("\n");
+    expect(mvpPrompt).toContain(FIRST_MVP_DATA_RULE);
+    expect(mvpPrompt).not.toContain(PRESET_FIRST_BUILD_RULES[0]);
+
+    const genericPresetPrompt = PI_TEAM_ROLES.orchestrator.systemPrompt(fresh(), [], "장르 프리셋: 작은 첫 구간").join("\n");
+    expect(genericPresetPrompt).toContain(PRESET_FIRST_BUILD_RULES[0]);
+    expect(genericPresetPrompt).not.toContain(FIRST_MVP_DATA_RULE);
   });
 
   it("finish 관문: 엔딩 호출을 끝 지점 스위치로 바꾸고 엔딩 정의를 걷고, 맵이 모자라면 돌려보낸다", () => {
