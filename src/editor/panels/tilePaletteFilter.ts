@@ -65,33 +65,50 @@ export type TileFilterState = {
  * 필터를 통과하는 타일 인덱스. 순서는 입력 순서를 유지한다 —
  * "최근" 분류만 recent 배열의 순서를 따른다.
  */
+type TileHaystack = { readonly count: number; readonly metaLength: number; readonly rows: readonly string[] };
+const tileHaystacks = new WeakMap<TilesetDef, TileHaystack>();
+
+/** 타일셋 객체에 묶인 소문자 검색 문자열. 글자마다 toLowerCase 를 다시 하지 않는다. */
+export function tileSearchHaystack(tileset: TilesetDef): readonly string[] {
+  const metaLength = tileset.tileMeta?.length ?? 0;
+  const cached = tileHaystacks.get(tileset);
+  if (cached && cached.count === tileset.count && cached.metaLength === metaLength) return cached.rows;
+  const combined = isDefaultTilesetTexture(tileset);
+  const rows = new Array<string>(tileset.count);
+  for (let index = 0; index < tileset.count; index += 1) {
+    if (combined) {
+      const tile = describeChipsetTile(index);
+      rows[index] = [
+        index, tile.label, tile.description, tile.aiLabel, tile.key, tile.tags.join(" "), tileDisplayLabelForIndex(index),
+      ].join(" ").toLowerCase();
+      continue;
+    }
+    const meta = tileset.tileMeta?.[index];
+    const tags = meta?.tags ?? (meta?.role ? [meta.role] : []);
+    rows[index] = [index, meta?.label ?? "", meta?.description ?? "", meta?.role ?? "", tags.join(" ")].join(" ").toLowerCase();
+  }
+  tileHaystacks.set(tileset, { count: tileset.count, metaLength, rows });
+  return rows;
+}
+
 export function filterTileIndexes(tileset: TilesetDef, state: TileFilterState): readonly number[] {
   const normalizedQuery = state.query.trim().toLowerCase();
   const source = state.category === "recent"
     ? state.recent.filter((index) => index < tileset.count)
     : Array.from({ length: tileset.count }, (_, index) => index);
   const combined = isDefaultTilesetTexture(tileset);
+  const haystack = normalizedQuery.length > 0 ? tileSearchHaystack(tileset) : undefined;
 
   return source.filter((index) => {
     if (combined) {
       const tile = describeChipsetTile(index);
       if (!tileMatchesCategory(state.category, tile.tags, tile.usage, tileset.priority[index] ?? "lower")) return false;
-      if (normalizedQuery.length === 0) return true;
-      return [
-        String(index),
-        tile.label,
-        tile.description,
-        tile.aiLabel,
-        tile.key,
-        tile.tags.join(" "),
-        tileDisplayLabelForIndex(index),
-      ].some((value) => value.toLowerCase().includes(normalizedQuery));
+    } else {
+      const meta = tileset.tileMeta?.[index];
+      const tags = meta?.tags ?? (meta?.role ? [meta.role] : []);
+      if (!tileMatchesCategory(state.category, tags, meta?.role ?? inferTerrainUsage(tags), tileset.priority[index] ?? "lower")) return false;
     }
-    const meta = tileset.tileMeta?.[index];
-    const tags = meta?.tags ?? (meta?.role ? [meta.role] : []);
-    if (!tileMatchesCategory(state.category, tags, meta?.role ?? inferTerrainUsage(tags), tileset.priority[index] ?? "lower")) return false;
-    if (normalizedQuery.length === 0) return true;
-    return [String(index), meta?.label ?? "", meta?.description ?? "", meta?.role ?? "", tags.join(" ")]
-      .some((value) => value.toLowerCase().includes(normalizedQuery));
+    if (!haystack || normalizedQuery.length === 0) return true;
+    return haystack[index]?.includes(normalizedQuery) ?? false;
   });
 }

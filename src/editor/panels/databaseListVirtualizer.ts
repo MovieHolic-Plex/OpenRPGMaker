@@ -85,6 +85,11 @@ export type VirtualListOptions<T> = {
   // Opt in to retaining overlapping DOM rows and recovering their focus.
   // Keys must be unique. setItems still rebuilds rows so their content stays fresh.
   readonly getRowKey?: (item: T, index: number) => string;
+  /**
+   * clientHeight 가 0일 때 쓸 뷰포트. 붙기 전·레이아웃 전에도 긴 아이콘 격자를 전부 만들지 않는다.
+   * 생략하면 예전과 같이 높이를 모를 때 전체를 그린다(테스트 DOM).
+   */
+  readonly fallbackViewportHeight?: number;
 };
 
 // 스크롤 컨테이너 + 상/하단 스페이서 + 보이는 행 호스트를 구성한다.
@@ -135,7 +140,8 @@ export function createVirtualList<T>(options: VirtualListOptions<T>): VirtualLis
     }
     const total = items.length;
     const rows = Math.ceil(total / columns);
-    const viewportHeight = readNumber(container, "clientHeight");
+    const measuredHeight = readNumber(container, "clientHeight");
+    const viewportHeight = measuredHeight > 0 ? measuredHeight : (options.fallbackViewportHeight ?? 0);
     maxScrollTop = Math.max(0, insetTop + rows * pitch - (rows > 0 ? gap : 0) + insetBottom - viewportHeight);
     let scrollTop = readNumber(container, "scrollTop");
     // A wider gallery has fewer rows. Clamp against its NEW extent before

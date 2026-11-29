@@ -703,7 +703,7 @@ function makePaletteSurface(input: {
     settingsTail();
     return { root, palette: catalogBody, sheetSlot: null };
   }
-  const visibleTiles = filteredTileIdSet(tileset);
+  const visibleTiles = sheetDimSet(tileset);
   filters.append(makePaletteFilterBar(tileset, tileLayer, state.selectedTile));
   const emptyHint = makePaletteEmptyHint(tileLayer);
 
@@ -865,6 +865,7 @@ function makePaletteFilterBar(
 
   const status = makePaletteFilterStatus(tileset, tileLayer, selectedTile);
   if (status) bar.append(status);
+  syncTileSearchResults(bar, tileset);
   return bar;
 }
 
@@ -951,13 +952,13 @@ function refreshPaletteFilter(): void {
   const map = project.maps[currentMapId()];
   const tileset = map ? project.tilesets[map.tilesetId] : undefined;
   if (!root || !pane || !sheet || !bar || !tileset || state.layer === "event"
-    || root.querySelector("[data-sidebar-surface]") || !usesSourceSheet(tileset)
+    || !usesSourceSheet(tileset)
     || sheet.dataset.retainKey !== paintSheetRetainKey(tileset, state.layer)) {
     renderPalettePreservingViewport();
     return;
   }
   const visibleTiles = filteredTileIdSet(tileset);
-  if (!setCustomPaletteFilter(sheet, visibleTiles, state.selectedTile)) {
+  if (!setCustomPaletteFilter(sheet, sheetDimSet(tileset), state.selectedTile)) {
     renderPalettePreservingViewport();
     return;
   }
@@ -968,6 +969,7 @@ function refreshPaletteFilter(): void {
   bar.querySelector('[data-testid="palette-filter-status"]')?.remove();
   const status = makePaletteFilterStatus(tileset, state.layer, state.selectedTile, visibleTiles);
   if (status) bar.append(status);
+  syncTileSearchResults(bar, tileset);
 }
 
 function renderPalettePreservingViewport(): void {
@@ -997,9 +999,50 @@ function isFilterActive(): boolean {
  * 필터 결과를 Set 으로 — 팔레트가 칸마다 조회하므로 배열 순회는 O(n²)가 된다.
  * 필터가 없으면 `null` 을 돌려 팔레트가 전량 노출 경로를 타게 한다.
  */
+const TILE_SEARCH_RESULT_CAP = 40;
+
 function filteredTileIdSet(tileset: TilesetDef): ReadonlySet<number> | null {
   if (!isFilterActive()) return null;
   return new Set(filteredTileIndexes(tileset));
+}
+
+/** 글자 검색은 시트를 흐리지 않는다. 분류만 걸렸을 때 흐린다. */
+function sheetDimSet(tileset: TilesetDef): ReadonlySet<number> | null {
+  if (tileSearchQuery.trim().length > 0) return null;
+  return filteredTileIdSet(tileset);
+}
+
+function syncTileSearchResults(bar: HTMLElement, tileset: TilesetDef): void {
+  bar.querySelector('[data-testid="tile-search-results"]')?.remove();
+  const query = tileSearchQuery.trim();
+  if (!query) return;
+  const matches = filteredTileIndexes(tileset);
+  const shown = matches.slice(0, TILE_SEARCH_RESULT_CAP);
+  const list = el("div", {
+    class: "tile-search-results",
+    dataset: { testid: "tile-search-results" },
+    children: [
+      el("p", {
+        class: "tile-search-results-count",
+        text: matches.length === 0
+          ? "맞는 타일이 없습니다."
+          : shown.length < matches.length
+            ? `${matches.length}칸 중 ${shown.length}칸`
+            : `${matches.length}칸`,
+      }),
+      ...shown.map((index) => el("button", {
+        class: "tile-search-result",
+        attrs: { type: "button" },
+        dataset: { testid: `tile-search-result-${index}` },
+        text: `${quickTileName(tileset, index)} · ${index}`,
+        on: { click: () => {
+          selectPaletteTile(index);
+          revealChipsetTileInPalette(index);
+        } },
+      })),
+    ],
+  });
+  bar.append(list);
 }
 
 /**
@@ -1099,7 +1142,7 @@ function syncCustomPaletteSelectionFilter(
   const visibleTiles = filteredTileIdSet(tileset);
   // With no filter there is no selection exception to restore; keep that
   // common path limited to moving the active cell and updating Recent's count.
-  if (isFilterActive() && !setCustomPaletteFilter(sheet, visibleTiles, selectedTile)) return false;
+  if (isFilterActive() && !setCustomPaletteFilter(sheet, sheetDimSet(tileset), selectedTile)) return false;
   // Recent membership is mutable (18-entry MRU); neither its count nor a
   // search within Recent may be retained from the previous selected tile.
   const recentOption = root.querySelector<HTMLOptionElement>('[data-testid="tile-category-select"] option[value="recent"]');

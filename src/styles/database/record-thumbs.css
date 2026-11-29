@@ -338,6 +338,26 @@
   image-rendering: pixelated;
 }
 
+/* 고정 칸 가상 격자. 스페이서는 스크롤 높이만 맡고, 칸은 창 안에만 둔다. */
+.db-resource-picker-list.db-resource-picker-list-icons.is-windowed {
+  display: block;
+  grid-template-columns: none;
+}
+
+.db-resource-picker-list.is-windowed .db-virtual-rows {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(var(--db-gallery-columns, 4), minmax(0, 1fr));
+  padding: 6px;
+}
+
+.db-resource-picker-list.is-windowed .db-virtual-rows > button {
+  height: 96px;
+  max-height: 96px;
+  min-height: 96px;
+  overflow: hidden;
+}
+
 .db-list-thumb.db-list-thumb-charset-fallback {
   align-items: center;
   background: var(--bg-inset);
