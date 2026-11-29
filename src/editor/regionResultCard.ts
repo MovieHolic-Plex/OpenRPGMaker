@@ -183,9 +183,12 @@ export function revertRegionChanges(
   let nextRelief = curRelief;
   if (curRelief || prevRelief) {
     const changedBeforeRelief = changed;
+    changed = false;
     const levels = restoreLayer(curRelief?.levels, prevRelief?.levels, 0);
     const ramps = restoreLayer(curRelief?.ramps, prevRelief?.ramps, 0);
-    if (changed !== changedBeforeRelief) {
+    const reliefChanged = changed;
+    changed = changedBeforeRelief || reliefChanged;
+    if (reliefChanged) {
       const hasLevels = Boolean(levels && levels.some((v) => v !== 0));
       const hasRamps = Boolean(ramps && ramps.some((v) => v !== 0));
       if (!hasLevels && !hasRamps && !curRelief?.wallDecor?.length && !curRelief?.falls?.length && !prevRelief) {

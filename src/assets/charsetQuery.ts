@@ -273,13 +273,13 @@ export function npcGraphicNamedBy(text: string, entry: CharsetSemanticEntry): bo
 }
 
 /** 부분 문자열 우연 일치 제외 쌍(예: 「석상」이 보석 상인 「보석상」에 걸리지 않게). */
-const FALSE_PARTIAL_COMPOUNDS: Readonly<Record<string, readonly string[]>> = {
-  석상: ["보석상"],
-};
+const FALSE_PARTIAL_COMPOUNDS: ReadonlyMap<string, readonly string[]> = new Map([
+  ["석상", ["보석상"]],
+]);
 
 function partialIncludes(haystack: string, needle: string): boolean {
   if (!haystack.includes(needle)) return false;
-  const masked = FALSE_PARTIAL_COMPOUNDS[needle];
+  const masked = FALSE_PARTIAL_COMPOUNDS.get(needle);
   if (!masked) return true;
   let cleaned = haystack;
   for (const compound of masked) cleaned = cleaned.split(compound).join(" ");

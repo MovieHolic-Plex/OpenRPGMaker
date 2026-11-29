@@ -516,19 +516,21 @@ describe("regionResultCard", () => {
 
     it("revertRegionChanges restores relief.levels and relief.ramps inside the region while preserving outside relief", () => {
       const before = project(base);
-      const afterRelief = project(base);
+      const afterRelief = project(base.map((t, i) => (i === 0 ? 9 : i === 3 ? 7 : t)));
       const levels = new Array<number>(16).fill(0);
       const ramps = new Array<number>(16).fill(0);
-      // inside (0,0)-(1,1): cell 0 level=2, cell 1 ramp=3
+      // inside (0,0)-(1,1): cell 0 tile+level=2, cell 1 ramp=3
       levels[0] = 2;
       ramps[1] = 3;
-      // outside (3,0): cell 3 level=4, ramp=2 (concurrent edit to preserve)
+      // outside (3,0): cell 3 tile+level=4, ramp=2 (concurrent edit to preserve)
       levels[3] = 4;
       ramps[3] = 2;
       afterRelief.maps.m1!.relief = { width: 4, height: 4, levels, ramps };
       expect(countRegionChanges(before, afterRelief, "m1", { x: 0, y: 0, width: 2, height: 2 }).cells).toBe(2);
       const reverted = revertRegionChanges(afterRelief, before, "m1", { x: 0, y: 0, width: 2, height: 2 });
       expect(reverted).not.toBeNull();
+      expect(reverted!.maps.m1!.lowerTiles[0]).toBe(1);
+      expect(reverted!.maps.m1!.lowerTiles[3]).toBe(7);
       expect(reverted!.maps.m1!.relief?.levels[0]).toBe(0);
       expect(reverted!.maps.m1!.relief?.ramps?.[1]).toBe(0);
       expect(reverted!.maps.m1!.relief?.levels[3]).toBe(4);
