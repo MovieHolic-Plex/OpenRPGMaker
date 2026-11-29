@@ -47,7 +47,7 @@ import { tileLayerHome } from "@/editor/tileLayerClassification";
 import { stampRectHouseKit } from "@/editor/houseKit";
 import { resizedTileStacks } from "@/project/mapOverlayTiles";
 import { EXTRA_LAYER_KEYS, compactMapLayers, cropExtraLayers, layerTileAt, setLayerTileAt, setShadowAt, shadowAt, type TileLayerNo } from "@/project/mapLayers";
-import { extendedLowerTiles, groundFeaturePredicate } from "@/project/mapGroundFill";
+import { extendMapLower, refitExtendedMapEdges } from "@/project/mapGroundFill";
 import { kitIdForSmallHouseMaterial, type SmallHouseMaterial } from "@/editor/content/dbExtractedHouseTemplate";
 import { recommendMapBgm } from "@/assets/bgmThemeRecommendation";
 import { isCatalogBgmAvailable } from '@/assets/audioResourceCatalog';
@@ -2757,10 +2757,10 @@ const createFarmPlot: ToolDefinition = {
   },
 };
 
-// 맵 크기 변경(좌상단 기준 유지, 확장부 아래층은 가장자리 바탕 타일 연장). 이벤트가 잘려 나가는 축소는 거부한다.
+// 맵 크기 변경(좌상단 기준 유지, 확장부 아래층은 이어지는 바탕만). 출입구·벽 테두리는 복제하지 않는다. 이벤트가 잘려 나가는 축소는 거부한다.
 const resizeMapTool: ToolDefinition = {
   name: "resize_map",
-  description: `맵 크기를 바꾼다(좌상단 기준, 확장부는 가장자리 바탕 타일을 이어 채움, 최대 ${MAX_TOOL_MAP_DIMENSION}×${MAX_TOOL_MAP_DIMENSION}). 축소로 이벤트가 범위 밖에 나가면 거부 — 먼저 move_event/remove_event로 정리하라. 완성된 집(마을 시공기 집)의 보호 칸을 자르는 축소도 거부되며, 오류가 지킬 수 있는 가장 작은 너비·높이를 알려 준다. 마을 맵의 빈 바닥 띠(아래쪽 물·들판)는 메우지 말고 이 도구로 줄인다.`,
+  description: `맵 크기를 바꾼다(좌상단 기준, 확장부는 이어지는 바탕만 채우고 출입구의 짧은 바닥 틈과 벽·천장 테두리는 복제하지 않는다, 최대 ${MAX_TOOL_MAP_DIMENSION}×${MAX_TOOL_MAP_DIMENSION}). 출입 이벤트의 좌표는 키울 때 그대로 둔다. 축소로 이벤트가 범위 밖에 나가면 거부 — 먼저 move_event/remove_event로 정리하라. 완성된 집(마을 시공기 집)의 보호 칸을 자르는 축소도 거부되며, 오류가 지킬 수 있는 가장 작은 너비·높이를 알려 준다. 마을 맵의 빈 바닥 띠(아래쪽 물·들판)는 메우지 말고 이 도구로 줄인다.`,
   mode: "write",
   parameters: {
     type: "object",
@@ -2789,8 +2789,8 @@ const resizeMapTool: ToolDefinition = {
     }
     const oldW = map.width;
     const oldH = map.height;
-    // 확장부 아래층은 가장자리 바탕 타일을 이어 채운다(에디터 테두리 드래그·크기 대화상자와 같은 규칙).
-    const newLower = extendedLowerTiles(map, width, height, groundFeaturePredicate(map, draft.tilesets));
+    // 확장부 아래층은 이어지는 바탕만 채운다(에디터 테두리 드래그·크기 대화상자와 같은 규칙). 출입구·벽 테두리는 복제하지 않는다.
+    const newLower = extendMapLower(map, draft.tilesets, width, height);
     const newUpper = new Array<number>(width * height).fill(TILE.EMPTY);
     for (let y = 0; y < Math.min(oldH, height); y += 1) {
       for (let x = 0; x < Math.min(oldW, width); x += 1) {
@@ -2809,6 +2809,7 @@ const resizeMapTool: ToolDefinition = {
     else delete map.lowerTileStacks;
     if (nextUpperStacks) map.upperTileStacks = nextUpperStacks;
     else delete map.upperTileStacks;
+    refitExtendedMapEdges(map, draft.tilesets, 0, 0, oldW, oldH);
     return { summary: `${map.name} 크기 변경 ${oldW}×${oldH} → ${width}×${height}`, data: { mapId: map.id, width, height } };
   },
 };
