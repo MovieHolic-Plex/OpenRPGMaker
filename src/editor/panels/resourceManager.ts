@@ -16,7 +16,7 @@ import {
   validateResourceDimensions,
 } from "@/project/resourceProfiles";
 import type { PassFlag, ResourceKind, TilesetDef, UploadedAsset } from "@/project/types";
-import { disposeResourceWorkbench, refreshResourceWorkbenchCategories, resourceManagerUploadDependency, renderResourceWorkbench, type ResourceCategory } from "./resourceManagerViews";
+import { disposeResourceWorkbench, refreshResourceWorkbenchCategories, resetResourceGalleryPages, resourceManagerUploadDependency, renderResourceWorkbench, type ResourceCategory } from "./resourceManagerViews";
 import { faceCellSuffix, planFacesetSheetSplit, sliceFacesetSheetDataUrls, type FacesetSheetSplitPlan } from "@/assets/facesetSheetSlicing";
 import { FACE_IMAGE_SIZE } from "@/assets/resourceSlicing";
 import {
@@ -139,6 +139,16 @@ export function renderResourceManager(
   const selectedResourceKind = editor.kind;
   const project = store.getCurrent();
   const uploadDependency = resourceManagerUploadDependency(project);
+  // 분류를 누르거나 저장 갱신으로 셸을 다시 그리기 전에 스크롤을 읽는다.
+  // 새 분류의 갤러리는 맨 위가 맞고, 같은 분류를 다시 그릴 때와 왼쪽 분류 목록은 자리를 유지한다.
+  const previousKind = mounted?.kind;
+  const categoryScroll = container.querySelector<HTMLElement>(".rm-category-list")?.scrollTop ?? 0;
+  const entryList = container.querySelector<HTMLElement>('[data-testid="resource-entry-list"]');
+  const entryScroll = entryList?.scrollTop ?? 0;
+  const entryView = entryList?.dataset.galleryView;
+  // 새 분류(또는 새로 연 소재 관리)는 첫 쪽부터. 같은 분류를 다시 그릴 때만 보던 쪽을 이어 간다.
+  if (previousKind !== selectedResourceKind) resetResourceGalleryPages();
+  const audioScroll = container.querySelector<HTMLElement>(".rm-audio-rows")?.scrollTop ?? 0;
   if (mounted?.kind === selectedResourceKind && mounted.audioActions
     && (selectedResourceKind === "music" || selectedResourceKind === "sound")) {
     const shell = container.querySelector<HTMLElement>(".rm-classic-shell");
@@ -273,9 +283,27 @@ export function renderResourceManager(
   });
   managerMounts.set(container, { kind: selectedResourceKind, profiles: project.resourceProfiles, uploads: uploadDependency,
     ...((selectedResourceKind === "music" || selectedResourceKind === "sound") ? { audioActions } : {}) });
+  restoreResourceScroll(container.querySelector(".rm-category-list"), categoryScroll);
+  if (previousKind === selectedResourceKind) {
+    // 다시 만든 갤러리가 다른 쪽·거르기·검색 결과를 보이면(새로 가져온 그림 쪽으로 넘어간 경우 등) 예전 offset 은 다른 항목을 가리킨다.
+    const rebuilt = container.querySelector<HTMLElement>('[data-testid="resource-entry-list"]');
+    if (rebuilt && rebuilt.dataset.galleryView === entryView) restoreResourceScroll(rebuilt, entryScroll, entryView);
+    restoreResourceScroll(container.querySelector(".rm-audio-rows"), audioScroll);
+  }
   if (focused instanceof HTMLElement && container.contains(focused)) {
     focused.focus({ preventScroll: true });
   }
+}
+
+function restoreResourceScroll(node: Element | null, top: number, galleryView?: string): void {
+  if (!(node instanceof HTMLElement) || top <= 0) return;
+  const apply = (): void => {
+    // 다음 프레임 전에 쪽을 넘기거나 검색하면 같은 상자가 다른 항목을 보인다 — 그때는 예전 offset 을 넣지 않는다.
+    if (galleryView !== undefined && node.dataset.galleryView !== galleryView) return;
+    if (node.isConnected && node.scrollTop < top - 1) node.scrollTop = top;
+  };
+  apply();
+  if (typeof requestAnimationFrame === "function") requestAnimationFrame(apply);
 }
 
 function importImageResource(

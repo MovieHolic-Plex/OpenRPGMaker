@@ -18,6 +18,7 @@
 // 여기서 관리하는 요소에는 `db-ws-*` 를 함께 붙인다. 새 규칙은 workspace-modern.css 가
 // `db-ws-*` 로만 건다 — 기존 탭을 건드리지 않고 마이그레이션한 탭만 새 규칙을 받는다.
 
+import { keepScrollOnPress } from "@/editor/panels/databaseListVirtualizer";
 import { el } from "@/util/dom";
 
 // ---------------------------------------------------------------------------
@@ -104,6 +105,8 @@ export function listPane(options: ListPaneOptions): HTMLElement {
       ? options.rows
       : [options.empty ?? emptyState({ icon: "○", title: "아직 항목이 없습니다", compact: true })],
   });
+  // 선택하면 탭을 통째로 다시 그리는 목록(스위치·종족·작물…)도 누르는 순간 포커스가 스크롤을 움직이지 않게 한다.
+  keepScrollOnPress(list);
 
   return el("div", {
     class: "db-list-pane oprn-record-list-pane db-ws-list-pane",
