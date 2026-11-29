@@ -155,8 +155,8 @@ function applyPlaySurfaceResolution(
   viewport.style.setProperty("--play-logical-half-height", `${resolution.height / 2}px`);
   // 상점 창의 배치(넓은·압축·작은)는 화면 크기가 아니라 논리 해상도로 고른다 — 기기·방향이 달라도 같은 배치(shop.css).
   viewport.dataset.shopFit = shopFitFor(resolution);
-  // 초광폭(32:9 등) 적응형 무대는 논리 높이가 210px 미만(예: 640×180)으로 낮아지므로 타이틀 메뉴 등의 세로 밀도를 줄인다.
-  if (resolution.height < 210) {
+  // 초광폭(32:9 → 640×180)이나 상단 바가 있는 극장 모드(3440×1395 → 574×233)처럼 논리 높이가 240px 미만인 무대는 타이틀 메뉴 세로 밀도를 줄인다.
+  if (resolution.height < 240) {
     viewport.dataset.stageShort = "true";
   } else {
     delete viewport.dataset.stageShort;

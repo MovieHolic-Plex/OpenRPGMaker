@@ -60,6 +60,18 @@ describe("adaptive viewport & portrait layout modes", () => {
     expect(qhd.scale).toBe(5);
     expect(qhd.logicalWidth).toBe(512);
     expect(qhd.logicalHeight).toBe(288);
+
+    // 1184x1123 square-ish store embed on UWQHD -> drop from 4x (296x281) to 3x (395x375)
+    const embedSquare = calculateAdaptiveViewport(1184, 1123, 480, 270);
+    expect(embedSquare.scale).toBe(3);
+    expect(embedSquare.logicalWidth).toBe(395);
+    expect(embedSquare.logicalHeight).toBe(375);
+
+    // 1024x768 4:3 -> stays crisp 3x 342x256
+    const xga = calculateAdaptiveViewport(1024, 768, 480, 270);
+    expect(xga.scale).toBe(3);
+    expect(xga.logicalWidth).toBe(342);
+    expect(xga.logicalHeight).toBe(256);
   });
 
   it("renders mobile portrait in DS mode at 2x integer zoom in the upper ~55% with a 1x lower deck", () => {

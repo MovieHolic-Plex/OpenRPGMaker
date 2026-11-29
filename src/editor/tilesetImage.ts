@@ -5,6 +5,7 @@ import {
   registerTilesetTextureFrames,
   TEX_TILESET,
   TILE_FRAME_COUNT,
+  unusedGraftSourceTextureKeysForProject,
 } from "@/assets/bundled";
 import { graftedTilesetImageUrl, setUploadedGraftSourceUrlResolver } from "@/assets/tileGraftImageCache";
 import { withInlineAsset } from "@/assets/inlineAssetStore";
@@ -84,10 +85,12 @@ export function ensureTilesetTexture(scene: Phaser.Scene, tileset: TilesetDef): 
   if (!tilesetTextureNeedsBake(tileset)) return textureKey;
 
   const baseKey = baseTilesetTextureKey(tileset);
-  const uploaded = store.getCurrent().assets.uploaded;
+  const currentProject = store.getCurrent();
+  const uploaded = currentProject.assets.uploaded;
+  const unusedBundledSources = unusedGraftSourceTextureKeysForProject(currentProject);
   let sceneMissing = missingGraftSourceByScene.get(scene);
   const priorMissing = sceneMissing?.get(textureKey);
-  if (priorMissing && missingSourceStillAbsent(scene, uploaded, priorMissing)) {
+  if (priorMissing && !unusedBundledSources.has(priorMissing.sourceChipset) && missingSourceStillAbsent(scene, uploaded, priorMissing)) {
     return baseKey;
   }
 
@@ -105,6 +108,9 @@ export function ensureTilesetTexture(scene: Phaser.Scene, tileset: TilesetDef): 
       sceneMissing.set(textureKey, { kind: "uploaded", sourceChipset });
       return baseKey;
     }
+    // 프로젝트가 아예 쓰지 않는 번들 이식 소스는 부팅에서 일부러 생략한다(unusedGraftSourceTextureKeys).
+    // 빠졌다고 굽기를 미루면 실제로 쓰는 이식 칸까지 전부 __MISSING 마젠타가 되므로 건너뛴다.
+    if (unusedBundledSources.has(sourceChipset)) continue;
     // 번들 그림판도 같다 — 부팅 뒤에 들어온 이식(장소 가져오기 등)의 소스 칩셋은 ensureBundledProjectTextures 가 뒤늦게 싣는다.
     // 그 전에 구우면 폭포·다리 칸이 빈칸으로 캐시에 남는다(2026-09-25 너울목 가져오기).
     if (
