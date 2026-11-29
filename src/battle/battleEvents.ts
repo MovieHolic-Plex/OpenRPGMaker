@@ -220,7 +220,7 @@ export type BattleEventRuntime = {
 // promoteActor 는 잎이 아니라 여기 속한다 — success/failure 분기를 fork 와 같은 활성 프레임으로
 // 쌓아야 분기 안 gotoLabel 이 상위 라벨로 점프할 수 있다(맵 인터프리터 pushFrame 과 동형).
 // 나머지(잎) kind 만 executeBattleEventCommand 로 위임 — assertNever 전수 분류는 잎 유니온 기준.
-type BattleControlFlowKind = "wait" | "inputWait" | "text" | "fork" | "choices" | "label" | "gotoLabel" | "loop" | "breakLoop" | "promoteActor";
+type BattleControlFlowKind = "wait" | "inputWait" | "text" | "fork" | "chance" | "choices" | "label" | "gotoLabel" | "loop" | "breakLoop" | "promoteActor";
 type BattleLeafCommand = Exclude<Command, { kind: BattleControlFlowKind }>;
 
 // pc 기반 실행 프레임: 트룹 페이지/커먼 이벤트 본문과 fork/choices 분기, 루프 본문이 쌓인다.
