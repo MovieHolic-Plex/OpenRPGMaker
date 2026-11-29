@@ -2218,6 +2218,28 @@ describe("editorPanelsSuite23", () => {
         expect(bySwitch.references).toContainEqual(expect.objectContaining({ eventId: "ev_gate", name: "문지기 한솔" }));
         expect(byName.some((entry) => entry.name === "페이지 1")).toBe(false);
       });
+
+      it("기본 sw_/var_ id 는 숫자만·sw·var 로 맞추지 않고, 전체 id 와 참조는 찾는다", () => {
+        const project = fixture();
+        project.switches.push({ id: "sw_0001", name: "" });
+        project.variables.push({ id: "var_0002", name: "" });
+        const gate = project.maps[project.startMapId]!.events[0]!;
+        gate.pages![0]!.commands = [{ kind: "setSwitch", switchId: "sw_0001", value: true }];
+
+        expect(searchProject({ project, selectedMapId: project.startMapId, query: "0", scope: "all" })
+          .some((entry) => entry.kind === "switch" || entry.kind === "variable")).toBe(false);
+        expect(searchProject({ project, selectedMapId: project.startMapId, query: "sw", scope: "all" })
+          .some((entry) => entry.detail === "sw_0001")).toBe(false);
+        expect(searchProject({ project, selectedMapId: project.startMapId, query: "var", scope: "all" })
+          .some((entry) => entry.detail === "var_0002")).toBe(false);
+        const byFullId = searchProject({ project, selectedMapId: project.startMapId, query: "sw_0001", scope: "all" })
+          .find((entry) => entry.kind === "switch");
+        expect(byFullId?.kind).toBe("switch");
+        if (byFullId?.kind !== "switch") return;
+        expect(byFullId.references).toContainEqual(expect.objectContaining({ eventId: "ev_gate" }));
+        expect(searchProject({ project, selectedMapId: project.startMapId, query: "sw_moon", scope: "all" })
+          .some((entry) => entry.detail === "sw_moon_gate")).toBe(true);
+      });
     });
   });
   describe("mapTreeAiBadges", () => {

@@ -109,8 +109,9 @@ describe("UX2 filtered palette and closed auxiliary bodies", () => {
     selectPaletteTile(18);
     expect(find("tile-palette")).toBe(sheet);
     expect(document.activeElement).toBe(search);
-    expect(former.classList.contains("is-filtered-out")).toBe(true);
+    expect(former.classList.contains("is-filtered-out")).toBe(false);
     expect(find("chipset-tile-18").classList.contains("is-filtered-out")).toBe(false);
+    expect(find("tile-search-results").textContent).toContain("맞는 타일이 없습니다");
     expect(find("palette-filter-status").textContent).toContain("0칸 표시");
     expect(root.querySelector('option[value="recent"]')?.textContent).toBe("최근 (18)");
   });

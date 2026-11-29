@@ -96,7 +96,11 @@ describe("resource workbench catalog and DOM boundaries", () => {
     observer.disconnect();
     root.querySelector<HTMLButtonElement>('[aria-label="리스트 뷰"]')!.click();
     expect(list.querySelectorAll(".rm-asset-row")).toHaveLength(RESOURCE_GALLERY_PAGE_SIZE);
-    inputSearch("picture-240"); expect(list.querySelectorAll(".rm-asset-row")).toHaveLength(1);
+    vi.useFakeTimers();
+    inputSearch("picture-240");
+    vi.advanceTimersByTime(100);
+    expect(list.querySelectorAll(".rm-asset-row")).toHaveLength(1);
+    vi.useRealTimers();
   });
 
   it.each(["music", "sound"] as const)("virtualizes %s while keeping shell/search/row nodes and dirty detail", async kind => {

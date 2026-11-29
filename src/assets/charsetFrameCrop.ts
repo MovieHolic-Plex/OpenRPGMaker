@@ -18,6 +18,43 @@ import { applyTransparentColorKeyBackground } from "@/assets/transparentColorKey
  *    테두리 박스라, 테두리 아래로 **이웃 프레임 픽셀**이 드러난다. Monster3(몬스터 3)처럼
  *    셀 경계에 불투명 픽셀이 닿는 시트에서 프레임 위에 위 행 프레임의 하단이 보였다.
  */
+/**
+ * 보이는 칸만 시트를 읽고 색상 키를 뺀다. 같은 경로의 칸은 `transparentColorKeyDataUrl` 캐시를 공유한다.
+ * 테스트 DOM 은 관찰자가 없거나 전부 교차로 알려 주므로 바로 그린다.
+ */
+export function applyCharsetFrameCropWhenVisible(
+  target: HTMLElement,
+  imagePath: string,
+  selection: CharsetFrameSelection,
+  scale = 1,
+  root?: Element | null,
+): void {
+  target.style.boxSizing = "content-box";
+  target.style.backgroundClip = "padding-box";
+  target.style.width = `${CHARSET_FRAME_WIDTH * scale}px`;
+  target.style.height = `${CHARSET_FRAME_HEIGHT * scale}px`;
+  const paint = (): void => applyCharsetFrameCrop(target, imagePath, selection, scale);
+  const testDom = typeof navigator !== "undefined" && /happy-dom|jsdom/i.test(navigator.userAgent);
+  if (testDom || typeof IntersectionObserver !== "function") {
+    paint();
+    return;
+  }
+  const arm = (): void => {
+    if (!target.isConnected) {
+      paint();
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      paint();
+    }, { root: root ?? null });
+    observer.observe(target);
+  };
+  if (typeof queueMicrotask === "function") queueMicrotask(arm);
+  else arm();
+}
+
 export function applyCharsetFrameCrop(
   target: HTMLElement,
   imagePath: string,

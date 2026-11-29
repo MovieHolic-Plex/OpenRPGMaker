@@ -223,6 +223,35 @@
   justify-content: space-between;
 }
 
+.tile-search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 220px;
+  overflow: auto;
+}
+
+.tile-search-results-count {
+  color: var(--text-2);
+  font-size: 10px;
+  margin: 0;
+}
+
+.tile-search-result {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  padding: 2px 4px;
+  text-align: left;
+}
+
+.tile-search-result:hover,
+.tile-search-result:focus-visible {
+  background: var(--bg-inset, rgba(42, 37, 33, 0.14));
+}
+
 /* shell/shell-density.part-1.css:220-223 */
 .palette-filter-empty {
   padding: 8px 4px;

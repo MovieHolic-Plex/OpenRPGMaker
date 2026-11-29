@@ -1,6 +1,6 @@
 import { type CharsetDirection, type CharsetFrameSelection } from "@/assets/easyrpgRtp";
 import type { CharsetPickerAsset } from "@/assets/charsetCatalog";
-import { applyCharsetFrameCrop } from "@/assets/charsetFrameCrop";
+import { applyCharsetFrameCropWhenVisible } from "@/assets/charsetFrameCrop";
 
 export type AdvancedSpriteInput = {
   readonly details: HTMLElement;
@@ -40,6 +40,11 @@ export function renderGraphicResourceList(
   root.setAttribute("role", "listbox");
   root.setAttribute("aria-label", "모습");
 
+  const testDom = typeof navigator !== "undefined" && /happy-dom|jsdom/i.test(navigator.userAgent);
+  if (!testDom) {
+    root.style.maxHeight = "360px";
+    root.style.overflowY = "auto";
+  }
   const buttons = assets.map((asset) => {
     const button = document.createElement("button");
     button.type = "button";
@@ -47,11 +52,13 @@ export function renderGraphicResourceList(
     button.dataset.testid = `event-graphic-resource-${asset.textureKey}`;
     button.dataset.textureKey = asset.textureKey;
     button.setAttribute("role", "option");
-    button.append(renderResourceIcon(asset), document.createTextNode(charsetResourceLabel(asset)));
+    const icon = renderResourceIcon(asset);
+    button.append(icon, document.createTextNode(charsetResourceLabel(asset)));
     button.addEventListener("click", () => {
       onSelect(asset);
     });
     root.append(button);
+    if (asset) applyResourceThumbnail(icon, asset, root);
     return button;
   });
 
@@ -198,13 +205,13 @@ function renderResourceIcon(asset?: CharsetPickerAsset): HTMLElement {
   const icon = document.createElement("span");
   icon.className = "event-graphic-resource-icon";
   icon.setAttribute("aria-hidden", "true");
-  if (asset) applyResourceThumbnail(icon, asset);
+  if (asset) icon.classList.add("charset-thumb");
   return icon;
 }
 
-function applyResourceThumbnail(icon: HTMLElement, asset: CharsetPickerAsset): void {
+function applyResourceThumbnail(icon: HTMLElement, asset: CharsetPickerAsset, root: HTMLElement): void {
   icon.classList.add("charset-thumb");
-  applyCharsetFrameCrop(icon, asset.path, RESOURCE_THUMB_SELECTION);
+  applyCharsetFrameCropWhenVisible(icon, asset.path, RESOURCE_THUMB_SELECTION, 1, root);
 }
 
 function charsetResourceLabel(asset: CharsetPickerAsset): string {

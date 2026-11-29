@@ -1,5 +1,6 @@
 
 import { applyAutoTransparencyKey } from "@/assets/transparentColorKey";
+import { canvasPngDataUrl } from "@/util/canvasPngDataUrl";
 
 export interface MagentaChromaKeyOptions {
   readonly minRed?: number;
@@ -31,6 +32,7 @@ export function isMagentaChromaKeyPixel(
  * (`autoKeyedUrlCache`)가 이미 쓰던 방식을 `<img>` 경로로 넓힌 것이다.
  */
 const magentaKeyedUrlCache = new Map<string, string>();
+const magentaKeyedInflight = new Map<string, Promise<string>>();
 /** 값이 data URL 이라 한 건이 수백 KB 다 — 무한 성장시키지 않는다(삽입 순서대로 밀어낸다). */
 const MAGENTA_KEYED_URL_CACHE_MAX = 512;
 
@@ -70,6 +72,11 @@ export function applyMagentaChromaKey(image: HTMLImageElement, options?: Magenta
       adoptMagentaKeyedUrl(image, sourceUrl, ready);
       return;
     }
+    const pending = magentaKeyedInflight.get(cacheKey);
+    if (pending) {
+      void pending.then((url) => adoptMagentaKeyedUrl(image, sourceUrl, url));
+      return;
+    }
     const width = image.naturalWidth;
     const height = image.naturalHeight;
     if (width <= 0 || height <= 0) return;
@@ -98,9 +105,18 @@ export function applyMagentaChromaKey(image: HTMLImageElement, options?: Magenta
       return;
     }
     context.putImageData(pixels, 0, 0);
-    const dataUrl = canvas.toDataURL("image/png");
-    rememberMagentaKeyedUrl(cacheKey, dataUrl);
-    adoptMagentaKeyedUrl(image, sourceUrl, dataUrl);
+    let resolveEncoded: (url: string) => void = () => {};
+    const encoded = new Promise<string>((resolve) => { resolveEncoded = resolve; });
+    magentaKeyedInflight.set(cacheKey, encoded);
+    void canvasPngDataUrl(canvas).then((dataUrl) => {
+      rememberMagentaKeyedUrl(cacheKey, dataUrl);
+      magentaKeyedInflight.delete(cacheKey);
+      resolveEncoded(dataUrl);
+      adoptMagentaKeyedUrl(image, sourceUrl, dataUrl);
+    }).catch(() => {
+      magentaKeyedInflight.delete(cacheKey);
+      resolveEncoded(sourceUrl);
+    });
   };
   if (image.complete && image.naturalWidth > 0) {
     apply();

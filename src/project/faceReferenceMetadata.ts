@@ -1,11 +1,31 @@
 import { FACESET_FACE_ASSETS, GENERATED_FACESET_FACE_IDS } from "@/assets/facesetFaceAssets";
 import { findSharedPortrait, sharedExpressionSetIdOf, sharedPortraitReferenceNote } from "@/assets/sharedPortraitAssets";
 import { sharedFaceRow } from "./sharedCharacterFaceResolver";
-import type { Project } from "./types";
+import type { Project, ResourceProfile } from "./types";
 import previousNames from "@/assets/previousFaceReferenceNames.json" with { type: "json" };
 import { faceLookText } from "@/assets/faceLooks";
 
 type FaceProject = Pick<Project, "assets" | "resourceProfiles">;
+
+const FACE_ASSET_BY_ID = new Map(FACESET_FACE_ASSETS.map((face) => [face.id, face]));
+let activeFaceProfiles: Map<string, ResourceProfile> | null = null;
+
+function indexFaceProfiles(profiles: readonly ResourceProfile[]): Map<string, ResourceProfile> {
+  const indexed = new Map<string, ResourceProfile>();
+  for (const row of profiles) if (row.kind === "faceset" && row.assetId) indexed.set(row.assetId, row);
+  return indexed;
+}
+
+/** 목록을 만드는 동안 프로필을 얼굴마다 다시 훑지 않는다. */
+export function withFaceProfileIndex<T>(profiles: readonly ResourceProfile[], run: () => T): T {
+  const previous = activeFaceProfiles;
+  activeFaceProfiles = indexFaceProfiles(profiles);
+  try {
+    return run();
+  } finally {
+    activeFaceProfiles = previous;
+  }
+}
 
 /** Known empty/generated cells stay resolvable for saved data, but are not proposals. */
 export function isAuthorableFaceReference(id: string, project: FaceProject): boolean {
@@ -17,8 +37,8 @@ export function faceReferenceMetadata(id: string, fallbackName: string, project:
   name: string; description: string; searchTerms: readonly string[];
 } {
   const uploaded = project.assets.uploaded?.[id];
-  const profile = project.resourceProfiles.find(row => row.kind === "faceset" && row.assetId === id);
-  const asset = FACESET_FACE_ASSETS.find(row => row.id === id);
+  const profile = (activeFaceProfiles ?? indexFaceProfiles(project.resourceProfiles)).get(id);
+  const asset = FACE_ASSET_BY_ID.get(id);
   const previousName = (previousNames as Readonly<Record<string, string>>)[id];
   const authoredName = profile?.name && profile.name !== asset?.name
     && (uploaded || profile.name !== previousName) ? profile.name : undefined;

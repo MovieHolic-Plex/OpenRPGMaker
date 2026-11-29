@@ -47,34 +47,17 @@
 }
 
 .rm-charset-characters-strip {
-  display: grid;
-  grid-template-columns: repeat(8, 1fr);
-  gap: 8px;
+  display: flex;
+  align-items: center;
   background: repeating-conic-gradient(var(--bg-canvas) 0% 25%, var(--bg-inset) 0% 50%) 50% / 12px 12px;
   padding: 8px 10px;
   border-radius: var(--radius-s);
   border: 1px solid var(--border-subtle);
 }
 
-.rm-char-mini-slot {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(0, 0, 0, 0.04);
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  border-radius: 4px;
-  padding: 4px;
-  transition: background var(--transition-fast);
-}
-
-.rm-char-mini-slot:hover {
-  background: rgba(0, 0, 0, 0.1);
-}
-
-.rm-char-mini-canvas {
+.rm-charset-sheet-crop {
   image-rendering: pixelated;
-  transform: scale(1.4);
-  transform-origin: center;
+  flex: 0 0 auto;
 }
 
 .rm-asset-card {

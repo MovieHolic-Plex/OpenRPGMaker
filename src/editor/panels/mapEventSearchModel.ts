@@ -64,18 +64,25 @@ export type SearchRequest = {
   readonly scope: SearchScope;
 };
 
+/** 종류마다 화면에 올리는 상한. 이름 검색이 넓은 프로젝트에서도 목록이 수천 줄이 되지 않게 한다. */
+export const SEARCH_KIND_CAP = 80;
+
 export function searchProject(request: SearchRequest): SearchResult[] {
   const query = normalize(request.query);
   if (!query) return [];
 
   const maps = mapsInScope(request.project, request.selectedMapId, request.scope);
   return [
-    ...mapResults(maps, query),
-    ...mapEventResults(maps, query),
-    ...(request.scope === "all" ? commonEventResults(request.project, query) : []),
-    ...recordResults(request.project, maps, "switch", query),
-    ...recordResults(request.project, maps, "variable", query),
+    ...cap(mapResults(maps, query)),
+    ...cap(mapEventResults(maps, query)),
+    ...(request.scope === "all" ? cap(commonEventResults(request.project, query)) : []),
+    ...cap(recordResults(request.project, maps, "switch", query)),
+    ...cap(recordResults(request.project, maps, "variable", query)),
   ];
+}
+
+function cap<T>(items: readonly T[]): T[] {
+  return items.length > SEARCH_KIND_CAP ? items.slice(0, SEARCH_KIND_CAP) : [...items];
 }
 
 function mapsInScope(project: Project, selectedMapId: string, scope: SearchScope): readonly GameMap[] {
@@ -136,6 +143,99 @@ function commonEventResults(project: Project, query: string): DirectResult[] {
   }));
 }
 
+/** `sw_0001` · `var_0012` 처럼 빈 이름 자리의 기본 id. 숫자만·`sw`·`var` 로는 이 id 를 맞추지 않는다. */
+function isDefaultPlaceholderId(id: string): boolean {
+  return /^(?:sw|var)_\d+$/i.test(id);
+}
+
+function isBareDefaultQuery(query: string): boolean {
+  return query === "sw" || query === "var" || /^\d+$/u.test(query);
+}
+
+function recordMatches(query: string, record: { readonly name: string; readonly id: string }): boolean {
+  if (normalize(record.name).includes(query)) return true;
+  if (isDefaultPlaceholderId(record.id) && isBareDefaultQuery(query)) return false;
+  return normalize(record.id).includes(query);
+}
+
+type ReferenceIndex = {
+  readonly stamp: readonly unknown[];
+  readonly bySwitch: ReadonlyMap<string, readonly EventReference[]>;
+  readonly byVariable: ReadonlyMap<string, readonly EventReference[]>;
+};
+
+const referenceIndexes = new WeakMap<Project, ReferenceIndex>();
+
+function referenceIndex(project: Project): ReferenceIndex {
+  const stamp = referenceStamp(project);
+  const cached = referenceIndexes.get(project);
+  if (cached && sameStamp(cached.stamp, stamp)) return cached;
+  const bySwitch = new Map<string, EventReference[]>();
+  const byVariable = new Map<string, EventReference[]>();
+  for (const map of Object.values(project.maps)) {
+    for (const event of map.events) {
+      const switches = new Set<string>();
+      const variables = new Set<string>();
+      collectRecordIds(event.condition, switches, variables);
+      collectRecordIds(event.commands, switches, variables);
+      for (const page of event.pages ?? []) {
+        collectRecordIds(page.conditions, switches, variables);
+        collectRecordIds(page.commands, switches, variables);
+      }
+      if (switches.size === 0 && variables.size === 0) continue;
+      const reference: EventReference = {
+        mapId: map.id,
+        eventId: event.id,
+        name: eventDisplayName(event),
+        location: displayName(map.name, map.id),
+        target: { kind: "event", mapId: map.id, eventId: event.id },
+      };
+      for (const id of switches) pushReference(bySwitch, id, reference);
+      for (const id of variables) pushReference(byVariable, id, reference);
+    }
+  }
+  const index: ReferenceIndex = { stamp, bySwitch, byVariable };
+  referenceIndexes.set(project, index);
+  return index;
+}
+
+function pushReference(index: Map<string, EventReference[]>, id: string, reference: EventReference): void {
+  const list = index.get(id);
+  if (list) list.push(reference);
+  else index.set(id, [reference]);
+}
+
+function collectRecordIds(value: unknown, switches: Set<string>, variables: Set<string>): void {
+  if (Array.isArray(value)) {
+    for (const entry of value) collectRecordIds(entry, switches, variables);
+    return;
+  }
+  if (!value || typeof value !== "object") return;
+  const record = value as Record<string, unknown>;
+  if (typeof record.switchId === "string") switches.add(record.switchId);
+  if (typeof record.variableId === "string") variables.add(record.variableId);
+  if (record.kind === "var" && typeof record.id === "string") variables.add(record.id);
+  for (const entry of Object.values(record)) collectRecordIds(entry, switches, variables);
+}
+
+function referenceStamp(project: Project): readonly unknown[] {
+  const stamp: unknown[] = [project.maps, project.switches, project.variables];
+  for (const map of Object.values(project.maps)) {
+    stamp.push(map.events, map.name);
+    for (const event of map.events) {
+      stamp.push(event.commands, event.condition, event.name, event.pages);
+      for (const page of event.pages ?? []) stamp.push(page.commands, page.conditions, page.name);
+    }
+  }
+  return stamp;
+}
+
+function sameStamp(left: readonly unknown[], right: readonly unknown[]): boolean {
+  if (left.length !== right.length) return false;
+  for (let index = 0; index < left.length; index += 1) if (left[index] !== right[index]) return false;
+  return true;
+}
+
 function recordResults(
   project: Project,
   maps: readonly GameMap[],
@@ -143,14 +243,10 @@ function recordResults(
   query: string,
 ): ReferenceResult[] {
   const records: readonly (SwitchDef | VariableDef)[] = kind === "switch" ? project.switches : project.variables;
-  return records.filter((record) => matches(query, record.name, record.id)).flatMap((record) => {
-    const references = maps.flatMap((map) => map.events.filter((event) => eventReferences(event, kind, record.id)).map((event): EventReference => ({
-      mapId: map.id,
-      eventId: event.id,
-      name: eventDisplayName(event),
-      location: displayName(map.name, map.id),
-      target: { kind: "event", mapId: map.id, eventId: event.id },
-    })));
+  const indexed = kind === "switch" ? referenceIndex(project).bySwitch : referenceIndex(project).byVariable;
+  const allowed = new Set(maps.map((map) => map.id));
+  return records.filter((record) => recordMatches(query, record)).flatMap((record) => {
+    const references = (indexed.get(record.id) ?? []).filter((reference) => allowed.has(reference.mapId));
     if (references.length === 0) return [];
     return [{
       kind,
@@ -160,23 +256,6 @@ function recordResults(
       references,
     }];
   });
-}
-
-function eventReferences(event: GameEvent, kind: "switch" | "variable", id: string): boolean {
-  return referencesValue(event.condition, kind, id)
-    || referencesValue(event.commands, kind, id)
-    || (event.pages ?? []).some((page) => referencesValue(page.conditions, kind, id) || referencesValue(page.commands, kind, id));
-}
-
-function referencesValue(value: unknown, kind: "switch" | "variable", id: string): boolean {
-  if (Array.isArray(value)) return value.some((entry) => referencesValue(entry, kind, id));
-  if (!value || typeof value !== "object") return false;
-
-  const record = value as Record<string, unknown>;
-  if (kind === "switch" && record.switchId === id) return true;
-  if (kind === "variable" && record.variableId === id) return true;
-  if (kind === "variable" && record.kind === "var" && record.id === id) return true;
-  return Object.values(record).some((entry) => referencesValue(entry, kind, id));
 }
 
 function matches(query: string, ...values: readonly string[]): boolean {
