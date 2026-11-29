@@ -361,12 +361,10 @@ function execute(repo, decision, inputs, now) {
     const verified = waitForBaseCiFast(repo, pr, 20);
     if (verified.reuse) {
       for (let attempt = 0; attempt < 2 && !mergedViaReuse; attempt += 1) {
-        if (attempt > 0) {
-          run("sleep", ["3"]);
-          assertNoHold("merge");
-        }
+        if (attempt > 0) run("sleep", ["3"]);
         const latestMainSha = readRemoteMainSha(repo);
         if (!latestMainSha || latestMainSha !== pr.baseRefOid) break;
+        assertNoHold("merge");
         const merged = gh(["pr", "merge", String(pr.number), "--squash", "--match-head-commit", pr.headRefOid], { allowFailure: true, retryTransient: false });
         if (merged !== null) {
           mergedViaReuse = true;
@@ -391,7 +389,7 @@ function execute(repo, decision, inputs, now) {
   git(["fetch", "origin", "--tags", "--quiet"], { allowFailure: true });
   const version = JSON.parse(git(["show", "origin/main:package.json"])).version;
   const tag = `v${version}`;
-  step("desktop-release", () => gh(["workflow", "run", "desktop-release.yml", "-f", `tag=${tag}`], { allowFailure: true }) ?? "디스패치 실패 — 30분 cron 이 집는다");
+  step("desktop-release", () => gh(["workflow", "run", "desktop-release.yml", "-f", `tag=${tag}`], { allowFailure: true, retryTransient: false }) ?? "디스패치 실패 — 30분 cron 이 집는다");
   return { tag, pr: pr.number, prUrl: pr.url, steps };
 }
 
