@@ -395,9 +395,9 @@ export function renderTilePalette(container: HTMLElement): void {
   const body = makePaletteSurface({ map, state, tileLayer, tileset, retainedSheet: inPlace ? inPlace.sheet : null });
   if (tileLayer === "upper") {
     // 기물 칸을 칸 단위로 칠하는 중 — 같은 자리의 토글로 기물 단위로 돌아간다.
-    // 쉬운 팔레트(지형 카드)에는 칩셋 머리가 없다 — 그때는 맨 위에 작은 머리 줄을 둬 돌아갈 길이 늘 보이게 한다.
+    // 쉬운 팔레트(지형 카드)는 칩셋 머리를 숨긴다(is-plain) — 그때는 맨 위에 작은 머리 줄을 둬 돌아갈 길이 늘 보이게 한다.
     const sectionHead = body.root.querySelector('[data-testid="tile-section-header"]');
-    if (sectionHead) sectionHead.append(makeUpperEditUnitToggle());
+    if (sectionHead && !sectionHead.classList.contains("is-plain")) sectionHead.append(makeUpperEditUnitToggle());
     else body.root.prepend(el("div", {
       class: "upper-tile-mode-head",
       dataset: { testid: "upper-tile-mode-head" },
