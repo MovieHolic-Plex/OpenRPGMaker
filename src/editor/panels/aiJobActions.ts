@@ -18,13 +18,12 @@ export function locateRow(row: JobRow): void {
   else selectEditorMap(row.mapId, { checkoutForEditing: false });
 }
 
-/** 멈출 수 있는 일(도는 일)을 멈춘다. 이벤트 작업은 「보이기만」이라 여기서 멈추지 않는다(작업함 패널에서 취소). */
+/** 멈출 수 있는 일(도는 일)을 멈춘다. */
 export function stopRow(row: JobRow): void {
-  if (row.source.type === "presence") stopPresence(row.source.presence);
+  stopPresence(row.source.presence);
 }
 
 export function canStopRow(row: JobRow): boolean {
-  if (row.source.type === "event") return false;
   return row.state === "working" || row.state === "waiting";
 }
 
