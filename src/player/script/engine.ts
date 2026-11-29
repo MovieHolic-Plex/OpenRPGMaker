@@ -63,9 +63,10 @@ function commandsUseScripts(commands: unknown, depth: number): boolean {
   return false;
 }
 
-/** True when any event page, common event or troop page holds a `script` command. Cheap structural walk. */
+/** True when any event page, common event, troop page, or enabled plugin requires QuickJS-wasm. Cheap structural walk. */
 export function projectUsesScripts(project: Project | undefined): boolean {
   if (!project) return false;
+  if (project.plugins?.some((plugin) => plugin.enabled && plugin.compiled.trim().length > 0)) return true;
   for (const common of project.commonEvents ?? []) if (commandsUseScripts(common.commands, 0)) return true;
   for (const map of Object.values(project.maps ?? {})) {
     for (const event of map.events ?? []) {

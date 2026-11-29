@@ -2,8 +2,8 @@
   "schema": "oprn-object-gen-v2-ledger/1",
   "seed": "harness-data/object-gen-v2/seed.json",
   "palette": "harness/object-gen-v2/palettes/fable-city.json",
-  "totalBatches": 22,
-  "totalSprites": 745,
+  "totalBatches": 25,
+  "totalSprites": 877,
   "batches": [
     {
       "id": "pcbang-ogv2",
@@ -12119,6 +12119,2145 @@
             "assetId": "tex_beodeul-ogv2-v2",
             "sheetBlob": "731e3d802e890b4ff9115ad5f2929cdc815b536397d97854226ff3dfe06533b2",
             "kitId": "bd-v2-ter-yard-flag"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ogv2-fallen-p0",
+      "spec": "tiledata/atlas-biome-interior/ogv2-fallen-p0/spec.json",
+      "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+      "model": "gemini-4-carbon (thought_level: medium)",
+      "count": 36,
+      "items": [
+        {
+          "id": "fs-p0-apothecary-drawers",
+          "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-apothecary-drawers.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "10ae87e46b16c0aa4f91a8ce7f15871afadd1dc39545c6d7b43f1df0985c470d",
+          "fileSha256": "c15ea0587ce9c8d0bfc21178935b54bb32e34bd27bbc1e59ee6b536f08cfdcbe",
+          "generatorScript": null,
+          "promptBrief": "약재 서랍장",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p0",
+            "assetId": "tex_ogv2-fallen-p0",
+            "sheetBlob": "6b54a8e39bebd3e9aea88725ee685fca8918124137837e844180cdc678e5d2ae",
+            "kitId": "fs-p0-apothecary-drawers"
+          }
+        },
+        {
+          "id": "fs-p0-armchair",
+          "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-armchair.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "c3ec156c637d44159fd5ad127ccec6c0c8903241614631fb948f3396dfbd76ad",
+          "fileSha256": "7edc279075cde1d2b3fb1c78a62746a7ca85196de21ae02ff1055b301abb7564",
+          "generatorScript": null,
+          "promptBrief": "안락의자",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p0",
+            "assetId": "tex_ogv2-fallen-p0",
+            "sheetBlob": "6b54a8e39bebd3e9aea88725ee685fca8918124137837e844180cdc678e5d2ae",
+            "kitId": "fs-p0-armchair"
+          }
+        },
+        {
+          "id": "fs-p0-barrel",
+          "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-barrel.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "9091b09b7864e525b469031b61fe480395df7756e85d6bcb99ca757a7d683a3d",
+          "fileSha256": "1d9594a1c7a677026826e16a17b4bd83b68c1e0e61f4ae9d9ea87b35dcc3fa54",
+          "generatorScript": null,
+          "promptBrief": "통",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p0",
+            "assetId": "tex_ogv2-fallen-p0",
+            "sheetBlob": "6b54a8e39bebd3e9aea88725ee685fca8918124137837e844180cdc678e5d2ae",
+            "kitId": "fs-p0-barrel"
+          }
+        },
+        {
+          "id": "fs-p0-bed-blue",
+          "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-bed-blue.png",
+          "width": 16,
+          "height": 48,
+          "pixelSha256": "71a7f6fcf58634420c9e9963bf318ee9fd7a941fd11025aeba2a9a2c7edc2fe9",
+          "fileSha256": "43c0d5189d8098957d947369f8a9a8dce36e1e21a9eeffa93e8662d89ac62e6b",
+          "generatorScript": null,
+          "promptBrief": "침대 파랑",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p0",
+            "assetId": "tex_ogv2-fallen-p0",
+            "sheetBlob": "6b54a8e39bebd3e9aea88725ee685fca8918124137837e844180cdc678e5d2ae",
+            "kitId": "fs-p0-bed-blue"
+          }
+        },
+        {
+          "id": "fs-p0-bed-green",
+          "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-bed-green.png",
+          "width": 16,
+          "height": 48,
+          "pixelSha256": "93d8db3f550c425f7dffc4e88591740dc9188e07a72c76310a822f5f684504ef",
+          "fileSha256": "3242e71c4a230d6909e7a4a870618f84c1cdf26f357d6c537c00b8a02944b62c",
+          "generatorScript": null,
+          "promptBrief": "침대 초록",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p0",
+            "assetId": "tex_ogv2-fallen-p0",
+            "sheetBlob": "6b54a8e39bebd3e9aea88725ee685fca8918124137837e844180cdc678e5d2ae",
+            "kitId": "fs-p0-bed-green"
+          }
+        },
+        {
+          "id": "fs-p0-bed-red",
+          "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-bed-red.png",
+          "width": 16,
+          "height": 48,
+          "pixelSha256": "06ec4036047a0e221af956aef44a47a89761e5b530385e4933154606ccfa2de9",
+          "fileSha256": "3ca387162da14ca16c5d7894a9ec3e744cb288493eb06f706f1e5d829dae991d",
+          "generatorScript": null,
+          "promptBrief": "침대 빨강",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p0",
+            "assetId": "tex_ogv2-fallen-p0",
+            "sheetBlob": "6b54a8e39bebd3e9aea88725ee685fca8918124137837e844180cdc678e5d2ae",
+            "kitId": "fs-p0-bed-red"
+          }
+        },
+        {
+          "id": "fs-p0-bench-2",
+          "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-bench-2.png",
+          "width": 32,
+          "height": 16,
+          "pixelSha256": "6a030bffc9e28eadaec0878aece2e23a4e4068d0b839039e7e5c4ba1bbcb877d",
+          "fileSha256": "85a56b8452a6fc1d5a317a116b57cd9bbc5ae257544ccb8698dacafa056e1a3f",
+          "generatorScript": null,
+          "promptBrief": "벤치 2칸",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p0",
+            "assetId": "tex_ogv2-fallen-p0",
+            "sheetBlob": "6b54a8e39bebd3e9aea88725ee685fca8918124137837e844180cdc678e5d2ae",
+            "kitId": "fs-p0-bench-2"
+          }
+        },
+        {
+          "id": "fs-p0-bench-3",
+          "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-bench-3.png",
+          "width": 48,
+          "height": 16,
+          "pixelSha256": "ff82efef057eac053323508e1f6bb6d4c66454ed0b1ce3b92242cf1379d44aee",
+          "fileSha256": "01d8013e6ed1fceeefeee37008a0a18ac8f23d0131b57572cd29b16e8bfa2e71",
+          "generatorScript": null,
+          "promptBrief": "벤치 3칸",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p0",
+            "assetId": "tex_ogv2-fallen-p0",
+            "sheetBlob": "6b54a8e39bebd3e9aea88725ee685fca8918124137837e844180cdc678e5d2ae",
+            "kitId": "fs-p0-bench-3"
+          }
+        },
+        {
+          "id": "fs-p0-bookshelf-3w",
+          "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-bookshelf-3w.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "0e3328fcaa30698701b68b9e6931994efa8f22f1f5575ea867ae9eea4b72de7f",
+          "fileSha256": "ba08dd3286023d59921bf0b67ae5bee4da63b18bfd4b60229c19c952cb3979bd",
+          "generatorScript": null,
+          "promptBrief": "책장 3w",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p0",
+            "assetId": "tex_ogv2-fallen-p0",
+            "sheetBlob": "6b54a8e39bebd3e9aea88725ee685fca8918124137837e844180cdc678e5d2ae",
+            "kitId": "fs-p0-bookshelf-3w"
+          }
+        },
+        {
+          "id": "fs-p0-bunk-bed",
+          "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-bunk-bed.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "772eacd0276b6b3477ad442a8f27e53959fc6eb524d10a060b4cbf2314535ec5",
+          "fileSha256": "fe321612909602f44008d1d645617b4ac8b2b45c08b89ad99f91a4b7d6cd7fe7",
+          "generatorScript": null,
+          "promptBrief": "2층 침대",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p0",
+            "assetId": "tex_ogv2-fallen-p0",
+            "sheetBlob": "6b54a8e39bebd3e9aea88725ee685fca8918124137837e844180cdc678e5d2ae",
+            "kitId": "fs-p0-bunk-bed"
+          }
+        },
+        {
+          "id": "fs-p0-chair-e",
+          "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-chair-e.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "3c5a024b8a8066d531901b511d561234d67d244566df732f4094105f623de342",
+          "fileSha256": "fcc018518e0440e94a12bcb9ee4595c88fc84d354aebf23928e9f7ce84147ed8",
+          "generatorScript": null,
+          "promptBrief": "의자 E",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p0",
+            "assetId": "tex_ogv2-fallen-p0",
+            "sheetBlob": "6b54a8e39bebd3e9aea88725ee685fca8918124137837e844180cdc678e5d2ae",
+            "kitId": "fs-p0-chair-e"
+          }
+        },
+        {
+          "id": "fs-p0-chair-n",
+          "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-chair-n.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "a609cf2a475a44b7e54e7064e6932bf80466951b21f1bb180050c5560a1c3d43",
+          "fileSha256": "a818fe9769aaa0f6473a096b8ece955cde47124209102fdb48dc1c8cebd32987",
+          "generatorScript": null,
+          "promptBrief": "의자 N",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p0",
+            "assetId": "tex_ogv2-fallen-p0",
+            "sheetBlob": "6b54a8e39bebd3e9aea88725ee685fca8918124137837e844180cdc678e5d2ae",
+            "kitId": "fs-p0-chair-n"
+          }
+        },
+        {
+          "id": "fs-p0-chair-s",
+          "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-chair-s.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "86e5c0790de966bb743e3ca4964c3f21c548177631dc1559fa3896147a405784",
+          "fileSha256": "b7c24d3a7751c3b669c88a67dc09b7582d4c90cac2ce224a8d98df9b3e4858c4",
+          "generatorScript": null,
+          "promptBrief": "의자 S",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p0",
+            "assetId": "tex_ogv2-fallen-p0",
+            "sheetBlob": "6b54a8e39bebd3e9aea88725ee685fca8918124137837e844180cdc678e5d2ae",
+            "kitId": "fs-p0-chair-s"
+          }
+        },
+        {
+          "id": "fs-p0-chair-w",
+          "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-chair-w.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "f8a0379726bbceed0ec44d9f39d6e22c4994c1d1742cfb0d78725a05f21cece9",
+          "fileSha256": "27090f9c89ebc51ce22cc16dee7166f3ee2e5d2c8471b5929042ea2d0a1dfec8",
+          "generatorScript": null,
+          "promptBrief": "의자 W",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p0",
+            "assetId": "tex_ogv2-fallen-p0",
+            "sheetBlob": "6b54a8e39bebd3e9aea88725ee685fca8918124137837e844180cdc678e5d2ae",
+            "kitId": "fs-p0-chair-w"
+          }
+        },
+        {
+          "id": "fs-p0-chest",
+          "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-chest.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "51d8794c1b9ed5479f28fab34c44e65828b4a223f93f87a32aa95545a3d1df48",
+          "fileSha256": "16c3e64c10d73805272f6f5816843a847e03a77c1f0cd1da47747343bf760ee1",
+          "generatorScript": null,
+          "promptBrief": "상자",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p0",
+            "assetId": "tex_ogv2-fallen-p0",
+            "sheetBlob": "6b54a8e39bebd3e9aea88725ee685fca8918124137837e844180cdc678e5d2ae",
+            "kitId": "fs-p0-chest"
+          }
+        },
+        {
+          "id": "fs-p0-child-bed",
+          "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-child-bed.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "708f3b878e60e18af00b340a389f568b1267a08cd4bddb129286a6de6ddd92a1",
+          "fileSha256": "75aa5c1f10f4c97cdbbcfff45b76a40f4b4a76835894cb22dddf0b4a345355e0",
+          "generatorScript": null,
+          "promptBrief": "아이 침대",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p0",
+            "assetId": "tex_ogv2-fallen-p0",
+            "sheetBlob": "6b54a8e39bebd3e9aea88725ee685fca8918124137837e844180cdc678e5d2ae",
+            "kitId": "fs-p0-child-bed"
+          }
+        },
+        {
+          "id": "fs-p0-clock",
+          "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-clock.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "b43e9d42e278102621e40eb478e7860f0c0f3472d6eab12d01b451263e3f09bd",
+          "fileSha256": "26cf3d99202b1de7079ea81d350fbc9708d4332c5f32eddd82fdf4537154a573",
+          "generatorScript": null,
+          "promptBrief": "괘종시계",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p0",
+            "assetId": "tex_ogv2-fallen-p0",
+            "sheetBlob": "6b54a8e39bebd3e9aea88725ee685fca8918124137837e844180cdc678e5d2ae",
+            "kitId": "fs-p0-clock"
+          }
+        },
+        {
+          "id": "fs-p0-counter-3x1",
+          "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-counter-3x1.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "61de8995d831a236f6039e6b14d3430cd29cc359307ebbab4c01242c67130c5d",
+          "fileSha256": "cb6477d57384871f0fe641a8e9f78243126fd5cda249754b1a3453175ea7543e",
+          "generatorScript": null,
+          "promptBrief": "카운터 3×1",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p0",
+            "assetId": "tex_ogv2-fallen-p0",
+            "sheetBlob": "6b54a8e39bebd3e9aea88725ee685fca8918124137837e844180cdc678e5d2ae",
+            "kitId": "fs-p0-counter-3x1"
+          }
+        },
+        {
+          "id": "fs-p0-counter-4x1",
+          "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-counter-4x1.png",
+          "width": 64,
+          "height": 32,
+          "pixelSha256": "671d95c800f08ae88a08da960390875a1d5df6ce0b8bb596e10b0f872d39ae01",
+          "fileSha256": "75e07f62a45118bad3b3d7d7006bb7b951258a55547be751e278e580fe4e9870",
+          "generatorScript": null,
+          "promptBrief": "카운터 4×1",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p0",
+            "assetId": "tex_ogv2-fallen-p0",
+            "sheetBlob": "6b54a8e39bebd3e9aea88725ee685fca8918124137837e844180cdc678e5d2ae",
+            "kitId": "fs-p0-counter-4x1"
+          }
+        },
+        {
+          "id": "fs-p0-crate",
+          "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-crate.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "96e7c730c37ced9726489e697716a618d7b8c96d13320ecd5a6806c343876cc9",
+          "fileSha256": "8a84830f1c9c7d6d39c7d328df2a8e11d5c16dd799bbfdf6d28f5154387b879e",
+          "generatorScript": null,
+          "promptBrief": "궤짝",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p0",
+            "assetId": "tex_ogv2-fallen-p0",
+            "sheetBlob": "6b54a8e39bebd3e9aea88725ee685fca8918124137837e844180cdc678e5d2ae",
+            "kitId": "fs-p0-crate"
+          }
+        },
+        {
+          "id": "fs-p0-cupboard",
+          "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-cupboard.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "6e118cb3f1242e04d581206ecef32494853a4f22ed61aa116581bd67b6a7b8e7",
+          "fileSha256": "62ee07546995e800515acac6c8a9231c0555341e633e82c241f9f72a045693a2",
+          "generatorScript": null,
+          "promptBrief": "서랍장",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p0",
+            "assetId": "tex_ogv2-fallen-p0",
+            "sheetBlob": "6b54a8e39bebd3e9aea88725ee685fca8918124137837e844180cdc678e5d2ae",
+            "kitId": "fs-p0-cupboard"
+          }
+        },
+        {
+          "id": "fs-p0-desk-2x1",
+          "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-desk-2x1.png",
+          "width": 32,
+          "height": 16,
+          "pixelSha256": "d36d864136e610bc7787a8303ba98b52cbb5228e4954099af772321b29a275c6",
+          "fileSha256": "1c311c97f3909bf9da932a513fe2c7201dc2c50b44df82b6d1c545cc56029898",
+          "generatorScript": null,
+          "promptBrief": "책상 2×1",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p0",
+            "assetId": "tex_ogv2-fallen-p0",
+            "sheetBlob": "6b54a8e39bebd3e9aea88725ee685fca8918124137837e844180cdc678e5d2ae",
+            "kitId": "fs-p0-desk-2x1"
+          }
+        },
+        {
+          "id": "fs-p0-desk-3x1",
+          "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-desk-3x1.png",
+          "width": 48,
+          "height": 16,
+          "pixelSha256": "3c59e42a00e995d7b0688c613fdd8a21f55464dc6be5547614f5183cae3e32c0",
+          "fileSha256": "339d263e40222952f06c67bd028d73c3b2d7572b214974a1c1c0b22586d8e149",
+          "generatorScript": null,
+          "promptBrief": "책상 3×1",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p0",
+            "assetId": "tex_ogv2-fallen-p0",
+            "sheetBlob": "6b54a8e39bebd3e9aea88725ee685fca8918124137837e844180cdc678e5d2ae",
+            "kitId": "fs-p0-desk-3x1"
+          }
+        },
+        {
+          "id": "fs-p0-desk-3x2",
+          "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-desk-3x2.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "d3eb37dbe13f07abbdb90d238b5ecfc04ff9870c67963ebbb1459257aa6cd070",
+          "fileSha256": "7ee8956ed4a962bc98b01fcf4d8bb3447878f828a072dff7de64e322690dfb29",
+          "generatorScript": null,
+          "promptBrief": "책상 3×2",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p0",
+            "assetId": "tex_ogv2-fallen-p0",
+            "sheetBlob": "6b54a8e39bebd3e9aea88725ee685fca8918124137837e844180cdc678e5d2ae",
+            "kitId": "fs-p0-desk-3x2"
+          }
+        },
+        {
+          "id": "fs-p0-dining-1x1",
+          "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-dining-1x1.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "97d208bf83012178b91b00a7a3f672531c6247f2656c4a56a27f237c5d607b80",
+          "fileSha256": "9b8047c99213c70b5d249b064d5425e262e46ced4df71fbf55a8dd28f04d98cc",
+          "generatorScript": null,
+          "promptBrief": "식탁 1×1",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p0",
+            "assetId": "tex_ogv2-fallen-p0",
+            "sheetBlob": "6b54a8e39bebd3e9aea88725ee685fca8918124137837e844180cdc678e5d2ae",
+            "kitId": "fs-p0-dining-1x1"
+          }
+        },
+        {
+          "id": "fs-p0-dining-2x1",
+          "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-dining-2x1.png",
+          "width": 32,
+          "height": 16,
+          "pixelSha256": "14173f60ff9a927c4451d237e2824c39621f4348378a514e21fa832e2ecf2a1b",
+          "fileSha256": "fb77a9ec608d09e261b26d3d9318e6408c4fd83d1f6fb8dc7dab84e62e8ee904",
+          "generatorScript": null,
+          "promptBrief": "식탁 2×1",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p0",
+            "assetId": "tex_ogv2-fallen-p0",
+            "sheetBlob": "6b54a8e39bebd3e9aea88725ee685fca8918124137837e844180cdc678e5d2ae",
+            "kitId": "fs-p0-dining-2x1"
+          }
+        },
+        {
+          "id": "fs-p0-dining-3x1",
+          "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-dining-3x1.png",
+          "width": 48,
+          "height": 16,
+          "pixelSha256": "10d8b5a9102a294c7947cbf320fa0fe0ed04ac692d8f7c990df02fbc9992e519",
+          "fileSha256": "3f4fac0d043beda0a5f0b1bc26fcb9a2d5a66b6dc55d90886da1003acd63d2a8",
+          "generatorScript": null,
+          "promptBrief": "식탁 3×1",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p0",
+            "assetId": "tex_ogv2-fallen-p0",
+            "sheetBlob": "6b54a8e39bebd3e9aea88725ee685fca8918124137837e844180cdc678e5d2ae",
+            "kitId": "fs-p0-dining-3x1"
+          }
+        },
+        {
+          "id": "fs-p0-dresser",
+          "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-dresser.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "d158db58e19effbb433d3e299a3d1e7b531ecb199c29f90ec514d977f3d966db",
+          "fileSha256": "69612cfaddb90bc9a749edf135a28862c4b5be37598ed4626a3cb8cfcbf2d807",
+          "generatorScript": null,
+          "promptBrief": "서랍장",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p0",
+            "assetId": "tex_ogv2-fallen-p0",
+            "sheetBlob": "6b54a8e39bebd3e9aea88725ee685fca8918124137837e844180cdc678e5d2ae",
+            "kitId": "fs-p0-dresser"
+          }
+        },
+        {
+          "id": "fs-p0-lectern",
+          "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-lectern.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "6f7c4ed6e8497d8b00e3b94017fe3acee8186e18171206ca361941c302d1bb3c",
+          "fileSha256": "bd539019509e75f29435fd21aac23d387b1d7a113c858445ed88db0720bb234f",
+          "generatorScript": null,
+          "promptBrief": "성경대",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p0",
+            "assetId": "tex_ogv2-fallen-p0",
+            "sheetBlob": "6b54a8e39bebd3e9aea88725ee685fca8918124137837e844180cdc678e5d2ae",
+            "kitId": "fs-p0-lectern"
+          }
+        },
+        {
+          "id": "fs-p0-quench-barrel",
+          "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-quench-barrel.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "d27506471b46b980c10a7c075acf75e95fd69b106584aa70229bfb052b48111d",
+          "fileSha256": "77be41cea1b1feb7bbdf295757b7962c6f9b568d9d99448296db3ff6fe3775ce",
+          "generatorScript": null,
+          "promptBrief": "담금질 통",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p0",
+            "assetId": "tex_ogv2-fallen-p0",
+            "sheetBlob": "6b54a8e39bebd3e9aea88725ee685fca8918124137837e844180cdc678e5d2ae",
+            "kitId": "fs-p0-quench-barrel"
+          }
+        },
+        {
+          "id": "fs-p0-sofa",
+          "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-sofa.png",
+          "width": 32,
+          "height": 16,
+          "pixelSha256": "b962c331f5cf43483913ab2ceff032c3c9ab58d07106c5b67235dae25563f61e",
+          "fileSha256": "428521d02ecce97736ff8ef4c5a41c488bd1d2e89b6871a411c0badb0d233841",
+          "generatorScript": null,
+          "promptBrief": "소파",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p0",
+            "assetId": "tex_ogv2-fallen-p0",
+            "sheetBlob": "6b54a8e39bebd3e9aea88725ee685fca8918124137837e844180cdc678e5d2ae",
+            "kitId": "fs-p0-sofa"
+          }
+        },
+        {
+          "id": "fs-p0-stool",
+          "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-stool.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "4f7b3700e54d5d21650e3dbb1faaa5743fdfe1ae98b2c3c3afe75c98d9d68e07",
+          "fileSha256": "a737819aae3c21a15d9b5f040c75db1d52d66d3939d35fbd5f0edbc437844dd2",
+          "generatorScript": null,
+          "promptBrief": "스툴",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p0",
+            "assetId": "tex_ogv2-fallen-p0",
+            "sheetBlob": "6b54a8e39bebd3e9aea88725ee685fca8918124137837e844180cdc678e5d2ae",
+            "kitId": "fs-p0-stool"
+          }
+        },
+        {
+          "id": "fs-p0-wardrobe",
+          "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-wardrobe.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "2d518b05a814533962caa9fc2c73f3dfcb7c503f06493bf1db0f78ea5097ef70",
+          "fileSha256": "3f2a2218ca88af9b7442dc609ab7f6f421308864caa3c4697346bc77bcd7e1c1",
+          "generatorScript": null,
+          "promptBrief": "옷장",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p0",
+            "assetId": "tex_ogv2-fallen-p0",
+            "sheetBlob": "6b54a8e39bebd3e9aea88725ee685fca8918124137837e844180cdc678e5d2ae",
+            "kitId": "fs-p0-wardrobe"
+          }
+        },
+        {
+          "id": "fs-p0-work-2x1",
+          "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-work-2x1.png",
+          "width": 32,
+          "height": 16,
+          "pixelSha256": "c705705c42a81337c80e174c599ca11892627ce083beef9fea7030c792dd58a9",
+          "fileSha256": "15ebb2e13bc384ac30965cf4b6501626592607f4b7d5c437e0e9791059705db1",
+          "generatorScript": null,
+          "promptBrief": "작업대 2×1",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p0",
+            "assetId": "tex_ogv2-fallen-p0",
+            "sheetBlob": "6b54a8e39bebd3e9aea88725ee685fca8918124137837e844180cdc678e5d2ae",
+            "kitId": "fs-p0-work-2x1"
+          }
+        },
+        {
+          "id": "fs-p0-work-3x1",
+          "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-work-3x1.png",
+          "width": 48,
+          "height": 16,
+          "pixelSha256": "d045dc27239e959866709e737c5eb33c8b2a3021360d41d0782c73dbe6ce62fe",
+          "fileSha256": "5068ef51d90284ebcc0c5aef3036d9fe73ab70c7333d22f04421530a5dca0a1d",
+          "generatorScript": null,
+          "promptBrief": "작업대 3×1",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p0",
+            "assetId": "tex_ogv2-fallen-p0",
+            "sheetBlob": "6b54a8e39bebd3e9aea88725ee685fca8918124137837e844180cdc678e5d2ae",
+            "kitId": "fs-p0-work-3x1"
+          }
+        },
+        {
+          "id": "fs-p0-work-3x2",
+          "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-work-3x2.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "d1f31652f0136f7bffee1a2416df1e34ec9a64c526d9ebe20111129440013c4e",
+          "fileSha256": "493cd7df85273e09f5fbb7c3319f00c21b512a703d0a733e33d28a197c216de4",
+          "generatorScript": null,
+          "promptBrief": "작업대 3×2",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p0",
+            "assetId": "tex_ogv2-fallen-p0",
+            "sheetBlob": "6b54a8e39bebd3e9aea88725ee685fca8918124137837e844180cdc678e5d2ae",
+            "kitId": "fs-p0-work-3x2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ogv2-fallen-p1",
+      "spec": "tiledata/ogv2-fallen-p1/spec.json",
+      "palette": "../../harness/object-gen-v2/palettes/fable-city.json",
+      "model": "gemini-4-carbon (thought_level: medium)",
+      "count": 31,
+      "items": [
+        {
+          "id": "fs-p1-case-scroll",
+          "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-case-scroll.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "cf5d97222200adad0cf8afac09646170afb3a475a1d617fd8d88c4e04606dc4c",
+          "fileSha256": "cff79bfdafebd10f31e6d15814720b731346b6c8de23510d3bcde82f8fc41004",
+          "generatorScript": null,
+          "promptBrief": "두루마리 유리 진열장(2칸)",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p1",
+            "assetId": "tex_ogv2-fallen-p1",
+            "sheetBlob": "8f05f9266ebc7a424e88d18f5276ec5824aac81cd76d23c24edaa8ffe85df8f9",
+            "kitId": "fs-p1-case-scroll"
+          }
+        },
+        {
+          "id": "fs-p1-control-console",
+          "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-control-console.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "4b1f84c4533a20fbdfc1e923b9cec1ebba0f4f7425996ba62b38644f36245963",
+          "fileSha256": "dff99203853446c3e541d132849aa8cea1fc7b22cc87f2f6f49c0127ee155dee",
+          "generatorScript": null,
+          "promptBrief": "제어반(움직임, 2칸)",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p1",
+            "assetId": "tex_ogv2-fallen-p1",
+            "sheetBlob": "8f05f9266ebc7a424e88d18f5276ec5824aac81cd76d23c24edaa8ffe85df8f9",
+            "kitId": "fs-p1-control-console"
+          }
+        },
+        {
+          "id": "fs-p1-frozen-warrior",
+          "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-frozen-warrior.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "fc6d49c1fced6017553fb6d64a08a4266e5ae9979bc1f0002afe016b3a27695b",
+          "fileSha256": "10cce7e9e19091237c916bd32bf37fccb718ad7fd301005ce398098e3c5404e3",
+          "generatorScript": null,
+          "promptBrief": "버들항 던전 · 얼음에 갇힌 전사 1×2 기본 1×2",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p1",
+            "assetId": "tex_ogv2-fallen-p1",
+            "sheetBlob": "8f05f9266ebc7a424e88d18f5276ec5824aac81cd76d23c24edaa8ffe85df8f9",
+            "kitId": "fs-p1-frozen-warrior"
+          }
+        },
+        {
+          "id": "fs-p1-gauge-panel",
+          "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-gauge-panel.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "3e7cc27222fa8f1c14366c177412b7609f496deed5103b8c38c3be5ce0828222",
+          "fileSha256": "d6ae9dca6925f0dd0cce132412d593a4f98cd2590d134088012ff8805b333e7b",
+          "generatorScript": null,
+          "promptBrief": "계기판(움직임)",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p1",
+            "assetId": "tex_ogv2-fallen-p1",
+            "sheetBlob": "8f05f9266ebc7a424e88d18f5276ec5824aac81cd76d23c24edaa8ffe85df8f9",
+            "kitId": "fs-p1-gauge-panel"
+          }
+        },
+        {
+          "id": "fs-p1-great-telescope",
+          "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-great-telescope.png",
+          "width": 80,
+          "height": 96,
+          "pixelSha256": "41396f8eb7c1224602cfc971b8d5c6fdfc0322e2c260ccfc7e456b0b18d4683f",
+          "fileSha256": "58452e9c0d5edf661c7aae702b27e51c99535032184c03bf5bec69fe4719b516",
+          "generatorScript": null,
+          "promptBrief": "큰 굴절 망원경(5×6 — 천문대 중심)",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p1",
+            "assetId": "tex_ogv2-fallen-p1",
+            "sheetBlob": "8f05f9266ebc7a424e88d18f5276ec5824aac81cd76d23c24edaa8ffe85df8f9",
+            "kitId": "fs-p1-great-telescope"
+          }
+        },
+        {
+          "id": "fs-p1-hint-tablet",
+          "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-hint-tablet.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "3a7192a86c82586d02db2c21797067d896b64cf9461d1d223c576158024cd264",
+          "fileSha256": "72a6c5cbc3c9c38255eb5ab92db945b5453573cba069a6eceaa620f14b21e7a1",
+          "generatorScript": null,
+          "promptBrief": "힌트 석판",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p1",
+            "assetId": "tex_ogv2-fallen-p1",
+            "sheetBlob": "8f05f9266ebc7a424e88d18f5276ec5824aac81cd76d23c24edaa8ffe85df8f9",
+            "kitId": "fs-p1-hint-tablet"
+          }
+        },
+        {
+          "id": "fs-p1-lens-bench",
+          "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-lens-bench.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "39b0dbe598135ddeac358fe9647e823a3ad7586688c990797b949277e137fe38",
+          "fileSha256": "05dd44cd4abfbf0dc36ead03a76b7e37bdd38ca457c6b28d1581339dd241c595",
+          "generatorScript": null,
+          "promptBrief": "렌즈 작업대(3×2)",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p1",
+            "assetId": "tex_ogv2-fallen-p1",
+            "sheetBlob": "8f05f9266ebc7a424e88d18f5276ec5824aac81cd76d23c24edaa8ffe85df8f9",
+            "kitId": "fs-p1-lens-bench"
+          }
+        },
+        {
+          "id": "fs-p1-lion-statue",
+          "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-lion-statue.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "394ce9a87c5eb10f6ff094cc369d61bc76a1f9e1dedf2f55c6d92afef243ec46",
+          "fileSha256": "51c043e9270eb15ade82d1983a7107e25ddd6a4af55df3babc90f38e76deaefc",
+          "generatorScript": null,
+          "promptBrief": "사자 석상(2칸)",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p1",
+            "assetId": "tex_ogv2-fallen-p1",
+            "sheetBlob": "8f05f9266ebc7a424e88d18f5276ec5824aac81cd76d23c24edaa8ffe85df8f9",
+            "kitId": "fs-p1-lion-statue"
+          }
+        },
+        {
+          "id": "fs-p1-magitek-engine",
+          "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-magitek-engine.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "bb7ae71ec45af781900d3b5bdff40fa88cab7419ded15298d322b89703776db2",
+          "fileSha256": "00757de093ae0bdf883259afd104ea4e05b8a4395d4eea084fa68595c8b5b7d2",
+          "generatorScript": null,
+          "promptBrief": "마도 기관(움직임, 3×2)",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p1",
+            "assetId": "tex_ogv2-fallen-p1",
+            "sheetBlob": "8f05f9266ebc7a424e88d18f5276ec5824aac81cd76d23c24edaa8ffe85df8f9",
+            "kitId": "fs-p1-magitek-engine"
+          }
+        },
+        {
+          "id": "fs-p1-map-case",
+          "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-map-case.png",
+          "width": 32,
+          "height": 16,
+          "pixelSha256": "1177141112df182855cbdb2d3477fdd294a8804fe2cca9b6bee1dff1e9b57249",
+          "fileSha256": "90e8ff3e54dc695b1e9b1d86ba8b982dbce6afe862f68a1c437c1ee821d6817a",
+          "generatorScript": null,
+          "promptBrief": "옛 지도 진열대(2칸)",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p1",
+            "assetId": "tex_ogv2-fallen-p1",
+            "sheetBlob": "8f05f9266ebc7a424e88d18f5276ec5824aac81cd76d23c24edaa8ffe85df8f9",
+            "kitId": "fs-p1-map-case"
+          }
+        },
+        {
+          "id": "fs-p1-marble-bust",
+          "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-marble-bust.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "21daa4606b335e1dff24061c644965e8923c5a4889663502b208e72737bae5f1",
+          "fileSha256": "90a0a433c2de0b25265ddd08bce3ea6bebf86e6210c3c797ee282e2fb47ac518",
+          "generatorScript": null,
+          "promptBrief": "대리석 흉상",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p1",
+            "assetId": "tex_ogv2-fallen-p1",
+            "sheetBlob": "8f05f9266ebc7a424e88d18f5276ec5824aac81cd76d23c24edaa8ffe85df8f9",
+            "kitId": "fs-p1-marble-bust"
+          }
+        },
+        {
+          "id": "fs-p1-rune-stone",
+          "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-rune-stone.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "c2eb1caf2358d32bc6bc0a2b6fa6a54b9170638d27f1eb0075d5469416a97d9e",
+          "fileSha256": "d2bf3a1b168b6fc331341667b7ba587079ac90a393cf1cecc53753833260741e",
+          "generatorScript": null,
+          "promptBrief": "룬석(빛남·움직임)",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p1",
+            "assetId": "tex_ogv2-fallen-p1",
+            "sheetBlob": "8f05f9266ebc7a424e88d18f5276ec5824aac81cd76d23c24edaa8ffe85df8f9",
+            "kitId": "fs-p1-rune-stone"
+          }
+        },
+        {
+          "id": "fs-p1-sarcophagus",
+          "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-sarcophagus.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "e9c52d3ad95959e449a5db6853efeef6fa67ec825ccde48bb202ae37434413a0",
+          "fileSha256": "c362a433f07099809dcd7abef949074830aed5a24d7fb99c7668e6c5512be65c",
+          "generatorScript": null,
+          "promptBrief": "석관",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p1",
+            "assetId": "tex_ogv2-fallen-p1",
+            "sheetBlob": "8f05f9266ebc7a424e88d18f5276ec5824aac81cd76d23c24edaa8ffe85df8f9",
+            "kitId": "fs-p1-sarcophagus"
+          }
+        },
+        {
+          "id": "fs-p1-seal-stone",
+          "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-seal-stone.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "e3be7cd7da33672686e4cf9f5fa7e926685720271829cb02698fec7940568c08",
+          "fileSha256": "e45d3e83f291361306c8ecdf4b207d551a107f73de6156047b18260b61c95113",
+          "generatorScript": null,
+          "promptBrief": "봉인석",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p1",
+            "assetId": "tex_ogv2-fallen-p1",
+            "sheetBlob": "8f05f9266ebc7a424e88d18f5276ec5824aac81cd76d23c24edaa8ffe85df8f9",
+            "kitId": "fs-p1-seal-stone"
+          }
+        },
+        {
+          "id": "fs-p1-snowfield-bench",
+          "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-snowfield-bench.png",
+          "width": 32,
+          "height": 16,
+          "pixelSha256": "3a6f77d97fbb290a3c1679dd25c4a9e361c9dfc7e98304ae31b73dc841e27dba",
+          "fileSha256": "8d590029aa9cdb39c597efab8e32737129c0fc4039dfca43668d88dc2e8671fb",
+          "generatorScript": null,
+          "promptBrief": "버들항 설원 마을 · 벤치 2×1",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p1",
+            "assetId": "tex_ogv2-fallen-p1",
+            "sheetBlob": "8f05f9266ebc7a424e88d18f5276ec5824aac81cd76d23c24edaa8ffe85df8f9",
+            "kitId": "fs-p1-snowfield-bench"
+          }
+        },
+        {
+          "id": "fs-p1-snowfield-bollard",
+          "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-snowfield-bollard.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "28dff2c23b13b8bd3475be82b6dd70016f89f5a0d5330ab34aa5d495bcdfba30",
+          "fileSha256": "a3519d27d71d3eb7ecd6aaa16300d130222534f36804864234b7023d1313781f",
+          "generatorScript": null,
+          "promptBrief": "버들항 설원 마을 · 계류 말뚝 1×1",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p1",
+            "assetId": "tex_ogv2-fallen-p1",
+            "sheetBlob": "8f05f9266ebc7a424e88d18f5276ec5824aac81cd76d23c24edaa8ffe85df8f9",
+            "kitId": "fs-p1-snowfield-bollard"
+          }
+        },
+        {
+          "id": "fs-p1-snowfield-fence",
+          "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-snowfield-fence.png",
+          "width": 48,
+          "height": 16,
+          "pixelSha256": "818314cebc9ece7d691ace971c95ff628b59a549e109e86fb9540e21f9b18c9e",
+          "fileSha256": "74afdb2f520c57b60dfa8558a96750748c03257a6a7b9c78c1730d439cb02e53",
+          "generatorScript": null,
+          "promptBrief": "버들항 설원 마을 · 울타리 3×1",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p1",
+            "assetId": "tex_ogv2-fallen-p1",
+            "sheetBlob": "8f05f9266ebc7a424e88d18f5276ec5824aac81cd76d23c24edaa8ffe85df8f9",
+            "kitId": "fs-p1-snowfield-fence"
+          }
+        },
+        {
+          "id": "fs-p1-snowfield-firewood",
+          "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-snowfield-firewood.png",
+          "width": 32,
+          "height": 16,
+          "pixelSha256": "a709b609cc329dd28651cfea8dea7fcaaf08ef4a5d5fff9d23c0c9b68e175fdd",
+          "fileSha256": "94f5d8e03e587beb2467781b8ee5130fdeb31b0391b94abf2945bb0c5806356a",
+          "generatorScript": null,
+          "promptBrief": "버들항 설원 마을 · 장작 2×1",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p1",
+            "assetId": "tex_ogv2-fallen-p1",
+            "sheetBlob": "8f05f9266ebc7a424e88d18f5276ec5824aac81cd76d23c24edaa8ffe85df8f9",
+            "kitId": "fs-p1-snowfield-firewood"
+          }
+        },
+        {
+          "id": "fs-p1-snowfield-fishcrates",
+          "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-snowfield-fishcrates.png",
+          "width": 32,
+          "height": 16,
+          "pixelSha256": "b1e5843f47faa16e7cb3b784023d13a4508e8fc63221523ec3518beb9ebd4a03",
+          "fileSha256": "34c5d22ed60c7cc2d4c48f834e25c8690e39ab1c30869a7f166dbfae18ab0bb0",
+          "generatorScript": null,
+          "promptBrief": "버들항 설원 마을 · 생선 상자 2×1",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p1",
+            "assetId": "tex_ogv2-fallen-p1",
+            "sheetBlob": "8f05f9266ebc7a424e88d18f5276ec5824aac81cd76d23c24edaa8ffe85df8f9",
+            "kitId": "fs-p1-snowfield-fishcrates"
+          }
+        },
+        {
+          "id": "fs-p1-snowfield-ice-hole",
+          "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-snowfield-ice-hole.png",
+          "width": 32,
+          "height": 16,
+          "pixelSha256": "a2a0103366f899fe9bb9a06d77672a1b6608eae962de9956f5911644ccca3792",
+          "fileSha256": "4b3c6178bbd686e33709662abeb720fa06fda70fc2e52d75d14d6df61efef8c7",
+          "generatorScript": null,
+          "promptBrief": "버들항 설원 마을 · 얼음 구멍 2×1",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p1",
+            "assetId": "tex_ogv2-fallen-p1",
+            "sheetBlob": "8f05f9266ebc7a424e88d18f5276ec5824aac81cd76d23c24edaa8ffe85df8f9",
+            "kitId": "fs-p1-snowfield-ice-hole"
+          }
+        },
+        {
+          "id": "fs-p1-snowfield-lamp",
+          "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-snowfield-lamp.png",
+          "width": 16,
+          "height": 48,
+          "pixelSha256": "78bce3acae07affb5d8f40b26594632fee70ca0ca26ff0c2697420437feb1a5e",
+          "fileSha256": "64e11b7b026715f99eb779a7ff2b4805918ce60eba4b764c040c5370497a81df",
+          "generatorScript": null,
+          "promptBrief": "버들항 설원 마을 · 등불 1×3",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p1",
+            "assetId": "tex_ogv2-fallen-p1",
+            "sheetBlob": "8f05f9266ebc7a424e88d18f5276ec5824aac81cd76d23c24edaa8ffe85df8f9",
+            "kitId": "fs-p1-snowfield-lamp"
+          }
+        },
+        {
+          "id": "fs-p1-snowfield-mound",
+          "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-snowfield-mound.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "c80be489673ed212eef7bf3f8f17fb17bdec7fd08bf4900b661a7293065de90d",
+          "fileSha256": "71c73cafb6b1bdc441371a3dc1a0df59250c23b0c07a76200d6f699825428942",
+          "generatorScript": null,
+          "promptBrief": "버들항 설원 마을 · 눈 둔덕 1×1",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p1",
+            "assetId": "tex_ogv2-fallen-p1",
+            "sheetBlob": "8f05f9266ebc7a424e88d18f5276ec5824aac81cd76d23c24edaa8ffe85df8f9",
+            "kitId": "fs-p1-snowfield-mound"
+          }
+        },
+        {
+          "id": "fs-p1-snowfield-pile",
+          "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-snowfield-pile.png",
+          "width": 32,
+          "height": 16,
+          "pixelSha256": "851438ec118e401c73c8212e7d93ea3f77fd6aeacfd87297d13487f2e029c24b",
+          "fileSha256": "b17bfb40da623016ba930e31a390e04fbf23897512d8661971d64121b07c13ed",
+          "generatorScript": null,
+          "promptBrief": "버들항 설원 마을 · 더미 2×1",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p1",
+            "assetId": "tex_ogv2-fallen-p1",
+            "sheetBlob": "8f05f9266ebc7a424e88d18f5276ec5824aac81cd76d23c24edaa8ffe85df8f9",
+            "kitId": "fs-p1-snowfield-pile"
+          }
+        },
+        {
+          "id": "fs-p1-snowfield-pine",
+          "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-snowfield-pine.png",
+          "width": 32,
+          "height": 64,
+          "pixelSha256": "c5fba2c41dfb5f5bc56ac305785b11f9ab935ca5bd3fd47961ad16e7fa496116",
+          "fileSha256": "4c9ae403fcfbfe0ed28ded59c074dcece6dd1c125ca69594fd8a7d539a9613cc",
+          "generatorScript": null,
+          "promptBrief": "버들항 설원 마을 · 소나무 2×4",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p1",
+            "assetId": "tex_ogv2-fallen-p1",
+            "sheetBlob": "8f05f9266ebc7a424e88d18f5276ec5824aac81cd76d23c24edaa8ffe85df8f9",
+            "kitId": "fs-p1-snowfield-pine"
+          }
+        },
+        {
+          "id": "fs-p1-snowfield-rock",
+          "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-snowfield-rock.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "e143bc237f64524af05373ce95d5eb04af3eef08110f4f805ab37157be0fc3af",
+          "fileSha256": "6fbf1071dead3f26a9f92d56822d2dc658c34d09a181595ff5c4d42840d0d8d7",
+          "generatorScript": null,
+          "promptBrief": "버들항 설원 마을 · 바위 2×2",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p1",
+            "assetId": "tex_ogv2-fallen-p1",
+            "sheetBlob": "8f05f9266ebc7a424e88d18f5276ec5824aac81cd76d23c24edaa8ffe85df8f9",
+            "kitId": "fs-p1-snowfield-rock"
+          }
+        },
+        {
+          "id": "fs-p1-snowfield-sled",
+          "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-snowfield-sled.png",
+          "width": 32,
+          "height": 16,
+          "pixelSha256": "513489b29a8f566e246d6362402a869917e5d58c278e1e69156f7904e052e0ef",
+          "fileSha256": "142bdd2a5782f101211868b6855efdfba0fd2edcff0573c424cbfee6b7e0e159",
+          "generatorScript": null,
+          "promptBrief": "버들항 설원 마을 · 썰매 2×1",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p1",
+            "assetId": "tex_ogv2-fallen-p1",
+            "sheetBlob": "8f05f9266ebc7a424e88d18f5276ec5824aac81cd76d23c24edaa8ffe85df8f9",
+            "kitId": "fs-p1-snowfield-sled"
+          }
+        },
+        {
+          "id": "fs-p1-snowfield-stool",
+          "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-snowfield-stool.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "3c2736cc42cd367ff7e60bafd6d5120dbd06c15ee6656e23b731b1100d9ef81c",
+          "fileSha256": "6d587138388eb23fec2e970e6fb56058b0657b0884202427b158b0d3b0087c68",
+          "generatorScript": null,
+          "promptBrief": "버들항 설원 마을 · 걸상 1×2",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p1",
+            "assetId": "tex_ogv2-fallen-p1",
+            "sheetBlob": "8f05f9266ebc7a424e88d18f5276ec5824aac81cd76d23c24edaa8ffe85df8f9",
+            "kitId": "fs-p1-snowfield-stool"
+          }
+        },
+        {
+          "id": "fs-p1-star-lens",
+          "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-star-lens.png",
+          "width": 64,
+          "height": 80,
+          "pixelSha256": "08f1f24c366285700103f7f488cd5df921354a62743dd53b2db33dc63235fe0e",
+          "fileSha256": "484d280f84b35517ec36aa68c07df50453698e561288132c64fee0ef8797bc4e",
+          "generatorScript": null,
+          "promptBrief": "별 렌즈(옛 별지기의 큰 렌즈, 4×2)",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p1",
+            "assetId": "tex_ogv2-fallen-p1",
+            "sheetBlob": "8f05f9266ebc7a424e88d18f5276ec5824aac81cd76d23c24edaa8ffe85df8f9",
+            "kitId": "fs-p1-star-lens"
+          }
+        },
+        {
+          "id": "fs-p1-statue",
+          "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-statue.png",
+          "width": 16,
+          "height": 48,
+          "pixelSha256": "21256110b12c2a615408a9a6ff3312fd0209e8fbad0fc7e882eeb86e71b041c3",
+          "fileSha256": "dc64f4bc7b635b2f2966dc477118397c0e03962a7a3dcc77c78bb2ff1b504b0a",
+          "generatorScript": null,
+          "promptBrief": "석상",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p1",
+            "assetId": "tex_ogv2-fallen-p1",
+            "sheetBlob": "8f05f9266ebc7a424e88d18f5276ec5824aac81cd76d23c24edaa8ffe85df8f9",
+            "kitId": "fs-p1-statue"
+          }
+        },
+        {
+          "id": "fs-p1-wagon",
+          "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-wagon.png",
+          "width": 64,
+          "height": 48,
+          "pixelSha256": "4c8f1e1824c2703b4ca7aca9847de637f051936c53a63555b39acf4892c9075e",
+          "fileSha256": "4163c5007860af5bbe3eb722ec29662a4aada6992237b17194b3d886c5026e98",
+          "generatorScript": null,
+          "promptBrief": "버들항 성벽 장터 마을 · 덮개 씌운 짐수레 4×3",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p1",
+            "assetId": "tex_ogv2-fallen-p1",
+            "sheetBlob": "8f05f9266ebc7a424e88d18f5276ec5824aac81cd76d23c24edaa8ffe85df8f9",
+            "kitId": "fs-p1-wagon"
+          }
+        },
+        {
+          "id": "fs-p1-wizard-starmap",
+          "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-wizard-starmap.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "1c68b1ac7a59474aa7fd0d30ec68bdde34555852fc9554ea65188f452584eb9d",
+          "fileSha256": "8f5b23c355961aad75b2a65d2c4d2da5e4e6e7e41734d3dd9d29e0866e1e9122",
+          "generatorScript": null,
+          "promptBrief": "버들항 마법사의 탑 · 별자리 지도 벽걸이 2×2",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p1",
+            "assetId": "tex_ogv2-fallen-p1",
+            "sheetBlob": "8f05f9266ebc7a424e88d18f5276ec5824aac81cd76d23c24edaa8ffe85df8f9",
+            "kitId": "fs-p1-wizard-starmap"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ogv2-fallen-p2",
+      "spec": "tiledata/ogv2-fallen-p2/spec.json",
+      "palette": "../../harness/object-gen-v2/palettes/fable-city.json",
+      "model": "gemini-4-carbon (thought_level: medium)",
+      "count": 65,
+      "items": [
+        {
+          "id": "fs-p2-bd-aqueduct-sewer-barrel",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-aqueduct-sewer-barrel.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "4019a1a7ca859e6d35d909a15ed326b18ed194bf339f0265f6d251aa25f940ad",
+          "fileSha256": "3182925e466c02f2c80d25702db8b75c508b7438996c8f0160ced867bfca507b",
+          "generatorScript": null,
+          "promptBrief": "버들항 지하 수도교·하수도 · 통 1×1",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-bd-aqueduct-sewer-barrel"
+          }
+        },
+        {
+          "id": "fs-p2-bd-aqueduct-sewer-bones",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-aqueduct-sewer-bones.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "80eb45e86d6950d8a4e2854c1da8948ee76e38a0a40728a678604d127f903107",
+          "fileSha256": "ffe6a324a67c3d75be89d299cd548fff353a62386c037a85e830374868835aae",
+          "generatorScript": null,
+          "promptBrief": "버들항 지하 수도교·하수도 · 흩어진 뼈 1×1",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-bd-aqueduct-sewer-bones"
+          }
+        },
+        {
+          "id": "fs-p2-bd-aqueduct-sewer-bucket",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-aqueduct-sewer-bucket.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "8f589ca9ff82945c82a09ede7923a6dae1f09a17c94bd26c86e3d75e5ef18b32",
+          "fileSha256": "ef931587e313b1decce2e9334a2c1cf6e8127ea0809166bd84e881776a2116cf",
+          "generatorScript": null,
+          "promptBrief": "버들항 지하 수도교·하수도 · 양동이 1×1",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-bd-aqueduct-sewer-bucket"
+          }
+        },
+        {
+          "id": "fs-p2-bd-aqueduct-sewer-crate-stack",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-aqueduct-sewer-crate-stack.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "2f8d7c9d745af1945c8d4d91910cc21ff65a7537bd5718fc7f49ee7b9f902a0f",
+          "fileSha256": "f7a34f62e42bd09c1be5d7b0249ebf85e44170a24304e4f53491c9af3a99fbd6",
+          "generatorScript": null,
+          "promptBrief": "버들항 지하 수도교·하수도 · 쌓은 나무 상자 1×2",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-bd-aqueduct-sewer-crate-stack"
+          }
+        },
+        {
+          "id": "fs-p2-bd-aqueduct-sewer-crate",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-aqueduct-sewer-crate.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "d2761146bf98fb2e04385479dcfa2d11459733b8caff63206eae16582c9f5cba",
+          "fileSha256": "f7c84bcbb8367808fe8444a84b258a38b8ffd6ad1d7a510dbf245fdfaafb1814",
+          "generatorScript": null,
+          "promptBrief": "버들항 지하 수도교·하수도 · 나무 상자 1×1",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-bd-aqueduct-sewer-crate"
+          }
+        },
+        {
+          "id": "fs-p2-bd-aqueduct-sewer-manifold-3",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-aqueduct-sewer-manifold-3.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "cc3861072c1b49dfeeab22aa365c492856591acd8b2566b8a126484b5efc2fc4",
+          "fileSha256": "c276580d80854f2f56573d914187577c7c5946df56be51df947c08e380da027b",
+          "generatorScript": null,
+          "promptBrief": "버들항 지하 수도교·하수도 · 방을 가로지르는 큰 구리 매니폴드 + 밸 3×2",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-bd-aqueduct-sewer-manifold-3"
+          }
+        },
+        {
+          "id": "fs-p2-bd-aqueduct-sewer-pipe-copper",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-aqueduct-sewer-pipe-copper.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "8ffc3fbe207aa49b614f7935a17c9564cb385c586e38073ab51ec3c75f583926",
+          "fileSha256": "e6936cd2bf00edd84491b043ee6b72f1b0c2ac27ccaf6f3f6e158b9756495496",
+          "generatorScript": null,
+          "promptBrief": "버들항 지하 수도교·하수도 · 벽 앞면을 가로지르는 구리 관 한 칸 1×1",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-bd-aqueduct-sewer-pipe-copper"
+          }
+        },
+        {
+          "id": "fs-p2-bd-aqueduct-sewer-rubble",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-aqueduct-sewer-rubble.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "35fd852aefad82bc8da300c642d2380e165d14bfc0e40ca7d7e9b5ccb4f1ac5d",
+          "fileSha256": "9932cbe580f179dc89a67e4d92020c0896ee0b6b9750515a46e8a3028a33008b",
+          "generatorScript": null,
+          "promptBrief": "버들항 지하 수도교·하수도 · 무너진 돌 부스러기 1×1",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-bd-aqueduct-sewer-rubble"
+          }
+        },
+        {
+          "id": "fs-p2-bd-aqueduct-sewer-torch-wall",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-aqueduct-sewer-torch-wall.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "ad05c5bb1cdf669947de3eaa778055a8b26851c3a31068d4711eaa0972ef646b",
+          "fileSha256": "a703e0b4546ed6e05651ef3a1f85e497e716a09a86f27f881756c47b6d31e4f6",
+          "generatorScript": null,
+          "promptBrief": "버들항 지하 수도교·하수도 · 벽 횃불 1×1",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-bd-aqueduct-sewer-torch-wall"
+          }
+        },
+        {
+          "id": "fs-p2-bd-aqueduct-sewer-valve-wheel",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-aqueduct-sewer-valve-wheel.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "a003f9161d27086933433374b081cfcf5e6dad82069b629d4d7e7dcb3a90ff2f",
+          "fileSha256": "6a7916bebfd1d071ac8fe9465fa55da436b6e9171fd1c8714276fe1e945ef4e8",
+          "generatorScript": null,
+          "promptBrief": "버들항 지하 수도교·하수도 · 바닥에서 솟은 배관 + 밸브 바퀴 1×2",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-bd-aqueduct-sewer-valve-wheel"
+          }
+        },
+        {
+          "id": "fs-p2-bd-castle-catacombs-anvil-table",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-castle-catacombs-anvil-table.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "f9a41e49eb94c75aed2f2a24de07f4ba797787e8974b42d9343eaa1e461554ad",
+          "fileSha256": "2aeb028febf43c79242b37fece0e1da90b07860369707fa400e2c8f57b191845",
+          "generatorScript": null,
+          "promptBrief": "버들항 성 지하 감옥·카타콤 · 모루 탁자 2×2",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-bd-castle-catacombs-anvil-table"
+          }
+        },
+        {
+          "id": "fs-p2-bd-deep-forest-path-campfire",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-deep-forest-path-campfire.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "c934cb2544614f2418d0cae8b84c8082a0961ec7c4cb8d535308290f51ce8f03",
+          "fileSha256": "53da6eebcfe02ea9c95bf1b31fc490a4d077d765a8ef597b3295392f414d1f5e",
+          "generatorScript": null,
+          "promptBrief": "버들항 깊은 숲길 · 모닥불 1×1",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-bd-deep-forest-path-campfire"
+          }
+        },
+        {
+          "id": "fs-p2-bd-deep-forest-path-fern-a",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-deep-forest-path-fern-a.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "f00803b1adfca7280d6e7eb226ce880f350d62c79537b283021a1a6da9739632",
+          "fileSha256": "786122d7be2a7f3981d7cfef3a9c15ed019c1905c8b769b7166018c3f97c606d",
+          "generatorScript": null,
+          "promptBrief": "버들항 깊은 숲길 · 고사리 A 1×1",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-bd-deep-forest-path-fern-a"
+          }
+        },
+        {
+          "id": "fs-p2-bd-deep-forest-path-fern-b",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-deep-forest-path-fern-b.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "71daadab4d4cc5ee577544ba30a0b2185cd048efc4a8a7bc6cbcc5a4a499bde1",
+          "fileSha256": "76eae3e6015785bf61faaa2704b61b6f06ab5b0f9401f45bf388519d19be6afb",
+          "generatorScript": null,
+          "promptBrief": "버들항 깊은 숲길 · 고사리 B 1×1",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-bd-deep-forest-path-fern-b"
+          }
+        },
+        {
+          "id": "fs-p2-bd-deep-forest-path-stump",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-deep-forest-path-stump.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "1c9824d75b91865c4a81c6aab4ef0334b358ba7f096d6e923b866bafb128d962",
+          "fileSha256": "2ff7cc075ff8e3b21d09c169c399c437f49d09ebe19a4ca2634b71b2f965e0e4",
+          "generatorScript": null,
+          "promptBrief": "버들항 깊은 숲길 · 그루터기 1×1",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-bd-deep-forest-path-stump"
+          }
+        },
+        {
+          "id": "fs-p2-bd-deep-forest-path-wild-b",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-deep-forest-path-wild-b.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "c865330d58fa832ebde6be77e0c237782cb71efbead756cc203595179a9cf29f",
+          "fileSha256": "2337fb0f9c73159cf802e0cc0061aee3e375f3fdd876669259564dae714b4cdb",
+          "generatorScript": null,
+          "promptBrief": "버들항 깊은 숲길 · 풀밭 들꽃 무더기 B 1×1",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-bd-deep-forest-path-wild-b"
+          }
+        },
+        {
+          "id": "fs-p2-bd-deep-forest-path-wild-c",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-deep-forest-path-wild-c.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "b49ee33b5171613f2c77b1f4dfaea9b418ff622cb2eb4b2bed161a87ad09ba6b",
+          "fileSha256": "f324dc9e39372507f796aeee83f3d07f775c98fb284de579aa6e69ba1a465279",
+          "generatorScript": null,
+          "promptBrief": "버들항 깊은 숲길 · 풀밭 들꽃 무더기 C 1×1",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-bd-deep-forest-path-wild-c"
+          }
+        },
+        {
+          "id": "fs-p2-bd-dungeon-theme-armor-stand",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-dungeon-theme-armor-stand.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "4423d9d9dc90609c4b0da89a0ddb9df7cee48ad72eacd402432c498fb2752470",
+          "fileSha256": "dddaa530167af2e9a26f2cc79a22ad58cd41f4a87901bf133c668670fa533869",
+          "generatorScript": null,
+          "promptBrief": "버들항 던전 · 갑옷 거치대 1×2 갑옷 1×2",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-bd-dungeon-theme-armor-stand"
+          }
+        },
+        {
+          "id": "fs-p2-bd-dungeon-theme-cracked-floor",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-dungeon-theme-cracked-floor.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "c2a70aa6b56514d51ec1a173c2e0124ec3dfec8e439689a4522dc9c4588837e5",
+          "fileSha256": "013c199aebfcd8a1fddaa9ac6afbebd8eeffcc9d5b78339bd621b68891fac4ee",
+          "generatorScript": null,
+          "promptBrief": "버들항 던전 · 금 간 바닥 함정 2×2 금 간 바닥 2×2",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-bd-dungeon-theme-cracked-floor"
+          }
+        },
+        {
+          "id": "fs-p2-bd-dungeon-theme-rubble-heap",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-dungeon-theme-rubble-heap.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "6d39efd4b472547acfb9789ec9f2b3884354c36a9c306ad128c8ff0131da24ca",
+          "fileSha256": "2757cf7a136d6bf59926b3f1e30e7fce494e25634700821e9484cb0f0ccf7e1d",
+          "generatorScript": null,
+          "promptBrief": "버들항 던전 · 무너진 돌무더기 2×2 무더기 2×2",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-bd-dungeon-theme-rubble-heap"
+          }
+        },
+        {
+          "id": "fs-p2-bd-dungeon-theme-waystone",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-dungeon-theme-waystone.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "aef2d31dacaa2dcdea9fd8bf1a09726622651451af37ced1f781b189646f741e",
+          "fileSha256": "537c8c906ef3bd9b2d0c1bf0503a4ee47a012138bba82f0b92b6ae9f7236aa20",
+          "generatorScript": null,
+          "promptBrief": "버들항 던전 · 숲 길돌(룬 선돌) 1×2 piece 1×2",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-bd-dungeon-theme-waystone"
+          }
+        },
+        {
+          "id": "fs-p2-bd-fishing-port-drying-rack-b",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-fishing-port-drying-rack-b.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "d28ff8783639cf8d2351e5c8608b155911382b703d6e58e5592fbeaf31739987",
+          "fileSha256": "4e63daa48727fb06f3cd86a49702824f5bc92a582cee28e14a7ae86d1951623b",
+          "generatorScript": null,
+          "promptBrief": "버들항 어촌 포구 · 그물 말림대 3×2",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-bd-fishing-port-drying-rack-b"
+          }
+        },
+        {
+          "id": "fs-p2-bd-fishing-port-upturned-boat",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-fishing-port-upturned-boat.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "43b545959ef48400d1dde2df39fd36165efd4aef821e1961d82ddb976377b96d",
+          "fileSha256": "ec2e952eb9750b73c6ccd034e4f23749661ca59ead89f7c3d2fa6ba7b9093614",
+          "generatorScript": null,
+          "promptBrief": "버들항 어촌 포구 · 엎어 둔 배 2×2",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-bd-fishing-port-upturned-boat"
+          }
+        },
+        {
+          "id": "fs-p2-bd-mining-valley-crates",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-mining-valley-crates.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "fafe66d05b46b8752359d5b4dba875069e86e3c66e6d9160005af58edf379e6e",
+          "fileSha256": "63fa12db14e0dc2bf89b1d182cea0e6932393a4a80a6009c3b3a6c03e83ee733",
+          "generatorScript": null,
+          "promptBrief": "버들항 광산 골짜기 마을 · 상자 더미 2×2",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-bd-mining-valley-crates"
+          }
+        },
+        {
+          "id": "fs-p2-bd-mountain-pass-stone-bridge",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-mountain-pass-stone-bridge.png",
+          "width": 80,
+          "height": 64,
+          "pixelSha256": "d63d74848be88f7a7bc3613c5aaed7f63f02fd5f47e7c1b32b95ef9acf68cb5f",
+          "fileSha256": "e9090fd47ae19cb7c9c3e1115703c883829e5cf5ecb88f1e9f5821f65b616318",
+          "generatorScript": null,
+          "promptBrief": "버들항 산길 고개 · 능선 개울 돌다리 5×4",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-bd-mountain-pass-stone-bridge"
+          }
+        },
+        {
+          "id": "fs-p2-bd-prop-bench-wood",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-prop-bench-wood.png",
+          "width": 32,
+          "height": 16,
+          "pixelSha256": "d1cc577af825a175e4cdffa825392de24a39cdf2cb76b37b682f42b5c91d965f",
+          "fileSha256": "3e9ed3868e08e191d6500d38c8aee63022a35e04630d26883162a51fd9ae3ea8",
+          "generatorScript": null,
+          "promptBrief": "버들항 소품 나무 벤치 2×1",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-bd-prop-bench-wood"
+          }
+        },
+        {
+          "id": "fs-p2-bd-prop-lamp-crook",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-prop-lamp-crook.png",
+          "width": 16,
+          "height": 48,
+          "pixelSha256": "ca6eb4dedc30ffcbca9ae2a2c83978b919c3c3dd36e47bd3ceb0f66d38b47f87",
+          "fileSha256": "aa13b7f372037a693c685ad23703b4e81c2488b91e88167eb02f6ef11513e1bc",
+          "generatorScript": null,
+          "promptBrief": "버들항 소품 목 굽은 가로등 1×3",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-bd-prop-lamp-crook"
+          }
+        },
+        {
+          "id": "fs-p2-bd-riverside-mill-waterwheel",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-riverside-mill-waterwheel.png",
+          "width": 48,
+          "height": 64,
+          "pixelSha256": "c198fd65b9fe505d0fbc31f23d42ad6abf30a5357378ee55137d0988b0de8aa4",
+          "fileSha256": "fc10da2e2d90dbcce9b48d0b7cae666b94b7d4adc82aba97ae90a9e6221dce30",
+          "generatorScript": null,
+          "promptBrief": "버들항 강가 방앗간 마을 · 물레방아 3×4",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-bd-riverside-mill-waterwheel"
+          }
+        },
+        {
+          "id": "fs-p2-bd-riverside-mill-wheat-stooks-a",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-riverside-mill-wheat-stooks-a.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "69becad598595f5a0f395faea81f5261b674f3c49a31b5ebb7439d17d629c9d2",
+          "fileSha256": "9aa046da300ece63b2d033a2ce7a7dd5504a596076573c0279f0a43f0c71a953",
+          "generatorScript": null,
+          "promptBrief": "버들항 강가 방앗간 마을 · 밀 단 세움 2×2",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-bd-riverside-mill-wheat-stooks-a"
+          }
+        },
+        {
+          "id": "fs-p2-bd-sea-cave-fish-net",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-sea-cave-fish-net.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "43a34caec22ba594e9932b1719676f550be7ddfdee1c722267983f85fba3f88a",
+          "fileSha256": "dbed9787d45626a173f8670d9a64048c24a0694f3db2e3d589d4ebfa574c4efe",
+          "generatorScript": null,
+          "promptBrief": "버들항 바다 동굴 · 말리는 그물 1×1",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-bd-sea-cave-fish-net"
+          }
+        },
+        {
+          "id": "fs-p2-bd-snowfield-bath",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-snowfield-bath.png",
+          "width": 80,
+          "height": 96,
+          "pixelSha256": "033c10e7f29340dfcc6ed42fe5c6f935a2372b844fba7100487726d1926d1948",
+          "fileSha256": "0ef7f53e6770791208930e69b51c9282cc299b34a0b6a8f12a0d55ec3147e484",
+          "generatorScript": null,
+          "promptBrief": "버들항 설원 마을 · 목욕집 5×6",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-bd-snowfield-bath"
+          }
+        },
+        {
+          "id": "fs-p2-bd-snowfield-hut",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-snowfield-hut.png",
+          "width": 64,
+          "height": 80,
+          "pixelSha256": "e30e99a60dd67ebde837d5fedb715b34db139631028bd9e2ec8bc1b3fadb0085",
+          "fileSha256": "efc078e3f359f9c6915b4f0a135bc8f08ebd23f5684c74ce221d4d85fec77a8c",
+          "generatorScript": null,
+          "promptBrief": "버들항 설원 마을 · 오두막 4×5",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-bd-snowfield-hut"
+          }
+        },
+        {
+          "id": "fs-p2-bd-snowfield-s2",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-snowfield-s2.png",
+          "width": 64,
+          "height": 80,
+          "pixelSha256": "9d3fbfbb9e5d682395245821e7ae10e70ee1d68f8a56e696e543cb8e2ad44933",
+          "fileSha256": "7931e08e5a5b1ddc406ef7ed415fc976f5c43275b89980eb9751d4e617400d18",
+          "generatorScript": null,
+          "promptBrief": "버들항 설원 마을 · 집 s2 4×5",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-bd-snowfield-s2"
+          }
+        },
+        {
+          "id": "fs-p2-bd-snowfield-shed",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-snowfield-shed.png",
+          "width": 96,
+          "height": 96,
+          "pixelSha256": "4a1c86f18bbcfea49e519b9357618f3f2bbf393b6fa38a0c20a1c036dec8c3c7",
+          "fileSha256": "651e42f13a13bf48a73cdfd40dc5d799ea8284b9eb25f5522d8d5d5bf66b2d4f",
+          "generatorScript": null,
+          "promptBrief": "버들항 설원 마을 · 헛간 6×6",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-bd-snowfield-shed"
+          }
+        },
+        {
+          "id": "fs-p2-bd-snowfield-w3",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-snowfield-w3.png",
+          "width": 64,
+          "height": 80,
+          "pixelSha256": "3df9e5fcee7b6dffe4c0218f719fc2292da9ea9d8a967b0e135d4cd20ae8c833",
+          "fileSha256": "1109f6a9f842001fb8b9b200705a140692dd979e860c115154a9cc3ca4341401",
+          "generatorScript": null,
+          "promptBrief": "버들항 설원 마을 · 집 w3 4×5",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-bd-snowfield-w3"
+          }
+        },
+        {
+          "id": "fs-p2-bd-swamp-stilt-pierhut",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-swamp-stilt-pierhut.png",
+          "width": 64,
+          "height": 80,
+          "pixelSha256": "d1a4c7fd788b4257a2509fe2b848e23a9a739bb52c2fa8d0f8bf41d3e2507e79",
+          "fileSha256": "22c24e4f7ee92af148ad2703635f02dcf1a650493b9c76489d2418f32fdeed18",
+          "generatorScript": null,
+          "promptBrief": "버들항 늪 수상 마을 · 잔교 오두막 4×5",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-bd-swamp-stilt-pierhut"
+          }
+        },
+        {
+          "id": "fs-p2-bd-swamp-stilt-snag",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-swamp-stilt-snag.png",
+          "width": 48,
+          "height": 64,
+          "pixelSha256": "6de6bc3ce6be4257fd51bc8f046771f2e201d3edcee670e763c5379118344baa",
+          "fileSha256": "c3aae2a7c8656b84f6c10ce95f46730da9648342a27b3e72987f4756f0cf5a85",
+          "generatorScript": null,
+          "promptBrief": "버들항 늪 수상 마을 · 마른 고목 3×4",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-bd-swamp-stilt-snag"
+          }
+        },
+        {
+          "id": "fs-p2-bd-walled-market-hitching-rail",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-walled-market-hitching-rail.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "1c0811a8b327c0b0fbaa442217dd0ead91e294c327cf19f7dadcc7470ecae185",
+          "fileSha256": "e76d0e94c74d983e57d94d312afde5bdedf6c197c1eeb0795feeed976f65ab48",
+          "generatorScript": null,
+          "promptBrief": "버들항 성벽 장터 마을 · 말 매는 가로대 3×2",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-bd-walled-market-hitching-rail"
+          }
+        },
+        {
+          "id": "fs-p2-bd-walled-market-toll-booth",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-walled-market-toll-booth.png",
+          "width": 32,
+          "height": 64,
+          "pixelSha256": "dbe8c56890f424a5720a668d14dc205cf4e03505fad70f364abcdb01b75f32db",
+          "fileSha256": "ba0931186c4a3ad72478f68ed1b69df3561a8c78500b7ea3d49833408276f8a1",
+          "generatorScript": null,
+          "promptBrief": "버들항 성벽 장터 마을 · 통행세 초소 2×4",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-bd-walled-market-toll-booth"
+          }
+        },
+        {
+          "id": "fs-p2-bd-walled-market-trough",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-walled-market-trough.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "2d391cd1c1d299239089524c601ce7497b2290c77f71b5dc507dd4310a5c9de2",
+          "fileSha256": "2479d47914738a7f83d43d7b54c44871488b079f8033ed5ce6051872b6113fe1",
+          "generatorScript": null,
+          "promptBrief": "버들항 성벽 장터 마을 · 말 물통 2×2",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-bd-walled-market-trough"
+          }
+        },
+        {
+          "id": "fs-p2-bd-wheat-roman-road-wild-a",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-wheat-roman-road-wild-a.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "6825b6338bbfea821c1893c8229adf5f7a2ab91016db0dad7b891faa1d115a27",
+          "fileSha256": "0b7c7a01c55246e9cb2f93ae856ca1f3afbb72303129db680a4df293d0ad0bba",
+          "generatorScript": null,
+          "promptBrief": "버들항 밀밭 로마 가도 · 풀밭 들꽃 무더기 A 1×1",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-bd-wheat-roman-road-wild-a"
+          }
+        },
+        {
+          "id": "fs-p2-bd-wheat-roman-road-wild-b",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-wheat-roman-road-wild-b.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "10b5fe4e0d406eb59ba8090d89cc01864345161f81bb9245e75e18767f1e6fcf",
+          "fileSha256": "91295e74a2527a4dc4f051084d1ffe64d18615827307052ebd6291c8727fe6b2",
+          "generatorScript": null,
+          "promptBrief": "버들항 밀밭 로마 가도 · 들꽃 풀덩이 B 1×1",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-bd-wheat-roman-road-wild-b"
+          }
+        },
+        {
+          "id": "fs-p2-bd-wizard-tower-wizard-tower",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-wizard-tower-wizard-tower.png",
+          "width": 176,
+          "height": 256,
+          "pixelSha256": "1d140af9d0539e27e76b18578695c9c7aa8b32e7b68da52bf6679e0b908e2a97",
+          "fileSha256": "a1b876f819598945f92e9d25585061da7fcd4f0396efaf587c71307adb2d6213",
+          "generatorScript": null,
+          "promptBrief": "버들항 마법사의 탑 · 마법사의 탑 11×16",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-bd-wizard-tower-wizard-tower"
+          }
+        },
+        {
+          "id": "fs-p2-hi-armor-bench",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-hi-armor-bench.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "aba8b16904cd0663a819b3d526a5e4445edf29d5e8db4e0b9bc5d8bd67e3342d",
+          "fileSha256": "5647ff094f2becd413c3b3369df0d2ca7544bf623f5641b135dfbdc1c1a79cbd",
+          "generatorScript": null,
+          "promptBrief": "갑옷 걸상(2칸)",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-hi-armor-bench"
+          }
+        },
+        {
+          "id": "fs-p2-hi-armor-stand",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-hi-armor-stand.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "e8618547b5cb744e2fac436b6590f6cc97128372afb22e9a7f930925e576d063",
+          "fileSha256": "665c086ef3b7b995bf1cb9a1e9bdffece8a7692f448a2151e457fce68707d2ba",
+          "generatorScript": null,
+          "promptBrief": "갑옷 거치대",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-hi-armor-stand"
+          }
+        },
+        {
+          "id": "fs-p2-hi-bow-rack",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-hi-bow-rack.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "d132cbbc567d2b6e5f624b053fdbefd0ec7fec41548745c1684e83b8f08403f7",
+          "fileSha256": "aaccb61b55235aec7ab1a54e77d40f091c3f6935d6f83d8e68207e980b9da2a2",
+          "generatorScript": null,
+          "promptBrief": "활 걸이",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-hi-bow-rack"
+          }
+        },
+        {
+          "id": "fs-p2-hi-cheese-wheels",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-hi-cheese-wheels.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "0618b94cbdcef81e6cacd8807ed5db3b037879b3e736b6bf15b2bedad951e0cd",
+          "fileSha256": "3254d74278d98804f25d25d5de7bd86e4931f4ea2015170ecf5c00b5b1807d0d",
+          "generatorScript": null,
+          "promptBrief": "바퀴 치즈",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-hi-cheese-wheels"
+          }
+        },
+        {
+          "id": "fs-p2-hi-chopping-block",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-hi-chopping-block.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "b33e7e2fa6a6e53abe43ca60b2057a6be61232d750f441a091c632a8c4e1a280",
+          "fileSha256": "cc21aaada37a57dcc2abc0ceacba19cf136e2d79f965e9ffe5df3c5bea4d9558",
+          "generatorScript": null,
+          "promptBrief": "도마 통나무",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-hi-chopping-block"
+          }
+        },
+        {
+          "id": "fs-p2-hi-display-potion",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-hi-display-potion.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "531ed8ecab9bb1aa894ac713383b8de7c3419670199221c21e11e9da01f3f505",
+          "fileSha256": "029177c0260366bf34b5f761d7807fff3bd216e93f2418104b6c1a6d24df19cb",
+          "generatorScript": null,
+          "promptBrief": "진열 물약",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-hi-display-potion"
+          }
+        },
+        {
+          "id": "fs-p2-hi-drip-puddle",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-hi-drip-puddle.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "e85acec1b2b438a7f3fc4388f8b2b359a2453047e3f928678213e6d62856e033",
+          "fileSha256": "53764b6961cfa49f17c35d951fef351a6f475a9e928e8bc56eb737ff38decde0",
+          "generatorScript": null,
+          "promptBrief": "물방울 웅덩이(움직임)",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-hi-drip-puddle"
+          }
+        },
+        {
+          "id": "fs-p2-hi-firewood-bundle",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-hi-firewood-bundle.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "2c55e8b6592324951e4a2408d20f52dc627c932b014936264f06fbc10f52ad23",
+          "fileSha256": "da996e7363d6db030407dd2f1440a872b947567d5cce28c9f3fd6e1aa0a588f5",
+          "generatorScript": null,
+          "promptBrief": "장작 묶음",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-hi-firewood-bundle"
+          }
+        },
+        {
+          "id": "fs-p2-hi-firewood-rack",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-hi-firewood-rack.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "00ce55054346d5fa9ddc48825ff07f82960dd0b918c497333901dc24d87b6c31",
+          "fileSha256": "b7e90329b0f2cf13e68ed26ba61b9fd6e8d4a5a5baae497330d58746b4f29b8b",
+          "generatorScript": null,
+          "promptBrief": "장작 선반",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-hi-firewood-rack"
+          }
+        },
+        {
+          "id": "fs-p2-hi-globe",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-hi-globe.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "c27af2baf1f8738d86f0379fc3338b27a62428d8deeedfa3d7a4b287ee262d59",
+          "fileSha256": "07bb20c785ac48dd4586da9a1a9ff770bf67b3668cbb892045600ee30e065633",
+          "generatorScript": null,
+          "promptBrief": "지구본",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-hi-globe"
+          }
+        },
+        {
+          "id": "fs-p2-hi-grindstone",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-hi-grindstone.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "67050a27aaa1b5ec62803e241cc57597dae52824b04bf80792290b6bec7f81ac",
+          "fileSha256": "ce46e647eb2c71e3a9a80a728a11ca5f6b9838a838e9f323929776480735e3f3",
+          "generatorScript": null,
+          "promptBrief": "숫돌",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-hi-grindstone"
+          }
+        },
+        {
+          "id": "fs-p2-hi-hanging-lantern",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-hi-hanging-lantern.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "c6896fecdf1551b25a02fd779c23def85599d7bb07bb400fed06b89fee6b3e27",
+          "fileSha256": "b1d05f75f5f9ccb25ed5888c6eed5eeabb19f0846d592c93da36bb3fcf725535",
+          "generatorScript": null,
+          "promptBrief": "매단 등(움직임)",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-hi-hanging-lantern"
+          }
+        },
+        {
+          "id": "fs-p2-hi-kcounter-1x1",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-hi-kcounter-1x1.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "347346c29f29e58ddef3037adb80d2d7a601d08c73c6923a200a7c9608eefe77",
+          "fileSha256": "d724b94c53f30025d6180223fad966f3d1e857a3e4750b8a2beb0c1b88e195f4",
+          "generatorScript": null,
+          "promptBrief": "부엌 조리대 1×1",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-hi-kcounter-1x1"
+          }
+        },
+        {
+          "id": "fs-p2-hi-kcounter-2x1",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-hi-kcounter-2x1.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "eaacd9e816535b85472a55fe37dcc07de17f4e5462f46d0b8912d4580f435057",
+          "fileSha256": "5213a7ed083a2271860649efc5791555195db4d5e6c69b4ecb55b198e49c64d1",
+          "generatorScript": null,
+          "promptBrief": "부엌 조리대 2×1",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-hi-kcounter-2x1"
+          }
+        },
+        {
+          "id": "fs-p2-hi-keg-rack",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-hi-keg-rack.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "58be759eed801660848a22a3310e0dc20fdbcc0a39c71ab5a7910a4cd7d4c2d5",
+          "fileSha256": "5e58d4442aacae5ddbc6fa35e2ddef05d6566d3ba083236e4f59935c9cc5bcdd",
+          "generatorScript": null,
+          "promptBrief": "술통 선반",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-hi-keg-rack"
+          }
+        },
+        {
+          "id": "fs-p2-hi-old-doll",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-hi-old-doll.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "8d77e0cf7a048c34b9ee126907bd9360190a867f340d7d00b4afaa0418880d6d",
+          "fileSha256": "15c3d9c3027ce2adf2e1fab5692553964bbd14af7080c52ee921031e064b18a0",
+          "generatorScript": null,
+          "promptBrief": "낡은 인형",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-hi-old-doll"
+          }
+        },
+        {
+          "id": "fs-p2-hi-shield-wall",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-hi-shield-wall.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "3725d4563752c1bfcda2ddff625c3d6a50d7b4b46be6ce0c2dd58ef5b384225a",
+          "fileSha256": "01102602f016dc597db0cd359d0252b11bb248f976e81db627c25922566a32f9",
+          "generatorScript": null,
+          "promptBrief": "방패 진열",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-hi-shield-wall"
+          }
+        },
+        {
+          "id": "fs-p2-hi-stone-bench",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-hi-stone-bench.png",
+          "width": 32,
+          "height": 16,
+          "pixelSha256": "1e25141c4cbca0a2a97281b7ac792b92438381d323ab43384bb63a324cc0d0be",
+          "fileSha256": "c96d87c190941db038d7a21a7e0b14ee7761c4ac1d310552f67c343d712c77cf",
+          "generatorScript": null,
+          "promptBrief": "돌 걸상(2칸)",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-hi-stone-bench"
+          }
+        },
+        {
+          "id": "fs-p2-hi-stove",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-hi-stove.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "caa3449a670ef4e34082306581e27cbffa4eb21edee47605415ed13245024dac",
+          "fileSha256": "197a6b5d6a27e20c2d8f67367f4b91489f23074c09ddec6dcd36915a7e1239cd",
+          "generatorScript": null,
+          "promptBrief": "화덕",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-hi-stove"
+          }
+        },
+        {
+          "id": "fs-p2-hi-training-dummy",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-hi-training-dummy.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "6043389804cacc7c608e4e8e7ed35bc1692b580912577df13e5b823728809ddb",
+          "fileSha256": "0943ae6e288843f87decbbaffd30719406040e8539330bfcd062326ddd031030",
+          "generatorScript": null,
+          "promptBrief": "짚 허수아비 표적",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-hi-training-dummy"
+          }
+        },
+        {
+          "id": "fs-p2-hi-wall-sconce",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-hi-wall-sconce.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "63f9fe78969bafbe7d16df12f61ec56108777204321039947d2c41058b877b7f",
+          "fileSha256": "5600beeb4a071cb5e942c3d10758907819eda9f695f946414dcc986a26e50688",
+          "generatorScript": null,
+          "promptBrief": "벽등",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-hi-wall-sconce"
+          }
+        },
+        {
+          "id": "fs-p2-ws-fallen-star-vessel",
+          "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-ws-fallen-star-vessel.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "3219c5196fde0dcbae272135a898823c7da04a790b0dbde8a621b3fd5b4eccd3",
+          "fileSha256": "9bb7fd35d57bad9131c5f7c33f0df23fece109f42ff43f23862127744ea9ab64",
+          "generatorScript": null,
+          "promptBrief": "떨어진 별의 관",
+          "packRef": {
+            "tilesetId": "ts_ogv2-fallen-p2",
+            "assetId": "tex_ogv2-fallen-p2",
+            "sheetBlob": "936a29d1cce84b6127ed9b1dccd241b59a3cfa8c31f12dfbda295728f3163377",
+            "kitId": "fs-p2-ws-fallen-star-vessel"
           }
         }
       ]

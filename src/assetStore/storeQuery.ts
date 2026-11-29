@@ -15,6 +15,7 @@ const KIND_WORDS: Readonly<Record<StoreItemKind, readonly string[]>> = {
   music: ["음악", "브금", "배경음악", "bgm", "music", "song", "songs", "音楽", "音乐"],
   sound: ["효과음", "사운드", "sfx", "sound", "sounds", "se", "効果音", "音效"],
   animation: ["애니메이션", "전투애니메이션", "이펙트", "animation", "animations", "effect", "effects", "アニメーション", "动画"],
+  plugin: ["플러그인", "확장", "plugin", "plugins", "addon", "mod", "プラグイン", "插件"],
   pack: ["묶음", "pack", "bundle"],
 };
 

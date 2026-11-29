@@ -306,5 +306,9 @@
  "m2Command": {
   "probeCount": 6,
   "commitCount": 6
+ },
+ "pluginCommand": {
+  "probeCount": 2,
+  "commitCount": 2
  }
 }

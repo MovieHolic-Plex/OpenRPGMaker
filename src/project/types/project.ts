@@ -988,6 +988,10 @@ export interface Project {
   dialogueDesk?: import("../dialogueDesk").DialogueDesk;
   /** Shared TypeScript helper modules scripts import as `@lib/<id>` (openwiki/script-sandbox.md). Optional; no migration. */
   scriptLibrary?: import("../script/types").ScriptModule[];
+  /** Sandboxed OPRN Plugin v1 entries (Phase 1–4, openwiki/plugins.md). Optional; no migration. */
+  plugins?: import("../plugins/types").ProjectPlugin[];
+  /** Phase 4 plugin-owned project authoring data, keyed by pluginId. Optional; no migration. */
+  pluginData?: import("../plugins/types").PluginDataMap;
   mapTree: MapTreeNode;
   startMapId: MapId;
   startPos: { x: number; y: number };

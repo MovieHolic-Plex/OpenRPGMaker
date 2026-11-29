@@ -1,4 +1,5 @@
 import { reliefClimbAt } from "@/project/relief/walk";
+import { getSessionPluginHost } from "@/player/plugins/pluginHost";
 import { spriteReliefStepMotion } from "@/player/playSceneRelief";
 import { IDENTITY_RELIEF_STEP_MOTION, type ReliefStepMotion } from "@/project/relief/screen";
 import { updateFieldEnemyClashes } from "@/player/playSceneFieldEnemyClash";
@@ -218,7 +219,8 @@ function framesForDuration(durationMs: number): number {
 }
 
 function stepFrames(scene: Pick<PlaySceneContext, "dashing" | "map" | "moveDurationMs" | "playerRoute" | "session">, durationFactor = 1): number {
-  const baseFrames = framesForDuration((scene.playerRoute?.moveDurationMs ?? scene.moveDurationMs) / (scene.dashing ? DASH_SPEED_FACTOR : 1) / vehicleSpeedFactor(scene.session));
+  const pluginSpeed = getSessionPluginHost(scene.session)?.modifyMoveSpeed(1, scene.dashing) ?? 1;
+  const baseFrames = framesForDuration((scene.playerRoute?.moveDurationMs ?? scene.moveDurationMs) / (scene.dashing ? DASH_SPEED_FACTOR : 1) / vehicleSpeedFactor(scene.session) / pluginSpeed);
   // 프레임을 먼저 자른 뒤 두 배로 늘린다. 160ms(10프레임)가 19프레임으로 줄어들지 않게.
   const paced = isWorldPaceMap(scene.map) ? baseFrames * WORLD_MAP_STEP_FRAMES : baseFrames;
   return durationFactor === 1 ? paced : Math.max(1, Math.round(paced * durationFactor));

@@ -978,5 +978,14 @@
   "probeCount": 2,
   "commitCount": 0,
   "noCommitCount": 2
+ },
+ "pluginCommand": {
+  "probes": {
+   "plugin-cmd-plugin": "replaceCommand {\"command\":\"refill\",\"kind\":\"pluginCommand\",\"pluginId\":\"__p_6e5ed5__\"}",
+   "plugin-cmd-command": "replaceCommand {\"command\":\"__p_e626a4__\",\"kind\":\"pluginCommand\",\"pluginId\":\"stamina-dash\"}"
+  },
+  "probeCount": 2,
+  "commitCount": 2,
+  "noCommitCount": 0
  }
 }

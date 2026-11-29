@@ -31,7 +31,7 @@ export function toGoods(listing: ShopListing): ShopGoods {
 
 export function listingPrice(goods: ShopGoods, mode: ShopMode): number {
   return mode === "sell"
-    ? resolveShopSellUnitPrice(store.getCurrent(), goods.id, goods.price)
+    ? (goods.sellPrice ?? resolveShopSellUnitPrice(store.getCurrent(), goods.id, goods.authoredPrice ?? goods.price))
     : goods.price;
 }
 

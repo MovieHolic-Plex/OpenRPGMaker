@@ -60,7 +60,7 @@ export function recordListThumbnail(
     case "troops":
       return troopThumbnail(record as TroopRecord, project, thumbSize);
     case "states":
-      return stateThumbnail(record as StateRecord, thumbSize);
+      return stateThumbnail(record as StateRecord, project, thumbSize);
   }
 }
 
@@ -118,11 +118,18 @@ function troopThumbnail(record: TroopRecord, project: Project, size: number): HT
   return imageThumbnail(record.previewBackgroundResourceId, project, `${record.name} 배경`, size);
 }
 
-function stateThumbnail(record: StateRecord, size: number): HTMLElement {
+function stateThumbnail(record: StateRecord, project: Project, size: number): HTMLElement {
+  if (record.iconResourceId && resolveAssetResourceUrl(record.iconResourceId, { project })) {
+    const image = imageThumbnail(record.iconResourceId, project, `${record.name} 아이콘`, size);
+    image.classList.add("db-list-thumb-state");
+    return image;
+  }
   const ontology = stateOntologyFor(record.id, record.name);
   const slot = baseSlot("db-list-thumb-state", `${record.name} 상태 색`, size);
   slot.style.backgroundColor = ontology.colorHex;
   slot.title = ontology.color;
+  const mark = record.name.trim().slice(0, 1);
+  if (mark) slot.append(el("span", { class: "db-state-mark", attrs: { "aria-hidden": "true" }, text: mark }));
   return slot;
 }
 

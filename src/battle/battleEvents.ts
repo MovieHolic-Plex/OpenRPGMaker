@@ -1044,6 +1044,7 @@ export function createBattleEventRuntime(options: BattleEventRuntimeOptions): Ba
       case "removeMonster":
       case "tradeMonster":
       case "fuseMonsters":
+      case "pluginCommand":
         logUnsupported(page, context, command.kind);
         return false;
       case "script":
