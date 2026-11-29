@@ -149,10 +149,17 @@ function gatherInputs(repo, now) {
   };
 }
 
+function findTrackingIssueNumber() {
+  const found = ghJson(["issue", "list", "--state", "open", "--search", `"${ISSUE_TITLE}" in:title`, "--json", "number,title,author"]);
+  if (!Array.isArray(found)) return undefined;
+  const exact = found.find((issue) => issue.title === ISSUE_TITLE && issue.author?.login === "app/github-actions")
+    ?? found.find((issue) => issue.title === ISSUE_TITLE);
+  return exact ? exact.number : null;
+}
+
 function trackingIssue(repo) {
-  const found = ghJson(["issue", "list", "--state", "open", "--search", `"${ISSUE_TITLE}" in:title`, "--json", "number,title"]) ?? [];
-  const exact = found.find((issue) => issue.title === ISSUE_TITLE);
-  if (exact) return exact.number;
+  const existing = findTrackingIssueNumber();
+  if (existing) return existing;
   gh(["label", "create", AUTO_RELEASE_RULES.autoLabel, "--color", "0e8a16", "--description", "조건 기반 자동 릴리스", "--force"], { allowFailure: true });
   const url = gh(["issue", "create", "--title", ISSUE_TITLE, "--label", AUTO_RELEASE_RULES.autoLabel, "--body",
     `scripts/release-scheduled.mjs 가 자동 릴리스를 낼 때마다, 또는 도중에 멈출 때마다 여기에 한 줄 남긴다.\n넘어간 회차는 Actions 의 auto-release 실행 요약에만 남는다.\n발행을 막으려면 아무 열린 PR 에 \`${AUTO_RELEASE_RULES.holdLabel}\` 라벨을 붙인다.`], { retryTransient: false });
@@ -441,11 +448,9 @@ function readDesktopReleaseRuns(repo) {
 function readRecoveryAttemptedShas(repo, tag, sinceIso) {
   if (!tag) return [];
   try {
-    const found = ghJson(["issue", "list", "--state", "open", "--search", `"${ISSUE_TITLE}" in:title`, "--json", "number,title,author"]);
-    if (!Array.isArray(found)) return null;
-    const exact = found.find((issue) => issue.title === ISSUE_TITLE && issue.author?.login === "app/github-actions")
-      ?? found.find((issue) => issue.title === ISSUE_TITLE);
-    if (!exact) return [];
+    const issueNumber = findTrackingIssueNumber();
+    if (issueNumber === undefined) return null;
+    if (issueNumber === null) return [];
     const comments = [];
     const sinceParam = sinceIso ? `&since=${encodeURIComponent(sinceIso)}` : "";
     const maxPages = 50;
@@ -453,7 +458,7 @@ function readRecoveryAttemptedShas(repo, tag, sinceIso) {
     for (let page = 1; page <= maxPages; page += 1) {
       const batch = ghJson([
         "api",
-        `repos/${repo}/issues/${exact.number}/comments?per_page=100&page=${page}${sinceParam}`,
+        `repos/${repo}/issues/${issueNumber}/comments?per_page=100&page=${page}${sinceParam}`,
         "-q",
         "[.[] | {author: .user.login, body: .body}]",
       ]);
