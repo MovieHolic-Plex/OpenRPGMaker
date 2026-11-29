@@ -108,24 +108,25 @@ describe("assistant appearance portrait path", () => {
 
   it("collects identity refs first and optional style exemplars after", async () => {
     const project = createBlankProject();
+    project.assets.uploaded["manual-charset"] = {
+      id: "manual-charset", kind: "charset", name: "Sheet", dataUrl: "data:image/png;base64,c2hlZXQ=", meta: {},
+    };
+    project.assets.uploaded["manual-face"] = {
+      id: "manual-face", kind: "faceset", name: "Face", dataUrl: "data:image/png;base64,ZmFjZQ==", meta: {},
+    };
     const record: CharacterAppearanceRecord = {
       id: "appearance",
       name: "Mira",
       description: "Green coat",
-      charset: { resourceId: "chip", characterIndex: 0 },
-      face: { resourceId: "face" },
+      charset: { resourceId: "manual-charset", characterIndex: 0 },
+      face: { resourceId: "manual-face" },
     };
-    const reader: AppearanceReferenceReader = async (url) => {
-      const tag = url.includes("face") ? "face" : url.includes("style") ? "style" : "chip";
-      return `data:image/png;base64,${Buffer.from(tag).toString("base64")}`;
-    };
-    // Without exemplars: identity only
+    const reader: AppearanceReferenceReader = async (url) => url.startsWith("data:image/")
+      ? url
+      : `data:image/png;base64,${Buffer.from("other").toString("base64")}`;
     const identity = await collectAppearanceReferences(project, record, new AbortController().signal, reader);
     expect(identity.identityCount).toBe(2);
     expect(identity.styleCount).toBe(0);
-    expect(identity.images.map((image) => image.data)).toEqual([
-      Buffer.from("chip").toString("base64"),
-      Buffer.from("face").toString("base64"),
-    ]);
+    expect(identity.images.map((image) => image.data)).toEqual(["c2hlZXQ=", "ZmFjZQ=="]);
   });
 });

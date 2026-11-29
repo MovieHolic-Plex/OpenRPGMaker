@@ -127,6 +127,9 @@ export function collectAppearanceStyleExemplarIds(
   const found: string[] = [];
   const consider = (id: string | undefined) => {
     if (!id || skip.has(id) || found.includes(id)) return;
+    // 씨앗에 깔린 기본 RTP/generated-face 배우 얼굴은 스타일 표본으로 쓰지 않는다.
+    // (테스트·헤드리스에서 번들 이미지를 읽어 멈추고, 생성 인물 정체성을 다른 기본 배우에 끌어가기도 한다.)
+    if (BUNDLED_PIXEL_ID.test(id)) return;
     found.push(id);
   };
   for (const other of project.database.characterAppearances ?? []) {

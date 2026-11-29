@@ -55,7 +55,7 @@ export function buildAppearanceImagePrompt(
   const styleLines = options.style === "painted"
     ? [
         "Match the medium of this project's existing painted or smooth anime/watercolor portraits: refined linework or soft painted shading, consistent with those references. Do not render chunky retro pixel art.",
-        "If the style references use a transparent background, keep a fully transparent background with no matte, checkerboard or halo. Otherwise use a simple, unobtrusive backdrop consistent with those portraits. Do not force a flat #D9D9D9 fill when the project portraits are transparent or painted on another ground.",
+        "If the style references use a transparent background, keep a fully transparent background with no matte, checkerboard or halo. Otherwise use a simple, unobtrusive backdrop consistent with those portraits. Do not force a flat mid-gray fill when the project portraits are transparent or painted on another ground.",
       ]
     : [
         "Match the medium of this project's existing pixel-art dialogue faces and walk chips: crisp 2D RPG pixel art, sharp pixels, a limited palette and no smooth cel-shaded anime rendering.",
@@ -201,7 +201,12 @@ export function createCharacterAppearanceGenerationController(deps: AppearanceGe
     target = { identity: JSON.stringify(deps.getIdentity()), record: JSON.stringify(record), appearanceId: record.id };
     publish({ ...request, status: "generating" });
     try {
-      const collected = await (deps.references ?? collectAppearanceReferences)(deps.getProject(), snapshot, current.signal, undefined, { slot: request.slot, includeStyleExemplars: true });
+      let collected: { images: readonly import("@/ai/imageReferences").ImageReference[]; identityCount: number; styleCount: number } = { images: [], identityCount: 0, styleCount: 0 };
+      try {
+        collected = await (deps.references ?? collectAppearanceReferences)(deps.getProject(), snapshot, current.signal, undefined, { slot: request.slot, includeStyleExemplars: true });
+      } catch (error) {
+        if (current.signal.aborted) throw error;
+      }
       const referenceImages = collected.images;
       if (abort !== current) return;
       if (!isCurrent()) { cancel(); return; }

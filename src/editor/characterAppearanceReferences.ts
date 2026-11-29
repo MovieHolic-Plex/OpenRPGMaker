@@ -94,11 +94,16 @@ async function readReferencePart(
   crop: CharsetFrameSource | undefined,
   signal: AbortSignal,
   readImage: AppearanceReferenceReader,
-): Promise<{ mimeType: string; data: string }> {
-  const dataUrl = await readImage(url, crop, signal);
-  const match = /^data:(image\/(?:png|jpeg|webp));base64,(.+)$/.exec(dataUrl);
-  if (!match) throw new ImageGenerationError("참조 그림 데이터가 올바르지 않습니다.");
-  return { mimeType: match[1], data: match[2] };
+): Promise<{ mimeType: string; data: string } | undefined> {
+  try {
+    const dataUrl = await readImage(url, crop, signal);
+    const match = /^data:(image\/(?:png|jpeg|webp));base64,(.+)$/.exec(dataUrl);
+    if (!match) return undefined;
+    return { mimeType: match[1], data: match[2] };
+  } catch {
+    if (signal.aborted) throw signal.reason instanceof Error ? signal.reason : new Error("aborted");
+    return undefined;
+  }
 }
 
 export async function collectAppearanceReferences(
@@ -131,8 +136,8 @@ export async function collectAppearanceReferences(
       if (url) style.push({ url });
     }
   }
-  const identityParts = await Promise.all(identity.map(({ url, crop }) => readReferencePart(url, crop, signal, readImage)));
-  const styleParts = await Promise.all(style.map(({ url, crop }) => readReferencePart(url, crop, signal, readImage)));
+  const identityParts = (await Promise.all(identity.map(({ url, crop }) => readReferencePart(url, crop, signal, readImage)))).filter((part): part is { mimeType: string; data: string } => part !== undefined);
+  const styleParts = (await Promise.all(style.map(({ url, crop }) => readReferencePart(url, crop, signal, readImage)))).filter((part): part is { mimeType: string; data: string } => part !== undefined);
   return {
     images: parseImageReferences([...identityParts, ...styleParts]),
     identityCount: identityParts.length,
