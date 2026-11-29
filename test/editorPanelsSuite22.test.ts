@@ -575,6 +575,7 @@ describe("editorCanvasToolbarBasicZoom", () => {
       expect(ids(fake)).toEqual([
         "tool-paint",
         "tool-select",
+        "tool-wfc",
         "canvas-tool-pill-divider",
         "canvas-tool-undo",
         "editor-zoom-group",
@@ -606,6 +607,17 @@ describe("editorCanvasToolbarBasicZoom", () => {
       }
       (fake.querySelector('[data-testid="editor-zoom-4"]') as FakeElement).click();
       expect(editorState.get().zoom).toBe(4);
+    });
+
+    it("keeps WFC theme buttons off the pill", () => {
+      editorState.set({ tool: "wfc" });
+      const fake = render();
+      expect(fake.classList.contains("is-wfc")).toBe(true);
+      expect(fake.querySelector('[data-testid="tool-wfc"]')).toBeTruthy();
+      expect(fake.querySelector('[data-testid="wfc-theme-forest"]')).toBeNull();
+      expect(fake.querySelector('[data-testid="wfc-reroll"]')).toBeNull();
+      editorState.set({ tool: "paint" });
+      expect(render().classList.contains("is-wfc")).toBe(false);
     });
 
     it("drives the shared tool state and reflects it as the pressed button", () => {

@@ -3,6 +3,12 @@
    컨테이너는 여전히 .canvas-toolbar 라 위치(가운데·top 16px)는 from-shell-figma-editor-11-canvas-toolbar-uxc.css 가 맡는다.
    이 파일은 map/index.css 끝에 들어가 옛 막대 규칙(.canvas-toolbar 배경 유리·그림자·gap, 같은 특이도)보다 뒤에서 이긴다.
    AI 스튜디오 머리띠가 입양하면 .ai-studio-monitor-chrome .canvas-toolbar(특이도가 더 높다)가 납작한 모양으로 덮는다. */
+.canvas-tool-pill.is-wfc {
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: min(640px, calc(100vw - 32px));
+}
+
 .canvas-tool-pill {
   align-items: center;
   backdrop-filter: none;
@@ -166,6 +172,44 @@ body.has-assistant-open .canvas-tool-pill .small-task-trigger {
 
 /* 폰 폭(버튼 줄이기 2회차): 「조수에게 맡기기」 는 걷는다 — 영역을 잡으면 그 자리에 지시 막대가 뜨고, 상단 「조수」 가 같은 조수를 연다.
    좁은 캔버스에서 알약 폭도 그만큼 줄어 왼쪽 열 옆에 들어간다(left-column.css 의 오른쪽 붙이기와 함께). */
+.wfc-region-prompt {
+  background: var(--bg-overlay);
+  border-radius: 10px;
+  box-shadow: var(--shadow-pop);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 240px;
+  padding: 8px;
+  position: fixed;
+  z-index: 30;
+}
+
+.wfc-region-prompt[hidden] {
+  display: none;
+}
+
+.wfc-region-prompt-input {
+  background: var(--bg-inset);
+  border: 0;
+  border-radius: 8px;
+  color: var(--text-1);
+  font: 400 13px/1 var(--font-ui);
+  height: 28px;
+  padding: 0 8px;
+  width: 100%;
+}
+
+.wfc-region-prompt-input:focus {
+  outline: 2px solid var(--text-1);
+  outline-offset: 1px;
+}
+
+.wfc-region-prompt-row {
+  display: flex;
+  gap: 4px;
+}
+
 @media (max-width: 600px) {
   .canvas-tool-pill .small-task-trigger {
     display: none;

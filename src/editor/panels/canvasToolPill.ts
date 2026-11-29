@@ -19,7 +19,7 @@ import { runUndoWithFeedback } from "@/editor/hotkeys";
 import { getMapEditHistoryState, MAP_EDIT_HISTORY_EVENT, pendingHistoryLabels } from "@/editor/mapEditHistory";
 import { isLocationDrawMode } from "@/editor/locationDrawMode";
 import { layerUiLabel, toolLabel } from "@/editor/uiCopy";
-import { selectTileTool, isTileToolbarItemActive } from "@/editor/panels/tileToolbarActions";
+import { selectTileTool, selectWfcTool, isTileToolbarItemActive } from "@/editor/panels/tileToolbarActions";
 import { installDelayedTooltips } from "@/editor/delayedTooltipRollout";
 import { runWhenPointerReleased } from "@/editor/pointerStrokeGate";
 import { canvasSmallTask } from "@/editor/smallTask/capsule";
@@ -33,6 +33,8 @@ const PILL_ICONS = {
   select: "",
   fill: "M3 7l5-5 5 5-5 5z M13.5 10.5c0 1-.7 2-1.5 2s-1.5-1-1.5-2 1.5-2.5 1.5-2.5 1.5 1.5 1.5 2.5z",
   undo: "M4 6.5h6a3.5 3.5 0 010 7H7 M6.5 3.5L3.5 6.5l3 3",
+  wfc: "M2.5 2.5h4.5v4.5H2.5z M9 2.5h4.5v4.5H9z M2.5 9h4.5v4.5H2.5z M9 9h4.5v4.5H9z",
+  reroll: "M13 4.5A5.2 5.2 0 103.2 8 M13 2.5v2.6h-2.6",
 } as const;
 
 function pillIcon(name: keyof typeof PILL_ICONS): SVGSVGElement {
@@ -58,7 +60,7 @@ function pillIcon(name: keyof typeof PILL_ICONS): SVGSVGElement {
 }
 
 type PillTool = {
-  readonly id: "paint" | "select";
+  readonly id: "paint" | "select" | "wfc";
   readonly label: string;
   readonly hotkey?: string;
   /** 지형·이벤트 레이어에서도 보이는가 — 영역 선택만 그렇다. */
@@ -75,6 +77,7 @@ export const REGION_SELECT_LABEL = "영역 선택";
 const PILL_TOOLS: readonly PillTool[] = [
   { id: "paint", label: toolLabel("paint"), hotkey: "B", active: (s) => isTileToolbarItemActive("pen", s.tool, s.paintShape), select: () => selectTileTool("pen") },
   { id: "select", label: REGION_SELECT_LABEL, hotkey: "V", anyLayer: true, text: "영역", active: (s) => !isLocationDrawMode() && s.tool === "select", select: () => selectTileTool("select") },
+  { id: "wfc", label: "WFC", text: "WFC", active: (s) => s.tool === "wfc", select: () => selectWfcTool() },
 ];
 // 「채우기」 는 알약에서 뺐다(버튼 줄이기 2회차) — 팔레트 「붓 설정」 의 채우기(palette-tool-fill)·G 키·⌘K 「도구: 채우기」 가 같은 도구를 고른다.
 
@@ -109,6 +112,7 @@ function pillKey(state: EditorState): string {
     state.tool,
     state.paintShape,
     state.layer,
+    state.wfcBusy ? 1 : 0,
     isLocationDrawMode() ? 1 : 0,
     history.canUndo ? 1 : 0,
     pendingHistoryLabels().undo ?? "",
@@ -141,6 +145,7 @@ export function renderCanvasToolPill(container: HTMLElement): void {
   const zoomMenuWasOpen = container.querySelector(".canvas-tool-pill-zoom.is-menu-open") !== null;
   clearChildren(container);
   container.classList.add("canvas-tool-pill");
+  container.classList.toggle("is-wfc", state.tool === "wfc");
   container.setAttribute("role", "toolbar");
   container.setAttribute("aria-label", "캔버스 도구");
 
@@ -165,7 +170,6 @@ export function renderCanvasToolPill(container: HTMLElement): void {
     }
     container.append(el("span", { class: "canvas-tool-pill-divider", attrs: { "aria-hidden": "true" } }));
   }
-
   const canUndo = getMapEditHistoryState().canUndo;
   const pending = pendingHistoryLabels().undo;
   const undoName = canUndo && pending ? `되돌리기: ${pending}` : "되돌리기";

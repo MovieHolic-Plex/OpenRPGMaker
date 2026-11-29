@@ -25,6 +25,7 @@ import { AUTHORING_HARNESS_TOOLS } from '../../harnesses/_core/authoringRegistry
 import { INTERIOR_PLACEMENT_TOOLS } from "./interiorPlacementTools";
 import { KIT_AREA_TOOLS } from "./kitAreaTools";
 import { TILESET_REFERENCE_TOOLS, withTilesetReferencePurpose } from "./tilesetReferenceTools";
+import { FILL_REGION_WFC_TOOL } from "./wfcFillTool";
 // editor/tools/toolRegistry.ts
 // 모든 툴(읽기+쓰기)의 단일 레지스트리. 툴 추가 = 각 *Tools.ts 배열에 한 줄 추가로 끝난다.
 // toOpenAiTools()로 OpenAI function calling `tools` 배열을 자동 파생한다.
@@ -311,6 +312,7 @@ export const TOOL_REGISTRY: readonly ToolDefinition[] = withoutClosedLifeTools(t
   ...BESTIARY_TOOLS,
   ...SCENE_SETTING_TOOLS,
   ...withDomain(CONSTRUCTION_TOOLS_V3, "tile"),
+  ...withDomain([FILL_REGION_WFC_TOOL], "tile"),
   ...withDomain(HOUSE_VISION_TOOLS, "tile"),
   ...TIMED_ESCAPE_TOOLS,
   // 손 도트 실내 v5 — 실내를 까는 유일한 조수 경로(2026-09-29). 옛 EasyRPG·Tibo 실내 방 세션·던전 방 파이프라인·팩 마을·

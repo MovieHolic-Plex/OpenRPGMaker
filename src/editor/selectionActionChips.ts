@@ -82,6 +82,7 @@ export function shouldShowSelectionActionChips(state: {
   readonly mapId: string | null;
 }): boolean {
   if (state.pastePreview) return false;
+  if (editorState.get().tool === "wfc") return false;
   if (!state.selection || !state.mapId) return false;
   return state.selection.mapId === state.mapId;
 }

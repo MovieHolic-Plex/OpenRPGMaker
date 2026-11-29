@@ -106,7 +106,7 @@ export class DragOperationHandler {
     const point = this.deps.pointerToTile(ptr);
     if (!isInsideMapPoint(point, map)) return false;
     const state = editorState.get();
-    if (state.tool === "select") {
+    if (state.tool === "select" || state.tool === "wfc") {
       this.dragOperation = { kind: "select", mapId, start: point };
       selectTileRegion(mapId, { mapId, x: point.x, y: point.y, width: 1, height: 1 });
       return true;
@@ -192,7 +192,7 @@ export class DragOperationHandler {
     const point = this.deps.pointerToTile(ptr);
     if (operation.kind === "select") {
       this.updateSelectionDrag(operation, point);
-      requestAiSelectionContext(editorState.get().selection);
+      if (editorState.get().tool !== "wfc") requestAiSelectionContext(editorState.get().selection);
     } else if (operation.kind === "eventMove") {
       this.commitEventMoveDrag(operation, point);
     } else {

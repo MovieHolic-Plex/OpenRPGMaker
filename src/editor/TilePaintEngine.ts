@@ -146,6 +146,7 @@ export class TilePaintEngine {
     this.deps.updatePointerStatus(ptr);
 
     const tool = editorState.get().tool;
+    if (tool === "wfc") return;
     const layer = editorState.get().layer;
     if (!canEditMap(mid) && toolCanMutateMap(tool)) {
       this.deps.setPaintState({ isPainting: false, lastPaintKey: "" });
