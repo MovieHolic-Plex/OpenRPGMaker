@@ -63,3 +63,14 @@
   flex: 1 1 auto;
   padding: 2px 2px 12px;
 }
+
+/* 칩셋 머리가 없는 쉬운 팔레트에서 「타일 · 고급」을 담는 머리 줄 */
+.upper-tile-mode-head {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 2px 8px;
+  color: var(--text-2);
+  font: 600 12px/1.2 var(--font-ui);
+}
