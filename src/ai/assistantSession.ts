@@ -5433,9 +5433,14 @@ export class AssistantSession {
             }
           } else if (name === WALK_CHIP_TOOL) {
             // 외형 만들기·잇기는 보통 쓰기 도구로, 걷기 칩 생성은 공방 작업 줄(호스트 char-gen)로 — 다 되면 줄이 외형 칩을 바꾼다.
+            // 시작이 실패하면 외형 연결을 되돌려 임시 칩에 새 얼굴만 덮어쓰는 어긋남을 막는다.
+            const beforeWalkChipLink = this.ctx.project;
             const linked = runTool(this.ctx, name, args, { dryRun: false });
             const { startWalkChipFromAssistant } = await operation.wait(import("@/editor/walkChipGeneration"));
             toolResult = await operation.wait(startWalkChipFromAssistant(linked));
+            if ((toolResult.data as { status?: unknown } | undefined)?.status === "failed") {
+              this.ctx.project = beforeWalkChipLink;
+            }
           } else if (name === APPEARANCE_GENERATION_TOOL) {
             const { startAppearanceGenerationFromAssistant } = await operation.wait(import("@/editor/characterAppearanceGeneration"));
             const handoff = await operation.wait(startAppearanceGenerationFromAssistant(this.ctx.project, args, this.appearanceProjectIdentity, signal));

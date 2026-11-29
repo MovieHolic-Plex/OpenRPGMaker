@@ -389,9 +389,12 @@ const STYLE_PALETTES: Readonly<Record<string, Readonly<Record<Exclude<InteriorSt
   wizarding_world: {
     B: {
       floors: {
-        "wz-v2-in-floor-limestone": "wz-v2-in-floor-oak",
-        "wz-v2-in-floor-oak": "wz-v2-in-floor-carpet-crimson",
-        "wz-v2-in-floor-carpet-crimson": "wz-v2-in-floor-oak",
+        "wz-v3-in-floor-flagstone": "wz-v3-in-floor-oak-wide",
+        "wz-v3-in-floor-oak-wide": "wz-v3-in-floor-carpet-burgundy",
+        "wz-v3-in-floor-carpet-burgundy": "wz-v3-in-floor-oak-wide",
+        "wz-v2-in-floor-limestone": "wz-v3-in-floor-oak-wide",
+        "wz-v2-in-floor-oak": "wz-v3-in-floor-carpet-burgundy",
+        "wz-v2-in-floor-carpet-crimson": "wz-v3-in-floor-oak-wide",
       },
       walls: {
         "wz-v2-in-wall-castle-arch": "wz-v2-in-wall-portrait",
@@ -400,8 +403,10 @@ const STYLE_PALETTES: Readonly<Record<string, Readonly<Record<Exclude<InteriorSt
     },
     C: {
       floors: {
-        "wz-v2-in-floor-limestone": "wz-v2-in-floor-carpet-crimson",
-        "wz-v2-in-floor-oak": "wz-v2-in-floor-limestone",
+        "wz-v3-in-floor-flagstone": "wz-v3-in-floor-carpet-burgundy",
+        "wz-v3-in-floor-oak-wide": "wz-v3-in-floor-flagstone",
+        "wz-v2-in-floor-limestone": "wz-v3-in-floor-carpet-burgundy",
+        "wz-v2-in-floor-oak": "wz-v3-in-floor-flagstone",
       },
       walls: {
         "wz-v2-in-wall-portrait": "wz-v2-in-wall-castle-arch",
@@ -409,8 +414,10 @@ const STYLE_PALETTES: Readonly<Record<string, Readonly<Record<Exclude<InteriorSt
     },
     D: {
       floors: {
-        "wz-v2-in-floor-carpet-crimson": "wz-v2-in-floor-limestone",
-        "wz-v2-in-floor-oak": "wz-v2-in-floor-carpet-crimson",
+        "wz-v3-in-floor-carpet-burgundy": "wz-v3-in-floor-walnut-herringbone",
+        "wz-v3-in-floor-oak-wide": "wz-v3-in-floor-walnut-herringbone",
+        "wz-v2-in-floor-carpet-crimson": "wz-v3-in-floor-flagstone",
+        "wz-v2-in-floor-oak": "wz-v3-in-floor-carpet-burgundy",
       },
       walls: {
         "wz-v2-in-wall-castle-arch": "wz-v2-in-wall-portrait",

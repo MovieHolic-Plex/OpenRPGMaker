@@ -6,6 +6,7 @@
 // 것은 `deps` 의 나머지다. 그래서 "한 턴이 패널의 무엇을 흔드는가"가 인터페이스로 다 드러난다.
 // 되돌리기 주의: 아래 이벤트 분기 순서와 정산(settleBlueprintForTurnEnd) 호출 지점은 실측
 // 결함의 회귀 지점이다(주석 참조) — 순서를 바꾸지 말 것.
+import { claimComposer, type ComposerClaim } from "./aiComposerLock";
 import { turnErrorNotice } from "@/ai/aiGateNotice";
 import { RunOperation } from "@/ai/runOperation";
 import type { ComposerMode } from "@/ai/composerMode";
@@ -130,7 +131,7 @@ export interface AiTurnRunner {
     runOpts?: { readonly autonomous?: boolean; readonly composerMode?: ComposerMode; readonly onSettled?: (error?: string) => void; readonly deferApply?: boolean },
   ) => Promise<void>;
   /** LLM 오류 버블 + [설정 열기]/[재시도] 행. */
-  readonly appendErrorWithRetry: (message: string, session: AssistantSession, requestText: string, runOpts?: { readonly autonomous?: boolean; readonly composerMode?: ComposerMode }, detail?: string) => void;
+  readonly appendErrorWithRetry: (message: string, session: AssistantSession, requestText: string, runOpts?: { readonly autonomous?: boolean; readonly composerMode?: ComposerMode }, detail?: string, recap?: string) => void;
 }
 
 export function createAiTurnRunner(deps: AiTurnRunnerDeps): AiTurnRunner {
@@ -170,7 +171,9 @@ export function createAiTurnRunner(deps: AiTurnRunnerDeps): AiTurnRunner {
       toast("진행 중인 응답이 끝난 뒤 다시 시도하세요", "info");
       return;
     }
-    deps.surface.turnBusy = true;
+    // 잠금은 이 청구의 것이다. 더 새 턴이 같은 표면을 잡으면 release 는 그 잠금을 지우지 않는다.
+    const composerClaim: ComposerClaim = claimComposer(deps.surface);
+    try {
     deps.beginWorkPlanTurn({
       autonomous: runOpts?.autonomous === true,
       carriedPlan: session.getWorkPlan(),
@@ -180,6 +183,8 @@ export function createAiTurnRunner(deps: AiTurnRunnerDeps): AiTurnRunner {
     const auditHistoryAtTurnStart = [...deps.surface.controller.auditHistory];
     // 이 턴의 활동 로그 식별자. 시작·종료가 같은 id 로 upsert 되므로 행이 늘지 않는다.
     const turnLogId = randomUuid();
+    // 이번 턴의 실행 요약. 오류 카드는 이 값만 싣는다(앞 턴 요약을 DOM 에서 집어오지 않는다).
+    let turnRecap = "";
     // 턴 구간에 눌린 프론트 액션만 이 턴 행에 싣기 위한 표식(src/ai/uiEventLog.ts).
     const uiEventMarkerAtTurnStart = aiUiEventMarker();
     // 세션 audit 은 턴을 넘어 누적된다 — 이 지점부터가 «이번 턴» 이다. 세션 전체를 넣고 뒤에서
@@ -224,7 +229,6 @@ export function createAiTurnRunner(deps: AiTurnRunnerDeps): AiTurnRunner {
     deps.surface.beginTurnProgress();
     deps.surface.refreshAbortButton();
     deps.refreshContextMeter(); // 진행 중에는 압축 버튼이 잠긴다(busy) — 그 상태를 즉시 반영한다.
-    deps.surface.sendButton.disabled = true;
     const activeSpecAtTurnStart = session.getActiveSpec();
     // 지난 턴의 "이번 턴에 올린 칸" 기록을 끊는다 — 아래 두 곳의 `!ownsTurn(true)` 반환은 정산을
     // 지나지 않으므로(소유권을 잃은 턴) 그 기록이 이번 턴 정산까지 살아남아 손대지도 않은 칸을
@@ -476,6 +480,7 @@ export function createAiTurnRunner(deps: AiTurnRunnerDeps): AiTurnRunner {
       } else if (event.type === "run_recap") {
         const line = formatRunRecapPlayerLine(event.recap);
         deps.surface.setStatus(line);
+        turnRecap = line;
         const body = deps.surface.appendBubble("system", line);
         body.classList.add("ai-run-recap");
         body.dataset.testid = "ai-run-recap";
@@ -561,17 +566,21 @@ export function createAiTurnRunner(deps: AiTurnRunnerDeps): AiTurnRunner {
         });
         // Backend authority can be replaced without another runner taking this slot.
         // Release only A's chrome/slot; never retire or publish through B's session.
-        if (!ownsRunnerSlot()) return;
+        if (!ownsRunnerSlot()) {
+          // 교체된 턴이 없으면(컨트롤러만 비었으면) 이 청구가 아직 주인이다 — 컴포저를 연다.
+          composerClaim.release();
+          return;
+        }
         retireOwnedPresentation();
-        if (!ownsRunnerSlot()) return;
+        if (!ownsRunnerSlot()) { composerClaim.release(); return; }
         deps.surface.endTurnProgress();
-        if (!ownsRunnerSlot()) return;
+        if (!ownsRunnerSlot()) { composerClaim.release(); return; }
         deps.settleWorkPlanTurn();
-        if (!ownsRunnerSlot()) return;
+        if (!ownsRunnerSlot()) { composerClaim.release(); return; }
         retireActiveTurn = undefined;
         deps.applyingProposal = false;
         deps.surface.activeAbortController = null;
-        deps.surface.turnBusy = false;
+        composerClaim.release();
         deps.surface.refreshAbortButton();
         deps.refreshContextMeter();
         deps.surface.drainPendingSends();
@@ -589,7 +598,7 @@ export function createAiTurnRunner(deps: AiTurnRunnerDeps): AiTurnRunner {
       retireActiveTurn = undefined;
       deps.applyingProposal = false;
       if (deps.surface.activeAbortController === abortController) deps.surface.activeAbortController = null;
-      deps.surface.turnBusy = false;
+      composerClaim.release();
       deps.surface.refreshAbortButton();
       // 턴이 끝나면 맥락/사용량이 움직였다 — 게이지는 여기서만 갱신하면 항상 최신이다.
       deps.refreshContextMeter();
@@ -758,7 +767,7 @@ export function createAiTurnRunner(deps: AiTurnRunnerDeps): AiTurnRunner {
         settleBlueprintForTurnEnd(null);
         deps.surface.appendBubble("system", result.error ?? "결정적 검사(lint error 0)를 통과하지 못해 초안을 적용하지 않았습니다.");
         deps.surface.setStatus("검사 미통과");
-        if (result.error) appendErrorWithRetry(result.error, session, requestText, runOpts, result.errorDetail);
+        if (result.error) appendErrorWithRetry(result.error, session, requestText, runOpts, result.errorDetail, turnRecap);
         return;
       }
       // Count applied milestones for accounting; only proposedCalls may be replayed.
@@ -856,7 +865,7 @@ export function createAiTurnRunner(deps: AiTurnRunnerDeps): AiTurnRunner {
         // 마킹어 재렌더(위 streamedBubbles.forEach) 뒤에서 붙여야 쓸려나가지 않는다.
         decorateAssistantMentions(assistantBubble, result.assistantText, store.getCurrent());
       }
-      if (result.error) appendErrorWithRetry(result.error, session, requestText, runOpts, result.errorDetail);
+      if (result.error) appendErrorWithRetry(result.error, session, requestText, runOpts, result.errorDetail, turnRecap);
     } catch (cause) {
       if (!ownsTurn(true)) return;
       if (abortController.signal.aborted) {
@@ -873,23 +882,14 @@ export function createAiTurnRunner(deps: AiTurnRunnerDeps): AiTurnRunner {
       // throw 로 끝난 턴은 적용 경로에 닿지 못했다 — 초안과 함께 진행 표시도 되돌린다.
       settleBlueprintForTurnEnd(null);
       deps.surface.setStatus("오류");
-      const errorBubble = deps.surface.appendBubble("system", `오류: ${turnCatchError}`);
+      const errorBubble = deps.surface.appendBubble("system", "");
       mountAssistantErrorDetail(errorBubble, {
         message: turnCatchError,
         request: requestText,
+        recap: turnRecap,
         thrown: formatThrownDiagnostic(cause, { request: requestText, stoppedReason: "error" }),
+        onOpenSettings: () => deps.openAiSettings("first"),
       });
-      // Any transport throw mounts settings opener — covers connection refused / 401 / network throw
-      {
-        const settingsBtn = el("button", {
-          class: "ai-assistant-action ai-error-open-settings",
-          text: "설정 열기",
-          attrs: { type: "button", title: "어시스턴트 설정을 엽니다" },
-          dataset: { testid: "ai-error-open-settings" },
-          on: { click: () => deps.openAiSettings("first") },
-        });
-        errorBubble.append(el("div", { class: "ai-retry-row", children: [settingsBtn] }));
-      }
     } finally {
       if (ownsTurn(true) && !abortController.signal.aborted) {
         try { await operation.wait(session.settleCheckpoint()); }
@@ -901,6 +901,7 @@ export function createAiTurnRunner(deps: AiTurnRunnerDeps): AiTurnRunner {
             mountAssistantErrorDetail(bubble, {
               message,
               request: requestText,
+              recap: turnRecap,
               thrown: formatThrownDiagnostic(cause, { request: requestText, stoppedReason: "error" }),
             });
           }
@@ -908,41 +909,28 @@ export function createAiTurnRunner(deps: AiTurnRunnerDeps): AiTurnRunner {
       }
       finishTurn();
     }
+    } finally {
+      composerClaim.release();
+    }
   };
 
 
   // LLM 오류 버블 + 수동 [재시도] 버튼(도그푸딩 결함 ⑥). 오류 메시지에는 llmClient가
   // 만든 원인(네트워크/429/5xx/인증 등)이 그대로 담긴다. 자동 재시도 1회(지수 백오프)는
   // llmClient.chatCompletion이 이미 수행했고, 여기의 버튼은 그 이후의 수동 재개다.
-  const appendErrorWithRetry: AiTurnRunner["appendErrorWithRetry"] = (message, session, requestText, runOpts, detail): void => {
-    const bubble = deps.surface.appendBubble("system", `오류: ${message}`);
-    mountAssistantErrorDetail(bubble, { message, request: requestText, ...(detail ? { thrown: detail } : {}) });
-    const actions: HTMLElement[] = [];
-    // Any transport failure mounts settings opener — do not threshold on message content.
-    {
-      const chatGptMode = loadAiConfig().authMode === "chatgpt";
-      const settingsAction = el("button", {
-        class: "ai-assistant-action ai-error-open-settings",
-        text: "설정 열기",
-        attrs: { type: "button", title: chatGptMode ? "ChatGPT 연결 설정을 엽니다" : "어시스턴트 설정을 열고 API 키 입력으로 이동합니다" },
-        dataset: { testid: "ai-error-open-settings" },
-        on: { click: () => deps.openAiSettings(chatGptMode ? "first" : "apiKey") },
-      });
-      actions.push(settingsAction);
-    }
-    if (!session.canRetryLastTurn()) {
-      if (actions.length > 0) bubble.append(el("div", { class: "ai-retry-row", children: actions }));
-      followConversationLog(deps.surface.log);
-      return;
-    }
-    const retry = el("button", {
-      class: "ai-assistant-action ai-retry-turn",
-      text: "재시도 — 같은 문맥에서 1회 재시도",
-      attrs: { type: "button", title: "끊긴 턴을 같은 문맥에서 다시 시도합니다 (429/5xx는 자동 재시도 1회 후 수동 재시도로 이어짐)" },
-      dataset: { testid: "ai-retry-turn" },
-      on: {
-        click: () => {
-          retry.disabled = true;
+  const appendErrorWithRetry: AiTurnRunner["appendErrorWithRetry"] = (message, session, requestText, runOpts, detail, recap): void => {
+    const bubble = deps.surface.appendBubble("system", "");
+    const chatGptMode = loadAiConfig().authMode === "chatgpt";
+    mountAssistantErrorDetail(bubble, {
+      message,
+      request: requestText,
+      ...(recap ? { recap } : {}),
+      ...(detail ? { thrown: detail } : {}),
+      onOpenSettings: () => deps.openAiSettings(chatGptMode ? "first" : "apiKey"),
+      ...(session.canRetryLastTurn() ? {
+        onRetry: () => {
+          const retry = bubble.querySelector<HTMLButtonElement>("[data-testid='ai-retry-turn']");
+          if (retry) retry.disabled = true;
           // 무엇을 재시도했는지(원 오류)와 어느 지시였는지를 함께 남긴다 — 같은 오류의 반복
           // 재시도는 이 행들이 없으면 서로 구분되지 않는다.
           recordAiUiEvent({
@@ -953,10 +941,8 @@ export function createAiTurnRunner(deps: AiTurnRunnerDeps): AiTurnRunner {
           });
           void executeTurn(session, requestText, (onEvent, signal) => session.retryLastTurn(onEvent, signal), runOpts);
         },
-      },
-    }) as HTMLButtonElement;
-    actions.unshift(retry);
-    bubble.append(el("div", { class: "ai-retry-row", children: actions }));
+      } : {}),
+    });
     // 오류·복구 버튼이 로그 하단 잘림으로 반쯤 가려지던 결함(적대 평가 P1) — 끝까지 스크롤.
     followConversationLog(deps.surface.log);
   };

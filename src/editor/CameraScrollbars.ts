@@ -7,13 +7,22 @@ type Area = { readonly canvas: CanvasRect; readonly unoccluded: CanvasRect; read
 /** Track thickness in CSS pixels — the `--space-4` tracks in 05-canvas-statusbar.css. */
 const TRACK_PX = 16;
 
-/** Native scroll chrome is a projection of the camera, never another viewport store. */
+/**
+ * Native scroll chrome is a projection of the camera, never another viewport store.
+ * The tracks are mounted on `.editor-layout`, outside `.canvas-area`.
+ * A 16px `overflow-x: scroll` track inside that overflow-hidden column makes Chromium
+ * leave the top 16 canvas pixels black for as long as the track stays there.
+ */
 export class CameraScrollbars {
   private readonly axes;
+  private readonly mount;
+  private readonly anchor;
   private zoom = 1;
   private projection = "";
 
   constructor(host: HTMLElement, panBy: (x: number, y: number) => void) {
+    this.anchor = host;
+    this.mount = host.closest<HTMLElement>(".editor-layout") ?? host.ownerDocument.body ?? host;
     this.axes = (["x", "y"] as const).map(axis => {
       const spacer = el("div", { attrs: { "aria-hidden": "true" } });
       const node = el("div", {
@@ -29,9 +38,15 @@ export class CameraScrollbars {
         entry.position = position;
         if (delta !== 0) panBy(axis === "x" ? delta : 0, axis === "y" ? delta : 0);
       });
-      host.append(node);
+      this.mount.append(node);
       return entry;
     });
+  }
+
+  /** Viewport box of the canvas host. Tracks are position:fixed, so the mount's offset does not matter. */
+  private trackBox(): { x: number; y: number; width: number; height: number } {
+    const box = this.anchor.getBoundingClientRect();
+    return { x: box.left, y: box.top, width: box.width, height: box.height };
   }
 
   sync(area: Area, mapWidth: number, mapHeight: number, mapId?: string): void {
@@ -64,18 +79,22 @@ export class CameraScrollbars {
       // The track belongs to the canvas edge, never the unobstructed edge. Measuring
       // it against the assistant teleported the vertical bar into mid-canvas the
       // moment the deck opened, and resized the horizontal one under the pointer.
-      const track = (horizontal ? canvas.width : canvas.height) - TRACK_PX;
+      const track = horizontal ? canvas.width - TRACK_PX : canvas.height;
       const layoutKey = `${span}|${track}|${mapSpan}|${zoom}`;
       const nativePosition = horizontal ? entry.node.scrollLeft : entry.node.scrollTop;
       // A native scroll notification may arrive after the next engine frame.
       // Never overwrite that input with the camera's previous position.
       if (entry.layoutKey === layoutKey && nativePosition !== entry.position) continue;
       entry.layoutKey = layoutKey;
+      const box = this.trackBox();
       Object.assign(entry.node.style, {
-        left: horizontal ? "0px" : `${canvas.width - TRACK_PX}px`,
-        top: horizontal ? `${canvas.height - TRACK_PX}px` : "0px",
-        width: horizontal ? `${track}px` : `${TRACK_PX}px`,
-        height: horizontal ? `${TRACK_PX}px` : `${track}px`,
+        position: "fixed",
+        left: `${box.x + (horizontal ? 0 : box.width - TRACK_PX)}px`,
+        // The horizontal track sits just under the canvas. Overlapping the canvas bottom
+        // paints a black strip across the top of the WebGL buffer.
+        top: `${box.y + (horizontal ? box.height : 0)}px`,
+        width: horizontal ? `${Math.max(0, box.width - TRACK_PX)}px` : `${TRACK_PX}px`,
+        height: horizontal ? `${TRACK_PX}px` : `${Math.max(0, box.height)}px`,
       });
       // The track now spans the canvas while the thumb must still report the
       // unobstructed span, so scale every metric by track/visible. Excluding the

@@ -81,14 +81,17 @@ body:has(.database-modal-backdrop:not(.is-parked)) .right-panel {
 
 /* 而⑦듃濡?踰꾪듉(湲곕낯) */
 .ai-assistant-action {
+  appearance: none;
   background: var(--control-bg);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-s);
   color: var(--text-1);
   cursor: pointer;
+  font-family: var(--font-ui);
   font-size: 12px;
+  line-height: 1.3;
   min-height: 28px;
-  padding: 4px 9px;
+  padding: 4px 10px;
   text-align: left;
   transition: background var(--transition-fast), border-color var(--transition-fast);
 }
@@ -106,6 +109,22 @@ body:has(.database-modal-backdrop:not(.is-parked)) .right-panel {
 .ai-assistant-action:disabled {
   color: var(--text-3);
   cursor: not-allowed;
+  opacity: 0.45;
+}
+.ai-assistant-action.is-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  text-align: center;
+}
+.ai-assistant-action.is-primary:hover:not(:disabled),
+.ai-assistant-action.is-primary:focus-visible:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+.ai-assistant-action.is-primary:disabled {
+  opacity: 0.45;
 }
 
 /* ?명뭼/?띿뒪?몄쁺??*/

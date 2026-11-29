@@ -141,7 +141,7 @@ describe("shared sequence playback", () => {
     expect(host.children).toHaveLength(0);
   });
   it("advances timed scenes exactly once and cancels the previous deadline on keyboard advance", async () => {
-    start([{ ...text, durationMs: 100 }, { ...image, durationMs: 300 }, { ...text, id: "last" }]);
+    start([{ ...text, durationMs: 100 }, { ...image, durationMs: 300 }, { ...text, id: "last" }], true);
     key("Enter");
     await vi.advanceTimersByTimeAsync(100);
     expect(root().dataset.sceneId).toBe("image");
@@ -179,6 +179,19 @@ describe("shared sequence playback", () => {
     expect(onFrame).not.toHaveBeenCalled();
     expect(host.children).toHaveLength(0);
     expect(vi.getTimerCount()).toBe(0);
+  });
+  it("does not let Enter skip timed scenes of an unskippable sequence, but still advances manual pages (VQA #6)", async () => {
+    start([{ ...text, durationMs: 100 }, { ...image, durationMs: 300 }, { ...text, id: "last" }]);
+    for (let i = 0; i < 12; i += 1) key("Enter");
+    key("Escape");
+    expect(root().dataset.sceneId).toBe("text");
+    await vi.advanceTimersByTimeAsync(100);
+    expect(root().dataset.sceneId).toBe("image");
+    key("Enter");
+    expect(root().dataset.sceneId).toBe("image");
+    await vi.advanceTimersByTimeAsync(300);
+    expect(root().dataset.sceneId).toBe("last");
+    key("Enter"); expect(await playback.done).toBe("completed");
   });
   it("advances video on ended once, clears sources and rejects stale ended events", async () => {
     start([{ ...video, narrationAudioResourceId: "voice", durationMs: 200 }, image, text]);

@@ -149,6 +149,13 @@
       "count": 64
     },
     {
+      "id": "wizarding-ogv2-v3",
+      "spec": "tiledata/wizarding-ogv2-v3/spec.json",
+      "piecesDir": "tiledata/wizarding-ogv2-v3/pieces",
+      "packDir": "tiledata/wizarding-ogv2-v3/dist-pack",
+      "count": 15
+    },
+    {
       "id": "ogv2-fallen-p0",
       "spec": "tiledata/atlas-biome-interior/ogv2-fallen-p0/spec.json",
       "piecesDir": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces",

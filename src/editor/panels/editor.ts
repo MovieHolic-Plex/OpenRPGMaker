@@ -37,8 +37,6 @@ import { installEditorToolHook } from "@/editor/editorToolHook";
 import { cleanupProjectE2EBridge } from "@/editor/editorToolHook";
 import { selectEditorMap } from "@/editor/mapSelection";
 import { renderAiChatPanel, teardownAiChatPanel } from "@/editor/panels/aiChatPanel";
-import { createImageGenerationNotice } from "@/editor/panels/imageGenerationGate";
-import { openAiSettingsModal } from "@/editor/panels/aiSettingsModal";
 import { mountAgentModeDock } from "@/editor/agentMode/agentModeDock";
 import { createAiSidebarWorkspace } from "@/editor/panels/aiSidebarWorkspace";
 import { mountFloatingMinimapHud } from "@/editor/panels/floatingMinimapHud";
@@ -165,7 +163,6 @@ let disposeCanvasStatus: (() => void) | null = null;
 // 저장 모드 배너 호스트는 항상 DOM에 두고 내용만 갈아 끼운다 — 공용 데모 → 사본 전환처럼
 // 부팅 뒤에 persistence 상태가 바뀌어도 배너가 붙고 떨어진다(emit(project) 가 repaint 를 탄다).
 let persistenceBannerHost: HTMLElement | null = null;
-let imageGenerationNoticeRoot: ReturnType<typeof createImageGenerationNotice> | null = null;
 let persistenceBannerObserver: ResizeObserver | null = null;
 let authoringJourneyOpen = false;
 let authoringJourneyReferenceIssues: readonly string[] | null = null;
@@ -302,23 +299,17 @@ export function renderEditor(main: HTMLElement): void {
   const bannerHost = el("div", { class: "persistence-banner-host" });
   canvasArea.append(bannerHost);
   persistenceBannerHost = bannerHost;
-  const imageGenerationNotice = createImageGenerationNotice({ onOpenSettings: () => openAiSettingsModal() });
-  canvasArea.append(imageGenerationNotice.element);
-  imageGenerationNoticeRoot = imageGenerationNotice;
-  void imageGenerationNotice.sync();
-  // 조수 패널이 도킹해 캠버스 열이 좁아지면 배너가 두 줄로 접힌다 — 떠 있는 캠버스 도구 막대의 top 이 그 높이를 따라간다.
+  // 임시 세션 글과 「AI 설정」 단추는 캔버스 위에 두지 않는다. 그림이 필요할 때의 차단 모달과
+  // 프로젝트 메뉴 「AI 설정」이 입구다. 공용 예제·복구 배너만 이 호스트에 남고, 그 높이만큼 툴바를 내린다.
   persistenceBannerObserver?.disconnect();
   const syncCanvasChromeOffsets = (): void => {
     canvasArea.style.setProperty("--persistence-banner-height", `${Math.round(bannerHost.getBoundingClientRect().height)}px`);
-    const notice = imageGenerationNotice.element;
-    const noticeHeight = notice.hidden ? 0 : Math.round(notice.getBoundingClientRect().height);
-    canvasArea.style.setProperty("--image-generation-notice-height", `${noticeHeight}px`);
+    canvasArea.style.setProperty("--image-generation-notice-height", "0px");
   };
   persistenceBannerObserver = typeof ResizeObserver === "function"
     ? new ResizeObserver(() => syncCanvasChromeOffsets())
     : null;
   persistenceBannerObserver?.observe(bannerHost);
-  persistenceBannerObserver?.observe(imageGenerationNotice.element);
   syncCanvasChromeOffsets();
   paintPersistenceBanner();
   canvasArea.append(canvasScrollShell, mapLockBanner, canvasToolbar, authoringJourney, canvasStatus, cursorDiagnostics);
@@ -664,8 +655,6 @@ export function teardownEditor(): void {
   mapLockBannerRoot = null;
   authoringJourneyRoot = null;
   persistenceBannerHost = null;
-  imageGenerationNoticeRoot?.dispose();
-  imageGenerationNoticeRoot = null;
   persistenceBannerObserver?.disconnect();
   persistenceBannerObserver = null;
   authoringJourneyOpen = false;
@@ -699,7 +688,7 @@ function mountAssistantOverlay(): void {
 
 // 저장 스킵/로컬 저장 모드 배너: 임시 URL 모드 등에서
 // 저장이 조용히 스킵되어 세션 작업물이 통째로 증발하던 문제 — 모드를 화면에 명시한다.
-// 임시 세션 배너는 오류가 아니라 정보 — 글자만 보인다(버튼 줄이기 2회차: 저장 알림이 둘이던 것을 하나로). 내보내기는 톱바 저장 칸
+// 공용 예제·복구 배너만 캔버스 위에 남긴다. 임시 세션 글은 여기 두지 않는다 — 톱바 저장 칸
 // (「저장 안 됨 · 이 탭만」 → 저장 → 토스트 「내보내기」)과 프로젝트 메뉴 「내보내기」가 맡는다. 데스크톱 앱 저장 세션에는 이 배너가 없다.
 let persistenceBannerDismissed = false;
 
@@ -756,6 +745,8 @@ function renderPersistenceModeBanner(): HTMLElement | null {
     const saveSkipped = isSaveSkippedLocation();
     // 대표 예제(?demo=…, 출하 런처의 「플레이·열기」)는 개발 모드가 아니다 — 사용자에게는 「예제」다.
     const isDemo = flagshipDemoIdForLocation() !== null;
+    // 임시 세션 띠(「임시 세션」)는 캔버스 세로를 먹었다. 저장 단추와 프로젝트 메뉴 내보내기가 같은 말을 한다.
+    if (saveSkipped && !isDemo) return null;
     if ((saveSkipped || isDemo) && persistenceBannerDismissed) return null;
     const banner = el("div", {
       class: `persistence-mode-banner ${saveSkipped ? "is-save-skipped" : "is-local-only"}`,
@@ -1522,7 +1513,8 @@ function syncCanvasCssSize(game: { canvas?: HTMLCanvasElement | null }, w: numbe
   // 호스트는 %로 셸을 채우고, 버퍼 크기만 w×h로 맞춘다(고정 px는 다음 리사이즈를 막음).
   if (phaserHost) {
     phaserHost.style.width = "100%";
-    phaserHost.style.height = "100%";
+    // 아래 16px 는 가로 카메라 트랙이다. 100% 로 캔버스 바닥에 겹치면 윗줄 16px 가 검게 남는다.
+    phaserHost.style.height = "calc(100% - 16px)";
   }
 }
 

@@ -5,16 +5,31 @@
 // 조수 도구 upsert_combo_tech / list_combo_techs 와 같은 필드를 쓴다. 미리보기 줄은 전투 도움말 창과 같은 문장(skillHelp).
 import { skillHelp, skillHelpTagLine } from "@/battle/skillHelp";
 import { addDatabaseRecord, updateDatabaseRecord } from "@/editor/databaseActions";
+import { recordProjectSnapshot } from "@/editor/mapEditHistory";
 import { numberField, selectField, textField, toggleSwitch } from "@/editor/panels/databaseControls";
 import { retroChoreographyPicker } from "@/editor/panels/databaseSkillRetroPicker";
 import { sectionCard } from "@/editor/panels/databaseWorkspace";
+import { normalizeBattleFanfare, resolveBattleFanfare } from "@/project/battleFanfare";
 import { store } from "@/project/store";
 import { COMBO_MAX_ACTORS } from "@/project/databaseRecordModel";
 import type { Project, SkillRecord } from "@/project/types";
 import { el } from "@/util/dom";
-import { comboTint, normalizeComboStaging, type ComboStaging } from "@/project/battleStaging";
+import {
+  BATTLE_COMBO_CUT_INS,
+  BATTLE_COMBO_CUT_IN_LABELS,
+  BATTLE_COMBO_FXS,
+  BATTLE_COMBO_FX_LABELS,
+  comboTint,
+  normalizeBattleStaging,
+  normalizeComboStaging,
+  resolveBattleStaging,
+  type BattleComboCutIn,
+  type BattleComboFx,
+  type ComboStaging,
+} from "@/project/battleStaging";
 
 const NONE = "";
+let commonStagingCollapsed = true;
 
 const SCOPES: readonly { readonly id: SkillRecord["scope"]; readonly name: string }[] = [
   { id: "enemy", name: "적 1명" },
@@ -183,11 +198,50 @@ export function renderComboTechTab(host: HTMLElement, rerender: () => void): voi
     text: "연계기는 참가자 전원이 준비되고 각자 MP 몫이 있을 때 전투 명령 「연계」에 뜹니다. 쓰면 참가자 모두의 차례를 쓰고 「연계!」 띠와 도트 연출이 나옵니다. "
       + "「배워야 하는 기술」을 정하면 그 기술을 배우는 순간 결과 화면에 「새 연계기!」 카드가 뜹니다.",
   });
+  const staging = resolveBattleStaging(project.system.battleStaging);
+  const fanfare = resolveBattleFanfare(project.system.battleFanfare);
+  const commonStagingCard = sectionCard({
+    title: "공통 연계기 연출",
+    hint: "모든 연계기에 함께 적용됩니다",
+    testid: "db-combo-common-staging",
+    collapsible: true,
+    collapsed: commonStagingCollapsed,
+    children: [
+      selectField("연계기 컷인", "db-battle-staging-cutin", staging.comboCutIn, BATTLE_COMBO_CUT_INS.map((id) => ({ id, name: BATTLE_COMBO_CUT_IN_LABELS[id] })), (value) => {
+        recordProjectSnapshot("연계기 연출 편집");
+        store.update((draft) => {
+          const next = normalizeBattleStaging({ ...resolveBattleStaging(draft.system.battleStaging), comboCutIn: value as BattleComboCutIn });
+          if (next) draft.system.battleStaging = next;
+          else delete draft.system.battleStaging;
+        }, { scope: "system", label: "연계기 연출 편집" });
+      }),
+      selectField("연계기 효과", "db-battle-staging-fx", staging.comboFx, BATTLE_COMBO_FXS.map((id) => ({ id, name: BATTLE_COMBO_FX_LABELS[id] })), (value) => {
+        recordProjectSnapshot("연계기 연출 편집");
+        store.update((draft) => {
+          const next = normalizeBattleStaging({ ...resolveBattleStaging(draft.system.battleStaging), comboFx: value as BattleComboFx });
+          if (next) draft.system.battleStaging = next;
+          else delete draft.system.battleStaging;
+        }, { scope: "system", label: "연계기 연출 편집" });
+      }),
+      toggleSwitch("연계기 해금 알림", "db-battle-fanfare-combo", fanfare.comboUnlocked, (checked) => {
+        recordProjectSnapshot("연계기 연출 편집");
+        store.update((draft) => {
+          const next = normalizeBattleFanfare({ ...resolveBattleFanfare(draft.system.battleFanfare), comboUnlocked: checked });
+          if (next) draft.system.battleFanfare = next;
+          else delete draft.system.battleFanfare;
+        }, { scope: "system", label: "연계기 연출 편집" });
+      }),
+    ],
+  });
+  commonStagingCard.querySelector(".db-ws-card-toggle")?.addEventListener("click", () => {
+    commonStagingCollapsed = commonStagingCard.classList.contains("collapsed");
+  });
   host.append(el("div", {
     class: "db-combo-tech-view",
     dataset: { testid: "db-combo-tech-view", count: String(techs.length) },
     children: [
       el("div", { class: "db-combo-head", children: [intro, add] }),
+      ...(techs.length > 0 ? [commonStagingCard] : []),
       ...(techs.length
         ? techs.map((skill) => techCard(project, skill, rerender))
         : [el("p", { class: "db-ws-empty", text: "아직 연계기가 없습니다. 「새 연계기」로 동료 둘의 합체기를 만드세요.", dataset: { testid: "db-combo-empty" } })]),

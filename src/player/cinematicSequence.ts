@@ -210,7 +210,16 @@ export function playCinematicSequence(options: {
     if (scrollNarration(key) || event.repeat) return;
     if (key === "escape" && sequence.skippable) finish("skipped");
     else if (key === "r") retryMedia();
-    else if (isCinematicAdvanceKey(key) && root.dataset.transitionState !== 'preparing' && (sequence.scenes[index].kind !== "video" || canContinueVideo)) { if (!revealText()) next(); }
+    else if (isCinematicAdvanceKey(key) && root.dataset.transitionState !== 'preparing' && (sequence.scenes[index].kind !== "video" || canContinueVideo)) {
+      // 건너뛰기를 끈 시퀀스(skippable:false)에서 시간이 정해진 장면(애니메틱 샷·durationMs>0 자동 넘김 그림)은 결정 키로 넘기지 않는다.
+      // 예전에는 Esc 는 막고 Enter 는 샷마다 넘겨서, 타이틀에서 Enter 를 연타하면 1.5초 만에 오프닝 다섯째 샷까지 넘어갔다(VQA #6).
+      // 타자기 글자는 여전히 한 번에 드러내고, 길이 0(손으로 넘기는 그림책·글 카드) 장면은 예전처럼 Enter 로 넘긴다.
+      if (revealText()) return;
+      // 장면을 못 그렸거나(재생 막힘·오류) 손으로 넘기는 장면이면 Enter 로 넘어갈 수 있어야 한다 — 「Enter로 넘어가세요」 안내와 맞춘다.
+      const scene = sequence.scenes[index], stuck = root.dataset.mediaState === 'error' || root.dataset.mediaState === 'blocked';
+      if (!sequence.skippable && !stuck && scene.kind !== 'video' && (scene.kind === 'animatic' || scene.durationMs > 0)) return; // 영상은 canContinueVideo 가 이미 가른다
+      next();
+    }
   };
   const renderScene = (): void => {
     const scene = sequence.scenes[index];

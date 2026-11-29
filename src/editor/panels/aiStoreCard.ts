@@ -70,7 +70,10 @@ function shell(eyebrow: string, title: string, testid: string, body: (HTMLElemen
 }
 
 function button(text: string, testid: string, onClick: () => void, primary = false): HTMLButtonElement {
-  return el("button", { text, class: primary ? "is-primary" : "", attrs: { type: "button" }, dataset: { testid }, on: { click: onClick } });
+  // 카드 안 단추는 `.ai-tileset-change-card button` 이 칠한다. 음악 쪽지(`.ai-store-music-note`)는
+  // 그 카드 밖이라, 클래스 없는 button 은 브라우저 기본 베벨로 떨어졌다. 조수 단추 클래스를 같이 붙인다.
+  const look = primary ? "ai-assistant-action is-primary" : "ai-assistant-action";
+  return el("button", { text, class: look, attrs: { type: "button" }, dataset: { testid }, on: { click: onClick } });
 }
 
 /**
@@ -552,7 +555,7 @@ export function createStoreMusicNote(choices: readonly StoreMusicChoice[], follo
               for (const node of buttons) node.disabled = false;
               status.textContent = `바꾸지 못했어요: ${storeFailure(error).message}`;
             }
-          })());
+          })(), true);
           buttons.push(take);
           list.append(musicTrackRow(track, take));
         }

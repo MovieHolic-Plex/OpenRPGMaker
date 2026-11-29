@@ -16,7 +16,7 @@ import { startOnRetiredCombinedTown } from "./support/retiredEasyRpgTilesets";
 import { inspectProjectSuggestions, selectProjectSuggestions } from "@/ai/projectSuggestions";
 import { createProjectSuggestions, type SuggestionSnapshot } from "@/editor/panels/aiProjectSuggestions";
 import { listMonsterResources } from "@/assets/monsterResourceCatalog";
-import { renderResourceWorkbench } from "@/editor/panels/resourceManagerViews";
+import { renderResourceWorkbench, resetResourceManagerViewForTests } from "@/editor/panels/resourceManagerViews";
 import { isolateTimers } from "./mergedTeardown";
 import { renderTilePalette } from "@/editor/panels/tilePalette";
 import { resetTileToolbarMenusForTests } from "@/editor/panels/tileToolbarMenus";
@@ -629,6 +629,7 @@ describe("editorPanelsSuite8", () => {
       store.replace(createBlankProject());
     });
     afterEach(() => {
+      resetResourceManagerViewForTests();
       document.body.replaceChildren();
     });
     describe("resource manager monster tab", () => {
@@ -671,7 +672,7 @@ describe("editorPanelsSuite8", () => {
         expect(inspector?.textContent).toContain("슬라임");
       });
 
-      it("lists an uploaded monster once and keeps it deletable", () => {
+      it("lists an uploaded monster once and keeps it deletable", async () => {
         const deleteLog: string[] = [];
         const asset: UploadedAsset = {
           id: "monster_img_test",
@@ -683,10 +684,19 @@ describe("editorPanelsSuite8", () => {
         store.update((project) => { project.assets.uploaded[asset.id] = asset; }, { scope: "assets", label: "test" });
 
         const container = renderMonsterTab(deleteLog);
+        // 전체 목록의 첫 쪽은 80장이다. 검색 input 이 안 먹으면 그 80장이 그대로라,
+        // 먼저 「내 업로드」로 좁힌 뒤 id 검색을 건다.
+        const uploadedPill = [...container.querySelectorAll<HTMLButtonElement>(".rm-filter-pill")]
+          .find((button) => button.textContent?.includes("내 업로드"));
+        uploadedPill?.click();
         const search = container.querySelector<HTMLInputElement>('input[type="search"]')!;
-        search.value = asset.id; search.dispatchEvent(new Event("input"));
+        search.value = asset.id;
+        search.dispatchEvent(new Event("input", { bubbles: true }));
+        // 검색은 100ms 뒤에 걸러진다(resourceEntryList). 바로 세면 페이지 전체(80)가 남는다.
+        await vi.waitFor(() => {
+          expect(container.querySelectorAll(".rm-asset-card")).toHaveLength(1);
+        });
         const cards = [...container.querySelectorAll(".rm-asset-card")];
-        expect(cards).toHaveLength(1);
         expect(cards.filter((card) => card.textContent?.includes("직접 올린 몬스터"))).toHaveLength(1);
 
         (cards.find((card) => card.textContent?.includes("직접 올린 몬스터")) as HTMLElement).click();
