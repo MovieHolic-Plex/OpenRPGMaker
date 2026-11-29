@@ -6,6 +6,27 @@
 
 <!-- releases -->
 
+## 0.453.0 — 2026-11-29
+
+### 주요 변경
+
+- **wizarding-world** — overhaul tileset, room architecture, and palettes to Beodeul standard (#5490) (`601c883`)
+- **ci,release** — PR 조건부 bake:demos 사전 차단 가드 및 실패 초안 자동 복구 디스패치 (#5501) (`c02b41a`)
+
+### 기능
+
+- **wizarding-world** — overhaul tileset, room architecture, and palettes to Beodeul standard (#5490) (`601c883`)
+- **ci,release** — PR 조건부 bake:demos 사전 차단 가드 및 실패 초안 자동 복구 디스패치 (#5501) (`c02b41a`)
+
+<details>
+<summary>개발</summary>
+
+### 테스트
+
+- **event** — refresh portal surface baseline for the plugin command picker entry (#5511) (`dc6b5f9`)
+
+</details>
+
 ## 0.452.0 — 2026-11-29
 
 ### 주요 변경
