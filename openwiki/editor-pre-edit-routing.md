@@ -728,10 +728,13 @@ authoring. Generic world CRUD and blanket lint/digests remain excluded.
   줄인다(원래 크기 아래 금지). 왼쪽·위는 내용을 밀고 카메라를 같은 칸만큼 옮긴다.
 - 드래그 한 번 = 되돌리기 한 단계. 히스토리 키에 드래그 일련번호를 넣는다 — 같은 키면 바로 앞 드래그와 묶인다.
 - 상한(`MAX_TOOL_MAP_DIMENSION`)은 깎고 토스트는 드래그당 한 번, 잠긴 맵은 누를 때 `mapEditLockNotice` 토스트 후 누름을 삼킨다.
-- **새로 생기는 칸은 바탕을 이어 채운다(검은 빈칸 금지, 2026-09-30).** `src/project/mapGroundFill.ts` 의 `extendedLowerTiles` 가
-  아래층만 가장 가까운 가장자리 칸(모서리는 모서리 칸)을 복제한다. 그 칸이 `TILE.EMPTY`·호수 물·길이면 물·길이 맵 밖으로
-  번지지 않도록 **맵의 바탕 타일**(EMPTY·물·길을 뺀 아래층 최빈값, 없으면 `TILE.GRASS`)로 채운다. 위층·확장 레이어·그림자·이벤트·통행은
-  복사하지 않는다. 타일 번호는 칩셋 원시 인덱스이고 오토타일 모양은 렌더 때 이웃으로 정해지므로 복제에 재계산은 필요 없다.
+- **새로 생기는 칸은 이어지는 바탕만 채운다(검은 빈칸 금지, 2026-09-30 · 출입구는 2026-11-29).** `src/project/mapGroundFill.ts` 의
+  `extendMapLower` 가 아래층만 채운다. 잔디·공허처럼 안쪽으로도 같은 바탕인 칸은 가장자리를 잇는다. `TILE.EMPTY`·호수 물·길이면
+  그 지형이 맵 밖으로 번지지 않도록 **맵의 바탕 타일**(EMPTY·물·길을 뺀 아래층 최빈값, 없으면 `TILE.GRASS`)로 채운다.
+  벽면·이미 구워 둔 천장 테두리, 그리고 변 전체가 아닌 짧은 바닥 틈(출입구, 최대 4칸)은 복제하지 않는다. 복제하면 출입구 바닥이
+  맵 끝 공허까지 복도가 되고, 옆의 가로 몰딩이 한 줄마다 되풀이된다. 그 칸은 그 변의 바깥 바탕(실내는 공허)으로 채운다.
+  위층·확장 레이어·그림자·이벤트·통행은 복사하지 않는다. 키울 때 출입 이벤트 좌표는 그대로다(줄일 때만 안쪽으로 붙인다).
+  채운 뒤 `refitExtendedMapEdges` 가 새 칸과 맞닿은 손 도트 천장 테두리와, 천장 그룹이 아닌 오토타일을 이웃으로 다시 고른다.
   같은 함수를 세 경로가 쓴다: `resizeMap`(테두리 드래그·맵 속성 창), `applyMapShift`(왼쪽·위 늘리기), 조수 `resize_map`(`resizeMapTool`).
   새 크기 변경 경로를 만들면 `TILE.EMPTY` 로 채우지 말고 이 함수를 쓰고 `cropExtraLayers`/`remapExtraLayers` 도 함께 맞춘다.
 - **맵 속성 창의 크기 적용은 되돌리기 한 단계다 (2026-11-21).** `resizeMap` 은 바꾸기 직전 맵을 남긴다. 축소로 잘린 타일·레이어와, 안쪽으로 옮겨진 이벤트의 원래 위치가 Ctrl+Z 한 번에 돌아온다. 시작 좌표가 잘리면 그 좌표는 맵이 아니라 프로젝트에 있으므로 프로젝트 스냅샷을 쓴다. 시작 좌표가 그대로인 축소는 맵 스냅샷만 남기는데, 그 스냅샷을 되돌리거나 다시 실행할 때 시작 맵의 좌표가 복원된 크기 밖이면 안쪽 끝으로 붙인다. 붙이기 전 좌표는 그 반대 기록의 프로젝트 스냅샷에 남는다. 테두리 드래그는 드래그 시작에 이미 한 단계를 남기므로 `recordHistory: false` 로 이 기록을 건너뛴다 — 여기서 다시 남기면 드래그 절반만 되돌아간다.
@@ -975,7 +978,7 @@ authoring. Generic world CRUD and blanket lint/digests remain excluded.
 - **첫 방문 공용 데모 (2026-09-14, 위 2026-08-24 발급 경로의 후속):** 진짜 첫 방문은 빈 프로젝트 발급 + 「어떤 게임을 만들까요」 브리핑 대신 **읽기 전용 공용 데모 행** `rpg-zzu-first-visit-demo`(「큰 강호 장터 마을」 100×100, NPC 53, 이벤트 58, `src/editor/content/largeRiverMarketVillageBuild.ts` 산출물)을 바로 연다. 게이트는 `shouldOpenSharedDemoAtBoot`(`src/project/sharedDemoProject.ts`): `?project=` 딥링크 없음 + 저장된 작업 선택 없음 + LegacyDb env 있음 + 비자동화 + dev showcase 아님. `mode.ts` 가 부트에 `store.loadSharedDemo()` 를 호출하고, 행이 없거나 읽기 실패면 기존 `loadNewRemoteProject(createBlankProject())` 발급으로 폴백한다. 데모 세션은 `remotePersistenceDisabledReason === "shared-demo"` 라 웰컴 브리핑이 억제되고(`?forceWelcome=1` 리허설만 `isForcedWelcomeRehearsal()` 로 예외) 대신 안내 토스트(`presentSharedDemoIntro`) + 상시 배너(`shared-demo-banner`) + DB 칩 「공용 예제」 가 뜬다. 편집은 `forkSharedDemoToEditableCopy` → `loadNewRemoteProjectTransactionally`(데모 세션은 소스 flush 를 건너뛴다)로 새 project id 에만 가능하다. 상세 저장 계약은 `runtime-project-schema.md` 의 「공용 첫 방문 데모」 절. 데모 내용 갱신은 `scripts/publish-first-visit-demo.mts --apply` 만이 담당한다(저장·재로드 검증 포함, 증거 `output/evidence/first-visit-demo/`).
 - Team workflow visualization, mock editor login, topbar identity/history **icon** buttons (trailing cluster), commit-history panel (outside-click dismiss), and map-lock badges: start in `src/editor/teamWorkflowUi.ts`, `src/editor/panels/menu.ts`, `src/editor/panels/mapList.ts`, `src/editor/panels/editor.ts`, `src/project/editorIdentity.ts`, and `src/project/legacyDbProjectSync.ts`. Locked maps use the canvas-top badge with last activity plus a guarded edit-rights takeover action; there is no duplicate statusbar state. Login remains mock-only until Phase 8 auth switchover; do not add LegacyDb Auth calls here.
 
-- **맵 URL 동기화 + 뒤로가기 (2026-07-24):** `src/editor/mapUrlSync.ts` owns `?map=<mapId>` URL parameter sync. 맵 전환 시 `pushState`로 히스토리 기록, `popstate`으로 뒤로가기/앞으로가기 시 맵 복원. 부팅 시 `restoreMapFromUrl()` → `installMapUrlSync()` in `src/app/mode.ts`. `projectUrl.ts`의 `?project=` 파라미터와 공존.
+- **맵 URL 동기화 + 뒤로가기 (2026-07-24, 문서 이탈 차단 2026-11-29):** `src/editor/mapUrlSync.ts` owns `?map=<mapId>` URL parameter sync. 맵 전환 시 `pushState`로 히스토리 기록, `popstate`으로 뒤로가기/앞으로가기 시 맵 복원. 부팅 시 `restoreMapFromUrl()` → `installMapUrlSync()` in `src/app/mode.ts`. `projectUrl.ts`의 `?project=` 파라미터와 공존. 프로젝트가 열린 뒤에는 `src/editor/editorNavigationGuard.ts` 가 그 기록 위에 센티넬을 두고, 바닥(가장 오래된 편집기 칸)에 닿는 `popstate` 를 같은 문서로 되돌린다. 마우스 옆 단추·Alt+←·트랙패드 스와이프는 시작 화면으로 나가지 못한다. 옆 단추(pointer button 3/4)는 히스토리 대신 실행 취소/다시 실행이며, 글자 칸에 포커스가 있으면 그 동작은 빼앗지 않는다. 프로젝트 목록으로의 이동은 화면의 명시적 동작만 한다. 데스크톱은 `electron/main/main.ts` 의 `app-command`(`browser-backward`/`browser-forward`)를 프로젝트가 열린 창에서만 `preventDefault` 한다.
 - **RM2003 맵 속성 (2026-09-25):** `src/editor/panels/mapProps.ts` 는 항목 목록이다. 항목을 누르면 그 섹션만 같은 창 안에 열린다. 목록 줄에 현재 값 요약, 배경·전투 그림, 지정 곡 재생이 있다. 섹션 DOM 은 숨긴 채로 유지해서 다른 항목으로 갔다 와도 입력 초안이 남는다. 이전(2026-07-24)에는 한 스크롤에 일반/배경/BGM/전투/제한/인카운터/필드스폰을 쌓았다. New `GameMap` fields: `background?: MapBackground`, `bgm?: MapBgmSetting`, `battleBackground?: string`, `disableSave?`, `disableTeleport?`, `disableEscape?`. Actions: `setMapBackground`, `setMapBgm`, `setMapBattleBackground`, `setMapFlags` in `src/editor/actions.ts`. Types: `MapBackground`, `MapBgmSetting` in `src/project/types/project.ts`. CSS: `src/styles/editor/map-props.css`.
 - **맵 배경 탭 미리보기 (2026-09-14):** 「맵 배경」 탭에서 고른 그림을 `map-bg-preview` 로 보여준다
   (`mapProps.renderBackgroundTab`, `.map-bg-preview` 는 `src/styles/editor/map-props.css`).

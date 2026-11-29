@@ -1,9 +1,11 @@
 import { isEntranceArt } from "@/ai/v2/place/entrances";
 import { isRoadCell } from "@/ai/v2/place/surface";
 import { jsonEqual } from "@/util/structuralJson";
-import { readTileset } from "@/project/lazyTilesetRead";
+import { readMap, readTileset } from "@/project/lazyTilesetRead";
+import { readMapsValues, readOnlyProjectView, readOnlyTilesetsView } from "./changeset";
 import { fixActorPartyConditions } from "@/project/eventCommands/commandFieldAliases";
 import { fitStairTransfers, stairPairMismatch } from "@/project/stairs/fit";
+import { findPlacedStairs } from "@/project/stairs/detect";
 import { npcMoveIntervalMs, PLAYER_WALK_STEP_MS } from "@/project/characterMotion";
 import { chaseCellMs } from "@/project/chaseTempo";
 import { passageBlockWarning } from "../../project/eventPassageBlock";
@@ -57,7 +59,7 @@ import {
   SAY_BEAT_ALIAS_WARNING,
   type CutsceneBeat,
 } from "@/editor/cutscene";
-import { sharedFaceForCharset } from "@/project/sharedCharacterFaceResolver";
+import { sharedFaceForCharset, sharedFaceFromEventGraphic } from "@/project/sharedCharacterFaceResolver";
 import { reconcileSharedFaceWithCharset as reconcileFaceWithCharset } from "@/project/sharedCharacterFaceResolver";
 import { decodeCharsetFrameIndex } from "@/assets/easyrpgRtp";
 import { searchResources } from "@/assets/resourceSearch";
@@ -67,6 +69,7 @@ import {
   compileSimplePages,
   crystalGraphic,
   graphicSpecArg,
+  placeSpeakerFace,
   resolveGraphic,
   resolveGraphicQuery,
   usedCharsetGraphicKeysOnMap,
@@ -87,7 +90,7 @@ import { declareReferencedFlags, declaredFlagsWarning, ensureNamedSwitch, ensure
 import { buildFieldMonsterEvent } from "@/project/fieldMonsterTemplate";
 import { inMapBounds, requireMap, type Point } from "./mapHelpers";
 import { SHARED_OBJECT_TOOLS, prepareSharedObject } from "./sharedObjectTools";
-import { activeToolLockRegion, ToolError, type SimplePage, type ToolDefinition, type ToolExecResult } from "./types";
+import { activeToolLockRegion, isToolAdvisoryEnabled, ToolError, type SimplePage, type ToolDefinition, type ToolExecResult } from "./types";
 import { isFlushPassable, snapFlushToWall } from "./wallFlush";
 import { movementKeyProblems, movementKeyRejectMessage, pageKeyFindings, pageKeyRejectMessage, pageKeyWarning } from "./eventPageKeys";
 import { CHANGE_TILE_USAGE, changeTileProblems, collectChangeTileCommands } from "@/project/changeTileValidation";
@@ -205,30 +208,105 @@ function resolvePlaceNpcFaceArg(
 }
 const LOW_LEVEL_TOOL_DESCRIPTION_PREFIX = "먼저 위 고수준 툴이 목적에 맞는지 확인하라(트랩=place_trap, 퍼즐=compile_puzzle, 컷신=script_cutscene 등). 이 툴은 커스텀 로직 전용.";
 
-/** Change this NPC's first portrait while retaining authored dialogue, conditions, and quest branches. */
-function updateNpcPagePortrait(project: Project, page: EventPage, template: Extract<Command, { kind: "changeFace" }> | undefined, warnings: string[]): void {
+function collectPageFollowingSpeakers(
+  commands: readonly Command[],
+  startIndex: number,
+  out: { speakers: Set<string>; hasUnnamed: boolean; crossedBranch: boolean },
+): void {
+  for (let i = startIndex; i < commands.length; i += 1) {
+    const command = commands[i]!;
+    if (command.kind === "changeFace") return;
+    if (command.kind === "text") {
+      const speaker = command.speaker?.trim();
+      if (speaker) out.speakers.add(speaker);
+      else out.hasUnnamed = true;
+      return;
+    }
+    const branches = nestedCommandLists(command);
+    if (branches.length > 0) {
+      out.crossedBranch = true;
+      for (const branch of branches) collectPageFollowingSpeakers(branch, 0, out);
+      return;
+    }
+  }
+}
+
+function pagePortraitBelongsToOwner(commands: readonly Command[], index: number, owner: string): boolean {
+  const seen = { speakers: new Set<string>(), hasUnnamed: false, crossedBranch: false };
+  collectPageFollowingSpeakers(commands, index + 1, seen);
+  for (const speaker of seen.speakers) {
+    if (speaker !== owner) return false;
+  }
+  if (seen.speakers.has(owner)) return true;
+  if (seen.crossedBranch) return false;
+  return true;
+}
+
+function commandsHaveKind(commands: readonly Command[], kind: Command["kind"]): boolean {
+  return commands.some((command) => command.kind === kind || nestedCommandLists(command).some((branch) => commandsHaveKind(branch, kind)));
+}
+
+function commandsHaveSpeakerText(commands: readonly Command[], speaker: string): boolean {
+  return commands.some((command) => (command.kind === "text" && command.speaker?.trim() === speaker)
+    || nestedCommandLists(command).some((branch) => commandsHaveSpeakerText(branch, speaker)));
+}
+
+/** Change this NPC's portrait commands while retaining authored dialogue, narration resets, other speakers, conditions, and quest branches. */
+function updateNpcPagePortrait(
+  project: Project,
+  page: EventPage,
+  template: Extract<Command, { kind: "changeFace" }> | undefined,
+  warnings: string[],
+  speakerName?: string,
+  preserveMatchingExisting = false,
+): void {
   const hasDialogue = (commands: readonly Command[]): boolean => commands.some(command =>
     DIALOGUE_COMMAND_KINDS.has(command.kind) || nestedCommandLists(command).some(hasDialogue));
   if (!hasDialogue(page.commands)) return;
   let face = template ? { ...template } : undefined;
   const graphic = page.graphic ? resolveEventAppearanceGraphic(project, page.graphic) : undefined;
-  if (face?.resourceId && graphic?.sprite?.type === "bundled") {
-    const checked = reconcileFaceWithCharset(face.resourceId, graphic.sprite.id, decodeCharsetFrameIndex(graphic.pattern ?? 0).characterIndex);
+  const bundledCharset = graphic && !graphic.transparent && graphic.sprite?.type === "bundled" && graphic.sprite.id
+    ? { id: graphic.sprite.id, characterIndex: decodeCharsetFrameIndex(graphic.pattern ?? 0).characterIndex }
+    : undefined;
+  if (face?.resourceId && bundledCharset) {
+    const checked = reconcileFaceWithCharset(face.resourceId, bundledCharset.id, bundledCharset.characterIndex);
     if (checked.warning) warnings.push(checked.warning);
     face = checked.faceResourceId ? { ...face, resourceId: checked.faceResourceId } : undefined;
   }
-  const replaceFirst = (commands: Command[]): boolean => {
+  const owner = speakerName?.trim();
+  let matched = 0;
+  const reconcileAll = (commands: Command[]): void => {
     for (let i = 0; i < commands.length; i += 1) {
       const command = commands[i]!;
       if (command.kind === "changeFace") {
-        commands.splice(i, 1, ...(face ? [face] : []));
-        return true;
+        // 빈 내레이션 초기화(resourceId "" & appearanceId 없음)와 다른 화자·미확정 분기 초상은 보존한다.
+        if (!command.resourceId && !command.appearanceId) continue;
+        if (owner && !pagePortraitBelongsToOwner(commands, i, owner)) continue;
+        matched += 1;
+        // 그래픽만 바꾼 경우, 새 칩과 여전히 일치하는 기존 초상(공용 흉상·표정 파생·표시 옵션 등)은 유지한다.
+        if (preserveMatchingExisting && command.resourceId && !command.appearanceId && !face?.appearanceId && bundledCharset) {
+          const existingCheck = reconcileFaceWithCharset(command.resourceId, bundledCharset.id, bundledCharset.characterIndex);
+          if (existingCheck.faceResourceId === command.resourceId) continue;
+        }
+        if (face) {
+          commands[i] = { ...face };
+        } else {
+          commands.splice(i, 1);
+          i -= 1;
+        }
+        continue;
       }
-      for (const branch of nestedCommandLists(command)) if (replaceFirst(branch as Command[])) return true;
+      for (const branch of nestedCommandLists(command)) reconcileAll(branch as Command[]);
     }
-    return false;
   };
-  if (!replaceFirst(page.commands) && face) page.commands.unshift(face);
+  reconcileAll(page.commands);
+  if (matched === 0 && face) {
+    if (owner && !commandsHaveKind(page.commands, "changeFace") && commandsHaveSpeakerText(page.commands, owner)) {
+      page.commands = placeSpeakerFace(page.commands, owner, face);
+    } else {
+      page.commands.unshift(face);
+    }
+  }
 }
 const UPSERT_EVENT_NPC_HINT = "NPC 배치가 목적이면 place_npc {mapId,x,y,name,pages}를 사용하세요.";
 const PLACE_NPC_OBJECT_GIMMICK_HINT = "보물상자·보관 상자·세이브포인트 등 오브젝트 기믹은 place_chest/place_storage_chest/place_savepoint를 사용하세요 — place_npc로 흉내내지 마세요.";
@@ -404,8 +482,10 @@ const GENERIC_NPC_NAME = /주민|마을 ?사람|행인|손님|병사|경비|상�
 function recurringCharacterLook(project: Project, mapId: string, name: string): { mapId: string; graphic: EventPageGraphic } | undefined {
   const trimmed = name.trim();
   if (trimmed.length < 2 || GENERIC_NPC_NAME.test(trimmed)) return undefined;
-  for (const map of Object.values(project.maps)) {
-    if (map.id === mapId) continue;
+  for (const id of Object.keys(project.maps)) {
+    if (id === mapId) continue;
+    const map = readMap(project.maps, id);
+    if (!map) continue;
     for (const event of map.events) {
       if (event.name?.trim() !== trimmed) continue;
       const graphic = eventLook(event);
@@ -804,6 +884,7 @@ function emptyChoiceWarnings(event: GameEvent): string[] {
  * 있으니 거부하지 않고, 지금 시점에 없다는 사실만 경고한다.
  */
 function unwrittenSwitchGateWarnings(project: Project, event: GameEvent): string[] {
+  if (!isToolAdvisoryEnabled(project)) return [];
   const gated = new Map<string, number>();
   for (const [index, page] of (event.pages ?? []).entries()) {
     for (const condition of page.conditions ?? []) {
@@ -811,13 +892,14 @@ function unwrittenSwitchGateWarnings(project: Project, event: GameEvent): string
     }
   }
   if (gated.size === 0) return [];
-  const usage = buildStoryFlagUsageIndex(project);
-  const startSwitches = project.session?.switches ?? {};
+  const roProject = readOnlyProjectView(project);
+  const usage = buildStoryFlagUsageIndex(roProject);
+  const startSwitches = roProject.session?.switches ?? {};
   const warnings: string[] = [];
   for (const [switchId, pageNumber] of gated) {
     if (startSwitches[switchId] === true) continue;
     if (usageBucketFor(usage, "switch", switchId).writes.length > 0) continue;
-    const name = project.switches.find(entry => entry.id === switchId)?.name;
+    const name = roProject.switches.find(entry => entry.id === switchId)?.name;
     warnings.push(
       `이벤트 '${event.id}' 페이지 ${pageNumber}는 스위치 ${switchId}${name ? `(${name})` : ""} 가 켜져야 열리는데 프로젝트에 그것을 켜는 setSwitch 가 아직 없습니다 — `
       + "보스 승리 분기(battleProcessing victoryBranch)나 선택지 분기에서 setSwitch 로 켜지 않으면 이 페이지는 열리지 않습니다.",
@@ -1336,7 +1418,7 @@ const upsertEvent: ToolDefinition = {
       : !!node && typeof node === "object" && (((node as { kind?: unknown }).kind === "transfer" && "fields" in (node as object)) || Object.values(node as object).some(misplaced));
     if (misplaced(patch)) throw new ToolError("transfer 명령에는 fields 가 없습니다. direction(up/down/left/right/retain)·fade·mapId·x·y 를 명령 바로 아래에 직접 적으세요.", { code: "invalid-args" });
     // changeTile 은 모르는 키(tileId·map 등)를 조용히 버리면 변경이 사라진다 — 입력 단계에서 거절하고 맞는 이름을 알려 준다.
-    const changeTileIssues = collectChangeTileCommands(patch).flatMap((command, index) => changeTileProblems(command, draft).map((problem) => `changeTile #${index + 1}: ${problem}`));
+    const changeTileIssues = collectChangeTileCommands(patch).flatMap((command, index) => changeTileProblems(command, readOnlyTilesetsView(draft)).map((problem) => `changeTile #${index + 1}: ${problem}`));
     if (changeTileIssues.length > 0) {
       throw new ToolError(`${changeTileIssues.join(" / ")} — ${CHANGE_TILE_USAGE}`, { code: "invalid-args" });
     }
@@ -1459,14 +1541,17 @@ const upsertEvent: ToolDefinition = {
     if (!existing || "pages" in patch || "commands" in patch) assertEventPartyActorReferences(draft, event);
     const declaredFlags = declaredFlagsWarning(declareReferencedFlags(draft, event));
     if (declaredFlags) warnings.push(declaredFlags);
-    const shadowedBefore = projectSetterShadowedPages(draft);
+    const advisory = isToolAdvisoryEnabled(draft);
+    const shadowedBefore = advisory ? projectSetterShadowedPages(readOnlyProjectView(draft)) : undefined;
     const outcome = upsertEventIntoMap(map, event);
     warnings.push(...unwrittenSwitchGateWarnings(draft, event));
-    for (const [key, hit] of projectSetterShadowedPages(draft)) if (!shadowedBefore.has(key)) warnings.push(hit.message);
+    if (shadowedBefore) {
+      for (const [key, hit] of projectSetterShadowedPages(readOnlyProjectView(draft))) if (!shadowedBefore.has(key)) warnings.push(hit.message);
+    }
     const stored = map.events.find((candidate) => candidate.id === event.id) ?? event;
     const beforeReliefX = stored.x;
     const beforeReliefY = stored.y;
-    const passage = passageBlockWarning(draft, map, stored);
+    const passage = passageBlockWarning(readOnlyProjectView(draft), map, stored);
     if (passage) warnings.push(passage);
     if (stored.x !== beforeReliefX || stored.y !== beforeReliefY) adjusted = true;
     if (map.disableSave && JSON.stringify(event.pages ?? []).includes('"kind":"openSaveMenu"')) {
@@ -1727,7 +1812,7 @@ const placeNpc: ToolDefinition = {
     assertEventPartyActorReferences(draft, event);
     upsertEventIntoMap(map, event);
     normalizationWarnings.push(...unwrittenSwitchGateWarnings(draft, event));
-    const npcPassage = passageBlockWarning(draft, map, event);
+    const npcPassage = passageBlockWarning(readOnlyProjectView(draft), map, event);
     if (npcPassage) normalizationWarnings.push(npcPassage);
     const npcUnreachable = unreachableNpcWarning(draft, map, event, `NPC '${name}'`);
     if (npcUnreachable) normalizationWarnings.push(npcUnreachable);
@@ -2010,13 +2095,24 @@ const makeVillager: ToolDefinition = {
       if (replacesDialoguePages) {
         event.pages = pages;
       } else if (args.graphic !== undefined) {
-        for (const page of event.pages ?? []) page.graphic = structuredClone(graphic);
+        for (const page of event.pages ?? []) {
+          page.graphic = structuredClone(graphic);
+          if (args.face === undefined) {
+            const paired = graphic.appearanceId
+              ? { kind: "changeFace" as const, appearanceId: graphic.appearanceId, resourceId: "", position: "left" as const, flipHorizontally: false }
+              : (() => {
+                const face = sharedFaceFromEventGraphic(graphic);
+                return face ? { kind: "changeFace" as const, ...face } : undefined;
+              })();
+            updateNpcPagePortrait(draft, page, paired, warnings, event.name || name, true);
+          }
+        }
       }
       if (!replacesDialoguePages && args.face !== undefined) {
         const requestedFace = resolvePlaceNpcFaceArg(args.face);
         if (requestedFace === undefined) throw new ToolError("face에는 resourceId 또는 검토된 textureKey/characterIndex가 필요합니다.", { code: "invalid-args" });
         const template = requestedFace ? { kind: "changeFace" as const, ...requestedFace } : undefined;
-        for (const page of event.pages ?? []) updateNpcPagePortrait(draft, page, template, warnings);
+        for (const page of event.pages ?? []) updateNpcPagePortrait(draft, page, template, warnings, event.name || name);
         warnings.push("초상 갱신 → 기존 대사·조건·퀘스트 분기 유지");
       }
       if (shopStock) setShopStockOnEvent(event, shopStock);
@@ -2131,7 +2227,7 @@ function allocateCharacterId(
   const trimmedName = name.trim();
   const used = new Set<string>();
   const ownerNameById = new Map<string, string>();
-  for (const map of Object.values(project.maps)) {
+  for (const map of readMapsValues(project)) {
     for (const event of map.events) {
       const id = event.characterId?.trim();
       if (!id) continue;
@@ -2494,7 +2590,7 @@ function nearestPassableCellWhere(
   };
   const totalWalkableEstimate = map.width * map.height > 25 ? 5 : 1;
   // 차도·선로 칸(칩셋 이름표·태그) — 사람은 그 한가운데 서서 말하지 않는다(2026-10-25 사용자 규칙, 시타마치 판정).
-  const lanes = laneCells(project, map);
+  const lanes = laneCells(readOnlyTilesetsView(project), map);
   const lock = activeToolLockRegion(project);
   const inLock = (cx: number, cy: number): boolean =>
     !lock || lock.mapId !== map.id || (cx >= lock.x && cy >= lock.y && cx < lock.x + lock.width && cy < lock.y + lock.height);
@@ -3149,8 +3245,9 @@ const createTransferPair: ToolDefinition = {
     // 문 그림 바로 아래의 걷는 칸을 주면 그 칸이 문앞이고 트리거는 문 그림 칸에 선다 — 문 칸(doorAt)을 따로 주지 않아도 같다.
     // 문 그림 = 칩셋이 적어 둔 입구(place/entrances.ts isEntranceArt). 이름표 낱말로 읽던 때는 「가문비」 밑 칸에 이은 출구의 트리거가 나무 위로 올라가
     // 길 끝에서 걸어 나갈 수 없었다(설원 마을·호수 — 나무에 부딪혀야 넘어간다).
+    const roTilesets = readOnlyTilesetsView(draft);
     const doorAbove = (map: GameMap, end: typeof a): Point | null => {
-      if (!onDoor || !isPassable(draft, map, end.x, end.y) || isEntranceArt(draft, map, end.x, end.y) || !isEntranceArt(draft, map, end.x, end.y - 1)) return null;
+      if (!onDoor || !isPassable(draft, map, end.x, end.y) || isEntranceArt(roTilesets, map, end.x, end.y) || !isEntranceArt(roTilesets, map, end.x, end.y - 1)) return null;
       return map.events.some((event) => event.x === end.x && event.y === end.y - 1) ? null : { x: end.x, y: end.y - 1 };
     };
     // 문 칸(doorAt)을 단 끝: doorAt 이 x,y 와 같은 칸이면 문앞만 준 것으로 읽고, 문앞이 막혀 그 자리에 못 잇으면 doorAt 없이
@@ -3190,7 +3287,7 @@ const createTransferPair: ToolDefinition = {
     // 문이 보도의 맨 바닥 칸에 서고, 조수가 그 문을 계단 위 보도로 옮겼다(2026-10-27 romance-j91 J103: 계단 그림은 안 열림).
     // 같은 그림 덩어리(4방 이웃 문 그림 칸)에서 착지점 바로 옆 칸을 문 칸으로 쓴다.
     const doorClusterCellBeside = (map: GameMap, req: Point, landing: Point): Point | null => {
-      if (!isEntranceArt(draft, map, req.x, req.y)) return null;
+      if (!isEntranceArt(roTilesets, map, req.x, req.y)) return null;
       const seen = new Set<string>([`${req.x},${req.y}`]);
       const queue: Point[] = [{ x: req.x, y: req.y }];
       for (let i = 0; i < queue.length && queue.length <= 36; i += 1) {
@@ -3199,7 +3296,7 @@ const createTransferPair: ToolDefinition = {
         for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
           const next = { x: cell.x + dx, y: cell.y + dy };
           const key = `${next.x},${next.y}`;
-          if (seen.has(key) || !isEntranceArt(draft, map, next.x, next.y)) continue;
+          if (seen.has(key) || !isEntranceArt(roTilesets, map, next.x, next.y)) continue;
           seen.add(key);
           queue.push(next);
         }
@@ -3210,10 +3307,10 @@ const createTransferPair: ToolDefinition = {
       if (!onDoor) return { ...endpoint, bump: false };
       // 실내 벽에 박힌 엘리베이터·계단은 그림 칸 바로 아래가 「탈 자리」(build_hand_interior_room 이 알려 주는 칸)다 —
       // 조수가 그 탈 자리를 x,y 로 주면 트리거가 그림 아래 바닥에 남았다(2026-10-22 r3 office-elevator 2층 쪽).
-      const above = !isEntranceArt(draft, map, req.x, req.y) && endpoint.gate.x === req.x && endpoint.gate.y === req.y
-        && isEntranceArt(draft, map, req.x, req.y - 1) ? { x: req.x, y: req.y - 1 } : null;
+      const above = !isEntranceArt(roTilesets, map, req.x, req.y) && endpoint.gate.x === req.x && endpoint.gate.y === req.y
+        && isEntranceArt(roTilesets, map, req.x, req.y - 1) ? { x: req.x, y: req.y - 1 } : null;
       const door = req.doorAt
-        ?? (isEntranceArt(draft, map, req.x, req.y) && Math.abs(req.x - endpoint.gate.x) + Math.abs(req.y - endpoint.gate.y) === 1 ? { x: req.x, y: req.y } : null)
+        ?? (isEntranceArt(roTilesets, map, req.x, req.y) && Math.abs(req.x - endpoint.gate.x) + Math.abs(req.y - endpoint.gate.y) === 1 ? { x: req.x, y: req.y } : null)
         ?? above
         ?? (req.x === endpoint.gate.x && req.y === endpoint.gate.y ? null : doorClusterCellBeside(map, req, endpoint.gate));
       if (!door || (door.x === endpoint.gate.x && door.y === endpoint.gate.y)) return { ...endpoint, bump: false };
@@ -3277,8 +3374,10 @@ const createTransferPair: ToolDefinition = {
     }
     if (sealedAfter.length) throw new ToolError(`출입구 설치로 기존 문이 봉쇄됩니다: ${sealedAfter.join(' / ')}`, { code: 'transfer-sealed' });
     // 계단 입구 계약(project/stairs/fit.ts): 계단에 건 출입구는 계단 그림 칸에서 발동하고, 도착은 앞 칸에서 계단을 등진다.
-    const stairNotes = fitStairTransfers(draft, a.mapId === b.mapId ? [a.mapId] : [a.mapId, b.mapId]);
-    const stairPair = stairPairMismatch(draft, { mapId: a.mapId, ...gateA }, { mapId: b.mapId, ...gateB });
+    const stairMaps = a.mapId === b.mapId ? [mapA] : [mapA, mapB];
+    const hasStairs = stairMaps.some((m) => findPlacedStairs(roTilesets, m).some((s) => s.contract.leads !== "same"));
+    const stairNotes = hasStairs ? fitStairTransfers(roTilesets, a.mapId === b.mapId ? [a.mapId] : [a.mapId, b.mapId]) : [];
+    const stairPair = hasStairs ? stairPairMismatch(roTilesets, { mapId: a.mapId, ...gateA }, { mapId: b.mapId, ...gateB }) : undefined;
     const adjustedA = gateA.x !== a.x || gateA.y !== a.y;
     const adjustedB = gateB.x !== b.x || gateB.y !== b.y;
     const warnings = [
@@ -4086,7 +4185,7 @@ export const placeChest: ToolDefinition = {
     const warnings: string[] = [];
     if (adjusted) warnings.push(placementAdjustedWarning(label, { x: requestedX, y: requestedY }, placement));
     // 금액은 이 맵의 진행도(전투 보상·기존 상자·상점)와 견준다. 막지는 않는다 — 일부러 적은 상자도 있다.
-    const basis = gold ? buildMapPlacementContext(draft, map.id)?.chestGold : undefined;
+    const basis = gold ? buildMapPlacementContext(readOnlyProjectView(draft), map.id)?.chestGold : undefined;
     if (gold && basis && (gold < basis.min || gold > basis.max)) {
       warnings.push(`보상 ${gold}G 는 이 맵 기준 ${basis.min}~${basis.max}G(${basis.reason}) 밖입니다 — 의도가 아니면 그 범위로 다시 놓으세요`);
     }

@@ -22,7 +22,6 @@ export const KIND_LABEL: Readonly<Record<JobKind, string>> = {
   drag: "드래그",
   region: "영역 작업",
   background: "다른 맵",
-  stamp: "바로 깔기",
   event: "이벤트",
 };
 

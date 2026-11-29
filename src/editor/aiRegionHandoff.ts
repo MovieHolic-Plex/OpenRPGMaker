@@ -25,8 +25,6 @@ export interface AiRegionHandoff {
   readonly instruction?: string;
   /** false 면 문장을 입력줄에 담아 두고 보내지 않는다(사용자가 고친 뒤 보낸다). 기본 true. */
   readonly autoRun?: boolean;
-  /** true 면 바로 깔기로 보낸다. 없으면 입력줄의 현재 바로 깔기 설정을 따른다. */
-  readonly stamp?: boolean;
 }
 
 export function requestAiRegionHandoff(handoff: AiRegionHandoff): void {
@@ -52,7 +50,6 @@ export function aiRegionHandoffDetail(event: Event): AiRegionHandoff | null {
     region: { x: region.x, y: region.y, width: region.width, height: region.height },
     ...(typeof detail.instruction === "string" ? { instruction: detail.instruction } : {}),
     ...(typeof detail.autoRun === "boolean" ? { autoRun: detail.autoRun } : {}),
-    ...(typeof detail.stamp === "boolean" ? { stamp: detail.stamp } : {}),
   };
 }
 
@@ -72,6 +69,5 @@ export function openRegionInAssistant(options: {
     region: options.region,
     ...(instruction ? { instruction } : {}),
     autoRun: options.autoRun === true,
-    stamp: false,
   });
 }

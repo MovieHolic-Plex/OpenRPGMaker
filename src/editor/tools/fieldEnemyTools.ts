@@ -11,6 +11,7 @@ import { CHASE_ALERT_HOLD_MS, CHASE_STEP_MAX_MS, CHASE_STEP_MIN_MS } from '@/pro
 import { canMove, isPassable } from '@/project/collision';
 import { genId } from '@/util/id';
 import { buildMapPlacementContext } from '@/ai/mapPlacementContext';
+import { readOnlyProjectView } from './changeset';
 import { normalizeLightingState } from '@/project/lightingRules';
 import { ToolError, type ToolDefinition, type ToolExecResult, type JsonSchema } from './types';
 import { readFootstepsArg, resolveFootstepsSe } from './horrorSoundAssets';
@@ -542,7 +543,7 @@ export const FIELD_ENEMY_TOOLS: readonly ToolDefinition[] = [
       const detection = readFieldDetectionArgs({ coneDegrees: args.coneDegrees, chaseStepMs: args.chaseStepMs, alertMs: args.alertMs, searchMs: args.searchMs, rush: args.rush, rushStepMs: args.rushStepMs, rushSteps: args.rushSteps, brain: args.brain });
 
       // 마을·실내는 안전한 곳이다 — 거기서 적이 돌아다니면 시나리오가 깨진다.
-      const role = buildMapPlacementContext(draft, map.id)?.role;
+      const role = buildMapPlacementContext(readOnlyProjectView(draft), map.id)?.role;
       if (role && (role.role === 'town' || role.role === 'interior')) {
         throw new ToolError(`${map.name} 은(는) ${role.role === 'town' ? '마을' : '실내'}(${role.reason}) — 필드 적을 두지 않습니다. 들판·길·던전 맵에 놓으세요. 이야기 속 적은 place_battle_blocker.`, { code: 'field-enemy-safe-area', mapId: map.id });
       }

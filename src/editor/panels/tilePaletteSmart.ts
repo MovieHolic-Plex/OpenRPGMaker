@@ -1139,7 +1139,6 @@ function openPaletteTileMenu(
       region: { x: region.x, y: region.y, width: region.width, height: region.height },
       instruction: `선택 영역(${region.x},${region.y} ${region.width}×${region.height})을 「${label}」 타일 ${index}번으로 채워 줘.`,
       autoRun: true,
-      stamp: false,
     });
   });
   if (!region) fill.title = "맵에서 영역을 먼저 선택하세요. 캔버스에서 우클릭으로 드래그하면 영역이 잡힙니다.";

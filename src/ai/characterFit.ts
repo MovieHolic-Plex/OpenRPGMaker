@@ -36,7 +36,7 @@ const ROLE_RULES: readonly RoleRule[] = [
 ];
 
 const ELDER = /할아버지|할머니|노인|노파|영감|은퇴|늙은|백발|old man|old woman|elder|retired|grandpa|grandma/iu;
-const CHILD = /소녀|소년|아이|꼬마|girl|boy|kid|child/iu;
+const CHILD = /소녀|소년|아이|어린이|꼬마|girl|boy|kid|child/iu;
 const FEMALE = /소녀|할머니|노파|아주머니|아줌마|여자|여성|아가씨|부인|마녀|수녀|girl|woman|lady|witch|nun/iu;
 const MALE = /소년|할아버지|영감|아저씨|남자|남성|신부|boy|old man|grandpa|\bman\b/iu;
 
@@ -79,6 +79,7 @@ export function chipFitsRole(entry: CharsetSemanticEntry | undefined, text: stri
   }
   if (role.elder && entry.age && entry.age !== "elder") return { fits: false, role, why: `「${entry.label}」 칩은 노인이 아니다` };
   if (role.child && entry.age && entry.age !== "child" && entry.age !== "youth") return { fits: false, role, why: `「${entry.label}」 칩은 아이가 아니다` };
+  if (!role.child && entry.age === "child") return { fits: false, role, why: `「${entry.label}」 칩은 어린이여서 어른 ${role.rule.label} 역할과 맞지 않는다` };
   if (role.gender && entry.gender && entry.gender !== "none" && entry.gender !== role.gender) return { fits: false, role, why: `「${entry.label}」 칩은 ${role.gender === "female" ? "여성" : "남성"}이 아니다` };
   return { fits: true, role };
 }

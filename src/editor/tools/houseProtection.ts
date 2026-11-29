@@ -110,8 +110,11 @@ function snapshotHouse(map: GameMap, owner: Ownership): HouseSnapshot {
 }
 
 /** Always read accepted project values afresh; never reuse a session or original-kit baseline. */
-export function captureHouseProtection(project: Project): HouseSnapshot[] {
-  return Object.values(project.maps).flatMap((map) => ownerships(map).map((owner) => snapshotHouse(map, owner)));
+export function captureHouseProtection(project: Project, mapIds?: ReadonlySet<string>): HouseSnapshot[] {
+  const maps = mapIds
+    ? [...mapIds].map((id) => project.maps[id]).filter((m): m is GameMap => Boolean(m))
+    : Object.values(project.maps);
+  return maps.flatMap((map) => ownerships(map).map((owner) => snapshotHouse(map, owner)));
 }
 
 // Draft-local seals do not persist or follow clones. Durable ownership lives in existing map metadata.
@@ -135,10 +138,10 @@ export function registerCompletedHouse(project: Project, map: GameMap, fields: O
 function sameOwner(a: HouseSnapshot, b: HouseSnapshot): boolean {
   return a.mapId === b.mapId && a.source === b.source && a.id === b.id;
 }
-export function newlyBuiltHouseSnapshots(project: Project, before: readonly HouseSnapshot[]): HouseSnapshot[] {
+export function newlyBuiltHouseSnapshots(project: Project, before: readonly HouseSnapshot[], mapIds?: ReadonlySet<string>): HouseSnapshot[] {
   const seals = completedInDraft.get(project) ?? [];
   // Village registration is still at the end of its pipeline in Phase 1, not an internal early seal.
-  return [...seals, ...captureHouseProtection(project).filter((house) =>
+  return [...seals, ...captureHouseProtection(project, mapIds).filter((house) =>
     !before.some((old) => sameOwner(old, house)) && !seals.some((seal) => sameOwner(seal, house)))];
 }
 
@@ -249,8 +252,9 @@ function boundsTouch(a: HouseIndex, b: HouseIndex): boolean {
  * 여기였다(2026-09-15 CPU 프로파일, output/evidence/db-tab-perf/profile-regions-after.txt).
  * 판정은 그대로 두고, 소유자 색인과 셀 키 집합을 한 번만 만들도록 끌어올렸다.
  */
-export function assertHouseProtection(before: readonly HouseSnapshot[], project: Project, built: readonly HouseSnapshot[]): void {
-  const after = captureHouseProtection(project);
+export function assertHouseProtection(before: readonly HouseSnapshot[], project: Project, built: readonly HouseSnapshot[], mapIds?: ReadonlySet<string>): void {
+  if (mapIds && mapIds.size === 0 && before.length === 0 && built.length === 0) return;
+  const after = captureHouseProtection(project, mapIds);
   const keys = new Map<HouseSnapshot, HouseIndex>();
   const afterByOwner = new Map<string, HouseSnapshot[]>();
   for (const owner of after) {

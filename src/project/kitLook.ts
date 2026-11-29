@@ -68,6 +68,11 @@ export function activeTilesetLook(tileset: Pick<TilesetDef, "id" | "look">): Til
   return tileset.look ?? activeLookOf?.(tileset.id);
 }
 
+/** 지금 구간에 실행기(withToolLook)가 겉모습 조회기를 열었는가 — 열렸으면 activeTilesetLook 이 잠금 규칙까지 반영한 정본이다. */
+export function hasActiveTilesetLookResolver(): boolean {
+  return activeLookOf !== undefined;
+}
+
 /**
  * 글자열 해시(FNV-1a) + 끝 섞기. 끝 섞기가 없으면 낮은 비트가 열쇠의 낮은 비트만 따라간다 — 변형 수가 같은(2·4장) 종류들이
  * 게임마다 늘 같은 짝으로 갈려 «모습» 이 서너 가지뿐이 된다(실측: 우물·벤치가 여섯 게임에서 같은 순번으로 갈렸다).

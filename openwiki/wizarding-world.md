@@ -16,7 +16,33 @@
 | 팔레트 | 해리포터 테마 42색(`wzlib.PAL`)만, 알파 0/255 |
 | 캐릭터 시트 | `public/assets/generated/charsets/Wizarding<N>.png` (288×256, 8명/장, 24×32·3프레임×4방향, 행 위·오른쪽·아래·왼쪽). 자원 id `oprn-charset-wizarding<n>`, 그룹 "Wizarding" |
 
-## 현재 굽기 (2026-10-07)
+## Carbon Medium v2 전면 리뉴얼 (2026-11-29)
+
+기존 42색 파편 키트 628개를 `src/assets/retiredObjects.json` 으로 은퇴시키고(기존 저장 맵·계단 계약 호환을 위해 타일 번호 `0..2869` 는 그대로 보존), `object-gen-v2` Carbon Medium (`gemini-4-carbon`, `thought_level: medium`, 잠금 팔레트 `fable-city.json` `pv=0, av=0, #000000=0`) 1-pass 스프라이트 **64종 신규 제작 + Phase 7 15종 = 총 79종 통합 키트**로 야외·실내를 전면 교체했다(번들 출구 상태: «3/4 관문 미통과 — 오너 면제», `owner-ogv2-wizarding-v2-2026-11-29`).
+
+- **야외 구성기 (`src/project/wizardingWorldComposer.ts`, 도구 `compose_wizarding_world_map` · `link_wizarding_world_interior`)**:
+  - `castle_courtyard`(호그와트 고딕 성채 중정: 대연회장 본관·시계탑·천문탑·약초학 온실·부엉이 우편탑·멧돼지 교문 아치·회랑·분수대)
+  - `hogsmeade_village`(호그스미드 눈 덮인 상점가: 스리브룸스틱스·허니듀크·지팡이점·마법약방·마법서점·장난감점·우편탑·오두막·무인 마차)
+  - `quidditch_pitch`(야외 퀴디치 경기장: 백선 경기 잔디·4기숙사 관람탑·황금 삼연속 골대·공 궤짝과 빗자루 거치대)
+  - `black_lake`(검은 호수 선착장: 검은 호수 수면·구름다리 석교·고딕 보트창고·등불 나룻배·커다란 버드나무)
+  - `forbidden_forest`(금지된 숲 가장자리: 숲지기 오두막·대왕 호박밭·고대 전나무·버드나무·무인 마차)
+  - `greenhouse_grounds`(약초학 유리온실 단지·정원)
+- **다실 실내 구성 (`src/assets/wizardingRoomSpec.json` + `src/assets/wizardingRoomTemplates.json`, `build_hand_interior_room`)**:
+  - 고유 실내 바닥 6종(`wz-v2-in-floor-limestone` · `oak` · `dungeon` · `terracotta` · `candy-check` · `carpet-crimson`) + 고유 실내 벽면 5종(`wz-v2-in-wall-castle-arch` · `portrait` · `greenhouse` · `sweetshop` · `dungeon`) + 열린 고딕 아치 통로문(`wz-v2-in-door-gothic`) + Carbon 실내 가구 32종.
+  - 방 구성 프로그램 11종(`wz-great-hall`, `wz-common-room`, `wz-dorm`, `wz-potions`, `wz-library`, `wz-greenhouse`, `wz-infirmary`, `wz-owlery`, `wz-honeydukes`, `wz-wandshop`, `wz-three-broomsticks`)을 `WORLDS.wizarding_world`(`src/ai/v2/place/world.ts`)에 연결했다.
+- **v3 바닥·오토타일 전면 재작화 (`wizarding-ogv2-v3`, `owner-ogv2-wizarding-v3-floors-2026-11-29`)**:
+  - 야외 바탕 `4×4`(64px) 토로이달 심리스 2종(`wz-v3-ter-highland-grass`, `wz-v3-ter-snowfield`) + 47-모양 256-마스크 블롭 오토타일 5종(`wz-v3-at-black-lake`, `wz-v3-at-flagstone-road`, `wz-v3-at-snow-cobble`, `wz-v3-at-forest-dirt`, `wz-v3-at-quidditch-turf`, 각 47 가장자리 + `4×4` 16칸 `interiorVariants`).
+  - 실내 `4×4`(64px) 저대비(`ΔL ≤ 15`) 바닥 8종(`wz-v3-in-floor-flagstone` · `oak-wide` · `carpet-burgundy` · `dungeon-slate` · `sweet-terrazzo` · `greenhouse-loam` · `infirmary-marble` · `walnut-herringbone`)을 11개 방 구성 프로그램(`wizardingRoomTemplates.json`) 기본 바닥으로 채택했다.
+- **v2/v3 굽기·참고문서 명령**:
+  ```bash
+  python3 scripts/content/ogv2-wizarding-v2/pack_wizarding_v2.py
+  python3 scripts/content/ogv2-wizarding-v3/build_autotiles_v3.py
+  python3 scripts/content/ogv2-wizarding-v3/pack_wizarding_v3.py
+  python3 scripts/content/wizarding/bake_wz_v2.py
+  python3 scripts/content/wizarding/bake_refs_wz_v2.py
+  ```
+
+## 옛 굽기 기록 (2026-10-07)
 
 조각 699(native 168 포함) · 오토타일 6 · 움직이는 칸 101 · 키트 636 · 칸 2,508(53행) · 인물·생물 35명(`Wizarding1`~`5`) · 참고문서 17용도·문서 64·그림 97 · 장소 18곳(빌더가 지은 16판 + 빌더에 없는 장면 2: 눈 덮인 우체국 골목·숲 가장자리) · 검수 거절 0.
 

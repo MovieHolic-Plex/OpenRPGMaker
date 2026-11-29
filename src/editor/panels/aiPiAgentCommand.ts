@@ -379,6 +379,7 @@ export async function runPiCommand(
       : "같은 맵의 조수 작업이 이미 진행 중이에요. 앞선 작업이 끝난 뒤 다시 요청해 주세요.");
     return false;
   }
+  if (surface.signal) editorAiMapRuns.bindSignal(surface.signal, claim.release);
   try { return await runOwnedPiCommand(command, surface, options, projectKey); }
   finally { claim.release(); }
 }

@@ -7,6 +7,8 @@
 // 두 묶음이 각자 출발 칸에서 걸어(타일 통행 + 이동 이벤트 + 늘 막는 이벤트) 닿는 레버를 당기면 그 문이 열리고,
 // 더 열 문이 없을 때까지 되풀이해 두 묶음이 모두 합류 칸에 닿아야 한다. 안 풀리면 쓰지 않고 거절한다.
 import { canMove } from '@/project/collision';
+import { readTileset } from '@/project/lazyTilesetRead';
+import { readMapsValues } from './changeset';
 import { eventAlwaysBlocks } from '@/project/eventPassageBlock';
 import type { Command, EventPage, GameEvent, GameMap, Project } from '@/project/types';
 import { roJosa, withJosa } from '@/util/josa';
@@ -45,7 +47,7 @@ const PEDESTAL = 'bd-pick-dungeon-theme-crystal-pedestal';
 type KitRow = { tiles?: number[]; upperTiles?: number[] };
 type Kit = { id: string; width: number; height: number; rows: KitRow[] };
 function kitIn(project: Project, map: GameMap, id: string, look: string): Kit {
-  const kits = (project.tilesets[map.tilesetId] as unknown as { structureKits?: Kit[] } | undefined)?.structureKits ?? [];
+  const kits = (readTileset(project.tilesets, map.tilesetId) as unknown as { structureKits?: Kit[] } | undefined)?.structureKits ?? [];
   const kit = kits.find((entry) => entry.id === id);
   if (!kit) throw new ToolError(`${look} 모양은 이 맵 칩셋(${map.tilesetId})에 키트 '${id}' 가 없어 쓸 수 없습니다 — 기본 모양을 쓰세요.`, { code: 'party-split-look-missing', mapId: map.id });
   return kit;
@@ -332,7 +334,9 @@ export const PARTY_SPLIT_TOOLS: readonly ToolDefinition[] = [
 
       // 같은 id 로 다시 부르면 앞서 지은 이벤트를 치운다(모든 맵).
       let removed = 0;
-      for (const map of Object.values(draft.maps)) {
+      for (const roMap of readMapsValues(draft)) {
+        if (!roMap.events.some((event) => event.id.startsWith(`${id}_`) && OWN_EVENT.test(event.id.slice(id.length + 1)))) continue;
+        const map = draft.maps[roMap.id]!;
         const before = map.events.length;
         map.events = map.events.filter((event) => !(event.id.startsWith(`${id}_`) && OWN_EVENT.test(event.id.slice(id.length + 1))));
         removed += before - map.events.length;
@@ -368,7 +372,7 @@ export const PARTY_SPLIT_TOOLS: readonly ToolDefinition[] = [
 
       // 풀리는가 — 남의 늘 막는 이벤트와 이 도구의 레버·전환 지점(막는 기물)은 지나갈 수 없다.
       const staticBlocked = new Set<string>();
-      for (const map of Object.values(draft.maps)) for (const event of map.events) if (eventAlwaysBlocks(event)) staticBlocked.add(`${map.id}:${event.x},${event.y}`);
+      for (const map of readMapsValues(draft)) for (const event of map.events) if (eventAlwaysBlocks(event)) staticBlocked.add(`${map.id}:${event.x},${event.y}`);
       for (const pair of levers) staticBlocked.add(keyOf(pair.lever));
       for (const group of groups) staticBlocked.add(keyOf(group.switchAt));
       for (const group of groups) {

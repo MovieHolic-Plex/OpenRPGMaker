@@ -603,16 +603,6 @@
   color: var(--accent);
 }
 
-.selection-action-chip.selection-action-stamp.is-active {
-  background: var(--accent-muted);
-  box-shadow: inset 0 0 0 1.5px var(--accent);
-  color: var(--accent);
-}
-
-.selection-action-chip.selection-action-stamp.is-active > svg {
-  fill: currentColor;
-}
-
 @media (max-width: 599px) {
   .selection-action-chips,
   .selection-action-chips.build-palette-floating {

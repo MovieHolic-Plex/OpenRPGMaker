@@ -388,6 +388,8 @@ export default defineConfig(({ mode }) => {
     proxy: Object.keys(proxy).length > 0 ? proxy : undefined,
   },
   build: {
+    // CI `fast` 잡은 번들 컴파일만 확인하고 dist/ 를 폐기하므로 public/ 복사를 건너뛸 수 있다(기본 빌드는 그대로 true).
+    copyPublicDir: process.env.OPRN_SKIP_PUBLIC_COPY !== "1",
     // MPA: 루트 index.html(에디터)과 시작 화면을 각각 엔트리로 빌드한다(타일 배치 벤치마크 사이트는 2026-10-07 저작권 정리로 지웠다).
     // `main` 을 명시해야 기본 엔트리(index.html)가 엔트리 추가 시 사라지지 않는다.
     rollupOptions: {

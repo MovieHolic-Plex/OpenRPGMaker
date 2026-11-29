@@ -155,10 +155,9 @@ export const VILLAGE_TYPES: readonly VillageType[] = [
     recipe: "그 종류로는 짓지 않는다 — 바위 문·용광로 그림이 없다. 대신 산골 마을을 짓는다",
     words: /드워프\S*\s*(?:산악\s*)?(?:마을|요새|도시)?|난쟁이\s*마을|dwarf|dwarven/iu,
     gap: "드워프 바위 문·산속 요새 그림이 없다", gapId: "dwarf-kit", nearest: ["mountain-village"] }),
-  T({ id: "wizard-village", ko: "마법사 마을(호그스미드풍)", era: "fantasy", chipset: null, status: "needs-art",
-    recipe: "그 종류로는 짓지 않는다 — 마법 학교 칩셋(wizarding_world)은 공간 13종과 18×14 우체국 골목 예제뿐, 마을 거리 그림이 없다",
-    words: /마법\s*(?:사\s*)?마을|호그스미드|마법사의?\s*마을|wizard\s*village|hogsmeade/iu,
-    gap: "마법 마을 상점 줄·거리 그림이 없다", gapId: "wizard-village-kit", nearest: ["snow-village-beodeul"] }),
+  T({ id: "wizard-village", ko: "마법사 마을(호그스미드풍)", era: "fantasy", chipset: "wizarding_world", status: "ready",
+    recipe: "create_map({id:\"<new_map_id>\", tilesetId:\"wizarding_world\"}) → compose_wizarding_world_map({mapId:\"<new_map_id>\", style:\"hogsmeade_village\"})",
+    words: /마법\s*(?:사\s*)?마을|호그스미드|마법사의?\s*마을|wizard\s*village|hogsmeade/iu }),
 
   // ── 동아시아 옛날 ──
   T({ id: "joseon-village", ko: "조선 마을", era: "eastasia", chipset: "joseon_baram", status: "ready",

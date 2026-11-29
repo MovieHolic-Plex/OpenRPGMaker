@@ -409,6 +409,8 @@ export const TOOL_LABELS: Readonly<Record<string, ToolLabelEntry>> = {
   link_desert_east_interior: world("사막·동양 실내 잇기", "door"),
   list_wizarding_spaces: inspect("마법 학교 공간 찾기", "book"),
   build_wizarding_space: build("마법 학교 공간 짓기", "house"),
+  compose_wizarding_world_map: build("마법 학교·호그스미드 맵 짜기", "map"),
+  link_wizarding_world_interior: world("마법 학교 실내 잇기", "door"),
   compose_pirate_isles_map: build("해적 군도 맵 짜기", "map"),
   compose_sengoku_edo_map: build("전국·에도 맵 짜기", "map"),
   link_sengoku_edo_interior: world("전국·에도 실내 잇기", "door"),

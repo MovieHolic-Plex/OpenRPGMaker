@@ -5,6 +5,7 @@
 // 조립 규칙은 src/editor/handInterior/builder.ts, 칸 사전은 src/assets/handInteriorSpec.json · jpInteriorSpec.json.
 import { withHandInteriorEdit } from "@/editor/handInterior/edit";
 import { fitStairTransfers } from "@/project/stairs/fit";
+import { findPlacedStairs } from "@/project/stairs/detect";
 import { describeSpecStairEntrance } from "@/project/stairs/contract";
 import { buildHandInteriorLayers, roomSpecOf, HAND_INTERIOR_SPEC, HAND_INTERIOR_SPECS, HAND_INTERIOR_TILESET_ID, JP_INTERIOR_SPEC, JP_INTERIOR_TILESET_ID, WIZARDING_INTERIOR_SPEC, WIZARDING_INTERIOR_TILESET_ID, SENGOKU_INTERIOR_SPEC, SENGOKU_INTERIOR_TILESET_ID, MURIM_INTERIOR_SPEC, MURIM_INTERIOR_TILESET_ID, CAMPUS_INTERIOR_SPEC, MODERN_CITY_INTERIOR_SPEC, MODERN_CITY_INTERIOR_TILESET_ID, HandInteriorError, VEHICLE_DOORS, type HandInteriorInput, type HandInteriorLayers, type HandInteriorSpec } from "@/editor/handInterior/builder";
 import { roomIndex, roomParts, searchParts, fullRow, shortRow } from "@/editor/handInterior/parts";
@@ -17,7 +18,9 @@ import { createWizardingWorldTileset, ensureWizardingWorldTileset } from "@/proj
 import { createModernCityTileset, ensureModernCityTileset } from "@/project/defaults/modernCity";
 import { kitHandObjects } from "@/project/roomKit";
 import { passabilityOf } from "@/project/collision";
+import { readMap, readTileset } from "@/project/lazyTilesetRead";
 import { isEntranceArt } from "@/ai/v2/place/entrances";
+import { readMapsValues, readOnlyTilesetsView } from "./changeset";
 import { isUntouchedMap } from "@/project/projectBlankness";
 import type { Command, GameEvent, GameMap, Project, TilesetDef } from "@/project/types";
 import { workshopHandObjects } from "@/project/workshopTiles";
@@ -68,8 +71,8 @@ function roomTilesetIds(project: Project): string[] {
  * 2026-10-08 조수 시험: 일본 집을 tileset 없이 floor:"flooring" 으로 불러 v5 바닥 목록과 함께 거부됐다.
  */
 function inferTileset(project: Project, args: Record<string, unknown>): string {
-  const map = typeof args.mapId === "string" ? project.maps[args.mapId] : undefined;
-  if (map && (HAND_INTERIOR_SPECS[map.tilesetId] || roomSpecOf(project.tilesets[map.tilesetId]))) return map.tilesetId;
+  const map = typeof args.mapId === "string" ? readMap(project.maps, args.mapId) : undefined;
+  if (map && (HAND_INTERIOR_SPECS[map.tilesetId] || roomSpecOf(readTileset(project.tilesets, map.tilesetId)))) return map.tilesetId;
   for (const [key, id] of [["floors", args.floor], ["walls", args.wall]] as const) {
     const found = typeof id === "string" ? INFER_IDS.filter((t) => HAND_INTERIOR_SPECS[t]![key][id]) : [];
     if (found.length === 1) return found[0]!;
@@ -83,9 +86,10 @@ function inferTileset(project: Project, args: Record<string, unknown>): string {
   const nameWantsJp = jpRe.test(nameText);
   const nameWantsCampus = campusRe.test(nameText);
   const nameWantsModernCity = modernCityRe.test(nameText) && !nameWantsJp;
-  const hasJp = Object.values(project.maps).some((m) => m.tilesetId === JP_INTERIOR_TILESET_ID);
-  const hasCampus = Object.values(project.maps).some((m) => m.tilesetId === "modern_campus");
-  const hasModernCity = Object.values(project.maps).some((m) => m.tilesetId === MODERN_CITY_INTERIOR_TILESET_ID);
+  const allMaps = readMapsValues(project);
+  const hasJp = allMaps.some((m) => m.tilesetId === JP_INTERIOR_TILESET_ID);
+  const hasCampus = allMaps.some((m) => m.tilesetId === "modern_campus");
+  const hasModernCity = allMaps.some((m) => m.tilesetId === MODERN_CITY_INTERIOR_TILESET_ID);
   const prog = args.layout && typeof args.layout === "object" ? (args.layout as Record<string, unknown>).program : undefined;
   if (typeof prog === "string" && prog.trim()) {
     const p = prog.trim();
@@ -127,8 +131,9 @@ function interiorPrograms(tilesetId: string) {
 }
 function pickTileset(project: Project, args: Record<string, unknown>): string {
   const t = typeof args.tileset === "string" && args.tileset.trim() ? args.tileset.trim() : inferTileset(project, args);
-  if (!HAND_INTERIOR_SPECS[t] && !roomSpecOf(project.tilesets[t])) {
-    const known = project.tilesets[t] ? ` 사용자에게 「자료집 → 타일 → ${project.tilesets[t]!.name} → 방 짓기」 탭에서 바닥·벽면·천장 칸을 골라 역할표를 만들어 달라고 안내한다(1분이면 된다).` : "";
+  if (!HAND_INTERIOR_SPECS[t] && !roomSpecOf(readTileset(project.tilesets, t))) {
+    const ts = readTileset(project.tilesets, t);
+    const known = ts ? ` 사용자에게 「자료집 → 타일 → ${ts.name} → 방 짓기」 탭에서 바닥·벽면·천장 칸을 골라 역할표를 만들어 달라고 안내한다(1분이면 된다).` : "";
     throw new ToolError(`실내 칩셋 "${t}" 은 방 짓기 역할표가 없다 — 지금 쓸 수 있는 칩셋: ${roomTilesetIds(project).join(", ")}.${known}`, { code: "unknown-tileset" });
   }
   return t;
@@ -162,7 +167,7 @@ function ensureInteriorTileset(draft: Project, id: string): TilesetDef | undefin
 let bundledWizarding: TilesetDef | undefined;
 function specFor(project: Project, tilesetId: string): HandInteriorSpec {
   // 프로젝트에 아직 마법 학교 칩셋이 없으면(짓기 전 목록 보기) 번들 정의의 조립 부품을 읽는다.
-  const tileset = project.tilesets[tilesetId] ?? (tilesetId === WIZARDING_INTERIOR_TILESET_ID ? (bundledWizarding ??= createWizardingWorldTileset()) : undefined);
+  const tileset = readTileset(project.tilesets, tilesetId) ?? (tilesetId === WIZARDING_INTERIOR_TILESET_ID ? (bundledWizarding ??= createWizardingWorldTileset()) : undefined);
   const base = roomSpecOf(tileset) ?? HAND_INTERIOR_SPECS[tilesetId]!;
   const kits = Object.keys(base.objects).length ? {} : kitHandObjects(tileset);
   const workshop = workshopHandObjects(tileset);
@@ -287,7 +292,7 @@ function snapArrivalsToTravelArt(draft: Project, notes: string[]): void {
         if (!returns.length || returns.some((e) => Math.max(Math.abs(e.x - t.x), Math.abs(e.y - t.y)) <= 1)) continue;
         const above = returns.find((e) => e.x === t.x && e.y === t.y - 2);
         if (!above) continue;
-        const tileset = draft.tilesets[target.tilesetId];
+        const tileset = readTileset(draft.tilesets, target.tilesetId);
         const idx = (t.y - 1) * target.width + t.x;
         const p = tileset ? passabilityOf(tileset, target.lowerTiles[idx] ?? -1, target.lowerOverlayTiles?.[idx] ?? -1, target.upperTiles[idx] ?? -1, target.upperOverlayTiles?.[idx] ?? -1) : null;
         if (!p || !(p.up || p.down || p.left || p.right)) continue;
@@ -996,8 +1001,8 @@ export const BUILD_HAND_INTERIOR_ROOM_TOOL: ToolDefinition = {
     if (existing && !existingUntouched && !(args.replace === true && existing.tilesetId === tilesetId)) {
       throw new ToolError(existing.tilesetId === tilesetId
         ? `맵 ${mapId} 가 이미 있다 — 다시 지으려면 replace:true`
-        : roomSpecOf(draft.tilesets[existing.tilesetId])
-          ? `맵 ${mapId} 는 칩셋 ${existing.tilesetId}(${draft.tilesets[existing.tilesetId]!.name}) 맵이다 — 이 맵에 지으려면 tileset:"${existing.tilesetId}"·replace:true 로 부른다(그 칩셋 바닥·벽면 id 는 list_hand_interior_parts({tileset:"${existing.tilesetId}"})). 다른 칩셋으로 지으려면 새 mapId`
+        : roomSpecOf(readTileset(draft.tilesets, existing.tilesetId))
+          ? `맵 ${mapId} 는 칩셋 ${existing.tilesetId}(${readTileset(draft.tilesets, existing.tilesetId)!.name}) 맵이다 — 이 맵에 지으려면 tileset:"${existing.tilesetId}"·replace:true 로 부른다(그 칩셋 바닥·벽면 id 는 list_hand_interior_parts({tileset:"${existing.tilesetId}"})). 다른 칩셋으로 지으려면 새 mapId`
           : `맵 ${mapId} 는 다른 칩셋(${existing.tilesetId}) 맵이다 — 새 mapId 로 짓는다`, { code: "map-exists", mapId });
     }
     const name = typeof args.name === "string" && args.name.trim() ? args.name.trim() : existing?.name ?? "실내";
@@ -1061,7 +1066,11 @@ export const BUILD_HAND_INTERIOR_ROOM_TOOL: ToolDefinition = {
     draft.maps[mapId] = map;
     snapArrivalsToTravelArt(draft, doorNotes);
     // 계단 입구 계약: 이 맵과 links 로 이은 맵의 계단 이동을 계단 그림 칸·앞 칸(등지는 방향)으로 맞춘다(project/stairs/fit.ts).
-    doorNotes.push(...fitStairTransfers(draft, [mapId, ...new Set(links.map((l) => l.toMapId).filter((id) => id !== mapId))]));
+    const roStairView = readOnlyTilesetsView(draft);
+    const stairMapIds = [mapId, ...new Set(links.map((l) => l.toMapId).filter((id) => id !== mapId))];
+    if (stairMapIds.some((id) => { const m = readMap(draft.maps, id); return m ? findPlacedStairs(roStairView, m).some((s) => s.contract.leads !== "same") : false; })) {
+      doorNotes.push(...fitStairTransfers(roStairView, stairMapIds));
+    }
     const trimNote = trimmed.trimmed
       ? `평면 바깥 막힌 여백을 잘라 ${built.width}×${built.height} 로 지었다 — 입력 좌표는 왼쪽 ${trimmed.dx}·위 ${trimmed.dy} 칸만큼 옮겨졌다. 이후 이 맵 좌표는 새 기준을 쓴다.`
       : "";
