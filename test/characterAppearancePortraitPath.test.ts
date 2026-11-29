@@ -103,7 +103,8 @@ describe("assistant appearance portrait path", () => {
     expect(painted).not.toMatch(/#D9D9D9/);
     expect(painted.toLowerCase()).not.toMatch(/cel[- ]?anime|opaque background/);
     expect(painted.toLowerCase()).toMatch(/happy|smile|smooth|painted|watercolor/);
-    expect(painted.toLowerCase()).not.toMatch(/grid|spritesheet|4\s*[x×]\s*4/);
+    expect(painted.toLowerCase()).toMatch(/not a relabeled grid|separate single portrait/);
+    expect(painted.toLowerCase()).not.toMatch(/output a (?:sprite\s*)?sheet|pack(?:ed)? as a 4\s*[x×]\s*4/);
   });
 
   it("collects identity refs first and optional style exemplars after", async () => {
