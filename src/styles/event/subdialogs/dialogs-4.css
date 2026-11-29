@@ -298,7 +298,7 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
   .event-subdialog-window.full .shop-stock-editor {
-    border-left: 1px solid var(--border-subtle, rgba(42,37,33,.20));
+    border-left: 1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 20%, transparent));
     border-top: 0;
     padding-left: 14px;
     padding-top: 0;
@@ -328,7 +328,7 @@
 }
 
 .inn-command-preset.active {
-  background: color-mix(in srgb, var(--accent) 22%, var(--bg-raised, #FFFDF8));
+  background: color-mix(in srgb, var(--accent) 22%, var(--bg-raised));
   border-color: var(--accent);
   color: var(--accent);
 }
@@ -670,7 +670,7 @@
 /* ── 커맨드 팔레트 — 검색 우선 리스트 ───────────────────────────── */
 .event-command-picker-search-row {
   padding: 10px 12px;
-  border-bottom: 1px solid var(--mk-line, rgba(42,37,33,.12));
+  border-bottom: 1px solid var(--mk-line, color-mix(in srgb, var(--text-1) 12%, transparent));
 }
 
 .event-command-picker-search {

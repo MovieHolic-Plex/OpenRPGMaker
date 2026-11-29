@@ -375,7 +375,7 @@
   "d95cb3af2176": "[components.components] flex",
   "da0de8ecc6a9": "[components.components] linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px)",
   "db288fd8cd18": "[components.components] var(--text-3)",
-  "db294b51af5a": "[components.components] rgba(42, 37, 33, 0.32)",
+  "db294b51af5a": "[components.components] color-mix(in srgb, var(--text-1) 32%, transparent)",
   "dbca3da8aa79": "[components.components] center",
   "dbe46920c16a": "[components.components] 18px",
   "de75ec32e173": "[components.components] grid",

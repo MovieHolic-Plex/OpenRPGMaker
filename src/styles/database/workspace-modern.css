@@ -63,7 +63,7 @@
 /* ── 목록 창 ─────────────────────────────────────────────────────────────── */
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-ws-list-pane {
-  background: var(--db-studio-surface, var(--db-studio-surface));
+  background: var(--db-studio-surface);
   border: 1px solid var(--db-studio-border-subtle, rgba(15, 23, 42, 0.08));
   border-radius: 10px;
   box-sizing: border-box;
@@ -103,18 +103,18 @@
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-ws-search input {
-  background: var(--db-studio-surface, var(--db-studio-surface));
+  background: var(--db-studio-surface);
   border: 1px solid var(--db-studio-border-default, rgba(15, 23, 42, 0.1));
   border-radius: 8px;
   box-sizing: border-box;
-  color: var(--db-studio-text-1, var(--db-studio-text-1));
+  color: var(--db-studio-text-1);
   font: 400 12px/1.5 var(--font-ui);
   padding: 6px 10px;
   width: 100%;
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-ws-search input:focus-visible {
-  border-color: var(--db-studio-accent, var(--db-studio-accent));
+  border-color: var(--db-studio-accent);
   outline: none;
   box-shadow: 0 0 0 3px var(--db-studio-accent-soft, color-mix(in srgb, var(--accent) 8%, transparent));
 }
@@ -160,7 +160,7 @@
 /* ── 상세 창 ─────────────────────────────────────────────────────────────── */
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-ws-detail {
-  background: var(--db-studio-surface, var(--db-studio-surface));
+  background: var(--db-studio-surface);
   border: 1px solid var(--db-studio-border-subtle, rgba(15, 23, 42, 0.08));
   border-radius: 10px;
   box-sizing: border-box;
@@ -192,7 +192,7 @@
 /* ── 히어로 ──────────────────────────────────────────────────────────────── */
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-ws-hero {
-  background: var(--db-studio-surface, var(--db-studio-surface));
+  background: var(--db-studio-surface);
   box-sizing: border-box;
   display: flex;
   /* 좁은 폭(390)에서 제목·설명이 한 글자씩 세로로 접히지 않게 단추를 아랫줄로 보낸다(qa1124 항목 7). */
@@ -220,7 +220,7 @@
 
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-ws-hero-title {
-  color: var(--db-studio-text-1, var(--db-studio-text-1));
+  color: var(--db-studio-text-1);
   margin: 0;
   min-width: 0;
   overflow: hidden;
@@ -244,7 +244,7 @@
   background: var(--db-studio-accent-soft, color-mix(in srgb, var(--accent) 8%, transparent));
   border: 1px solid var(--db-studio-accent-border, color-mix(in srgb, var(--accent) 16%, transparent));
   border-radius: 999px;
-  color: var(--db-studio-accent, var(--db-studio-accent));
+  color: var(--db-studio-accent);
   white-space: nowrap;
 }
 
@@ -276,7 +276,7 @@
   background: transparent;
   border: 0;
   border-bottom: 2px solid transparent;
-  color: var(--db-studio-text-2, var(--db-studio-text-2));
+  color: var(--db-studio-text-2);
   cursor: pointer;
   display: inline-flex;
   flex: 0 0 auto;
@@ -295,19 +295,19 @@
 .database-modal-backdrop .database-modal-window .database-modal-body .db-ws-section-tab:disabled { opacity: 0.45; cursor: default; }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-ws-section-tab:hover {
-  color: var(--db-studio-text-1, var(--db-studio-text-1));
+  color: var(--db-studio-text-1);
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-ws-section-tab.active,
 .database-modal-backdrop .database-modal-window .database-modal-body .db-ws-section-tab[aria-selected="true"] {
-  border-bottom-color: var(--db-studio-accent, var(--db-studio-accent));
-  color: var(--db-studio-accent, var(--db-studio-accent));
+  border-bottom-color: var(--db-studio-accent);
+  color: var(--db-studio-accent);
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-ws-section-badge {
-  background: var(--db-studio-inset, var(--db-studio-inset));
+  background: var(--db-studio-inset);
   border-radius: 999px;
-  color: var(--db-studio-text-3, var(--db-studio-text-3));
+  color: var(--db-studio-text-3);
   font: 600 10.5px/16px var(--font-ui);
   padding: 0 6px;
 }
@@ -358,7 +358,7 @@
 .database-modal-backdrop .database-modal-window .database-modal-body .db-ws-card-toggle {
   background: transparent;
   border: 0;
-  color: var(--db-studio-text-3, var(--db-studio-text-3));
+  color: var(--db-studio-text-3);
   cursor: pointer;
   font-size: 11px;
   line-height: 1;
@@ -411,23 +411,23 @@
 /* 카드 안 액션 버튼은 내용 폭만 쓴다 — grid 자식 기본 stretch 로 전폭이 되던 문제. */
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-ws-readout {
-  background: var(--db-studio-inset, var(--db-studio-inset));
+  background: var(--db-studio-inset);
   border: 1px solid var(--db-studio-border-subtle, rgba(15, 23, 42, 0.08));
   border-radius: 8px;
-  color: var(--db-studio-text-1, var(--db-studio-text-1));
+  color: var(--db-studio-text-1);
   font: 700 15px/1 var(--font-mono);
   justify-self: start;
   padding: 8px 14px;
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-ws-usage {
-  color: var(--db-studio-text-3, var(--db-studio-text-3));
+  color: var(--db-studio-text-3);
   font: 400 12px/1.6 var(--font-ui);
   margin: 0;
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-ws-usage-active {
-  color: var(--db-studio-text-1, var(--db-studio-text-1));
+  color: var(--db-studio-text-1);
   font-weight: 500;
 }
 
@@ -446,16 +446,16 @@
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-ws-range-label {
-  color: var(--db-studio-text-3, var(--db-studio-text-3));
+  color: var(--db-studio-text-3);
   font: 600 10.5px/1.4 var(--font-ui);
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-ws-range input {
-  background: var(--db-studio-surface, var(--db-studio-surface));
+  background: var(--db-studio-surface);
   border: 1px solid var(--db-studio-border-default, rgba(15, 23, 42, 0.1));
   border-radius: 7px;
   box-sizing: border-box;
-  color: var(--db-studio-text-1, var(--db-studio-text-1));
+  color: var(--db-studio-text-1);
   font: 400 12px/1.5 var(--font-ui);
   min-height: 30px;
   padding: 4px 8px;
@@ -464,7 +464,7 @@
 
 /* 스토리 플래그 목록도 카드 어휘에 맞춘다(마크업은 계약상 그대로). */
 .database-modal-backdrop .database-modal-window .database-modal-body .db-ws-detail-body .db-story-flag-list {
-  background: var(--db-studio-surface, var(--db-studio-surface));
+  background: var(--db-studio-surface);
   border: 1px solid var(--db-studio-border-subtle, rgba(15, 23, 42, 0.08));
   border-radius: 10px;
   display: grid;
@@ -473,7 +473,7 @@
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-ws-detail-body .db-story-flag-list .db-utility-heading {
-  color: var(--db-studio-text-1, var(--db-studio-text-1));
+  color: var(--db-studio-text-1);
   font: 700 12.5px/1.4 var(--font-ui);
 }
 
@@ -559,7 +559,7 @@
   background: transparent;
   border: 1px solid transparent;
   border-radius: 6px;
-  color: var(--db-studio-text-3, var(--db-studio-text-3));
+  color: var(--db-studio-text-3);
   cursor: pointer;
   flex: 0 0 auto;
   font: 500 11px/1 var(--font-ui);
@@ -604,7 +604,7 @@
   background: var(--db-studio-accent-soft, color-mix(in srgb, var(--accent) 8%, transparent));
   border: 1px solid var(--db-studio-accent-border, color-mix(in srgb, var(--accent) 16%, transparent));
   border-radius: 12px;
-  color: var(--db-studio-accent, var(--db-studio-accent));
+  color: var(--db-studio-accent);
   display: inline-flex;
   font-size: 20px;
   height: 44px;
@@ -620,7 +620,7 @@
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-ws-empty-title {
-  color: var(--db-studio-text-1, var(--db-studio-text-1));
+  color: var(--db-studio-text-1);
   margin: 0;
   text-transform: none;
 }
@@ -630,7 +630,7 @@
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-ws-empty-desc {
-  color: var(--db-studio-text-2, var(--db-studio-text-2));
+  color: var(--db-studio-text-2);
   margin: 0;
 }
 
@@ -659,9 +659,9 @@
 }
 
 
-.database-modal-backdrop .database-modal-window .database-modal-body .db-ws-stat-good { border-left-color: var(--db-studio-success, var(--db-studio-success)); }
+.database-modal-backdrop .database-modal-window .database-modal-body .db-ws-stat-good { border-left-color: var(--db-studio-success); }
 .database-modal-backdrop .database-modal-window .database-modal-body .db-ws-stat-warn { border-left-color: var(--db-studio-warning); }
-.database-modal-backdrop .database-modal-window .database-modal-body .db-ws-stat-bad { border-left-color: var(--db-studio-danger, var(--db-studio-danger)); }
+.database-modal-backdrop .database-modal-window .database-modal-body .db-ws-stat-bad { border-left-color: var(--db-studio-danger); }
 
 
 
@@ -688,7 +688,7 @@
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-ws-notice-text {
-  color: var(--db-studio-text-1, var(--db-studio-text-1));
+  color: var(--db-studio-text-1);
   font: 500 12px/1.5 var(--font-ui);
   min-width: 0;
 }
@@ -720,10 +720,10 @@
    테두리·배경·높이·폰트가 옆의 살아 있는 숫자 필드와 똑같아서, 클릭해 타이핑해도
    아무 일이 안 일어나는데 이유를 알 수 없었다(감사 G 축). 입력처럼 보이지 않게 한다. */
 .database-modal-backdrop .database-modal-window .database-modal-body .db-state-derived-value {
-  background: var(--db-studio-inset, var(--db-studio-inset));
+  background: var(--db-studio-inset);
   border: 0;
   border-radius: 6px;
-  color: var(--db-studio-text-2, var(--db-studio-text-2));
+  color: var(--db-studio-text-2);
   display: inline-block;
   font: 500 12px/18px var(--font-ui);
   min-width: 0;
@@ -745,7 +745,7 @@
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-term-status {
-  color: var(--db-studio-text-3, var(--db-studio-text-3));
+  color: var(--db-studio-text-3);
   font: 500 10.5px/16px var(--font-ui);
   min-width: 0;
   overflow: hidden;
@@ -754,14 +754,14 @@
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-term-status.is-overridden {
-  color: var(--db-studio-accent, var(--db-studio-accent));
+  color: var(--db-studio-accent);
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-term-revert {
   background: transparent;
   border: 1px solid var(--db-studio-border-default, rgba(15, 23, 42, 0.1));
   border-radius: 6px;
-  color: var(--db-studio-text-2, var(--db-studio-text-2));
+  color: var(--db-studio-text-2);
   cursor: pointer;
   flex: 0 0 auto;
   font: 500 10.5px/1 var(--font-ui);
@@ -770,8 +770,8 @@
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-term-revert:hover {
-  background: var(--db-studio-inset, var(--db-studio-inset));
-  color: var(--db-studio-text-1, var(--db-studio-text-1));
+  background: var(--db-studio-inset);
+  color: var(--db-studio-text-1);
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-term-revert[hidden] {
@@ -792,27 +792,27 @@
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-term-diff-group {
-  background: var(--db-studio-inset, var(--db-studio-inset));
+  background: var(--db-studio-inset);
   border-radius: 999px;
-  color: var(--db-studio-text-3, var(--db-studio-text-3));
+  color: var(--db-studio-text-3);
   flex: 0 0 auto;
   font: 600 10px/16px var(--font-ui);
   padding: 0 7px;
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-term-diff-label {
-  color: var(--db-studio-text-2, var(--db-studio-text-2));
+  color: var(--db-studio-text-2);
   flex: 0 0 auto;
   font: 500 11.5px/1.5 var(--font-ui);
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-term-diff-from {
-  color: var(--db-studio-text-3, var(--db-studio-text-3));
+  color: var(--db-studio-text-3);
   font: 400 11.5px/1.5 var(--font-ui);
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-term-diff-to {
-  color: var(--db-studio-text-1, var(--db-studio-text-1));
+  color: var(--db-studio-text-1);
   font: 600 11.5px/1.5 var(--font-ui);
   min-width: 0;
   overflow: hidden;
@@ -843,9 +843,9 @@
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-ws-usage-where {
-  background: var(--db-studio-inset, var(--db-studio-inset));
+  background: var(--db-studio-inset);
   border-radius: 999px;
-  color: var(--db-studio-text-3, var(--db-studio-text-3));
+  color: var(--db-studio-text-3);
   flex: 0 0 auto;
   font: 600 10px/16px var(--font-ui);
   max-width: 40%;
@@ -856,7 +856,7 @@
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-ws-usage-what {
-  color: var(--db-studio-text-1, var(--db-studio-text-1));
+  color: var(--db-studio-text-1);
   font: 500 11.5px/1.5 var(--font-ui);
   min-width: 0;
   overflow: hidden;

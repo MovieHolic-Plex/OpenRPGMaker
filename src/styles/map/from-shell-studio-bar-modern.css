@@ -141,6 +141,6 @@
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-s);
   background: var(--bg-raised);
-  box-shadow: 0 6px 20px rgba(42, 37, 33, 0.12);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--text-1) 12%, transparent);
   white-space: nowrap;
 }

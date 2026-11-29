@@ -187,7 +187,7 @@
   border-bottom: 5px solid transparent;
   border-left: 7px solid var(--border-subtle);
   border-top: 5px solid transparent;
-  filter: drop-shadow(1px 1px 0 rgba(42, 37, 33, 0.35));
+  filter: drop-shadow(1px 1px 0 color-mix(in srgb, var(--text-1) 35%, transparent));
   height: 0;
   left: 7px;
   top: 7px;

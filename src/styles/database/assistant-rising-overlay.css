@@ -17,7 +17,7 @@
   gap: 6px;
   padding: 6px 12px;
   margin: 6px 0;
-  box-shadow: 0 2px 10px rgba(42, 37, 33, 0.10);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--text-1) 10%, transparent);
 }
 .ai-pending-queue[hidden] {
   display: none !important;
@@ -44,7 +44,7 @@
   padding: 10px 12px;
   font-size: 12px;
   font-weight: 600;
-  box-shadow: 0 4px 16px rgba(42, 37, 33, 0.08);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--text-1) 8%, transparent);
 }
 
 .ai-silenced-banner button {
@@ -55,7 +55,7 @@
   min-height: 30px;
   border-radius: 999px;
   border: 1.5px solid color-mix(in srgb, currentColor 22%, transparent);
-  background: var(--bg-inset, var(--bg-inset));
+  background: var(--bg-inset);
   cursor: pointer;
   transition: background 0.15s, transform 0.1s;
 }

@@ -374,7 +374,7 @@
   "72f99507b830": "[database] center",
   "732304af7f85": "[database] 32px",
   "73e31be91560": "[database] 8px",
-  "742eefe1d7e9": "[database] #efe7d6",
+  "742eefe1d7e9": "[database] var(--bg-inset)",
   "746634b5b86f": "[database] 7px 9px 9px",
   "74aaf8d7dd65": "[database] 2px",
   "74e8f5a7f9f9": "[database] 500 12px/1.2 inherit",

@@ -23,7 +23,7 @@
 
 .event-editor-draft-status[data-state="working"] { color: var(--status-warning, var(--gold)); }
 .event-editor-draft-status[data-state="applied"] { color: var(--status-success, var(--success)); }
-.event-editor-remote-status[data-state="error"] { color: var(--danger, var(--danger)); }
+.event-editor-remote-status[data-state="error"] { color: var(--danger); }
 .event-editor-remote-status[data-state="saved"] { color: var(--status-success, var(--success)); }
 
 /* ── 캔버스 스크롤 셸 상단 여백 — 10-map-tree.css 에서 이관(2026-09-03, 그 파일은 좌측 사이드바 모던 레이어

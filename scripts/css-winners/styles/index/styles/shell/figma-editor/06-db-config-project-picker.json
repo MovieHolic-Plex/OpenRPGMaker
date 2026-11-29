@@ -113,7 +113,7 @@
   "adc0fa3f00b2": "[shell] 1fr",
   "adc681750c84": "[shell] 1.3",
   "add92f634da1": "[shell] 72px",
-  "ae13c3c3b5f0": "[shell] rgba(42, 37, 33, 0.62)",
+  "ae13c3c3b5f0": "[shell] color-mix(in srgb, var(--text-1) 62%, transparent)",
   "aed33b29849b": "[shell] var(--editor-text-muted)",
   "b00caacaa5db": "[shell] center",
   "b0e232791525": "[shell] 10px var(--font-mono)",

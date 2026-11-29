@@ -3,7 +3,7 @@
 .structure-kit-inspector {
   width: 352px;
   background: #fff;
-  border-left: 1px solid var(--border-default, rgba(42, 37, 33, 0.12));
+  border-left: 1px solid var(--border-default, color-mix(in srgb, var(--text-1) 12%, transparent));
   padding: 14px 14px 12px;
   display: flex;
   flex-direction: column;
@@ -15,7 +15,7 @@
 .structure-kit-inspector-title {
   font-size: 14px;
   font-weight: 700;
-  color: var(--text-1, #2A2521);
+  color: var(--text-1);
 }
 
 .structure-kit-field {
@@ -31,13 +31,13 @@
 
 .structure-kit-field input {
   width: 100%;
-  border: 1px solid var(--border-default, rgba(42, 37, 33, 0.12));
+  border: 1px solid var(--border-default, color-mix(in srgb, var(--text-1) 12%, transparent));
   border-radius: 8px;
   padding: 7px 9px;
   font: inherit;
   font-size: 13px;
   background: #fff;
-  color: var(--text-1, #2A2521);
+  color: var(--text-1);
 }
 
 .structure-kit-inspector-meta {
@@ -166,7 +166,7 @@
 }
 
 .structure-kit-part-item {
-  border: 1px solid var(--border-default, rgba(42, 37, 33, 0.12));
+  border: 1px solid var(--border-default, color-mix(in srgb, var(--text-1) 12%, transparent));
   border-radius: 8px;
   padding: 7px 8px;
   display: flex;
@@ -218,7 +218,7 @@
   font-size: 11.5px;
   color: var(--text-2, #5C5348);
   background: var(--bg-inset, #FAF8F5);
-  border: 1px solid var(--border-default, rgba(42, 37, 33, 0.12));
+  border: 1px solid var(--border-default, color-mix(in srgb, var(--text-1) 12%, transparent));
   border-radius: 6px;
   padding: 4px 7px;
 }
@@ -305,7 +305,7 @@
   gap: 6px;
   padding: 8px 9px;
   border-radius: 10px;
-  border: 1px solid var(--border-default, rgba(42, 37, 33, 0.12));
+  border: 1px solid var(--border-default, color-mix(in srgb, var(--text-1) 12%, transparent));
   background: var(--bg-inset, #FAF8F5);
   cursor: pointer;
   text-align: left;
@@ -325,7 +325,7 @@
 .structure-kit-theme-card-title {
   font-size: 12.5px;
   font-weight: 700;
-  color: var(--text-1, #2A2521);
+  color: var(--text-1);
 }
 
 .structure-kit-theme-roles {
@@ -341,7 +341,7 @@
   padding: 3px 6px;
   border-radius: 7px;
   background: #fff;
-  border: 1px solid var(--border-subtle, rgba(42, 37, 33, 0.08));
+  border: 1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 8%, transparent));
 }
 
 .structure-kit-theme-role-thumb {
@@ -391,5 +391,5 @@
 }
 
 .structure-kit-object-fact-value {
-  color: var(--text-1, #2A2521);
+  color: var(--text-1);
 }

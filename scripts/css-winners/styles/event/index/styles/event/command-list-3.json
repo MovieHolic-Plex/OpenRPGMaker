@@ -35,7 +35,7 @@
   "09685c63ca02": "[event] start",
   "098e4af0155b": "[event] column",
   "0a6f15e29229": "[event] var(--accent)",
-  "0a9d33112fa9": "[event] 0 3px 10px rgba(42,37,33,.08)",
+  "0a9d33112fa9": "[event] 0 3px 10px color-mix(in srgb, var(--text-1) 8%, transparent)",
   "0af9ccca64d8": "[event] transparent",
   "0b85bb79780c": "[event] var(--radius-s)",
   "0c06a9361809": "[event] 650",

@@ -53,7 +53,7 @@
   "44810222a434": "[map] 8px",
   "477b67fdcc56": "[map] var(--text-1)",
   "48185be55b48": "[map] 12px",
-  "492409f7d8bd": "[map] 1px solid rgba(42, 37, 33, 0.18)",
+  "492409f7d8bd": "[map] 1px solid color-mix(in srgb, var(--text-1) 18%, transparent)",
   "4c0af8ab2058": "[map] 1",
   "4d45e546b8b3": "[map] 32px",
   "4f5821bf915c": "[map] 32px",

@@ -74,7 +74,7 @@
 
 /* 최대 개수는 비활성 자리표시자다 — 회색이되 읽을 수는 있게(대비 유지). */
 .database-modal-backdrop .database-modal-window .database-modal-body .db-ws-tilesets .db-ws-toolbar > .db-ws-btn[disabled] {
-  color: var(--db-studio-text-2, var(--db-studio-text-2));
+  color: var(--db-studio-text-2);
   opacity: 1;
 }
 
@@ -177,7 +177,7 @@
   border-bottom: 2px solid transparent;
   border-radius: 0;
   box-shadow: none;
-  color: var(--db-studio-text-2, var(--db-studio-text-2));
+  color: var(--db-studio-text-2);
   cursor: pointer;
   display: inline-flex;
   flex: 0 0 auto;
@@ -190,13 +190,13 @@
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-ws-tilesets .db-ws-tileset-rail .tileset-section-tab:hover {
   background: transparent;
-  color: var(--db-studio-text-1, var(--db-studio-text-1));
+  color: var(--db-studio-text-1);
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-ws-tilesets .db-ws-tileset-rail .tileset-section-tab.active {
   background: transparent;
-  border-bottom-color: var(--db-studio-accent, var(--db-studio-accent));
-  color: var(--db-studio-accent, var(--db-studio-accent));
+  border-bottom-color: var(--db-studio-accent);
+  color: var(--db-studio-accent);
   font-weight: 700;
 }
 
@@ -495,7 +495,7 @@
   background: var(--db-studio-surface-2, rgba(15, 23, 42, 0.04));
   border: 1px solid var(--db-studio-border-subtle, rgba(15, 23, 42, 0.08));
   border-radius: 6px;
-  color: var(--db-studio-text-2, var(--db-studio-text-2));
+  color: var(--db-studio-text-2);
   cursor: pointer;
   display: flex;
   font: 600 11.5px/1 var(--font-ui);
@@ -509,17 +509,17 @@
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-ws-tilesets .tileset-side-rail:hover {
-  color: var(--db-studio-text-1, var(--db-studio-text-1));
+  color: var(--db-studio-text-1);
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-ws-tilesets .tileset-side-rail.open {
   background: transparent;
-  border-color: var(--db-studio-accent, var(--db-studio-accent));
-  color: var(--db-studio-accent, var(--db-studio-accent));
+  border-color: var(--db-studio-accent);
+  color: var(--db-studio-accent);
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-ws-tilesets .tileset-side-rail:focus-visible {
-  outline: 2px solid var(--db-studio-accent, var(--db-studio-accent));
+  outline: 2px solid var(--db-studio-accent);
   outline-offset: 1px;
 }
 
