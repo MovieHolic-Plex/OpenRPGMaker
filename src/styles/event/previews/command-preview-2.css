@@ -257,6 +257,13 @@
 
 .ecp-fork-branch.skipped { opacity: 0.4; }
 
+/* chance does not mark a taken branch, so cards must stay readable at full contrast. */
+.ecp-chance .ecp-fork-branch-label { color: var(--text-1); }
+.ecp-chance .ecp-fork-branch-count { color: var(--text-1, #2C2621); }
+.ecp-chance .ecp-fork-branch-hint { color: var(--text-2, #5C5348); font-size: 11px; }
+.ecp-chance .ecp-fork-branch.is-zero { opacity: 0.72; }
+.ecp-chance .ecp-fork-eval.is-undetermined { color: var(--text-2, #5C5348); }
+
 .ecp-skipped { opacity: 0.45; }
 
 .ecp-skipped-badge { font-size: 10px; color: var(--text-3, #6B5F52); font-style: italic; padding: 2px 6px; }
