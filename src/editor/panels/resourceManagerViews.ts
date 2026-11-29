@@ -22,6 +22,7 @@ import { jsonEqual } from "@/util/structuralJson";
 import { makeSvgIcon, type SvgIconName } from "@/editor/panels/tileToolbarIcons";
 import { deckIcon } from "./aiDeckIcons";
 import { monsterResourceStatus } from "./monsterResourcePresentation";
+import { keepScrollOnPress } from "@/editor/panels/databaseListVirtualizer";
 import { dedupeListedProfiles, makeResourcePreviewGrid, resourceKindFromUpload, uploadedResourceKindLabel } from "./resourceManagerUtils";
 
 export type UploadedAssetActions = {
@@ -139,7 +140,11 @@ export function refreshResourceWorkbenchCategories(container: HTMLElement): void
   if (!previous) return;
   const project = store.getCurrent();
   const options = { ...previous, profiles: project.resourceProfiles, uploaded: Object.values(project.assets.uploaded) };
-  container.querySelector(".rm-category-list")?.replaceWith(resourceCategoryList(options, resourceManagerMonsterCount(project)));
+  const current = container.querySelector<HTMLElement>(".rm-category-list");
+  const scrollTop = current?.scrollTop ?? 0;
+  const next = resourceCategoryList(options, resourceManagerMonsterCount(project));
+  current?.replaceWith(next);
+  if (scrollTop > 0) next.scrollTop = scrollTop;
   workbenches.set(container, options);
 }
 
@@ -496,6 +501,7 @@ function resourceCategoryList(options: ResourceWorkbenchOptions, monsterTotal: n
       }));
     }
   }
+  keepScrollOnPress(list);
   return list;
 }
 
@@ -512,6 +518,8 @@ function resourceEntryList(
     attrs: { type: "search", placeholder: "리소스 검색 (이름, ID)", "aria-label": "리소스 검색" } });
   const pills = el("div", { class: "rm-filter-pills" });
   const list = el("div", { class: "rm-entry-list rm-modern-entry-list", dataset: { testid: "resource-entry-list" } });
+  // 그리드·리스트 어느 쪽이든 카드를 눌러도 이 상자의 scrollTop 은 포커스 때문에 움직이지 않는다.
+  keepScrollOnPress(list);
   const pager = el("div", { attrs: { "aria-label": "리소스 페이지" } });
   Object.assign(pager.style, { display: "flex", gap: "8px", alignItems: "center", flexShrink: "0" });
   const label = el("span", { attrs: { role: "status" } });

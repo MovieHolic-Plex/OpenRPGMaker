@@ -1703,6 +1703,27 @@ describe("editorPanelsSuite19", () => {
         }
       });
 
+      it("puts the scroll position back after a press moves it", async () => {
+        const restore = installFakeDom();
+        try {
+          const list = createVirtualList<number>({
+            items: [1, 2, 3],
+            renderRow: (value) => el("button", { text: String(value) }),
+          });
+          const container = list.element;
+          document.body.append(container);
+          container.scrollTop = 400;
+          const button = container.querySelector("button");
+          if (!button) throw new Error("expected a row button");
+          button.dispatchEvent(new Event("pointerdown", { bubbles: true }));
+          container.scrollTop = 0;
+          await Promise.resolve();
+          expect(container.scrollTop).toBe(400);
+        } finally {
+          restore();
+        }
+      });
+
       it("renders grid rows with columns: spacers cover full rows and the CSS var is set", () => {
         const restore = installFakeDom();
         try {

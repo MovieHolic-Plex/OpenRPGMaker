@@ -139,6 +139,12 @@ export function renderResourceManager(
   const selectedResourceKind = editor.kind;
   const project = store.getCurrent();
   const uploadDependency = resourceManagerUploadDependency(project);
+  // 분류를 누르거나 저장 갱신으로 셸을 다시 그리기 전에 스크롤을 읽는다.
+  // 새 분류의 갤러리는 맨 위가 맞고, 같은 분류를 다시 그릴 때와 왼쪽 분류 목록은 자리를 유지한다.
+  const previousKind = mounted?.kind;
+  const categoryScroll = container.querySelector<HTMLElement>(".rm-category-list")?.scrollTop ?? 0;
+  const entryScroll = container.querySelector<HTMLElement>('[data-testid="resource-entry-list"]')?.scrollTop ?? 0;
+  const audioScroll = container.querySelector<HTMLElement>(".rm-audio-rows")?.scrollTop ?? 0;
   if (mounted?.kind === selectedResourceKind && mounted.audioActions
     && (selectedResourceKind === "music" || selectedResourceKind === "sound")) {
     const shell = container.querySelector<HTMLElement>(".rm-classic-shell");
@@ -273,9 +279,23 @@ export function renderResourceManager(
   });
   managerMounts.set(container, { kind: selectedResourceKind, profiles: project.resourceProfiles, uploads: uploadDependency,
     ...((selectedResourceKind === "music" || selectedResourceKind === "sound") ? { audioActions } : {}) });
+  restoreResourceScroll(container.querySelector(".rm-category-list"), categoryScroll);
+  if (previousKind === selectedResourceKind) {
+    restoreResourceScroll(container.querySelector('[data-testid="resource-entry-list"]'), entryScroll);
+    restoreResourceScroll(container.querySelector(".rm-audio-rows"), audioScroll);
+  }
   if (focused instanceof HTMLElement && container.contains(focused)) {
     focused.focus({ preventScroll: true });
   }
+}
+
+function restoreResourceScroll(node: Element | null, top: number): void {
+  if (!(node instanceof HTMLElement) || top <= 0) return;
+  const apply = (): void => {
+    if (node.isConnected && node.scrollTop < top - 1) node.scrollTop = top;
+  };
+  apply();
+  if (typeof requestAnimationFrame === "function") requestAnimationFrame(apply);
 }
 
 function importImageResource(

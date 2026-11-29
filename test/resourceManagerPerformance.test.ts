@@ -75,6 +75,38 @@ describe("resource workbench catalog and DOM boundaries", () => {
     expect(listMonsterResources).toHaveBeenCalledTimes(2);
   });
 
+  it("keeps the category list scrolled when the shell is rebuilt, and the gallery only when the kind stays", () => {
+    renderResourceManager(root, "picture");
+    const category = () => root.querySelector<HTMLElement>(".rm-category-list")!;
+    const gallery = () => root.querySelector<HTMLElement>('[data-testid="resource-entry-list"]')!;
+    category().scrollTop = 48;
+    gallery().scrollTop = 180;
+    renderResourceManager(root);
+    expect(category().scrollTop).toBe(48);
+    expect(gallery().scrollTop).toBe(180);
+
+    category().scrollTop = 48;
+    gallery().scrollTop = 180;
+    const monster = [...root.querySelectorAll<HTMLButtonElement>(".rm-category-row")]
+      .find((button) => button.getAttribute("aria-label") === "몬스터");
+    expect(monster).toBeTruthy();
+    monster!.click();
+    expect(root.querySelector<HTMLElement>(".rm-category-list")!.scrollTop).toBe(48);
+    expect(root.querySelector<HTMLElement>('[data-testid="resource-entry-list"]')!.scrollTop).toBe(0);
+  });
+
+  it("does not let a press on a gallery card pull the list scroll back up", async () => {
+    const uploads = Array.from({ length: 90 }, (_, index) => uploaded(`picture-${index}`));
+    render("picture", [], uploads);
+    const list = root.querySelector<HTMLElement>('[data-testid="resource-entry-list"]')!;
+    const card = list.querySelector<HTMLElement>(".rm-asset-card")!;
+    list.scrollTop = 180;
+    card.dispatchEvent(new Event("pointerdown", { bubbles: true }));
+    list.scrollTop = 0;
+    await Promise.resolve();
+    expect(list.scrollTop).toBe(180);
+  });
+
   it("bounds both layouts and preserves gallery nodes/scroll on selection, including a late import", async () => {
     const uploads = Array.from({ length: 241 }, (_, i) => uploaded(`picture-${i}`));
     render("picture", [], uploads, "picture-240");
