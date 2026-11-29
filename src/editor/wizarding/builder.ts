@@ -10,6 +10,7 @@
 //         (조각 안에만 갇힌 ★ 칸 — 벽에 건 서가 윗줄 같은 것 — 은 덩이 수에서 뺀다.)
 //  오류가 하나라도 있으면 issues 에 담는다 — 도구는 그때 맵을 바꾸지 않는다.
 import spec from "@/assets/wizardingSpaceSpec.json" with { type: "json" };
+import { roomSpecOf } from "@/editor/handInterior/builder";
 import { passabilityOf } from "@/project/collision";
 import { stairContractForKit } from "@/project/stairs/contract";
 import type { AutotileGroup, TilesetDef } from "@/project/types";
@@ -115,17 +116,97 @@ export function resolveWizardingRecipe(space: string, variant?: string): { recip
 interface PieceCell { readonly dx: number; readonly dy: number; readonly lower: number; readonly upper: number }
 interface Piece { readonly id: string; readonly w: number; readonly h: number; readonly cells: readonly PieceCell[] }
 
+const LEGACY_AUTOTILE_ALIASES: Readonly<Record<string, string>> = {
+  "wz-castle-flag": "wz-v3-at-flagstone-road",
+  "wz-nat-forest-floor-a": "wz-v3-at-forest-dirt",
+  "wz-nat-forest-floor-b": "wz-v3-at-forest-dirt",
+  "wz-qd-grass-a": "wz-v3-at-quidditch-turf",
+  "wz-qd-grass-b": "wz-v3-at-quidditch-turf",
+  "wz-qd-flag": "wz-v3-at-flagstone-road",
+  "wz-lake-shore-sand": "wz-v3-at-forest-dirt",
+  "wz-lake-water-shallow": "wz-v3-at-black-lake",
+  "wz-lake-water-deep": "wz-v3-at-black-lake",
+};
+
+const LEGACY_ROOM_FLOOR_ALIASES: Readonly<Record<string, string>> = {
+  "wz-castle-floor-flag": "wz-v3-in-floor-flagstone",
+  "wz-castle-floor-oak": "wz-v3-in-floor-oak-wide",
+  "wz-clock-grate": "wz-v3-in-floor-dungeon-slate",
+  "wz-post-floor": "wz-v3-in-floor-oak-wide",
+  "wz-wand-floor-oak": "wz-v3-in-floor-walnut-herringbone",
+  "wz-hd-floor-sugar-a": "wz-v3-in-floor-sweet-terrazzo",
+  "wz-hd-floor-sugar-b": "wz-v3-in-floor-sweet-terrazzo",
+};
+
+const LEGACY_EDGE_ALIASES: Readonly<Record<string, { readonly ceil: string; readonly kind: "w" | "e" | "s" | "sw" | "se" | "nw" | "ne" }>> = {
+  "wz-castle-wall-w": { ceil: "default", kind: "w" },
+  "wz-castle-wall-e": { ceil: "default", kind: "e" },
+  "wz-castle-wall-s": { ceil: "default", kind: "s" },
+  "wz-castle-wall-sw": { ceil: "default", kind: "sw" },
+  "wz-castle-wall-se": { ceil: "default", kind: "se" },
+  "wz-castle-wall-nw": { ceil: "default", kind: "nw" },
+  "wz-castle-wall-ne": { ceil: "default", kind: "ne" },
+  "wz-inf-wall-w": { ceil: "default", kind: "w" },
+  "wz-inf-wall-e": { ceil: "default", kind: "e" },
+  "wz-inf-wall-s": { ceil: "default", kind: "s" },
+  "wz-inf-wall-sw": { ceil: "default", kind: "sw" },
+  "wz-inf-wall-se": { ceil: "default", kind: "se" },
+  "wz-inf-wall-nw": { ceil: "default", kind: "nw" },
+  "wz-inf-wall-ne": { ceil: "default", kind: "ne" },
+  "wz-owl-wall-w": { ceil: "default", kind: "w" },
+  "wz-owl-wall-e": { ceil: "default", kind: "e" },
+  "wz-owl-wall-s": { ceil: "default", kind: "s" },
+  "wz-gh-side-w": { ceil: "default", kind: "w" },
+  "wz-gh-side-e": { ceil: "default", kind: "e" },
+  "wz-gh-wall-s": { ceil: "default", kind: "s" },
+  "wz-gh-corner-sw": { ceil: "default", kind: "sw" },
+  "wz-gh-corner-se": { ceil: "default", kind: "se" },
+  "wz-gh-corner-nw": { ceil: "default", kind: "nw" },
+  "wz-gh-corner-ne": { ceil: "default", kind: "ne" },
+  "wz-post-ibeam": { ceil: "oak", kind: "w" },
+  "wz-post-wainscot": { ceil: "oak", kind: "s" },
+};
+
+function resolveLegacyEdgePiece(tileset: TilesetDef, id: string): Piece | null {
+  const alias = LEGACY_EDGE_ALIASES[id];
+  if (!alias) return null;
+  const spec = roomSpecOf(tileset);
+  const ceil = spec?.ceilings[alias.ceil] ?? spec?.ceilings.default;
+  if (!ceil) return null;
+  const corners = spec?.ceilingCorners?.[alias.ceil] ?? spec?.ceilingCorners?.default;
+  let lower = ceil[0]!;
+  if (alias.kind === "w") lower = ceil[8]!;
+  else if (alias.kind === "e") lower = ceil[4]!;
+  else if (alias.kind === "s") lower = ceil[2]!;
+  else if (alias.kind === "sw") lower = corners?.["0:8"] ?? ceil[0]!;
+  else if (alias.kind === "se") lower = corners?.["0:4"] ?? ceil[0]!;
+  else if (alias.kind === "nw") {
+    const top = corners?.["16:2"] ?? ceil[16]!;
+    const side = ceil[8]!;
+    return { id, w: 1, h: 4, cells: [{ dx: 0, dy: 0, lower: top, upper: -1 }, { dx: 0, dy: 1, lower: side, upper: -1 }, { dx: 0, dy: 2, lower: side, upper: -1 }, { dx: 0, dy: 3, lower: side, upper: -1 }] };
+  } else if (alias.kind === "ne") {
+    const top = corners?.["16:1"] ?? ceil[16]!;
+    const side = ceil[4]!;
+    return { id, w: 1, h: 4, cells: [{ dx: 0, dy: 0, lower: top, upper: -1 }, { dx: 0, dy: 1, lower: side, upper: -1 }, { dx: 0, dy: 2, lower: side, upper: -1 }, { dx: 0, dy: 3, lower: side, upper: -1 }] };
+  }
+  return { id, w: 1, h: 1, cells: [{ dx: 0, dy: 0, lower, upper: -1 }] };
+}
+
 function makeResolver(tileset: TilesetDef) {
   const kits = new Map((tileset.structureKits ?? []).map((k) => [k.id, k] as const));
   const groups = new Map<string, readonly number[]>();
   // `wz:floor:<id>`(마법 학교) · `gm:floor:<id>`(고딕 저택) — 같은 조립기를 다른 번들 사양으로 쓸 때도 1×1 반복 조각을 읽는다.
   for (const g of tileset.tileGroups ?? []) { const m = /^(?:wz|gm):floor:(.+)$/.exec(g.id); if (m) groups.set(m[1]!, g.tileIds); }
   const autos = new Map((tileset.autotileGroups ?? []).map((a) => [a.id, a] as const));
+  const roomFloors = roomSpecOf(tileset)?.floors ?? {};
+  const resolveAutotile = (id: string): AutotileGroup | undefined => autos.get(id) ?? autos.get(LEGACY_AUTOTILE_ALIASES[id] ?? "");
   const cache = new Map<string, Piece | null>();
   const resolve = (id: string): Piece | null => {
     if (cache.has(id)) return cache.get(id)!;
     let piece: Piece | null = null;
     const kit = kits.get(id);
+    const autoHit = !kit ? resolveAutotile(id) : undefined;
+    const floorAlias = !kit && !autoHit ? roomFloors[LEGACY_ROOM_FLOOR_ALIASES[id] ?? id] : undefined;
     if (kit) {
       const cells: PieceCell[] = [];
       kit.rows.forEach((row, dy) => {
@@ -139,15 +220,18 @@ function makeResolver(tileset: TilesetDef) {
       const t = groups.get(id)![0]!;
       const lower = tileset.tileMeta?.[t]?.defaultLayer === "lower";
       piece = { id, w: 1, h: 1, cells: [{ dx: 0, dy: 0, lower: lower ? t : -1, upper: lower ? -1 : t }] };
-    } else if (autos.has(id)) {
-      const a = autos.get(id)!;
-      const t = a.variantMap["255"] ?? a.memberTileIds[0] ?? -1;
+    } else if (autoHit) {
+      const t = autoHit.variantMap["255"] ?? autoHit.memberTileIds[0] ?? -1;
       piece = { id, w: 1, h: 1, cells: [{ dx: 0, dy: 0, lower: t, upper: -1 }] };
+    } else if (floorAlias?.tiles.length) {
+      piece = { id, w: 1, h: 1, cells: [{ dx: 0, dy: 0, lower: floorAlias.tiles[0]!, upper: -1 }] };
+    } else {
+      piece = resolveLegacyEdgePiece(tileset, id);
     }
     cache.set(id, piece);
     return piece;
   };
-  return { resolve, autotile: (id: string): AutotileGroup | undefined => autos.get(id) };
+  return { resolve, autotile: resolveAutotile };
 }
 
 // ───────────────────────────── 결정론 난수
