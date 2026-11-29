@@ -249,6 +249,8 @@ BUNDLES = [
         group_id='abi:carbon-remake',
         group_name='Carbon 재작화(아틀라스 실내)',
         pin_prefix='carbon_abi',
+        # 이 칩셋의 번들 킷은 전부 "hand-interior:" 이름공간이다 — 자료집(spatialCatalog)·v5 판정이 그 접두사로 가른다.
+        kit_prefix='hand-interior:',
     ),
     dict(
         tileset='beodeul_city',
@@ -413,7 +415,7 @@ def bake_bundle(bundle, dry=False):
             ai['anchor'] = dict(dx=0, dy=h - 1)
 
         kit_obj = dict(
-            id=kid,
+            id=bundle.get('kit_prefix', '') + kid,
             kind='section',
             name=it['name'],
             width=w,

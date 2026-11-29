@@ -101,7 +101,7 @@ describe("atlasBiomeInterior", () => {
         expect(t.tilesPerRow).toBe(48);
         // 사양 기물마다 킷이 있다. abi-c 조종대 3종과 ogv2 농가 6종은 사양 객체 없이 킷만 덧붙는다.
         const extraInteriorKits = [
-          "abi-c-altar", "abi-c-control-console", "abi-c-gauge-panel",
+          "hand-interior:abi-c-altar", "hand-interior:abi-c-control-console", "hand-interior:abi-c-gauge-panel",
           "hand-interior:ogv2:shipping-bin", "hand-interior:ogv2:artisan-kegs", "hand-interior:ogv2:cheese-butter-churn",
           "hand-interior:ogv2:seed-potting-bench", "hand-interior:ogv2:chicken-coop", "hand-interior:ogv2:hay-trough",
         ];
