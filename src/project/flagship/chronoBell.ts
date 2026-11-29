@@ -41,7 +41,7 @@ import { buildFallenTownInteriors } from "./fallenTownInteriors";
 import { buildFallenTownLife, ensureFallenTownDatabase } from "./fallen/townLife";
 import { applyFallenTownQuests, FS_QUEST_FACE_ALIASES } from "./fallen/townQuests";
 import { applyFallenInteractiveProps } from "./fallen/interactProps";
-import { buildFallenForestMaps } from "./fallen/forestMaps";
+import { buildFallenForestMaps, sandRoadTileSet } from "./fallen/forestMaps";
 import { applyFallenStoryPass } from "./fallen/storyPass";
 import { applyFallenStoryIndex } from "./fallen/storyIndex";
 import { applyFallenAct1Finale, applyFallenFieldRules, FS_HUB_SAVE_STONE } from "./fallen/act1Finale";
@@ -1245,8 +1245,8 @@ function joinForestTrail(project: Project, forestId: string): void {
     const map = project.maps[forestId];
     if (!map) return;
     const W = map.width, H = map.height;
-    const meta = (project.tilesets[map.tilesetId] as unknown as { tileMeta?: ({ label?: string } | null)[] }).tileMeta ?? [];
-    const isTrail = (i: number): boolean => (meta[map.lowerTiles[i]!]?.label ?? "").startsWith("버들항 · 모랫길");
+    const sand = sandRoadTileSet(project, map.tilesetId);
+    const isTrail = (i: number): boolean => sand.has(map.lowerTiles[i]!);
     const comp = new Int32Array(W * H).fill(-1);
     let count = 0;
     for (let i = 0; i < W * H; i += 1) {
@@ -1980,16 +1980,16 @@ function buildChronoBellFlagshipDemo(): FlagshipDemoBuildResult {
     // 관을 빈터 가운데로 두 칸 내린다 — 관이 빈터 북쪽 나무 줄 바로 밑에 붙어 구덩이 북쪽 테가 잘리고, 관이 구덩이 가운데가 아니라
     // 북쪽 테 위에 얹힌 것으로 보였다(VQA r10 major). 조사 칸·이리스 자리도 같이 내린다.
     {
-      const metaS = (project.tilesets[fm.tilesetId] as unknown as { tileMeta?: ({ label?: string } | null)[] }).tileMeta ?? [];
+      const sandS = sandRoadTileSet(project, fm.tilesetId);
       const ground = (x: number, y: number): boolean => {
         const t = fm.lowerTiles[y * fm.width + x]!;
-        return grassish(y * fm.width + x) || (metaS[t]?.label ?? "").startsWith("버들항 · 모랫길");
+        return grassish(y * fm.width + x) || sandS.has(t);
       };
       // 옛 돌 관(하수도 관 2×2)은 구덩이 계산 전에 걷는다 — 남겨 두면 옛 관 자리가 「덧그림 있는 칸」으로 빠져 구덩이 북쪽에 풀 구멍이 났다.
       fm.upperTiles.forEach((t, i) => { if (t >= 26599 && t <= 26602) { fm.upperTiles[i] = -1; hadCoffin = true; } });
       // 맵 위 끝에 붙은 구덩이는 1배 화면 위 테두리에 뒷벽이 잘려 「빈터에 판 밭」으로 읽혔다(VQA r21 major) — 빈터가 허락하는
       // 만큼(최대 네 칸) 내려 구덩이 뒤로 숲이 보이게 한다. 잔돌·풀 포기 덧그림은 막지 않는다(큰 나무만 막는다).
-      const open = (x: number, y: number): boolean => ground(x, y) || ((grassFloor(y * fm.width + x) || (metaS[fm.lowerTiles[y * fm.width + x]!]?.label ?? "").startsWith("버들항 · 모랫길")) && !treeAt(y * fm.width + x));
+      const open = (x: number, y: number): boolean => ground(x, y) || ((grassFloor(y * fm.width + x) || sandS.has(fm.lowerTiles[y * fm.width + x]!)) && !treeAt(y * fm.width + x));
       // 새 버들항 수관 숲(#3259 플래너)은 빈터 아래가 트여 옛 숲(2칸)과 달리 4칸까지 내려가고, 내리면 관이 숲길 끝(15,8)을 막는다 —
       // 옛 설계 좌표(조사 칸 (15,7))와 같게 두 칸만 내린다.
       const SHIFT = [2].find((d) => {
@@ -2012,7 +2012,8 @@ function buildChronoBellFlagshipDemo(): FlagshipDemoBuildResult {
     const cx = pod.x + 0.5, cy = pod.y - 1, rx = 5.2, ry = 3.4; // 관(조사 칸 위 두 줄) 한가운데
     const pit = new Set<number>();
     const metaPit = (project.tilesets[fm.tilesetId] as unknown as { tileMeta?: ({ label?: string } | null)[] }).tileMeta ?? [];
-    const isSand = (i: number): boolean => (metaPit[fm.lowerTiles[i]!]?.label ?? "").startsWith("버들항 · 모랫길");
+    const sandPit = sandRoadTileSet(project, fm.tilesetId);
+    const isSand = (i: number): boolean => sandPit.has(fm.lowerTiles[i]!);
     for (let y = Math.max(1, Math.floor(cy - ry * 1.6)); y <= Math.min(fm.height - 2, Math.ceil(cy + ry * 1.6)); y += 1) {
       for (let x = Math.max(1, Math.floor(cx - rx * 1.6)); x <= Math.min(fm.width - 2, Math.ceil(cx + rx * 1.6)); x += 1) {
         const ex = (x + 0.5 - cx) / rx, ey = (y + 0.5 - cy) / ry, theta = Math.atan2(ey, ex) + Math.PI;
@@ -2116,7 +2117,7 @@ function buildChronoBellFlagshipDemo(): FlagshipDemoBuildResult {
     // 남쪽에서 이어지는 숲길 칸도 「안쪽」으로 쳐서 구덩이와 숲길 사이에 둑이 가로막지 않게 한다(숲길 자기 둑이 있는 칸은 rimPit 이 건너뛴다).
     const rimCells = new Set(pit);
     for (const c of pit) for (const k of [c - 1, c + 1, c - live.width, c + live.width]) {
-      if (!pit.has(k) && (metaPit[live.lowerTiles[k]!]?.label ?? "").startsWith("버들항 · 모랫길")) rimCells.add(k);
+      if (!pit.has(k) && sandPit.has(live.lowerTiles[k]!)) rimCells.add(k);
     }
     // 구덩이에 닿는 숲길 칸은 몸통 흙으로 — 숲길 오토타일 가장자리 칸이 제 윗변에 풀 띠를 그려 구덩이 바닥을 가로질렀다(VQA r8).
     for (const k of rimCells) if (!pit.has(k)) live.lowerTiles[k] = body >= 0 ? body : 23175;
@@ -2269,10 +2270,10 @@ function buildChronoBellFlagshipDemo(): FlagshipDemoBuildResult {
       const fz = M(ids.forest);
       // 구덩이가 비면 Math.min() 이 Infinity 라 아래 줄 돌기가 끝나지 않았다(main 숲 바닥 재색칠 뒤 fixture 무한 루프).
       const top = pit.size ? Math.min(...[...pit].map((c) => Math.floor(c / fz.width))) : 0;
-      const metaF = (project.tilesets[fz.tilesetId] as unknown as { tileMeta?: ({ label?: string } | null)[] }).tileMeta ?? [];
+      const sandF = sandRoadTileSet(project, fz.tilesetId);
       for (let y = 0; y < top; y += 1) for (let x = Math.floor(cx - rx * 1.6); x <= Math.ceil(cx + rx * 1.6); x += 1) {
         const i = y * fz.width + x;
-        if (x >= 0 && x < fz.width && (metaF[fz.lowerTiles[i]!]?.label ?? "").startsWith("버들항 · 모랫길")) fz.lowerTiles[i] = groundTile;
+        if (x >= 0 && x < fz.width && sandF.has(fz.lowerTiles[i]!)) fz.lowerTiles[i] = groundTile;
       }
     }
   }

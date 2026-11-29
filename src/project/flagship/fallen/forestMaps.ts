@@ -64,10 +64,26 @@ function readable(map: GameMap, key: string, name: string, at: Cell, commands: C
   } as unknown as GameEvent);
 }
 
-function trailOf(project: Project, map: GameMap): Set<number> {
-  const meta = (project.tilesets[map.tilesetId] as unknown as { tileMeta?: ({ label?: string } | null)[] }).tileMeta ?? [];
+/** 버들항 모랫길 오토타일(`beodeul_sand_autotile`) 타일 ID 집합 — v2 47-blob 확장 타일까지 포함한다. */
+export function sandRoadTileSet(project: Project, tilesetId: string): Set<number> {
+  const ts = project.tilesets[tilesetId] as unknown as {
+    tileMeta?: ({ label?: string } | null)[];
+    autotileGroups?: { id: string; memberTileIds?: number[] }[];
+  } | undefined;
   const out = new Set<number>();
-  for (let i = 0; i < map.lowerTiles.length; i += 1) if ((meta[map.lowerTiles[i]!]?.label ?? "").startsWith("버들항 · 모랫길")) out.add(i);
+  const group = ts?.autotileGroups?.find((g) => g.id === "beodeul_sand_autotile");
+  for (const id of group?.memberTileIds ?? []) out.add(id);
+  const meta = ts?.tileMeta ?? [];
+  for (let i = 0; i < meta.length; i += 1) {
+    if ((meta[i]?.label ?? "").startsWith("버들항 · 모랫길")) out.add(i);
+  }
+  return out;
+}
+
+function trailOf(project: Project, map: GameMap): Set<number> {
+  const sand = sandRoadTileSet(project, map.tilesetId);
+  const out = new Set<number>();
+  for (let i = 0; i < map.lowerTiles.length; i += 1) if (sand.has(map.lowerTiles[i]!)) out.add(i);
   return out;
 }
 

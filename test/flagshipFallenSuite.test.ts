@@ -29,6 +29,7 @@ import { FALLEN_SKILL_FX } from "@/project/flagship/fallen/pixelfx";
 import { runTool } from "@/editor/tools/toolRunner";
 import type { ToolContext } from "@/editor/tools/types";
 import { createBeodeulCityTileset } from "@/project/defaults/beodeulCity";
+import { sandRoadTileSet } from "@/project/flagship/fallen/forestMaps";
 
 describe("fallenAct2PierceWound", () => {
   isolateTimers();
@@ -762,5 +763,20 @@ describe("tileEffectPageMovement", () => {
         expect(page?.movement).toMatchObject({ type: "fixed", speed: expect.any(Number), frequency: expect.any(Number) });
       }
     });
+  });
+});
+
+describe("sandRoadTileSet", () => {
+  isolateTimers();
+  it("beodeul_sand_autotile v2 47-blob 확장 타일과 레거시 모랫길 타일을 모두 포함한다", () => {
+    const project = createBlankProject();
+    const tileset = createBeodeulCityTileset();
+    project.tilesets.beodeul_city = tileset;
+    const sandGroup = tileset.autotileGroups?.find((g) => g.id === "beodeul_sand_autotile");
+    expect(sandGroup?.memberTileIds?.length).toBeGreaterThan(16);
+    const ids = sandRoadTileSet(project, "beodeul_city");
+    for (const id of sandGroup?.memberTileIds ?? []) {
+      expect(ids.has(id)).toBe(true);
+    }
   });
 });
