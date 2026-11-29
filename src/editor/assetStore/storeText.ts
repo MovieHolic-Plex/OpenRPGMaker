@@ -15,6 +15,7 @@ export const STORE_HOME_CATEGORIES: readonly { kind: StoreItemKind; label: strin
   { kind: "music", label: "음악", hint: "마을·전투·동굴 배경음악" },
   { kind: "sound", label: "효과음", hint: "문 열기·아이템·타격 소리" },
   { kind: "pack", label: "게임 시작 세트", hint: "타일·캐릭터·음악을 한 번에" },
+  { kind: "plugin", label: "플러그인", hint: "스태미나·전투 규칙·HUD·에디터 도구" },
   { kind: "face", label: "얼굴·초상", hint: "대화창에 나오는 얼굴" },
 ];
 
@@ -49,6 +50,7 @@ export function contentsSentence(kind: StoreItemKind, counts: { tilesets: number
   if (kind === "music") return `음악 ${counts.assets}곡이 내 프로젝트에 들어가요.`;
   if (kind === "sound") return `효과음 ${counts.assets}개가 내 프로젝트에 들어가요.`;
   if (kind === "character") return `캐릭터 그림 ${counts.assets}장이 들어가요. 한 장에 캐릭터 8명이 있어요.`;
+  if (kind === "plugin") return "샌드박스 플러그인(필요 시 동봉 에셋 포함)이 프로젝트에 안전하게 설치돼요.";
   return `그림·소리 ${counts.assets}개가 내 프로젝트에 들어가요.`;
 }
 

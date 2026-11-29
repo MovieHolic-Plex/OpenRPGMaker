@@ -10,7 +10,7 @@ export const OWNERSHIP = {
   "02-cmd-flow": {
     commandKinds: [
       "fork", "wait", "label", "gotoLabel", "loop",
-      "breakLoop", "callCommonEvent", "callMapEvent", "cutsceneControl", "script",
+      "breakLoop", "callCommonEvent", "callMapEvent", "cutsceneControl", "script", "pluginCommand",
     ],
   },
   "03-cmd-switch-var": {

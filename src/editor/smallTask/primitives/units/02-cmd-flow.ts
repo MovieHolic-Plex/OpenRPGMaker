@@ -24,7 +24,7 @@ export const host: SmallTaskUnitHost = { commandDeletionGuard: assertFlowCommand
 type Args = Record<string, unknown>;
 type Operation = "insert" | "update";
 type FlowKind = "fork" | "wait" | "label" | "gotoLabel" | "loop" | "breakLoop"
-  | "callCommonEvent" | "callMapEvent" | "cutsceneControl" | "script";
+  | "callCommonEvent" | "callMapEvent" | "cutsceneControl" | "script" | "pluginCommand";
 type FlowCommand = Extract<Command, { kind: FlowKind }>;
 
 function textField(description: string): JsonSchema {
@@ -93,6 +93,15 @@ const fields: Record<FlowKind, {
     },
     required: ["source"],
   },
+  pluginCommand: {
+    title: "플러그인 명령",
+    properties: {
+      pluginId: textField("실행할 플러그인 ID."),
+      command: textField("플러그인이 선언한 명령 ID."),
+      args: { type: "object", description: "명령에 전달할 인자 객체." },
+    },
+    required: ["pluginId", "command"],
+  },
 };
 
 function patchFields(kind: FlowKind, args: Args, ctx: PrimitiveContext, map: GameMap, current?: Command): Args {
@@ -147,6 +156,12 @@ function patchFields(kind: FlowKind, args: Args, ctx: PrimitiveContext, map: Gam
       const name = (args.name ?? (current?.kind === "script" ? current.name : undefined)) as string | undefined;
       const command = compileFlowScript(ctx.project, map.id, args.source as string, name);
       return { ...command, name: command.name, summary: command.summary };
+    }
+    case "pluginCommand": {
+      const pluginId = typeof args.pluginId === "string" ? args.pluginId.trim() : current?.kind === "pluginCommand" ? current.pluginId : "";
+      const cmdId = typeof args.command === "string" ? args.command.trim() : current?.kind === "pluginCommand" ? current.command : "";
+      const cmdArgs = args.args && typeof args.args === "object" && !Array.isArray(args.args) ? args.args as Record<string, string | number | boolean> : undefined;
+      return { pluginId, command: cmdId, ...(cmdArgs ? { args: cmdArgs } : {}) };
     }
   }
 }
@@ -259,6 +274,8 @@ function describeChange(ctx: PrimitiveContext, map: GameMap, command: FlowComman
     }
     case "script":
       return `‘${shortName(command.name ?? "", "게임 스크립트")}’를 실행하는 줄을 ${verb}.`;
+    case "pluginCommand":
+      return `플러그인 명령 ‘${command.pluginId}.${command.command}’를 실행하는 줄을 ${verb}.`;
     case "cutsceneControl":
       if (command.mode === "end") return `컷신을 끝내는 줄을 ${verb}.`;
       return `${command.skippable ? "건너뛸 수 있는 " : ""}컷신을 시작하는 줄을 ${verb}.`;

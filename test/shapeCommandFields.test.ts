@@ -344,6 +344,7 @@ describe("commandKindCoverage", () => {
     tradeMonster: { kind: "tradeMonster", fromSpeciesId: "species1", toSpeciesId: "species2" },
     fuseMonsters: { kind: "fuseMonsters", instanceIdA: "monster_1", instanceIdB: "monster_2" },
     script: { kind: "script", source: "", compiled: "" },
+    pluginCommand: { kind: "pluginCommand", pluginId: "stamina-dash", command: "refill" },
   };
   // kind별 최소 유효 Condition 인스턴스. 라운드트립 테스트에서는 참조 검증까지 통과해야 하므로
   // 아래 IDENTIFIER 후보 대신 실제 blank project의 id들로 다시 채워 사용한다(buildRoundtripConditions).

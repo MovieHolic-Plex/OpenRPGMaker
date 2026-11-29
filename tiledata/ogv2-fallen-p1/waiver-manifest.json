@@ -1,0 +1,160 @@
+{
+  "note": "object-gate owner-waive manifest for owner-ogv2-fallen-p1-2026-11-29 (31 Fallen Star P1 remakes across atlas_biome_interior + beodeul_city).",
+  "items": [
+    {
+      "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-great-telescope.png",
+      "kind": "structure",
+      "label": "atlas_biome_interior/hand-interior:great telescope"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-star-lens.png",
+      "kind": "structure",
+      "label": "atlas_biome_interior/hand-interior:star lens"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-lens-bench.png",
+      "kind": "low_furniture",
+      "label": "atlas_biome_interior/hand-interior:lens bench"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-map-case.png",
+      "kind": "low_furniture",
+      "label": "atlas_biome_interior/hand-interior:map case"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-case-scroll.png",
+      "kind": "low_furniture",
+      "label": "atlas_biome_interior/hand-interior:case scroll"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-magitek-engine.png",
+      "kind": "structure",
+      "label": "atlas_biome_interior/hand-interior:magitek engine"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-control-console.png",
+      "kind": "low_furniture",
+      "label": "atlas_biome_interior/hand-interior:control console"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-gauge-panel.png",
+      "kind": "wall_mounted",
+      "label": "atlas_biome_interior/hand-interior:gauge panel"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-rune-stone.png",
+      "kind": "tall_furniture",
+      "label": "atlas_biome_interior/hand-interior:rune stone"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-seal-stone.png",
+      "kind": "tall_furniture",
+      "label": "atlas_biome_interior/hand-interior:seal stone"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-statue.png",
+      "kind": "tall_furniture",
+      "label": "atlas_biome_interior/hand-interior:statue"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-marble-bust.png",
+      "kind": "tall_furniture",
+      "label": "atlas_biome_interior/hand-interior:marble bust"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-sarcophagus.png",
+      "kind": "low_furniture",
+      "label": "atlas_biome_interior/hand-interior:sarcophagus"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-lion-statue.png",
+      "kind": "low_furniture",
+      "label": "atlas_biome_interior/hand-interior:lion statue"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-hint-tablet.png",
+      "kind": "tall_furniture",
+      "label": "atlas_biome_interior/hand-interior:hint tablet"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-wizard-starmap.png",
+      "kind": "wall_mounted",
+      "label": "beodeul_city/bd-pick-wizard-tower-starmap"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-wagon.png",
+      "kind": "structure",
+      "label": "beodeul_city/bd-pick-walled-market-wagon"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-frozen-warrior.png",
+      "kind": "tall_furniture",
+      "label": "beodeul_city/bd-pick-dungeon-theme-frozen-warrior"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-snowfield-pine.png",
+      "kind": "organic",
+      "label": "beodeul_city/bd-pick-snowfield-pine"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-snowfield-lamp.png",
+      "kind": "tall_furniture",
+      "label": "beodeul_city/bd-pick-snowfield-lamp"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-snowfield-rock.png",
+      "kind": "organic",
+      "label": "beodeul_city/bd-pick-snowfield-rock"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-snowfield-ice-hole.png",
+      "kind": "other",
+      "label": "beodeul_city/bd-pick-snowfield-ice-hole"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-snowfield-sled.png",
+      "kind": "low_furniture",
+      "label": "beodeul_city/bd-pick-snowfield-sled"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-snowfield-stool.png",
+      "kind": "low_furniture",
+      "label": "beodeul_city/bd-pick-snowfield-stool"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-snowfield-bollard.png",
+      "kind": "other",
+      "label": "beodeul_city/bd-pick-snowfield-bollard"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-snowfield-fishcrates.png",
+      "kind": "container",
+      "label": "beodeul_city/bd-pick-snowfield-fishcrates"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-snowfield-mound.png",
+      "kind": "organic",
+      "label": "beodeul_city/bd-pick-snowfield-mound"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-snowfield-bench.png",
+      "kind": "low_furniture",
+      "label": "beodeul_city/bd-pick-snowfield-bench"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-snowfield-fence.png",
+      "kind": "structure",
+      "label": "beodeul_city/bd-pick-snowfield-fence"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-snowfield-firewood.png",
+      "kind": "other",
+      "label": "beodeul_city/bd-pick-snowfield-firewood"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p1/pieces/fs-p1-snowfield-pile.png",
+      "kind": "other",
+      "label": "beodeul_city/bd-pick-snowfield-pile"
+    }
+  ]
+}

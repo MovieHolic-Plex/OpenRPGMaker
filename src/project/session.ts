@@ -254,6 +254,8 @@ export const DEFAULT_MESSAGE_WINDOW_SETTINGS: MessageWindowSettings = {
 export interface PlaySession {
   // 스위치 런타임 값(switchId → bool).
   switches: Record<string, boolean>;
+  /** Sandboxed per-plugin save state (pluginId → JSON object, openwiki/plugins.md). Optional; no migration. */
+  pluginState?: import("./plugins/types").PluginStateMap;
   // 셀프 스위치 런타임 값(eventId → (A/B/C/D → bool)).
   selfSwitches: Record<string, Partial<Record<string, boolean>>>;
   // 변수 런타임 값(variableId → number).
