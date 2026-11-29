@@ -7,6 +7,7 @@ import { resourcePickerControl } from "@/editor/panels/databaseResourcePickerDia
 import { stateBehavior } from "@/battle/battleStates";
 import { resolvedStateValues, stateOntologyFor } from "@/project/ontology/databaseStateOntology";
 import type { StateRateGrade } from "@/project/ontology/databaseStateOntology";
+import { stateEffectChips, type StateEffectChip } from "@/project/stateEffectChips";
 import { store } from "@/project/store";
 import { equipmentSlots } from "@/project/equipmentSlots";
 import type { StateRecord } from "@/project/types";
@@ -39,7 +40,18 @@ export function renderStateRecordForm(form: HTMLElement, state: StateRecord): HT
   // 사용자 재정의(record)를 우선, 없으면 ontology 기본값으로 병합.
   const ontology = resolvedStateValues(state.id, state.name, state);
   const baseOntology = stateOntologyFor(state.id, state.name);
-  const update = (patch: Partial<StateRecord>) => updateDatabaseRecord("states", state.id, patch);
+  const chipHost = el("div", { class: "db-state-effect-chips", dataset: { testid: "db-state-effect-chips" } });
+  const paintChips = (): void => {
+    const current = store.getCurrent().database.states.find((entry) => entry.id === state.id) ?? state;
+    chipHost.replaceChildren(...stateEffectChipNodes(current, 6));
+    const listed = chipHost.ownerDocument?.querySelector(`[data-testid="db-state-chips-${state.id}"]`);
+    if (listed) listed.replaceChildren(...stateEffectChipNodes(current, 3));
+  };
+  const update = (patch: Partial<StateRecord>): void => {
+    updateDatabaseRecord("states", state.id, patch);
+    paintChips();
+  };
+  paintChips();
   const advancedPanels: HTMLElement[] = [];
   const advanced = (node: HTMLElement): HTMLElement => {
     advancedPanels.push(node);
@@ -53,20 +65,20 @@ export function renderStateRecordForm(form: HTMLElement, state: StateRecord): HT
       dataset: { testid: "db-states-oprn-workbench" },
       children: [
         panel("기본 설정", [
+          chipHost,
           stateIconSlot(state.id),
-          selectLiteral("주요 상태", "db-state-gen1-major-status", state.gen1MajorStatus ?? "none", GEN1_MAJOR_STATUS_OPTIONS, (gen1MajorStatus) =>
-            update({ gen1MajorStatus: gen1MajorStatus === "none" ? undefined : gen1MajorStatus })
-          ),
-          selectLiteral("휘발 상태", "db-state-volatile-status", state.volatileStatus ?? "none", VOLATILE_STATUS_OPTIONS, (volatileStatus) =>
-            update({ volatileStatus: volatileStatus === "none" ? undefined : volatileStatus })
-          ),
           selectLiteral("해제 조건", "db-state-removal-condition", ontology.removalCondition, REMOVAL_OPTIONS, (removalCondition) =>
             update({ removalCondition })
           ),
-          colorControl(ontology),
-          numberField("우선도", "db-state-rating", ontology.rating, (priority) => update({ priority }), { min: 0, max: 100 }),
           selectLiteral("제한", "db-state-restriction", ontology.restriction, RESTRICTION_OPTIONS, (restriction) =>
             update({ restriction })
+          ),
+          numberField("우선도", "db-state-rating", ontology.rating, (priority) => update({ priority }), { min: 0, max: 100 }),
+          numberField("전투 중(턴당%)", "db-state-hp-turn", numericRelease(state.hpReleaseTurn, baseOntology.hpTurn), (hpReleaseTurn) =>
+            update({ hpReleaseTurn }), { min: -100, max: 100 }
+          ),
+          numberField("자연 회복(턴부터)", "db-state-recover-turn", ontology.recoverNaturallyFromTurn, (recoverNaturallyFromTurn) =>
+            update({ recoverNaturallyFromTurn }), { min: 0, max: 999 }
           ),
           toggle.button,
         ], "db-state-panel-base"),
@@ -75,12 +87,18 @@ export function renderStateRecordForm(form: HTMLElement, state: StateRecord): HT
             update({ accuracyModifier }), { min: 0, max: 100 }
           ),
         ], "db-state-panel-acc")),
-        advanced(panel("특수", specialFlags(baseOntology, state, update), "db-state-panel-special")),
+        advanced(panel("특수", [
+          selectLiteral("주요 상태", "db-state-gen1-major-status", state.gen1MajorStatus ?? "none", GEN1_MAJOR_STATUS_OPTIONS, (gen1MajorStatus) =>
+            update({ gen1MajorStatus: gen1MajorStatus === "none" ? undefined : gen1MajorStatus })
+          ),
+          selectLiteral("휘발 상태", "db-state-volatile-status", state.volatileStatus ?? "none", VOLATILE_STATUS_OPTIONS, (volatileStatus) =>
+            update({ volatileStatus: volatileStatus === "none" ? undefined : volatileStatus })
+          ),
+          colorControl(ontology),
+          ...specialFlags(baseOntology, state, update),
+        ], "db-state-panel-special")),
         advanced(panel("상태 유효도", rateRows(ontology), "db-state-panel-rate")),
         advanced(panel("회복 방법", [
-          numberField("자연 회복(턴부터)", "db-state-recover-turn", ontology.recoverNaturallyFromTurn, (recoverNaturallyFromTurn) =>
-            update({ recoverNaturallyFromTurn }), { min: 0, max: 999 }
-          ),
           numberField("회복 확률(%)", "db-state-recover-chance", ontology.recoverNaturallyChance, (recoverNaturallyChance) =>
             update({ recoverNaturallyChance }), { min: 0, max: 100 }
           ),
@@ -94,9 +112,6 @@ export function renderStateRecordForm(form: HTMLElement, state: StateRecord): HT
           readonlyControl("고정 항목", ontology.lockedParameters.join(", ") || "없음", "db-state-locked-params"),
         ], "db-state-panel-restrict")),
         advanced(panel("HP", [
-          numberField("전투 중(턴당%)", "db-state-hp-turn", numericRelease(state.hpReleaseTurn, baseOntology.hpTurn), (hpReleaseTurn) =>
-            update({ hpReleaseTurn }), { min: -100, max: 100 }
-          ),
           numberField("맵 이동(걸음당)", "db-state-hp-move", numericRelease(state.hpReleaseStep, baseOntology.hpMove), (hpReleaseStep) =>
             update({ hpReleaseStep }), { min: -999, max: 999 }
           ),
@@ -203,6 +218,14 @@ function advancedToggle(panels: readonly HTMLElement[]): { readonly button: HTML
   });
   // 패널은 이 단추보다 뒤에 만들어진다 — 폼을 다 붙인 뒤 부르는 쪽이 칠한다.
   return { button, paint };
+}
+
+function stateEffectChipNodes(record: StateRecord, limit: number): HTMLElement[] {
+  return stateEffectChips(record, limit).map((chip) => stateEffectChip(chip));
+}
+
+export function stateEffectChip(chip: StateEffectChip): HTMLElement {
+  return el("span", { class: `db-state-chip is-${chip.tone}`, text: chip.label });
 }
 
 function numericRelease(value: number | undefined, ontologyText: string): number {

@@ -220,6 +220,106 @@
   padding: 4px 6px;
 }
 
+/* 상태 카드 — 아이콘·이름·효과 칩. 효과 색은 자료집 액센트(#1A6FE0)와 해로움/이득만 구분한다. */
+.database-modal-body .db-list-row.db-state-card {
+  align-items: center;
+  column-gap: 8px;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  grid-template-rows: 18px 18px;
+  height: 52px;
+  min-height: 52px;
+  row-gap: 2px;
+}
+
+.database-modal-body .db-state-card > .db-list-thumb {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+
+.database-modal-body .db-state-card > .db-list-name {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.database-modal-body .db-state-card > .db-state-chip-row {
+  grid-column: 2 / -1;
+  grid-row: 2;
+  margin-left: 0;
+}
+
+.database-modal-body .db-state-card > .db-list-number {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.database-modal-body .db-state-builtin {
+  margin: 0 0 6px;
+  width: 100%;
+}
+
+.database-modal-body .db-state-builtin-mark {
+  background: #b42318;
+  color: #fff;
+  font: 700 12px/1 var(--font-ui);
+}
+
+.database-modal-body .db-state-mark {
+  color: #fff;
+  font: 700 12px/1 var(--font-ui);
+  text-shadow: 0 1px 1px rgb(0 0 0 / 40%);
+}
+
+.database-modal-body .db-state-chip-row,
+.database-modal-body .db-state-effect-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+}
+
+.database-modal-body .db-state-chip-row {
+  flex-wrap: nowrap;
+  margin-left: auto;
+  overflow: hidden;
+}
+
+.database-modal-body .db-state-chip {
+  background: color-mix(in srgb, var(--accent, #1A6FE0) 14%, transparent);
+  border-radius: 999px;
+  color: var(--accent, #1A6FE0);
+  flex: none;
+  font: 600 11px/18px var(--font-ui);
+  padding: 0 7px;
+  white-space: nowrap;
+}
+
+.database-modal-body .db-state-chip.is-harm {
+  background: color-mix(in srgb, #c2410c 16%, transparent);
+  color: #9a3412;
+}
+
+.database-modal-body .db-state-chip.is-buff {
+  background: color-mix(in srgb, #15803d 14%, transparent);
+  color: #166534;
+}
+
+.database-modal-body .db-state-chip.is-time,
+.database-modal-body .db-state-chip.is-neutral {
+  background: color-mix(in srgb, var(--accent, #1A6FE0) 12%, transparent);
+  color: var(--accent, #1A6FE0);
+}
+
+.database-modal-body .db-state-effect-chips {
+  grid-column: 1 / -1;
+  margin: 0 0 4px;
+}
+
+.database-modal-body .db-state-builtin-title {
+  font: 700 16px/1.3 var(--font-ui);
+  margin: 0 0 8px;
+}
+
 @media (max-width: 980px) {
   .database-modal-body .oprn-detail-states > .db-state-oprn-workbench {
     grid-template-areas:
