@@ -215,8 +215,7 @@ describe("monsterReverseLock", () => {
     });
   });
   // ── L09 표지·잠금 부작용(set_encounter_table) ────────────────────────────────────────────────────────
-  // @deprecated 2026-11-29: 구형 약한 모델용 몬스터 역방향 잠금 가드(L09~L14)는 toolRunner에서 해제됐다.
-  describe.skip("L09 일반 도구가 프로젝트를 몬스터 게임으로 바꾸지 못한다", () => {
+  describe("L09 일반 도구가 프로젝트를 몬스터 게임으로 바꾸지 못한다", () => {
     it("JRPG 의 set_encounter_table 은 genre 표지·키트·잠금을 남기지 않는다", () => {
       const ctx = ctxOf(jrpg());
       const result = run(ctx, "set_encounter_table", { mapId: ctx.project.startMapId, entries: [] });
@@ -225,7 +224,8 @@ describe("monsterReverseLock", () => {
       expect(ctx.project.system.genreLock).toBeUndefined();
       expect(ctx.project.maps[ctx.project.startMapId]!.tilesetId).not.toBe("monster_overworld");
     });
-    it("몬스터 요청 턴의 첫 몬스터 도구는 기존대로 표지+키트+잠금을 건다", () => {
+    // @deprecated 2026-11-29: 구형 약한 모델용 자동 장르 잠금(applyMonsterLockOnFirstTool) 제거됨.
+    it.skip("몬스터 요청 턴의 첫 몬스터 도구는 기존대로 표지+키트+잠금을 건다", () => {
       const ctx = ctxOf(jrpg(), { monsterTurn: true });
       expect(run(ctx, "give_starter_monsters", starterArgs(ctx.project)).ok).toBe(true);
       expect(ctx.project.system.genre).toBe("monster-collect");
