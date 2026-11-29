@@ -321,7 +321,7 @@ function execute(repo, decision, inputs, now) {
   // origin/main 이 이미 ci-fast 초록이면 중복 디스패치를 생략하고, 아닐 때만 ci-fast 를 돌린다.
   const e2eNeed = checkAppUpdateE2eNeed(repo, inputs.sinceTag, now);
   if (e2eNeed.required) {
-    step("app-update-e2e", () => gh(["workflow", "run", "app-update-e2e.yml", "--ref", "release/next"]) || `디스패치 (${e2eNeed.reason})`);
+    step("app-update-e2e", () => gh(["workflow", "run", "app-update-e2e.yml", "--ref", "release/next"], { retryTransient: false }) || `디스패치 (${e2eNeed.reason})`);
   } else {
     step("app-update-e2e", () => `건너뜀 (${e2eNeed.reason})`);
   }
@@ -333,7 +333,7 @@ function execute(repo, decision, inputs, now) {
     step("ci-fast", () => `건너뜀 (${ciFastPlan.reason})`);
   } else if (!ciFastPlan.waitForBase) {
     dispatchedCiFast = true;
-    step("ci-fast", () => gh(["workflow", "run", "ci-fast.yml", "--ref", "release/next"]) || `디스패치 (${ciFastPlan.reason})`);
+    step("ci-fast", () => gh(["workflow", "run", "ci-fast.yml", "--ref", "release/next"], { retryTransient: false }) || `디스패치 (${ciFastPlan.reason})`);
   } else {
     step("ci-fast", () => `대기 (${ciFastPlan.reason})`);
   }
@@ -349,7 +349,7 @@ function execute(repo, decision, inputs, now) {
       step("ci-fast-base-wait", () => waited.reason);
     } else {
       dispatchedCiFast = true;
-      step("ci-fast-fallback", () => gh(["workflow", "run", "ci-fast.yml", "--ref", "release/next"]) || `디스패치 (${waited.reason})`);
+      step("ci-fast-fallback", () => gh(["workflow", "run", "ci-fast.yml", "--ref", "release/next"], { retryTransient: false }) || `디스패치 (${waited.reason})`);
     }
   }
 
@@ -367,7 +367,7 @@ function execute(repo, decision, inputs, now) {
         }
         const latestMainSha = readRemoteMainSha(repo);
         if (!latestMainSha || latestMainSha !== pr.baseRefOid) break;
-        const merged = gh(["pr", "merge", String(pr.number), "--squash", "--match-head-commit", pr.headRefOid], { allowFailure: true });
+        const merged = gh(["pr", "merge", String(pr.number), "--squash", "--match-head-commit", pr.headRefOid], { allowFailure: true, retryTransient: false });
         if (merged !== null) {
           mergedViaReuse = true;
           step("merge", () => `즉시 머지 (#${pr.number}, origin/main ${pr.baseRefOid.slice(0, 9)} ci-fast 초록 재사용)`);
@@ -379,7 +379,7 @@ function execute(repo, decision, inputs, now) {
     }
     if (!mergedViaReuse && !dispatchedCiFast) {
       dispatchedCiFast = true;
-      step("ci-fast-fallback", () => gh(["workflow", "run", "ci-fast.yml", "--ref", "release/next"]) || "즉시 머지 불가/main 변경 감지 — release/next ci-fast 디스패치");
+      step("ci-fast-fallback", () => gh(["workflow", "run", "ci-fast.yml", "--ref", "release/next"], { retryTransient: false }) || "즉시 머지 불가/main 변경 감지 — release/next ci-fast 디스패치");
     }
   }
   if (!mergedViaReuse) {
