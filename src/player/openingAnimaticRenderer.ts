@@ -222,8 +222,9 @@ function wrapTextLines(ctx: CanvasRenderingContext2D, text: string, maxW: number
  * 상자(maxW×maxH)에 들어가도록 글자를 접고 줄인다(shrink-to-fit). minSize 까지 줄여도 넘치면 들어가는 줄까지만 두고
  * 마지막 줄 끝을 «…» 로 맺는다 — 예전에는 넘친 줄을 말없이 버려 「폴른 스타: 떨어진 별의」 처럼 뜻이 잘렸다(VQA #5).
  */
-const fittedText = new Map<string, { size: number; lines: string[] }>();
-export function fitTextLines(ctx: CanvasRenderingContext2D, text: string, font: (size: number) => string, size: number, minSize: number, maxW: number, maxH: number, lineFactor: number, maxLines = Infinity): { size: number; lines: string[] } {
+export interface FittedText { size: number; lines: string[]; truncated: boolean }
+const fittedText = new Map<string, FittedText>();
+export function fitTextLines(ctx: CanvasRenderingContext2D, text: string, font: (size: number) => string, size: number, minSize: number, maxW: number, maxH: number, lineFactor: number, maxLines = Infinity): FittedText {
   const key = `${font(size)}|${minSize}|${maxW}|${maxH}|${lineFactor}|${maxLines}|${text}`;
   const cached = fittedText.get(key);
   if (cached) return cached;
@@ -232,24 +233,25 @@ export function fitTextLines(ctx: CanvasRenderingContext2D, text: string, font: 
   fittedText.set(key, result);
   return result;
 }
-function fitTextLinesUncached(ctx: CanvasRenderingContext2D, text: string, font: (size: number) => string, size: number, minSize: number, maxW: number, maxH: number, lineFactor: number, maxLines: number): { size: number; lines: string[] } {
+function fitTextLinesUncached(ctx: CanvasRenderingContext2D, text: string, font: (size: number) => string, size: number, minSize: number, maxW: number, maxH: number, lineFactor: number, maxLines: number): FittedText {
   let current = size, lines: string[] = [];
   for (;;) {
     ctx.font = font(current);
     lines = wrapTextLines(ctx, text, maxW);
     const height = current + (lines.length - 1) * current * lineFactor;
-    if ((height <= maxH && lines.length <= maxLines) || current <= minSize) break;
+    if ((height <= maxH + 1e-6 && lines.length <= maxLines) || current <= minSize) break;
     current = Math.max(minSize, current * 0.92);
   }
-  const fit = Math.max(1, Math.min(maxLines, Math.floor((maxH - current) / (current * lineFactor)) + 1));
-  if (lines.length > fit) {
+  const fit = Math.max(1, Math.min(maxLines, Math.floor((maxH - current) / (current * lineFactor) + 1e-6) + 1)); // 1e-6: 경계값에서 부동소수 오차로 한 줄을 잃지 않게
+  const truncated = lines.length > fit;
+  if (truncated) {
     const kept = lines.slice(0, fit);
     let last = kept[fit - 1]!;
     while (last && ctx.measureText(last + '…').width > maxW) last = Array.from(last).slice(0, -1).join('');
     kept[fit - 1] = last + '…';
     lines = kept;
   }
-  return { size: current, lines };
+  return { size: current, lines, truncated };
 }
 
 /** 접은 줄에서 타자기로 드러난 글자 수만큼만 남긴다(줄 위치는 전체 글자로 고정 — 타자 중에 줄이 바뀌지 않는다). */
@@ -626,7 +628,7 @@ function drawCaption(ctx: CanvasRenderingContext2D, a: OpeningAnimatic, l: Anima
   const lineFactor = 1.22;
   const barH = a.height * bar;
   let fitted = fitTextLines(ctx, cue.text, fontOf, baseSize, minSize, maxW, bar > 0 ? Math.max(barH - 2, baseSize) : a.height * 0.3, lineFactor, 2);
-  if (fitted.lines.length > 2 || (bar > 0 && fitted.size + (fitted.lines.length - 1) * fitted.size * lineFactor > barH)) {
+  if (fitted.truncated || (bar > 0 && fitted.size + (fitted.lines.length - 1) * fitted.size * lineFactor > barH)) {
     fitted = fitTextLines(ctx, cue.text, fontOf, minSize, minSize, maxW, minSize * (1 + 2 * lineFactor), lineFactor, 3);
   }
   const size = fitted.size;

@@ -125,7 +125,7 @@ describe("opening renderer VQA fixes", () => {
     let font = "16px";
     const ctx = { set font(v: string) { font = v; }, get font() { return font; }, measureText: (t: string) => ({ width: t.length * parseFloat(font) * 0.6 }) } as unknown as CanvasRenderingContext2D;
     const short = fitTextLines(ctx, "a b c", s => `${s}px`, 16, 8, 400, 40, 1.25);
-    expect(short).toEqual({ size: 16, lines: ["a b c"] });
+    expect(short).toEqual({ size: 16, lines: ["a b c"], truncated: false });
     const long = "word ".repeat(30).trim();
     const fitted = fitTextLines(ctx, long, s => `${s}px`, 16, 8, 200, 60, 1.25);
     expect(fitted.size).toBeLessThan(16);
@@ -134,5 +134,9 @@ describe("opening renderer VQA fixes", () => {
     const crushed = fitTextLines(ctx, long.repeat(5), s => `${s}px`, 16, 12, 200, 30, 1.25, 2);
     expect(crushed.lines.length).toBeLessThanOrEqual(2);
     expect(crushed.lines.at(-1)?.endsWith("…")).toBe(true);
+    expect(crushed.truncated).toBe(true);
+    // 상자 높이가 정확히 세 줄이면 세 줄을 다 쓴다.
+    const three = fitTextLines(ctx, long.repeat(5), s => `${s}px`, 10, 10, 200, 10 * (1 + 2 * 1.22), 1.22, 3);
+    expect(three.lines.length).toBe(3);
   });
 });
