@@ -212,7 +212,7 @@ export async function runPiAgentViaCompanion(request: PiAgentRequest, options: R
         if (appearancePortrait) {
           // 인물 얼굴(실행 끝 캐릭터 만들기·generate_character_appearance) — 같은 생성 브로커(300초 시한), 등록·연결은 실행기가 한다.
           const { generateAppearancePortraitStill } = await import('../../editor/characterAppearanceGeneration');
-          still = await generateAppearancePortraitStill(appearancePortrait, { signal: options.signal });
+          still = await generateAppearancePortraitStill(appearancePortrait, { project: draft, signal: options.signal });
           if (!still.ok) { issue = still.summary; still = undefined; }
         } else if (itemIcon) {
           // generate_item_icon — 같은 생성 브로커(300초 시한)로 한 장 그려 32×32 아이콘으로 내린다(src/editor/itemIconGeneration.ts).
@@ -225,13 +225,40 @@ export async function runPiAgentViaCompanion(request: PiAgentRequest, options: R
           still = await generateMapPanoramaLayer(event.data as Record<string, unknown>, { signal: options.signal });
           if (!still.ok) { issue = still.summary; still = undefined; }
         } else if (event.toolName === 'generate_walk_chip') {
-          // 조수 generate_walk_chip — 공방 작업 줄에 char-gen 작업을 세운다(그림은 없다, 수 분 뒤 줄이 외형 칩을 바꾼다).
-          // 기다리지 않고 바로 답한다: 줄·호스트 준비를 기다리다 워커의 응답 시한(45초)을 넘기면 연결이 끊겨 그 턴의 쓰기가 통째로 사라졌다.
-          // 시작 실패는 공방 작업 줄에 「못 그림」으로 남는다.
-          void import('../../editor/walkChipGeneration').then(({ startWalkChipJob }) => startWalkChipJob(event.data as { appearanceId: string; description: string; name?: string }))
-            .catch((error: unknown) => console.warn('[walk-chip] 공방 작업을 세우지 못했습니다:', error));
-          // 워커는 render 응답을 PNG 로만 받는다(resolvePiRender) — 「세웠다」는 확인으로 1×1 투명 PNG 를 보낸다. 글자를 보내면 응답이 거절돼 연결이 끊겼다.
-          png = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
+          // 조수 generate_walk_chip — 공방 작업 줄에 char-gen 작업을 세운다(수 분 뒤 줄이 외형 칩을 바꾼다).
+          // 시작 요청 자체(POST /workshop/gen)의 성공·실패는 짧은 시한(15초) 안에서 확인해 돌려준다 —
+          // 예전처럼 확인 없이 1×1 PNG 성공을 돌려주면 char-gen 이 못 떠도 워커가 새 얼굴만 그려 임시 칩과 어긋났다.
+          const WALK_CHIP_START_TIMEOUT_MS = 15_000;
+          let startTimer: ReturnType<typeof setTimeout> | undefined;
+          let timedOut = false;
+          try {
+            const { startWalkChipJob } = await import('../../editor/walkChipGeneration');
+            const jobPromise = startWalkChipJob(event.data as { appearanceId: string; description: string; name?: string });
+            // 15초 시한 뒤 늦게 등록된 고아 작업은 바로 취소·삭제해 롤백된 외형이나 저장소를 오염시키지 않는다.
+            void jobPromise.then(async (jobId) => {
+              if (!timedOut) return;
+              const { workshopQueue } = await import('../../editor/workshop/queue/workshopQueue');
+              const queue = workshopQueue();
+              await queue.cancel(jobId).catch(() => undefined);
+              await queue.remove(jobId).catch(() => undefined);
+            }, () => undefined);
+            await Promise.race([
+              jobPromise,
+              new Promise<never>((_, reject) => {
+                startTimer = setTimeout(() => {
+                  timedOut = true;
+                  reject(new Error('걷기 칩 작업 시작 응답이 15초 안에 오지 않았습니다.'));
+                }, WALK_CHIP_START_TIMEOUT_MS);
+              }),
+            ]);
+            // 워커는 render 응답을 PNG 로만 받는다(resolvePiRender) — 「세웠다」는 확인으로 1×1 투명 PNG 를 보낸다.
+            png = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
+          } catch (error) {
+            issue = error instanceof Error ? error.message : String(error);
+            console.warn('[walk-chip] 공방 작업을 세우지 못했습니다:', error);
+          } finally {
+            clearTimeout(startTimer);
+          }
         } else if (event.toolName === 'generate_opening_image') {
           const { generateOpeningStill } = await import('../../editor/openingImageGeneration');
           still = await generateOpeningStill(event.data as Record<string, unknown>, { project: draft, signal: options.signal });
