@@ -9,7 +9,9 @@ import { fixedDeclarer } from "./intentFixture";
 import { startOnRetiredCombinedTown } from "./support/retiredEasyRpgTilesets";
 import { isolateTimers } from "./mergedTeardown";
 
-describe("assistantProposalAssembly", () => {
+// 이 파일의 사례는 빈 프로젝트로 AssistantSession 한 턴을 끝까지 돈다. CI 샤드(워커 2개)에서 사례마다 25~31초가 걸려
+// 전역 30초 경계에서 판마다 다른 사례가 끊겼다(2026-11-29 run 46250806446·46257276238). 단언은 그대로 두고 시간만 늘린다.
+describe("assistantProposalAssembly", { timeout: 90_000 }, () => {
   isolateTimers();
   const CONFIG = {
     authMode: "apiKey" as const,

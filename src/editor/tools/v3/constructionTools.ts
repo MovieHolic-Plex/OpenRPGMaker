@@ -623,10 +623,24 @@ function placeOnWall(kind: "door" | "window", draft: Project, args: Record<strin
   const edits = doorLikeEdits(tileset, group, at, home);
   const applied = applyEdits(map, edits);
   const label = kind === "door" ? "문" : "창문";
+  const front = { x: at.x, y: at.y + 1 };
+  const frontInBounds = inMapBounds(map, front.x, front.y);
+  const frontWalkable = frontInBounds && isPassable(draft, map, front.x, front.y);
+  const warnings: string[] = [];
+  if (kind === "door") {
+    if (!frontInBounds) {
+      warnings.push(`문 (${at.x},${at.y}) 아래 칸이 맵 밖이라 transferEndpoint 를 만들 수 없습니다 — 맵 끝에서 한 줄 이상 위 벽에 문을 두세요.`);
+    } else if (!frontWalkable) {
+      warnings.push(`문 (${at.x},${at.y}) 바로 아래 (${front.x},${front.y}) 가 통행 불가입니다(2줄 벽의 윗줄이거나 장애물). 벽 맨 아래 줄에 문을 두거나 앞 칸을 비운 뒤 create_transfer_pair 로 연결하세요.`);
+    }
+  }
   return withSoftConfirm({
     summary: `${map.name} (${at.x},${at.y}) 벽에 '${group.name}' ${label} ${applied}칸 설치.`,
+    ...(warnings.length ? { warnings } : {}),
     data: { at, cells: applied, groupId: group.id,
-      ...(kind === 'door' ? { front: { x: at.x, y: at.y + 1 }, transferEndpoint: { mapId: map.id, x: at.x, y: at.y + 1, doorAt: at } } : {}),
+      ...(kind === "door" && frontInBounds
+        ? { front, ...(frontWalkable ? { transferEndpoint: { mapId: map.id, x: front.x, y: front.y, doorAt: at } } : {}) }
+        : {}),
     },
   }, softConfirm);
 }
