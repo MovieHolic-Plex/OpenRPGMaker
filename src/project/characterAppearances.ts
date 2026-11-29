@@ -36,11 +36,12 @@ export function appearancePortraitForEmotion(
   for (const record of project.database.characterAppearances ?? []) {
     const sets = record.portraitExpressions;
     if (!sets) continue;
-    for (const from of ["bust", "full"] as const) {
+    for (const from of ["face", "bust", "full"] as const) {
       const map = sets[from];
       if (!map || !Object.values(map).includes(resourceId)) continue;
-      const target = sets[mode ?? from] ?? map;
-      return (emotion ? target[emotion] : undefined) ?? target.base ?? resourceId;
+      const preferred = mode === "bust" || mode === "full" ? (sets[mode] ?? map) : (from === "face" ? map : sets[mode ?? from] ?? map);
+      const target = preferred ?? map;
+      return (emotion ? target[emotion] : undefined) ?? target.base ?? target.neutral ?? resourceId;
     }
   }
   return undefined;
