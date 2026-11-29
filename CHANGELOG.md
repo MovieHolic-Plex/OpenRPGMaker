@@ -6,6 +6,25 @@
 
 <!-- releases -->
 
+## 0.448.0 — 2026-11-29
+
+### 주요 변경
+
+- **editor,player** — 자료집 전투 화면 1스크린 컴팩트·보편화, 외부 브랜드명 제거 및 몬스터 대치 4종 테마 추가 (#5471) (`57cb66b`)
+- **portraits** — complete FantasyPeople 1-4 (21 remaining chars: FP2 #3-#7, FP3, FP4) (#5474) (`c01b359`)
+- **editor** — stop the map jump and the black strip above the canvas (#5464) (`e163005`)
+- **editor** — fill the left sidebar with the tile palette (#5460) (`5b19b7d`)
+
+### 기능
+
+- **editor,player** — 자료집 전투 화면 1스크린 컴팩트·보편화, 외부 브랜드명 제거 및 몬스터 대치 4종 테마 추가 (#5471) (`57cb66b`)
+- **portraits** — complete FantasyPeople 1-4 (21 remaining chars: FP2 #3-#7, FP3, FP4) (#5474) (`c01b359`)
+
+### 수정
+
+- **editor** — stop the map jump and the black strip above the canvas (#5464) (`e163005`)
+- **editor** — fill the left sidebar with the tile palette (#5460) (`5b19b7d`)
+
 ## 0.447.0 — 2026-11-29
 
 ### 주요 변경
