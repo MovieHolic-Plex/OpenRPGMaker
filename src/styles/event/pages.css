@@ -6,10 +6,13 @@
 }
 
 .event-id-readout-summary {
+  align-items: center;
   color: var(--text-dim, unset);
   cursor: pointer;
+  display: inline-flex;
   font-size: 11px;
   font-weight: 600;
+  min-height: 24px;
   width: fit-content;
 }
 
@@ -82,7 +85,7 @@
   grid-column: 2;
   grid-row: 1;
   justify-content: center;
-  min-height: 20px;
+  min-height: 24px;
   padding: 2px 8px;
   white-space: nowrap;
 }

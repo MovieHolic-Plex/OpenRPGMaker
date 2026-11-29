@@ -1,7 +1,9 @@
 {
  "entry": "src/styles/index.css",
  "file": "src/styles/map/floating-minimap-hud.css",
- "contested": {},
+ "contested": {
+  "cfc13708885f": ".fmh-mode-btn|min-height  (경쟁 2)"
+ },
  "winners": {
   "004f827f2ddd": "[map] none",
   "0052939e96e7": "[map] 10.5px",
@@ -123,7 +125,7 @@
   "3f17861de678": "[map] center",
   "3ff1d723c086": "[map] 228px",
   "4082a78a277e": "[map] ellipsis",
-  "40fc33ce2d1e": "[map] 20px",
+  "40fc33ce2d1e": "[map] 24px",
   "41af5152f4e8": "[map] column",
   "41c6e62a005c": "[map] 0",
   "426ea8f75ee7": "[map] var(--text-2)",
@@ -311,7 +313,7 @@
   "a2442d230cca": "[map] 0 8px",
   "a361f236b785": "[map] 700 12px/1 var(--font-ui)",
   "a3cfd584c6ae": "[map] var(--warning-muted)",
-  "a43a0a91465b": "[map] 0 6px",
+  "a43a0a91465b": "[map] 0 8px",
   "a475ec55ae3d": "[map] inline-flex",
   "a47e4f3513f8": "[map] 400 12px/1 var(--font-ui)",
   "a5bb174c990f": "[map] 1px",
@@ -390,6 +392,7 @@
   "cdeb6fcd8f76": "[map] var(--text-2)",
   "cf046200f122": "[map] 4px",
   "cf1541caea6f": "[map] hidden",
+  "cfc13708885f": "[map] 24px",
   "d001a6b5e69f": "[map] var(--radius-s)",
   "d08c875d3d21": "[map] var(--border-default)",
   "d09139897062": "[map] 1px solid var(--border-subtle)",
