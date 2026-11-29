@@ -75,6 +75,12 @@ export const AUTO_COMPACTION_TRIGGER_TOKENS = 200_000;
  */
 const CONTEXT_WINDOW_BY_MODEL_PREFIX: ReadonlyArray<readonly [string, number]> = [
   ["gemini-", 1_048_576],
+  // 출하 기본 gpt-6.2-sol 은 originalContext 의 정확한 창(500k)과 같다. 접두가 없으면
+  // 128k 로 떨어져 문자 예산이 시스템 프롬프트에 먹히고, 방금 렌더한 맵 이미지가 요청에서 빠진다.
+  // 더 긴 접두를 먼저 둔다. 나머지 GPT-6 은 가장 작은 정확한 창(272k)이다.
+  ["gpt-6.2-sol", 500_000],
+  ["gpt-6.1-sol", 500_000],
+  ["gpt-6", 272_000],
   ["gpt-5", 400_000],
   ["gpt-daybreak", 400_000],
   ["codex", 400_000],

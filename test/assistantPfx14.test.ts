@@ -463,20 +463,41 @@ describe("assistantImageEvidence", () => {
     // When that exact draft is applied, then its already-delivered review remains valid.
     expect(ledger.evaluate(draft).status).toBe("verified");
   });
-  const mutations: readonly { readonly name: string; readonly change: (project: Project) => void; readonly affected: number }[] = [
+  const mutations: readonly {
+    readonly name: string;
+    readonly prepare?: (project: Project) => void;
+    readonly change: (project: Project) => void;
+    readonly affected: number;
+  }[] = [
     { name: "lower tile", change: p => { p.maps[p.startMapId].lowerTiles[0] = 1; }, affected: 1 },
     { name: "upper tile", change: p => { p.maps[p.startMapId].upperTiles[0] = 1; }, affected: 1 },
     { name: "sparse stack", change: p => { p.maps[p.startMapId].upperTileStacks = { 0: [1, 2] }; }, affected: 1 },
     { name: "event", change: p => { p.maps[p.startMapId].events.push({ id: "event", x: 0, y: 0, trigger: { kind: "action" }, commands: [] }); }, affected: 1 },
     { name: "tileset image", change: p => { ownTileset(p, p.maps[p.startMapId].tilesetId).image = { type: "uploaded", id: "replacement" }; }, affected: 1 },
-    { name: "shared assets", change: p => { p.assets.uploaded.replacement = { id: "replacement", name: "Image", kind: "tileset", dataUrl: "data:image/png;base64,AA==", meta: {} }; }, affected: 2 },
+    // 두 맵이 같은 업로드 그림 바이트를 쓸 때만 공유 자산 변경이 둘 다 무효가 된다.
+    // 쓰이지 않는 uploaded 항목을 추가하던 예전 지문은 모든 맵 영수증을 버렸다.
+    {
+      name: "shared assets",
+      prepare: p => {
+        p.assets.uploaded.shared = { id: "shared", name: "Image", kind: "tileset", dataUrl: "data:image/png;base64,AA==", meta: {} };
+        const ids = new Set(Object.values(p.maps).map(map => map.tilesetId));
+        for (const id of ids) ownTileset(p, id).image = { type: "uploaded", id: "shared" };
+      },
+      change: p => {
+        const asset = p.assets.uploaded.shared;
+        if (!asset) throw new Error("missing shared asset");
+        asset.dataUrl = "data:image/png;base64,BB==";
+      },
+      affected: 2,
+    },
   ];
   describe("render-input currentness", () => {
-    it.each(mutations)("retires $name evidence for applicable maps without undo revival", ({ change, affected }) => {
+    it.each(mutations)("retires $name evidence for applicable maps without undo revival", ({ prepare, change, affected }) => {
       // Given separately tiled maps with delivered passing reviews.
       const project = createBlankProject(), first = project.maps[project.startMapId];
       project.tilesets.second = { ...structuredClone(project.tilesets[first.tilesetId]), id: "second" };
       project.maps.second = { ...structuredClone(first), id: "second", tilesetId: "second" };
+      prepare?.(project);
       const evidence = new AssistantImageEvidence();
       const ledger = new AssistantAcceptanceLedger("goal", "Both maps", project, evidence);
       for (const map of Object.values(project.maps)) {

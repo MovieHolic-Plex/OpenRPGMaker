@@ -65,6 +65,46 @@ def shade(im, top=False, west=False):
     return Image.fromarray(a.round().astype(np.uint8), "RGBA")
 
 
+_FABLE_RAMPS = None
+_FABLE_INV = None
+
+
+def _step_fable(rgb, delta):
+    global _FABLE_RAMPS, _FABLE_INV
+    if _FABLE_RAMPS is None:
+        raw = json.loads((ROOT / "harness/object-gen-v2/palettes/fable-city.json").read_text(encoding="utf-8"))["ramps"]
+        _FABLE_RAMPS, _FABLE_INV = {}, {}
+        for rname, hexes in raw.items():
+            cols = [(int(h[1:3], 16), int(h[3:5], 16), int(h[5:7], 16)) for h in hexes]
+            _FABLE_RAMPS[rname] = cols
+            for idx, c in enumerate(cols):
+                _FABLE_INV.setdefault(c, (rname, idx))
+    hit = _FABLE_INV.get((int(rgb[0]), int(rgb[1]), int(rgb[2])))
+    if not hit or delta == 0:
+        return rgb
+    rname, idx = hit
+    cols = _FABLE_RAMPS[rname]
+    return cols[max(0, min(len(cols) - 1, idx + delta))]
+
+
+def shade_floor(im, top=False, west=False):
+    """바닥 전용 저대비 접촉 그늘: fable-city.json 색 줄 안에서 1단만 완만하게 낮춘다."""
+    if not top and not west:
+        return im.copy()
+    a = np.array(im.convert("RGBA"))
+    if top:
+        for y in (0, 1):
+            for x in range(T):
+                if a[y, x, 3]:
+                    a[y, x, :3] = _step_fable(tuple(a[y, x, :3]), -1)
+    if west:
+        for x in (0, 1):
+            for y in range(T):
+                if a[y, x, 3]:
+                    a[y, x, :3] = _step_fable(tuple(a[y, x, :3]), -1)
+    return Image.fromarray(a, "RGBA")
+
+
 def edge_cell(e, b, d):
     """테두리 한 칸. e = 48×48 아홉 조각(가운데 투명). b 비트 1 남 · 2 북 · 4 서 · 8 동 쪽이 방 안, d 모서리 1 남서 · 2 남동 · 4 북서 · 8 북동."""
     out = Image.new("RGBA", (T, T), VOID)
@@ -115,7 +155,7 @@ def plan():
         for y in range(rows):
             for x in range(cols):
                 for sh in range(4):
-                    tiles.append(add(f"floor/{fid}/{y}.{x}.{sh}", shade(cell(f, x, y), top=bool(sh & 1), west=bool(sh & 2)), "floor", f"{LABEL} 바닥 · {ko}", ["구조", "바닥"]))
+                    tiles.append(add(f"floor/{fid}/{y}.{x}.{sh}", shade_floor(cell(f, x, y), top=bool(sh & 1), west=bool(sh & 2)), "floor", f"{LABEL} 바닥 · {ko}", ["구조", "바닥"]))
         spec["floors"][fid] = dict(ko=ko, cols=cols, rows=rows, tiles=tiles)
     for oid, _src, kind, w, foot, cat, ko, tags, _gate, o in TB.OBJECTS:
         spec["objects"][oid] = obj_entry(oid, piece(slug(oid)), kind, w, foot, cat, ko, tags, o, add)
@@ -230,8 +270,9 @@ def main():
     foreign = [n for n in range(BASE, min(END, count0)) if ts["tileMeta"][n].get("label") and not ts["tileMeta"][n]["label"].startswith(LABEL)]
     if foreign: sys.exit(f"내 토막 안에 남의 칸 {foreign[0]}(「{ts['tileMeta'][foreign[0]]['label']}」)이 있다")
     total = max(count0, END)
+    total_rows = (total + COLS - 1) // COLS
     sheet = Image.open(SHEET_PATH).convert("RGBA")
-    out = Image.new("RGBA", (COLS * T, total // COLS * T), (0, 0, 0, 0)); out.paste(sheet, (0, 0))
+    out = Image.new("RGBA", (COLS * T, total_rows * T), (0, 0, 0, 0)); out.paste(sheet, (0, 0))
     out.paste(Image.new("RGBA", (COLS * T, RESERVED // COLS * T), (0, 0, 0, 0)), (0, BASE // COLS * T))
     after = {k: ts[k][END:] for k in ("passability", "priority", "terrain", "tileMeta")}
     for k in ("passability", "priority", "terrain", "tileMeta"): ts[k] = ts[k][:BASE]
@@ -279,7 +320,7 @@ def main():
     CATALOG.write_text(json.dumps(dict(tilesetId="beodeul_city", base=BASE, reserved=RESERVED, used=nxt - BASE, kitPrefix=KIT, waiver=WAIVER, gate="3/4 gate not passed — owner waiver",
                                        source="scripts/content/beodeul-interiors (Claude Fable 5.2 medium one-shot pictures; prepare.py adds floor shadows, light halos and ramp shifts)",
                                        objects=len(objects), reused=len(TB.EXISTING), pins=pins), ensure_ascii=False, indent=0) + "\n")
-    print(f"{LABEL}: 시트 {COLS * T}×{total // COLS * T}px · 칸 {total} · 가구 {len(objects)}(새 그림 {len(kits)} + 바깥 기물 {len(TB.EXISTING)}) · 벽면 {len(full['walls'])} · 바닥 {len(full['floors'])} · 테두리 {len(full['ceilings'])} · 탁상 물건 {len(full['goods'])}")
+    print(f"{LABEL}: 시트 {COLS * T}×{total_rows * T}px · 칸 {total} · 가구 {len(objects)}(새 그림 {len(kits)} + 바깥 기물 {len(TB.EXISTING)}) · 벽면 {len(full['walls'])} · 바닥 {len(full['floors'])} · 테두리 {len(full['ceilings'])} · 탁상 물건 {len(full['goods'])}")
 
 
 if __name__ == "__main__":

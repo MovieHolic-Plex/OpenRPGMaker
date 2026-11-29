@@ -18,6 +18,7 @@ import { protectedHouseCells } from "@/editor/tools/houseProtection";
 import { resolveObject } from "@/editor/tools/sharedObjectTools";
 import { isBuildingKit } from "@/editor/tools/buildingSite";
 import { SEED_START_MAP_ID } from "@/editor/tools/startOnBuiltMap";
+import { isEntranceArt } from "../place/entrances";
 import { nameScore } from "../todo/names";
 import { NOT_IN_RECORD, changesStored, storedAt, storedRecordFor } from "@/editor/tools/dbRecordStored";
 
@@ -194,8 +195,15 @@ function fixTransferEnd(project: Project, end: unknown, label: string): { end?: 
   if (dx === x && dy === y - 1) return {};
   const map = typeof end.mapId === "string" ? project.maps[end.mapId] : undefined;
   const walk = (cx: number, cy: number) => !!map && inBounds(map, cx, cy) && isPassable(project, map, cx, cy);
+  // x,y 가 걸을 수 있는 문턱·계단 그림 자체인데 doorAt 에 같은 칸을 넣은 경우, 위쪽 벽을 문으로 오판하지 않도록 doorAt 만 뺀다.
+  if (dx === x && dy === y && map && walk(x, y) && isEntranceArt(project, map, x, y) && !isEntranceArt(project, map, x, y - 1)) {
+    const { doorAt: _d, ...rest } = end;
+    return { end: rest, note: `${label}: (${x},${y}) is a walkable entrance cell itself — removed redundant doorAt` };
+  }
   // 후보 ① 출입구(x,y)를 지키고 문을 그 위 칸으로 ② 문을 지키고 출입구를 그 아래 칸으로. 출입구 칸이 걸을 수 있는 것만.
-  const keepEntry = walk(x, y) ? { ...end, doorAt: { x, y: y - 1 } } : undefined;
+  // 단, (x,y-1)이 문 그림이 아니고 (dx,dy)가 다른 방향(동/서/남)에 인접해 있으면 엉뚱한 북쪽 칸으로 강제 덮어쓰지 않고 doorAt 을 뺀다.
+  const northIsDoor = !!map && inBounds(map, x, y - 1) && (isEntranceArt(project, map, x, y - 1) || !walk(x, y - 1));
+  const keepEntry = walk(x, y) && northIsDoor ? { ...end, doorAt: { x, y: y - 1 } } : undefined;
   const keepDoor = walk(dx, dy + 1) ? { ...end, x: dx, y: dy + 1 } : undefined;
   if (keepEntry) return { end: keepEntry, note: `${label}: doorAt (${dx},${dy}) was not directly above the entrance (${x},${y}) — doorAt set to (${x},${y - 1})` };
   if (keepDoor) return { end: keepDoor, note: `${label}: entrance (${x},${y}) moved to (${dx},${dy + 1}), directly below the door (${dx},${dy})` };

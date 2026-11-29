@@ -14,7 +14,24 @@ TS_PATH = ROOT / "src/assets/beodeulCityTileset.json"
 BUILDING = re.compile(r"-(?:[nsewd]\d(?:-[a-z]+)?|hall|hut|shed|inn|khan|temple|shrine|smith|smelt|boss|bath|loom|pierhut|winery|lighthouse|fish-market|adit|toll-booth|guard-post|greenhouse|wizard-tower)$")
 # 그림 판정이 틀린 키트(눈으로 확인한 문 열): 설원 오두막은 통나무 벽과 문짝 색이 같아 2열을 골랐지만 문짝은 1열(x 22~32)에 있다
 # — 문 앞 길이 한 칸 옆에서 시작하고 문 그림 바로 아래에 장작이 놓였다(2026-10-22 성벽 마을 VQA r6).
-DOOR_OVERRIDE = {"bd-pick-snowfield-hut": 1}
+# 2026-11-29 전수 시각 검수(67개): 창문·옆벽·그림자에 잘못 잡힌 14개 키트의 실제 문 열 보정.
+DOOR_OVERRIDE = {
+    "bd-pick-desert-oasis-khan": 4,
+    "bd-pick-desert-oasis-n2": 1,
+    "bd-pick-headland-lighthouse-lighthouse": 2,
+    "bd-pick-mining-valley-adit": 1,
+    "bd-pick-mining-valley-boss": 1,
+    "bd-pick-mining-valley-d2": 1,
+    "bd-pick-mining-valley-hall": 3,
+    "bd-pick-mining-valley-inn": 2,
+    "bd-pick-snowfield-bath": 2,
+    "bd-pick-snowfield-hut": 1,
+    "bd-pick-snowfield-s2": 1,
+    "bd-pick-snowfield-shed": 2,
+    "bd-pick-snowfield-w3": 1,
+    "bd-pick-wizard-tower-greenhouse": 2,
+    "bd-pick-wizard-tower-wizard-tower": 2,
+}
 res = {}
 for k in TS["structureKits"]:
     if not k["id"].startswith("bd-pick-") or k["width"] < 3 or k["height"] < 4: continue

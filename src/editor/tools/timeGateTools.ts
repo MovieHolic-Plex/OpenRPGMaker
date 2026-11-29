@@ -266,27 +266,38 @@ const createTimeGate: ToolDefinition = {
     const pair = EVENT_TOOLS.find((tool) => tool.name === "create_transfer_pair");
     if (!pair) throw new ToolError("create_transfer_pair 도구를 찾지 못했습니다.", { code: "time-gate-pair-missing" });
     const paired = pair.run(draft, { a, b, fade: "white" });
-    const data = paired.data as { eventIdA: string; eventIdB: string; gateA: { x: number; y: number }; gateB: { x: number; y: number } };
+    const data = paired.data as {
+      eventIdA: string;
+      eventIdB: string;
+      widenedEventIdsA?: string[];
+      widenedEventIdsB?: string[];
+      gateA: { x: number; y: number };
+      gateB: { x: number; y: number };
+    };
     const graphic: EventPageGraphic = args.graphic === undefined
       ? { transparent: true }
       : resolveGraphic(args.graphic as Parameters<typeof resolveGraphic>[0], { overrides: draft.charsetLabels });
     const prelude = effectPrelude(effect);
     const found = [
-      { map: requireMap(draft, a.mapId), id: data.eventIdA, label: `${name} A`, side: "a" as const },
-      { map: requireMap(draft, b.mapId), id: data.eventIdB, label: `${name} B`, side: "b" as const },
+      { map: requireMap(draft, a.mapId), ids: [data.eventIdA, ...(data.widenedEventIdsA ?? [])], label: `${name} A`, side: "a" as const },
+      { map: requireMap(draft, b.mapId), ids: [data.eventIdB, ...(data.widenedEventIdsB ?? [])], label: `${name} B`, side: "b" as const },
     ];
-    for (const { map, id, label, side } of found) {
-      const event = map.events.find((entry) => entry.id === id);
-      if (!event) throw new ToolError(`게이트 이벤트를 찾지 못했습니다: ${id}`, { code: "time-gate-event-missing" });
+    for (const { map, ids, label, side } of found) {
       const locked = unlock && (lockSide === "both" || lockSide === side);
-      decorateGate(event, label, prelude.commands, prelude.transition, graphic, locked ? { condition: unlock.condition, message: lockedMessage } : undefined);
+      for (const id of ids) {
+        const event = map.events.find((entry) => entry.id === id);
+        if (!event) throw new ToolError(`게이트 이벤트를 찾지 못했습니다: ${id}`, { code: "time-gate-event-missing" });
+        decorateGate(event, label, prelude.commands, prelude.transition, graphic, locked ? { condition: unlock.condition, message: lockedMessage } : undefined);
+      }
     }
     // 그림 없는 문(기본)에는 빛을 달아 눈에 보이게 한다. 그림을 준 문은 그 그림이 표식이다.
     const beacons: string[] = [];
     if (args.graphic === undefined) {
-      for (const { map, id } of found) {
-        const gate = map.events.find((entry) => entry.id === id);
-        if (gate) beacons.push(addGateBeacon(map, gate.x, gate.y, typeof gate.name === "string" ? gate.name.replace(/ [AB]$/u, "") : name));
+      for (const { map, ids } of found) {
+        for (const id of ids) {
+          const gate = map.events.find((entry) => entry.id === id);
+          if (gate) beacons.push(addGateBeacon(map, gate.x, gate.y, typeof gate.name === "string" ? gate.name.replace(/ [AB]$/u, "") : name));
+        }
       }
     }
     const warnings = [...(paired.warnings ?? []), ...(unlock?.note ? [unlock.note] : [])];

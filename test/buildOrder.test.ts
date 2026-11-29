@@ -539,6 +539,11 @@ describe("contextCompaction", () => {
       expect(resolveContextWindow("gemini-3.7-flash")).toBeGreaterThan(DEFAULT_CONTEXT_WINDOW);
       expect(resolveContextWindow("cpen/gpt-5-6-luna")).toBeGreaterThan(DEFAULT_CONTEXT_WINDOW);
       expect(resolveContextWindow("xai/grok-4.7")).toBe(500_000);
+      expect(resolveContextWindow("gpt-6.2-sol")).toBe(500_000);
+      expect(resolveContextWindow("openai-codex/gpt-6.2-sol")).toBe(500_000);
+      expect(resolveContextWindow("gpt-6.1-sol")).toBe(500_000);
+      expect(resolveContextWindow("gpt-6.2-astra")).toBe(272_000);
+      expect(resolveContextWindow("gpt-6-sol")).toBe(272_000);
     });
   });
   describe("findCompactionCutPoint", () => {
@@ -2031,6 +2036,26 @@ describe("mapVisualTilesetDependency", () => {
       evidence.deliver([fresh]);
       expect(evidence.current(project)).toEqual([fresh]);
       expect(fresh.fingerprint).not.toBe(stale.fingerprint);
+    });
+
+    it("keeps image receipts after a nonvisual DB or tileset metadata change", () => {
+      const project = createBlankProject();
+      const map = project.maps[project.startMapId];
+      const evidence = new AssistantImageEvidence();
+      const receipt = evidence.capture(project, { mapId: map.id, x: 0, y: 0, w: map.width, h: map.height });
+      if (!receipt) throw new Error("missing receipt");
+      evidence.deliver([receipt]);
+      expect(evidence.current(project)).toEqual([receipt]);
+      const tileset = project.tilesets[map.tilesetId];
+      tileset.name = "Renamed atlas";
+      tileset.passability = tileset.passability.map(() => "solid");
+      const unusedId = "unused-tileset";
+      project.tilesets[unusedId] = { ...structuredClone(tileset), id: unusedId, name: "Unused" };
+      project.tilesets[unusedId].tilesPerRow += 1;
+      project.assets.uploaded["extra-unused"] = {
+        id: "extra-unused", name: "Extra", kind: "tileset", dataUrl: "data:image/png;base64,CC==", meta: {},
+      };
+      expect(evidence.current(project)).toEqual([receipt]);
     });
   });
 });
