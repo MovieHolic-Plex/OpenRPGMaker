@@ -17,7 +17,7 @@ import { squareSpot } from "./beodeulSquareGuard";
 import { isRoadCell } from "@/ai/v2/place/surface";
 import { protectedHouseCells } from "./houseProtection";
 import { chooseBuildingSite, clearBuildingSite, isBuildingKit, paveBuildingWays, type BuildingSite } from "./buildingSite";
-import { lookKit, withKitSite } from "@/project/kitLook";
+import { activeKitLook, lookKit, withKitSite } from "@/project/kitLook";
 import { rejectOnSceneStage } from "./sceneStageGuard";
 import { ToolError, type ToolDefinition } from "./types";
 import { roomSpecOf, type HandInteriorSpec } from "@/editor/handInterior/builder";
@@ -108,17 +108,21 @@ export function resolveObject(project: Project, requestedId: string): Resolved {
   if (prefix === "kit" || prefix === "group") {
     const slash = rest.indexOf("/");
     const tilesetId = rest.slice(0, slash), innerId = rest.slice(slash + 1);
-    const source = readTileset(project.tilesets, tilesetId) ?? fail(`타일셋 ${tilesetId} 이 프로젝트에 없습니다`);
+    const readonlySource = readTileset(project.tilesets, tilesetId) ?? fail(`타일셋 ${tilesetId} 이 프로젝트에 없습니다`);
     if (prefix === "kit") {
-      const asked = source.structureKits?.find(entry => entry.id === innerId) ?? fail(`${tilesetId} 에 킷 ${innerId} 가 없습니다`);
+      const asked = readonlySource.structureKits?.find(entry => entry.id === innerId) ?? fail(`${tilesetId} 에 킷 ${innerId} 가 없습니다`);
       // 조수 실행이면 이 게임의 변형 그림으로(같은 칸 크기·같은 막힌 칸이라 배치·통행은 그대로) — 사람 편집은 고른 킷 그대로.
+      // houseSetKit/standVariantKit 이 타일셋에 graft 를 추가할 수 있으므로 activeKitLook 이 켜진 경우에만 초안 사본을 꺼낸다.
+      const source = activeKitLook() && !asked.ai?.variantOf
+        ? (project.tilesets[tilesetId] ?? readonlySource)
+        : readonlySource;
       const kit = lookKit(source, asked);
       return { name: kit.name ?? kit.id, source, pattern: kitPattern(kit), assets: {}, defaultLayers: "both",
         entrances: kit.parts?.filter(part => part.kind === "entrance"), kit };
     }
-    const group = source.tileGroups?.find(entry => entry.id === innerId) ?? fail(`${tilesetId} 에 타일 그룹 ${innerId} 이 없습니다`);
+    const group = readonlySource.tileGroups?.find(entry => entry.id === innerId) ?? fail(`${tilesetId} 에 타일 그룹 ${innerId} 이 없습니다`);
     const preview = group.previewMap ?? fail(`타일 그룹 ${innerId} 에는 도안(previewMap)이 없습니다`);
-    return { name: group.name, source, pattern: { width: preview.width, height: preview.height, lower: preview.lowerTiles, upper: preview.upperTiles }, assets: {}, defaultLayers: "both" };
+    return { name: group.name, source: readonlySource, pattern: { width: preview.width, height: preview.height, lower: preview.lowerTiles, upper: preview.upperTiles }, assets: {}, defaultLayers: "both" };
   }
   return fail(`공용 오브젝트 id 가 아닙니다: ${requestedId} — list_spatial_designs({kind:'object'}) 의 data.shared.rows[].id 를 쓰세요`);
 }

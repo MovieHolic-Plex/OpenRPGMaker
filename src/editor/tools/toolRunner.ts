@@ -51,7 +51,7 @@ import { ToolError, withActiveToolLockRegion, type JsonSchema, type ToolContext,
 import { LIFE_SIM_ENABLED } from "../../../electron/shared/lifeSim";
 import { lifeRecordCollectionsChanged, lifeSimWriteRefusal } from "./lifeSimClosure";
 import { settleStepPages } from "@/project/blueprintStepPages";
-import { commitCarried, settleCarriedWrites } from "./keptWrites";
+import { commitCarried, hasCarriedWrites, settleCarriedWrites } from "./keptWrites";
 import { assertHouseProtection, captureHouseProtection, newlyBuiltHouseSnapshots, type HouseSnapshot } from "./houseProtection";
 
 export interface RunToolOptions {
@@ -573,7 +573,7 @@ export function runToolDefinition(
       message: `${prerequisite}으로 확정한 두 선택의 대사를 먼저 작성한 뒤 장소를 꾸미세요. 임시 초안을 두고 배경 시공부터 시작하지 않습니다.` }] };
   }
   const before = ctx.project;
-  const lazyMaps = Boolean(options.shareUnchangedMaps && !ctx.assistantRun);
+  const lazyMaps = Boolean(options.shareUnchangedMaps && !ctx.assistantRun && !options.dryRun && !hasCarriedWrites(ctx));
   const draft = createDraft(before, lazyMaps ? { lazyMaps: true } : undefined);
   let exec;
   let protectedHouses: HouseSnapshot[];
