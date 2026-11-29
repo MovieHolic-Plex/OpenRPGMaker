@@ -11,7 +11,19 @@
   gap: 0;
 }
 .event-editor-modal-window .event-editor.event-editor-command-focused .event-editor-workbench::after { display: none; }
-.event-editor-modal-window .event-editor.event-editor-command-focused .event-editor-settings-column { grid-column: 1; grid-row: 1; min-width: 0; overflow: auto; }
+.event-editor-modal-window .event-editor.event-editor-command-focused .event-editor-settings-column { align-self: stretch; grid-column: 1; grid-row: 1; min-height: 0; min-width: 0; overflow: auto; }
+/* 설정 본문이 자기 안에서만 스크롤되면 아래 묶음(언제 보이나요·움직임·겹침)이 칸 밖으로 잘리고
+   칸 자체는 스크롤이 없는 것처럼 보인다. 본문은 내용 높이로 두고, 칸이 스크롤한다. */
+.event-editor-modal-window .event-editor.event-editor-command-focused .event-editor-settings-main {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+.event-editor-modal-window .event-editor.event-editor-command-focused .event-editor-settings-main > .event-page-props {
+  flex: 0 0 auto;
+  min-height: auto;
+  overflow: visible;
+}
 .event-editor-modal-window .event-editor.event-editor-command-focused .event-editor-column-resizer { display: block; grid-column: 2; grid-row: 1; transform: none; justify-self: stretch; width: 6px; }
 .event-editor-modal-window .event-editor.event-editor-command-focused .event-editor-workbench > .event-editor-commands-column { grid-column: 3; grid-row: 1; min-width: 0; width: auto; padding: 0 12px; }
 .event-editor-modal-window .event-editor.event-editor-command-focused .event-editor-workbench > .event-editor-inspector-column {
