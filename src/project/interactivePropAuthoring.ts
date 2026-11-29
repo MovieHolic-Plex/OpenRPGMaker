@@ -8,7 +8,6 @@
 //     물리 모션 엔진(밀기문·여닫이·커튼·뚜껑·슬라이드·보로노이 파괴·공포 깜빡임·발광·덜컹)이
 //     실제 픽셀을 변환해 5프레임 가로 PNG 스트립을 자동 합성
 import { encodePngRgba } from "@/ai/dotTextImage";
-import type { InteractivePropEntry } from "@/project/interactiveProps";
 
 export const AUTHOR_MOTION_RECIPES = [
   "push-in-door",
@@ -600,17 +599,4 @@ export function buildAuthoredPropStrip(input: AuthorPropPixelsInput): AuthoredPr
   };
 }
 
-/** 프로젝트의 `assets.uploaded` 에 저장된 커스텀 인터랙티브 프롭 엔트리를 복원한다. */
-export function extractCustomInteractivePropsFromUploaded(
-  uploaded: Readonly<Record<string, { readonly id: string; readonly dataUrl?: string; readonly meta?: Record<string, unknown> }>> | undefined,
-): InteractivePropEntry[] {
-  if (!uploaded) return [];
-  const out: InteractivePropEntry[] = [];
-  for (const asset of Object.values(uploaded)) {
-    const raw = asset?.meta?.interactiveProp as InteractivePropEntry | undefined;
-    if (raw && typeof raw.id === "string" && typeof raw.frameWidth === "number" && typeof raw.frames === "number") {
-      out.push(raw);
-    }
-  }
-  return out;
-}
+export { extractCustomInteractivePropsFromUploaded } from "@/project/interactiveProps";

@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { BOOT_TIP_LINES, bootBriefLines } from "@/app/bootBrief";
 import { desktopWindowChrome } from "@/app/windowChrome";
@@ -69,6 +71,26 @@ describe("desktopWindowControls", () => {
       expect(desktopWindowChrome({ windowControl: control }, { platform: "MacIntel", userAgent: "" })).toMatchObject({ platform: "darwin" });
       expect(desktopWindowChrome({ windowControl: control }, { platform: "Win32", userAgent: "" })).toMatchObject({ platform: "win32", drawsOwnButtons: true });
       expect(desktopWindowChrome({ windowControl: control }, { platform: "Linux x86_64", userAgent: "" })).toMatchObject({ platform: "linux" });
+    });
+
+    it("강제 다크 첫 화면(.fr-root.is-blades·.start-boot)에서 창 단추 전경이 밝은 색으로 전환되고 부팅 로더·모달 위에 놓인다", () => {
+      // Break: 라이트 OS(--text-1 #1F1F1E)에서 강제 다크 블레이드(#090a0f) 위에 검은 창 단추가 그려지거나,
+      // #oprn-boot-loader 등이 창 단추를 덮어 최소화·닫기가 안 보이게 된다.
+      const read = (rel: string) => readFileSync(resolve(process.cwd(), rel), "utf8");
+      const wcCss = read("src/styles/shell/window-controls.css");
+      const indexHtml = read("index.html");
+      const rmCss = read("src/styles/resources/resource-manager.part-6.css");
+      const aiCss = read("src/editor/panels/aiAuthoring/style.css");
+
+      const wcZ = Number(/\.studio-window-controls\s*\{[\s\S]*?z-index:\s*(\d+)/.exec(wcCss)?.[1]);
+      const bootZ = Number(/#oprn-boot-loader\s*\{[\s\S]*?z-index:\s*(\d+)/.exec(indexHtml)?.[1]);
+      const rmZ = Number(/\.rm-url-backdrop\s*\{[\s\S]*?z-index:\s*(\d+)/.exec(rmCss)?.[1]);
+      const aiZ = Number(/\.ai-authoring-backdrop\s*\{[\s\S]*?z-index:\s*(\d+)/.exec(aiCss)?.[1]);
+
+      expect(wcZ).toBeGreaterThan(bootZ);
+      expect(wcZ).toBeGreaterThan(rmZ);
+      expect(wcZ).toBeGreaterThan(aiZ);
+      expect(wcCss).toMatch(/body\.has-window-buttons:has\(\.fr-root\.is-blades,\s*\.start-boot\)\s*\.studio-window-controls\s*\{[\s\S]*?--swc-fg:\s*#f8fafc/i);
     });
   });
 });

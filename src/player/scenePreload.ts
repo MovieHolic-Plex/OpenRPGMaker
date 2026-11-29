@@ -11,7 +11,7 @@
 // 받기는 fetch 로 몸통까지 끝까지 읽는다. 판본 파일은 immutable 캐시라 이후 Phaser·<img>·<audio> 가 같은 주소를
 // 다시 부르면 디스크 캐시에서 나온다. 같은 주소는 한 번만 받는다(진행 중인 약속을 함께 쓴다).
 import { resolveAssetResourceUrl } from "@/assets/generatedAssetResourceResolver";
-import { BUNDLED_IMAGE_ASSETS, loadBundledAssets } from "@/assets/bundled";
+import { BUNDLED_IMAGE_ASSETS, loadBundledAssets, unusedGraftSourceTextureKeysForProject } from "@/assets/bundled";
 import { listBundledPlayAssetPaths } from "@/assets/bundledAssetWarmup";
 import { normalizeWarmUrl } from "@/assets/imageWarmQueue";
 import { withInlineAsset } from "@/assets/inlineAssetStore";
@@ -145,6 +145,8 @@ export function mapSceneUrls(project: Project, mapId: MapId): Set<string> {
     const actor = actors.get(value);
     if (actor) for (const id of [actor.faceResourceId, actor.characterResourceId]) if (id) strings.add(id);
   }
+  // 맵이 쓰지 않는 이식 소스(버들항 기물 1,700+ PNG)는 부팅·맵 프리로드에서 제외해 429 차단을 막는다.
+  for (const key of unusedGraftSourceTextureKeysForProject(project)) strings.delete(key);
   // 맵 BGM 은 부모 맵·프로젝트 기본·폴백 곡까지 이어 받는다 — 런타임과 같은 함수로 정한다.
   try {
     const bgm = resolveMapBgm(project, mapId);
