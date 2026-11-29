@@ -9,12 +9,62 @@ import "@/styles/shell/structure-object-bar.css";
 import { structureKitUnitCells } from "@/editor/harnessSuggestion/structureKitModel";
 import { buildSvgIcon, type SvgNodeSpec } from "@/editor/panels/tileToolbarIcons";
 import { isPassable } from "@/project/collision";
+import { paintTargetLayer } from "@/editor/tileActions";
 import { blockedCellsInRect, structureRectOf } from "@/project/structureObjectEdit";
 import type { GameMap, SectionStructureKitDef, StructurePlacement, TilesetDef } from "@/project/types";
 import { el } from "@/util/dom";
 
 const ACCENT = 0x1a6fe0;
 const BLOCKED = 0xdc3c34;
+/** 기물을 이루는 층: 바닥 타일 칸은 호박색, 상위 타일 칸은 보라 — 잔디(초록)·선택(파랑)·막힘(빨강)과 겹치지 않는 두 색. */
+export const STRUCTURE_GROUND_COLOR = 0xe0a030;
+export const STRUCTURE_UPPER_COLOR = 0x8b5cf6;
+const cssHex = (color: number): string => `#${color.toString(16).padStart(6, "0")}`;
+
+type Cell = { readonly x: number; readonly y: number };
+/** 기물이 실제로 칠한 칸을 층별로 — 「기물은 바닥·상위 타일의 묶음」을 그대로 보인다. */
+export interface StructureComposition {
+  readonly lower: readonly Cell[];
+  readonly upper: readonly Cell[];
+}
+
+export function structureObjectComposition(
+  tileset: TilesetDef | undefined,
+  placement: StructurePlacement,
+  kit: SectionStructureKitDef | undefined,
+): StructureComposition {
+  const lower: Cell[] = [];
+  const upper: Cell[] = [];
+  if (!kit) return { lower, upper };
+  const seen = new Set<string>();
+  for (const cell of structureKitUnitCells(kit)) {
+    const layer = paintTargetLayer(tileset, cell.layer as "lower" | "upper", cell.tile);
+    const key = `${layer}:${cell.dx},${cell.dy}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    (layer === "lower" ? lower : upper).push({ x: placement.x + cell.dx, y: placement.y + cell.dy });
+  }
+  return { lower, upper };
+}
+
+/** 칸 묶음의 바깥 둘레만 긋는다(inset 만큼 안쪽으로) — 칸마다 테두리를 그리면 격자가 그림을 가린다. */
+function strokeCellsPerimeter(g: Phaser.GameObjects.Graphics, cells: readonly Cell[], tileSize: number, inset: number): void {
+  const keys = new Set(cells.map((cell) => `${cell.x},${cell.y}`));
+  for (const cell of cells) {
+    const x0 = cell.x * tileSize;
+    const y0 = cell.y * tileSize;
+    const x1 = x0 + tileSize;
+    const y1 = y0 + tileSize;
+    const up = !keys.has(`${cell.x},${cell.y - 1}`);
+    const down = !keys.has(`${cell.x},${cell.y + 1}`);
+    const left = !keys.has(`${cell.x - 1},${cell.y}`);
+    const right = !keys.has(`${cell.x + 1},${cell.y}`);
+    if (up) g.lineBetween(x0 + (left ? inset : 0), y0 + inset, x1 - (right ? inset : 0), y0 + inset);
+    if (down) g.lineBetween(x0 + (left ? inset : 0), y1 - inset, x1 - (right ? inset : 0), y1 - inset);
+    if (left) g.lineBetween(x0 + inset, y0 + (up ? inset : 0), x0 + inset, y1 - (down ? inset : 0));
+    if (right) g.lineBetween(x1 - inset, y0 + (up ? inset : 0), x1 - inset, y1 - (down ? inset : 0));
+  }
+}
 
 export function structureObjectBlockedCells(
   project: { readonly tilesets: Record<string, TilesetDef> },
@@ -36,6 +86,7 @@ export function drawStructureObjectSelection(
   input: {
     readonly placement: StructurePlacement;
     readonly blocked: readonly { readonly x: number; readonly y: number }[];
+    readonly composition?: StructureComposition;
     readonly tileSize: number;
     readonly offset?: { readonly dx: number; readonly dy: number };
   },
@@ -49,23 +100,24 @@ export function drawStructureObjectSelection(
   // 막힌 칸: 옅은 붉은 빗금 + 영역 둘레선. 끄는 중에는 원래 자리 기준이라 숨긴다(옮긴 자리의 통행은 놓은 뒤 다시 읽는다).
   if (dx === 0 && dy === 0) {
     const step = Math.max(3, Math.round(tileSize / 4));
-    const keys = new Set(input.blocked.map((cell) => `${cell.x},${cell.y}`));
     const edge = Math.max(1, tileSize / 16);
+    // 막힌 칸: 옅은 붉은 빗금만 — 둘레선은 층(바닥·상위) 표시가 쓴다.
     for (const cell of input.blocked) {
       const x = cell.x * tileSize;
       const y = cell.y * tileSize;
-      g.fillStyle(BLOCKED, 0.12);
+      g.fillStyle(BLOCKED, 0.1);
       g.fillRect(x, y, tileSize, tileSize);
-      g.lineStyle(edge, BLOCKED, 0.4);
+      g.lineStyle(edge, BLOCKED, 0.35);
       for (let k = step; k < tileSize * 2; k += step) {
         g.lineBetween(x + Math.min(k, tileSize), y + Math.max(0, k - tileSize), x + Math.max(0, k - tileSize), y + Math.min(k, tileSize));
       }
-      // 막힌 영역의 바깥 둘레만 긋는다 — 칸마다 테두리를 그리면 붉은 격자가 기물 그림을 가린다.
-      g.lineStyle(edge, BLOCKED, 0.85);
-      if (!keys.has(`${cell.x},${cell.y - 1}`)) g.lineBetween(x, y, x + tileSize, y);
-      if (!keys.has(`${cell.x},${cell.y + 1}`)) g.lineBetween(x, y + tileSize, x + tileSize, y + tileSize);
-      if (!keys.has(`${cell.x - 1},${cell.y}`)) g.lineBetween(x, y, x, y + tileSize);
-      if (!keys.has(`${cell.x + 1},${cell.y}`)) g.lineBetween(x + tileSize, y, x + tileSize, y + tileSize);
+    }
+    // 이 기물이 어느 칸에 바닥 타일, 어느 칸에 상위 타일을 두었는지 — 가는 둘레선 두 색. 상위는 한 겹 안쪽.
+    if (input.composition) {
+      g.lineStyle(edge, STRUCTURE_GROUND_COLOR, 0.95);
+      strokeCellsPerimeter(g, input.composition.lower, tileSize, edge * 1.5);
+      g.lineStyle(edge, STRUCTURE_UPPER_COLOR, 0.95);
+      strokeCellsPerimeter(g, input.composition.upper, tileSize, edge * 3.5);
     }
   }
   const x = (placement.x + dx) * tileSize;
@@ -147,12 +199,24 @@ export interface StructureObjectBarState {
   readonly canBack: boolean;
   /** 원본 기물 정의가 있는가 — 없으면 옮기기·복제·앞뒤가 안 된다. */
   readonly hasKit: boolean;
+  /** 이 기물을 이루는 바닥·상위 타일 칸 수 — 이름 옆에 작게 보인다. */
+  readonly groundCells: number;
+  readonly upperCells: number;
+}
+
+type ScreenRect = { readonly left: number; readonly top: number; readonly width: number; readonly height: number };
+
+function overlapArea(a: ScreenRect, b: ScreenRect): number {
+  const w = Math.min(a.left + a.width, b.left + b.width) - Math.max(a.left, b.left);
+  const h = Math.min(a.top + a.height, b.top + b.height) - Math.max(a.top, b.top);
+  return w > 0 && h > 0 ? w * h : 0;
 }
 
 /** 고른 기물 위에 뜨는 동작 바. 노드는 한 번 만들고 상태·자리만 고쳐 쓴다. */
 export class StructureObjectActionBar {
   private root: HTMLElement | null = null;
   private title: HTMLElement | null = null;
+  private parts: HTMLElement | null = null;
   private buttons = new Map<StructureObjectAction, HTMLButtonElement>();
   private key = "";
 
@@ -169,7 +233,8 @@ export class StructureObjectActionBar {
       attrs: { role: "toolbar", "aria-label": "기물 동작" },
       dataset: { testid: "structure-object-bar" },
     });
-    root.append(title, el("span", { class: "structure-object-bar-sep", attrs: { "aria-hidden": "true" } }));
+    const parts = el("span", { class: "structure-object-bar-parts", dataset: { testid: "structure-object-parts" } });
+    root.append(title, parts, el("span", { class: "structure-object-bar-sep", attrs: { "aria-hidden": "true" } }));
     const order: readonly (StructureObjectAction | "|")[] = ["duplicate", "flip", "front", "back", "|", "unpack", "|", "delete"];
     for (const action of order) {
       if (action === "|") {
@@ -197,6 +262,7 @@ export class StructureObjectActionBar {
     }
     root.addEventListener("pointerdown", (event) => event.stopPropagation());
     this.title = title;
+    this.parts = parts;
     return root;
   }
 
@@ -207,8 +273,10 @@ export class StructureObjectActionBar {
   sync(
     host: HTMLElement,
     state: StructureObjectBarState,
-    anchor: { readonly left: number; readonly top: number; readonly width: number; readonly height: number },
-    canvas: { readonly left: number; readonly top: number; readonly width: number; readonly height: number },
+    anchor: ScreenRect,
+    canvas: ScreenRect,
+    /** 피해야 할 다른 기물의 화면 사각형 — 위·아래 중 덜 가리는 쪽에 선다. */
+    avoid: readonly ScreenRect[] = [],
   ): void {
     if (!this.root || !this.root.isConnected || this.root.parentElement !== host) {
       this.root?.remove();
@@ -217,13 +285,25 @@ export class StructureObjectActionBar {
       host.append(this.root);
     }
     const root = this.root;
-    const key = `${state.placementId}|${state.label}|${state.canFront}|${state.canBack}|${state.hasKit}`;
+    const key = `${state.placementId}|${state.label}|${state.canFront}|${state.canBack}|${state.hasKit}|${state.groundCells}|${state.upperCells}`;
     if (key !== this.key) {
       this.key = key;
       root.dataset.placementId = state.placementId;
       if (this.title) {
         this.title.textContent = state.label;
         this.title.title = state.label;
+      }
+      if (this.parts) {
+        const part = (color: number, text: string, count: number): HTMLElement[] => count > 0 ? [el("span", {
+          class: "structure-object-bar-part",
+          children: [el("i", { class: "structure-object-bar-dot", attrs: { "aria-hidden": "true", style: `background:${cssHex(color)}` } }), el("span", { text: `${text} ${count}` })],
+        })] : [];
+        this.parts.replaceChildren(
+          ...part(STRUCTURE_GROUND_COLOR, "바닥", state.groundCells),
+          ...part(STRUCTURE_UPPER_COLOR, "상위", state.upperCells),
+        );
+        this.parts.title = `이 기물은 바닥 타일 ${state.groundCells}칸 · 상위 타일 ${state.upperCells}칸으로 이뤄져 있습니다`;
+        this.parts.hidden = state.groundCells + state.upperCells === 0;
       }
       const setDisabled = (action: StructureObjectAction, disabled: boolean, reason?: string): void => {
         const button = this.buttons.get(action);
@@ -244,9 +324,15 @@ export class StructureObjectActionBar {
     const maxLeft = canvas.left + canvas.width - width - 6;
     const centered = anchor.left + anchor.width / 2 - width / 2;
     const left = Math.round(Math.max(minLeft, Math.min(maxLeft, centered)));
-    let top = anchor.top - gap - height;
-    if (top < canvas.top + 6) top = anchor.top + anchor.height + gap;
-    top = Math.round(Math.min(top, canvas.top + canvas.height - height - 6));
+    const clampTop = (value: number): number => Math.round(Math.max(canvas.top + 6, Math.min(value, canvas.top + canvas.height - height - 6)));
+    const above = clampTop(anchor.top - gap - height);
+    const below = clampTop(anchor.top + anchor.height + gap);
+    const cost = (candidate: number): number => {
+      const bar = { left, top: candidate, width, height };
+      // 자기 상자를 덮는 것이 가장 나쁘다 — 그다음이 이웃 기물.
+      return overlapArea(bar, anchor) * 4 + avoid.reduce((sum, rect) => sum + overlapArea(bar, rect), 0);
+    };
+    const top = cost(below) < cost(above) ? below : above;
     const nextLeft = `${left}px`;
     const nextTop = `${top}px`;
     if (root.style.left !== nextLeft) root.style.left = nextLeft;

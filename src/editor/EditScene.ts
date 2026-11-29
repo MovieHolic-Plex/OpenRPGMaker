@@ -194,6 +194,7 @@ import {
 import {
   drawStructureObjectSelection,
   structureObjectBlockedCells,
+  structureObjectComposition,
   StructureObjectActionBar,
   type StructureObjectAction,
 } from "@/editor/structureObjectOverlay";
@@ -2007,6 +2008,7 @@ export class EditScene extends PhaserRuntime.Scene {
     drawStructureObjectSelection(this, layer, {
       placement,
       blocked: structureObjectBlockedCells(project, map, placement, kit),
+      composition: structureObjectComposition(project.tilesets[map.tilesetId], placement, kit),
       tileSize: this.activeTileSize(),
       ...(this.structureDragOffset ? { offset: this.structureDragOffset } : {}),
     });
@@ -2035,17 +2037,29 @@ export class EditScene extends PhaserRuntime.Scene {
       { worldView: { x: camera.worldView.x, y: camera.worldView.y }, zoom: camera.zoom },
       this.activeTileSize(),
     );
+    const composition = structureObjectComposition(project.tilesets[map.tilesetId], placement, kit);
+    const toScreen = (entry: { x: number; y: number; w: number; h: number }) => {
+      const r = tileRectToScreenRect(
+        { x: entry.x, y: entry.y, width: entry.w, height: entry.h },
+        { worldView: { x: camera.worldView.x, y: camera.worldView.y }, zoom: camera.zoom },
+        this.activeTileSize(),
+      );
+      return { left: geometry.canvasLeft + r.x, top: geometry.canvasTop + r.y, width: r.width, height: r.height };
+    };
     this.structureObjectBar.sync(
       host,
       {
         placementId: placement.id,
         label: kit?.name ?? placement.kitId,
         hasKit: kit !== undefined,
+        groundCells: composition.lower.length,
+        upperCells: composition.upper.length,
         canFront: structureReorderPlan(placements, placement.id, "front") !== null,
         canBack: structureReorderPlan(placements, placement.id, "back") !== null,
       },
       { left: geometry.canvasLeft + rect.x, top: geometry.canvasTop + rect.y, width: rect.width, height: rect.height },
       { left: geometry.canvasLeft, top: geometry.canvasTop, width: geometry.canvasWidth, height: geometry.canvasHeight },
+      placements.filter((entry) => entry.id !== placement.id).map(toScreen),
     );
   }
 

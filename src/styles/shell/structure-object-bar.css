@@ -89,3 +89,26 @@
     display: none;
   }
 }
+
+/* 이름 옆 작은 구성 표시: 「● 바닥 2 ● 상위 4」 — 점 색은 캔버스 둘레선과 같다. */
+.structure-object-bar-parts {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 6px 0 2px;
+  color: var(--text-3);
+  font-weight: 500;
+  font-size: 11.5px;
+}
+
+.structure-object-bar-part {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.structure-object-bar-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+}
