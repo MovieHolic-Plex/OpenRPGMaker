@@ -197,10 +197,19 @@ def bake(dry: bool = False) -> None:
     mine: dict[int, tuple[Image.Image, dict, str, dict]] = {}
     repointed_kits: dict[str, dict] = {}
 
+    a0 = np.asarray(sheet)
+
+    def tile_matches(tid: int, cell_im: Image.Image) -> bool:
+        py, px = (tid // cols) * T, (tid % cols) * T
+        if py + T > a0.shape[0] or px + T > a0.shape[1]:
+            return False
+        return bool(np.array_equal(a0[py : py + T, px : px + T], np.asarray(cell_im.convert("RGBA"))))
+
     def alloc_slot(pin_key: str, cell_im: Image.Image, p_obj: dict, prio: str, meta_obj: dict) -> int:
         nonlocal count
-        if pin_key in own["cells"]:
-            tid = own["cells"][pin_key]
+        prev = own["cells"].get(pin_key)
+        if prev is not None and (prev >= count0 or tile_matches(prev, cell_im)):
+            tid = prev
         else:
             tid = count
             count += 1
@@ -286,12 +295,11 @@ def bake(dry: bool = False) -> None:
         out_sheet.paste(Image.new("RGBA", (T, T), (0, 0, 0, 0)), (px_x, px_y))
         out_sheet.paste(cell_im, (px_x, px_y))
 
-    # Strict append-only guarantee: ZERO prior tiles (< count0 and not newly owned) mutated
-    a0 = np.asarray(sheet)
+    # Strict append-only guarantee: ZERO prior tiles (< count0) mutated
     a1 = np.asarray(out_sheet)[: sheet.height]
     changed = [
         t for t in range(min(count0, (sheet.height // T) * cols))
-        if t not in mine and not np.array_equal(
+        if not np.array_equal(
             a0[(t // cols) * T : (t // cols) * T + T, (t % cols) * T : (t % cols) * T + T],
             a1[(t // cols) * T : (t // cols) * T + T, (t % cols) * T : (t % cols) * T + T],
         )

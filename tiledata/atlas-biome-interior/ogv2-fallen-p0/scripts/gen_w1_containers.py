@@ -11,7 +11,7 @@ import os
 import sys
 from PIL import Image
 
-ROOT = "/home/main/.t3/worktrees/OpenRPGMaker/t3-21e49eb0-3f143b003b1db009"
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
 PALETTE_PATH = os.path.join(ROOT, "harness/object-gen-v2/palettes/fable-city.json")
 OUT_DIR = os.path.join(ROOT, "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces")
 

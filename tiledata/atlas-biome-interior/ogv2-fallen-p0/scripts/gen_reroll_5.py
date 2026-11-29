@@ -20,7 +20,7 @@ import json
 from pathlib import Path
 from PIL import Image
 
-REPO_ROOT = Path("/home/main/.t3/worktrees/OpenRPGMaker/t3-21e49eb0-3f143b003b1db009")
+REPO_ROOT = Path(__file__).resolve().parents[4]
 PALETTE_PATH = REPO_ROOT / "harness/object-gen-v2/palettes/fable-city.json"
 OUT_DIR = REPO_ROOT / "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces"
 

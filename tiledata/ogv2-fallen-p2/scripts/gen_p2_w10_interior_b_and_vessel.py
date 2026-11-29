@@ -14,7 +14,7 @@ import json
 from pathlib import Path
 from PIL import Image
 
-ROOT = Path("/home/main/.t3/worktrees/OpenRPGMaker/t3-21e49eb0-3f143b003b1db009")
+ROOT = Path(__file__).resolve().parents[3]
 PALETTE_PATH = ROOT / "harness/object-gen-v2/palettes/fable-city.json"
 OUT_DIR = ROOT / "tiledata/ogv2-fallen-p2/pieces"
 
@@ -417,6 +417,9 @@ def verify_png(path: Path, allowed_rgb: set[tuple[int, int, int]]) -> dict[str, 
 def main() -> None:
     ramps, allowed_rgb = load_palette(PALETTE_PATH)
     tokens = build_tokens(ramps)
+    import shutil
+    import tempfile
+
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
     header = (
@@ -427,39 +430,46 @@ def main() -> None:
     print("-" * len(header))
 
     all_ok = True
-    for filename, spec in SPRITES.items():
-        expected_size = spec["expected_size"]  # type: ignore[assignment]
-        expected_bbox = spec["expected_bbox"]  # type: ignore[assignment]
-        rows = spec["rows"]  # type: ignore[assignment]
+    staged: list[tuple[Path, Path]] = []
+    with tempfile.TemporaryDirectory(dir=OUT_DIR) as tmp_dir:
+        tmp_root = Path(tmp_dir)
+        for filename, spec in SPRITES.items():
+            expected_size = spec["expected_size"]  # type: ignore[assignment]
+            expected_bbox = spec["expected_bbox"]  # type: ignore[assignment]
+            rows = spec["rows"]  # type: ignore[assignment]
 
-        img = render_sprite(rows, expected_size, tokens)
-        out_path = OUT_DIR / filename
-        img.save(out_path, format="PNG")
-        st = verify_png(out_path, allowed_rgb)
+            img = render_sprite(rows, expected_size, tokens)
+            tmp_path = tmp_root / filename
+            img.save(tmp_path, format="PNG")
+            st = verify_png(tmp_path, allowed_rgb)
 
-        bx0, by0, bx1, by1 = st["bbox"]  # type: ignore[misc]
-        w, h = st["size"]  # type: ignore[misc]
-        bbox_str = f"x={bx0}..{bx1}, y={by0}..{by1}"
-        print(
-            f"{st['name']:<34} | {f'{w}x{h}':<7} | {bbox_str:<22} | "
-            f"{st['opaque']:>6} | {st['colors']:>4} | {st['pv']:>2} | "
-            f"{st['av']:>2} | {st['pb']:>2} | {st['floating_1px']:>3}"
-        )
+            bx0, by0, bx1, by1 = st["bbox"]  # type: ignore[misc]
+            w, h = st["size"]  # type: ignore[misc]
+            bbox_str = f"x={bx0}..{bx1}, y={by0}..{by1}"
+            print(
+                f"{st['name']:<34} | {f'{w}x{h}':<7} | {bbox_str:<22} | "
+                f"{st['opaque']:>6} | {st['colors']:>4} | {st['pv']:>2} | "
+                f"{st['av']:>2} | {st['pb']:>2} | {st['floating_1px']:>3}"
+            )
 
-        if (
-            st["size"] != expected_size
-            or st["bbox"] != expected_bbox
-            or st["mode"] != "RGBA"
-            or st["pv"] != 0
-            or st["av"] != 0
-            or st["pb"] != 0
-            or st["floating_1px"] != 0
-        ):
-            all_ok = False
-            print(f"  [FAIL] expected size={expected_size}, expected bbox={expected_bbox}, got {st}")
+            if (
+                st["size"] != expected_size
+                or st["bbox"] != expected_bbox
+                or st["mode"] != "RGBA"
+                or st["pv"] != 0
+                or st["av"] != 0
+                or st["pb"] != 0
+                or st["floating_1px"] != 0
+            ):
+                all_ok = False
+                print(f"  [FAIL] expected size={expected_size}, expected bbox={expected_bbox}, got {st}")
+            else:
+                staged.append((tmp_path, OUT_DIR / filename))
 
-    if not all_ok:
-        raise SystemExit("Verification failed!")
+        if not all_ok:
+            raise SystemExit("Verification failed! Existing pieces were left untouched.")
+        for src_p, dst_p in staged:
+            shutil.move(str(src_p), str(dst_p))
     print("-" * len(header))
     print("ALL 4 P2-W10 SPRITES PASSED 1-PASS GATE (pv=0, av=0, pb=0, floating_1px=0).")
 

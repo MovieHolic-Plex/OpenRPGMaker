@@ -234,6 +234,7 @@ def bake(dry: bool = False) -> None:
 
     # ── 1) atlas_biome_interior (21 kits) ────────────────────────────────────
     abi_sheet = Image.open(ABI_PNG).convert("RGBA")
+    a0 = np.asarray(abi_sheet)
     abi_ts = json.loads(ABI_TS.read_text(encoding="utf-8"))
     abi_rs = json.loads(ABI_RS.read_text(encoding="utf-8"))
     abi_cols = int(abi_ts["tilesPerRow"])
@@ -244,6 +245,12 @@ def bake(dry: bool = False) -> None:
     abi_mine: dict[int, tuple[Image.Image, dict, str, dict]] = {}
     abi_kits_by_id = {k["id"]: k for k in abi_ts.get("structureKits", [])}
     abi_repointed: dict[str, dict] = {}
+
+    def tile_matches(arr: np.ndarray, cols: int, tid: int, cell_im: Image.Image) -> bool:
+        py, px = (tid // cols) * T, (tid % cols) * T
+        if py + T > arr.shape[0] or px + T > arr.shape[1]:
+            return False
+        return bool(np.array_equal(arr[py : py + T, px : px + T], np.asarray(cell_im.convert("RGBA"))))
 
     for ts_id, kid, pid, _gk, w, h in ITEMS:
         if ts_id != "atlas_biome_interior":
@@ -283,8 +290,9 @@ def bake(dry: bool = False) -> None:
                     prio = "upper"
                 solid = not all(p_obj.values())
                 pkey = f"ogv2fp2:{pid}:{rx},{ry}"
-                if pkey in abi_own:
-                    tid = abi_own[pkey]
+                prev = abi_own.get(pkey)
+                if prev is not None and (prev >= abi_count0 or tile_matches(a0, abi_cols, prev, cell)):
+                    tid = prev
                 else:
                     tid = abi_count
                     abi_count += 1
@@ -328,11 +336,10 @@ def bake(dry: bool = False) -> None:
         abi_out.paste(Image.new("RGBA", (T, T), (0, 0, 0, 0)), (px_x, px_y))
         abi_out.paste(cell_im, (px_x, px_y))
 
-    a0 = np.asarray(abi_sheet)
     a1 = np.asarray(abi_out)[: abi_sheet.height]
     abi_changed = [
         t for t in range(min(abi_count0, (abi_sheet.height // T) * abi_cols))
-        if t not in abi_mine and not np.array_equal(
+        if not np.array_equal(
             a0[(t // abi_cols) * T : (t // abi_cols) * T + T, (t % abi_cols) * T : (t % abi_cols) * T + T],
             a1[(t // abi_cols) * T : (t // abi_cols) * T + T, (t % abi_cols) * T : (t % abi_cols) * T + T],
         )
@@ -357,6 +364,7 @@ def bake(dry: bool = False) -> None:
 
     # ── 2) beodeul_city (43 kits) + frozenTowns.json tile upgrade ────────────
     bd_sheet = Image.open(BD_PNG).convert("RGBA")
+    b0 = np.asarray(bd_sheet)
     bd_ts = json.loads(BD_TS.read_text(encoding="utf-8"))
     bd_cols = int(bd_ts["tilesPerRow"])
     assert bd_cols == 128, bd_cols
@@ -407,8 +415,9 @@ def bake(dry: bool = False) -> None:
                     prio = "upper" if not is_foot else "lower"
                 solid = not all(p_obj.values())
                 pkey = f"ogv2fp2:{pid}:{rx},{ry}"
-                if pkey in bd_own:
-                    tid = bd_own[pkey]
+                prev = bd_own.get(pkey)
+                if prev is not None and (prev >= bd_count0 or tile_matches(b0, bd_cols, prev, cell)):
+                    tid = prev
                 else:
                     tid = bd_count
                     bd_count += 1
@@ -445,7 +454,9 @@ def bake(dry: bool = False) -> None:
         bd_repointed[kid] = upd
         bd_kit_upgrade_specs.append((kid, w, h, old_upper, new_upper, old_lower, new_lower))
 
+    # Pad beodeul_city count to an exact multiple of tilesPerRow (128) so relocateLocalTail shift matches BEODEUL_CITY_TILE_COUNT - end
     bd_rows_n = math.ceil(bd_count / bd_cols)
+    bd_count = bd_rows_n * bd_cols
     assert bd_rows_n * T <= 8192, f"beodeul_city height exceeded 8192px: {bd_rows_n * T}"
     bd_out = Image.new("RGBA", (bd_cols * T, max(bd_sheet.height, bd_rows_n * T)), (0, 0, 0, 0))
     bd_out.paste(bd_sheet, (0, 0))
@@ -454,11 +465,10 @@ def bake(dry: bool = False) -> None:
         bd_out.paste(Image.new("RGBA", (T, T), (0, 0, 0, 0)), (px_x, px_y))
         bd_out.paste(cell_im, (px_x, px_y))
 
-    b0 = np.asarray(bd_sheet)
     b1 = np.asarray(bd_out)[: bd_sheet.height]
     bd_changed = [
         t for t in range(min(bd_count0, (bd_sheet.height // T) * bd_cols))
-        if t not in bd_mine and not np.array_equal(
+        if not np.array_equal(
             b0[(t // bd_cols) * T : (t // bd_cols) * T + T, (t % bd_cols) * T : (t % bd_cols) * T + T],
             b1[(t // bd_cols) * T : (t // bd_cols) * T + T, (t % bd_cols) * T : (t % bd_cols) * T + T],
         )
@@ -615,11 +625,11 @@ def bake(dry: bool = False) -> None:
         ABI_RS.write_text(json.dumps(abi_rs, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
         ABI_SH.write_text(f'{{"count": {abi_count}, "tilesPerRow": {abi_cols}}}\n', encoding="utf-8")
 
+        FROZEN_TOWNS.write_text(json.dumps(ft_data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+
         bd_out.save(BD_PNG, optimize=True)
         BD_TS.write_text(json.dumps(bd_ts, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
         BD_SH.write_text(f'{{"count": {bd_count}, "tilesPerRow": {bd_cols}}}\n', encoding="utf-8")
-
-        FROZEN_TOWNS.write_text(json.dumps(ft_data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
         VESSEL_TS.write_text(new_vessel_src, encoding="utf-8")
 
         OWN_PATH.write_text(json.dumps(own, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
