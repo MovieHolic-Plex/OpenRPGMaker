@@ -63,9 +63,11 @@ function continentField(x: number, y: number, seed: number, width: number, heigh
 }
 
 function climate(x: number, y: number, seed: number, height: number): Biome {
-  const wave = (fbm(x / 7, y / 6, seed + 8) - 0.5) * 0.2 + (valueNoise(x / 3.2, y / 3.2, seed + 21) - 0.5) * 0.1;
+  const wave = (fbm(x / 8, y / 7, seed + 8) - 0.5) * 0.14
+    + (valueNoise(x / 2.2, y / 2.2, seed + 21) - 0.5) * 0.07
+    + (valueNoise(x / 1.15, y / 1.15, seed + 33) - 0.5) * 0.04;
   const latitude = y / height + wave;
-  if (latitude < 0.3 + (fbm(x / 5.5, y / 5, seed + 4) - 0.5) * 0.16) return "snow";
+  if (latitude < 0.3 + (fbm(x / 5.5, y / 5, seed + 4) - 0.5) * 0.12) return "snow";
   if (latitude > 0.76 + (fbm(x / 5.5, y / 5, seed + 6) - 0.5) * 0.16) return "sand";
   return "grass";
 }
@@ -298,6 +300,28 @@ export function authorWorldMap(project: Project, options: { readonly name?: stri
     if (!mask[i]) land[i] = "sea";
     else if (land[i] === "sea") land[i] = climate(x, y, seed, height);
   }
+  for (let pass = 0; pass < 2; pass++) {
+    const flips: { i: number; biome: Biome }[] = [];
+    for (let y = 2; y < height - 2; y++) for (let x = 2; x < width - 2; x++) {
+      const i = y * width + x;
+      const here = land[i];
+      if (here !== "snow" && here !== "grass") continue;
+      for (const [dx, dy] of [[1, 0], [0, 1]] as const) {
+        let run = 0;
+        for (let step = 0; step < 8; step++) {
+          const nx = x + dx * step, ny = y + dy * step;
+          if (nx >= width || ny >= height) break;
+          const cell = ny * width + nx;
+          const side = land[cell + (dx === 0 ? 1 : width)];
+          const edge = (land[cell] === "snow" && side === "grass") || (land[cell] === "grass" && side === "snow");
+          if (!edge) break;
+          run++;
+        }
+        if (run >= 5 && here === "snow" && cellHash(x, y, seed + 40 + pass) < 0.55) flips.push({ i, biome: "grass" });
+      }
+    }
+    for (const flip of flips) if (mask[flip.i]) land[flip.i] = flip.biome;
+  }
   const ocean = new Uint8Array(width * height);
   dist.fill(999);
   queue.length = 0;
@@ -353,7 +377,7 @@ export function authorWorldMap(project: Project, options: { readonly name?: stri
   const flowFrom = (sx: number, sy: number) => {
     let x = sx, y = sy;
     let pdx = 0, pdy = 0;
-    let straightRun = 0, sideRun = 0;
+    let straightRun = 0, sideRun = 0, sideRunCount = 0, bendSide = cellHash(sx, sy, seed + 4) < 0.5 ? -1 : 1;
     const path: { x: number; y: number; px: number; py: number }[] = [];
     const seen = new Set<number>();
     let reachedWater = false;
@@ -372,17 +396,38 @@ export function authorWorldMap(project: Project, options: { readonly name?: stri
         const next = ny * width + nx;
         if (!mask[next]) { if (ocean[next]) mouth = true; continue; }
         if (seen.has(next) || occupied[next]) continue;
-        if (path.some((point, index) => path.length - index > 3 && Math.abs(point.x - nx) + Math.abs(point.y - ny) === 1)) continue;
+        if (path.some((point, index) => path.length - index > 8 && Math.abs(point.x - nx) + Math.abs(point.y - ny) === 1)) continue;
         const fall = here - dist[next]!;
         open.push({ x: nx, y: ny, dx, dy, fall, score: fall });
       }
       const downhill = open.filter((stepTo) => stepTo.fall >= 0).sort((a, b) => b.fall - a.fall);
       const ahead = downhill.find((stepTo) => stepTo.dx === pdx && stepTo.dy === pdy) ?? downhill[0];
-      const sides = open.filter((stepTo) => stepTo.fall >= -1 && (stepTo.dx !== ahead?.dx || stepTo.dy !== ahead?.dy))
-        .sort((a, b) => cellHash(a.x, a.y, seed + 77) - cellHash(b.x, b.y, seed + 77));
-      const sideStep = sides[0];
+      const sides = open.filter((stepTo) => stepTo.fall >= -1 && ahead && (stepTo.dx !== ahead.dx || stepTo.dy !== ahead.dy));
+      const sideStep = (ahead && sides.find((stepTo) => stepTo.dx === -bendSide * ahead.dy && stepTo.dy === bendSide * ahead.dx)) ?? sides[0];
+      // 직각 대신 한 칸 비껴 간다. 전진 칸과 대각 칸을 같이 찍어 강이 끊기지 않는다.
+      if (ahead && sideStep && sinceDrop <= 10 && straightRun >= 1 && sideRun === 0) {
+        const nx = x + ahead.dx + sideStep.dx, ny = y + ahead.dy + sideStep.dy;
+        const forward = (y + ahead.dy) * width + (x + ahead.dx);
+        const diag = ny * width + nx;
+        if (nx >= 2 && ny >= 2 && nx < width - 2 && ny < height - 2 && mask[forward] && mask[diag] && !seen.has(forward) && !seen.has(diag) && !occupied[diag]) {
+          path.push({ x, y, px: ahead.dx, py: ahead.dy });
+          path.push({ x: x + ahead.dx, y: y + ahead.dy, px: sideStep.dx, py: sideStep.dy });
+          seen.add(forward);
+          straightRun = 0;
+          sideRun = 1;
+          if (sideRunCount++ % 3 === 2) bendSide = -bendSide;
+          pdx = sideStep.dx;
+          pdy = sideStep.dy;
+          if (dist[diag]! < bestDist) { bestDist = dist[diag]!; sinceDrop = 0; }
+          else sinceDrop++;
+          x = nx;
+          y = ny;
+          continue;
+        }
+      }
+      const sideOnly = sides[0];
       let stepTo = ahead ?? open.sort((a, b) => b.fall - a.fall)[0];
-      if (ahead && sideStep && sinceDrop <= 10 && sideRun < 2 && straightRun >= 2) stepTo = sideStep;
+      if (ahead && sideOnly && sinceDrop <= 10 && straightRun >= 3) stepTo = sideOnly;
       if (stepTo && ahead && stepTo.dx === ahead.dx && stepTo.dy === ahead.dy) { straightRun++; sideRun = 0; }
       else { sideRun++; straightRun = 0; }
       path.push({ x, y, px: stepTo?.dx ?? pdx, py: stepTo?.dy ?? (pdy || 1) });
@@ -401,13 +446,14 @@ export function authorWorldMap(project: Project, options: { readonly name?: stri
       river[cy * width + cx] = 1;
       occupied[cy * width + cx] = 1;
     };
-    let side = cellHash(sx, sy, seed + 4) < 0.5 ? -1 : 1;
     path.forEach((point, index) => {
       mark(point.x, point.y);
+      const t = index / Math.max(1, path.length - 1);
+      if (t < 0.62) return;
       const ox = -point.py, oy = point.px;
-      const sx = point.x + ox * side, sy = point.y + oy * side;
-      const crowded = path.some((other, otherIndex) => Math.abs(otherIndex - index) > 1 && Math.abs(other.x - sx) + Math.abs(other.y - sy) <= 1);
-      if ((ox || oy) && !crowded) mark(sx, sy);
+      if (!ox && !oy) return;
+      mark(point.x + ox, point.y + oy);
+      if (t > 0.82) mark(point.x - ox, point.y - oy);
     });
   };
   const peaks: { x: number; y: number; h: number; far: number }[] = [];
@@ -440,9 +486,12 @@ export function authorWorldMap(project: Project, options: { readonly name?: stri
       const other = atBiome(x + dx, y + dy);
       if (other !== biome) counts.set(other, (counts.get(other) ?? 0) + 1);
     }
+    // 경계는 위에 얹히는 쪽에서만 그린다. 풀이 눈·모래를 다시 그리면 흰 줄이 풀밭으로 나간다.
     let background: Biome | undefined;
     if (counts.has("sea")) background = "sea";
-    else for (const [kind, count] of counts) if (!background || count > counts.get(background)!) background = kind;
+    else if (biome === "snow" && counts.has("grass")) background = "grass";
+    else if (biome === "snow" && counts.has("sand")) background = "sand";
+    else if (biome === "sand" && counts.has("grass")) background = "grass";
     const tile = river[y * width + x]
       ? groupOf(tileset, `worldmap-brush-river-${biome}`)?.variantMap?.["0"]
       : background
@@ -520,7 +569,14 @@ export function authorWorldMap(project: Project, options: { readonly name?: stri
     const ax = x + Math.floor(caveSize.width / 2), ay = y + caveSize.height;
     if (!reachable[ay * width + ax]) return -100;
     const inland = footprintInland(x, y, caveSize.width, caveSize.height);
-    if (inland < 10) return -100;
+    if (inland < 10 || atBiome(x + Math.floor(caveSize.width / 2), y + caveSize.height - 1) === "snow") return -100;
+    let snowNear = 99;
+    for (let dy = -5; dy <= caveSize.height + 4; dy++) for (let dx = -5; dx <= caveSize.width + 4; dx++) {
+      const nx = x + dx, ny = y + dy;
+      if (nx < 0 || ny < 0 || nx >= width || ny >= height || land[ny * width + nx] !== "snow") continue;
+      snowNear = Math.min(snowNear, Math.hypot(dx, dy));
+    }
+    if (snowNear < 4) return -100;
     let nearestCrest = 99;
     for (let dy = 0; dy <= caveSize.height; dy++) for (let dx = 0; dx < caveSize.width; dx++) {
       for (const crest of crests) nearestCrest = Math.min(nearestCrest, Math.hypot(crest.x - (x + dx), crest.y - (y + dy)));
@@ -536,7 +592,7 @@ export function authorWorldMap(project: Project, options: { readonly name?: stri
     const inland = footprintInland(x, y, caveSize.width, caveSize.height);
     let nearestCrest = 99;
     for (const crest of crests) nearestCrest = Math.min(nearestCrest, Math.hypot(crest.x - ax, crest.y - ay));
-    if (!reachable[ay * width + ax] || inland < 10 || nearestCrest > 8 || far < 12) return -100;
+    if (!reachable[ay * width + ax] || inland < 10 || nearestCrest > 8 || far < 12 || atBiome(ax, ay - 1) === "snow") return -100;
     return mountNear(x, y, caveSize.width, caveSize.height) * 20 + (6 - nearestCrest) * 4 + inland;
   }));
   if (!townAt || !caveAt) throw new Error("마을·던전을 놓을 열린 땅이 없다.");
@@ -878,6 +934,21 @@ export function authorWorldMap(project: Project, options: { readonly name?: stri
       clearCover(cell % width, Math.floor(cell / width));
     }
     shapeAllAutotileGroupsAround(map, tileset.autotileGroups ?? [], points);
+    const mouths: number[] = [];
+    for (let y = 1; y < height - 1; y++) for (let x = 1; x < width - 1; x++) {
+      const i = y * width + x;
+      if (tileKind(map.lowerTiles[i]!) !== "river") continue;
+      if ([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => tileKind(map.lowerTiles[(y + dy!) * width + (x + dx!)]!) === "sea")) mouths.push(i);
+    }
+    for (const mouth of mouths) {
+      const near = [mouth, mouth - 1, mouth + 1, mouth - width, mouth + width];
+      for (const i of near) {
+        if (tileKind(map.lowerTiles[i]!) !== "river") continue;
+        const biome = land[i] === "sand" || land[i] === "snow" ? land[i] : "grass";
+        const body = groupOf(tileset, `worldmap-brush-river-${biome}`)?.variantMap?.["255"];
+        if (body !== undefined) map.lowerTiles[i] = body;
+      }
+    }
     if (!walks(from, to)) throw new Error("마을과 던전 입구가 이어지지 않는다.");
   };
   openTrail(townPlace.approach, cavePlace.approach);
