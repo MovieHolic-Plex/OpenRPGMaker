@@ -28,6 +28,7 @@ import { claimPuzzleRoomWindow } from "./puzzleRoomScenery";
 import { NEW_QUALITY_PRESETS, QUALITY_OVERRIDES } from "./puzzlePresetQuality";
 import { chestOpenCommands, chestOpenedGraphic, lootGrantCommands } from "@/editor/lootFeedback";
 import { CHANGE_TILE_USAGE, changeTileProblems } from "@/project/changeTileValidation";
+import { readMapsValues, readOnlyTilesetsView } from "./changeset";
 import { isPassable } from "@/project/collision";
 import { EventPlacementAnalysis } from "@/project/eventPlacementRecovery";
 import { normalizeItemRecord } from "@/project/databaseRecordModel";
@@ -604,7 +605,7 @@ function collectTransferLandings(project: Project, mapId: string): Set<string> {
     }
     for (const val of Object.values(rec)) visit(val);
   };
-  for (const map of Object.values(project.maps)) {
+  for (const map of readMapsValues(project)) {
     for (const ev of map.events ?? []) {
       visit(ev.commands);
       for (const p of ev.pages ?? []) visit(p.commands);
@@ -820,7 +821,8 @@ export function buildVerifiedChangeTileCommands(
       y: c.y,
       tile: revealTile,
     };
-    const issues = changeTileProblems(lowerCmd, project);
+    const roProject = readOnlyTilesetsView(project);
+    const issues = changeTileProblems(lowerCmd, roProject);
     if (issues.length > 0) {
       throw new ToolError(`${issues[0]} — ${CHANGE_TILE_USAGE}`, { code: "invalid-change-tile" });
     }
@@ -835,7 +837,7 @@ export function buildVerifiedChangeTileCommands(
         y: c.y,
         tile: -1,
       };
-      if (changeTileProblems(clearUpper, project).length === 0) {
+      if (changeTileProblems(clearUpper, readOnlyTilesetsView(project)).length === 0) {
         commands.push(clearUpper);
       }
     }

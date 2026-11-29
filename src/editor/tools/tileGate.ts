@@ -11,6 +11,7 @@
 // 넘치는 칸은 목 양끝 벽 위에 얹힌다(벽이어야 한다).
 
 import { isPassable } from "@/project/collision";
+import { readTileset } from "@/project/lazyTilesetRead";
 import type { Command, GameEvent, GameMap, Project, TilesetDef } from "@/project/types";
 import { upsertEventIntoMap } from "./eventTools";
 
@@ -46,7 +47,7 @@ const upperBusy = (map: GameMap, i: number) => (map.upperTiles[i] ?? -1) >= 0 ||
  * 넘치는 칸(목보다 넓은 만큼)은 벽 칸이어야 하고, 키트 칸의 위층은 비어 있어야 한다.
  */
 export function planTileGate(draft: Project, map: GameMap, neck: readonly Pt[], kits: TileGateKits): TileGatePlan | null {
-  const ts = draft.tilesets[map.tilesetId];
+  const ts = readTileset(draft.tilesets, map.tilesetId);
   if (!ts || !hasTileGate(ts, kits) || !neck.length) return null;
   const k = kitOf(ts, kits.closed)!;
   const y = neck[0]!.y;

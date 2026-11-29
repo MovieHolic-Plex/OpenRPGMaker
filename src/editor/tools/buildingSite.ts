@@ -13,6 +13,7 @@
 // 맞는 자리가 맵에 하나도 없을 때만 거절한다.
 import { isPassable, passabilityOf } from "@/project/collision";
 import { readTileset } from "@/project/lazyTilesetRead";
+import { readMapsValues } from "./changeset";
 import { kitBaseTile } from "@/project/houseSetTiles";
 import { objectBaseLabel } from "@/project/objectFootprint";
 import { checkKitPlacement, checkReliefPlacement } from "@/project/kitPlacementRules";
@@ -137,7 +138,7 @@ function transferLandings(project: Project, mapId: string): Cell[] {
     if (o.kind === "transfer" && o.mapId === mapId && typeof o.x === "number" && typeof o.y === "number") out.push({ x: o.x, y: o.y });
     for (const [k, v] of Object.entries(o)) if (k !== "condition" && k !== "conditions" && v && typeof v === "object") visit(v);
   };
-  for (const m of Object.values(project.maps)) for (const e of m.events ?? []) { visit((e as { commands?: unknown }).commands); visit((e as { pages?: unknown }).pages); }
+  for (const m of readMapsValues(project)) for (const e of m.events ?? []) { visit((e as { commands?: unknown }).commands); visit((e as { pages?: unknown }).pages); }
   return out;
 }
 
