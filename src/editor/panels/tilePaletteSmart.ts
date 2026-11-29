@@ -1091,7 +1091,11 @@ function syncCardTabStop(windowEl: HTMLElement): void {
 function usedColumnCount(windowEl: HTMLElement, fallback: number): number {
   if (windowEl.clientWidth <= 0 || typeof getComputedStyle !== "function") return fallback;
   let template = "";
-  try { template = getComputedStyle(windowEl).gridTemplateColumns; } catch { return fallback; }
+  try {
+    // 가짜·부분 스타일 객체는 gridTemplateColumns 를 비워 둘 수 있다 — 문자열이 아니면 열 수를 모른다.
+    const value: unknown = getComputedStyle(windowEl).gridTemplateColumns;
+    template = typeof value === "string" ? value : "";
+  } catch { return fallback; }
   const tracks = template.split(/\s+/u).filter((part) => /^\d+(?:\.\d+)?px$/u.test(part) && Number.parseFloat(part) > 0);
   return tracks.length > 0 ? tracks.length : fallback;
 }
