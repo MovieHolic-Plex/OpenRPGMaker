@@ -101,9 +101,10 @@ export async function prepareProjectInterviewStartup(): Promise<void> {
     const config = resolveSurfaceAiConfig("chat");
     const autoSend = isAssistantEndpointReady(config, getAiConnectionStatus(config));
     // 전용 저작 하네스만 팀을 강제한다. 일반 첫 생성은 빈 프로젝트에서 v2 또는 firstMvpRoute 가 장르에 맞게 실행 경로를 정한다.
+    // 하네스 시드(seedAuthoringHarnessOnly)가 implementation 을 새로 달 수 있으므로 최종 발행 시점의 preparedBrief 에서 판정한다.
     const preparedBrief = store.getCurrent().gameDesignBrief ?? brief;
     setPendingAiBootIntent(buildWelcomeGenrePresetPrompt(preset, preparedBrief), {
-      autoSend, displayText: welcomeGenrePresetDisplayText(preset, preparedBrief), ...(useTeamForBrief ? { team: true } : {}),
+      autoSend, displayText: welcomeGenrePresetDisplayText(preset, preparedBrief), ...(preparedBrief.implementation ? { team: true } : {}),
     });
     queuedKey = JSON.stringify([scope, store.getCurrent().gameDesignBrief]);
     waitingForConnection = !autoSend;

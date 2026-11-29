@@ -224,6 +224,22 @@ describe("welcomeGenrePresets", () => {
     expect(prompt).not.toContain("시타마치");
     expect(prompt).not.toContain("기억의 길");
     expect(prompt).not.toContain("뼈대 이벤트 id");
+
+    // 일상적 "기억" 표현("손님 취향을 기억하며")을 회상/메멘토 요청으로 오인하지 않는다.
+    const cafePrompt = buildWelcomeGenrePresetPrompt(preset, {
+      version: 1,
+      presetId: "story-cutscene",
+      summary: "사용자 문장: 손님 취향을 기억하며 카페를 운영하는 일상 게임",
+      answers: {
+        experience: ans("손님 취향을 기억하며 카페를 운영하는 일상 게임"),
+        activity: ans("주문 받기와 레시피 기록"),
+        progression: ans("단골 손님 세 명과 친해지기"),
+        detail: ans("골목 카페"),
+        scope: ans("첫 영업일"),
+      },
+    });
+    expect(cafePrompt).not.toContain("회상 스토리");
+    expect(cafePrompt).not.toContain("메멘토");
   });
 
   it("second-tier worlds all carry free-text intent and art", () => {

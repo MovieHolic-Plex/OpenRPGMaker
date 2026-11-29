@@ -171,8 +171,8 @@ export function textAsksForMystery(text: string): boolean {
   return MYSTERY_BRIEF_RE.test(text);
 }
 
-/** 기획 문장이 실제로 회상·기억·투더문식 컷신을 요청하는지. story-cutscene 이 범용 스토리 엔진으로 쓰일 때 회상/메멘토 지시를 억지로 붙이지 않게 가른다. */
-const MEMORY_FLASHBACK_RE = /회상|기억|투더문|to\s+the\s+moon|메멘토|플래시백|flashback/iu;
+/** 기획 문장이 실제로 회상·투더문식 기억 서사를 요청하는지. 「취향을 기억하는 카페」 같은 일상적 기억은 회상으로 오인하지 않는다. */
+const MEMORY_FLASHBACK_RE = /회상|투더문|to\s+the\s+moon|메멘토|플래시백|flashback|기억의\s*조각|기억을\s*(?:되찾|더듬|따라|걷)|잃어버린\s*기억|옛\s*기억|기억\s*속|기억\s*스토리/iu;
 
 export function textAsksForMemoryFlashback(text: string): boolean {
   return MEMORY_FLASHBACK_RE.test(text);
