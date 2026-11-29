@@ -304,6 +304,7 @@ export class EditScene extends PhaserRuntime.Scene {
   /** 높이(relief) 절벽 그림 — 하층 타일 위, 상층 타일 아래. 맵에 relief 가 없으면 비어 있다. */
   private reliefLayer: Phaser.GameObjects.Container | null = null;
   private reliefRenderKey = "";
+  private reliefGroundShown = false;
   private sunlightLayer: SunlightLayer | null = null;
   /** 절벽 띠 — 높이 붓이 바꾼 창만 다시 굽는다(reliefLiveStrips.ts). reliefLayer 를 만들 때 같이 만든다. */
   private reliefStrips: ReliefLiveStrips | null = null;
@@ -1288,6 +1289,9 @@ export class EditScene extends PhaserRuntime.Scene {
       }
     };
     sweep(this.children.list);
+    // 쓸어 낸 벽 장식을 다시 짓도록 높이 키를 비운다 — 키가 그대로면 renderReliefLayer 가 일찍 돌아간다.
+    this.reliefRenderKey = "";
+    this.reliefDecorKey = "";
     this.clearHoverPreviewLayer();
     this.redraw();
   };
@@ -3069,6 +3073,16 @@ export class EditScene extends PhaserRuntime.Scene {
    * 컨테이너에서 섞여(editSceneRender §addTileObject) 남쪽 절벽이 북쪽 고지대를 가린다. 벽면 장식도 여기서 그린다.
    * relief(단·경사로·벽면 장식)가 같으면(키) 다시 그리지 않는다. 띠는 ReliefLiveStrips 가 바뀐 창만 다시 굽고 올린다.
    */
+  /** 높이 바닥 띠의 흐림 — 상위 타일 칠하기·이벤트에서만 흐린다. 「기물」 보기는 두 층을 다 선명하게 둔다. */
+  private applyReliefGroundAppearance(): void {
+    const strips = this.reliefStrips;
+    if (!strips) return;
+    const state = editorState.get();
+    const active = isObjectEditMode(state) ? "objects" : state.layer;
+    const ground = this.reliefGroundShown;
+    strips.setGroundAppearance(ground ? active === "upper" ? .58 : active === "event" ? .62 : 1 : 1, ground && active === "upper" ? 0xc8d9bf : null);
+  }
+
   private renderReliefLayer(forceFull = false): void {
     const layer = this.reliefLayer;
     const strips = this.reliefStrips;
@@ -3081,8 +3095,8 @@ export class EditScene extends PhaserRuntime.Scene {
     const tileset = map ? store.getCurrent().tilesets[map.tilesetId] : undefined;
     const textureKey = tileset ? ensureTilesetTexture(this, tileset) : null;
     const ground = map && tileset && relief && textureKey ? reliefGroundFromImage(map, tileset, reliefTilesetImage(this.textures, textureKey)) : undefined;
-    const active = editorState.get().layer;
-    strips.setGroundAppearance(ground ? active === "upper" ? .58 : active === "event" ? .62 : 1 : 1, ground && active === "upper" ? 0xc8d9bf : null);
+    this.reliefGroundShown = !!ground;
+    this.applyReliefGroundAppearance();
     const key = relief ? `${mapId}|${tileSize}|${map?.tilesetId}|${reliefSignature(relief)}|${ground?.signature ?? "none"}` : "";
     if (!forceFull && key === this.reliefRenderKey) return;
     strips.sync(map && relief && !reliefIsFlat(relief) ? relief : undefined, tileSize, forceFull, ground);
@@ -3279,6 +3293,7 @@ export class EditScene extends PhaserRuntime.Scene {
     if (!map) return;
     const state = editorState.get();
     applyEditTileLayerPresentation(this.tileIndex, state.layer, isObjectEditMode(state));
+    this.applyReliefGroundAppearance();
     refreshEditSceneOverlay({
       scene: this,
       tileLayer,

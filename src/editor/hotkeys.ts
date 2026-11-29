@@ -267,7 +267,8 @@ export function applyLayer(surface: EditSurface): void {
     editorState.set({ ...patch, tool: "event" });
     return;
   }
-  if (state.tool === "event") {
+  // 지형 도구가 켜진 채로 바꾸면 스위처는 계속 「지형」을 고른다 — 사이드바 스위치처럼 칠하기로 되돌린다.
+  if (state.tool === "event" || state.tool === "relief") {
     editorState.set({ ...patch, tool: "paint", paintShape: "pen" });
     return;
   }
