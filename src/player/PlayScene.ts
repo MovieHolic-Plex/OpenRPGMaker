@@ -814,7 +814,6 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
     this.timeTintTransition = null;
     this.timeSleepInProgress = false;
     this.session = structuredClone(session);
-    rebindScenePlugins(this);
     // 불러오기·체크포인트·패배 복구는 주인공을 새로 세운다 — 추격자가 곧바로 잡지 않게 은총 시간을 다시 준다(J61).
     startChaseSpawnGrace(this);
     // 엔딩·CG 해금은 세이브가 아니라 이 기기 기록이다 — 불러오기·체크포인트·패배 복구로 세션을 갈아 끼워도 목록이 0 으로 돌아가지 않게 다시 비춘다.
@@ -833,6 +832,7 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
     this.tileX = this.session.x;
     this.tileY = this.session.y;
     if (this.session.playerFacing) this.facing = this.session.playerFacing;
+    rebindScenePlugins(this);
     // 불러오기는 «그 자리에 서 있는 상태» 를 부활하는 것이다 — 안에서 잡았으면
     // 새로 들어온 것이 아니므로 기준선만 심고 트리거를 돌리지 않는다.
     seedLocationOccupancyForScene(this);

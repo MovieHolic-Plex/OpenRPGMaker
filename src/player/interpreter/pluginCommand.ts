@@ -65,14 +65,15 @@ export function executePluginCommand(
 
   const hostCtx: HostContext = { state, exec, source: `plugin:${pluginId}.${cmdId}` };
   const outcome = host.runCommand(pluginId, cmdId, command.args, hostCtx);
-  frame.pc += 1;
 
   if (!outcome.ok) {
     recordScriptLog("error", outcome.error ?? `Plugin command ${pluginId}.${cmdId} failed.`, `plugin:${pluginId}`);
+    frame.pc += 1;
     return { kind: "continue" };
   }
-  if (outcome.queuedCommands.length > 0) {
-    pushFrame(state, outcome.queuedCommands);
+  if (outcome.queuedCommands.length > 0 && pushFrame(state, outcome.queuedCommands)) {
+    return { kind: "continue" };
   }
+  frame.pc += 1;
   return { kind: "continue" };
 }

@@ -74,9 +74,9 @@ export default definePlugin({
   },
   editor: {
     actions: { /* Phase 4: 단일 Ctrl+Z 트랜잭션 */ },
-    tabs: { /* Phase 4: DB 커스텀 탭 (UiNode 반환) */ },
+    tabs: [ /* Phase 4: DB 커스텀 탭 (UiNode 반환) */ ],
     lint(ctx) { return []; },
-    aiTools: { /* Phase 4: AI 조수에 안전 노출 */ },
+    aiTools: [ /* Phase 4: AI 조수에 안전 노출 */ ],
   },
 });
 ```
@@ -89,7 +89,7 @@ export default definePlugin({
 | 필드 | `onMapEnter`, `onMapLeave`, `onStep`, `onTick`(≤10Hz), `onMoveSpeed`, `onActionInput` | 스태미나, 안개 탐험, 감속, QTE 입력 |
 | 상태·경제 | `onSwitchChange`, `onItemChange`, `onShopPrice` | 스플릿 트리거, 무게 제한, 상점 할인 유물 |
 | 전투 | `onBattleStart`, `onTurnStart`, `onModifyDamage`, `onBattleEnd` | 덱빌딩, 타이밍 공격, 유물 데미지 보정 |
-| 선언형 UI | `onHud`, `onMenuTab`, `onUiAction` | HUD 게이지·배지·모달·커스텀 메뉴 탭 상호작용 |
+| 선언형 UI | `onHud`, `onUiAction`, `menuTabs[].render` / `menuTabs[].onAction` | HUD 게이지·배지·모달·커스텀 메뉴 탭 상호작용 |
 
 ## 4. 5중 보안 아키텍처 (Defense-in-Depth)
 

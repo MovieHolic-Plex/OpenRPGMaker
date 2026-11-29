@@ -75,7 +75,6 @@ const upsertPluginTool: ToolDefinition = {
       templateId: { type: "string", description: "Optional built-in starter template id (stamina-dash, roguelike-relics, new-game-plus, dialogue-csv-sync, survival-hunger-torch, speedrun-timer, battle-combo-meter, achievements-trophy, dynamic-bounty-board, balance-auditor)." },
       enabled: { type: "boolean", description: "Enable immediately (default true)." },
       params: { type: "object", description: "Optional initial parameter overrides." },
-      allowPermissionEscalation: { type: "boolean", description: "Required when updating an existing plugin with newly added permissions." },
     },
   },
   prepare: preparePluginRuntime,
@@ -108,9 +107,9 @@ const upsertPluginTool: ToolDefinition = {
     }
     if (existing) {
       const diff = diffPluginPermissions(existing.manifest.permissions, compiled.manifest.permissions);
-      if (diff.escalated && args.allowPermissionEscalation !== true) {
+      if (diff.escalated) {
         throw new ToolError(
-          `Permission escalation detected for "${existing.id}": newly requested [${diff.added.join(", ")}]. Re-run with allowPermissionEscalation: true after user confirmation.`,
+          `Permission escalation blocked for "${existing.id}": newly requested [${diff.added.join(", ")}]. Adding permissions to an existing plugin requires explicit user approval in Database -> Plugins.`,
           { code: "permission-escalation" },
         );
       }
@@ -225,6 +224,8 @@ const dryRunPluginTool: ToolDefinition = {
     if (!mod) throw new ToolError("QuickJS engine failed to load.", { code: "engine-unavailable" });
 
     const clone = structuredClone(project);
+    // Isolate dry-run to only the target plugin so other enabled plugins cannot skew hooks/lint.
+    clone.plugins = (clone.plugins ?? []).filter((p) => p.id === id).map((p) => ({ ...p, enabled: true }));
     const session = startSession(clone);
     const host = new PluginHost(clone, session, { storage: null }, mod);
     try {
@@ -262,6 +263,7 @@ const dryRunPluginTool: ToolDefinition = {
 
       const hud = host.collectHud(new Set(Object.keys(clone.assets.uploaded))).filter((entry) => entry.pluginId === id);
       const lintIssues = args.runEditorLint === true ? runPluginEditorLintSync(clone).filter((item) => item.pluginId === id) : undefined;
+      const moveSpeedMultiplier = host.modifyMoveSpeed(1, true);
       const status = host.getStatus().find((s) => s.id === id);
 
       if (status?.isolated) {
@@ -274,7 +276,7 @@ const dryRunPluginTool: ToolDefinition = {
           status,
           pluginState: session.pluginState?.[id] ?? {},
           gold: session.gold,
-          moveSpeedMultiplier: host.modifyMoveSpeed(1, true),
+          moveSpeedMultiplier,
           ...(commandResult ? { commandResult } : {}),
           ...(modifiedDamage !== undefined ? { modifiedDamage } : {}),
           hud,

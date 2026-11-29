@@ -1683,7 +1683,7 @@ export function createPlayerStatusMenuController(options: PlayerStatusMenuContro
       return true;
     }
     const step = lower === "q" || lower === "pageup" ? -1 : lower === "e" || lower === "pagedown" ? 1 : 0;
-    if (step && mode === "function" && (selectedCommand === "skills" || selectedCommand === "equipment" || selectedCommand === "status") && currentMenu()?.dataset.hubPage !== "generic") {
+    if (step && mode === "function" && !hubPluginTab && (selectedCommand === "skills" || selectedCommand === "equipment" || selectedCommand === "status") && currentMenu()?.dataset.hubPage !== "generic") {
       const party = hubParty();
       if (party.length < 2) return true;
       const at = Math.max(0, party.indexOf(hubActorId ?? party[0]!));

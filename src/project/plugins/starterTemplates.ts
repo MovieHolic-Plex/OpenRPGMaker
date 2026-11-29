@@ -618,6 +618,7 @@ export const PLUGIN_STARTER_TEMPLATES: readonly PluginStarterTemplate[] = [
       const stepPct = Number(ctx.params.bonusPerCombo ?? 10);
       const cur = Number(ctx.state.get("combo") ?? 0);
       if (payload.attackerSide === "actor") {
+        if (payload.damage <= 0) return payload.damage;
         const next = Math.min(max, cur + 1);
         ctx.state.set("combo", next);
         const mult = 1 + (next * stepPct) / 100;
@@ -716,11 +717,13 @@ export const PLUGIN_STARTER_TEMPLATES: readonly PluginStarterTemplate[] = [
       if (steps >= Number(ctx.params.stepGoal ?? 5) && !list.includes("first_steps")) {
         ctx.globalMeta.set("unlocked", [...list, "first_steps"]);
         ctx.state.set("lastUnlocked", "first_steps");
+        ctx.state.set("lastUnlockedUntil", Date.now() + 4500);
       }
       const nextList = (ctx.globalMeta.get("unlocked") as string[] | undefined) ?? [];
       if (ctx.game.gold() >= Number(ctx.params.goldGoal ?? 200) && !nextList.includes("gold_hoarder")) {
         ctx.globalMeta.set("unlocked", [...nextList, "gold_hoarder"]);
         ctx.state.set("lastUnlocked", "gold_hoarder");
+        ctx.state.set("lastUnlockedUntil", Date.now() + 4500);
       }
     },
     onBattleEnd(ctx, payload) {
@@ -729,6 +732,7 @@ export const PLUGIN_STARTER_TEMPLATES: readonly PluginStarterTemplate[] = [
       if (!list.includes("first_victory")) {
         ctx.globalMeta.set("unlocked", [...list, "first_victory"]);
         ctx.state.set("lastUnlocked", "first_victory");
+        ctx.state.set("lastUnlockedUntil", Date.now() + 4500);
       }
     },
     onEnding(ctx) {
@@ -736,11 +740,13 @@ export const PLUGIN_STARTER_TEMPLATES: readonly PluginStarterTemplate[] = [
       if (!list.includes("true_ending")) {
         ctx.globalMeta.set("unlocked", [...list, "true_ending"]);
         ctx.state.set("lastUnlocked", "true_ending");
+        ctx.state.set("lastUnlockedUntil", Date.now() + 4500);
       }
     },
     onHud(ctx) {
       const last = String(ctx.state.get("lastUnlocked") ?? "");
-      if (!last) return null;
+      const until = Number(ctx.state.get("lastUnlockedUntil") ?? 0);
+      if (!last || (until > 0 && Date.now() > until)) return null;
       const titles: Record<string, string> = {
         first_steps: "첫 발걸음",
         first_victory: "첫 전투 승리",

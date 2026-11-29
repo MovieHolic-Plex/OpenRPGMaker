@@ -30,7 +30,7 @@ import {
   type StorePackObject,
   type StorePackPlugin,
 } from "./format";
-import { PLUGIN_API_VERSION, type PluginManifest, type PluginPermission, type ProjectPlugin } from "../project/plugins/types";
+import { PLUGIN_API_VERSION, PLUGIN_LIMITS, type PluginManifest, type PluginPermission, type ProjectPlugin } from "../project/plugins/types";
 import { coercePluginParams, diffPluginPermissions, validatePluginManifest } from "../project/plugins/validate";
 import { scriptSourceHash } from "../project/script/types";
 import { validateObjectSpec } from "../project/objectSpec";
@@ -518,6 +518,17 @@ function applyPackPlugins(
   const list = project.plugins ?? (project.plugins = []);
   const installedIds: string[] = [];
 
+  const newIds = new Set<string>();
+  for (const packPlugin of incoming) {
+    const validated = validatePluginManifest(packPlugin.manifest);
+    if (validated.ok && !list.some((p) => p.id === validated.manifest.id)) {
+      newIds.add(validated.manifest.id);
+    }
+  }
+  if (list.length + newIds.size > PLUGIN_LIMITS.maxPluginsPerProject) {
+    throw new Error(`플러그인 ${newIds.size}개를 추가하면 프로젝트 플러그인 상한(${PLUGIN_LIMITS.maxPluginsPerProject}개)을 넘습니다.`);
+  }
+
   for (const packPlugin of incoming) {
     const validated = validatePluginManifest(packPlugin.manifest);
     if (!validated.ok) {
@@ -535,6 +546,9 @@ function applyPackPlugins(
       const res = context.compilePluginSource(packPlugin.source, existing?.manifest.permissions);
       if (!res.ok || !res.manifest) {
         throw new Error(`플러그인 ${packPlugin.id}: 소스 컴파일 검증 실패 (${res.error ?? "컴파일 오류"})`);
+      }
+      if (res.manifest.id !== validated.manifest.id) {
+        throw new Error(`플러그인 ${packPlugin.id}: 컴파일된 ID(${res.manifest.id})가 팩 매니페스트 ID(${validated.manifest.id})와 다릅니다.`);
       }
       finalManifest = res.manifest;
       compiled = res.compiled;

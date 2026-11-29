@@ -40,12 +40,37 @@ const isStoreAppearance = (id: string, prefix: string): boolean => id.startsWith
  * 프로젝트 자료에서 이 외형·전투 애니메이션 레코드들을 뺀 사본(쓰는 곳 검색이 레코드 자신을 「쓰는 곳」으로 세지 않게 —
  * 애니메이션 레코드는 시트 에셋 id 를 들고 있다).
  */
-function withoutAppearances(project: Project, ids: ReadonlySet<string>): Project {
+function withoutRecords(
+  project: Project,
+  ids: ReadonlySet<string>,
+  pluginOverrides?: Readonly<Record<string, NonNullable<Project["plugins"]>[number] | null>>,
+): Project {
   const appearances = project.database?.characterAppearances?.some((record) => ids.has(record.id));
   const animations = project.database?.battleAnimations?.some((record) => ids.has(record.id));
-  if (ids.size === 0 || (!appearances && !animations)) return project;
+  const hasPluginChanges = Boolean(
+    (project.plugins?.some((p) => ids.has(p.id))) ||
+      (pluginOverrides && Object.keys(pluginOverrides).length > 0),
+  );
+  if (ids.size === 0 && !hasPluginChanges) return project;
+  if (!appearances && !animations && !hasPluginChanges) return project;
+
+  let nextPlugins = project.plugins;
+  if (hasPluginChanges) {
+    const base = (project.plugins ?? []).filter((p) => !ids.has(p.id));
+    if (pluginOverrides) {
+      const rest = base.filter((p) => !Object.hasOwn(pluginOverrides, p.id));
+      for (const before of Object.values(pluginOverrides)) {
+        if (before) rest.push(before);
+      }
+      nextPlugins = rest.length > 0 ? rest : undefined;
+    } else {
+      nextPlugins = base.length > 0 ? base : undefined;
+    }
+  }
+
   return {
     ...project,
+    ...(hasPluginChanges ? { plugins: nextPlugins } : {}),
     database: {
       ...project.database,
       ...(appearances ? { characterAppearances: project.database.characterAppearances!.filter((record) => !ids.has(record.id)) } : {}),
@@ -105,8 +130,13 @@ export function undoStoreAdd(project: Project, snapshot: StoreAddSnapshot): { ok
   ];
   const newAppearances = Object.entries(snapshot.appearances ?? {}).filter(([, before]) => before === null).map(([id]) => id);
   const newAnimations = Object.entries(snapshot.animations ?? {}).filter(([, before]) => before === null).map(([id]) => id);
+  const newPlugins = Object.entries(snapshot.plugins ?? {}).filter(([, before]) => before === null).map(([id]) => id);
   const records = new Set([...Object.keys(snapshot.appearances ?? {}), ...Object.keys(snapshot.animations ?? {})]);
-  const usedBy = storeItemUsages(withoutAppearances(project, records), [...created, ...newAppearances, ...newAnimations], new Set(Object.keys(snapshot.tilesets)));
+  const usedBy = storeItemUsages(
+    withoutRecords(project, records, snapshot.plugins),
+    [...created, ...newAppearances, ...newAnimations, ...newPlugins],
+    new Set(Object.keys(snapshot.tilesets)),
+  );
   if (usedBy.length > 0) return { ok: false, usedBy };
   for (const [id, before] of Object.entries(snapshot.animations ?? {})) {
     const at = project.database.battleAnimations.findIndex((record) => record.id === id);
@@ -176,8 +206,12 @@ function removeKeys(project: Project, keys: { assetIds: string[]; tilesetIds: st
   const appearances = new Set(keys.appearanceIds ?? []);
   const animations = new Set(keys.animationIds ?? []);
   const pluginSet = new Set(keys.pluginIds ?? []);
-  const ids = [...keys.assetIds, ...keys.tilesetIds, ...appearances, ...animations];
-  const usedBy = storeItemUsages(withoutAppearances(project, new Set([...appearances, ...animations])), ids, new Set(keys.tilesetIds));
+  const ids = [...keys.assetIds, ...keys.tilesetIds, ...appearances, ...animations, ...pluginSet];
+  const usedBy = storeItemUsages(
+    withoutRecords(project, new Set([...appearances, ...animations, ...pluginSet])),
+    ids,
+    new Set(keys.tilesetIds),
+  );
   if (usedBy.length > 0) return { ok: false, usedBy };
   if (pluginSet.size > 0) {
     const rest = (project.plugins ?? []).filter((p) => !pluginSet.has(p.id));
@@ -190,5 +224,5 @@ function removeKeys(project: Project, keys: { assetIds: string[]; tilesetIds: st
   for (const id of keys.tilesetIds) delete project.tilesets[id];
   project.charsetLabels = (project.charsetLabels ?? []).filter((label) => !assets.has(label.textureKey));
   project.resourceProfiles = project.resourceProfiles.filter((profile) => profile.assetId === undefined || !assets.has(profile.assetId));
-  return { ok: true, removed: ids.length + pluginSet.size };
+  return { ok: true, removed: ids.length };
 }

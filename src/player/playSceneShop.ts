@@ -376,7 +376,7 @@ export function playShop(
       emitRuntimeJuice({ event: "menu-confirm", cue: "shop", project: store.getCurrent(), session: scene.session });
       merchantGold = result.merchantGold;
       const qty = clampQuantity(count);
-      const unit = agreed ?? (nextMode === "buy"
+      const unit = result.unitPrice ?? agreed ?? (nextMode === "buy"
         ? item.price
         : resolveShopSellUnitPrice(store.getCurrent(), item.id, item.price));
       if (nextMode === "buy") {
@@ -629,7 +629,7 @@ export function shopItems(step: ShopStep, project: Project = store.getCurrent())
 
 type ShopTransactionResult =
   | { readonly ok: false; readonly status: string }
-  | { readonly ok: true; readonly status: string; readonly merchantGold: number };
+  | { readonly ok: true; readonly status: string; readonly merchantGold: number; readonly unitPrice?: number };
 
 /**
  * 거래에 필요한 최소 정보. ItemRecord·EquipmentRecord·ShopGoods 가 모두 이 모양을 만족하므로
@@ -714,7 +714,7 @@ export function handleShopTransaction(
       // 판매(sell)는 “되팔기”이므로 마일리지 차감 없음. 구매 환불은 handleShopTransaction 밖에서 처리.
     }
     scene.syncRuntimeState();
-    return { ok: true, status: `${item.name} 판매 — +${payout}${goldUnit()}`, merchantGold: merchantGold - payout };
+    return { ok: true, status: `${item.name} 판매 — +${payout}${goldUnit()}`, merchantGold: merchantGold - payout, unitPrice: unit };
   }
   const listBuy = item.price;
   const unitBuy = agreedPrice ?? listBuy;
@@ -748,7 +748,7 @@ export function handleShopTransaction(
   }
   scene.syncRuntimeState();
   // 플레이어 구매금은 상인 소지금으로 들어간다(이후 매입 여력 증가).
-  return { ok: true, status: `${item.name} 구매 — -${cost}${goldUnit()}`, merchantGold: merchantGold + cost };
+  return { ok: true, status: `${item.name} 구매 — -${cost}${goldUnit()}`, merchantGold: merchantGold + cost, unitPrice: unitBuy };
 }
 
 function mountCommerceOverlay(scene: PlaySceneContext, overlay: HTMLElement): void {

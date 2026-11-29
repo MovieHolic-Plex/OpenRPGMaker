@@ -147,7 +147,7 @@ export function validatePluginManifest(raw: unknown): { readonly ok: true; reado
   }
   const r = raw as Record<string, unknown>;
   const id = typeof r.id === "string" ? r.id.trim() : "";
-  if (!PLUGIN_ID_PATTERN.test(id)) {
+  if (!PLUGIN_ID_PATTERN.test(id) || FORBIDDEN_KEYS.has(id)) {
     problems.push(`Invalid plugin id "${id}" (must match ${PLUGIN_ID_PATTERN.source}).`);
   }
   const name = typeof r.name === "string" ? r.name.trim().slice(0, PLUGIN_LIMITS.maxNameChars) : "";
@@ -441,6 +441,16 @@ export function normalizeGlobalPluginMetaMap(raw: unknown): GlobalPluginMetaMap 
   return out;
 }
 
+function stripUntrustedMarkers(text: string): string {
+  const marker = /<\/?untrusted_plugin_metadata>/giu;
+  let prev: string;
+  do {
+    prev = text;
+    text = text.replace(marker, "");
+  } while (text !== prev);
+  return text;
+}
+
 /**
  * Security L5 (AI Prompt Injection Defense):
  * Wraps untrusted plugin metadata inside explicit boundary tags with strict caps
@@ -454,10 +464,11 @@ export function formatUntrustedPluginPromptBlock(plugins: readonly ProjectPlugin
   ];
   for (const p of plugins) {
     const status = p.enabled ? "enabled" : "disabled";
-    const desc = (p.manifest.description ?? "").replace(/<\/?untrusted_plugin_metadata>/giu, "").slice(0, PLUGIN_LIMITS.maxDescriptionChars);
+    const name = stripUntrustedMarkers(p.manifest.name).slice(0, PLUGIN_LIMITS.maxNameChars);
+    const desc = stripUntrustedMarkers(p.manifest.description ?? "").slice(0, PLUGIN_LIMITS.maxDescriptionChars);
     const cmds = (p.manifest.commands ?? []).map((c) => `${c.id}(${Object.keys(c.args ?? {}).join(",")})`).join(", ");
     const actions = (p.manifest.editor?.actions ?? []).map((a) => a.id).join(", ");
-    lines.push(`- ${p.id}@${p.manifest.version} [${status}] "${p.manifest.name.slice(0, PLUGIN_LIMITS.maxNameChars)}": ${desc}`);
+    lines.push(`- ${p.id}@${p.manifest.version} [${status}] "${name}": ${desc}`);
     if (cmds) lines.push(`  commands: ${cmds}`);
     if (actions) lines.push(`  editorActions: ${actions}`);
   }

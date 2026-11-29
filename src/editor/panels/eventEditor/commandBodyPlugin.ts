@@ -114,6 +114,17 @@ export function pluginCommandBody(context: CommandEditContext, cmd: PluginEventC
   root.style.flexDirection = "column";
   root.style.gap = "10px";
 
+  type PluginCommandRecord = typeof cmd;
+  let latestCmd: PluginCommandRecord = cmd;
+  const readLatest = (): PluginCommandRecord => {
+    const cur = context.getCurrentCommand?.();
+    return cur && cur.kind === "pluginCommand" ? cur : latestCmd;
+  };
+  const commit = (next: PluginCommandRecord): void => {
+    latestCmd = next;
+    context.actions.replaceCommand(context.path, next);
+  };
+
   if (plugins.length === 0) {
     const note = el("p", {
       text: "설치된 플러그인이 없습니다. 데이터베이스 → 「플러그인」 탭에서 플러그인을 추가하거나 아래에 ID를 직접 입력하세요.",
@@ -133,7 +144,7 @@ export function pluginCommandBody(context: CommandEditContext, cmd: PluginEventC
       dataset: { testid: "plugin-cmd-plugin" },
     }) as HTMLInputElement;
     const commitId = (): void => {
-      context.actions.replaceCommand(context.path, { ...cmd, pluginId: idInput.value.trim() });
+      commit({ ...readLatest(), pluginId: idInput.value.trim() });
     };
     idInput.addEventListener("change", commitId);
     idRow.append(idInput);
@@ -149,7 +160,7 @@ export function pluginCommandBody(context: CommandEditContext, cmd: PluginEventC
       dataset: { testid: "plugin-cmd-command" },
     }) as HTMLInputElement;
     const commitCmd = (): void => {
-      context.actions.replaceCommand(context.path, { ...cmd, command: cmdInput.value.trim() });
+      commit({ ...readLatest(), command: cmdInput.value.trim() });
     };
     cmdInput.addEventListener("change", commitCmd);
     cmdFallbackRow.append(cmdInput);
@@ -236,9 +247,11 @@ export function pluginCommandBody(context: CommandEditContext, cmd: PluginEventC
     for (const [key, def] of Object.entries(selectedCmd.args)) {
       argsBox.append(
         renderPluginParamControl(project, key, def, currentArgs[key], (nextVal) => {
-          context.actions.replaceCommand(context.path, {
-            ...cmd,
-            args: { ...currentArgs, [key]: nextVal },
+          const cur = readLatest();
+          const mergedArgs = coercePluginParams(selectedCmd.args, cur.args);
+          commit({
+            ...cur,
+            args: { ...mergedArgs, [key]: nextVal },
           });
         }),
       );

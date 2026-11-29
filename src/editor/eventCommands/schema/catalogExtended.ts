@@ -440,7 +440,7 @@ defineCommand({
   label: "플러그인 명령",
   fields: {
     pluginId: f.text("플러그인 ID"),
-    commandId: f.text("명령 ID"),
+    command: f.text("명령 ID"),
   },
-  summary: (c) => `플러그인 ${str(c.pluginId) || "(미선택)"} · ${str(c.commandId) || "(명령 없음)"}`,
+  summary: (c) => `플러그인 ${str(c.pluginId) || "(미선택)"} · ${str(c.command) || "(명령 없음)"}`,
 });

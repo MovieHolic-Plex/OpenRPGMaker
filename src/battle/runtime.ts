@@ -641,7 +641,7 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
   // 발화했다(적대 리뷰: 적 3체 기준 gauge 의 "3턴"은 사실상 1라운드였다).
   let turn = 0;
   options.pluginHooks?.onBattleStart?.(options.troopId);
-  options.pluginHooks?.onTurnStart?.(1, options.troopId);
+  if (battleFlow !== "strict") options.pluginHooks?.onTurnStart?.(1, options.troopId);
 
   function applySkillLike(user: MutableBattler, target: MutableBattler, spec: SkillLikeEffect) {
     const modify = options.pluginHooks?.onModifyDamage;
@@ -1382,6 +1382,7 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
       frozenGaugeElapsedMs = 0;
       gaugeCycleActed.clear();
       rewardTurn = ++turn;
+      options.pluginHooks?.onTurnStart?.(turn + 1, options.troopId);
       advanceBattleSkillCooldowns([...actors, ...enemies]);
       for (const battler of living) applyUpkeep(battler);
       resolveOutcome();
@@ -2288,6 +2289,7 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
       return;
     }
     strictRoundCount += 1;
+    options.pluginHooks?.onTurnStart?.(strictRoundCount, options.troopId);
     phase = "roundResolve";
     activeActorId = undefined;
     targetSelection = undefined;

@@ -20,7 +20,11 @@ import {
 import { sanitizeUiNode, type UiNode } from "@/project/plugins/uiDsl";
 import { coercePluginParams, sanitizePluginJsonObject } from "@/project/plugins/validate";
 import { textBodyOf } from "@/project/io/rewriteLegacyDialogue";
+import { setLayerTileAt } from "@/project/mapLayers";
 import type { Project } from "@/project/types";
+
+const UTF8_ENCODER = new TextEncoder();
+const utf8Bytes = (text: string): number => UTF8_ENCODER.encode(text).byteLength;
 
 export interface EditorFilePickerBridge {
   readonly pickTextFile?: (accept?: string) => { readonly name: string; readonly text: string } | null;
@@ -288,6 +292,8 @@ function runEditorVm(
         const mapId = String(args[0] ?? "");
         const map = draft.maps[mapId];
         if (!map) throw new Error(`Unknown map "${mapId}".`);
+        const tileset = draft.tilesets[map.tilesetId];
+        const maxTileCount = tileset && Number.isFinite(tileset.count) && tileset.count > 0 ? tileset.count : undefined;
         const changes = Array.isArray(args[1]) ? args[1] : [];
         let applied = 0;
         for (const item of changes.slice(0, 50_000)) {
@@ -298,9 +304,9 @@ function runEditorVm(
           const tile = Math.trunc(Number(rec.tile));
           if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(tile)) continue;
           if (x < 0 || y < 0 || x >= map.width || y >= map.height) continue;
+          if (tile < -1 || (maxTileCount !== undefined && tile >= maxTileCount)) continue;
           const idx = y * map.width + x;
-          if (rec.layer === "upper") map.upperTiles[idx] = tile;
-          else map.lowerTiles[idx] = tile;
+          setLayerTileAt(map, rec.layer === "upper" ? 3 : 1, idx, tile);
           applied += 1;
         }
         if (applied > 0) changed = true;
@@ -337,7 +343,7 @@ function runEditorVm(
         const accept = typeof opts?.accept === "string" ? opts.accept.slice(0, 64) : undefined;
         const picked = fileBridge.pickTextFile?.(accept) ?? null;
         if (!picked) return null;
-        if (picked.text.length > PLUGIN_LIMITS.maxFilePickerBytes) {
+        if (utf8Bytes(picked.text) > PLUGIN_LIMITS.maxFilePickerBytes) {
           throw new Error(`File exceeds ${PLUGIN_LIMITS.maxFilePickerBytes} byte security limit.`);
         }
         // Never expose filesystem paths: strip directory separators from filename.
@@ -348,12 +354,11 @@ function runEditorVm(
         requirePerm("editor:filePicker");
         const rawName = String(args[0] ?? "export.txt").replace(/^.*[\\/]/u, "").replace(/[^\w.-]/gu, "_").slice(0, 120) || "export.txt";
         const text = String(args[1] ?? "");
-        if (text.length > PLUGIN_LIMITS.maxFilePickerBytes) {
+        if (utf8Bytes(text) > PLUGIN_LIMITS.maxFilePickerBytes) {
           throw new Error(`Export file exceeds ${PLUGIN_LIMITS.maxFilePickerBytes} byte limit.`);
         }
         const mime = typeof args[2] === "string" && args[2].trim() ? args[2].trim().slice(0, 64) : "text/plain;charset=utf-8";
         savedFiles.push({ name: rawName, text, mime });
-        fileBridge.saveTextFile?.(rawName, text, mime);
         return undefined;
       }
       default:
@@ -454,7 +459,11 @@ export async function runPluginEditorAction(
   args: Readonly<Record<string, unknown>> = {},
   fileBridge: EditorFilePickerBridge = {},
 ): Promise<EditorActionResult> {
-  await preloadScriptEngine();
+  try {
+    await preloadScriptEngine();
+  } catch (error) {
+    return { ok: false, error: `QuickJS engine load failed: ${error instanceof Error ? error.message : String(error)}`, changed: false, logs: [], savedFiles: [] };
+  }
   const actionDef = plugin.manifest.editor?.actions?.find((a) => a.id === actionId);
   if (!actionDef) {
     return { ok: false, error: `Plugin "${plugin.id}" has no editor action "${actionId}".`, changed: false, logs: [], savedFiles: [] };
@@ -462,7 +471,10 @@ export async function runPluginEditorAction(
   const coerced = coercePluginParams(actionDef.args, args);
   const res = runEditorVm(project, plugin, { method: "runAction", args: [actionId, JSON.stringify(coerced)], allowWrites: true }, fileBridge);
   if (!res.ok) {
-    return { ok: false, error: res.error, changed: false, logs: res.logs, savedFiles: res.savedFiles };
+    return { ok: false, error: res.error, changed: false, logs: res.logs, savedFiles: [] };
+  }
+  for (const file of res.savedFiles) {
+    fileBridge.saveTextFile?.(file.name, file.text, file.mime);
   }
   const summary =
     typeof res.value === "string"
@@ -485,7 +497,11 @@ export async function renderPluginEditorTab(
   plugin: ProjectPlugin,
   tabId: string,
 ): Promise<EditorTabRenderResult> {
-  await preloadScriptEngine();
+  try {
+    await preloadScriptEngine();
+  } catch (error) {
+    return { ok: false, node: null, error: `QuickJS engine load failed: ${error instanceof Error ? error.message : String(error)}` };
+  }
   const res = runEditorVm(project, plugin, { method: "renderTab", args: [tabId], allowWrites: false });
   if (!res.ok) return { ok: false, node: null, error: res.error };
   const allowedResources = new Set(Object.keys(project.assets.uploaded));
@@ -500,14 +516,21 @@ export async function dispatchPluginEditorTabAction(
   payload?: string,
   fileBridge: EditorFilePickerBridge = {},
 ): Promise<EditorActionResult> {
-  await preloadScriptEngine();
+  try {
+    await preloadScriptEngine();
+  } catch (error) {
+    return { ok: false, error: `QuickJS engine load failed: ${error instanceof Error ? error.message : String(error)}`, changed: false, logs: [], savedFiles: [] };
+  }
   const res = runEditorVm(
     project,
     plugin,
     { method: "tabAction", args: [tabId, actionId, payload ?? ""], allowWrites: true },
     fileBridge,
   );
-  if (!res.ok) return { ok: false, error: res.error, changed: false, logs: res.logs, savedFiles: res.savedFiles };
+  if (!res.ok) return { ok: false, error: res.error, changed: false, logs: res.logs, savedFiles: [] };
+  for (const file of res.savedFiles) {
+    fileBridge.saveTextFile?.(file.name, file.text, file.mime);
+  }
   return {
     ok: true,
     changed: res.changed,

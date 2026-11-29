@@ -98,6 +98,42 @@ const WRITE_GAME_APIS = new Set([
   "learnSkill",
 ]);
 
+/** Awaitable command kinds allowed without `runtime:state` (pure presentation/wait/audio). */
+const NON_STATE_AWAIT_KINDS = new Set([
+  "showMessage",
+  "showChoice",
+  "wait",
+  "fadeScreen",
+  "flashScreen",
+  "shakeScreen",
+  "tintScreen",
+  "playSe",
+  "playBgm",
+  "stopBgm",
+  "showBalloon",
+  "showPicture",
+  "erasePicture",
+  "movePicture",
+  "showEmote",
+]);
+
+function planRequiresStatePermission(commands: readonly Command[]): boolean {
+  for (const cmd of commands) {
+    if (!NON_STATE_AWAIT_KINDS.has(cmd.kind)) return true;
+    const rec = cmd as unknown as Record<string, unknown>;
+    for (const key of ["commands", "thenBranch", "elseBranch", "victoryBranch", "defeatBranch", "escapeBranch"]) {
+      const nested = rec[key];
+      if (Array.isArray(nested) && planRequiresStatePermission(nested as Command[])) return true;
+    }
+    if (Array.isArray(rec.choices)) {
+      for (const ch of rec.choices as Array<{ commands?: unknown }>) {
+        if (Array.isArray(ch?.commands) && planRequiresStatePermission(ch.commands as Command[])) return true;
+      }
+    }
+  }
+  return false;
+}
+
 const PLUGIN_PRELUDE = `(() => {
   "use strict";
   const host = globalThis.__pluginHost;
@@ -472,6 +508,9 @@ export class PluginHost {
       if (!impl) throw new Error(`Unknown game API: ${name}`);
       const plan = (impl as (c: HostContext, a: readonly unknown[]) => { readonly commands: Command[] })(ctx, args);
       if (plan?.commands?.length) {
+        if (!inst.permissions.has("runtime:state") && planRequiresStatePermission(plan.commands)) {
+          throw new Error(`Permission denied: plugin "${inst.plugin.id}" needs "runtime:state" for game.${name}().`);
+        }
         if (this.queuedCommands.length + plan.commands.length > 200) {
           throw new Error("Plugin command queued too many event commands (limit 200).");
         }
@@ -619,9 +658,14 @@ export class PluginHost {
     if (bucket === "session") {
       this.session.pluginState ??= {};
       this.session.pluginState[id] = checked.value;
-    } else {
+    } else if (this.options.storage === null) {
       this.globalMeta[id] = checked.value;
-      writePluginGlobalMeta(this.globalMeta, this.options.storage);
+    } else {
+      const candidate: GlobalPluginMetaMap = { ...this.globalMeta, [id]: checked.value };
+      if (!writePluginGlobalMeta(candidate, this.options.storage)) {
+        throw new Error(`Failed to persist globalMeta for plugin "${id}" (storage unavailable or quota exceeded).`);
+      }
+      this.globalMeta[id] = checked.value;
     }
     return undefined;
   }
@@ -816,13 +860,25 @@ export class PluginHost {
         this.recordFailure(inst, `command:${commandId}: ${msg}`);
         return { ok: false, queuedCommands: [], error: msg };
       }
-      res.value.dispose();
+      const retHandle = res.value;
       const jobs = inst.rt.executePendingJobs();
       if (jobs.error) {
+        retHandle.dispose();
         const msg = this.formatError(vm, jobs.error, inst.timedOut);
         jobs.error.dispose();
         this.recordFailure(inst, `command:${commandId}: ${msg}`);
         return { ok: false, queuedCommands: [], error: msg };
+      }
+      const promiseState = vm.getPromiseState(retHandle);
+      retHandle.dispose();
+      if (promiseState.type === "rejected") {
+        const msg = this.formatError(vm, promiseState.error, inst.timedOut);
+        promiseState.error.dispose();
+        this.recordFailure(inst, `command:${commandId}: ${msg}`);
+        return { ok: false, queuedCommands: [], error: msg };
+      }
+      if (promiseState.type === "fulfilled") {
+        promiseState.value.dispose();
       }
       inst.failures = 0;
       return { ok: true, queuedCommands: [...this.queuedCommands] };
@@ -884,6 +940,8 @@ export class PluginHost {
     inst.deadline = performance.now() + PLUGIN_LIMITS.fieldHookCpuMs;
     let fn: QuickJSHandle | undefined;
     let idH: QuickJSHandle | undefined;
+    let failureMsg: string | undefined;
+    let output: UiNode | null = null;
     try {
       fn = vm.getProp(inst.bridgeHandle, "renderMenuTab");
       idH = vm.newString(tabId);
@@ -891,25 +949,30 @@ export class PluginHost {
       if (res.error) {
         const msg = this.formatError(vm, res.error, inst.timedOut);
         res.error.dispose();
-        this.recordFailure(inst, `menuTab:${tabId}: ${msg}`);
-        return null;
+        failureMsg = `menuTab:${tabId}: ${msg}`;
+      } else {
+        const raw = JSON.parse(vm.getString(res.value)) as unknown;
+        res.value.dispose();
+        output = sanitizeUiNode(raw, { allowedResourceIds });
+        inst.failures = 0;
       }
-      const raw = JSON.parse(vm.getString(res.value)) as unknown;
-      res.value.dispose();
-      return sanitizeUiNode(raw, { allowedResourceIds });
     } catch (error) {
-      this.recordFailure(inst, `menuTab:${tabId}: ${error instanceof Error ? error.message : String(error)}`);
-      return null;
+      failureMsg = `menuTab:${tabId}: ${error instanceof Error ? error.message : String(error)}`;
     } finally {
       idH?.dispose();
       fn?.dispose();
       inst.deadline = Number.POSITIVE_INFINITY;
     }
+    if (failureMsg) {
+      this.recordFailure(inst, failureMsg);
+      return null;
+    }
+    return output;
   }
 
   dispatchMenuTabAction(pluginId: string, tabId: string, actionId: string, payload?: string): void {
     const inst = this.byId.get(pluginId);
-    if (!inst || inst.isolated || !inst.vm || !inst.bridgeHandle || !inst.permissions.has("runtime:menu")) return;
+    if (!inst || inst.isolated || !inst.vm || !inst.rt || !inst.bridgeHandle || !inst.permissions.has("runtime:menu")) return;
     if (typeof tabId !== "string" || !tabId || typeof actionId !== "string" || !actionId) return;
     const vm = inst.vm;
     inst.timedOut = false;
@@ -918,6 +981,7 @@ export class PluginHost {
     let tH: QuickJSHandle | undefined;
     let aH: QuickJSHandle | undefined;
     let pH: QuickJSHandle | undefined;
+    let failureMsg: string | undefined;
     try {
       fn = vm.getProp(inst.bridgeHandle, "menuTabAction");
       tH = vm.newString(tabId);
@@ -927,16 +991,29 @@ export class PluginHost {
       if (res.error) {
         const msg = this.formatError(vm, res.error, inst.timedOut);
         res.error.dispose();
-        this.recordFailure(inst, `menuTabAction:${tabId}/${actionId}: ${msg}`);
+        failureMsg = `menuTabAction:${tabId}/${actionId}: ${msg}`;
       } else {
         res.value.dispose();
+        const jobs = inst.rt.executePendingJobs();
+        if (jobs.error) {
+          const msg = this.formatError(vm, jobs.error, inst.timedOut);
+          jobs.error.dispose();
+          failureMsg = `menuTabAction:${tabId}/${actionId} async: ${msg}`;
+        } else {
+          inst.failures = 0;
+        }
       }
+    } catch (error) {
+      failureMsg = `menuTabAction:${tabId}/${actionId}: ${error instanceof Error ? error.message : String(error)}`;
     } finally {
       pH?.dispose();
       aH?.dispose();
       tH?.dispose();
       fn?.dispose();
       inst.deadline = Number.POSITIVE_INFINITY;
+    }
+    if (failureMsg) {
+      this.recordFailure(inst, failureMsg);
     }
   }
 

@@ -546,6 +546,7 @@ function triggerEnding(
   }
 
   state.session.flags[`ending:${ending.id}`] = true;
+  getSessionPluginHost(state.session)?.dispatchHook("onEnding", { endingId: ending.id });
   const clear = { endingId: ending.id };
   const finalCommand: Command = { kind: "ending", title: ending.name, message: "", ...(ending.presentation ? { presentation: ending.presentation } : {}) };
   ENDING_CLEAR_COMMANDS.set(finalCommand, ending.id);
@@ -1014,7 +1015,6 @@ export function executeCommand(
       killParty(state);
       return pause("gameOver", { kind: "gameOver", message: command.message, ...(command.gameOverId ? { gameOverId: command.gameOverId } : {}) });
     case "triggerEnding":
-      getSessionPluginHost(state.session)?.dispatchHook("onEnding", { endingId: command.endingId });
       return triggerEnding(state, frame, command.endingId);
     case "gameOver":
       return pause("gameOver", { kind: "gameOver", ...(command.gameOverId ? { gameOverId: command.gameOverId } : {}) });

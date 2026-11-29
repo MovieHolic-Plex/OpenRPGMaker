@@ -373,7 +373,17 @@ function validateCommandShape(label: string, value: unknown): void {
       const commandId = requireString(`${label}.command`, command.command);
       assert(pluginId.length <= 64, `${label}.pluginId 는 64자 이하여야 합니다.`);
       assert(commandId.length <= 64, `${label}.command 는 64자 이하여야 합니다.`);
-      if (command.args !== undefined) requireRecord(`${label}.args`, command.args);
+      if (command.args !== undefined) {
+        const argsRecord = requireRecord(`${label}.args`, command.args);
+        for (const [key, value] of Object.entries(argsRecord)) {
+          assert(
+            typeof value === "string" ||
+              typeof value === "boolean" ||
+              (typeof value === "number" && Number.isFinite(value)),
+            `${label}.args.${key} 는 문자열, 유한한 숫자, 또는 불리언이어야 합니다.`,
+          );
+        }
+      }
       return;
     }
     case "spawnFieldEnemy": {
