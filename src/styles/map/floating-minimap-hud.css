@@ -181,8 +181,9 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  height: 20px;
-  padding: 0 6px;
+  height: 24px;
+  min-height: 24px;
+  padding: 0 8px;
   border: 0;
   border-radius: var(--radius-s);
   background: var(--bg-inset);
