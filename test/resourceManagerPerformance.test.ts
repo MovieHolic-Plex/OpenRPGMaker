@@ -115,6 +115,22 @@ describe("resource workbench catalog and DOM boundaries", () => {
     expect(pageLabel().textContent).toContain("81");
   });
 
+  it("does not let a pending gallery restore land on a page the user turned to before the next frame", () => {
+    const frames: FrameRequestCallback[] = [];
+    vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => { frames.push(callback); return frames.length; });
+    const project = store.getCurrent();
+    for (let index = 0; index < 170; index += 1) project.assets.uploaded[`picture-${index}`] = uploaded(`picture-${index}`);
+    renderResourceManager(root, "picture");
+    const gallery = () => root.querySelector<HTMLElement>('[data-testid="resource-entry-list"]')!;
+    gallery().scrollTop = 180;
+    renderResourceManager(root);
+    expect(gallery().scrollTop).toBe(180);
+    root.querySelector<HTMLButtonElement>('[data-testid="resource-page-next"]')!.click();
+    expect(gallery().scrollTop).toBe(0);
+    for (const frame of frames.splice(0)) frame(0);
+    expect(gallery().scrollTop).toBe(0);
+  });
+
   it("opens another category on its first page and does not carry the old offset into a different page", () => {
     const project = store.getCurrent();
     for (let index = 0; index < 170; index += 1) project.assets.uploaded[`picture-${index}`] = uploaded(`picture-${index}`);

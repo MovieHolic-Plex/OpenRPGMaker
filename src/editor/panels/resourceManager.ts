@@ -287,7 +287,7 @@ export function renderResourceManager(
   if (previousKind === selectedResourceKind) {
     // 다시 만든 갤러리가 다른 쪽·거르기·검색 결과를 보이면(새로 가져온 그림 쪽으로 넘어간 경우 등) 예전 offset 은 다른 항목을 가리킨다.
     const rebuilt = container.querySelector<HTMLElement>('[data-testid="resource-entry-list"]');
-    if (rebuilt && rebuilt.dataset.galleryView === entryView) restoreResourceScroll(rebuilt, entryScroll);
+    if (rebuilt && rebuilt.dataset.galleryView === entryView) restoreResourceScroll(rebuilt, entryScroll, entryView);
     restoreResourceScroll(container.querySelector(".rm-audio-rows"), audioScroll);
   }
   if (focused instanceof HTMLElement && container.contains(focused)) {
@@ -295,9 +295,11 @@ export function renderResourceManager(
   }
 }
 
-function restoreResourceScroll(node: Element | null, top: number): void {
+function restoreResourceScroll(node: Element | null, top: number, galleryView?: string): void {
   if (!(node instanceof HTMLElement) || top <= 0) return;
   const apply = (): void => {
+    // 다음 프레임 전에 쪽을 넘기거나 검색하면 같은 상자가 다른 항목을 보인다 — 그때는 예전 offset 을 넣지 않는다.
+    if (galleryView !== undefined && node.dataset.galleryView !== galleryView) return;
     if (node.isConnected && node.scrollTop < top - 1) node.scrollTop = top;
   };
   apply();
