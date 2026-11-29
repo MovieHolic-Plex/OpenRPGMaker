@@ -243,4 +243,25 @@ describe("전송 사본의 툴 짝 불변식", () => {
     expect(called.filter((id) => !answered.has(id))).toEqual([]);
     expect(out.filter((message) => message.role === "tool" && !called.includes(message.tool_call_id ?? ""))).toEqual([]);
   });
+
+  it("keeps the latest inspection images even when the character budget is tight", () => {
+    const inspection = {
+      role: "user" as const,
+      content: [
+        { type: "text" as const, text: "맵을 확인했다" },
+        { type: "image_url" as const, image_url: { url: "data:image/png;base64,AAA=" } },
+      ],
+    };
+    const messages: ChatMessage[] = [
+      { role: "system", content: "S".repeat(800) },
+      { role: "user", content: "이 맵을 보여줘" },
+      call("c1", "show_map_region"),
+      { role: "tool", content: '{"ok":true}', tool_call_id: "c1", name: "show_map_region" },
+      inspection,
+    ];
+    const out = compactMessagesForRequest(messages, 400);
+    const latest = out[out.length - 1];
+    expect(latest?.role).toBe("user");
+    expect(Array.isArray(latest?.content) && latest.content.some((part) => part.type === "image_url")).toBe(true);
+  });
 });

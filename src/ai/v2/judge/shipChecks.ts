@@ -95,7 +95,7 @@ export const EDITOR_DEFAULT_INVENTORY = [
 ] as const;
 
 /** 뼈대·자리표시 글(엔딩·이벤트 이름이나 대사에 남으면 안 된다). */
-export const PLACEHOLDER_NAMES = new Set(["첫 구간 끝", "구간 끝", "기억의 길", "기억의 조각", "산책로 끝", "첫 만남의 끝", "떨어진 수첩"]);
+export const PLACEHOLDER_NAMES = new Set(["첫 구간 끝", "구간 끝", "기억의 길", "기억의 조각", "이어지는 길", "첫 단서", "산책로 끝", "첫 만남의 끝", "떨어진 수첩"]);
 const PLACEHOLDER_TEXT = /\bTODO\b|\bTBD\b|lorem ipsum|placeholder|자리\s*표시|여기에\s*(대사|내용|설명)|\(대사\)|\[대사\]|대사를 입력|내용을 입력|임시 대사|테스트 대사/iu;
 
 /** 편집기 기본값이 남은 곳. 빈 배열이면 통과. */

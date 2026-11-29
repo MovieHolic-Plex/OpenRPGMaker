@@ -1,8 +1,8 @@
 {
   "waiver": "owner-ogv2-fallen-p1-2026-11-29",
   "atlas_biome_interior": {
-    "before_count": 7839,
-    "after_count": 7928,
+    "before_count": 7971,
+    "after_count": 7971,
     "new_tiles": 89,
     "repointed_kits": 15,
     "prior_tiles_mutated": 0
@@ -16,7 +16,7 @@
     "prior_tiles_mutated": 0
   },
   "frozen_towns": {
-    "replaced_cells": 110,
-    "filled_new_upper_cells": 42
+    "replaced_cells": 0,
+    "filled_new_upper_cells": 0
   }
 }

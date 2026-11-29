@@ -499,7 +499,7 @@ function fdTile(members: readonly number[], role: string, x: number, y: number):
 function layFlagIsland(draft: Project, map: GameMap, box: Box, dirt: YardGroup): YardGroup | null {
   const ts = readTileset(draft.tilesets, map.tilesetId) as unknown as { autotileGroups?: YardGroup[] };
   const fd = ts.autotileGroups?.find((g) => g.id === "beodeul_yard_flag_dirt");
-  if (!fd || fd.memberTileIds.length < 8 + 13 + 60 + 56) return null;
+  if (!fd || (!fd.phaseVariants && fd.memberTileIds.length < 8 + 13 + 60 + 56)) return null;
   const W = map.width, H = map.height, dirtSet = new Set(dirt.memberTileIds);
   let st = ((box.x * 2654435761) ^ (box.y * 2246822519) ^ (W * 3266489917)) >>> 0;
   const rnd = () => { st = (Math.imul(st, 1664525) + 1013904223) >>> 0; return st / 4294967296; };
@@ -568,7 +568,11 @@ function layFlagIsland(draft: Project, map: GameMap, box: Box, dirt: YardGroup):
     if (n && e && has(x + 1, y - 1)) m |= 16; if (s && e && has(x + 1, y + 1)) m |= 32; if (s && w && has(x - 1, y + 1)) m |= 64; if (n && w && has(x - 1, y - 1)) m |= 128;
     const role = fdMaskRole(m);
     let t: number | undefined;
-    if (role === "body") { t = fd.variantMap["255"]; const h = ((x * 73856093) ^ (y * 19349663)) >>> 0; if (inner.length && h % 5 < 2) t = inner[h % inner.length]; }
+    if (fd.phaseVariants) {
+      const pv = fd.phaseVariants;
+      const pIdx = (y % pv.h) * pv.w + (x % pv.w);
+      t = pv.maps[pIdx]?.[String(m)] ?? fd.variantMap[String(m)];
+    } else if (role === "body") { t = fd.variantMap["255"]; const h = ((x * 73856093) ^ (y * 19349663)) >>> 0; if (inner.length && h % 5 < 2) t = inner[h % inner.length]; }
     else t = fdTile(fd.memberTileIds, role, x, y) ?? fd.variantMap[String(m)];
     if (t !== undefined) map.lowerTiles[i] = t;
   }
@@ -609,7 +613,14 @@ function overgrowYard(draft: Project, mapId: string, box: Box, placed: readonly 
   }
 }
 
-type YardGroup = { id: string; memberTileIds: number[]; connectTileIds?: number[]; variantMap: Record<string, number>; interiorVariants?: number[][] };
+type YardGroup = {
+  id: string;
+  memberTileIds: number[];
+  connectTileIds?: number[];
+  variantMap: Record<string, number>;
+  interiorVariants?: number[][];
+  phaseVariants?: { w: number; h: number; maps: Record<string, number>[] };
+};
 
 /** 버들항 마당 그룹과 그 맵에서 개간할 땅(plaza 정의). 그룹이 없으면 null. */
 function yardPlaza(draft: Project, map: GameMap, yard: NonNullable<QuarterDef["yard"]>): { plaza: NonNullable<QuarterDef["plaza"]>; group: YardGroup } | null {
@@ -646,7 +657,11 @@ function shapeYard(map: GameMap, group: YardGroup): void {
     let m = (n ? 1 : 0) | (e ? 2 : 0) | (s ? 4 : 0) | (w ? 8 : 0);
     if (n && e && c(1, -1)) m |= 16; if (s && e && c(1, 1)) m |= 32; if (s && w && c(-1, 1)) m |= 64; if (n && w && c(-1, -1)) m |= 128;
     let t = group.variantMap[String(m)];
-    if (m === 255 && inner.length) { const h = ((x * 73856093) ^ (y * 19349663)) >>> 0; if (h % 5 < 2) t = inner[h % inner.length]; }
+    if (group.phaseVariants) {
+      const pv = group.phaseVariants;
+      const pIdx = (y % pv.h) * pv.w + (x % pv.w);
+      t = pv.maps[pIdx]?.[String(m)] ?? t;
+    } else if (m === 255 && inner.length) { const h = ((x * 73856093) ^ (y * 19349663)) >>> 0; if (h % 5 < 2) t = inner[h % inner.length]; }
     if (t !== undefined) map.lowerTiles[y * W + x] = t;
   }
   void at;

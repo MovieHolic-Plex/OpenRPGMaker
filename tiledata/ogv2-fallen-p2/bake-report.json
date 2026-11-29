@@ -8,7 +8,7 @@
     "prior_tiles_mutated": 0
   },
   "beodeul_city": {
-    "before_count": 61824,
+    "before_count": 61427,
     "after_count": 61824,
     "new_tiles": 338,
     "repointed_kits": 43,
@@ -16,7 +16,7 @@
     "prior_tiles_mutated": 0
   },
   "frozen_towns": {
-    "replaced_cells": 539,
+    "replaced_cells": 0,
     "filled_new_upper_cells": 0
   },
   "workshop_vessel": {

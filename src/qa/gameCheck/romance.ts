@@ -26,7 +26,7 @@ import { stripSpeakerEcho } from "@/project/dialogueSpeakerEcho";
 
 const ROMANCE_BRIEF = /연애|로맨스|호감|고백|romance|dating/iu;
 /** 뼈대가 깔아 두는 자리표시 이름 — 기획에 맞게 바꿨어야 하는 것들. */
-const PLACEHOLDER_NAMES = new Set<string>(["기억의 길", "기억의 조각", "구간 끝", "첫 구간 끝", ...ROMANCE_PLACEHOLDER_NAMES.slice(1)]); // 첫 이름(길 맵 「산책로」)은 그대로 써도 어색하지 않아 자리표시로 치지 않는다
+const PLACEHOLDER_NAMES = new Set<string>(["기억의 길", "기억의 조각", "이어지는 길", "첫 단서", "구간 끝", "첫 구간 끝", ...ROMANCE_PLACEHOLDER_NAMES.slice(1)]); // 첫 이름(길 맵 「산책로」)은 그대로 써도 어색하지 않아 자리표시로 치지 않는다
 /** 빈 프로젝트·인터뷰 시작이 남기는 기본 제목 — 연애 게임은 이 게임의 이름을 가져야 한다. */
 const PLACEHOLDER_TITLES = new Set(["", "새 게임", "새 프로젝트"]);
 const AFFECTION_VARIABLE = /호감|friendship|affection|favou?r/iu;
