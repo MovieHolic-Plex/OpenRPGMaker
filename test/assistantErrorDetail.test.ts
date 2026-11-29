@@ -48,4 +48,31 @@ describe("assistant error card", () => {
     expect(bubble.querySelector("[data-testid='ai-error-open-settings']")).not.toBeNull();
     expect(bubble.querySelector("[data-testid='ai-retry-turn']")).not.toBeNull();
   });
+
+  it("does not hide an earlier turn that happens to share the error text", () => {
+    restore = installFakeDom();
+    const log = el("div", { class: "ai-chat-log" });
+    const older = el("div", {
+      class: "ai-command-row",
+      dataset: { role: "assistant" },
+      children: [el("div", { class: "ai-command-row-body", text: RAW })],
+    });
+    const user = el("div", {
+      class: "ai-command-row",
+      dataset: { role: "user" },
+      children: [el("div", { text: "다시" })],
+    });
+    const recap = el("div", {
+      class: "ai-command-row",
+      dataset: { role: "system" },
+      children: [el("div", { class: "ai-run-recap", text: "토큰 미보고 · LLM 2회 · 9초" })],
+    });
+    const bubble = el("div", { class: "ai-command-row-body" });
+    const row = el("div", { class: "ai-command-row", dataset: { role: "system" }, children: [bubble] });
+    log.append(older, user, recap, row);
+    document.body.append(log);
+    mountAssistantErrorDetail(bubble, { message: RAW, onRetry: () => {} });
+    expect(older.classList.contains("ai-assistant-error-echo")).toBe(false);
+    expect(bubble.querySelector("[data-testid='ai-error-detail']")?.textContent).toContain("LLM 2회");
+  });
 });

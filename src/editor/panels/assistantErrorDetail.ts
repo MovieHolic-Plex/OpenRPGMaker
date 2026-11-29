@@ -42,19 +42,39 @@ function textsEcho(shown: string, message: string): boolean {
 }
 
 /** The assistant bubble often repeats the same paragraph the error card then prints. */
-function suppressErrorEcho(bubble: HTMLElement, message: string): void {
+function turnRowsBefore(bubble: HTMLElement): HTMLElement[] {
   const row = bubble.closest(".ai-command-row");
   const log = row?.parentElement;
-  if (!row || !log) return;
-  for (const prev of log.children) {
-    if (prev === row) break;
-    const candidate = prev as HTMLElement;
-    if (typeof candidate.classList?.contains !== "function" || !candidate.classList.contains("ai-command-row")) continue;
+  if (!row || !log) return [];
+  const rows = [...log.children];
+  const index = rows.indexOf(row as Element);
+  const prior: HTMLElement[] = [];
+  for (let i = index - 1; i >= 0; i--) {
+    const candidate = rows[i] as HTMLElement;
+    if (typeof candidate.classList?.contains !== "function") continue;
+    if (candidate.dataset?.role === "user") break;
+    prior.push(candidate);
+  }
+  return prior;
+}
+
+function suppressErrorEcho(bubble: HTMLElement, message: string): void {
+  for (const candidate of turnRowsBefore(bubble)) {
+    if (!candidate.classList.contains("ai-command-row")) continue;
     if (candidate.dataset.role !== "assistant" && candidate.dataset.role !== "system") continue;
-    if (candidate.querySelector(".ai-assistant-error-card")) continue;
+    if (candidate.querySelector(".ai-assistant-error-card") || candidate.querySelector(".ai-run-recap")) continue;
     const shown = candidate.textContent ?? "";
     if (textsEcho(shown, message)) candidate.classList.add("ai-error-echo", "ai-assistant-error-echo");
   }
+}
+
+function currentTurnRecap(bubble: HTMLElement): string {
+  for (const candidate of turnRowsBefore(bubble)) {
+    const recap = candidate.querySelector?.(".ai-run-recap") ?? (candidate.classList.contains("ai-run-recap") ? candidate : null);
+    const text = recap?.textContent?.replace(/\s+/g, " ").trim() ?? "";
+    if (text) return text;
+  }
+  return "";
 }
 
 function section(title: string, body: string): string {
@@ -110,7 +130,7 @@ async function copyText(text: string): Promise<boolean> {
 
 /** One short card. Raw text, copy, and settings sit in the ⋯ menu. */
 export function mountAssistantErrorDetail(bubble: HTMLElement, input: AssistantErrorDetailInput): void {
-  const recap = bubble.closest(".ai-chat-log")?.querySelector(".ai-run-recap")?.textContent?.replace(/\s+/g, " ").trim() ?? "";
+  const recap = currentTurnRecap(bubble);
   let report = composeAssistantErrorReport(input);
   if (recap) report += `\n\n## 실행 정보\n${recap}`;
   const pre = el("pre", {

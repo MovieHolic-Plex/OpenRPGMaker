@@ -5440,7 +5440,12 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   const compactItem = devItems.find((item) => item.dataset.testid === "ai-command-menu-compact");
   if (compactItem) compactItem.hidden = true;
   let sheet: HTMLElement | null = null;
-  const closeSheet = (): void => { if (sheet) sheet.hidden = true; };
+  let onSettingsEscape: (event: KeyboardEvent) => void = () => {};
+  const closeSheet = (): void => {
+    if (!sheet || sheet.hidden) return;
+    sheet.hidden = true;
+    document.removeEventListener("keydown", onSettingsEscape);
+  };
   const dev = el("details", { class: "ai-command-menu-advanced ai-assistant-settings-dev", dataset: { testid: "ai-command-menu-advanced" } });
   dev.append(
     el("summary", { class: "ai-command-menu-advanced-summary", children: [el("span", { text: "고급·진단" })] }),
@@ -5483,8 +5488,18 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     attrs: { type: "button", role: "menuitem", "aria-label": "설정" },
     dataset: { testid: "ai-command-menu-settings" },
     children: [deckIcon("gear"), el("span", { class: "ai-command-menu-label", text: "설정" })],
-    on: { click: () => { closeCommandMenu(); settingsSheet.hidden = false; } },
+    on: { click: () => {
+      closeCommandMenu();
+      settingsSheet.hidden = false;
+      document.addEventListener("keydown", onSettingsEscape);
+    } },
   });
+  onSettingsEscape = (event: KeyboardEvent): void => {
+    if (event.key !== "Escape" || settingsSheet.hidden) return;
+    event.preventDefault();
+    closeSheet();
+    settingsItem.focus();
+  };
   const logItem = el("button", {
     class: "ai-command-menu-item ai-assistant-menu-row",
     attrs: { type: "button", role: "menuitem" },
@@ -5500,14 +5515,13 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     ...(planningMenuItem ? [planningMenuItem] : []),
   );
   rail.root.append(settingsSheet);
-  if (typeof document !== "undefined") {
-    document.addEventListener("pointerdown", (event) => {
-      if (settingsSheet.hidden) return;
-      const target = event.target;
-      if (target instanceof Node && (settingsSheet.contains(target) || settingsItem.contains(target))) return;
-      settingsSheet.hidden = true;
-    });
-  }
+  const onSettingsPointerDown = (event: Event): void => {
+    if (settingsSheet.hidden) return;
+    const target = event.target;
+    if (target instanceof Node && (settingsSheet.contains(target) || settingsItem.contains(target))) return;
+    closeSheet();
+  };
+  if (typeof document !== "undefined") document.addEventListener("pointerdown", onSettingsPointerDown);
   compactChip = el("button", {
     class: "ai-context-compact-chip",
     text: "맥락 압축",
@@ -5922,6 +5936,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     teamPanel.dispose();
 
     if (typeof window !== "undefined") {
+      window.removeEventListener(AI_CONFIG_CHANGED_EVENT, paintModelLine);
       window.removeEventListener(AI_SELECTION_CONTEXT_EVENT, handleSelectionContextEvent);
       window.removeEventListener(AI_REGION_HANDOFF_EVENT, handleRegionHandoff);
       window.removeEventListener(MAP_EDIT_HISTORY_EVENT, refreshUndoLastButton);
@@ -5937,7 +5952,9 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     }
     if (typeof document !== "undefined") {
       document.removeEventListener("pointerdown", onMoreMenuPointerDown);
+      document.removeEventListener("pointerdown", onSettingsPointerDown);
       document.removeEventListener("keydown", onMoreMenuKeyDown);
+      document.removeEventListener("keydown", onSettingsEscape);
       document.body?.classList.remove("ai-command-bar-active", "ai-panel-docked", "ai-studio-open", "ai-dock-collapsed", "has-assistant-open");
     }
 
