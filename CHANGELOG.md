@@ -6,6 +6,35 @@
 
 <!-- releases -->
 
+## 0.446.0 — 2026-11-29
+
+### 주요 변경
+
+- **wizarding-world** — full Carbon Medium v2 overhaul (64 sprites, 6 outdoor styles, 11 multi-room interiors) (#5441) (`a3877ee`)
+- **player,fallen-star** — fix cutscene skip route settlement, runtime UI defects, and opening polish (#5442) (`302b0c6`)
+- **release,ci** — 2차 배포·CI 병목 일괄 최적화 (chrono-bell 4.8x, 패키징·ci-fast·related-tests) (#5450) (`c3c09eb`)
+
+### 기능
+
+- **wizarding-world** — full Carbon Medium v2 overhaul (64 sprites, 6 outdoor styles, 11 multi-room interiors) (#5441) (`a3877ee`)
+
+### 수정
+
+- **player,fallen-star** — fix cutscene skip route settlement, runtime UI defects, and opening polish (#5442) (`302b0c6`)
+
+### 성능
+
+- **release,ci** — 2차 배포·CI 병목 일괄 최적화 (chrono-bell 4.8x, 패키징·ci-fast·related-tests) (#5450) (`c3c09eb`)
+
+<details>
+<summary>개발</summary>
+
+### 기타
+
+- **faceset** — 판타지 초상·48px 표정 도트화 및 현대 일러스트 피커 그룹 분리 (#5454) (`96ca1ce`)
+
+</details>
+
 ## 0.445.0 — 2026-11-29
 
 ### 주요 변경
