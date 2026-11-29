@@ -55,7 +55,7 @@ import { createBattleImpactController, type BattleHitFlashTint } from "@/player/
 import { stateAttackElementId } from "@/battle/battleStates";
 import { resolveBattleHitFeel } from "@/project/battleHitFeel";
 import { resolveBattleLook } from "@/project/battleLook";
-import { applyBattleLook, syncBattleTurnOrder } from "@/player/battleLookDom";
+import { applyBattleLook, applyMonsterBattleLook, syncBattleTurnOrder } from "@/player/battleLookDom";
 import { battlerSpriteNode } from "@/player/battleFieldDom";
 import { playBattleImpactLayer, playBattleSfx } from "@/player/battleSfx";
 import { usesMonsterSfxSet } from "@/assets/monsterSfxAssets";
@@ -389,9 +389,11 @@ export function mountBattleScene(options: BattleDomOptions): BattleDomController
   playbackStatus.setAttribute("aria-live", "polite");
   playbackStatus.setAttribute("aria-atomic", "true");
   root.append(field, animationLayer, messageWindow, enemyPanel, commandHost, partyPanel, resultHost, playbackStatus);
-  // 전투 화면 꾸미기(project/battleLook.ts) — 도트 측면 전투에만. 칸 값은 루트 data·CSS 변수, 연출 겹은 필드 안.
-  const battleLook = retroMotion ? resolveBattleLook(store.getCurrent().system.battleLook) : undefined;
+  // 전투 화면 분위기(project/battleLook.ts) — 측면 파티는 전체 축, 몬스터 대치는 전용 분위기·글꼴·강조색만 적용.
+  const resolvedLook = resolveBattleLook(store.getCurrent().system.battleLook);
+  const battleLook = retroMotion ? resolvedLook : undefined;
   if (battleLook) applyBattleLook(root, field, battleLook);
+  else if (skin.id === "pokemon") applyMonsterBattleLook(root, resolvedLook);
   if (retroMotion) {
     initRetroMotion(field, initialSnapshot);
     deferUntilBattleReady(preloadRetroMotionSe);

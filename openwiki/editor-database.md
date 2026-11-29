@@ -2757,3 +2757,10 @@ CSS로 접힌 작은 창·도크 상태에서는 참조 변경을 계속 반영�
 - 칸을 한 번 누르면 보통 → 2배 → 1.5배 → 절반 → 무효 → 보통(`nextAffinityGrade`). 저장은 적 편집기와 같은 `updateDatabaseRecord("enemies", id, { elementRates })` 라 undo 한 칸이다. 데이터는 그대로 적의 `elementRates`(A~E)다.
 - 표는 자기 상자 안에서만 넘친다(최대 높이 320px, 머리 줄 고정) — 390 에서 페이지 가로 넘침 0.
 - 새 게임의 기본 적에 예시 상성을 싣는다(`defaults/defaultElementAffinities.applyDefaultElementAffinities`, 적 id 낱말 규칙: 골렘·돌 ← 타격 2배, 슬라임 ← 화염 2배, 망령·해골 ← 신성 2배 …). 사용자 「새 프로젝트」 경로(`createStarterBlankProject`, `genrePacks.createNewProjectSeed`)에서만 부르고 `createBlankProject` 자체는 그대로다 — 데모·테스트·헤드리스 균형은 바뀌지 않는다. 작가가 정한 등급(C 가 아닌 값)은 덮지 않는다. 기본 적 106종 중 70종에 상성이 생긴다.
+
+## 「전투 화면」 탭 컴팩트·보편화 및 외부 브랜드명 제거 (2026-11-29)
+
+- **외부 제품·프랜차이즈명 제거**: `BATTLE_METHOD_LABELS`(`src/project/battleMethod.ts`)를 「측면 파티」 / 「몬스터 대치」로 바꾸고(`RM2003식`·`포켓몬식`·`RM식`·`Gen1` 문구 제거), `test/detsukuruBrandStrings.test.ts` 에 회귀 검사를 추가했다. 인접 자료집 패널(`databaseTroopIntentPanel.ts`·`databaseSkillRecordView.ts`·`databaseSystemView.ts`)의 `포켓몬식`/`RM식`/`Gen1` 표시 문구도 보편 용어로 정리했다.
+- **단일 게임 전용 항목 정리**: 특정 데모 적 2종(`숲늑대·엄니멧돼지`)에만 걸리던 「적 그림 움직임」 칸(`db-battle-enemy-still-motion`)을 보편 전투 화면 탭에서 빼고(런타임·조수 도구 호환은 유지), `battleStaging.ts`·`battleFanfare.ts` 의 장황한 개발 메모형 선택지 라벨을 짧은 보편 라벨로 정리했다.
+- **컴팩트 1스크린 3카드(안 A 다이어트) + 몬스터 대치 전용 4종 분위기**: 5개의 긴 세로 카드와 26개 세부 옵션을 본질 3카드로 정리했다 — ① **1. 전투 방식** ② **2. 화면 분위기**(측면 파티: 카테고리 탭 `db-battle-look-tabs` 별 1줄 4종 썸네일 + 카드 안 접이식 「배치 · 창 · 색 직접 조절」 6축·HUD 3토글 / 몬스터 대치: `system.battleLook.monsterTheme` 4종 `dark`·`classic`·`glass`·`gold` 썸네일 + 접이식 「글꼴 · 강조색 직접 조절」, 런타임 `applyMonsterBattleLook` · `20-pokemon-skin.css` `[data-monster-look]`) ③ **3. 전투 감각**(타격감·전투 속도·승리 연출 3항목). 「전투 테스트」 버튼(`db-battle-look-test`)은 우측 실시간 미리보기 하단으로 옮겼고, 연계기 전용 연출(컷인·효과·해금 알림)은 「스킬 › 연계기」(`databaseComboTechView.ts`)의 접이식 카드로 옮겨 연계기가 있는 게임에서만 보인다. 단일 게임성 미세 항목과 영화 후처리 6축은 UI에서 빼고 기존 저장 데이터·AI 도구 호환은 유지한다.
+

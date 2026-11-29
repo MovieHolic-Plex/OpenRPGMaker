@@ -380,6 +380,19 @@ describe("탈-쯔구르: 출하 문자열", () => {
     expect(offenders, `금지 라벨: ${offenders.join(", ")}`).toEqual([]);
   });
 
+  it("전투 방식 라벨에 RM2000/RM2003·포켓몬·Gen1 같은 외부 제품명이 없다", async () => {
+    const { BATTLE_METHOD_LABELS } = await import("@/project/battleMethod");
+    const patterns = [
+      ...FORBIDDEN_PATTERNS,
+      { label: "RM2000/RM2003/RM식", re: /RM\s*200[03]|RM식/i },
+      { label: "포켓몬", re: /포켓몬|pok[eé]mon/i },
+      { label: "Gen1", re: /\bGen1\b/i },
+    ];
+    const offenders = Object.values(BATTLE_METHOD_LABELS)
+      .filter((label) => patterns.some(({ re }) => re.test(label)));
+    expect(offenders, `금지 전투 방식 라벨: ${offenders.join(", ")}`).toEqual([]);
+  });
+
   // 12개가 서로 구분돼야 한다 — 같은 이름이 둘이면 감독이 드롭다운에서 못 고른다.
   it("전투 스킨 라벨 12개가 모두 다르다", async () => {
     const { BATTLE_SKINS } = await import("@/battle/skins/registry");

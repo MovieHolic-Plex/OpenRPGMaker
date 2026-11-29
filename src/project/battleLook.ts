@@ -65,7 +65,34 @@ export interface BattleLookAxes {
 }
 
 /** 저장 모양: 프리셋 id + 프리셋과 다르게 고른 칸만. 생략 = pixel 프리셋 그대로. */
-export type BattleLookSettings = { preset?: BattleLookPresetId } & { -readonly [K in keyof BattleLookAxes]?: BattleLookAxes[K] };
+export const MONSTER_BATTLE_THEME_IDS = ["dark", "classic", "glass", "gold"] as const;
+export type MonsterBattleThemeId = (typeof MONSTER_BATTLE_THEME_IDS)[number];
+export const DEFAULT_MONSTER_BATTLE_THEME: MonsterBattleThemeId = "dark";
+
+export interface MonsterBattleTheme {
+  readonly label: string;
+  readonly summary: string;
+  readonly description: string;
+  /** 생략 = 프로젝트 픽셀 글꼴. */
+  readonly font?: FontFamilyId;
+}
+
+export const MONSTER_BATTLE_THEMES: Readonly<Record<MonsterBattleThemeId, MonsterBattleTheme>> = {
+  dark: { label: "다크 사선 (기본)", summary: "어두운 사선 바 · 메탈릭 은선", description: "어두운 슬레이트 사선 상태 바와 메탈릭 은선 테두리, 고대비 다크 하단 창." },
+  classic: { label: "클래식 도트", summary: "크림 HP판 · 청록 메시지 · 흰 2×2", description: "따뜻한 크림색 상태판, 청록색 메시지 창, 순백 2×2 명령 창과 선명한 빨강 강조." },
+  glass: { label: "화이트 글래스", summary: "반투명 흰 카드 · 플랫 HP · 모던 고딕", description: "밝은 반투명 화이트 카드와 얇은 플랫 HP 바, 깔끔한 현대형 인터페이스.", font: "system-sans" },
+  gold: { label: "판타지 금테", summary: "먹빛 반투명 · 금선 · 명조체", description: "먹빛 반투명 상태판과 가는 금선 테두리, 명조 서체로 꾸민 판타지 분위기.", font: "myeongjo" },
+};
+
+export function isMonsterBattleThemeId(value: unknown): value is MonsterBattleThemeId {
+  return isOneOf(MONSTER_BATTLE_THEME_IDS, value);
+}
+
+export type BattleLookSettings = {
+  preset?: BattleLookPresetId;
+  /** 몬스터 대치 전용 화면 분위기. 생략 = dark(기본). */
+  monsterTheme?: MonsterBattleThemeId;
+} & { -readonly [K in keyof BattleLookAxes]?: BattleLookAxes[K] };
 
 const BASE: BattleLookAxes = {
   party: "rows", command: "corner", field: "band", turnOrder: false, enemyNames: false, enemyHp: false, letterbox: false,
@@ -149,6 +176,9 @@ export function normalizeBattleLook(value: unknown): BattleLookSettings | undefi
   const base = BATTLE_LOOK_PRESETS[preset].axes;
   const out: BattleLookSettings = {};
   if (preset !== DEFAULT_BATTLE_LOOK_PRESET) out.preset = preset;
+  if (isMonsterBattleThemeId(raw.monsterTheme) && raw.monsterTheme !== DEFAULT_MONSTER_BATTLE_THEME) {
+    out.monsterTheme = raw.monsterTheme;
+  }
   const pick = <K extends keyof BattleLookAxes>(key: K, valid: (v: unknown) => v is BattleLookAxes[K]): void => {
     const candidate = key === "accent" && typeof raw[key] === "string" ? (raw[key] as string).toLowerCase() : raw[key];
     if (valid(candidate) && candidate !== base[key]) (out as Record<string, unknown>)[key] = candidate;
@@ -171,24 +201,35 @@ export function normalizeBattleLook(value: unknown): BattleLookSettings | undefi
 export interface ResolvedBattleLook extends BattleLookAxes {
   /** 저장된 프리셋. 칸을 바꿨어도 바탕 프리셋 id 는 남는다. */
   readonly preset: BattleLookPresetId;
+  /** 몬스터 대치 전용 화면 분위기. */
+  readonly monsterTheme: MonsterBattleThemeId;
   /** 프리셋에서 칸 하나라도 바꿨는가(편집기 「사용자 설정」 표시). */
   readonly customized: boolean;
-  /** 실제로 쓰는 글꼴 스택. undefined = 프로젝트 픽셀 글꼴을 그대로 둔다. */
+  /** 몬스터 대치에서 글꼴·강조색을 직접 덮었는가. */
+  readonly monsterCustomized: boolean;
+  /** 실제로 쓰는 글꼴 스택(측면 파티). undefined = 프로젝트 픽셀 글꼴을 그대로 둔다. */
   readonly fontStack?: string;
+  /** 실제로 쓰는 글꼴 스택(몬스터 대치). undefined = 프로젝트 픽셀 글꼴을 그대로 둔다. */
+  readonly monsterFontStack?: string;
   readonly retroWindow: boolean;
 }
 
 export function resolveBattleLook(value: unknown): ResolvedBattleLook {
   const saved = normalizeBattleLook(value) ?? {};
   const preset = saved.preset ?? DEFAULT_BATTLE_LOOK_PRESET;
-  const { preset: _preset, ...overrides } = saved;
+  const monsterTheme = saved.monsterTheme ?? DEFAULT_MONSTER_BATTLE_THEME;
+  const { preset: _preset, monsterTheme: _monsterTheme, ...overrides } = saved;
   const axes: BattleLookAxes = { ...BATTLE_LOOK_PRESETS[preset].axes, ...overrides };
   const font = axes.font ?? BATTLE_LOOK_WINDOW_FONTS[axes.window];
+  const monsterFont = saved.font ?? MONSTER_BATTLE_THEMES[monsterTheme].font;
   return {
     ...axes,
     preset,
+    monsterTheme,
     customized: Object.keys(overrides).length > 0,
+    monsterCustomized: Boolean(saved.font || saved.accent),
     ...(font ? { fontStack: resolveFontStack(font) } : {}),
+    ...(monsterFont ? { monsterFontStack: resolveFontStack(monsterFont) } : {}),
     retroWindow: BATTLE_LOOK_RETRO_WINDOWS.includes(axes.window),
   };
 }

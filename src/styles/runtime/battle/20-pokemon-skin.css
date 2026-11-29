@@ -1579,3 +1579,278 @@
   color: var(--pkmn-text, #24313b);
   text-shadow: none;
 }
+
+/* ── 몬스터 대치 화면 분위기(data-monster-look: dark|classic|glass|gold, 2026-11-29) ──
+   1:1 구도와 배치는 건드리지 않고 창·상태판·서체·강조색만 갈아낀다. dark(기본)는 위 규칙 그대로. */
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look] :is(
+  .battle-message-line,
+  .battle-command-text strong,
+  .battle-enemy-list-name,
+  .battle-enemy-list-level,
+  .battle-actor-name,
+  .battle-actor-level,
+  .battle-actor-hp
+) {
+  font-family: var(--battle-look-font, var(--runtime-pixel-font));
+}
+
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look][style*="--battle-look-accent"] .battle-command:not(.battle-pokemon-root .battle-command):is(:focus-visible, [data-battle-command-cursor="true"]) {
+  outline: 2px solid var(--battle-look-accent);
+  outline-offset: -2px;
+}
+
+/* 1) 클래식 도트 (3세대 휴대기 감성: 크림 HP판 · 청록 메시지 창 · 순백 2×2 명령 창) */
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="classic"] {
+  background: rgb(44 62 79);
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="classic"] .battle-enemy-list-row {
+  background: linear-gradient(180deg, rgb(250 248 232) 0%, rgb(239 235 210) 100%);
+  border-top: 4px solid rgb(64 71 63);
+  border-right: 4px solid rgb(64 71 63);
+  border-bottom: 4px solid rgb(64 71 63);
+  border-radius: 0 12px 6px 0;
+  box-shadow: inset 0 2px 0 rgb(255 255 255), inset 0 -3px 0 rgb(213 207 178), 0 3px 0 rgb(20 28 24 / 30%);
+  clip-path: none;
+  padding: 5px 16px 9px 12px;
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="classic"] .battle-enemy-list-row::before {
+  display: none;
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="classic"] .battle-enemy-list-name,
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="classic"] .battle-enemy-list-level {
+  color: rgb(44 50 46);
+  text-shadow: 1px 1px rgb(255 255 255 / 75%);
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="classic"] .battle-party:has(> .battle-actor-status:only-child) .battle-actor-status {
+  background: linear-gradient(180deg, rgb(250 248 232) 0%, rgb(239 235 210) 100%);
+  border-top: 4px solid rgb(64 71 63);
+  border-left: 4px solid rgb(64 71 63);
+  border-bottom: 4px solid rgb(64 71 63);
+  border-radius: 12px 0 0 6px;
+  box-shadow: inset 0 2px 0 rgb(255 255 255), inset 0 -3px 0 rgb(213 207 178), 0 3px 0 rgb(20 28 24 / 30%);
+  clip-path: none;
+  padding: 6px 14px 10px 18px;
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="classic"] .battle-party:has(> .battle-actor-status:only-child) .battle-actor-status::before {
+  display: none;
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="classic"] .battle-party :is(.battle-actor-name, .battle-actor-level, .battle-actor-hp) {
+  color: rgb(44 50 46);
+  text-shadow: 1px 1px rgb(255 255 255 / 75%);
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="classic"] .battle-stat-bar-hp {
+  border: 3px solid rgb(64 71 63);
+  border-radius: 999px;
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="classic"] .battle-stat-bar-hp::before {
+  background: linear-gradient(180deg, rgb(112 240 136) 0%, rgb(52 199 89) 100%);
+  border-radius: 999px;
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="classic"] .battle-stat-bar-hp::after {
+  color: rgb(217 119 6);
+  text-shadow: 1px 1px rgb(255 255 255 / 75%);
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="classic"] .battle-message-window {
+  background: linear-gradient(180deg, rgb(50 111 120) 0%, rgb(38 86 96) 100%);
+  border: 5px solid rgb(212 185 106);
+  box-shadow: inset 0 0 0 3px rgb(255 255 255), 0 0 0 2px rgb(27 36 44);
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="classic"] .battle-message-line {
+  color: rgb(255 255 255);
+  text-shadow: 2px 2px rgb(18 40 46 / 80%);
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="classic"] .battle-command-panel {
+  background: rgb(252 252 246);
+  border: 4px solid rgb(82 93 114);
+  box-shadow: inset 0 0 0 3px rgb(205 212 224);
+  color: rgb(43 48 56);
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="classic"] .battle-command:not(.battle-pokemon-root .battle-command) {
+  color: rgb(43 48 56);
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="classic"] .battle-command:not(.battle-pokemon-root .battle-command) .battle-command-text strong {
+  color: rgb(43 48 56);
+  text-shadow: none;
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="classic"] .battle-command:not(.battle-pokemon-root .battle-command):is(:focus-visible, [data-battle-command-cursor="true"]) {
+  background: rgb(255 239 239);
+  border: 2px solid var(--battle-look-accent, rgb(224 62 62));
+  border-radius: 6px;
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="classic"] .battle-command:not(.battle-pokemon-root .battle-command):is(:focus-visible, [data-battle-command-cursor="true"]) .battle-command-text strong {
+  color: var(--battle-look-accent, rgb(200 35 44));
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="classic"] .battle-result-reward-card {
+  background: rgb(250 248 232);
+  border-color: rgb(64 71 63);
+  color: rgb(44 50 46);
+}
+
+/* 2) 화이트 글래스 (최신 세대 감성: 반투명 흰 카드 · 플랫 HP · 모던 고딕) */
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="glass"] {
+  background: rgb(232 237 244);
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="glass"] .battle-enemy-list-panel {
+  left: 12px;
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="glass"] .battle-enemy-list-row {
+  background: rgb(255 255 255 / 92%);
+  border: 1px solid rgb(24 32 44 / 16%);
+  border-left: 5px solid var(--battle-look-accent, rgb(239 68 68));
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgb(15 23 42 / 14%);
+  clip-path: none;
+  padding: 6px 14px 10px 12px;
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="glass"] .battle-enemy-list-row::before {
+  display: none;
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="glass"] .battle-enemy-list-name,
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="glass"] .battle-enemy-list-level {
+  color: rgb(24 32 44);
+  text-shadow: none;
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="glass"] .battle-party {
+  right: 12px;
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="glass"] .battle-party:has(> .battle-actor-status:only-child) .battle-actor-status {
+  background: rgb(255 255 255 / 92%);
+  border: 1px solid rgb(24 32 44 / 16%);
+  border-right: 5px solid var(--battle-look-accent, rgb(37 99 235));
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgb(15 23 42 / 14%);
+  clip-path: none;
+  padding: 6px 14px 10px 14px;
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="glass"] .battle-party:has(> .battle-actor-status:only-child) .battle-actor-status::before {
+  display: none;
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="glass"] .battle-party :is(.battle-actor-name, .battle-actor-level, .battle-actor-hp) {
+  color: rgb(24 32 44);
+  text-shadow: none;
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="glass"] .battle-stat-bar-hp {
+  border: 1px solid rgb(203 213 225);
+  border-radius: 999px;
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="glass"] .battle-stat-bar-hp::before {
+  background: rgb(34 197 94);
+  border-radius: 999px;
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="glass"] .battle-stat-bar-hp::after {
+  color: rgb(100 116 139);
+  text-shadow: none;
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="glass"] .battle-message-window {
+  background: rgb(255 255 255);
+  border: 2px solid rgb(203 213 225);
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgb(15 23 42 / 8%);
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="glass"] .battle-message-line {
+  color: rgb(30 41 59);
+  text-shadow: none;
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="glass"] .battle-command-panel {
+  background: rgb(255 255 255);
+  border: 2px solid rgb(203 213 225);
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgb(15 23 42 / 8%);
+  color: rgb(30 41 59);
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="glass"] .battle-command:not(.battle-pokemon-root .battle-command) .battle-command-text strong {
+  color: rgb(51 65 85);
+  text-shadow: none;
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="glass"] .battle-command:not(.battle-pokemon-root .battle-command):is(:focus-visible, [data-battle-command-cursor="true"]) {
+  background: var(--battle-look-accent, rgb(30 41 59));
+  border-radius: 6px;
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="glass"] .battle-command:not(.battle-pokemon-root .battle-command):is(:focus-visible, [data-battle-command-cursor="true"]) .battle-command-text strong {
+  color: rgb(255 255 255);
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="glass"] .battle-result-reward-card {
+  background: rgb(255 255 255);
+  border-color: rgb(203 213 225);
+  color: rgb(30 41 59);
+}
+
+/* 3) 판타지 금테 (먹빛 반투명 · 금선 · 명조체) */
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="gold"] {
+  background: rgb(20 17 14);
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="gold"] .battle-field {
+  filter: saturate(0.92) sepia(0.1);
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="gold"] .battle-enemy-list-row {
+  background: linear-gradient(180deg, rgb(28 22 17 / 95%) 0%, rgb(16 12 9 / 97%) 100%);
+  border-top: 2px solid var(--battle-look-accent, rgb(201 166 91));
+  border-right: 2px solid var(--battle-look-accent, rgb(201 166 91));
+  border-bottom: 2px solid var(--battle-look-accent, rgb(201 166 91));
+  border-radius: 0 6px 6px 0;
+  box-shadow: inset 0 0 0 2px rgb(201 166 91 / 22%);
+  clip-path: none;
+  padding: 5px 16px 9px 12px;
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="gold"] .battle-enemy-list-row::before {
+  display: none;
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="gold"] .battle-enemy-list-name,
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="gold"] .battle-enemy-list-level {
+  color: rgb(246 236 213);
+  text-shadow: 1px 1px rgb(10 8 6);
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="gold"] .battle-party:has(> .battle-actor-status:only-child) .battle-actor-status {
+  background: linear-gradient(180deg, rgb(28 22 17 / 95%) 0%, rgb(16 12 9 / 97%) 100%);
+  border-top: 2px solid var(--battle-look-accent, rgb(201 166 91));
+  border-left: 2px solid var(--battle-look-accent, rgb(201 166 91));
+  border-bottom: 2px solid var(--battle-look-accent, rgb(201 166 91));
+  border-radius: 6px 0 0 6px;
+  box-shadow: inset 0 0 0 2px rgb(201 166 91 / 22%);
+  clip-path: none;
+  padding: 6px 14px 10px 18px;
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="gold"] .battle-party:has(> .battle-actor-status:only-child) .battle-actor-status::before {
+  display: none;
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="gold"] .battle-party :is(.battle-actor-name, .battle-actor-level, .battle-actor-hp) {
+  color: rgb(246 236 213);
+  text-shadow: 1px 1px rgb(10 8 6);
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="gold"] .battle-stat-bar-hp {
+  border: 2px solid rgb(201 166 91 / 65%);
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="gold"] .battle-stat-bar-hp::after {
+  color: var(--battle-look-accent, rgb(226 190 108));
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="gold"] .battle-message-window {
+  background: linear-gradient(180deg, rgb(30 24 18) 0%, rgb(18 14 10) 100%);
+  border: 3px solid var(--battle-look-accent, rgb(201 166 91));
+  box-shadow: inset 0 0 0 2px rgb(201 166 91 / 30%);
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="gold"] .battle-message-line {
+  color: rgb(248 239 218);
+  text-shadow: 1px 1px rgb(10 8 6);
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="gold"] .battle-command-panel {
+  background: linear-gradient(180deg, rgb(26 20 15) 0%, rgb(16 12 9) 100%);
+  border: 3px solid var(--battle-look-accent, rgb(201 166 91));
+  box-shadow: inset 0 0 0 2px rgb(201 166 91 / 30%);
+  color: rgb(246 236 213);
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="gold"] .battle-command:not(.battle-pokemon-root .battle-command) .battle-command-text strong {
+  color: rgb(222 210 184);
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="gold"] .battle-command:not(.battle-pokemon-root .battle-command):is(:focus-visible, [data-battle-command-cursor="true"]) {
+  background: rgb(201 166 91 / 22%);
+  border: 1px solid var(--battle-look-accent, rgb(230 196 115));
+  border-radius: 4px;
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="gold"] .battle-command:not(.battle-pokemon-root .battle-command):is(:focus-visible, [data-battle-command-cursor="true"]) .battle-command-text strong {
+  color: rgb(255 235 178);
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="gold"] .battle-result-reward-card {
+  background: rgb(26 20 15);
+  border-color: rgb(201 166 91);
+  color: rgb(246 236 213);
+}

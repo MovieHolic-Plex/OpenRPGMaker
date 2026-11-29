@@ -208,8 +208,8 @@ export function renderSkillRecordForm(form: HTMLElement, record: SkillRecord): v
         children: [retroBody, pickerBody, ...(animationNode ? [animationNode] : []), previewBody],
       })),
       sectionCard({
-        title: "Gen1 기술",
-        hint: gen1BattleModel() ? "포켓몬풍 전투 전용" : "포켓몬풍 전투 전용 · 이 게임은 사용 안 함",
+        title: "몬스터 대치 기술",
+        hint: gen1BattleModel() ? "몬스터 대치 전투 전용" : "몬스터 대치 전투 전용 · 이 게임은 사용 안 함",
         testid: "db-skill-card-gen1",
         collapsible: true,
         collapsed: !advancedOpen(gen1BattleModel() || (record.maxPp ?? 0) > 0 || record.gen1CriticalRate === "high" || Boolean(record.moveMotion)),
