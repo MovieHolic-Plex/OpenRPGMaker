@@ -184,6 +184,7 @@
   color: var(--text-1);
   font-weight: 700;
   font-size: 13px;
+  cursor: pointer;
   overflow: hidden;
   text-overflow: ellipsis;
 }

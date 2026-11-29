@@ -3493,6 +3493,24 @@ describe("editorPanelsSuite25", () => {
           expect(classifyPaletteUse({ name: "알 수 없는 칸" })).toBe("special");
           expect(classifyPaletteUse({ name: "붉은 벽돌 벽", tags: ["brick"] })).toBe("structure");
           expect(representativeMaterials(tileset, "earth").length).toBeLessThanOrEqual(6);
+          const englishGrass = {
+            id: "english-grass",
+            name: "English grass",
+            count: 2,
+            tileSize: 16,
+            tilesPerRow: 2,
+            image: { id: "english-grass", type: "bundled" as const },
+            kind: "custom" as const,
+            passability: [],
+            priority: [],
+            terrain: [],
+            tileMeta: [
+              { label: "Grass", tags: ["grass"] },
+              { label: "바닥", role: "floor", tags: ["floor"] },
+            ],
+          } as TilesetDef;
+          expect(representativeMaterials(englishGrass, "earth").map((item) => item.label)).toContain("Grass");
+          expect(representativeMaterials(englishGrass, "path").map((item) => item.label)).toContain("바닥");
           expect(representativeMaterials(tileset, "water").length).toBeLessThanOrEqual(3);
           expect(representativeMaterials(tileset, "path").length).toBeLessThanOrEqual(4);
           const brushes = paletteBrushCards(tileset);

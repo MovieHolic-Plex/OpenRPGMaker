@@ -575,13 +575,27 @@ function makeTileSection(label: string, tileset: TilesetDef | undefined, map: Ga
  * 브러시·낱장 탭과 검색은 접지 않고 머리 바로 아래에 둔다.
  * 접혀도 DOM 에 남아 제자리 필터 갱신(refreshPaletteFilter)과 키보드가 그대로 닿는다.
  */
-function plainPaletteHeader(head: HTMLElement, tilesetName: string): void {
+function plainPaletteHeader(head: HTMLElement, tilesetName: string, filters: HTMLElement): void {
   head.classList.add("is-plain");
   const toggle = head.querySelector<HTMLElement>('[data-testid="palette-view-filters-toggle"]');
   if (toggle) toggle.hidden = true;
   head.querySelector(".tile-section-dot")?.remove();
-  const visibleName = head.querySelector(".tile-section-tileset.is-label");
+  const visibleName = head.querySelector<HTMLElement>(".tile-section-tileset.is-label");
   if (visibleName) visibleName.textContent = shortTilesetHeading(tilesetName);
+  // 「찾기」는 목업에 없다. 그 칸에 넣어 둔 붓 설정만 머리로 돌려 다시 열 수 있게 한다.
+  const settingsToggle = filters.querySelector<HTMLElement>('[data-testid="palette-brush-settings-toggle"]');
+  if (settingsToggle) head.append(settingsToggle);
+  const tilesetButton = filters.querySelector<HTMLButtonElement>('[data-testid="palette-tileset-name"]');
+  if (tilesetButton && visibleName) {
+    visibleName.setAttribute("role", "button");
+    visibleName.tabIndex = 0;
+    visibleName.addEventListener("click", () => tilesetButton.click());
+    visibleName.addEventListener("keydown", (event: KeyboardEvent) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      tilesetButton.click();
+    });
+  }
 }
 
 function shortTilesetHeading(name: string): string {
@@ -705,7 +719,7 @@ function makePaletteSurface(input: {
     : TILE_CATEGORIES.find((category) => category.id === activeTileCategory)?.label ?? "전체";
   const filters = attachPaletteFilters(sectionHead!, filterLabel);
   root.insertBefore(filters, settings!);
-  if (smart && sectionHead) plainPaletteHeader(sectionHead, tileset.name);
+  if (smart && sectionHead) plainPaletteHeader(sectionHead, tileset.name, filters);
   const rerenderPalette = (): void => {
     if (tileSearchRenderTimer !== null) {
       clearTimeout(tileSearchRenderTimer);

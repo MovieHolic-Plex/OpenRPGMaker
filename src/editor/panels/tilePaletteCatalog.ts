@@ -636,8 +636,11 @@ export function representativeMaterials(tileset: TilesetDef, use: PaletteUseGrou
     return { key, index, variants, score: materialScore(key, use) };
   });
   ranked.sort((a, b) => b.score - a.score || a.key.localeCompare(b.key, "ko"));
-  const kept = ranked.filter((item) => item.score >= 20);
-  return kept.slice(0, MATERIAL_CAP[use]).map((item) => ({
+  const cap = MATERIAL_CAP[use];
+  const preferred = ranked.filter((item) => item.score >= 20);
+  const extra = preferred.length >= cap ? [] : ranked.filter((item) => item.score < 20).slice(0, cap - preferred.length);
+  const kept = [...preferred, ...extra].slice(0, cap);
+  return kept.map((item) => ({
     index: item.index,
     label: item.key,
     variants: item.variants.filter((id) => id !== item.index).slice(0, 8),

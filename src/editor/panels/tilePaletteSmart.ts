@@ -263,7 +263,8 @@ export function makePaletteAdvancedBrowser(
     if (useChip !== "all" && useChip !== chip.id) continue;
     const materials = representativeMaterials(tileset, chip.id).filter((item) => {
       if (tokens.length === 0) return true;
-      const blob = `${item.label} ${item.index}`.toLowerCase();
+      const tags = (tileset.tileMeta?.[item.index]?.tags ?? []).join(" ");
+      const blob = `${item.label} ${item.index} ${tags}`.toLowerCase();
       return tokens.every((token) => blob.includes(token));
     });
     if (materials.length === 0) continue;
