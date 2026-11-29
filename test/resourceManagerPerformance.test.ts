@@ -131,6 +131,22 @@ describe("resource workbench catalog and DOM boundaries", () => {
     expect(gallery().scrollTop).toBe(0);
   });
 
+  it("does not let a pending gallery restore land after switching between grid and list", () => {
+    const frames: FrameRequestCallback[] = [];
+    vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => { frames.push(callback); return frames.length; });
+    const project = store.getCurrent();
+    for (let index = 0; index < 90; index += 1) project.assets.uploaded[`picture-${index}`] = uploaded(`picture-${index}`);
+    renderResourceManager(root, "picture");
+    const gallery = () => root.querySelector<HTMLElement>('[data-testid="resource-entry-list"]')!;
+    gallery().scrollTop = 180;
+    renderResourceManager(root);
+    expect(gallery().scrollTop).toBe(180);
+    root.querySelector<HTMLButtonElement>('[aria-label="리스트 뷰"]')!.click();
+    expect(gallery().scrollTop).toBe(0);
+    for (const frame of frames.splice(0)) frame(0);
+    expect(gallery().scrollTop).toBe(0);
+  });
+
   it("opens another category on its first page and does not carry the old offset into a different page", () => {
     const project = store.getCurrent();
     for (let index = 0; index < 170; index += 1) project.assets.uploaded[`picture-${index}`] = uploaded(`picture-${index}`);
