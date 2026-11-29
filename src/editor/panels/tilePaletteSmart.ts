@@ -68,6 +68,7 @@ const variantUses = new Set<PaletteUseGroupId>();
 let menuEl: HTMLElement | null = null;
 let tipEl: HTMLElement | null = null;
 let hoverTipEl: HTMLElement | null = null;
+let hoverCaptionNode: Text | null = null;
 let hoverInstalled = false;
 
 export function resetSmartPaletteForTests(): void {
@@ -79,6 +80,7 @@ export function resetSmartPaletteForTests(): void {
   rawSheetOpen = false;
   hoverLabel = null;
   expandedUses.clear();
+  expandedDefaultsApplied = false;
   variantUses.clear();
   if (searchTimer !== null) {
     clearTimeout(searchTimer);
@@ -88,12 +90,20 @@ export function resetSmartPaletteForTests(): void {
   hidePaletteTileTip();
   hoverTipEl?.remove();
   hoverTipEl = null;
+  hoverCaptionNode = null;
 }
 
 export function currentPaletteView(tileset: TilesetDef): PaletteViewId {
   if (paletteBrushCards(tileset).length === 0) return "tiles";
   const stored = viewByTileset.get(tileset.id);
   return stored === "tiles" ? "tiles" : "brush";
+}
+
+/** 「팔레트에서 위치 보기」. 이름 있는 묶음은 그 칸을 숨기므로, 칸 격자를 연 뒤에 기존 리빌이 찾는다. */
+export function preparePaletteTileReveal(tileset: TilesetDef): void {
+  if (paletteBrushCards(tileset).length === 0) return;
+  viewByTileset.set(tileset.id, "tiles");
+  rawSheetOpen = true;
 }
 
 /** refreshTilePalette 가 같은 화면을 다시 그리지 않게 하는 토큰. */
@@ -314,8 +324,11 @@ export function makePaletteAdvancedBrowser(
   return shell;
 }
 
+let expandedDefaultsApplied = false;
+
 function ensureDefaultExpanded(groups: ReadonlyMap<PaletteUseGroupId, readonly number[]>): void {
-  if (useChip !== "all" || expandedUses.size > 0) return;
+  if (useChip !== "all" || expandedDefaultsApplied) return;
+  expandedDefaultsApplied = true;
   const order: readonly PaletteUseGroupId[] = ["earth", "water", "path", "structure", "decor", "special"];
   let opened = 0;
   for (const id of order) {
@@ -607,7 +620,9 @@ function appendSearchSection(
   const extra = total > hits.length ? ` · ${total - hits.length}개 더 있음` : "";
   body.append(el("h4", { class: "palette-smart-section", text: `${title}${extra}` }));
   const grid = el("div", { class: "palette-card-grid palette-card-window is-brush", attrs: { role: "listbox", "aria-label": title } });
+  installCardRoving(grid, BRUSH_COLUMNS);
   for (const hit of hits) grid.append(renderHit(hit as CatalogSearchResult["terrain"][number]));
+  syncCardTabStop(grid);
   body.append(grid);
 }
 
@@ -1011,15 +1026,18 @@ export function ensurePaletteHoverCaption(): void {
       return;
     }
     if (!hoverTipEl) {
+      hoverCaptionNode = document.createTextNode("");
       hoverTipEl = el("div", {
         class: "palette-hover-caption",
         attrs: { role: "status" },
         dataset: { testid: "palette-hover-caption" },
+        children: [hoverCaptionNode],
       });
       document.body.append(hoverTipEl);
     }
     hoverTipEl.hidden = false;
-    hoverTipEl.textContent = `맵 위 미리보기 · ${text}`;
+    const caption = `맵 위 미리보기 · ${text}`;
+    if (hoverCaptionNode && hoverCaptionNode.data !== caption) hoverCaptionNode.data = caption;
     hoverTipEl.style.left = `${event.clientX + 14}px`;
     hoverTipEl.style.top = `${Math.max(8, event.clientY - 36)}px`;
   });

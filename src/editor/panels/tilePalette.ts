@@ -48,6 +48,7 @@ import {
   makePaletteSmartBody,
   makePaletteSmartTabs,
   PALETTE_SMART_PANEL_ID,
+  preparePaletteTileReveal,
   setRawPaletteSheetOpen,
   smartPaletteInputToken,
 } from "@/editor/panels/tilePaletteSmart";
@@ -759,7 +760,9 @@ function makePaletteSurface(input: {
       }));
   palette.dataset.retainKey = paintSheetRetainKey(tileset, tileLayer);
   // 탭의 aria-controls. 이름 있는 묶음이 보일 때는 그 본문이 id 를 갖고, 칸 격자를 연 때만 시트가 가진다.
+  // 시트를 남겨 두면 숨은 판이 같은 id 를 계속 쥐어 탭이 숨은 판을 가리킨다.
   if (smart && isRawPaletteSheetOpen()) palette.id = PALETTE_SMART_PANEL_ID;
+  else if (palette.id === PALETTE_SMART_PANEL_ID) palette.removeAttribute("id");
   if (retainedSheet) {
     // 살린 판은 칸을 다시 짓지 않는다 — 그림(이식 베이크)과 필터·선택만 제자리에서 맞춘다.
     applyPaletteSheetImage(palette, tilesetImageUrl(tileset));
@@ -1300,6 +1303,8 @@ export function revealPaletteTileFromMap(tile: number): void {
   // 필터가 걸려 있으면 집은 타일이 팔레트에서 숨어 있을 수 있다. rm2k 팔레트는
   // 선택 타일을 필터 예외로 항상 그리므로(passesFilter) 리빌 대상은 존재한다.
   pendingRevealSelectedTile = true;
+  const tileset = currentTilesetForPalette();
+  if (tileset) preparePaletteTileReveal(tileset);
   const root = document.querySelector<HTMLElement>('[data-testid="left-palette-root"]');
   if (root) renderTilePalette(root);
   else {
