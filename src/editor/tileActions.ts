@@ -898,6 +898,11 @@ function editsNeedTreePairRepair(edits: readonly PlannedTileEdit[]): boolean {
   );
 }
 
+/** 칠하기 경로가 이 타일을 실제로 쓰는 층 — 홈 레이어가 정해진 타일은 요청 층과 무관하게 그 층에 간다. */
+export function paintTargetLayer(tileset: TilesetDef | undefined, requestedLayer: TileLayer, tile: number): TileLayer {
+  return effectiveLayer(tileset, requestedLayer, tile);
+}
+
 function effectiveLayer(tileset: TilesetDef | undefined, requestedLayer: TileLayer, tile: number): TileLayer {
   if (!tileset) return requestedLayer;
   // RM2K3식 엄격 분류: 타일의 홈 레이어(하네스 그룹 → priority)가 단일 판정되면

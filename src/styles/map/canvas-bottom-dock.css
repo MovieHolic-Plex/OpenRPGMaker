@@ -52,20 +52,6 @@
   color: var(--on-accent);
 }
 
-.cbd-btn-kbd {
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  padding: 1px 4px;
-  border-radius: 3px;
-  background: var(--bg-inset);
-  color: var(--text-3);
-}
-
-.cbd-btn.is-active .cbd-btn-kbd {
-  background: color-mix(in srgb, var(--on-accent) 22%, transparent);
-  color: var(--on-accent);
-}
-
 /* ── SCMDraft 2 Draggable Floating Windows (오브젝트 팔레트 & NPC·이벤트 창) ── */
 .floating-doodad-window {
   position: absolute;

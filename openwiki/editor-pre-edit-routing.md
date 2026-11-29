@@ -2,6 +2,39 @@
 
 # Editor Pre-edit Routing & Cautions
 
+## 기물 단위 편집 — 바닥 / 상위 / 기물 / 이벤트 (2026-11-29)
+
+레이어 줄은 [지형 | 바닥 | 상위 | 기물 | 이벤트] 다. 바닥·상위는 예전 그대로 칸마다 칠하는 타일 층이고 각자 팔레트를 가진다.
+「기물」은 저장 레이어가 아니라 **바닥·상위 타일의 묶음(찍힌 배치 하나)을 단위로** 고르는 보기다. 편집기 `Layer` 는
+`"upper"` 그대로 두고 `upperEditUnit`(기본 `"tile"` = 상위, `"object"` = 기물)이 둘을 가른다
+(`objectEditMode.ts` `editSurfaceOf`/`editSurfacePatch`, 단축키 Shift+2 상위 · Shift+4 기물, 명령 「레이어: 기물」).
+
+- **팔레트 맨 위 「기물 | 타일」**(`panels/paletteKindToggle.ts`, `palette-kind-toggle`): 따로 기억하는 상태가 없고 위 레이어 줄과 같은
+  `editSurfaceOf` 를 읽는다. 「타일」은 마지막으로 쓴 타일 층(바닥/상위, 기본 바닥)으로, 「기물」은 기물 보기로 간다. 이벤트·지형 붓에서는 숨는다.
+  `tilePalette.ts` 의 보조 자식(`isAuxiliaryPaletteChild`)이라 제자리 팔레트 재사용을 깨지 않는다.
+- **기물 보기**(`isObjectEditMode` = upper + object + 지형 붓·스포이트 아님): 팔레트는 기물 패널(`createLeftPropsPane`,
+  `palette-work-pane-objects`) — 검색 칸 하나와 종류 묶음뿐이다(칩셋 이름·탭·거르개·설명 글 없음). 접힌 묶음 머리에 앞 기물 세 개를
+  작은 그림으로 단다. 상호작용 프롭(멀티프레임)은 탭 대신 「상호작용」 묶음 하나로 같은 목록 끝에 있고 같은 검색을 쓴다. 기물을 무장하지 않은 클릭은 칠하지 않고
+  `structurePlacementAt` 으로 배치를 고른다(`selectedStructureId`). 끌면 통째로 옮기고(`structureMove`), 선택에는 경계 상자·
+  **구성 표시**(바닥 타일 칸 호박색·상위 타일 칸 보라 둘레선, 수는 이름 툴팁 「바닥 n칸 · 상위 n칸」)·막힌 칸 옅은 빗금
+  (실제 `collision.isPassable`)·작업 막대(짧은 이름 + 아이콘 단추: 복제·뒤집기·앞/뒤·타일로 풀기·삭제, 이름은 툴팁·aria-label)가 붙는다.
+  막대 자리는 `structureBarPosition`: 위·아래(가로로 캔버스를 훑는 자리 포함)와 좌우 후보 중 자기 상자·다른 기물을 하나도 안 덮는
+  자리를 「위 가운데」에 가장 가깝게 고르고, 그런 자리가 없으면 덮는 넓이가 가장 작은 곳에 선다. Delete/Backspace 삭제, Ctrl/⌘+D 복제, Esc 해제(끄는 중이면 이동 취소).
+- **바닥+상위 섞인 기물**: 킷 행렬이 `rows[].tiles`(바닥)와 `rows[].upperTiles`(상위)를 함께 실으므로 데이터 변경은 필요 없다.
+  예: `bd-garden-gate`(정원 정문, 바닥 6·상위 14) — 놓기·고르기·끌어 옮기기·복제·삭제 모두 두 층이 같이 움직이고, 옛 자리 바닥은 `before` 로 돌아온다.
+  캔버스 독의 「오브젝트」 단추는 「기물」로 부르고, 단추 안 단축키 글자(O)는 개수로 읽혀 뺐다(title·`aria-keyshortcuts` 에 남는다).
+- 기물 보기에서는 바닥 층을 흐리지 않는다(`applyEditTileLayerPresentation(..., objectsView)`) — 기물은 두 층의 묶음이다.
+- **데이터**: 새 표가 없다. 모든 작업은 `map.structurePlacements`(배열 순서 = 겹침 순서)와 킷 정의만 쓴다
+  (`structureObjectEdit.ts` 순수 계산, `structureObjectActions.ts` store 작업, 각각 Undo 한 번). 옮기기·앞/뒤는 기물이 칠한 칸·층만
+  `before` 로 되돌린 뒤(나중 배치가 실제로 칠한 칸·층 제외) 같은 페인트 경로로 다시 찍으므로, 찍은 뒤 둘레에 칠한 바닥은 남는다.
+  「타일로 풀기」는 기록만 지워 타일은 남기고, 이후로는 바닥·상위에서 칸 단위로 고친다.
+- **한계**: 배치 기록이 있는 기물(킷 스탬프)만 고를 수 있다. 타일 뒤집기 데이터가 없어 「뒤집기」는 비활성(툴팁으로 이유 표시).
+  찍은 뒤 킷 정의가 바뀌면 옮길 때 현재 킷 칸 기준이다. 삭제는 기존 `eraseStructurePlacement`(상자 전체 복원)를 쓴다.
+- **텍스처 교체 크래시·이식 소스 재요청**: 지연 칩셋 로드가 끝나 `bundled.ts` 가 `__grafts_`/`__look_` 텍스처를 지우면
+  `BAKED_TILE_TEXTURES_REMOVED_EVENT` 로 `EditScene` 이 같은 틱에 원본 없는 표시 객체를 치우고 다시 그린다. 이식 소스 싣기 요청은
+  타일셋이 아니라 소스 키(`unloadedGraftSourcesForMap`) 단위로 기억해, 두 번째로 찍은 기물의 소스도 싣는다.
+- 계약: `test/structureObjectEdit.test.ts`.
+
 ## 태양과 그림자 (2026-10-04)
 
 지형 막대 태양 아이콘 → 맵 설정. 선택적 `map.sunlight`는 기본 off다.
@@ -35,7 +68,7 @@ NPC/길찾기 비용은 여전히 맵 내용에 따라 늘어난다. 성능 증�
 
 ## 「지형」 도구 — 절벽 높이 지형 (2026-09-26, UI 명칭 2026-10-11)
 
-머리줄 레이어 줄 **맨 왼쪽** 「지형」(`layer-relief`, [지형 | 바닥 | 상위 | 이벤트])가 `tool: "relief"` 로 바꿔 `map.relief` 를 칠한다.
+머리줄 레이어 줄 **맨 왼쪽** 「지형」(`layer-relief`, [지형 | 바닥 | 상위 | 기물 | 이벤트])가 `tool: "relief"` 로 바꿔 `map.relief` 를 칠한다.
 높이는 레이어가 아니라 붓이므로 `leftLayerSwitcher.ts` 의 `LayerSwitcherKey = Layer | "relief"` 와 `layerSwitcherKey(state)`(tool 이 relief 면 "relief")로
 활성 표시를 가른다. 바닥·상위를 누르면 relief/event 도구에서 칠하기로 돌아온다.
 

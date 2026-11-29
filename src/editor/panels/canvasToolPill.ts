@@ -18,7 +18,7 @@ import { editorState, EDITOR_ZOOM_LEVELS, type EditorState, type EditorZoom } fr
 import { runUndoWithFeedback } from "@/editor/hotkeys";
 import { getMapEditHistoryState, MAP_EDIT_HISTORY_EVENT, pendingHistoryLabels } from "@/editor/mapEditHistory";
 import { isLocationDrawMode } from "@/editor/locationDrawMode";
-import { layerUiLabel, toolLabel } from "@/editor/uiCopy";
+import { layerUiLabel, toolLabel, uiLabel } from "@/editor/uiCopy";
 import { selectTileTool, selectWfcTool, isTileToolbarItemActive } from "@/editor/panels/tileToolbarActions";
 import { installDelayedTooltips } from "@/editor/delayedTooltipRollout";
 import { runWhenPointerReleased } from "@/editor/pointerStrokeGate";
@@ -288,7 +288,9 @@ export function formatCanvasCoordinate(position: string): string {
   return match ? `x ${match[1]} · y ${match[2]} · ` : "";
 }
 
-export function canvasStatusLayerText(layer: EditorState["layer"]): string {
+export function canvasStatusLayerText(layer: EditorState["layer"], upperEditUnit?: EditorState["upperEditUnit"]): string {
+  // 「기물」은 레이어가 아니라 upper 층의 기물 단위 보기다 — 「기물 레이어」라 쓰지 않는다.
+  if (layer === "upper" && upperEditUnit === "object") return `${uiLabel("layerObjects")} 단위 편집`;
   return `${layerUiLabel(layer)} 레이어`;
 }
 
@@ -300,7 +302,7 @@ export function mountCanvasStatus(host: HTMLElement, positionNode: HTMLElement):
   let lastLayer: string | null = null;
   const paint = (): void => {
     const nextCoordinate = formatCanvasCoordinate(positionNode.textContent ?? "");
-    const nextLayer = canvasStatusLayerText(editorState.get().layer);
+    const nextLayer = canvasStatusLayerText(editorState.get().layer, editorState.get().upperEditUnit);
     if (nextCoordinate !== lastCoordinate) { coordinate.textContent = nextCoordinate; lastCoordinate = nextCoordinate; }
     if (nextLayer !== lastLayer) { layer.textContent = nextLayer; lastLayer = nextLayer; }
   };

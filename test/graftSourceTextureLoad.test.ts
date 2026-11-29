@@ -1,7 +1,7 @@
 // 편집·플레이 씬은 맵이 쓰지 않는 이식 소스 칩셋을 싣지 않고(bundled.ts unusedGraftSourceTextureKeys),
 // 이식 칸이 맵에 생기면 그 이식이 가리키는 소스만 선택적으로 싣는지 본다.
 import { describe, expect, it, vi } from "vitest";
-import { BUNDLED_EASYRPG_CHIPSET_ASSETS, BUNDLED_REFERENCE_CHIPSET_ASSETS, loadBundledAssets, mapNeedsUnloadedGraftSources } from "@/assets/bundled";
+import { BUNDLED_EASYRPG_CHIPSET_ASSETS, BUNDLED_REFERENCE_CHIPSET_ASSETS, loadBundledAssets, mapNeedsUnloadedGraftSources, unloadedGraftSourcesForMap } from "@/assets/bundled";
 import { mapSceneUrls } from "@/player/scenePreload";
 import { activeTileGrafts } from "@/assets/tileGrafts";
 import { chipsetLoadTextureKey } from "@/assets/chipsetTransparency";
@@ -43,6 +43,9 @@ describe("이식 소스 칩셋 지연 싣기", () => {
     const graftedTileset = withGraft.tilesets[graftedMap.tilesetId]!;
     expect(mapNeedsUnloadedGraftSources(graftedMap, graftedTileset, () => false)).toBe(true);
     expect(mapNeedsUnloadedGraftSources(graftedMap, graftedTileset, (key) => key === usedGraft.sourceChipset)).toBe(false);
+    // 편집 씬은 소스 키 단위로 싣기를 부탁한다 — 같은 타일셋에서 나중에 새 소스가 필요해져도 다시 부탁할 수 있게.
+    expect(unloadedGraftSourcesForMap(graftedMap, graftedTileset, () => false)).toContain(usedGraft.sourceChipset);
+    expect(unloadedGraftSourcesForMap(graftedMap, graftedTileset, (key) => key === usedGraft.sourceChipset)).not.toContain(usedGraft.sourceChipset);
     // scenePreload(mapSceneUrls) 도 쓰지 않는 버들항 기물 1,700+ PNG 를 프리로드 목록에 넣지 않아야 한다.
     const preloadUrls = [...mapSceneUrls(withGraft, withGraft.startMapId)];
     const objUrls = preloadUrls.filter((u) => u.includes("beodeul-objects/"));
