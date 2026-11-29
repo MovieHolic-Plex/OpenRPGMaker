@@ -782,11 +782,12 @@ function speakerFaceIdentity(face: Pick<Extract<Command, { kind: "changeFace" }>
 export function placeSpeakerFace(commands: readonly Command[], speaker: string, face: Extract<Command, { kind: "changeFace" }>, start: string | undefined = ""): Command[] {
   const out: Command[] = [];
   let current: string | undefined = start;
+  const targetSpeaker = speaker.trim();
   const targetKey = speakerFaceIdentity(face);
   const { appearanceId: _omitAppearance, ...clearBase } = face;
   for (const command of commands) {
     if (command.kind === "text") {
-      const want = speaker && command.speaker === speaker ? targetKey : "";
+      const want = targetSpeaker && command.speaker?.trim() === targetSpeaker ? targetKey : "";
       if (want !== current) {
         out.push(want ? { ...face } : { ...clearBase, resourceId: "" });
         current = want;
@@ -813,13 +814,14 @@ export function placeSpeakerFace(commands: readonly Command[], speaker: string, 
  */
 export function relocateLeadingFace(commands: readonly Command[], speaker: string): Command[] | undefined {
   const first = commands[0];
-  if (!speaker || first?.kind !== "changeFace" || (!first.resourceId && !first.appearanceId)) return undefined;
+  const targetSpeaker = speaker.trim();
+  if (!targetSpeaker || first?.kind !== "changeFace" || (!first.resourceId && !first.appearanceId)) return undefined;
   const rest = commands.slice(1);
   if (containsCommandKind(rest, "changeFace")) return undefined;
-  const speaks = (list: readonly Command[]): boolean => list.some((c) => (c.kind === "text" && c.speaker === speaker)
+  const speaks = (list: readonly Command[]): boolean => list.some((c) => (c.kind === "text" && c.speaker?.trim() === targetSpeaker)
     || (c.kind === "choices" && (c.options.some((o) => speaks(o.branch)) || speaks(c.cancelBranch ?? []))));
   if (!speaks(rest)) return undefined;
-  const placed = placeSpeakerFace(rest, speaker, first);
+  const placed = placeSpeakerFace(rest, targetSpeaker, first);
   return JSON.stringify(placed) === JSON.stringify(commands) ? undefined : placed;
 }
 

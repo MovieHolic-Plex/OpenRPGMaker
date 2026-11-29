@@ -107,8 +107,8 @@ function nextTextSpeaker(list: readonly Command[], startIndex: number): string |
     const command = list[i]!;
     if (command.kind === 'changeFace') return undefined;
     if (command.kind === 'text') return command.speaker?.trim() || undefined;
-    // 분기(choices·conditional 등)를 넘어가면 갈래 안의 다른 화자 대사를 건너뛸 수 있으므로 화자 미상으로 중단한다.
-    if (nestedCommandLists(command).length > 0) return null;
+    // 분기(choices·conditional 등)나 무조건 점프(gotoLabel)를 넘어가면 실행 흐름이 달라지므로 화자 미상으로 중단한다.
+    if (command.kind === 'gotoLabel' || nestedCommandLists(command).length > 0) return null;
   }
   return undefined;
 }
