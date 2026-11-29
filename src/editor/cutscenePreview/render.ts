@@ -24,7 +24,7 @@ function blend(dst: Uint8ClampedArray, i: number, r: number, g: number, b: numbe
   dst[i + 3] = 255;
 }
 
-/** 그림 한 장을 (x,y) 왼쪽 위를 기준으로 배율·회전해 얹는다(런타임 CSS 와 같은 기준). */
+/** 그림 한 장을 (x,y) 왼쪽 위 기준 배율 + 그림 중심 기준 회전으로 얹는다(런타임 DOM 과 같은 기준). */
 export function drawPicture(frame: RgbaImage, snapshot: PictureSnapshot, source: RgbaImage | null): void {
   const s = snapshot.scale / 100;
   const sw = Math.max(1, Math.round((source?.width ?? 48) * s));
@@ -33,15 +33,18 @@ export function drawPicture(frame: RgbaImage, snapshot: PictureSnapshot, source:
   const theta = (snapshot.rotation * Math.PI) / 180;
   const cos = Math.cos(theta), sin = Math.sin(theta);
   const opacity = snapshot.opacity / 255;
-  const corners = [[0, 0], [sw, 0], [0, sh], [sw, sh]].map(([u, v]) => [snapshot.x + u! * cos - v! * sin, snapshot.y + u! * sin + v! * cos] as const);
+  const cx = snapshot.x + sw / 2, cy = snapshot.y + sh / 2;
+  const corners = [[-sw / 2, -sh / 2], [sw / 2, -sh / 2], [-sw / 2, sh / 2], [sw / 2, sh / 2]].map(
+    ([u, v]) => [cx + u! * cos - v! * sin, cy + u! * sin + v! * cos] as const
+  );
   const x0 = Math.max(0, Math.floor(Math.min(...corners.map((c) => c[0]))));
   const x1 = Math.min(frame.width - 1, Math.ceil(Math.max(...corners.map((c) => c[0]))));
   const y0 = Math.max(0, Math.floor(Math.min(...corners.map((c) => c[1]))));
   const y1 = Math.min(frame.height - 1, Math.ceil(Math.max(...corners.map((c) => c[1]))));
   for (let y = y0; y <= y1; y += 1) {
     for (let x = x0; x <= x1; x += 1) {
-      const dx = x + 0.5 - snapshot.x, dy = y + 0.5 - snapshot.y;
-      const u = Math.floor(dx * cos + dy * sin), v = Math.floor(-dx * sin + dy * cos);
+      const dx = x + 0.5 - cx, dy = y + 0.5 - cy;
+      const u = Math.floor(dx * cos + dy * sin + sw / 2), v = Math.floor(-dx * sin + dy * cos + sh / 2);
       if (u < 0 || v < 0 || u >= sw || v >= sh) continue;
       const si = (v * sw + u) * 4;
       blend(frame.data, (y * frame.width + x) * 4, scaled.data[si]!, scaled.data[si + 1]!, scaled.data[si + 2]!, (scaled.data[si + 3]! / 255) * opacity);

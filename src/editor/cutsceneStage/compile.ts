@@ -28,15 +28,15 @@ export interface PlaceSpec {
 export type StageStep =
   | { readonly do: "show"; readonly actor: string; readonly to?: PlaceSpec; readonly pose?: string }
   | { readonly do: "hide"; readonly actor: string }
-  | { readonly do: "move"; readonly actor: string; readonly to: PlaceSpec; readonly ms?: number; readonly ease?: "linear" | "in" | "out" | "inout"; readonly anim?: "walk" | "bob" }
-  | { readonly do: "enter"; readonly actor: string; readonly from: Side; readonly to: PlaceSpec; readonly ms?: number; readonly ease?: "linear" | "in" | "out" | "inout"; readonly anim?: "walk" | "bob" }
-  | { readonly do: "exit"; readonly actor: string; readonly to: Side; readonly ms?: number; readonly ease?: "linear" | "in" | "out" | "inout"; readonly anim?: "walk" | "bob" }
+  | { readonly do: "move"; readonly actor: string; readonly to: PlaceSpec; readonly ms?: number; readonly ease?: "linear" | "in" | "out" | "inout"; readonly anim?: "walk" | "bob" | "none" }
+  | { readonly do: "enter"; readonly actor: string; readonly from: Side; readonly to: PlaceSpec; readonly ms?: number; readonly ease?: "linear" | "in" | "out" | "inout"; readonly anim?: "walk" | "bob" | "none" }
+  | { readonly do: "exit"; readonly actor: string; readonly to: Side; readonly ms?: number; readonly ease?: "linear" | "in" | "out" | "inout"; readonly anim?: "walk" | "bob" | "none" }
   | { readonly do: "pose"; readonly actor: string; readonly pose: string }
   | { readonly do: "fling"; readonly actor: string; readonly dir?: Side; readonly ms?: number; readonly spin?: number }
   | { readonly do: "say"; readonly speaker?: string; readonly text: string; readonly context?: string; readonly autoAdvance?: boolean; readonly position?: "auto" | "top" | "center" | "bottom" }
   | { readonly do: "wait"; readonly ms: number }
   | { readonly do: "flash"; readonly ms?: number; readonly color?: "white" | "red" | "green" | "blue" | "yellow" | "purple" | "black" }
-  | { readonly do: "shake"; readonly ms?: number; readonly intensity?: number }
+  | { readonly do: "shake"; readonly ms?: number; readonly intensity?: number; readonly axis?: "both" | "horizontal" | "vertical" }
   /** 대형 유닛이 맵의 것을 부순다 — 화면 흔들림+먼지/폭발+효과음+그 칸의 장식 제거(또는 타일 교체). 맵 칸 좌표(show_map_region 의 칸). */
   | { readonly do: "smash"; readonly tile: { readonly x: number; readonly y: number }; readonly w?: number; readonly h?: number; readonly layer?: "lower" | "upper"; readonly tileId?: number; readonly effect?: "dust" | "explosion" | "smoke" | "fire"; readonly intensity?: number; readonly ms?: number; readonly resourceId?: string }
   | { readonly do: "se" | "bgm"; readonly resourceId: string }
@@ -120,6 +120,15 @@ interface TimedEvent { readonly t: number; readonly order: number; readonly beat
 
 const WALK_STEP_MS = 230;
 const WALK_CYCLE = [1, 0, 1, 2] as const;
+const IMPACT_HITSTOP_MS = 60;
+const FLING_ARC_SEGMENTS = 5;
+const VEHICLE_ACTOR_NAME = /트럭|자동차|승용차|버스|택시|열차|기차|전차|오토바이|자전거|마차|수레|차량|구급차|소방차|경찰차|\b(truck|car|bus|van|taxi|train|tram|vehicle|bike|moto|cart|carriage|ambulance|firetruck|police)\b/iu;
+const NATIVE_EASING: Record<NonNullable<Extract<StageStep, { do: "move" }>["ease"]>, "easeIn" | "easeOut" | "easeInOut" | undefined> = {
+  linear: undefined,
+  in: "easeIn",
+  out: "easeOut",
+  inout: "easeInOut",
+};
 const EASE: Record<NonNullable<Extract<StageStep, { do: "move" }>["ease"]>, (t: number) => number> = {
   linear: (t) => t,
   in: (t) => t * t,
@@ -127,6 +136,16 @@ const EASE: Record<NonNullable<Extract<StageStep, { do: "move" }>["ease"]>, (t: 
   inout: (t) => (t < 0.5 ? 2 * t * t : 1 - 2 * (1 - t) * (1 - t)),
 };
 const round = (n: number): number => Math.round(n);
+
+function shouldAutoBob(a: ActorState, travel: number, ms: number, anim: "walk" | "bob" | "none" | undefined): boolean {
+  if (anim === "bob") return true;
+  if (anim === "none" || anim === "walk") return false;
+  // 바퀴 탈것·가로로 긴 물체·빠른 돌진(>=160px/s)은 발걸음 출렁임 없이 매끄럽게 미끄러진다.
+  if (a.spec.width > a.spec.height * 1.25) return false;
+  if (VEHICLE_ACTOR_NAME.test(a.spec.name)) return false;
+  if (ms > 0 && travel / ms >= 0.16) return false;
+  return travel >= 24 && ms >= 400;
+}
 
 export function compileStage(input: StageInput): StageResult {
   const { viewport: { width: W, height: H } } = input;
@@ -192,8 +211,13 @@ export function compileStage(input: StageInput): StageResult {
   const showBeats = (a: ActorState): Record<string, unknown>[] => {
     if (a.spec.ghost || a.spec.mapTarget !== undefined) return [];
     const p = topLeft(a);
+    // 이미 화면에 떠 있는 그림은 erase→show 대신 move(durationMs:0, resourceId)로 제자리 교체해 DOM 깜빡임과 show 중복 경고를 모두 피한다.
+    if (a.shown) {
+      return [
+        { kind: "picture", action: "move", pictureId: a.pictureId, resourceId: resourceOf(a), x: p.x, y: p.y, durationMs: 0, ...(a.spec.scale && a.spec.scale !== 100 ? { scale: a.spec.scale } : {}) },
+      ];
+    }
     return [
-      ...(a.shown ? [{ kind: "picture", action: "erase", pictureId: a.pictureId }] : []),
       { kind: "picture", action: "show", pictureId: a.pictureId, resourceId: resourceOf(a), x: p.x, y: p.y, ...(a.spec.scale && a.spec.scale !== 100 ? { scale: a.spec.scale } : {}) },
     ];
   };
@@ -201,28 +225,56 @@ export function compileStage(input: StageInput): StageResult {
   const directionOf = (dx: number, dy: number): "up" | "down" | "left" | "right" => (Math.abs(dx) >= Math.abs(dy) ? (dx < 0 ? "left" : "right") : dy < 0 ? "up" : "down");
 
   /** 한 걸음 시퀀스 → 시각 표. 시작 시각 t0. */
-  const moveEvents = (a: ActorState, to: { x: number; y: number }, ms: number, ease: keyof typeof EASE, anim: "walk" | "bob" | undefined, t0: number, order: { n: number }): TimedEvent[] => {
+  const moveEvents = (a: ActorState, to: { x: number; y: number }, ms: number, ease: keyof typeof EASE, anim: "walk" | "bob" | "none" | undefined, t0: number, order: { n: number }): TimedEvent[] => {
     const events: TimedEvent[] = [];
     const walkFrames = a.spec.walk ? a.spec.walk?.[directionOf(to.x - a.x, to.y - a.y)] : undefined;
-    // bob: 걷기 프레임이 없는 그림(생성 소품·몬스터)도 발걸음 박자로 위아래가 출렁이며 나아간다.
-    // anim 을 안 주면 걷기 프레임 없는 배우도 24px 이상 움직일 땐 발걸음 출렁임을 준다 — 같은 자세로 미끄러지는 인물·기계가 어색하다는 판정이 반복됐다.
     const travel = Math.hypot(to.x - a.x, to.y - a.y);
-    const bob = !walkFrames && (anim === "bob" || (anim === undefined && travel >= 24 && ms >= 400));
-    const segments = walkFrames || bob ? Math.max(1, round(ms / WALK_STEP_MS)) : ease === "linear" ? 1 : 6;
+    const bob = !walkFrames && shouldAutoBob(a, travel, ms, anim);
+    if (!walkFrames && !bob) {
+      // 발걸음·출렁임이 없는 이동(탈것 주행 등)은 단일 Move Picture + 네이티브 이징으로 60fps 매끄럽게 보간한다.
+      const dest = topLeft(a, to.x, to.y);
+      const nativeEasing = NATIVE_EASING[ease];
+      events.push({
+        t: t0,
+        order: order.n++,
+        beat: {
+          kind: "picture",
+          action: "move",
+          pictureId: a.pictureId,
+          x: dest.x,
+          y: dest.y,
+          durationMs: round(ms),
+          ...(nativeEasing ? { easing: nativeEasing } : {}),
+          ...(a.spec.scale && a.spec.scale !== 100 ? { scale: a.spec.scale } : {}),
+        },
+      });
+      a.x = to.x; a.y = to.y;
+      return events;
+    }
+    const segments = Math.max(1, round(ms / WALK_STEP_MS));
     const from = { x: a.x, y: a.y };
     for (let i = 1; i <= segments; i += 1) {
       const t = t0 + ((i - 1) * ms) / segments;
       const k = EASE[ease](i / segments);
       const px = from.x + (to.x - from.x) * k, py = from.y + (to.y - from.y) * k;
-      if (walkFrames) {
-        const frame = walkFrames[WALK_CYCLE[(a.walkPhase + i - 1) % WALK_CYCLE.length]!];
-        const cur = topLeft(a, from.x + (to.x - from.x) * EASE[ease]((i - 1) / segments), from.y + (to.y - from.y) * EASE[ease]((i - 1) / segments));
-        events.push({ t, order: order.n++, beat: { kind: "picture", action: "erase", pictureId: a.pictureId } });
-        events.push({ t, order: order.n++, beat: { kind: "picture", action: "show", pictureId: a.pictureId, resourceId: frame, x: cur.x, y: cur.y, ...(a.spec.scale && a.spec.scale !== 100 ? { scale: a.spec.scale } : {}) } });
-      }
+      const frame = walkFrames ? walkFrames[WALK_CYCLE[(a.walkPhase + i - 1) % WALK_CYCLE.length]!] : undefined;
       const dest = topLeft(a, px, py);
-      const lift = bob && i % 2 === 1 ? Math.max(2, round(a.spec.height * 0.04)) : 0;
-      events.push({ t, order: order.n++, beat: { kind: "picture", action: "move", pictureId: a.pictureId, x: dest.x, y: dest.y - lift, durationMs: round(ms / segments), ...(a.spec.scale && a.spec.scale !== 100 ? { scale: a.spec.scale } : {}) } });
+      // 출렁임(bob) 마지막 구간은 항상 땅(lift=0)에 내려앉아 공중에 뜬 채 끝나지 않게 한다.
+      const lift = bob && i < segments && i % 2 === 1 ? Math.max(2, round(a.spec.height * 0.04)) : 0;
+      events.push({
+        t,
+        order: order.n++,
+        beat: {
+          kind: "picture",
+          action: "move",
+          pictureId: a.pictureId,
+          ...(frame ? { resourceId: frame } : {}),
+          x: dest.x,
+          y: dest.y - lift,
+          durationMs: round(ms / segments),
+          ...(a.spec.scale && a.spec.scale !== 100 ? { scale: a.spec.scale } : {}),
+        },
+      });
     }
     if (walkFrames) {
       a.walkPhase += segments;
@@ -311,10 +363,17 @@ export function compileStage(input: StageInput): StageResult {
     clock += duration;
   };
 
+  const lastImpactDir = new Map<string, Side>();
   for (const group of groups) {
     const events: TimedEvent[] = [];
     const order = { n: 0 };
     let duration = 0;
+    // 충격 순간(flash/shake 와 fling 이 한 묶음일 때) 60ms 짧은 히트스톱으로 접촉 프레임을 각인한 뒤
+    // 인물 탄도 날아감과 탈것 통과를 동시에 시작한다.
+    const impactDelay = group.some((g) => g.step.do === "fling")
+      && group.some((g) => g.step.do === "flash" || g.step.do === "shake")
+      ? IMPACT_HITSTOP_MS
+      : 0;
     for (const { index, step } of group) {
       const end = (ms: number): void => { duration = Math.max(duration, ms); };
       switch (step.do) {
@@ -364,7 +423,13 @@ export function compileStage(input: StageInput): StageResult {
           }
           if (!a.shown) throw new StageError(`배우 '${a.spec.name}' 가 아직 화면에 없습니다 — 먼저 show/enter 하세요.`, index);
           const ms = Math.max(0, step.ms ?? 500);
-          events.push(...moveEvents(a, place(a, step.to, index), ms, step.ease ?? "linear", step.anim, 0, order));
+          const fromX = a.x, fromY = a.y;
+          const target = place(a, step.to, index);
+          if (step.to.touch !== undefined) {
+            const dx = target.x - fromX, dy = target.y - fromY;
+            lastImpactDir.set(step.to.touch, Math.abs(dx) >= Math.abs(dy) ? (dx < 0 ? "left" : "right") : dy < 0 ? "top" : "bottom");
+          }
+          events.push(...moveEvents(a, target, ms, step.ease ?? "linear", step.anim, 0, order));
           end(ms);
           break;
         }
@@ -376,6 +441,10 @@ export function compileStage(input: StageInput): StageResult {
           a.x = step.from === "left" || step.from === "right" ? start.x : target.x;
           a.y = step.from === "left" || step.from === "right" ? target.y : start.y;
           if (step.from === "top" || step.from === "bottom") a.x = target.x;
+          if (step.to.touch !== undefined) {
+            const dx = target.x - a.x, dy = target.y - a.y;
+            lastImpactDir.set(step.to.touch, Math.abs(dx) >= Math.abs(dy) ? (dx < 0 ? "left" : "right") : dy < 0 ? "top" : "bottom");
+          }
           for (const beat of showBeats(a)) events.push({ t: 0, order: order.n++, beat });
           a.shown = true;
           const ms = Math.max(0, step.ms ?? 600);
@@ -386,24 +455,76 @@ export function compileStage(input: StageInput): StageResult {
         case "exit": {
           const a = actorOf(step.actor, index);
           const ms = Math.max(0, step.ms ?? 600);
-          events.push(...moveEvents(a, place(a, { offscreen: step.to }, index), ms, step.ease ?? "linear", step.anim, 0, order));
-          events.push({ t: ms, order: order.n++, beat: { kind: "picture", action: "erase", pictureId: a.pictureId } });
+          events.push(...moveEvents(a, place(a, { offscreen: step.to }, index), ms, step.ease ?? "linear", step.anim, impactDelay, order));
+          events.push({ t: impactDelay + ms, order: order.n++, beat: { kind: "picture", action: "erase", pictureId: a.pictureId } });
           a.shown = false;
-          end(ms);
+          end(impactDelay + ms);
           break;
         }
         case "fling": {
           const a = actorOf(step.actor, index);
-          const ms = Math.max(0, step.ms ?? 800);
-          const dir = step.dir ?? (a.spec.facing === "left" ? "left" : "right");
+          const ms = Math.max(120, step.ms ?? 560);
+          const dir = step.dir ?? lastImpactDir.get(a.spec.name) ?? (a.spec.facing === "left" ? "left" : "right");
+          if (a.spec.ghost || a.spec.mapTarget !== undefined) {
+            if (a.spec.mapTarget !== undefined) {
+              events.push({ t: impactDelay, order: order.n++, beat: { kind: "look", target: a.spec.mapTarget, pose: "fallen", angle: dir === "left" ? -90 : 90 } });
+            }
+            a.shown = false;
+            end(impactDelay + ms);
+            break;
+          }
           const p = topLeft(a);
-          const far = dir === "left" ? { x: p.x - W * 0.35, y: -a.spec.height * 2 } : dir === "right" ? { x: p.x + W * 0.35, y: -a.spec.height * 2 } : dir === "top" ? { x: p.x, y: -a.spec.height * 3 } : { x: p.x, y: H + a.spec.height };
-          events.push({ t: 0, order: order.n++, beat: { kind: "picture", action: "move", pictureId: a.pictureId, x: round(far.x), y: round(far.y), scale: 200, rotation: step.spin ?? 720, opacity: 0, durationMs: ms } });
+          const baseScale = a.spec.scale ?? 100;
+          const spinTotal = step.spin ?? (dir === "left" ? -540 : dir === "right" ? 540 : 360);
+          const targetX = dir === "left"
+            ? Math.min(p.x - W * 0.48, -a.spec.width - 20)
+            : dir === "right"
+              ? Math.max(p.x + W * 0.48, W + 20)
+              : p.x;
+          const arcPeak = Math.max(36, Math.min(72, round(a.spec.height * 1.6)));
+          // 직선 유령 페이드 대신 포물선 탄도 + 중심 회전 + 불투명 유지로 튕겨 나간다.
+          for (let i = 1; i <= FLING_ARC_SEGMENTS; i += 1) {
+            const u = i / FLING_ARC_SEGMENTS;
+            const segT = impactDelay + ((i - 1) * ms) / FLING_ARC_SEGMENTS;
+            const segMs = round(ms / FLING_ARC_SEGMENTS);
+            const horiz = 1 - Math.pow(1 - u, 1.35);
+            const x = round(p.x + (targetX - p.x) * horiz);
+            let y: number;
+            if (dir === "top") {
+              y = round(p.y - (p.y + a.spec.height + 24) * horiz);
+            } else if (dir === "bottom") {
+              y = round(p.y + (H + a.spec.height + 20 - p.y) * u * u);
+            } else {
+              // u=0.38 에서 정점(arcPeak 위)을 찍고 중력으로 살짝 꺾이며 화면 밖으로 날아간다.
+              const apex = 0.38;
+              const lift = arcPeak * (1 - Math.pow((u - apex) / apex, 2) * 0.45);
+              y = round(p.y - lift);
+            }
+            // 정점 부근에서만 10% 안팎 살짝 커져 도트가 뭉개지지 않는다(기존 200% 확대 제거).
+            const popScale = round(baseScale * (1 + 0.1 * Math.sin(u * Math.PI)));
+            const opacity = i === FLING_ARC_SEGMENTS ? 0 : 255;
+            events.push({
+              t: segT,
+              order: order.n++,
+              beat: {
+                kind: "picture",
+                action: "move",
+                pictureId: a.pictureId,
+                x,
+                y,
+                scale: popScale,
+                rotation: round(spinTotal * u),
+                opacity,
+                durationMs: segMs,
+              },
+            });
+          }
+          events.push({ t: impactDelay + ms, order: order.n++, beat: { kind: "picture", action: "erase", pictureId: a.pictureId } });
           a.shown = false;
-          end(ms);
+          end(impactDelay + ms);
           break;
         }
-        case "flash": events.push({ t: 0, order: order.n++, beat: { kind: "flash", color: step.color ?? "white", durationMs: step.ms ?? 600 } }); break;
+        case "flash": events.push({ t: 0, order: order.n++, beat: { kind: "flash", color: step.color ?? "white", durationMs: step.ms ?? 280, wait: false } }); break;
         case "dewhite": {
           const ms = step.ms ?? 1200;
           const scale = Math.max(W, H) * 50;
@@ -456,14 +577,14 @@ export function compileStage(input: StageInput): StageResult {
         case "smash": {
           const ms = step.ms ?? 900;
           const w = Math.max(1, Math.trunc(step.w ?? 1)), h = Math.max(1, Math.trunc(step.h ?? 1));
-          events.push({ t: 0, order: order.n++, beat: { kind: "shake", intensity: step.intensity ?? 7, durationMs: ms } });
+          events.push({ t: 0, order: order.n++, beat: { kind: "shake", intensity: step.intensity ?? 7, durationMs: ms, wait: false } });
           events.push({ t: 0, order: order.n++, beat: { kind: "particles", preset: step.effect ?? "dust", x: step.tile.x + Math.floor(w / 2), y: step.tile.y + Math.floor(h / 2), durationMs: Math.max(800, ms) } });
           if (step.resourceId) events.push({ t: 0, order: order.n++, beat: { kind: "music", action: "se", resourceId: step.resourceId } });
           if (input.mapId) events.push({ t: 0, order: order.n++, beat: { kind: "changeTile", mapId: input.mapId, x: step.tile.x, y: step.tile.y, w, h, layer: step.layer ?? "upper", tile: step.tileId ?? 0 } });
           end(ms);
           break;
         }
-        case "shake": events.push({ t: 0, order: order.n++, beat: { kind: "shake", intensity: step.intensity ?? 9, durationMs: step.ms ?? 900 } }); break;
+        case "shake": events.push({ t: 0, order: order.n++, beat: { kind: "shake", intensity: step.intensity ?? 9, durationMs: step.ms ?? 480, ...(step.axis ? { axis: step.axis } : {}), wait: false } }); break;
         case "se": events.push({ t: 0, order: order.n++, beat: { kind: "music", action: "se", resourceId: step.resourceId } }); break;
         case "bgm": events.push({ t: 0, order: order.n++, beat: { kind: "music", action: "bgm", resourceId: step.resourceId } }); break;
         case "whiteout": {

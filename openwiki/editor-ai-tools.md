@@ -965,7 +965,13 @@ paint_tiles·stamp_layer_block 으로 직접 깔라고, 정말 바꾸려면 tile
 - **소재 규칙**: 몬스터·동물은 게임에 이미 있는 도트, 사람은 Actor1, 공격 이펙트는 `animate`(게임 전투 애니메이션), 효과음·BGM 은 목록에서. 생성(`generate_cutscene_art`, `style:game|illustration`)은 게임에 없는 것(트럭·거리 배경·회상 일러스트)에만.
 - **`script_cutscene` 방어**: 생성 그림·캐릭터 조각·몬스터 도트를 `picture move` 로 손수 움직이면 거부하고 staged 로 안내(`rejectHandMovedActorPictures`, 내부 호출은 `_composedByStageTool`). 암전(fade out)으로 끝나 화면이 검게 남는 컷신도 거부. 새 beat `animation`(게임 전투 애니메이션 재생).
 - **대화창 위치(주인공을 가리는 문제)**: 대사 명령 `text.position`(`auto`·`top`·`center`·`bottom`, 비우면 «문장 표시 설정» displayTextSettings). 이벤트 편집기 대사 편집기에 «대화창 위치» 칸, 컷신 `say` beat·staged `say` 단계·AI 스키마에 같은 필드. `auto` = 화면 속 주인공을 가리지 않는 쪽. 런타임 가림 회피(`effectivePosition`)는 이제 **카메라를 거친 화면 속 높이**(`playerScreenY`)로 판정한다 — 타일 위치로 재던 때는 카메라가 맵 가장자리에 걸리면 어긋났다. staged 의 `say` 는 기본 auto 로 지금 화면의 배우와 덜 겹치는 위/아래를 고른다.
-- 미검증: vitest·게이트(이 세션 규칙상 미실행). 소리는 요청·로드 로그까지만 확인.
+- **충돌 연출 자연화 (2026-11-29)**:
+  - `Move Picture(wait:false)` 뒤 `wait`/`flashScreen`/`shakeScreen`/`text` 진입 시 `scene.syncRuntimeState()` 를 먼저 호출해 비대기 픽처 트윈이 한 박자 늦게 시작하던 지연 제거(`src/player/playSceneInterpreter.ts`).
+  - `Flash Screen`/`Shake Screen` 에 `wait:false` 지원(`commandCatalog.ts`, `playSceneInterpreter.ts`, `src/editor/cutscene/index.ts`, `compile.ts`) — 충돌 순간 플래시(800ms) + 흔들림(900ms)이 순차 블로킹해 트럭과 인물이 1.7초 멈춰 서 있던 현상 제거. 비대기 플래시는 요청 시간(최소 120ms) 그대로 번쩍이고 걷힌다(`playSceneMapCommands.ts`).
+  - `shakePictureLayers`(`src/player/playSceneScreenEffects.ts`)로 `.picture-layer` DOM 도 카메라와 함께 감쇠 흔들림을 적용해 배경 그림 컷신에서 0px 였던 흔들림 복구.
+  - `.picture-layer-image` 중심 회전(`transform-origin: center`, `runtimeDom.ts`·`pictures.css`·`cutscenePreview/render.ts`) — 배율은 왼쪽 위 규약을 유지하면서 회전만 그림 중심으로 돌려 꼭짓점 빙글빙글 왜곡 제거.
+  - `compile.ts` · `impactCutsceneTools.ts`: 탈것·가로형·빠른 이동(≥160px/s)의 자동 발걸음 출렁임(`bob`) 비활성화 및 단일 네이티브 이징 이동(`anim:"none"` 추가), 걷기/포즈 교체를 `erase→show` 대신 제자리 `Move Picture(resourceId)` 로 교체해 DOM 깜빡임 제거, 충돌 묶음에 60ms 짧은 히트스톱 + 5구간 포물선 탄도 `fling`(충돌 방향 자동 추론·물리 회전 부호·불투명 유지·원본 배율 유지).
+- 미검증: vitest·게이트(이 세션 규칙상 미실행). typecheck:app 및 실제 브라우저 Test Play 캡처로 확인.
 
 ## 충격 연출 (2026-09-22)
 

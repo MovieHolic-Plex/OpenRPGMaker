@@ -27,6 +27,7 @@
     image-rendering: pixelated;
     max-width: none;
     pointer-events: none;
+    transform-origin: center;
     user-select: none;
   }
 
