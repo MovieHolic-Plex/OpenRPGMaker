@@ -88,8 +88,8 @@ function sideLinkSpot(project: Project, map: GameMap, side: "w" | "e" | "n", tak
   return undefined;
 }
 
-function pickIndoor(text: string): IndoorRoom {
-  return INDOOR_RULES.find(([re]) => re.test(text))?.[1] ?? DEFAULT_INDOOR;
+function matchIndoor(text: string): IndoorRoom | undefined {
+  return INDOOR_RULES.find(([re]) => re.test(text))?.[1];
 }
 
 function pickOutdoor(text: string): OutdoorKind {
@@ -151,6 +151,7 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
   }
 
   const zones = zonesOf(spec);
+  const explicitZones = Boolean(spec.zones?.length);
   if (zones.length > 4) {
     warnings.push(`방 ${zones.length}개 중 최대 4개까지만 지었다 — 나머지(${zones.slice(4).map((z) => z.purpose ?? z.kind).join("·")})는 따로 make_place 로`);
   }
@@ -159,8 +160,9 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
   const usedSpots = new Map<string, Set<string>>();
 
   const buildOne = (zone: ZoneSpec, index: number, targetMapId: string | undefined, mapName: string): boolean => {
-    const text = index === 0 ? `${spec.name} ${spec.theme ?? ""} ${zone.kind} ${zone.purpose ?? ""}` : `${zone.kind} ${zone.purpose ?? ""}`;
-    const room = pickIndoor(text);
+    const zoneText = `${zone.kind} ${zone.purpose ?? ""}`;
+    const placeText = `${spec.name} ${spec.theme ?? ""}`;
+    const room = (explicitZones ? matchIndoor(zoneText) ?? (index === 0 ? matchIndoor(placeText) : undefined) : matchIndoor(placeText) ?? matchIndoor(zoneText)) ?? DEFAULT_INDOOR;
     const seed = 1 + ((seedBase + index * 104729) % 8999);
     const res = run.call("build_hand_interior_room", {
       tileset: "wizarding_world",
@@ -184,33 +186,69 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
     return { ok: false, mapIds: prevIds, summary: `마법 학교 「${spec.name}」을 짓지 못했다: ${warnings.join(" / ").slice(0, 260)}`, warnings, missingArt, calls: run.calls.slice(first) };
   }
 
-  const sides = ["w", "e", "n"] as const;
   for (const [i, zone] of targetZones.slice(1).entries()) {
     const label = zone.purpose?.trim() || zone.kind;
-    if (!buildOne(zone, i + 1, prevIds[i + 1], `${spec.name} · ${label}`)) continue;
-    const sub = builtRooms[builtRooms.length - 1]!;
-    const zoneId = zone.id ?? zone.purpose ?? zone.kind;
-    const conn = (spec.connections ?? []).find((c) => c.b === zoneId || c.a === zoneId);
-    const partnerKey = conn ? (conn.a === zoneId ? conn.b : conn.a) : undefined;
-    const host = (partnerKey ? builtRooms.slice(0, -1).find((r) => r.zoneKey === partnerKey) : undefined) ?? builtRooms[0]!;
+    buildOne(zone, i + 1, prevIds[i + 1], `${spec.name} · ${label}`);
+  }
+
+  const sides = ["w", "e", "n"] as const;
+  let linkRound = 0;
+  const pickSpotFor = (curProject: Project, map: GameMap, taken: Set<string>, preferEntrance: boolean): { x: number; y: number } | undefined => {
+    if (preferEntrance) {
+      const low = lowestPassable(curProject, map);
+      const lowFree = isPassable(curProject, map, low.x, low.y) && !taken.has(`${low.x},${low.y}`) && !(map.events ?? []).some((e) => e.x === low.x && e.y === low.y);
+      if (lowFree) return low;
+    }
+    const primary = sides[linkRound++ % sides.length]!;
+    const sideOrder = [primary, ...sides.filter((s) => s !== primary)];
+    return sideOrder.map((s) => sideLinkSpot(curProject, map, s, taken)).find(Boolean);
+  };
+
+  const linkRooms = (roomA: { zoneKey: string; mapId: string; label: string }, roomB: { zoneKey: string; mapId: string; label: string }, connLabel: string): void => {
+    if (roomA.mapId === roomB.mapId) return;
     const curProject = run.ctx.project;
-    const hostMap = curProject.maps[host.mapId];
-    const subMap = curProject.maps[sub.mapId];
-    if (!hostMap || !subMap) continue;
-    const alreadyLinked = (hostMap.events ?? []).some((e) => JSON.stringify(e.pages ?? []).includes(`"mapId":"${sub.mapId}"`));
-    if (alreadyLinked) continue;
-    const hostTaken = usedSpots.get(host.mapId)!;
-    const sideOrder = [sides[i % sides.length]!, ...sides.filter((s) => s !== sides[i % sides.length])];
-    const from = sideOrder.map((s) => sideLinkSpot(curProject, hostMap, s, hostTaken)).find(Boolean);
-    const to = lowestPassable(curProject, subMap);
-    if (!from) {
-      warnings.push(`「${label}」 연결 칸을 찾지 못해 잇지 못했다`);
+    const mapA = curProject.maps[roomA.mapId];
+    const mapB = curProject.maps[roomB.mapId];
+    if (!mapA || !mapB) {
+      warnings.push(`「${connLabel}」 연결 대상 맵을 찾지 못해 잇지 못했다`);
+      return;
+    }
+    const alreadyLinked = (mapA.events ?? []).some((e) => JSON.stringify(e.pages ?? []).includes(`"mapId":"${roomB.mapId}"`));
+    if (alreadyLinked) return;
+    const takenA = usedSpots.get(roomA.mapId)!;
+    const takenB = usedSpots.get(roomB.mapId)!;
+    const from = pickSpotFor(curProject, mapA, takenA, false);
+    const to = pickSpotFor(curProject, mapB, takenB, roomB.mapId !== builtRooms[0]!.mapId);
+    if (!from || !to) {
+      warnings.push(`「${connLabel}」 연결 칸을 찾지 못해 잇지 못했다`);
+      return;
+    }
+    takenA.add(`${from.x},${from.y}`);
+    takenB.add(`${to.x},${to.y}`);
+    const link = run.call("create_transfer_pair", { a: { mapId: roomA.mapId, x: from.x, y: from.y }, b: { mapId: roomB.mapId, x: to.x, y: to.y } });
+    if (!link.ok) warnings.push(`「${connLabel}」 잇기 실패: ${String(link.summary ?? "").slice(0, 160)}`);
+  };
+
+  const byKey = new Map(builtRooms.map((r) => [r.zoneKey, r] as const));
+  const declaredZones = new Set<string>();
+  const seenPairs = new Set<string>();
+  for (const conn of spec.connections ?? []) {
+    declaredZones.add(conn.a);
+    declaredZones.add(conn.b);
+    const pairKey = [conn.a, conn.b].sort().join("\0");
+    if (seenPairs.has(pairKey)) continue;
+    seenPairs.add(pairKey);
+    const roomA = byKey.get(conn.a);
+    const roomB = byKey.get(conn.b);
+    if (!roomA || !roomB) {
+      warnings.push(`연결 「${conn.a} ↔ ${conn.b}」 의 방이 지어지지 않아 잇지 못했다`);
       continue;
     }
-    hostTaken.add(`${from.x},${from.y}`);
-    usedSpots.get(sub.mapId)!.add(`${to.x},${to.y}`);
-    const link = run.call("create_transfer_pair", { a: { mapId: host.mapId, x: from.x, y: from.y }, b: { mapId: sub.mapId, x: to.x, y: to.y } });
-    if (!link.ok) warnings.push(`「${label}」 잇기 실패: ${String(link.summary ?? "").slice(0, 160)}`);
+    linkRooms(roomA, roomB, `${conn.a} ↔ ${conn.b}`);
+  }
+  for (const sub of builtRooms.slice(1)) {
+    if (declaredZones.has(sub.zoneKey)) continue;
+    linkRooms(builtRooms[0]!, sub, sub.zoneKey);
   }
 
   const after = run.ctx.project;
