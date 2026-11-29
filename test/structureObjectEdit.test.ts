@@ -129,6 +129,8 @@ describe("레이어 전환의 기물 칸 판정", () => {
   it("「타일 · 고급」(tile)과 지형 붓은 기물 단위를 끈다", () => {
     expect(isObjectEditMode({ layer: "upper", upperEditUnit: "tile", tool: "paint" })).toBe(false);
     expect(isObjectEditMode({ layer: "upper", upperEditUnit: "object", tool: "relief" })).toBe(false);
+    // 스포이트는 기물 모드에서도 칸을 집는다 — 고르기로 가로채지 않는다.
+    expect(isObjectEditMode({ layer: "upper", upperEditUnit: "object", tool: "eyedropper" })).toBe(false);
   });
 
   it("놓을 기물을 골라 두면 클릭은 놓기, 아니면 고르기다", () => {

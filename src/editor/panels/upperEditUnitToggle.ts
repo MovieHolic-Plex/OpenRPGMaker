@@ -26,7 +26,9 @@ export function makeUpperEditUnitToggle(): HTMLButtonElement {
     children: [el("span", { text: "타일 · 고급" })],
     on: {
       click: () => {
-        editorState.set({ upperEditUnit: editorState.get().upperEditUnit === "tile" ? "object" : "tile", selectedStructureId: null });
+        const toTile = editorState.get().upperEditUnit !== "tile";
+        // 칸 단위로 가면 기물 패널에서 무장해 둔 상호작용 소품 붓은 내려놓는다(타일 붓과 동시에 쥐지 않게).
+        editorState.set({ upperEditUnit: toTile ? "tile" : "object", selectedStructureId: null, ...(toTile ? { activeInteractivePropId: null } : {}) });
       },
     },
   }) as HTMLButtonElement;

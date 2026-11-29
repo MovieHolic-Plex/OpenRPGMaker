@@ -2086,6 +2086,8 @@ export class EditScene extends PhaserRuntime.Scene {
       return true;
     }
     if (!mod && key === "Escape") {
+      // 끄는 중이면 그 이동도 취소한다 — 손을 떼도 옮기지 않는다.
+      this.dragOperationHandler?.clear();
       editorState.set({ selectedStructureId: null });
       return true;
     }

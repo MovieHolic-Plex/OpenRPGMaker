@@ -9,9 +9,9 @@ import type { EditorState } from "@/editor/editorState";
 
 type ObjectModeInput = Pick<EditorState, "layer" | "upperEditUnit" | "tool">;
 
-/** 지금 캔버스·팔레트가 기물 단위로 움직이는가. 지형 붓을 쥐고 있으면 붓이 이긴다. */
+/** 지금 캔버스·팔레트가 기물 단위로 움직이는가. 지형 붓·스포이트를 쥐고 있으면 그 도구가 이긴다. */
 export function isObjectEditMode(state: ObjectModeInput): boolean {
-  return state.layer === "upper" && state.upperEditUnit === "object" && state.tool !== "relief";
+  return state.layer === "upper" && state.upperEditUnit === "object" && state.tool !== "relief" && state.tool !== "eyedropper";
 }
 
 /** 기물 패널에서 놓을 것을 골라 둔 상태 — 그때 맵 클릭은 고르기가 아니라 놓기다. */

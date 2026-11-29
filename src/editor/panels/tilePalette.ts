@@ -1399,7 +1399,7 @@ export function selectPaletteTile(index: number): void {
       activePaletteStamp: null,
       layer: nextLayer,
       // 칩셋 타일 하나를 고른 것은 칸 단위로 칠하겠다는 뜻이다 — 기물 칸으로 넘어가도 「타일 · 고급」으로 연다.
-      ...(nextLayer === "upper" ? { upperEditUnit: "tile" as const } : {}),
+      ...(nextLayer === "upper" ? { upperEditUnit: "tile" as const, activeInteractivePropId: null } : {}),
       selectedTile: index,
       ...(switchToPaint ? { tool: "paint" as const } : {}),
     });

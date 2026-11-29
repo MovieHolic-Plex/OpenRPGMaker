@@ -116,13 +116,19 @@ export function firstOrderDifference(previous: readonly string[], next: readonly
  * 사각형 전체를 되돌리는 restoreStructurePlacementTiles 와 달리, 기물을 찍은 뒤 그 둘레 바닥에
  * 새로 칠한 타일은 건드리지 않는다 — 기물을 옮겨도 바닥 작업이 지워지지 않게.
  */
+/** `restoreStructureCells` 의 skipLayerCells 열쇠 — 층까지 넣어 같은 칸의 다른 층은 막지 않는다. */
+export function structureLayerCellKey(layer: "lower" | "upper", index: number): string {
+  return `${layer}:${index}`;
+}
+
 export function restoreStructureCells(
   map: GameMap,
   placement: StructurePlacement,
   cells: readonly StructureCellRef[],
-  options: { readonly skipCells?: ReadonlySet<number> } = {},
+  options: { readonly skipCells?: ReadonlySet<number>; readonly skipLayerCells?: ReadonlySet<string> } = {},
 ): number {
   const skipCells = options.skipCells ?? new Set<number>();
+  const skipLayerCells = options.skipLayerCells ?? new Set<string>();
   let restored = 0;
   for (const cell of cells) {
     if (cell.dx < 0 || cell.dy < 0 || cell.dx >= placement.w || cell.dy >= placement.h) continue;
@@ -130,7 +136,7 @@ export function restoreStructureCells(
     const y = placement.y + cell.dy;
     if (x < 0 || y < 0 || x >= map.width || y >= map.height) continue;
     const index = y * map.width + x;
-    if (skipCells.has(index)) continue;
+    if (skipCells.has(index) || skipLayerCells.has(structureLayerCellKey(cell.layer, index))) continue;
     const local = cell.dy * placement.w + cell.dx;
     const tile = cell.layer === "lower" ? placement.before.lower[local] : placement.before.upper[local];
     if (tile === undefined) continue;

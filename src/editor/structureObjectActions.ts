@@ -13,7 +13,6 @@ import { editorState } from "@/editor/editorState";
 import { eraseStructurePlacement, findStructureKit } from "@/editor/structurePlacementActions";
 import {
   captureStructureTiles,
-  cellsOwnedByLaterPlacements,
   makeStructurePlacement,
   pushStructurePlacement,
   removeStructurePlacement,
@@ -27,6 +26,7 @@ import {
   movedStructureRect,
   orderStructurePlacements,
   restoreStructureCells,
+  structureLayerCellKey,
   structureReorderPlan,
   type StructureReorderDirection,
 } from "@/project/structureObjectEdit";
@@ -47,6 +47,36 @@ function lookup(mapId: MapId, placementId: string): { placement: StructurePlacem
   const placement = map ? structurePlacementsOf(map).find((entry) => entry.id === placementId) : undefined;
   if (!map || !placement) return null;
   return { placement, kit: findStructureKit(project.tilesets[map.tilesetId], placement.kitId) };
+}
+
+/**
+ * 이 배치보다 나중에 찍힌 배치들이 **실제로 칠한** 칸·층. 그 칸은 지금 나중 기물의 그림이라 되돌리지 않는다.
+ * 사각형 전체로 막으면 듬성한 킷의 빈 자리에 옮기려는 기물 조각이 남는다. 킷 정의가 없는 배치는 사각형 두 층 전체로 막는다.
+ */
+function cellsPaintedByLaterPlacements(mapId: MapId, placementId: string): Set<string> {
+  const project = store.getCurrent();
+  const map = project.maps[mapId];
+  const out = new Set<string>();
+  if (!map) return out;
+  const placements = structurePlacementsOf(map);
+  const start = placements.findIndex((entry) => entry.id === placementId);
+  if (start < 0) return out;
+  for (const later of placements.slice(start + 1)) {
+    const kit = findStructureKit(project.tilesets[map.tilesetId], later.kitId);
+    const cells = kit
+      ? kitCellRefs(mapId, kit)
+      : Array.from({ length: later.w * later.h }, (_, i) => [
+        { dx: i % later.w, dy: Math.floor(i / later.w), layer: "lower" as const },
+        { dx: i % later.w, dy: Math.floor(i / later.w), layer: "upper" as const },
+      ]).flat();
+    for (const cell of cells) {
+      const x = later.x + cell.dx;
+      const y = later.y + cell.dy;
+      if (x < 0 || y < 0 || x >= map.width || y >= map.height) continue;
+      out.add(structureLayerCellKey(cell.layer, y * map.width + x));
+    }
+  }
+  return out;
 }
 
 /** 기물이 칠한 칸·층. 칠하기 경로와 같은 층 판정(홈 레이어)을 거쳐, 실제로 써진 층만 되돌리게 한다. */
@@ -93,9 +123,9 @@ export function moveStructureObject(mapId: MapId, placementId: string, dx: numbe
   const rect = movedStructureRect(map, placement, dx, dy);
   if (!rect) return fail("기물이 맵 밖으로 나갑니다.");
   recordProjectSnapshot("기물 옮기기", mapId, { kind: "map" });
-  const skipCells = cellsOwnedByLaterPlacements(map, placementId);
+  const skipLayerCells = cellsPaintedByLaterPlacements(mapId, placementId);
   store.updateMap(mapId, (draft) => {
-    restoreStructureCells(draft, placement, kitCellRefs(mapId, kit), { skipCells });
+    restoreStructureCells(draft, placement, kitCellRefs(mapId, kit), { skipLayerCells });
     removeStructurePlacement(draft, placementId);
   });
   const next = paintKitAt(mapId, kit, rect, { id: placement.id });

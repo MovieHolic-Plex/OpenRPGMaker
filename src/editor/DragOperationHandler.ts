@@ -102,6 +102,8 @@ export class DragOperationHandler {
   }
 
   clear(): void {
+    // 끌던 기물 미리보기는 취소(Esc·되돌리기·맵 전환)에서도 걷는다 — 남으면 다음 선택이 엉뚱한 자리에 그려진다.
+    if (this.dragOperation?.kind === "structureMove") this.deps.previewStructureMove?.(null);
     this.dragOperation = null;
     this.eventDragCandidate = null;
   }
