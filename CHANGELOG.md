@@ -6,6 +6,23 @@
 
 <!-- releases -->
 
+## 0.449.0 — 2026-11-29
+
+### 주요 변경
+
+- **wizarding-world** — calibrate floors to Beodeul low-contrast standard and add object-gen-v2 terrain rules (#5479) (`4265cf0`)
+- **opening,battle** — blueprint camera drift, base-aware graft sources, boot warnings, restore backdrop fx frames (#5476) (`d4a7a73`)
+- **editor** — keep resource gallery scroll when selecting (#5467) (`5f720d4`)
+
+### 기능
+
+- **wizarding-world** — calibrate floors to Beodeul low-contrast standard and add object-gen-v2 terrain rules (#5479) (`4265cf0`)
+
+### 수정
+
+- **opening,battle** — blueprint camera drift, base-aware graft sources, boot warnings, restore backdrop fx frames (#5476) (`d4a7a73`)
+- **editor** — keep resource gallery scroll when selecting (#5467) (`5f720d4`)
+
 ## 0.448.1 — 2026-11-29
 
 ### 주요 변경

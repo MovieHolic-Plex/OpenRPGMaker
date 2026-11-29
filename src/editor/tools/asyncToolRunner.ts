@@ -1,4 +1,10 @@
 import { resolveCommandListAtPath } from "@/editor/eventCommandPaths";
+import {
+  commandEditMismatch,
+  commandEditRetryNote,
+  DROPPED_COMMANDS_MESSAGE,
+  LONG_PAGE_MESSAGE,
+} from "@/ai/commandLossIntent";
 import { checkEventCommandScope, eventScopeRefusal, type EventCommandScope } from "@/ai/eventCommandScope";
 import { resolveAssistScope, runEventCommandAssist } from "@/ai/eventCommandAssist";
 import { loadAiConfig, type AiConfig } from "@/ai/llmClient";
@@ -62,31 +68,33 @@ export async function runToolAsync(
     if (!String(normalized.prompt).trim()) throw new ToolError("요청을 입력하세요.", { code: "invalid-args" });
     const scope = normalized.mode === "append" ? "append" : resolveAssistScope(page);
     if (scope === "append" && normalized.mode !== "append") throw new ToolError(
-      "페이지가 길어 전체 수정이 불가능합니다. 추가 요청만 mode:'append'로 실행하세요.", { code: "event-assist-scope" },
+      LONG_PAGE_MESSAGE, { code: "event-assist-scope" },
     );
-    const result = await (options.generate ?? runEventCommandAssist)({
-      config: options.config ?? loadAiConfig(), chat: options.chat, prompt: normalized.prompt as string,
+    const userPrompt = String(normalized.prompt);
+    const generateAssist = (prompt: string) => (options.generate ?? runEventCommandAssist)({
+      config: options.config ?? loadAiConfig(), chat: options.chat, prompt,
       context: { project: snapshot, mapId: normalized.mapId as string, event, page, scope,
         selection: options.eventCommandScope?.selection, selectionLabel: options.eventCommandScope?.selectionLabel },
       signal: options.signal, projectScopeKey: options.projectScopeKey,
     });
-    options.signal?.throwIfAborted();
-    // 지우거나 바꾸라는 말이 없는 요청에서 기존 명령이 사라지면 편집이 아니라 파손이다 — 되돌려 보내 mode:'append' 로 다시 시키게 한다
-    // (실측 2026-10-13: 「화면 흔들림 추가」가 기존 화면 숨기기·표시 명령을 지웠다).
-    if (result.scope === "page") {
-      // 사라진 것은 «달라진 명령»이 아니라 «줄어든 명령»이다 — 종류별 개수(안쪽 목록 포함)로 잔다.
-      // 실측(2026-11-25 fast-apply): 「상점 주인 말투를 반말로」는 대사 글만 바꿨는데 글이 달라진 대사 3개가 «사라진 명령»으로 세여 거절됐다.
-      const before = commandKindCounts(page.commands), after = commandKindCounts(result.commands);
-      const lost = [...before].flatMap(([kind, count]) => Array.from({ length: Math.max(0, count - (after.get(kind) ?? 0)) }, () => kind));
-      const promptText = String(normalized.prompt);
-      // 「나머지는 그대로 유지」라고 적은 요청이 기존 명령을 지웠다면, 「바꿔」가 들어 있어도 지시를 어긴 것이다.
-      const asksRemoval = /지워|지우|삭제|제거|없애|빼|바꿔|바꾸|교체|수정|변경|고쳐|대신|replace|remove|delete|change/iu.test(promptText) && !/유지|그대로|보존|남겨|keep|preserve/iu.test(promptText);
-      if (lost.length > 0 && !asksRemoval) {
-        throw new ToolError(
-          `이 요청은 기존 명령을 지우라는 말이 없는데 결과에서 기존 명령 ${lost.length}개가 사라져 적용하지 않았습니다. 새로 넣을 것만 mode:'append' 로 다시 요청하세요(기존 명령은 그대로 남습니다).`,
-          { code: "event-assist-dropped-commands" },
-        );
+    const editRejection = (generated: Awaited<ReturnType<typeof generateAssist>>): string | null => {
+      if (generated.scope === "append") {
+        return generated.intent === "append" && generated.remove.length === 0
+          ? null
+          : "이 출력은 기존 명령을 빼려 한다. 뒤에 더할 명령만 commands 에 넣고, intent 는 append, remove 는 빈 배열이어야 한다.";
       }
+      return commandEditMismatch(page.commands, generated.commands, generated.intent, generated.remove);
+    };
+    let result = await generateAssist(userPrompt);
+    options.signal?.throwIfAborted();
+    // 사용자 문장으로 지우기 여부를 짐작하지 않는다. 생성기가 적은 remove 와 실제 차이가 같아야 한다.
+    // (실측 2026-10-13: 「화면 흔들림 추가」가 기존 화면 숨기기·표시 명령을 지웠다).
+    // 맞지 않으면 그 이유를 생성기에게만 한 번 더 알려 주고, 그래도 틀리면 짧은 말로 거절한다.
+    const firstRejection = editRejection(result);
+    if (firstRejection) {
+      result = await generateAssist(`${userPrompt}\n\n${commandEditRetryNote(firstRejection)}`);
+      options.signal?.throwIfAborted();
+      if (editRejection(result)) throw new ToolError(DROPPED_COMMANDS_MESSAGE, { code: "event-assist-dropped-commands" });
     }
     // Includes changes to resources/references, not just the target command list.
     if (ctx.project !== before || JSON.stringify(ctx.project) !== baseline) {

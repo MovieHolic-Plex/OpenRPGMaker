@@ -539,6 +539,11 @@ describe("contextCompaction", () => {
       expect(resolveContextWindow("gemini-3.7-flash")).toBeGreaterThan(DEFAULT_CONTEXT_WINDOW);
       expect(resolveContextWindow("cpen/gpt-5-6-luna")).toBeGreaterThan(DEFAULT_CONTEXT_WINDOW);
       expect(resolveContextWindow("xai/grok-4.7")).toBe(500_000);
+      expect(resolveContextWindow("gpt-6.2-sol")).toBe(500_000);
+      expect(resolveContextWindow("openai-codex/gpt-6.2-sol")).toBe(500_000);
+      expect(resolveContextWindow("gpt-6.1-sol")).toBe(500_000);
+      expect(resolveContextWindow("gpt-6.2-astra")).toBe(272_000);
+      expect(resolveContextWindow("gpt-6-sol")).toBe(272_000);
     });
   });
   describe("findCompactionCutPoint", () => {

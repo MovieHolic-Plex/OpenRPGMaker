@@ -464,7 +464,7 @@ describe("eventCommandAssistTool", () => {
     return { ctx: { project }, args: { mapId, eventId: "ev-assist", pageId: page.id, prompt: "대사를 고쳐 줘" } };
   }
   const generated: Awaited<ReturnType<typeof runEventCommandAssist>> = {
-    commands: [{ kind: "text", body: "새 대사" }], scope: "page", attempts: 1,
+    commands: [{ kind: "text", body: "새 대사" }], scope: "page", attempts: 1, intent: "replace", remove: [0],
   };
   describe("event_command_assist", () => {
     it("is a discoverable write tool excluded from read-only Pi sessions", () => {
@@ -510,7 +510,7 @@ describe("eventCommandAssistTool", () => {
       const result = await runToolAsync(ctx, "event_command_assist", { ...args, mode: "append" }, {
         generate: async options => {
           expect(options.context.scope).toBe("append");
-          return { ...generated, scope: "append" };
+          return { ...generated, scope: "append", intent: "append", remove: [] };
         },
       });
       expect(result.ok).toBe(true);
@@ -527,7 +527,7 @@ describe("eventCommandAssistTool", () => {
         generate: async options => {
           expect(options.context.selection).toEqual([0]);
           expect(options.context.selectionLabel).toBe("선택한 첫 명령");
-          return { ...generated, scope: "append" };
+          return { ...generated, scope: "append", intent: "append", remove: [] };
         },
       });
       expect(result.ok).toBe(true);
@@ -556,7 +556,7 @@ describe("eventCommandAssistTool", () => {
       const { ctx, args } = fixture();
       const chat = vi.fn()
         .mockResolvedValueOnce({ message: { role: "assistant", content: '[{"kind":"not-a-command"}]' }, finishReason: "stop" })
-        .mockResolvedValueOnce({ message: { role: "assistant", content: JSON.stringify(generated.commands) }, finishReason: "stop" });
+        .mockResolvedValueOnce({ message: { role: "assistant", content: JSON.stringify({ intent: "replace", remove: [0], commands: generated.commands }) }, finishReason: "stop" });
       const result = await runToolAsync(ctx, "event_command_assist", args, { config: defaultAiConfig(), chat });
       expect(result.ok).toBe(true);
       expect(chat).toHaveBeenCalledTimes(2);
