@@ -62,14 +62,30 @@ function parseArgs(argv) {
   return args;
 }
 
+function fetchRecentReleases(repo, dayAgo) {
+  const all = [];
+  for (let page = 1; page <= 3; page += 1) {
+    const batch = ghJson(["api", `repos/${repo}/releases?per_page=100&page=${page}`]) ?? [];
+    if (!Array.isArray(batch) || batch.length === 0) break;
+    all.push(...batch);
+    if (batch.length < 100) break;
+    const oldestPublished = batch
+      .filter((release) => !release.draft && release.published_at)
+      .map((release) => new Date(release.published_at).getTime())
+      .reduce((min, ts) => Math.min(min, ts), Number.POSITIVE_INFINITY);
+    if (oldestPublished < dayAgo) break;
+  }
+  return all;
+}
+
 function gatherInputs(repo, now) {
-  const releases = ghJson(["api", `repos/${repo}/releases?per_page=30`]) ?? [];
+  const dayAgo = now.getTime() - 24 * 3_600_000;
+  const releases = fetchRecentReleases(repo, dayAgo);
   const versioned = releases.filter((release) => /^v\d+\.\d+\.\d+$/u.test(release.tag_name));
   const published = versioned
     .filter((release) => !release.draft && release.published_at)
     .sort((a, b) => String(b.published_at).localeCompare(String(a.published_at)));
   const lastPublished = published[0] ?? null;
-  const dayAgo = now.getTime() - 24 * 3_600_000;
   // 릴리스의 created_at 은 커밋 시각이다. 하루 상한은 발행 시각(published_at)으로 센다. 초안은 no-draft 검사가 따로 막는다.
   const recentReleaseTags = published.filter((release) => new Date(release.published_at).getTime() > dayAgo).map((release) => release.tag_name);
   const draftTags = versioned.filter((release) => release.draft).map((release) => release.tag_name);
@@ -313,18 +329,25 @@ function execute(repo, decision, inputs, now) {
   assertNoHold("merge");
   let mergedViaReuse = false;
   if (reuseBaseCiFast) {
-    for (let attempt = 0; attempt < 2 && !mergedViaReuse; attempt += 1) {
-      if (attempt > 0) {
-        run("sleep", ["3"]);
-        assertNoHold("merge");
+    // app-update-e2e 대기 등 사이에 base ci-fast 가 재실행·취소·실패되지 않았는지 머지 직전에 한 번 더 확인한다.
+    const verified = waitForBaseCiFast(repo, pr, 20);
+    if (verified.reuse) {
+      for (let attempt = 0; attempt < 2 && !mergedViaReuse; attempt += 1) {
+        if (attempt > 0) {
+          run("sleep", ["3"]);
+          assertNoHold("merge");
+        }
+        const latestMainSha = readRemoteMainSha(repo);
+        if (!latestMainSha || latestMainSha !== pr.baseRefOid) break;
+        const merged = gh(["pr", "merge", String(pr.number), "--squash", "--match-head-commit", pr.headRefOid], { allowFailure: true });
+        if (merged !== null) {
+          mergedViaReuse = true;
+          step("merge", () => `즉시 머지 (#${pr.number}, origin/main ${pr.baseRefOid.slice(0, 9)} ci-fast 초록 재사용)`);
+        }
       }
-      const latestMainSha = readRemoteMainSha(repo);
-      if (!latestMainSha || latestMainSha !== pr.baseRefOid) break;
-      const merged = gh(["pr", "merge", String(pr.number), "--squash", "--match-head-commit", pr.headRefOid], { allowFailure: true });
-      if (merged !== null) {
-        mergedViaReuse = true;
-        step("merge", () => `즉시 머지 (#${pr.number}, origin/main ${pr.baseRefOid.slice(0, 9)} ci-fast 초록 재사용)`);
-      }
+    } else {
+      reuseBaseCiFast = false;
+      step("ci-fast-recheck", () => `재사용 취소 (${verified.reason})`);
     }
     if (!mergedViaReuse && !dispatchedCiFast) {
       dispatchedCiFast = true;
