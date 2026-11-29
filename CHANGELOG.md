@@ -6,6 +6,40 @@
 
 <!-- releases -->
 
+## 0.451.0 — 2026-11-29
+
+### 주요 변경
+
+- **portraits** — add FantasyPeople 5-6 (16 chars: 48px faces, 72px busts, 144px fulls) (#5475) (`5da659b`)
+- **editor** — unify same-style prefabs across 2 art styles in tile palette (#5496) (`d5e81a5`)
+- **plugins** — OPRN 샌드박스 플러그인 시스템(Phase 1~4), 스타터 10종 및 게임 화풍 네이티브 UI 통합 (#5480) (`ce90e0e`)
+- **flagship** — recognize Beodeul v2 sand-path labels in forest trail guard (#5497) (`9caebb0`)
+- **editor** — make the states database show what each state does (#5462) (`2392df7`)
+
+### 기능
+
+- **portraits** — add FantasyPeople 5-6 (16 chars: 48px faces, 72px busts, 144px fulls) (#5475) (`5da659b`)
+- **editor** — unify same-style prefabs across 2 art styles in tile palette (#5496) (`d5e81a5`)
+- **plugins** — OPRN 샌드박스 플러그인 시스템(Phase 1~4), 스타터 10종 및 게임 화풍 네이티브 UI 통합 (#5480) (`ce90e0e`)
+
+### 수정
+
+- **flagship** — recognize Beodeul v2 sand-path labels in forest trail guard (#5497) (`9caebb0`)
+- **editor** — make the states database show what each state does (#5462) (`2392df7`)
+
+<details>
+<summary>개발</summary>
+
+### 문서
+
+- **readme** — document sandboxed plugin system across all four READMEs (#5498) (`bfd634b`)
+
+### 기타
+
+- **fallen-star,object-gen-v2** — remake all 132 low-quality objects (P0+P1+P2) via Carbon Medium (#5482) (`14aea19`)
+
+</details>
+
 ## 0.450.0 — 2026-11-29
 
 ### 주요 변경
