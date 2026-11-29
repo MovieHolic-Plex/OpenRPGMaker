@@ -2829,6 +2829,182 @@
       "faceResourceId": "generated-faceset-missing-party-monster2-09",
       "quality": "exact",
       "note": "2026-11-28 파티 로스터 보완 생성 짝 얼굴. 짝 걷기 그림: tex_easyrpg_charset_monster6#7."
+    },
+    {
+      "textureKey": "tex_oprn_charset_fantasy_people1",
+      "characterIndex": 0,
+      "label": "마을 대장장이 장인",
+      "attributes": {
+        "kind": "사람",
+        "age": "중년",
+        "gender": "남성",
+        "hair": "적갈색 짧은 머리·턱수염",
+        "role": "대장장이"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-fantasy-people1-00",
+      "quality": "exact",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people1#0."
+    },
+    {
+      "textureKey": "tex_oprn_charset_fantasy_people1",
+      "characterIndex": 1,
+      "label": "마법학회 우등생",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "hair": "연보라 회갈색 양갈래",
+        "role": "마법사"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-fantasy-people1-01",
+      "quality": "exact",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people1#1."
+    },
+    {
+      "textureKey": "tex_oprn_charset_fantasy_people1",
+      "characterIndex": 2,
+      "label": "숲 엘프 궁수",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "hair": "금발 장발",
+        "role": "궁수"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-fantasy-people1-02",
+      "quality": "exact",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people1#2."
+    },
+    {
+      "textureKey": "tex_oprn_charset_fantasy_people1",
+      "characterIndex": 3,
+      "label": "진홍 베레모 음유시인",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "hair": "갈색 단발",
+        "role": "음유시인"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-fantasy-people1-03",
+      "quality": "exact",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people1#3."
+    },
+    {
+      "textureKey": "tex_oprn_charset_fantasy_people1",
+      "characterIndex": 4,
+      "label": "태양성전 여기사",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "hair": "금발 포니테일",
+        "role": "성기사"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-fantasy-people1-04",
+      "quality": "exact",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people1#4."
+    },
+    {
+      "textureKey": "tex_oprn_charset_fantasy_people1",
+      "characterIndex": 5,
+      "label": "철권 무도가 사부",
+      "attributes": {
+        "kind": "사람",
+        "age": "중년",
+        "gender": "남성",
+        "hair": "은회색 상투·턱수염",
+        "role": "무도가"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-fantasy-people1-05",
+      "quality": "exact",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people1#5."
+    },
+    {
+      "textureKey": "tex_oprn_charset_fantasy_people1",
+      "characterIndex": 6,
+      "label": "별빛 연금술사 소녀",
+      "attributes": {
+        "kind": "사람",
+        "age": "어린이",
+        "gender": "여성",
+        "hair": "밤갈색 단발",
+        "role": "연금술사"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-fantasy-people1-06",
+      "quality": "exact",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people1#6."
+    },
+    {
+      "textureKey": "tex_oprn_charset_fantasy_people1",
+      "characterIndex": 7,
+      "label": "화염수염 룬 전사",
+      "attributes": {
+        "kind": "사람",
+        "age": "중년",
+        "gender": "남성",
+        "hair": "적주황 사자갈기·수염",
+        "role": "전사"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-fantasy-people1-07",
+      "quality": "exact",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people1#7."
+    },
+    {
+      "textureKey": "tex_oprn_charset_fantasy_people2",
+      "characterIndex": 0,
+      "label": "달빛 신사 무녀",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "hair": "흑발 히메컷",
+        "role": "무녀"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-fantasy-people1-08",
+      "quality": "exact",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people2#0."
+    },
+    {
+      "textureKey": "tex_oprn_charset_fantasy_people2",
+      "characterIndex": 1,
+      "label": "태엽 거리 명탐정",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "hair": "밀색 금발",
+        "role": "탐정"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-fantasy-people1-09",
+      "quality": "exact",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people2#1."
+    },
+    {
+      "textureKey": "tex_oprn_charset_fantasy_people2",
+      "characterIndex": 2,
+      "label": "숲속 약초사 소년",
+      "attributes": {
+        "kind": "사람",
+        "age": "어린이",
+        "gender": "남성",
+        "hair": "민트·숲녹색 더벅머리",
+        "role": "약초사"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-fantasy-people1-10",
+      "quality": "exact",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people2#2."
     }
   ],
   "faces": [
@@ -4435,6 +4611,138 @@
         "kind": "탈것"
       },
       "note": "2026-11-28 파티 로스터 보완 생성 짝 아이콘 초상화. 짝 걷기 그림: tex_easyrpg_charset_vehicles#7."
+    },
+    {
+      "resourceId": "generated-faceset-missing-fantasy-people1-00",
+      "label": "마을 대장장이 장인",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people1#0.",
+      "attributes": {
+        "kind": "사람",
+        "age": "중년",
+        "gender": "남성",
+        "hair": "적갈색 짧은 머리·턱수염",
+        "role": "대장장이"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-fantasy-people1-01",
+      "label": "마법학회 우등생",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people1#1.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "hair": "연보라 회갈색 양갈래",
+        "role": "마법사"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-fantasy-people1-02",
+      "label": "숲 엘프 궁수",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people1#2.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "hair": "금발 장발",
+        "role": "궁수"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-fantasy-people1-03",
+      "label": "진홍 베레모 음유시인",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people1#3.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "hair": "갈색 단발",
+        "role": "음유시인"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-fantasy-people1-04",
+      "label": "태양성전 여기사",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people1#4.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "hair": "금발 포니테일",
+        "role": "성기사"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-fantasy-people1-05",
+      "label": "철권 무도가 사부",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people1#5.",
+      "attributes": {
+        "kind": "사람",
+        "age": "중년",
+        "gender": "남성",
+        "hair": "은회색 상투·턱수염",
+        "role": "무도가"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-fantasy-people1-06",
+      "label": "별빛 연금술사 소녀",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people1#6.",
+      "attributes": {
+        "kind": "사람",
+        "age": "어린이",
+        "gender": "여성",
+        "hair": "밤갈색 단발",
+        "role": "연금술사"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-fantasy-people1-07",
+      "label": "화염수염 룬 전사",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people1#7.",
+      "attributes": {
+        "kind": "사람",
+        "age": "중년",
+        "gender": "남성",
+        "hair": "적주황 사자갈기·수염",
+        "role": "전사"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-fantasy-people1-08",
+      "label": "달빛 신사 무녀",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people2#0.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "hair": "흑발 히메컷",
+        "role": "무녀"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-fantasy-people1-09",
+      "label": "태엽 거리 명탐정",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people2#1.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "hair": "밀색 금발",
+        "role": "탐정"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-fantasy-people1-10",
+      "label": "숲속 약초사 소년",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people2#2.",
+      "attributes": {
+        "kind": "사람",
+        "age": "어린이",
+        "gender": "남성",
+        "hair": "민트·숲녹색 더벅머리",
+        "role": "약초사"
+      }
     }
   ]
 }

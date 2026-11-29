@@ -80,6 +80,12 @@ const MISSING_FACE_NAMES = {
     "빈 칸", "빈 칸", "빈 칸", "빈 칸",
     "빈 칸", "빈 칸", "빈 칸", "빈 칸",
   ],
+  "missing-fantasy-people1": [
+    "마을 대장장이 장인", "마법학회 우등생", "숲 엘프 궁수", "진홍 베레모 음유시인",
+    "태양성전 여기사", "철권 무도가 사부", "별빛 연금술사 소녀", "화염수염 룬 전사",
+    "달빛 신사 무녀", "태엽 거리 명탐정", "숲속 약초사 소년", "빈 칸",
+    "빈 칸", "빈 칸", "빈 칸", "빈 칸",
+  ],
 };
 
 const SHEETS = [
@@ -99,6 +105,8 @@ const SHEETS = [
   sheet("assets/generated/faceset/missing-party-monster1.png", "generated-faceset-missing-party-monster1", "missing"),
   sheet("assets/generated/faceset/missing-party-monster2.png", "generated-faceset-missing-party-monster2", "missing"),
   sheet("assets/generated/faceset/missing-party-vehicles.png", "generated-faceset-missing-party-vehicles", "missing"),
+  // 2026-11-29: FantasyPeople 1~2 짝 얼굴 (48x48, 24색 도트화 — 흉상·전신 초상과 1:1 쌍).
+  sheet("assets/generated/faceset/missing-fantasy-people1.png", "generated-faceset-missing-fantasy-people1", "missing"),
 ];
 
 function sheet(sheetPath, sheetResourceId, origin) {

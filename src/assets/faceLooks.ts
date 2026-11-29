@@ -176,6 +176,17 @@ export const FACE_LOOKS: Readonly<Record<string, FaceLook>> = {
   "generated-faceset-missing-party-vehicles-05": { kind: "machine", look: "국방색 궤도 장갑 전차" },
   "generated-faceset-missing-party-vehicles-06": { kind: "machine", look: "청록·황금 장식 판타지 비공정" },
   "generated-faceset-missing-party-vehicles-07": { kind: "machine", look: "푸른 코어와 형광 추진기 미확인 비행체 UFO" },
+  "generated-faceset-missing-fantasy-people1-00": h("middle", "중년 남성 대장장이. 적갈색 짧은 머리와 턱수염, 황동 고글, 갈색 가죽 앞치마"),
+  "generated-faceset-missing-fantasy-people1-01": h("youth", "젊은 여성 마법사. 연보라 회갈색 양갈래 땋은 머리, 진홍 리본, 초록 눈, 남색 로브"),
+  "generated-faceset-missing-fantasy-people1-02": h("youth", "젊은 남성 엘프 궁수. 꿀빛 금발 장발, 황금 잎 서클릿, 뾰족한 엘프 귀, 푸른 눈, 숲녹색 망토"),
+  "generated-faceset-missing-fantasy-people1-03": h("youth", "젊은 여성 음유시인. 깃털 달린 진홍 베레모, 갈색 단발, 푸른 눈, 숲녹색 튜닉"),
+  "generated-faceset-missing-fantasy-people1-04": h("youth", "젊은 여성 성기사. 황금빛 하이 포니테일, 금빛 서클릿, 백은·로열블루 갑옷, 진홍 반망토"),
+  "generated-faceset-missing-fantasy-people1-05": h("middle", "중년 남성 무도가. 은회색 상투 머리와 턱수염, 진홍 머리띠, 감청색 무도복"),
+  "generated-faceset-missing-fantasy-people1-06": h("child", "어린 소녀 연금술사. 밤갈색 보브 단발, 금빛 별 머리핀, 에메랄드 연금술 조끼"),
+  "generated-faceset-missing-fantasy-people1-07": h("middle", "중년 남성 룬 전사. 구릿빛 주황 사자갈기 머리와 땋은 수염, 청동 룬 흉갑, 늑대모피 견갑"),
+  "generated-faceset-missing-fantasy-people1-08": h("youth", "젊은 여성 무녀. 칠흑 흑발 히메컷, 진홍 리본, 순백 코소데와 진홍 하카마"),
+  "generated-faceset-missing-fantasy-people1-09": h("youth", "젊은 남성 탐정. 갈색 체크 헌팅캡, 밀색 금발, 목에 건 황동 고글, 카멜 케이프 코트"),
+  "generated-faceset-missing-fantasy-people1-10": h("child", "어린 소년 약초사. 민트·숲녹색 더벅머리와 정수리 새싹, 노란 목도리, 갈색 멜빵바지"),
 };
 
 const AGE_WORDS: Readonly<Record<FaceLookAge, string>> = { child: "어린이", youth: "청년·젊은", middle: "중년", elder: "노년·노인" };
@@ -189,10 +200,23 @@ export function faceLookText(resourceId: string): string | undefined {
 }
 
 /** 공용 표정 세트(shared-<줄기>-expressions)의 표정 얼굴·흉상·전신은 원본 얼굴(baseSheet·baseCell)의 설명을 물려받는다. */
-const EXPRESSION_BASES: ReadonlyMap<string, string> = new Map(expressionSources.map((source) => [
-  `shared-${source.stem}`,
-  `easyrpg-faceset-${source.baseSheet.toLowerCase()}-${String(source.baseCell).padStart(2, "0")}`,
-]));
+const EXPRESSION_BASES: ReadonlyMap<string, string> = new Map([
+  ...expressionSources.map((source): [string, string] => [
+    `shared-${source.stem}`,
+    `easyrpg-faceset-${source.baseSheet.toLowerCase()}-${String(source.baseCell).padStart(2, "0")}`,
+  ]),
+  ["shared-fp-village-blacksmith-expressions", "generated-faceset-missing-fantasy-people1-00"],
+  ["shared-fp-academy-mage-expressions", "generated-faceset-missing-fantasy-people1-01"],
+  ["shared-fp-woodland-elf-ranger-expressions", "generated-faceset-missing-fantasy-people1-02"],
+  ["shared-fp-crimson-beret-bard-expressions", "generated-faceset-missing-fantasy-people1-03"],
+  ["shared-fp-sun-paladin-knight-expressions", "generated-faceset-missing-fantasy-people1-04"],
+  ["shared-fp-ironfist-monk-master-expressions", "generated-faceset-missing-fantasy-people1-05"],
+  ["shared-fp-starlight-alchemist-kid-expressions", "generated-faceset-missing-fantasy-people1-06"],
+  ["shared-fp-flamebeard-runesmith-expressions", "generated-faceset-missing-fantasy-people1-07"],
+  ["shared-fp-moonlight-shrine-maiden-expressions", "generated-faceset-missing-fantasy-people1-08"],
+  ["shared-fp-clockwork-sleuth-expressions", "generated-faceset-missing-fantasy-people1-09"],
+  ["shared-fp-forest-herbalist-kid-expressions", "generated-faceset-missing-fantasy-people1-10"],
+]);
 export function faceLookKey(resourceId: string): string {
   if (FACE_LOOKS[resourceId]) return resourceId;
   const set = /^(shared-.+?-expressions)(?:-|$)/u.exec(resourceId)?.[1];
