@@ -5,7 +5,7 @@ import { listMonsterResources } from "@/assets/monsterResourceCatalog";
 import { createBlankProject } from "@/project/defaults";
 import { store } from "@/project/store";
 import type { ResourceKind, ResourceProfile, UploadedAsset } from "@/project/types";
-import { disposeResourceWorkbench, renderResourceWorkbench, resourceManagerMonsterCount, RESOURCE_GALLERY_PAGE_SIZE } from "@/editor/panels/resourceManagerViews";
+import { disposeResourceWorkbench, renderResourceWorkbench, resetResourceManagerViewForTests, resourceManagerMonsterCount, RESOURCE_GALLERY_PAGE_SIZE } from "@/editor/panels/resourceManagerViews";
 import { disposeResourceManager, renderResourceManager } from "@/editor/panels/resourceManager";
 import { registerModal, resetModalStackForTest, unregisterModal } from "@/editor/ui/modalStack";
 
@@ -15,6 +15,7 @@ vi.mock("@/assets/monsterResourceCatalog", async importOriginal => {
 });
 let root: HTMLElement;
 beforeEach(() => {
+  resetResourceManagerViewForTests();
   store._setPersistenceStateForTest({ loaded: false, remotePersistenceEnabled: false });
   store.replaceProject(createBlankProject());
   vi.mocked(listMonsterResources).mockClear();
