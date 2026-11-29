@@ -33,6 +33,18 @@ describe("assistant appearance portrait path", () => {
     expect(defaultDialogueExpressions()).toEqual(["neutral", "happy", "sad", "angry", "surprised"]);
   });
 
+  it("does not let a bundled EasyRPG actor roster outweigh a painted genre", () => {
+    const project = paintedProject(createBlankProject());
+    project.database.actors = Array.from({ length: 20 }, (_, index) => ({
+      ...project.database.actors[0],
+      id: `actor-${index}`,
+      faceResourceId: `easyrpg-faceset-actor1-${String(index).padStart(2, "0")}`,
+      characterResourceId: "easyrpg-charset-actor1",
+    }));
+    expect(inferAppearanceArtStyle(project)).toBe("painted");
+    expect(projectUsesExpressionSets(project)).toBe(true);
+  });
+
   it("lets the assistant create an appearance without a walk chip", () => {
     const project = createBlankProject();
     const actor = project.database.actors[0];
@@ -74,23 +86,20 @@ describe("assistant appearance portrait path", () => {
   });
 
   it("builds style-aware prompts instead of a fixed cel-anime gray fill", () => {
-    const pixel = buildAppearanceImagePrompt({
-      name: "Kael",
-      description: "Gray tunic",
-      slot: "face",
+    const pixel = buildAppearanceImagePrompt("face", "Kael", "Gray tunic", {
       style: "pixel",
-    }, { identityCount: 1, styleCount: 1 });
+      hasIdentityReference: true,
+      hasStyleReference: true,
+    });
     expect(pixel.toLowerCase()).toMatch(/pixel/);
     expect(pixel).not.toMatch(/#D9D9D9/);
     expect(pixel.toLowerCase()).not.toMatch(/cel[- ]?anime/);
 
-    const painted = buildAppearanceImagePrompt({
-      name: "Hana",
-      description: "Night clerk",
-      slot: "bust",
+    const painted = buildAppearanceImagePrompt("bust", "Hana", "Night clerk", {
       style: "painted",
       emotion: "happy",
-    }, { identityCount: 0, styleCount: 1 });
+      hasStyleReference: true,
+    });
     expect(painted).not.toMatch(/#D9D9D9/);
     expect(painted.toLowerCase()).not.toMatch(/cel[- ]?anime|opaque background/);
     expect(painted.toLowerCase()).toMatch(/happy|smile|smooth|painted|watercolor/);

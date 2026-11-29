@@ -23,6 +23,8 @@ function idSignal(id: string | undefined): number {
   return 0;
 }
 
+const BUNDLED_PIXEL_ID = /(?:^|[^a-z0-9])(?:easyrpg-|oprn-charset-|rtp-|charset-actor|faceset-actor|faceset-people|generated-face-)/i;
+
 function collectPortraitIds(project: Project): string[] {
   const ids: string[] = [];
   for (const actor of project.database.actors ?? []) {
@@ -45,6 +47,43 @@ function collectPortraitIds(project: Project): string[] {
   return ids;
 }
 
+/** 외형 칸·업로드·페인티드 초상은 그대로 세고, 씨앗에 깔린 기본 RTP 페이스/칩은 한 표만 준다. */
+function portraitStyleSignal(project: Project): number {
+  let score = 0;
+  let bundledPixel = false;
+  const seen = new Set<string>();
+  const consider = (id: string | undefined) => {
+    if (!id || seen.has(id)) return;
+    seen.add(id);
+    const sig = idSignal(id);
+    if (!sig) return;
+    if (sig < 0 && BUNDLED_PIXEL_ID.test(id)) {
+      bundledPixel = true;
+      return;
+    }
+    score += sig;
+  };
+  for (const record of project.database.characterAppearances ?? []) {
+    consider(record.face?.resourceId);
+    consider(record.bust?.resourceId);
+    consider(record.full?.resourceId);
+    consider(record.charset?.resourceId);
+    for (const map of [record.portraitExpressions?.face, record.portraitExpressions?.bust, record.portraitExpressions?.full]) {
+      if (!map) continue;
+      for (const id of Object.values(map)) consider(id);
+    }
+  }
+  for (const uploaded of Object.values(project.assets?.uploaded ?? {})) {
+    if (uploaded?.kind === "faceset" || uploaded?.kind === "picture") consider(uploaded.id);
+  }
+  for (const actor of project.database.actors ?? []) {
+    consider(actor.faceResourceId);
+    consider(actor.characterResourceId);
+  }
+  if (bundledPixel) score -= 1;
+  return Math.max(-4, Math.min(4, score));
+}
+
 function tilesetSignal(project: Project): number {
   let score = 0;
   for (const tileset of Object.values(project.tilesets ?? {})) {
@@ -65,8 +104,7 @@ function genreSignal(project: Project): number {
 
 /** 프로젝트가 이미 쓰는 초상·칩·장르로 그림체를 고른다. 동점이면 픽셀(JRPG 기본 페이스셋). */
 export function inferAppearanceArtStyle(project: Project): AppearanceArtStyle {
-  let score = genreSignal(project) + tilesetSignal(project);
-  for (const id of collectPortraitIds(project)) score += idSignal(id);
+  const score = genreSignal(project) + tilesetSignal(project) + portraitStyleSignal(project);
   return score > 0 ? "painted" : "pixel";
 }
 
