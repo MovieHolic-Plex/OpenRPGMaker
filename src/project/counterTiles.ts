@@ -209,7 +209,6 @@ export function counterApproachCells(
         for (let crossed = 0; crossed < MAX_COUNTER_REACH; crossed += 1) {
           if (cx < 0 || cy < 0 || cx >= map.width || cy >= map.height || inRect(cx, cy)) break;
           if (checkRelief && reliefLevelAt(map, cx, cy) !== targetLevel) break;
-          if (options?.isBlockedStep?.(cx, cy)) break;
           const solid = isCounterCell(tileset, map, cx, cy);
           const overhang = !solid && isCounterOverhangCell(tileset, map, cx, cy);
           if (!solid && !overhang) break;
@@ -224,6 +223,10 @@ export function counterApproachCells(
               out.push({ x: sx, y: sy, face });
             }
           }
+          // counterReachTarget 은 플레이어 쪽 첫 카운터(crossed=0)에는 isBlockedStep 을 걸지 않고
+          // 그보다 안쪽 중간 칸(crossed>0)에서만 멈춘다. 반대 방향(NPC→플레이어)으로 걷는 여기서는
+          // 현재 (cx,cy)가 바로 앞 첫 카운터인 접근 칸 (sx,sy)는 남기고, 그보다 먼 접근 칸(현재 칸이 중간 칸이 되는 경우)만 끊는다.
+          if (options?.isBlockedStep?.(cx, cy)) break;
           cx = sx;
           cy = sy;
         }

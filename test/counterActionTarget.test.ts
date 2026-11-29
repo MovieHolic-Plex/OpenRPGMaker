@@ -165,10 +165,14 @@ describe("counterActionTarget", () => {
     expect(isCounterTalkablePage(forkSpeaker.pages?.[0])).toBe(true);
     expect(isCounterTalkablePage(hidingEv.pages?.[0])).toBe(false);
 
-    const tileset = project.tilesets[map.tilesetId];
-    const unblocked = counterApproachCells(tileset, map, { x: 2, y: 1 });
+    const { project: twoRowProj, map: twoRowMap } = buildWorld([forkSpeaker], [2, 3], []);
+    const twoRowTileset = twoRowProj.tilesets[twoRowMap.tilesetId];
+    const unblocked = counterApproachCells(twoRowTileset, twoRowMap, { x: 2, y: 1 });
     expect(unblocked.some((spot) => spot.x === 2 && spot.y === 3 && spot.face === "up")).toBe(true);
-    const blocked = counterApproachCells(tileset, map, { x: 2, y: 1 }, { isBlockedStep: (x, y) => x === 2 && y === 2 });
-    expect(blocked.some((spot) => spot.x === 2 && spot.y === 3 && spot.face === "up")).toBe(false);
+    expect(unblocked.some((spot) => spot.x === 2 && spot.y === 4 && spot.face === "up")).toBe(true);
+    // (2,2) 에 막힘 이벤트가 있으면 (2,3) 1칸 접근은 런타임과 같이 유지되고, (2,2)가 중간 칸이 되는 (2,4) 2칸 접근만 차단된다.
+    const blocked = counterApproachCells(twoRowTileset, twoRowMap, { x: 2, y: 1 }, { isBlockedStep: (x, y) => x === 2 && y === 2 });
+    expect(blocked.some((spot) => spot.x === 2 && spot.y === 3 && spot.face === "up")).toBe(true);
+    expect(blocked.some((spot) => spot.x === 2 && spot.y === 4 && spot.face === "up")).toBe(false);
   });
 });
