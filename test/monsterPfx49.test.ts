@@ -441,7 +441,8 @@ describe("monsterReverseLock", () => {
       expect(Object.keys(p.tilesets).some((id) => /monster/u.test(id))).toBe(true);
       expect(projectHasMonsterGameEvidence(p)).toBe(false);
     });
-    it("이미 들어 있는 몬스터 그림은 막힌 프로젝트에서도 다른 도구가 건드리지 않는다(새로 고르는 것만 거부)", () => {
+    // @deprecated 2026-11-29: 구형 약한 모델용 몬스터 역방향 잠금 차단은 toolRunner에서 해제됐다.
+    it.skip("이미 들어 있는 몬스터 그림은 막힌 프로젝트에서도 다른 도구가 건드리지 않는다(새로 고르는 것만 거부)", () => {
       const p = jrpg();
       p.database.enemies.push({ id: "enemy_old_mon", name: "옛 핀", monsterResourceId: "scarloxy-monster-finiette" } as never);
       const ctx = ctxOf(p);

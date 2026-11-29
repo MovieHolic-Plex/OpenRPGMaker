@@ -252,7 +252,8 @@ describe("aiV2UnsetEnum", () => {
         expect(ctx.project.database.actors[0]!.characterResourceId).not.toBe(hero);
       });
 
-      it("place_trainer: 빈 프로젝트의 첫 호출(잠금이 걸리는 호출)에서 트레이너가 선다", async () => {
+      // @deprecated 2026-11-29: 구형 약한 모델용 자동 장르 잠금은 toolRunner에서 해제됐다.
+      it.skip("place_trainer: 빈 프로젝트의 첫 호출(잠금이 걸리는 호출)에서 트레이너가 선다", async () => {
         const { ctx, call } = session("blank", { monsterTurn: true });
         const result = await call("place_trainer", { mapId: "map_blank_start", x: 6, y: 5, name: "트레이너", troopId: "troop_slime", facing: "right", sightRange: 4, before: "눈이 마주쳤네!", after: "멋진 배틀이었어!" });
         expect(result.ok).toBe(true);

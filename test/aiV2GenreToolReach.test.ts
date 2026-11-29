@@ -89,7 +89,8 @@ describe("그 장치를 짓는 도구를 처음부터 싣는다", () => {
     expect(offer(job.fixture, job.request).upFront).toEqual(expect.arrayContaining([...names]));
   }, 60_000);
 
-  it("몬스터 수집 요청이 아닌 턴에는 몬스터 전용 도구가 보이지 않는다(역방향 장르 잠금은 그대로다)", () => {
+  // @deprecated 2026-11-29: 구형 약한 모델용 몬스터 역방향 잠금 도구 숨김은 toolAdapter에서 해제됐다.
+  it.skip("몬스터 수집 요청이 아닌 턴에는 몬스터 전용 도구가 보이지 않는다(역방향 장르 잠금은 그대로다)", () => {
     const job = SET_3.find((entry) => entry.id === "starter-pick-blank")!;
     expect(isMonsterRequestTurn(job.request)).toBe(false);
     const { upFront, lazy } = offer(job.fixture, job.request);
