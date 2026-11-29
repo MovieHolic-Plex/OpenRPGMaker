@@ -101,7 +101,7 @@ export function troopIntentPanel(troop: TroopRecord, memberIndex: number): HTMLE
       updateDatabaseRecord("enemies", enemy.id, { actions: [...normalizeEnemyRecord(latest).actions, { skillId: "", priority: 1, condition: { kind: "always" }, switchOnAfterAction: { enabled: false }, switchOffAfterAction: { enabled: false } }] }); render();
     } } }));
     elementsHost.append(el("h4", { class: "db-troop-intent-title", text: "받는 속성 배율" }));
-    if (current.system.battleModel === "gen1") elementsHost.append(el("p", { class: "db-troop-intent-note", text: "포켓몬식은 종족 타입 상성 사용. 아래 등급은 RM식 전투용이며 현재 배율을 변경하지 않습니다." }));
+    if (current.system.battleModel === "gen1") elementsHost.append(el("p", { class: "db-troop-intent-note", text: "몬스터 대치 전투에서는 종족 타입 상성을 사용합니다. 아래 등급은 측면 파티 전투용이며 현재 배율을 변경하지 않습니다." }));
     const rates = el("div", { class: "db-troop-intent-rate-grid" });
     elementsHost.append(rates);
     for (const element of preview.elements) rates.append(selectField(

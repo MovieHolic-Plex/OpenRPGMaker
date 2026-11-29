@@ -61,7 +61,7 @@
   --focus-ring: 0 0 0 4px rgba(108, 121, 242, 0.55);
   /* 진입 커버(블라인드 열림, battleTransition.ts BATTLE_TRANSITION_REVEAL_MS)가 걷히는 시간.
      인트로 안무는 이만큼 늦게 시작해 커버 뒤에서 소진되지 않는다. */
-  --battle-reveal-ms: 300ms;
+  --battle-reveal-ms: 240ms;
   /* 논리 해상도 스케일링 — battleStageScale.ts 가 컨테이너 크기에서 배율을 계산해
      --battle-stage-scale / --battle-stage-offset-* 을 세팅한다. 스킨(rm2000)은 320×240
      (RM2003 해상도) 기준으로 저작됐는데 예전에는 640×480 에 transform 없이 붙어

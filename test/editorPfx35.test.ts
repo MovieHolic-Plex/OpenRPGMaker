@@ -685,10 +685,11 @@ describe("editorPanelsSuite8", () => {
         const container = renderMonsterTab(deleteLog);
         const search = container.querySelector<HTMLInputElement>('input[type="search"]')!;
         search.value = asset.id; search.dispatchEvent(new Event("input"));
-        // 검색은 100ms 뒤에 목록을 다시 그린다. 그 전에 세면 페이지 전체가 남는다 — 고정 대기 대신 다시 그려질 때까지 본다(바쁜 CI 에서 120ms 고정 대기가 빗나갔다).
-        await vi.waitFor(() => expect(container.querySelectorAll(".rm-asset-card")).toHaveLength(1), { timeout: 2000, interval: 25 });
+        // 검색은 100ms 뒤에 걸러진다(resourceEntryList). 바로 세면 페이지 전체(80)가 남는다.
+        await vi.waitFor(() => {
+          expect(container.querySelectorAll(".rm-asset-card")).toHaveLength(1);
+        });
         const cards = [...container.querySelectorAll(".rm-asset-card")];
-        expect(cards).toHaveLength(1);
         expect(cards.filter((card) => card.textContent?.includes("직접 올린 몬스터"))).toHaveLength(1);
 
         (cards.find((card) => card.textContent?.includes("직접 올린 몬스터")) as HTMLElement).click();

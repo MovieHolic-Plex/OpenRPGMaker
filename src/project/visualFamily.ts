@@ -45,6 +45,9 @@ export function faceFamilyOf(project: VisualFamilyContext | undefined, resourceI
   if (partyMatch) {
     return partyMatch[1] === "people" ? "fantasy-people-face" : "fantasy-creature-face";
   }
+  if (/^generated-faceset-missing-fantasy-people\d+-(\d+)$/u.test(id)) {
+    return "fantasy-people-face";
+  }
   match = /^easyrpg-faceset-(actor1|actor2|people1|people2|monster)-(\d+)$/u.exec(id);
   if (match) {
     if (match[1] === "monster") return "fantasy-creature-face";

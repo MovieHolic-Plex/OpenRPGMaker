@@ -6,9 +6,12 @@ import { builtinGeneratedResourceIds, resolveAssetResourceUrl } from "@/assets/g
 import { resolveAppearancePortrait } from "@/project/characterAppearances";
 import type { Project } from "@/project/types";
 import {
+  CAST_PORTRAIT_SETS,
+  FANTASY_PEOPLE_PORTRAIT_SETS,
   MODERN_PORTRAIT_EXPRESSIONS,
   MODERN_PORTRAIT_SETS,
   SHARED_PORTRAIT_ASSETS,
+  SHARED_PORTRAIT_DIALOGUE_EXPRESSIONS,
   dialogueFaceForEmotion,
   findSharedPortrait,
   sharedExpressionSetIdOf,
@@ -17,9 +20,14 @@ import {
 } from "@/assets/sharedPortraitAssets";
 
 describe("공용 표정 세트 흉상·전신", () => {
-  it("76세트 × 2모양 × 16표정 + 현대 연애 25세트 × 2모양 × 5표정 = 2682장이고 파일이 모두 있다", () => {
+  it("76세트 × 2모양 × 16표정 + 현대 연애 25세트 + 캐스트 흉상 + FantasyPeople 초상 파일이 모두 있다", () => {
     expect(FACE_EXPRESSION_SETS).toHaveLength(76);
-    expect(SHARED_PORTRAIT_ASSETS).toHaveLength(2432 + MODERN_PORTRAIT_SETS.length * 2 * MODERN_PORTRAIT_EXPRESSIONS.length);
+    expect(SHARED_PORTRAIT_ASSETS).toHaveLength(
+      2432
+      + MODERN_PORTRAIT_SETS.length * 2 * MODERN_PORTRAIT_EXPRESSIONS.length
+      + CAST_PORTRAIT_SETS.length * SHARED_PORTRAIT_DIALOGUE_EXPRESSIONS.length
+      + FANTASY_PEOPLE_PORTRAIT_SETS.length * 2,
+    );
     const missing = SHARED_PORTRAIT_ASSETS.filter((asset) => !existsSync(path.join("public", asset.path))).map((asset) => asset.path);
     expect(missing).toEqual([]);
   });
@@ -57,6 +65,8 @@ describe("공용 표정 세트 흉상·전신", () => {
     expect(sharedExpressionSetIdOf("shared-people1-girl-expressions-07")).toBe("shared-people1-girl-expressions");
     expect(sharedExpressionSetIdOf("shared-people1-girl-expressions-bust-angry")).toBe("shared-people1-girl-expressions");
     expect(sharedExpressionSetIdOf("easyrpg-faceset-people1-01")).toBe("shared-people1-girl-expressions");
+    expect(sharedExpressionSetIdOf("generated-faceset-missing-fantasy-people1-00")).toBe("shared-fp-village-blacksmith-expressions");
+    expect(dialogueFaceForEmotion("shared-fp-village-blacksmith-expressions-bust-base", "happy", undefined)).toBe("shared-fp-village-blacksmith-expressions-bust-base");
     expect(sharedExpressionSetIdOf("easyrpg-faceset-actor5-01")).toBeUndefined();
   });
 

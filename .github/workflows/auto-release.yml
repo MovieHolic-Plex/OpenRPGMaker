@@ -1,25 +1,28 @@
 name: auto-release
 
-# 조건 기반 자동 릴리스 (오너 2026-11-24 도입 → 2026-11-28 실질 30분 주기 자동 배포 확정).
-# 15분마다 판정하고, 아래를 모두 만족할 때만 기존 릴리스 경로(release/next PR → ci-fast·
-# 필요 시 app-update-e2e → merge-pr → 태그·초안 → desktop-release 검증 뒤 발행)를 탄다.
+# 조건 기반 자동 릴리스 (오너 2026-11-24 도입 → 2026-11-28 30분 주기 → 2026-11-29 병목 해소·고속 주기).
+# 5분마다 mdc2-fast 에서 판정하고, 아래를 모두 만족할 때만 기존 릴리스 경로(release/next PR →
+# origin/main ci-fast 초록 재사용 또는 release/next ci-fast·필요 시 app-update-e2e → squash → 태그·초안 → desktop-release 검증 뒤 발행)를 탄다.
 # 판정·이유는 매 회차 이 실행의 요약과 아티팩트 JSON 에 남는다.
 #   (1) 지난 발행 태그 이후 사용자 체감 변경(feat/fix) 1개 이상
-#   (2) 마지막 발행에서 15분(0.25시간) 이상 (빌드 ~12분 + 쿨다운 15분 = 실질 ~30분 간격)
+#   (2) 마지막 발행에서 10분 이상 (빌드 ~5.5분 + 쿨다운 10분 + 5분 크론 = 실질 ~15~18분 간격)
 #   (3) 열린 PR 에 hold-release 라벨 없음
-#   + 최근 24시간 48판 미만, 산출물 대기 중인 초안 없음, 열린 release/next PR 없음
-#   + ci-full 은 밤 1회 회귀 감시로 분리(requireCiFull: false), 릴리스 전에는 ci-fast + 필요 시 app-update-e2e 로 검증
+#   + 최근 24시간 72판 미만, 산출물 대기 중인 초안 없음, 열린 release/next PR 없음
+#   + ci-full 은 밤 1회 회귀 감시로 분리(requireCiFull: false), 릴리스 전에는 origin/main ci-fast 초록 재사용(또는 release/next ci-fast) + 필요 시 app-update-e2e 로 검증
 # 규칙 숫자는 scripts/lib/releaseGate.mjs 의 AUTO_RELEASE_RULES 한 곳에 있다. 문서: openwiki/release-and-version.md 「조건 기반 자동 릴리스」.
+#
+# 러너(2026-11-29): PR ci-related-tests 폭주 시 ubuntu-latest 호스티드 큐가 6~10분 밀려 decide 가 묶였다(v0.446.1 실측 359s 대기).
+# 초경량 판정(sparse checkout 4파일·node 1회)이므로 유휴 mdc2-fast 에서 즉시(큐 ~2초) 실행한다.
 #
 # 토큰: 저장소 Actions 설정이 GITHUB_TOKEN 의 PR 생성을 막으면 ① 단계에서 멈추고 이슈에 남긴다.
 #   RELEASE_BOT_TOKEN 시크릿이 있으면 그것을 쓴다(없으면 github.token).
-#   GITHUB_TOKEN 의 푸시는 다른 워크플로를 깨우지 않아서, release/next 의 ci-fast 는 스크립트가 직접 디스패치한다.
+#   GITHUB_TOKEN 의 푸시는 다른 워크플로를 깨우지 않아서, 필요 시 release/next 의 ci-fast 는 스크립트가 직접 디스패치한다.
 #
 # 수동 실행의 기본은 건조 실행(dry_run=true)이다 — 판정만 하고 아무것도 쓰지 않는다.
 
 on:
   schedule:
-    - cron: "7,22,37,52 * * * *"
+    - cron: "2,7,12,17,22,27,32,37,42,47,52,57 * * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -41,7 +44,7 @@ concurrency:
 jobs:
   decide:
     if: github.repository == 'MovieHolic-Plex/OpenRPGMaker'
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event_name != 'pull_request_target' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON('["self-hosted","linux","x64","mdc2","mdc2-fast"]') || 'ubuntu-latest' }}
     # merge-pr 가 ci-fast 를 최대 60분 기다린다.
     timeout-minutes: 90
     steps:
