@@ -27,7 +27,7 @@
     "추리: 폭풍의 저택"
   ],
   "presetGuide": {
-    "story-cutscene": "대화·조사·선택 중심. 웹소설·연애·추리·회상·코미디 대부분이 여기",
+    "story-cutscene": "전투 없는 대화·선택·관계·서사 중심(연애·일상·드라마·회상 등). 전투·모험이면 adventure-jrpg, 추리·저택 탐색이면 horror-gallery, 실시간 전투면 action-rpg를 고른다",
     "adventure-jrpg": "마을·필드·던전·턴제 전투·파티",
     "monster-collect": "몬스터를 만나 포획·육성·체육관 도전",
     "horror-gallery": "퍼즐·탐색 호러(미술관·저택)",
