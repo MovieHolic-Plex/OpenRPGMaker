@@ -83,8 +83,14 @@ const MISSING_FACE_NAMES = {
   "missing-fantasy-people1": [
     "마을 대장장이 장인", "마법학회 우등생", "숲 엘프 궁수", "진홍 베레모 음유시인",
     "태양성전 여기사", "철권 무도가 사부", "별빛 연금술사 소녀", "화염수염 룬 전사",
-    "달빛 신사 무녀", "태엽 거리 명탐정", "숲속 약초사 소년", "빈 칸",
-    "빈 칸", "빈 칸", "빈 칸", "빈 칸",
+    "달빛 신사 무녀", "태엽 거리 명탐정", "숲속 약초사 소년", "창해 해적 선장",
+    "장미 결투 펜서", "별지기 점성술사", "백은 성녀 클레릭", "교황청 대주교",
+  ],
+  "missing-fantasy-people2": [
+    "역병 의사 약제사", "등짐 보부상 행상인", "모험가 길드 접수원", "주점 간판 웨이트리스",
+    "왕실 주방장 셰프", "백수염 대현자", "은랑 수인 무사", "고양이 수인 의적",
+    "용인족 진홍 창기사", "칠흑 가면 마검사", "암흑 교단 사령술사", "탄광 곡괭이 광부",
+    "항구 노선원 어부", "황금 사자 국왕", "사파이어 왕비", "푸른 왕세자",
   ],
 };
 
@@ -107,6 +113,7 @@ const SHEETS = [
   sheet("assets/generated/faceset/missing-party-vehicles.png", "generated-faceset-missing-party-vehicles", "missing"),
   // 2026-11-29: FantasyPeople 1~2 짝 얼굴 (48x48, 24색 도트화 — 흉상·전신 초상과 1:1 쌍).
   sheet("assets/generated/faceset/missing-fantasy-people1.png", "generated-faceset-missing-fantasy-people1", "missing"),
+  sheet("assets/generated/faceset/missing-fantasy-people2.png", "generated-faceset-missing-fantasy-people2", "missing"),
 ];
 
 function sheet(sheetPath, sheetResourceId, origin) {
