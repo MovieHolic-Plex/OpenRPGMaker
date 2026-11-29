@@ -17,8 +17,8 @@ export type ImageGenerationNotice = {
 };
 
 /**
- * 캔버스 위 상시 띠 — 잠금 막(ai-lock-scrim)과 같은 판단이되, 조수 패널을 접어 둔 사용자도 보게 한다.
- * 메뉴를 열지 않아도 보이는 자리이고, 판정과 문장은 imageGenerationNotice 한 곳에서만 온다.
+ * 그림 생성이 없을 때의 안내. 캔버스 위 상시 띠로는 더 이상 붙이지 않는다 — 그 자리는 맵에 돌려줬다.
+ * AI 설정은 프로젝트 메뉴에 있고, 그림 도구가 실제로 막히면 차단 모달(reportImageGenerationUnavailable)이 같은 문장을 말한다.
  */
 export function createImageGenerationNotice(options: { readonly onOpenSettings: () => void }): ImageGenerationNotice {
   const element = el("div", {
