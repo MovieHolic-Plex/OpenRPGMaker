@@ -65,17 +65,63 @@
 .editor-layout .map-sidebar-section .map-tree-panel .map-item.active .map-tree-name { font-weight: 500; }
 .editor-layout .map-sidebar-section .map-tree-panel .map-tree-filter.is-facets-only { padding: 0 6px 4px; }
 
+/* 맵 트리와 타일 팔레트를 나눈다. 팔레트는 카드 높이만큼 열 아래에 붙고, 맵 목록이 위를 채운다.
+   드래그하면 팔레트 높이를 열의 28–78%로 고정하고, 더블클릭하면 다시 내용 높이다.
+   왼쪽 도크 격자(팔레트 1fr + 빈 맵 트리 300px)는 이 열 안에서는 쓰지 않는다 — 맵은 위의 섹션이다. */
+.editor-layout .ai-chat-sidebar.left-column .left-column-body { --left-palette-share: auto; }
+.editor-layout .ai-chat-sidebar.left-column .left-column-body > .ai-thread-gamewide {
+  flex: 0 0 auto; max-height: 16%; min-height: 0; overflow: auto;
+}
+.editor-layout .ai-chat-sidebar.left-column .left-column-body > .map-sidebar-section {
+  flex: 1 1 0; min-height: 56px; overflow: auto;
+}
+.editor-layout .ai-chat-sidebar.left-column .left-column-body > .left-column-split {
+  flex: 0 0 8px; height: 8px; cursor: row-resize; position: relative; background: transparent;
+}
+.editor-layout .ai-chat-sidebar.left-column .left-column-body > .left-column-split::after {
+  content: ""; position: absolute; left: 18%; right: 18%; top: 3px; height: 2px; border-radius: 1px;
+  background: var(--border-subtle);
+}
+.editor-layout .ai-chat-sidebar.left-column .left-column-body > .left-column-split:hover::after,
+.editor-layout .ai-chat-sidebar.left-column .left-column-body > .left-column-split:focus-visible::after {
+  background: var(--accent);
+}
+.editor-layout .ai-chat-sidebar.left-column .left-column-body > .left-panel.ai-chat-sidebar-tools {
+  flex: 0 1 var(--left-palette-share, auto); min-height: 0; max-height: 78%; width: 100%; max-width: none;
+  display: flex; flex-direction: column; justify-content: flex-end; grid-template-rows: none; overflow: hidden;
+  padding: 0; background: transparent; border: 0;
+}
+.editor-layout .ai-chat-sidebar.left-column .left-panel > .left-panel-stack {
+  flex: 0 1 auto; min-height: 0; height: auto; max-height: 100%; overflow: hidden;
+}
+
 /* 타일 섹션 — 옛 2열 격자 대신 위에서 아래로 쌓는다. 그림 칸이 남는 높이를 다 가진다. */
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] { background: transparent; border: 0; box-shadow: none; padding: 0; border-radius: 0; }
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-work-pane.is-paint:has(> .tile-section-head),
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-work-pane.is-event:has(> .tile-section-head) {
-  display: flex; flex-direction: column; gap: 4px; min-height: 0; height: 100%; padding: 0;
+  display: flex; flex-direction: column; gap: 4px; min-height: 0; padding: 0;
 }
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-work-pane.is-paint:has(> .tile-section-head) { height: auto; }
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-work-pane.is-event:has(> .tile-section-head) { height: 100%; }
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-work-pane:has(> .tile-section-head) > .palette-smart,
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-work-pane:has(> .tile-section-head) > .chipset-sheet,
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-work-pane:has(> .tile-section-head) > [data-testid="tile-palette"],
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-work-pane:has(> .tile-section-head) > [data-testid="palette-event-pane"] {
   flex: 1 1 0; min-height: 0;
+}
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-work-pane.is-paint:has(> .tile-section-head) > .palette-smart {
+  flex: 0 0 auto;
+}
+/* 낱장 탭의 칸 격자는 이름 있는 묶음 뒤에 남겨 두되 자리를 차지하지 않는다. */
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-work-pane:has(> .tile-section-head) > .chipset-sheet.palette-raw-sheet {
+  flex: 0 0 auto;
+  height: 0;
+  min-height: 0;
+  max-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  visibility: hidden;
 }
 .tile-section-head { display: flex; align-items: center; gap: 6px; flex: none; min-height: 24px; padding: 6px 8px 2px; }
 .tile-section-title {
@@ -114,12 +160,50 @@
 .tile-view-filters[hidden] { display: none; }
 .tile-brush-settings { display: flex; flex-direction: column; gap: 4px; flex: none; padding: 4px 2px 6px; border-radius: 8px; background: var(--bg-inset); }
 
-/* 카드는 목업처럼 그림만 — 이름은 카드 title·스크린 리더 이름으로 남는다. */
+/* 옛 카드는 그림만 보였다. 브러시·낱장 이름은 화면에 남긴다. */
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-card-name { display: none; }
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-brush-card .palette-card-name,
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-brush-badge,
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-brush-sub,
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-adv-label { display: block; }
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-card { padding: 2px; }
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-card-window,
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-card-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-card-window.is-brush,
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-card-grid.is-brush { grid-template-columns: repeat(3, max-content); justify-content: start; gap: 6px; }
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-brush-card {
+  flex-direction: column;
+  align-items: stretch;
+  box-sizing: content-box;
+  width: 64px;
+  padding: 0;
+  border-radius: 8px;
+  background: var(--bg-raised);
+  box-shadow: var(--shadow-pop);
+  overflow: visible;
+}
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-brush-card .palette-card-name {
+  padding: 0 0 2px;
+  white-space: nowrap;
+}
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-smart-chip.is-active,
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-smart-chip[aria-pressed="true"] {
+  background: var(--accent-muted);
+  color: var(--accent);
+}
+.tile-section-head.is-plain .tile-section-title > span:first-child { flex: none; color: var(--text-3); font-weight: 600; }
+.tile-section-head.is-plain .tile-section-tileset.is-label {
+  color: var(--text-1);
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-catalog-search { padding-left: 28px; }
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-smart-tabs { background: transparent; padding: 0 6px; }
+/* 맥락 공개형: 옛 「타일 · 타일셋」 머리는 숨기고, 이름·검색·⋯ 가 그 자리를 대신한다. */
+.palette-work-pane.is-paint:has(.palette-context-head) > .tile-section-head { display: none; }
 
 /* 폰 폭: 펼친 왼쪽 열(aside)이 캔버스 위에 덮도록 기준 상자를 만든다 — 덮는 규칙은 18-assistant-deck.css(vm-qa15 묶음 1). */
 @media (max-width: 699px) {

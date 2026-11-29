@@ -41,9 +41,15 @@ import { paletteHasSmartCatalog } from "@/editor/panels/tilePaletteCatalog";
 import {
   clearSmartTerrainSelection,
   currentPaletteView,
+  ensurePaletteHoverCaption,
+  installPaletteTileContextMenu,
+  isRawPaletteSheetOpen,
+  makePaletteAdvancedBrowser,
+  makePaletteContextChrome,
   makePaletteSmartBody,
-  makePaletteSmartTabs,
   PALETTE_SMART_PANEL_ID,
+  preparePaletteTileReveal,
+  setRawPaletteSheetOpen,
   smartPaletteInputToken,
 } from "@/editor/panels/tilePaletteSmart";
 import { tileDisplayLabelForIndex } from "@/project/defaults/chipsetMapping";
@@ -57,10 +63,10 @@ import { captureFocus, restoreFocus, applyRovingTabindex } from "@/editor/panels
 import { ensureReliefSidePanel } from "@/editor/panels/reliefToolbar";
 
 // ── 좌패널 팔레트 ─────────────────────────────────────────────────────────────
-// 메타데이터가 있는 타일셋은 지형 / 프리팹 / 최근 / 개별 타일 네 탭이다
-// (tilePaletteCatalog.ts · tilePaletteSmart.ts). 지형 카드는 오토타일 대표 칸을
-// 고르고 기존 엔진이 이웃을 맞춘다. 프리팹 카드는 paletteStampFromKit 스탬프다.
-// 개별 타일 탭과, 그룹·킷이 없는 타일셋은 예전 격자·검색·7분류를 그대로 쓴다.
+// 메타데이터가 있는 타일셋은 브러시 / 낱장 타일(고급) 두 탭이다
+// (tilePaletteCatalog.ts · tilePaletteSmart.ts). 브러시 카드는 오토타일 대표 칸을
+// 고르거나 paletteStampFromKit 스탬프를 켠다. 낱장 탭은 용도별 이름과, 접어 둔 칸 격자를 둔다.
+// 그룹·킷이 없는 타일셋은 예전 격자·검색·7분류를 그대로 쓴다.
 
 // 분류 목록과 필터 계산은 panels/tilePaletteFilter.ts 로 옮겼다 — 구조물 편집기도 같은
 // 검색·분류를 쓰는데, 여기 있던 비공개 함수는 아래 모듈 전역을 직접 읽어서 그대로
@@ -389,6 +395,7 @@ export function renderTilePalette(container: HTMLElement): void {
 
   const inputs = paletteRenderInputs();
   if (inputs) renderedPaletteInputs.set(container, { shell: liveShell, inputs });
+  ensurePaletteHoverCaption();
   applyRovingTabindex(container);
   restoreFocus(container, focusSnapshot);
   if (palette && previousPaletteScroll) restorePaletteScroll(container, palette, previousPaletteScroll);
@@ -563,12 +570,39 @@ function makeTileSection(label: string, tileset: TilesetDef | undefined, map: Ga
   return [header, body];
 }
 
-const PALETTE_VIEW_LABEL: Readonly<Record<string, string>> = { terrain: "지형", prefab: "프리팹", recent: "최근", tiles: "타일" };
-
 /**
- * 머리의 「전체 ▾」와 그 아래 접힌 칸. 보기 탭·검색·분류 칩·필터 줄은 이 칸으로 옮긴다 — 목업은 머리 바로 아래가 그림 칸이다.
+ * 머리의 「찾기 ▾」와 그 아래 접힌 칸. 붓 설정·타일셋 바꾸기·옛 분류 셀렉트는 여기 둔다.
+ * 브러시·낱장 탭과 검색은 접지 않고 머리 바로 아래에 둔다.
  * 접혀도 DOM 에 남아 제자리 필터 갱신(refreshPaletteFilter)과 키보드가 그대로 닿는다.
  */
+function plainPaletteHeader(head: HTMLElement, tilesetName: string, filters: HTMLElement): void {
+  head.classList.add("is-plain");
+  const toggle = head.querySelector<HTMLElement>('[data-testid="palette-view-filters-toggle"]');
+  if (toggle) toggle.hidden = !isRawPaletteSheetOpen();
+  if (isRawPaletteSheetOpen()) filters.hidden = false;
+  head.querySelector(".tile-section-dot")?.remove();
+  const visibleName = head.querySelector<HTMLElement>(".tile-section-tileset.is-label");
+  if (visibleName) visibleName.textContent = shortTilesetHeading(tilesetName);
+  // 「찾기」는 목업에 없다. 그 칸에 넣어 둔 붓 설정만 머리로 돌려 다시 열 수 있게 한다.
+  const settingsToggle = filters.querySelector<HTMLElement>('[data-testid="palette-brush-settings-toggle"]');
+  if (settingsToggle) head.append(settingsToggle);
+  const tilesetButton = filters.querySelector<HTMLButtonElement>('[data-testid="palette-tileset-name"]');
+  if (tilesetButton && visibleName) {
+    visibleName.setAttribute("role", "button");
+    visibleName.tabIndex = 0;
+    visibleName.addEventListener("click", () => tilesetButton.click());
+    visibleName.addEventListener("keydown", (event: KeyboardEvent) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      tilesetButton.click();
+    });
+  }
+}
+
+function shortTilesetHeading(name: string): string {
+  return name.replace(/\s*\([^)]*\)\s*/gu, " ").replace(/\s*도시\s*$/u, "").replace(/\s+/g, " ").trim();
+}
+
 function attachPaletteFilters(head: HTMLElement, label: string): HTMLElement {
   const open = isPaletteFiltersOpen();
   const body = el("div", {
@@ -681,27 +715,38 @@ function makePaletteSurface(input: {
   }
   const smart = paletteHasSmartCatalog(tileset);
   const smartView = smart ? currentPaletteView(tileset) : "tiles";
-  const filterLabel = smart ? PALETTE_VIEW_LABEL[smartView] ?? "전체"
+  const filterLabel = smart
+    ? "찾기"
     : TILE_CATEGORIES.find((category) => category.id === activeTileCategory)?.label ?? "전체";
   const filters = attachPaletteFilters(sectionHead!, filterLabel);
   root.insertBefore(filters, settings!);
-  if (smart) filters.append(makePaletteSmartTabs(tileset, () => {
+  if (smart && sectionHead) plainPaletteHeader(sectionHead, tileset.name, filters);
+  const rerenderPalette = (): void => {
     if (tileSearchRenderTimer !== null) {
       clearTimeout(tileSearchRenderTimer);
       tileSearchRenderTimer = null;
     }
     resetChipsetScroll = true;
     renderPalettePreservingViewport();
-  }));
+  };
+  if (smart && smartView === "tiles") root.append(makePaletteContextChrome(tileset, rerenderPalette));
   if (smart && smartView !== "tiles") {
     const catalogBody = makePaletteSmartBody(tileset, renderPalettePreservingViewport, selectPaletteTile);
-    // 검색칸·분류 칩·「모두 …」 안내는 「전체 ▾」 칸으로 — 그림 칸만 남긴다.
-    for (const node of Array.from(catalogBody.children)) {
-      if (node instanceof HTMLElement && node.dataset.testid !== "palette-smart-body" && node.dataset.testid !== "palette-search-results") filters.append(node);
-    }
     root.append(catalogBody);
     settingsTail();
     return { root, palette: catalogBody, sheetSlot: null };
+  }
+  if (smart && smartView === "tiles" && !isRawPaletteSheetOpen()) {
+    root.append(makePaletteAdvancedBrowser(tileset, renderPalettePreservingViewport, selectPaletteTile));
+  }
+  if (smart && smartView === "tiles" && isRawPaletteSheetOpen()) {
+    root.append(el("button", {
+      class: "palette-raw-toggle",
+      text: "이름 있는 타일",
+      attrs: { type: "button" },
+      dataset: { testid: "palette-named-tiles-toggle" },
+      on: { click: () => { setRawPaletteSheetOpen(false); rerenderPalette(); } },
+    }));
   }
   const visibleTiles = filteredTileIdSet(tileset);
   filters.append(makePaletteFilterBar(tileset, tileLayer, state.selectedTile));
@@ -729,8 +774,10 @@ function makePaletteSurface(input: {
         visibleTiles,
       }));
   palette.dataset.retainKey = paintSheetRetainKey(tileset, tileLayer);
-  // 네 탭의 aria-controls 가 가리키는 자리 — 개별 타일 탭에서는 이 시트가 탭 본문이다.
-  if (smart) palette.id = PALETTE_SMART_PANEL_ID;
+  // 탭의 aria-controls. 이름 있는 묶음이 보일 때는 그 본문이 id 를 갖고, 칸 격자를 연 때만 시트가 가진다.
+  // 시트를 남겨 두면 숨은 판이 같은 id 를 계속 쥐어 탭이 숨은 판을 가리킨다.
+  if (smart && isRawPaletteSheetOpen()) palette.id = PALETTE_SMART_PANEL_ID;
+  else if (palette.id === PALETTE_SMART_PANEL_ID) palette.removeAttribute("id");
   if (retainedSheet) {
     // 살린 판은 칸을 다시 짓지 않는다 — 그림(이식 베이크)과 필터·선택만 제자리에서 맞춘다.
     applyPaletteSheetImage(palette, tilesetImageUrl(tileset));
@@ -741,6 +788,10 @@ function makePaletteSurface(input: {
   if (usesSourceSheet(tileset)) palette.dataset.sheetZoom = String(sheetZoom);
   if (showQuickTileNumbers) palette.classList.add("show-index");
   else palette.classList.remove("show-index");
+  // 낱장 탭의 기본은 이름 있는 묶음이다. 칸 격자는 DOM 에 남겨 두되 높이를 주지 않는다.
+  if (smart && smartView === "tiles" && !isRawPaletteSheetOpen()) palette.classList.add("palette-raw-sheet");
+  else palette.classList.remove("palette-raw-sheet");
+  installPaletteTileContextMenu(root, tileset, selectPaletteTile, renderPalettePreservingViewport);
   // 살린 시트는 제자리에 두므로 새 판에는 자리표시자만 둔다(swapPaneAroundSheet 가 앞뒤를 시트 둘레로 옮긴다).
   const sheetSlot: Node | null = retainedSheet ? document.createComment("palette-sheet-slot") : null;
   root.append(sheetSlot ?? palette);
@@ -1267,6 +1318,8 @@ export function revealPaletteTileFromMap(tile: number): void {
   // 필터가 걸려 있으면 집은 타일이 팔레트에서 숨어 있을 수 있다. rm2k 팔레트는
   // 선택 타일을 필터 예외로 항상 그리므로(passesFilter) 리빌 대상은 존재한다.
   pendingRevealSelectedTile = true;
+  const tileset = currentTilesetForPalette();
+  if (tileset) preparePaletteTileReveal(tileset);
   const root = document.querySelector<HTMLElement>('[data-testid="left-palette-root"]');
   if (root) renderTilePalette(root);
   else {

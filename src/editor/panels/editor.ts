@@ -805,7 +805,7 @@ function renderPersistenceModeBanner(): HTMLElement | null {
 export function persistenceModeBannerText(reason: string, saveSkipped: boolean, isDemo = false): string {
   if (reason === "dev-showcase" && isDemo) return "예제 — 저장하려면 내보내기";
   if (reason === "dev-showcase" && saveSkipped) {
-    return "임시 세션입니다. 작업은 이 탭에만 있어요. 보존하려면 내보내세요.";
+    return "임시 세션";
   }
   if (reason === "dev-showcase") return "개발 모드 — 이 브라우저에만 저장됩니다.";
   return "복구 모드 — 온라인 저장을 잠시 사용할 수 없습니다. 작업을 다시 열어 연결을 복구하거나 '내보내기'로 백업하세요.";
@@ -814,7 +814,7 @@ export function persistenceModeBannerText(reason: string, saveSkipped: boolean, 
 /** 내보낸 뒤의 배너 — 언제 내보냈는지와, 그 뒤 바뀐 것은 다시 내보내야 한다는 사실만 말한다. */
 function temporarySessionExportedBannerText(at: number): string {
   const time = new Date(at).toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" });
-  return `임시 세션입니다. ${time}에 파일로 내보냈어요. 그 뒤에 바꾼 내용은 다시 내보내세요.`;
+  return `임시 세션 · ${time}`;
 }
 
 function projectExportNodeElement(): HTMLElement {
