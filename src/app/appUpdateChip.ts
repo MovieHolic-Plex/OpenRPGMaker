@@ -1112,7 +1112,14 @@ export function renderAppUpdateChip(options: AppUpdateChipOptions): { readonly e
 
   const paint = (status: AppUpdateStatus): void => {
     currentStatus = status;
-    if (busy) return;
+    if (busy) {
+      if (status.state.kind !== "error") return;
+      // setImmediate 로 실행된 quitAndInstall 이 비동기 오류 이벤트로 실패하면 잠금을 풀고 오류를 알린다.
+      busy = false;
+      busyStatusText = "";
+      button.disabled = false;
+      toast(status.state.message, "error");
+    }
     const view = appUpdateIndicatorView(status.state);
     currentView = view;
     const visible = view !== null;
@@ -1227,7 +1234,11 @@ export function renderAppUpdateControl(options: AppUpdateControlOptions = {}): {
   };
 
   const paint = (status: AppUpdateStatus): void => {
-    if (busy) return;
+    if (busy) {
+      if (status.state.kind !== "error") return;
+      busy = false;
+      button.disabled = false;
+    }
     const view = appUpdateButtonView(status);
     currentAction = view.action;
     const spinning = status.state.kind === "checking" || (status.state.kind === "downloading" && status.state.percent === undefined);
