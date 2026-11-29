@@ -2,6 +2,7 @@ import "@/styles/shell/object-palette.css";
 import { el } from "@/util/dom";
 import { isObjectEditMode } from "@/editor/objectEditMode";
 import { createLeftPropsPane } from "@/editor/panels/leftPropsPane";
+import { PALETTE_KIND_TOGGLE_TESTID, paletteKindToggle } from "@/editor/panels/paletteKindToggle";
 import { editorState } from "@/editor/editorState";
 import type { Layer } from "@/editor/editorState";
 import { recentTilesView, recordRecentTile } from "@/editor/panels/tileBrushTools";
@@ -133,7 +134,7 @@ interface InPlacePalette {
 function isAuxiliaryPaletteChild(node: Node): boolean {
   if (!(node instanceof HTMLElement)) return false;
   const testid = node.dataset.testid;
-  return testid === "relief-side-panel" || testid === "rule-audit-panel" || testid === "map-history-panel";
+  return testid === PALETTE_KIND_TOGGLE_TESTID || testid === "relief-side-panel" || testid === "rule-audit-panel" || testid === "map-history-panel";
 }
 
 function clearNonAuxiliaryChildren(container: HTMLElement): void {
@@ -144,7 +145,10 @@ function clearNonAuxiliaryChildren(container: HTMLElement): void {
 
 function mountPaletteShell(container: HTMLElement, shell: HTMLElement): void {
   clearNonAuxiliaryChildren(container);
-  const firstAux = Array.from(container.childNodes).find(isAuxiliaryPaletteChild) ?? null;
+  // 「기물 | 타일」 스위치는 늘 맨 위 — 셸은 그 뒤, 나머지 보조 패널 앞에 단다.
+  const kindToggle = paletteKindToggle();
+  if (container.firstChild !== kindToggle) container.prepend(kindToggle);
+  const firstAux = Array.from(container.childNodes).find((node) => node !== kindToggle && isAuxiliaryPaletteChild(node)) ?? null;
   if (firstAux) container.insertBefore(shell, firstAux);
   else container.append(shell);
   ensureReliefSidePanel(container);
