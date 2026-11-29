@@ -278,10 +278,16 @@
   background: var(--bg-inset);
 }
 
-.ai-assistant-settings-sheet {
+.ai-deck-rail > .ai-assistant-settings-sheet {
+  top: calc(100% + 6px);
+  right: 8px;
+  bottom: auto;
+  left: auto;
   display: grid;
   gap: 2px;
-  width: min(260px, 92%);
+  width: min(260px, calc(100% - 16px));
+  max-height: min(420px, 70vh);
+  overflow: auto;
   padding: 8px;
   background: var(--bg-surface);
   border: 1px solid var(--border-default);
