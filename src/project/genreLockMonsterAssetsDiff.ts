@@ -1,3 +1,6 @@
+/**
+ * @deprecated 2026-11-29 — 구형 약한 모델용 몬스터 자산 역방향 diff 가드. `toolRunner` 실행 차단은 해제됐다.
+ */
 // project/genreLockMonsterAssetsDiff.ts
 // 몬스터 자산 역방향 잠금의 사용처 판정(2026-10-17) — genreLockMonsterAssets.ts(허용·거부 표)의 짝이다.
 // 도구 실행이 만든 draft 에서 **새로 생기거나 바뀐** 몬스터 전용 칩셋·캐릭터 칩·얼굴·전투 그림·전투 스킨만 보고 거부한다 — 이미 그려진 것은 건드리지 않는다(기존 프로젝트 불변).

@@ -1,3 +1,6 @@
+/**
+ * @deprecated 2026-11-29 — 구형 약한 모델용 스틸 팩 차단 가드. `toolRunner` 실행 차단은 해제됐다.
+ */
 // editor/tools/stillPackGuard.ts
 // 조수 쓰기 도구가 그림 파일이 없는 스틸 팩 그림(oprn-pack-still-*, 설치 전·CDN 미설정)을 새로 참조하면 거부한다.
 // 타이틀·오프닝 레이어는 unsuitableOpeningStillMessage 가 먼저 막지만, 엔딩 그림·게임오버·그림 표시 명령처럼

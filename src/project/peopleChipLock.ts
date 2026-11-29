@@ -1,3 +1,6 @@
+/**
+ * @deprecated 2026-11-29 — 구형 약한 모델용 사람 칩 계열 잠금 가드. `toolRunner` 실행 차단은 해제됐다.
+ */
 // project/peopleChipLock.ts
 // 사람 칩 계열 잠금(2026-10-29) — 한 게임의 사람 캐릭터 칩(주인공·NPC·동료)은 한 계열만 쓴다.
 // RTP 사람(EasyRPG Actor·People)·REFMAP 변형 인물·CT·FF6풍 영웅·현대 인물·Scarloxy 트레이너는 그림체가 달라 한 마을에 섞이면 어색하다

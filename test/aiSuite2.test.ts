@@ -1124,6 +1124,9 @@ describe("conversationStore", () => {
       it("Given a machine-appended context footer When deriving a title Then only the human sentence survives", () => {
         expect(deriveTitle([user("우물을 놔줘\n\n[컨텍스트] 현재 맵: 이슬 장터 마을 (100x100)")])).toBe("우물을 놔줘");
         expect(deriveTitle([user("표지판을 세워줘")])).toBe("표지판을 세워줘");
+        expect(deriveTitle([user(
+          "[대상 구역] 「빈 들판」 · 좌표 (5,2)~(8,6) 4×5칸 · 추천 배치 칸 (6, 4)\n[작업 종류] 🧑 마을 주민 NPC 저작 (권장 도구: add_people)\n• 간단한 대사",
+        )])).toBe("🧑 마을 주민 NPC 저작");
       });
 
       it("Given a remote mirror failure When saving Then the failure is visible without losing the local record", async () => {

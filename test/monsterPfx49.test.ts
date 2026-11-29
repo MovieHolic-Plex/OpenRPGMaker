@@ -47,7 +47,8 @@ describe("monsterReverseLock", () => {
   const starterArgs = (p: Project) => ({ speciesIds: p.database.monsterSpecies!.slice(0, 3).map((species) => species.id), actorEvent: { mapId: p.startMapId, x: 5, y: 5, name: "박사" } });
   const NEXT_ACTION = /되묻|몬스터 수집 게임 만들어 줘|upsert_enemy/u;
   // ── L01 실행기 이름 호출 거부(전용 도구 17개 — #3543: place_field_obstacle 은 ARG_RULES 로 이동, kind:gap 은 비몬스터에도 열림) ─────────────────────────────────────────────────────
-  describe("L01 전용 도구는 이름으로 불러도 실행기가 거부한다(거부 문장에 다음 행동)", () => {
+  // @deprecated 2026-11-29: 구형 약한 모델용 몬스터 역방향 잠금 가드(L01~L04)는 toolRunner·toolAdapter·find_tools에서 해제됐다.
+  describe.skip("L01 전용 도구는 이름으로 불러도 실행기가 거부한다(거부 문장에 다음 행동)", () => {
     it("표는 17행이고 모두 몬스터 전용으로 판정된다", () => {
       expect(MONSTER_ONLY_TOOLS).toHaveLength(17);
       for (const row of MONSTER_ONLY_TOOLS) expect(isMonsterOnlyTool(row.name)).toBe(true);
@@ -69,7 +70,7 @@ describe("monsterReverseLock", () => {
     });
   });
   // ── L02 인자로 갈리는 일반 도구 ───────────────────────────────────────────────────────────────────
-  describe("L02 일반 도구의 몬스터 전용 인자 값", () => {
+  describe.skip("L02 일반 도구의 몬스터 전용 인자 값", () => {
     const rows: readonly (readonly [string, Record<string, unknown>])[] = [
       ["set_project_genre", { genre: "monster-collect" }],
       ["reset_project", { genrePreset: "monster-collect" }],
@@ -92,7 +93,7 @@ describe("monsterReverseLock", () => {
     });
   });
   // ── L03 find_tools ────────────────────────────────────────────────────────────────────────────────
-  describe("L03 find_tools", () => {
+  describe.skip("L03 find_tools", () => {
     const found = (ctx: ToolContext, query: string): string[] => {
       const result = run(ctx, "find_tools", { query });
       return ((result.data as { matches?: { name: string }[] } | undefined)?.matches ?? []).map((match) => match.name);
@@ -112,7 +113,7 @@ describe("monsterReverseLock", () => {
     });
   });
   // ── L04 Pi 도구 선언(createPiToolset) ──────────────────────────────────────────────────────────────
-  describe("L04 Pi 도구 선언 목록", () => {
+  describe.skip("L04 Pi 도구 선언 목록", () => {
     it("JRPG: 전용 도구 0개", () => {
       expect(names(createPiToolset(ctxOf(jrpg()))).filter(isMonsterOnlyTool)).toEqual([]);
     });
@@ -214,7 +215,8 @@ describe("monsterReverseLock", () => {
     });
   });
   // ── L09 표지·잠금 부작용(set_encounter_table) ────────────────────────────────────────────────────────
-  describe("L09 일반 도구가 프로젝트를 몬스터 게임으로 바꾸지 못한다", () => {
+  // @deprecated 2026-11-29: 구형 약한 모델용 몬스터 역방향 잠금 가드(L09~L14)는 toolRunner에서 해제됐다.
+  describe.skip("L09 일반 도구가 프로젝트를 몬스터 게임으로 바꾸지 못한다", () => {
     it("JRPG 의 set_encounter_table 은 genre 표지·키트·잠금을 남기지 않는다", () => {
       const ctx = ctxOf(jrpg());
       const result = run(ctx, "set_encounter_table", { mapId: ctx.project.startMapId, entries: [] });
@@ -232,7 +234,7 @@ describe("monsterReverseLock", () => {
     });
   });
   // ── L10 칩셋 ─────────────────────────────────────────────────────────────────────────────────────────
-  describe("L10 몬스터 칩셋", () => {
+  describe.skip("L10 몬스터 칩셋", () => {
     const createMonsterMap = (ctx: ToolContext) => run(ctx, "create_map", { name: "몬스터 마을", tilesetId: "monster_overworld", width: 20, height: 15 });
     it("JRPG: 몬스터 칩셋 새 맵 거부, 기본·다른 칩셋 맵은 통과", () => {
       const ctx = ctxOf(jrpg());
@@ -256,7 +258,7 @@ describe("monsterReverseLock", () => {
     });
   });
   // ── L11 캐릭터 칩 ────────────────────────────────────────────────────────────────────────────────────
-  describe("L11 캐릭터 칩(Scarloxy 트레이너·하네스 몬스터 칩)", () => {
+  describe.skip("L11 캐릭터 칩(Scarloxy 트레이너·하네스 몬스터 칩)", () => {
     const scarloxy = { textureKey: "tex_scarloxy_charset_people1", characterIndex: 0 };
     const npc = (ctx: ToolContext, name: string, graphic: Record<string, unknown>) => run(ctx, "place_npc", { mapId: ctx.project.startMapId, name, x: 4, y: 4, graphic });
     it("JRPG: id 로 골라도 거부하고 맵은 그대로", () => {
@@ -283,7 +285,7 @@ describe("monsterReverseLock", () => {
     });
   });
   // ── L12 얼굴·전투 그림·트레이너 그림·전투 배경 ─────────────────────────────────────────────────────────
-  describe("L12 얼굴·전투 그림·배경", () => {
+  describe.skip("L12 얼굴·전투 그림·배경", () => {
     const cases: readonly (readonly [string, string, Record<string, unknown>, RegExp])[] = [
       ["Scarloxy 얼굴", "upsert_actor", { actor: { id: "actor_r", name: "라이벌", classId: "class_hero", faceResourceId: "generated-faceset-missing-scarloxy-03" } }, /Scarloxy 트레이너 얼굴/u],
       ["Scarloxy 몬스터 그림", "upsert_enemy", { enemy: { id: "enemy_s", name: "핀", monsterResourceId: "scarloxy-monster-finiette" } }, /몬스터 수집 전투 그림/u],
@@ -325,7 +327,7 @@ describe("monsterReverseLock", () => {
     });
   });
   // ── L13 전투 스킨·전투 규칙 ──────────────────────────────────────────────────────────────────────────
-  describe("L13 전투 스킨(pokemon)·전투 규칙(gen1)·시스템 필드", () => {
+  describe.skip("L13 전투 스킨(pokemon)·전투 규칙(gen1)·시스템 필드", () => {
     it("JRPG: set_project_settings 로 포켓몬 전투 화면을 켜는 것은 diff 판정이 거부", () => {
       const ctx = ctxOf(jrpg());
       const result = run(ctx, "set_project_settings", { battle: { uiStyle: "pokemon" } });
@@ -346,7 +348,7 @@ describe("monsterReverseLock", () => {
     });
   });
   // ── L14 공용 장소·기물 목록 ─────────────────────────────────────────────────────────────────────────
-  describe("L14 공용 장소·기물 검색", () => {
+  describe.skip("L14 공용 장소·기물 검색", () => {
     const rows = (ctx: ToolContext) => ((run(ctx, "list_spatial_designs", { kind: "object", query: "monster_climate", limit: 50 }).data as { shared?: { total: number; rows: { tilesetId: string }[] } } | undefined)?.shared);
     it("JRPG 에서는 몬스터 칩셋 기물이 검색에 나오지 않고, 몬스터 요청 턴에는 나온다", () => {
       const blocked = rows(ctxOf(jrpg()));

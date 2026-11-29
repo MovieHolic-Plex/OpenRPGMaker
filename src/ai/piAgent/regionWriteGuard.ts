@@ -163,8 +163,18 @@ function isAdditiveTilesetExtension(
       if (prevTs.terrain[i] !== nextTs.terrain[i]) return false;
     }
   }
-  if ((prevTs.look || nextTs.look) && !jsonEqual(prevTs.look, nextTs.look)) return false;
-  if (prevTs.autotileGroups !== nextTs.autotileGroups && !jsonEqual(prevTs.autotileGroups, nextTs.autotileGroups)) return false;
+  // 최초 1회 게임 겉모습(tileset.look) 배정은 허용(settleProjectLook / mapBundle.carryTilesetGrafts와 동일).
+  // 이미 정해진 look 의 변경·삭제만 차단한다.
+  if (prevTs.look && !jsonEqual(prevTs.look, nextTs.look)) return false;
+  if (prevTs.autotileGroups !== nextTs.autotileGroups) {
+    const prevGroups = prevTs.autotileGroups ?? [];
+    const nextGroups = nextTs.autotileGroups ?? [];
+    if (nextGroups.length < prevGroups.length) return false;
+    for (const group of prevGroups) {
+      const match = nextGroups.find((ng) => ng.id === group.id);
+      if (!match || !jsonEqual(group, match)) return false;
+    }
+  }
   const prevGrafts = prevTs.tileGrafts ?? [];
   const nextGrafts = nextTs.tileGrafts ?? [];
   if (nextGrafts.length < prevGrafts.length) return false;

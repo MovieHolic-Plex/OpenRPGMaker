@@ -77,19 +77,25 @@ html[data-ai-render="heavy"] .ai-right-dock .ai-chat-panel.is-workspace.is-left-
 
 /* 4. 상단 레일 — 군더더기 제거, 깔끔한 「● 조수」 + 3개 핵심 버튼(+ 새 대화 · ⋯ · ✕) */
 .ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-deck-rail {
-  padding: 10px 12px;
+  padding: 9px 12px;
   gap: 8px;
   background: var(--bg-surface);
   border-bottom: 1px solid var(--border-subtle);
   min-height: 42px;
 }
 
+.ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-deck-rail[data-ai-state="run"] {
+  box-shadow: none;
+  border-bottom-color: var(--accent-border);
+}
+
 .ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-deck-rail-who {
   display: flex;
   align-items: center;
   gap: 7px;
-  flex: 1 1 auto;
+  flex: 1 1 0;
   min-width: 0;
+  overflow: hidden;
 }
 
 .ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-deck-rail-name {
@@ -157,10 +163,13 @@ html[data-ai-render="heavy"] .ai-right-dock .ai-chat-panel.is-workspace.is-left-
 
 .ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-deck-rail-actions {
   margin-left: auto;
-  gap: 3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
 }
 
-.ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-deck-rail-actions button {
+.ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-deck-rail-actions button:not(.ai-status-jobs-entry) {
   width: 28px;
   height: 28px;
   padding: 0;
@@ -172,9 +181,26 @@ html[data-ai-render="heavy"] .ai-right-dock .ai-chat-panel.is-workspace.is-left-
   background: transparent;
 }
 
-.ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-deck-rail-actions button:hover {
+.ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-deck-rail-actions button:not(.ai-status-jobs-entry):hover {
   background: var(--bg-hover);
   color: var(--text-1);
+}
+
+.ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-deck-rail-actions .ai-status-jobs-entry.is-dock {
+  width: auto;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  line-height: 1;
+  flex: 0 0 auto;
+  max-width: 152px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-deck-rail-actions .ai-status-jobs-entry.is-dock:hover {
+  filter: brightness(0.96);
 }
 
 /* 맵 이름은 아래 컨텍스트 스트립이 더 풍부하게 보여주므로 레일 중복 텍스트·보조 트리거는 숨긴다 */
@@ -325,9 +351,46 @@ html[data-ai-render="heavy"] .ai-right-dock .ai-chat-panel.is-workspace.is-left-
   border-color: var(--border-subtle);
 }
 
+.ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-workspace-view-options > summary {
+  padding: 6px 12px;
+  font-size: 11.5px;
+}
+
+.ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-deck > .ai-chat-body {
+  min-height: 180px;
+}
+
 .ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-chat-log {
-  gap: 14px;
-  padding: 12px 14px 18px;
+  gap: 12px;
+  padding: 12px 14px 16px;
+}
+
+.ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-deck:has(> .ai-run-stream) .ai-run-outcome {
+  display: none;
+}
+
+.ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-run-stream {
+  max-height: min(32%, 190px);
+  margin: 0 12px 8px;
+  padding: 8px;
+  gap: 6px;
+}
+
+.ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-run-stream[data-state="done"],
+.ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-run-stream[data-state="failed"] {
+  max-height: 132px;
+}
+
+.ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-status-live-toggle {
+  min-height: 28px;
+  padding: 4px 10px;
+  font-size: 11.5px;
+}
+
+.ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-run-stream-end {
+  padding: 6px 8px;
+  gap: 4px 8px;
+  font-size: 11.5px;
 }
 
 .ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-bubble {

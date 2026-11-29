@@ -1,3 +1,6 @@
+/**
+ * @deprecated 2026-11-29 — 구형 약한 모델용 몬스터 자산 역방향 잠금 가드. `toolRunner`·`toolAdapter` 실행 차단은 해제됐다.
+ */
 // project/genreLockMonsterAssets.ts
 // 몬스터 자산 역방향 잠금(2026-10-17) — 장르 잠금(genreLock.ts)의 짝이다.
 //

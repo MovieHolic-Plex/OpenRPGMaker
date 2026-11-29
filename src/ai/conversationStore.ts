@@ -714,13 +714,32 @@ export async function hydrateConversationArchive(options: ConversationArchiveHyd
   return { imported, skipped, rejected, durable: await aiRecordBackendKind() === "indexeddb" };
 }
 
+function summarizeRegionArchetypeTitle(text: string): string | null {
+  if (!text.startsWith("[대상 구역]")) return null;
+  const lines = text.split(/\r?\n/u).map((line) => line.trim()).filter(Boolean);
+  const memoLine = lines.find((line) => line.startsWith("[사용자 추가 요청]"));
+  const memo = memoLine ? memoLine.replace(/^\[사용자 추가 요청\]\s*/u, "").trim() : "";
+  const kindLine = lines.find((line) => line.startsWith("[작업 종류]"));
+  const kind = kindLine
+    ? kindLine
+      .replace(/^\[작업 종류\]\s*/u, "")
+      .replace(/\s*\(권장 도구:[^)]*\)\s*$/u, "")
+      .trim()
+    : "";
+  const combined = memo && kind ? `${kind} · ${memo}` : (memo || kind);
+  if (combined) return combined;
+  const zoneMatch = /^\[대상 구역\]\s*「([^」]+)」/u.exec(lines[0] ?? "");
+  return zoneMatch ? `${zoneMatch[1]} 영역 작업` : null;
+}
+
 export function deriveTitle(entries: readonly AuditEntry[]): string {
   for (const entry of entries) {
     if (entry.kind !== "user") continue;
     // `[컨텍스트] 현재 맵: …` 는 패널이 붙이는 기계 생성 footer 다(aiChatPanel 의 contextFooter).
     // 제목에 그대로 들어가면 목록의 모든 줄이 같은 맵 이름으로 시작해 사람이 대화를 못 가른다
     // (실측 2026-08-30, 이전 대화 모달: "동굴 입구에 표지판을 세워줘 [컨텍스트] 현재 맵: 이슬 …").
-    const title = (entry.text.split("\n\n[컨텍스트]")[0] ?? entry.text).trim();
+    const raw = (entry.text.split("\n\n[컨텍스트]")[0] ?? entry.text).trim();
+    const title = summarizeRegionArchetypeTitle(raw) ?? raw;
     if (title.length > 0) return title.length > TITLE_LIMIT ? `${title.slice(0, TITLE_LIMIT)}...` : title;
   }
   return "(빈 대화)";

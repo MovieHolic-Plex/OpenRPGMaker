@@ -165,7 +165,7 @@ export function buildScene(run: BuildRun, spec: SceneSpec): ContentBuildResult &
   const mapId = spec.mapId ?? run.ctx.currentMapId ?? run.ctx.project.startMapId;
   const map = findMap(run.ctx.project, mapId);
   if (!map) return done(false, [], `맵 '${mapId}' 이 없다.`);
-  const where = resolveWhere(run.ctx.project, map, spec.where, {});
+  const where = resolveWhere(run.ctx.project, map, spec.where, { lockRegion: run.ctx.lockRegion });
   if (where.note) warnings.push(`${spec.partner}: ${where.note}`);
   const say = (body: string): Command => ({ kind: "text", speaker: spec.partner, body: body.trim() });
   const pages = [

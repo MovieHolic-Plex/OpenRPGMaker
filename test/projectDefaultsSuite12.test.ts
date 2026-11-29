@@ -621,7 +621,8 @@ describe("retiredEasyRpgTilesets", () => {
     });
   });
   describe("조수 실행 차단", () => {
-    it.each(["forest_harmony", "easyrpg_chipset_dungeon", "atlas_biome_dungeon"])("%s 로 새 맵 → 거부, 장소 가져오기 안내", (tilesetId) => {
+    // @deprecated 2026-11-29: 구형 약한 모델용 폐기 EasyRPG 차단 가드는 toolRunner에서 해제됐다.
+    it.skip.each(["forest_harmony", "easyrpg_chipset_dungeon", "atlas_biome_dungeon"])("%s 로 새 맵 → 거부, 장소 가져오기 안내", (tilesetId) => {
       const ctx = assistant();
       const result = createMap(ctx, tilesetId);
       expect(result.ok).toBe(false);

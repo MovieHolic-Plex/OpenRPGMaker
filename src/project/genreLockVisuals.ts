@@ -1,3 +1,6 @@
+/**
+ * @deprecated 2026-11-29 — 구형 약한 모델용 얼굴·전투 그림 잠금 가드. `toolRunner` 실행 차단은 해제됐다.
+ */
 // project/genreLockVisuals.ts
 // 장르 잠금의 얼굴·전투 그림 쪽 판정(2026-10-16) — genreLock.ts(표·허용 판정)의 짝이고 genreLockCharsets.ts(걷기 칩)와 같은 방식이다.
 // 도구 실행이 만든 draft 에서 **새로 생기거나 바뀐** 얼굴(faceset)·몬스터 전투 그림·트레이너 전투 그림·전투 배경·전투 화면 스킨만 보고, 허용 계열 밖이면:

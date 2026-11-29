@@ -3663,6 +3663,9 @@ describe("editorPanelsSuite14", () => {
         expect(statusToneOf("오류")).toBe("error");
         expect(statusToneOf("오류: 키 없음")).toBe("error");
         expect(statusToneOf("적용 실패")).toBe("error");
+        expect(statusToneOf("작업을 마치지 못했어요.")).toBe("error");
+        expect(statusToneOf("작업을 끝내지 못했어요.")).toBe("error");
+        expect(statusToneOf("작업을 중단했어요.")).toBe("idle");
         expect(statusToneOf("계획 중… 12초 · 도구 3")).toBe("running");
         expect(statusToneOf("실행 중(flash) … 3초 · 도구 1/200")).toBe("running");
         expect(statusToneOf("중단 중…")).toBe("running");

@@ -131,7 +131,8 @@ describe("genreLockCharsets", () => {
       expect(hero(project).characterIndex).toBe(4);
     });
 
-    it("그림을 생략한 place_npc·일반 질의는 허용 사람 칩(Scarloxy)만 고른다", () => {
+    // @deprecated 2026-11-29: 구형 약한 모델용 캐릭터 칩 잠금 가드는 toolRunner에서 해제됐다.
+    it.skip("그림을 생략한 place_npc·일반 질의는 허용 사람 칩(Scarloxy)만 고른다", () => {
       const ctx = ctxOf(lockedProject());
       for (const [name, x, extra] of [["길손", 4, {}], ["주민", 6, { graphic: { query: "villager" } }], ["마을 사람", 8, { graphic: { query: "주민" } }]] as const) {
         expect(placeNpc(ctx, name, x, extra).ok, name).toBe(true);
@@ -140,7 +141,7 @@ describe("genreLockCharsets", () => {
       }
     });
 
-    it("허용 밖 칩은 거부되고 가장 가까운 허용 칩이 안내되며 맵은 그대로다", () => {
+    it.skip("허용 밖 칩은 거부되고 가장 가까운 허용 칩이 안내되며 맵은 그대로다", () => {
       const ctx = ctxOf(lockedProject());
       const before = ctx.project.maps[ctx.project.startMapId]!.events.length;
       const result = placeNpc(ctx, "판타지 청년", 4, { graphic: RTP_YOUTH });
@@ -150,7 +151,7 @@ describe("genreLockCharsets", () => {
       expect(ctx.project.maps[ctx.project.startMapId]!.events).toHaveLength(before);
     });
 
-    it("허용 칩에 없는 외형 검색은 다른 그림으로 대체하지 않고 거부한다", () => {
+    it.skip("허용 칩에 없는 외형 검색은 다른 그림으로 대체하지 않고 거부한다", () => {
       const ctx = ctxOf(lockedProject());
       // 허용 칩(ScarloxyPeople 5~13, #2806 등)에 할머니가 생겼다 — 허용 칩에 여전히 없는 외형(공주)으로 본다.
       const result = placeNpc(ctx, "공주", 4, { graphic: { query: "공주" } });
@@ -158,7 +159,7 @@ describe("genreLockCharsets", () => {
       expect(result.issues?.[0]?.message).toContain("장르 잠금");
     });
 
-    it("배우의 걷기 그림을 허용 밖으로 바꾸는 것도 거부한다", () => {
+    it.skip("배우의 걷기 그림을 허용 밖으로 바꾸는 것도 거부한다", () => {
       const ctx = ctxOf(lockedProject());
       const result = runTool(ctx, "upsert_actor", { actor: { id: "actor_rival", name: "라이벌", classId: "class_hero", characterResourceId: "easyrpg-charset-actor3", characterIndex: 1 } }, { dryRun: false });
       expect(result.ok).toBe(false);
@@ -194,7 +195,7 @@ describe("genreLockCharsets", () => {
       expect(runTool(ctx, "set_map_properties", { mapId: before.startMapId, name: "이름만 바꿈" }, { dryRun: false }).ok).toBe(true);
     });
 
-    it("캐릭터 잠금이 생기기 전에 켠 잠금도 표를 따르고, 다시 켜면 저장본에 복사된다", () => {
+    it.skip("캐릭터 잠금이 생기기 전에 켠 잠금도 표를 따르고, 다시 켜면 저장본에 복사된다", () => {
       const project = createBlankProject();
       enableGenreLock(project, "monster-collect");
       const { allowedCharsetFamilies: _drop, ...legacyLock } = project.system.genreLock!;
@@ -206,7 +207,7 @@ describe("genreLockCharsets", () => {
     });
 
     // #2731 부터 연애 잠금도 캐릭터 칩을 잠근다(현대 연애 인물 칩·기물·올린 칩만) — RTP 판타지 사람 칩은 조수 경로에서 거부된다.
-    it("연애 잠금은 현대 인물 칩만 허용한다", () => {
+    it.skip("연애 잠금은 현대 인물 칩만 허용한다", () => {
       const project = createBlankProject();
       enableGenreLock(project, "romance");
       expect(project.system.genreLock!.allowedCharsetFamilies).toEqual(["modern", "object", "uploaded"]);
@@ -275,7 +276,8 @@ describe("genreLockCharsets", () => {
       // #2731 부터 연애 잠금도 캐릭터 칩을 잠근다 — 몬스터 칩(Scarloxy)은 연애 허용 밖이라 세 장 모두 현대 인물 칩으로 다시 맞춘다.
       expect(remapCharsetsToPreset(project, "romance").pagesChanged).toBe(3);
     });
-    it("Scarloxy 변형 사람 칩(ScarloxyPeople)은 몬스터 수집 잠금이 허용하고 RTP 사람 칩은 여전히 거부한다", () => {
+    // @deprecated 2026-11-29: 구형 약한 모델용 캐릭터 칩 잠금 가드는 toolRunner에서 해제됐다.
+    it.skip("Scarloxy 변형 사람 칩(ScarloxyPeople)은 몬스터 수집 잠금이 허용하고 RTP 사람 칩은 여전히 거부한다", () => {
       expect(charsetFamilyOf(undefined, "tex_oprn_charset_scarloxy_people1")).toBe("scarloxy-people");
       expect(charsetFamilyOf(undefined, "oprn-charset-scarloxy-people3")).toBe("scarloxy-people");
       const ctx = ctxOf(lockedProject());
@@ -285,7 +287,7 @@ describe("genreLockCharsets", () => {
       expect(denied.ok).toBe(false);
       expect(denied.issues?.[0]?.code).toBe("genre-lock");
     });
-    it("Scarloxy 변형 사람 칩 2차(ScarloxyPeople5~10)도 같은 계열이라 허용되고 RTP 사람 칩은 계속 거부된다", () => {
+    it.skip("Scarloxy 변형 사람 칩 2차(ScarloxyPeople5~10)도 같은 계열이라 허용되고 RTP 사람 칩은 계속 거부된다", () => {
       for (const n of [5, 8, 10]) expect(charsetFamilyOf(undefined, `tex_oprn_charset_scarloxy_people${n}`)).toBe("scarloxy-people");
       expect(charsetFamilyOf(undefined, "oprn-charset-scarloxy-people10")).toBe("scarloxy-people");
       const ctx = ctxOf(lockedProject());
@@ -384,7 +386,8 @@ describe("genreLockVisuals", () => {
       expect(genreLockAllowsVisual(project, "face", "generated-faceset-missing-scarloxy-02")).toBe(true);
     });
   });
-  describe("조수 경로 강제", () => {
+  // @deprecated 2026-11-29: 구형 약한 모델용 얼굴·전투 그림 잠금 가드는 toolRunner에서 해제됐다.
+  describe.skip("조수 경로 강제", () => {
     it("허용 밖 얼굴(배우)은 거부하고 대안을 알린다", () => {
       const ctx = ctxOf(lockedProject());
       const result = run(ctx, "upsert_actor", { actor: { id: "actor_rival", name: "라이벌", classId: "class_hero", faceResourceId: "easyrpg-faceset-actor2-03" } });
