@@ -583,13 +583,12 @@ function resolveEffectiveSellUnitPrice(
   authoredBuyPrice: number,
   effectiveBuyPrice: number,
 ): number {
+  if (effectiveBuyPrice <= 0) return 0;
   const baseSell = resolveShopSellUnitPrice(project, itemId, authoredBuyPrice);
   const rawQuote = pluginHost && pluginHost.activeCount > 0
     ? pluginHost.modifyShopPrice({ mode: "sell", itemId, price: baseSell })
     : baseSell;
-  const ceiling = effectiveBuyPrice > 0 ? effectiveBuyPrice : authoredBuyPrice;
-  if (ceiling > 0) return Math.max(0, Math.min(rawQuote, ceiling - 1));
-  return Math.max(0, rawQuote);
+  return Math.max(0, Math.min(rawQuote, effectiveBuyPrice - 1));
 }
 
 /**
@@ -713,7 +712,7 @@ export function handleShopTransaction(
           item.price,
         );
     const unit = agreedPrice ?? listSell;
-    if (unit < listSell || (item.price > 0 && unit >= item.price)) {
+    if (unit < listSell || (item.price > 0 ? unit >= item.price : unit > 0)) {
       scene.syncRuntimeState();
       return { ok: false, status: "거래를 처리할 수 없습니다." };
     }

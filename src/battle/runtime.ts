@@ -769,6 +769,7 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
   };
   function maybeNotifyGaugeTurnStart(): void {
     if (battleFlow === "strict" || result || phase === "resolved") return;
+    if ((duelRoundLimit !== undefined && turn >= duelRoundLimit) || turn >= STRICT_MAX_ROUNDS) return;
     const nextTurn = turn + 1;
     if (nextTurn > lastNotifiedGaugeTurn) {
       lastNotifiedGaugeTurn = nextTurn;
@@ -1491,6 +1492,7 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
     resolveOutcome();
     if (result) { phase = "resolved"; return; }
     if (beginForcedSwitchIfNeeded()) return;
+    maybeNotifyGaugeTurnStart();
     if (!menuActor || menuActor.hp <= 0 || !canBattlerAct(options.project, menuActor) || !activeActorIds.includes(menuActor.recordId)) {
       if (menuActor) menuActor.gauge = 0;
       activeActorId = undefined;
@@ -1709,6 +1711,7 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
         if (switchCandidateActors().length === 0) {
           activeActorId = undefined;
           phase = battleFlow === "strict" ? "roundResolve" : "charging";
+          if (battleFlow !== "strict") maybeNotifyGaugeTurnStart();
         }
         return;
       }
@@ -1721,6 +1724,7 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
         if (!beginForcedSwitchIfNeeded()) prepareStrictActorCommands();
       } else {
         phase = "charging";
+        maybeNotifyGaugeTurnStart();
       }
       return;
     }
@@ -1774,6 +1778,7 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
       activeActorId = actor.recordId;
       currentActorCommandKind = undefined;
       phase = "actorCommand";
+      maybeNotifyGaugeTurnStart();
       return;
     }
     actor.gauge = 0;
@@ -2208,6 +2213,7 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
       activeActorId = undefined;
       currentActorCommandKind = undefined;
       phase = result ? "resolved" : "charging";
+      if (!result) maybeNotifyGaugeTurnStart();
     }, actionCycle ?? turn);
     return { kind: "used", skillId: skill.id };
   }

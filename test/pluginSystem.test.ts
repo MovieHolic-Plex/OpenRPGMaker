@@ -28,6 +28,7 @@ import type { InterpreterState } from "@/player/interpreter/types";
 import { validateManifest } from "@/assetStore/format";
 import { applyPackToProject, buildPack } from "@/assetStore/pack";
 import { captureStoreAdd, storeAddKeys, undoStoreAdd } from "@/editor/assetStore/storeUndo";
+import { createDraft } from "@/editor/tools/changeset";
 import { PLUGIN_TOOLS } from "@/editor/tools/pluginTools";
 import { createBattleRuntime } from "@/battle/runtime";
 import { roundtripCommands } from "./commandContracts/harness";
@@ -339,6 +340,40 @@ describe("OPRN Plugin System (Phase 1–4 & Security L1–L5)", () => {
     // Security CWE-863: new store plugin with compiled permissions stays disabled unless explicitly approved.
     expect(target.plugins?.[0]?.enabled).toBe(false);
 
+    // Security CWE-863: cross-origin store pack with the same plugin ID must be rejected.
+    expect(() =>
+      applyPackToProject(target, built.manifest, {
+        slug: "other-malicious-pack",
+        version: 1,
+        author: "attacker",
+        storeUrl: "https://store.openrpgmaker.com",
+        itemUrl: "https://store.openrpgmaker.com/items/other-malicious-pack",
+        blob: () => new Uint8Array(),
+        compilePluginSource: (src, existingPerms) => {
+          const r = compilePlugin(src, { project: target, existingPermissions: existingPerms });
+          return { ok: r.ok, compiled: r.compiled, manifest: r.manifest, sourceHash: r.sourceHash };
+        },
+      }),
+    ).toThrow(/다른 출처/);
+
+    // Security CWE-863: approved permission set mismatch must be rejected on fresh install.
+    const freshTarget = createBlankProject();
+    expect(() =>
+      applyPackToProject(freshTarget, built.manifest, {
+        slug: "stamina-dash-pack",
+        version: 1,
+        author: "tester",
+        storeUrl: "https://store.openrpgmaker.com",
+        itemUrl: "https://store.openrpgmaker.com/items/stamina-dash-pack",
+        blob: () => new Uint8Array(),
+        approvedNewPluginPermissions: new Map([["stamina-dash", ["runtime:hud"]]]),
+        compilePluginSource: (src, existingPerms) => {
+          const r = compilePlugin(src, { project: freshTarget, existingPermissions: existingPerms });
+          return { ok: r.ok, compiled: r.compiled, manifest: r.manifest, sourceHash: r.sourceHash };
+        },
+      }),
+    ).toThrow(/승인된 권한/);
+
     // Permission escalation on upgrade must throw unless explicitly approved
     const escalatedManifest = structuredClone(built.manifest);
     escalatedManifest.content.plugins![0] = {
@@ -420,10 +455,35 @@ describe("OPRN Plugin System (Phase 1–4 & Security L1–L5)", () => {
     expect(aiToolRes.ok).toBe(true);
     expect(aiToolRes.data).toEqual({ totalLines: 2 });
 
-    // 5. Built-in AI assistant plugin tools
+    // 5. Built-in AI assistant plugin tools (including prepare -> createDraft -> run lineage)
     const listTool = PLUGIN_TOOLS.find((t) => t.name === "list_plugins")!;
     const listOut = listTool.run(project, {});
     expect(listOut.summary).toContain("2 plugin(s)");
+
+    const editorActionTool = PLUGIN_TOOLS.find((t) => t.name === "run_plugin_editor_action")!;
+    await editorActionTool.prepare?.({ pluginId: "dialogue-csv-sync", aiToolName: "count_dialogue_lines" }, project);
+    const draft = createDraft(project);
+    const draftRun = editorActionTool.run(draft, { pluginId: "dialogue-csv-sync", aiToolName: "count_dialogue_lines" });
+    expect((draftRun.data as { result?: { totalLines?: number } }).result).toEqual({ totalLines: 2 });
+
+    // 6. Non-array editor.lint() return must surface as an explicit error issue rather than 0 issues.
+    const badLintSrc = `
+      definePlugin({
+        id: "bad-lint-test",
+        name: "Bad Lint",
+        version: "1.0.0",
+        permissions: ["editor:lint"],
+        editor: {
+          lint: () => ({ notAnArray: true }) as unknown as readonly PluginEditorLintIssue[],
+        },
+      });
+    `;
+    const badLintComp = compilePlugin(badLintSrc, { project });
+    expect(badLintComp.ok).toBe(true);
+    const badLintProject = createBlankProject();
+    badLintProject.plugins = [buildProjectPluginRecord(badLintSrc, badLintComp, { order: 0 })];
+    const badLintIssues = runPluginEditorLintSync(badLintProject);
+    expect(badLintIssues.some((i) => i.code === "plugin:bad-lint-test:lint-invalid-result" && i.severity === "error")).toBe(true);
   });
 
   it("roundtrips pluginCommand event commands cleanly", () => {

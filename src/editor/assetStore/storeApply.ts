@@ -6,10 +6,11 @@
 import { storeMonsterSheetCellProblems, type StorePackManifest } from "@/assetStore/format";
 import { isExtendedPixelGrid } from "@/assets/pixelEnemyGrid";
 import { subsetAudioManifest } from "@/assetStore/storeSoundPick";
-import { applyPackToProject, packAssetTargets, type ApplyContext, type ApplyResult } from "@/assetStore/pack";
+import { applyPackToProject, packAssetTargets, type ApplyContext, type ApplyResult, type CompiledPackPlugin } from "@/assetStore/pack";
 import { MIME_EXTENSIONS, sniffMime } from "@/assetStore/sniff";
 import { recordProjectSnapshot } from "@/editor/mapEditHistory";
 import { projectRepository } from "@/project/persistence/repository";
+import type { PluginPermission } from "@/project/plugins";
 import { store } from "@/project/store";
 import { canWriteTeamProject } from "@/project/teamAccess";
 import type { Project, UploadedAsset } from "@/project/types";
@@ -32,7 +33,7 @@ export interface PreparedStoreItem {
   readonly version: number;
   readonly context: ApplyContext;
   /** 팩 안 플러그인을 컴파일해 얻은 실제 매니페스트(신규 설치 권한 승인 표시용). */
-  readonly compiledPluginManifests?: readonly { readonly id: string; readonly name: string; readonly permissions: readonly string[] }[];
+  readonly compiledPluginManifests?: readonly { readonly id: string; readonly name: string; readonly permissions: readonly PluginPermission[] }[];
 }
 
 /** 받기 → 깨진 팩인지 빈 문서로 먼저 넣어 보기 → 그림·소리를 프로젝트 저장소에 넣기. 문서는 아직 건드리지 않는다. */
@@ -86,22 +87,27 @@ export async function prepareManifestItem(
   const repository = projectRepository();
   const storedRefs = new Map<string, NonNullable<UploadedAsset["ref"]>>();
   const restoredDataUrls = new Map<string, string>();
-  let compilePluginSource: ApplyContext["compilePluginSource"];
+  const precompiledPlugins = new Map<string, CompiledPackPlugin>();
+  let probeCompilePluginSource: ApplyContext["compilePluginSource"];
   if (manifest.content.plugins?.length) {
     const { compilePlugin, preparePluginCompiler } = await import("@/editor/plugins/compilePlugin");
     await preparePluginCompiler();
-    compilePluginSource = (source, existingPermissions) => {
+    probeCompilePluginSource = (source, existingPermissions) => {
       const r = compilePlugin(source, { project: store.getCurrent(), existingPermissions });
-      return {
+      const result: CompiledPackPlugin = {
         ok: r.ok,
         compiled: r.compiled,
         manifest: r.manifest,
         sourceHash: r.sourceHash,
         error: r.diagnostics.find((d) => d.severity === "error")?.message,
       };
+      if (result.ok && result.manifest) {
+        precompiledPlugins.set(result.manifest.id, result);
+      }
+      return result;
     };
   }
-  const context: ApplyContext = { ...meta, storedRefs, restoredDataUrls, ...(compilePluginSource ? { compilePluginSource } : {}) };
+  const probeContext: ApplyContext = { ...meta, storedRefs, restoredDataUrls, ...(probeCompilePluginSource ? { compilePluginSource: probeCompilePluginSource } : {}) };
   // 복원한 dataUrl 은 캐시해 재사용한다.
   const currentTilesets = store.getCurrent().tilesets;
   const probeTilesets: Record<string, Project["tilesets"][string]> = {};
@@ -114,12 +120,19 @@ export async function prepareManifestItem(
   const probeDoc = {
     tilesets: probeTilesets, assets: { uploaded: {} }, charsetLabels: [], database: { characterAppearances: [] }, plugins: [],
   } as unknown as Project;
-  applyPackToProject(probeDoc, manifest, context);
+  applyPackToProject(probeDoc, manifest, probeContext);
   const compiledPluginManifests = (probeDoc.plugins ?? []).map((p) => ({
     id: p.id,
     name: p.manifest.name,
     permissions: [...p.manifest.permissions],
   }));
+  // 설치 단계에서는 준비 때 검증·승인 표시한 컴파일 결과를 그대로 재사용한다(재컴파일 TOCTOU 방지).
+  const context: ApplyContext = {
+    ...meta,
+    storedRefs,
+    restoredDataUrls,
+    ...(precompiledPlugins.size > 0 ? { precompiledPlugins } : {}),
+  };
   // 16칸(4x4) 전투 도트 시트의 칸 채움(missingCells·15번 투명). 서버도 같은 계약으로 막지만, 바꾼 스토어 주소·로컬 묶음도 여기서 거른다.
   const cellProblems = storeMonsterSheetCellProblems(manifest, await decodeMonsterSheets(manifest, blob));
   if (cellProblems.length > 0) throw new Error(cellProblems[0]);
@@ -179,23 +192,39 @@ export async function addStoreItemToProject(slug: string, options: { readonly as
   // 보기 전용 팀 세션에서는 store.update 가 조용히 무시된다 — 빈 되돌리기 기록을 남기기 전에 막는다.
   if (!canWriteTeamProject()) throw new Error("읽기 전용 프로젝트라 넣을 수 없습니다.");
   const prepared = await prepareStoreItem(slug, options);
-  let approveNewPluginPermissions = false;
+  const approvedNewPluginPermissions = new Map<string, readonly PluginPermission[]>();
   if (prepared.compiledPluginManifests?.length) {
-    const existingIds = new Set((store.getCurrent().plugins ?? []).map((p) => p.id));
+    const existingById = new Map((store.getCurrent().plugins ?? []).map((p) => [p.id, p]));
+    for (const p of prepared.compiledPluginManifests) {
+      const existing = existingById.get(p.id);
+      if (existing && !(existing.origin?.source === "store" && existing.origin.slug === slug)) {
+        const existingOriginDesc = existing.origin?.source === "store"
+          ? `스토어(${existing.origin.slug ?? "알 수 없음"})`
+          : (existing.origin?.source ?? "로컬");
+        throw new Error(
+          `플러그인 ${p.id}: 다른 출처(${existingOriginDesc})의 동일 ID 플러그인이 이미 설치되어 있어 스토어 팩(${slug})으로 덮어쓸 수 없습니다.`,
+        );
+      }
+    }
     const newWithPerms = prepared.compiledPluginManifests.filter(
-      (p) => !existingIds.has(p.id) && p.permissions.length > 0,
+      (p) => !existingById.has(p.id) && p.permissions.length > 0,
     );
     if (newWithPerms.length > 0 && typeof window !== "undefined" && typeof window.confirm === "function") {
       const summary = newWithPerms
         .map((p) => `- ${p.name} (${p.id}): ${p.permissions.join(", ")}`)
         .join("\n");
-      approveNewPluginPermissions = window.confirm(
+      const confirmed = window.confirm(
         `스토어 팩의 신규 플러그인이 아래 권한을 요청합니다.\n\n${summary}\n\n권한을 승인하고 바로 활성화할까요?\n(취소를 누르면 비활성화 상태로 설치됩니다.)`,
       );
+      if (confirmed) {
+        for (const p of newWithPerms) {
+          approvedNewPluginPermissions.set(p.id, [...p.permissions]);
+        }
+      }
     }
   }
-  const effectivePrepared: PreparedStoreItem = approveNewPluginPermissions
-    ? { ...prepared, context: { ...prepared.context, approveNewPluginPermissions: true } }
+  const effectivePrepared: PreparedStoreItem = approvedNewPluginPermissions.size > 0
+    ? { ...prepared, context: { ...prepared.context, approvedNewPluginPermissions } }
     : prepared;
   const out: { result?: ApplyResult; snapshot?: StoreAddSnapshot } = {};
   recordProjectSnapshot("스토어 에셋 넣기");

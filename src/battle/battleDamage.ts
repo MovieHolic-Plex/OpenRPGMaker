@@ -156,7 +156,7 @@ export function applySkillLike(user: MutableBattler, target: MutableBattler, spe
     return { hit: true, amount: magnitude.amount, critical: false };
   }
   let amount = formationDamage(magnitude.amount, user.row, target.row, spec.statistic, spec.effect);
-  if (spec.modifyDamage) {
+  if (spec.modifyDamage && amount > 0) {
     const modified = spec.modifyDamage(amount, magnitude.critical);
     if (Number.isFinite(modified)) amount = Math.max(0, Math.round(modified));
   }

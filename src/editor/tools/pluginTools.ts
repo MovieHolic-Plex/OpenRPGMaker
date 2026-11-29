@@ -1,5 +1,6 @@
 // editor/tools/pluginTools.ts — AI Assistant tools for OPRN Plugin v1 (Phase 1–4, openwiki/plugins.md).
 // Bun-worker-safe: zero browser-only DOM imports.
+import { detachedDraftOrigin } from "@/editor/detachedDraftMemory";
 import { buildProjectPluginRecord, compilePlugin, preparePluginCompiler } from "@/editor/plugins/compilePlugin";
 import { runPluginEditorAction, runPluginEditorAiTool, runPluginEditorLintSync } from "@/editor/plugins/editorPluginHost";
 import { PluginHost } from "@/player/plugins/pluginHost";
@@ -294,7 +295,7 @@ type PreparedEditorEntry = {
   readonly result: { ok: boolean; summary?: string; data?: unknown; error?: string; changed: boolean; nextProject?: Project };
 };
 
-const pendingEditorResults = new WeakMap<Project, Map<string, PreparedEditorEntry[]>>();
+const pendingEditorResults = new WeakMap<object, Map<string, PreparedEditorEntry[]>>();
 
 function stableArgsKey(value: unknown): string {
   if (value === null || typeof value !== "object") return JSON.stringify(value);
@@ -349,10 +350,11 @@ const runPluginEditorActionTool: ToolDefinition = {
       result = { ok: res.ok, summary: res.summary, error: res.error, changed: res.changed, nextProject: res.nextProject };
     }
     if (!result) return;
-    let perProject = pendingEditorResults.get(project);
+    const originKey = detachedDraftOrigin(project);
+    let perProject = pendingEditorResults.get(originKey);
     if (!perProject) {
       perProject = new Map();
-      pendingEditorResults.set(project, perProject);
+      pendingEditorResults.set(originKey, perProject);
     }
     const queue = perProject.get(key) ?? [];
     queue.push({ baseFingerprint, result });
@@ -370,7 +372,8 @@ const runPluginEditorActionTool: ToolDefinition = {
     }
     const callArgs = (args.args as Record<string, unknown>) ?? {};
     const key = `${id}:${actionId}:${aiToolName}:${stableArgsKey(callArgs)}`;
-    const perProject = pendingEditorResults.get(project);
+    const originKey = detachedDraftOrigin(project);
+    const perProject = pendingEditorResults.get(originKey);
     const queue = perProject?.get(key);
     const entry = queue?.shift();
     if (queue && queue.length === 0) perProject?.delete(key);

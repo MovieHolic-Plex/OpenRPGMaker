@@ -41,8 +41,15 @@ let galleryCategory: GalleryCategory = "all";
 let projectEpoch = 0;
 let epochSubscribed = false;
 const draftSourceByPluginId = new Map<string, string>();
+const draftRevisionByPluginId = new Map<string, number>();
 let runningEditorAction = false;
 let pendingFocusTestId: string | null = null;
+
+function bumpDraftRevision(pluginId: string): number {
+  const next = (draftRevisionByPluginId.get(pluginId) ?? 0) + 1;
+  draftRevisionByPluginId.set(pluginId, next);
+  return next;
+}
 
 function ensureProjectEpochSubscription(): void {
   if (epochSubscribed) return;
@@ -51,6 +58,7 @@ function ensureProjectEpochSubscription(): void {
     if (change?.projectSwitch) {
       projectEpoch += 1;
       draftSourceByPluginId.clear();
+      draftRevisionByPluginId.clear();
       statusBanner = null;
       selectedPluginId = null;
     }
@@ -96,6 +104,7 @@ async function installSourceToProject(
   rerender: () => void,
   draftPluginId?: string,
   expectedEpoch?: number,
+  expectedDraftRevision?: number,
 ): Promise<boolean> {
   ensureProjectEpochSubscription();
   const targetEpoch = expectedEpoch ?? projectEpoch;
@@ -106,7 +115,12 @@ async function installSourceToProject(
     return false;
   }
   if (!res.ok || !res.manifest) {
-    if (draftPluginId) draftSourceByPluginId.set(draftPluginId, source);
+    if (draftPluginId) {
+      const currentRevision = draftRevisionByPluginId.get(draftPluginId) ?? 0;
+      if (expectedDraftRevision === undefined || currentRevision === expectedDraftRevision) {
+        draftSourceByPluginId.set(draftPluginId, source);
+      }
+    }
     const first = res.diagnostics.find((d) => d.severity === "error");
     setStatus("error", `컴파일 실패: ${first ? `L${first.line}: ${first.message}` : "알 수 없는 오류"}`, rerender);
     return false;
@@ -148,8 +162,17 @@ async function installSourceToProject(
     },
     { scope: "project", label: `플러그인 설치: ${record.manifest.name}`, origin: "human" },
   );
-  if (draftPluginId) draftSourceByPluginId.delete(draftPluginId);
-  draftSourceByPluginId.delete(record.id);
+  if (draftPluginId) {
+    const currentRevision = draftRevisionByPluginId.get(draftPluginId) ?? 0;
+    if (expectedDraftRevision === undefined || currentRevision === expectedDraftRevision) {
+      draftSourceByPluginId.delete(draftPluginId);
+    }
+  }
+  if (record.id !== draftPluginId) {
+    if (!draftPluginId || draftSourceByPluginId.get(record.id) === source) {
+      draftSourceByPluginId.delete(record.id);
+    }
+  }
   selectedPluginId = record.id;
   setStatus("ok", `플러그인 "${record.manifest.name}" v${record.manifest.version} 설치 완료`, rerender);
   return true;
@@ -878,6 +901,7 @@ function renderSelectedPluginDetail(host: HTMLElement, plugin: ProjectPlugin, re
   });
   textarea.value = draftSourceByPluginId.get(plugin.id) ?? plugin.source;
   textarea.addEventListener("input", () => {
+    bumpDraftRevision(plugin.id);
     if (textarea.value === plugin.source) draftSourceByPluginId.delete(plugin.id);
     else draftSourceByPluginId.set(plugin.id, textarea.value);
   });
@@ -889,7 +913,15 @@ function renderSelectedPluginDetail(host: HTMLElement, plugin: ProjectPlugin, re
     cursor: "pointer",
   });
   saveCodeBtn.addEventListener("click", () => {
-    void installSourceToProject(textarea.value, plugin.origin?.source === "template" ? "template" : "local", rerender, plugin.id);
+    const capturedRevision = draftRevisionByPluginId.get(plugin.id) ?? 0;
+    void installSourceToProject(
+      textarea.value,
+      plugin.origin?.source === "template" ? "template" : "local",
+      rerender,
+      plugin.id,
+      undefined,
+      capturedRevision,
+    );
   });
 
   const discardBtn = styled(el("button", { text: "변경 취소", attrs: { type: "button" }, dataset: { testid: "plugin-discard-draft-btn" } }), {
@@ -898,6 +930,7 @@ function renderSelectedPluginDetail(host: HTMLElement, plugin: ProjectPlugin, re
     cursor: "pointer",
   });
   discardBtn.addEventListener("click", () => {
+    bumpDraftRevision(plugin.id);
     draftSourceByPluginId.delete(plugin.id);
     textarea.value = plugin.source;
     setStatus("info", "저장되지 않은 소스 초안을 되돌렸습니다.", rerender);

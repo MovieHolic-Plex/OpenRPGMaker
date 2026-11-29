@@ -145,7 +145,8 @@ const EDITOR_PRELUDE = `(() => {
       const def = globalThis.__oprnEditorDef;
       if (!def || !def.editor || typeof def.editor.lint !== "function") return "[]";
       const out = def.editor.lint(globalThis.__oprnEditorCtx);
-      return JSON.stringify(Array.isArray(out) ? out : []);
+      const serialized = JSON.stringify(out === undefined ? null : out);
+      return serialized === undefined ? "null" : serialized;
     },
     runAiTool(toolName, argsJson) {
       const def = globalThis.__oprnEditorDef;
