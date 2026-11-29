@@ -155,7 +155,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(7, 8, 12, 0.46) 0%, transparent 28%, rgba(7, 8, 12, 0.24) 54%, rgba(7, 8, 12, 0.94) 100%);
+  background: linear-gradient(180deg, rgba(7, 8, 12, 0.46) 0%, transparent 28%, rgba(7, 8, 12, 0.24) 52%, rgba(7, 8, 12, 0.78) 74%, rgba(7, 8, 12, 0.96) 100%);
 }
 .fr-blade-line {
   position: absolute;
@@ -186,9 +186,12 @@
   white-space: nowrap;
 }
 
+/* .fr-blades-track(±42px) + .fr-blade-inner(±46px) 가 합계 88px 바깥으로 나가고,
+   skewX(-4deg) 사선으로 하단 오른쪽 경계가 안쪽으로 25~35px 들어온다.
+   양 끝 블레이드(:first-child/:last-child)는 88px + 여백 36px = 124px 로 보정해 글자·버튼 잘림을 막는다. */
 .fr-blade-copy {
   position: absolute;
-  left: 72px; right: 72px; bottom: 38px;
+  left: 76px; right: 92px; bottom: 38px;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -198,6 +201,8 @@
   transition: opacity 0.32s ease 0.14s, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
   pointer-events: none;
 }
+.fr-blade:first-child .fr-blade-copy { left: 124px; }
+.fr-blade:last-child .fr-blade-copy { right: 124px; }
 .fr-blade.is-active .fr-blade-copy { opacity: 1; transform: translateY(0); pointer-events: auto; }
 .fr-blades-track.is-locked .fr-blade.is-active .fr-blade-copy { opacity: 0; pointer-events: none; }
 .fr-blade-copy-left { display: flex; flex-direction: column; gap: 6px; max-width: 400px; }
@@ -450,7 +455,9 @@ details.fr-builtin > .fr-builtin-row { margin-top: var(--space-2); }
   .fr-blade-inner { left: 0; right: 0; transform: none; }
   .fr-blade-spine { bottom: 14px; }
   .fr-blade-spine span { writing-mode: horizontal-tb; letter-spacing: 0.04em; }
-  .fr-blade-copy { left: 20px; right: 20px; bottom: 20px; flex-direction: column; align-items: flex-start; }
+  .fr-blade-copy,
+  .fr-blade:first-child .fr-blade-copy,
+  .fr-blade:last-child .fr-blade-copy { left: 20px; right: 20px; bottom: 20px; flex-direction: column; align-items: flex-start; }
   .fr-blade-title { font-size: 24px; }
   .fr-slots { grid-template-columns: 1fr; }
 }

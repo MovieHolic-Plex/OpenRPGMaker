@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { normalizeGameDesignBrief } from "@/project/gameDesignBrief";
 import {
@@ -73,5 +75,17 @@ describe("첫 사용자 프롬프트 — AI 없이 장르 고르기", () => {
     expect(sentence).toBe(composeBladeSentence(souls, [place, "심야 편의점 알바생", "첫 체육관 배지 도전"]));
     expect(brief.answers.detail.text).toContain("joseon_baram");
     expect(normalizeGameDesignBrief(brief)).toEqual(brief);
+  });
+
+  it("양 끝 사선 블레이드(:first-child·:last-child)의 문구·단추는 음수 트랙/인너 오프셋 바깥으로 잘리지 않는다", () => {
+    // Break: .fr-blades-track(-42px) + .fr-blade-inner(-46px) = -88px 인데
+    // .fr-blade-copy 가 72px 이면 뷰포트 밖(-16px)으로 넘어가 '왕도 판타지 RPG' 왼쪽과 마지막 '선택 →' 오른쪽이 잘린다.
+    const css = readFileSync(resolve(process.cwd(), "src/start/firstRun/promptHome.css"), "utf8");
+    const trackOut = Math.abs(Number(/\.fr-blades-track\s*\{[\s\S]*?left:\s*(-?\d+)px/.exec(css)?.[1]));
+    const innerOut = Math.abs(Number(/\.fr-blade-inner\s*\{[\s\S]*?left:\s*(-?\d+)px/.exec(css)?.[1]));
+    const firstLeft = Number(/\.fr-blade:first-child\s+\.fr-blade-copy\s*\{\s*left:\s*(\d+)px/.exec(css)?.[1]);
+    const lastRight = Number(/\.fr-blade:last-child\s+\.fr-blade-copy\s*\{\s*right:\s*(\d+)px/.exec(css)?.[1]);
+    expect(firstLeft - (trackOut + innerOut)).toBeGreaterThanOrEqual(24);
+    expect(lastRight - (trackOut + innerOut)).toBeGreaterThanOrEqual(24);
   });
 });
