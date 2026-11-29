@@ -43,7 +43,7 @@ import { SHARED_OBJECT_TOOLS } from "./sharedObjectTools";
 import { ToolError, type ToolDefinition } from "./types";
 import { analyzeCityForm } from "./cityForm";
 import { beginConstructionTiles, logConstructionPlan, logConstructionTiles } from "./constructionLog";
-import { activeKitLook, activeTilesetLook, lookHash, withoutHouseSet, withTreePick } from "@/project/kitLook";
+import { activeKitLook, activeTilesetLook, hasActiveTilesetLookResolver, lookHash, withoutHouseSet, withTreePick } from "@/project/kitLook";
 import { dressBeodeulWaterLife, fallBridgeCells, hangBeodeulWaterfalls, layBeodeulWaterSurface, stoneBeodeulFords } from "./beodeulWater";
 import { standKitPictures } from "@/project/standKit";
 import { kitBaseTile } from "@/project/houseSetTiles";
@@ -368,7 +368,9 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
   const denseWoods = options.woods === "dense";
   // 타일셋에 적힌 겉모습 → 이 도구 실행이 시작할 때 정해 둔 것(activeTilesetLook — 형제 게임을 피해 고른 것 포함, 같은 실행이 앞서 다른 버들항 맵을 지었어도 같다) → 열쇠로 고른 것.
   const lookTileset = draft.tilesets[TS_ID];
-  const gameLook = lookTileset?.look ?? (lookTileset ? activeTilesetLook(lookTileset) : undefined) ?? projectTilesetLook(draft, TS_ID, activeKitLook());
+  const gameLook = lookTileset?.look
+    ?? (lookTileset ? activeTilesetLook(lookTileset) : undefined)
+    ?? (hasActiveTilesetLookResolver() ? undefined : projectTilesetLook(draft, TS_ID, activeKitLook()));
   // 숲 생김새: 요청이 숲속 빈터(dense)·산골을 정했으면 그대로 — 아니면 그 게임의 생김새(둘레 숲 벽·작은 덩이와 빈터·가로수 줄). 없으면 예전 그대로(둥근 숲 덩이 몇).
   const woodsLook = denseWoods ? undefined : gameLook?.woods;
   const plazaLook = theme === "river" || theme === "coast" ? PLAZA_LOOKS[gameLook?.plaza ?? ""] : undefined;
