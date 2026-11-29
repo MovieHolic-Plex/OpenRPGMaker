@@ -1263,8 +1263,9 @@ export class EditScene extends PhaserRuntime.Scene {
     this.textureRedrawActive = true;
     // 베이크 텍스처가 지워지면 같은 틱 안에 타일 객체를 다시 짓는다 — 다음 프레임 예약 전에 그리기가 먼저 돌면
     // 원본 없는 프레임에서 렌더 루프가 멈춰, 그 뒤로 놓은 기물이 하나도 보이지 않았다.
-    this.events.off(BAKED_TILE_TEXTURES_REMOVED_EVENT, this.redrawAfterBakedTextureRemoval);
-    this.events.on(BAKED_TILE_TEXTURES_REMOVED_EVENT, this.redrawAfterBakedTextureRemoval);
+    // 씬 이벤트가 없는 시험용 가짜 씬에서도 안전하게.
+    this.events?.off(BAKED_TILE_TEXTURES_REMOVED_EVENT, this.redrawAfterBakedTextureRemoval);
+    this.events?.on(BAKED_TILE_TEXTURES_REMOVED_EVENT, this.redrawAfterBakedTextureRemoval);
   }
 
   private readonly redrawAfterBakedTextureRemoval = (): void => {
