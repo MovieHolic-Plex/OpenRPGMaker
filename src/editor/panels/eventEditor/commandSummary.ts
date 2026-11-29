@@ -740,7 +740,7 @@ function weightedBranchSummaryParts(
   const resultVariableId = String(cmd.fields.resultVariableId ?? "").trim();
   const variableName = resultVariableId ? recordName("variable", resultVariableId) : undefined;
   const summary = formatWeightedBranchSummary(table, resultVariableId, variableName);
-  return commandLine("가중 분기", valuePart(summary));
+  return commandLine("확률", valuePart(summary));
 }
 
 function m2NumericValueLabel(cmd: Extract<Command, { kind: "m2Command" }>): string {

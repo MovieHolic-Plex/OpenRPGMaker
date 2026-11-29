@@ -3066,6 +3066,7 @@
 "가져옴 {0}":"Imported {0}",
 "가중 분기":"Weighted branch",
 "가중 분기 — 확률이나 가중치로 무작위 분기를 만듭니다. 랜덤 보상이나 다양한 반응에 씁니다.":"Weighted branch: creates random branches by probability or weight. Use for random rewards or varied reactions.",
+"확률 — 확률이나 가중치로 무작위 분기를 만듭니다. 랜덤 보상이나 다양한 반응에 씁니다.":"Chance: creates random branches by probability or weight. Use for random rewards or varied reactions.",
 "가중치":"Weight",
 "가중치 {0}":"Weight {0}",
 "가중치 표":"Weight table",

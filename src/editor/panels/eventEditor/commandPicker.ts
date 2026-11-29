@@ -836,5 +836,8 @@ function persistViewMode(mode: PickerViewMode): void {
 
 export function commandLabel(kind: CommandKind): string {
   if (kind === "playAudio") return commandKindLabel(kind);
-  return M2_COMMAND_CATALOG.find((entry) => entry.existingKind === kind)?.label ?? commandKindLabel(kind);
+  // Deprecated aliases keep their old catalog label (e.g. m2-211 "가중 분기")
+  // but must not hide the native kind they retired into.
+  return M2_COMMAND_CATALOG.find((entry) => entry.existingKind === kind && !entry.deprecated)?.label
+    ?? commandKindLabel(kind);
 }
