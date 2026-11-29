@@ -3,7 +3,7 @@ import { assessOpeningQuality, isMovingPictureShot } from "@/project/openingQual
 import { jrpgCompletionGaps, openingIsOnlyTitleCard } from "@/qa/gameCheck/jrpgCompletion";
 import { buildFallenStarOpening } from "@/project/flagship/fallenStarOpening";
 import { createBlankProject } from "@/project/defaults";
-import { gridFitScale, gridPaletteSampleTimes } from "@/player/openingAnimaticRenderer";
+import { fitTextLines, gridFitScale, gridPaletteSampleTimes, gridTextSize, medianCutPalette, sharpCanvasScale } from "@/player/openingAnimaticRenderer";
 import type { CinematicScene, CinematicSequence } from "@/project/cinematicSettings";
 import type { Project } from "@/project/types";
 
@@ -90,5 +90,49 @@ describe("pixel-grid renderer helpers", () => {
     expect(times.length).toBe(6);
     expect(times[0]).toBeGreaterThan(600);
     expect(times.at(-1)).toBeGreaterThan(15000);
+  });
+});
+
+// 2026-11-29 적대적 VQA 후속(오너 「고쳐」): 비정수 확대 망사·작은 격자 글자·어두운 성운 뭉개짐·긴 자막 넘침.
+describe("opening renderer VQA fixes", () => {
+  it("renders at an integer scale at or above the fit so the browser only ever downsamples (VQA #1)", () => {
+    expect(sharpCanvasScale(2.845)).toEqual({ k: 3, pixelated: false }); // 3배로 그리고 브라우저가 부드럽게 줄인다 — 2/3px 번갈이 없음
+    expect(sharpCanvasScale(3)).toEqual({ k: 3, pixelated: true });
+    expect(sharpCanvasScale(3.03)).toEqual({ k: 3, pixelated: true });
+    expect(sharpCanvasScale(0.8)).toEqual({ k: 1, pixelated: false });
+    expect(sharpCanvasScale(40).k).toBe(8);
+  });
+
+  it("keeps text readable but not ballooning on small pixel grids (VQA #3)", () => {
+    expect(gridTextSize(16, 0)).toBe(16);
+    expect(gridTextSize(16, 1.25)).toBeCloseTo(12.8); // 384 격자 — 예전과 같다
+    expect(gridTextSize(16, 1 / 3)).toBeCloseTo(27); // 160 격자 — 예전 48 대신 격자 9칸(최소)
+    expect(gridTextSize(4, 1 / 3)).toBeCloseTo(12); // 최소 9 격자 픽셀
+  });
+
+  it("keeps several dark shades of a dark gradient instead of letting flat colours take every slot (VQA #4)", () => {
+    const pixels = new Uint8ClampedArray(256 * 64 * 4);
+    for (let i = 0; i < 256 * 64; i += 1) {
+      const x = i % 256; const flat = x >= 128;
+      pixels.set(flat ? [200, 180, 40, 255] : [x / 4, x / 6, 10 + x / 3, 255], i * 4);
+    }
+    const palette = medianCutPalette([pixels], 16);
+    const dark = palette.filter(([r, g, b]) => r + g + b < 120);
+    expect(dark.length).toBeGreaterThanOrEqual(6);
+  });
+
+  it("wraps and shrinks long text to the box, ending with an ellipsis only as a last resort (VQA #5)", () => {
+    let font = "16px";
+    const ctx = { set font(v: string) { font = v; }, get font() { return font; }, measureText: (t: string) => ({ width: t.length * parseFloat(font) * 0.6 }) } as unknown as CanvasRenderingContext2D;
+    const short = fitTextLines(ctx, "a b c", s => `${s}px`, 16, 8, 400, 40, 1.25);
+    expect(short).toEqual({ size: 16, lines: ["a b c"] });
+    const long = "word ".repeat(30).trim();
+    const fitted = fitTextLines(ctx, long, s => `${s}px`, 16, 8, 200, 60, 1.25);
+    expect(fitted.size).toBeLessThan(16);
+    for (const line of fitted.lines) expect(line.length * fitted.size * 0.6).toBeLessThanOrEqual(200 + 1e-6);
+    expect(fitted.lines.length * fitted.size * 1.25).toBeLessThanOrEqual(60 + 1e-6);
+    const crushed = fitTextLines(ctx, long.repeat(5), s => `${s}px`, 16, 12, 200, 30, 1.25, 2);
+    expect(crushed.lines.length).toBeLessThanOrEqual(2);
+    expect(crushed.lines.at(-1)?.endsWith("…")).toBe(true);
   });
 });
