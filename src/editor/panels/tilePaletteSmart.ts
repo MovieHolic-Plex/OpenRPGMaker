@@ -598,7 +598,6 @@ function makeFrequentRow(
   onRerender: () => void,
 ): HTMLElement {
   const row = el("div", { class: "palette-shortcut-row", dataset: { testid: "palette-shortcut-row" } });
-  row.append(el("span", { class: "palette-shortcut-label", text: "자주 쓰는", dataset: { testid: "palette-shortcut-label" } }));
   const tiles = el("div", { class: "palette-recent-tiles", attrs: { role: "list", "aria-label": "자주 쓰는" } });
   for (const index of frequentTiles(tileset)) {
     const button = makeMiniTile(tileset, index, `palette-recent-${index}`, onSelectTile);
@@ -773,7 +772,8 @@ function makeBrushCard(tileset: TilesetDef, card: BrushCard, onRerender: () => v
     attrs: {
       type: "button",
       role: "option",
-      title: badge ? `${card.title} — ${badge}. ${card.subtitle}` : `${card.title}. ${card.subtitle}`,
+      title: card.title,
+      "aria-label": badge ? `${card.title}, ${badge}` : card.title,
       "aria-selected": active ? "true" : "false",
       tabindex: "-1",
     },
@@ -787,19 +787,9 @@ function makeBrushCard(tileset: TilesetDef, card: BrushCard, onRerender: () => v
       },
     },
   });
-  const line = el("span", { class: "palette-brush-line" });
-  line.append(el("span", { class: "palette-card-name", text: card.title }));
-  if (badge) {
-    line.append(el("span", {
-      class: "palette-brush-badge" + (card.badge === "auto" ? " is-auto" : " is-stamp"),
-      text: badge,
-    }));
-  }
   const preview = mosaicThumb(tileset, brushPreviewMosaic(tileset, card));
   preview.classList.add("palette-brush-preview");
-  const copy = el("span", { class: "palette-brush-copy" });
-  copy.append(line, el("span", { class: "palette-brush-sub", text: card.subtitle }));
-  button.append(preview, copy);
+  button.append(preview, el("span", { class: "palette-card-name", text: card.title }));
   return button;
 }
 

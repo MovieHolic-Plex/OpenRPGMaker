@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T07:01:52.571Z",
+  "generatedAt": "2026-11-29T07:16:55.302Z",
   "counts": {
     "tokens": {
       "important": 0,
@@ -3278,6 +3278,7 @@
     "R5|map/tile-palette-smart.css|.palette-fav-toggle[aria-pressed=\"true\"]|.palette-fav-toggle[aria-pressed=\"true\"]",
     "R5|map/tile-palette-smart.css|.palette-fav-toggle|.palette-fav-toggle",
     "R5|map/tile-palette-smart.css|.palette-shortcut-empty|.palette-shortcut-empty",
+    "R5|map/tile-palette-smart.css|.palette-shortcut-label|.palette-shortcut-label",
     "R5|map/tile-palette-smart.css|.palette-shortcut-wrap|.palette-shortcut-wrap",
     "R5|map/tile-palette-smart.css|.palette-smart-chip-bar|.palette-smart-chip-bar",
     "R5|map/tile-palette-smart.css|.palette-smart-chip-more|.palette-smart-chip-more",

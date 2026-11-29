@@ -1,6 +1,6 @@
 // Phaser 카메라 바탕은 CSS 변수를 모르므로 tokens.css 의 --bg-canvas 를 직접 읽어 넘긴다.
 
-const FALLBACK_CANVAS_SURROUND = "#E6EDF6";
+const FALLBACK_CANVAS_SURROUND = "#F4F8FC";
 const DARK_QUERY = "(prefers-color-scheme: dark)";
 
 export function readCanvasSurroundColor(): string {

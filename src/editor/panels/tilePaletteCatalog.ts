@@ -429,21 +429,21 @@ const SCENE_H = 4;
 export function brushPreviewMosaic(tileset: TilesetDef, card: BrushCard): BrushPreview {
   const ground = previewGroundTile(tileset, card.paintTile);
   if (card.prefab && (card.title === "숲 심기" || /나무|숲/.test(`${card.title} ${card.prefab.name}`))) {
-    return forestScene(tileset, card.prefab, ground);
+    return forestScene(card.prefab, ground);
   }
   const terrain = card.terrain;
   if (terrain?.kind === "autotile" && terrain.autotileGroupId) {
     const group = tileset.autotileGroups?.find((item) => item.id === terrain.autotileGroupId);
-      if (group && card.use === "water") return shapedAutotile(tileset, group, ground, ["..W...", "WWWWWW", "..W...", "..W..."]);
-    if (group && card.use === "path") return shapedAutotile(tileset, group, ground, ["......", ".PPPP.", ".PPPP.", "......"]);
+      if (group && card.use === "water") return shapedAutotile(group, ground, ["......", "WWWWWW", "WWWWWW", "......"]);
+    if (group && card.use === "path") return shapedAutotile(group, ground, ["......", ".PPPP.", ".PPPP.", "......"]);
     if (group && card.use === "earth") return grassScene(tileset, ground);
   }
   if (card.use === "earth" || /풀밭|잔디/.test(card.title)) return grassScene(tileset, ground);
-  if (card.prefab) return forestScene(tileset, card.prefab, ground);
+  if (card.prefab) return forestScene(card.prefab, ground);
   return flatScene(card.paintTile);
 }
 
-function shapedAutotile(tileset: TilesetDef, group: AutotileGroup, ground: number, rows: readonly string[]): BrushPreview {
+function shapedAutotile(group: AutotileGroup, ground: number, rows: readonly string[]): BrushPreview {
   const columns = rows[0]?.length ?? SCENE_W;
   const on = rows.map((row) => [...row].map((ch) => ch === "W" || ch === "P"));
   const eight = group.variantMap["255"] !== undefined;
@@ -452,7 +452,7 @@ function shapedAutotile(tileset: TilesetDef, group: AutotileGroup, ground: numbe
   let cell = 0;
   for (let y = 0; y < on.length; y += 1) {
     for (let x = 0; x < columns; x += 1) {
-      if (!on[y]?.[x]) tiles.push(grassAt(tileset, ground, cell));
+      if (!on[y]?.[x]) tiles.push(ground);
       else {
         const mask = sceneMask(on, x, y, eight);
         const canonical = eight ? group.variantMap[String(canonicalAutotileMask8(mask))] : undefined;
@@ -483,27 +483,23 @@ function sceneMask(on: readonly (readonly boolean[])[], x: number, y: number, ei
 }
 
 function grassScene(tileset: TilesetDef, ground: number): BrushPreview {
-  const tiles = Array.from({ length: SCENE_W * SCENE_H }, (_, index) => grassAt(tileset, ground, index));
+  const tiles = Array.from({ length: SCENE_W * SCENE_H }, () => ground);
   const overlays = Array.from({ length: tiles.length }, () => -1);
   const flowers = flowerDecals(tileset);
-  const spots = [2, SCENE_W + 4, SCENE_W * 2 + 1];
-  flowers.forEach((tile, index) => {
+  const spots = [SCENE_W + 2, SCENE_W * 2 + 4];
+  flowers.slice(0, spots.length).forEach((tile, index) => {
     const at = spots[index];
     if (at !== undefined && at < overlays.length) overlays[at] = tile;
-  });
-  bakedFlowerGrass(tileset).forEach((tile, index) => {
-    const at = [SCENE_W + 1, SCENE_W * 2 + 4][index];
-    if (at !== undefined && at < tiles.length && overlays[at] < 0) tiles[at] = tile;
   });
   return { columns: SCENE_W, tiles, overlays };
 }
 
-function forestScene(tileset: TilesetDef, card: PrefabCard, ground: number): BrushPreview {
+function forestScene(card: PrefabCard, ground: number): BrushPreview {
   const kit = card.kit;
   const kitW = Math.max(1, kit.width || kit.rows[0]?.tiles.length || 1);
   const kitH = Math.max(1, kit.height || kit.rows.length || 1);
   const columns = kitW * 2 + 1;
-  const tiles = Array.from({ length: columns * kitH }, (_, index) => grassAt(tileset, ground, index));
+  const tiles = Array.from({ length: columns * kitH }, () => ground);
   const overlays = Array.from({ length: tiles.length }, () => -1);
   stampKit(tiles, overlays, kit, columns, 0, 0, ground);
   stampKit(tiles, overlays, kit, columns, kitW + 1, 0, ground);
@@ -565,43 +561,23 @@ function grassIds(tileset: TilesetDef): readonly number[] {
   return ids;
 }
 
-function grassAt(tileset: TilesetDef, ground: number, index: number): number {
-  const ids = grassIds(tileset);
-  if (ids.length === 0) return ground;
-  const mix = [0, 1, 0, 2, 0, 1, 3, 0, 2, 0, 1, 0];
-  return ids[mix[index % mix.length] % ids.length] ?? ground;
-}
+const flowerCache = new WeakMap<TilesetDef, readonly number[]>();
 
-const flowerCache = new WeakMap<TilesetDef, { readonly decals: readonly number[]; readonly baked: readonly number[] }>();
-
-function flowerSets(tileset: TilesetDef): { readonly decals: readonly number[]; readonly baked: readonly number[] } {
+function flowerDecals(tileset: TilesetDef): readonly number[] {
   const cached = flowerCache.get(tileset);
   if (cached) return cached;
   const decals: number[] = [];
-  const baked: number[] = [];
   const meta = tileset.tileMeta ?? [];
   const limit = Math.min(meta.length, tileset.count);
-  for (let index = 0; index < limit && (decals.length < 3 || baked.length < 2); index += 1) {
+  for (let index = 0; index < limit && decals.length < 2; index += 1) {
     const item = meta[index];
-    if (!item) continue;
+    if (!item || !(item.tags ?? []).includes("decal")) continue;
     const blob = `${item.label ?? ""} ${(item.tags ?? []).join(" ")}`;
     if (/던전|실내|기물|화단|창|수레|이랑/.test(blob)) continue;
-    if (!/들꽃|꽃 무더기|꽃무더기/.test(blob)) continue;
-    const tags = item.tags ?? [];
-    if (tags.includes("decal") && decals.length < 3) decals.push(index);
-    else if ((tags.includes("grass") || /풀밭/.test(blob)) && baked.length < 2) baked.push(index);
+    if (/들꽃|꽃 무더기|꽃무더기/.test(blob)) decals.push(index);
   }
-  const found = { decals, baked };
-  flowerCache.set(tileset, found);
-  return found;
-}
-
-function flowerDecals(tileset: TilesetDef): readonly number[] {
-  return flowerSets(tileset).decals;
-}
-
-function bakedFlowerGrass(tileset: TilesetDef): readonly number[] {
-  return flowerSets(tileset).baked;
+  flowerCache.set(tileset, decals);
+  return decals;
 }
 
 /** 낱장 탭에 기본으로 꺼내는 재료 수. 변형 칸은 접어 둔다. */

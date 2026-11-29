@@ -12,13 +12,13 @@
    ========================================================================= */
 
 :root {
-  --bg-base: #F5F8FC;
+  --bg-base: #FFFFFF;
   --bg-surface: #FFFFFF;
   --bg-raised: #FFFFFF;
   --bg-overlay: #FFFFFF;
-  --bg-inset: #F3F6FB;
-  /* 맵 캔버스 둘레 — 차가운 밝은 회색. Phaser 카메라 바탕도 이 토큰을 읽는다(src/editor/canvasSurround.ts). */
-  --bg-canvas: #E6EDF6;
+  --bg-inset: #F7FAFE;
+  /* 맵 캔버스 둘레 — 거의 흰 차가운 바탕. Phaser 카메라 바탕도 이 토큰을 읽는다(src/editor/canvasSurround.ts). */
+  --bg-canvas: #F4F8FC;
   --bg-glass: rgba(255, 255, 255, 0.92);
   /* 조수 패널 유리면 전용 — --bg-glass(셸 칩·상태바용)와 값이 다르므로 별도 토큰이다.
      알파 0.78 은 감독 선택값이다(2026-08-28).
@@ -37,30 +37,30 @@
   --bg-scrim: rgba(15, 15, 15, 0.40);
 
   /* 상태 칠·선은 차가운 슬레이트 잉크의 알파다. 따뜻한 갈색 회색은 화면을 탁하게 만든다. */
-  --bg-hover: rgba(22, 36, 58, 0.06);
-  --bg-active: rgba(22, 36, 58, 0.10);
-  --control-bg: rgba(22, 36, 58, 0.04);
-  --control-bg-hover: rgba(22, 36, 58, 0.08);
-  --control-bg-active: rgba(22, 36, 58, 0.12);
+  --bg-hover: rgba(18, 24, 38, 0.04);
+  --bg-active: rgba(18, 24, 38, 0.07);
+  --control-bg: rgba(18, 24, 38, 0.03);
+  --control-bg-hover: rgba(18, 24, 38, 0.06);
+  --control-bg-active: rgba(18, 24, 38, 0.09);
 
   /* 머리카락 선. strong 은 비텍스트 대비를 남긴다. */
-  --border-subtle: rgba(22, 36, 58, 0.10);
-  --border-default: rgba(22, 36, 58, 0.16);
-  --border-strong: rgba(22, 36, 58, 0.56);
+  --border-subtle: rgba(18, 24, 38, 0.06);
+  --border-default: rgba(18, 24, 38, 0.10);
+  --border-strong: rgba(18, 24, 38, 0.42);
 
-  --text-1: #172033;
-  --text-2: #3A4A60;
-  /* 보조 글자는 흰 면과 inset 위 모두 4.5 이상이다. */
-  --text-3: #4E5E74;
-  --text-placeholder: #4E5E74;
-  --text-disabled: #8B98A8;
+  --text-1: #121826;
+  --text-2: #243044;
+  /* 보조 글자는 흰 면 위 4.5 이상. 회색 안개보다 또렷한 남색. */
+  --text-3: #3E5168;
+  --text-placeholder: #3E5168;
+  --text-disabled: #8AA0B8;
 
   /* 단일 강조색. 개편안 #2383E2 는 흰 글자 대비 3.88 이라 칠로 못 쓴다 — 한 단계 어두운 #1F6FC5(흰 글자 5.07). */
-  --accent: #1F6FC5;
-  --accent-hover: #185BA3;
-  --accent-active: #164F8E;
-  --accent-muted: rgba(31, 111, 197, 0.08);
-  --accent-border: rgba(31, 111, 197, 0.45);
+  --accent: #1A6FE0;
+  --accent-hover: #155FBF;
+  --accent-active: #124F9E;
+  --accent-muted: rgba(26, 111, 224, 0.10);
+  --accent-border: rgba(26, 111, 224, 0.55);
   --on-accent: #ffffff;
 
   /* The author-requested cinematic entry uses its own night/paper pairing over scene art.

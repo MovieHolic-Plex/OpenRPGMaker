@@ -169,10 +169,14 @@
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-brush-card {
   flex-direction: column;
   align-items: stretch;
-  padding: 5px 5px 8px;
-  border-radius: 12px;
+  padding: 0 0 8px;
+  border-radius: 14px;
   background: var(--bg-raised);
   box-shadow: var(--shadow-pop);
+  overflow: hidden;
+}
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-brush-card .palette-card-name {
+  padding: 0 8px;
 }
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-smart-chip.is-active,
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-smart-chip[aria-pressed="true"] {

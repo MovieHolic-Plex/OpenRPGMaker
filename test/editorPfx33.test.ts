@@ -1746,7 +1746,7 @@ describe("editorPanelsSuite10", () => {
         expect(find("tile-palette")).toBeNull();
         const card = find("palette-brush-auto:dirt-road");
         expect(card?.querySelector(".palette-card-name")?.textContent).toContain("흙길");
-        expect(card?.textContent).toContain("경계 자동");
+        expect(card?.getAttribute("aria-label")).toContain("경계 자동");
         const sprite = card?.querySelector<HTMLElement>(".palette-card-sprite");
         expect(sprite?.getAttribute("style")).toContain(`calc(-1 * ${PALETTE_THUMB_PX}px)`);
         expect(sprite?.getAttribute("style")).not.toContain("100%");

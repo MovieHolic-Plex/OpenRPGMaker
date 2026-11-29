@@ -15,34 +15,34 @@ for(const m of s.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) console.log(`| \`${m[1]
 ## 1. 토큰 값 (자동 생성)
 | 토큰 | 값 |
 |---|---|
-| `--bg-base` | `#F5F8FC` |
+| `--bg-base` | `#FFFFFF` |
 | `--bg-surface` | `#FFFFFF` |
 | `--bg-raised` | `#FFFFFF` |
 | `--bg-overlay` | `#FFFFFF` |
-| `--bg-inset` | `#F3F6FB` |
-| `--bg-canvas` | `#E6EDF6` |
+| `--bg-inset` | `#F7FAFE` |
+| `--bg-canvas` | `#F4F8FC` |
 | `--bg-glass` | `rgba(255, 255, 255, 0.92)` |
 | `--bg-glass-panel` | `rgba(255, 255, 255, 0.78)` |
 | `--glass-blur-panel` | `blur(24px) saturate(1.08)` |
 | `--bg-scrim` | `rgba(15, 15, 15, 0.40)` |
-| `--bg-hover` | `rgba(22, 36, 58, 0.06)` |
-| `--bg-active` | `rgba(22, 36, 58, 0.10)` |
-| `--control-bg` | `rgba(22, 36, 58, 0.04)` |
-| `--control-bg-hover` | `rgba(22, 36, 58, 0.08)` |
-| `--control-bg-active` | `rgba(22, 36, 58, 0.12)` |
-| `--border-subtle` | `rgba(22, 36, 58, 0.10)` |
-| `--border-default` | `rgba(22, 36, 58, 0.16)` |
-| `--border-strong` | `rgba(22, 36, 58, 0.56)` |
-| `--text-1` | `#172033` |
-| `--text-2` | `#3A4A60` |
-| `--text-3` | `#4E5E74` |
-| `--text-placeholder` | `#4E5E74` |
-| `--text-disabled` | `#8B98A8` |
-| `--accent` | `#1F6FC5` |
-| `--accent-hover` | `#185BA3` |
-| `--accent-active` | `#164F8E` |
-| `--accent-muted` | `rgba(31, 111, 197, 0.08)` |
-| `--accent-border` | `rgba(31, 111, 197, 0.45)` |
+| `--bg-hover` | `rgba(18, 24, 38, 0.04)` |
+| `--bg-active` | `rgba(18, 24, 38, 0.07)` |
+| `--control-bg` | `rgba(18, 24, 38, 0.03)` |
+| `--control-bg-hover` | `rgba(18, 24, 38, 0.06)` |
+| `--control-bg-active` | `rgba(18, 24, 38, 0.09)` |
+| `--border-subtle` | `rgba(18, 24, 38, 0.06)` |
+| `--border-default` | `rgba(18, 24, 38, 0.10)` |
+| `--border-strong` | `rgba(18, 24, 38, 0.42)` |
+| `--text-1` | `#121826` |
+| `--text-2` | `#243044` |
+| `--text-3` | `#3E5168` |
+| `--text-placeholder` | `#3E5168` |
+| `--text-disabled` | `#8AA0B8` |
+| `--accent` | `#1A6FE0` |
+| `--accent-hover` | `#155FBF` |
+| `--accent-active` | `#124F9E` |
+| `--accent-muted` | `rgba(26, 111, 224, 0.10)` |
+| `--accent-border` | `rgba(26, 111, 224, 0.55)` |
 | `--on-accent` | `#ffffff` |
 | `--cinema-night` | `#101a29` |
 | `--cinema-paper` | `#fff9eb` |
