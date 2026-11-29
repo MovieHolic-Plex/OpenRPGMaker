@@ -7,10 +7,12 @@ import {
   decideAutoRelease,
   diffFailedFiles,
   evaluateAppUpdateE2eNeed,
+  evaluateDraftRecovery,
   evaluateReleaseCiFastReuse,
   isManifestDiffOnlyRootVersion,
   isTransientGhError,
   layerBaselines,
+  parseRecoveryAttemptedShas,
   runCompleteness,
   selectUserFacingCommits,
   summarizeShardReports,
@@ -21,6 +23,7 @@ import {
   normalizePackageLockForHash,
   prunePerDemoCache,
   resolveDemoCacheScope,
+  shouldRunPrDemoBake,
   sortDemosByWeight,
 } from "../scripts/content/bake-demos-lib.mjs";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync } from "node:fs";
@@ -729,6 +732,172 @@ describe("releaseTooling", () => {
       expect(isTransientGhError("HTTP 403: Resource not accessible by integration")).toBe(false);
       expect(isTransientGhError("")).toBe(false);
     });
+
+    it("evaluateDraftRecovery 는 실패한 초안 뒤에 새 초록 origin/main 이 들어오면 SHA 당 1회 복구한다", () => {
+      const brokenSha = "1".repeat(40);
+      const fixedSha = "2".repeat(40);
+      const green = { missing: [], pending: [], failed: [] };
+      const draft = { tag: "v0.450.0", createdAt: "2026-11-29T14:17:06Z" };
+      const failedRun = {
+        id: 100,
+        status: "completed",
+        conclusion: "failure",
+        headSha: brokenSha,
+        event: "workflow_dispatch",
+        createdAt: "2026-11-29T14:17:13Z",
+      };
+
+      // 실패 후 새 초록 main 커밋 → 복구 디스패치
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [],
+          currentMainSha: fixedSha,
+          mainChecksEvaluation: green,
+          desktopRuns: [failedRun],
+          now: "2026-11-29T14:30:00Z",
+        }),
+      ).toMatchObject({ recover: true, tag: "v0.450.0", sourceRef: fixedSha });
+
+      // 같은 실패 SHA 그대로이면 무한 재시도 금지
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [],
+          currentMainSha: brokenSha,
+          mainChecksEvaluation: green,
+          desktopRuns: [failedRun],
+          now: "2026-11-29T14:30:00Z",
+        }).recover,
+      ).toBe(false);
+
+      // 진행 중인 desktop-release 가 있으면 대기
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [],
+          currentMainSha: fixedSha,
+          mainChecksEvaluation: green,
+          desktopRuns: [{ ...failedRun, status: "in_progress", conclusion: null }],
+          now: "2026-11-29T14:30:00Z",
+        }).recover,
+      ).toBe(false);
+
+      // hold-release 활성 또는 main ci-fast 미통과면 보류
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [{ number: 5501 }],
+          currentMainSha: fixedSha,
+          mainChecksEvaluation: green,
+          desktopRuns: [failedRun],
+          now: "2026-11-29T14:30:00Z",
+        }).recover,
+      ).toBe(false);
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [],
+          currentMainSha: fixedSha,
+          mainChecksEvaluation: { missing: [], pending: [{ name: "fast" }], failed: [] },
+          desktopRuns: [failedRun],
+          now: "2026-11-29T14:30:00Z",
+        }).recover,
+      ).toBe(false);
+
+      // 초안 직후(5분 미만) 실행 이력 없음 → 초기 디스패치와 경쟁하지 않고 대기
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [],
+          currentMainSha: fixedSha,
+          mainChecksEvaluation: green,
+          desktopRuns: [],
+          now: "2026-11-29T14:19:00Z",
+        }).recover,
+      ).toBe(false);
+
+      // 초안 후 5분 경과 + 디스패치 누락(이력 없음) → 복구 디스패치
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [],
+          currentMainSha: fixedSha,
+          mainChecksEvaluation: green,
+          desktopRuns: [],
+          now: "2026-11-29T14:23:00Z",
+        }),
+      ).toMatchObject({ recover: true, tag: "v0.450.0", sourceRef: fixedSha });
+
+      // API 조회 실패(desktopRuns=null 또는 attemptedSourceShas=null)는 빈 이력으로 오인하지 않고 보수적으로 보류
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [],
+          currentMainSha: fixedSha,
+          mainChecksEvaluation: green,
+          desktopRuns: null,
+          now: "2026-11-29T14:30:00Z",
+        }).recover,
+      ).toBe(false);
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [],
+          currentMainSha: fixedSha,
+          mainChecksEvaluation: green,
+          desktopRuns: [failedRun],
+          attemptedSourceShas: null,
+          now: "2026-11-29T14:30:00Z",
+        }).recover,
+      ).toBe(false);
+
+      // schedule 이 fixedSha 위에서 돌았더라도 실제로는 깨진 태그(brokenSha)를 빌드했으므로 source_ref=fixedSha 복구를 막지 않는다
+      const scheduledFailAtFixed = {
+        id: 101,
+        status: "completed",
+        conclusion: "failure",
+        headSha: fixedSha,
+        event: "schedule",
+        createdAt: "2026-11-29T14:30:00Z",
+      };
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [],
+          currentMainSha: fixedSha,
+          draftTagCommitSha: brokenSha,
+          mainChecksEvaluation: green,
+          desktopRuns: [scheduledFailAtFixed],
+          now: "2026-11-29T14:35:00Z",
+        }),
+      ).toMatchObject({ recover: true, tag: "v0.450.0", sourceRef: fixedSha });
+
+      // 외부 사용자가 위조한 코멘트 마커는 무시하고 자동화 계정(github-actions[bot]) 코멘트만 인정한다
+      const spoofedOnly = parseRecoveryAttemptedShas(
+        [{ author: "external-user", body: `<!-- draft-recovery tag=v0.450.0 source_ref=${fixedSha} -->` }],
+        "v0.450.0",
+      );
+      expect(spoofedOnly.size).toBe(0);
+
+      // 이미 추적 이슈 마커로 (tag, source_ref=fixedSha) 복구를 시도한 경우 재시도 금지
+      const attempted = parseRecoveryAttemptedShas(
+        [{ author: "github-actions[bot]", body: `v0.450.0 초안 자동 복구\n<!-- draft-recovery tag=v0.450.0 source_ref=${fixedSha} -->` }],
+        "v0.450.0",
+      );
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [],
+          currentMainSha: fixedSha,
+          draftTagCommitSha: brokenSha,
+          mainChecksEvaluation: green,
+          desktopRuns: [scheduledFailAtFixed],
+          attemptedSourceShas: attempted,
+          now: "2026-11-29T14:35:00Z",
+        }).recover,
+      ).toBe(false);
+    });
   });
 
   describe("데모 굽기 캐시·병렬 도우미 (bake-demos-lib)", () => {
@@ -768,6 +937,47 @@ describe("releaseTooling", () => {
       expect(isDemoCacheInputRelevant("assets/bgm-release-v1.json", "flagship")).toBe(true);
       expect(isDemoCacheInputRelevant("src/project/dialogueStyles.ts", "flagship")).toBe(false);
       expect(isDemoCacheInputRelevant("src/assets/sharedCharacterGraphics.json", "flagship")).toBe(false);
+    });
+
+    it("shouldRunPrDemoBake 는 데모·타일셋·코어 충돌 변경에만 true 를 돌려주고 일반 UI/문서 PR 은 건너뛴다", () => {
+      expect(shouldRunPrDemoBake(["src/editor/panels/database.ts", "README.md", "openwiki/release-and-version.md"])).toEqual({
+        run: false,
+        matchedFiles: [],
+      });
+      expect(shouldRunPrDemoBake(["src/assets/beodeulCityTileset.json"])).toEqual({
+        run: true,
+        matchedFiles: ["src/assets/beodeulCityTileset.json"],
+      });
+      expect(shouldRunPrDemoBake(["src/project/flagship/fallen/forestMaps.ts", "src/editor/app.ts"])).toEqual({
+        run: true,
+        matchedFiles: ["src/project/flagship/fallen/forestMaps.ts"],
+      });
+      expect(shouldRunPrDemoBake(["src/project/collision.ts"])).toEqual({
+        run: true,
+        matchedFiles: ["src/project/collision.ts"],
+      });
+      expect(shouldRunPrDemoBake(["src/project/eventDrafts.ts"])).toEqual({
+        run: true,
+        matchedFiles: ["src/project/eventDrafts.ts"],
+      });
+      expect(shouldRunPrDemoBake(["src/project/types/events.ts"])).toEqual({
+        run: true,
+        matchedFiles: ["src/project/types/events.ts"],
+      });
+      expect(isDemoCacheInputRelevant("src/project/types/events.ts", "graph")).toBe(true);
+      expect(isDemoCacheInputRelevant("src/project/types/events.ts", "flagship")).toBe(true);
+      expect(shouldRunPrDemoBake(["src/project/types/database.ts", "src/project/persistence/electronRepository.ts"])).toEqual({
+        run: false,
+        matchedFiles: [],
+      });
+      expect(shouldRunPrDemoBake(["src/editor/tools/jrpgChapterTools.ts"])).toEqual({
+        run: true,
+        matchedFiles: ["src/editor/tools/jrpgChapterTools.ts"],
+      });
+      expect(shouldRunPrDemoBake(["src/editor/lootFeedback.ts"])).toEqual({
+        run: true,
+        matchedFiles: ["src/editor/lootFeedback.ts"],
+      });
     });
 
     it("prunePerDemoCache 는 데모마다 최신 N개만 남기고 다른 데모의 항목은 지우지 않는다", () => {

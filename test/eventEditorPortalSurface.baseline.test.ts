@@ -53,7 +53,7 @@ const FLOOR = resolve(process.cwd(), "test/fixtures/eventEditorPortalSurface.flo
 // 2026-10-25: 탭 3 에 「승강기 타기」(m2-226-lift-ride)가 더해져 탭 3 해시만 갱신했다(#3509).
 // 2026-10-26: 탭 1·즐겨찾기·그리드에 「일지」(m2-227-journal-line)가 더해져 그 세 해시를 갱신했다(#3546).
 // 2026-11-26: 중복 m2 행(날씨 m2-050·애니메이션 m2-054·동영상 m2-066)을 네이티브 하나로 합쳐 피커에서 뺐다 — 탭 3·검색 해시만 갱신했다(#5195).
-// 2026-11-29: 탭 1·즐겨찾기·그리드에 「플러그인 명령」(pluginCommand)이 더해져 그 세 해시를 갱신했다(#5480).
+// 2026-11-30: 탭 1·즐겨찾기·그리드에 「플러그인 명령」(pluginCommand)이 더해져 그 세 해시를 갱신했다(#5480).
 const PRE_FEATURE_PICKER_CONTROL_SHA256 = {
   commandPicker: "31d9dec71c421fd7bbf171699b8e40e9cf7d10f6f424504afb25fa353df5aa2e",
   commandPickerTab2: "03aa5e4513d6d74f2b777adb102676559b67656765e68c79080095c305138ea9",

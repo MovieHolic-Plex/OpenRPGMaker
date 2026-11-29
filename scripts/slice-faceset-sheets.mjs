@@ -92,6 +92,36 @@ const MISSING_FACE_NAMES = {
     "용인족 진홍 창기사", "칠흑 가면 마검사", "암흑 교단 사령술사", "탄광 곡괭이 광부",
     "항구 노선원 어부", "황금 사자 국왕", "사파이어 왕비", "푸른 왕세자",
   ],
+  "missing-fantasy-people3": [
+    "장미 에메랄드 왕녀", "왕국 근위대장", "왕국 재상", "성문 경비병",
+    "은발 저택 노집사", "홍련 화염 마도사", "빙결 수정 마녀", "뇌전 마도 술사",
+    "전통 뿔 소환사 소녀", "마법 도서관 사서", "성좌 연금술사", "그림자 암살 자객",
+    "방랑 카드 도박사", "황야 현상금 사냥꾼", "할리퀸 궁정 광대", "인자한 마을 촌장",
+  ],
+  "missing-fantasy-people4": [
+    "해바라기 빵집 소녀", "그리핀 기사단 성전사", "수도원 수련 수녀", "순례 수도승",
+    "대성당 종지기 소년", "제국 해군 제독", "산호 진주 잠수사", "조선소 선박 목수",
+    "비단길 대상인", "설원 부족 족장", "오로라 무희", "고원 매사냥꾼",
+    "설원 순록지기 소녀", "궁정 바이올린 연주가", "스테인드글라스 유리공예가", "청록 모자 유랑 음유시인",
+  ],
+  "missing-fantasy-people5": [
+    "왕실 조향사 숙녀", "고대 유적 고고학자", "진홍 마수 조련사", "비취 연꽃 권법가",
+    "약초 다관 여주인", "천공 비공정 함장", "비공정 항법사", "증기 기관 정비공",
+    "비공정 신호수 소년", "고대수 대드루이드", "꽃숲 수호 처녀", "황금벌꿀 양봉가",
+    "버섯 채집꾼 소녀", "사막 신기루 검무사", "오아시스 물의 무녀", "대상단 호위무사",
+  ],
+  "missing-fantasy-people6": [
+    "태양신전 서기관", "빈 칸", "진홍 밤의 귀족", "묘지 등불지기",
+    "오페라 프리마돈나", "왕립 학술원 학장", "왕립 구호 의무관", "혜성 관측소 천문학자",
+    "태엽 자동인형 집사", "풍차 방앗간 주인", "포도원 소믈리에", "목장 양치기 처녀",
+    "마을 우편배달 소년", "대투기장 검투사 챔피언", "창공 페가수스 여기사", "강철 포병대 사수",
+  ],
+  "missing-fantasy-people7": [
+    "마상시합 전령관", "주홍 단풍 낭인 검객", "청자 부채 가희", "화산 흑요석 대장장이",
+    "성운 신탁 예언자", "포구 청년 어부", "꽃바구니 꽃집 소녀", "벽난로 뜨개질 할머니",
+    "순백 레이스 드레스 숙녀", "어물전 여주인 상인", "방어구점 주인 장인", "만물상 도구점 주인",
+    "의상실 재단사 아가씨", "훈제 정육점 주인", "도자기 가마 도공", "가죽 구두 노수선공",
+  ],
 };
 
 const SHEETS = [
@@ -114,6 +144,11 @@ const SHEETS = [
   // 2026-11-29: FantasyPeople 1~2 짝 얼굴 (48x48, 24색 도트화 — 흉상·전신 초상과 1:1 쌍).
   sheet("assets/generated/faceset/missing-fantasy-people1.png", "generated-faceset-missing-fantasy-people1", "missing"),
   sheet("assets/generated/faceset/missing-fantasy-people2.png", "generated-faceset-missing-fantasy-people2", "missing"),
+  sheet("assets/generated/faceset/missing-fantasy-people3.png", "generated-faceset-missing-fantasy-people3", "missing"),
+  sheet("assets/generated/faceset/missing-fantasy-people4.png", "generated-faceset-missing-fantasy-people4", "missing"),
+  sheet("assets/generated/faceset/missing-fantasy-people5.png", "generated-faceset-missing-fantasy-people5", "missing"),
+  sheet("assets/generated/faceset/missing-fantasy-people6.png", "generated-faceset-missing-fantasy-people6", "missing"),
+  sheet("assets/generated/faceset/missing-fantasy-people7.png", "generated-faceset-missing-fantasy-people7", "missing"),
 ];
 
 function sheet(sheetPath, sheetResourceId, origin) {

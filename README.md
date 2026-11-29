@@ -72,6 +72,7 @@ Every demo below was made with OPRN Studio and runs in the browser — no instal
 
 Since the first public release in early October 2026:
 
+- 🔌 **Sandboxed plugin system.** Extend your game and editor with single-file TypeScript plugins running inside an isolated QuickJS-wasm sandbox — no raw JS monkey-patching. Add game-theme-native HUD overlays and menu tabs, custom event commands, battle/shop/field hooks, New Game+ meta saves, and editor tabs or linters. Includes 10 built-in starter plugins (stamina dash, battle combo, roguelike relics, achievements, speedrun timer, bounty board and more) and sharing as asset-store packs.
 - 🎮 **Play on phones and tablets.** Exported games have touch controls — an on-screen stick, tap-to-walk and tap-to-talk, touch-sized menus — and the layout fits portrait and landscape screens. Games on OPRN PLAY keep cloud saves.
 - 🎵 **The assistant picks assets for you.** It searches the asset store by scene and feel, installs music and wires it into your maps. It can also read player reviews of your game, draft replies and write update news.
 - 🏰 **Themed dungeons.** Forest, ice, swamp, pyramid, lava, mines, catacombs, wizard towers and more, with stairs, levers, gates and a boss room.
@@ -86,6 +87,7 @@ Since the first public release in early October 2026:
 |---|---|
 | 🤖 **AI assistant** | Builds maps, villages, interiors, dungeons, events and dialogue from plain language. Sign in with Google (Gemini) or ChatGPT (Codex) — no API key needed. |
 | 🛒 **Asset store** | Free tilesets, walking sprites, portraits and music at [store.openrpgmaker.com](https://store.openrpgmaker.com/). Search it from the editor and install in one click in the desktop app. Share your own, too. |
+| 🔌 **Plugins** | Single-file TypeScript plugins isolated in a QuickJS-wasm sandbox with explicit permissions, declarative HUD & menu UI, 10 built-in starters, editor extensions, and asset-store pack support. |
 | 🎨 **Pixel worlds** | A Roman-style harbor city, a Joseon-era Korean village, a Japanese city, a magic school, cozy interiors and themed dungeons. |
 | 🗺️ **Full editor** | Layered tile maps, height and cliffs, world maps, a database for actors, skills, items and enemies, and a classic event-command list with switches, variables and branches. |
 | 🎬 **Presentation** | Animated title screens, opening cinematics, camera moves, letterboxing, parallax backgrounds and dialogue portraits with 16 expressions. |
@@ -179,6 +181,7 @@ npm test                 # unit tests (GitHub CI; locally exits unless OPRN_LOCA
 ```
 
 - Architecture, data and editor guides live in [`openwiki/`](openwiki/) — start with [`openwiki/quickstart.md`](openwiki/quickstart.md) and [`openwiki/PROJECT_WIKI.md`](openwiki/PROJECT_WIKI.md).
+- Plugin authoring & architecture guide (QuickJS-wasm sandbox, `definePlugin(...)` TypeScript API, Phase 1–4 hooks, declarative UI DSL, and 10 starter templates): [`openwiki/plugins.md`](openwiki/plugins.md).
 - Coding agents: read [`AGENTS.md`](AGENTS.md) first.
 - Stack: Phaser + vanilla TypeScript DOM, SQLite project folders, Electron desktop shell.
 - World map place icons live in their own public repo: [oprn-worldmap-kit](https://github.com/MovieHolic-Plex/oprn-worldmap-kit).
