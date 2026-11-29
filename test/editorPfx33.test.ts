@@ -1929,9 +1929,11 @@ describe("editorPanelsSuite10", () => {
         const sharedCard = host.querySelector<HTMLButtonElement>('[data-source-tileset="joseon_baram"]');
         expect(sharedCard).not.toBeNull();
 
+        editorState.set({ activeInteractivePropId: "prop_chest_wood" });
         sharedCard?.click();
         const stamp = editorState.get().activePaletteStamp;
         expect(stamp?.kitId).toContain("shared:joseon_baram:");
+        expect(editorState.get().activeInteractivePropId).toBeNull();
         expect((store.getCurrent().tilesets[ts.id]?.tileGrafts ?? []).length).toBeGreaterThan(0);
 
         const activeCard = host.querySelector<HTMLButtonElement>('[data-source-tileset="joseon_baram"].is-active');

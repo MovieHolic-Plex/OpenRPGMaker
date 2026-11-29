@@ -125,7 +125,13 @@ export function ensureMonsterKitTileset(tileset: TilesetDef, project?: Relocatio
       tileset.family = MONSTER_KIT_FAMILY;
       if (fresh.ledgeDirections) tileset.ledgeDirections = structuredClone(fresh.ledgeDirections);
       if (fresh.slideTiles) tileset.slideTiles = structuredClone(fresh.slideTiles);
-      adoptBundleBeforeTail(tileset, fresh, tail.start, (id) => shippedIds.has(id));
+      adoptBundleBeforeTail(
+        tileset,
+        fresh,
+        tail.start,
+        (id) => shippedIds.has(id),
+        (id) => id.startsWith("mk:") || id.startsWith("mk-") || shippedIds.has(id),
+      );
       return true;
     }
   }

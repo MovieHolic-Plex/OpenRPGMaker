@@ -94,6 +94,7 @@ let hoverTipEl: HTMLElement | null = null;
 let hoverCaptionNode: Text | null = null;
 let hoverInstalled = false;
 let dismissMenu: ((event: Event) => void) | null = null;
+let sharedPrefabLoadSeq = 0;
 
 function clearMenuDismiss(): void {
   if (!dismissMenu || typeof document === "undefined") return;
@@ -107,6 +108,7 @@ export function resetSmartPaletteForTests(): void {
   styleScope = "map";
   catalogQuery = "";
   activeTerrainId = null;
+  sharedPrefabLoadSeq = 0;
   searchOpen = false;
   filterOpen = false;
   favoritesManage = false;
@@ -163,6 +165,7 @@ export function smartPaletteInputToken(tileset: TilesetDef): string {
 }
 
 export function clearSmartTerrainSelection(): void {
+  sharedPrefabLoadSeq += 1;
   activeTerrainId = null;
   hoverLabel = null;
 }
@@ -621,6 +624,7 @@ function makeAdvancedTile(tileset: TilesetDef, index: number, onSelectTile: (ind
     dataset: { testid: `palette-adv-tile-${index}`, paletteTile: String(index) },
     on: {
       click: () => {
+        sharedPrefabLoadSeq += 1;
         activeTerrainId = null;
         hoverLabel = null;
         onSelectTile(index);
@@ -773,6 +777,7 @@ function makeMiniTile(
     children: [tileCell(tileset, index)],
     on: {
       click: () => {
+        sharedPrefabLoadSeq += 1;
         activeTerrainId = null;
         hoverLabel = null;
         onSelectTile(index);
@@ -953,6 +958,7 @@ function makeNamedTile(
     ],
     on: {
       click: () => {
+        sharedPrefabLoadSeq += 1;
         activeTerrainId = null;
         hoverLabel = null;
         onSelectTile(index);
@@ -964,6 +970,7 @@ function makeNamedTile(
 function selectTerrainCard(card: BrushCard): void {
   const terrain = card.terrain;
   if (!terrain) return;
+  sharedPrefabLoadSeq += 1;
   dismissLocationDrawModeForTool("paint");
   activeTerrainId = terrain.id;
   hoverLabel = card.title;
@@ -972,6 +979,7 @@ function selectTerrainCard(card: BrushCard): void {
   const keep = state.tool === "paint" || state.tool === "fill" || state.tool === "erase";
   editorState.set({
     activePaletteStamp: null,
+    activeInteractivePropId: null,
     selectedTile: terrain.paintTile,
     layer: terrain.layer,
     tool: keep ? state.tool : "paint",
@@ -1004,12 +1012,14 @@ function activateSharedPrefabStamp(tilesetId: string, entry: SharedPrefabEntry):
   hoverLabel = `${entry.title} (${entry.sourceTilesetName})`;
   editorState.set({
     activePaletteStamp: paletteStampFromKit(installed, tilesetId),
+    activeInteractivePropId: null,
     tool: "paint",
     paintShape: "pen",
   });
 }
 
 function selectSharedPrefabCard(tileset: TilesetDef, entry: SharedPrefabEntry, onRerender: () => void): void {
+  const token = ++sharedPrefabLoadSeq;
   const active = editorState.get().activePaletteStamp?.kitId === entry.installedKitId;
   activeTerrainId = null;
   if (active) {
@@ -1021,7 +1031,29 @@ function selectSharedPrefabCard(tileset: TilesetDef, entry: SharedPrefabEntry, o
   if (!sharedPrefabSourceReady(entry)) {
     const wait = preloadSharedPrefabSource(entry);
     if (wait) {
+      const before = editorState.get();
+      const expectedMapId = before.currentMapId;
+      const expectedStamp = before.activePaletteStamp;
+      const expectedTile = before.selectedTile;
+      const expectedTool = before.tool;
+      const expectedShape = before.paintShape;
+      const expectedProp = before.activeInteractivePropId;
       void wait.then(() => {
+        if (token !== sharedPrefabLoadSeq) return;
+        const cur = editorState.get();
+        if (
+          cur.currentMapId !== expectedMapId ||
+          cur.activePaletteStamp !== expectedStamp ||
+          cur.selectedTile !== expectedTile ||
+          cur.tool !== expectedTool ||
+          cur.paintShape !== expectedShape ||
+          cur.activeInteractivePropId !== expectedProp
+        ) {
+          return;
+        }
+        if (expectedMapId && store.getCurrent().maps[expectedMapId]?.tilesetId !== tileset.id) {
+          return;
+        }
         activateSharedPrefabStamp(tileset.id, entry);
         onRerender();
       });
@@ -1070,6 +1102,7 @@ function makeSharedPrefabCard(tileset: TilesetDef, entry: SharedPrefabEntry, onR
 function selectPrefabCard(tileset: TilesetDef, card: BrushCard): void {
   const prefab = card.prefab;
   if (!prefab) return;
+  sharedPrefabLoadSeq += 1;
   const active = editorState.get().activePaletteStamp?.kitId === prefab.id;
   activeTerrainId = null;
   if (active) {
@@ -1082,6 +1115,7 @@ function selectPrefabCard(tileset: TilesetDef, card: BrushCard): void {
   recordRecentTile(prefab.paintTile);
   editorState.set({
     activePaletteStamp: paletteStampFromKit(prefab.kit, tileset.id),
+    activeInteractivePropId: null,
     tool: "paint",
     paintShape: "pen",
   });

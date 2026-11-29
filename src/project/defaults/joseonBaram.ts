@@ -122,6 +122,7 @@ export function ensureJoseonBaramTileset(tileset: TilesetDef, project?: Relocati
       count: sheet.count,
       fresh: createJoseonBaramTileset,
       owned: isOwnedJoseonId,
+      ownedGroup: (id) => id.startsWith("jb:") || isOwnedJoseonId(id),
       signature: joseonShapeSignature,
       bundleSignature: joseonBundleShape,
     });

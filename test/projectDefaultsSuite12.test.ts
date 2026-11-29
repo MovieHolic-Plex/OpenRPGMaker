@@ -788,16 +788,27 @@ describe("retiredEasyRpgTilesets", () => {
         (entry) => entry.sourceTilesetId === BEODEUL_OBJECTS_SOURCE_ID,
       )!;
       const installedOnJoseon = installSharedPrefabOnTileset(joseon, beodeulObj)!;
+      joseon.tileGroups = [
+        ...(joseon.tileGroups ?? []),
+        { id: "author-base-group", name: "저자 기본 묶음", tileIds: [0, 1] },
+      ];
+      joseon.structureKits = (joseon.structureKits ?? []).filter((k) => !k.id.startsWith("jb-") || k.id !== joseon.structureKits![0]!.id);
       ensureJoseonBaramTileset(joseon, { tilesets: { [joseon.id]: joseon } });
       expect(joseon.structureKits?.some((k) => k.id === installedOnJoseon.id)).toBe(true);
+      expect(joseon.tileGroups?.some((g) => g.id === "author-base-group")).toBe(true);
+      expect(ensureJoseonBaramTileset(joseon, { tilesets: { [joseon.id]: joseon } })).toBe(false);
 
       const overworld = createMonsterKitTileset("tex_monster_overworld");
       const indoorEntry = querySharedPrefabsForTileset(overworld, { theme: "monster-indoor" }).entries.find(
         (entry) => entry.sourceTilesetId === "monster_rooms",
       )!;
       const installedOnMonster = installSharedPrefabOnTileset(overworld, indoorEntry)!;
+      overworld.tileGroups = [{ id: "author-monster-group", name: "저자 몬스터 묶음", tileIds: [0, 1] }];
+      overworld.structureKits = (overworld.structureKits ?? []).slice(1);
       ensureMonsterKitTileset(overworld, { tilesets: { [overworld.id]: overworld } });
       expect(overworld.structureKits?.some((k) => k.id === installedOnMonster.id)).toBe(true);
+      expect(overworld.tileGroups?.some((g) => g.id === "author-monster-group")).toBe(true);
+      expect(ensureMonsterKitTileset(overworld, { tilesets: { [overworld.id]: overworld } })).toBe(false);
 
       const project = createBlankProject();
       const interiorMap = createBlankMap("실내 테스트", 16, 16, "atlas_biome_interior");
