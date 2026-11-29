@@ -1,0 +1,372 @@
+{
+  "packId": "beodeul-ogv2-ground-v1",
+  "title": "버들항 저대비 바닥·포석·겉모습 재질 v1",
+  "summary": "Carbon Medium 1-Pass mid-tone clamped ground & paving textures for beodeul_city and beodeul-looks",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/beodeul-ground.json",
+  "waiver": "owner-ogv2-beodeul-ground-2026-11-29",
+  "piecesDir": "pieces",
+  "items": [
+    {
+      "id": "bd-g-meadow-base",
+      "name": "버들항 햇볕 풀밭 기본 16×16",
+      "description": "기본 풀밭(#737) 정본 교체용 16×16 저대비 잔디",
+      "w": 1,
+      "h": 1,
+      "place": "ground",
+      "tags": [
+        "beodeul_city",
+        "ground",
+        "terrain",
+        "low-contrast"
+      ],
+      "pixelSha256": "6f9bdc09e433609e9e688fb9e3920b155120de0a5e340c721ace6904b21ce6a4"
+    },
+    {
+      "id": "bd-g-meadow-macro",
+      "name": "버들항 햇볕 풀밭 매크로 32×32",
+      "description": "2×2 매크로 잔디 원판(32×32)",
+      "w": 2,
+      "h": 2,
+      "place": "ground",
+      "tags": [
+        "beodeul_city",
+        "ground",
+        "terrain",
+        "low-contrast"
+      ],
+      "pixelSha256": "903420274935a13a9ea786e27bf754960f6418e1e66db345b662d96c4b49ba55"
+    },
+    {
+      "id": "bd-g-paving-roman",
+      "name": "버들항 로마 석회암 길 포석 16×16",
+      "description": "길 포석(#3221) 정본 교체용 16×16 따뜻한 석회암 포석",
+      "w": 1,
+      "h": 1,
+      "place": "ground",
+      "tags": [
+        "beodeul_city",
+        "ground",
+        "terrain",
+        "low-contrast"
+      ],
+      "pixelSha256": "9d8625ec979d3016860829a33de39e388dd98a5617061580cf8863feef3e52dd"
+    },
+    {
+      "id": "bd-g-paving-macro",
+      "name": "버들항 로마 석회암 길 포석 매크로 32×32",
+      "description": "길 포석 2×2 매크로 원판(32×32)",
+      "w": 2,
+      "h": 2,
+      "place": "ground",
+      "tags": [
+        "beodeul_city",
+        "ground",
+        "terrain",
+        "low-contrast"
+      ],
+      "pixelSha256": "d00efd05e5b366e713d48c0f0b4e43d64b905c46a285d1c67b0843518750b6a2"
+    },
+    {
+      "id": "bd-g-plaza-ashlar",
+      "name": "버들항 광장 사암 판석 16×16",
+      "description": "광장 판석(#1509) 정본 교체용 16×16 대형 판석",
+      "w": 1,
+      "h": 1,
+      "place": "ground",
+      "tags": [
+        "beodeul_city",
+        "ground",
+        "terrain",
+        "low-contrast"
+      ],
+      "pixelSha256": "a8d9ce83bd6631ab296640980b4fccb5960da714249e2ff5d1c3261fe7de5b1d"
+    },
+    {
+      "id": "bd-g-plaza-macro",
+      "name": "버들항 광장 사암 판석 매크로 32×32",
+      "description": "광장 판석 2×2 매크로 원판(32×32)",
+      "w": 2,
+      "h": 2,
+      "place": "ground",
+      "tags": [
+        "beodeul_city",
+        "ground",
+        "terrain",
+        "low-contrast"
+      ],
+      "pixelSha256": "02ae48a3c2cbe030dbb0a95878f0707fdb598d29a1647fcd1d19f1a6742bc5da"
+    },
+    {
+      "id": "bd-g-track-earth",
+      "name": "버들항 시골 다진 흙길 16×16",
+      "description": "모랫길/흙길(#23175) 정본 교체용 16×16 다진 흙",
+      "w": 1,
+      "h": 1,
+      "place": "ground",
+      "tags": [
+        "beodeul_city",
+        "ground",
+        "terrain",
+        "low-contrast"
+      ],
+      "pixelSha256": "1db24c3c8c13f2eecad6c635db01ef62774b99b420be029a742cb95ac8abbc1c"
+    },
+    {
+      "id": "bd-g-yard-flag",
+      "name": "버들항 마당 판석 32×32",
+      "description": "마당 판석(#33194~) 몸통 변종 교체용 32×32",
+      "w": 2,
+      "h": 2,
+      "place": "ground",
+      "tags": [
+        "beodeul_city",
+        "ground",
+        "terrain",
+        "low-contrast"
+      ],
+      "pixelSha256": "a4d4df96056e0d2a896af1f62a59fe538f54f5acab96f1ce6571bf4b78fa423a"
+    },
+    {
+      "id": "bd-g-yard-dirt",
+      "name": "버들항 마당 다진 흙 32×32",
+      "description": "마당 다진 흙(#33173~) 몸통 변종 교체용 32×32",
+      "w": 2,
+      "h": 2,
+      "place": "ground",
+      "tags": [
+        "beodeul_city",
+        "ground",
+        "terrain",
+        "low-contrast"
+      ],
+      "pixelSha256": "9aed5ac2c58185446845b41c09b6c1672ce753a47041e62dd781f724480a4618"
+    },
+    {
+      "id": "bd-g-yard-cobble",
+      "name": "버들항 마당 둥근 돌 32×32",
+      "description": "마당 자갈(#33152~) 저대비 교체용 32×32",
+      "w": 2,
+      "h": 2,
+      "place": "ground",
+      "tags": [
+        "beodeul_city",
+        "ground",
+        "terrain",
+        "low-contrast"
+      ],
+      "pixelSha256": "8ddc7d324649c7349cd5710d45397ab8e7e7811ece6cee55ca7918fcf4bbb0aa"
+    },
+    {
+      "id": "looks-ground-clover",
+      "name": "겉모습 · 이끼·토끼풀 바닥",
+      "description": "beodeul-looks/ground-clover.png 저대비 토로이달 재질 (16×16)",
+      "w": 1,
+      "h": 1,
+      "place": "ground",
+      "tags": [
+        "beodeul_looks",
+        "ground",
+        "terrain",
+        "ground-clover"
+      ],
+      "pixelSha256": "25327d69049f9cee2ffccf0bb65e7e59be540c4cedb9f73611cab3f13b5b29e0"
+    },
+    {
+      "id": "looks-ground-dry",
+      "name": "겉모습 · 마른 짧은 풀",
+      "description": "beodeul-looks/ground-dry.png 저대비 토로이달 재질 (16×16)",
+      "w": 1,
+      "h": 1,
+      "place": "ground",
+      "tags": [
+        "beodeul_looks",
+        "ground",
+        "terrain",
+        "ground-dry"
+      ],
+      "pixelSha256": "440efe9802cda7ae3dd8f5f30bcde4e30bc69e9e92392d4daa844d8a3a3dc4f0"
+    },
+    {
+      "id": "looks-ground-earth",
+      "name": "겉모습 · 다져진 맨흙",
+      "description": "beodeul-looks/ground-earth.png 저대비 토로이달 재질 (16×16)",
+      "w": 1,
+      "h": 1,
+      "place": "ground",
+      "tags": [
+        "beodeul_looks",
+        "ground",
+        "terrain",
+        "ground-earth"
+      ],
+      "pixelSha256": "bc5ac1bb574cee114013b7904c937d12bef5d713c363411491ea8be6d95e1947"
+    },
+    {
+      "id": "looks-ground-lush",
+      "name": "겉모습 · 짙은 풀 바닥",
+      "description": "beodeul-looks/ground-lush.png 저대비 토로이달 재질 (16×16)",
+      "w": 1,
+      "h": 1,
+      "place": "ground",
+      "tags": [
+        "beodeul_looks",
+        "ground",
+        "terrain",
+        "ground-lush"
+      ],
+      "pixelSha256": "74826f0170a14c96c75b42e18d2419e8c7339c6466d806f86bf57889abeacde5"
+    },
+    {
+      "id": "looks-ground-sand",
+      "name": "겉모습 · 바닷가 모래",
+      "description": "beodeul-looks/ground-sand.png 저대비 토로이달 재질 (16×16)",
+      "w": 1,
+      "h": 1,
+      "place": "ground",
+      "tags": [
+        "beodeul_looks",
+        "ground",
+        "terrain",
+        "ground-sand"
+      ],
+      "pixelSha256": "a702591c4d9579af67ae766f9ef87daa9b0013b739e22239d0af3b46cec01e58"
+    },
+    {
+      "id": "looks-ground-terra",
+      "name": "겉모습 · 붉은 흙 바닥",
+      "description": "beodeul-looks/ground-terra.png 저대비 토로이달 재질 (16×16)",
+      "w": 1,
+      "h": 1,
+      "place": "ground",
+      "tags": [
+        "beodeul_looks",
+        "ground",
+        "terrain",
+        "ground-terra"
+      ],
+      "pixelSha256": "3d58cbd70ce4cfe8123b98996b9380be4eb3cd16359f24535fea73aac632be18"
+    },
+    {
+      "id": "looks-road-brick",
+      "name": "겉모습 · 붉은 벽돌 길",
+      "description": "beodeul-looks/road-brick.png 저대비 토로이달 재질 (16×16)",
+      "w": 1,
+      "h": 1,
+      "place": "ground",
+      "tags": [
+        "beodeul_looks",
+        "ground",
+        "terrain",
+        "road-brick"
+      ],
+      "pixelSha256": "b8fcbd3972f2939e6f7477533b09adca67be33dacc18e59140bf2f0c384c8927"
+    },
+    {
+      "id": "looks-road-dirt",
+      "name": "겉모습 · 다진 흙길",
+      "description": "beodeul-looks/road-dirt.png 저대비 토로이달 재질 (16×16)",
+      "w": 1,
+      "h": 1,
+      "place": "ground",
+      "tags": [
+        "beodeul_looks",
+        "ground",
+        "terrain",
+        "road-dirt"
+      ],
+      "pixelSha256": "1c9c2d0e7210a0f26226a5d260ce1b014a6ebcb23bf4d93ddf7dabab1e241b14"
+    },
+    {
+      "id": "looks-road-flag",
+      "name": "겉모습 · 옅은 판석 길",
+      "description": "beodeul-looks/road-flag.png 저대비 토로이달 재질 (16×16)",
+      "w": 1,
+      "h": 1,
+      "place": "ground",
+      "tags": [
+        "beodeul_looks",
+        "ground",
+        "terrain",
+        "road-flag"
+      ],
+      "pixelSha256": "dd3229024bc9087a86ba30c0f71edcc45af8baf73e15d397a0c33fc995b96852"
+    },
+    {
+      "id": "looks-road-gravel",
+      "name": "겉모습 · 부드러운 자갈길",
+      "description": "beodeul-looks/road-gravel.png 저대비 토로이달 재질 (16×16)",
+      "w": 1,
+      "h": 1,
+      "place": "ground",
+      "tags": [
+        "beodeul_looks",
+        "ground",
+        "terrain",
+        "road-gravel"
+      ],
+      "pixelSha256": "d72073c6a12c11b6c3e7bdb21a432e22d5e648ee1f35a8acbe916a427f0715fc"
+    },
+    {
+      "id": "looks-road-plank",
+      "name": "겉모습 · 목재 널길",
+      "description": "beodeul-looks/road-plank.png 저대비 토로이달 재질 (16×16)",
+      "w": 1,
+      "h": 1,
+      "place": "ground",
+      "tags": [
+        "beodeul_looks",
+        "ground",
+        "terrain",
+        "road-plank"
+      ],
+      "pixelSha256": "3934ca29b8a50825a8a4c8bfbabb78c52a8ac4b1208a4ff4ff392f4549bd5519"
+    },
+    {
+      "id": "looks-plaza-cobble",
+      "name": "겉모습 · 둥근 자갈 광장",
+      "description": "beodeul-looks/plaza-cobble.png 저대비 토로이달 재질 (16×16)",
+      "w": 1,
+      "h": 1,
+      "place": "ground",
+      "tags": [
+        "beodeul_looks",
+        "ground",
+        "terrain",
+        "plaza-cobble"
+      ],
+      "pixelSha256": "5e55966e83f3c4e8b5b97bcfb46fcd95909ada240b5468815f566255f371292d"
+    },
+    {
+      "id": "looks-plaza-herring",
+      "name": "겉모습 · 엇갈린 벽돌 광장",
+      "description": "beodeul-looks/plaza-herring.png 저대비 토로이달 재질 (16×16)",
+      "w": 1,
+      "h": 1,
+      "place": "ground",
+      "tags": [
+        "beodeul_looks",
+        "ground",
+        "terrain",
+        "plaza-herring"
+      ],
+      "pixelSha256": "f74ae478039341c7310d4120ddaae1eaa52565fa4f595ca96eca8e4ad78b5cbe"
+    },
+    {
+      "id": "looks-plaza-slate",
+      "name": "겉모습 · 점판암 광장",
+      "description": "beodeul-looks/plaza-slate.png 저대비 토로이달 재질 (16×16)",
+      "w": 1,
+      "h": 1,
+      "place": "ground",
+      "tags": [
+        "beodeul_looks",
+        "ground",
+        "terrain",
+        "plaza-slate"
+      ],
+      "pixelSha256": "7ed39115204eac4112436c5508c75caf8d00c3f99c3ffaa8e0416dcf66999e58"
+    }
+  ]
+}

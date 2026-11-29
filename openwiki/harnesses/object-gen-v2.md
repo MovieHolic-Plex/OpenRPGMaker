@@ -20,6 +20,7 @@
 1. **배치 초기화:** `npm run harness -- object-gen-v2 init-batch tiledata/<테마>/<배치명>`
 2. **Carbon Medium 1-Pass 병렬 저작:** 워커당 5~6개 기물씩 `harness/object-gen-v2/references/`의 골드 1배율 앵커 2~3장과 `harness/object-gen-v2/palettes/fable-city.json` 잠금 팔레트를 읽고 단일 Python(Pillow) 스크립트로 1배율 PNG 생성(중간 이미지 왕복 루프 금지).
 3. **기계 관문 (`verify`):** `npm run harness -- object-gen-v2 verify tiledata/<테마>/<배치명>/pieces` — 16px 격자 배수, `palette_violations == 0`, `alpha_violations == 0` (`0` 또는 `255`), `pure_black == 0`(`#000000` 금지) 검증.
+   - **바닥·지형 모드 (`verify --terrain`, `2026-11-29`):** 바닥 타일에 오브젝트 7단 전체 램프를 그대로 쓰면 최암부 줄눈·최명부 하이라이트가 전경 캐릭터·기물 실루엣과 충돌(피규어-그라운드 역전)한다. `--terrain` 옵션은 기본 잠금 팔레트를 중명도 절단 팔레트(`harness/object-gen-v2/palettes/beodeul-ground.json`)로 전환하고 100% 불투명(`opaque == w*h`), 명도 폭 `ΔL <= 42`, 표준편차 `4.5 <= std <= 22`, 인접 화소차 `grad <= 14`, 토로이달 이음매 단차비 `seam_ratio <= 1.08` 을 함께 강제한다.
 4. **4배율 검수판 (`sheet`):** `npm run harness -- object-gen-v2 sheet tiledata/<테마>/<배치명>/pieces --out tiledata/<테마>/<배치명>/qa --html` — 4배율 라벨 시트에서 시각 결함이 있는 항목만 선별 재실행.
 5. **패키지 컴파일 (`pack`) · 이력 원장 (`ledger`) · 번들 굽기:** `npm run harness -- object-gen-v2 pack tiledata/<테마>/<배치명>/spec.json --out <dist>` 로 `oprn-store-pack/1` 생성 후 `npm run harness -- object-gen-v2 ledger` 로 `harness-data/object-gen-v2/ledger.json` 에 화소 해시·생성 스크립트·사양 원문을 기록한다. 번들 시트(`public/assets/...`)에 구울 때는 `object-gate` 출구 규칙(`Opus 최종 판정` / `사람 허용` / 오너 명시 시 `owner-waive`)을 거치며, `bake_wz.py`·`bake_gm.py`·`bake_se.py` 재굽기 시에도 각 테마의 `object-gen-v2` 오버레이(`RoomSpec` 포함)가 자동 연쇄 적용된다.
 

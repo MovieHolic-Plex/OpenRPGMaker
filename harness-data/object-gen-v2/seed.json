@@ -154,6 +154,13 @@
       "piecesDir": "tiledata/wizarding-ogv2-v3/pieces",
       "packDir": "tiledata/wizarding-ogv2-v3/dist-pack",
       "count": 15
+    },
+    {
+      "id": "beodeul-ogv2-ground-v1",
+      "spec": "tiledata/beodeul-city/ogv2-ground-v1/spec.json",
+      "piecesDir": "tiledata/beodeul-city/ogv2-ground-v1/pieces",
+      "packDir": "tiledata/beodeul-city/ogv2-ground-v1/dist-pack",
+      "count": 24
     }
   ]
 }

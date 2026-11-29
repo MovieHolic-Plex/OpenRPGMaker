@@ -1914,3 +1914,12 @@ a = main `ba9fceeca`, b = `0e577d7fe`. 54편 모두 양쪽에서 지어졌고 �
 **3/4 관문:** 스크립트가 새로 찍은 조각 199장(`gate-items.jsonl`, `gate_items.py` 가 이름으로 종류를 정함)을 `object-gate review` 에 냈다. 프로필 4d8774b517f41638 은 rejected(미보정)라 영수증은 조언이다 — 이 그림은 **3/4 관문 미통과**로 다룬다. main 반영 전에 사람·감독 허용이 필요하다.
 
 **남은 것:** 문·출구·적 이벤트 없음(그림뿐). 빙하기 설원 물체 통행은 원본 분할이라 거칠다. 『폴른 스타』 2막 연결(act2Places.ts 의 평면도 맵을 이 장소로 바꾸기)은 하지 않았다.
+
+## 저대비 바닥·포석·겉모습 재작화 `ogv2-ground-v1` (2026-11-29)
+
+**왜:** 버들항 기본 길 포석(`#3221`, `grad=35.8`)은 차가운 고주파 회흑색 자갈 노이즈가 전경 캐릭터 하체 실루엣을 잠식했고, 기본 풀밭(`#737`, `std=5.8`)은 단조로운 단색 장판에 가까웠으며, `beodeul-looks` 일부 재질(`plaza-slate` `seam_ratio=3.45`, `plaza-herring` `2.39`, `road-brick` `2.07`)은 16px 경계선이 내부보다 강해 바둑판 줄눈으로 읽혔다. 반면 `object-gen-v2` 기본 팔레트(`fable-city.json` 6~7단, `ΔL ≈ 160`)를 그대로 바닥에 쓰면 피규어-그라운드 역전이 발생한다.
+
+- **중명도 잠금 팔레트 & `--terrain` 관문:** `harness/object-gen-v2/palettes/beodeul-ground.json` 에 전경 윤곽 암부(`L<55`)와 스페큘러(`L>220`)를 잘라낸 14개 중명도 램프(`ΔL <= 41`)를 추가하고, `object-gen-v2 verify --terrain` 에 100% 불투명·`ΔL <= 42`·`4.5 <= std <= 22`·`grad <= 14`·토로이달 이음매 `seam_ratio <= 1.08` 기계 검증을 넣었다.
+- **생성 & 패키징 (`beodeul-ogv2-ground-v1`):** `scripts/content/beodeul-ground-ogv2/generate_beodeul_ground_v1.py` 가 정본 바닥 4종(`bd-g-meadow-base`, `bd-g-paving-roman`, `bd-g-plaza-ashlar`, `bd-g-track-earth`), 32×32 매크로·마당 판 6종, `tiledata/beodeul-looks/textures/*.png` 14종(총 24종)을 생성해 `24/24 PASS`(`pv=0`, `av=0`, `dL 25.5~39.9`, `grad 3.1~13.0`, `seam 0.00~0.78`) 및 `tiledata/beodeul-city/ogv2-ground-v1/dist-pack`(`oprn-store-pack/1`)으로 묶는다.
+- **정본 마스크 치환 & 연쇄 재굽기:** `scripts/content/beodeul-ground-ogv2/apply_beodeul_ground_v1.py` 가 `bake.py` 와 동일한 `solid()` 연속 화소 마스크로 `tex_beodeul_city`·`tex_beodeul_nature`·`tex_beodeul_ground` 안의 `#737`·`#3221`·`#1509`·`#23175` 바탕 및 도시 그림자·차가운 회백색 연석을 이음매 없이 치환하고(비바닥 건물·나무·기물 화소 변경 `0`, `solid()` 재검출 불변식 검증, 멱등), 이어서 `beodeul-looks/bake.py` → `bake_stands.py` → `beodeul-water/bake.py` 를 연쇄 재굽기한다.
+- **3/4 관문:** **3/4 관문 미통과 — 오너 면제**(`owner-ogv2-beodeul-ground-2026-11-29`, 출구 `bundle, shared`).

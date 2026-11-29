@@ -50,11 +50,13 @@ export async function run(argv: string[]): Promise<number> {
 
   if (stage === "verify") {
     const hasPal = hasPaletteArg(rest);
+    const isTerrain = rest.includes("--terrain");
+    const defaultPal = isTerrain ? join(SUBREPO, "palettes/beodeul-ground.json") : DEFAULT_PALETTE;
     const hasNoBlack = rest.includes("--no-pure-black");
     return runPy([
       "verify",
       ...rest,
-      ...(hasPal ? [] : ["--palette", DEFAULT_PALETTE]),
+      ...(hasPal ? [] : ["--palette", defaultPal]),
       ...(hasNoBlack ? [] : ["--no-pure-black"]),
     ]);
   }

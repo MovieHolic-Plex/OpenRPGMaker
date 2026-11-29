@@ -16,6 +16,7 @@ description: "Batch-produce authentic 16px-grid 3/4 top-down RPG objects, furnit
   - `npm run harness -- object-gen-v2 status`
   - `npm run harness -- object-gen-v2 init-batch <배치폴더>`
   - `npm run harness -- object-gen-v2 verify <pieces폴더>` (기본 `fable-city.json` + `--no-pure-black` 강제)
+  - `npm run harness -- object-gen-v2 verify <pieces폴더> --terrain` (바닥·지형 전용: `palettes/beodeul-ground.json` 중명도 잠금 + `ΔL <= 42`, `grad <= 14`, `seam_ratio <= 1.08` 강제)
   - `npm run harness -- object-gen-v2 sheet <pieces폴더> --out <qa폴더> [--html] [--before-dir <구형폴더>]`
   - `npm run harness -- object-gen-v2 pack <spec.json> --out <pack폴더>`
   - `npm run harness -- object-gen-v2 sync status|export|import`

@@ -2,8 +2,8 @@
   "schema": "oprn-object-gen-v2-ledger/1",
   "seed": "harness-data/object-gen-v2/seed.json",
   "palette": "harness/object-gen-v2/palettes/fable-city.json",
-  "totalBatches": 20,
-  "totalSprites": 704,
+  "totalBatches": 21,
+  "totalSprites": 728,
   "batches": [
     {
       "id": "pcbang-ogv2",
@@ -11445,6 +11445,399 @@
             "assetId": "tex_wizarding-ogv2-v3",
             "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
             "kitId": "wz-v3-ter-snowfield"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beodeul-ogv2-ground-v1",
+      "spec": "tiledata/beodeul-city/ogv2-ground-v1/spec.json",
+      "palette": "../../../harness/object-gen-v2/palettes/beodeul-ground.json",
+      "model": "gemini-4-carbon (thought_level: medium)",
+      "count": 24,
+      "items": [
+        {
+          "id": "bd-g-meadow-base",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/bd-g-meadow-base.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "6f9bdc09e433609e9e688fb9e3920b155120de0a5e340c721ace6904b21ce6a4",
+          "fileSha256": "20b6eb61474e68602ea12b6381acfb492c44c07c0eebbfeb991198f181f24859",
+          "generatorScript": "scripts/content/beodeul-ground-ogv2/apply_beodeul_ground_v1.py",
+          "promptBrief": "기본 풀밭(#737) 정본 교체용 16×16 저대비 잔디",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "bd-g-meadow-base"
+          }
+        },
+        {
+          "id": "bd-g-meadow-macro",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/bd-g-meadow-macro.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "903420274935a13a9ea786e27bf754960f6418e1e66db345b662d96c4b49ba55",
+          "fileSha256": "3150c21452a43f87ef42f5b35680e5ade364d99cdaf97d7c07a6909d39899e14",
+          "generatorScript": "scripts/content/beodeul-ground-ogv2/generate_beodeul_ground_v1.py",
+          "promptBrief": "2×2 매크로 잔디 원판(32×32)",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "bd-g-meadow-macro"
+          }
+        },
+        {
+          "id": "bd-g-paving-macro",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/bd-g-paving-macro.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "d00efd05e5b366e713d48c0f0b4e43d64b905c46a285d1c67b0843518750b6a2",
+          "fileSha256": "99216da4874a625b19dc6ccc2515278eb38336bd6120c830ee234f251427d84b",
+          "generatorScript": "scripts/content/beodeul-ground-ogv2/generate_beodeul_ground_v1.py",
+          "promptBrief": "길 포석 2×2 매크로 원판(32×32)",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "bd-g-paving-macro"
+          }
+        },
+        {
+          "id": "bd-g-paving-roman",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/bd-g-paving-roman.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "9d8625ec979d3016860829a33de39e388dd98a5617061580cf8863feef3e52dd",
+          "fileSha256": "6859d014c1575323cb7e4b5477dd72bba8d5eb4c5806d556bd943d48d214450b",
+          "generatorScript": "scripts/content/beodeul-ground-ogv2/apply_beodeul_ground_v1.py",
+          "promptBrief": "길 포석(#3221) 정본 교체용 16×16 따뜻한 석회암 포석",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "bd-g-paving-roman"
+          }
+        },
+        {
+          "id": "bd-g-plaza-ashlar",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/bd-g-plaza-ashlar.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "a8d9ce83bd6631ab296640980b4fccb5960da714249e2ff5d1c3261fe7de5b1d",
+          "fileSha256": "41c2a4916a6310205b15d1bfb5536b74784d3131233a42171269dc36ff73c13a",
+          "generatorScript": "scripts/content/beodeul-ground-ogv2/apply_beodeul_ground_v1.py",
+          "promptBrief": "광장 판석(#1509) 정본 교체용 16×16 대형 판석",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "bd-g-plaza-ashlar"
+          }
+        },
+        {
+          "id": "bd-g-plaza-macro",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/bd-g-plaza-macro.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "02ae48a3c2cbe030dbb0a95878f0707fdb598d29a1647fcd1d19f1a6742bc5da",
+          "fileSha256": "a44cb101c6b6dabbdffe704ac8bd7b78bb4047135aecd9089ccda2d95cfdd891",
+          "generatorScript": "scripts/content/beodeul-ground-ogv2/generate_beodeul_ground_v1.py",
+          "promptBrief": "광장 판석 2×2 매크로 원판(32×32)",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "bd-g-plaza-macro"
+          }
+        },
+        {
+          "id": "bd-g-track-earth",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/bd-g-track-earth.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "1db24c3c8c13f2eecad6c635db01ef62774b99b420be029a742cb95ac8abbc1c",
+          "fileSha256": "64e55f03b11b5f5becfed9cb0f3b44e00dd80a81123e98d73565888742ec9b7a",
+          "generatorScript": "scripts/content/beodeul-ground-ogv2/apply_beodeul_ground_v1.py",
+          "promptBrief": "모랫길/흙길(#23175) 정본 교체용 16×16 다진 흙",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "bd-g-track-earth"
+          }
+        },
+        {
+          "id": "bd-g-yard-cobble",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/bd-g-yard-cobble.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "8ddc7d324649c7349cd5710d45397ab8e7e7811ece6cee55ca7918fcf4bbb0aa",
+          "fileSha256": "5c50181059cda6a6e0ed6824f6b00c8acb24b148e7d404bad94ce90152ef0029",
+          "generatorScript": "scripts/content/beodeul-ground-ogv2/generate_beodeul_ground_v1.py",
+          "promptBrief": "마당 자갈(#33152~) 저대비 교체용 32×32",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "bd-g-yard-cobble"
+          }
+        },
+        {
+          "id": "bd-g-yard-dirt",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/bd-g-yard-dirt.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "9aed5ac2c58185446845b41c09b6c1672ce753a47041e62dd781f724480a4618",
+          "fileSha256": "4f3a1b68a51e3a51461a1fca157fe81cebb13a1b3ac7154ded33037e859b53a0",
+          "generatorScript": "scripts/content/beodeul-ground-ogv2/generate_beodeul_ground_v1.py",
+          "promptBrief": "마당 다진 흙(#33173~) 몸통 변종 교체용 32×32",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "bd-g-yard-dirt"
+          }
+        },
+        {
+          "id": "bd-g-yard-flag",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/bd-g-yard-flag.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "a4d4df96056e0d2a896af1f62a59fe538f54f5acab96f1ce6571bf4b78fa423a",
+          "fileSha256": "45beebdc33c0fa8cc2ed850c30536fdc745a509b8f4ae8ad811054dda93cd4d3",
+          "generatorScript": "scripts/content/beodeul-ground-ogv2/generate_beodeul_ground_v1.py",
+          "promptBrief": "마당 판석(#33194~) 몸통 변종 교체용 32×32",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "bd-g-yard-flag"
+          }
+        },
+        {
+          "id": "looks-ground-clover",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/looks-ground-clover.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "25327d69049f9cee2ffccf0bb65e7e59be540c4cedb9f73611cab3f13b5b29e0",
+          "fileSha256": "499d2ea7057a6aa1dafce7e76610b073d2dcc0ea90aafda95211e0511e954182",
+          "generatorScript": null,
+          "promptBrief": "beodeul-looks/ground-clover.png 저대비 토로이달 재질 (16×16)",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "looks-ground-clover"
+          }
+        },
+        {
+          "id": "looks-ground-dry",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/looks-ground-dry.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "440efe9802cda7ae3dd8f5f30bcde4e30bc69e9e92392d4daa844d8a3a3dc4f0",
+          "fileSha256": "3e089595a2e3d300b12f9dd6b140774e1a6798bb724e9c18d9b862d2dcf3e55f",
+          "generatorScript": null,
+          "promptBrief": "beodeul-looks/ground-dry.png 저대비 토로이달 재질 (16×16)",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "looks-ground-dry"
+          }
+        },
+        {
+          "id": "looks-ground-earth",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/looks-ground-earth.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "bc5ac1bb574cee114013b7904c937d12bef5d713c363411491ea8be6d95e1947",
+          "fileSha256": "b43844308fff42af2726a49f29724e18c15afe78f1ebcdf058e72cfcfeeec91b",
+          "generatorScript": null,
+          "promptBrief": "beodeul-looks/ground-earth.png 저대비 토로이달 재질 (16×16)",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "looks-ground-earth"
+          }
+        },
+        {
+          "id": "looks-ground-lush",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/looks-ground-lush.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "74826f0170a14c96c75b42e18d2419e8c7339c6466d806f86bf57889abeacde5",
+          "fileSha256": "787a8d738e926a4bede284b628dbcae3593ac0529ccdbf751e74d5dff506d405",
+          "generatorScript": null,
+          "promptBrief": "beodeul-looks/ground-lush.png 저대비 토로이달 재질 (16×16)",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "looks-ground-lush"
+          }
+        },
+        {
+          "id": "looks-ground-sand",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/looks-ground-sand.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "a702591c4d9579af67ae766f9ef87daa9b0013b739e22239d0af3b46cec01e58",
+          "fileSha256": "880fa89428386246afd58422cf3f624fd42e23ed1cb30b12929ef7fd0de380d8",
+          "generatorScript": null,
+          "promptBrief": "beodeul-looks/ground-sand.png 저대비 토로이달 재질 (16×16)",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "looks-ground-sand"
+          }
+        },
+        {
+          "id": "looks-ground-terra",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/looks-ground-terra.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "3d58cbd70ce4cfe8123b98996b9380be4eb3cd16359f24535fea73aac632be18",
+          "fileSha256": "d98d3e2cfa8657d2ce636444c3338a9aa9fb4f10f69a4b35c29a607e54577d52",
+          "generatorScript": null,
+          "promptBrief": "beodeul-looks/ground-terra.png 저대비 토로이달 재질 (16×16)",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "looks-ground-terra"
+          }
+        },
+        {
+          "id": "looks-plaza-cobble",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/looks-plaza-cobble.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "5e55966e83f3c4e8b5b97bcfb46fcd95909ada240b5468815f566255f371292d",
+          "fileSha256": "b6f3b788aafdf15133fef955ae74b34b8c79a377a512cf19e768af4d7c3a86b4",
+          "generatorScript": null,
+          "promptBrief": "beodeul-looks/plaza-cobble.png 저대비 토로이달 재질 (16×16)",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "looks-plaza-cobble"
+          }
+        },
+        {
+          "id": "looks-plaza-herring",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/looks-plaza-herring.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "f74ae478039341c7310d4120ddaae1eaa52565fa4f595ca96eca8e4ad78b5cbe",
+          "fileSha256": "82cb5dffdd76e03642ba22aac88e1856b2a89fc57ad14158ca76f24561533b2a",
+          "generatorScript": null,
+          "promptBrief": "beodeul-looks/plaza-herring.png 저대비 토로이달 재질 (16×16)",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "looks-plaza-herring"
+          }
+        },
+        {
+          "id": "looks-plaza-slate",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/looks-plaza-slate.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "7ed39115204eac4112436c5508c75caf8d00c3f99c3ffaa8e0416dcf66999e58",
+          "fileSha256": "dfb9c56e348f9b1adcaaa2906aade5abf2343001f923df5f3bd8d1e5fd38d44f",
+          "generatorScript": null,
+          "promptBrief": "beodeul-looks/plaza-slate.png 저대비 토로이달 재질 (16×16)",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "looks-plaza-slate"
+          }
+        },
+        {
+          "id": "looks-road-brick",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/looks-road-brick.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "b8fcbd3972f2939e6f7477533b09adca67be33dacc18e59140bf2f0c384c8927",
+          "fileSha256": "1380670f2fa6370c33da0f6cf07d964d9f037963d041e0474230800992bee175",
+          "generatorScript": null,
+          "promptBrief": "beodeul-looks/road-brick.png 저대비 토로이달 재질 (16×16)",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "looks-road-brick"
+          }
+        },
+        {
+          "id": "looks-road-dirt",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/looks-road-dirt.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "1c9c2d0e7210a0f26226a5d260ce1b014a6ebcb23bf4d93ddf7dabab1e241b14",
+          "fileSha256": "8eb981a009596e9404f275d03d750fed32fa860ba2a781963528f4634466ba2e",
+          "generatorScript": null,
+          "promptBrief": "beodeul-looks/road-dirt.png 저대비 토로이달 재질 (16×16)",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "looks-road-dirt"
+          }
+        },
+        {
+          "id": "looks-road-flag",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/looks-road-flag.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "dd3229024bc9087a86ba30c0f71edcc45af8baf73e15d397a0c33fc995b96852",
+          "fileSha256": "ec8cc6df68ebf34730bdb363e3aa41bdfb4e6e0855ef786c48b560af2a469b7f",
+          "generatorScript": null,
+          "promptBrief": "beodeul-looks/road-flag.png 저대비 토로이달 재질 (16×16)",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "looks-road-flag"
+          }
+        },
+        {
+          "id": "looks-road-gravel",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/looks-road-gravel.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "d72073c6a12c11b6c3e7bdb21a432e22d5e648ee1f35a8acbe916a427f0715fc",
+          "fileSha256": "8708b155a7be9196806141535ffac230d406af081a9da93ed1646bc81d196351",
+          "generatorScript": null,
+          "promptBrief": "beodeul-looks/road-gravel.png 저대비 토로이달 재질 (16×16)",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "looks-road-gravel"
+          }
+        },
+        {
+          "id": "looks-road-plank",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/looks-road-plank.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "3934ca29b8a50825a8a4c8bfbabb78c52a8ac4b1208a4ff4ff392f4549bd5519",
+          "fileSha256": "23b3b6bb451db9a3b4df4a16a6f8f24f76f85367c8e18787a5e1f9a510454a58",
+          "generatorScript": null,
+          "promptBrief": "beodeul-looks/road-plank.png 저대비 토로이달 재질 (16×16)",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "looks-road-plank"
           }
         }
       ]

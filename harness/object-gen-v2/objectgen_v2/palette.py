@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -10,6 +11,10 @@ from typing import Any
 from PIL import Image
 
 TILE_SIZE = 16
+
+
+def _luma_bt709(r: int, g: int, b: int) -> float:
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
 
 
 def _parse_hex(value: str) -> tuple[int, int, int] | None:
@@ -75,6 +80,11 @@ class SpriteReport:
     pure_black_pixels: int
     pixel_sha256: str
     errors: tuple[str, ...]
+    luma_mean: float = 0.0
+    luma_std: float = 0.0
+    luma_span: float = 0.0
+    adj_grad: float = 0.0
+    seam_ratio: float = 0.0
 
     @property
     def ok(self) -> bool:
@@ -87,6 +97,12 @@ def verify_sprite(
     *,
     tile_size: int = TILE_SIZE,
     forbid_pure_black: bool = False,
+    terrain_mode: bool = False,
+    max_luma_span: float = 42.0,
+    min_luma_std: float = 4.5,
+    max_luma_std: float = 22.0,
+    max_adj_grad: float = 14.0,
+    max_seam_ratio: float = 1.08,
 ) -> SpriteReport:
     p = Path(path)
     im = Image.open(p).convert("RGBA")
@@ -97,6 +113,7 @@ def verify_sprite(
     pal_viol = 0
     pure_black = 0
     colors: set[tuple[int, int, int]] = set()
+    lumas: list[float] = []
 
     for r, g, b, a in data:
         if a not in (0, 255):
@@ -105,10 +122,34 @@ def verify_sprite(
             opaque += 1
             rgb = (r, g, b)
             colors.add(rgb)
+            lumas.append(_luma_bt709(r, g, b))
             if rgb == (0, 0, 0):
                 pure_black += 1
             if allowed_rgb is not None and rgb not in allowed_rgb:
                 pal_viol += 1
+
+    luma_mean = sum(lumas) / len(lumas) if lumas else 0.0
+    luma_std = (
+        math.sqrt(sum((lv - luma_mean) ** 2 for lv in lumas) / len(lumas))
+        if lumas
+        else 0.0
+    )
+    luma_span = (max(lumas) - min(lumas)) if lumas else 0.0
+
+    adj_grad = 0.0
+    seam_ratio = 0.0
+    if w > 1 and h > 1 and opaque == w * h:
+        grid = [[_luma_bt709(data[y * w + x][0], data[y * w + x][1], data[y * w + x][2]) for x in range(w)] for y in range(h)]
+        dx_sum = sum(abs(grid[y][x + 1] - grid[y][x]) for y in range(h) for x in range(w - 1))
+        dy_sum = sum(abs(grid[y + 1][x] - grid[y][x]) for y in range(h - 1) for x in range(w))
+        dx_mean = dx_sum / (h * (w - 1))
+        dy_mean = dy_sum / ((h - 1) * w)
+        adj_grad = 0.5 * (dx_mean + dy_mean)
+
+        wrap_x = sum(abs(grid[y][0] - grid[y][w - 1]) for y in range(h)) / h
+        wrap_y = sum(abs(grid[0][x] - grid[h - 1][x]) for x in range(w)) / w
+        wrap_mean = 0.5 * (wrap_x + wrap_y)
+        seam_ratio = wrap_mean / max(adj_grad, 0.5)
 
     errors: list[str] = []
     if w <= 0 or h <= 0 or w % tile_size != 0 or h % tile_size != 0:
@@ -119,8 +160,22 @@ def verify_sprite(
         errors.append(f"alpha_violations={alpha_viol} (must be strictly 0 or 255)")
     if pal_viol > 0:
         errors.append(f"palette_violations={pal_viol}")
-    if forbid_pure_black and pure_black > 0:
+    if (forbid_pure_black or terrain_mode) and pure_black > 0:
         errors.append(f"pure_black_pixels={pure_black}")
+
+    if terrain_mode:
+        if opaque != w * h:
+            errors.append(f"terrain requires 100% full-bleed opaque pixels ({opaque}/{w * h})")
+        if luma_span > max_luma_span:
+            errors.append(f"luma_span={luma_span:.1f} > max_luma_span={max_luma_span:.1f}")
+        if luma_std < min_luma_std:
+            errors.append(f"luma_std={luma_std:.1f} < min_luma_std={min_luma_std:.1f} (too flat)")
+        if luma_std > max_luma_std:
+            errors.append(f"luma_std={luma_std:.1f} > max_luma_std={max_luma_std:.1f} (too noisy)")
+        if adj_grad > max_adj_grad:
+            errors.append(f"adj_grad={adj_grad:.2f} > max_adj_grad={max_adj_grad:.2f}")
+        if seam_ratio > max_seam_ratio:
+            errors.append(f"seam_ratio={seam_ratio:.2f} > max_seam_ratio={max_seam_ratio:.2f}")
 
     return SpriteReport(
         path=p,
@@ -133,4 +188,9 @@ def verify_sprite(
         pure_black_pixels=pure_black,
         pixel_sha256=pixel_sha256(p),
         errors=tuple(errors),
+        luma_mean=luma_mean,
+        luma_std=luma_std,
+        luma_span=luma_span,
+        adj_grad=adj_grad,
+        seam_ratio=seam_ratio,
     )

@@ -1,0 +1,2053 @@
+{
+  "schema": "oprn-store-pack/1",
+  "title": "버들항 저대비 바닥·포석·겉모습 재질 v1",
+  "summary": "Carbon Medium 1-Pass mid-tone clamped ground & paving textures for beodeul_city and beodeul-looks",
+  "description": "Generated with object-gen-v2 0.1.0 (gemini-4-carbon (thought_level: medium)).",
+  "tags": [
+    "objects",
+    "3/4",
+    "object-gen-v2"
+  ],
+  "kind": "tileset",
+  "license": "CC0",
+  "aiGenerated": true,
+  "credits": "object-gen-v2 (gemini-4-carbon (thought_level: medium))",
+  "content": {
+    "assets": {
+      "tex_beodeul-ogv2-ground-v1": {
+        "id": "tex_beodeul-ogv2-ground-v1",
+        "name": "beodeul-ogv2-ground-v1.png",
+        "kind": "tileset",
+        "blob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+        "mime": "image/png",
+        "meta": {
+          "width": 256,
+          "height": 48,
+          "tileSize": 16,
+          "tilesPerRow": 16,
+          "frameCount": 42
+        },
+        "generation": {
+          "method": "generative-model",
+          "engine": "object-gen-v2 0.1.0",
+          "model": "gemini-4-carbon (thought_level: medium)"
+        }
+      }
+    },
+    "tilesets": {
+      "ts_beodeul-ogv2-ground-v1": {
+        "id": "ts_beodeul-ogv2-ground-v1",
+        "name": "버들항 저대비 바닥·포석·겉모습 재질 v1",
+        "image": {
+          "type": "uploaded",
+          "id": "tex_beodeul-ogv2-ground-v1"
+        },
+        "kind": "custom",
+        "tileSize": 16,
+        "tilesPerRow": 16,
+        "count": 42,
+        "passability": [
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          }
+        ],
+        "priority": [
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower"
+        ],
+        "terrain": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tileMeta": [
+          {
+            "label": "버들항 햇볕 풀밭 기본 16×16 (1,1)",
+            "description": "Part of kit bd-g-meadow-base. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "beodeul_city",
+              "ground",
+              "terrain",
+              "low-contrast"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "버들항 햇볕 풀밭 매크로 32×32 (1,1)",
+            "description": "Part of kit bd-g-meadow-macro. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "beodeul_city",
+              "ground",
+              "terrain",
+              "low-contrast"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "버들항 햇볕 풀밭 매크로 32×32 (2,1)",
+            "description": "Part of kit bd-g-meadow-macro. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "beodeul_city",
+              "ground",
+              "terrain",
+              "low-contrast"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "버들항 햇볕 풀밭 매크로 32×32 (1,2)",
+            "description": "Part of kit bd-g-meadow-macro. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "beodeul_city",
+              "ground",
+              "terrain",
+              "low-contrast"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "버들항 햇볕 풀밭 매크로 32×32 (2,2)",
+            "description": "Part of kit bd-g-meadow-macro. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "beodeul_city",
+              "ground",
+              "terrain",
+              "low-contrast"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "버들항 로마 석회암 길 포석 16×16 (1,1)",
+            "description": "Part of kit bd-g-paving-roman. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "beodeul_city",
+              "ground",
+              "terrain",
+              "low-contrast"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "버들항 로마 석회암 길 포석 매크로 32×32 (1,1)",
+            "description": "Part of kit bd-g-paving-macro. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "beodeul_city",
+              "ground",
+              "terrain",
+              "low-contrast"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "버들항 로마 석회암 길 포석 매크로 32×32 (2,1)",
+            "description": "Part of kit bd-g-paving-macro. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "beodeul_city",
+              "ground",
+              "terrain",
+              "low-contrast"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "버들항 로마 석회암 길 포석 매크로 32×32 (1,2)",
+            "description": "Part of kit bd-g-paving-macro. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "beodeul_city",
+              "ground",
+              "terrain",
+              "low-contrast"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "버들항 로마 석회암 길 포석 매크로 32×32 (2,2)",
+            "description": "Part of kit bd-g-paving-macro. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "beodeul_city",
+              "ground",
+              "terrain",
+              "low-contrast"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "버들항 광장 사암 판석 16×16 (1,1)",
+            "description": "Part of kit bd-g-plaza-ashlar. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "beodeul_city",
+              "ground",
+              "terrain",
+              "low-contrast"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "버들항 광장 사암 판석 매크로 32×32 (1,1)",
+            "description": "Part of kit bd-g-plaza-macro. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "beodeul_city",
+              "ground",
+              "terrain",
+              "low-contrast"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "버들항 광장 사암 판석 매크로 32×32 (2,1)",
+            "description": "Part of kit bd-g-plaza-macro. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "beodeul_city",
+              "ground",
+              "terrain",
+              "low-contrast"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "버들항 광장 사암 판석 매크로 32×32 (1,2)",
+            "description": "Part of kit bd-g-plaza-macro. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "beodeul_city",
+              "ground",
+              "terrain",
+              "low-contrast"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "버들항 광장 사암 판석 매크로 32×32 (2,2)",
+            "description": "Part of kit bd-g-plaza-macro. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "beodeul_city",
+              "ground",
+              "terrain",
+              "low-contrast"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "버들항 시골 다진 흙길 16×16 (1,1)",
+            "description": "Part of kit bd-g-track-earth. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "beodeul_city",
+              "ground",
+              "terrain",
+              "low-contrast"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "버들항 마당 판석 32×32 (1,1)",
+            "description": "Part of kit bd-g-yard-flag. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "beodeul_city",
+              "ground",
+              "terrain",
+              "low-contrast"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "버들항 마당 판석 32×32 (2,1)",
+            "description": "Part of kit bd-g-yard-flag. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "beodeul_city",
+              "ground",
+              "terrain",
+              "low-contrast"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "버들항 마당 판석 32×32 (1,2)",
+            "description": "Part of kit bd-g-yard-flag. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "beodeul_city",
+              "ground",
+              "terrain",
+              "low-contrast"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "버들항 마당 판석 32×32 (2,2)",
+            "description": "Part of kit bd-g-yard-flag. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "beodeul_city",
+              "ground",
+              "terrain",
+              "low-contrast"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "버들항 마당 다진 흙 32×32 (1,1)",
+            "description": "Part of kit bd-g-yard-dirt. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "beodeul_city",
+              "ground",
+              "terrain",
+              "low-contrast"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "버들항 마당 다진 흙 32×32 (2,1)",
+            "description": "Part of kit bd-g-yard-dirt. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "beodeul_city",
+              "ground",
+              "terrain",
+              "low-contrast"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "버들항 마당 다진 흙 32×32 (1,2)",
+            "description": "Part of kit bd-g-yard-dirt. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "beodeul_city",
+              "ground",
+              "terrain",
+              "low-contrast"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "버들항 마당 다진 흙 32×32 (2,2)",
+            "description": "Part of kit bd-g-yard-dirt. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "beodeul_city",
+              "ground",
+              "terrain",
+              "low-contrast"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "버들항 마당 둥근 돌 32×32 (1,1)",
+            "description": "Part of kit bd-g-yard-cobble. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "beodeul_city",
+              "ground",
+              "terrain",
+              "low-contrast"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "버들항 마당 둥근 돌 32×32 (2,1)",
+            "description": "Part of kit bd-g-yard-cobble. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "beodeul_city",
+              "ground",
+              "terrain",
+              "low-contrast"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "버들항 마당 둥근 돌 32×32 (1,2)",
+            "description": "Part of kit bd-g-yard-cobble. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "beodeul_city",
+              "ground",
+              "terrain",
+              "low-contrast"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "버들항 마당 둥근 돌 32×32 (2,2)",
+            "description": "Part of kit bd-g-yard-cobble. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "beodeul_city",
+              "ground",
+              "terrain",
+              "low-contrast"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "겉모습 · 이끼·토끼풀 바닥 (1,1)",
+            "description": "Part of kit looks-ground-clover. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "beodeul_looks",
+              "ground",
+              "terrain",
+              "ground-clover"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "겉모습 · 마른 짧은 풀 (1,1)",
+            "description": "Part of kit looks-ground-dry. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "beodeul_looks",
+              "ground",
+              "terrain",
+              "ground-dry"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "겉모습 · 다져진 맨흙 (1,1)",
+            "description": "Part of kit looks-ground-earth. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "beodeul_looks",
+              "ground",
+              "terrain",
+              "ground-earth"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "겉모습 · 짙은 풀 바닥 (1,1)",
+            "description": "Part of kit looks-ground-lush. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "beodeul_looks",
+              "ground",
+              "terrain",
+              "ground-lush"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "겉모습 · 바닷가 모래 (1,1)",
+            "description": "Part of kit looks-ground-sand. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "beodeul_looks",
+              "ground",
+              "terrain",
+              "ground-sand"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "겉모습 · 붉은 흙 바닥 (1,1)",
+            "description": "Part of kit looks-ground-terra. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "beodeul_looks",
+              "ground",
+              "terrain",
+              "ground-terra"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "겉모습 · 붉은 벽돌 길 (1,1)",
+            "description": "Part of kit looks-road-brick. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "beodeul_looks",
+              "ground",
+              "terrain",
+              "road-brick"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "겉모습 · 다진 흙길 (1,1)",
+            "description": "Part of kit looks-road-dirt. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "beodeul_looks",
+              "ground",
+              "terrain",
+              "road-dirt"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "겉모습 · 옅은 판석 길 (1,1)",
+            "description": "Part of kit looks-road-flag. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "beodeul_looks",
+              "ground",
+              "terrain",
+              "road-flag"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "겉모습 · 부드러운 자갈길 (1,1)",
+            "description": "Part of kit looks-road-gravel. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "beodeul_looks",
+              "ground",
+              "terrain",
+              "road-gravel"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "겉모습 · 목재 널길 (1,1)",
+            "description": "Part of kit looks-road-plank. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "beodeul_looks",
+              "ground",
+              "terrain",
+              "road-plank"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "겉모습 · 둥근 자갈 광장 (1,1)",
+            "description": "Part of kit looks-plaza-cobble. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "beodeul_looks",
+              "ground",
+              "terrain",
+              "plaza-cobble"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "겉모습 · 엇갈린 벽돌 광장 (1,1)",
+            "description": "Part of kit looks-plaza-herring. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "beodeul_looks",
+              "ground",
+              "terrain",
+              "plaza-herring"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "겉모습 · 점판암 광장 (1,1)",
+            "description": "Part of kit looks-plaza-slate. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "beodeul_looks",
+              "ground",
+              "terrain",
+              "plaza-slate"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          }
+        ],
+        "tileGroups": [],
+        "autotileGroups": [],
+        "structureKits": [
+          {
+            "id": "bd-g-meadow-base",
+            "kind": "section",
+            "name": "버들항 햇볕 풀밭 기본 16×16",
+            "width": 1,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  0
+                ],
+                "upperTiles": [
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "기본 풀밭(#737) 정본 교체용 16×16 저대비 잔디",
+              "placementRules": "",
+              "tags": [
+                "beodeul_city",
+                "ground",
+                "terrain",
+                "low-contrast"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "bd-g-meadow-macro",
+            "kind": "section",
+            "name": "버들항 햇볕 풀밭 매크로 32×32",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  1,
+                  2
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  3,
+                  4
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "2×2 매크로 잔디 원판(32×32)",
+              "placementRules": "",
+              "tags": [
+                "beodeul_city",
+                "ground",
+                "terrain",
+                "low-contrast"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "bd-g-paving-roman",
+            "kind": "section",
+            "name": "버들항 로마 석회암 길 포석 16×16",
+            "width": 1,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  5
+                ],
+                "upperTiles": [
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "길 포석(#3221) 정본 교체용 16×16 따뜻한 석회암 포석",
+              "placementRules": "",
+              "tags": [
+                "beodeul_city",
+                "ground",
+                "terrain",
+                "low-contrast"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "bd-g-paving-macro",
+            "kind": "section",
+            "name": "버들항 로마 석회암 길 포석 매크로 32×32",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  6,
+                  7
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  8,
+                  9
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "길 포석 2×2 매크로 원판(32×32)",
+              "placementRules": "",
+              "tags": [
+                "beodeul_city",
+                "ground",
+                "terrain",
+                "low-contrast"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "bd-g-plaza-ashlar",
+            "kind": "section",
+            "name": "버들항 광장 사암 판석 16×16",
+            "width": 1,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  10
+                ],
+                "upperTiles": [
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "광장 판석(#1509) 정본 교체용 16×16 대형 판석",
+              "placementRules": "",
+              "tags": [
+                "beodeul_city",
+                "ground",
+                "terrain",
+                "low-contrast"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "bd-g-plaza-macro",
+            "kind": "section",
+            "name": "버들항 광장 사암 판석 매크로 32×32",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  11,
+                  12
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  13,
+                  14
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "광장 판석 2×2 매크로 원판(32×32)",
+              "placementRules": "",
+              "tags": [
+                "beodeul_city",
+                "ground",
+                "terrain",
+                "low-contrast"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "bd-g-track-earth",
+            "kind": "section",
+            "name": "버들항 시골 다진 흙길 16×16",
+            "width": 1,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  15
+                ],
+                "upperTiles": [
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "모랫길/흙길(#23175) 정본 교체용 16×16 다진 흙",
+              "placementRules": "",
+              "tags": [
+                "beodeul_city",
+                "ground",
+                "terrain",
+                "low-contrast"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "bd-g-yard-flag",
+            "kind": "section",
+            "name": "버들항 마당 판석 32×32",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  16,
+                  17
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  18,
+                  19
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "마당 판석(#33194~) 몸통 변종 교체용 32×32",
+              "placementRules": "",
+              "tags": [
+                "beodeul_city",
+                "ground",
+                "terrain",
+                "low-contrast"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "bd-g-yard-dirt",
+            "kind": "section",
+            "name": "버들항 마당 다진 흙 32×32",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  20,
+                  21
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  22,
+                  23
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "마당 다진 흙(#33173~) 몸통 변종 교체용 32×32",
+              "placementRules": "",
+              "tags": [
+                "beodeul_city",
+                "ground",
+                "terrain",
+                "low-contrast"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "bd-g-yard-cobble",
+            "kind": "section",
+            "name": "버들항 마당 둥근 돌 32×32",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  24,
+                  25
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  26,
+                  27
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "마당 자갈(#33152~) 저대비 교체용 32×32",
+              "placementRules": "",
+              "tags": [
+                "beodeul_city",
+                "ground",
+                "terrain",
+                "low-contrast"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "looks-ground-clover",
+            "kind": "section",
+            "name": "겉모습 · 이끼·토끼풀 바닥",
+            "width": 1,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  28
+                ],
+                "upperTiles": [
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "beodeul-looks/ground-clover.png 저대비 토로이달 재질 (16×16)",
+              "placementRules": "",
+              "tags": [
+                "beodeul_looks",
+                "ground",
+                "terrain",
+                "ground-clover"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "looks-ground-dry",
+            "kind": "section",
+            "name": "겉모습 · 마른 짧은 풀",
+            "width": 1,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  29
+                ],
+                "upperTiles": [
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "beodeul-looks/ground-dry.png 저대비 토로이달 재질 (16×16)",
+              "placementRules": "",
+              "tags": [
+                "beodeul_looks",
+                "ground",
+                "terrain",
+                "ground-dry"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "looks-ground-earth",
+            "kind": "section",
+            "name": "겉모습 · 다져진 맨흙",
+            "width": 1,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  30
+                ],
+                "upperTiles": [
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "beodeul-looks/ground-earth.png 저대비 토로이달 재질 (16×16)",
+              "placementRules": "",
+              "tags": [
+                "beodeul_looks",
+                "ground",
+                "terrain",
+                "ground-earth"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "looks-ground-lush",
+            "kind": "section",
+            "name": "겉모습 · 짙은 풀 바닥",
+            "width": 1,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  31
+                ],
+                "upperTiles": [
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "beodeul-looks/ground-lush.png 저대비 토로이달 재질 (16×16)",
+              "placementRules": "",
+              "tags": [
+                "beodeul_looks",
+                "ground",
+                "terrain",
+                "ground-lush"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "looks-ground-sand",
+            "kind": "section",
+            "name": "겉모습 · 바닷가 모래",
+            "width": 1,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  32
+                ],
+                "upperTiles": [
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "beodeul-looks/ground-sand.png 저대비 토로이달 재질 (16×16)",
+              "placementRules": "",
+              "tags": [
+                "beodeul_looks",
+                "ground",
+                "terrain",
+                "ground-sand"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "looks-ground-terra",
+            "kind": "section",
+            "name": "겉모습 · 붉은 흙 바닥",
+            "width": 1,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  33
+                ],
+                "upperTiles": [
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "beodeul-looks/ground-terra.png 저대비 토로이달 재질 (16×16)",
+              "placementRules": "",
+              "tags": [
+                "beodeul_looks",
+                "ground",
+                "terrain",
+                "ground-terra"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "looks-road-brick",
+            "kind": "section",
+            "name": "겉모습 · 붉은 벽돌 길",
+            "width": 1,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  34
+                ],
+                "upperTiles": [
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "beodeul-looks/road-brick.png 저대비 토로이달 재질 (16×16)",
+              "placementRules": "",
+              "tags": [
+                "beodeul_looks",
+                "ground",
+                "terrain",
+                "road-brick"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "looks-road-dirt",
+            "kind": "section",
+            "name": "겉모습 · 다진 흙길",
+            "width": 1,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  35
+                ],
+                "upperTiles": [
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "beodeul-looks/road-dirt.png 저대비 토로이달 재질 (16×16)",
+              "placementRules": "",
+              "tags": [
+                "beodeul_looks",
+                "ground",
+                "terrain",
+                "road-dirt"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "looks-road-flag",
+            "kind": "section",
+            "name": "겉모습 · 옅은 판석 길",
+            "width": 1,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  36
+                ],
+                "upperTiles": [
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "beodeul-looks/road-flag.png 저대비 토로이달 재질 (16×16)",
+              "placementRules": "",
+              "tags": [
+                "beodeul_looks",
+                "ground",
+                "terrain",
+                "road-flag"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "looks-road-gravel",
+            "kind": "section",
+            "name": "겉모습 · 부드러운 자갈길",
+            "width": 1,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  37
+                ],
+                "upperTiles": [
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "beodeul-looks/road-gravel.png 저대비 토로이달 재질 (16×16)",
+              "placementRules": "",
+              "tags": [
+                "beodeul_looks",
+                "ground",
+                "terrain",
+                "road-gravel"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "looks-road-plank",
+            "kind": "section",
+            "name": "겉모습 · 목재 널길",
+            "width": 1,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  38
+                ],
+                "upperTiles": [
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "beodeul-looks/road-plank.png 저대비 토로이달 재질 (16×16)",
+              "placementRules": "",
+              "tags": [
+                "beodeul_looks",
+                "ground",
+                "terrain",
+                "road-plank"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "looks-plaza-cobble",
+            "kind": "section",
+            "name": "겉모습 · 둥근 자갈 광장",
+            "width": 1,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  39
+                ],
+                "upperTiles": [
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "beodeul-looks/plaza-cobble.png 저대비 토로이달 재질 (16×16)",
+              "placementRules": "",
+              "tags": [
+                "beodeul_looks",
+                "ground",
+                "terrain",
+                "plaza-cobble"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "looks-plaza-herring",
+            "kind": "section",
+            "name": "겉모습 · 엇갈린 벽돌 광장",
+            "width": 1,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  40
+                ],
+                "upperTiles": [
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "beodeul-looks/plaza-herring.png 저대비 토로이달 재질 (16×16)",
+              "placementRules": "",
+              "tags": [
+                "beodeul_looks",
+                "ground",
+                "terrain",
+                "plaza-herring"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "looks-plaza-slate",
+            "kind": "section",
+            "name": "겉모습 · 점판암 광장",
+            "width": 1,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  41
+                ],
+                "upperTiles": [
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "beodeul-looks/plaza-slate.png 저대비 토로이달 재질 (16×16)",
+              "placementRules": "",
+              "tags": [
+                "beodeul_looks",
+                "ground",
+                "terrain",
+                "plaza-slate"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 0
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "previews": [
+    "9227e35c36fb2a7f3c267193fce2095677826a996bb4de373febe848d2be5747"
+  ],
+  "blobs": [
+    {
+      "sha256": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+      "mime": "image/png",
+      "bytes": 6110
+    },
+    {
+      "sha256": "9227e35c36fb2a7f3c267193fce2095677826a996bb4de373febe848d2be5747",
+      "mime": "image/png",
+      "bytes": 7321
+    }
+  ]
+}

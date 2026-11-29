@@ -83,6 +83,39 @@ class ObjectGenV2CliTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 main(["pack", str(spec_path), "--out", str(t / "bad-pack"), "--palette", str(black_pal)])
 
+    def test_terrain_mode_contrast_and_seam_gates(self) -> None:
+        from PIL import Image
+
+        ground_pal = ROOT / "palettes" / "beodeul-ground.json"
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            # 1) Valid low-contrast toroidal 16x16 ground tile passes --terrain (phase-shifted off boundary)
+            good = Image.new("RGBA", (16, 16), (138, 132, 120, 255))  # #8a8478
+            for y in range(16):
+                for x in range(16):
+                    if (((x + 2) // 4) + ((y + 2) // 4)) % 2 == 0:
+                        good.putpixel((x, y), (150, 144, 131, 255))  # #969083
+                    elif ((x + 1) % 4 == 2) and ((y + 1) % 4 == 2):
+                        good.putpixel((x, y), (125, 119, 108, 255))  # #7d776c
+            good_p = t / "good_ground.png"
+            good.save(good_p)
+            self.assertEqual(main(["verify", str(good_p), "--terrain", "--palette", str(ground_pal)]), 0)
+
+            # 2) Foreground object with transparency or high ΔL fails --terrain
+            self.assertEqual(
+                main(["verify", str(REFS / "mc-c-campus-bench.png"), "--terrain", "--palette", str(PALETTE)]),
+                1,
+            )
+
+            # 3) Harsh wrap-edge jump fails seam_ratio gate
+            seam_bad = Image.new("RGBA", (16, 16), (138, 132, 120, 255))
+            for y in range(16):
+                for x in range(8, 16):
+                    seam_bad.putpixel((x, y), (162, 155, 141, 255))  # #a29b8d half-split
+            seam_p = t / "seam_bad.png"
+            seam_bad.save(seam_p)
+            self.assertEqual(main(["verify", str(seam_p), "--terrain", "--palette", str(ground_pal)]), 1)
+
 
 if __name__ == "__main__":
     unittest.main()
