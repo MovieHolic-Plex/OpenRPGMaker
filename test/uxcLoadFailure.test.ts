@@ -69,6 +69,9 @@ function mockModeDependencies(): {
     installMapUrlSync: vi.fn(),
     restoreMapFromUrl: vi.fn(() => false),
   }));
+  vi.doMock("@/editor/editorNavigationGuard", () => ({
+    installEditorNavigationGuard: vi.fn(() => () => {}),
+  }));
   vi.doMock("@/editor/mapEditHistory", () => ({
     MAP_EDIT_HISTORY_EVENT: "map-edit-history",
     getMapEditHistoryEntries: vi.fn(() => []),

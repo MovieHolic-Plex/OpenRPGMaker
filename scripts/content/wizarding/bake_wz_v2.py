@@ -22,16 +22,23 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "src" / "harnesses" / "_core"))
 sys.path.insert(0, str(ROOT / "scripts" / "content" / "jp-city"))
+sys.path.insert(0, str(ROOT / "scripts" / "content" / "ogv2-wizarding-v3"))
 
 import object_gate as OG  # noqa: E402
 import bake_lib as BL     # noqa: E402
+import autotile_v3 as AT  # noqa: E402
 
 T = 16
 TPR = 48
 WAIVER_BATCH_ID = "owner-ogv2-wizarding-v2-2026-11-29"
+V3_WAIVER_BATCH_ID = "owner-ogv2-wizarding-v3-floors-2026-11-29"
 
 PIECES_DIR = ROOT / "tiledata" / "wizarding-ogv2-v2" / "pieces"
 SLICED_DIR = ROOT / "tiledata" / "wizarding-ogv2-v2" / "sliced"
+V3_BUNDLE_DIR = ROOT / "tiledata" / "wizarding-ogv2-v3"
+V3_PIECES_DIR = V3_BUNDLE_DIR / "pieces"
+V3_AUTOTILE_DIR = V3_BUNDLE_DIR / "autotile"
+V3_ASSEMBLED_DIR = V3_BUNDLE_DIR / "assembled"
 PALETTE_PATH = ROOT / "harness" / "object-gen-v2" / "palettes" / "fable-city.json"
 
 PATHS = dict(
@@ -96,12 +103,15 @@ def shade_cols(arr: np.ndarray, col_deltas: tuple[int, ...]) -> np.ndarray:
 def assert_clean_fable_sprite(im: Image.Image, label: str) -> None:
     arr = np.asarray(im.convert("RGBA"))
     semi = int(((arr[:, :, 3] > 0) & (arr[:, :, 3] < 255)).sum())
-    assert semi == 0, f"{label}: semi-transparent pixels={semi}"
+    if semi != 0:
+        raise ValueError(f"{label}: semi-transparent pixels={semi}")
     vis = arr[:, :, 3] == 255
     pb = int(((arr[:, :, 0] == 0) & (arr[:, :, 1] == 0) & (arr[:, :, 2] == 0) & vis).sum())
-    assert pb == 0, f"{label}: pure #000000 pixels={pb}"
+    if pb != 0:
+        raise ValueError(f"{label}: pure #000000 pixels={pb}")
     off = {tuple(int(v) for v in c) for c in arr[vis][:, :3].tolist()} - PAL_RGB
-    assert len(off) == 0, f"{label}: off-palette colors={off}"
+    if len(off) != 0:
+        raise ValueError(f"{label}: off-palette colors={off}")
 
 
 def wz_gate_disposition(png: str | Path, kind: str) -> str:
@@ -237,6 +247,31 @@ INDOOR_FLOORS = [
     ("wz-v2-in-floor-carpet-crimson", "기숙사 금사 문양 진홍 양탄자 바닥", ["카펫", "기숙사", "양탄자"]),
 ]
 
+# 4b) v3 Outdoor 4x4 Seamless Base Grounds & 47-Shape Blob Autotiles + 8 Calm 4x4 Indoor Floors
+V3_OUTDOOR_GROUNDS = [
+    ("wz-v3-ter-highland-grass", "스코틀랜드 고원 잔잔한 이끼 잔디", ["잔디", "풀밭", "바닥"]),
+    ("wz-v3-ter-snowfield", "호그스미드 겨울 소복한 설원 바탕", ["호그스미드", "눈밭", "설원", "바닥"]),
+]
+
+V3_AUTOTILES = [
+    ("black-lake", "검은 호수 심연 물가", ["검은호수", "물", "호수", "오토타일"], True),
+    ("flagstone-road", "마법학교 석회암 판석 길", ["포석", "돌길", "안뜰", "오토타일"], False),
+    ("snow-cobble", "호그스미드 눈둑 조약돌 거리", ["호그스미드", "조약돌", "눈길", "오토타일"], False),
+    ("forest-dirt", "금지된 숲 이끼 오솔길", ["금지된숲", "흙길", "오솔길", "오토타일"], False),
+    ("quidditch-turf", "퀴디치 경기장 줄깎기 잔디 구장", ["퀴디치", "구장", "잔디", "오토타일"], False),
+]
+
+V3_INDOOR_FLOORS = [
+    ("wz-v3-in-floor-flagstone", "대연회장·회랑 넓은 석회암 슬래브 바닥", ["석회암", "대연회장", "성채"]),
+    ("wz-v3-in-floor-oak-wide", "교실·도서관·주점 긴 참나무 널마루", ["마루", "도서관", "주점", "상점"]),
+    ("wz-v3-in-floor-carpet-burgundy", "기숙사·휴게실 톤온톤 버건디 능직 양탄자", ["카펫", "기숙사", "양탄자"]),
+    ("wz-v3-in-floor-dungeon-slate", "지하 마법약 교실 청회색 점판암 바닥", ["지하", "마법약교실", "돌바닥"]),
+    ("wz-v3-in-floor-sweet-terrazzo", "허니듀크 크림·로즈 파스텔 테라조 타일", ["과자점", "타일", "허니듀크"]),
+    ("wz-v3-in-floor-greenhouse-loam", "약초학 온실 다진 흙과 테라코타 디딤돌", ["온실", "흙바닥", "약초학"]),
+    ("wz-v3-in-floor-infirmary-marble", "성채 병동 연마 회백색 대리석 바닥", ["병동", "대리석", "성채"]),
+    ("wz-v3-in-floor-walnut-herringbone", "지팡이점·천문실 다크 월넛 헤링본 마루", ["지팡이점", "천문실", "헤링본", "마루"]),
+]
+
 INDOOR_WALLS = [
     ("wz-v2-in-wall-castle-arch", "마법학교 고딕 첨두창 석회암 벽면", ["성채", "대연회장", "벽면"]),
     ("wz-v2-in-wall-portrait", "움직이는 초상화 참나무 웨인스코팅 벽면", ["초상화", "기숙사", "도서관", "벽면"]),
@@ -325,12 +360,12 @@ def ensure_sliced_terrains() -> list[tuple[str, Path, str, list[str], bool]]:
 
 
 def build_room_templates() -> dict:
-    """11 multi-room Wizarding World & Hogsmeade indoor programs (all >= 100 cells!)."""
+    """11 multi-room Wizarding World & Hogsmeade indoor programs (all >= 100 cells, calm 4x4 v3 floors!)."""
     templates = [
         # 1. 대연회장 & 초상화 회랑 (wz-great-hall)
         dict(
             id="wz-great-hall:great_hall#0", map="wz-great-hall", building="wz_great_hall", kind="great_hall",
-            w=14, h=9, floor="wz-v2-in-floor-limestone", wall="wz-v2-in-wall-castle-arch",
+            w=14, h=9, floor="wz-v3-in-floor-flagstone", wall="wz-v2-in-wall-castle-arch",
             items=[
                 dict(t="o", id="wz-v2-in-banners-four", x=5, y=0),
                 dict(t="o", id="wz-ogv2-house-hourglass-pedestal", x=1, y=2),
@@ -342,7 +377,7 @@ def build_room_templates() -> dict:
         ),
         dict(
             id="wz-great-hall:corridor#0", map="wz-great-hall", building="wz_great_hall", kind="corridor",
-            w=10, h=7, floor="wz-v2-in-floor-limestone", wall="wz-v2-in-wall-portrait",
+            w=10, h=7, floor="wz-v3-in-floor-flagstone", wall="wz-v2-in-wall-portrait",
             items=[
                 dict(t="o", id="wz-v2-in-knight-armor", x=1, y=2),
                 dict(t="o", id="wz-v2-in-trophy-case", x=4, y=2),
@@ -353,7 +388,7 @@ def build_room_templates() -> dict:
         # 2. 기숙사 휴게실 & 서재 라운지 (wz-common-room)
         dict(
             id="wz-common-room:common#0", map="wz-common-room", building="wz_common_room", kind="common",
-            w=11, h=8, floor="wz-v2-in-floor-carpet-crimson", wall="wz-v2-in-wall-portrait",
+            w=11, h=8, floor="wz-v3-in-floor-carpet-burgundy", wall="wz-v2-in-wall-portrait",
             items=[
                 dict(t="o", id="wz-ogv2-floating-candelabra-hearth", x=4, y=2),
                 dict(t="o", id="wz-v2-in-trophy-case", x=1, y=2),
@@ -364,7 +399,7 @@ def build_room_templates() -> dict:
         ),
         dict(
             id="wz-common-room:study#0", map="wz-common-room", building="wz_common_room", kind="study",
-            w=9, h=7, floor="wz-v2-in-floor-oak", wall="wz-v2-in-wall-portrait",
+            w=9, h=7, floor="wz-v3-in-floor-oak-wide", wall="wz-v2-in-wall-portrait",
             items=[
                 dict(t="o", id="wz-ogv2-chained-grimoire-shelves", x=1, y=2),
                 dict(t="o", id="wz-v2-in-chalkboard-orrery", x=5, y=2),
@@ -376,7 +411,7 @@ def build_room_templates() -> dict:
         # 3. 기숙사 사주 침실 & 휴게실 (wz-dorm, home: true)
         dict(
             id="wz-dorm:dorm#0", map="wz-dorm", building="wz_dorm", kind="dorm",
-            w=11, h=8, floor="wz-v2-in-floor-carpet-crimson", wall="wz-v2-in-wall-castle-arch",
+            w=11, h=8, floor="wz-v3-in-floor-carpet-burgundy", wall="wz-v2-in-wall-castle-arch",
             items=[
                 dict(t="o", id="wz-v2-in-boggart-wardrobe", x=1, y=2),
                 dict(t="o", id="wz-v2-in-mirror-erised", x=8, y=2),
@@ -388,7 +423,7 @@ def build_room_templates() -> dict:
         ),
         dict(
             id="wz-dorm:lounge#0", map="wz-dorm", building="wz_dorm", kind="lounge",
-            w=9, h=7, floor="wz-v2-in-floor-carpet-crimson", wall="wz-v2-in-wall-portrait",
+            w=9, h=7, floor="wz-v3-in-floor-oak-wide", wall="wz-v2-in-wall-portrait",
             items=[
                 dict(t="o", id="wz-ogv2-floating-candelabra-hearth", x=3, y=2),
                 dict(t="o", id="wz-v2-in-plush-sofa", x=1, y=4),
@@ -399,7 +434,7 @@ def build_room_templates() -> dict:
         # 4. 지하 마법약 교실 & 시약 창고 (wz-potions)
         dict(
             id="wz-potions:potions_lab#0", map="wz-potions", building="wz_potions", kind="potions_lab",
-            w=12, h=8, floor="wz-v2-in-floor-dungeon", wall="wz-v2-in-wall-dungeon",
+            w=12, h=8, floor="wz-v3-in-floor-dungeon-slate", wall="wz-v2-in-wall-dungeon",
             items=[
                 dict(t="o", id="wz-ogv2-potion-vial-cabinet", x=1, y=2),
                 dict(t="o", id="wz-v2-in-chalkboard-orrery", x=5, y=2),
@@ -410,7 +445,7 @@ def build_room_templates() -> dict:
         ),
         dict(
             id="wz-potions:apothecary_store#0", map="wz-potions", building="wz_potions", kind="apothecary_store",
-            w=8, h=7, floor="wz-v2-in-floor-dungeon", wall="wz-v2-in-wall-dungeon",
+            w=8, h=7, floor="wz-v3-in-floor-walnut-herringbone", wall="wz-v2-in-wall-dungeon",
             items=[
                 dict(t="o", id="wz-ogv2-potion-vial-cabinet", x=2, y=2),
                 dict(t="o", id="wz-v2-in-student-desk", x=1, y=4),
@@ -421,7 +456,7 @@ def build_room_templates() -> dict:
         # 5. 도서관 금서구역 & 천문·점술 연구실 (wz-library)
         dict(
             id="wz-library:library_stacks#0", map="wz-library", building="wz_library", kind="library_stacks",
-            w=12, h=8, floor="wz-v2-in-floor-oak", wall="wz-v2-in-wall-portrait",
+            w=12, h=8, floor="wz-v3-in-floor-oak-wide", wall="wz-v2-in-wall-portrait",
             items=[
                 dict(t="o", id="wz-ogv2-chained-grimoire-shelves", x=1, y=2),
                 dict(t="o", id="wz-ogv2-chained-grimoire-shelves", x=5, y=2),
@@ -432,7 +467,7 @@ def build_room_templates() -> dict:
         ),
         dict(
             id="wz-library:astronomy_study#0", map="wz-library", building="wz_library", kind="astronomy_study",
-            w=9, h=7, floor="wz-v2-in-floor-limestone", wall="wz-v2-in-wall-castle-arch",
+            w=9, h=7, floor="wz-v3-in-floor-walnut-herringbone", wall="wz-v2-in-wall-castle-arch",
             items=[
                 dict(t="o", id="wz-v2-in-chalkboard-orrery", x=1, y=2),
                 dict(t="o", id="wz-v2-in-talking-gargoyle", x=6, y=2),
@@ -444,7 +479,7 @@ def build_room_templates() -> dict:
         # 6. 약초학 유리온실 & 모종실 (wz-greenhouse)
         dict(
             id="wz-greenhouse:conservatory#0", map="wz-greenhouse", building="wz_greenhouse", kind="conservatory",
-            w=12, h=8, floor="wz-v2-in-floor-terracotta", wall="wz-v2-in-wall-greenhouse",
+            w=12, h=8, floor="wz-v3-in-floor-greenhouse-loam", wall="wz-v2-in-wall-greenhouse",
             items=[
                 dict(t="o", id="wz-ogv2-mandrake-potting-table", x=2, y=3),
                 dict(t="o", id="wz-ogv2-mandrake-potting-table", x=7, y=3),
@@ -454,7 +489,7 @@ def build_room_templates() -> dict:
         ),
         dict(
             id="wz-greenhouse:potting_shed#0", map="wz-greenhouse", building="wz_greenhouse", kind="potting_shed",
-            w=8, h=7, floor="wz-v2-in-floor-terracotta", wall="wz-v2-in-wall-greenhouse",
+            w=8, h=7, floor="wz-v3-in-floor-flagstone", wall="wz-v2-in-wall-greenhouse",
             items=[
                 dict(t="o", id="wz-ogv2-potion-vial-cabinet", x=2, y=2),
                 dict(t="o", id="wz-v2-in-herb-planter", x=2, y=4),
@@ -464,7 +499,7 @@ def build_room_templates() -> dict:
         # 7. 성채 병동 & 치유사 집무실 (wz-infirmary)
         dict(
             id="wz-infirmary:hospital_ward#0", map="wz-infirmary", building="wz_infirmary", kind="hospital_ward",
-            w=12, h=8, floor="wz-v2-in-floor-limestone", wall="wz-v2-in-wall-castle-arch",
+            w=12, h=8, floor="wz-v3-in-floor-infirmary-marble", wall="wz-v2-in-wall-castle-arch",
             items=[
                 dict(t="o", id="wz-ogv2-potion-vial-cabinet", x=1, y=2),
                 dict(t="o", id="wz-v2-in-mirror-erised", x=9, y=2),
@@ -475,7 +510,7 @@ def build_room_templates() -> dict:
         ),
         dict(
             id="wz-infirmary:healer_office#0", map="wz-infirmary", building="wz_infirmary", kind="healer_office",
-            w=8, h=7, floor="wz-v2-in-floor-oak", wall="wz-v2-in-wall-portrait",
+            w=8, h=7, floor="wz-v3-in-floor-oak-wide", wall="wz-v2-in-wall-portrait",
             items=[
                 dict(t="o", id="wz-v2-in-boggart-wardrobe", x=1, y=2),
                 dict(t="o", id="wz-ogv2-potion-vial-cabinet", x=4, y=2),
@@ -486,7 +521,7 @@ def build_room_templates() -> dict:
         # 8. 부엉이 우편탑 & 접수 창구 (wz-owlery)
         dict(
             id="wz-owlery:owl_roost#0", map="wz-owlery", building="wz_owlery", kind="owl_roost",
-            w=11, h=8, floor="wz-v2-in-floor-limestone", wall="wz-v2-in-wall-castle-arch",
+            w=11, h=8, floor="wz-v3-in-floor-flagstone", wall="wz-v2-in-wall-castle-arch",
             items=[
                 dict(t="o", id="wz-v2-in-talking-gargoyle", x=4, y=2),
                 dict(t="o", id="wz-ogv2-owl-perch-roost", x=1, y=4),
@@ -496,7 +531,7 @@ def build_room_templates() -> dict:
         ),
         dict(
             id="wz-owlery:post_counter#0", map="wz-owlery", building="wz_owlery", kind="post_counter",
-            w=9, h=7, floor="wz-v2-in-floor-oak", wall="wz-v2-in-wall-portrait",
+            w=9, h=7, floor="wz-v3-in-floor-walnut-herringbone", wall="wz-v2-in-wall-portrait",
             items=[
                 dict(t="o", id="wz-ogv2-wand-boxes-counter", x=3, y=2),
                 dict(t="o", id="wz-v2-in-student-desk", x=2, y=4),
@@ -506,7 +541,7 @@ def build_room_templates() -> dict:
         # 9. 허니듀크 마법 과자점 & 포장실 (wz-honeydukes)
         dict(
             id="wz-honeydukes:sweet_shop#0", map="wz-honeydukes", building="wz_honeydukes", kind="sweet_shop",
-            w=11, h=8, floor="wz-v2-in-floor-candy-check", wall="wz-v2-in-wall-sweetshop",
+            w=11, h=8, floor="wz-v3-in-floor-sweet-terrazzo", wall="wz-v2-in-wall-sweetshop",
             items=[
                 dict(t="o", id="wz-v2-in-candy-shelves", x=1, y=2),
                 dict(t="o", id="wz-v2-in-candy-shelves", x=6, y=2),
@@ -516,7 +551,7 @@ def build_room_templates() -> dict:
         ),
         dict(
             id="wz-honeydukes:candy_backroom#0", map="wz-honeydukes", building="wz_honeydukes", kind="candy_backroom",
-            w=8, h=7, floor="wz-v2-in-floor-oak", wall="wz-v2-in-wall-sweetshop",
+            w=8, h=7, floor="wz-v3-in-floor-oak-wide", wall="wz-v2-in-wall-sweetshop",
             items=[
                 dict(t="o", id="wz-v2-in-candy-shelves", x=2, y=2),
                 dict(t="o", id="wz-v2-in-steamer-trunk", x=2, y=4),
@@ -526,7 +561,7 @@ def build_room_templates() -> dict:
         # 10. 지팡이·마도서 상점 (wz-wandshop)
         dict(
             id="wz-wandshop:wand_parlor#0", map="wz-wandshop", building="wz_wandshop", kind="wand_parlor",
-            w=11, h=8, floor="wz-v2-in-floor-oak", wall="wz-v2-in-wall-portrait",
+            w=11, h=8, floor="wz-v3-in-floor-walnut-herringbone", wall="wz-v2-in-wall-portrait",
             items=[
                 dict(t="o", id="wz-ogv2-wand-boxes-counter", x=1, y=2),
                 dict(t="o", id="wz-ogv2-wand-boxes-counter", x=6, y=2),
@@ -536,7 +571,7 @@ def build_room_templates() -> dict:
         ),
         dict(
             id="wz-wandshop:tome_room#0", map="wz-wandshop", building="wz_wandshop", kind="tome_room",
-            w=9, h=7, floor="wz-v2-in-floor-oak", wall="wz-v2-in-wall-castle-arch",
+            w=9, h=7, floor="wz-v3-in-floor-carpet-burgundy", wall="wz-v2-in-wall-castle-arch",
             items=[
                 dict(t="o", id="wz-ogv2-chained-grimoire-shelves", x=1, y=2),
                 dict(t="o", id="wz-v2-in-mirror-erised", x=6, y=2),
@@ -547,7 +582,7 @@ def build_room_templates() -> dict:
         # 11. 스리브룸스틱스 버터맥주 주점 & 응접실 (wz-three-broomsticks)
         dict(
             id="wz-three-broomsticks:butterbeer_pub#0", map="wz-three-broomsticks", building="wz_tavern", kind="butterbeer_pub",
-            w=12, h=8, floor="wz-v2-in-floor-oak", wall="wz-v2-in-wall-portrait",
+            w=12, h=8, floor="wz-v3-in-floor-oak-wide", wall="wz-v2-in-wall-portrait",
             items=[
                 dict(t="o", id="wz-v2-in-butterbeer-bar", x=2, y=2),
                 dict(t="o", id="wz-ogv2-floating-candelabra-hearth", x=7, y=2),
@@ -557,7 +592,7 @@ def build_room_templates() -> dict:
         ),
         dict(
             id="wz-three-broomsticks:inn_parlor#0", map="wz-three-broomsticks", building="wz_tavern", kind="inn_parlor",
-            w=8, h=7, floor="wz-v2-in-floor-carpet-crimson", wall="wz-v2-in-wall-portrait",
+            w=8, h=7, floor="wz-v3-in-floor-carpet-burgundy", wall="wz-v2-in-wall-portrait",
             items=[
                 dict(t="o", id="wz-v2-in-trophy-case", x=2, y=2),
                 dict(t="o", id="wz-v2-in-plush-sofa", x=1, y=4),
@@ -624,6 +659,26 @@ def verify_v2_gate(sliced: list[tuple[str, Path, str, list[str], bool]] | None =
     check_gate(PIECES_DIR / "wz-v2-in-door-gothic.png", "structure", "wz-v2-in-door-gothic")
     for oid, _w, _h, _up, _kind, gkind, *_r in INDOOR_OBJECTS:
         check_gate(PIECES_DIR / f"{oid}.png", gkind, oid)
+
+    # v3 4x4 low-contrast grounds, indoor floors, and 47-shape assembled autotile sheets
+    for gid, *_r in V3_OUTDOOR_GROUNDS:
+        check_gate(V3_PIECES_DIR / f"{gid}.png", "terrain", gid)
+    for fid, *_r in V3_INDOOR_FLOORS:
+        check_gate(V3_PIECES_DIR / f"{fid}.png", "terrain", fid)
+    for at_id, *_r in V3_AUTOTILES:
+        sample = V3_ASSEMBLED_DIR / f"wz-v3-at-{at_id}.png"
+        check_gate(sample, "terrain", f"wz-v3-at-{at_id}")
+        if sample.is_file():
+            cset = AT.cell_set(sample)
+            at_dir = V3_AUTOTILE_DIR / at_id
+            for m in AT.CANON:
+                mp = at_dir / f"m{m:03d}.png"
+                if not mp.is_file() or Image.open(mp).convert("RGBA").tobytes() not in cset:
+                    blocked.append((f"wz-v3-at-{at_id}/m{m:03d}", "견본 시트 화소 불일치/누락"))
+            for b_idx in range(16):
+                bp = at_dir / f"b{b_idx:02d}.png"
+                if not bp.is_file() or Image.open(bp).convert("RGBA").tobytes() not in cset:
+                    blocked.append((f"wz-v3-at-{at_id}/b{b_idx:02d}", "견본 시트 화소 불일치/누락"))
 
     if blocked:
         sys.stderr.write(f"[bake_wz_v2] BLOCKED sprites ({len(blocked)}): {blocked[:5]}\n")
@@ -1147,6 +1202,155 @@ def bake_v2(dry: bool = False) -> dict:
             "confidence": "high",
         })
 
+    # G) v3 4x4 Seamless Outdoor Base Grounds (2 x 16 = 32 tiles)
+    for gid, ko_name, tags in V3_OUTDOOR_GROUNDS:
+        src_im = Image.open(V3_PIECES_DIR / f"{gid}.png").convert("RGBA")
+        assert_clean_fable_sprite(src_im, gid)
+        gtids: list[int] = []
+        for cy in range(4):
+            for cx in range(4):
+                cell = src_im.crop((cx * T, cy * T, (cx + 1) * T, (cy + 1) * T))
+                tid = alloc_slot(
+                    f"wzv3:ter:{gid}:{cy}_{cx}",
+                    cell,
+                    PASS,
+                    "lower",
+                    {
+                        "label": f"{ko_name} ({cx+1},{cy+1})",
+                        "description": f"{ko_name} — 4×4(64px) 주기로 심리스 연결되는 야외 기본 바닥. (3/4 관문 미통과 — 오너 면제 {V3_WAIVER_BATCH_ID})",
+                        "role": "terrain",
+                        "passage": "passable",
+                        "defaultLayer": "lower",
+                        "tags": ["wizarding", *tags],
+                        "source": "bundled-default",
+                        "confidence": "high",
+                        "repeatability": "repeat",
+                    },
+                )
+                gtids.append(tid)
+        new_groups.append({
+            "id": f"wz:{gid}",
+            "name": ko_name,
+            "role": "terrain",
+            "defaultLayer": "lower",
+            "layerHome": "lower",
+            "tileIds": gtids,
+            "description": f"{ko_name} (4×4 16칸 토로이달 심리스 바탕).",
+            "placementRules": "야외 바탕 지형으로 (y%4)*4 + (x%4) 위상에 맞춰 깐다.",
+            "source": "bundled-default",
+            "confidence": "high",
+        })
+
+    # H) v3 47-Shape + 16-Body (4x4) 256-Mask Blob Autotiles (5 x 63 = 315 tiles)
+    new_autotiles: list[dict] = []
+    for at_id, ko_name, tags, is_water in V3_AUTOTILES:
+        at_dir = V3_AUTOTILE_DIR / at_id
+        pobj = SOLID if is_water else PASS
+        role = "water" if is_water else "terrain"
+        passage = "solid" if is_water else "passable"
+        tmap: dict[int, int] = {}
+        for m in AT.CANON:
+            cim = Image.open(at_dir / f"m{m:03d}.png").convert("RGBA")
+            tid = alloc_slot(
+                f"wzv3:at:{at_id}:m{m:03d}",
+                cim,
+                pobj,
+                "lower",
+                {
+                    "label": f"{ko_name} (모양 {m})",
+                    "description": f"{ko_name} 8방 블롭 오토타일 가장자리/몸통 칸. (3/4 관문 미통과 — 오너 면제 {V3_WAIVER_BATCH_ID})",
+                    "role": role,
+                    "passage": passage,
+                    "defaultLayer": "lower",
+                    "tags": ["wizarding", "오토타일", *tags],
+                    "source": "bundled-default",
+                    "confidence": "high",
+                    "repeatability": "auto",
+                },
+            )
+            tmap[m] = tid
+        bodies_tids: list[int] = []
+        for b_idx in range(16):
+            bim = Image.open(at_dir / f"b{b_idx:02d}.png").convert("RGBA")
+            tid = alloc_slot(
+                f"wzv3:at:{at_id}:b{b_idx:02d}",
+                bim,
+                pobj,
+                "lower",
+                {
+                    "label": f"{ko_name} 속칸 ({b_idx % 4 + 1},{b_idx // 4 + 1})",
+                    "description": f"{ko_name} 4×4(64px) 심리스 속칸 변형. (3/4 관문 미통과 — 오너 면제 {V3_WAIVER_BATCH_ID})",
+                    "role": role,
+                    "passage": passage,
+                    "defaultLayer": "lower",
+                    "tags": ["wizarding", "오토타일", *tags],
+                    "source": "bundled-default",
+                    "confidence": "high",
+                    "repeatability": "auto",
+                },
+            )
+            bodies_tids.append(tid)
+
+        members = sorted(set(tmap.values()) | set(bodies_tids))
+        new_autotiles.append({
+            "id": f"wz-v3-at-{at_id}",
+            "name": f"{ko_name} (오토타일)",
+            "neighborhood": 8,
+            "memberTileIds": members,
+            "connectTileIds": members,
+            "variantMap": {str(m): tmap[AT.canon(m)] for m in range(256)},
+            "interiorVariants": [bodies_tids],
+            "layer": "lower",
+            "edgeConnects": True,
+        })
+        new_groups.append({
+            "id": f"wz:wz-v3-at-{at_id}",
+            "name": ko_name,
+            "role": role,
+            "defaultLayer": "lower",
+            "layerHome": "lower",
+            "tileIds": members,
+            "description": f"{ko_name} 47-모양 블롭 오토타일 + 4×4 심리스 속변형.",
+            "placementRules": "덩이로 칠하면 8방 가장자리가 자동으로 성형되며 속칸(mask 255)은 4×4 위상으로 이어진다.",
+            "source": "bundled-default",
+            "confidence": "high",
+        })
+
+    # I) v3 Calm 4x4 Indoor Floors (8 x 16 x 4 shadow variants = 512 tiles, gentle 1-step wall shadows!)
+    V3_TOP_FOOT = (-1, -1)
+    V3_WEST_SH = (-1, -1, 0)
+    for fid, ko_name, tags in V3_INDOOR_FLOORS:
+        src = np.array(Image.open(V3_PIECES_DIR / f"{fid}.png").convert("RGBA"))
+        cols, rows = src.shape[1] // T, src.shape[0] // T
+        ftiles = []
+        for cy in range(rows):
+            for cx in range(cols):
+                base = src[cy * T:(cy + 1) * T, cx * T:(cx + 1) * T]
+                v0 = base
+                v1 = shade_rows(base, V3_TOP_FOOT)
+                v2 = shade_cols(base, V3_WEST_SH)
+                v3 = shade_cols(v1, V3_WEST_SH)
+                for sh_i, varr in enumerate((v0, v1, v2, v3)):
+                    tid = alloc_slot(
+                        f"wzv3:in:floor:{fid}:{cy}_{cx}_{sh_i}",
+                        Image.fromarray(varr, "RGBA"),
+                        PASS,
+                        "lower",
+                        {
+                            "label": f"{ko_name} ({cx+1},{cy+1}, 그림자 {sh_i})",
+                            "description": f"마법학교 방 짓기 4×4 저대비 실내 바닥 — {ko_name}. (3/4 관문 미통과 — 오너 면제 {V3_WAIVER_BATCH_ID})",
+                            "role": "terrain",
+                            "passage": "passable",
+                            "defaultLayer": "lower",
+                            "tags": ["wizarding", "room-kit", "방 짓기", "실내", *tags],
+                            "source": "bundled-default",
+                            "confidence": "high",
+                            "repeatability": "fixed",
+                        },
+                    )
+                    ftiles.append(tid)
+        rs["floors"][fid] = {"ko": ko_name, "cols": cols, "rows": rows, "tiles": ftiles}
+
     # Assemble updated sheet & tileset arrays (preserving ALL previous pinned cells & metadata!)
     total_rows = math.ceil(count / TPR)
     if total_rows * T > BL.MAX_H:
@@ -1176,9 +1380,18 @@ def bake_v2(dry: bool = False) -> dict:
     ts["count"] = count
     ts["libraryEnd"] = count
 
-    # Replace any existing v2 groups/kits and normalize Phase 7 wall snap -> wall-north
+    # Replace any existing v2/v3 groups, autotiles & kits and normalize Phase 7 wall snap -> wall-north
     new_group_ids = {g["id"] for g in new_groups}
-    ts["tileGroups"] = [g for g in ts["tileGroups"] if g["id"] not in new_group_ids and not g["id"].startswith("wz:wz-v2-")] + new_groups
+    ts["tileGroups"] = [
+        g for g in ts["tileGroups"]
+        if g["id"] not in new_group_ids and not g["id"].startswith(("wz:wz-v2-", "wz:wz-v3-"))
+    ] + new_groups
+
+    new_at_ids = {a["id"] for a in new_autotiles}
+    ts["autotileGroups"] = [
+        a for a in (ts.get("autotileGroups") or [])
+        if a["id"] not in new_at_ids and not a["id"].startswith("wz-v3-at-")
+    ] + new_autotiles
 
     new_kit_ids = {k["id"] for k in new_kits}
     kept_kits = []
@@ -1190,19 +1403,21 @@ def bake_v2(dry: bool = False) -> dict:
         kept_kits.append(k)
     ts["structureKits"] = kept_kits + new_kits
 
-    # Definition check & kit reassembly verification
+    # Definition check & kit reassembly verification (explicit RuntimeError so python -O preserves them!)
     chk = BL.check_definition(ts, TPR)
     for code in ("group-prefix", "kit-prefix"):
         chk["by_code"].pop(code, None)
         chk["examples"].pop(code, None)
     chk["violations"] = sum(chk["by_code"].values())
-    assert chk["violations"] == 0, f"Definition violations: {chk}"
+    if chk["violations"] != 0:
+        raise RuntimeError(f"Definition violations: {chk}")
 
     mismatched = [
         kid for kid, exp in expected_kits.items()
         if not BL.same_image(BL.reassemble(next(k for k in new_kits if k["id"] == kid), out_sheet, TPR), BL.norm(exp))
     ]
-    assert not mismatched, f"Reassembly mismatch: {mismatched}"
+    if mismatched:
+        raise RuntimeError(f"Reassembly mismatch: {mismatched}")
 
     summary = {
         "base_count": base_count,

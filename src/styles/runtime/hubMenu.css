@@ -136,7 +136,7 @@
 .hub-menu .hub-who { display: flex; flex-direction: column; gap: 3px; padding: 3px; }
 .hub-menu .hub-who.row { flex-direction: row; }
 .hub-menu .hub-who-row { display: flex; gap: 4px; align-items: center; padding: 1px 2px; box-shadow: inset 0 0 0 1px transparent; min-width: 0; }
-.hub-menu .hub-who.row .hub-who-row { flex: 1; }
+.hub-menu .hub-who.row .hub-who-row { flex: 1; padding: 3px 4px; }
 .hub-menu .hub-who-row.cur { box-shadow: inset 0 0 0 1px var(--hub-accent-line); background: var(--hub-accent-soft); }
 .hub-menu .hub-who-row.ok { box-shadow: inset 0 0 0 1px var(--hub-gain); }
 .hub-menu .hub-who-row.no { opacity: 0.45; }

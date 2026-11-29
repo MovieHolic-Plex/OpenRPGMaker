@@ -30,9 +30,14 @@
 - **다실 실내 구성 (`src/assets/wizardingRoomSpec.json` + `src/assets/wizardingRoomTemplates.json`, `build_hand_interior_room`)**:
   - 고유 실내 바닥 6종(`wz-v2-in-floor-limestone` · `oak` · `dungeon` · `terracotta` · `candy-check` · `carpet-crimson`) + 고유 실내 벽면 5종(`wz-v2-in-wall-castle-arch` · `portrait` · `greenhouse` · `sweetshop` · `dungeon`) + 열린 고딕 아치 통로문(`wz-v2-in-door-gothic`) + Carbon 실내 가구 32종.
   - 방 구성 프로그램 11종(`wz-great-hall`, `wz-common-room`, `wz-dorm`, `wz-potions`, `wz-library`, `wz-greenhouse`, `wz-infirmary`, `wz-owlery`, `wz-honeydukes`, `wz-wandshop`, `wz-three-broomsticks`)을 `WORLDS.wizarding_world`(`src/ai/v2/place/world.ts`)에 연결했다.
-- **v2 굽기·참고문서 명령**:
+- **v3 바닥·오토타일 전면 재작화 (`wizarding-ogv2-v3`, `owner-ogv2-wizarding-v3-floors-2026-11-29`)**:
+  - 야외 바탕 `4×4`(64px) 토로이달 심리스 2종(`wz-v3-ter-highland-grass`, `wz-v3-ter-snowfield`) + 47-모양 256-마스크 블롭 오토타일 5종(`wz-v3-at-black-lake`, `wz-v3-at-flagstone-road`, `wz-v3-at-snow-cobble`, `wz-v3-at-forest-dirt`, `wz-v3-at-quidditch-turf`, 각 47 가장자리 + `4×4` 16칸 `interiorVariants`).
+  - 실내 `4×4`(64px) 저대비(`ΔL ≤ 15`) 바닥 8종(`wz-v3-in-floor-flagstone` · `oak-wide` · `carpet-burgundy` · `dungeon-slate` · `sweet-terrazzo` · `greenhouse-loam` · `infirmary-marble` · `walnut-herringbone`)을 11개 방 구성 프로그램(`wizardingRoomTemplates.json`) 기본 바닥으로 채택했다.
+- **v2/v3 굽기·참고문서 명령**:
   ```bash
   python3 scripts/content/ogv2-wizarding-v2/pack_wizarding_v2.py
+  python3 scripts/content/ogv2-wizarding-v3/build_autotiles_v3.py
+  python3 scripts/content/ogv2-wizarding-v3/pack_wizarding_v3.py
   python3 scripts/content/wizarding/bake_wz_v2.py
   python3 scripts/content/wizarding/bake_refs_wz_v2.py
   ```

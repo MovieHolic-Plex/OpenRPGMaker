@@ -1388,6 +1388,10 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
   // 걷기 칩 생성 시작 수(실행당 상한 5 — 한 장 5~12분, 이름 붙은 인물만). 모델 호출과 실행 끝 자동 만들기(piCharacterMaking.ts)가 같이 쓴다.
   const WALK_CHIP_RUN_BUDGET = 5;
   let walkChipStarts = 0;
+  // 걷기 칩 시작이 성공/실패한 이벤트·외형 — 실행 끝 facelessNewAppearances / misfitCharacters·얼굴 참조 이미지 판단에 쓴다.
+  const startedWalkChipAppearanceIds = new Set<string>();
+  const failedWalkChipEventKeys = new Set<string>();
+  const failedWalkChipAppearanceIds = new Set<string>();
   // 얼굴 그림 수(실행당 상한 — 한 장이 생성 브로커 한 번, 모델 호출과 실행 끝이 같이 쓴다).
   const PORTRAIT_RUN_BUDGET = 6;
   let portraitDraws = 0;
@@ -1534,11 +1538,25 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
           const { record, slot } = prepareAppearanceGeneration(ctx.project, { slot: 'face', ...(params as Record<string, unknown>) });
           if (slot !== 'face') throw new Error('이 조수 실행은 외형의 빈 얼굴(face) 칸만 그립니다 — slot 을 빼고 다시 부르세요. 흉상은 캐릭터 외형 DB 에서 사람이 그립니다.');
           if (!options.generateOpeningImage) throw new Error('그림 생성 경로가 없습니다(편집기 연결 필요). 얼굴을 그리지 못했습니다 — 그렸다고 보고하지 마세요.');
+          if (failedWalkChipAppearanceIds.has(record.id)) {
+            throw new Error(`외형 ${record.id} 의 걷기 칩 생성이 실패해 원래 칩과 다른 얼굴을 붙이지 않았습니다.`);
+          }
           if (portraitDraws >= PORTRAIT_RUN_BUDGET) throw new Error(`이번 실행에서 얼굴을 이미 ${PORTRAIT_RUN_BUDGET}장 그렸습니다(상한). 이 인물은 짝 얼굴로 두고 보고에 적으세요.`);
           portraitDraws += 1;
-          const events = eventsWearing(ctx.project, base, record.id);
-          const [outcome] = await drawFaces([{ target: { mapId: events[0]?.mapId ?? '', eventId: events[0]?.eventId ?? '', name: record.name, role: { rule: { role: /$^/u, label: '인물', looks: [], brief: '' }, elder: false, child: false }, why: '' }, appearanceId: record.id, description: record.description || record.name, chipStarted: false, events }], {
-            ctx, runTool: (c, n, a) => runTool(c, n, a), drawFace: (args, s) => options.generateOpeningImage!(openingImageProject(ctx.project, []), args, s), ...(signal ?? options.signal ? { signal: signal ?? options.signal } : {}),
+          const events = eventsWearing(ctx.project, base, record.id, { includeExisting: true });
+          // 걷기 칩 생성이 진행 중인 외형이면 임시 번들 칩을 참조 그림으로 넘기지 않는다(임시 칩과 다른 새 인물을 그리는 중이므로).
+          const useCharsetRef = Boolean(record.charset) && !startedWalkChipAppearanceIds.has(record.id);
+          const charsetIds = useCharsetRef && record.charset?.resourceId ? [record.charset.resourceId] : [];
+          const [outcome] = await drawFaces([{
+            target: { mapId: events[0]?.mapId ?? '', eventId: events[0]?.eventId ?? '', name: record.name, role: { rule: { role: /$^/u, label: '인물', looks: [], brief: '' }, elder: false, child: false }, why: '' },
+            appearanceId: record.id,
+            description: record.description || record.name,
+            chipStarted: startedWalkChipAppearanceIds.has(record.id),
+            faceOnly: true,
+            ...(useCharsetRef && record.charset ? { charset: record.charset } : {}),
+            events,
+          }], {
+            ctx, runTool: (c, n, a) => runTool(c, n, a), drawFace: (args, s) => options.generateOpeningImage!(openingImageProject(ctx.project, charsetIds), args, s), ...(signal ?? options.signal ? { signal: signal ?? options.signal } : {}),
           });
           const execution = outcome?.faceResourceId
             ? { ok: true, summary: `${record.name} 얼굴(${outcome.faceResourceId})을 그려 외형 ${record.id} 의 ${slot === 'face' ? '얼굴' : '얼굴(흉상 대신)'} 칸에 넣고, 이 외형을 쓰는 이벤트 대사 얼굴을 외형으로 돌렸습니다.`, data: { status: 'generated', appearanceId: record.id, resourceId: outcome.faceResourceId } }
@@ -1553,28 +1571,48 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
           recordCall({ toolCallId: id, name: tool.name, args: params, result: failure });
           throw new Error(failure.summary);
         } else if (tool.name === 'generate_walk_chip') {
-          walkChipStarts += 1;
           // 외형 만들기·잇기는 보통 쓰기로 하고, 걷기 칩 생성은 편집기의 공방 작업 줄에 세운다(render_request 'generate_walk_chip'). 작업은 수 분
-          // 걸리고 편집기가 끝내면 외형 칩을 바꾼다 — 조수는 기다리지 않는다. 레지스트리 run 의 ui-required 만 남기면 아무도 작업을 세우지 않았다.
+          // 걸리고 편집기가 끝내면 외형 칩을 바꾼다 — 조수는 기다리지 않는다. 시작이 실패하면 외형 연결을 되돌려 임시 칩에 새 얼굴만 덮어쓰지 않게 한다.
+          const beforeWalkChipLink = ctx.project;
           result = await tool.execute(id, params, signal);
-          const linked = result.details as { ok?: boolean; summary?: string; data?: { appearanceId?: string; description?: string } } | undefined;
+          const linked = result.details as { ok?: boolean; summary?: string; data?: { appearanceId?: string; description?: string }; diff?: unknown } | undefined;
           const want = linked?.ok !== false ? linked?.data : undefined;
           if (want?.appearanceId && want.description) {
-            const name = ctx.project.database.characterAppearances?.find(entry => entry.id === want.appearanceId)?.name ?? '';
+            const appRecord = ctx.project.database.characterAppearances?.find(entry => entry.id === want.appearanceId);
+            const name = appRecord?.name ?? '';
             // 모델이 쓴 짧은 설명(「금발에 붉은 앞치마를 두른 무기 상인」)에는 나이·성별이 없어 char-gen 이 소년을 골랐다(2026-11-05 실측) —
             // 이름·설명에서 역할이 읽히면 그 역할의 영어 생김새(나이·성별·상징 소품)를 덧붙인다.
             const role = characterRoleOf(`${name} ${want.description}`, `${name} ${want.description}`);
             if (role) want.description = `${want.description} — ${characterBrief(name, role)}`.slice(0, 600);
             let started: { ok: boolean; note: string };
+            const eventArgs = Array.isArray((params as { events?: unknown })?.events) ? (params as { events: { mapId?: unknown; eventId?: unknown }[] }).events : [];
             try {
               if (!renderToEditor) throw new Error('편집기 연결이 없다');
               await renderToEditor(ctx.project, 'generate_walk_chip', { appearanceId: want.appearanceId, description: want.description, name }, signal ?? options.signal);
-              started = { ok: true, note: `편집기 공방 작업 줄에서 걷기 칩을 만들기 시작했다(보통 5~12분). 다 되면 외형 칩이 저절로 바뀜고 이은 배우·이벤트도 함께 바뀐다 — 기다리지 말고 다음 작업을 계속한다.` };
+              walkChipStarts += 1;
+              startedWalkChipAppearanceIds.add(want.appearanceId);
+              failedWalkChipAppearanceIds.delete(want.appearanceId);
+              for (const ref of eventArgs) {
+                if (typeof ref?.mapId === 'string' && typeof ref?.eventId === 'string') failedWalkChipEventKeys.delete(`${ref.mapId}/${ref.eventId}`);
+              }
+              // 실행 끝 얼굴 그리기(facelessNewAppearances)가 걷기 칩과 같은 보강 설명을 보도록 외형 설명도 맞춘다.
+              if (appRecord) appRecord.description = want.description;
+              started = { ok: true, note: `편집기 공방 작업 줄에서 걷기 칩을 만들기 시작했다(보통 5~12분). 다 되면 외형 칩이 저절로 바뀌고 이은 배우·이벤트도 함께 바뀐다 — 기다리지 말고 다음 작업을 계속한다.` };
             } catch (error) {
-              started = { ok: false, note: `걷기 칩 생성은 시작하지 못했다(${error instanceof Error ? error.message : String(error)}). 외형에는 지금 칩이 그대로 있다 — 사용자에게 알린다.` };
+              ctx.project = beforeWalkChipLink;
+              failedWalkChipAppearanceIds.add(want.appearanceId);
+              for (const ref of eventArgs) {
+                if (typeof ref?.mapId === 'string' && typeof ref?.eventId === 'string') failedWalkChipEventKeys.add(`${ref.mapId}/${ref.eventId}`);
+              }
+              started = { ok: false, note: `걷기 칩 생성을 시작하지 못해(${error instanceof Error ? error.message : String(error)}) 외형 연결을 되돌리고 원래 칩·짝 얼굴을 유지했습니다 — 사용자에게 알린다.` };
             }
-            const execution = { ...linked, ok: true, summary: `${linked?.summary ?? ''} ${started.note}`.trim(), data: { ...want, status: started.ok ? 'generating' : 'failed' } };
-            emit({ type: 'execution_status', name: 'walkchip.started', ok: started.ok, summary: started.note, data: { toolCallId: id, appearanceId: want.appearanceId } });
+            const execution = started.ok
+              ? { ...linked, ok: true, summary: `${linked?.summary ?? ''} ${started.note}`.trim(), data: { ...want, status: 'generating' as const } }
+              : { ok: false, summary: started.note, data: { status: 'failed' as const, error: started.note } };
+            if (!started.ok) {
+              pendingSummaries.set(id, { ok: false, summary: trimText(started.note, 400), result: activityPayload(execution) });
+            }
+            emit({ type: 'execution_status', name: 'walkchip.started', ok: started.ok, summary: started.note, data: { toolCallId: id, ...(started.ok ? { appearanceId: want.appearanceId } : {}) } });
             result = { content: [{ type: 'text', text: JSON.stringify(execution) }], details: execution };
           }
         } else result = await tool.execute(id, params, signal);
@@ -2947,20 +2985,24 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
       }
       // 역할과 맞지 않는 번들 칩으로 선 이름 붙은 사람(「무기점 주인」이 여관 앞치마 칩)을 만든다 — 걷기 칩은 공방 작업, 얼굴은 생성 브로커.
       // 모델이 generate_walk_chip 으로 만든 외형도 얼굴이 없으면 여기서 그린다(도구 응답 45초를 막지 않는다). 사람이 고르거나 적용하지 않는다.
-      const misfits = misfitCharacters(ctx.project, base);
+      const misfits = misfitCharacters(ctx.project, base).filter(entry => !failedWalkChipEventKeys.has(`${entry.mapId}/${entry.eventId}`));
       const chipsLeft = Math.max(0, WALK_CHIP_RUN_BUDGET - walkChipStarts);
-      const faceless = facelessNewAppearances(ctx.project, base, new Set());
+      const faceless = facelessNewAppearances(ctx.project, base, failedWalkChipAppearanceIds, startedWalkChipAppearanceIds);
       if (misfits.length || faceless.length || facelessFitCharacters(ctx.project, base).length) {
         const say = (summary: string) => emit({ type: 'execution_status', name: 'character.make.progress', ok: true, summary });
         const deadline = Date.now() + CHARACTER_MAKE_WALL_MS;
         const deps = {
           ctx, runTool: (c: ToolContext, n: string, a: Record<string, unknown>) => runTool(c, n, a), progress: say, deadline,
-          drawFace: (args: Record<string, unknown>, signal?: AbortSignal) => options.generateOpeningImage!(openingImageProject(ctx.project, []), args, signal),
+          drawFace: (args: Record<string, unknown>, signal?: AbortSignal) => {
+            const charsetId = (args.appearancePortrait as { charset?: { resourceId?: string } } | undefined)?.charset?.resourceId;
+            return options.generateOpeningImage!(openingImageProject(ctx.project, charsetId ? [charsetId] : []), args, signal);
+          },
           ...(options.signal ? { signal: options.signal } : {}),
         };
         const startChip = renderToEditor ? async (appearanceId: string, description: string, name: string) => {
-          walkChipStarts += 1;
           await renderToEditor!(ctx.project, 'generate_walk_chip', { appearanceId, description, name }, options.signal);
+          walkChipStarts += 1;
+          startedWalkChipAppearanceIds.add(appearanceId);
         } : undefined;
         const facesLeft = () => Math.max(0, PORTRAIT_RUN_BUDGET - portraitDraws);
         const countedDraw = (args: Record<string, unknown>, signal?: AbortSignal) => {
@@ -2973,9 +3015,11 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
         const faces = await drawFaces(faceless.filter(job => !madeIds.has(job.appearanceId)), { ...deps, drawFace: countedDraw });
         // 칩은 역할에 맞는데 검토된 짝 얼굴이 없어 대사창에 얼굴이 없는 사람(REFMAP 칩 대부분) — 외형을 잇고 얼굴만 그린다.
         const fitFaceless = facelessFitCharacters(ctx.project, base);
-        const faceOnly = fitFaceless.length ? await makeCharacters(fitFaceless, { ...deps, drawFace: countedDraw, chipsLeft: facesLeft(), faceOnly: true }) : [];
+        const faceOnlyCap = facesLeft();
+        const faceOnly = fitFaceless.length ? await makeCharacters(fitFaceless, { ...deps, drawFace: countedDraw, chipsLeft: faceOnlyCap, faceOnly: true }) : [];
         const outcomes = [...made, ...faces, ...faceOnly];
-        emit({ type: 'execution_status', name: 'character.make.auto', ok: outcomes.every(o => o.faceResourceId), summary: characterMakeSummary(outcomes, misfits.slice(chipsLeft)),
+        const skippedAll = [...misfits.slice(chipsLeft), ...fitFaceless.slice(faceOnlyCap)];
+        emit({ type: 'execution_status', name: 'character.make.auto', ok: outcomes.length > 0 && outcomes.every(o => Boolean(o.faceResourceId)) && skippedAll.length === 0, summary: characterMakeSummary(outcomes, skippedAll),
           data: { characters: outcomes.map(o => ({ name: o.target.name, appearanceId: o.appearanceId, chipStarted: o.chipStarted, faceResourceId: o.faceResourceId, reason: o.reason })) } });
       }
     }

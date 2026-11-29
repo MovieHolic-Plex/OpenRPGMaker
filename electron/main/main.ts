@@ -6,6 +6,7 @@ import { normalizeTeamUrl } from "../serve/localNetwork";
 import { basename, join, resolve } from "node:path";
 import { BrowserWindow, Menu, app, clipboard, dialog, ipcMain, nativeTheme, shell, type IpcMainInvokeEvent, type MessageBoxOptions } from "electron";
 import { OPRN_APP_SCHEME, OPRN_CHANNELS } from "../shared/channels";
+import { shouldBlockBrowserAppCommand } from "../shared/appCommand";
 import { allowFolderSwitch, folderSwitchFlushOk, isAppRendererFrame, type FolderSwitchFlush } from "../shared/folderSwitch";
 import { isWindowControlAction, windowChromeFor, type WindowState } from "../shared/windowControl";
 import { registerIpcHandlers } from "./ipc";
@@ -575,6 +576,13 @@ function createWindow(options: { readonly splash?: () => Splash | undefined; rea
   });
   window.webContents.on("will-navigate", (event, url) => {
     if (!url.startsWith(`${OPRN_APP_SCHEME}://`)) event.preventDefault();
+  });
+  // 마우스 옆 단추(Windows APPCOMMAND browser-backward/forward). 프로젝트가 열린
+  // 창에서는 히스토리로 시작 화면에 떨어지지 않게 막는다. 시작 화면은 칸 이동을 위해 그대로 둔다.
+  // 렌더러의 editorNavigationGuard 가 같은 단추를 실행 취소/다시 실행으로 받는다.
+  // 내보낸 게임 플레이어(electron/player)는 편집기가 아니라 여기 해당하지 않는다.
+  window.on("app-command", (event, command) => {
+    if (shouldBlockBrowserAppCommand(command, sessions.get(window.webContents.id) !== null)) event.preventDefault();
   });
   window.webContents.setWindowOpenHandler(({ url }) => {
     if (url.startsWith("https://")) void shell.openExternal(url);
