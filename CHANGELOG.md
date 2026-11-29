@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.459.0 — 2026-11-29
+
+### 주요 변경
+
+- **cutscene,skills** — naturalize truck collision choreography and add 7 assistant directing skills (#5493) (`967cb7a`)
+
+### 기능
+
+- **cutscene,skills** — naturalize truck collision choreography and add 7 assistant directing skills (#5493) (`967cb7a`)
+
 ## 0.458.0 — 2026-11-29
 
 ### 주요 변경
