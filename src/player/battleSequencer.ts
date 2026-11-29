@@ -30,7 +30,13 @@ import {
 import { disambiguatedBattlerName } from "@/player/battleCommandDom";
 import { emeraldBattlerName, emeraldShortName, emeraldFaintLine, emeraldIntroSendOut, emeraldMajorStatusLine, emeraldNarrationActive, emeraldTrainerSendOutLine, emeraldTrainerTroop } from "@/player/emeraldBattleNarration";
 
+/** 몬스터 교대·보내기처럼 화면이 이미 보인 뒤의 한 박자. 첫 입력까지의 예산은 BATTLE_ENTRY_FEEL_MS. */
 export const BATTLE_INTRO_MS = 1_200;
+/**
+ * 확인 키부터 첫 명령까지 노리는 체감. 커버(플래시+닫힘)에 이미 쓴 시간은 빼고,
+ * 남은 인트로는 리빌과 겹친다. 보스 홀드(introHoldMs)는 이 예산을 쓰지 않는다.
+ */
+export const BATTLE_ENTRY_FEEL_MS = 800;
 /** 포획 결과 문장 최소 체류(ms, 템포·배속 적용 후). */
 export const CAPTURE_RESULT_HOLD_MS = 1300;
 // 아래 3개는 **normal 무게** 기준값이다. light/heavy 는 battleActionBeats 가 배율로 늘리거나 줄인다.
@@ -144,8 +150,10 @@ export interface BattleSequencerHooks {
   /** 행동 사이 쉼(적 차례 정리 BATTLE_RESOLVE_MS · 격파 대사 BATTLE_KILL_LINE_MS)에 곱하는 배율. undefined 면 1.
    *  도트 측면 전투가 0.6 을 쓴다(battle-feel r2: 행동 사이 빈 화면이 녹화에서 0.4~0.9초). */
   readonly interludeScale?: () => number | undefined;
-  /** 첫 인트로 홀드 길이(ms). undefined 면 BATTLE_INTRO_MS. 도트 측면 보스 등장(battle-feel r2)이 쓴다. */
+  /** 첫 인트로 홀드 길이(ms). undefined 면 BATTLE_ENTRY_FEEL_MS. 도트 측면 보스 등장(battle-feel r2)이 쓴다. */
   readonly introHoldMs?: (snapshot: BattleSnapshot) => number | undefined;
+  /** 커버가 이미 쓴 시간. 첫 홀드에서 빼서 리빌과 인트로가 겹치게 한다. */
+  readonly introElapsedMs?: () => number;
   /** 아군 행동의 접근(approach) 비트 길이를 표시 계층이 정한다(도트 측면 전투: 적 앞까지 걷는 거리에 비례).
    *  undefined 를 돌려주면 BATTLE_ACTING_MS 그대로 — 이 훅이 없는 스킨의 시간은 바뀌지 않는다. */
   readonly actorApproachMs?: (entry: BattleTimelineEntrySnapshot, weight?: BattleActionWeight) => number | undefined;
@@ -1387,6 +1395,8 @@ export function createBattleSequencer(
         hooks.onSyncView();
         delay(toCommandPrompt, BATTLE_INTRO_MS);
       };
+      const elapsed = Math.max(0, hooks.introElapsedMs?.() ?? 0);
+      const budget = hooks.introHoldMs?.(snapshot) ?? BATTLE_ENTRY_FEEL_MS;
       delay(() => {
         if (!foeSendOut) {
           playSendOut();
@@ -1395,7 +1405,7 @@ export function createBattleSequencer(
         hooks.onDirectorState({ step: "intro", trainerSendOut: "foe", lines: [foeSendOut], activeActorRecordId: snapshot.activeActorId });
         hooks.onSyncView();
         delay(playSendOut, BATTLE_INTRO_MS);
-      }, hooks.introHoldMs?.(snapshot) ?? BATTLE_INTRO_MS);
+      }, Math.max(0, budget - elapsed));
     },
     runAfterActorCommand(command: ActorCommand, before: BattleSnapshot, after: BattleSnapshot): void {
       clearTimers();

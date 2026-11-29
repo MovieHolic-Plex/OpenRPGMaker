@@ -208,8 +208,8 @@ export function renderSkillRecordForm(form: HTMLElement, record: SkillRecord): v
         children: [retroBody, pickerBody, ...(animationNode ? [animationNode] : []), previewBody],
       })),
       sectionCard({
-        title: "Gen1 기술",
-        hint: gen1BattleModel() ? "포켓몬풍 전투 전용" : "포켓몬풍 전투 전용 · 이 게임은 사용 안 함",
+        title: "몬스터 대치 기술",
+        hint: gen1BattleModel() ? "몬스터 대치 전투 전용" : "몬스터 대치 전투 전용 · 이 게임은 사용 안 함",
         testid: "db-skill-card-gen1",
         collapsible: true,
         collapsed: !advancedOpen(gen1BattleModel() || (record.maxPp ?? 0) > 0 || record.gen1CriticalRate === "high" || Boolean(record.moveMotion)),
@@ -379,7 +379,10 @@ function hasTunedAccuracy(record: SkillRecord): boolean {
 }
 
 function gen1BattleModel(): boolean {
-  return store.getCurrent().system.battleModel === "gen1";
+  const system = store.getCurrent().system;
+  return system.battleModel === "gen1"
+    || system.battleParty === "monsters"
+    || system.monsterBattleParty === true;
 }
 
 /** 고급 카드를 펼칠지. 값이 들어 있을 때만 편다. */
