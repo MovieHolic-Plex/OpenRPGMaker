@@ -79,9 +79,11 @@
   "a60c062aedb0": "[event] pointer",
   "a6907db84eda": "[event] 0",
   "a878297d2a61": "[event] 0",
+  "a99bf1b7f9c4": "[event] center",
   "aa69a4ddf0ee": "[event] var(--bg-surface)",
   "af2d4553634a": "[event] hidden",
   "af60a5628bbe": "[event] 44px",
+  "afcdb2dd247e": "[event] 0",
   "b0a8340484b8": "[event] 1 / -1",
   "b1ba16e98b1b": "[event] evt-command-column / inline-size",
   "b5d1ee950791": "[event] flex",
@@ -92,6 +94,7 @@
   "bfbbe86d11ad": "[event] horizontal-tb",
   "c12b4d28395a": "[event] visible",
   "c258bd7f5217": "[event] horizontal-tb",
+  "c60cf9dcd243": "[event] 0",
   "c834a4fe0172": "[event] 1",
   "cc1b6d8f0552": "[event] none",
   "cf969d2dc80e": "[event] auto",
@@ -101,6 +104,7 @@
   "d59afe82c47b": "[event] 0",
   "d5b0b5ae7410": "[event] hidden",
   "d74014eaaddb": "[event] none",
+  "dc60c4846af6": "[event] 0.02em",
   "dcecb349c327": "[event] auto",
   "dfafe5cc2d9c": "[event] sticky",
   "e0d57bd7fa1f": "[event] flex",
@@ -108,6 +112,7 @@
   "e47a8c899cf1": "[event] 1px solid var(--border-default)",
   "e6056640eaf0": "[event] 1",
   "e7ce191cae23": "[event] static",
+  "e808ee498a42": "[event] var(--focus-outline)",
   "ebb9ee802014": "[event] auto",
   "f0ca3833c786": "[event] 288px",
   "f113f194a98e": "[event] grid",
@@ -115,6 +120,7 @@
   "f362378603a8": "[event] 12px",
   "f637df9b8b98": "[event] 0 12px",
   "fba3ea8794ac": "[event] 3",
-  "fbb50ec6967a": "[event] 0"
+  "fbb50ec6967a": "[event] 0",
+  "ff17ade80ce4": "[event] -2px"
  }
 }

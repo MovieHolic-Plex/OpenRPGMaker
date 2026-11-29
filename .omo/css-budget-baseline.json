@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-29T07:48:27.859Z",
+  "generatedAt": "2026-11-29T08:09:05.886Z",
   "metrics": {
-    "hexLiterals": 2563,
+    "hexLiterals": 2560,
     "important": 363,
     "undefinedVars": 53,
     "globalRootFiles": 11,
@@ -155,7 +155,7 @@
       "src/styles/runtime/from-map-resource-system-part-1.css": 1,
       "src/styles/runtime/galleryMenu.css": 3,
       "src/styles/runtime/gameOver.css": 57,
-      "src/styles/runtime/hubMenu.css": 15,
+      "src/styles/runtime/hubMenu.css": 12,
       "src/styles/runtime/keyboardNav.css": 6,
       "src/styles/runtime/minimap.css": 2,
       "src/styles/runtime/mobileUi.css": 8,

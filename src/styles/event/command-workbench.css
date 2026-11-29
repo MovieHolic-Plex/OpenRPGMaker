@@ -51,9 +51,11 @@
   }
   .event-editor-modal-window .event-editor.event-editor-command-focused .event-editor-workbench:not(.is-preview-open) > .event-editor-inspector-column { display: none; }
   .event-editor-modal-window .event-editor-workbench > .event-editor-preview-toggle {
+    align-items: center;
     appearance: none;
     background: var(--bg-surface);
     border: 0;
+    border-left: 0;
     border-top: 1px solid var(--border-default);
     color: var(--text-2);
     cursor: pointer;
@@ -62,9 +64,15 @@
     grid-column: 1 / -1;
     grid-row: 3;
     justify-content: center;
+    letter-spacing: 0.02em;
     min-height: 32px;
+    min-width: 0;
     padding: 10px 0;
     writing-mode: horizontal-tb;
+  }
+  .event-editor-modal-window .event-editor-workbench > .event-editor-preview-toggle:focus-visible {
+    outline: var(--focus-outline);
+    outline-offset: -2px;
   }
   .event-editor-modal-window .event-editor.event-editor-command-focused .event-editor-settings-column { grid-column: 1; grid-row: 1; max-height: none; min-height: 0; overflow: auto; }
   .event-editor-modal-window .event-editor.event-editor-command-focused .event-editor-column-resizer { display: none; }
