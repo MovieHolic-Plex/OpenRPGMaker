@@ -70,6 +70,12 @@ type FilterTab = "all" | "uploaded" | "builtin";
 let currentViewMode: ViewMode = "grid";
 let currentFilterTab: FilterTab = "all";
 
+/** 갤러리 탭·보기는 모듈에 남는다. 시험이 다음 케이스에 「내 업로드」를 넘기지 않게 되돌린다. */
+export function resetResourceManagerViewForTests(): void {
+  currentViewMode = "grid";
+  currentFilterTab = "all";
+}
+
 // Raw registration projection mirrors listMonsterResources (including upload masking).
 // It deliberately never resolves names/tags/descriptions. The equivalence contract is
 // exercised in resourceManagerPerformance.test.ts when the catalog authority changes.
