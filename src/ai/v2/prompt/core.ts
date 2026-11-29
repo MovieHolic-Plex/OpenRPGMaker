@@ -1,8 +1,8 @@
 // 조수 v2 핵심 지시 — 역할·고리·규칙 한 쪽. 모든 요청에 맨 앞 블록으로 실린다(모델이 읽는 글은 영어).
 import { TODO_LOOP_LINE } from "@/ai/agentRules";
 
-/** 월드맵 한 줄 — 매 턴 싣는다. 게임 하나 지시문 상한(aiPfx10 38,024)이 남긴 자리가 60자라 도구 이름과 양방향 이동만 둔다. */
-export const WORLD_MAP_LINE = "[World map] author_world_map; doors: two-way transfer";
+/** 월드맵 한 줄 — 매 턴 싣는다. 게임 하나 지시문 상한(aiPfx10 판타지 38,024 · 방탈출 68,446)이 남긴 자리가 41자라 도구 이름만 둔다. */
+export const WORLD_MAP_LINE = "[World map] tool: author_world_map";
 
 /** 월드맵을 말한 요청이거나 프로젝트에 월드맵이 있을 때 한 줄 대신 싣는 개념 전체. */
 export const WORLD_MAP_WORDS = /월드\s*맵|세계\s*지도|필드\s*맵|대륙|지역\s*이동|world\s*map|overworld/i;
