@@ -87,7 +87,7 @@
   background: var(--accent);
 }
 .editor-layout .ai-chat-sidebar.left-column .left-column-body > .left-panel.ai-chat-sidebar-tools {
-  flex: 0 0 var(--left-palette-share); min-height: 0; width: 100%; max-width: none;
+  flex: 1 1 var(--left-palette-share); min-height: 0; width: 100%; max-width: none;
   display: flex; flex-direction: column; grid-template-rows: none; overflow: hidden;
   padding: 0; background: transparent; border: 0;
 }

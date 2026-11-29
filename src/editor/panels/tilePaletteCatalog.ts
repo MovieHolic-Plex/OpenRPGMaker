@@ -8,7 +8,7 @@
 // 메타데이터가 없는 타일셋은 카드가 0장이다. 호출부가 그때 예전 격자만 보여 준다.
 
 import { autotileRepresentativeTile } from "@/editor/panels/tilePaletteGrid";
-import { autotileGroupLayer, autotileVariantForMask, AUTOTILE_DIR } from "@/project/defaults/autotileEngine";
+import { autotileGroupLayer, autotileVariantForMask, AUTOTILE_DIR, canonicalAutotileMask8 } from "@/project/defaults/autotileEngine";
 import { autotileGroupsForTileset } from "@/project/defaults/autotileGroups";
 import type {
   AutotileGroup,
@@ -440,7 +440,7 @@ export function brushPreviewMosaic(tileset: TilesetDef, card: BrushCard): BrushP
   }
   if (card.use === "earth" || /풀밭|잔디/.test(card.title)) return grassScene(tileset, ground);
   if (card.prefab) return forestScene(tileset, card.prefab, ground);
-  return flatScene(ground);
+  return flatScene(card.paintTile);
 }
 
 function shapedAutotile(tileset: TilesetDef, group: AutotileGroup, ground: number, rows: readonly string[]): BrushPreview {
@@ -453,7 +453,11 @@ function shapedAutotile(tileset: TilesetDef, group: AutotileGroup, ground: numbe
   for (let y = 0; y < on.length; y += 1) {
     for (let x = 0; x < columns; x += 1) {
       if (!on[y]?.[x]) tiles.push(grassAt(tileset, ground, cell));
-      else tiles.push(autotileVariantForMask(group, sceneMask(on, x, y, eight), x, y) ?? ground);
+      else {
+        const mask = sceneMask(on, x, y, eight);
+        const canonical = eight ? group.variantMap[String(canonicalAutotileMask8(mask))] : undefined;
+        tiles.push(autotileVariantForMask(group, mask, x, y) ?? canonical ?? ground);
+      }
       overlays.push(-1);
       cell += 1;
     }

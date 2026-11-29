@@ -299,13 +299,15 @@ export function createAiSidebarWorkspace(
       paletteShare = clampPaletteShare(startShare + ((startY - next.clientY) / height) * 100);
       applyPaletteShare();
     };
-    const up = (): void => {
+    const end = (): void => {
       window.removeEventListener("pointermove", move);
-      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointerup", end);
+      window.removeEventListener("pointercancel", end);
       storePaletteShare();
     };
     window.addEventListener("pointermove", move);
-    window.addEventListener("pointerup", up);
+    window.addEventListener("pointerup", end);
+    window.addEventListener("pointercancel", end);
   });
   splitter.addEventListener("dblclick", () => {
     paletteShare = PALETTE_SHARE_DEFAULT;

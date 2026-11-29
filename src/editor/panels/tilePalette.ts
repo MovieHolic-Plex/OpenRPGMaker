@@ -578,7 +578,8 @@ function makeTileSection(label: string, tileset: TilesetDef | undefined, map: Ga
 function plainPaletteHeader(head: HTMLElement, tilesetName: string, filters: HTMLElement): void {
   head.classList.add("is-plain");
   const toggle = head.querySelector<HTMLElement>('[data-testid="palette-view-filters-toggle"]');
-  if (toggle) toggle.hidden = true;
+  if (toggle) toggle.hidden = !isRawPaletteSheetOpen();
+  if (isRawPaletteSheetOpen()) filters.hidden = false;
   head.querySelector(".tile-section-dot")?.remove();
   const visibleName = head.querySelector<HTMLElement>(".tile-section-tileset.is-label");
   if (visibleName) visibleName.textContent = shortTilesetHeading(tilesetName);
