@@ -40,7 +40,10 @@ export function fitStairTransfers(project: Project, mapIds: readonly string[]): 
       const s = list.filter((st) => nearStair(st, e) <= 1).sort((a, b) => nearStair(a, e) - nearStair(b, e))[0];
       if (!s) continue;
       const trig = stairTriggerCells(s);
-      if (trig.some((t) => t.x === e.x && t.y === e.y)) continue;
+      if (trig.some((t) => t.x === e.x && t.y === e.y)) {
+        if (s.contract.mode === "bump") for (const page of e.pages ?? []) Object.assign(page as object, { priority: "same", overlapForbidden: true });
+        continue;
+      }
       const free = trig.filter((t) => !taken.has(`${t.x},${t.y}`)).sort((a, b) => dist(a, e) - dist(b, e))[0];
       if (!free) continue;
       taken.delete(`${e.x},${e.y}`);

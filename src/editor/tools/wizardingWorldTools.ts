@@ -159,13 +159,13 @@ export const COMPOSE_WIZARDING_WORLD_MAP_TOOL: ToolDefinition = {
   },
 };
 
-function gateEvent(id: string, name: string, at: Cell, to: { mapId: string; x: number; y: number }): GameEvent {
+function gateEvent(id: string, name: string, at: Cell, to: { mapId: string; x: number; y: number; direction?: "up" | "down" | "left" | "right" }): GameEvent {
   return {
     id, x: at.x, y: at.y, name, trigger: { kind: "playerTouch" }, commands: [],
     pages: [{
       id: `${id}_page`, name, conditions: [], graphic: { transparent: true }, trigger: { kind: "playerTouch" },
       priority: "below", overlapForbidden: false, movement: { type: "fixed", speed: 3, frequency: 3 },
-      commands: [{ kind: "transfer", mapId: to.mapId as MapId, x: to.x, y: to.y, fade: "black" }],
+      commands: [{ kind: "transfer", mapId: to.mapId as MapId, x: to.x, y: to.y, ...(to.direction ? { direction: to.direction } : {}), fade: "black" }],
     }],
   } as GameEvent;
 }
@@ -286,8 +286,8 @@ export const LINK_WIZARDING_WORLD_INTERIOR_TOOL: ToolDefinition = {
     }
     outer.events = (outer.events ?? []).filter((e) => !access.some((c) => c.x === e.x && c.y === e.y));
     inner.events = (inner.events ?? []).filter((e) => !ex.cells.some((c) => c.x === e.x && c.y === e.y));
-    for (const c of access) outer.events.push(gateEvent(uniqueEventId(draft, inBase), `${inner.name} 입구`, c, { mapId: inner.id, x: enterTo.x, y: enterTo.y }));
-    for (const c of ex.cells) inner.events.push(gateEvent(uniqueEventId(draft, `ev_wz_out_${outer.id}`), `${outer.name} 출구`, c, { mapId: outer.id, x: safeLeave.x, y: safeLeave.y }));
+    for (const c of access) outer.events.push(gateEvent(uniqueEventId(draft, inBase), `${inner.name} 입구`, c, { mapId: inner.id, x: enterTo.x, y: enterTo.y, direction: "up" }));
+    for (const c of ex.cells) inner.events.push(gateEvent(uniqueEventId(draft, `ev_wz_out_${outer.id}`), `${outer.name} 출구`, c, { mapId: outer.id, x: safeLeave.x, y: safeLeave.y, direction: "down" }));
     inner.climate = { mode: "indoor" };
     const node = extractTreeNode(draft.mapTree, inner.id as MapId);
     if (node && !insertTreeNode(draft.mapTree, node, outer.id as MapId)) insertTreeNode(draft.mapTree, node, "");
