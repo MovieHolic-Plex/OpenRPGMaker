@@ -253,9 +253,9 @@ describe("buildEventAssistPrompt", () => {
     const page = testPage([{ kind: "text", body: "안녕하세요" }]);
     expect(resolveAssistScope(page)).toBe("page");
     const prompt = buildEventAssistPrompt({ project, mapId: project.startMapId, page });
-    expect(prompt).toContain("최종 커맨드 JSON 배열");
+    expect(prompt).toContain("고친 뒤 최종 커맨드 목록");
     expect(prompt).toContain("바꾸지 않을 기존 커맨드도 그대로 다시 포함");
-    expect(prompt).toContain("지울 커맨드는 출력에서 빼고");
+    expect(prompt).toContain("빼거나 고칠 커맨드의 인덱스만 remove");
   });
 
   it("페이지가 예산을 넘으면 append로 내려가 «기존을 손대지 말라»고 지시한다", () => {

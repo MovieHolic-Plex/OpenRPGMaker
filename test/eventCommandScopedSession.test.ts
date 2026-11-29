@@ -9,6 +9,7 @@ import { createStarterBlankProject } from "@/project/defaults";
 import { toolHiddenByMonsterLock } from "@/project/genreLockMonsterAssets";
 import { eventScopeRefusal, eventScopeToolCall, onlyEventPageCommandsChanged, type EventCommandScope } from "@/ai/eventCommandScope";
 import {
+  commandEditMismatch,
   commandEditRetryNote,
   DROPPED_COMMANDS_MESSAGE,
   type CommandEditIntent,
@@ -362,6 +363,12 @@ describe("event editor shared assistant scope", () => {
     expect(result.ok).toBe(false);
     expect(result.summary).toBe(DROPPED_COMMANDS_MESSAGE);
     expect(ctx.project.maps[scope.mapId].events[0].pages?.[0].commands).toEqual(reward);
+  });
+
+  it("treats a copied command with an omitted undefined field as unchanged", () => {
+    const before = [{ kind: "text", body: "안녕", speaker: undefined }];
+    const after = [{ kind: "text", body: "안녕" }];
+    expect(commandEditMismatch(before, after, "append", [])).toBeNull();
   });
 
   it("does not delete existing commands for a pure add, and hides the internal retry", async () => {
