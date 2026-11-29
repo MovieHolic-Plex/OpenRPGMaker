@@ -132,7 +132,7 @@ const MISSING_FACE_NAMES = {
     "왕실 의전 시종관", "자수정 공작부인", "젊은 자작 도련님", "귀족 저택 가정교사",
     "성채 저택 메이드", "저택 총괄 메이드장", "왕립 재무관 판관", "모험가 길드 총단장",
     "왕립 지도제작사", "전서구 통신병 소녀", "왕실 숲 여사냥꾼", "지하감옥 철쇠 간수장",
-    "영지 징세관 집달관", "빈 칸", "빈 칸", "빈 칸",
+    "영지 징세관 집달관", "궁정 초상화 화가", "기사단 견습 종자 소년", "에메랄드 외교 특사",
   ],
   "missing-scarloxy-people1": [
     "열혈 에이스 카이", "약초 원예사 플로라", "일렉트릭 보더 볼트", "몬스터 치유사 세레나",
@@ -145,6 +145,18 @@ const MISSING_FACE_NAMES = {
     "네뷸라단 간부 아레스", "몬스터 레인저 레온", "폭주 배틀러 스파크", "영계 영매사 미즈키",
     "상점 점원 민트", "몬스터 브리더 하나", "배틀 카페 셰프 피에르", "항구 선원 마린",
     "신사 수집가 아서", "트레이너 스쿨 유나", "박물관 학예사 올리비아", "마을 순찰경관 제니",
+  ],
+  "missing-fantasy-people10": [
+    "상아탑 연대기 사관", "현상수배소 기록 서기", "백전노장 방패 여전사", "왕실 온실 정원사",
+    "은퇴한 검성 노사부", "드워프 맥주 양조장인", "드워프 보석세공 여장인", "하이엘프 달빛 부여술사",
+    "우드엘프 약초 파수꾼", "하플링 파이 제빵사", "청랑 수인 정찰병", "여우 수인 영술사",
+    "황금갈기 수인 투사", "흑각 마족 계약술사", "별빛 룬 각인사", "연금 호문쿨루스 소녀",
+  ],
+  "missing-fantasy-people11": [
+    "결계 방호 마도사", "초록 온실 식물마녀", "태양신전 원로 성기사", "대성당 성가대 수녀",
+    "산사 종루 노승려", "수정구 점술사 여인", "마법 두루마리 필사가", "마법지팡이 세공 장인",
+    "마도 태엽 기공사", "해안 절벽 등대지기", "범선 일등 항해사", "빈 칸",
+    "부두 그물 직조 아낙", "사막 유목 풍수사", "오아시스 유리병 여상인", "황금 바자르 보석상",
   ],
 };
 
@@ -178,6 +190,8 @@ const SHEETS = [
   // 2026-11-29: ScarloxyPeople 15~18 짝 얼굴 (1:1 48x48 무왜곡 클로즈업, #82b9e4 배경 — 5표정 64px 흉상과 1:1 쌍).
   sheet("assets/generated/faceset/missing-scarloxy-people1.png", "generated-faceset-missing-scarloxy-people1", "missing"),
   sheet("assets/generated/faceset/missing-scarloxy-people2.png", "generated-faceset-missing-scarloxy-people2", "missing"),
+  sheet("assets/generated/faceset/missing-fantasy-people10.png", "generated-faceset-missing-fantasy-people10", "missing"),
+  sheet("assets/generated/faceset/missing-fantasy-people11.png", "generated-faceset-missing-fantasy-people11", "missing"),
 ];
 
 function sheet(sheetPath, sheetResourceId, origin) {
