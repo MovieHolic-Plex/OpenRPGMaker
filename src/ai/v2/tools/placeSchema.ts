@@ -4,7 +4,7 @@ import { DUNGEON_LAYOUT_SCHEMA, VILLAGE_LAYOUT_SCHEMA, bboxPlacesOn } from "../p
 import { DUNGEON_DESIGN_SCHEMA } from "../place/dungeonParts";
 import { SHEER_KIND_IDS } from "../place/sheerKindLines";
 
-const PLACE_TYPES: PlaceType[] = ["interior", "village", "dungeon", "cave", "street", "house"];
+const PLACE_TYPES: PlaceType[] = ["interior", "village", "dungeon", "cave", "street", "house", "world"];
 
 export const SIZE = { type: "string", enum: ["small", "medium", "large"] };
 
@@ -171,7 +171,7 @@ export const LAYOUT_PATCH_SCHEMA = { type: "object", description: "applied to yo
 export const PLACE_SPEC_SCHEMA = {
   type: "object",
   properties: {
-    type: { type: "string", enum: PLACE_TYPES },
+    type: { type: "string", enum: PLACE_TYPES, description: "world = overworld (ocean, continents, forests, mountains, town and dungeon entrances, world-map music and half walk speed). Use world when the user wants a world map." },
     name: { type: "string" },
     style: { type: "string" },
     theme: { type: "string" },

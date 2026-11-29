@@ -157,7 +157,7 @@ const propertyArgs = {
   loop: choice("맵 가장자리 반복 방향. 없음, 좌우, 상하, 사방 중 선택", ["none", ...MAP_LOOP_VALUES]),
   zoom: number("기본 카메라 배율", 0.25, 6),
   characterScale: number("걷는 캐릭터의 크기 배율", 0.25, 1),
-  mapRole: choice("맵의 용도. 마을, 던전, 들판, 실내, 자동 중 선택", ["town", "dungeon", "field", "interior", "auto"]),
+  mapRole: choice("맵의 용도. 마을, 던전, 들판, 실내, 월드맵, 자동 중 선택", ["town", "dungeon", "field", "interior", "world", "auto"]),
 };
 
 const propertyFields = {

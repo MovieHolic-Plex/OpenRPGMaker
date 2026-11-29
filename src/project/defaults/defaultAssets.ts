@@ -42,6 +42,7 @@ import type { AssetSet, GameMap, PassFlag, ResourceKind, ResourceProfile, Sprite
 import { CC0_ICON_ASSETS } from "@/assets/cc0IconAssets";
 import { CC0_AUDIO_ASSETS } from "@/assets/cc0AudioAssets";
 import { OPRN_BGM_ASSETS } from "@/assets/oprnBgmAssets";
+import { WORLDMAP_BGM_ASSETS } from "@/assets/worldmapBgmAssets";
 import { BUNDLED_EASYRPG_CHARSET_ASSETS, BUNDLED_EASYRPG_CHIPSET_ASSETS, bundledChipsetSheetHeight, bundledChipsetTilesPerRow, bundledChipsetTileSize, bundledEasyRpgTilesetId } from "@/assets/bundled";
 import { EASYRPG_RTP_ASSETS } from "@/assets/easyrpgRtp";
 import { AUTHORABLE_FACESET_FACE_ASSETS, GENERATED_FACESET_FACE_IDS, LEGACY_FACESET_SHEET_IDS } from "@/assets/facesetFaceAssets";
@@ -717,7 +718,7 @@ export function defaultResourceProfiles(): ResourceProfile[] {
       assetId: asset.id,
     });
   }
-  for (const asset of OPRN_BGM_ASSETS) {
+  for (const asset of [...OPRN_BGM_ASSETS, ...WORLDMAP_BGM_ASSETS]) {
     if (seenAssetIds.has(asset.id)) continue;
     seenAssetIds.add(asset.id);
     profiles.push({ kind: asset.kind, name: asset.name, assetId: asset.id });

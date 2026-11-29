@@ -122,7 +122,7 @@ const V2_GAME_TOOLS: readonly string[] = [
 // build_region_place: 영역 지시 「여기 상점 만들어 줘」의 레시피(선택 영역 노트가 이름을 부른다 — aiChatPanel formatV2RegionNote).
 // 드래그 선택 영역 아키타입 및 지형 참고문서 도구를 풀에 함께 등록해 call_tool/전면 노출에서 바로 동작하게 한다.
 const V2_POOL_ONLY: readonly string[] = [
-  "set_session_start", "duplicate_event", "script_cutscene", "place_battle_blocker", "lay_beodeul_grass", "build_region_place", "fill_region_wfc",
+  "set_session_start", "duplicate_event", "script_cutscene", "place_battle_blocker", "lay_beodeul_grass", "build_region_place", "author_world_map", "fill_region_wfc",
   "set_lighting_volume", "list_interactive_props", "place_interactive_props", "list_puzzle_presets", "author_map_puzzle",
   "make_hunting_ground", "paint_road", "lay_path", "list_tileset_references", "read_tileset_reference", "build_hand_interior_room",
 ];

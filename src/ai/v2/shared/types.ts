@@ -13,7 +13,8 @@ export type PlaceType =
   | "dungeon" // 던전·탑·지하 묘지·신전(층 여럿 가능)
   | "cave" // 동굴(작은 던전)
   | "street" // 현대 일본 거리·골목(jp_city)
-  | "house"; // 현대 일본 집 실내(jp_city 실내) — 판타지 집 안은 interior
+  | "house" // 현대 일본 집 실내(jp_city 실내) — 판타지 집 안은 interior
+  | "world"; // 월드맵(바다·대륙·숲·산맥, 마을·던전 입구)
 
 type PlaceSize = "small" | "medium" | "large";
 

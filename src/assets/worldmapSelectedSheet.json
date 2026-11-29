@@ -4,7 +4,7 @@
   "tilesPerRow": 30,
   "count": 1620,
   "baseSha256": "fa944ec17a4d7348652209a6ba83c6e193b96320ac4136b4a6a2da10f4f93ab3",
-  "sheetSha256": "286e84f09f5898876d0e7512a4d64fca590c49904ed69137fed85313e2615d1d",
+  "sheetSha256": "088da06f949621b8ede4cb7bc39d6006afa3f8bf4edae5c61eeb7198ed536f50",
   "icons": [
     {
       "id": "desert-east/3층 전탑",
@@ -29,7 +29,8 @@
         [
           510
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "desert-east/9층 팔각탑",
@@ -64,7 +65,8 @@
           571,
           572
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "desert-east/검은 천막 야영",
@@ -91,7 +93,8 @@
           513,
           514
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "desert-east/게르 야영",
@@ -118,7 +121,8 @@
           515,
           516
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "desert-east/궁성 도시",
@@ -185,7 +189,8 @@
           641,
           642
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "desert-east/기와집 마을",
@@ -219,7 +224,8 @@
           554,
           555
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "desert-east/대사원",
@@ -253,7 +259,8 @@
           557,
           558
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "desert-east/모래에 묻힌 성채",
@@ -290,7 +297,8 @@
           561,
           562
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "desert-east/무너진 석탑",
@@ -317,7 +325,8 @@
           533,
           534
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "desert-east/사막 흙벽 마을",
@@ -344,7 +353,8 @@
           535,
           536
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "desert-east/산성 누각",
@@ -378,7 +388,8 @@
           568,
           569
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "desert-east/산성 요새",
@@ -412,7 +423,8 @@
           721,
           722
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "desert-east/석굴 사원",
@@ -439,7 +451,8 @@
           693,
           694
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "desert-east/석등과 선돌",
@@ -466,7 +479,8 @@
           695,
           696
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "desert-east/신목",
@@ -500,7 +514,8 @@
           728,
           729
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "desert-east/신선의 섬",
@@ -547,7 +562,8 @@
           763,
           764
         ]
-      ]
+      ],
+      "ground": "snow"
     },
     {
       "id": "desert-east/오아시스 마을",
@@ -581,7 +597,8 @@
           736,
           737
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "desert-east/읍성",
@@ -624,7 +641,8 @@
           770,
           771
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "desert-east/초가 촌락",
@@ -651,7 +669,8 @@
           712,
           713
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "desert-east/항구 읍성",
@@ -698,7 +717,8 @@
           777,
           778
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "desert-east/화산 제단",
@@ -725,7 +745,8 @@
           810,
           811
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "fantasy/adobe_village",
@@ -752,7 +773,8 @@
           812,
           813
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "fantasy/castle_dark",
@@ -786,7 +808,8 @@
           845,
           846
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "fantasy/castle_dark_grand",
@@ -840,7 +863,8 @@
           910,
           911
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "fantasy/cave_rock",
@@ -867,7 +891,8 @@
           822,
           823
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "fantasy/cave_vine",
@@ -894,7 +919,8 @@
           824,
           825
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "fantasy/city_capital",
@@ -961,7 +987,8 @@
           950,
           951
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "fantasy/city_fort",
@@ -1004,7 +1031,8 @@
           894,
           895
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "fantasy/city_harbor",
@@ -1051,7 +1079,8 @@
           1053,
           1054
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "fantasy/crypt",
@@ -1078,7 +1107,8 @@
           995,
           996
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "fantasy/desert_colonnade",
@@ -1105,7 +1135,8 @@
           997,
           998
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "fantasy/desert_temple",
@@ -1139,7 +1170,8 @@
           1030,
           1031
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "fantasy/flame_fortress",
@@ -1173,7 +1205,8 @@
           1033,
           1034
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "fantasy/giant_tower",
@@ -1208,7 +1241,8 @@
           1065,
           1066
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "fantasy/giant_tree",
@@ -1242,7 +1276,8 @@
           1038,
           1039
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "fantasy/harbor_town",
@@ -1276,7 +1311,8 @@
           1041,
           1042
         ]
-      ]
+      ],
+      "ground": "water"
     },
     {
       "id": "fantasy/igloo_camp",
@@ -1303,7 +1339,8 @@
           1013,
           1014
         ]
-      ]
+      ],
+      "ground": "snow"
     },
     {
       "id": "fantasy/lighthouse",
@@ -1328,7 +1365,8 @@
         [
           1015
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "fantasy/log_village",
@@ -1362,7 +1400,8 @@
           1047,
           1048
         ]
-      ]
+      ],
+      "ground": "snow"
     },
     {
       "id": "fantasy/mage_spire",
@@ -1387,7 +1426,8 @@
         [
           1019
         ]
-      ]
+      ],
+      "ground": "water"
     },
     {
       "id": "fantasy/mine_town",
@@ -1414,7 +1454,8 @@
           1110,
           1111
         ]
-      ]
+      ],
+      "ground": "snow"
     },
     {
       "id": "fantasy/monastery",
@@ -1441,7 +1482,8 @@
           1112,
           1113
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "fantasy/oasis_camp",
@@ -1468,7 +1510,8 @@
           1114,
           1115
         ]
-      ]
+      ],
+      "ground": "water"
     },
     {
       "id": "fantasy/pass_fortress",
@@ -1502,7 +1545,8 @@
           1147,
           1148
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "fantasy/ruined_city",
@@ -1539,7 +1583,8 @@
           1151,
           1152
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "fantasy/sky_island",
@@ -1586,7 +1631,8 @@
           1186,
           1187
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "fantasy/stepped_pyramid",
@@ -1613,7 +1659,8 @@
           1128,
           1129
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "fantasy/stilt_village",
@@ -1640,7 +1687,8 @@
           1130,
           1131
         ]
-      ]
+      ],
+      "ground": "water"
     },
     {
       "id": "fantasy/stone_circle",
@@ -1667,7 +1715,8 @@
           1132,
           1133
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "fantasy/tent_camp",
@@ -1694,7 +1743,8 @@
           1134,
           1135
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "fantasy/town_red",
@@ -1728,7 +1778,8 @@
           1167,
           1168
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "fantasy/town_snow",
@@ -1762,7 +1813,8 @@
           1261,
           1262
         ]
-      ]
+      ],
+      "ground": "snow"
     },
     {
       "id": "fantasy/treehouse_village",
@@ -1789,7 +1841,8 @@
           1233,
           1234
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "fantasy/village_snow",
@@ -1816,7 +1869,8 @@
           1235,
           1236
         ]
-      ]
+      ],
+      "ground": "snow"
     },
     {
       "id": "fantasy/village_wood",
@@ -1843,7 +1897,8 @@
           1237,
           1238
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "fantasy/volcano_altar",
@@ -1870,7 +1925,8 @@
           1239,
           1240
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "fantasy/witch_tower",
@@ -1895,7 +1951,8 @@
         [
           1241
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "modern-sf/camp_a",
@@ -1922,7 +1979,8 @@
           1242,
           1243
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "modern-sf/camp_b",
@@ -1949,7 +2007,8 @@
           1244,
           1245
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "modern-sf/capital",
@@ -2016,7 +2075,8 @@
           1370,
           1371
         ]
-      ]
+      ],
+      "ground": "water"
     },
     {
       "id": "modern-sf/castle_a",
@@ -2050,7 +2110,8 @@
           1283,
           1284
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "modern-sf/castle_b",
@@ -2084,7 +2145,8 @@
           1286,
           1287
         ]
-      ]
+      ],
+      "ground": "water"
     },
     {
       "id": "modern-sf/cave",
@@ -2111,7 +2173,8 @@
           1258,
           1259
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "modern-sf/circle",
@@ -2138,7 +2201,8 @@
           1410,
           1411
         ]
-      ]
+      ],
+      "ground": "snow"
     },
     {
       "id": "modern-sf/floating",
@@ -2185,7 +2249,8 @@
           1475,
           1476
         ]
-      ]
+      ],
+      "ground": "water"
     },
     {
       "id": "modern-sf/fort_city",
@@ -2228,7 +2293,8 @@
           1479,
           1480
         ]
-      ]
+      ],
+      "ground": "water"
     },
     {
       "id": "modern-sf/harbor_city",
@@ -2275,7 +2341,8 @@
           1484,
           1485
         ]
-      ]
+      ],
+      "ground": "water"
     },
     {
       "id": "modern-sf/landmark_nature",
@@ -2309,7 +2376,8 @@
           1457,
           1458
         ]
-      ]
+      ],
+      "ground": "water"
     },
     {
       "id": "modern-sf/large_town_a",
@@ -2343,7 +2411,8 @@
           1460,
           1461
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "modern-sf/large_town_b",
@@ -2377,7 +2446,8 @@
           1463,
           1464
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "modern-sf/ruin",
@@ -2404,7 +2474,8 @@
           1435,
           1436
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "modern-sf/ruin_city",
@@ -2441,7 +2512,8 @@
           1562,
           1563
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "modern-sf/shrine",
@@ -2475,7 +2547,8 @@
           1565,
           1566
         ]
-      ]
+      ],
+      "ground": "snow"
     },
     {
       "id": "modern-sf/tower_great",
@@ -2510,7 +2583,8 @@
           1597,
           1598
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "modern-sf/tower_small_a",
@@ -2535,7 +2609,8 @@
         [
           1539
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "modern-sf/tower_small_b",
@@ -2560,7 +2635,8 @@
         [
           1540
         ]
-      ]
+      ],
+      "ground": "snow"
     },
     {
       "id": "modern-sf/village_a",
@@ -2587,7 +2663,8 @@
           1541,
           1542
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "modern-sf/village_b",
@@ -2614,7 +2691,8 @@
           1543,
           1544
         ]
-      ]
+      ],
+      "ground": "land"
     },
     {
       "id": "modern-sf/volcano",
@@ -2641,7 +2719,8 @@
           1545,
           1546
         ]
-      ]
+      ],
+      "ground": "snow"
     }
   ]
 }
