@@ -95,7 +95,7 @@ export const TOOL_ALIASES: readonly ToolAlias[] = [
   { terms: ["신사 숲", "진수의 숲", "공원 숲", "일본 숲", "jp forest", "shrine forest", "park forest"], tools: ["paint_jp_forest"], label: "일본 숲(나무 composer)" },
   { terms: ["현대 거리", "도시 거리", "modern city", "modern street"], tools: ["compose_modern_city_street", "link_modern_city_interior"], label: "현대 거리" },
   { terms: ["캠퍼스", "학교", "campus", "school"], tools: ["compose_campus_grounds", "link_campus_interior", "build_wizarding_space"], label: "캠퍼스" },
-  { terms: ["마법학교", "호그와트", "wizarding", "hogwarts", "magic school"], tools: ["build_wizarding_space", "list_wizarding_spaces"], label: "마법 학교" },
+  { terms: ["마법학교", "호그와트", "호그스미드", "퀴디치", "wizarding", "hogwarts", "hogsmeade", "magic school"], tools: ["compose_wizarding_world_map", "link_wizarding_world_interior", "build_wizarding_space", "list_wizarding_spaces"], label: "마법 학교·호그스미드" },
   { terms: ["고딕", "저택", "묘지", "gothic", "manor", "graveyard"], tools: ["build_gothic_place", "list_gothic_places"], label: "고딕" },
   // ── 이벤트·연출·플래그 ──
   { terms: ["없는 기물", "없는 소품", "없는 가구", "기물 그리", "소품 그리", "가구 그리", "새로 그려", "그려 넣", "missing prop", "missing object", "draw a prop", "object-gen", "object gen"], tools: ["generate_missing_object", "list_spatial_designs", "list_hand_interior_parts"], label: "없는 기물 그리기(먼저 찾기)" },

@@ -8,6 +8,7 @@ import { DOOR_KINDS, inferMapDoor, recordInferredMapDoor, removeMapDoorsOver, up
 import { doorKindName } from "@/project/eventCommands/doorAnimation";
 import { isPassable } from "@/project/collision";
 import type { GameEvent, GameMap, Project } from "@/project/types";
+import { readMapsValues, readOnlyTilesetsView } from "./changeset";
 import { requireMap } from "./mapHelpers";
 import { ToolError, type ToolDefinition, type ToolExecResult } from "./types";
 
@@ -25,7 +26,7 @@ export function widenDoorTriggers(project: Project, map: GameMap, rect: { x: num
   if (rect.w < 2) return [];
   const bottom = rect.y + rect.h - 1;
   const added: string[] = [];
-  const used = new Set(Object.values(project.maps).flatMap((m) => (m.events ?? []).map((e) => e.id)));
+  const used = new Set(readMapsValues(project).flatMap((m) => (m.events ?? []).map((e) => e.id)));
   for (const row of [bottom, bottom + 1]) {
     const source = (map.events ?? []).find((e) => e.y === row && e.x >= rect.x && e.x < rect.x + rect.w && hasTransfer(e));
     if (!source) continue;
@@ -49,7 +50,7 @@ export function widenDoorTriggers(project: Project, map: GameMap, rect: { x: num
 
 /** 이동 문을 놓은 도구가 부른다 — 옛 여닫이 연출로 맞지 않는 문(자동문·미닫이·셔터·두 짝)만 map.doors 에 적고, 넓은 문이면 발판을 넓힌다. */
 export function recordDoorForGate(project: Project, map: GameMap, gate: Cell): { door?: InferredMapDoor; widened: string[] } {
-  const door = recordInferredMapDoor(project, map, gate);
+  const door = recordInferredMapDoor(readOnlyTilesetsView(project), map, gate);
   if (!door) return { widened: [] };
   return { door, widened: widenDoorTriggers(project, map, door.rect) };
 }
@@ -66,7 +67,7 @@ export function bindGateToDoor(project: Project, map: GameMap, gate: Cell, doorA
   let door: Cell | null = null;
   if (doorAt && inside(doorAt) && Math.abs(doorAt.x - gate.x) + Math.abs(doorAt.y - gate.y) === 1) door = doorAt;
   else if (!doorAt) {
-    const inferred = inferMapDoor(project, map, gate);
+    const inferred = inferMapDoor(readOnlyTilesetsView(project), map, gate);
     const bottom = inferred ? inferred.rect.y + inferred.rect.h - 1 : -1;
     if (inferred && inferred.kind !== "none" && bottom === gate.y - 1 && gate.x >= inferred.rect.x && gate.x < inferred.rect.x + inferred.rect.w) door = { x: gate.x, y: bottom };
   }

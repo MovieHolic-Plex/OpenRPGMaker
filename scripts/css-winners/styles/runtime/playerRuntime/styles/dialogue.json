@@ -258,7 +258,7 @@
   "52caf3bcb761": "[runtime] 0",
   "5355087ad977": "[runtime] dialogue-box-shake var(--runtime-dialogue-shake-ms) ease-in-out both",
   "535db3f223ad": "[runtime] 0",
-  "542475b15e93": "[runtime] linear-gradient(180deg, rgba(73, 105, 148, 0.12), rgba(8, 15, 28, 0.04)), var(--runtime-dialogue-glass-surface)",
+  "542475b15e93": "[runtime] linear-gradient(180deg, rgba(12, 18, 34, 0.72), rgba(6, 10, 22, 0.86)), var(--runtime-dialogue-glass-surface)",
   "54c7426d0ee8": "[runtime] 0",
   "54c8fad3943e": "[runtime] dialogue-box-enter-fade",
   "54d8fb97525b": "[runtime] var(--runtime-dialogue-text)",

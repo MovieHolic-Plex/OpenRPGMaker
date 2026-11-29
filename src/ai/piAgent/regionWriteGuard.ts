@@ -166,12 +166,14 @@ function isAdditiveTilesetExtension(
   // 최초 1회 게임 겉모습(tileset.look) 배정은 허용(settleProjectLook / mapBundle.carryTilesetGrafts와 동일).
   // 이미 정해진 look 의 변경·삭제만 차단한다.
   if (prevTs.look && !jsonEqual(prevTs.look, nextTs.look)) return false;
+  // 기존 오토타일 그룹의 변조·삭제만 차단하고, 끝 슬롯 이식과 함께 추가되는 새 오토타일 그룹은 허용한다.
   if (prevTs.autotileGroups !== nextTs.autotileGroups) {
     const prevGroups = prevTs.autotileGroups ?? [];
     const nextGroups = nextTs.autotileGroups ?? [];
     if (nextGroups.length < prevGroups.length) return false;
+    const nextById = new Map(nextGroups.map((group) => [group.id, group]));
     for (const group of prevGroups) {
-      const match = nextGroups.find((ng) => ng.id === group.id);
+      const match = nextById.get(group.id);
       if (!match || !jsonEqual(group, match)) return false;
     }
   }

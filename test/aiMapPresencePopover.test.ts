@@ -35,7 +35,7 @@ describe("aiMapPresence clickable badge → live progress popover", () => {
     const project = createBlankProject("테스트");
     const mapId = Object.keys(project.maps)[0]!;
     const mapName = project.maps[mapId]!.name;
-    store.load(project);
+    store.replace(project);
     editorState.set({ currentMapId: mapId });
     const host = document.createElement("div");
     host.className = "phaser-container";
@@ -89,7 +89,7 @@ describe("aiMapPresence clickable badge → live progress popover", () => {
     expect(tag?.getAttribute("aria-expanded")).toBe("true");
     expect(pop?.querySelector('[data-testid="ai-status-pop-task"]')?.textContent).toContain(task);
     expect(pop?.textContent).toContain("(4,5) 6×5");
-    expect(pop?.querySelector('[data-testid="ai-status-pop-timeline"] li[data-status="running"]')).not.toBeNull();
+    expect(pop?.querySelector('[data-testid="ai-status-pop-timeline"]')?.querySelector('[data-status="running"]')).not.toBeNull();
 
     // 도구 완료 + 새 도구 시작 시 팝오버가 닫히지 않고 실시간으로 갱신된다.
     board = reduceTeamBoard(board, {
@@ -105,8 +105,8 @@ describe("aiMapPresence clickable badge → live progress popover", () => {
     publishTeamActivity(board);
 
     expect(pop?.hidden).toBe(false);
-    expect(pop?.querySelectorAll('[data-testid="ai-status-pop-timeline"] li[data-status="ok"]').length).toBeGreaterThanOrEqual(1);
-    expect(pop?.querySelector('[data-testid="ai-status-pop-timeline"] li[data-status="running"]')).not.toBeNull();
+    expect(pop?.querySelector('[data-testid="ai-status-pop-timeline"]')?.querySelectorAll('[data-status="ok"]').length).toBeGreaterThanOrEqual(1);
+    expect(pop?.querySelector('[data-testid="ai-status-pop-timeline"]')?.querySelector('[data-status="running"]')).not.toBeNull();
 
     // 같은 배지를 다시 누르면 닫힌다.
     tag!.click();
@@ -149,7 +149,7 @@ describe("aiMapPresence clickable badge → live progress popover", () => {
 
     expect(pop?.hidden).toBe(false);
     expect(pop?.textContent).toContain("시공");
-    expect(pop?.querySelector('[data-testid="ai-status-pop-timeline"] li[data-status="running"]')).not.toBeNull();
+    expect(pop?.querySelector('[data-testid="ai-status-pop-timeline"]')?.querySelector('[data-status="running"]')).not.toBeNull();
 
     closePresencePopover();
     expect(pop?.hidden).toBe(true);

@@ -25,6 +25,7 @@ import { canEquip, effectiveActorEquipment } from "@/project/equipmentRules";
 import { equipmentSlots } from "@/project/equipmentSlots";
 import { normalizeActorRecord } from "@/project/actorModel";
 import { effectiveActorClassId } from "@/project/sessionClass";
+import { actorOwnedSkillIds } from "@/project/growth/runtime";
 import { resolvePlayResolution } from "@/project/playResolution";
 import { resolveTerms } from "@/project/terms";
 import type { PlaySession } from "@/project/session";
@@ -471,7 +472,10 @@ function drawHub(ctx: Ctx): void {
     if (index === 0) tile.dataset.hubDefault = "true";
   });
 
-  const info = `<div class="info">${snapshot.showGold ?? true ? `<span class="acc" data-testid="status-menu-gold">${esc(snapshot.goldLabel)}</span>` : ""}<span class="dim nw">${esc(project.maps[session.currentMapId]?.name ?? "")}</span>${snapshot.chapterLabel ? `<span class="dim nw">${esc(snapshot.chapterLabel)}</span>` : ""}<span class="dim tm" data-testid="status-menu-time">${esc(snapshot.timeLabel)}</span></div>`;
+  const mapName = project.maps[session.currentMapId]?.name ?? "";
+  const chapter = snapshot.chapterLabel ?? "";
+  const showMap = mapName.length > 0 && !chapter.includes(mapName);
+  const info = `<div class="info">${snapshot.showGold ?? true ? `<span class="acc" data-testid="status-menu-gold">${esc(snapshot.goldLabel)}</span>` : ""}${showMap ? `<span class="dim nw">${esc(mapName)}</span>` : ""}${chapter ? `<span class="dim nw">${esc(chapter)}</span>` : ""}<span class="dim tm" data-testid="status-menu-time">${esc(snapshot.timeLabel)}</span></div>`;
   const sys = box(ctx, "hub-sys sm", sx, sy, sw, sh, info);
   const btns = document.createElement("div");
   btns.className = "btns";
@@ -500,12 +504,12 @@ function tileSummary(ctx: Ctx, command: HubTileCommand): string {
   }
   if (command === "skills") {
     const rows = ctx.snapshot.partyRows.flatMap((row) => {
-      const ids = new Set(session.actorSkillIds[row.actorId] ?? []);
+      const ids = new Set(actorOwnedSkillIds(project, session, row.actorId));
       return project.database.skills.filter((skill) => ids.has(skill.id) && skill.fieldCommonEventId).map((skill) => ({ row, skill }));
     });
     if (rows.length === 0) {
       const lead = ctx.snapshot.partyRows[0];
-      const count = lead ? (session.actorSkillIds[lead.actorId] ?? []).length : 0;
+      const count = lead ? actorOwnedSkillIds(project, session, lead.actorId).length : 0;
       return `<div class="sm nw">${lead ? `${esc(lead.name)} 기술 ${count}개` : ""}</div><div class="sm faint nw">필드에서 쓸 기술 없음</div>`;
     }
     return rows.slice(0, 2).map(({ row, skill }) => `<div class="sm nw">${esc(skill.name)} <span class="dim">${esc(row.name)}</span></div>`).join("") + `<div class="sm faint nw">필드에서 쓰는 기술</div>`;

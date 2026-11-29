@@ -1,3 +1,14 @@
+import {
+  COMPOSER_ABORT_GRACE_MS,
+  armComposerAbortGrace,
+  cancelComposerAbortGrace,
+  claimThreadComposer,
+  forceReleaseStaleThreadComposer,
+  invalidateComposerClaim,
+  isStaleThreadComposer,
+  releaseThreadComposer,
+} from "./aiComposerLock";
+import { editorAiMapRuns } from "@/ai/piAgent/editorMapRunLocks";
 import { interruptedPiRun } from "./aiPiRunInterrupted";
 import { appliedByInterruptedRun, inFlightMarkerText, noteTeamProgress, readResumeMemory, resumeTaskText, type PiRunJournal, type TeamProgress } from "@/ai/piAgent/runResume";
 import { applyAutoPick, collectProviderRoutes, currentProviderId } from "./aiAutoProvider";
@@ -66,9 +77,8 @@ import { AI_SELECTION_CONTEXT_EVENT, aiSelectionContextDetail } from "@/editor/a
 import { AI_REGION_HANDOFF_EVENT, aiRegionHandoffDetail, dismissSelectionActionChips, requestAiRegionHandoff } from "@/editor/aiRegionHandoff";
 import { clearSelection } from "@/editor/mapClipboard";
 import { AI_PREWARM_EVENT } from "@/editor/aiPrewarm";
-import { regionFixInstruction, regionTurnTouched, regionWarningsFromEvent, showRegionResultCard, showRegionResultCardOnRegionMap, type RegionWarning } from "@/editor/regionResultCard";
+import { closeRegionResultCard, regionFixInstruction, regionTurnTouched, regionWarningsFromEvent, revertRegionChanges, showRegionResultCard, showRegionResultCardOnRegionMap, type RegionWarning } from "@/editor/regionResultCard";
 import { formatSelectionTerrain } from "@/editor/selectionTerrainSummary";
-import { isStampPlaceOn, setStampPlaceOn, subscribeStampPlace } from "@/editor/stampPlaceMode";
 import {
   clearAgentGhostPreview,
   clearAgentGhostRunningTool,
@@ -208,14 +218,6 @@ import { toolIconKey } from "./aiToolLabels";
 import { renderPreferenceMemorySettings } from "./aiPreferenceMemorySettings";
 import { createCollapsedUndoButton, createDirectorRestoreButton, setRestoreButtonState } from "./aiDirectorChrome";
 import { openAiSettingsModal, registerAiSettingsPanel } from "./aiSettingsModal";
-import { runStampPlace } from "@/editor/stampPlaceRunner";
-import {
-  configureStampOrderQueue,
-  createStampOrderQueue,
-  formatStampOrderSummary,
-  stampOrderQueue,
-  type StampOrder,
-} from "@/editor/stampOrderQueue";
 import { buildMapPlacementContext, formatChestRewardHint } from "@/ai/mapPlacementContext";
 import { getTool } from "@/editor/tools/toolRegistry";
 import {
@@ -468,14 +470,6 @@ function openChangeItem(item: ChangeItem, options: { readonly eventEditor: boole
   else navigateToEditorReference({ kind: "map", mapId: item.mapId });
 }
 
-// 바로 깔기 주문 대기열은 패널보다 오래 산다(스튜디오 장면 추가마다 패널이 다시 만들어진다).
-// 실제 러너·스토어 배선은 여기서 한 번 건다. 대기열 모듈은 스토어를 import 하지 않는다.
-configureStampOrderQueue(() => createStampOrderQueue({
-  run: (input) => runStampPlace(input),
-  projectKey: aiProjectRunKey,
-  mapSize: (mapId) => store.getCurrent().maps[mapId],
-}));
-
 /** 패널의 비동기 저장·복원·프로젝트 전환 처리가 모두 끝날 때까지 기다린다. */
 export function whenAiChatPanelSettled(): Promise<void> {
   return panelPendingWork.settled();
@@ -590,8 +584,12 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     const queue = mapRunQueue();
     const ids = [...thread.ticketIds];
     const releases = [...thread.ticketReleases.values()];
-    thread.ticketIds.clear();
-    thread.ticketReleases.clear();
+    // 바로 놓지 않는 중단은 콜백을 남겨 둔다. 요청이 스스로 끝나면 그 콜백이 슬롯을 놓고,
+    // 끝나지 않으면 잠금 해제(openStaleComposer)가 immediateRelease 로 놓는다.
+    if (immediateRelease) {
+      thread.ticketIds.clear();
+      thread.ticketReleases.clear();
+    }
     for (const id of ids) queue.cancel(id);
     if (immediateRelease) {
       for (const release of releases) release();
@@ -672,15 +670,36 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     for (const compose of thread.pendingTails) all = compose(all);
     return all;
   };
+  let composerSurface: object | null = null;
   const setThreadBusy = (thread: AiThread, value: boolean): void => {
+    if (thread.turnBusy === value) return;
     thread.turnBusy = value;
     if (!value) {
-      for (const resolve of thread.idleWaiters) resolve();
-      // 조수 턴이 끝났다 — 적용 차례를 기다리던 바로 깔기 주문을 깨운다.
-      stampOrderQueue().pokeGate();
+      // 이 스레드의 레거시 청구만 무효로 한다. 다른 스레드가 쉬면 보고 있는 턴의 자물쇠는 그대로 둔다.
+      if (composerSurface && thread === legacyThread()) invalidateComposerClaim(composerSurface);
+      cancelComposerAbortGrace(thread);
+      const waiters = [...thread.idleWaiters];
+      thread.idleWaiters.clear();
+      for (const resolve of waiters) resolve();
     }
   };
-  const anyThreadBusy = (): boolean => [...threads.values()].some((thread) => thread.turnBusy) || viewed.turnBusy;
+  /** 멈춤이 이미 죽었거나 컨트롤러가 없는데 busy 만 남은 스레드의 입력창을 연다. */
+  const openStaleComposer = (thread: AiThread, reason: string): boolean => {
+    const stopped = thread.abort?.signal;
+    if (stopped) editorAiMapRuns.releaseSignal(stopped);
+    cancelThreadTickets(thread, true);
+    if (teamBusOwner === thread) teamBusOwner = null;
+    thread.foregroundRunKey = undefined;
+    thread.foregroundRunRegion = undefined;
+    if (!forceReleaseStaleThreadComposer(thread, (value) => setThreadBusy(thread, value)) && thread.turnBusy) return false;
+    setStatusFor(thread, reason);
+    thread.logHost.appendBubble("system", reason);
+    refreshAbortButton();
+    refreshSendEnabled();
+    syncGlassIdle();
+    if (!disposed && threads.get(thread.id) === thread && thread.pendingSends.length > 0) drainPendingSends(thread);
+    return true;
+  };
   const outcomeSlot = el("div");
   /** Pi 경로(2026-09-10 이후 기본)가 종료 4축을 남긴다. 세션 경로는 getRunOutcome 이 계속 소유한다 — 마지막 게시가 이긴다. */
   const refreshRunOutcome = (): void => {
@@ -1001,15 +1020,13 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   // 이유를 돌려준다. 진짜 disabled 는 턴 진행 중(turnBusy)에만 쓴다.
   const refreshSendEnabled = (): void => {
     const empty = input.value.trim() === "";
-    // 바로 깔기는 턴 슬롯을 쓰지 않는다 — 조수가 답하는 동안에도 주문을 보낼 수 있고, 빈 문장도 「알아서」다.
-    const stamp = isStampPlaceOn();
     // 앞 턴이 도는 중에도 보낼 수 있다 — 그 요청은 맵별 대기열(aiMapRunQueue)로 간다: 다른 맵이면 바로 같이,
-    // 같은 맵이면 앞 실행이 끝난 뒤. 예전에는 여기서 버튼을 잠갔고 두 번째 요청은 버려졌다.
+    // 같은 맵이면 앞 실행이 끝난 뒤(영역 드래그로 겹치지 않으면 동시 실행). 예전에는 여기서 버튼을 잠갔고 두 번째 요청은 버려졌다.
     sendButton.disabled = false;
-    sendButton.classList.toggle("is-not-ready", empty && !stamp);
-    sendButton.classList.toggle("is-queueing", viewed.turnBusy && !stamp);
-    sendButton.title = viewed.turnBusy && !stamp ? "보내면 맵별 대기열에 들어가요" : "보낼 지시를 입력하세요";
-    sendButton.setAttribute("aria-disabled", String(empty && !stamp));
+    sendButton.classList.toggle("is-not-ready", empty);
+    sendButton.classList.toggle("is-queueing", viewed.turnBusy);
+    sendButton.title = viewed.turnBusy ? "보내면 대기열에 들어가요" : "보낼 지시를 입력하세요";
+    sendButton.setAttribute("aria-disabled", String(empty));
   };
   let runningProgress: { startedAt: number; toolCount: number } | null = null;
   let runningPhaseStatus: string | null = null;
@@ -1384,6 +1401,10 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     });
     if (summary) { thread.log.append(summary); followConversationLog(thread.log); }
     if (!input.mapId) return;
+    const scoped = thread.regionTurn;
+    const isScopedRegionTurn = Boolean(scoped && (scoped.mapId === input.mapId || regionTurnTouched(input.before, input.after, scoped.mapId, scoped.region)));
+    const createdNewMaps = Object.keys(input.after.maps).some((id) => !input.before.maps[id]);
+    const receiptLineage = store.getVersionToken().lineage;
     const preview: ChangePreviewInput = {
       before: input.before,
       after: input.after,
@@ -1393,7 +1414,31 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       chips: [...input.chips],
       ...(input.ledger ? { ledger: input.ledger } : {}),
       onUndo: () => {
+        if (store.getVersionToken().lineage !== receiptLineage) {
+          toast("다른 프로젝트로 바뀌어 이 변경을 되돌릴 수 없어요", "info");
+          return;
+        }
         noteAiChangeUndone({ toolNames: [...input.toolNames] });
+        if (isScopedRegionTurn && scoped && !createdNewMaps) {
+          // 동시 실행된 다른 영역 작업을 덮어쓰지 않도록 이 선택 영역의 타일·고저·이벤트만 실행 전 상태로 되돌린다.
+          const reverted = revertRegionChanges(store.getCurrent(), input.before, scoped.mapId, scoped.region);
+          if (reverted) {
+            applyProjectWithHistory(reverted, `영역 지시 되돌림 · ${scoped.instruction.slice(0, 24)}`);
+            return;
+          }
+          toast("이 영역은 이미 실행 전 상태예요", "info");
+          return;
+        }
+        if (isScopedRegionTurn && scoped && createdNewMaps && store.getCurrent() !== input.after) {
+          const reverted = revertRegionChanges(store.getCurrent(), input.before, scoped.mapId, scoped.region);
+          if (reverted) {
+            applyProjectWithHistory(reverted, `영역 지시 되돌림 · ${scoped.instruction.slice(0, 24)}`);
+            toast("선택 영역을 되돌렸어요. 새 실내 맵은 다른 변경 보호를 위해 그대로 두었어요.", "info");
+            return;
+          }
+          toast("이 영역은 이미 실행 전 상태예요", "info");
+          return;
+        }
         undoMapEdit();
       },
     };
@@ -1402,10 +1447,9 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       studioShell?.setChangePreview(preview);
     }
     (targetCard ?? ensureWorkCard(thread)).attachChange(preview);
-    const scoped = thread.regionTurn;
     // 영수증 맵은 «처음 바뀐 맵» 이라 「여기 집」 처럼 실내를 먼저 만든 턴에서는 실내가 된다 — 카드는 영역 맵 기준으로 판단한다.
     // 맵 위 결과 카드와 맵 전환은 공용 겉모양이다 — 보이는 스레드일 때만 띄운다(숨은 스레드가 보던 맵을 빼앗지 않게).
-    if (thread === viewed && scoped && (scoped.mapId === input.mapId || regionTurnTouched(input.before, input.after, scoped.mapId, scoped.region))) {
+    if (thread === viewed && isScopedRegionTurn && scoped) {
       // 좁은 창(<1000px)에서는 조수 패널이 캔버스를 덮는다(C-57) — 결과는 맵 위 카드가 말하므로 패널을 접어 그 자리를 보인다.
       if (!collapsed && typeof window !== "undefined" && window.innerWidth < 1000) toggleCollapsed();
       const card = {
@@ -1415,9 +1459,21 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
         before: input.before,
         after: input.after,
         onUndo: preview.onUndo!,
-        onRetry: () => requestAiRegionHandoff({ mapId: scoped.mapId, region: scoped.region, instruction: scoped.instruction, autoRun: true, stamp: false }),
+        onRetry: () => {
+          if (store.getVersionToken().lineage !== receiptLineage) {
+            toast("다른 프로젝트로 바뀌어 이 영역 지시를 다시 실행할 수 없어요", "info");
+            return;
+          }
+          requestAiRegionHandoff({ mapId: scoped.mapId, region: scoped.region, instruction: scoped.instruction, autoRun: true });
+        },
         warnings: thread.regionWarnings,
-        onFix: (warnings: readonly RegionWarning[]) => requestAiRegionHandoff({ mapId: scoped.mapId, region: scoped.region, instruction: regionFixInstruction(warnings), autoRun: true, stamp: false }),
+        onFix: (warnings: readonly RegionWarning[]) => {
+          if (store.getVersionToken().lineage !== receiptLineage) {
+            toast("다른 프로젝트로 바뀌어 이 영역을 고칠 수 없어요", "info");
+            return;
+          }
+          requestAiRegionHandoff({ mapId: scoped.mapId, region: scoped.region, instruction: regionFixInstruction(warnings), autoRun: true });
+        },
       };
       // 턴이 실내·던전 맵으로 화면을 옮겨 두었으면 영역 맵으로 돌아와 카드를 띄운다(돌아오는 것도 조수 화면 전환이다).
       if (editorState.get().currentMapId === scoped.mapId) showRegionResultCard(card);
@@ -1593,7 +1649,9 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   };
 
   const syncTeamStopHandler = (): void => {
-    const target = viewed.piRun ? viewed : (teamBusOwner?.piRun ? teamBusOwner : null);
+    // requestTeamStop() 은 공용 팀 버스(source === "chat", teamBusOwner)를 멈추는 훅이다.
+    // 동시 실행 중 다른 background 스레드를 보고 있더라도 #1(chat)의 멈춤이 #2(viewed)를 끊지 않게 teamBusOwner 를 우선한다.
+    const target = teamBusOwner?.piRun ? teamBusOwner : (viewed.piRun ? viewed : null);
     setTeamStopHandler(target ? () => abortThreadTurn(target) : null);
   };
 
@@ -2380,13 +2438,9 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   const queueIndicator = el("div", { class: "ai-pending-queue", dataset: { testid: "ai-pending-queue" } });
   queueIndicator.hidden = true;
   const refreshQueueIndicator = (): void => {
-    // 채팅 대기 메시지와 바로 깔기 주문을 한 줄에 함께 센다 — 둘 다 «아직 끝나지 않은 내 지시» 다.
-    const parts: string[] = [];
-    if (viewed.pendingSends.length > 0) parts.push(`기다리는 메시지 ${viewed.pendingSends.length}개`);
-    const stampLine = formatStampOrderSummary(stampOrderQueue().summary());
-    if (stampLine) parts.push(stampLine);
-    queueIndicator.hidden = parts.length === 0;
-    queueIndicator.textContent = parts.join(" · ");
+    const count = viewed.pendingSends.length;
+    queueIndicator.hidden = count === 0;
+    queueIndicator.textContent = count > 0 ? `기다리는 메시지 ${count}개` : "";
   };
   const drainPendingSends = (thread: AiThread = legacyThread()): void => {
     if (disposed || threads.get(thread.id) !== thread || thread.turnBusy) return;
@@ -2612,12 +2666,14 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   // 중단 단추는 보이는 스레드의 턴을 비춘다.
   const refreshAbortButton = (): void => {
     if (!abortButton) return;
-    // 바로 깔기 주문은 턴 슬롯을 잡지 않는다 — 주문이 돌고 있어도 멈추기 버튼은 서야 한다.
-    const stampActive = stampOrderQueue().active();
-    const running = Boolean(viewed.abort && !viewed.abort.signal.aborted) || stampActive;
-    abortButton.hidden = !viewed.turnBusy && !stampActive;
-    abortButton.disabled = !running;
-    abortButton.setAttribute("aria-disabled", String(!running));
+    const running = Boolean(viewed.abort && !viewed.abort.signal.aborted);
+    // 중단됐는데 요청이 끝나지 않으면 버튼은 꺼지지 않는다 — 한 번 더 누르면 입력을 연다.
+    const stale = !running && isStaleThreadComposer(viewed);
+    abortButton.hidden = !viewed.turnBusy;
+    abortButton.disabled = !running && !stale;
+    abortButton.setAttribute("aria-disabled", String(!running && !stale));
+    abortButton.title = stale ? "입력을 다시 엽니다" : "멈추기 (Esc) — 진행 중인 AI 응답을 중단합니다";
+    abortButton.setAttribute("aria-label", stale ? "입력 다시 열기" : "AI 응답 중단");
     // 전송은 항상 마운트 — 진행 중엔 비활성(disabled)으로 두고 중단은 형제로 노출한다.
     sendButton.hidden = false;
     refreshSendEnabled();
@@ -2674,9 +2730,6 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   };
   /** 스레드의 턴을 멈춘다 — 중단 단추·작업 카드의 중지·팀 데크의 「중지」. */
   const abortThreadTurn = (thread: AiThread): void => {
-    // 멈추기는 바로 깔기 주문도 모두 끊는다(도는 것·기다리는 것).
-    const stampsCancelled = stampOrderQueue().cancelAll();
-    if (stampsCancelled > 0) thread.logHost.appendBubble("system", `바로 깔기 주문 ${stampsCancelled}개를 중단했습니다.`);
     cancelThreadTickets(thread, false);
     const turnController = thread.abort;
     if (!turnController || turnController.signal.aborted) return;
@@ -2694,10 +2747,21 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     }
     thread.workCard?.setTitle(`${thread.workCardTitle || "작업"} — 중지됨`);
     setStatusFor(thread, regionOwner ? "중단 중…" : "대기");
+    // 요청이 abort 를 무시하고 멈추지 않으면 유예 뒤에 입력창을 연다. 정상 종료가 먼저면 타이머는 꺼진다.
+    armComposerAbortGrace(thread, COMPOSER_ABORT_GRACE_MS, () => {
+      if (!isStaleThreadComposer(thread)) return;
+      openStaleComposer(thread, "응답이 끝나지 않아 입력을 다시 열었어요.");
+    });
     refreshAbortButton();
     recordAiUiEvent({ surface: "panel", action: AI_UI_ACTIONS.turnAbort, detail: { toolsSoFar, droppedQueue } });
   };
-  const abortActiveTurn = (): void => abortThreadTurn(viewed);
+  const abortActiveTurn = (): void => {
+    if (isStaleThreadComposer(viewed)) {
+      openStaleComposer(viewed, "응답이 끝나지 않아 입력을 다시 열었어요.");
+      return;
+    }
+    abortThreadTurn(viewed);
+  };
 
   // 이 턴이 손댈 범위 — 현재 맵의 선택 사각형(사실). 그 안에서 작업할지, 새 맵 시공이라 참고용인지는
   // 세션의 의도 선언(useSelection)이 정한다. 예전에는 실내 낱말 정규식으로 스코프를 버렸다.
@@ -2826,6 +2890,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   // 요소(panel 등)는 이 지점보다 아래에서 만들어지므로 getter 로 늦게 읽는다(TDZ 회피).
   // 옛 세션 경로의 턴은 그 턴을 낸 스레드(legacyThread)에 묶인다 — 늦은 정산도 그 스레드에 붙는다.
   const runSurface: AiRunSurface = {
+    // composerSurface is assigned just below so a busy clear can drop a legacy claim.
     get panel() { return panel; },
     get log() { return legacyThread().log; },
     get sendButton() { return sendButton; },
@@ -2867,6 +2932,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     clearLastReasoning: () => clearLastReasoning(),
     isLastReasoningBox: (node) => isLastReasoningBox(node),
   };
+  composerSurface = runSurface;
 
   // `deferApply` 턴이 맡긴 초안. 적용도 폐기도 되지 않은 상태로, 브리지 표면이 사용자 확인을 받을 때까지
   // 세션 draft 에 그대로 살아 있다. `before` 는 적용 전 스토어, `after` 는 세션 초안이다.
@@ -3154,6 +3220,13 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     // 작업 스트림·만든 것 카드는 컴포저 위 공용 자리에 선다 — 보이는 스레드의 것만.
     mountTurnChrome(thread);
     const unsubscribeCreations = store.subscribe((project) => turnCreations.observe(project));
+    // 호출자(dispatch·부팅)가 이미 잠갔으면 그 번호를 쓴다. 아니면 이 턴이 잠근다.
+    // 어느 쪽이든 finally 가 그 번호일 때만 연다 — 늦게 끝난 턴이 다음 턴을 풀지 않는다.
+    if (!thread.composerOwner) claimThreadComposer(thread, new AbortController(), (value) => setThreadBusy(thread, value));
+    const piOwner = thread.composerOwner;
+    let tilesetQuestion = null as TilesetChangeQuestion | null;
+    const storeCards: StoreCardRequest[] = [];
+    try {
     setThreadBusy(thread, true);
     refreshSendEnabled();
     const identityAtPaint = projectIdentityId;
@@ -3190,9 +3263,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     // 유휴 판정을 갱신해야 로그 카드가 펼쳐진다 — 이 경로는 세션 턴 러너를 거치지 않아 스스로 부른다.
     syncGlassIdle();
     // 조수가 ask_tileset_change 로 물었으면 턴이 끝난 뒤 질문 카드를 띄운다(마지막 질문 하나).
-    let tilesetQuestion = null as TilesetChangeQuestion | null;
     // 스토어·없는 기물 카드 — 조수가 generate_missing_object 를 한 턴에 여러 번 부르면 모두 모아 함께 줄 세운다.
-    const storeCards: StoreCardRequest[] = [];
     // 요청 특징 확인표 — 짓기 턴에서 조수가 적은 항목과 1배 확인 바퀴별 결과(aiFeatureChecklist.ts).
     const polishRequest = opts?.polish?.request ?? command.task;
     const featureChecklist = createFeatureChecklistView((element) => { log.append(element); followConversationLog(log); }, {
@@ -3291,10 +3362,9 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       if (turnFirstMvp && turnOk && !disposed && thread === viewed) openDraftView();
       turnReference.finish();
       if (thread.canvasProgress === progress) thread.canvasProgress = null;
-      finishWorkCard({ ok: phase !== "실패" && phase !== "중단", message: phase === "검토 대기" ? "검토 필요" : phase === "실패" ? "실패" : phase === "중단" ? "중단" : undefined }, thread);
-      if (thread.abort === piRun) thread.abort = null;
-      if (thread.piRun === piRun) thread.piRun = null;
-      setThreadBusy(thread, false);
+      if (thread.composerOwner === piOwner) {
+        finishWorkCard({ ok: phase !== "실패" && phase !== "중단", message: phase === "검토 대기" ? "검토 필요" : phase === "실패" ? "실패" : phase === "중단" ? "중단" : undefined }, thread);
+      }
       syncTeamStopHandler();
       refreshAbortButton();
       syncGlassIdle();
@@ -3305,6 +3375,13 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       }
       persistThread(thread);
       if (thread === viewed) refreshComposerPlaceholderHook();
+    }
+    } finally {
+      releaseThreadComposer(thread, piOwner, (value) => setThreadBusy(thread, value));
+      syncTeamStopHandler();
+      refreshAbortButton();
+      refreshSendEnabled();
+      syncGlassIdle();
     }
     // 질문·스토어 카드는 그 스레드 로그에 붙는다 — 숨은 동안 끝났으면 다시 볼 때 보인다.
     if (tilesetQuestion && !disposed && threads.get(thread.id) === thread) showTilesetChangeCard(thread, tilesetQuestion);
@@ -3635,10 +3712,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     thread.foregroundRunKey = exclusive ? "*" : mapKey;
     thread.foregroundRunRegion = runRegion ?? undefined;
     const turnGate = new AbortController();
-    thread.abort = turnGate;
-    thread.piRun = turnGate;
+    const turnOwner = claimThreadComposer(thread, turnGate, (value) => setThreadBusy(thread, value));
     thread.abortNoticeShown = false;
-    setThreadBusy(thread, true);
     refreshAbortButton();
     syncTeamStopHandler();
     thread.workCardTitle = shown.replace(/\s+/gu, " ").trim().slice(0, 48);
@@ -3692,6 +3767,14 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     try {
       claimedSlot = await slot.waitForStart();
       if (!claimedSlot || turnGate.signal.aborted || disposed || threads.get(thread.id) !== thread) {
+        if (!disposed && threads.get(thread.id) === thread) {
+          if (!thread.abortNoticeShown) {
+            thread.logHost.appendBubble("system", "사용자가 중단했습니다.");
+            thread.abortNoticeShown = true;
+          }
+          finishWorkCard({ ok: false, message: "중단" }, thread);
+          setStatusFor(thread, "대기");
+        }
         return;
       }
       progress = startThreadCanvasProgress(thread, shown);
@@ -3718,8 +3801,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
           ...(req.handoff?.images?.length ? { hasUserImages: true } : {}),
         });
       } catch (error) {
-        setThreadBusy(thread, false);
-        if (disposed || threads.get(thread.id) !== thread) return;
+        if (thread.composerOwner !== turnOwner || disposed || threads.get(thread.id) !== thread) return;
         if (turnSelection) restoreSubmittedSelectionIfUntouched(turnSelection);
         const reason = error instanceof Error ? error.message : String(error);
         finishWorkCard({ ok: false, message: aiFailureTitle(describeAiFailure(reason).kind) }, thread);
@@ -3764,6 +3846,11 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       });
       if (!thread.turnBusy) finishWorkCard({ ok: true }, thread);
       if (beforePlanTurn) void planFollowAfterTurn(beforePlanTurn, planImages, thread);
+    } catch (error) {
+      // runPiTurn 이 거절해도 잠금 finally 는 돈다. 여기서 삼키지 않으면 클릭 핸들러의 약속이 미처리 거절이 된다.
+      if (!disposed && threads.get(thread.id) === thread) {
+        say("system", `실행하지 못했습니다: ${error instanceof Error ? error.message : String(error)}`);
+      }
     } finally {
       thread.pendingTails.delete(queuedTail);
       if (!settledInRunPiTurn && !disposed && threads.get(thread.id) === thread) {
@@ -3773,18 +3860,18 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
         persistThread(thread);
       }
       claimedSlot?.release();
-      if (teamBusOwner === thread) teamBusOwner = null;
-      thread.foregroundRunKey = undefined;
-      thread.foregroundRunRegion = undefined;
       progress?.finish();
       if (progress && thread.canvasProgress === progress) {
         thread.canvasProgress = null;
       }
-      if (!thread.abort || thread.abort === turnGate) {
-        thread.abort = null;
-        thread.piRun = null;
-        setThreadBusy(thread, false);
+      // runPiTurn 이 이 턴의 잠금을 이미 풀었으면 소유 번호는 0 이다. 그 경우에도 전면 표시를 걷는다.
+      // 더 새 번호가 있으면 그 턴의 표시는 둔다.
+      if (thread.composerOwner === turnOwner || thread.composerOwner === 0) {
+        if (teamBusOwner === thread) teamBusOwner = null;
+        thread.foregroundRunKey = undefined;
+        thread.foregroundRunRegion = undefined;
       }
+      releaseThreadComposer(thread, turnOwner, (value) => setThreadBusy(thread, value));
       syncTeamStopHandler();
       refreshAbortButton();
       refreshSendEnabled();
@@ -3793,15 +3880,36 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       }
     }
   };
+  /**
+   * 영역 드래그 지시가 현재 스레드를 이어 쓸지, 새 스레드로 분기할지 결정한다.
+   * - 다른 맵 스레드·작업/대기 중인 스레드면 분기한다.
+   * - 이미 이전 턴이 있는 유휴 스레드라도 같은 영역의 재시도·고치기면 이어 쓰고, 다른 영역을 새로 드래그한 경우에만 분기한다.
+   */
+  const shouldBranchRegionThread = (thread: AiThread, mapId: string, region: MapRunRegion): boolean => {
+    if (thread.homeDecided && thread.homeMapId !== mapId) return true;
+    if (thread.turnBusy || thread.pendingSends.length > 0) return true;
+    if (isBlankIdleThread(thread)) return false;
+    const prev = thread.regionTurn;
+    if (
+      prev
+      && prev.mapId === mapId
+      && prev.region.x === region.x
+      && prev.region.y === region.y
+      && prev.region.width === region.width
+      && prev.region.height === region.height
+    ) {
+      return false;
+    }
+    return true;
+  };
   const send = async (): Promise<void> => {
     // 보이는 스레드로 보낸다 — 분류를 기다리는 사이 다른 스레드를 봐도 이 턴은 끝까지 이 스레드 것이다.
-    const thread = viewed;
-    const say = (role: AiBubbleRole, text: string): HTMLElement => thread.logHost.appendBubble(role, text);
+    let thread = viewed;
     const typed = input.value.trim();
     // 입력창에 담긴 핸드오프를 그대로 보낼 때만 전체 지시문으로 바꾼다. 말풍선은 사용자가 본 문장이다.
     const handoff = composerHandoff && composerHandoff.display === typed ? composerHandoff : null;
     const previewText = handoff?.full ?? typed;
-    if (!previewText && !stampPlaceOn) {
+    if (!previewText) {
       // 조용한 return 은 "버튼이 고장났나" 로 읽혔다. 무엇이 부족한지 말하고 초점을 준다.
       toast("보낼 지시를 입력하세요", "info");
       try {
@@ -3811,18 +3919,20 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       }
       return;
     }
-    if (stampPlaceOn) {
-      input.value = "";
-      composerHandoff = null;
-      syncInputHeight();
-      stampPlaceNow(previewText);
-      return;
-    }
     if (!ensureConfigReadyForSend()) return;
+    const turnSelection = activeTurnSelection();
+    // 영역 드래그로 시킨 일은 이미 작업 중인 스레드(또는 다른 맵 스레드)에 줄 세우지 않고 새 스레드로 분기한다.
+    // 겹치지 않는 영역이면 aiMapRunQueue 가 같은 맵에서도 동시에 실행하고, 겹치면 각 스레드로 분리된 채 차례를 기다린다.
+    if (turnSelection && store.getCurrent().maps[turnSelection.mapId]) {
+      if (shouldBranchRegionThread(thread, turnSelection.mapId, turnSelection)) {
+        thread = startPanelThreadFor(turnSelection.mapId);
+      }
+    }
+    const say = (role: AiBubbleRole, text: string): HTMLElement => thread.logHost.appendBubble(role, text);
     // 첫 사용자 말이면 이 순간의 현재 맵을 이 스레드의 집 맵으로 굳힌다.
     // `startThreadFor(null)` 이나 기록에서 이미 확정된 스레드(`homeDecided === true`)는 그대로 둔다.
     if (!thread.homeDecided) {
-      thread.homeMapId = editorState.get().currentMapId ?? null;
+      thread.homeMapId = turnSelection?.mapId ?? editorState.get().currentMapId ?? null;
       thread.homeDecided = true;
       syncConversationState();
     }
@@ -3832,7 +3942,6 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     const explicit = parsePiCommand(previewText, project, runMapId);
     const exclusive = handoff?.team === true || explicit?.mode === "team"
       || loadAiConfig().piTeam === true || isGenrePresetBriefRequest(previewText) || firstMvpRoute(project, previewText).team;
-    const turnSelection = activeTurnSelection();
     const namesOtherMap = explicit?.mapIds.some((id) => id !== runMapId) ?? false;
     const runRegion: MapRunRegion | null = !exclusive && turnSelection && turnSelection.mapId === runMapId && !namesOtherMap
       ? { x: turnSelection.x, y: turnSelection.y, width: turnSelection.width, height: turnSelection.height }
@@ -3959,100 +4068,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
 
   // AI가 지금 무엇을 보고 있는지 — 현재 맵 + 선택 영역 칩.
   const contextChips = el("div", { class: "ai-context-chips", dataset: { testid: "ai-context-chips" } });
-  let stampPlaceOn = false;
-  // 바로 깔기 — 모델이 의도를 한 번 읽어 단계로 나누고 바로 적용한다(계획 턴·승인 없음).
-  // 주문은 대기열(stampOrderQueue)에 쌓인다. 턴 슬롯(turnBusy)을 잡지 않으므로 드래그를 연달아 해도
-  // 거절되지 않고, 겹치지 않는 영역은 동시에 읽힌다. 결과 줄은 주문이 끝날 때 reportStampOrders 가 남긴다.
-  const stampPlaceNow = (text: string): void => {
-    const state = editorState.get();
-    const mapId = state.currentMapId;
-    const map = mapId ? store.getCurrent().maps[mapId] : undefined;
-    if (!mapId || !map) {
-      toast("맵을 연 뒤 바로 깔 수 있습니다", "info");
-      return;
-    }
-    const turnSelection = activeTurnSelection();
-    const order = stampOrderQueue().enqueue({ text, mapId, selection: turnSelection });
-    if (!order) {
-      toast("맵을 연 뒤 바로 깔 수 있습니다", "info");
-      return;
-    }
-    if (turnSelection) consumeSubmittedSelection(turnSelection);
-    appendBubble("user", `#${order.id} ${text.trim() || "(알아서 깔기)"}`);
-    viewed.abortNoticeShown = false;
-  };
-  // 끝난 주문의 결과 줄을 채팅에 한 번만 남긴다. 주문마다 머리에 번호를 붙여 어느 드래그의 결과인지 읽히게 한다.
-  const reportStampOrders = (): void => {
-    for (const order of stampOrderQueue().takeUnreported()) appendStampOrderResult(order);
-  };
-  const appendStampOrderResult = (order: StampOrder): void => {
-    // 멈추기로 끊은 주문은 멈추기가 한 줄로 이미 알렸다.
-    if (order.status === "aborted" && order.applied === 0) return;
-    if (order.code === "FAST_PATH_UNSUPPORTED_QUEST_OR_EVENT") {
-      expandForAiWork();
-      const bubble = appendBubble(
-        "system",
-        [`#${order.id} ${order.label} — 바로 깔기 거부 (${order.code})`, ...order.lines.map((line) => `- ${line}`)].join("\n"),
-      );
-      bubble.dataset.testid = "fast-path-guard-rejected";
-      bubble.dataset.guardCode = order.code;
-      const handoffText = (order.handoffPrompt ?? order.text).trim();
-      const actionsWrap = el("div", {
-        class: "fast-path-guard-actions",
-        attrs: { style: "margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;" },
-      });
-      const handoffBtn = el("button", {
-        text: "일반 AI 조수 모드로 전환해 실행 (『퀘스트/이벤트 제작』)",
-        dataset: { testid: "fast-path-handoff-btn", handoffPrompt: handoffText },
-        attrs: {
-          type: "button",
-          style:
-            "padding:5px 10px;border-radius:6px;border:1px solid #d97706;background:#fffbeb;color:#92400e;font-size:12px;font-weight:600;cursor:pointer;",
-        },
-        on: {
-          click: () => {
-            setStampPlaceOn(false);
-            stampPlaceOn = false;
-            composerShell.syncStampMode(false);
-            refreshComposerPlaceholder();
-            if (handoffText) {
-              restoreComposer(handoffText);
-              refreshSendEnabled();
-              if (!viewed.turnBusy) {
-                void send();
-              }
-            }
-            handoffBtn.textContent = "일반 AI 조수 모드로 전환됨 (실행 중)";
-            (handoffBtn as HTMLButtonElement).disabled = true;
-          },
-        },
-      });
-      actionsWrap.append(handoffBtn);
-      bubble.append(actionsWrap);
-      return;
-    }
-    // 없는 물건은 「실패」가 아니라 「깔지 않음」 — 이벤트·지형으로 흉내 내지 않았다는 뜻이다(2026-10-15 바로 깔기 감사).
-    const head = order.status === "done"
-      ? "완료"
-      : order.applied > 0
-        ? `일부 적용${order.refused > 0 ? ` · 그림 없는 물건 ${order.refused}개는 깔지 않음` : ""}`
-        : order.refused > 0 ? "깔지 않음(칩셋에 그림 없음)" : "실패";
-    appendBubble("system", [`#${order.id} ${order.label} — ${head}`, ...order.lines.map((line) => `- ${line}`)].join("\n"));
-  };
-  // 대기열 상태를 입력줄 요약·멈추기 버튼·상태 줄에 비춘다.
-  const syncStampOrders = (): void => {
-    if (disposed) return;
-    reportStampOrders();
-    refreshQueueIndicator();
-    refreshAbortButton();
-    if (!viewed.turnBusy) {
-      const summary = stampOrderQueue().summary();
-      setStatus(summary.total > 0 ? formatStampOrderSummary(summary) : "대기", false);
-    }
-    syncGlassIdle();
-  };
-  // 빈 입력창 높이는 안내문 줄 수를 따른다 — 번역문이 원문보다 길면(영어 Quick paint 안내 3줄) 마지막 줄이
-  // 잘렸다(UI 감사 09-ai-06). 번역 계층이 placeholder 를 바꾼 뒤에 재야 하므로 다음 프레임에 다시 윔다.
+  // 빈 입력창 높이는 안내문 줄 수를 따른다 — 번역문이 원문보다 길면 마지막 줄이 잘릴 수 있어 다음 프레임에 다시 잰다.
   const setComposerPlaceholder = (text: string): void => {
     if (sourceAttributeOf(input, "placeholder") === text) return;
     input.setAttribute("placeholder", text);
@@ -4061,11 +4077,6 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     }
   };
   const refreshComposerPlaceholder = (): void => {
-    if (stampPlaceOn) {
-      setComposerPlaceholder("바로 깔기 — 무엇을 어떻게 깔지 한 문장으로(상자·NPC도). 비우면 알아서.");
-      syncConversationState();
-      return;
-    }
     // 연결 상태를 함께 본다 — 미연결이면 "한 문장으로 지시" 대신 어디를 눌러야 하는지 말한다.
     // 이 함수는 store emit 마다 불린다(아래 구독). 안내문은 브리핑을 쓰지 않으므로 맵을 읽지 않고,
     // 설정도 한 번만 읽는다 — 예전엔 loadAiConfig() 를 한 식에서 두 번 부르며 localStorage 를
@@ -4727,35 +4738,12 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     onModelPick: (model) => applyComposerEffortConfig(configWithQuickModel(loadAiConfig(), model)),
     onModelClick: () => openAiSettings("first"),
   });
-  // 바로 깔기 설정은 우클릭 드래그 바와 공유한다(stampPlaceMode) — 어느 쪽에서 켜도 양쪽 토글이 같이 선다.
-  stampPlaceOn = isStampPlaceOn();
-  composerShell.syncStampMode(stampPlaceOn);
-  composerShell.stampToggle.addEventListener("click", () => {
-    setStampPlaceOn(composerShell.stampToggle.getAttribute("aria-pressed") === "true");
-  });
-  const unsubscribeStampPlace = subscribeStampPlace((on) => {
-    stampPlaceOn = on;
-    composerShell.syncStampMode(on);
-    refreshComposerPlaceholder();
-  });
-  if (stampPlaceOn) refreshComposerPlaceholder();
-  // 바로 깔기 대기열 — 패널이 다시 만들어져도 대기열은 산다. 붙을 때 게이트·구독을 다시 건다.
-  const stampQueue = stampOrderQueue();
-  stampQueue.setChatBusyProbe((order) => {
-    if (!anyThreadBusy()) return false;
-    const activeTickets = mapRunQueue().tickets().some((ticket) => ticket.status === "running" || ticket.status === "waiting");
-    if (!activeTickets) return true;
-    const region = order.selection && order.selection.mapId === order.mapId
-      ? { x: order.rect.x, y: order.rect.y, width: order.rect.w, height: order.rect.h }
-      : undefined;
-    return mapRunQueue().forMap(order.mapId, region).length > 0;
-  });
-  const unsubscribeStampOrders = stampQueue.subscribe(syncStampOrders);
   // 선택 영역 → 채팅 핸드오프. 우클릭 드래그 바·영역 메뉴·검사 패널이 보낸 문장은 여기서 채팅 턴이 된다
   // (예전의 «영역 작업» 창은 폐기). 영역은 선택 칩으로 붙어 Pi 턴의 범위가 된다.
   const handleRegionHandoff = (event: Event): void => {
     const detail = aiRegionHandoffDetail(event);
     if (!detail) return;
+    closeRegionResultCard();
     const state = editorState.get();
     const selection = { mapId: detail.mapId, ...detail.region };
     const current = state.selection;
@@ -4766,27 +4754,28 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     }
     dismissedSelectionKey = null;
     selectionTaskActive = true;
-    // 다른 맵에 묶인 스레드를 보고 있으면 드래그 영역의 맵에서 새 스레드를 연다 — 안 그러면 집 맵과 어긋나 영역이 버려진다.
-    if (viewed.homeDecided && viewed.homeMapId !== detail.mapId && store.getCurrent().maps[detail.mapId]) {
-      startPanelThreadFor(detail.mapId);
+    // 다른 맵에 묶인 스레드이거나, 같은 맵에서 이미 턴이 도는(또는 대기 중인) 스레드면
+    // 새 스레드를 열어 영역 드래그 지시가 독립 스레드로 동시 실행·사이드바 표시되게 한다.
+    if (store.getCurrent().maps[detail.mapId]) {
+      if (shouldBranchRegionThread(viewed, detail.mapId, detail.region)) {
+        startPanelThreadFor(detail.mapId);
+      } else if (!viewed.homeDecided) {
+        viewed.homeMapId = detail.mapId;
+        viewed.homeDecided = true;
+        syncConversationState();
+      }
     }
     refreshContextChips();
     workspace.showChat();
     restoreCollapsed();
     const text = detail.instruction?.trim() ?? "";
-    const stamp = detail.stamp ?? stampPlaceOn;
-    if (detail.autoRun === false || (!text && !stamp)) {
+    if (detail.autoRun === false || !text) {
       if (text) restoreComposer(text);
       try {
         input.focus();
       } catch {
         // headless DOM may not implement focus
       }
-      return;
-    }
-    if (stamp) {
-      // 조수 턴이 돌고 있어도 받는다 — 주문은 읽기를 먼저 하고, 깔기는 턴이 끝난 뒤에 한다(stampOrderQueue).
-      stampPlaceNow(text);
       return;
     }
     // 드래그로 시킨 대화 일 — 작업 목록·지도 상자가 드래그한 자리를 그대로 쓰게 표식을 남긴다.
@@ -5108,7 +5097,6 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     || compacting
     || workPlanSurfaceState?.active === true
     || viewed.pendingSends.length > 0
-    || stampOrderQueue().active()
     || applyingProposal
     || proposalApi.pendingProposalMessage !== null
     || hasPendingQuestion();
@@ -5700,41 +5688,47 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       const config = loadAiConfig();
       if (!isAiConfigReady(config, getAiConnectionStatus(config))) { preserve(); return; }
       if (input.value.trim() === shown) { input.value = ""; composerHandoff = null; syncInputHeight(); }
-      setThreadBusy(thread, true);
+      const bootAbort = new AbortController();
+      const bootOwner = claimThreadComposer(thread, bootAbort, (value) => setThreadBusy(thread, value));
       refreshSendEnabled();
       // 예전에는 여기서 입력창에 프롬프트 전문을 넣고 비우지 않아, 실행이 끝난 뒤에도 입력창에
       // 「한국어로 진행하고, 도구로 맵·이벤트·DB를 실제로 구성하세요.」 꼬리 줄이 남았다(2026-09-23 실측).
       // 자동 전송은 입력창을 거치지 않는다 — 말풍선이 보낸 문장을 보여 준다.
       try {
-        input.focus();
-      } catch {
-        /* headless */
-      }
-      let classified: PlainPiTurn;
-      try {
-        classified = await plainPiTurn(text, { thread, ...(runOptions?.team ? { team: true } : {}), ...(runOptions?.images?.length ? { hasUserImages: true } : {}) });
-      } catch (error) {
-        // 해석이 실패해도 요청은 잃지 않는다 — 예전에는 입력창에 남은 전문으로 다시 보낼 수 있었다.
-        if (!current()) return;
-        setThreadBusy(thread, false);
-        refreshSendEnabled();
-        preserve();
-        setStatusFor(thread, "대기");
-        const reason = error instanceof Error ? error.message : String(error);
-        void recordPiIntentFailure({ instruction: text, error: reason, mapId: editorState.get().currentMapId ?? null, model: loadAiConfig().model });
-        appendIntentFailure(reason, shown, thread);
-        return;
-      }
-      const { command, plan, questionPromoted, initialToolNames, intentNote, timing } = classified;
-      try {
-        if (!current()) return;
-        await runPiTurn(command, shown, plan, { thread, slotClaimed: true, questionPromoted, initialToolNames, intentNote, timing, runMapId: editorState.get().currentMapId ?? null, ...(shown !== text ? { sentText: text } : {}), ...(runOptions?.images?.length ? { images: runOptions.images } : {}) });
-      } catch (error) {
-        preserve();
-        if (current()) thread.logHost.appendBubble("system", `첫 요청을 실행하지 못했습니다: ${error instanceof Error ? error.message : String(error)}`);
+        try {
+          input.focus();
+        } catch {
+          /* headless */
+        }
+        let classified: PlainPiTurn;
+        try {
+          classified = await plainPiTurn(text, { thread, signal: bootAbort.signal, ...(runOptions?.team ? { team: true } : {}), ...(runOptions?.images?.length ? { hasUserImages: true } : {}) });
+        } catch (error) {
+          // 해석이 실패해도 요청은 잃지 않는다 — 예전에는 입력창에 남은 전문으로 다시 보낼 수 있었다.
+          // 중단됐거나 뒤 부팅이 이미 입력창을 맡았으면 그 턴의 상태와 초안을 덮지 않는다.
+          if (current() && !bootAbort.signal.aborted && thread.composerOwner === bootOwner) {
+            preserve();
+            setStatusFor(thread, "대기");
+            const reason = error instanceof Error ? error.message : String(error);
+            void recordPiIntentFailure({ instruction: text, error: reason, mapId: editorState.get().currentMapId ?? null, model: loadAiConfig().model });
+            appendIntentFailure(reason, shown, thread);
+          }
+          return;
+        }
+        const { command, plan, questionPromoted, initialToolNames, intentNote, timing } = classified;
+        try {
+          if (!current() || bootAbort.signal.aborted || thread.composerOwner !== bootOwner) return;
+          await runPiTurn(command, shown, plan, { thread, slotClaimed: true, questionPromoted, initialToolNames, intentNote, timing, runMapId: editorState.get().currentMapId ?? null, ...(shown !== text ? { sentText: text } : {}), ...(runOptions?.images?.length ? { images: runOptions.images } : {}) });
+        } catch (error) {
+          // runPiTurn 이 먼저 잠금을 풀면 소유 번호는 0 이다. 취소·교체된 부팅만 빼면 실패 안내를 남긴다.
+          if (current() && !bootAbort.signal.aborted && (thread.composerOwner === bootOwner || thread.composerOwner === 0)) {
+            preserve();
+            thread.logHost.appendBubble("system", `첫 요청을 실행하지 못했습니다: ${error instanceof Error ? error.message : String(error)}`);
+          }
+        }
       } finally {
+        releaseThreadComposer(thread, bootOwner, (value) => setThreadBusy(thread, value));
         if (current()) {
-          if (!thread.abort) setThreadBusy(thread, false);
           refreshSendEnabled();
           if (!thread.turnBusy && thread.pendingSends.length > 0) drainPendingSends(thread);
         }
@@ -5819,10 +5813,6 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     unsubscribeCompletion();
     appliedCompletion = null;
     commandBarClearanceObserver?.disconnect();
-    unsubscribeStampPlace();
-    unsubscribeStampOrders();
-    // 대기열은 패널보다 오래 산다 — 주문은 계속 돌고, 다음 패널이 게이트를 다시 건다.
-    stampQueue.setChatBusyProbe(null);
     composerShell.dispose();
     teamPanel.dispose();
 

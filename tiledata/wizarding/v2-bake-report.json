@@ -1,0 +1,23 @@
+{
+  "base_count": 2870,
+  "count": 3764,
+  "rows": 79,
+  "sheetPx": [
+    768,
+    1264
+  ],
+  "v2_kits_added": 47,
+  "total_kits": 698,
+  "roomspec_floors": 19,
+  "roomspec_walls": 13,
+  "roomspec_objects": 33,
+  "gate": {
+    "checked": 84,
+    "passed": 0,
+    "provisional": 0,
+    "owner_waived": 84,
+    "status": "3/4 관문 미통과 — 오너 면제"
+  },
+  "definition_violations": 0,
+  "reassembly_mismatched": 0
+}

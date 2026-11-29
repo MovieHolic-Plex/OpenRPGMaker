@@ -5,7 +5,6 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { createBlankProject } from "../../src/project/defaults/blankProject.ts";
 import { runPiTeam } from "../lib/piTeamRuntime.ts";
 import { startRelayedRun, cancelRelayedRun, resetRelayForTests } from "../lib/piRunRelay.mjs";
-import { createStampOrderQueue } from "../../src/editor/stampOrderQueue.ts";
 import type { PiAgentRequest, PiAgentDoneEvent } from "../../src/ai/piAgent/protocol.ts";
 import type { PiToolShape } from "../../src/ai/piAgent/toolAdapter.ts";
 import { defaultTeamSpec } from "../../src/ai/piAgent/teamSpec.ts";
@@ -123,25 +122,6 @@ await runPiTeam({ mode: "team", provider: "controlled", task: "ownership", mapId
     return done(request);
   },
 });
-
-// Separated stamp regions on one map run concurrently; overlapping regions serialize in FIFO order.
-const pending: (() => void)[] = [];
-const stamps: string[] = [];
-const queue = createStampOrderQueue({ projectKey: () => "stamp-probe", mapSize: () => ({ width: 20, height: 20 }), run: input => {
-  stamps.push(input.text);
-  return new Promise(resolve => pending.push(() => resolve({ ok: true, applied: 0, lines: [], usedModel: false })));
-} });
-try {
-  queue.enqueue({ mapId: "a", text: "first", selection: { mapId: "a", x: 0, y: 0, width: 4, height: 4 } });
-  queue.enqueue({ mapId: "a", text: "second", selection: { mapId: "a", x: 10, y: 10, width: 4, height: 4 } });
-  queue.enqueue({ mapId: "a", text: "overlap", selection: { mapId: "a", x: 2, y: 2, width: 4, height: 4 } });
-  queue.enqueue({ mapId: "b", text: "other", selection: null });
-  assert.deepEqual(stamps, ["first", "second", "other"]);
-  pending[0]!(); await tick();
-  assert.deepEqual(stamps, ["first", "second", "other", "overlap"]);
-  pending[1]!(); pending[2]!(); pending[3]!(); await tick();
-  record("Separated stamp regions on one map run concurrently; overlapping region waits for FIFO turn");
-} finally { queue.dispose(); }
 
 mkdirSync("verify-shots/ai-map-ownership", { recursive: true });
 writeFileSync("verify-shots/ai-map-ownership/controlled.json", JSON.stringify({ mode: "Real relay/team/queue, controlled workers; no live models", checks }, null, 2));

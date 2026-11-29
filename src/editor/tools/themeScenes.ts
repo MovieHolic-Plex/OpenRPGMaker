@@ -28,6 +28,7 @@ export interface ThemeScene {
 
 import { flavorFromText } from "@/project/jpShitamachiStreet";
 import type { Project } from "@/project/types";
+import { readTileset } from "@/project/lazyTilesetRead";
 import { ToolError, type ToolDefinition, type ToolExecResult } from "./types";
 
 export const BEODEUL_TILESET_ID = "beodeul_city";
@@ -153,7 +154,7 @@ type CreateMapRun = (draft: Project, args: Record<string, unknown>) => ToolExecR
 export function runThemedMap(draft: Project, scene: ThemeScene, request: ThemedMapRequest, createMapRun: CreateMapRun): ToolExecResult {
   const tool = themeSceneTool(scene);
   if (!tool) throw new ToolError(`themeScene '${scene.id}' 의 구성기 ${scene.tool} 를 레지스트리에서 찾지 못했습니다 — create_map 만 쓰고 find_tools({query:"${scene.tool}"}) 로 직접 찾으세요.`, { code: "theme-tool-missing" });
-  if (!draft.tilesets[scene.tilesetId] && !sceneBuildsOwnMap(scene)) {
+  if (!readTileset(draft.tilesets, scene.tilesetId) && !sceneBuildsOwnMap(scene)) {
     throw new ToolError(`themeScene '${scene.id}' 는 칩셋 '${scene.tilesetId}' 이 필요한데 이 프로젝트에 없습니다 — 프로젝트의 타일셋(get_project_summary)에서 쓸 수 있는 장면을 고르거나, themeScene 없이 create_map 으로 만든 뒤 다른 칩셋 구성기를 쓰세요.`, { code: "tileset-not-found" });
   }
   // 일본 거리: 스타일을 안 주면 맵 이름의 낱말(골목·상점가·시장·아케이드·일본 거리)로 시타마치·쇼텐가이 변형을 고른다.
