@@ -4,7 +4,7 @@
 "dy": 3
 },
 "bd-pick-desert-oasis-khan": {
-"dx": 3,
+"dx": 4,
 "dy": 8
 },
 "bd-pick-desert-oasis-n1": {
@@ -12,7 +12,7 @@
 "dy": 3
 },
 "bd-pick-desert-oasis-n2": {
-"dx": 2,
+"dx": 1,
 "dy": 5
 },
 "bd-pick-desert-oasis-n3": {
@@ -64,15 +64,15 @@
 "dy": 8
 },
 "bd-pick-headland-lighthouse-lighthouse": {
-"dx": 6,
+"dx": 2,
 "dy": 18
 },
 "bd-pick-mining-valley-adit": {
-"dx": 2,
+"dx": 1,
 "dy": 3
 },
 "bd-pick-mining-valley-boss": {
-"dx": 2,
+"dx": 1,
 "dy": 6
 },
 "bd-pick-mining-valley-d1": {
@@ -80,7 +80,7 @@
 "dy": 4
 },
 "bd-pick-mining-valley-d2": {
-"dx": 3,
+"dx": 1,
 "dy": 5
 },
 "bd-pick-mining-valley-e1": {
@@ -96,11 +96,11 @@
 "dy": 5
 },
 "bd-pick-mining-valley-hall": {
-"dx": 1,
+"dx": 3,
 "dy": 7
 },
 "bd-pick-mining-valley-inn": {
-"dx": 1,
+"dx": 2,
 "dy": 8
 },
 "bd-pick-mining-valley-s1": {
@@ -144,7 +144,7 @@
 "dy": 3
 },
 "bd-pick-snowfield-bath": {
-"dx": 1,
+"dx": 2,
 "dy": 5
 },
 "bd-pick-snowfield-e1": {
@@ -172,11 +172,11 @@
 "dy": 5
 },
 "bd-pick-snowfield-s2": {
-"dx": 2,
+"dx": 1,
 "dy": 4
 },
 "bd-pick-snowfield-shed": {
-"dx": 1,
+"dx": 2,
 "dy": 5
 },
 "bd-pick-snowfield-w1": {
@@ -188,7 +188,7 @@
 "dy": 5
 },
 "bd-pick-snowfield-w3": {
-"dx": 2,
+"dx": 1,
 "dy": 4
 },
 "bd-pick-swamp-stilt-e1": {
@@ -260,11 +260,11 @@
 "dy": 5
 },
 "bd-pick-wizard-tower-greenhouse": {
-"dx": 1,
+"dx": 2,
 "dy": 3
 },
 "bd-pick-wizard-tower-wizard-tower": {
-"dx": 3,
+"dx": 2,
 "dy": 15
 }
 }

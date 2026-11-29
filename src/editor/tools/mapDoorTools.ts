@@ -18,23 +18,57 @@ function hasTransfer(event: GameEvent): boolean {
   return JSON.stringify(event.pages ?? []).includes('"kind":"transfer"');
 }
 
+function incomingTransferLandings(project: Project, mapId: string): Set<string> {
+  const landings = new Set<string>();
+  const visit = (node: unknown): void => {
+    if (Array.isArray(node)) { for (const item of node) visit(item); return; }
+    if (!node || typeof node !== "object") return;
+    const rec = node as Record<string, unknown>;
+    if (rec.kind === "transfer" && rec.mapId === mapId && typeof rec.x === "number" && typeof rec.y === "number") {
+      landings.add(`${rec.x},${rec.y}`);
+      return;
+    }
+    for (const [k, v] of Object.entries(rec)) {
+      if (k === "conditions" || k === "condition" || k === "graphic" || k === "route" || k === "moveRoute") continue;
+      if (v && typeof v === "object") visit(v);
+    }
+  };
+  for (const m of readMapsValues(project)) {
+    for (const ev of m.events ?? []) {
+      visit(ev.pages ?? ev.commands);
+    }
+  }
+  return landings;
+}
+
+/** widenDoorTriggers 가 sourceId 에서 복제한 클론 이벤트 id 인가. */
+export function isWidenedDoorCloneId(eventId: string, sourceId: string): boolean {
+  if (!eventId.startsWith(`${sourceId}_`)) return false;
+  return /^(?:[lr]\d+|w\d+)$/u.test(eventId.slice(sourceId.length + 1));
+}
+
 /**
- * 두 칸 이상 폭의 문에 이동 발판이 한 칸뿐이면, 같은 줄(문 그림 맨 아래 줄 = 부딪힘, 문 앞 줄 = 밟기)의 다른 문 칸에 같은 이동 발판을 복제한다.
+ * 두 칸 이상 폭의 문에 이동 발판이 한 칸뿐이면, 같은 줄(문 그림 맨 아래 줄 = 부딪힘/통과, 문 앞 줄 = 밟기)의 다른 문 칸에 같은 이동 발판을 복제한다.
  * 왜: 편의점 유리문(2칸)의 오른쪽 짝 앞으로 걸어가면 유리에 막혀 들어가지 못했다(마왕 편의점, 2026-10-30). 복제한 이벤트 id 를 돌려준다.
+ * 단, 다른 맵에서 돌아오는 착지(landing) 칸 위에는 밟기 발판을 덮어쓰지 않아 즉시 재전이(무한 왕복)를 막는다.
  */
 export function widenDoorTriggers(project: Project, map: GameMap, rect: { x: number; y: number; w: number; h: number }): string[] {
   if (rect.w < 2) return [];
   const bottom = rect.y + rect.h - 1;
   const added: string[] = [];
   const used = new Set(readMapsValues(project).flatMap((m) => (m.events ?? []).map((e) => e.id)));
+  const landings = incomingTransferLandings(project, map.id);
   for (const row of [bottom, bottom + 1]) {
     const source = (map.events ?? []).find((e) => e.y === row && e.x >= rect.x && e.x < rect.x + rect.w && hasTransfer(e));
     if (!source) continue;
+    const sourceWalk = isPassable(project, map, source.x, row);
     for (let x = rect.x; x < rect.x + rect.w; x++) {
       if (x === source.x || (map.events ?? []).some((e) => e.x === x && e.y === row)) continue;
       const walk = isPassable(project, map, x, row);
-      // 문 앞 줄 발판은 걸을 수 있는 칸에만, 문 그림 줄(부딪힘) 발판은 막힌 칸에만 — 원래 발판과 같은 성질의 칸.
-      if ((row === bottom + 1) !== walk) continue;
+      // 원래 발판과 같은 성질의 칸에만 복제한다(막힌 문 칸 ↔ 막힌 문 칸, 걸을 수 있는 문턱·문 앞 줄 ↔ 걸을 수 있는 칸).
+      if (walk !== sourceWalk) continue;
+      // 밟기 발판(걸을 수 있는 칸)을 귀환 착지점 위에 덮어쓰면 도착 즉시 재전이 루프가 된다.
+      if (walk && landings.has(`${x},${row}`)) continue;
       let id = `${source.id}_${x - source.x > 0 ? "r" : "l"}${Math.abs(x - source.x)}`;
       for (let n = 2; used.has(id); n++) id = `${source.id}_w${n}`;
       used.add(id);

@@ -323,7 +323,7 @@ function liftTravelLinksOntoArt(draft: Project, map: GameMap, tileset: TilesetDe
     notes.push(`층 이동 ${event.id} 트리거 (${event.x},${event.y}) → 그림 칸 (${event.x},${event.y - 1})${walkable ? "" : " 부딪힘"} — 앞 바닥은 도착 칸`);
     event.y -= 1;
     taken.add(`${event.x},${event.y}`);
-    if (!walkable) for (const page of event.pages ?? []) (page as { priority: string }).priority = "same";
+    if (!walkable) for (const page of event.pages ?? []) Object.assign(page as object, { priority: "same", overlapForbidden: true });
   }
 }
 
@@ -380,7 +380,7 @@ function fitDoorsToPlan(
             event.x = best.trigger!.x;
             event.y = best.trigger!.y;
             occupied.add(`${event.x},${event.y}`);
-            if (best.mode === "bump") for (const page of event.pages ?? []) (page as { priority: string }).priority = "same";
+            if (best.mode === "bump") for (const page of event.pages ?? []) Object.assign(page as object, { priority: "same", overlapForbidden: true });
             continue;
           }
         }
@@ -407,7 +407,7 @@ function fitDoorsToPlan(
     //   1×1 벽 조각(사다리)의 탈 자리는 그림 바로 아래 칸이고, 문(부딪힘)은 그림 칸에 선다 — 같은 열의 그 위 두 칸까지 같은 문으로 본다.
     if (built.travel.some((tr) => (tr.trigger ? tr.trigger.x === event.x && tr.trigger.y === event.y : false)
       || (tr.x === event.x && event.y <= tr.y && event.y >= tr.y - 2))) continue;
-    const target = nearestOpening(shape, event);
+    let target = nearestOpening(shape, event);
     if (!target) {
       // 바깥 출구 틈이 없는 방(전철 차내 J45)은 그린 탈것 문 앞 탈 자리가 드나드는 곳이다 — 바깥으로 가는 문도 그리로 옮긴다.
       const vehicleSpot = [...built.travel]
@@ -426,7 +426,14 @@ function fitDoorsToPlan(
       if (outdoors) throw new ToolError(`바깥(${outdoors.mapId})으로 나가는 문 ${event.id}(${event.x},${event.y}) 이 있는데 평면 가장자리에 출입구 틈이 없다 — plan 맨 아래 줄의 '#' 하나를 '.' 로 비워 문을 낸다(그 칸이 출구가 된다)`, { code: "no-exit-gap", mapId });
       continue;
     }
-    if (occupied.has(`${target.x},${target.y}`)) continue;
+    if (occupied.has(`${target.x},${target.y}`)) {
+      // 2칸 이상 출구의 두 번째 발판은 가장 가까운 opening 이 이미 점유돼 있을 수 있다 — 같은 출구의 비어 있는 다른 opening 칸을 찾는다.
+      const freeOpening = [...shape.openings]
+        .filter((o) => !occupied.has(`${o.x},${o.y}`))
+        .sort((a, b) => (Math.abs(a.x - event.x) + Math.abs(a.y - event.y)) - (Math.abs(b.x - event.x) + Math.abs(b.y - event.y)))[0];
+      if (!freeOpening) continue;
+      target = freeOpening;
+    }
     occupied.delete(`${event.x},${event.y}`);
     notes.push(`문 ${event.id} (${event.x},${event.y}) → 출입구 틈 (${target.x},${target.y})`);
     event.x = target.x; event.y = target.y;
@@ -1032,7 +1039,7 @@ export const BUILD_HAND_INTERIOR_ROOM_TOOL: ToolDefinition = {
       lowerTiles: built.lowerTiles, upperTiles: built.upperTiles, lowerOverlayTiles: built.lowerOverlayTiles, upperOverlayTiles: built.upperOverlayTiles,
       events, climate: { mode: "indoor" },
     } as GameMap;
-    delete (map as Partial<GameMap>).lowerTileStacks; delete (map as Partial<GameMap>).upperTileStacks; delete (map as Partial<GameMap>).shadowBits; delete (map as Partial<GameMap>).relief;
+    delete (map as Partial<GameMap>).lowerTileStacks; delete (map as Partial<GameMap>).upperTileStacks; delete (map as Partial<GameMap>).shadowBits; delete (map as Partial<GameMap>).relief; delete (map as Partial<GameMap>).doors;
     // layout(program·rooms)으로 짠 방은 방마다 제작자 예제 가구 한 벌을 심은 배치다 — 방 이름표(composed-layout)를 달아 배치 품질 권고(빈 바닥 → 줄여라)가
     // 이 배치를 손으로 다시 짜게 하지 않는다. 2026-10-14 gemini-4-argon 실조수: 「학교 복도와 신발장」을 school-1f 로 잘 지은 뒤 권고를 받고
     // 35×16 → 22×16 손 평면·손 가구로 다시 지어 견본 배치를 버렸다(복도는 원래 비어 있는 동선이다).
