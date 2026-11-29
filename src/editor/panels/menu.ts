@@ -431,7 +431,7 @@ function renderSaveButton(): HTMLElement {
     else if (state.kind === "saved" || state.kind === "idle" || notPersisted) failureDetail = null;
     if ((state.kind === "error" && !notPersisted) || blocked) saveFailureEpisode = true;
     else if (state.kind === "saved" || state.kind === "idle" || notPersisted) saveFailureEpisode = false;
-    // 저장하지 않는 세션은 실패가 아니다 — 빨간 「저장 실패」 대신 회색 「저장 안 됨 · 이 탭만」(배너가 이유를 말한다).
+    // 저장하지 않는 세션은 실패가 아니다 — 빨간 「저장 실패」 대신 회색 「저장 안 됨 · 이 탭만」.
     button.dataset.autosaveKind = notPersisted ? "unsaved-session" : state.kind;
     button.classList.toggle("is-failing", saveFailureEpisode);
     const text = blocked ? "저장 실패" : autosaveStripText(state);
@@ -711,7 +711,7 @@ function paintSaveStatus(host: HTMLElement, topbar: HTMLElement): void {
   //
   // 저장하지 않는 세션(임시·예제)은 실패가 아니다. 빨간 칩 + 「다시 저장」을 띄우면 눌러도 소용없는
   // 버튼을 권하게 되고, 톱바 폭이 좁을 땐 「온. 이.」처럼 잘려 읽을 수도 없다(2026-09-24 visual QA).
-  // 이유와 내보내기는 임시 세션 배너가 이미 말하므로 톱바는 조용히 두고 저장 점만 회색으로 칠한다.
+  // 임시 세션은 실패가 아니다. 톱바는 저장 점만 회색으로 두고, 글은 저장 단추 「저장 안 됨 · 이 탭만」이 말한다.
   const notPersisted = isSessionNotPersisted(state);
   if ((state.kind === "error" && !notPersisted) || recovery.kind === "blocked") saveFailureEpisode = true;
   else if (state.kind === "saved" || state.kind === "idle" || notPersisted) saveFailureEpisode = false;

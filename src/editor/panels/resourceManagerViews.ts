@@ -82,6 +82,7 @@ export function resetResourceGalleryPages(): void {
   galleryPages.clear();
 }
 
+/** 갤러리 탭·보기는 모듈에 남는다. 시험이 다음 케이스에 「내 업로드」를 넘기지 않게 되돌린다. */
 export function resetResourceManagerViewForTests(): void {
   currentViewMode = "grid";
   currentFilterTab = "all";

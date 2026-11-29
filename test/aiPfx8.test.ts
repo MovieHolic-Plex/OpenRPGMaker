@@ -129,7 +129,7 @@ describe("aiOpeningAuthoring", () => {
       expect(result.review?.status).toBe("approved");
       const toolEvents = events.filter((event): event is Extract<SessionEvent, { type: "tool_call" }> => event.type === "tool_call");
       expect(toolEvents.map((event) => event.name)).toEqual(["list_opening_media", "set_opening"]);
-    }, 90000);
+    }, 90_000);
 
     it("keeps a rejected media id recoverable for the next model round", async () => {
       const project = mediaProject();

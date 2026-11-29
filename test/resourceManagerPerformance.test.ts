@@ -333,6 +333,17 @@ describe("resource workbench catalog and DOM boundaries", () => {
 describe("charset viewport crop", () => {
   const sheets = [0, 1].map(i => ({ kind: "charset" as const, name: `sheet-${i}`, assetId: `easyrpg-charset-actor${i + 1}` }));
 
+  it("paints both crops immediately in the test DOM", () => {
+    // getTimerCount()는 가짜 타이머가 켜져 있어야 한다. afterEach가 실제 타이머로 되돌린다.
+    vi.useFakeTimers();
+    render("charset", sheets, []);
+    const thumbs = [...root.querySelectorAll<HTMLElement>(".rm-charset-sheet-crop")];
+    expect(thumbs).toHaveLength(2);
+    expect(thumbs.every((thumb) => thumb.style.boxSizing === "content-box")).toBe(true);
+    expect(thumbs.every((thumb) => ["pending", "applied", "fallback"].includes(thumb.dataset.transparentColorKey ?? ""))).toBe(true);
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
   it("observes each crop in a real document and paints only after it intersects", async () => {
     vi.spyOn(navigator, "userAgent", "get").mockReturnValue("Mozilla/5.0");
     const intersections: Array<{ callback: IntersectionObserverCallback; node?: Element; root: Element | Document | null; disconnect: ReturnType<typeof vi.fn> }> = [];
