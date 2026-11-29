@@ -313,7 +313,7 @@ def bake(dry: bool = False) -> None:
     while len(ts["terrain"]) < count:
         ts["terrain"].append(0)
     while len(ts["tileMeta"]) < count:
-        ts["tileMeta"].append(None)
+        ts["tileMeta"].append({"label": "", "description": ""})
 
     for tid, (_im, p_obj, prio, m_obj) in mine.items():
         ts["passability"][tid] = p_obj

@@ -353,7 +353,8 @@ def bake(dry: bool = False) -> None:
     while len(abi_ts["terrain"]) < abi_count:
         abi_ts["terrain"].append(0)
     while len(abi_ts["tileMeta"]) < abi_count:
-        abi_ts["tileMeta"].append(None)
+        abi_ts["tileMeta"].append({"label": "", "description": ""})
+    abi_ts["tileMeta"] = [m if m is not None else {"label": "", "description": ""} for m in abi_ts["tileMeta"]]
     for tid, (_im, p_obj, prio, m_obj) in abi_mine.items():
         abi_ts["passability"][tid] = p_obj
         abi_ts["priority"][tid] = prio
@@ -482,7 +483,8 @@ def bake(dry: bool = False) -> None:
     while len(bd_ts["terrain"]) < bd_count:
         bd_ts["terrain"].append(0)
     while len(bd_ts["tileMeta"]) < bd_count:
-        bd_ts["tileMeta"].append(None)
+        bd_ts["tileMeta"].append({"label": "", "description": ""})
+    bd_ts["tileMeta"] = [m if m is not None else {"label": "", "description": ""} for m in bd_ts["tileMeta"]]
     for tid, (_im, p_obj, prio, m_obj) in bd_mine.items():
         bd_ts["passability"][tid] = p_obj
         bd_ts["priority"][tid] = prio
