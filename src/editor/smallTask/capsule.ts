@@ -164,7 +164,7 @@ function openCapsule(anchor: HTMLButtonElement, target: SmallTaskTarget | null):
       e.preventDefault();
     }
   });
-  function confirmPreview(summary: { headline: string; lines: string[] }): Promise<boolean> {
+  function confirmPreview(summary: { headline: string; lines: string[] }, requestSignal: AbortSignal): Promise<boolean> {
     title.setAttribute("data-i18n-skip", "");
     title.textContent = summary.headline;
     form.hidden = true;
@@ -176,17 +176,23 @@ function openCapsule(anchor: HTMLButtonElement, target: SmallTaskTarget | null):
     status.replaceChildren(el("ul", { children: summary.lines.map(text => el("li", { text, attrs: { "data-i18n-skip": "" } })) }), actions);
     place();
     return new Promise(resolve => {
+      let settled = false;
       const finish = (approved: boolean) => {
+        if (settled) return;
+        settled = true;
         unregisterModal(actions);
         owner.signal.removeEventListener("abort", discard);
+        requestSignal.removeEventListener("abort", discard);
         resolve(approved);
       };
       const discard = () => finish(false);
+      if (owner.signal.aborted || requestSignal.aborted) { discard(); return; }
       cancel.onclick = discard;
       apply.onclick = () => finish(true);
       // Escape discards this preview layer first and leaves the request box open.
       registerModal(actions, discard);
       owner.signal.addEventListener("abort", discard, { once: true });
+      requestSignal.addEventListener("abort", discard, { once: true });
       cancel.focus();
     });
   }
@@ -249,7 +255,7 @@ function openCapsule(anchor: HTMLButtonElement, target: SmallTaskTarget | null):
             }
             return;
           }
-          const detachedReceipt = commitSmallTask(store.getCurrent(), before, after, target);
+          const detachedReceipt = commitSmallTask(live, before, after, target);
           if (detachedReceipt) eventRunHandle?.succeed(summary.headline);
           else eventRunHandle?.dismiss();
           return;
@@ -262,7 +268,7 @@ function openCapsule(anchor: HTMLButtonElement, target: SmallTaskTarget | null):
             return;
           }
           eventRunHandle?.setStage("적용 확인 대기 중");
-          const approved = await confirmPreview(summary);
+          const approved = await confirmPreview(summary, requestController.signal);
           requestController.signal.throwIfAborted();
           if (!approved) {
             eventRunHandle?.dismiss();

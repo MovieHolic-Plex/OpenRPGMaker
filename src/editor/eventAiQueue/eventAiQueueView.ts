@@ -90,12 +90,17 @@ function ensureBadgeLayer(): HTMLElement | null {
   return badgeLayer;
 }
 
-export function closeEventAiStatusPopover(): void {
+export function closeEventAiStatusPopover(restoreFocus = false): void {
   if (!statusPopover) return;
+  const key = statusPopoverKey;
   unregisterModal(statusPopover);
   statusPopover.remove();
   statusPopover = null;
   statusPopoverKey = null;
+  if (restoreFocus && key) {
+    const badgeNode = badgeNodes.get(key);
+    if (badgeNode?.isConnected) badgeNode.focus({ preventScroll: true });
+  }
 }
 
 function placeFloatingNearCell(node: HTMLElement, x: number, y: number): void {
@@ -116,7 +121,7 @@ function placeFloatingNearCell(node: HTMLElement, x: number, y: number): void {
 function openStatusPopoverForBadge(badge: EventAiBadge): void {
   closeEventAiPromptPopover();
   if (statusPopover && statusPopoverKey === badge.key) {
-    closeEventAiStatusPopover();
+    closeEventAiStatusPopover(true);
     return;
   }
   closeEventAiStatusPopover();
@@ -126,7 +131,10 @@ function openStatusPopoverForBadge(badge: EventAiBadge): void {
   statusPopover = buildStatusPopover(badge);
   host.append(statusPopover);
   placeFloatingNearCell(statusPopover, badge.x, badge.y);
-  registerModal(statusPopover, closeEventAiStatusPopover);
+  registerModal(statusPopover, () => closeEventAiStatusPopover(true));
+  (statusPopover.querySelector<HTMLElement>('[data-testid="event-ai-status-open"]')
+    ?? statusPopover.querySelector<HTMLElement>('[data-testid="event-ai-status-stop"]')
+    ?? statusPopover.querySelector<HTMLElement>("button"))?.focus({ preventScroll: true });
 }
 
 function populateStatusPopover(container: HTMLElement, badge: EventAiBadge): void {
@@ -202,7 +210,7 @@ function populateStatusPopover(container: HTMLElement, badge: EventAiBadge): voi
       closeEventAiStatusPopover();
     }));
   }
-  actions.append(el("span", { class: "event-ai-spacer" }), btn("닫기", "event-ai-status-close", closeEventAiStatusPopover));
+  actions.append(el("span", { class: "event-ai-spacer" }), btn("닫기", "event-ai-status-close", () => closeEventAiStatusPopover(true)));
 
   container.setAttribute("aria-label", `${heading} AI 상태`);
   container.dataset.x = String(badge.x);
@@ -220,7 +228,9 @@ function populateStatusPopover(container: HTMLElement, badge: EventAiBadge): voi
     actions,
   );
   if (focusedTestId) {
-    container.querySelector<HTMLElement>(`[data-testid="${focusedTestId}"]`)?.focus({ preventScroll: true });
+    (container.querySelector<HTMLElement>(`[data-testid="${focusedTestId}"]`)
+      ?? container.querySelector<HTMLElement>('[data-testid="event-ai-status-close"]')
+      ?? container.querySelector<HTMLElement>("button"))?.focus({ preventScroll: true });
   }
 }
 

@@ -1130,7 +1130,9 @@ function populateModalHeaderAiStatusPop(
     actions,
   );
   if (focusedTestId) {
-    pop.querySelector<HTMLElement>(`[data-testid="${focusedTestId}"]`)?.focus({ preventScroll: true });
+    (pop.querySelector<HTMLElement>(`[data-testid="${focusedTestId}"]`)
+      ?? pop.querySelector<HTMLElement>('[data-testid="event-editor-ai-close"]')
+      ?? pop.querySelector<HTMLElement>("button"))?.focus({ preventScroll: true });
   }
 }
 
@@ -1582,7 +1584,9 @@ export function installFocusTrap(backdropEl: HTMLElement, windowEl: HTMLElement)
     dirty = false;
   };
   const trap = (event: KeyboardEvent): void => {
-    if (event.key !== "Tab" || !isTopModal(backdropEl)) return;
+    const aiPop = windowEl.querySelector<HTMLElement>('[data-testid="event-editor-ai-status-pop"]');
+    const owningTop = isTopModal(backdropEl) || Boolean(aiPop && !aiPop.hidden && isTopModal(aiPop));
+    if (event.key !== "Tab" || !owningTop) return;
     if (observer?.takeRecords().length) dirty = true;
     // Without observer support, recompute rather than use stale boundaries.
     if (dirty || !observer || (first && !usable(first)) || (last && !usable(last))) refresh();

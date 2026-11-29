@@ -131,10 +131,12 @@ function scheduleAutoDismiss(id: number, ms = EVENT_AI_DONE_HOLD_MS): void {
 
 function syncPlacedJobsFromQueue(): void {
   const liveIds = new Set<number>();
+  let sawNewPlaced = false;
   for (const job of eventAiQueue.list()) {
     liveIds.add(job.id);
     if (job.state === "placed" && job.placedEventId && !seenPlacedJobIds.has(job.id)) {
       seenPlacedJobIds.add(job.id);
+      sawNewPlaced = true;
       const key = `event:${job.mapId}:${job.placedEventId}`;
       const existing = recentPlaced.get(key);
       if (existing) clearTimeout(existing.timer);
@@ -155,6 +157,10 @@ function syncPlacedJobsFromQueue(): void {
   }
   for (const id of [...seenPlacedJobIds]) {
     if (!liveIds.has(id)) seenPlacedJobIds.delete(id);
+  }
+  // 완료 영수증을 recentPlaced 에 옮겼으므로 자동 배치 큐에서는 placed 항목을 바로 비워 draft 메모리가 쌓이지 않게 한다.
+  if (sawNewPlaced && eventAiQueue.settings.autoPlace) {
+    eventAiQueue.clearPlaced();
   }
 }
 
@@ -206,6 +212,10 @@ export function scheduleEventAiTurn<T>(
   const currentDone = new Promise<void>((resolve) => { release = resolve; });
   const nextTail = prev.then(() => currentDone);
   eventTurnTail.set(key, nextTail);
+  // B 가 A 를 기다리다 취소되더라도 A 가 끝난 뒤에야 꼬리를 정리해야, C 가 A 와 겹쳐 실행되지 않는다.
+  void nextTail.finally(() => {
+    if (eventTurnTail.get(key) === nextTail) eventTurnTail.delete(key);
+  });
 
   const waitPrev = new Promise<void>((resolve, reject) => {
     if (signal.aborted) { reject(signal.reason ?? new DOMException("Aborted", "AbortError")); return; }
@@ -222,7 +232,6 @@ export function scheduleEventAiTurn<T>(
     .then(() => run())
     .finally(() => {
       release();
-      if (eventTurnTail.get(key) === nextTail) eventTurnTail.delete(key);
     });
 }
 

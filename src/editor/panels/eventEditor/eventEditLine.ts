@@ -210,6 +210,10 @@ export function noteViewLevelSignal(signal: ViewLevelSignal): boolean {
 
 export function resetEventEditLineForTest(): void {
   abortAllQueuedTasks();
+  for (const waiter of slotWaiters.splice(0)) {
+    waiter.signal.removeEventListener("abort", waiter.onAbort);
+  }
+  activeEditSlots = 0;
   states.clear();
   liveApplyByEvent.clear();
   liveSurfaceByEvent.clear();
@@ -459,26 +463,39 @@ async function defaultExecuteEventEdit(request: EventAiEditExecutionRequest): Pr
   return { ok: true, after };
 }
 
-function pumpEditQueue(): void {
-  let runningTotal = 0;
-  const runningEvents = new Set<string>();
-  for (const task of taskQueue) {
-    if (task.running && !task.cancelled) {
-      runningTotal += 1;
-      runningEvents.add(task.eventKey);
-    }
+let activeEditSlots = 0;
+const slotWaiters: Array<{ readonly resolve: () => void; readonly reject: (err: unknown) => void; readonly signal: AbortSignal; readonly onAbort: () => void }> = [];
+
+function acquireEditSlot(signal: AbortSignal): Promise<void> {
+  if (signal.aborted) return Promise.reject(signal.reason ?? new DOMException("Aborted", "AbortError"));
+  if (activeEditSlots < EVENT_AI_EDIT_CONCURRENCY) {
+    activeEditSlots += 1;
+    return Promise.resolve();
   }
-  for (const task of taskQueue) {
-    if (runningTotal >= EVENT_AI_EDIT_CONCURRENCY) break;
-    if (task.running || task.cancelled) continue;
-    // 같은 이벤트는 FIFO 직렬, 서로 다른 이벤트는 같은 맵에서도 동시 병렬 실행.
-    if (runningEvents.has(task.eventKey)) continue;
-    task.running = true;
-    task.startedAt = performance.now();
-    runningTotal += 1;
-    runningEvents.add(task.eventKey);
-    notifySurface(task.eventKey);
-    void runQueuedTask(task);
+  return new Promise<void>((resolve, reject) => {
+    const waiter = {
+      resolve,
+      reject,
+      signal,
+      onAbort: () => {
+        const idx = slotWaiters.indexOf(waiter);
+        if (idx >= 0) slotWaiters.splice(idx, 1);
+        reject(signal.reason ?? new DOMException("Aborted", "AbortError"));
+      },
+    };
+    signal.addEventListener("abort", waiter.onAbort, { once: true });
+    slotWaiters.push(waiter);
+  });
+}
+
+function releaseEditSlot(): void {
+  activeEditSlots = Math.max(0, activeEditSlots - 1);
+  while (activeEditSlots < EVENT_AI_EDIT_CONCURRENCY && slotWaiters.length > 0) {
+    const next = slotWaiters.shift()!;
+    next.signal.removeEventListener("abort", next.onAbort);
+    if (next.signal.aborted) continue;
+    activeEditSlots += 1;
+    next.resolve();
   }
 }
 
@@ -489,98 +506,108 @@ async function runQueuedTask(task: QueuedEditTask): Promise<void> {
     await scheduleEventAiTurn(task.mapId, task.eventId, task.controller.signal, async () => {
       if (task.cancelled || task.controller.signal.aborted) return;
       if (currentProjectKey() !== task.projectKey) return;
-      task.startedAt = performance.now();
-      task.handle.setRunning("명령 고치는 중…");
-      notifySurface(task.eventKey);
-
-      const before = store.getCurrent();
-      const ev = eventOf(before, task.mapId, task.eventId);
-      if (!ev) {
-        task.handle.dismiss();
-        return;
-      }
-      const pages = ev.pages ?? [];
-      if (!pages.some((p) => p.id === task.pageId)) {
-        throw new Error("대상 페이지가 삭제되어 고치지 않았어요.");
-      }
-      const targetPageId = task.pageId;
-
-      let result = await executor({
-        mode: "page",
-        mapId: task.mapId,
-        eventId: task.eventId,
-        pageId: targetPageId,
-        prompt: task.prompt,
-        before,
-        signal: task.controller.signal,
-      });
-      if (task.cancelled || task.controller.signal.aborted || currentProjectKey() !== task.projectKey) return;
-
-      const linked = linkedMapEvents(before, task.mapId, task.eventId);
-      const hasPageChanges = result.ok && result.after
-        ? (() => {
-            const checked = eventCommandChanges(before, result.after, task.mapId, task.eventId);
-            return checked.ok && checked.changes.length > 0;
-          })()
-        : false;
-
-      if (!hasPageChanges && (linked.length > 0 || pages.length > 1) && !/중단/u.test(result.error ?? "")) {
-        task.handle.setStage(linked.length > 0 ? "이어진 이벤트까지 보고 있어요…" : "다른 페이지까지 보고 있어요…");
+      // 공용 이벤트 차례가 왔을 때만 전역 동시 실행 슬롯(6개)을 점유한다.
+      await acquireEditSlot(task.controller.signal);
+      try {
+        if (task.cancelled || task.controller.signal.aborted) return;
+        if (currentProjectKey() !== task.projectKey) return;
+        task.running = true;
+        task.startedAt = performance.now();
+        task.handle.setRunning("명령 고치는 중…");
         notifySurface(task.eventKey);
-        result = await executor({
-          mode: "linked",
+
+        const before = store.getCurrent();
+        const ev = eventOf(before, task.mapId, task.eventId);
+        if (!ev) {
+          task.handle.dismiss();
+          return;
+        }
+        const pages = ev.pages ?? [];
+        if (!pages.some((p) => p.id === task.pageId)) {
+          throw new Error("대상 페이지가 삭제되어 고치지 않았어요.");
+        }
+        const targetPageId = task.pageId;
+
+        let result = await executor({
+          mode: "page",
           mapId: task.mapId,
           eventId: task.eventId,
           pageId: targetPageId,
-          prompt: linkedPromptFor(before, task.mapId, task.eventId, targetPageId, task.prompt),
+          prompt: task.prompt,
           before,
           signal: task.controller.signal,
         });
         if (task.cancelled || task.controller.signal.aborted || currentProjectKey() !== task.projectKey) return;
-      }
 
-      if (!result.ok) throw new Error(result.error || "이벤트를 고치지 못했어요.");
-      if (!result.after) throw new Error("바꿀 곳을 찾지 못했어요. 무엇을 어디서 바꿀지 다시 말해 주세요.");
+        const linked = linkedMapEvents(before, task.mapId, task.eventId);
+        const hasPageChanges = result.ok && result.after
+          ? (() => {
+              const checked = eventCommandChanges(before, result.after, task.mapId, task.eventId);
+              return checked.ok && checked.changes.length > 0;
+            })()
+          : false;
 
-      const checked = eventCommandChanges(before, result.after, task.mapId, task.eventId);
-      if (!checked.ok) throw new Error(checked.reason);
-      if (checked.changes.length === 0) throw new Error("바뀌는 것이 없었어요. 무엇을 어디서 바꿀지 다시 말해 주세요.");
-
-      for (const change of checked.changes) {
-        if (!jsonEqual(livePageCommands(task.mapId, change.eventId, change.pageId), change.before)) {
-          throw new Error("고치는 사이 이벤트가 바뀌었어요. 다시 Enter 하세요.");
+        if (!hasPageChanges && (linked.length > 0 || pages.length > 1) && !/중단/u.test(result.error ?? "")) {
+          task.handle.setStage(linked.length > 0 ? "이어진 이벤트까지 보고 있어요…" : "다른 페이지까지 보고 있어요…");
+          notifySurface(task.eventKey);
+          result = await executor({
+            mode: "linked",
+            mapId: task.mapId,
+            eventId: task.eventId,
+            pageId: targetPageId,
+            prompt: linkedPromptFor(before, task.mapId, task.eventId, targetPageId, task.prompt),
+            before,
+            signal: task.controller.signal,
+          });
+          if (task.cancelled || task.controller.signal.aborted || currentProjectKey() !== task.projectKey) return;
         }
-      }
 
-      const liveEvent = eventOf(store.getCurrent(), task.mapId, task.eventId);
-      if (!liveEvent) {
-        task.handle.dismiss();
-        return;
-      }
-      const line = editStepSummary(
-        checked.changes, liveEvent.pages ?? [], result.summaryText, task.eventId, (id) => eventName(task.mapId, id),
-      );
-      state.steps.push({ changes: checked.changes, summary: line });
-      state.changed = new Map(checked.changes
-        .filter((change) => change.eventId === task.eventId)
-        .map((change) => [change.pageId, changedTopLevelPaths(change.before, change.after)]));
-      state.changedAt = Date.now();
-      state.status = { text: line, kind: "ok" };
+        if (!result.ok) throw new Error(result.error || "이벤트를 고치지 못했어요.");
+        if (!result.after) throw new Error("바꿀 곳을 찾지 못했어요. 무엇을 어디서 바꿀지 다시 말해 주세요.");
 
-      const liveEntry = liveApplyByEvent.get(task.eventKey);
-      if (liveEntry && liveEntry.isConnected()) {
-        for (const change of [...checked.changes].reverse()) liveEntry.apply(change.eventId, change.pageId, change.after);
-      } else {
-        if (liveEntry) liveApplyByEvent.delete(task.eventKey);
-        // 편집기 창이 닫힌 뒤 끝난 작업은 맵 되돌리기 한 칸과 함께 바로 반영한다.
-        recordProjectSnapshot("AI 이벤트 고치기: " + line, task.mapId, { kind: "map", mapId: task.mapId });
-        for (const change of [...checked.changes].reverse()) {
-          replaceEventPageCommands(task.mapId, change.eventId, change.pageId, change.after);
+        const checked = eventCommandChanges(before, result.after, task.mapId, task.eventId);
+        if (!checked.ok) throw new Error(checked.reason);
+        if (checked.changes.length === 0) throw new Error("바뀌는 것이 없었어요. 무엇을 어디서 바꿀지 다시 말해 주세요.");
+
+        for (const change of checked.changes) {
+          if (!jsonEqual(livePageCommands(task.mapId, change.eventId, change.pageId), change.before)) {
+            throw new Error("고치는 사이 이벤트가 바뀌었어요. 다시 Enter 하세요.");
+          }
         }
+
+        const liveEvent = eventOf(store.getCurrent(), task.mapId, task.eventId);
+        if (!liveEvent) {
+          task.handle.dismiss();
+          return;
+        }
+        const line = editStepSummary(
+          checked.changes, liveEvent.pages ?? [], result.summaryText, task.eventId, (id) => eventName(task.mapId, id),
+        );
+        state.changed = new Map(checked.changes
+          .filter((change) => change.eventId === task.eventId)
+          .map((change) => [change.pageId, changedTopLevelPaths(change.before, change.after)]));
+        state.changedAt = Date.now();
+        state.status = { text: line, kind: "ok" };
+
+        const liveEntry = liveApplyByEvent.get(task.eventKey);
+        if (liveEntry && liveEntry.isConnected()) {
+          // 열린 편집기 commandToolbarHistory 에 기록된 단계만 로컬 「되돌리기」 스택에 쌓는다.
+          state.steps.push({ changes: checked.changes, summary: line });
+          for (const change of [...checked.changes].reverse()) liveEntry.apply(change.eventId, change.pageId, change.after);
+        } else {
+          if (liveEntry) liveApplyByEvent.delete(task.eventKey);
+          // 편집기 창이 닫힌 뒤 끝난 작업은 맵 되돌리기 한 칸과 함께 바로 반영한다(맵 Ctrl+Z 대상).
+          recordProjectSnapshot("AI 이벤트 고치기: " + line, task.mapId, { kind: "map", mapId: task.mapId });
+          for (const change of [...checked.changes].reverse()) {
+            replaceEventPageCommands(task.mapId, change.eventId, change.pageId, change.after);
+          }
+        }
+        task.handle.succeed(line);
+        scheduleHighlightClear();
+        notifySurface(task.eventKey);
+      } finally {
+        releaseEditSlot();
       }
-      task.handle.succeed(line);
-      scheduleHighlightClear();
-      notifySurface(task.eventKey);
     });
   } catch (cause) {
     if (task.cancelled || task.controller.signal.aborted) {
@@ -594,9 +621,9 @@ async function runQueuedTask(task: QueuedEditTask): Promise<void> {
     task.handle.fail(reason);
     notifySurface(task.eventKey);
   } finally {
+    task.running = false;
     const idx = taskQueue.indexOf(task);
     if (idx >= 0) taskQueue.splice(idx, 1);
-    pumpEditQueue();
     notifySurface(task.eventKey);
   }
 }
@@ -617,10 +644,9 @@ function enqueueEdit(mapId: MapId, eventId: string, pageId: string, prompt: stri
     const idx = taskQueue.indexOf(taskRef);
     if (idx >= 0 && !taskRef.running) taskQueue.splice(idx, 1);
     taskRef.handle.dismiss();
-    pumpEditQueue();
     notifySurface(eventKey);
   };
-  // 새 요청은 항상 queued 로 등록하고, pumpEditQueue 가 실제 슬롯을 잡아 시작할 때 setRunning 으로 바꾼다.
+  // 새 요청은 항상 queued 로 등록하고, 공용 이벤트 차례 + 실행 슬롯을 확보했을 때만 setRunning 으로 바꾼다.
   const handle = registerEventAiRun({
     mapId,
     eventId,
@@ -647,7 +673,8 @@ function enqueueEdit(mapId: MapId, eventId: string, pageId: string, prompt: stri
   taskRef = task;
   taskQueue.push(task);
   state.draft = "";
-  pumpEditQueue();
+  // 제출 즉시 공용 이벤트 FIFO 차례를 예약해 smallTask 와의 순서를 정확히 지킨다.
+  void runQueuedTask(task);
   notifySurface(eventKey);
   return true;
 }
