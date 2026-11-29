@@ -43,97 +43,33 @@ const fbm = (x: number, y: number, seed: number): number =>
 type Biome = "sea" | "grass" | "sand" | "snow";
 const AROUND: readonly (readonly [number, number])[] = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1]];
 
-/** 시드로 크기·위치가 다른 대륙 몇 개의 높이. 가장자리는 휘어진 좌표와 만 잡음으로 들쭉날쭉하다. */
-function landLift(x: number, y: number, seed: number, width: number, height: number): number {
-  const wx = (fbm(x / 16, y / 16, seed) - 0.5) * 12;
-  const wy = (fbm(x / 16, y / 16, seed + 5) - 0.5) * 12;
+/** 큰 대륙(낮은 주파수) 위에 만·곶(중간)과 들쭉날쭉한 해안(잔물결)을 얹는다. 맵 가장자리는 바다로 남긴다. */
+function continentField(x: number, y: number, seed: number, width: number, height: number): number {
+  const wx = (fbm(x / 20, y / 20, seed) - 0.5) * 11 + (fbm(x / 7, y / 7, seed + 4) - 0.5) * 4;
+  const wy = (fbm(x / 20, y / 20, seed + 11) - 0.5) * 11 + (fbm(x / 7, y / 7, seed + 19) - 0.5) * 4;
   const px = x + wx, py = y + wy;
-  let lift = 0;
-  for (let i = 0; i < 3; i++) {
-    const cx = (0.16 + cellHash(i, 1, seed) * 0.68) * width;
-    const cy = (0.16 + cellHash(i, 2, seed) * 0.68) * height;
-    const rx = (0.08 + cellHash(i, 3, seed) * 0.18) * width;
-    const ry = (0.07 + cellHash(i, 4, seed) * 0.16) * height;
-    const dx = (px - cx) / rx, dy = (py - cy) / ry;
-    lift = Math.max(lift, 1.05 - Math.sqrt(dx * dx + dy * dy));
-  }
-  const bay = (fbm(px / 6.5, py / 6.5, seed + 21) - 0.48) * 0.62 + (fbm(px / 3.1, py / 3.1, seed + 44) - 0.5) * 0.24;
-  return lift + bay;
+  const low = fbm(px / 26, py / 22, seed + 30);
+  const bay = fbm(px / 8, py / 7.5, seed + 60);
+  const nx = x / (width - 1), ny = y / (height - 1);
+  const frame = Math.min(nx, 1 - nx, ny, 1 - ny);
+  const frameCut = frame < 0.04 ? (0.04 - frame) / 0.04 * 1.1 : 0;
+  return low * 0.62 + bay * 0.38 - frameCut;
 }
 
 function climate(x: number, y: number, seed: number, height: number): Biome {
-  const wx = (fbm(x / 12, y / 12, seed + 8) - 0.5) * 9;
-  const wy = (fbm(x / 12, y / 12, seed + 13) - 0.5) * 9;
+  const wy = (fbm(x / 10, y / 10, seed + 8) - 0.5) * 14;
   const latitude = (y + wy) / height;
-  const heat = fbm((x + wx) / 10, (y + wy) / 10, seed + 30);
-  const dry = fbm((x + wx) / 9, (y + wy) / 9, seed + 17);
-  if (latitude + (heat - 0.5) * 0.4 < 0.36) return "snow";
-  if (dry < 0.44 && latitude > 0.2) return "sand";
+  const dry = fbm(x / 12, y / 11, seed + 17);
+  if (latitude < 0.24 + (dry - 0.5) * 0.1) return "snow";
+  if (latitude > 0.7 && dry < 0.62) return "sand";
+  if (dry < 0.36 && latitude > 0.32 && latitude < 0.72) return "sand";
   return "grass";
 }
 
-/** 한 칸짜리 계단·돌기는 지우고, 한 칸짜리 만은 메워 해안이 톱날로 안 보이게 한다. */
-function smoothShore(land: Uint8Array, width: number, height: number): void {
-  const next = new Uint8Array(land);
-  const landAt = (x: number, y: number) => x >= 0 && y >= 0 && x < width && y < height && land[y * width + x] === 1;
-  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
-    let neighbors = 0;
-    for (const [dx, dy] of AROUND) if (landAt(x + dx, y + dy)) neighbors++;
-    const i = y * width + x;
-    if (land[i] && neighbors < 3) next[i] = 0;
-    else if (!land[i] && neighbors >= 6) next[i] = 1;
-  }
-  land.set(next);
-}
-
-function shaveSpikes(land: Uint8Array, width: number, height: number): void {
-  let changed = true;
-  while (changed) {
-    changed = false;
-    const drop: number[] = [];
-    for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
-      const i = y * width + x;
-      if (!land[i]) continue;
-      let neighbors = 0;
-      if (y > 0 && land[i - width]) neighbors++;
-      if (y + 1 < height && land[i + width]) neighbors++;
-      if (x > 0 && land[i - 1]) neighbors++;
-      if (x + 1 < width && land[i + 1]) neighbors++;
-      if (neighbors <= 1) drop.push(i);
-    }
-    if (drop.length) {
-      changed = true;
-      for (const cell of drop) land[cell] = 0;
-    }
-  }
-}
-
-function largestBody(land: Uint8Array, width: number, height: number): Uint8Array {
-  const seen = new Uint8Array(land.length);
-  let best: number[] = [];
-  for (let start = 0; start < land.length; start++) {
-    if (!land[start] || seen[start]) continue;
-    const body: number[] = [];
-    const stack = [start];
-    seen[start] = 1;
-    while (stack.length) {
-      const cell = stack.pop()!;
-      body.push(cell);
-      const x = cell % width, y = Math.floor(cell / width);
-      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
-        const nx = x + dx, ny = y + dy;
-        if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue;
-        const next = ny * width + nx;
-        if (!land[next] || seen[next]) continue;
-        seen[next] = 1;
-        stack.push(next);
-      }
-    }
-    if (body.length > best.length) best = body;
-  }
-  const keep = new Uint8Array(land.length);
-  for (const cell of best) keep[cell] = 1;
-  return keep;
+function ridge(x: number, y: number, seed: number): number {
+  const n = fbm((x + (fbm(x / 14, y / 14, seed + 3) - 0.5) * 6) / 9, y / 7.5, seed + 100);
+  const m = fbm(x / 13, (y + 4) / 11, seed + 140);
+  return Math.max(1 - Math.abs(n * 2 - 1), (1 - Math.abs(m * 2 - 1)) * 0.85);
 }
 
 function keepBodies(land: Uint8Array, width: number, height: number, min: number): void {
@@ -226,18 +162,167 @@ export function authorWorldMap(project: Project, options: { readonly name?: stri
   const seed = options.seed ?? 11;
   const width = AUTHORED_WORLD_WIDTH, height = AUTHORED_WORLD_HEIGHT;
   const map = createBlankMap(options.name?.trim() || "세계", width, height, WORLDMAP_AUTHORING_ID, 16, tileset);
-  const mask = new Uint8Array(width * height);
-  for (let y = 1; y < height - 1; y++) for (let x = 1; x < width - 1; x++) {
-    if (landLift(x, y, seed, width, height) > 0.2) mask[y * width + x] = 1;
+  const sampleMask = (threshold: number) => {
+    const next = new Uint8Array(width * height);
+    for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+      if (continentField(x, y, seed, width, height) > threshold) next[y * width + x] = 1;
+    }
+    return next;
+  };
+  let lo = 0.22, hi = 0.72;
+  let mask = sampleMask(0.45);
+  for (let step = 0; step < 8; step++) {
+    const mid = (lo + hi) / 2;
+    mask = sampleMask(mid);
+    let count = 0;
+    for (const cell of mask) count += cell;
+    if (count / mask.length > 0.46) lo = mid;
+    else hi = mid;
   }
-  smoothShore(mask, width, height);
-  shaveSpikes(mask, width, height);
-  keepBodies(mask, width, height, 12);
+  mask = sampleMask((lo + hi) / 2);
+  const grow: number[] = [], shrink: number[] = [];
+  for (let y = 1; y < height - 1; y++) for (let x = 1; x < width - 1; x++) {
+    const i = y * width + x;
+    let sea = 0, solid = 0;
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
+      if (mask[(y + dy) * width + (x + dx)]) solid++; else sea++;
+    }
+    const flick = fbm(x / 1.7, y / 1.7, seed + 90);
+    if (!mask[i] && solid > 0 && flick > 0.66) grow.push(i);
+    if (mask[i] && sea > 0 && solid > 0 && flick < 0.34) shrink.push(i);
+  }
+  for (const cell of grow) mask[cell] = 1;
+  for (const cell of shrink) mask[cell] = 0;
+  const breakRun = (cells: number[], seaOf: (cell: number) => number) => {
+    if (cells.length < 6) return;
+    const mid = cells[Math.floor(cells.length / 2)]!;
+    const sea = seaOf(mid);
+    const inland = mid + (mid - sea);
+    if (cellHash(mid, 2, seed) < 0.5) {
+      if (sea >= 0 && sea < mask.length) mask[sea] = 1;
+      const beyond = sea + (sea - mid);
+      if (beyond >= 0 && beyond < mask.length) mask[beyond] = 1;
+    } else if (inland >= 0 && inland < mask.length && mask[inland]) {
+      mask[mid] = 0;
+      mask[inland] = 0;
+    }
+  };
+  for (let y = 1; y < height - 1; y++) {
+    let run: number[] = [];
+    const flush = () => { breakRun(run, (cell) => cell - width); run = []; };
+    for (let x = 1; x < width - 1; x++) {
+      const cell = y * width + x;
+      if (mask[cell] && !mask[cell - width]) run.push(cell);
+      else flush();
+    }
+    flush();
+  }
+  for (let x = 1; x < width - 1; x++) {
+    let run: number[] = [];
+    const flush = () => { breakRun(run, (cell) => cell - 1); run = []; };
+    for (let y = 1; y < height - 1; y++) {
+      const cell = y * width + x;
+      if (mask[cell] && !mask[cell - 1]) run.push(cell);
+      else flush();
+    }
+    flush();
+  }
+  const isletCount = 2 + Math.floor(cellHash(4, 4, seed) * 3);
+  for (let n = 0; n < isletCount; n++) {
+    const cx = 4 + Math.floor(cellHash(n, 8, seed) * (width - 8));
+    const cy = 4 + Math.floor(cellHash(n, 9, seed) * (height - 8));
+    const radius = 1.6 + cellHash(n, 10, seed) * 1.6;
+    let crowded = false;
+    for (let dy = -5; dy <= 5 && !crowded; dy++) for (let dx = -5; dx <= 5; dx++) {
+      const nx = cx + dx, ny = cy + dy;
+      if (nx >= 0 && ny >= 0 && nx < width && ny < height && mask[ny * width + nx] && Math.hypot(dx, dy) < radius + 3) crowded = true;
+    }
+    if (crowded) continue;
+    for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) {
+      const nx = cx + dx, ny = cy + dy;
+      if (nx < 1 || ny < 1 || nx >= width - 1 || ny >= height - 1) continue;
+      const wobble = (fbm(nx / 2.2, ny / 2.2, seed + 210 + n) - 0.5) * 0.45;
+      if (Math.hypot(dx, dy) < radius + wobble) mask[ny * width + nx] = 1;
+    }
+  }
+  keepBodies(mask, width, height, 4);
   thickenNecks(mask, width, height, seed);
-  const mainLand = largestBody(mask, width, height);
   const land: Biome[] = new Array(width * height);
-  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
-    land[y * width + x] = mask[y * width + x] ? climate(x, y, seed, height) : "sea";
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) land[y * width + x] = mask[y * width + x] ? climate(x, y, seed, height) : "sea";
+  const dist = new Uint16Array(width * height);
+  dist.fill(999);
+  const queue: number[] = [];
+  for (let i = 0; i < mask.length; i++) if (!mask[i]) { dist[i] = 0; queue.push(i); }
+  for (let head = 0; head < queue.length; head++) {
+    const cell = queue[head]!;
+    const x = cell % width, y = Math.floor(cell / width);
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
+      const nx = x + dx, ny = y + dy;
+      if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue;
+      const next = ny * width + nx;
+      if (dist[next]! <= dist[cell]! + 1) continue;
+      dist[next] = dist[cell]! + 1;
+      queue.push(next);
+    }
+  }
+  for (let n = 0; n < 2; n++) {
+    let best = -1, bestDry = 1;
+    for (let y = 3; y < height - 3; y++) for (let x = 3; x < width - 3; x++) {
+      const i = y * width + x;
+      if (!mask[i] || dist[i]! < 6) continue;
+      const wet = fbm(x / 9, y / 9, seed + 160 + n * 20);
+      if (wet < bestDry) { bestDry = wet; best = i; }
+    }
+    if (best < 0 || bestDry > 0.42) continue;
+    const cx = best % width, cy = Math.floor(best / width);
+    const radius = 1.8 + cellHash(n, 12, seed);
+    for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) {
+      const nx = cx + dx, ny = cy + dy;
+      if (nx < 1 || ny < 1 || nx >= width - 1 || ny >= height - 1) continue;
+      if (dist[ny * width + nx]! < 3) continue;
+      const wobble = (fbm(nx / 2.4, ny / 2.4, seed + 180) - 0.5) * 0.8;
+      if (Math.hypot(dx, dy) < radius + wobble) { mask[ny * width + nx] = 0; land[ny * width + nx] = "sea"; }
+    }
+  }
+  const river = new Uint8Array(width * height);
+  const occupied = new Uint8Array(width * height);
+  const flowFrom = (sx: number, sy: number) => {
+    let x = sx, y = sy;
+    const path: number[] = [];
+    const seen = new Set<number>();
+    for (let step = 0; step < 42; step++) {
+      const i = y * width + x;
+      if (seen.has(i) || occupied[i] || !mask[i]) break;
+      seen.add(i);
+      path.push(i);
+      let bx = x, by = y, best = continentField(x, y, seed, width, height);
+      let mouth = false;
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
+        const nx = x + dx, ny = y + dy;
+        if (nx < 0 || ny < 0 || nx >= width || ny >= height || !mask[ny * width + nx]) { mouth = true; continue; }
+        const heightHere = continentField(nx, ny, seed, width, height);
+        if (heightHere < best) { best = heightHere; bx = nx; by = ny; }
+      }
+      if (mouth && path.length > 6) break;
+      if (bx === x && by === y) break;
+      x = bx; y = by;
+    }
+    if (path.length >= 8) for (const cell of path) { river[cell] = 1; occupied[cell] = 1; }
+  };
+  const peaks: { x: number; y: number; h: number }[] = [];
+  for (let y = 2; y < height - 2; y++) for (let x = 2; x < width - 2; x++) {
+    if (!mask[y * width + x] || dist[y * width + x]! < 3) continue;
+    const h = ridge(x, y, seed);
+    if (h > 0.62) peaks.push({ x, y, h });
+  }
+  peaks.sort((a, b) => b.h - a.h);
+  let rivers = 0;
+  for (const peak of peaks) {
+    if (occupied[peak.y * width + peak.x]) continue;
+    const before = occupied[peak.y * width + peak.x];
+    flowFrom(peak.x, peak.y);
+    if (occupied[peak.y * width + peak.x] !== before) rivers++;
+    if (rivers >= 2) break;
   }
   const atBiome = (x: number, y: number): Biome => (x < 0 || y < 0 || x >= width || y >= height) ? "sea" : land[y * width + x]!;
   const plain = (kind: string) => tileset.tileGroups?.find((group) => group.id === `worldmap-brush-plain-${kind}`)?.tileIds[0];
@@ -254,9 +339,11 @@ export function authorWorldMap(project: Project, options: { readonly name?: stri
     let background: Biome | undefined;
     if (counts.has("sea")) background = "sea";
     else for (const [kind, count] of counts) if (!background || count > counts.get(background)!) background = kind;
-    const tile = background
-      ? groupOf(tileset, `worldmap-brush-${biome}-${background}`)?.variantMap?.["0"]
-      : plain(biome);
+    const tile = river[y * width + x]
+      ? groupOf(tileset, `worldmap-brush-river-${biome}`)?.variantMap?.["0"]
+      : background
+        ? groupOf(tileset, `worldmap-brush-${biome}-${background}`)?.variantMap?.["0"]
+        : plain(biome);
     if (tile !== undefined) map.lowerTiles[y * width + x] = tile;
   }
 
@@ -269,37 +356,69 @@ export function authorWorldMap(project: Project, options: { readonly name?: stri
   const caveIcons = iconsFor("cave");
   const townSize = townIcons[0]!;
   const caveSize = caveIcons[0]!;
-  const clear = (x: number, y: number, w: number, h: number) => {
+  let townAnchor: { x: number; y: number } | undefined;
+  const clear = (x: number, y: number, w: number, h: number, biome?: Biome) => {
     for (let dy = 0; dy < h; dy++) for (let dx = 0; dx < w; dx++) {
       const nx = x + dx, ny = y + dy;
-      if (nx < 0 || ny < 0 || nx >= width || ny >= height || !mainLand[ny * width + nx]) return false;
+      if (nx < 0 || ny < 0 || nx >= width || ny >= height) return false;
+      const i = ny * width + nx;
+      if (!mask[i] || river[i]) return false;
+      if (townAnchor && nx >= townAnchor.x - 1 && nx <= townAnchor.x + townSize.width && ny >= townAnchor.y - 1 && ny <= townAnchor.y + townSize.height) return false;
+      if (biome && land[i] !== biome) return false;
     }
     return true;
   };
-  const inland = (x: number, y: number, w: number, h: number) => {
-    for (let r = 1; r <= 7; r++) {
-      for (let dy = -r; dy <= h - 1 + r; dy++) for (let dx = -r; dx <= w - 1 + r; dx++) {
-        if (Math.max(-dx, dx - (w - 1), -dy, dy - (h - 1)) !== r) continue;
-        if (atBiome(x + dx, y + dy) === "sea") return r;
-      }
-    }
-    return 8;
-  };
-  const spot = (w: number, h: number, prefer: (x: number, y: number) => number) => {
+  const spot = (w: number, h: number, biome: Biome | undefined, prefer: (x: number, y: number) => number) => {
     let best: { x: number; y: number; score: number } | undefined;
     for (let y = 2; y < height - h - 2; y++) for (let x = 2; x < width - w - 2; x++) {
-      if (!clear(x, y, w, h + 1)) continue;
+      if (!clear(x, y, w, h + 1, biome)) continue;
       const score = prefer(x, y);
+      if (score < 0) continue;
       if (!best || score > best.score) best = { x, y, score };
     }
     return best;
   };
-  const townAt = spot(townSize.width, townSize.height, (x, y) => inland(x, y, townSize.width, townSize.height) * 20 + cellHash(x, y, seed));
-  const caveAt = townAt && spot(caveSize.width, caveSize.height, (x, y) => {
-    const far = Math.hypot(x - townAt.x, y - townAt.y);
-    if (far < townSize.width + caveSize.width + 4) return -100;
-    return inland(x, y, caveSize.width, caveSize.height) * 12 + far;
-  });
+  const mountNear = (x: number, y: number, w: number, h: number) => {
+    let best = 0;
+    for (let dy = -3; dy <= h + 2; dy++) for (let dx = -3; dx <= w + 2; dx++) {
+      const nx = x + dx, ny = y + dy;
+      if (nx < 0 || ny < 0 || nx >= width || ny >= height || !mask[ny * width + nx]) continue;
+      best = Math.max(best, ridge(nx, ny, seed));
+    }
+    return best;
+  };
+  const townAt = spot(townSize.width, townSize.height, "grass", (x, y) => dist[y * width + x]! * 3 + (1 - mountNear(x, y, townSize.width, townSize.height)) * 8 + cellHash(x, y, seed));
+  townAnchor = townAt;
+  const reachable = new Uint8Array(width * height);
+  if (townAt) {
+    const origin = (townAt.y + townSize.height) * width + townAt.x + Math.floor(townSize.width / 2);
+    const queue = [origin];
+    reachable[origin] = 1;
+    for (let head = 0; head < queue.length; head++) {
+      const cell = queue[head]!;
+      const x = cell % width, y = Math.floor(cell / width);
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
+        const nx = x + dx, ny = y + dy;
+        if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue;
+        const next = ny * width + nx;
+        if (reachable[next] || !mask[next]) continue;
+        reachable[next] = 1;
+        queue.push(next);
+      }
+    }
+  }
+  const caveAt = townAt && spot(caveSize.width, caveSize.height, undefined, (x, y) => {
+    const ax = x + Math.floor(caveSize.width / 2), ay = y + caveSize.height;
+    if (!reachable[ay * width + ax]) return -100;
+    if (Math.min(ax, ay, width - 1 - ax, height - 1 - ay) < 6) return -100;
+    const far = Math.hypot(ax - townAt.x, ay - townAt.y);
+    if (far < 14) return -100;
+    return far + mountNear(x, y, caveSize.width, caveSize.height) * 28;
+  }) || (townAt && spot(caveSize.width, caveSize.height, undefined, (x, y) => {
+    const ax = x + Math.floor(caveSize.width / 2), ay = y + caveSize.height;
+    if (!reachable[ay * width + ax] || dist[ay * width + ax]! < 4) return -100;
+    return Math.hypot(ax - townAt.x, ay - townAt.y);
+  }));
   if (!townAt || !caveAt) throw new Error("마을·던전을 놓을 열린 땅이 없다.");
   const snowyIcon = (icon: { id: string }) => /snow|igloo/i.test(icon.id);
   const pickIcon = (icons: typeof townIcons, at: { x: number; y: number }, salt: number) => {
@@ -320,15 +439,47 @@ export function authorWorldMap(project: Project, options: { readonly name?: stri
   };
   hold(townAt.x, townAt.y, townIcon.width, townIcon.height);
   hold(caveAt.x, caveAt.y, caveIcon.width, caveIcon.height);
+  const approachOf = (at: { x: number; y: number }, icon: { width: number; height: number }) => ({ x: at.x + Math.floor(icon.width / 2), y: at.y + icon.height });
+  const from = approachOf(townAt, townIcon), goal = approachOf(caveAt, caveIcon);
+  const prev = new Int32Array(width * height).fill(-1);
+  const walk: number[] = [from.y * width + from.x];
+  prev[walk[0]!] = walk[0]!;
+  let found = false;
+  for (let head = 0; head < walk.length && !found; head++) {
+    const cell = walk[head]!;
+    if (cell === goal.y * width + goal.x) { found = true; break; }
+    const x = cell % width, y = Math.floor(cell / width);
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
+      const nx = x + dx, ny = y + dy;
+      if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue;
+      const next = ny * width + nx;
+      if (prev[next] !== -1 || !mask[next] || river[next] || ridge(nx, ny, seed) > 0.9) continue;
+      prev[next] = cell;
+      walk.push(next);
+    }
+  }
+  if (found) {
+    for (let cell = goal.y * width + goal.x; cell !== from.y * width + from.x; cell = prev[cell]!) {
+      const x = cell % width, y = Math.floor(cell / width);
+      const onIcon = (at: { x: number; y: number }, icon: { width: number; height: number }) => x >= at.x && x < at.x + icon.width && y >= at.y && y < at.y + icon.height;
+      if (onIcon(townAt, townIcon) || onIcon(caveAt, caveIcon)) continue;
+      const biome = land[cell]!;
+      const tile = groupOf(tileset, `worldmap-brush-road-${biome}`)?.variantMap?.["0"];
+      if (tile !== undefined) map.lowerTiles[cell] = tile;
+    }
+  }
 
   const cover = (kind: string) => groupOf(tileset, `worldmap-brush-${kind}-any`)?.variantMap?.["0"];
   for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
     const i = y * width + x;
-    if (land[i] === "sea" || reserved.has(i)) continue;
-    if (AROUND.some(([dx, dy]) => atBiome(x + dx, y + dy) !== land[i])) continue;
-    const n = fbm(x / 5, y / 5, seed + 20);
-    const tile = n > 0.74 ? cover(land[i] === "snow" ? "snowmountain" : "mountain")
-      : n > 0.6 ? cover(land[i] === "snow" ? "snowforest" : land[i] === "sand" ? "deadforest" : "forest")
+    if (land[i] === "sea" || river[i] || reserved.has(i)) continue;
+    if (dist[i]! < 2) continue;
+    const moisture = fbm(x / 10, y / 10, seed + 130);
+    const line = ridge(x, y, seed);
+    const tile = line > 0.84 ? cover(land[i] === "snow" ? "snowmountain" : "mountain")
+      : land[i] === "grass" && moisture > 0.57 ? cover("forest")
+      : land[i] === "snow" && moisture > 0.64 ? cover("snowforest")
+      : land[i] === "sand" && moisture > 0.72 ? cover("deadforest")
       : undefined;
     if (tile !== undefined) map.upperTiles[i] = tile;
   }
@@ -357,6 +508,14 @@ export function authorWorldMap(project: Project, options: { readonly name?: stri
   project.maps[map.id] = map;
   appendToTree(project.mapTree, map.id);
 
+  const clearUpper = (at: { x: number; y: number }, icon: { width: number; height: number }) => {
+    for (let dy = 0; dy <= icon.height; dy++) for (let dx = 0; dx < icon.width; dx++) {
+      const nx = at.x + dx, ny = at.y + dy;
+      if (nx >= 0 && ny >= 0 && nx < width && ny < height) map.upperTiles[ny * width + nx] = -1;
+    }
+  };
+  clearUpper(townAt, townIcon);
+  clearUpper(caveAt, caveIcon);
   const townPlace = stampSelectedWorldmapIcon(project, map.id, townIcon.id, { x: townAt.x, y: townAt.y });
   const cavePlace = stampSelectedWorldmapIcon(project, map.id, caveIcon.id, { x: caveAt.x, y: caveAt.y });
 

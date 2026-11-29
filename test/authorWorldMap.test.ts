@@ -70,6 +70,11 @@ describe("authorWorldMap", () => {
     expect(transfer(dungeon.events[0]!).mapId).toBe(world.id);
     expect(isDoorArtCell(project, world, world.events[0]!.x, world.events[0]!.y)).toBe(true);
     expect(isDoorArtCell(project, world, world.events[1]!.x, world.events[1]!.y)).toBe(true);
+    const sea = world.lowerTiles[0]!;
+    const landShare = world.lowerTiles.filter((tile) => tile !== sea).length / world.lowerTiles.length;
+    expect(landShare).toBeGreaterThan(0.35);
+    expect(landShare).toBeLessThan(0.55);
+    expect(Math.hypot(world.events[0]!.x - world.events[1]!.x, world.events[0]!.y - world.events[1]!.y)).toBeGreaterThan(12);
     expect(newScenePolishIssues(before, project).some((issue) => issue.code === "scene-transfer-off-door")).toBe(false);
     const coastCenter = project.tilesets[world.tilesetId]?.autotileGroups?.find((group) => group.id === "worldmap-brush-grass-sea")?.variantMap?.["15"];
     const landTiles = world.lowerTiles.filter((tile) => tile !== world.lowerTiles[0]);
