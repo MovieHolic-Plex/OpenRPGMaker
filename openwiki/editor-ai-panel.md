@@ -805,6 +805,7 @@ x=8, y=278, 300×383으로 화면 안에 놓인다. 설정 변경·팀 메뉴 �
   열의 `[data-left-pane]` 단추(왼쪽 열·진행·기물)를 비춘다(`workspaceBar.syncPanelItems`).
 - 공방·스토어 큰 화면의 왼쪽 여백은 열의 실제 폭을 잰다(예전 고정 48px).
 - 스타일: 열 겉은 `18-assistant-deck.css` 「왼쪽 한 칸」 절(`left-column-*`), 두 섹션과 스레드 줄은 `map/left-column.css`.
+  높이(2026-11-29): 기본은 맵 트리가 내용 높이(최대 42%)이고 타일 팔레트가 나머지를 채운다. 경계(`left-palette-split`)를 드래그하면 팔레트 비율이 28–78%로 고정되고, 더블클릭하면 기본으로 돌아온다. 카드 칸은 그 높이를 얇은 스크롤로 쓴다. 맵 밑 스레드 줄은 들여쓴 제목과 상태 점이다.
 - 회귀: `test/leftActivityBar.test.ts` · `test/leftDockPanels.test.ts`(배치·서랍·⌘K·접힘·스레드 목록·좁은 창 자동 접기), e2e 는 붓 도구를 누르는 스펙이 `oprn:brush-settings-open=1` 로 시작한다.
 
 ## 오른쪽 AI 도크 + 왼쪽 활동 막대 (2026-09-26, 위 2026-11-03 절이 왼쪽을 대체)

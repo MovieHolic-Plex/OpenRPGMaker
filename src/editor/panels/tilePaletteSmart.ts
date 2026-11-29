@@ -994,20 +994,15 @@ function mountCardWindow<T>(
     }
     syncCardTabStop(windowEl);
   };
-  const fit = (): void => {
-    const card = windowEl.querySelector<HTMLElement>(".palette-card");
-    const measured = card?.offsetHeight ?? 0;
-    if (measured <= 0) return;
-    const gap = 6;
-    const height = measured * 2 + gap;
-    host.style.height = `${height}px`;
-    host.style.maxHeight = `${height}px`;
-  };
   paint();
-  fit();
   host.addEventListener("scroll", paint, { passive: true });
   installBrushScroll(host);
-  if (typeof requestAnimationFrame === "function") requestAnimationFrame(() => { paint(); fit(); });
+  if (typeof ResizeObserver === "function") {
+    const observer = new ResizeObserver(() => paint());
+    observer.observe(host);
+  } else if (typeof requestAnimationFrame === "function") {
+    requestAnimationFrame(paint);
+  }
 }
 
 function installBrushScroll(host: HTMLElement): void {
