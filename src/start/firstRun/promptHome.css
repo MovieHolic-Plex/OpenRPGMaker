@@ -150,16 +150,223 @@
   transform: scale(1.03);
   transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
+.fr-blade-art.is-rpg { background-position: center 45%; }
+.fr-blade-art.is-story { filter: sepia(0.22) saturate(1.18) brightness(0.92); }
+.fr-blade-art.is-souls { filter: brightness(0.76) contrast(1.12); }
+.fr-blade-art.is-horror { background-position: center 75%; filter: saturate(0.25) brightness(0.32) contrast(1.2); }
 .fr-blade.is-active .fr-blade-art { transform: scale(1.08); }
+
+/* ── 실제 OPRN 도트 에셋 라이브 씬 (AI 키비주얼 대체) ──────────────────────── */
+.fr-scene { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+.fr-scene-px { image-rendering: pixelated; display: block; }
+.fr-scene-fill { width: 100%; height: 100%; object-fit: contain; }
+.fr-scene-f1, .fr-scene-f2 { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.fr-blade:not(.is-active) .fr-scene-f2 { opacity: 0; }
+.fr-scene-hud { opacity: 0; transition: opacity 0.28s ease 0.1s; }
+.fr-blade.is-active .fr-scene-hud { opacity: 1; }
+.fr-blades-track.is-locked .fr-scene-hud,
+.fr-blades-track.is-locked .fr-blade-live-tag { opacity: 0; }
+
+.fr-blade-live-tag {
+  position: absolute; top: 68px; left: 76px; z-index: 8;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 11px; border-radius: 999px;
+  background: rgba(9, 10, 15, 0.68); backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(248, 250, 252, 0.92); font-size: 11px; font-weight: 700;
+  opacity: 0; transform: translateY(-4px); pointer-events: none;
+  transition: opacity 0.26s ease 0.12s, transform 0.26s ease 0.12s;
+}
+.fr-blade:first-child .fr-blade-live-tag { left: 124px; }
+.fr-blade.is-active .fr-blade-live-tag { opacity: 1; transform: translateY(0); }
+.fr-blade-live-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: rgb(74 222 128); box-shadow: 0 0 8px rgb(74 222 128);
+  animation: frLivePulse 1.3s ease-in-out infinite;
+}
+
+/* 1. 왕도 판타지 RPG — 16비트 턴제 보스전 */
+.fr-scene-rpg-dragon {
+  position: absolute; left: 14%; top: 20%;
+  width: clamp(200px, 34vh, 330px); height: clamp(200px, 34vh, 330px);
+  filter: drop-shadow(0 12px 10px rgba(0, 0, 0, 0.45));
+}
+.fr-blade.is-active .fr-scene-rpg-dragon .fr-scene-f1 { animation: frSwapA 1.6s steps(1) infinite; }
+.fr-blade.is-active .fr-scene-rpg-dragon .fr-scene-f2 { animation: frSwapB 1.6s steps(1) infinite; }
+.fr-scene-rpg-party {
+  position: absolute; right: 17%; top: 38%;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.fr-scene-rpg-char {
+  width: clamp(44px, 7.2vh, 66px); height: clamp(58px, 9.5vh, 88px);
+  filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.55));
+}
+.fr-scene-rpg-char:nth-child(2) { margin-left: 22px; }
+.fr-scene-rpg-char:nth-child(3) { margin-left: 8px; }
+.fr-blade.is-active .fr-scene-rpg-char { animation: frSceneBob 0.9s ease-in-out infinite; }
+.fr-blade.is-active .fr-scene-rpg-char:nth-child(2) { animation-delay: 0.25s; }
+.fr-blade.is-active .fr-scene-rpg-char:nth-child(3) { animation-delay: 0.5s; }
+.fr-scene-dmg {
+  position: absolute; left: 32%; top: 25%;
+  font-family: var(--font-mono); font-size: clamp(20px, 3vh, 28px); font-weight: 900;
+  color: rgb(253 224 71); text-shadow: 0 2px 0 rgb(124 45 18), 0 0 12px rgba(0, 0, 0, 0.8);
+}
+.fr-blade.is-active .fr-scene-dmg { animation: frDmgFloat 1.6s ease-out infinite; }
+
+/* 2. 몬스터 수집 모험 — 1:1 배틀 */
+.fr-scene-mon-hud {
+  position: absolute; left: 16%; top: 24%; min-width: 176px;
+  padding: 9px 13px; border-radius: 9px;
+  background: rgba(15, 23, 42, 0.84); border: 2px solid rgba(248, 250, 252, 0.28);
+  color: rgb(248 250 252); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+.fr-scene-mon-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; }
+.fr-scene-mon-hp { height: 8px; margin-top: 6px; border-radius: 4px; background: rgba(255, 255, 255, 0.16); overflow: hidden; }
+.fr-scene-mon-hp-fill { display: block; height: 100%; width: 74%; border-radius: 4px; background: linear-gradient(90deg, rgb(34 197 94), rgb(134 239 172)); }
+.fr-scene-mon-enemy {
+  position: absolute; right: 20%; top: 24%;
+  width: clamp(120px, 21vh, 196px); height: clamp(120px, 21vh, 196px);
+  object-fit: contain; filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.45));
+}
+.fr-blade.is-active .fr-scene-mon-enemy { animation: frMonBounce 1.1s ease-in-out infinite; }
+.fr-scene-mon-trainer {
+  position: absolute; left: 16%; bottom: 25%;
+  width: clamp(114px, 20vh, 184px); height: clamp(114px, 20vh, 184px);
+  object-fit: contain; filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.5));
+}
+
+/* 3. 기억을 걷는 스토리 — 황혼 벽돌 거리 컷신 */
+.fr-scene-story-glow {
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 72% 28%, rgba(251, 146, 60, 0.34), transparent 56%);
+}
+.fr-scene-story-pair {
+  position: absolute; left: 50%; top: 53%; transform: translateX(-50%);
+  display: flex; align-items: flex-end; gap: clamp(28px, 4vw, 44px);
+}
+.fr-scene-story-char {
+  width: clamp(50px, 8.2vh, 76px); height: clamp(66px, 11vh, 100px);
+  object-fit: contain; filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.55));
+}
+.fr-scene-story-emote {
+  position: absolute; left: 50%; top: 43%; transform: translateX(-50%);
+  padding: 4px 12px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92); color: rgb(30 27 75);
+  font-size: 13px; font-weight: 800; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+.fr-blade.is-active .fr-scene-story-emote { animation: frSceneBob 1.8s ease-in-out infinite; }
+.fr-scene-petal {
+  position: absolute; width: 8px; height: 6px; border-radius: 60% 0 60% 0;
+  background: rgb(251 207 232); opacity: 0;
+}
+.fr-blade.is-active .fr-scene-petal { animation: frPetalFall 4.2s linear infinite; }
+.fr-scene-p1 { left: 26%; top: 10%; animation-delay: 0s; }
+.fr-scene-p2 { left: 48%; top: 6%; animation-delay: 1.1s; }
+.fr-scene-p3 { left: 68%; top: 14%; animation-delay: 2.3s; }
+.fr-scene-p4 { left: 36%; top: 20%; animation-delay: 3.1s; }
+
+/* 4. 고난이도 액션 RPG — 화산 보스전 + 화톳불 */
+.fr-scene-souls-glow {
+  position: absolute; left: 10%; top: 44%; width: 220px; height: 220px;
+  background: radial-gradient(circle, rgba(251, 146, 60, 0.48) 0%, transparent 68%);
+}
+.fr-blade.is-active .fr-scene-souls-glow { animation: frFireFlicker 0.7s ease-in-out infinite alternate; }
+.fr-scene-boss-bar {
+  position: absolute; left: 50%; top: 21%; transform: translateX(-50%);
+  width: clamp(220px, 34%, 320px); text-align: center;
+}
+.fr-scene-boss-name { font-size: 12px; font-weight: 700; color: rgba(254, 215, 170, 0.94); letter-spacing: 0.08em; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9); }
+.fr-scene-boss-hp { height: 7px; margin-top: 5px; background: rgba(0, 0, 0, 0.65); border: 1px solid rgba(255, 255, 255, 0.22); }
+.fr-scene-boss-hp-fill { display: block; height: 100%; width: 62%; background: linear-gradient(90deg, rgb(153 27 27), rgb(239 68 68)); }
+.fr-scene-souls-camp {
+  position: absolute; left: 17%; top: 53%;
+  width: clamp(54px, 8.6vh, 84px); height: clamp(54px, 8.6vh, 84px);
+}
+.fr-blade.is-active .fr-scene-souls-camp .fr-scene-f1 { animation: frSwapA 0.45s steps(1) infinite; }
+.fr-blade.is-active .fr-scene-souls-camp .fr-scene-f2 { animation: frSwapB 0.45s steps(1) infinite; }
+.fr-scene-souls-knight {
+  position: absolute; left: 31%; top: 44%; transform: scaleX(-1);
+  width: clamp(86px, 14vh, 134px); height: clamp(86px, 14vh, 134px);
+  filter: drop-shadow(0 8px 6px rgba(0, 0, 0, 0.65));
+}
+.fr-blade.is-active .fr-scene-souls-knight .fr-scene-f1 { animation: frSwapA 1.1s steps(1) infinite; }
+.fr-blade.is-active .fr-scene-souls-knight .fr-scene-f2 { animation: frSwapB 1.1s steps(1) infinite; }
+.fr-scene-souls-boss {
+  position: absolute; right: 16%; top: 26%; transform: scaleX(-1);
+  width: clamp(168px, 28vh, 270px); height: clamp(168px, 28vh, 270px);
+  filter: drop-shadow(0 14px 12px rgba(0, 0, 0, 0.65));
+}
+.fr-blade.is-active .fr-scene-souls-boss .fr-scene-f1 { animation: frSwapA 1.3s steps(1) infinite; }
+.fr-blade.is-active .fr-scene-souls-boss .fr-scene-f2 { animation: frSwapB 1.3s steps(1) infinite; }
+
+/* 5. 심야 추격 호러 — 암전 학교 복도 + 손전등 광원 */
+.fr-scene-horror-cone {
+  position: absolute; left: 25%; top: 44%;
+  width: clamp(280px, 46vw, 480px); height: clamp(200px, 34vh, 320px);
+  background: conic-gradient(from 72deg at 10% 52%, transparent 0deg, rgba(254, 249, 195, 0.30) 12deg, rgba(254, 240, 138, 0.09) 28deg, transparent 42deg);
+  transform-origin: 10% 52%;
+}
+.fr-blade.is-active .fr-scene-horror-cone { animation: frConeSweep 3.2s ease-in-out infinite alternate; }
+.fr-scene-horror-hero {
+  position: absolute; left: 26%; top: 57%;
+  width: clamp(46px, 7.6vh, 72px); height: clamp(62px, 10vh, 96px);
+  object-fit: contain; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.85));
+}
+.fr-scene-horror-ghost {
+  position: absolute; right: 20%; top: 38%;
+  width: clamp(106px, 18vh, 172px); height: clamp(106px, 18vh, 172px);
+  filter: drop-shadow(0 0 16px rgba(148, 163, 184, 0.42));
+}
+.fr-scene-horror-ghost img { transform: scaleX(-1); }
+.fr-blade.is-active .fr-scene-horror-ghost { animation: frGhostDrift 2.6s ease-in-out infinite; }
+.fr-blade.is-active .fr-scene-horror-ghost .fr-scene-f1 { animation: frSwapA 1.4s steps(1) infinite; }
+.fr-blade.is-active .fr-scene-horror-ghost .fr-scene-f2 { animation: frSwapB 1.4s steps(1) infinite; }
+
+@keyframes frLivePulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@keyframes frSwapA { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }
+@keyframes frSwapB { 0%, 55% { opacity: 0; } 56%, 100% { opacity: 1; } }
+@keyframes frSceneBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes frMonBounce { 0%, 100% { transform: translateY(0) scaleY(1); } 50% { transform: translateY(-9px) scaleY(1.03); } }
+@keyframes frDmgFloat {
+  0%, 45% { opacity: 0; transform: translateY(8px); }
+  55% { opacity: 1; transform: translateY(-2px); }
+  90% { opacity: 1; transform: translateY(-16px); }
+  100% { opacity: 0; transform: translateY(-20px); }
+}
+@keyframes frPetalFall {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+  15% { opacity: 0.9; }
+  85% { opacity: 0.8; }
+  100% { opacity: 0; transform: translate(56px, 320px) rotate(160deg); }
+}
+@keyframes frFireFlicker { from { opacity: 0.72; transform: scale(0.95); } to { opacity: 1; transform: scale(1.06); } }
+@keyframes frConeSweep { from { transform: rotate(-10deg); } to { transform: rotate(12deg); } }
+@keyframes frGhostDrift { 0%, 100% { transform: translate(0, 0); opacity: 0.76; } 50% { transform: translate(-20px, -10px); opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .fr-blade-live-dot,
+  .fr-blade.is-active .fr-scene-f1,
+  .fr-blade.is-active .fr-scene-f2,
+  .fr-blade.is-active .fr-scene-rpg-char,
+  .fr-blade.is-active .fr-scene-dmg,
+  .fr-blade.is-active .fr-scene-mon-enemy,
+  .fr-blade.is-active .fr-scene-story-emote,
+  .fr-blade.is-active .fr-scene-petal,
+  .fr-blade.is-active .fr-scene-souls-glow,
+  .fr-blade.is-active .fr-scene-horror-cone,
+  .fr-blade.is-active .fr-scene-horror-ghost { animation: none; }
+}
 .fr-blade-vignette {
   position: absolute;
   inset: 0;
+  z-index: 6;
   pointer-events: none;
   background: linear-gradient(180deg, rgba(7, 8, 12, 0.46) 0%, transparent 28%, rgba(7, 8, 12, 0.24) 52%, rgba(7, 8, 12, 0.78) 74%, rgba(7, 8, 12, 0.96) 100%);
 }
 .fr-blade-line {
   position: absolute;
   left: 0; right: 0; bottom: 0;
+  z-index: 9;
   height: 2px;
   background: var(--fr-blade-tone, #93c5fd);
   opacity: 0;
@@ -170,6 +377,7 @@
 .fr-blade-spine {
   position: absolute;
   left: 0; right: 0; bottom: 32px;
+  z-index: 9;
   display: flex;
   justify-content: center;
   transition: opacity 0.22s ease, transform 0.25s ease;
@@ -193,6 +401,7 @@
 .fr-blade-copy {
   position: absolute;
   left: 76px; right: calc(66px + 3.5vh); bottom: 38px;
+  z-index: 9;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -456,6 +665,8 @@ details.fr-builtin > .fr-builtin-row { margin-top: var(--space-2); }
   .fr-blade-inner { left: 0; right: 0; transform: none; }
   .fr-blade-spine { bottom: 14px; }
   .fr-blade-spine span { writing-mode: horizontal-tb; letter-spacing: 0.04em; }
+  .fr-blade-live-tag,
+  .fr-blade:first-child .fr-blade-live-tag { top: 14px; left: 20px; }
   .fr-blade-copy,
   .fr-blade:first-child .fr-blade-copy,
   .fr-blade:last-child .fr-blade-copy { left: 20px; right: 20px; bottom: 20px; flex-direction: column; align-items: flex-start; }
