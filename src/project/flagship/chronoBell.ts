@@ -580,7 +580,7 @@ function applySpeakerFaces(project: Project, faces: Readonly<Record<string, stri
     list.splice(i, 0, { kind: "changeFace", resourceId: want, position: "left", flipHorizontally: false } as Command);
     return i + 1;
   };
-  const applyList = (list: Command[], ownerFace = ""): void => {
+  const applyList = (list: Command[], ownerFace = "", eventId = ""): void => {
     for (let i = 0; i < list.length; i += 1) {
       const cmd = list[i]!;
       // 상점 배치 도구가 옛 칩 기준으로 박아 둔 잔존 얼굴(generated-faceset-missing-*)은 현재 주인의 흉상으로 교정한다.
@@ -598,7 +598,10 @@ function applySpeakerFaces(project: Project, faces: Readonly<Record<string, stri
       }
       if (cmd.kind !== "text") continue;
       tagLineContext(cmd);
-      i = ensureFaceBefore(list, i, faceOf(cmd));
+      const speaker = (cmd as { speaker?: string }).speaker?.trim();
+      // ev_fs_rino 는 이름을 밝히기 전 두 줄을 "심문회 기사"로 말하고 셋째 줄부터 "리노"로 말한다 — 같은 대화에서 얼굴이 바뀌지 않게 리노 얼굴로 통일.
+      const textFace = speaker === "심문회 기사" && ownerFace && eventId === "ev_fs_rino" ? ownerFace : faceOf(cmd);
+      i = ensureFaceBefore(list, i, textFace);
     }
   };
   const walkLists = (root: Command[], ownerFace = ""): void => {
@@ -617,8 +620,10 @@ function applySpeakerFaces(project: Project, faces: Readonly<Record<string, stri
   };
   for (const map of Object.values(project.maps)) {
     for (const event of map.events) {
-      const ownerFace = event.name ? faces[event.name.trim()] ?? "" : "";
-      for (const list of eventCommandLists(event)) applyList(list, ownerFace);
+      const ownerFace = event.id === "ev_fs_rino"
+        ? (faces["리노"] ?? "")
+        : (event.name ? faces[event.name.trim()] ?? "" : "");
+      for (const list of eventCommandLists(event)) applyList(list, ownerFace, event.id);
     }
   }
   for (const ce of project.commonEvents ?? []) {
@@ -2599,6 +2604,8 @@ function buildChronoBellFlagshipDemo(): FlagshipDemoBuildResult {
     "광장의 할머니": "shared-people1-red-woman-expressions-bust-base",
     "꼬마 토비": "easyrpg-faceset-people1-00",
     "빵집 아주머니": "easyrpg-faceset-people1-03",
+    "빵집 아저씨 토마": "easyrpg-faceset-people1-04",
+    토마: "easyrpg-faceset-people1-04",
     "늙은 별지기 오스본": "easyrpg-faceset-people1-06",
     오스본: "easyrpg-faceset-people1-06",
     "나루지기 하르마": "easyrpg-faceset-people1-07",
