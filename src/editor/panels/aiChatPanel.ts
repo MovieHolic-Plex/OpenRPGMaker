@@ -3864,8 +3864,9 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       if (progress && thread.canvasProgress === progress) {
         thread.canvasProgress = null;
       }
-      // 뒤 턴이 이미 이 스레드를 맡았으면 그 턴의 전면 표시를 지우지 않는다.
-      if (thread.composerOwner === turnOwner) {
+      // runPiTurn 이 이 턴의 잠금을 이미 풀었으면 소유 번호는 0 이다. 그 경우에도 전면 표시를 걷는다.
+      // 더 새 번호가 있으면 그 턴의 표시는 둔다.
+      if (thread.composerOwner === turnOwner || thread.composerOwner === 0) {
         if (teamBusOwner === thread) teamBusOwner = null;
         thread.foregroundRunKey = undefined;
         thread.foregroundRunRegion = undefined;
@@ -5719,7 +5720,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
           if (!current() || bootAbort.signal.aborted || thread.composerOwner !== bootOwner) return;
           await runPiTurn(command, shown, plan, { thread, slotClaimed: true, questionPromoted, initialToolNames, intentNote, timing, runMapId: editorState.get().currentMapId ?? null, ...(shown !== text ? { sentText: text } : {}), ...(runOptions?.images?.length ? { images: runOptions.images } : {}) });
         } catch (error) {
-          if (current() && !bootAbort.signal.aborted && thread.composerOwner === bootOwner) {
+          // runPiTurn 이 먼저 잠금을 풀면 소유 번호는 0 이다. 취소·교체된 부팅만 빼면 실패 안내를 남긴다.
+          if (current() && !bootAbort.signal.aborted && (thread.composerOwner === bootOwner || thread.composerOwner === 0)) {
             preserve();
             thread.logHost.appendBubble("system", `첫 요청을 실행하지 못했습니다: ${error instanceof Error ? error.message : String(error)}`);
           }
