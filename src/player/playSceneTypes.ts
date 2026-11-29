@@ -391,8 +391,8 @@ export interface PlaySceneContext extends Phaser.Scene {
     tile: number;
   }): void;
   transferTo(request: TransferRequest): Promise<void>;
-  flashScreen(step: { red: number; green: number; blue: number; durationMs: number }): Promise<void>;
-  shakeScreen(step: { intensity: number; durationMs: number }): Promise<void>;
+  flashScreen(step: { red: number; green: number; blue: number; durationMs: number; wait?: boolean }): Promise<void>;
+  shakeScreen(step: { intensity: number; durationMs: number; direction?: import("@/project/eventCommands/cinematicStaging").ShakeDirection; wait?: boolean }): Promise<void>;
   panScreen(step: {
     direction: "down" | "left" | "right" | "up";
     distanceTiles: number;

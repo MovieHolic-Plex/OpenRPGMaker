@@ -17,7 +17,7 @@ import { resolvePlayerBody } from "@/project/playerFootprint";
 import type { StepResult } from "@/player/interpreter";
 import { applyMapOverrides, fireAutoTriggers } from "@/player/playSceneMapRuntime";
 import { dialogueHost } from "@/player/playSceneDom";
-import { flashPeakMs, holdScreenFlash, screenCoverRemainingMs } from "@/player/playSceneScreenEffects";
+import { flashPeakMs, holdScreenFlash, screenCoverRemainingMs, shakePictureLayers } from "@/player/playSceneScreenEffects";
 import { restoreTintAfterFlash } from "@/player/screen/flashTint";
 import { parseTransitionKind, usesOverlayTransition } from "@/player/transitions/transitionModel";
 import { removeOwnedTransitionOverlay, runTransitionPhase } from "@/player/transitions/transitionOverlay";
@@ -303,7 +303,8 @@ export function flashCamera(scene: PlaySceneContext, step: FlashScreenStep): Pro
   return new Promise((resolve) => {
     let settled = false;
     const activeSession = scene.session;
-    const holdMs = Math.max(800, step.durationMs);
+    // 비대기(컷신 동시 연출) 플래시는 요청한 짧은 시간(예: 240~300ms) 그대로 번쩍이고 걷혀야 충격이 날카롭다.
+    const holdMs = step.wait === false ? Math.max(120, step.durationMs) : Math.max(800, step.durationMs);
     holdScreenFlash(scene, { r: step.red, g: step.green, b: step.blue, a: 0.85 }, holdMs);
     const cam = scene.cameras?.main;
     if (cam && typeof cam.flash === "function") {
@@ -366,9 +367,12 @@ export function shakeCamera(scene: PlaySceneContext, step: ShakeScreenStep): Pro
   return new Promise((resolve) => {
     let settled = false;
     let unregisterWaiter: (() => void) | undefined;
+    const direction = step.direction ?? "both";
+    const stopPictureShake = shakePictureLayers(scene, step.intensity, step.durationMs, direction);
     const finish = (): void => {
       if (settled) return;
       settled = true;
+      stopPictureShake();
       unregisterWaiter?.();
       scene.cameras?.main?.off?.("camerashakecomplete", finish);
       scene.events?.off("shutdown", finish);
@@ -385,7 +389,6 @@ export function shakeCamera(scene: PlaySceneContext, step: ShakeScreenStep): Pro
     const zoom = Math.max(1e-3, scene.cameras.main.zoom || 1);
     const ratio = shakeIntensityRatio(step.intensity) / (zoom * zoom);
     // 방향은 Phaser 의 축별 세기(Vector2)로 낸다. 한 축을 0 으로 두면 그 축은 흔들리지 않는다.
-    const direction = step.direction ?? "both";
     const intensity = direction === "both"
       ? ratio
       : new (getLoadedPhaser().Math.Vector2)(direction === "horizontal" ? ratio : 0, direction === "vertical" ? ratio : 0);

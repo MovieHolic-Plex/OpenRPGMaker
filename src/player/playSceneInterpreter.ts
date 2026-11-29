@@ -541,6 +541,7 @@ async function consumeBlockingStep(
   if (stopsReading(step.kind)) dialogue.stopReading?.(stepStopReason(step.kind));
   switch (step.kind) {
     case "text": {
+      scene.syncRuntimeState();
       const project = store.getCurrent();
       const textContext = { session: scene.session, project };
       const event = step.speaker === undefined && currentEventId
@@ -630,6 +631,8 @@ async function consumeBlockingStep(
       return resumeWithValue(scene, interpreter, picks);
     }
     case "wait":
+      // 앞선 비대기 Move Picture 등의 세션 상태를 wait 시작 전에 DOM 으로 반영해 트윈이 즉시 돌게 한다.
+      scene.syncRuntimeState();
       if (step.allowParallelEvents) conditionWaitScenes.add(scene);
       try { await waitWithCutsceneSkip(step.ms, skipController, foregroundOwner(scene)?.signal); }
       finally { if (step.allowParallelEvents) conditionWaitScenes.delete(scene); }
@@ -858,15 +861,27 @@ async function consumeBlockingStep(
       scene.syncRuntimeState();
       return resumeInterpreter(interpreter);
     case "flashScreen": {
-      await Promise.race([scene.flashScreen(step), skipController.waitForSkip()]);
-      const skipped = skipController.takeResult();
-      if (skipped) return skipped;
+      scene.syncRuntimeState();
+      const done = scene.flashScreen(step);
+      if (step.wait !== false) {
+        await Promise.race([done, skipController.waitForSkip()]);
+        const skipped = skipController.takeResult();
+        if (skipped) return skipped;
+      } else {
+        void done.catch(() => undefined);
+      }
       return resumeAfterSurface(scene, interpreter);
     }
     case "shakeScreen": {
-      await Promise.race([scene.shakeScreen(step), skipController.waitForSkip()]);
-      const skipped = skipController.takeResult();
-      if (skipped) return skipped;
+      scene.syncRuntimeState();
+      const done = scene.shakeScreen(step);
+      if (step.wait !== false) {
+        await Promise.race([done, skipController.waitForSkip()]);
+        const skipped = skipController.takeResult();
+        if (skipped) return skipped;
+      } else {
+        void done.catch(() => undefined);
+      }
       return resumeAfterSurface(scene, interpreter);
     }
     case "particleEffect": {

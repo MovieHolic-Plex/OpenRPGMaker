@@ -44,10 +44,17 @@ export interface VehicleConfig {
    * 생략 = 기존 탑뷰 그대로(저장 JSON 에도 필드가 없다).
    */
   flightView?: FlightView;
+  /**
+   * 비행선 기본 순항 고도(비행선 mode7 전용, 선택). "high" 이면 이륙 시 구름 바다 위 고공으로 상승.
+   * 생략 = "low"(마을 상공 저공). 비행 중 E/PageUp(상승)·Q/PageDown(하강)으로 실시간 전환 가능.
+   */
+  flightAltitude?: FlightAltitude;
 }
 
 export const FLIGHT_VIEWS = ["mode7"] as const;
 export type FlightView = (typeof FLIGHT_VIEWS)[number];
+export const FLIGHT_ALTITUDES = ["low", "high"] as const;
+export type FlightAltitude = (typeof FLIGHT_ALTITUDES)[number];
 
 export interface VehicleLocation {
   mapId: MapId;
@@ -89,10 +96,12 @@ export function normalizeVehicleConfigs(value: unknown): VehicleConfig[] | undef
       && typeof record.x === "number" && Number.isFinite(record.x)
       && typeof record.y === "number" && Number.isFinite(record.y);
     const flightView = record.id === "airship" && record.flightView === "mode7" ? ("mode7" as const) : undefined;
+    const flightAltitude = record.id === "airship" && record.flightAltitude === "high" ? ("high" as const) : undefined;
     byId.set(record.id, {
       id: record.id,
       characterIndex,
       ...(flightView ? { flightView } : {}),
+      ...(flightAltitude ? { flightAltitude } : {}),
       ...(placed ? { mapId: record.mapId as string, x: Math.trunc(record.x as number), y: Math.trunc(record.y as number) } : {}),
     });
   }
@@ -142,18 +151,28 @@ export function vehicleLocation(project: Pick<Project, "system">, session: Vehic
   return undefined;
 }
 
-/** 이 맵 (x,y) 에 세워 둔(타지 않은) 탈것. */
-export function parkedVehicleAt(project: Pick<Project, "system">, session: VehicleSession, mapId: MapId, x: number, y: number): VehicleId | undefined {
-  return VEHICLE_IDS.find((id) => {
+/** 이 맵 (x,y) 에 세워 둔(타지 않은) 모든 탈것(VEHICLE_IDS 순서). */
+export function parkedVehiclesAt(project: Pick<Project, "system">, session: VehicleSession, mapId: MapId, x: number, y: number): VehicleId[] {
+  return VEHICLE_IDS.filter((id) => {
     if (boardedVehicleId(session) === id) return false;
     const location = vehicleLocation(project, session, id);
     return location?.mapId === mapId && location.x === x && location.y === y;
   });
 }
 
+/** 이 맵 (x,y) 에 세워 둔(타지 않은) 탈것. */
+export function parkedVehicleAt(project: Pick<Project, "system">, session: VehicleSession, mapId: MapId, x: number, y: number): VehicleId | undefined {
+  return parkedVehiclesAt(project, session, mapId, x, y)[0];
+}
+
 export function setParkedVehicleLocation(session: Pick<VehicleSession, "vehicle">, id: VehicleId, location: VehicleLocation): void {
   session.vehicle ??= {};
   session.vehicle.positions = { ...(session.vehicle.positions ?? {}), [id]: { ...location } };
+}
+
+function liveTerrainRecordAt(project: Project, map: GameMap, x: number, y: number) {
+  const tile = map.lowerTiles[y * map.width + x];
+  return terrainRecordAt(project, { mapId: map.id, x, y }, typeof tile === "number" ? tile : undefined);
 }
 
 /**
@@ -166,7 +185,7 @@ export function setParkedVehicleLocation(session: Pick<VehicleSession, "vehicle"
 export function vehicleCanEnter(project: Project, map: GameMap, id: VehicleId, x: number, y: number): boolean {
   if (!inBounds(map, x, y)) return false;
   if (id === "airship") return true;
-  const record = terrainRecordAt(project, { mapId: map.id, x, y })?.record;
+  const record = liveTerrainRecordAt(project, map, x, y)?.record;
   const passage = record?.vehiclePassage;
   switch (id) {
     case "boat": return passage ? passage.boat === true : isWaterTagged(project, map, x, y);
@@ -215,7 +234,7 @@ export function isRailTile(project: Pick<Project, "tilesets">, map: GameMap, x: 
  */
 export function airshipCanLand(project: Project, map: GameMap, x: number, y: number): boolean {
   if (!inBounds(map, x, y) || !isPassable(project, map, x, y)) return false;
-  const terrain = terrainRecordAt(project, { mapId: map.id, x, y });
+  const terrain = liveTerrainRecordAt(project, map, x, y);
   return terrain ? terrain.record.vehiclePassage.airshipLand === true : true;
 }
 
