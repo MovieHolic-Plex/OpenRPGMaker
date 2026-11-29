@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.449.1 — 2026-11-29
+
+### 주요 변경
+
+- **editor** — accept Korean replace phrasing in the event line (#5453) (`707150e`)
+
+### 수정
+
+- **editor** — accept Korean replace phrasing in the event line (#5453) (`707150e`)
+
 ## 0.449.0 — 2026-11-29
 
 ### 주요 변경
