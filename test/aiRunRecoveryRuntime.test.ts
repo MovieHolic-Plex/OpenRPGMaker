@@ -89,8 +89,8 @@ it("keeps event editor tool checkpoints compact on a fresh project with all bund
   store.replace(project);
   const identity = vi.spyOn(recovery, "checkpointContentIdentity");
   // #5106 부터 이벤트 범위 턴의 첫 차례는 모델 없이 event_command_assist 를 바로 부르고, 그 도구가 같은 chat 으로
-  // 명령 JSON 을 받는다 — 첫 응답은 그 명령 배열이다(없으면 «JSON 배열을 찾지 못했습니다»로 턴이 error 로 끝났다, #5185).
-  const assist: llm.ChatResult = { message: { role: "assistant", content: '[{"kind":"text","body":"hello"}]' }, finishReason: "stop" };
+  // 명령 JSON 을 받는다. 생성기는 {intent, remove, commands} 를 돌려준다.
+  const assist: llm.ChatResult = { message: { role: "assistant", content: JSON.stringify({ intent: "append", remove: [], commands: [{ kind: "text", body: "hello" }] }) }, finishReason: "stop" };
   // 범위 턴은 assist 한 번으로 끝난다(PR #5332 related-tests 실측: 관찰 도구 ["event_command_assist"]). 그 뒤 체크포인트를 읽는다.
   const responses = [assist, final];
   const captured: RunCheckpoint[] = [];
