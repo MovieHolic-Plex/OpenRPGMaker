@@ -214,7 +214,6 @@ export function renderComboTechTab(host: HTMLElement, rerender: () => void): voi
           if (next) draft.system.battleStaging = next;
           else delete draft.system.battleStaging;
         }, { scope: "system", label: "연계기 연출 편집" });
-        rerender();
       }),
       selectField("연계기 효과", "db-battle-staging-fx", staging.comboFx, BATTLE_COMBO_FXS.map((id) => ({ id, name: BATTLE_COMBO_FX_LABELS[id] })), (value) => {
         recordProjectSnapshot("연계기 연출 편집");
@@ -223,7 +222,6 @@ export function renderComboTechTab(host: HTMLElement, rerender: () => void): voi
           if (next) draft.system.battleStaging = next;
           else delete draft.system.battleStaging;
         }, { scope: "system", label: "연계기 연출 편집" });
-        rerender();
       }),
       toggleSwitch("연계기 해금 알림", "db-battle-fanfare-combo", fanfare.comboUnlocked, (checked) => {
         recordProjectSnapshot("연계기 연출 편집");
@@ -232,7 +230,6 @@ export function renderComboTechTab(host: HTMLElement, rerender: () => void): voi
           if (next) draft.system.battleFanfare = next;
           else delete draft.system.battleFanfare;
         }, { scope: "system", label: "연계기 연출 편집" });
-        rerender();
       }),
     ],
   });

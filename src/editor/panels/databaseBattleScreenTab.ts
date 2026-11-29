@@ -12,7 +12,7 @@ import { createBattleScreenPreview, type BattleScreenPreview } from "@/editor/pa
 import type { BattlePreviewScene } from "@/editor/panels/battleScreenPreviewDemo";
 import { battleLookFields, openLookBattleTest } from "@/editor/panels/databaseBattleLook";
 import { battleStudioHeading } from "@/editor/panels/databaseBattleStudio";
-import { field, selectField } from "@/editor/panels/databaseControls";
+import { field, selectField, toggleSwitch } from "@/editor/panels/databaseControls";
 import { sectionCard } from "@/editor/panels/databaseWorkspace";
 import { BATTLE_FANFARE_STYLES, BATTLE_FANFARE_STYLE_LABELS, isBattleFanfareStyle, normalizeBattleFanfare, resolveBattleFanfare, type BattleFanfareSettings } from "@/project/battleFanfare";
 import { BATTLE_HIT_FEEL_DESCRIPTIONS, BATTLE_HIT_FEEL_IDS, BATTLE_HIT_FEEL_LABELS, DEFAULT_BATTLE_HIT_FEEL, resolveBattleHitFeel } from "@/project/battleHitFeel";
@@ -141,6 +141,7 @@ function battleFeelCard(project: Project): HTMLElement {
           }),
         ],
       }),
+      toggleSwitch("승리 소리", "db-battle-fanfare-sound", fanfare.sound, (checked) => saveFanfareSetting({ sound: checked })),
     ],
   });
 }
