@@ -1228,14 +1228,14 @@ function questsDetail(project: Project, session: PlaySession): StatusMenuDetail 
         testId: `status-menu-quest-state-${quest.key}`,
         attributes: { "data-quest-row": "state" },
       },
-      ...quest.steps.map((step) => ({
+      ...(quest.state === "not-started" ? [] : quest.steps.map((step) => ({
         // step.label 이 이미 「N. 단계이름」이다 — 앞에 번호를 또 붙이고 상태를 라벨에 섞으면
         // 「1. 진행 / 1. 대화 / 대기 중」 세 줄이 되어 단계를 읽을 수 없다. 한 행 = 번호+이름+상태.
         label: step.label,
         value: step.done ? "완료" : "대기 중",
         testId: `status-menu-quest-step-${quest.key}-${step.index}`,
         attributes: { "data-quest-row": "step" },
-      })),
+      }))),
     ]),
     emptyLabel: "등록된 임무가 없습니다",
     hint: "↑↓로 임무 목록을 읽습니다. ← 메뉴로 돌아갑니다.",

@@ -133,6 +133,7 @@ import { CAMPUS_TOOLS } from "./campusTools";
 import { MODERN_CITY_TOOLS } from "./modernCityTools";
 import { DESERT_EAST_TOOLS } from "./desertEastTools";
 import { WIZARDING_SPACE_TOOLS } from "./wizardingSpaceTools";
+import { WIZARDING_WORLD_TOOLS } from "./wizardingWorldTools";
 import { PIRATE_ISLES_TOOLS } from "./pirateIslesTools";
 import { SENGOKU_EDO_TOOLS } from "./sengokuEdoTools";
 import { MURIM_WUXIA_TOOLS } from "./murimWuxiaTools";
@@ -325,8 +326,9 @@ export const TOOL_REGISTRY: readonly ToolDefinition[] = withoutClosedLifeTools(t
   ...withDomain(MODERN_CITY_TOOLS, "tile"),
   // 사막·동양풍(desert_east) 야외·실내 구성과 건물 문 ↔ 실내 이음. desert_east 맵에서만 동작한다.
   ...withDomain(DESERT_EAST_TOOLS, "tile"),
-  // 마법 학교(해리포터풍, wizarding_world) 공간 빌더 — 13공간 레시피로 방·야외 한 장을 한 번에 짓는다(통행 한 덩이 보장).
+  // 마법 학교(해리포터풍, wizarding_world) 공간 빌더 + Carbon v2 야외 구성기(호그와트 성채·호그스미드·퀴디치·검은호수·금지된숲·온실)·건물 문 ↔ 실내 이음.
   ...withDomain(WIZARDING_SPACE_TOOLS, "tile"),
+  ...withDomain(WIZARDING_WORLD_TOOLS, "tile"),
   // 열대 군도·해적 항구(pirate_isles) 맵 구성기 — 항구·섬 마을·요새·난파선 섬·배/술집/오두막/동굴 안을 씨앗으로 한 장째 짠다. oprn-pirate 맵에서만 동작한다.
   ...withDomain(PIRATE_ISLES_TOOLS, "tile"),
   // 전국·에도 일본(sengoku_edo) 야외 구성(성하마을·여관 거리·무가 저택·성·신사/절·농촌)과 건물 문 ↔ 실내 이음. sengoku_edo 맵에서만 동작한다.

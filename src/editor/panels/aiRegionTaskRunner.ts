@@ -1,3 +1,4 @@
+import { claimComposer, type ComposerClaim } from "./aiComposerLock";
 import { followConversationLog } from "./aiConversationScroll";
 // editor/panels/aiRegionTaskRunner.ts
 // 선택 영역 작업(region task) 실행부. 맵에서 사각형을 고른 뒤 지시하면 채팅 턴이 아니라 이
@@ -112,8 +113,8 @@ export function createAiRegionTaskRunner(deps: AiRegionTaskRunnerDeps): AiRegion
       && deps.activeSelectionRegionController === abortController
       && deps.activeSelectionRegionKey === selectionKey
       && (allowAborted || !abortController.signal.aborted);
-    deps.surface.turnBusy = true;
-    deps.surface.sendButton.disabled = true;
+    const composerClaim: ComposerClaim = claimComposer(deps.surface);
+    try {
     deps.surface.collapseAfterAiWork = deps.surface.collapsed;
     deps.surface.expandForAiWork();
     deps.surface.closeToolActivity();
@@ -283,6 +284,8 @@ export function createAiRegionTaskRunner(deps: AiRegionTaskRunnerDeps): AiRegion
             entries: regionEntries,
           });
         }
+        // 다른 턴이 표면을 잡지 않았으면 이 작업이 켜 둔 잠금을 푼다. 잡은 턴의 잠금은 그대로 둔다.
+        composerClaim.release();
         return;
       }
       const cancelled = abortController.signal.aborted;
@@ -292,7 +295,7 @@ export function createAiRegionTaskRunner(deps: AiRegionTaskRunnerDeps): AiRegion
       if (cancelled) deps.surface.setStatus("대기");
       const regionFailed = !cancelled && sourceTextOf(deps.status) === "오류";
       deps.surface.endTurnProgress();
-      deps.surface.turnBusy = false;
+      composerClaim.release();
       deps.surface.refreshAbortButton();
       if (deps.surface.collapsed && !cancelled) deps.surface.panel.classList.add(regionFailed ? "is-turn-error" : "is-turn-attention");
       deps.surface.persistConversation({
@@ -306,6 +309,9 @@ export function createAiRegionTaskRunner(deps: AiRegionTaskRunnerDeps): AiRegion
         if (regionFailed) deps.surface.collapseAfterAiWork = false;
         else deps.surface.scheduleCollapseAfterAiWork();
       }
+    }
+    } finally {
+      composerClaim.release();
     }
   };
 

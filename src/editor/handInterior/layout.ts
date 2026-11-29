@@ -185,6 +185,16 @@ const DOOR_OF: Record<string, { h?: string; v?: string }> = {
   "civic-records": { h: "of-glass-door", v: "door-side-western" },
   "lib-study": { h: "sc-classroom-door", v: "door-side-sliding" }, "lib-media": { h: "of-glass-door", v: "door-side-sliding" },
   "elem-class-1": { h: "mci-door-wood" }, "elem-class-2": { h: "mci-door-wood" }, "elem-music": { h: "mci-door-wood" }, "elem-nurse": { h: "mci-door-hospital" },
+  // wizarding_world(마법 학교 v2) 실내 — 가로 칸막이 통로에 고딕 아치 열린 통로문(wz-v2-in-door-gothic).
+  great_hall: { h: "wz-v2-in-door-gothic" }, common: { h: "wz-v2-in-door-gothic" }, dorm: { h: "wz-v2-in-door-gothic" },
+  potions_lab: { h: "wz-v2-in-door-gothic" }, apothecary_store: { h: "wz-v2-in-door-gothic" },
+  library_stacks: { h: "wz-v2-in-door-gothic" }, astronomy_study: { h: "wz-v2-in-door-gothic" },
+  conservatory: { h: "wz-v2-in-door-gothic" }, potting_shed: { h: "wz-v2-in-door-gothic" },
+  hospital_ward: { h: "wz-v2-in-door-gothic" }, healer_office: { h: "wz-v2-in-door-gothic" },
+  owl_roost: { h: "wz-v2-in-door-gothic" }, post_counter: { h: "wz-v2-in-door-gothic" },
+  sweet_shop: { h: "wz-v2-in-door-gothic" }, candy_backroom: { h: "wz-v2-in-door-gothic" },
+  wand_parlor: { h: "wz-v2-in-door-gothic" }, tome_room: { h: "wz-v2-in-door-gothic" },
+  butterbeer_pub: { h: "wz-v2-in-door-gothic" }, inn_parlor: { h: "wz-v2-in-door-gothic" },
 };
 
 
@@ -374,6 +384,44 @@ const STYLE_PALETTES: Readonly<Record<string, Readonly<Record<Exclude<InteriorSt
     D: {
       floors: { "mu-in-floor-stone": "mu-in-floor-wood", "mu-in-floor-carpet": "mu-in-floor-wood" },
       walls: { "mu-in-wall-sect": "mu-in-wall-inn" },
+    },
+  },
+  wizarding_world: {
+    B: {
+      floors: {
+        "wz-v3-in-floor-flagstone": "wz-v3-in-floor-oak-wide",
+        "wz-v3-in-floor-oak-wide": "wz-v3-in-floor-carpet-burgundy",
+        "wz-v3-in-floor-carpet-burgundy": "wz-v3-in-floor-oak-wide",
+        "wz-v2-in-floor-limestone": "wz-v3-in-floor-oak-wide",
+        "wz-v2-in-floor-oak": "wz-v3-in-floor-carpet-burgundy",
+        "wz-v2-in-floor-carpet-crimson": "wz-v3-in-floor-oak-wide",
+      },
+      walls: {
+        "wz-v2-in-wall-castle-arch": "wz-v2-in-wall-portrait",
+        "wz-v2-in-wall-portrait": "wz-v2-in-wall-castle-arch",
+      },
+    },
+    C: {
+      floors: {
+        "wz-v3-in-floor-flagstone": "wz-v3-in-floor-carpet-burgundy",
+        "wz-v3-in-floor-oak-wide": "wz-v3-in-floor-flagstone",
+        "wz-v2-in-floor-limestone": "wz-v3-in-floor-carpet-burgundy",
+        "wz-v2-in-floor-oak": "wz-v3-in-floor-flagstone",
+      },
+      walls: {
+        "wz-v2-in-wall-portrait": "wz-v2-in-wall-castle-arch",
+      },
+    },
+    D: {
+      floors: {
+        "wz-v3-in-floor-carpet-burgundy": "wz-v3-in-floor-walnut-herringbone",
+        "wz-v3-in-floor-oak-wide": "wz-v3-in-floor-walnut-herringbone",
+        "wz-v2-in-floor-carpet-crimson": "wz-v3-in-floor-flagstone",
+        "wz-v2-in-floor-oak": "wz-v3-in-floor-carpet-burgundy",
+      },
+      walls: {
+        "wz-v2-in-wall-castle-arch": "wz-v2-in-wall-portrait",
+      },
     },
   },
 };

@@ -230,7 +230,7 @@ export function runUndoWithFeedback(): boolean {
   return true;
 }
 
-function runRedoWithFeedback(): boolean {
+export function runRedoWithFeedback(): boolean {
   const label = pendingHistoryLabels().redo;
   if (!redoMapEdit()) {
     toast("다시 실행할 작업이 없습니다", "info");

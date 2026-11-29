@@ -6,6 +6,7 @@
 // 것은 `deps` 의 나머지다. 그래서 "한 턴이 패널의 무엇을 흔드는가"가 인터페이스로 다 드러난다.
 // 되돌리기 주의: 아래 이벤트 분기 순서와 정산(settleBlueprintForTurnEnd) 호출 지점은 실측
 // 결함의 회귀 지점이다(주석 참조) — 순서를 바꾸지 말 것.
+import { claimComposer, type ComposerClaim } from "./aiComposerLock";
 import { turnErrorNotice } from "@/ai/aiGateNotice";
 import { RunOperation } from "@/ai/runOperation";
 import type { ComposerMode } from "@/ai/composerMode";
@@ -170,7 +171,9 @@ export function createAiTurnRunner(deps: AiTurnRunnerDeps): AiTurnRunner {
       toast("진행 중인 응답이 끝난 뒤 다시 시도하세요", "info");
       return;
     }
-    deps.surface.turnBusy = true;
+    // 잠금은 이 청구의 것이다. 더 새 턴이 같은 표면을 잡으면 release 는 그 잠금을 지우지 않는다.
+    const composerClaim: ComposerClaim = claimComposer(deps.surface);
+    try {
     deps.beginWorkPlanTurn({
       autonomous: runOpts?.autonomous === true,
       carriedPlan: session.getWorkPlan(),
@@ -224,7 +227,6 @@ export function createAiTurnRunner(deps: AiTurnRunnerDeps): AiTurnRunner {
     deps.surface.beginTurnProgress();
     deps.surface.refreshAbortButton();
     deps.refreshContextMeter(); // 진행 중에는 압축 버튼이 잠긴다(busy) — 그 상태를 즉시 반영한다.
-    deps.surface.sendButton.disabled = true;
     const activeSpecAtTurnStart = session.getActiveSpec();
     // 지난 턴의 "이번 턴에 올린 칸" 기록을 끊는다 — 아래 두 곳의 `!ownsTurn(true)` 반환은 정산을
     // 지나지 않으므로(소유권을 잃은 턴) 그 기록이 이번 턴 정산까지 살아남아 손대지도 않은 칸을
@@ -561,17 +563,21 @@ export function createAiTurnRunner(deps: AiTurnRunnerDeps): AiTurnRunner {
         });
         // Backend authority can be replaced without another runner taking this slot.
         // Release only A's chrome/slot; never retire or publish through B's session.
-        if (!ownsRunnerSlot()) return;
+        if (!ownsRunnerSlot()) {
+          // 교체된 턴이 없으면(컨트롤러만 비었으면) 이 청구가 아직 주인이다 — 컴포저를 연다.
+          composerClaim.release();
+          return;
+        }
         retireOwnedPresentation();
-        if (!ownsRunnerSlot()) return;
+        if (!ownsRunnerSlot()) { composerClaim.release(); return; }
         deps.surface.endTurnProgress();
-        if (!ownsRunnerSlot()) return;
+        if (!ownsRunnerSlot()) { composerClaim.release(); return; }
         deps.settleWorkPlanTurn();
-        if (!ownsRunnerSlot()) return;
+        if (!ownsRunnerSlot()) { composerClaim.release(); return; }
         retireActiveTurn = undefined;
         deps.applyingProposal = false;
         deps.surface.activeAbortController = null;
-        deps.surface.turnBusy = false;
+        composerClaim.release();
         deps.surface.refreshAbortButton();
         deps.refreshContextMeter();
         deps.surface.drainPendingSends();
@@ -589,7 +595,7 @@ export function createAiTurnRunner(deps: AiTurnRunnerDeps): AiTurnRunner {
       retireActiveTurn = undefined;
       deps.applyingProposal = false;
       if (deps.surface.activeAbortController === abortController) deps.surface.activeAbortController = null;
-      deps.surface.turnBusy = false;
+      composerClaim.release();
       deps.surface.refreshAbortButton();
       // 턴이 끝나면 맥락/사용량이 움직였다 — 게이지는 여기서만 갱신하면 항상 최신이다.
       deps.refreshContextMeter();
@@ -907,6 +913,9 @@ export function createAiTurnRunner(deps: AiTurnRunnerDeps): AiTurnRunner {
         }
       }
       finishTurn();
+    }
+    } finally {
+      composerClaim.release();
     }
   };
 

@@ -58,6 +58,7 @@ export function showRuntimeOverlay(
   const overlay = document.createElement("div");
   overlay.className = "runtime-overlay";
   overlay.dataset.testid = testId;
+  if (testId === "cutscene-skip-hint") overlay.setAttribute("data-play-input-owner", "play-ui");
   overlay.textContent = text;
   host.append(overlay);
 }

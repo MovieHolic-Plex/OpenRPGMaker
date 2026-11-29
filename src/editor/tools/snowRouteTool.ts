@@ -14,6 +14,7 @@
 // seals = 띠 칸을 막으면 입구→출구가 실제로 끊기는가(통행 격자 BFS 로 확인).
 import { autotileVariantForMask } from "@/project/defaults/autotileEngine";
 import { canMove } from "@/project/collision";
+import { readTileset } from "@/project/lazyTilesetRead";
 import type { AutotileGroup, GameMap, Project, TilesetDef } from "@/project/types";
 import { mulberry32 } from "@/util/rng";
 import { layerTileAt } from "@/project/mapLayers";
@@ -246,7 +247,7 @@ function paintSnowMap(project: Project, plan: SnowPlan, gapWidth: number, iceAmo
   const { width: W, height: H, seed } = plan;
   call(project, "create_map", { id: plan.id, name: plan.name, width: W, height: H, tilesetId: BEODEUL_TILESET_ID });
   const map = project.maps[plan.id]!;
-  const tileset = project.tilesets[map.tilesetId];
+  const tileset = readTileset(project.tilesets, map.tilesetId);
   if (!tileset) throw new ToolError(`칩셋 ${map.tilesetId} 이 없다.`);
   const snow = kitCells(tileset, KIT("ground-snow")), road = kitCells(tileset, KIT("ground-road")), iceKit = kitCells(tileset, KIT("ground-ice"));
   if (!snow.length || !road.length) throw new ToolError("버들항 설원 바닥 키트(bd-pick-snowfield-ground-snow·road)가 칩셋에 없다 — 버들항 칩셋을 최신으로 다시 불러와야 한다.", { code: "snow-route-kit-missing" });
