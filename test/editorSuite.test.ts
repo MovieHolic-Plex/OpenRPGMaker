@@ -1114,11 +1114,18 @@ describe("editorSuite", () => {
       it("builds immediately usable dialogue and item-reward treasure chest starters", () => {
         expect(commandFor("talking-npc").command).toEqual({ kind: "text", body: "안녕하세요." });
         const treasure = commandFor("treasure-chest");
+        const treasureItems = treasure.project.database.items.filter((item) => item.id.trim()).slice(0, 2);
+        expect(treasureItems.length).toBeGreaterThan(0);
+        const treasureBranches = treasureItems.map((item) => ({
+          label: item.name.trim() || item.id,
+          weight: treasureItems.length === 1 ? 70 : 1,
+          then: [{ kind: "changeItem" as const, itemId: item.id, op: "+=" as const, amount: 1 }],
+        }));
         expect(treasure.command).toEqual({
-          kind: "changeItem",
-          itemId: treasure.project.database.items[0]?.id,
-          op: "+=",
-          amount: 1,
+          kind: "chance",
+          branches: treasureItems.length === 1
+            ? [...treasureBranches, { label: "없음", weight: 30, then: [] }]
+            : treasureBranches,
         });
       });
 

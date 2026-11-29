@@ -147,8 +147,11 @@ export const EVENT_COMMAND_PICKER_NATIVE_ONLY_PLACEMENTS = NATIVE_ONLY_ENTRIES.m
   page: entry.page,
 }));
 
+// Deprecated aliases must not hide the native kind they retired into. m2-211
+// maps to chance but is hidden from new authoring, so chance still needs a
+// derived picker row of its own.
 const CATALOG_NATIVE_KINDS: ReadonlySet<CommandKind> = new Set(
-  M2_COMMAND_CATALOG.flatMap((entry) => entry.existingKind ? [entry.existingKind] : [])
+  M2_COMMAND_CATALOG.flatMap((entry) => entry.existingKind && !entry.deprecated ? [entry.existingKind] : [])
 );
 const NATIVE_ONLY_KINDS: ReadonlySet<CommandKind> = new Set(NATIVE_ONLY_LAYOUT.map(([kind]) => kind));
 const DERIVED_COMMAND_ENTRIES: readonly CommandEntry[] = COMMAND_PRESENTATION_DESCRIPTORS
