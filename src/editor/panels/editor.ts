@@ -1522,7 +1522,8 @@ function syncCanvasCssSize(game: { canvas?: HTMLCanvasElement | null }, w: numbe
   // 호스트는 %로 셸을 채우고, 버퍼 크기만 w×h로 맞춘다(고정 px는 다음 리사이즈를 막음).
   if (phaserHost) {
     phaserHost.style.width = "100%";
-    phaserHost.style.height = "100%";
+    // 아래 16px 는 가로 카메라 트랙이다. 100% 로 캔버스 바닥에 겹치면 윗줄 16px 가 검게 남는다.
+    phaserHost.style.height = "calc(100% - 16px)";
   }
 }
 

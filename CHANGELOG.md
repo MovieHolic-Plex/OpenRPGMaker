@@ -6,6 +6,25 @@
 
 <!-- releases -->
 
+## 0.447.0 — 2026-11-29
+
+### 주요 변경
+
+- **portraits** — add 48px face + 72px bust + 144px full pixel portraits for FantasyPeople1 (8/8) and FantasyPeople2 (#0-#2) (#5463) (`a9020b2`)
+- **wizarding-world** — overhaul floor tilesets with 4x4 calm textures and 47-blob autotiles (#5466) (`f44a6a4`)
+- **player,fallen-star** — fix indoor skirt ladder extension, mobile dialogue/hub UX, desktop skip click, and observatory/workshop collisions (#5470) (`267be01`)
+- **player** — opening VQA fixes — sharp upscale, aligned dither, median-cut palette, text fit, unskippable advance (#5465) (`e36b25c`)
+
+### 기능
+
+- **portraits** — add 48px face + 72px bust + 144px full pixel portraits for FantasyPeople1 (8/8) and FantasyPeople2 (#0-#2) (#5463) (`a9020b2`)
+- **wizarding-world** — overhaul floor tilesets with 4x4 calm textures and 47-blob autotiles (#5466) (`f44a6a4`)
+
+### 수정
+
+- **player,fallen-star** — fix indoor skirt ladder extension, mobile dialogue/hub UX, desktop skip click, and observatory/workshop collisions (#5470) (`267be01`)
+- **player** — opening VQA fixes — sharp upscale, aligned dither, median-cut palette, text fit, unskippable advance (#5465) (`e36b25c`)
+
 ## 0.446.1 — 2026-11-29
 
 ### 주요 변경

@@ -578,39 +578,64 @@
 .db-game-over-library-controls > .db-cinematic-note { grid-column: 1 / -1; margin: 0; font-size: 12px; }
 .db-game-over-library-detail { flex: 1 1 auto; min-height: 0; overflow: auto; }
 
-/* 전투 화면 꾸미기(databaseBattleLook.ts) — 프리셋 갤러리 + 칸별 덮어쓰기 */
-.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-look-gallery { display: grid; gap: var(--space-2); margin-bottom: var(--space-3); }
-.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-look-group { margin: var(--space-2) 0 0; color: var(--db-studio-text-2); font: 600 12px/1.4 var(--font-ui); letter-spacing: 0.04em; }
-.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-look-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: var(--space-2); }
-.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-look-card { display: grid; gap: 2px; padding: 6px; text-align: left; background: var(--db-studio-inset); border: 1px solid var(--db-studio-border-subtle); border-radius: var(--radius-s, 6px); color: var(--db-studio-text-1); cursor: pointer; }
+/* 전투 화면 분위기(databaseBattleLook.ts) — 카테고리 탭 + 1줄 4열 프리셋 + 고급 세부 조절 */
+.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-look-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; }
+.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-look-tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-look-tab { padding: 4px 10px; border: 1px solid var(--db-studio-border-default); border-radius: 999px; background: var(--db-studio-inset); color: var(--db-studio-text-2); font: 600 11.5px/1.25 var(--font-ui); cursor: pointer; }
+.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-look-tab:hover { color: var(--db-studio-text-1); border-color: var(--db-studio-border-strong, var(--db-studio-border-default)); }
+.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-look-tab.is-active { background: var(--db-studio-accent-soft); border-color: var(--db-studio-accent); color: var(--db-studio-accent); }
+.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-look-status { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--db-studio-text-2); font: 600 12px/1.3 var(--font-ui); }
+.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-look-custom { padding: 1px 7px; border-radius: 999px; background: var(--db-studio-accent-soft); border: 1px solid var(--db-studio-accent-border); color: var(--db-studio-accent); font-style: normal; font-size: 11px; }
+.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-look-gallery { display: grid; gap: 6px; }
+.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-look-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-look-row[hidden] { display: none; }
+.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-look-card { display: grid; gap: 3px; padding: 4px; text-align: left; background: var(--db-studio-inset); border: 1px solid var(--db-studio-border-subtle); border-radius: var(--radius-s, 6px); color: var(--db-studio-text-1); cursor: pointer; min-width: 0; }
 .database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-look-card:hover { border-color: var(--db-studio-border-default); }
 .database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-look-card.is-active { border-color: var(--db-studio-accent); box-shadow: 0 0 0 1px var(--db-studio-accent); background: var(--db-studio-accent-soft); }
-.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-look-card img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; background: #000; }
-.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-look-card strong { font: 600 13px/1.3 var(--font-ui); }
-.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-look-card small { color: var(--db-studio-text-2); font: 12px/1.3 var(--font-ui); }
-.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-look-status { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-bottom: var(--space-3); color: var(--db-studio-text-1); font: 13px/1.4 var(--font-ui); }
-.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-look-custom { padding: 1px 8px; border-radius: 999px; background: var(--db-studio-accent-soft); border: 1px solid var(--db-studio-accent-border); color: var(--db-studio-accent); font-style: normal; font-size: 12px; }
-.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-look-status .db-ws-btn-primary { margin-inline-start: auto; }
-.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-look-axes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: var(--space-2) var(--space-3); }
-.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-look-accent-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
-.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-look-warning { color: var(--db-studio-warning); }
-.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-look-toggles { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6, 24px); margin-top: var(--space-3); }
-/* 전투 화면 탭(2026-10-02): 전투 방식 둘 — 도트 측면 / 몬스터 대치. */
+.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-look-card img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 3px; background: #000; }
+.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-look-card strong { font: 600 11.5px/1.25 var(--font-ui); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-look-caption { margin: 6px 0 0; color: var(--db-studio-text-2); font: 11.5px/1.4 var(--font-ui); }
+.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-look-axes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px var(--space-3); }
+.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-look-accent-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-look-toggles { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--db-studio-border-subtle); }
+/* 전투 화면 탭: 초보 우선 1스크린 3카드 + 통합 고급 서랍 */
 .database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-studio-heading { padding-inline: var(--space-4); }
 .database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-screen-stack {
-  --db2-label-col: min(10rem, 40%);
+  --db2-label-col: min(6.5rem, 36%);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-3);
+  gap: 10px;
   padding: 0 var(--space-4) var(--space-4);
 }
-.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-field > select { max-width: 340px; }
-.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-method-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
-.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-method-option { display: grid; gap: 4px; padding: 10px 12px; text-align: left; background: var(--db-studio-inset); border: 1px solid var(--db-studio-border-subtle); border-radius: var(--radius-s, 6px); color: var(--db-studio-text-1); cursor: pointer; }
+.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-field > select {
+  max-width: 100%;
+  min-width: 0;
+  min-height: 30px;
+  padding: 3px 8px;
+  border: 1px solid var(--db-studio-border-default);
+  border-radius: 6px;
+  background: var(--db-studio-surface);
+  color: var(--db-studio-text-1);
+}
+.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-method-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-method-option { display: grid; gap: 2px; padding: 8px 10px; text-align: left; background: var(--db-studio-inset); border: 1px solid var(--db-studio-border-subtle); border-radius: var(--radius-s, 6px); color: var(--db-studio-text-1); cursor: pointer; }
 .database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-method-option:hover { border-color: var(--db-studio-border-default); }
 .database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-method-option.active { border-color: var(--db-studio-accent); box-shadow: 0 0 0 1px var(--db-studio-accent); background: var(--db-studio-accent-soft); }
-.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-method-option strong { font: 600 14px/1.3 var(--font-ui); }
-.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-method-option small { color: var(--db-studio-text-2); font: 12px/1.4 var(--font-ui); }
+.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-method-option strong { font: 600 13px/1.3 var(--font-ui); }
+.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-method-option small { color: var(--db-studio-text-2); font: 11.5px/1.35 var(--font-ui); }
+.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-feel-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px var(--space-3); }
+.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-feel-grid .db-field { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-details { margin-top: 8px; border: 1px solid var(--db-studio-border-subtle); border-radius: var(--radius-s, 6px); background: var(--db-studio-inset); }
+.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-details-summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; cursor: pointer; font: 600 12px/1.3 var(--font-ui); color: var(--db-studio-text-1); list-style: none; }
+.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-details-summary::-webkit-details-marker { display: none; }
+.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-details-summary::before { content: "▸"; color: var(--db-studio-text-2); font-size: 11px; margin-inline-end: 4px; }
+.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-details[open] > .db-battle-details-summary::before { content: "▾"; }
+.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-details-summary small { margin-inline-start: auto; color: var(--db-studio-text-2); font: 400 11px/1.3 var(--font-ui); }
+.database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-details-body { display: grid; gap: 8px; padding: 8px 10px 10px; border-top: 1px solid var(--db-studio-border-subtle); }
+@media (max-width: 640px) {
+  .database-modal-backdrop .database-modal-window .db-battle-screen-studio .db-battle-look-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .database-modal-backdrop .database-modal-window .db-battle-screen-studio :is(.db-battle-look-axes, .db-battle-feel-grid, .db-battle-method-options) { grid-template-columns: minmax(0, 1fr); }
+}
 /* 메뉴·시스템 탭(2026-10-17, 미연시 3단계): ESC 메뉴 · 대사창 · 갤러리/엔딩/저장 카드를 한 화면에. */
 .database-modal-backdrop .database-modal-window .db-menu-system-studio .db-battle-studio-heading { padding: 14px 18px 12px; }
 .database-modal-backdrop .database-modal-window .db-menu-system-studio .db-menu-system-stack { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; align-self: stretch; gap: var(--space-3); min-height: 0; overflow-y: auto; padding: 0 18px 18px; }

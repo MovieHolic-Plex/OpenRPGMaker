@@ -55,6 +55,16 @@ export function applyBattleLook(root: HTMLElement, field: HTMLElement, look: Res
   }
 }
 
+/** 몬스터 대치 전투에 화면 분위기(monsterTheme)·글꼴·강조색을 옮긴다. 1:1 구도와 배치는 건드리지 않는다. */
+export function applyMonsterBattleLook(root: HTMLElement, look: ResolvedBattleLook): void {
+  root.dataset.monsterLook = look.monsterTheme;
+  if (look.monsterFontStack) root.style.setProperty("--battle-look-font", look.monsterFontStack);
+  if (look.accent) {
+    root.style.setProperty("--battle-look-accent", look.accent);
+    root.style.setProperty("--battle-accent", look.accent);
+  }
+}
+
 function stageFxLayer(): HTMLElement {
   const layer = document.createElement("div");
   layer.className = "battle-look-fx";
