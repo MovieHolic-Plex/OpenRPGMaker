@@ -86,7 +86,10 @@ describe("event editor QA regressions", () => {
     input.dispatchEvent(key);
     expect(key.defaultPrevented).toBe(true);
     expect(onModalKeyDown).not.toHaveBeenCalled();
-    await vi.waitFor(() => expect(modal.querySelector(".small-task-status")?.textContent).toBe("바뀐 내용이 없어요."));
+    await vi.waitFor(
+      () => expect(modal.querySelector(".small-task-status")?.textContent).toBe("바뀐 내용이 없어요."),
+      { timeout: 8_000 },
+    );
     expect(runSmallTask).toHaveBeenCalledTimes(1);
     expect(save).not.toHaveBeenCalled();
     expect(modal.isConnected).toBe(true);

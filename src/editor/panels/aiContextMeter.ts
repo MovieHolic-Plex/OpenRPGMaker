@@ -74,6 +74,8 @@ export function createAiContextMeter(options: {
   readonly onUndoCompaction: () => void;
   /** 게이지를 누르면 팝오버를 열고 닫는다 — 배타 팝오버 관리는 컴포저 셸이 한다. */
   readonly onToggle: () => void;
+  /** 게이지를 다시 그린 뒤. 긴 대화의 「맥락 압축」 칩이 이 톤만 본다. */
+  readonly onTone?: (tone: "idle" | "near" | "warn" | "empty") => void;
 }): AiContextMeterHandle {
   const button = el("button", {
     class: "ai-composer-menu-btn ai-context-meter",
@@ -155,7 +157,9 @@ export function createAiContextMeter(options: {
     const snapshot = options.read();
     const usage = snapshot.usage;
     button.textContent = formatContextMeterLabel(usage);
-    button.dataset.tone = usage ? contextUsageTone(usage) : "idle";
+    const tone = usage ? contextUsageTone(usage) : "empty";
+    button.dataset.tone = tone === "empty" ? "idle" : tone;
+    options.onTone?.(tone);
     button.setAttribute("aria-expanded", String(!popover.hidden));
     button.setAttribute(
       "title",
