@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.458.0 — 2026-11-29
+
+### 주요 변경
+
+- **editor** — assistant face and bust portraits without a walk chip (#5512) (`573c795`)
+
+### 기능
+
+- **editor** — assistant face and bust portraits without a walk chip (#5512) (`573c795`)
+
 ## 0.457.0 — 2026-11-29
 
 ### 주요 변경
