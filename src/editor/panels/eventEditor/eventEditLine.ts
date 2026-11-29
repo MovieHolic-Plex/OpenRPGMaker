@@ -7,6 +7,7 @@
 // 적용은 페이지마다 명령 기록(commandToolbarHistory)을 거치므로 Ctrl+Z 와 같은 기록에 쌓이고,
 // 여러 이벤트를 고친 한 번은 되돌리기 한 단계다.
 import { AI_PREWARM_EVENT } from "@/editor/aiPrewarm";
+import { settleAfterAbort } from "@/editor/panels/aiComposerLock";
 import { discardAiAssistantProposal, getAiAssistantStatus, sendAiAssistantMessage, abortAiAssistantTurn } from "@/editor/aiAssistantBridge";
 import { store } from "@/project/store";
 import type { Command, EventPage, GameEvent, MapId, Project } from "@/project/types";
@@ -333,6 +334,12 @@ export function renderEventEditLine(options: EventEditLineOptions): HTMLElement 
   }) as HTMLInputElement;
   input.value = state.draft;
   input.disabled = state.busy;
+  let stopAsked = false;
+  const askStop = (): void => {
+    if (!state.busy) return;
+    stopAsked = true;
+    abortAiAssistantTurn();
+  };
   // 편집기를 여는 동안 조수 세션을 미리 만든다 — 큰 프로젝트에서 엔터 뒤 수 초를 줄인다(없으면 아무 것도 안 함).
   // 패널이 듣는 창 사건 — 브리지를 거치지 않아 패널이 없으면(시험·도크 없는 표면) 아무 일도 없다.
   if (typeof window !== "undefined") setTimeout(() => { if (typeof window !== "undefined" && typeof window.dispatchEvent === "function") window.dispatchEvent(new Event(AI_PREWARM_EVENT)); }, 300);
@@ -344,6 +351,14 @@ export function renderEventEditLine(options: EventEditLineOptions): HTMLElement 
     children: [el("span", { class: "event-edit-line-undo-label", text: "되돌리기" }), undoCount],
   }) as HTMLButtonElement;
   undo.hidden = state.steps.length === 0;
+  const stop = el("button", {
+    class: "event-edit-line-stop",
+    attrs: { type: "button", title: "고치기를 멈춥니다", "aria-label": "한 줄 고치기 중단" },
+    dataset: { testid: "event-edit-line-stop" },
+    text: "중단",
+    on: { click: askStop },
+  }) as HTMLButtonElement;
+  stop.hidden = !state.busy;
 
   const setStatus = (text: string, kind: LineState["status"]["kind"]): void => {
     state.status = { text, kind };
@@ -361,8 +376,10 @@ export function renderEventEditLine(options: EventEditLineOptions): HTMLElement 
       return;
     }
     state.busy = true;
+    stopAsked = false;
     state.draft = text;
     input.disabled = true;
+    stop.hidden = false;
     const started = performance.now();
     setStatus("고치는 중…", "busy");
     const ticker = setInterval(() => {
@@ -372,16 +389,19 @@ export function renderEventEditLine(options: EventEditLineOptions): HTMLElement 
       // 먼저 지금 페이지 범위의 빠른 길(eventCommandScope: 위키·의도 분류·플래너 없이 명령 도구 하나).
       // 범위 없이 보내면 조수 v2 플래너로 가 15분을 넘겨다(실측 2026-11-25). 바뀐 것이 없고 이어진
       // 이벤트(퍼즐 손잡이 등)가 있을 때만 같은 맵 전체 길로 한 번 더 보낸다.
-      let response = await sendAiAssistantMessage(text, {
+      let response = await settleAfterAbort(sendAiAssistantMessage(text, {
         deferApply: true,
         eventCommandScope: { mapId: options.mapId, eventId: options.eventId, pageId: options.activePageId, mode: "edit" },
-      });
+      }), () => stopAsked);
       // 범위 턴이 실패로 끝난 경우(예: 퍼즐 정답 바꾸기 — 두 손잡이를 함께 고쳐야 해서 한 페이지 생성기가 명령을 지워 거절됨)도 넘긴다.
       // 실측(2026-11-25 fast-apply): response.ok 가 false 라 이어진 이벤트가 있어도 전체 길로 가지 않고 바로 실패했다.
       if (!response.pendingProposal && !/중단/u.test(response.error ?? "")
         && linkedMapEvents(store.getCurrent(), options.mapId, options.eventId).length > 0) {
         setStatus("이어진 이벤트까지 보고 있어요…", "busy");
-        response = await sendAiAssistantMessage(promptFor(options, text), { deferApply: true });
+        response = await settleAfterAbort(
+          sendAiAssistantMessage(promptFor(options, text), { deferApply: true }),
+          () => stopAsked,
+        );
       }
       if (!response.ok) throw new Error(response.error || "조수를 부르지 못했어요.");
       const proposal = response.pendingProposal;
@@ -411,7 +431,7 @@ export function renderEventEditLine(options: EventEditLineOptions): HTMLElement 
       scheduleHighlightClear();
     } catch (cause) {
       const reason = cause instanceof Error ? cause.message : String(cause);
-      setStatus(`못 고쳤어요: ${reason}`, "fail");
+      setStatus(stopAsked ? "고치기를 멈췄어요." : `못 고쳤어요: ${reason}`, stopAsked ? "ok" : "fail");
     } finally {
       clearInterval(ticker);
       state.busy = false;
@@ -419,6 +439,9 @@ export function renderEventEditLine(options: EventEditLineOptions): HTMLElement 
       const live = liveInput?.isConnected ? liveInput : input;
       live.disabled = false;
       live.value = state.draft;
+      const liveStop = live.parentElement?.querySelector<HTMLButtonElement>('[data-testid="event-edit-line-stop"]');
+      if (liveStop) liveStop.hidden = true;
+      stop.hidden = true;
       live.focus();
     }
   };
@@ -426,13 +449,15 @@ export function renderEventEditLine(options: EventEditLineOptions): HTMLElement 
   input.addEventListener("input", () => { state.draft = input.value; });
   input.addEventListener("keydown", (event) => {
     if (!(event instanceof KeyboardEvent)) return;
+    if (event.key === "Escape" && state.busy) {
+      event.preventDefault();
+      event.stopPropagation();
+      askStop();
+      return;
+    }
     if (event.key === "Enter" && !event.isComposing) {
       event.preventDefault();
       void run();
-    } else if (event.key === "Escape" && state.busy) {
-      event.preventDefault();
-      event.stopPropagation();
-      abortAiAssistantTurn();
     }
   });
   undo.addEventListener("click", () => {
@@ -455,7 +480,7 @@ export function renderEventEditLine(options: EventEditLineOptions): HTMLElement 
     dataset: { testid: "event-edit-line" },
     children: [
       summary,
-      el("div", { class: "event-edit-line-row", children: [input, undo] }),
+      el("div", { class: "event-edit-line-row", children: [input, stop, undo] }),
     ],
   });
 }

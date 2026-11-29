@@ -1,3 +1,12 @@
+import {
+  COMPOSER_ABORT_GRACE_MS,
+  armComposerAbortGrace,
+  cancelComposerAbortGrace,
+  claimThreadComposer,
+  forceReleaseStaleThreadComposer,
+  isStaleThreadComposer,
+  releaseThreadComposer,
+} from "./aiComposerLock";
 import { interruptedPiRun } from "./aiPiRunInterrupted";
 import { appliedByInterruptedRun, inFlightMarkerText, noteTeamProgress, readResumeMemory, resumeTaskText, type PiRunJournal, type TeamProgress } from "@/ai/piAgent/runResume";
 import { applyAutoPick, collectProviderRoutes, currentProviderId } from "./aiAutoProvider";
@@ -573,8 +582,12 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     const queue = mapRunQueue();
     const ids = [...thread.ticketIds];
     const releases = [...thread.ticketReleases.values()];
-    thread.ticketIds.clear();
-    thread.ticketReleases.clear();
+    // 바로 놓지 않는 중단은 콜백을 남겨 둔다. 요청이 스스로 끝나면 그 콜백이 슬롯을 놓고,
+    // 끝나지 않으면 잠금 해제(openStaleComposer)가 immediateRelease 로 놓는다.
+    if (immediateRelease) {
+      thread.ticketIds.clear();
+      thread.ticketReleases.clear();
+    }
     for (const id of ids) queue.cancel(id);
     if (immediateRelease) {
       for (const release of releases) release();
@@ -656,10 +669,29 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     return all;
   };
   const setThreadBusy = (thread: AiThread, value: boolean): void => {
+    if (thread.turnBusy === value) return;
     thread.turnBusy = value;
     if (!value) {
-      for (const resolve of thread.idleWaiters) resolve();
+      cancelComposerAbortGrace(thread);
+      const waiters = [...thread.idleWaiters];
+      thread.idleWaiters.clear();
+      for (const resolve of waiters) resolve();
     }
+  };
+  /** 멈춤이 이미 죽었거나 컨트롤러가 없는데 busy 만 남은 스레드의 입력창을 연다. */
+  const openStaleComposer = (thread: AiThread, reason: string): boolean => {
+    cancelThreadTickets(thread, true);
+    if (teamBusOwner === thread) teamBusOwner = null;
+    thread.foregroundRunKey = undefined;
+    thread.foregroundRunRegion = undefined;
+    if (!forceReleaseStaleThreadComposer(thread, (value) => setThreadBusy(thread, value)) && thread.turnBusy) return false;
+    setStatusFor(thread, reason);
+    thread.logHost.appendBubble("system", reason);
+    refreshAbortButton();
+    refreshSendEnabled();
+    syncGlassIdle();
+    if (!disposed && threads.get(thread.id) === thread && thread.pendingSends.length > 0) drainPendingSends(thread);
+    return true;
   };
   const outcomeSlot = el("div");
   /** Pi 경로(2026-09-10 이후 기본)가 종료 4축을 남긴다. 세션 경로는 getRunOutcome 이 계속 소유한다 — 마지막 게시가 이긴다. */
@@ -2628,9 +2660,13 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   const refreshAbortButton = (): void => {
     if (!abortButton) return;
     const running = Boolean(viewed.abort && !viewed.abort.signal.aborted);
+    // 중단됐는데 요청이 끝나지 않으면 버튼은 꺼지지 않는다 — 한 번 더 누르면 입력을 연다.
+    const stale = !running && isStaleThreadComposer(viewed);
     abortButton.hidden = !viewed.turnBusy;
-    abortButton.disabled = !running;
-    abortButton.setAttribute("aria-disabled", String(!running));
+    abortButton.disabled = !running && !stale;
+    abortButton.setAttribute("aria-disabled", String(!running && !stale));
+    abortButton.title = stale ? "입력을 다시 엽니다" : "멈추기 (Esc) — 진행 중인 AI 응답을 중단합니다";
+    abortButton.setAttribute("aria-label", stale ? "입력 다시 열기" : "AI 응답 중단");
     // 전송은 항상 마운트 — 진행 중엔 비활성(disabled)으로 두고 중단은 형제로 노출한다.
     sendButton.hidden = false;
     refreshSendEnabled();
@@ -2704,10 +2740,21 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     }
     thread.workCard?.setTitle(`${thread.workCardTitle || "작업"} — 중지됨`);
     setStatusFor(thread, regionOwner ? "중단 중…" : "대기");
+    // 요청이 abort 를 무시하고 멈추지 않으면 유예 뒤에 입력창을 연다. 정상 종료가 먼저면 타이머는 꺼진다.
+    armComposerAbortGrace(thread, COMPOSER_ABORT_GRACE_MS, () => {
+      if (!isStaleThreadComposer(thread)) return;
+      openStaleComposer(thread, "응답이 끝나지 않아 입력을 다시 열었어요.");
+    });
     refreshAbortButton();
     recordAiUiEvent({ surface: "panel", action: AI_UI_ACTIONS.turnAbort, detail: { toolsSoFar, droppedQueue } });
   };
-  const abortActiveTurn = (): void => abortThreadTurn(viewed);
+  const abortActiveTurn = (): void => {
+    if (isStaleThreadComposer(viewed)) {
+      openStaleComposer(viewed, "응답이 끝나지 않아 입력을 다시 열었어요.");
+      return;
+    }
+    abortThreadTurn(viewed);
+  };
 
   // 이 턴이 손댈 범위 — 현재 맵의 선택 사각형(사실). 그 안에서 작업할지, 새 맵 시공이라 참고용인지는
   // 세션의 의도 선언(useSelection)이 정한다. 예전에는 실내 낱말 정규식으로 스코프를 버렸다.
@@ -3164,6 +3211,13 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     // 작업 스트림·만든 것 카드는 컴포저 위 공용 자리에 선다 — 보이는 스레드의 것만.
     mountTurnChrome(thread);
     const unsubscribeCreations = store.subscribe((project) => turnCreations.observe(project));
+    // 호출자(dispatch·부팅)가 이미 잠갔으면 그 번호를 쓴다. 아니면 이 턴이 잠근다.
+    // 어느 쪽이든 finally 가 그 번호일 때만 연다 — 늦게 끝난 턴이 다음 턴을 풀지 않는다.
+    if (!thread.composerOwner) claimThreadComposer(thread, new AbortController(), (value) => setThreadBusy(thread, value));
+    const piOwner = thread.composerOwner;
+    let tilesetQuestion = null as TilesetChangeQuestion | null;
+    const storeCards: StoreCardRequest[] = [];
+    try {
     setThreadBusy(thread, true);
     refreshSendEnabled();
     const identityAtPaint = projectIdentityId;
@@ -3200,9 +3254,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     // 유휴 판정을 갱신해야 로그 카드가 펼쳐진다 — 이 경로는 세션 턴 러너를 거치지 않아 스스로 부른다.
     syncGlassIdle();
     // 조수가 ask_tileset_change 로 물었으면 턴이 끝난 뒤 질문 카드를 띄운다(마지막 질문 하나).
-    let tilesetQuestion = null as TilesetChangeQuestion | null;
     // 스토어·없는 기물 카드 — 조수가 generate_missing_object 를 한 턴에 여러 번 부르면 모두 모아 함께 줄 세운다.
-    const storeCards: StoreCardRequest[] = [];
     // 요청 특징 확인표 — 짓기 턴에서 조수가 적은 항목과 1배 확인 바퀴별 결과(aiFeatureChecklist.ts).
     const polishRequest = opts?.polish?.request ?? command.task;
     const featureChecklist = createFeatureChecklistView((element) => { log.append(element); followConversationLog(log); }, {
@@ -3302,9 +3354,6 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       turnReference.finish();
       if (thread.canvasProgress === progress) thread.canvasProgress = null;
       finishWorkCard({ ok: phase !== "실패" && phase !== "중단", message: phase === "검토 대기" ? "검토 필요" : phase === "실패" ? "실패" : phase === "중단" ? "중단" : undefined }, thread);
-      if (thread.abort === piRun) thread.abort = null;
-      if (thread.piRun === piRun) thread.piRun = null;
-      setThreadBusy(thread, false);
       syncTeamStopHandler();
       refreshAbortButton();
       syncGlassIdle();
@@ -3315,6 +3364,13 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       }
       persistThread(thread);
       if (thread === viewed) refreshComposerPlaceholderHook();
+    }
+    } finally {
+      releaseThreadComposer(thread, piOwner, (value) => setThreadBusy(thread, value));
+      syncTeamStopHandler();
+      refreshAbortButton();
+      refreshSendEnabled();
+      syncGlassIdle();
     }
     // 질문·스토어 카드는 그 스레드 로그에 붙는다 — 숨은 동안 끝났으면 다시 볼 때 보인다.
     if (tilesetQuestion && !disposed && threads.get(thread.id) === thread) showTilesetChangeCard(thread, tilesetQuestion);
@@ -3645,10 +3701,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     thread.foregroundRunKey = exclusive ? "*" : mapKey;
     thread.foregroundRunRegion = runRegion ?? undefined;
     const turnGate = new AbortController();
-    thread.abort = turnGate;
-    thread.piRun = turnGate;
+    const turnOwner = claimThreadComposer(thread, turnGate, (value) => setThreadBusy(thread, value));
     thread.abortNoticeShown = false;
-    setThreadBusy(thread, true);
     refreshAbortButton();
     syncTeamStopHandler();
     thread.workCardTitle = shown.replace(/\s+/gu, " ").trim().slice(0, 48);
@@ -3782,6 +3836,11 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       });
       if (!thread.turnBusy) finishWorkCard({ ok: true }, thread);
       if (beforePlanTurn) void planFollowAfterTurn(beforePlanTurn, planImages, thread);
+    } catch (error) {
+      // runPiTurn 이 거절해도 잠금 finally 는 돈다. 여기서 삼키지 않으면 클릭 핸들러의 약속이 미처리 거절이 된다.
+      if (!disposed && threads.get(thread.id) === thread) {
+        say("system", `실행하지 못했습니다: ${error instanceof Error ? error.message : String(error)}`);
+      }
     } finally {
       thread.pendingTails.delete(queuedTail);
       if (!settledInRunPiTurn && !disposed && threads.get(thread.id) === thread) {
@@ -3798,11 +3857,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       if (progress && thread.canvasProgress === progress) {
         thread.canvasProgress = null;
       }
-      if (!thread.abort || thread.abort === turnGate) {
-        thread.abort = null;
-        thread.piRun = null;
-        setThreadBusy(thread, false);
-      }
+      releaseThreadComposer(thread, turnOwner, (value) => setThreadBusy(thread, value));
       syncTeamStopHandler();
       refreshAbortButton();
       refreshSendEnabled();
@@ -5619,41 +5674,42 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       const config = loadAiConfig();
       if (!isAiConfigReady(config, getAiConnectionStatus(config))) { preserve(); return; }
       if (input.value.trim() === shown) { input.value = ""; composerHandoff = null; syncInputHeight(); }
-      setThreadBusy(thread, true);
+      const bootOwner = claimThreadComposer(thread, new AbortController(), (value) => setThreadBusy(thread, value));
       refreshSendEnabled();
       // 예전에는 여기서 입력창에 프롬프트 전문을 넣고 비우지 않아, 실행이 끝난 뒤에도 입력창에
       // 「한국어로 진행하고, 도구로 맵·이벤트·DB를 실제로 구성하세요.」 꼬리 줄이 남았다(2026-09-23 실측).
       // 자동 전송은 입력창을 거치지 않는다 — 말풍선이 보낸 문장을 보여 준다.
       try {
-        input.focus();
-      } catch {
-        /* headless */
-      }
-      let classified: PlainPiTurn;
-      try {
-        classified = await plainPiTurn(text, { thread, ...(runOptions?.team ? { team: true } : {}), ...(runOptions?.images?.length ? { hasUserImages: true } : {}) });
-      } catch (error) {
-        // 해석이 실패해도 요청은 잃지 않는다 — 예전에는 입력창에 남은 전문으로 다시 보낼 수 있었다.
-        if (!current()) return;
-        setThreadBusy(thread, false);
-        refreshSendEnabled();
-        preserve();
-        setStatusFor(thread, "대기");
-        const reason = error instanceof Error ? error.message : String(error);
-        void recordPiIntentFailure({ instruction: text, error: reason, mapId: editorState.get().currentMapId ?? null, model: loadAiConfig().model });
-        appendIntentFailure(reason, shown, thread);
-        return;
-      }
-      const { command, plan, questionPromoted, initialToolNames, intentNote, timing } = classified;
-      try {
-        if (!current()) return;
-        await runPiTurn(command, shown, plan, { thread, slotClaimed: true, questionPromoted, initialToolNames, intentNote, timing, runMapId: editorState.get().currentMapId ?? null, ...(shown !== text ? { sentText: text } : {}), ...(runOptions?.images?.length ? { images: runOptions.images } : {}) });
-      } catch (error) {
-        preserve();
-        if (current()) thread.logHost.appendBubble("system", `첫 요청을 실행하지 못했습니다: ${error instanceof Error ? error.message : String(error)}`);
+        try {
+          input.focus();
+        } catch {
+          /* headless */
+        }
+        let classified: PlainPiTurn;
+        try {
+          classified = await plainPiTurn(text, { thread, ...(runOptions?.team ? { team: true } : {}), ...(runOptions?.images?.length ? { hasUserImages: true } : {}) });
+        } catch (error) {
+          // 해석이 실패해도 요청은 잃지 않는다 — 예전에는 입력창에 남은 전문으로 다시 보낼 수 있었다.
+          if (current()) {
+            preserve();
+            setStatusFor(thread, "대기");
+            const reason = error instanceof Error ? error.message : String(error);
+            void recordPiIntentFailure({ instruction: text, error: reason, mapId: editorState.get().currentMapId ?? null, model: loadAiConfig().model });
+            appendIntentFailure(reason, shown, thread);
+          }
+          return;
+        }
+        const { command, plan, questionPromoted, initialToolNames, intentNote, timing } = classified;
+        try {
+          if (!current()) return;
+          await runPiTurn(command, shown, plan, { thread, slotClaimed: true, questionPromoted, initialToolNames, intentNote, timing, runMapId: editorState.get().currentMapId ?? null, ...(shown !== text ? { sentText: text } : {}), ...(runOptions?.images?.length ? { images: runOptions.images } : {}) });
+        } catch (error) {
+          preserve();
+          if (current()) thread.logHost.appendBubble("system", `첫 요청을 실행하지 못했습니다: ${error instanceof Error ? error.message : String(error)}`);
+        }
       } finally {
+        releaseThreadComposer(thread, bootOwner, (value) => setThreadBusy(thread, value));
         if (current()) {
-          if (!thread.abort) setThreadBusy(thread, false);
           refreshSendEnabled();
           if (!thread.turnBusy && thread.pendingSends.length > 0) drainPendingSends(thread);
         }

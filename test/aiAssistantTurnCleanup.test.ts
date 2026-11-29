@@ -2,6 +2,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AssistantSession, type TurnResult } from "@/ai/assistantSession";
 import { defaultAiConfig } from "@/ai/llmClient";
 import { createAiTurnRunner, type AiTurnRunnerDeps } from "@/editor/panels/aiTurnRunner";
+import { createAiRegionTaskRunner } from "@/editor/panels/aiRegionTaskRunner";
+import { claimComposer } from "@/editor/panels/aiComposerLock";
+import type { AiRunSurface } from "@/editor/panels/aiRunSurface";
 import type { AiRunSurface } from "@/editor/panels/aiRunSurface";
 import { agentBlueprintForMap, clearAgentBlueprint, getAgentBlueprintState, syncAgentBlueprintWithSpec } from "@/editor/agentBlueprint";
 import { appendAgentGhostPreviewForToolCall, clearAgentGhostPreview, getAgentGhostPreviewState, setAgentGhostRunningTool, replaceAgentGhostPreviewFromProjectDiff, getAgentGhostDraftMap } from "@/editor/agentGhostPreview";
@@ -206,5 +209,76 @@ describe("assistant owner-turn presentation cleanup", () => {
     expect(getAgentBlueprintState().entries).toHaveLength(1);
     syncAgentBlueprintWithSpec(spec);
     expect(agentBlueprintForMap(getAgentBlueprintState(), spec.mapId)).toHaveLength(1);
+  });
+
+  it("opens the composer when the abort slot is dropped and nobody else claimed it", async () => {
+    const h = setup();
+    h.surface.sendButton.disabled = true;
+    await h.runner.executeTurn(h.session, "drop", async () => {
+      h.surface.activeAbortController = null;
+      return { assistantText: "dropped", proposedCalls: [], stoppedReason: "final" };
+    });
+    expect(h.surface.turnBusy).toBe(false);
+    expect(h.surface.sendButton.disabled).toBe(false);
+  });
+
+  it("does not clear a newer turn's composer lock when an older turn settles", async () => {
+    const h = setup();
+    let releaseNewer: (() => boolean) | undefined;
+    await h.runner.executeTurn(h.session, "old", async () => {
+      h.surface.activeAbortController = new AbortController();
+      releaseNewer = claimComposer(h.surface).release;
+      return { assistantText: "old", proposedCalls: [], stoppedReason: "final" };
+    });
+    expect(h.surface.turnBusy).toBe(true);
+    releaseNewer?.();
+    expect(h.surface.turnBusy).toBe(false);
+    expect(h.surface.sendButton.disabled).toBe(false);
+  });
+
+  it("opens the region composer when that run loses its abort slot", async () => {
+    const log = document.createElement("div");
+    const surface = {
+      panel: document.createElement("div"), log, sendButton: document.createElement("button"),
+      controller: { session: null, auditHistory: [] }, turnBusy: false, disposed: false, collapsed: false,
+      abortNoticeShown: false, activeAbortController: null as AbortController | null, collapseAfterAiWork: false,
+      conversationId: "region", conversationScope: "region-scope", runningPhaseStatus: null, runningProgress: null,
+      appendBubble: (_role: unknown, text: string) => {
+        const bubble = document.createElement("div"); bubble.textContent = text; log.append(bubble); return bubble;
+      },
+      setStatus: vi.fn(), expandForAiWork: vi.fn(), beginTurnProgress: vi.fn(), endTurnProgress: vi.fn(),
+      refreshAbortButton: vi.fn(), persistConversation: vi.fn(), notifyIfObscuredByTestPlay: vi.fn(),
+      drainPendingSends: vi.fn(), startLiveActivity: vi.fn(), completeLiveActivity: vi.fn(), closeToolActivity: vi.fn(),
+      scheduleCollapseAfterAiWork: vi.fn(), sendText: vi.fn(async () => undefined),
+      appendReasoning: () => ({ box: document.createElement("div"), body: document.createElement("div") }),
+      clearLastReasoning: vi.fn(), isLastReasoningBox: () => false, refreshRunningStatus: vi.fn(),
+    };
+    surface.sendButton.disabled = true;
+    const mapId = store.getCurrent().startMapId;
+    const regionDeps = {
+      surface: surface as unknown as AiRunSurface,
+      status: document.createElement("div"),
+      selectionTaskActive: true,
+      activeSelectionRegionController: null as AbortController | null,
+      activeSelectionRegionKey: null as string | null,
+      currentSelectionForRegionTask: () => ({ mapId, region: { x: 0, y: 0, width: 2, height: 2 } }),
+      refreshContextChips: vi.fn(),
+      declareIntent: async () => ({
+        intent: {
+          mode: "modify" as const, source: "llm" as const, space: "none" as const, facility: null, targetMapId: null,
+          useSelection: true, clarify: null, clarifyOptions: [], needsPlan: false, resetsContext: false, tools: [],
+          summary: "modify",
+        },
+        elapsedMs: 1,
+      }),
+      runRegion: async () => {
+        surface.activeAbortController = null;
+        regionDeps.activeSelectionRegionController = null;
+        return { ok: false, applied: false, changedCells: 0, changedEvents: 0, clippedCells: 0, proposedCalls: 0, assistantText: "", error: "network down" };
+      },
+    };
+    await createAiRegionTaskRunner(regionDeps).sendSelectionRegionTask("길을 깔아 줘");
+    expect(surface.turnBusy).toBe(false);
+    expect(surface.sendButton.disabled).toBe(false);
   });
 });
