@@ -151,10 +151,10 @@ export const COMPOSE_MODERN_CITY_STREET_TOOL: ToolDefinition = {
   },
 };
 
-function gateEvent(id: string, name: string, at: Cell, to: { mapId: string; x: number; y: number }): GameEvent {
+function gateEvent(id: string, name: string, at: Cell, to: { mapId: string; x: number; y: number; direction?: "up" | "down" | "left" | "right" }): GameEvent {
   return {
     id, x: at.x, y: at.y, name, trigger: { kind: "playerTouch" }, commands: [],
-    pages: [{ id: `${id}_page`, name, conditions: [], graphic: { transparent: true }, trigger: { kind: "playerTouch" }, priority: "below", overlapForbidden: false, movement: { type: "fixed", speed: 3, frequency: 3 }, commands: [{ kind: "transfer", mapId: to.mapId as MapId, x: to.x, y: to.y, fade: "black" }] }],
+    pages: [{ id: `${id}_page`, name, conditions: [], graphic: { transparent: true }, trigger: { kind: "playerTouch" }, priority: "below", overlapForbidden: false, movement: { type: "fixed", speed: 3, frequency: 3 }, commands: [{ kind: "transfer", mapId: to.mapId as MapId, x: to.x, y: to.y, ...(to.direction ? { direction: to.direction } : {}), fade: "black" }] }],
   } as GameEvent;
 }
 function uniqueEventId(project: Project, base: string): string {
@@ -222,7 +222,7 @@ export const LINK_MODERN_CITY_INTERIOR_TOOL: ToolDefinition = {
     const olds = fronts.map((c) => eventAt(outer, c)).filter((e): e is GameEvent => !!e);
     if (olds.length && !replace) throw new ToolError(`문 앞 ${olds.map((e) => `(${e.x},${e.y})`).join(" ")} 에 이미 이벤트가 있다 — replace:true 로 바꾼다`, { code: "door-event-exists", mapId });
     const front = fronts[Math.floor((fronts.length - 1) / 2)]!;
-    const outLanding = [{ x: front.x, y: front.y + 1 }, { x: front.x - 1, y: front.y + 1 }, { x: front.x + 1, y: front.y + 1 }, { x: front.x - 1, y: front.y }, { x: front.x + fronts.length, y: front.y }]
+    const outLanding = [{ x: front.x, y: front.y + 1 }, { x: front.x - 1, y: front.y + 1 }, { x: front.x + 1, y: front.y + 1 }, { x: front.x - 1, y: front.y }, { x: fronts[fronts.length - 1]!.x + 1, y: front.y }]
       .find((c) => inside(outer, c) && isPassable(draft, outer, c.x, c.y) && !eventAt(outer, c) && !fronts.some((f) => f.x === c.x && f.y === c.y));
     if (!outLanding) throw new ToolError(`문 앞 (${front.x},${front.y}) 둘레에 나와서 설 칸이 없다 — 문 앞 보도를 두 줄 비운다`, { code: "no-exterior-landing", mapId });
     const exit = interiorExit(draft, interior);
@@ -242,8 +242,8 @@ export const LINK_MODERN_CITY_INTERIOR_TOOL: ToolDefinition = {
     if (taken.length) interior.events = (interior.events ?? []).filter((e) => !taken.includes(e));
     const enter: string[] = [], leave: string[] = [];
     const tag = interiorId.replace(/[^a-z0-9]+/gi, "_");
-    for (const c of fronts) { const id = uniqueEventId(draft, `ev_mci_enter_${tag}`); enter.push(id); outer.events = [...(outer.events ?? []), gateEvent(id, `${interior.name} 들어가기`, c, { mapId: interiorId, ...inLanding })]; }
-    for (const c of exit.cells) { const id = uniqueEventId(draft, `ev_mci_exit_${tag}`); leave.push(id); interior.events = [...(interior.events ?? []), gateEvent(id, `${outer.name} 쪽으로 나가기`, c, { mapId, ...outLanding })]; }
+    for (const c of fronts) { const id = uniqueEventId(draft, `ev_mci_enter_${tag}`); enter.push(id); outer.events = [...(outer.events ?? []), gateEvent(id, `${interior.name} 들어가기`, c, { mapId: interiorId, ...inLanding, direction: "up" })]; }
+    for (const c of exit.cells) { const id = uniqueEventId(draft, `ev_mci_exit_${tag}`); leave.push(id); interior.events = [...(interior.events ?? []), gateEvent(id, `${outer.name} 쪽으로 나가기`, c, { mapId, ...outLanding, direction: "down" })]; }
     const node = extractTreeNode(draft.mapTree, interiorId as MapId);
     if (node && !insertTreeNode(draft.mapTree, node, mapId as MapId)) insertTreeNode(draft.mapTree, node, "");
     return {
