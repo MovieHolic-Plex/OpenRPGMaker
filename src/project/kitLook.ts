@@ -4,9 +4,12 @@
 // 변형 킷은 원본과 발밑·통행이 같아(굽기가 맞춘다) 찍는 순간에 갈아 끼워도 배치·통행·도달이 그대로다. 고르는 자리는 킷 id 를 푸는
 // 두 곳(stamp_object·stamp_tileset_object)뿐이라 마을 구성기·v2 빌더·이름으로 찾은 기물(«우물»)이 모두 같은 그림을 받는다.
 // ai.variantOf 가족은 한 게임은 한 모습이다: 열쇠 + 원본 id 로 고르므로 그 게임의 우물은 어느 맵에서나 같은 우물이다.
-// 같은 이름 가족(표시 이름이 같고 발밑이 맞는 킷 — 차량 A/B/C 처럼 글자가 id 에만 있는 경우)은 원본 id 로 찍을 때만
+// 같은 이름 가족(표시 이름·설명·태그가 같고 발밑이 맞는 킷 — 차량 A/B/C 처럼 글자가 id 에만 있는 경우)은 원본 id 로 찍을 때만
 // 열쇠 + 자리(맵·칸)로 고른다. 같은 열쇠·같은 자리는 늘 같은 그림이고, 자리가 다르면 갈릴 수 있다. 변형 id 를 직접 댄 요청은 바꾸지 않는다.
-// 집은 킷마다 따로 고르지 않는다 — 게임의 집 벌(tileset.look.houses) 하나가 가족을 통째로 바꾼다(assets/houseSets.ts).
+// 이름만 같고 설명·태그가 다른 킷(칸 크기로만 이름 붙인 집 등)은 다른 기물이다. 집 벌·숲 구성이 덮는 킷은 그 표가 그림을 바꾸므로
+// 킷 id 를 같은 이름 가족으로 갈아 끼우지 않는다(집은 tileset.look.houses, 나무는 tileset.look.stand).
+import { houseSetTableFor } from "@/assets/houseSets";
+import { tilesetStandTableFor } from "@/assets/tilesetStands";
 import { houseSetKit } from "./houseSetKit";
 import { standVariantKit } from "./standKit";
 import type { StructureKitDef, TilesetDef, TilesetLook } from "./types";
@@ -103,19 +106,47 @@ function isOpenKit(kit: StructureKitDef): boolean {
   return !kit.ai?.variantOf && !kit.ai?.supersededBy;
 }
 
-/** 원본 킷의 변형들(원본 자리에 그대로 들어가는 것만) — 킷 순서. 원본 자신은 들어 있지 않다.
- *  먼저 ai.variantOf 로 묶인 가족을 쓰고, 없으면 같은 칩셋에서 표시 이름이 같고 발밑이 맞는 킷을 쓴다.
- *  같은 이름 가족은 목록의 첫 킷이 원본이다. 그 밖의 id 로 부르면 빈 배열(직접 고른 변형은 갈아 끼우지 않는다).
+function tagKey(kit: StructureKitDef): string {
+  return [...(kit.ai?.tags ?? [])].sort().join("\0");
+}
+
+/** 표시 이름만 같은 게 아니라 설명·태그도 같은가 — 칸 크기만 같은 이름인 집과, 그림만 다른 차량 A/B/C 를 가른다. */
+function isCatalogTwin(kit: StructureKitDef, base: StructureKitDef): boolean {
+  return kitName(kit) === kitName(base) && (kit.ai?.description ?? "") === (base.ai?.description ?? "") && tagKey(kit) === tagKey(base);
+}
+
+type KitsTileset = Pick<TilesetDef, "structureKits"> & { readonly id?: string };
+
+/**
+ * 집 벌·숲 구성 표가 이미 이 킷의 그림을 맡고 있는가. 맡고 있으면 킷 id 는 그대로 두고 그 표가 칸만 바꾼다.
+ * 목록 접기(collapseVariants)도 같은 판단으로 이 킷을 같은 이름 가족에 넣지 않는다.
  */
-export function kitVariants(tileset: Pick<TilesetDef, "structureKits"> | undefined, baseId: string): StructureKitDef[] {
+export function kitHasDedicatedLookFamily(tilesetId: string | undefined, kitId: string): boolean {
+  if (!tilesetId || !kitId) return false;
+  const houses = houseSetTableFor(tilesetId);
+  if (houses) for (const set of Object.values(houses.sets)) if (set.kits[kitId]) return true;
+  const stands = tilesetStandTableFor(tilesetId);
+  if (stands) for (const stand of Object.values(stands.stands)) {
+    if (stand.variants?.[kitId]?.length) return true;
+    if (stand.under?.includes(kitId)) return true;
+    if (stand.kits) for (const ids of Object.values(stand.kits)) if (ids?.includes(kitId)) return true;
+  }
+  return false;
+}
+
+/** 원본 킷의 변형들(원본 자리에 그대로 들어가는 것만) — 킷 순서. 원본 자신은 들어 있지 않다.
+ *  먼저 ai.variantOf 로 묶인 가족을 쓰고, 없으면 같은 칩셋에서 이름·설명·태그가 같고 발밑이 맞는 킷을 쓴다.
+ *  같은 이름 가족은 목록의 첫 킷이 원본이다. 그 밖의 id 로 부르면 빈 배열(직접 고른 변형은 갈아 끼우지 않는다).
+ *  집 벌·숲 구성이 덮는 킷은 같은 이름 가족으로 묶지 않는다.
+ */
+export function kitVariants(tileset: KitsTileset | undefined, baseId: string): StructureKitDef[] {
   const kits = tileset?.structureKits ?? [];
   const base = kits.find((kit) => kit.id === baseId);
   if (!base) return [];
   const tagged = kits.filter((kit) => kit.ai?.variantOf === baseId && fitsWhereBaseFits(kit, base));
   if (tagged.length) return tagged;
-  if (!isOpenKit(base)) return [];
-  const name = kitName(base);
-  const group = kits.filter((kit) => isOpenKit(kit) && kitName(kit) === name && fitsWhereBaseFits(kit, base));
+  if (!isOpenKit(base) || kitHasDedicatedLookFamily(tileset?.id, baseId)) return [];
+  const group = kits.filter((kit) => isOpenKit(kit) && isCatalogTwin(kit, base) && fitsWhereBaseFits(kit, base));
   if (group[0]?.id !== baseId) return [];
   return group.filter((kit) => kit.id !== baseId);
 }

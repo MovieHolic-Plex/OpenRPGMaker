@@ -14,7 +14,7 @@ import { checkKitPlacement } from "@/project/kitPlacementRules";
 import { ToolError, type ToolDefinition, type ToolExecResult } from "./types";
 import { requireMap } from "./mapHelpers";
 import { familyObjectBundlesFor } from "@/project/familyObjectBundles";
-import { OBJECT_FILTER_PROPERTIES, collapseVariants, describeObjectFilter, matchesPlace, formatCounts, kitSurface, matchesObjectFilter, objectQueryRank, parseObjectFilter, topCounts } from "./objectSearch";
+import { OBJECT_FILTER_PROPERTIES, collapseVariants, describeObjectFilter, matchesPlace, formatCounts, kitSurface, matchesObjectFilter, objectQueryRank, parseObjectFilter, topCounts, variantFoldCatalog } from "./objectSearch";
 
 const KIND_TAGS = new Set(["decal", "prop", "tall", "wallmount", "door", "overhead"]);
 
@@ -219,7 +219,7 @@ const listTilesetObjects: ToolDefinition = {
         return words.every(word => fields.some(field => field.includes(word))) && matchesObjectFilter(searchable, filter);
       })
       .sort((a, b) => Number(b.placed) - Number(a.placed) || a.rank - b.rank || a.index - b.index);
-    const collapsed = collapseVariants(ranked.map(entry => ({ ...entry, id: entry.kit.id, name: entry.kit.name ?? entry.kit.id, tilesetId: map.tilesetId })));
+    const collapsed = collapseVariants(ranked.map(entry => ({ ...entry, id: entry.kit.id, name: entry.kit.name ?? entry.kit.id, tilesetId: map.tilesetId, foldCatalog: variantFoldCatalog(entry.kit.ai?.description, entry.kit.ai?.tags) })));
     const objects = collapsed.slice(offset, offset + limit).map(({ kit, source, searchable, variantIds }) => {
       const axes = growth(kit);
       return {

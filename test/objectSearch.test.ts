@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { collapseVariants } from "@/editor/tools/objectSearch";
+import { collapseVariants, variantFoldCatalog } from "@/editor/tools/objectSearch";
 
 describe("collapseVariants", () => {
   it("folds suffix A/B/C and 1/2 on the same tileset, and leaves other names alone", () => {
@@ -42,6 +42,25 @@ describe("collapseVariants", () => {
       { id: "well-b", name: "우물", tilesetId: "two" },
     ]);
     expect(rows).toHaveLength(2);
+    expect(rows.every((row) => row.variantIds === undefined)).toBe(true);
+  });
+
+  it("does not fold the same display name when catalog text differs", () => {
+    const rows = collapseVariants([
+      { id: "house-a", name: "살림집 6×6", tilesetId: "city", foldCatalog: variantFoldCatalog("원본 75,39", ["house"]) },
+      { id: "house-b", name: "살림집 6×6", tilesetId: "city", foldCatalog: variantFoldCatalog("원본 30,54", ["house"]) },
+    ]);
+    expect(rows.map((row) => row.id)).toEqual(["house-a", "house-b"]);
+    expect(rows.every((row) => row.variantIds === undefined && !("foldCatalog" in row))).toBe(true);
+  });
+
+  it("does not fold kits that already belong to a house-set look family", () => {
+    const catalog = variantFoldCatalog("같은 설명", ["house", "home"]);
+    const rows = collapseVariants([
+      { id: "bd-house-h101_0", name: "버들항 살림집 7×6", tilesetId: "beodeul_city", foldCatalog: catalog },
+      { id: "bd-house-h102_0", name: "버들항 살림집 7×6", tilesetId: "beodeul_city", foldCatalog: catalog },
+    ]);
+    expect(rows.map((row) => row.id)).toEqual(["bd-house-h101_0", "bd-house-h102_0"]);
     expect(rows.every((row) => row.variantIds === undefined)).toBe(true);
   });
 });

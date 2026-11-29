@@ -19,7 +19,7 @@ import { resolveSpatialDesign } from "@/project/spatial/resolve";
 import type { Project } from "@/project/types";
 import type { SpatialAuthoringDocument, SpatialConnection, SpatialId, SpatialOccurrence } from "@/project/spatial/types";
 import { authorizeSpatialToolChange, consumeSpatialToolPreview, issueSpatialToolPreview } from "./spatialToolState";
-import { collapseVariants, formatCounts, describeObjectFilter, matchesObjectFilter, matchesPlace, objectQueryRank, parseObjectFilter, topCounts } from "./objectSearch";
+import { collapseVariants, formatCounts, describeObjectFilter, matchesObjectFilter, matchesPlace, objectQueryRank, parseObjectFilter, topCounts, variantFoldCatalog } from "./objectSearch";
 import { buildSceneKit, findObjectScene } from "./objectScenes";
 import { tilesetFamily } from "@/project/tilesetFamily";
 import { SPATIAL_APPLY_SCHEMA, SPATIAL_BUILD_SCHEMA, SPATIAL_GET_SCHEMA, SPATIAL_LIST_SCHEMA, SPATIAL_OCCURRENCE_SCHEMA, SPATIAL_UPSERT_SCHEMA } from "./spatialToolSchemas";
@@ -27,6 +27,16 @@ import { ToolError, type ToolDefinition } from "./types";
 import { referenceManifest, referenceOwnerManifest } from '@/project/tilesetReferences';
 import { readSpatialReferenceTool } from './spatialReferenceTools';
 import { monsterTilesetHiddenInRun } from '@/project/genreLockMonsterAssets';
+
+function foldCatalogFor(project: Project, entry: { id: string; tilesetId?: string | null }): string | undefined {
+  if (!entry.id.startsWith("kit:")) return undefined;
+  const slash = entry.id.indexOf("/");
+  if (slash < 0) return undefined;
+  const tilesetId = entry.tilesetId ?? entry.id.slice(4, slash);
+  const kit = project.tilesets[tilesetId]?.structureKits?.find((item) => item.id === entry.id.slice(slash + 1));
+  return kit ? variantFoldCatalog(kit.ai?.description, kit.ai?.tags) : undefined;
+}
+
 
 const kinds = ["object", "space", "place", "region", "world"] as const;
 const collections = { object: "objects", space: "spaces", place: "places", region: "regions", world: "worlds" } as const;
@@ -230,7 +240,7 @@ export const SPATIAL_TOOLS: readonly ToolDefinition[] = [
       }
       const sceneFound = kind === "place" ? undefined : findObjectScene(query, filter.place);
       const sceneKit = sceneFound && buildSceneKit(sceneFound,
-        collapseVariants(filtered.filter(entry => entry.kind === "object"))
+        collapseVariants(filtered.filter(entry => entry.kind === "object").map(entry => ({ ...entry, foldCatalog: foldCatalogFor(project, entry) })))
           .map((entry, index) => ({ entry, index, same: mapFamily !== undefined && entryFamily(entry) === mapFamily }))
           .sort((a, b) => Number(b.same) - Number(a.same) || a.index - b.index).map(({ entry }) => entry),
         [...queryWords, ...(filter.place ? filter.place.split(/\s+/u) : [])]);
@@ -240,7 +250,7 @@ export const SPATIAL_TOOLS: readonly ToolDefinition[] = [
           items: slot.items.map(item => ({ word: item.word, rows: item.rows.map(row => { const family = entryFamily(row);
             return { id: row.id, name: row.name, tilesetId: row.tilesetId, width: row.width, height: row.height, ...(family ? { family } : {}) }; }) })) })) } : undefined;
       const byFamily = topCounts(shared.flatMap(entry => entryFamily(entry) ?? []), 6);
-      const collapsed = collapseVariants(shared);
+      const collapsed = collapseVariants(shared.map(entry => ({ ...entry, foldCatalog: foldCatalogFor(project, entry) })));
       const folded = shared.length - collapsed.length;
       const sharedPage = { total: collapsed.length, offset,
         rows: collapsed.slice(offset, offset + limit).map(entry => { const family = entryFamily(entry); return family ? { ...entry, family } : entry; }),

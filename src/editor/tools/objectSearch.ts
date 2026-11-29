@@ -1,6 +1,7 @@
 // 기물 찾기 공통 — list_spatial_designs({kind:"object"}) 와 list_tileset_objects 가 같은 필터·순위·요약을 쓴다.
 // 조사(~/claude-viz/object-findability.html): 낱말 부분 일치 + 카탈로그 순서라 「조선 장터」의 1등이 버들항 행이었고,
 // 맞는 행이 40행 밖으로 밀렸다. 순위 = 이름·태그 정확 일치 → 이름에 낱말 → 자기 태그에 낱말 → 그 밖.
+import { kitHasDedicatedLookFamily } from "@/project/kitLook";
 import type { SectionStructureKitDef } from "@/project/types";
 import { ToolError } from "./types";
 
@@ -89,20 +90,40 @@ export function matchesPlace(object: Pick<SearchableObject, "name" | "tags">, pl
 
 const VARIANT_SUFFIX = /^(.*\S)\s+(?:[A-Z]|\d{1,2})$/u;
 
+/** 접기 전용 카탈로그 글(설명·태그). 결과에 남기지 않는다. */
+export type VariantFoldFields = {
+  readonly id: string;
+  readonly name: string;
+  readonly tilesetId?: string | null;
+  readonly foldCatalog?: string;
+};
+
+/** 같은 이름 가족을 가르는 카탈로그 글 — 설명과 정렬한 태그. */
+export function variantFoldCatalog(description?: string, tags?: readonly string[]): string {
+  return `${description ?? ""}\0${[...(tags ?? [])].sort().join("\0")}`;
+}
+
+function foldKitId(id: string): string {
+  return id.startsWith("kit:") ? (id.split("/")[1] ?? id) : id;
+}
+
 /**
  * 같은 칩셋의 같은 이름, 또는 「이름 A·B·C」「… 1·2」 변형을 첫 행 하나로 접고 나머지 id 를 variantIds 로 붙인다.
  * 측정(2026-11-23): 편의점 A·B·C, 주유소(대형 캐노피) A·B 가 40행과 10개 선택을 나눠 먹어 쓰레기통·파라솔 탁자를 밀어냈다.
- * 표시 이름이 같은 킷(차량 A/B/C 처럼 글자가 id 에만 있는 경우)도 같은 규칙으로 접는다 — 특정 낱말 예외는 두지 않는다.
+ * 표시 이름이 같고 카탈로그 글(설명·태그)도 같은 킷(차량 A/B/C 처럼 글자가 id 에만 있는 경우)도 같은 규칙으로 접는다.
+ * 이름만 같고 카탈로그 글이 다르면(칸 크기로만 이름 붙인 집 등) 접지 않는다. 집 벌·숲 구성이 덮는 킷도 접지 않는다.
  */
-export function collapseVariants<T extends { id: string; name: string; tilesetId?: string | null }>(rows: readonly T[]): (T & { variantIds?: string[] })[] {
-  const groups = new Map<string, T & { variantIds?: string[] }>();
-  const out: (T & { variantIds?: string[] })[] = [];
+export function collapseVariants<T extends VariantFoldFields>(rows: readonly T[]): (Omit<T, "foldCatalog"> & { variantIds?: string[] })[] {
+  const groups = new Map<string, Omit<T, "foldCatalog"> & { variantIds?: string[] }>();
+  const out: (Omit<T, "foldCatalog"> & { variantIds?: string[] })[] = [];
   for (const row of rows) {
+    const { foldCatalog, ...rest } = row;
     const suffixBase = VARIANT_SUFFIX.exec(row.name)?.[1];
-    const key = `${row.tilesetId ?? ""}|${suffixBase ?? row.name}`;
+    const unique = !suffixBase && kitHasDedicatedLookFamily(row.tilesetId ?? undefined, foldKitId(row.id));
+    const key = unique ? `${row.tilesetId ?? ""}|#id|${row.id}` : `${row.tilesetId ?? ""}|${suffixBase ?? `${row.name}\0${foldCatalog ?? ""}`}`;
     const head = groups.get(key);
     if (head) { (head.variantIds ??= []).push(row.id); continue; }
-    const kept: T & { variantIds?: string[] } = { ...row };
+    const kept: Omit<T, "foldCatalog"> & { variantIds?: string[] } = { ...rest };
     groups.set(key, kept);
     out.push(kept);
   }
