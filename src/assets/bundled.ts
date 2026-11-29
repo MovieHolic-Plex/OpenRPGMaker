@@ -787,7 +787,15 @@ export function ensureBundledProjectTextures(
       if (!scene.textures.exists(asset.textureKey)) continue;
       registerTilesetTextureFrames(scene, asset.textureKey, bundledChipsetFrameCount(asset.textureKey));
     }
-    if (chipsets.length > 0) registerUploadedTilesets(scene, project);   // 늦게 실린 번들 시트의 저작 스트립
+    if (chipsets.length > 0) {
+      unusedGraftSourceCache.delete(project);
+      bundledTextureKeyCache.delete(project);
+      registerUploadedTilesets(scene, project);   // 늦게 실린 번들 시트의 저작 스트립
+      // 새 이식 소스가 뒤늦게 실렸으면 기존 부분 베이크 텍스처를 지워 다음 프레임에 다시 굽게 한다.
+      for (const key of scene.textures.getTextureKeys()) {
+        if (key.includes("__grafts_") || key.includes("__look_")) scene.textures.remove(key);
+      }
+    }
     for (const key of charsetKeys) inFlight.delete(rawCharsetTextureKey(key));
     for (const id of cropIds) inFlight.delete(id);
     for (const id of objectIds) inFlight.delete(id);
@@ -898,13 +906,21 @@ function spatialGraphicResourceIds(project: Project): Set<string> {
 }
 
 /**
- * 쓰이는 타일셋의 이식 소스 칩셋 중, 그 타일셋의 이식 칸(targetTile)이 프로젝트 어디에도(맵 칸·이벤트 명령·DB — 타일셋·자산 밖의 모든 수)
- * 안 나오는 것. 씬은 이것을 싣지 않는다 — 이식 칸을 안 쓰는 맵은 바탕 시트만으로 같은 그림이다(ensureTilesetTexture 는 소스가 없으면 바탕 키를 쓴다).
- * 편집 중 이식 칸을 처음 칠하면 EditScene 이 ensureBundledProjectTextures 로 그때 싣는다. 타일셋 하나라도 이식 칸을 쓰면 굽기가 모든 소스를
- * 요구하므로 그 타일셋의 소스는 전부 남긴다. 수를 넓게 본다(좌표·값과 겹치면 싣는다) — 틀려도 덜 빨라질 뿐 그림이 빠지지 않는다.
- * 왜(2026-11-26 데스크톱 부팅 실측): 빈 새 프로젝트의 버들항 칩셋이 이식 소스 그림 1778장(assets/beodeul-objects)을 담아, 맵이 하나도 안 써도
- * 편집 캔버스 뒤 약 8초 동안 싣고 디코드했다.
+ * 쓰이는 타일셋의 이식 소스 칩셋 중, 그 소스가 이식하는 칸(targetTile)이 프로젝트 어디에도(맵 칸·이벤트 명령·DB — 타일셋·자산 밖의 모든 수)
+ * 안 나오는 것. 씬은 이것을 싣지 않는다 — 개별 이식 단위로 판정해, 타일셋에 이식 칸이 몇 개만 쓰여도 쓰지 않는 1,300여 장의
+ * 버들항 기물 PNG(assets/beodeul-objects)가 한꺼번에 부팅·내보내기에 실려 429 차단을 유발하지 않게 한다(2026-11-29).
+ * 편집 중 새 이식 칸을 처음 칠하면 EditScene 이 ensureBundledProjectTextures 로 그때 싣는다.
  */
+const unusedGraftSourceCache = new WeakMap<Project, Set<string>>();
+
+export function unusedGraftSourceTextureKeysForProject(project: Project): ReadonlySet<string> {
+  const cached = unusedGraftSourceCache.get(project);
+  if (cached) return cached;
+  const result = unusedGraftSourceTextureKeys(project, collectPlayReferencedStrings(project));
+  unusedGraftSourceCache.set(project, result);
+  return result;
+}
+
 export function unusedGraftSourceTextureKeys(project: Project, strings: ReadonlySet<string>): Set<string> {
   const numbers = new Set<number>();
   collectProjectNumbers({ ...project, tilesets: {}, assets: {}, resourceProfiles: [] }, numbers);
@@ -916,34 +932,35 @@ export function unusedGraftSourceTextureKeys(project: Project, strings: Readonly
     if (!strings.has(tileset.id)) continue;
     if (tileset.image?.type === "bundled") keep.add(tileset.image.id);
     const grafts = activeTileGrafts(tileset);
-    const used = grafts.some((graft) => numbers.has(graft.targetTile));
-    for (const graft of grafts) (used ? keep : candidates).add(graft.sourceChipset);
+    for (const graft of grafts) (numbers.has(graft.targetTile) ? keep : candidates).add(graft.sourceChipset);
   }
   for (const key of keep) candidates.delete(key);
   for (const key of outside) candidates.delete(key);
   return candidates;
 }
 
-const graftUseCache = new WeakMap<object, { readonly targets: ReadonlySet<number>; readonly bundledSources: readonly string[] }>();
+const graftUseCache = new WeakMap<object, readonly { readonly targetTile: number; readonly sourceChipset: string }[]>();
 
 /**
- * 이 맵이 타일셋의 이식 칸을 쓰는데 번들 이식 소스 칩셋이 아직 씬에 없는가 — 편집 중 이식 칸을 처음 칠했을 때
+ * 이 맵이 타일셋의 이식 칸을 쓰는데 그 이식의 번들 소스 칩셋이 아직 씬에 없는가 — 편집 중 이식 칸을 처음 칠했을 때
  * EditScene 이 ensureBundledProjectTextures 를 부를지 정한다(unusedGraftSourceTextureKeys 가 부팅에서 뺀 것을 그때 싣는다).
  */
 export function mapNeedsUnloadedGraftSources(map: GameMap, tileset: TilesetDef, loaded: (textureKey: string) => boolean): boolean {
-  let use = graftUseCache.get(tileset);
-  if (!use) {
-    const grafts = activeTileGrafts(tileset);
-    use = {
-      targets: new Set(grafts.map((graft) => graft.targetTile)),
-      bundledSources: [...new Set(grafts.map((graft) => graft.sourceChipset))].filter((key) => BUNDLED_CHIPSET_TEXTURE_KEYS.has(key)),
-    };
-    graftUseCache.set(tileset, use);
+  let grafts = graftUseCache.get(tileset);
+  if (!grafts) {
+    grafts = activeTileGrafts(tileset)
+      .filter((graft) => BUNDLED_CHIPSET_TEXTURE_KEYS.has(graft.sourceChipset))
+      .map((graft) => ({ targetTile: graft.targetTile, sourceChipset: graft.sourceChipset }));
+    graftUseCache.set(tileset, grafts);
   }
-  if (use.bundledSources.every((key) => loaded(key) || loaded(rawChipsetTextureKey(key)))) return false;
+  if (grafts.length === 0) return false;
   const numbers = new Set<number>();
   collectProjectNumbers(map, numbers);
-  for (const target of use.targets) if (numbers.has(target)) return true;
+  for (const graft of grafts) {
+    if (numbers.has(graft.targetTile) && !loaded(graft.sourceChipset) && !loaded(rawChipsetTextureKey(graft.sourceChipset))) {
+      return true;
+    }
+  }
   return false;
 }
 

@@ -107,8 +107,9 @@ export function calculateAdaptiveViewport(
   // 시야가 너무 넓어지지 않게(맵 밖 미완성 영역 노출 방지) 상한 초과 시 배율을 올린다.
   const minZoomForCap = Math.ceil(Math.max(safeW / maxW, safeH / maxH) - 1e-6);
   if (minZoomForCap > z) z = minZoomForCap;
-  // 반대로 시야가 너무 좁아지지 않게(최소 11칸 보장) 하한 미만이면 배율을 내린다.
-  while (z > 1 && (safeW / z < minW || safeH / z < minH)) {
+  // 반대로 시야가 너무 좁아지지 않게(최소 11칸 보장, 데스크톱 정사각형 iframe 1184×1123 등에서 296px 로 과도 축소 방지) 하한 미만이면 배율을 내린다.
+  const minLandscapeW = !portrait && safeH > 460 ? Math.min(safeBaseW, 340) : minW;
+  while (z > 1 && (safeW / z < minLandscapeW || safeH / z < minH)) {
     const nextZ = z - 1;
     if (safeW / nextZ > maxW || safeH / nextZ > maxH) break;
     z = nextZ;

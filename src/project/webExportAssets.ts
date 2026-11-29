@@ -2,7 +2,7 @@ import { charsetBattler, partyWalkChipBattler, RETRO_FALLBACK_PARTY_BATTLERS, re
 import { BATTLE_SCENERY_CATALOG } from "@/assets/battleSceneryCatalog";
 import { findOpeningStillPackEntry } from "@/assets/openingStillPackRuntime";
 import { openingStillPackUrl } from "@/assets/openingStillPackCdn";
-import { BUNDLED_IMAGE_ASSETS, TEX_DIALOGUE_FRAME, TEX_TILESET } from "@/assets/bundled";
+import { BUNDLED_IMAGE_ASSETS, TEX_DIALOGUE_FRAME, TEX_TILESET, unusedGraftSourceTextureKeys } from "@/assets/bundled";
 import { isKnownRetiredResource, resolveAssetResourceUrl } from "@/assets/generatedAssetResourceResolver";
 import { FIELD_BATTLE_BACKGROUND_ID } from "@/project/databaseEnemyTroopRecordModel";
 import { sharedPortraitExpressionSiblings } from "@/assets/sharedPortraitAssets";
@@ -93,8 +93,13 @@ export function collectWebExportAssets(project: Project): readonly WebExportAsse
   for (const entry of BATTLE_SCENERY_CATALOG) {
     assets.set(entry.preview, { kind: "public", sourcePath: entry.preview, zipPath: entry.preview });
   }
+  const unusedGraftSources = unusedGraftSourceTextureKeys(project, ids);
   for (const asset of BUNDLED_IMAGE_ASSETS) {
-    if (asset.textureKey === TEX_TILESET || asset.textureKey === TEX_DIALOGUE_FRAME || ids.has(asset.textureKey)) {
+    if (
+      asset.textureKey === TEX_TILESET
+      || asset.textureKey === TEX_DIALOGUE_FRAME
+      || (ids.has(asset.textureKey) && !unusedGraftSources.has(asset.textureKey))
+    ) {
       assets.set(asset.path, {
         kind: "public",
         sourcePath: asset.path,

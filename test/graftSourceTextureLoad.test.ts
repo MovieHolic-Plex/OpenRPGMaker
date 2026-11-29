@@ -1,7 +1,8 @@
 // 편집·플레이 씬은 맵이 쓰지 않는 이식 소스 칩셋을 싣지 않고(bundled.ts unusedGraftSourceTextureKeys),
-// 이식 칸이 맵에 생기면 그 타일셋의 소스를 모두 싣는지 본다.
+// 이식 칸이 맵에 생기면 그 이식이 가리키는 소스만 선택적으로 싣는지 본다.
 import { describe, expect, it, vi } from "vitest";
 import { BUNDLED_EASYRPG_CHIPSET_ASSETS, BUNDLED_REFERENCE_CHIPSET_ASSETS, loadBundledAssets, mapNeedsUnloadedGraftSources } from "@/assets/bundled";
+import { mapSceneUrls } from "@/player/scenePreload";
 import { activeTileGrafts } from "@/assets/tileGrafts";
 import { chipsetLoadTextureKey } from "@/assets/chipsetTransparency";
 import { createBlankProject } from "@/project/defaults";
@@ -29,14 +30,22 @@ describe("이식 소스 칩셋 지연 싣기", () => {
     expect(mapNeedsUnloadedGraftSources(map, tileset, () => false)).toBe(false);
   });
 
-  it("맵에 이식 칸을 하나 두면 그 타일셋의 이식 소스를 모두 싣는다", () => {
+  it("맵에 이식 칸을 하나 두면 그 이식이 쓰는 소스만 싣고 쓰지 않는 나머지 소스는 건너뛴다", () => {
     const withGraft = structuredClone(project);
     const graftedMap = withGraft.maps[withGraft.startMapId]!;
-    graftedMap.lowerTiles[0] = grafts[0]!.targetTile;
+    const usedGraft = grafts.find((graft) => sources.includes(graft.sourceChipset))!;
+    graftedMap.lowerTiles[0] = usedGraft.targetTile;
     const keys = queuedKeys(withGraft);
-    expect(sources.filter((source) => !keys.includes(chipsetLoadTextureKey(source)))).toEqual([]);
+    expect(keys).toContain(chipsetLoadTextureKey(usedGraft.sourceChipset));
+    const loadedSources = sources.filter((source) => keys.includes(chipsetLoadTextureKey(source)));
+    // 같은 타일셋에 1,000개 넘는 다른 이식 소스가 있어도 전부 끌고 오지 않는다(429 차단 방지).
+    expect(loadedSources.length).toBeLessThan(sources.length);
     const graftedTileset = withGraft.tilesets[graftedMap.tilesetId]!;
     expect(mapNeedsUnloadedGraftSources(graftedMap, graftedTileset, () => false)).toBe(true);
-    expect(mapNeedsUnloadedGraftSources(graftedMap, graftedTileset, () => true)).toBe(false);
+    expect(mapNeedsUnloadedGraftSources(graftedMap, graftedTileset, (key) => key === usedGraft.sourceChipset)).toBe(false);
+    // scenePreload(mapSceneUrls) 도 쓰지 않는 버들항 기물 1,700+ PNG 를 프리로드 목록에 넣지 않아야 한다.
+    const preloadUrls = [...mapSceneUrls(withGraft, withGraft.startMapId)];
+    const objUrls = preloadUrls.filter((u) => u.includes("beodeul-objects/"));
+    expect(objUrls.length).toBeLessThan(20);
   });
 });
