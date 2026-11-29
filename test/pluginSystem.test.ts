@@ -340,21 +340,38 @@ describe("OPRN Plugin System (Phase 1–4 & Security L1–L5)", () => {
     // Security CWE-863: new store plugin with compiled permissions stays disabled unless explicitly approved.
     expect(target.plugins?.[0]?.enabled).toBe(false);
 
-    // Security CWE-863: cross-origin store pack with the same plugin ID must be rejected.
+    // Security CWE-863: cross-origin store pack with the same plugin ID must be rejected
+    // before any pack asset is written to the project.
+    const crossOriginWithAsset = structuredClone(built.manifest);
+    const png1x1 = new Uint8Array([
+      0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a,
+      0x00, 0x00, 0x00, 0x0d, 0x49, 0x48, 0x44, 0x52,
+      0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01,
+      0x08, 0x06, 0x00, 0x00, 0x00, 0x1f, 0x15, 0xc4, 0x89,
+    ]);
+    crossOriginWithAsset.content.assets["evil_pic"] = {
+      name: "evil.png",
+      kind: "picture",
+      mime: "image/png",
+      blob: "1".repeat(64),
+      meta: {},
+    };
+    const uploadedCountBefore = Object.keys(target.assets.uploaded).length;
     expect(() =>
-      applyPackToProject(target, built.manifest, {
+      applyPackToProject(target, crossOriginWithAsset, {
         slug: "other-malicious-pack",
         version: 1,
         author: "attacker",
         storeUrl: "https://store.openrpgmaker.com",
         itemUrl: "https://store.openrpgmaker.com/items/other-malicious-pack",
-        blob: () => new Uint8Array(),
+        blob: () => png1x1,
         compilePluginSource: (src, existingPerms) => {
           const r = compilePlugin(src, { project: target, existingPermissions: existingPerms });
           return { ok: r.ok, compiled: r.compiled, manifest: r.manifest, sourceHash: r.sourceHash };
         },
       }),
     ).toThrow(/다른 출처/);
+    expect(Object.keys(target.assets.uploaded)).toHaveLength(uploadedCountBefore);
 
     // Security CWE-863: approved permission set mismatch must be rejected on fresh install.
     const freshTarget = createBlankProject();

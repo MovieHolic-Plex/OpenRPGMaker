@@ -13888,6 +13888,7 @@
     "planSchedule",
     "runSchedule",
     "script",
+    "pluginCommand",
     "battleProcessing",
     "learnSkill",
     "changeExp",
@@ -13960,7 +13961,7 @@
   "tags": {
    "button": 2,
    "div": 7,
-   "option": 91,
+   "option": 92,
    "p": 2,
    "select": 1,
    "span": 2

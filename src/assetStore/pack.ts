@@ -432,6 +432,8 @@ export function applyPackToProject(project: Project, manifest: StorePackManifest
       throw new Error(`타일셋 ${tileset.name}: 칸 수(${tileset.count}칸, 한 줄 ${tileset.tilesPerRow}칸)가 그림 ${size.width}×${size.height} 보다 큽니다.`);
     }
   }
+  // 플러그인 충돌·상한·컴파일·권한 검증을 프리플라이트로 먼저 완료해, 거부 시 에셋/타일셋 부분 쓰기가 남지 않게 한다.
+  const preparedPlugins = preparePackPlugins(project, manifest, context, assetIdMap);
   for (const [id, packAsset] of Object.entries(manifest.content.assets)) {
     const bytes = context.blob(packAsset.blob);
     const mime = sniffMime(bytes);
@@ -511,7 +513,10 @@ export function applyPackToProject(project: Project, manifest: StorePackManifest
     project.tilesets[tileset.id] = tileset;
   }
   const animations = applyPackBattleAnimations(project, manifest, slug, assetIdMap);
-  const pluginIds = applyPackPlugins(project, manifest, context, assetIdMap);
+  if (preparedPlugins.installedIds.length > 0) {
+    project.plugins = preparedPlugins.nextPlugins;
+  }
+  const pluginIds = preparedPlugins.installedIds;
   return {
     assetIds: [...assetIdMap.values()], tilesetIds: [...tilesetIdMap.values()], replaced,
     ...(animations.animationIds.length ? animations : {}),
@@ -519,15 +524,15 @@ export function applyPackToProject(project: Project, manifest: StorePackManifest
   };
 }
 
-function applyPackPlugins(
+function preparePackPlugins(
   project: Project,
   manifest: StorePackManifest,
   context: ApplyContext,
   assetIdMap: ReadonlyMap<string, string>,
-): string[] {
+): { readonly nextPlugins: ProjectPlugin[]; readonly installedIds: string[] } {
   const incoming = manifest.content.plugins ?? [];
-  if (incoming.length === 0) return [];
-  const list = project.plugins ?? (project.plugins = []);
+  if (incoming.length === 0) return { nextPlugins: [...(project.plugins ?? [])], installedIds: [] };
+  const list: ProjectPlugin[] = [...(project.plugins ?? [])];
   const installedIds: string[] = [];
 
   const newIds = new Set<string>();
@@ -653,7 +658,7 @@ function applyPackPlugins(
     else list.push(record);
     installedIds.push(record.id);
   }
-  return installedIds;
+  return { nextPlugins: list, installedIds };
 }
 
 /** 팩 전투 애니메이션이 프로젝트에서 받는 id. 에셋 id 와 섞이지 않게 anim- 을 붙인다. */
