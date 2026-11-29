@@ -32,6 +32,7 @@ T = 16
 TPR = 48
 WAIVER_BATCH_ID = "owner-ogv2-wizarding-v2-2026-11-29"
 V3_WAIVER_BATCH_ID = "owner-ogv2-wizarding-v3-floors-2026-11-29"
+V4_WAIVER_BATCH_ID = "owner-ogv2-wizarding-v4-beodeul-overhaul-2026-11-29"
 
 PIECES_DIR = ROOT / "tiledata" / "wizarding-ogv2-v2" / "pieces"
 SLICED_DIR = ROOT / "tiledata" / "wizarding-ogv2-v2" / "sliced"
@@ -39,6 +40,8 @@ V3_BUNDLE_DIR = ROOT / "tiledata" / "wizarding-ogv2-v3"
 V3_PIECES_DIR = V3_BUNDLE_DIR / "pieces"
 V3_AUTOTILE_DIR = V3_BUNDLE_DIR / "autotile"
 V3_ASSEMBLED_DIR = V3_BUNDLE_DIR / "assembled"
+V4_BUNDLE_DIR = ROOT / "tiledata" / "wizarding-ogv2-v4"
+V4_PIECES_DIR = V4_BUNDLE_DIR / "pieces"
 PALETTE_PATH = ROOT / "harness" / "object-gen-v2" / "palettes" / "fable-city.json"
 
 PATHS = dict(
@@ -280,6 +283,89 @@ INDOOR_WALLS = [
     ("wz-v2-in-wall-dungeon", "지하 마법약 교실 초록 횃불 석벽", ["지하", "마법약교실", "벽면"]),
 ]
 
+# 4c) v4 Beodeul-Standard 3x2 (48x32) Calm Indoor Walls, 8px Wall-Top Edges, Doors/Sidedoors, Hangings, Stairs & Flora
+V4_WALLS = [
+    ("wz-v2-in-wall-castle-arch", "wall-castle-stone", "마법학교 다듬은 석회암 성벽", ["성채", "대연회장", "벽면"]),
+    ("wz-v2-in-wall-portrait", "wall-oak-wainscot", "마법학교 회벽과 참나무 웨인스코팅 벽면", ["기숙사", "도서관", "웨인스코팅", "벽면"]),
+    ("wz-v2-in-wall-greenhouse", "wall-greenhouse-brick", "약초학 온실 연철 유리창과 벽돌 벽면", ["온실", "유리창", "벽돌", "벽면"]),
+    ("wz-v2-in-wall-sweetshop", "wall-shop-plaster", "호그스미드 상점 따뜻한 회벽·목재 징두리 벽면", ["상점", "과자점", "호그스미드", "벽면"]),
+    ("wz-v2-in-wall-dungeon", "wall-dungeon-slate", "지하 마법약 교실 청회색 점판암 석벽", ["지하", "마법약교실", "점판암", "벽면"]),
+    ("wz-v4-in-wall-infirmary-lime", "wall-infirmary-lime", "성채 병동 밝은 회백 석회암 벽면", ["병동", "천문실", "석회암", "벽면"]),
+]
+
+V4_EDGES = [
+    ("default", "edge-stone", "석조 성벽 윗면 테두리"),
+    ("oak", "edge-oak", "참나무 벽 윗면 테두리"),
+    ("dungeon", "edge-dungeon", "지하 점판암 벽 윗면 테두리"),
+]
+
+V4_DOORS = [
+    ("wz-v2-in-door-gothic", "door-gothic-arch", "door", "마법학교 석조 고딕 아치 열린 통로문",
+     "가로 칸막이 1칸 틈에 다는 고딕 첨두 아치 열린 실내 통로문.", ["문", "고딕문", "실내"]),
+    ("wz-v4-in-door-oak", "door-oak-frame", "door", "호그스미드·기숙사 참나무 문틀 통로문",
+     "가로 칸막이 1칸 틈에 다는 참나무 문틀 열린 실내 통로문.", ["문", "참나무문", "실내"]),
+    ("wz-v4-in-sidedoor-stone", "sidedoor-stone", "sidedoor", "성채 석조 옆 칸막이 트인 문목",
+     "세로 칸막이 3줄 틈의 통로 칸에 다는 다듬은 돌 끝머리와 돌 문지방.", ["문", "옆문", "문목", "실내"]),
+    ("wz-v4-in-sidedoor-oak", "sidedoor-oak", "sidedoor", "상점·기숙사 참나무 옆 칸막이 트인 문목",
+     "세로 칸막이 3줄 틈의 통로 칸에 다는 참나무 끝머리와 나무 문지방.", ["문", "옆문", "문목", "실내"]),
+]
+
+V4_WALL_HANGINGS = [
+    ("wz-v4-in-gothic-window", 2, 0, 0, "hang", "front_prop", [], "마법학교 고딕 첨두 스테인드글라스 창",
+     "북쪽 석벽에 선택적으로 거는 밤하늘 빛 고딕 첨두 스테인드글라스 창문.",
+     ["창문", "고딕", "스테인드글라스"], "wz-hall", "대연회장·복도"),
+    ("wz-v4-in-portrait-cluster", 3, 0, 0, "hang", "front_prop", ["read"], "마법학교 비대칭 마법사 초상화 액자 묶음",
+     "크기와 구도가 다른 세 점의 금테 마법사 초상화·풍경화 벽걸이 묶음.",
+     ["초상화", "액자", "기숙사"], "wz-dorm", "기숙사·휴게실"),
+    ("wz-v4-in-wall-sconce-pair", 2, 0, 0, "hang", "front_prop", [], "마법학교 연철 쌍횃불 벽걸이 촛대",
+     "북쪽 석벽에 거는 따뜻한 불꽃의 연철 벽걸이 쌍횃불.",
+     ["횃불", "조명", "지하"], "wz-hall", "대연회장·복도"),
+]
+
+V4_STAIRS = [
+    ("wz-v4-stair-stone-up", 2, 3, "up", "마법학교 성채 석조 오르막 계단",
+     "조각 석조 난간과 디딤돌이 북쪽으로 오르는 3/4 성채 돌계단.", ["계단", "stairs", "성채", "석조"]),
+    ("wz-v4-stair-stone-down", 2, 2, "down", "마법학교 성채 석조 내리막 계단",
+     "석조 난간 턱 안쪽으로 지하 층계참이 내려가는 3/4 성채 내리막 돌계단.", ["계단", "stairs", "성채", "지하"]),
+    ("wz-v4-stair-oak-up", 2, 3, "up", "호그스미드·기숙사 참나무 오르막 계단",
+     "깎은 기둥 난간과 따뜻한 참나무 디딤판으로 위층에 오르는 3/4 나무 계단.", ["계단", "stairs", "참나무", "실내"]),
+    ("wz-v4-stair-oak-down", 2, 2, "down", "호그스미드·기숙사 참나무 내리막 계단",
+     "참나무 난간 턱 너머 아래층으로 내려가는 3/4 나무 내리막 계단.", ["계단", "stairs", "참나무", "지하"]),
+]
+
+V4_OUTDOOR_PROPS = [
+    ("wz-v4-nat-snow-pine", "organic", "tree", 3, 4, "호그스미드 눈 덮인 고대 전나무",
+     "소복한 흰 눈더미가 짙푸른 침엽 가지 위에 얹혀 설원에 자연스럽게 녹아드는 전나무.",
+     ["호그스미드", "눈소나무", "나무", "설원"]),
+    ("wz-v4-nat-snow-pine-small", "organic", "tree", 2, 3, "호그스미드 작은 눈 덮인 가문비나무",
+     "상점가 골목과 눈밭 가장자리를 채우는 아담한 눈 덮인 가문비나무.",
+     ["호그스미드", "눈소나무", "나무", "설원"]),
+    ("wz-v4-nat-highland-oak", "organic", "tree", 4, 4, "스코틀랜드 고원 거대 참나무",
+     "풍성한 3/4 다층 수관과 묵직한 뿌리 밑동을 갖춘 고원 활엽 거목.",
+     ["마법학교", "참나무", "나무", "숲"]),
+    ("wz-v4-nat-courtyard-hedge", "structure", "prop", 3, 2, "성채 안뜰 석조 연석 회양목 생울타리",
+     "다듬은 석회암 화단 연석 위에 단정히 깎은 3/4 회양목 생울타리.",
+     ["마법학교", "생울타리", "정원", "안뜰"]),
+    ("wz-v4-nat-lake-reeds-rock", "organic", "prop", 2, 2, "검은 호수 물가 갈대와 이끼 바위",
+     "이끼 낀 고원 암석과 물가 부들·갈대 수풀이 어우러진 호숫가 자연물.",
+     ["검은호수", "바위", "갈대", "자연"]),
+]
+
+V4_OGV2_UPGRADES = [
+    ("wz-ogv2-house-hourglass-pedestal", 3, 1, 32, "wall", "tall_furniture", ["read"],
+     "마법학교 사대 기숙사 보석 점수 모래시계대",
+     "조각 석회암 기단과 고풍 청동 기둥 안에 루비·에메랄드·사파이어·호박 보석 모래가 담긴 점수대.",
+     ["대연회장", "모래시계", "기숙사점수", "마법학교"], "wz-hall", "대연회장·복도"),
+    ("wz-ogv2-floating-candelabra-hearth", 3, 1, 32, "wall", "tall_furniture", ["light"],
+     "기숙사 휴게실 마법 불꽃 석조 벽난로",
+     "문장 부조가 새겨진 깊은 석조 벽난로와 에메랄드·호박빛 마법 불꽃 및 황동 촛대.",
+     ["기숙사", "휴게실", "벽난로", "조명"], "wz-dorm", "기숙사·휴게실"),
+    ("wz-ogv2-sorting-lectern-owl", 3, 1, 32, "floor", "tall_furniture", ["read"],
+     "마법학교 청동 부엉이 교장 연단",
+     "버건디 양탄자가 깔린 석조 단상 위에 고풍 청동 부엉이 독서대와 마법서를 올린 연단.",
+     ["대연회장", "연단", "교장석", "마법학교"], "wz-hall", "대연회장·복도"),
+]
+
 # 5) 20 Indoor Furniture Objects:
 # (id, w, h, up, kind, gate_kind, use, ko, desc, tags, cat, cat_ko)
 INDOOR_OBJECTS = [
@@ -367,21 +453,22 @@ def build_room_templates() -> dict:
             id="wz-great-hall:great_hall#0", map="wz-great-hall", building="wz_great_hall", kind="great_hall",
             w=14, h=9, floor="wz-v3-in-floor-flagstone", wall="wz-v2-in-wall-castle-arch",
             items=[
-                dict(t="o", id="wz-v2-in-banners-four", x=5, y=0),
+                dict(t="o", id="wz-v2-in-banners-four", x=7, y=0),
                 dict(t="o", id="wz-ogv2-house-hourglass-pedestal", x=1, y=2),
                 dict(t="o", id="wz-v2-in-talking-gargoyle", x=11, y=2),
-                dict(t="o", id="wz-ogv2-sorting-lectern-owl", x=5, y=2),
-                dict(t="o", id="wz-ogv2-great-hall-feast-table", x=2, y=5),
-                dict(t="o", id="wz-ogv2-great-hall-feast-table", x=8, y=5),
+                dict(t="o", id="wz-ogv2-sorting-lectern-owl", x=7, y=3),
+                dict(t="o", id="wz-ogv2-great-hall-feast-table", x=1, y=6),
+                dict(t="o", id="wz-ogv2-great-hall-feast-table", x=8, y=6),
             ],
         ),
         dict(
             id="wz-great-hall:corridor#0", map="wz-great-hall", building="wz_great_hall", kind="corridor",
             w=10, h=7, floor="wz-v3-in-floor-flagstone", wall="wz-v2-in-wall-portrait",
             items=[
+                dict(t="o", id="wz-v4-in-portrait-cluster", x=4, y=0),
                 dict(t="o", id="wz-v2-in-knight-armor", x=1, y=2),
-                dict(t="o", id="wz-v2-in-trophy-case", x=4, y=2),
                 dict(t="o", id="wz-v2-in-mirror-erised", x=7, y=2),
+                dict(t="o", id="wz-v2-in-trophy-case", x=4, y=4),
             ],
         ),
 
@@ -413,6 +500,7 @@ def build_room_templates() -> dict:
             id="wz-dorm:dorm#0", map="wz-dorm", building="wz_dorm", kind="dorm",
             w=11, h=8, floor="wz-v3-in-floor-carpet-burgundy", wall="wz-v2-in-wall-castle-arch",
             items=[
+                dict(t="o", id="wz-v4-in-gothic-window", x=4, y=0),
                 dict(t="o", id="wz-v2-in-boggart-wardrobe", x=1, y=2),
                 dict(t="o", id="wz-v2-in-mirror-erised", x=8, y=2),
                 dict(t="o", id="wz-ogv2-fourposter-magic-bed", x=2, y=4),
@@ -425,7 +513,8 @@ def build_room_templates() -> dict:
             id="wz-dorm:lounge#0", map="wz-dorm", building="wz_dorm", kind="lounge",
             w=9, h=7, floor="wz-v3-in-floor-oak-wide", wall="wz-v2-in-wall-portrait",
             items=[
-                dict(t="o", id="wz-ogv2-floating-candelabra-hearth", x=3, y=2),
+                dict(t="o", id="wz-v4-in-portrait-cluster", x=1, y=0),
+                dict(t="o", id="wz-ogv2-floating-candelabra-hearth", x=5, y=2),
                 dict(t="o", id="wz-v2-in-plush-sofa", x=1, y=4),
                 dict(t="o", id="wz-v2-in-wizard-chess", x=6, y=4),
             ],
@@ -436,8 +525,8 @@ def build_room_templates() -> dict:
             id="wz-potions:potions_lab#0", map="wz-potions", building="wz_potions", kind="potions_lab",
             w=12, h=8, floor="wz-v3-in-floor-dungeon-slate", wall="wz-v2-in-wall-dungeon",
             items=[
+                dict(t="o", id="wz-v4-in-wall-sconce-pair", x=4, y=0),
                 dict(t="o", id="wz-ogv2-potion-vial-cabinet", x=1, y=2),
-                dict(t="o", id="wz-v2-in-chalkboard-orrery", x=5, y=2),
                 dict(t="o", id="wz-ogv2-potion-vial-cabinet", x=8, y=2),
                 dict(t="o", id="wz-ogv2-cauldron-brewing-bench", x=2, y=5),
                 dict(t="o", id="wz-ogv2-cauldron-brewing-bench", x=7, y=5),
@@ -467,8 +556,9 @@ def build_room_templates() -> dict:
         ),
         dict(
             id="wz-library:astronomy_study#0", map="wz-library", building="wz_library", kind="astronomy_study",
-            w=9, h=7, floor="wz-v3-in-floor-walnut-herringbone", wall="wz-v2-in-wall-castle-arch",
+            w=9, h=7, floor="wz-v3-in-floor-walnut-herringbone", wall="wz-v4-in-wall-infirmary-lime",
             items=[
+                dict(t="o", id="wz-v4-in-gothic-window", x=4, y=0),
                 dict(t="o", id="wz-v2-in-chalkboard-orrery", x=1, y=2),
                 dict(t="o", id="wz-v2-in-talking-gargoyle", x=6, y=2),
                 dict(t="o", id="wz-v2-in-divination-table", x=2, y=4),
@@ -499,8 +589,9 @@ def build_room_templates() -> dict:
         # 7. 성채 병동 & 치유사 집무실 (wz-infirmary)
         dict(
             id="wz-infirmary:hospital_ward#0", map="wz-infirmary", building="wz_infirmary", kind="hospital_ward",
-            w=12, h=8, floor="wz-v3-in-floor-infirmary-marble", wall="wz-v2-in-wall-castle-arch",
+            w=12, h=8, floor="wz-v3-in-floor-infirmary-marble", wall="wz-v4-in-wall-infirmary-lime",
             items=[
+                dict(t="o", id="wz-v4-in-gothic-window", x=5, y=0),
                 dict(t="o", id="wz-ogv2-potion-vial-cabinet", x=1, y=2),
                 dict(t="o", id="wz-v2-in-mirror-erised", x=9, y=2),
                 dict(t="o", id="wz-v2-in-infirmary-bed", x=2, y=4),
@@ -680,10 +771,68 @@ def verify_v2_gate(sliced: list[tuple[str, Path, str, list[str], bool]] | None =
                 if not bp.is_file() or Image.open(bp).convert("RGBA").tobytes() not in cset:
                     blocked.append((f"wz-v3-at-{at_id}/b{b_idx:02d}", "견본 시트 화소 불일치/누락"))
 
+    # v4 Beodeul-standard indoor walls, 8px edges, doors/sidedoors, hangings, stairs, snow/highland flora & ogv2 upgrades
+    for _wid, stem, *_r in V4_WALLS:
+        check_gate(V4_PIECES_DIR / f"{stem}.png", "terrain", stem)
+    for _eid, stem, *_r in V4_EDGES:
+        check_gate(V4_PIECES_DIR / f"{stem}.png", "terrain", stem)
+    for _did, stem, *_r in V4_DOORS:
+        check_gate(V4_PIECES_DIR / f"{stem}.png", "structure", stem)
+    for hid, _w, _h, _up, _okind, gkind, *_r in V4_WALL_HANGINGS:
+        check_gate(V4_PIECES_DIR / f"{hid}.png", gkind, hid)
+    for sid, *_r in V4_STAIRS:
+        check_gate(V4_PIECES_DIR / f"{sid}.png", "structure", sid)
+    for pid, gkind, *_r in V4_OUTDOOR_PROPS:
+        check_gate(V4_PIECES_DIR / f"{pid}.png", gkind, pid)
+    for oid, _w, _h, _up, _okind, gkind, *_r in V4_OGV2_UPGRADES:
+        check_gate(V4_PIECES_DIR / f"{oid}.png", gkind, oid)
+
     if blocked:
         sys.stderr.write(f"[bake_wz_v2] BLOCKED sprites ({len(blocked)}): {blocked[:5]}\n")
         raise SystemExit(1)
     return passed_cnt, prov_cnt, waived_cnt
+
+
+def _beodeul_edge_cell(e: Image.Image, b: int, d: int, void_rgba: tuple[int, int, int, int]) -> Image.Image:
+    """Exact Beodeul 8px wall-top thickness border cell (scripts/content/beodeul-interiors/bake.py)."""
+    out = Image.new("RGBA", (T, T), void_rgba)
+    top, bot = e.crop((16, 8, 32, 16)), e.crop((16, 32, 32, 40))
+    left, right = e.crop((8, 16, 16, 32)), e.crop((32, 16, 40, 32))
+    post = {
+        "nw": e.crop((8, 8, 16, 16)),
+        "ne": e.crop((32, 8, 40, 16)),
+        "sw": e.crop((8, 32, 16, 40)),
+        "se": e.crop((32, 32, 40, 40)),
+    }
+    S, N, W, E = b & 1, b & 2, b & 4, b & 8
+    if S:
+        out.paste(top, (0, 8), top)
+    if N:
+        out.paste(bot, (0, 0), bot)
+    if E:
+        out.paste(left, (8, 0), left)
+    if W:
+        out.paste(right, (0, 0), right)
+    for q, (ox, oy), on in (
+        ("nw", (8, 8), (S and E) or (d & 2)),
+        ("ne", (0, 8), (S and W) or (d & 1)),
+        ("sw", (8, 0), (N and E) or (d & 8)),
+        ("se", (0, 0), (N and W) or (d & 4)),
+    ):
+        if on:
+            out.paste(post[q], (ox, oy), post[q])
+    return out
+
+
+def _beodeul_corner_keys() -> list[tuple[int, int]]:
+    keys = []
+    for b in range(32):
+        S, N, W, E = b & 1, b & 2, b & 4, b & 8
+        ok = [bit for bit, (p, q) in ((1, (S, W)), (2, (S, E)), (4, (N, W)), (8, (N, E))) if not p and not q]
+        for d in range(1, 16):
+            if d and all((d & bit) == 0 or bit in ok for bit in (1, 2, 4, 8)):
+                keys.append((b, d))
+    return keys
 
 
 def bake_v2(dry: bool = False) -> dict:
@@ -726,43 +875,27 @@ def bake_v2(dry: bool = False) -> dict:
         mine[tid] = (cell_im, pass_obj, prio, meta_obj)
         return tid
 
-    # A) 20 Sliced 16x16 Outdoor Terrains
+    # A) 20 Sliced 16x16 Outdoor Terrains (keep pinned tile slots intact for backward compatibility; omitted from active tileGroups)
     for sid, sp, ko_label, tags, is_blocked in sliced:
         cell_im = Image.open(sp).convert("RGBA")
         role = "water" if is_blocked else "terrain"
-        tid = alloc_slot(
+        alloc_slot(
             f"wzv2:ter:{sid}",
             cell_im,
             SOLID if is_blocked else PASS,
             "lower",
             {
                 "label": ko_label,
-                "description": f"{ko_label} — {'걸을 수 없는 검은 호수 수면(막힘).' if is_blocked else '걸을 수 있는 야외 바닥.'} (3/4 관문 미통과 — 오너 면제 {WAIVER_BATCH_ID})",
+                "description": f"{ko_label} (구형 v2 낱칸 — v3 4x4/오토타일로 대체됨).",
                 "role": role,
                 "passage": "solid" if is_blocked else "passable",
                 "defaultLayer": "lower",
-                "tags": ["wizarding", "마법학교", *tags],
+                "tags": ["wizarding", "retired", *tags],
                 "source": "bundled-default",
                 "confidence": "high",
                 "repeatability": "repeat",
             },
         )
-        new_groups.append({
-            "id": f"wz:{sid}",
-            "name": ko_label,
-            "role": role,
-            "defaultLayer": "lower",
-            "layerHome": "lower",
-            "tileIds": [tid],
-            "description": ko_label,
-            "placementRules": (
-                "걸을 수 없는 검은 호수 수면 칸(막힘, 아래층). 호수·물가에만 칠하며 통행길로는 쓰지 않는다."
-                if is_blocked
-                else "걸을 수 있는 마법학교·호그스미드 야외 바닥 칸(아래층). 넓게 이어 칠한다."
-            ),
-            "source": "bundled-default",
-            "confidence": "high",
-        })
 
     # B) 10 Enterable Outdoor Buildings
     blds_group_tids: list[int] = []
@@ -825,14 +958,19 @@ def bake_v2(dry: bool = False) -> dict:
             },
         })
 
-    # C) Outdoor Structures, Gate, Bridge, Cloister Walls, Towers, Trees & Props
+    # C) Outdoor Structures, Gate, Bridge, Cloister Walls, Towers, Trees & Props (v2 + v4 seasonal/highland flora)
     props_group_tids: list[int] = []
     bridge_deck_tids: list[int] = []
-    for pid, _gkind, mode, w, h, ko, desc, tags in OUTDOOR_STRUCTS_PROPS:
-        im = Image.open(PIECES_DIR / f"{pid}.png").convert("RGBA")
+    combined_outdoor_props = [
+        *(("v2", PIECES_DIR, WAIVER_BATCH_ID, *entry) for entry in OUTDOOR_STRUCTS_PROPS),
+        *(("v4", V4_PIECES_DIR, V4_WAIVER_BATCH_ID, *entry) for entry in V4_OUTDOOR_PROPS),
+    ]
+    for gen_ver, pdir, wbatch, pid, _gkind, mode, w, h, ko, desc, tags in combined_outdoor_props:
+        im = Image.open(pdir / f"{pid}.png").convert("RGBA")
         assert im.size == (w * T, h * T), f"{pid}: {im.size}"
         assert_clean_fable_sprite(im, pid)
         expected_kits[pid] = im
+        pin_ns = "wzv2:out" if gen_ver == "v2" else "wzv4:out"
         krows = []
         for ry in range(h):
             los = [-1] * w
@@ -844,13 +982,13 @@ def bake_v2(dry: bool = False) -> dict:
                 if mode == "bridge" and ry == 1:
                     # Walkable lower-layer stone bridge deck across Black Lake water!
                     tid = alloc_slot(
-                        f"wzv2:out:{pid}:{rx},{ry}",
+                        f"{pin_ns}:{pid}:{rx},{ry}",
                         cell,
                         PASS,
                         "lower",
                         {
                             "label": f"{ko} 상판 ({rx+1},{ry+1})",
-                            "description": f"{desc} 물 위를 건너는 돌다리 통행 상판. (3/4 관문 미통과 — 오너 면제 {WAIVER_BATCH_ID})",
+                            "description": f"{desc} 물 위를 건너는 돌다리 통행 상판. (3/4 관문 미통과 — 오너 면제 {wbatch})",
                             "role": "terrain",
                             "passage": "passable",
                             "defaultLayer": "lower",
@@ -876,13 +1014,13 @@ def bake_v2(dry: bool = False) -> dict:
                         is_pass = (ry < h - 1)
                         role = "prop"
                     tid = alloc_slot(
-                        f"wzv2:out:{pid}:{rx},{ry}",
+                        f"{pin_ns}:{pid}:{rx},{ry}",
                         cell,
                         PASS if is_pass else SOLID,
                         "upper",
                         {
                             "label": f"{ko} ({rx+1},{ry+1})",
-                            "description": f"{desc} (3/4 관문 미통과 — 오너 면제 {WAIVER_BATCH_ID})",
+                            "description": f"{desc} (3/4 관문 미통과 — 오너 면제 {wbatch})",
                             "role": role,
                             "passage": "passable" if is_pass else "solid",
                             "defaultLayer": "upper",
@@ -899,7 +1037,7 @@ def bake_v2(dry: bool = False) -> dict:
 
         kit_role = "building" if mode == "arch" else ("wall" if mode == "wall" else "prop")
         kit_ai = {
-            "description": f"{ko} {w}×{h}칸. {desc} — 3/4 관문 미통과 — 오너 면제({WAIVER_BATCH_ID}).",
+            "description": f"{ko} {w}×{h}칸. {desc} — 3/4 관문 미통과 — 오너 면제({wbatch}).",
             "placementRules": (
                 "물 위에 놓는 구름다리 — 가운데 줄(y=1) 상판으로 건넌다."
                 if mode == "bridge"
@@ -970,7 +1108,7 @@ def bake_v2(dry: bool = False) -> dict:
             "confidence": "high",
         })
 
-    # D) Indoor Floors (6 x 2x2 x 4 shadow variants = 96 tiles) & Walls (5 x 2x2 x 2 west-shade = 40 tiles)
+    # D) Keep historical v2 floor/wall/door pinned slots intact on out_sheet for backward compatibility (retired from RoomSpec)
     TOP_FOOT = (-2, -1, -1)
     WEST_SH = (-2, -2, -1, -1, -1, 0)
     WALL_TOP = (-2, -2, -1, -1)
@@ -978,7 +1116,6 @@ def bake_v2(dry: bool = False) -> dict:
     for fid, ko_name, tags in INDOOR_FLOORS:
         src = np.array(Image.open(PIECES_DIR / f"{fid}.png").convert("RGBA"))
         cols, rows = src.shape[1] // T, src.shape[0] // T
-        ftiles = []
         for cy in range(rows):
             for cx in range(cols):
                 base = src[cy * T:(cy + 1) * T, cx * T:(cx + 1) * T]
@@ -987,72 +1124,59 @@ def bake_v2(dry: bool = False) -> dict:
                 v2 = shade_cols(base, WEST_SH)
                 v3 = shade_cols(v1, WEST_SH)
                 for sh_i, varr in enumerate((v0, v1, v2, v3)):
-                    tid = alloc_slot(
+                    alloc_slot(
                         f"wzv2:in:floor:{fid}:{cy}_{cx}_{sh_i}",
                         Image.fromarray(varr, "RGBA"),
                         PASS,
                         "lower",
                         {
                             "label": f"{ko_name} ({cx+1},{cy+1}, 그림자 {sh_i})",
-                            "description": f"마법학교 방 짓기 실내 바닥 — {ko_name}.",
+                            "description": f"구형 v2 실내 바닥 — v3 4x4 저대비 바닥으로 대체됨.",
                             "role": "terrain",
                             "passage": "passable",
                             "defaultLayer": "lower",
-                            "tags": ["wizarding", "room-kit", "방 짓기", "실내", *tags],
+                            "tags": ["wizarding", "retired", "실내", *tags],
                             "source": "bundled-default",
                             "confidence": "high",
                             "repeatability": "fixed",
                         },
                     )
-                    ftiles.append(tid)
-        rs["floors"][fid] = {"ko": ko_name, "cols": cols, "rows": rows, "tiles": ftiles}
 
     for wid, ko_name, tags in INDOOR_WALLS:
         src1 = np.array(Image.open(PIECES_DIR / f"{wid}.png").convert("RGBA"))
         src = np.concatenate([src1, src1], axis=1)  # 32x32 (cols=2)
         src_shaded = shade_rows(src, WALL_TOP)
-        wtiles = []
         for ry in range(2):
             for cx in range(2):
                 cell = src_shaded[ry * T:(ry + 1) * T, cx * T:(cx + 1) * T]
                 for west in (0, 1):
                     varr = shade_cols(cell, WEST_SH) if west else cell
-                    tid = alloc_slot(
+                    alloc_slot(
                         f"wzv2:in:wall:{wid}:{ry}_{cx}_{west}",
                         Image.fromarray(varr, "RGBA"),
                         SOLID,
                         "lower",
                         {
                             "label": f"{ko_name} ({cx+1},{ry+1}{' 서쪽' if west else ''})",
-                            "description": f"마법학교 방 짓기 실내 벽면 — {ko_name}.",
+                            "description": f"구형 v2 실내 벽면 — v4 3x2 버들항 표준 벽면으로 대체됨.",
                             "role": "wall",
                             "passage": "solid",
                             "defaultLayer": "lower",
-                            "tags": ["wizarding", "room-kit", "방 짓기", "실내", *tags],
+                            "tags": ["wizarding", "retired", "실내", *tags],
                             "source": "bundled-default",
                             "confidence": "high",
                             "repeatability": "fixed",
                         },
                     )
-                    wtiles.append(tid)
-        rs["walls"][wid] = {"ko": ko_name, "cols": 2, "tiles": wtiles}
 
-    # E) Partition Door (`wz-v2-in-door-gothic`)
-    door_im = Image.open(PIECES_DIR / "wz-v2-in-door-gothic.png").convert("RGBA")
-    assert_clean_fable_sprite(door_im, "wz-v2-in-door-gothic")
-    # Build matching dark slate/stone lintel in fable-city ramp
-    lintel_arr = np.zeros((16, 16, 4), dtype=np.uint8)
-    sl = RAMPS["kawara"]
-    st = RAMPS["stone"]
-    for y in range(16):
-        for x in range(16):
-            col = sl[0] if (x + y) % 2 else sl[1]
-            if y >= 12:
-                col = (st[3], st[2], st[1], sl[0])[y - 12]
-            lintel_arr[y, x] = (*col, 255)
+    # Historical v2 gothic door slots preserved on sheet; superseded by 3-row door-gothic-arch below
+    door_im_v2 = Image.open(PIECES_DIR / "wz-v2-in-door-gothic.png").convert("RGBA")
+    assert_clean_fable_sprite(door_im_v2, "wz-v2-in-door-gothic")
+    full_door_im = Image.open(V4_PIECES_DIR / "door-gothic-arch.png").convert("RGBA")
+    assert_clean_fable_sprite(full_door_im, "door-gothic-arch")
     lintel_tid = alloc_slot(
         "wzv2:in:door:wz-v2-in-door-gothic:lintel",
-        Image.fromarray(lintel_arr, "RGBA"),
+        full_door_im.crop((0, 0, T, T)),
         PASS,
         "upper",
         {
@@ -1070,7 +1194,7 @@ def bake_v2(dry: bool = False) -> dict:
     )
     d_up_tid = alloc_slot(
         "wzv2:in:door:wz-v2-in-door-gothic:upper",
-        door_im.crop((0, 0, T, T)),
+        full_door_im.crop((0, T, T, 2 * T)),
         PASS,
         "upper",
         {
@@ -1088,7 +1212,7 @@ def bake_v2(dry: bool = False) -> dict:
     )
     d_lo_tid = alloc_slot(
         "wzv2:in:door:wz-v2-in-door-gothic:lower",
-        door_im.crop((0, T, T, 2 * T)),
+        full_door_im.crop((0, 2 * T, T, 3 * T)),
         PASS,
         "lower",
         {
@@ -1105,22 +1229,77 @@ def bake_v2(dry: bool = False) -> dict:
             "repeatability": "fixed",
         },
     )
-    rs["objects"]["wz-v2-in-door-gothic"] = {
-        "ko": "마법학교 황동 징 박힌 고딕 아치 열린 통로문",
-        "w": 1, "h": 0, "up": 0, "kind": "door", "surface": False,
+
+    # Preserve baseline Phase-7 wz-ogv2-* RoomSpec entries from previous roomspec before rebuilding rs cleanly
+    prior_ogv2_rs = {
+        k: v for k, v in rs.get("objects", {}).items()
+        if k.startswith("wz-ogv2-")
+    }
+    clean_objs: collections.OrderedDict[str, dict] = collections.OrderedDict()
+
+    # E) v4 Partition Doors & Open 3/4 Sidedoors (placed first so handInterior doorOf("door"|"sidedoor") selects defaults!)
+    clean_objs["wz-v2-in-door-gothic"] = {
+        "ko": "마법학교 석조 고딕 아치 열린 통로문",
+        "w": 1, "h": 0, "up": 0, "kind": "door", "surface": False, "use": ["walk"],
         "desc": "가로 칸막이 1칸 틈에 다는 고딕 첨두 아치 열린 실내 통로문.",
         "tags": ["문", "고딕문", "실내"],
         "place": "가로 칸막이 1칸 틈.",
         "category": "wz-door", "category_ko": "문",
         "cells": [[0, 0, lintel_tid, 3], [0, 1, d_up_tid, 3], [0, 2, d_lo_tid, 2]],
     }
+    for did, stem, dkind, ko, desc, tags in V4_DOORS:
+        if did == "wz-v2-in-door-gothic":
+            continue
+        dim = Image.open(V4_PIECES_DIR / f"{stem}.png").convert("RGBA")
+        assert dim.size == (T, 3 * T), f"{did}: {dim.size}"
+        assert_clean_fable_sprite(dim, did)
+        dcells = []
+        for ry in range(3):
+            dy = ry if dkind == "door" else (ry - 2)
+            sill = ry == 2
+            tid = alloc_slot(
+                f"wzv4:in:{dkind}:{did}:{ry}",
+                dim.crop((0, ry * T, T, (ry + 1) * T)),
+                PASS,
+                "lower" if sill else "upper",
+                {
+                    "label": f"{ko} ({ry+1}/3)",
+                    "description": f"{desc} (3/4 관문 미통과 — 오너 면제 {V4_WAIVER_BATCH_ID})",
+                    "role": "prop",
+                    "passage": "passable",
+                    "defaultLayer": "upper",
+                    **({"locked": True} if sill else {}),
+                    "layerBacking": "none",
+                    "tags": ["wizarding", "실내", *tags],
+                    "source": "bundled-default",
+                    "confidence": "high",
+                    "repeatability": "fixed",
+                },
+            )
+            dcells.append([0, dy, tid, 2 if sill else 3])
+        clean_objs[did] = {
+            "ko": ko, "w": 1, "h": 0, "up": 0, "kind": dkind, "surface": False, "use": ["walk"],
+            "desc": desc, "tags": tags,
+            "place": "가로 칸막이 1칸 틈." if dkind == "door" else "세로 칸막이 3줄 틈의 통로 칸.",
+            "category": "wz-door", "category_ko": "문", "cells": dcells,
+        }
 
-    # F) 20 Indoor Furniture Objects -> RoomSpec + structureKits
+    # Add baseline Phase-7 wz-ogv2-* furniture, then overwrite the 3 upgraded v4 ogv2 items in both clean_objs and new_kits
+    for ok, ov in prior_ogv2_rs.items():
+        clean_objs[ok] = ov
+
+    # F) Indoor Furniture (20 v2 + 3 upgraded ogv2 + 3 v4 wall hangings) -> clean_objs + new_kits
     in_obj_tids: list[int] = []
-    for oid, w, h, up, okind, _gkind, use, ko, desc, tags, cat, cat_ko in INDOOR_OBJECTS:
-        im = Image.open(PIECES_DIR / f"{oid}.png").convert("RGBA")
+    combined_indoor_objs = [
+        *(("v2", PIECES_DIR, WAIVER_BATCH_ID, *entry) for entry in INDOOR_OBJECTS),
+        *(("v4", V4_PIECES_DIR, V4_WAIVER_BATCH_ID, *entry) for entry in V4_OGV2_UPGRADES),
+        *(("v4", V4_PIECES_DIR, V4_WAIVER_BATCH_ID, *entry) for entry in V4_WALL_HANGINGS),
+    ]
+    for gen_ver, pdir, wbatch, oid, w, h, up, okind, _gkind, use, ko, desc, tags, cat, cat_ko in combined_indoor_objs:
+        im = Image.open(pdir / f"{oid}.png").convert("RGBA")
         assert_clean_fable_sprite(im, oid)
         expected_kits[oid] = im
+        pin_ns = "wzv2:in:obj" if gen_ver == "v2" else "wzv4:in:obj"
         rows_px = im.height // T
         top_dy = 0 if okind == "hang" else -(up // T)
         cells = []
@@ -1136,13 +1315,13 @@ def bake_v2(dry: bool = False) -> dict:
                 is_walk = (okind == "hang") or (dy < 0)
                 layer = 3 if is_walk else 2
                 tid = alloc_slot(
-                    f"wzv2:in:obj:{oid}:{rx},{ry}",
+                    f"{pin_ns}:{oid}:{rx},{ry}",
                     cell,
                     PASS if is_walk else SOLID,
                     "upper",
                     {
                         "label": f"{ko} ({rx+1},{ry+1})",
-                        "description": f"{desc} (3/4 관문 미통과 — 오너 면제 {WAIVER_BATCH_ID})",
+                        "description": f"{desc} (3/4 관문 미통과 — 오너 면제 {wbatch})",
                         "role": "prop",
                         "passage": "passable" if is_walk else "solid",
                         "defaultLayer": "upper",
@@ -1158,7 +1337,7 @@ def bake_v2(dry: bool = False) -> dict:
                 ups.append(tid)
             krows.append({"tiles": [-1] * w, "upperTiles": ups})
 
-        rs["objects"][oid] = {
+        clean_objs[oid] = {
             "ko": ko, "w": w, "h": h, "up": up, "kind": okind, "surface": False,
             "use": use, "desc": desc, "tags": tags, "place": PLACE[okind],
             "category": cat, "category_ko": cat_ko, "cells": cells,
@@ -1174,7 +1353,7 @@ def bake_v2(dry: bool = False) -> dict:
             "rows": krows,
             "learnedFrom": "db-authored",
             "ai": {
-                "description": f"{desc} — 3/4 관문 미통과 — 오너 면제({WAIVER_BATCH_ID}).",
+                "description": f"{desc} — 3/4 관문 미통과 — 오너 면제({wbatch}).",
                 "placementRules": PLACE[okind],
                 "tags": ["wizarding", "실내", *tags, ko],
                 "role": "prop",
@@ -1185,6 +1364,72 @@ def bake_v2(dry: bool = False) -> dict:
                 "confidence": "high",
                 "snap": snap_val,
                 "anchor": {"dx": w // 2, "dy": max(0, rows_px - 1)},
+            },
+        })
+
+    # F2) v4 Grounded 3/4 Stone & Oak Stairs (4) -> clean_objs + new_kits + wz:wz-v4-stairs group
+    stairs_group_tids: list[int] = []
+    for sid, w, h, sdir, ko, desc, tags in V4_STAIRS:
+        im = Image.open(V4_PIECES_DIR / f"{sid}.png").convert("RGBA")
+        assert im.size == (w * T, h * T), f"{sid}: {im.size}"
+        assert_clean_fable_sprite(im, sid)
+        expected_kits[sid] = im
+        cells = []
+        krows = []
+        for ry in range(h):
+            los = [-1] * w
+            for rx in range(w):
+                cell = im.crop((rx * T, ry * T, rx * T + T, ry * T + T))
+                if not np.asarray(cell)[:, :, 3].any():
+                    continue
+                tid = alloc_slot(
+                    f"wzv4:stair:{sid}:{rx},{ry}",
+                    cell,
+                    PASS,
+                    "lower",
+                    {
+                        "label": f"{ko} ({rx+1},{ry+1})",
+                        "description": f"{desc} (3/4 관문 미통과 — 오너 면제 {V4_WAIVER_BATCH_ID})",
+                        "role": "stairs",
+                        "passage": "passable",
+                        "defaultLayer": "lower",
+                        "tags": ["wizarding", *tags, ko],
+                        "source": "bundled-default",
+                        "confidence": "high",
+                        "repeatability": "fixed",
+                    },
+                )
+                stairs_group_tids.append(tid)
+                cells.append([rx, ry, tid, 2])
+                los[rx] = tid
+            krows.append({"tiles": los, "upperTiles": [-1] * w})
+        clean_objs[sid] = {
+            "ko": ko, "w": w, "h": h, "up": 0, "kind": "flat", "surface": False,
+            "stairs": sdir, "use": ["walk"], "desc": desc, "tags": tags,
+            "place": "실내·성채 바닥 배치(밟고 층 이동).",
+            "category": "wz-hall", "category_ko": "대연회장·복도", "cells": cells,
+        }
+        new_kits.append({
+            "id": sid,
+            "kind": "section",
+            "name": ko,
+            "width": w,
+            "height": h,
+            "tileSize": 16,
+            "rows": krows,
+            "learnedFrom": "db-authored",
+            "ai": {
+                "description": f"{desc} — 3/4 관문 미통과 — 오너 면제({V4_WAIVER_BATCH_ID}).",
+                "placementRules": "실내·야외 층 이동 지점에 배치한다.",
+                "tags": ["wizarding", *tags, ko],
+                "role": "prop",
+                "repeatability": "fixed",
+                "layerHome": "lower",
+                "themes": ["마법 학교"],
+                "origin": "ai",
+                "confidence": "high",
+                "snap": "floor",
+                "anchor": {"dx": w // 2, "dy": h - 1},
             },
         })
 
@@ -1201,8 +1446,22 @@ def bake_v2(dry: bool = False) -> dict:
             "source": "bundled-default",
             "confidence": "high",
         })
+    if stairs_group_tids:
+        new_groups.append({
+            "id": "wz:wz-v4-stairs",
+            "name": "마법학교·호그스미드 석조·참나무 계단",
+            "role": "prop",
+            "defaultLayer": "lower",
+            "layerHome": "lower",
+            "tileIds": sorted(set(stairs_group_tids)),
+            "description": "성채 석조 및 참나무 오르막·내리막 3/4 계단 칸 모음.",
+            "placementRules": "계단 키트(wz-v4-stair-*) 단위로 배치한다.",
+            "source": "bundled-default",
+            "confidence": "high",
+        })
 
-    # G) v3 4x4 Seamless Outdoor Base Grounds (2 x 16 = 32 tiles)
+    # G) v3 4x4 Seamless Outdoor Base Grounds (2 x 16 = 32 tiles — placed at FRONT of new_groups so grassIds picks v3!)
+    v3_terrain_groups: list[dict] = []
     for gid, ko_name, tags in V3_OUTDOOR_GROUNDS:
         src_im = Image.open(V3_PIECES_DIR / f"{gid}.png").convert("RGBA")
         assert_clean_fable_sprite(src_im, gid)
@@ -1228,7 +1487,7 @@ def bake_v2(dry: bool = False) -> dict:
                     },
                 )
                 gtids.append(tid)
-        new_groups.append({
+        v3_terrain_groups.append({
             "id": f"wz:{gid}",
             "name": ko_name,
             "role": "terrain",
@@ -1303,7 +1562,7 @@ def bake_v2(dry: bool = False) -> dict:
             "layer": "lower",
             "edgeConnects": True,
         })
-        new_groups.append({
+        v3_terrain_groups.append({
             "id": f"wz:wz-v3-at-{at_id}",
             "name": ko_name,
             "role": role,
@@ -1315,8 +1574,9 @@ def bake_v2(dry: bool = False) -> dict:
             "source": "bundled-default",
             "confidence": "high",
         })
+    new_groups = v3_terrain_groups + new_groups
 
-    # I) v3 Calm 4x4 Indoor Floors (8 x 16 x 4 shadow variants = 512 tiles, whisper-soft ~4 dL wall shadows!)
+    # I) v3 Calm 4x4 Indoor Floors (8 x 16 x 4 shadow variants = 512 tiles) + v4 Beodeul-Standard Walls, Void & 8px Edges
     def _oklab_vec(rgb: tuple[int, int, int]) -> tuple[float, float, float]:
         def _lin(v: int) -> float:
             x = v / 255.0
@@ -1352,6 +1612,7 @@ def bake_v2(dry: bool = False) -> dict:
                     out[y, x, :3] = _soft_dark_map.get(rgb_k, rgb_k)
         return out
 
+    clean_floors: collections.OrderedDict[str, dict] = collections.OrderedDict()
     for fid, ko_name, tags in V3_INDOOR_FLOORS:
         src = np.array(Image.open(V3_PIECES_DIR / f"{fid}.png").convert("RGBA"))
         cols, rows = src.shape[1] // T, src.shape[0] // T
@@ -1382,7 +1643,117 @@ def bake_v2(dry: bool = False) -> dict:
                         },
                     )
                     ftiles.append(tid)
-        rs["floors"][fid] = {"ko": ko_name, "cols": cols, "rows": rows, "tiles": ftiles}
+        clean_floors[fid] = {"ko": ko_name, "cols": cols, "rows": rows, "tiles": ftiles}
+    # Backward-compatible floor alias required by roomKit baseline checks
+    clean_floors["castle-floor-flag"] = dict(clean_floors["wz-v3-in-floor-flagstone"])
+
+    # J) v4 Calm 3x2 (48x32) Beodeul-Standard Indoor Walls + Solid Dark Void + 8px Wall-Top Edges & Corners
+    clean_walls: collections.OrderedDict[str, dict] = collections.OrderedDict()
+    for wid, stem, ko_name, tags in V4_WALLS:
+        src = np.array(Image.open(V4_PIECES_DIR / f"{stem}.png").convert("RGBA"))
+        assert src.shape[:2] == (2 * T, 3 * T), f"{wid}: {src.shape}"
+        src_shaded = _soft_shade(src, rows=2)
+        wtiles = []
+        for ry in range(2):
+            for cx in range(3):
+                cell = src_shaded[ry * T:(ry + 1) * T, cx * T:(cx + 1) * T]
+                for west in (0, 1):
+                    varr = _soft_shade(cell, cols=2) if west else cell
+                    tid = alloc_slot(
+                        f"wzv4:in:wall:{wid}:{ry}_{cx}_{west}",
+                        Image.fromarray(varr, "RGBA"),
+                        SOLID,
+                        "lower",
+                        {
+                            "label": f"{ko_name} ({cx+1},{ry+1}{' 서쪽' if west else ''})",
+                            "description": f"마법학교 방 짓기 3열 버들항 표준 실내 벽면 — {ko_name}. (3/4 관문 미통과 — 오너 면제 {V4_WAIVER_BATCH_ID})",
+                            "role": "wall",
+                            "passage": "solid",
+                            "defaultLayer": "lower",
+                            "tags": ["wizarding", "room-kit", "방 짓기", "실내", *tags],
+                            "source": "bundled-default",
+                            "confidence": "high",
+                            "repeatability": "fixed",
+                        },
+                    )
+                    wtiles.append(tid)
+        clean_walls[wid] = {"ko": ko_name, "cols": 3, "tiles": wtiles}
+    # Backward-compatible wall alias required by roomKit baseline checks
+    clean_walls["castle"] = dict(clean_walls["wz-v2-in-wall-castle-arch"])
+
+    void_rgba = (*RAMPS["kawara"][0], 255)
+    void_tid = alloc_slot(
+        "wzv4:in:void",
+        Image.new("RGBA", (T, T), void_rgba),
+        SOLID,
+        "lower",
+        {
+            "label": "마법학교 실내 바깥 어둠(void)",
+            "description": "방 밖 공허를 채우는 고요한 단색 어둠 칸.",
+            "role": "wall",
+            "passage": "solid",
+            "defaultLayer": "lower",
+            "tags": ["wizarding", "room-kit", "방 짓기", "실내"],
+            "source": "bundled-default",
+            "confidence": "high",
+            "repeatability": "fixed",
+        },
+    )
+
+    clean_ceilings: collections.OrderedDict[str, list[int]] = collections.OrderedDict()
+    clean_corners: collections.OrderedDict[str, dict[str, int]] = collections.OrderedDict()
+    ckeys = _beodeul_corner_keys()
+    for eid, stem, ko_edge in V4_EDGES:
+        e_im = Image.open(V4_PIECES_DIR / f"{stem}.png").convert("RGBA")
+        assert e_im.size == (3 * T, 3 * T), f"{eid}: {e_im.size}"
+        assert_clean_fable_sprite(e_im, stem)
+        clean_ceilings[eid] = [
+            alloc_slot(
+                f"wzv4:in:edge:{eid}:{b}",
+                _beodeul_edge_cell(e_im, b, 0, void_rgba),
+                SOLID,
+                "lower",
+                {
+                    "label": f"{ko_edge} ({b})",
+                    "description": f"방 둘레 8px 벽 윗면 두께 테두리 — {ko_edge}.",
+                    "role": "wall",
+                    "passage": "solid",
+                    "defaultLayer": "lower",
+                    "tags": ["wizarding", "room-kit", "벽 윗면", "실내"],
+                    "source": "bundled-default",
+                    "confidence": "high",
+                    "repeatability": "fixed",
+                },
+            )
+            for b in range(32)
+        ]
+        clean_corners[eid] = {
+            f"{b}:{d}": alloc_slot(
+                f"wzv4:in:edge:{eid}:{b}:{d}",
+                _beodeul_edge_cell(e_im, b, d, void_rgba),
+                SOLID,
+                "lower",
+                {
+                    "label": f"{ko_edge} 모서리 ({b}:{d})",
+                    "description": f"방 둘레 8px 벽 윗면 모서리 기둥 — {ko_edge}.",
+                    "role": "wall",
+                    "passage": "solid",
+                    "defaultLayer": "lower",
+                    "tags": ["wizarding", "room-kit", "벽 윗면", "실내"],
+                    "source": "bundled-default",
+                    "confidence": "high",
+                    "repeatability": "fixed",
+                },
+            )
+            for b, d in ckeys
+        }
+
+    rs["void"] = void_tid
+    rs["floors"] = clean_floors
+    rs["walls"] = clean_walls
+    rs["ceilings"] = clean_ceilings
+    rs["ceilingCorners"] = clean_corners
+    rs["objects"] = clean_objs
 
     # Assemble updated sheet & tileset arrays (preserving ALL previous pinned cells & metadata!)
     total_rows = math.ceil(count / TPR)
@@ -1413,28 +1784,59 @@ def bake_v2(dry: bool = False) -> dict:
     ts["count"] = count
     ts["libraryEnd"] = count
 
-    # Replace any existing v2/v3 groups, autotiles & kits and normalize Phase 7 wall snap -> wall-north
-    new_group_ids = {g["id"] for g in new_groups}
-    ts["tileGroups"] = [
-        g for g in ts["tileGroups"]
-        if g["id"] not in new_group_ids and not g["id"].startswith(("wz:wz-v2-", "wz:wz-v3-"))
-    ] + new_groups
-
-    new_at_ids = {a["id"] for a in new_autotiles}
-    ts["autotileGroups"] = [
-        a for a in (ts.get("autotileGroups") or [])
-        if a["id"] not in new_at_ids and not a["id"].startswith("wz-v3-at-")
-    ] + new_autotiles
+    # Purge ALL broken legacy v1/v2 tileGroups and autotileGroups — keep ONLY clean v3/v4/v2 groups & v3 47-blob autotiles!
+    ts["tileGroups"] = new_groups
+    ts["autotileGroups"] = new_autotiles
 
     new_kit_ids = {k["id"] for k in new_kits}
     kept_kits = []
     for k in ts["structureKits"]:
-        if k["id"] in new_kit_ids or k["id"].startswith("wz-v2-"):
+        if k["id"] in new_kit_ids or k["id"].startswith(("wz-v2-", "wz-v4-")):
             continue
         if k["id"].startswith("wz-ogv2-") and isinstance(k.get("ai"), dict) and k["ai"].get("snap") == "wall":
             k["ai"]["snap"] = "wall-north"
         kept_kits.append(k)
     ts["structureKits"] = kept_kits + new_kits
+
+    # Mark unused legacy tileMeta entries (not referenced by any non-retired kit, active group, autotile, anim, or RoomSpec) as retired
+    ret_doc = json.loads((ROOT / "src/assets/retiredObjects.json").read_text(encoding="utf-8"))
+    wz_retired_ids = set(ret_doc.get("objects", {}).get("wizarding_world", {}).keys())
+    active_tids: set[int] = {0, rs["void"]}
+    for ag in ts["autotileGroups"]:
+        active_tids.update(t for t in ag.get("memberTileIds", []) if t >= 0)
+    for tg in ts["tileGroups"]:
+        active_tids.update(t for t in tg.get("tileIds", []) if t >= 0)
+    for st in ts.get("animationStrips") or []:
+        bt = st.get("baseTile", -1)
+        fr = st.get("frames", 1)
+        if bt >= 0:
+            active_tids.update(range(bt, bt + fr))
+    for k in ts["structureKits"]:
+        if k["id"] in wz_retired_ids:
+            continue
+        for r_obj in k.get("rows") or []:
+            active_tids.update(t for t in (r_obj.get("tiles") or []) if t >= 0)
+            active_tids.update(t for t in (r_obj.get("upperTiles") or []) if t >= 0)
+    for c_arr in rs["ceilings"].values():
+        active_tids.update(c_arr)
+    for c_map in rs["ceilingCorners"].values():
+        active_tids.update(c_map.values())
+    for f_obj in rs["floors"].values():
+        active_tids.update(f_obj["tiles"])
+    for w_obj in rs["walls"].values():
+        active_tids.update(w_obj["tiles"])
+    for o_obj in rs["objects"].values():
+        active_tids.update(c[2] for c in o_obj["cells"] if c[2] >= 0)
+
+    for tid in range(1, count):
+        if tid in active_tids:
+            continue
+        m = ts["tileMeta"][tid]
+        if isinstance(m, dict):
+            cur_tags = list(m.get("tags") or [])
+            if "retired" not in cur_tags:
+                cur_tags.append("retired")
+                m["tags"] = cur_tags
 
     # Definition check & kit reassembly verification (explicit RuntimeError so python -O preserves them!)
     chk = BL.check_definition(ts, TPR)

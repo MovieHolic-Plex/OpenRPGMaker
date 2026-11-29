@@ -142,6 +142,13 @@
       "count": 60
     },
     {
+      "id": "wizarding-ogv2-v3",
+      "spec": "tiledata/wizarding-ogv2-v3/spec.json",
+      "piecesDir": "tiledata/wizarding-ogv2-v3/pieces",
+      "packDir": "tiledata/wizarding-ogv2-v3/dist-pack",
+      "count": 15
+    },
+    {
       "id": "wizarding-ogv2-v2",
       "spec": "tiledata/wizarding-ogv2-v2/spec.json",
       "piecesDir": "tiledata/wizarding-ogv2-v2/pieces",
@@ -149,11 +156,11 @@
       "count": 64
     },
     {
-      "id": "wizarding-ogv2-v3",
-      "spec": "tiledata/wizarding-ogv2-v3/spec.json",
-      "piecesDir": "tiledata/wizarding-ogv2-v3/pieces",
-      "packDir": "tiledata/wizarding-ogv2-v3/dist-pack",
-      "count": 15
+      "id": "wizarding-ogv2-v4",
+      "spec": "tiledata/wizarding-ogv2-v4/spec.json",
+      "piecesDir": "tiledata/wizarding-ogv2-v4/pieces",
+      "packDir": "tiledata/wizarding-ogv2-v4/dist-pack",
+      "count": 28
     }
   ]
 }

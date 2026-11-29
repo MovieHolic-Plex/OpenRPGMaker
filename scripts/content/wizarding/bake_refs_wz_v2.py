@@ -253,7 +253,7 @@ def validate_indoor(sc: dict) -> list[tuple[str, int, int]]:
 
 def build_outdoor_tampers(d: dict) -> list[tuple[str, str, dict, list[tuple[int, int, int, int]]]]:
     out = []
-    grass_tid = next(g["tileIds"][0] for g in DATA["tileGroups"] if g["id"] == "wz:wz-v2-ter-highland-grass-a")
+    grass_tid = next(g["tileIds"][0] for g in DATA["tileGroups"] if g["id"] == "wz:wz-v3-ter-highland-grass")
     b0 = d["buildings"][0]
     # 1) 문 앞 접근칸 막힘
     t1 = json.loads(json.dumps(d))
@@ -279,7 +279,7 @@ def build_outdoor_tampers(d: dict) -> list[tuple[str, str, dict, list[tuple[int,
     # 4) 검은 호수 물줄기로 가로막고 다리 제거(시작 칸에서 북쪽 본관 고립)
     t4 = json.loads(json.dumps(d))
     W = t4["width"]
-    water_tid = next(g["tileIds"][0] for g in DATA["tileGroups"] if g["id"] == "wz:wz-v2-ter-black-lake-a")
+    water_tid = next(g["tileIds"][0] for g in DATA["tileGroups"] if g["id"] == "wz:wz-v3-at-black-lake")
     ry = d["height"] // 2
     for x in range(W):
         t4["lower"][ry * W + x] = water_tid
@@ -289,7 +289,7 @@ def build_outdoor_tampers(d: dict) -> list[tuple[str, str, dict, list[tuple[int,
 
 
 def main() -> None:
-    active_kits = [k for k in DATA["structureKits"] if k["id"].startswith("wz-v2-") or k["id"].startswith("wz-ogv2-")]
+    active_kits = [k for k in DATA["structureKits"] if k["id"].startswith(("wz-v2-", "wz-v4-", "wz-ogv2-"))]
     outdoor_kits = [k for k in active_kits if "실내" not in (k.get("ai", {}).get("tags") or [])]
     indoor_kits = [k for k in active_kits if "실내" in (k.get("ai", {}).get("tags") or [])]
 
@@ -404,14 +404,14 @@ def main() -> None:
         "",
         HEAD,
         "",
-        "## 1칸 야외 바닥·수면 조각",
-        "| 이름 | 조각 id | 칸 번호 | 통행 |",
+        "## 4×4 저대비 바탕 지형 & 47-모양 블롭 오토타일",
+        "| 이름 | 그룹 id | 대표 칸 | 통행 |",
         "|---|---|---|---|",
     ]
     for g in DATA["tileGroups"]:
-        if len(g["tileIds"]) == 1 and g["id"].startswith("wz:wz-v2-ter-"):
+        if g["id"].startswith("wz:wz-v3-"):
             t = g["tileIds"][0]
-            dict_lines.append(f"| {g['name']} | `{g['id'][3:]}` | {t} | {'걷는다' if passable(t) else '막힘(물)'} |")
+            dict_lines.append(f"| {g['name']} | `{g['id'][3:]}` | {t} ({len(g['tileIds'])}칸) | {'걷는다' if passable(t) else '막힘(물)'} |")
     dict_lines.append("\n## 다중 칸 야외 조립 키트 전체 배열 (`stamp_tileset_object`)")
     for k in outdoor_kits:
         t_rows = [r["tiles"] for r in k["rows"]]
@@ -516,8 +516,8 @@ def main() -> None:
         "- 규칙: 남쪽 출입구 틈과 그 바로 위 2칸은 항상 비워 두며, 벽장·칠판·거울(`snap: \"wall-north\"`)은 북쪽 벽 아래 첫 바닥 줄에만 놓는다.",
     ])
 
-    v2_fl_txt = ", ".join(f"`{k}`({v['ko']})" for k, v in RSPEC["floors"].items() if k.startswith("wz-v2-"))
-    v2_wl_txt = ", ".join(f"`{k}`({v['ko']})" for k, v in RSPEC["walls"].items() if k.startswith("wz-v2-"))
+    v2_fl_txt = ", ".join(f"`{k}`({v['ko']})" for k, v in RSPEC["floors"].items() if k.startswith("wz-v3-"))
+    v2_wl_txt = ", ".join(f"`{k}`({v['ko']})" for k, v in RSPEC["walls"].items() if k.startswith(("wz-v2-", "wz-v4-")))
     ob_txt = ", ".join(f"`{k}`({v['ko']})" for k, v in RSPEC["objects"].items())
     indoor_md = "\n".join([
         "# wizarding_world · 마법학교·호그스미드 다실 실내 방 짓기 (`build_hand_interior_room`)",

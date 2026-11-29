@@ -10,6 +10,7 @@
 import { autotileRepresentativeTile } from "@/editor/panels/tilePaletteGrid";
 import { autotileGroupLayer, autotileVariantForMask, AUTOTILE_DIR, canonicalAutotileMask8 } from "@/project/defaults/autotileEngine";
 import { autotileGroupsForTileset } from "@/project/defaults/autotileGroups";
+import { isRetiredObject } from "@/project/retiredObjects";
 import type {
   AutotileGroup,
   SectionStructureKitDef,
@@ -310,15 +311,51 @@ export function brushMatchesUse(card: BrushCard, use: PaletteUseId): boolean {
 }
 
 const tileUseCache = new WeakMap<TilesetDef, { readonly token: string; readonly groups: ReadonlyMap<PaletteUseGroupId, readonly number[]> }>();
+const retiredTilesCache = new WeakMap<TilesetDef, { readonly token: string; readonly tiles: ReadonlySet<number> }>();
+
+function retiredOnlyTiles(tileset: TilesetDef): ReadonlySet<number> {
+  const token = `${catalogToken(tileset)}|${tileset.tileMeta?.length ?? 0}`;
+  const cached = retiredTilesCache.get(tileset);
+  if (cached && cached.token === token) return cached.tiles;
+  const active = new Set<number>();
+  for (const ag of autotileGroupsForTileset(tileset)) {
+    for (const id of ag.memberTileIds) if (id >= 0) active.add(id);
+  }
+  for (const tg of tileset.tileGroups ?? []) {
+    for (const id of tg.tileIds) if (id >= 0) active.add(id);
+  }
+  const retiredCandidates = new Set<number>();
+  for (const kit of tileset.structureKits ?? []) {
+    if (kit.kind !== "section") continue;
+    const retired = isRetiredObject(tileset.id, kit.id);
+    const bucket = retired ? retiredCandidates : active;
+    for (const row of kit.rows) {
+      for (const id of row.tiles) if (id >= 0) bucket.add(id);
+      for (const id of row.upperTiles ?? []) if (id >= 0) bucket.add(id);
+    }
+  }
+  const meta = tileset.tileMeta ?? [];
+  const limit = Math.min(meta.length, tileset.count);
+  for (let i = 0; i < limit; i += 1) {
+    const m = meta[i];
+    if (!m) continue;
+    if (m.label === "빈 칸" || (m.tags ?? []).includes("retired")) retiredCandidates.add(i);
+  }
+  for (const id of active) retiredCandidates.delete(id);
+  retiredTilesCache.set(tileset, { token, tiles: retiredCandidates });
+  return retiredCandidates;
+}
 
 /** 낱장 타일을 용도별로 묶는다. 라벨이 없는 칸도 특수(또는 추정 용도)에 들어간다. */
 export function paletteTilesByUse(tileset: TilesetDef): ReadonlyMap<PaletteUseGroupId, readonly number[]> {
   const token = `${catalogToken(tileset)}|${tileset.tileMeta?.length ?? 0}`;
   const cached = tileUseCache.get(tileset);
   if (cached && cached.token === token) return cached.groups;
+  const hidden = retiredOnlyTiles(tileset);
   const buckets = new Map<PaletteUseGroupId, number[]>(PALETTE_USE_CHIPS.filter((chip) => chip.id !== "all").map((chip) => [chip.id as PaletteUseGroupId, []]));
   const meta = tileset.tileMeta;
   for (let index = 0; index < tileset.count; index += 1) {
+    if (hidden.has(index)) continue;
     const item = meta?.[index];
     const use = classifyPaletteUse({
       name: item?.label,
@@ -646,7 +683,8 @@ function forestTreeKits(tileset: TilesetDef, primary: SectionStructureKitDef): r
   };
   consider(primary);
   for (const kit of tileset.structureKits ?? []) {
-    if (kit.kind !== "section" || !kit.id.startsWith("bd-tree-")) continue;
+    if (kit.kind !== "section" || isRetiredObject(tileset.id, kit.id)) continue;
+    if (!kit.id.startsWith("bd-tree-") && !kit.id.startsWith("wz-v2-nat-") && !kit.id.startsWith("wz-v4-nat-")) continue;
     consider(kit);
   }
   return kits.length > 0 ? kits : [primary];
@@ -932,7 +970,7 @@ function buildPaletteCatalog(tileset: TilesetDef): PaletteCatalog {
   }
   const prefabs: PrefabCard[] = [];
   for (const kit of tileset.structureKits ?? []) {
-    if (kit.kind !== "section") continue;
+    if (kit.kind !== "section" || isRetiredObject(tileset.id, kit.id)) continue;
     const paintTile = firstKitTile(kit, tileset.count);
     if (paintTile === undefined) continue;
     prefabs.push(prefabCard(kit, paintTile));
@@ -1096,11 +1134,13 @@ function rank<T extends { readonly score: number | null }>(items: readonly T[]):
 function tileSearchEntries(tileset: TilesetDef): readonly TileSearchEntry[] {
   const cached = tileIndexCache.get(tileset);
   if (cached) return cached;
+  const hidden = retiredOnlyTiles(tileset);
   const entries: TileSearchEntry[] = [];
   const meta = tileset.tileMeta;
   if (Array.isArray(meta)) {
     const limit = Math.min(meta.length, tileset.count);
     for (let index = 0; index < limit; index += 1) {
+      if (hidden.has(index)) continue;
       const item = meta[index];
       if (!item) continue;
       const label = item.label?.trim() ?? "";

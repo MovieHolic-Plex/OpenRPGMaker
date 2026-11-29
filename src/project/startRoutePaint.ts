@@ -33,7 +33,7 @@ export const ROUTE_STYLES: Readonly<Record<string, RouteStyle>> = {
   beodeul_city: { roadWidth: 2, road: "버들항 길 포석", yard: "버들항 광장 판석", water: "버들항 강·운하 물", embankment: "버들항 광장 판석" },
   jp_city: { roadWidth: 3, ground: "잔디", road: "생활도로", yard: "판석 광장", edge: "보도 연석", water: "수로", embankment: "보도 연석" },
   joseon_baram: { roadWidth: 2, road: "조선 흙길", yard: "조선 마당", water: "조선 강·연못", embankment: "조선 마당" },
-  wizarding_world: { roadWidth: 2, noMainStreet: true, road: "숲길 흙", yard: "성채 포석(오토타일)" },
+  wizarding_world: { roadWidth: 2, noMainStreet: true, ground: "스코틀랜드 고원 잔잔한 이끼 잔디", road: "금지된 숲 이끼 오솔길", yard: "마법학교 석회암 판석 길", water: "검은 호수 심연 물가" },
   sengoku_edo: { roadWidth: 3, noMainStreet: true, ground: "풀밭", road: "다진 흙길", yard: "돌길(이시다타미)", embankment: "돌길(이시다타미)" },
   sky_island: { roadWidth: 1, noMainStreet: true, ground: "풀밭", road: "디딤돌 길(1)", yard: "광장 자갈 포석" },
   modern_campus: { roadWidth: 2, noMainStreet: true, ground: "캠퍼스 잔디", road: "보도블록", yard: "화강암 판석", edge: "콘크리트 산책로", embankment: "화강암 판석" },
