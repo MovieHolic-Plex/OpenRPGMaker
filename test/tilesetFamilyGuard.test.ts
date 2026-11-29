@@ -34,7 +34,8 @@ beforeEach(() => {
   resetMapEditHistory();
 });
 
-describe("칩셋 계열 검사", () => {
+// @deprecated 2026-11-29: 구형 약한 모델용 칩셋 계열 차단 가드(toolRunner.rejectTilesetFamilyChange)는 해제됐다.
+describe.skip("칩셋 계열 검사", () => {
   it("(a) 업로드 계열 맵을 보며 던전 파이프라인으로 새 맵 → 거부, 후보·ask_tileset_change 안내", () => {
     const project = uploadedProject();
     const ctx: ToolContext = { project, currentMapId: MAP_ID };

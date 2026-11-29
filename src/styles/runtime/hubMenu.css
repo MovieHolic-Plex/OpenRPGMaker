@@ -1,5 +1,5 @@
-/* ESC 허브 메뉴(player/hubMenu.ts) — 시안 B 변형 8 「타이틀 별밤」(2026-11-26 오너 결정).
-   타이틀 그림을 어둡게 깐 배경 · 얇은 선만 있는 투명 카드 · 네 귀퉁이 꺾쇠 선택 · 갈무리11 굵게 + 자간.
+/* ESC 허브 메뉴(player/hubMenu.ts) — 현재 필드 딤 + 진한 반투명 윈도 카드(2026-11-29 오너 결정: 안 1).
+   실제 서 있는 맵 위에 어두운 반투명 딤과 2px 블러를 깔고, 높은 불투명도 카드와 네 귀퉁이 꺾쇠 선택으로 가독성을 확보한다.
    치수는 논리 px(480×270 기준, 더 큰 무대는 .hub-board 가 정수배로 키운다). 색은 두 변수(--hub-win, --hub-accent)에서 섞는다.
    글꼴 크기는 갈무리 격자만 쓴다: 갈무리11 = 12px, 갈무리9 = 10px. */
 .hub-menu.main-menu {
@@ -18,15 +18,15 @@
   --hub-track: rgba(0, 0, 0, 0.45);
   --hub-hp: #58d98a;
   --hub-mp: #5c9cff;
-  --hub-pw-bg: color-mix(in srgb, var(--hub-win-dark) 42%, transparent);
-  --hub-pw-edge: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+  --hub-pw-bg: color-mix(in srgb, var(--hub-win-dark) 88%, transparent);
+  --hub-pw-edge: inset 0 0 0 1px rgba(175, 198, 255, 0.36);
   position: absolute;
   inset: 0;
   max-width: none;
   min-width: 0;
   z-index: 35;
   overflow: hidden;
-  background: #02040f;
+  background: transparent;
   color: var(--hub-ink);
   font: 400 12px/16px var(--font-pixel-text);
   text-shadow: 1px 1px 0 #000;
@@ -47,11 +47,12 @@
 .hub-menu .hub-board * { box-sizing: border-box; margin: 0; }
 .hub-menu img, .hub-menu .hub-face { image-rendering: pixelated; }
 .hub-menu button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; text-shadow: inherit; }
-.hub-menu .hub-back { position: absolute; inset: 0; background: #050818 center / cover no-repeat; }
-.hub-menu .hub-back[data-fallback] {
-  background:
-    radial-gradient(ellipse at 70% 10%, color-mix(in srgb, var(--hub-win) 70%, transparent), transparent 60%),
-    linear-gradient(180deg, #070a1c, #02040c);
+.hub-menu .hub-back {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 45%, rgba(6, 10, 26, 0.42), rgba(2, 4, 12, 0.78));
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
 }
 .hub-menu .hub-pw { position: absolute; background: var(--hub-pw-bg); box-shadow: var(--hub-pw-edge); }
 .hub-menu .sm { font: 400 10px/12px var(--font-pixel-small); }
@@ -81,7 +82,7 @@
     linear-gradient(var(--hub-accent), var(--hub-accent)) 0 100% / 2px 8px no-repeat,
     linear-gradient(var(--hub-accent), var(--hub-accent)) 100% 100% / 8px 2px no-repeat,
     linear-gradient(var(--hub-accent), var(--hub-accent)) 100% 100% / 2px 8px no-repeat,
-    color-mix(in srgb, var(--hub-win) 70%, transparent);
+    color-mix(in srgb, var(--hub-win) 92%, #050814);
 }
 .hub-menu :is(.cell, .sk, .slot, .cand, .hub-who-row, .seg button, .btns button, .hub-head button).hub-foc {
   box-shadow: inset 0 0 0 1px var(--hub-accent), 0 0 0 1px var(--hub-accent);

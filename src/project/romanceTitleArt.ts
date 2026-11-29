@@ -1,3 +1,6 @@
+/**
+ * @deprecated 2026-11-29 — 구형 약한 모델용 연애 타이틀 배경 차단 가드. `toolRunner` 실행 차단은 해제됐다.
+ */
 // project/romanceTitleArt.ts
 // 연애 게임의 타이틀 배경 선택 규칙(2026-10-16 romance-fix-4, romance-real-2 R03/R05).
 // 카페 연애 판의 타이틀에 「노을 지는 픽셀 농장」(oprn-still-harbor)이 걸렸다 — 조수는 타이틀 배경을 목록에서 아무거나 골랐고, 연애 기본 타이틀은

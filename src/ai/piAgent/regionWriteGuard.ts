@@ -163,8 +163,9 @@ function isAdditiveTilesetExtension(
       if (prevTs.terrain[i] !== nextTs.terrain[i]) return false;
     }
   }
-  // 드래그 영역 작업 중 공유 타일셋 전체 겉모습(look)을 새로 정하거나 바꾸면 영역 밖·다른 맵 바닥 그림까지 통째로 바뀐다.
-  if (!jsonEqual(prevTs.look, nextTs.look)) return false;
+  // 최초 1회 게임 겉모습(tileset.look) 배정은 허용(settleProjectLook / mapBundle.carryTilesetGrafts와 동일).
+  // 이미 정해진 look 의 변경·삭제만 차단한다.
+  if (prevTs.look && !jsonEqual(prevTs.look, nextTs.look)) return false;
   // 기존 오토타일 그룹의 변조·삭제만 차단하고, 끝 슬롯 이식과 함께 추가되는 새 오토타일 그룹은 허용한다.
   if (prevTs.autotileGroups !== nextTs.autotileGroups) {
     const prevGroups = prevTs.autotileGroups ?? [];

@@ -25,7 +25,7 @@ export function objectVerbs(c: VerbContext) {
       if (!map) return text({ ok: false, summary: `맵 ${p.mapId} 이 없다` });
       // where·at 이 없으면 draw_object 가 크기에 맞춰 미리 정한 자리(있으면).
       const plan = !p.where && !p.at ? takeObjectPlan(session, p.mapId, p.objectId) : undefined;
-      const first = plan ? plan.base : p.at && !p.where ? p.at : resolveWhere(env.ctx.project, map, p.where, p.at ? { at: p.at } : {}).cell;
+      const first = plan ? plan.base : p.at && !p.where ? p.at : resolveWhere(env.ctx.project, map, p.where, { ...(p.at ? { at: p.at } : {}), lockRegion: env.ctx.lockRegion }).cell;
       const tried: string[] = [];
       let placed: { ok: boolean; summary: string } | undefined;
       // 다섯 칸 둘레까지 — 세 칸(49자리)으로는 건물이 들어찬 광장·성 안에서 큰 물건이 한 자리도 못 찾았다.

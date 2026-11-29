@@ -136,7 +136,7 @@ export function buildEvent(run: BuildRun, spec: EventSpec): EventBuildResult {
   // 사람이 장면 자리에서 스무 칸 떨어져 섰다(2026-10-31 씬 벤치 terra 마왕 등장: 「주인공과 3칸(안 보임)」 무대 문제 → 장면을 지우고 포기).
   let earlyHost: { cell: Cell; note?: string } | undefined;
   if (!afterNpc && when === "touch" && !redoEv && (spec.where || spec.at)) {
-    const eh = resolveWhere(project(), map, spec.where, { ...(spec.at ? { at: spec.at } : {}), avoid: [] });
+    const eh = resolveWhere(project(), map, spec.where, { ...(spec.at ? { at: spec.at } : {}), avoid: [], lockRegion: run.ctx.lockRegion });
     earlyHost = eh;
     start = eh.cell;
   } else if (!afterNpc && when === "touch" && redoEv) start = { x: redoEv.x, y: redoEv.y };
@@ -605,7 +605,7 @@ export function buildEvent(run: BuildRun, spec: EventSpec): EventBuildResult {
   if (namedHost) warnings.push(`컷신 자리: 이 맵의 「${spec.where}」 이벤트(${namedHost.id} (${namedHost.x},${namedHost.y}))에 붙였다 — 그것을 조사하면 이 장면이 돈다.`);
   const existingHost = redoEv ? eventsOf(map!).find((e) => e.id === redoEv.id) : hostId ? eventsOf(map!).find((e) => e.id === hostId) : namedHost;
   const hostCell = existingHost ? { cell: { x: existingHost.x, y: existingHost.y }, note: undefined as string | undefined }
-    : earlyHost ?? resolveWhere(project(), map!, when === "game-start" ? undefined : spec.where, { ...(spec.at ? { at: spec.at } : {}), avoid: [...used, ...sim.walks.flatMap((w) => w.path)] });
+    : earlyHost ?? resolveWhere(project(), map!, when === "game-start" ? undefined : spec.where, { ...(spec.at ? { at: spec.at } : {}), avoid: [...used, ...sim.walks.flatMap((w) => w.path)], lockRegion: run.ctx.lockRegion });
   if (hostCell.note && when !== "game-start") warnings.push(`컷신 자리: ${hostCell.note}`);
   const args: Record<string, unknown> = {
     mapId, x: hostCell.cell.x, y: hostCell.cell.y, trigger, beats, skippable: true, mode: "replace",

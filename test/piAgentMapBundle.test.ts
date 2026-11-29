@@ -599,6 +599,26 @@ describe("piAgent mapBundle", () => {
       const modifiedSharedTileset = clone(base);
       modifiedSharedTileset.tilesets[sharedTilesetId] = { ...modifiedSharedTileset.tilesets[sharedTilesetId]!, tileSize: 32 };
       expect(findRegionWriteViolation(base, modifiedSharedTileset, region, "edit_tileset")?.ok).toBe(false);
+
+      // 빈 맵 첫 저작 때 settleProjectLook 이 최초 1회 부여하는 look 은 허용하고, 기존 look 변경·삭제만 차단한다.
+      const baseNoLook = clone(base);
+      delete baseNoLook.tilesets[sharedTilesetId]!.look;
+      const firstLookAssigned = clone(baseNoLook);
+      firstLookAssigned.tilesets[sharedTilesetId] = {
+        ...firstLookAssigned.tilesets[sharedTilesetId]!,
+        look: { textureKey: "beodeul_city_looks", surface: "meadow" },
+      };
+      firstLookAssigned.maps[root]!.events = [...firstLookAssigned.maps[root]!.events, {
+        id: "ev_first_npc", name: "주민", x: 2, y: 2, trigger: { kind: "action" }, commands: [],
+      } as unknown as Project["maps"][string]["events"][number]];
+      expect(findRegionWriteViolation(baseNoLook, firstLookAssigned, region, "add_people")).toBeNull();
+
+      const mutatedExistingLook = clone(firstLookAssigned);
+      mutatedExistingLook.tilesets[sharedTilesetId] = {
+        ...mutatedExistingLook.tilesets[sharedTilesetId]!,
+        look: { textureKey: "beodeul_city_looks", surface: "autumn" },
+      };
+      expect(findRegionWriteViolation(firstLookAssigned, mutatedExistingLook, region, "edit_tileset")?.ok).toBe(false);
     }
   });
 
@@ -720,11 +740,8 @@ describe("piAgent mapBundle", () => {
     };
     expect(findRegionWriteViolation(base, overwriteExistingSlot, region, "graft_tileset")?.ok).toBe(false);
 
-    // 드래그 영역 작업 중에는 공유 타일셋 전체 겉모습(look)을 새로 확정하거나 바꾸지 못하며(toolRunner 도 lockRegion 에서 settleProjectLook 을 건너뛴다),
-    // 끝 슬롯 이식과 함께 추가되는 새 오토타일 그룹만 허용한다.
-    const initLook = clone(base);
-    initLook.tilesets[tsId] = { ...initLook.tilesets[tsId]!, look: { textureKey: "tex_beodeul_looks", surface: "terra" } as NonNullable<Project["tilesets"][string]["look"]> };
-    expect(findRegionWriteViolation(base, initLook, region, "fill_region")?.ok).toBe(false);
+    // 드래그 영역 잠금(ctx.lockRegion) 도구 실행은 공유 타일셋 전체 겉모습(look)을 즉흥 확정하지 않으며(toolRunner 가 settleProjectLook 을 건너뛴다),
+    // 기존에 확정된 look 을 바꾸는 호출은 regionWriteGuard 가 차단한다.
     const lockedCtx = { project: clone(base), currentMapId: startId, assistantRun: true, lockRegion: region, lookKey: "test-game-key" };
     const lockedRes = runTool(lockedCtx, "fill_region", { mapId: startId, rect: { x: region.x, y: region.y, w: 3, h: 3 }, material: "길", layer: "lower" });
     expect(lockedRes.ok, lockedRes.summary).toBe(true);

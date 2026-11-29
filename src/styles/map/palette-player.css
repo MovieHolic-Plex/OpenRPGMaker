@@ -45,11 +45,13 @@
 .toast {
   position: relative;
   transform: translateY(8px);
-  background: var(--bg-elev);
-  border: 1px solid var(--border);
-  color: var(--text);
+  /* 시작 화면(start-screen.html)은 core.part-1.css 의 레거시 별칭(--bg-elev·--border·--text·--radius)을 싣지 않는다.
+     tokens.css 정본 토큰으로 폴백해 시작 화면에서도 배경·테두리·글자가 투명해지지 않게 한다. */
+  background: var(--bg-elev, var(--bg-overlay));
+  border: 1px solid var(--border, var(--border-default));
+  color: var(--text, var(--text-1));
   padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius);
+  border-radius: var(--radius, var(--radius-s));
   font-size: 13px;
   opacity: 0;
   transition: opacity 0.2s, transform 0.2s;
@@ -124,8 +126,8 @@
   color: var(--danger);
 }
 .toast.ok {
-  border-color: var(--ok);
-  color: var(--ok);
+  border-color: var(--ok, var(--success));
+  color: var(--ok, var(--success));
 }
 
 /* ?? ?곗륫 而⑦뀓?ㅽ듃 ???? */

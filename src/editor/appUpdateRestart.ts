@@ -10,6 +10,7 @@ import {
 import { isActive, stopAllPresences, subscribeAiPresence } from "@/editor/panels/aiPresence";
 
 const FORCE_FLUSH_TIMEOUT_MS = 5_000;
+const WAIT_FLUSH_TIMEOUT_MS = 10_000;
 
 export function activeAssistantWorkCount(): number {
   let count = 0;
@@ -66,5 +67,15 @@ export async function prepareEditorForAppUpdateRestart(
   }
   await waitForAssistantIdle(say);
   say("저장 중…");
-  return flushForAppUpdateRestart();
+  let timer: ReturnType<typeof setTimeout> | null = null;
+  try {
+    return await Promise.race([
+      flushForAppUpdateRestart(),
+      new Promise<boolean>((resolve) => {
+        timer = setTimeout(() => resolve(false), WAIT_FLUSH_TIMEOUT_MS);
+      }),
+    ]);
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
 }
