@@ -45,6 +45,7 @@ interface LineState {
 const states = new Map<string, LineState>();
 let statesProject = "";
 let liveInput: HTMLInputElement | null = null;
+let liveInputKey = "";
 let liveSetStatus: ((text: string, kind: LineState["status"]["kind"]) => void) | null = null;
 let liveRun: (() => Promise<void>) | null = null;
 const undoListeners = new Set<(eventKey: string, count: number) => void>();
@@ -115,6 +116,7 @@ export function resetEventEditLineForTest(): void {
   states.clear();
   statesProject = "";
   liveInput = null;
+  liveInputKey = "";
   liveSetStatus = null;
   liveRun = null;
   undoListeners.clear();
@@ -440,8 +442,10 @@ export function renderEventEditLine(options: EventEditLineOptions): HTMLElement 
     } finally {
       clearInterval(ticker);
       state.busy = false;
-      // 적용이 스토어를 바꾸면 본문이 다시 그려져 이 입력칸은 문서에서 떨어진다. 살아 있는 칸을 다시 연다.
-      const live = liveInput?.isConnected ? liveInput : input;
+      // 적용이 스토어를 바꾸면 본문이 다시 그려져 이 입력칸은 문서에서 떨어진다. 같은 이벤트의 새 칸만 다시 연다.
+      const sameEvent = liveInputKey === key && liveInput?.isConnected === true;
+      const live = sameEvent ? liveInput : input.isConnected ? input : null;
+      if (!live) return;
       live.disabled = false;
       live.value = state.draft;
       const liveStop = live.parentElement?.querySelector<HTMLButtonElement>('[data-testid="event-edit-line-stop"]');
@@ -478,6 +482,7 @@ export function renderEventEditLine(options: EventEditLineOptions): HTMLElement 
   });
 
   liveInput = input;
+  liveInputKey = key;
   liveSetStatus = setStatus;
   liveRun = run;
   return el("div", {

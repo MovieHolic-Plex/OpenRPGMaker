@@ -675,8 +675,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     if (thread.turnBusy === value) return;
     thread.turnBusy = value;
     if (!value) {
-      // 레거시 표면 청구가 나중에 풀려도 그 사이 시작한 Pi 턴의 busy 를 지우지 않는다.
-      if (composerSurface) invalidateComposerClaim(composerSurface);
+      // 이 스레드의 레거시 청구만 무효로 한다. 다른 스레드가 쉬면 보고 있는 턴의 자물쇠는 그대로 둔다.
+      if (composerSurface && thread === legacyThread()) invalidateComposerClaim(composerSurface);
       cancelComposerAbortGrace(thread);
       const waiters = [...thread.idleWaiters];
       thread.idleWaiters.clear();
@@ -3860,12 +3860,15 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
         persistThread(thread);
       }
       claimedSlot?.release();
-      if (teamBusOwner === thread) teamBusOwner = null;
-      thread.foregroundRunKey = undefined;
-      thread.foregroundRunRegion = undefined;
       progress?.finish();
       if (progress && thread.canvasProgress === progress) {
         thread.canvasProgress = null;
+      }
+      // 뒤 턴이 이미 이 스레드를 맡았으면 그 턴의 전면 표시를 지우지 않는다.
+      if (thread.composerOwner === turnOwner) {
+        if (teamBusOwner === thread) teamBusOwner = null;
+        thread.foregroundRunKey = undefined;
+        thread.foregroundRunRegion = undefined;
       }
       releaseThreadComposer(thread, turnOwner, (value) => setThreadBusy(thread, value));
       syncTeamStopHandler();
@@ -5701,7 +5704,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
           classified = await plainPiTurn(text, { thread, signal: bootAbort.signal, ...(runOptions?.team ? { team: true } : {}), ...(runOptions?.images?.length ? { hasUserImages: true } : {}) });
         } catch (error) {
           // 해석이 실패해도 요청은 잃지 않는다 — 예전에는 입력창에 남은 전문으로 다시 보낼 수 있었다.
-          if (current()) {
+          // 중단됐거나 뒤 부팅이 이미 입력창을 맡았으면 그 턴의 상태와 초안을 덮지 않는다.
+          if (current() && !bootAbort.signal.aborted && thread.composerOwner === bootOwner) {
             preserve();
             setStatusFor(thread, "대기");
             const reason = error instanceof Error ? error.message : String(error);
@@ -5715,8 +5719,10 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
           if (!current() || bootAbort.signal.aborted || thread.composerOwner !== bootOwner) return;
           await runPiTurn(command, shown, plan, { thread, slotClaimed: true, questionPromoted, initialToolNames, intentNote, timing, runMapId: editorState.get().currentMapId ?? null, ...(shown !== text ? { sentText: text } : {}), ...(runOptions?.images?.length ? { images: runOptions.images } : {}) });
         } catch (error) {
-          preserve();
-          if (current()) thread.logHost.appendBubble("system", `첫 요청을 실행하지 못했습니다: ${error instanceof Error ? error.message : String(error)}`);
+          if (current() && !bootAbort.signal.aborted && thread.composerOwner === bootOwner) {
+            preserve();
+            thread.logHost.appendBubble("system", `첫 요청을 실행하지 못했습니다: ${error instanceof Error ? error.message : String(error)}`);
+          }
         }
       } finally {
         releaseThreadComposer(thread, bootOwner, (value) => setThreadBusy(thread, value));
