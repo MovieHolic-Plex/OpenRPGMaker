@@ -40,8 +40,9 @@ export function configForProviderSelection(config: AiConfig, providerId: string,
   const model = (oldProvider: string, oldModel: string): string =>
     tierModelFor(next.providerId, oldModel === tierModelFor(oldProvider, "strong") ? "strong" : "fast")
       ?? (parseOhMyPiProvider(oldProvider) !== next.providerId ? getOhMyPiProvider(next.providerId)?.defaultModel || oldModel : oldModel);
+  // 같은 계정·같은 모델일 때만 고른 생각 깊이를 남긴다. 모델이 바뀌면(GPT-6.1 Sol → 6.2 Sol 등) 새 모델의 기본 깊이를 쓴다.
   const thinking = (role: SpecialistRole, old: RoleModel, newModel: string): RoleModel["thinkingLevel"] =>
-    old.provider === next.providerId ? old.thinkingLevel : roleEffortFor(role, newModel);
+    old.provider === next.providerId && old.model === newModel ? old.thinkingLevel : roleEffortFor(role, newModel);
   for (const role of ["vision", "writer", "deep", "build"] as const) {
     const old = modelForRole(config, role);
     if (!force && pinned[role]) continue;
