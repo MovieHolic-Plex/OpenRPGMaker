@@ -204,7 +204,7 @@ function resolveChanceCommand(args: Record<string, unknown>, current?: ChanceCom
   const base = current ?? chanceFromWeightedBranchFields({
     table: String(args.table ?? ""),
     resultVariableId: String(args.resultVariableId ?? "").trim(),
-  });
+  }, undefined);
   let command = base;
   if (current && Object.hasOwn(args, "table")) command = applyChanceTable(command, String(args.table ?? ""));
   if (Object.hasOwn(args, "resultVariableId")) {

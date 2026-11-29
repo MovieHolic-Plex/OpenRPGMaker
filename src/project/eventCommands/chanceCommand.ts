@@ -69,7 +69,10 @@ export function isWeightedBranchM2(command: Command): command is Extract<Command
   return command.kind === "m2Command" && command.commandId === "m2-211-weighted-branch";
 }
 
-export function chanceFromWeightedBranchFields(fields: M2CommandFields | undefined): ChanceCommand {
+export function chanceFromWeightedBranchFields(
+  fields: M2CommandFields | undefined,
+  resultIndexBase: 0 | 1 | undefined = 0,
+): ChanceCommand {
   const table = fields && typeof fields.table === "string" ? fields.table : String(fields?.table ?? "");
   const rows = parseChanceTable(table);
   const resultVariableId = String(fields?.resultVariableId ?? "").trim();
@@ -81,7 +84,7 @@ export function chanceFromWeightedBranchFields(fields: M2CommandFields | undefin
       then: [],
     })),
     ...(resultVariableId ? { resultVariableId } : {}),
-    resultIndexBase: 0,
+    ...(resultIndexBase === 0 || resultIndexBase === 1 ? { resultIndexBase } : {}),
   };
 }
 
