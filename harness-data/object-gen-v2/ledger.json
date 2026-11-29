@@ -3597,7 +3597,7 @@
           "height": 32,
           "pixelSha256": "ede72b9fac46a64e8bc624c67eb156cc139a092e3a3e5ebdd0893d6ce1e36152",
           "fileSha256": "c384ae70d570fc4fc0e65a70c9d94934400b888aac3adbb65334e0bf86f1fabe",
-          "generatorScript": "scripts/content/modern-city-street/art_kr.py",
+          "generatorScript": "scripts/content/ogv2-phase2/w03_kr_subway_exits_rails.py",
           "promptBrief": "노란 숫자 1 배지와 노선 엠블럼이 새겨진 지하철 1번 출구 폴사인.",
           "packRef": {
             "tilesetId": "ts_ogv2-phase2-kr-complete",
@@ -3613,7 +3613,7 @@
           "height": 32,
           "pixelSha256": "e33103def0b335b89e172ee74de5d2b2270ad122758768d433e319519309ccd6",
           "fileSha256": "b03e0953858d3006e8a92f91e3aaec52ea0ec9f4e423f156f9495e335b45eadb",
-          "generatorScript": "scripts/content/modern-city-street/art_kr.py",
+          "generatorScript": "scripts/content/ogv2-phase2/w03_kr_subway_exits_rails.py",
           "promptBrief": "노란 숫자 2 배지와 노선 엠블럼이 새겨진 지하철 2번 출구 폴사인.",
           "packRef": {
             "tilesetId": "ts_ogv2-phase2-kr-complete",
@@ -3629,7 +3629,7 @@
           "height": 32,
           "pixelSha256": "c4754ddeedbbaa17fc127196d324fe2d248e2f5312ea4c37057a649d3bebb3c0",
           "fileSha256": "d42c8d8695d9149fc8b07eefb0a985f9a8a16a06abcffda141a14f15da845d8d",
-          "generatorScript": "scripts/content/modern-city-street/art_kr.py",
+          "generatorScript": "scripts/content/ogv2-phase2/w03_kr_subway_exits_rails.py",
           "promptBrief": "노란 숫자 3 배지와 노선 엠블럼이 새겨진 지하철 3번 출구 폴사인.",
           "packRef": {
             "tilesetId": "ts_ogv2-phase2-kr-complete",
@@ -3645,7 +3645,7 @@
           "height": 32,
           "pixelSha256": "b5fb54c779cccd30d7ba7141877654a6f2d774021d6c5f6d5cb63f48550076c4",
           "fileSha256": "852bca8bc299ac07417100b02923f70b912e79843068700a53458f01c8a36da4",
-          "generatorScript": "scripts/content/modern-city-street/art_kr.py",
+          "generatorScript": "scripts/content/ogv2-phase2/w03_kr_subway_exits_rails.py",
           "promptBrief": "노란 숫자 4 배지와 노선 엠블럼이 새겨진 지하철 4번 출구 폴사인.",
           "packRef": {
             "tilesetId": "ts_ogv2-phase2-kr-complete",
@@ -4253,7 +4253,7 @@
           "height": 16,
           "pixelSha256": "be432822fb19fdebb7890ca4d4cbce721ff822ee8d32fe201a1b2fd5ac4b2271",
           "fileSha256": "f0d6e541e4696a2f763b3fe55a37e1e9c1e40b8e90a5360a02077541d4189fba",
-          "generatorScript": "scripts/content/modern-city-street/art_kr.py",
+          "generatorScript": "scripts/content/ogv2-phase2/w06_kr_road_decals_b.py",
           "promptBrief": "화강석 보도블록 테두리 안 방사형 주철 격자가 깔린 가로수 뿌리 보호판.",
           "packRef": {
             "tilesetId": "ts_ogv2-phase2-kr-complete",
@@ -12345,7 +12345,7 @@
           "height": 48,
           "pixelSha256": "811235c250b5829a6de34c9b6858a76cb577bb6ce586ff1f5d09a50c0051cdf7",
           "fileSha256": "3b6ca332c0bbb058d1e246f0f044a98d2fc45293942f8d9cb77d6c6a686efb6e",
-          "generatorScript": "scripts/content/ogv2-phase7/w03_wizarding3_gothic3.py",
+          "generatorScript": "scripts/content/ogv2-wizarding-v4/buildings_and_props/build_indoor_props.py",
           "promptBrief": "문장 부조가 새겨진 깊은 석조 벽난로와 에메랄드·호박빛 마법 불꽃 및 황동 촛대.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v4",
@@ -12361,7 +12361,7 @@
           "height": 48,
           "pixelSha256": "a9363868f4707f5d95852dc640c5c44a4fa5e0a7bfbe0df23ca86c8aaef4a30b",
           "fileSha256": "444f42f0ff09756b6fe28291d6d66573dfbf9ca133344074b4bee18208a67fac",
-          "generatorScript": "scripts/content/ogv2-phase7/w01_wizarding_buildings_hall.py",
+          "generatorScript": "scripts/content/ogv2-wizarding-v4/buildings_and_props/build_indoor_props.py",
           "promptBrief": "조각 석회암 기단과 고풍 청동 기둥 안에 루비·에메랄드·사파이어·호박 보석 모래가 담긴 점수대.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v4",
@@ -12377,7 +12377,7 @@
           "height": 48,
           "pixelSha256": "667abb0632c847378aade1d3366ebfa98edf22e0d41ba41b10e8ad4087347342",
           "fileSha256": "ba83e9f3ec093193094af0e06c2f834abb9c5ae1f41c5c07c5f9bf6177a32192",
-          "generatorScript": "scripts/content/ogv2-phase7/w01_wizarding_buildings_hall.py",
+          "generatorScript": "scripts/content/ogv2-wizarding-v4/buildings_and_props/build_indoor_props.py",
           "promptBrief": "버건디 양탄자가 깔린 석조 단상 위에 고풍 청동 부엉이 독서대와 마법서를 올린 연단.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v4",

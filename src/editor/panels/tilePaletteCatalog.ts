@@ -110,7 +110,7 @@ const SEARCH_CAP = 40;
 
 type CacheEntry = { readonly token: string; readonly catalog: PaletteCatalog };
 const catalogCache = new WeakMap<TilesetDef, CacheEntry>();
-const tileIndexCache = new WeakMap<TilesetDef, readonly TileSearchEntry[]>();
+const tileIndexCache = new WeakMap<TilesetDef, { readonly token: string; readonly entries: readonly TileSearchEntry[] }>();
 
 type TileSearchEntry = { readonly index: number; readonly label: string; readonly blob: string };
 
@@ -1108,12 +1108,71 @@ function inRange(tile: number | undefined, tileCount: number): tile is number {
   return typeof tile === "number" && tile >= 0 && tile < tileCount;
 }
 
+function fnvMix(hash: number, value: number): number {
+  return Math.imul((hash ^ value) >>> 0, 0x01000193) >>> 0;
+}
+
+function fnvMixStr(hash: number, text: string | undefined): number {
+  let h = fnvMix(hash, text ? text.length : 0);
+  if (!text) return h;
+  for (let i = 0; i < text.length; i += 1) {
+    h = fnvMix(h, text.charCodeAt(i));
+  }
+  return h;
+}
+
 function catalogToken(tileset: TilesetDef): string {
+  let sig = 0x811c9dc5;
+  sig = fnvMixStr(sig, tileset.id);
+  sig = fnvMix(sig, tileset.count);
+  for (const ag of tileset.autotileGroups ?? []) {
+    sig = fnvMixStr(sig, ag.id);
+    sig = fnvMix(sig, ag.memberTileIds.length);
+    for (const id of ag.memberTileIds) sig = fnvMix(sig, id + 2);
+  }
+  for (const tg of tileset.tileGroups ?? []) {
+    sig = fnvMixStr(sig, tg.id);
+    sig = fnvMix(sig, tg.tileIds.length);
+    for (const id of tg.tileIds) sig = fnvMix(sig, id + 2);
+  }
+  for (const kit of tileset.structureKits ?? []) {
+    sig = fnvMixStr(sig, kit.id);
+    sig = fnvMixStr(sig, kit.kind);
+    if (kit.kind === "section") {
+      sig = fnvMix(sig, kit.rows.length);
+      for (const row of kit.rows) {
+        sig = fnvMix(sig, row.tiles.length);
+        for (const id of row.tiles) sig = fnvMix(sig, id + 2);
+        const upper = row.upperTiles ?? [];
+        sig = fnvMix(sig, upper.length);
+        for (const id of upper) sig = fnvMix(sig, id + 2);
+      }
+    }
+  }
+  const meta = tileset.tileMeta ?? [];
+  const metaLen = Math.min(meta.length, tileset.count);
+  sig = fnvMix(sig, meta.length);
+  for (let i = 0; i < metaLen; i += 1) {
+    const m = meta[i];
+    if (!m) {
+      sig = fnvMix(sig, 0);
+      continue;
+    }
+    sig = fnvMixStr(sig, m.label);
+    sig = fnvMixStr(sig, m.role);
+    const tags = m.tags;
+    sig = fnvMix(sig, tags ? tags.length : 0);
+    if (tags) {
+      for (const tag of tags) sig = fnvMixStr(sig, tag);
+    }
+  }
   return [
     tileset.count,
     tileset.autotileGroups?.length ?? 0,
     tileset.tileGroups?.length ?? 0,
     tileset.structureKits?.length ?? 0,
+    meta.length,
+    sig.toString(16),
   ].join("|");
 }
 
@@ -1136,8 +1195,9 @@ function rank<T extends { readonly score: number | null }>(items: readonly T[]):
 }
 
 function tileSearchEntries(tileset: TilesetDef): readonly TileSearchEntry[] {
+  const token = catalogToken(tileset);
   const cached = tileIndexCache.get(tileset);
-  if (cached) return cached;
+  if (cached && cached.token === token) return cached.entries;
   const hidden = retiredOnlyTiles(tileset);
   const entries: TileSearchEntry[] = [];
   const meta = tileset.tileMeta;
@@ -1158,6 +1218,6 @@ function tileSearchEntries(tileset: TilesetDef): readonly TileSearchEntry[] {
       });
     }
   }
-  tileIndexCache.set(tileset, entries);
+  tileIndexCache.set(tileset, { token, entries });
   return entries;
 }

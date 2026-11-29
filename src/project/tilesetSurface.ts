@@ -59,8 +59,10 @@ export const SURFACES: Readonly<Record<string, SurfaceDecl>> = {
     lay: [{ group: "sf-at-road", material: "night city asphalt road autotile with concrete curb on open sides, 16 variants" }, { group: "sf-at-regolith-path", material: "compacted moon regolith road autotile with wheel ruts and berm edges, 16 variants" }],
   },
   wasteland_ruins: { road: { tags: ["도로", "보도"] }, lay: [{ group: "wl-asphalt", material: "금 간 아스팔트" }] },
+  // 굽기가 «surfaces» 로 묶은 칸은 성채·도서관·탑 바닥 포석이다(맵 바탕). 같은 «포석» 꼬리표라도 길이 아니다.
   wizarding_world: {
     road: { tags: ["흙길", "골목", "포석", "돌길", "눈길", "오솔길"] },
+    notRoad: { tags: ["surfaces"] },
     doors: { tags: ["문", "door", "출입구", "입구"] },
     lay: [
       { group: "wz-v3-at-flagstone-road", material: "마법학교 석회암 판석 길" },

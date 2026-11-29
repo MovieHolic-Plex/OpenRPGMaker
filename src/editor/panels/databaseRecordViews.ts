@@ -37,7 +37,9 @@ import {
 } from "@/editor/panels/databaseSkillRetroStage";
 import { renderMonsterSkillContractBrowser } from "@/editor/panels/databaseMonsterSkillStage";
 import { enemyPixelListBadge } from "@/editor/panels/databaseEnemyPixelPreview";
-import { renderStateRecordForm } from "@/editor/panels/databaseStateRecordView";
+import { renderStateRecordForm, stateEffectChip } from "@/editor/panels/databaseStateRecordView";
+import { knockoutStateChips, stateEffectChips } from "@/project/stateEffectChips";
+import { KNOCKOUT_STATE_ICON_ID } from "@/project/defaults/stateIcons";
 import { renderEquipmentRecordForm, renderItemRecordForm, renderSkillRecordForm, renderTroopRecordForm } from "@/editor/panels/databaseAdvancedRecordViews";
 import { ITEM_TYPES } from "@/editor/panels/databaseItemRecordView";
 import { renderEnemyRecordForm } from "@/editor/panels/databaseEnemyRecordView";
@@ -65,7 +67,7 @@ import {
 import { countGameDatabaseRecords, isPresetDatabaseRecord } from "@/project/databasePresetRecords";
 import { store } from "@/project/store";
 import { toast } from "@/util/toast";
-import type { ActorRecord, DatabaseRecords, EquipmentRecord, ItemRecord } from "@/project/types";
+import type { ActorRecord, DatabaseRecords, EquipmentRecord, ItemRecord, StateRecord } from "@/project/types";
 
 let searchRerenderTimer: number | null = null;
 
@@ -111,8 +113,11 @@ const ITEM_TYPE_CHIP_LABELS: Record<(typeof ITEM_TYPES)[number], string> = {
 // 휴대 폭(599px 이하)에서는 목록과 편집을 한 화면씩 보인다(db-390-trim). 행을 누른 커렉션만 편집 화면으로 열고,
 // 편집때문에 탭을 다시 그려도 그 화면에 머문다. 넓은 창에서는 CSS 가 이 값을 보지 않는다(목록·편집 나란히).
 let phoneDetailCollection: DatabaseCollection | null = null;
+/** 전투불능 카드(엔진 상태, 레코드 아님)를 보고 있는 동안 삭제 버튼이 다른 상태를 지우지 않게 한다. */
+let statesBuiltinOpen = false;
 
 export function renderRecordTab(host: HTMLElement, collection: DatabaseCollection, rerender: () => void): void {
+  statesBuiltinOpen = false;
   const records = store.getCurrent().database[collection];
   const scope = recordScope(collection, records);
   const selected = selectedRecordForSession(
@@ -145,9 +150,12 @@ export function renderRecordTab(host: HTMLElement, collection: DatabaseCollectio
   // 레코드 선택 시: 리스트를 통째로 재빌드하지 않고 활성 행 표시 + 디테일만 교체한다.
   const onSelect = (id: string): void => {
     // 툴바는 선택 때 다시 그리지 않는다 — 삭제 단추의 이름(대상)과 참조 잠금을 새 선택에 맞춘다.
+    statesBuiltinOpen = false;
     setSelectedRecordId(collection, id);
     syncDeleteControl(collection);
+    syncStateDuplicateControl(listPane);
     markActiveRow(listEl, id);
+    setKnockoutPressed(listPane, false);
     renderDetail(id);
   };
   const phoneBack = el("button", {
@@ -231,6 +239,17 @@ export function renderRecordTab(host: HTMLElement, collection: DatabaseCollectio
       }),
       recordSearch(collection, rerender),
       ...(chips ? [chips] : []),
+      ...(collection === "states" ? [knockoutCard(() => {
+        statesBuiltinOpen = true;
+        syncDeleteControl(collection);
+        syncStateDuplicateControl(listPane);
+        markActiveRow(listEl, "");
+        setKnockoutPressed(listPane, true);
+        detailPane.replaceChildren(phoneBack, knockoutDetail());
+        // 레코드 행과 같이 휴대 폭에서는 편집 화면으로 넘어간다 — 목록에 머물면 카드를 눌러도 아무것도 안 보인다.
+        phoneDetailCollection = collection;
+        workspace.dataset.phonePane = "detail";
+      })] : []),
       listEl,
       toolbar(collection, rerender),
     );
@@ -256,6 +275,53 @@ export function renderRecordTab(host: HTMLElement, collection: DatabaseCollectio
 // 활성 레코드 행/카드만 갱신한다(다른 행/카드는 그대로 두어 스크롤/포커스 유지).
 // 갤러리 카드(.db-gallery-card)와 리스트 행(.db-list-row)을 함께 다룬다. fake DOM 의
 // 단일 클래스 셀렉터 한계 때문에 콤마 셀렉터 대신 별도 query 로 합친다.
+function syncStateDuplicateControl(root: ParentNode | undefined): void {
+  const button = root?.querySelector?.("[data-testid='db-duplicate-record']");
+  if (!button || !("setAttribute" in button)) return;
+  const node = button as HTMLElement;
+  if (statesBuiltinOpen) {
+    node.setAttribute("aria-disabled", "true");
+    node.setAttribute("aria-label", "전투불능은 복제할 수 없습니다");
+  } else {
+    node.removeAttribute("aria-disabled");
+    node.removeAttribute("aria-label");
+  }
+}
+
+function setKnockoutPressed(listPane: HTMLElement | undefined, pressed: boolean): void {
+  const card = listPane?.querySelector("[data-testid='db-state-builtin-death']");
+  if (!card || !("classList" in card)) return;
+  const node = card as HTMLElement;
+  node.classList.toggle("active", pressed);
+  node.setAttribute("aria-pressed", String(pressed));
+}
+
+function knockoutCard(onShow: () => void): HTMLElement {
+  const icon = recordListThumbnail("states", { id: "state_death", name: "전투불능", iconResourceId: KNOCKOUT_STATE_ICON_ID }, store.getCurrent());
+  return el("button", {
+    class: "db-list-row db-state-card db-state-builtin",
+    attrs: { type: "button", "aria-pressed": "false" },
+    dataset: { testid: "db-state-builtin-death" },
+    children: [
+      ...(icon ? [icon] : []),
+      el("span", { class: "db-list-name", text: "전투불능" }),
+      el("span", { class: "db-state-chip-row", children: knockoutStateChips().slice(0, 2).map((chip) => stateEffectChip(chip)) }),
+    ],
+    on: { click: () => onShow() },
+  });
+}
+
+function knockoutDetail(): HTMLElement {
+  return el("section", {
+    class: "db-detail-form oprn-detail-form",
+    dataset: { testid: "db-state-builtin-detail" },
+    children: [
+      el("h3", { class: "db-state-builtin-title", text: "전투불능" }),
+      el("div", { class: "db-state-effect-chips", children: knockoutStateChips().map((chip) => stateEffectChip(chip)) }),
+    ],
+  });
+}
+
 function markActiveRow(listEl: HTMLElement, id: string): void {
   const rows = [
     ...Array.from(listEl.querySelectorAll(".db-list-row")),
@@ -312,6 +378,7 @@ function toolbar(collection: DatabaseCollection, rerender: () => void): HTMLElem
         dataset: { testid: "db-duplicate-record" },
         on: {
           click: () => {
+            if (collection === "states" && statesBuiltinOpen) return;
             const selected = selectedRecordIdForSession(collection);
             if (!selected) return;
             setSelectedRecordId(collection, duplicateDatabaseRecord(collection, selected), { reveal: true });
@@ -453,6 +520,14 @@ export function deleteButton(collection: DatabaseCollection, rerender: () => voi
     dataset: { testid: "db-delete-selected" },
   }) as HTMLButtonElement;
   const sync = (): void => {
+    if (collection === "states" && statesBuiltinOpen) {
+      button.setAttribute("aria-disabled", "true");
+      button.setAttribute("aria-label", "전투불능은 지울 수 없습니다");
+      button.classList.add("is-blocked");
+      reason.textContent = "전투불능은 HP가 0이 되면 걸리는 기본 상태입니다.";
+      reason.hidden = false;
+      return;
+    }
     const selected = selectedRecordIdForSession(collection);
     const name = selectedRecordName(collection, selected);
     // 탭마다 「삭제」가 여러 개라 접근명에 대상을 싣는다. 컬렉션 이름(「주인공」)은 첫 레코드 이름과
@@ -475,6 +550,7 @@ export function deleteButton(collection: DatabaseCollection, rerender: () => voi
     }
   };
   button.addEventListener("click", () => {
+    if (collection === "states" && statesBuiltinOpen) return;
     const selected = selectedRecordIdForSession(collection);
     if (!selected) return;
     // 선택은 필터와 무관하게 전체 목록에서 유지되므로, 칩·검색으로 가려진 레코드가 선택된 채로
@@ -757,18 +833,26 @@ function recordListRow(
   const { record, originalIndex, visibleIndex } = entry;
   const isSelected = selectedRecordIdForSession(collection) === record.id;
   const thumb = recordListThumbnail(collection, record, store.getCurrent());
+  const stateChips = collection === "states"
+    ? el("span", {
+      class: "db-state-chip-row",
+      dataset: { testid: `db-state-chips-${record.id}` },
+      children: stateEffectChips(record as StateRecord, 2).map((chip) => stateEffectChip(chip)),
+    })
+    : null;
   const sub = recordCategoryLabel(collection, record);
   // retro2003 도트 연출이 있는 스킬은 이펙트 시트 한 칸을, 손도트 시트가 있는 몬스터는 대기 칸을 썸네일 모서리 배지로 단다(행 그리드 열은 그대로).
   const badge = collection === "skills" ? retroSkillListBadge(record, 16, store.getCurrent().database.skillChoreographies)
     : collection === "enemies" ? enemyPixelListBadge((record as { monsterResourceId?: string }).monsterResourceId, 16) : null;
   if (badge && thumb) { thumb.classList.add("db-list-thumb-has-retro"); thumb.append(badge); }
   return el("button", {
-    class: `db-list-row${thumb ? " db-list-row-has-thumb" : ""}${isSelected ? " active" : ""}`,
+    class: `db-list-row${thumb ? " db-list-row-has-thumb" : ""}${collection === "states" ? " db-state-card" : ""}${isSelected ? " active" : ""}`,
     attrs: { "aria-pressed": String(isSelected), title: `${record.name} (${record.id})`, type: "button" },
     dataset: { recordId: record.id, recordIndex: String(visibleIndex), recordName: record.name, recordTotal: String(total), testid: `db-record-row-${record.id}`, ...(badge ? { [collection === "enemies" ? "pixelSheet" : "retroFx"]: "true" } : {}) },
     children: [
       ...(thumb ? [thumb] : []),
       el("span", { class: "db-list-name", text: record.name || "(이름 없음)" }),
+      ...(stateChips ? [stateChips] : []),
       ...(sub ? [el("span", { class: "db-list-sub", text: sub })] : []),
       el("span", { class: "db-list-number", text: `#${originalIndex + 1}` }),
     ],
@@ -1046,7 +1130,8 @@ export function recordForm(
     collection !== "enemies" &&
     collection !== "troops" &&
     collection !== "items" &&
-    collection !== "equipment"
+    collection !== "equipment" &&
+    collection !== "states"
   )
     form.append(nameField(collection, record.id, record.name, onRename));
   switch (collection) {
@@ -1080,7 +1165,7 @@ export function recordForm(
       renderTroopRecordForm(form, store.getCurrent().database.troops.find((entry) => entry.id === record.id) ?? store.getCurrent().database.troops[0], rerender);
       return form;
     case "states":
-      renderStateRecordForm(form, store.getCurrent().database.states.find((entry) => entry.id === record.id) ?? store.getCurrent().database.states[0]);
+      renderStateRecordForm(form, store.getCurrent().database.states.find((entry) => entry.id === record.id) ?? store.getCurrent().database.states[0], onRename);
       return form;
     case "battleAnimations":
       return renderBattleAnimationRecordForm(

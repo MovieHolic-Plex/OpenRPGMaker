@@ -1,6 +1,7 @@
 import type { Project } from "../types";
 import { createBlankProject, type BlankProjectOptions } from "./blankProject";
 import { applyDefaultElementAffinities } from "./defaultElementAffinities";
+import { starterStateRecords } from "./starterStates";
 
 /**
  * 「슬림 스타터」 — 빈 프로젝트가 처음부터 데모 데이터(주인공 136명·스킬 1243개·아이템 1000여 개·
@@ -20,9 +21,6 @@ export function isSlimStarterProject(project: { flags?: Record<string, unknown> 
 const KEEP_SKILL_IDS: readonly string[] = ["skill_attack", "skill_focus", "skill_sword_slash"];
 const KEEP_ITEM_IDS: readonly string[] = ["item_potion", "item_ether", "item_antidote", "item_wake_herb", "item_old_key"];
 const KEEP_ITEM_SKILL_IDS: readonly string[] = ["skill_item_potion", "skill_item_ether", "skill_item_antidote", "skill_item_wake"];
-const KEEP_STATE_IDS: readonly string[] = [
-  "state_poison", "state_sleep", "state_paralysis", "state_attack_up", "state_defense_up", "state_regen",
-];
 
 /** 장비가 들고 있는 상태 참조(저항·부여 등)에서 걷어 낸 상태 id 를 지운다. */
 function pruneStateRefs(record: Record<string, unknown>, keepStates: ReadonlySet<string>): void {
@@ -51,7 +49,7 @@ export function slimStarterProject(project: Project): Project {
   db.equipment = db.equipment.filter((record) => equipped.has(record.id));
   db.skills = db.skills.filter((record) => keepSkills.has(record.id));
   db.items = db.items.filter((record) => KEEP_ITEM_IDS.includes(record.id) && !record.switchId);
-  db.states = db.states.filter((record) => KEEP_STATE_IDS.includes(record.id));
+  db.states = starterStateRecords();
   const keepStates = new Set(db.states.map((record) => record.id));
   for (const record of db.equipment) {
     record.equippableActorIds = record.equippableActorIds.filter((id) => id === hero.id);
