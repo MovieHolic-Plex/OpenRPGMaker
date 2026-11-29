@@ -144,6 +144,7 @@ import { diagnosticToken } from "@/util/diagnosticObserver";
 import { createRuntimePerfCounters, type RuntimePerfCounters } from "@/player/runtimePerfCounters";
 import { onRegistryValue } from "@/player/registryReady";
 import { syncDialogueCameraLift } from "@/player/dialogueCameraLift";
+import { initScenePlugins, rebindScenePlugins, updateScenePlugins } from "@/player/plugins/playScenePlugins";
 import type { EventOpacityOverrides } from "@/player/eventOpacityOverrides";
 
 const PhaserRuntime = getLoadedPhaser();
@@ -430,6 +431,7 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
     const releaseCulling = (): void => releaseRuntimeTileWindow(this);
     this.events.once("shutdown", releaseCulling);
     this.events.once("destroy", releaseCulling);
+    initScenePlugins(this, Boolean(this.game.registry.get("initialSession")));
     // player.ts 로딩 오버레이가 create 완료를 기다릴 수 있게 신호.
     reportStage("ready");
     const onReady: unknown = this.game.registry.get("onPlaySceneReady");
@@ -476,6 +478,7 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
     updateFieldStaging(this);
     updateForegroundAndRimLight(this);
     updatePixelFx(this, deltaMs);
+    updateScenePlugins(this, deltaMs);
     this.dialogueCameraLifted = syncDialogueCameraLift(
       this,
       this.game.registry.get("dialogueHost") as HTMLElement | undefined,
@@ -829,6 +832,7 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
     this.tileX = this.session.x;
     this.tileY = this.session.y;
     if (this.session.playerFacing) this.facing = this.session.playerFacing;
+    rebindScenePlugins(this);
     // 불러오기는 «그 자리에 서 있는 상태» 를 부활하는 것이다 — 안에서 잡았으면
     // 새로 들어온 것이 아니므로 기준선만 심고 트리거를 돌리지 않는다.
     seedLocationOccupancyForScene(this);

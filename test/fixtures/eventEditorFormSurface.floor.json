@@ -630,5 +630,13 @@
   "classCount": 36,
   "labelCount": 14,
   "textCount": 3
+ },
+ "pluginCommand": {
+  "testidCount": 4,
+  "controlCount": 2,
+  "selectOptionCount": 0,
+  "classCount": 1,
+  "labelCount": 2,
+  "textCount": 1
  }
 }

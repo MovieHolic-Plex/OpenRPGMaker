@@ -13888,6 +13888,7 @@
     "planSchedule",
     "runSchedule",
     "script",
+    "pluginCommand",
     "battleProcessing",
     "learnSkill",
     "changeExp",
@@ -13960,7 +13961,7 @@
   "tags": {
    "button": 2,
    "div": 7,
-   "option": 91,
+   "option": 92,
    "p": 2,
    "select": 1,
    "span": 2
@@ -22067,5 +22068,43 @@
   },
   "testidCount": 13,
   "controlCount": 5
+ },
+ "pluginCommand": {
+  "testids": [
+   "event-command-edit-summary",
+   "plugin-cmd-command",
+   "plugin-cmd-plugin",
+   "plugin-command-form"
+  ],
+  "classes": [
+   "cream-command-form-head"
+  ],
+  "controls": {
+   "plugin-cmd-command": "input[text]{}",
+   "plugin-cmd-plugin": "input[text]{}"
+  },
+  "selectOptions": {},
+  "labels": [
+   "명령 ID",
+   "플러그인 ID"
+  ],
+  "tags": {
+   "div": 3,
+   "input": 2,
+   "label": 2,
+   "p": 1,
+   "span": 2
+  },
+  "tagByTestid": {
+   "event-command-edit-summary": "div",
+   "plugin-cmd-command": "input",
+   "plugin-cmd-plugin": "input",
+   "plugin-command-form": "div"
+  },
+  "texts": {
+   "event-command-edit-summary": "플러그인 명령"
+  },
+  "testidCount": 4,
+  "controlCount": 2
  }
 }

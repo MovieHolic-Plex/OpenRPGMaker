@@ -80,6 +80,7 @@ import { DEFAULT_ENEMY_FACTION_ID, PLAYER_FACTION_ID } from "@/project/factions"
 import { store } from "@/project/store";
 import type { Project } from "@/project/types";
 import { clearChildren, el } from "@/util/dom";
+import { renderPluginsTab } from "./databasePluginsView";
 
 export type DatabaseTab =
   | "promotionTree"
@@ -117,6 +118,7 @@ export type DatabaseTab =
   | "opening"
   | "gameOver"
   | "terms"
+  | "plugins"
   | "terrain"
   | "switches"
   | "tilesets"
@@ -186,6 +188,7 @@ const tabs: readonly { readonly id: DatabaseTab; readonly label: string; readonl
   { id: "opening", label: "오프닝", testid: "db-tab-opening" },
   { id: "gameOver", label: "게임 오버", testid: "db-tab-game-over" },
   { id: "terms", label: "용어", testid: "db-tab-terms" },
+  { id: "plugins", label: "플러그인", testid: "db-tab-plugins" },
   { id: "switches", label: "스위치", testid: "db-tab-switches" },
   { id: "variables", label: "변수", testid: "db-tab-variables" },
 ];
@@ -266,7 +269,7 @@ export const TAB_GROUPS: readonly DatabaseTabGroup[] = [
     label: "시스템",
     slug: "system",
     description: "게임 틀·화면·메뉴는?",
-    tabs: ["system", "menuSystem", "opening", "gameOver", "terms"],
+    tabs: ["system", "menuSystem", "opening", "gameOver", "terms", "plugins"],
   },
 ];
 
@@ -448,6 +451,7 @@ const NEVER_FOLDED_TABS: Partial<Record<DatabaseTab, true>> = {
   worldCanon: true,
   worldCodex: true,
   characters: true,
+  plugins: true,
 };
 
 /** 목록 탭인데 레코드가 0 개인 탭만 「빈 탭」 이다. null(목록 아님)은 빈 것이 아니다. */
@@ -828,6 +832,8 @@ function databaseTabCount(tab: DatabaseTab): number | null {
       return project.switches.filter((record) => record.name.trim().length > 0).length;
     case "variables":
       return project.variables.filter((record) => record.name.trim().length > 0).length;
+    case "plugins":
+      return (project.plugins ?? []).filter((p) => p.enabled).length;
     case "commonEvents":
       return project.commonEvents.length;
     case "schedules":
@@ -1718,6 +1724,9 @@ function renderActiveTabUnguarded(
       break;
     case "variables":
       renderVariablesTab(body, rerender);
+      break;
+    case "plugins":
+      renderPluginsTab(body, rerender);
       break;
     case "commonEvents":
       renderCommonEventsTab(body, rerender);
