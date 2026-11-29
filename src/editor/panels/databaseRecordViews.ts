@@ -39,6 +39,7 @@ import { renderMonsterSkillContractBrowser } from "@/editor/panels/databaseMonst
 import { enemyPixelListBadge } from "@/editor/panels/databaseEnemyPixelPreview";
 import { renderStateRecordForm, stateEffectChip } from "@/editor/panels/databaseStateRecordView";
 import { knockoutStateChips, stateEffectChips } from "@/project/stateEffectChips";
+import { KNOCKOUT_STATE_ICON_ID } from "@/project/defaults/stateIcons";
 import { renderEquipmentRecordForm, renderItemRecordForm, renderSkillRecordForm, renderTroopRecordForm } from "@/editor/panels/databaseAdvancedRecordViews";
 import { ITEM_TYPES } from "@/editor/panels/databaseItemRecordView";
 import { renderEnemyRecordForm } from "@/editor/panels/databaseEnemyRecordView";
@@ -277,14 +278,15 @@ function setKnockoutPressed(listPane: HTMLElement | undefined, pressed: boolean)
 }
 
 function knockoutCard(onShow: () => void): HTMLElement {
+  const icon = recordListThumbnail("states", { id: "state_death", name: "전투불능", iconResourceId: KNOCKOUT_STATE_ICON_ID }, store.getCurrent());
   return el("button", {
     class: "db-list-row db-state-card db-state-builtin",
     attrs: { type: "button", "aria-pressed": "false" },
     dataset: { testid: "db-state-builtin-death" },
     children: [
-      el("span", { class: "db-list-thumb db-list-thumb-state db-state-builtin-mark", attrs: { "aria-hidden": "true" }, text: "불" }),
+      ...(icon ? [icon] : []),
       el("span", { class: "db-list-name", text: "전투불능" }),
-      el("span", { class: "db-state-chip-row", children: knockoutStateChips().map((chip) => stateEffectChip(chip)) }),
+      el("span", { class: "db-state-chip-row", children: knockoutStateChips().slice(0, 2).map((chip) => stateEffectChip(chip)) }),
     ],
     on: { click: () => onShow() },
   });
@@ -815,7 +817,7 @@ function recordListRow(
     ? el("span", {
       class: "db-state-chip-row",
       dataset: { testid: `db-state-chips-${record.id}` },
-      children: stateEffectChips(record as StateRecord, 3).map((chip) => stateEffectChip(chip)),
+      children: stateEffectChips(record as StateRecord, 2).map((chip) => stateEffectChip(chip)),
     })
     : null;
   const sub = recordCategoryLabel(collection, record);
@@ -1108,7 +1110,8 @@ export function recordForm(
     collection !== "enemies" &&
     collection !== "troops" &&
     collection !== "items" &&
-    collection !== "equipment"
+    collection !== "equipment" &&
+    collection !== "states"
   )
     form.append(nameField(collection, record.id, record.name, onRename));
   switch (collection) {
@@ -1142,7 +1145,7 @@ export function recordForm(
       renderTroopRecordForm(form, store.getCurrent().database.troops.find((entry) => entry.id === record.id) ?? store.getCurrent().database.troops[0], rerender);
       return form;
     case "states":
-      renderStateRecordForm(form, store.getCurrent().database.states.find((entry) => entry.id === record.id) ?? store.getCurrent().database.states[0]);
+      renderStateRecordForm(form, store.getCurrent().database.states.find((entry) => entry.id === record.id) ?? store.getCurrent().database.states[0], onRename);
       return form;
     case "battleAnimations":
       return renderBattleAnimationRecordForm(

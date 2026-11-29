@@ -27,7 +27,7 @@ const RESTRICTION_OPTIONS = ["없음", "행동 불가", "아군에게 공격 불
 const GEN1_MAJOR_STATUS_OPTIONS = ["none", "poison", "toxic", "burn", "sleep", "freeze", "paralysis"] as const;
 const VOLATILE_STATUS_OPTIONS = ["none", "confusion"] as const;
 
-export function renderStateRecordForm(form: HTMLElement, state: StateRecord): HTMLElement {
+export function renderStateRecordForm(form: HTMLElement, state: StateRecord, onRename?: (name: string) => void): HTMLElement {
   const database = store.getCurrent().database;
   // 이 상태를 실제로 참조(stateEffects.stateId)하는 스킬만 — effect.kind === "switch" 는
   // 스위치 조작 스킬 여부일 뿐 상태 참조와 무관했다(P10, 삭제 가드 databaseReferences.ts와 동일 조건).
@@ -45,7 +45,7 @@ export function renderStateRecordForm(form: HTMLElement, state: StateRecord): HT
     const current = store.getCurrent().database.states.find((entry) => entry.id === state.id) ?? state;
     chipHost.replaceChildren(...stateEffectChipNodes(current, 6));
     const listed = chipHost.ownerDocument?.querySelector(`[data-testid="db-state-chips-${state.id}"]`);
-    if (listed) listed.replaceChildren(...stateEffectChipNodes(current, 3));
+    if (listed) listed.replaceChildren(...stateEffectChipNodes(current, 2));
   };
   const update = (patch: Partial<StateRecord>): void => {
     updateDatabaseRecord("states", state.id, patch);
@@ -64,7 +64,7 @@ export function renderStateRecordForm(form: HTMLElement, state: StateRecord): HT
       class: "db-state-oprn-workbench",
       dataset: { testid: "db-states-oprn-workbench" },
       children: [
-        panel("기본 설정", [
+        titledPanel(stateNameTitle(state, update, onRename), [
           chipHost,
           stateIconSlot(state.id),
           selectLiteral("해제 조건", "db-state-removal-condition", ontology.removalCondition, REMOVAL_OPTIONS, (removalCondition) =>
@@ -139,7 +139,7 @@ export function renderStateRecordForm(form: HTMLElement, state: StateRecord): HT
           ),
         ], "db-state-panel-mp")),
         advanced(animationPanel(state, ontology, update)),
-        referencePanel(referencingSkills.map((skill) => `${skill.name} (${skill.id})`), referencingItems.map((item) => `${item.name} (${item.id})`)),
+        referencePanel(referencingSkills.map((skill) => skill.name), referencingItems.map((item) => item.name)),
         // 배치는 DOM 순서가 아니라 패널이 직접 들고 있는 `db-state-panel-*` 클래스가 정한다.
         // 예전에는 states.css 가 nth-child(1..9) → grid-area 로 잡아서, 중간에 패널을
         // 하나 끼우면 이후 전부가 다른 영역으로 밀렸다(실제로 그렇게 깨졌고 이 주석이
@@ -232,6 +232,27 @@ function numericRelease(value: number | undefined, ontologyText: string): number
   if (value !== undefined) return value;
   const match = ontologyText.match(/-?\d+/);
   return match ? Number(match[0]) : 0;
+}
+
+function stateNameTitle(state: StateRecord, update: (patch: Partial<StateRecord>) => void, onRename?: (name: string) => void): HTMLElement {
+  const input = el("input", {
+    class: "db-state-title",
+    attrs: { type: "text", "aria-label": "이름" },
+    value: state.name,
+    dataset: { testid: "db-field-name" },
+  }) as HTMLInputElement;
+  input.addEventListener("input", () => {
+    update({ name: input.value });
+    onRename?.(input.value);
+  });
+  return input;
+}
+
+function titledPanel(title: HTMLElement, children: readonly HTMLElement[], extraClass?: string): HTMLElement {
+  return el("fieldset", {
+    class: `db-advanced-panel db-state-panel${extraClass ? ` ${extraClass}` : ""}`,
+    children: [el("legend", { children: [title] }), ...children],
+  });
 }
 
 function panel(title: string, children: readonly HTMLElement[], extraClass?: string): HTMLElement {
@@ -406,17 +427,25 @@ function referencePanel(skills: readonly string[], items: readonly string[]): HT
     dataset: { testid: "db-state-references" },
     children: [
       el("legend", { text: "참조" }),
-      el("h4", { text: "스킬" }),
-      ...referenceRows(skills, "(참조하는 스킬 없음)"),
-      el("h4", { text: "아이템" }),
-      ...referenceRows(items, "(참조하는 아이템 없음)"),
+      ...collapsedNames("스킬", skills, "(참조하는 스킬 없음)"),
+      ...collapsedNames("아이템", items, "(참조하는 아이템 없음)"),
     ],
   });
 }
 
-function referenceRows(values: readonly string[], emptyText: string): HTMLElement[] {
-  const rows = values.length ? values : [emptyText];
-  return rows.map((value) => el("div", { class: values.length ? "db-ref-row" : "empty-hint", text: value }));
+function collapsedNames(title: string, values: readonly string[], emptyText: string): HTMLElement[] {
+  const head = el("h4", { text: title });
+  if (!values.length) return [head, el("div", { class: "empty-hint", text: emptyText })];
+  const shown = values.slice(0, 3).map((value) => el("div", { class: "db-ref-row", text: value }));
+  const rest = values.slice(3);
+  if (!rest.length) return [head, ...shown];
+  return [head, ...shown, el("details", {
+    class: "db-state-ref-more",
+    children: [
+      el("summary", { text: `${rest.length}개 더` }),
+      ...rest.map((value) => el("div", { class: "db-ref-row", text: value })),
+    ],
+  })];
 }
 
 /**

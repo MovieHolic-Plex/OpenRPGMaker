@@ -23,6 +23,7 @@ import { applyGeneratedBattleEffectSkillBindings } from "./generatedBattleEffect
 import { normalizeBattleAnimationRecord } from "../databaseAnimationRecordModel";
 import { normalizeSkillRecord } from "../databaseRecordModel";
 import { DEFAULT_ANIMATION_ID, DEFAULT_SKILL_ID, DEFAULT_STATE_ID } from "./constants";
+import { withDefaultStateIcons } from "./stateIcons";
 import { retroClassSkillRecords } from "./retroClassSkillRecords";
 import { retroMonsterSkillRecords } from "./retroMonsterSkillRecords";
 import { retroRosterSkillRecords } from "./retroRosterRecords";
@@ -122,7 +123,7 @@ export function defaultSkillRecords(): SkillRecord[] {
 }
 
 export function defaultStateRecords(): StateRecord[] {
-  return [
+  return withDefaultStateIcons([
     // 독: 매 턴 지속 피해, 전투 종료 후에도 유지(해독 필요). 3턴째부터 자연 회복 시도.
     { id: DEFAULT_STATE_ID, name: "독", battleAura: "poison-bubble", restriction: "없음", removalCondition: "전투 종료 후 유지", recoverNaturallyFromTurn: 3, recoverNaturallyChance: 20 },
     // 수면: 행동 불가, 피격 시 50% 해제, 전투 종료 시 해제.
@@ -196,7 +197,7 @@ export function defaultStateRecords(): StateRecord[] {
     // 바위 둔갑(변신): 그림이 이끼 골렘 9칸 시트로 바뀌고 단단해지는 대신 느려진다. 너구리 「둔갑」.
     { id: "state_form_stone", name: "바위 둔갑", restriction: "없음", removalCondition: "전투 종료", recoverNaturallyFromTurn: 4, recoverNaturallyChance: 30, runtimeEffects: { transformResourceId: "party-pixel-monster4-5", defenseMultiplier: 1.8, agilityMultiplier: 0.7, removeOnBattleEnd: true } },
     { id: "state_doom", name: "선고", battleAura: "dark-fog", restriction: "없음", removalCondition: "전투 종료", runtimeEffects: { doomTurns: 3, removeOnBattleEnd: true } },
-  ];
+  ]);
 }
 
 export function defaultBattleAnimationRecords(): BattleAnimationRecord[] {

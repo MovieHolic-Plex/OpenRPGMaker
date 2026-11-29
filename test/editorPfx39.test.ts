@@ -270,9 +270,11 @@ describe("editorPanelsSuite21", () => {
           const troop = thumb("troops", project.database.troops[0], project);
           expect(troop.className).toContain("db-list-thumb");
 
-          const state = thumb("states", project.database.states[0], project);
+          const stateRecord = project.database.states[0];
+          const state = thumb("states", stateRecord, project);
           expect(state.className).toContain("db-list-thumb-state");
-          expect(state.style.backgroundColor).toMatch(/^#|rgb/i);
+          if (stateRecord?.iconResourceId) expect(state.querySelector("img")?.attrs.src).toContain("/assets/");
+          else expect(state.style.backgroundColor).toMatch(/^#|rgb/i);
         });
 
         it("returns empty slots for missing supported resources", () => {

@@ -96,7 +96,7 @@ The built-in `STATE_ONTOLOGY` covers the twelve default states (2026-10-15: `sta
 
 `defaultStateRecords()` in `src/project/defaults/defaultDatabaseStarterRecords.ts` seeds the catalog (ailments, buffs, and the retro gimmicks, plus `state_confusion`·`state_stun`) into `createBlankProject`. Per the DB-is-truth rule, load does not backfill missing records onto a project that already has states.
 
-The user-facing empty project (`createStarterBlankProject` / `slimStarterProject`) keeps a short common set from that catalog, each with an icon: 독, 암흑, 침묵, 혼란, 수면, 마비, 기절, 공격 상승, 방어 상승, 재생. `seedStarterStatesIfEmpty` fills the same set only when `database.states` is empty. 전투불능(`state_death`) stays an engine state tied to HP 0 — it is not a database row, and the states list pins a card for it.
+Each default state carries a bundled icon (`stateIcons.ts`) so the list thumbnail and the editor picker show the same picture. The user-facing empty project (`createStarterBlankProject` / `slimStarterProject`) keeps a short common set from that catalog: 독, 암흑, 침묵, 혼란, 수면, 마비, 기절, 공격 상승, 방어 상승, 재생. `seedStarterStatesIfEmpty` fills the same set only when `database.states` is empty. 전투불능(`state_death`) stays an engine state tied to HP 0 — it is not a database row, and the states list pins a card for it.
 
 ## Editor surface
 

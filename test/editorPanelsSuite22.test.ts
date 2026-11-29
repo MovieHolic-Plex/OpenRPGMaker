@@ -941,7 +941,8 @@ describe("상태 자료집 카드", () => {
     renderRecordTab(host, "states", () => undefined);
     const chips = host.querySelector("[data-testid='db-state-chips-state_poison']");
     expect(chips?.textContent).toContain("턴마다 HP -6%");
-    expect(chips?.textContent).toContain("전투 후 유지");
+    expect(chips?.textContent).toContain("3턴~");
+    expect(chips?.textContent).not.toContain("#");
     expect(host.querySelector("[data-testid='db-state-builtin-death']")?.textContent).toContain("전투불능");
     expect(host.querySelector("[data-testid='db-state-builtin-death']")?.textContent).toContain("HP 0");
   });
