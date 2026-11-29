@@ -29,9 +29,11 @@ import {
   evaluateReleaseCiFastReuse,
   isManifestDiffOnlyRootVersion,
   isTransientGhError,
+  parseRecoveryAttemptedShas,
   renderGateSummary,
   selectUserFacingCommits,
 } from "./lib/releaseGate.mjs";
+import { highestReleaseTag } from "./lib/releaseAssets.mjs";
 import { computeCiFullDiff, repoSlug } from "./ci-full-diff.mjs";
 import { evaluateFastChecks, pollIntervalMs } from "./merge-pr.mjs";
 
@@ -421,19 +423,34 @@ if (args.summary) appendFileSync(args.summary, summary);
 
 function readDesktopReleaseRuns(repo) {
   try {
-    const raw = ghJson(["api", `repos/${repo}/actions/workflows/desktop-release.yml/runs?per_page=15`, "-q", ".workflow_runs"]) ?? [];
-    return Array.isArray(raw)
-      ? raw.map((entry) => ({
-          id: entry.id,
-          status: entry.status,
-          conclusion: entry.conclusion,
-          headSha: entry.head_sha,
-          event: entry.event,
-          createdAt: entry.created_at,
-        }))
-      : [];
+    const raw = ghJson(["api", `repos/${repo}/actions/workflows/desktop-release.yml/runs?per_page=15`, "-q", ".workflow_runs"]);
+    if (!Array.isArray(raw)) return null;
+    return raw.map((entry) => ({
+      id: entry.id,
+      status: entry.status,
+      conclusion: entry.conclusion,
+      headSha: entry.head_sha,
+      event: entry.event,
+      createdAt: entry.created_at,
+    }));
   } catch {
-    return [];
+    return null;
+  }
+}
+
+function readRecoveryAttemptedShas(repo, tag, sinceIso) {
+  if (!tag) return [];
+  try {
+    const found = ghJson(["issue", "list", "--state", "open", "--search", `"${ISSUE_TITLE}" in:title`, "--json", "number,title"]);
+    if (!Array.isArray(found)) return null;
+    const exact = found.find((issue) => issue.title === ISSUE_TITLE);
+    if (!exact) return [];
+    const qs = sinceIso ? `per_page=100&since=${encodeURIComponent(sinceIso)}` : "per_page=100";
+    const comments = ghJson(["api", `repos/${repo}/issues/${exact.number}/comments?${qs}`, "-q", "[.[].body]"]);
+    if (!Array.isArray(comments)) return null;
+    return [...parseRecoveryAttemptedShas(comments, tag)];
+  } catch {
+    return null;
   }
 }
 
@@ -441,12 +458,22 @@ function tryRecoverDraft(repo, inputs, now, { dryRun }) {
   const currentMainSha = readRemoteMainSha(repo);
   const mainChecksEvaluation = currentMainSha ? readCommitFastChecks(repo, currentMainSha) : null;
   const desktopRuns = readDesktopReleaseRuns(repo);
+  const targetTag = highestReleaseTag(inputs.draftReleases.map((draft) => draft.tag));
+  const targetDraft = inputs.draftReleases.find((draft) => draft.tag === targetTag) ?? null;
+  const draftCreatedMs = targetDraft?.createdAt ? new Date(targetDraft.createdAt).getTime() : Number.NaN;
+  const sinceIso = Number.isFinite(draftCreatedMs)
+    ? new Date(draftCreatedMs - 60_000).toISOString()
+    : new Date(now.getTime() - 7 * 24 * 3_600_000).toISOString();
+  const draftTagCommitSha = targetTag ? git(["rev-list", "-n", "1", targetTag], { allowFailure: true }) : null;
+  const attemptedSourceShas = readRecoveryAttemptedShas(repo, targetTag, sinceIso);
   const plan = evaluateDraftRecovery({
     draftReleases: inputs.draftReleases,
     holdPrs: inputs.holdPrs,
     currentMainSha,
+    draftTagCommitSha,
     mainChecksEvaluation,
     desktopRuns,
+    attemptedSourceShas,
     now,
   });
   if (!plan.recover) return { ...plan, dispatched: false };
@@ -485,7 +512,10 @@ if (decision.release && !args.dryRun) {
     console.log(note.trim());
     if (args.summary) appendFileSync(args.summary, note);
     if (recovery.dispatched) {
-      record.notifiedIssue = notify(repo, `${recovery.tag} 초안 자동 복구: ${recovery.reason}. desktop-release 를 source_ref=${recovery.sourceRef.slice(0, 9)} 로 다시 실행한다.`);
+      record.notifiedIssue = notify(
+        repo,
+        `${recovery.tag} 초안 자동 복구: ${recovery.reason}. desktop-release 를 source_ref=${recovery.sourceRef.slice(0, 9)} 로 다시 실행한다.\n<!-- draft-recovery tag=${recovery.tag} source_ref=${recovery.sourceRef} -->`,
+      );
     }
   } catch (error) {
     console.error(`[release-scheduled] 초안 복구 확인 실패: ${error.message}`);

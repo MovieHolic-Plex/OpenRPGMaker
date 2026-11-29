@@ -12,6 +12,7 @@ import {
   isManifestDiffOnlyRootVersion,
   isTransientGhError,
   layerBaselines,
+  parseRecoveryAttemptedShas,
   runCompleteness,
   selectUserFacingCommits,
   summarizeShardReports,
@@ -827,6 +828,68 @@ describe("releaseTooling", () => {
           now: "2026-11-29T14:23:00Z",
         }),
       ).toMatchObject({ recover: true, tag: "v0.450.0", sourceRef: fixedSha });
+
+      // API 조회 실패(desktopRuns=null 또는 attemptedSourceShas=null)는 빈 이력으로 오인하지 않고 보수적으로 보류
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [],
+          currentMainSha: fixedSha,
+          mainChecksEvaluation: green,
+          desktopRuns: null,
+          now: "2026-11-29T14:30:00Z",
+        }).recover,
+      ).toBe(false);
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [],
+          currentMainSha: fixedSha,
+          mainChecksEvaluation: green,
+          desktopRuns: [failedRun],
+          attemptedSourceShas: null,
+          now: "2026-11-29T14:30:00Z",
+        }).recover,
+      ).toBe(false);
+
+      // schedule 이 fixedSha 위에서 돌았더라도 실제로는 깨진 태그(brokenSha)를 빌드했으므로 source_ref=fixedSha 복구를 막지 않는다
+      const scheduledFailAtFixed = {
+        id: 101,
+        status: "completed",
+        conclusion: "failure",
+        headSha: fixedSha,
+        event: "schedule",
+        createdAt: "2026-11-29T14:30:00Z",
+      };
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [],
+          currentMainSha: fixedSha,
+          draftTagCommitSha: brokenSha,
+          mainChecksEvaluation: green,
+          desktopRuns: [scheduledFailAtFixed],
+          now: "2026-11-29T14:35:00Z",
+        }),
+      ).toMatchObject({ recover: true, tag: "v0.450.0", sourceRef: fixedSha });
+
+      // 이미 추적 이슈 마커로 (tag, source_ref=fixedSha) 복구를 시도한 경우 재시도 금지
+      const attempted = parseRecoveryAttemptedShas(
+        [`v0.450.0 초안 자동 복구\n<!-- draft-recovery tag=v0.450.0 source_ref=${fixedSha} -->`],
+        "v0.450.0",
+      );
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [],
+          currentMainSha: fixedSha,
+          draftTagCommitSha: brokenSha,
+          mainChecksEvaluation: green,
+          desktopRuns: [scheduledFailAtFixed],
+          attemptedSourceShas: attempted,
+          now: "2026-11-29T14:35:00Z",
+        }).recover,
+      ).toBe(false);
     });
   });
 
@@ -885,6 +948,14 @@ describe("releaseTooling", () => {
       expect(shouldRunPrDemoBake(["src/project/collision.ts"])).toEqual({
         run: true,
         matchedFiles: ["src/project/collision.ts"],
+      });
+      expect(shouldRunPrDemoBake(["src/editor/tools/jrpgChapterTools.ts"])).toEqual({
+        run: true,
+        matchedFiles: ["src/editor/tools/jrpgChapterTools.ts"],
+      });
+      expect(shouldRunPrDemoBake(["src/editor/lootFeedback.ts"])).toEqual({
+        run: true,
+        matchedFiles: ["src/editor/lootFeedback.ts"],
       });
     });
 

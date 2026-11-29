@@ -228,16 +228,35 @@ export function evaluateReleaseCiFastReuse({
 }
 
 /**
+ * 추적 이슈 코멘트 본문에서 특정 초안 태그에 대해 이미 복구 디스패치한 source_ref SHA 목록을 뽑는다.
+ * 형식: `<!-- draft-recovery tag=v0.450.0 source_ref=<40-hex> -->`
+ */
+export function parseRecoveryAttemptedShas(commentBodies = [], tag = "") {
+  const out = new Set();
+  if (!tag || !Array.isArray(commentBodies)) return out;
+  const pattern = /<!--\s*draft-recovery\s+tag=(v\d+\.\d+\.\d+)\s+source_ref=([0-9a-f]{40})\s*-->/giu;
+  for (const body of commentBodies) {
+    if (typeof body !== "string") continue;
+    for (const match of body.matchAll(pattern)) {
+      if (match[1] === tag) out.add(match[2].toLowerCase());
+    }
+  }
+  return out;
+}
+
+/**
  * 산출물 대기 중인 초안(draft) 릴리스의 desktop-release 가 실패했거나 디스패치가 누락돼 멈춰 있을 때,
  * 새 초록 origin/main 커밋으로 자동 복구(`desktop-release -f tag=<tag> -f source_ref=<sha>`)를
- * 실행해도 안전한지 순수 판정한다. 동일 SHA 에 대해 최대 1회만 시도해 무한 재시도를 막는다.
+ * 실행해도 안전한지 순수 판정한다. 동일 (tag, source_ref) 에 대해 최대 1회만 시도해 무한 재시도를 막는다.
  *
  * @param {object} input
  * @param {{ tag: string, createdAt?: string | null }[]} input.draftReleases
  * @param {{ number: number }[]} input.holdPrs
  * @param {string | null} input.currentMainSha
+ * @param {string | null} [input.draftTagCommitSha]  초안 태그가 가리키는 실제 커밋 SHA (schedule 이 실패한 경우 구분용)
  * @param {{ missing?: string[], pending?: unknown[], failed?: unknown[] } | null} input.mainChecksEvaluation
- * @param {{ id?: number, status?: string, conclusion?: string | null, headSha?: string | null, event?: string | null, createdAt?: string | null }[]} input.desktopRuns
+ * @param {{ id?: number, status?: string, conclusion?: string | null, headSha?: string | null, event?: string | null, createdAt?: string | null }[] | null} input.desktopRuns
+ * @param {Iterable<string>} [input.attemptedSourceShas]  이 초안 태그에 대해 이미 source_ref 로 복구 시도한 SHA 목록
  * @param {Date | string | number} input.now
  * @param {number} [input.minAgeMinutes]
  */
@@ -245,8 +264,10 @@ export function evaluateDraftRecovery({
   draftReleases = [],
   holdPrs = [],
   currentMainSha = null,
+  draftTagCommitSha = null,
   mainChecksEvaluation = null,
-  desktopRuns = [],
+  desktopRuns = null,
+  attemptedSourceShas = [],
   now = new Date(),
   minAgeMinutes = 5,
 } = {}) {
@@ -261,8 +282,13 @@ export function evaluateDraftRecovery({
   if (Array.isArray(holdPrs) && holdPrs.length > 0) {
     return { recover: false, tag: targetDraft.tag, sourceRef: null, reason: "hold-release 라벨 활성" };
   }
-  const runs = Array.isArray(desktopRuns) ? desktopRuns : [];
-  if (runs.some((run) => run?.status && run.status !== "completed")) {
+  if (!Array.isArray(desktopRuns)) {
+    return { recover: false, tag: targetDraft.tag, sourceRef: null, reason: "desktop-release 실행 이력 조회 실패" };
+  }
+  if (attemptedSourceShas === null) {
+    return { recover: false, tag: targetDraft.tag, sourceRef: null, reason: "복구 시도 이력 조회 실패" };
+  }
+  if (desktopRuns.some((run) => run?.status && run.status !== "completed")) {
     return { recover: false, tag: targetDraft.tag, sourceRef: null, reason: "desktop-release 실행 중 — 완료 대기" };
   }
   const isSha = (value) => typeof value === "string" && /^[0-9a-f]{40}$/iu.test(value.trim());
@@ -270,6 +296,7 @@ export function evaluateDraftRecovery({
     return { recover: false, tag: targetDraft.tag, sourceRef: null, reason: "origin/main SHA 확인 불가" };
   }
   const mainSha = currentMainSha.trim().toLowerCase();
+  const tagSha = isSha(draftTagCommitSha) ? draftTagCommitSha.trim().toLowerCase() : null;
   if (!mainChecksEvaluation || typeof mainChecksEvaluation !== "object") {
     return { recover: false, tag: targetDraft.tag, sourceRef: null, reason: "origin/main ci-fast 체크 조회 실패" };
   }
@@ -282,22 +309,30 @@ export function evaluateDraftRecovery({
 
   const nowMs = new Date(now).getTime();
   const draftCreatedMs = targetDraft.createdAt ? new Date(targetDraft.createdAt).getTime() : Number.NaN;
-  const runsSinceDraft = runs.filter((run) => {
+  const runsSinceDraft = desktopRuns.filter((run) => {
     if (!Number.isFinite(draftCreatedMs) || !run?.createdAt) return true;
     const createdMs = new Date(run.createdAt).getTime();
     return Number.isFinite(createdMs) && createdMs >= draftCreatedMs - 60_000;
   });
 
+  // 실제 빌드 소스 SHA 기준으로 중복 시도를 막는다:
+  // - 추적 이슈에 기록된 (tag, source_ref) 복구 시도 SHA
+  // - workflow_dispatch 로 실행된 headSha (schedule 실행은 항상 태그 커밋을 체크아웃하므로 main headSha 를 시도로 오인하지 않는다)
+  // - 실패 이력이 있을 때 초안 태그 자체 커밋(tagSha)은 이미 깨진 소스이므로 재시도 대상에서 제외
   const attemptedShas = new Set();
+  for (const sha of attemptedSourceShas ?? []) {
+    if (isSha(sha)) attemptedShas.add(sha.trim().toLowerCase());
+  }
   for (const run of runsSinceDraft) {
-    const sha = typeof run?.headSha === "string" ? run.headSha.trim().toLowerCase() : "";
-    if (!sha) continue;
-    if (run.event === "workflow_dispatch" || (run.status === "completed" && run.conclusion !== "success")) {
+    const sha = isSha(run?.headSha) ? run.headSha.trim().toLowerCase() : "";
+    if (run.event === "workflow_dispatch" && sha) {
       attemptedShas.add(sha);
+    } else if (run.status === "completed" && run.conclusion !== "success" && tagSha) {
+      attemptedShas.add(tagSha);
     }
   }
   if (attemptedShas.has(mainSha)) {
-    return { recover: false, tag: targetDraft.tag, sourceRef: null, reason: `origin/main(${mainSha.slice(0, 9)}) 로 이미 desktop-release 시도함` };
+    return { recover: false, tag: targetDraft.tag, sourceRef: null, reason: `origin/main(${mainSha.slice(0, 9)}) 소스로 이미 desktop-release 시도함` };
   }
 
   const hadFailedRun = runsSinceDraft.some((run) => run?.status === "completed" && run.conclusion !== "success");
