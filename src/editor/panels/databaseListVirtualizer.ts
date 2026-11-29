@@ -274,10 +274,33 @@ export function keepScrollOnPress(scroller: HTMLElement): void {
     if (event.target === scroller) return;
     const top = scroller.scrollTop;
     const left = scroller.scrollLeft;
+    const pressed = event.target instanceof Node ? event.target : null;
+    const doc = scroller.ownerDocument;
+    let cancelled = false;
+    // 누른 컨트롤로 가는 포커스는 이 누르기의 스크롤이라 되돌린다.
+    // 그 뒤 방향키로 다른 행에 포커스가 가면, 아직 남은 프레임이 그 스크롤을 덮으면 안 된다.
+    const focusLeftThePress = (): boolean => {
+      const active = doc.activeElement;
+      if (!(active instanceof Node) || !pressed || active === doc.body) return false;
+      if (active === pressed || pressed.contains(active)) return false;
+      return !(active instanceof Element && active.contains(pressed));
+    };
+    const onFocus = (focusEvent: Event): void => {
+      const next = focusEvent.target;
+      if (!(next instanceof Node) || !pressed) return;
+      if (next === pressed || pressed.contains(next) || (next instanceof Element && next.contains(pressed))) return;
+      cancelled = true;
+    };
+    doc.addEventListener("focusin", onFocus, true);
+    let remaining = typeof requestAnimationFrame === "function" ? 2 : 1;
     const restore = (): void => {
-      if (!scroller.isConnected) return;
-      if (scroller.scrollTop !== top) scroller.scrollTop = top;
-      if (scroller.scrollLeft !== left) scroller.scrollLeft = left;
+      if (focusLeftThePress()) cancelled = true;
+      if (!cancelled && scroller.isConnected) {
+        if (scroller.scrollTop !== top) scroller.scrollTop = top;
+        if (scroller.scrollLeft !== left) scroller.scrollLeft = left;
+      }
+      remaining -= 1;
+      if (remaining <= 0) doc.removeEventListener("focusin", onFocus, true);
     };
     queueMicrotask(restore);
     if (typeof requestAnimationFrame === "function") requestAnimationFrame(restore);

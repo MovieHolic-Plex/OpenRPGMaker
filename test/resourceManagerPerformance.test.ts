@@ -95,6 +95,25 @@ describe("resource workbench catalog and DOM boundaries", () => {
     expect(root.querySelector<HTMLElement>('[data-testid="resource-entry-list"]')!.scrollTop).toBe(0);
   });
 
+  it("restores the gallery page before the saved offset when the same kind is redrawn", () => {
+    const project = store.getCurrent();
+    for (let index = 0; index < 170; index += 1) project.assets.uploaded[`picture-${index}`] = uploaded(`picture-${index}`);
+    renderResourceManager(root, "picture");
+    const next = () => root.querySelector<HTMLButtonElement>('[data-testid="resource-page-next"]')!;
+    const previous = () => root.querySelector<HTMLButtonElement>('[data-testid="resource-page-prev"]')!;
+    const gallery = () => root.querySelector<HTMLElement>('[data-testid="resource-entry-list"]')!;
+    const pageLabel = () => root.querySelector('[aria-label="리소스 페이지"] span')!;
+    next().click();
+    next().click();
+    expect(pageLabel().textContent).toContain("161");
+    gallery().scrollTop = 180;
+    renderResourceManager(root);
+    expect(pageLabel().textContent).toContain("161");
+    expect(gallery().scrollTop).toBe(180);
+    previous().click();
+    previous().click();
+  });
+
   it("does not let a press on a gallery card pull the list scroll back up", async () => {
     const uploads = Array.from({ length: 90 }, (_, index) => uploaded(`picture-${index}`));
     render("picture", [], uploads);

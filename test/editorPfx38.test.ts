@@ -1724,6 +1724,29 @@ describe("editorPanelsSuite19", () => {
         }
       });
 
+      it("does not undo a scroll caused by focus moving to another row after the press", async () => {
+        const restore = installFakeDom();
+        try {
+          const list = createVirtualList<number>({
+            items: [1, 2, 3],
+            renderRow: (value) => el("button", { text: String(value) }),
+          });
+          const container = list.element;
+          document.body.append(container);
+          const [pressed, other] = [...container.querySelectorAll("button")];
+          if (!pressed || !other) throw new Error("expected two row buttons");
+          container.scrollTop = 400;
+          pressed.dispatchEvent(new Event("pointerdown", { bubbles: true }));
+          other.focus();
+          container.scrollTop = 50;
+          await Promise.resolve();
+          expect(document.activeElement).toBe(other);
+          expect(container.scrollTop).toBe(50);
+        } finally {
+          restore();
+        }
+      });
+
       it("renders grid rows with columns: spacers cover full rows and the CSS var is set", () => {
         const restore = installFakeDom();
         try {

@@ -70,6 +70,12 @@ type FilterTab = "all" | "uploaded" | "builtin";
 
 let currentViewMode: ViewMode = "grid";
 let currentFilterTab: FilterTab = "all";
+// 같은 분류를 다시 그릴 때 쪽 번호가 0으로 돌아가면, 저장해 둔 scrollTop 이 다른 쪽의 항목에 붙는다.
+const galleryPages = new Map<string, number>();
+
+function galleryPageKey(kind: string): string {
+  return `${kind}:${currentFilterTab}`;
+}
 
 // Raw registration projection mirrors listMonsterResources (including upload masking).
 // It deliberately never resolves names/tags/descriptions. The equivalence contract is
@@ -523,7 +529,7 @@ function resourceEntryList(
   const pager = el("div", { attrs: { "aria-label": "리소스 페이지" } });
   Object.assign(pager.style, { display: "flex", gap: "8px", alignItems: "center", flexShrink: "0" });
   const label = el("span", { attrs: { role: "status" } });
-  let page = 0;
+  let page = galleryPages.get(galleryPageKey(selectedKind)) ?? 0;
   let initial = true;
   let activeNode: HTMLElement | undefined;
   let cleanups: Array<() => void> = [];
@@ -587,6 +593,7 @@ function resourceEntryList(
       if (index >= 0) page = Math.floor(index / RESOURCE_GALLERY_PAGE_SIZE);
     }
     initial = false; page = Math.max(0, Math.min(page, Math.ceil(filtered.length / RESOURCE_GALLERY_PAGE_SIZE) - 1));
+    galleryPages.set(galleryPageKey(selectedKind), page);
     previous.disabled = page === 0; next.disabled = (page + 1) * RESOURCE_GALLERY_PAGE_SIZE >= filtered.length;
     label.textContent = filtered.length ? `${page * RESOURCE_GALLERY_PAGE_SIZE + 1}–${Math.min((page + 1) * RESOURCE_GALLERY_PAGE_SIZE, filtered.length)} / ${filtered.length}` : "0 / 0";
     // 넘길 쪽이 없으면 쪽 넘김을 보이지 않는다(0 / 0 과 꺼진 이전·다음은 정보가 없다).
