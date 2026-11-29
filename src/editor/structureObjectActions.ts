@@ -5,7 +5,7 @@
 // 킷 id · 자리 · 찍기 전 타일)을 그대로 읽고 고친다. 그리기는 재시공(restampStructurePlacement)과 같은
 // 페인트 경로, 걷어내기는 날것 복원이라 구조물 킷 규약(structurePlacements.ts)을 벗어나지 않는다.
 
-import { paintTilesBulk } from "@/editor/tileActions";
+import { paintTargetLayer, paintTilesBulk } from "@/editor/tileActions";
 import { structureKitUnitCells } from "@/editor/harnessSuggestion/structureKitModel";
 import { recordProjectSnapshot } from "@/editor/mapEditHistory";
 import { canEditMap, mapEditLockNotice } from "@/editor/mapEditLocks";
@@ -49,8 +49,15 @@ function lookup(mapId: MapId, placementId: string): { placement: StructurePlacem
   return { placement, kit: findStructureKit(project.tilesets[map.tilesetId], placement.kitId) };
 }
 
-function kitCellRefs(kit: SectionStructureKitDef) {
-  return structureKitUnitCells(kit).map((cell) => ({ dx: cell.dx, dy: cell.dy, layer: cell.layer as "lower" | "upper" }));
+/** 기물이 칠한 칸·층. 칠하기 경로와 같은 층 판정(홈 레이어)을 거쳐, 실제로 써진 층만 되돌리게 한다. */
+function kitCellRefs(mapId: MapId, kit: SectionStructureKitDef) {
+  const project = store.getCurrent();
+  const tileset = project.tilesets[project.maps[mapId]?.tilesetId ?? ""];
+  return structureKitUnitCells(kit).map((cell) => ({
+    dx: cell.dx,
+    dy: cell.dy,
+    layer: paintTargetLayer(tileset, cell.layer as "lower" | "upper", cell.tile) as "lower" | "upper",
+  }));
 }
 
 /** 킷을 rect 자리에 페인트 경로로 찍고, 찍기 전·후를 담은 배치 기록을 돌려준다(맵에는 아직 넣지 않는다). */
@@ -88,7 +95,7 @@ export function moveStructureObject(mapId: MapId, placementId: string, dx: numbe
   recordProjectSnapshot("기물 옮기기", mapId, { kind: "map" });
   const skipCells = cellsOwnedByLaterPlacements(map, placementId);
   store.updateMap(mapId, (draft) => {
-    restoreStructureCells(draft, placement, kitCellRefs(kit), { skipCells });
+    restoreStructureCells(draft, placement, kitCellRefs(mapId, kit), { skipCells });
     removeStructurePlacement(draft, placementId);
   });
   const next = paintKitAt(mapId, kit, rect, { id: placement.id });
@@ -138,7 +145,7 @@ export function reorderStructureObject(mapId: MapId, placementId: string, direct
   }
   recordProjectSnapshot(direction === "front" ? "기물 앞으로" : "기물 뒤로", mapId, { kind: "map" });
   store.updateMap(mapId, (draft) => {
-    for (const placement of [...chain].reverse()) restoreStructureCells(draft, placement, kitCellRefs(kits.get(placement.id)!));
+    for (const placement of [...chain].reverse()) restoreStructureCells(draft, placement, kitCellRefs(mapId, kits.get(placement.id)!));
   });
   const repainted = new Map<string, StructurePlacement>();
   for (const id of order.slice(start)) {
