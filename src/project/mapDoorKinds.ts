@@ -121,7 +121,7 @@ const SLIDE = /미닫이|격자문|lattice|장지|shoji|후스마|fusuma|노렌|
 const OPENING = /통로|passage|아치|arch|출입구 틈|입구|entrance|출구|exit|동굴|cave|계단|stair|사다리|ladder|구멍|hole|열린|열림|\bopen|포털|portal|문턱|threshold|창살|portcullis|걷어|성문|관문|gate(?!house)/iu;
 const DOUBLE = /대문|궁문|쌍문|양문|두 ?짝|double[- ]?door|큰 문/iu;
 /** 바닥 깔개·발깔개·매트는 태그에 «문 앞»·«doormat»이 들어 있어도 여닫는 문이 아니다 — 남쪽 출구 위 발깔개를 북향 여닫이문으로 오인하면 출구 밟기 발동이 막혀 방에 갇힌다. */
-const NON_DOOR_SURFACE = /발깔개|깔개|러그|카펫|양탄자|도어 ?매트|발 ?매트|현관 ?매트|doormat|doorstep|rug|carpet/iu;
+const NON_DOOR_SURFACE = /발깔개|깔개|러그|카펫|양탄자|도어 ?매트|발 ?매트|현관 ?매트|\b(?:doormat|doorstep|rug|carpet)\b/iu;
 const DOOR = /(?<![창주성관])문(?![양자서장제구화턱틀패루]| ?앞)|door(?!mat|step|way|bell|knob)/iu;
 
 /** 이름표 하나의 문 종류(문이 아니면 null). 가게 정면(일체형 1층 정면 — 편의점·맨션 로비)은 유리 자동문. */

@@ -35,7 +35,7 @@ function incomingTransferLandings(project: Project, mapId: string): Set<string> 
   };
   for (const m of readMapsValues(project)) {
     for (const ev of m.events ?? []) {
-      visit(ev.pages ?? ev.commands);
+      visit(ev.pages?.length ? ev.pages : ev.commands);
     }
   }
   return landings;

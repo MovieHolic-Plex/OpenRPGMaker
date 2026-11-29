@@ -427,8 +427,21 @@ function fitDoorsToPlan(
       continue;
     }
     if (occupied.has(`${target.x},${target.y}`)) {
-      // 2칸 이상 출구의 두 번째 발판은 가장 가까운 opening 이 이미 점유돼 있을 수 있다 — 같은 출구의 비어 있는 다른 opening 칸을 찾는다.
-      const freeOpening = [...shape.openings]
+      // 2칸 이상 출구의 두 번째 발판은 가장 가까운 opening 이 이미 점유돼 있을 수 있다 — 같은 출구(target 과 이어진 연속 opening 묶음)의 비어 있는 칸만 찾는다.
+      const openingByKey = new Map<string, (typeof shape.openings)[number]>(shape.openings.map((o) => [`${o.x},${o.y}`, o]));
+      const sameRun: typeof shape.openings[number][] = [];
+      const visited = new Set<string>([`${target.x},${target.y}`]);
+      const queue = [target];
+      for (let i = 0; i < queue.length; i += 1) {
+        const cur = queue[i]!;
+        sameRun.push(cur);
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
+          const nk = `${cur.x + dx},${cur.y + dy}`;
+          const next = openingByKey.get(nk);
+          if (next && !visited.has(nk)) { visited.add(nk); queue.push(next); }
+        }
+      }
+      const freeOpening = sameRun
         .filter((o) => !occupied.has(`${o.x},${o.y}`))
         .sort((a, b) => (Math.abs(a.x - event.x) + Math.abs(a.y - event.y)) - (Math.abs(b.x - event.x) + Math.abs(b.y - event.y)))[0];
       if (!freeOpening) continue;

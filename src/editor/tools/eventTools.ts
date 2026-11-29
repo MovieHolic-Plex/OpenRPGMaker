@@ -2773,7 +2773,8 @@ export function resolveTransferEndpoint(
       + `문이 (${door.x},${door.y}) 이면 {x:${door.x},y:${door.y + 1},doorAt:{x:${door.x},y:${door.y}}}, 문앞이 (${requested.x},${requested.y}) 이면 {x:${requested.x},y:${requested.y},doorAt:{x:${requested.x},y:${requested.y - 1}}}. 문 그림이 없으면 doorAt 을 빼세요.`, { code: 'transfer-door-mismatch', mapId: map.id });
   }
   const localNotes: string[] = [];
-  const onDoorSelf = Boolean(requested.triggerOnDoor && requested.doorAt);
+  const onDoorSelf = Boolean(requested.triggerOnDoor && requested.doorAt
+    && !map.events.some((event) => event.x === requested.doorAt!.x && event.y === requested.doorAt!.y));
   const endpoint = transferEndpoint(project, map, requested.x, requested.y, fixed ? 0 : 3, localNotes, fixed, onDoorSelf);
   const reach = walkableFromAnchors(project, map);
   // 앵커도 후보 시작점(원자리)도 없으면 후보를 지어내지 않는다 — 실패 원인 안내(A:/B:)를 유지.
@@ -3289,27 +3290,6 @@ const createTransferPair: ToolDefinition = {
         return moved;
       }
     };
-    const endpointA = resolveEnd(draft, mapA, a, "A");
-    // 같은 맵 안 양방향 출입구: A의 gate/landing 칸을 임시 점유 처리해 B가 같은 칸이나 A 착지점에 겹치지 않게 한다.
-    const sameMapView = (): { project: Project; map: GameMap } => {
-      if (a.mapId !== b.mapId || !endpointA) return { project: draft, map: mapB };
-      const reserve = [endpointA.gate, endpointA.landing].map((pt, idx) => ({
-        id: `__tmp_gate_a_${idx}`, x: pt.x, y: pt.y, trigger: { kind: "action" as const }, commands: [], pages: [],
-      } as unknown as GameEvent));
-      const reservedMap: GameMap = { ...mapB, events: [...mapB.events, ...reserve] };
-      return { project: { ...draft, maps: { ...draft.maps, [mapB.id]: reservedMap } }, map: reservedMap };
-    };
-    const bView = sameMapView();
-    const endpointB = resolveEnd(bView.project, bView.map, b, "B");
-    if (!endpointA || !endpointB) {
-      // 어느 쪽 출입구가 왜 실패했는지 짚는다 — 종전에는 두 쪽을 뭉뚱그려 같은 안내만 냈다.
-      const failures = [
-        endpointA ? null : `A: ${transferEndpointFailure(draft, mapA, a.x, a.y)}`,
-        endpointB ? null : `B: ${transferEndpointFailure(draft, mapB, b.x, b.y)}`,
-      ].filter((entry): entry is string => entry !== null);
-      throw new ToolError(`출입구 자리를 찾지 못했습니다. ${failures.join(" / ")}`, { code: "transfer-no-landing" });
-    }
-    assertDoorExitWidths(draft, mapA, endpointA.gate, mapB, endpointB.gate, a.doorAt, b.doorAt);
     // 문 그림 칸이 트리거 칸이다(장면 다듬기 교훈: 문앞 보도에서 발동하면 «문에 닿기 전에 들어간다»).
     // 문앞 칸(원래 출입구 자리)은 반대쪽에서 오는 착지가 된다 — 문을 등지고 선다.
     // 3×3 지하철 계단처럼 큰 입구 그림의 가운데를 주면 착지점(가장 가까운 통행 칸)이 그림에서 두 칸 떨어져 문 칸 판정이 빠졌다 —
@@ -3346,8 +3326,33 @@ const createTransferPair: ToolDefinition = {
       if (map.events.some((event) => event.x === door.x && event.y === door.y)) return { ...endpoint, bump: false };
       return { gate: door, landing: endpoint.gate, bump: !isPassable(draft, map, door.x, door.y) };
     };
-    const { gate: gateA, landing: landingA, bump: bumpA } = onDoorCell(mapA, a, endpointA);
-    const { gate: gateB, landing: landingB, bump: bumpB } = onDoorCell(mapB, b, endpointB);
+    const endpointA = resolveEnd(draft, mapA, a, "A");
+    const boundA = endpointA ? onDoorCell(mapA, a, endpointA) : null;
+    // 같은 맵 안 양방향 출입구: A의 최종 gate/landing 칸만 임시 점유 처리해 B가 같은 칸이나 A 착지점에 겹치지 않게 한다(버려질 예비 착지 칸은 막지 않음).
+    const sameMapView = (): { project: Project; map: GameMap } => {
+      if (a.mapId !== b.mapId || !boundA) return { project: draft, map: mapB };
+      const pts = boundA.gate.x === boundA.landing.x && boundA.gate.y === boundA.landing.y
+        ? [boundA.gate]
+        : [boundA.gate, boundA.landing];
+      const reserve = pts.map((pt, idx) => ({
+        id: `__tmp_gate_a_${idx}`, x: pt.x, y: pt.y, trigger: { kind: "action" as const }, commands: [], pages: [],
+      } as unknown as GameEvent));
+      const reservedMap: GameMap = { ...mapB, events: [...mapB.events, ...reserve] };
+      return { project: { ...draft, maps: { ...draft.maps, [mapB.id]: reservedMap } }, map: reservedMap };
+    };
+    const bView = sameMapView();
+    const endpointB = resolveEnd(bView.project, bView.map, b, "B");
+    if (!endpointA || !boundA || !endpointB) {
+      // 어느 쪽 출입구가 왜 실패했는지 짚는다 — 종전에는 두 쪽을 뭉뚱그려 같은 안내만 냈다.
+      const failures = [
+        endpointA ? null : `A: ${transferEndpointFailure(draft, mapA, a.x, a.y)}`,
+        endpointB ? null : `B: ${transferEndpointFailure(draft, mapB, b.x, b.y)}`,
+      ].filter((entry): entry is string => entry !== null);
+      throw new ToolError(`출입구 자리를 찾지 못했습니다. ${failures.join(" / ")}`, { code: "transfer-no-landing" });
+    }
+    assertDoorExitWidths(draft, mapA, endpointA.gate, mapB, endpointB.gate, a.doorAt, b.doorAt);
+    const { gate: gateA, landing: landingA, bump: bumpA } = boundA;
+    const { gate: gateB, landing: landingB, bump: bumpB } = onDoorCell(bView.map, b, endpointB);
     const awayFrom = (gate: Point, landing: Point): Dir => {
       const dx = landing.x - gate.x, dy = landing.y - gate.y;
       if (Math.abs(dy) >= Math.abs(dx) && dy !== 0) return dy > 0 ? "down" : "up";
