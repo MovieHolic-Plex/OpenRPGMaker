@@ -6,7 +6,7 @@
 .shop-stock-season-chip.is-active {
   border-color: var(--accent);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent);
-  color: var(--text-1, #2A2521);
+  color: var(--text-1);
 }
 
 .shop-stock-price-field { display: grid; gap: 4px; }
@@ -50,7 +50,7 @@
   font: 700 11px/1 Inter, "Segoe UI", sans-serif;
   padding: 6px 10px;
   border-radius: 999px;
-  border: 1px solid var(--border, rgba(42,37,33,.20));
+  border: 1px solid var(--border, color-mix(in srgb, var(--text-1) 20%, transparent));
   white-space: nowrap;
 }
 
@@ -103,7 +103,7 @@
 .shop-processing-side[data-testid="shop-options-rail"] {
   align-content: start;
   background: var(--bg-surface);
-  border: 1px solid var(--border-default, rgba(42, 37, 33, 0.2));
+  border: 1px solid var(--border-default, color-mix(in srgb, var(--text-1) 20%, transparent));
   border-radius: 10px;
   gap: 10px;
   padding: 10px;
@@ -115,7 +115,7 @@
 
 /* 고급(서비스·투자·마일리지) — `<details>` 대신 button + [hidden] 이라 같은 함정이 없다. */
 .shop-advanced {
-  border-top: 1px solid var(--border-subtle, rgba(42, 37, 33, 0.2));
+  border-top: 1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 20%, transparent));
   display: grid;
   gap: 6px;
   padding-top: 8px;

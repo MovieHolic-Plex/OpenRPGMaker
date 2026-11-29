@@ -25,7 +25,7 @@
   background:
     radial-gradient(ellipse 80% 60% at 20% 20%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 58%),
     radial-gradient(ellipse 70% 50% at 90% 80%, color-mix(in srgb, var(--gold) 8%, transparent), transparent 55%),
-    var(--bg-base, #F7F3EA);
+    var(--bg-base, var(--bg-inset));
   gap: 0;
   grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
   justify-items: stretch;
@@ -50,7 +50,7 @@
 
 /* editor/core.part-2.css:395-404 */
 .db-required-hero-art::after {
-  background: linear-gradient(90deg, transparent 55%, color-mix(in srgb, var(--bg-base, #F7F3EA) 88%, transparent) 100%);
+  background: linear-gradient(90deg, transparent 55%, color-mix(in srgb, var(--bg-base, var(--bg-inset)) 88%, transparent) 100%);
   bottom: 0;
   content: "";
   left: 0;
@@ -115,8 +115,8 @@
 
 /* editor/core.part-2.css:453-462 */
 .db-required-chips li {
-  background: var(--bg-raised, #FFFDF8);
-  border: 1px solid var(--border-default, rgba(42, 37, 33, 0.12));
+  background: var(--bg-raised);
+  border: 1px solid var(--border-default, color-mix(in srgb, var(--text-1) 12%, transparent));
   border-radius: 999px;
   color: var(--text-2);
   font-size: 12px;
@@ -142,7 +142,7 @@
 /* editor/core.part-2.css:473-475 */
 @media (max-width: 900px) {
   .db-required-hero-art::after {
-      background: linear-gradient(180deg, transparent 40%, color-mix(in srgb, var(--bg-base, #F7F3EA) 92%, transparent) 100%);
+      background: linear-gradient(180deg, transparent 40%, color-mix(in srgb, var(--bg-base, var(--bg-inset)) 92%, transparent) 100%);
     }
 }
 

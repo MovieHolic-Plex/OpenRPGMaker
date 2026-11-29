@@ -676,7 +676,7 @@
 
 /* shell/shell-density.part-1.css:710-716 */
 .quick-tile-cell.muted::after {
-  background: rgba(42, 37, 33, 0.06);
+  background: color-mix(in srgb, var(--text-1) 6%, transparent);
   content: "";
   inset: 0;
   pointer-events: none;
@@ -685,7 +685,7 @@
 
 /* shell/shell-density.part-1.css:718-728 */
 .quick-tile-index {
-  background: rgba(42, 37, 33, 0.82);
+  background: color-mix(in srgb, var(--text-1) 82%, transparent);
   color: var(--warning);
   display: none;
   font-family: var(--font-mono);
@@ -800,7 +800,7 @@
 .chipset-tile.classified::after {
   align-items: center;
   background: color-mix(in srgb, var(--accent) 30%, transparent);
-  border: 1px solid rgba(42, 37, 33, 0.12);
+  border: 1px solid color-mix(in srgb, var(--text-1) 12%, transparent);
   border-radius: 999px;
   color: var(--text-inverse);
   content: "✓";
@@ -866,7 +866,7 @@
 .chipset-range-marquee {
   background: var(--accent-soft);
   border: 1px solid var(--accent);
-  box-shadow: 0 0 0 1px rgba(42, 37, 33, 0.14);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--text-1) 14%, transparent);
   height: max(2px, var(--range-height, 0px));
   left: var(--range-left, 0);
   pointer-events: none;
@@ -907,7 +907,7 @@
 
 /* shell/shell-density.part-1.css:946-949 */
 .chipset-tile.muted {
-  background: rgba(42, 37, 33, 0.06);
+  background: color-mix(in srgb, var(--text-1) 6%, transparent);
   cursor: default;
 }
 
@@ -918,12 +918,12 @@
 
 /* shell/shell-density.part-1.css:955-957 */
 .chipset-tile.band-dimmed {
-  background: rgba(42, 37, 33, 0.06);
+  background: color-mix(in srgb, var(--text-1) 6%, transparent);
 }
 
 /* shell/shell-density.part-1.css:959-961 */
 .chipset-tile.band-dimmed.muted {
-  background: rgba(42, 37, 33, 0.06);
+  background: color-mix(in srgb, var(--text-1) 6%, transparent);
 }
 
 /* shell/shell-density.part-1.css:963-966 */

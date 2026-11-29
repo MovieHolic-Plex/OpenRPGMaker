@@ -282,7 +282,7 @@
   "9eaf7a9abb8e": "[database] grid",
   "9ec96f8418e5": "[database] grid",
   "9f220c4fbffe": "[database] 4px",
-  "9f3b8ab2072e": "[database] #f4f0e8",
+  "9f3b8ab2072e": "[database] var(--bg-inset)",
   "9f6a1a69203b": "[database] 52px",
   "9fb2c7eb798c": "[database] var(--space-2)",
   "a004764c5a7b": "[database] 400 10px/1 var(--font-ui)",

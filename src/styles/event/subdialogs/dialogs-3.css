@@ -271,7 +271,7 @@
 
 /* Map preview keeps a dark stage so the map reads clearly and fills the pane. */
 .transfer-player-preview {
-  background: color-mix(in srgb, var(--bg-canvas, #E7E0D0) 88%, var(--event-popup-field, var(--bg-raised)));
+  background: color-mix(in srgb, var(--bg-canvas, var(--bg-inset)) 88%, var(--event-popup-field, var(--bg-raised)));
   border: 1px solid var(--border-soft, var(--border-subtle));
   border-radius: 8px;
   box-shadow: inset 0 0 0 1px var(--shadow-pop);
@@ -474,7 +474,7 @@
 .event-editor-footer-button.primary {
   background: var(--accent);
   border-color: var(--accent-border, var(--accent));
-  color: var(--text-on-accent, #2A2521);
+  color: var(--text-on-accent, var(--text-1));
   font-weight: 700;
 }
 
@@ -726,7 +726,7 @@
 .event-command-frame-editor .npc-walk-preview {
   background-color: var(--bg-surface);
   background-repeat: no-repeat;
-  border: 1px solid var(--event-rm-mid, rgba(42,37,33,.20));
+  border: 1px solid var(--event-rm-mid, color-mix(in srgb, var(--text-1) 20%, transparent));
   image-rendering: pixelated;
 }
 

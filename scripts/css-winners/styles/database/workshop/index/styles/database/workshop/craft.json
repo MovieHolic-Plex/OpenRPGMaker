@@ -10,7 +10,7 @@
  },
  "winners": {
   "05583a8a8950": "[database] none !important",
-  "05caff197575": "[database] radial-gradient(ellipse 70% 55% at 50% 100%, rgb(240 164 58 / 0.42), rgb(196 86 31 / 0.12) 55%, transparent 75%), #2a221d",
+  "05caff197575": "[database] radial-gradient(ellipse 70% 55% at 50% 100%, rgb(240 164 58 / 0.42), rgb(196 86 31 / 0.12) 55%, transparent 75%), var(--text-1)",
   "05e151d48843": "[database] none",
   "07d1fa160dbd": "[database] craft-reveal-ring 1400ms ease-out both",
   "087d2587ec44": "[database] 420px",
@@ -263,7 +263,7 @@
   "d2a383e74851": "[database] rgb(212 162 63 / 0.62)",
   "d3c93f2c14ec": "[database] rgb(212 162 63 / 0.14)",
   "d435e4ef7cd0": "[database] var(--craft-brass-ink)",
-  "d4de685917af": "[database] #2a2622",
+  "d4de685917af": "[database] var(--text-1)",
   "d540eb699766": "[database] var(--craft-brass)",
   "d59f63e645e4": "[database] none",
   "d66662ed604b": "[database] 0 0 0 2px var(--accent), 0 8px 20px -12px rgb(74 87 214 / 0.55)",

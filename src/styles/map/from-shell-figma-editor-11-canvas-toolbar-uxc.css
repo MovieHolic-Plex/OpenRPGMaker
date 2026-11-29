@@ -175,7 +175,7 @@
 /* shell/figma-editor/11-canvas-toolbar-uxc.css:102-112 */
 .map-lock-takeover-button {
   background: var(--control-bg);
-  border: 1px solid rgba(42, 37, 33, 0.18);
+  border: 1px solid color-mix(in srgb, var(--text-1) 18%, transparent);
   border-radius: var(--radius-s);
   color: var(--text-1);
   cursor: pointer;

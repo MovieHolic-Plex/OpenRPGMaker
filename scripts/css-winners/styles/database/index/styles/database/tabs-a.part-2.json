@@ -155,7 +155,7 @@
   "91201087db2b": "[database] var(--surface-panel)",
   "91a1d78203fe": "[database] var(--bg)",
   "93fd7dc1a814": "[database] 0",
-  "9677ee66a71c": "[database] 0 10px 24px rgba(42, 37, 33, 0.14)",
+  "9677ee66a71c": "[database] 0 10px 24px color-mix(in srgb, var(--text-1) 14%, transparent)",
   "972d06018112": "[database] flex",
   "97631987db7e": "[database] 1px",
   "97cd1c8423d9": "[database] 1px",

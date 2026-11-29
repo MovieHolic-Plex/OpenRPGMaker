@@ -138,7 +138,7 @@
 .npc-character-cell {
   padding: 0;
   cursor: pointer;
-  box-shadow: inset 0 1px 0 rgba(42, 37, 33, 0.12);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 12%, transparent);
 }
 
 /* editor/palette-player.css:179-182 */
@@ -149,7 +149,7 @@
 /* editor/palette-player.css:184-188 */
 .npc-character-cell.active {
   border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent), inset 0 1px 0 rgba(42, 37, 33, 0.12);
+  box-shadow: 0 0 0 1px var(--accent), inset 0 1px 0 color-mix(in srgb, var(--text-1) 12%, transparent);
 }
 
 /* editor/palette-player.css:220-225 */
@@ -534,8 +534,8 @@
 
 .move-route-editor .move-route-list-panel,
 .move-route-editor .move-route-controls-panel {
-  background: color-mix(in srgb, var(--bg-raised, #FFFDF8) 88%, transparent);
-  border: 1px solid var(--border-soft, var(--border-subtle, rgba(42,37,33,.20)));
+  background: color-mix(in srgb, var(--bg-raised) 88%, transparent);
+  border: 1px solid var(--border-soft, var(--border-subtle, color-mix(in srgb, var(--text-1) 20%, transparent)));
   border-radius: 8px;
   display: grid;
   gap: 8px;
@@ -561,8 +561,8 @@
 }
 
 .move-route-editor .move-route-command-list {
-  background: var(--bg-inset, rgba(42,37,33,.10));
-  border: 1px solid var(--border-subtle, rgba(42,37,33,.20));
+  background: var(--bg-inset, color-mix(in srgb, var(--text-1) 10%, transparent));
+  border: 1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 20%, transparent));
   border-radius: 6px;
   display: flex;
   flex-direction: column;
@@ -582,7 +582,7 @@
   background: transparent;
   border: 0;
   border-radius: 5px;
-  color: var(--text-1, #2A2521);
+  color: var(--text-1);
   font: 600 12px/18px Inter, "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
   min-height: 28px;
   padding: 4px 8px;
@@ -599,8 +599,8 @@
 }
 
 .move-route-editor .move-route-path-preview {
-  background: color-mix(in srgb, var(--bg-raised, #FFFDF8) 70%, var(--accent));
-  border: 1px solid var(--border-subtle, rgba(42,37,33,.20));
+  background: color-mix(in srgb, var(--bg-raised) 70%, var(--accent));
+  border: 1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 20%, transparent));
   border-radius: 6px;
   max-height: 220px;
   min-height: 96px;
@@ -648,8 +648,8 @@
 }
 
 .move-route-editor .move-route-parameters-details {
-  background: color-mix(in srgb, var(--bg-raised, #FFFDF8) 88%, transparent);
-  border: 1px solid var(--border-soft, var(--border-subtle, rgba(42,37,33,.20)));
+  background: color-mix(in srgb, var(--bg-raised) 88%, transparent);
+  border: 1px solid var(--border-soft, var(--border-subtle, color-mix(in srgb, var(--text-1) 20%, transparent)));
   border-radius: 8px;
   min-width: 0;
   padding: 8px 10px;

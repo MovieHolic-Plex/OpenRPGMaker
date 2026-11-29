@@ -176,10 +176,10 @@ body .left-panel-stack[data-testid="left-map-root"] {
 .authoring-journey-toggle {
   align-items: center;
   background: var(--bg-glass, rgba(252, 249, 242, 0.86));
-  border: 1px solid var(--border-default, rgba(42, 37, 33, 0.20));
+  border: 1px solid var(--border-default, color-mix(in srgb, var(--text-1) 20%, transparent));
   border-radius: var(--radius-s, 3px);
   box-shadow: var(--shadow-pop, 0 4px 12px rgba(30, 24, 18, 0.12));
-  color: var(--text-1, #2A2521);
+  color: var(--text-1);
   cursor: pointer;
   display: inline-flex;
   height: 32px;
@@ -190,7 +190,7 @@ body .left-panel-stack[data-testid="left-map-root"] {
 }
 .authoring-journey-toggle:hover,
 .authoring-journey-toggle:focus-visible {
-  border-color: var(--border-strong, rgba(42, 37, 33, 0.55));
+  border-color: var(--border-strong, color-mix(in srgb, var(--text-1) 55%, transparent));
   outline: none;
 }
 .authoring-journey-toggle svg { display: block; }
@@ -214,7 +214,7 @@ body .left-panel-stack[data-testid="left-map-root"] {
 
 .authoring-journey-strip {
   background: var(--bg-overlay, #FFFFFF);
-  border: 1px solid var(--border-default, rgba(42, 37, 33, 0.20));
+  border: 1px solid var(--border-default, color-mix(in srgb, var(--text-1) 20%, transparent));
   border-radius: var(--radius-s, 3px);
   bottom: calc(100% + 6px);
   box-shadow: 0 8px 24px rgba(30, 24, 18, 0.18);
@@ -247,7 +247,7 @@ body .left-panel-stack[data-testid="left-map-root"] {
   position: relative;
 }
 .authoring-journey-stage + .authoring-journey-stage {
-  border-top: 1px solid var(--border-subtle, rgba(42, 37, 33, 0.12));
+  border-top: 1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 12%, transparent));
 }
 .authoring-journey-stage[aria-current="step"] {
   background: var(--accent-muted, color-mix(in srgb, var(--accent) 10%, transparent));
@@ -264,7 +264,7 @@ body .left-panel-stack[data-testid="left-map-root"] {
 .authoring-journey-task {
   background: transparent;
   border: 0;
-  color: var(--text-1, #2A2521);
+  color: var(--text-1);
   font: 700 12px/1.1 var(--font-ui, system-ui, sans-serif);
   grid-column: 1;
   grid-row: 1;
@@ -293,7 +293,7 @@ body .left-panel-stack[data-testid="left-map-root"] {
 
 .authoring-journey-manual {
   background: var(--bg-raised);
-  border: 1px solid var(--border-default, rgba(42, 37, 33, 0.20));
+  border: 1px solid var(--border-default, color-mix(in srgb, var(--text-1) 20%, transparent));
   border-radius: var(--radius-s, 3px);
   color: var(--text-1);
   cursor: pointer;

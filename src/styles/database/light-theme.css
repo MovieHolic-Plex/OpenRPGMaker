@@ -60,7 +60,7 @@
      남아, base/index.css 의 전역 `*` 규칙이 소비하면서 DB 모달 안 스크롤바만 크림-브라운,
      바깥은 슬레이트로 갈렸다. 모달은 스크림 위에 뜨므로 두 색이 한 화면에 동시에 보였다.
      tokens.css 의 슬레이트를 상속받는다. */
-  --pixel-grid: rgba(42, 37, 33, 0.13);
+  --pixel-grid: color-mix(in srgb, var(--text-1) 13%, transparent);
 
   /* 빈 상태
      --empty-icon-bg/-border 재정의 삭제: rgba(74,88,200,*) 는 정본 rgba(74,87,214,*) 의
@@ -105,7 +105,7 @@
 
 .database-modal-backdrop .database-modal-window {
   border-color: var(--db-light-border-subtle) var(--db-light-border-default) var(--db-light-border-default) var(--db-light-border-subtle);
-  outline: 1px solid rgba(42, 37, 33, 0.20);
+  outline: 1px solid color-mix(in srgb, var(--text-1) 20%, transparent);
 }
 
 /* ── 헤더 ------------------------------------------------------------------ */

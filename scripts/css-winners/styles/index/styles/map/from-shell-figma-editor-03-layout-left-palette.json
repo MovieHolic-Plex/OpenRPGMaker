@@ -22,7 +22,7 @@
   "41572b223ecf": "[map] none",
   "48e589fccd4d": "[map] 72px minmax(0, 1fr)",
   "533b219ecf13": "[map] 1 1 auto",
-  "5556767809ec": "[map] inset 0 1px 0 rgba(42, 37, 33, 0.06)",
+  "5556767809ec": "[map] inset 0 1px 0 color-mix(in srgb, var(--text-1) 6%, transparent)",
   "5a5a91c0d64f": "[map] none",
   "610a897a73ef": "[map] 0",
   "6b17fcc1cf36": "[map] 0",

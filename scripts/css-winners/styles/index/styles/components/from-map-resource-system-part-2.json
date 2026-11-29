@@ -150,7 +150,7 @@
   "7d34815b5cd5": "[components] 0",
   "7d694f8e5cf2": "[components] 3px",
   "7d793ecf5063": "[components] inset 0 0 0 2px #66b85b",
-  "7e69c36b0aa9": "[components] drop-shadow(1px 1px 0 rgba(42, 37, 33, 0.35))",
+  "7e69c36b0aa9": "[components] drop-shadow(1px 1px 0 color-mix(in srgb, var(--text-1) 35%, transparent))",
   "7f8ff7a2d1f9": "[components] rotate(45deg)",
   "7fea950459a6": "[components] 1px",
   "83c44786c7f5": "[components] var(--text-2)",

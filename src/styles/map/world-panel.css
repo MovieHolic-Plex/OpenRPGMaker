@@ -11,7 +11,7 @@
     border-radius: 8px;
     background: var(--bg-surface);
     color: var(--text-1);
-    box-shadow: 0 22px 64px rgba(42, 37, 33, 0.10);
+    box-shadow: 0 22px 64px color-mix(in srgb, var(--text-1) 10%, transparent);
   }
 
   .world-panel-header {
@@ -178,7 +178,7 @@
     background: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-raised) 100%);
     box-shadow:
       0 0 0 1px var(--accent-muted) inset,
-      0 8px 22px rgba(42, 37, 33, 0.08);
+      0 8px 22px color-mix(in srgb, var(--text-1) 8%, transparent);
     outline: none;
   }
 

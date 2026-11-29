@@ -37,15 +37,15 @@
   --bg-scrim: rgba(15, 15, 15, 0.40);
 
   /* 상태 칠·선은 차가운 슬레이트 잉크의 알파다. 따뜻한 갈색 회색은 화면을 탁하게 만든다. */
-  --bg-hover: rgba(18, 24, 38, 0.04);
-  --bg-active: rgba(18, 24, 38, 0.07);
-  --control-bg: rgba(18, 24, 38, 0.03);
-  --control-bg-hover: rgba(18, 24, 38, 0.06);
-  --control-bg-active: rgba(18, 24, 38, 0.09);
+  --bg-hover: rgba(18, 24, 38, 0.05);
+  --bg-active: rgba(18, 24, 38, 0.08);
+  --control-bg: rgba(18, 24, 38, 0.05);
+  --control-bg-hover: rgba(18, 24, 38, 0.08);
+  --control-bg-active: rgba(18, 24, 38, 0.12);
 
-  /* 머리카락 선. strong 은 비텍스트 대비를 남긴다. */
-  --border-subtle: rgba(18, 24, 38, 0.06);
-  --border-default: rgba(18, 24, 38, 0.10);
+  /* 머리카락 선. 0.10 이하는 흰 면 위에서 칸이 사라진다. default 는 예전 가시 바닥(0.16)을 차가운 잉크로 유지한다. */
+  --border-subtle: rgba(18, 24, 38, 0.08);
+  --border-default: rgba(18, 24, 38, 0.16);
   --border-strong: rgba(18, 24, 38, 0.42);
 
   --text-1: #121826;
@@ -242,9 +242,9 @@
   --gold-deep: #6E5424;
   --gold-soft: #E8D9A8;
   --gold-wash: rgba(138, 107, 47, 0.12);
-  --bg-well: #F2F2F0;
-  --scrollbar-thumb: rgba(55, 53, 47, 0.18);
-  --scrollbar-thumb-hover: rgba(55, 53, 47, 0.30);
+  --bg-well: #F4F8FC;
+  --scrollbar-thumb: rgba(18, 24, 38, 0.28);
+  --scrollbar-thumb-hover: rgba(18, 24, 38, 0.45);
 
   --empty-icon-bg: rgba(31, 111, 197, 0.08);
   --empty-icon-border: rgba(31, 111, 197, 0.24);
