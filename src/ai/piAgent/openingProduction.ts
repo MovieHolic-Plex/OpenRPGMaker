@@ -3,6 +3,7 @@ import { resolveAssetResourceUrl } from '../../assets/generatedAssetResourceReso
 import { animaticResourceIds, animaticCaptionText, sampleAnimaticTrack } from '../../project/openingAnimatic';
 import { measureOpeningAnimatic } from '../../project/openingAnimaticMeasure';
 import { openingMapViewMapId } from '../../project/openingMapView';
+import { assessOpeningQuality, isMovingPictureShot, OPENING_STYLE_GUIDE } from '../../project/openingQuality';
 
 /**
  * Image transport only, never a saveable proposal. Avoid resending every draft PNG per preview.
@@ -53,7 +54,7 @@ export function withoutAuthoringPresetManual(task: string): string {
 
 /**
  * 한 줄 JRPG·연애 게임 제작 요청(「크로노 트리거처럼… 만들어 줘」「파이널판타지6 같은 게임 만들어 줘」「캠퍼스 연애물 만들어 줘」).
- * 사용자가 「오프닝」이라는 낱말을 직접 쓰지 않아도 새 게임 첫 제작에는 #2852 레이어드 도트 애니메틱 오프닝을 기본 포함해야 한다.
+ * 사용자가 「오프닝」이라는 낱말을 직접 쓰지 않아도 새 게임 첫 제작에는 움직이는 그림 오프닝을 기본 포함해야 한다(화풍은 게임에 맞게 — 도트 격자를 강제하지 않는다).
  */
 export function requestsFullGameOpeningProduction(rawTask: string): boolean {
   const task = withoutAuthoringPresetManual(rawTask).trim();
@@ -200,8 +201,17 @@ export class PiOpeningProduction {
       if (!id || this.viewed.get(id) !== this.media(project, id)) issues.push(`show_opening_image로 현재 그림 ${id || '(미지정)'}의 실제 이미지를 확인하세요. 이름 조회는 시각 검수가 아닙니다.`);
     }
     if (/애니메틱|animatic|독립.*레이어|캐릭터.{0,12}움직/iu.test(this.task) && !opening?.scenes.some(s => s.kind === 'animatic')) issues.push('요청한 애니메틱을 실제 합성 샷으로 저작하세요. 정지 그림의 pan/zoom만으로 애니메틱 제작을 완료하지 마세요.');
-    // 픽셀 오프닝 또는 새 게임 전체 제작을 요청받았는데 정지 그림만 있으면 그 요청은 이행되지 않았다 — 격자 무대의 샷이 필요하다.
-    if ((/도트|픽셀|pixel|도트\s*격자|새로하기|new\s*game|create_opening_animatic_shot|set_opening_pixel_grid/iu.test(this.task) || requestsFullGameOpeningProduction(this.task)) && !/그림책|storybook|패널|언더테일|undertale/iu.test(this.task) && (opening?.scenes.some(s => s.kind === 'image') || !opening?.scenes.some(s => s.kind === 'animatic')) && !opening?.scenes.some(s => s.kind === 'animatic' && s.composition.pixelGrid)) issues.push('새 게임/픽셀 오프닝을 요청받았습니다. 정지 그림 컷이나 자막 카드가 아니라 정수 픽셀 격자 무대(384×216) 샷으로 저작하세요: create_opening_animatic_shot(width:384,height:216) → set_opening_pixel_grid(384,216) → place_opening_background → place_opening_charset_actor(번들 24×32 캐릭터 칩) → 실제로 움직이는 것(region 루프·glow pulse·shaft·particles·walk)을 넣고 set_opening_caption 으로 막대 안 자막을 붙입니다. get_opening_direction 의 pixel-animatic-opening 레시피를 읽으세요.');
+    // 새 게임 오프닝(또는 전체 제작)을 요청받았는데 움직이는 그림 샷이 모자라면 이행되지 않았다. 형식은 보지 않는다 —
+    // compose_opening 480×270 고해상도·폴른 스타·시차 파노라마·엔진 무대·도트 격자 모두 같은 기준(2026-11-29, 격자 강제 해제).
+    if ((/새로하기|new\s*game|create_opening_animatic_shot/iu.test(this.task) || requestsFullGameOpeningProduction(this.task)) && !/그림책|storybook|패널|언더테일|undertale/iu.test(this.task)) {
+      const quality = assessOpeningQuality(opening);
+      if (!quality.ok) issues.push(`새 게임 오프닝을 요청받았습니다. 정지 그림 컷이나 자막 카드가 아니라 실제로 움직이는 그림 샷으로 저작하세요 — ${quality.shortfalls.join(', ')}. ${OPENING_STYLE_GUIDE}`);
+    }
+    // 사용자가 도트/픽셀 오프닝을 분명히 원했으면 그 화풍을 지킨다 — 도트 격자(pixelGrid) 또는 nearest 정수배 확대 도트 그림(폴른 스타) 둘 다 인정한다.
+    if (/도트|픽셀|pixel/iu.test(this.task) && !/그림책|storybook|패널|언더테일|undertale/iu.test(this.task)
+      && !opening?.scenes.some(s => isMovingPictureShot(s) && (Boolean(s.composition.pixelGrid) || s.composition.upscale === 'nearest' || s.composition.layers.some(l => l.kind === 'image' && l.role === 'background' && l.sampling === 'nearest')))) {
+      issues.push('도트/픽셀 오프닝을 요청받았습니다. 움직이는 도트 그림 샷이 필요합니다 — compose_opening 샷에 도트 그림(nearest)을 쓰거나, 레트로 격자를 원하면 create_opening_animatic_shot(384×216) → set_opening_pixel_grid 를 쓰세요.');
+    }
     for (const scene of opening?.scenes ?? []) if (scene.kind === 'animatic') {
       const preview = this.animatics.get(scene.id);
       if (preview?.fingerprint !== this.animaticFingerprint(project, scene.id) || preview.times.length < 2 || Math.max(...preview.times) - Math.min(...preview.times) < scene.durationMs * 0.25) issues.push(`${scene.id}: 마지막 변경 뒤 preview_opening_animatic으로 충분히 떨어진2개 이상의 실제 시간 표본을 보세요.`);
