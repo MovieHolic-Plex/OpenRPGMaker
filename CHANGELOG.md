@@ -6,6 +6,18 @@
 
 <!-- releases -->
 
+## 0.454.0 — 2026-11-29
+
+### 주요 변경
+
+- **portraits** — add fp11_1 + FantasyPeople 15-18#4 (30 chars: 48px faces, 72px busts, 144px fulls) (#5508) (`88255b7`)
+- **editor** — 이벤트 내 AI 오른쪽 조수 분리·이벤트 왼쪽 위 숫자 아이콘 통일 및 병렬 실행 (#5507) (`3f78c08`)
+
+### 기능
+
+- **portraits** — add fp11_1 + FantasyPeople 15-18#4 (30 chars: 48px faces, 72px busts, 144px fulls) (#5508) (`88255b7`)
+- **editor** — 이벤트 내 AI 오른쪽 조수 분리·이벤트 왼쪽 위 숫자 아이콘 통일 및 병렬 실행 (#5507) (`3f78c08`)
+
 ## 0.453.0 — 2026-11-29
 
 ### 주요 변경
