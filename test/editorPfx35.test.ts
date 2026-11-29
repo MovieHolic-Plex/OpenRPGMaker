@@ -671,7 +671,7 @@ describe("editorPanelsSuite8", () => {
         expect(inspector?.textContent).toContain("슬라임");
       });
 
-      it("lists an uploaded monster once and keeps it deletable", () => {
+      it("lists an uploaded monster once and keeps it deletable", async () => {
         const deleteLog: string[] = [];
         const asset: UploadedAsset = {
           id: "monster_img_test",
@@ -685,8 +685,11 @@ describe("editorPanelsSuite8", () => {
         const container = renderMonsterTab(deleteLog);
         const search = container.querySelector<HTMLInputElement>('input[type="search"]')!;
         search.value = asset.id; search.dispatchEvent(new Event("input"));
+        // 검색은 100ms 뒤에 걸러진다(resourceEntryList). 바로 세면 페이지 전체(80)가 남는다.
+        await vi.waitFor(() => {
+          expect(container.querySelectorAll(".rm-asset-card")).toHaveLength(1);
+        });
         const cards = [...container.querySelectorAll(".rm-asset-card")];
-        expect(cards).toHaveLength(1);
         expect(cards.filter((card) => card.textContent?.includes("직접 올린 몬스터"))).toHaveLength(1);
 
         (cards.find((card) => card.textContent?.includes("직접 올린 몬스터")) as HTMLElement).click();
