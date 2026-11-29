@@ -168,6 +168,7 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
       tileset: "wizarding_world",
       name: mapName,
       ...(targetMapId ? { mapId: targetMapId } : {}),
+      replace: true,
       layout: { program: room.program, seed },
     });
     const data = (res.data ?? {}) as { mapId?: string };
@@ -176,7 +177,8 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
       warnings.push(`「${zone.purpose ?? zone.kind}」(${room.label}) 짓기 실패: ${String(res.summary ?? "").slice(0, 200)}`);
       return false;
     }
-    const zoneKey = zone.id ?? zone.purpose ?? zone.kind;
+    const baseKey = zone.id ?? zone.kind;
+    const zoneKey = builtRooms.some((r) => r.zoneKey === baseKey) ? `${baseKey}#${index}` : baseKey;
     builtRooms.push({ zoneKey, mapId: builtId, label: `${zone.purpose ?? zone.kind}=${room.label}` });
     if (!usedSpots.has(builtId)) usedSpots.set(builtId, new Set<string>());
     return true;
