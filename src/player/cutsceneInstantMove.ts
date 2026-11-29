@@ -8,6 +8,7 @@
  * 호출부는 그 경로를 기다림 없이 그대로 걸린다(상태는 같아지고 걸음만 늦다).
  */
 import { canMove, isPassable } from "@/project/collision";
+import { wrapLoopPosition } from "@/project/mapLoop";
 import { PLAYER_MOVE_TARGET } from "@/project/moveRouteTarget";
 import { findBlockingRuntimeEventAtInMap, runtimeEventViewById } from "@/project/runtimeEventState";
 import { runtimeMap } from "@/project/runtimeMap";
@@ -67,9 +68,11 @@ export function cutsceneRouteEnd(
 ): RouteEnd | null {
   if (!moves.every((move) => move && SETTLABLE_MOVES.has(move.kind))) return null;
   const project = store.getCurrent();
-  const map = runtimeMap(scene.map, scene.session);
+  let simSession = scene.session;
+  let simSwitchesCloned = false;
+  let map = runtimeMap(scene.map, simSession);
   const isPlayer = target === PLAYER_MOVE_TARGET;
-  const view = isPlayer ? undefined : runtimeEventViewById(project, scene.map, scene.session, scene.eventPositions, target);
+  const view = isPlayer ? undefined : runtimeEventViewById(project, scene.map, simSession, scene.eventPositions, target);
   if (!isPlayer && !view) return null;
   const mover = isPlayer ? undefined : scene.autonomousNPCs?.get(target);
   const player: Cell = { x: scene.tileX, y: scene.tileY };
@@ -86,13 +89,13 @@ export function cutsceneRouteEnd(
     const r = (ref ?? "").trim();
     if (r === PLAYER_MOVE_TARGET || r === "player") return isPlayer ? { ...me } : player;
     if (!r) return null;
-    const other = runtimeEventViewById(project, scene.map, scene.session, scene.eventPositions, r);
+    const other = runtimeEventViewById(project, scene.map, simSession, scene.eventPositions, r);
     return other ? { x: other.x, y: other.y } : null;
   };
   const inBounds = (c: Cell): boolean => c.x >= 0 && c.y >= 0 && c.x < map.width && c.y < map.height;
   const occupied = (c: Cell): boolean => {
     if (!isPlayer && c.x === player.x && c.y === player.y) return true;
-    const blocker = findBlockingRuntimeEventAtInMap(project, map, scene.session, scene.eventPositions, c.x, c.y);
+    const blocker = findBlockingRuntimeEventAtInMap(project, map, simSession, scene.eventPositions, c.x, c.y);
     return blocker !== undefined && blocker.event.id !== target;
   };
   const step = (to: Cell, diagonal: boolean): void => {
@@ -166,7 +169,15 @@ export function cutsceneRouteEnd(
         break;
       case "setSwitch": {
         const switchId = move.switchId.trim();
-        if (switchId.length > 0) switches.push({ switchId, value: move.value });
+        if (switchId.length > 0) {
+          switches.push({ switchId, value: move.value });
+          if (!simSwitchesCloned) {
+            simSession = { ...simSession, switches: { ...simSession.switches } };
+            simSwitchesCloned = true;
+          }
+          simSession.switches[switchId] = move.value;
+          map = runtimeMap(scene.map, simSession);
+        }
         break;
       }
       default:
@@ -229,7 +240,14 @@ export function settleInFlightCutsceneRoutes(scene: PlaySceneContext): void {
   ) {
     const startIdx = typeof playerRoute.index === "number" ? Math.max(0, playerRoute.index) : 0;
     const remaining = playerRoute.moves.slice(startIdx);
-    const end = cutsceneRouteEnd(scene, PLAYER_MOVE_TARGET, remaining, { through: playerRoute.through === true });
+    const start =
+      scene.moving && scene.movingTo
+        ? wrapLoopPosition(scene.map, scene.movingTo.x, scene.movingTo.y)
+        : undefined;
+    const end = cutsceneRouteEnd(scene, PLAYER_MOVE_TARGET, remaining, {
+      ...(start ? { start } : {}),
+      through: playerRoute.through === true,
+    });
     if (end) placeAtRouteEnd(scene, PLAYER_MOVE_TARGET, end);
   }
   const activeIds = [...(scene.commandMoveRouteEventIds ?? [])];
