@@ -8,7 +8,7 @@
 //  - 이름이 문(탈출 문·현관…)이면 그림 「문」 칸에 붙인다 — 그 칸이 길목을 막는 것은 잠긴 문이라 괜찮지만 다른 조사 이벤트를 잃게 하면 안 된다.
 // 옮길 때는 원래 자리에서 가장 가까운, 가구 앞(옆이 못 지나는 물건 칸) 빈 바닥을 고른다.
 import { canMove, isPassable } from "@/project/collision";
-import { counterApproachCells } from "@/project/counterTiles";
+import { counterApproachCells, isCounterTalkablePage } from "@/project/counterTiles";
 import { labelHasWord, labelNames } from "@/project/labelWords";
 import { playerAnchors, sameMapPassages } from "@/editor/tools/transferReachability";
 import type { GameEvent, GameMap, Project } from "@/project/types";
@@ -145,12 +145,18 @@ export function bodyReached(map: GameMap, reach: Uint8Array, ev: GameEvent, proj
     if (reach[y * map.width + x] || nextTo(map, reach, { x, y })) return true;
   }
   if (project && !invisibleEvent(ev)) {
-    const hasAction = (ev.pages?.length ?? 0) > 0
-      ? ev.pages!.some((p) => (typeof p.trigger === "string" ? p.trigger : p.trigger?.kind) === "action")
-      : ev.trigger.kind === "action";
-    if (hasAction) {
+    const canTalkAcrossCounter = (ev.pages?.length ?? 0) > 0
+      ? ev.pages!.some((p) => isCounterTalkablePage(p))
+      : isCounterTalkablePage(undefined, ev);
+    if (canTalkAcrossCounter) {
       const tileset = project.tilesets?.[map.tilesetId];
-      for (const spot of counterApproachCells(tileset, map, rect)) {
+      const blockingOthers = (map.events ?? [])
+        .filter((other) => other.id !== ev.id && eventBlocks(other))
+        .map((other) => eventPassageRect(other));
+      const isBlockedStep = blockingOthers.length > 0
+        ? (x: number, y: number): boolean => blockingOthers.some((b) => x >= b.left && x <= b.right && y >= b.top && y <= b.bottom)
+        : undefined;
+      for (const spot of counterApproachCells(tileset, map, rect, isBlockedStep ? { isBlockedStep } : undefined)) {
         if (reach[spot.y * map.width + spot.x]) return true;
       }
     }

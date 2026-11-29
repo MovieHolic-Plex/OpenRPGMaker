@@ -11,6 +11,7 @@ import { startPlayerRoute } from "@/player/playerRouteState";
 import { isCutsceneInputLocked } from "@/player/cutsceneControl";
 import { runtimeEventViewsForMap } from "@/project/runtimeEventState";
 import { counterApproachCells } from "@/project/counterTiles";
+import { resolvePlayerBody } from "@/project/playerFootprint";
 import { findActionableEventAt, findActionEventAcrossCounter, hasActionableBehavior, isTalkableAcrossCounter } from "@/player/counterActionTarget";
 import { doorEntryForTappedCell } from "@/project/doorEntries";
 import { currentTouchControls } from "@/player/touchControlSettings";
@@ -197,12 +198,14 @@ export function handlePointerMove(scene: PlaySceneContext, tile: { x: number; y:
   };
   if (tappedEvent) {
     const rect = tappedEvent.bodyRect;
+    const playerBody = resolvePlayerBody(project, scene.session).footprint;
+    // 플레이어 몸(width×height, 앵커=좌하단)의 앞면 경계가 대상 rect 에 닿도록 앵커를 맞춘다.
     for (let x = rect.left; x <= rect.right; x += 1) {
-      addCandidate(x, rect.bottom + 1, "up");
+      addCandidate(x, rect.bottom + playerBody.height, "up");
       addCandidate(x, rect.top - 1, "down");
     }
     for (let y = rect.top; y <= rect.bottom; y += 1) {
-      addCandidate(rect.left - 1, y, "right");
+      addCandidate(rect.left - playerBody.width, y, "right");
       addCandidate(rect.right + 1, y, "left");
     }
     if (isTalkableAcrossCounter(tappedEvent)) {
@@ -211,7 +214,11 @@ export function handlePointerMove(scene: PlaySceneContext, tile: { x: number; y:
         const d = spot.face === "up" ? { x: 0, y: -1 } : spot.face === "down" ? { x: 0, y: 1 } : spot.face === "left" ? { x: -1, y: 0 } : { x: 1, y: 0 };
         if (findActionableEventAt(scene, project, spot.x + d.x, spot.y + d.y)) continue;
         const reached = findActionEventAcrossCounter(scene, project, spot.x + d.x, spot.y + d.y, d);
-        if (reached?.event.id === tappedEvent.event.id) addCandidate(spot.x, spot.y, spot.face);
+        if (reached?.event.id === tappedEvent.event.id) {
+          const anchorX = spot.face === "right" ? spot.x - (playerBody.width - 1) : spot.x;
+          const anchorY = spot.face === "up" ? spot.y + (playerBody.height - 1) : spot.y;
+          addCandidate(anchorX, anchorY, spot.face);
+        }
       }
     }
   } else {
@@ -259,7 +266,7 @@ export function clientToWorld(
 
 // 메뉴·대사·선택지·터치 컨트롤·단추 위의 누름은 그 UI 의 것이다 — 걷기로 가로채지 않는다.
 // 터치패드 컨테이너(.touch-pad)는 무대 전체를 덮는 inset:0 통과막이라 고르면 안 된다 — 실제 컨트롤만 본다.
-const UI_TARGET_SELECTOR = "button, input, textarea, select, a, .dialogue-box, .choice-list, .touch-dpad, .touch-stick-zone, .touch-actions, [data-testid='main-menu'], [data-testid='battle-scene'], .runtime-shop-overlay";
+const UI_TARGET_SELECTOR = "button, input, textarea, select, a, .dialogue-box, .choice-list, .touch-dpad, .touch-stick-zone, .touch-actions, [data-testid='main-menu'], [data-testid='battle-scene'], .runtime-shop-overlay, .runtime-commerce-overlay, .runtime-gift-overlay, .runtime-chest-overlay, .runtime-schedule-overlay, .game-over-panel";
 
 
 /**

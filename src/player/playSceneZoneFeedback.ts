@@ -512,14 +512,13 @@ function findCounterPromptTarget(
   if (!map) return undefined;
   const project = store.getCurrent();
   if (scene.eventPositions) {
-    const found = findActionEventAcrossCounter(
+    return findActionEventAcrossCounter(
       { map, session: scene.session, eventPositions: scene.eventPositions, autonomousNPCs: scene.autonomousNPCs },
       project,
       targetX,
       targetY,
       delta,
     );
-    if (found) return found;
   }
   const tileset = project.tilesets[map.tilesetId];
   let matched: RuntimeEventView | undefined;

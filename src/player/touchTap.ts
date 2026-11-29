@@ -154,9 +154,23 @@ export function installTapConfirm(root: HTMLElement, options: TapConfirmOptions 
 }
 
 function swallowNextClick(): void {
-  const swallow = (event: Event): void => { event.stopPropagation(); event.preventDefault(); };
-  window.addEventListener("click", swallow, { capture: true, once: true });
-  window.setTimeout(() => window.removeEventListener("click", swallow, true), 400);
+  let active = true;
+  const cleanup = (): void => {
+    if (!active) return;
+    active = false;
+    window.removeEventListener("click", swallow, true);
+    window.removeEventListener("pointerdown", cleanup, true);
+    window.clearTimeout(timer);
+  };
+  const swallow = (event: Event): void => {
+    event.stopPropagation();
+    event.preventDefault();
+    cleanup();
+  };
+  window.addEventListener("click", swallow, { capture: true });
+  // 새 누름(예: 막 뜬 선택지를 바로 탭)이 시작되면 앞 누름의 잔여 click 삼키기를 즉시 해제한다.
+  window.addEventListener("pointerdown", cleanup, { capture: true });
+  const timer = window.setTimeout(cleanup, 400);
 }
 
 function insideCanvas(root: HTMLElement, x: number, y: number): boolean {
@@ -194,9 +208,7 @@ export function installTapOrSwipeToClose(panel: HTMLElement, close: () => void):
       event.preventDefault();
       event.stopPropagation();
       // 같은 누름의 click 이 뒤의 게임(대사 넘기기)에 닿지 않게 한 번 삼킨다.
-      const swallow = (clickEvent: Event): void => { clickEvent.stopPropagation(); clickEvent.preventDefault(); };
-      window.addEventListener("click", swallow, { capture: true, once: true });
-      window.setTimeout(() => window.removeEventListener("click", swallow, true), 400);
+      swallowNextClick();
       close();
     }
   });

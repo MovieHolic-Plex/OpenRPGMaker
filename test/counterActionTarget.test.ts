@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { findActionableEventAt, findActionEventAcrossCounter, hasActionableBehavior, isTalkableAcrossCounter } from "@/player/counterActionTarget";
+import { counterApproachCells, isCounterTalkablePage } from "@/project/counterTiles";
 import type { GameEvent, GameMap, PassFlag, Project, TileAiMetadata, TilesetDef } from "@/project/types";
 import type { PlaySessionLike } from "@/project/sessionRuntimeTypes";
 
@@ -137,5 +138,37 @@ describe("counterActionTarget", () => {
     const scene = { map, session, eventPositions: {} };
 
     expect(findActionEventAcrossCounter(scene, project, 2, 2, { x: 0, y: -1 })).toBeUndefined();
+  });
+
+  it("keeps NPCs with nested fork dialogue + transfer eligible across counters while excluding hiding pages and blocked counter cells", () => {
+    const forkSpeaker = npcEvent("fork_guide", 2, 1, {
+      commands: [
+        {
+          kind: "fork",
+          condition: { kind: "switch", switchId: "s1", value: true },
+          then: [{ kind: "text", speaker: "안내원", body: "지금 이동할까요?" }],
+          else: [{ kind: "text", speaker: "안내원", body: "먼저 안내를 들으세요." }],
+        },
+        { kind: "transfer", mapId: "m2", x: 1, y: 1, dir: "down" },
+      ],
+    });
+    const hidingEv = npcEvent("closet", 3, 1, {
+      interaction: { kind: "hiding" } as never,
+      commands: [{ kind: "text", body: "숨기" }],
+    });
+    const { project, map, session } = buildWorld([forkSpeaker, hidingEv]);
+    const scene = { map, session, eventPositions: {} };
+
+    const reached = findActionEventAcrossCounter(scene, project, 2, 2, { x: 0, y: -1 });
+    expect(reached?.event.id).toBe("fork_guide");
+    expect(isTalkableAcrossCounter(reached)).toBe(true);
+    expect(isCounterTalkablePage(forkSpeaker.pages?.[0])).toBe(true);
+    expect(isCounterTalkablePage(hidingEv.pages?.[0])).toBe(false);
+
+    const tileset = project.tilesets[map.tilesetId];
+    const unblocked = counterApproachCells(tileset, map, { x: 2, y: 1 });
+    expect(unblocked.some((spot) => spot.x === 2 && spot.y === 3 && spot.face === "up")).toBe(true);
+    const blocked = counterApproachCells(tileset, map, { x: 2, y: 1 }, { isBlockedStep: (x, y) => x === 2 && y === 2 });
+    expect(blocked.some((spot) => spot.x === 2 && spot.y === 3 && spot.face === "up")).toBe(false);
   });
 });

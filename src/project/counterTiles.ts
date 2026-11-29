@@ -8,7 +8,8 @@
 //   - 배열 = 저자(편집기 「카운터」 칸·조수 set_tile_rules counter)가 정한 목록. [] 이면 카운터 없음.
 // 판정은 칸의 1~4층 중 하나라도 목록에 있으면 카운터다(단, 위층에 벽·천장·지붕 타일이 덮여 있으면 제외).
 
-import type { Dir, FootprintRect, GameMap, TilesetDef } from "./types";
+import type { Command, Dir, EventPage, FootprintRect, GameEvent, GameMap, TilesetDef } from "./types";
+import { nestedCommandLists } from "./authoredCommandIndex";
 import { cellLayerTiles } from "./mapLayers";
 
 /** 조사 버튼이 연속한 카운터 칸을 몇 칸까지 넘는가. 2×2 탁자·두 줄 카운터까지 넘고, 그 너머 한 칸을 본다. */
@@ -181,11 +182,13 @@ const APPROACH_DIRS: readonly { readonly dx: number; readonly dy: number; readon
 /**
  * 대상 칸(또는 몸 사각)에 카운터 너머로 말을 걸 수 있는 플레이어 위치와 바라볼 방향을 모두 돌려준다.
  * 포인터 클릭 이동·배치 도달성 검사·맵 검사가 런타임 `counterReachTarget` 과 똑같은 규칙을 쓰게 하는 공용 계산이다.
+ * `options.isBlockedStep` 이 주어지면 중간 카운터 칸에 막힌 이벤트가 서 있을 때 그 너머 접근 칸을 끊는다.
  */
 export function counterApproachCells(
   tileset: CounterSource | null | undefined,
   map: GameMap,
   target: { readonly x: number; readonly y: number } | FootprintRect,
+  options?: { readonly isBlockedStep?: (x: number, y: number) => boolean },
 ): { readonly x: number; readonly y: number; readonly face: Dir }[] {
   if (!tileset || !counterSet(tileset)) return [];
   const rect: FootprintRect = "left" in target
@@ -206,6 +209,7 @@ export function counterApproachCells(
         for (let crossed = 0; crossed < MAX_COUNTER_REACH; crossed += 1) {
           if (cx < 0 || cy < 0 || cx >= map.width || cy >= map.height || inRect(cx, cy)) break;
           if (checkRelief && reliefLevelAt(map, cx, cy) !== targetLevel) break;
+          if (options?.isBlockedStep?.(cx, cy)) break;
           const solid = isCounterCell(tileset, map, cx, cy);
           const overhang = !solid && isCounterOverhangCell(tileset, map, cx, cy);
           if (!solid && !overhang) break;
@@ -227,6 +231,47 @@ export function counterApproachCells(
     }
   }
   return out;
+}
+
+const OBJECT_SPRITE_ID = /(?:^|[_-])object\d+(?:$|[_-])/iu;
+
+function hasNamedSpeakerInCommands(commands: readonly Command[]): boolean {
+  return commands.some((command) =>
+    (command.kind === "text" && typeof command.speaker === "string" && command.speaker.trim() !== "")
+    || nestedCommandLists(command).some(hasNamedSpeakerInCommands));
+}
+
+function isCounterTravelOnlyCommands(commands: readonly Command[], visibleSprite: boolean): boolean {
+  if (!commands.some((command) => command.kind === "transfer")) return false;
+  return !(visibleSprite && hasNamedSpeakerInCommands(commands));
+}
+
+/**
+ * 이벤트 페이지(또는 단일 이벤트)가 카운터 너머 대화 대상으로 자격이 있는가.
+ * 런타임(`counterActionTarget`)과 정적 도달 판정(`eventReach`)이 같은 제외 규칙(숨기·밀기·propId·이동 전용·빈 명령·무발화 오브젝트)을 공유한다.
+ */
+export function isCounterTalkablePage(
+  page: Pick<EventPage, "trigger" | "graphic" | "interaction" | "commands"> | undefined,
+  fallback?: Pick<GameEvent, "trigger" | "commands">,
+): boolean {
+  const rawTrigger = page ? page.trigger : fallback?.trigger;
+  const triggerKind = typeof rawTrigger === "string" ? rawTrigger : rawTrigger?.kind;
+  if (triggerKind !== "action") return false;
+  const graphic = page?.graphic;
+  const sprite = graphic?.sprite;
+  const hasVisibleGraphic = Boolean(graphic && !graphic.transparent && (sprite || graphic.appearanceId));
+  if (!hasVisibleGraphic) return false;
+  const interaction = page?.interaction;
+  if (interaction?.kind === "hiding" || interaction?.kind === "pushable") return false;
+  if (typeof (interaction as { propId?: unknown } | undefined)?.propId === "string" && (interaction as { propId: string }).propId.trim() !== "") {
+    return false;
+  }
+  const commands = page ? page.commands : fallback?.commands;
+  if (!Array.isArray(commands) || commands.length === 0) return false;
+  if (isCounterTravelOnlyCommands(commands, hasVisibleGraphic)) return false;
+  const spriteId = sprite && sprite.type === "bundled" ? sprite.id : "";
+  if (OBJECT_SPRITE_ID.test(spriteId) && !hasNamedSpeakerInCommands(commands)) return false;
+  return true;
 }
 
 const COUNTER_LABEL = /카운터|계산대|탁자|책상|식탁|접수대|테이블|작업대|조리대|배식대|교탁|매대|판매대|진열대|창구|좌탁|찻상|소반|서안|잔칫상|주안상|팔선탁|차부다이|자타쿠|평대|안내대|데스크|(?<![a-z])(?:counter|table|desk|register|workbench|reception|lectern|podium)s?(?![a-z])/iu;

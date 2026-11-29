@@ -1,5 +1,7 @@
 import type { Dir } from "@/player/input";
+import { nestedCommandLists } from "@/project/authoredCommandIndex";
 import type { RuntimeEventView } from "@/project/runtimeEventState";
+import type { Command } from "@/project/types";
 
 /**
  * 정면·발밑에 조사할 것이 없을 때, 바로 곁(상하좌우 한 칸, 그다음 대각 한 칸)에 몸이 닿은 조사 이벤트를 고른다 — 순수 함수.
@@ -66,12 +68,18 @@ export type NearbyActionTarget = {
   readonly diagonal: boolean;
 };
 
+function hasNamedSpeakerCommand(commands: readonly Command[]): boolean {
+  return commands.some((command) =>
+    (command.kind === "text" && typeof command.speaker === "string" && command.speaker.trim() !== "")
+    || nestedCommandLists(command).some(hasNamedSpeakerCommand));
+}
+
 /** 장소를 옮기는 페이지인가 — transfer 가 있고, 이름 붙은 대사를 하는 보이는 사람(대화 끝에 장면을 넘기는 인물)이 아니다. */
 export function isTravelPage(page: RuntimeEventView["page"]): boolean {
   const commands = page?.commands ?? [];
   if (!commands.some((command) => command.kind === "transfer")) return false;
   const visible = page?.graphic && !page.graphic.transparent && page.graphic.sprite;
-  const speaks = commands.some((command) => command.kind === "text" && typeof command.speaker === "string" && command.speaker.trim() !== "");
+  const speaks = hasNamedSpeakerCommand(commands);
   return !(visible && speaks);
 }
 
