@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { structureBarPosition, structureCompositionText } from "@/editor/structureObjectOverlay";
+import { structureBarPosition, structureCompositionText, structureShortName } from "@/editor/structureObjectOverlay";
 
 type Rect = { left: number; top: number; width: number; height: number };
 const overlap = (a: Rect, b: Rect): number => {
@@ -38,5 +38,13 @@ describe("structureCompositionText", () => {
   it("names only the layers the object uses", () => {
     expect(structureCompositionText(6, 14)).toBe("바닥 6칸 · 상위 14칸");
     expect(structureCompositionText(0, 32)).toBe("상위 32칸");
+  });
+});
+
+describe("structureShortName", () => {
+  it("drops a trailing parenthetical description", () => {
+    expect(structureShortName("정원 정문 (돌기둥·열린 쇠문)")).toBe("정원 정문");
+    expect(structureShortName("큰 참나무")).toBe("큰 참나무");
+    expect(structureShortName("(무명)")).toBe("(무명)");
   });
 });

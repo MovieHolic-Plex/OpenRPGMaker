@@ -211,6 +211,11 @@ function overlapArea(a: ScreenRect, b: ScreenRect): number {
   return w > 0 && h > 0 ? w * h : 0;
 }
 
+/** 바 위 짧은 이름 — 끝의 괄호 설명(「정원 정문 (돌기둥·열린 쇠문)」의 괄호)은 툴팁에만 남긴다. */
+export function structureShortName(label: string): string {
+  return label.replace(/\s*[(（][^()（）]*[)）]\s*$/, "").trim() || label;
+}
+
 /** 「바닥 6칸 · 상위 14칸」 — 이름 툴팁의 구성 한 줄(캔버스 호박/보라 둘레선과 같은 말). */
 export function structureCompositionText(groundCells: number, upperCells: number): string {
   const parts = [groundCells > 0 ? `바닥 ${groundCells}칸` : "", upperCells > 0 ? `상위 ${upperCells}칸` : ""].filter(Boolean);
@@ -336,7 +341,7 @@ export class StructureObjectActionBar {
       this.key = key;
       root.dataset.placementId = state.placementId;
       if (this.title) {
-        this.title.textContent = state.label;
+        this.title.textContent = structureShortName(state.label);
         const composition = structureCompositionText(state.groundCells, state.upperCells);
         this.title.title = composition ? `${state.label}\n${composition}` : state.label;
         root.dataset.groundCells = String(state.groundCells);
