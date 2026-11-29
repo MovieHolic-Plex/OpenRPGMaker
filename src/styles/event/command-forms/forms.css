@@ -498,6 +498,11 @@
   flex-wrap: nowrap;
 }
 
+.event-command-chance-form .weighted-branch-add {
+  flex: 0 0 auto;
+  width: max-content;
+}
+
 .event-command-chance-form .weighted-branch-destination {
   flex-direction: column;
   flex-wrap: nowrap;

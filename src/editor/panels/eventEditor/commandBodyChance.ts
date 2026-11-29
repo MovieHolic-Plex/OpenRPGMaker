@@ -16,7 +16,7 @@ export function chanceBody(context: CommandEditContext, cmd: ChanceCommand): HTM
   };
 
   const wrap = el("div", {
-    class: "weighted-branch-command-body cream-command-form",
+    class: "weighted-branch-command-body cream-command-form event-command-chance-form",
     dataset: { testid: "event-command-chance-form" },
   });
   const rows: DraftRow[] = latest().branches.map((branch) => ({
