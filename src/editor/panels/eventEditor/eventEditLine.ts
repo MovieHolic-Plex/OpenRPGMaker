@@ -35,6 +35,8 @@ interface LineState {
   status: { text: string; kind: "ok" | "fail" | "busy" | "hint" | "" };
   draft: string;
   busy: boolean;
+  /** 재렌더되어도 같은 요청의 중단을 본다. 렌더마다 새로 만든 플래그는 진행 중 요청이 못 읽는다. */
+  stopRequested: boolean;
   changed: Map<string, Set<string>>;
   changedAt: number;
   undoCount: number;
@@ -60,7 +62,7 @@ function keyOf(mapId: MapId, eventId: string): string {
 function stateOf(key: string): LineState {
   let state = states.get(key);
   if (!state) {
-    state = { steps: [], status: { text: "", kind: "" }, draft: "", busy: false, changed: new Map(), changedAt: 0, undoCount: 0 };
+    state = { steps: [], status: { text: "", kind: "" }, draft: "", busy: false, stopRequested: false, changed: new Map(), changedAt: 0, undoCount: 0 };
     states.set(key, state);
   }
   return state;
@@ -334,10 +336,9 @@ export function renderEventEditLine(options: EventEditLineOptions): HTMLElement 
   }) as HTMLInputElement;
   input.value = state.draft;
   input.disabled = state.busy;
-  let stopAsked = false;
   const askStop = (): void => {
     if (!state.busy) return;
-    stopAsked = true;
+    state.stopRequested = true;
     abortAiAssistantTurn();
   };
   // 편집기를 여는 동안 조수 세션을 미리 만든다 — 큰 프로젝트에서 엔터 뒤 수 초를 줄인다(없으면 아무 것도 안 함).
@@ -376,7 +377,7 @@ export function renderEventEditLine(options: EventEditLineOptions): HTMLElement 
       return;
     }
     state.busy = true;
-    stopAsked = false;
+    state.stopRequested = false;
     state.draft = text;
     input.disabled = true;
     stop.hidden = false;
@@ -392,7 +393,7 @@ export function renderEventEditLine(options: EventEditLineOptions): HTMLElement 
       let response = await settleAfterAbort(sendAiAssistantMessage(text, {
         deferApply: true,
         eventCommandScope: { mapId: options.mapId, eventId: options.eventId, pageId: options.activePageId, mode: "edit" },
-      }), () => stopAsked);
+      }), () => state.stopRequested);
       // 범위 턴이 실패로 끝난 경우(예: 퍼즐 정답 바꾸기 — 두 손잡이를 함께 고쳐야 해서 한 페이지 생성기가 명령을 지워 거절됨)도 넘긴다.
       // 실측(2026-11-25 fast-apply): response.ok 가 false 라 이어진 이벤트가 있어도 전체 길로 가지 않고 바로 실패했다.
       if (!response.pendingProposal && !/중단/u.test(response.error ?? "")
@@ -400,8 +401,12 @@ export function renderEventEditLine(options: EventEditLineOptions): HTMLElement 
         setStatus("이어진 이벤트까지 보고 있어요…", "busy");
         response = await settleAfterAbort(
           sendAiAssistantMessage(promptFor(options, text), { deferApply: true }),
-          () => stopAsked,
+          () => state.stopRequested,
         );
+      }
+      if (state.stopRequested) {
+        discardAiAssistantProposal();
+        throw new Error("고치기를 멈췄어요.");
       }
       if (!response.ok) throw new Error(response.error || "조수를 부르지 못했어요.");
       const proposal = response.pendingProposal;
@@ -431,7 +436,7 @@ export function renderEventEditLine(options: EventEditLineOptions): HTMLElement 
       scheduleHighlightClear();
     } catch (cause) {
       const reason = cause instanceof Error ? cause.message : String(cause);
-      setStatus(stopAsked ? "고치기를 멈췄어요." : `못 고쳤어요: ${reason}`, stopAsked ? "ok" : "fail");
+      setStatus(state.stopRequested ? "고치기를 멈췄어요." : `못 고쳤어요: ${reason}`, state.stopRequested ? "ok" : "fail");
     } finally {
       clearInterval(ticker);
       state.busy = false;

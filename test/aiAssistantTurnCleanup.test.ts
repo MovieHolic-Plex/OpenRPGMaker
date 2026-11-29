@@ -5,7 +5,6 @@ import { createAiTurnRunner, type AiTurnRunnerDeps } from "@/editor/panels/aiTur
 import { createAiRegionTaskRunner } from "@/editor/panels/aiRegionTaskRunner";
 import { claimComposer } from "@/editor/panels/aiComposerLock";
 import type { AiRunSurface } from "@/editor/panels/aiRunSurface";
-import type { AiRunSurface } from "@/editor/panels/aiRunSurface";
 import { agentBlueprintForMap, clearAgentBlueprint, getAgentBlueprintState, syncAgentBlueprintWithSpec } from "@/editor/agentBlueprint";
 import { appendAgentGhostPreviewForToolCall, clearAgentGhostPreview, getAgentGhostPreviewState, setAgentGhostRunningTool, replaceAgentGhostPreviewFromProjectDiff, getAgentGhostDraftMap } from "@/editor/agentGhostPreview";
 import { getPendingRegionApply, setPendingRegionApply } from "@/editor/regionTask/pendingRegionApply";

@@ -4,9 +4,11 @@ import {
   cancelComposerAbortGrace,
   claimThreadComposer,
   forceReleaseStaleThreadComposer,
+  invalidateComposerClaim,
   isStaleThreadComposer,
   releaseThreadComposer,
 } from "./aiComposerLock";
+import { editorAiMapRuns } from "@/ai/piAgent/editorMapRunLocks";
 import { interruptedPiRun } from "./aiPiRunInterrupted";
 import { appliedByInterruptedRun, inFlightMarkerText, noteTeamProgress, readResumeMemory, resumeTaskText, type PiRunJournal, type TeamProgress } from "@/ai/piAgent/runResume";
 import { applyAutoPick, collectProviderRoutes, currentProviderId } from "./aiAutoProvider";
@@ -668,10 +670,13 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     for (const compose of thread.pendingTails) all = compose(all);
     return all;
   };
+  let composerSurface: object | null = null;
   const setThreadBusy = (thread: AiThread, value: boolean): void => {
     if (thread.turnBusy === value) return;
     thread.turnBusy = value;
     if (!value) {
+      // 레거시 표면 청구가 나중에 풀려도 그 사이 시작한 Pi 턴의 busy 를 지우지 않는다.
+      if (composerSurface) invalidateComposerClaim(composerSurface);
       cancelComposerAbortGrace(thread);
       const waiters = [...thread.idleWaiters];
       thread.idleWaiters.clear();
@@ -680,6 +685,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   };
   /** 멈춤이 이미 죽었거나 컨트롤러가 없는데 busy 만 남은 스레드의 입력창을 연다. */
   const openStaleComposer = (thread: AiThread, reason: string): boolean => {
+    const stopped = thread.abort?.signal;
+    if (stopped) editorAiMapRuns.releaseSignal(stopped);
     cancelThreadTickets(thread, true);
     if (teamBusOwner === thread) teamBusOwner = null;
     thread.foregroundRunKey = undefined;
@@ -2883,6 +2890,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   // 요소(panel 등)는 이 지점보다 아래에서 만들어지므로 getter 로 늦게 읽는다(TDZ 회피).
   // 옛 세션 경로의 턴은 그 턴을 낸 스레드(legacyThread)에 묶인다 — 늦은 정산도 그 스레드에 붙는다.
   const runSurface: AiRunSurface = {
+    // composerSurface is assigned just below so a busy clear can drop a legacy claim.
     get panel() { return panel; },
     get log() { return legacyThread().log; },
     get sendButton() { return sendButton; },
@@ -2924,6 +2932,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     clearLastReasoning: () => clearLastReasoning(),
     isLastReasoningBox: (node) => isLastReasoningBox(node),
   };
+  composerSurface = runSurface;
 
   // `deferApply` 턴이 맡긴 초안. 적용도 폐기도 되지 않은 상태로, 브리지 표면이 사용자 확인을 받을 때까지
   // 세션 draft 에 그대로 살아 있다. `before` 는 적용 전 스토어, `after` 는 세션 초안이다.
@@ -3353,7 +3362,9 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       if (turnFirstMvp && turnOk && !disposed && thread === viewed) openDraftView();
       turnReference.finish();
       if (thread.canvasProgress === progress) thread.canvasProgress = null;
-      finishWorkCard({ ok: phase !== "실패" && phase !== "중단", message: phase === "검토 대기" ? "검토 필요" : phase === "실패" ? "실패" : phase === "중단" ? "중단" : undefined }, thread);
+      if (thread.composerOwner === piOwner) {
+        finishWorkCard({ ok: phase !== "실패" && phase !== "중단", message: phase === "검토 대기" ? "검토 필요" : phase === "실패" ? "실패" : phase === "중단" ? "중단" : undefined }, thread);
+      }
       syncTeamStopHandler();
       refreshAbortButton();
       syncGlassIdle();
@@ -3790,8 +3801,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
           ...(req.handoff?.images?.length ? { hasUserImages: true } : {}),
         });
       } catch (error) {
-        setThreadBusy(thread, false);
-        if (disposed || threads.get(thread.id) !== thread) return;
+        if (thread.composerOwner !== turnOwner || disposed || threads.get(thread.id) !== thread) return;
         if (turnSelection) restoreSubmittedSelectionIfUntouched(turnSelection);
         const reason = error instanceof Error ? error.message : String(error);
         finishWorkCard({ ok: false, message: aiFailureTitle(describeAiFailure(reason).kind) }, thread);
@@ -5674,7 +5684,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       const config = loadAiConfig();
       if (!isAiConfigReady(config, getAiConnectionStatus(config))) { preserve(); return; }
       if (input.value.trim() === shown) { input.value = ""; composerHandoff = null; syncInputHeight(); }
-      const bootOwner = claimThreadComposer(thread, new AbortController(), (value) => setThreadBusy(thread, value));
+      const bootAbort = new AbortController();
+      const bootOwner = claimThreadComposer(thread, bootAbort, (value) => setThreadBusy(thread, value));
       refreshSendEnabled();
       // 예전에는 여기서 입력창에 프롬프트 전문을 넣고 비우지 않아, 실행이 끝난 뒤에도 입력창에
       // 「한국어로 진행하고, 도구로 맵·이벤트·DB를 실제로 구성하세요.」 꼬리 줄이 남았다(2026-09-23 실측).
@@ -5687,7 +5698,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
         }
         let classified: PlainPiTurn;
         try {
-          classified = await plainPiTurn(text, { thread, ...(runOptions?.team ? { team: true } : {}), ...(runOptions?.images?.length ? { hasUserImages: true } : {}) });
+          classified = await plainPiTurn(text, { thread, signal: bootAbort.signal, ...(runOptions?.team ? { team: true } : {}), ...(runOptions?.images?.length ? { hasUserImages: true } : {}) });
         } catch (error) {
           // 해석이 실패해도 요청은 잃지 않는다 — 예전에는 입력창에 남은 전문으로 다시 보낼 수 있었다.
           if (current()) {
@@ -5701,7 +5712,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
         }
         const { command, plan, questionPromoted, initialToolNames, intentNote, timing } = classified;
         try {
-          if (!current()) return;
+          if (!current() || bootAbort.signal.aborted || thread.composerOwner !== bootOwner) return;
           await runPiTurn(command, shown, plan, { thread, slotClaimed: true, questionPromoted, initialToolNames, intentNote, timing, runMapId: editorState.get().currentMapId ?? null, ...(shown !== text ? { sentText: text } : {}), ...(runOptions?.images?.length ? { images: runOptions.images } : {}) });
         } catch (error) {
           preserve();

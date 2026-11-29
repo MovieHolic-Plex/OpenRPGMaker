@@ -4,6 +4,7 @@ import {
   armComposerAbortGrace,
   cancelComposerAbortGrace,
   claimComposer,
+  invalidateComposerClaim,
   claimThreadComposer,
   forceReleaseStaleThreadComposer,
   isStaleThreadComposer,
@@ -21,6 +22,15 @@ afterEach(() => {
 });
 
 describe("composer lock", () => {
+  it("an invalidated surface claim cannot clear a later busy flag", () => {
+    const surface = { turnBusy: false, sendButton: { disabled: false } };
+    const first = claimComposer(surface);
+    invalidateComposerClaim(surface);
+    surface.turnBusy = true;
+    expect(first.release()).toBe(false);
+    expect(surface.turnBusy).toBe(true);
+  });
+
   it("releases the surface only while that claim still owns it", () => {
     const surface = { turnBusy: false, sendButton: { disabled: false } };
     const first = claimComposer(surface);

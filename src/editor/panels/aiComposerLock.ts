@@ -26,6 +26,13 @@ const epochs = new WeakMap<object, EpochSlot>();
  * 실행 표면(레거시 턴·영역 작업)의 컴포저 잠금.
  * 새 청구가 있으면 옛 release 는 아무것도 하지 않는다.
  */
+/** 옛 청구의 release 가 더 이상 이 표면의 busy 를 지우지 않게 한다. */
+export function invalidateComposerClaim(surface: object): void {
+  const slot = epochs.get(surface) ?? { epoch: 0 };
+  slot.epoch += 1;
+  epochs.set(surface, slot);
+}
+
 export function claimComposer(surface: ComposerLockSurface): ComposerClaim {
   const slot = epochs.get(surface) ?? { epoch: 0 };
   slot.epoch += 1;
