@@ -37,7 +37,7 @@ import { collectResourceIds } from "@/project/io/resourceReferenceValidation";
 import { validateCommandArray } from "@/project/io/shapeCommandFields";
 import type { Command, EventPage, GameEvent, GameMap, Project } from "@/project/types";
 import { resolveSurfaceAiConfig } from "./assistantEndpoint";
-import { rewardReplacementHint } from "./commandLossIntent";
+import { parseCommandEditEnvelope, type CommandEditIntent } from "./commandLossIntent";
 import { animationCatalogSection, EVENT_BEAT_STAGING_BLOCK } from "./eventBeatStaging";
 import { eventAudioPromptSection } from "./eventAudioPrompt";
 import {
@@ -77,6 +77,10 @@ export interface AssistRunResult {
   readonly commands: Command[];
   // scope 가 "page" 면 페이지 최종 목록, "append" 면 뒤에 붙일 새 명령만.
   readonly scope: AssistScope;
+  /** 생성기가 선언한 편집. 사용자 문장의 낱말로 대신 정하지 않는다. */
+  readonly intent: CommandEditIntent;
+  /** 빼거나 내용을 바꾸는 기존 명령의 인덱스. append 이면 빈 배열. */
+  readonly remove: readonly number[];
   // 성공까지 사용한 LLM 호출 횟수(1=한 번에 성공).
   readonly attempts: number;
 }
@@ -264,21 +268,28 @@ function outputContractSection(scope: AssistScope): string {
     "5. transfer 의 x,y 는 대상 맵 크기 안이면서 밟을 수 있는 칸이어야 한다. 확실하지 않으면 위 목록의 «밟을 수 있는 칸 예» 를 쓴다.",
     "6. 요청이 모호하면 가장 단순하고 안전한 해석으로 생성한다.",
   ];
+  const envelope = [
+    '출력은 JSON 객체 하나다. {"intent":"append"|"replace"|"delete","remove":[<기존 목록의 인덱스>],"commands":[<Command>...]}',
+    "intent 는 모델이 정한다. append 는 기존 명령을 빼지 않는다. replace 와 delete 는 빼거나 내용을 바꾸는 명령의 인덱스만 remove 에 적는다.",
+    "commands 는 명령 JSON 배열이다. remove 에 없는 명령을 commands 에서 빼거나 내용을 바꾸면 거절된다. 아이템을 줄 때는 위 아이템 목록의 id 만 고르고, 목록에 없는 id 를 만들지 마라.",
+  ];
   if (scope === "append") {
     return [
       "## 출력 규약(반드시 준수)",
-      "1. 출력은 **뒤에 붙일 새 커맨드 JSON 배열 하나**뿐이다. 설명·주석·여는 말 금지. ```json 펜스는 허용.",
+      "1. 출력은 **뒤에 붙일 새 커맨드 JSON 배열**을 commands 로 가진 객체 하나뿐이다. 설명·주석·여는 말 금지. ```json 펜스는 허용.",
       ...common,
-      "7. 기존 커맨드를 다시 출력하지 마라 — 출력한 것이 그대로 뒤에 붙는다.",
+      ...envelope,
+      "7. 기존 커맨드를 commands 에 넣지 마라 — commands 가 그대로 뒤에 붙는다. intent 는 append, remove 는 [] 이다.",
     ].join("\n");
   }
   return [
     "## 출력 규약(반드시 준수)",
-    "1. 출력은 **이 페이지의 고친 뒤 최종 커맨드 JSON 배열 하나**뿐이다. 설명·주석·여는 말 금지. ```json 펜스는 허용.",
+    "1. 출력은 **이 페이지의 고친 뒤 최종 커맨드 목록**을 commands 로 가진 객체 하나뿐이다. 설명·주석·여는 말 금지. ```json 펜스는 허용.",
     ...common,
-    "7. 최종 목록이므로 **바꾸지 않을 기존 커맨드도 그대로 다시 포함**한다. 순서도 최종 순서다.",
-    "8. 지울 커맨드는 출력에서 빼고, 고칠 커맨드는 고친 값으로 넣는다. 요청에 없는 커맨드를 임의로 지우지 마라.",
-    "9. 요청이 '추가'라면 기존 목록에 새 커맨드를 끼운 전체 목록을 출력한다.",
+    ...envelope,
+    "7. commands 는 최종 목록이므로 **바꾸지 않을 기존 커맨드도 그대로 다시 포함**한다. 순서도 최종 순서다.",
+    "8. 빼거나 고칠 커맨드의 인덱스만 remove 에 넣는다. 요청과 관계없는 커맨드를 빼지 마라.",
+    "9. 뒤에 더하기만 하면 intent 는 append 이고 remove 는 [] 이다.",
   ].join("\n");
 }
 
@@ -300,8 +311,8 @@ export function buildEventAssistPrompt(context: EventAssistContext): string {
     [
       "당신은 브라우저 기반 2D RPG 에디터의 이벤트 명령 편집기입니다.",
       scope === "page"
-        ? "사용자의 자연어 요청대로 이 페이지의 커맨드 목록을 고쳐, 고친 뒤의 최종 목록을 JSON 배열로 돌려줍니다."
-        : "사용자의 자연어 요청을 이 페이지 뒤에 붙일 커맨드 JSON 배열로 변환합니다.",
+        ? "사용자의 자연어 요청대로 이 페이지의 최종 명령 목록을 만들고, 빼거나 고치는 기존 명령은 인덱스로 적습니다."
+        : "사용자의 자연어 요청을 이 페이지 뒤에 붙일 커맨드 JSON 배열로 변환합니다. 기존 명령은 빼지 않습니다.",
       "",
       `현재 위치: 맵 "${mapName}"(${mapId})` +
         (event ? `, 이벤트 ${event.id} (${event.x}, ${event.y})` : "") +
@@ -315,10 +326,6 @@ export function buildEventAssistPrompt(context: EventAssistContext): string {
   sections.push(existingCommandsSection(page, scope));
   sections.push(catalog.resources);
   sections.push(outputContractSection(scope));
-  if (scope === "page") {
-    const replacement = rewardReplacementHint(project, context.requestText ?? "");
-    if (replacement) sections.push(replacement);
-  }
 
   return sections.join("\n\n");
 }
@@ -780,24 +787,33 @@ export async function runEventCommandAssist(options: {
     });
     // assistant 응답은 항상 문자열 content다(멀티모달 파트는 비전 주입 user 메시지 전용).
     const content = typeof result.message.content === "string" ? result.message.content : "";
+    const existingCount = context.page?.commands.length ?? 0;
+    const envelope = parseCommandEditEnvelope(content, existingCount);
     // mapId 는 이동 경로 대상 대조에 쓰인다 — 편집 중인 맵이 아니면 판정이 틀린다.
-    const parsed = parseAndValidate(context.project, content, {
-      allowEmpty,
-      mapId: context.mapId,
-      scope,
-      existingCommands: context.page?.commands,
-    });
-    if (parsed.ok) return { commands: parsed.commands, scope, attempts: attempt };
+    const commandErrors = envelope.ok
+      ? validateAssistCommandValue(context.project, envelope.envelope.commands, {
+        allowEmpty,
+        mapId: context.mapId,
+        scope,
+        existingCommands: context.page?.commands,
+      })
+      : null;
+    if (envelope.ok && commandErrors?.ok) {
+      return {
+        commands: commandErrors.commands, scope, attempts: attempt,
+        intent: envelope.envelope.intent, remove: envelope.envelope.remove,
+      };
+    }
 
-    lastErrors = parsed.errors;
+    lastErrors = !envelope.ok ? envelope.errors : commandErrors && !commandErrors.ok ? commandErrors.errors : [];
     // 자가수정: 직전 응답 + 검증 에러를 되돌려 재생성 요청.
     messages.push(
       { role: "assistant", content },
       {
         role: "user",
         content: [
-          "생성 결과 검증에 실패했습니다. 아래 오류를 고쳐 규약에 맞는 JSON 배열만 다시 출력하세요.",
-          ...parsed.errors.map((error) => `- ${error}`),
+          "생성 결과 검증에 실패했습니다. 아래 오류를 고쳐 {intent, remove, commands} 객체만 다시 출력하세요.",
+          ...lastErrors.map((error) => `- ${error}`),
         ].join("\n"),
       }
     );

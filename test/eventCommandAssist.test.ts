@@ -103,6 +103,10 @@ const CHEST_COMMANDS: Command[] = [
   } as Command,
 ];
 
+function modelEdit(commands: readonly Command[], intent: "append" | "replace" | "delete" = "append", remove: readonly number[] = []): string {
+  return JSON.stringify({ intent, remove, commands });
+}
+
 // 호출마다 새 Response를 만들어야 한다(Response body는 1회만 읽힘).
 function mockFetchSequence(...contents: string[]): ReturnType<typeof vi.fn> {
   let call = 0;
@@ -145,22 +149,18 @@ describe("buildEventAssistPrompt", () => {
     expect(prompt).toMatch(/anim_magic: .+ \(화면을 덮음\)/u);
   });
 
-  it.each([
-    ["골드 말고 특이한 아이템으로", "낡은 열쇠"],
-    ["350G 대신 포션", "회복약"],
-    ["보상 바꿔줘", "낡은 열쇠"],
-  ] as const)("tells the generator which database item replaces gold for %s", (request, itemName) => {
+  it("asks the generator to name its own edit and pick an item id from the database list", () => {
     const project = testProject();
     const prompt = buildEventAssistPrompt({
-      project, mapId: project.startMapId, page: testPage([{ kind: "changeGold", op: "+=", amount: 350 }, { kind: "text", body: "350G를 얻었다." }]),
-      requestText: request,
+      project, mapId: project.startMapId,
+      page: testPage([{ kind: "changeGold", op: "+=", amount: 350 }, { kind: "text", body: "350G를 얻었다." }]),
+      requestText: "골드 말고 특이한 아이템으로",
     });
-    const item = project.database.items.find((entry) => entry.name === itemName);
-    expect(item).toBeTruthy();
-    expect(prompt).toContain("## 보상 교체");
-    expect(prompt).toContain(item!.id);
-    expect(prompt).toContain(`「${itemName}」`);
-    expect(prompt).toContain("changeGold");
+    expect(prompt).toContain('"intent"');
+    expect(prompt).toContain("remove");
+    expect(prompt).toContain("위 아이템 목록의 id");
+    expect(prompt).not.toContain("## 보상 교체");
+    expect(prompt).toContain(project.database.items[0]?.id);
   });
 
   it("AI 저작 표면에서 제외된 명령은 kind 목록과 예시에 노출하지 않는다", () => {
@@ -526,7 +526,7 @@ describe("parseAndValidate", () => {
 
 describe("runEventCommandAssist 자가수정 루프", () => {
   it("보조 모델(liteModel)로 chatCompletion 요청을 만든다", async () => {
-    const fetchMock = mockFetchSequence(JSON.stringify(CHEST_COMMANDS));
+    const fetchMock = mockFetchSequence(modelEdit(CHEST_COMMANDS));
     const project = testProject();
     await runEventCommandAssist({
       config: { ...CONFIG, model: "main-model", liteModel: "event-lite-model" },
@@ -539,7 +539,7 @@ describe("runEventCommandAssist 자가수정 루프", () => {
   });
 
   it("정상 JSON이면 1회 시도로 커맨드를 돌려준다", async () => {
-    const fetchMock = mockFetchSequence(JSON.stringify(CHEST_COMMANDS));
+    const fetchMock = mockFetchSequence(modelEdit(CHEST_COMMANDS));
     const project = testProject();
     const result = await runEventCommandAssist({
       config: CONFIG,
@@ -554,7 +554,7 @@ describe("runEventCommandAssist 자가수정 루프", () => {
   it("1회 불량 JSON이면 에러를 되돌려 재시도해 성공한다", async () => {
     const fetchMock = mockFetchSequence(
       "죄송해요, 커맨드는 이렇습니다: 회복약 2개!",
-      JSON.stringify(CHEST_COMMANDS)
+      modelEdit(CHEST_COMMANDS)
     );
     const project = testProject();
     const result = await runEventCommandAssist({
@@ -571,7 +571,7 @@ describe("runEventCommandAssist 자가수정 루프", () => {
 
   it("3회 모두 실패하면 마지막 에러로 던진다", async () => {
     mockFetchSequence(
-      '[{"kind":"changeItem","itemId":"item_ghost","op":"+=","amount":2}]'
+      modelEdit([{ kind: "changeItem", itemId: "item_ghost", op: "+=", amount: 2 }])
     );
     const project = testProject();
     await expect(
@@ -699,7 +699,7 @@ describe("AI Assist 패널 UI (fakeDom)", () => {
   });
 
   it("초안은 도크 카드가 아니라 목록 자리(stagedHost)에 유령 행으로 그려진다", async () => {
-    mockFetchSequence(JSON.stringify(CHEST_COMMANDS));
+    mockFetchSequence(modelEdit(CHEST_COMMANDS));
     const harness = renderPanel();
     expect(findByTestId(harness.panel, "ai-event-assist")).not.toBeNull();
 
@@ -715,7 +715,7 @@ describe("AI Assist 패널 UI (fakeDom)", () => {
   });
 
   it("적용은 목록 전체 교체 한 번이다 — 되돌리기 스냅샷이 한 칸만 쌓인다", async () => {
-    mockFetchSequence(JSON.stringify(CHEST_COMMANDS));
+    mockFetchSequence(modelEdit(CHEST_COMMANDS));
     const harness = renderPanel();
     await generate(harness, "보물상자");
 
@@ -731,7 +731,7 @@ describe("AI Assist 패널 UI (fakeDom)", () => {
 
   it("keeps the reviewed draft and its exclusions when replacing the command list throws", async () => {
     const commands: Command[] = [{ kind: "text", body: "첫 대사" }, { kind: "text", body: "두 번째 대사" }];
-    mockFetchSequence(JSON.stringify(commands));
+    mockFetchSequence(modelEdit(commands));
     const beforeReplace = vi.fn().mockImplementationOnce(() => { throw new Error("목록 교체 실패"); });
     const harness = renderPanel("sk-test", testPage(), beforeReplace);
     const mapId = store.getCurrent().startMapId;
@@ -754,7 +754,7 @@ describe("AI Assist 패널 UI (fakeDom)", () => {
 
   it("기존 명령이 있는 페이지에서 «고쳐 달라»고 하면 덧붙이지 않고 바뀜으로 표시한다", async () => {
     // 모델이 최종 목록을 돌려준다: 대사 문구만 달라졌다.
-    mockFetchSequence(JSON.stringify([{ kind: "text", body: "낡은 상자다" }]));
+    mockFetchSequence(modelEdit([{ kind: "text", body: "낡은 상자다" }], "replace", [0]));
     const page = testPage([{ kind: "text", body: "상자다" }]);
     const harness = renderPanel("sk-test", page);
 
@@ -770,7 +770,7 @@ describe("AI Assist 패널 UI (fakeDom)", () => {
   });
 
   it("행마다 «이건 빼기»로 골라 적용할 수 있다", async () => {
-    mockFetchSequence(JSON.stringify([
+    mockFetchSequence(modelEdit([
       { kind: "text", body: "안녕" },
       { kind: "text", body: "새 대사" },
     ]));
@@ -798,7 +798,7 @@ describe("AI Assist 패널 UI (fakeDom)", () => {
 
     const livePage = store.getCurrent().maps[store.getCurrent().startMapId].events[0]!.pages![0]!;
     livePage.commands.push({ kind: "text", body: "사용자가 생성 중 추가한 대사" });
-    pending.resolve(JSON.stringify([{ kind: "text", body: "AI가 고친 대사" }]));
+    pending.resolve(modelEdit([{ kind: "text", body: "AI가 고친 대사" }], "replace", [0]));
 
     await vi.waitFor(() => expect(harness.panel.textContent).toContain("명령 목록이 생성 중에 바뀌었어요"));
     expect(findByTestId(harness.panel, "ai-event-apply")!.disabled).toBe(true);
@@ -822,7 +822,7 @@ describe("AI Assist 패널 UI (fakeDom)", () => {
     // 새 도크는 busy 상태를 이어받아 잠개 있어야 한다(같은 원으로 둘째 호출 금지).
     expect(liveGenerate.disabled).toBe(true);
 
-    pending.resolve(JSON.stringify([{ kind: "text", body: "AI가 고친 대사" }]));
+    pending.resolve(modelEdit([{ kind: "text", body: "AI가 고친 대사" }], "replace", [0]));
     await vi.waitFor(() => expect(liveGenerate.disabled).toBe(false));
 
     // 예전에는 finally 가 분리된 옛 도크의 버튼만 풀어서 사용자가 재생성을 영구히 릻혔다.
@@ -833,14 +833,14 @@ describe("AI Assist 패널 UI (fakeDom)", () => {
     findByTestId(live.panel, "ai-event-input")!.value = "한 번 더 고쳐 줘";
     liveGenerate.click();
     await vi.waitFor(() => expect(second.mock).toHaveBeenCalledTimes(1));
-    second.resolve(JSON.stringify([{ kind: "text", body: "다시 고친 대사" }]));
+    second.resolve(modelEdit([{ kind: "text", body: "다시 고친 대사" }], "replace", [0]));
     await vi.waitFor(() => expect(liveGenerate.disabled).toBe(false));
   });
 
   it("surviving staged rows use the applied result sequence for numbers and the badge", async () => {
     // before=[A,B] / after=[B] is deliberately remove+keep. Raw diff indexing labels B as 2,
     // but the applied result contains one command, so both row and badge must say 1.
-    mockFetchSequence(JSON.stringify([{ kind: "text", body: "B" }]));
+    mockFetchSequence(modelEdit([{ kind: "text", body: "B" }], "delete", [0]));
     const page = testPage([{ kind: "text", body: "A" }, { kind: "text", body: "B" }]);
     const harness = renderPanel("sk-test", page);
 
@@ -854,7 +854,7 @@ describe("AI Assist 패널 UI (fakeDom)", () => {
   });
 
   it("excluding an add row rerenders the remaining staged numbers contiguously", async () => {
-    mockFetchSequence(JSON.stringify([
+    mockFetchSequence(modelEdit([
       { kind: "text", body: "A" },
       { kind: "text", body: "new" },
       { kind: "wait", ms: 500 },
@@ -878,7 +878,7 @@ describe("AI Assist 패널 UI (fakeDom)", () => {
   });
 
   it("취소를 누르면 초안만 지우고 목록을 건드리지 않는다", async () => {
-    mockFetchSequence(JSON.stringify(CHEST_COMMANDS));
+    mockFetchSequence(modelEdit(CHEST_COMMANDS));
     const harness = renderPanel();
     await generate(harness, "보물상자");
 
@@ -899,7 +899,7 @@ describe("AI Assist 패널 UI (fakeDom)", () => {
   });
 
   it("ChatGPT 모드(apiKey 없음)에서는 생성을 막지 않고 초안을 보여준다", async () => {
-    mockFetchSequence(JSON.stringify(CHEST_COMMANDS));
+    mockFetchSequence(modelEdit(CHEST_COMMANDS));
     const cmdList = new FakeElement("div") as unknown as HTMLElement;
     const stagedHost = new FakeElement("div");
     const mapId = store.getCurrent().startMapId;
@@ -935,7 +935,7 @@ describe("AI Assist 패널 UI (fakeDom)", () => {
 
   it("존재하지 않는 itemId만 계속 돌아오면 에러를 표시한다", async () => {
     mockFetchSequence(
-      '[{"kind":"changeItem","itemId":"item_ghost","op":"+=","amount":2}]'
+      modelEdit([{ kind: "changeItem", itemId: "item_ghost", op: "+=", amount: 2 }])
     );
     const harness = renderPanel();
     findByTestId(harness.panel, "ai-event-input")!.value = "유령 아이템";

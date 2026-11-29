@@ -28,7 +28,7 @@ describe("audioDescriptionPromptTransport", () => {
       assert.ok(commands, "Unexpected additional HTTP request");
       return new Response(JSON.stringify({
         choices: [{
-          message: { role: "assistant", content: JSON.stringify(commands) },
+          message: { role: "assistant", content: JSON.stringify({ intent: "append", remove: [], commands }) },
           finish_reason: "stop",
         }],
       }), { status: 200, headers: { "Content-Type": "application/json" } });

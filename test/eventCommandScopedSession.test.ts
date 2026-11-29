@@ -9,16 +9,17 @@ import { createStarterBlankProject } from "@/project/defaults";
 import { toolHiddenByMonsterLock } from "@/project/genreLockMonsterAssets";
 import { eventScopeRefusal, eventScopeToolCall, onlyEventPageCommandsChanged, type EventCommandScope } from "@/ai/eventCommandScope";
 import {
-  COMMAND_LOSS_RETRY_NOTE,
+  commandEditRetryNote,
   DROPPED_COMMANDS_MESSAGE,
-  promptAllowsCommandLoss,
-  rewardItemForPrompt,
+  type CommandEditIntent,
 } from "@/ai/commandLossIntent";
 import { commandKindCounts, runToolAsync } from "@/editor/tools/asyncToolRunner";
 import type { JsonSchema } from "@/editor/tools/types";
 import type { Command } from "@/project/types";
 
 const text = (content: string): ChatResult => ({ message: { role: "assistant", content }, finishReason: "stop" });
+const editText = (commands: readonly Command[], intent: CommandEditIntent = "append", remove: readonly number[] = []): ChatResult =>
+  text(JSON.stringify({ intent, remove, commands }));
 const call = (name: string, args: object): ChatResult => ({ message: { role: "assistant", content: null,
   tool_calls: [{ id: `call-${name}`, type: "function", function: { name, arguments: JSON.stringify({ ...args, reason: "현재 페이지 명령 수정" }) } }] }, finishReason: "tool_calls" });
 
@@ -65,7 +66,7 @@ describe("event editor shared assistant scope", () => {
     const { project, scope } = fixture();
     const prompt = "대사를 한 줄 추가해 줘";
     const rejected = call("get_event", scope);
-    const chat = vi.fn<ChatFn>(async () => text('[{"kind":"text","body":"새 대사"}]'));
+    const chat = vi.fn<ChatFn>(async () => editText([{ kind: "text", body: "새 대사" }]));
     const session = new AssistantSession(project, { config: defaultAiConfig(), chat });
     const prior: ChatMessage[] = history === "with no system message" ? [] : [
       { role: "system", content: "공용 조수 시스템 지시" },
@@ -104,7 +105,7 @@ describe("event editor shared assistant scope", () => {
         if (!request.tools?.length) {
           generatorCalls += 1;
           expect(JSON.stringify(request.messages)).toContain("뒤에 붙일 커맨드 JSON 배열");
-          return text('[{"kind":"text","body":"hello"}]');
+          return editText([{ kind: "text", body: "hello" }]);
         }
         expect(request.tools.map(t => t.function.name)).toEqual(["event_command_assist"]);
         const tool = request.tools[0].function;
@@ -162,7 +163,7 @@ describe("event editor shared assistant scope", () => {
     const session = new AssistantSession(project, {
       config: { ...defaultAiConfig(), agentMode: "auto", maxToolCalls: 8, maxTokens: 50000 },
       chat: async (_config, request) => {
-        if (!request.tools?.length) return text(JSON.stringify([++generatorCalls === 1 ? setSwitch : fork]));
+        if (!request.tools?.length) return editText([++generatorCalls === 1 ? setSwitch : fork]);
         if (++outerCalls === 1) {
           if (duplicateInBatch) writerCall.message.tool_calls!.push(extraCall);
           return writerCall;
@@ -193,7 +194,7 @@ describe("event editor shared assistant scope", () => {
     const prompt = "명령을 그대로 유지해 줘";
     const chat = vi.fn<ChatFn>(async (_config, request) => request.tools?.length
       ? call("event_command_assist", { ...target, mapId: scope.mapId, prompt })
-      : text(JSON.stringify(original)));
+      : editText(original));
     const session = new AssistantSession(project, { config: defaultAiConfig(), chat });
     const result = await session.sendUserMessage(prompt, undefined, undefined,
       { eventCommandScope: scope, goalAction: "new-goal", composerMode: "do" });
@@ -287,33 +288,20 @@ describe("event editor shared assistant scope", () => {
   it("keeps a rewrite that only changes dialogue text, and still refuses one that drops a command", async () => {
     // 2026-11-25 fast-apply: 「상점 주인 말투를 반말로」 가 대사 글만 바꿨는데 «기존 명령 3개가 사라져»로 거절됐다.
     const { project, scope } = fixture();
-    const generate = (commands: Command[]) => vi.fn(async () => ({ commands, scope: "page" as const, attempts: 1 }));
-    const run = (commands: Command[]) => runToolAsync({ project: structuredClone(project) }, "event_command_assist",
+    const generate = (commands: Command[], intent: CommandEditIntent = "replace", remove: number[] = [0]) =>
+      vi.fn(async () => ({ commands, scope: "page" as const, attempts: 1, intent, remove }));
+    const run = (commands: Command[], intent?: CommandEditIntent, remove?: number[]) => runToolAsync({ project: structuredClone(project) }, "event_command_assist",
       // 도구 인자는 대상 셋과 prompt 뿐이다(additionalProperties: false) — 범위의 selection·selectionLabel 은 싣지 않는다.
-      { mapId: scope.mapId, eventId: scope.eventId, pageId: scope.pageId, prompt: "상점 주인 말투를 반말로" }, { eventCommandScope: scope, generate: generate(commands) });
+      { mapId: scope.mapId, eventId: scope.eventId, pageId: scope.pageId, prompt: "상점 주인 말투를 반말로" }, { eventCommandScope: scope, generate: generate(commands, intent, remove) });
     const rewritten = await run([{ kind: "text", body: "이전 대사야" }]);
     expect(rewritten.ok, rewritten.summary).toBe(true);
-    const dropped = await run([]);
+    const dropped = await run([], "append", []);
     expect(dropped.ok).toBe(false);
     expect(dropped.issues?.[0]?.code).toBe("event-assist-dropped-commands");
     expect(dropped.summary).toBe(DROPPED_COMMANDS_MESSAGE);
     expect(dropped.summary).not.toMatch(/mode\s*:|append/iu);
     expect(commandKindCounts([{ kind: "fork", condition: { kind: "switch" }, then: [{ kind: "text" }], else: [] }]))
       .toEqual(new Map([["fork", 1], ["switch", 1], ["text", 1]]));
-  });
-
-  it.each([
-    ["골드 말고 특이한 아이템으로", true],
-    ["350G 대신 포션", true],
-    ["보상 바꿔줘", true],
-    ["보상을 다르게 해 줘", true],
-    ["효과음을 넣어 줘", false],
-    ["대사를 한 줄 추가해 줘", false],
-    ["기존 명령은 지우지 말고 대사만 추가해 줘", false],
-    ["손대지 말고 효과음만 넣어 줘", false],
-    ["나머지는 그대로 두고 보상만 바꿔", false],
-  ] as const)("reads replace intent for %s", (prompt, allowed) => {
-    expect(promptAllowsCommandLoss(prompt)).toBe(allowed);
   });
 
   function chestProject() {
@@ -328,24 +316,23 @@ describe("event editor shared assistant scope", () => {
     return { ...built, reward };
   }
 
-  function itemCommands(project: ReturnType<typeof fixture>["project"], prompt: string): Command[] {
-    const item = rewardItemForPrompt(project, prompt);
-    expect(item).toBeTruthy();
-    return [
-      { kind: "changeItem", itemId: item!.id, op: "+=", amount: 1 },
-      { kind: "text", body: `${item!.name}을 얻었다.` },
-    ];
+  function drafted(commands: Command[], intent: CommandEditIntent, remove: number[]) {
+    return { commands, scope: "page" as const, attempts: 1, intent, remove };
   }
 
   it.each([
-    ["골드 말고 특이한 아이템으로", "낡은 열쇠"],
-    ["350G 대신 포션", "회복약"],
-    ["보상 바꿔줘", "낡은 열쇠"],
-  ] as const)("replaces the gold reward when the line is %s", async (prompt, itemName) => {
+    "골드 말고 특이한 아이템으로",
+    "350G 대신 포션",
+    "보상 바꿔줘",
+  ])("applies a gold replacement only when the model declares the removed commands (%s)", async (prompt) => {
     const { project, scope } = chestProject();
-    expect(rewardItemForPrompt(project, prompt)?.name).toBe(itemName);
-    const commands = itemCommands(project, prompt);
-    const generate = vi.fn(async () => ({ commands, scope: "page" as const, attempts: 1 }));
+    const item = project.database.items[0];
+    expect(item).toBeTruthy();
+    const commands: Command[] = [
+      { kind: "changeItem", itemId: item.id, op: "+=", amount: 1 },
+      { kind: "text", body: `${item.name}을 얻었다.` },
+    ];
+    const generate = vi.fn(async () => drafted(commands, "replace", [0, 1]));
     const ctx = { project: structuredClone(project) };
     const result = await runToolAsync(ctx, "event_command_assist", {
       mapId: scope.mapId, eventId: scope.eventId, pageId: scope.pageId, prompt,
@@ -353,21 +340,42 @@ describe("event editor shared assistant scope", () => {
     expect(result.ok, result.summary).toBe(true);
     expect(generate).toHaveBeenCalledTimes(1);
     expect(ctx.project.maps[scope.mapId].events[0].pages?.[0].commands).toEqual(commands);
-    expect(commands.some((command) => command.kind === "changeGold")).toBe(false);
+  });
+
+  it.each([
+    "골드 말고 특이한 아이템으로",
+    "350G 대신 포션",
+    "보상 바꿔줘",
+  ])("rejects the same wording when the model drops a command it did not declare (%s)", async (prompt) => {
+    const { project, scope, reward } = chestProject();
+    const item = project.database.items[0];
+    const commands: Command[] = [
+      { kind: "changeItem", itemId: item.id, op: "+=", amount: 1 },
+      { kind: "text", body: `${item.name}을 얻었다.` },
+    ];
+    const generate = vi.fn(async () => drafted(commands, "append", []));
+    const ctx = { project: structuredClone(project) };
+    const result = await runToolAsync(ctx, "event_command_assist", {
+      mapId: scope.mapId, eventId: scope.eventId, pageId: scope.pageId, prompt,
+    }, { eventCommandScope: scope, generate });
+    expect(generate).toHaveBeenCalledTimes(2);
+    expect(result.ok).toBe(false);
+    expect(result.summary).toBe(DROPPED_COMMANDS_MESSAGE);
+    expect(ctx.project.maps[scope.mapId].events[0].pages?.[0].commands).toEqual(reward);
   });
 
   it("does not delete existing commands for a pure add, and hides the internal retry", async () => {
     const { project, scope, reward } = chestProject();
     const added: Command = { kind: "text", body: "상자가 빛난다." };
     const generate = vi.fn()
-      .mockResolvedValueOnce({ commands: [added], scope: "page" as const, attempts: 1 })
-      .mockResolvedValueOnce({ commands: [added], scope: "page" as const, attempts: 1 });
+      .mockResolvedValueOnce(drafted([added], "append", []))
+      .mockResolvedValueOnce(drafted([added], "append", []));
     const ctx = { project: structuredClone(project) };
     const result = await runToolAsync(ctx, "event_command_assist", {
       mapId: scope.mapId, eventId: scope.eventId, pageId: scope.pageId, prompt: "효과음을 넣어 줘",
     }, { eventCommandScope: scope, generate });
     expect(generate).toHaveBeenCalledTimes(2);
-    expect(String(generate.mock.calls[1]?.[0].prompt)).toContain(COMMAND_LOSS_RETRY_NOTE);
+    expect(String(generate.mock.calls[1]?.[0].prompt)).toContain(commandEditRetryNote("intent 가 append 인데 기존 명령이 최종 목록에서 빠졌습니다."));
     expect(result.ok).toBe(false);
     expect(result.issues?.[0]?.code).toBe("event-assist-dropped-commands");
     expect(result.summary).toBe(DROPPED_COMMANDS_MESSAGE);
@@ -380,8 +388,8 @@ describe("event editor shared assistant scope", () => {
     const added: Command = { kind: "text", body: "상자가 빛난다." };
     const kept = [...reward, added];
     const generate = vi.fn()
-      .mockResolvedValueOnce({ commands: [added], scope: "page" as const, attempts: 1 })
-      .mockResolvedValueOnce({ commands: kept, scope: "page" as const, attempts: 1 });
+      .mockResolvedValueOnce(drafted([added], "append", []))
+      .mockResolvedValueOnce(drafted(kept, "append", []));
     const ctx = { project: structuredClone(project) };
     const result = await runToolAsync(ctx, "event_command_assist", {
       mapId: scope.mapId, eventId: scope.eventId, pageId: scope.pageId, prompt: "효과음을 넣어 줘",
@@ -391,14 +399,20 @@ describe("event editor shared assistant scope", () => {
     expect(ctx.project.maps[scope.mapId].events[0].pages?.[0].commands).toEqual(kept);
   });
 
-  it("applies the inline gold-to-item draft and tells the chosen item to the generator", async () => {
+  it("applies the item the model picked from the database, not a fixed reward name", async () => {
     const { project, scope } = chestProject();
     const prompt = "골드 말고 특이한 아이템으로";
-    const commands = itemCommands(project, prompt);
+    const item = project.database.items[project.database.items.length - 1];
+    const commands: Command[] = [
+      { kind: "changeItem", itemId: item.id, op: "+=", amount: 1 },
+      { kind: "text", body: `${item.name}을 얻었다.` },
+    ];
     const chat = vi.fn<ChatFn>(async (_config, request) => {
       expect(request.tools ?? []).toEqual([]);
-      expect(JSON.stringify(request.messages)).toContain(commands[0] && "itemId" in commands[0] ? commands[0].itemId : "");
-      return text(JSON.stringify(commands));
+      const body = JSON.stringify(request.messages);
+      expect(body).toContain(item.id);
+      expect(body).not.toContain("## 보상 교체");
+      return editText(commands, "replace", [0, 1]);
     });
     const session = new AssistantSession(project, { config: defaultAiConfig(), chat });
     const result = await session.sendUserMessage(prompt, undefined, undefined, {
@@ -415,7 +429,7 @@ describe("event editor shared assistant scope", () => {
     const chat = vi.fn<ChatFn>(async (_config, request) => {
       if (request.tools?.length) return text("끝");
       generators += 1;
-      return text(JSON.stringify([{ kind: "text", body: "상자가 빛난다." }]));
+      return editText([{ kind: "text", body: "상자가 빛난다." }], "append", []);
     });
     const session = new AssistantSession(project, { config: defaultAiConfig(), chat });
     const result = await session.sendUserMessage("효과음을 넣어 줘", undefined, undefined, {

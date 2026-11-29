@@ -1,9 +1,9 @@
 import { resolveCommandListAtPath } from "@/editor/eventCommandPaths";
 import {
-  COMMAND_LOSS_RETRY_NOTE,
+  commandEditMismatch,
+  commandEditRetryNote,
   DROPPED_COMMANDS_MESSAGE,
   LONG_PAGE_MESSAGE,
-  promptAllowsCommandLoss,
 } from "@/ai/commandLossIntent";
 import { checkEventCommandScope, eventScopeRefusal, type EventCommandScope } from "@/ai/eventCommandScope";
 import { resolveAssistScope, runEventCommandAssist } from "@/ai/eventCommandAssist";
@@ -14,13 +14,6 @@ import { getTool } from "./toolRegistry";
 import { normalizeToolArgs, runTool, runToolDefinition, type RunToolOptions } from "./toolRunner";
 import { ToolError, type ToolContext, type ToolResult } from "./types";
 import type { Project } from "@/project/types";
-
-/** 종류별 개수가 준 명령. 글만 바뀐 대사는 사라진 명령이 아니다. */
-export function lostCommandKinds(before: readonly unknown[], after: readonly unknown[]): string[] {
-  const was = commandKindCounts(before);
-  const now = commandKindCounts(after);
-  return [...was].flatMap(([kind, count]) => Array.from({ length: Math.max(0, count - (now.get(kind) ?? 0)) }, () => kind));
-}
 
 /** 명령 종류별 개수 — 갈림·선택지 같은 안쪽 목록까지 센다. */
 export function commandKindCounts(commands: readonly unknown[]): Map<string, number> {
@@ -84,17 +77,24 @@ export async function runToolAsync(
         selection: options.eventCommandScope?.selection, selectionLabel: options.eventCommandScope?.selectionLabel },
       signal: options.signal, projectScopeKey: options.projectScopeKey,
     });
+    const editRejection = (generated: Awaited<ReturnType<typeof generateAssist>>): string | null => {
+      if (generated.scope === "append") {
+        return generated.intent === "append" && generated.remove.length === 0
+          ? null
+          : "이 출력은 기존 명령을 빼려 한다. 뒤에 더할 명령만 commands 에 넣고, intent 는 append, remove 는 빈 배열이어야 한다.";
+      }
+      return commandEditMismatch(page.commands, generated.commands, generated.intent, generated.remove);
+    };
     let result = await generateAssist(userPrompt);
     options.signal?.throwIfAborted();
-    // 지우거나 바꾸라는 말이 없는 요청에서 기존 명령이 사라지면 편집이 아니라 파손이다
+    // 사용자 문장으로 지우기 여부를 짐작하지 않는다. 생성기가 적은 remove 와 실제 차이가 같아야 한다.
     // (실측 2026-10-13: 「화면 흔들림 추가」가 기존 화면 숨기기·표시 명령을 지웠다).
-    // 그 거절 문구를 사용자에게 바로 보이지 않고, 원래 명령을 남기라고 한 번만 다시 만든다.
-    if (result.scope === "page" && lostCommandKinds(page.commands, result.commands).length > 0 && !promptAllowsCommandLoss(userPrompt)) {
-      result = await generateAssist(`${userPrompt}\n\n${COMMAND_LOSS_RETRY_NOTE}`);
+    // 맞지 않으면 그 이유를 생성기에게만 한 번 더 알려 주고, 그래도 틀리면 짧은 말로 거절한다.
+    const firstRejection = editRejection(result);
+    if (firstRejection) {
+      result = await generateAssist(`${userPrompt}\n\n${commandEditRetryNote(firstRejection)}`);
       options.signal?.throwIfAborted();
-      if (result.scope === "page" && lostCommandKinds(page.commands, result.commands).length > 0) {
-        throw new ToolError(DROPPED_COMMANDS_MESSAGE, { code: "event-assist-dropped-commands" });
-      }
+      if (editRejection(result)) throw new ToolError(DROPPED_COMMANDS_MESSAGE, { code: "event-assist-dropped-commands" });
     }
     // Includes changes to resources/references, not just the target command list.
     if (ctx.project !== before || JSON.stringify(ctx.project) !== baseline) {
