@@ -79,9 +79,6 @@ export interface ComposerElements {
   readonly autonomySelect: HTMLSelectElement | null;
   /** Pi 팀 토글. `teamToggleOptions` 를 주지 않았으면 null. 읽기 전용·계획 턴에서는 숨는다. */
   readonly teamToggle: HTMLElement | null;
-  /** 바로 깔기. 켜지면 전송이 계획 턴 없이 모델 한 번으로 단계를 나눠 바로 깐다(모델 없으면 낱말 규칙). */
-  readonly stampToggle: HTMLButtonElement;
-  syncStampMode(on: boolean): void;
   readonly setPiTeam: (team: boolean) => void;
   readonly syncApplyMode: () => void;
   readonly syncEffort: (autonomy: AutonomyLevel) => void;
@@ -328,7 +325,6 @@ export function createComposerElements(options: ComposerOptions): ComposerElemen
     attrs: { "aria-label": "AI 적용 모드" }, dataset: { testid: "ai-composer-apply-mode" },
     children: PI_APPLY_MODES.map(mode => el("option", { attrs: { value: mode.id, title: mode.description }, text: mode.label })),
   }) as HTMLSelectElement;
-  let quickPlacement = false;
   let paintSettingsSummary = (): void => {};
   const syncApplyMode = () => {
     const mode = normalizePiApplyMode(loadAiConfig().piApply);
@@ -360,12 +356,10 @@ export function createComposerElements(options: ComposerOptions): ComposerElemen
     // 버튼에 보이는 말은 목록의 그 항목과 같다. 짧은 별칭(「자동 검수」)은 「바로 반영」을
     // 빼먹어, 고친 내용이 바로 들어가는 모드를 검수만 하는 것처럼 읽혔다. 기본값도
     // 「큰 삭제만 확인」을 「작업 설정」 뒤에 숨기지 않는다.
-    const summary = quickPlacement ? "작업 설정 · 바로 깔기" : `작업 설정 · ${label}`;
-    settingsToggle.textContent = quickPlacement ? summary : label;
+    const summary = `작업 설정 · ${label}`;
+    settingsToggle.textContent = label;
     settingsToggle.setAttribute("aria-label", summary);
-    settingsToggle.title = quickPlacement
-      ? "바로 깔기 — 켜면 Enter 가 계획·승인 없이 곧바로 깐다"
-      : (chosen?.description ?? summary);
+    settingsToggle.title = chosen?.description ?? summary;
   };
   paintSettingsSummary();
   const settingRow = (title: string, hint: string, control: HTMLElement): HTMLElement => {
@@ -435,26 +429,6 @@ export function createComposerElements(options: ComposerOptions): ComposerElemen
 
   // 액션 행: 항상 존재하는 고정 높이 한 줄. 좌측은 nowrap + 가로 스크롤이라 내용이 길어져도
   // 줄이 늘지 않는다(줄바꿈이 곧 바 높이 변화였다).
-  const stampToggle = el("button", {
-    class: "ai-composer-stamp-toggle",
-    text: "바로 깔기",
-    attrs: {
-      type: "button",
-      "aria-pressed": "false",
-      "aria-label": "바로 깔기",
-      title: "켜면 계획·승인 없이 바로 깐다. 모델이 문장을 읽어 도구로 나누고, 연결이 없으면 낱말 규칙으로 깐다.",
-    },
-    dataset: { testid: "ai-stamp-place" },
-    on: { click: () => {
-      const next = stampToggle.getAttribute("aria-pressed") !== "true";
-      syncStampMode(next);
-    } },
-  }) as HTMLButtonElement;
-
-  const syncStampMode = (on: boolean): void => { quickPlacement = on; stampToggle.setAttribute("aria-pressed", String(on)); paintSettingsSummary(); };
-
-  settingsPopover.append(settingRow("바로 깔기", "계획·승인 없이 바로 배치합니다. 필요할 때 켜세요.", stampToggle));
-
   const actions = el("div", {
     class: "ai-composer-actions",
     dataset: { testid: "ai-composer-actions" },
@@ -636,8 +610,6 @@ export function createComposerElements(options: ComposerOptions): ComposerElemen
     planningPopover,
     autonomySelect,
     teamToggle,
-    stampToggle,
-    syncStampMode,
     setPiTeam,
     syncEffort,
     syncApplyMode,

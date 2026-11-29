@@ -2254,7 +2254,7 @@ const setMapProperties: ToolDefinition = {
       mapRole: {
         type: "string",
         enum: ["town", "dungeon", "field", "interior", "auto"],
-        description: "맵 성격 — 마을/던전/필드/실내. 바로 깔기·배치 조수가 이 값을 먼저 믿는다(마을이면 함정·몬스터를 요청 없이 두지 않고 보상을 낮춘다). \"auto\" 는 지워서 자동 추정으로 되돌린다.",
+        description: "맵 성격 — 마을/던전/필드/실내. 배치 조수가 이 값을 먼저 믿고 배치 맥락과 상자 보상 수준을 맞춘다. \"auto\" 는 지워서 자동 추정으로 되돌린다.",
       },
       flags: {
         type: "object",

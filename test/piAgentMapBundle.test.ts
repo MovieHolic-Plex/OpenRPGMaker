@@ -739,6 +739,14 @@ describe("piAgent mapBundle", () => {
       } as NonNullable<Project["tilesets"][string]["tileGrafts"]>[number]],
     };
     expect(findRegionWriteViolation(base, overwriteExistingSlot, region, "graft_tileset")?.ok).toBe(false);
+
+    // 드래그 영역 잠금(ctx.lockRegion) 도구 실행은 공유 타일셋 전체 겉모습(look)을 즉흥 확정하지 않으며(toolRunner 가 settleProjectLook 을 건너뛴다),
+    // 기존에 확정된 look 을 바꾸는 호출은 regionWriteGuard 가 차단한다.
+    const lockedCtx = { project: clone(base), currentMapId: startId, assistantRun: true, lockRegion: region, lookKey: "test-game-key" };
+    const lockedRes = runTool(lockedCtx, "fill_region", { mapId: startId, rect: { x: region.x, y: region.y, w: 3, h: 3 }, material: "길", layer: "lower" });
+    expect(lockedRes.ok, lockedRes.summary).toBe(true);
+    expect(lockedCtx.project.tilesets[tsId]!.look).toBeUndefined();
+    expect(findRegionWriteViolation(base, lockedCtx.project, region, "fill_region")).toBeNull();
   });
 
   it("allowRegionGlobals 옵션은 드래그 영역의 퀘스트·서사 플래그·엔딩·세션·타이틀·DB 수정을 spill 없이 병합하고 3-way base 로 보존한다", () => {

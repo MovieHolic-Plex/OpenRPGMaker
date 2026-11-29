@@ -9,6 +9,7 @@ import { PI_RUN_IN_FLIGHT } from "@/ai/piAgent/runResume";
 import { AssistantSession } from "@/ai/assistantSession";
 import { AI_CONFIG_STORAGE_KEY, defaultAiConfig, loadAiConfig, saveAiConfig } from "@/ai/llmClient";
 import { openAiThread } from "@/editor/aiAssistantBridge";
+import { requestAiRegionHandoff } from "@/editor/aiRegionHandoff";
 import { editorState } from "@/editor/editorState";
 import { openAssistantDecisions, requestAssistantDecision } from "@/editor/panels/aiDecisionPrompt";
 import { deleteThread, openThread, renameThread, renderAiChatPanel, startThreadFor, teardownAiChatPanel, whenAiChatPanelSettled } from "@/editor/panels/aiChatPanel";
@@ -1292,5 +1293,64 @@ describe("Pi 실행 결과는 보낸 대화에 붙는다", () => {
     expect(hydrateSpy).toHaveBeenCalledWith(expect.objectContaining({
       projectContextKey: conversationScopeKey(store.getProjectIdentity(), store.getCurrent()),
     }));
+  });
+
+  it("same-map drag-region handoffs spawn separate threads that run concurrently when disjoint and wait when overlapping", async () => {
+    const mapA = store.getCurrent().startMapId;
+    editorState.set({ currentMapId: mapA });
+    const gates: Array<() => void> = [];
+    vi.mocked(runPiCommand).mockImplementation(async () => {
+      await new Promise<void>((resolve) => { gates.push(resolve); });
+      return true;
+    });
+
+    renderAiChatPanel({ clock: () => 80_000 });
+    await whenAiChatPanelSettled();
+
+    // 1) 첫 번째 영역 드래그 지시
+    requestAiRegionHandoff({
+      mapId: mapA,
+      region: { x: 1, y: 1, width: 4, height: 4 },
+      instruction: "꽃밭 만들어 줘",
+      autoRun: true,
+    });
+    await vi.waitFor(() => expect(vi.mocked(runPiCommand).mock.calls.length).toBe(1), SEND_WAIT);
+
+    // 2) 같은 맵의 겹치지 않는 두 번째 영역 드래그 지시 → 새 스레드로 분기되어 즉시 동시 실행된다.
+    requestAiRegionHandoff({
+      mapId: mapA,
+      region: { x: 10, y: 1, width: 4, height: 4 },
+      instruction: "연못 만들어 줘",
+      autoRun: true,
+    });
+    await vi.waitFor(() => expect(vi.mocked(runPiCommand).mock.calls.length).toBe(2), SEND_WAIT);
+
+    const call1 = vi.mocked(runPiCommand).mock.calls[0]!;
+    const call2 = vi.mocked(runPiCommand).mock.calls[1]!;
+    expect(call1[1].threadId).toBeTruthy();
+    expect(call2[1].threadId).toBeTruthy();
+    expect(call2[1].threadId).not.toBe(call1[1].threadId);
+    expect(call1[0].region).toEqual({ mapId: mapA, x: 1, y: 1, width: 4, height: 4 });
+    expect(call2[0].region).toEqual({ mapId: mapA, x: 10, y: 1, width: 4, height: 4 });
+
+    // 3) 첫 번째 영역과 겹치는 세 번째 영역 드래그 지시 → 세 번째 스레드가 생기고 대기열에서 기다린다.
+    requestAiRegionHandoff({
+      mapId: mapA,
+      region: { x: 2, y: 2, width: 4, height: 4 },
+      instruction: "울타리 둘러 줘",
+      autoRun: true,
+    });
+    await vi.waitFor(() => expect(mapRunQueue().tickets().filter((t) => t.mapKey === mapA)).toHaveLength(3), SEND_WAIT);
+    const mapTickets = mapRunQueue().tickets().filter((t) => t.mapKey === mapA);
+    expect(mapTickets.filter((t) => t.status === "running")).toHaveLength(2);
+    expect(mapTickets.filter((t) => t.status === "waiting")).toHaveLength(1);
+    expect(new Set(mapTickets.map((t) => t.threadId)).size).toBe(3);
+
+    // 1번이 끝나면 겹쳐서 기다리던 3번이 이어서 시작한다.
+    gates[0]!();
+    await vi.waitFor(() => expect(vi.mocked(runPiCommand).mock.calls.length).toBe(3), SEND_WAIT);
+    gates[1]!();
+    gates[2]!();
+    await vi.waitFor(() => expect(mapRunQueue().running()).toHaveLength(0), SEND_WAIT);
   });
 });

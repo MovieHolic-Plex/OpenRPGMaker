@@ -89,8 +89,9 @@ function rejectUploadedTilesetSwap(before: Project, draft: Project, name: string
  */
 function withToolLook<T>(ctx: ToolContext, project: Project, run: () => T): T {
   const pending = new Map<string, ReturnType<typeof projectTilesetLook>>();
+  // 드래그 영역 잠금(ctx.lockRegion) 실행은 기존 겉모습만 읽고, 빈 맵 첫 편집이라고 공유 타일셋의 새 겉모습을 즉흥 확정하지 않는다.
   const lookOf = (tilesetId: string) => {
-    if (!pending.has(tilesetId)) pending.set(tilesetId, projectTilesetLook(project, tilesetId, ctx.lookKey, ctx.lookTaken));
+    if (!pending.has(tilesetId)) pending.set(tilesetId, projectTilesetLook(project, tilesetId, ctx.lockRegion ? undefined : ctx.lookKey, ctx.lookTaken));
     return pending.get(tilesetId);
   };
   return withKitLook(ctx.assistantRun ? ctx.lookKey : undefined, run, lookOf);
@@ -383,7 +384,8 @@ export function runToolDefinition(
     if (lazyMaps) finishDraftMaps(draft);
     compactTouchedMapLayers(before, draft);
     // 게임마다 한 가지 겉모습: 이 호출이 그 칩셋의 첫 맵을 지었으면 바닥·길·나무 겉모습을 게임 열쇠로 골라 타일셋에 적는다(project/tilesetLook.ts — 칸 번호는 그대로, 그림만).
-    if (ctx.assistantRun) settleProjectLook(before, draft, ctx.lookKey, ctx.lookTaken);
+    // 단, 드래그 영역 잠금(ctx.lockRegion) 편집은 선택 박스 안만 고치는 국소 작업이므로 공유 타일셋 전체 겉모습을 바꾸지 않는다.
+    if (ctx.assistantRun && !ctx.lockRegion) settleProjectLook(before, draft, ctx.lookKey, ctx.lookTaken);
     // 생활(농사·낚시·동물) 시스템이 닫혀 있는 동안 조수는 어느 도구로도 생활 컬렉션을 쓰지 못한다 — 범용 기록 도구(delete·duplicate·reorder·bulk_edit·prune)도 여기서 막힌다. 읽기는 이 줄을 지나지 않는다.
     if (ctx.assistantRun && !LIFE_SIM_ENABLED) {
       const touched = lifeRecordCollectionsChanged(before, draft);
