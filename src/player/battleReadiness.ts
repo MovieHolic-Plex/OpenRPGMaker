@@ -93,8 +93,9 @@ function resolved(url: string): string {
 
 /**
  * 무대가 첫 프레임에 보여 줄 그림 URL 을 모은다: img[src], 인라인 스타일(커스텀 속성 포함)의 url(),
- * 계산된 background-image(::before/::after 포함), 노드가 들고 있는 시트 주소(data-battler-sheet-url).
- * 숨겨진(display:none) 노드의 그림은 건너뛴다.
+ * 노드가 들고 있는 시트 주소(data-battler-sheet-url).
+ * getComputedStyle 로 계산된 배경·가상 요소를 훑지 않는다 — 배틀러·배경·창 스킨 URL 은 인라인으로 박혀 있고,
+ * 노드마다 계산 스타일을 읽으면 첫 전투 마운트가 스타일 재계산으로 한 프레임 멈췄다.
  */
 export function collectBattleStageImageUrls(root: HTMLElement): Set<string> {
   const urls = new Set<string>();
@@ -104,15 +105,10 @@ export function collectBattleStageImageUrls(root: HTMLElement): Set<string> {
       const src = node.currentSrc || node.src;
       if (src) urls.add(src);
     }
-    if (!(node instanceof HTMLElement || node instanceof SVGElement)) continue;
-    const inline = (node as HTMLElement).style;
-    if (inline && inline.cssText.includes("url(")) urlsInCss(inline.cssText, urls);
-    const sheetUrl = (node as HTMLElement).dataset?.battlerSheetUrl;
+    if (!(node instanceof HTMLElement)) continue;
+    if (node.style.cssText.includes("url(")) urlsInCss(node.style.cssText, urls);
+    const sheetUrl = node.dataset.battlerSheetUrl;
     if (sheetUrl) urls.add(sheetUrl);
-    const style = getComputedStyle(node);
-    if (style.display === "none") continue;
-    urlsInCss(style.backgroundImage, urls);
-    for (const pseudo of ["::before", "::after"] as const) urlsInCss(getComputedStyle(node, pseudo).backgroundImage, urls);
   }
   return new Set([...urls].map(resolved));
 }

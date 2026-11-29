@@ -15,12 +15,11 @@ import { editorState } from "@/editor/editorState";
 import { subscribeAgentGhostPreview } from "@/editor/agentGhostPreview";
 import { placedRegions } from "@/editor/aiMapPresence";
 import { eventAiQueue, type EventAiJob } from "@/editor/eventAiQueue/eventAiQueue";
-import { isStampOrderActive, peekStampOrderQueue, stampOrderStatusText, subscribeStampOrders, type StampOrder } from "@/editor/stampOrderQueue";
 import { store } from "@/project/store";
 import { createFrameBatch } from "@/util/frameBatch";
 import { currentPresences, isActive, needsUser, subscribeAiPresence, summarizeJobs, type JobSummary, type Presence, type PresenceState } from "./aiPresence";
 
-export type JobKind = "chat" | "team" | "drag" | "region" | "background" | "stamp" | "event";
+export type JobKind = "chat" | "team" | "drag" | "region" | "background" | "event";
 
 export interface JobWhere {
   readonly x: number;
@@ -30,7 +29,7 @@ export interface JobWhere {
 }
 
 export interface JobRow {
-  /** 줄기를 가리지 않는 안정 열쇠: `p:<presence id>` · `stamp:<주문 id>` · `event:<작업 id>`. */
+  /** 줄기를 가리지 않는 안정 열쇠: `p:<presence id>` · `event:<작업 id>`. */
   readonly key: string;
   /** 작업 번호 — 지도 위 상자·핀과 같다(aiJobNumbers). */
   readonly no: number;
@@ -49,7 +48,6 @@ export interface JobRow {
   readonly note: string;
   readonly source:
     | { readonly type: "presence"; readonly presence: Presence }
-    | { readonly type: "stamp"; readonly orderId: number }
     | { readonly type: "event"; readonly jobId: number };
   /** 보이는 값이 같으면 같다. 행 재사용 판정에 쓴다. */
   readonly sig: string;
@@ -83,36 +81,24 @@ function eventState(job: EventAiJob): PresenceState | null {
   }
 }
 
-function stampState(order: StampOrder): PresenceState {
-  if (order.status === "waiting") return "waiting";
-  // 조수 응답 뒤에 깔기(wait=chat)는 일을 못 하고 기다리는 중이다.
-  if (order.status === "applying" && order.wait === "chat") return "waiting";
-  return "working";
-}
-
-function activeStampOrders(): readonly StampOrder[] {
-  return peekStampOrderQueue()?.orders().filter(isStampOrderActive) ?? [];
-}
-
 function liveEventJobs(): readonly EventAiJob[] {
   return eventAiQueue.list().filter(job => job.state !== "placed");
 }
 
-/** 상태 줄·레일이 읽는 요약. 줄기 다섯을 한 번에 센다. 끝난(적용됨) 일은 세지 않는다. */
+/** 상태 줄·레일이 읽는 요약. 끝난(적용됨) 일은 세지 않는다. */
 export function computeJobSummary(): JobSummary {
   const presences = summarizeJobs(currentPresences());
-  const stampTotal = activeStampOrders().length;
   let eventRunning = 0; let eventReview = 0; let eventFailed = 0;
   for (const job of liveEventJobs()) {
     if (job.state === "queued" || job.state === "running") eventRunning += 1;
     else if (job.state === "ready") eventReview += 1;
     else if (job.state === "failed") eventFailed += 1;
   }
-  const total = presences.total + stampTotal + eventRunning + eventReview + eventFailed;
+  const total = presences.total + eventRunning + eventReview + eventFailed;
   if (total === 0) return EMPTY;
   const review = presences.review + eventReview;
   const failed = presences.failed + eventFailed;
-  const running = presences.running + stampTotal + eventRunning;
+  const running = presences.running + eventRunning;
   return { total, review, failed, running, top: review > 0 ? "review" : failed > 0 ? "failed" : running > 0 ? "running" : null };
 }
 
@@ -145,22 +131,6 @@ function presenceRow(presence: Presence, kind: JobKind, where: JobWhere | null):
     where: place,
     note: presence.note ?? "",
     source: { type: "presence", presence },
-  });
-}
-
-function stampRow(order: StampOrder): JobRow {
-  return row({
-    key: `stamp:${order.id}`,
-    no: jobNumber(`stamp:${order.id}`),
-    kind: "stamp",
-    state: stampState(order),
-    title: order.label,
-    action: stampOrderStatusText(order, id => jobNumber(`stamp:${id}`)),
-    mapId: order.mapId,
-    mapName: mapNameOf(order.mapId),
-    where: { x: order.rect.x, y: order.rect.y, w: order.rect.w, h: order.rect.h },
-    note: "",
-    source: { type: "stamp", orderId: order.id },
   });
 }
 
@@ -207,7 +177,6 @@ export function buildJobRows(previous: readonly JobRow[] = []): readonly JobRow[
     const where = regions.get(presence.id);
     out.push(presenceRow(presence, kindOf(presence, chatCount), where ? { x: where.x, y: where.y, w: where.width, h: where.height } : null));
   }
-  for (const order of activeStampOrders()) out.push(stampRow(order));
   for (const job of liveEventJobs()) {
     const built = eventRow(job);
     if (built) out.push(built);
@@ -228,7 +197,6 @@ function sameRows(a: readonly JobRow[], b: readonly JobRow[]): boolean {
 function liveKeys(): Set<string> {
   const live = new Set<string>();
   for (const presence of currentPresences()) live.add(`p:${presence.id}`);
-  for (const order of activeStampOrders()) live.add(`stamp:${order.id}`);
   for (const job of liveEventJobs()) live.add(`event:${job.id}`);
   return live;
 }
@@ -261,7 +229,6 @@ function attach(): void {
   if (detach) return;
   const offs = [
     subscribeAiPresence(markChanged),
-    subscribeStampOrders(markChanged),
     eventAiQueue.subscribe(markChanged),
   ];
   detach = () => { for (const off of offs) off(); detach = null; };

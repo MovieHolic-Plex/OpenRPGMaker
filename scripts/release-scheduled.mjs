@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 // scripts/release-scheduled.mjs
-// 조건 기반 자동 릴리스 — .github/workflows/auto-release.yml 이 15분마다 부른다(빌드 ~12분 + 쿨다운 15분 = 실질 ~30분 주기).
+// 조건 기반 자동 릴리스 — .github/workflows/auto-release.yml 이 5분마다 mdc2-fast 에서 부른다(빌드 ~5.5분 + 쿨다운 10분 = 실질 ~15~18분 주기).
 // 규칙과 판정은 scripts/lib/releaseGate.mjs, ci-full 대조(requireCiFull 시)는 scripts/ci-full-diff.mjs.
 //
 // 조건이 다 맞으면 기존 릴리스 경로를 그대로 탄다(새 발행기를 만들지 않는다):
 //   ① release-auto.mjs --skip-publish  → release/next PR(버전 범프 + 사용자 말 CHANGELOG)
-//   ② ci-fast·(필요 시) app-update-e2e 를 release/next 에 디스패치
-//      (GITHUB_TOKEN 푸시는 워크플로를 깨우지 않는다; ci-related-tests 는 각 PR 머지 전에 이미 통과했으므로
-//       버전 범프만 있는 release/next 에서 중복 실행하지 않는다)
+//   ② origin/main 의 ci-fast 가 이미 초록이고 release/next 가 버전·CHANGELOG 전용 diff 면 중복 ci-fast 를 생략한다.
+//      진행 중이면 그 판을 기다리고, 미실행·실패·취소·main 이동 시에만 release/next 에 ci-fast 를 디스패치한다.
+//      (GITHUB_TOKEN 푸시는 워크플로를 깨우지 않는다; ci-related-tests 는 각 PR 머지 전에 이미 통과했으므로 중복 실행하지 않는다)
 //      → 업데이트/Electron 변경 시 app-update-e2e 초록을 기다린다.
-//   ③ merge-pr.mjs <PR>                → fast·fast-static·패리티 초록일 때만 그 머리 커밋을 squash
+//   ③ 재사용 조건 충족 시 --match-head-commit 으로 즉시 squash, 아니면 merge-pr.mjs <PR> 로 ci-fast 초록 확인 뒤 squash
 //   ④ release-auto.mjs --skip-propose  → 태그 + 초안 릴리스(본문 = CHANGELOG 그 절)
 //   ⑤ desktop-release 디스패치          → 산출물 검증 뒤 발행(30분 cron 도 같은 초안을 집는다)
 //   ⑥ 알림: 「자동 릴리스 기록」 이슈에 코멘트 한 줄(리드가 보는 한 곳)
@@ -25,11 +25,13 @@ import {
   AUTO_RELEASE_RULES,
   decideAutoRelease,
   evaluateAppUpdateE2eNeed,
+  evaluateReleaseCiFastReuse,
   isManifestDiffOnlyRootVersion,
   renderGateSummary,
   selectUserFacingCommits,
 } from "./lib/releaseGate.mjs";
 import { computeCiFullDiff, repoSlug } from "./ci-full-diff.mjs";
+import { evaluateFastChecks, pollIntervalMs } from "./merge-pr.mjs";
 
 const ISSUE_TITLE = "자동 릴리스 기록";
 
@@ -60,14 +62,30 @@ function parseArgs(argv) {
   return args;
 }
 
+function fetchRecentReleases(repo, dayAgo) {
+  const all = [];
+  for (let page = 1; page <= 3; page += 1) {
+    const batch = ghJson(["api", `repos/${repo}/releases?per_page=100&page=${page}`]) ?? [];
+    if (!Array.isArray(batch) || batch.length === 0) break;
+    all.push(...batch);
+    if (batch.length < 100) break;
+    const oldestPublished = batch
+      .filter((release) => !release.draft && release.published_at)
+      .map((release) => new Date(release.published_at).getTime())
+      .reduce((min, ts) => Math.min(min, ts), Number.POSITIVE_INFINITY);
+    if (oldestPublished < dayAgo) break;
+  }
+  return all;
+}
+
 function gatherInputs(repo, now) {
-  const releases = ghJson(["api", `repos/${repo}/releases?per_page=30`]) ?? [];
+  const dayAgo = now.getTime() - 24 * 3_600_000;
+  const releases = fetchRecentReleases(repo, dayAgo);
   const versioned = releases.filter((release) => /^v\d+\.\d+\.\d+$/u.test(release.tag_name));
   const published = versioned
     .filter((release) => !release.draft && release.published_at)
     .sort((a, b) => String(b.published_at).localeCompare(String(a.published_at)));
   const lastPublished = published[0] ?? null;
-  const dayAgo = now.getTime() - 24 * 3_600_000;
   // 릴리스의 created_at 은 커밋 시각이다. 하루 상한은 발행 시각(published_at)으로 센다. 초안은 no-draft 검사가 따로 막는다.
   const recentReleaseTags = published.filter((release) => new Date(release.published_at).getTime() > dayAgo).map((release) => release.tag_name);
   const draftTags = versioned.filter((release) => release.draft).map((release) => release.tag_name);
@@ -183,6 +201,79 @@ function checkAppUpdateE2eNeed(repo, sinceTag, now) {
   });
 }
 
+function readRemoteMainSha(repo) {
+  return gh(["api", `repos/${repo}/git/ref/heads/main`, "-q", ".object.sha"], { allowFailure: true });
+}
+
+function readCommitFastChecks(repo, sha) {
+  try {
+    const runs = ghJson(["api", `repos/${repo}/commits/${sha}/check-runs?per_page=100`, "-q", ".check_runs"]) ?? [];
+    return evaluateFastChecks(runs);
+  } catch {
+    return null;
+  }
+}
+
+function inspectReleaseCiFastReuse(repo, pr) {
+  if (!pr?.baseRefOid || !pr?.headRefOid) {
+    return evaluateReleaseCiFastReuse({});
+  }
+  git(["fetch", "origin", "main", "release/next", "--quiet"], { allowFailure: true });
+  const currentMainSha = readRemoteMainSha(repo);
+  const parentsRaw = git(["rev-list", "--parents", "-n", "1", pr.headRefOid], { allowFailure: true }) ?? "";
+  const parentParts = parentsRaw.trim().split(/\s+/u).filter(Boolean);
+  const prParentSha = parentParts.length === 2 ? parentParts[1] : null;
+  const diffRaw = git(["diff", "--name-only", `${pr.baseRefOid}..${pr.headRefOid}`], { allowFailure: true });
+  const changedFiles = diffRaw === null ? null : diffRaw.split("\n").map((line) => line.trim()).filter(Boolean);
+  let packageManifestDiffOnlyVersion = true;
+  let lockfileDiffOnlyVersion = true;
+  if (changedFiles?.includes("package.json")) {
+    const beforePkg = git(["show", `${pr.baseRefOid}:package.json`], { allowFailure: true });
+    const afterPkg = git(["show", `${pr.headRefOid}:package.json`], { allowFailure: true });
+    packageManifestDiffOnlyVersion = isManifestDiffOnlyRootVersion(beforePkg, afterPkg);
+  }
+  if (changedFiles?.includes("package-lock.json")) {
+    const beforeLock = git(["show", `${pr.baseRefOid}:package-lock.json`], { allowFailure: true });
+    const afterLock = git(["show", `${pr.headRefOid}:package-lock.json`], { allowFailure: true });
+    lockfileDiffOnlyVersion = isManifestDiffOnlyRootVersion(beforeLock, afterLock);
+  }
+  const baseChecksEvaluation = pr.baseRefOid ? readCommitFastChecks(repo, pr.baseRefOid) : null;
+  return evaluateReleaseCiFastReuse({
+    baseSha: pr.baseRefOid,
+    currentMainSha,
+    prParentSha,
+    changedFiles,
+    packageManifestDiffOnlyVersion,
+    lockfileDiffOnlyVersion,
+    baseChecksEvaluation,
+  });
+}
+
+function waitForBaseCiFast(repo, pr, timeoutMin = 20) {
+  const startedAt = Date.now();
+  const deadline = startedAt + timeoutMin * 60_000;
+  for (;;) {
+    assertNoHold("merge");
+    const currentMainSha = readRemoteMainSha(repo);
+    if (!currentMainSha || currentMainSha !== pr.baseRefOid) {
+      return { reuse: false, reason: `대기 중 origin/main 이동 (${pr.baseRefOid.slice(0, 9)} → ${String(currentMainSha ?? "?").slice(0, 9)})` };
+    }
+    const evaluation = readCommitFastChecks(repo, pr.baseRefOid);
+    if (!evaluation) return { reuse: false, reason: "origin/main ci-fast 조회 실패" };
+    if (evaluation.failed.length > 0) return { reuse: false, reason: `origin/main(${pr.baseRefOid.slice(0, 9)}) ci-fast 실패/취소` };
+    if (evaluation.missing.length > 0) return { reuse: false, reason: `origin/main(${pr.baseRefOid.slice(0, 9)}) ci-fast 누락` };
+    if (evaluation.pending.length === 0) {
+      return { reuse: true, reason: `origin/main(${pr.baseRefOid.slice(0, 9)}) 진행 중이던 ci-fast 초록 완료 재사용` };
+    }
+    const now = Date.now();
+    if (now >= deadline) {
+      return { reuse: false, reason: `origin/main(${pr.baseRefOid.slice(0, 9)}) ci-fast ${timeoutMin}분 내 미완료` };
+    }
+    const waitMs = Math.min(pollIntervalMs(now - startedAt), Math.max(1_000, deadline - now));
+    run("sleep", [String(Math.max(1, Math.ceil(waitMs / 1000)))]);
+  }
+}
+
 function execute(repo, decision, inputs, now) {
   const steps = [];
   const step = (name, fn) => {
@@ -192,24 +283,81 @@ function execute(repo, decision, inputs, now) {
     return result;
   };
   step("propose", () => run("node", ["scripts/release-auto.mjs", "--skip-publish"]));
-  const pr = (ghJson(["pr", "list", "--state", "open", "--head", "release/next", "--json", "number,url,headRefOid"]) ?? [])[0];
+  const pr = (ghJson(["pr", "list", "--state", "open", "--head", "release/next", "--json", "number,url,headRefOid,baseRefOid"]) ?? [])[0];
   if (!pr) throw new Error("release/next PR 이 열리지 않았다");
   gh(["label", "create", AUTO_RELEASE_RULES.autoLabel, "--color", "0e8a16", "--description", "조건 기반 자동 릴리스", "--force"], { allowFailure: true });
   step("label", () => gh(["pr", "edit", String(pr.number), "--add-label", AUTO_RELEASE_RULES.autoLabel]) || `#${pr.number}`);
-  step("ci-fast", () => gh(["workflow", "run", "ci-fast.yml", "--ref", "release/next"]) || "디스패치");
+
   // 봇(GITHUB_TOKEN)이 연 PR 의 pull_request 런은 잡 0개로 멈췄다가 머지 때 실패로 닫힌다.
   // 각 기능 PR 은 머지 전에 이미 ci-related-tests 를 돌고 들어오므로, 버전 범프만 올리는 release/next 에서는
-  // ci-fast(~2분)와 업데이트·Electron 변경 시 app-update-e2e(~3분)만 확인한다(2026-11-28, v0.425 33분 병목 제거).
+  // origin/main 이 이미 ci-fast 초록이면 중복 디스패치를 생략하고, 아닐 때만 ci-fast 를 돌린다.
   const e2eNeed = checkAppUpdateE2eNeed(repo, inputs.sinceTag, now);
   if (e2eNeed.required) {
     step("app-update-e2e", () => gh(["workflow", "run", "app-update-e2e.yml", "--ref", "release/next"]) || `디스패치 (${e2eNeed.reason})`);
-    step("app-update-e2e-wait", () => waitDispatchedRun("app-update-e2e.yml", pr.headRefOid, 50));
   } else {
     step("app-update-e2e", () => `건너뜀 (${e2eNeed.reason})`);
   }
-  // merge-pr 가 CI 를 기다리는 동안 누가 hold-release 를 붙일 수 있다. merge-pr 가 머지 직전에, 여기서 태그 직전에 다시 본다.
+
+  const ciFastPlan = inspectReleaseCiFastReuse(repo, pr);
+  let reuseBaseCiFast = ciFastPlan.reuse;
+  let dispatchedCiFast = false;
+  if (reuseBaseCiFast) {
+    step("ci-fast", () => `건너뜀 (${ciFastPlan.reason})`);
+  } else if (!ciFastPlan.waitForBase) {
+    dispatchedCiFast = true;
+    step("ci-fast", () => gh(["workflow", "run", "ci-fast.yml", "--ref", "release/next"]) || `디스패치 (${ciFastPlan.reason})`);
+  } else {
+    step("ci-fast", () => `대기 (${ciFastPlan.reason})`);
+  }
+
+  if (e2eNeed.required) {
+    step("app-update-e2e-wait", () => waitDispatchedRun("app-update-e2e.yml", pr.headRefOid, 50));
+  }
+
+  if (!reuseBaseCiFast && ciFastPlan.waitForBase) {
+    const waited = waitForBaseCiFast(repo, pr, 20);
+    if (waited.reuse) {
+      reuseBaseCiFast = true;
+      step("ci-fast-base-wait", () => waited.reason);
+    } else {
+      dispatchedCiFast = true;
+      step("ci-fast-fallback", () => gh(["workflow", "run", "ci-fast.yml", "--ref", "release/next"]) || `디스패치 (${waited.reason})`);
+    }
+  }
+
+  // merge-pr 가 CI 를 기다리는 동안 누가 hold-release 를 붙일 수 있다. 머지 직전·태그 직전에 다시 본다.
   assertNoHold("merge");
-  step("merge", () => run("node", ["scripts/merge-pr.mjs", String(pr.number), "--timeout-min=60", `--refuse-if-label=${AUTO_RELEASE_RULES.holdLabel}`]));
+  let mergedViaReuse = false;
+  if (reuseBaseCiFast) {
+    // app-update-e2e 대기 등 사이에 base ci-fast 가 재실행·취소·실패되지 않았는지 머지 직전에 한 번 더 확인한다.
+    const verified = waitForBaseCiFast(repo, pr, 20);
+    if (verified.reuse) {
+      for (let attempt = 0; attempt < 2 && !mergedViaReuse; attempt += 1) {
+        if (attempt > 0) {
+          run("sleep", ["3"]);
+          assertNoHold("merge");
+        }
+        const latestMainSha = readRemoteMainSha(repo);
+        if (!latestMainSha || latestMainSha !== pr.baseRefOid) break;
+        const merged = gh(["pr", "merge", String(pr.number), "--squash", "--match-head-commit", pr.headRefOid], { allowFailure: true });
+        if (merged !== null) {
+          mergedViaReuse = true;
+          step("merge", () => `즉시 머지 (#${pr.number}, origin/main ${pr.baseRefOid.slice(0, 9)} ci-fast 초록 재사용)`);
+        }
+      }
+    } else {
+      reuseBaseCiFast = false;
+      step("ci-fast-recheck", () => `재사용 취소 (${verified.reason})`);
+    }
+    if (!mergedViaReuse && !dispatchedCiFast) {
+      dispatchedCiFast = true;
+      step("ci-fast-fallback", () => gh(["workflow", "run", "ci-fast.yml", "--ref", "release/next"]) || "즉시 머지 불가/main 변경 감지 — release/next ci-fast 디스패치");
+    }
+  }
+  if (!mergedViaReuse) {
+    step("merge", () => run("node", ["scripts/merge-pr.mjs", String(pr.number), "--timeout-min=60", `--refuse-if-label=${AUTO_RELEASE_RULES.holdLabel}`]));
+  }
+
   assertNoHold("publish");
   step("publish", () => run("node", ["scripts/release-auto.mjs", "--skip-propose"]));
   git(["fetch", "origin", "--tags", "--quiet"], { allowFailure: true });

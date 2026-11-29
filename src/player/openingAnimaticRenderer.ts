@@ -189,38 +189,109 @@ function tintedSource(id: string, image: CanvasImageSource, source: { x: number;
   return canvas;
 }
 const ANIMATIC_FONT_FAMILY = "'Pretendard', 'Noto Sans KR', system-ui, sans-serif";
-function drawText(ctx: CanvasRenderingContext2D, l: AnimaticLayer, t: number, snapping = 0): void {
-  // With a pixelGrid every size is measured in GRID pixels, so a 12px line is 12 low-res pixels (crisp after the
-  // integer upscale) instead of 12 stage pixels scaled down to the grid — which landed the glyphs on fractional
-  // cells and smeared them. Without a grid the stage pixel is the grid pixel and this is unchanged.
-  const style = l.typography, size = (style?.fontSize ?? 40) * (snapping > 0 ? 1 / snapping : 1), align = style?.align ?? 'left';
-  ctx.font = `${style?.weight ?? 600} ${size}px ${ANIMATIC_FONT_FAMILY}`; ctx.textAlign = align; ctx.textBaseline = 'top';
-  const reveal = style?.typewriterMs ? Math.min(1, Math.max(0, (t - (l.startMs ?? 0)) / style.typewriterMs)) : 1;
-  const text = Array.from(l.text ?? ''), shown = text.slice(0, Math.ceil(text.length * reveal)).join('');
+/**
+ * 격자 모드 글자 크기(무대 px). 격자 모드는 글자를 격자 px 로 재서(12px = 격자 12칸) 선명하게 하지만, 격자가 작으면
+ * (160×90 = 무대의 1/3) 글자가 3배가 되어 제목·자막이 화면 밖으로 잘렸다(VQA #3). 무대 크기의 1.25배까지만 키우고,
+ * 그보다 작아 격자 9칸 밑으로 떨어질 때만 9칸(한글이 읽히는 최소)까지 올린다. 384×216 격자는 예전과 같다.
+ */
+export function gridTextSize(fontSize: number, snapping: number): number {
+  if (!(snapping > 0)) return fontSize;
+  const legacy = fontSize / snapping;
+  return Math.min(legacy, Math.max(fontSize * Math.min(1 / snapping, 1.25), 9 / snapping));
+}
+
+/** 단어 단위로 접고, 한 단어가 너무 길면 글자 단위로 접는다. */
+function wrapTextLines(ctx: CanvasRenderingContext2D, text: string, maxW: number): string[] {
   const lines: string[] = [];
-  for (const paragraph of shown.split('\n')) {
+  for (const paragraph of text.split('\n')) {
     let line = '';
     for (const word of paragraph.split(/(\s+)/)) {
-      if (ctx.measureText(line + word).width > l.width && line) { lines.push(line.trimEnd()); line = ''; }
+      if (!word) continue;
+      if (line && ctx.measureText(line + word).width > maxW) { lines.push(line.trimEnd()); line = ''; if (/^\s+$/.test(word)) continue; }
       for (const character of Array.from(word)) {
-        if (ctx.measureText(line + character).width > l.width && line) { lines.push(line); line = ''; }
+        if (line && ctx.measureText(line + character).width > maxW) { lines.push(line); line = ''; }
         line += character;
       }
     }
     lines.push(line.trimEnd());
   }
+  return lines;
+}
+
+/**
+ * 상자(maxW×maxH)에 들어가도록 글자를 접고 줄인다(shrink-to-fit). minSize 까지 줄여도 넘치면 들어가는 줄까지만 두고
+ * 마지막 줄 끝을 «…» 로 맺는다 — 예전에는 넘친 줄을 말없이 버려 「폴른 스타: 떨어진 별의」 처럼 뜻이 잘렸다(VQA #5).
+ */
+export interface FittedText { size: number; lines: string[]; truncated: boolean }
+const fittedText = new Map<string, FittedText>();
+export function fitTextLines(ctx: CanvasRenderingContext2D, text: string, font: (size: number) => string, size: number, minSize: number, maxW: number, maxH: number, lineFactor: number, maxLines = Infinity): FittedText {
+  const key = `${font(size)}|${minSize}|${maxW}|${maxH}|${lineFactor}|${maxLines}|${text}`;
+  const cached = fittedText.get(key);
+  if (cached) return cached;
+  if (fittedText.size > 256) fittedText.clear();
+  const result = fitTextLinesUncached(ctx, text, font, size, minSize, maxW, maxH, lineFactor, maxLines);
+  fittedText.set(key, result);
+  return result;
+}
+function fitTextLinesUncached(ctx: CanvasRenderingContext2D, text: string, font: (size: number) => string, size: number, minSize: number, maxW: number, maxH: number, lineFactor: number, maxLines: number): FittedText {
+  let current = size, lines: string[] = [];
+  for (;;) {
+    ctx.font = font(current);
+    lines = wrapTextLines(ctx, text, maxW);
+    const height = current + (lines.length - 1) * current * lineFactor;
+    if ((height <= maxH + 1e-6 && lines.length <= maxLines) || current <= minSize) break;
+    current = Math.max(minSize, current * 0.92);
+  }
+  const fit = Math.max(1, Math.min(maxLines, Math.floor((maxH - current) / (current * lineFactor) + 1e-6) + 1)); // 1e-6: 경계값에서 부동소수 오차로 한 줄을 잃지 않게
+  const truncated = lines.length > fit;
+  if (truncated) {
+    const kept = lines.slice(0, fit);
+    let last = kept[fit - 1]!;
+    while (last && ctx.measureText(last + '…').width > maxW) last = Array.from(last).slice(0, -1).join('');
+    kept[fit - 1] = last + '…';
+    lines = kept;
+  }
+  return { size: current, lines, truncated };
+}
+
+/** 접은 줄에서 타자기로 드러난 글자 수만큼만 남긴다(줄 위치는 전체 글자로 고정 — 타자 중에 줄이 바뀌지 않는다). */
+function revealLines(lines: readonly string[], shownCount: number): string[] {
+  const out: string[] = [];
+  let left = shownCount;
+  for (const line of lines) {
+    if (left <= 0) break;
+    const chars = Array.from(line);
+    out.push(chars.slice(0, left).join(''));
+    left -= chars.length;
+  }
+  return out;
+}
+
+function drawText(ctx: CanvasRenderingContext2D, l: AnimaticLayer, t: number, snapping = 0): void {
+  // With a pixelGrid every size is measured in GRID pixels, so a 12px line is 12 low-res pixels (crisp after the
+  // integer upscale) instead of 12 stage pixels scaled down to the grid — which landed the glyphs on fractional
+  // cells and smeared them. Without a grid the stage pixel is the grid pixel and this is unchanged.
+  const style = l.typography, baseSize = gridTextSize(style?.fontSize ?? 40, snapping), align = style?.align ?? 'left';
+  const fontOf = (px: number) => `${style?.weight ?? 600} ${px}px ${ANIMATIC_FONT_FAMILY}`;
+  ctx.textAlign = align; ctx.textBaseline = 'top';
+  const reveal = style?.typewriterMs ? Math.min(1, Math.max(0, (t - (l.startMs ?? 0)) / style.typewriterMs)) : 1;
+  const text = Array.from(l.text ?? '');
+  const minSize = Math.max(snapping > 0 ? 8 / snapping : 9, baseSize * 0.55);
+  const fitted = fitTextLines(ctx, text.join(''), fontOf, baseSize, minSize, l.width, Math.max(l.height, baseSize), 1.25);
+  const size = fitted.size;
+  ctx.font = fontOf(size);
+  const lines = revealLines(fitted.lines, Math.ceil(text.length * reveal));
   const x = align === 'center' ? l.width / 2 : align === 'right' ? l.width : 0;
   ctx.save();
   if (snapping > 0) {
     ctx.shadowColor = 'rgba(0,0,0,0.88)'; ctx.shadowBlur = 0; ctx.shadowOffsetX = 1; ctx.shadowOffsetY = 1;
-    for (const [i, line] of lines.entries()) { if (i > 0 && (i + 1) * size * 1.25 > l.height) break; ctx.fillText(line, x, i * size * 1.25); }
+    for (const [i, line] of lines.entries()) ctx.fillText(line, x, i * size * 1.25);
   } else {
     ctx.lineJoin = 'round';
     ctx.strokeStyle = 'rgba(0,0,0,0.78)';
     ctx.lineWidth = Math.max(1.2, size * 0.1);
     ctx.shadowColor = 'rgba(0,0,0,0.75)'; ctx.shadowBlur = 3; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 1.5;
     for (const [i, line] of lines.entries()) {
-      if (i > 0 && (i + 1) * size * 1.25 > l.height) break;
       const ly = i * size * 1.25;
       ctx.strokeText(line, x, ly);
       ctx.fillText(line, x, ly);
@@ -541,19 +612,27 @@ function drawCaption(ctx: CanvasRenderingContext2D, a: OpeningAnimatic, l: Anima
   const fadeOutMs = next ? 0 : Math.min(caption.fadeOutMs ?? 300, Math.max(0, cueEnd - cue.atMs));
   const alpha = fadeOutMs > 0 ? Math.min(1, Math.max(0, (cueEnd - t) / fadeOutMs)) : 1;
   if (alpha <= 0) return;
-  const baseSize = (l.typography?.fontSize ?? 12) * (snapping > 0 ? 1 / snapping : 1), typewriterMs = cue.typewriterMs ?? l.typography?.typewriterMs ?? 0;
+  const baseSize = gridTextSize(l.typography?.fontSize ?? 12, snapping), typewriterMs = cue.typewriterMs ?? l.typography?.typewriterMs ?? 0;
   const reveal = typewriterMs > 0 ? Math.min(1, Math.max(0, (t - cue.atMs) / typewriterMs)) : 1;
-  const characters = Array.from(cue.text), shown = characters.slice(0, Math.ceil(characters.length * reveal)).join('');
-  if (!shown) return;
+  const characters = Array.from(cue.text), shownCount = Math.ceil(characters.length * reveal);
+  if (shownCount <= 0) return;
   const bar = a.letterbox ?? 0, safeArea = caption.safeArea ?? 0.03;
   const align = l.typography?.align ?? 'center';
+  const fontOf = (px: number) => `${l.typography?.weight ?? 600} ${px}px ${ANIMATIC_FONT_FAMILY}`;
   ctx.save();
   ctx.globalAlpha *= alpha;
-  ctx.font = `${l.typography?.weight ?? 600} ${baseSize}px ${ANIMATIC_FONT_FAMILY}`;
-  const maxW = Math.max(40, a.width - 12);
-  const needsWrap = !cue.text.includes('\n') && ctx.measureText(cue.text).width > maxW;
-  const size = needsWrap ? Math.max(9 * (snapping > 0 ? 1 / snapping : 1), Math.round(baseSize * 0.9)) : baseSize;
-  ctx.font = `${l.typography?.weight ?? 600} ${size}px ${ANIMATIC_FONT_FAMILY}`;
+  // 좌우 4% 여백 안에서 접고, 띠(letterbox) 높이에 두 줄까지 들어가도록 줄인다. 최소 크기에서도 띠를 넘으면 띠 위로 세 줄까지 올리고
+  // 그래도 남으면 «…» 로 맺는다 — 예전에는 한 번만 0.9배로 줄이고 가운데 공백에서 둘로 쪼개, 긴 자막이 화면 양끝에 붙고 띠를 넘었다(VQA #5).
+  const maxW = Math.max(40, a.width * 0.92);
+  const minSize = Math.max(snapping > 0 ? 9 / snapping : 10, baseSize * 0.72);
+  const lineFactor = 1.22;
+  const barH = a.height * bar;
+  let fitted = fitTextLines(ctx, cue.text, fontOf, baseSize, minSize, maxW, bar > 0 ? Math.max(barH - 2, baseSize) : a.height * 0.3, lineFactor, 2);
+  if (fitted.truncated || (bar > 0 && fitted.size + (fitted.lines.length - 1) * fitted.size * lineFactor > barH)) {
+    fitted = fitTextLines(ctx, cue.text, fontOf, minSize, minSize, maxW, minSize * (1 + 2 * lineFactor), lineFactor, 3);
+  }
+  const size = fitted.size;
+  ctx.font = fontOf(size);
   ctx.textAlign = align; ctx.textBaseline = 'top';
   let cueColor = cue.color ?? l.color ?? '#ffffff';
   const parsedCue = parseCssColor(cueColor);
@@ -581,32 +660,14 @@ function drawCaption(ctx: CanvasRenderingContext2D, a: OpeningAnimatic, l: Anima
     ctx.lineWidth = Math.max(1.2, size * 0.12);
     ctx.shadowColor = 'rgba(0,0,0,0.82)'; ctx.shadowBlur = 2.5; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 1;
   }
-  const x = align === 'center' ? a.width / 2 : align === 'right' ? a.width - size : size;
-  if (needsWrap) {
-    const mid = Math.floor(cue.text.length / 2);
-    let splitAt = -1;
-    for (let d = 0; d < cue.text.length; d += 1) {
-      if (mid + d < cue.text.length && cue.text[mid + d] === ' ') { splitAt = mid + d; break; }
-      if (mid - d >= 0 && cue.text[mid - d] === ' ') { splitAt = mid - d; break; }
-    }
-    if (splitAt > 0) {
-      const lineH = Math.round(size * 1.22);
-      const totalH = lineH * 2;
-      const y0 = bar > 0
-        ? a.height * (1 - bar) + Math.max(1, (a.height * bar - totalH) / 2)
-        : a.height * (1 - safeArea) - totalH;
-      const line1 = shown.length <= splitAt ? shown : cue.text.slice(0, splitAt);
-      const line2 = shown.length > splitAt ? shown.slice(splitAt + 1) : '';
-      paintLine(line1, x, y0);
-      if (line2) paintLine(line2, x, y0 + lineH);
-      ctx.restore();
-      return;
-    }
-  }
-  const baseline = bar > 0
-    ? a.height * (1 - bar) + Math.max(0, (a.height * bar - size) / 2)
-    : a.height * (1 - safeArea) - size;
-  paintLine(shown, x, baseline);
+  const margin = (a.width - maxW) / 2;
+  const x = align === 'center' ? a.width / 2 : align === 'right' ? a.width - margin : margin;
+  const lineH = Math.round(size * lineFactor);
+  const totalH = size + (fitted.lines.length - 1) * lineH;
+  const y0 = bar > 0
+    ? totalH <= barH ? a.height * (1 - bar) + Math.max(0, (barH - totalH) / 2) : a.height - Math.max(1, barH * 0.12) - totalH
+    : a.height * (1 - safeArea) - totalH;
+  for (const [i, line] of revealLines(fitted.lines, shownCount).entries()) paintLine(line, x, y0 + i * lineH);
   ctx.restore();
 }
 
@@ -732,17 +793,60 @@ function buildPixelGridLut(palette: readonly PixelRgb[]): Uint8Array {
   return lut;
 }
 
-/** 샷 전체에서 고른 몇 장면의 색을 모아 64색 팔레트를 만든다(예전에는 전환 직후 한 장면만 봐서 뒤에 나오는 불덩이·빛·제목 색이 엉뚱한 색으로 눌렸다). */
-function buildGridPalette(samples: readonly Uint8ClampedArray[], composition: OpeningAnimatic): PixelGridPaletteCache {
-  const counts = new Map<number, number>();
+/**
+ * 표본 화소를 중앙값 분할(median cut)로 n 색으로 줄인다. 예전에는 «정확히 같은 RGB» 의 개수 상위 44 개를 골라서,
+ * 띠·배경의 순검정처럼 한 색으로 칠한 넓은 면이 자리를 다 먹고, 미세하게 다른 색이 수만 개 퍼진 어두운 성운·그라데이션은
+ * 한 자리도 못 받아 새까만 덩어리로 눌렸다(VQA #4). 상자를 «화소 수 × 가장 긴 채널 폭» 이 큰 것부터 갈라 넓게 퍼진 색 무리가 여러 색을 얻는다.
+ */
+export function medianCutPalette(samples: readonly Uint8ClampedArray[], n: number): PixelRgb[] {
+  let total = 0;
+  for (const data of samples) total += data.length >> 2;
+  const stride = Math.max(1, Math.floor(total / 120_000));
+  const pixels: number[] = [];
+  let seen = 0;
   for (const data of samples) {
-    for (let i = 0; i < data.length; i += 4) {
-      if (data[i + 3] === 0) continue;
-      const key = (data[i]! << 16) | (data[i + 1]! << 8) | data[i + 2]!;
-      counts.set(key, (counts.get(key) ?? 0) + 1);
+    for (let i = 0; i < data.length; i += 4, seen += 1) {
+      if (seen % stride !== 0 || data[i + 3] === 0) continue;
+      pixels.push((data[i]! << 16) | (data[i + 1]! << 8) | data[i + 2]!);
     }
   }
-  const fixed: PixelRgb[] = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 44).map(([key]) => [(key >> 16) & 255, (key >> 8) & 255, key & 255] as const);
+  if (!pixels.length) return [];
+  type Box = { start: number; end: number; channel: number; range: number };
+  const measure = (start: number, end: number): Box => {
+    let r0 = 255, r1 = 0, g0 = 255, g1 = 0, b0 = 255, b1 = 0;
+    for (let i = start; i < end; i += 1) {
+      const v = pixels[i]!, r = (v >> 16) & 255, g = (v >> 8) & 255, b = v & 255;
+      if (r < r0) r0 = r; if (r > r1) r1 = r; if (g < g0) g0 = g; if (g > g1) g1 = g; if (b < b0) b0 = b; if (b > b1) b1 = b;
+    }
+    const ranges = [r1 - r0, g1 - g0, b1 - b0];
+    const channel = ranges[1]! >= ranges[0]! && ranges[1]! >= ranges[2]! ? 1 : ranges[0]! >= ranges[2]! ? 0 : 2;
+    return { start, end, channel, range: ranges[channel]! };
+  };
+  const boxes: Box[] = [measure(0, pixels.length)];
+  while (boxes.length < n) {
+    let best = -1, score = 0;
+    for (const [index, box] of boxes.entries()) {
+      const value = box.range * Math.sqrt(box.end - box.start);
+      if (box.end - box.start > 1 && box.range > 0 && value > score) { score = value; best = index; }
+    }
+    if (best < 0) break;
+    const box = boxes[best]!, shift = (2 - box.channel) * 8;
+    const slice = pixels.slice(box.start, box.end).sort((x, y) => ((x >> shift) & 255) - ((y >> shift) & 255));
+    for (let i = 0; i < slice.length; i += 1) pixels[box.start + i] = slice[i]!;
+    const mid = box.start + (slice.length >> 1);
+    boxes.splice(best, 1, measure(box.start, mid), measure(mid, box.end));
+  }
+  return boxes.map((box) => {
+    let r = 0, g = 0, b = 0;
+    for (let i = box.start; i < box.end; i += 1) { const v = pixels[i]!; r += (v >> 16) & 255; g += (v >> 8) & 255; b += v & 255; }
+    const count = Math.max(1, box.end - box.start);
+    return [Math.round(r / count), Math.round(g / count), Math.round(b / count)] as const;
+  });
+}
+
+/** 샷 전체에서 고른 몇 장면의 색을 모아 64색 팔레트를 만든다(예전에는 전환 직후 한 장면만 봐서 뒤에 나오는 불덩이·빛·제목 색이 엉뚱한 색으로 눌렸다). */
+function buildGridPalette(samples: readonly Uint8ClampedArray[], composition: OpeningAnimatic): PixelGridPaletteCache {
+  const fixed: PixelRgb[] = medianCutPalette(samples, 44);
   for (const layer of composition.layers) {
     const parsed = layer.color ? parseCssColor(layer.color) : null;
     if (parsed) {
@@ -887,6 +991,20 @@ export function drawAnimaticFrame(canvas: HTMLCanvasElement, a: OpeningAnimatic,
   ctx.drawImage(scene, Math.round((canvas.width - width) / 2), Math.round((canvas.height - height) / 2), width, height);
 }
 
+/**
+ * 디더 전환 무늬를 화면 화소 격자에 맞춰 깐다. 무늬(4×4)를 무대 좌표로 깔면 무대→캔버스 배율이 소수(격자 384/무대 480 = 0.8,
+ * 1366 화면 2.85배)일 때 칸이 1·2px 로 들쭉날쭉해져 전환 내내 격자무늬 화면이 된다(VQA #2). 격자 모드는 격자 1칸 = 캔버스 1px,
+ * 아니면 무대 1칸에 가장 가까운 정수 px 를 한 칸으로 쓴다.
+ */
+function fillDitherCells(ctx: CanvasRenderingContext2D, pattern: CanvasPattern, sx: number, snapping: number): void {
+  const cell = snapping > 0 ? 1 : Math.max(1, Math.round(sx));
+  ctx.save();
+  ctx.setTransform(cell, 0, 0, cell, 0, 0);
+  ctx.imageSmoothingEnabled = false; ctx.fillStyle = pattern;
+  ctx.fillRect(0, 0, Math.ceil(ctx.canvas.width / cell), Math.ceil(ctx.canvas.height / cell));
+  ctx.restore();
+}
+
 function drawStage(ctx: CanvasRenderingContext2D, sx: number, sy: number, snapping: number, a: OpeningAnimatic, images: AnimaticImages, atMs: number, options: DrawOptions): void {
   const t = Math.max(0, atMs), c = a.camera, reduced = options.reducedMotion === true;
   const cameraTime = reduced ? 0 : t;
@@ -973,13 +1091,13 @@ function drawStage(ctx: CanvasRenderingContext2D, sx: number, sy: number, snappi
   if (!reduced && (transition?.kind === 'dither' || (snapping > 0 && transition?.kind === 'fade')) && reveal < 1) {
     const level = Math.max(1, Math.min(DITHER_LEVELS - 1, Math.floor(reveal * DITHER_LEVELS)));
     const pattern = ctx.createPattern(ditherPattern(level, transition.color ?? a.background ?? '#0a0d14'), 'repeat');
-    if (pattern) { ctx.imageSmoothingEnabled = false; ctx.fillStyle = pattern; ctx.fillRect(0, 0, a.width, a.height); }
+    if (pattern) fillDitherCells(ctx, pattern, sx, snapping);
   }
   if (!reduced && transition?.kind === 'flash' && reveal < 1) {
     if (snapping > 0) {
       const level = Math.max(1, Math.min(DITHER_LEVELS - 1, Math.floor((0.35 + reveal * 0.65) * DITHER_LEVELS)));
       const pattern = ctx.createPattern(ditherPattern(level, transition.color ?? '#fff6dc'), 'repeat');
-      if (pattern) { ctx.imageSmoothingEnabled = false; ctx.fillStyle = pattern; ctx.globalAlpha = (1 - reveal) * 0.55; ctx.fillRect(0, 0, a.width, a.height); ctx.globalAlpha = 1; }
+      if (pattern) { ctx.globalAlpha = (1 - reveal) * 0.55; fillDitherCells(ctx, pattern, sx, snapping); ctx.globalAlpha = 1; }
     } else {
       ctx.fillStyle = transition.color ?? '#ffffff'; ctx.globalAlpha = 1 - reveal; ctx.fillRect(0, 0, a.width, a.height); ctx.globalAlpha = 1;
     }
@@ -1038,6 +1156,19 @@ const CUT_TAIL_MS = 180;
  * 개그 박·타격음이 음악에 묻히지 않게 한다(cinematicSequence 가 받는다). detail.durationMs = 큐 길이.
  */
 export const ANIMATIC_CUE_EVENT = 'oprn-animatic-cue';
+
+/**
+ * 도트 그림을 화면 배율 fit 에 맞출 캔버스 정수배 k. fit 이 정수에 가까우면 그 정수배를 pixelated 로 그대로 보이고,
+ * 소수배면 한 칸 큰 정수배로 그린 뒤 브라우저가 부드럽게 줄이게 한다(sharp-bilinear — 줄이는 비율이 1 에 가까워 흐림이 거의 없다).
+ * 소수배를 pixelated 로 늘리면 원본 1칸이 2px·3px 로 번갈아 그려져 디더·체커 무늬가 그물 모아레로 보인다.
+ */
+export function sharpCanvasScale(fit: number): { k: number; pixelated: boolean } {
+  if (!Number.isFinite(fit) || fit <= 1) return { k: 1, pixelated: fit >= 0.995 };
+  const nearest = Math.round(fit);
+  if (Math.abs(fit - nearest) <= 0.02 * nearest) return { k: Math.min(8, nearest), pixelated: true };
+  const k = Math.min(8, Math.ceil(fit));
+  return { k, pixelated: k < fit };
+}
 
 export function playOpeningAnimatic(options: { project: Project; canvas: HTMLCanvasElement; composition: OpeningAnimatic; durationMs: number; signal: AbortSignal; reducedMotion?: boolean; bottomInset?: () => number; holdClockThroughStalls?: boolean; softCutTails?: boolean; onReady: () => void; onError: (message: string) => void; onDone: () => void }): AnimaticPlayback {
   const { canvas, composition: a, signal } = options, view = canvas.ownerDocument.defaultView!;
@@ -1113,16 +1244,18 @@ export function playOpeningAnimatic(options: { project: Project; canvas: HTMLCan
       const [images] = await Promise.all([loadAnimaticImages(options.project, a, activeSignal), preloadCues()]); if (stopped || signal.aborted) return;
       const box = canvas.getBoundingClientRect(), dpr = view.devicePixelRatio || 1;
       if (!a.pixelGrid && box.width > 0 && box.height > 0) {
-        const intK = Math.floor(Math.min(box.width * dpr / a.width, box.height * dpr / a.height));
-        if (a.upscale === 'nearest' && intK >= 2) {
-          const k = Math.min(8, intK);
-          canvas.width = a.width * k;
-          canvas.height = a.height * k;
-          canvas.style.imageRendering = 'pixelated';
+        const fit = Math.min(box.width * dpr / a.width, box.height * dpr / a.height);
+        if (a.upscale === 'nearest' && fit >= 1.5) {
+          // 정수배는 그대로 pixelated, 소수배(1366×768 = 2.85배)는 한 칸 큰 정수배로 그린 뒤 부드럽게 줄인다(sharp-bilinear).
+          // 예전에는 2배 캔버스를 pixelated 로 1.42배 더 늘려 칸 폭이 2·3px 로 들쭉날쭉해지고, 디더 빛줄기가 그물 모아레가 됐다(VQA #1).
+          const sharp = sharpCanvasScale(fit);
+          canvas.width = a.width * sharp.k;
+          canvas.height = a.height * sharp.k;
+          canvas.style.imageRendering = sharp.pixelated ? 'pixelated' : '';
         } else {
           // 비정수 표시 박스(예: 4:3 화면의 720×405)에서 480×270 1배로 갇혀 글자·CG가 탁해지는 것을 막고,
           // 실제 표시 해상도×dpr(상한 1920×1080)로 캔버스를 열어 네이티브 선명도로 렌더한다.
-          const nativeScale = Math.max(1, Math.min(box.width * dpr / a.width, box.height * dpr / a.height, 1920 / a.width, 1080 / a.height));
+          const nativeScale = Math.max(1, Math.min(fit, 1920 / a.width, 1080 / a.height));
           canvas.width = Math.max(a.width, Math.round(a.width * nativeScale));
           canvas.height = Math.max(a.height, Math.round(a.height * nativeScale));
           canvas.style.imageRendering = '';
@@ -1130,10 +1263,11 @@ export function playOpeningAnimatic(options: { project: Project; canvas: HTMLCan
       } else if (a.pixelGrid && box.width > 0 && box.height > 0) {
         // 도트 격자: 격자의 정수배 캔버스 + pixelated. 예전에는 무대 크기(480×270) 캔버스를 브라우저가 부드럽게(bilinear) 늘려 도트가 흐려졌고,
         // 격자(384×216)가 무대보다 작으면 1배로 가운데 박혀 사방 20% 검은 테두리가 생겼다.
-        const k = Math.max(1, Math.min(8, Math.floor(Math.min(box.width * dpr / a.pixelGrid.width, box.height * dpr / a.pixelGrid.height))));
-        canvas.width = a.pixelGrid.width * k;
-        canvas.height = a.pixelGrid.height * k;
-        canvas.style.imageRendering = 'pixelated';
+        // 소수배 화면에서는 한 칸 큰 정수배로 그린 뒤 부드럽게 줄인다 — pixelated 소수배 늘림은 칸 폭이 들쭉날쭉해 디더가 그물이 된다(VQA #1).
+        const sharp = sharpCanvasScale(Math.min(box.width * dpr / a.pixelGrid.width, box.height * dpr / a.pixelGrid.height));
+        canvas.width = a.pixelGrid.width * sharp.k;
+        canvas.height = a.pixelGrid.height * sharp.k;
+        canvas.style.imageRendering = sharp.pixelated ? 'pixelated' : '';
       } else {
         canvas.width = a.width;
         canvas.height = a.height;

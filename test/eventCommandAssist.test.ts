@@ -837,6 +837,26 @@ describe("AI Assist 패널 UI (fakeDom)", () => {
     await vi.waitFor(() => expect(liveGenerate.disabled).toBe(false));
   });
 
+  it("중단 뒤 조수 요청이 끝나지 않아도 생성 버튼이 다시 열린다", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      const pending = deferredFetch();
+      const page = testPage([{ kind: "text", body: "처음 대사" }]);
+      const harness = renderPanel("sk-test", page);
+      findByTestId(harness.panel, "ai-event-input")!.value = "대사를 고쳐 줘";
+      const generateBtn = findByTestId(harness.panel, "ai-event-generate") as unknown as HTMLButtonElement;
+      generateBtn.click();
+      await vi.waitFor(() => expect(generateBtn.disabled).toBe(true));
+      findByTestId(harness.panel, "ai-event-stop")!.click();
+      await vi.advanceTimersByTimeAsync(4_500);
+      expect(generateBtn.disabled).toBe(false);
+      expect(harness.panel.textContent).toContain("명령 만들기를 중단했어요");
+      pending.resolve(JSON.stringify([{ kind: "text", body: "늦음" }]));
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("surviving staged rows use the applied result sequence for numbers and the badge", async () => {
     // before=[A,B] / after=[B] is deliberately remove+keep. Raw diff indexing labels B as 2,
     // but the applied result contains one command, so both row and badge must say 1.

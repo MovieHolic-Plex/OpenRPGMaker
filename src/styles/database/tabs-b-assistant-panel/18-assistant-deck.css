@@ -154,16 +154,8 @@ body.ai-studio-open .ai-team-sidebar { visibility: hidden; }
 .ai-chat-panel .ai-command-bar > .ai-composer-spend { display: block; margin: 6px 4px 0; max-width: 100%; overflow: hidden; text-align: right; text-overflow: ellipsis; font-size: 11px; color: var(--text-3); }
 .ai-chat-panel .ai-command-bar > .ai-composer-spend[hidden] { display: none; }
 .ai-chat-panel.is-left-sidebar:not(.is-studio) .ai-composer-model { margin-right: auto; font-size: 10px; color: var(--text-3); }
-.ai-chat-panel.is-left-sidebar:not(.is-studio) .ai-composer-stamp-toggle,
 .ai-chat-panel.is-left-sidebar:not(.is-studio) .ai-composer-team-toggle,
 .ai-chat-panel.is-left-sidebar:not(.is-studio) .ai-composer-effort-select { border: 0; background: var(--bg-inset); font-size: 11px; }
-/* 켜짐은 왼쪽 사이드바의 납작한 칩 규칙(:not 때문에 명시도가 더 높다)보다 세야 보인다. */
-.ai-chat-panel .ai-composer-stamp-toggle[aria-pressed="true"],
-.ai-chat-panel.is-left-sidebar:not(.is-studio) .ai-composer-stamp-toggle[aria-pressed="true"] {
-  background: var(--accent-muted);
-  border: 1px solid var(--accent);
-  color: var(--accent-active);
-}
 .ai-chat-panel.is-left-sidebar:not(.is-studio) .ai-conversation-outcome { font-size: 10px; color: var(--text-3); padding: 6px 18px; border: 0; }
 
 /* Minimum glass over black, including the mode segment's 6% ink tint: AA text, not element opacity. */
@@ -752,21 +744,37 @@ html[data-ai-render="off"] {
 .left-column-inspect svg { width: 14px; height: 14px; }
 .left-column-body { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; --left-palette-share: auto; }
 .left-column-body[hidden] { display: none; }
+/* 기본(auto): 맵 트리는 행만큼만 차지하고(길면 42%에서 스크롤), 팔레트가 남은 높이를 채운다.
+   드래그로 나눈 뒤(data-share=fixed)에는 팔레트가 그 비율이고 맵이 나머지를 쓴다.
+   이 파일은 database 층이라 map/left-column.css 의 같은 속성보다 이긴다. */
 .left-column-body > section:first-child { flex: 0 0 auto; max-height: 16%; min-height: 0; overflow: auto; background: transparent; }
-.left-column-body > .map-sidebar-section { flex: 1 1 0; min-height: 48px; overflow: auto; }
-.left-column-body:has(.palette-work-pane.is-event) > .map-sidebar-section { max-height: 36%; }
-.left-column-body:has(.palette-work-pane.is-event) > .ai-chat-sidebar-tools { flex: 1 1 auto; max-height: none; }
-.left-column-body > .left-column-split { flex: 0 0 8px; height: 8px; cursor: row-resize; position: relative; background: transparent; }
+.left-column-body > .map-sidebar-section { flex: 0 1 auto; max-height: 42%; min-height: 48px; overflow: auto; }
+.left-column-body:has(> .left-column-split[data-share="fixed"]) > .map-sidebar-section { flex: 1 1 auto; max-height: none; }
+.left-column-body:has(.palette-work-pane.is-event):not(:has(> .left-column-split[data-share="fixed"])) > .map-sidebar-section { flex: 0 1 auto; max-height: 36%; }
+.left-column-body > .ai-chat-sidebar-tools,
+.ai-chat-sidebar.left-column .left-panel.ai-chat-sidebar-tools {
+  flex: 1 1 0; min-height: 148px; max-height: none; justify-content: flex-start;
+}
+.left-column-body:has(> .left-column-split[data-share="fixed"]) > .ai-chat-sidebar-tools,
+.left-column-body:has(> .left-column-split[data-share="fixed"]) > .left-panel.ai-chat-sidebar-tools {
+  flex: 0 0 var(--left-palette-share, 46%); min-height: 120px; max-height: none;
+}
+.left-column-body:has(.palette-work-pane.is-event) > .ai-chat-sidebar-tools { flex: 1 1 auto; min-height: 0; max-height: none; }
+.left-column-body > .left-column-split {
+  flex: 0 0 12px; height: 12px; cursor: row-resize; position: relative; background: transparent; touch-action: none;
+}
 .left-column-body > .left-column-split::after {
-  content: ""; position: absolute; left: 18%; right: 18%; top: 3px; height: 2px; border-radius: 1px; background: var(--border-subtle);
+  content: ""; position: absolute; left: 8px; right: 8px; top: 5px; height: 1px; border-radius: 1px; background: var(--border-default);
 }
 .left-column-body > .left-column-split:hover::after,
-.left-column-body > .left-column-split:focus-visible::after { background: var(--accent); }
+.left-column-body > .left-column-split:focus-visible::after { top: 4px; height: 3px; background: var(--accent); }
 .ai-chat-sidebar.left-column .left-panel.ai-chat-sidebar-tools {
   display: flex; flex-direction: column; grid-template-rows: none; width: 100%; max-width: none;
   height: auto; padding: 0; background: transparent; border: 0; overflow: hidden;
 }
-.ai-chat-sidebar.left-column .left-panel > .left-panel-stack { flex: 1 1 auto; min-height: 0; height: 100%; overflow: hidden; }
+.ai-chat-sidebar.left-column .left-panel > .left-panel-stack {
+  display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; height: 100%; overflow: hidden;
+}
 .left-column-body > .ai-chat-sidebar-tools { background: transparent; border: 0; box-shadow: none; padding: 0; border-radius: 0; }
 .left-column-drawer { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: hidden; }
 .left-column-drawer[hidden] { display: none; }
@@ -777,7 +785,10 @@ html[data-ai-render="off"] {
   background: transparent; color: var(--text-2); font: 500 13px var(--font-ui); cursor: pointer;
 }
 .left-column-drawer-back:hover { background: var(--bg-hover); color: var(--text-1); }
-.left-column-links { display: flex; flex-direction: column; flex: none; gap: 0; padding-top: 6px; }
+.left-column-links {
+  display: flex; flex-direction: row; justify-content: flex-end; align-items: center;
+  flex: none; gap: 0; min-height: 28px; padding: 2px 0 0;
+}
 .left-column-link {
   display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 8px; border: 0; border-radius: 6px;
   background: transparent; color: var(--text-2); font: 400 13px var(--font-ui); text-align: left; cursor: pointer;
@@ -786,8 +797,8 @@ html[data-ai-render="off"] {
 .left-column-link:hover { background: var(--bg-hover); color: var(--text-1); }
 .left-column-link[aria-pressed="true"] { background: var(--bg-active); color: var(--text-1); font-weight: 500; }
 .left-column-collapse {
-  position: absolute; right: 8px; bottom: 8px; display: inline-grid; place-items: center; width: 28px; height: 28px;
-  border: 0; border-radius: 6px; background: transparent; color: var(--text-3); cursor: pointer; opacity: 0;
+  position: static; display: inline-grid; place-items: center; width: 28px; height: 28px;
+  border: 0; border-radius: 6px; background: transparent; color: var(--text-3); cursor: pointer; opacity: 0.72;
 }
 .left-column:hover .left-column-collapse, .left-column-collapse:focus-visible { opacity: 1; }
 .left-column-collapse:hover { background: var(--bg-hover); color: var(--text-1); }

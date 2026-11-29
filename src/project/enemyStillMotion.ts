@@ -28,8 +28,8 @@ export const ENEMY_STILL_MOTION_LABELS: Readonly<Record<EnemyStillMotionMode, st
   off: "끄기 (정지 그림 그대로)",
 };
 
-export const ENEMY_STILL_MOTION_DESCRIPTION = "지금은 숲늑대·엄니멧돼지 두 적에만 적용됩니다. 그림 한 장뿐인 적을 엔진이 숨쉬기·돌진·피격 반동·쓰러짐으로 움직입니다. "
-  + "공격·피격·쓰러짐 칸이 있는 도트 시트와 걷기 칩은 그 칸을 그대로 쓰고, 이 연출은 정수 픽셀 이동·기울이기만 더합니다. "
+export const ENEMY_STILL_MOTION_DESCRIPTION = "그림 한 장뿐인 적에 숨쉬기·돌진·피격 반동·쓰러짐을 엔진이 더합니다. "
+  + "공격·피격·쓰러짐 칸이 있는 도트 시트와 걷기 칩은 그 칸을 그대로 쓰고, 정수 픽셀 이동·기울이기만 더합니다. "
   + "플레이어가 「메뉴 움직임 줄이기」나 OS 의 동작 줄이기를 켜면 멈춥니다.";
 
 export function isEnemyStillMotionMode(value: unknown): value is EnemyStillMotionMode {

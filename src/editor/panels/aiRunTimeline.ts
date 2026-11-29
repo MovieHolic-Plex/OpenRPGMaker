@@ -190,20 +190,23 @@ export function createRunTimeline(options: { readonly now?: () => number; readon
       for (const [key, row] of running) if (row.laneId === event.agentId) { row.state = event.ok ? "done" : "failed"; row.durationMs ??= at - row.startedAt; running.delete(key); }
       return;
     }
-    const lane = lanes.get(laneId) ?? (laneId === "root" ? rootLane() : null);
+    // 단독 실행(aiPiAgentCommand.scopePiGhostEvent)은 agent_spawn 없이 agent_event(mapId) 로 감싸서 보낸다.
+    // 팀 모드가 아니면 미등록 laneId 도 단독 루트 레인으로 받아 도구 줄·변경 맵 수 집계를 잃지 않는다.
+    const lane = lanes.get(laneId) ?? (!team || laneId === "root" ? rootLane() : null);
     if (!lane) return;
+    const effectiveLaneId = lane.id;
     if (event.type === "delta") { if (event.kind === "text") lane.text = `${lane.text}${event.text}`.slice(-TEXT_LIMIT); return; }
     if (event.type === "assistant") { if (event.text.trim()) lane.text = event.text.trim().slice(-TEXT_LIMIT); return; }
     if (event.type === "tool_start") {
       if (event.name === "todo") { applyTodo(event.args); return; }
       const mapId = event.args && typeof event.args === "object" && typeof (event.args as { mapId?: unknown }).mapId === "string" ? (event.args as { mapId: string }).mapId : lane.mapId ?? undefined;
-      const row: TimelineRow = { key: `${laneId}:${event.id}`, laneId, kind: "tool", label: toolLabel(event.name), name: event.name, args: summarizeToolArgs(event.args), startedAt: at, state: "running", quiet: isQuietTool(event.name), ...(mapId ? { mapId } : {}) };
+      const row: TimelineRow = { key: `${effectiveLaneId}:${event.id}`, laneId: effectiveLaneId, kind: "tool", label: toolLabel(event.name), name: event.name, args: summarizeToolArgs(event.args), startedAt: at, state: "running", quiet: isQuietTool(event.name), ...(mapId ? { mapId } : {}) };
       running.set(row.key, row);
       rows.push(row);
       return;
     }
     if (event.type === "tool_end") {
-      const row = running.get(`${laneId}:${event.id}`);
+      const row = running.get(`${effectiveLaneId}:${event.id}`);
       if (!row) return;
       running.delete(row.key);
       row.state = event.ok ? "done" : "failed";
@@ -216,7 +219,7 @@ export function createRunTimeline(options: { readonly now?: () => number; readon
       const live = event.maps.filter((m: PiMapDelta) => !m.removed);
       for (const m of live) changedMaps.add(m.mapId);
       // 순서 계약: tool_end 다음에 그 도구의 map_delta 가 온다(piAgentRuntime). 바로 앞에 끝난 도구에 붙인다.
-      if (lastEnded && lastEnded.laneId === laneId && lastEnded.changedCells === undefined) {
+      if (lastEnded && lastEnded.laneId === effectiveLaneId && lastEnded.changedCells === undefined) {
         lastEnded.changedCells = changedCellCount(live);
         lastEnded.mapId ??= live[0]?.mapId;
       }
@@ -224,11 +227,11 @@ export function createRunTimeline(options: { readonly now?: () => number; readon
     }
     if (event.type === "checkpoint") {
       const real = (event.constructionLogs ?? []).find((log) => !log.synthetic && !log.truncated && log.steps.length);
-      if (real && lastEnded && lastEnded.laneId === laneId) lastEnded.realMs = real.elapsedMs;
+      if (real && lastEnded && lastEnded.laneId === effectiveLaneId) lastEnded.realMs = real.elapsedMs;
       return;
     }
     if (event.type === "execution_status" && isStageStatus(event.name) && event.summary.trim()) {
-      rows.push({ key: `${laneId}:s${rows.length}`, laneId, kind: "stage", label: event.summary.trim().slice(0, 140), startedAt: at, state: event.ok === false ? "failed" : "done", quiet: false });
+      rows.push({ key: `${effectiveLaneId}:s${rows.length}`, laneId: effectiveLaneId, kind: "stage", label: event.summary.trim().slice(0, 140), startedAt: at, state: event.ok === false ? "failed" : "done", quiet: false });
       return;
     }
     if (event.type === "done") {

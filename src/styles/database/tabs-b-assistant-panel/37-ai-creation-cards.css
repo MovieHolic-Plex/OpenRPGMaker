@@ -85,6 +85,7 @@
 .ai-work-creation-kind { color: var(--text-3); font-size: var(--font-size-xs, 11px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ai-work-creation-standin {
   align-self: flex-start;
+  max-width: 100%;
   margin: 1px 0;
   padding: 0 var(--space-1);
   border: var(--stroke-1) dashed var(--border-default);
@@ -92,6 +93,19 @@
   color: var(--text-2);
   font-size: var(--font-size-xs, 11px);
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ai-work-creation-standin[data-state="making"] {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border-default));
+  background: var(--accent-muted);
+  color: var(--accent);
+}
+.ai-work-creation-standin[data-state="failed"] {
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--danger) 45%, var(--border-default));
+  background: var(--danger-muted);
+  color: var(--danger);
 }
 .ai-work-creation-standin[hidden] { display: none; }
 .ai-work-creation-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--font-weight-medium); }

@@ -59,7 +59,7 @@ export const SURFACES: Readonly<Record<string, SurfaceDecl>> = {
     lay: [{ group: "sf-at-road", material: "night city asphalt road autotile with concrete curb on open sides, 16 variants" }, { group: "sf-at-regolith-path", material: "compacted moon regolith road autotile with wheel ruts and berm edges, 16 variants" }],
   },
   wasteland_ruins: { road: { tags: ["도로", "보도"] }, lay: [{ group: "wl-asphalt", material: "금 간 아스팔트" }] },
-  wizarding_world: { road: { tags: ["흙길", "골목"] }, doors: { tags: ["문", "door", "출입구", "입구"] }, lay: [{ group: "wz-nat-dirt", material: "숲길 흙" }, { group: "wz-post-snowcobble", material: "눈 덮인 자갈 골목" }] },
+  wizarding_world: { road: { tags: ["흙길", "골목", "포석", "돌길"] }, doors: { tags: ["문", "door", "출입구", "입구"] }, lay: [{ group: "wz-nat-dirt", material: "숲길 흙" }, { group: "wz-post-snowcobble", material: "눈 덮인 자갈 골목" }] },
   joseon_baram: {
     road: { tags: ["road64", "road16", "fld_trail32", "slab_edge16", "slab", "slab_dirt"] },
     stairs: { tags: ["in_stairs_wood_3", "in_stairs_wood_2", "in_stairs_stone_3", "in_stairs_down", "bank_stairs"] },

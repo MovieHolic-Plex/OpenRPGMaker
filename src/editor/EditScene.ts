@@ -36,10 +36,9 @@ import {
   visibleTileRectFromViewport,
   type CanvasRect,
 } from "@/editor/cameraFocusViewport";
+import { screenStableScrollDelta } from "@/editor/cameraStability";
 import { subscribeAgentBlueprint } from "@/editor/agentBlueprint";
 import { AgentBlueprintRenderer } from "@/editor/agentBlueprintRenderer";
-import { subscribeStampOrders } from "@/editor/stampOrderQueue";
-import { StampOrderRenderer } from "@/editor/stampOrderRenderer";
 import { isAgentGhostPreviewHidden, subscribeAgentGhostPreview } from "@/editor/agentGhostPreview";
 import { AI_LIVE_CANVAS_EVENT } from "@/editor/aiLiveCanvas";
 import { AgentFocusRenderer, AgentGhostPreviewRenderer } from "@/editor/agentPreviewRenderers";
@@ -153,7 +152,7 @@ import { BUILD_PALETTE_VISIBILITY_EVENT, isBuildPaletteEnabled, renderBuildPalet
 import { openEventEditorModal, openNewEventEditorModal } from "@/editor/panels/eventEditor/modal";
 import { getEditorMapViewport, setEditorMapViewport } from "@/editor/editorMapViewport";
 import { setClientPointTileResolver, setRegionClientRectResolver } from "@/editor/regionClientRect";
-import { setMapGestureActive, yieldWhileGesture } from "@/editor/mapGestureState";
+import { setMapGestureActive } from "@/editor/mapGestureState";
 import { setCanvasPointerBridge, type CanvasGestureClaim, type CanvasPointerPoint } from "@/editor/canvasPointerBridge";
 import { resolveCanvasGestureOwner } from "@/editor/canvasPointerOwnership";
 import { repositionMapLocationLayer } from "@/editor/mapLocationLayer";
@@ -292,8 +291,6 @@ export class EditScene extends PhaserRuntime.Scene {
   private selectionLayer: Phaser.GameObjects.Container | null = null;
   private overlayLayer: Phaser.GameObjects.Container | null = null;
   private agentBlueprintLayer: Phaser.GameObjects.Container | null = null;
-  /** 바로 깔기 주문 사각형(「#3 연못 · 읽는 중」). 청사진 위, 고스트 아래. */
-  private stampOrderLayer: Phaser.GameObjects.Container | null = null;
   private agentGhostPreviewLayer: Phaser.GameObjects.Container | null = null;
   private agentFocusHighlightLayer: Phaser.GameObjects.Container | null = null;
   private eventClickFeedbackLayer: Phaser.GameObjects.Container | null = null;
@@ -312,8 +309,6 @@ export class EditScene extends PhaserRuntime.Scene {
   private unsubCameraFocus: (() => void) | null = null;
   private unsubInlineApproval: (() => void) | null = null;
   private unsubAgentBlueprint: (() => void) | null = null;
-  private unsubStampOrders: (() => void) | null = null;
-  private stampOrderRenderer: StampOrderRenderer | null = null;
   /** 원본 보기(꾹 누름) 마지막 값 — 토글이 바뀐 순간에만 청사진을 다시 그린다. */
   private lastGhostHidden = false;
   private agentBlueprintRenderer: AgentBlueprintRenderer | null = null;
@@ -611,8 +606,6 @@ export class EditScene extends PhaserRuntime.Scene {
     // 청사진은 계획, 고스트는 실물 초안이다 — 계획이 아래로 깔려야 실물이 그 위에 올라간다.
     this.agentBlueprintLayer = this.add.container(0, 0);
     this.agentBlueprintLayer.setDepth(10.2);
-    this.stampOrderLayer = this.add.container(0, 0);
-    this.stampOrderLayer.setDepth(10.3);
     this.agentGhostPreviewLayer = this.add.container(0, 0);
     this.agentGhostPreviewLayer.setDepth(10.5);
     this.agentFocusHighlightLayer = this.add.container(0, 0);
@@ -622,7 +615,6 @@ export class EditScene extends PhaserRuntime.Scene {
     constructionRevealLayer.setDepth(10.45);
     this.constructionRevealRenderer = new AgentConstructionRevealRenderer(this, constructionRevealLayer, () => this.mapId());
     this.agentBlueprintRenderer = new AgentBlueprintRenderer(this, this.agentBlueprintLayer, () => this.mapId());
-    this.stampOrderRenderer = new StampOrderRenderer(this, this.stampOrderLayer, () => this.mapId());
     this.agentGhostPreviewRenderer = new AgentGhostPreviewRenderer(this, this.agentGhostPreviewLayer, () => this.mapId());
     this.agentFocusRenderer = new AgentFocusRenderer(this, this.agentFocusHighlightLayer, () => this.mapId());
     this.cameraPanController = new CameraPanController(this, {
@@ -685,13 +677,8 @@ export class EditScene extends PhaserRuntime.Scene {
       if (hidden === this.lastGhostHidden) return;
       this.lastGhostHidden = hidden;
       this.renderAgentBlueprint();
-      this.renderStampOrders();
     });
     this.unsubAgentBlueprint = subscribeAgentBlueprint(() => this.renderAgentBlueprint());
-    this.unsubStampOrders = subscribeStampOrders(() => {
-      markEditRenderActive(this.game);
-      this.renderStampOrders();
-    });
     // 미리보기 토글은 씬 밖(캔버스 툴바)에서 뒤집힌다 — 구독이 없으면 켜도 아무 일도 안 한다.
     this.unsubMapBackgroundPreview = subscribeMapBackgroundPreview(() => this.redraw());
 
@@ -826,7 +813,6 @@ export class EditScene extends PhaserRuntime.Scene {
     this.unsubCameraFocus?.();
     this.unsubMapBackgroundPreview?.();
     this.unsubAgentBlueprint?.();
-    this.unsubStampOrders?.();
     this.unsubStore = null;
     this.unsubEditor = null;
     this.unsubAgentGhost = null;
@@ -834,10 +820,8 @@ export class EditScene extends PhaserRuntime.Scene {
     this.unsubCameraFocus = null;
     this.unsubMapBackgroundPreview = null;
     this.unsubAgentBlueprint = null;
-    this.unsubStampOrders = null;
     this.clearAgentGhostPreviewLayer();
     this.clearAgentBlueprintLayer();
-    this.stampOrderRenderer?.clear();
     this.clearAgentFocusHighlight();
     window.removeEventListener(BUILD_PALETTE_VISIBILITY_EVENT, this.handleBuildPaletteVisibilityChange);
     window.removeEventListener("resize", this.invalidateHostGeometry);
@@ -1046,19 +1030,26 @@ export class EditScene extends PhaserRuntime.Scene {
     syncTileCulling(this, view, this.activeTileSize());
   }
 
+  private fittingNavigationCanvas = false;
+
   private observeNavigationGeometry(): void {
     // 캔버스 크기만 즉시 무효화한다. AI 패널의 class/style/높이는 스트리밍 중 토큰마다 바뀌고,
     // 그때 시계를 0으로 돌리면 250ms TTL 이 풀려 매 프레임 getBoundingClientRect 가 편집을 막는다.
     // 조수 카드 가림은 update() 가 TTL 안에 다시 잰다.
+    // 버퍼 크기는 페인트 전에 맞춘다. CSS 가 먼저 100% 로 늘어난 뒤 다음 프레임에야 버퍼가 따라오면
+    // 한 프레임은 늘어나고, 그 다음 프레임에 스크롤이 다시 맞아 맵이 흔들린다.
     this.navigationResizeObserver = new ResizeObserver(() => {
       this.overlayGeometryReadAtMs = 0;
-      // 맞춤이 켜져 있으면 크기 변화 뒤 한 프레임은 돌아야 새 배율을 계산한다.
-      if (this.autoFit) markEditRenderActive(this.game);
+      this.hostGeometryCache = null;
+      markEditRenderActive(this.game);
+      this.syncNavigationGeometry();
     });
     this.navigationResizeObserver.observe(this.game.canvas);
   }
 
   private syncNavigationGeometry(): void {
+    // scale.resize 가 이 함수 안에서 RESIZE 를 다시 부른다. 그때 들어가면 같은 보정이 두 번 더해진다.
+    if (this.fittingNavigationCanvas) return;
     if (!this.cameraScrollbars) return;
     const camera = this.cameras.main;
     const mapId = this.mapId();
@@ -1085,18 +1076,40 @@ export class EditScene extends PhaserRuntime.Scene {
       this.lastNavGeometryKey = navKey;
       return;
     }
-    const offset = (geometry: { canvas: CanvasRect; unoccluded: CanvasRect }) => ({
-      x: geometry.unoccluded.x - geometry.canvas.x + (geometry.unoccluded.width - geometry.canvas.width) / 2,
-      y: geometry.unoccluded.y - geometry.canvas.y + (geometry.unoccluded.height - geometry.canvas.height) / 2,
-    });
-    const now = offset(area);
-    // Resize changes the camera width before this callback. Preserve the previous
-    // unobstructed world center, not the stale midpoint or the assistant's pixels.
+    // 카메라 버퍼가 CSS 상자를 따라잡기 전에는 스크롤을 건드리지 않는다. 반쪽짜리 보정이
+    // 다음 프레임의 보정과 겹치면 맵이 두 번 튄다. 이전 원점을 그때까지 유지한다.
+    const cssWidth = Math.round(area.canvas.width);
+    const cssHeight = Math.round(area.canvas.height);
+    if (
+      cssWidth > 1 && cssHeight > 1 && !this.fittingNavigationCanvas
+      && (Math.abs(camera.width - cssWidth) >= 1 || Math.abs(camera.height - cssHeight) >= 1)
+    ) {
+      this.fittingNavigationCanvas = true;
+      try {
+        this.scale.resize(cssWidth, cssHeight);
+      } finally {
+        this.fittingNavigationCanvas = false;
+      }
+    }
+    const cameraMatchesCss = Math.abs(camera.width - area.canvas.width) < 1 && Math.abs(camera.height - area.canvas.height) < 1;
+    if (!cameraMatchesCss) {
+      markEditRenderActive(this.game);
+      return;
+    }
+    // 같은 월드 점이 같은 화면 픽셀에 남도록 스크롤한다. 줌은 카메라 중심 기준이라 폭 변화도 넣는다.
     if (previous && !this.activeCameraFocus) {
-      const before = offset(previous);
-      const dx = (previous.canvas.width - area.canvas.width) / 2 + (before.x / previous.zoom - now.x / camera.zoom);
-      const dy = (previous.canvas.height - area.canvas.height) / 2 + (before.y / previous.zoom - now.y / camera.zoom);
-      if (dx !== 0 || dy !== 0) camera.setScroll(camera.scrollX + dx, camera.scrollY + dy);
+      const delta = screenStableScrollDelta({
+        previousX: previous.canvas.x,
+        previousY: previous.canvas.y,
+        previousWidth: previous.canvas.width,
+        previousHeight: previous.canvas.height,
+        nextX: area.canvas.x,
+        nextY: area.canvas.y,
+        nextWidth: area.canvas.width,
+        nextHeight: area.canvas.height,
+        zoom: camera.zoom,
+      });
+      if (delta.dx !== 0 || delta.dy !== 0) camera.setScroll(camera.scrollX + delta.dx, camera.scrollY + delta.dy);
     }
     this.navigationGeometry = { canvas: area.canvas, unoccluded: area.unoccluded, zoom: camera.zoom };
     const bounds = editorCameraBounds({
@@ -1123,6 +1136,9 @@ export class EditScene extends PhaserRuntime.Scene {
       this.autoFit = null;
       return false;
     }
+    // 한 번 놓은 뒤에는 패널·창 크기가 바뀌어도 배율과 가운데를 다시 잡지 않는다.
+    // 다시 맞추면 조수를 열 때마다 200% 가 100% 로 떨어지며 맵이 튄다. 화면 위치는 syncNavigationGeometry 가 지킨다.
+    if (fit.placed) return false;
     if (area.canvas.width <= 0 || area.unoccluded.width <= 0 || area.unoccluded.height <= 0) return false;
     // 크기 바뀜(resize) 알림 안에서는 카메라가 아직 옛 크기일 수 있다 — 그때 가운데를 잡으면 카메라가 줄어든 뒤 맵이 한쪽으로 밀린다.
     // 카메라가 새 게임 크기를 따라잡은 다음 프레임에 맞춘다.
@@ -2705,7 +2721,6 @@ export class EditScene extends PhaserRuntime.Scene {
     // 타일 좌표 위에 그대로 남고(레이어는 맵을 따라 비워지지 않는다), 계획이 굳은 뒤 A 로
     // 돌아오면 다음 상태 변화까지 아무것도 안 보인다.
     this.renderAgentBlueprint();
-    this.renderStampOrders();
     this.publishMapViewport();
     if (!mapChanged && this.lastPointerTile && this.shouldRenderPaintHover()) this.renderHoverPreview(this.lastPointerTile.x, this.lastPointerTile.y, this.lastPointerTile.groundY);
     this.syncSelectionOverlay();
@@ -3289,13 +3304,6 @@ export class EditScene extends PhaserRuntime.Scene {
 
   private renderAgentBlueprint(): void {
     this.agentBlueprintRenderer?.render();
-  }
-
-  private readonly stampYield: { off: (() => void) | null; timer: ReturnType<typeof setTimeout> | null } = { off: null, timer: null };
-
-  private renderStampOrders(): void {
-    // 사람이 지도를 드래그·팬하는 동안은 주문 사각형 재그리기를 미룬다(제스처가 끝나면 한 번 — mapGestureState).
-    yieldWhileGesture(() => this.stampOrderRenderer?.render(), this.stampYield);
   }
 
   private clearAgentBlueprintLayer(): void {

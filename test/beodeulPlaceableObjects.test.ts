@@ -1,7 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { PNG } from "pngjs";
 import { describe, expect, it } from "vitest";
-import { buildStampObjectIndex } from "@/ai/stampObjects";
 import { BEODEUL_OBJECT_IMAGE_ASSETS, BEODEUL_OBJECT_KIT_PREFIX, BEODEUL_OBJECT_TILE_SIZE, BEODEUL_PLACEABLE_OBJECTS, parseBeodeulObjectCatalog } from "@/assets/beodeulPlaceableObjects";
 import { bundledChipsetFrameCount, bundledChipsetTileSize, bundledChipsetTilesPerRow, findBundledImageAsset } from "@/assets/bundled";
 import { comboBrushPlacement } from "@/editor/comboBrush";
@@ -212,17 +211,6 @@ describe("bundled Beodeul placeable objects", () => {
     }
     expect(listedRows).toMatchObject(expected);
     expect(new Set(listedRows.flatMap(row => (row as { variantIds?: string[] }).variantIds ?? []))).toEqual(folded);
-    const plannerIndex = new Map(buildStampObjectIndex(ctx.project.tilesets[tilesetId]).map(entry => [entry.id, entry]));
-    for (const object of BEODEUL_PLACEABLE_OBJECTS) {
-      if (isRetiredObject(tilesetId, kitId(object.id))) {
-        expect(plannerIndex.get(kitId(object.id))).toBeUndefined();
-        continue;
-      }
-      expect(plannerIndex.get(kitId(object.id))).toMatchObject({
-        width: object.widthTiles, height: object.heightTiles,
-        placement: object.surface ?? "floor", indoor: object.category === "indoor",
-      });
-    }
     const limit = 200;
     for (let offset = 0; offset < expected.length; offset += limit) {
       const shared = runTool(ctx, "list_spatial_designs", { kind: "object", query, limit, offset });

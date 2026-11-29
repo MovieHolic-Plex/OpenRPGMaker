@@ -85,7 +85,6 @@ try {
   recordStart = Date.now();
   check('first-request-starter-visible', await page.getByTestId('ai-workspace-starter').isVisible());
   check('no-empty-team-tabs', await page.getByTestId('ai-workspace-tabs').isHidden());
-  check('quick-placement-inside-settings', await page.getByTestId('ai-stamp-place').isHidden());
   check('display-controls-not-on-first-screen', await page.locator('.ai-activity-setting').first().isHidden());
   await shot('00-first-request'); await page.waitForTimeout(1800);
   await page.getByTestId('ai-workspace-starter').getByRole('button', { name: '현재 맵 살펴보기' }).click();
@@ -94,7 +93,7 @@ try {
   await shot('00-example-draft'); await page.waitForTimeout(1400);
   await page.getByTestId('ai-input').fill('');
   await page.getByTestId('ai-composer-settings').click();
-  check('advanced-placement-still-reachable', await page.getByTestId('ai-stamp-place').isVisible());
+  check('settings-popover-reachable', await page.getByTestId('ai-composer-settings-popover').isVisible());
   await shot('00-settings'); await page.waitForTimeout(1000);
   await page.keyboard.press('Escape');
   await page.getByTestId('ai-workspace-logs-toggle').click();

@@ -8,12 +8,16 @@
 import type { ToolResult } from "@/editor/tools/types";
 import { store } from "@/project/store";
 
-/** 작업 줄에 세운다 -> 작업 id. 호스트에 보내지 못하면 그 이유로 던진다. */
+/** 작업 줄에 세운다 -> 작업 id. 호스트에 보내지 못하면 실패한 좀비 작업을 정리하고 그 이유로 던진다. */
 export async function startWalkChipJob(input: { readonly appearanceId: string; readonly description: string; readonly name?: string }): Promise<string> {
   const name = input.name || store.getCurrent().database.characterAppearances?.find((record) => record.id === input.appearanceId)?.name || input.description.slice(0, 24);
   const { workshopQueue } = await import("@/editor/workshop/queue/workshopQueue");
-  const job = await workshopQueue().enqueueRemote({ kind: "char-gen", mode: "text", text: input.description, appearanceId: input.appearanceId, title: name, source: "assistant" });
-  if (job.error) throw new Error(job.error);
+  const queue = workshopQueue();
+  const job = await queue.enqueueRemote({ kind: "char-gen", mode: "text", text: input.description, appearanceId: input.appearanceId, title: name, source: "assistant" });
+  if (job.error) {
+    await queue.remove(job.id).catch(() => undefined);
+    throw new Error(job.error);
+  }
   return job.id;
 }
 
@@ -32,10 +36,11 @@ export async function startWalkChipFromAssistant(linked: ToolResult): Promise<To
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error);
     return {
-      ...linked,
-      summary: `${linked.summary} 걷기 칩 생성은 시작하지 못했습니다(${reason}). 외형에는 지금 칩이 그대로 있다 — 사용자에게 알리고 다음 작업을 계속한다.`,
+      ok: false,
+      summary: `걷기 칩 생성을 시작하지 못해(${reason}) 외형 연결을 되돌리고 원래 칩·짝 얼굴을 유지했습니다 — 사용자에게 알리고 다음 작업을 계속한다.`,
+      issues: [{ severity: "error", code: "walk-chip-not-started", message: reason }],
       warnings: [...(linked.warnings ?? []), `walk-chip-not-started: ${reason}`],
-      data: { ...data, status: "failed", error: reason },
+      data: { status: "failed", error: reason },
     };
   }
 }

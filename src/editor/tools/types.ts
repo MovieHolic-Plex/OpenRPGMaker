@@ -68,6 +68,33 @@ export function activeToolLockRegion(project: Project): ToolLockRegion | undefin
   return ACTIVE_TOOL_LOCK_REGION.get(project);
 }
 
+export interface ToolRunFlags {
+  readonly advisory: boolean;
+  readonly commitLint: boolean;
+}
+
+const ACTIVE_TOOL_RUN_FLAGS = new WeakMap<Project, ToolRunFlags>();
+
+export function withToolRunFlags<T>(project: Project, flags: ToolRunFlags, fn: () => T): T {
+  if (flags.advisory && flags.commitLint) return fn();
+  const prev = ACTIVE_TOOL_RUN_FLAGS.get(project);
+  ACTIVE_TOOL_RUN_FLAGS.set(project, flags);
+  try {
+    return fn();
+  } finally {
+    if (prev) ACTIVE_TOOL_RUN_FLAGS.set(project, prev);
+    else ACTIVE_TOOL_RUN_FLAGS.delete(project);
+  }
+}
+
+export function isToolAdvisoryEnabled(project: Project): boolean {
+  return ACTIVE_TOOL_RUN_FLAGS.get(project)?.advisory ?? true;
+}
+
+export function isToolCommitLintEnabled(project: Project): boolean {
+  return ACTIVE_TOOL_RUN_FLAGS.get(project)?.commitLint ?? true;
+}
+
 // 순수 실행 컨텍스트. 브라우저/스토어 접근 금지.
 export interface ToolContext {
   project: Project;

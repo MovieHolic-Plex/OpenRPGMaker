@@ -25,6 +25,7 @@ export function mapRunRegion(request) {
 export function createMapRunLocks() {
   const active = new Set();
   const listeners = new Set();
+  const signalReleases = new WeakMap();
   return {
     // independent: 이 차지의 묶음에서 빼는 맵(따로 맡은 세계 노드, mapBundle.ts MapBundleResult.independentMapIds). 비우면 부분 트리 전부.
     // region: 같은 맵이라도 겹치지 않는 드래그 영역끼리는 동시에 실행할 수 있게 사각형 단위로 잠근다.
@@ -55,6 +56,17 @@ export function createMapRunLocks() {
       } };
     },
     busy() { return active.size > 0; },
+    // 중단된 실행의 자물쇠를 그 신호에 묶인 청구만 푼다. 늦게 끝난 finally 가 새 실행의 청구를 지우지 않는다.
+    bindSignal(signal, release) {
+      if (!signal || typeof release !== "function") return;
+      const previous = signalReleases.get(signal);
+      signalReleases.set(signal, () => { previous?.(); release(); });
+    },
+    releaseSignal(signal) {
+      const release = signal ? signalReleases.get(signal) : undefined;
+      if (signal) signalReleases.delete(signal);
+      release?.();
+    },
     refreshBundles(projectKey, project) {
       for (const claim of active) if (claim.maps !== null && claim.region === null && (claim.projectKey === projectKey || claim.projectKey === null || projectKey === null)) {
         claim.maps = new Set(mapRunBundleIds(project, [...claim.maps], claim.independent));
