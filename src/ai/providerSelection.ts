@@ -40,8 +40,11 @@ export function configForProviderSelection(config: AiConfig, providerId: string,
   const model = (oldProvider: string, oldModel: string): string =>
     tierModelFor(next.providerId, oldModel === tierModelFor(oldProvider, "strong") ? "strong" : "fast")
       ?? (parseOhMyPiProvider(oldProvider) !== next.providerId ? getOhMyPiProvider(next.providerId)?.defaultModel || oldModel : oldModel);
+  // 같은 계정·같은 모델만 기존 강도를 둔다. 모델이 기본(GPT-6.2 Sol)으로 맞춰지면
+  // 오너 결정(2026-11-28)대로 그 기본 강도(high)를 쓴다 — 제공자만 같고 옛 모델
+  // (gpt-6.1-sol · medium)을 들고 있으면 강도가 medium 으로 남는 일을 막는다.
   const thinking = (role: SpecialistRole, old: RoleModel, newModel: string): RoleModel["thinkingLevel"] =>
-    old.provider === next.providerId ? old.thinkingLevel : roleEffortFor(role, newModel);
+    old.provider === next.providerId && old.model === newModel ? old.thinkingLevel : roleEffortFor(role, newModel);
   for (const role of ["vision", "writer", "deep", "build"] as const) {
     const old = modelForRole(config, role);
     if (!force && pinned[role]) continue;
