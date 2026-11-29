@@ -78,8 +78,12 @@ describe("authorWorldMap", () => {
     const kindOf = (tile: number) => project.tilesets[world.tilesetId]?.tileMeta?.[tile]?.tags?.[1];
     const landCount = world.lowerTiles.filter((tile) => kindOf(tile) !== "sea").length;
     const forestCount = world.upperTiles.filter((tile) => kindOf(tile ?? -1) === "forest" || kindOf(tile ?? -1) === "snowforest").length;
-    expect(forestCount / landCount).toBeGreaterThan(0.08);
-    expect(forestCount / landCount).toBeLessThan(0.16);
+    // 숲은 큰 덩이로 땅의 15~20%, 산은 몇 줄기 산맥으로 12~18% 남짓. 산이 미로처럼 지도를 덮지 않는다.
+    expect(forestCount / landCount).toBeGreaterThan(0.12);
+    expect(forestCount / landCount).toBeLessThan(0.23);
+    const mountainCount = world.upperTiles.filter((tile) => kindOf(tile ?? -1) === "mountain" || kindOf(tile ?? -1) === "snowmountain").length;
+    expect(mountainCount / landCount).toBeGreaterThan(0.08);
+    expect(mountainCount / landCount).toBeLessThan(0.22);
     const reachable = (from: { x: number; y: number }, to: { x: number; y: number }) => {
       const pending = [from];
       const seen = new Set([`${from.x},${from.y}`]);
@@ -106,7 +110,7 @@ describe("authorWorldMap", () => {
     expect(dotted).toBeLessThan(landTiles.length * 0.05);
     // 강은 산기슭에서 물까지 이어지고, 눈·모래는 한 칸짜리 점이나 줄로 남지 않는다.
     const riverCells = world.lowerTiles.flatMap((tile, i) => kindOf(tile) === "river" ? [i] : []);
-    expect(riverCells.length).toBeGreaterThanOrEqual(16);
+    expect(riverCells.length).toBeGreaterThanOrEqual(32);
     const groundOf = (i: number) => kindOf(world.lowerTiles[i]!);
     const lone = world.lowerTiles.some((tile, i) => {
       const kind = kindOf(tile);
