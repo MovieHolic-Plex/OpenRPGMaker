@@ -48,22 +48,20 @@ function updateSystem(mutator: (draft: Project) => void, scene: BattlePreviewSce
   currentPreview?.replay(scene);
 }
 
-function saveStagingSetting(patch: Partial<BattleStagingSettings>, scene: BattlePreviewScene, rerender: () => void): void {
+function saveStagingSetting(patch: Partial<BattleStagingSettings>, scene: BattlePreviewScene): void {
   updateSystem((draft) => {
     const next = normalizeBattleStaging({ ...resolveBattleStaging(draft.system.battleStaging), ...patch });
     if (next) draft.system.battleStaging = next;
     else delete draft.system.battleStaging;
   }, scene);
-  rerender();
 }
 
-function saveFanfareSetting(patch: Partial<BattleFanfareSettings>, rerender: () => void): void {
+function saveFanfareSetting(patch: Partial<BattleFanfareSettings>): void {
   updateSystem((draft) => {
     const next = normalizeBattleFanfare({ ...resolveBattleFanfare(draft.system.battleFanfare), ...patch });
     if (next) draft.system.battleFanfare = next;
     else delete draft.system.battleFanfare;
   }, "result");
-  rerender();
 }
 
 function battleMethodCard(project: Project, rerender: () => void): HTMLElement {
@@ -125,7 +123,7 @@ function hitFeelField(project: Project): HTMLElement {
 }
 
 /** 3. 전투 감각 — 보편 핵심 3항목(타격감 · 전투 속도 · 승리 연출). */
-function battleFeelCard(project: Project, rerender: () => void): HTMLElement {
+function battleFeelCard(project: Project): HTMLElement {
   const staging = resolveBattleStaging(project.system.battleStaging);
   const fanfare = resolveBattleFanfare(project.system.battleFanfare);
   return sectionCard({
@@ -137,9 +135,9 @@ function battleFeelCard(project: Project, rerender: () => void): HTMLElement {
         class: "db-battle-feel-grid",
         children: [
           hitFeelField(project),
-          selectField("전투 속도", "db-battle-staging-pace", staging.pace, BATTLE_PACES.map((id) => ({ id, name: BATTLE_PACE_LABELS[id] })), (value) => saveStagingSetting({ pace: value as BattlePace }, "attack", rerender)),
+          selectField("전투 속도", "db-battle-staging-pace", staging.pace, BATTLE_PACES.map((id) => ({ id, name: BATTLE_PACE_LABELS[id] })), (value) => saveStagingSetting({ pace: value as BattlePace }, "attack")),
           selectField("승리 연출", "db-battle-fanfare-style", fanfare.style, BATTLE_FANFARE_STYLES.map((id) => ({ id, name: BATTLE_FANFARE_STYLE_LABELS[id] })), (value) => {
-            if (isBattleFanfareStyle(value)) saveFanfareSetting({ style: value }, rerender);
+            if (isBattleFanfareStyle(value)) saveFanfareSetting({ style: value });
           }),
         ],
       }),
@@ -169,7 +167,7 @@ export function renderBattleScreenTab(host: HTMLElement): void {
         testid: "db-battle-look-card",
         children: battleLookFields(project, updateSystem, rerender),
       }),
-      battleFeelCard(project, rerender),
+      battleFeelCard(project),
     ],
   });
   form.append(

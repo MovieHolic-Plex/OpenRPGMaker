@@ -1643,8 +1643,10 @@
   border-radius: 999px;
 }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-look="classic"] .battle-stat-bar-hp::before {
-  background: linear-gradient(180deg, rgb(112 240 136) 0%, rgb(52 199 89) 100%);
   border-radius: 999px;
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="classic"] .battle-stat-bar-hp:not([data-hp-state="mid"]):not([data-hp-state="low"])::before {
+  background: linear-gradient(180deg, rgb(112 240 136) 0%, rgb(52 199 89) 100%);
 }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-look="classic"] .battle-stat-bar-hp::after {
   color: rgb(217 119 6);
@@ -1734,8 +1736,10 @@
   border-radius: 999px;
 }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-look="glass"] .battle-stat-bar-hp::before {
-  background: rgb(34 197 94);
   border-radius: 999px;
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look="glass"] .battle-stat-bar-hp:not([data-hp-state="mid"]):not([data-hp-state="low"])::before {
+  background: rgb(34 197 94);
 }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-look="glass"] .battle-stat-bar-hp::after {
   color: rgb(100 116 139);

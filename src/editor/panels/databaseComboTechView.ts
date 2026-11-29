@@ -29,6 +29,7 @@ import {
 } from "@/project/battleStaging";
 
 const NONE = "";
+let commonStagingCollapsed = true;
 
 const SCOPES: readonly { readonly id: SkillRecord["scope"]; readonly name: string }[] = [
   { id: "enemy", name: "적 1명" },
@@ -204,7 +205,7 @@ export function renderComboTechTab(host: HTMLElement, rerender: () => void): voi
     hint: "모든 연계기에 함께 적용됩니다",
     testid: "db-combo-common-staging",
     collapsible: true,
-    collapsed: true,
+    collapsed: commonStagingCollapsed,
     children: [
       selectField("연계기 컷인", "db-battle-staging-cutin", staging.comboCutIn, BATTLE_COMBO_CUT_INS.map((id) => ({ id, name: BATTLE_COMBO_CUT_IN_LABELS[id] })), (value) => {
         recordProjectSnapshot("연계기 연출 편집");
@@ -234,6 +235,9 @@ export function renderComboTechTab(host: HTMLElement, rerender: () => void): voi
         rerender();
       }),
     ],
+  });
+  commonStagingCard.querySelector(".db-ws-card-toggle")?.addEventListener("click", () => {
+    commonStagingCollapsed = commonStagingCard.classList.contains("collapsed");
   });
   host.append(el("div", {
     class: "db-combo-tech-view",

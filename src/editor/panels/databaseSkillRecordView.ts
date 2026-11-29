@@ -379,7 +379,10 @@ function hasTunedAccuracy(record: SkillRecord): boolean {
 }
 
 function gen1BattleModel(): boolean {
-  return store.getCurrent().system.battleModel === "gen1";
+  const system = store.getCurrent().system;
+  return system.battleModel === "gen1"
+    || system.battleParty === "monsters"
+    || system.monsterBattleParty === true;
 }
 
 /** 고급 카드를 펼칠지. 값이 들어 있을 때만 편다. */
