@@ -6,6 +6,30 @@
 
 <!-- releases -->
 
+## 0.445.0 — 2026-11-29
+
+### 주요 변경
+
+- **editor** — 영역 드래그 동시 스레드 분기·맵 왼쪽 LLM 숫자 배지·바로 깔기 삭제 및 동시성 버그 수정 (#5433) (`c2a72d7`)
+- **editor** — 맵을 키울 때 출입구 바닥과 천장 테두리가 되풀이되지 않게 한다 (#5452) (`62ac63f`)
+- **editor** — raise pointer targets to 24px (#5447) (`d1b61fe`)
+- **editor** — keep database rail labels on one line and scroll event settings (#5446) (`5ef41ae`)
+- **editor** — speed up project search and image pickers (#5444) (`1993952`)
+
+### 기능
+
+- **editor** — 영역 드래그 동시 스레드 분기·맵 왼쪽 LLM 숫자 배지·바로 깔기 삭제 및 동시성 버그 수정 (#5433) (`c2a72d7`)
+
+### 수정
+
+- **editor** — 맵을 키울 때 출입구 바닥과 천장 테두리가 되풀이되지 않게 한다 (#5452) (`62ac63f`)
+- **editor** — raise pointer targets to 24px (#5447) (`d1b61fe`)
+- **editor** — keep database rail labels on one line and scroll event settings (#5446) (`5ef41ae`)
+
+### 성능
+
+- **editor** — speed up project search and image pickers (#5444) (`1993952`)
+
 ## 0.444.0 — 2026-11-29
 
 ### 주요 변경
