@@ -10,14 +10,14 @@ import "@/styles/shell/window-controls.css";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
-/** 12×12 격자, 1.2 선 — Windows 캡션 기호 계열(가는 선). 안쪽 한 화면에서 같은 굵기로 보이게 한다. */
+/** 12×12 격자, 1.35 선 — Windows 캡션 기호 계열. 1x DPI 에서도 흐리지 않게 읽히도록 맞춘다. */
 function glyph(paths: readonly string[]): SVGSVGElement {
   const svg = document.createElementNS(SVG_NS, "svg");
   svg.setAttribute("class", "swc-glyph");
   svg.setAttribute("viewBox", "0 0 12 12");
   svg.setAttribute("fill", "none");
   svg.setAttribute("stroke", "currentColor");
-  svg.setAttribute("stroke-width", "1.2");
+  svg.setAttribute("stroke-width", "1.35");
   svg.setAttribute("stroke-linecap", "square");
   svg.setAttribute("aria-hidden", "true");
   svg.setAttribute("focusable", "false");

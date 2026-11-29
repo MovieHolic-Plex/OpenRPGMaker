@@ -24,7 +24,9 @@
       #oprn-boot-loader {
         position: fixed;
         inset: 0;
-        z-index: 2147483000;
+        /* 편집기 UI(--z-toast 2700)는 덮되, 데스크톱 창 단추(.studio-window-controls 200000) 아래에 두어
+           로딩 중에도 최소화·최대화·닫기가 보이고 눌리게 한다. */
+        z-index: 9500;
         display: flex;
         flex-direction: column;
         align-items: center;
