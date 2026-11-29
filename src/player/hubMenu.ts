@@ -1,4 +1,4 @@
-// player/hubMenu.ts — ESC 메뉴 「허브 카드형 · 타이틀 별밤」(2026-11-26 오너 결정: 시안 B 변형 8).
+// player/hubMenu.ts — ESC 메뉴 「허브 카드형 · 현재 필드 딤」(2026-11-29 오너 결정: 안 1).
 //
 // 상태와 동작은 옛 메뉴 컨트롤러(playerStatusMenuController)의 것을 그대로 쓴다. 이 파일은 그리는 쪽만 바꾼다:
 //   - 첫 화면(허브): 동료 카드 + 아이템·스킬·장비·상태 칸(칸마다 한 줄 요약) + 돈·장소·시간과 나머지 명령 단추.
@@ -192,9 +192,6 @@ export function renderHubMenu(options: HubMenuOptions): HTMLElement {
 
   const back = document.createElement("div");
   back.className = "hub-back";
-  const titleArt = hubTitleArt(project);
-  if (titleArt) back.style.backgroundImage = `linear-gradient(180deg, rgba(2,4,16,.2), rgba(2,4,16,.55)), ${cssUrl(titleArt)}`;
-  else back.dataset.fallback = "true";
   panel.append(back);
 
   const stage = document.createElement("div");
@@ -316,12 +313,6 @@ function applyHubTheme(panel: HTMLElement, project: Project): void {
   if (theme?.accent && CSS_COLOR.test(theme.accent)) panel.style.setProperty("--hub-accent", theme.accent);
 }
 const CSS_COLOR = /^(#[0-9a-f]{3,8}|rgba?\([\d\s.,%]+\)|hsla?\([\d\s.,%deg]+\))$/i;
-
-function hubTitleArt(project: Project): string | null {
-  const id = project.system.titleScreen?.backgroundResourceId ?? project.system.titleResourceId;
-  return url(project, id);
-}
-
 
 function faceHtml(project: Project, row: PlayerStatusMenuPartyRow, size: number): string {
   const src = url(project, row.faceResourceId);
