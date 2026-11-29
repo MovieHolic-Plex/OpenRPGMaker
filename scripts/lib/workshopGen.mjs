@@ -430,6 +430,13 @@ export function startWorkshopGen(body = {}) {
   const text = String(body.text ?? "").trim().slice(0, person ? 600 : 200) || (photo ? "사진 속 사람" : "");
   if (!text) return { ok: false, error: person ? "인물 설명을 적어 주세요." : "무엇을 만들지 한 줄 적어 주세요." };
   if (photo && !/^data:image\/(?:jpeg|png|webp);base64,/u.test(String(body.photo ?? ""))) return { ok: false, error: "사진(JPG·PNG·WEBP)을 골라 주세요." };
+  // 생성기 킷·CLI 가 없으면 작업 id 를 내주기 전에 즉시 실패를 반환한다 — 비동기 실패로 미루면 조수가 성공으로 착각해 얼굴만 덮어쓴다.
+  try {
+    genKitDir(generator);
+    chooseCli(body.cli);
+  } catch (error) {
+    return { ok: false, error: error instanceof Error ? error.message : String(error) };
+  }
   const id = newId();
   const dir = join(workRoot(), id);
   mkdirSync(dir, { recursive: true });

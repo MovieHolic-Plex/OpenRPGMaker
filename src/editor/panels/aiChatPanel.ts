@@ -306,14 +306,29 @@ function watchCharacterMaking(feed: CreationFeed): () => void {
   let released = false;
   void import("@/editor/workshop/queue/workshopQueue").then((module) => {
     workshopQueueModule = module;
-    if (!released) offQueue = module.workshopQueue().subscribe(refresh);
+    if (released) return;
+    const queue = module.workshopQueue();
+    offQueue = queue.subscribe(refresh);
+    refresh();
+    // IndexedDB 작업 줄을 아직 읽지 않았으면(새로고침 직후 등) 지금 로드해 상태·폴링을 복구한다.
+    void queue.ensure().then(() => { if (!released) refresh(); }).catch(() => undefined);
   }).catch(() => undefined);
   return () => { released = true; offStore(); offQueue?.(); };
 }
-function appearanceChipMaking(appearanceId: string | undefined): boolean {
-  if (!appearanceId || !workshopQueueModule) return false;
-  return workshopQueueModule.workshopQueue().snapshot().jobs.some((view) => view.job.remote?.kind === "char-gen" && view.job.remote.appearanceId === appearanceId
-    && !["installed", "failed", "cancelled"].includes(view.state));
+function appearanceChipState(appearanceId: string | undefined): { readonly state: "making" | "failed"; readonly error?: string } | null {
+  if (!appearanceId || !workshopQueueModule) return null;
+  const matching = workshopQueueModule.workshopQueue().snapshot().jobs
+    .filter((view) => view.job.remote?.kind === "char-gen" && view.job.remote.appearanceId === appearanceId);
+  if (!matching.length) return null;
+  // 다시 시도(retry)된 이전 작업이 진행 중일 수 있으므로 생성 시각보다 활성 상태를 우선 본다.
+  if (matching.some((view) => !["installed", "failed", "cancelled"].includes(view.state))) return { state: "making" };
+  const latest = [...matching].sort((a, b) => b.job.createdAt - a.job.createdAt)[0];
+  if (!latest || latest.state === "installed") return null;
+  if (latest.state === "failed" || latest.state === "cancelled") {
+    const error = latest.state === "cancelled" ? "걷기 칩 작업이 취소되었습니다." : latest.job.error ?? undefined;
+    return { state: "failed", ...(error ? { error } : {}) };
+  }
+  return null;
 }
 
 // ── 테스트/외부 호환 re-export (기존 import 경로 유지) ──────────────
@@ -3212,7 +3227,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       open: (item) => openChangeItem(item, { eventEditor: true }),
       announcePlacement: (project, item) => announceAiPlacement(project, item),
       reducedMotion: prefersReducedMotion,
-      makingAppearance: (appearanceId) => appearanceChipMaking(appearanceId),
+      appearanceChipState: (appearanceId) => appearanceChipState(appearanceId),
     });
     thread.creationFeed = turnCreations;
     thread.creationFeedRelease?.();

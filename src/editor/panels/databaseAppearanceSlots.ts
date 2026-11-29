@@ -85,6 +85,7 @@ function walkChipMaker(record: CharacterAppearanceRecord): HTMLElement {
     subscriptions.get("walkchip")?.();
     subscriptions.set("walkchip", queue.subscribe(refresh));
     refresh();
+    void queue.ensure().then(() => { if (host.isConnected) refresh(); }).catch(() => undefined);
   });
   render();
   return host;
