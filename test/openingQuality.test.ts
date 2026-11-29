@@ -82,7 +82,7 @@ describe("pixel-grid renderer helpers", () => {
   it("fills the canvas instead of a 1× island with 20% borders when the grid is smaller than the stage", () => {
     expect(gridFitScale(480, 270, 384, 216)).toBeCloseTo(1.25);
     expect(gridFitScale(1152, 648, 384, 216)).toBe(3);
-    expect(gridFitScale(1440, 810, 384, 216)).toBe(3);
+    expect(gridFitScale(1440, 810, 384, 216)).toBeCloseTo(3.75); // 정수 3배는 맞춤의 80%뿐(<85%) — 테두리 대신 꽉 채운다
   });
 
   it("samples the palette across the whole shot, not one early frame", () => {

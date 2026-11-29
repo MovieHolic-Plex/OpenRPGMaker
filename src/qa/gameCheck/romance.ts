@@ -202,7 +202,7 @@ export function checkRomance(project: Project, briefText = briefTextOf(project))
   if (openingEmpty || openingIsOnlyTitleCard(opening, project.system?.titleScreen?.title ?? project.meta?.title)) {
     findings.push({
       severity: "warning", code: "romance-opening-title-card",
-      message: `오프닝이 ${openingEmpty ? "비어 있습니다" : stillSlides.length ? `정지 그림 슬라이드(${stillSlides.join("·")})와 글 카드뿐입니다 — 움직이는 그림 장면이 하나도 없습니다` : "제목 카드·단문 카드 한 장뿐입니다"} — 새 게임을 누르면 바로 걷거나 검은 화면에 제목만 뜹니다. 이 게임의 도입을 여러 움직이는 장면(무대·주인공·첫 만남의 계기)으로 써 넣으세요. ${OPENING_STYLE_GUIDE}`,
+      message: `오프닝이 ${openingEmpty ? "비어 있습니다" : stillSlides.length ? `정지 그림 슬라이드(${stillSlides.join("·")})와 글 카드뿐입니다 — 움직이는 그림 장면이 하나도 없습니다` : "제목 카드·단문 카드 한 장뿐입니다"} — 새 게임을 누르면 바로 걷거나 검은 화면에 제목만 뜹니다. plan_opening/set_opening 으로 이 게임의 도입을 여러 움직이는 장면(무대·주인공·첫 만남의 계기)으로 써 넣으세요. ${OPENING_STYLE_GUIDE}`,
     });
   }
 
