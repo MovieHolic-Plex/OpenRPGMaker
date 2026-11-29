@@ -1,7 +1,7 @@
 import { equipmentSlots, equipmentSlotLabel, hasEquipmentSlot } from "@/project/equipmentSlots";
 import { el } from "@/util/dom";
 import { matchesNameOrId, textField } from "@/editor/panels/databaseControls";
-import { createVirtualList } from "@/editor/panels/databaseListVirtualizer";
+import { createVirtualList, keepScrollOnPress } from "@/editor/panels/databaseListVirtualizer";
 import {
   addDatabaseRecord,
   deleteDatabaseRecord,
@@ -213,6 +213,7 @@ export function renderRecordTab(host: HTMLElement, collection: DatabaseCollectio
       },
     });
     listEl = studio.scrollRegion;
+    keepScrollOnPress(listEl);
     listPane = studio.pane;
     // 부착 전 요소에 scrollTop 을 대입하면 브라우저가 무시한다(스크롤 범위가 0이라).
     // 여기서 바로 쓰면 아래 host.append 보다 먼저라 주인공 탭 스크롤 복원이 매번 no-op 였다.

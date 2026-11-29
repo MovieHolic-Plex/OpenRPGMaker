@@ -66,7 +66,6 @@ async function readCompactShellMetric(page: Page, mode: CompactShellMode, viewpo
       canvas: '[data-testid="edit-canvas"]',
       editorRoot: '[data-testid="editor-layout"]',
       leftPanel: ".left-panel",
-      saveBanner: '[data-testid="save-skip-banner"]',
       topbar: ".topbar",
     };
     const longKoreanName = "달빛이 머무는 아주 긴 한국어 프로젝트와 지도 이름".repeat(4);

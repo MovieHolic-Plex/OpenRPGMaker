@@ -307,6 +307,10 @@ export function applyBlueprintOpening(project: Project): string[] {
       x: 0, y: BAR, width: BAND.width, height: BAND.height, anchorX: 0, anchorY: 0, sampling: "nearest", crop: shotCrop(shot) } });
     // 전환은 cut — 도트 무대의 기본 전환(fade·dither·flash)은 장면 첫 순간을 점무늬·번쩍임으로 덮는다.
     run(project, "set_opening_transition", { shotId, transition: { kind: "cut", durationMs: 0 } });
+    // 아주 느린 줌(1 ↔ 1.05, 장면마다 들어가고 나오기를 번갈아) — 사람이 없는 맵 장면이 정지 화면으로 읽혀 오프닝 완성도 검사(움직이는 그림 샷 ≥2)에
+    // 떨어졌다(2026-11-29 VQA 후속). 줌은 1 이상이라 맵 가장자리·검은 테두리가 드러나지 않고, 선 사람도 같은 카메라를 따른다.
+    const drift = i % 2 === 0 ? [1, 1.05] : [1.05, 1];
+    run(project, "animate_opening_camera", { shotId, camera: { keys: { zoom: [{ atMs: 0, value: drift[0] }, { atMs: SHOT_MS, value: drift[1], ease: "ease-in-out" }] } } });
     castOf(project, shot).forEach(({ who, at }, n) => {
       const layer = {
         id: who.hero ? "hero" : `person_${n + 1}`, kind: "image", role: "actor", resourceId: who.resourceId, x: at.x, y: at.y,

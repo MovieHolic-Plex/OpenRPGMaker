@@ -155,8 +155,11 @@ export function bundledJsonKeysForProject(project: {
     const ts = map?.tilesetId ? project.tilesets?.[map.tilesetId] : undefined;
     if (ts?.image?.type === "bundled") addForTexture(ts.image.id);
   }
-  for (const ts of Object.values(project.tilesets ?? {})) {
+  for (const [tilesetId, ts] of Object.entries(project.tilesets ?? {})) {
     if (!ts) continue;
+    // 집 벌·서 있는 기물 표는 텍스처가 아니라 타일셋 id(beodeul_city)로 찾는다(houseSetTableFor·tilesetStands) — 텍스처로만 모으면
+    // 폴른 스타처럼 look 없는 beodeul_city 는 첫 필드 진입 때 동기 XHR 로 읽어 끊겼다(VQA #9).
+    if (tilesetId === "beodeul_city") { lookKeys.add("beodeulStands"); lookKeys.add("beodeulHouseSets"); }
     if (ts.image?.type === "bundled") addForTexture(ts.image.id);
     if (ts.look) {
       lookKeys.add("beodeulLooks");

@@ -73,6 +73,8 @@ class SpriteReport:
     palette_violations: int
     alpha_violations: int
     pure_black_pixels: int
+    oklab_dl_span: float
+    adj_oklab_dl: float
     pixel_sha256: str
     errors: tuple[str, ...]
 
@@ -81,12 +83,26 @@ class SpriteReport:
         return not self.errors
 
 
+def _rgb_to_oklab_l100(r: int, g: int, b: int) -> float:
+    def _lin(v: int) -> float:
+        x = v / 255.0
+        return x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4
+
+    rl, gl, bl = _lin(r), _lin(g), _lin(b)
+    l_ = (0.4122214708 * rl + 0.5363325363 * gl + 0.0514459929 * bl) ** (1.0 / 3.0)
+    m_ = (0.2119034982 * rl + 0.6806995451 * gl + 0.1073969566 * bl) ** (1.0 / 3.0)
+    s_ = (0.0883024619 * rl + 0.2817188376 * gl + 0.6299787005 * bl) ** (1.0 / 3.0)
+    return (0.2104542553 * l_ + 0.7936177850 * m_ - 0.0040720468 * s_) * 100.0
+
+
 def verify_sprite(
     path: str | Path,
     allowed_rgb: set[tuple[int, int, int]] | None = None,
     *,
     tile_size: int = TILE_SIZE,
     forbid_pure_black: bool = False,
+    max_oklab_dl: float | None = None,
+    max_adj_dl: float | None = None,
 ) -> SpriteReport:
     p = Path(path)
     im = Image.open(p).convert("RGBA")
@@ -97,18 +113,50 @@ def verify_sprite(
     pal_viol = 0
     pure_black = 0
     colors: set[tuple[int, int, int]] = set()
+    l_cache: dict[tuple[int, int, int], float] = {}
+    l_grid: list[float | None] = [None] * (w * h)
 
-    for r, g, b, a in data:
+    for idx, (r, g, b, a) in enumerate(data):
         if a not in (0, 255):
             alpha_viol += 1
         elif a == 255:
             opaque += 1
             rgb = (r, g, b)
             colors.add(rgb)
+            lv = l_cache.get(rgb)
+            if lv is None:
+                lv = _rgb_to_oklab_l100(r, g, b)
+                l_cache[rgb] = lv
+            l_grid[idx] = lv
             if rgb == (0, 0, 0):
                 pure_black += 1
             if allowed_rgb is not None and rgb not in allowed_rgb:
                 pal_viol += 1
+
+    if l_cache:
+        dl_span = max(l_cache.values()) - min(l_cache.values())
+    else:
+        dl_span = 0.0
+
+    adj_sum = 0.0
+    adj_cnt = 0
+    for y in range(h):
+        row_off = y * w
+        for x in range(w):
+            lv = l_grid[row_off + x]
+            if lv is None:
+                continue
+            if x + 1 < w:
+                rv = l_grid[row_off + x + 1]
+                if rv is not None:
+                    adj_sum += abs(lv - rv)
+                    adj_cnt += 1
+            if y + 1 < h:
+                bv = l_grid[row_off + w + x]
+                if bv is not None:
+                    adj_sum += abs(lv - bv)
+                    adj_cnt += 1
+    adj_dl = (adj_sum / adj_cnt) if adj_cnt > 0 else 0.0
 
     errors: list[str] = []
     if w <= 0 or h <= 0 or w % tile_size != 0 or h % tile_size != 0:
@@ -121,6 +169,10 @@ def verify_sprite(
         errors.append(f"palette_violations={pal_viol}")
     if forbid_pure_black and pure_black > 0:
         errors.append(f"pure_black_pixels={pure_black}")
+    if max_oklab_dl is not None and dl_span > max_oklab_dl:
+        errors.append(f"oklab_dl_span={dl_span:.2f} exceeds max_oklab_dl={max_oklab_dl:.2f}")
+    if max_adj_dl is not None and adj_dl > max_adj_dl:
+        errors.append(f"adj_oklab_dl={adj_dl:.2f} exceeds max_adj_dl={max_adj_dl:.2f}")
 
     return SpriteReport(
         path=p,
@@ -131,6 +183,8 @@ def verify_sprite(
         palette_violations=pal_viol,
         alpha_violations=alpha_viol,
         pure_black_pixels=pure_black,
+        oklab_dl_span=dl_span,
+        adj_oklab_dl=adj_dl,
         pixel_sha256=pixel_sha256(p),
         errors=tuple(errors),
     )
