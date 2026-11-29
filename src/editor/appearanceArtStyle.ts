@@ -52,7 +52,7 @@ function tilesetSignal(project: Project): number {
     if (PAINTED_TILE.test(id)) score += 2;
     if (PIXEL_TILE.test(id)) score -= 2;
   }
-  return score;
+  return Math.max(-2, Math.min(2, score));
 }
 
 function genreSignal(project: Project): number {
@@ -128,5 +128,5 @@ export function projectUsesExpressionSets(project: Project): boolean {
     if (/expressions|expression-/i.test(id) || findSharedPortrait(id)) shared += 1;
     if (shared >= 3) return true;
   }
-  return false;
+  return inferAppearanceArtStyle(project) === "painted";
 }
