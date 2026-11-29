@@ -1,0 +1,14 @@
+{
+ "entry": "src/styles/shell/object-palette.css",
+ "file": "src/styles/shell/object-palette.css",
+ "contested": {},
+ "winners": {
+  "13ee8ff4a188": "[(unlayered)] column",
+  "161393adba5f": "[(unlayered)] 0",
+  "4f3e56ff6e15": "[(unlayered)] flex",
+  "694624946bec": "[(unlayered)] hidden",
+  "882f7ff6bb50": "[(unlayered)] 2px 2px 12px",
+  "a0bfdd892445": "[(unlayered)] 1 1 auto",
+  "e69cd50a826a": "[(unlayered)] 1 1 auto"
+ }
+}

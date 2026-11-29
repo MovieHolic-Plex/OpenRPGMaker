@@ -182,12 +182,25 @@ export function createLeftPropsPane(): { root: HTMLElement; show(): void; dispos
       count += PAGE_SIZE;
       more.hidden = count >= entries.length;
     }
+    // 접힌 묶음도 무엇이 들었는지 보이게 — 머리에 앞 기물 세 개를 작은 그림으로 단다(글자 목록만으로는 고를 수 없다).
+    const thumbs = el("span", {
+      class: "left-props-group-thumbs", attrs: { "aria-hidden": "true" },
+      children: entries.slice(0, 3).map(({ choice }) => {
+        const stamp = choice.stamp;
+        return renderTileCellsToCanvas({
+          tileset: tileset!, widthTiles: stamp.width, heightTiles: stamp.height, cells: stamp.cells,
+          scale: Math.min(1.5, 26 / (16 * Math.max(stamp.width, stamp.height))),
+          backgroundTile: null, transparentBackground: true,
+        });
+      }),
+    });
     const details = el("details", {
       class: "left-props-group", dataset: { propGroup: group.id },
       children: [el("summary", { children: [
         el("span", { attrs: { translate: "no" }, text: group.labelKo }),
         " ",
         el("span", { class: "left-props-result-count", text: `(${entries.length})` }),
+        thumbs,
       ] }), body],
       on: { toggle: () => {
         if (!results?.contains(details)) return;
@@ -199,6 +212,9 @@ export function createLeftPropsPane(): { root: HTMLElement; show(): void; dispos
     });
     body.append(grid, more);
     details.open = searching || openGroups.has(group.id);
+    // 닫히면 머리 그림을 보이고, 열면 아래 카드가 같은 그림이라 감춘다.
+    thumbs.hidden = details.open;
+    details.addEventListener("toggle", () => { thumbs.hidden = details.open; });
     if (details.open) appendPage();
     return details;
   }
