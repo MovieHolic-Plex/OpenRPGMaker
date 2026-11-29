@@ -63,6 +63,12 @@ function branchSlots(command: Command): readonly BranchSlot[] {
       if (command.else) slots.push({ key: "forkElse", label: "조건이 맞지 않을 때", commands: command.else });
       return slots;
     }
+    case "chance":
+      return command.branches.map((branch, index) => ({
+        key: `chanceBranch:${index}`,
+        label: branch.label?.trim() || `결과 ${index + 1}`,
+        commands: branch.then,
+      }));
     case "loop":
       return [{ key: "loopBody", label: "반복", commands: command.body }];
     case "shop": {
@@ -130,6 +136,14 @@ function withBranchSlots(command: Command, byKey: ReadonlyMap<string, Command[]>
         ...command,
         then: byKey.get("forkThen") ?? command.then,
         ...(byKey.has("forkElse") ? { else: byKey.get("forkElse") } : {}),
+      };
+    case "chance":
+      return {
+        ...command,
+        branches: command.branches.map((branch, index) => ({
+          ...branch,
+          then: byKey.get(`chanceBranch:${index}`) ?? branch.then,
+        })),
       };
     case "loop":
       return { ...command, body: byKey.get("loopBody") ?? command.body };

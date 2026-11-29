@@ -1,4 +1,5 @@
 import type { Command, M2CommandFields, Project } from "@/project/types";
+import { chanceFromWeightedBranchFields } from "@/project/eventCommands/chanceCommand";
 import { troopAfterBattleLists } from "@/project/troopAfterBattle";
 import { normalizeWeatherParams, parseWeather, weatherToRuntimeString } from "@/player/weather/weatherModel";
 
@@ -31,6 +32,8 @@ export function rewriteLegacyAdvancedDialogueInProject(project: Project): boolea
       } else if (cmd.kind === "fork") {
         walk(cmd.then);
         walk(cmd.else);
+      } else if (cmd.kind === "chance") {
+        for (const branch of cmd.branches) walk(branch.then);
       } else if (cmd.kind === "loop") {
         walk(cmd.body);
       } else if (cmd.kind === "shop") {
@@ -165,6 +168,8 @@ function mergedNativeCommand(commandId: string, fields: M2CommandFields): Comman
         wait: fieldFlag(fields, "wait", true),
         skippable: fieldFlag(fields, "skippable", true),
       };
+    case "m2-211-weighted-branch":
+      return chanceFromWeightedBranchFields(fields);
     default:
       return undefined;
   }

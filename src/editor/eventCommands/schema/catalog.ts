@@ -9,6 +9,7 @@
 import { EMOTE_KINDS, EMOTE_LABELS, EMOTE_MAX_DURATION_MS, EMOTE_MIN_DURATION_MS, isEmoteKind } from "@/project/emotes";
 import { defineCommand, type BranchSpec } from "./defineCommand";
 import { f } from "./fieldTypes";
+import { formatChanceSummary } from "@/project/eventCommands/chanceCommand";
 
 export const num = (v: unknown, fallback = 0): number => (typeof v === "number" && Number.isFinite(v) ? v : fallback);
 export const str = (v: unknown): string => (typeof v === "string" ? v : "");
@@ -137,6 +138,32 @@ defineCommand({
     return specs;
   },
   summary: () => "조건 분기",
+});
+
+defineCommand({
+  kind: "chance",
+  family: "controlFlow",
+  label: "확률",
+  fields: {
+    resultVariableId: f.variable("뽑힌 결과의 저장값", { optional: true }),
+  },
+  branches: (c) => {
+    const rows = Array.isArray(c.branches) ? c.branches : [];
+    return rows.map((row, index): BranchSpec => {
+      const rec = row && typeof row === "object" ? row as { label?: unknown } : {};
+      const name = typeof rec.label === "string" && rec.label.trim() ? rec.label.trim() : `결과 ${index + 1}`;
+      return { key: `branches.${index}.then`, label: `「${name}」이 뽑혔을 때`, tone: "neutral" };
+    });
+  },
+  summary: (c, l) => {
+    const rows = Array.isArray(c.branches) ? c.branches as { label?: string; weight: number; then?: unknown[] }[] : [];
+    const id = str(c.resultVariableId);
+    return formatChanceSummary(
+      rows.map((row) => ({ label: row.label, weight: row.weight, then: [] })),
+      id || undefined,
+      id ? l.variableName(id) : undefined,
+    );
+  },
 });
 
 defineCommand({

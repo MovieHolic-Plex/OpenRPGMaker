@@ -155,6 +155,18 @@ function writeCommand(w: Writer, command: Command, depth: number, inLoop: boolea
       if (filled.length) w.line(depth, "}");
       return;
     }
+    case "chance": {
+      const branches = Array.isArray(c.branches) ? c.branches as { label?: string; weight: number; then: Command[] }[] : [];
+      if (branches.length === 0) return w.cmd(depth, command);
+      w.translated += 1;
+      branches.forEach((branch, index) => {
+        const name = JSON.stringify(branch.label?.trim() || `결과 ${index + 1}`);
+        w.line(depth, `${index === 0 ? "chance" : "or"} (${branch.weight}, ${name}) {`);
+        writeList(w, branch.then ?? [], depth + 1, inLoop);
+        w.line(depth, "}");
+      });
+      return;
+    }
     case "fork": {
       const test = conditionExpression(c.condition as Condition);
       if (test === undefined || !onlyKeys(command, ["condition", "then", "else"])) return w.cmd(depth, command);

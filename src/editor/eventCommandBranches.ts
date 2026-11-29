@@ -34,7 +34,7 @@ import {
 } from "./eventCommandPaths";
 
 export type EventBranchKind =
-  | "choiceOption" | "choiceCancel" | "presentOption" | "presentOtherwise" | "presentCancel" | "forkThen" | "forkElse" | "loopBody"
+  | "choiceOption" | "choiceCancel" | "presentOption" | "presentOtherwise" | "presentCancel" | "forkThen" | "forkElse" | "chanceBranch" | "loopBody"
   | "shopTransaction" | "shopFailure" | "innStayed" | "innCancelled" | "innNotEnough"
   | "promotionSuccess" | "promotionFailure" | "evolutionSuccess" | "evolutionFailure"
   | "battleVictory" | "battleDefeat" | "battleEscape";
@@ -133,6 +133,14 @@ export function eventCommandBranches(command: Command): readonly EventCommandBra
       }
       return branches;
     }
+    case "chance":
+      return command.branches.map((branch, index): EventCommandBranch => ({
+        kind: "chanceBranch",
+        label: `「${branch.label?.trim() || `결과 ${index + 1}`}」이 뽑혔을 때`,
+        commands: branch.then,
+        branchIndex: index,
+        tone: "fork",
+      }));
     case "loop":
       return [{
         kind: "loopBody",

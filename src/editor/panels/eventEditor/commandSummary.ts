@@ -11,6 +11,7 @@ import {
   timerIdLabel,
 } from "./options";
 import { formatWeightedBranchSummary } from "./weightedBranchTable";
+import { formatChanceSummary } from "@/project/eventCommands/chanceCommand";
 import { findBgmTrack } from "@/assets/bgmCatalog";
 import { SE_CATALOG } from "@/assets/seCatalog";
 import { parseFieldFxId, type ContainerStyle } from "@/project/containerFx";
@@ -152,6 +153,7 @@ const commandSummaryPartHandlers: CommandSummaryPartHandlers = {
     ...(cmd.consume ? [plainPart(" · "), valuePart("소모")] : [])
   ),
   fork: (cmd) => commandLine("조건 분기", valuePart(conditionSummary(cmd.condition))),
+  chance: (cmd) => commandLine("확률", valuePart(formatChanceSummary(cmd.branches, cmd.resultVariableId))),
   wait: (cmd) => {
     if (cmd.variableId?.trim()) {
       return commandLine("대기", plainPart("변수 "), recordPart("variable", cmd.variableId));
@@ -1356,6 +1358,11 @@ export function forkConditionSentence(condition: Extract<Command, { kind: "fork"
 /** The event list's fork row: 「만약 <조건 문장>」. */
 export function forkSentenceParts(cmd: Extract<Command, { kind: "fork" }>): readonly CommandSummaryToken[] {
   return [plainPart("만약 "), valuePart(forkConditionSentence(cmd.condition))];
+}
+
+/** The event list's chance row: 「확률로 <결과 · 퍼센트>」. */
+export function chanceSentenceParts(cmd: Extract<Command, { kind: "chance" }>): readonly CommandSummaryToken[] {
+  return [plainPart("확률로 "), valuePart(formatChanceSummary(cmd.branches, cmd.resultVariableId))];
 }
 
 function conditionSummary(condition: Extract<Command, { kind: "fork" }>['condition']): string {

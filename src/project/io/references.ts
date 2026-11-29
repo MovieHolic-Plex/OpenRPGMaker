@@ -1657,6 +1657,13 @@ function pruneDanglingCommandRefs(
       pruned.push({ ...command, then: recurse(command.then), else: command.else ? recurse(command.else) : undefined });
       continue;
     }
+    if (command.kind === "chance") {
+      pruned.push({
+        ...command,
+        branches: command.branches.map((branch) => ({ ...branch, then: recurse(branch.then) })),
+      });
+      continue;
+    }
     if (command.kind === "loop") {
       pruned.push({ ...command, body: recurse(command.body) });
       continue;

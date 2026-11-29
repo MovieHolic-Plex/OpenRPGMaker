@@ -117,6 +117,8 @@ function resolveCommandBranch(
       return resolvePresentItemBranch(command, branchIndex, missingBranchMode(options));
     case "fork":
       return resolveForkBranch(command, branchIndex, missingBranchMode(options));
+    case "chance":
+      return command.branches[branchIndex]?.then ?? null;
     case "loop":
       return branchIndex === LOOP_BODY_BRANCH_INDEX ? command.body : null;
     case "shop":

@@ -48,6 +48,7 @@ import { isRecognizedTintValue, isVisibleTint, parseTintColor, rgbaToCss } from 
 import { formatVariableFormula } from "./commandBodyVariable";
 import { previewAudio } from "./previewAudio";
 import { previewForkFlow } from "./previewForkFlow";
+import { previewChanceFlow } from "./previewChanceFlow";
 import { previewMoveRoute } from "./previewMoveRoute";
 import { previewPicture } from "./previewPicture";
 import {
@@ -141,6 +142,7 @@ const visualPreviewHandlers: VisualPreviewHandlers = {
   moveEvent: previewMoveRoute,
   setEventGraphicPattern: patternStage,
   fork: (cmd, ctx) => previewForkFlow(cmd, ctx),
+  chance: (cmd, ctx) => previewChanceFlow(cmd, ctx),
   showPicture: previewPicture,
   playAudio: previewAudio,
   stopAudio: previewAudio,

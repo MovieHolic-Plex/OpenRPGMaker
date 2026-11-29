@@ -66,6 +66,11 @@ export function childLists(command: RawCommand): { key: string; segment: PathSeg
       push("then", { kind: "fork", command, branch: "then" }, command.then);
       push("else", { kind: "fork", command, branch: "else" }, command.else);
       return out;
+    case "chance":
+      for (const [index, branch] of command.branches.entries()) {
+        push(`branches[${index}].then`, { kind: "branch", command, key: `branches[${index}].then` }, branch.then);
+      }
+      return out;
     case "loop":
       push("body", { kind: "branch", command, key: "body" }, command.body);
       return out;

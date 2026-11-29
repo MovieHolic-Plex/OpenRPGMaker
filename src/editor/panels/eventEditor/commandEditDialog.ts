@@ -9,6 +9,7 @@ import { clearChildren, el } from "@/util/dom";
 import { renderCommandBody } from "./commandBody";
 import { SCRIPT_UNWRAP_EVENT } from "./commandBodyScript";
 import { validateWeightedBranchForm } from "./commandBodyWeightedBranch";
+import { validateChanceForm } from "./commandBodyChance";
 import { validateBattleProcessingForm } from "./commandBodyDatabase";
 import { renderCommandPreview } from "./commandPreview";
 import { createPreviewSimState, type ActiveFace, type PreviewSimState } from "./previewSimulation";
@@ -182,7 +183,7 @@ export function openEventCommandEditDialog(request: EventCommandEditDialogReques
         dataset: { testid: "event-command-edit-ok" },
         on: {
           click: () => {
-            if (ok.disabled || !validateWeightedBranchForm(formHost) || !validateBattleProcessingForm(formHost, stagedCommand)) return;
+            if (ok.disabled || !validateWeightedBranchForm(formHost) || !validateChanceForm(formHost) || !validateBattleProcessingForm(formHost, stagedCommand)) return;
             requiredShown = true;
             if (syncRequired().length > 0) return;
             request.onApply(structuredClone(stagedCommand));
