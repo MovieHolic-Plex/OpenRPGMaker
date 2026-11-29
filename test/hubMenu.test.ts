@@ -73,6 +73,22 @@ describe("ESC 허브 메뉴", () => {
     expect(panel.textContent).not.toContain("특수");
   });
 
+  it("타이틀 배경 리소스가 있어도 ESC 허브 .hub-back 에 타이틀 일러스트를 깔지 않는다", () => {
+    const project = combatProject();
+    expect(project.system.titleResourceId).toBeTruthy();
+    expect(project.system.titleScreen?.backgroundResourceId).toBeTruthy();
+    const session = startSession(project, 1);
+    const panel = renderHubMenu({
+      project, session, slots: [], mode: "main", selectedCommand: "items", actions: noop,
+      board: { w: 480, h: 270, zoom: 1, tall: false }, hubSel: 0, hubCand: -1,
+      hubActions: { focus: () => undefined, openPage: () => undefined, back: () => undefined },
+    });
+    const back = panel.querySelector<HTMLElement>(".hub-back");
+    expect(back).not.toBeNull();
+    expect(back?.style.backgroundImage).toBe("");
+    expect(back?.dataset.fallback).toBeUndefined();
+  });
+
   it("hubBoardFor 가 adaptive 무대 크기를 읽고 극단 비율에서도 잘리지 않게 맞춘다", () => {
     const project = combatProject();
     project.system.playResolution = { width: 480, height: 270 };
