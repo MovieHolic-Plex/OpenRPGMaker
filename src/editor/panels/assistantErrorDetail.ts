@@ -10,7 +10,52 @@ export type AssistantErrorDetailInput = {
   /** Stack dump from `formatThrownDiagnostic`, when the throw site still had the Error. */
   readonly thrown?: string;
   readonly request?: string;
+  /** Primary action. The turn runner wires the existing retry; presentation only. */
+  readonly onRetry?: () => void;
+  /** Secondary. Lives in the ⋯ menu so the card stays one row at 360px. */
+  readonly onOpenSettings?: () => void;
 };
+
+/**
+ * One short Korean sentence for the card. The raw provider text, including
+ * `mode:'append'` instructions, stays in the detail report.
+ * This does not rewrite the error the session stored.
+ */
+export function assistantErrorLead(message: string): string {
+  const raw = message.replace(/^오류:\s*/u, "").trim();
+  const beforeDash = (raw.split(/\s+—\s+/u)[0] ?? raw).trim();
+  const noMode = beforeDash.replace(/[^.。]*mode:\s*['"][^'"]+['"][^.。]*/gu, "").replace(/\s+/g, " ").trim();
+  const source = noMode || beforeDash;
+  const sentence = source.split(/(?<=요\.)\s+|(?<=다\.)\s+/u)[0]?.trim() ?? source;
+  const lead = sentence.replace(/\s+/g, " ").trim();
+  if (!lead) return "다시 시도해 주세요.";
+  return lead.length > 72 ? `${lead.slice(0, 72)}…` : lead;
+}
+
+function textsEcho(shown: string, message: string): boolean {
+  const a = shown.replace(/\s+/g, " ").trim();
+  const b = message.replace(/^오류:\s*/u, "").replace(/\s+/g, " ").trim();
+  if (a.length < 24 || b.length < 24) return false;
+  const head = b.slice(0, 40);
+  const tail = b.slice(-40);
+  return a.includes(head) || b.includes(a.slice(0, 40)) || (tail.length >= 24 && a.includes(tail));
+}
+
+/** The assistant bubble often repeats the same paragraph the error card then prints. */
+function suppressErrorEcho(bubble: HTMLElement, message: string): void {
+  const row = bubble.closest(".ai-command-row");
+  const log = row?.parentElement;
+  if (!row || !log) return;
+  for (const prev of log.children) {
+    if (prev === row) break;
+    const candidate = prev as HTMLElement;
+    if (typeof candidate.classList?.contains !== "function" || !candidate.classList.contains("ai-command-row")) continue;
+    if (candidate.dataset.role !== "assistant" && candidate.dataset.role !== "system") continue;
+    if (candidate.querySelector(".ai-assistant-error-card")) continue;
+    const shown = candidate.textContent ?? "";
+    if (textsEcho(shown, message)) candidate.classList.add("ai-error-echo", "ai-assistant-error-echo");
+  }
+}
 
 function section(title: string, body: string): string {
   const text = body.trim();
@@ -63,9 +108,11 @@ async function copyText(text: string): Promise<boolean> {
   }
 }
 
-/** "자세히 보기" opens a selectable <pre>; "복사" puts that same text on the clipboard. */
+/** One short card. Raw text, copy, and settings sit in the ⋯ menu. */
 export function mountAssistantErrorDetail(bubble: HTMLElement, input: AssistantErrorDetailInput): void {
-  const report = composeAssistantErrorReport(input);
+  const recap = bubble.closest(".ai-chat-log")?.querySelector(".ai-run-recap")?.textContent?.replace(/\s+/g, " ").trim() ?? "";
+  let report = composeAssistantErrorReport(input);
+  if (recap) report += `\n\n## 실행 정보\n${recap}`;
   const pre = el("pre", {
     class: "ai-error-detail",
     text: report,
@@ -74,15 +121,15 @@ export function mountAssistantErrorDetail(bubble: HTMLElement, input: AssistantE
   });
   const toggle = el("button", {
     class: "ai-assistant-action ai-error-detail-toggle",
-    text: "자세히 보기",
-    attrs: { type: "button", "aria-expanded": "false", title: "오류 스택과 최근 로그를 엽니다. 본문은 선택할 수 있습니다." },
+    text: "자세히",
+    attrs: { type: "button", "aria-expanded": "false", title: "원문과 로그" },
     dataset: { testid: "ai-error-detail-toggle" },
     on: {
       click: () => {
         const open = pre.hidden;
         pre.hidden = !open;
         toggle.setAttribute("aria-expanded", open ? "true" : "false");
-        toggle.textContent = open ? "자세히 접기" : "자세히 보기";
+        toggle.textContent = open ? "접기" : "자세히";
       },
     },
   });
@@ -99,7 +146,50 @@ export function mountAssistantErrorDetail(bubble: HTMLElement, input: AssistantE
       },
     },
   });
-  bubble.append(el("div", { class: "ai-retry-row ai-error-detail-row", children: [toggle, copy] }), pre);
+  const menuItems: HTMLElement[] = [toggle, copy];
+  if (input.onOpenSettings) {
+    menuItems.push(el("button", {
+      class: "ai-assistant-action ai-error-open-settings",
+      text: "설정",
+      attrs: { type: "button", title: "어시스턴트 설정" },
+      dataset: { testid: "ai-error-open-settings" },
+      on: { click: () => input.onOpenSettings?.() },
+    }));
+  }
+  const actions: HTMLElement[] = [];
+  if (input.onRetry) {
+    actions.push(el("button", {
+      class: "ai-assistant-action is-primary ai-retry-turn",
+      text: "다시",
+      attrs: { type: "button", title: "같은 문맥에서 다시 시도" },
+      dataset: { testid: "ai-retry-turn" },
+      on: { click: () => input.onRetry?.() },
+    }));
+  }
+  actions.push(el("details", {
+    class: "ai-assistant-error-more",
+    dataset: { testid: "ai-error-more" },
+    children: [
+      el("summary", {
+        class: "ai-assistant-action ai-assistant-error-toggle",
+        text: "⋯",
+        attrs: { "aria-label": "더보기" },
+      }),
+      el("div", { class: "ai-assistant-error-more-menu", attrs: { role: "menu" }, children: menuItems }),
+    ],
+  }));
+  const card = el("div", {
+    class: "ai-assistant-error-card",
+    dataset: { testid: "ai-error-card" },
+    children: [
+      el("p", { class: "ai-assistant-error-card-text", text: assistantErrorLead(input.message) }),
+      el("div", { class: "ai-assistant-error-card-actions", children: actions }),
+      pre,
+    ],
+  });
+  bubble.replaceChildren(card);
+  bubble.closest(".ai-command-row")?.classList.add("ai-error-card-row");
+  suppressErrorEcho(bubble, input.message);
 }
 
 export type AiFailureKind = "quota" | "auth" | "network" | "other";

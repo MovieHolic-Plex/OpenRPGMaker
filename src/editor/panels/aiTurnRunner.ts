@@ -879,23 +879,13 @@ export function createAiTurnRunner(deps: AiTurnRunnerDeps): AiTurnRunner {
       // throw 로 끝난 턴은 적용 경로에 닿지 못했다 — 초안과 함께 진행 표시도 되돌린다.
       settleBlueprintForTurnEnd(null);
       deps.surface.setStatus("오류");
-      const errorBubble = deps.surface.appendBubble("system", `오류: ${turnCatchError}`);
+      const errorBubble = deps.surface.appendBubble("system", "");
       mountAssistantErrorDetail(errorBubble, {
         message: turnCatchError,
         request: requestText,
         thrown: formatThrownDiagnostic(cause, { request: requestText, stoppedReason: "error" }),
+        onOpenSettings: () => deps.openAiSettings("first"),
       });
-      // Any transport throw mounts settings opener — covers connection refused / 401 / network throw
-      {
-        const settingsBtn = el("button", {
-          class: "ai-assistant-action ai-error-open-settings",
-          text: "설정 열기",
-          attrs: { type: "button", title: "어시스턴트 설정을 엽니다" },
-          dataset: { testid: "ai-error-open-settings" },
-          on: { click: () => deps.openAiSettings("first") },
-        });
-        errorBubble.append(el("div", { class: "ai-retry-row", children: [settingsBtn] }));
-      }
     } finally {
       if (ownsTurn(true) && !abortController.signal.aborted) {
         try { await operation.wait(session.settleCheckpoint()); }
@@ -924,34 +914,17 @@ export function createAiTurnRunner(deps: AiTurnRunnerDeps): AiTurnRunner {
   // 만든 원인(네트워크/429/5xx/인증 등)이 그대로 담긴다. 자동 재시도 1회(지수 백오프)는
   // llmClient.chatCompletion이 이미 수행했고, 여기의 버튼은 그 이후의 수동 재개다.
   const appendErrorWithRetry: AiTurnRunner["appendErrorWithRetry"] = (message, session, requestText, runOpts, detail): void => {
-    const bubble = deps.surface.appendBubble("system", `오류: ${message}`);
-    mountAssistantErrorDetail(bubble, { message, request: requestText, ...(detail ? { thrown: detail } : {}) });
-    const actions: HTMLElement[] = [];
-    // Any transport failure mounts settings opener — do not threshold on message content.
-    {
-      const chatGptMode = loadAiConfig().authMode === "chatgpt";
-      const settingsAction = el("button", {
-        class: "ai-assistant-action ai-error-open-settings",
-        text: "설정 열기",
-        attrs: { type: "button", title: chatGptMode ? "ChatGPT 연결 설정을 엽니다" : "어시스턴트 설정을 열고 API 키 입력으로 이동합니다" },
-        dataset: { testid: "ai-error-open-settings" },
-        on: { click: () => deps.openAiSettings(chatGptMode ? "first" : "apiKey") },
-      });
-      actions.push(settingsAction);
-    }
-    if (!session.canRetryLastTurn()) {
-      if (actions.length > 0) bubble.append(el("div", { class: "ai-retry-row", children: actions }));
-      followConversationLog(deps.surface.log);
-      return;
-    }
-    const retry = el("button", {
-      class: "ai-assistant-action ai-retry-turn",
-      text: "재시도 — 같은 문맥에서 1회 재시도",
-      attrs: { type: "button", title: "끊긴 턴을 같은 문맥에서 다시 시도합니다 (429/5xx는 자동 재시도 1회 후 수동 재시도로 이어짐)" },
-      dataset: { testid: "ai-retry-turn" },
-      on: {
-        click: () => {
-          retry.disabled = true;
+    const bubble = deps.surface.appendBubble("system", "");
+    const chatGptMode = loadAiConfig().authMode === "chatgpt";
+    mountAssistantErrorDetail(bubble, {
+      message,
+      request: requestText,
+      ...(detail ? { thrown: detail } : {}),
+      onOpenSettings: () => deps.openAiSettings(chatGptMode ? "first" : "apiKey"),
+      ...(session.canRetryLastTurn() ? {
+        onRetry: () => {
+          const retry = bubble.querySelector<HTMLButtonElement>("[data-testid='ai-retry-turn']");
+          if (retry) retry.disabled = true;
           // 무엇을 재시도했는지(원 오류)와 어느 지시였는지를 함께 남긴다 — 같은 오류의 반복
           // 재시도는 이 행들이 없으면 서로 구분되지 않는다.
           recordAiUiEvent({
@@ -962,10 +935,8 @@ export function createAiTurnRunner(deps: AiTurnRunnerDeps): AiTurnRunner {
           });
           void executeTurn(session, requestText, (onEvent, signal) => session.retryLastTurn(onEvent, signal), runOpts);
         },
-      },
-    }) as HTMLButtonElement;
-    actions.unshift(retry);
-    bubble.append(el("div", { class: "ai-retry-row", children: actions }));
+      } : {}),
+    });
     // 오류·복구 버튼이 로그 하단 잘림으로 반쯤 가려지던 결함(적대 평가 P1) — 끝까지 스크롤.
     followConversationLog(deps.surface.log);
   };
