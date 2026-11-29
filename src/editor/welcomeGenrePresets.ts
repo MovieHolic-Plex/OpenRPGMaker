@@ -4,7 +4,7 @@ import { EMERALD_MONSTER_AUTHORING_GUIDE } from '@/project/emeraldMonsterStyle';
 // editor/welcomeGenrePresets.ts
 // Welcome genre chips → fixed AI prompt templates (map + monster/item DB seed checklist).
 
-import { GOAL_GENRE_PRESET_BRIEF_PREFIX } from "@/ai/genrePresetBrief";
+import { GENRE_PRESET_BRIEF_PREFIX, GOAL_GENRE_PRESET_BRIEF_PREFIX } from "@/ai/genrePresetBrief";
 import {
   detectNarrativeHorrorGenre,
   templateToolInstruction,
@@ -171,6 +171,19 @@ export function textAsksForMystery(text: string): boolean {
   return MYSTERY_BRIEF_RE.test(text);
 }
 
+/** 기획 문장이 실제로 회상·기억·투더문식 컷신을 요청하는지. story-cutscene 이 범용 스토리 엔진으로 쓰일 때 회상/메멘토 지시를 억지로 붙이지 않게 가른다. */
+const MEMORY_FLASHBACK_RE = /회상|기억|투더문|to\s+the\s+moon|메멘토|플래시백|flashback/iu;
+
+export function textAsksForMemoryFlashback(text: string): boolean {
+  return MEMORY_FLASHBACK_RE.test(text);
+}
+
+/** 확정 기획의 시작 표지 라벨 — story-cutscene 이라도 사용자가 회상을 말하지 않았으면 「회상 스토리」 대신 중립 「스토리 어드벤처」를 쓴다. */
+function briefPresetLabel(preset: WelcomeGenrePreset, brief: GameDesignBrief): string {
+  if (preset.id === "story-cutscene" && !textAsksForMemoryFlashback(brief.summary)) return "스토리 어드벤처";
+  return preset.label;
+}
+
 /**
  * 추리 저작 요령. 도구 이름을 적어 두면 그 스키마가 첫 턴부터 노출된다(mentionedToolSchemas).
  * 2026-09-24 도그푸딩 7회차: 회상 프리셋이 script_cutscene 만 찍어 계획은 증거 스위치였고,
@@ -252,19 +265,27 @@ export const HORROR_CHASE_AUTHORING_GUIDE = [
 export function buildWelcomeGenrePresetPrompt(preset: WelcomeGenrePreset, brief?: GameDesignBrief): string {
   if (brief) {
     if (brief.presetId !== preset.id) throw new Error("게임 기획과 프리셋이 다릅니다.");
+    const label = briefPresetLabel(preset, brief);
+    const headline = brief.interview
+      ? [sceneGenre(brief.interview.genre).label, ...(brief.interview.secondary ? [sceneGenre(brief.interview.secondary).label] : [])].join(" + ")
+      : brief.concept
+        ? `${brief.concept.title} (${label})`
+        : label;
     const chosen = [
-      `${GOAL_GENRE_PRESET_BRIEF_PREFIX} ${brief.interview ? [sceneGenre(brief.interview.genre).label, ...(brief.interview.secondary ? [sceneGenre(brief.interview.secondary).label] : [])].join(" + ") : brief.concept ? `${brief.concept.title} (${preset.label})` : preset.label}`,
+      // 확정 기획 첫 생성은 3~5맵 첫 판 MVP 다 — /goal(최소 10맵 장기 캠페인)을 붙이면 범위가 정면 충돌하고 v2 경로를 우회한다.
+      `${GENRE_PRESET_BRIEF_PREFIX} ${headline}`,
       gameDesignBriefContext(brief),
     ].join("\n\n");
+    const asksMemory = textAsksForMemoryFlashback(brief.summary);
     return withIntentNote(chosen, [
       preset.packId === "monster-collect" ? "확정 기획을 반영해 첫 판 MVP 를 build_monster_game 으로 지으세요(scale 생략: 맵 5장 — 시작 마을·연구소·1번길·다음 마을·체육관, 첫 배지가 끝 지점이고 엔딩은 만들지 않는다). 기획이 큰 캠페인(여러 체육관·리그)을 분명히 적었을 때만 scale:\"full\" 또는 gymCount 를 넘깁니다. 설정만으로 완료하지 마세요." : "확정 기획에서 핵심 루프 하나를 골라 플레이 가능한 첫 판 MVP 를 실제 편집 도구로 구현하세요: 맵 3~5개(시작 장소·길 하나·목적지, 필요하면 실내 1~2), 시작부터 마지막 지점까지 5~10분. 엔딩·결말 이벤트는 만들지 않고, 마지막 지점에 닿으면 사용자에게 «첫 판까지 만들었다» 고 안내한다. 기획의 나머지는 사용자가 이어서 청할 때(다음 지역·다음 장) 키웁니다. 맵마다 장소·이동·상호작용 콘텐츠를 채우고, 핵심 행동 → 진행 → 결과가 마지막 지점까지 이어지게 하세요.",
-      ...(preset.packId === "monster-collect" ? [] : [startPlanPrompt(planStartForBrief(brief, brief.concept?.title ?? ""))]),
+      ...(preset.packId === "monster-collect" ? [] : [startPlanPrompt(planStartForBrief(brief, brief.concept?.title ?? ""), { hasSkeleton: false })]),
       "현재 프로젝트의 시스템 설정·맵·DB·타일 참고문서를 먼저 읽으세요. 기존 실제 ID를 조회한 뒤 참조하고, 저작 도구의 실행 결과를 확인하세요.",
       "기본 프리셋의 분위기나 임의의 NPC·아이템 수로 사용자 기획을 덮어쓰지 마세요. 분위기 변주만으로 선택한 수집·육성·전투 시스템을 끄지 마세요.",
       ...(brief.interview ? [
         "interview.genre/secondary는 사용자가 고른 장르이고 preset은 이를 실행하는 엔진이다. 관계·연애를 회상 수집물로, 추리를 공포 추격으로 임의 변환하지 않는다. 두 장르를 고른 경우 blend에 적은 연결 방식과 각각의 핵심 행동을 실제 이벤트·상태·결과로 연결한다.",
         "아래 장르 저작 요령은 도구 사용 참고다. 선택한 조우가 교감·부화라면 3종 스타터 선택이나 포획을 강제하지 말고, 선택한 방식으로 동료 획득과 중복 방지를 구현한다. 미술은 16비트 JRPG풍의 선명한 도트와 제한된 색 단계로 통일한다. 회화·매끈한 그라데이션·안티앨리어싱으로 도트를 흉내 낸 자산은 반려하고 다시 제작·검수한다.",
-        "기존 첫 구간 뼈대의 인물·대사·기억 조사·스타터는 사용자 설정이 아니라 임시 시드다. 확정 기획의 핵심 행동으로 고치되 시작부터 구간 끝까지의 연결과 검증 계약을 보존한다.",
+        "기본 프리셋의 샘플 이름이나 임시 자리표시를 남기지 말고, 확정 기획의 장소·인물·핵심 행동으로 구성한다.",
       ] : []),
       "타이틀 화면과 오프닝은 새 프로젝트 자리표시입니다(오프닝은 제목 카드뿐일 수 있습니다). 기획에 맞게 set_title_screen 으로 타이틀을, edit_opening/set_opening 으로 게임 안 목소리의 도입을 바꾸세요. 기획 요약을 그대로 옮기지 말고, 범인·반전 같은 정답은 도입에 쓰지 마세요.",
       WELCOME_DIALOGUE_LOOK_LINE,
@@ -272,11 +293,10 @@ export function buildWelcomeGenrePresetPrompt(preset: WelcomeGenrePreset, brief?
       `게임 제목이 아직 「${UNNAMED_GAME_TITLE}」 같은 기본값이면 기획에 맞는 제목을 지어 set_project_settings({title}) 로 저장하세요(타이틀 화면에도 반영됩니다).`,
       ...(!brief.interview && preset.packId === "monster-collect" ? [MONSTER_COLLECT_AUTHORING_GUIDE] : []),
       ...(!brief.interview && preset.packId === "adventure-jrpg" ? [ADVENTURE_JRPG_AUTHORING_GUIDE, welcomeBattleLookLine()] : []),
-      ...(!brief.interview && preset.narrativeHorrorGenre === "moon-cutscene" ? [MOON_CUTSCENE_STAGING_LINE] : []),
+      ...(!brief.interview && preset.narrativeHorrorGenre === "moon-cutscene" && asksMemory ? [MOON_CUTSCENE_STAGING_LINE] : []),
       ...(!brief.interview && textAsksForMystery(brief.summary) ? [MYSTERY_AUTHORING_GUIDE] : []),
       ...(preset.id === "horror-gallery" ? [HORROR_GALLERY_AUTHORING_GUIDE] : []),
       ...(preset.id === "school-horror" ? [HORROR_CHASE_AUTHORING_GUIDE] : []),
-      ...(flagshipBeatManifestForChoice(preset.id) ? [formatFlagshipFirstBuildExemplarPrompt(flagshipBeatManifestForChoice(preset.id)!)] : []),
     ].join("\n\n"));
   }
   const chosen = `${GOAL_GENRE_PRESET_BRIEF_PREFIX} ${preset.label}`;

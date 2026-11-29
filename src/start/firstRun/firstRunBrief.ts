@@ -61,7 +61,10 @@ export function firstRunBrief(text: string, presetId: GamePresetId = pickFirstRu
       ? { label: meta.label, question: meta.question, text: sentence, source: "user" }
       : { label: meta.label, question: meta.question, text: meta.recommended, source: "recommended" };
   }
-  const genre = NEW_PROJECT_CHOICES.find((choice) => choice.id === presetId)?.label ?? presetId;
+  const rawGenre = NEW_PROJECT_CHOICES.find((choice) => choice.id === presetId)?.label ?? presetId;
+  const genre = presetId === "story-cutscene" && !/회상|기억|투더문|to\s+the\s+moon|메멘토|플래시백|flashback/iu.test(sentence)
+    ? "스토리 어드벤처"
+    : rawGenre;
   const summary = [
     `사용자 문장: ${sentence}`,
     `시작 장르: ${genre} (문장의 낱말로 골랐다)`,

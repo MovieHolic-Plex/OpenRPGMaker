@@ -7,7 +7,7 @@ import { isGenrePresetBriefRequest } from "@/ai/genrePresetBrief";
 import { wantsWholeGame } from "@/ai/v2/request/readers";
 import { isFreshProject } from "@/ai/v2/request/scope";
 import { isGoalCommand } from "./goalCommand";
-import { isMonsterRequestTurn } from "./monsterGameRequest";
+import { isMonsterRequestTurn, withoutIntentNote } from "./monsterGameRequest";
 import { deckFor } from "@/ai/variation/pick";
 
 export interface FirstMvpRoute {
@@ -24,14 +24,14 @@ export interface FirstMvpRoute {
 export function firstMvpRoute(project: Pick<Project, "maps" | "endings"> & { readonly system?: Pick<Project["system"], "genre"> }, text: string): FirstMvpRoute {
   if (isGoalCommand(text)) return { firstMvp: false, team: false, why: "goal command routes itself" };
   if (!isFreshProject(project as Project)) return { firstMvp: false, team: false, why: "project already has events or endings" };
-  if (isGenrePresetBriefRequest(text)) return { firstMvp: true, team: true, why: "genre preset first build" };
   // 2026-11-26 team-mvp-revive-r3: 팀이 세계 뼈대를 런타임 생성기로 짓고(teamMvpPrebuild.ts) 첫 MVP 관문을 지키며 단일보다 빨랐다 — 몬스터 수집은 자기 캐페인 경로라 단일을 유지한다.
-  if (wantsWholeGame(text)) {
+  // 2026-11-29: 확정 기획(장르 프리셋:) 첫 생성도 빈 프로젝트면 같은 기준을 따른다 — 무조건 구형 팀으로 보내지 않고 v2 단일 / 첫 MVP 팀으로 나눈다.
+  if (isGenrePresetBriefRequest(text) || wantsWholeGame(text)) {
     const monster = project.system?.genre === "monster-collect" || isMonsterRequestTurn(text);
     if (monster) return { firstMvp: true, team: false, why: "monster-collect first build stays on the v2 single campaign path" };
     // 팀은 첫 MVP 3연속 합격을 잰 장르(JRPG 모험 · 회상)만 — 호러는 팀 2/2 가 끝 지점에 못 닿은 채 관문 두 번 거절 뒤 나갔다(2026-11-26 variant-remeasure after3).
     // 장르를 못 가르거나 다른 장르(호러·연애·추리·감동)는 v2 단일로 둔다.
-    const deck = deckFor(text, true)?.id;
+    const deck = deckFor(withoutIntentNote(text), true)?.id;
     return deck === "recall" || deck === "adventure"
       ? { firstMvp: true, team: true, why: `whole game on a fresh project (${deck}): team prebuilds the world and keeps the first-MVP gates` }
       : { firstMvp: true, team: false, why: `whole game on a fresh project (${deck ?? "no genre"}): v2 single until the team path is measured for this genre` };

@@ -11,7 +11,7 @@ import { normalizeGameDesignBrief, type GameDesignBrief } from "@/project/gameDe
 import { newProjectChoiceById } from "./newProjectChoices";
 import { UNNAMED_GAME_TITLE } from "./welcomeGenrePresets";
 import { defaultOpeningSequence } from "@/project/defaults/defaultOpeningSequence";
-import { preparePlayableSegmentAssets, withVerifiedPlayableSegment } from "@/project/playableSegment";
+import { preparePlayableSegmentAssets, seedAuthoringHarnessOnly } from "@/project/playableSegment";
 import { projectRepository } from "@/project/persistence/repository";
 import { prepareProjectMedia } from "@/project/persistence/prepareProjectMedia";
 import { sameProjectTarget } from "@/project/persistence/target";
@@ -85,11 +85,10 @@ export async function applyWelcomeGenreSystemPresetPlan(
     // 레시피 이름(「기본 JRPG 시스템 프리셋」)이 게임 제목·타이틀 화면·오프닝에 그대로 남던 결함(2026-09-24 JRPG 도그푸딩).
     // 인터뷰는 제목을 묻지 않는다 — 임시 제목을 두고 조수 지시문이 기획에 맞는 제목으로 바꾸게 한다.
     retitleProject(result.project, UNNAMED_GAME_TITLE);
-    // 인터뷰를 거친 AI 첫 생성이면 끝낼 수 있는 첫 구간 뼈대를 먼저 깐다(메뉴 경로는 prepareProjectInterviewStartup 이 같은 일을 한다).
-    // ⚙ 시스템 프리셋(brief 없음)은 설정만 바꾸는 길이라 뼈대를 깔지 않는다.
+    // 전용 저작 하네스(예: romance-scene)만 초안을 심는다 — 일반 첫 생성은 구형 2맵 뼈대(기억의 길·숲길·1번 길)를 깔지 않고 빈 프로젝트에서 시작한다.
     await preparePlayableSegmentAssets(result.project);
-    const skeleton = withVerifiedPlayableSegment(result.project);
-    if (skeleton) result = { ...result, project: skeleton };
+    const seeded = seedAuthoringHarnessOnly(result.project);
+    if (seeded) result = { ...result, project: seeded };
     // 연애 인터뷰의 결정론 기본값(하루 루프·호감 HUD·타이틀·장르 잠금) — 뼈대가 안 깔려도 깐다.
     applyRomanceDefaults(result.project);
   }

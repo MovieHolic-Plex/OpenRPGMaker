@@ -201,6 +201,31 @@ describe("welcomeGenrePresets", () => {
     }
   });
 
+  it("non-flashback story-cutscene brief does not inject /goal, 회상 스토리, 메멘토, or 시타마치", () => {
+    const preset = welcomeGenrePresetById("story-cutscene")!;
+    const ans = (text: string) => ({ question: "q", label: "항목", text, source: "user" as const });
+    const prompt = buildWelcomeGenrePresetPrompt(preset, {
+      version: 1,
+      presetId: "story-cutscene",
+      summary: "컨셉: 한양 골목 점집 개업기 — 조선에 떨어진 서양 마법사의 점집 운영\n타일셋: joseon_baram",
+      concept: { slug: "joseon-shop-123456", title: "한양 골목 점집 개업기", hook: "조선에 떨어진 서양 마법사의 점집 운영" },
+      answers: {
+        experience: ans("조선에 떨어진 서양 마법사의 점집 개업기"),
+        activity: ans("손님 점괘 보기와 재료 모으기"),
+        progression: ans("손님 세 명의 사연을 해결"),
+        detail: ans("한양 저잣거리 점집"),
+        scope: ans("첫 하루 개업 구간"),
+      },
+    });
+    expect(prompt.startsWith("장르 프리셋:")).toBe(true);
+    expect(prompt).not.toMatch(/^\/goal\s/u);
+    expect(prompt).not.toContain("회상 스토리");
+    expect(prompt).not.toContain("메멘토");
+    expect(prompt).not.toContain("시타마치");
+    expect(prompt).not.toContain("기억의 길");
+    expect(prompt).not.toContain("뼈대 이벤트 id");
+  });
+
   it("second-tier worlds all carry free-text intent and art", () => {
     expect(WELCOME_MORE_WORLDS.length).toBe(WELCOME_INSPIRATION_MINIS.length + WELCOME_STARTER_TEMPLATES.length);
     expect(new Set(WELCOME_MORE_WORLDS.map((world) => world.id)).size).toBe(WELCOME_MORE_WORLDS.length);
