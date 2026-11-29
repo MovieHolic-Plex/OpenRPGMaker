@@ -230,6 +230,8 @@ describe("charset viewport crop", () => {
   const sheets = [0, 1].map(i => ({ kind: "charset" as const, name: `sheet-${i}`, assetId: `easyrpg-charset-actor${i + 1}` }));
 
   it("paints both crops immediately in the test DOM", () => {
+    // getTimerCount()는 가짜 타이머가 켜져 있어야 한다. afterEach가 실제 타이머로 되돌린다.
+    vi.useFakeTimers();
     render("charset", sheets, []);
     const thumbs = [...root.querySelectorAll<HTMLElement>(".rm-charset-sheet-crop")];
     expect(thumbs).toHaveLength(2);
