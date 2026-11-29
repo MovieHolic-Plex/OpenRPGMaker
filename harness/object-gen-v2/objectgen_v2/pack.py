@@ -116,7 +116,10 @@ def build_store_pack(
                 sheet.paste(cell, (sx, sy))
                 is_solid = (x, y) in solid
                 if decal:
-                    prio, pass_flag, passage, home = "lower", PASS, "walkable", "lower"
+                    if item.get("passage") == "blocked" or (item.get("place") == "ground" and "solid" in item and is_solid):
+                        prio, pass_flag, passage, home = "lower", SOLID, "blocked", "lower"
+                    else:
+                        prio, pass_flag, passage, home = "lower", PASS, "walkable", "lower"
                 elif is_solid:
                     prio, pass_flag, passage, home = "lower", SOLID, "blocked", "upper"
                 else:

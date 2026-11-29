@@ -18,7 +18,7 @@
         "id": "tex_wizarding-ogv2-v3",
         "name": "wizarding-ogv2-v3.png",
         "kind": "tileset",
-        "blob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+        "blob": "c25087a3699c1cf7d812d1182f768949eee5508bb7b28e059d4407d74d501627",
         "mime": "image/png",
         "meta": {
           "width": 256,
@@ -7018,18 +7018,18 @@
     }
   },
   "previews": [
-    "623217ef24fea4eb12e74aacac03a975eb4c73b971809a9d43d43124f136458c"
+    "c9a3fad43a15bbd7496ba96c791b6190eca36c013f8898e42a9083a9f8c358cd"
   ],
   "blobs": [
     {
-      "sha256": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+      "sha256": "c25087a3699c1cf7d812d1182f768949eee5508bb7b28e059d4407d74d501627",
       "mime": "image/png",
-      "bytes": 18591
+      "bytes": 8599
     },
     {
-      "sha256": "623217ef24fea4eb12e74aacac03a975eb4c73b971809a9d43d43124f136458c",
+      "sha256": "c9a3fad43a15bbd7496ba96c791b6190eca36c013f8898e42a9083a9f8c358cd",
       "mime": "image/png",
-      "bytes": 22021
+      "bytes": 11810
     }
   ]
 }

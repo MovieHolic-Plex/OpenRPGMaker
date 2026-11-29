@@ -83,6 +83,44 @@ class ObjectGenV2CliTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 main(["pack", str(spec_path), "--out", str(t / "bad-pack"), "--palette", str(black_pal)])
 
+    def test_low_contrast_terrain_verify_and_blocked_ground_pack(self) -> None:
+        from PIL import Image
+
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            calm = Image.new("RGBA", (16, 16), (0x6F, 0x6A, 0x7C, 255))
+            calm.putpixel((2, 2), (0x85, 0x80, 0x8D, 255))
+            calm_p = t / "calm.png"
+            calm.save(calm_p)
+            self.assertEqual(
+                main(["verify", str(calm_p), "--palette", str(PALETTE), "--max-oklab-dl", "20.0", "--max-adj-dl", "3.2"]),
+                0,
+            )
+
+            harsh = Image.new("RGBA", (16, 16), (0x1C, 0x1C, 0x2C, 255))
+            harsh.putpixel((2, 2), (0xCD, 0xD2, 0xD0, 255))
+            harsh_p = t / "harsh.png"
+            harsh.save(harsh_p)
+            self.assertEqual(
+                main(["verify", str(harsh_p), "--palette", str(PALETTE), "--max-oklab-dl", "20.0"]),
+                1,
+            )
+
+            batch = t / "lake-batch"
+            self.assertEqual(main(["init-batch", str(batch), "--palette", str(PALETTE)]), 0)
+            calm.save(batch / "pieces" / "lake.png")
+            spec_path = batch / "spec.json"
+            spec = json.loads(spec_path.read_text(encoding="utf-8"))
+            spec["items"] = [{"id": "lake", "name": "Lake", "w": 1, "h": 1, "place": "ground", "passage": "blocked"}]
+            spec_path.write_text(json.dumps(spec, ensure_ascii=False, indent=2), encoding="utf-8")
+            pack_dir = t / "lake-pack"
+            self.assertEqual(main(["pack", str(spec_path), "--out", str(pack_dir)]), 0)
+            manifest = json.loads((pack_dir / "manifest.json").read_text(encoding="utf-8"))
+            ts = manifest["content"]["tilesets"]["ts_lake-batch"]
+            self.assertEqual(ts["tileMeta"][0]["defaultLayer"], "lower")
+            self.assertEqual(ts["tileMeta"][0]["passage"], "blocked")
+            self.assertFalse(any(ts["passability"][0].values()))
+
 
 if __name__ == "__main__":
     unittest.main()
