@@ -45,6 +45,7 @@ export type RouteEnd = {
   readonly y: number;
   readonly facing?: Dir;
   readonly opacity?: number;
+  readonly opacityPageId?: string;
   readonly switches?: readonly RouteSwitchChange[];
 };
 
@@ -66,7 +67,7 @@ export function cutsceneRouteEnd(
   moves: readonly MoveCommand[],
   init?: CutsceneRouteInit,
 ): RouteEnd | null {
-  if (!moves.every((move) => move && SETTLABLE_MOVES.has(move.kind))) return null;
+  if (!moves.every((move) => move && SETTLABLE_MOVES.has(move.kind) && (move.kind !== "doorCue" || move.frame === undefined))) return null;
   const project = store.getCurrent();
   let simSession = scene.session;
   let simSwitchesCloned = false;
@@ -81,9 +82,10 @@ export function cutsceneRouteEnd(
     : isPlayer ? { ...player } : { x: view!.x, y: view!.y };
   let facing: Dir | undefined = init?.facing ?? (isPlayer ? scene.facing : mover?.facing ?? view!.direction);
   let through = init?.through ?? (isPlayer ? scene.playerRoute?.through === true : mover?.through === true);
-  let directionFix = init?.directionFix ?? (isPlayer ? false : mover?.directionFix === true);
+  let directionFix = isPlayer ? false : (init?.directionFix ?? mover?.directionFix === true);
   let opacity = init?.opacity ?? (isPlayer ? 255 : (scene.eventOpacityOverrides?.get(target)?.opacity ?? mover?.opacity ?? 255));
   let opacityChanged = false;
+  let opacityPageId: string | undefined;
   const switches: RouteSwitchChange[] = [];
   const cellOf = (ref: string | undefined): Cell | null => {
     const r = (ref ?? "").trim();
@@ -161,11 +163,14 @@ export function cutsceneRouteEnd(
         through = move.enabled;
         break;
       case "setDirectionFix":
-        directionFix = move.enabled;
+        if (!isPlayer) directionFix = move.enabled;
         break;
       case "changeOpacity":
         opacity = Math.max(0, Math.min(255, Math.round(opacity + move.delta)));
         opacityChanged = true;
+        if (!isPlayer) {
+          opacityPageId = runtimeEventViewById(project, scene.map, simSession, scene.eventPositions, target)?.pageId;
+        }
         break;
       case "setSwitch": {
         const switchId = move.switchId.trim();
@@ -188,7 +193,7 @@ export function cutsceneRouteEnd(
     x: me.x,
     y: me.y,
     ...(facing ? { facing } : {}),
-    ...(opacityChanged ? { opacity } : {}),
+    ...(opacityChanged ? { opacity, ...(opacityPageId ? { opacityPageId } : {}) } : {}),
     ...(switches.length > 0 ? { switches } : {}),
   };
 }
@@ -211,9 +216,9 @@ export function placeAtRouteEnd(scene: PlaySceneContext, target: string, end: Ro
   const direction = end.facing ?? before?.direction;
   scene.eventPositions[target] = { x: end.x, y: end.y, ...(direction ? { direction } : {}) };
   if (end.opacity !== undefined) {
-    const view = runtimeEventViewById(store.getCurrent(), scene.map, scene.session, scene.eventPositions, target);
+    const pageId = end.opacityPageId ?? runtimeEventViewById(store.getCurrent(), scene.map, scene.session, scene.eventPositions, target)?.pageId;
     if (end.opacity >= 255) scene.eventOpacityOverrides?.delete(target);
-    else if (view) scene.eventOpacityOverrides?.set(target, { pageId: view.pageId, opacity: end.opacity });
+    else if (pageId) scene.eventOpacityOverrides?.set(target, { pageId, opacity: end.opacity });
     const sprite = scene.eventSprites?.get(target);
     if (sprite && typeof (sprite as { setAlpha?: unknown }).setAlpha === "function") {
       (sprite as { setAlpha(a: number): void }).setAlpha(end.opacity / 255);
