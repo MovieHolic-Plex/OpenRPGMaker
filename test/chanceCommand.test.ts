@@ -27,7 +27,9 @@ describe("chance command helpers", () => {
     const branches = [{ weight: 1 }, { weight: 0 }, { weight: 3 }];
     expect(pickChanceIndex(branches, 0)).toBe(0);
     expect(pickChanceIndex(branches, 0.24)).toBe(0);
-    expect(pickChanceIndex(branches, 0.25)).toBe(2);
+    // selectWeightedIndex uses cursor <= 0, so the 1/4 boundary (random * 4 === 1) stays on the first row.
+    expect(pickChanceIndex(branches, 0.25)).toBe(0);
+    expect(pickChanceIndex(branches, 0.2500001)).toBe(2);
     expect(pickChanceIndex(branches, 0.999)).toBe(2);
     expect(pickChanceIndex([{ weight: 0 }, { weight: 0 }], 0.5)).toBeUndefined();
     expect(pickChanceIndex([], 0.5)).toBeUndefined();
