@@ -73,6 +73,17 @@ export type FullscreenToggleOptions = {
  * 게임플레이는 키보드 전용이므로 tabIndex=-1 + pointerdown preventDefault 로 포커스/키 입력과 절대 간섭하지 않는다.
  * @returns 마운트 시 정리 함수, 미마운트 시 null.
  */
+const FULLSCREEN_SVG =
+  `<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">`
+  + `<path d="M1.5 4.5V1.5H4.5M7.5 1.5H10.5V4.5M10.5 7.5V10.5H7.5M4.5 10.5H1.5V7.5"/>`
+  + `</svg>`;
+
+function createFullscreenButton(attrs: Record<string, string>, dataset: Record<string, string>): HTMLButtonElement {
+  const button = el("button", { class: "play-fullscreen-toggle", dataset, attrs });
+  button.innerHTML = FULLSCREEN_SVG;
+  return button;
+}
+
 export function mountHostFullscreenToggle(options: FullscreenToggleOptions): (() => void) | null {
   const { bridge, viewport, fullscreenRoot } = options;
   const doc = viewport.ownerDocument;
@@ -89,20 +100,18 @@ export function mountHostFullscreenToggle(options: FullscreenToggleOptions): (()
   if (!hostAsked && !autoAllowed) return null;
   if (apiMissing) return null;
 
-  const button = el("button", {
-    class: "play-fullscreen-toggle",
-    text: "⛶",
-    dataset: {
-      testid: "play-fullscreen-toggle",
-      playInputOwner: "host-fullscreen",
-    },
-    attrs: {
+  const button = createFullscreenButton(
+    {
       type: "button",
       tabindex: "-1",
       "aria-pressed": "false",
       "aria-label": "전체화면 전환",
     },
-  });
+    {
+      testid: "play-fullscreen-toggle",
+      playInputOwner: "host-fullscreen",
+    },
+  );
 
   const syncState = (): void => {
     button.setAttribute("aria-pressed", String(Boolean(doc.fullscreenElement)));
@@ -166,12 +175,10 @@ function hintText(lang: string): string {
 function mountHomeScreenHint(viewport: HTMLElement): () => void {
   const doc = viewport.ownerDocument;
   const lang = doc.defaultView?.navigator.language ?? "en";
-  const button = el("button", {
-    class: "play-fullscreen-toggle",
-    text: "⛶",
-    dataset: { testid: "play-fullscreen-toggle", playInputOwner: "host-fullscreen", hint: "home-screen" },
-    attrs: { type: "button", tabindex: "-1", "aria-label": hintText(lang) },
-  });
+  const button = createFullscreenButton(
+    { type: "button", tabindex: "-1", "aria-label": hintText(lang) },
+    { testid: "play-fullscreen-toggle", playInputOwner: "host-fullscreen", hint: "home-screen" },
+  );
   let toast: HTMLElement | null = null;
   let timer = 0;
   const hide = (): void => { toast?.remove(); toast = null; window.clearTimeout(timer); };

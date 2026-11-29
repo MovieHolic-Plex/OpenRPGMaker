@@ -9,7 +9,7 @@ import { harmonizeBeodeulDaylight } from './beodeulLightTools';
 import { MAX_TOOL_MAP_DIMENSION } from "@/project/mapSizeLimits";
 import type { GameMap, Project, TilesetLook } from "@/project/types";
 import { tilesetLookCliff } from "@/assets/tilesetLooks";
-import { activeKitLook, activeTilesetLook } from "@/project/kitLook";
+import { activeKitLook, activeTilesetLook, hasActiveTilesetLookResolver } from "@/project/kitLook";
 import { projectTilesetLook } from "@/project/tilesetLook";
 import { isPassable } from "@/project/collision";
 import { largestWalkArea, openStartCell } from "./startOnBuiltMap";
@@ -17,6 +17,8 @@ import { CONSTRUCTION_TOOLS_V3 } from "./v3/constructionTools";
 import { assertMapIdAvailable } from "./mapHelpers";
 import { MAP_TOOLS, assignCreatedMapBgm } from "./mapTools";
 import { SHARED_OBJECT_TOOLS } from "./sharedObjectTools";
+import { readMapsValues } from "./changeset";
+import { readTileset } from "@/project/lazyTilesetRead";
 import { ToolError, type ToolDefinition, type ToolExecResult } from "./types";
 import { BEODEUL_YARD_QUARTERS, beodeulYardReserve } from "./villageQuarterTool";
 import { BEODEUL_FOREST_TYPES, parseBeodeulForestType, type BeodeulForestType } from "./beodeulForest";
@@ -343,7 +345,7 @@ function buildTown(draft: Project, args: Record<string, unknown>): ToolExecResul
     else warnings.push(`항구 호수는 가로 ${HARBOUR_W} 이상·세로 ${HARBOUR_H + MIN_H} 이상에서만 붙는다. 이번에는 생략했다.`);
   }
 
-  const tileset: any = draft.tilesets[BEODEUL_TILESET_ID];
+  const tileset: any = readTileset(draft.tilesets, BEODEUL_TILESET_ID);
   if (!tileset) throw new ToolError("이 프로젝트에는 버들항 타일셋(beodeul_city)이 없다.", { code: "beodeul-tileset-missing" });
   const kits = kitsOf(tileset);
   const blocks = parseBlocks(tileset);
@@ -389,7 +391,7 @@ function buildTown(draft: Project, args: Record<string, unknown>): ToolExecResul
     createMapTool.run(draft, { id: mapId, name, width: W, height: H, tilesetId: BEODEUL_TILESET_ID, border: "none" });
   } else {
     const existing = draft.maps[mapId]!;
-    if (existing.tilesetId !== BEODEUL_TILESET_ID && !kitsOf(draft.tilesets[existing.tilesetId]).has("bd-block-res-20x13")) {
+    if (existing.tilesetId !== BEODEUL_TILESET_ID && !kitsOf(readTileset(draft.tilesets, existing.tilesetId)).has("bd-block-res-20x13")) {
       throw new ToolError(
         `맵 ${mapId} 는 버들항 타일셋이 아니다(${existing.tilesetId}). author_beodeul_town 은 버들항 맵에서만 쓴다. ` +
           "버들항으로 바꾸려면 사용자에게 칩셋 변경(ask_tileset_change)을 먼저 물어라.",
@@ -628,8 +630,8 @@ export function villageCliffHabit(look: TilesetLook | undefined): TerrainCliffHa
 }
 
 /** 조수 실행 맥락에서 본 이 게임의 절벽 습관 — 짓기 전에 땅을 미리 만드는 쪽(미리보기·칸 배치)이 짓는 쪽과 같은 땅을 만들게 한다. */
-export function villageCliffHabitFor(ctx: { readonly project: Project; readonly assistantRun?: boolean; readonly lookKey?: string; readonly lookTaken?: readonly (TilesetLook | undefined)[] }): TerrainCliffHabit | undefined {
-  return villageCliffHabit(projectTilesetLook(ctx.project, BEODEUL_TILESET_ID, ctx.assistantRun ? ctx.lookKey : undefined, ctx.lookTaken));
+export function villageCliffHabitFor(ctx: { readonly project: Project; readonly assistantRun?: boolean; readonly lockRegion?: unknown; readonly lookKey?: string; readonly lookTaken?: readonly (TilesetLook | undefined)[] }): TerrainCliffHabit | undefined {
+  return villageCliffHabit(projectTilesetLook(ctx.project, BEODEUL_TILESET_ID, ctx.assistantRun && !ctx.lockRegion ? ctx.lookKey : undefined, ctx.lookTaken));
 }
 
 /** 마을 인자 → 코드 지형(같은 인자·크기·씨앗·절벽 습관 = 같은 땅). landform·terrain 낱말은 큰 모양 힌트로만 쓴다. */
@@ -656,7 +658,7 @@ function buildVillage(draft: Project, args: Record<string, unknown>, theme: Beod
   const seed = intArg(args, "seed", 7, 0, 2 ** 31 - 1);
   const hc = Number(args.houseCount);
   const houseCount = args.houseCount === undefined || !Number.isFinite(hc) ? undefined : Math.max(3, Math.min(5, Math.round(hc)));
-  const tileset: any = draft.tilesets[BEODEUL_TILESET_ID];
+  const tileset: any = readTileset(draft.tilesets, BEODEUL_TILESET_ID);
   if (!tileset) throw new ToolError("이 프로젝트에는 버들항 타일셋(beodeul_city)이 없다.", { code: "beodeul-tileset-missing" });
   let mapId = typeof args.mapId === "string" && args.mapId.trim() ? args.mapId.trim() : "";
   const [dw0, dh0] = villageDefaultSize(theme, houseCount);
@@ -715,7 +717,7 @@ function buildVillage(draft: Project, args: Record<string, unknown>, theme: Beod
     const m = draft.maps[mapId]!;
     const { layout, notes } = parseLayout(args.layout, m.width, m.height);
     layoutNotes.splice(0, layoutNotes.length, ...notes);
-    return { codeTerrain: codeTerrainFor(theme, args, m.width, m.height, terrainSeed, villageCliffHabit(activeTilesetLook(tileset) ?? projectTilesetLook(draft, BEODEUL_TILESET_ID, activeKitLook()))), layout };
+    return { codeTerrain: codeTerrainFor(theme, args, m.width, m.height, terrainSeed, villageCliffHabit(activeTilesetLook(tileset) ?? (hasActiveTilesetLookResolver() ? undefined : projectTilesetLook(draft, BEODEUL_TILESET_ID, activeKitLook())))), layout };
   };
   // 요청 건물(beodeulAskedBuildings.ts): buildings 는 시공기가 모이는 곳 가장자리에 스스로 앉히고, layout.landmark.kit · layout.anchor.kit 은 조수가 준 그 자리에 세운다.
   const askedBuildings = (Array.isArray(args.buildings) ? args.buildings : typeof args.buildings === "string" ? [args.buildings] : []).map((w) => String(w ?? "").trim()).filter(Boolean).slice(0, 3);
@@ -810,8 +812,8 @@ function uniqueId(draft: Project, prefix: string, body: string): string {
   const cleanBody = body.replace(/[^a-zA-Z0-9_]+/g, "_").replace(/^_+|_+$/g, "") || "1";
   let id = `${prefix}_${cleanBody}`;
   let suffix = 2;
-  const eventIds = new Set(Object.values(draft.maps).flatMap((m) => m.events.map((e) => e.id)));
-  while (draft.maps[id] || eventIds.has(id)) {
+  const eventIds = new Set(readMapsValues(draft).flatMap((m) => m.events.map((e) => e.id)));
+  while (Object.prototype.hasOwnProperty.call(draft.maps, id) || eventIds.has(id)) {
     id = `${prefix}_${cleanBody}_${suffix}`;
     suffix += 1;
   }

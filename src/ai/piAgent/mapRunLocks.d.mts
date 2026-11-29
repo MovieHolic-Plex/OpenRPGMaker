@@ -14,6 +14,8 @@ export function mapRunRegion(request: { readonly mode?: string; readonly region?
 export function createMapRunLocks(): {
   acquire(projectKey: string | null, mapIds: readonly string[] | null, owner: string, independent?: readonly string[], region?: MapRunLockRegion | null): MapRunClaim;
   busy(): boolean;
+  bindSignal(signal: AbortSignal, release: () => void): void;
+  releaseSignal(signal: AbortSignal): void;
   refreshBundles(projectKey: string | null, project: Pick<Project, "mapTree">): void;
   subscribe(listener: () => void): () => void;
 };

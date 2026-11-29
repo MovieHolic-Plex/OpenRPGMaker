@@ -257,9 +257,10 @@ function openCapsule(anchor: HTMLButtonElement, target: SmallTaskTarget | null):
         status.textContent = smallTaskErrorMessage(error);
       }
     } finally {
-      if (!owner.signal.aborted) {
+      // 중단으로 상자가 남아 있으면 입력도 다시 연다. abort 면 잠금을 그대로 두던 경로가 있었다.
+      if (box.isConnected) {
         status.classList.remove("is-working");
-        closeButton.textContent = "닫기";
+        if (!owner.signal.aborted) closeButton.textContent = "닫기";
         input.disabled = false;
         send.disabled = !input.value.trim();
         if (form.hidden && form.isConnected) {

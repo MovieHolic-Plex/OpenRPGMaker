@@ -5,10 +5,12 @@
 // 숲 맵마다 어둡기·안개를 고를 수 있고, 틈에 숨은 물건(조사하면 한 번)을 둘 수 있다.
 import { paintWoodland, type Cell, type WoodSpec } from "@/project/flagship/fallen/woodland";
 import { isPassable } from "@/project/collision";
+import { readTileset } from "@/project/lazyTilesetRead";
 import { computeReachableCells } from "@/project/lint/reachability";
 import { addMapLocation } from "@/project/mapNamedLocations";
 import type { GameMap, Project } from "@/project/types";
 import { mulberry32 } from "@/util/rng";
+import { readMapsValues, readOnlyProjectView } from "./changeset";
 import { runTool } from "./toolRunner";
 import { requireMap } from "./mapHelpers";
 import { relayBeodeulWaterSurface } from "./beodeulWater";
@@ -20,7 +22,8 @@ export const ACROSS = 32, ALONG = 40;
 
 export function call(project: Project, name: string, args: Record<string, unknown>): { data?: unknown; summary?: string } {
   const ctx = { project, assistantRun: false };
-  const res = runTool(ctx, name, args, { dryRun: false });
+  // 내부 보조 호출: 바깥 도구 실행기가 최종 diff·lint·집 보호를 한 번에 검사한다.
+  const res = runTool(ctx, name, args, { dryRun: false, advisory: false, commitLint: false, shareUnchangedMaps: true });
   if (!res.ok) throw new ToolError(`${name} 실패: ${res.summary}`);
   Object.assign(project, ctx.project);
   return res as { data?: unknown; summary?: string };
@@ -437,11 +440,12 @@ const authorForestRoute: ToolDefinition = {
     const seed0 = Number.isFinite(Number(args.seed)) ? Number(args.seed)
       : ([...`${JSON.stringify({ ...args, seed: undefined })}|${Object.keys(draft.maps).length}`].reduce((h, ch) => (Math.imul(h, 31) + ch.charCodeAt(0)) >>> 0, 7) + Math.floor(Math.random() * 1_000_000)) % 1_000_000;
     const designs = Array.isArray(args.designs) ? (args.designs as unknown[]) : [];
-    const earlier = Object.values(draft.maps).flatMap((m) => (m.locations ?? []).filter((l) => (l.tags ?? []).includes("forest-route")).map((l) => ({ map: m.name, line: l.note ?? "" })));
+    const earlier = readMapsValues(draft).flatMap((m) => (m.locations ?? []).filter((l) => (l.tags ?? []).includes("forest-route")).map((l) => ({ map: m.name, line: l.note ?? "" })));
     const names = Array.isArray(args.names) ? args.names.map(String) : [];
     const moods = Array.isArray(args.moods) ? args.moods.map(String) as Mood[] : [];
     const hidden = Math.max(0, Math.min(3, Math.floor(Number(args.hiddenPerMap ?? 0)) || 0));
-    const itemIds = (Array.isArray(args.hiddenItemIds) ? args.hiddenItemIds.map(String) : []).filter((id) => draft.database.items.some((i) => i.id === id) || draft.database.equipment.some((i) => i.id === id));
+    const roDb = readOnlyProjectView(draft).database;
+    const itemIds = (Array.isArray(args.hiddenItemIds) ? args.hiddenItemIds.map(String) : []).filter((id) => roDb.items.some((i) => i.id === id) || roDb.equipment.some((i) => i.id === id));
     const terrainOf = (i: number): Terrain => {
       const t = Array.isArray(args.terrains) ? args.terrains[i] : undefined;
       const pick = typeof t === "string" ? t : args.terrain;
@@ -469,7 +473,7 @@ const authorForestRoute: ToolDefinition = {
       const built = d ? designedForestSpec(id, name, side, seed0 + i * 97, i === count - 1, field, d, terrain === "edge") : undefined;
       const { spec, entry, exit } = built ?? forestSpec(id, name, side, seed0 + i * 97, i === count - 1, entryU, terrain);
       const result = paintWoodland(draft, spec);
-      relayBeodeulWaterSurface(draft.maps[id], draft.tilesets[draft.maps[id]?.tilesetId ?? ""], seed0 + i * 97);
+      relayBeodeulWaterSurface(draft.maps[id], readTileset(draft.tilesets, draft.maps[id]?.tilesetId ?? ""), seed0 + i * 97);
       if (built) {
         warnings.push(...built.notes.map((n) => `${name}: ${n}`));
         const twin = earlier.find((e) => sameShape(e.line, built.line));

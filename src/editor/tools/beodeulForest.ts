@@ -7,6 +7,7 @@
 import data from "@/assets/beodeulForestComposer.json" with { type: "json" };
 import { createBeodeulGroundTileset, ensureBeodeulGroundReferences } from "@/project/defaults/beodeulGround";
 import { translateTiles } from "@/project/objectStamp";
+import { readTileset } from "@/project/lazyTilesetRead";
 import type { AutotileGroup, GameMap, Project, TilesetDef, TreeComposerDef, TreeComposerSprite } from "@/project/types";
 import { composeTreesPlaced, treeComposerOwnTiles, treeHash, type TreePlacement } from "@/project/defaults/treeComposer";
 import { layerTileAt, setLayerTileAt } from "@/project/mapLayers";
@@ -118,7 +119,7 @@ function withLookPictures(target: TilesetDef, sprites: TreeComposerSprite[], res
 function withRedrawnTrunks(project: Project, target: TilesetDef, sprites: TreeComposerSprite[]): TreeComposerSprite[] {
   const table = BEODEUL_FOREST_TRUNKS.cells;
   if (!sprites.some((s) => table[s.name]) || target.tileSize !== 16) return sprites;
-  const source = project.tilesets[BEODEUL_FOREST_TRUNKS_ID] ??= createBeodeulForestTrunksTileset();
+  const source = readTileset(project.tilesets, BEODEUL_FOREST_TRUNKS_ID) ?? (project.tilesets[BEODEUL_FOREST_TRUNKS_ID] = createBeodeulForestTrunksTileset());
   const wanted = new Set(sprites.flatMap((s) => (table[s.name] ?? []).filter((n) => n >= 0)));
   const map = translateTiles(source, target, wanted).map;
   return sprites.map((s) => {
@@ -546,7 +547,7 @@ export function planBeodeulCanopy(W: number, H: number, style: BeodeulCanopyStyl
 
 /** beodeul_nature 를 프로젝트에 (최신으로) 두고 돌려준다. */
 export function beodeulNatureTileset(project: Project): TilesetDef {
-  const t = project.tilesets[BEODEUL_NATURE_ID];
+  const t = readTileset(project.tilesets, BEODEUL_NATURE_ID);
   return t && t.count >= BEODEUL_NATURE.count ? t : (project.tilesets[BEODEUL_NATURE_ID] = createBeodeulNatureTileset());
 }
 

@@ -37,6 +37,10 @@ export default {
   asarUnpack: ["scripts/**", "dist-electron/oprn-agent-mode-mcp.mjs", "dist-electron/agent-npm/**", "dist-electron/ai-worker.mjs", "dist-electron/worker-data/**"],
   extraMetadata: { main: "dist-electron/main.cjs" },
   asar: true,
+  // 메인·preload·AI 워커·렌더러가 모두 번들돼 APP_FILES 에서 `!node_modules/**` 로 런타임 node_modules 를 완전히 뺀다.
+  // beforeBuild 가 false 를 돌려주면 electron-builder 가 @electron/rebuild 와 전체 node_modules 의존성 수집(searching for node modules)을
+  // 건너뛴다 — 세 병렬 타깃(AppImage·NSIS·portable)이 매번 버릴 node_modules 트리를 3번 훑는 낭비를 없앤다.
+  beforeBuild: () => false,
   // 스토어 웹사이트의 「에디터에서 열기」(oprn://store/install?…). macOS Info.plist·Linux .desktop MimeType 에 들어간다.
   // Windows 는 앱이 처음 켜질 때 app.setAsDefaultProtocolClient 로 등록한다(electron/main/main.ts).
   protocols: [{ name: "OPRN Store link", schemes: ["oprn"] }],

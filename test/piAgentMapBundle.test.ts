@@ -555,6 +555,20 @@ describe("piAgent mapBundle", () => {
     expect(locks.acquire("p", [root], "whole-after").ok).toBe(true);
   });
 
+  it("releaseSignal 은 그 신호에 묶인 청구만 풀고, 늦게 푼 옛 청구는 새 청구를 지우지 않는다", () => {
+    const locks = createMapRunLocks();
+    const signal = new AbortController().signal;
+    const first = locks.acquire("p", ["map-a"], "old");
+    expect(first.ok).toBe(true);
+    if (first.ok) locks.bindSignal(signal, first.release);
+    locks.releaseSignal(signal);
+    const next = locks.acquire("p", ["map-a"], "new");
+    expect(next.ok).toBe(true);
+    if (first.ok) first.release();
+    expect(locks.acquire("p", ["map-a"], "third").ok).toBe(false);
+    if (next.ok) next.release();
+  });
+
   it("드래그 영역 쓰기 가드는 영역 안 타일·이벤트 변경만 허용하고 영역 밖·다른 맵 변경을 거부한다", () => {
     const base = seed();
     const root = base.mapTree.mapId;
@@ -739,6 +753,14 @@ describe("piAgent mapBundle", () => {
       } as NonNullable<Project["tilesets"][string]["tileGrafts"]>[number]],
     };
     expect(findRegionWriteViolation(base, overwriteExistingSlot, region, "graft_tileset")?.ok).toBe(false);
+
+    // 드래그 영역 잠금(ctx.lockRegion) 도구 실행은 공유 타일셋 전체 겉모습(look)을 즉흥 확정하지 않으며(toolRunner 가 settleProjectLook 을 건너뛴다),
+    // 기존에 확정된 look 을 바꾸는 호출은 regionWriteGuard 가 차단한다.
+    const lockedCtx = { project: clone(base), currentMapId: startId, assistantRun: true, lockRegion: region, lookKey: "test-game-key" };
+    const lockedRes = runTool(lockedCtx, "fill_region", { mapId: startId, rect: { x: region.x, y: region.y, w: 3, h: 3 }, material: "길", layer: "lower" });
+    expect(lockedRes.ok, lockedRes.summary).toBe(true);
+    expect(lockedCtx.project.tilesets[tsId]!.look).toBeUndefined();
+    expect(findRegionWriteViolation(base, lockedCtx.project, region, "fill_region")).toBeNull();
   });
 
   it("allowRegionGlobals 옵션은 드래그 영역의 퀘스트·서사 플래그·엔딩·세션·타이틀·DB 수정을 spill 없이 병합하고 3-way base 로 보존한다", () => {

@@ -287,22 +287,77 @@ export function selectRelated({ changed, testSources, exists, timings = {}, opti
   return { changed, safetyNet, candidateCount: all.length, mode: "narrow", wideReasons, ...budget, estWallSeconds, chunks };
 }
 
-/** 파일을 비용(고정 + 기록 초) LPT 로 n 조각에 나눈다. 같은 입력이면 같은 분할이다. */
+/**
+ * Vitest 5.x `ResultsCache` 가 읽는 기본 프로젝트("") 결과 캐시 경로.
+ * `resolveTestCacheDir(root, {}, "node_modules/.vite")` = `node_modules/.vite/vitest/${sha1("")}/results.json`.
+ * 호스티드 러너에는 이전 실행 캐시가 없어 `BaseSequencer` 가 소스 파일 바이트 크기 순으로 정렬했고,
+ * 짧은 파일이 느린 시험(`aiRunRecoveryAdmission` 109s·`npcPfx51` 249s)이 늦게 시작돼 다른 워커가 74~84초 놀았다(2026-11-29 실측).
+ * `.omo/test-timings.json` 기반 추정 시간으로 이 캐시를 미리 채우면 가장 느린 파일부터 `t=0` 에 시작한다.
+ */
+export const VITEST_RESULTS_CACHE_RELPATH = "node_modules/.vite/vitest/da39a3ee5e6b4b0d3255bfef95601890afd80709/results.json";
+
+/** Vitest 5.x `ResultsCache` v1 형식의 시드 JSON 객체를 만든다. 누락 파일이 있으면 크기 폴백으로 빠지므로 선택 전 파일을 넣는다. */
+export function buildVitestResultsCache(entries, options = {}) {
+  const { defaultSeconds } = { ...DEFAULTS, ...options };
+  const files = {};
+  const sorted = [...entries].sort((a, b) => (a.file < b.file ? -1 : a.file > b.file ? 1 : 0));
+  for (const entry of sorted) {
+    const sec = Number.isFinite(entry.sec) ? entry.sec : defaultSeconds;
+    files[entry.file] = { failed: false, duration: Math.max(1, Math.round(sec * 1000)) };
+  }
+  return { version: 1, projects: { "": { files } } };
+}
+
+/** 파일을 비용(고정 + 기록 초) 워커-인지 LPT(조각별 워커 makespan 최소화)로 n 조각에 나눈다. 같은 입력이면 같은 분할이다. */
 export function planChunks(entries, count, options = {}) {
   const { workers, factor, perFileSeconds, startupSeconds } = { ...DEFAULTS, ...options };
-  const chunks = Array.from({ length: count }, (_, index) => ({ id: index + 1, files: [], cost: 0, largest: 0 }));
-  const ordered = [...entries].sort((a, b) => b.sec - a.sec || (a.file < b.file ? -1 : 1));
+  const workerCount = Math.max(1, Math.floor(workers));
+  const chunks = Array.from({ length: count }, (_, index) => ({
+    id: index + 1,
+    files: [],
+    cost: 0,
+    makespan: 0,
+    workerLoads: Array.from({ length: workerCount }, () => 0),
+  }));
+  const costOf = (entry) => perFileSeconds + factor * entry.sec;
+  const ordered = [...entries].sort((a, b) => costOf(b) - costOf(a) || (a.file < b.file ? -1 : a.file > b.file ? 1 : 0));
   for (const entry of ordered) {
-    const target = chunks.reduce((best, chunk) => (chunk.cost < best.cost ? chunk : best));
-    const fileCost = perFileSeconds + factor * entry.sec;
-    target.files.push(entry.file);
-    target.cost += fileCost;
-    target.largest = Math.max(target.largest, fileCost);
+    const fileCost = costOf(entry);
+    let bestChunk = chunks[0];
+    let bestWorker = 0;
+    let bestKey = null;
+    for (const chunk of chunks) {
+      let minIdx = 0;
+      for (let i = 1; i < chunk.workerLoads.length; i += 1) {
+        if (chunk.workerLoads[i] < chunk.workerLoads[minIdx]) minIdx = i;
+      }
+      const nextMakespan = Math.max(chunk.makespan, chunk.workerLoads[minIdx] + fileCost);
+      const nextCost = chunk.cost + fileCost;
+      if (
+        !bestKey ||
+        nextMakespan < bestKey[0] ||
+        (nextMakespan === bestKey[0] && (
+          nextCost < bestKey[1] ||
+          (nextCost === bestKey[1] && (
+            chunk.files.length < bestKey[2] ||
+            (chunk.files.length === bestKey[2] && chunk.id < bestKey[3])
+          ))
+        ))
+      ) {
+        bestChunk = chunk;
+        bestWorker = minIdx;
+        bestKey = [nextMakespan, nextCost, chunk.files.length, chunk.id];
+      }
+    }
+    bestChunk.files.push(entry.file);
+    bestChunk.workerLoads[bestWorker] += fileCost;
+    bestChunk.cost += fileCost;
+    bestChunk.makespan = Math.max(bestChunk.makespan, bestChunk.workerLoads[bestWorker]);
   }
   return chunks.filter((chunk) => chunk.files.length > 0).map((chunk) => ({
     id: chunk.id,
     files: chunk.files.sort(),
-    estWallSeconds: Math.round(startupSeconds + Math.max(chunk.largest, chunk.cost / workers)),
+    estWallSeconds: Math.round(startupSeconds + chunk.makespan),
   }));
 }
 
@@ -416,12 +471,14 @@ function main(argv) {
   const result = selectRelated({ changed, testSources, exists: existsSync, timings, options, reverseGraph });
   console.log(formatReport(result, options));
   if (args.out) writeFileSync(args.out, result.selected.map((entry) => `${entry.file}\n`).join(""));
-  // 워크플로 matrix: {"chunk":[1..n]}(matrix 값은 배열만 된다) 와 조각별 목록 파일(<matrix 폴더>/chunk-<n>.list), 모드는 mode.txt.
+  // 워크플로 matrix: {"chunk":[1..n]}(matrix 값은 배열만 된다) 와 조각별 목록 파일(<matrix 폴더>/chunk-<n>.list), 모드는 mode.txt,
+  // 그리고 각 조각의 Vitest BaseSequencer 가 느린 파일부터 시작하도록 시드할 results.json 캐시(vitest-results-cache.json).
   if (args.matrix) {
     const dir = posix.dirname(args.matrix);
     for (const chunk of result.chunks) writeFileSync(posix.join(dir, `chunk-${chunk.id}.list`), chunk.files.map((file) => `${file}\n`).join(""));
     writeFileSync(args.matrix, JSON.stringify({ chunk: result.chunks.map((chunk) => chunk.id) }));
     writeFileSync(posix.join(dir, "mode.txt"), `${result.mode}\n`);
+    writeFileSync(posix.join(dir, "vitest-results-cache.json"), JSON.stringify(buildVitestResultsCache(result.selected, options)));
   }
   if (args.summary) writeFileSync(args.summary, formatSummary(result, options), { flag: "a" });
 }

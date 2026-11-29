@@ -9,6 +9,7 @@ import { PI_RUN_IN_FLIGHT } from "@/ai/piAgent/runResume";
 import { AssistantSession } from "@/ai/assistantSession";
 import { AI_CONFIG_STORAGE_KEY, defaultAiConfig, loadAiConfig, saveAiConfig } from "@/ai/llmClient";
 import { openAiThread } from "@/editor/aiAssistantBridge";
+import { requestAiRegionHandoff } from "@/editor/aiRegionHandoff";
 import { editorState } from "@/editor/editorState";
 import { openAssistantDecisions, requestAssistantDecision } from "@/editor/panels/aiDecisionPrompt";
 import { deleteThread, openThread, renameThread, renderAiChatPanel, startThreadFor, teardownAiChatPanel, whenAiChatPanelSettled } from "@/editor/panels/aiChatPanel";
@@ -365,12 +366,12 @@ describe("자율성 다이얼 → Pi 실행 계획", () => {
 // 브리지는 turnBusy=false·전송 버튼은 활성으로 보였고(실측 1.2s~7.5s) 그 창에서 들어온 두 번째 전송은
 // input.value="" 를 지난 뒤 가드에 걸려 «입력만 비워진 채» 거부됐다 — 지시가 사라졌다.
 describe("의도 분류 구간의 턴 상태와 입력 보존", () => {
-  it("분류 중에는 전송이 잠기고, 그 창의 두 번째 지시는 입력을 남긴 채 거부된다", async () => {
+  it("분류 중에도 입력은 열리고, 이어서 보낸 지시는 앞 턴 뒤에 실행된다", async () => {
     const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
     const input = findByTestId(panel, "ai-input") as unknown as HTMLTextAreaElement;
     const sendButton = findByTestId(panel, "ai-send") as unknown as { disabled?: boolean; click: () => void };
+    const abort = findByTestId(panel, "ai-abort") as unknown as { hidden?: boolean };
 
-    // 분류를 붙잡아 둔다 — 이 창이 관측 대상이다.
     let release!: () => void;
     intentDecl.wait = new Promise<void>((resolve) => { release = resolve; });
 
@@ -378,20 +379,70 @@ describe("의도 분류 구간의 턴 상태와 입력 보존", () => {
     sendButton.click();
     await vi.waitFor(() => expect(intentDecl.calls).toBe(1), { timeout: 2_000, interval: 5 });
 
-    // Break: 여기서 disabled 가 false 면 «턴이 도는데 유휴로 보이는» 창이 다시 생긴다.
-    expect(sendButton.disabled).toBe(true);
+    // 도는 턴은 멈추기로 보이고, 입력·전송은 잠그지 않는다. 잠그면 이유 없이 못 치는 창이 된다.
+    expect(abort.hidden).toBe(false);
+    expect(sendButton.disabled).toBe(false);
+    expect(input.disabled).toBeFalsy();
 
     input.value = "그리고 우물도 파줘";
     sendButton.click();
-    await vi.waitFor(() => expect(sendButton.disabled).toBe(true), { timeout: 2_000, interval: 5 });
-
-    // Break: 예전에는 이 자리에서 입력창이 비워져 사용자가 다시 타이핑해야 했다.
-    expect(input.value).toBe("그리고 우물도 파줘");
-    // 거부는 «실행하지 않음» 까지 포함한다 — 두 번째 턴이 시작되면 안 된다.
     expect(vi.mocked(runPiCommand).mock.calls.length).toBe(0);
 
     release();
+    await vi.waitFor(() => expect(vi.mocked(runPiCommand).mock.calls.length).toBe(2), { timeout: 2_000, interval: 5 });
+    await vi.waitFor(() => expect(abort.hidden).toBe(true), { timeout: 2_000, interval: 5 });
+    expect(sendButton.disabled).toBe(false);
+  });
+
+  it("실행이 거절돼도 컴포저는 다시 열린다", async () => {
+    vi.mocked(runPiCommand).mockRejectedValueOnce(new Error("명령 초안을 만들지 못했어요"));
+    const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
+    await send(panel, "집 한 채 지어줘");
+    const abort = findByTestId(panel, "ai-abort") as unknown as { hidden?: boolean };
+    const sendButton = findByTestId(panel, "ai-send") as unknown as { disabled?: boolean };
+    expect(abort.hidden).toBe(true);
+    expect(sendButton.disabled).toBe(false);
+    await send(panel, "우물도 파줘");
+    expect(vi.mocked(runPiCommand).mock.calls.length).toBe(2);
+  });
+
+  it("중단된 요청이 끝나지 않아도 멈추기를 다시 누르면 입력이 열린다", async () => {
+    vi.mocked(runPiCommand).mockImplementationOnce(() => new Promise(() => {}));
+    const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
+    const input = findByTestId(panel, "ai-input") as unknown as HTMLTextAreaElement;
+    const sendButton = findByTestId(panel, "ai-send") as unknown as { disabled?: boolean; click: () => void };
+    input.value = "집 한 채 지어줘";
+    sendButton.click();
     await vi.waitFor(() => expect(vi.mocked(runPiCommand).mock.calls.length).toBe(1), { timeout: 2_000, interval: 5 });
+    const abort = findByTestId(panel, "ai-abort") as unknown as { hidden?: boolean; disabled?: boolean; click: () => void };
+    expect(abort.hidden).toBe(false);
+    abort.click();
+    await vi.waitFor(() => expect(abort.disabled).toBe(false), { timeout: 2_000, interval: 5 });
+    abort.click();
+    await vi.waitFor(() => expect(abort.hidden).toBe(true), { timeout: 2_000, interval: 5 });
+    expect(sendButton.disabled).toBe(false);
+    expect(input.disabled).toBeFalsy();
+    vi.mocked(runPiCommand).mockResolvedValueOnce(true);
+    input.value = "이어서 우물을 파줘";
+    sendButton.click();
+    await vi.waitFor(() => expect(vi.mocked(runPiCommand).mock.calls.length).toBe(2), { timeout: 2_000, interval: 5 });
+  });
+
+  it("다른 스레드가 도는 동안 지금 보는 빈 스레드의 입력은 열려 있다", async () => {
+    vi.mocked(runPiCommand).mockImplementationOnce(() => new Promise(() => {}));
+    const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
+    const input = findByTestId(panel, "ai-input") as unknown as HTMLTextAreaElement;
+    const sendButton = findByTestId(panel, "ai-send") as unknown as { disabled?: boolean; click: () => void };
+    input.value = "집 한 채 지어줘";
+    sendButton.click();
+    await vi.waitFor(() => expect(vi.mocked(runPiCommand).mock.calls.length).toBe(1), { timeout: 2_000, interval: 5 });
+    findByTestId(panel, "ai-new-chat")!.click();
+    const abort = findByTestId(panel, "ai-abort") as unknown as { hidden?: boolean };
+    expect(abort.hidden).toBe(true);
+    expect(sendButton.disabled).toBe(false);
+    expect(input.disabled).toBeFalsy();
+    input.value = "이 스레드에는 따로 시킬 수 있다";
+    expect(input.value).toBe("이 스레드에는 따로 시킬 수 있다");
   });
 
   it("분류가 실패해도 턴 슬롯은 풀린다 (패널이 영구히 잠기지 않는다)", async () => {
@@ -1292,5 +1343,64 @@ describe("Pi 실행 결과는 보낸 대화에 붙는다", () => {
     expect(hydrateSpy).toHaveBeenCalledWith(expect.objectContaining({
       projectContextKey: conversationScopeKey(store.getProjectIdentity(), store.getCurrent()),
     }));
+  });
+
+  it("same-map drag-region handoffs spawn separate threads that run concurrently when disjoint and wait when overlapping", async () => {
+    const mapA = store.getCurrent().startMapId;
+    editorState.set({ currentMapId: mapA });
+    const gates: Array<() => void> = [];
+    vi.mocked(runPiCommand).mockImplementation(async () => {
+      await new Promise<void>((resolve) => { gates.push(resolve); });
+      return true;
+    });
+
+    renderAiChatPanel({ clock: () => 80_000 });
+    await whenAiChatPanelSettled();
+
+    // 1) 첫 번째 영역 드래그 지시
+    requestAiRegionHandoff({
+      mapId: mapA,
+      region: { x: 1, y: 1, width: 4, height: 4 },
+      instruction: "꽃밭 만들어 줘",
+      autoRun: true,
+    });
+    await vi.waitFor(() => expect(vi.mocked(runPiCommand).mock.calls.length).toBe(1), SEND_WAIT);
+
+    // 2) 같은 맵의 겹치지 않는 두 번째 영역 드래그 지시 → 새 스레드로 분기되어 즉시 동시 실행된다.
+    requestAiRegionHandoff({
+      mapId: mapA,
+      region: { x: 10, y: 1, width: 4, height: 4 },
+      instruction: "연못 만들어 줘",
+      autoRun: true,
+    });
+    await vi.waitFor(() => expect(vi.mocked(runPiCommand).mock.calls.length).toBe(2), SEND_WAIT);
+
+    const call1 = vi.mocked(runPiCommand).mock.calls[0]!;
+    const call2 = vi.mocked(runPiCommand).mock.calls[1]!;
+    expect(call1[1].threadId).toBeTruthy();
+    expect(call2[1].threadId).toBeTruthy();
+    expect(call2[1].threadId).not.toBe(call1[1].threadId);
+    expect(call1[0].region).toEqual({ mapId: mapA, x: 1, y: 1, width: 4, height: 4 });
+    expect(call2[0].region).toEqual({ mapId: mapA, x: 10, y: 1, width: 4, height: 4 });
+
+    // 3) 첫 번째 영역과 겹치는 세 번째 영역 드래그 지시 → 세 번째 스레드가 생기고 대기열에서 기다린다.
+    requestAiRegionHandoff({
+      mapId: mapA,
+      region: { x: 2, y: 2, width: 4, height: 4 },
+      instruction: "울타리 둘러 줘",
+      autoRun: true,
+    });
+    await vi.waitFor(() => expect(mapRunQueue().tickets().filter((t) => t.mapKey === mapA)).toHaveLength(3), SEND_WAIT);
+    const mapTickets = mapRunQueue().tickets().filter((t) => t.mapKey === mapA);
+    expect(mapTickets.filter((t) => t.status === "running")).toHaveLength(2);
+    expect(mapTickets.filter((t) => t.status === "waiting")).toHaveLength(1);
+    expect(new Set(mapTickets.map((t) => t.threadId)).size).toBe(3);
+
+    // 1번이 끝나면 겹쳐서 기다리던 3번이 이어서 시작한다.
+    gates[0]!();
+    await vi.waitFor(() => expect(vi.mocked(runPiCommand).mock.calls.length).toBe(3), SEND_WAIT);
+    gates[1]!();
+    gates[2]!();
+    await vi.waitFor(() => expect(mapRunQueue().running()).toHaveLength(0), SEND_WAIT);
   });
 });

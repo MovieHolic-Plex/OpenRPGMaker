@@ -17,14 +17,12 @@ const w = +W, h = +H, n = +N, trials = +TR, durMs = +DUR;
 const out = process.env.AIUI_OUT ?? "/tmp/aiui-b2/run";
 mkdirSync(out, { recursive: true });
 
-const STAMP = process.env.AIUI_MODE === "stamp";
 const init = () => {
-  if (location.search.includes("stamp3")) localStorage.setItem("oprn:ai-stamp-place", "1");
   localStorage.setItem("oprn:editor-ui-mode", "expert");
   for (const k of ["oprn:editor-welcome-dismissed", "oprn:standard-welcome-seen", "oprn:coachmarks-basic-v1", "oprn:hint-selection-chips-v1"]) localStorage.setItem(k, "1");
 };
-const server = await startMock(STAMP ? { stampDelay: 3000 } : {});
-const { browser, page } = await boot({ w, h, q: (dock === "studio" ? "devProject=1&scarloxyDemo=1" : "blankProject=1") + (STAMP ? "&stamp3=1" : ""), extraInit: init });
+const server = await startMock({});
+const { browser, page } = await boot({ w, h, q: dock === "studio" ? "devProject=1&scarloxyDemo=1" : "blankProject=1", extraInit: init });
 await routeMock(page);
 await page.waitForFunction(() => !!window.__oprnEditCamera?.(), null, { timeout: 45000 }).catch(() => console.log("no camera"));
 await page.waitForTimeout(1500);
@@ -112,7 +110,7 @@ await page.evaluate(async ({ n, TICK, LOAF }) => {
 
 if (list === "open") { await page.getByTestId("ai-status-summary").click().catch(() => console.log("summary missing (before start)")); }
 
-const results = []; let r_stamp = null;
+const results = [];
 for (let trial = 0; trial < trials; trial++) {
   await page.evaluate(() => { const B = window.__B; B.longtasks = []; B.frames = []; B.dragMoves = []; B.sent.clear(); B.seen.clear(); B.emitCost = []; B.seq = 0; B.drag = false; });
   await page.evaluate(() => window.__B.start());
@@ -125,25 +123,7 @@ for (let trial = 0; trial < trials; trial++) {
   // 측정 창 시작: 합성 상태가 자리 잡은 뒤의 durMs.
   await page.evaluate(() => { const B = window.__B; B.longtasks = []; B.frames = []; B.dragMoves = []; B.sent.clear(); B.seen.clear(); B.emitCost = []; });
   // 드래그(타일 칠하기): 측정 창 한가운데에서 캔버스를 가로지르며 40걸음.
-  const stampP = STAMP ? (async () => {
-    await page.waitForTimeout(800);
-    await page.evaluate(() => { window.__B.drag = true; });
-    for (let k = 0; k < 3; k++) {
-      const [a, b] = await page.evaluate(([x0, y0, x1, y1]) => [window.__oprnEditWorldToClient(x0 * 16 + 8, y0 * 16 + 8), window.__oprnEditWorldToClient(x1 * 16 + 8, y1 * 16 + 8)], [1 + k * 5, 1 + k * 3, 4 + k * 5, 4 + k * 3]);
-      await page.mouse.move(a.x, a.y); await page.mouse.down({ button: "right" });
-      for (let i = 1; i <= 20; i++) await page.mouse.move(a.x + (b.x - a.x) * i / 20, a.y + (b.y - a.y) * i / 20);
-      await page.mouse.up({ button: "right" }); await page.waitForTimeout(400);
-      await page.getByTestId("selection-chip-prompt").fill(["연못", "숲", "길"][k]); await page.keyboard.press("Enter"); await page.waitForTimeout(900);
-    }
-    await page.evaluate(() => { window.__B.drag = false; });
-    const t0 = Date.now();
-    while (Date.now() - t0 < 40000) {
-      const left = await page.evaluate(async () => { const Q = await import("/src/editor/stampOrderQueue.ts"); return Q.peekStampOrderQueue()?.summary().total ?? 0; });
-      if (left === 0) break; await page.waitForTimeout(500);
-    }
-    return Date.now() - t0;
-  })() : null;
-  const dragP = STAMP ? Promise.resolve() : (async () => {
+  const dragP = (async () => {
     await page.waitForTimeout(1000);
     const pts = await page.evaluate(() => [window.__oprnEditWorldToClient(3 * 16 + 8, 12 * 16 + 8), window.__oprnEditWorldToClient(17 * 16 + 8, 12 * 16 + 8)]);
     await page.mouse.move(pts[0].x, pts[0].y);
@@ -154,8 +134,10 @@ for (let trial = 0; trial < trials; trial++) {
     await page.evaluate(() => { window.__B.drag = false; });
   })();
   // 지도 쪽 포인터다운은(의도대로) 열린 목록·팝오버를 닫는다 — 드래그가 끝나면 다시 열어 「열린 채 스트리밍」 비용을 나머지 시간에 잰다.
-  if (list === "open" && !STAMP) { await dragP.catch(() => {}); const isOpen = await page.evaluate(() => !!document.querySelector(".ai-status-pop:not([hidden]), .ai-status-jobs:not([hidden])")); if (!isOpen) await page.getByTestId("ai-status-summary").click().catch(() => {}); }
-  if (STAMP) { r_stamp = await stampP.catch((e) => { console.log("stamp err", String(e).slice(0, 120)); return -1; }); await page.waitForTimeout(300); } else { await page.waitForTimeout(Math.floor(durMs * 0.6)); if (process.env.AIUI_MID) await page.screenshot({ path: `${out}/mid-${n}-${dock}-${w}x${h}-${list}.png` }); await page.waitForTimeout(Math.ceil(durMs * 0.4)); }
+  if (list === "open") { await dragP.catch(() => {}); const isOpen = await page.evaluate(() => !!document.querySelector(".ai-status-pop:not([hidden]), .ai-status-jobs:not([hidden])")); if (!isOpen) await page.getByTestId("ai-status-summary").click().catch(() => {}); }
+  await page.waitForTimeout(Math.floor(durMs * 0.6));
+  if (process.env.AIUI_MID) await page.screenshot({ path: `${out}/mid-${n}-${dock}-${w}x${h}-${list}.png` });
+  await page.waitForTimeout(Math.ceil(durMs * 0.4));
   await dragP.catch((e) => console.log("drag err", String(e).slice(0, 80)));
   const r = await page.evaluate(() => {
     const B = window.__B;
@@ -175,13 +157,12 @@ for (let trial = 0; trial < trials; trial++) {
       status: document.querySelector(".ai-status-bar")?.innerText.replace(/\s+/g, " ").slice(0, 80) ?? null,
     };
   });
-  r.stampDrainMs = r_stamp;
   await page.evaluate(() => window.__B.stop());
   await page.waitForTimeout(800);
   results.push(r);
   console.log(`N=${n} ${dock} ${w}x${h} list=${list} trial${trial + 1}`, JSON.stringify(r));
 }
-if (process.argv.includes("--shot")) await page.screenshot({ path: `${out}/${STAMP ? "stamp" : "stress"}-${n}-${dock}-${w}x${h}-${list}.png` });
-const file = `${out}/${STAMP ? "stamp" : "stress"}-${n}-${dock}-${w}x${h}-${list}.json`;
+if (process.argv.includes("--shot")) await page.screenshot({ path: `${out}/stress-${n}-${dock}-${w}x${h}-${list}.png` });
+const file = `${out}/stress-${n}-${dock}-${w}x${h}-${list}.json`;
 writeFileSync(file, JSON.stringify({ n, dock, w, h, list, trials, durMs, base: process.env.AIUI_BASE, results }, null, 1));
 await browser.close(); server.close();

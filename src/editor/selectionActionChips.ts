@@ -4,7 +4,6 @@
 // 초기 상태는 입력창이 접혀 있어 드래그 직후 Ctrl+C / Ctrl+V / Del / Esc 캔버스 단축키가 그대로 통한다.
 // 1(NPC)·2(맵 디렉팅)·4(조수 지시)·📍(구역 태그)를 누를 때만 해당 서랍이 아래로 펼쳐진다.
 import { requestAiRegionHandoff } from "@/editor/aiRegionHandoff";
-import { isStampPlaceOn, setStampPlaceOn, subscribeStampPlace } from "@/editor/stampPlaceMode";
 import { saveSelectionAsStructureKit } from "@/editor/harnessSuggestion/structureKitActions";
 import type { TileSelection } from "@/editor/editorState";
 import { editorState } from "@/editor/editorState";
@@ -141,7 +140,7 @@ export function buildVillageInSelection(selection: TileSelection): boolean {
     } } });
     return true;
   }
-  toast(plan.reason, { kind: "info", action: { label: "조수에게 맡기기", testid: "village-hand-to-assistant", onClick: () => { requestAiRegionHandoff(selectionHandoff(selection, SELECTION_PLACE_PRESETS[0]!.instruction ?? "", false)); } } });
+  toast(plan.reason, { kind: "info", action: { label: "조수에게 맡기기", testid: "village-hand-to-assistant", onClick: () => { requestAiRegionHandoff(selectionHandoff(selection, SELECTION_PLACE_PRESETS[0]!.instruction ?? "")); } } });
   return true;
 }
 
@@ -149,14 +148,12 @@ export function buildVillageInSelection(selection: TileSelection): boolean {
 export function selectionHandoff(
   selection: TileSelection,
   instruction: string,
-  stamp: boolean,
 ): Parameters<typeof requestAiRegionHandoff>[0] {
   return {
     mapId: selection.mapId,
     region: { x: selection.x, y: selection.y, width: selection.width, height: selection.height },
     instruction,
     autoRun: true,
-    stamp,
   };
 }
 
@@ -174,9 +171,6 @@ const ICON_TRASH: readonly SvgNodeSpec[] = [
   { tag: "path", attrs: { d: "M8.5 6V4.5A1 1 0 0 1 9.5 3.5h3a1 1 0 0 1 1 1V6" } },
   { tag: "path", attrs: { d: "M5.5 6l.9 11.6A1.5 1.5 0 0 0 7.9 19h6.2a1.5 1.5 0 0 0 1.5-1.4L16.5 6" } },
   { tag: "path", attrs: { d: "M9.5 10v5M12.5 10v5" } },
-];
-const ICON_STAMP: readonly SvgNodeSpec[] = [
-  { tag: "path", attrs: { d: "M12.5 2.5L5 12.5h5.5l-1 7 7.5-10h-5.5l1-7z" } },
 ];
 const ICON_SEND: readonly SvgNodeSpec[] = [
   { tag: "path", attrs: { d: "M11 17.5V5" } },
@@ -317,7 +311,6 @@ export function renderSelectionActionChips(
 
   const defaultPlaceholder = (): string => {
     if (!aiReady) return "AI 연결 후 지시할 수 있어요";
-    if (isStampPlaceOn()) return "바로 깔기 — 비우면 알아서";
     if (isArchetypeDrawer(drawerMode)) {
       const arch = activeArchetypeInfo(drawerMode);
       return `추가 메모 (선택 · ${arch.memoPlaceholder})`;
@@ -375,12 +368,12 @@ export function renderSelectionActionChips(
     });
   };
 
-  const handOff = (instruction: string, stamp: boolean): boolean => {
+  const handOff = (instruction: string): boolean => {
     if (!canEditMap(selection.mapId)) {
       toast(mapEditLockNotice(selection.mapId), "error");
       return false;
     }
-    handoff(selectionHandoff(selection, instruction, stamp));
+    handoff(selectionHandoff(selection, instruction));
     onHandedOff();
     return true;
   };
@@ -403,10 +396,9 @@ export function renderSelectionActionChips(
       toast("AI 연결 후 실행할 수 있어요", "info");
       return;
     }
-    const stamp = isStampPlaceOn();
     if (isArchetypeDrawer(drawerMode)) {
       const detailed = buildCurrentArchetypePrompt(drawerMode);
-      if (!handOff(detailed, stamp)) return;
+      if (!handOff(detailed)) return;
       prompt.value = "";
       autosizePrompt(prompt);
       setDrawerMode(null);
@@ -414,12 +406,12 @@ export function renderSelectionActionChips(
       return;
     }
     const text = prompt.value.trim();
-    if (!text && !stamp) {
+    if (!text) {
       toast("이 영역에 무엇을 할지 적어 주세요", "info");
       prompt.focus?.({ preventScroll: true });
       return;
     }
-    if (!handOff(text, stamp)) return;
+    if (!handOff(text)) return;
     prompt.value = "";
     autosizePrompt(prompt);
     setDrawerMode(null);
@@ -434,19 +426,10 @@ export function renderSelectionActionChips(
     onClick: () => submitPrompt(),
   });
 
-  const stampButton = iconButton({
-    testid: "stamp",
-    title: "바로 깔기",
-    icon: buildSvgIcon(ICON_STAMP),
-    className: "selection-action-stamp",
-    onClick: () => setStampPlaceOn(!isStampPlaceOn()),
-  });
-
   const syncSendState = (): void => {
     const isArchMode = isArchetypeDrawer(drawerMode);
     const empty = prompt.value.trim().length === 0;
-    const stamp = isStampPlaceOn();
-    const canSubmitWithoutText = stamp || isArchMode;
+    const canSubmitWithoutText = isArchMode;
     send.classList?.toggle?.("is-empty", empty && !canSubmitWithoutText);
     send.disabled = !aiReady || (empty && !canSubmitWithoutText);
     const activeArch = isArchetypeDrawer(drawerMode) ? activeArchetypeInfo(drawerMode) : null;
@@ -456,21 +439,10 @@ export function renderSelectionActionChips(
         ? "AI 연결 후 실행할 수 있어요"
         : activeArch
           ? `${activeArch.icon} ${activeArch.label} 상세 프롬프트로 AI 실행 (Enter)`
-          : stamp
-            ? "바로 깔기 (Enter) — 비우면 알아서"
-            : empty
-              ? "할 일을 적으면 실행할 수 있어요 (Enter)"
-              : aiPreset.title,
+          : empty
+            ? "할 일을 적으면 실행할 수 있어요 (Enter)"
+            : aiPreset.title,
     );
-    stampButton.setAttribute("aria-pressed", String(stamp));
-    stampButton.classList?.toggle?.("is-active", stamp);
-    stampButton.setAttribute(
-      "title",
-      stamp
-        ? "바로 깔기 켜짐 — Enter 가 계획·승인 없이 곧바로 깐다. 누르면 끈다"
-        : "바로 깔기 — 켜면 Enter 가 계획·승인 없이 곧바로 깐다",
-    );
-    stampButton.setAttribute("aria-label", "바로 깔기");
     prompt.setAttribute("placeholder", defaultPlaceholder());
   };
 
@@ -564,7 +536,7 @@ export function renderSelectionActionChips(
       onClick: () => {
         closeMorePopover();
         if (preset.id === "village" && buildVillageInSelection(selection)) return;
-        handOff(preset.instruction ?? "", false);
+        handOff(preset.instruction ?? "");
       },
     }),
   );
@@ -794,7 +766,7 @@ export function renderSelectionActionChips(
   const drawerComposer = el("div", {
     class: "selection-action-drawer-composer",
     attrs: { hidden: "hidden" },
-    children: [makeAiSparkIcon(), prompt, stampButton, send],
+    children: [makeAiSparkIcon(), prompt, send],
   });
 
   const tagInput = el("input", {
@@ -1233,13 +1205,6 @@ export function renderSelectionActionChips(
   bar.append(primaryRow, drawer, morePopover, reason);
   syncSendState();
 
-  const unsubscribeStamp = subscribeStampPlace(() => {
-    if (!bar.isConnected) {
-      unsubscribeStamp();
-      return;
-    }
-    syncSendState();
-  });
   installDelayedTooltips(bar);
 
   if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
