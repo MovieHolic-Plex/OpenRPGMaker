@@ -1,6 +1,6 @@
 import { WORLDMAP_SELECTED_ICONS, WORLDMAP_SELECTED_ID, WORLDMAP_SELECTED_TEXTURE } from "@/project/defaults/worldmapSelected";
-import { tilePassability } from "@/project/collision";
 import { topTileInStack } from "@/project/mapOverlayTiles";
+import { stampSelectedWorldmapIcon, WorldmapIconStampError } from "@/project/worldmapIconStamp";
 import { requireMap } from "./mapHelpers";
 import { ToolError, type ToolDefinition } from "./types";
 
@@ -29,68 +29,15 @@ const stamp: ToolDefinition = {
     at: { type: "object", properties: { x: { type: "integer" }, y: { type: "integer" } }, required: ["x", "y"], additionalProperties: false },
   }, required: ["mapId", "iconId", "at"], additionalProperties: false },
   run(project, args) {
-    const map = requireMap(project, args.mapId as string);
-    const icon = WORLDMAP_SELECTED_ICONS.find((i) => i.id === args.iconId);
-    if (!icon) throw new ToolError("사람 선택 목록에 없는 아이콘입니다. list_worldmap_icons에서 id를 읽으세요.", { code: "icon-not-selected" });
-    const target = project.tilesets[map.tilesetId];
-    const source = project.tilesets[WORLDMAP_SELECTED_ID];
-    if (!source || !target || target.tileSize !== 16) throw new ToolError("16px 월드맵과 공용 worldmap_selected 타일셋이 필요합니다.", { code: "incompatible-tileset" });
+    requireMap(project, args.mapId as string);
     const at = args.at as { x: number; y: number };
-    if (!at || !Number.isInteger(at.x) || !Number.isInteger(at.y) || at.x < 0 || at.y < 0
-      || at.x + icon.width > map.width || at.y + icon.height >= map.height) {
-      throw new ToolError("아이콘과 바로 아래 접근 줄이 맵 안에 있어야 합니다.", { code: "out-of-bounds" });
+    try {
+      const placed = stampSelectedWorldmapIcon(project, args.mapId as string, args.iconId as string, at);
+      return { summary: placed.summary, data: { iconId: placed.iconId, sha256: placed.sha256, entrance: placed.entrance, approach: placed.approach, tilesetId: placed.tilesetId, eventsCreated: placed.eventsCreated } };
+    } catch (error) {
+      if (error instanceof WorldmapIconStampError) throw new ToolError(error.message, { code: error.code, ...(error.x !== undefined ? { x: error.x, y: error.y } : {}) });
+      throw error;
     }
-    const entrance = { x: at.x + Math.floor(icon.width / 2), y: at.y + icon.height - 1 };
-    const approach = { x: entrance.x, y: entrance.y + 1 };
-    const ground = (index: number) => {
-      const overlay = map.lowerOverlayTiles?.[index] ?? -1;
-      return topTileInStack(map, "lower", index) ?? (overlay >= 0 ? overlay : map.lowerTiles[index] ?? -1);
-    };
-    for (let dy = 0; dy < icon.height; dy++) for (let dx = 0; dx < icon.width; dx++) {
-      const index = (at.y + dy) * map.width + at.x + dx;
-      if ((map.upperTiles[index] ?? -1) >= 0 || (map.upperOverlayTiles?.[index] ?? -1) >= 0 || topTileInStack(map, "upper", index) != null) {
-        throw new ToolError("아이콘 자리의 위층이 비어 있지 않습니다.", { code: "occupied", x: at.x + dx, y: at.y + dy });
-      }
-      if (icon.role !== "floating" && dy === icon.height - 1) {
-        const pass = tilePassability(target, ground(index), -1);
-        if (!pass.up || !pass.down || !pass.left || !pass.right) throw new ToolError("밑줄은 열린 육지 받침에만 놓습니다.", { code: "blocked-backing", x: at.x + dx, y: at.y + dy });
-      }
-    }
-    if (icon.role !== "floating") {
-      const index = approach.y * map.width + approach.x;
-      const overlay = map.upperOverlayTiles?.[index] ?? -1;
-      const upper = topTileInStack(map, "upper", index) ?? (overlay >= 0 ? overlay : map.upperTiles[index] ?? -1);
-      const pass = tilePassability(target, ground(index), upper);
-      if (!pass.up || !pass.down || !pass.left || !pass.right) throw new ToolError("입구 바로 아래 접근 칸이 막혔습니다.", { code: "blocked-approach", ...approach });
-    }
-    // 모든 거부 조건 확인 후에만 슬롯·맵을 바꾼다. 이식은 덧붙이며 같은 소스 칸은 재사용한다.
-    const grafts = [...(target.tileGrafts ?? [])];
-    const mapping = new Map<number, number>();
-    for (const tile of icon.rows.flat()) {
-      if (target.image.type === "bundled" && target.image.id === WORLDMAP_SELECTED_TEXTURE) { mapping.set(tile, tile); continue; }
-      const existing = grafts.find((g) => g.sourceChipset === WORLDMAP_SELECTED_TEXTURE && g.sourceTile === tile);
-      const id = existing?.targetTile ?? target.count++;
-      if (!existing) grafts.push({ targetTile: id, sourceChipset: WORLDMAP_SELECTED_TEXTURE, sourceTile: tile });
-      target.passability[id] = { ...source.passability[tile]! };
-      target.priority[id] = "upper";
-      target.terrain[id] = 0;
-      target.tileMeta ??= [];
-      target.tileMeta[id] = { ...source.tileMeta![tile]! };
-      mapping.set(tile, id);
-    }
-    if (grafts.length) target.tileGrafts = grafts;
-    const entranceSource = icon.rows[icon.height - 1]![Math.floor(icon.width / 2)]!;
-    const entranceTile = mapping.get(entranceSource);
-    const entranceMeta = entranceTile === undefined ? undefined : target.tileMeta?.[entranceTile];
-    if (entranceMeta && !`${entranceMeta.label ?? ""} ${(entranceMeta.tags ?? []).join(" ")}`.includes("입구")) {
-      entranceMeta.label = `${entranceMeta.label ?? icon.name} 입구`;
-      entranceMeta.tags = [...(entranceMeta.tags ?? []), "입구"];
-    }
-    for (let dy = 0; dy < icon.height; dy++) for (let dx = 0; dx < icon.width; dx++) {
-      map.upperTiles[(at.y + dy) * map.width + at.x + dx] = mapping.get(icon.rows[dy]![dx]!)!;
-    }
-    return { summary: `${map.name}: ${icon.name} ${icon.width}×${icon.height} (${at.x},${at.y}) 배치`,
-      data: { iconId: icon.id, sha256: icon.sha256, entrance, approach, tilesetId: map.tilesetId, eventsCreated: false } };
   },
 };
 

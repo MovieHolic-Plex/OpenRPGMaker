@@ -127,6 +127,7 @@ export function placeVerbs(c: VerbContext) {
       {
         const asked = (params as { spec?: Partial<PlaceSpec> })?.spec;
         if (asked?.type === "world") {
+          if (asked.mapId) return text({ ok: false, summary: `A world map is a new map. make_place type world does not rebuild ${asked.mapId} in place — omit mapId.` });
           const name = asked.name?.trim() || "세계";
           try {
             const made = authorWorldMap(run.ctx.project, { name });
@@ -594,7 +595,8 @@ export function placeVerbs(c: VerbContext) {
         }
         return res;
       }
-      const builder = builderFor(newLayout ? applyPatch(record.spec, patch) : record.spec)!;
+      const builder = builderFor(newLayout ? applyPatch(record.spec, patch) : record.spec);
+      if (!builder) return text({ ok: false, summary: `${patch.mapId} has no place builder. A world map (type world) is built once with make_place and is not rebuilt by edit_place.` });
       // 거절은 기록이 있던 자리에 한 바퀴로 적는다 — 앞 턴의 기록을 «이번 턴에 지은 것»으로 옮기지 않는다.
       const keepRecord = (r: PlaceRecord) => { for (const mapId of r.result.mapIds) (fromPast ? session.pastPlaces : session.places).set(mapId, r); };
       if (builder.onePass) {

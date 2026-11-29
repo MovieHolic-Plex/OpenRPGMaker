@@ -1,7 +1,6 @@
 // 월드맵 한 장. 외부 월드맵 키트 없이, 저장소에 있는 연결 붓(worldmap_authoring)으로
 // 바다·대륙·설원·사막·숲·산맥을 깔고 마을·던전 입구를 잇는다.
 // 조수 도구 author_world_map 과 make_place type "world" 가 이 함수를 쓴다.
-import { WORLDMAP_ICON_TOOLS } from "@/editor/tools/worldmapIconTools";
 import { ensureBundledTilesets } from "@/project/defaults/defaultAssets";
 import { createBlankMap, DEFAULT_TILESET_ID } from "@/project/defaults/defaultMaps";
 import { shapeAllAutotileGroupsAround } from "@/project/defaults/autotileEngine";
@@ -9,6 +8,8 @@ import { WORLDMAP_AUTHORING_ID } from "@/project/defaults/worldmapAuthoring";
 import { WORLDMAP_SELECTED_ICONS } from "@/project/defaults/worldmapSelected";
 import { appendToTree } from "@/project/mapTree";
 import { worldMapDefaultBgm } from "@/assets/worldmapBgmAssets";
+import { EXTRA_LAYER_KEYS } from "@/project/mapLayers";
+import { stampSelectedWorldmapIcon } from "@/project/worldmapIconStamp";
 import { genId } from "@/util/id";
 import type { AutotileGroup, GameEvent, GameMap, MapId, Project, TilesetDef } from "@/project/types";
 
@@ -356,17 +357,8 @@ export function authorWorldMap(project: Project, options: { readonly name?: stri
   project.maps[map.id] = map;
   appendToTree(project.mapTree, map.id);
 
-  const stamp = WORLDMAP_ICON_TOOLS.find((tool) => tool.name === "stamp_worldmap_icon");
-  if (!stamp) throw new Error("월드맵 아이콘 찍기 도구가 없다.");
-  const townStamp = stamp.run(project, { mapId: map.id, iconId: townIcon.id, at: { x: townAt.x, y: townAt.y } });
-  const caveStamp = stamp.run(project, { mapId: map.id, iconId: caveIcon.id, at: { x: caveAt.x, y: caveAt.y } });
-  const placed = (result: { data?: unknown }, label: string) => {
-    const data = result.data as { entrance?: { x: number; y: number }; approach?: { x: number; y: number } } | undefined;
-    if (!data?.entrance || !data.approach) throw new Error(`${label} 입구 칸을 받지 못했다.`);
-    return data as { entrance: { x: number; y: number }; approach: { x: number; y: number } };
-  };
-  const townPlace = placed(townStamp, townIcon.name);
-  const cavePlace = placed(caveStamp, caveIcon.name);
+  const townPlace = stampSelectedWorldmapIcon(project, map.id, townIcon.id, { x: townAt.x, y: townAt.y });
+  const cavePlace = stampSelectedWorldmapIcon(project, map.id, caveIcon.id, { x: caveAt.x, y: caveAt.y });
 
   const town = linkedRoom(project, "바람마을", "town", "oprn-bgm-world-home", 18, 14);
   const dungeon = linkedRoom(project, "바위굴", "dungeon", "oprn-bgm-world-ruin", 16, 12);
@@ -384,7 +376,8 @@ export function authorWorldMap(project: Project, options: { readonly name?: stri
 
   const start = townPlace.approach;
   const starter = project.maps[project.startMapId];
-  const starterEmpty = !starter || (starter.events.length === 0 && starter.lowerTiles.every((tile, index) => tile === starter.lowerTiles[0]) && starter.upperTiles.every((tile) => tile < 0));
+  const overlayAuthored = !!starter && EXTRA_LAYER_KEYS.some((key) => starter[key]?.some((tile) => key === "shadowBits" ? tile !== 0 : tile >= 0));
+  const starterEmpty = !starter || (!overlayAuthored && starter.events.length === 0 && starter.lowerTiles.every((tile, index) => tile === starter.lowerTiles[0]) && starter.upperTiles.every((tile) => tile < 0));
   if (starterEmpty) {
     project.startMapId = map.id;
     project.startPos = { x: start.x, y: start.y };
