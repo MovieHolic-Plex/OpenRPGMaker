@@ -21,6 +21,7 @@
   padding: 2px;
   border-radius: var(--radius-s);
   background: var(--bg-inset);
+  box-shadow: inset 0 0 0 1px var(--border-subtle);
 }
 
 .palette-kind-toggle[hidden] {
@@ -42,8 +43,13 @@
   color: var(--text-1);
 }
 
+/* 켜진 칸은 강조색으로 채운다 — 흰 칸·옅은 테두리로는 어느 쪽이 켜졌는지 한눈에 안 보였다. */
 .palette-kind-toggle-button[aria-pressed="true"] {
-  background: var(--bg-raised);
-  color: var(--text-1);
-  box-shadow: 0 0 0 1px var(--border-subtle);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.palette-kind-toggle-button[aria-pressed="true"]:hover {
+  color: var(--on-accent);
 }
