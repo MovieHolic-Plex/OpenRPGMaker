@@ -59,6 +59,35 @@ function lowestPassable(project: Project, map: GameMap): { x: number; y: number 
   return { x: cx, y: Math.max(0, map.height - 2) };
 }
 
+function sideLinkSpot(project: Project, map: GameMap, side: "w" | "e" | "n", taken: ReadonlySet<string>): { x: number; y: number } | undefined {
+  const free = (x: number, y: number) =>
+    x >= 0 && y >= 0 && x < map.width && y < map.height
+    && isPassable(project, map, x, y)
+    && !taken.has(`${x},${y}`)
+    && !(map.events ?? []).some((e) => e.x === x && e.y === y);
+  const cx = Math.floor(map.width / 2), cy = Math.floor(map.height / 2);
+  if (side === "w") {
+    for (let x = 0; x < cx; x++) {
+      for (let d = 0; d < map.height; d++) {
+        for (const y of [cy + d, cy - d]) if (free(x, y)) return { x, y };
+      }
+    }
+  } else if (side === "e") {
+    for (let x = map.width - 1; x > cx; x--) {
+      for (let d = 0; d < map.height; d++) {
+        for (const y of [cy + d, cy - d]) if (free(x, y)) return { x, y };
+      }
+    }
+  } else {
+    for (let y = 0; y < cy; y++) {
+      for (let d = 0; d < map.width; d++) {
+        for (const x of [cx + d, cx - d]) if (free(x, y)) return { x, y };
+      }
+    }
+  }
+  return undefined;
+}
+
 function pickIndoor(text: string): IndoorRoom {
   return INDOOR_RULES.find(([re]) => re.test(text))?.[1] ?? DEFAULT_INDOOR;
 }
@@ -122,34 +151,84 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
   }
 
   const zones = zonesOf(spec);
-  const firstZone = zones[0]!;
-  const room = pickIndoor(`${spec.name} ${spec.theme ?? ""} ${firstZone.kind} ${firstZone.purpose ?? ""}`);
-  const seed = 1 + (seedBase % 8999);
-  const res = run.call("build_hand_interior_room", {
-    tileset: "wizarding_world",
-    name: spec.name,
-    ...(mainTarget ? { mapId: mainTarget } : {}),
-    layout: { program: room.program, seed },
-  });
-  const data = (res.data ?? {}) as { mapId?: string };
-  const builtId = data.mapId ?? mainTarget;
-  const after = run.ctx.project;
-  const mainMap = builtId ? after.maps[builtId] : undefined;
-  if (!res.ok || !builtId || !mainMap) {
-    return { ok: false, mapIds: prevIds, summary: `마법 학교 「${spec.name}」(${room.label}) 짓기 실패: ${String(res.summary ?? "").slice(0, 220)}`, warnings, missingArt, calls: run.calls.slice(first) };
+  if (zones.length > 4) {
+    warnings.push(`방 ${zones.length}개 중 최대 4개까지만 지었다 — 나머지(${zones.slice(4).map((z) => z.purpose ?? z.kind).join("·")})는 따로 make_place 로`);
   }
-  const entry = after.startMapId === builtId && after.startPos
-    ? { mapId: builtId, x: after.startPos.x, y: after.startPos.y }
-    : { mapId: builtId, ...lowestPassable(after, mainMap) };
+  const targetZones = zones.slice(0, 4);
+  const builtRooms: { zoneKey: string; mapId: string; label: string }[] = [];
+  const usedSpots = new Map<string, Set<string>>();
+
+  const buildOne = (zone: ZoneSpec, index: number, targetMapId: string | undefined, mapName: string): boolean => {
+    const text = index === 0 ? `${spec.name} ${spec.theme ?? ""} ${zone.kind} ${zone.purpose ?? ""}` : `${zone.kind} ${zone.purpose ?? ""}`;
+    const room = pickIndoor(text);
+    const seed = 1 + ((seedBase + index * 104729) % 8999);
+    const res = run.call("build_hand_interior_room", {
+      tileset: "wizarding_world",
+      name: mapName,
+      ...(targetMapId ? { mapId: targetMapId } : {}),
+      layout: { program: room.program, seed },
+    });
+    const data = (res.data ?? {}) as { mapId?: string };
+    const builtId = data.mapId ?? targetMapId;
+    if (!res.ok || !builtId || !run.ctx.project.maps[builtId]) {
+      warnings.push(`「${zone.purpose ?? zone.kind}」(${room.label}) 짓기 실패: ${String(res.summary ?? "").slice(0, 200)}`);
+      return false;
+    }
+    const zoneKey = zone.id ?? zone.purpose ?? zone.kind;
+    builtRooms.push({ zoneKey, mapId: builtId, label: `${zone.purpose ?? zone.kind}=${room.label}` });
+    if (!usedSpots.has(builtId)) usedSpots.set(builtId, new Set<string>());
+    return true;
+  };
+
+  if (!buildOne(targetZones[0]!, 0, mainTarget, spec.name)) {
+    return { ok: false, mapIds: prevIds, summary: `마법 학교 「${spec.name}」을 짓지 못했다: ${warnings.join(" / ").slice(0, 260)}`, warnings, missingArt, calls: run.calls.slice(first) };
+  }
+
+  const sides = ["w", "e", "n"] as const;
+  for (const [i, zone] of targetZones.slice(1).entries()) {
+    const label = zone.purpose?.trim() || zone.kind;
+    if (!buildOne(zone, i + 1, prevIds[i + 1], `${spec.name} · ${label}`)) continue;
+    const sub = builtRooms[builtRooms.length - 1]!;
+    const zoneId = zone.id ?? zone.purpose ?? zone.kind;
+    const conn = (spec.connections ?? []).find((c) => c.b === zoneId || c.a === zoneId);
+    const partnerKey = conn ? (conn.a === zoneId ? conn.b : conn.a) : undefined;
+    const host = (partnerKey ? builtRooms.slice(0, -1).find((r) => r.zoneKey === partnerKey) : undefined) ?? builtRooms[0]!;
+    const curProject = run.ctx.project;
+    const hostMap = curProject.maps[host.mapId];
+    const subMap = curProject.maps[sub.mapId];
+    if (!hostMap || !subMap) continue;
+    const alreadyLinked = (hostMap.events ?? []).some((e) => JSON.stringify(e.pages ?? []).includes(`"mapId":"${sub.mapId}"`));
+    if (alreadyLinked) continue;
+    const hostTaken = usedSpots.get(host.mapId)!;
+    const sideOrder = [sides[i % sides.length]!, ...sides.filter((s) => s !== sides[i % sides.length])];
+    const from = sideOrder.map((s) => sideLinkSpot(curProject, hostMap, s, hostTaken)).find(Boolean);
+    const to = lowestPassable(curProject, subMap);
+    if (!from) {
+      warnings.push(`「${label}」 연결 칸을 찾지 못해 잇지 못했다`);
+      continue;
+    }
+    hostTaken.add(`${from.x},${from.y}`);
+    usedSpots.get(sub.mapId)!.add(`${to.x},${to.y}`);
+    const link = run.call("create_transfer_pair", { a: { mapId: host.mapId, x: from.x, y: from.y }, b: { mapId: sub.mapId, x: to.x, y: to.y } });
+    if (!link.ok) warnings.push(`「${label}」 잇기 실패: ${String(link.summary ?? "").slice(0, 160)}`);
+  }
+
+  const after = run.ctx.project;
+  const mainId = builtRooms[0]!.mapId;
+  const mainMap = after.maps[mainId]!;
+  const entry = after.startMapId === mainId && after.startPos
+    ? { mapId: mainId, x: after.startPos.x, y: after.startPos.y }
+    : { mapId: mainId, ...lowestPassable(after, mainMap) };
+  const mapIds = builtRooms.map((r) => r.mapId);
   return {
     ok: true,
-    mapIds: [builtId],
+    mapIds,
     entrance: entry,
-    summary: `${spec.name}: 마법 학교 칩셋(wizarding_world) ${room.label} (${mainMap.width}×${mainMap.height})`,
+    summary: `${spec.name}: 마법 학교 칩셋(wizarding_world) ${builtRooms.map((r) => r.label).join(" · ")} (${mainMap.width}×${mainMap.height}${builtRooms.length > 1 ? `, 방 ${builtRooms.length}개 문으로 이어짐` : ""})`,
     warnings,
     missingArt,
     calls: run.calls.slice(first),
-    state: { mapIds: [builtId] } satisfies WizState,
+    state: { mapIds } satisfies WizState,
   };
 }
 

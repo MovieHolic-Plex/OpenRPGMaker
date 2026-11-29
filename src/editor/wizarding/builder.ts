@@ -231,7 +231,15 @@ function makeResolver(tileset: TilesetDef) {
     cache.set(id, piece);
     return piece;
   };
-  return { resolve, autotile: resolveAutotile };
+  const floorTileAt = (id: string | undefined, x: number, y: number, fallback: number): number => {
+    if (!id) return fallback;
+    const fd = roomFloors[LEGACY_ROOM_FLOOR_ALIASES[id] ?? id];
+    if (fd && fd.cols > 0 && fd.rows > 0 && fd.tiles.length >= fd.cols * fd.rows * 4) {
+      return fd.tiles[(((y % fd.rows) * fd.cols) + (x % fd.cols)) * 4] ?? fallback;
+    }
+    return fallback;
+  };
+  return { resolve, autotile: resolveAutotile, floorTileAt };
 }
 
 // ───────────────────────────── 결정론 난수
@@ -361,7 +369,7 @@ function buildOnce(input: WizardingSpaceInput, tileset: TilesetDef, specIn: Wiza
     err(ISSUE.SIZE_OUT_OF_RANGE, `${recipe.ko} 크기 ${W}×${H} 는 범위 밖 — 최소 ${recipe.size.min.join("×")} · 기본 ${recipe.size.default.join("×")} · 최대 ${recipe.size.max.join("×")}`);
     return empty(0, 0, recipe.ko);
   }
-  const { resolve, autotile } = makeResolver(tileset);
+  const { resolve, autotile, floorTileAt } = makeResolver(tileset);
   const seed = Number.isInteger(input.seed) ? (input.seed as number) : 1;
   const rnd = mulberry32(seed ^ hashString(`${input.space}/${input.variant ?? ""}/${W}x${H}`));
   const density = DENSITY_F[input.density ?? "normal"] ?? 0.5;
@@ -383,6 +391,7 @@ function buildOnce(input: WizardingSpaceInput, tileset: TilesetDef, specIn: Wiza
   const floorPiece = recipe.floor.tile ? need(recipe.floor.tile, "바닥") : null;
   const floorBase = floorAuto ? (floorAuto.variantMap["255"] ?? floorAuto.memberTileIds[0] ?? -1) : (floorPiece?.cells[0]?.lower ?? -1);
   if (floorBase < 0) { err(ISSUE.MISSING_PIECE, `${recipe.ko} 바닥 재료를 찾지 못했다`); return empty(W, H, recipe.ko); }
+  const floorAt = (x: number, y: number): number => floorAuto ? floorBase : floorTileAt(recipe.floor.tile, x, y, floorBase);
   const mixTiles = (recipe.floor.mix ?? []).map((id) => resolve(id)?.cells[0]?.lower ?? -1).filter((t) => t >= 0);
 
   // ── 찍기 (structure = 벽 고리처럼 자리를 통째로 바꾼다 / overlay = 가구 · 덧그림)
@@ -469,14 +478,12 @@ function buildOnce(input: WizardingSpaceInput, tileset: TilesetDef, specIn: Wiza
     if (!ws) { err(ISSUE.MISSING_PIECE, `${recipe.ko} 의 벽 묶음 "${recipe.wall}" 이 사양에 없다`); return empty(W, H, recipe.ko); }
     const pn = need(ws.n, "북벽"), pw = need(ws.w, "서벽"), pe = need(ws.e, "동벽"), ps = need(ws.s, "남벽");
     if (!pn || !pw || !pe || !ps) return empty(W, H, recipe.ko);
-    b.L[0].fill(floorBase);
-    const northFloor = ws.northFloor ? resolve(ws.northFloor)?.cells[0]?.lower ?? -1 : -1;
     for (let i = 0; i < W * H; i++) {
       const x = i % W, y = (i / W) | 0;
       const wall = y < NR || y >= H - SR || x === 0 || x === W - 1;
       b.kind[i] = wall ? K_WALL : K_FLOOR;
       if (!wall) floorRegion[i] = 1;
-      if (y < NR && northFloor >= 0) b.L[0][i] = northFloor;
+      b.L[0][i] = y < NR && ws.northFloor ? floorTileAt(ws.northFloor, x, y, resolve(ws.northFloor)?.cells[0]?.lower ?? floorAt(x, y)) : floorAt(x, y);
     }
     // 북벽: 문 자리 먼저, 그다음 리듬
     const taken = new Uint8Array(W);
@@ -513,7 +520,7 @@ function buildOnce(input: WizardingSpaceInput, tileset: TilesetDef, specIn: Wiza
     // 문
     const gap = (x: number, y: number) => {
       const i = y * W + x;
-      b.set(0, i, floorBase); b.set(2, i, -1); b.set(3, i, -1); b.kind[i] = K_PATH; floorRegion[i] = 1;
+      b.set(0, i, floorAt(x, y)); b.set(2, i, -1); b.set(3, i, -1); b.kind[i] = K_PATH; floorRegion[i] = 1;
     };
     for (const d of doors) {
       if (d.side === "n") {
@@ -574,7 +581,8 @@ function buildOnce(input: WizardingSpaceInput, tileset: TilesetDef, specIn: Wiza
     }
   } else if (recipe.layout === "forest") {
     const g = recipe.ground ?? {};
-    b.L[0].fill(floorBase); b.kind.fill(K_GROUND);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) b.L[0][y * W + x] = floorAt(x, y);
+    b.kind.fill(K_GROUND);
     const cw = Math.max(6, Math.round(W * 0.5)), ch = Math.max(5, Math.round(H * 0.45));
     const cx0 = Math.floor((W - cw) / 2), cy0 = Math.floor((H - ch) / 2);
     for (let y = cy0; y < cy0 + ch; y++) for (let x = cx0; x < cx0 + cw; x++) { b.kind[y * W + x] = K_FLOOR; floorRegion[y * W + x] = 1; }
@@ -601,7 +609,7 @@ function buildOnce(input: WizardingSpaceInput, tileset: TilesetDef, specIn: Wiza
     if (!shore || !shallow || !deep) { err(ISSUE.MISSING_PIECE, "호수 물·물가 조각이 없다"); return empty(W, H, recipe.ko); }
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       const i = y * W + x;
-      if (y < Lr) { b.L[0][i] = floorBase; b.kind[i] = K_FLOOR; }
+      if (y < Lr) { b.L[0][i] = floorAt(x, y); b.kind[i] = K_FLOOR; }
       else if (y === Lr) { b.L[0][i] = shore.cells[0]!.lower; b.kind[i] = K_WALL; }
       else { b.L[0][i] = (y <= Lr + 2 ? shallow : deep).cells[0]!.lower; b.kind[i] = K_WATER; }
     }
