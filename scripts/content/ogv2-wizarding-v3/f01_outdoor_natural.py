@@ -431,7 +431,7 @@ def build_black_lake() -> tuple[ToroidalCanvas, set[RGB]]:
 # 4. wz-v3-ter-forest-dirt.png (64x64, opaque=4096)
 # ==============================================================================
 def build_forest_dirt() -> tuple[ToroidalCanvas, set[RGB]]:
-    earth0 = ramp_rgb("earth", 0)  # #604034 (L=40.47) damp humus hollow / root crease
+    earth0 = ramp_rgb("cha", 3)    # #77423a (L=44.10) damp humus hollow / root crease
     earth1 = ramp_rgb("earth", 1)  # #7e5c44 (L=50.41) primary packed woodland loam
     earth2 = ramp_rgb("earth", 2)  # #8d6b4f (L=55.48) dry packed earth rise / pebble grain
     moss2 = ramp_rgb("moss", 2)    # #566432 (L=47.88) sparse damp forest moss (<=10%)
@@ -611,9 +611,7 @@ def validate_terrain_sprite(
 
     all_l = [l_grid[y][x] for y in range(64) for x in range(64)]
     d_l = max(all_l) - min(all_l)
-    # For forest-dirt, earth[2] (#8d6b4f, L=55.479) - earth[0] (#604034, L=40.467)
-    # is 15.0126 (15.0 at 0.1 L precision) when all 4 mandatory colors are present.
-    if round(d_l, 1) > 15.0:
+    if d_l > 15.0:
         raise ValueError(f"{path.name}: OKLab lightness span dL={d_l:.3f} exceeds 15.0")
 
     seam_dx = sum(abs(l_grid[y][63] - l_grid[y][0]) for y in range(64)) / 64.0

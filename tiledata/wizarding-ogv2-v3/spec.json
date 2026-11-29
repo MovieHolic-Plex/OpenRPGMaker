@@ -1,8 +1,10 @@
 {
   "packId": "wizarding-ogv2-v3",
   "title": "마법학교·호그스미드 v3 바닥·오토타일 전면 재작화 15종 팩",
-  "summary": "Carbon Medium 1-pass 4x4(64px) 토로이달 심리스 저대비 야외 지형 7종(블롭 오토타일 원천) 및 실내 바닥 8종",
-  "model": "gemini-4-carbon (thought_level: medium)",
+  "summary": "4x4(64px) 토로이달 심리스 저대비 절차적 픽셀 야외 지형 7종(블롭 오토타일 원천) 및 실내 바닥 8종",
+  "method": "procedural",
+  "engine": "scripts/content/ogv2-wizarding-v3 (f01..f04_*.py)",
+  "credits": "scripts/content/ogv2-wizarding-v3 (f01..f04_*.py)",
   "license": "CC0",
   "palette": "../../harness/object-gen-v2/palettes/fable-city.json",
   "piecesDir": "pieces",
@@ -11,6 +13,7 @@
       "id": "wz-v3-ter-highland-grass",
       "name": "스코틀랜드 고원 잔잔한 이끼 잔디",
       "type": "terrain",
+      "place": "ground",
       "w": 4,
       "h": 4,
       "tags": [
@@ -30,6 +33,7 @@
       "id": "wz-v3-ter-snowfield",
       "name": "호그스미드 겨울 소복한 설원 바탕",
       "type": "terrain",
+      "place": "ground",
       "w": 4,
       "h": 4,
       "tags": [
@@ -49,6 +53,7 @@
       "id": "wz-v3-ter-black-lake",
       "name": "검은 호수 잔잔한 심연 수면",
       "type": "terrain",
+      "place": "ground",
       "w": 4,
       "h": 4,
       "tags": [
@@ -133,6 +138,7 @@
       "id": "wz-v3-ter-forest-dirt",
       "name": "금지된 숲 이끼 낀 오솔길 흙바닥",
       "type": "terrain",
+      "place": "ground",
       "w": 4,
       "h": 4,
       "tags": [
@@ -152,6 +158,7 @@
       "id": "wz-v3-ter-flagstone-road",
       "name": "마법학교 안뜰 넓은 석회암 판석 길",
       "type": "terrain",
+      "place": "ground",
       "w": 4,
       "h": 4,
       "tags": [
@@ -172,6 +179,7 @@
       "id": "wz-v3-ter-snow-cobble",
       "name": "호그스미드 눈 쓸어낸 둥근 조약돌 길",
       "type": "terrain",
+      "place": "ground",
       "w": 4,
       "h": 4,
       "tags": [
@@ -192,6 +200,7 @@
       "id": "wz-v3-ter-quidditch-turf",
       "name": "퀴디치 경기장 줄깎기 잔디 구장 바닥",
       "type": "terrain",
+      "place": "ground",
       "w": 4,
       "h": 4,
       "tags": [
@@ -211,6 +220,7 @@
       "id": "wz-v3-in-floor-flagstone",
       "name": "대연회장·회랑 넓은 석회암 슬래브 바닥",
       "type": "terrain",
+      "place": "ground",
       "w": 4,
       "h": 4,
       "tags": [
@@ -230,6 +240,7 @@
       "id": "wz-v3-in-floor-oak-wide",
       "name": "교실·도서관·주점 긴 참나무 널마루",
       "type": "terrain",
+      "place": "ground",
       "w": 4,
       "h": 4,
       "tags": [
@@ -250,6 +261,7 @@
       "id": "wz-v3-in-floor-carpet-burgundy",
       "name": "기숙사·휴게실 톤온톤 버건디 능직 양탄자",
       "type": "terrain",
+      "place": "ground",
       "w": 4,
       "h": 4,
       "tags": [
@@ -270,6 +282,7 @@
       "id": "wz-v3-in-floor-dungeon-slate",
       "name": "지하 마법약 교실 청회색 점판암 바닥",
       "type": "terrain",
+      "place": "ground",
       "w": 4,
       "h": 4,
       "tags": [
@@ -289,6 +302,7 @@
       "id": "wz-v3-in-floor-sweet-terrazzo",
       "name": "허니듀크 크림·로즈 파스텔 테라조 타일",
       "type": "terrain",
+      "place": "ground",
       "w": 4,
       "h": 4,
       "tags": [
@@ -309,6 +323,7 @@
       "id": "wz-v3-in-floor-greenhouse-loam",
       "name": "약초학 온실 다진 흙과 테라코타 디딤돌",
       "type": "terrain",
+      "place": "ground",
       "w": 4,
       "h": 4,
       "tags": [
@@ -328,6 +343,7 @@
       "id": "wz-v3-in-floor-infirmary-marble",
       "name": "성채 병동 연마 회백색 대리석 바닥",
       "type": "terrain",
+      "place": "ground",
       "w": 4,
       "h": 4,
       "tags": [
@@ -347,6 +363,7 @@
       "id": "wz-v3-in-floor-walnut-herringbone",
       "name": "지팡이점·천문실 다크 월넛 헤링본 마루",
       "type": "terrain",
+      "place": "ground",
       "w": 4,
       "h": 4,
       "tags": [

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Deterministically synthesize the 5 Wizarding World v3 47-blob + 16-body autotiles
-and their 288x240 assembled sample sheets from the 64x64 Carbon Medium terrain pieces.
+and their 288x240 assembled sample sheets from the 64x64 procedural terrain pieces
+produced by scripts/content/ogv2-wizarding-v3/f01..f02_*.py.
 """
 from __future__ import annotations
 

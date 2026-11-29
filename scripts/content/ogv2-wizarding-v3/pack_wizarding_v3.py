@@ -1,11 +1,19 @@
 #!/usr/bin/env python3
 """Generate tiledata/wizarding-ogv2-v3/spec.json, compile oprn-store-pack/1, update seed.json, and rebuild ledger.json.
 
-Note: Owner waivers for bundled/shared gating live separately under harness-data/object-gate/waivers/ and are tied to explicit owner decisions; this script does not write or renew waivers.
+Provenance: The 15 64x64 pieces in tiledata/wizarding-ogv2-v3/pieces/ are produced deterministically
+by procedural Python scripts (scripts/content/ogv2-wizarding-v3/f01..f04_*.py) locked to fable-city.json.
+Accordingly, the compiled manifest records method="procedural" (aiGenerated=False, no generative model field).
+All 15 terrain/floor structure kits are placed on the lower layer (place="ground", defaultLayer="lower",
+layerHome="lower"), with Black Lake preserving blocked passability on its lower-layer tiles.
+
+Note: Owner waivers for bundled/shared gating live separately under harness-data/object-gate/waivers/
+and are tied to explicit owner decisions; this script does not write or renew waivers.
 """
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -21,6 +29,9 @@ BUNDLE_DIR = ROOT / "tiledata" / "wizarding-ogv2-v3"
 PIECES_DIR = BUNDLE_DIR / "pieces"
 SPEC_PATH = BUNDLE_DIR / "spec.json"
 SEED_PATH = ROOT / "harness-data" / "object-gen-v2" / "seed.json"
+
+SOLID = {"up": False, "down": False, "left": False, "right": False}
+PROCEDURAL_ENGINE = "scripts/content/ogv2-wizarding-v3 (f01..f04_*.py)"
 
 ITEMS_META = [
     # Outdoor 4x4 Seamless Low-Contrast Terrains (7)
@@ -43,6 +54,45 @@ ITEMS_META = [
 ]
 
 
+def _postprocess_manifest(manifest_path: Path) -> None:
+    """Enforce lower-layer blocked passability on Black Lake and accurate procedural provenance."""
+    doc = json.loads(manifest_path.read_text(encoding="utf-8"))
+    doc["aiGenerated"] = False
+    doc["credits"] = PROCEDURAL_ENGINE
+    doc["description"] = f"Procedurally generated 4x4 seamless terrains & floors ({PROCEDURAL_ENGINE}, locked to fable-city.json)."
+    for asset in (doc.get("content", {}).get("assets") or {}).values():
+        asset["generation"] = {
+            "method": "procedural",
+            "engine": PROCEDURAL_ENGINE,
+        }
+
+    for ts in (doc.get("content", {}).get("tilesets") or {}).values():
+        kits = ts.get("structureKits") or []
+        pass_arr = ts.get("passability") or []
+        meta_arr = ts.get("tileMeta") or []
+        for kit in kits:
+            # Verify all 15 ground kits sit on the lower layer (upperTiles all -1)
+            if kit.get("ai", {}).get("layerHome") != "lower":
+                raise RuntimeError(f"Kit {kit.get('id')} must have layerHome='lower'")
+            for row in kit.get("rows") or []:
+                if any(t != -1 for t in (row.get("upperTiles") or [])):
+                    raise RuntimeError(f"Ground kit {kit.get('id')} has non-empty upperTiles: {row}")
+                if kit.get("id") == "wz-v3-ter-black-lake":
+                    for tid in row.get("tiles") or []:
+                        if tid >= 0:
+                            pass_arr[tid] = dict(SOLID)
+                            meta_arr[tid]["passage"] = "blocked"
+                            meta_arr[tid]["defaultLayer"] = "lower"
+                            meta_arr[tid]["role"] = "water"
+                else:
+                    for tid in row.get("tiles") or []:
+                        if tid >= 0:
+                            meta_arr[tid]["defaultLayer"] = "lower"
+                            meta_arr[tid]["role"] = "terrain"
+
+    manifest_path.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def main() -> None:
     if len(ITEMS_META) != 15:
         raise RuntimeError(f"Expected 15 items, got {len(ITEMS_META)}")
@@ -60,6 +110,7 @@ def main() -> None:
             "id": pid,
             "name": ko_name,
             "type": kind,
+            "place": "ground",
             "w": w,
             "h": h,
             "tags": tags,
@@ -71,29 +122,45 @@ def main() -> None:
     spec_doc = {
         "packId": "wizarding-ogv2-v3",
         "title": "마법학교·호그스미드 v3 바닥·오토타일 전면 재작화 15종 팩",
-        "summary": "Carbon Medium 1-pass 4x4(64px) 토로이달 심리스 저대비 야외 지형 7종(블롭 오토타일 원천) 및 실내 바닥 8종",
-        "model": "gemini-4-carbon (thought_level: medium)",
+        "summary": "4x4(64px) 토로이달 심리스 저대비 절차적 픽셀 야외 지형 7종(블롭 오토타일 원천) 및 실내 바닥 8종",
+        "method": "procedural",
+        "engine": PROCEDURAL_ENGINE,
+        "credits": PROCEDURAL_ENGINE,
         "license": "CC0",
-        "palette": "../../harness/object-gen-v2/palettes/fable-city.json",
+        "palette": str(
+            Path(os.path.relpath(ROOT / "harness" / "object-gen-v2" / "palettes" / "fable-city.json", BUNDLE_DIR))
+        ),
         "piecesDir": "pieces",
         "items": items,
     }
+    spec_text = json.dumps(spec_doc, ensure_ascii=False, indent=2) + "\n"
 
     dist_dir = BUNDLE_DIR / "dist-pack"
     with tempfile.TemporaryDirectory(prefix="dist-pack-stage-", dir=str(BUNDLE_DIR)) as tmp_str:
         tmp = Path(tmp_str)
+        # Stage spec.json inside tmp with symlinked pieces + absolute palette so live SPEC_PATH
+        # is untouched until pack + lower-layer postprocessing succeed!
+        os.symlink(PIECES_DIR, tmp / "pieces")
+        staged_spec_doc = dict(spec_doc, palette=str(ROOT / "harness" / "object-gen-v2" / "palettes" / "fable-city.json"))
         spec_tmp = tmp / "spec.json"
-        spec_tmp.write_text(json.dumps(spec_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        SPEC_PATH.write_text(spec_tmp.read_text(encoding="utf-8"), encoding="utf-8")
+        spec_tmp.write_text(json.dumps(staged_spec_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
         stage_out = tmp / "dist-pack"
         subprocess.run(
-            ["npm", "run", "-s", "harness", "--", "object-gen-v2", "pack", str(SPEC_PATH.relative_to(ROOT)), "--out", str(stage_out.relative_to(ROOT))],
+            ["npm", "run", "-s", "harness", "--", "object-gen-v2", "pack", str(spec_tmp.relative_to(ROOT)), "--out", str(stage_out.relative_to(ROOT))],
             cwd=ROOT,
             check=True,
         )
-        if not (stage_out / "manifest.json").is_file():
+        manifest_file = stage_out / "manifest.json"
+        if not manifest_file.is_file():
             raise RuntimeError("Pack failed to produce manifest.json in staging directory")
+        _postprocess_manifest(manifest_file)
+
+        # Atomically replace live spec.json and dist-pack only after staged pack succeeded
+        spec_replace_tmp = BUNDLE_DIR / ".spec.json.tmp"
+        spec_replace_tmp.write_text(spec_text, encoding="utf-8")
+        os.replace(spec_replace_tmp, SPEC_PATH)
+
         if dist_dir.exists():
             shutil.rmtree(dist_dir)
         shutil.move(str(stage_out), str(dist_dir))

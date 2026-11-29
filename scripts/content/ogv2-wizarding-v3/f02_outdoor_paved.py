@@ -377,6 +377,18 @@ def validate_terrain_64(
     lstar_grid = [[0.0] * 64 for _ in range(64)]
     l255_grid = [[0.0] * 64 for _ in range(64)]
     l100_vals: list[float] = []
+    oklab_l_vals: list[float] = []
+
+    def srgb_to_oklab_l100(c_rgb: RGB) -> float:
+        def lin(ch: int) -> float:
+            v = ch / 255.0
+            return v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4
+
+        lr, lg, lb = lin(c_rgb[0]), lin(c_rgb[1]), lin(c_rgb[2])
+        l_ = math.cbrt(0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb)
+        m_ = math.cbrt(0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb)
+        s_ = math.cbrt(0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb)
+        return 100.0 * (0.2104542553 * l_ + 0.7936177850 * m_ - 0.0040720468 * s_)
 
     for y in range(64):
         for x in range(64):
@@ -394,10 +406,14 @@ def validate_terrain_64(
             lstar_grid[y][x] = ls
             l255_grid[y][x] = l255
             l100_vals.append(luma_100(rgb))
+            oklab_l_vals.append(srgb_to_oklab_l100(rgb))
 
     flat_ls = [v for row in lstar_grid for v in row]
     span_lstar = max(flat_ls) - min(flat_ls)
     span_l100 = max(l100_vals) - min(l100_vals)
+    span_oklab_l = max(oklab_l_vals) - min(oklab_l_vals)
+    if span_oklab_l > 15.0:
+        raise ValueError(f"{path.name}: OKLab lightness span dL={span_oklab_l:.3f} exceeds 15.0")
     if span_lstar > 16.5:
         raise ValueError(f"{path.name}: CIE L* span {span_lstar:.2f} exceeds 16.5")
     if span_l100 > 16.5:

@@ -1,8 +1,8 @@
 {
   "schema": "oprn-store-pack/1",
   "title": "마법학교·호그스미드 v3 바닥·오토타일 전면 재작화 15종 팩",
-  "summary": "Carbon Medium 1-pass 4x4(64px) 토로이달 심리스 저대비 야외 지형 7종(블롭 오토타일 원천) 및 실내 바닥 8종",
-  "description": "Generated with object-gen-v2 0.1.0 (gemini-4-carbon (thought_level: medium)).",
+  "summary": "4x4(64px) 토로이달 심리스 저대비 절차적 픽셀 야외 지형 7종(블롭 오토타일 원천) 및 실내 바닥 8종",
+  "description": "Procedurally generated 4x4 seamless terrains & floors (scripts/content/ogv2-wizarding-v3 (f01..f04_*.py), locked to fable-city.json).",
   "tags": [
     "objects",
     "3/4",
@@ -10,15 +10,15 @@
   ],
   "kind": "tileset",
   "license": "CC0",
-  "aiGenerated": true,
-  "credits": "object-gen-v2 (gemini-4-carbon (thought_level: medium))",
+  "aiGenerated": false,
+  "credits": "scripts/content/ogv2-wizarding-v3 (f01..f04_*.py)",
   "content": {
     "assets": {
       "tex_wizarding-ogv2-v3": {
         "id": "tex_wizarding-ogv2-v3",
         "name": "wizarding-ogv2-v3.png",
         "kind": "tileset",
-        "blob": "b8114b24129ec5d72455415b9117f547a224efee02efa7fecd15748a1077a11d",
+        "blob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
         "mime": "image/png",
         "meta": {
           "width": 256,
@@ -28,9 +28,8 @@
           "frameCount": 240
         },
         "generation": {
-          "method": "generative-model",
-          "engine": "object-gen-v2 0.1.0",
-          "model": "gemini-4-carbon (thought_level: medium)"
+          "method": "procedural",
+          "engine": "scripts/content/ogv2-wizarding-v3 (f01..f04_*.py)"
         }
       }
     },
@@ -1489,38 +1488,6 @@
           }
         ],
         "priority": [
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
           "lower",
           "lower",
           "lower",
@@ -1537,198 +1504,230 @@
           "lower",
           "lower",
           "lower",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper"
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower"
         ],
         "terrain": [
           0,
@@ -1976,9 +1975,9 @@
           {
             "label": "스코틀랜드 고원 잔잔한 이끼 잔디 (1,1)",
             "description": "Part of kit wz-v3-ter-highland-grass. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "마법학교",
               "잔디",
@@ -1991,9 +1990,9 @@
           {
             "label": "스코틀랜드 고원 잔잔한 이끼 잔디 (2,1)",
             "description": "Part of kit wz-v3-ter-highland-grass. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "마법학교",
               "잔디",
@@ -2006,9 +2005,9 @@
           {
             "label": "스코틀랜드 고원 잔잔한 이끼 잔디 (3,1)",
             "description": "Part of kit wz-v3-ter-highland-grass. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "마법학교",
               "잔디",
@@ -2021,9 +2020,9 @@
           {
             "label": "스코틀랜드 고원 잔잔한 이끼 잔디 (4,1)",
             "description": "Part of kit wz-v3-ter-highland-grass. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "마법학교",
               "잔디",
@@ -2036,9 +2035,9 @@
           {
             "label": "스코틀랜드 고원 잔잔한 이끼 잔디 (1,2)",
             "description": "Part of kit wz-v3-ter-highland-grass. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "마법학교",
               "잔디",
@@ -2051,9 +2050,9 @@
           {
             "label": "스코틀랜드 고원 잔잔한 이끼 잔디 (2,2)",
             "description": "Part of kit wz-v3-ter-highland-grass. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "마법학교",
               "잔디",
@@ -2066,9 +2065,9 @@
           {
             "label": "스코틀랜드 고원 잔잔한 이끼 잔디 (3,2)",
             "description": "Part of kit wz-v3-ter-highland-grass. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "마법학교",
               "잔디",
@@ -2081,9 +2080,9 @@
           {
             "label": "스코틀랜드 고원 잔잔한 이끼 잔디 (4,2)",
             "description": "Part of kit wz-v3-ter-highland-grass. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "마법학교",
               "잔디",
@@ -2096,9 +2095,9 @@
           {
             "label": "스코틀랜드 고원 잔잔한 이끼 잔디 (1,3)",
             "description": "Part of kit wz-v3-ter-highland-grass. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "마법학교",
               "잔디",
@@ -2111,9 +2110,9 @@
           {
             "label": "스코틀랜드 고원 잔잔한 이끼 잔디 (2,3)",
             "description": "Part of kit wz-v3-ter-highland-grass. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "마법학교",
               "잔디",
@@ -2126,9 +2125,9 @@
           {
             "label": "스코틀랜드 고원 잔잔한 이끼 잔디 (3,3)",
             "description": "Part of kit wz-v3-ter-highland-grass. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "마법학교",
               "잔디",
@@ -2141,9 +2140,9 @@
           {
             "label": "스코틀랜드 고원 잔잔한 이끼 잔디 (4,3)",
             "description": "Part of kit wz-v3-ter-highland-grass. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "마법학교",
               "잔디",
@@ -2156,9 +2155,9 @@
           {
             "label": "스코틀랜드 고원 잔잔한 이끼 잔디 (1,4)",
             "description": "Part of kit wz-v3-ter-highland-grass. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "마법학교",
               "잔디",
@@ -2171,9 +2170,9 @@
           {
             "label": "스코틀랜드 고원 잔잔한 이끼 잔디 (2,4)",
             "description": "Part of kit wz-v3-ter-highland-grass. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "마법학교",
               "잔디",
@@ -2186,9 +2185,9 @@
           {
             "label": "스코틀랜드 고원 잔잔한 이끼 잔디 (3,4)",
             "description": "Part of kit wz-v3-ter-highland-grass. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "마법학교",
               "잔디",
@@ -2201,9 +2200,9 @@
           {
             "label": "스코틀랜드 고원 잔잔한 이끼 잔디 (4,4)",
             "description": "Part of kit wz-v3-ter-highland-grass. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "마법학교",
               "잔디",
@@ -2216,9 +2215,9 @@
           {
             "label": "호그스미드 겨울 소복한 설원 바탕 (1,1)",
             "description": "Part of kit wz-v3-ter-snowfield. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "호그스미드",
               "눈밭",
@@ -2231,9 +2230,9 @@
           {
             "label": "호그스미드 겨울 소복한 설원 바탕 (2,1)",
             "description": "Part of kit wz-v3-ter-snowfield. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "호그스미드",
               "눈밭",
@@ -2246,9 +2245,9 @@
           {
             "label": "호그스미드 겨울 소복한 설원 바탕 (3,1)",
             "description": "Part of kit wz-v3-ter-snowfield. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "호그스미드",
               "눈밭",
@@ -2261,9 +2260,9 @@
           {
             "label": "호그스미드 겨울 소복한 설원 바탕 (4,1)",
             "description": "Part of kit wz-v3-ter-snowfield. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "호그스미드",
               "눈밭",
@@ -2276,9 +2275,9 @@
           {
             "label": "호그스미드 겨울 소복한 설원 바탕 (1,2)",
             "description": "Part of kit wz-v3-ter-snowfield. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "호그스미드",
               "눈밭",
@@ -2291,9 +2290,9 @@
           {
             "label": "호그스미드 겨울 소복한 설원 바탕 (2,2)",
             "description": "Part of kit wz-v3-ter-snowfield. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "호그스미드",
               "눈밭",
@@ -2306,9 +2305,9 @@
           {
             "label": "호그스미드 겨울 소복한 설원 바탕 (3,2)",
             "description": "Part of kit wz-v3-ter-snowfield. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "호그스미드",
               "눈밭",
@@ -2321,9 +2320,9 @@
           {
             "label": "호그스미드 겨울 소복한 설원 바탕 (4,2)",
             "description": "Part of kit wz-v3-ter-snowfield. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "호그스미드",
               "눈밭",
@@ -2336,9 +2335,9 @@
           {
             "label": "호그스미드 겨울 소복한 설원 바탕 (1,3)",
             "description": "Part of kit wz-v3-ter-snowfield. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "호그스미드",
               "눈밭",
@@ -2351,9 +2350,9 @@
           {
             "label": "호그스미드 겨울 소복한 설원 바탕 (2,3)",
             "description": "Part of kit wz-v3-ter-snowfield. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "호그스미드",
               "눈밭",
@@ -2366,9 +2365,9 @@
           {
             "label": "호그스미드 겨울 소복한 설원 바탕 (3,3)",
             "description": "Part of kit wz-v3-ter-snowfield. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "호그스미드",
               "눈밭",
@@ -2381,9 +2380,9 @@
           {
             "label": "호그스미드 겨울 소복한 설원 바탕 (4,3)",
             "description": "Part of kit wz-v3-ter-snowfield. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "호그스미드",
               "눈밭",
@@ -2396,9 +2395,9 @@
           {
             "label": "호그스미드 겨울 소복한 설원 바탕 (1,4)",
             "description": "Part of kit wz-v3-ter-snowfield. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "호그스미드",
               "눈밭",
@@ -2411,9 +2410,9 @@
           {
             "label": "호그스미드 겨울 소복한 설원 바탕 (2,4)",
             "description": "Part of kit wz-v3-ter-snowfield. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "호그스미드",
               "눈밭",
@@ -2426,9 +2425,9 @@
           {
             "label": "호그스미드 겨울 소복한 설원 바탕 (3,4)",
             "description": "Part of kit wz-v3-ter-snowfield. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "호그스미드",
               "눈밭",
@@ -2441,9 +2440,9 @@
           {
             "label": "호그스미드 겨울 소복한 설원 바탕 (4,4)",
             "description": "Part of kit wz-v3-ter-snowfield. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "호그스미드",
               "눈밭",
@@ -2456,9 +2455,9 @@
           {
             "label": "검은 호수 잔잔한 심연 수면 (1,1)",
             "description": "Part of kit wz-v3-ter-black-lake. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "water",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "검은호수",
               "물",
@@ -2471,9 +2470,9 @@
           {
             "label": "검은 호수 잔잔한 심연 수면 (2,1)",
             "description": "Part of kit wz-v3-ter-black-lake. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "water",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "검은호수",
               "물",
@@ -2486,9 +2485,9 @@
           {
             "label": "검은 호수 잔잔한 심연 수면 (3,1)",
             "description": "Part of kit wz-v3-ter-black-lake. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "water",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "검은호수",
               "물",
@@ -2501,9 +2500,9 @@
           {
             "label": "검은 호수 잔잔한 심연 수면 (4,1)",
             "description": "Part of kit wz-v3-ter-black-lake. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "water",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "검은호수",
               "물",
@@ -2516,9 +2515,9 @@
           {
             "label": "검은 호수 잔잔한 심연 수면 (1,2)",
             "description": "Part of kit wz-v3-ter-black-lake. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "water",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "검은호수",
               "물",
@@ -2531,9 +2530,9 @@
           {
             "label": "검은 호수 잔잔한 심연 수면 (2,2)",
             "description": "Part of kit wz-v3-ter-black-lake. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "water",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "검은호수",
               "물",
@@ -2546,9 +2545,9 @@
           {
             "label": "검은 호수 잔잔한 심연 수면 (3,2)",
             "description": "Part of kit wz-v3-ter-black-lake. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "water",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "검은호수",
               "물",
@@ -2561,9 +2560,9 @@
           {
             "label": "검은 호수 잔잔한 심연 수면 (4,2)",
             "description": "Part of kit wz-v3-ter-black-lake. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "water",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "검은호수",
               "물",
@@ -2576,9 +2575,9 @@
           {
             "label": "검은 호수 잔잔한 심연 수면 (1,3)",
             "description": "Part of kit wz-v3-ter-black-lake. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "water",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "검은호수",
               "물",
@@ -2591,9 +2590,9 @@
           {
             "label": "검은 호수 잔잔한 심연 수면 (2,3)",
             "description": "Part of kit wz-v3-ter-black-lake. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "water",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "검은호수",
               "물",
@@ -2606,9 +2605,9 @@
           {
             "label": "검은 호수 잔잔한 심연 수면 (3,3)",
             "description": "Part of kit wz-v3-ter-black-lake. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "water",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "검은호수",
               "물",
@@ -2621,9 +2620,9 @@
           {
             "label": "검은 호수 잔잔한 심연 수면 (4,3)",
             "description": "Part of kit wz-v3-ter-black-lake. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "water",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "검은호수",
               "물",
@@ -2636,9 +2635,9 @@
           {
             "label": "검은 호수 잔잔한 심연 수면 (1,4)",
             "description": "Part of kit wz-v3-ter-black-lake. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "water",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "검은호수",
               "물",
@@ -2651,9 +2650,9 @@
           {
             "label": "검은 호수 잔잔한 심연 수면 (2,4)",
             "description": "Part of kit wz-v3-ter-black-lake. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "water",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "검은호수",
               "물",
@@ -2666,9 +2665,9 @@
           {
             "label": "검은 호수 잔잔한 심연 수면 (3,4)",
             "description": "Part of kit wz-v3-ter-black-lake. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "water",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "검은호수",
               "물",
@@ -2681,9 +2680,9 @@
           {
             "label": "검은 호수 잔잔한 심연 수면 (4,4)",
             "description": "Part of kit wz-v3-ter-black-lake. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "water",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "검은호수",
               "물",
@@ -2696,9 +2695,9 @@
           {
             "label": "금지된 숲 이끼 낀 오솔길 흙바닥 (1,1)",
             "description": "Part of kit wz-v3-ter-forest-dirt. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "금지된숲",
               "흙길",
@@ -2711,9 +2710,9 @@
           {
             "label": "금지된 숲 이끼 낀 오솔길 흙바닥 (2,1)",
             "description": "Part of kit wz-v3-ter-forest-dirt. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "금지된숲",
               "흙길",
@@ -2726,9 +2725,9 @@
           {
             "label": "금지된 숲 이끼 낀 오솔길 흙바닥 (3,1)",
             "description": "Part of kit wz-v3-ter-forest-dirt. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "금지된숲",
               "흙길",
@@ -2741,9 +2740,9 @@
           {
             "label": "금지된 숲 이끼 낀 오솔길 흙바닥 (4,1)",
             "description": "Part of kit wz-v3-ter-forest-dirt. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "금지된숲",
               "흙길",
@@ -2756,9 +2755,9 @@
           {
             "label": "금지된 숲 이끼 낀 오솔길 흙바닥 (1,2)",
             "description": "Part of kit wz-v3-ter-forest-dirt. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "금지된숲",
               "흙길",
@@ -2771,9 +2770,9 @@
           {
             "label": "금지된 숲 이끼 낀 오솔길 흙바닥 (2,2)",
             "description": "Part of kit wz-v3-ter-forest-dirt. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "금지된숲",
               "흙길",
@@ -2786,9 +2785,9 @@
           {
             "label": "금지된 숲 이끼 낀 오솔길 흙바닥 (3,2)",
             "description": "Part of kit wz-v3-ter-forest-dirt. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "금지된숲",
               "흙길",
@@ -2801,9 +2800,9 @@
           {
             "label": "금지된 숲 이끼 낀 오솔길 흙바닥 (4,2)",
             "description": "Part of kit wz-v3-ter-forest-dirt. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "금지된숲",
               "흙길",
@@ -2816,9 +2815,9 @@
           {
             "label": "금지된 숲 이끼 낀 오솔길 흙바닥 (1,3)",
             "description": "Part of kit wz-v3-ter-forest-dirt. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "금지된숲",
               "흙길",
@@ -2831,9 +2830,9 @@
           {
             "label": "금지된 숲 이끼 낀 오솔길 흙바닥 (2,3)",
             "description": "Part of kit wz-v3-ter-forest-dirt. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "금지된숲",
               "흙길",
@@ -2846,9 +2845,9 @@
           {
             "label": "금지된 숲 이끼 낀 오솔길 흙바닥 (3,3)",
             "description": "Part of kit wz-v3-ter-forest-dirt. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "금지된숲",
               "흙길",
@@ -2861,9 +2860,9 @@
           {
             "label": "금지된 숲 이끼 낀 오솔길 흙바닥 (4,3)",
             "description": "Part of kit wz-v3-ter-forest-dirt. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "금지된숲",
               "흙길",
@@ -2876,9 +2875,9 @@
           {
             "label": "금지된 숲 이끼 낀 오솔길 흙바닥 (1,4)",
             "description": "Part of kit wz-v3-ter-forest-dirt. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "금지된숲",
               "흙길",
@@ -2891,9 +2890,9 @@
           {
             "label": "금지된 숲 이끼 낀 오솔길 흙바닥 (2,4)",
             "description": "Part of kit wz-v3-ter-forest-dirt. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "금지된숲",
               "흙길",
@@ -2906,9 +2905,9 @@
           {
             "label": "금지된 숲 이끼 낀 오솔길 흙바닥 (3,4)",
             "description": "Part of kit wz-v3-ter-forest-dirt. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "금지된숲",
               "흙길",
@@ -2921,9 +2920,9 @@
           {
             "label": "금지된 숲 이끼 낀 오솔길 흙바닥 (4,4)",
             "description": "Part of kit wz-v3-ter-forest-dirt. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "금지된숲",
               "흙길",
@@ -2936,9 +2935,9 @@
           {
             "label": "마법학교 안뜰 넓은 석회암 판석 길 (1,1)",
             "description": "Part of kit wz-v3-ter-flagstone-road. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "마법학교",
               "포석",
@@ -2952,9 +2951,9 @@
           {
             "label": "마법학교 안뜰 넓은 석회암 판석 길 (2,1)",
             "description": "Part of kit wz-v3-ter-flagstone-road. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "마법학교",
               "포석",
@@ -2968,9 +2967,9 @@
           {
             "label": "마법학교 안뜰 넓은 석회암 판석 길 (3,1)",
             "description": "Part of kit wz-v3-ter-flagstone-road. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "마법학교",
               "포석",
@@ -2984,9 +2983,9 @@
           {
             "label": "마법학교 안뜰 넓은 석회암 판석 길 (4,1)",
             "description": "Part of kit wz-v3-ter-flagstone-road. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "마법학교",
               "포석",
@@ -3000,9 +2999,9 @@
           {
             "label": "마법학교 안뜰 넓은 석회암 판석 길 (1,2)",
             "description": "Part of kit wz-v3-ter-flagstone-road. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "마법학교",
               "포석",
@@ -3016,9 +3015,9 @@
           {
             "label": "마법학교 안뜰 넓은 석회암 판석 길 (2,2)",
             "description": "Part of kit wz-v3-ter-flagstone-road. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "마법학교",
               "포석",
@@ -3032,9 +3031,9 @@
           {
             "label": "마법학교 안뜰 넓은 석회암 판석 길 (3,2)",
             "description": "Part of kit wz-v3-ter-flagstone-road. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "마법학교",
               "포석",
@@ -3048,9 +3047,9 @@
           {
             "label": "마법학교 안뜰 넓은 석회암 판석 길 (4,2)",
             "description": "Part of kit wz-v3-ter-flagstone-road. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "마법학교",
               "포석",
@@ -3064,9 +3063,9 @@
           {
             "label": "마법학교 안뜰 넓은 석회암 판석 길 (1,3)",
             "description": "Part of kit wz-v3-ter-flagstone-road. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "마법학교",
               "포석",
@@ -3080,9 +3079,9 @@
           {
             "label": "마법학교 안뜰 넓은 석회암 판석 길 (2,3)",
             "description": "Part of kit wz-v3-ter-flagstone-road. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "마법학교",
               "포석",
@@ -3096,9 +3095,9 @@
           {
             "label": "마법학교 안뜰 넓은 석회암 판석 길 (3,3)",
             "description": "Part of kit wz-v3-ter-flagstone-road. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "마법학교",
               "포석",
@@ -3112,9 +3111,9 @@
           {
             "label": "마법학교 안뜰 넓은 석회암 판석 길 (4,3)",
             "description": "Part of kit wz-v3-ter-flagstone-road. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "마법학교",
               "포석",
@@ -3128,9 +3127,9 @@
           {
             "label": "마법학교 안뜰 넓은 석회암 판석 길 (1,4)",
             "description": "Part of kit wz-v3-ter-flagstone-road. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "마법학교",
               "포석",
@@ -3144,9 +3143,9 @@
           {
             "label": "마법학교 안뜰 넓은 석회암 판석 길 (2,4)",
             "description": "Part of kit wz-v3-ter-flagstone-road. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "마법학교",
               "포석",
@@ -3160,9 +3159,9 @@
           {
             "label": "마법학교 안뜰 넓은 석회암 판석 길 (3,4)",
             "description": "Part of kit wz-v3-ter-flagstone-road. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "마법학교",
               "포석",
@@ -3176,9 +3175,9 @@
           {
             "label": "마법학교 안뜰 넓은 석회암 판석 길 (4,4)",
             "description": "Part of kit wz-v3-ter-flagstone-road. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "마법학교",
               "포석",
@@ -3192,9 +3191,9 @@
           {
             "label": "호그스미드 눈 쓸어낸 둥근 조약돌 길 (1,1)",
             "description": "Part of kit wz-v3-ter-snow-cobble. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "호그스미드",
               "조약돌",
@@ -3208,9 +3207,9 @@
           {
             "label": "호그스미드 눈 쓸어낸 둥근 조약돌 길 (2,1)",
             "description": "Part of kit wz-v3-ter-snow-cobble. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "호그스미드",
               "조약돌",
@@ -3224,9 +3223,9 @@
           {
             "label": "호그스미드 눈 쓸어낸 둥근 조약돌 길 (3,1)",
             "description": "Part of kit wz-v3-ter-snow-cobble. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "호그스미드",
               "조약돌",
@@ -3240,9 +3239,9 @@
           {
             "label": "호그스미드 눈 쓸어낸 둥근 조약돌 길 (4,1)",
             "description": "Part of kit wz-v3-ter-snow-cobble. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "호그스미드",
               "조약돌",
@@ -3256,9 +3255,9 @@
           {
             "label": "호그스미드 눈 쓸어낸 둥근 조약돌 길 (1,2)",
             "description": "Part of kit wz-v3-ter-snow-cobble. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "호그스미드",
               "조약돌",
@@ -3272,9 +3271,9 @@
           {
             "label": "호그스미드 눈 쓸어낸 둥근 조약돌 길 (2,2)",
             "description": "Part of kit wz-v3-ter-snow-cobble. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "호그스미드",
               "조약돌",
@@ -3288,9 +3287,9 @@
           {
             "label": "호그스미드 눈 쓸어낸 둥근 조약돌 길 (3,2)",
             "description": "Part of kit wz-v3-ter-snow-cobble. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "호그스미드",
               "조약돌",
@@ -3304,9 +3303,9 @@
           {
             "label": "호그스미드 눈 쓸어낸 둥근 조약돌 길 (4,2)",
             "description": "Part of kit wz-v3-ter-snow-cobble. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "호그스미드",
               "조약돌",
@@ -3320,9 +3319,9 @@
           {
             "label": "호그스미드 눈 쓸어낸 둥근 조약돌 길 (1,3)",
             "description": "Part of kit wz-v3-ter-snow-cobble. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "호그스미드",
               "조약돌",
@@ -3336,9 +3335,9 @@
           {
             "label": "호그스미드 눈 쓸어낸 둥근 조약돌 길 (2,3)",
             "description": "Part of kit wz-v3-ter-snow-cobble. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "호그스미드",
               "조약돌",
@@ -3352,9 +3351,9 @@
           {
             "label": "호그스미드 눈 쓸어낸 둥근 조약돌 길 (3,3)",
             "description": "Part of kit wz-v3-ter-snow-cobble. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "호그스미드",
               "조약돌",
@@ -3368,9 +3367,9 @@
           {
             "label": "호그스미드 눈 쓸어낸 둥근 조약돌 길 (4,3)",
             "description": "Part of kit wz-v3-ter-snow-cobble. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "호그스미드",
               "조약돌",
@@ -3384,9 +3383,9 @@
           {
             "label": "호그스미드 눈 쓸어낸 둥근 조약돌 길 (1,4)",
             "description": "Part of kit wz-v3-ter-snow-cobble. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "호그스미드",
               "조약돌",
@@ -3400,9 +3399,9 @@
           {
             "label": "호그스미드 눈 쓸어낸 둥근 조약돌 길 (2,4)",
             "description": "Part of kit wz-v3-ter-snow-cobble. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "호그스미드",
               "조약돌",
@@ -3416,9 +3415,9 @@
           {
             "label": "호그스미드 눈 쓸어낸 둥근 조약돌 길 (3,4)",
             "description": "Part of kit wz-v3-ter-snow-cobble. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "호그스미드",
               "조약돌",
@@ -3432,9 +3431,9 @@
           {
             "label": "호그스미드 눈 쓸어낸 둥근 조약돌 길 (4,4)",
             "description": "Part of kit wz-v3-ter-snow-cobble. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "호그스미드",
               "조약돌",
@@ -3448,9 +3447,9 @@
           {
             "label": "퀴디치 경기장 줄깎기 잔디 구장 바닥 (1,1)",
             "description": "Part of kit wz-v3-ter-quidditch-turf. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "퀴디치",
               "잔디",
@@ -3463,9 +3462,9 @@
           {
             "label": "퀴디치 경기장 줄깎기 잔디 구장 바닥 (2,1)",
             "description": "Part of kit wz-v3-ter-quidditch-turf. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "퀴디치",
               "잔디",
@@ -3478,9 +3477,9 @@
           {
             "label": "퀴디치 경기장 줄깎기 잔디 구장 바닥 (3,1)",
             "description": "Part of kit wz-v3-ter-quidditch-turf. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "퀴디치",
               "잔디",
@@ -3493,9 +3492,9 @@
           {
             "label": "퀴디치 경기장 줄깎기 잔디 구장 바닥 (4,1)",
             "description": "Part of kit wz-v3-ter-quidditch-turf. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "퀴디치",
               "잔디",
@@ -3508,9 +3507,9 @@
           {
             "label": "퀴디치 경기장 줄깎기 잔디 구장 바닥 (1,2)",
             "description": "Part of kit wz-v3-ter-quidditch-turf. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "퀴디치",
               "잔디",
@@ -3523,9 +3522,9 @@
           {
             "label": "퀴디치 경기장 줄깎기 잔디 구장 바닥 (2,2)",
             "description": "Part of kit wz-v3-ter-quidditch-turf. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "퀴디치",
               "잔디",
@@ -3538,9 +3537,9 @@
           {
             "label": "퀴디치 경기장 줄깎기 잔디 구장 바닥 (3,2)",
             "description": "Part of kit wz-v3-ter-quidditch-turf. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "퀴디치",
               "잔디",
@@ -3553,9 +3552,9 @@
           {
             "label": "퀴디치 경기장 줄깎기 잔디 구장 바닥 (4,2)",
             "description": "Part of kit wz-v3-ter-quidditch-turf. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "퀴디치",
               "잔디",
@@ -3568,9 +3567,9 @@
           {
             "label": "퀴디치 경기장 줄깎기 잔디 구장 바닥 (1,3)",
             "description": "Part of kit wz-v3-ter-quidditch-turf. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "퀴디치",
               "잔디",
@@ -3583,9 +3582,9 @@
           {
             "label": "퀴디치 경기장 줄깎기 잔디 구장 바닥 (2,3)",
             "description": "Part of kit wz-v3-ter-quidditch-turf. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "퀴디치",
               "잔디",
@@ -3598,9 +3597,9 @@
           {
             "label": "퀴디치 경기장 줄깎기 잔디 구장 바닥 (3,3)",
             "description": "Part of kit wz-v3-ter-quidditch-turf. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "퀴디치",
               "잔디",
@@ -3613,9 +3612,9 @@
           {
             "label": "퀴디치 경기장 줄깎기 잔디 구장 바닥 (4,3)",
             "description": "Part of kit wz-v3-ter-quidditch-turf. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "퀴디치",
               "잔디",
@@ -3628,9 +3627,9 @@
           {
             "label": "퀴디치 경기장 줄깎기 잔디 구장 바닥 (1,4)",
             "description": "Part of kit wz-v3-ter-quidditch-turf. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "퀴디치",
               "잔디",
@@ -3643,9 +3642,9 @@
           {
             "label": "퀴디치 경기장 줄깎기 잔디 구장 바닥 (2,4)",
             "description": "Part of kit wz-v3-ter-quidditch-turf. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "퀴디치",
               "잔디",
@@ -3658,9 +3657,9 @@
           {
             "label": "퀴디치 경기장 줄깎기 잔디 구장 바닥 (3,4)",
             "description": "Part of kit wz-v3-ter-quidditch-turf. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "퀴디치",
               "잔디",
@@ -3673,9 +3672,9 @@
           {
             "label": "퀴디치 경기장 줄깎기 잔디 구장 바닥 (4,4)",
             "description": "Part of kit wz-v3-ter-quidditch-turf. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "퀴디치",
               "잔디",
@@ -3688,9 +3687,9 @@
           {
             "label": "대연회장·회랑 넓은 석회암 슬래브 바닥 (1,1)",
             "description": "Part of kit wz-v3-in-floor-flagstone. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "대연회장",
@@ -3703,9 +3702,9 @@
           {
             "label": "대연회장·회랑 넓은 석회암 슬래브 바닥 (2,1)",
             "description": "Part of kit wz-v3-in-floor-flagstone. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "대연회장",
@@ -3718,9 +3717,9 @@
           {
             "label": "대연회장·회랑 넓은 석회암 슬래브 바닥 (3,1)",
             "description": "Part of kit wz-v3-in-floor-flagstone. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "대연회장",
@@ -3733,9 +3732,9 @@
           {
             "label": "대연회장·회랑 넓은 석회암 슬래브 바닥 (4,1)",
             "description": "Part of kit wz-v3-in-floor-flagstone. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "대연회장",
@@ -3748,9 +3747,9 @@
           {
             "label": "대연회장·회랑 넓은 석회암 슬래브 바닥 (1,2)",
             "description": "Part of kit wz-v3-in-floor-flagstone. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "대연회장",
@@ -3763,9 +3762,9 @@
           {
             "label": "대연회장·회랑 넓은 석회암 슬래브 바닥 (2,2)",
             "description": "Part of kit wz-v3-in-floor-flagstone. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "대연회장",
@@ -3778,9 +3777,9 @@
           {
             "label": "대연회장·회랑 넓은 석회암 슬래브 바닥 (3,2)",
             "description": "Part of kit wz-v3-in-floor-flagstone. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "대연회장",
@@ -3793,9 +3792,9 @@
           {
             "label": "대연회장·회랑 넓은 석회암 슬래브 바닥 (4,2)",
             "description": "Part of kit wz-v3-in-floor-flagstone. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "대연회장",
@@ -3808,9 +3807,9 @@
           {
             "label": "대연회장·회랑 넓은 석회암 슬래브 바닥 (1,3)",
             "description": "Part of kit wz-v3-in-floor-flagstone. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "대연회장",
@@ -3823,9 +3822,9 @@
           {
             "label": "대연회장·회랑 넓은 석회암 슬래브 바닥 (2,3)",
             "description": "Part of kit wz-v3-in-floor-flagstone. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "대연회장",
@@ -3838,9 +3837,9 @@
           {
             "label": "대연회장·회랑 넓은 석회암 슬래브 바닥 (3,3)",
             "description": "Part of kit wz-v3-in-floor-flagstone. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "대연회장",
@@ -3853,9 +3852,9 @@
           {
             "label": "대연회장·회랑 넓은 석회암 슬래브 바닥 (4,3)",
             "description": "Part of kit wz-v3-in-floor-flagstone. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "대연회장",
@@ -3868,9 +3867,9 @@
           {
             "label": "대연회장·회랑 넓은 석회암 슬래브 바닥 (1,4)",
             "description": "Part of kit wz-v3-in-floor-flagstone. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "대연회장",
@@ -3883,9 +3882,9 @@
           {
             "label": "대연회장·회랑 넓은 석회암 슬래브 바닥 (2,4)",
             "description": "Part of kit wz-v3-in-floor-flagstone. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "대연회장",
@@ -3898,9 +3897,9 @@
           {
             "label": "대연회장·회랑 넓은 석회암 슬래브 바닥 (3,4)",
             "description": "Part of kit wz-v3-in-floor-flagstone. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "대연회장",
@@ -3913,9 +3912,9 @@
           {
             "label": "대연회장·회랑 넓은 석회암 슬래브 바닥 (4,4)",
             "description": "Part of kit wz-v3-in-floor-flagstone. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "대연회장",
@@ -3928,9 +3927,9 @@
           {
             "label": "교실·도서관·주점 긴 참나무 널마루 (1,1)",
             "description": "Part of kit wz-v3-in-floor-oak-wide. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "마루",
@@ -3944,9 +3943,9 @@
           {
             "label": "교실·도서관·주점 긴 참나무 널마루 (2,1)",
             "description": "Part of kit wz-v3-in-floor-oak-wide. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "마루",
@@ -3960,9 +3959,9 @@
           {
             "label": "교실·도서관·주점 긴 참나무 널마루 (3,1)",
             "description": "Part of kit wz-v3-in-floor-oak-wide. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "마루",
@@ -3976,9 +3975,9 @@
           {
             "label": "교실·도서관·주점 긴 참나무 널마루 (4,1)",
             "description": "Part of kit wz-v3-in-floor-oak-wide. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "마루",
@@ -3992,9 +3991,9 @@
           {
             "label": "교실·도서관·주점 긴 참나무 널마루 (1,2)",
             "description": "Part of kit wz-v3-in-floor-oak-wide. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "마루",
@@ -4008,9 +4007,9 @@
           {
             "label": "교실·도서관·주점 긴 참나무 널마루 (2,2)",
             "description": "Part of kit wz-v3-in-floor-oak-wide. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "마루",
@@ -4024,9 +4023,9 @@
           {
             "label": "교실·도서관·주점 긴 참나무 널마루 (3,2)",
             "description": "Part of kit wz-v3-in-floor-oak-wide. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "마루",
@@ -4040,9 +4039,9 @@
           {
             "label": "교실·도서관·주점 긴 참나무 널마루 (4,2)",
             "description": "Part of kit wz-v3-in-floor-oak-wide. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "마루",
@@ -4056,9 +4055,9 @@
           {
             "label": "교실·도서관·주점 긴 참나무 널마루 (1,3)",
             "description": "Part of kit wz-v3-in-floor-oak-wide. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "마루",
@@ -4072,9 +4071,9 @@
           {
             "label": "교실·도서관·주점 긴 참나무 널마루 (2,3)",
             "description": "Part of kit wz-v3-in-floor-oak-wide. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "마루",
@@ -4088,9 +4087,9 @@
           {
             "label": "교실·도서관·주점 긴 참나무 널마루 (3,3)",
             "description": "Part of kit wz-v3-in-floor-oak-wide. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "마루",
@@ -4104,9 +4103,9 @@
           {
             "label": "교실·도서관·주점 긴 참나무 널마루 (4,3)",
             "description": "Part of kit wz-v3-in-floor-oak-wide. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "마루",
@@ -4120,9 +4119,9 @@
           {
             "label": "교실·도서관·주점 긴 참나무 널마루 (1,4)",
             "description": "Part of kit wz-v3-in-floor-oak-wide. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "마루",
@@ -4136,9 +4135,9 @@
           {
             "label": "교실·도서관·주점 긴 참나무 널마루 (2,4)",
             "description": "Part of kit wz-v3-in-floor-oak-wide. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "마루",
@@ -4152,9 +4151,9 @@
           {
             "label": "교실·도서관·주점 긴 참나무 널마루 (3,4)",
             "description": "Part of kit wz-v3-in-floor-oak-wide. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "마루",
@@ -4168,9 +4167,9 @@
           {
             "label": "교실·도서관·주점 긴 참나무 널마루 (4,4)",
             "description": "Part of kit wz-v3-in-floor-oak-wide. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "마루",
@@ -4184,9 +4183,9 @@
           {
             "label": "기숙사·휴게실 톤온톤 버건디 능직 양탄자 (1,1)",
             "description": "Part of kit wz-v3-in-floor-carpet-burgundy. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "기숙사",
@@ -4200,9 +4199,9 @@
           {
             "label": "기숙사·휴게실 톤온톤 버건디 능직 양탄자 (2,1)",
             "description": "Part of kit wz-v3-in-floor-carpet-burgundy. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "기숙사",
@@ -4216,9 +4215,9 @@
           {
             "label": "기숙사·휴게실 톤온톤 버건디 능직 양탄자 (3,1)",
             "description": "Part of kit wz-v3-in-floor-carpet-burgundy. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "기숙사",
@@ -4232,9 +4231,9 @@
           {
             "label": "기숙사·휴게실 톤온톤 버건디 능직 양탄자 (4,1)",
             "description": "Part of kit wz-v3-in-floor-carpet-burgundy. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "기숙사",
@@ -4248,9 +4247,9 @@
           {
             "label": "기숙사·휴게실 톤온톤 버건디 능직 양탄자 (1,2)",
             "description": "Part of kit wz-v3-in-floor-carpet-burgundy. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "기숙사",
@@ -4264,9 +4263,9 @@
           {
             "label": "기숙사·휴게실 톤온톤 버건디 능직 양탄자 (2,2)",
             "description": "Part of kit wz-v3-in-floor-carpet-burgundy. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "기숙사",
@@ -4280,9 +4279,9 @@
           {
             "label": "기숙사·휴게실 톤온톤 버건디 능직 양탄자 (3,2)",
             "description": "Part of kit wz-v3-in-floor-carpet-burgundy. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "기숙사",
@@ -4296,9 +4295,9 @@
           {
             "label": "기숙사·휴게실 톤온톤 버건디 능직 양탄자 (4,2)",
             "description": "Part of kit wz-v3-in-floor-carpet-burgundy. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "기숙사",
@@ -4312,9 +4311,9 @@
           {
             "label": "기숙사·휴게실 톤온톤 버건디 능직 양탄자 (1,3)",
             "description": "Part of kit wz-v3-in-floor-carpet-burgundy. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "기숙사",
@@ -4328,9 +4327,9 @@
           {
             "label": "기숙사·휴게실 톤온톤 버건디 능직 양탄자 (2,3)",
             "description": "Part of kit wz-v3-in-floor-carpet-burgundy. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "기숙사",
@@ -4344,9 +4343,9 @@
           {
             "label": "기숙사·휴게실 톤온톤 버건디 능직 양탄자 (3,3)",
             "description": "Part of kit wz-v3-in-floor-carpet-burgundy. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "기숙사",
@@ -4360,9 +4359,9 @@
           {
             "label": "기숙사·휴게실 톤온톤 버건디 능직 양탄자 (4,3)",
             "description": "Part of kit wz-v3-in-floor-carpet-burgundy. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "기숙사",
@@ -4376,9 +4375,9 @@
           {
             "label": "기숙사·휴게실 톤온톤 버건디 능직 양탄자 (1,4)",
             "description": "Part of kit wz-v3-in-floor-carpet-burgundy. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "기숙사",
@@ -4392,9 +4391,9 @@
           {
             "label": "기숙사·휴게실 톤온톤 버건디 능직 양탄자 (2,4)",
             "description": "Part of kit wz-v3-in-floor-carpet-burgundy. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "기숙사",
@@ -4408,9 +4407,9 @@
           {
             "label": "기숙사·휴게실 톤온톤 버건디 능직 양탄자 (3,4)",
             "description": "Part of kit wz-v3-in-floor-carpet-burgundy. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "기숙사",
@@ -4424,9 +4423,9 @@
           {
             "label": "기숙사·휴게실 톤온톤 버건디 능직 양탄자 (4,4)",
             "description": "Part of kit wz-v3-in-floor-carpet-burgundy. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "기숙사",
@@ -4440,9 +4439,9 @@
           {
             "label": "지하 마법약 교실 청회색 점판암 바닥 (1,1)",
             "description": "Part of kit wz-v3-in-floor-dungeon-slate. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "지하",
@@ -4455,9 +4454,9 @@
           {
             "label": "지하 마법약 교실 청회색 점판암 바닥 (2,1)",
             "description": "Part of kit wz-v3-in-floor-dungeon-slate. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "지하",
@@ -4470,9 +4469,9 @@
           {
             "label": "지하 마법약 교실 청회색 점판암 바닥 (3,1)",
             "description": "Part of kit wz-v3-in-floor-dungeon-slate. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "지하",
@@ -4485,9 +4484,9 @@
           {
             "label": "지하 마법약 교실 청회색 점판암 바닥 (4,1)",
             "description": "Part of kit wz-v3-in-floor-dungeon-slate. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "지하",
@@ -4500,9 +4499,9 @@
           {
             "label": "지하 마법약 교실 청회색 점판암 바닥 (1,2)",
             "description": "Part of kit wz-v3-in-floor-dungeon-slate. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "지하",
@@ -4515,9 +4514,9 @@
           {
             "label": "지하 마법약 교실 청회색 점판암 바닥 (2,2)",
             "description": "Part of kit wz-v3-in-floor-dungeon-slate. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "지하",
@@ -4530,9 +4529,9 @@
           {
             "label": "지하 마법약 교실 청회색 점판암 바닥 (3,2)",
             "description": "Part of kit wz-v3-in-floor-dungeon-slate. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "지하",
@@ -4545,9 +4544,9 @@
           {
             "label": "지하 마법약 교실 청회색 점판암 바닥 (4,2)",
             "description": "Part of kit wz-v3-in-floor-dungeon-slate. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "지하",
@@ -4560,9 +4559,9 @@
           {
             "label": "지하 마법약 교실 청회색 점판암 바닥 (1,3)",
             "description": "Part of kit wz-v3-in-floor-dungeon-slate. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "지하",
@@ -4575,9 +4574,9 @@
           {
             "label": "지하 마법약 교실 청회색 점판암 바닥 (2,3)",
             "description": "Part of kit wz-v3-in-floor-dungeon-slate. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "지하",
@@ -4590,9 +4589,9 @@
           {
             "label": "지하 마법약 교실 청회색 점판암 바닥 (3,3)",
             "description": "Part of kit wz-v3-in-floor-dungeon-slate. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "지하",
@@ -4605,9 +4604,9 @@
           {
             "label": "지하 마법약 교실 청회색 점판암 바닥 (4,3)",
             "description": "Part of kit wz-v3-in-floor-dungeon-slate. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "지하",
@@ -4620,9 +4619,9 @@
           {
             "label": "지하 마법약 교실 청회색 점판암 바닥 (1,4)",
             "description": "Part of kit wz-v3-in-floor-dungeon-slate. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "지하",
@@ -4635,9 +4634,9 @@
           {
             "label": "지하 마법약 교실 청회색 점판암 바닥 (2,4)",
             "description": "Part of kit wz-v3-in-floor-dungeon-slate. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "지하",
@@ -4650,9 +4649,9 @@
           {
             "label": "지하 마법약 교실 청회색 점판암 바닥 (3,4)",
             "description": "Part of kit wz-v3-in-floor-dungeon-slate. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "지하",
@@ -4665,9 +4664,9 @@
           {
             "label": "지하 마법약 교실 청회색 점판암 바닥 (4,4)",
             "description": "Part of kit wz-v3-in-floor-dungeon-slate. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "지하",
@@ -4680,9 +4679,9 @@
           {
             "label": "허니듀크 크림·로즈 파스텔 테라조 타일 (1,1)",
             "description": "Part of kit wz-v3-in-floor-sweet-terrazzo. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "허니듀크",
@@ -4696,9 +4695,9 @@
           {
             "label": "허니듀크 크림·로즈 파스텔 테라조 타일 (2,1)",
             "description": "Part of kit wz-v3-in-floor-sweet-terrazzo. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "허니듀크",
@@ -4712,9 +4711,9 @@
           {
             "label": "허니듀크 크림·로즈 파스텔 테라조 타일 (3,1)",
             "description": "Part of kit wz-v3-in-floor-sweet-terrazzo. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "허니듀크",
@@ -4728,9 +4727,9 @@
           {
             "label": "허니듀크 크림·로즈 파스텔 테라조 타일 (4,1)",
             "description": "Part of kit wz-v3-in-floor-sweet-terrazzo. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "허니듀크",
@@ -4744,9 +4743,9 @@
           {
             "label": "허니듀크 크림·로즈 파스텔 테라조 타일 (1,2)",
             "description": "Part of kit wz-v3-in-floor-sweet-terrazzo. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "허니듀크",
@@ -4760,9 +4759,9 @@
           {
             "label": "허니듀크 크림·로즈 파스텔 테라조 타일 (2,2)",
             "description": "Part of kit wz-v3-in-floor-sweet-terrazzo. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "허니듀크",
@@ -4776,9 +4775,9 @@
           {
             "label": "허니듀크 크림·로즈 파스텔 테라조 타일 (3,2)",
             "description": "Part of kit wz-v3-in-floor-sweet-terrazzo. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "허니듀크",
@@ -4792,9 +4791,9 @@
           {
             "label": "허니듀크 크림·로즈 파스텔 테라조 타일 (4,2)",
             "description": "Part of kit wz-v3-in-floor-sweet-terrazzo. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "허니듀크",
@@ -4808,9 +4807,9 @@
           {
             "label": "허니듀크 크림·로즈 파스텔 테라조 타일 (1,3)",
             "description": "Part of kit wz-v3-in-floor-sweet-terrazzo. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "허니듀크",
@@ -4824,9 +4823,9 @@
           {
             "label": "허니듀크 크림·로즈 파스텔 테라조 타일 (2,3)",
             "description": "Part of kit wz-v3-in-floor-sweet-terrazzo. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "허니듀크",
@@ -4840,9 +4839,9 @@
           {
             "label": "허니듀크 크림·로즈 파스텔 테라조 타일 (3,3)",
             "description": "Part of kit wz-v3-in-floor-sweet-terrazzo. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "허니듀크",
@@ -4856,9 +4855,9 @@
           {
             "label": "허니듀크 크림·로즈 파스텔 테라조 타일 (4,3)",
             "description": "Part of kit wz-v3-in-floor-sweet-terrazzo. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "허니듀크",
@@ -4872,9 +4871,9 @@
           {
             "label": "허니듀크 크림·로즈 파스텔 테라조 타일 (1,4)",
             "description": "Part of kit wz-v3-in-floor-sweet-terrazzo. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "허니듀크",
@@ -4888,9 +4887,9 @@
           {
             "label": "허니듀크 크림·로즈 파스텔 테라조 타일 (2,4)",
             "description": "Part of kit wz-v3-in-floor-sweet-terrazzo. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "허니듀크",
@@ -4904,9 +4903,9 @@
           {
             "label": "허니듀크 크림·로즈 파스텔 테라조 타일 (3,4)",
             "description": "Part of kit wz-v3-in-floor-sweet-terrazzo. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "허니듀크",
@@ -4920,9 +4919,9 @@
           {
             "label": "허니듀크 크림·로즈 파스텔 테라조 타일 (4,4)",
             "description": "Part of kit wz-v3-in-floor-sweet-terrazzo. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "허니듀크",
@@ -4936,9 +4935,9 @@
           {
             "label": "약초학 온실 다진 흙과 테라코타 디딤돌 (1,1)",
             "description": "Part of kit wz-v3-in-floor-greenhouse-loam. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "온실",
@@ -4951,9 +4950,9 @@
           {
             "label": "약초학 온실 다진 흙과 테라코타 디딤돌 (2,1)",
             "description": "Part of kit wz-v3-in-floor-greenhouse-loam. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "온실",
@@ -4966,9 +4965,9 @@
           {
             "label": "약초학 온실 다진 흙과 테라코타 디딤돌 (3,1)",
             "description": "Part of kit wz-v3-in-floor-greenhouse-loam. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "온실",
@@ -4981,9 +4980,9 @@
           {
             "label": "약초학 온실 다진 흙과 테라코타 디딤돌 (4,1)",
             "description": "Part of kit wz-v3-in-floor-greenhouse-loam. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "온실",
@@ -4996,9 +4995,9 @@
           {
             "label": "약초학 온실 다진 흙과 테라코타 디딤돌 (1,2)",
             "description": "Part of kit wz-v3-in-floor-greenhouse-loam. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "온실",
@@ -5011,9 +5010,9 @@
           {
             "label": "약초학 온실 다진 흙과 테라코타 디딤돌 (2,2)",
             "description": "Part of kit wz-v3-in-floor-greenhouse-loam. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "온실",
@@ -5026,9 +5025,9 @@
           {
             "label": "약초학 온실 다진 흙과 테라코타 디딤돌 (3,2)",
             "description": "Part of kit wz-v3-in-floor-greenhouse-loam. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "온실",
@@ -5041,9 +5040,9 @@
           {
             "label": "약초학 온실 다진 흙과 테라코타 디딤돌 (4,2)",
             "description": "Part of kit wz-v3-in-floor-greenhouse-loam. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "온실",
@@ -5056,9 +5055,9 @@
           {
             "label": "약초학 온실 다진 흙과 테라코타 디딤돌 (1,3)",
             "description": "Part of kit wz-v3-in-floor-greenhouse-loam. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "온실",
@@ -5071,9 +5070,9 @@
           {
             "label": "약초학 온실 다진 흙과 테라코타 디딤돌 (2,3)",
             "description": "Part of kit wz-v3-in-floor-greenhouse-loam. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "온실",
@@ -5086,9 +5085,9 @@
           {
             "label": "약초학 온실 다진 흙과 테라코타 디딤돌 (3,3)",
             "description": "Part of kit wz-v3-in-floor-greenhouse-loam. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "온실",
@@ -5101,9 +5100,9 @@
           {
             "label": "약초학 온실 다진 흙과 테라코타 디딤돌 (4,3)",
             "description": "Part of kit wz-v3-in-floor-greenhouse-loam. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "온실",
@@ -5116,9 +5115,9 @@
           {
             "label": "약초학 온실 다진 흙과 테라코타 디딤돌 (1,4)",
             "description": "Part of kit wz-v3-in-floor-greenhouse-loam. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "온실",
@@ -5131,9 +5130,9 @@
           {
             "label": "약초학 온실 다진 흙과 테라코타 디딤돌 (2,4)",
             "description": "Part of kit wz-v3-in-floor-greenhouse-loam. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "온실",
@@ -5146,9 +5145,9 @@
           {
             "label": "약초학 온실 다진 흙과 테라코타 디딤돌 (3,4)",
             "description": "Part of kit wz-v3-in-floor-greenhouse-loam. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "온실",
@@ -5161,9 +5160,9 @@
           {
             "label": "약초학 온실 다진 흙과 테라코타 디딤돌 (4,4)",
             "description": "Part of kit wz-v3-in-floor-greenhouse-loam. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "온실",
@@ -5176,9 +5175,9 @@
           {
             "label": "성채 병동 연마 회백색 대리석 바닥 (1,1)",
             "description": "Part of kit wz-v3-in-floor-infirmary-marble. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "병동",
@@ -5191,9 +5190,9 @@
           {
             "label": "성채 병동 연마 회백색 대리석 바닥 (2,1)",
             "description": "Part of kit wz-v3-in-floor-infirmary-marble. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "병동",
@@ -5206,9 +5205,9 @@
           {
             "label": "성채 병동 연마 회백색 대리석 바닥 (3,1)",
             "description": "Part of kit wz-v3-in-floor-infirmary-marble. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "병동",
@@ -5221,9 +5220,9 @@
           {
             "label": "성채 병동 연마 회백색 대리석 바닥 (4,1)",
             "description": "Part of kit wz-v3-in-floor-infirmary-marble. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "병동",
@@ -5236,9 +5235,9 @@
           {
             "label": "성채 병동 연마 회백색 대리석 바닥 (1,2)",
             "description": "Part of kit wz-v3-in-floor-infirmary-marble. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "병동",
@@ -5251,9 +5250,9 @@
           {
             "label": "성채 병동 연마 회백색 대리석 바닥 (2,2)",
             "description": "Part of kit wz-v3-in-floor-infirmary-marble. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "병동",
@@ -5266,9 +5265,9 @@
           {
             "label": "성채 병동 연마 회백색 대리석 바닥 (3,2)",
             "description": "Part of kit wz-v3-in-floor-infirmary-marble. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "병동",
@@ -5281,9 +5280,9 @@
           {
             "label": "성채 병동 연마 회백색 대리석 바닥 (4,2)",
             "description": "Part of kit wz-v3-in-floor-infirmary-marble. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "병동",
@@ -5296,9 +5295,9 @@
           {
             "label": "성채 병동 연마 회백색 대리석 바닥 (1,3)",
             "description": "Part of kit wz-v3-in-floor-infirmary-marble. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "병동",
@@ -5311,9 +5310,9 @@
           {
             "label": "성채 병동 연마 회백색 대리석 바닥 (2,3)",
             "description": "Part of kit wz-v3-in-floor-infirmary-marble. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "병동",
@@ -5326,9 +5325,9 @@
           {
             "label": "성채 병동 연마 회백색 대리석 바닥 (3,3)",
             "description": "Part of kit wz-v3-in-floor-infirmary-marble. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "병동",
@@ -5341,9 +5340,9 @@
           {
             "label": "성채 병동 연마 회백색 대리석 바닥 (4,3)",
             "description": "Part of kit wz-v3-in-floor-infirmary-marble. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "병동",
@@ -5356,9 +5355,9 @@
           {
             "label": "성채 병동 연마 회백색 대리석 바닥 (1,4)",
             "description": "Part of kit wz-v3-in-floor-infirmary-marble. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "병동",
@@ -5371,9 +5370,9 @@
           {
             "label": "성채 병동 연마 회백색 대리석 바닥 (2,4)",
             "description": "Part of kit wz-v3-in-floor-infirmary-marble. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "병동",
@@ -5386,9 +5385,9 @@
           {
             "label": "성채 병동 연마 회백색 대리석 바닥 (3,4)",
             "description": "Part of kit wz-v3-in-floor-infirmary-marble. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "병동",
@@ -5401,9 +5400,9 @@
           {
             "label": "성채 병동 연마 회백색 대리석 바닥 (4,4)",
             "description": "Part of kit wz-v3-in-floor-infirmary-marble. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "병동",
@@ -5416,9 +5415,9 @@
           {
             "label": "지팡이점·천문실 다크 월넛 헤링본 마루 (1,1)",
             "description": "Part of kit wz-v3-in-floor-walnut-herringbone. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "지팡이점",
@@ -5432,9 +5431,9 @@
           {
             "label": "지팡이점·천문실 다크 월넛 헤링본 마루 (2,1)",
             "description": "Part of kit wz-v3-in-floor-walnut-herringbone. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "지팡이점",
@@ -5448,9 +5447,9 @@
           {
             "label": "지팡이점·천문실 다크 월넛 헤링본 마루 (3,1)",
             "description": "Part of kit wz-v3-in-floor-walnut-herringbone. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "지팡이점",
@@ -5464,9 +5463,9 @@
           {
             "label": "지팡이점·천문실 다크 월넛 헤링본 마루 (4,1)",
             "description": "Part of kit wz-v3-in-floor-walnut-herringbone. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "지팡이점",
@@ -5480,9 +5479,9 @@
           {
             "label": "지팡이점·천문실 다크 월넛 헤링본 마루 (1,2)",
             "description": "Part of kit wz-v3-in-floor-walnut-herringbone. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "지팡이점",
@@ -5496,9 +5495,9 @@
           {
             "label": "지팡이점·천문실 다크 월넛 헤링본 마루 (2,2)",
             "description": "Part of kit wz-v3-in-floor-walnut-herringbone. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "지팡이점",
@@ -5512,9 +5511,9 @@
           {
             "label": "지팡이점·천문실 다크 월넛 헤링본 마루 (3,2)",
             "description": "Part of kit wz-v3-in-floor-walnut-herringbone. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "지팡이점",
@@ -5528,9 +5527,9 @@
           {
             "label": "지팡이점·천문실 다크 월넛 헤링본 마루 (4,2)",
             "description": "Part of kit wz-v3-in-floor-walnut-herringbone. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "지팡이점",
@@ -5544,9 +5543,9 @@
           {
             "label": "지팡이점·천문실 다크 월넛 헤링본 마루 (1,3)",
             "description": "Part of kit wz-v3-in-floor-walnut-herringbone. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "지팡이점",
@@ -5560,9 +5559,9 @@
           {
             "label": "지팡이점·천문실 다크 월넛 헤링본 마루 (2,3)",
             "description": "Part of kit wz-v3-in-floor-walnut-herringbone. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "지팡이점",
@@ -5576,9 +5575,9 @@
           {
             "label": "지팡이점·천문실 다크 월넛 헤링본 마루 (3,3)",
             "description": "Part of kit wz-v3-in-floor-walnut-herringbone. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "지팡이점",
@@ -5592,9 +5591,9 @@
           {
             "label": "지팡이점·천문실 다크 월넛 헤링본 마루 (4,3)",
             "description": "Part of kit wz-v3-in-floor-walnut-herringbone. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "지팡이점",
@@ -5608,9 +5607,9 @@
           {
             "label": "지팡이점·천문실 다크 월넛 헤링본 마루 (1,4)",
             "description": "Part of kit wz-v3-in-floor-walnut-herringbone. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "지팡이점",
@@ -5624,9 +5623,9 @@
           {
             "label": "지팡이점·천문실 다크 월넛 헤링본 마루 (2,4)",
             "description": "Part of kit wz-v3-in-floor-walnut-herringbone. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "지팡이점",
@@ -5640,9 +5639,9 @@
           {
             "label": "지팡이점·천문실 다크 월넛 헤링본 마루 (3,4)",
             "description": "Part of kit wz-v3-in-floor-walnut-herringbone. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "지팡이점",
@@ -5656,9 +5655,9 @@
           {
             "label": "지팡이점·천문실 다크 월넛 헤링본 마루 (4,4)",
             "description": "Part of kit wz-v3-in-floor-walnut-herringbone. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "실내",
               "지팡이점",
@@ -5683,58 +5682,58 @@
             "rows": [
               {
                 "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   0,
                   1,
                   2,
                   3
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   4,
                   5,
                   6,
                   7
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   8,
                   9,
                   10,
                   11
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   12,
                   13,
                   14,
                   15
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
                 ]
               }
             ],
@@ -5752,7 +5751,7 @@
               ],
               "role": "prop",
               "repeatability": "fixed",
-              "layerHome": "upper",
+              "layerHome": "lower",
               "origin": "ai",
               "confidence": "high",
               "snap": "floor",
@@ -5772,58 +5771,58 @@
             "rows": [
               {
                 "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   16,
                   17,
                   18,
                   19
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   20,
                   21,
                   22,
                   23
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   24,
                   25,
                   26,
                   27
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   28,
                   29,
                   30,
                   31
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
                 ]
               }
             ],
@@ -5841,7 +5840,7 @@
               ],
               "role": "prop",
               "repeatability": "fixed",
-              "layerHome": "upper",
+              "layerHome": "lower",
               "origin": "ai",
               "confidence": "high",
               "snap": "floor",
@@ -5861,58 +5860,58 @@
             "rows": [
               {
                 "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   32,
                   33,
                   34,
                   35
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   36,
                   37,
                   38,
                   39
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   40,
                   41,
                   42,
                   43
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   44,
                   45,
                   46,
                   47
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
                 ]
               }
             ],
@@ -5930,7 +5929,7 @@
               ],
               "role": "prop",
               "repeatability": "fixed",
-              "layerHome": "upper",
+              "layerHome": "lower",
               "origin": "ai",
               "confidence": "high",
               "snap": "floor",
@@ -5950,58 +5949,58 @@
             "rows": [
               {
                 "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   48,
                   49,
                   50,
                   51
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   52,
                   53,
                   54,
                   55
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   56,
                   57,
                   58,
                   59
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   60,
                   61,
                   62,
                   63
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
                 ]
               }
             ],
@@ -6019,7 +6018,7 @@
               ],
               "role": "prop",
               "repeatability": "fixed",
-              "layerHome": "upper",
+              "layerHome": "lower",
               "origin": "ai",
               "confidence": "high",
               "snap": "floor",
@@ -6039,58 +6038,58 @@
             "rows": [
               {
                 "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   64,
                   65,
                   66,
                   67
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   68,
                   69,
                   70,
                   71
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   72,
                   73,
                   74,
                   75
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   76,
                   77,
                   78,
                   79
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
                 ]
               }
             ],
@@ -6109,7 +6108,7 @@
               ],
               "role": "prop",
               "repeatability": "fixed",
-              "layerHome": "upper",
+              "layerHome": "lower",
               "origin": "ai",
               "confidence": "high",
               "snap": "floor",
@@ -6129,58 +6128,58 @@
             "rows": [
               {
                 "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   80,
                   81,
                   82,
                   83
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   84,
                   85,
                   86,
                   87
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   88,
                   89,
                   90,
                   91
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   92,
                   93,
                   94,
                   95
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
                 ]
               }
             ],
@@ -6199,7 +6198,7 @@
               ],
               "role": "prop",
               "repeatability": "fixed",
-              "layerHome": "upper",
+              "layerHome": "lower",
               "origin": "ai",
               "confidence": "high",
               "snap": "floor",
@@ -6219,58 +6218,58 @@
             "rows": [
               {
                 "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   96,
                   97,
                   98,
                   99
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   100,
                   101,
                   102,
                   103
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   104,
                   105,
                   106,
                   107
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   108,
                   109,
                   110,
                   111
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
                 ]
               }
             ],
@@ -6288,7 +6287,7 @@
               ],
               "role": "prop",
               "repeatability": "fixed",
-              "layerHome": "upper",
+              "layerHome": "lower",
               "origin": "ai",
               "confidence": "high",
               "snap": "floor",
@@ -6308,58 +6307,58 @@
             "rows": [
               {
                 "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   112,
                   113,
                   114,
                   115
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   116,
                   117,
                   118,
                   119
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   120,
                   121,
                   122,
                   123
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   124,
                   125,
                   126,
                   127
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
                 ]
               }
             ],
@@ -6377,7 +6376,7 @@
               ],
               "role": "prop",
               "repeatability": "fixed",
-              "layerHome": "upper",
+              "layerHome": "lower",
               "origin": "ai",
               "confidence": "high",
               "snap": "floor",
@@ -6397,58 +6396,58 @@
             "rows": [
               {
                 "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   128,
                   129,
                   130,
                   131
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   132,
                   133,
                   134,
                   135
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   136,
                   137,
                   138,
                   139
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   140,
                   141,
                   142,
                   143
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
                 ]
               }
             ],
@@ -6467,7 +6466,7 @@
               ],
               "role": "prop",
               "repeatability": "fixed",
-              "layerHome": "upper",
+              "layerHome": "lower",
               "origin": "ai",
               "confidence": "high",
               "snap": "floor",
@@ -6487,58 +6486,58 @@
             "rows": [
               {
                 "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   144,
                   145,
                   146,
                   147
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   148,
                   149,
                   150,
                   151
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   152,
                   153,
                   154,
                   155
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   156,
                   157,
                   158,
                   159
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
                 ]
               }
             ],
@@ -6557,7 +6556,7 @@
               ],
               "role": "prop",
               "repeatability": "fixed",
-              "layerHome": "upper",
+              "layerHome": "lower",
               "origin": "ai",
               "confidence": "high",
               "snap": "floor",
@@ -6577,58 +6576,58 @@
             "rows": [
               {
                 "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   160,
                   161,
                   162,
                   163
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   164,
                   165,
                   166,
                   167
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   168,
                   169,
                   170,
                   171
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   172,
                   173,
                   174,
                   175
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
                 ]
               }
             ],
@@ -6646,7 +6645,7 @@
               ],
               "role": "prop",
               "repeatability": "fixed",
-              "layerHome": "upper",
+              "layerHome": "lower",
               "origin": "ai",
               "confidence": "high",
               "snap": "floor",
@@ -6666,58 +6665,58 @@
             "rows": [
               {
                 "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   176,
                   177,
                   178,
                   179
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   180,
                   181,
                   182,
                   183
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   184,
                   185,
                   186,
                   187
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   188,
                   189,
                   190,
                   191
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
                 ]
               }
             ],
@@ -6736,7 +6735,7 @@
               ],
               "role": "prop",
               "repeatability": "fixed",
-              "layerHome": "upper",
+              "layerHome": "lower",
               "origin": "ai",
               "confidence": "high",
               "snap": "floor",
@@ -6756,58 +6755,58 @@
             "rows": [
               {
                 "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   192,
                   193,
                   194,
                   195
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   196,
                   197,
                   198,
                   199
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   200,
                   201,
                   202,
                   203
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   204,
                   205,
                   206,
                   207
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
                 ]
               }
             ],
@@ -6825,7 +6824,7 @@
               ],
               "role": "prop",
               "repeatability": "fixed",
-              "layerHome": "upper",
+              "layerHome": "lower",
               "origin": "ai",
               "confidence": "high",
               "snap": "floor",
@@ -6845,58 +6844,58 @@
             "rows": [
               {
                 "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   208,
                   209,
                   210,
                   211
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   212,
                   213,
                   214,
                   215
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   216,
                   217,
                   218,
                   219
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   220,
                   221,
                   222,
                   223
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
                 ]
               }
             ],
@@ -6914,7 +6913,7 @@
               ],
               "role": "prop",
               "repeatability": "fixed",
-              "layerHome": "upper",
+              "layerHome": "lower",
               "origin": "ai",
               "confidence": "high",
               "snap": "floor",
@@ -6934,58 +6933,58 @@
             "rows": [
               {
                 "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   224,
                   225,
                   226,
                   227
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   228,
                   229,
                   230,
                   231
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   232,
                   233,
                   234,
                   235
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   236,
                   237,
                   238,
                   239
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
                 ]
               }
             ],
@@ -7004,7 +7003,7 @@
               ],
               "role": "prop",
               "repeatability": "fixed",
-              "layerHome": "upper",
+              "layerHome": "lower",
               "origin": "ai",
               "confidence": "high",
               "snap": "floor",
@@ -7019,18 +7018,18 @@
     }
   },
   "previews": [
-    "44ea87e2f7590dd9ca674618cc856027e956ea96ce55845d659f2dc39d457aa2"
+    "623217ef24fea4eb12e74aacac03a975eb4c73b971809a9d43d43124f136458c"
   ],
   "blobs": [
     {
-      "sha256": "b8114b24129ec5d72455415b9117f547a224efee02efa7fecd15748a1077a11d",
+      "sha256": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
       "mime": "image/png",
-      "bytes": 18601
+      "bytes": 18591
     },
     {
-      "sha256": "44ea87e2f7590dd9ca674618cc856027e956ea96ce55845d659f2dc39d457aa2",
+      "sha256": "623217ef24fea4eb12e74aacac03a975eb4c73b971809a9d43d43124f136458c",
       "mime": "image/png",
-      "bytes": 22026
+      "bytes": 22021
     }
   ]
 }

@@ -8,7 +8,7 @@
     "bundle",
     "shared"
   ],
-  "note": "마법 학교(wizarding_world) v3 바닥·오토타일 전면 재작화 — Carbon Medium 4x4(64px) 저대비 지형·실내바닥 15종 + 47모양 블롭 오토타일 조립 5종 (fable-city.json pv=0, av=0, #000000=0) (3/4 관문 미통과 — 오너 면제)",
+  "note": "마법 학교(wizarding_world) v3 바닥·오토타일 전면 재작화 — 4x4(64px) 저대비 절차적 픽셀 지형·실내바닥 15종 + 47모양 블롭 오토타일 조립 5종 (fable-city.json pv=0, av=0, #000000=0) (3/4 관문 미통과 — 오너 면제)",
   "items": [
     {
       "pixelSha256": "14d458411642a07d1d19340ab6636aed94dfbbde52fa8a5bfb94ad85e2fe42d7",
@@ -81,7 +81,7 @@
       "height": 64
     },
     {
-      "pixelSha256": "f7ea742bcba69ed433b090c9f4553ec49fc5f485ebc70a89c6abae5756b3ce18",
+      "pixelSha256": "0fd5c54f52f92a8193f5aa5c5b1ff88ccb9dbc81aca33ea77e4eec8948155a5b",
       "kind": "terrain",
       "label": "wizarding_world/v3/wz-v3-ter-forest-dirt",
       "width": 64,
@@ -130,7 +130,7 @@
       "height": 240
     },
     {
-      "pixelSha256": "5e4e4853c008f284c48625ad47741bc7cd666c65f8f79928d00c705918f613fb",
+      "pixelSha256": "be80ecc7e11f6a7516186faf237c80f5a2d9c43baa918b0b5be964d0eeadb942",
       "kind": "terrain",
       "label": "wizarding_world/v3/assembled/wz-v3-at-forest-dirt",
       "width": 288,
