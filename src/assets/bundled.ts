@@ -924,6 +924,12 @@ export function unusedGraftSourceTextureKeysForProject(project: Project): Readon
 export function unusedGraftSourceTextureKeys(project: Project, strings: ReadonlySet<string>): Set<string> {
   const numbers = new Set<number>();
   collectProjectNumbers({ ...project, tilesets: {}, assets: {}, resourceProfiles: [] }, numbers);
+  for (const tileset of Object.values(project.tilesets)) {
+    for (const strip of tileset.animationStrips ?? []) {
+      if (!numbers.has(strip.baseTile)) continue;
+      for (let frame = 0; frame < strip.frames; frame += 1) numbers.add(strip.baseTile + frame);
+    }
+  }
   const outside = new Set<string>();
   collectProjectStrings({ ...project, resourceProfiles: [], tilesets: {} }, outside);
   const keep = new Set<string>();

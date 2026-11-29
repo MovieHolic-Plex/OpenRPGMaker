@@ -103,25 +103,24 @@ export function calculateAdaptiveViewport(
   const minW = Math.min(ADAPTIVE_MIN_LOGICAL, safeBaseW);
   const minH = Math.min(ADAPTIVE_MIN_LOGICAL, safeBaseH);
 
+  // 소수 DPR(Windows 125%/150% 등)에서는 기기 화소 정수 배율(k/dpr)로 맞춰 도트 번짐을 막는다.
+  const dpr = fractionalDevicePixelRatio(options.devicePixelRatio ?? 1);
+  const scaleFor = (zoom: number): number => (dpr ? Math.max(1, Math.round(zoom * dpr)) / dpr : zoom);
+
   let z = Math.max(1, Math.round(shortAvail / Math.max(1, targetShort)));
   // 시야가 너무 넓어지지 않게(맵 밖 미완성 영역 노출 방지) 상한 초과 시 배율을 올린다.
   const minZoomForCap = Math.ceil(Math.max(safeW / maxW, safeH / maxH) - 1e-6);
   if (minZoomForCap > z) z = minZoomForCap;
   // 반대로 시야가 너무 좁아지지 않게(최소 11칸 보장, 데스크톱 정사각형 iframe 1184×1123 등에서 296px 로 과도 축소 방지) 하한 미만이면 배율을 내린다.
   const minLandscapeW = !portrait && safeH > 460 ? Math.min(safeBaseW, 340) : minW;
-  while (z > 1 && (safeW / z < minLandscapeW || safeH / z < minH)) {
+  while (z > 1 && (safeW / scaleFor(z) < minLandscapeW || safeH / scaleFor(z) < minH)) {
     const nextZ = z - 1;
-    if (safeW / nextZ > maxW || safeH / nextZ > maxH) break;
+    const nextScale = scaleFor(nextZ);
+    if (safeW / nextScale > maxW || safeH / nextScale > maxH) break;
     z = nextZ;
   }
 
-  // 소수 DPR(Windows 125%/150% 등)에서는 기기 화소 정수 배율(k/dpr)로 맞춰 도트 번짐을 막는다.
-  const dpr = fractionalDevicePixelRatio(options.devicePixelRatio ?? 1);
-  let scale = z;
-  if (dpr) {
-    const k = Math.max(1, Math.round(z * dpr));
-    scale = k / dpr;
-  }
+  const scale = scaleFor(z);
 
   // ceil 로 영역을 빈틈없이 채우되 상한을 넘지 않는다(오버플로는 0~z-1px 이내라 중앙 정렬 시 1px 검은 띠도 없다).
   const logicalWidth = Math.max(1, Math.min(maxW, Math.ceil(safeW / scale)));

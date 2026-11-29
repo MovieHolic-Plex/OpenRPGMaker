@@ -94,11 +94,12 @@ export function collectWebExportAssets(project: Project): readonly WebExportAsse
     assets.set(entry.preview, { kind: "public", sourcePath: entry.preview, zipPath: entry.preview });
   }
   const unusedGraftSources = unusedGraftSourceTextureKeys(project, ids);
+  for (const key of unusedGraftSources) ids.delete(key);
   for (const asset of BUNDLED_IMAGE_ASSETS) {
     if (
       asset.textureKey === TEX_TILESET
       || asset.textureKey === TEX_DIALOGUE_FRAME
-      || (ids.has(asset.textureKey) && !unusedGraftSources.has(asset.textureKey))
+      || ids.has(asset.textureKey)
     ) {
       assets.set(asset.path, {
         kind: "public",
