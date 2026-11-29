@@ -1,4 +1,7 @@
 import { currentObjectiveText } from "@/player/zoneFeedback";
+import { getSessionPluginHost } from "@/player/plugins/pluginHost";
+import { renderPluginUiNode } from "@/player/plugins/uiRenderer";
+import { resolvePluginGameTheme } from "@/player/plugins/gameUiTheme";
 import { fieldGuidesOn, objectiveSentence } from "@/player/objectiveTarget";
 import { dialogueUiLocale, dialogueUiText } from "@/player/dialogueUiStrings";
 import { runtimeUiLocale } from "@/player/runtimeUiStrings";
@@ -225,6 +228,170 @@ export function renderPlayerStatusMenu(options: PlayerStatusMenuOptions): HTMLEl
   );
   panel.append(statusMenuDebug(selectedCommand, mode));
   return panel;
+}
+
+const activePluginMenuTabBySession = new WeakMap<object, string>();
+
+/**
+ * Mounts a crisp 1× unscaled floating dock of active plugin menu tabs (Phase 2) onto the menu's viewport
+ * (or the menu panel itself in headless/unit tests) and auto-cleans it when `panel` is removed from DOM.
+ */
+export function attachPluginMenuTabs(
+  panel: HTMLElement,
+  project: PlayerStatusMenuOptions["project"],
+  session: PlayerStatusMenuOptions["session"],
+  viewport?: HTMLElement | null,
+): void {
+  const host = viewport ?? panel;
+  host.querySelector('[data-testid="plugin-menu-dock"]')?.remove();
+  // Hub menu renders plugin tabs natively inside `.hub-sys .btns` and full `.hub-plugin` pages.
+  if (panel.dataset.hubMenu === "true") return;
+  const pluginHost = getSessionPluginHost(session);
+  const pluginMenuTabs = pluginHost?.listMenuTabs() ?? [];
+  if (!pluginHost || pluginMenuTabs.length === 0) return;
+
+  const theme = resolvePluginGameTheme(project, "hud");
+  const dock = el("div", { dataset: { testid: "plugin-menu-dock", playInputOwner: "play-ui" } });
+  dock.style.position = "absolute";
+  dock.style.left = "calc(var(--play-stage-left, 0px) + 24px)";
+  dock.style.top = "calc(var(--play-stage-top, 0px) + var(--play-stage-height, 100%) - 84px)";
+  dock.style.transform = "translateY(-100%)";
+  dock.style.maxWidth = "calc(var(--play-stage-width, 100%) - 48px)";
+  dock.style.zIndex = "75";
+  dock.style.display = "flex";
+  dock.style.flexDirection = "column";
+  dock.style.alignItems = "flex-start";
+  dock.style.gap = "6px";
+  dock.style.pointerEvents = "auto";
+  // Prevent clicks inside the plugin dock from bubbling to viewport/menu redraw listeners.
+  for (const evName of ["pointerdown", "mousedown", "click"] as const) {
+    dock.addEventListener(evName, (e) => e.stopPropagation());
+  }
+
+  const contentHost = el("div", { dataset: { testid: "plugin-menu-tab-body" } });
+  contentHost.style.minWidth = "280px";
+  contentHost.style.maxWidth = "440px";
+  contentHost.style.maxHeight = "380px";
+  contentHost.style.overflow = "auto";
+  contentHost.hidden = true;
+
+  const bar = el("div", { dataset: { testid: "plugin-menu-tabs" } });
+  bar.style.display = "flex";
+  bar.style.flexWrap = "wrap";
+  bar.style.alignItems = "center";
+  bar.style.gap = "5px";
+  bar.style.padding = "5px 9px";
+  bar.style.borderRadius = theme.panelRadius;
+  bar.style.background = theme.panelBg;
+  bar.style.color = theme.toneColor.default;
+  bar.style.border = theme.panelBorder;
+  bar.style.boxShadow = theme.panelShadow;
+  bar.style.fontFamily = theme.fontSmall;
+  bar.style.textShadow = theme.textShadow;
+
+  const caption = el("span", { text: "확장" });
+  caption.style.fontSize = "11px";
+  caption.style.color = theme.accent;
+  caption.style.marginRight = "4px";
+  bar.append(caption);
+
+  const allowedAssets = new Set(Object.keys(project.assets.uploaded));
+  const buttons = new Map<string, HTMLButtonElement>();
+  let activeKey = "";
+
+  const syncActiveStyles = (): void => {
+    for (const [key, b] of buttons) {
+      const on = key === activeKey;
+      b.style.background = on ? theme.cellSelectedBg : theme.cellBg;
+      b.style.border = on ? theme.cellSelectedBorder : theme.cellBorder;
+      b.style.color = on ? theme.accent : theme.toneColor.default;
+    }
+  };
+
+  const renderTabContent = (pluginId: string, pluginName: string, tabId: string): void => {
+    const key = `${pluginId}:${tabId}`;
+    activeKey = key;
+    activePluginMenuTabBySession.set(session, key);
+    const node = pluginHost.renderMenuTab(pluginId, tabId, allowedAssets);
+    contentHost.replaceChildren();
+    if (node) {
+      contentHost.hidden = false;
+      contentHost.append(
+        renderPluginUiNode(node, {
+          provenanceLabel: pluginName,
+          theme,
+          resolveResourceUrl: (id) => project.assets.uploaded[id]?.dataUrl,
+          onAction: (actionId, payload) => {
+            pluginHost.dispatchMenuTabAction(pluginId, tabId, actionId, payload);
+            renderTabContent(pluginId, pluginName, tabId);
+          },
+        }),
+      );
+    } else {
+      contentHost.hidden = true;
+    }
+    syncActiveStyles();
+  };
+
+  const openTab = (pluginId: string, pluginName: string, tabId: string): void => {
+    const key = `${pluginId}:${tabId}`;
+    if (activeKey === key) {
+      activeKey = "";
+      activePluginMenuTabBySession.delete(session);
+      contentHost.hidden = true;
+      contentHost.replaceChildren();
+      syncActiveStyles();
+      return;
+    }
+    renderTabContent(pluginId, pluginName, tabId);
+  };
+
+  for (const entry of pluginMenuTabs) {
+    const key = `${entry.pluginId}:${entry.tab.id}`;
+    const btn = el("button", {
+      text: entry.tab.label,
+      attrs: { type: "button" },
+      dataset: { testid: `plugin-menu-tab-${entry.pluginId}-${entry.tab.id}` },
+    }) as HTMLButtonElement;
+    btn.style.padding = "3px 9px";
+    btn.style.fontSize = "11px";
+    btn.style.fontFamily = theme.fontSmall;
+    btn.style.textShadow = theme.textShadow;
+    btn.style.borderRadius = theme.buttonRadius;
+    btn.style.border = theme.cellBorder;
+    btn.style.background = theme.cellBg;
+    btn.style.color = theme.toneColor.default;
+    btn.style.cursor = "pointer";
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openTab(entry.pluginId, entry.pluginName, entry.tab.id);
+    });
+    buttons.set(key, btn);
+    bar.append(btn);
+  }
+
+  // Restore currently selected plugin tab across menu redraws.
+  const prevKey = activePluginMenuTabBySession.get(session);
+  if (prevKey) {
+    const match = pluginMenuTabs.find((e) => `${e.pluginId}:${e.tab.id}` === prevKey);
+    if (match) renderTabContent(match.pluginId, match.pluginName, match.tab.id);
+  }
+
+  dock.append(contentHost, bar);
+  host.append(dock);
+
+  // Auto-remove dock when the status menu panel is closed/removed from its parent.
+  const menuParent = panel.parentElement;
+  if (viewport && menuParent && typeof MutationObserver !== "undefined") {
+    const observer = new MutationObserver(() => {
+      if (!menuParent.querySelector('[data-testid="main-menu"]')) {
+        activePluginMenuTabBySession.delete(session);
+        dock.remove();
+        observer.disconnect();
+      }
+    });
+    observer.observe(menuParent, { childList: true });
+  }
 }
 
 /** 메뉴 옵션 → 상세 목록 옵션(옛 메뉴와 허브 메뉴가 같은 항목·같은 동작을 쓴다). */

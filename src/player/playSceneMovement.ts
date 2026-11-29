@@ -1,4 +1,5 @@
 import { reliefClimbAt } from "@/project/relief/walk";
+import { getSessionPluginHost } from "@/player/plugins/pluginHost";
 import { spriteReliefStepMotion } from "@/player/playSceneRelief";
 import { IDENTITY_RELIEF_STEP_MOTION, type ReliefStepMotion } from "@/project/relief/screen";
 import { updateFieldEnemyClashes } from "@/player/playSceneFieldEnemyClash";
@@ -217,7 +218,8 @@ function framesForDuration(durationMs: number): number {
 }
 
 function stepFrames(scene: Pick<PlaySceneContext, "dashing" | "moveDurationMs" | "playerRoute" | "session">, durationFactor = 1): number {
-  const baseFrames = framesForDuration((scene.playerRoute?.moveDurationMs ?? scene.moveDurationMs) / (scene.dashing ? DASH_SPEED_FACTOR : 1) / vehicleSpeedFactor(scene.session));
+  const pluginSpeed = getSessionPluginHost(scene.session)?.modifyMoveSpeed(1, scene.dashing) ?? 1;
+  const baseFrames = framesForDuration((scene.playerRoute?.moveDurationMs ?? scene.moveDurationMs) / (scene.dashing ? DASH_SPEED_FACTOR : 1) / vehicleSpeedFactor(scene.session) / pluginSpeed);
   return durationFactor === 1 ? baseFrames : Math.max(1, Math.round(baseFrames * durationFactor));
 }
 

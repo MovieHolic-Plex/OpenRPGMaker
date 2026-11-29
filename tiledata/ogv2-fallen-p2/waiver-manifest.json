@@ -1,0 +1,330 @@
+{
+  "note": "object-gate owner-waive manifest for owner-ogv2-fallen-p2-2026-11-29 (65 Fallen Star P2 remakes across atlas_biome_interior + beodeul_city + fallen-star-vessel).",
+  "items": [
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-hi-wall-sconce.png",
+      "kind": "wall_mounted",
+      "label": "atlas_biome_interior/hand-interior:wall sconce"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-hi-hanging-lantern.png",
+      "kind": "wall_mounted",
+      "label": "atlas_biome_interior/hand-interior:hanging lantern"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-hi-stove.png",
+      "kind": "tall_furniture",
+      "label": "atlas_biome_interior/hand-interior:stove"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-hi-kcounter-1x1.png",
+      "kind": "low_furniture",
+      "label": "atlas_biome_interior/hand-interior:kcounter 1x1"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-hi-kcounter-2x1.png",
+      "kind": "low_furniture",
+      "label": "atlas_biome_interior/hand-interior:kcounter 2x1"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-hi-chopping-block.png",
+      "kind": "low_furniture",
+      "label": "atlas_biome_interior/hand-interior:chopping block"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-hi-armor-bench.png",
+      "kind": "low_furniture",
+      "label": "atlas_biome_interior/hand-interior:armor bench"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-hi-armor-stand.png",
+      "kind": "tall_furniture",
+      "label": "atlas_biome_interior/hand-interior:armor stand"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-hi-shield-wall.png",
+      "kind": "wall_mounted",
+      "label": "atlas_biome_interior/hand-interior:shield wall"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-hi-bow-rack.png",
+      "kind": "tall_furniture",
+      "label": "atlas_biome_interior/hand-interior:bow rack"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-hi-training-dummy.png",
+      "kind": "tall_furniture",
+      "label": "atlas_biome_interior/hand-interior:training dummy"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-hi-grindstone.png",
+      "kind": "low_furniture",
+      "label": "atlas_biome_interior/hand-interior:grindstone"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-hi-keg-rack.png",
+      "kind": "container",
+      "label": "atlas_biome_interior/hand-interior:keg rack"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-hi-display-potion.png",
+      "kind": "other",
+      "label": "atlas_biome_interior/hand-interior:display potion"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-hi-globe.png",
+      "kind": "tall_furniture",
+      "label": "atlas_biome_interior/hand-interior:globe"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-hi-stone-bench.png",
+      "kind": "low_furniture",
+      "label": "atlas_biome_interior/hand-interior:stone bench"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-hi-firewood-bundle.png",
+      "kind": "other",
+      "label": "atlas_biome_interior/hand-interior:firewood bundle"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-hi-firewood-rack.png",
+      "kind": "tall_furniture",
+      "label": "atlas_biome_interior/hand-interior:firewood rack"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-hi-old-doll.png",
+      "kind": "other",
+      "label": "atlas_biome_interior/hand-interior:old doll"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-hi-cheese-wheels.png",
+      "kind": "other",
+      "label": "atlas_biome_interior/hand-interior:cheese wheels"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-hi-drip-puddle.png",
+      "kind": "other",
+      "label": "atlas_biome_interior/hand-interior:drip puddle"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-deep-forest-path-wild-b.png",
+      "kind": "organic",
+      "label": "beodeul_city/bd-pick-deep-forest-path-wild-b"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-deep-forest-path-wild-c.png",
+      "kind": "organic",
+      "label": "beodeul_city/bd-pick-deep-forest-path-wild-c"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-wheat-roman-road-wild-a.png",
+      "kind": "organic",
+      "label": "beodeul_city/bd-pick-wheat-roman-road-wild-a"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-wheat-roman-road-wild-b.png",
+      "kind": "organic",
+      "label": "beodeul_city/bd-pick-wheat-roman-road-wild-b"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-deep-forest-path-fern-a.png",
+      "kind": "organic",
+      "label": "beodeul_city/bd-pick-deep-forest-path-fern-a"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-deep-forest-path-fern-b.png",
+      "kind": "organic",
+      "label": "beodeul_city/bd-pick-deep-forest-path-fern-b"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-deep-forest-path-stump.png",
+      "kind": "organic",
+      "label": "beodeul_city/bd-pick-deep-forest-path-stump"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-deep-forest-path-campfire.png",
+      "kind": "other",
+      "label": "beodeul_city/bd-pick-deep-forest-path-campfire"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-swamp-stilt-snag.png",
+      "kind": "organic",
+      "label": "beodeul_city/bd-pick-swamp-stilt-snag"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-riverside-mill-waterwheel.png",
+      "kind": "structure",
+      "label": "beodeul_city/bd-pick-riverside-mill-waterwheel"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-riverside-mill-wheat-stooks-a.png",
+      "kind": "organic",
+      "label": "beodeul_city/bd-pick-riverside-mill-wheat-stooks-a"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-sea-cave-fish-net.png",
+      "kind": "other",
+      "label": "beodeul_city/bd-pick-sea-cave-fish-net"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-aqueduct-sewer-torch-wall.png",
+      "kind": "wall_mounted",
+      "label": "beodeul_city/bd-pick-aqueduct-sewer-torch-wall"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-aqueduct-sewer-barrel.png",
+      "kind": "container",
+      "label": "beodeul_city/bd-pick-aqueduct-sewer-barrel"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-aqueduct-sewer-crate.png",
+      "kind": "container",
+      "label": "beodeul_city/bd-pick-aqueduct-sewer-crate"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-aqueduct-sewer-crate-stack.png",
+      "kind": "container",
+      "label": "beodeul_city/bd-pick-aqueduct-sewer-crate-stack"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-mining-valley-crates.png",
+      "kind": "container",
+      "label": "beodeul_city/bd-pick-mining-valley-crates"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-aqueduct-sewer-bucket.png",
+      "kind": "container",
+      "label": "beodeul_city/bd-pick-aqueduct-sewer-bucket"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-aqueduct-sewer-valve-wheel.png",
+      "kind": "other",
+      "label": "beodeul_city/bd-pick-aqueduct-sewer-valve-wheel"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-aqueduct-sewer-pipe-copper.png",
+      "kind": "structure",
+      "label": "beodeul_city/bd-pick-aqueduct-sewer-pipe-copper"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-aqueduct-sewer-manifold-3.png",
+      "kind": "structure",
+      "label": "beodeul_city/bd-pick-aqueduct-sewer-manifold-3"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-aqueduct-sewer-bones.png",
+      "kind": "other",
+      "label": "beodeul_city/bd-pick-aqueduct-sewer-bones"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-aqueduct-sewer-rubble.png",
+      "kind": "organic",
+      "label": "beodeul_city/bd-pick-aqueduct-sewer-rubble"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-dungeon-theme-rubble-heap.png",
+      "kind": "organic",
+      "label": "beodeul_city/bd-pick-dungeon-theme-rubble-heap"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-dungeon-theme-armor-stand.png",
+      "kind": "tall_furniture",
+      "label": "beodeul_city/bd-pick-dungeon-theme-armor-stand"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-dungeon-theme-waystone.png",
+      "kind": "tall_furniture",
+      "label": "beodeul_city/bd-pick-dungeon-theme-waystone"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-dungeon-theme-cracked-floor.png",
+      "kind": "other",
+      "label": "beodeul_city/bd-pick-dungeon-theme-cracked-floor"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-castle-catacombs-anvil-table.png",
+      "kind": "low_furniture",
+      "label": "beodeul_city/bd-pick-castle-catacombs-anvil-table"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-prop-bench-wood.png",
+      "kind": "low_furniture",
+      "label": "beodeul_city/bd-prop-bench_wood"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-prop-lamp-crook.png",
+      "kind": "tall_furniture",
+      "label": "beodeul_city/bd-prop-lamp_crook"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-walled-market-hitching-rail.png",
+      "kind": "structure",
+      "label": "beodeul_city/bd-pick-walled-market-hitching-rail"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-walled-market-trough.png",
+      "kind": "container",
+      "label": "beodeul_city/bd-pick-walled-market-trough"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-walled-market-toll-booth.png",
+      "kind": "structure",
+      "label": "beodeul_city/bd-pick-walled-market-toll-booth"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-fishing-port-drying-rack-b.png",
+      "kind": "structure",
+      "label": "beodeul_city/bd-pick-fishing-port-drying-rack-b"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-fishing-port-upturned-boat.png",
+      "kind": "structure",
+      "label": "beodeul_city/bd-pick-fishing-port-upturned-boat"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-mountain-pass-stone-bridge.png",
+      "kind": "structure",
+      "label": "beodeul_city/bd-pick-mountain-pass-stone-bridge"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-snowfield-hut.png",
+      "kind": "structure",
+      "label": "beodeul_city/bd-pick-snowfield-hut"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-snowfield-s2.png",
+      "kind": "structure",
+      "label": "beodeul_city/bd-pick-snowfield-s2"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-snowfield-w3.png",
+      "kind": "structure",
+      "label": "beodeul_city/bd-pick-snowfield-w3"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-swamp-stilt-pierhut.png",
+      "kind": "structure",
+      "label": "beodeul_city/bd-pick-swamp-stilt-pierhut"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-snowfield-bath.png",
+      "kind": "structure",
+      "label": "beodeul_city/bd-pick-snowfield-bath"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-snowfield-shed.png",
+      "kind": "structure",
+      "label": "beodeul_city/bd-pick-snowfield-shed"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-bd-wizard-tower-wizard-tower.png",
+      "kind": "structure",
+      "label": "beodeul_city/bd-pick-wizard-tower-wizard-tower"
+    },
+    {
+      "png": "tiledata/ogv2-fallen-p2/pieces/fs-p2-ws-fallen-star-vessel.png",
+      "kind": "structure",
+      "label": "workshop/workshop:fallen-star-vessel"
+    }
+  ]
+}

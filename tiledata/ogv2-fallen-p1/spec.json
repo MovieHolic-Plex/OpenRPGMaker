@@ -1,0 +1,774 @@
+{
+  "packId": "ogv2-fallen-p1",
+  "title": "Fallen Star P1 Landmarks, Observatory, Ruins & Snowfield Remake (object-gen-v2 Carbon Medium)",
+  "summary": "31 hero landmark & environment object remakes across atlas_biome_interior (15) and beodeul_city (16).",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "pieces",
+  "tags": [
+    "fantasy",
+    "observatory",
+    "ruins",
+    "snowfield",
+    "fallen-star",
+    "object-gen-v2",
+    "3/4"
+  ],
+  "items": [
+    {
+      "id": "fs-p1-great-telescope",
+      "replaces": "atlas_biome_interior/hand-interior:great telescope",
+      "name": "큰 굴절 망원경(5×6 — 천문대 중심)",
+      "w": 5,
+      "h": 6,
+      "block": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "tags": [
+        "atlas_biome_interior",
+        "fallen-star",
+        "P1"
+      ]
+    },
+    {
+      "id": "fs-p1-star-lens",
+      "replaces": "atlas_biome_interior/hand-interior:star lens",
+      "name": "별 렌즈(옛 별지기의 큰 렌즈, 4×2)",
+      "w": 4,
+      "h": 5,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "tags": [
+        "atlas_biome_interior",
+        "fallen-star",
+        "P1"
+      ]
+    },
+    {
+      "id": "fs-p1-lens-bench",
+      "replaces": "atlas_biome_interior/hand-interior:lens bench",
+      "name": "렌즈 작업대(3×2)",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "atlas_biome_interior",
+        "fallen-star",
+        "P1"
+      ]
+    },
+    {
+      "id": "fs-p1-map-case",
+      "replaces": "atlas_biome_interior/hand-interior:map case",
+      "name": "옛 지도 진열대(2칸)",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "atlas_biome_interior",
+        "fallen-star",
+        "P1"
+      ]
+    },
+    {
+      "id": "fs-p1-case-scroll",
+      "replaces": "atlas_biome_interior/hand-interior:case scroll",
+      "name": "두루마리 유리 진열장(2칸)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "atlas_biome_interior",
+        "fallen-star",
+        "P1"
+      ]
+    },
+    {
+      "id": "fs-p1-magitek-engine",
+      "replaces": "atlas_biome_interior/hand-interior:magitek engine",
+      "name": "마도 기관(움직임, 3×2)",
+      "w": 3,
+      "h": 3,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tags": [
+        "atlas_biome_interior",
+        "fallen-star",
+        "P1"
+      ]
+    },
+    {
+      "id": "fs-p1-control-console",
+      "replaces": "atlas_biome_interior/hand-interior:control console",
+      "name": "제어반(움직임, 2칸)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "atlas_biome_interior",
+        "fallen-star",
+        "P1"
+      ]
+    },
+    {
+      "id": "fs-p1-gauge-panel",
+      "replaces": "atlas_biome_interior/hand-interior:gauge panel",
+      "name": "계기판(움직임)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "atlas_biome_interior",
+        "fallen-star",
+        "P1"
+      ]
+    },
+    {
+      "id": "fs-p1-rune-stone",
+      "replaces": "atlas_biome_interior/hand-interior:rune stone",
+      "name": "룬석(빛남·움직임)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "atlas_biome_interior",
+        "fallen-star",
+        "P1"
+      ]
+    },
+    {
+      "id": "fs-p1-seal-stone",
+      "replaces": "atlas_biome_interior/hand-interior:seal stone",
+      "name": "봉인석",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "atlas_biome_interior",
+        "fallen-star",
+        "P1"
+      ]
+    },
+    {
+      "id": "fs-p1-statue",
+      "replaces": "atlas_biome_interior/hand-interior:statue",
+      "name": "석상",
+      "w": 1,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ]
+      ],
+      "tags": [
+        "atlas_biome_interior",
+        "fallen-star",
+        "P1"
+      ]
+    },
+    {
+      "id": "fs-p1-marble-bust",
+      "replaces": "atlas_biome_interior/hand-interior:marble bust",
+      "name": "대리석 흉상",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "atlas_biome_interior",
+        "fallen-star",
+        "P1"
+      ]
+    },
+    {
+      "id": "fs-p1-sarcophagus",
+      "replaces": "atlas_biome_interior/hand-interior:sarcophagus",
+      "name": "석관",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "atlas_biome_interior",
+        "fallen-star",
+        "P1"
+      ]
+    },
+    {
+      "id": "fs-p1-lion-statue",
+      "replaces": "atlas_biome_interior/hand-interior:lion statue",
+      "name": "사자 석상(2칸)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "atlas_biome_interior",
+        "fallen-star",
+        "P1"
+      ]
+    },
+    {
+      "id": "fs-p1-hint-tablet",
+      "replaces": "atlas_biome_interior/hand-interior:hint tablet",
+      "name": "힌트 석판",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "atlas_biome_interior",
+        "fallen-star",
+        "P1"
+      ]
+    },
+    {
+      "id": "fs-p1-wizard-starmap",
+      "replaces": "beodeul_city/bd-pick-wizard-tower-starmap",
+      "name": "버들항 마법사의 탑 · 별자리 지도 벽걸이 2×2",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "beodeul_city",
+        "fallen-star",
+        "P1"
+      ]
+    },
+    {
+      "id": "fs-p1-wagon",
+      "replaces": "beodeul_city/bd-pick-walled-market-wagon",
+      "name": "버들항 성벽 장터 마을 · 덮개 씌운 짐수레 4×3",
+      "w": 4,
+      "h": 3,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "tags": [
+        "beodeul_city",
+        "fallen-star",
+        "P1"
+      ]
+    },
+    {
+      "id": "fs-p1-frozen-warrior",
+      "replaces": "beodeul_city/bd-pick-dungeon-theme-frozen-warrior",
+      "name": "버들항 던전 · 얼음에 갇힌 전사 1×2 기본 1×2",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "beodeul_city",
+        "fallen-star",
+        "P1"
+      ]
+    },
+    {
+      "id": "fs-p1-snowfield-pine",
+      "replaces": "beodeul_city/bd-pick-snowfield-pine",
+      "name": "버들항 설원 마을 · 소나무 2×4",
+      "w": 2,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "tags": [
+        "beodeul_city",
+        "fallen-star",
+        "P1"
+      ]
+    },
+    {
+      "id": "fs-p1-snowfield-lamp",
+      "replaces": "beodeul_city/bd-pick-snowfield-lamp",
+      "name": "버들항 설원 마을 · 등불 1×3",
+      "w": 1,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ]
+      ],
+      "tags": [
+        "beodeul_city",
+        "fallen-star",
+        "P1"
+      ]
+    },
+    {
+      "id": "fs-p1-snowfield-rock",
+      "replaces": "beodeul_city/bd-pick-snowfield-rock",
+      "name": "버들항 설원 마을 · 바위 2×2",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "beodeul_city",
+        "fallen-star",
+        "P1"
+      ]
+    },
+    {
+      "id": "fs-p1-snowfield-ice-hole",
+      "replaces": "beodeul_city/bd-pick-snowfield-ice-hole",
+      "name": "버들항 설원 마을 · 얼음 구멍 2×1",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "beodeul_city",
+        "fallen-star",
+        "P1"
+      ]
+    },
+    {
+      "id": "fs-p1-snowfield-sled",
+      "replaces": "beodeul_city/bd-pick-snowfield-sled",
+      "name": "버들항 설원 마을 · 썰매 2×1",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "beodeul_city",
+        "fallen-star",
+        "P1"
+      ]
+    },
+    {
+      "id": "fs-p1-snowfield-stool",
+      "replaces": "beodeul_city/bd-pick-snowfield-stool",
+      "name": "버들항 설원 마을 · 걸상 1×2",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "beodeul_city",
+        "fallen-star",
+        "P1"
+      ]
+    },
+    {
+      "id": "fs-p1-snowfield-bollard",
+      "replaces": "beodeul_city/bd-pick-snowfield-bollard",
+      "name": "버들항 설원 마을 · 계류 말뚝 1×1",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "beodeul_city",
+        "fallen-star",
+        "P1"
+      ]
+    },
+    {
+      "id": "fs-p1-snowfield-fishcrates",
+      "replaces": "beodeul_city/bd-pick-snowfield-fishcrates",
+      "name": "버들항 설원 마을 · 생선 상자 2×1",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "beodeul_city",
+        "fallen-star",
+        "P1"
+      ]
+    },
+    {
+      "id": "fs-p1-snowfield-mound",
+      "replaces": "beodeul_city/bd-pick-snowfield-mound",
+      "name": "버들항 설원 마을 · 눈 둔덕 1×1",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "beodeul_city",
+        "fallen-star",
+        "P1"
+      ]
+    },
+    {
+      "id": "fs-p1-snowfield-bench",
+      "replaces": "beodeul_city/bd-pick-snowfield-bench",
+      "name": "버들항 설원 마을 · 벤치 2×1",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "beodeul_city",
+        "fallen-star",
+        "P1"
+      ]
+    },
+    {
+      "id": "fs-p1-snowfield-fence",
+      "replaces": "beodeul_city/bd-pick-snowfield-fence",
+      "name": "버들항 설원 마을 · 울타리 3×1",
+      "w": 3,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "tags": [
+        "beodeul_city",
+        "fallen-star",
+        "P1"
+      ]
+    },
+    {
+      "id": "fs-p1-snowfield-firewood",
+      "replaces": "beodeul_city/bd-pick-snowfield-firewood",
+      "name": "버들항 설원 마을 · 장작 2×1",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "beodeul_city",
+        "fallen-star",
+        "P1"
+      ]
+    },
+    {
+      "id": "fs-p1-snowfield-pile",
+      "replaces": "beodeul_city/bd-pick-snowfield-pile",
+      "name": "버들항 설원 마을 · 더미 2×1",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "beodeul_city",
+        "fallen-star",
+        "P1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "note": "object-gate owner-waive manifest for owner-ogv2-fallen-p0-2026-11-29 (36 Fallen Star P0 atlas_biome_interior remakes).",
+  "items": [
+    {
+      "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-barrel.png",
+      "kind": "container",
+      "label": "atlas_biome_interior/hand-interior:barrel"
+    },
+    {
+      "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-quench-barrel.png",
+      "kind": "container",
+      "label": "atlas_biome_interior/hand-interior:quench barrel"
+    },
+    {
+      "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-crate.png",
+      "kind": "container",
+      "label": "atlas_biome_interior/hand-interior:crate"
+    },
+    {
+      "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-chest.png",
+      "kind": "container",
+      "label": "atlas_biome_interior/hand-interior:chest"
+    },
+    {
+      "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-cupboard.png",
+      "kind": "tall_furniture",
+      "label": "atlas_biome_interior/hand-interior:cupboard"
+    },
+    {
+      "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-apothecary-drawers.png",
+      "kind": "tall_furniture",
+      "label": "atlas_biome_interior/hand-interior:apothecary drawers"
+    },
+    {
+      "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-stool.png",
+      "kind": "low_furniture",
+      "label": "atlas_biome_interior/hand-interior:stool"
+    },
+    {
+      "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-chair-n.png",
+      "kind": "low_furniture",
+      "label": "atlas_biome_interior/hand-interior:chair N"
+    },
+    {
+      "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-chair-s.png",
+      "kind": "low_furniture",
+      "label": "atlas_biome_interior/hand-interior:chair S"
+    },
+    {
+      "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-chair-w.png",
+      "kind": "low_furniture",
+      "label": "atlas_biome_interior/hand-interior:chair W"
+    },
+    {
+      "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-chair-e.png",
+      "kind": "low_furniture",
+      "label": "atlas_biome_interior/hand-interior:chair E"
+    },
+    {
+      "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-armchair.png",
+      "kind": "low_furniture",
+      "label": "atlas_biome_interior/hand-interior:armchair"
+    },
+    {
+      "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-bench-2.png",
+      "kind": "low_furniture",
+      "label": "atlas_biome_interior/hand-interior:bench 2"
+    },
+    {
+      "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-bench-3.png",
+      "kind": "low_furniture",
+      "label": "atlas_biome_interior/hand-interior:bench 3"
+    },
+    {
+      "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-sofa.png",
+      "kind": "low_furniture",
+      "label": "atlas_biome_interior/hand-interior:sofa"
+    },
+    {
+      "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-child-bed.png",
+      "kind": "low_furniture",
+      "label": "atlas_biome_interior/hand-interior:child bed"
+    },
+    {
+      "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-bed-blue.png",
+      "kind": "low_furniture",
+      "label": "atlas_biome_interior/hand-interior:bed blue"
+    },
+    {
+      "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-bed-green.png",
+      "kind": "low_furniture",
+      "label": "atlas_biome_interior/hand-interior:bed green"
+    },
+    {
+      "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-bed-red.png",
+      "kind": "low_furniture",
+      "label": "atlas_biome_interior/hand-interior:bed red"
+    },
+    {
+      "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-bunk-bed.png",
+      "kind": "tall_furniture",
+      "label": "atlas_biome_interior/hand-interior:bunk bed"
+    },
+    {
+      "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-bookshelf-3w.png",
+      "kind": "tall_furniture",
+      "label": "atlas_biome_interior/hand-interior:bookshelf 3w"
+    },
+    {
+      "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-wardrobe.png",
+      "kind": "tall_furniture",
+      "label": "atlas_biome_interior/hand-interior:wardrobe"
+    },
+    {
+      "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-dresser.png",
+      "kind": "low_furniture",
+      "label": "atlas_biome_interior/hand-interior:dresser"
+    },
+    {
+      "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-clock.png",
+      "kind": "tall_furniture",
+      "label": "atlas_biome_interior/hand-interior:clock"
+    },
+    {
+      "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-lectern.png",
+      "kind": "tall_furniture",
+      "label": "atlas_biome_interior/hand-interior:lectern"
+    },
+    {
+      "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-counter-3x1.png",
+      "kind": "low_furniture",
+      "label": "atlas_biome_interior/hand-interior:counter 3x1"
+    },
+    {
+      "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-counter-4x1.png",
+      "kind": "low_furniture",
+      "label": "atlas_biome_interior/hand-interior:counter 4x1"
+    },
+    {
+      "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-work-2x1.png",
+      "kind": "low_furniture",
+      "label": "atlas_biome_interior/hand-interior:work 2x1"
+    },
+    {
+      "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-work-3x1.png",
+      "kind": "low_furniture",
+      "label": "atlas_biome_interior/hand-interior:work 3x1"
+    },
+    {
+      "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-work-3x2.png",
+      "kind": "low_furniture",
+      "label": "atlas_biome_interior/hand-interior:work 3x2"
+    },
+    {
+      "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-dining-1x1.png",
+      "kind": "low_furniture",
+      "label": "atlas_biome_interior/hand-interior:dining 1x1"
+    },
+    {
+      "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-dining-2x1.png",
+      "kind": "low_furniture",
+      "label": "atlas_biome_interior/hand-interior:dining 2x1"
+    },
+    {
+      "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-dining-3x1.png",
+      "kind": "low_furniture",
+      "label": "atlas_biome_interior/hand-interior:dining 3x1"
+    },
+    {
+      "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-desk-2x1.png",
+      "kind": "low_furniture",
+      "label": "atlas_biome_interior/hand-interior:desk 2x1"
+    },
+    {
+      "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-desk-3x1.png",
+      "kind": "low_furniture",
+      "label": "atlas_biome_interior/hand-interior:desk 3x1"
+    },
+    {
+      "png": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces/fs-p0-desk-3x2.png",
+      "kind": "low_furniture",
+      "label": "atlas_biome_interior/hand-interior:desk 3x2"
+    }
+  ]
+}
