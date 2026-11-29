@@ -169,7 +169,7 @@ function mergedNativeCommand(commandId: string, fields: M2CommandFields): Comman
         skippable: fieldFlag(fields, "skippable", true),
       };
     case "m2-211-weighted-branch":
-      return chanceFromWeightedBranchFields(fields);
+      return chanceFromWeightedBranchFields(fields, 0);
     default:
       return undefined;
   }

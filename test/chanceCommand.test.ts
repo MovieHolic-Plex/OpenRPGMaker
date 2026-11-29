@@ -91,7 +91,7 @@ describe("chance command helpers", () => {
     const migrated = chanceFromWeightedBranchFields({
       table: "성공=70\n실패=30",
       resultVariableId: "var_roll",
-    });
+    }, 0);
     expect(migrated).toEqual({
       kind: "chance",
       resultVariableId: "var_roll",

@@ -71,7 +71,7 @@ export function isWeightedBranchM2(command: Command): command is Extract<Command
 
 export function chanceFromWeightedBranchFields(
   fields: M2CommandFields | undefined,
-  resultIndexBase: 0 | 1 | undefined = 0,
+  resultIndexBase?: 0 | 1,
 ): ChanceCommand {
   const table = fields && typeof fields.table === "string" ? fields.table : String(fields?.table ?? "");
   const rows = parseChanceTable(table);
