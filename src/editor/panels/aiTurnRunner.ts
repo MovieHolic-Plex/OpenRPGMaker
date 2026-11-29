@@ -131,7 +131,7 @@ export interface AiTurnRunner {
     runOpts?: { readonly autonomous?: boolean; readonly composerMode?: ComposerMode; readonly onSettled?: (error?: string) => void; readonly deferApply?: boolean },
   ) => Promise<void>;
   /** LLM 오류 버블 + [설정 열기]/[재시도] 행. */
-  readonly appendErrorWithRetry: (message: string, session: AssistantSession, requestText: string, runOpts?: { readonly autonomous?: boolean; readonly composerMode?: ComposerMode }, detail?: string) => void;
+  readonly appendErrorWithRetry: (message: string, session: AssistantSession, requestText: string, runOpts?: { readonly autonomous?: boolean; readonly composerMode?: ComposerMode }, detail?: string, recap?: string) => void;
 }
 
 export function createAiTurnRunner(deps: AiTurnRunnerDeps): AiTurnRunner {
@@ -183,6 +183,8 @@ export function createAiTurnRunner(deps: AiTurnRunnerDeps): AiTurnRunner {
     const auditHistoryAtTurnStart = [...deps.surface.controller.auditHistory];
     // 이 턴의 활동 로그 식별자. 시작·종료가 같은 id 로 upsert 되므로 행이 늘지 않는다.
     const turnLogId = randomUuid();
+    // 이번 턴의 실행 요약. 오류 카드는 이 값만 싣는다(앞 턴 요약을 DOM 에서 집어오지 않는다).
+    let turnRecap = "";
     // 턴 구간에 눌린 프론트 액션만 이 턴 행에 싣기 위한 표식(src/ai/uiEventLog.ts).
     const uiEventMarkerAtTurnStart = aiUiEventMarker();
     // 세션 audit 은 턴을 넘어 누적된다 — 이 지점부터가 «이번 턴» 이다. 세션 전체를 넣고 뒤에서
@@ -478,6 +480,7 @@ export function createAiTurnRunner(deps: AiTurnRunnerDeps): AiTurnRunner {
       } else if (event.type === "run_recap") {
         const line = formatRunRecapPlayerLine(event.recap);
         deps.surface.setStatus(line);
+        turnRecap = line;
         const body = deps.surface.appendBubble("system", line);
         body.classList.add("ai-run-recap");
         body.dataset.testid = "ai-run-recap";
@@ -764,7 +767,7 @@ export function createAiTurnRunner(deps: AiTurnRunnerDeps): AiTurnRunner {
         settleBlueprintForTurnEnd(null);
         deps.surface.appendBubble("system", result.error ?? "결정적 검사(lint error 0)를 통과하지 못해 초안을 적용하지 않았습니다.");
         deps.surface.setStatus("검사 미통과");
-        if (result.error) appendErrorWithRetry(result.error, session, requestText, runOpts, result.errorDetail);
+        if (result.error) appendErrorWithRetry(result.error, session, requestText, runOpts, result.errorDetail, turnRecap);
         return;
       }
       // Count applied milestones for accounting; only proposedCalls may be replayed.
@@ -862,7 +865,7 @@ export function createAiTurnRunner(deps: AiTurnRunnerDeps): AiTurnRunner {
         // 마킹어 재렌더(위 streamedBubbles.forEach) 뒤에서 붙여야 쓸려나가지 않는다.
         decorateAssistantMentions(assistantBubble, result.assistantText, store.getCurrent());
       }
-      if (result.error) appendErrorWithRetry(result.error, session, requestText, runOpts, result.errorDetail);
+      if (result.error) appendErrorWithRetry(result.error, session, requestText, runOpts, result.errorDetail, turnRecap);
     } catch (cause) {
       if (!ownsTurn(true)) return;
       if (abortController.signal.aborted) {
@@ -883,6 +886,7 @@ export function createAiTurnRunner(deps: AiTurnRunnerDeps): AiTurnRunner {
       mountAssistantErrorDetail(errorBubble, {
         message: turnCatchError,
         request: requestText,
+        recap: turnRecap,
         thrown: formatThrownDiagnostic(cause, { request: requestText, stoppedReason: "error" }),
         onOpenSettings: () => deps.openAiSettings("first"),
       });
@@ -897,6 +901,7 @@ export function createAiTurnRunner(deps: AiTurnRunnerDeps): AiTurnRunner {
             mountAssistantErrorDetail(bubble, {
               message,
               request: requestText,
+              recap: turnRecap,
               thrown: formatThrownDiagnostic(cause, { request: requestText, stoppedReason: "error" }),
             });
           }
@@ -913,12 +918,13 @@ export function createAiTurnRunner(deps: AiTurnRunnerDeps): AiTurnRunner {
   // LLM 오류 버블 + 수동 [재시도] 버튼(도그푸딩 결함 ⑥). 오류 메시지에는 llmClient가
   // 만든 원인(네트워크/429/5xx/인증 등)이 그대로 담긴다. 자동 재시도 1회(지수 백오프)는
   // llmClient.chatCompletion이 이미 수행했고, 여기의 버튼은 그 이후의 수동 재개다.
-  const appendErrorWithRetry: AiTurnRunner["appendErrorWithRetry"] = (message, session, requestText, runOpts, detail): void => {
+  const appendErrorWithRetry: AiTurnRunner["appendErrorWithRetry"] = (message, session, requestText, runOpts, detail, recap): void => {
     const bubble = deps.surface.appendBubble("system", "");
     const chatGptMode = loadAiConfig().authMode === "chatgpt";
     mountAssistantErrorDetail(bubble, {
       message,
       request: requestText,
+      ...(recap ? { recap } : {}),
       ...(detail ? { thrown: detail } : {}),
       onOpenSettings: () => deps.openAiSettings(chatGptMode ? "first" : "apiKey"),
       ...(session.canRetryLastTurn() ? {

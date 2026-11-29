@@ -10,6 +10,8 @@ export type AssistantErrorDetailInput = {
   /** Stack dump from `formatThrownDiagnostic`, when the throw site still had the Error. */
   readonly thrown?: string;
   readonly request?: string;
+  /** Recap line of the turn that failed. Omitted when that turn produced none. */
+  readonly recap?: string;
   /** Primary action. The turn runner wires the existing retry; presentation only. */
   readonly onRetry?: () => void;
   /** Secondary. Lives in the ⋯ menu so the card stays one row at 360px. */
@@ -52,7 +54,7 @@ function turnRowsBefore(bubble: HTMLElement): HTMLElement[] {
   for (let i = index - 1; i >= 0; i--) {
     const candidate = rows[i] as HTMLElement;
     if (typeof candidate.classList?.contains !== "function") continue;
-    if (candidate.dataset?.role === "user") break;
+    if (candidate.dataset?.role === "user" || candidate.classList.contains("ai-turn-group")) break;
     prior.push(candidate);
   }
   return prior;
@@ -66,15 +68,6 @@ function suppressErrorEcho(bubble: HTMLElement, message: string): void {
     const shown = candidate.textContent ?? "";
     if (textsEcho(shown, message)) candidate.classList.add("ai-error-echo", "ai-assistant-error-echo");
   }
-}
-
-function currentTurnRecap(bubble: HTMLElement): string {
-  for (const candidate of turnRowsBefore(bubble)) {
-    const recap = candidate.querySelector?.(".ai-run-recap") ?? (candidate.classList.contains("ai-run-recap") ? candidate : null);
-    const text = recap?.textContent?.replace(/\s+/g, " ").trim() ?? "";
-    if (text) return text;
-  }
-  return "";
 }
 
 function section(title: string, body: string): string {
@@ -130,7 +123,7 @@ async function copyText(text: string): Promise<boolean> {
 
 /** One short card. Raw text, copy, and settings sit in the ⋯ menu. */
 export function mountAssistantErrorDetail(bubble: HTMLElement, input: AssistantErrorDetailInput): void {
-  const recap = currentTurnRecap(bubble);
+  const recap = input.recap?.replace(/\s+/g, " ").trim() ?? "";
   let report = composeAssistantErrorReport(input);
   if (recap) report += `\n\n## 실행 정보\n${recap}`;
   const pre = el("pre", {

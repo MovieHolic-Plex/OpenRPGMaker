@@ -71,8 +71,26 @@ describe("assistant error card", () => {
     const row = el("div", { class: "ai-command-row", dataset: { role: "system" }, children: [bubble] });
     log.append(older, user, recap, row);
     document.body.append(log);
-    mountAssistantErrorDetail(bubble, { message: RAW, onRetry: () => {} });
+    mountAssistantErrorDetail(bubble, { message: RAW, recap: "토큰 미보고 · LLM 2회 · 9초", onRetry: () => {} });
     expect(older.classList.contains("ai-assistant-error-echo")).toBe(false);
     expect(bubble.querySelector("[data-testid='ai-error-detail']")?.textContent).toContain("LLM 2회");
+  });
+
+  it("only reports the failed turn's own recap", () => {
+    restore = installFakeDom();
+    const log = el("div", { class: "ai-chat-log" });
+    const earlierRecap = el("div", {
+      class: "ai-command-row",
+      dataset: { role: "system" },
+      children: [el("div", { class: "ai-run-recap", text: "토큰 120 · LLM 5회 · 31초" })],
+    });
+    const bubble = el("div", { class: "ai-command-row-body" });
+    const row = el("div", { class: "ai-command-row", dataset: { role: "system" }, children: [bubble] });
+    log.append(earlierRecap, row);
+    document.body.append(log);
+    mountAssistantErrorDetail(bubble, { message: RAW, onRetry: () => {} });
+    const detail = bubble.querySelector("[data-testid='ai-error-detail']")?.textContent ?? "";
+    expect(detail).not.toContain("LLM 5회");
+    expect(detail).not.toContain("## 실행 정보");
   });
 });
