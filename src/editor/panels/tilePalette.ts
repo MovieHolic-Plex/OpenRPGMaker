@@ -574,6 +574,19 @@ function makeTileSection(label: string, tileset: TilesetDef | undefined, map: Ga
  * 브러시·낱장 탭과 검색은 접지 않고 머리 바로 아래에 둔다.
  * 접혀도 DOM 에 남아 제자리 필터 갱신(refreshPaletteFilter)과 키보드가 그대로 닿는다.
  */
+function plainPaletteHeader(head: HTMLElement, tilesetName: string): void {
+  head.classList.add("is-plain");
+  const toggle = head.querySelector<HTMLElement>('[data-testid="palette-view-filters-toggle"]');
+  if (toggle) toggle.hidden = true;
+  head.querySelector(".tile-section-dot")?.remove();
+  const visibleName = head.querySelector(".tile-section-tileset.is-label");
+  if (visibleName) visibleName.textContent = shortTilesetHeading(tilesetName);
+}
+
+function shortTilesetHeading(name: string): string {
+  return name.replace(/\s*\([^)]*\)\s*/gu, " ").replace(/\s*도시\s*$/u, "").replace(/\s+/g, " ").trim();
+}
+
 function attachPaletteFilters(head: HTMLElement, label: string): HTMLElement {
   const open = isPaletteFiltersOpen();
   const body = el("div", {
@@ -691,6 +704,7 @@ function makePaletteSurface(input: {
     : TILE_CATEGORIES.find((category) => category.id === activeTileCategory)?.label ?? "전체";
   const filters = attachPaletteFilters(sectionHead!, filterLabel);
   root.insertBefore(filters, settings!);
+  if (smart && sectionHead) plainPaletteHeader(sectionHead, tileset.name);
   const rerenderPalette = (): void => {
     if (tileSearchRenderTimer !== null) {
       clearTimeout(tileSearchRenderTimer);

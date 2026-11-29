@@ -9,9 +9,11 @@ import { editorState } from "@/editor/editorState";
 import { dismissLocationDrawModeForTool } from "@/editor/locationDrawMode";
 import {
   brushMatchesUse,
+  brushPreviewMosaic,
   paletteBrushCards,
   paletteTilesByUse,
   PALETTE_USE_CHIPS,
+  representativeMaterials,
   searchPaletteCatalog,
   shortPaletteName,
   tileShortLabel,
@@ -43,12 +45,11 @@ export const PALETTE_CARD_ROW_PX = 80;
 const CARD_GAP_PX = 4;
 /** 낱장 타일 격자의 열. 브러시 카드는 BRUSH_COLUMNS. */
 export const CARD_COLUMNS = 4;
-export const BRUSH_COLUMNS = 1;
-export const BRUSH_CARD_ROW_PX = 112;
+export const BRUSH_COLUMNS = 2;
+export const BRUSH_CARD_ROW_PX = 168;
 /** 시트에서 잘라 내는 칸. 이보다 크면 큰 시트의 background-size 가 텍스처 한도를 넘긴다. */
 export const PALETTE_THUMB_PX = 32;
 const SEARCH_DELAY_MS = 120;
-const ADVANCED_PAGE = 8;
 const RECENT_ROW = 8;
 /** 탭이 aria-controls 로 가리키는 본문. */
 export const PALETTE_SMART_PANEL_ID = "palette-smart-panel";
@@ -63,7 +64,7 @@ let hoverLabel: string | null = null;
 let searchTimer: ReturnType<typeof setTimeout> | null = null;
 let restoreCardFocus: string | null = null;
 const expandedUses = new Set<PaletteUseGroupId>();
-const groupWindow = new Map<PaletteUseGroupId, number>();
+const variantUses = new Set<PaletteUseGroupId>();
 let menuEl: HTMLElement | null = null;
 let tipEl: HTMLElement | null = null;
 let hoverTipEl: HTMLElement | null = null;
@@ -78,7 +79,7 @@ export function resetSmartPaletteForTests(): void {
   rawSheetOpen = false;
   hoverLabel = null;
   expandedUses.clear();
-  groupWindow.clear();
+  variantUses.clear();
   if (searchTimer !== null) {
     clearTimeout(searchTimer);
     searchTimer = null;
@@ -250,30 +251,40 @@ export function makePaletteAdvancedBrowser(
   for (const chip of PALETTE_USE_CHIPS) {
     if (chip.id === "all") continue;
     if (useChip !== "all" && useChip !== chip.id) continue;
-    const ids = (groups.get(chip.id) ?? []).filter((index) => tileMatchesQuery(tileset, index, tokens));
-    if (ids.length === 0) continue;
+    const materials = representativeMaterials(tileset, chip.id).filter((item) => {
+      if (tokens.length === 0) return true;
+      const blob = `${item.label} ${item.index}`.toLowerCase();
+      return tokens.every((token) => blob.includes(token));
+    });
+    if (materials.length === 0) continue;
     any = true;
     const open = useChip !== "all" || expandedUses.has(chip.id);
-    body.append(makeGroupHeader(chip.id, chip.label, ids.length, open, onRerender));
+    body.append(makeGroupHeader(chip.id, chip.label, materials.length, open, onRerender));
     if (!open) continue;
-    const limit = groupWindow.get(chip.id) ?? ADVANCED_PAGE;
-    const ordered = diverseTileOrder(tileset, ids);
     const grid = el("div", {
       class: "palette-adv-grid",
       attrs: { role: "listbox", "aria-label": chip.label },
       dataset: { testid: `palette-adv-grid-${chip.id}` },
     });
-    for (const index of ordered.slice(0, limit)) grid.append(makeAdvancedTile(tileset, index, onSelectTile));
+    for (const item of materials) grid.append(makeAdvancedTile(tileset, item.index, onSelectTile, item.label));
+    if (variantUses.has(chip.id)) {
+      for (const item of materials) {
+        for (const index of item.variants) grid.append(makeAdvancedTile(tileset, index, onSelectTile));
+      }
+    }
     body.append(grid);
-    if (ids.length > limit) {
+    const variantCount = materials.reduce((sum, item) => sum + item.variants.length, 0);
+    if (variantCount > 0) {
+      const showing = variantUses.has(chip.id);
       body.append(el("button", {
         class: "palette-adv-more",
-        text: `더 보기 · ${ids.length - limit}칸`,
+        text: showing ? "변형 접기" : `변형 ${variantCount}`,
         attrs: { type: "button" },
         dataset: { testid: `palette-adv-more-${chip.id}` },
         on: {
           click: () => {
-            groupWindow.set(chip.id, limit + ADVANCED_PAGE);
+            if (showing) variantUses.delete(chip.id);
+            else variantUses.add(chip.id);
             onRerender();
           },
         },
@@ -340,8 +351,7 @@ function makeGroupHeader(
   return button;
 }
 
-function makeAdvancedTile(tileset: TilesetDef, index: number, onSelectTile: (index: number) => void): HTMLElement {
-  const label = tileShortLabel(tileset, index);
+function makeAdvancedTile(tileset: TilesetDef, index: number, onSelectTile: (index: number) => void, label = tileShortLabel(tileset, index)): HTMLElement {
   const active = editorState.get().selectedTile === index && !editorState.get().activePaletteStamp && activeTerrainId === null;
   const button = el("button", {
     class: "palette-adv-tile" + (active ? " is-active" : ""),
@@ -365,29 +375,6 @@ function makeAdvancedTile(tileset: TilesetDef, index: number, onSelectTile: (ind
   });
   button.append(singleThumb(tileset, index), el("span", { class: "palette-adv-label", text: label }));
   return button;
-}
-
-/** 같은 짧은 이름이 수천 칸이면, 먼저 이름마다 한 칸씩 보여 준다. */
-function diverseTileOrder(tileset: TilesetDef, ids: readonly number[]): number[] {
-  const seen = new Set<string>();
-  const unique: number[] = [];
-  const rest: number[] = [];
-  for (const index of ids) {
-    const label = tileShortLabel(tileset, index);
-    if (seen.has(label)) rest.push(index);
-    else {
-      seen.add(label);
-      unique.push(index);
-    }
-  }
-  return [...unique, ...rest];
-}
-
-function tileMatchesQuery(tileset: TilesetDef, index: number, tokens: readonly string[]): boolean {
-  if (tokens.length === 0) return true;
-  const meta = tileset.tileMeta?.[index];
-  const blob = `${index} ${meta?.label ?? ""} ${meta?.role ?? ""} ${(meta?.tags ?? []).join(" ")} ${meta?.description ?? ""}`.toLowerCase();
-  return tokens.every((token) => blob.includes(token));
 }
 
 function makeCatalogSearch(onRerender: () => void, placeholder: string): HTMLElement {
@@ -430,7 +417,32 @@ function makeCatalogSearch(onRerender: () => void, placeholder: string): HTMLEle
   });
   clear.hidden = catalogQuery.length === 0;
   input.addEventListener("input", () => { clear.hidden = input.value.length === 0; });
-  return el("div", { class: "palette-smart-search", children: [input, clear] });
+  return el("div", { class: "palette-smart-search", children: [searchIcon(), input, clear] });
+}
+
+function searchIcon(): HTMLElement {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("width", "14");
+  svg.setAttribute("height", "14");
+  svg.setAttribute("aria-hidden", "true");
+  const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+  circle.setAttribute("cx", "7");
+  circle.setAttribute("cy", "7");
+  circle.setAttribute("r", "4.25");
+  circle.setAttribute("fill", "none");
+  circle.setAttribute("stroke", "currentColor");
+  circle.setAttribute("stroke-width", "1.5");
+  const stem = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  stem.setAttribute("d", "M10.5 10.5 L13.5 13.5");
+  stem.setAttribute("fill", "none");
+  stem.setAttribute("stroke", "currentColor");
+  stem.setAttribute("stroke-width", "1.5");
+  stem.setAttribute("stroke-linecap", "round");
+  svg.append(circle, stem);
+  const wrap = el("span", { class: "palette-search-icon", attrs: { "aria-hidden": "true" } });
+  wrap.append(svg);
+  return wrap;
 }
 
 function makeShortcutRow(
@@ -441,10 +453,7 @@ function makeShortcutRow(
   const row = el("div", { class: "palette-shortcut-row", dataset: { testid: "palette-shortcut-row" } });
   row.append(el("span", { class: "palette-shortcut-label", text: "최근 사용" }));
   const tiles = el("div", { class: "palette-recent-tiles", attrs: { role: "list", "aria-label": "최근 사용" } });
-  const recent = recentTilesView().filter((index) => index >= 0 && index < tileset.count).slice(0, RECENT_ROW);
-  if (recent.length === 0) {
-    tiles.append(el("span", { class: "palette-shortcut-empty", text: "아직 없음" }));
-  }
+  const recent = recentTilesOrDefaults(tileset);
   for (const index of recent) tiles.append(makeMiniTile(tileset, index, `palette-recent-${index}`, onSelectTile));
   row.append(tiles);
   row.append(el("button", {
@@ -469,6 +478,20 @@ function makeShortcutRow(
     wrap.append(favRow);
   }
   return wrap;
+}
+
+function recentTilesOrDefaults(tileset: TilesetDef): number[] {
+  const recent = recentTilesView().filter((index) => index >= 0 && index < tileset.count).slice(0, RECENT_ROW);
+  if (recent.length > 0) return [...recent];
+  const picked: number[] = [];
+  const seen = new Set<number>();
+  for (const card of paletteBrushCards(tileset)) {
+    if (card.paintTile < 0 || seen.has(card.paintTile)) continue;
+    seen.add(card.paintTile);
+    picked.push(card.paintTile);
+    if (picked.length >= 6) break;
+  }
+  return picked;
 }
 
 function makeMiniTile(
@@ -501,12 +524,11 @@ function makeUseChips(tileset: TilesetDef, view: PaletteViewId, onRerender: () =
     dataset: { testid: "palette-use-chips" },
   });
   const brush = view === "brush" ? paletteBrushCards(tileset) : null;
-  const groups = view === "tiles" ? paletteTilesByUse(tileset) : null;
   for (const chip of PALETTE_USE_CHIPS) {
     if (chip.id !== "all") {
       const count = brush
         ? brush.filter((card) => card.use === chip.id).length
-        : (groups?.get(chip.id)?.length ?? 0);
+        : representativeMaterials(tileset, chip.id).length;
       if (count === 0) continue;
     }
     const selected = useChip === chip.id;
@@ -617,32 +639,12 @@ function makeBrushCard(tileset: TilesetDef, card: BrushCard, onRerender: () => v
       text: badge,
     }));
   }
-  const thumb = card.prefab
-    ? mosaicThumb(tileset, prefabThumb(card))
-    : singleThumb(tileset, card.paintTile);
-  thumb.classList.add("is-wide");
+  const preview = mosaicThumb(tileset, brushPreviewMosaic(tileset, card));
+  preview.classList.add("palette-brush-preview");
   const copy = el("span", { class: "palette-brush-copy" });
   copy.append(line, el("span", { class: "palette-brush-sub", text: card.subtitle }));
-  button.append(thumb, copy);
+  button.append(preview, copy);
   return button;
-}
-
-function prefabThumb(card: BrushCard): { readonly columns: number; readonly tiles: readonly number[] } {
-  const kit = card.prefab?.kit;
-  if (!kit) return { columns: 1, tiles: [card.paintTile] };
-  const columns = Math.min(3, Math.max(1, kit.width || 1));
-  const rows = Math.min(2, Math.max(1, kit.height || 1));
-  const tiles: number[] = [];
-  for (let row = 0; row < rows; row += 1) {
-    const src = kit.rows[Math.min(kit.rows.length - 1, row)];
-    for (let col = 0; col < columns; col += 1) {
-      const upper = src?.upperTiles?.[col];
-      const lower = src?.tiles[col];
-      const picked = typeof upper === "number" && upper >= 0 ? upper : lower;
-      tiles.push(typeof picked === "number" ? picked : -1);
-    }
-  }
-  return { columns, tiles };
 }
 
 function makeNamedTile(

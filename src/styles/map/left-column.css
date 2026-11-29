@@ -135,7 +135,29 @@
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-card-window,
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-card-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-card-window.is-brush,
-.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-card-grid.is-brush { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-card-grid.is-brush { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-brush-card {
+  flex-direction: column;
+  align-items: stretch;
+  padding: 5px 5px 8px;
+  border-radius: 12px;
+  background: var(--bg-raised);
+  box-shadow: var(--shadow-pop);
+}
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-smart-chip.is-active,
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-smart-chip[aria-pressed="true"] {
+  background: var(--accent-muted);
+  color: var(--accent);
+}
+.tile-section-head.is-plain .tile-section-title > span:first-child { flex: none; color: var(--text-3); font-weight: 600; }
+.tile-section-head.is-plain .tile-section-tileset.is-label {
+  color: var(--text-1);
+  font-weight: 700;
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-catalog-search { padding-left: 28px; }
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-smart-tabs { background: transparent; padding: 0 6px; }
 
 /* 폰 폭: 펼친 왼쪽 열(aside)이 캔버스 위에 덮도록 기준 상자를 만든다 — 덮는 규칙은 18-assistant-deck.css(vm-qa15 묶음 1). */

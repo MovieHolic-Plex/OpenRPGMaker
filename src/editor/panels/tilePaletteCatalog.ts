@@ -245,18 +245,25 @@ export function classifyPaletteUse(input: {
   readonly tags?: readonly string[];
 }): PaletteUseGroupId {
   const role = (input.role ?? "").trim().toLowerCase();
+  const tags = (input.tags ?? []).map((tag) => tag.toLowerCase());
   if (role === "water") return "water";
   if (role === "wall" || role === "roof" || role === "fence") return "structure";
+  if (tags.some((tag) => tag === "wall" || tag === "roof" || tag === "brick" || tag === "ceiling" || tag === "fence")) return "structure";
   if (role === "stairs") return "special";
   if (role === "building" || role === "prop" || role === "object") return "decor";
-  const hay = `${input.name ?? ""} ${input.id ?? ""} ${(input.tags ?? []).join(" ")}`;
-  if (/water|river|lake|sea|canal|lava|pond|shore|물|강|호수|바다|운하|연못|용암|호숫가|폭포/i.test(hay)) return "water";
-  if (/포석|판석|광장|plaza|cobble|flagstone/i.test(hay)) return "path";
+  const short = shortPaletteName(input.name ?? "");
+  const hay = `${short} ${input.id ?? ""} ${tags.join(" ")}`;
+  // 「건물」「기물」 안의 물 글자는 물이 아니다. 물 태그인 칸만 물로 둔다.
+  if (/기물|건물|소품/.test(short) && !tags.includes("water")) return "decor";
+  // 벽·지붕·벽돌은 풀 이름에 붙어도 구조다. 「절벽」은 땅 가장자리라 풀·흙에 남긴다.
+  if (/벽돌|brick|기와|지붕|roof|성벽|천장|ceiling|울타리|fence|담장/i.test(hay)) return "structure";
+  if (/(?<!절)벽/.test(hay) || /\bwall\b/i.test(hay)) return "structure";
+  if (/water|river|lake|sea|canal|lava|pond|shore|강|호수|바다|운하|연못|용암|호숫가|폭포|(?<![건기])물/i.test(hay)) return "water";
+  if (/포석|판석|광장|자갈|plaza|cobble|flagstone|gravel/i.test(hay)) return "path";
   if (role === "path" || role === "floor") return "path";
-  if (/grass|ground|dirt|sand|soil|farm|yard|풀|흙|잔디|모래|땅|경작|마당|들판/i.test(hay)) return "earth";
+  if (/grass|ground|dirt|sand|soil|farm|yard|cliff|풀|흙|잔디|모래|땅|경작|마당|들판|절벽/i.test(hay)) return "earth";
   if (role === "terrain" || role === "ground") return "earth";
   if (/road|path|street|floor|paved|길|도로|바닥|마루/i.test(hay)) return "path";
-  if (/wall|roof|fence|cliff|ceiling|성벽|지붕|울타리|난간|벽|절벽|천장|바위|담/i.test(hay)) return "structure";
   if (/tree|prop|decor|plant|flower|furniture|bench|sign|나무|숲|수풀|덤불|장식|소품|기물|꽃|가구|벤치/i.test(hay)) return "decor";
   return "special";
 }
@@ -406,6 +413,161 @@ function pickForestKit(cards: readonly PrefabCard[]): string | null {
     if (!best || score < best.score) best = { id: card.id, score };
   }
   return best?.id ?? null;
+}
+
+const PREVIEW_COLUMNS = 4;
+const PREVIEW_ROWS = 3;
+
+/** 브러시 카드 윗면. 오토타일 변형을 작은 모양으로 이어 붙이거나, 묶음·킷의 칸을 격자으로 깐다. */
+export function brushPreviewMosaic(tileset: TilesetDef, card: BrushCard): { readonly columns: number; readonly tiles: readonly number[] } {
+  if (card.prefab) return kitPreviewMosaic(card.prefab);
+  const terrain = card.terrain;
+  if (terrain?.kind === "autotile" && terrain.autotileGroupId) {
+    const group = tileset.autotileGroups?.find((item) => item.id === terrain.autotileGroupId);
+    if (group) return autotilePreviewMosaic(group.variantMap, card.paintTile, card.use);
+  }
+  if (terrain?.tileGroupId) {
+    const group = tileset.tileGroups?.find((item) => item.id === terrain.tileGroupId);
+    const ids = (group?.tileIds ?? []).filter((id) => id >= 0);
+    if (ids.length > 0) return fillPreview(ids);
+  }
+  return fillPreview([card.paintTile]);
+}
+
+function autotilePreviewMosaic(
+  variantMap: Readonly<Record<string, number>>,
+  fallback: number,
+  use: PaletteUseGroupId,
+): { readonly columns: number; readonly tiles: readonly number[] } {
+  const body = variantTile(variantMap, 255) ?? variantTile(variantMap, 15) ?? fallback;
+  const north = variantTile(variantMap, 14) ?? body;
+  const south = variantTile(variantMap, 11) ?? body;
+  const west = variantTile(variantMap, 7) ?? body;
+  const east = variantTile(variantMap, 13) ?? body;
+  if (use === "water") return { columns: PREVIEW_COLUMNS, tiles: [north, body, body, north, west, body, body, east, south, body, body, south] };
+  if (use === "path") return { columns: PREVIEW_COLUMNS, tiles: [west, body, body, east, west, body, body, east, west, body, body, east] };
+  return { columns: PREVIEW_COLUMNS, tiles: [north, north, north, north, west, body, body, east, south, south, south, south] };
+}
+
+function variantTile(variantMap: Readonly<Record<string, number>>, mask: number): number | undefined {
+  const value = variantMap[String(mask)];
+  return typeof value === "number" && value >= 0 ? value : undefined;
+}
+
+function fillPreview(ids: readonly number[]): { readonly columns: number; readonly tiles: readonly number[] } {
+  const source = ids.filter((id) => id >= 0);
+  const tiles: number[] = [];
+  const count = PREVIEW_COLUMNS * PREVIEW_ROWS;
+  for (let index = 0; index < count; index += 1) tiles.push(source[index % Math.max(1, source.length)] ?? -1);
+  return { columns: PREVIEW_COLUMNS, tiles };
+}
+
+function kitPreviewMosaic(card: PrefabCard): { readonly columns: number; readonly tiles: readonly number[] } {
+  const kit = card.kit;
+  const columns = Math.min(PREVIEW_COLUMNS, Math.max(1, kit.width || kit.rows[0]?.tiles.length || 1));
+  const rows = Math.min(PREVIEW_ROWS, Math.max(1, kit.height || kit.rows.length || 1));
+  const tiles: number[] = [];
+  for (let y = 0; y < rows; y += 1) {
+    const row = kit.rows[y];
+    for (let x = 0; x < columns; x += 1) {
+      const upper = row?.upperTiles?.[x];
+      const lower = row?.tiles[x];
+      const picked = typeof upper === "number" && upper >= 0 ? upper : lower;
+      tiles.push(typeof picked === "number" ? picked : -1);
+    }
+  }
+  return { columns, tiles };
+}
+
+/** 낱장 탭에 기본으로 꺼내는 재료 수. 변형 칸은 접어 둔다. */
+const MATERIAL_CAP: Readonly<Record<PaletteUseGroupId, number>> = {
+  earth: 6,
+  water: 3,
+  path: 4,
+  structure: 6,
+  decor: 6,
+  special: 4,
+};
+
+export type MaterialRep = {
+  readonly index: number;
+  readonly label: string;
+  readonly variants: readonly number[];
+};
+
+const MATERIAL_NOISE = /던전|실내|천장|마계|용암|피라미드|해안|산속|심층|마법탑/;
+
+/** 같은 재료의 변형을 하나로 묶고, 무리에서 대표 칸만 남긴다. */
+export function representativeMaterials(tileset: TilesetDef, use: PaletteUseGroupId): readonly MaterialRep[] {
+  const ids = paletteTilesByUse(tileset).get(use) ?? [];
+  const groups = new Map<string, number[]>();
+  for (const index of ids) {
+    const label = tileShortLabel(tileset, index);
+    if (label.startsWith("타일 ")) continue;
+    const key = materialKey(label);
+    if (!key || MATERIAL_NOISE.test(key) || MATERIAL_NOISE.test(label)) continue;
+    const list = groups.get(key);
+    if (list) list.push(index);
+    else groups.set(key, [index]);
+  }
+  const ranked = [...groups.entries()].map(([key, variants]) => {
+    const index = pickBaseTile(tileset, variants, key);
+    return { key, index, variants, score: materialScore(key, use) };
+  });
+  ranked.sort((a, b) => b.score - a.score || a.key.localeCompare(b.key, "ko"));
+  const kept = ranked.filter((item) => item.score >= 20);
+  return kept.slice(0, MATERIAL_CAP[use]).map((item) => ({
+    index: item.index,
+    label: item.key,
+    variants: item.variants.filter((id) => id !== item.index).slice(0, 8),
+  }));
+}
+
+function materialKey(label: string): string {
+  const cleaned = label
+    .replace(/[()（）]/g, " ")
+    .replace(/가장자리|모서리|외곽|몸통|사방|그림자|이어짐|오토타일|테두리|속칸|조각|\d+\s*[x×]\s*\d+|\d+\s*,\s*\d+|결\s*\d+/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  return cleaned;
+}
+
+function pickBaseTile(tileset: TilesetDef, variants: readonly number[], key: string): number {
+  let best = variants[0] ?? 0;
+  let bestScore = -1;
+  for (const index of variants) {
+    const label = tileShortLabel(tileset, index);
+    let score = label === key ? 50 : 0;
+    score += Math.max(0, 24 - label.length);
+    if (/몸통|속/.test(label)) score += 10;
+    if (/가장자리|모서리|외곽/.test(label)) score -= 8;
+    if (score > bestScore) {
+      best = index;
+      bestScore = score;
+    }
+  }
+  return best;
+}
+
+function materialScore(key: string, use: PaletteUseGroupId): number {
+  const core: Record<PaletteUseGroupId, RegExp> = {
+    earth: /풀|흙|모래|절벽|잔디|마당/,
+    water: /물|강|호수|운하|연못/,
+    path: /포석|판석|자갈|광장|길|도로/,
+    structure: /벽|지붕|벽돌|성벽|울타리|담/,
+    decor: /나무|숲|꽃|덤불|벤치|등/,
+    special: /./,
+  };
+  let score = 40 - Math.min(key.length, 24);
+  if (MATERIAL_NOISE.test(key)) score -= 100;
+  if (core[use].test(key)) score += 50;
+  else score -= 40;
+  if (use === "earth" && /풀밭/.test(key)) score += 24;
+  if (use === "earth" && /모래길|다진|흙/.test(key)) score += 12;
+  if (use === "water" && key === "물") score += 24;
+  if (use === "water" && /강/.test(key)) score += 16;
+  if (use === "path" && /포석|판석/.test(key)) score += 16;
+  return score;
 }
 
 function brushRank(card: BrushCard): number {
