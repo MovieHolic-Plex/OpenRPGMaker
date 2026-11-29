@@ -5,9 +5,9 @@ import { listMonsterResources } from "@/assets/monsterResourceCatalog";
 import { createBlankProject } from "@/project/defaults";
 import { store } from "@/project/store";
 import type { ResourceKind, ResourceProfile, UploadedAsset } from "@/project/types";
-import { disposeResourceWorkbench, renderResourceWorkbench, resourceManagerMonsterCount, RESOURCE_GALLERY_PAGE_SIZE } from "@/editor/panels/resourceManagerViews";
+import { disposeResourceWorkbench, renderResourceWorkbench, resetResourceManagerViewForTests, resourceManagerMonsterCount, RESOURCE_GALLERY_PAGE_SIZE } from "@/editor/panels/resourceManagerViews";
 import { disposeResourceManager, renderResourceManager } from "@/editor/panels/resourceManager";
-import { registerModal, resetModalStackForTest, unregisterModal } from "@/editor/ui/modalStack";
+import { resetModalStackForTest } from "@/editor/ui/modalStack";
 
 vi.mock("@/assets/monsterResourceCatalog", async importOriginal => {
   const actual = await importOriginal<typeof import("@/assets/monsterResourceCatalog")>();
@@ -15,6 +15,7 @@ vi.mock("@/assets/monsterResourceCatalog", async importOriginal => {
 });
 let root: HTMLElement;
 beforeEach(() => {
+  resetResourceManagerViewForTests();
   store._setPersistenceStateForTest({ loaded: false, remotePersistenceEnabled: false });
   store.replaceProject(createBlankProject());
   vi.mocked(listMonsterResources).mockClear();
@@ -111,7 +112,28 @@ describe("resource workbench catalog and DOM boundaries", () => {
     expect(pageLabel().textContent).toContain("161");
     expect(gallery().scrollTop).toBe(180);
     previous().click();
-    previous().click();
+    expect(pageLabel().textContent).toContain("81");
+  });
+
+  it("opens another category on its first page and does not carry the old offset into a different page", () => {
+    const project = store.getCurrent();
+    for (let index = 0; index < 170; index += 1) project.assets.uploaded[`picture-${index}`] = uploaded(`picture-${index}`);
+    renderResourceManager(root, "picture");
+    const gallery = () => root.querySelector<HTMLElement>('[data-testid="resource-entry-list"]')!;
+    const pageLabel = () => root.querySelector('[aria-label="리소스 페이지"] span')!.textContent ?? "";
+    const category = (label: string) => [...root.querySelectorAll<HTMLButtonElement>(".rm-category-row")]
+      .find((button) => button.getAttribute("aria-label") === label)!;
+    root.querySelector<HTMLButtonElement>('[data-testid="resource-page-next"]')!.click();
+    expect(pageLabel()).toMatch(/^81/);
+    category("몬스터").click();
+    category("그림").click();
+    expect(pageLabel()).toMatch(/^1–/);
+
+    // 첫 쪽에서 내려 둔 자리는, 새로 가져온 그림 쪽(셋째 쪽)으로 넘어가 다시 그릴 때 따라가지 않는다.
+    gallery().scrollTop = 180;
+    renderResourceManager(root, undefined, "picture-169");
+    expect(pageLabel()).not.toMatch(/^1–/);
+    expect(gallery().scrollTop).toBe(0);
   });
 
   it("does not let a press on a gallery card pull the list scroll back up", async () => {
@@ -276,11 +298,20 @@ describe("resource workbench catalog and DOM boundaries", () => {
   });
 });
 
-describe("charset viewport ticker ownership", () => {
-  it("draws only intersecting cards, honors hidden/reduced/obscured states and disposes on replacement", () => {
-    vi.useFakeTimers(); let hidden = false, reduced = false;
-    vi.spyOn(document, "hidden", "get").mockImplementation(() => hidden);
-    vi.spyOn(window, "matchMedia").mockReturnValue({ get matches() { return reduced; } } as MediaQueryList);
+describe("charset viewport crop", () => {
+  const sheets = [0, 1].map(i => ({ kind: "charset" as const, name: `sheet-${i}`, assetId: `easyrpg-charset-actor${i + 1}` }));
+
+  it("paints both crops immediately in the test DOM", () => {
+    render("charset", sheets, []);
+    const thumbs = [...root.querySelectorAll<HTMLElement>(".rm-charset-sheet-crop")];
+    expect(thumbs).toHaveLength(2);
+    expect(thumbs.every((thumb) => thumb.style.boxSizing === "content-box")).toBe(true);
+    expect(thumbs.every((thumb) => ["pending", "applied", "fallback"].includes(thumb.dataset.transparentColorKey ?? ""))).toBe(true);
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it("observes each crop in a real document and paints only after it intersects", async () => {
+    vi.spyOn(navigator, "userAgent", "get").mockReturnValue("Mozilla/5.0");
     const intersections: Array<{ callback: IntersectionObserverCallback; node?: Element; root: Element | Document | null; disconnect: ReturnType<typeof vi.fn> }> = [];
     vi.stubGlobal("IntersectionObserver", class {
       private entry: (typeof intersections)[number];
@@ -290,29 +321,23 @@ describe("charset viewport ticker ownership", () => {
       observe(node: Element) { this.entry.node = node; }
       disconnect() { this.entry.disconnect(); }
     });
-    vi.stubGlobal("Image", class { complete = true; naturalWidth = 288; crossOrigin = ""; src = ""; });
-    const draws = vi.fn();
-    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue({ clearRect() {}, drawImage: draws } as unknown as CanvasRenderingContext2D);
-    render("charset", [0, 1].map(i => ({ kind: "charset", name: `sheet-${i}`, assetId: `easyrpg-charset-actor${i + 1}` })), []);
-    const grid = root.querySelector<HTMLButtonElement>('[aria-label="그리드 뷰"]')!;
-    if (!grid.classList.contains("active")) grid.click();
+    render("charset", sheets, []);
+    await Promise.resolve();
+    const strips = [...root.querySelectorAll(".rm-charset-characters-strip")];
     expect(intersections).toHaveLength(2);
-    expect(intersections[0]!.node?.classList.contains("rm-charset-characters-strip")).toBe(true);
-    expect(intersections[0]!.root).toBe(root.querySelector('[data-testid="resource-entry-list"]'));
-    const intersect = (index: number, visible: boolean) => intersections[index]!.callback([
-      { target: intersections[index]!.node!, isIntersecting: visible } as IntersectionObserverEntry,
+    expect(intersections.every((entry) => entry.node?.classList.contains("rm-charset-sheet-crop"))).toBe(true);
+    expect(intersections.map((entry) => entry.root)).toEqual(strips);
+    expect(intersections[0]!.node).toBeInstanceOf(HTMLElement);
+    expect((intersections[0]!.node as HTMLElement).dataset.transparentColorKey).toBeUndefined();
+    intersections[0]!.callback([
+      { target: intersections[0]!.node!, isIntersecting: false } as IntersectionObserverEntry,
     ], {} as IntersectionObserver);
-    intersect(0, true); vi.advanceTimersByTime(260); expect(draws).toHaveBeenCalledTimes(8);
-    vi.advanceTimersByTime(260); expect(draws).toHaveBeenCalledTimes(16);
-    intersect(0, false); vi.advanceTimersByTime(520); expect(draws).toHaveBeenCalledTimes(16);
-    intersect(1, true); reduced = true; vi.advanceTimersByTime(520); expect(draws).toHaveBeenCalledTimes(24);
-    hidden = true; reduced = false; vi.advanceTimersByTime(520); expect(draws).toHaveBeenCalledTimes(24);
-    hidden = false; root.dataset.testid = "resource-modal"; registerModal(root, () => {});
-    const overlay = document.createElement("div"); document.body.append(overlay); registerModal(overlay, () => {});
-    vi.advanceTimersByTime(520); expect(draws).toHaveBeenCalledTimes(24);
-    unregisterModal(overlay); overlay.remove(); vi.advanceTimersByTime(260); expect(draws).toHaveBeenCalledTimes(32);
-    disposeResourceWorkbench(root);
-    expect(intersections.every(entry => entry.disconnect.mock.calls.length === 1)).toBe(true);
-    expect(vi.getTimerCount()).toBe(0);
+    expect((intersections[0]!.node as HTMLElement).dataset.transparentColorKey).toBeUndefined();
+    intersections[0]!.callback([
+      { target: intersections[0]!.node!, isIntersecting: true } as IntersectionObserverEntry,
+    ], {} as IntersectionObserver);
+    expect((intersections[0]!.node as HTMLElement).dataset.transparentColorKey).toBe("pending");
+    expect(intersections[0]!.disconnect).toHaveBeenCalledTimes(1);
+    expect((intersections[1]!.node as HTMLElement).dataset.transparentColorKey).toBeUndefined();
   });
 });

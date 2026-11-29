@@ -276,12 +276,15 @@ export function keepScrollOnPress(scroller: HTMLElement): void {
     const left = scroller.scrollLeft;
     const pressed = event.target instanceof Node ? event.target : null;
     const doc = scroller.ownerDocument;
+    // 누르기 직전에 포커스를 가진 요소. 브라우저가 기본 포커스를 옮기기 전에 microtask 가 먼저 돌 수 있어,
+    // 그대로 남아 있는 이 요소를 «포커스가 떠났다»로 읽으면 누른 컨트롤로 가는 포커스 스크롤을 되돌리지 못한다.
+    const initialActive = doc.activeElement;
     let cancelled = false;
     // 누른 컨트롤로 가는 포커스는 이 누르기의 스크롤이라 되돌린다.
     // 그 뒤 방향키로 다른 행에 포커스가 가면, 아직 남은 프레임이 그 스크롤을 덮으면 안 된다.
     const focusLeftThePress = (): boolean => {
       const active = doc.activeElement;
-      if (!(active instanceof Node) || !pressed || active === doc.body) return false;
+      if (!(active instanceof Node) || !pressed || active === doc.body || active === initialActive) return false;
       if (active === pressed || pressed.contains(active)) return false;
       return !(active instanceof Element && active.contains(pressed));
     };

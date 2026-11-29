@@ -1747,6 +1747,30 @@ describe("editorPanelsSuite19", () => {
         }
       });
 
+      it("still restores when the control focused before the press keeps focus until the default focus runs", async () => {
+        const restore = installFakeDom();
+        try {
+          const list = createVirtualList<number>({
+            items: [1, 2, 3],
+            renderRow: (value) => el("button", { text: String(value) }),
+          });
+          const container = list.element;
+          document.body.append(container);
+          const [previous, pressed] = [...container.querySelectorAll("button")];
+          if (!previous || !pressed) throw new Error("expected two row buttons");
+          previous.focus();
+          container.scrollTop = 400;
+          pressed.dispatchEvent(new Event("pointerdown", { bubbles: true }));
+          // 기본 포커스가 아직 옮겨지지 않았다 — 누르기 전의 행이 그대로 포커스를 가진 채 스크롤만 움직였다.
+          container.scrollTop = 0;
+          await Promise.resolve();
+          expect(document.activeElement).toBe(previous);
+          expect(container.scrollTop).toBe(400);
+        } finally {
+          restore();
+        }
+      });
+
       it("renders grid rows with columns: spacers cover full rows and the CSS var is set", () => {
         const restore = installFakeDom();
         try {
