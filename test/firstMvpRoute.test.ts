@@ -45,6 +45,17 @@ describe("firstMvpRoute", () => {
     map.events = [{ id: "ev1", name: "촌장", x: 1, y: 1, pages: [] } as never];
     expect(firstMvpRoute(project, "회상 형 게임 만들어 줘").team).toBe(false);
   });
+
+  it("only routes genre preset briefs to team for measured adventure/recall genres", () => {
+    const story = fresh();
+    story.system.genre = "story-cutscene";
+    expect(firstMvpRoute(story, "장르 프리셋: 스토리 어드벤처\n\n확정 기획 요약:\n사용자 문장: 조선에 떨어진 서양 마법사의 점집 개업기")).toMatchObject({ firstMvp: true, team: false });
+    expect(firstMvpRoute(fresh(), "장르 프리셋: 작은 첫 구간")).toMatchObject({ firstMvp: true, team: false });
+    expect(firstMvpRoute(story, "장르 프리셋: 회상 스토리\n\n확정 기획 요약:\n사용자 문장: 등대지기의 마지막 여름을 회상하는 게임")).toMatchObject({ firstMvp: true, team: true });
+    const jrpg = fresh();
+    jrpg.system.genre = "adventure-jrpg";
+    expect(firstMvpRoute(jrpg, "장르 프리셋: 모험 JRPG\n\n확정 기획 요약:\n사용자 문장: 사막 유적을 탐험하는 모험")).toMatchObject({ firstMvp: true, team: true });
+  });
 });
 
 // 2026-11-24 assistant-measure: 첫 MVP 팀 실행은 v1 Pi 팀이라 v2 첫 판 약속(맵 3~5장 · 엔딩 없음 · 끝 지점)을 비켜 갔다.

@@ -224,8 +224,11 @@ export async function runPiTeam(request: PiAgentRequest, options: RunPiTeamOptio
     && !authoringHarnessFor(base) && !request.readOnly && !options.readOnlyTools;
   // 첫 MVP(빈 프로젝트에서 게임 하나) 팀 실행은 팀원 한 배정의 차례를 줄인다(FIRST_MVP_MEMBER_TURNS) — 뼈대 작업 하나가 15분을 먹고 맵 담당이 그 뒤에야 돌았다.
   // 엄격한 맵 범위(mapIds + scopeStrict)는 프로젝트 전체를 쓰지 않는다 — 프로젝트 작업 배정 거절과 같은 경계라 build_world 도 주지 않는다.
+  // 장르 프리셋 첫 생성은 firstMvpRoute 가 팀으로 보낸 장르(recall/adventure)만 firstMvpTeam 을 쓰고, 그 외 팀 강제 호출은 프리셋 상한(120)을 지킨다.
+  const firstMvpDecision = firstMvpRoute(base, request.task);
   const firstMvpTeam = !goalCampaign && !coreFirst && !authoringHarnessFor(base) && !hasPlayableSegmentSkeleton(base) && !request.readOnly && !options.readOnlyTools
-    && !(request.scopeStrict !== false && request.mapIds.length > 0) && firstMvpRoute(base, request.task).firstMvp;
+    && !(request.scopeStrict !== false && request.mapIds.length > 0)
+    && (isGenrePresetBriefRequest(request.task) ? firstMvpDecision.team : firstMvpDecision.firstMvp);
   // 변주 카드 구조 축이 이름 댄 도구(decks.ts AxisOption.tools — 추격·시간대·파티 분할…)는 맵 담당 목록에도 싣는다. 목록 밖 도구는 call_tool 로도 못 부르니
   // 카드가 «make_chase_scene 로 지어라» 라고 해도 짓지 못했다(2026-11-26 variant-remeasure: 첫 MVP 가 팀으로 바뀐 뒤 호러 after3).
   const structureTools = firstMvpTeam ? [...(gameVariation(base, request.projectKey ? String(request.projectKey) : undefined, request.task, { v1: true, preset: true }).variation?.structure?.tools ?? [])] : [];

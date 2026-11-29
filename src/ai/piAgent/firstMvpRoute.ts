@@ -30,8 +30,12 @@ export function firstMvpRoute(project: Pick<Project, "maps" | "endings"> & { rea
     const monster = project.system?.genre === "monster-collect" || isMonsterRequestTurn(text);
     if (monster) return { firstMvp: true, team: false, why: "monster-collect first build stays on the v2 single campaign path" };
     // 팀은 첫 MVP 3연속 합격을 잰 장르(JRPG 모험 · 회상)만 — 호러는 팀 2/2 가 끝 지점에 못 닿은 채 관문 두 번 거절 뒤 나갔다(2026-11-26 variant-remeasure after3).
-    // 장르를 못 가르거나 다른 장르(호러·연애·추리·감동)는 v2 단일로 둔다.
-    const deck = deckFor(withoutIntentNote(text), true)?.id;
+    // 장르 프리셋 요청은 adventure-jrpg 또는 명시적 모험/JRPG 요청일 때만 adventure 덱 기본값을 허용한다 —
+    // 비회상 스토리 어드벤처나 일반 프리셋 팀 실행("장르 프리셋: 작은 첫 구간")이 adventure 팀으로 오분류되지 않게.
+    const cleaned = withoutIntentNote(text);
+    const presetRequest = isGenrePresetBriefRequest(text);
+    const adventureOk = !presetRequest || project.system?.genre === "adventure-jrpg" || /모험|jrpg/iu.test(cleaned);
+    const deck = deckFor(cleaned, adventureOk)?.id;
     return deck === "recall" || deck === "adventure"
       ? { firstMvp: true, team: true, why: `whole game on a fresh project (${deck}): team prebuilds the world and keeps the first-MVP gates` }
       : { firstMvp: true, team: false, why: `whole game on a fresh project (${deck ?? "no genre"}): v2 single until the team path is measured for this genre` };
