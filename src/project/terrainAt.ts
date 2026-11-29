@@ -31,16 +31,16 @@ export function terrainTagAt(project: Project, location: TerrainLocation | undef
 }
 
 /** Resolve tag N at a map tile to the Nth authored terrain record (RM-style 1-based). */
-export function terrainRecordAt(project: Project, location: TerrainLocation | undefined): TerrainAtResult | undefined {
+export function terrainRecordAt(project: Project, location: TerrainLocation | undefined, tileOverride?: number): TerrainAtResult | undefined {
   if (!location) return undefined;
   const map = project.maps[location.mapId];
   if (!map) return undefined;
   const x = Math.trunc(location.x);
   const y = Math.trunc(location.y);
   if (x < 0 || y < 0 || x >= map.width || y >= map.height) return undefined;
-  const tileIndex = map.lowerTiles[y * map.width + x];
+  const tileIndex = tileOverride ?? map.lowerTiles[y * map.width + x];
   if (typeof tileIndex !== "number" || tileIndex < 0) return undefined;
-  const tag = terrainTagAt(project, location);
+  const tag = terrainTagAt(project, location, tileIndex);
   if (!tag || tag <= 0) return undefined;
   const terrains = project.database.terrains ?? [];
   const record = terrains[tag - 1];

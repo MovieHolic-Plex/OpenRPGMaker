@@ -151,18 +151,28 @@ export function vehicleLocation(project: Pick<Project, "system">, session: Vehic
   return undefined;
 }
 
-/** 이 맵 (x,y) 에 세워 둔(타지 않은) 탈것. */
-export function parkedVehicleAt(project: Pick<Project, "system">, session: VehicleSession, mapId: MapId, x: number, y: number): VehicleId | undefined {
-  return VEHICLE_IDS.find((id) => {
+/** 이 맵 (x,y) 에 세워 둔(타지 않은) 모든 탈것(VEHICLE_IDS 순서). */
+export function parkedVehiclesAt(project: Pick<Project, "system">, session: VehicleSession, mapId: MapId, x: number, y: number): VehicleId[] {
+  return VEHICLE_IDS.filter((id) => {
     if (boardedVehicleId(session) === id) return false;
     const location = vehicleLocation(project, session, id);
     return location?.mapId === mapId && location.x === x && location.y === y;
   });
 }
 
+/** 이 맵 (x,y) 에 세워 둔(타지 않은) 탈것. */
+export function parkedVehicleAt(project: Pick<Project, "system">, session: VehicleSession, mapId: MapId, x: number, y: number): VehicleId | undefined {
+  return parkedVehiclesAt(project, session, mapId, x, y)[0];
+}
+
 export function setParkedVehicleLocation(session: Pick<VehicleSession, "vehicle">, id: VehicleId, location: VehicleLocation): void {
   session.vehicle ??= {};
   session.vehicle.positions = { ...(session.vehicle.positions ?? {}), [id]: { ...location } };
+}
+
+function liveTerrainRecordAt(project: Project, map: GameMap, x: number, y: number) {
+  const tile = map.lowerTiles[y * map.width + x];
+  return terrainRecordAt(project, { mapId: map.id, x, y }, typeof tile === "number" ? tile : undefined);
 }
 
 /**
@@ -175,7 +185,7 @@ export function setParkedVehicleLocation(session: Pick<VehicleSession, "vehicle"
 export function vehicleCanEnter(project: Project, map: GameMap, id: VehicleId, x: number, y: number): boolean {
   if (!inBounds(map, x, y)) return false;
   if (id === "airship") return true;
-  const record = terrainRecordAt(project, { mapId: map.id, x, y })?.record;
+  const record = liveTerrainRecordAt(project, map, x, y)?.record;
   const passage = record?.vehiclePassage;
   switch (id) {
     case "boat": return passage ? passage.boat === true : isWaterTagged(project, map, x, y);
@@ -224,7 +234,7 @@ export function isRailTile(project: Pick<Project, "tilesets">, map: GameMap, x: 
  */
 export function airshipCanLand(project: Project, map: GameMap, x: number, y: number): boolean {
   if (!inBounds(map, x, y) || !isPassable(project, map, x, y)) return false;
-  const terrain = terrainRecordAt(project, { mapId: map.id, x, y });
+  const terrain = liveTerrainRecordAt(project, map, x, y);
   return terrain ? terrain.record.vehiclePassage.airshipLand === true : true;
 }
 

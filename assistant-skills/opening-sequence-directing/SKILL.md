@@ -55,7 +55,7 @@ review_opening({})
 ### 레시피 B — 타이틀 + 원곡 + 애니메틱
 
 ```ts
-generate_original_bgm({name:"맥동",brief:"종과 현악",score:{tempo:72,bars:8,loop:true,tracks:[{instrument:"bell",gain:0.65,pan:0,notes:[{pitch:69,beat:0,duration:2,velocity:0.7}]}]}})
+generate_original_bgm({name:"맥동",brief:"종과 현악",score:{tempo:72,bars:8,loop:true,tracks:[{instrument:"bell",gain:0.65,pan:0,notes:[{pitch:69,beat:0,duration:4,velocity:0.7},{pitch:72,beat:4,duration:4,velocity:0.65},{pitch:76,beat:8,duration:4,velocity:0.72},{pitch:74,beat:12,duration:4,velocity:0.65},{pitch:69,beat:16,duration:4,velocity:0.7},{pitch:67,beat:20,duration:4,velocity:0.65},{pitch:71,beat:24,duration:4,velocity:0.7},{pitch:69,beat:28,duration:4,velocity:0.68}]}]}})
 generate_title_art({preset:"crystalCave",prompt:"Crystal lake",title:"파수꾼",artStyle:"16-bit pixel art",candidates:2})
 set_title_screen({musicResourceId:"bgm_1",logoStyle:"glow",transition:{kind:"flash",durationMs:600}})
 create_opening_animatic_shot({shotId:"c1",durationMs:7500,width:384,height:216})

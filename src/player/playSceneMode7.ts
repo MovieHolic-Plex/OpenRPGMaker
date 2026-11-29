@@ -3,7 +3,7 @@ import { getLoadedPhaser } from "@/app/phaserRuntime";
 import { tilesetTextureKey } from "@/editor/tilesetImage";
 import { applyStoredCameraState } from "@/player/playSceneCamera";
 import { ensureFilterShaderNode } from "@/player/playSceneFilterShader";
-import { setUpperStructureCellsCameraHidden } from "@/player/playSceneMapRuntime";
+import { mapTileContentRevision, setUpperStructureCellsCameraHidden } from "@/player/playSceneMapRuntime";
 import { reliefLiftPx } from "@/player/playSceneRelief";
 import type { PlaySceneContext } from "@/player/playSceneTypes";
 import { layerTileAt } from "@/project/mapLayers";
@@ -131,10 +131,12 @@ type CloudPuff = {
 
 type Mode7Overlay = {
   readonly mapId: string;
+  readonly mapRef: GameMap;
+  readonly tileContentRev: number;
   readonly cam: Phaser.Cameras.Scene2D.Camera;
   readonly root: Phaser.GameObjects.Container;
   readonly structures: PopupStructure[];
-  readonly hiddenCells: Set<number>;
+  readonly hiddenTileKeys: Set<string>;
   readonly cloudTextureKey: string | null;
   readonly clouds: CloudPuff[];
   readonly airshipShadowOuter: Phaser.GameObjects.Ellipse;
@@ -145,6 +147,8 @@ type Mode7Overlay = {
   lastPlayerX: number;
   lastPlayerY: number;
   bankRad: number;
+  driftDirX: number;
+  driftDirY: number;
 };
 
 type Mode7State = {
@@ -167,6 +171,7 @@ type Mode7State = {
 
 const states = new WeakMap<object, Mode7State>();
 const paramsByCamera = new WeakMap<object, Mode7CameraParams>();
+const activeCameraBindings = new WeakMap<object, { readonly scene: PlaySceneContext; readonly state: Mode7State }>();
 /** 평소(모드7 아닐 때) 프레임 시간의 지수 이동 평균 — 비용 분기의 기준. */
 const baselineMs = new WeakMap<object, number>();
 let warnedNoWebgl = false;
@@ -240,7 +245,20 @@ function ensureFilterNode(scene: PlaySceneContext): boolean {
     name: FILTER_NODE,
     fragmentSource: FRAG_SHADER,
     setupUniforms(node, controller) {
-      const p = (controller?.camera && paramsByCamera.get(controller.camera)) ?? {
+      // mainCam.preRender()가 팔로우 스크롤·경계 클램프를 끝낸 직후이자 overlay.cam 렌더 직전에 호출된다.
+      // 여기서 최종 mainCam 포즈로 셰이더 유니폼과 2.5D 빌보드 투영을 동시에 계산해 1프레임 밀림을 없앤다.
+      const cam = controller?.camera;
+      const binding = cam ? activeCameraBindings.get(cam) : undefined;
+      let p: Mode7CameraParams | undefined;
+      if (cam && binding && binding.state.active && !binding.state.shaderOff) {
+        p = updateCameraShaderParams(binding.scene, cam, binding.state.altitude);
+        if (binding.state.overlay) {
+          projectOverlayFromCamera(binding.scene, binding.state.overlay, p, binding.state.altitude);
+        }
+      } else if (cam) {
+        p = paramsByCamera.get(cam);
+      }
+      p ??= {
         horizon: HORIZON_LOW,
         far: FAR_LOW,
         syBottom: SY_BOTTOM_LOW,
@@ -313,13 +331,19 @@ function projectWorldToMode7(
   };
 }
 
-function upperTilesAtCell(map: GameMap, index: number): number[] {
-  const out: number[] = [];
+type UpperTileEntry = { readonly slot: string; readonly tile: number };
+
+function upperTilesAtCell(map: GameMap, index: number): UpperTileEntry[] {
+  const out: UpperTileEntry[] = [];
   const u3 = map.upperTiles[index] ?? -1;
-  if (u3 >= 0) out.push(u3);
-  for (const st of tileStackAt(map, "upper", index)) if (st >= 0) out.push(st);
+  if (u3 >= 0) out.push({ slot: "u3", tile: u3 });
+  const stack = tileStackAt(map, "upper", index);
+  for (let i = 0; i < stack.length; i += 1) {
+    const st = stack[i]!;
+    if (st >= 0) out.push({ slot: `s${i}`, tile: st });
+  }
   const u4 = layerTileAt(map, 4, index);
-  if (u4 >= 0) out.push(u4);
+  if (u4 >= 0) out.push({ slot: "u4", tile: u4 });
   return out;
 }
 
@@ -375,7 +399,7 @@ function createCloudPuffTexture(scene: PlaySceneContext): string | null {
   return key;
 }
 
-function buildMode7Overlay(scene: PlaySceneContext): Mode7Overlay | null {
+function buildMode7Overlay(scene: PlaySceneContext, tileContentRev: number): Mode7Overlay | null {
   const mainCam = scene.cameras?.main;
   if (!mainCam || typeof scene.cameras.add !== "function") return null;
   const project = store.getCurrent();
@@ -394,7 +418,7 @@ function buildMode7Overlay(scene: PlaySceneContext): Mode7Overlay | null {
   root.cameraFilter = mainCam.id;
 
   const structures: PopupStructure[] = [];
-  const hiddenCells = new Set<number>();
+  const hiddenTileKeys = new Set<string>();
 
   if (tileset && phaserTex && typeof document !== "undefined") {
     const W = map.width;
@@ -404,7 +428,7 @@ function buildMode7Overlay(scene: PlaySceneContext): Mode7Overlay | null {
       for (let x = 0; x < W; x += 1) {
         const idx = y * W + x;
         const tiles = upperTilesAtCell(map, idx);
-        if (tiles.some((tid) => isElevatedStructureTile(tileset, tid))) raw[idx] = 1;
+        if (tiles.some((entry) => isElevatedStructureTile(tileset, entry.tile))) raw[idx] = 1;
       }
     }
 
@@ -529,12 +553,13 @@ function buildMode7Overlay(scene: PlaySceneContext): Mode7Overlay | null {
           ctx.imageSmoothingEnabled = false;
           ctx.clearRect(0, 0, canvas.width, canvas.height);
           let drawn = 0;
+          const drawnKeys: string[] = [];
           for (const c of sliceCells) {
             const cx = c % W;
             const cy = (c - cx) / W;
-            for (const tid of upperTilesAtCell(map, c)) {
-              if (!isElevatedStructureTile(tileset, tid)) continue;
-              const frame = phaserTex.get(`tile_${tid}`) as (Phaser.Textures.Frame & { source?: { image?: CanvasImageSource } }) | undefined;
+            for (const entry of upperTilesAtCell(map, c)) {
+              if (!isElevatedStructureTile(tileset, entry.tile)) continue;
+              const frame = phaserTex.get(`tile_${entry.tile}`) as (Phaser.Textures.Frame & { source?: { image?: CanvasImageSource } }) | undefined;
               const frameImg = frame?.source?.image;
               if (!frame || !frameImg || frame.cutWidth <= 0 || frame.cutHeight <= 0) continue;
               ctx.drawImage(
@@ -549,12 +574,13 @@ function buildMode7Overlay(scene: PlaySceneContext): Mode7Overlay | null {
                 tileSize,
               );
               drawn += 1;
+              drawnKeys.push(`${c}:${entry.slot}:${entry.tile}`);
             }
           }
           if (drawn === 0) continue;
           scene.textures.addCanvas(key, canvas);
 
-          for (const c of sliceCells) hiddenCells.add(c);
+          for (const drawnKey of drawnKeys) hiddenTileKeys.add(drawnKey);
           const centerCellX = Math.floor((sx0 + sx1) / 2);
           const liftPx = reliefLiftPx(map, centerCellX, sMaxY, tileSize);
           const worldX = (sx0 + sw * 0.5) * tileSize;
@@ -636,15 +662,17 @@ function buildMode7Overlay(scene: PlaySceneContext): Mode7Overlay | null {
   airshipSprite.setVisible(false);
   root.add(airshipSprite);
 
-  setUpperStructureCellsCameraHidden(scene, mainCam.id, hiddenCells, true);
+  setUpperStructureCellsCameraHidden(scene, mainCam.id, hiddenTileKeys, true);
   if (player) player.cameraFilter |= mainCam.id;
 
   return {
     mapId: map.id,
+    mapRef: map,
+    tileContentRev,
     cam,
     root,
     structures,
-    hiddenCells,
+    hiddenTileKeys,
     cloudTextureKey,
     clouds,
     airshipShadowOuter,
@@ -655,6 +683,8 @@ function buildMode7Overlay(scene: PlaySceneContext): Mode7Overlay | null {
     lastPlayerX: player?.x ?? 0,
     lastPlayerY: player?.y ?? 0,
     bankRad: 0,
+    driftDirX: 0,
+    driftDirY: 0.4,
   };
 }
 
@@ -742,25 +772,45 @@ function syncCameraMasks(scene: PlaySceneContext, overlay: Mode7Overlay): void {
       (child as { cameraFilter: number }).cameraFilter |= overlayBit;
     }
   }
-  if (overlay.hiddenCells.size > 0) {
-    setUpperStructureCellsCameraHidden(scene, mainCam.id, overlay.hiddenCells, true);
+  if (overlay.hiddenTileKeys.size > 0) {
+    setUpperStructureCellsCameraHidden(scene, mainCam.id, overlay.hiddenTileKeys, true);
   }
   if (scene.player) scene.player.cameraFilter |= mainCam.id;
 }
 
-function updateOverlayLayout(
-  scene: PlaySceneContext,
-  overlay: Mode7Overlay,
-  params: Mode7CameraParams,
-  altitude: number,
-  deltaMs: number,
-): void {
+/** 프레임당 1회 호출: 오버레이 카메라 크기·마스크·경과 시간·기체 선회 뱅킹을 전진시킨다. */
+function stepOverlayMotion(scene: PlaySceneContext, overlay: Mode7Overlay, deltaMs: number): void {
   const mainCam = scene.cameras.main;
   if (overlay.cam.width !== mainCam.width || overlay.cam.height !== mainCam.height) {
     overlay.cam.setSize(mainCam.width, mainCam.height);
   }
   syncCameraMasks(scene, overlay);
   overlay.elapsedSec += Math.min(100, Math.max(0, deltaMs)) / 1000;
+  const player = scene.player;
+  if (player) {
+    const dx = player.x - overlay.lastPlayerX;
+    const dy = player.y - overlay.lastPlayerY;
+    overlay.lastPlayerX = player.x;
+    overlay.lastPlayerY = player.y;
+    const targetBank = Math.max(-0.12, Math.min(0.12, dx * 0.028));
+    overlay.bankRad += (targetBank - overlay.bankRad) * 0.22;
+    overlay.driftDirX = Math.abs(dx) > 0.05 ? -Math.sign(dx) : 0;
+    overlay.driftDirY = Math.abs(dy) > 0.05 ? -Math.sign(dy) : 0.4;
+  }
+}
+
+/**
+ * 순수 투영 갱신(멱등): mainCam의 현재(확정) 포즈와 params로 2.5D 입체 건물·구름·비행선을 배치한다.
+ * updateMode7(초기/비WebGL)과 필터 setupUniforms(mainCam.preRender 직후 최종 포즈) 양쪽에서 안전하게 호출한다.
+ */
+function projectOverlayFromCamera(
+  scene: PlaySceneContext,
+  overlay: Mode7Overlay,
+  params: Mode7CameraParams,
+  altitude: number,
+): void {
+  const mainCam = scene.cameras?.main;
+  if (!mainCam) return;
   const hi = highBlend(altitude);
   const takeoffK = clamp01(altitude);
 
@@ -805,13 +855,6 @@ function updateOverlayLayout(
     const proj = projectWorldToMode7(mainCam, params, player.x, player.y);
     if (proj) {
       const liftEase = 1 - (1 - takeoffK) * (1 - takeoffK) * (1 - takeoffK);
-      const dx = player.x - overlay.lastPlayerX;
-      const dy = player.y - overlay.lastPlayerY;
-      overlay.lastPlayerX = player.x;
-      overlay.lastPlayerY = player.y;
-      const targetBank = Math.max(-0.12, Math.min(0.12, dx * 0.028));
-      overlay.bankRad += (targetBank - overlay.bankRad) * 0.22;
-
       const groundScale = Math.max(0.75, proj.scale);
       const baseShipScale = Math.max(1.45, player.scaleX * 1.08) * (0.86 + 0.14 * liftEase) * lerp(1.0, 1.12, hi);
       // 논리 캔버스 높이(vh) 비례 고도 오프셋 + 상단 잘림 방지 클램프
@@ -848,14 +891,12 @@ function updateOverlayLayout(
       overlay.airshipSprite.setRotation(overlay.bankRad);
       overlay.airshipSprite.setDepth(100000);
 
-      const driftDirX = Math.abs(dx) > 0.05 ? -Math.sign(dx) : 0;
-      const driftDirY = Math.abs(dy) > 0.05 ? -Math.sign(dy) : 0.4;
       const wakeLen = lerp(1.0, 1.45, hi);
       for (let i = 0; i < overlay.airshipWake.length; i += 1) {
         const puff = overlay.airshipWake[i]!;
         const phase = (overlay.elapsedSec * lerp(2.4, 3.1, hi) + i * 0.33) % 1;
-        const wx = shipX + driftDirX * (10 + phase * 24 * wakeLen) + Math.sin(overlay.elapsedSec * 5 + i) * 3;
-        const wy = shipY - 6 + driftDirY * (6 + phase * 15 * wakeLen) + phase * 7;
+        const wx = shipX + overlay.driftDirX * (10 + phase * 24 * wakeLen) + Math.sin(overlay.elapsedSec * 5 + i) * 3;
+        const wy = shipY - 6 + overlay.driftDirY * (6 + phase * 15 * wakeLen) + phase * 7;
         puff.setVisible(liftEase > 0.3);
         puff.setPosition(Math.round(wx), Math.round(wy));
         puff.setScale((0.7 + phase * 0.95) * wakeLen, 0.55 + phase * 0.55);
@@ -878,8 +919,8 @@ function destroyMode7Overlay(scene: PlaySceneContext, state: Mode7State): void {
   const mainCam = scene.cameras?.main;
   const overlayBit = overlay.cam.id;
   if (mainCam) {
-    if (overlay.hiddenCells.size > 0) {
-      setUpperStructureCellsCameraHidden(scene, mainCam.id, overlay.hiddenCells, false);
+    if (overlay.hiddenTileKeys.size > 0) {
+      setUpperStructureCellsCameraHidden(scene, mainCam.id, overlay.hiddenTileKeys, false);
     }
     if (scene.player) scene.player.cameraFilter &= ~mainCam.id;
   }
@@ -902,15 +943,26 @@ function destroyMode7Overlay(scene: PlaySceneContext, state: Mode7State): void {
   for (const puff of overlay.airshipWake) puff.destroy();
   overlay.airshipSprite.destroy();
   overlay.root.destroy(true);
-  scene.cameras?.remove(overlay.cam, true);
+  const camMgr = scene.cameras as { remove?(cam: Phaser.Cameras.Scene2D.Camera, destroy?: boolean): void; cameras?: unknown[] } | undefined;
+  if (camMgr && typeof camMgr.remove === "function" && (!Array.isArray(camMgr.cameras) || camMgr.cameras.includes(overlay.cam))) {
+    camMgr.remove(overlay.cam, true);
+  }
 }
 
 function detachFilter(scene: PlaySceneContext, state: Mode7State): void {
   clearAltitudeUiAndControls(state);
   destroyMode7Overlay(scene, state);
-  if (!state.filter) return;
-  scene.cameras.main.filters.internal.remove(state.filter);
+  const filter = state.filter;
   state.filter = null;
+  const mainCam = scene.cameras?.main;
+  if (mainCam) activeCameraBindings.delete(mainCam);
+  if (filter?.camera) activeCameraBindings.delete(filter.camera);
+  if (!filter) return;
+  // 씬 shutdown 시 Phaser 4.2.1 이 cameras.main 을 먼저 파괴·비울 수 있으므로 살아 있는 카메라에서만 제거한다.
+  const internal = mainCam?.filters?.internal;
+  if (internal && typeof internal.remove === "function") {
+    internal.remove(filter);
+  }
 }
 
 /** 매 프레임 한 번. 비행 시점이 꺼져 있으면 평소 프레임 시간만 기록하고 돌아온다(비용 거의 0). */
@@ -939,9 +991,12 @@ export function updateMode7(scene: PlaySceneContext, deltaMs: number): void {
     };
     states.set(scene, state);
     scene.events?.once?.("shutdown", () => {
-      const s = states.get(scene);
-      if (s) detachFilter(scene, s);
-      states.delete(scene);
+      try {
+        const s = states.get(scene);
+        if (s) detachFilter(scene, s);
+      } finally {
+        states.delete(scene);
+      }
     });
   }
   if (!wanted) {
@@ -991,12 +1046,20 @@ export function updateMode7(scene: PlaySceneContext, deltaMs: number): void {
     camera.filters.internal.add(filter);
     state.filter = filter;
   }
-  if (!state.overlay || state.overlay.mapId !== scene.map.id) {
+  activeCameraBindings.set(camera, { scene, state });
+  const contentRev = mapTileContentRevision(scene);
+  if (
+    !state.overlay
+    || state.overlay.mapId !== scene.map.id
+    || state.overlay.mapRef !== scene.map
+    || state.overlay.tileContentRev !== contentRev
+  ) {
     destroyMode7Overlay(scene, state);
-    state.overlay = buildMode7Overlay(scene);
+    state.overlay = buildMode7Overlay(scene, contentRev);
   }
+  if (state.overlay) stepOverlayMotion(scene, state.overlay, deltaMs);
   const params = updateCameraShaderParams(scene, camera, state.altitude);
-  if (state.overlay) updateOverlayLayout(scene, state.overlay, params, state.altitude, deltaMs);
+  if (state.overlay) projectOverlayFromCamera(scene, state.overlay, params, state.altitude);
 
   // 비용 분기 — 켠 직후 MEASURE_FRAMES 프레임의 평균이 평소의 1.8배(최소 34ms)를 넘으면 필터를 끈다.
   if (state.frames < MEASURE_FRAMES && deltaMs > 0 && deltaMs < 250) {
