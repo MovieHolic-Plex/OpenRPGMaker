@@ -16,6 +16,8 @@ from __future__ import annotations
 import json
 import math
 import sys
+import shutil
+import tempfile
 from pathlib import Path
 
 from PIL import Image
@@ -1060,9 +1062,11 @@ def main() -> int:
     ]
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    _stage_tmp = tempfile.TemporaryDirectory()
+    _stage_dir = Path(_stage_tmp.name)
     failed = 0
     for filename, expected_wh, builder in jobs:
-        out_path = OUT_DIR / filename
+        out_path = _stage_dir / filename
         canvas = builder(pal)
         assert (canvas.w, canvas.h) == expected_wh, f"{filename}: {canvas.w}x{canvas.h} != {expected_wh}"
         canvas.save(out_path)
@@ -1077,7 +1081,13 @@ def main() -> int:
         if not rep.ok:
             failed += 1
 
-    return 1 if failed else 0
+    if failed:
+        _stage_tmp.cleanup()
+        return 1
+    for _f in _stage_dir.glob('*.png'):
+        shutil.copy2(_f, OUT_DIR / _f.name)
+    _stage_tmp.cleanup()
+    return 0
 
 
 if __name__ == "__main__":

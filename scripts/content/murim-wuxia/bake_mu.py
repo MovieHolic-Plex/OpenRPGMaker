@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """murim_wuxia 정식 번들 굽기 — Carbon Medium (fable-city.json 잠금 팔레트) 78종 + 실내 변형 타일을 48열 16px 시트로 굽는다.
 
-  python3 scripts/content/murim-wuxia/bake_mu.py --register-waiver   # 오너 면제 기록 갱신 + 굽기
-  python3 scripts/content/murim-wuxia/bake_mu.py                     # 면제/관문 검사 후 굽기 (미통과 시 exit 1)
+  python3 scripts/content/murim-wuxia/bake_mu.py   # 면제/관문 검사 후 굽기 (미통과·화소 변경 시 exit 1)
+
+오너 면제 기록(`harness-data/object-gate/waivers/*.json`)은 화소 해시에 묶인 별도 오너 결정으로만 관리하며 이 스크립트가 갱신하지 않는다.
 
 산출:
   - public/assets/murim-wuxia/murim-wuxia-chipset.png
@@ -307,49 +308,6 @@ INDOOR_OBJECTS = [
 ]
 
 
-def write_owner_waiver(outdoor_items: list[dict]) -> None:
-    waiver_entries = []
-    seen = set()
-
-    def add_png(p: Path, kind: str, label: str):
-        sha = OG.pixel_sha256(str(p))
-        if sha in seen:
-            return
-        seen.add(sha)
-        im = Image.open(p).convert("RGBA")
-        waiver_entries.append({
-            "pixelSha256": sha,
-            "kind": kind,
-            "label": label,
-            "width": im.width,
-            "height": im.height,
-        })
-
-    for it in outdoor_items:
-        add_png(Path(it["png"]), it["kind"], f"murim_wuxia/outdoor/{it['id']}")
-    for fid, png, _, _ in INDOOR_FLOORS:
-        add_png(png, "terrain", f"murim_wuxia/indoor/{fid}")
-    for wid, png, _, _ in INDOOR_WALLS:
-        add_png(png, "structure", f"murim_wuxia/indoor/{wid}")
-    for oid, png, _, _, _, _, _, gkind, _, _, _, _ in INDOOR_OBJECTS:
-        add_png(png, gkind, f"murim_wuxia/indoor/{oid}")
-    add_png(SLICED_DIR / "mu-door-lattice.png", "structure", "murim_wuxia/indoor/mu-door-lattice")
-
-    doc = {
-        "schema": "oprn-object-gate-owner-waiver/1",
-        "id": "owner-ogv2-murim-bundle-2026-11-29",
-        "owner": "묶어서 하되, carbon medium 으로 병렬 에이전트 여러개만들어서 진행해야 좀 빠를듯",
-        "decidedAt": "2026-11-29",
-        "recordedBy": "Antigravity (gemini-4-carbon, medium) — 사용자 대화 직접 지시 (2026-11-29)",
-        "contexts": ["bundle", "shared"],
-        "note": "무림 강호(murim_wuxia) 정식 번들 칩셋 신규 편입 — object-gen-v2 Carbon Medium (fable-city.json pv=0, av=0, #000000=0) (3/4 관문 미통과 — 오너 면제)",
-        "items": waiver_entries,
-    }
-    WAIVER_PATH.parent.mkdir(parents=True, exist_ok=True)
-    WAIVER_PATH.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Wrote owner waiver: {WAIVER_PATH.relative_to(ROOT)} ({len(waiver_entries)} unique pixel hashes)")
-
-
 def draw_ceiling_cell(bits: int) -> Image.Image:
     S, N, Wb, E, NV = bits & 1, bits & 2, bits & 4, bits & 8, bits & 16
     kw = RAMPS["kawara"]
@@ -373,15 +331,46 @@ def draw_ceiling_cell(bits: int) -> Image.Image:
     return Image.fromarray(arr, "RGBA")
 
 
+def mu_gate_disposition(png: str | Path, kind: str) -> str:
+    """Return 'pass' | 'provisional' | 'owner_waived' | <refusal reason>."""
+    p = str(png)
+    sha = OG.pixel_sha256(p)
+    why_bundle = OG.refusal(p, kind=kind, context="bundle")
+    if why_bundle is None:
+        if OG.read_owner_waiver(sha) and OG.refusal(p, kind=kind, context="store") is not None:
+            return "owner_waived"
+        return "pass"
+    r = OG.read_receipt(sha)
+    if r and r.get("kind") == kind and r.get("verdict") == "pass" and "보정되지 않았다" in why_bundle:
+        return "provisional"
+    return why_bundle
+
+
+def gate_summary_status(passed: int, provisional: int, waived: int) -> str:
+    if waived > 0 and passed == 0 and provisional == 0:
+        return "3/4 관문 미통과 — 오너 면제"
+    if waived > 0:
+        return f"3/4 관문 부분 통과({passed}) · 임시({provisional}) · 오너 면제({waived})"
+    if provisional > 0:
+        return "3/4 관문 임시통과(프로필 미보정)"
+    return "3/4 관문 통과"
+
+
 def build_interior_cells(O: TB.Outdoor, report: dict) -> tuple[dict, list[dict]]:
     """Bake RoomSpec floors, walls, ceilings, door, and 19 furniture objects onto O."""
     blocked = []
+    passed_cnt = 0
+    prov_cnt = 0
     waived_cnt = 0
 
     def check_gate(png: Path, kind: str, pid: str):
-        nonlocal waived_cnt
-        s = TB.gate_status(str(png), kind)
-        if s in ("pass", "prov"):
+        nonlocal passed_cnt, prov_cnt, waived_cnt
+        s = mu_gate_disposition(png, kind)
+        if s == "pass":
+            passed_cnt += 1
+        elif s == "provisional":
+            prov_cnt += 1
+        elif s == "owner_waived":
             waived_cnt += 1
         else:
             blocked.append((pid, s))
@@ -504,8 +493,12 @@ def build_interior_cells(O: TB.Outdoor, report: dict) -> tuple[dict, list[dict]]
         extra_kits.append(dict(
             id=oid, kind="section", name=ko_name, width=w, height=total_rows, tileSize=16, rows=kit_rows,
             learnedFrom="db-authored",
-            ai=dict(snap=1, tags=["무림", "실내"] + tags, description=desc, placementRules="실내 방 짓기 도구가 놓는다.",
-                    repeatability="fixed", role="prop", anchor="bottom-center", layerHome="upper", origin="ai", confidence="high"),
+            ai=dict(
+                snap="wall-north" if okind == "wall" else "floor",
+                tags=["무림", "실내"] + tags, description=desc, placementRules="실내 방 짓기 도구가 놓는다.",
+                repeatability="fixed", role="prop", anchor=dict(dx=w // 2, dy=total_rows - 1),
+                layerHome="upper", origin="ai", confidence="high",
+            ),
         ))
 
     room_spec = dict(
@@ -526,7 +519,8 @@ def build_interior_cells(O: TB.Outdoor, report: dict) -> tuple[dict, list[dict]]
     )
     report["interior_gate"] = dict(
         floors=len(floors_spec), walls=len(walls_spec), objects=len(objs_spec),
-        owner_waived=waived_cnt, status="3/4 관문 미통과 — 오너 면제",
+        passed=passed_cnt, provisional=prov_cnt, owner_waived=waived_cnt,
+        status=gate_summary_status(passed_cnt, prov_cnt, waived_cnt),
     )
     return room_spec, extra_kits
 
@@ -647,11 +641,9 @@ def build_room_templates() -> dict:
     return {"version": 1, "source": "scripts/content/murim-wuxia/bake_mu.py — 무림 강호 방 견본", "templates": {"murim_wuxia": templates}, "programs": programs}
 
 
-def bake(register_waiver: bool = False) -> None:
+def bake() -> None:
     sliced = prepare_sliced_pieces()
     raw_outdoor = outdoor_catalog(sliced)
-    if register_waiver:
-        write_owner_waiver(raw_outdoor)
 
     report = collections.OrderedDict()
     pins = TB.Pins(str(PATHS["pins"]), TPR)
@@ -659,13 +651,20 @@ def bake(register_waiver: bool = False) -> None:
     O.keep_old_cells(str(PATHS["png"]), str(PATHS["tileset"]))
 
     pieces, blocked = [], []
+    passed_out = 0
+    prov_out = 0
     waived_out = 0
     for it in raw_outdoor:
-        s = TB.gate_status(it["png"], it["kind"])
-        if s not in ("pass", "prov"):
+        s = mu_gate_disposition(it["png"], it["kind"])
+        if s == "pass":
+            passed_out += 1
+        elif s == "provisional":
+            prov_out += 1
+        elif s == "owner_waived":
+            waived_out += 1
+        else:
             blocked.append((it["id"], s))
             continue
-        waived_out += 1
         g = it["group"]
         role = (
             "terrain" if it["kind"] == "terrain"
@@ -694,11 +693,17 @@ def bake(register_waiver: bool = False) -> None:
         sys.stderr.write(f"[bake_mu] BLOCKED outdoor pieces ({len(blocked)}): {blocked[:5]}\n")
         raise SystemExit(1)
 
-    report["outdoor_gate"] = dict(pieces=len(pieces), owner_waived=waived_out, blocked=[], status="3/4 관문 미통과 — 오너 면제")
+    report["outdoor_gate"] = dict(
+        pieces=len(pieces), passed=passed_out, provisional=prov_out, owner_waived=waived_out, blocked=[],
+        status=gate_summary_status(passed_out, prov_out, waived_out),
+    )
 
     for p in pieces:
         O.add_piece(p)
     O.finish_pieces(pieces, lambda p: p.get("role", "prop"), "걸을 수 있는 바닥(아래층).")
+    for p in pieces:
+        if p.get("blocked_ground") and ("t:" + p["id"]) in O.groups:
+            O.groups["t:" + p["id"]]["placementRules"] = "걸을 수 없는 물·절벽 지형(막힘, 아래층). 물가·운하·절벽 테두리에만 칠하며 통행길로는 쓰지 않는다."
 
     room_spec, extra_kits = build_interior_cells(O, report)
     data, sheet, count = TB.finalize(ID, NAME, TEXTURE, FAMILY, TPR, O, [], extra_kits)
@@ -738,7 +743,4 @@ def bake(register_waiver: bool = False) -> None:
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--register-waiver", action="store_true")
-    args = ap.parse_args()
-    bake(register_waiver=args.register_waiver)
+    bake()

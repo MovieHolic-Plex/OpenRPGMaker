@@ -1,6 +1,6 @@
 // 무림 강호 · 중원 협객 (murim_wuxia) 야외 구성 도구 — compose_murim_wuxia_map, link_murim_wuxia_interior.
 import { isMurimTilesetDef } from "@/ai/murimWuxiaPolicy";
-import { isPassable } from "@/project/collision";
+import { canMove, isPassable } from "@/project/collision";
 import { cropExtraLayers, setLayerTileAt } from "@/project/mapLayers";
 import { clearTileStack } from "@/project/mapOverlayTiles";
 import { addMapLocation, COMPOSED_LAYOUT_TAG } from "@/project/mapNamedLocations";
@@ -24,7 +24,14 @@ type Cell = { readonly x: number; readonly y: number };
 
 const inside = (map: GameMap, c: Cell): boolean => c.x >= 0 && c.y >= 0 && c.x < map.width && c.y < map.height;
 const eventAt = (map: GameMap, c: Cell): GameEvent | undefined => (map.events ?? []).find((e) => e.x === c.x && e.y === c.y);
-const isUntouched = (map: GameMap): boolean => map.lowerTiles.every((t) => t === map.lowerTiles[0]) && map.upperTiles.every((t) => t === -1);
+const allEmpty = (arr: readonly number[] | undefined): boolean => !arr || arr.every((t) => t === -1);
+const isUntouched = (map: GameMap): boolean =>
+  map.lowerTiles.every((t) => t === map.lowerTiles[0])
+  && allEmpty(map.upperTiles)
+  && allEmpty(map.lowerOverlayTiles)
+  && allEmpty(map.upperOverlayTiles)
+  && Object.keys(map.lowerTileStacks ?? {}).length === 0
+  && Object.keys(map.upperTileStacks ?? {}).length === 0;
 
 function walkable(project: Project, map: GameMap, x: number, y: number): boolean {
   return inside(map, { x, y }) && isPassable(project, map, x, y);
@@ -36,7 +43,7 @@ function reachable(project: Project, map: GameMap, from: Cell): Set<number> {
     const c = q.pop()!;
     for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
       const n = { x: c.x + dx, y: c.y + dy }, k = n.y * map.width + n.x;
-      if (!inside(map, n) || seen.has(k) || !isPassable(project, map, n.x, n.y)) continue;
+      if (!inside(map, n) || seen.has(k) || !canMove(project, map, c.x, c.y, n.x, n.y)) continue;
       seen.add(k);
       q.push(n);
     }

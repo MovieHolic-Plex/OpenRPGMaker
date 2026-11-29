@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Generate tiledata/murim-ogv2-bundle/spec.json, compile oprn-store-pack/1, update seed.json, and write owner waiver."""
+"""Generate tiledata/murim-ogv2-bundle/spec.json, compile oprn-store-pack/1, update seed.json, and rebuild ledger.json.
+
+Note: Owner waivers for bundled/shared gating live separately under harness-data/object-gate/waivers/ and are tied to explicit owner decisions; this script does not write or renew waivers.
+"""
 from __future__ import annotations
 
 import json
@@ -92,6 +95,34 @@ ITEMS_META = [
 ]
 
 
+WALKABLE_GROUND_IDS = {
+    "mu-terrain-grass-lush",
+    "mu-terrain-dirt-path",
+    "mu-terrain-bluestone-court",
+    "mu-in-floor-wood",
+    "mu-in-floor-stone",
+    "mu-in-floor-carpet",
+}
+
+
+def compute_placement(pid: str, kind: str, w: int, h: int) -> tuple[str | None, list[list[int]]]:
+    if pid in WALKABLE_GROUND_IDS:
+        return "ground", []
+    if kind == "terrain":
+        # Water & cliff rock block movement across every cell
+        return None, [[x, y] for y in range(h) for x in range(w)]
+    if pid == "mu-prop-arch-bridge":
+        # Top/bottom parapet rails block; center deck rows (y=1..h-2) are passable
+        return None, [[x, y] for y in (0, h - 1) for x in range(w)]
+    if pid == "mu-prop-cliff-stairs":
+        # Outer stone balusters (x=0, x=w-1) block; center stair treads are passable
+        return None, [[x, y] for y in range(1, h) for x in (0, w - 1)]
+    if pid == "mu-bld-shanmen-pailou":
+        # Pailou arch pillars on outer columns block; central archway (x=2..3) is passable
+        return None, [[x, y] for y in range(h - 2, h) for x in (0, 1, 4, 5)]
+    return None, [[x, y] for y in range(1 if h > 1 else 0, h) for x in range(w)]
+
+
 def main() -> None:
     items = []
     for pid, ko_name, kind, tags, desc in ITEMS_META:
@@ -99,8 +130,8 @@ def main() -> None:
         assert png.is_file(), f"Missing {png}"
         im = Image.open(png).convert("RGBA")
         w, h = im.width // 16, im.height // 16
-        block = [[x, y] for y in range(1 if h > 1 and kind != "terrain" else 0, h) for x in range(w)]
-        items.append({
+        place, block = compute_placement(pid, kind, w, h)
+        entry = {
             "id": pid,
             "name": ko_name,
             "type": kind,
@@ -110,7 +141,10 @@ def main() -> None:
             "words": [ko_name, pid],
             "description": desc,
             "block": block,
-        })
+        }
+        if place:
+            entry["place"] = place
+        items.append(entry)
 
     spec_doc = {
         "packId": "murim-ogv2-bundle",
@@ -124,6 +158,11 @@ def main() -> None:
     }
     SPEC_PATH.write_text(json.dumps(spec_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote {SPEC_PATH} ({len(items)} items)")
+
+    blobs_dir = BUNDLE_DIR / "dist-pack" / "blobs"
+    if blobs_dir.is_dir():
+        for old_blob in blobs_dir.glob("*.png"):
+            old_blob.unlink()
 
     subprocess.run(
         ["npm", "run", "-s", "harness", "--", "object-gen-v2", "pack", str(SPEC_PATH.relative_to(ROOT)), "--out", "tiledata/murim-ogv2-bundle/dist-pack"],

@@ -15,6 +15,8 @@ from __future__ import annotations
 import json
 import math
 import sys
+import shutil
+import tempfile
 from pathlib import Path
 from PIL import Image
 
@@ -886,31 +888,34 @@ def main() -> None:
         ("mu-prop-arch-bridge.png", build_arch_bridge, False),
     ]
 
-    all_ok = True
-    for filename, fn, must_be_full_opaque in builders:
-        canvas = fn()
-        out_path = OUT_DIR / filename
-        canvas.to_image().save(out_path)
-        rep = verify_sprite(out_path, allowed, forbid_pure_black=True)
-        expected_opaque = rep.width * rep.height
-        opaque_ok = (
-            rep.opaque_pixels == expected_opaque
-            if must_be_full_opaque
-            else rep.opaque_pixels < expected_opaque
-        )
-        ok = rep.ok and opaque_ok
-        status = "PASS" if ok else f"FAIL({'; '.join(rep.errors)} opaque_ok={opaque_ok})"
-        print(
-            f"{filename:34s} {rep.width:3d}x{rep.height:<3d} "
-            f"opaque={rep.opaque_pixels:4d}/{expected_opaque:<4d} colors={rep.unique_colors:2d} "
-            f"pv={rep.palette_violations} av={rep.alpha_violations} "
-            f"pure_black={rep.pure_black_pixels} sha256={rep.pixel_sha256} [{status}]"
-        )
-        if not ok:
-            all_ok = False
-
-    if not all_ok:
-        raise SystemExit(1)
+    with tempfile.TemporaryDirectory() as tmp:
+        stage_dir = Path(tmp)
+        all_ok = True
+        for filename, fn, must_be_full_opaque in builders:
+            canvas = fn()
+            staged = stage_dir / filename
+            canvas.to_image().save(staged)
+            rep = verify_sprite(staged, allowed, forbid_pure_black=True)
+            expected_opaque = rep.width * rep.height
+            opaque_ok = (
+                rep.opaque_pixels == expected_opaque
+                if must_be_full_opaque
+                else rep.opaque_pixels < expected_opaque
+            )
+            ok = rep.ok and opaque_ok
+            status = "PASS" if ok else f"FAIL({'; '.join(rep.errors)} opaque_ok={opaque_ok})"
+            print(
+                f"{filename:34s} {rep.width:3d}x{rep.height:<3d} "
+                f"opaque={rep.opaque_pixels:4d}/{expected_opaque:<4d} colors={rep.unique_colors:2d} "
+                f"pv={rep.palette_violations} av={rep.alpha_violations} "
+                f"pure_black={rep.pure_black_pixels} sha256={rep.pixel_sha256} [{status}]"
+            )
+            if not ok:
+                all_ok = False
+        if not all_ok:
+            raise SystemExit(1)
+        for filename, _, _ in builders:
+            shutil.copy2(stage_dir / filename, OUT_DIR / filename)
 
 
 if __name__ == "__main__":

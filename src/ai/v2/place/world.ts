@@ -19,7 +19,7 @@ import type { SettlementDecl, SettlementProgram } from "@/project/settlementProg
 import { describesPiratePlace } from "@/ai/pirateIslesPolicy";
 import { describesPrehistoric } from "@/ai/prehistoricPolicy";
 import { describesSengoku } from "@/ai/sengokuEdoPolicy";
-import { describesMurim } from "@/ai/murimWuxiaPolicy";
+import { describesMurim, namesMurimTileset } from "@/ai/murimWuxiaPolicy";
 import { describesSfPlace } from "@/ai/sfStationPolicy";
 import { describesSkyIsland } from "@/ai/skyIslandPolicy";
 import { describesSnowNorth } from "@/ai/snowNorthPolicy";
@@ -337,7 +337,7 @@ export const WORLDS: readonly WorldSetting[] = [
     ],
   },
   {
-    id: "murim_wuxia", tilesetId: "murim_wuxia", name: "Jianghu · Wuxia Martial World", ko: "무림 강호", pool: "open", named: (t) => describesMurim(t),
+    id: "murim_wuxia", tilesetId: "murim_wuxia", name: "Jianghu · Wuxia Martial World", ko: "무림 강호", pool: "open", named: (t) => describesMurim(t) || namesMurimTileset(t),
     pitch: "Mountain martial-arts sects, bustling jianghu inns, armed escort agencies, bamboo hermitages and a blood-cult fortress; secret manuals, duels on the leitai and sworn brotherhoods.",
     composer: { tool: "compose_murim_wuxia_map", param: "style" },
     kinds: [

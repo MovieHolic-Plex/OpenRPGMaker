@@ -1,6 +1,8 @@
 {
   "outdoor_gate": {
     "pieces": 68,
+    "passed": 0,
+    "provisional": 0,
     "owner_waived": 68,
     "blocked": [],
     "status": "3/4 관문 미통과 — 오너 면제"
@@ -9,6 +11,8 @@
     "floors": 3,
     "walls": 2,
     "objects": 20,
+    "passed": 0,
+    "provisional": 0,
     "owner_waived": 25,
     "status": "3/4 관문 미통과 — 오너 면제"
   },
@@ -29,13 +33,9 @@
     "pure_black_pixels": 0
   },
   "definition": {
-    "violations": 19,
-    "by_code": {
-      "kit-snap": 19
-    },
-    "examples": {
-      "kit-snap": "mu-in-scroll-shelf"
-    },
+    "violations": 0,
+    "by_code": {},
+    "examples": {},
     "tiles_checked": 1013,
     "kits_checked": 69,
     "groups_checked": 21,

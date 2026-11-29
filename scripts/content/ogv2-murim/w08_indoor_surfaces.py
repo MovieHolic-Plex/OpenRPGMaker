@@ -16,6 +16,8 @@ from __future__ import annotations
 
 import json
 import sys
+import shutil
+import tempfile
 from pathlib import Path
 from PIL import Image
 
@@ -775,6 +777,8 @@ def main() -> int:
     ramps = load_ramps(PALETTE_PATH)
     allowed_rgb = load_palette(PALETTE_PATH)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    _stage_tmp = tempfile.TemporaryDirectory()
+    _stage_dir = Path(_stage_tmp.name)
 
     jobs = [
         ("mu-in-floor-wood.png", make_floor_wood),
@@ -787,7 +791,7 @@ def main() -> int:
 
     all_ok = True
     for filename, builder in jobs:
-        out_path = OUT_DIR / filename
+        out_path = _stage_dir / filename
         canvas = builder(ramps)
         canvas.save(out_path)
         rep = verify_sprite(out_path, allowed_rgb, forbid_pure_black=True)
@@ -801,7 +805,13 @@ def main() -> int:
         if not rep.ok:
             all_ok = False
 
-    return 0 if all_ok else 1
+    if not all_ok:
+        _stage_tmp.cleanup()
+        return 1
+    for _f in _stage_dir.glob('*.png'):
+        shutil.copy2(_f, OUT_DIR / _f.name)
+    _stage_tmp.cleanup()
+    return 0
 
 
 if __name__ == "__main__":

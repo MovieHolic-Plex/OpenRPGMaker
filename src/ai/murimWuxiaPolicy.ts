@@ -13,7 +13,8 @@ const NAMES_MURIM_RE = /murim[_-]?wuxia|oprn-murim|무림\s*·?\s*강호\s*(?:�
 const MURIM_RE = new RegExp([
   "무림", "무협", "강호", "중원\\s*(?:무림|협객|문파)", "정파", "사파", "마교", "혈교", "개방",
   "소림", "무당", "화산파", "아미파", "공동파", "점창파", "청성파", "곤륜파", "남궁세가", "제갈세가", "당문", "사천당가",
-  "객잔", "표국", "장경각", "연무장", "비무대", "뇌대", "장문인", "무관", "주검방", "단약방", "약왕곡", "협객", "검객",
+  "객잔", "표국", "장경각", "연무장", "비무대", "뇌대", "장문인", "주검방", "단약방", "약왕곡", "협객", "검객",
+  "(?:무림|무협|강호|권법|검법|문파|무술|사범|수련)[^.?!\\n]{0,12}무관(?!하|한|히)|무관\\s*(?:도장|사범|관주|수련|제자)",
   "\\b(?:murim|wuxia|jianghu|martial\\s+sect|shaolin|wudang)\\b",
 ].join("|"), "iu");
 
@@ -36,7 +37,7 @@ export function murimStyleFor(text: string | undefined): MurimStyle {
   const s = text ?? "";
   if (/마교|혈마|혈교|사파|천마/u.test(s)) return "demon_sanctum";
   if (/죽림|대나무|도화|은거|논검정|절벽\s*정자/u.test(s)) return "bamboo_hermitage";
-  if (/무관|비무대|뇌대|연무장|수련장/u.test(s)) return "martial_dojo";
+  if (/무관(?!하|한|히)|비무대|뇌대|연무장|수련장/u.test(s)) return "martial_dojo";
   if (/강남|사합원|비단|포목|전장|운하/u.test(s)) return "scholar_quarter";
   if (/객잔|주루|표국|거리|저자|장터/u.test(s)) return "jianghu_town";
   return "sect_mountain";

@@ -48,52 +48,76 @@
         "count": 666,
         "passability": [
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
             "up": false,
@@ -220,30 +244,6 @@
             "down": true,
             "left": true,
             "right": true
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
           },
           {
             "up": false,
@@ -294,76 +294,76 @@
             "right": true
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
             "up": false,
@@ -378,16 +378,16 @@
             "right": false
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
             "up": false,
@@ -540,10 +540,10 @@
             "right": false
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
             "up": false,
@@ -558,10 +558,10 @@
             "right": false
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
             "up": false,
@@ -576,10 +576,10 @@
             "right": false
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
             "up": false,
@@ -3432,76 +3432,76 @@
             "right": false
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
             "up": true,
@@ -4070,14 +4070,6 @@
           "lower",
           "lower",
           "lower",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "lower",
-          "lower",
-          "lower",
-          "lower",
           "lower",
           "lower",
           "lower",
@@ -4090,18 +4082,26 @@
           "lower",
           "lower",
           "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
           "lower",
           "lower",
-          "lower",
-          "lower",
-          "lower",
-          "lower",
-          "lower",
-          "lower",
-          "lower",
-          "lower",
-          "lower",
-          "lower",
+          "upper",
+          "upper",
           "lower",
           "lower",
           "lower",
@@ -4127,13 +4127,13 @@
           "upper",
           "upper",
           "lower",
+          "upper",
           "lower",
           "lower",
+          "upper",
           "lower",
           "lower",
-          "lower",
-          "lower",
-          "lower",
+          "upper",
           "lower",
           "upper",
           "upper",
@@ -5385,8 +5385,8 @@
             "label": "강호 취록 산야 풀밭 (1,1)",
             "description": "Part of kit mu-terrain-grass-lush. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "무림",
               "풀밭",
@@ -5399,8 +5399,8 @@
             "label": "강호 취록 산야 풀밭 (2,1)",
             "description": "Part of kit mu-terrain-grass-lush. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "무림",
               "풀밭",
@@ -5413,8 +5413,8 @@
             "label": "강호 취록 산야 풀밭 (1,2)",
             "description": "Part of kit mu-terrain-grass-lush. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "무림",
               "풀밭",
@@ -5427,8 +5427,8 @@
             "label": "강호 취록 산야 풀밭 (2,2)",
             "description": "Part of kit mu-terrain-grass-lush. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "무림",
               "풀밭",
@@ -5441,8 +5441,8 @@
             "label": "강호 다진 황토 산길 (1,1)",
             "description": "Part of kit mu-terrain-dirt-path. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "무림",
               "흙길",
@@ -5455,8 +5455,8 @@
             "label": "강호 다진 황토 산길 (2,1)",
             "description": "Part of kit mu-terrain-dirt-path. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "무림",
               "흙길",
@@ -5469,8 +5469,8 @@
             "label": "강호 다진 황토 산길 (1,2)",
             "description": "Part of kit mu-terrain-dirt-path. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "무림",
               "흙길",
@@ -5483,8 +5483,8 @@
             "label": "강호 다진 황토 산길 (2,2)",
             "description": "Part of kit mu-terrain-dirt-path. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "무림",
               "흙길",
@@ -5497,8 +5497,8 @@
             "label": "정파 연무장 청석 박석 바닥 (1,1)",
             "description": "Part of kit mu-terrain-bluestone-court. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "무림",
               "청석",
@@ -5512,8 +5512,8 @@
             "label": "정파 연무장 청석 박석 바닥 (2,1)",
             "description": "Part of kit mu-terrain-bluestone-court. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "무림",
               "청석",
@@ -5527,8 +5527,8 @@
             "label": "정파 연무장 청석 박석 바닥 (1,2)",
             "description": "Part of kit mu-terrain-bluestone-court. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "무림",
               "청석",
@@ -5542,8 +5542,8 @@
             "label": "정파 연무장 청석 박석 바닥 (2,2)",
             "description": "Part of kit mu-terrain-bluestone-court. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "무림",
               "청석",
@@ -5748,7 +5748,7 @@
             "label": "강호 주홍 난간 백옥 무지개다리 (1,1)",
             "description": "Part of kit mu-prop-arch-bridge. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "무림",
@@ -5762,7 +5762,7 @@
             "label": "강호 주홍 난간 백옥 무지개다리 (2,1)",
             "description": "Part of kit mu-prop-arch-bridge. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "무림",
@@ -5776,7 +5776,7 @@
             "label": "강호 주홍 난간 백옥 무지개다리 (3,1)",
             "description": "Part of kit mu-prop-arch-bridge. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "무림",
@@ -5790,7 +5790,7 @@
             "label": "강호 주홍 난간 백옥 무지개다리 (4,1)",
             "description": "Part of kit mu-prop-arch-bridge. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "무림",
@@ -5804,7 +5804,7 @@
             "label": "강호 주홍 난간 백옥 무지개다리 (1,2)",
             "description": "Part of kit mu-prop-arch-bridge. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "무림",
@@ -5818,7 +5818,7 @@
             "label": "강호 주홍 난간 백옥 무지개다리 (2,2)",
             "description": "Part of kit mu-prop-arch-bridge. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "무림",
@@ -5832,7 +5832,7 @@
             "label": "강호 주홍 난간 백옥 무지개다리 (3,2)",
             "description": "Part of kit mu-prop-arch-bridge. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "무림",
@@ -5846,7 +5846,7 @@
             "label": "강호 주홍 난간 백옥 무지개다리 (4,2)",
             "description": "Part of kit mu-prop-arch-bridge. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "무림",
@@ -5976,7 +5976,7 @@
             "label": "명문정파 삼간 산문 패루 (1,2)",
             "description": "Part of kit mu-bld-shanmen-pailou. Stamp as a whole kit.",
             "role": "building",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "무림",
@@ -5991,7 +5991,7 @@
             "label": "명문정파 삼간 산문 패루 (2,2)",
             "description": "Part of kit mu-bld-shanmen-pailou. Stamp as a whole kit.",
             "role": "building",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "무림",
@@ -6006,7 +6006,7 @@
             "label": "명문정파 삼간 산문 패루 (3,2)",
             "description": "Part of kit mu-bld-shanmen-pailou. Stamp as a whole kit.",
             "role": "building",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "무림",
@@ -6021,7 +6021,7 @@
             "label": "명문정파 삼간 산문 패루 (4,2)",
             "description": "Part of kit mu-bld-shanmen-pailou. Stamp as a whole kit.",
             "role": "building",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "무림",
@@ -6036,7 +6036,7 @@
             "label": "명문정파 삼간 산문 패루 (5,2)",
             "description": "Part of kit mu-bld-shanmen-pailou. Stamp as a whole kit.",
             "role": "building",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "무림",
@@ -6051,7 +6051,7 @@
             "label": "명문정파 삼간 산문 패루 (6,2)",
             "description": "Part of kit mu-bld-shanmen-pailou. Stamp as a whole kit.",
             "role": "building",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "무림",
@@ -6066,7 +6066,7 @@
             "label": "명문정파 삼간 산문 패루 (1,3)",
             "description": "Part of kit mu-bld-shanmen-pailou. Stamp as a whole kit.",
             "role": "building",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "무림",
@@ -6081,7 +6081,7 @@
             "label": "명문정파 삼간 산문 패루 (2,3)",
             "description": "Part of kit mu-bld-shanmen-pailou. Stamp as a whole kit.",
             "role": "building",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "무림",
@@ -6096,7 +6096,7 @@
             "label": "명문정파 삼간 산문 패루 (3,3)",
             "description": "Part of kit mu-bld-shanmen-pailou. Stamp as a whole kit.",
             "role": "building",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "무림",
@@ -6111,7 +6111,7 @@
             "label": "명문정파 삼간 산문 패루 (4,3)",
             "description": "Part of kit mu-bld-shanmen-pailou. Stamp as a whole kit.",
             "role": "building",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "무림",
@@ -6126,7 +6126,7 @@
             "label": "명문정파 삼간 산문 패루 (5,3)",
             "description": "Part of kit mu-bld-shanmen-pailou. Stamp as a whole kit.",
             "role": "building",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "무림",
@@ -6141,7 +6141,7 @@
             "label": "명문정파 삼간 산문 패루 (6,3)",
             "description": "Part of kit mu-bld-shanmen-pailou. Stamp as a whole kit.",
             "role": "building",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "무림",
@@ -6186,7 +6186,7 @@
             "label": "명문정파 삼간 산문 패루 (3,4)",
             "description": "Part of kit mu-bld-shanmen-pailou. Stamp as a whole kit.",
             "role": "building",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "무림",
@@ -6201,7 +6201,7 @@
             "label": "명문정파 삼간 산문 패루 (4,4)",
             "description": "Part of kit mu-bld-shanmen-pailou. Stamp as a whole kit.",
             "role": "building",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "무림",
@@ -6572,7 +6572,7 @@
             "label": "문파 산문 백석 돌계단 (2,2)",
             "description": "Part of kit mu-prop-cliff-stairs. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "무림",
@@ -6614,7 +6614,7 @@
             "label": "문파 산문 백석 돌계단 (2,3)",
             "description": "Part of kit mu-prop-cliff-stairs. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "무림",
@@ -6656,7 +6656,7 @@
             "label": "문파 산문 백석 돌계단 (2,4)",
             "description": "Part of kit mu-prop-cliff-stairs. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "무림",
@@ -13784,8 +13784,8 @@
             "label": "무림 객잔 광택 널마루 바닥 (1,1)",
             "description": "Part of kit mu-in-floor-wood. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "무림",
               "실내",
@@ -13799,8 +13799,8 @@
             "label": "무림 객잔 광택 널마루 바닥 (2,1)",
             "description": "Part of kit mu-in-floor-wood. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "무림",
               "실내",
@@ -13814,8 +13814,8 @@
             "label": "무림 객잔 광택 널마루 바닥 (1,2)",
             "description": "Part of kit mu-in-floor-wood. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "무림",
               "실내",
@@ -13829,8 +13829,8 @@
             "label": "무림 객잔 광택 널마루 바닥 (2,2)",
             "description": "Part of kit mu-in-floor-wood. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "무림",
               "실내",
@@ -13844,8 +13844,8 @@
             "label": "문파 대전 연마 청석 실내바닥 (1,1)",
             "description": "Part of kit mu-in-floor-stone. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "무림",
               "실내",
@@ -13859,8 +13859,8 @@
             "label": "문파 대전 연마 청석 실내바닥 (2,1)",
             "description": "Part of kit mu-in-floor-stone. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "무림",
               "실내",
@@ -13874,8 +13874,8 @@
             "label": "문파 대전 연마 청석 실내바닥 (1,2)",
             "description": "Part of kit mu-in-floor-stone. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "무림",
               "실내",
@@ -13889,8 +13889,8 @@
             "label": "문파 대전 연마 청석 실내바닥 (2,2)",
             "description": "Part of kit mu-in-floor-stone. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "무림",
               "실내",
@@ -13904,8 +13904,8 @@
             "label": "대전 금문 운문 진홍 융단 (1,1)",
             "description": "Part of kit mu-in-floor-carpet. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "무림",
               "실내",
@@ -13919,8 +13919,8 @@
             "label": "대전 금문 운문 진홍 융단 (2,1)",
             "description": "Part of kit mu-in-floor-carpet. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "무림",
               "실내",
@@ -13934,8 +13934,8 @@
             "label": "대전 금문 운문 진홍 융단 (1,2)",
             "description": "Part of kit mu-in-floor-carpet. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "무림",
               "실내",
@@ -13949,8 +13949,8 @@
             "label": "대전 금문 운문 진홍 융단 (2,2)",
             "description": "Part of kit mu-in-floor-carpet. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "무림",
               "실내",
@@ -15324,22 +15324,22 @@
             "rows": [
               {
                 "tiles": [
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   0,
                   1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
                 ]
               },
               {
                 "tiles": [
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   2,
                   3
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
                 ]
               }
             ],
@@ -15356,7 +15356,7 @@
               ],
               "role": "prop",
               "repeatability": "fixed",
-              "layerHome": "upper",
+              "layerHome": "lower",
               "origin": "ai",
               "confidence": "high",
               "snap": "floor",
@@ -15376,22 +15376,22 @@
             "rows": [
               {
                 "tiles": [
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   4,
                   5
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
                 ]
               },
               {
                 "tiles": [
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   6,
                   7
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
                 ]
               }
             ],
@@ -15408,7 +15408,7 @@
               ],
               "role": "prop",
               "repeatability": "fixed",
-              "layerHome": "upper",
+              "layerHome": "lower",
               "origin": "ai",
               "confidence": "high",
               "snap": "floor",
@@ -15428,22 +15428,22 @@
             "rows": [
               {
                 "tiles": [
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   8,
                   9
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
                 ]
               },
               {
                 "tiles": [
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   10,
                   11
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
                 ]
               }
             ],
@@ -15461,7 +15461,7 @@
               ],
               "role": "prop",
               "repeatability": "fixed",
-              "layerHome": "upper",
+              "layerHome": "lower",
               "origin": "ai",
               "confidence": "high",
               "snap": "floor",
@@ -18708,22 +18708,22 @@
             "rows": [
               {
                 "tiles": [
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   564,
                   565
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
                 ]
               },
               {
                 "tiles": [
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   566,
                   567
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
                 ]
               }
             ],
@@ -18741,7 +18741,7 @@
               ],
               "role": "prop",
               "repeatability": "fixed",
-              "layerHome": "upper",
+              "layerHome": "lower",
               "origin": "ai",
               "confidence": "high",
               "snap": "floor",
@@ -18761,22 +18761,22 @@
             "rows": [
               {
                 "tiles": [
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   568,
                   569
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
                 ]
               },
               {
                 "tiles": [
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   570,
                   571
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
                 ]
               }
             ],
@@ -18794,7 +18794,7 @@
               ],
               "role": "prop",
               "repeatability": "fixed",
-              "layerHome": "upper",
+              "layerHome": "lower",
               "origin": "ai",
               "confidence": "high",
               "snap": "floor",
@@ -18814,22 +18814,22 @@
             "rows": [
               {
                 "tiles": [
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   572,
                   573
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
                 ]
               },
               {
                 "tiles": [
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   574,
                   575
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
                 ]
               }
             ],
@@ -18847,7 +18847,7 @@
               ],
               "role": "prop",
               "repeatability": "fixed",
-              "layerHome": "upper",
+              "layerHome": "lower",
               "origin": "ai",
               "confidence": "high",
               "snap": "floor",

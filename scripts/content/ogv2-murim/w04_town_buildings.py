@@ -15,6 +15,8 @@ from __future__ import annotations
 
 import json
 import sys
+import shutil
+import tempfile
 from pathlib import Path
 from PIL import Image
 
@@ -1463,6 +1465,8 @@ def build_river_tavern() -> Canvas:
 
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    _stage_tmp = tempfile.TemporaryDirectory()
+    _stage_dir = Path(_stage_tmp.name)
     allowed = load_palette(PALETTE_PATH)
 
     builders = [
@@ -1477,7 +1481,7 @@ def main() -> None:
     all_ok = True
     for filename, fn, door_spec in builders:
         canvas = fn()
-        out_path = OUT_DIR / filename
+        out_path = _stage_dir / filename
         canvas.to_image().save(out_path)
         rep = verify_sprite(out_path, allowed, forbid_pure_black=True)
         status = "PASS" if rep.ok else f"FAIL({'; '.join(rep.errors)})"
@@ -1492,7 +1496,11 @@ def main() -> None:
             all_ok = False
 
     if not all_ok:
+        _stage_tmp.cleanup()
         raise SystemExit(1)
+    for _f in _stage_dir.glob('*.png'):
+        shutil.copy2(_f, OUT_DIR / _f.name)
+    _stage_tmp.cleanup()
 
 
 if __name__ == "__main__":

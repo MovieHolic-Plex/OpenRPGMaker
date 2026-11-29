@@ -49,11 +49,13 @@ describe("세계 고르기", () => {
     expect(pickWorld(project, key(1), "호그와트 같은 마법 학교 RPG 게임 만들어 줘")?.id).toBe("wizarding_world");
     expect(pickWorld(project, key(1), "고딕 호러 저택과 공동묘지 게임 만들어 줘")?.id).toBe("gothic_manor");
     expect(pickWorld(project, key(1), "무림 강호 무협 RPG 게임 만들어 줘")?.id).toBe("murim_wuxia");
+    expect(pickWorld(project, key(1), "무림 무관 수련 게임 만들어 줘")?.id).toBe("murim_wuxia");
+    expect(pickWorld(project, key(1), "murim_wuxia 칩셋으로 게임 만들어 줘")?.id).toBe("murim_wuxia");
   });
 
   it("다른 테마·장르 낱말이 있으면 고르지 않는다(종전 길)", () => {
     const project = createBlankProject();
-    for (const request of ["학교 연애 게임 만들어 줘", "숲 속 모험 게임을 만들어 줘"]) expect(pickWorld(project, key(2), request)).toBeUndefined();
+    for (const request of ["학교 연애 게임 만들어 줘", "숲 속 모험 게임을 만들어 줘", "전투와 무관한 추리 게임 만들어 줘"]) expect(pickWorld(project, key(2), request)).toBeUndefined();
   });
 
   it("낱말이 없으면 프로젝트 열쇠로 고른다 — 같은 열쇠는 같은 세계, 열쇠가 다르면 여러 세계", () => {
