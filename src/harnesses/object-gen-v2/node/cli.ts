@@ -104,16 +104,19 @@ for b in seed["batches"]:
 # 2) Map sprite stem -> actual PNG generator script (exclude pack_*/bake_*/apply_*/assemble*/render_*/build_map* scripts)
 import re
 
-NON_GEN_PREFIXES = ("pack_", "bake_", "apply_", "assemble", "build_map", "build_autotile", "autotile_", "render_", "run_all")
+NON_GEN_PREFIXES = ("pack_", "bake_", "apply_", "assemble", "build_map", "build_autotile", "autotile_", "render_", "run_all", "rebuild_", "verify_")
 script_candidates = []
 for sc_dir in sorted((root / "scripts/content").glob("*")):
     if not sc_dir.is_dir() or sc_dir.name in ("dungeon-pilot", "fable-vs-carbon"):
         continue
     ver_m = re.search(r"-v(\\d+)\\b", sc_dir.name)
     ver_num = int(ver_m.group(1)) if ver_m else 0
-    dir_tokens = {tok for tok in re.split(r"[-_]", sc_dir.name) if tok and tok not in ("ogv2", "bundle", "wave")}
+    dir_tokens = {
+        tok for tok in re.split(r"[-_]", sc_dir.name)
+        if tok and tok not in ("ogv2", "bundle", "wave") and not re.fullmatch(r"v\\d+", tok)
+    }
     for py in sorted(sc_dir.rglob("*.py")):
-        if py.name == "bake.py" or py.name.startswith(NON_GEN_PREFIXES):
+        if py.name in ("bake.py", "build_all.py") or py.name.startswith(NON_GEN_PREFIXES):
             continue
         txt = py.read_text(encoding="utf-8", errors="ignore")
         writes_png = (".save(" in txt) or ("save_png" in txt) or ("Image.fromarray" in txt)
@@ -121,7 +124,10 @@ for sc_dir in sorted((root / "scripts/content").glob("*")):
 
 script_of = {}
 for b in seed["batches"]:
-    batch_tokens = {tok for tok in re.split(r"[-_]", b["id"]) if tok and tok not in ("ogv2", "bundle", "wave")}
+    batch_tokens = {
+        tok for tok in re.split(r"[-_]", b["id"])
+        if tok and tok not in ("ogv2", "bundle", "wave") and not re.fullmatch(r"v\\d+", tok)
+    }
     ranked = sorted(
         script_candidates,
         key=lambda t: (

@@ -10494,7 +10494,7 @@
           "height": 96,
           "pixelSha256": "b78f3367791e821a4cdc7d0de89306a9fae8a5746107d46f343b160bb9145728",
           "fileSha256": "1f264194b9346eba5e26f3e7ffd1cd7f7ffc2dad230701cfb5022fe4ab133981",
-          "generatorScript": "scripts/content/ogv2-wizarding-v2/w01_castle_architecture.py",
+          "generatorScript": "scripts/content/ogv2-wizarding-v4/buildings_and_props/build_outdoor_buildings.py",
           "promptBrief": "연철 격자 유리 지붕 너머로 푸른 마법 식물과 약초 화분이 비치는 약초학 온실 건물.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v2",
@@ -10510,7 +10510,7 @@
           "height": 80,
           "pixelSha256": "8c6a2f563816b5d80f53fd5a881bf363aaff34f453c6eba46fb800a82aae6ca0",
           "fileSha256": "d18c5943a4912d96d512b43a933b275f9663ebba3305011730ac010920319216",
-          "generatorScript": "scripts/content/ogv2-wizarding-v2/w02_hogsmeade_forest_blds.py",
+          "generatorScript": "scripts/content/ogv2-wizarding-v4/buildings_and_props/build_outdoor_buildings.py",
           "promptBrief": "연기 피어오르는 굴뚝과 둥근 거친 돌담, 큼지막한 호박이 놓인 숲지기 오두막.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v2",
@@ -10526,7 +10526,7 @@
           "height": 96,
           "pixelSha256": "8cb210b52b47640934ad575e08f27d4467eaf85eb81371c3242b523ebd7a714a",
           "fileSha256": "6d0b4d6de974d93e0bac3c818c95cd8851392b2f86345c846bf3d2da685e4cbb",
-          "generatorScript": "scripts/content/ogv2-wizarding-v2/w02_hogsmeade_forest_blds.py",
+          "generatorScript": "scripts/content/ogv2-wizarding-v4/buildings_and_props/build_outdoor_buildings.py",
           "promptBrief": "민트색 지붕과 분홍 줄무늬 차양 아래 형형색색 사탕 병이 가득 진열된 마법 과자점.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v2",
@@ -10542,7 +10542,7 @@
           "height": 96,
           "pixelSha256": "10cc7f44426da3dd92994f93817004294c31a9caa3667b014b0df94665d901ca",
           "fileSha256": "fd61181ce0c3d0ce8ef12024948403d1915e95f6c0c08c735716d8facbfff438",
-          "generatorScript": "scripts/content/ogv2-wizarding-v2/w02_hogsmeade_forest_blds.py",
+          "generatorScript": "scripts/content/ogv2-wizarding-v4/buildings_and_props/build_outdoor_buildings.py",
           "promptBrief": "화려한 보라·주황 외벽과 별빛 폭죽 쇼윈도가 시선을 끄는 마법 장난감 가게.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v2",
@@ -10558,7 +10558,7 @@
           "height": 112,
           "pixelSha256": "2144f2f5bd1eacfcaa88c28b2fe4c1da0574b2fe683b7c7a61631c9688b3ddaf",
           "fileSha256": "fef7e69231ec6fa417abe6c3e2ac03dc5cebaad96bca2238372158dd71af0eb3",
-          "generatorScript": "scripts/content/ogv2-wizarding-v2/w02_hogsmeade_forest_blds.py",
+          "generatorScript": "scripts/content/ogv2-wizarding-v4/buildings_and_props/build_outdoor_buildings.py",
           "promptBrief": "소복이 눈 쌓인 급경사 지붕과 세 자루 빗자루 간판, 따뜻한 호박빛 창문이 반기는 마을 여관 주점.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v2",
@@ -10574,7 +10574,7 @@
           "height": 96,
           "pixelSha256": "67155b7dc616088771be0b50b6370d8dc5955a23c03db1478482f443169d3a2d",
           "fileSha256": "5f6042e2477a381161f13a254fe291714e283dee18fa3bb8f3d205c5361ab74e",
-          "generatorScript": "scripts/content/ogv2-wizarding-v2/w02_hogsmeade_forest_blds.py",
+          "generatorScript": "scripts/content/ogv2-wizarding-v4/buildings_and_props/build_outdoor_buildings.py",
           "promptBrief": "깃펜 간판과 가죽 장정 마도서·두루마리가 쇼윈도에 쌓인 마법 서적 상점.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v2",
@@ -10590,7 +10590,7 @@
           "height": 80,
           "pixelSha256": "7b8e36c6467a00ab1698e505feb4d4add833a18df78162b6358b9cf72c296376",
           "fileSha256": "89e34eb10e20951733d2ffb87c20d329a3f9cdb944a51548542d22ef15589e11",
-          "generatorScript": "scripts/content/ogv2-wizarding-v2/w01_castle_architecture.py",
+          "generatorScript": "scripts/content/ogv2-wizarding-v4/outdoor_structs/build_cloister_viaduct_gate_fountain.py",
           "promptBrief": "양쪽 석주 위에 날개 달린 청동 멧돼지 수호상을 올리고 연철 문짝을 활짝 연 교문 아치.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v2",
@@ -10654,7 +10654,7 @@
           "height": 48,
           "pixelSha256": "2f4246055725013f142c5c107f5aeb3f4967904dff2f32d30a0b292a18000b4b",
           "fileSha256": "3226bd9f53ca3039b069a855bfd0a75052b116736f864f734bcccdde7d1b5d75",
-          "generatorScript": "scripts/content/ogv2-wizarding-v2/w08_indoor_dorm_shops.py",
+          "generatorScript": "scripts/content/ogv2-wizarding-v4/buildings_and_props/build_indoor_props.py",
           "promptBrief": "민트색 목조 장식장 가득 온갖 맛 강낭콩 젤리 병과 개구리 초콜릿 상자가 진열된 선반.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v2",
@@ -10670,7 +10670,7 @@
           "height": 32,
           "pixelSha256": "a15247252c4f64fb17cdb5cacf03e0e261a28d6b9343b895836b77191e60ad85",
           "fileSha256": "8fd159cb96ef2aaf6dbfe3115388f7b65502fe9f51fae11d33394e625edec39e",
-          "generatorScript": "scripts/content/ogv2-wizarding-v2/w08_indoor_dorm_shops.py",
+          "generatorScript": "scripts/content/ogv2-wizarding-v4/buildings_and_props/build_indoor_props.py",
           "promptBrief": "분홍·크림 줄무늬 식탁보 위에 막대사탕 병과 케이크 상자를 풍성히 올린 중앙 매대.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v2",
@@ -10718,7 +10718,7 @@
           "height": 32,
           "pixelSha256": "c8e686ad0eef12339f7fd8e20ea1d80384dc216e3850acc6a456fb319db38b66",
           "fileSha256": "d8f5a9bdd032c884f0244eda9f5607c80a1629dbbc40cbd8132c5b9c0a01eaec",
-          "generatorScript": "scripts/content/ogv2-wizarding-v2/w06_indoor_walls_b_hall.py",
+          "generatorScript": "scripts/content/ogv2-wizarding-v4/indoor_arch/gen_doors_props_stairs.py",
           "promptBrief": "석조 첨두 아치 문틀 안쪽으로 참나무 문짝이 열려 방과 방을 잇는 고딕 실내 문.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v2",
@@ -10862,7 +10862,7 @@
           "height": 48,
           "pixelSha256": "992b16a7e2a355aa69dd12bba1315f997978ef412220909e26d154bea4fd1613",
           "fileSha256": "004b2fd09ebc5cfae00e6a5b1df51f614462f6fcbd54ff4ab36bbfc1523e5681",
-          "generatorScript": "scripts/content/ogv2-wizarding-v2/w07_indoor_classrooms_infirmary.py",
+          "generatorScript": "scripts/content/ogv2-wizarding-v4/buildings_and_props/build_indoor_props.py",
           "promptBrief": "황동 구슬 장식 흰 철제 프레임에 빳빳한 흰 시트와 담요를 정돈한 병동 침대.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v2",
@@ -11118,7 +11118,7 @@
           "height": 64,
           "pixelSha256": "54a929ebb849c6bdd638792c3d12125cb78ea4e4142fed2b2a63d1873ab46e9f",
           "fileSha256": "81ee3aed79c905d08f364932ea2da8c11c6a990fd558dadb12eb390c1abf079a",
-          "generatorScript": "scripts/content/ogv2-wizarding-v2/w04_terrain_nature.py",
+          "generatorScript": "scripts/content/ogv2-wizarding-v4/outdoor_nature/generate_outdoor_nature.py",
           "promptBrief": "짙푸른 침엽 층과 이끼 낀 뿌리 옆 발광 버섯이 자라는 금지된 숲 거목.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v2",
@@ -11134,7 +11134,7 @@
           "height": 32,
           "pixelSha256": "b239577a16093220ad06684e62111ad7915d03a2bfb35ba5953e048a935dcae9",
           "fileSha256": "698a4fb96b534e05359c631cbd27abb82b573de94f7e6d5cd8023de0d10cfd9a",
-          "generatorScript": "scripts/content/ogv2-wizarding-v2/w04_terrain_nature.py",
+          "generatorScript": "scripts/content/ogv2-wizarding-v4/outdoor_nature/generate_outdoor_nature.py",
           "promptBrief": "탐스럽게 익은 주황색 대왕 호박들과 푸른 덩굴 잎이 어우러진 텃밭 소품.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v2",
@@ -11150,7 +11150,7 @@
           "height": 64,
           "pixelSha256": "5bec50cb18bcb21f6e2f0fce5f2cdba1a4091d5aabb9bdda8fdaa042420ab4f3",
           "fileSha256": "65f5ddbce9f781d0046b87028df5c57dab92e3c48f6fd665ab7c8636a176fa9c",
-          "generatorScript": "scripts/content/ogv2-wizarding-v2/w04_terrain_nature.py",
+          "generatorScript": "scripts/content/ogv2-wizarding-v4/outdoor_nature/generate_outdoor_nature.py",
           "promptBrief": "굵고 옹이 진 고목 줄기와 묵직하게 늘어진 가지가 위압감을 주는 마법 버드나무.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v2",
@@ -11166,7 +11166,7 @@
           "height": 64,
           "pixelSha256": "2d19f572a17b69b793b9449c1cce4056e2fee0b7c8d0a1d1a44a9fa15b9fc64a",
           "fileSha256": "28bf485c9cb04afabc761a43ed4ac84571abbd26d3370484a09e3efa9dae28be",
-          "generatorScript": "scripts/content/ogv2-wizarding-v2/w03_quidditch_courtyard_props.py",
+          "generatorScript": "scripts/content/ogv2-wizarding-v4/outdoor_structs/build_cloister_viaduct_gate_fountain.py",
           "promptBrief": "팔각 석회암 수반 한가운데 날개 편 석상에서 맑은 물줄기가 솟는 성채 안뜰 분수.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v2",
@@ -11182,7 +11182,7 @@
           "height": 48,
           "pixelSha256": "2d93fb82cfa973f1817828dc6dcac304023ea847b2a67cd029c39ba57ada7aa4",
           "fileSha256": "3bb631191de9309e9cd64e3c3e2bc6913bc0d69872766739c87ad08b3d43f925",
-          "generatorScript": "scripts/content/ogv2-wizarding-v2/w02_hogsmeade_forest_blds.py",
+          "generatorScript": "scripts/content/ogv2-wizarding-v4/outdoor_structs/build_quidditch_carriage_boat.py",
           "promptBrief": "뱃머리 연철 등불이 은은히 빛나는 신입생 도하용 참나무 마법 나룻배.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v2",
@@ -11214,7 +11214,7 @@
           "height": 48,
           "pixelSha256": "d0422d1956c14e22b9ef05786ffb0d206ddc2d90c44a5082a07e1f607188a499",
           "fileSha256": "6a38d9f99e1614ec10cb95174f87129e7b97eff2bc90fa1c624cf9c2243a2f59",
-          "generatorScript": "scripts/content/ogv2-wizarding-v2/w02_hogsmeade_forest_blds.py",
+          "generatorScript": "scripts/content/ogv2-wizarding-v4/outdoor_structs/build_quidditch_carriage_boat.py",
           "promptBrief": "진홍 벨벳 좌석과 금테 큰 바퀴, 따뜻한 황동 초롱을 단 고풍스러운 검은 마차.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v2",
@@ -11230,7 +11230,7 @@
           "height": 48,
           "pixelSha256": "69c1c8aeda56a85af67f6e3c96dde8392b6550e5f4ecc830b7bec496e8e03d74",
           "fileSha256": "956dbc6bf1855cca6fbab9998b78c240860a9cfb1f58d60585b5334d7a4377ca",
-          "generatorScript": "scripts/content/ogv2-wizarding-v2/w01_castle_architecture.py",
+          "generatorScript": "scripts/content/ogv2-wizarding-v4/outdoor_structs/build_cloister_viaduct_gate_fountain.py",
           "promptBrief": "이끼 낀 아치 교각과 석조 난간 사이로 판석 길이 이어지는 호수·해자 석교.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v2",
@@ -11246,7 +11246,7 @@
           "height": 64,
           "pixelSha256": "5640b1c806f05ca6b1868d63ee2c9e3025cbe4c5c338b34e6c5afc9c0c90a55f",
           "fileSha256": "7db8d0ccf9a6b221db24cbaf958595accee1d56ad83763902c9cfc77efe7739e",
-          "generatorScript": "scripts/content/ogv2-wizarding-v2/w03_quidditch_courtyard_props.py",
+          "generatorScript": "scripts/content/ogv2-wizarding-v4/outdoor_structs/build_quidditch_carriage_boat.py",
           "promptBrief": "석조 받침대 위로 높이가 다른 세 개의 황금 원형 링이 솟은 퀴디치 득점 골대.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v2",
@@ -11262,7 +11262,7 @@
           "height": 96,
           "pixelSha256": "5f8f1e3abf81e815d4a69abf1a92711c723e0f3a4e8e3c6ce047aef44c69a588",
           "fileSha256": "a648bd18f6e410f102e7cb3fb5d8e9eb42585d7561f25a328dc502578e335c40",
-          "generatorScript": "scripts/content/ogv2-wizarding-v2/w03_quidditch_courtyard_props.py",
+          "generatorScript": "scripts/content/ogv2-wizarding-v4/outdoor_structs/build_quidditch_carriage_boat.py",
           "promptBrief": "따뜻한 황금빛과 흑갈색 배너로 치장한 퀴디치 경기장 기숙사 응원 관람탑.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v2",
@@ -11278,7 +11278,7 @@
           "height": 96,
           "pixelSha256": "b279ded21df5718a038d1448dc953f8aa4e064e7b9acf873a4bde48d8ba0f16f",
           "fileSha256": "db37763c1fae9f7083cafb7b06890a19ce0d3cc75abe4221c3bcfc7bf0e22e92",
-          "generatorScript": "scripts/content/ogv2-wizarding-v2/w03_quidditch_courtyard_props.py",
+          "generatorScript": "scripts/content/ogv2-wizarding-v4/outdoor_structs/build_quidditch_carriage_boat.py",
           "promptBrief": "푸른 코발트와 청동 깃발이 펄럭이는 퀴디치 경기장 기숙사 응원 관람탑.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v2",
@@ -11294,7 +11294,7 @@
           "height": 96,
           "pixelSha256": "992ad5a1af7709d43ff492d036b6c33c176385924c6d7103683e16c25bfe21c5",
           "fileSha256": "d8f0fed56817df58d34f01d8757aed7231ff3bb603ae63dd5b5d0f76e029272b",
-          "generatorScript": "scripts/content/ogv2-wizarding-v2/w03_quidditch_courtyard_props.py",
+          "generatorScript": "scripts/content/ogv2-wizarding-v4/outdoor_structs/build_quidditch_carriage_boat.py",
           "promptBrief": "진홍과 황금 줄무늬 천막을 두른 높은 퀴디치 경기장 목조·석조 응원 관람탑.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v2",
@@ -11310,7 +11310,7 @@
           "height": 96,
           "pixelSha256": "9abd2ebd18fa6061e035f6eee2d8c73a9faf734cce0461aa00db302a4f00eff4",
           "fileSha256": "80fae8a61d5423a2dc8e5660dd0b9f6cb42e46d371eb0b3f45b0cf0c1dbe6a9d",
-          "generatorScript": "scripts/content/ogv2-wizarding-v2/w03_quidditch_courtyard_props.py",
+          "generatorScript": "scripts/content/ogv2-wizarding-v4/outdoor_structs/build_quidditch_carriage_boat.py",
           "promptBrief": "에메랄드와 은빛 휘장을 두른 퀴디치 경기장 기숙사 응원 관람탑.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v2",
@@ -11422,7 +11422,7 @@
           "height": 48,
           "pixelSha256": "74a05da089a697ee7bb00abaa7268bd765c1aaf9003de271bd953c2ff09eceda",
           "fileSha256": "7c6bdb79c4bc537238fa3177ca2b0a59bb715f0cd7b867d68cbbc81de6fda44c",
-          "generatorScript": "scripts/content/ogv2-wizarding-v2/w01_castle_architecture.py",
+          "generatorScript": "scripts/content/ogv2-wizarding-v4/outdoor_structs/build_cloister_viaduct_gate_fountain.py",
           "promptBrief": "트레이서리 아치 창과 슬레이트 지붕을 얹은 석회암 성채 가로 회랑 담장.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v2",
@@ -11438,7 +11438,7 @@
           "height": 64,
           "pixelSha256": "806c4906c18c423720f223d23a8703a84a367dd69f56984ff3ee28414333e426",
           "fileSha256": "1aafe8298ef7f7a97f2d0eda16976136ac52213094b2821d56964fc9a50eaf5c",
-          "generatorScript": "scripts/content/ogv2-wizarding-v2/w01_castle_architecture.py",
+          "generatorScript": "scripts/content/ogv2-wizarding-v4/outdoor_structs/build_cloister_viaduct_gate_fountain.py",
           "promptBrief": "남북으로 이어지는 슬레이트 용마루와 석회암 부벽 성채 세로 회랑 담장.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v2",

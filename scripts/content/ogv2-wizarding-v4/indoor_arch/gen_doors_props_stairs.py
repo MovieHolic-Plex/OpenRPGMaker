@@ -11,7 +11,7 @@ from common import Canvas, RGBA, TRANSPARENT, hash2d, hx, save_png
 # ==============================================================================
 
 def gen_door_gothic_arch() -> Image.Image:
-    """10. door-gothic-arch.png (16x48): North-south pointed gothic stone partition doorway."""
+    """10. door-gothic-arch.png (16x48; lower 16x32 also staged as wz-v2-in-door-gothic.png): North-south pointed gothic stone partition doorway."""
     c_rim = hx("#1a1226")
     c_dk = hx("#2a2838")
     c_sh = hx("#434151")
