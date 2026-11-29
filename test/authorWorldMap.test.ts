@@ -104,6 +104,17 @@ describe("authorWorldMap", () => {
     const landTiles = world.lowerTiles.filter((tile) => tile !== world.lowerTiles[0]);
     const dotted = landTiles.filter((tile) => tile === coastCenter).length;
     expect(dotted).toBeLessThan(landTiles.length * 0.05);
+    // 강은 산기슭에서 물까지 이어지고, 눈·모래는 한 칸짜리 점이나 줄로 남지 않는다.
+    const riverCells = world.lowerTiles.flatMap((tile, i) => kindOf(tile) === "river" ? [i] : []);
+    expect(riverCells.length).toBeGreaterThanOrEqual(16);
+    const groundOf = (i: number) => kindOf(world.lowerTiles[i]!);
+    const lone = world.lowerTiles.some((tile, i) => {
+      const kind = kindOf(tile);
+      if (kind !== "snow" && kind !== "sand") return false;
+      const x = i % world.width, y = Math.floor(i / world.width);
+      return ([[1, 0], [-1, 0], [0, 1], [0, -1]] as const).every(([dx, dy]) => groundOf((y + dy) * world.width + x + dx) !== kind);
+    });
+    expect(lone).toBe(false);
   });
 
   it("월드맵 곡 파일이 레포에 있다", () => {

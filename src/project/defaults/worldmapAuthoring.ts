@@ -44,12 +44,15 @@ function groups(remap: (tile: number) => number): AutotileGroup[] {
         const forests = ['forest', 'conifer', 'jungleforest', 'deadforest', 'snowforest'];
         const mountains = ['mountain', 'snowmountain', 'volcano', 'mesa'];
         // Cross-background paths join. River mouths meet the sea; coasts meet all land.
+        // A river draws its own banks, so land beside it (coast or another ground) does not draw a second edge.
+        const riverLike = (t: { kind: string }) => t.kind === 'river' || t.kind.startsWith('bridge-');
+        const lowerGround = b.layer !== 'upper' && !['sea', 'river', 'lava', 'toxic', 'road'].includes(b.kind) && !b.kind.startsWith('bridge-');
         const connects = sheet.tiles.flatMap((t, i) => (b.background === 'sea'
-            ? t.layer === 'lower' && !['sea', 'river', 'lava', 'toxic'].includes(t.kind)
+            ? t.layer === 'lower' && !['sea', 'lava', 'toxic'].includes(t.kind)
             : b.kind === 'river' || b.kind.startsWith('bridge-') ? ['river', 'sea'].includes(t.kind) || t.kind.startsWith('bridge-')
                 : b.kind === 'road' ? t.kind === 'road' || t.kind.startsWith('bridge-')
                     : forests.includes(b.kind) ? forests.includes(t.kind)
-                        : mountains.includes(b.kind) ? mountains.includes(t.kind) : t.kind === b.kind) ? [remap(i)] : []);
+                        : mountains.includes(b.kind) ? mountains.includes(t.kind) : t.kind === b.kind || lowerGround && riverLike(t)) ? [remap(i)] : []);
         return { id: b.id, name: materialName(b.name, b.background), neighborhood: b.neighborhood === 4 ? 4 : 8,
             layer: b.layer === 'upper' ? 'upper' : 'lower', memberTileIds: b.tiles.map(remap), connectTileIds: connects,
             variantMap: Object.fromEntries(Object.entries(b.variantMap!).map(([mask, tile]) => [mask, remap(tile)])) };

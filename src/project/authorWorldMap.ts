@@ -62,14 +62,27 @@ function continentField(x: number, y: number, seed: number, width: number, heigh
   return low * 0.4 + bay * 0.44 + fine * 0.16 - radial * 0.4 - margin * 1.05;
 }
 
+/** 위도에 두 겹 영역 비틀기를 얹는다. 눈·사막 경계가 해안선처럼 만과 곶으로 굽는다. */
 function climate(x: number, y: number, seed: number, height: number): Biome {
-  const wave = (fbm(x / 8, y / 7, seed + 8) - 0.5) * 0.14
-    + (valueNoise(x / 2.2, y / 2.2, seed + 21) - 0.5) * 0.07
-    + (valueNoise(x / 1.15, y / 1.15, seed + 33) - 0.5) * 0.04;
-  const latitude = y / height + wave;
-  if (latitude < 0.3 + (fbm(x / 5.5, y / 5, seed + 4) - 0.5) * 0.12) return "snow";
-  if (latitude > 0.76 + (fbm(x / 5.5, y / 5, seed + 6) - 0.5) * 0.16) return "sand";
+  const wx = (fbm(x / 9, y / 9, seed + 141) - 0.5) * 16 + (fbm(x / 3.5, y / 3.5, seed + 143) - 0.5) * 6;
+  const wy = (fbm(x / 8, y / 8, seed + 147) - 0.5) * 30 + (fbm(x / 3.2, y / 3.2, seed + 149) - 0.5) * 11;
+  const px = x + wx, py = y + wy;
+  const latitude = py / height + (fbm(px / 7, py / 6, seed + 8) - 0.5) * 0.12 + (valueNoise(x / 2.4, y / 2.4, seed + 151) - 0.5) * 0.09;
+  if (latitude < 0.3) return "snow";
+  if (latitude > 0.78) return "sand";
   return "grass";
+}
+
+/** 2×2 덩이에 들지 못한 칸. 연결 붓은 이보다 가는 땅·물·눈을 줄이나 점으로 그린다. */
+function inBlock(i: number, width: number, height: number, same: (cell: number) => boolean): boolean {
+  const x = i % width, y = Math.floor(i / width);
+  for (const [ox, oy] of [[0, 0], [-1, 0], [0, -1], [-1, -1]] as const) {
+    const bx = x + ox, by = y + oy;
+    if (bx < 0 || by < 0 || bx + 1 >= width || by + 1 >= height) continue;
+    const c = by * width + bx;
+    if (same(c) && same(c + 1) && same(c + width) && same(c + width + 1)) return true;
+  }
+  return false;
 }
 
 function ridge(x: number, y: number, seed: number): number {
@@ -295,32 +308,137 @@ export function authorWorldMap(project: Project, options: { readonly name?: stri
     }
     mask.set(next);
   }
-  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
-    const i = y * width + x;
-    if (!mask[i]) land[i] = "sea";
-    else if (land[i] === "sea") land[i] = climate(x, y, seed, height);
-  }
-  for (let pass = 0; pass < 2; pass++) {
-    const flips: { i: number; biome: Biome }[] = [];
-    for (let y = 2; y < height - 2; y++) for (let x = 2; x < width - 2; x++) {
-      const i = y * width + x;
-      const here = land[i];
-      if (here !== "snow" && here !== "grass") continue;
-      for (const [dx, dy] of [[1, 0], [0, 1]] as const) {
-        let run = 0;
-        for (let step = 0; step < 8; step++) {
-          const nx = x + dx * step, ny = y + dy * step;
-          if (nx >= width || ny >= height) break;
-          const cell = ny * width + nx;
-          const side = land[cell + (dx === 0 ? 1 : width)];
-          const edge = (land[cell] === "snow" && side === "grass") || (land[cell] === "grass" && side === "snow");
-          if (!edge) break;
-          run++;
+  // 호수 모서리를 깎는다. 작은 원을 칸으로 찍으면 네모난 웅덩이가 된다.
+  {
+    const lake = new Uint8Array(width * height);
+    const seen = new Uint8Array(width * height);
+    for (let start = 0; start < mask.length; start++) {
+      if (mask[start] || seen[start]) continue;
+      const body: number[] = [];
+      const stack = [start];
+      seen[start] = 1;
+      let open = false;
+      while (stack.length) {
+        const cell = stack.pop()!;
+        body.push(cell);
+        const x = cell % width, y = Math.floor(cell / width);
+        if (x === 0 || y === 0 || x === width - 1 || y === height - 1) open = true;
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
+          const nx = x + dx, ny = y + dy;
+          if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue;
+          const next = ny * width + nx;
+          if (mask[next] || seen[next]) continue;
+          seen[next] = 1;
+          stack.push(next);
         }
-        if (run >= 5 && here === "snow" && cellHash(x, y, seed + 40 + pass) < 0.55) flips.push({ i, biome: "grass" });
+      }
+      if (open) continue;
+      // 열여섯 칸이 안 되는 호수는 네모난 구멍으로 보인다. 땅으로 메운다.
+      if (body.length < 16) { for (const cell of body) mask[cell] = 1; continue; }
+      const xs = body.map((c) => c % width), ys = body.map((c) => Math.floor(c / width));
+      const spanX = Math.max(...xs) - Math.min(...xs) + 1, spanY = Math.max(...ys) - Math.min(...ys) + 1;
+      if (Math.min(spanX, spanY) < 3 || Math.max(spanX, spanY) < 4) continue;
+      for (const cell of body) lake[cell] = 1;
+    }
+    const cut: number[] = [];
+    for (let i = 0; i < lake.length; i++) {
+      if (!lake[i]) continue;
+      const x = i % width, y = Math.floor(i / width);
+      for (const [dx, dy] of [[1, 1], [1, -1], [-1, 1], [-1, -1]] as const) {
+        if (mask[y * width + x + dx] && mask[(y + dy) * width + x] && mask[(y + dy) * width + x + dx]) { cut.push(i); break; }
       }
     }
-    for (const flip of flips) if (mask[flip.i]) land[flip.i] = flip.biome;
+    for (const cell of cut) mask[cell] = 1;
+  }
+  for (let pass = 0; pass < 8; pass++) {
+    let changed = false;
+    for (let y = 3; y < height - 3; y++) for (let x = 3; x < width - 3; x++) {
+      const i = y * width + x;
+      const here = mask[i];
+      if (inBlock(i, width, height, (c) => mask[c] === here)) continue;
+      mask[i] = here ? 0 : 1;
+      changed = true;
+    }
+    if (!changed) break;
+  }
+  // 모서리를 깎고 다듬은 뒤에도 작게 남은 호수는 메운다.
+  {
+    const water = new Uint8Array(width * height);
+    for (let i = 0; i < mask.length; i++) water[i] = mask[i] ? 0 : 1;
+    keepBodies(water, width, height, 12);
+    for (let i = 0; i < mask.length; i++) if (!mask[i] && !water[i]) mask[i] = 1;
+  }
+  keepBodies(mask, width, height, 6);
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+    const i = y * width + x;
+    land[i] = mask[i] ? climate(x, y, seed, height) : "sea";
+  }
+  // 섞인 점은 다수 쪽으로, 2×2 덩이에 못 드는 눈·모래는 이웃 땅으로 돌린다.
+  const neighborBiome = (i: number, not: Biome): Biome | undefined => {
+    const x = i % width, y = Math.floor(i / width);
+    const counts = new Map<Biome, number>();
+    for (const [dx, dy] of AROUND) {
+      const other = land[(y + dy) * width + x + dx];
+      if (!other || other === "sea" || other === not) continue;
+      counts.set(other, (counts.get(other) ?? 0) + 1);
+    }
+    let best: Biome | undefined, most = 0;
+    for (const [biome, count] of counts) if (count > most) { most = count; best = biome; }
+    return best;
+  };
+  for (let pass = 0; pass < 2; pass++) {
+    const next = land.slice();
+    for (let y = 1; y < height - 1; y++) for (let x = 1; x < width - 1; x++) {
+      const i = y * width + x;
+      const here = land[i]!;
+      if (here === "sea") continue;
+      let own = 0, other = 0;
+      for (const [dx, dy] of AROUND) {
+        const n = land[(y + dy) * width + x + dx]!;
+        if (n === here) own++;
+        else if (n !== "sea") other++;
+      }
+      if (own <= 2 && other >= 4) next[i] = neighborBiome(i, here) ?? here;
+    }
+    land.splice(0, land.length, ...next);
+  }
+  for (let pass = 0; pass < 10; pass++) {
+    let changed = false;
+    for (let y = 1; y < height - 1; y++) for (let x = 1; x < width - 1; x++) {
+      const i = y * width + x;
+      const here = land[i]!;
+      if (here === "sea") continue;
+      const fits = here === "grass"
+        ? inBlock(i, width, height, (c) => land[c] === "grass" || land[c] === "sea")
+        : inBlock(i, width, height, (c) => land[c] === here);
+      if (fits) continue;
+      land[i] = neighborBiome(i, here) ?? "grass";
+      changed = true;
+    }
+    if (!changed) break;
+  }
+  // 본 설원·사막에서 떨어진 작은 눈·모래 조각은 둘레 땅으로 돌린다. 풀밭 가운데 눈 웅덩이는 어색하다.
+  {
+    const seen = new Uint8Array(width * height);
+    for (let start = 0; start < land.length; start++) {
+      const kind = land[start];
+      if (seen[start] || (kind !== "snow" && kind !== "sand")) continue;
+      const body: number[] = [];
+      const stack = [start];
+      seen[start] = 1;
+      while (stack.length) {
+        const cell = stack.pop()!;
+        body.push(cell);
+        const x = cell % width, y = Math.floor(cell / width);
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
+          const next = (y + dy) * width + x + dx;
+          if (x + dx < 0 || y + dy < 0 || x + dx >= width || y + dy >= height || seen[next] || land[next] !== kind) continue;
+          seen[next] = 1;
+          stack.push(next);
+        }
+      }
+      if (body.length < 14) for (const cell of body) land[cell] = "grass";
+    }
   }
   const ocean = new Uint8Array(width * height);
   dist.fill(999);
@@ -373,101 +491,162 @@ export function authorWorldMap(project: Project, options: { readonly name?: stri
     }
   }
   const river = new Uint8Array(width * height);
-  const occupied = new Uint8Array(width * height);
-  const flowFrom = (sx: number, sy: number) => {
-    let x = sx, y = sy;
-    let pdx = 0, pdy = 0;
-    let straightRun = 0, sideRun = 0, sideRunCount = 0, bendSide = cellHash(sx, sy, seed + 4) < 0.5 ? -1 : 1;
-    const path: { x: number; y: number; px: number; py: number }[] = [];
-    const seen = new Set<number>();
-    let reachedWater = false;
-    let sinceDrop = 0;
-    let bestDist = dist[sy * width + sx] ?? 0;
-    for (let step = 0; step < 140; step++) {
-      const i = y * width + x;
-      if (seen.has(i) || !mask[i]) break;
-      seen.add(i);
-      const here = dist[i]!;
-      const open: { x: number; y: number; dx: number; dy: number; fall: number; score: number }[] = [];
-      let mouth = false;
-      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
-        const nx = x + dx, ny = y + dy;
-        if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue;
-        const next = ny * width + nx;
-        if (!mask[next]) { if (ocean[next]) mouth = true; continue; }
-        if (seen.has(next) || occupied[next]) continue;
-        if (path.some((point, index) => path.length - index > 8 && Math.abs(point.x - nx) + Math.abs(point.y - ny) === 1)) continue;
-        const fall = here - dist[next]!;
-        open.push({ x: nx, y: ny, dx, dy, fall, score: fall });
-      }
-      const downhill = open.filter((stepTo) => stepTo.fall >= 0).sort((a, b) => b.fall - a.fall);
-      const ahead = downhill.find((stepTo) => stepTo.dx === pdx && stepTo.dy === pdy) ?? downhill[0];
-      const sides = open.filter((stepTo) => stepTo.fall >= -1 && ahead && (stepTo.dx !== ahead.dx || stepTo.dy !== ahead.dy));
-      const sideStep = (ahead && sides.find((stepTo) => stepTo.dx === -bendSide * ahead.dy && stepTo.dy === bendSide * ahead.dx)) ?? sides[0];
-      // 직각 대신 한 칸 비껴 간다. 전진 칸과 대각 칸을 같이 찍어 강이 끊기지 않는다.
-      if (ahead && sideStep && sinceDrop <= 10 && straightRun >= 1 && sideRun === 0) {
-        const nx = x + ahead.dx + sideStep.dx, ny = y + ahead.dy + sideStep.dy;
-        const forward = (y + ahead.dy) * width + (x + ahead.dx);
-        const diag = ny * width + nx;
-        if (nx >= 2 && ny >= 2 && nx < width - 2 && ny < height - 2 && mask[forward] && mask[diag] && !seen.has(forward) && !seen.has(diag) && !occupied[diag]) {
-          path.push({ x, y, px: ahead.dx, py: ahead.dy });
-          path.push({ x: x + ahead.dx, y: y + ahead.dy, px: sideStep.dx, py: sideStep.dy });
-          seen.add(forward);
-          straightRun = 0;
-          sideRun = 1;
-          if (sideRunCount++ % 3 === 2) bendSide = -bendSide;
-          pdx = sideStep.dx;
-          pdy = sideStep.dy;
-          if (dist[diag]! < bestDist) { bestDist = dist[diag]!; sinceDrop = 0; }
-          else sinceDrop++;
-          x = nx;
-          y = ny;
-          continue;
-        }
-      }
-      const sideOnly = sides[0];
-      let stepTo = ahead ?? open.sort((a, b) => b.fall - a.fall)[0];
-      if (ahead && sideOnly && sinceDrop <= 10 && straightRun >= 3) stepTo = sideOnly;
-      if (stepTo && ahead && stepTo.dx === ahead.dx && stepTo.dy === ahead.dy) { straightRun++; sideRun = 0; }
-      else { sideRun++; straightRun = 0; }
-      path.push({ x, y, px: stepTo?.dx ?? pdx, py: stepTo?.dy ?? (pdy || 1) });
-      if (mouth && path.length > 16) { reachedWater = true; break; }
-      if (!stepTo) break;
-      if (dist[stepTo.y * width + stepTo.x]! < bestDist) { bestDist = dist[stepTo.y * width + stepTo.x]!; sinceDrop = 0; }
-      else sinceDrop++;
-      pdx = stepTo.dx;
-      pdy = stepTo.dy;
-      x = stepTo.x;
-      y = stepTo.y;
-    }
-    if (!reachedWater) return;
-    const mark = (cx: number, cy: number) => {
-      if (cx < 2 || cy < 2 || cx >= width - 2 || cy >= height - 2 || !mask[cy * width + cx]) return;
-      river[cy * width + cx] = 1;
-      occupied[cy * width + cx] = 1;
-    };
-    path.forEach((point, index) => {
-      mark(point.x, point.y);
-      const t = index / Math.max(1, path.length - 1);
-      if (t < 0.62) return;
-      const ox = -point.py, oy = point.px;
-      if (!ox && !oy) return;
-      mark(point.x + ox, point.y + oy);
-      if (t > 0.82) mark(point.x - ox, point.y - oy);
-    });
+  const riverHead = new Set<number>();
+  const inside = (x: number, y: number) => x >= 2 && y >= 2 && x < width - 2 && y < height - 2;
+  const touchesWater = (cell: number) => {
+    const x = cell % width, y = Math.floor(cell / width);
+    return ([[1, 0], [-1, 0], [0, 1], [0, -1]] as const).some(([dx, dy]) => !mask[(y + dy) * width + x + dx]);
   };
-  const peaks: { x: number; y: number; h: number; far: number }[] = [];
+  // 물가 거리의 내리막. 5×5 창으로 고르게 해서 정수 거리장의 계단을 무시한다.
+  const downhill = (px: number, py: number): [number, number] => {
+    const cx = Math.floor(px), cy = Math.floor(py);
+    const here = dist[cy * width + cx] ?? 0;
+    let gx = 0, gy = 0;
+    for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+      if (!dx && !dy) continue;
+      const nx = cx + dx, ny = cy + dy;
+      if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue;
+      const fall = here - (dist[ny * width + nx] ?? 0);
+      const len = Math.hypot(dx, dy);
+      gx += fall * dx / len / len;
+      gy += fall * dy / len / len;
+    }
+    return [gx, gy];
+  };
+  /** 실수 좌표로 굽이치며 흘러 칸으로 옮긴다. 대각 이동은 한 칸 비껴 찍어 강이 끊기지 않는다. */
+  const traceRiver = (sx: number, sy: number): number[] | undefined => {
+    let px = sx + 0.5, py = sy + 0.5;
+    const [g0x, g0y] = downhill(px, py);
+    if (!g0x && !g0y) return undefined;
+    let heading = Math.atan2(g0y, g0x);
+    const phase = cellHash(sx, sy, seed + 51) * Math.PI * 2;
+    const wave = 14 + cellHash(sx, sy, seed + 52) * 7;
+    const cells = [sy * width + sx];
+    const order = new Map<number, number>([[cells[0]!, 0]]);
+    let travelled = 0;
+    const accept = (cell: number): "ok" | "end" | "fail" => {
+      const x = cell % width, y = Math.floor(cell / width);
+      if (!inside(x, y) || !mask[cell] || order.has(cell)) return "fail";
+      const last = cells.length - 1;
+      for (const [dx, dy] of AROUND) {
+        const index = order.get((y + dy) * width + x + dx);
+        if (index === undefined) continue;
+        // 바로 앞 칸(대각이면 그 앞 칸까지)만 닿을 수 있다. 강이 제 몸에 붙으면 웅덩이처럼 보인다.
+        if (index < last - (dx && dy ? 1 : 0)) return "fail";
+      }
+      order.set(cell, cells.length);
+      cells.push(cell);
+      return touchesWater(cell) ? "end" : "ok";
+    };
+    for (let step = 0; step < 700; step++) {
+      const [gx, gy] = downhill(px, py);
+      let want = gx || gy ? Math.atan2(gy, gx) : heading;
+      // 바다가 가까우면 굽이를 줄여 물로 곧장 든다. 해안을 따라 나란히 흐르면 운하처럼 보인다.
+      const calm = Math.min(1, ((shore[Math.floor(py) * width + Math.floor(px)] ?? 0) - 1) / 4);
+      want += (Math.sin(travelled / wave * Math.PI * 2 + phase) * 1.3 + (valueNoise(travelled / 6, 0.5, seed + 57) - 0.5) * 0.9) * Math.max(0, calm);
+      let turn = want - heading;
+      while (turn > Math.PI) turn -= Math.PI * 2;
+      while (turn < -Math.PI) turn += Math.PI * 2;
+      heading += turn * 0.35;
+      px += Math.cos(heading) * 0.4;
+      py += Math.sin(heading) * 0.4;
+      travelled += 0.4;
+      const cx = Math.floor(px), cy = Math.floor(py);
+      const last = cells[cells.length - 1]!;
+      const lx = last % width, ly = Math.floor(last / width);
+      if (cx === lx && cy === ly) continue;
+      const steps: number[] = [];
+      if (cx !== lx && cy !== ly) {
+        // 대각으로 건너뛰면 실제 곡선에 더 가까운 옆 칸을 먼저 찍는다.
+        const a = { x: cx, y: ly }, b = { x: lx, y: cy };
+        const da = Math.hypot(a.x + 0.5 - px, a.y + 0.5 - py), db = Math.hypot(b.x + 0.5 - px, b.y + 0.5 - py);
+        const first = da <= db ? a : b, second = da <= db ? b : a;
+        steps.push(mask[first.y * width + first.x] && !order.has(first.y * width + first.x) ? first.y * width + first.x : second.y * width + second.x);
+      }
+      steps.push(cy * width + cx);
+      for (const cell of steps) {
+        const verdict = accept(cell);
+        if (verdict === "fail") return undefined;
+        if (verdict === "end") return cells.length >= 16 ? cells : undefined;
+      }
+    }
+    return undefined;
+  };
+  /** 하구 쪽 끝 사분의 일은 2×2 붓으로 덧칠해 두 칸 너비로 흐른다. 굽이에서도 너비가 고르다. */
+  const widen = (cells: number[]) => {
+    const from = Math.floor(cells.length * 0.74);
+    const index = new Map(cells.map((cell, i) => [cell, i]));
+    const tail = cells.slice(from);
+    const first = tail[0]!, last = tail[tail.length - 1]!;
+    const hx = last % width - first % width, hy = Math.floor(last / width) - Math.floor(first / width);
+    let best: { cells: number[]; room: number } | undefined;
+    for (const [ox, oy] of [[1, 1], [1, -1], [-1, 1], [-1, -1]] as const) {
+      // 흐름과 같은 쪽으로 덧칠하면 너비가 늘지 않는다. 흐름을 가로지르는 쪽만 쓴다.
+      if (ox * Math.sign(hx) + oy * Math.sign(hy) === 2) continue;
+      const extra = new Set<number>();
+      let room = 0, ok = true;
+      for (const cell of tail) {
+        const x = cell % width, y = Math.floor(cell / width);
+        for (const [dx, dy] of [[ox, 0], [0, oy], [ox, oy]] as const) {
+          const nx = x + dx, ny = y + dy, next = ny * width + nx;
+          if (index.has(next) || extra.has(next)) continue;
+          if (!inside(nx, ny)) { ok = false; break; }
+          if (!mask[next]) continue;
+          if (AROUND.some(([ex, ey]) => (index.get((ny + ey) * width + nx + ex) ?? cells.length) < from - 2)) { ok = false; break; }
+          extra.add(next);
+          room += shore[next] ?? 0;
+        }
+        if (!ok) break;
+      }
+      if (ok && (!best || room > best.room)) best = { cells: [...extra], room };
+    }
+    return best ? [...cells, ...best.cells] : cells;
+  };
+  // 샘은 산맥 기슭에 둔다. 들 한가운데서 솟는 강은 어색하다.
+  const ridgeLines: { x: number; y: number }[] = [];
   for (let y = 2; y < height - 2; y++) for (let x = 2; x < width - 2; x++) {
-    if (!mask[y * width + x] || dist[y * width + x]! < 8) continue;
-    const h = ridge(x, y, seed);
-    if (h > 0.78) peaks.push({ x, y, h, far: dist[y * width + x]! });
+    if (mask[y * width + x] && dist[y * width + x]! >= 2 && ridgeCenter(x, y, seed)) ridgeLines.push({ x, y });
   }
-  peaks.sort((a, b) => b.far - a.far || b.h - a.h);
-  for (const peak of peaks) {
-    if (occupied[peak.y * width + peak.x]) continue;
-    const before = occupied[peak.y * width + peak.x];
-    flowFrom(peak.x, peak.y);
-    if (occupied[peak.y * width + peak.x] !== before) break;
+  const springs: { x: number; y: number; far: number }[] = [];
+  for (let y = 3; y < height - 3; y++) for (let x = 3; x < width - 3; x++) {
+    if (!mask[y * width + x] || shore[y * width + x]! < 6) continue;
+    let nearest = 99;
+    for (const line of ridgeLines) nearest = Math.min(nearest, Math.hypot(line.x - x, line.y - y));
+    if (nearest >= 2.2 && nearest <= 3.4) springs.push({ x, y, far: shore[y * width + x]! + cellHash(x, y, seed + 61) });
+  }
+  springs.sort((a, b) => b.far - a.far);
+  // 가장 긴 물길을 고른다. 바다까지 가는 강이 웅덩이에 닿고 끝나는 강보다 낫다.
+  let traced: number[] | undefined, tracedScore = 0;
+  for (const spring of springs.slice(0, 160)) {
+    const cells = traceRiver(spring.x, spring.y);
+    if (!cells) continue;
+    const end = cells[cells.length - 1]!;
+    const ex = end % width, ey = Math.floor(end / width);
+    const toOcean = ([[1, 0], [-1, 0], [0, 1], [0, -1]] as const).some(([dx, dy]) => ocean[(ey + dy) * width + ex + dx]);
+    const score = Math.min(cells.length, 46) + (toOcean ? 12 : 0);
+    if (score > tracedScore) { traced = cells; tracedScore = score; }
+  }
+  if (traced) {
+    for (const cell of widen(traced)) river[cell] = 1;
+    for (const cell of traced.slice(0, 3)) riverHead.add(cell);
+  }
+  // 물에 닿는 끝 칸은 물로 연다. 강 둑이 바닷가 칸보다 길게 바다로 삐져나오지 않는다.
+  for (const cell of [...river.keys()].filter((i) => river[i] && touchesWater(i))) {
+    river[cell] = 0;
+    mask[cell] = 0;
+    land[cell] = "sea";
+  }
+  // 하구 옆에 남은 한 칸짜리 곶은 지운다.
+  for (let pass = 0; pass < 3; pass++) {
+    let changed = false;
+    for (let y = 2; y < height - 2; y++) for (let x = 2; x < width - 2; x++) {
+      const i = y * width + x;
+      if (!mask[i] || river[i] || inBlock(i, width, height, (c) => mask[c] === 1)) continue;
+      mask[i] = 0;
+      land[i] = "sea";
+      changed = true;
+    }
+    if (!changed) break;
   }
   const crests: { x: number; y: number }[] = [];
   for (let y = 2; y < height - 2; y++) for (let x = 2; x < width - 2; x++) {
@@ -596,11 +775,12 @@ export function authorWorldMap(project: Project, options: { readonly name?: stri
     return mountNear(x, y, caveSize.width, caveSize.height) * 20 + (6 - nearestCrest) * 4 + inland;
   }));
   if (!townAt || !caveAt) throw new Error("마을·던전을 놓을 열린 땅이 없다.");
-  const snowyIcon = (icon: { id: string }) => /snow|igloo/i.test(icon.id);
+  // 그림이 딛고 선 땅(시트의 ground)이 놓일 자리와 같아야 한다. 눈 지붕 마을이 풀밭에, 부두 마을이 내륙에 서지 않는다.
   const pickIcon = (icons: typeof townIcons, at: { x: number; y: number }, salt: number) => {
     const biome = atBiome(at.x + Math.floor(icons[0]!.width / 2), at.y + icons[0]!.height - 1);
-    const matched = icons.filter((icon) => snowyIcon(icon) === (biome === "snow"));
-    const pool = matched.length ? matched : icons;
+    const want = biome === "snow" ? "snow" : "land";
+    const matched = icons.filter((icon) => (icon.ground ?? "land") === want);
+    const pool = matched.length ? matched : icons.filter((icon) => icon.ground !== "water");
     return pool[Math.floor(cellHash(salt, 3, seed) * pool.length)]!;
   };
   const townIcon = pickIcon(townIcons, townAt, 1);
@@ -637,7 +817,8 @@ export function authorWorldMap(project: Project, options: { readonly name?: stri
       const gap = Math.hypot(crest.x - x, crest.y - y);
       if (gap < nearest) nearest = gap;
     }
-    const band = fbm(x / 5, y / 5, seed + 240) > 0.55 ? 1.9 : 1.45;
+    // 띠 너비를 칸마다 흔들어 산맥 가장자리가 자로 그은 벽이 되지 않게 한다.
+    const band = 1.05 + fbm(x / 4, y / 4, seed + 240) * 1.1 + (valueNoise(x / 1.6, y / 1.6, seed + 244) - 0.5) * 0.9;
     if (nearest > band) continue;
     const tile = cover(land[i] === "snow" ? "snowmountain" : "mountain");
     if (tile !== undefined) map.upperTiles[i] = tile;
@@ -667,6 +848,32 @@ export function authorWorldMap(project: Project, options: { readonly name?: stri
     }
     for (const cell of grow) if ((map.upperTiles[cell.i] ?? -1) < 0) map.upperTiles[cell.i] = cell.tile;
   }
+  /** 위층 덮개(산·숲)도 2×2 덩이로만 남긴다. 한 줄짜리 능선은 옆 칸을 채우고, 채울 수 없으면 지운다. */
+  const thickenCover = (isKind: (tile: number) => boolean, tileFor: (cell: number) => number | undefined, canGrow: (cell: number) => boolean) => {
+    for (let pass = 0; pass < 4; pass++) {
+      let changed = false;
+      for (let i = 0; i < map.upperTiles.length; i++) {
+        const here = map.upperTiles[i] ?? -1;
+        if (!isKind(here) || inBlock(i, width, height, (c) => isKind(map.upperTiles[c] ?? -1))) continue;
+        const x = i % width, y = Math.floor(i / width);
+        let best: number[] | undefined;
+        for (const [ox, oy] of [[0, 0], [-1, 0], [0, -1], [-1, -1]] as const) {
+          const bx = x + ox, by = y + oy;
+          if (bx < 0 || by < 0 || bx + 1 >= width || by + 1 >= height) continue;
+          const block = [by * width + bx, by * width + bx + 1, (by + 1) * width + bx, (by + 1) * width + bx + 1];
+          const add = block.filter((c) => !isKind(map.upperTiles[c] ?? -1));
+          if (add.every((c) => canGrow(c) && tileFor(c) !== undefined) && (!best || add.length < best.length)) best = add;
+        }
+        if (best) for (const c of best) map.upperTiles[c] = tileFor(c)!;
+        else map.upperTiles[i] = -1;
+        changed = true;
+      }
+      if (!changed) break;
+    }
+  };
+  const isMountain = (tile: number) => { const kind = tileset.tileMeta?.[tile]?.tags?.[1]; return kind === "mountain" || kind === "snowmountain"; };
+  const openGround = (cell: number) => land[cell] !== "sea" && !river[cell] && !reserved.has(cell) && (dist[cell] ?? 0) >= 2 && (map.upperTiles[cell] ?? -1) < 0;
+  thickenCover(isMountain, (cell) => cover(land[cell] === "snow" ? "snowmountain" : "mountain"), openGround);
   const forestTile = cover("forest");
   const snowForestTile = cover("snowforest");
   const isCanopy = (tile: number) => tile >= 0 && (tile === forestTile || tile === snowForestTile);
@@ -773,6 +980,7 @@ export function authorWorldMap(project: Project, options: { readonly name?: stri
     });
     if (!beside) map.upperTiles[i] = -1;
   }
+  thickenCover((tile) => isCanopy(tile), (cell) => land[cell] === "snow" ? snowForestTile : land[cell] === "grass" ? forestTile : undefined, openGround);
   const points = Array.from({ length: width * height }, (_, i) => ({ x: i % width, y: Math.floor(i / width) }));
   shapeAllAutotileGroupsAround(map, tileset.autotileGroups ?? [], points);
 
@@ -899,9 +1107,13 @@ export function authorWorldMap(project: Project, options: { readonly name?: stri
             nx += dx;
             ny += dy;
           }
+          // 샘 바로 아래에 다리를 놓으면 강이 다리에서 솟는 것처럼 보인다. 샘은 돌아간다.
+          if (span.some((point) => riverHead.has(point.y * width + point.x))) continue;
+          // 다리는 강을 가로지른다. 강을 따라 길게 놓이면 물 위에 난 길이 된다.
+          if (span.some((point) => !river[(point.y + dx) * width + point.x + dy] && !river[(point.y - dx) * width + point.x - dy])) continue;
           if (!span.length || nx < 0 || ny < 0 || nx >= width || ny >= height || !mask[ny * width + nx] || iconAt(nx, ny) || river[ny * width + nx]) continue;
           const dest = ny * width + nx;
-          const nextCost = cost[cell]! + 4;
+          const nextCost = cost[cell]! + 14; // 굽이마다 다리를 놓지 않게 한 번만 건넌다.
           if (nextCost < cost[dest]!) { cost[dest] = nextCost; prev[dest] = cell; via[dest] = span; heap.push({ i: dest, c: nextCost }); bubble(heap.length - 1); }
           continue;
         }
@@ -934,21 +1146,6 @@ export function authorWorldMap(project: Project, options: { readonly name?: stri
       clearCover(cell % width, Math.floor(cell / width));
     }
     shapeAllAutotileGroupsAround(map, tileset.autotileGroups ?? [], points);
-    const mouths: number[] = [];
-    for (let y = 1; y < height - 1; y++) for (let x = 1; x < width - 1; x++) {
-      const i = y * width + x;
-      if (tileKind(map.lowerTiles[i]!) !== "river") continue;
-      if ([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => tileKind(map.lowerTiles[(y + dy!) * width + (x + dx!)]!) === "sea")) mouths.push(i);
-    }
-    for (const mouth of mouths) {
-      const near = [mouth, mouth - 1, mouth + 1, mouth - width, mouth + width];
-      for (const i of near) {
-        if (tileKind(map.lowerTiles[i]!) !== "river") continue;
-        const biome = land[i] === "sand" || land[i] === "snow" ? land[i] : "grass";
-        const body = groupOf(tileset, `worldmap-brush-river-${biome}`)?.variantMap?.["255"];
-        if (body !== undefined) map.lowerTiles[i] = body;
-      }
-    }
     if (!walks(from, to)) throw new Error("마을과 던전 입구가 이어지지 않는다.");
   };
   openTrail(townPlace.approach, cavePlace.approach);
