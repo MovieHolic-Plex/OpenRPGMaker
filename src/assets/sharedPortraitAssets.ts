@@ -129,13 +129,57 @@ const castPortraits = CAST_PORTRAIT_SETS.flatMap((set) => {
     rendering: "pixel" as const,
   }));
 });
-export const SHARED_PORTRAIT_ASSETS: readonly SharedPortraitAsset[] = [...faceSetPortraits, ...modernPortraits, ...castPortraits];
+/**
+ * FantasyPeople 칩셋(oprn-charset-fantasy-people1~)의 짝 흉상·전신 도트 초상(2026-11-29, 72px 흉상·144px 전신·24색 이진 알파).
+ * 48×48 짝 얼굴(generated-faceset-missing-fantasy-people1-NN)과 1:1 쌍이며 기본 표정(base) 2종(bust/full)을 제공한다.
+ */
+export const FANTASY_PEOPLE_PORTRAIT_SETS: readonly {
+  readonly stem: string;
+  readonly name: string;
+  readonly faceId: string;
+}[] = [
+  { stem: "fp-village-blacksmith", name: "마을 대장장이 장인", faceId: "generated-faceset-missing-fantasy-people1-00" },
+  { stem: "fp-academy-mage", name: "마법학회 우등생", faceId: "generated-faceset-missing-fantasy-people1-01" },
+  { stem: "fp-woodland-elf-ranger", name: "숲 엘프 궁수", faceId: "generated-faceset-missing-fantasy-people1-02" },
+  { stem: "fp-crimson-beret-bard", name: "진홍 베레모 음유시인", faceId: "generated-faceset-missing-fantasy-people1-03" },
+  { stem: "fp-sun-paladin-knight", name: "태양성전 여기사", faceId: "generated-faceset-missing-fantasy-people1-04" },
+  { stem: "fp-ironfist-monk-master", name: "철권 무도가 사부", faceId: "generated-faceset-missing-fantasy-people1-05" },
+  { stem: "fp-starlight-alchemist-kid", name: "별빛 연금술사 소녀", faceId: "generated-faceset-missing-fantasy-people1-06" },
+  { stem: "fp-flamebeard-runesmith", name: "화염수염 룬 전사", faceId: "generated-faceset-missing-fantasy-people1-07" },
+  { stem: "fp-moonlight-shrine-maiden", name: "달빛 신사 무녀", faceId: "generated-faceset-missing-fantasy-people1-08" },
+  { stem: "fp-clockwork-sleuth", name: "태엽 거리 명탐정", faceId: "generated-faceset-missing-fantasy-people1-09" },
+  { stem: "fp-forest-herbalist-kid", name: "숲속 약초사 소년", faceId: "generated-faceset-missing-fantasy-people1-10" },
+];
+const fantasyPeoplePortraits = FANTASY_PEOPLE_PORTRAIT_SETS.flatMap((set) => {
+  const setId = `shared-${set.stem}-expressions`;
+  return SHARED_PORTRAIT_MODES.map((mode) => ({
+    id: sharedPortraitId(setId, mode, "base"),
+    name: `${set.name} · ${MODE_LABELS[mode]} ${SHARED_PORTRAIT_EXPRESSION_LABELS.base}`,
+    path: `assets/shared/portraits/${set.stem}/${mode}-base.png`,
+    setId,
+    mode,
+    expression: "base" as const,
+    rendering: "pixel" as const,
+  }));
+});
+export const SHARED_PORTRAIT_ASSETS: readonly SharedPortraitAsset[] = [
+  ...faceSetPortraits,
+  ...modernPortraits,
+  ...castPortraits,
+  ...fantasyPeoplePortraits,
+];
 
 const BY_ID = new Map(SHARED_PORTRAIT_ASSETS.map((asset) => [asset.id, asset]));
-const ORIGINAL_FACE_SETS = new Map(expressionSources.map(source => [
-  `easyrpg-faceset-${source.baseSheet.toLowerCase()}-${String(source.baseCell).padStart(2, "0")}`,
-  `shared-${source.stem}`,
-]));
+const ORIGINAL_FACE_SETS = new Map<string, string>([
+  ...expressionSources.map((source): [string, string] => [
+    `easyrpg-faceset-${source.baseSheet.toLowerCase()}-${String(source.baseCell).padStart(2, "0")}`,
+    `shared-${source.stem}`,
+  ]),
+  ...FANTASY_PEOPLE_PORTRAIT_SETS.map((set): [string, string] => [
+    set.faceId,
+    `shared-${set.stem}-expressions`,
+  ]),
+]);
 
 const VARIANT_NOTES: Readonly<Record<string, string>> = {
   "shared-green-scholar-expressions": "원본 얼굴의 안경은 파생 초상에 없다.",

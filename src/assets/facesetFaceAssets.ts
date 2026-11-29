@@ -105,6 +105,7 @@ export const LEGACY_FACESET_SHEET_IDS: readonly string[] = [
   "generated-faceset-missing-party-monster1",
   "generated-faceset-missing-party-monster2",
   "generated-faceset-missing-party-vehicles",
+  "generated-faceset-missing-fantasy-people1",
 ];
 
 export const FACESET_FACE_ASSETS: readonly FacesetFaceAsset[] = [
@@ -1516,6 +1517,22 @@ export const FACESET_FACE_ASSETS: readonly FacesetFaceAsset[] = [
   { id: "generated-faceset-missing-party-vehicles-13", name: "빈 칸 · 생성", path: "assets/generated/faceset/missing-party-vehicles/13.png", sheetResourceId: "generated-faceset-missing-party-vehicles", sheetIndex: 13 },
   { id: "generated-faceset-missing-party-vehicles-14", name: "빈 칸 · 생성", path: "assets/generated/faceset/missing-party-vehicles/14.png", sheetResourceId: "generated-faceset-missing-party-vehicles", sheetIndex: 14 },
   { id: "generated-faceset-missing-party-vehicles-15", name: "빈 칸 · 생성", path: "assets/generated/faceset/missing-party-vehicles/15.png", sheetResourceId: "generated-faceset-missing-party-vehicles", sheetIndex: 15 },
+  { id: "generated-faceset-missing-fantasy-people1-00", name: "마을 대장장이 장인 · 생성", path: "assets/generated/faceset/missing-fantasy-people1/00.png", sheetResourceId: "generated-faceset-missing-fantasy-people1", sheetIndex: 0 },
+  { id: "generated-faceset-missing-fantasy-people1-01", name: "마법학회 우등생 · 생성", path: "assets/generated/faceset/missing-fantasy-people1/01.png", sheetResourceId: "generated-faceset-missing-fantasy-people1", sheetIndex: 1 },
+  { id: "generated-faceset-missing-fantasy-people1-02", name: "숲 엘프 궁수 · 생성", path: "assets/generated/faceset/missing-fantasy-people1/02.png", sheetResourceId: "generated-faceset-missing-fantasy-people1", sheetIndex: 2 },
+  { id: "generated-faceset-missing-fantasy-people1-03", name: "진홍 베레모 음유시인 · 생성", path: "assets/generated/faceset/missing-fantasy-people1/03.png", sheetResourceId: "generated-faceset-missing-fantasy-people1", sheetIndex: 3 },
+  { id: "generated-faceset-missing-fantasy-people1-04", name: "태양성전 여기사 · 생성", path: "assets/generated/faceset/missing-fantasy-people1/04.png", sheetResourceId: "generated-faceset-missing-fantasy-people1", sheetIndex: 4 },
+  { id: "generated-faceset-missing-fantasy-people1-05", name: "철권 무도가 사부 · 생성", path: "assets/generated/faceset/missing-fantasy-people1/05.png", sheetResourceId: "generated-faceset-missing-fantasy-people1", sheetIndex: 5 },
+  { id: "generated-faceset-missing-fantasy-people1-06", name: "별빛 연금술사 소녀 · 생성", path: "assets/generated/faceset/missing-fantasy-people1/06.png", sheetResourceId: "generated-faceset-missing-fantasy-people1", sheetIndex: 6 },
+  { id: "generated-faceset-missing-fantasy-people1-07", name: "화염수염 룬 전사 · 생성", path: "assets/generated/faceset/missing-fantasy-people1/07.png", sheetResourceId: "generated-faceset-missing-fantasy-people1", sheetIndex: 7 },
+  { id: "generated-faceset-missing-fantasy-people1-08", name: "달빛 신사 무녀 · 생성", path: "assets/generated/faceset/missing-fantasy-people1/08.png", sheetResourceId: "generated-faceset-missing-fantasy-people1", sheetIndex: 8 },
+  { id: "generated-faceset-missing-fantasy-people1-09", name: "태엽 거리 명탐정 · 생성", path: "assets/generated/faceset/missing-fantasy-people1/09.png", sheetResourceId: "generated-faceset-missing-fantasy-people1", sheetIndex: 9 },
+  { id: "generated-faceset-missing-fantasy-people1-10", name: "숲속 약초사 소년 · 생성", path: "assets/generated/faceset/missing-fantasy-people1/10.png", sheetResourceId: "generated-faceset-missing-fantasy-people1", sheetIndex: 10 },
+  { id: "generated-faceset-missing-fantasy-people1-11", name: "빈 칸 · 생성", path: "assets/generated/faceset/missing-fantasy-people1/11.png", sheetResourceId: "generated-faceset-missing-fantasy-people1", sheetIndex: 11 },
+  { id: "generated-faceset-missing-fantasy-people1-12", name: "빈 칸 · 생성", path: "assets/generated/faceset/missing-fantasy-people1/12.png", sheetResourceId: "generated-faceset-missing-fantasy-people1", sheetIndex: 12 },
+  { id: "generated-faceset-missing-fantasy-people1-13", name: "빈 칸 · 생성", path: "assets/generated/faceset/missing-fantasy-people1/13.png", sheetResourceId: "generated-faceset-missing-fantasy-people1", sheetIndex: 13 },
+  { id: "generated-faceset-missing-fantasy-people1-14", name: "빈 칸 · 생성", path: "assets/generated/faceset/missing-fantasy-people1/14.png", sheetResourceId: "generated-faceset-missing-fantasy-people1", sheetIndex: 14 },
+  { id: "generated-faceset-missing-fantasy-people1-15", name: "빈 칸 · 생성", path: "assets/generated/faceset/missing-fantasy-people1/15.png", sheetResourceId: "generated-faceset-missing-fantasy-people1", sheetIndex: 15 },
 ];
 
 /** 생성 시리즈(hero-XX-face) 낱장 얼굴 id. 저장본 해석·검증을 위해 FACESET_FACE_ASSETS 등록은
@@ -1561,6 +1578,11 @@ export const GENERATED_FACESET_FACE_IDS: ReadonlySet<string> = new Set([
   "generated-faceset-missing-party-vehicles-13",
   "generated-faceset-missing-party-vehicles-14",
   "generated-faceset-missing-party-vehicles-15",
+  "generated-faceset-missing-fantasy-people1-11",
+  "generated-faceset-missing-fantasy-people1-12",
+  "generated-faceset-missing-fantasy-people1-13",
+  "generated-faceset-missing-fantasy-people1-14",
+  "generated-faceset-missing-fantasy-people1-15",
 ]);
 
 /** 저작 목록에 보이는 낱장 얼굴 — 생성 시리즈를 뺀 목록이다. */
