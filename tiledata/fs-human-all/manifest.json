@@ -118,5 +118,19 @@
    "wolfLevel": 4,
    "pass": true
   }
+ },
+ "cult-fanatic": {
+  "resourceId": "generated-enemy-cult-fanatic",
+  "name": "교단 광신도",
+  "cell": 96,
+  "try": 1,
+  "gifSha": "be583c945e82c59c4a327681d1fc0e5d1da393830017fa4a9646a5c13dafedb2",
+  "sheetSha": "81b64cec2a9eec8f7e4545740fb458f9f576bac6e7537ae5f29af643ac15b832",
+  "metrics": {
+   "colors": 15,
+   "magentaPx": 0,
+   "alphaBinary": true,
+   "idleWh": [49, 55]
+  }
  }
 }

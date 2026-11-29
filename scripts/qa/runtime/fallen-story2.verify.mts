@@ -27,7 +27,7 @@ const checks: Record<string, boolean> = {
   valenF6: text.includes("삼십 년 전에도 그랬다"),
   smokeExit: text.includes("easyrpg-sound-fog1") && text.includes("연기가 걷혔을 때"),
   fanaticTroops: ["troop_fs_fanatics", "troop_fs_fanatic_sermon", "troop_fs_fanatic_cell"].every((t) => p.database.troops.some((x) => x.id === t) && text.includes(`"${t}"`)),
-  fanaticEnemies: p.database.enemies.some((e) => e.id === "enemy_fs_fanatic" && e.monsterResourceId === "generated-enemy-bandit-mask"),
+  fanaticEnemies: p.database.enemies.some((e) => e.id === "enemy_fs_fanatic" && e.monsterResourceId === "generated-enemy-cult-fanatic"),
   scoldHanel: text.includes("그 서랍은 열지 마라"),
   scoldRino: text.includes("\"물러서라!\""),
   scoldInquisition: text.includes("그건 심문관님 압수품이다"),
