@@ -6,6 +6,18 @@
 
 <!-- releases -->
 
+## 0.446.1 — 2026-11-29
+
+### 주요 변경
+
+- **ai** — AI 조수 NPC 얼굴·캐릭터칩 불일치 차단 및 공방 걷기 칩 실패·대조·UI 동기화 보강 (#5451) (`c5b4f1d`)
+- **editor** — release the assistant composer when a turn does not settle (#5456) (`c7119e4`)
+
+### 수정
+
+- **ai** — AI 조수 NPC 얼굴·캐릭터칩 불일치 차단 및 공방 걷기 칩 실패·대조·UI 동기화 보강 (#5451) (`c5b4f1d`)
+- **editor** — release the assistant composer when a turn does not settle (#5456) (`c7119e4`)
+
 ## 0.446.0 — 2026-11-29
 
 ### 주요 변경
