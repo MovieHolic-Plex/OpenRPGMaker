@@ -66,4 +66,114 @@ describe("wizarding_world v2 outdoor composer & multi-room interiors", () => {
     expect((project.maps[outA]!.events ?? []).some((e) => e.id.startsWith(`ev_wz_in_${inMapId}`))).toBe(false);
     expect((project.maps[outB]!.events ?? []).some((e) => e.id.startsWith(`ev_wz_in_${inMapId}`))).toBe(true);
   });
+
+  it("preserves shared-prefix sibling interiors on replace and skips interior entry cells with playerTouch transfers", () => {
+    const project = createBlankProject();
+    const createMap = getTool("create_map")!;
+
+    const cmOut = createMap.run(project, { name: "호그스미드 거리", width: 56, height: 42, tilesetId: "wizarding_world" });
+    const outId = (cmOut.data as { mapId: string }).mapId;
+    const outRes = COMPOSE_WIZARDING_WORLD_MAP_TOOL.run(project, { mapId: outId, style: "hogsmeade_village", seed: 3 });
+    const buildings = (outRes.data as { buildings: { kit: string; doors: { x: number; y: number }[] }[] }).buildings;
+    const door1 = buildings[0]!.doors[0]!;
+    const door2 = buildings[1]!.doors[0]!;
+    const door3 = buildings[2]!.doors[0]!;
+
+    const r1 = BUILD_HAND_INTERIOR_ROOM_TOOL.run(project, {
+      tileset: "wizarding_world",
+      name: "본관 홀",
+      layout: { program: "wz-great-hall", seed: 1 },
+    });
+    const baseRawId = (r1.data as { mapId: string }).mapId;
+    const hallId = "map_hall";
+    project.maps[hallId] = { ...project.maps[baseRawId]!, id: hallId };
+    delete project.maps[baseRawId];
+
+    const r2 = BUILD_HAND_INTERIOR_ROOM_TOOL.run(project, {
+      tileset: "wizarding_world",
+      name: "별관 홀",
+      layout: { program: "wz-honeydukes", seed: 1 },
+    });
+    const annexRawId = (r2.data as { mapId: string }).mapId;
+    const annexId = "map_hall_annex";
+    project.maps[annexId] = { ...project.maps[annexRawId]!, id: annexId };
+    delete project.maps[annexRawId];
+
+    const firstHallLink = LINK_WIZARDING_WORLD_INTERIOR_TOOL.run(project, {
+      mapId: outId,
+      door: door1,
+      interiorMapId: hallId,
+    });
+    const firstEnterTo = (firstHallLink.data as { enterTo: { x: number; y: number }; exitCells: { x: number; y: number }[] });
+
+    LINK_WIZARDING_WORLD_INTERIOR_TOOL.run(project, {
+      mapId: outId,
+      door: door2,
+      interiorMapId: annexId,
+    });
+
+    // Place a playerTouch transfer on the first enterTo cell of map_hall so relink must pick the next exit lane or fail cleanly
+    if (firstEnterTo.exitCells.length >= 2) {
+      project.maps[hallId]!.events.push({
+        id: "ev_custom_stair",
+        name: "계단 이동",
+        x: firstEnterTo.enterTo.x,
+        y: firstEnterTo.enterTo.y,
+        pages: [{
+          id: "p1",
+          conditions: {},
+          graphic: { kind: "none" },
+          moveType: "fixed",
+          moveSpeed: 3,
+          moveFrequency: 3,
+          options: { walkAnime: false, stepAnime: false, directionFix: true, through: false },
+          priority: "belowCharacters",
+          trigger: { kind: "playerTouch" },
+          commands: [{ id: "c1", kind: "transfer", mode: "direct", mapId: annexId, x: 2, y: 2, direction: "retain", fade: "black" }],
+        }],
+      } as never);
+    }
+
+    const relinkHall = LINK_WIZARDING_WORLD_INTERIOR_TOOL.run(project, {
+      mapId: outId,
+      door: door3,
+      interiorMapId: hallId,
+      replace: true,
+    });
+    const relinkData = relinkHall.data as { enterTo: { x: number; y: number } };
+    if (firstEnterTo.exitCells.length >= 2) {
+      expect(relinkData.enterTo).not.toEqual(firstEnterTo.enterTo);
+    }
+    // Annex entrance on outdoor map must still exist!
+    expect((project.maps[outId]!.events ?? []).some((e) => e.id === `ev_wz_in_${annexId}`)).toBe(true);
+
+    // Blocking every candidate enterTo cell with a playerTouch transfer rejects with interior-entry-blocked
+    for (const ec of firstEnterTo.exitCells) {
+      project.maps[hallId]!.events.push({
+        id: `ev_touch_block_${ec.x}`,
+        name: "이동 발판",
+        x: ec.x,
+        y: ec.y - 1,
+        pages: [{
+          id: "p1",
+          conditions: {},
+          graphic: { kind: "none" },
+          moveType: "fixed",
+          moveSpeed: 3,
+          moveFrequency: 3,
+          options: { walkAnime: false, stepAnime: false, directionFix: true, through: false },
+          priority: "belowCharacters",
+          trigger: { kind: "playerTouch" },
+          commands: [{ id: "c1", kind: "transfer", mode: "direct", mapId: annexId, x: 2, y: 2, direction: "retain", fade: "black" }],
+        }],
+      } as never);
+    }
+    expect(() =>
+      LINK_WIZARDING_WORLD_INTERIOR_TOOL.run(project, {
+        mapId: outId,
+        door: door1,
+        interiorMapId: hallId,
+        replace: true,
+      })).toThrow(/실내 출입구 바로 위 칸이 막혀 있다/);
+  });
 });

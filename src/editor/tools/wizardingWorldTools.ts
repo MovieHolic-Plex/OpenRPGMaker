@@ -227,19 +227,32 @@ export const LINK_WIZARDING_WORLD_INTERIOR_TOOL: ToolDefinition = {
     }
     const ex = interiorExit(draft, inner);
     if (ex.runs !== 1 || ex.cells.length < 1 || ex.cells.length > 4) throw new ToolError(`실내 맵 '${inner.name}' 맨 아래 줄 출입구 틈이 한 군데(1~4칸)가 아니다`, { code: "bad-interior-exit", mapId: inner.id });
-    const enterTo = ex.cells.map((c) => ({ x: c.x, y: c.y - 1 })).find((c, i) => walkable(draft, inner, c.x, c.y) && canMove(draft, inner, c.x, c.y, ex.cells[i]!.x, ex.cells[i]!.y));
-    if (!enterTo) throw new ToolError(`실내 출입구 바로 위 칸이 막혀 있다`, { code: "interior-entry-blocked", mapId: inner.id });
 
-    const inPrefix = `ev_wz_in_${inner.id}`;
-    const accessKeys = new Set(access.map((c) => `${c.x},${c.y}`));
+    const inBase = `ev_wz_in_${inner.id}`;
+    const isGeneratedEntranceFor = (e: GameEvent, targetInteriorId: string): boolean => {
+      const base = `ev_wz_in_${targetInteriorId}`;
+      const idMatch = e.id === base || /^_\d+$/u.test(e.id.slice(base.length));
+      if (!idMatch) return false;
+      return (e.pages ?? []).some((pg) => (pg.commands ?? []).some((cmd) => cmd.kind === "transfer" && cmd.mapId === targetInteriorId));
+    };
+    const isGeneratedExitOnInner = (e: GameEvent): boolean =>
+      e.id.startsWith("ev_wz_out_") && (e.pages ?? []).some((pg) => (pg.commands ?? []).some((cmd) => cmd.kind === "transfer"));
+
     const hasActiveTouchTransfer = (map: GameMap, c: Cell): boolean =>
       (map.events ?? []).some((e) => {
         if (e.x !== c.x || e.y !== c.y) return false;
-        if (args.replace === true && e.id.startsWith(inPrefix)) return false;
+        if (args.replace === true && (isGeneratedEntranceFor(e, inner.id) || (map.id === inner.id && isGeneratedExitOnInner(e)))) return false;
         if (e.trigger?.kind === "playerTouch" && (e.commands ?? []).some((cmd) => cmd.kind === "transfer")) return true;
         return (e.pages ?? []).some((pg) => pg.trigger?.kind === "playerTouch" && (pg.commands ?? []).some((cmd) => cmd.kind === "transfer"));
       });
 
+    const enterTo = ex.cells.map((c) => ({ x: c.x, y: c.y - 1 })).find((c, i) =>
+      walkable(draft, inner, c.x, c.y)
+      && canMove(draft, inner, c.x, c.y, ex.cells[i]!.x, ex.cells[i]!.y)
+      && !hasActiveTouchTransfer(inner, c));
+    if (!enterTo) throw new ToolError(`실내 출입구 바로 위 칸이 막혀 있다`, { code: "interior-entry-blocked", mapId: inner.id });
+
+    const accessKeys = new Set(access.map((c) => `${c.x},${c.y}`));
     let safeLeave: Cell | undefined;
     for (const a of access) {
       for (const cand of [{ x: a.x, y: a.y + 1 }, { x: a.x - 1, y: a.y }, { x: a.x + 1, y: a.y }]) {
@@ -257,7 +270,7 @@ export const LINK_WIZARDING_WORLD_INTERIOR_TOOL: ToolDefinition = {
 
     if (args.replace !== true) {
       for (const m of Object.values(draft.maps)) {
-        if (m.id !== outer.id && (m.events ?? []).some((e) => e.id.startsWith(inPrefix))) {
+        if (m.id !== outer.id && (m.events ?? []).some((e) => isGeneratedEntranceFor(e, inner.id))) {
           throw new ToolError(`실내 '${inner.name}' 이 이미 다른 야외 맵 '${m.name}' 에 연결되어 있다 (replace:true 로 교체)`, { code: "already-linked", mapId: m.id });
         }
       }
@@ -265,15 +278,15 @@ export const LINK_WIZARDING_WORLD_INTERIOR_TOOL: ToolDefinition = {
       for (const c of ex.cells) if (eventAt(inner, c)) throw new ToolError(`실내 출구 (${c.x},${c.y}) 에 이미 이벤트가 있다`, { code: "event-collision", mapId: inner.id });
     } else {
       for (const m of Object.values(draft.maps)) {
-        if (m.events?.some((e) => e.id.startsWith(inPrefix))) {
-          m.events = m.events.filter((e) => !e.id.startsWith(inPrefix));
+        if (m.events?.some((e) => isGeneratedEntranceFor(e, inner.id))) {
+          m.events = m.events.filter((e) => !isGeneratedEntranceFor(e, inner.id));
         }
       }
-      inner.events = (inner.events ?? []).filter((e) => !e.id.startsWith("ev_wz_out_"));
+      inner.events = (inner.events ?? []).filter((e) => !isGeneratedExitOnInner(e));
     }
     outer.events = (outer.events ?? []).filter((e) => !access.some((c) => c.x === e.x && c.y === e.y));
     inner.events = (inner.events ?? []).filter((e) => !ex.cells.some((c) => c.x === e.x && c.y === e.y));
-    for (const c of access) outer.events.push(gateEvent(uniqueEventId(draft, `ev_wz_in_${inner.id}`), `${inner.name} 입구`, c, { mapId: inner.id, x: enterTo.x, y: enterTo.y }));
+    for (const c of access) outer.events.push(gateEvent(uniqueEventId(draft, inBase), `${inner.name} 입구`, c, { mapId: inner.id, x: enterTo.x, y: enterTo.y }));
     for (const c of ex.cells) inner.events.push(gateEvent(uniqueEventId(draft, `ev_wz_out_${outer.id}`), `${outer.name} 출구`, c, { mapId: outer.id, x: safeLeave.x, y: safeLeave.y }));
     inner.climate = { mode: "indoor" };
     const node = extractTreeNode(draft.mapTree, inner.id as MapId);

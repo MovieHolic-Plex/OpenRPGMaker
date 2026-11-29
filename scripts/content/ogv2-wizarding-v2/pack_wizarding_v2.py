@@ -8,11 +8,15 @@ from __future__ import annotations
 import json
 import shutil
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "src" / "harnesses" / "_core"))
+import object_gate as OG  # noqa: E402
+
 BUNDLE_DIR = ROOT / "tiledata" / "wizarding-ogv2-v2"
 PIECES_DIR = BUNDLE_DIR / "pieces"
 SPEC_PATH = BUNDLE_DIR / "spec.json"
@@ -132,12 +136,26 @@ def compute_placement(pid: str, kind: str, w: int, h: int) -> tuple[str | None, 
     return None, [[x, y] for y in range(1 if h > 1 else 0, h) for x in range(w)]
 
 
+GATE_KIND_MAP = {
+    "building": "structure",
+    "structure": "structure",
+    "terrain": "terrain",
+    "organic": "organic",
+    "prop": "front_prop",
+    "low_furniture": "low_furniture",
+    "tall_furniture": "tall_furniture",
+}
+
+
 def main() -> None:
-    assert len(ITEMS_META) == 64, len(ITEMS_META)
+    if len(ITEMS_META) != 64:
+        raise RuntimeError(f"Expected 64 items, got {len(ITEMS_META)}")
     items = []
     for pid, ko_name, kind, tags, desc in ITEMS_META:
         png = PIECES_DIR / f"{pid}.png"
-        assert png.is_file(), f"Missing {png}"
+        if not png.is_file():
+            raise RuntimeError(f"Missing {png}")
+        OG.require_pass(str(png), kind=GATE_KIND_MAP[kind], context="bundle", label=f"wizarding_world/v2/{pid}")
         im = Image.open(png).convert("RGBA")
         w, h = im.width // 16, im.height // 16
         place, block = compute_placement(pid, kind, w, h)

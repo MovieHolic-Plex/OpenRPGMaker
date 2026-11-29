@@ -645,10 +645,10 @@ def bake_v2(dry: bool = False) -> dict:
     base_count = ts["count"]
     if v2_pinned_tids:
         min_v2 = min(v2_pinned_tids)
-        # Keep non-v2 prefix count cleanly
+        # Keep non-v2 prefix count for reporting only
         base_count = min(base_count, min_v2)
 
-    count = max([base_count] + [v + 1 for v in own["cells"].values()])
+    count = max([ts["count"]] + [v + 1 for v in own["cells"].values()])
 
     PASS = {"up": True, "down": True, "left": True, "right": True}
     SOLID = {"up": False, "down": False, "left": False, "right": False}
@@ -1155,11 +1155,6 @@ def bake_v2(dry: bool = False) -> dict:
     prev_h = min(sheet0.height, total_rows * T)
     out_sheet.paste(sheet0.crop((0, 0, TPR * T, prev_h)), (0, 0))
 
-    if len(ts["passability"]) > count:
-        ts["passability"] = ts["passability"][:count]
-        ts["priority"] = ts["priority"][:count]
-        ts["terrain"] = ts["terrain"][:count]
-        ts["tileMeta"] = ts["tileMeta"][:count]
     while len(ts["passability"]) < count:
         ts["passability"].append(dict(SOLID))
         ts["priority"].append("lower")
