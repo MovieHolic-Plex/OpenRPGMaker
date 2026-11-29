@@ -190,10 +190,13 @@ function applyChanceTable(current: ChanceCommand, table: string): ChanceCommand 
   return { ...current, branches };
 }
 
-function chanceValidationFields(command: ChanceCommand): M2CommandFields {
+function chanceValidationFields(command: ChanceCommand, args: Record<string, unknown> = {}): M2CommandFields {
+  const resultVariableId = Object.hasOwn(args, "resultVariableId")
+    ? String(args.resultVariableId ?? "").trim()
+    : command.resultVariableId ?? "";
   return {
-    table: tableFromChance(command),
-    ...(command.resultVariableId ? { resultVariableId: command.resultVariableId } : {}),
+    table: Object.hasOwn(args, "table") ? String(args.table ?? "") : tableFromChance(command),
+    ...(resultVariableId ? { resultVariableId } : {}),
   };
 }
 
@@ -282,7 +285,7 @@ function prepareChance(ctx: PrimitiveContext, args: Record<string, unknown>, upd
   const path = [...branchPath, index];
   if (!update) {
     const command = resolveChanceCommand(args);
-    return { path, command, validationFields: chanceValidationFields(command), hash: undefined as string | undefined };
+    return { path, command, validationFields: chanceValidationFields(command, args), hash: undefined as string | undefined };
   }
   const current = list[index]!;
   const asChance = asChanceCommand(current);
@@ -293,7 +296,7 @@ function prepareChance(ctx: PrimitiveContext, args: Record<string, unknown>, upd
     throw new PrimitiveError("바꿀 명령 항목을 한 가지 이상 입력해 주세요.");
   }
   const command = resolveChanceCommand(args, asChance);
-  return { path, command, validationFields: chanceValidationFields(command), hash };
+  return { path, command, validationFields: chanceValidationFields(command, args), hash };
 }
 
 export const PRIMITIVES: readonly SmallTaskPrimitive[] = M2_COMMAND_CATALOG.flatMap(entry => {
