@@ -41,10 +41,12 @@ export function chanceBody(context: CommandEditContext, cmd: ChanceCommand): HTM
       then: row.then,
     }));
     const trimmed = resultVariableId.trim();
+    const resultIndexBase = latest().resultIndexBase;
     context.actions.replaceCommand(context.path, {
       kind: "chance",
       branches,
       ...(trimmed ? { resultVariableId: trimmed } : {}),
+      ...(resultIndexBase === 0 ? { resultIndexBase: 0 } : {}),
     });
   };
 
@@ -73,17 +75,13 @@ export function chanceBody(context: CommandEditContext, cmd: ChanceCommand): HTM
       const control = controls[index];
       if (!control) continue;
       const active = row.weight > 0;
-      const percent = active ? percentages[positiveIndex] ?? 0 : 0;
-      const value = active ? String(positiveIndex++) : "";
+      const percent = active ? percentages[positiveIndex++] ?? 0 : 0;
       if (control.chance !== editing && control.chance.getAttribute("aria-invalid") !== "true") {
         control.chance.value = formatWeightedBranchPercent(percent);
       }
       control.chance.disabled = rows.length === 1 && active;
       control.remove.disabled = rows.length === 1 || (active && positiveCount === 1);
       control.remove.title = control.remove.disabled ? "뽑을 결과가 하나 이상 필요합니다" : "결과 삭제";
-      control.badge.textContent = active ? value : "뽑지 않음";
-      control.badge.dataset.resultValue = value;
-      control.badge.setAttribute("aria-label", active ? `결과 번호 ${value}` : "뽑지 않음");
       control.meter.setAttribute("aria-valuenow", String(percent));
       control.meter.setAttribute("aria-label", `${row.label || `결과 ${index + 1}`} 확률`);
       control.fill.style.width = `${percent}%`;
@@ -111,7 +109,6 @@ export function chanceBody(context: CommandEditContext, cmd: ChanceCommand): HTM
     });
     const error = el("span", { class: "weighted-branch-error", text: "0–100% 입력", attrs: { role: "status" } });
     error.hidden = true;
-    const badge = el("output", { class: "weighted-branch-index", dataset: { testid: `chance-index-${index}` } });
     const fill = el("span", { class: "weighted-branch-meter-fill" });
     const meter = el("div", {
       class: "weighted-branch-meter",
@@ -188,11 +185,10 @@ export function chanceBody(context: CommandEditContext, cmd: ChanceCommand): HTM
           el("span", { class: "weighted-branch-percent-control", children: [chance, el("span", { text: "%", attrs: { "aria-hidden": "true" } })] }),
         ] }),
         remove, meter,
-        el("div", { class: "weighted-branch-mapping", children: [el("span", { text: "결과 번호" }), badge] }),
         error,
       ],
     });
-    return { root, name, chance, badge, meter, fill, remove };
+    return { root, name, chance, meter, fill, remove };
   }
 
   const add = el("button", {
@@ -211,13 +207,18 @@ export function chanceBody(context: CommandEditContext, cmd: ChanceCommand): HTM
       },
     },
   });
+  const resultIndexBase = latest().resultIndexBase === 0 ? 0 : 1;
   destination.append(
-    renderEditorIcon("arrowDown"),
-    el("span", { class: "weighted-branch-label", text: "결과 번호를 변수에 저장(선택)" }),
+    el("span", {
+      class: "weighted-branch-label",
+      text: resultIndexBase === 0
+        ? "뽑힌 결과 번호(0, 1, …)를 변수에 저장(선택)"
+        : "뽑힌 결과 번호(1, 2, …)를 변수에 저장(선택)",
+    }),
     picker,
   );
   wrap.append(
-    el("div", { class: "weighted-branch-toolbar", children: [el("span", { class: "weighted-branch-label", text: "하나 뽑기 · 나머지 확률 자동 조정 · 각 결과의 명령은 목록에서 편집" }), add] }),
+    el("div", { class: "weighted-branch-toolbar", children: [add] }),
     rowsHost,
     allZeroError,
     destination,

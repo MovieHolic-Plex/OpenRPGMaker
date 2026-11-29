@@ -493,6 +493,25 @@
   min-width: 0;
 }
 
+.event-command-chance-form .weighted-branch-toolbar {
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+}
+
+.event-command-chance-form .weighted-branch-destination {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+}
+
+.event-command-chance-form .weighted-branch-destination .event-record-picker-trigger {
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  overflow-wrap: normal;
+}
+
 .m2-command-intent-card {
   background: color-mix(in srgb, var(--bg-raised) 88%, var(--accent) 12%);
   border: 1px solid color-mix(in srgb, var(--border-subtle, color-mix(in srgb, var(--text-1) 12%, transparent)) 70%, var(--accent) 30%);
