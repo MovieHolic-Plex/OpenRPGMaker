@@ -208,21 +208,52 @@
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-card { padding: 2px; }
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-card-window,
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-card-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-card-spacer {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-card-window.is-brush,
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-card-grid.is-brush {
-  grid-template-columns: repeat(3, minmax(0, 1fr)); justify-content: stretch; gap: 6px;
+  /* 96px 는 스크롤 여백·열 안쪽 여백을 뺀 뒤에도 260px 열에서 두 칸, 400px 에서 세 칸이다.
+     min(100%, …) 는 그보다 좁을 때 칸이 열 밖으로 나가지 않게 한다. */
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 96px), 1fr));
+  justify-content: stretch;
+  gap: 6px;
 }
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-brush-card {
   flex-direction: column;
   align-items: stretch;
   box-sizing: border-box;
-  width: auto;
+  width: 100%;
+  max-width: 100%;
   min-width: 0;
   padding: 4px 4px 5px;
   border-radius: 8px;
   background: var(--bg-raised);
   box-shadow: none;
   overflow: hidden;
+}
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-brush-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  margin-inline: auto;
+  overflow: hidden;
+}
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-brush-scene {
+  flex: none;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
 }
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-brush-card .palette-card-name {
   padding: 2px 0 0;

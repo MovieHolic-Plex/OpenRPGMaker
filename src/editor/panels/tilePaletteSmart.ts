@@ -891,6 +891,19 @@ function tilesetBitmap(url: string): HTMLImageElement {
   return image;
 }
 
+/**
+ * 미리보기 칸을 정수 배로 가득 채운다. 넘친 자리는 칸이 잘라 가운데를 보여 준다.
+ * 비트맵 크기는 그대로라 픽셀이 갈라지지 않는다.
+ */
+function fitBrushCanvas(frame: HTMLElement, canvas: HTMLCanvasElement): void {
+  const box = Math.floor(Math.min(frame.clientWidth, frame.clientHeight) || frame.clientWidth);
+  const longSide = Math.max(canvas.width, canvas.height);
+  if (box <= 0 || longSide <= 0) return;
+  const scale = Math.max(1, Math.ceil(box / longSide));
+  canvas.style.width = `${canvas.width * scale}px`;
+  canvas.style.height = `${canvas.height * scale}px`;
+}
+
 /** 브러시 미리보기는 칸을 CSS 격자로 늘리지 않는다. 정수 화소로 한 장에 그린 뒤 픽셀 배율로 키운다. */
 function brushScene(tileset: TilesetDef, mosaic: { readonly columns: number; readonly tiles: readonly number[]; readonly overlays?: readonly number[]; readonly stacks?: readonly (readonly number[])[] }): HTMLElement {
   const columns = Math.max(1, mosaic.columns);
@@ -905,8 +918,14 @@ function brushScene(tileset: TilesetDef, mosaic: { readonly columns: number; rea
   canvas.setAttribute("aria-hidden", "true");
   const frame = el("span", { class: "palette-brush-preview", attrs: { "aria-hidden": "true" } });
   frame.append(canvas);
-  canvas.style.width = `${canvas.width}px`;
-  canvas.style.height = `${canvas.height}px`;
+  fitBrushCanvas(frame, canvas);
+  if (typeof ResizeObserver === "function") {
+    const observer = new ResizeObserver(() => {
+      if (!frame.isConnected) { observer.disconnect(); return; }
+      fitBrushCanvas(frame, canvas);
+    });
+    observer.observe(frame);
+  }
   const paint = (image: CanvasImageSource): void => {
     const context = canvas.getContext("2d");
     if (!context) return;
@@ -975,22 +994,29 @@ function mountCardWindow<T>(
   let stride = rowPx;
 
   const paint = (): void => {
+    const cols = usedColumnCount(windowEl, columns);
+    windowEl.dataset.columns = String(cols);
+    const rows = Math.ceil(items.length / cols);
     const card = windowEl.querySelector<HTMLElement>(".palette-card");
     const measured = card?.offsetHeight ?? 0;
     if (measured > 0) stride = measured + CARD_GAP_PX;
-    spacer.style.height = `${Math.max(stride - CARD_GAP_PX, rowCount * stride - CARD_GAP_PX)}px`;
+    spacer.style.height = `${Math.max(stride - CARD_GAP_PX, rows * stride - CARD_GAP_PX)}px`;
     const height = host.clientHeight;
     const startRow = height > 0 ? Math.max(0, Math.floor(host.scrollTop / stride) - 1) : 0;
-    const start = startRow * columns;
+    const start = startRow * cols;
     const visibleRows = height > 0
       ? Math.ceil(height / stride) + 3
-      : Math.ceil(PALETTE_CARD_WINDOW / columns);
-    const end = Math.min(items.length, start + visibleRows * columns);
+      : Math.ceil(PALETTE_CARD_WINDOW / cols);
+    const end = Math.min(items.length, start + visibleRows * cols);
     windowEl.style.top = `${startRow * stride}px`;
     windowEl.replaceChildren();
     for (let index = start; index < end; index += 1) {
       const item = items[index];
       if (item !== undefined) windowEl.append(renderItem(item));
+    }
+    for (const frame of windowEl.querySelectorAll<HTMLElement>(".palette-brush-preview")) {
+      const scene = frame.querySelector("canvas");
+      if (scene) fitBrushCanvas(frame, scene);
     }
     syncCardTabStop(windowEl);
   };
@@ -1055,16 +1081,26 @@ function syncCardTabStop(windowEl: HTMLElement): void {
   }
 }
 
+/** 배치된 칸 수. 너비가 0이면(헤드리스) 호출자가 넘긴 열 수를 쓴다. */
+function usedColumnCount(windowEl: HTMLElement, fallback: number): number {
+  if (windowEl.clientWidth <= 0 || typeof getComputedStyle !== "function") return fallback;
+  let template = "";
+  try { template = getComputedStyle(windowEl).gridTemplateColumns; } catch { return fallback; }
+  const tracks = template.split(/\s+/u).filter((part) => /^\d+(?:\.\d+)?px$/u.test(part) && Number.parseFloat(part) > 0);
+  return tracks.length > 0 ? tracks.length : fallback;
+}
+
 function installCardRoving(windowEl: HTMLElement, columns: number): void {
   windowEl.addEventListener("keydown", (event: KeyboardEvent) => {
     const cards = windowCards(windowEl);
     const current = cards.findIndex((card) => card === event.target);
     if (current < 0) return;
+    const cols = Number(windowEl.dataset.columns) || columns;
     const last = cards.length - 1;
     const next = event.key === "ArrowRight" ? current + 1
       : event.key === "ArrowLeft" ? current - 1
-      : event.key === "ArrowDown" ? current + columns
-      : event.key === "ArrowUp" ? current - columns
+      : event.key === "ArrowDown" ? current + cols
+      : event.key === "ArrowUp" ? current - cols
       : event.key === "Home" ? 0
       : event.key === "End" ? last
       : null;
