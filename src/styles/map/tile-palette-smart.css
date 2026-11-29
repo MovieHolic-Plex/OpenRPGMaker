@@ -672,11 +672,14 @@
   display: none;
 }
 
-.palette-context-chrome { display: flex; flex-direction: column; gap: 8px; padding: 2px 6px 0; }
-.palette-context-head { position: relative; display: flex; align-items: center; gap: 8px; min-height: 36px; }
-.palette-context-name {
-  flex: 1; min-width: 0; color: var(--text-1); font: 700 15px/1.25 var(--font-ui, sans-serif);
+.palette-context-chrome { display: flex; flex-direction: column; gap: 6px; padding: 0 6px; }
+.palette-context-chrome:has(.palette-smart-search[hidden]) { display: none; }
+.palette-context-head { position: relative; display: flex; align-items: center; gap: 4px; min-height: 0; }
+.palette-context-head.is-on-swatch { flex: none; margin-left: auto; }
+.palette-shortcut-row .palette-icon-button {
+  width: 22px; height: 22px; border-radius: 6px; box-shadow: none;
 }
+.palette-shortcut-row .palette-more-menu { top: calc(100% + 4px); }
 .palette-icon-button .palette-search-icon {
   position: static; top: auto; left: auto; transform: none; color: inherit;
 }

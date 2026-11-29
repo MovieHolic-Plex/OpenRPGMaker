@@ -729,7 +729,7 @@ function makePaletteSurface(input: {
     resetChipsetScroll = true;
     renderPalettePreservingViewport();
   };
-  if (smart) root.append(makePaletteContextChrome(tileset, rerenderPalette));
+  if (smart && smartView === "tiles") root.append(makePaletteContextChrome(tileset, rerenderPalette));
   if (smart && smartView !== "tiles") {
     const catalogBody = makePaletteSmartBody(tileset, renderPalettePreservingViewport, selectPaletteTile);
     root.append(catalogBody);

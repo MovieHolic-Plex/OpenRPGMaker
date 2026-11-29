@@ -157,11 +157,7 @@ export function setRawPaletteSheetOpen(next: boolean): void {
   rawSheetOpen = next;
 }
 
-function shortTilesetHeading(name: string): string {
-  return name.replace(/\s*\([^)]*\)\s*/gu, " ").replace(/\s*도시\s*$/u, "").replace(/\s+/g, " ").trim();
-}
-
-/** 맥락 공개형 머리. 기본은 타일셋 이름·검색·⋯ 뿐이고, 나머지 조절은 ⋯ 안에 둔다. */
+/** 맥락 공개형 조절. 검색·⋯ 만 두고, 브러시 화면에서는 자주 쓰는 칸 줄에 붙인다. */
 export function makePaletteContextChrome(tileset: TilesetDef, onRerender: () => void): HTMLElement {
   const view = currentPaletteView(tileset);
   const search = makeCatalogSearch(onRerender, view === "tiles" ? "라벨·태그 검색" : "브러시·타일 이름 검색");
@@ -248,19 +244,14 @@ export function makePaletteContextChrome(tileset: TilesetDef, onRerender: () => 
   const head = el("div", {
     class: "palette-context-head",
     dataset: { testid: "palette-context-head" },
-    children: [
-      el("span", { class: "palette-context-name", text: shortTilesetHeading(tileset.name), attrs: { translate: "no" }, dataset: { testid: "palette-context-name" } }),
-      searchButton,
-      more,
-      menu,
-    ],
+    children: [searchButton, more, menu],
   });
   const chrome = el("div", { class: "palette-context-chrome", dataset: { testid: "palette-context-chrome" }, children: [head, search] });
   clearMenuDismiss();
   if (menuOpen && typeof document !== "undefined") {
     dismissMenu = (event: Event): void => {
       const target = event.target;
-      if (target instanceof Node && chrome.contains(target)) return;
+        if (target instanceof Node && head.contains(target)) return;
       clearMenuDismiss();
       menuOpen = false;
       onRerender();
@@ -348,7 +339,14 @@ export function makePaletteSmartBody(
     class: "palette-smart",
     dataset: { testid: "palette-smart", paletteView: "brush" },
   });
-  shell.append(makeFrequentRow(tileset, onSelectTile, onRerender));
+  const row = makeFrequentRow(tileset, onSelectTile, onRerender);
+  const chrome = makePaletteContextChrome(tileset, onRerender);
+  const head = chrome.querySelector<HTMLElement>(".palette-context-head");
+  if (head) {
+    head.classList.add("is-on-swatch");
+    row.append(head);
+  }
+  shell.append(row, chrome);
   const chips = makeUseChips(tileset, "brush", onRerender);
   chips.hidden = !filterOpen;
   shell.append(chips);

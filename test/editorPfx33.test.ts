@@ -1741,7 +1741,9 @@ describe("editorPanelsSuite10", () => {
         expect(find("palette-tab-brush")?.getAttribute("aria-selected")).toBe("true");
         expect(find("palette-tab-brush")?.textContent).toBe("브러시");
         expect(find("palette-tab-tiles")?.textContent).toBe("낱장 타일 보기");
-        expect(find("palette-context-name")).not.toBeNull();
+        expect(find("palette-context-name")).toBeNull();
+        expect(find("palette-shortcut-row")?.querySelector("[data-testid='palette-more']")).not.toBeNull();
+        expect(find("palette-shortcut-row")?.querySelector("[data-testid='palette-search-toggle']")).not.toBeNull();
         expect(find("palette-use-chips")?.hidden).toBe(true);
         expect(find("tile-palette")).toBeNull();
         const card = find("palette-brush-auto:dirt-road");
