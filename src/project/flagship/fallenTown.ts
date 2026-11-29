@@ -213,8 +213,19 @@ export function reworkFallenTown(project: Project, hubId: string, ids: { observa
   copyKit(tower, towerX0, towerY0, { cols: [0, 7] });
   const observatoryDoor = { x: towerX0 + 3, y: doorY + 1 };
   oldObs.x = observatoryDoor.x; oldObs.y = observatoryDoor.y;
-  // 탑 곁(운하 쪽 둑) 삼각대 놋쇠 망원경.
-  stamp("bd-pick-headland-lighthouse-telescope", riverX + 4, doorY - 4);
+  // 탑 곁(운하 쪽 둑) 삼각대 놋쇠 망원경 — 탑 벽 타일(up)을 지우지 않도록 이미 위층이 있는 칸은 upperOverlayTiles(up2)에 얹는다.
+  {
+    const scope = kit("bd-pick-headland-lighthouse-telescope");
+    const sx0 = riverX + 4, sy0 = doorY - 4;
+    for (let ky = 0; ky < scope.height; ky += 1) for (let kx = 0; kx < scope.width; kx += 1) {
+      const u = scope.rows[ky]?.upperTiles?.[kx] ?? -1;
+      if (u < 0 || !inside(sx0 + kx, sy0 + ky)) continue;
+      const i = at(sx0 + kx, sy0 + ky);
+      if (up[i]! >= 0) up2[i] = u;
+      else up[i] = u;
+    }
+    shade("bd-pick-headland-lighthouse-telescope", sx0, sy0);
+  }
 
   // ── 4. 성벽 고리 — 마을 전체를 성벽이 두른다(오프닝: 성문루가 광장 북쪽을 막고 성벽이 마을을 감싼다).
   //    성벽 조각은 버들항 도시 성벽(pn.townwall 을 자른 칸 — tiledata/beodeul-city/map.json)을 그대로 쓴다:

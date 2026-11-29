@@ -89,6 +89,31 @@ describe("ESC 허브 메뉴", () => {
     expect(back?.dataset.fallback).toBeUndefined();
   });
 
+  it("허브 스킬 카드는 직업 습득 기술까지 세고, 장 라벨에 맵 이름이 이미 있으면 중복 출력하지 않는다", () => {
+    const project = combatProject();
+    const map = Object.values(project.maps)[0]!;
+    map.name = "왕도 아스텔";
+    project.system.chapter = { variableId: "var_test_chapter", labels: { "0": "제1막 · 왕도 아스텔" } };
+    const session = startSession(project, 1);
+    const leadId = session.partyActorIds[0]!;
+    const lead = project.database.actors.find((a) => a.id === leadId)!;
+    const cls = project.database.classes.find((c) => c.id === lead.classId);
+    const skillId = project.database.skills[0]?.id;
+    if (cls && skillId && !(cls.learnedSkills ?? []).some((l) => l.skillId === skillId)) {
+      cls.learnedSkills = [...(cls.learnedSkills ?? []), { level: 1, skillId }];
+    }
+    session.actorSkillIds = {};
+    const panel = renderHubMenu({
+      project, session, slots: [], mode: "main", selectedCommand: "items", actions: noop,
+      board: { w: 480, h: 270, zoom: 1, tall: false }, hubSel: 0, hubCand: -1,
+      hubActions: { focus: () => undefined, openPage: () => undefined, back: () => undefined },
+    });
+    const skillTile = panel.querySelector("[data-testid='hub-tile-skills']")?.textContent ?? "";
+    expect(skillTile).not.toContain("기술 0개");
+    const info = panel.querySelector(".hub-sys .info")?.textContent ?? "";
+    expect(info.split("왕도 아스텔").length - 1).toBe(1);
+  });
+
   it("hubBoardFor 가 adaptive 무대 크기를 읽고 극단 비율에서도 잘리지 않게 맞춘다", () => {
     const project = combatProject();
     project.system.playResolution = { width: 480, height: 270 };

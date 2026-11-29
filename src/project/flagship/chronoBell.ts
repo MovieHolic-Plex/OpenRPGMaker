@@ -1179,7 +1179,7 @@ function marchOffAfterProclamation(project: Project, hub: GameMap): void {
   {
     // 발렌 두 줄 아래가 화면 가운데 — 호위 두 줄이 화면 위 끝에 잘리지 않고, 가까운 백성 줄이 상자 위에 든다.
     // 오프닝이 맵으로 넘어가자마자 도는 첫 움직임이다 — 0.7초는 화면이 튀는 것처럼 보였다(2026-10-24 오프닝 녹화). 1.4초로 천천히 옮긴다.
-    const cy = valen.y + 2;
+    const cy = valen.y + 1;
     const cx = Math.round((startX + valen.x) / 2) + 1;
     const box = list.findIndex((c) => c.kind === "m2Command" && (c as { commandId?: string }).commandId === "m2-202-screen-effect");
     if (box >= 0) list.splice(box + 1, 0, camera({ mode: "panTo", target: "screen", x: String(cx), y: String(cy), durationMs: "1400", wait: "true" }));
@@ -2510,6 +2510,17 @@ function buildChronoBellFlagshipDemo(): FlagshipDemoBuildResult {
       for (const event of M(ids.observatory).events) for (const list of eventCommandLists(event)) for (const cmd of list) {
         const rec = cmd as unknown as Record<string, unknown>;
         if (rec.kind === "transfer" && rec.mapId === ids.hub) { rec.x = front.x; rec.y = front.y; rec.direction = "down"; }
+      }
+      // 둥근 돌계단 좌우 한 칸씩(y = door.y, 막힌 계단 칸)도 부딪혀 들어갈 수 있게 연다 — 정중앙 1칸만 열려 있으면 계단 옆에서 막혔다.
+      for (const dx of [-1, 1] as const) {
+        const x = door.x + dx, y = door.y;
+        if (x < 0 || x >= hub.width || hub.events.some((e) => e.x === x && e.y === y)) continue;
+        const wing = structuredClone(door);
+        wing.id = `${door.id}_step_${dx < 0 ? "l" : "r"}`;
+        wing.x = x;
+        wing.y = y;
+        for (const page of wing.pages ?? []) page.id = `${page.id}_step_${dx < 0 ? "l" : "r"}`;
+        hub.events.push(wing);
       }
     }
   }
