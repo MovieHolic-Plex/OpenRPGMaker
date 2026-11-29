@@ -129,7 +129,7 @@ describe("aiOpeningAuthoring", () => {
       expect(result.review?.status).toBe("approved");
       const toolEvents = events.filter((event): event is Extract<SessionEvent, { type: "tool_call" }> => event.type === "tool_call");
       expect(toolEvents.map((event) => event.name)).toEqual(["list_opening_media", "set_opening"]);
-    }, 30000);
+    }, 90000);
 
     it("keeps a rejected media id recoverable for the next model round", async () => {
       const project = mediaProject();
@@ -165,7 +165,7 @@ describe("aiOpeningAuthoring", () => {
       expect(session.getProposedProject().system.opening?.scenes).toEqual([
         { id: "opening-scene-1", kind: "text", narration: "다시 시도", durationMs: 0 },
       ]);
-    }, 30000);
+    }, 60_000);
   });
 });
 

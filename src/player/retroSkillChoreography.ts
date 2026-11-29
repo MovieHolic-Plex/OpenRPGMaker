@@ -7,8 +7,8 @@ import type { CastType, ExtendedBattlerPose } from "@/battle/battlePose";
 import type { BattleTimelineEntrySnapshot } from "@/battle/types";
 import type { SkillRecord } from "@/project/types";
 import type { RetroClassSkill } from "@/assets/retroClassSkills";
-import { RETRO_ALL_CLASS_SKILLS, RETRO_ALL_FX_SHEETS, resolveRetroClassChoreography, resolveSkillChoreography, retroClassSkill } from "@/assets/retroSkillCatalog";
-import { RETRO_MONSTER_FX_SHEETS, RETRO_MONSTER_SKILLS } from "@/assets/retroMonsterSkills";
+import { RETRO_ALL_FX_SHEETS, resolveRetroClassChoreography, resolveSkillChoreography, retroClassSkill } from "@/assets/retroSkillCatalog";
+import { RETRO_MONSTER_FX_SHEETS } from "@/assets/retroMonsterSkills";
 import type { RetroMonsterSkill } from "@/assets/retroMonsterSkills";
 import type { RetroFxLayer } from "@/assets/retroClassSkills";
 import {
@@ -172,9 +172,67 @@ export function setRetroSkillEntry(field: HTMLElement, entry: BattleTimelineEntr
   clearRetroSkillFx(field);
   entries.set(field, entry);
 }
-export function preloadRetroSkillFx(): void {
-  preloadBattleSamples([...new Set(Object.values(RETRO_SKILL_RECIPES).map((recipe) => recipe.sound))]);
-  deferUntilBattleReady(() => { for (const url of Object.values(SHEETS)) { const img = new Image(); img.src = url; } });
+type FxSkillBattler = { readonly skillIds?: readonly string[] };
+
+function battleSkillRecords(battlers: readonly FxSkillBattler[]): SkillRecord[] {
+  const ids = new Set<string>();
+  for (const battler of battlers) for (const id of battler.skillIds ?? []) ids.add(id);
+  if (ids.size === 0) return [];
+  return store.getCurrent().database.skills.filter((skill) => ids.has(skill.id));
+}
+
+/** 이 전투의 배틀러가 실제로 쓸 수 있는 도트 연출 시트만. 카탈로그 전체를 받지 않는다. */
+export function retroBattleFxUrls(battlers: readonly FxSkillBattler[]): readonly string[] {
+  const urls = new Set<string>();
+  for (const skill of battleSkillRecords(battlers)) {
+    const recipe = retroSkillRecipe(skill);
+    if (recipe) urls.add(SHEETS[recipe.fx]);
+    for (const monster of [false, true]) {
+      const playable = skillForCaster(skill, monster);
+      if (!playable) continue;
+      for (const layer of playable.layers) urls.add(classSheets[layer.key] ?? classSheetUrl(layer.key));
+    }
+  }
+  return [...urls];
+}
+
+let preloadedSkillKey = "";
+
+function preloadRetroBattleFx(battlers: readonly FxSkillBattler[]): void {
+  const key = battlers.flatMap((battler) => battler.skillIds ?? []).join("\0");
+  if (key === preloadedSkillKey) return;
+  preloadedSkillKey = key;
+  const sounds = new Set<string>();
+  const urls = new Set<string>();
+  for (const skill of battleSkillRecords(battlers)) {
+    const recipe = retroSkillRecipe(skill);
+    if (recipe) {
+      sounds.add(recipe.sound);
+      urls.add(SHEETS[recipe.fx]);
+    }
+    for (const monster of [false, true]) {
+      const playable = skillForCaster(skill, monster);
+      if (!playable) continue;
+      for (const layer of playable.layers) urls.add(classSheets[layer.key] ?? classSheetUrl(layer.key));
+      try {
+        for (const id of retroTimelineSounds(retroClassSkillTimeline(playable as Parameters<typeof retroClassSkillTimeline>[0], {}))) sounds.add(id);
+      } catch {
+        /* 타임라인이 없는 레코드는 시트만 받는다 */
+      }
+    }
+  }
+  if (sounds.size > 0) preloadBattleSamples([...sounds]);
+  deferUntilBattleReady(() => {
+    for (const url of urls) {
+      const image = new Image();
+      image.decoding = "async";
+      image.src = url;
+    }
+  });
+}
+
+export function preloadRetroSkillFx(battlers: readonly FxSkillBattler[] = []): void {
+  preloadRetroBattleFx(battlers);
 }
 function track(field: HTMLElement, node: HTMLElement): void {
   let nodes = effects.get(field);
@@ -1404,16 +1462,7 @@ export function startRetroSpecialSkill(field: HTMLElement, entry: BattleTimeline
   return true;
 }
 
-export function preloadRetroClassSkillFx(): void {
-  const sounds = new Set<string>();
-  for (const skill of RETRO_ALL_CLASS_SKILLS) for (const id of retroTimelineSounds(retroClassSkillTimeline(skill))) sounds.add(id);
-  for (const skill of RETRO_MONSTER_SKILLS) for (const id of retroTimelineSounds(retroMonsterSkillTimeline(skill))) sounds.add(id);
-  preloadBattleSamples([...sounds]);
-  deferUntilBattleReady(() => {
-    for (const url of Object.values(classSheets)) { const img = new Image(); img.src = url; }
-    for (const layer of RETRO_ALL_FX_SHEETS.filter(row => row.plane === "backdrop")) {
-      for (let frame = 0; frame < layer.frames; frame += 1) { const img = new Image(); img.src = classSheetUrl(`${layer.key}-f${frame}`); }
-    }
-  });
+export function preloadRetroClassSkillFx(battlers: readonly FxSkillBattler[] = []): void {
+  preloadRetroBattleFx(battlers);
 }
 

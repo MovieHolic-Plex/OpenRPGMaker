@@ -2,15 +2,15 @@
 // 조건 기반 자동 릴리스의 **순수 판정**. git·gh 호출은 scripts/release-scheduled.mjs 와
 // scripts/ci-full-diff.mjs 가 하고, 여기는 모은 값을 받아 판정만 한다.
 //
-// 규칙 (오너 2026-11-24 조건 기반 도입 → 2026-11-28 실질 30분 주기 자동 배포 확정):
-//   15분마다 확인해서 아래를 모두 만족하면 발행한다 (빌드 ~12분 + 쿨다운 15분 = 실질 ~30분 주기).
+// 규칙 (오너 2026-11-24 조건 기반 도입 → 2026-11-28 30분 주기 → 2026-11-29 병목 해소·고속 주기):
+//   5분마다 확인해서 아래를 모두 만족하면 발행한다 (빌드 ~5.5분 + 쿨다운 10분 = 실질 ~15~18분 주기).
 //   (1) 지난 태그 이후 사용자가 체감할 변경(feat/fix 커밋) 1개 이상
-//   (2) 마지막 발행에서 15분(0.25시간) 이상
+//   (2) 마지막 발행에서 10분 이상
 //   (3) 열린 PR 에 `hold-release` 라벨 없음
-//   (4) 하루(최근 24시간) 최대 48판 (< 48)
+//   (4) 하루(최근 24시간) 최대 72판 (< 72)
 //   (5) 산출물 대기 중인 초안 없음, 열린 release/next PR 없음
 //   ci-full 은 밤 1회 회귀 감시로 분리하고(requireCiFull: false), 릴리스 시점 검증은
-//   release/next 에서 ci-fast (+ 필요 시 app-update-e2e) 가 맡는다.
+//   origin/main 의 ci-fast 초록 재사용(버전·CHANGELOG 전용 diff 일 때) 또는 release/next ci-fast + 필요 시 app-update-e2e 가 맡는다.
 //
 // (2) 는 v0.418·v0.419 레인이 손으로 한 대조를 그대로 옮긴 것이다: 두 판의 샤드 리포트
 // (`gates-report.json`)에서 실패 파일을 모아, 기준 판에서 돌았고 통과했는데 이번 판에서 실패한
@@ -21,13 +21,17 @@ import { UPDATE_FEED_SINCE } from "./releaseAssets.mjs";
 
 export const AUTO_RELEASE_RULES = Object.freeze({
   minUserCommits: 1,
-  minHoursSincePublish: 0.25,
-  maxReleasesPer24h: 48,
+  minHoursSincePublish: 10 / 60,
+  maxReleasesPer24h: 72,
   requireCiFull: false,
   holdLabel: "hold-release",
   autoLabel: "auto-release",
   appUpdateE2eMaxAgeDays: 14,
 });
+
+/** release/next 자동 제안 PR 에서 허용되는 파일 목록 — 이 외 파일이 하나라도 있으면 origin/main ci-fast 재사용 불가. */
+export const RELEASE_ONLY_FILES = Object.freeze(["package.json", "package-lock.json", "CHANGELOG.md"]);
+const RELEASE_ONLY_FILE_SET = new Set(RELEASE_ONLY_FILES);
 
 /** 자동 업데이트·Electron 패키징 경로. 이 중 하나라도 직전 릴리스 태그 이후 바뀌면 app-update-e2e 를 반드시 돌린다. */
 export const APP_UPDATE_E2E_WATCH_PATTERNS = Object.freeze([
@@ -133,6 +137,81 @@ export function evaluateAppUpdateE2eNeed({
     required: false,
     reason: `${sinceTag} 이후 업데이트·Electron·의존성 변경 없음 (최근 통과 run ${lastPassingRun.id ?? "?"})`,
     matchedFiles: [],
+  };
+}
+
+/**
+ * release/next 자동 제안 PR 이 버전 범프·CHANGELOG 만 바꾸고, 분기 기준인 origin/main 커밋이 이미
+ * ci-fast(fast·fast-static·fast-parity 전 샤드) 초록이라면 중복 ci-fast 디스패치를 생략할 수 있는지 순수 판정한다.
+ * 하나라도 불확실하면 보수적으로 reuse=false (기존 ci-fast + merge-pr 경로 유지).
+ *
+ * @param {object} input
+ * @param {string | null} input.baseSha
+ * @param {string | null} input.currentMainSha
+ * @param {string | null} input.prParentSha
+ * @param {string[] | null} input.changedFiles
+ * @param {boolean} input.packageManifestDiffOnlyVersion
+ * @param {boolean} input.lockfileDiffOnlyVersion
+ * @param {{ missing?: string[], pending?: unknown[], failed?: unknown[] } | null} input.baseChecksEvaluation
+ */
+export function evaluateReleaseCiFastReuse({
+  baseSha = null,
+  currentMainSha = null,
+  prParentSha = null,
+  changedFiles = null,
+  packageManifestDiffOnlyVersion = false,
+  lockfileDiffOnlyVersion = false,
+  baseChecksEvaluation = null,
+} = {}) {
+  const isSha = (value) => typeof value === "string" && /^[0-9a-f]{40}$/iu.test(value.trim());
+  if (!isSha(baseSha) || !isSha(currentMainSha) || !isSha(prParentSha)) {
+    return { reuse: false, waitForBase: false, reason: "기준 커밋 SHA 확인 불가" };
+  }
+  const base = baseSha.trim().toLowerCase();
+  const main = currentMainSha.trim().toLowerCase();
+  const parent = prParentSha.trim().toLowerCase();
+  if (base !== main) {
+    return { reuse: false, waitForBase: false, reason: `origin/main 이동 (${base.slice(0, 9)} → ${main.slice(0, 9)})` };
+  }
+  if (parent !== base) {
+    return { reuse: false, waitForBase: false, reason: `release/next 부모(${parent.slice(0, 9)})가 origin/main(${base.slice(0, 9)})과 다름` };
+  }
+  if (!Array.isArray(changedFiles) || changedFiles.length === 0) {
+    return { reuse: false, waitForBase: false, reason: "release/next 변경 파일 목록 확인 불가" };
+  }
+  const normalized = changedFiles.map((file) => String(file ?? "").trim()).filter(Boolean);
+  if (normalized.length === 0) {
+    return { reuse: false, waitForBase: false, reason: "release/next 변경 파일 없음" };
+  }
+  const unexpected = normalized.filter((file) => !RELEASE_ONLY_FILE_SET.has(file));
+  if (unexpected.length > 0) {
+    return { reuse: false, waitForBase: false, reason: `버전 외 파일 변경 포함 (${unexpected.slice(0, 3).join(", ")})` };
+  }
+  if (normalized.includes("package.json") && !packageManifestDiffOnlyVersion) {
+    return { reuse: false, waitForBase: false, reason: "package.json 에 루트 version 외 변경 있음" };
+  }
+  if (normalized.includes("package-lock.json") && !lockfileDiffOnlyVersion) {
+    return { reuse: false, waitForBase: false, reason: "package-lock.json 에 루트 version 외 변경 있음" };
+  }
+  if (!baseChecksEvaluation || typeof baseChecksEvaluation !== "object") {
+    return { reuse: false, waitForBase: false, reason: "origin/main ci-fast 체크 조회 실패" };
+  }
+  const missing = baseChecksEvaluation.missing ?? [];
+  const pending = baseChecksEvaluation.pending ?? [];
+  const failed = baseChecksEvaluation.failed ?? [];
+  if (failed.length > 0) {
+    return { reuse: false, waitForBase: false, reason: `origin/main(${base.slice(0, 9)}) ci-fast 실패/취소 있음` };
+  }
+  if (missing.length > 0) {
+    return { reuse: false, waitForBase: false, reason: `origin/main(${base.slice(0, 9)}) ci-fast 미실행 (${missing.join(", ")})` };
+  }
+  if (pending.length > 0) {
+    return { reuse: false, waitForBase: true, reason: `origin/main(${base.slice(0, 9)}) ci-fast 진행 중 (${pending.length}잡)` };
+  }
+  return {
+    reuse: true,
+    waitForBase: false,
+    reason: `버전·CHANGELOG 만 변경 · origin/main(${base.slice(0, 9)}) ci-fast 초록 재사용`,
   };
 }
 
@@ -273,14 +352,19 @@ export function decideAutoRelease(input) {
     add("ci-full", "ci-full 게이트", true, "게이트 분리 (밤 1회 감시 · 릴리스는 ci-fast + 필요 시 app-update-e2e)", "분리됨");
   }
 
+  let elapsedMs = null;
   let hours = null;
-  if (input.lastPublishedAt) hours = (now - new Date(input.lastPublishedAt).getTime()) / HOUR_MS;
+  if (input.lastPublishedAt) {
+    elapsedMs = now - new Date(input.lastPublishedAt).getTime();
+    hours = elapsedMs / HOUR_MS;
+  }
+  const requiredCooldownMs = Math.round(rules.minHoursSincePublish * HOUR_MS);
   const formatCooldown = (value) => (value < 1 ? `${Math.round(value * 60)}분` : `${value}시간`);
   const formatElapsed = (value) => (value < 1 ? `${Math.round(value * 60)}분` : `${value.toFixed(1)}시간`);
   add(
     "since-publish",
     "마지막 발행 이후",
-    hours === null || hours >= rules.minHoursSincePublish,
+    elapsedMs === null || elapsedMs >= requiredCooldownMs,
     hours === null ? "발행 기록 없음" : formatElapsed(hours),
     `${formatCooldown(rules.minHoursSincePublish)} 이상`,
   );
