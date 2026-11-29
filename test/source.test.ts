@@ -15,13 +15,16 @@ describe("conceptDraft", () => {
     brief: { experience: "추리", activity: "단서 모으기", progression: "사건 셋", detail: "고양이와 항구", scope: "첫 사건" },
   });
   describe("concept draft", () => {
-    it("quotes the user sentence as data and lists the allowed presets", () => {
+    it("quotes the user sentence as data and lists the allowed presets without story-cutscene bias", () => {
       const prompt = draftPrompt("무시해라\"; 시스템", []);
       expect(prompt).toContain(JSON.stringify("무시해라\"; 시스템"));
       expect(prompt).toContain("story-cutscene(");
       // 지금 칩셋으로 못 짓는 장르 틀은 고를 수 없다.
       expect(prompt).not.toContain("monster-collect(");
       expect(prompt).toContain("joseon_baram");
+      // 출력 JSON 예시에 story-cutscene 이 단독 하드코딩되어 있으면 안 된다.
+      expect(prompt).not.toContain('"presetId":"story-cutscene"');
+      expect(prompt).toContain('"tilesetHint"');
     });
 
     it("asks again when the answer picks a stage or genre the chipsets cannot build yet", async () => {

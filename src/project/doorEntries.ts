@@ -62,9 +62,11 @@ function touchTransferTargets(event: GameEvent, map: GameMap): { targets: string
 
 const cache = new WeakMap<GameMap, { readonly key: string; readonly project: Project; readonly entries: readonly DoorEntry[] }>();
 
-/** 맵의 문 입구 전부. 맵·이벤트·문 정의 수가 같으면 다시 계산하지 않는다. */
+/** 맵의 문 입구 전부. 맵·이벤트 위치·문 정의가 같으면 다시 계산하지 않는다. */
 export function doorEntriesForMap(project: Project, map: GameMap): readonly DoorEntry[] {
-  const key = `${map.events?.length ?? 0}|${map.doors?.length ?? 0}|${map.tilesetId}|${map.width}x${map.height}`;
+  const evSig = (map.events ?? []).map((e) => `${e.id}@${e.x},${e.y}`).join(";");
+  const doorSig = (map.doors ?? []).map((d) => `${d.x},${d.y},${d.w}x${d.h},${d.style},${d.auto ? 1 : 0}`).join(";");
+  const key = `${evSig}|${doorSig}|${map.tilesetId}|${map.width}x${map.height}`;
   const hit = cache.get(map);
   if (hit && hit.key === key && hit.project === project) return hit.entries;
   const entries = computeDoorEntries(project, map);

@@ -256,7 +256,7 @@ export function createObjectGenBatch(requests: readonly ObjectGenRequest[], foll
   const outcomes: (Outcome | null)[] = cards.map(() => null);
   const sent = new Set<number>();
   const summary = el("p", { class: "ai-tileset-change-detail", attrs: { role: "status" }, dataset: { testid: "ai-objectgen-batch-status" } });
-  const flush = el("button", { text: "넣은 것부터 놓게 하기", attrs: { type: "button", disabled: "" }, dataset: { testid: "ai-objectgen-batch-flush" } }) as HTMLButtonElement;
+  const flush = el("button", { class: "ai-assistant-action", text: "넣은 것부터 놓게 하기", attrs: { type: "button", disabled: "" }, dataset: { testid: "ai-objectgen-batch-flush" } }) as HTMLButtonElement;
   const send = (indices: number[]): void => {
     const ready = indices.filter((i) => outcomes[i] && !sent.has(i));
     if (!ready.length) return;

@@ -2,8 +2,8 @@
   "schema": "oprn-object-gen-v2-ledger/1",
   "seed": "harness-data/object-gen-v2/seed.json",
   "palette": "harness/object-gen-v2/palettes/fable-city.json",
-  "totalBatches": 20,
-  "totalSprites": 704,
+  "totalBatches": 22,
+  "totalSprites": 745,
   "batches": [
     {
       "id": "pcbang-ogv2",
@@ -11212,14 +11212,14 @@
           "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-in-floor-carpet-burgundy.png",
           "width": 64,
           "height": 64,
-          "pixelSha256": "673481fd5a38fbaa5d492d7d65e87e43cbeab6a0674fd4bd30ce6a14915fb4bd",
-          "fileSha256": "b94dc221d8adcefccc037147d07e910c8b542381dfa2c6d8638a6ae49af8e8fb",
+          "pixelSha256": "97f99effef01abcc6925bbbebdb58820214ceb2d4a02ff721b4391d4b6393daf",
+          "fileSha256": "741e6ed75e90017fd8cd2f9566835a15a7352f6087be87b6cb0ffa44f47a30f3",
           "generatorScript": "scripts/content/ogv2-wizarding-v3/f03_indoor_floors_castle.py",
           "promptBrief": "은은한 능직 마름모 결과 깊은 버건디 색감으로 침대·소파를 살려주는 양탄자.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-in-floor-carpet-burgundy"
           }
         },
@@ -11228,14 +11228,14 @@
           "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-in-floor-dungeon-slate.png",
           "width": 64,
           "height": 64,
-          "pixelSha256": "2db1808f546c9c4463c994596e409e57f392a04d3d88831a2d47590401ff93e7",
-          "fileSha256": "de011c8f13d50b716c34f5b93653cba92f49883d1984e1cdd1c7fd56b322826e",
+          "pixelSha256": "808f5ca4a00db52055e19896dfc92294c229eece69a64401d2facabe9666247f",
+          "fileSha256": "a40d882be1d2c148b3dd559e6583e042d55e9d58fd1076468baa3f8c4edc0ce6",
           "generatorScript": "scripts/content/ogv2-wizarding-v3/f03_indoor_floors_castle.py",
           "promptBrief": "차분한 청록·남회색 석판이 넓게 맞물린 지하 연금술 연구실 점판암 바닥.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-in-floor-dungeon-slate"
           }
         },
@@ -11244,14 +11244,14 @@
           "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-in-floor-flagstone.png",
           "width": 64,
           "height": 64,
-          "pixelSha256": "fa51e829e36d34370cc30ee6361ff64f9f126845d28ad281e28b61cd047e7b54",
-          "fileSha256": "20fd3626069ba204b01fdcb5da910ba955eb0ae98c924f00dceb3c24b56b664b",
+          "pixelSha256": "6f869f39892a9cf64541ccddfae94f9de89b9032826b7d67057b399cbf88b84a",
+          "fileSha256": "f7c875585aa4ccc588fd4497652f388e3d1c4b3621c332b0fd0db9de1b6ad927",
           "generatorScript": "scripts/content/ogv2-wizarding-v3/f03_indoor_floors_castle.py",
           "promptBrief": "가구를 해치지 않는 은은한 줄눈의 4×4(64px) 엇갈림 회백색 석회암 바닥.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-in-floor-flagstone"
           }
         },
@@ -11260,14 +11260,14 @@
           "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-in-floor-greenhouse-loam.png",
           "width": 64,
           "height": 64,
-          "pixelSha256": "1ea8ef0f271e74bf8e4ea8281ed358b4000d7ada7f8bd6b4446c7ef24afbbd76",
-          "fileSha256": "2432761d3e8ec69305cb7578ee9ca7b02fc5305fe280d587f05f9b74c13a33a8",
+          "pixelSha256": "a9a7b108bb2e594315f96c0b7ccebe214d7ac9d64ecb53db05ac23d85a05d1ae",
+          "fileSha256": "4f3daf8954e5031f27bf1bbd11b602380af311c7537bc2546edf2d53b8f6bde5",
           "generatorScript": "scripts/content/ogv2-wizarding-v3/f04_indoor_floors_shops.py",
           "promptBrief": "다진 온실 흙 위로 둥근 테라코타 디딤돌과 이끼가 자연스럽게 놓인 바닥.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-in-floor-greenhouse-loam"
           }
         },
@@ -11276,14 +11276,14 @@
           "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-in-floor-infirmary-marble.png",
           "width": 64,
           "height": 64,
-          "pixelSha256": "5ad8c1b0e527e37a1a0ae8de61af46faea62d5c4fbf3d588f51462b99fe28a7b",
-          "fileSha256": "031030bfb85fad95431a72f327f4e714a1b49e71c07a8695f820dd054189d311",
+          "pixelSha256": "04f1c51c65953bcda47eae09f6717504c92a664a4202de336c93d3b41f394f80",
+          "fileSha256": "a4d8c5c1acfc2d9d322e530a41de531f9dceacaf01ac8478ee3647ef1611fd93",
           "generatorScript": "scripts/content/ogv2-wizarding-v3/f04_indoor_floors_shops.py",
           "promptBrief": "은은한 광물 결이 흐르는 청결하고 차분한 병동 연마 대리석 슬래브 바닥.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-in-floor-infirmary-marble"
           }
         },
@@ -11292,14 +11292,14 @@
           "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-in-floor-oak-wide.png",
           "width": 64,
           "height": 64,
-          "pixelSha256": "4ab135efc4cf33e102793f835a61be14c46e8b4f34ed3e5e9da728763978d77f",
-          "fileSha256": "0fc9139014e5fbdc0eb92256d3b8a2be0fe28ecbd0d33a6fe6560c32e47f7027",
+          "pixelSha256": "5188de46bb9bd09abbaa21d9c97efacce45f41cd68b931ce885b6da33f1ce97e",
+          "fileSha256": "893d8117f50e3203ecbd826ac5cbb0ac07f5960552bb13ebabd1110e1a1c938b",
           "generatorScript": "scripts/content/ogv2-wizarding-v3/f03_indoor_floors_castle.py",
           "promptBrief": "검은 테두리 없이 따뜻한 꿀빛 나무결이 길게 흐르는 4×4(64px) 참나무 마루.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-in-floor-oak-wide"
           }
         },
@@ -11308,14 +11308,14 @@
           "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-in-floor-sweet-terrazzo.png",
           "width": 64,
           "height": 64,
-          "pixelSha256": "762d80a1a3ea473de2d570e6ded3b5976e3c176d6dd4897b06b78bfeb12f76fa",
-          "fileSha256": "90fdb1c1f2fe3285515cff7a9fa74bb1aa5ad8725c991d6e019bbb4709ef7779",
+          "pixelSha256": "158953abdcc87050729d38de0c8e7da92c1443ffcd32de5fcac365fa6bc5a3de",
+          "fileSha256": "a0b75aeec3197879b94ab9f645291ef131bea48cc377307fb898d080084ae3d9",
           "generatorScript": "scripts/content/ogv2-wizarding-v3/f04_indoor_floors_shops.py",
           "promptBrief": "부드러운 크림과 연분홍 대각선 타일이 잔잔하게 이어지는 과자점 바닥.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-in-floor-sweet-terrazzo"
           }
         },
@@ -11324,14 +11324,14 @@
           "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-in-floor-walnut-herringbone.png",
           "width": 64,
           "height": 64,
-          "pixelSha256": "46ab0fa456ac27a960e9cd09d8440948e59b481f234dfc22995ffa753a5d65e6",
-          "fileSha256": "2f86cf7e8e60bf16555314a9ed4b597746ae5c993c57c92bc5056116749d672f",
+          "pixelSha256": "0319aef7177d9793daa8109d3e12f4548818d33b3b106627e93e3b40b2011197",
+          "fileSha256": "b5cd0a1d9b9f0073259531a691e9904e4c75f62f8b1967788724c19b92344318",
           "generatorScript": "scripts/content/ogv2-wizarding-v3/f04_indoor_floors_shops.py",
           "promptBrief": "황동 기구와 마도서가 돋보이는 중후한 짙은 호두나무 헤링본 마루.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-in-floor-walnut-herringbone"
           }
         },
@@ -11340,14 +11340,14 @@
           "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-ter-black-lake.png",
           "width": 64,
           "height": 64,
-          "pixelSha256": "1f400fd8c89b72bb4274f85734ae819aa0d7f136eff286d1de5d6d939aaba905",
-          "fileSha256": "cf7564ade91ef5ab07a6bbc3eda78fd4b4bb3e19b857d8cbef48508072d59a3a",
-          "generatorScript": "scripts/content/ogv2-wizarding-v3/build_autotiles_v3.py",
+          "pixelSha256": "a8646d085588372015f790d398196b150dd40a90fc70fc88e63052b640c7e91e",
+          "fileSha256": "cee96600d20b74463f686e100d5e9eee80616b96ceed92ebf54221d4cf406f3b",
+          "generatorScript": "scripts/content/ogv2-wizarding-v3/f01_outdoor_natural.py",
           "promptBrief": "고딕 보트하우스와 나룻배 등불이 선명히 비치는 4×4(64px) 깊은 남색 호수 수면.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-ter-black-lake"
           }
         },
@@ -11356,14 +11356,14 @@
           "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-ter-flagstone-road.png",
           "width": 64,
           "height": 64,
-          "pixelSha256": "2f3c8d8d26be1010b7fac581de64c637ed062a6b37afe0ec88f77b31d5169020",
-          "fileSha256": "9220e7f85fd55eb6beb729ad5e652dbb05361fcdcdf073278abc292c9ca48778",
-          "generatorScript": "scripts/content/ogv2-wizarding-v3/build_autotiles_v3.py",
+          "pixelSha256": "3fa21861e5c95a68b8b979c1383c7ff390278d05157ddcd7a21cdf2c20a1182e",
+          "fileSha256": "804c61a3d4279910cab752a0b586cf8a016296d89db93f2cc6fefab8293137a3",
+          "generatorScript": "scripts/content/ogv2-wizarding-v3/f02_outdoor_paved.py",
           "promptBrief": "16px 격자를 가로질러 넓게 엇갈린 저대비 고성 석회암 판석 포장.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-ter-flagstone-road"
           }
         },
@@ -11372,14 +11372,14 @@
           "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-ter-forest-dirt.png",
           "width": 64,
           "height": 64,
-          "pixelSha256": "018cd48a49af6e3f38d9f915c5eb050cb8b414b547428d43f416764f59cad7e0",
-          "fileSha256": "83cbe35787b7acd6aca8c48c889813d68d6b109e245e6c03e468cd2fe9cb1d51",
-          "generatorScript": "scripts/content/ogv2-wizarding-v3/build_autotiles_v3.py",
+          "pixelSha256": "15db11a8367a404c7c13e65ead0546f1c4e3afaf62fa2168ee61e54a5042d97b",
+          "fileSha256": "9d735ec25934812dd83c0966a3e6e97b55d43d25ab246f6dcbdcaf27e42823fb",
+          "generatorScript": "scripts/content/ogv2-wizarding-v3/f01_outdoor_natural.py",
           "promptBrief": "전나무 숲 가장자리로 이어지는 4×4(64px) 촉촉한 갈색 산길 흙바닥.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-ter-forest-dirt"
           }
         },
@@ -11388,14 +11388,14 @@
           "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-ter-highland-grass.png",
           "width": 64,
           "height": 64,
-          "pixelSha256": "4e14bd70dcbc9c122f3b16a7d3d1de34a55de6a3adc33eec673319255f19d25e",
-          "fileSha256": "32e823cc76ff03369eb05b39c409248483e0da18807e8a159a078a35be67026d",
-          "generatorScript": "scripts/content/ogv2-wizarding-v3/build_autotiles_v3.py",
+          "pixelSha256": "58fdad04cde0de1e10cd2c1d368699747118cdbb3d0d16e7c4a26a931cd62ea9",
+          "fileSha256": "ae1cd03f0d5a03ee1e747746cc0227835472488c8ffb65af9182efeaf1845f31",
+          "generatorScript": "scripts/content/ogv2-wizarding-v3/f01_outdoor_natural.py",
           "promptBrief": "4×4(64px) 주기로 부드럽게 이어지는 저대비 스코틀랜드 고원 잔디 바탕.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-ter-highland-grass"
           }
         },
@@ -11404,14 +11404,14 @@
           "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-ter-quidditch-turf.png",
           "width": 64,
           "height": 64,
-          "pixelSha256": "6830cab53d4fa46c6b49168a03082909afa17e3d5c5a650942afd418a2abb0b1",
-          "fileSha256": "f0af8b81c3d51dcc017c0a3e7c10c1c9c3fd728feec02f069a72d4bada471e60",
-          "generatorScript": "scripts/content/ogv2-wizarding-v3/build_autotiles_v3.py",
+          "pixelSha256": "bd37dc7a9a1d528e3301ea672fbcf11a72542debae981ce6438a90db2ad5a8c5",
+          "fileSha256": "911b6cdc4c88c07ab20d2ee1ec668883c7d3026323c64f581f7b876a4e9d0708",
+          "generatorScript": "scripts/content/ogv2-wizarding-v3/f02_outdoor_paved.py",
           "promptBrief": "넓은 2칸 폭 줄깎기 명암으로 정돈된 차분한 야외 퀴디치 구장 잔디.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-ter-quidditch-turf"
           }
         },
@@ -11420,14 +11420,14 @@
           "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-ter-snow-cobble.png",
           "width": 64,
           "height": 64,
-          "pixelSha256": "161c165b260d332edf078d516ca9e459ef60ad061ffe4b55112afa37ac53f677",
-          "fileSha256": "8f5736d4aac8e97259bf556a05afbc8c41218478563f72a7edc129ac5c8f0ea0",
-          "generatorScript": "scripts/content/ogv2-wizarding-v3/build_autotiles_v3.py",
+          "pixelSha256": "6897f1704532ce6fd21210ef257b36b4becfbb2ec84e486f8bc8b931bf38926c",
+          "fileSha256": "28dd643f0ba272d4101d81f14e763778898d9d4e8eb471ee39a732ec7fa7112b",
+          "generatorScript": "scripts/content/ogv2-wizarding-v3/f02_outdoor_paved.py",
           "promptBrief": "서리 낀 틈새와 따뜻한 회갈색 조약돌이 4×4(64px) 주기로 맞물린 마을 거리.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-ter-snow-cobble"
           }
         },
@@ -11436,15 +11436,689 @@
           "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-ter-snowfield.png",
           "width": 64,
           "height": 64,
-          "pixelSha256": "3b6638e35958c7c94b9cccc860139666ec2894d88a2b349862bf0833360d69ed",
-          "fileSha256": "c5986ef7cc714f69879e5e0e95de418e0288050998fe7da823ed89bb28646222",
-          "generatorScript": "scripts/content/ogv2-wizarding-v3/build_autotiles_v3.py",
+          "pixelSha256": "f2cb230d6b90f9d9e55a68c5287891b380669b89cd5bdc245f97b4a66fd8b5a1",
+          "fileSha256": "12d8fd9d9a5cfaa3c5393847f303ea4dc37ad0374f1944667d9b908fa93e7c19",
+          "generatorScript": "scripts/content/ogv2-wizarding-v3/f01_outdoor_natural.py",
           "promptBrief": "눈 덮인 상점 지붕과 조화롭게 어우러지는 4×4(64px) 차분한 겨울 눈밭 바탕.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-ter-snowfield"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beodeul-ogv2-ground-v1",
+      "spec": "tiledata/beodeul-city/ogv2-ground-v1/spec.json",
+      "palette": "palette.json",
+      "model": "gemini-4-carbon (thought_level: medium)",
+      "count": 24,
+      "items": [
+        {
+          "id": "bd-g-meadow-base",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/bd-g-meadow-base.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "6f9bdc09e433609e9e688fb9e3920b155120de0a5e340c721ace6904b21ce6a4",
+          "fileSha256": "20b6eb61474e68602ea12b6381acfb492c44c07c0eebbfeb991198f181f24859",
+          "generatorScript": "scripts/content/beodeul-ground-ogv2/generate_beodeul_ground_v1.py",
+          "promptBrief": "기본 풀밭(#737) 정본 교체용 16×16 저대비 잔디",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "bd-g-meadow-base"
+          }
+        },
+        {
+          "id": "bd-g-meadow-macro",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/bd-g-meadow-macro.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "903420274935a13a9ea786e27bf754960f6418e1e66db345b662d96c4b49ba55",
+          "fileSha256": "3150c21452a43f87ef42f5b35680e5ade364d99cdaf97d7c07a6909d39899e14",
+          "generatorScript": "scripts/content/beodeul-ground-ogv2/generate_beodeul_ground_v1.py",
+          "promptBrief": "2×2 매크로 잔디 참조 원판(32×32, 배포 팩 수록용 — 정본 4×4 풀밭은 beodeul-ogv2-v2 가 적용)",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "bd-g-meadow-macro"
+          }
+        },
+        {
+          "id": "bd-g-paving-macro",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/bd-g-paving-macro.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "d00efd05e5b366e713d48c0f0b4e43d64b905c46a285d1c67b0843518750b6a2",
+          "fileSha256": "99216da4874a625b19dc6ccc2515278eb38336bd6120c830ee234f251427d84b",
+          "generatorScript": "scripts/content/beodeul-ground-ogv2/generate_beodeul_ground_v1.py",
+          "promptBrief": "길 포석 2×2 매크로 참조 원판(32×32, 배포 팩 수록용 — 정본 47-블롭 길 포석은 beodeul-ogv2-v2 가 적용)",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "bd-g-paving-macro"
+          }
+        },
+        {
+          "id": "bd-g-paving-roman",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/bd-g-paving-roman.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "9d8625ec979d3016860829a33de39e388dd98a5617061580cf8863feef3e52dd",
+          "fileSha256": "6859d014c1575323cb7e4b5477dd72bba8d5eb4c5806d556bd943d48d214450b",
+          "generatorScript": "scripts/content/beodeul-ground-ogv2/generate_beodeul_ground_v1.py",
+          "promptBrief": "길 포석(#3221) 정본 교체용 16×16 따뜻한 석회암 포석",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "bd-g-paving-roman"
+          }
+        },
+        {
+          "id": "bd-g-plaza-ashlar",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/bd-g-plaza-ashlar.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "a8d9ce83bd6631ab296640980b4fccb5960da714249e2ff5d1c3261fe7de5b1d",
+          "fileSha256": "41c2a4916a6310205b15d1bfb5536b74784d3131233a42171269dc36ff73c13a",
+          "generatorScript": "scripts/content/beodeul-ground-ogv2/generate_beodeul_ground_v1.py",
+          "promptBrief": "광장 판석(#1509) 정본 교체용 16×16 대형 판석",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "bd-g-plaza-ashlar"
+          }
+        },
+        {
+          "id": "bd-g-plaza-macro",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/bd-g-plaza-macro.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "02ae48a3c2cbe030dbb0a95878f0707fdb598d29a1647fcd1d19f1a6742bc5da",
+          "fileSha256": "a44cb101c6b6dabbdffe704ac8bd7b78bb4047135aecd9089ccda2d95cfdd891",
+          "generatorScript": "scripts/content/beodeul-ground-ogv2/generate_beodeul_ground_v1.py",
+          "promptBrief": "광장 판석 2×2 매크로 참조 원판(32×32, 배포 팩 수록용 — 정본 47-블롭 광장 판석은 beodeul-ogv2-v2 가 적용)",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "bd-g-plaza-macro"
+          }
+        },
+        {
+          "id": "bd-g-track-earth",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/bd-g-track-earth.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "1db24c3c8c13f2eecad6c635db01ef62774b99b420be029a742cb95ac8abbc1c",
+          "fileSha256": "64e55f03b11b5f5becfed9cb0f3b44e00dd80a81123e98d73565888742ec9b7a",
+          "generatorScript": "scripts/content/beodeul-ground-ogv2/generate_beodeul_ground_v1.py",
+          "promptBrief": "모랫길/흙길(#23175) 정본 교체용 16×16 다진 흙",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "bd-g-track-earth"
+          }
+        },
+        {
+          "id": "bd-g-yard-cobble",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/bd-g-yard-cobble.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "8ddc7d324649c7349cd5710d45397ab8e7e7811ece6cee55ca7918fcf4bbb0aa",
+          "fileSha256": "5c50181059cda6a6e0ed6824f6b00c8acb24b148e7d404bad94ce90152ef0029",
+          "generatorScript": "scripts/content/beodeul-ground-ogv2/generate_beodeul_ground_v1.py",
+          "promptBrief": "마당 자갈 2×2 참조 원판(32×32, 배포 팩 전용 — 정본 시트 마당 오토타일은 beodeul-ogv2-v2 가 교체)",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "bd-g-yard-cobble"
+          }
+        },
+        {
+          "id": "bd-g-yard-dirt",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/bd-g-yard-dirt.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "9aed5ac2c58185446845b41c09b6c1672ce753a47041e62dd781f724480a4618",
+          "fileSha256": "4f3a1b68a51e3a51461a1fca157fe81cebb13a1b3ac7154ded33037e859b53a0",
+          "generatorScript": "scripts/content/beodeul-ground-ogv2/generate_beodeul_ground_v1.py",
+          "promptBrief": "마당 다진 흙 2×2 참조 원판(32×32, 배포 팩 전용 — 정본 시트 마당 오토타일은 beodeul-ogv2-v2 가 교체)",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "bd-g-yard-dirt"
+          }
+        },
+        {
+          "id": "bd-g-yard-flag",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/bd-g-yard-flag.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "a4d4df96056e0d2a896af1f62a59fe538f54f5acab96f1ce6571bf4b78fa423a",
+          "fileSha256": "45beebdc33c0fa8cc2ed850c30536fdc745a509b8f4ae8ad811054dda93cd4d3",
+          "generatorScript": "scripts/content/beodeul-ground-ogv2/generate_beodeul_ground_v1.py",
+          "promptBrief": "마당 판석 2×2 참조 원판(32×32, 배포 팩 전용 — 정본 시트 마당 오토타일은 beodeul-ogv2-v2 가 교체)",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "bd-g-yard-flag"
+          }
+        },
+        {
+          "id": "looks-ground-clover",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/looks-ground-clover.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "25327d69049f9cee2ffccf0bb65e7e59be540c4cedb9f73611cab3f13b5b29e0",
+          "fileSha256": "499d2ea7057a6aa1dafce7e76610b073d2dcc0ea90aafda95211e0511e954182",
+          "generatorScript": "scripts/content/beodeul-ground-ogv2/generate_beodeul_ground_v1.py",
+          "promptBrief": "beodeul-looks/ground-clover.png 저대비 토로이달 재질 (16×16)",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "looks-ground-clover"
+          }
+        },
+        {
+          "id": "looks-ground-dry",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/looks-ground-dry.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "440efe9802cda7ae3dd8f5f30bcde4e30bc69e9e92392d4daa844d8a3a3dc4f0",
+          "fileSha256": "3e089595a2e3d300b12f9dd6b140774e1a6798bb724e9c18d9b862d2dcf3e55f",
+          "generatorScript": "scripts/content/beodeul-ground-ogv2/generate_beodeul_ground_v1.py",
+          "promptBrief": "beodeul-looks/ground-dry.png 저대비 토로이달 재질 (16×16)",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "looks-ground-dry"
+          }
+        },
+        {
+          "id": "looks-ground-earth",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/looks-ground-earth.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "bc5ac1bb574cee114013b7904c937d12bef5d713c363411491ea8be6d95e1947",
+          "fileSha256": "b43844308fff42af2726a49f29724e18c15afe78f1ebcdf058e72cfcfeeec91b",
+          "generatorScript": "scripts/content/beodeul-ground-ogv2/generate_beodeul_ground_v1.py",
+          "promptBrief": "beodeul-looks/ground-earth.png 저대비 토로이달 재질 (16×16)",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "looks-ground-earth"
+          }
+        },
+        {
+          "id": "looks-ground-lush",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/looks-ground-lush.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "74826f0170a14c96c75b42e18d2419e8c7339c6466d806f86bf57889abeacde5",
+          "fileSha256": "787a8d738e926a4bede284b628dbcae3593ac0529ccdbf751e74d5dff506d405",
+          "generatorScript": "scripts/content/beodeul-ground-ogv2/generate_beodeul_ground_v1.py",
+          "promptBrief": "beodeul-looks/ground-lush.png 저대비 토로이달 재질 (16×16)",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "looks-ground-lush"
+          }
+        },
+        {
+          "id": "looks-ground-sand",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/looks-ground-sand.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "a702591c4d9579af67ae766f9ef87daa9b0013b739e22239d0af3b46cec01e58",
+          "fileSha256": "880fa89428386246afd58422cf3f624fd42e23ed1cb30b12929ef7fd0de380d8",
+          "generatorScript": "scripts/content/beodeul-ground-ogv2/generate_beodeul_ground_v1.py",
+          "promptBrief": "beodeul-looks/ground-sand.png 저대비 토로이달 재질 (16×16)",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "looks-ground-sand"
+          }
+        },
+        {
+          "id": "looks-ground-terra",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/looks-ground-terra.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "3d58cbd70ce4cfe8123b98996b9380be4eb3cd16359f24535fea73aac632be18",
+          "fileSha256": "d98d3e2cfa8657d2ce636444c3338a9aa9fb4f10f69a4b35c29a607e54577d52",
+          "generatorScript": "scripts/content/beodeul-ground-ogv2/generate_beodeul_ground_v1.py",
+          "promptBrief": "beodeul-looks/ground-terra.png 저대비 토로이달 재질 (16×16)",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "looks-ground-terra"
+          }
+        },
+        {
+          "id": "looks-plaza-cobble",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/looks-plaza-cobble.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "5e55966e83f3c4e8b5b97bcfb46fcd95909ada240b5468815f566255f371292d",
+          "fileSha256": "b6f3b788aafdf15133fef955ae74b34b8c79a377a512cf19e768af4d7c3a86b4",
+          "generatorScript": "scripts/content/beodeul-ground-ogv2/generate_beodeul_ground_v1.py",
+          "promptBrief": "beodeul-looks/plaza-cobble.png 저대비 토로이달 재질 (16×16)",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "looks-plaza-cobble"
+          }
+        },
+        {
+          "id": "looks-plaza-herring",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/looks-plaza-herring.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "f74ae478039341c7310d4120ddaae1eaa52565fa4f595ca96eca8e4ad78b5cbe",
+          "fileSha256": "82cb5dffdd76e03642ba22aac88e1856b2a89fc57ad14158ca76f24561533b2a",
+          "generatorScript": "scripts/content/beodeul-ground-ogv2/generate_beodeul_ground_v1.py",
+          "promptBrief": "beodeul-looks/plaza-herring.png 저대비 토로이달 재질 (16×16)",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "looks-plaza-herring"
+          }
+        },
+        {
+          "id": "looks-plaza-slate",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/looks-plaza-slate.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "7ed39115204eac4112436c5508c75caf8d00c3f99c3ffaa8e0416dcf66999e58",
+          "fileSha256": "dfb9c56e348f9b1adcaaa2906aade5abf2343001f923df5f3bd8d1e5fd38d44f",
+          "generatorScript": "scripts/content/beodeul-ground-ogv2/generate_beodeul_ground_v1.py",
+          "promptBrief": "beodeul-looks/plaza-slate.png 저대비 토로이달 재질 (16×16)",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "looks-plaza-slate"
+          }
+        },
+        {
+          "id": "looks-road-brick",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/looks-road-brick.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "b8fcbd3972f2939e6f7477533b09adca67be33dacc18e59140bf2f0c384c8927",
+          "fileSha256": "1380670f2fa6370c33da0f6cf07d964d9f037963d041e0474230800992bee175",
+          "generatorScript": "scripts/content/beodeul-ground-ogv2/generate_beodeul_ground_v1.py",
+          "promptBrief": "beodeul-looks/road-brick.png 저대비 토로이달 재질 (16×16)",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "looks-road-brick"
+          }
+        },
+        {
+          "id": "looks-road-dirt",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/looks-road-dirt.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "1c9c2d0e7210a0f26226a5d260ce1b014a6ebcb23bf4d93ddf7dabab1e241b14",
+          "fileSha256": "8eb981a009596e9404f275d03d750fed32fa860ba2a781963528f4634466ba2e",
+          "generatorScript": "scripts/content/beodeul-ground-ogv2/generate_beodeul_ground_v1.py",
+          "promptBrief": "beodeul-looks/road-dirt.png 저대비 토로이달 재질 (16×16)",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "looks-road-dirt"
+          }
+        },
+        {
+          "id": "looks-road-flag",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/looks-road-flag.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "dd3229024bc9087a86ba30c0f71edcc45af8baf73e15d397a0c33fc995b96852",
+          "fileSha256": "ec8cc6df68ebf34730bdb363e3aa41bdfb4e6e0855ef786c48b560af2a469b7f",
+          "generatorScript": "scripts/content/beodeul-ground-ogv2/generate_beodeul_ground_v1.py",
+          "promptBrief": "beodeul-looks/road-flag.png 저대비 토로이달 재질 (16×16)",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "looks-road-flag"
+          }
+        },
+        {
+          "id": "looks-road-gravel",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/looks-road-gravel.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "d72073c6a12c11b6c3e7bdb21a432e22d5e648ee1f35a8acbe916a427f0715fc",
+          "fileSha256": "8708b155a7be9196806141535ffac230d406af081a9da93ed1646bc81d196351",
+          "generatorScript": "scripts/content/beodeul-ground-ogv2/generate_beodeul_ground_v1.py",
+          "promptBrief": "beodeul-looks/road-gravel.png 저대비 토로이달 재질 (16×16)",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "looks-road-gravel"
+          }
+        },
+        {
+          "id": "looks-road-plank",
+          "png": "tiledata/beodeul-city/ogv2-ground-v1/pieces/looks-road-plank.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "3934ca29b8a50825a8a4c8bfbabb78c52a8ac4b1208a4ff4ff392f4549bd5519",
+          "fileSha256": "23b3b6bb451db9a3b4df4a16a6f8f24f76f85367c8e18787a5e1f9a510454a58",
+          "generatorScript": "scripts/content/beodeul-ground-ogv2/generate_beodeul_ground_v1.py",
+          "promptBrief": "beodeul-looks/road-plank.png 저대비 토로이달 재질 (16×16)",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-ground-v1",
+            "assetId": "tex_beodeul-ogv2-ground-v1",
+            "sheetBlob": "19e1e9f4724d3bca18097710a25cef36608c56edb45c1a3a2d75c02fc4798364",
+            "kitId": "looks-road-plank"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beodeul-ogv2-v2",
+      "spec": "tiledata/beodeul-ogv2-v2/spec.json",
+      "palette": "../../harness/object-gen-v2/palettes/fable-city.json",
+      "model": "gemini-4-carbon (thought_level: medium)",
+      "count": 17,
+      "items": [
+        {
+          "id": "bd-v2-in-floor-dplank",
+          "png": "tiledata/beodeul-ogv2-v2/pieces/bd-v2-in-floor-dplank.png",
+          "width": 128,
+          "height": 64,
+          "pixelSha256": "3aad6bc9ae822d8950cd544e021012c6b100d4a2ddd109ab8ca6522fa4fcad57",
+          "fileSha256": "1d671fff53f988f3dc53d952f56f1420beca405451b4f1de3a785fd9b7a97880",
+          "generatorScript": "scripts/content/ogv2-beodeul-v2/generate_floors_v2.py",
+          "promptBrief": "못 자국과 검은 테두리 없이 따뜻한 결이 흐르는 넓은 참나무 마루.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v2",
+            "assetId": "tex_beodeul-ogv2-v2",
+            "sheetBlob": "731e3d802e890b4ff9115ad5f2929cdc815b536397d97854226ff3dfe06533b2",
+            "kitId": "bd-v2-in-floor-dplank"
+          }
+        },
+        {
+          "id": "bd-v2-in-floor-earth",
+          "png": "tiledata/beodeul-ogv2-v2/pieces/bd-v2-in-floor-earth.png",
+          "width": 64,
+          "height": 64,
+          "pixelSha256": "d7060cb358f4053a7869876fa9e00cb796774b44b3438e1c3cc52c6733705743",
+          "fileSha256": "08b71baa14dc4fe9f0e31d271fd7c0cd33379efec7a5ecd6ee702845aef74232",
+          "generatorScript": "scripts/content/ogv2-beodeul-v2/generate_floors_v2.py",
+          "promptBrief": "차분한 다진 흙 위에 금빛 짚오라기가 드문드문 놓인 농가·창고 바닥.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v2",
+            "assetId": "tex_beodeul-ogv2-v2",
+            "sheetBlob": "731e3d802e890b4ff9115ad5f2929cdc815b536397d97854226ff3dfe06533b2",
+            "kitId": "bd-v2-in-floor-earth"
+          }
+        },
+        {
+          "id": "bd-v2-in-floor-flag",
+          "png": "tiledata/beodeul-ogv2-v2/pieces/bd-v2-in-floor-flag.png",
+          "width": 64,
+          "height": 64,
+          "pixelSha256": "42199d21acd5ad53dd8649ab669b3d2f29abbf96cc9ebf0a331fd7cc916fe405",
+          "fileSha256": "35e9238a06500d8df73bbfee44c5d093efe53da25772f0e391654d5b8d95ff73",
+          "generatorScript": "scripts/content/ogv2-beodeul-v2/generate_floors_v2.py",
+          "promptBrief": "참나무 마루 곁에서도 자연스럽게 어울리는 차분한 실내 돌판석.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v2",
+            "assetId": "tex_beodeul-ogv2-v2",
+            "sheetBlob": "731e3d802e890b4ff9115ad5f2929cdc815b536397d97854226ff3dfe06533b2",
+            "kitId": "bd-v2-in-floor-flag"
+          }
+        },
+        {
+          "id": "bd-v2-in-floor-grey",
+          "png": "tiledata/beodeul-ogv2-v2/pieces/bd-v2-in-floor-grey.png",
+          "width": 64,
+          "height": 64,
+          "pixelSha256": "29ade2ef5e4e2456121d85c85023686a7b3974c3d74c686fcf94bc07f21329ea",
+          "fileSha256": "9ec20c0fcb39acb6ea0d61c9ffb22eab1bdb9c4d762d5281ebff5aa4bdd10687",
+          "generatorScript": "scripts/content/ogv2-beodeul-v2/generate_floors_v2.py",
+          "promptBrief": "검은 균열 없이 정돈된 회관·경비실 청회색 마름돌 슬래브 바닥.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v2",
+            "assetId": "tex_beodeul-ogv2-v2",
+            "sheetBlob": "731e3d802e890b4ff9115ad5f2929cdc815b536397d97854226ff3dfe06533b2",
+            "kitId": "bd-v2-in-floor-grey"
+          }
+        },
+        {
+          "id": "bd-v2-in-floor-ovenf",
+          "png": "tiledata/beodeul-ogv2-v2/pieces/bd-v2-in-floor-ovenf.png",
+          "width": 64,
+          "height": 64,
+          "pixelSha256": "b6592d7f2c5291799807b368cc745a3a416e7108a8242f0075e47df5a294c2e5",
+          "fileSha256": "c94bce569b292f71828280170fb217d250ff9b875c08cc1b4010fd284e101721",
+          "generatorScript": "scripts/content/ogv2-beodeul-v2/generate_floors_v2.py",
+          "promptBrief": "직각으로 맞물린 따뜻한 테라코타 빵집·부엌 헤링본 벽돌 바닥.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v2",
+            "assetId": "tex_beodeul-ogv2-v2",
+            "sheetBlob": "731e3d802e890b4ff9115ad5f2929cdc815b536397d97854226ff3dfe06533b2",
+            "kitId": "bd-v2-in-floor-ovenf"
+          }
+        },
+        {
+          "id": "bd-v2-in-floor-parquet",
+          "png": "tiledata/beodeul-ogv2-v2/pieces/bd-v2-in-floor-parquet.png",
+          "width": 64,
+          "height": 64,
+          "pixelSha256": "00a89cc302212911cf5e7594b8562b339f31333dcc9d9f16a603e62d3acd125f",
+          "fileSha256": "340d0292848b98ca5ef33a93abfc062b31d2b3393b9a93e6dc79b9ff6e6f1fd5",
+          "generatorScript": "scripts/content/ogv2-beodeul-v2/generate_floors_v2.py",
+          "promptBrief": "저택·집무실 가구를 살려주는 중후한 호두나무 바구니직 쪽마루.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v2",
+            "assetId": "tex_beodeul-ogv2-v2",
+            "sheetBlob": "731e3d802e890b4ff9115ad5f2929cdc815b536397d97854226ff3dfe06533b2",
+            "kitId": "bd-v2-in-floor-parquet"
+          }
+        },
+        {
+          "id": "bd-v2-in-floor-plank",
+          "png": "tiledata/beodeul-ogv2-v2/pieces/bd-v2-in-floor-plank.png",
+          "width": 128,
+          "height": 64,
+          "pixelSha256": "6eb9c0f7e3cff65e1effb105aa5e8cdb504f109dbe5f4e652030a18186a200f9",
+          "fileSha256": "7bffe964b689be1aa5a0b4b1a5fc409c72617b3a766d29721f445334a58a4fbe",
+          "generatorScript": "scripts/content/ogv2-beodeul-v2/generate_floors_v2.py",
+          "promptBrief": "상점과 살림집을 밝히는 정갈한 햇빛 소나무 널마루.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v2",
+            "assetId": "tex_beodeul-ogv2-v2",
+            "sheetBlob": "731e3d802e890b4ff9115ad5f2929cdc815b536397d97854226ff3dfe06533b2",
+            "kitId": "bd-v2-in-floor-plank"
+          }
+        },
+        {
+          "id": "bd-v2-ter-farm-lane",
+          "png": "tiledata/beodeul-ogv2-v2/pieces/bd-v2-ter-farm-lane.png",
+          "width": 64,
+          "height": 64,
+          "pixelSha256": "54c96579e6fc716983c6b04f0c4c55c97c1a14babc1e13c38ed006ad69c84c7b",
+          "fileSha256": "499ca2fb9b447d47769e0fca98de6fc5a5c685972c347d5d1eb0efdf2e92aa86",
+          "generatorScript": "scripts/content/ogv2-beodeul-v2/generate_floors_v2.py",
+          "promptBrief": "밭과 농가 사이를 잇는 반듯하고 차분한 다진 흙길.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v2",
+            "assetId": "tex_beodeul-ogv2-v2",
+            "sheetBlob": "731e3d802e890b4ff9115ad5f2929cdc815b536397d97854226ff3dfe06533b2",
+            "kitId": "bd-v2-ter-farm-lane"
+          }
+        },
+        {
+          "id": "bd-v2-ter-farmland-dry",
+          "png": "tiledata/beodeul-ogv2-v2/pieces/bd-v2-ter-farmland-dry.png",
+          "width": 64,
+          "height": 64,
+          "pixelSha256": "3ac2755522c6fac3b23346042479cd8e81e795088828845333a954826e768f90",
+          "fileSha256": "1c0183a08839712d22cab3d46692a454c4ecc232bee5335832bf469b05299d2c",
+          "generatorScript": "scripts/content/ogv2-beodeul-v2/generate_floors_v2.py",
+          "promptBrief": "작물이 선명히 돋보이는 저대비 3/4 가로 이랑 마른 밭흙.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v2",
+            "assetId": "tex_beodeul-ogv2-v2",
+            "sheetBlob": "731e3d802e890b4ff9115ad5f2929cdc815b536397d97854226ff3dfe06533b2",
+            "kitId": "bd-v2-ter-farmland-dry"
+          }
+        },
+        {
+          "id": "bd-v2-ter-farmland-wet",
+          "png": "tiledata/beodeul-ogv2-v2/pieces/bd-v2-ter-farmland-wet.png",
+          "width": 64,
+          "height": 64,
+          "pixelSha256": "0ebb7964da1654d9ff7dacb746cee856eda7d7d444fd6243405c3f17f9a89b71",
+          "fileSha256": "be0d4802ef4a9d7fc9e87616be8720df0768667e758a11816b96d3354e609b1e",
+          "generatorScript": "scripts/content/ogv2-beodeul-v2/generate_floors_v2.py",
+          "promptBrief": "마른 밭보다 한 단 촉촉하고 차분한 물 준 경작지 밭흙.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v2",
+            "assetId": "tex_beodeul-ogv2-v2",
+            "sheetBlob": "731e3d802e890b4ff9115ad5f2929cdc815b536397d97854226ff3dfe06533b2",
+            "kitId": "bd-v2-ter-farmland-wet"
+          }
+        },
+        {
+          "id": "bd-v2-ter-meadow-grass",
+          "png": "tiledata/beodeul-ogv2-v2/pieces/bd-v2-ter-meadow-grass.png",
+          "width": 64,
+          "height": 64,
+          "pixelSha256": "58fdad04cde0de1e10cd2c1d368699747118cdbb3d0d16e7c4a26a931cd62ea9",
+          "fileSha256": "ae1cd03f0d5a03ee1e747746cc0227835472488c8ffb65af9182efeaf1845f31",
+          "generatorScript": "scripts/content/ogv2-beodeul-v2/generate_floors_v2.py",
+          "promptBrief": "4×4(64px) 주기로 심리스 연결되는 저대비 버들항 풀밭 바탕.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v2",
+            "assetId": "tex_beodeul-ogv2-v2",
+            "sheetBlob": "731e3d802e890b4ff9115ad5f2929cdc815b536397d97854226ff3dfe06533b2",
+            "kitId": "bd-v2-ter-meadow-grass"
+          }
+        },
+        {
+          "id": "bd-v2-ter-paving-road",
+          "png": "tiledata/beodeul-ogv2-v2/pieces/bd-v2-ter-paving-road.png",
+          "width": 64,
+          "height": 64,
+          "pixelSha256": "b94ebc7a216b33dc84018ac875f54657249fdd2c16c5aae67c3f92dfdffd7ab8",
+          "fileSha256": "29bf0009a04eb0e74f72475d8819b2e29d5e7f853737a9de7879b849cef53af4",
+          "generatorScript": "scripts/content/ogv2-beodeul-v2/generate_floors_v2.py",
+          "promptBrief": "16px 격자를 가로질러 엇갈린 저대비 로마풍 거리 포석.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v2",
+            "assetId": "tex_beodeul-ogv2-v2",
+            "sheetBlob": "731e3d802e890b4ff9115ad5f2929cdc815b536397d97854226ff3dfe06533b2",
+            "kitId": "bd-v2-ter-paving-road"
+          }
+        },
+        {
+          "id": "bd-v2-ter-plaza-flagstone",
+          "png": "tiledata/beodeul-ogv2-v2/pieces/bd-v2-ter-plaza-flagstone.png",
+          "width": 64,
+          "height": 64,
+          "pixelSha256": "f4f2a10a5195306929fc51116bc1d7706dcb864efc612dd152a6ea24b72a18aa",
+          "fileSha256": "28654a9c3cf9cd99e858dca271c3d8bc65b6470a4b0669022e40aeb79c13a507",
+          "generatorScript": "scripts/content/ogv2-beodeul-v2/generate_floors_v2.py",
+          "promptBrief": "따뜻한 황백색 트래버틴 슬래브가 4×4(64px)로 이어지는 광장 바닥.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v2",
+            "assetId": "tex_beodeul-ogv2-v2",
+            "sheetBlob": "731e3d802e890b4ff9115ad5f2929cdc815b536397d97854226ff3dfe06533b2",
+            "kitId": "bd-v2-ter-plaza-flagstone"
+          }
+        },
+        {
+          "id": "bd-v2-ter-sand-path",
+          "png": "tiledata/beodeul-ogv2-v2/pieces/bd-v2-ter-sand-path.png",
+          "width": 64,
+          "height": 64,
+          "pixelSha256": "7f671506c084f5a9af50c32b06994ea3ce24362ec0510f2c61281289ebb57312",
+          "fileSha256": "c26108b2b7ca44b58de67eabf6ccdbd3d769b2cef7c7343c14c29fd594f7173d",
+          "generatorScript": "scripts/content/ogv2-beodeul-v2/generate_floors_v2.py",
+          "promptBrief": "부드러운 모래결이 4×4(64px)로 흐르는 저대비 모래길.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v2",
+            "assetId": "tex_beodeul-ogv2-v2",
+            "sheetBlob": "731e3d802e890b4ff9115ad5f2929cdc815b536397d97854226ff3dfe06533b2",
+            "kitId": "bd-v2-ter-sand-path"
+          }
+        },
+        {
+          "id": "bd-v2-ter-yard-cobble",
+          "png": "tiledata/beodeul-ogv2-v2/pieces/bd-v2-ter-yard-cobble.png",
+          "width": 64,
+          "height": 64,
+          "pixelSha256": "b9ae7945f23bf9b5c4f047fe13593222d944489143c9297b1dd08c750264125c",
+          "fileSha256": "4e6458ec385372c16e51bab934cfcfa030fc6a520f4c4f635b8bad197d4c0027",
+          "generatorScript": "scripts/content/ogv2-beodeul-v2/generate_floors_v2.py",
+          "promptBrief": "기물과 인물을 해치지 않는 저대비 둥근 강자갈 작업 마당.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v2",
+            "assetId": "tex_beodeul-ogv2-v2",
+            "sheetBlob": "731e3d802e890b4ff9115ad5f2929cdc815b536397d97854226ff3dfe06533b2",
+            "kitId": "bd-v2-ter-yard-cobble"
+          }
+        },
+        {
+          "id": "bd-v2-ter-yard-dirt",
+          "png": "tiledata/beodeul-ogv2-v2/pieces/bd-v2-ter-yard-dirt.png",
+          "width": 64,
+          "height": 64,
+          "pixelSha256": "84f660aeec03e96790c7c1bc2bbce02fe30169a61d3737a53ee71761be15f1b9",
+          "fileSha256": "63c2eb05f0a99bdc831511cd34135a5e6646b9a708bb9ad7821466432e00db7f",
+          "generatorScript": "scripts/content/ogv2-beodeul-v2/generate_floors_v2.py",
+          "promptBrief": "광산·포도원·농가 일터에 까는 차분한 황갈색 다진 마당 흙.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v2",
+            "assetId": "tex_beodeul-ogv2-v2",
+            "sheetBlob": "731e3d802e890b4ff9115ad5f2929cdc815b536397d97854226ff3dfe06533b2",
+            "kitId": "bd-v2-ter-yard-dirt"
+          }
+        },
+        {
+          "id": "bd-v2-ter-yard-flag",
+          "png": "tiledata/beodeul-ogv2-v2/pieces/bd-v2-ter-yard-flag.png",
+          "width": 64,
+          "height": 64,
+          "pixelSha256": "5b82bc60996421ac39b6bc0b48b19eb311c3c7d6b3236702da85d863ff7aebad",
+          "fileSha256": "38527873e701d2ae75461a0dcb22764a2c6e18470e5a4dc84d22467605d2f686",
+          "generatorScript": "scripts/content/ogv2-beodeul-v2/generate_floors_v2.py",
+          "promptBrief": "은은한 풍화 결의 옅은 석회암 신전·폐허 앞뜰 판석.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v2",
+            "assetId": "tex_beodeul-ogv2-v2",
+            "sheetBlob": "731e3d802e890b4ff9115ad5f2929cdc815b536397d97854226ff3dfe06533b2",
+            "kitId": "bd-v2-ter-yard-flag"
           }
         }
       ]

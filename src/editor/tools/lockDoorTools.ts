@@ -44,18 +44,36 @@ function isLockPage(page: EventPage): boolean {
   return /_locked$/u.test(page.id) || /_open_\d+$/u.test(page.id) || (!pageHasTransfer(page) && /\(잠김\)$/u.test(page.name ?? ""));
 }
 
-/** 시작 칸에서 1칸 이내의 이동 이벤트 + 그와 맞닿은 이동 이벤트(같은 줄/열) — 두 칸 폭 문의 양쪽 반쪽이 함께 잠긴다. */
+function transferTargetMaps(event: GameEvent): Set<string> {
+  const targets = new Set<string>();
+  for (const page of event.pages ?? []) {
+    for (const command of page.commands ?? []) {
+      if (command.kind === "transfer" && typeof command.mapId === "string") targets.add(command.mapId);
+    }
+  }
+  return targets;
+}
+
+function sharesTransferTarget(a: GameEvent, b: GameEvent): boolean {
+  const ta = transferTargetMaps(a);
+  if (ta.size === 0) return false;
+  for (const id of transferTargetMaps(b)) if (ta.has(id)) return true;
+  return false;
+}
+
+/** 시작 칸에서 1칸 이내의 이동 이벤트 + 같은 목적지로 이어지는 맞닿은 이동 이벤트(같은 줄/열) — 두 칸 폭 문의 양쪽 반쪽만 함께 잠근다. */
 function findGateEvents(map: GameMap, x: number, y: number): GameEvent[] {
   const transfers = map.events.filter(isTransferEvent);
   const seeds = transfers.filter((event) => Math.abs(event.x - x) + Math.abs(event.y - y) <= 1);
   if (seeds.length === 0) return [];
-  const group = new Set<GameEvent>(seeds);
   const anchor = seeds.find((event) => event.x === x && event.y === y) ?? seeds[0]!;
+  // 시작 칸에 바로 붙은 다른 방 문까지 한꺼번에 잠기지 않게 anchor 와 같은 목적지 맵인 씨앗만 묶는다.
+  const group = new Set<GameEvent>(seeds.filter((event) => event === anchor || sharesTransferTarget(anchor, event)));
   let grew = true;
   while (grew) {
     grew = false;
     for (const event of transfers) {
-      if (group.has(event)) continue;
+      if (group.has(event) || !sharesTransferTarget(anchor, event)) continue;
       const sameLine = event.x === anchor.x || event.y === anchor.y;
       if (!sameLine) continue;
       for (const member of group) {
@@ -204,7 +222,10 @@ const lockDoor: ToolDefinition = {
         };
       });
       const commands: Command[] = [{ kind: "text", ...(speaker ? { speaker } : {}), body: (args.lockedText as string).trim() }];
-      if (stepBack) {
+      // 막힌 문 칸(부딪힘 발동)은 플레이어가 이미 문 앞 칸에 서 있으므로, stepBack 을 명시(true)하지 않은 기본값에서는 1칸 더 밀어내지 않는다.
+      const isBumpDoor = !isPassable(draft, map, gate.x, gate.y);
+      const shouldStepBack = args.stepBack === true || (stepBack && !isBumpDoor);
+      if (shouldStepBack) {
         const dir = stepBackDir(draft, map, gate, { x, y }, gateCells);
         if (dir) commands.push({ kind: "moveEvent", eventId: "@player", route: { moves: [{ kind: "move", dir }], repeat: false, wait: true } });
         else warnings.push(`문 (${gate.x},${gate.y}) 주변에 걸어서 물러설 칸이 없어 stepBack 을 넣지 않았습니다.`);

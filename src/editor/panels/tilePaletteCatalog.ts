@@ -385,9 +385,11 @@ function brushFromPrefab(card: PrefabCard, forest: boolean): BrushCard {
 }
 
 const BRUSH_LABEL_BY_ID: Readonly<Record<string, string>> = {
+  "auto:beodeul_meadow_4x4": "풀밭 4×4",
   "group:beodeul:grass": "풀밭",
   "auto:beodeul_canal_lake_47": "강",
   "auto:beodeul_road_autotile": "포석길",
+  "auto:beodeul_plaza_autotile": "광장",
   "auto:farmland": "마른 밭",
   "auto:farmland_watered": "물 대 밭",
   "auto:beodeul_farm_lane": "흙길",
@@ -832,9 +834,11 @@ function materialScore(key: string, use: PaletteUseGroupId): number {
 
 function brushRank(card: BrushCard, forestId: string | null): number {
   const dungeon = /던전|dungeon/.test(`${card.subtitle} ${card.id}`);
-  const lead = card.id === "group:beodeul:grass" ? 0
+  const lead = card.id === "auto:beodeul_meadow_4x4" ? 0
+    : card.id === "group:beodeul:grass" ? 0.5
     : card.id === "auto:beodeul_canal_lake_47" ? 1
     : card.id === "auto:beodeul_road_autotile" ? 2
+    : card.id === "auto:beodeul_plaza_autotile" ? 2.5
     : card.id === forestId ? 3
     : card.kind === "autotile" ? 10
     : card.kind === "group" ? 16

@@ -19,6 +19,7 @@ import { tilesetLookSignature } from "@/assets/tilesetLooks";
 import type { TilesetDef } from "@/project/types";
 import { decodeDataUrlBytes } from "@/project/persistence/core/dataUrl";
 import { canvasPng, type CanvasPng } from "@/util/canvasPngDataUrl";
+import { withInlineAsset } from "@/assets/inlineAssetStore";
 
 export const TILE_GRAFT_IMAGE_BAKED_EVENT = "oprn:tileset-graft-image-baked";
 
@@ -202,7 +203,7 @@ function ensureGraftImageBake(
   const existing = inFlightBakes.get(cacheKey);
   if (existing) return existing;
   const generation = cacheGeneration;
-  const pending = bakeGraftedTilesetImage(tileset, baseUrl)
+  const pending = bakeGraftedTilesetImage(tileset, baseUrl, uploadedGraftSourceUrl, skippedGraftSources())
     .then((png) => {
       if (!png || generation !== cacheGeneration) return null;
       const { dataUrl } = png;
@@ -239,10 +240,11 @@ async function bakeGraftedTilesetImage(
   tileset: GraftBakeSnapshot,
   baseUrl: string,
   resolveUploadedSource: (key: string) => string | null = uploadedGraftSourceUrl,
+  skipped: ReadonlySet<string> = NO_SKIPPED_SOURCES,
 ): Promise<CanvasPng | null> {
   const grafts = activeTileGrafts(tileset);
   if (grafts.length === 0) return null;
-  const sourceKeys = [...new Set(grafts.map((graft) => graft.sourceChipset))];
+  const sourceKeys = [...new Set(grafts.map((graft) => graft.sourceChipset))].filter((key) => !skipped.has(key));
   const [base, ...sources] = await Promise.all([
     loadImage(baseUrl),
     ...sourceKeys.map((key) => loadChipsetSourceImage(key, resolveUploadedSource)),
@@ -255,7 +257,7 @@ async function bakeGraftedTilesetImage(
     const image = sources[index];
     if (image) sourceByKey.set(key, image);
   });
-  const canvas = createGraftedTilesetCanvas(tileset, base, (key) => sourceByKey.get(key) ?? null);
+  const canvas = createGraftedTilesetCanvas(tileset, base, (key) => sourceByKey.get(key) ?? null, skipped);
   if (!canvas) return null;
   try {
     return await canvasPng(canvas);
@@ -269,6 +271,14 @@ export function bakeSnapshotGraftedTilesetImage(tileset: TilesetDef, baseUrl: st
   const snapshot = snapshotGraftBake(tileset);
   const urls = new Map(sourceUrls);
   return bakeGraftedTilesetImage(snapshot, baseUrl, key => urls.get(key) ?? null).then((png) => png?.dataUrl ?? null);
+}
+
+// 내보내기 플레이어는 맵이 안 쓰는 번들 이식 소스를 싣지 않는다(unusedGraftSourceTextureKeysForProject). 미리보기 베이크(맵 화면 오프닝·타이틀 배경)가
+// 그 소스를 1,800장 넘게 요청해 모두 404 가 나고, 「소스가 하나라도 없으면 실패」라 맵 화면에 이식 칸이 끝내 빠졌다(VQA #8/#9). 편집기는 빈 집합이다.
+const NO_SKIPPED_SOURCES: ReadonlySet<string> = new Set();
+let skippedGraftSources: () => ReadonlySet<string> = () => NO_SKIPPED_SOURCES;
+export function setSkippedGraftSourceResolver(resolve: () => ReadonlySet<string>): void {
+  skippedGraftSources = resolve;
 }
 
 // 번들이 아닌 이식 소스(프로젝트 업로드 그림판 — 생성 건물 시트 등) → URL. 프로젝트를 아는 쪽(tilesetImage.ts)이 등록한다.
@@ -286,7 +296,8 @@ async function loadChipsetSourceImage(textureKey: string, resolveUploadedSource 
     console.warn(`[tileGrafts] 알 수 없는 소스 타일 그림판 textureKey: ${textureKey}`);
     return null;
   }
-  const image = await loadImage(`/${path}`);
+  // 번들 경로는 withInlineAsset 으로 푼다 — 그냥 `/assets/…` 로 부르면 하위 폴더에 올린 플레이어(…/game/player.html)에서 404 가 났다(VQA #8).
+  const image = await loadImage(withInlineAsset(`/${path}`));
   if (!image) return null;
   if (!isColorKeyedChipsetTextureKey(textureKey)) return image;
   return createTransparentColorKeyCanvas(textureKey, image) ?? image;

@@ -7,8 +7,8 @@ import {
   TILE_FRAME_COUNT,
   unusedGraftSourceTextureKeysForProject,
 } from "@/assets/bundled";
-import { graftedTilesetImageUrl, setUploadedGraftSourceUrlResolver } from "@/assets/tileGraftImageCache";
-import { withInlineAsset } from "@/assets/inlineAssetStore";
+import { graftedTilesetImageUrl, setSkippedGraftSourceResolver, setUploadedGraftSourceUrlResolver } from "@/assets/tileGraftImageCache";
+import { isExportAssetMode, withInlineAsset } from "@/assets/inlineAssetStore";
 import { activeTileGraftSourceChipsets, setUploadedGraftGeometryResolver, tileGraftsTextureSuffix, uploadedGraftGeometryIn } from "@/assets/tileGrafts";
 import { sliceChipsetBandSources } from "@/assets/chipsetTextureBands";
 import { bakeTilesetTextureCanvas, tilesetTextureNeedsBake } from "@/assets/tileGraftTexture";
@@ -40,6 +40,8 @@ export function tilesetBaseImageUrl(tileset: TilesetDef, project?: Project): str
 }
 
 setUploadedGraftGeometryResolver((sourceChipset) => uploadedGraftGeometryIn(store.getCurrent().tilesets, sourceChipset));
+const NO_SKIPPED_GRAFT_SOURCES: ReadonlySet<string> = new Set();
+setSkippedGraftSourceResolver(() => isExportAssetMode() ? unusedGraftSourceTextureKeysForProject(store.getCurrent()) : NO_SKIPPED_GRAFT_SOURCES);
 setUploadedGraftSourceUrlResolver((textureKey) => {
   const asset = store.getCurrent().assets.uploaded[textureKey];
   const url = asset ? uploadedAssetUrl(asset) : "";
@@ -129,7 +131,8 @@ export function ensureTilesetTexture(scene: Phaser.Scene, tileset: TilesetDef): 
     }
   }
   sceneMissing?.delete(textureKey);
-  const canvas = bakeTilesetTextureCanvas(scene, tileset, baseKey);
+  // 맵이 안 쓰는 이식 소스는 일부러 싣지 않는다 — 부팅마다 「1802장을 찾지 못해」 경고가 떠 진짜 빠진 소스를 가렸다(VQA #9).
+  const canvas = bakeTilesetTextureCanvas(scene, tileset, baseKey, unusedBundledSources);
   if (!canvas) return baseKey;
 
   // addCanvas 는 캔버스 전체를 getImageData 로 읽는다. 한 장으로 addImage 하면 2048 을 넘는 시트

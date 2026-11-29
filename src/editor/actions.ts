@@ -43,6 +43,7 @@ import { applyMapDeletions, planMapDeletion, planMapDeletions, type MapDeletionB
 import { resizedTileStacks } from "@/project/mapOverlayTiles";
 import { remapExtraLayers } from "@/project/mapLayers";
 import { extendMapLower, refitExtendedMapEdges } from "@/project/mapGroundFill";
+import { clampMapDoorsToMapSize } from "@/project/mapDoorKinds";
 export {
   eraseTile,
   eraseTilesBulk,
@@ -323,6 +324,7 @@ function applyResizeMap(mapId: MapId, width: number, height: number): void {
     // 명명 로케이션은 새 크기 안으로 자르고 **지우지 않는다** — 이벤트 조건·인카운터 참조가
     // 조용히 끊기면 안 된다. 완전히 밖으로 나간 것은 경계 1×1 로 남고 lint 가 알린다.
     clampLocationsToMapSize(m, width, height);
+    clampMapDoorsToMapSize(m, width, height);
   }, { scope: "map", mapId });
 }
 

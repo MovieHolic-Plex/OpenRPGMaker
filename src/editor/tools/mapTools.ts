@@ -51,6 +51,7 @@ import { stampRectHouseKit } from "@/editor/houseKit";
 import { resizedTileStacks } from "@/project/mapOverlayTiles";
 import { EXTRA_LAYER_KEYS, compactMapLayers, cropExtraLayers, layerTileAt, setLayerTileAt, setShadowAt, shadowAt, type TileLayerNo } from "@/project/mapLayers";
 import { extendMapLower, refitExtendedMapEdges } from "@/project/mapGroundFill";
+import { clampMapDoorsToMapSize } from "@/project/mapDoorKinds";
 import { kitIdForSmallHouseMaterial, type SmallHouseMaterial } from "@/editor/content/dbExtractedHouseTemplate";
 import { recommendMapBgm } from "@/assets/bgmThemeRecommendation";
 import { isCatalogBgmAvailable } from '@/assets/audioResourceCatalog';
@@ -2817,6 +2818,7 @@ const resizeMapTool: ToolDefinition = {
     if (nextUpperStacks) map.upperTileStacks = nextUpperStacks;
     else delete map.upperTileStacks;
     refitExtendedMapEdges(map, draft.tilesets, 0, 0, oldW, oldH);
+    clampMapDoorsToMapSize(map, width, height);
     return { summary: `${map.name} 크기 변경 ${oldW}×${oldH} → ${width}×${height}`, data: { mapId: map.id, width, height } };
   },
 };

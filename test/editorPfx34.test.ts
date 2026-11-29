@@ -278,6 +278,24 @@ describe("editorPanelsSuite3", () => {
         expect(resolveBattleLook({ preset: "line" }).retroWindow).toBe(true);
         expect(resolveBattleLook({ preset: "veil" }).retroWindow).toBe(false);
       });
+
+      it("몬스터 대치 글꼴: 생략 시 테마 기본 폴백, 명시 시 dark 기본 테마·측면 프리셋과 겹쳐도 보존", () => {
+        expect(resolveBattleLook({ preset: "icons" }).monsterFontStack).toBeUndefined();
+        expect(resolveBattleLook({ preset: "icons", monsterTheme: "classic" }).monsterFontStack).toBeUndefined();
+        expect(resolveBattleLook({ preset: "icons", monsterTheme: "glass" }).monsterFontStack).toBe(resolveFontStack("system-sans"));
+        expect(resolveBattleLook({ preset: "icons", monsterTheme: "gold" }).monsterFontStack).toBe(resolveFontStack("myeongjo"));
+
+        expect(normalizeBattleLook({ preset: "icons", font: "rounded" })).toEqual({ preset: "icons", font: "rounded" });
+        const darkExplicit = resolveBattleLook({ preset: "icons", monsterTheme: "dark", font: "rounded" });
+        expect(darkExplicit.monsterTheme).toBe("dark");
+        expect(darkExplicit.monsterFontStack).toBe(resolveFontStack("rounded"));
+        expect(darkExplicit.monsterCustomized).toBe(true);
+
+        const goldExplicit = resolveBattleLook({ preset: "icons", monsterTheme: "gold", font: "rounded" });
+        expect(goldExplicit.monsterTheme).toBe("gold");
+        expect(goldExplicit.monsterFontStack).toBe(resolveFontStack("rounded"));
+        expect(goldExplicit.monsterCustomized).toBe(true);
+      });
     });
     describe("자료집 전투 화면 탭 — 전투 화면 꾸미기", () => {
       beforeEach(() => {

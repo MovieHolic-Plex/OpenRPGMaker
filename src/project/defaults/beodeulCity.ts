@@ -98,6 +98,18 @@ export const BEODEUL_CAPITAL_KIT_PREFIX = "bd-capital-";
 export const BEODEUL_DUNGEON_THEME2_BASE = 33664;
 /** 주제 2 꼬리의 오토타일(2026-11-09): 설원 밟힌 눈길(폴른 스타 서리나루 길·광장). 기존 사본에도 주제 2 칸과 함께 들어간다. */
 export const BEODEUL_THEME2_AUTOTILE_IDS = ["beodeul_snow_road"];
+/** v2 저대비 바닥·47-블롭 오토타일(59,776~60,799, 2026-11-29): 풀밭 4×4 · 길 포석 · 광장 판석 · 모랫길 · 마당 흙 판석. */
+export const BEODEUL_V2_FLOOR_AUTOTILE_IDS: readonly string[] = [
+  "beodeul_meadow_4x4",
+  "beodeul_road_autotile",
+  "beodeul_plaza_autotile",
+  "beodeul_sand_autotile",
+  "beodeul_yard_flag_dirt",
+];
+export const BEODEUL_V2_FLOOR_GROUP_IDS: readonly string[] = [
+  "beodeul:paving",
+  "beodeul:sand",
+];
 /** 고른 조각 키트 id 머리. 번들이 소유한다(기존 사본에서 같은 id 는 번들 것으로 바꾼다). */
 export const BEODEUL_PICK_KIT_PREFIX = "bd-pick-";
 /**
@@ -350,7 +362,7 @@ function mergeShippedFarm(tileset: TilesetDef, withDungeon = true, withWall = tr
   for (const shipped of data().autotileGroups as unknown as AutotileGroup[]) {
     if (!BEODEUL_FARM_AUTOTILE_IDS.includes(shipped.id) && !(withDungeon && BEODEUL_DUNGEON_AUTOTILE_IDS.includes(shipped.id))
       && !(withGap && isBeodeulDungeonGapAutotile(shipped.id)) && !(withYard && BEODEUL_YARD_AUTOTILE_IDS.includes(shipped.id))
-      && !(withTheme2 && BEODEUL_THEME2_AUTOTILE_IDS.includes(shipped.id))) continue;
+      && !(withTheme2 && (BEODEUL_THEME2_AUTOTILE_IDS.includes(shipped.id) || BEODEUL_V2_FLOOR_AUTOTILE_IDS.includes(shipped.id)))) continue;
     const i = groups.findIndex(group => group.id === shipped.id);
     if (i < 0) { groups.push(structuredClone(shipped)); changed = true; }
     else if (JSON.stringify(groups[i]) !== JSON.stringify(shipped)) { groups[i] = structuredClone(shipped); changed = true; }
@@ -361,7 +373,7 @@ function mergeShippedFarm(tileset: TilesetDef, withDungeon = true, withWall = tr
   for (const shipped of data().tileGroups as unknown as TileGroupMetadata[]) {
     if (!shipped.id.startsWith("beodeul:farm") && !(withDungeon && shipped.id === "beodeul:dungeon_ceiling")
       && !(withWall && shipped.id.startsWith("beodeul:town_wall")) && !(withGap && (shipped.id.startsWith("beodeul:dungeon_gap") || shipped.id.startsWith("beodeul:dungeon_theme"))) && !(withYard && shipped.id.startsWith("beodeul:yard"))
-      && !(withCapital && shipped.id.startsWith("beodeul:capital"))) continue;
+      && !(withCapital && shipped.id.startsWith("beodeul:capital")) && !(withTheme2 && BEODEUL_V2_FLOOR_GROUP_IDS.includes(shipped.id))) continue;
     const i = tileGroups.findIndex(group => group.id === shipped.id);
     if (i < 0) { tileGroups.push(structuredClone(shipped)); groupsChanged = true; }
     else if (JSON.stringify(tileGroups[i]) !== JSON.stringify(shipped)) { tileGroups[i] = structuredClone(shipped); groupsChanged = true; }
