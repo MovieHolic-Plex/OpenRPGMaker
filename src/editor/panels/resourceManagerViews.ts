@@ -22,6 +22,7 @@ import { jsonEqual } from "@/util/structuralJson";
 import { makeSvgIcon, type SvgIconName } from "@/editor/panels/tileToolbarIcons";
 import { deckIcon } from "./aiDeckIcons";
 import { monsterResourceStatus } from "./monsterResourcePresentation";
+import { keepScrollOnPress } from "@/editor/panels/databaseListVirtualizer";
 import { dedupeListedProfiles, makeResourcePreviewGrid, resourceKindFromUpload, uploadedResourceKindLabel } from "./resourceManagerUtils";
 
 export type UploadedAssetActions = {
@@ -69,11 +70,23 @@ type FilterTab = "all" | "uploaded" | "builtin";
 
 let currentViewMode: ViewMode = "grid";
 let currentFilterTab: FilterTab = "all";
+// 같은 분류를 다시 그릴 때 쪽 번호가 0으로 돌아가면, 저장해 둔 scrollTop 이 다른 쪽의 항목에 붙는다.
+const galleryPages = new Map<string, number>();
+
+function galleryPageKey(kind: string): string {
+  return `${kind}:${currentFilterTab}`;
+}
+
+/** 다른 분류로 옮기거나 소재 관리를 새로 열면 갤러리는 첫 쪽부터 보인다. 같은 분류를 다시 그릴 때만 쪽을 이어 간다. */
+export function resetResourceGalleryPages(): void {
+  galleryPages.clear();
+}
 
 /** 갤러리 탭·보기는 모듈에 남는다. 시험이 다음 케이스에 「내 업로드」를 넘기지 않게 되돌린다. */
 export function resetResourceManagerViewForTests(): void {
   currentViewMode = "grid";
   currentFilterTab = "all";
+  galleryPages.clear();
 }
 
 // Raw registration projection mirrors listMonsterResources (including upload masking).
@@ -145,7 +158,11 @@ export function refreshResourceWorkbenchCategories(container: HTMLElement): void
   if (!previous) return;
   const project = store.getCurrent();
   const options = { ...previous, profiles: project.resourceProfiles, uploaded: Object.values(project.assets.uploaded) };
-  container.querySelector(".rm-category-list")?.replaceWith(resourceCategoryList(options, resourceManagerMonsterCount(project)));
+  const current = container.querySelector<HTMLElement>(".rm-category-list");
+  const scrollTop = current?.scrollTop ?? 0;
+  const next = resourceCategoryList(options, resourceManagerMonsterCount(project));
+  current?.replaceWith(next);
+  if (scrollTop > 0) next.scrollTop = scrollTop;
   workbenches.set(container, options);
 }
 
@@ -502,6 +519,7 @@ function resourceCategoryList(options: ResourceWorkbenchOptions, monsterTotal: n
       }));
     }
   }
+  keepScrollOnPress(list);
   return list;
 }
 
@@ -518,10 +536,12 @@ function resourceEntryList(
     attrs: { type: "search", placeholder: "리소스 검색 (이름, ID)", "aria-label": "리소스 검색" } });
   const pills = el("div", { class: "rm-filter-pills" });
   const list = el("div", { class: "rm-entry-list rm-modern-entry-list", dataset: { testid: "resource-entry-list" } });
+  // 그리드·리스트 어느 쪽이든 카드를 눌러도 이 상자의 scrollTop 은 포커스 때문에 움직이지 않는다.
+  keepScrollOnPress(list);
   const pager = el("div", { attrs: { "aria-label": "리소스 페이지" } });
   Object.assign(pager.style, { display: "flex", gap: "8px", alignItems: "center", flexShrink: "0" });
   const label = el("span", { attrs: { role: "status" } });
-  let page = 0;
+  let page = galleryPages.get(galleryPageKey(selectedKind)) ?? 0;
   let initial = true;
   let activeNode: HTMLElement | undefined;
   let cleanups: Array<() => void> = [];
@@ -585,6 +605,9 @@ function resourceEntryList(
       if (index >= 0) page = Math.floor(index / RESOURCE_GALLERY_PAGE_SIZE);
     }
     initial = false; page = Math.max(0, Math.min(page, Math.ceil(filtered.length / RESOURCE_GALLERY_PAGE_SIZE) - 1));
+    galleryPages.set(galleryPageKey(selectedKind), page);
+    // 다시 그린 뒤 예전 scrollTop 을 넣어도 되는지는 같은 보기(격자·목록)·쪽·거르기·검색어일 때뿐이다(resourceManager.ts).
+    list.dataset.galleryView = `${currentViewMode}\u0000${currentFilterTab}\u0000${page}\u0000${query}`;
     previous.disabled = page === 0; next.disabled = (page + 1) * RESOURCE_GALLERY_PAGE_SIZE >= filtered.length;
     label.textContent = filtered.length ? `${page * RESOURCE_GALLERY_PAGE_SIZE + 1}–${Math.min((page + 1) * RESOURCE_GALLERY_PAGE_SIZE, filtered.length)} / ${filtered.length}` : "0 / 0";
     // 넘길 쪽이 없으면 쪽 넘김을 보이지 않는다(0 / 0 과 꺼진 이전·다음은 정보가 없다).

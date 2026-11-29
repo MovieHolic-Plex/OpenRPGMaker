@@ -126,6 +126,9 @@ export function listDatabaseResourceOptions(
   kind: DatabaseResourcePickerKind,
   project: Project
 ): readonly DatabaseResourceOption[] {
+  // 음악·효과음 목록은 프로젝트 밖(설치된 BGM 팩·CDN 설정)에 따라 달라진다. 도장에 그것이 없으니 캐시하지 않는다 —
+  // 캐시하면 팩 설치를 마친 뒤에도 고르기 창이 설치 전 목록을 돌려준다.
+  if (kind === "music" || kind === "sound") return buildDatabaseResourceOptions(kind, project);
   const stamp = resourceOptionStamp(project);
   const cached = resourceOptionCache.get(project);
   if (cached?.stamp === stamp) {

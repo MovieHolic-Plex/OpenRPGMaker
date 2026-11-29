@@ -76,6 +76,110 @@ describe("resource workbench catalog and DOM boundaries", () => {
     expect(listMonsterResources).toHaveBeenCalledTimes(2);
   });
 
+  it("keeps the category list scrolled when the shell is rebuilt, and the gallery only when the kind stays", () => {
+    renderResourceManager(root, "picture");
+    const category = () => root.querySelector<HTMLElement>(".rm-category-list")!;
+    const gallery = () => root.querySelector<HTMLElement>('[data-testid="resource-entry-list"]')!;
+    category().scrollTop = 48;
+    gallery().scrollTop = 180;
+    renderResourceManager(root);
+    expect(category().scrollTop).toBe(48);
+    expect(gallery().scrollTop).toBe(180);
+
+    category().scrollTop = 48;
+    gallery().scrollTop = 180;
+    const monster = [...root.querySelectorAll<HTMLButtonElement>(".rm-category-row")]
+      .find((button) => button.getAttribute("aria-label") === "몬스터");
+    expect(monster).toBeTruthy();
+    monster!.click();
+    expect(root.querySelector<HTMLElement>(".rm-category-list")!.scrollTop).toBe(48);
+    expect(root.querySelector<HTMLElement>('[data-testid="resource-entry-list"]')!.scrollTop).toBe(0);
+  });
+
+  it("restores the gallery page before the saved offset when the same kind is redrawn", () => {
+    const project = store.getCurrent();
+    for (let index = 0; index < 170; index += 1) project.assets.uploaded[`picture-${index}`] = uploaded(`picture-${index}`);
+    renderResourceManager(root, "picture");
+    const next = () => root.querySelector<HTMLButtonElement>('[data-testid="resource-page-next"]')!;
+    const previous = () => root.querySelector<HTMLButtonElement>('[data-testid="resource-page-prev"]')!;
+    const gallery = () => root.querySelector<HTMLElement>('[data-testid="resource-entry-list"]')!;
+    const pageLabel = () => root.querySelector('[aria-label="리소스 페이지"] span')!;
+    next().click();
+    next().click();
+    expect(pageLabel().textContent).toContain("161");
+    gallery().scrollTop = 180;
+    renderResourceManager(root);
+    expect(pageLabel().textContent).toContain("161");
+    expect(gallery().scrollTop).toBe(180);
+    previous().click();
+    expect(pageLabel().textContent).toContain("81");
+  });
+
+  it("does not let a pending gallery restore land on a page the user turned to before the next frame", () => {
+    const frames: FrameRequestCallback[] = [];
+    vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => { frames.push(callback); return frames.length; });
+    const project = store.getCurrent();
+    for (let index = 0; index < 170; index += 1) project.assets.uploaded[`picture-${index}`] = uploaded(`picture-${index}`);
+    renderResourceManager(root, "picture");
+    const gallery = () => root.querySelector<HTMLElement>('[data-testid="resource-entry-list"]')!;
+    gallery().scrollTop = 180;
+    renderResourceManager(root);
+    expect(gallery().scrollTop).toBe(180);
+    root.querySelector<HTMLButtonElement>('[data-testid="resource-page-next"]')!.click();
+    expect(gallery().scrollTop).toBe(0);
+    for (const frame of frames.splice(0)) frame(0);
+    expect(gallery().scrollTop).toBe(0);
+  });
+
+  it("does not let a pending gallery restore land after switching between grid and list", () => {
+    const frames: FrameRequestCallback[] = [];
+    vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => { frames.push(callback); return frames.length; });
+    const project = store.getCurrent();
+    for (let index = 0; index < 90; index += 1) project.assets.uploaded[`picture-${index}`] = uploaded(`picture-${index}`);
+    renderResourceManager(root, "picture");
+    const gallery = () => root.querySelector<HTMLElement>('[data-testid="resource-entry-list"]')!;
+    gallery().scrollTop = 180;
+    renderResourceManager(root);
+    expect(gallery().scrollTop).toBe(180);
+    root.querySelector<HTMLButtonElement>('[aria-label="리스트 뷰"]')!.click();
+    expect(gallery().scrollTop).toBe(0);
+    for (const frame of frames.splice(0)) frame(0);
+    expect(gallery().scrollTop).toBe(0);
+  });
+
+  it("opens another category on its first page and does not carry the old offset into a different page", () => {
+    const project = store.getCurrent();
+    for (let index = 0; index < 170; index += 1) project.assets.uploaded[`picture-${index}`] = uploaded(`picture-${index}`);
+    renderResourceManager(root, "picture");
+    const gallery = () => root.querySelector<HTMLElement>('[data-testid="resource-entry-list"]')!;
+    const pageLabel = () => root.querySelector('[aria-label="리소스 페이지"] span')!.textContent ?? "";
+    const category = (label: string) => [...root.querySelectorAll<HTMLButtonElement>(".rm-category-row")]
+      .find((button) => button.getAttribute("aria-label") === label)!;
+    root.querySelector<HTMLButtonElement>('[data-testid="resource-page-next"]')!.click();
+    expect(pageLabel()).toMatch(/^81/);
+    category("몬스터").click();
+    category("그림").click();
+    expect(pageLabel()).toMatch(/^1–/);
+
+    // 첫 쪽에서 내려 둔 자리는, 새로 가져온 그림 쪽(셋째 쪽)으로 넘어가 다시 그릴 때 따라가지 않는다.
+    gallery().scrollTop = 180;
+    renderResourceManager(root, undefined, "picture-169");
+    expect(pageLabel()).not.toMatch(/^1–/);
+    expect(gallery().scrollTop).toBe(0);
+  });
+
+  it("does not let a press on a gallery card pull the list scroll back up", async () => {
+    const uploads = Array.from({ length: 90 }, (_, index) => uploaded(`picture-${index}`));
+    render("picture", [], uploads);
+    const list = root.querySelector<HTMLElement>('[data-testid="resource-entry-list"]')!;
+    const card = list.querySelector<HTMLElement>(".rm-asset-card")!;
+    list.scrollTop = 180;
+    card.dispatchEvent(new Event("pointerdown", { bubbles: true }));
+    list.scrollTop = 0;
+    await Promise.resolve();
+    expect(list.scrollTop).toBe(180);
+  });
+
   it("bounds both layouts and preserves gallery nodes/scroll on selection, including a late import", async () => {
     const uploads = Array.from({ length: 241 }, (_, i) => uploaded(`picture-${i}`));
     render("picture", [], uploads, "picture-240");

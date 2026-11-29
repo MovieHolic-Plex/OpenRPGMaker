@@ -1703,6 +1703,74 @@ describe("editorPanelsSuite19", () => {
         }
       });
 
+      it("puts the scroll position back after a press moves it", async () => {
+        const restore = installFakeDom();
+        try {
+          const list = createVirtualList<number>({
+            items: [1, 2, 3],
+            renderRow: (value) => el("button", { text: String(value) }),
+          });
+          const container = list.element;
+          document.body.append(container);
+          container.scrollTop = 400;
+          const button = container.querySelector("button");
+          if (!button) throw new Error("expected a row button");
+          button.dispatchEvent(new Event("pointerdown", { bubbles: true }));
+          container.scrollTop = 0;
+          await Promise.resolve();
+          expect(container.scrollTop).toBe(400);
+        } finally {
+          restore();
+        }
+      });
+
+      it("does not undo a scroll caused by focus moving to another row after the press", async () => {
+        const restore = installFakeDom();
+        try {
+          const list = createVirtualList<number>({
+            items: [1, 2, 3],
+            renderRow: (value) => el("button", { text: String(value) }),
+          });
+          const container = list.element;
+          document.body.append(container);
+          const [pressed, other] = [...container.querySelectorAll("button")];
+          if (!pressed || !other) throw new Error("expected two row buttons");
+          container.scrollTop = 400;
+          pressed.dispatchEvent(new Event("pointerdown", { bubbles: true }));
+          other.focus();
+          container.scrollTop = 50;
+          await Promise.resolve();
+          expect(document.activeElement).toBe(other);
+          expect(container.scrollTop).toBe(50);
+        } finally {
+          restore();
+        }
+      });
+
+      it("still restores when the control focused before the press keeps focus until the default focus runs", async () => {
+        const restore = installFakeDom();
+        try {
+          const list = createVirtualList<number>({
+            items: [1, 2, 3],
+            renderRow: (value) => el("button", { text: String(value) }),
+          });
+          const container = list.element;
+          document.body.append(container);
+          const [previous, pressed] = [...container.querySelectorAll("button")];
+          if (!previous || !pressed) throw new Error("expected two row buttons");
+          previous.focus();
+          container.scrollTop = 400;
+          pressed.dispatchEvent(new Event("pointerdown", { bubbles: true }));
+          // 기본 포커스가 아직 옮겨지지 않았다 — 누르기 전의 행이 그대로 포커스를 가진 채 스크롤만 움직였다.
+          container.scrollTop = 0;
+          await Promise.resolve();
+          expect(document.activeElement).toBe(previous);
+          expect(container.scrollTop).toBe(400);
+        } finally {
+          restore();
+        }
+      });
+
       it("renders grid rows with columns: spacers cover full rows and the CSS var is set", () => {
         const restore = installFakeDom();
         try {

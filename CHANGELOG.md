@@ -6,6 +6,37 @@
 
 <!-- releases -->
 
+## 0.449.0 — 2026-11-29
+
+### 주요 변경
+
+- **wizarding-world** — calibrate floors to Beodeul low-contrast standard and add object-gen-v2 terrain rules (#5479) (`4265cf0`)
+- **opening,battle** — blueprint camera drift, base-aware graft sources, boot warnings, restore backdrop fx frames (#5476) (`d4a7a73`)
+- **editor** — keep resource gallery scroll when selecting (#5467) (`5f720d4`)
+
+### 기능
+
+- **wizarding-world** — calibrate floors to Beodeul low-contrast standard and add object-gen-v2 terrain rules (#5479) (`4265cf0`)
+
+### 수정
+
+- **opening,battle** — blueprint camera drift, base-aware graft sources, boot warnings, restore backdrop fx frames (#5476) (`d4a7a73`)
+- **editor** — keep resource gallery scroll when selecting (#5467) (`5f720d4`)
+
+## 0.448.1 — 2026-11-29
+
+### 주요 변경
+
+- **editor** — remove the canvas status strip and style assistant choice buttons (#5449) (`c205ca4`)
+- **editor** — tidy the assistant header, menu, and error card (#5457) (`3f5222f`)
+- **battle** — overlap the intro with a shorter cover (#5468) (`d909c53`)
+
+### 수정
+
+- **editor** — remove the canvas status strip and style assistant choice buttons (#5449) (`c205ca4`)
+- **editor** — tidy the assistant header, menu, and error card (#5457) (`3f5222f`)
+- **battle** — overlap the intro with a shorter cover (#5468) (`d909c53`)
+
 ## 0.448.0 — 2026-11-29
 
 ### 주요 변경

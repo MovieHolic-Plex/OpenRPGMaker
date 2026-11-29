@@ -27,7 +27,8 @@ export function tilesetTextureNeedsBake(tileset: TilesetDef): boolean {
 export function bakeTilesetTextureCanvas(
   scene: Phaser.Scene,
   tileset: TilesetDef,
-  baseKey: string
+  baseKey: string,
+  expectedMissing?: ReadonlySet<string>
 ): HTMLCanvasElement | null {
   const base = resolveBakeBase(scene, tileset, baseKey);
   if (!base) return null;
@@ -37,7 +38,7 @@ export function bakeTilesetTextureCanvas(
   }
   return createGraftedTilesetCanvas(tileset, base, (sourceChipset) =>
     resolveGraftSourceImage(scene, sourceChipset)
-  );
+  , expectedMissing);
 }
 
 // 베이스 시트: 사용자 투명색이 있으면 raw 원본에 색상키 적용(기존 선례),
