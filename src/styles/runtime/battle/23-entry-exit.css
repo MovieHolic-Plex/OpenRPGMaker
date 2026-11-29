@@ -11,10 +11,10 @@
 
 /* ---- 진입: 필드가 빨려 들어간다 ----------------------------------------------------------
    Phaser 캔버스에 직접 건다. transform 대신 개별 속성(scale·rotate)을 써서 스케일 매니저가 쓰는
-   인라인 스타일과 겹치지 않는다. 플래시(340) + 닫힘(260) = 600ms 안에 끝난다. */
+   인라인 스타일과 겹치지 않는다. 플래시(180) + 닫힘(210) = 390ms 안에 끝난다. */
 .battle-encounter-swirl {
   /* 선형 + 앞당긴 키프레임: 닫히는 막대 뒤가 아니라 플래시 동안 보이게 대부분을 앞에서 당긴다. */
-  animation: battle-encounter-swirl 600ms linear forwards;
+  animation: battle-encounter-swirl 390ms linear forwards;
   transform-origin: 50% 50%;
 }
 :has(> .battle-encounter-swirl) {
@@ -29,7 +29,7 @@
 
 /* 두 번 치는 흰 플래시 — 한 번짜리 감쇠는 "화면이 하얘졌다"로만 읽혔다. */
 .battle-transition-overlay.battle-transition-overlay[data-battle-transition-phase="flash"] .battle-transition-flash {
-  animation: battle-encounter-flash 340ms linear both;
+  animation: battle-encounter-flash 180ms linear both;
 }
 @keyframes battle-encounter-flash {
   0% { opacity: 0; }
@@ -49,14 +49,14 @@
 
 /* ---- 진입: 유리 뼈대 인트로 ----------------------------------------------------------------
    커버가 걷히는 **동안** 시작한다(예전엔 걷힌 뒤 → 빈 배경 330ms). 적은 검은 실루엣으로 미끄러져 와
-   멈추는 순간 번쩍이며 색을 입는다. 합계 120 + 2×90 + 700 = 1000ms < 인트로 홀드 1200ms. */
+   멈추는 순간 번쩍이며 색을 입는다. 첫 명령(약 800ms) 전에 끝나게 짧게 둔다. */
 .battle-scene[data-battle-ui-style="classic"][data-battle-skin-family="glass"][data-battle-director-step="intro"] .battle-backdrop {
-  animation: battle-entry-backdrop 900ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  animation: battle-entry-backdrop 360ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
   animation-delay: 0ms;
 }
 .battle-scene[data-battle-ui-style="classic"][data-battle-skin-family="glass"][data-battle-director-step="intro"] .battle-enemy {
-  animation: battle-entry-enemy 700ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
-  animation-delay: calc(120ms + var(--enemy-index, 0) * 90ms);
+  animation: battle-entry-enemy 280ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  animation-delay: calc(40ms + var(--enemy-index, 0) * 24ms);
 }
 @keyframes battle-entry-backdrop {
   from { filter: brightness(1.6); transform: scale(1.22); }
@@ -71,13 +71,13 @@
 /* 실루엣은 그림에만 건다. 노드(.battle-enemy) 전체에 brightness(0) 을 걸면 이름표·HP·상태 칩·조준 괄호까지 검게 칠해져
    「검은 막대·검은 사각 조각」으로 보였다(2026-11-10 fs-vqa-today, 늑대전 첫 프레임·보스 등장). 그림 쪽은 노드와 같은 길이·지연·이징이다. */
 .battle-scene[data-battle-ui-style="classic"][data-battle-skin-family="glass"][data-battle-director-step="intro"] .battle-enemy > .battle-enemy-image {
-  animation: battle-entry-enemy-silhouette 700ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
-  animation-delay: calc(120ms + var(--enemy-index, 0) * 90ms);
+  animation: battle-entry-enemy-silhouette 280ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  animation-delay: calc(40ms + var(--enemy-index, 0) * 24ms);
 }
 /* 이름표는 색을 입는 순간(72%)까지 숨겨 두고 그때 나타난다. */
 .battle-scene[data-battle-ui-style="classic"][data-battle-skin-family="glass"][data-battle-director-step="intro"] .battle-enemy > :not(.battle-enemy-image) {
-  animation: battle-entry-enemy-chrome 700ms steps(1, end) both;
-  animation-delay: calc(120ms + var(--enemy-index, 0) * 90ms);
+  animation: battle-entry-enemy-chrome 280ms steps(1, end) both;
+  animation-delay: calc(40ms + var(--enemy-index, 0) * 24ms);
 }
 @keyframes battle-entry-enemy-silhouette {
   0%, 55% { filter: brightness(0); }

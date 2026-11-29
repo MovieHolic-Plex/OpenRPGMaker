@@ -1,27 +1,26 @@
 /* ── 등장 연출(인트로) ──
-   포켓몬처럼 "화면이 걷히고 → 적이 튀어나오고 → 정보 패널이 미끄러져 들어온" 뒤에야
-   커맨드가 열린다. 인트로 동안(시퀀서가 1.2초 점유) 커맨드/컨트롤은 숨긴다. */
+   적이 들어오고 패널이 앉는 동안 커맨드는 숨긴다. 첫 명령은 커버와 겹친 약 800ms 예산
+   (BATTLE_ENTRY_FEEL_MS)이 끝나면 열린다. */
 .battle-scene[data-battle-director-step="intro"] .battle-command-host {
   visibility: hidden;
 }
 
-/* 안무는 진입 커버가 걷힌 뒤(--battle-reveal-ms) 시작한다. 마운트와 동시에 돌리면 블라인드 뒤에서
-   절반이 소진되고, 필드 페이드가 커버 열림과 겹쳐 "이중 페이드" 가 됐다(2026-09-14 실측). 필드
-   페이드는 커버가 그 일을 하므로 뺐다. 합계는 시퀀서 인트로 홀드(1200ms) 안: 300+480+420 = 1200. */
+/* 등장은 리빌이 열리는 동안 시작해 첫 명령(커버 약 390ms + 남은 예산 410ms) 전에 도착한다.
+   마운트와 동시에 돌리면 블라인드 뒤에서 소진된다. 지연은 리빌보다 짧아 막대가 걷히는 동안 보인다. */
 .battle-scene[data-battle-director-step="intro"] .battle-enemy {
-  animation: battle-intro-enemy 620ms cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
-  animation-delay: calc(var(--battle-reveal-ms, 300ms) + 120ms + var(--enemy-index, 0) * 80ms);
+  animation: battle-intro-enemy 220ms cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+  animation-delay: calc(80ms + var(--enemy-index, 0) * 20ms);
 }
 
 .battle-scene[data-battle-director-step="intro"] .battle-actor-group .battle-actor {
-  animation: battle-intro-ally 550ms ease-out both;
-  animation-delay: calc(var(--battle-reveal-ms, 300ms) + 60ms + var(--actor-index, 0) * 60ms);
+  animation: battle-intro-ally 200ms ease-out both;
+  animation-delay: calc(60ms + var(--actor-index, 0) * 16ms);
 }
 
 .battle-scene[data-battle-director-step="intro"] .battle-enemy-list-panel,
 .battle-scene[data-battle-director-step="intro"] .battle-party {
-  animation: battle-intro-panel 420ms ease-out both;
-  animation-delay: calc(var(--battle-reveal-ms, 300ms) + 480ms);
+  animation: battle-intro-panel 180ms ease-out both;
+  animation-delay: 200ms;
 }
 
 @keyframes battle-intro-enemy {

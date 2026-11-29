@@ -111,6 +111,10 @@ export interface BattleDomOptions {
    * 보이지 않는 전투가 흘러가지 않게 한다. 미루는 동안에도 DOM 은 한 번 그려져(syncView) 준비 문이 첫 프레임 그림을 모은다.
    */
   readonly deferStart?: boolean;
+  /** true 면 마운트 중 루트 포커스를 하지 않는다. 진입 커버가 걷히기 직전에 호출부가 포커스를 준다. */
+  readonly deferFocus?: boolean;
+  /** 커버가 이미 쓴 시간. 첫 인트로 홀드에서 빼 리빌과 겹친다. */
+  readonly introElapsedMs?: () => number;
   readonly showEventText?: (request: Extract<BattleEventPauseSnapshot, { kind: "text" }>, signal: AbortSignal) => Promise<void>;
   readonly showEventChoices?: (request: BattleEventChoiceSnapshot, signal: AbortSignal) => Promise<number>;
   readonly onDestroy?: () => void;
@@ -399,11 +403,13 @@ export function mountBattleScene(options: BattleDomOptions): BattleDomController
     deferUntilBattleReady(preloadRetroMotionSe);
   }
   syncPlaybackStatus();
-  // 씬이 붙으면 포커스를 씬 안으로 가져온다 — 없으면 인트로·명령 국면 내내 activeElement 가
-  // BODY 라 보조기술 컨텍스트가 필드에 남고 씬 스코프 포커스 링이 절대 보이지 않는다.
-  queueMicrotask(() => {
-    if (root.isConnected && !root.contains(document.activeElement)) root.focus({ preventScroll: true });
-  });
+  // 커버가 없는 마운트(편집기 전투 테스트)만 지금 포커스한다. 필드 진입은 커버가 걷히기 직전에
+  // 호출부가 포커스한다 — 여기서 하면 막대가 닫히는 동안 스타일·레이아웃이 한 프레임 멈춘다.
+  if (!options.deferFocus) {
+    queueMicrotask(() => {
+      if (root.isConnected && !root.contains(document.activeElement)) root.focus({ preventScroll: true });
+    });
+  }
   // 필드가 루트에 붙은 뒤에만 배경 변수를 비출 수 있다(battleField 생성 시점에는 부모가 없다).
   syncSceneBackdropVar(field);
   if (options.fieldBackdropUrl) {
@@ -859,6 +865,7 @@ export function mountBattleScene(options: BattleDomOptions): BattleDomController
     // battle-feel r2: 보스(쓰러짐 연출 bossSink) 등장은 실루엣 → 땅울림 → 색 입기로 1.4초를 쓴다 — 커버가 걷힌 뒤 다 보이게 인트로를 늘린다.
     interludeScale: () => (steadyPace ? BATTLE_STEADY_INTERLUDE_SCALE : root.dataset.battleMotion === "retro" ? BATTLE_RETRO_INTERLUDE_SCALE : undefined),
     introHoldMs: () => (root.dataset.battleMotion === "retro" && field.querySelector(".battle-enemy[data-collapse='bossSink']") ? BATTLE_BOSS_INTRO_MS : undefined),
+    introElapsedMs: options.introElapsedMs,
     motionTempo: () => motionTempo,
     // 상성 문장은 모든 스킨이 말한다(포켓몬은 문장만, 그 밖은 피해 숫자 뒤에 덧붙임 — battleDirectorDom.withEffectiveness).
     // 단, 상성 알림을 끈 게임(battleStaging.effectivenessFeedback = hide)은 말하지 않는다.
