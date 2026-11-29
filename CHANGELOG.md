@@ -6,6 +6,28 @@
 
 <!-- releases -->
 
+## 0.443.0 — 2026-11-29
+
+### 주요 변경
+
+- **player** — replace ESC hub title backdrop with field dim and opaque cards (#5436) (`57fe8b6`)
+- **update** — 앱 업데이트 확인·지금 업데이트 버튼 클릭 시 즉시 반응하고 진행 상태·설치 창이 바로 표시되도록 개선했습니다. (#5432) (`33cc953`)
+- **ai** — 드래그 영역 NPC 실패·조수 패널 헤더 UI 수정 및 구형 모델용 레거시 가드 deprecated (#5428) (`e06366d`)
+- **release** — 데모 굽기 3.2배 가속 · 릴리스 업로드 9병렬 · auto-release sparse 체크아웃 (#5435) (`d2dd877`)
+
+### 기능
+
+- **player** — replace ESC hub title backdrop with field dim and opaque cards (#5436) (`57fe8b6`)
+
+### 수정
+
+- **ai** — 드래그 영역 NPC 실패·조수 패널 헤더 UI 수정 및 구형 모델용 레거시 가드 deprecated (#5428) (`e06366d`)
+- **update** — 앱 업데이트 확인·지금 업데이트 버튼 클릭 시 즉시 반응하고 진행 상태·설치 창이 바로 표시되도록 개선했습니다. (#5432) (`33cc953`)
+
+### 성능
+
+- **release** — 데모 굽기 3.2배 가속 · 릴리스 업로드 9병렬 · auto-release sparse 체크아웃 (#5435) (`d2dd877`)
+
 ## 0.442.0 — 2026-11-29
 
 ### 주요 변경
