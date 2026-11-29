@@ -418,56 +418,61 @@ function pickForestKit(cards: readonly PrefabCard[]): string | null {
 export type BrushPreview = {
   readonly columns: number;
   readonly tiles: readonly number[];
-  /** 같은 칸의 윗그림. 없으면 -1. 풀 위의 꽃·나무처럼 두 장을 겹친다. */
+  /** 같은 칸의 윗그림. 없으면 -1. 풀 위의 꽃처럼 두 장을 겹친다. */
   readonly overlays: readonly number[];
+  /** 같은 칸에 아래부터 얹는 그림. 숲은 수관이 여러 겹이다. */
+  readonly stacks?: readonly (readonly number[])[];
 };
 
-const SCENE_W = 8;
-const SCENE_H = 8;
+const SCENE_W = 4;
+const SCENE_H = 4;
 
-/** 브러시 카드 윗면. 풀 위에 오토타일 마스크로 강·길을 얹거나, 킷을 두 그루 찍는다. */
+const RIVER = ["..WW", "WWWW", "WWWW", "..WW"];
+const COBBLE = [".PP.", ".PP.", "PPPP", "...."];
+const DIRT_LANE = ["....", "PPPP", "PPPP", "...."];
+const SAND_PATH = ["P...", "PP..", ".PP.", "..PP"];
+const SNOW_PATH = ["....", "....", "PPPP", "PPPP"];
+const SHORE = ["WWWW", "WWWW", "WW..", "...."];
+const YARD = ["PPPP", "PPPP", "PPPP", "PPPP"];
+const FIELD = ["SSSS", "SSSS", "SSSS", "SSSS"];
+const FIELD_WET = ["SSSS", "SSSS", "SSSS", "SSS."];
+
+/** 브러시 카드 윗면. 재료마다 다른 꼴이고, 숲은 수관이 칸을 채운다. */
 export function brushPreviewMosaic(tileset: TilesetDef, card: BrushCard): BrushPreview {
   const ground = previewGroundTile(tileset, card.paintTile);
-  if (card.prefab && (card.title === "숲 심기" || /나무|숲/.test(`${card.title} ${card.prefab.name}`))) {
-    return forestScene(card.prefab, ground);
-  }
+  if (card.title === "숲 심기" && card.prefab) return forestScene(tileset, card.prefab.kit, ground);
   const terrain = card.terrain;
   if (terrain?.kind === "autotile" && terrain.autotileGroupId) {
     const group = tileset.autotileGroups?.find((item) => item.id === terrain.autotileGroupId);
-      if (group && card.use === "water") return shapedAutotile(group, ground, [
-        "........",
-        "...WW...",
-        "...WW...",
-        "WWWWWWWW",
-        "WWWWWWWW",
-        "...WW...",
-        "...WW...",
-        "........",
-      ]);
-    if (group && card.use === "path") return shapedAutotile(group, ground, [
-        "........",
-        ".PP.....",
-        ".PP.....",
-        ".PPPPPP.",
-        ".PPPPPP.",
-        "........",
-        "........",
-        "........",
-      ]);
-    if (group && card.use === "earth") return grassScene(tileset, ground);
+    if (group) return autotileScene(tileset, card, group, ground);
   }
+  if (card.prefab) return kitPortrait(card.prefab.kit, ground);
   if (card.use === "earth" || /풀밭|잔디/.test(card.title)) return grassScene(tileset, ground);
-  if (card.prefab) return forestScene(card.prefab, ground);
   return flatScene(card.paintTile);
+}
+
+function autotileScene(tileset: TilesetDef, card: BrushCard, group: AutotileGroup, ground: number): BrushPreview {
+  const name = `${card.title} ${card.terrain?.name ?? ""} ${group.name} ${group.id}`;
+  if (/경작|밭|farmland/i.test(name)) {
+    return shapedAutotile(group, ground, /물\s*준|watered/i.test(name) ? FIELD_WET : FIELD);
+  }
+  if (/풀밭|잔디|grass/i.test(name) && !/호숫가|가장자리|물가/.test(name)) return grassScene(tileset, ground);
+  if (/호숫가|물가|lakeshore|shore/i.test(name)) return shapedAutotile(group, ground, SHORE);
+  if (card.use === "water" || /강|호수|운하|용암|늪/.test(name)) return shapedAutotile(group, ground, RIVER);
+  if (/모랫길|sand/i.test(name)) return shapedAutotile(group, ground, SAND_PATH);
+  if (/흙길|lane/i.test(name)) return shapedAutotile(group, ground, DIRT_LANE);
+  if (/눈길|snow/i.test(name)) return shapedAutotile(group, ground, SNOW_PATH);
+  if (/마당/.test(name)) return shapedAutotile(group, ground, YARD);
+  if (card.use === "path" || /길|포석|판석/.test(name)) return shapedAutotile(group, ground, COBBLE);
+  return shapedAutotile(group, ground, FIELD);
 }
 
 function shapedAutotile(group: AutotileGroup, ground: number, rows: readonly string[]): BrushPreview {
   const columns = rows[0]?.length ?? SCENE_W;
-  const on = rows.map((row) => [...row].map((ch) => ch === "W" || ch === "P"));
+  const on = rows.map((row) => [...row].map((ch) => ch !== "." && ch !== " "));
   const eight = group.variantMap["255"] !== undefined;
   const tiles: number[] = [];
   const overlays: number[] = [];
-  let cell = 0;
   for (let y = 0; y < on.length; y += 1) {
     for (let x = 0; x < columns; x += 1) {
       if (!on[y]?.[x]) tiles.push(ground);
@@ -477,7 +482,6 @@ function shapedAutotile(group: AutotileGroup, ground: number, rows: readonly str
         tiles.push(autotileVariantForMask(group, mask, x, y) ?? canonical ?? ground);
       }
       overlays.push(-1);
-      cell += 1;
     }
   }
   return { columns, tiles, overlays };
@@ -504,7 +508,7 @@ function grassScene(tileset: TilesetDef, ground: number): BrushPreview {
   const tiles = Array.from({ length: SCENE_W * SCENE_H }, () => ground);
   const overlays = Array.from({ length: tiles.length }, () => -1);
   const flowers = flowerDecals(tileset);
-  const spots = [SCENE_W + 2, SCENE_W * 3 + 5, SCENE_W * 5 + 3];
+  const spots = [1, SCENE_W + 2, SCENE_W * 2 + 1];
   flowers.slice(0, spots.length).forEach((tile, index) => {
     const at = spots[index];
     if (at !== undefined && at < overlays.length) overlays[at] = tile;
@@ -512,14 +516,73 @@ function grassScene(tileset: TilesetDef, ground: number): BrushPreview {
   return { columns: SCENE_W, tiles, overlays };
 }
 
-function forestScene(card: PrefabCard, ground: number): BrushPreview {
-  const kit = card.kit;
-  const kitW = Math.max(1, kit.width || kit.rows[0]?.tiles.length || 1);
+function forestScene(tileset: TilesetDef, kit: SectionStructureKitDef, ground: number): BrushPreview {
+  const kits = forestTreeKits(tileset, kit);
   const columns = SCENE_W;
   const tiles = Array.from({ length: columns * SCENE_H }, () => ground);
   const overlays = Array.from({ length: tiles.length }, () => -1);
-  stampKit(tiles, overlays, kit, columns, 0, 1, ground);
-  stampKit(tiles, overlays, kit, columns, Math.max(kitW + 1, 4), 2, ground);
+  const stacks = Array.from({ length: tiles.length }, () => [] as number[]);
+  const spots: readonly (readonly [number, number])[] = [
+    [0, -1], [2, -1],
+    [-1, 0], [1, 0],
+    [0, 1], [2, 1],
+  ];
+  spots.forEach(([x, y], index) => {
+    stampStack(stacks, kits[index % kits.length] ?? kit, columns, x, y);
+  });
+  return { columns, tiles, overlays, stacks };
+}
+
+function stampStack(
+  stacks: number[][],
+  kit: SectionStructureKitDef,
+  columns: number,
+  originX: number,
+  originY: number,
+): void {
+  const height = Math.max(1, kit.height || kit.rows.length);
+  const width = Math.max(1, kit.width || kit.rows[0]?.tiles.length || 1);
+  for (let y = 0; y < height; y += 1) {
+    const row = kit.rows[y];
+    for (let x = 0; x < width; x += 1) {
+      const gx = originX + x;
+      const gy = originY + y;
+      if (gx < 0 || gy < 0 || gx >= columns) continue;
+      const index = gy * columns + gx;
+      const pile = stacks[index];
+      if (!pile) continue;
+      const upper = row?.upperTiles?.[x];
+      const lower = row?.tiles[x];
+      if (typeof lower === "number" && lower >= 0) pile.push(lower);
+      if (typeof upper === "number" && upper >= 0) pile.push(upper);
+    }
+  }
+}
+
+function forestTreeKits(tileset: TilesetDef, primary: SectionStructureKitDef): readonly SectionStructureKitDef[] {
+  const kits: SectionStructureKitDef[] = [];
+  const seen = new Set<string>();
+  const consider = (kit: SectionStructureKitDef): void => {
+    if (seen.has(kit.id) || kits.length >= 4) return;
+    if (kit.width < 2 || kit.width > 4 || kit.height < 3 || kit.height > 6) return;
+    seen.add(kit.id);
+    kits.push(kit);
+  };
+  consider(primary);
+  for (const kit of tileset.structureKits ?? []) {
+    if (kit.kind !== "section" || !kit.id.startsWith("bd-tree-")) continue;
+    consider(kit);
+  }
+  return kits.length > 0 ? kits : [primary];
+}
+
+function kitPortrait(kit: SectionStructureKitDef, ground: number): BrushPreview {
+  const columns = SCENE_W;
+  const tiles = Array.from({ length: columns * SCENE_H }, () => ground);
+  const overlays = Array.from({ length: tiles.length }, () => -1);
+  const width = Math.max(1, kit.width || kit.rows[0]?.tiles.length || 1);
+  const height = Math.max(1, kit.height || kit.rows.length || 1);
+  stampKit(tiles, overlays, kit, columns, Math.floor((columns - width) / 2), Math.max(0, Math.floor((SCENE_H - height) / 2)), ground);
   return { columns, tiles, overlays };
 }
 

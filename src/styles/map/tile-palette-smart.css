@@ -168,7 +168,8 @@
 
 .palette-card-window.is-brush,
 .palette-card-grid.is-brush {
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: repeat(3, 64px);
+  justify-content: start;
   gap: 6px;
 }
 
@@ -416,10 +417,11 @@
 .palette-brush-card {
   flex-direction: column;
   align-items: stretch;
-  text-align: left;
-  padding: 0 0 8px;
-  gap: 6px;
-  border-radius: 14px;
+  width: 64px;
+  text-align: center;
+  padding: 0 0 3px;
+  gap: 2px;
+  border-radius: 8px;
   background: var(--bg-raised);
   border-color: var(--border-subtle);
   box-shadow: var(--shadow-pop);
@@ -427,14 +429,13 @@
 }
 
 .palette-brush-preview {
-  display: grid;
-  grid-auto-rows: minmax(0, 1fr);
-  gap: 0;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
   overflow: hidden;
-  border-radius: 14px 14px 0 0;
+  border-radius: 8px 8px 0 0;
   background-color: transparent;
   background-image: none;
 }
@@ -446,8 +447,7 @@
 
 .palette-brush-scene {
   display: block;
-  width: 100%;
-  height: 100%;
+  flex: none;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
 }
@@ -470,17 +470,20 @@
 }
 
 .palette-brush-card .palette-card-name {
-  display: block;
+  display: -webkit-box;
   flex: none;
   width: 100%;
-  max-height: none;
+  max-height: 26px;
   overflow: hidden;
+  padding: 0 3px;
   color: var(--text-1);
-  text-align: left;
+  font: 600 10px/13px var(--font-ui, sans-serif);
+  text-align: center;
   text-overflow: ellipsis;
-  white-space: nowrap;
-  -webkit-line-clamp: unset;
-  -webkit-box-orient: unset;
+  white-space: normal;
+  word-break: keep-all;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
 }
 
 .palette-brush-badge {

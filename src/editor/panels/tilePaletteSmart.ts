@@ -46,8 +46,8 @@ export const PALETTE_CARD_ROW_PX = 80;
 const CARD_GAP_PX = 4;
 /** 낱장 타일 격자의 열. 브러시 카드는 BRUSH_COLUMNS. */
 export const CARD_COLUMNS = 4;
-export const BRUSH_COLUMNS = 2;
-export const BRUSH_CARD_ROW_PX = 168;
+export const BRUSH_COLUMNS = 3;
+export const BRUSH_CARD_ROW_PX = 96;
 /** 시트에서 잘라 내는 칸. 이보다 크면 큰 시트의 background-size 가 텍스처 한도를 넘긴다. */
 export const PALETTE_THUMB_PX = 32;
 const SEARCH_DELAY_MS = 120;
@@ -893,7 +893,7 @@ function tilesetBitmap(url: string): HTMLImageElement {
 }
 
 /** 브러시 미리보기는 칸을 CSS 격자로 늘리지 않는다. 정수 화소로 한 장에 그린 뒤 픽셀 배율로 키운다. */
-function brushScene(tileset: TilesetDef, mosaic: { readonly columns: number; readonly tiles: readonly number[]; readonly overlays?: readonly number[] }): HTMLElement {
+function brushScene(tileset: TilesetDef, mosaic: { readonly columns: number; readonly tiles: readonly number[]; readonly overlays?: readonly number[]; readonly stacks?: readonly (readonly number[])[] }): HTMLElement {
   const columns = Math.max(1, mosaic.columns);
   const rows = Math.max(1, Math.ceil(mosaic.tiles.length / columns));
   const cell = Math.max(1, tileset.tileSize || 16);
@@ -903,8 +903,10 @@ function brushScene(tileset: TilesetDef, mosaic: { readonly columns: number; rea
   canvas.height = rows * cell;
   canvas.setAttribute("aria-hidden", "true");
   const frame = el("span", { class: "palette-brush-preview", attrs: { "aria-hidden": "true" } });
-  frame.style.aspectRatio = `${columns} / ${rows}`;
   frame.append(canvas);
+  const displayCell = cell > 16 ? 16 : cell;
+  canvas.style.width = `${columns * displayCell}px`;
+  canvas.style.height = `${rows * displayCell}px`;
   const paint = (image: CanvasImageSource): void => {
     const context = canvas.getContext("2d");
     if (!context) return;
@@ -919,6 +921,7 @@ function brushScene(tileset: TilesetDef, mosaic: { readonly columns: number; rea
       const dx = (index % columns) * cell;
       const dy = Math.floor(index / columns) * cell;
       drawTile(tile, dx, dy);
+      for (const extra of mosaic.stacks?.[index] ?? []) drawTile(extra, dx, dy);
       drawTile(mosaic.overlays?.[index] ?? -1, dx, dy);
     });
   };
