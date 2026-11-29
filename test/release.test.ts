@@ -949,6 +949,14 @@ describe("releaseTooling", () => {
         run: true,
         matchedFiles: ["src/project/collision.ts"],
       });
+      expect(shouldRunPrDemoBake(["src/project/eventDrafts.ts"])).toEqual({
+        run: true,
+        matchedFiles: ["src/project/eventDrafts.ts"],
+      });
+      expect(shouldRunPrDemoBake(["src/project/types/events.ts", "src/project/persistence/electronRepository.ts"])).toEqual({
+        run: false,
+        matchedFiles: [],
+      });
       expect(shouldRunPrDemoBake(["src/editor/tools/jrpgChapterTools.ts"])).toEqual({
         run: true,
         matchedFiles: ["src/editor/tools/jrpgChapterTools.ts"],

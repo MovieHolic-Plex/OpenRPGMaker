@@ -54,23 +54,18 @@ const DEMO_CACHE_FLAGSHIP_EXACT = new Set([
   "assets/bgm-release-v1.json",
 ]);
 
-/** PR ci-fast 조건부 bake:demos 가드가 추가로 감시하는 번들 타일셋 JSON·에디터 데모 빌더·코어 충돌/맵 모듈. */
+/** PR ci-fast 조건부 bake:demos 가드가 추가로 감시하는 번들 타일셋 JSON·에디터 데모 빌더·실행 가능한 src/project 코어 모듈. */
 const PR_DEMO_BAKE_ASSET_PATTERN = /^src\/assets\/[^/]+(?:Tileset|Sheet|Looks|Spec)\.json$/u;
 const PR_DEMO_BAKE_EXTRA_PREFIXES = Object.freeze([
   "src/editor/tools/",
 ]);
 const PR_DEMO_BAKE_EXTRA_EXACT = new Set([
   "src/editor/lootFeedback.ts",
-  "src/project/collision.ts",
-  "src/project/objectFootprint.ts",
-  "src/project/mapLayers.ts",
-  "src/project/tilesetSurface.ts",
-  "src/project/webExport.ts",
 ]);
 
 /**
  * PR 변경 파일 목록을 보고 ci-fast 단계에서 대표 데모 굽기(`bake:demos --no-bgm`)를 돌려야 하는지 판정한다.
- * 타일셋·데모·에디터 빌더 도구·직렬화·코어 충돌 경로와 무관한 일반 UI/문서 PR 은 0초 건너뛴다.
+ * 타일셋·데모·에디터 빌더 도구·실행 가능한 src/project 코어와 무관한 일반 UI/문서/타입 전용 PR 은 0초 건너뛴다.
  */
 export function shouldRunPrDemoBake(changedFiles = []) {
   const matchedFiles = [];
@@ -79,6 +74,7 @@ export function shouldRunPrDemoBake(changedFiles = []) {
     if (!normalized) continue;
     if (
       isDemoCacheInputRelevant(normalized, "flagship")
+      || (normalized.startsWith("src/project/") && isDemoCacheInputRelevant(normalized, "graph"))
       || PR_DEMO_BAKE_ASSET_PATTERN.test(normalized)
       || PR_DEMO_BAKE_EXTRA_PREFIXES.some((prefix) => normalized.startsWith(prefix))
       || PR_DEMO_BAKE_EXTRA_EXACT.has(normalized)

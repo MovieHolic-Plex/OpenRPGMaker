@@ -159,11 +159,11 @@ function trackingIssue(repo) {
   return Number(url.split("/").pop());
 }
 
-function notify(repo, text) {
+function notify(repo, text, { retryTransient = false } = {}) {
   try {
     const number = trackingIssue(repo);
     const runUrl = process.env.GITHUB_RUN_ID ? `${process.env.GITHUB_SERVER_URL}/${repo}/actions/runs/${process.env.GITHUB_RUN_ID}` : "";
-    gh(["issue", "comment", String(number), "--body", `${text}${runUrl ? `\n\n실행: ${runUrl}` : ""}`], { retryTransient: false });
+    gh(["issue", "comment", String(number), "--body", `${text}${runUrl ? `\n\n실행: ${runUrl}` : ""}`], { retryTransient });
     return number;
   } catch (error) {
     console.error(`[release-scheduled] 알림 실패: ${error.message}`);
@@ -445,9 +445,23 @@ function readRecoveryAttemptedShas(repo, tag, sinceIso) {
     if (!Array.isArray(found)) return null;
     const exact = found.find((issue) => issue.title === ISSUE_TITLE);
     if (!exact) return [];
-    const qs = sinceIso ? `per_page=100&since=${encodeURIComponent(sinceIso)}` : "per_page=100";
-    const comments = ghJson(["api", `repos/${repo}/issues/${exact.number}/comments?${qs}`, "-q", "[.[].body]"]);
-    if (!Array.isArray(comments)) return null;
+    const comments = [];
+    const sinceParam = sinceIso ? `&since=${encodeURIComponent(sinceIso)}` : "";
+    const maxPages = 50;
+    let truncated = false;
+    for (let page = 1; page <= maxPages; page += 1) {
+      const batch = ghJson([
+        "api",
+        `repos/${repo}/issues/${exact.number}/comments?per_page=100&page=${page}${sinceParam}`,
+        "-q",
+        "[.[].body]",
+      ]);
+      if (!Array.isArray(batch)) return null;
+      comments.push(...batch);
+      if (batch.length < 100) break;
+      if (page === maxPages) truncated = true;
+    }
+    if (truncated) return null;
     return [...parseRecoveryAttemptedShas(comments, tag)];
   } catch {
     return null;
@@ -486,7 +500,14 @@ function tryRecoverDraft(repo, inputs, now, { dryRun }) {
   if (dispatched === null) {
     return { ...plan, dispatched: false, error: "desktop-release 복구 디스패치 실패" };
   }
-  return { ...plan, dispatched: true };
+  // 디스패치 성공 직후, 선택적 요약 파일 기록보다 먼저 복구 마커를 영속 기록한다.
+  // 일시적 502/504 에도 마커가 누락되지 않도록 재시도하며(Set 기반 멱등), 실패한 디스패치는 기록하지 않는다.
+  const notifiedIssue = notify(
+    repo,
+    `${plan.tag} 초안 자동 복구: ${plan.reason}. desktop-release 를 source_ref=${plan.sourceRef.slice(0, 9)} 로 다시 실행한다.\n<!-- draft-recovery tag=${plan.tag} source_ref=${plan.sourceRef} -->`,
+    { retryTransient: true },
+  );
+  return { ...plan, dispatched: true, notifiedIssue };
 }
 
 let exitCode = 0;
@@ -506,17 +527,12 @@ if (decision.release && !args.dryRun) {
   try {
     const recovery = tryRecoverDraft(repo, inputs, now, { dryRun: args.dryRun });
     record.draftRecovery = recovery;
+    if (recovery.notifiedIssue) record.notifiedIssue = recovery.notifiedIssue;
     const note = recovery.dispatched
       ? `\n초안 자동 복구: ${recovery.tag} → desktop-release 디스패치 (source_ref=${recovery.sourceRef.slice(0, 9)}, ${recovery.reason})\n`
       : `\n초안 복구 판정: ${recovery.recover ? "건조 실행(디스패치 생략)" : "대기/생략"} (${recovery.reason})\n`;
     console.log(note.trim());
     if (args.summary) appendFileSync(args.summary, note);
-    if (recovery.dispatched) {
-      record.notifiedIssue = notify(
-        repo,
-        `${recovery.tag} 초안 자동 복구: ${recovery.reason}. desktop-release 를 source_ref=${recovery.sourceRef.slice(0, 9)} 로 다시 실행한다.\n<!-- draft-recovery tag=${recovery.tag} source_ref=${recovery.sourceRef} -->`,
-      );
-    }
   } catch (error) {
     console.error(`[release-scheduled] 초안 복구 확인 실패: ${error.message}`);
   }
