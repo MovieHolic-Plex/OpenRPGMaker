@@ -15,9 +15,9 @@ export type Tool = "paint" | "fill" | "collision" | "event" | "erase" | "select"
 export type PaintShape = "pen" | "rect" | "round";
 export type Layer = "lower" | "upper" | "event";
 /**
- * 기물 레이어(내부 이름 upper)에서 무엇을 단위로 고치는가.
- * - "object": 찍힌 기물(map.structurePlacements) 하나를 통째로 고르고 옮기고 지운다. 팔레트는 기물 패널.
- * - "tile": 예전 상위 레이어처럼 칸마다 칠한다(「타일 · 고급」). 팔레트는 칩셋 타일.
+ * upper 층을 무엇으로 보는가 — 레이어 전환의 「상위」와 「기물」이 같은 upper 층을 나눠 쓴다.
+ * - "tile": 「상위」. 예전 상위 레이어처럼 칸마다 칠한다. 팔레트는 칩셋 타일. (기본)
+ * - "object": 「기물」. 찍힌 기물(map.structurePlacements) 하나 — 바닥·상위 타일의 묶음 — 를 통째로 고르고 옮기고 지운다.
  * 바닥·이벤트 레이어는 이 값을 읽지 않는다.
  */
 export type UpperEditUnit = "object" | "tile";
@@ -260,7 +260,7 @@ class EditorStateStore {
     selectedEventPageId: null,
     selection: null,
     selectedStructureId: null,
-    upperEditUnit: "object",
+    upperEditUnit: "tile",
     pendingEventCoordinate: null,
     clipboard: null,
     pastePreview: null,

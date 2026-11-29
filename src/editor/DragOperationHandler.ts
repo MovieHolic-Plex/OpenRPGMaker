@@ -121,7 +121,7 @@ export class DragOperationHandler {
     if (!isInsideMapPoint(point, map)) return false;
     const state = editorState.get();
     // 기물 모드에서 놓을 것을 고르지 않았으면 왼쪽 클릭은 「기물 고르기」다. 빈 칸이면 고르기를 푼다.
-    // 칠하기로 흘려보내지 않는다 — 기물 칸에서 칸 단위 칠하기는 「타일 · 고급」에서만 한다.
+    // 칠하기로 흘려보내지 않는다 — 칸 단위 칠하기는 「바닥」·「상위」에서 한다.
     if (objectModePointerIntent(state) === "select") {
       const placement = structurePlacementAt(map, point.x, point.y);
       editorState.set({ selectedStructureId: placement?.id ?? null, ...(state.selection ? { selection: null } : {}) });

@@ -1,7 +1,7 @@
+import "@/styles/shell/object-palette.css";
 import { el } from "@/util/dom";
 import { isObjectEditMode } from "@/editor/objectEditMode";
 import { createLeftPropsPane } from "@/editor/panels/leftPropsPane";
-import { makeUpperEditUnitToggle } from "@/editor/panels/upperEditUnitToggle";
 import { editorState } from "@/editor/editorState";
 import type { Layer } from "@/editor/editorState";
 import { recentTilesView, recordRecentTile } from "@/editor/panels/tileBrushTools";
@@ -393,17 +393,6 @@ export function renderTilePalette(container: HTMLElement): void {
   }
 
   const body = makePaletteSurface({ map, state, tileLayer, tileset, retainedSheet: inPlace ? inPlace.sheet : null });
-  if (tileLayer === "upper") {
-    // 기물 칸을 칸 단위로 칠하는 중 — 같은 자리의 토글로 기물 단위로 돌아간다.
-    // 쉬운 팔레트(지형 카드)는 칩셋 머리를 숨긴다(is-plain) — 그때는 맨 위에 작은 머리 줄을 둬 돌아갈 길이 늘 보이게 한다.
-    const sectionHead = body.root.querySelector('[data-testid="tile-section-header"]');
-    if (sectionHead && !sectionHead.classList.contains("is-plain")) sectionHead.append(makeUpperEditUnitToggle());
-    else body.root.prepend(el("div", {
-      class: "upper-tile-mode-head",
-      dataset: { testid: "upper-tile-mode-head" },
-      children: [el("strong", { text: "기물 · 칸 단위" }), makeUpperEditUnitToggle()],
-    }));
-  }
   let liveShell: Element = shell;
   if (inPlace && body.sheetSlot) {
     swapPaneAroundSheet(inPlace.pane, inPlace.sheet, body.root, body.sheetSlot);
@@ -444,7 +433,7 @@ function renderObjectPalette(container: HTMLElement, focusSnapshot: ReturnType<t
     dataset: { testid: "palette-work-pane-objects" },
   });
   if (map) appendStandaloneMapHeader(pane, map);
-  objectPalettePane ??= createLeftPropsPane({ headAccessory: makeUpperEditUnitToggle });
+  objectPalettePane ??= createLeftPropsPane();
   pane.append(objectPalettePane.root);
   shell.append(pane);
   mountPaletteShell(container, shell);
@@ -1398,14 +1387,14 @@ export function selectPaletteTile(index: number): void {
     editorState.set({
       activePaletteStamp: null,
       layer: nextLayer,
-      // 칩셋 타일 하나를 고른 것은 칸 단위로 칠하겠다는 뜻이다 — 기물 칸으로 넘어가도 「타일 · 고급」으로 연다.
+      // 칩셋 타일 하나를 고른 것은 칸 단위로 칠하겠다는 뜻이다 — 상위 타일이면 「상위」(칸 단위)로 연다.
       ...(nextLayer === "upper" ? { upperEditUnit: "tile" as const, activeInteractivePropId: null } : {}),
       selectedTile: index,
       ...(switchToPaint ? { tool: "paint" as const } : {}),
     });
     if (nextLayer !== state.layer && !tileset?.autotileGroups?.some(g=>g.id==='worldmap-brush-grass-sea')) {
       toast(
-        nextLayer === "upper" ? "기물 칸 타일 — 「타일 · 고급」으로 칸마다 칠합니다" : "바닥 타일 — 바닥 레이어 편집으로 전환",
+        nextLayer === "upper" ? "상위 레이어 타일 — 상위 레이어 편집으로 전환" : "하위 레이어 타일 — 하위 레이어 편집으로 전환",
         "ok"
       );
     }

@@ -11,7 +11,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { editorState } from "@/editor/editorState";
 import { resetMapEditHistory, undoMapEdit } from "@/editor/mapEditHistory";
-import { isObjectEditMode, objectModePointerIntent, objectPlacementArmed } from "@/editor/objectEditMode";
+import { editSurfaceOf, editSurfacePatch, isObjectEditMode, objectModePointerIntent, objectPlacementArmed } from "@/editor/objectEditMode";
 import { paintTargetLayer, paintTilesBulk } from "@/editor/tileActions";
 import { structureKitUnitCells } from "@/editor/harnessSuggestion/structureKitModel";
 import {
@@ -142,9 +142,16 @@ describe("레이어 전환의 기물 칸 판정", () => {
     expect(objectModePointerIntent({ ...base, layer: "lower", activePaletteStamp: null })).toBe("none");
   });
 
-  it("기본 상태는 바닥 레이어 + 기물 단위다 — 바닥 칠하기가 첫 행동으로 바로 된다", () => {
-    const fresh = editorState.get();
-    expect(fresh.upperEditUnit === "object" || fresh.upperEditUnit === "tile").toBe(true);
+  it("전환 줄 「바닥 | 상위 | 기물 | 이벤트」 — 상위는 칸 단위, 기물은 같은 upper 층의 기물 단위", () => {
+    expect(editSurfaceOf({ layer: "upper", upperEditUnit: "tile" })).toBe("upper");
+    expect(editSurfaceOf({ layer: "upper", upperEditUnit: "object" })).toBe("objects");
+    expect(editSurfaceOf({ layer: "lower", upperEditUnit: "object" })).toBe("lower");
+    expect(editSurfacePatch("objects")).toMatchObject({ layer: "upper", upperEditUnit: "object" });
+    expect(editSurfacePatch("upper")).toMatchObject({ layer: "upper", upperEditUnit: "tile", selectedStructureId: null });
+    expect(isObjectEditMode({ ...editSurfacePatch("upper"), tool: "paint" } as never)).toBe(false);
+  });
+
+  it("바닥 레이어에서는 기물 단위 판정이 끼어들지 않는다", () => {
     editorState.set({ layer: "lower" });
     expect(objectModePointerIntent(editorState.get())).toBe("none");
   });

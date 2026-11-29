@@ -190,7 +190,7 @@ export function reorderStructureObject(mapId: MapId, placementId: string, direct
   return { ok: true, placementId, message: direction === "front" ? "앞으로 보냈습니다." : "뒤로 보냈습니다." };
 }
 
-/** 기물 기록만 떼어 낸다 — 그림(타일)은 그대로 남고, 이후로는 칸 단위(「타일 · 고급」)로만 고친다. */
+/** 기물 기록만 떼어 낸다 — 그림(타일)은 그대로 남고, 이후로는 「바닥」·「상위」에서 칸 단위로 고친다. */
 export function unpackStructureObject(mapId: MapId, placementId: string): StructureObjectResult {
   const locked = guard(mapId);
   if (locked) return fail(locked);
@@ -199,7 +199,7 @@ export function unpackStructureObject(mapId: MapId, placementId: string): Struct
   store.updateMap(mapId, (draft) => {
     removeStructurePlacement(draft, placementId);
   });
-  return { ok: true, placementId: null, message: "타일로 풀었습니다. 칸마다 고치려면 「타일 · 고급」을 켜세요." };
+  return { ok: true, placementId: null, message: "타일로 풀었습니다. 칸마다 고치려면 「바닥」·「상위」로 가세요." };
 }
 
 /** 기물을 지운다 — 찍기 전 타일로 되돌린다(구조물 지우기와 같은 경로). */

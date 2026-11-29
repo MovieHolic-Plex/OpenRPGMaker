@@ -306,7 +306,8 @@ export function listEditorCommands(): readonly EditorCommand[] {
     // keywords 에 구 용어(하위/상위)를 남긴다 — 예전 용어로 검색하는 사용자를 위해.
     // F5(새로고침)·F6(브라우저 영역 이동)은 쓰지 않는다 — hotkeys.ts 의 Shift+1/2/3.
     { id: "layer-lower", label: "레이어: 바닥", category: "레이어", keywords: ["lower", "타일", "바닥", "하위"], hotkey: "Shift+1", run: () => applyLayer("lower") },
-    { id: "layer-upper", label: "레이어: 기물", category: "레이어", keywords: ["upper", "기물", "오브젝트", "덧그림", "장식", "상위"], hotkey: "Shift+2", run: () => applyLayer("upper") },
+    { id: "layer-upper", label: "레이어: 상위", category: "레이어", keywords: ["upper", "오브젝트", "덧그림", "장식", "상위"], hotkey: "Shift+2", run: () => applyLayer("upper") },
+    { id: "layer-objects", label: "레이어: 기물", category: "레이어", keywords: ["objects", "기물", "오브젝트", "소품", "배치"], hotkey: "Shift+4", run: () => applyLayer("objects") },
     { id: "layer-event", label: "레이어: 이벤트", category: "레이어", keywords: ["event", "이벤트"], hotkey: "Shift+3", run: () => applyLayer("event") },
     // 맵 설정(크기·배경 음악·타일 그림판)은 맵 목록 우클릭에만 있었다 — 팔레트에서 같은 창을 연다.
     {

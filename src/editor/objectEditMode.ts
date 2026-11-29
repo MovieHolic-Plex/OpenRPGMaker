@@ -1,11 +1,26 @@
 // editor/objectEditMode.ts
 // 레이어 전환 「바닥 / 기물 / 이벤트」 중 기물 칸의 뜻을 한곳에서 판정한다.
 //
-// 내부 레이어 이름은 그대로 upper 다(저장 데이터·런타임·AI 도구가 모두 upper 를 쓴다). 사람에게 보이는
-// 「기물」은 그 upper 위에서 **찍힌 기물 하나를 단위로** 고치는 방식이고, 예전처럼 칸마다 칠하는 방식은
-// 「타일 · 고급」(upperEditUnit = "tile")으로 남긴다. 바닥 레이어 칠하기는 이 판정과 무관하게 그대로다.
+// 레이어 전환은 「지형 | 바닥 | 상위 | 기물 | 이벤트」다. 바닥·상위는 예전 그대로 칸마다 칠하는 타일 층이고,
+// 「기물」은 그 두 층의 타일 묶음(찍힌 배치 하나)을 **단위로** 고르고 옮기는 보기다. 내부 레이어는 upper 를
+// 그대로 쓰고(저장 데이터·런타임·AI 도구가 upper 를 쓴다) upperEditUnit 이 상위(tile)와 기물(object)을 가른다.
 
-import type { EditorState } from "@/editor/editorState";
+import type { EditorState, Layer } from "@/editor/editorState";
+
+/** 레이어 전환 줄의 한 칸. 「objects」(기물)는 저장 레이어가 아니라 upper 층의 기물 단위 보기다. */
+export type EditSurface = Layer | "objects";
+
+/** 지금 켜져 보일 전환 칸. */
+export function editSurfaceOf(state: Pick<EditorState, "layer"> & Partial<Pick<EditorState, "upperEditUnit">>): EditSurface {
+  return state.layer === "upper" && state.upperEditUnit === "object" ? "objects" : state.layer;
+}
+
+/** 전환 칸 하나를 고를 때 바꿀 상태(도구는 부르는 쪽이 정한다). */
+export function editSurfacePatch(surface: EditSurface): Pick<EditorState, "layer"> & Partial<Pick<EditorState, "upperEditUnit" | "selectedStructureId" | "activeInteractivePropId">> {
+  if (surface === "objects") return { layer: "upper", upperEditUnit: "object" };
+  if (surface === "upper") return { layer: "upper", upperEditUnit: "tile", selectedStructureId: null, activeInteractivePropId: null };
+  return { layer: surface, selectedStructureId: null };
+}
 
 type ObjectModeInput = Pick<EditorState, "layer" | "upperEditUnit" | "tool">;
 

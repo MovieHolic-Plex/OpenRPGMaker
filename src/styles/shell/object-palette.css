@@ -1,0 +1,13 @@
+/* 「기물」 팔레트: 기물 패널이 팔레트 칸을 채우고 그 안에서만 세로로 넘긴다. */
+.palette-work-pane.is-objects {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.palette-work-pane.is-objects > .left-props-pane {
+  flex: 1 1 auto;
+  padding: 2px 2px 12px;
+}
