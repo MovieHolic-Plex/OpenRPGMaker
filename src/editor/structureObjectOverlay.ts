@@ -46,20 +46,26 @@ export function drawStructureObjectSelection(
   const dy = input.offset?.dy ?? 0;
   const g = scene.add.graphics();
   layer.add(g);
-  // 막힌 칸: 붉은 빗금 + 안쪽 테두리. 끄는 중에는 원래 자리 기준이라 숨긴다(옮긴 자리의 통행은 놓은 뒤 다시 읽는다).
+  // 막힌 칸: 옅은 붉은 빗금 + 영역 둘레선. 끄는 중에는 원래 자리 기준이라 숨긴다(옮긴 자리의 통행은 놓은 뒤 다시 읽는다).
   if (dx === 0 && dy === 0) {
-    const step = Math.max(3, Math.round(tileSize / 5));
+    const step = Math.max(3, Math.round(tileSize / 4));
+    const keys = new Set(input.blocked.map((cell) => `${cell.x},${cell.y}`));
+    const edge = Math.max(1, tileSize / 16);
     for (const cell of input.blocked) {
       const x = cell.x * tileSize;
       const y = cell.y * tileSize;
-      g.fillStyle(BLOCKED, 0.16);
+      g.fillStyle(BLOCKED, 0.12);
       g.fillRect(x, y, tileSize, tileSize);
-      g.lineStyle(Math.max(1, tileSize / 12), BLOCKED, 0.55);
+      g.lineStyle(edge, BLOCKED, 0.4);
       for (let k = step; k < tileSize * 2; k += step) {
         g.lineBetween(x + Math.min(k, tileSize), y + Math.max(0, k - tileSize), x + Math.max(0, k - tileSize), y + Math.min(k, tileSize));
       }
-      g.lineStyle(Math.max(1, tileSize / 10), BLOCKED, 0.95);
-      g.strokeRect(x + 0.5, y + 0.5, tileSize - 1, tileSize - 1);
+      // 막힌 영역의 바깥 둘레만 긋는다 — 칸마다 테두리를 그리면 붉은 격자가 기물 그림을 가린다.
+      g.lineStyle(edge, BLOCKED, 0.85);
+      if (!keys.has(`${cell.x},${cell.y - 1}`)) g.lineBetween(x, y, x + tileSize, y);
+      if (!keys.has(`${cell.x},${cell.y + 1}`)) g.lineBetween(x, y + tileSize, x + tileSize, y + tileSize);
+      if (!keys.has(`${cell.x - 1},${cell.y}`)) g.lineBetween(x, y, x, y + tileSize);
+      if (!keys.has(`${cell.x + 1},${cell.y}`)) g.lineBetween(x + tileSize, y, x + tileSize, y + tileSize);
     }
   }
   const x = (placement.x + dx) * tileSize;
