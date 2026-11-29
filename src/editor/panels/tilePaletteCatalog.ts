@@ -348,8 +348,9 @@ function buildBrushCards(tileset: TilesetDef): readonly BrushCard[] {
   for (const prefab of catalog.prefabs) {
     cards.push(brushFromPrefab(prefab, prefab.id === forestId));
   }
-  cards.sort((a, b) => brushRank(a) - brushRank(b) || a.title.localeCompare(b.title, "ko"));
-  return cards;
+  const labeled = uniqueBrushLabels(cards, forestId);
+  labeled.sort((a, b) => brushRank(a, forestId) - brushRank(b, forestId) || a.title.localeCompare(b.title, "ko"));
+  return labeled;
 }
 
 function brushFromTerrain(card: TerrainCard): BrushCard {
@@ -381,6 +382,72 @@ function brushFromPrefab(card: PrefabCard, forest: boolean): BrushCard {
     paintTile: card.paintTile,
     prefab: card,
   };
+}
+
+const BRUSH_LABEL_BY_ID: Readonly<Record<string, string>> = {
+  "group:beodeul:grass": "풀밭",
+  "auto:beodeul_canal_lake_47": "강",
+  "auto:beodeul_road_autotile": "포석길",
+  "auto:farmland": "마른 밭",
+  "auto:farmland_watered": "물 대 밭",
+  "auto:beodeul_farm_lane": "흙길",
+  "auto:beodeul_yard_flag": "판석",
+  "auto:beodeul_yard_cobble": "자갈",
+  "auto:beodeul_yard_dirt": "다진 흙",
+  "auto:beodeul_yard_flag_dirt": "흙 판석",
+  "auto:beodeul_sand_autotile": "모래길",
+};
+
+const BRUSH_LABEL_MAX = 6;
+
+function uniqueBrushLabels(cards: BrushCard[], forestId: string | null): BrushCard[] {
+  const used = new Set<string>();
+  const reserved = new Map<string, string>();
+  const claim = (label: string): string => {
+    const base = [...label].slice(0, BRUSH_LABEL_MAX).join("") || "타일";
+    if (!used.has(base)) {
+      used.add(base);
+      return base;
+    }
+    for (let n = 2; n < cards.length + 2; n += 1) {
+      const suffix = String(n);
+      const stem = [...base].slice(0, Math.max(1, BRUSH_LABEL_MAX - suffix.length)).join("");
+      const next = `${stem}${suffix}`;
+      if (!used.has(next)) {
+        used.add(next);
+        return next;
+      }
+    }
+    const fallback = `타일${used.size + 1}`;
+    used.add(fallback);
+    return fallback;
+  };
+  for (const card of cards) {
+    const fixed = BRUSH_LABEL_BY_ID[card.id] ?? (card.id === forestId ? "숲" : "");
+    if (fixed) reserved.set(card.id, claim(fixed));
+  }
+  return cards.map((card) => {
+    const full = card.prefab?.name || card.terrain?.name || card.title;
+    const label = reserved.get(card.id) ?? claim(compactBrushLabel(card.title));
+    return { ...card, title: label, subtitle: full };
+  });
+}
+
+function compactBrushLabel(raw: string): string {
+  const words = raw
+    .replace(/버들항/g, " ")
+    .replace(/브러시|그리기|오토타일|심기/g, " ")
+    .replace(/[()（）[\]「」]/g, " ")
+    .replace(/[·—–:：/|,]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .split(" ")
+    .filter((word) => word.length > 0 && !/^(마당|마을|던전|기물|실내|자연|야외|외곽)$/u.test(word));
+  const picked = words.length <= 2 ? words : words.slice(-2);
+  const label = picked.join(" ");
+  if ([...label].length <= BRUSH_LABEL_MAX) return label || "타일";
+  const last = picked[picked.length - 1] ?? label;
+  return [...last].slice(0, BRUSH_LABEL_MAX).join("") || "타일";
 }
 
 function terrainBrushTitle(kind: TerrainCardKind, use: PaletteUseGroupId, short: string): string {
@@ -427,7 +494,16 @@ export type BrushPreview = {
 const SCENE_W = 4;
 const SCENE_H = 4;
 
-const RIVER = ["..WW", "WWWW", "WWWW", "..WW"];
+const RIVER = [
+  "........",
+  "...WW...",
+  "...WW...",
+  ".WWWWWW.",
+  ".WWWWWW.",
+  "...WW...",
+  "...WW...",
+  "........",
+];
 const COBBLE = [".PP.", ".PP.", "PPPP", "...."];
 const DIRT_LANE = ["....", "PPPP", "PPPP", "...."];
 const SAND_PATH = ["P...", "PP..", ".PP.", "..PP"];
@@ -440,7 +516,7 @@ const FIELD_WET = ["SSSS", "SSSS", "SSSS", "SSS."];
 /** 브러시 카드 윗면. 재료마다 다른 꼴이고, 숲은 수관이 칸을 채운다. */
 export function brushPreviewMosaic(tileset: TilesetDef, card: BrushCard): BrushPreview {
   const ground = previewGroundTile(tileset, card.paintTile);
-  if (card.title === "숲 심기" && card.prefab) return forestScene(tileset, card.prefab.kit, ground);
+  if (card.title === "숲" && card.prefab) return forestScene(tileset, card.prefab.kit, ground);
   const terrain = card.terrain;
   if (terrain?.kind === "autotile" && terrain.autotileGroupId) {
     const group = tileset.autotileGroups?.find((item) => item.id === terrain.autotileGroupId);
@@ -459,10 +535,10 @@ function autotileScene(tileset: TilesetDef, card: BrushCard, group: AutotileGrou
   if (/풀밭|잔디|grass/i.test(name) && !/호숫가|가장자리|물가/.test(name)) return grassScene(tileset, ground);
   if (/호숫가|물가|lakeshore|shore/i.test(name)) return shapedAutotile(group, ground, SHORE);
   if (card.use === "water" || /강|호수|운하|용암|늪/.test(name)) return shapedAutotile(group, ground, RIVER);
-  if (/모랫길|sand/i.test(name)) return shapedAutotile(group, ground, SAND_PATH);
+  if (/모랫길|모래길|sand/i.test(name)) return shapedAutotile(group, ground, SAND_PATH);
   if (/흙길|lane/i.test(name)) return shapedAutotile(group, ground, DIRT_LANE);
   if (/눈길|snow/i.test(name)) return shapedAutotile(group, ground, SNOW_PATH);
-  if (/마당/.test(name)) return shapedAutotile(group, ground, YARD);
+  if (/마당|yard/i.test(name)) return shapedAutotile(group, ground, YARD);
   if (card.use === "path" || /길|포석|판석/.test(name)) return shapedAutotile(group, ground, COBBLE);
   return shapedAutotile(group, ground, FIELD);
 }
@@ -754,12 +830,12 @@ function materialScore(key: string, use: PaletteUseGroupId): number {
   return score;
 }
 
-function brushRank(card: BrushCard): number {
-  const dungeon = /던전|dungeon/.test(`${card.title} ${card.subtitle}`);
-  const lead = card.title === "풀밭 브러시" ? 0
-    : card.title === "강 그리기" ? 1
-    : card.title === "포석 길" || card.title === "길 포석" ? 2
-    : card.title === "숲 심기" ? 3
+function brushRank(card: BrushCard, forestId: string | null): number {
+  const dungeon = /던전|dungeon/.test(`${card.subtitle} ${card.id}`);
+  const lead = card.id === "group:beodeul:grass" ? 0
+    : card.id === "auto:beodeul_canal_lake_47" ? 1
+    : card.id === "auto:beodeul_road_autotile" ? 2
+    : card.id === forestId ? 3
     : card.kind === "autotile" ? 10
     : card.kind === "group" ? 16
     : 24;

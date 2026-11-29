@@ -776,13 +776,14 @@ function makeBrushCard(tileset: TilesetDef, card: BrushCard, onRerender: () => v
     ? state.activePaletteStamp?.kitId === card.prefab?.id
     : activeTerrainId === card.id && state.selectedTile === card.paintTile && !state.activePaletteStamp;
   const badge = card.badge === "auto" ? "경계 자동" : card.badge === "stamp" ? "한 번에 배치" : "";
+  const fullName = card.subtitle && card.subtitle !== card.title ? `${card.title} — ${card.subtitle}` : card.title;
   const button = el("button", {
     class: "palette-card palette-brush-card" + (active ? " is-active" : ""),
     attrs: {
       type: "button",
       role: "option",
-      title: card.title,
-      "aria-label": badge ? `${card.title}, ${badge}` : card.title,
+      title: fullName,
+      "aria-label": badge ? `${fullName}, ${badge}` : fullName,
       "aria-selected": active ? "true" : "false",
       tabindex: "-1",
     },
@@ -896,30 +897,31 @@ function tilesetBitmap(url: string): HTMLImageElement {
 function brushScene(tileset: TilesetDef, mosaic: { readonly columns: number; readonly tiles: readonly number[]; readonly overlays?: readonly number[]; readonly stacks?: readonly (readonly number[])[] }): HTMLElement {
   const columns = Math.max(1, mosaic.columns);
   const rows = Math.max(1, Math.ceil(mosaic.tiles.length / columns));
-  const cell = Math.max(1, tileset.tileSize || 16);
+  const source = Math.max(1, tileset.tileSize || 16);
+  let draw = source;
+  while (Math.max(columns, rows) * draw > 64 && draw % 2 === 0) draw /= 2;
   const canvas = document.createElement("canvas");
   canvas.className = "palette-brush-scene";
-  canvas.width = columns * cell;
-  canvas.height = rows * cell;
+  canvas.width = columns * draw;
+  canvas.height = rows * draw;
   canvas.setAttribute("aria-hidden", "true");
   const frame = el("span", { class: "palette-brush-preview", attrs: { "aria-hidden": "true" } });
   frame.append(canvas);
-  const displayCell = cell > 16 ? 16 : cell;
-  canvas.style.width = `${columns * displayCell}px`;
-  canvas.style.height = `${rows * displayCell}px`;
+  canvas.style.width = `${canvas.width}px`;
+  canvas.style.height = `${canvas.height}px`;
   const paint = (image: CanvasImageSource): void => {
     const context = canvas.getContext("2d");
     if (!context) return;
     context.imageSmoothingEnabled = false;
     const drawTile = (tile: number, dx: number, dy: number): void => {
       if (tile < 0) return;
-      const sx = (tile % tileset.tilesPerRow) * cell;
-      const sy = Math.floor(tile / tileset.tilesPerRow) * cell;
-      context.drawImage(image, sx, sy, cell, cell, dx, dy, cell, cell);
+      const sx = (tile % tileset.tilesPerRow) * source;
+      const sy = Math.floor(tile / tileset.tilesPerRow) * source;
+      context.drawImage(image, sx, sy, source, source, dx, dy, draw, draw);
     };
     mosaic.tiles.forEach((tile, index) => {
-      const dx = (index % columns) * cell;
-      const dy = Math.floor(index / columns) * cell;
+      const dx = (index % columns) * draw;
+      const dy = Math.floor(index / columns) * draw;
       drawTile(tile, dx, dy);
       for (const extra of mosaic.stacks?.[index] ?? []) drawTile(extra, dx, dy);
       drawTile(mosaic.overlays?.[index] ?? -1, dx, dy);
@@ -994,9 +996,50 @@ function mountCardWindow<T>(
     }
     syncCardTabStop(windowEl);
   };
+  const fit = (): void => {
+    const card = windowEl.querySelector<HTMLElement>(".palette-card");
+    const measured = card?.offsetHeight ?? 0;
+    if (measured <= 0) return;
+    const gap = 6;
+    const height = measured * 2 + gap;
+    host.style.height = `${height}px`;
+    host.style.maxHeight = `${height}px`;
+  };
   paint();
+  fit();
   host.addEventListener("scroll", paint, { passive: true });
-  if (typeof requestAnimationFrame === "function") requestAnimationFrame(paint);
+  installBrushScroll(host);
+  if (typeof requestAnimationFrame === "function") requestAnimationFrame(() => { paint(); fit(); });
+}
+
+function installBrushScroll(host: HTMLElement): void {
+  let drag: { pointerId: number; y: number; top: number; moved: boolean } | null = null;
+  host.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0) return;
+    drag = { pointerId: event.pointerId, y: event.clientY, top: host.scrollTop, moved: false };
+  });
+  host.addEventListener("pointermove", (event) => {
+    if (!drag || event.pointerId !== drag.pointerId) return;
+    const dy = event.clientY - drag.y;
+    if (!drag.moved && Math.abs(dy) < 6) return;
+    drag.moved = true;
+    if (host.setPointerCapture) host.setPointerCapture(event.pointerId);
+    host.scrollTop = drag.top - dy;
+  });
+  const end = (event: PointerEvent): void => {
+    if (!drag || event.pointerId !== drag.pointerId) return;
+    if (drag.moved) {
+      const stopClick = (click: Event): void => {
+        click.preventDefault();
+        click.stopPropagation();
+        host.removeEventListener("click", stopClick, true);
+      };
+      host.addEventListener("click", stopClick, true);
+    }
+    drag = null;
+  };
+  host.addEventListener("pointerup", end);
+  host.addEventListener("pointercancel", end);
 }
 
 function windowCards(windowEl: HTMLElement): HTMLElement[] {
