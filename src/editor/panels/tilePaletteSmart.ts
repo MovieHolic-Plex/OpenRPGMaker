@@ -1009,6 +1009,13 @@ function mountCardWindow<T>(
       : Math.ceil(PALETTE_CARD_WINDOW / cols);
     const end = Math.min(items.length, start + visibleRows * cols);
     windowEl.style.top = `${startRow * stride}px`;
+    const active = typeof document === "undefined" ? null : document.activeElement;
+    if (active instanceof HTMLElement && windowEl.contains(active)) {
+      const focusedCard = active.closest(".palette-card");
+      if (focusedCard instanceof HTMLElement && focusedCard.dataset.testid) {
+        restoreCardFocus = focusedCard.dataset.testid;
+      }
+    }
     windowEl.replaceChildren();
     for (let index = start; index < end; index += 1) {
       const item = items[index];
@@ -1077,8 +1084,8 @@ function syncCardTabStop(windowEl: HTMLElement): void {
   for (const card of cards) card.tabIndex = card === stop ? 0 : -1;
   if (restore && restore.isConnected) {
     restore.focus({ preventScroll: true });
-    restoreCardFocus = null;
   }
+  restoreCardFocus = null;
 }
 
 /** 배치된 칸 수. 너비가 0이면(헤드리스) 호출자가 넘긴 열 수를 쓴다. */

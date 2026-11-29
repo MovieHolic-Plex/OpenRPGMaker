@@ -758,7 +758,7 @@ html[data-ai-render="off"] {
 .left-column-body > section:first-child { flex: 0 0 auto; max-height: 16%; min-height: 0; overflow: auto; background: transparent; }
 .left-column-body > .map-sidebar-section { flex: 0 1 auto; max-height: 42%; min-height: 48px; overflow: auto; }
 .left-column-body:has(> .left-column-split[data-share="fixed"]) > .map-sidebar-section { flex: 1 1 auto; max-height: none; }
-.left-column-body:has(.palette-work-pane.is-event) > .map-sidebar-section { flex: 0 1 auto; max-height: 36%; }
+.left-column-body:has(.palette-work-pane.is-event):not(:has(> .left-column-split[data-share="fixed"])) > .map-sidebar-section { flex: 0 1 auto; max-height: 36%; }
 .left-column-body > .ai-chat-sidebar-tools,
 .ai-chat-sidebar.left-column .left-panel.ai-chat-sidebar-tools {
   flex: 1 1 0; min-height: 148px; max-height: none; justify-content: flex-start;
