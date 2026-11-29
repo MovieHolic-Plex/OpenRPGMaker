@@ -3271,7 +3271,7 @@ export class EditScene extends PhaserRuntime.Scene {
     const map = store.getCurrent().maps[mapId];
     if (!map) return;
     const state = editorState.get();
-    applyEditTileLayerPresentation(this.tileIndex, state.layer);
+    applyEditTileLayerPresentation(this.tileIndex, state.layer, isObjectEditMode(state));
     refreshEditSceneOverlay({
       scene: this,
       tileLayer,
@@ -3317,6 +3317,7 @@ export class EditScene extends PhaserRuntime.Scene {
     return [
       state.tool,
       state.layer,
+      state.upperEditUnit,
       state.selectedEventId ?? "none",
       state.selectedEventPageId ?? "none",
       state.showGrid ? "grid" : "nogrid",
