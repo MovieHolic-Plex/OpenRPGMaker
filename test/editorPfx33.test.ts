@@ -1774,7 +1774,8 @@ describe("editorPanelsSuite10", () => {
         find("palette-brush-giwa-house")?.click();
         expect(editorState.get().activePaletteStamp).toMatchObject({ kitId: "giwa-house", width: 1, height: 1 });
         expect(editorState.get().tool).toBe("paint");
-        expect(find("palette-brush-giwa-house")?.textContent).toContain("한 번에 배치");
+        expect(find("palette-brush-giwa-house")?.getAttribute("aria-label")).toContain("한 번에 배치");
+        expect(find("palette-brush-giwa-house")?.textContent).not.toContain("한 번에 배치");
         find("palette-brush-giwa-house")?.click();
         expect(editorState.get().activePaletteStamp).toBeNull();
       });
