@@ -94,8 +94,9 @@ export function retroCastFrameFor(node: HTMLElement, pose: Pose): { readonly typ
 export function initRetroMotion(field: HTMLElement, snapshot: BattleSnapshot): void {
   setBattleMotionContext(field,snapshot);
   cursors.set(field, snapshot.timeline.at(-1)?.sequence ?? -1);
-  preloadRetroSkillFx();
-  preloadRetroClassSkillFx();
+  const battlers = [...snapshot.actors, ...snapshot.enemies];
+  preloadRetroSkillFx(battlers);
+  preloadRetroClassSkillFx(battlers);
 }
 
 export function retroActionMotion(field: HTMLElement, beat: BattleActionBeat | undefined, snapshot: BattleSnapshot): void {

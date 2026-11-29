@@ -450,11 +450,16 @@ describe("aiChatPanel", () => {
         expect(findByTestId(panel, "ai-settings-command-bar")).toBeNull();
       });
 
-      it("☰ 의 설정 항목은 aria-label 을 갖고 전용 설정 모달을 연다", () => {
+      it("⋯ 의 설정은 시트를 열고, 맨 위 모델 줄이 설정 모달을 연다", () => {
         const panel = renderPanel();
         const settings = findByTestId(panel, "ai-command-menu-settings") as unknown as FakeElement;
-        expect(settings.getAttribute("aria-label")).toBe("AI 설정 열기");
+        expect(settings.getAttribute("aria-label")).toBe("설정");
         settings.click();
+        const sheet = findByTestId(panel, "ai-assistant-settings-sheet") as unknown as FakeElement;
+        expect(sheet.hidden).toBe(false);
+        const model = findByTestId(panel, "ai-assistant-settings-model") as unknown as FakeElement;
+        expect(model.getAttribute("aria-label")).toBe("AI 설정 열기");
+        model.click();
         expect(findByTestId(document.body as unknown as FakeElement, "ai-settings-modal")).toBeTruthy();
       });
     });

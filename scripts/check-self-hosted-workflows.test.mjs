@@ -22,6 +22,7 @@ test("heavy Linux CI runs on GitHub-hosted runners and only light or release job
     "ci-vitest-files": { covered: hosted, vitest: hosted },
     "ci-related-tests": { select: hosted, "related-tests": hosted },
     "ci-full-blame": { blame: hosted },
+    "auto-release": { decide: fastRunner },
     "security-audit": { audit: fastRunner },
     parity: {
       "editor-player-parity": hosted, "unit-tests": hosted,

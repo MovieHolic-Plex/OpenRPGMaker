@@ -19,12 +19,7 @@ def _collect_1x_pngs(target: Path) -> list[Path]:
 
 
 def cmd_verify(args: argparse.Namespace) -> int:
-    pal_arg = args.palette
-    if args.terrain and not pal_arg:
-        default_terrain_pal = Path(__file__).resolve().parents[1] / "palettes" / "beodeul-ground.json"
-        if default_terrain_pal.exists():
-            pal_arg = str(default_terrain_pal)
-    allowed = load_palette(pal_arg) if pal_arg else None
+    allowed = load_palette(args.palette) if args.palette else None
     pngs = _collect_1x_pngs(Path(args.path))
     if not pngs:
         print(f"No 1x PNGs found under {args.path}", file=sys.stderr)
@@ -36,28 +31,20 @@ def cmd_verify(args: argparse.Namespace) -> int:
         rep = verify_sprite(
             p,
             allowed,
-            forbid_pure_black=args.no_pure_black or args.terrain,
-            terrain_mode=args.terrain,
-            max_luma_span=args.max_span,
-            min_luma_std=args.min_std,
-            max_luma_std=args.max_std,
-            max_adj_grad=args.max_grad,
-            max_seam_ratio=args.max_seam,
+            forbid_pure_black=args.no_pure_black,
+            max_oklab_dl=args.max_oklab_dl,
+            max_adj_dl=args.max_adj_dl,
         )
         rows.append(rep)
         status = "PASS" if rep.ok else "FAIL"
         if not rep.ok:
             failed += 1
         err_s = f" | {'; '.join(rep.errors)}" if rep.errors else ""
-        terrain_s = (
-            f" dL={rep.luma_span:4.1f} std={rep.luma_std:4.1f} grad={rep.adj_grad:4.1f} seam={rep.seam_ratio:4.2f}"
-            if args.terrain
-            else ""
-        )
         print(
-            f"[{status}] {p.name:32s} {rep.width:3d}x{rep.height:<3d} "
-            f"colors={rep.unique_colors:2d} pv={rep.palette_violations} av={rep.alpha_violations}"
-            f"{terrain_s} sha={rep.pixel_sha256[:12]}{err_s}"
+            f"[{status}] {p.name:36s} {rep.width:3d}x{rep.height:<3d} "
+            f"colors={rep.unique_colors:2d} dL={rep.oklab_dl_span:4.1f} adj={rep.adj_oklab_dl:4.2f} "
+            f"pv={rep.palette_violations} av={rep.alpha_violations} "
+            f"sha={rep.pixel_sha256[:12]}{err_s}"
         )
     print(f"Summary: {len(rows) - failed}/{len(rows)} PASS")
     return 1 if failed else 0
@@ -134,12 +121,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_ver.add_argument("path", help="Directory of 1x PNGs or a single PNG file")
     p_ver.add_argument("--palette", help="Locked palette .json or .pal file")
     p_ver.add_argument("--no-pure-black", action="store_true", help="Fail if any #000000 pixel is present")
-    p_ver.add_argument("--terrain", action="store_true", help="Enforce low-contrast full-bleed toroidal ground rules")
-    p_ver.add_argument("--max-span", type=float, default=42.0, help="Max luminance span ΔL for --terrain")
-    p_ver.add_argument("--min-std", type=float, default=4.5, help="Min luminance std for --terrain")
-    p_ver.add_argument("--max-std", type=float, default=22.0, help="Max luminance std for --terrain")
-    p_ver.add_argument("--max-grad", type=float, default=14.0, help="Max adjacent pixel luminance delta for --terrain")
-    p_ver.add_argument("--max-seam", type=float, default=1.08, help="Max wrap seam ratio for --terrain")
+    p_ver.add_argument("--max-oklab-dl", type=float, help="Max allowed OKLab lightness span (0..100); use <=20.0 for terrains/floors")
+    p_ver.add_argument("--max-adj-dl", type=float, help="Max allowed mean adjacent-pixel OKLab |dL|; use <=3.2 for terrains/floors")
     p_ver.set_defaults(func=cmd_verify)
 
     p_sh = sub.add_parser("sheet", help="Build 4x QA contact sheet PNGs (+ optional HTML gallery)")

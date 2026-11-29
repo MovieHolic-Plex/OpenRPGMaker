@@ -1316,9 +1316,42 @@ def bake_v2(dry: bool = False) -> dict:
             "confidence": "high",
         })
 
-    # I) v3 Calm 4x4 Indoor Floors (8 x 16 x 4 shadow variants = 512 tiles, gentle 1-step wall shadows!)
-    V3_TOP_FOOT = (-1, -1)
-    V3_WEST_SH = (-1, -1, 0)
+    # I) v3 Calm 4x4 Indoor Floors (8 x 16 x 4 shadow variants = 512 tiles, whisper-soft ~4 dL wall shadows!)
+    def _oklab_vec(rgb: tuple[int, int, int]) -> tuple[float, float, float]:
+        def _lin(v: int) -> float:
+            x = v / 255.0
+            return x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4
+        rl, gl, bl = _lin(rgb[0]), _lin(rgb[1]), _lin(rgb[2])
+        l_ = (0.4122214708 * rl + 0.5363325363 * gl + 0.0514459929 * bl) ** (1.0 / 3.0)
+        m_ = (0.2119034982 * rl + 0.6806995451 * gl + 0.1073969566 * bl) ** (1.0 / 3.0)
+        s_ = (0.0883024619 * rl + 0.2817188376 * gl + 0.6299787005 * bl) ** (1.0 / 3.0)
+        return (
+            (0.2104542553 * l_ + 0.7936177850 * m_ - 0.0040720468 * s_) * 100.0,
+            (1.9779984951 * l_ - 2.4285922050 * m_ + 0.4505937099 * s_) * 100.0,
+            (0.0259040371 * l_ + 0.7827717662 * m_ - 0.8086757660 * s_) * 100.0,
+        )
+
+    _lab_by_rgb = {rgb: _oklab_vec(rgb) for rgb in sorted(PAL_RGB)}
+    _soft_dark_map: dict[tuple[int, int, int], tuple[int, int, int]] = {}
+    for _rgb, _lab in _lab_by_rgb.items():
+        _best = (999.0, _rgb)
+        for _rgb2, _lab2 in _lab_by_rgb.items():
+            _dl = _lab[0] - _lab2[0]
+            if 2.0 <= _dl <= 7.5:
+                _sc = abs(_dl - 4.0) + math.hypot(_lab[1] - _lab2[1], _lab[2] - _lab2[2]) * 0.8
+                if _sc < _best[0]:
+                    _best = (_sc, _rgb2)
+        _soft_dark_map[_rgb] = _best[1]
+
+    def _soft_shade(arr: np.ndarray, *, rows: int = 0, cols: int = 0) -> np.ndarray:
+        out = arr.copy()
+        for y in range(out.shape[0]):
+            for x in range(out.shape[1]):
+                if out[y, x, 3] and ((rows and y < rows) or (cols and x < cols)):
+                    rgb_k = (int(out[y, x, 0]), int(out[y, x, 1]), int(out[y, x, 2]))
+                    out[y, x, :3] = _soft_dark_map.get(rgb_k, rgb_k)
+        return out
+
     for fid, ko_name, tags in V3_INDOOR_FLOORS:
         src = np.array(Image.open(V3_PIECES_DIR / f"{fid}.png").convert("RGBA"))
         cols, rows = src.shape[1] // T, src.shape[0] // T
@@ -1327,9 +1360,9 @@ def bake_v2(dry: bool = False) -> dict:
             for cx in range(cols):
                 base = src[cy * T:(cy + 1) * T, cx * T:(cx + 1) * T]
                 v0 = base
-                v1 = shade_rows(base, V3_TOP_FOOT)
-                v2 = shade_cols(base, V3_WEST_SH)
-                v3 = shade_cols(v1, V3_WEST_SH)
+                v1 = _soft_shade(base, rows=2)
+                v2 = _soft_shade(base, cols=2)
+                v3 = _soft_shade(v1, cols=2)
                 for sh_i, varr in enumerate((v0, v1, v2, v3)):
                     tid = alloc_slot(
                         f"wzv3:in:floor:{fid}:{cy}_{cx}_{sh_i}",

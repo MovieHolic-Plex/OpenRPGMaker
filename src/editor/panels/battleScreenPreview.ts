@@ -30,7 +30,14 @@ export interface BattleScreenPreview {
 
 type PreviewState = "mounted" | "idle" | "collapsed" | "paused" | "unavailable" | "error";
 
-export function createBattleScreenPreview(initialScene: BattlePreviewScene = "idle"): BattleScreenPreview {
+export interface BattleScreenPreviewOptions {
+  readonly onTestBattle?: () => void;
+}
+
+export function createBattleScreenPreview(
+  initialScene: BattlePreviewScene = "idle",
+  options: BattleScreenPreviewOptions = {},
+): BattleScreenPreview {
   let scene = initialScene;
   let sound = false;
   let collapsed = false;
@@ -78,6 +85,21 @@ export function createBattleScreenPreview(initialScene: BattlePreviewScene = "id
       render();
     } },
   });
+  const testBattleButton = options.onTestBattle
+    ? el("button", {
+        class: "db-ws-btn db-ws-btn-primary",
+        text: "전투 테스트",
+        attrs: { type: "button", title: "지금 설정으로 실제 전투를 열어 테스트합니다" },
+        dataset: { testid: "db-battle-look-test" },
+        on: {
+          click: () => {
+            paused = true;
+            render();
+            options.onTestBattle?.();
+          },
+        },
+      })
+    : undefined;
   const body = el("div", {
     class: "db-battle-preview-body",
     attrs: { id: "db-battle-preview-body" },
@@ -87,6 +109,7 @@ export function createBattleScreenPreview(initialScene: BattlePreviewScene = "id
       el("div", { class: "db-battle-preview-foot", children: [
         replayButton,
         el("label", { class: "db-checkbox-field", children: [soundInput, el("span", { text: "소리" })] }),
+        ...(testBattleButton ? [testBattleButton] : []),
       ] }),
       status,
     ],

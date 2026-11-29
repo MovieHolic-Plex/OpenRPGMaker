@@ -11212,14 +11212,14 @@
           "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-in-floor-carpet-burgundy.png",
           "width": 64,
           "height": 64,
-          "pixelSha256": "673481fd5a38fbaa5d492d7d65e87e43cbeab6a0674fd4bd30ce6a14915fb4bd",
-          "fileSha256": "b94dc221d8adcefccc037147d07e910c8b542381dfa2c6d8638a6ae49af8e8fb",
+          "pixelSha256": "97f99effef01abcc6925bbbebdb58820214ceb2d4a02ff721b4391d4b6393daf",
+          "fileSha256": "741e6ed75e90017fd8cd2f9566835a15a7352f6087be87b6cb0ffa44f47a30f3",
           "generatorScript": "scripts/content/ogv2-wizarding-v3/f03_indoor_floors_castle.py",
           "promptBrief": "은은한 능직 마름모 결과 깊은 버건디 색감으로 침대·소파를 살려주는 양탄자.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-in-floor-carpet-burgundy"
           }
         },
@@ -11228,14 +11228,14 @@
           "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-in-floor-dungeon-slate.png",
           "width": 64,
           "height": 64,
-          "pixelSha256": "2db1808f546c9c4463c994596e409e57f392a04d3d88831a2d47590401ff93e7",
-          "fileSha256": "de011c8f13d50b716c34f5b93653cba92f49883d1984e1cdd1c7fd56b322826e",
+          "pixelSha256": "808f5ca4a00db52055e19896dfc92294c229eece69a64401d2facabe9666247f",
+          "fileSha256": "a40d882be1d2c148b3dd559e6583e042d55e9d58fd1076468baa3f8c4edc0ce6",
           "generatorScript": "scripts/content/ogv2-wizarding-v3/f03_indoor_floors_castle.py",
           "promptBrief": "차분한 청록·남회색 석판이 넓게 맞물린 지하 연금술 연구실 점판암 바닥.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-in-floor-dungeon-slate"
           }
         },
@@ -11244,14 +11244,14 @@
           "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-in-floor-flagstone.png",
           "width": 64,
           "height": 64,
-          "pixelSha256": "fa51e829e36d34370cc30ee6361ff64f9f126845d28ad281e28b61cd047e7b54",
-          "fileSha256": "20fd3626069ba204b01fdcb5da910ba955eb0ae98c924f00dceb3c24b56b664b",
+          "pixelSha256": "6f869f39892a9cf64541ccddfae94f9de89b9032826b7d67057b399cbf88b84a",
+          "fileSha256": "f7c875585aa4ccc588fd4497652f388e3d1c4b3621c332b0fd0db9de1b6ad927",
           "generatorScript": "scripts/content/ogv2-wizarding-v3/f03_indoor_floors_castle.py",
           "promptBrief": "가구를 해치지 않는 은은한 줄눈의 4×4(64px) 엇갈림 회백색 석회암 바닥.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-in-floor-flagstone"
           }
         },
@@ -11260,14 +11260,14 @@
           "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-in-floor-greenhouse-loam.png",
           "width": 64,
           "height": 64,
-          "pixelSha256": "1ea8ef0f271e74bf8e4ea8281ed358b4000d7ada7f8bd6b4446c7ef24afbbd76",
-          "fileSha256": "2432761d3e8ec69305cb7578ee9ca7b02fc5305fe280d587f05f9b74c13a33a8",
+          "pixelSha256": "a9a7b108bb2e594315f96c0b7ccebe214d7ac9d64ecb53db05ac23d85a05d1ae",
+          "fileSha256": "4f3daf8954e5031f27bf1bbd11b602380af311c7537bc2546edf2d53b8f6bde5",
           "generatorScript": "scripts/content/ogv2-wizarding-v3/f04_indoor_floors_shops.py",
           "promptBrief": "다진 온실 흙 위로 둥근 테라코타 디딤돌과 이끼가 자연스럽게 놓인 바닥.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-in-floor-greenhouse-loam"
           }
         },
@@ -11276,14 +11276,14 @@
           "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-in-floor-infirmary-marble.png",
           "width": 64,
           "height": 64,
-          "pixelSha256": "5ad8c1b0e527e37a1a0ae8de61af46faea62d5c4fbf3d588f51462b99fe28a7b",
-          "fileSha256": "031030bfb85fad95431a72f327f4e714a1b49e71c07a8695f820dd054189d311",
+          "pixelSha256": "04f1c51c65953bcda47eae09f6717504c92a664a4202de336c93d3b41f394f80",
+          "fileSha256": "a4d8c5c1acfc2d9d322e530a41de531f9dceacaf01ac8478ee3647ef1611fd93",
           "generatorScript": "scripts/content/ogv2-wizarding-v3/f04_indoor_floors_shops.py",
           "promptBrief": "은은한 광물 결이 흐르는 청결하고 차분한 병동 연마 대리석 슬래브 바닥.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-in-floor-infirmary-marble"
           }
         },
@@ -11292,14 +11292,14 @@
           "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-in-floor-oak-wide.png",
           "width": 64,
           "height": 64,
-          "pixelSha256": "4ab135efc4cf33e102793f835a61be14c46e8b4f34ed3e5e9da728763978d77f",
-          "fileSha256": "0fc9139014e5fbdc0eb92256d3b8a2be0fe28ecbd0d33a6fe6560c32e47f7027",
+          "pixelSha256": "5188de46bb9bd09abbaa21d9c97efacce45f41cd68b931ce885b6da33f1ce97e",
+          "fileSha256": "893d8117f50e3203ecbd826ac5cbb0ac07f5960552bb13ebabd1110e1a1c938b",
           "generatorScript": "scripts/content/ogv2-wizarding-v3/f03_indoor_floors_castle.py",
           "promptBrief": "검은 테두리 없이 따뜻한 꿀빛 나무결이 길게 흐르는 4×4(64px) 참나무 마루.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-in-floor-oak-wide"
           }
         },
@@ -11308,14 +11308,14 @@
           "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-in-floor-sweet-terrazzo.png",
           "width": 64,
           "height": 64,
-          "pixelSha256": "762d80a1a3ea473de2d570e6ded3b5976e3c176d6dd4897b06b78bfeb12f76fa",
-          "fileSha256": "90fdb1c1f2fe3285515cff7a9fa74bb1aa5ad8725c991d6e019bbb4709ef7779",
+          "pixelSha256": "158953abdcc87050729d38de0c8e7da92c1443ffcd32de5fcac365fa6bc5a3de",
+          "fileSha256": "a0b75aeec3197879b94ab9f645291ef131bea48cc377307fb898d080084ae3d9",
           "generatorScript": "scripts/content/ogv2-wizarding-v3/f04_indoor_floors_shops.py",
           "promptBrief": "부드러운 크림과 연분홍 대각선 타일이 잔잔하게 이어지는 과자점 바닥.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-in-floor-sweet-terrazzo"
           }
         },
@@ -11324,14 +11324,14 @@
           "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-in-floor-walnut-herringbone.png",
           "width": 64,
           "height": 64,
-          "pixelSha256": "46ab0fa456ac27a960e9cd09d8440948e59b481f234dfc22995ffa753a5d65e6",
-          "fileSha256": "2f86cf7e8e60bf16555314a9ed4b597746ae5c993c57c92bc5056116749d672f",
+          "pixelSha256": "0319aef7177d9793daa8109d3e12f4548818d33b3b106627e93e3b40b2011197",
+          "fileSha256": "b5cd0a1d9b9f0073259531a691e9904e4c75f62f8b1967788724c19b92344318",
           "generatorScript": "scripts/content/ogv2-wizarding-v3/f04_indoor_floors_shops.py",
           "promptBrief": "황동 기구와 마도서가 돋보이는 중후한 짙은 호두나무 헤링본 마루.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-in-floor-walnut-herringbone"
           }
         },
@@ -11340,14 +11340,14 @@
           "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-ter-black-lake.png",
           "width": 64,
           "height": 64,
-          "pixelSha256": "1f400fd8c89b72bb4274f85734ae819aa0d7f136eff286d1de5d6d939aaba905",
-          "fileSha256": "cf7564ade91ef5ab07a6bbc3eda78fd4b4bb3e19b857d8cbef48508072d59a3a",
-          "generatorScript": "scripts/content/ogv2-wizarding-v3/build_autotiles_v3.py",
+          "pixelSha256": "a8646d085588372015f790d398196b150dd40a90fc70fc88e63052b640c7e91e",
+          "fileSha256": "cee96600d20b74463f686e100d5e9eee80616b96ceed92ebf54221d4cf406f3b",
+          "generatorScript": "scripts/content/ogv2-wizarding-v3/f01_outdoor_natural.py",
           "promptBrief": "고딕 보트하우스와 나룻배 등불이 선명히 비치는 4×4(64px) 깊은 남색 호수 수면.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-ter-black-lake"
           }
         },
@@ -11356,14 +11356,14 @@
           "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-ter-flagstone-road.png",
           "width": 64,
           "height": 64,
-          "pixelSha256": "2f3c8d8d26be1010b7fac581de64c637ed062a6b37afe0ec88f77b31d5169020",
-          "fileSha256": "9220e7f85fd55eb6beb729ad5e652dbb05361fcdcdf073278abc292c9ca48778",
-          "generatorScript": "scripts/content/ogv2-wizarding-v3/build_autotiles_v3.py",
+          "pixelSha256": "3fa21861e5c95a68b8b979c1383c7ff390278d05157ddcd7a21cdf2c20a1182e",
+          "fileSha256": "804c61a3d4279910cab752a0b586cf8a016296d89db93f2cc6fefab8293137a3",
+          "generatorScript": "scripts/content/ogv2-wizarding-v3/f02_outdoor_paved.py",
           "promptBrief": "16px 격자를 가로질러 넓게 엇갈린 저대비 고성 석회암 판석 포장.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-ter-flagstone-road"
           }
         },
@@ -11372,14 +11372,14 @@
           "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-ter-forest-dirt.png",
           "width": 64,
           "height": 64,
-          "pixelSha256": "018cd48a49af6e3f38d9f915c5eb050cb8b414b547428d43f416764f59cad7e0",
-          "fileSha256": "83cbe35787b7acd6aca8c48c889813d68d6b109e245e6c03e468cd2fe9cb1d51",
-          "generatorScript": "scripts/content/ogv2-wizarding-v3/build_autotiles_v3.py",
+          "pixelSha256": "15db11a8367a404c7c13e65ead0546f1c4e3afaf62fa2168ee61e54a5042d97b",
+          "fileSha256": "9d735ec25934812dd83c0966a3e6e97b55d43d25ab246f6dcbdcaf27e42823fb",
+          "generatorScript": "scripts/content/ogv2-wizarding-v3/f01_outdoor_natural.py",
           "promptBrief": "전나무 숲 가장자리로 이어지는 4×4(64px) 촉촉한 갈색 산길 흙바닥.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-ter-forest-dirt"
           }
         },
@@ -11388,14 +11388,14 @@
           "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-ter-highland-grass.png",
           "width": 64,
           "height": 64,
-          "pixelSha256": "4e14bd70dcbc9c122f3b16a7d3d1de34a55de6a3adc33eec673319255f19d25e",
-          "fileSha256": "32e823cc76ff03369eb05b39c409248483e0da18807e8a159a078a35be67026d",
-          "generatorScript": "scripts/content/ogv2-wizarding-v3/build_autotiles_v3.py",
+          "pixelSha256": "58fdad04cde0de1e10cd2c1d368699747118cdbb3d0d16e7c4a26a931cd62ea9",
+          "fileSha256": "ae1cd03f0d5a03ee1e747746cc0227835472488c8ffb65af9182efeaf1845f31",
+          "generatorScript": "scripts/content/ogv2-wizarding-v3/f01_outdoor_natural.py",
           "promptBrief": "4×4(64px) 주기로 부드럽게 이어지는 저대비 스코틀랜드 고원 잔디 바탕.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-ter-highland-grass"
           }
         },
@@ -11404,14 +11404,14 @@
           "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-ter-quidditch-turf.png",
           "width": 64,
           "height": 64,
-          "pixelSha256": "6830cab53d4fa46c6b49168a03082909afa17e3d5c5a650942afd418a2abb0b1",
-          "fileSha256": "f0af8b81c3d51dcc017c0a3e7c10c1c9c3fd728feec02f069a72d4bada471e60",
-          "generatorScript": "scripts/content/ogv2-wizarding-v3/build_autotiles_v3.py",
+          "pixelSha256": "bd37dc7a9a1d528e3301ea672fbcf11a72542debae981ce6438a90db2ad5a8c5",
+          "fileSha256": "911b6cdc4c88c07ab20d2ee1ec668883c7d3026323c64f581f7b876a4e9d0708",
+          "generatorScript": "scripts/content/ogv2-wizarding-v3/f02_outdoor_paved.py",
           "promptBrief": "넓은 2칸 폭 줄깎기 명암으로 정돈된 차분한 야외 퀴디치 구장 잔디.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-ter-quidditch-turf"
           }
         },
@@ -11420,14 +11420,14 @@
           "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-ter-snow-cobble.png",
           "width": 64,
           "height": 64,
-          "pixelSha256": "161c165b260d332edf078d516ca9e459ef60ad061ffe4b55112afa37ac53f677",
-          "fileSha256": "8f5736d4aac8e97259bf556a05afbc8c41218478563f72a7edc129ac5c8f0ea0",
-          "generatorScript": "scripts/content/ogv2-wizarding-v3/build_autotiles_v3.py",
+          "pixelSha256": "6897f1704532ce6fd21210ef257b36b4becfbb2ec84e486f8bc8b931bf38926c",
+          "fileSha256": "28dd643f0ba272d4101d81f14e763778898d9d4e8eb471ee39a732ec7fa7112b",
+          "generatorScript": "scripts/content/ogv2-wizarding-v3/f02_outdoor_paved.py",
           "promptBrief": "서리 낀 틈새와 따뜻한 회갈색 조약돌이 4×4(64px) 주기로 맞물린 마을 거리.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-ter-snow-cobble"
           }
         },
@@ -11436,14 +11436,14 @@
           "png": "tiledata/wizarding-ogv2-v3/pieces/wz-v3-ter-snowfield.png",
           "width": 64,
           "height": 64,
-          "pixelSha256": "3b6638e35958c7c94b9cccc860139666ec2894d88a2b349862bf0833360d69ed",
-          "fileSha256": "c5986ef7cc714f69879e5e0e95de418e0288050998fe7da823ed89bb28646222",
-          "generatorScript": "scripts/content/ogv2-wizarding-v3/build_autotiles_v3.py",
+          "pixelSha256": "f2cb230d6b90f9d9e55a68c5287891b380669b89cd5bdc245f97b4a66fd8b5a1",
+          "fileSha256": "12d8fd9d9a5cfaa3c5393847f303ea4dc37ad0374f1944667d9b908fa93e7c19",
+          "generatorScript": "scripts/content/ogv2-wizarding-v3/f01_outdoor_natural.py",
           "promptBrief": "눈 덮인 상점 지붕과 조화롭게 어우러지는 4×4(64px) 차분한 겨울 눈밭 바탕.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v3",
             "assetId": "tex_wizarding-ogv2-v3",
-            "sheetBlob": "4ebb1da0c5f7755f9775cdee82acab4aab5501ebb37920a354f560193e35bc50",
+            "sheetBlob": "028129385fc0f5d0cb4e2776649f768bcde0768f5c23242681208024e6ac46b9",
             "kitId": "wz-v3-ter-snowfield"
           }
         }

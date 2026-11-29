@@ -6,6 +6,75 @@
 
 <!-- releases -->
 
+## 0.449.0 — 2026-11-29
+
+### 주요 변경
+
+- **wizarding-world** — calibrate floors to Beodeul low-contrast standard and add object-gen-v2 terrain rules (#5479) (`4265cf0`)
+- **opening,battle** — blueprint camera drift, base-aware graft sources, boot warnings, restore backdrop fx frames (#5476) (`d4a7a73`)
+- **editor** — keep resource gallery scroll when selecting (#5467) (`5f720d4`)
+
+### 기능
+
+- **wizarding-world** — calibrate floors to Beodeul low-contrast standard and add object-gen-v2 terrain rules (#5479) (`4265cf0`)
+
+### 수정
+
+- **opening,battle** — blueprint camera drift, base-aware graft sources, boot warnings, restore backdrop fx frames (#5476) (`d4a7a73`)
+- **editor** — keep resource gallery scroll when selecting (#5467) (`5f720d4`)
+
+## 0.448.1 — 2026-11-29
+
+### 주요 변경
+
+- **editor** — remove the canvas status strip and style assistant choice buttons (#5449) (`c205ca4`)
+- **editor** — tidy the assistant header, menu, and error card (#5457) (`3f5222f`)
+- **battle** — overlap the intro with a shorter cover (#5468) (`d909c53`)
+
+### 수정
+
+- **editor** — remove the canvas status strip and style assistant choice buttons (#5449) (`c205ca4`)
+- **editor** — tidy the assistant header, menu, and error card (#5457) (`3f5222f`)
+- **battle** — overlap the intro with a shorter cover (#5468) (`d909c53`)
+
+## 0.448.0 — 2026-11-29
+
+### 주요 변경
+
+- **editor,player** — 자료집 전투 화면 1스크린 컴팩트·보편화, 외부 브랜드명 제거 및 몬스터 대치 4종 테마 추가 (#5471) (`57cb66b`)
+- **portraits** — complete FantasyPeople 1-4 (21 remaining chars: FP2 #3-#7, FP3, FP4) (#5474) (`c01b359`)
+- **editor** — stop the map jump and the black strip above the canvas (#5464) (`e163005`)
+- **editor** — fill the left sidebar with the tile palette (#5460) (`5b19b7d`)
+
+### 기능
+
+- **editor,player** — 자료집 전투 화면 1스크린 컴팩트·보편화, 외부 브랜드명 제거 및 몬스터 대치 4종 테마 추가 (#5471) (`57cb66b`)
+- **portraits** — complete FantasyPeople 1-4 (21 remaining chars: FP2 #3-#7, FP3, FP4) (#5474) (`c01b359`)
+
+### 수정
+
+- **editor** — stop the map jump and the black strip above the canvas (#5464) (`e163005`)
+- **editor** — fill the left sidebar with the tile palette (#5460) (`5b19b7d`)
+
+## 0.447.0 — 2026-11-29
+
+### 주요 변경
+
+- **portraits** — add 48px face + 72px bust + 144px full pixel portraits for FantasyPeople1 (8/8) and FantasyPeople2 (#0-#2) (#5463) (`a9020b2`)
+- **wizarding-world** — overhaul floor tilesets with 4x4 calm textures and 47-blob autotiles (#5466) (`f44a6a4`)
+- **player,fallen-star** — fix indoor skirt ladder extension, mobile dialogue/hub UX, desktop skip click, and observatory/workshop collisions (#5470) (`267be01`)
+- **player** — opening VQA fixes — sharp upscale, aligned dither, median-cut palette, text fit, unskippable advance (#5465) (`e36b25c`)
+
+### 기능
+
+- **portraits** — add 48px face + 72px bust + 144px full pixel portraits for FantasyPeople1 (8/8) and FantasyPeople2 (#0-#2) (#5463) (`a9020b2`)
+- **wizarding-world** — overhaul floor tilesets with 4x4 calm textures and 47-blob autotiles (#5466) (`f44a6a4`)
+
+### 수정
+
+- **player,fallen-star** — fix indoor skirt ladder extension, mobile dialogue/hub UX, desktop skip click, and observatory/workshop collisions (#5470) (`267be01`)
+- **player** — opening VQA fixes — sharp upscale, aligned dither, median-cut palette, text fit, unskippable advance (#5465) (`e36b25c`)
+
 ## 0.446.1 — 2026-11-29
 
 ### 주요 변경

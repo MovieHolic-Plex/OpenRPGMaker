@@ -104,7 +104,7 @@ describe("fullCharacterReferenceAudit", () => {
       original.faces = corrections.faces.map(change => structuredClone(change.before));
       const migrated = parseSharedCharacterGraphicsDocument(original);
       // #2759: parse forward-fills the bundled modern-romance chip pairs (tex_oprn_charset_modern*) missing from old documents.
-      const forwardFilled = (key: string) => /^(?:tex_oprn_charset_modern\d+|tex_easyrpg_charset_monster[456])$/u.test(key);
+      const forwardFilled = (key: string) => /^(?:tex_oprn_charset_modern\d+|tex_easyrpg_charset_monster[456]|tex_oprn_charset_fantasy_people\d+)$/u.test(key);
       const shipped = defaultSharedCharacterGraphics();
       const addedMappings = shipped.mappings.filter(row => forwardFilled(row.textureKey));
       const addedFaceIds = new Set(addedMappings.map(row => row.faceResourceId));
@@ -119,7 +119,7 @@ describe("fullCharacterReferenceAudit", () => {
       const stored = defaultSharedCharacterGraphics();
       stored.mappings = corrections.revisions.map(change => structuredClone(change.before)) as typeof stored.mappings;
       stored.faces = [];
-      const migrated = parseSharedCharacterGraphicsDocument(stored).mappings.filter(row => !/^(?:tex_oprn_charset_modern\d+|tex_easyrpg_charset_monster[456])$/u.test(row.textureKey));
+      const migrated = parseSharedCharacterGraphicsDocument(stored).mappings.filter(row => !/^(?:tex_oprn_charset_modern\d+|tex_easyrpg_charset_monster[456]|tex_oprn_charset_fantasy_people\d+)$/u.test(row.textureKey));
       expect(migrated).toEqual(corrections.revisions.map(change => change.after));
       expect(migrated.every(row => row.status === "no-face" && row.faceResourceId === null)).toBe(true);
     });

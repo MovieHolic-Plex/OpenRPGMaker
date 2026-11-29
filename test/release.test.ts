@@ -7,6 +7,7 @@ import {
   decideAutoRelease,
   diffFailedFiles,
   evaluateAppUpdateE2eNeed,
+  evaluateReleaseCiFastReuse,
   isManifestDiffOnlyRootVersion,
   layerBaselines,
   runCompleteness,
@@ -567,10 +568,10 @@ describe("releaseTooling", () => {
       holdPrs: [],
       draftTags: [],
       openReleasePr: null,
-      now: "2026-11-28T00:15:00Z",
+      now: "2026-11-28T00:10:00Z",
     });
 
-    it("조건과 하루 상한이 다 맞으면 ci-full 없이도 발행한다(15분 경계 포함)", () => {
+    it("조건과 하루 상한이 다 맞으면 ci-full 없이도 발행한다(10분 경계 포함)", () => {
       const decision = decideAutoRelease(passing());
       expect(decision.release).toBe(true);
       expect(decision.reasons).toEqual([]);
@@ -579,9 +580,9 @@ describe("releaseTooling", () => {
     it("하나라도 안 맞으면 넘어가고 안 맞는 것마다 이유를 남긴다", () => {
       const cases = [
         [{ userCommits: [] }, "user-commits"],
-        [{ now: "2026-11-28T00:14:00Z" }, "since-publish"],
+        [{ now: "2026-11-28T00:09:00Z" }, "since-publish"],
         [{ holdPrs: [{ number: 5040 }] }, "hold-label"],
-        [{ recentReleaseTags: Array.from({ length: 48 }, (_, index) => `v0.4${10 + index}.0`) }, "daily-cap"],
+        [{ recentReleaseTags: Array.from({ length: 72 }, (_, index) => `v0.4${10 + index}.0`) }, "daily-cap"],
         [{ draftTags: ["v0.430.0"] }, "no-draft"],
         [{ openReleasePr: { number: 5041, auto: true } }, "no-open-release-pr"],
       ];
@@ -666,6 +667,56 @@ describe("releaseTooling", () => {
       expect(evaluateAppUpdateE2eNeed({ ...base, lastPassingRun: null }).required).toBe(true);
       expect(evaluateAppUpdateE2eNeed({ ...base, changedFiles: null }).required).toBe(true);
       expect(evaluateAppUpdateE2eNeed({ ...base, sinceTag: "v0.419.0" }).required).toBe(true);
+    });
+  });
+
+  describe("release/next ci-fast 초록 재사용 판정 (releaseGate)", () => {
+    const shaA = "a".repeat(40);
+    const shaB = "b".repeat(40);
+    const green = { missing: [], pending: [], failed: [] };
+    const base = {
+      baseSha: shaA,
+      currentMainSha: shaA,
+      prParentSha: shaA,
+      changedFiles: ["package.json", "package-lock.json", "CHANGELOG.md"],
+      packageManifestDiffOnlyVersion: true,
+      lockfileDiffOnlyVersion: true,
+      baseChecksEvaluation: green,
+    };
+
+    it("버전·CHANGELOG 만 바뀌고 origin/main 이 이미 ci-fast 초록이면 재사용한다", () => {
+      expect(evaluateReleaseCiFastReuse(base)).toMatchObject({ reuse: true, waitForBase: false });
+    });
+
+    it("origin/main 의 ci-fast 가 진행 중이면 중복 디스패치 대신 그 판을 기다린다", () => {
+      expect(
+        evaluateReleaseCiFastReuse({
+          ...base,
+          baseChecksEvaluation: { missing: [], pending: [{ name: "fast" }], failed: [] },
+        }),
+      ).toMatchObject({ reuse: false, waitForBase: true });
+    });
+
+    it("main 이동·부모 불일치·코드 파일 변경·의존성 변경·체크 실패/누락은 보수적으로 재사용을 거부한다", () => {
+      const rejected = [
+        { currentMainSha: shaB },
+        { prParentSha: shaB },
+        { baseSha: "short" },
+        { changedFiles: ["package.json", "src/app/main.ts"] },
+        { changedFiles: [] },
+        { changedFiles: null },
+        { packageManifestDiffOnlyVersion: false },
+        { lockfileDiffOnlyVersion: false },
+        { baseChecksEvaluation: null },
+        { baseChecksEvaluation: { missing: ["fast"], pending: [], failed: [] } },
+        { baseChecksEvaluation: { missing: [], pending: [], failed: [{ name: "fast" }] } },
+      ];
+      for (const override of rejected) {
+        expect(evaluateReleaseCiFastReuse({ ...base, ...override })).toMatchObject({
+          reuse: false,
+          waitForBase: false,
+        });
+      }
     });
   });
 

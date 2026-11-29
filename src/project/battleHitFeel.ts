@@ -18,7 +18,7 @@ export const DEFAULT_BATTLE_HIT_FEEL: BattleHitFeel = "impact";
 export const BATTLE_HIT_FEEL_LABELS: Readonly<Record<BattleHitFeel, string>> = {
   impact: "묵직하게 (기본)",
   light: "가볍게",
-  calm: "차분하게 (흔들림 없음)",
+  calm: "차분하게 (흔들림 끄기)",
 };
 
 export const BATTLE_HIT_FEEL_DESCRIPTIONS: Readonly<Record<BattleHitFeel, string>> = {

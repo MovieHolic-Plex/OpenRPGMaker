@@ -102,7 +102,7 @@ for b in seed["batches"]:
         raise SystemExit(1)
 
 # 2) Map sprite stem -> actual PNG generator script (exclude pack_*/bake_*/assemble*/render_*/build_map* scripts)
-NON_GEN_PREFIXES = ("pack_", "bake_", "assemble", "build_map", "render_", "run_all")
+NON_GEN_PREFIXES = ("pack_", "bake_", "assemble", "build_map", "build_autotile", "autotile_", "render_", "run_all")
 script_candidates = []
 for sc_dir in sorted((root / "scripts/content").glob("*")):
     if not sc_dir.is_dir() or sc_dir.name in ("dungeon-pilot", "fable-vs-carbon"):

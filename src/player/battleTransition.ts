@@ -1,8 +1,11 @@
 import { DEFAULT_GAME_OVER_FADE_OUT_MS } from "@/project/cinematicSettings";
 
-export const BATTLE_TRANSITION_FLASH_MS = 340;
-export const BATTLE_TRANSITION_CLOSE_MS = 260;
-export const BATTLE_TRANSITION_REVEAL_MS = 300;
+/** 두 번 치는 흰 번쩍임. 막대 닫힘과 겹치지 않게 짧게 두고, 키프레임 비율은 그대로라 두 번이 다 보인다. */
+export const BATTLE_TRANSITION_FLASH_MS = 180;
+/** 막대 닫힘. CSS 는 160ms + 막대 지연 6ms×7 이라, 마지막 막대가 닫힌 뒤에 국면이 바뀐다. */
+export const BATTLE_TRANSITION_CLOSE_MS = 210;
+/** 막대 열림. CSS 는 180ms + 역순 지연 42ms. 열림이 끝나기 전에 국면을 걷으면 막대가 중간에 사라진다. */
+export const BATTLE_TRANSITION_REVEAL_MS = 240;
 export const BATTLE_TRANSITION_EXIT_MS = 300;
 /** 전투가 끝나고 검은 커버가 걷히며 필드가 돌아오는 시간. 진입 열림(REVEAL_MS)보다 길다 —
  *  220/300ms 로는 결과 확인 직후 필드가 "튀어" 돌아왔다(2026-09-25 녹화). */

@@ -1915,11 +1915,18 @@ a = main `ba9fceeca`, b = `0e577d7fe`. 54편 모두 양쪽에서 지어졌고 �
 
 **남은 것:** 문·출구·적 이벤트 없음(그림뿐). 빙하기 설원 물체 통행은 원본 분할이라 거칠다. 『폴른 스타』 2막 연결(act2Places.ts 의 평면도 맵을 이 장소로 바꾸기)은 하지 않았다.
 
-## 저대비 바닥·포석·겉모습 재작화 `ogv2-ground-v1` (2026-11-29)
+## 이식 원본 그림 로드(내보내기·하위 폴더, 2026-11-29)
 
-**왜:** 버들항 기본 길 포석(`#3221`, `grad=35.8`)은 차가운 고주파 회흑색 자갈 노이즈가 전경 캐릭터 하체 실루엣을 잠식했고, 기본 풀밭(`#737`, `std=5.8`)은 단조로운 단색 장판에 가까웠으며, `beodeul-looks` 일부 재질(`plaza-slate` `seam_ratio=3.45`, `plaza-herring` `2.39`, `road-brick` `2.07`)은 16px 경계선이 내부보다 강해 바둑판 줄눈으로 읽혔다. 반면 `object-gen-v2` 기본 팔레트(`fable-city.json` 6~7단, `ΔL ≈ 160`)를 그대로 바닥에 쓰면 피규어-그라운드 역전이 발생한다.
+- `tileGraftImageCache` 는 이식 원본 그림을 `withInlineAsset("/assets/…")` 로 연다. 전에는 루트 절대경로로 열어 하위 폴더에 올린 게임에서 404가 났고, 맵 화면(`map-view:`) 오프닝 배경 미리 굽기가 실패했다.
+- 내보내기 모드(`isExportAssetMode`)에서는 프로젝트가 쓰지 않는 원본(`unusedGraftSourceTextureKeysForProject`)을 굽기 목록에서 뺀다. 내보내기에 싣지 않는 그림이라 요청하면 항상 404다(`setSkippedGraftSourceResolver`).
+- `createGraftedTilesetCanvas`·`bakeTilesetTextureCanvas` 의 `expectedMissing` 에 든 원본은 없어도 경고하지 않는다(「…장을 찾지 못해」 부팅 경고 제거).
+- `bundledJsonKeysForProject` 는 `beodeul_city` 타일셋을 쓰면 `beodeulStands`·`beodeulHouseSets` 룩 JSON 을 미리 읽는다. 첫 필드 진입 때 동기 XHR 경고(`[bundled-look-json]`)가 나지 않는다.
 
-- **중명도 잠금 팔레트 & `--terrain` 관문:** `harness/object-gen-v2/palettes/beodeul-ground.json` 에 전경 윤곽 암부(`L<55`)와 스페큘러(`L>220`)를 잘라낸 14개 중명도 램프(`ΔL <= 41`)를 추가하고, `object-gen-v2 verify --terrain` 에 100% 불투명·`ΔL <= 42`·`4.5 <= std <= 22`·`grad <= 14`·토로이달 이음매 `seam_ratio <= 1.08` 기계 검증을 넣었다.
-- **생성 & 패키징 (`beodeul-ogv2-ground-v1`):** `scripts/content/beodeul-ground-ogv2/generate_beodeul_ground_v1.py` 가 정본 바닥 4종(`bd-g-meadow-base`, `bd-g-paving-roman`, `bd-g-plaza-ashlar`, `bd-g-track-earth`), 32×32 매크로·마당 판 6종, `tiledata/beodeul-looks/textures/*.png` 14종(총 24종)을 생성해 `24/24 PASS`(`pv=0`, `av=0`, `dL 25.5~39.9`, `grad 3.1~13.0`, `seam 0.00~0.78`) 및 `tiledata/beodeul-city/ogv2-ground-v1/dist-pack`(`oprn-store-pack/1`)으로 묶는다.
-- **정본 마스크 치환 & 연쇄 재굽기:** `scripts/content/beodeul-ground-ogv2/apply_beodeul_ground_v1.py` 가 `bake.py` 와 동일한 `solid()` 연속 화소 마스크로 `tex_beodeul_city`·`tex_beodeul_nature`·`tex_beodeul_ground` 안의 `#737`·`#3221`·`#1509`·`#23175` 바탕 및 도시 그림자·차가운 회백색 연석을 이음매 없이 치환하고(비바닥 건물·나무·기물 화소 변경 `0`, `solid()` 재검출 불변식 검증, 멱등), 이어서 `beodeul-looks/bake.py` → `bake_stands.py` → `beodeul-water/bake.py` 를 연쇄 재굽기한다.
-- **3/4 관문:** **3/4 관문 미통과 — 오너 면제**(`owner-ogv2-beodeul-ground-2026-11-29`, 출구 `bundle, shared`).
+## 저대비 바닥 타일셋·47-블롭 오토타일·실내 바닥 전면 재구축 (`ogv2-ground-v1` + `beodeul-ogv2-v2`, 2026-11-29)
+
+**왜:** 버들항 기본 길 포석(`#3221`, `grad=35.8`)·마당 자갈(`beodeul_yard_cobble`, `maxSpan=177`, `std=54.7`)·마당 판석(`beodeul_yard_flag`, `maxSpan=167`)은 고주파 회흑색 줄눈과 깨진 자갈 노이즈가 전경 캐릭터·기물 실루엣과 충돌했고, 기본 풀밭(`#737`, `std=5.8`)·광장(`#1509`)·모랫길(`#23175`)은 1×1(`16px`) 단일 반복이었으며, 농가 흙길(`beodeul_farm_lane`)은 4방 16칸(`variantMap["255"]` 누락)이었고, 실내 바닥(`beodeul-interiors` 7종)은 `50%` 보라-검정 벽 그늘(`DARK=(26,16,34)`)이 덧칠되어 있었다.
+
+- **v1 기본 16×16 바탕 & `beodeul-looks` 재질 (`beodeul-ogv2-ground-v1`):** `scripts/content/beodeul-ground-ogv2/generate_beodeul_ground_v1.py` 가 중명도 잠금 팔레트(`tiledata/beodeul-city/ogv2-ground-v1/palette.json`, `OKLab ΔL ≤ 20.0`, `adj ≤ 3.2`)로 `#737`·`#3221`·`#1509`·`#23175` 바탕 및 `beodeul-looks` 14종 재질(총 24종)을 절차적(procedural) 생성하고, `apply_beodeul_ground_v1.py` 가 `solid()` 연속 화소 마스크 및 연석 영역(`curb_footprint`)으로 `tex_beodeul_city`·`tex_beodeul_nature`·`tex_beodeul_ground` 를 치환한다.
+- **v2 야외 11종 4×4 심리스 + 47-블롭 오토타일 (`beodeul-ogv2-v2`):** `scripts/content/ogv2-beodeul-v2/generate_floors_v2.py` · `build_autotiles_v2.py` · `bake_beodeul_floors_v2.py` 가 `fable-city.json` 잠금 팔레트(`OKLab ΔL 10.0~14.4 ≤ 15.0`, `adj 0.99~2.15 ≤ 3.2`)로 야외 10종 `64×64`(`4×4` 16칸) 바탕을 생성하고, 풀밭 `beodeul_meadow_4x4` + 10종 8방 47-블롭(`phaseVariants` `4×4` 포함: `beodeul_road_autotile`, `beodeul_plaza_autotile`, `beodeul_sand_autotile`, `beodeul_farm_lane`, `farmland`, `farmland_watered`, `beodeul_yard_cobble`, `beodeul_yard_dirt`, `beodeul_yard_flag`, `beodeul_yard_flag_dirt`) 총 620칸을 기존 시트 내 예약 빈 구간 `59,776..60,799`(총 `61,376`칸 불변, 기존 `tileGrafts` 번호 이동 0)에 굽는다(`#737` `beodeul:grass` 및 `#1509` `beodeul:plaza` 보존).
+- **실내 바닥 7종 전면 교체 & 팔레트 1단 벽 그늘 (`beodeul-interiors`):** `floor-{dplank,plank,flag,ovenf,earth,parquet,grey}.png` 7종을 저대비 `8×4`/`4×4` 심리스 원판으로 교체하고, `scripts/content/beodeul-interiors/bake.py` 의 `shade_floor()` 가 옛 `50%` 보라-검정 반투명 그늘 대신 `fable-city.json` 같은 램프의 한 단 어두운 색으로 2px 벽 접촉 그늘만 입힌다.
+- **3/4 관문:** **3/4 관문 미통과 — 오너 면제**(`owner-ogv2-beodeul-ground-2026-11-29`, `owner-ogv2-beodeul-v2-floors-2026-11-29`, 출구 `bundle, shared`).

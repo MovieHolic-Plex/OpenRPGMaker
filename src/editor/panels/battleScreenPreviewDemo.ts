@@ -25,11 +25,11 @@ export const BATTLE_PREVIEW_SCENE_LABELS: Readonly<Record<BattlePreviewScene, st
 
 /** 장면이 무엇을 보여 주는지 — 장면 고르기 단추의 툴팁. */
 export const BATTLE_PREVIEW_SCENE_HELP: Readonly<Record<BattlePreviewScene, string>> = {
-  idle: "명령을 기다리는 모습. 창 꾸미기·전투 방식·적 그림 움직임이 보입니다.",
-  attack: "아군이 적을 때립니다. 상성 알림·전투 흐름이 보입니다.",
-  hit: "적이 달려들어 아군이 맞습니다. 타격감·적 달려드는 속도가 보입니다.",
-  combo: "두 사람이 연계기를 씁니다. 컷인·화려함이 보입니다.",
-  result: "적을 쓰러뜨리고 결과 화면(레벨 업 연출)을 봅니다.",
+  idle: "명령을 기다리는 모습. 전투 방식과 화면 테마가 보입니다.",
+  attack: "아군이 적을 공격합니다. 상성 알림과 전투 템포가 보입니다.",
+  hit: "적이 공격해 아군이 맞습니다. 타격감과 접근 속도가 보입니다.",
+  combo: "아군이 연계기를 사용합니다. 컷인과 효과가 보입니다.",
+  result: "적을 쓰러뜨리고 승리 결과 화면을 봅니다.",
 };
 
 export const BATTLE_PREVIEW_COMBO_SKILL_ID = "editor-preview-combo";

@@ -39,36 +39,36 @@ export const BATTLE_STEADY_MOTION_TEMPO = 0.75;
 export const BATTLE_STEADY_INTERLUDE_SCALE = 1;
 
 export const BATTLE_ENEMY_LUNGE_LABELS: Readonly<Record<BattleEnemyLunge, string>> = {
-  fast: "빠르게(사람 적 걸음이 기준, 짐승은 더 빠르게)",
+  fast: "빠르게",
   normal: "보통",
-  classic: "느긋하게(예전 도트 괴물 속도)",
+  classic: "느긋하게",
 };
 export const BATTLE_COMBO_CUT_IN_LABELS: Readonly<Record<BattleComboCutIn, string>> = {
-  faces: "얼굴 교차(참가자 흉상이 양쪽에서 엇갈림)",
-  band: "띠만(이름 띠)",
-  off: "없음",
+  faces: "초상 교차",
+  band: "이름 띠",
+  off: "끄기",
 };
 export const BATTLE_COMBO_FX_LABELS: Readonly<Record<BattleComboFx, string>> = {
-  spectacular: "화려하게(번쩍임·확대·흔들림·느린 화면·피해 숫자 폭발)",
-  simple: "간단히(번쩍임만)",
+  spectacular: "화려하게",
+  simple: "간단히",
 };
 export const BATTLE_SKILL_HINT_LABELS: Readonly<Record<BattleSkillHint, string>> = {
-  line: "한 줄(질문 줄 자리에 비용·대상·속성·특징)",
-  window: "도움말 창(긴 설명)",
+  line: "한 줄 요약",
+  window: "설명 창",
 };
 
 export const BATTLE_REVEAL_WEAKNESS_LABELS: Readonly<Record<BattleRevealWeakness, string>> = {
-  never: "안 보임(맞혀 본 순간의 「약점!」만)",
-  afterDiscovery: "알아낸 뒤에만(처음 맞힌 「약점 발견!」 뒤로 대상 고를 때 표시)",
-  always: "처음부터(대상 고를 때 늘 표시)",
+  never: "숨김",
+  afterDiscovery: "발견 후 표시",
+  always: "항상 표시",
 };
 export const BATTLE_EFFECTIVENESS_FEEDBACK_LABELS: Readonly<Record<BattleEffectivenessFeedback, string>> = {
-  show: "보임(맞힌 뒤 「약점!」·「효과가 굉장했다!」)",
-  hide: "안 보임(피해 숫자만)",
+  show: "표시",
+  hide: "숫자만",
 };
 export const BATTLE_PACE_LABELS: Readonly<Record<BattlePace, string>> = {
-  quick: "빠르게(기본)",
-  steady: "차분하게(행동·격파 대사 사이를 넉넉히)",
+  quick: "빠르게",
+  steady: "차분하게",
 };
 
 export interface BattleStagingSettings {

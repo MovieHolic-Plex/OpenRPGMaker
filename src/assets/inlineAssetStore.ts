@@ -35,6 +35,11 @@ export function registerInlineAssets(map: Readonly<Record<string, string>> | nul
   inlineSources = new Map(Object.entries(map??{}).map(([path,url])=>[url,normalizeAssetKey(path)]));
 }
 
+/** 내보내기 플레이어(웹 게임 디렉터리 또는 단일 HTML) 안인가 — 맵이 안 쓰는 번들 그림은 실려 있지 않다. */
+export function isExportAssetMode(): boolean {
+  return exportAssetBase !== null || table !== null;
+}
+
 export function hasInlineAssets(): boolean {
   return table !== null;
 }
