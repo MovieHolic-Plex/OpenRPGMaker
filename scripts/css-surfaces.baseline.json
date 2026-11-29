@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T07:37:09.682Z",
+  "generatedAt": "2026-11-29T07:43:40.520Z",
   "counts": {
     "tokens": {
       "important": 0,
@@ -1167,6 +1167,7 @@
     "R2|database/tabs-b-assistant-panel/18-assistant-deck.css|.ai-settings-window .ai-background-opacity-range|ai-background-opacity-range",
     "R2|database/tabs-b-assistant-panel/18-assistant-deck.css|.ai-settings-window .ai-background-opacity-range|ai-settings-window",
     "R2|database/tabs-b-assistant-panel/18-assistant-deck.css|.left-column-body > .map-sidebar-section|map-sidebar-section",
+    "R2|database/tabs-b-assistant-panel/18-assistant-deck.css|.left-column-body:has(.palette-work-pane.is-event) > .ai-chat-sidebar-tools|palette-work-pane",
     "R2|database/tabs-b-assistant-panel/18-assistant-deck.css|.left-column-body:has(.palette-work-pane.is-event) > .map-sidebar-section|map-sidebar-section",
     "R2|database/tabs-b-assistant-panel/18-assistant-deck.css|.left-column-body:has(.palette-work-pane.is-event) > .map-sidebar-section|palette-work-pane",
     "R2|database/tabs-b-assistant-panel/18-assistant-deck.css|html:is(:not([data-ai-render]), [data-ai-render=\"light\"], [data-ai-render=\"off\"]) :is( .ai-chat-panel.chat-dock-float:not(.is-studio):not(.is-history-open):not(.is-collapsed) .ai-deck, .ai-chat-panel.chat-dock-float.is-collapsed > .ai-collapsed-restore, .ai-work-strip-toggle, .ai-work-card, .ai-ghost-phase-chip, .selection-action-chips, .ai-deck > .ai-lock-scrim, .ai-chat-body > .ai-lock-scrim )|ai-collapsed-restore",
