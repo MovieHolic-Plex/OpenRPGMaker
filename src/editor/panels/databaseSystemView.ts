@@ -486,7 +486,7 @@ function systemSectionNodes(
             draft.system.companions = next;
           });
         }),
-        checkboxField("몬스터 동행 (포켓몬식, 동료 표시와 별개)", "db-field-system-companions-monster-followers", project.system.companions?.monsterFollowers !== false, (checked) => {
+        checkboxField("몬스터 동행 (동료 표시와 별개)", "db-field-system-companions-monster-followers", project.system.companions?.monsterFollowers !== false, (checked) => {
           updateSystem((draft) => {
             const next = { ...(draft.system.companions ?? {}) };
             if (checked) delete next.monsterFollowers;
@@ -2131,7 +2131,7 @@ function genreLockField(project: ReturnType<typeof store.getCurrent>, rerender: 
     // reason 은 조수 도구용 문장이라 화면에는 막힘일 때 화면용 문장을 쓴다.
     text: monsterAssets.allowed
       ? `몬스터 자산: 허용 — ${monsterAssets.reason}`
-      : "몬스터 자산: 몬스터 수집 게임이 아니라서 AI 조수가 포켓몬식 칩셋·캐릭터 칩·전투 그림을 새로 고르지 않습니다. 이미 있는 것과 손 편집은 막지 않습니다.",
+      : "몬스터 자산: 몬스터 수집 게임이 아니라서 AI 조수가 몬스터 수집용 칩셋·캐릭터 칩·전투 그림을 새로 고르지 않습니다. 이미 있는 것과 손 편집은 막지 않습니다.",
   });
   return el("div", { class: "db-genre-lock-field", children: [checkbox, badge, monsterBadge] });
 }
