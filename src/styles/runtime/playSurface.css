@@ -102,6 +102,9 @@
 [data-play-input-owner="keyboard-only"] .play-viewport:has(> .play-fullscreen-toggle) .cinematic-skip-hint {
   right: calc(10px + 30px / var(--play-scale, 1) / var(--hires-ui-zoom, 1));
 }
+[data-play-input-owner="keyboard-only"] .play-viewport:has(> .play-fullscreen-toggle) :is(.objective-card, .zone-feedback-objective) {
+  right: calc(4px * var(--play-ui-scale, 1) + 30px / var(--play-scale, 1));
+}
 .play-stage {
   /* 한국어는 어절(공백) 단위로 줄을 바꾼다 — 기본값은 글자 사이에서 꺾어 「암호/를」「가운/데」가 됐다(장부 hud.json).
      무대 안 모든 창(목표 안내·대사·메뉴·엔딩)이 물려받는다. 공백 없는 긴 낱말은 anywhere 가 넘칠 때만 끊는다. */
@@ -559,7 +562,8 @@
   border-radius: 3px;
   color: rgba(255, 255, 255, 0.86);
   font: 500 7px/1.3 var(--runtime-ui-font);
-  pointer-events: none;
+  pointer-events: auto !important;
+  cursor: pointer !important;
   white-space: nowrap;
   z-index: 39;
 }

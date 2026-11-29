@@ -153,7 +153,7 @@
 .dialogue-box {
   backdrop-filter: var(--runtime-dialogue-glass-filter);
   background:
-    linear-gradient(180deg, rgba(73, 105, 148, 0.12), rgba(8, 15, 28, 0.04)),
+    linear-gradient(180deg, rgba(12, 18, 34, 0.72), rgba(6, 10, 22, 0.86)),
     var(--runtime-dialogue-glass-surface);
   border: 1px solid var(--runtime-dialogue-glass-border);
   border-image: none;

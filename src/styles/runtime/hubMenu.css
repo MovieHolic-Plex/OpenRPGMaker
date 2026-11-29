@@ -199,14 +199,18 @@
 .hub-menu.main-menu .hub-generic :is(.status-menu-detail, .status-menu-detail-list)::after { content: none; }
 .hub-menu .hub-generic .status-menu-detail-title { font-family: var(--font-pixel-title); letter-spacing: 1px; padding: 0 4px 4px; display: none; }
 .hub-menu .hub-generic .status-menu-detail-list { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 3px; scrollbar-width: none; }
-.hub-menu .hub-generic .status-menu-detail-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 6px; padding: 3px 6px; background: var(--hub-cell); box-shadow: inset 0 0 0 1px var(--hub-line); min-height: 20px; color: inherit; text-align: left; }
+.hub-menu .hub-generic .status-menu-detail-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 6px; padding: 3px 6px; background: var(--hub-cell); box-shadow: inset 0 0 0 1px var(--hub-line); min-height: 20px; height: auto; flex-shrink: 0; color: inherit; text-align: left; }
+.hub-menu .hub-generic .status-menu-detail-row[data-quest-row="summary"] { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 2px; padding: 4px 6px; }
+.hub-menu .hub-generic .status-menu-detail-row[data-quest-row="summary"] .status-menu-detail-label { grid-column: 1; grid-row: 1; white-space: normal; }
+.hub-menu .hub-generic .status-menu-detail-row[data-quest-row="summary"] .status-menu-detail-value { grid-column: 1; grid-row: 2; justify-self: stretch; text-align: left; white-space: normal; overflow-wrap: anywhere; line-height: 14px; }
 .hub-menu .hub-generic .status-menu-detail-row.selected { box-shadow: inset 0 0 0 1px var(--hub-accent), 0 0 0 1px var(--hub-accent); }
 .hub-menu .hub-generic .status-menu-detail-row.destructive.selected { color: var(--hub-loss); }
 .hub-menu .hub-generic .status-menu-detail-row:is(.disabled, .unavailable) { color: var(--hub-dim); }
 .hub-menu .hub-generic .status-menu-detail-value { color: var(--hub-dim); font: 400 10px/12px var(--font-pixel-small); justify-self: end; }
 .hub-menu .hub-generic .status-menu-detail-label { min-width: 0; }
 .hub-menu .hub-generic .status-menu-detail-description { display: block; grid-column: 1 / -1; color: var(--hub-faint); font: 400 10px/12px var(--font-pixel-small); }
-.hub-menu .hub-generic :is(.status-menu-detail-hint, .status-menu-detail-empty) { color: var(--hub-faint); font: 400 10px/12px var(--font-pixel-small); padding: 4px; }
+.hub-menu .hub-generic .status-menu-detail-hint { display: none; }
+.hub-menu .hub-generic .status-menu-detail-empty { color: var(--hub-faint); font: 400 10px/12px var(--font-pixel-small); padding: 4px; }
 .hub-menu .hub-generic .status-menu-entry-icon { width: 16px; height: 16px; border: 0; background: none; }
 .hub-menu .hub-generic-hint { padding: 3px 2px 0; }
 

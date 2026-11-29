@@ -142,6 +142,19 @@ export function hasLabel(stack: Frame[], name: string): boolean {
   return stack.some((frame) => frame !== undefined && labelIndex(frame.commands).first.has(name));
 }
 
+/** 현재 실행 위치 이후 스택 안에 `cutsceneControl(mode: "end")` 가 있는가. */
+export function hasCutsceneEndControl(stack: Frame[]): boolean {
+  for (let i = stack.length - 1; i >= 0; i -= 1) {
+    const frame = stack[i];
+    if (!frame) continue;
+    for (let pc = Math.max(0, frame.pc); pc < frame.commands.length; pc += 1) {
+      const cmd = frame.commands[pc];
+      if (cmd?.kind === "cutsceneControl" && cmd.mode !== "begin") return true;
+    }
+  }
+  return false;
+}
+
 export function gotoLabel(stack: Frame[], name: string): boolean {
   for (let i = stack.length - 1; i >= 0; i -= 1) {
     const frame = stack[i];
