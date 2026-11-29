@@ -123,6 +123,8 @@ interface RenderedTileImage {
 
 /** root display list 에 올린 솔리드 upper 가구 — container removeAll 대상이 아니라 직접 destroy. */
 const rootYSortTiles = new WeakMap<object, Set<RenderedTileImage>>();
+/** 상층(건물·나무·기물) 타일 이미지가 어느 칸(y*width+x)에 속하는지 — 모드7 2.5D 입체 팝업이 바닥 평면에서 가릴 때 쓴다. */
+const upperTileCellIndex = new WeakMap<object, number>();
 const tileWindows = new WeakMap<object, { sync(view: CullViewport): void }>();
 const tileCaptures = new WeakMap<object, RenderedTileImage[]>();
 interface TileAnimationState {
@@ -655,6 +657,32 @@ export function rootYSortTileImagesAt(scene: object & { sceneHost?: object }, x:
   return out;
 }
 
+/**
+ * 모드7 비행 시점에서 입체 2.5D 빌보드로 세운 건물·나무 칸의 원본 상층 타일을 메인 카메라에서 숨기거나 복원한다.
+ * 맵 데이터·컨테이너를 건드리지 않고 cameraFilter 비트만 토글한다.
+ */
+export function setUpperStructureCellsCameraHidden(
+  scene: { sceneHost?: object; upperTileLayer?: { readonly list?: readonly unknown[] } },
+  cameraId: number,
+  hiddenCells: ReadonlySet<number>,
+  hide: boolean,
+): void {
+  const apply = (obj: unknown): void => {
+    if (!obj || typeof obj !== "object") return;
+    const cell = upperTileCellIndex.get(obj);
+    if (cell === undefined) return;
+    if (hide && !hiddenCells.has(cell)) return;
+    const go = obj as { cameraFilter?: number };
+    if (typeof go.cameraFilter !== "number") return;
+    if (hide) go.cameraFilter |= cameraId;
+    else go.cameraFilter &= ~cameraId;
+  };
+  const upperList = scene.upperTileLayer?.list;
+  if (upperList) for (const item of upperList) apply(item);
+  const rootSet = rootYSortTiles.get(scene.sceneHost ?? scene);
+  if (rootSet) for (const item of rootSet) apply(item);
+}
+
 function trackRootYSortTile<TImage extends RenderedTileImage, TSprite extends RenderedEventSprite>(
   scene: RenderTilesSceneContext<TImage, TSprite>,
   image: RenderedTileImage,
@@ -696,6 +724,7 @@ function placeMapTileImage<TImage extends RenderedTileImage, TSprite extends Ren
   // 막힌 가구 위 ★(계산대 위 단말 등)도 같은 규칙 — 그 칸은 아무도 밟지 못하니 늘 위에 둘 까닭이 없고, 남쪽 칸 사람 머리를 덮는다.
   const wallFace = aboveTile && (isWallFaceCell(scene.map, tileset, x, y) || starRestsOnSolidFurniture(scene.map, tileset, x, y));
   const alwaysAbove = aboveTile && !wallFace;
+  if (layer === "upper") upperTileCellIndex.set(image, y * scene.map.width + x);
   bumpPerfCounter(scene, "tileObjectsCreated");
   image.setOrigin(0, 0);
   applyTileDepth(pass.size, image, tileset, tile, y, layer, depthOffset);

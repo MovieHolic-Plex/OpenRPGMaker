@@ -17,12 +17,15 @@ import {
   boardedVehicleId,
   parkedVehicleAt,
   setParkedVehicleLocation,
+  vehicleCanEnter,
   vehicleSheet,
   VEHICLE_IDS,
   vehicleCharacterIndex,
   vehicleLocation,
   type VehicleId,
 } from "@/project/vehicles";
+
+const WATERCRAFT_IDS: ReadonlySet<VehicleId> = new Set(["boat", "ship", "raft"]);
 
 type VehicleSprite = Phaser.GameObjects.Sprite;
 const vehicleSprites = new WeakMap<object, Map<VehicleId, VehicleSprite>>();
@@ -43,6 +46,8 @@ export function tryBoardVehicle(scene: PlaySceneContext): boolean {
   for (const cell of [frontOf(scene), { x: scene.tileX, y: scene.tileY }]) {
     const id = parkedVehicleAt(project, scene.session, scene.map.id, cell.x, cell.y);
     if (!id) continue;
+    // 배·대형선·뗏목은 실제 물 칸에 떠 있을 때만 탈 수 있다(육지에 잘못 놓인 배 탑승 금지).
+    if (WATERCRAFT_IDS.has(id) && !vehicleCanEnter(project, scene.map, id, cell.x, cell.y)) continue;
     const parked = scene.session.vehicle?.positions?.[id];
     scene.session.vehicle = { ...(scene.session.vehicle ?? {}), boardedId: id };
     if (parked) {

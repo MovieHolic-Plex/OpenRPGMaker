@@ -29,8 +29,8 @@ description: Use when placing ridable vehicles (boat, ship, airship with mode7, 
 | `chocobo` | 초코보 | `Animal` #5 | 걸을 수 있는 칸 + 숲(막힌 숲 포함), 물·산 불가, 2배속 |
 | `cart` | 광산 수레 | `Vehicles` #5 | 칸 이름에 `선로`·`레일`·`궤도` 가 있거나 `vehiclePassage.cart` 인 칸, 2배속 |
 
-- **경고 대처:** `place_vehicle` 이 «지형이 통행을 허용하지 않는다» 경고를 내면 **그 자리에 타도 한 칸도 못 움직인다.** 월드맵 키트 맵은 지형 태그가 이미 붙어 있지만 일반 맵의 물·강·레일 타일에 태그가 없으면 `set_tile_rules` 의 `terrainTag`(DB 지형 레코드 번호 1부터)로 연결한 뒤 다시 확인한다.
-- **하차 가능성:** 배·뗏목은 플레이어가 해안(걸을 수 있는 칸)에서 정면으로 조사해 타고 다시 해안으로 내릴 수 있도록 **육지 바로 인접한 물 칸**에 세운다. 비행선은 `airshipCanLand` 평지에 세운다.
+- **수상 탈것(`boat`·`ship`·`raft`) 물 전용 강제:** `boat`·`ship`·`raft` 는 물 칸이 아닌 육지에 배치하려 하면 `place_vehicle` 이 `invalid-vehicle-terrain` 오류로 거절하며(가까운 물 칸 후보 좌표를 함께 제안), 런타임에서도 물 위가 아니면 탑승이 차단된다. 월드맵 키트 맵은 지형 태그가 이미 붙어 있지만 일반 맵의 물·강 타일에 태그가 없으면 `set_tile_rules` 의 `terrainTag`(DB 지형 레코드 번호 1부터)로 연결한 뒤 배치한다.
+- **하차 가능성:** 배·뗏목은 플레이어가 해안(걸을 수 있는 칸)에서 정면으로 조사해 타고 다시 해안으로 내릴 수 있도록 **육지 바로 인접한 물 칸**에 세운다. 비행선은 `airshipCanLand` 평지에 세우며 `flightView:"mode7"` 시 지면 원근 + 상층 건물/나무 2.5D 입체 팝업 + 2단 구름·운해 + 부유 비행선·그림자가 자동 적용된다. `flightAltitude:"low"|"high"` 로 기본 고도를 지정할 수 있으며 비행 중 `E`/`PageUp`(상승)·`Q`/`PageDown`(하강)으로 실시간 전환된다.
 
 ## 3. 도시 교통·버스·노면전차·지하철 (`inspect_map_transit` → `set_street_traffic` / `set_map_transit`)
 
