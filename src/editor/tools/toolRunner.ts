@@ -2,7 +2,7 @@ import { stripResourceSearchIdPrefixes } from "./resourceSearchIdArgs";
 import { DB_UPSERT_TOOLS, afterDbUpsert, beforeDbUpsert } from "./dbUpsertEnvelope";
 import { NOT_IN_RECORD, changesStored, storedAt, storedRecordFor } from "./dbRecordStored";
 import { adoptBuiltMapAsStart, seedMapPlacementNote } from "./startOnBuiltMap";
-import { syncHeroineDeadline } from "@/project/deadlineEnding";
+import { DEADLINE_ENDING_COMMON_EVENT_ID, syncHeroineDeadline } from "@/project/deadlineEnding";
 import { normalizePlaceToolArgs } from "./spatialPlaceContract";
 // editor/tools/toolRunner.ts
 // 툴 실행기. runTool(ctx, name, args, {dryRun}) → ToolResult.
@@ -28,13 +28,13 @@ import { newScenePolishIssues } from "@/project/lint/scenePolishLint";
 import { compactMapLayers, EXTRA_LAYER_KEYS, hasExtraLayers } from "@/project/mapLayers";
 import { formatTreePairRepairSummary, repairTreePairsOnMap } from "@/project/lint/repairTreePairs";
 import { resolveForestCanopyReplacementExemptTileIds } from "./forestComposition";
-import { commitChangeset, createDraft, finishDraftMaps, finishDraftTilesets, shareUnchangedTilesets, summarizeChanges, tileBuffersDiffer, tileChangedMapIds } from "./changeset";
+import { commitChangeset, createDraft, finishDraftMaps, finishDraftTilesets, readOnlyProjectView, shareUnchangedTilesets, summarizeChanges, tileBuffersDiffer, tileChangedMapIds } from "./changeset";
 import { readTileset } from "@/project/lazyTilesetRead";
 import { normalizeArgsForSchema, validateArgs } from "./jsonSchema";
 import { applyArgAliases, describeArgError } from "./argRepair";
 import { getTool } from "./toolRegistry";
 import { formatTerrainFrameViolations, terrainFrameViolations } from "@/project/terrainFrame";
-import { ToolError, withActiveToolLockRegion, type JsonSchema, type ToolContext, type ToolDefinition, type ToolResult } from "./types";
+import { ToolError, withActiveToolLockRegion, withToolRunFlags, type JsonSchema, type ToolContext, type ToolDefinition, type ToolResult } from "./types";
 import { LIFE_SIM_ENABLED } from "../../../electron/shared/lifeSim";
 import { lifeRecordCollectionsChanged, lifeSimWriteRefusal } from "./lifeSimClosure";
 import { settleStepPages } from "@/project/blueprintStepPages";
@@ -72,7 +72,7 @@ function rejectUploadedTilesetSwap(before: Project, draft: Project, name: string
   for (const [id, previous] of Object.entries(before.maps)) {
     const next = draft.maps[id];
     if (!next || next.tilesetId === previous.tilesetId) continue;
-    const tileset = before.tilesets[previous.tilesetId];
+    const tileset = readTileset(before.tilesets, previous.tilesetId);
     if (tileset?.image.type !== "uploaded" || args.tilesetId === next.tilesetId) continue;
     throw new ToolError(
       `맵 ${id} 은 업로드 타일셋 「${tileset.name}」(${tileset.id}) 을 쓴다 — ${name} 이 칩셋을 ${next.tilesetId} 로 바꾸므로 거부했다. `
@@ -351,13 +351,16 @@ export function runToolDefinition(
 
   // 쓰기 툴: draft에 적용.
   const before = ctx.project;
+  const advisory = options.advisory !== false;
+  const commitLint = options.commitLint !== false;
   const lazyMaps = Boolean(options.shareUnchangedMaps && !ctx.assistantRun && !options.dryRun && !hasCarriedWrites(ctx));
   const draft = createDraft(before, lazyMaps ? { lazyMaps: true } : undefined);
   let exec;
   let protectedHouses: HouseSnapshot[];
+  let touchedHouseMapIds: Set<string> | undefined;
   let carried: ReturnType<typeof settleCarriedWrites> = { notes: [], next: [] };
   try {
-    protectedHouses = captureHouseProtection(before);
+    protectedHouses = lazyMaps ? [] : captureHouseProtection(before);
     // 조수만: 기존 레코드를 통째로 다시 보내면 이벤트 페이지는 바뀐 commands 만(페이지 수가 같을 때, 아니면 거부), DB 레코드는 바뀐 칸만 남긴다(assistantRewriteGuard.ts).
     const guarded = ctx.assistantRun ? guardWholeRecordRewrite(before, name, normalizedArgs) : undefined;
     beginSpatialToolProposal(draft, before);
@@ -365,14 +368,16 @@ export function runToolDefinition(
     // listOps 는 모든 호출자에게 푼다(스키마가 모두에게 내놓는다 — 조수 밖에서 보내면 말없이 무시되던 자리).
     const dbEnvelope = DB_UPSERT_TOOLS[name] && (ctx.assistantRun || (guarded?.args ?? normalizedArgs as Record<string, unknown>)?.listOps !== undefined)
       ? beforeDbUpsert(before, name, (guarded?.args ?? normalizedArgs) as Record<string, unknown>, (tool.parameters.properties?.[DB_UPSERT_TOOLS[name]?.arg ?? ""]), !!ctx.assistantRun) : undefined;
-    exec = withActiveToolLockRegion(draft, ctx.lockRegion, () =>
-      withGraphicResolveProject(draft, () =>
-        withToolLook(ctx, before, () => tool.run(draft, dbEnvelope?.args ?? guarded?.args ?? normalizedArgs))));
+    exec = withToolRunFlags(draft, { advisory, commitLint }, () =>
+      withActiveToolLockRegion(draft, ctx.lockRegion, () =>
+        withGraphicResolveProject(draft, () =>
+          withToolLook(ctx, before, () => tool.run(draft, dbEnvelope?.args ?? guarded?.args ?? normalizedArgs)))));
     if (dbEnvelope && ctx.assistantRun) { const told = afterDbUpsert(before, draft, dbEnvelope); exec = { ...exec, summary: `${told.head} ${exec.summary}`, warnings: [...told.warnings, ...(exec.warnings ?? [])] }; }
     // 몬스터 수집 전용 도구가 성공하면 장르 표지(system.genre)를 남긴다.
     if (monsterMarkerTool(name, normalizedArgs)) markMonsterGenre(draft);
     // 연애: 호감 대화 인물이 둘 이상이 되면 프리셋이 깔아 둔 기한 판정에 인물별 엔딩을 얹는다(rom-c·rom-a: 모델이 set_deadline_ending 을 안 불러 인물 엔딩이 영영 없었다).
-    if (name === "place_npc" || name === "make_villager" || name === "upsert_event" || name === "patch_event_page" || name === "define_ending" || name === "set_deadline_ending") {
+    if ((name === "place_npc" || name === "make_villager" || name === "upsert_event" || name === "patch_event_page" || name === "define_ending" || name === "set_deadline_ending")
+      && readOnlyProjectView(draft).commonEvents.some((entry) => entry.id === DEADLINE_ENDING_COMMON_EVENT_ID)) {
       const made = syncHeroineDeadline(draft);
       if (made.length) exec = { ...exec, warnings: [`호감 대화 인물이 둘 이상이라 기한 판정에 인물 엔딩 ${made.join(", ")} 을(를) 얹었습니다(기본 에필로그) — define_ending 으로 같은 id 의 에필로그를 그 인물에 맞게 다시 쓰세요.`, ...(exec.warnings ?? [])] };
     }
@@ -395,13 +400,20 @@ export function runToolDefinition(
     // 앞 호출이 지켜 되붙인 쓰기(keptWrites)를 이번 호출이 다른 곳에 새로 만들었으면 되붙인 사본을 걷는다 — 옮기기가 두 번 주기가 되지 않게.
     carried = settleCarriedWrites(ctx, before, draft);
     if (carried.notes.length) exec = { ...exec, summary: `${exec.summary} ${carried.notes.join(" ")}`, warnings: [...(exec.warnings ?? []), ...carried.notes] };
+    if (lazyMaps) {
+      touchedHouseMapIds = new Set<string>();
+      for (const [id, map] of Object.entries(draft.maps)) {
+        if (before.maps[id] !== map) touchedHouseMapIds.add(id);
+      }
+      protectedHouses = touchedHouseMapIds.size > 0 ? captureHouseProtection(before, touchedHouseMapIds) : [];
+    }
   } catch (cause) {
     const error = cause instanceof Error ? cause : new ToolError(String(cause), { code: "tool-exception" });
     return { ok: false, summary: failureSummary(name, error), issues: [issueFromToolError(tool, normalizedArgs, error)] };
   }
 
   try {
-    const builtHouses = newlyBuiltHouseSnapshots(draft, protectedHouses);
+    const builtHouses = newlyBuiltHouseSnapshots(draft, protectedHouses, touchedHouseMapIds);
     // Capture the tool's raster changes BEFORE either repair can add changes.
     // Event/DB/name edits must not normalize trees in this or any other map.
     let treeRepairNote: string | null = null;
@@ -420,7 +432,7 @@ export function runToolDefinition(
       }
       treeRepairNote = formatTreePairRepairSummary(repaired);
     }
-    assertHouseProtection(protectedHouses, draft, builtHouses);
+    assertHouseProtection(protectedHouses, draft, builtHouses, touchedHouseMapIds);
     // 새 프로젝트의 빈 시드 맵에 시작이 남은 채 새 맵만 지었으면 시작을 그 맵으로 옮긴다(startOnBuiltMap.ts).
     const startNote = ctx.assistantRun && tool.mode === "write" && name !== "set_start_position" ? adoptBuiltMapAsStart(before, draft) : null;
     // 경고 목록 끝에만 두면 긴 요약 뒤에서 잘려 조수가 못 보고 「시작 맵은 빈 맵」이라고 잘못 보고했다(2026-10-22 성벽 마을 r3) — 요약 머리에도 둔다.
@@ -435,7 +447,6 @@ export function runToolDefinition(
     }
     // 지연 타일셋 사전을 확정한다 — 아래 비교·커밋은 모든 타일셋을 훑으므로, 확정 전이면 전부 복제된다.
     finishDraftTilesets(draft);
-    const advisory = options.advisory !== false;
     const diff = advisory ? summarizeChanges(before, draft) : undefined;
     if (diff && exec.warnings) diff.warnings.push(...exec.warnings);
     if (diff && treeRepairNote) diff.warnings.push(treeRepairNote);

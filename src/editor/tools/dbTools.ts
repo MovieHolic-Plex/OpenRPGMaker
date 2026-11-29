@@ -98,7 +98,8 @@ import {
 import { normalizeLowLevelCommandArray, validateLowLevelCommandArray } from "./commandArgs";
 import { assertPartyActorReferences } from "./partyActorReferences";
 import { resolveEventPlacement } from "./eventTools";
-import { ToolError, type JsonSchema, type ToolDefinition, type ToolExecResult } from "./types";
+import { isToolAdvisoryEnabled, ToolError, type JsonSchema, type ToolDefinition, type ToolExecResult } from "./types";
+import { readOnlyProjectView } from "./changeset";
 import { unsuitableOpeningStillMessage } from "@/assets/openingStillMoods";
 import { pickBlueprintTitleArt } from "@/project/blueprintAssembly";
 import { troopBalanceWarnings } from "./troopBalanceCheck";
@@ -1900,8 +1901,10 @@ const upsertEnemy: ToolDefinition = {
     const bossApplied = (bossScaling?.applied?.length ?? 0) > 0;
     if (bossNote) warnings.push(bossNote);
     // 이 적이 든 첫 트룹 하나만 본다 — 경고 한 줄이면 고칠 방향이 선다.
-    const firstTroop = draft.database.troops.find(troop => troop.enemyIds.includes(record.id));
-    if (firstTroop) warnings.push(...troopBalanceWarnings(draft, firstTroop.id));
+    if (isToolAdvisoryEnabled(draft)) {
+      const firstTroop = draft.database.troops.find(troop => troop.enemyIds.includes(record.id));
+      if (firstTroop) warnings.push(...troopBalanceWarnings(readOnlyProjectView(draft), firstTroop.id));
+    }
     return {
       summary: `적 '${record.name}' ${outcome === "added" ? "추가" : "수정"}${bossApplied ? ` — 보스 위협 하한을 기본값으로 적용: ${bossScaling!.applied!.join("·")}(경고 참고)` : bossNote ? " — 보스 능력치는 저자 값 유지(권장 하한은 경고 참고)" : ""}`,
       data: record,
@@ -1991,7 +1994,7 @@ const upsertTroop: ToolDefinition = {
       throw new ToolError(`존재하지 않는 enemyId: ${missing.join(", ")} — 허용 예시: ${knownIds(draft.database.enemies)}. 없는 적은 upsert_enemy 로 먼저 만든 뒤(성공 결과를 확인) 트룹에 넣으세요.`, { code: "enemy-not-found" });
     }
     const outcome = upsertById(draft.database.troops, record);
-    const warnings = [...afterBattleWarnings, ...troopBalanceWarnings(draft, record.id)];
+    const warnings = [...afterBattleWarnings, ...(isToolAdvisoryEnabled(draft) ? troopBalanceWarnings(readOnlyProjectView(draft), record.id) : [])];
     return {
       summary: `트룹 '${record.name}'(${memberCount}마리) ${outcome === "added" ? "추가" : "수정"}${clearedTroop.length ? ` (지운 필드: ${clearedTroop.join(", ")})` : ""}${troopWarningSummary(warnings)}`,
       data: record,

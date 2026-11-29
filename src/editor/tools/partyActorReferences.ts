@@ -8,6 +8,7 @@
 
 import { nestedCommandLists } from "@/project/authoredCommandIndex";
 import type { Command, GameEvent, Project } from "@/project/types";
+import { readOnlyProjectView } from "./changeset";
 import { ToolError } from "./types";
 
 function* walk(commands: readonly Command[] | undefined, path: string): Generator<{ command: Command; path: string }> {
@@ -23,24 +24,30 @@ function* walk(commands: readonly Command[] | undefined, path: string): Generato
 
 /** 명령 목록의 모든 changeParty 가 DB 배우를 가리키지 않으면 ToolError(invalid-args). */
 export function assertPartyActorReferences(project: Project, commands: readonly Command[] | undefined, label: string): void {
-  const actors = project.database.actors;
-  const known = new Set(actors.map(actor => actor.id));
-  const byName = new Map(actors.map(actor => [actor.name.trim(), actor.id]));
+  if (!Array.isArray(commands) || commands.length === 0) return;
+  let actors: Project["database"]["actors"] | undefined;
+  let known: Set<string> | undefined;
+  let byName: Map<string, string> | undefined;
   const problems: string[] = [];
   for (const { command, path } of walk(commands, label)) {
     if (command.kind !== "changeParty") continue;
+    if (!actors) {
+      actors = readOnlyProjectView(project).database.actors;
+      known = new Set(actors.map(actor => actor.id));
+      byName = new Map(actors.map(actor => [actor.name.trim(), actor.id]));
+    }
     const record = command as unknown as Record<string, unknown>;
     const actorId = typeof record.actorId === "string" ? record.actorId.trim() : "";
-    if (actorId && known.has(actorId)) continue;
+    if (actorId && known!.has(actorId)) continue;
     // 배우 이름을 id 자리에 쓴 경우는 뜻이 하나라 옮긴다.
-    const named = actorId ? byName.get(actorId) : undefined;
+    const named = actorId ? byName!.get(actorId) : undefined;
     if (named) { record.actorId = named; continue; }
     problems.push(actorId
       ? `${path}: changeParty.actorId '${actorId}' 는 배우가 아닙니다`
       : `${path}: changeParty 에 actorId 가 없습니다${typeof record.speciesId === "string" ? "(speciesId 는 몬스터 지급 giveMonster 의 필드)" : ""}`);
   }
   if (problems.length === 0) return;
-  const catalog = actors.slice(0, 12).map(actor => `${actor.id}(${actor.name})`).join(", ");
+  const catalog = (actors ?? []).slice(0, 12).map(actor => `${actor.id}(${actor.name})`).join(", ");
   throw new ToolError(
     `파티 편성이 존재하는 배우를 가리키지 않습니다 — 이대로면 플레이 중 파티에 빈 자리가 생겨 전투가 시작되지 않습니다.\n- ${problems.join("\n- ")}\n`
       + `동료 합류는 {kind:"changeParty", actorId:<배우 id>, action:"add"} 이다. 배우가 없으면 먼저 upsert_actor 로 만든다. `

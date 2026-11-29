@@ -26,7 +26,9 @@ import { exceedsMapDimensionLimit, MAX_TOOL_MAP_DIMENSION, mapSizeLimitMessage }
 import { DIRT_ROAD_TILE, SAND_TILE } from "@/project/defaults/chipsetMapping";
 import { autotileGroupsForTileset, DEFAULT_ROAD_AUTOTILE_GROUP, DEFAULT_SAND_AUTOTILE_GROUP } from "@/project/defaults/autotileGroups";
 import { autotileGroupLayer, autotileGroupLayerView, autotileLayerView, shapeAutotileGroupAround } from "@/project/defaults/autotileEngine";
-import { applyMapDeletion, planMapDeletion } from "@/project/mapDeletion";
+import { applyMapDeletion, collectMapDeletionImpact, mapDeletionTargets, planMapDeletion } from "@/project/mapDeletion";
+import { readTileset } from "@/project/lazyTilesetRead";
+import { readMapsValues, readOnlyProjectView } from "./changeset";
 import { collectMapLinkStats } from "@/project/mapLinkStats";
 import { isUntouchedMap } from "@/project/projectBlankness";
 import { reachableMapIdsFromStart } from "@/project/mapInspection";
@@ -106,7 +108,7 @@ import {
   withWidthCells,
 } from "./roadObstacles";
 import { BATTLE_BACKDROP_ID_HINT, unknownSceneryIdMessage } from "@/assets/battleSceneryCatalog";
-import { ToolError, type JsonSchema, type ToolDefinition, type ToolExecResult } from "./types";
+import { isToolCommitLintEnabled, ToolError, type JsonSchema, type ToolDefinition, type ToolExecResult } from "./types";
 import { emptyMapNextStep } from "./mapEmptiness";
 import { THEME_SCENES, parseThemeScene, runThemedMap, themeSceneCatalogLines } from "./themeScenes";
 import { isSeason, isTimePhase, SEASONS, TIME_PHASES } from "@/project/gameTime";
@@ -159,7 +161,7 @@ function seedFromMapId(mapId: string): number {
 
 function usedBgmResourceIds(draft: Project, excludeMapId: string): string[] {
   const used: string[] = [];
-  for (const map of Object.values(draft.maps)) {
+  for (const map of readMapsValues(draft)) {
     if (map.id === excludeMapId || map.bgm?.mode !== "custom") continue;
     const resourceId = map.bgm.resourceId;
     if (typeof resourceId === "string" && resourceId.length > 0) used.push(resourceId);
@@ -293,11 +295,11 @@ const createMap: ToolDefinition = {
     assertMapIdAvailable(draft, id);
     const name = args.name as string;
     // 같은 이름의 빈 맵이 이미 있으면 새 맵은 고아가 되기 쉽다(2026-09-23 등대지기 재시험: 「서리불꽃 등대 꼭대기」 두 장).
-    const blankNamesake = Object.values(draft.maps).find(other =>
+    const blankNamesake = readMapsValues(draft).find(other =>
       other.name.trim() === String(name ?? "").trim() && other.events.length === 0 && !other.roomHarnessPlan);
     const size = width * height;
     const tilesetId = typeof args.tilesetId === "string" && args.tilesetId.trim().length > 0 ? args.tilesetId.trim() : defaultOutdoorTilesetId(draft);
-    const tileset = draft.tilesets[tilesetId];
+    const tileset = readTileset(draft.tilesets, tilesetId);
     // 폐기된 실내 칩셋(Tibo·EasyRPG 실내·LPC 가구)으로는 새 맵을 만들지 않는다 — 실내는 build_hand_interior_room(손 도트 v5).
     if (isRetiredInteriorTileset(tilesetId, tileset)) throw new ToolError(retiredInteriorMessage(tilesetId), { code: "retired-interior-tileset" });
     // 2026-10-07 정리 뒤 새 프로젝트에는 폐기 EasyRPG 계열 정의가 없다. 「타일셋 없음」만 돌려주면 폐기 사유와 장소 가져오기 안내
@@ -440,7 +442,7 @@ const duplicateMap: ToolDefinition = {
  * 돌려주는 이벤트 id 표는 원본 → 복제본이다.
  */
 export function cloneMapIntoProject(draft: Project, source: GameMap, id: string, name: string): { copy: GameMap; eventIdMap: Map<string, string> } {
-  const usedEventIds = new Set(Object.values(draft.maps).flatMap((map) => map.events.flatMap((event) => [event.id, ...(event.pages ?? []).map((page) => page.id)])));
+  const usedEventIds = new Set(readMapsValues(draft).flatMap((map) => map.events.flatMap((event) => [event.id, ...(event.pages ?? []).map((page) => page.id)])));
   const nextEventId = (): string => {
     let candidate = genId("ev");
     while (usedEventIds.has(candidate)) candidate = genId("ev");
@@ -565,7 +567,7 @@ const paintTiles: ToolDefinition = {
     // 홈 레이어가 단일 판정되는 타일(투명 배경 칩 = 상위 전용 등)은 요청과 무관하게 홈에 놓는다.
     // 라우팅은 1/3층(lower/upper) 요청에만 한다 — 2·4층은 겹쳐 쌓으라는 명시 선택이라 그대로 존중한다.
     let routedNote: string | null = null;
-    const tileset = draft.tilesets[map.tilesetId];
+    const tileset = readTileset(draft.tilesets, map.tilesetId);
     // 합법 정의역은 -1(비움) 과 0~count-1 뿐이다.
     //
     // 다른 타일 인자를 받는 도구와 **같은 계약**이다(palettePreset·groupSample·visionQuery·
@@ -779,7 +781,7 @@ const paintRoad: ToolDefinition = {
     const style = args.style as "dirt" | "sand" | undefined;
     const naturalness = naturalnessArg(args);
     if (points.length < 1) throw new ToolError("경로에는 최소 1개의 점이 필요합니다.");
-    const tileset = draft.tilesets[map.tilesetId];
+    const tileset = readTileset(draft.tilesets, map.tilesetId);
     const picker = tileset ? paletteTilePickerForTool(tileset, args, roadSeedSignature(map, points, naturalness)) : null;
     if (!picker && style !== "dirt" && style !== "sand") {
       throw new ToolError("paint_road에는 style(dirt/sand) 또는 presetId+paletteRole이 필요합니다.", { code: "invalid-args", mapId: map.id });
@@ -1082,7 +1084,7 @@ const buildHouse: ToolDefinition = {
     const map = requireMap(draft, args.mapId as string);
     const baseHouse = houseBuildArgs(map, args);
     const naturalness = naturalnessArg(args);
-    const tileset = draft.tilesets[map.tilesetId];
+    const tileset = readTileset(draft.tilesets, map.tilesetId);
     const picker = tileset ? paletteTilePickerForTool(tileset, args, houseSeedSignature(map, baseHouse, naturalness)) : null;
     const origin = jitterPlacement(
       baseHouse.origin,
@@ -2288,7 +2290,7 @@ const setMapProperties: ToolDefinition = {
       // 같은 장소를 두 맵으로 만들지 않는다. 2026-09-23 도그푸딩에서 조수는 빈 던전 맵(map_frozen_cave)을
       // 두고 마을 집 실내 두 곳의 이름을 「얼어붙은 해안 동굴」「등대 꼭대기 전망대」로 바꿔 던전·보스방으로 썼다
       // — 침대·나무 바닥 그대로, 입구는 마을 집 문, 진짜 던전 맵은 빈 채 미연결로 남았다.
-      const namesake = Object.values(draft.maps).find(other => other.id !== map.id && other.name.trim() === nextName);
+      const namesake = readMapsValues(draft).find(other => other.id !== map.id && other.name.trim() === nextName);
       if (namesake && map.name.trim() !== nextName) {
         const empty = namesake.events.length === 0 ? " 그 맵은 아직 이벤트가 없습니다 — 그 맵을 시공·연결하세요(" + JSON.stringify(namesake.id) + " 에 등록 장소를 붙이려면 import_region_reference mapId)." : "";
         throw new ToolError(
@@ -2301,7 +2303,7 @@ const setMapProperties: ToolDefinition = {
       sanitizeRiversidePromenade(draft, map);
     }
     if (typeof args.tilesetId === "string") {
-      const tileset = draft.tilesets[args.tilesetId];
+      const tileset = readTileset(draft.tilesets, args.tilesetId);
       if (!tileset) throw new ToolError(`존재하지 않는 타일셋 id: ${args.tilesetId}`, { code: "tileset-not-found", mapId: map.id });
       map.tilesetId = tileset.id;
       map.tileSize = tileset.tileSize;
@@ -2362,7 +2364,7 @@ const setMapProperties: ToolDefinition = {
       const clear = args.clearForBackground as { x?: number; y?: number; width?: number; height?: number; water?: boolean };
       let clearedCells: number[] = [];
       if (clear.water === true) {
-        const cleared = clearWaterForBackground(map, draft.tilesets[map.tilesetId]);
+        const cleared = clearWaterForBackground(map, readTileset(draft.tilesets, map.tilesetId));
         clearedCells = cleared;
         changed.push(`물 칸 ${cleared.length}칸 비움(배경이 보이는 자리)`);
         if (cleared.length === 0) backgroundWarnings.push("이 맵 칩셋에서 물로 표시된 칸을 찾지 못했습니다 — 사각형 {x,y,width,height} 로 비울 자리를 직접 주세요.");
@@ -2386,7 +2388,7 @@ const setMapProperties: ToolDefinition = {
       }
     }
     if (map.background && (args.background || args.clearForBackground)) {
-      const visible = backgroundVisibleCells(map, draft.tilesets[map.tilesetId]);
+      const visible = backgroundVisibleCells(map, readTileset(draft.tilesets, map.tilesetId));
       if (visible === 0) {
         backgroundWarnings.push(
           map.background.showInEmptyCells
@@ -2400,7 +2402,7 @@ const setMapProperties: ToolDefinition = {
         // 한 화면에 들어가는 맵은 카메라가 움직이지 않는다 — 층별 깊이(cameraFollow)는 보이지 않고 흐르는 층만 움직인다.
         // 2026-10-22 조수 시험: 20×15 맵에서 「걸을 때 깊이가 달라 시차로 움직입니다」 라고 보고했다(편집기 배경 탭은 같은 경고를 띄운다).
         const viewport = mapBackgroundGameViewport(draft.system);
-        const tile = mapTileSize(map, draft.tilesets[map.tilesetId]);
+        const tile = mapTileSize(map, readTileset(draft.tilesets, map.tilesetId));
         const depthLayers = [map.background, ...(map.background.layers ?? [])].filter((layer) => (layer.cameraFollow ?? 0) > 0 && (layer.cameraFollow ?? 0) < 1);
         if (depthLayers.length > 0 && map.width * tile <= viewport.width && map.height * tile <= viewport.height) {
           changed.push("주의: 한 화면 맵이라 시차(깊이) 안 보임 — 흐르는 층만 움직임");
@@ -2419,7 +2421,7 @@ const setMapProperties: ToolDefinition = {
             + "구름이 흐르는 하늘이면 preset oprn-sky-day(+ speed), 저녁이면 oprn-sunset 을 쓰세요.",
           );
         }
-        const needRows = Math.ceil(HORIZON_PRESET_FEATURE_HEIGHT / mapTileSize(map, draft.tilesets[map.tilesetId]));
+        const needRows = Math.ceil(HORIZON_PRESET_FEATURE_HEIGHT / mapTileSize(map, readTileset(draft.tilesets, map.tilesetId)));
         const topRows = emptyTopRows(map);
         if (horizonSet?.view === "horizon" && topRows > 0 && topRows < needRows) {
           backgroundWarnings.push(
@@ -2833,8 +2835,19 @@ const removeMapTool: ToolDefinition = {
       throw new ToolError("시작 맵은 삭제할 수 없습니다 — 먼저 set_start_position으로 시작 맵을 옮기세요. (빈 시드 맵에서 시작이 자동으로 옮겨진 맵을 다시 지으려는 것이면, 잠깐 옮겼다 지우고 새로 지으면 새 맵이 다시 시작 맵이 된다 — 보고 전 get_project_summary 의 startMapId 로 확인)", { code: "start-map" });
     }
     const wasStartMap = draft.startMapId === map.id;
-    const plan = planMapDeletion(draft, map.id);
-    if (!plan.ok) throw new ToolError(plan.block.message, { code: plan.block.code });
+    let impact;
+    if (isToolCommitLintEnabled(draft)) {
+      const plan = planMapDeletion(draft, map.id);
+      if (!plan.ok) throw new ToolError(plan.block.message, { code: plan.block.code });
+      impact = plan.impact;
+    } else {
+      const ro = readOnlyProjectView(draft);
+      if (mapDeletionTargets(ro, [map.id]).length === 0) {
+        throw new ToolError("마지막 맵은 삭제할 수 없습니다.", { code: "last-map" });
+      }
+      impact = collectMapDeletionImpact(ro, map.id);
+      if (!impact) throw new ToolError(`맵(${map.id})이 존재하지 않습니다.`, { code: "missing-map" });
+    }
     const name = map.name;
     const titleBefore = draft.system.titleScreen?.backgroundResourceId ?? draft.system.titleResourceId;
     applyMapDeletion(draft, map.id);
@@ -2861,7 +2874,6 @@ const removeMapTool: ToolDefinition = {
         if (best) draft.startPos = { x: best.x, y: best.y };
       }
     }
-    const impact = plan.impact;
     const cleaned = [
       impact.incomingCommandCount > 0 ? `이동 명령 ${impact.incomingCommandCount}개` : null,
       impact.connectionCount > 0 ? `맵 연결 ${impact.connectionCount}개` : null,
@@ -2999,7 +3011,7 @@ function copyEventIsSteppable(event: GameEvent): boolean {
 // duplicate_map/duplicate_event 와 같은 발급 방식(genId + 프로젝트 전역 사용 중 id 회피)을 쓴다.
 function copyEventIdAllocator(project: Project): () => string {
   const used = new Set<string>(
-    Object.values(project.maps).flatMap((map) => map.events.flatMap((event) => [event.id, ...(event.pages ?? []).map((page) => page.id)]))
+    readMapsValues(project).flatMap((map) => map.events.flatMap((event) => [event.id, ...(event.pages ?? []).map((page) => page.id)]))
   );
   return (): string => {
     let candidate = genId("ev_copy");

@@ -4,6 +4,7 @@
 // 계산은 src/editor/dungeonKit/ — 중립 마스크(mask.ts) + 칩셋 어댑터(beodeul/·monster/) + 장르 프리셋(genres.ts) + 라우팅(route.ts).
 import { DUNGEON_DESIGN_SCHEMA } from "@/editor/dungeonKit/designLayout";
 import { isPassable } from "@/project/collision";
+import { readTileset } from "@/project/lazyTilesetRead";
 import { repairWorldTransfers } from "@/project/world/transferRepair";
 import { kitDoorOpenCommands } from "@/project/kitDoors";
 import { groundSupportIssues } from "@/project/groundSupport";
@@ -105,7 +106,7 @@ function buildFloor(draft: Project, args: Record<string, unknown>, floor: FloorO
       text: `${typeof args.name === "string" ? args.name : ""} ${typeof args.inspiration === "string" ? args.inspiration : ""}`.trim() || undefined,
       ...(requestedMapId ? { mapId: requestedMapId } : {}),
     });
-    const tileset = route.addTileset ?? draft.tilesets[route.tilesetId]!;
+    const tileset = route.addTileset ?? readTileset(draft.tilesets, route.tilesetId)!;
     composed = composeRouted(route, tileset, spec);
     if (route.addTileset) draft.tilesets[route.addTileset.id] = route.addTileset;
   } catch (error) {
@@ -113,7 +114,7 @@ function buildFloor(draft: Project, args: Record<string, unknown>, floor: FloorO
     throw error;
   }
   const tilesetId = route.tilesetId;
-  const tileset = draft.tilesets[tilesetId]!;
+  const tileset = readTileset(draft.tilesets, tilesetId)!;
   if (composed.width > MAX_TOOL_MAP_DIMENSION || composed.height > MAX_TOOL_MAP_DIMENSION) {
     throw new ToolError(`방 배치가 ${composed.width}×${composed.height} 라 한 맵 한도(${MAX_TOOL_MAP_DIMENSION})를 넘는다 — 방 수나 크기를 줄여라.`, { code: "invalid-args" });
   }
@@ -591,7 +592,7 @@ function populateFloor(draft: Project, mapId: string, data: Record<string, unkno
 
 /** 맵 칩셋의 세이브 받침 키트(받침 위 수정·세이브 수정). 버들항 = bd-pick-dungeon-theme-crystal-pedestal. 없으면 undefined. */
 function saveCrystalKit(draft: Project, map: GameMap): { id: string; width: number; height: number } | undefined {
-  const kits = (draft.tilesets[map.tilesetId] as { structureKits?: readonly { id?: unknown; width?: unknown; height?: unknown }[] } | undefined)?.structureKits ?? [];
+  const kits = (readTileset(draft.tilesets, map.tilesetId) as { structureKits?: readonly { id?: unknown; width?: unknown; height?: unknown }[] } | undefined)?.structureKits ?? [];
   const hit = kits.find((k) => typeof k.id === "string" && /crystal-pedestal|save-(?:point|crystal|pedestal)/i.test(k.id));
   return hit && Number.isInteger(hit.width) && Number.isInteger(hit.height) ? { id: hit.id as string, width: hit.width as number, height: hit.height as number } : undefined;
 }
@@ -1015,7 +1016,7 @@ function authorDungeon(draft: Project, argsIn: Record<string, unknown>): ToolExe
 
 /** 탑 층 바깥: 깊은 천장 칸을 비우고 구름 바다 배경(빈 칸에 보이기)을 건다. 비운 칸 수를 돌려준다. */
 function skyAroundTower(draft: Project, map: GameMap): number {
-  const ts = draft.tilesets[map.tilesetId];
+  const ts = readTileset(draft.tilesets, map.tilesetId);
   const bg = mapBackgroundFromPanoramaSet("oprn-clouds");
   if (!ts || !bg) return 0;
   const ceil = new Set<number>();

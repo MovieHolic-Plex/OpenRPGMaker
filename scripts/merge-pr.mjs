@@ -24,7 +24,14 @@ import { pathToFileURL } from "node:url";
 // 선행 잡 완료 뒤 러너를 101~733초 기다렸다. `fast` 는 빌드에 쓰고, 도우미가 패리티까지 직접 판정한다.
 const REQUIRED_CHECKS = ["fast", "fast-static"];
 const PARITY_PREFIX = "fast-parity (";
-const POLL_MS = 20_000;
+
+// 적응형 폴링 간격: ci-fast 대부분이 끝나는 첫 3분은 5초(완료 뒤 평균 대기 10초 → 2.5초),
+// 3~10분은 8초, 10분 이후는 12초로 늘려 60분 대기에서도 API 호출을 338회(GITHUB_TOKEN 1,000/h 한도의 34%) 안으로 묶는다.
+export function pollIntervalMs(elapsedMs) {
+  if (elapsedMs < 180_000) return 5_000;
+  if (elapsedMs < 600_000) return 8_000;
+  return 12_000;
+}
 
 function usage(message) {
   if (message) process.stderr.write(`merge-pr: ${message}\n`);
@@ -108,7 +115,10 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 async function main() {
   const options = parseArgs(process.argv.slice(2));
   const repo = repoSlug();
-  const deadline = Date.now() + options.timeoutMin * 60_000;
+  const startedAt = Date.now();
+  let pollStartedAt = startedAt;
+  let lastSha = null;
+  const deadline = startedAt + options.timeoutMin * 60_000;
   let lastNote = "";
   const note = (text) => {
     if (text !== lastNote) process.stdout.write(`merge-pr #${options.pr}: ${text}\n`);
@@ -126,6 +136,8 @@ async function main() {
       process.exit(1);
     }
     const sha = state.headRefOid;
+    if (lastSha !== null && lastSha !== sha) pollStartedAt = Date.now();
+    lastSha = sha;
     const { missing, pending, failed } = evaluateFastChecks(fastCheckRuns(repo, sha));
 
     if (missing.length) {
@@ -166,11 +178,13 @@ async function main() {
       return;
     }
 
-    if (Date.now() > deadline) {
+    const now = Date.now();
+    if (now > deadline) {
       process.stderr.write(`merge-pr: ${options.timeoutMin}분 안에 ci-fast 가 끝나지 않았다. 머지하지 않는다.\n`);
       process.exit(1);
     }
-    await sleep(POLL_MS);
+    const waitMs = Math.min(pollIntervalMs(now - pollStartedAt), Math.max(0, deadline - now));
+    await sleep(waitMs);
   }
 }
 
