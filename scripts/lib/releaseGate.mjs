@@ -33,6 +33,18 @@ export const AUTO_RELEASE_RULES = Object.freeze({
 export const RELEASE_ONLY_FILES = Object.freeze(["package.json", "package-lock.json", "CHANGELOG.md"]);
 const RELEASE_ONLY_FILE_SET = new Set(RELEASE_ONLY_FILES);
 
+const TRANSIENT_GH_ERROR_PATTERN =
+  /\b(?:HTTP\s*50[0234]|status\s+code:\s*50[0234]|50[0234]\s+(?:Internal Server Error|Bad Gateway|Service Unavailable|Gateway Timeout)|Bad Gateway|Service Unavailable|Gateway Timeout|ECONNRESET|ETIMEDOUT|TLS handshake timeout|unexpected EOF|connection reset by peer|i\/o timeout)\b/iu;
+
+/**
+ * gh CLI 의 stderr 가 GitHub 5xx/504 또는 일시적 네트워크 오류인지 순수 판정한다.
+ * 2026-11-29 실측(run 46264084025·46265371630): GitHub GraphQL/REST 504 한 번으로
+ * release/next PR 이 라벨 없이 남아 후속 자동 릴리스 전체가 막혔다.
+ */
+export function isTransientGhError(stderr) {
+  return typeof stderr === "string" && TRANSIENT_GH_ERROR_PATTERN.test(stderr);
+}
+
 /** 자동 업데이트·Electron 패키징 경로. 이 중 하나라도 직전 릴리스 태그 이후 바뀌면 app-update-e2e 를 반드시 돌린다. */
 export const APP_UPDATE_E2E_WATCH_PATTERNS = Object.freeze([
   /^electron\//u,

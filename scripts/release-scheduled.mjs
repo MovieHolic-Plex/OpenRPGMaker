@@ -27,6 +27,7 @@ import {
   evaluateAppUpdateE2eNeed,
   evaluateReleaseCiFastReuse,
   isManifestDiffOnlyRootVersion,
+  isTransientGhError,
   renderGateSummary,
   selectUserFacingCommits,
 } from "./lib/releaseGate.mjs";
@@ -35,19 +36,45 @@ import { evaluateFastChecks, pollIntervalMs } from "./merge-pr.mjs";
 
 const ISSUE_TITLE = "자동 릴리스 기록";
 
-function run(command, args, { allowFailure = false, inherit = false } = {}) {
-  try {
-    const out = execFileSync(command, args, { encoding: "utf8", stdio: ["ignore", inherit ? "inherit" : "pipe", "pipe"], maxBuffer: 64 * 1024 * 1024 });
-    return (out ?? "").trim();
-  } catch (error) {
-    if (allowFailure) return null;
-    const stderr = error?.stderr ? String(error.stderr).trim() : "";
-    throw new Error(`${command} ${args.join(" ")} 실패${stderr ? `: ${stderr.split("\n").slice(-3).join(" / ")}` : ""}`);
+function summarizeStderr(raw) {
+  const text = String(raw ?? "").trim();
+  if (!text) return "";
+  if (/<html[\s>]/iu.test(text)) {
+    const firstLine = text.split("\n").find((line) => line.trim() && !line.trim().startsWith("<")) ?? "";
+    const status = /\b50[0234]\s+[A-Za-z ]+/.exec(text)?.[0] ?? "HTML error response";
+    return firstLine ? `${firstLine.slice(0, 180)} (${status})` : status;
   }
+  return text.split("\n").slice(-3).join(" / ").slice(0, 400);
+}
+
+function run(command, args, { allowFailure = false, inherit = false, retryTransient = false } = {}) {
+  const maxAttempts = retryTransient ? 3 : 1;
+  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+    try {
+      const out = execFileSync(command, args, { encoding: "utf8", stdio: ["ignore", inherit ? "inherit" : "pipe", "pipe"], maxBuffer: 64 * 1024 * 1024 });
+      return (out ?? "").trim();
+    } catch (error) {
+      const stderr = error?.stderr ? String(error.stderr).trim() : "";
+      if (attempt < maxAttempts && isTransientGhError(stderr)) {
+        const delaySec = attempt * 3;
+        console.error(`[release-scheduled] ${command} 일시 오류(${attempt}/${maxAttempts}), ${delaySec}s 후 재시도: ${summarizeStderr(stderr)}`);
+        try {
+          execFileSync("sleep", [String(delaySec)], { stdio: "ignore" });
+        } catch {
+          /* ignore */
+        }
+        continue;
+      }
+      if (allowFailure) return null;
+      const summary = summarizeStderr(stderr);
+      throw new Error(`${command} ${args.join(" ")} 실패${summary ? `: ${summary}` : ""}`);
+    }
+  }
+  return null;
 }
 const git = (args, options) => run("git", args, options);
-const gh = (args, options) => run("gh", args, options);
-const ghJson = (args) => JSON.parse(gh(args) || "null");
+const gh = (args, options = {}) => run("gh", args, { retryTransient: true, ...options });
+const ghJson = (args, options = {}) => JSON.parse(gh(args, options) || "null");
 
 function parseArgs(argv) {
   const args = { dryRun: false, json: null, summary: null, now: null };
@@ -121,7 +148,7 @@ function trackingIssue(repo) {
   if (exact) return exact.number;
   gh(["label", "create", AUTO_RELEASE_RULES.autoLabel, "--color", "0e8a16", "--description", "조건 기반 자동 릴리스", "--force"], { allowFailure: true });
   const url = gh(["issue", "create", "--title", ISSUE_TITLE, "--label", AUTO_RELEASE_RULES.autoLabel, "--body",
-    `scripts/release-scheduled.mjs 가 자동 릴리스를 낼 때마다, 또는 도중에 멈출 때마다 여기에 한 줄 남긴다.\n넘어간 회차는 Actions 의 auto-release 실행 요약에만 남는다.\n발행을 막으려면 아무 열린 PR 에 \`${AUTO_RELEASE_RULES.holdLabel}\` 라벨을 붙인다.`]);
+    `scripts/release-scheduled.mjs 가 자동 릴리스를 낼 때마다, 또는 도중에 멈출 때마다 여기에 한 줄 남긴다.\n넘어간 회차는 Actions 의 auto-release 실행 요약에만 남는다.\n발행을 막으려면 아무 열린 PR 에 \`${AUTO_RELEASE_RULES.holdLabel}\` 라벨을 붙인다.`], { retryTransient: false });
   return Number(url.split("/").pop());
 }
 
@@ -129,7 +156,7 @@ function notify(repo, text) {
   try {
     const number = trackingIssue(repo);
     const runUrl = process.env.GITHUB_RUN_ID ? `${process.env.GITHUB_SERVER_URL}/${repo}/actions/runs/${process.env.GITHUB_RUN_ID}` : "";
-    gh(["issue", "comment", String(number), "--body", `${text}${runUrl ? `\n\n실행: ${runUrl}` : ""}`]);
+    gh(["issue", "comment", String(number), "--body", `${text}${runUrl ? `\n\n실행: ${runUrl}` : ""}`], { retryTransient: false });
     return number;
   } catch (error) {
     console.error(`[release-scheduled] 알림 실패: ${error.message}`);
@@ -286,7 +313,8 @@ function execute(repo, decision, inputs, now) {
   const pr = (ghJson(["pr", "list", "--state", "open", "--head", "release/next", "--json", "number,url,headRefOid,baseRefOid"]) ?? [])[0];
   if (!pr) throw new Error("release/next PR 이 열리지 않았다");
   gh(["label", "create", AUTO_RELEASE_RULES.autoLabel, "--color", "0e8a16", "--description", "조건 기반 자동 릴리스", "--force"], { allowFailure: true });
-  step("label", () => gh(["pr", "edit", String(pr.number), "--add-label", AUTO_RELEASE_RULES.autoLabel]) || `#${pr.number}`);
+  // 라벨 부착 실패(일시적 GitHub 504 등)로 이미 열린 release/next PR 을 라벨 없이 방치해 후속 릴리스를 영구 차단하지 않는다.
+  step("label", () => gh(["pr", "edit", String(pr.number), "--add-label", AUTO_RELEASE_RULES.autoLabel], { allowFailure: true }) ?? `라벨 생략 (#${pr.number})`);
 
   // 봇(GITHUB_TOKEN)이 연 PR 의 pull_request 런은 잡 0개로 멈췄다가 머지 때 실패로 닫힌다.
   // 각 기능 PR 은 머지 전에 이미 ci-related-tests 를 돌고 들어오므로, 버전 범프만 올리는 release/next 에서는
