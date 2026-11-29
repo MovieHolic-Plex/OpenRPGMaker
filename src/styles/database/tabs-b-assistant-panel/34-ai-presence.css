@@ -231,8 +231,6 @@ html:not([data-ai-activity-level="detail"]):not([data-ai-activity-level="trace"]
 .ai-status-summary[data-top="failed"] { background: var(--danger-muted, #fde8e6); color: var(--danger, #b42318); }
 .ai-status-summary[data-top="running"] { background: var(--accent-muted); color: var(--accent); }
 .ai-status-pop-actions .ai-status-btn.is-primary { background: var(--accent); border-color: var(--accent); color: var(--bg-raised, #fff); }
-.ai-status-stamp { flex: 0 0 auto; padding: 4px 10px; border-radius: 999px; background: var(--accent-muted); color: var(--accent); font-size: 12px; font-weight: 600; white-space: nowrap; }
-.ai-status-stamp[hidden] { display: none; }
 
 /* ── 지도 위 번호 · 상태 줄 번호 (작업 목록의 번호와 같은 번호·같은 색) ── */
 .ai-status-no { flex: 0 0 auto; padding: 0 6px; border-radius: 999px; background: var(--tone); color: #fff; font: 700 11.5px/1.5 var(--font-ui); font-variant-numeric: tabular-nums; }

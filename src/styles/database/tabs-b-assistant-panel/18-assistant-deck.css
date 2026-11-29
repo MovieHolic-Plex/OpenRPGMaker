@@ -151,16 +151,8 @@ body.ai-studio-open .ai-team-sidebar { visibility: hidden; }
 .ai-chat-panel .ai-command-bar > .ai-composer-spend { display: block; margin: 6px 4px 0; max-width: 100%; overflow: hidden; text-align: right; text-overflow: ellipsis; font-size: 11px; color: var(--text-3); }
 .ai-chat-panel .ai-command-bar > .ai-composer-spend[hidden] { display: none; }
 .ai-chat-panel.is-left-sidebar:not(.is-studio) .ai-composer-model { margin-right: auto; font-size: 10px; color: var(--text-3); }
-.ai-chat-panel.is-left-sidebar:not(.is-studio) .ai-composer-stamp-toggle,
 .ai-chat-panel.is-left-sidebar:not(.is-studio) .ai-composer-team-toggle,
 .ai-chat-panel.is-left-sidebar:not(.is-studio) .ai-composer-effort-select { border: 0; background: var(--bg-inset); font-size: 11px; }
-/* 켜짐은 왼쪽 사이드바의 납작한 칩 규칙(:not 때문에 명시도가 더 높다)보다 세야 보인다. */
-.ai-chat-panel .ai-composer-stamp-toggle[aria-pressed="true"],
-.ai-chat-panel.is-left-sidebar:not(.is-studio) .ai-composer-stamp-toggle[aria-pressed="true"] {
-  background: var(--accent-muted);
-  border: 1px solid var(--accent);
-  color: var(--accent-active);
-}
 .ai-chat-panel.is-left-sidebar:not(.is-studio) .ai-conversation-outcome { font-size: 10px; color: var(--text-3); padding: 6px 18px; border: 0; }
 
 /* Minimum glass over black, including the mode segment's 6% ink tint: AA text, not element opacity. */
@@ -738,7 +730,6 @@ html[data-ai-render="off"] {
 .left-column-inspect svg { width: 14px; height: 14px; }
 .left-column-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .left-column-body[hidden] { display: none; }
-.left-column-body > section:first-child { flex: 0 1 auto; max-height: 42%; background: transparent; }
 .left-column-body:has(.palette-work-pane.is-event) > .map-sidebar-section { max-height: 36%; }
 .left-column-body > .ai-chat-sidebar-tools { flex: 1 1 0; min-height: 0; width: 100%; }
 .left-column-body > .ai-chat-sidebar-tools { background: transparent; border: 0; box-shadow: none; padding: 0; border-radius: 0; }

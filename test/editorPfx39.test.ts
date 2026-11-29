@@ -2233,16 +2233,37 @@ describe("editorPanelsSuite23", () => {
         action: "", steps: 0, startedAt: undefined, recent: [], ...extra };
     }
     describe("mapAiBadges", () => {
-      it("shows who holds a map and which maps are waiting for its lock", () => {
+      it("shows concurrent running count and waiting-only count as numeric icons", () => {
         const badges = mapAiBadges([], [ticket(1, "map_a", "running"), ticket(2, "map_a", "waiting"), ticket(3, "map_a", "waiting", { ahead: 1 })], isMap);
-        expect(badges.get("map_a")!.map((b) => [b.kind, b.text])).toEqual([["working", "조수 작업 중"], ["waiting", "대기 2"]]);
+        expect(badges.get("map_a")).toEqual([expect.objectContaining({ kind: "working", count: 1, waitingCount: 2, text: "1" })]);
+        expect(badges.get("map_a")?.[0]?.title).toContain("AI 1개 실행 중 · 2개 대기 중");
         const queued = mapAiBadges([], [ticket(4, "map_b", "waiting", { wait: "exclusive" })], isMap);
-        expect(queued.get("map_b")!.map((b) => [b.kind, b.text])).toEqual([["waiting", "잠금 대기"]]);
+        expect(queued.get("map_b")).toEqual([expect.objectContaining({ kind: "waiting", count: 1, waitingCount: 1, text: "1" })]);
       });
 
-      it("names the team worker that owns a map, with its job colour", () => {
-        const badges = mapAiBadges([presence({ name: "시공 1", tone: 1, mapId: "map_b" }), presence({ id: "r", name: "검수", readsOnly: true, mapId: "map_c" })], [], isMap);
-        expect(badges.get("map_b")).toEqual([expect.objectContaining({ kind: "working", text: "시공 1 작업 중", tone: 1 })]);
+      it("counts multiple concurrent non-overlapping region runs without double-counting presences", () => {
+        const tickets = [
+          ticket(1, "map_a", "running", { foreground: true, label: "꽃밭", region: { x: 1, y: 1, width: 4, height: 4 } }),
+          ticket(2, "map_a", "running", { foreground: false, label: "연못", region: { x: 8, y: 1, width: 4, height: 4 } }),
+          ticket(3, "map_a", "waiting", { foreground: false, label: "울타리", region: { x: 2, y: 2, width: 3, height: 3 } }),
+        ];
+        const presences = [
+          presence({ id: "run", source: "chat", tone: 0, mapId: "map_a", action: "꽃밭 만드는 중" }),
+          presence({ id: "bg2", source: "background", ticketId: 2, tone: 1, mapId: "map_a", action: "연못 만드는 중" }),
+          presence({ id: "bg3", source: "background", ticketId: 3, tone: 2, state: "waiting", mapId: "map_a", action: "기다리는 중" }),
+        ];
+        const badges = mapAiBadges(presences, tickets, isMap);
+        expect(badges.get("map_a")).toEqual([expect.objectContaining({ kind: "working", count: 2, waitingCount: 1, text: "2", tone: 0 })]);
+        expect(badges.get("map_a")?.[0]?.title).toBe("AI 2개 실행 중 · 1개 대기 중 · 꽃밭, 연못");
+      });
+
+      it("counts team workers owning a map with job colour and ignores read-only reviewers", () => {
+        const badges = mapAiBadges([
+          presence({ id: "b1", name: "시공 1", tone: 1, mapId: "map_b" }),
+          presence({ id: "b2", name: "시공 2", tone: 2, mapId: "map_b" }),
+          presence({ id: "r", name: "검수", readsOnly: true, mapId: "map_c" }),
+        ], [], isMap);
+        expect(badges.get("map_b")).toEqual([expect.objectContaining({ kind: "working", count: 2, text: "2", tone: 1 })]);
         expect(badges.has("map_c")).toBe(false);
       });
 

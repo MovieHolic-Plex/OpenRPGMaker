@@ -719,6 +719,17 @@ describe("piAgent mapBundle", () => {
       } as NonNullable<Project["tilesets"][string]["tileGrafts"]>[number]],
     };
     expect(findRegionWriteViolation(base, overwriteExistingSlot, region, "graft_tileset")?.ok).toBe(false);
+
+    // 드래그 영역 작업 중에는 공유 타일셋 전체 겉모습(look)을 새로 확정하거나 바꾸지 못하며(toolRunner 도 lockRegion 에서 settleProjectLook 을 건너뛴다),
+    // 끝 슬롯 이식과 함께 추가되는 새 오토타일 그룹만 허용한다.
+    const initLook = clone(base);
+    initLook.tilesets[tsId] = { ...initLook.tilesets[tsId]!, look: { textureKey: "tex_beodeul_looks", surface: "terra" } as NonNullable<Project["tilesets"][string]["look"]> };
+    expect(findRegionWriteViolation(base, initLook, region, "fill_region")?.ok).toBe(false);
+    const lockedCtx = { project: clone(base), currentMapId: mapId, assistantRun: true, lockRegion: region, lookKey: "test-game-key" };
+    const lockedRes = runTool(lockedCtx, "fill_region", { mapId, rect: { x: region.x, y: region.y, w: 3, h: 3 }, material: "길", layer: "lower" });
+    expect(lockedRes.ok, lockedRes.summary).toBe(true);
+    expect(lockedCtx.project.tilesets[tsId]!.look).toBeUndefined();
+    expect(findRegionWriteViolation(base, lockedCtx.project, region, "fill_region")).toBeNull();
   });
 
   it("allowRegionGlobals 옵션은 드래그 영역의 퀘스트·서사 플래그·엔딩·세션·타이틀·DB 수정을 spill 없이 병합하고 3-way base 로 보존한다", () => {

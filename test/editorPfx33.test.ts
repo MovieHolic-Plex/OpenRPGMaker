@@ -914,6 +914,18 @@ describe("editorPanelsSuite", () => {
         expect(end).toContain("도중에 멈췄어요");
         expect(end).not.toContain("MVP까지");
       });
+
+      it("records solo agent_event tool calls and map deltas without requiring agent_spawn", () => {
+        const stream = createAiRunStream({ live: createAiLiveStatus({ baseProject: base }) });
+        stream.event({ type: "agent_event", agentId: "map_1", event: { type: "tool_start", id: "t1", name: "fill_region", args: { mapId: "map_1" } } } as never);
+        stream.event({ type: "agent_event", agentId: "map_1", event: { type: "tool_end", id: "t1", name: "fill_region", ok: true, summary: "연못 12칸", durationMs: 320 } } as never);
+        stream.event({ type: "agent_event", agentId: "map_1", event: { type: "map_delta", maps: [{ mapId: "map_1", layers: [{ layer: "lower", cells: [{ i: 1, v: 9 }, { i: 2, v: 9 }] }] }] } } as never);
+        stream.event({ type: "agent_event", agentId: "map_1", event: { type: "done", project: base, stats: {} as never, changedKeys: ["maps"] } } as never);
+        stream.finish(true);
+        const end = stream.root.querySelector("[data-testid=ai-run-stream-end]")?.textContent ?? "";
+        expect(end).toContain("맵 1장 바뀜 · 도구 1번");
+        expect(stream.root.textContent).toContain("fill_region");
+      });
     });
   });
   // ☰ 「사용 로그 내려받기」 계약: 텍스트 서식 + 두 표면의 항목 + 빈 로그일 때 파일을 만들지 않음.

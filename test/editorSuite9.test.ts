@@ -9,7 +9,7 @@ import { createBlankProject } from "@/project/defaults";
 import { store } from "@/project/store";
 import { editorState } from "@/editor/editorState";
 import type { CharacterFootprint, EventPage, GameEvent, GameMap, Project } from "@/project/types";
-import { closeRegionResultCard, countRegionChanges, regionFixInstruction, regionResultSummary, regionTurnTouched, regionWarningsFromEvent, showRegionResultCard, showRegionResultCardOnRegionMap } from "@/editor/regionResultCard";
+import { closeRegionResultCard, countRegionChanges, regionFixInstruction, regionResultSummary, regionTurnTouched, regionWarningsFromEvent, revertRegionChanges, showRegionResultCard, showRegionResultCardOnRegionMap } from "@/editor/regionResultCard";
 import { regionPlaceRequest } from "@/ai/regionPlaceIntent";
 import { isolateTimers } from "./mergedTeardown";
 
@@ -485,6 +485,33 @@ describe("regionResultCard", () => {
       expect(card.querySelector("[data-testid=region-result-warnings]")).toBeNull();
       closeRegionResultCard();
       host.remove();
+    });
+
+    it("closes the open result card when the user drags a new selection so the selection bar is never hidden", () => {
+      const host = document.createElement("div");
+      document.body.append(host);
+      editorState.set({ currentMapId: "m1", selection: null });
+      showRegionResultCard({ mapId: "m1", region: { x: 0, y: 0, width: 2, height: 2 }, instruction: "연못", before: project(base), after: project(base), onUndo: () => {} }, host);
+      expect(document.body.classList.contains("canvas-region-result-open")).toBe(true);
+      editorState.set({ selection: { mapId: "m1", x: 2, y: 0, width: 2, height: 2 } });
+      expect(document.body.classList.contains("canvas-region-result-open")).toBe(false);
+      expect(host.querySelector("[data-testid=region-result-card]")).toBeNull();
+      editorState.set({ selection: null });
+      host.remove();
+    });
+
+    it("revertRegionChanges reverts only target region tiles and events while preserving concurrent edits outside", () => {
+      const before = project(base);
+      const afterBoth = project(base.map((t, i) => (i === 0 ? 9 : i === 3 ? 7 : t)));
+      afterBoth.maps.m1!.events = [
+        { id: "ev_a", name: "연못 표지판", x: 0, y: 0, pages: [] } as never,
+        { id: "ev_b", name: "꽃밭 표지판", x: 3, y: 0, pages: [] } as never,
+      ];
+      const reverted = revertRegionChanges(afterBoth, before, "m1", { x: 0, y: 0, width: 2, height: 2 });
+      expect(reverted).not.toBeNull();
+      expect(reverted!.maps.m1!.lowerTiles[0]).toBe(1);
+      expect(reverted!.maps.m1!.lowerTiles[3]).toBe(7);
+      expect(reverted!.maps.m1!.events.map((e) => e.id)).toEqual(["ev_b"]);
     });
   });
 });

@@ -6,6 +6,8 @@
 //    그 상태에서도 지도 위 이름표(aiMapPresence)를 클릭하면 지금 무엇을 하고 있는지 그 자리에서 볼 수 있어야 한다.
 //  - 두 표면이 같은 팝오버 하나를 공유하면 동시에 두 창이 겹치지 않고, 닫혀 있는 동안에는 구독·타이머 비용이 0 이다.
 
+import { openAiThread } from "@/editor/aiAssistantBridge";
+import { mapRunQueue } from "@/editor/aiMapRunQueue";
 import { editorState } from "@/editor/editorState";
 import { focusEditorRegion } from "@/editor/editorReferenceNavigation";
 import { selectEditorMap } from "@/editor/mapSelection";
@@ -88,6 +90,17 @@ function renderPop(presence: Presence): void {
   node.dataset.tone = String(presence.tone);
   node.dataset.state = presence.state;
   node.dataset.detail = String(card!.isDetailMode());
+  const threadIdForPresence = (): string | undefined => {
+    const tickets = mapRunQueue().tickets();
+    if (presence.source === "background" && presence.ticketId !== undefined) {
+      return tickets.find((ticket) => ticket.id === presence.ticketId)?.threadId;
+    }
+    if (presence.source === "chat") {
+      return tickets.find((ticket) => ticket.foreground && ticket.status === "running")?.threadId;
+    }
+    return undefined;
+  };
+  const targetThreadId = threadIdForPresence();
   const actions: HTMLElement[] = [
     ...(presence.source === "chat" ? [el("button", {
       class: "ai-status-btn is-primary",
@@ -96,7 +109,18 @@ function renderPop(presence: Presence): void {
       children: [el("span", { text: "조수 상세 패널 열기" }), deckIcon("chevron-right", { size: 15 })],
       on: { click: () => {
         closePresencePopover();
+        if (targetThreadId) openAiThread(targetThreadId);
         window.dispatchEvent(new CustomEvent("oprn:ai-open-team", { detail: { id: presence.id, agentId: presence.id } }));
+      } },
+    })] : targetThreadId ? [el("button", {
+      class: "ai-status-btn is-primary",
+      attrs: { type: "button", title: "오른쪽 패널에서 이 작업 스레드를 엽니다" },
+      dataset: { testid: "ai-status-open-thread" },
+      children: [el("span", { text: "스레드 열기" }), deckIcon("chevron-right", { size: 15 })],
+      on: { click: () => {
+        closePresencePopover();
+        window.dispatchEvent(new Event("oprn:ai-open-chat"));
+        openAiThread(targetThreadId);
       } },
     })] : []),
     ...reviewButtons(presence, closePresencePopover),

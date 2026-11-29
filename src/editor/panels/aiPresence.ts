@@ -97,8 +97,27 @@ function noteOf(state: PresenceState, agent: TeamBoardAgent, board: TeamBoardSta
 }
 
 interface DragOrigin { readonly text: string; readonly mapId: string; readonly region: PresenceRegion; readonly at: number }
+interface ExplicitDragOrigin { readonly mapId: string; readonly region: PresenceRegion }
 const dragOrigins: DragOrigin[] = [];
+const pinnedForegroundOrigins = new Map<string, ExplicitDragOrigin>();
 const DRAG_ORIGIN_TTL_MS = 30 * 60_000;
+
+function activeForegroundDragOrigin(board: TeamBoardState | null): ExplicitDragOrigin | undefined {
+  const runningFg = mapRunQueue().tickets().find((t) => t.foreground && t.status === "running");
+  const traceId = board?.trace?.id;
+  if (runningFg && runningFg.region && runningFg.mapKey !== "__project__") {
+    const pinned: ExplicitDragOrigin = { mapId: runningFg.mapKey, region: runningFg.region };
+    if (traceId) {
+      pinnedForegroundOrigins.set(traceId, pinned);
+      if (pinnedForegroundOrigins.size > 20) {
+        const oldest = pinnedForegroundOrigins.keys().next().value;
+        if (oldest !== undefined) pinnedForegroundOrigins.delete(oldest);
+      }
+    }
+    return pinned;
+  }
+  return traceId ? pinnedForegroundOrigins.get(traceId) : undefined;
+}
 
 /**
  * 지도를 드래그해 시킨 대화 일의 표식 — 드래그 직후 같은 문장으로 시작한 실행을 「드래그」 일로 읽게 한다.
@@ -133,9 +152,9 @@ function dragOriginFor(board: TeamBoardState): DragOrigin | undefined {
   return undefined;
 }
 
-export function derivePresences(board: TeamBoardState | null): readonly Presence[] {
+export function derivePresences(board: TeamBoardState | null, explicitOrigin?: ExplicitDragOrigin): readonly Presence[] {
   if (!board || board.phase === "버림") return [];
-  const origin = dragOriginFor(board);
+  const origin = explicitOrigin ?? dragOriginFor(board);
   if (board.agents.length === 0) {
     // 에이전트 행이 생기기 전의 준비 구간 — 비어 보이지 않게 하나는 그려 준다.
     // 드래그로 시킨 일이면 준비 구간부터 드래그 자리에 이름표가 붙게 origin 을 싣는다.
@@ -319,7 +338,8 @@ function presencesForTicket(ticket: MapRunTicket, board: TeamBoardState | undefi
   const ticketRegion = ticket.region ? { region: ticket.region, drag: true as const } : {};
   const base = { source: "background" as const, ticketId: ticket.id, readsOnly: false, mapId: where.mapId, mapName: where.mapName };
   if (board && board.agents.length > 0) {
-    return derivePresences(board).map((p, i) => ({
+    const ticketOrigin = ticket.region && where.mapId ? { mapId: where.mapId, region: ticket.region } : undefined;
+    return derivePresences(board, ticketOrigin).map((p, i) => ({
       ...p,
       ...base,
       id: `bg${ticket.id}:${p.id}`,
@@ -422,10 +442,14 @@ export function subscribeAiPresence(listener: Listener): () => void {
     const win = typeof window !== "undefined" ? window : null;
     win?.addEventListener(REGION_TASK_STATUS_EVENT, onRegionStatus);
     const offBoard = subscribeTeamActivity(board => {
-      boardPresences = derivePresences(board);
+      boardPresences = derivePresences(board, activeForegroundDragOrigin(board));
       publish();
     });
-    const offQueue = mapRunQueue().subscribe(() => publish());
+    const offQueue = mapRunQueue().subscribe(() => {
+      const board = currentTeamActivity();
+      boardPresences = derivePresences(board, activeForegroundDragOrigin(board));
+      publish();
+    });
     unsubscribeBoard = () => {
       offBoard();
       offQueue();
@@ -442,6 +466,7 @@ export function subscribeAiPresence(listener: Listener): () => void {
       boardPresences = [];
       regionPresences.clear();
       backgroundBoards.clear();
+      pinnedForegroundOrigins.clear();
       dismissed.clear();
       current = [];
     }
