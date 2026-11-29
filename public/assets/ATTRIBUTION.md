@@ -220,11 +220,11 @@ source expands mechanically to a complete grid, with no shape generation or twee
 
 ### FantasyPeople Paired Facesets & Pixel Portraits (2026-11-29)
 
-- AI-generated via Antigravity `image-generator` at the user's request so bundled `FantasyPeople1`–`FantasyPeople14` (111/112, `FP11 #1` queued) walking sprites have matching 48×48 faces, 72px dialogue busts, and 144px full-body pixel-art portraits (24-color chroma-preserving palette, binary alpha on busts/fulls, `#76b8f2` RM2000 sky-blue background on 48×48 faces).
-- Inputs: 8× front+side sprite sheets from `generated/charsets/FantasyPeople1.png`–`FantasyPeople14.png` plus the house pixel-art bust/full style sheet.
-- Runtime facesets: `generated/faceset/missing-fantasy-people1.png`–`missing-fantasy-people7.png` (111 active cells across 7 4×4 sheets); standalone faces sliced via `node scripts/slice-faceset-sheets.mjs`.
-- Runtime portraits: `shared/portraits/fp-*/{bust,full}-base.png` (222 PNGs across 111 characters).
-- Pairing: `src/assets/sharedCharacterGraphics.json` (`tex_oprn_charset_fantasy_people1..14`) and `src/assets/sharedPortraitAssets.ts` (`FANTASY_PEOPLE_PORTRAIT_SETS`).
+- AI-generated via Antigravity `image-generator` at the user's request so bundled `FantasyPeople1`–`FantasyPeople17` (136/136) and `FantasyPeople18` (#0–#4) walking sprites have matching 48×48 faces, 72px dialogue busts, and 144px full-body pixel-art portraits (24-color chroma-preserving palette, binary alpha on busts/fulls, `#76b8f2` RM2000 sky-blue background on 48×48 faces).
+- Inputs: 8× front+side sprite sheets from `generated/charsets/FantasyPeople1.png`–`FantasyPeople18.png` plus the house pixel-art bust/full style sheet.
+- Runtime facesets: `generated/faceset/missing-fantasy-people1.png`–`missing-fantasy-people9.png` (141 active cells across 9 4×4 sheets); standalone faces sliced via `node scripts/slice-faceset-sheets.mjs`.
+- Runtime portraits: `shared/portraits/fp-*/{bust,full}-base.png` (282 PNGs across 141 characters).
+- Pairing: `src/assets/sharedCharacterGraphics.json` (`tex_oprn_charset_fantasy_people1..18`) and `src/assets/sharedPortraitAssets.ts` (`FANTASY_PEOPLE_PORTRAIT_SETS`).
 
 ### ScarloxyPeople 15–18 Paired 1:1 Facesets & 5-Expression Bust Portraits (2026-11-29)
 

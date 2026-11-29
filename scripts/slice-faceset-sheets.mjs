@@ -111,7 +111,7 @@ const MISSING_FACE_NAMES = {
     "버섯 채집꾼 소녀", "사막 신기루 검무사", "오아시스 물의 무녀", "대상단 호위무사",
   ],
   "missing-fantasy-people6": [
-    "태양신전 서기관", "빈 칸", "진홍 밤의 귀족", "묘지 등불지기",
+    "태양신전 서기관", "은화살 마녀사냥꾼", "진홍 밤의 귀족", "묘지 등불지기",
     "오페라 프리마돈나", "왕립 학술원 학장", "왕립 구호 의무관", "혜성 관측소 천문학자",
     "태엽 자동인형 집사", "풍차 방앗간 주인", "포도원 소믈리에", "목장 양치기 처녀",
     "마을 우편배달 소년", "대투기장 검투사 챔피언", "창공 페가수스 여기사", "강철 포병대 사수",
@@ -121,6 +121,18 @@ const MISSING_FACE_NAMES = {
     "성운 신탁 예언자", "포구 청년 어부", "꽃바구니 꽃집 소녀", "벽난로 뜨개질 할머니",
     "순백 레이스 드레스 숙녀", "어물전 여주인 상인", "방어구점 주인 장인", "만물상 도구점 주인",
     "의상실 재단사 아가씨", "훈제 정육점 주인", "도자기 가마 도공", "가죽 구두 노수선공",
+  ],
+  "missing-fantasy-people8": [
+    "시계탑 노시계공", "여관 안주인 아주머니", "우물가 빨래터 아낙", "사과밭 과수원 농부",
+    "목장 치즈 아가씨", "약초방 산파 할머니", "장터 심부름꾼 소년", "글방 책가방 소녀",
+    "야경꾼 순찰 경비", "골동품 감정사 상인", "밀랍 양초 공방녀", "석조 다리 석공",
+    "약초원 원예 할아버지", "적창 기병대 기사", "은방패 구호기사", "청록 깃털 총사",
+  ],
+  "missing-fantasy-people9": [
+    "왕실 의전 시종관", "자수정 공작부인", "젊은 자작 도련님", "귀족 저택 가정교사",
+    "성채 저택 메이드", "저택 총괄 메이드장", "왕립 재무관 판관", "모험가 길드 총단장",
+    "왕립 지도제작사", "전서구 통신병 소녀", "왕실 숲 여사냥꾼", "지하감옥 철쇠 간수장",
+    "영지 징세관 집달관", "빈 칸", "빈 칸", "빈 칸",
   ],
   "missing-scarloxy-people1": [
     "열혈 에이스 카이", "약초 원예사 플로라", "일렉트릭 보더 볼트", "몬스터 치유사 세레나",
@@ -161,6 +173,8 @@ const SHEETS = [
   sheet("assets/generated/faceset/missing-fantasy-people5.png", "generated-faceset-missing-fantasy-people5", "missing"),
   sheet("assets/generated/faceset/missing-fantasy-people6.png", "generated-faceset-missing-fantasy-people6", "missing"),
   sheet("assets/generated/faceset/missing-fantasy-people7.png", "generated-faceset-missing-fantasy-people7", "missing"),
+  sheet("assets/generated/faceset/missing-fantasy-people8.png", "generated-faceset-missing-fantasy-people8", "missing"),
+  sheet("assets/generated/faceset/missing-fantasy-people9.png", "generated-faceset-missing-fantasy-people9", "missing"),
   // 2026-11-29: ScarloxyPeople 15~18 짝 얼굴 (1:1 48x48 무왜곡 클로즈업, #82b9e4 배경 — 5표정 64px 흉상과 1:1 쌍).
   sheet("assets/generated/faceset/missing-scarloxy-people1.png", "generated-faceset-missing-scarloxy-people1", "missing"),
   sheet("assets/generated/faceset/missing-scarloxy-people2.png", "generated-faceset-missing-scarloxy-people2", "missing"),
