@@ -366,7 +366,13 @@ const stampTilesetObject: ToolDefinition = {
   run(draft, args): ToolExecResult {
     const map = requireMap(draft, args.mapId as string);
     const rawObjectId = String(args.objectId ?? "").trim();
-    const familyInstalled = installFamilyObject(draft, map, rawObjectId) ?? installSameStylePrefab(draft, map, rawObjectId);
+    const localTileset = readTileset(draft.tilesets, map.tilesetId);
+    const localQuery = resolveVehicleDirectionQuery(rawObjectId, args.direction);
+    const localExact = objectKitById(localTileset, localQuery) !== undefined
+      || packObjects(localTileset).some((kit) => kit.id === localQuery || kit.name === localQuery);
+    const familyInstalled = localExact
+      ? undefined
+      : (installFamilyObject(draft, map, rawObjectId) ?? installSameStylePrefab(draft, map, rawObjectId));
     const effectiveObjectId = familyInstalled?.id ?? rawObjectId;
     const tileset = readTileset(draft.tilesets, map.tilesetId);
     // 조수 실행이면 이 게임의 변형 그림으로(같은 칸 크기·같은 막힌 칸) — 이름으로 찾은 «우물» 도 그 게임의 우물이 된다. 사람 편집은 고른 킷 그대로.
