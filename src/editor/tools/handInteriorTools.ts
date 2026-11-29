@@ -6,11 +6,12 @@
 import { withHandInteriorEdit } from "@/editor/handInterior/edit";
 import { fitStairTransfers } from "@/project/stairs/fit";
 import { describeSpecStairEntrance } from "@/project/stairs/contract";
-import { buildHandInteriorLayers, roomSpecOf, HAND_INTERIOR_SPEC, HAND_INTERIOR_SPECS, HAND_INTERIOR_TILESET_ID, JP_INTERIOR_SPEC, JP_INTERIOR_TILESET_ID, WIZARDING_INTERIOR_SPEC, WIZARDING_INTERIOR_TILESET_ID, SENGOKU_INTERIOR_SPEC, SENGOKU_INTERIOR_TILESET_ID, CAMPUS_INTERIOR_SPEC, MODERN_CITY_INTERIOR_SPEC, MODERN_CITY_INTERIOR_TILESET_ID, HandInteriorError, VEHICLE_DOORS, type HandInteriorInput, type HandInteriorLayers, type HandInteriorSpec } from "@/editor/handInterior/builder";
+import { buildHandInteriorLayers, roomSpecOf, HAND_INTERIOR_SPEC, HAND_INTERIOR_SPECS, HAND_INTERIOR_TILESET_ID, JP_INTERIOR_SPEC, JP_INTERIOR_TILESET_ID, WIZARDING_INTERIOR_SPEC, WIZARDING_INTERIOR_TILESET_ID, SENGOKU_INTERIOR_SPEC, SENGOKU_INTERIOR_TILESET_ID, MURIM_INTERIOR_SPEC, MURIM_INTERIOR_TILESET_ID, CAMPUS_INTERIOR_SPEC, MODERN_CITY_INTERIOR_SPEC, MODERN_CITY_INTERIOR_TILESET_ID, HandInteriorError, VEHICLE_DOORS, type HandInteriorInput, type HandInteriorLayers, type HandInteriorSpec } from "@/editor/handInterior/builder";
 import { roomIndex, roomParts, searchParts, fullRow, shortRow } from "@/editor/handInterior/parts";
 import { handInteriorShapeFromPlan, nearestOpening, PLAIN_BOX_MIN_CELLS, type HandInteriorShape } from "@/editor/handInterior/shape";
 import { createAtlasBiomeInteriorTileset, ensureAtlasBiomeInteriorCurrent } from "@/project/defaults/atlasBiomeInterior";
 import { createSengokuEdoTileset, ensureSengokuEdoTileset } from "@/project/defaults/sengokuEdo";
+import { createMurimWuxiaTileset, ensureMurimWuxiaTileset } from "@/project/defaults/murimWuxia";
 import { createJpCityTileset, ensureJpCityTileset } from "@/project/defaults/jpCity";
 import { createWizardingWorldTileset, ensureWizardingWorldTileset } from "@/project/defaults/wizardingWorld";
 import { createModernCityTileset, ensureModernCityTileset } from "@/project/defaults/modernCity";
@@ -45,7 +46,7 @@ import { handInteriorCompositionLint } from "@/editor/handInterior/compositionLi
 // 바닥·벽면·천장 id 를 enum 으로 연다 — 자유 문자열이면 모델이 wood·stone·brick 처럼 그럴듯한 이름을 지어
 // 「바닥 "wood" 이 없다」로 거부된 뒤 다시 부른다(2026-10-05 헤드리스 스트레스 13판 중 4판).
 // 두 칩셋 id 를 합친 enum 이다 — 고른 칩셋에 없는 id 는 조립기가 그 칩셋의 목록과 함께 거부한다.
-const uniq = (pick: (s: HandInteriorSpec) => object) => [...new Set([HAND_INTERIOR_SPEC, JP_INTERIOR_SPEC, WIZARDING_INTERIOR_SPEC, SENGOKU_INTERIOR_SPEC, CAMPUS_INTERIOR_SPEC, MODERN_CITY_INTERIOR_SPEC].flatMap((s) => Object.keys(pick(s))))];
+const uniq = (pick: (s: HandInteriorSpec) => object) => [...new Set([HAND_INTERIOR_SPEC, JP_INTERIOR_SPEC, WIZARDING_INTERIOR_SPEC, SENGOKU_INTERIOR_SPEC, MURIM_INTERIOR_SPEC, CAMPUS_INTERIOR_SPEC, MODERN_CITY_INTERIOR_SPEC].flatMap((s) => Object.keys(pick(s))))];
 // 칩셋 사양(손 도트·jp_city·마법 학교·캠퍼스) id 를 합친 enum 이다 — 고른 칩셋에 없는 id 는 조립기가 그 칩셋의 목록과 함께 거부한다.
 // 타일셋 「방 짓기」 탭에서 사용자가 만든 역할표(src/project/roomKit.ts)는 바닥 floor · 벽면 wall · 천장 default 하나씩이다.
 const FLOOR_IDS = [...uniq((s) => s.floors), "floor"];
@@ -144,6 +145,9 @@ function ensureInteriorTileset(draft: Project, id: string): TilesetDef | undefin
   } else if (id === SENGOKU_INTERIOR_TILESET_ID) {
     if (!draft.tilesets[id]) draft.tilesets[id] = createSengokuEdoTileset();
     else ensureSengokuEdoTileset(draft.tilesets[id]!);
+  } else if (id === MURIM_INTERIOR_TILESET_ID) {
+    if (!draft.tilesets[id]) draft.tilesets[id] = createMurimWuxiaTileset();
+    else ensureMurimWuxiaTileset(draft.tilesets[id]!);
   } else if (id === MODERN_CITY_INTERIOR_TILESET_ID) {
     if (!draft.tilesets[id]) draft.tilesets[id] = createModernCityTileset();
     else ensureModernCityTileset(draft.tilesets[id]!);

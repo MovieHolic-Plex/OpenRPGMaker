@@ -17,6 +17,7 @@ import pirateIslesTileset from "@/assets/pirateIslesTileset.json" with { type: "
 import sfStationTileset from "@/assets/sfStationTileset.json" with { type: "json" };
 import wastelandRuinsTileset from "@/assets/wastelandRuinsTileset.json" with { type: "json" };
 import sengokuEdoTileset from "@/assets/sengokuEdoTileset.json" with { type: "json" };
+import murimWuxiaTileset from "@/assets/murimWuxiaTileset.json" with { type: "json" };
 import modernCampusTileset from "@/assets/modernCampusTileset.json" with { type: "json" };
 import steampunkCityTileset from "@/assets/steampunkCityTileset.json" with { type: "json" };
 import snowNorthTileset from "@/assets/snowNorthTileset.json" with { type: "json" };
@@ -50,6 +51,7 @@ const ALL = {
   sfStationTileset,
   wastelandRuinsTileset,
   sengokuEdoTileset,
+  murimWuxiaTileset,
   modernCampusTileset,
   steampunkCityTileset,
   snowNorthTileset,

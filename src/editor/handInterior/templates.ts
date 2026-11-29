@@ -5,6 +5,7 @@
 import data from "@/assets/interiorRoomTemplates.json" with { type: "json" };
 // 전국·에도(sengoku_edo) 방 견본은 손으로 짠 따로 된 파일이다(공용 JSON 한 줄을 여러 PR 이 같이 고치지 않게) — 아래에서 합친다.
 import sengokuData from "@/assets/sengokuEdoRoomTemplates.json" with { type: "json" };
+import murimData from "@/assets/murimWuxiaRoomTemplates.json" with { type: "json" };
 // 박물관·배 안·투기장(interior-plus, 손 도트 v5 에 덧붙인 조각) 방 견본 — scripts/content/interior-plus/templates.mts 가 굽는다.
 // 같은 칩셋(atlas_biome_interior) 키라 펼치기로 합치면 v5 견본을 덮는다 → 배열·건물 목록을 이어 붙인다.
 import plusData from "@/assets/interiorPlusRoomTemplates.json" with { type: "json" };
@@ -37,6 +38,7 @@ interface TemplateData {
 }
 const D0 = data as unknown as TemplateData;
 const DS = sengokuData as unknown as TemplateData;
+const DMU = murimData as unknown as TemplateData;
 const DP = plusData as unknown as TemplateData;
 const DA = authoredData as unknown as TemplateData;
 const DM = MODERN_PRESET_DATA as unknown as TemplateData;
@@ -98,7 +100,7 @@ function mergeTemplateData(base: TemplateData, ...all: TemplateData[]): Template
   }
   return { templates, programs };
 }
-const D: TemplateData = mergeTemplateData(D0, DS, DP, DA, DM, DB);
+const D: TemplateData = mergeTemplateData(D0, DS, DMU, DP, DA, DM, DB);
 export function roomTemplates(tilesetId: string): readonly InteriorRoomTemplate[] { return D.templates[tilesetId] ?? []; }
 export function roomPrograms(tilesetId: string) { return D.programs[tilesetId] ?? {}; }
 

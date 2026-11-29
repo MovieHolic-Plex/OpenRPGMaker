@@ -47,6 +47,7 @@ export const SURFACES: Readonly<Record<string, SurfaceDecl>> = {
   desert_east: { road: { tags: ["흙길", "포석"] }, notRoad: { tags: ["de-interior"] } },
   prehistoric: { road: { tags: ["흙길", "다리"] } },
   sengoku_edo: { road: { tags: ["흙길", "돌길"] } },
+  murim_wuxia: { road: { tags: ["흙길", "돌길", "산길", "청석"] } },
   steampunk_city: { road: { tags: ["길", "도로", "보도", "포석"] } },
   pirate_isles: {
     road: { tags: ["길", "포석", "부두", "방파제"] },

@@ -94,6 +94,7 @@ const TEXTURE_KEYS: Readonly<Record<string, BundledJsonKey>> = {
   tex_sf_station: "sfStationTileset",
   tex_wasteland_ruins: "wastelandRuinsTileset",
   tex_sengoku_edo: "sengokuEdoTileset",
+  tex_murim_wuxia: "murimWuxiaTileset",
   tex_modern_campus: "modernCampusTileset",
   tex_steampunk_city: "steampunkCityTileset",
   tex_snow_north: "snowNorthTileset",

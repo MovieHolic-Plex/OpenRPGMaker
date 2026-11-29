@@ -362,6 +362,20 @@ const STYLE_PALETTES: Readonly<Record<string, Readonly<Record<Exclude<InteriorSt
       walls: { "se-wall-board": "se-wall-fusuma", "se-wall-fusuma": "se-wall-plaster", "se-wall-shoji": "se-wall-fusuma-gold" },
     },
   },
+  murim_wuxia: {
+    B: {
+      floors: { "mu-in-floor-wood": "mu-in-floor-stone", "mu-in-floor-stone": "mu-in-floor-carpet" },
+      walls: { "mu-in-wall-inn": "mu-in-wall-sect", "mu-in-wall-sect": "mu-in-wall-inn" },
+    },
+    C: {
+      floors: { "mu-in-floor-wood": "mu-in-floor-carpet", "mu-in-floor-carpet": "mu-in-floor-stone" },
+      walls: { "mu-in-wall-inn": "mu-in-wall-sect" },
+    },
+    D: {
+      floors: { "mu-in-floor-stone": "mu-in-floor-wood", "mu-in-floor-carpet": "mu-in-floor-wood" },
+      walls: { "mu-in-wall-sect": "mu-in-wall-inn" },
+    },
+  },
 };
 
 function remapMaterial(

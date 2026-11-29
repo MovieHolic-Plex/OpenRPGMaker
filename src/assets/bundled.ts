@@ -29,6 +29,7 @@ import jpCitySheet from "./jpCitySheet.json" with { type: "json" };
 import wizardingWorldSheet from "./wizardingWorldSheet.json" with { type: "json" };
 import pirateIslesSheet from "./pirateIslesSheet.json" with { type: "json" };
 import sengokuEdoSheet from "./sengokuEdoSheet.json" with { type: "json" };
+import murimWuxiaSheet from "./murimWuxiaSheet.json" with { type: "json" };
 import skyIslandSheet from "./skyIslandSheet.json" with { type: "json" };
 import beodeulWavePlacesSheet from "./beodeulWavePlacesSheet.json" with { type: "json" };
 import steampunkCitySheet from "./steampunkCitySheet.json" with { type: "json" };
@@ -196,6 +197,9 @@ export const BUNDLED_EASYRPG_CHIPSET_ASSETS = [
   // 전국·에도 일본(2026-10) — 잠긴 sengoku 팔레트 손 도트 야외(마치야·가게·여관·무가 저택·천수각·신사·절·농가·다리·논·해자·소품)와 실내(다다미·장지·후스마·이로리·다실·알현실)를 48열 16px 칸으로 구운 시트. 칸 번호는 덧붙이기 전용(자리 키 핀).
   // 재생성: scripts/content/sengoku-edo/bake_se.py (object-gate 통과 조각만), 정의는 project/defaults/sengokuEdo.ts, openwiki/sengoku-edo.md.
   {textureKey:"tex_sengoku_edo",path:"assets/sengoku-edo/sengoku-edo-chipset.png",name:"전국·에도 일본 (손 도트)"},
+  // 무림 강호 · 중원 협객 (2026-11) — 잠긴 fable-city 팔레트 Carbon Medium 1-pass 야외(문파 전각·객잔·표국·무관·사합원·마교·산문·죽림)와 실내를 48열 16px 칸으로 구운 시트.
+  // 재생성: scripts/content/murim-wuxia/bake_mu.py, 정의는 project/defaults/murimWuxia.ts.
+  {textureKey:"tex_murim_wuxia",path:"assets/murim-wuxia/murim-wuxia-chipset.png",name:"무림 강호 · 중원 협객 (Carbon 도트)"},
   // 하늘섬(2026-10) — 하늘섬 전용 팔레트 손 도트(풀·구름 섬 가장자리와 밑면 바위·구름 바닥·밧줄/돌다리·잔교·폭포·건물·섬 소품·비공정·실내 방 넷)를 48열 16px 칸으로 구운 시트. 칸 번호는 덧붙이기 전용(자리 키 핀).
   // 재생성: scripts/content/sky-island/bake_si.py (object-gate 통과 조각만), 정의는 project/defaults/skyIsland.ts, openwiki/sky-island.md.
   {textureKey:"tex_sky_island",path:"assets/sky-island/sky-island-chipset.png",name:"하늘섬 (손 도트)"},
@@ -271,6 +275,7 @@ export function bundledChipsetFrameCount(key: string): number {
   if (key === "tex_wizarding_world") return wizardingWorldSheet.count;
   if (key === "tex_pirate_isles") return pirateIslesSheet.count;
   if (key === "tex_sengoku_edo") return sengokuEdoSheet.count;
+  if (key === "tex_murim_wuxia") return murimWuxiaSheet.count;
   if (key === "tex_sky_island") return skyIslandSheet.count;
   if (key === "tex_beodeul_wave_places") return beodeulWavePlacesSheet.count;
   if (key === "tex_steampunk_city") return steampunkCitySheet.count;

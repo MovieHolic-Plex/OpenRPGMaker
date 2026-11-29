@@ -30,6 +30,10 @@ const REQUEST: Record<string, string> = {
   sengoku_edo: "사무라이 게임 하나 만들어 줘.",
   sf_station: "우주 정거장 SF 게임 하나 만들어 줘.",
   wasteland: "좀비 아포칼립스 게임 하나 만들어 줘.",
+  wizarding_world: "호그와트 같은 마법 학교 RPG 게임 하나 만들어 줘.",
+  gothic_manor: "고딕 호러 저택과 공동묘지 게임 하나 만들어 줘.",
+  joseon_baram: "조선 시대 암행어사 모험 게임 하나 만들어 줘.",
+  murim_wuxia: "중원 무림 강호에서 비급을 찾는 무협 RPG 게임 하나 만들어 줘.",
 };
 
 // 1) 낱말 없는 요청의 세계 분포 — 프로젝트 열쇠 200개.

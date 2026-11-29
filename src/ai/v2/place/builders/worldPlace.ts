@@ -2,6 +2,8 @@
 // 새 그림·새 시공기는 없다: 맵을 만들고(구성기가 스스로 만드는 세계는 newMap) compose_*_map 을 부른 뒤, 잇기에 쓸 들어오는 칸과 집 문 앞 칸을 결과에 싣는다.
 import { isPassable } from "@/project/collision";
 import { isUntouchedMap } from "@/project/projectBlankness";
+import { prepareTool } from "@/editor/tools/asyncToolRunner";
+import { joseonDoorsOfMap } from "@/editor/tools/joseonInteriorLink";
 import type { GameMap, Project } from "@/project/types";
 import { parseWorldStyle, ROOM_PROGRAM_TOOL, type WorldKind, type WorldSetting } from "../world";
 import type { BuildRun, PlaceBuildResult, PlaceBuilder, PlaceRecord, PlaceSpec } from "../../shared/types";
@@ -46,6 +48,24 @@ function doorsOf(project: Project, map: GameMap, data: Record<string, unknown>):
     const door = cellOf(a.door);
     add(cellOf(a.access) ?? (door ? { x: door.x, y: door.y + 1 } : undefined), `${String(a.tag ?? "")} ${String(a.name ?? "")}`.trim());
   }
+  const entrances = (Array.isArray(data.entrances) ? data.entrances : []) as Record<string, unknown>[];
+  const dedupEntrances = entrances.filter((e, i, all) => !all.some((o, j) => j < i && o.kit === e.kit && o.y === e.y && Math.abs(Number(o.x) - Number(e.x)) === 1));
+  const yardProp = /fountain|well|gazebo|folly/iu;
+  for (const e of [...dedupEntrances.filter((x) => !yardProp.test(String(x.kit ?? ""))), ...dedupEntrances.filter((x) => yardProp.test(String(x.kit ?? "")))]) {
+    const door = cellOf(e);
+    add(cellOf(e.access) ?? (door ? { x: door.x, y: door.y + 1 } : undefined), `${String(e.kit ?? "")} ${String(e.building ?? "")}`.trim());
+  }
+  for (const jd of joseonDoorsOfMap(map)) {
+    add({ x: jd.step[0], y: jd.step[1] }, `${jd.piece} ${jd.name}`.trim());
+  }
+  const nCells = ((Array.isArray(data.doorCells) ? data.doorCells : []) as Record<string, unknown>[]).filter((d) => d.side === "n");
+  for (const [i, d] of nCells.entries()) {
+    if (nCells.some((o, j) => j < i && o.y === d.y && Math.abs(Number(o.x) - Number(d.x)) === 1)) continue;
+    const c = cellOf(d);
+    if (!c) continue;
+    const hit = [c.y - 1, c.y].map((y) => ({ x: c.x, y })).find((p) => walkable(project, map, p) && p.y > 0 && !isPassable(project, map, p.x, p.y - 1));
+    add(hit, "castle-door 성채 문");
+  }
   return doors;
 }
 
@@ -62,6 +82,13 @@ function exitCell(project: Project, map: GameMap, data: Record<string, unknown>)
 function compose(run: BuildRun, world: WorldSetting, kind: WorldKind, name: string, seed0: number, exits: PlaceSpec["exits"], program?: PlaceSpec["program"]): { map?: GameMap; data: Record<string, unknown>; seed: number; error?: string } {
   const composer = world.composer!, c = kind.compose!;
   const tool = c.tool ?? composer.tool;
+  if (tool === "import_region_reference") {
+    const res = run.call(tool, { id: c.value, name });
+    const data = (res.data ?? {}) as Record<string, unknown>;
+    const builtId = data.mapId as string | undefined;
+    const map = builtId ? run.ctx.project.maps[builtId] : undefined;
+    return res.ok && map ? { map, data, seed: 1 } : { data: {}, seed: 1, error: String(res.summary ?? "").slice(0, 240) };
+  }
   // 목적표(바깥 장소, 그 종류를 선언한 세계만): 맵 크기는 종류의 고정 크기가 아니라 목적표의 건물 수에서 나오고, 구성기는 그 역할 건물과 채움 집만 놓는다.
   const planned = program && !kind.indoor && world.program?.decl.kinds[c.value] ? program : undefined;
   const size = planned ? world.program!.size(c.value, planned) : { w: c.size[0], h: c.size[1] };
@@ -74,7 +101,15 @@ function compose(run: BuildRun, world: WorldSetting, kind: WorldKind, name: stri
     const out = { ...(exits?.length && !kind.indoor && composer.exits ? { exits } : {}), ...(planned ? { program: planned } : {}) };
     // 방 구성 도구는 맵을 스스로 만든다(크기는 방 구성이 정한다) — 못 지으면 맵이 남지 않아 씨앗만 바꿔 다시 부른다.
     if (tool === ROOM_PROGRAM_TOOL) res = run.call(tool, { tileset: world.tilesetId, name, layout: { program: c.value, seed } });
-    else if (composer.newMap && !mapId) res = run.call(tool, { [composer.param]: c.value, newMap: { name }, seed, ...out });
+    else if (tool === "build_wizarding_space" || tool === "build_gothic_place") {
+      const [base, variant] = c.value.split(":");
+      const hubDoors = tool === "build_wizarding_space" && !kind.indoor && base === "shared"
+        ? (variant === "corridor"
+          ? { doors: [{ side: "s", kind: "double" }, { side: "n", offset: 2 }, { side: "n", offset: 6 }, { side: "w" }, { side: "e" }] }
+          : { doors: [{ side: "s", kind: "double" }, { side: "n", offset: 6 }, { side: "n", offset: 14, kind: "double" }, { side: "n", offset: 23 }, { side: "w" }, { side: "e" }] })
+        : {};
+      res = run.call(tool, { [composer.param]: base, ...(variant ? { variant } : {}), name, seed, ...hubDoors });
+    } else if (composer.newMap && !mapId) res = run.call(tool, { [composer.param]: c.value, newMap: { name }, seed, ...out });
     else {
       if (!mapId) {
         const made = run.call("create_map", { name, width: size.w, height: size.h, tilesetId: world.tilesetId });
@@ -97,8 +132,9 @@ function compose(run: BuildRun, world: WorldSetting, kind: WorldKind, name: stri
 /** 들어오는 칸: 실내는 아래 출입구 틈(구성기 exits·doors, 없으면 맨 아래 걸음 칸), 바깥은 구성기 시작 칸. */
 function entryOf(project: Project, map: GameMap, kind: WorldKind, data: Record<string, unknown>): { entry: Cell; start?: Cell } {
   const exits = (Array.isArray(data.exits) ? data.exits : []).map(cellOf).filter((c): c is Cell => walkable(project, map, c));
+  const sDoors = ((Array.isArray(data.doorCells) ? data.doorCells : []) as Record<string, unknown>[]).filter((d) => d.side === "s").map(cellOf).filter((c): c is Cell => walkable(project, map, c));
   const start = [cellOf(data.start), cellOf(data.spawn)].find((c): c is Cell => walkable(project, map, c));
-  const entry = (kind.indoor ? exits[0] ?? exitCell(project, map, data) ?? lowestWalk(project, map) : start ?? exits[0] ?? lowestWalk(project, map)) ?? { x: 0, y: 0 };
+  const entry = (kind.indoor ? exits[0] ?? sDoors[0] ?? exitCell(project, map, data) ?? lowestWalk(project, map) : start ?? exits[0] ?? sDoors[0] ?? lowestWalk(project, map)) ?? { x: 0, y: 0 };
   return { entry, ...(start ? { start } : {}) };
 }
 
@@ -149,5 +185,12 @@ export const WORLD_PLACE_BUILDER: PlaceBuilder = {
   id: "world",
   onePass: true,
   accepts: (spec) => !!parseWorldStyle(spec.style),
+  prepare: async (spec) => {
+    const parsed = parseWorldStyle(spec.style);
+    const tool = parsed?.kind.compose?.tool ?? parsed?.world.composer?.tool;
+    if (tool === "import_region_reference" && parsed?.kind.compose?.value) {
+      await prepareTool("import_region_reference", { id: parsed.kind.compose.value });
+    }
+  },
   build,
 };

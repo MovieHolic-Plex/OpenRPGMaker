@@ -19,6 +19,7 @@ const KNOWN_FAMILY_LABELS: Readonly<Record<string, string>> = {
   "oprn-wizard": "마법 학교(해리포터풍)",
   "oprn-pirate": "열대 군도·해적 항구",
   "oprn-sengoku": "전국·에도 일본(도트)",
+  "oprn-murim": "무림 강호(도트)",
   "oprn-sky": "하늘섬(도트)",
   "oprn-steampunk": "스팀펑크 도시(도트)",
   "oprn-campus": "현대 학교·캠퍼스(도트)",

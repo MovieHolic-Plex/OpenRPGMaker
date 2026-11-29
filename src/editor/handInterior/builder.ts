@@ -14,6 +14,7 @@ import spec from "@/assets/handInteriorSpec.json" with { type: "json" };
 import jpSpec from "@/assets/jpInteriorSpec.json" with { type: "json" };
 import wizardingSpec from "@/assets/wizardingRoomSpec.json" with { type: "json" };
 import sengokuSpec from "@/assets/sengokuEdoRoomSpec.json" with { type: "json" };
+import murimSpec from "@/assets/murimWuxiaRoomSpec.json" with { type: "json" };
 import campusSpec from "@/assets/modernCampusRoomSpec.json" with { type: "json" };
 import gothicSpec from "@/assets/gothicManorRoomSpec.json" with { type: "json" };
 import modernCitySpec from "@/assets/modernCityRoomSpec.json" with { type: "json" };
@@ -111,6 +112,8 @@ export const WIZARDING_INTERIOR_SPEC = wizardingSpec as unknown as HandInteriorS
 /** 전국·에도 일본(sengoku_edo) — 다다미 방·다실·여관 방·알현실·가게·농가·도장 사양을 scripts/content/sengoku-edo/bake_se.py 가 굽는다(art/interior.py). 조립 규칙은 같다. */
 export const SENGOKU_INTERIOR_TILESET_ID = "sengoku_edo";
 export const SENGOKU_INTERIOR_SPEC = sengokuSpec as unknown as HandInteriorSpec;
+export const MURIM_INTERIOR_TILESET_ID = "murim_wuxia";
+export const MURIM_INTERIOR_SPEC = murimSpec as unknown as HandInteriorSpec;
 /** 현대 학교·캠퍼스(modern_campus) — 교실·복도·도서관·보건실·급식실·기숙사 사양을 scripts/content/modern-campus/bake_mc.py 가 굽는다(새 가구 + 재사용 jp_city 학교 기물). 조립 규칙은 같다. */
 export const CAMPUS_INTERIOR_TILESET_ID = "modern_campus";
 export const CAMPUS_INTERIOR_SPEC = campusSpec as unknown as HandInteriorSpec;
@@ -126,7 +129,7 @@ export const BEODEUL_INTERIOR_SPEC = beodeulSpec as unknown as HandInteriorSpec;
 /** 실내를 지을 수 있는 칩셋 → 사양. */
 export const HAND_INTERIOR_SPECS: Readonly<Record<string, HandInteriorSpec>> = {
   [HAND_INTERIOR_TILESET_ID]: HAND_INTERIOR_SPEC, [JP_INTERIOR_TILESET_ID]: JP_INTERIOR_SPEC, [WIZARDING_INTERIOR_TILESET_ID]: WIZARDING_INTERIOR_SPEC,
-  [SENGOKU_INTERIOR_TILESET_ID]: SENGOKU_INTERIOR_SPEC, [CAMPUS_INTERIOR_TILESET_ID]: CAMPUS_INTERIOR_SPEC,
+  [SENGOKU_INTERIOR_TILESET_ID]: SENGOKU_INTERIOR_SPEC, [MURIM_INTERIOR_TILESET_ID]: MURIM_INTERIOR_SPEC, [CAMPUS_INTERIOR_TILESET_ID]: CAMPUS_INTERIOR_SPEC,
   [GOTHIC_INTERIOR_TILESET_ID]: GOTHIC_INTERIOR_SPEC, [MODERN_CITY_INTERIOR_TILESET_ID]: MODERN_CITY_INTERIOR_SPEC,
   [BEODEUL_INTERIOR_TILESET_ID]: BEODEUL_INTERIOR_SPEC,
 };

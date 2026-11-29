@@ -134,6 +134,7 @@ import { DESERT_EAST_TOOLS } from "./desertEastTools";
 import { WIZARDING_SPACE_TOOLS } from "./wizardingSpaceTools";
 import { PIRATE_ISLES_TOOLS } from "./pirateIslesTools";
 import { SENGOKU_EDO_TOOLS } from "./sengokuEdoTools";
+import { MURIM_WUXIA_TOOLS } from "./murimWuxiaTools";
 import { JOSEON_DOOR_TOOLS } from "./joseonInteriorLink";
 import { SKY_ISLAND_TOOLS } from "./skyIslandTools";
 import { STEAMPUNK_CITY_TOOLS } from "./steampunkCityTools";
@@ -329,6 +330,8 @@ export const TOOL_REGISTRY: readonly ToolDefinition[] = withoutClosedLifeTools(t
   ...withDomain(PIRATE_ISLES_TOOLS, "tile"),
   // 전국·에도 일본(sengoku_edo) 야외 구성(성하마을·여관 거리·무가 저택·성·신사/절·농촌)과 건물 문 ↔ 실내 이음. sengoku_edo 맵에서만 동작한다.
   ...withDomain(SENGOKU_EDO_TOOLS, "tile"),
+  // 무림 강호(murim_wuxia) 야외 구성(명문정파 본산·강호 객잔 거리·죽림 은거지·무관·강남 사합원·마교 총단)과 건물 문 ↔ 실내 이음. murim_wuxia 맵에서만 동작한다.
+  ...withDomain(MURIM_WUXIA_TOOLS, "tile"),
   // 조선(joseon_baram) 등록 장소 마을·도성의 건물 문 ↔ 실내 방 이음(문 표 src/project/defaults/joseonDoors.json). 조선 칩셋 맵에서만 동작한다.
   ...withDomain(JOSEON_DOOR_TOOLS, "tile"),
   // 하늘섬(sky_island) 구성기 — 마을·신전 섬·비공정 부두·섬 사슬·실내 방 한 장(섬·건물·다리·소품, 도달 검사)과 건물 문 ↔ 실내 이음. sky_island 맵에서만 동작한다.
