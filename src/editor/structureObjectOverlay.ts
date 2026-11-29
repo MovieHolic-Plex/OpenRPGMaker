@@ -1,0 +1,257 @@
+// editor/structureObjectOverlay.ts
+// 고른 기물의 캔버스 표시(테두리 상자·막힌 칸)와 그 위에 뜨는 작은 동작 바.
+//
+// 막힌 칸은 기물 종류별 표가 아니라 **지금 맵의 통행 판정**(collision.isPassable)을 그대로 읽는다 —
+// 칩셋 DB 에서 통행을 고치면 표시도 바로 따라간다. 기물이 실제로 그림을 둔 칸만 본다(빈 여백 제외).
+
+import type Phaser from "phaser";
+import "@/styles/shell/structure-object-bar.css";
+import { structureKitUnitCells } from "@/editor/harnessSuggestion/structureKitModel";
+import { buildSvgIcon, type SvgNodeSpec } from "@/editor/panels/tileToolbarIcons";
+import { isPassable } from "@/project/collision";
+import { blockedCellsInRect, structureRectOf } from "@/project/structureObjectEdit";
+import type { GameMap, SectionStructureKitDef, StructurePlacement, TilesetDef } from "@/project/types";
+import { el } from "@/util/dom";
+
+const ACCENT = 0x1a6fe0;
+const BLOCKED = 0xdc3c34;
+
+export function structureObjectBlockedCells(
+  project: { readonly tilesets: Record<string, TilesetDef> },
+  map: GameMap,
+  placement: StructurePlacement,
+  kit: SectionStructureKitDef | undefined,
+): readonly { readonly x: number; readonly y: number }[] {
+  const drawn = kit ? new Set(structureKitUnitCells(kit).map((cell) => `${cell.dx},${cell.dy}`)) : null;
+  return blockedCellsInRect(structureRectOf(placement), (x, y) => {
+    if (drawn && !drawn.has(`${x - placement.x},${y - placement.y}`)) return false;
+    return !isPassable(project, map, x, y);
+  });
+}
+
+/** 테두리 상자 + 네 모서리 손잡이 + 막힌 칸 빗금. offset 은 끌어 옮기는 중의 미리보기 자리(칸). */
+export function drawStructureObjectSelection(
+  scene: Phaser.Scene,
+  layer: Phaser.GameObjects.Container,
+  input: {
+    readonly placement: StructurePlacement;
+    readonly blocked: readonly { readonly x: number; readonly y: number }[];
+    readonly tileSize: number;
+    readonly offset?: { readonly dx: number; readonly dy: number };
+  },
+): void {
+  layer.removeAll(true);
+  const { placement, tileSize } = input;
+  const dx = input.offset?.dx ?? 0;
+  const dy = input.offset?.dy ?? 0;
+  const g = scene.add.graphics();
+  layer.add(g);
+  // 막힌 칸: 붉은 빗금 + 안쪽 테두리. 끄는 중에는 원래 자리 기준이라 숨긴다(옮긴 자리의 통행은 놓은 뒤 다시 읽는다).
+  if (dx === 0 && dy === 0) {
+    const step = Math.max(3, Math.round(tileSize / 5));
+    for (const cell of input.blocked) {
+      const x = cell.x * tileSize;
+      const y = cell.y * tileSize;
+      g.fillStyle(BLOCKED, 0.16);
+      g.fillRect(x, y, tileSize, tileSize);
+      g.lineStyle(Math.max(1, tileSize / 12), BLOCKED, 0.55);
+      for (let k = step; k < tileSize * 2; k += step) {
+        g.lineBetween(x + Math.min(k, tileSize), y + Math.max(0, k - tileSize), x + Math.max(0, k - tileSize), y + Math.min(k, tileSize));
+      }
+      g.lineStyle(Math.max(1, tileSize / 10), BLOCKED, 0.95);
+      g.strokeRect(x + 0.5, y + 0.5, tileSize - 1, tileSize - 1);
+    }
+  }
+  const x = (placement.x + dx) * tileSize;
+  const y = (placement.y + dy) * tileSize;
+  const w = placement.w * tileSize;
+  const h = placement.h * tileSize;
+  const line = Math.max(1, tileSize / 8);
+  // 바깥 흰 선이 어두운 타일 위에서도 파란 테두리를 떼어 낸다.
+  g.lineStyle(line * 2.2, 0xffffff, 0.85);
+  g.strokeRect(x, y, w, h);
+  g.lineStyle(line, ACCENT, 1);
+  g.strokeRect(x, y, w, h);
+  if (dx !== 0 || dy !== 0) {
+    g.fillStyle(ACCENT, 0.1);
+    g.fillRect(x, y, w, h);
+  }
+  const handle = Math.max(3, tileSize / 3.5);
+  for (const [hx, hy] of [[x, y], [x + w, y], [x, y + h], [x + w, y + h]] as const) {
+    g.fillStyle(0xffffff, 1);
+    g.fillRect(hx - handle / 2, hy - handle / 2, handle, handle);
+    g.lineStyle(line, ACCENT, 1);
+    g.strokeRect(hx - handle / 2, hy - handle / 2, handle, handle);
+  }
+}
+
+export type StructureObjectAction = "duplicate" | "flip" | "front" | "back" | "unpack" | "delete";
+
+const ICONS: Record<StructureObjectAction, readonly SvgNodeSpec[]> = {
+  duplicate: [
+    { tag: "rect", attrs: { x: "7.5", y: "7.5", width: "11", height: "11", rx: "2" } },
+    { tag: "path", attrs: { d: "M14.5 7.5V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v8.5a1 1 0 0 0 1 1h2.5" } },
+  ],
+  flip: [
+    { tag: "path", attrs: { d: "M11 3v16", "stroke-dasharray": "2 2.5" } },
+    { tag: "path", attrs: { d: "M8 7L3 16h5zM14 7l5 9h-5z" } },
+  ],
+  front: [
+    { tag: "rect", attrs: { x: "8", y: "8", width: "10", height: "10", rx: "1.5" } },
+    { tag: "path", attrs: { d: "M14 4.5V4H4v10h.5" } },
+  ],
+  back: [
+    { tag: "rect", attrs: { x: "4", y: "4", width: "10", height: "10", rx: "1.5" } },
+    { tag: "path", attrs: { d: "M17.5 8h.5v10H8v-.5" } },
+  ],
+  unpack: [
+    { tag: "rect", attrs: { x: "4", y: "4", width: "6", height: "6", rx: "1" } },
+    { tag: "rect", attrs: { x: "12", y: "4", width: "6", height: "6", rx: "1" } },
+    { tag: "rect", attrs: { x: "4", y: "12", width: "6", height: "6", rx: "1" } },
+    { tag: "rect", attrs: { x: "12", y: "12", width: "6", height: "6", rx: "1" } },
+  ],
+  delete: [
+    { tag: "path", attrs: { d: "M4 6.5h14M9.5 10v5.5M12.5 10v5.5M5.8 6.5l1 12h8.4l1-12M8.5 6.5V4h5v2.5" } },
+  ],
+};
+
+const LABELS: Record<StructureObjectAction, string> = {
+  duplicate: "복제",
+  flip: "뒤집기",
+  front: "앞으로",
+  back: "뒤로",
+  unpack: "타일로 풀기",
+  delete: "삭제",
+};
+
+const TITLES: Record<StructureObjectAction, string> = {
+  duplicate: "같은 기물을 바로 옆에 하나 더 놓기 (Ctrl+D)",
+  flip: "좌우 뒤집기",
+  front: "겹친 기물보다 앞(위)에 그리기",
+  back: "겹친 기물보다 뒤(아래)에 그리기",
+  unpack: "기물 묶음을 풀어 칸마다 고칠 수 있는 타일로 남기기",
+  delete: "기물 지우기 — 놓기 전 바닥으로 되돌립니다 (Delete)",
+};
+
+export interface StructureObjectBarState {
+  readonly placementId: string;
+  readonly label: string;
+  /** 앞/뒤로 보낼 겹친 기물이 있는가 — 없으면 단추를 끈다. */
+  readonly canFront: boolean;
+  readonly canBack: boolean;
+  /** 원본 기물 정의가 있는가 — 없으면 옮기기·복제·앞뒤가 안 된다. */
+  readonly hasKit: boolean;
+}
+
+/** 고른 기물 위에 뜨는 동작 바. 노드는 한 번 만들고 상태·자리만 고쳐 쓴다. */
+export class StructureObjectActionBar {
+  private root: HTMLElement | null = null;
+  private title: HTMLElement | null = null;
+  private buttons = new Map<StructureObjectAction, HTMLButtonElement>();
+  private key = "";
+
+  constructor(private readonly onAction: (action: StructureObjectAction, placementId: string) => void) {}
+
+  element(): HTMLElement | null {
+    return this.root;
+  }
+
+  private build(): HTMLElement {
+    const title = el("span", { class: "structure-object-bar-name", attrs: { translate: "no" } });
+    const root = el("div", {
+      class: "structure-object-bar",
+      attrs: { role: "toolbar", "aria-label": "기물 동작" },
+      dataset: { testid: "structure-object-bar" },
+    });
+    root.append(title, el("span", { class: "structure-object-bar-sep", attrs: { "aria-hidden": "true" } }));
+    const order: readonly (StructureObjectAction | "|")[] = ["duplicate", "flip", "front", "back", "|", "unpack", "|", "delete"];
+    for (const action of order) {
+      if (action === "|") {
+        root.append(el("span", { class: "structure-object-bar-sep", attrs: { "aria-hidden": "true" } }));
+        continue;
+      }
+      const button = el("button", {
+        class: `structure-object-bar-btn${action === "delete" ? " is-danger" : ""}`,
+        attrs: { type: "button", title: TITLES[action] },
+        dataset: { testid: `structure-object-${action}` },
+        children: [el("span", { class: "structure-object-bar-label", text: LABELS[action] })],
+        on: {
+          click: (event: Event) => {
+            event.stopPropagation();
+            const id = root.dataset.placementId;
+            if (id && !(event.currentTarget as HTMLButtonElement).disabled) this.onAction(action, id);
+          },
+        },
+      }) as HTMLButtonElement;
+      button.prepend(buildSvgIcon(ICONS[action]));
+      // 캔버스 제스처로 새지 않게 — 바를 누른 것이 맵 클릭(선택 해제)으로 읽히면 안 된다.
+      button.addEventListener("pointerdown", (event) => event.stopPropagation());
+      this.buttons.set(action, button);
+      root.append(button);
+    }
+    root.addEventListener("pointerdown", (event) => event.stopPropagation());
+    this.title = title;
+    return root;
+  }
+
+  /**
+   * 자리: 상자 위 가운데. 위에 자리가 없으면 아래로 내린다. 좌우는 캔버스 안으로 당긴다.
+   * anchor·canvas 는 뷰포트 좌표(px).
+   */
+  sync(
+    host: HTMLElement,
+    state: StructureObjectBarState,
+    anchor: { readonly left: number; readonly top: number; readonly width: number; readonly height: number },
+    canvas: { readonly left: number; readonly top: number; readonly width: number; readonly height: number },
+  ): void {
+    if (!this.root || !this.root.isConnected || this.root.parentElement !== host) {
+      this.root?.remove();
+      this.root = this.build();
+      this.key = "";
+      host.append(this.root);
+    }
+    const root = this.root;
+    const key = `${state.placementId}|${state.label}|${state.canFront}|${state.canBack}|${state.hasKit}`;
+    if (key !== this.key) {
+      this.key = key;
+      root.dataset.placementId = state.placementId;
+      if (this.title) {
+        this.title.textContent = state.label;
+        this.title.title = state.label;
+      }
+      const setDisabled = (action: StructureObjectAction, disabled: boolean, reason?: string): void => {
+        const button = this.buttons.get(action);
+        if (!button) return;
+        button.disabled = disabled;
+        button.title = disabled && reason ? `${TITLES[action]} — ${reason}` : TITLES[action];
+      };
+      setDisabled("duplicate", !state.hasKit, "원본 기물 정의가 없습니다");
+      // 칩셋 타일에는 좌우 반전 그림이 없다(타일 번호만 저장한다). 반전 그림이 생기기 전까지는 끈 채로 이유를 보인다.
+      setDisabled("flip", true, "이 칩셋에는 좌우 반전 그림이 없어 아직 뒤집을 수 없습니다");
+      setDisabled("front", !state.hasKit || !state.canFront, state.hasKit ? "위에 겹친 기물이 없습니다" : "원본 기물 정의가 없습니다");
+      setDisabled("back", !state.hasKit || !state.canBack, state.hasKit ? "아래에 겹친 기물이 없습니다" : "원본 기물 정의가 없습니다");
+    }
+    const width = root.offsetWidth || 420;
+    const height = root.offsetHeight || 38;
+    const gap = 10;
+    const minLeft = canvas.left + 6;
+    const maxLeft = canvas.left + canvas.width - width - 6;
+    const centered = anchor.left + anchor.width / 2 - width / 2;
+    const left = Math.round(Math.max(minLeft, Math.min(maxLeft, centered)));
+    let top = anchor.top - gap - height;
+    if (top < canvas.top + 6) top = anchor.top + anchor.height + gap;
+    top = Math.round(Math.min(top, canvas.top + canvas.height - height - 6));
+    const nextLeft = `${left}px`;
+    const nextTop = `${top}px`;
+    if (root.style.left !== nextLeft) root.style.left = nextLeft;
+    if (root.style.top !== nextTop) root.style.top = nextTop;
+  }
+
+  clear(): void {
+    this.root?.remove();
+    this.root = null;
+    this.title = null;
+    this.buttons.clear();
+    this.key = "";
+  }
+}

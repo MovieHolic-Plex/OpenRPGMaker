@@ -19,6 +19,9 @@ import { store } from "@/project/store";
 import type { GameEvent, MapId } from "@/project/types";
 import { toast } from "@/util/toast";
 import type { TileLayer } from "./TilePaintEngine";
+import { objectModePointerIntent } from "@/editor/objectEditMode";
+import { moveStructureObject } from "@/editor/structureObjectActions";
+import { structurePlacementAt } from "@/project/structurePlacements";
 
 type DragOperation =
   | {
@@ -35,6 +38,13 @@ type DragOperation =
     readonly tile: number;
     readonly autoConnect: boolean;
     readonly worldmapAutoBackground: boolean;
+  }
+  | {
+    /** 기물 단위 편집: 찍힌 기물 하나를 잡아 끈다. 놓을 때 한 번에 옮긴다(되돌리기 한 번). */
+    readonly kind: "structureMove";
+    readonly mapId: MapId;
+    readonly placementId: string;
+    readonly origin: TilePoint;
   }
   | {
     readonly kind: "eventMove";
@@ -63,6 +73,8 @@ export type DragOperationHandlerDeps = {
   readonly showEventLayerClickFeedback: (mapId: MapId, x: number, y: number) => void;
   readonly setLastPointerTile: (point: TilePoint) => void;
   readonly setPaintState: (state: { readonly isPainting?: boolean; readonly lastPaintKey?: string }) => void;
+  /** 기물 끌기 미리보기 자리(칸). null 이면 미리보기를 거둔다. */
+  readonly previewStructureMove?: (offset: { readonly dx: number; readonly dy: number } | null) => void;
 };
 
 export class DragOperationHandler {
@@ -106,6 +118,15 @@ export class DragOperationHandler {
     const point = this.deps.pointerToTile(ptr);
     if (!isInsideMapPoint(point, map)) return false;
     const state = editorState.get();
+    // 기물 모드에서 놓을 것을 고르지 않았으면 왼쪽 클릭은 「기물 고르기」다. 빈 칸이면 고르기를 푼다.
+    // 칠하기로 흘려보내지 않는다 — 기물 칸에서 칸 단위 칠하기는 「타일 · 고급」에서만 한다.
+    if (objectModePointerIntent(state) === "select") {
+      const placement = structurePlacementAt(map, point.x, point.y);
+      editorState.set({ selectedStructureId: placement?.id ?? null, ...(state.selection ? { selection: null } : {}) });
+      if (placement) this.dragOperation = { kind: "structureMove", mapId, placementId: placement.id, origin: point };
+      this.deps.setPaintState({ isPainting: false, lastPaintKey: "" });
+      return true;
+    }
     if (state.tool === "select") {
       this.dragOperation = { kind: "select", mapId, start: point };
       selectTileRegion(mapId, { mapId, x: point.x, y: point.y, width: 1, height: 1 });
@@ -183,6 +204,10 @@ export class DragOperationHandler {
       this.renderEventMoveDragPreview(operation, point);
       return;
     }
+    if (operation.kind === "structureMove") {
+      this.deps.previewStructureMove?.({ dx: point.x - operation.origin.x, dy: point.y - operation.origin.y });
+      return;
+    }
     this.renderShapeDragPreview(operation, point);
   }
 
@@ -195,6 +220,15 @@ export class DragOperationHandler {
       requestAiSelectionContext(editorState.get().selection);
     } else if (operation.kind === "eventMove") {
       this.commitEventMoveDrag(operation, point);
+    } else if (operation.kind === "structureMove") {
+      this.deps.previewStructureMove?.(null);
+      const dx = point.x - operation.origin.x;
+      const dy = point.y - operation.origin.y;
+      if (dx !== 0 || dy !== 0) {
+        const result = moveStructureObject(operation.mapId, operation.placementId, dx, dy);
+        if (!result.ok && result.message) toast(result.message, "error");
+        else if (result.ok) editorState.set({ selectedStructureId: result.placementId });
+      }
     } else {
       this.commitShapeDrag(operation, point);
     }

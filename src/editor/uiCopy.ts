@@ -42,7 +42,7 @@ const UI_COPY: Record<UiCopyKey, Record<UiCopyStyle, string>> = {
   // 레이어가 아니라 지형 편집 도구지만 레이어 전환 줄 맨 왼쪽에 함께 선다.
   layerRelief: { plain: "지형", technical: "지형" },
   layerLower: { plain: "바닥", technical: "바닥" },
-  layerUpper: { plain: "상위", technical: "상위" },
+  layerUpper: { plain: "기물", technical: "기물" },
   layerEvent: { plain: "이벤트", technical: "이벤트" },
   onlineSave: { plain: "온라인 저장", technical: "온라인 저장" },
   // `resources.plain` 은 2026-08-26 까지 `"자료"` 였다 — `databaseShort.plain` 과 글자까지 같아서

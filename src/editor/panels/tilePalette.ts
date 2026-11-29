@@ -1,4 +1,7 @@
 import { el } from "@/util/dom";
+import { isObjectEditMode } from "@/editor/objectEditMode";
+import { createLeftPropsPane } from "@/editor/panels/leftPropsPane";
+import { makeUpperEditUnitToggle } from "@/editor/panels/upperEditUnitToggle";
 import { editorState } from "@/editor/editorState";
 import type { Layer } from "@/editor/editorState";
 import { recentTilesView, recordRecentTile } from "@/editor/panels/tileBrushTools";
@@ -211,7 +214,10 @@ function paletteRenderInputs(): readonly unknown[] | null {
   const map = project.maps[state.currentMapId ?? project.startMapId];
   const tileset = map ? project.tilesets[map.tilesetId] : undefined;
   if (!map || !tileset) return null;
+  // 기물 패널은 고른 기물·맵 내용을 스스로 따라간다 — 칸이 바뀔 이유는 맵·칩셋·모드뿐이다.
+  if (isObjectEditMode(state)) return ["objects", map.id, tileset];
   return [
+    state.upperEditUnit,
     // 맵 헤더는 맵 도크가 있는지에 따라 모양이 다르다(sidebarMapHeader.ts).
     document.querySelector('[data-testid="left-map-root"], [data-testid="map-sidebar-section"]') !== null,
     map.id,
@@ -331,6 +337,11 @@ export function renderTilePalette(container: HTMLElement): void {
     return;
   }
 
+  if (isObjectEditMode(state)) {
+    renderObjectPalette(container, focusSnapshot);
+    return;
+  }
+
   const previousPaletteScroll = inPlace ? null : readPaletteScroll(container);
   // event 분기 이후 타일 레이어로 좁힌다 (시트/클러스터 API가 lower|upper만 받음).
   const tileLayer: Exclude<Layer, "event"> = state.layer;
@@ -382,6 +393,10 @@ export function renderTilePalette(container: HTMLElement): void {
   }
 
   const body = makePaletteSurface({ map, state, tileLayer, tileset, retainedSheet: inPlace ? inPlace.sheet : null });
+  if (tileLayer === "upper") {
+    // 기물 칸을 칸 단위로 칠하는 중 — 같은 자리의 토글로 기물 단위로 돌아간다.
+    body.root.querySelector('[data-testid="tile-section-header"]')?.append(makeUpperEditUnitToggle());
+  }
   let liveShell: Element = shell;
   if (inPlace && body.sheetSlot) {
     swapPaneAroundSheet(inPlace.pane, inPlace.sheet, body.root, body.sheetSlot);
@@ -404,6 +419,33 @@ export function renderTilePalette(container: HTMLElement): void {
     const tile = state.selectedTile;
     window.requestAnimationFrame(() => revealChipsetTileInPalette(tile));
   }
+}
+
+/** 기물 칸 팔레트 — 기물 패널 하나. 사람이 고른 기물을 맵에 놓고, 놓인 기물은 캔버스에서 통째로 고친다. */
+let objectPalettePane: ReturnType<typeof createLeftPropsPane> | null = null;
+
+function renderObjectPalette(container: HTMLElement, focusSnapshot: ReturnType<typeof captureFocus>): void {
+  const project = store.getCurrent();
+  const state = editorState.get();
+  const map = project.maps[state.currentMapId ?? project.startMapId];
+  const shell = el("div", {
+    class: "panel-section palette-work-shell is-single-surface",
+    dataset: { testid: "palette-work-shell" },
+  });
+  const pane = el("div", {
+    class: "palette-work-pane is-objects",
+    dataset: { testid: "palette-work-pane-objects" },
+  });
+  if (map) appendStandaloneMapHeader(pane, map);
+  objectPalettePane ??= createLeftPropsPane({ headAccessory: makeUpperEditUnitToggle });
+  pane.append(objectPalettePane.root);
+  shell.append(pane);
+  mountPaletteShell(container, shell);
+  objectPalettePane.show();
+  const inputs = paletteRenderInputs();
+  if (inputs) renderedPaletteInputs.set(container, { shell, inputs });
+  applyRovingTabindex(container);
+  restoreFocus(container, focusSnapshot);
 }
 
 /** 띠에는 타일 이름만 앞세운다 — 내부 번호(「360 …」)는 사람에게 뜻이 없고 좁은 폭에서 이름을 밀어낸다. */
@@ -1349,12 +1391,14 @@ export function selectPaletteTile(index: number): void {
     editorState.set({
       activePaletteStamp: null,
       layer: nextLayer,
+      // 칩셋 타일 하나를 고른 것은 칸 단위로 칠하겠다는 뜻이다 — 기물 칸으로 넘어가도 「타일 · 고급」으로 연다.
+      ...(nextLayer === "upper" ? { upperEditUnit: "tile" as const } : {}),
       selectedTile: index,
       ...(switchToPaint ? { tool: "paint" as const } : {}),
     });
     if (nextLayer !== state.layer && !tileset?.autotileGroups?.some(g=>g.id==='worldmap-brush-grass-sea')) {
       toast(
-        nextLayer === "upper" ? "상위 레이어 타일 — 상위 레이어 편집으로 전환" : "하위 레이어 타일 — 하위 레이어 편집으로 전환",
+        nextLayer === "upper" ? "기물 칸 타일 — 「타일 · 고급」으로 칸마다 칠합니다" : "바닥 타일 — 바닥 레이어 편집으로 전환",
         "ok"
       );
     }

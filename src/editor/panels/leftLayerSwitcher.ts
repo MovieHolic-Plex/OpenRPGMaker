@@ -22,7 +22,7 @@ type LayerRow = {
 
 const LAYER_ROWS: readonly LayerRow[] = [
   { id: "lower", copyKey: "layerLower", testId: "layer-lower", hint: "잔디·길 등 지면", hotkey: "Shift+1", keys: "Shift+1" },
-  { id: "upper", copyKey: "layerUpper", testId: "layer-upper", hint: "나무·가구 등 바닥 위에 얹는 것", hotkey: "Shift+2", keys: "Shift+2" },
+  { id: "upper", copyKey: "layerUpper", testId: "layer-upper", hint: "나무·가구 등 바닥 위에 놓은 것을 통째로 고르고 옮기기", hotkey: "Shift+2", keys: "Shift+2" },
   { id: "event", copyKey: "layerEvent", testId: "layer-event", hint: "NPC·문·보물상자 등 상호작용", hotkey: "Shift+3 · F7", keys: "Shift+3 F7" },
 ] as const;
 

@@ -1,0 +1,65 @@
+/* 기물 칸 팔레트 머리의 「타일 · 고급」 — 머리 글자보다 한 단계 낮은 보조 단추. 켜짐은 옅은 강조 바탕. */
+.upper-edit-unit-toggle {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  margin-left: auto;
+  padding: 0 7px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  background: var(--bg-raised);
+  color: var(--text-3);
+  font: 500 11.5px/1 var(--font-ui);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.upper-edit-unit-toggle svg {
+  width: 13px;
+  height: 13px;
+}
+
+.upper-edit-unit-toggle:hover {
+  border-color: var(--border-default);
+  color: var(--text-1);
+}
+
+.upper-edit-unit-toggle[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  background: var(--accent-muted);
+  color: var(--accent);
+}
+
+.upper-edit-unit-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.left-props-head.has-accessory {
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.left-props-head.has-accessory > .left-props-map {
+  text-align: left;
+}
+
+.tile-section-head > .upper-edit-unit-toggle {
+  margin-left: 6px;
+}
+
+/* 기물 칸 팔레트: 기물 패널이 팔레트 칸을 채우고 그 안에서만 세로로 넘긴다. */
+.palette-work-pane.is-objects {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.palette-work-pane.is-objects > .left-props-pane {
+  flex: 1 1 auto;
+  padding: 2px 2px 12px;
+}

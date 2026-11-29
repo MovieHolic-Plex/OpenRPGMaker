@@ -784,6 +784,8 @@ export class TilePaintEngine {
       activePaletteStamp: null,
       selectedTile: pick.tile,
       layer: pick.layer,
+      // 칸 하나를 집은 것은 칸 단위로 칠하겠다는 뜻 — 기물 칸이면 「타일 · 고급」으로 연다.
+      ...(pick.layer === "upper" ? { upperEditUnit: "tile" as const } : {}),
       tool: "paint",
       paintShape: "pen",
     });

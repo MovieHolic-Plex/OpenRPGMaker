@@ -14,6 +14,13 @@ export type TerrainDesignTool = "contour" | "road" | "house" | "ridge" | "valley
 export type Tool = "paint" | "fill" | "collision" | "event" | "erase" | "select" | "eyedropper" | "pan" | "relief";
 export type PaintShape = "pen" | "rect" | "round";
 export type Layer = "lower" | "upper" | "event";
+/**
+ * 기물 레이어(내부 이름 upper)에서 무엇을 단위로 고치는가.
+ * - "object": 찍힌 기물(map.structurePlacements) 하나를 통째로 고르고 옮기고 지운다. 팔레트는 기물 패널.
+ * - "tile": 예전 상위 레이어처럼 칸마다 칠한다(「타일 · 고급」). 팔레트는 칩셋 타일.
+ * 바닥·이벤트 레이어는 이 값을 읽지 않는다.
+ */
+export type UpperEditUnit = "object" | "tile";
 export type AutoConnectMode = boolean;
 /**
  * 구조 보조(hard 클러스터 동반 배치)를 켜는가. **이웃 연결과 별개다** (OPRN-OUT-017).
@@ -164,6 +171,9 @@ export interface EditorState {
   terrainReachability: boolean;
   selectedEventPageId: string | null;
   selection: TileSelection | null;
+  /** 기물 단위 편집에서 고른 배치(map.structurePlacements[].id). 다른 맵의 id 는 무시된다. */
+  selectedStructureId: string | null;
+  upperEditUnit: UpperEditUnit;
   pendingEventCoordinate: PendingEventCoordinate | null;
   clipboard: TileClipboard | null;
   // 붙여넣기 미리보기 모드 — 클립보드 고스트가 커서를 추종하고 클릭으로 확정.
@@ -249,6 +259,8 @@ class EditorStateStore {
     selectedEventId: null,
     selectedEventPageId: null,
     selection: null,
+    selectedStructureId: null,
+    upperEditUnit: "object",
     pendingEventCoordinate: null,
     clipboard: null,
     pastePreview: null,
@@ -305,6 +317,7 @@ const CANVAS_OVERLAY_EDITOR_KEYS = new Set<keyof EditorState>([
   "terrainHouseDrag", "terrainLandRect",
   "terrainPoints", "terrainRoute", "terrainVisionPreview", "terrainVisionOrigin", "terrainRouteDoorId", "terrainRouteBody", "terrainRouteEvents", "terrainRouteDoors", "terrainRouteSwitches",
   "selection",
+  "selectedStructureId",
   "pastePreview",
   "clipboard",
 ]);
@@ -335,6 +348,7 @@ const PALETTE_REFRESH_KEYS = [
   "currentMapId",
   "tool",
   "layer",
+  "upperEditUnit",
   "paintShape",
   "selectedTile",
   "autoConnectMode",

@@ -4,6 +4,7 @@
 // (오토타일은 기존 엔진이 이웃을 맞춘다) structureKit 스탬프를 켠다.
 // 낱장 탭은 메타데이터 이름으로 용도별 묶음을 보여주고, 칸 격자 자체는 tilePalette 가 유지한다.
 
+import { objectModePointerIntent } from "@/editor/objectEditMode";
 import { requestAiRegionHandoff } from "@/editor/aiRegionHandoff";
 import { editorState } from "@/editor/editorState";
 import { dismissLocationDrawModeForTool } from "@/editor/locationDrawMode";
@@ -1268,7 +1269,8 @@ export function ensurePaletteHoverCaption(): void {
     const target = event.target;
     if (!(target instanceof Element)) return;
     const canvas = target.closest("[data-testid='edit-canvas']");
-    if (!canvas || editorState.get().tool !== "paint") {
+    // 기물 모드에서 놓을 것을 고르지 않았으면 클릭은 고르기다 — 칠할 타일 이름을 붙이지 않는다.
+    if (!canvas || editorState.get().tool !== "paint" || objectModePointerIntent(editorState.get()) === "select") {
       if (hoverTipEl) hoverTipEl.hidden = true;
       return;
     }
@@ -1298,6 +1300,8 @@ export function ensurePaletteHoverCaption(): void {
 function currentHoverCaption(): string {
   if (hoverLabel) return hoverLabel;
   const state = editorState.get();
+  // 기물을 골라 둔 동안 클릭은 그 기물을 놓는다 — 뒤에 남은 칩셋 타일 이름을 붙이면 엉뚱한 것을 말한다.
+  if (state.activePaletteStamp) return state.activePaletteStamp.label ?? "";
   if (state.selectedTile < 0) return "";
   const project = store.getCurrent();
   const mapId = state.currentMapId ?? project.startMapId;

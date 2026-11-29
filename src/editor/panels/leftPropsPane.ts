@@ -56,8 +56,21 @@ function commonWordPrefix(names: readonly string[]): string {
 }
 
 /** The activity bar's quick picker shares the existing object catalogs and stamp painter. */
-export function createLeftPropsPane(): { root: HTMLElement; show(): void; dispose(): void } {
+export interface LeftPropsPaneOptions {
+  /** 머리 줄 끝에 붙일 조절(팔레트 칸에 들어갈 때의 「타일 · 고급」). 그릴 때마다 새로 만든다. */
+  readonly headAccessory?: () => HTMLElement;
+}
+
+export function createLeftPropsPane(options: LeftPropsPaneOptions = {}): { root: HTMLElement; show(): void; dispose(): void } {
   const root = el("section", { class: "left-props-pane", attrs: { "aria-label": "기물" }, dataset: { testid: "left-props-pane" } });
+  const makeHead = (mapName: string): HTMLElement => {
+    const head = el("header", { class: "left-props-head", children: [el("h2", { text: "기물" }), el("span", { class: "left-props-map", children: [el("span", { class: "left-props-map-label", text: "맵:" }), " ", el("span", { attrs: { translate: "no" }, text: mapName })] })] });
+    if (options.headAccessory) {
+      head.classList.add("has-accessory");
+      head.append(options.headAccessory());
+    }
+    return head;
+  };
   let tileset: TilesetDef | undefined;
   let contextKey = "";
   let choices: readonly PropRecommendation[] = [];
@@ -355,7 +368,7 @@ export function createLeftPropsPane(): { root: HTMLElement; show(): void; dispos
       }
 
       root.replaceChildren(
-        el("header", { class: "left-props-head", children: [el("h2", { text: "기물" }), el("span", { class: "left-props-map", children: [el("span", { class: "left-props-map-label", text: "맵:" }), " ", el("span", { attrs: { translate: "no" }, text: next.map.name })] })] }),
+        makeHead(next.map.name),
         tabBar,
         el("div", { class: "left-props-browser", children: [
           el("label", { children: [el("span", { text: "오브젝트 검색" }), iSearch] }),
@@ -406,7 +419,7 @@ export function createLeftPropsPane(): { root: HTMLElement; show(): void; dispos
     results = el("div", { class: "left-props-results" });
     status = el("div", { class: "left-props-selection", attrs: { "aria-live": "polite" }, dataset: { testid: "left-props-selection" } });
     root.replaceChildren(
-      el("header", { class: "left-props-head", children: [el("h2", { text: "기물" }), el("span", { class: "left-props-map", children: [el("span", { class: "left-props-map-label", text: "맵:" }), " ", el("span", { attrs: { translate: "no" }, text: next.map.name })] })] }),
+      makeHead(next.map.name),
       tabBar,
       el("div", { class: "left-props-context", children: [el("span", { text: "현재 맵의 칩셋" }), el("strong", { attrs: { translate: "no" }, text: tileset.name })] }),
       ...(choices.length ? [

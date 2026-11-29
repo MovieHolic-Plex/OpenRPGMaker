@@ -80,6 +80,9 @@ import { EMOTE_ASSET_PATH, EMOTE_FRAME_SIZE, EMOTE_KINDS, EMOTE_TEXTURE_KEY } fr
 import { PLACEABLE_OVERLAY_IMAGE_ASSETS, PLACEABLE_OVERLAY_TEXTURE_KEYS, PLACEABLE_TREE_FRAME, PLACEABLE_TREE_TEXTURE_KEY } from "@/player/placeableOverlayGraphics";
 import type { GameMap, Project, TilesetDef } from "@/project/types";
 import { bundledChipsetTileSize, bundledChipsetTilesPerRow } from "./bundledChipsetGeometry";
+/** 이식·룩 베이크 텍스처를 지웠다는 씬 이벤트. 그 텍스처를 쓰던 타일 객체를 가진 씬은 곧바로 다시 지어야 한다. */
+export const BAKED_TILE_TEXTURES_REMOVED_EVENT = "oprn:baked-tile-textures-removed";
+
 export { bundledChipsetTileSize, bundledChipsetTilesPerRow } from "./bundledChipsetGeometry";
 export { isColorKeyedChipsetTextureKey } from "@/assets/chipsetTransparency";
 
@@ -797,9 +800,16 @@ export function ensureBundledProjectTextures(
       bundledTextureKeyCache.delete(project);
       registerUploadedTilesets(scene, project);   // 늦게 실린 번들 시트의 저작 스트립
       // 새 이식 소스가 뒤늦게 실렸으면 기존 부분 베이크 텍스처를 지워 다음 프레임에 다시 굽게 한다.
+      let removedBakedTexture = false;
       for (const key of scene.textures.getTextureKeys()) {
-        if (key.includes("__grafts_") || key.includes("__look_")) scene.textures.remove(key);
+        if (key.includes("__grafts_") || key.includes("__look_")) {
+          scene.textures.remove(key);
+          removedBakedTexture = true;
+        }
       }
+      // 지운 텍스처를 가리키던 타일 그림은 이번 프레임 그리기에서 원본(source) 없는 프레임을 만나 렌더 루프를
+      // 통째로 멈춘다(이후 맵이 다시 그려지지 않는다). 다음 프레임 예약으로는 늦다 — 같은 틱 안에서 씬이 다시 짓게 알린다.
+      if (removedBakedTexture) scene.events.emit(BAKED_TILE_TEXTURES_REMOVED_EVENT);
     }
     for (const key of charsetKeys) inFlight.delete(rawCharsetTextureKey(key));
     for (const id of cropIds) inFlight.delete(id);
