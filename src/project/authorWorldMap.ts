@@ -372,7 +372,7 @@ export function authorWorldMap(project: Project, options: { readonly name?: stri
         const next = ny * width + nx;
         if (!mask[next]) { if (ocean[next]) mouth = true; continue; }
         if (seen.has(next) || occupied[next]) continue;
-        if (path.some((point) => Math.abs(point.x - nx) + Math.abs(point.y - ny) === 1 && (point.x !== x || point.y !== y))) continue;
+        if (path.some((point, index) => path.length - index > 3 && Math.abs(point.x - nx) + Math.abs(point.y - ny) === 1)) continue;
         const fall = here - dist[next]!;
         open.push({ x: nx, y: ny, dx, dy, fall, score: fall });
       }
@@ -382,7 +382,7 @@ export function authorWorldMap(project: Project, options: { readonly name?: stri
         .sort((a, b) => cellHash(a.x, a.y, seed + 77) - cellHash(b.x, b.y, seed + 77));
       const sideStep = sides[0];
       let stepTo = ahead ?? open.sort((a, b) => b.fall - a.fall)[0];
-      if (ahead && sideStep && sinceDrop <= 8 && sideRun < 2 && (straightRun >= 2 || cellHash(x, y, seed + step) < 0.6)) stepTo = sideStep;
+      if (ahead && sideStep && sinceDrop <= 10 && sideRun < 2 && straightRun >= 2) stepTo = sideStep;
       if (stepTo && ahead && stepTo.dx === ahead.dx && stepTo.dy === ahead.dy) { straightRun++; sideRun = 0; }
       else { sideRun++; straightRun = 0; }
       path.push({ x, y, px: stepTo?.dx ?? pdx, py: stepTo?.dy ?? (pdy || 1) });
@@ -536,7 +536,7 @@ export function authorWorldMap(project: Project, options: { readonly name?: stri
     const inland = footprintInland(x, y, caveSize.width, caveSize.height);
     let nearestCrest = 99;
     for (const crest of crests) nearestCrest = Math.min(nearestCrest, Math.hypot(crest.x - ax, crest.y - ay));
-    if (!reachable[ay * width + ax] || inland < 8 || nearestCrest > 6 || far < 12) return -100;
+    if (!reachable[ay * width + ax] || inland < 10 || nearestCrest > 8 || far < 12) return -100;
     return mountNear(x, y, caveSize.width, caveSize.height) * 20 + (6 - nearestCrest) * 4 + inland;
   }));
   if (!townAt || !caveAt) throw new Error("마을·던전을 놓을 열린 땅이 없다.");
@@ -581,11 +581,35 @@ export function authorWorldMap(project: Project, options: { readonly name?: stri
       const gap = Math.hypot(crest.x - x, crest.y - y);
       if (gap < nearest) nearest = gap;
     }
-    const band = fbm(x / 5, y / 5, seed + 240) > 0.62 ? 1.7 : 1.2;
+    const band = fbm(x / 5, y / 5, seed + 240) > 0.55 ? 1.9 : 1.45;
     if (nearest > band) continue;
-    if (nearest > 0.4 && fbm(x / 2.3, y / 2.3, seed + 260) < 0.36) continue;
     const tile = cover(land[i] === "snow" ? "snowmountain" : "mountain");
     if (tile !== undefined) map.upperTiles[i] = tile;
+  }
+  for (let pass = 0; pass < 2; pass++) {
+    const grow: { i: number; tile: number }[] = [];
+    for (let y = 2; y < height - 2; y++) for (let x = 2; x < width - 2; x++) {
+      const i = y * width + x;
+      const tile = map.upperTiles[i] ?? -1;
+      const kind = tileset.tileMeta?.[tile]?.tags?.[1];
+      if (kind !== "mountain" && kind !== "snowmountain") continue;
+      const friends = [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([dx, dy]) => {
+        const next = tileset.tileMeta?.[map.upperTiles[(y + dy!) * width + (x + dx!)] ?? -1]?.tags?.[1];
+        return next === "mountain" || next === "snowmountain";
+      });
+      if (friends.length !== 1) continue;
+      const [dx, dy] = friends[0]!;
+      const px = -dy, py = dx;
+      for (const sign of [1, -1]) {
+        const nx = x + px * sign, ny = y + py * sign;
+        const cell = ny * width + nx;
+        if (nx < 2 || ny < 2 || nx >= width - 2 || ny >= height - 2) continue;
+        if (land[cell] === "sea" || river[cell] || reserved.has(cell) || (map.upperTiles[cell] ?? -1) >= 0) continue;
+        grow.push({ i: cell, tile });
+        break;
+      }
+    }
+    for (const cell of grow) if ((map.upperTiles[cell.i] ?? -1) < 0) map.upperTiles[cell.i] = cell.tile;
   }
   const forestTile = cover("forest");
   const snowForestTile = cover("snowforest");
