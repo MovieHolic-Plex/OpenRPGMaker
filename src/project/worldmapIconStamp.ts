@@ -1,6 +1,7 @@
 // 사람 선택 월드맵 아이콘을 맵에 찍는다. 에디터 도구와 월드맵 생성기가 같은 함수를 쓴다.
 import { tilePassability } from "@/project/collision";
 import { topTileInStack } from "@/project/mapOverlayTiles";
+import { cloneTilesetSharingReferenceDocuments } from "@/project/projectClone";
 import { WORLDMAP_SELECTED_ICONS, WORLDMAP_SELECTED_ID, WORLDMAP_SELECTED_TEXTURE } from "@/project/defaults/worldmapSelected";
 import type { Project } from "@/project/types";
 
@@ -57,24 +58,26 @@ export function stampSelectedWorldmapIcon(project: Project, mapId: string, iconI
     const pass = tilePassability(target, ground(index), upper);
     if (!pass.up || !pass.down || !pass.left || !pass.right) throw new WorldmapIconStampError("입구 바로 아래 접근 칸이 막혔습니다.", "blocked-approach", approach.x, approach.y);
   }
-  const grafts = [...(target.tileGrafts ?? [])];
+  const owned = cloneTilesetSharingReferenceDocuments(target);
+  project.tilesets[map.tilesetId] = owned;
+  const grafts = [...(owned.tileGrafts ?? [])];
   const mapping = new Map<number, number>();
   for (const tile of icon.rows.flat()) {
     if (target.image.type === "bundled" && target.image.id === WORLDMAP_SELECTED_TEXTURE) { mapping.set(tile, tile); continue; }
     const existing = grafts.find((graft) => graft.sourceChipset === WORLDMAP_SELECTED_TEXTURE && graft.sourceTile === tile);
-    const id = existing?.targetTile ?? target.count++;
+    const id = existing?.targetTile ?? owned.count++;
     if (!existing) grafts.push({ targetTile: id, sourceChipset: WORLDMAP_SELECTED_TEXTURE, sourceTile: tile });
-    target.passability[id] = { ...source.passability[tile]! };
-    target.priority[id] = "upper";
-    target.terrain[id] = 0;
-    target.tileMeta ??= [];
-    target.tileMeta[id] = { ...source.tileMeta![tile]! };
+    owned.passability[id] = { ...source.passability[tile]! };
+    owned.priority[id] = "upper";
+    owned.terrain[id] = 0;
+    owned.tileMeta ??= [];
+    owned.tileMeta[id] = { ...source.tileMeta![tile]! };
     mapping.set(tile, id);
   }
-  if (grafts.length) target.tileGrafts = grafts;
+  if (grafts.length) owned.tileGrafts = grafts;
   const entranceSource = icon.rows[icon.height - 1]![Math.floor(icon.width / 2)]!;
   const entranceTile = mapping.get(entranceSource);
-  const entranceMeta = entranceTile === undefined ? undefined : target.tileMeta?.[entranceTile];
+  const entranceMeta = entranceTile === undefined ? undefined : owned.tileMeta?.[entranceTile];
   if (entranceMeta && !`${entranceMeta.label ?? ""} ${(entranceMeta.tags ?? []).join(" ")}`.includes("입구")) {
     entranceMeta.label = `${entranceMeta.label ?? icon.name} 입구`;
     entranceMeta.tags = [...(entranceMeta.tags ?? []), "입구"];
