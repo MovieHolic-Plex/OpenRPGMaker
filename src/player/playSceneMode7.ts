@@ -706,10 +706,10 @@ function attachAltitudeControls(scene: PlaySceneContext, state: Mode7State): voi
   const interceptedCodes = new Set<string>();
   const onKeyDown = (event: KeyboardEvent): void => {
     if (!shouldIntercept(event)) return;
-    interceptedCodes.add(event.code);
     event.preventDefault();
     event.stopImmediatePropagation();
     if (event.repeat) return;
+    interceptedCodes.add(event.code);
     if (event.code === "KeyE" || event.code === "PageUp") state.targetAltitude = 2;
     else if (event.code === "KeyQ" || event.code === "PageDown") state.targetAltitude = 1;
   };
