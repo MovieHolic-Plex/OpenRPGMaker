@@ -1,112 +1,143 @@
-// 지형 · 프리팹 · 최근 · 개별 타일.
+// 브러시 · 낱장 타일(고급).
 //
-// 격자를 대체하지 않는다. 메타데이터가 있는 타일셋에서 그 위에 카드를 올리고,
-// 개별 타일 탭은 기존 검색·분류·격자를 그대로 둔다. 카드 클릭은 대표 칸을
-// 고르거나(오토타일은 기존 엔진이 이웃을 맞춘다) structureKit 스탬프를 켠다.
+// 칠하기는 여기서 다시 만들지 않는다. 브러시 카드는 대표 칸을 고르거나
+// (오토타일은 기존 엔진이 이웃을 맞춘다) structureKit 스탬프를 켠다.
+// 낱장 탭은 메타데이터 이름으로 용도별 묶음을 보여주고, 칸 격자 자체는 tilePalette 가 유지한다.
 
+import { requestAiRegionHandoff } from "@/editor/aiRegionHandoff";
 import { editorState } from "@/editor/editorState";
 import { dismissLocationDrawModeForTool } from "@/editor/locationDrawMode";
 import {
-  defaultPaletteView,
-  paletteCatalogFor,
-  paletteHasSmartCatalog,
-  prefabChips,
-  prefabMatchesChip,
-  prefabThumbTiles,
+  brushMatchesUse,
+  paletteBrushCards,
+  paletteTilesByUse,
+  PALETTE_USE_CHIPS,
   searchPaletteCatalog,
-  terrainChipCounts,
-  TERRAIN_CHIPS,
+  shortPaletteName,
+  tileShortLabel,
+  type BrushCard,
   type CatalogSearchResult,
-  type PaletteCatalog,
-  type PrefabCard,
-  type TerrainCard,
-  type TerrainChipId,
+  type PaletteUseGroupId,
+  type PaletteUseId,
 } from "@/editor/panels/tilePaletteCatalog";
-import { recordRecentTile, recentTilesView } from "@/editor/panels/tileBrushTools";
+import {
+  favoriteTilesSnapshot,
+  isFavoriteTile,
+  recordRecentTile,
+  recentTilesView,
+  toggleFavoriteTile,
+} from "@/editor/panels/tileBrushTools";
 import { tilesetTileBackgroundStyle } from "@/editor/tilesetImage";
 import { paletteStampFromKit } from "@/editor/harnessSuggestion/structureKitModel";
+import { store } from "@/project/store";
 import type { TilesetDef } from "@/project/types";
 import { el } from "@/util/dom";
 import { toast } from "@/util/toast";
 
-export type PaletteViewId = "terrain" | "prefab" | "recent" | "tiles";
+export type PaletteViewId = "brush" | "tiles";
 
 /** 한 화면에 만드는 카드 수. 나머지는 스크롤할 때 채운다. */
 export const PALETTE_CARD_WINDOW = 24;
 /** 높이를 재기 전에 쓰는 줄 간격(카드 + 간격). 붙은 뒤에는 실제 카드 높이로 바꾼다. */
 export const PALETTE_CARD_ROW_PX = 80;
 const CARD_GAP_PX = 4;
-/** 목업(2026-11-03)의 4열 타일 격자. CSS(map/left-column.css)의 grid-template-columns 와 같아야 한다. */
+/** 낱장 타일 격자의 열. 브러시 카드는 BRUSH_COLUMNS. */
 export const CARD_COLUMNS = 4;
-/** 시트에서 잘라 내는 칸. 이보다 크면 조선·버들항 시트의 background-size 가 텍스처 한도를 넘긴다. */
+export const BRUSH_COLUMNS = 1;
+export const BRUSH_CARD_ROW_PX = 112;
+/** 시트에서 잘라 내는 칸. 이보다 크면 큰 시트의 background-size 가 텍스처 한도를 넘긴다. */
 export const PALETTE_THUMB_PX = 32;
 const SEARCH_DELAY_MS = 120;
-/** 네 탭이 aria-controls 로 가리키는 본문. 카드 본문이거나(지형·프리팹·최근) 개별 타일 시트다. */
+const ADVANCED_PAGE = 8;
+const RECENT_ROW = 8;
+/** 탭이 aria-controls 로 가리키는 본문. */
 export const PALETTE_SMART_PANEL_ID = "palette-smart-panel";
 
 const viewByTileset = new Map<string, PaletteViewId>();
-let terrainChip: TerrainChipId = "all";
-let prefabChip = "all";
+let useChip: PaletteUseId = "all";
 let catalogQuery = "";
 let activeTerrainId: string | null = null;
+let showFavorites = false;
+let rawSheetOpen = false;
+let hoverLabel: string | null = null;
 let searchTimer: ReturnType<typeof setTimeout> | null = null;
-/** 키보드로 고른 카드. 고르면 팔레트를 다시 그리므로 새 카드에 초점을 돌려준다(초점이 문서 맨 앞으로 튀지 않게). */
 let restoreCardFocus: string | null = null;
-/** 지금 그리는 카드 목록 모두가 같은 앞 낱말(「버들항」)로 시작하면, 카드에서는 빼고 목록 위에 한 번만 적는다. */
-let cardNamePrefix = "";
-
-function commonNamePrefix(names: readonly string[]): string {
-  if (names.length < 2) return "";
-  const first = names[0]!.split(/\s+/u)[0] ?? "";
-  if (!first || first.length < 2) return "";
-  return names.every((name) => name.startsWith(`${first} `) && name.length > first.length + 1) ? first : "";
-}
-
-function shownCardName(name: string): string {
-  return cardNamePrefix && name.startsWith(`${cardNamePrefix} `) ? name.slice(cardNamePrefix.length + 1) : name;
-}
+const expandedUses = new Set<PaletteUseGroupId>();
+const groupWindow = new Map<PaletteUseGroupId, number>();
+let menuEl: HTMLElement | null = null;
+let tipEl: HTMLElement | null = null;
+let hoverTipEl: HTMLElement | null = null;
+let hoverInstalled = false;
 
 export function resetSmartPaletteForTests(): void {
   viewByTileset.clear();
-  terrainChip = "all";
-  prefabChip = "all";
+  useChip = "all";
   catalogQuery = "";
   activeTerrainId = null;
+  showFavorites = false;
+  rawSheetOpen = false;
+  hoverLabel = null;
+  expandedUses.clear();
+  groupWindow.clear();
   if (searchTimer !== null) {
     clearTimeout(searchTimer);
     searchTimer = null;
   }
+  closePaletteTileMenu();
+  hidePaletteTileTip();
+  hoverTipEl?.remove();
+  hoverTipEl = null;
 }
 
 export function currentPaletteView(tileset: TilesetDef): PaletteViewId {
-  if (!paletteHasSmartCatalog(tileset)) return "tiles";
-  return viewByTileset.get(tileset.id) ?? defaultPaletteView(tileset);
+  if (paletteBrushCards(tileset).length === 0) return "tiles";
+  const stored = viewByTileset.get(tileset.id);
+  return stored === "tiles" ? "tiles" : "brush";
 }
 
 /** refreshTilePalette 가 같은 화면을 다시 그리지 않게 하는 토큰. */
 export function smartPaletteInputToken(tileset: TilesetDef): string {
-  if (!paletteHasSmartCatalog(tileset)) return "raw";
-  return [currentPaletteView(tileset), terrainChip, prefabChip, catalogQuery, activeTerrainId ?? ""].join("|");
+  if (paletteBrushCards(tileset).length === 0) return "raw";
+  const open = [...expandedUses].sort().join(",");
+  return [
+    currentPaletteView(tileset),
+    useChip,
+    catalogQuery,
+    showFavorites ? "fav" : "",
+    rawSheetOpen ? "raw" : "",
+    activeTerrainId ?? "",
+    hoverLabel ?? "",
+    open,
+  ].join("|");
 }
 
 export function clearSmartTerrainSelection(): void {
   activeTerrainId = null;
+  hoverLabel = null;
+}
+
+export function setPaletteHoverLabel(label: string | null): void {
+  hoverLabel = label;
+}
+
+export function isRawPaletteSheetOpen(): boolean {
+  return rawSheetOpen;
+}
+
+export function setRawPaletteSheetOpen(next: boolean): void {
+  rawSheetOpen = next;
 }
 
 export function makePaletteSmartTabs(tileset: TilesetDef, onRerender: () => void): HTMLElement {
   const view = currentPaletteView(tileset);
-  const catalog = paletteCatalogFor(tileset);
   const tabs = el("div", {
     class: "palette-smart-tabs",
     attrs: { role: "tablist", "aria-label": "타일 팔레트" },
     dataset: { testid: "palette-smart-tabs" },
   });
-  // 탭 글자는 짧게 둔다 — 좌패널 폭(258px)에 네 탭이 영어로도 다 읽혀야 한다. 긴 이름은 title 이 맡는다.
   const items: readonly { readonly id: PaletteViewId; readonly label: string; readonly title: string }[] = [
-    { id: "terrain", label: "지형", title: `지형 ${catalog.terrain.length}` },
-    { id: "prefab", label: "프리팹", title: `프리팹 ${catalog.prefabs.length}` },
-    { id: "recent", label: "최근", title: `최근 ${recentTilesView().length}` },
-    { id: "tiles", label: "타일", title: `개별 타일 ${tileset.count}` },
+    { id: "brush", label: "브러시", title: `브러시 ${paletteBrushCards(tileset).length}` },
+    { id: "tiles", label: "낱장 타일(고급)", title: `낱장 타일 ${tileset.count}` },
   ];
   for (const item of items) {
     const selected = view === item.id;
@@ -118,7 +149,6 @@ export function makePaletteSmartTabs(tileset: TilesetDef, onRerender: () => void
         role: "tab",
         "aria-selected": selected ? "true" : "false",
         "aria-controls": PALETTE_SMART_PANEL_ID,
-        // 탭 묶음 안에서는 고른 탭 하나만 Tab 키로 들어온다. 나머지는 화살표로 옮긴다.
         tabindex: selected ? "0" : "-1",
         title: item.title,
       },
@@ -136,7 +166,6 @@ export function makePaletteSmartTabs(tileset: TilesetDef, onRerender: () => void
           viewByTileset.set(tileset.id, item.id);
           const hadFocus = document.activeElement?.closest(".palette-smart-tabs") === tabs;
           onRerender();
-          // 다시 그린 탭 줄에 초점을 돌려준다 — 키보드로 탭을 바꾼 뒤 초점이 문서 맨 앞으로 튀지 않게.
           if (hadFocus) document.querySelector<HTMLElement>(`[data-testid="palette-tab-${item.id}"]`)?.focus();
         },
       },
@@ -145,7 +174,6 @@ export function makePaletteSmartTabs(tileset: TilesetDef, onRerender: () => void
   return tabs;
 }
 
-/** 탭 패턴의 화살표·Home·End 이동. 초점만 옮기고, 고르기는 Enter·Space(click)가 한다. */
 function movePaletteTabFocus(tabs: HTMLElement, event: Event): void {
   if (!(event instanceof KeyboardEvent)) return;
   const buttons = Array.from(tabs.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
@@ -164,55 +192,211 @@ function movePaletteTabFocus(tabs: HTMLElement, event: Event): void {
 }
 
 /**
- * 지형·프리팹·최근·검색 결과. 개별 타일 탭은 이 함수를 부르지 않는다.
- * 반환 노드가 세로로 늘어나며 카드만 스크롤한다.
+ * 브러시 탭. 검색·최근·즐겨찾기·용도 칩·카드.
+ * 낱장 탭은 makePaletteAdvancedBrowser.
  */
 export function makePaletteSmartBody(
   tileset: TilesetDef,
   onRerender: () => void,
   onSelectTile: (index: number) => void,
 ): HTMLElement {
-  const view = currentPaletteView(tileset);
-  const catalog = paletteCatalogFor(tileset);
   const shell = el("div", {
     class: "palette-smart",
-    dataset: { testid: "palette-smart", paletteView: view },
+    dataset: { testid: "palette-smart", paletteView: "brush" },
   });
-  shell.append(makeCatalogSearch(onRerender));
+  shell.append(makeCatalogSearch(onRerender, "브러시·타일 이름 검색"));
+  shell.append(makeShortcutRow(tileset, onSelectTile, onRerender));
+  shell.append(makeUseChips(tileset, "brush", onRerender));
   const query = catalogQuery.trim();
   if (query.length > 0) {
-    cardNamePrefix = "";
     shell.append(makeSearchResults(tileset, query, onRerender, onSelectTile));
+    installPaletteTileContextMenu(shell, tileset, onSelectTile, onRerender);
     return shell;
   }
-  if (view === "terrain") shell.append(makeTerrainChips(catalog, onRerender));
-  if (view === "prefab") shell.append(makePrefabChipRow(catalog, onRerender));
   const body = el("div", {
     class: "palette-smart-body",
     attrs: { id: PALETTE_SMART_PANEL_ID, role: "tabpanel" },
     dataset: { testid: "palette-smart-body" },
   });
-  const names = view === "terrain" ? catalog.terrain.map((card) => card.name)
-    : view === "prefab" ? catalog.prefabs.map((card) => card.name)
-    : recentCards(tileset).map((card) => card.label);
-  cardNamePrefix = commonNamePrefix(names);
-  if (cardNamePrefix) {
-    shell.append(el("p", { class: "palette-smart-note palette-card-prefix", attrs: { translate: "no" }, text: `모두 「${cardNamePrefix}」`, dataset: { testid: "palette-card-prefix" } }));
-  }
-  if (view === "terrain") mountCardWindow(body, terrainCards(catalog), (card) => makeTerrainButton(tileset, card, onRerender), "이 분류에 해당하는 지형이 없습니다.");
-  else if (view === "prefab") mountCardWindow(body, prefabList(catalog), (card) => makePrefabButton(tileset, card, onRerender), "이 분류에 해당하는 프리팹이 없습니다.");
-  else mountCardWindow(body, recentCards(tileset), (card) => makeRecentButton(tileset, card, onSelectTile), "아직 고른 타일이 없습니다. 지도에 타일을 칠하면 여기에 쌓입니다.");
+  const cards = paletteBrushCards(tileset).filter((card) => brushMatchesUse(card, useChip));
+  mountCardWindow(body, cards, BRUSH_COLUMNS, BRUSH_CARD_ROW_PX, (card) => makeBrushCard(tileset, card, onRerender), "이 분류에 해당하는 브러시가 없습니다.");
   shell.append(body);
+  installPaletteTileContextMenu(shell, tileset, onSelectTile, onRerender);
   return shell;
 }
 
-function makeCatalogSearch(onRerender: () => void): HTMLElement {
+/** 낱장 타일(고급). 용도별 접힘 헤더와 짧은 이름. 우클릭 메뉴는 팔레트 루트가 받는다. */
+export function makePaletteAdvancedBrowser(
+  tileset: TilesetDef,
+  onRerender: () => void,
+  onSelectTile: (index: number) => void,
+): HTMLElement {
+  const shell = el("div", {
+    class: "palette-smart palette-advanced",
+    dataset: { testid: "palette-advanced", paletteView: "tiles" },
+  });
+  shell.append(makeCatalogSearch(onRerender, "라벨·태그 검색"));
+  shell.append(makeShortcutRow(tileset, onSelectTile, onRerender));
+  shell.append(makeUseChips(tileset, "tiles", onRerender));
+  const body = el("div", {
+    class: "palette-smart-body palette-advanced-body",
+    attrs: { id: PALETTE_SMART_PANEL_ID, role: "tabpanel" },
+    dataset: { testid: "palette-advanced-body" },
+  });
+  const groups = paletteTilesByUse(tileset);
+  ensureDefaultExpanded(groups);
+  const tokens = catalogQuery.trim().toLowerCase().split(/\s+/u).filter((token) => token.length > 0);
+  let any = false;
+  for (const chip of PALETTE_USE_CHIPS) {
+    if (chip.id === "all") continue;
+    if (useChip !== "all" && useChip !== chip.id) continue;
+    const ids = (groups.get(chip.id) ?? []).filter((index) => tileMatchesQuery(tileset, index, tokens));
+    if (ids.length === 0) continue;
+    any = true;
+    const open = useChip !== "all" || expandedUses.has(chip.id);
+    body.append(makeGroupHeader(chip.id, chip.label, ids.length, open, onRerender));
+    if (!open) continue;
+    const limit = groupWindow.get(chip.id) ?? ADVANCED_PAGE;
+    const ordered = diverseTileOrder(tileset, ids);
+    const grid = el("div", {
+      class: "palette-adv-grid",
+      attrs: { role: "listbox", "aria-label": chip.label },
+      dataset: { testid: `palette-adv-grid-${chip.id}` },
+    });
+    for (const index of ordered.slice(0, limit)) grid.append(makeAdvancedTile(tileset, index, onSelectTile));
+    body.append(grid);
+    if (ids.length > limit) {
+      body.append(el("button", {
+        class: "palette-adv-more",
+        text: `더 보기 · ${ids.length - limit}칸`,
+        attrs: { type: "button" },
+        dataset: { testid: `palette-adv-more-${chip.id}` },
+        on: {
+          click: () => {
+            groupWindow.set(chip.id, limit + ADVANCED_PAGE);
+            onRerender();
+          },
+        },
+      }));
+    }
+  }
+  if (!any) {
+    body.append(el("p", {
+      class: "palette-smart-note",
+      text: tokens.length > 0 ? "맞는 타일이 없습니다." : "이 분류에 해당하는 타일이 없습니다.",
+      dataset: { testid: "palette-advanced-empty" },
+    }));
+  }
+  shell.append(body);
+  shell.append(el("button", {
+    class: "palette-raw-toggle",
+    text: "전체 칸 격자",
+    attrs: { type: "button", title: "이름 없이 칸만 늘어선 그림판을 엽니다" },
+    dataset: { testid: "palette-raw-sheet-toggle" },
+    on: {
+      click: () => {
+        rawSheetOpen = true;
+        onRerender();
+      },
+    },
+  }));
+  return shell;
+}
+
+function ensureDefaultExpanded(groups: ReadonlyMap<PaletteUseGroupId, readonly number[]>): void {
+  if (useChip !== "all" || expandedUses.size > 0) return;
+  const order: readonly PaletteUseGroupId[] = ["earth", "water", "path", "structure", "decor", "special"];
+  const id = order.find((key) => (groups.get(key)?.length ?? 0) > 0);
+  if (id) expandedUses.add(id);
+}
+
+function makeGroupHeader(
+  id: PaletteUseGroupId,
+  label: string,
+  count: number,
+  open: boolean,
+  onRerender: () => void,
+): HTMLElement {
+  const button = el("button", {
+    class: "palette-adv-group" + (open ? " is-open" : ""),
+    attrs: { type: "button", "aria-expanded": open ? "true" : "false" },
+    dataset: { testid: `palette-adv-group-${id}`, paletteUse: id },
+    on: {
+      click: () => {
+        if (useChip !== "all") {
+          useChip = "all";
+          expandedUses.add(id);
+        } else if (expandedUses.has(id)) expandedUses.delete(id);
+        else expandedUses.add(id);
+        onRerender();
+      },
+    },
+  });
+  button.append(
+    el("span", { class: "palette-adv-chevron", attrs: { "aria-hidden": "true" }, text: open ? "▾" : "▸" }),
+    el("span", { class: "palette-adv-group-label", text: label }),
+    el("span", { class: "palette-adv-count", text: String(count) }),
+  );
+  return button;
+}
+
+function makeAdvancedTile(tileset: TilesetDef, index: number, onSelectTile: (index: number) => void): HTMLElement {
+  const label = tileShortLabel(tileset, index);
+  const active = editorState.get().selectedTile === index && !editorState.get().activePaletteStamp && activeTerrainId === null;
+  const button = el("button", {
+    class: "palette-adv-tile" + (active ? " is-active" : ""),
+    attrs: {
+      type: "button",
+      title: label,
+      "aria-label": `${label} 타일`,
+    },
+    dataset: { testid: `palette-adv-tile-${index}`, paletteTile: String(index) },
+    on: {
+      click: () => {
+        activeTerrainId = null;
+        hoverLabel = null;
+        onSelectTile(index);
+      },
+      mouseenter: () => showPaletteTileTip(button, label),
+      mouseleave: () => hidePaletteTileTip(),
+      focus: () => showPaletteTileTip(button, label),
+      blur: () => hidePaletteTileTip(),
+    },
+  });
+  button.append(singleThumb(tileset, index), el("span", { class: "palette-adv-label", text: label }));
+  return button;
+}
+
+/** 같은 짧은 이름이 수천 칸이면, 먼저 이름마다 한 칸씩 보여 준다. */
+function diverseTileOrder(tileset: TilesetDef, ids: readonly number[]): number[] {
+  const seen = new Set<string>();
+  const unique: number[] = [];
+  const rest: number[] = [];
+  for (const index of ids) {
+    const label = tileShortLabel(tileset, index);
+    if (seen.has(label)) rest.push(index);
+    else {
+      seen.add(label);
+      unique.push(index);
+    }
+  }
+  return [...unique, ...rest];
+}
+
+function tileMatchesQuery(tileset: TilesetDef, index: number, tokens: readonly string[]): boolean {
+  if (tokens.length === 0) return true;
+  const meta = tileset.tileMeta?.[index];
+  const blob = `${index} ${meta?.label ?? ""} ${meta?.role ?? ""} ${(meta?.tags ?? []).join(" ")} ${meta?.description ?? ""}`.toLowerCase();
+  return tokens.every((token) => blob.includes(token));
+}
+
+function makeCatalogSearch(onRerender: () => void, placeholder: string): HTMLElement {
   const input = el("input", {
     class: "tile-search-input palette-catalog-search",
     attrs: {
       type: "search",
-      placeholder: "라벨·태그 검색",
-      "aria-label": "라벨·태그 검색",
+      placeholder,
+      "aria-label": placeholder,
     },
     value: catalogQuery,
     dataset: { testid: "palette-catalog-search" },
@@ -229,7 +413,6 @@ function makeCatalogSearch(onRerender: () => void): HTMLElement {
       },
     },
   });
-  // 브라우저 기본 ✕ 는 눌러도 검색어·필터가 지워지지 않는 경우가 있어(VQA SB04) 편집기 자체 지우기 단추를 둔다.
   const clear = el("button", {
     class: "palette-catalog-clear",
     text: "×",
@@ -250,84 +433,97 @@ function makeCatalogSearch(onRerender: () => void): HTMLElement {
   return el("div", { class: "palette-smart-search", children: [input, clear] });
 }
 
-function makeTerrainChips(catalog: PaletteCatalog, onRerender: () => void): HTMLElement {
-  const counts = terrainChipCounts(catalog.terrain);
+function makeShortcutRow(
+  tileset: TilesetDef,
+  onSelectTile: (index: number) => void,
+  onRerender: () => void,
+): HTMLElement {
+  const row = el("div", { class: "palette-shortcut-row", dataset: { testid: "palette-shortcut-row" } });
+  row.append(el("span", { class: "palette-shortcut-label", text: "최근 사용" }));
+  const tiles = el("div", { class: "palette-recent-tiles", attrs: { role: "list", "aria-label": "최근 사용" } });
+  const recent = recentTilesView().filter((index) => index >= 0 && index < tileset.count).slice(0, RECENT_ROW);
+  if (recent.length === 0) {
+    tiles.append(el("span", { class: "palette-shortcut-empty", text: "아직 없음" }));
+  }
+  for (const index of recent) tiles.append(makeMiniTile(tileset, index, `palette-recent-${index}`, onSelectTile));
+  row.append(tiles);
+  row.append(el("button", {
+    class: "palette-fav-toggle" + (showFavorites ? " is-active" : ""),
+    text: "★ 즐겨찾기",
+    attrs: { type: "button", "aria-pressed": showFavorites ? "true" : "false" },
+    dataset: { testid: "palette-favorites-toggle" },
+    on: {
+      click: () => {
+        showFavorites = !showFavorites;
+        onRerender();
+      },
+    },
+  }));
+  const wrap = el("div", { class: "palette-shortcut-wrap" });
+  wrap.append(row);
+  if (showFavorites) {
+    const favRow = el("div", { class: "palette-recent-tiles palette-fav-tiles", attrs: { role: "list", "aria-label": "즐겨찾기" }, dataset: { testid: "palette-favorites" } });
+    const favorites = favoriteTilesSnapshot().filter((index) => index >= 0 && index < tileset.count);
+    if (favorites.length === 0) favRow.append(el("span", { class: "palette-shortcut-empty", text: "별을 누르면 여기에 모입니다" }));
+    for (const index of favorites) favRow.append(makeMiniTile(tileset, index, `palette-favorite-${index}`, onSelectTile));
+    wrap.append(favRow);
+  }
+  return wrap;
+}
+
+function makeMiniTile(
+  tileset: TilesetDef,
+  index: number,
+  testId: string,
+  onSelectTile: (index: number) => void,
+): HTMLElement {
+  const label = tileShortLabel(tileset, index);
+  const active = editorState.get().selectedTile === index && !editorState.get().activePaletteStamp;
+  return el("button", {
+    class: "palette-recent-tile" + (active ? " is-active" : ""),
+    attrs: { type: "button", title: label, "aria-label": label },
+    dataset: { testid: testId, paletteTile: String(index) },
+    children: [tileCell(tileset, index)],
+    on: {
+      click: () => {
+        activeTerrainId = null;
+        hoverLabel = null;
+        onSelectTile(index);
+      },
+    },
+  });
+}
+
+function makeUseChips(tileset: TilesetDef, view: PaletteViewId, onRerender: () => void): HTMLElement {
   const row = el("div", {
     class: "palette-smart-chips",
-    attrs: { role: "toolbar", "aria-label": "지형 분류" },
-    dataset: { testid: "palette-terrain-chips" },
+    attrs: { role: "toolbar", "aria-label": "타일 용도" },
+    dataset: { testid: "palette-use-chips" },
   });
-  for (const chip of TERRAIN_CHIPS) {
-    const count = counts.get(chip.id) ?? 0;
-    if (chip.id !== "all" && count === 0) continue;
-    const selected = terrainChip === chip.id;
+  const brush = view === "brush" ? paletteBrushCards(tileset) : null;
+  const groups = view === "tiles" ? paletteTilesByUse(tileset) : null;
+  for (const chip of PALETTE_USE_CHIPS) {
+    if (chip.id !== "all") {
+      const count = brush
+        ? brush.filter((card) => card.use === chip.id).length
+        : (groups?.get(chip.id)?.length ?? 0);
+      if (count === 0) continue;
+    }
+    const selected = useChip === chip.id;
     row.append(el("button", {
       class: "palette-smart-chip" + (selected ? " is-active" : ""),
       text: chip.label,
       attrs: { type: "button", "aria-pressed": selected ? "true" : "false" },
-      dataset: { testid: `palette-terrain-chip-${chip.id}`, terrainChip: chip.id },
+      dataset: { testid: `palette-use-chip-${chip.id}`, paletteUse: chip.id },
       on: {
         click: () => {
-          terrainChip = chip.id;
+          useChip = chip.id;
           onRerender();
         },
       },
     }));
   }
   return row;
-}
-
-let prefabChipsExpanded = false;
-
-/** 프리팹 분류 칩은 접힌 상태에서 한 줄(가로 스크롤)이고, 「더 보기」로 모두 펼친다 — 네 줄이 카드 자리를 먹던 문제. */
-function makePrefabChipRow(catalog: PaletteCatalog, onRerender: () => void): HTMLElement {
-  const row = el("div", {
-    class: "palette-smart-chips" + (prefabChipsExpanded ? "" : " is-collapsed"),
-    attrs: { role: "toolbar", "aria-label": "프리팹 분류", id: "palette-prefab-chip-list" },
-    dataset: { testid: "palette-prefab-chips" },
-  });
-  const known = new Set(prefabChips(catalog.prefabs).map((chip) => chip.id));
-  if (!known.has(prefabChip)) prefabChip = "all";
-  for (const chip of prefabChips(catalog.prefabs)) {
-    const selected = prefabChip === chip.id;
-    row.append(el("button", {
-      class: "palette-smart-chip" + (selected ? " is-active" : ""),
-      text: chip.label,
-      attrs: { type: "button", "aria-pressed": selected ? "true" : "false" },
-      dataset: { testid: `palette-prefab-chip-${chip.id}`, prefabChip: chip.id },
-      on: {
-        click: () => {
-          prefabChip = chip.id;
-          onRerender();
-        },
-      },
-    }));
-  }
-  const toggle = el("button", {
-    class: "palette-smart-chip palette-smart-chip-more",
-    text: prefabChipsExpanded ? "접기" : "더 보기",
-    attrs: { type: "button", "aria-expanded": String(prefabChipsExpanded), "aria-controls": "palette-prefab-chip-list" },
-    dataset: { testid: "palette-prefab-chips-more" },
-    on: { click: () => { prefabChipsExpanded = !prefabChipsExpanded; onRerender(); } },
-  });
-  return el("div", { class: "palette-smart-chip-bar", children: [row, toggle] });
-}
-
-function terrainCards(catalog: PaletteCatalog): readonly TerrainCard[] {
-  if (terrainChip === "all") return catalog.terrain;
-  return catalog.terrain.filter((card) => card.chip === terrainChip);
-}
-
-function prefabList(catalog: PaletteCatalog): readonly PrefabCard[] {
-  return catalog.prefabs.filter((card) => prefabMatchesChip(card, prefabChip));
-}
-
-type RecentCard = { readonly index: number; readonly label: string };
-
-function recentCards(tileset: TilesetDef): readonly RecentCard[] {
-  return recentTilesView()
-    .filter((index) => index >= 0 && index < tileset.count)
-    .map((index) => ({ index, label: tileLabel(tileset, index) }));
 }
 
 function makeSearchResults(
@@ -345,30 +541,32 @@ function makeSearchResults(
   const total = result.terrainTotal + result.groupTotal + result.prefabTotal + result.tileTotal;
   body.append(el("p", {
     class: "palette-smart-note",
-    text: total === 0 ? "맞는 지형·프리팹·타일이 없습니다." : searchSummary(result),
+    text: total === 0 ? "맞는 브러시·타일이 없습니다." : searchSummary(result),
     dataset: { testid: "palette-search-summary" },
   }));
-  appendSearchSection(body, "지형", result.terrain, result.terrainTotal, (hit) => {
+  appendSearchSection(body, "브러시", result.terrain, result.terrainTotal, (hit) => {
     if (hit.kind !== "terrain") return el("span");
-    return makeTerrainButton(tileset, hit.card, onRerender);
+    const card = paletteBrushCards(tileset).find((item) => item.terrain?.id === hit.card.id);
+    return card ? makeBrushCard(tileset, card, onRerender) : makeNamedTile(tileset, hit.card.paintTile, hit.card.name, onSelectTile);
   });
   appendSearchSection(body, "묶음", result.groups, result.groupTotal, (hit) => {
     if (hit.kind !== "group") return el("span");
-    return makeTileButton(tileset, hit.card.paintTile, hit.card.name, `palette-search-group-${hit.card.id}`, "묶음", onSelectTile);
+    return makeNamedTile(tileset, hit.card.paintTile, hit.card.name, onSelectTile);
   });
   appendSearchSection(body, "프리팹", result.prefabs, result.prefabTotal, (hit) => {
     if (hit.kind !== "prefab") return el("span");
-    return makePrefabButton(tileset, hit.card, onRerender);
+    const card = paletteBrushCards(tileset).find((item) => item.prefab?.id === hit.card.id);
+    return card ? makeBrushCard(tileset, card, onRerender) : makeNamedTile(tileset, hit.card.paintTile, hit.card.name, onSelectTile);
   });
   appendSearchSection(body, "개별 타일", result.tiles, result.tileTotal, (hit) => {
     if (hit.kind !== "tile") return el("span");
-    return makeTileButton(tileset, hit.index, hit.label, `palette-search-tile-${hit.index}`, "타일", onSelectTile);
+    return makeNamedTile(tileset, hit.index, hit.label, onSelectTile);
   });
   return body;
 }
 
 function searchSummary(result: CatalogSearchResult): string {
-  return `지형 ${result.terrainTotal} · 묶음 ${result.groupTotal} · 프리팹 ${result.prefabTotal} · 타일 ${result.tileTotal}`;
+  return `브러시 ${result.terrainTotal} · 묶음 ${result.groupTotal} · 프리팹 ${result.prefabTotal} · 타일 ${result.tileTotal}`;
 }
 
 function appendSearchSection(
@@ -381,113 +579,142 @@ function appendSearchSection(
   if (hits.length === 0) return;
   const extra = total > hits.length ? ` · ${total - hits.length}개 더 있음` : "";
   body.append(el("h4", { class: "palette-smart-section", text: `${title}${extra}` }));
-  const grid = el("div", { class: "palette-card-grid", attrs: { role: "listbox", "aria-label": title, "data-editor-navigation-owner": "true" } });
-  installCardRoving(grid);
+  const grid = el("div", { class: "palette-card-grid palette-card-window is-brush", attrs: { role: "listbox", "aria-label": title } });
   for (const hit of hits) grid.append(renderHit(hit as CatalogSearchResult["terrain"][number]));
-  syncCardTabStop(grid);
   body.append(grid);
 }
 
-function makeTerrainButton(tileset: TilesetDef, card: TerrainCard, onRerender: () => void): HTMLElement {
-  const active = activeTerrainId === card.id && editorState.get().selectedTile === card.paintTile && !editorState.get().activePaletteStamp;
-  const kindLabel = card.kind === "autotile" ? "오토타일" : "묶음";
-  return makeCardButton({
-    testId: `palette-terrain-${card.id}`,
-    title: `${card.name} — ${kindLabel}. 지도에 칠하면 이 묶음의 규칙으로 맞춰집니다.`,
-    active,
-    name: card.name,
-    meta: `${kindLabel} · ${card.memberCount}칸`,
-    thumb: singleThumb(tileset, card.paintTile),
-    onClick: () => {
-      selectTerrainCard(card);
-      onRerender();
-    },
-  });
-}
-
-function makePrefabButton(tileset: TilesetDef, card: PrefabCard, onRerender: () => void): HTMLElement {
-  const stamp = editorState.get().activePaletteStamp;
-  const active = stamp?.kitId === card.id;
-  return makeCardButton({
-    testId: `palette-prefab-${card.id}`,
-    title: `${card.name} — ${card.width}×${card.height} ${card.roleLabel}. 클릭해서 찍기`,
-    active,
-    name: card.name,
-    meta: `${card.roleLabel} · ${card.width}×${card.height}`,
-    thumb: mosaicThumb(tileset, prefabThumbTiles(card.kit, tileset.count)),
-    onClick: () => {
-      activeTerrainId = null;
-      if (active) {
-        editorState.set({ activePaletteStamp: null });
-      } else {
-        dismissLocationDrawModeForTool("paint");
-        recordRecentTile(card.paintTile);
-        editorState.set({
-          activePaletteStamp: paletteStampFromKit(card.kit),
-          tool: "paint",
-          paintShape: "pen",
-        });
-      }
-      onRerender();
-    },
-  });
-}
-
-function makeRecentButton(tileset: TilesetDef, card: RecentCard, onSelectTile: (index: number) => void): HTMLElement {
-  const active = editorState.get().selectedTile === card.index && !editorState.get().activePaletteStamp;
-  return makeTileButton(tileset, card.index, card.label, `palette-recent-${card.index}`, "최근", onSelectTile, active);
-}
-
-function makeTileButton(
-  tileset: TilesetDef,
-  index: number,
-  label: string,
-  testId: string,
-  meta: string,
-  onSelectTile: (index: number) => void,
-  active = editorState.get().selectedTile === index && !editorState.get().activePaletteStamp,
-): HTMLElement {
-  return makeCardButton({
-    testId,
-    title: `${label} — 이 칸을 칠합니다`,
-    active,
-    name: label,
-    meta,
-    thumb: singleThumb(tileset, index),
-    onClick: () => {
-      activeTerrainId = null;
-      onSelectTile(index);
-    },
-  });
-}
-
-function makeCardButton(input: {
-  readonly testId: string;
-  readonly title: string;
-  readonly active: boolean;
-  readonly name: string;
-  readonly meta: string;
-  readonly thumb: HTMLElement;
-  readonly onClick: () => void;
-}): HTMLElement {
+function makeBrushCard(tileset: TilesetDef, card: BrushCard, onRerender: () => void): HTMLElement {
+  const state = editorState.get();
+  const active = card.kind === "prefab"
+    ? state.activePaletteStamp?.kitId === card.prefab?.id
+    : activeTerrainId === card.id && state.selectedTile === card.paintTile && !state.activePaletteStamp;
+  const badge = card.badge === "auto" ? "경계 자동" : card.badge === "stamp" ? "한 번에 배치" : "";
   const button = el("button", {
-    class: "palette-card" + (input.active ? " is-active" : ""),
-    // 카드 묶음은 고르는 목록(listbox)이다 — 고른 카드 하나만 aria-selected, Tab 정지점은 묶음당 하나.
-    attrs: { type: "button", role: "option", title: input.title, "aria-selected": input.active ? "true" : "false", tabindex: "-1" },
-    dataset: { testid: input.testId },
-    children: [
-      input.thumb,
-      el("span", { class: "palette-card-name", text: shownCardName(input.name) }),
-      el("span", { class: "palette-card-meta", text: input.meta }),
-    ],
+    class: "palette-card palette-brush-card" + (active ? " is-active" : ""),
+    attrs: {
+      type: "button",
+      role: "option",
+      title: badge ? `${card.title} — ${badge}. ${card.subtitle}` : `${card.title}. ${card.subtitle}`,
+      "aria-selected": active ? "true" : "false",
+      tabindex: "-1",
+    },
+    dataset: { testid: `palette-brush-${card.id}`, paletteTile: String(card.paintTile), brushKind: card.kind },
     on: {
       click: () => {
-        if (typeof document !== "undefined" && document.activeElement === button) restoreCardFocus = input.testId;
-        input.onClick();
+        if (document.activeElement === button) restoreCardFocus = `palette-brush-${card.id}`;
+        if (card.terrain) selectTerrainCard(card);
+        else if (card.prefab) selectPrefabCard(card);
+        onRerender();
       },
     },
   });
+  const line = el("span", { class: "palette-brush-line" });
+  line.append(el("span", { class: "palette-card-name", text: card.title }));
+  if (badge) {
+    line.append(el("span", {
+      class: "palette-brush-badge" + (card.badge === "auto" ? " is-auto" : " is-stamp"),
+      text: badge,
+    }));
+  }
+  const thumb = card.prefab
+    ? mosaicThumb(tileset, prefabThumb(card))
+    : singleThumb(tileset, card.paintTile);
+  thumb.classList.add("is-wide");
+  const copy = el("span", { class: "palette-brush-copy" });
+  copy.append(line, el("span", { class: "palette-brush-sub", text: card.subtitle }));
+  button.append(thumb, copy);
   return button;
+}
+
+function prefabThumb(card: BrushCard): { readonly columns: number; readonly tiles: readonly number[] } {
+  const kit = card.prefab?.kit;
+  if (!kit) return { columns: 1, tiles: [card.paintTile] };
+  const columns = Math.min(3, Math.max(1, kit.width || 1));
+  const rows = Math.min(2, Math.max(1, kit.height || 1));
+  const tiles: number[] = [];
+  for (let row = 0; row < rows; row += 1) {
+    const src = kit.rows[Math.min(kit.rows.length - 1, row)];
+    for (let col = 0; col < columns; col += 1) {
+      const upper = src?.upperTiles?.[col];
+      const lower = src?.tiles[col];
+      const picked = typeof upper === "number" && upper >= 0 ? upper : lower;
+      tiles.push(typeof picked === "number" ? picked : -1);
+    }
+  }
+  return { columns, tiles };
+}
+
+function makeNamedTile(
+  tileset: TilesetDef,
+  index: number,
+  label: string,
+  onSelectTile: (index: number) => void,
+): HTMLElement {
+  const name = shortPaletteName(label);
+  return el("button", {
+    class: "palette-card palette-brush-card",
+    attrs: { type: "button", title: name },
+    dataset: { testid: `palette-search-tile-${index}`, paletteTile: String(index) },
+    children: [
+      singleThumb(tileset, index),
+      el("span", { class: "palette-card-name", text: name }),
+    ],
+    on: {
+      click: () => {
+        activeTerrainId = null;
+        hoverLabel = null;
+        onSelectTile(index);
+      },
+    },
+  });
+}
+
+function selectTerrainCard(card: BrushCard): void {
+  const terrain = card.terrain;
+  if (!terrain) return;
+  dismissLocationDrawModeForTool("paint");
+  activeTerrainId = terrain.id;
+  hoverLabel = card.title;
+  recordRecentTile(terrain.paintTile);
+  const state = editorState.get();
+  const keep = state.tool === "paint" || state.tool === "fill" || state.tool === "erase";
+  editorState.set({
+    activePaletteStamp: null,
+    selectedTile: terrain.paintTile,
+    layer: terrain.layer,
+    tool: keep ? state.tool : "paint",
+    autoConnectMode: terrain.kind === "autotile" ? true : state.autoConnectMode,
+  });
+  if (terrain.kind === "autotile" && !state.autoConnectMode) {
+    toast("오토타일이라 「이웃 연결」을 켰어요.", {
+      kind: "ok",
+      action: { label: "되돌리기", onClick: () => editorState.set({ autoConnectMode: false }) },
+    });
+  }
+  if (state.layer !== "event" && state.layer !== terrain.layer) {
+    toast(terrain.layer === "upper" ? "상위 레이어 타일 — 상위 레이어 편집으로 전환" : "하위 레이어 타일 — 하위 레이어 편집으로 전환", "ok");
+  }
+}
+
+function selectPrefabCard(card: BrushCard): void {
+  const prefab = card.prefab;
+  if (!prefab) return;
+  const active = editorState.get().activePaletteStamp?.kitId === prefab.id;
+  activeTerrainId = null;
+  if (active) {
+    hoverLabel = null;
+    editorState.set({ activePaletteStamp: null });
+    return;
+  }
+  dismissLocationDrawModeForTool("paint");
+  hoverLabel = card.title;
+  recordRecentTile(prefab.paintTile);
+  editorState.set({
+    activePaletteStamp: paletteStampFromKit(prefab.kit),
+    tool: "paint",
+    paintShape: "pen",
+  });
 }
 
 function singleThumb(tileset: TilesetDef, tile: number): HTMLElement {
@@ -502,8 +729,9 @@ function mosaicThumb(tileset: TilesetDef, mosaic: { readonly columns: number; re
   const columns = Math.max(1, mosaic.columns);
   const thumb = el("span", {
     class: "palette-card-thumb is-mosaic",
-    attrs: { "aria-hidden": "true", style: `grid-template-columns:repeat(${columns}, minmax(0, 1fr))` },
+    attrs: { "aria-hidden": "true" },
   });
+  thumb.style.gridTemplateColumns = `repeat(${columns}, minmax(0, 1fr))`;
   for (const tile of mosaic.tiles) thumb.append(tileCell(tileset, tile));
   return thumb;
 }
@@ -520,43 +748,11 @@ function tileCell(tileset: TilesetDef, tile: number): HTMLElement {
   });
 }
 
-function selectTerrainCard(card: TerrainCard): void {
-  dismissLocationDrawModeForTool("paint");
-  activeTerrainId = card.id;
-  recordRecentTile(card.paintTile);
-  const state = editorState.get();
-  const keep = state.tool === "paint" || state.tool === "fill" || state.tool === "erase";
-  const nextLayer = card.layer;
-  editorState.set({
-    activePaletteStamp: null,
-    selectedTile: card.paintTile,
-    layer: nextLayer,
-    tool: keep ? state.tool : "paint",
-    autoConnectMode: card.kind === "autotile" ? true : state.autoConnectMode,
-  });
-  // 수동으로 둔 이웃 연결이 지형 카드를 고르는 순간 말없이 자동으로 바뀌던 문제(F11) — 바꾸되 알린다.
-  if (card.kind === "autotile" && !state.autoConnectMode) {
-    toast("오토타일이라 「이웃 연결」을 켰어요.", {
-      kind: "ok",
-      action: { label: "되돌리기", onClick: () => editorState.set({ autoConnectMode: false }) },
-    });
-  }
-  if (state.layer !== "event" && state.layer !== nextLayer) {
-    toast(nextLayer === "upper" ? "상위 레이어 타일 — 상위 레이어 편집으로 전환" : "하위 레이어 타일 — 하위 레이어 편집으로 전환", "ok");
-  }
-}
-
-function tileLabel(tileset: TilesetDef, index: number): string {
-  return tileset.tileMeta?.[index]?.label?.trim() || `타일 ${index}`;
-}
-
-/**
- * 카드가 많으면 보이는 줄만 만든다. 높이를 재기 전(테스트 DOM)에는 첫 창만 그린다.
- * 스크롤은 팔레트 전체를 다시 그리지 않고 이 창만 갈아 끼운다.
- */
 function mountCardWindow<T>(
   host: HTMLElement,
   items: readonly T[],
+  columns: number,
+  rowPx: number,
   renderItem: (item: T) => HTMLElement,
   emptyText: string,
 ): void {
@@ -568,13 +764,17 @@ function mountCardWindow<T>(
     }));
     return;
   }
-  const rowCount = Math.ceil(items.length / CARD_COLUMNS);
-  const spacer = el("div", { class: "palette-card-spacer" });
-  const windowEl = el("div", { class: "palette-card-window", attrs: { role: "listbox", "aria-label": "타일 카드", "data-editor-navigation-owner": "true" } });
-  installCardRoving(windowEl);
+  const rowCount = Math.ceil(items.length / columns);
+  const spacer = el("div", { class: "palette-card-spacer", dataset: { itemCount: String(items.length) } });
+  const windowEl = el("div", {
+    class: "palette-card-window is-brush",
+    attrs: { role: "listbox", "aria-label": "브러시", "data-editor-navigation-owner": "true" },
+    dataset: { columns: String(columns) },
+  });
+  installCardRoving(windowEl, columns);
   spacer.append(windowEl);
   host.append(spacer);
-  let stride = PALETTE_CARD_ROW_PX;
+  let stride = rowPx;
 
   const paint = (): void => {
     const card = windowEl.querySelector<HTMLElement>(".palette-card");
@@ -583,11 +783,11 @@ function mountCardWindow<T>(
     spacer.style.height = `${Math.max(stride - CARD_GAP_PX, rowCount * stride - CARD_GAP_PX)}px`;
     const height = host.clientHeight;
     const startRow = height > 0 ? Math.max(0, Math.floor(host.scrollTop / stride) - 1) : 0;
-    const start = startRow * CARD_COLUMNS;
+    const start = startRow * columns;
     const visibleRows = height > 0
       ? Math.ceil(height / stride) + 3
-      : Math.ceil(PALETTE_CARD_WINDOW / CARD_COLUMNS);
-    const end = Math.min(items.length, start + visibleRows * CARD_COLUMNS);
+      : Math.ceil(PALETTE_CARD_WINDOW / columns);
+    const end = Math.min(items.length, start + visibleRows * columns);
     windowEl.style.top = `${startRow * stride}px`;
     windowEl.replaceChildren();
     for (let index = start; index < end; index += 1) {
@@ -605,10 +805,6 @@ function windowCards(windowEl: HTMLElement): HTMLElement[] {
   return Array.from(windowEl.querySelectorAll<HTMLElement>(".palette-card"));
 }
 
-/**
- * Tab 정지점은 고른 카드(없으면 첫 카드) 하나다. 키보드로 고른 직후 다시 그렸으면 그 카드에 초점을 돌려준다 —
- * 붙기 전(분리된 노드)에는 focus 가 먹지 않으므로 붙은 뒤의 다음 그리기(rAF·스크롤)에서 마저 한다.
- */
 function syncCardTabStop(windowEl: HTMLElement): void {
   const cards = windowCards(windowEl);
   if (cards.length === 0) return;
@@ -625,8 +821,7 @@ function syncCardTabStop(windowEl: HTMLElement): void {
   }
 }
 
-/** 화살표·Home·End 로 카드 사이 초점을 옮긴다. 고르기는 Enter·Space(click)다. 지도 화살표 이동으로 새지 않게 막는다. */
-function installCardRoving(windowEl: HTMLElement): void {
+function installCardRoving(windowEl: HTMLElement, columns: number): void {
   windowEl.addEventListener("keydown", (event: KeyboardEvent) => {
     const cards = windowCards(windowEl);
     const current = cards.findIndex((card) => card === event.target);
@@ -634,8 +829,8 @@ function installCardRoving(windowEl: HTMLElement): void {
     const last = cards.length - 1;
     const next = event.key === "ArrowRight" ? current + 1
       : event.key === "ArrowLeft" ? current - 1
-      : event.key === "ArrowDown" ? current + CARD_COLUMNS
-      : event.key === "ArrowUp" ? current - CARD_COLUMNS
+      : event.key === "ArrowDown" ? current + columns
+      : event.key === "ArrowUp" ? current - columns
       : event.key === "Home" ? 0
       : event.key === "End" ? last
       : null;
@@ -647,4 +842,182 @@ function installCardRoving(windowEl: HTMLElement): void {
     for (const card of cards) card.tabIndex = card === target ? 0 : -1;
     target.focus();
   });
+}
+
+export function installPaletteTileContextMenu(
+  root: HTMLElement,
+  tileset: TilesetDef,
+  onSelectTile: (index: number) => void,
+  onRerender: () => void,
+): void {
+  root.addEventListener("contextmenu", (event) => {
+    if (!(event.target instanceof Element)) return;
+    const host = event.target.closest<HTMLElement>("[data-palette-tile], .chipset-tile");
+    if (!host || !root.contains(host)) return;
+    const index = Number(host.dataset.paletteTile ?? host.dataset.tileIndex);
+    if (!Number.isInteger(index) || index < 0 || index >= tileset.count) return;
+    event.preventDefault();
+    openPaletteTileMenu(event.clientX, event.clientY, tileset, index, onSelectTile, onRerender);
+  });
+}
+
+function openPaletteTileMenu(
+  x: number,
+  y: number,
+  tileset: TilesetDef,
+  index: number,
+  onSelectTile: (index: number) => void,
+  onRerender: () => void,
+): void {
+  closePaletteTileMenu();
+  const label = tileShortLabel(tileset, index);
+  const favorite = isFavoriteTile(index);
+  const region = selectedRegion();
+  const menu = el("div", {
+    class: "palette-tile-menu",
+    attrs: { role: "menu" },
+    dataset: { testid: "palette-tile-menu" },
+  });
+  menu.append(menuItem("palette-menu-select", "이 타일 선택", false, () => {
+    closePaletteTileMenu();
+    activeTerrainId = null;
+    hoverLabel = null;
+    onSelectTile(index);
+  }));
+  menu.append(menuItem("palette-menu-favorite", favorite ? "즐겨찾기에서 빼기" : "즐겨찾기에 추가", false, () => {
+    toggleFavoriteTile(index);
+    closePaletteTileMenu();
+    onRerender();
+  }));
+  const fill = menuItem("palette-menu-fill", "조수에게: 이 타일로 선택 영역 채우기", !region, () => {
+    if (!region) {
+      toast("맵에서 영역을 먼저 선택하세요. 캔버스에서 우클릭으로 드래그하면 영역이 잡힙니다.", "info");
+      return;
+    }
+    closePaletteTileMenu();
+    requestAiRegionHandoff({
+      mapId: region.mapId,
+      region: { x: region.x, y: region.y, width: region.width, height: region.height },
+      instruction: `선택 영역(${region.x},${region.y} ${region.width}×${region.height})을 「${label}」 타일 ${index}번으로 채워 줘.`,
+      autoRun: true,
+      stamp: false,
+    });
+  });
+  if (!region) fill.title = "맵에서 영역을 먼저 선택하세요. 캔버스에서 우클릭으로 드래그하면 영역이 잡힙니다.";
+  menu.append(fill);
+  document.body.append(menu);
+  const width = menu.offsetWidth || 260;
+  const height = menu.offsetHeight || 148;
+  const maxLeft = Math.max(8, window.innerWidth - width - 8);
+  let top = y;
+  if (top + height > window.innerHeight - 8) top = y - height;
+  if (top < 8) top = 8;
+  menu.style.left = `${Math.min(Math.max(8, x), maxLeft)}px`;
+  menu.style.top = `${top}px`;
+  menuEl = menu;
+  const close = (event: Event): void => {
+    if (event.target instanceof Node && menu.contains(event.target)) return;
+    closePaletteTileMenu();
+  };
+  const onKey = (event: KeyboardEvent): void => {
+    if (event.key === "Escape") closePaletteTileMenu();
+  };
+  setTimeout(() => {
+    document.addEventListener("pointerdown", close);
+    document.addEventListener("keydown", onKey);
+    menu.dataset.bound = "1";
+    (menu as HTMLElement & { __close?: (event: Event) => void }).__close = close;
+    (menu as HTMLElement & { __key?: (event: KeyboardEvent) => void }).__key = onKey;
+  }, 0);
+}
+
+function menuItem(testId: string, label: string, muted: boolean, onClick: () => void): HTMLButtonElement {
+  return el("button", {
+    class: "palette-tile-menu-item" + (muted ? " is-disabled" : ""),
+    text: label,
+    attrs: { type: "button", role: "menuitem", "aria-disabled": muted ? "true" : "false" },
+    dataset: { testid: testId },
+    on: { click: () => onClick() },
+  });
+}
+
+function closePaletteTileMenu(): void {
+  const menu = menuEl;
+  menuEl = null;
+  if (!menu) return;
+  const extra = menu as HTMLElement & { __close?: (event: Event) => void; __key?: (event: KeyboardEvent) => void };
+  if (extra.__close) document.removeEventListener("pointerdown", extra.__close);
+  if (extra.__key) document.removeEventListener("keydown", extra.__key);
+  menu.remove();
+}
+
+function selectedRegion(): { mapId: string; x: number; y: number; width: number; height: number } | null {
+  const state = editorState.get();
+  const selection = state.selection;
+  const mapId = state.currentMapId;
+  if (!selection || !mapId || selection.mapId !== mapId) return null;
+  if (selection.width < 1 || selection.height < 1) return null;
+  return { mapId, x: selection.x, y: selection.y, width: selection.width, height: selection.height };
+}
+
+function showPaletteTileTip(anchor: HTMLElement, text: string): void {
+  if (!tipEl) {
+    tipEl = el("div", { class: "palette-tile-tip", attrs: { role: "tooltip" }, dataset: { testid: "palette-tile-tooltip" } });
+    document.body.append(tipEl);
+  }
+  tipEl.textContent = text;
+  tipEl.hidden = false;
+  const rect = anchor.getBoundingClientRect();
+  const width = tipEl.offsetWidth || 72;
+  const left = rect.right + 8 + width > window.innerWidth - 8 ? rect.left : rect.right + 8;
+  tipEl.style.left = `${Math.max(8, left)}px`;
+  tipEl.style.top = `${Math.max(8, rect.top)}px`;
+}
+
+function hidePaletteTileTip(): void {
+  if (tipEl) tipEl.hidden = true;
+}
+
+/** 맵 캔버스 위에 지금 칠할 브러시·타일 이름을 붙인다. 칸 그림 미리보기는 기존 호버가 그린다. */
+export function ensurePaletteHoverCaption(): void {
+  if (hoverInstalled || typeof document === "undefined") return;
+  hoverInstalled = true;
+  document.addEventListener("pointermove", (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const canvas = target.closest("[data-testid='edit-canvas']");
+    if (!canvas || editorState.get().tool !== "paint") {
+      if (hoverTipEl) hoverTipEl.hidden = true;
+      return;
+    }
+    const text = currentHoverCaption();
+    if (!text) {
+      if (hoverTipEl) hoverTipEl.hidden = true;
+      return;
+    }
+    if (!hoverTipEl) {
+      hoverTipEl = el("div", {
+        class: "palette-hover-caption",
+        attrs: { role: "status" },
+        dataset: { testid: "palette-hover-caption" },
+      });
+      document.body.append(hoverTipEl);
+    }
+    hoverTipEl.hidden = false;
+    hoverTipEl.textContent = `맵 위 미리보기 · ${text}`;
+    hoverTipEl.style.left = `${event.clientX + 14}px`;
+    hoverTipEl.style.top = `${Math.max(8, event.clientY - 36)}px`;
+  });
+}
+
+function currentHoverCaption(): string {
+  if (hoverLabel) return hoverLabel;
+  const state = editorState.get();
+  if (state.selectedTile < 0) return "";
+  const project = store.getCurrent();
+  const mapId = state.currentMapId ?? project.startMapId;
+  const map = project.maps[mapId];
+  const tileset = map ? project.tilesets[map.tilesetId] : undefined;
+  if (!tileset || state.selectedTile >= tileset.count) return "";
+  return tileShortLabel(tileset, state.selectedTile);
 }

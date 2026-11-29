@@ -205,6 +205,221 @@ export function prefabMatchesChip(card: PrefabCard, chip: string): boolean {
   return true;
 }
 
+/** 브러시·낱장 타일이 함께 쓰는 용도. 메타데이터로 못 나누면 `special`(특수)이다. */
+export const PALETTE_USE_CHIPS = [
+  { id: "all", label: "전체" },
+  { id: "earth", label: "풀·흙" },
+  { id: "water", label: "물" },
+  { id: "path", label: "길·바닥" },
+  { id: "structure", label: "벽·지붕" },
+  { id: "decor", label: "장식" },
+  { id: "special", label: "특수" },
+] as const;
+
+export type PaletteUseId = (typeof PALETTE_USE_CHIPS)[number]["id"];
+export type PaletteUseGroupId = Exclude<PaletteUseId, "all">;
+
+const USE_LABEL: Readonly<Record<PaletteUseGroupId, string>> = {
+  earth: "풀·흙",
+  water: "물",
+  path: "길·바닥",
+  structure: "벽·지붕",
+  decor: "장식",
+  special: "특수",
+};
+
+export function paletteUseLabel(id: PaletteUseId): string {
+  if (id === "all") return "전체";
+  return USE_LABEL[id];
+}
+
+/**
+ * 이름·역할·태그로 용도를 가른다. 타일셋마다 다른 낱말을 받아도 되고,
+ * 어디에도 안 맞으면 특수(폴백)다.
+ * 흙·모래·풀이 길과 함께 있으면 풀·흙이 이긴다(모랫길·흙길은 땅). 포석·판석·광장은 길이다.
+ */
+export function classifyPaletteUse(input: {
+  readonly name?: string;
+  readonly id?: string;
+  readonly role?: string;
+  readonly tags?: readonly string[];
+}): PaletteUseGroupId {
+  const role = (input.role ?? "").trim().toLowerCase();
+  if (role === "water") return "water";
+  if (role === "wall" || role === "roof" || role === "fence") return "structure";
+  if (role === "stairs") return "special";
+  if (role === "building" || role === "prop" || role === "object") return "decor";
+  const hay = `${input.name ?? ""} ${input.id ?? ""} ${(input.tags ?? []).join(" ")}`;
+  if (/water|river|lake|sea|canal|lava|pond|shore|물|강|호수|바다|운하|연못|용암|호숫가|폭포/i.test(hay)) return "water";
+  if (/포석|판석|광장|plaza|cobble|flagstone/i.test(hay)) return "path";
+  if (role === "path" || role === "floor") return "path";
+  if (/grass|ground|dirt|sand|soil|farm|yard|풀|흙|잔디|모래|땅|경작|마당|들판/i.test(hay)) return "earth";
+  if (role === "terrain" || role === "ground") return "earth";
+  if (/road|path|street|floor|paved|길|도로|바닥|마루/i.test(hay)) return "path";
+  if (/wall|roof|fence|cliff|ceiling|성벽|지붕|울타리|난간|벽|절벽|천장|바위|담/i.test(hay)) return "structure";
+  if (/tree|prop|decor|plant|flower|furniture|bench|sign|나무|숲|수풀|덤불|장식|소품|기물|꽃|가구|벤치/i.test(hay)) return "decor";
+  return "special";
+}
+
+/** 「버들항 · 풀밭」, 「버들항 길 포석」처럼 칩셋 앞말을 뺀 짧은 이름. */
+export function shortPaletteName(name: string): string {
+  const parts = name.split(" · ").map((part) => part.trim()).filter((part) => part.length > 0);
+  const body = parts.find((part) => part !== "버들항") ?? name.trim();
+  const stripped = body
+    .replace(/^버들항\s+/u, "")
+    .replace(/\s*오토타일\b.*$/u, "")
+    .replace(/\s+\d+×\d+$/u, "")
+    .trim();
+  return stripped || name.trim() || "타일";
+}
+
+export type BrushBadge = "auto" | "stamp";
+
+export type BrushCard = {
+  readonly id: string;
+  readonly title: string;
+  readonly subtitle: string;
+  readonly badge: BrushBadge | null;
+  readonly use: PaletteUseGroupId;
+  readonly kind: "autotile" | "group" | "prefab";
+  readonly paintTile: number;
+  readonly terrain?: TerrainCard;
+  readonly prefab?: PrefabCard;
+};
+
+const brushCache = new WeakMap<TilesetDef, { readonly token: string; readonly cards: readonly BrushCard[] }>();
+
+export function paletteBrushCards(tileset: TilesetDef): readonly BrushCard[] {
+  const token = catalogToken(tileset);
+  const cached = brushCache.get(tileset);
+  if (cached && cached.token === token) return cached.cards;
+  const cards = buildBrushCards(tileset);
+  brushCache.set(tileset, { token, cards });
+  return cards;
+}
+
+export function brushMatchesUse(card: BrushCard, use: PaletteUseId): boolean {
+  return use === "all" || card.use === use;
+}
+
+const tileUseCache = new WeakMap<TilesetDef, { readonly token: string; readonly groups: ReadonlyMap<PaletteUseGroupId, readonly number[]> }>();
+
+/** 낱장 타일을 용도별로 묶는다. 라벨이 없는 칸도 특수(또는 추정 용도)에 들어간다. */
+export function paletteTilesByUse(tileset: TilesetDef): ReadonlyMap<PaletteUseGroupId, readonly number[]> {
+  const token = `${catalogToken(tileset)}|${tileset.tileMeta?.length ?? 0}`;
+  const cached = tileUseCache.get(tileset);
+  if (cached && cached.token === token) return cached.groups;
+  const buckets = new Map<PaletteUseGroupId, number[]>(PALETTE_USE_CHIPS.filter((chip) => chip.id !== "all").map((chip) => [chip.id as PaletteUseGroupId, []]));
+  const meta = tileset.tileMeta;
+  for (let index = 0; index < tileset.count; index += 1) {
+    const item = meta?.[index];
+    const use = classifyPaletteUse({
+      name: item?.label,
+      role: item?.role,
+      tags: item?.tags,
+      id: String(index),
+    });
+    buckets.get(use)?.push(index);
+  }
+  tileUseCache.set(tileset, { token, groups: buckets });
+  return buckets;
+}
+
+export function tileShortLabel(tileset: TilesetDef, index: number): string {
+  const label = tileset.tileMeta?.[index]?.label?.trim();
+  if (label) return shortPaletteName(label);
+  return `타일 ${index}`;
+}
+
+function buildBrushCards(tileset: TilesetDef): readonly BrushCard[] {
+  const catalog = paletteCatalogFor(tileset);
+  const forestId = pickForestKit(catalog.prefabs);
+  const cards: BrushCard[] = [];
+  for (const terrain of catalog.terrain) {
+    cards.push(brushFromTerrain(terrain));
+  }
+  for (const prefab of catalog.prefabs) {
+    cards.push(brushFromPrefab(prefab, prefab.id === forestId));
+  }
+  cards.sort((a, b) => brushRank(a) - brushRank(b) || a.title.localeCompare(b.title, "ko"));
+  return cards;
+}
+
+function brushFromTerrain(card: TerrainCard): BrushCard {
+  const use = useFromTerrain(card);
+  const short = shortPaletteName(card.name);
+  const title = terrainBrushTitle(card.kind, use, short);
+  return {
+    id: card.id,
+    title,
+    subtitle: title === short ? paletteUseLabel(use) : short,
+    badge: card.kind === "autotile" ? "auto" : null,
+    use,
+    kind: card.kind,
+    paintTile: card.paintTile,
+    terrain: card,
+  };
+}
+
+function brushFromPrefab(card: PrefabCard, forest: boolean): BrushCard {
+  const use = classifyPaletteUse({ name: card.name, id: card.id, role: card.role, tags: [...card.tags, ...card.themes] });
+  const short = shortPaletteName(card.name);
+  return {
+    id: card.id,
+    title: forest ? "숲 심기" : short,
+    subtitle: forest ? "나무·덤불" : `${card.roleLabel} · ${card.width}×${card.height}`,
+    badge: "stamp",
+    use: forest ? "decor" : use,
+    kind: "prefab",
+    paintTile: card.paintTile,
+    prefab: card,
+  };
+}
+
+function terrainBrushTitle(kind: TerrainCardKind, use: PaletteUseGroupId, short: string): string {
+  if (short === "길 포석") return "포석 길";
+  if (kind === "autotile" && use === "water" && /강|운하/.test(short)) return "강 그리기";
+  if ((kind === "autotile" || kind === "group") && use === "earth" && short.length > 0 && short.length <= 8 && !/브러시|그리기/.test(short)) {
+    return `${short} 브러시`;
+  }
+  return short;
+}
+
+function useFromTerrain(card: TerrainCard): PaletteUseGroupId {
+  const fromName = classifyPaletteUse({ name: card.name, id: card.autotileGroupId ?? card.tileGroupId ?? card.id });
+  if (fromName !== "special") return fromName;
+  if (card.chip === "water") return "water";
+  if (card.chip === "road") return "path";
+  if (card.chip === "wall" || card.chip === "roof" || card.chip === "fence") return "structure";
+  if (card.chip === "ground") return "earth";
+  return "special";
+}
+
+function pickForestKit(cards: readonly PrefabCard[]): string | null {
+  let best: { readonly id: string; readonly score: number } | null = null;
+  for (const card of cards) {
+    const tree = card.tags.includes("tree") || /나무|숲|수풀|덤불/.test(`${card.name} ${card.tags.join(" ")}`);
+    if (!tree) continue;
+    const area = Math.max(1, card.width) * Math.max(1, card.height);
+    if (area < 4 || area > 30) continue;
+    const score = Math.abs(area - 12);
+    if (!best || score < best.score) best = { id: card.id, score };
+  }
+  return best?.id ?? null;
+}
+
+function brushRank(card: BrushCard): number {
+  const dungeon = /던전|dungeon/.test(`${card.title} ${card.subtitle}`);
+  const lead = card.title === "풀밭 브러시" ? 0
+    : card.title === "강 그리기" ? 1
+    : card.title === "포석 길" || card.title === "길 포석" ? 2
+    : card.title === "숲 심기" ? 3
+    : card.kind === "autotile" ? 10
+    : card.kind === "group" ? 16
+    : 24;
+  return lead + (dungeon ? 40 : 0);
+}
+
 /**
  * 검색은 지형 카드 → 그 밖의 묶음 → 프리팹 → 낱칸 순이다.
  * 낱칸 색인은 첫 검색에서만 만들고, 라벨·태그가 있는 칸만 담는다.

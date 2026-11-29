@@ -66,9 +66,10 @@ import { requireOccurrenceAssociations } from "@/project/spatial/domain";
 import { SPACE_TILE_PX, renderSpatialSpacesCanvas } from "@/editor/panels/spatialSpaceCanvas";
 import { mutateWorkingSpace, workingProject } from "@/editor/panels/spatialSpaceCommands";
 import { identityAuthoringController, reconstructDraft } from "./support/spatialAuthoringIdentity";
-import { clearFavoriteTilesForTest, recordRecentTile } from "@/editor/panels/tileBrushTools";
+import { clearFavoriteTilesForTest, isFavoriteTile, recordRecentTile, reloadTileShortcutsFromStorage, TILE_SHORTCUTS_STORAGE_KEY, toggleFavoriteTile } from "@/editor/panels/tileBrushTools";
 import { renderTilePalette } from "@/editor/panels/tilePalette";
-import { CARD_COLUMNS, PALETTE_CARD_ROW_PX, PALETTE_CARD_WINDOW, PALETTE_THUMB_PX, resetSmartPaletteForTests } from "@/editor/panels/tilePaletteSmart";
+import { BRUSH_CARD_ROW_PX, BRUSH_COLUMNS, PALETTE_CARD_WINDOW, PALETTE_THUMB_PX, resetSmartPaletteForTests } from "@/editor/panels/tilePaletteSmart";
+import { AI_REGION_HANDOFF_EVENT } from "@/editor/aiRegionHandoff";
 import { openResourceModal } from "@/editor/panels/resourceModal";
 import { historyHotkeyOwnedByPanel } from "@/editor/hotkeys";
 import { chooseKind, cleanupAudioManager, control, row, setupAudioManager, writeDraft } from "./helpers/audioDescriptionManager";
@@ -1735,12 +1736,15 @@ describe("editorPanelsSuite10", () => {
         vi.useRealTimers();
       });
 
-      it("opens on terrain cards and paints the autotile body with the existing connect flag", () => {
+      it("opens on brush cards and paints the autotile body with the existing connect flag", () => {
         mount(smartTileset());
-        expect(find("palette-tab-terrain")?.getAttribute("aria-selected")).toBe("true");
+        expect(find("palette-tab-brush")?.getAttribute("aria-selected")).toBe("true");
+        expect(find("palette-tab-brush")?.textContent).toBe("브러시");
+        expect(find("palette-tab-tiles")?.textContent).toBe("낱장 타일(고급)");
         expect(find("tile-palette")).toBeNull();
-        const card = find("palette-terrain-auto:dirt-road");
-        expect(card?.querySelector(".palette-card-name")?.textContent).toBe("조선 흙길");
+        const card = find("palette-brush-auto:dirt-road");
+        expect(card?.querySelector(".palette-card-name")?.textContent).toContain("흙길");
+        expect(card?.textContent).toContain("경계 자동");
         const sprite = card?.querySelector<HTMLElement>(".palette-card-sprite");
         expect(sprite?.getAttribute("style")).toContain(`calc(-1 * ${PALETTE_THUMB_PX}px)`);
         expect(sprite?.getAttribute("style")).not.toContain("100%");
@@ -1755,40 +1759,43 @@ describe("editorPanelsSuite10", () => {
         });
       });
 
-      it("filters terrain chips down to water", () => {
+      it("filters use chips down to water", () => {
         mount(smartTileset());
-        find("palette-terrain-chip-water")?.click();
-        expect(find("palette-terrain-group:pond")).not.toBeNull();
-        expect(find("palette-terrain-auto:dirt-road")).toBeNull();
+        find("palette-use-chip-water")?.click();
+        expect(find("palette-brush-group:pond")).not.toBeNull();
+        expect(find("palette-brush-auto:dirt-road")).toBeNull();
       });
 
       it("stamps a prefab and toggles it off", () => {
         mount(smartTileset());
-        find("palette-tab-prefab")?.click();
-        find("palette-prefab-giwa-house")?.click();
+        find("palette-brush-giwa-house")?.click();
         expect(editorState.get().activePaletteStamp).toMatchObject({ kitId: "giwa-house", width: 1, height: 1 });
         expect(editorState.get().tool).toBe("paint");
-        find("palette-prefab-giwa-house")?.click();
+        expect(find("palette-brush-giwa-house")?.textContent).toContain("한 번에 배치");
+        find("palette-brush-giwa-house")?.click();
         expect(editorState.get().activePaletteStamp).toBeNull();
       });
 
       it("lists a recently picked tile and selects it through the shared tile path", () => {
         mount(smartTileset());
         recordRecentTile(4);
-        find("palette-tab-recent")?.click();
-        expect(find("palette-recent-4")?.textContent).toContain("기와 조각");
+        find("palette-use-chip-all")?.click();
+        expect(find("palette-recent-4")?.getAttribute("title")).toContain("기와 조각");
         find("palette-recent-4")?.click();
         expect(editorState.get().selectedTile).toBe(4);
         expect(editorState.get().activePaletteStamp).toBeNull();
       });
 
-      it("keeps the raw grid, category select, and its own search on the individual tab", () => {
+      it("keeps the raw grid and category select on the advanced tab, with named groups in front", () => {
         mount(smartTileset());
         find("palette-tab-tiles")?.click();
         expect(find("tile-palette")).not.toBeNull();
+        expect(find("tile-palette")?.classList.contains("palette-raw-sheet")).toBe(true);
         expect(find("tile-category-select")).not.toBeNull();
         expect(find("tile-search-input")).not.toBeNull();
-        expect(find("palette-catalog-search")).toBeNull();
+        expect(find("palette-catalog-search")).not.toBeNull();
+        expect(find("palette-adv-tile-1")?.textContent).toContain("흙길");
+        expect(find("palette-adv-group-earth")).not.toBeNull();
       });
 
       it("ranks a prefab hit before an individual tile in search results", () => {
@@ -1806,15 +1813,16 @@ describe("editorPanelsSuite10", () => {
         expect(find("palette-search-summary")?.textContent).toContain("프리팹");
       });
 
-      it("virtualizes a long prefab list to the first window", () => {
+      it("virtualizes a long brush list to the first window", () => {
         mount(smartTileset(80));
-        find("palette-tab-prefab")?.click();
         const body = find("palette-smart-body");
         expect(body?.clientHeight ?? 0).toBe(0);
         expect(host.querySelectorAll(".palette-card").length).toBeLessThanOrEqual(PALETTE_CARD_WINDOW);
         expect(host.querySelectorAll(".palette-card").length).toBeGreaterThan(0);
-        const rows = Math.ceil(80 / CARD_COLUMNS);
-        expect(host.querySelector<HTMLElement>(".palette-card-spacer")?.style.height).toBe(`${rows * PALETTE_CARD_ROW_PX - 4}px`);
+        const count = Number(host.querySelector<HTMLElement>(".palette-card-spacer")?.dataset.itemCount ?? "0");
+        const rows = Math.ceil(count / BRUSH_COLUMNS);
+        expect(count).toBeGreaterThan(80);
+        expect(host.querySelector<HTMLElement>(".palette-card-spacer")?.style.height).toBe(`${rows * BRUSH_CARD_ROW_PX - 4}px`);
       });
 
       it("falls back to the raw grid when the tileset has no catalog", () => {
@@ -1833,11 +1841,48 @@ describe("editorPanelsSuite10", () => {
         vi.advanceTimersByTime(120);
         expect(find("palette-search-results")).not.toBeNull();
 
-        find("palette-tab-prefab")?.click();
-        expect(find("palette-tab-prefab")?.getAttribute("aria-selected")).toBe("true");
+        find("palette-tab-tiles")?.click();
+        expect(find("palette-tab-tiles")?.getAttribute("aria-selected")).toBe("true");
         expect(find("palette-search-results")).toBeNull();
-        expect(find("palette-smart")?.dataset.paletteView).toBe("prefab");
-        expect(find("palette-prefab-giwa-house")).not.toBeNull();
+        expect(find("palette-advanced")?.dataset.paletteView).toBe("tiles");
+        expect(find("palette-adv-tile-1")).not.toBeNull();
+      });
+
+      it("stores favorites and offers a tile menu that asks the assistant only when a region is selected", () => {
+        toggleFavoriteTile(4);
+        expect(JSON.parse(localStorage.getItem(TILE_SHORTCUTS_STORAGE_KEY) ?? "{}").favorites).toContain(4);
+        reloadTileShortcutsFromStorage();
+        expect(isFavoriteTile(4)).toBe(true);
+        clearFavoriteTilesForTest();
+        expect(localStorage.getItem(TILE_SHORTCUTS_STORAGE_KEY)).toBeNull();
+        expect(isFavoriteTile(4)).toBe(false);
+
+        mount(smartTileset());
+        find("palette-tab-tiles")?.click();
+        const tile = find("palette-adv-tile-1");
+        expect(tile).not.toBeNull();
+        tile?.dispatchEvent(new MouseEvent("mouseenter", { bubbles: true }));
+        expect(document.querySelector("[data-testid='palette-tile-tooltip']")?.textContent).toContain("흙길");
+
+        const handoffs: Event[] = [];
+        const onHandoff = (event: Event): void => { handoffs.push(event); };
+        window.addEventListener(AI_REGION_HANDOFF_EVENT, onHandoff);
+        tile?.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: 24, clientY: 32 }));
+        const fill = document.querySelector<HTMLButtonElement>("[data-testid='palette-menu-fill']");
+        expect(fill?.classList.contains("is-disabled")).toBe(true);
+        expect(fill?.title).toContain("영역");
+        fill?.click();
+        expect(handoffs).toHaveLength(0);
+
+        const mapId = editorState.get().currentMapId ?? store.getCurrent().startMapId;
+        editorState.set({ currentMapId: mapId, selection: { mapId, x: 2, y: 3, width: 4, height: 5 } });
+        tile?.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: 24, clientY: 32 }));
+        document.querySelector<HTMLButtonElement>("[data-testid='palette-menu-select']")?.click();
+        expect(editorState.get().selectedTile).toBe(1);
+        tile?.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: 24, clientY: 32 }));
+        document.querySelector<HTMLButtonElement>("[data-testid='palette-menu-fill']")?.click();
+        expect(handoffs).toHaveLength(1);
+        window.removeEventListener(AI_REGION_HANDOFF_EVENT, onHandoff);
       });
 
       it("retains auxiliary relief-side-panel in left-palette-root across smart tab switches", () => {
@@ -1847,9 +1892,8 @@ describe("editorPanelsSuite10", () => {
         relief.hidden = true;
         host.append(relief);
 
-        find("palette-tab-prefab")?.click();
         find("palette-tab-tiles")?.click();
-        find("palette-tab-terrain")?.click();
+        find("palette-tab-brush")?.click();
 
         expect(find("relief-side-panel")).toBe(relief);
         expect(host.querySelectorAll('[data-testid="palette-work-shell"]')).toHaveLength(1);

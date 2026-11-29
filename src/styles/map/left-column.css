@@ -77,6 +77,17 @@
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-work-pane:has(> .tile-section-head) > [data-testid="palette-event-pane"] {
   flex: 1 1 0; min-height: 0;
 }
+/* 낱장 탭의 칸 격자는 이름 있는 묶음 뒤에 남겨 두되 자리를 차지하지 않는다. */
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-work-pane:has(> .tile-section-head) > .chipset-sheet.palette-raw-sheet {
+  flex: 0 0 auto;
+  height: 0;
+  min-height: 0;
+  max-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
 .tile-section-head { display: flex; align-items: center; gap: 6px; flex: none; min-height: 24px; padding: 6px 8px 2px; }
 .tile-section-title {
   display: flex; align-items: center; gap: 4px; flex: 1; min-width: 0;
@@ -114,11 +125,17 @@
 .tile-view-filters[hidden] { display: none; }
 .tile-brush-settings { display: flex; flex-direction: column; gap: 4px; flex: none; padding: 4px 2px 6px; border-radius: 8px; background: var(--bg-inset); }
 
-/* 카드는 목업처럼 그림만 — 이름은 카드 title·스크린 리더 이름으로 남는다. */
+/* 옛 카드는 그림만 보였다. 브러시·낱장 이름은 화면에 남긴다. */
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-card-name { display: none; }
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-brush-card .palette-card-name,
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-brush-badge,
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-brush-sub,
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-adv-label { display: block; }
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-card { padding: 2px; }
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-card-window,
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-card-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-card-window.is-brush,
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-card-grid.is-brush { grid-template-columns: minmax(0, 1fr); gap: 6px; }
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-smart-tabs { background: transparent; padding: 0 6px; }
 
 /* 폰 폭: 펼친 왼쪽 열(aside)이 캔버스 위에 덮도록 기준 상자를 만든다 — 덮는 규칙은 18-assistant-deck.css(vm-qa15 묶음 1). */

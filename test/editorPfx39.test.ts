@@ -84,7 +84,7 @@ import { tileLayerHome } from "@/editor/tileLayerClassification";
 import { tileBackingTile } from "@/editor/tileLayerPolicy";
 import { COMBINED_TOWN_TILESET_ID, TILE } from "@/project/defaults/constants";
 import { withRetiredEasyRpgTilesets } from "./support/retiredEasyRpgTilesets";
-import { autotilePaintTile, classifyTerrainChip, paletteCatalogFor, paletteHasSmartCatalog, prefabChips, prefabThumbTiles, searchPaletteCatalog } from "@/editor/panels/tilePaletteCatalog";
+import { autotilePaintTile, classifyPaletteUse, classifyTerrainChip, paletteBrushCards, paletteCatalogFor, paletteHasSmartCatalog, prefabChips, prefabThumbTiles, searchPaletteCatalog, shortPaletteName } from "@/editor/panels/tilePaletteCatalog";
 import { createBeodeulCityTileset } from "@/project/defaults/beodeulCity";
 import { createJoseonBaramTileset } from "@/project/defaults/joseonBaram";
 import { autotileRepresentativeTile, buildCustomPaletteModel, buildGridPaletteModel, CUSTOM_PALETTE_MIN_CELL_SIZE, makeCustomPalette, makeGridPalette, GRID_PALETTE_COLUMNS, gridPaletteDisplayTile } from "@/editor/panels/tilePaletteGrid";
@@ -3483,9 +3483,18 @@ describe("editorPanelsSuite25", () => {
         });
 
         it("builds beodeul prefabs and a named road card", () => {
-          const catalog = paletteCatalogFor(createBeodeulCityTileset());
+          const tileset = createBeodeulCityTileset();
+          const catalog = paletteCatalogFor(tileset);
           expect(catalog.prefabs.length).toBeGreaterThan(100);
           expect(catalog.terrain.some((card) => card.name.includes("버들항 길"))).toBe(true);
+          expect(shortPaletteName("버들항 · 풀밭")).toBe("풀밭");
+          expect(classifyPaletteUse({ name: "모랫길", tags: ["sand"] })).toBe("earth");
+          expect(classifyPaletteUse({ name: "길 포석" })).toBe("path");
+          expect(classifyPaletteUse({ name: "알 수 없는 칸" })).toBe("special");
+          const brushes = paletteBrushCards(tileset);
+          expect(brushes.slice(0, 4).map((card) => card.title)).toEqual(expect.arrayContaining(["풀밭 브러시", "강 그리기", "포석 길"]));
+          expect(brushes.some((card) => card.title === "숲 심기" && card.badge === "stamp")).toBe(true);
+          expect(brushes.find((card) => card.title === "강 그리기")?.badge).toBe("auto");
         });
       });
     });
