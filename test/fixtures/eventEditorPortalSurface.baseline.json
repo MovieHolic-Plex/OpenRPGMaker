@@ -3178,7 +3178,7 @@
    "input": 21,
    "label": 23,
    "legend": 5,
-   "option": 125,
+   "option": 129,
    "path": 1,
    "polyline": 1,
    "section": 1,
@@ -3368,7 +3368,7 @@
   },
   "selectOptions": {
    "event-page-move-route-graphic-select": [
-    "<83개>",
+    "<87개>",
     "",
     "tex_oprn_charset_fallen_mirror1"
    ],
@@ -3444,7 +3444,7 @@
    "드묾",
    "말 거리",
    "매우 자주",
-   "모습(직접 입력)Actor# (Actor)Actor# (Actor)Actor# (Actor)Actor# (Actor)Animal (Animal)Monster# (Monster)Monster# (Monster)Monster# (Monster)Object# (Object)Object# (Object)People# (People)People# (People)People# (People)People# (People)People# (People)Template (Template)Vehicles (Vehicles)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)scarloxy-charset-people# (Scarloxy)scarloxy-charset-people# (Scarloxy)chicken (Farm)cow (Farm)Monster# (Monster)Monster# (Monster)Monster# (Monster)dawning-skybirds (Monster)chips-# (Monster)chips-# (Monster)chips-# (Monster)chips-# (Monster)chips-# (Monster)chips-# (Monster)chips-# (Monster)chips-# (Monster)Wizarding# (Wizarding)Wizarding# (Wizarding)Wizarding# (Wizarding)Wizarding# (Wizarding)Wizarding# (Wizarding)Heroes# (Heroes)Modern# (Modern)Modern# (Modern)Modern# (Modern)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)FallenMirror# (OPRN 기물)People# (People)",
+   "모습(직접 입력)Actor# (Actor)Actor# (Actor)Actor# (Actor)Actor# (Actor)Animal (Animal)Monster# (Monster)Monster# (Monster)Monster# (Monster)Object# (Object)Object# (Object)People# (People)People# (People)People# (People)People# (People)People# (People)Template (Template)Vehicles (Vehicles)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)scarloxy-charset-people# (Scarloxy)scarloxy-charset-people# (Scarloxy)chicken (Farm)cow (Farm)Monster# (Monster)Monster# (Monster)Monster# (Monster)dawning-skybirds (Monster)chips-# (Monster)chips-# (Monster)chips-# (Monster)chips-# (Monster)chips-# (Monster)chips-# (Monster)chips-# (Monster)chips-# (Monster)Wizarding# (Wizarding)Wizarding# (Wizarding)Wizarding# (Wizarding)Wizarding# (Wizarding)Wizarding# (Wizarding)Heroes# (Heroes)Modern# (Modern)Modern# (Modern)Modern# (Modern)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)FallenMirror# (OPRN 기물)People# (People)",
    "모습: People# (People)",
    "반복 실행",
    "보통",
@@ -3559,6 +3559,10 @@
    "event-graphic-resource-tex_oprn_charset_scarloxy_people12",
    "event-graphic-resource-tex_oprn_charset_scarloxy_people13",
    "event-graphic-resource-tex_oprn_charset_scarloxy_people14",
+   "event-graphic-resource-tex_oprn_charset_scarloxy_people15",
+   "event-graphic-resource-tex_oprn_charset_scarloxy_people16",
+   "event-graphic-resource-tex_oprn_charset_scarloxy_people17",
+   "event-graphic-resource-tex_oprn_charset_scarloxy_people18",
    "event-graphic-resource-tex_oprn_charset_scarloxy_people2",
    "event-graphic-resource-tex_oprn_charset_scarloxy_people3",
    "event-graphic-resource-tex_oprn_charset_scarloxy_people4",
@@ -3641,7 +3645,7 @@
    "primary"
   ],
   "tags": {
-   "button": 95,
+   "button": 99,
    "details": 2,
    "div": 16,
    "fieldset": 2,
@@ -3652,7 +3656,7 @@
    "p": 3,
    "path": 1,
    "section": 1,
-   "span": 84,
+   "span": 88,
    "summary": 2,
    "svg": 1
   },
@@ -3733,6 +3737,10 @@
    "event-graphic-resource-tex_oprn_charset_scarloxy_people12": "button",
    "event-graphic-resource-tex_oprn_charset_scarloxy_people13": "button",
    "event-graphic-resource-tex_oprn_charset_scarloxy_people14": "button",
+   "event-graphic-resource-tex_oprn_charset_scarloxy_people15": "button",
+   "event-graphic-resource-tex_oprn_charset_scarloxy_people16": "button",
+   "event-graphic-resource-tex_oprn_charset_scarloxy_people17": "button",
+   "event-graphic-resource-tex_oprn_charset_scarloxy_people18": "button",
    "event-graphic-resource-tex_oprn_charset_scarloxy_people2": "button",
    "event-graphic-resource-tex_oprn_charset_scarloxy_people3": "button",
    "event-graphic-resource-tex_oprn_charset_scarloxy_people4": "button",
@@ -3846,6 +3854,10 @@
    "event-graphic-resource-tex_oprn_charset_scarloxy_people12": "button[button]{}",
    "event-graphic-resource-tex_oprn_charset_scarloxy_people13": "button[button]{}",
    "event-graphic-resource-tex_oprn_charset_scarloxy_people14": "button[button]{}",
+   "event-graphic-resource-tex_oprn_charset_scarloxy_people15": "button[button]{}",
+   "event-graphic-resource-tex_oprn_charset_scarloxy_people16": "button[button]{}",
+   "event-graphic-resource-tex_oprn_charset_scarloxy_people17": "button[button]{}",
+   "event-graphic-resource-tex_oprn_charset_scarloxy_people18": "button[button]{}",
    "event-graphic-resource-tex_oprn_charset_scarloxy_people2": "button[button]{}",
    "event-graphic-resource-tex_oprn_charset_scarloxy_people3": "button[button]{}",
    "event-graphic-resource-tex_oprn_charset_scarloxy_people4": "button[button]{}",
@@ -3907,8 +3919,8 @@
    "태그, 쉼표로 구분",
    "패턴"
   ],
-  "testidCount": 115,
-  "controlCount": 105,
+  "testidCount": 119,
+  "controlCount": 109,
   "classCount": 39,
   "rootCount": 1
  },

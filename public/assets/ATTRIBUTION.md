@@ -226,6 +226,12 @@ source expands mechanically to a complete grid, with no shape generation or twee
 - Runtime portraits: `shared/portraits/fp-*/{bust,full}-base.png` (64 PNGs across 32 characters).
 - Pairing: `src/assets/sharedCharacterGraphics.json` (`tex_oprn_charset_fantasy_people1..4`) and `src/assets/sharedPortraitAssets.ts` (`FANTASY_PEOPLE_PORTRAIT_SETS`).
 
+### ScarloxyPeople 15–18 Paired 1:1 Facesets & 5-Expression Bust Portraits (2026-11-29)
+
+- 32 empty-handed 24×32 12-frame walking sprites (`generated/charsets/ScarloxyPeople15.png`–`ScarloxyPeople18.png`) authored via `char-gen-v2` (`gemini-4-carbon`, 2-stage mechanical + blind canary QA locked) on Scarloxy MPWSP01 CC-BY-4.0 proportions (Ismael Garcia).
+- Paired 5-expression 64×64 pixel-art dialogue busts (`shared/portraits/sc-*/bust-{base,happy,sad,angry,surprised}.png`, 160 PNGs; 16-color indexed quantize, binary alpha, Astra cast-portrait Stage-1 + blind canary VQA locked) and zero-resize 1:1 48×48 close-up faces (`generated/faceset/missing-scarloxy-people1.png` and `missing-scarloxy-people2.png`, `#82b9e4` backdrop, sliced via `node scripts/slice-faceset-sheets.mjs`).
+- Pairing: `src/assets/scarloxyPeopleCharsets.json`, `src/assets/sharedCharacterGraphics.json` (`tex_oprn_charset_scarloxy_people15..18`), and `src/assets/sharedPortraitAssets.ts` (`CAST_PORTRAIT_SETS`).
+
 
 ## Generated bust and full-body portraits for the common expression library (2026-10-01)
 

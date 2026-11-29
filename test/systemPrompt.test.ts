@@ -305,8 +305,8 @@ describe("genreLockCharsets", () => {
       const sheet5 = SCARLOXY_PEOPLE_CHARSET_SEMANTICS.filter((entry) => entry.textureKey === "tex_oprn_charset_scarloxy_people5").map((entry) => entry.characterIndex);
       expect(sheet5).toEqual([0, 1, 2, 3, 4, 5, 7]);
       expect(SCARLOXY_PEOPLE_CHARSET_SEMANTICS.some((entry) => entry.tags?.some((tag) => tag === "scarloxy-student-gakuran" || tag === "scarloxy-captain"))).toBe(false);
-      // 1~10 시트 68칸 + 갤러리 4 합성 22칸(시트 11~13) + 아스트라 캐스트 시트 14 의 4칸(#3225)
-      expect(SCARLOXY_PEOPLE_CHARSET_SEMANTICS).toHaveLength(94);
+      // 1~10 시트 68칸 + 갤러리 4 합성 22칸(시트 11~13) + 아스트라 캐스트 시트 14 의 4칸(#3225) + Scarloxy 32종(시트 15~18)
+      expect(SCARLOXY_PEOPLE_CHARSET_SEMANTICS).toHaveLength(126);
     });
   });
 });
