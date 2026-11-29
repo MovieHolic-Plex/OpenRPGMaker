@@ -4,6 +4,7 @@
 
 import { transferDetachedDraftMemory } from "@/editor/detachedDraftMemory";
 import { cloneProjectForMutation, finishProjectMutation } from "@/project/projectClone";
+import { registerLazyMaps, unregisterLazyMaps } from "@/project/lazyTilesetRead";
 import { assertSpatialToolChange } from "./spatialToolState";
 import { ToolError } from "./types";
 import { ProjectFormatError } from "@/project/io/errors";
@@ -24,7 +25,71 @@ import type { ChangeSummary } from "./types";
 // structuredClone 해서 createDraft 한 번이 1.4~2.1s 였다(타일셋 복제 1.8s, 나머지 0.2s). 바로 깔기 주문 하나가
 // 도구 두세 개를 돌리면 편집기가 그만큼 멈췄다. 읽힌 타일셋은 그 자리에서 복제되므로 도구가 draft 의 타일셋을
 // 고쳐도 원본은 안전하다. 커밋 직전 finishDraftTilesets 가 사전을 보통 객체로 확정한다.
-export function createDraft(project: Project): Project {
+export interface CreateDraftOptions {
+  /**
+   * true 면 `project.maps` 를 지연 복제 사전으로 만든다 — 도구가 실제로 읽는 맵만 복제하고
+   * 건드리지 않은 맵은 `finishDraftMaps` 에서 원본 객체로 확정한다.
+   * 호출자가 커밋 뒤 `before` 프로젝트를 폐기할 때만 켠다(데모 굽기 등). 기본 false.
+   */
+  readonly lazyMaps?: boolean;
+}
+
+const lazyMapOriginals = new WeakMap<object, Project["maps"]>();
+
+function cloneSingleMap(source: GameMap): GameMap {
+  const cloned = structuredClone(mapWithoutTileBuffers(source)) as GameMap;
+  copyTileBuffers(source, cloned);
+  return cloned;
+}
+
+function lazyMapDictionary(originals: Project["maps"]): Project["maps"] {
+  const dictionary: Project["maps"] = {};
+  const settle = (id: string, value: GameMap): void => {
+    Object.defineProperty(dictionary, id, { value, writable: true, enumerable: true, configurable: true });
+  };
+  for (const id of Object.keys(originals)) {
+    Object.defineProperty(dictionary, id, {
+      enumerable: true,
+      configurable: true,
+      get(): GameMap {
+        const copy = cloneSingleMap(originals[id]!);
+        settle(id, copy);
+        return copy;
+      },
+      set(value: GameMap) {
+        settle(id, value);
+      },
+    });
+  }
+  lazyMapOriginals.set(dictionary, originals);
+  registerLazyMaps(dictionary, originals);
+  return dictionary;
+}
+
+/**
+ * `createDraft(..., { lazyMaps: true })` 의 지연 맵 사전을 보통 객체로 확정한다.
+ * 도구가 끝날 때까지 읽지 않은 맵은 복제하지 않고 원본 객체를 그대로 가리키게 된다.
+ */
+export function finishDraftMaps(draft: Project): void {
+  const maps = draft.maps;
+  const originals = lazyMapOriginals.get(maps);
+  if (!originals) return;
+  lazyMapOriginals.delete(maps);
+  unregisterLazyMaps(maps);
+  for (const id of Object.keys(maps)) {
+    if (Object.getOwnPropertyDescriptor(maps, id)?.get) {
+      Object.defineProperty(maps, id, { value: originals[id]!, writable: true, enumerable: true, configurable: true });
+    }
+  }
+}
+
+export function createDraft(project: Project, options: CreateDraftOptions = {}): Project {
+  if (options.lazyMaps) {
+    const clone = cloneProjectForMutation({ ...project, maps: {} });
+    clone.maps = lazyMapDictionary(project.maps);
+    transferDetachedDraftMemory(project, clone);
+    return clone;
+  }
   const maps: Record<string, GameMap> = {};
   for (const [id, map] of Object.entries(project.maps)) maps[id] = mapWithoutTileBuffers(map);
   const clone = cloneProjectForMutation({ ...project, maps });
@@ -95,6 +160,7 @@ export function tileChangedMapIds(before: Project, after: Project): readonly str
   const ids: string[] = [];
   for (const [id, afterMap] of Object.entries(after.maps)) {
     const beforeMap = before.maps[id];
+    if (beforeMap === afterMap) continue;
     if (!beforeMap || tileBuffersDiffer(beforeMap, afterMap)) ids.push(id);
   }
   return ids;
@@ -370,6 +436,8 @@ export interface CommitOptions {
   readonly skipRoundtrip?: boolean;
   /** 있으면 클러스터 규칙은 이 맵만 검사한다. */
   readonly clusterMapIds?: readonly string[];
+  /** true 면 매 호출 전체 projectLint 를 건너뛴다(assertSpatialToolChange 는 그대로 돈다). 수백 회 연속 호출하는 데모 굽기용. */
+  readonly skipLint?: boolean;
 }
 
 // 커밋 게이트: draft에 projectLint를 돌려 차단 error가 있으면 반영 거부.
@@ -382,6 +450,7 @@ export function commitChangeset(draft: Project, baseline?: Project, options: Com
     const issue: LintIssue = { severity: "error", code: error instanceof ToolError ? error.code : "spatial-invalid", message: error.message };
     return { ok: false, issues: [issue], blocking: [issue] };
   }
+  if (options.skipLint) return { ok: true, issues: [], blocking: [] };
   const lintOptions = {
     ...(options.skipRoundtrip ? { skipRoundtrip: true } : {}),
     ...(options.clusterMapIds ? { clusterMapIds: options.clusterMapIds } : {}),

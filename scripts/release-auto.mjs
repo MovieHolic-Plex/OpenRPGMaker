@@ -229,15 +229,20 @@ function propose(args) {
   const scratch = join(tmpdir(), "oprn-release-next");
   if (existsSync(scratch)) rmSync(scratch, { recursive: true, force: true });
   git(["worktree", "prune"]);
-  git(["worktree", "add", "--force", "-B", PROPOSE_BRANCH, scratch, base]);
+  // 전체 워킹 트리(수 GB)를 체크아웃하지 않고 릴리스 파일 3개만 sparse-checkout 한다 — write-tree 해시는 전체 트리와 동일하다.
+  git(["worktree", "add", "--no-checkout", "--force", "-B", PROPOSE_BRANCH, scratch, base]);
   let tree;
   try {
+    git(["-C", scratch, "sparse-checkout", "set", "--no-cone", "/package.json", "/package-lock.json", "/CHANGELOG.md"]);
+    git(["-C", scratch, "checkout", "--force", PROPOSE_BRANCH]);
+    const touched = ["package.json", "CHANGELOG.md"];
     bumpManifestVersion(scratch, "package.json", version, next, 1);
     if (existsSync(join(scratch, "package-lock.json"))) {
       bumpManifestVersion(scratch, "package-lock.json", version, next, 2);
+      touched.push("package-lock.json");
     }
     writeChangelog(scratch, notes);
-    git(["-C", scratch, "add", "-A"]);
+    git(["-C", scratch, "add", "--", ...touched]);
     tree = git(["-C", scratch, "write-tree"]);
     const remoteTree = git(["rev-parse", `refs/remotes/origin/${PROPOSE_BRANCH}^{tree}`], { allowFailure: true });
     if (remoteTree && remoteTree === tree) {

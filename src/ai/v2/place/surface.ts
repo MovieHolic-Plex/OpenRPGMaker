@@ -37,7 +37,7 @@ export function roadCells(project: Project, map: GameMap): Set<number> {
 /** 칩셋의 물 칸 묶음(tileGroups 역할 water)에 든 칸인가. */
 function isWaterTile(project: Project, map: GameMap, tile: number): boolean {
   if (tile < 0) return false;
-  const groups = project.tilesets[map.tilesetId]?.tileGroups ?? [];
+  const groups = readTileset(project.tilesets, map.tilesetId)?.tileGroups ?? [];
   return groups.some((g) => g.role === "water" && (g.tileIds as readonly number[] | undefined)?.includes(tile));
 }
 

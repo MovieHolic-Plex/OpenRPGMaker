@@ -4,6 +4,7 @@
 // 짝은 키트 id 로만 정한다(타일 번호를 박지 않는다): `X-open` 의 짝은 `X-closed`, 없으면 `X`. 크기가 같고 그림이 한 칸이라도 달라야 한다.
 // 런타임(문 여는 연출)과 저작 도구(문 이벤트에 「문 열기」 명령 넣기)가 같이 쓴다 — 둘이 같은 칸·같은 그림을 보게 하려고 여기 한 곳에 둔다.
 import { DOOR_OPEN_FX_ID } from "@/project/containerFx";
+import { readTileset } from "@/project/lazyTilesetRead";
 import type { Command, GameMap, Project, TilesetDef } from "@/project/types";
 
 type Cell = { readonly x: number; readonly y: number };
@@ -101,7 +102,7 @@ function fits(map: GameMap, cells: readonly KitCell[], origin: Cell, read: KitDo
  * 못 찾으면 null.
  */
 export function findKitDoor(project: Project, map: GameMap, at: Cell, read: KitDoorTileReader = baseReader(map)): KitDoorMatch | null {
-  const pairs = kitDoorPairs(project.tilesets[map.tilesetId]);
+  const pairs = kitDoorPairs(readTileset(project.tilesets, map.tilesetId));
   if (!pairs.length) return null;
   for (const cell of [at, { x: at.x, y: at.y - 1 }]) {
     for (const pair of pairs) {

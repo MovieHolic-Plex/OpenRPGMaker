@@ -16,6 +16,7 @@ import { searchResources } from "@/assets/resourceSearch";
 import { COMMAND_KINDS, CONDITION_KINDS } from "@/project/commandKindRegistry";
 import { validateConditionShape } from "@/project/io/shapeCommandFields";
 import { stripSpeakerEcho } from "@/project/dialogueSpeakerEcho";
+import { readMap } from "@/project/lazyTilesetRead";
 import type { Command, EventPage, EventPageCondition, EventPageGraphic, FaceGraphic, Project } from "@/project/types";
 import { ToolError } from "./types";
 import type { SimplePage, SimplePageChoice } from "./types";
@@ -343,7 +344,9 @@ export function usedCharsetGraphicKeysOnProject(project: {
     used.add(`${hero.characterResourceId.replace(/^oprn-charset-/u, "tex_oprn_charset_")}#${idx}`);
   }
   const except = exceptName?.trim();
-  for (const map of Object.values(project.maps)) {
+  for (const id of Object.keys(project.maps)) {
+    const map = readMap(project.maps, id);
+    if (!map) continue;
     for (const key of usedCharsetGraphicKeysOnMap({ events: map.events.filter((event) => !except || event.name?.trim() !== except) })) used.add(key);
   }
   return used;

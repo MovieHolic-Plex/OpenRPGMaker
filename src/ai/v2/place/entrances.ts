@@ -6,6 +6,7 @@ import { isPassable } from "@/project/collision";
 import { kitBaseTile } from "@/project/houseSetTiles";
 import { labelHasWord, labelNames } from "@/project/labelWords";
 import { isDoorArtCell } from "@/project/staging/doorCells";
+import { readTileset } from "@/project/lazyTilesetRead";
 import { tilesetSurface } from "@/project/tilesetSurface";
 import type { GameMap, Project, TilesetDef } from "@/project/types";
 
@@ -285,17 +286,18 @@ function entranceArtTiles(tileset: TilesetDef | undefined): ReadonlySet<number> 
 /** 이 칸(어느 층이든)에 드나드는 그림이 놓였는가. */
 export function isEntranceArt(project: Project, map: GameMap, x: number, y: number): boolean {
   if (x < 0 || y < 0 || x >= map.width || y >= map.height) return false;
-  const tiles = entranceArtTiles(project.tilesets[map.tilesetId]);
+  const ts = readTileset(project.tilesets, map.tilesetId);
+  const tiles = entranceArtTiles(ts);
   if (!tiles) return isDoorArtCell(project, map, x, y);
   const m = map as unknown as Record<string, ArrayLike<number> | undefined>;
-  const base = kitBaseTile(project.tilesets[map.tilesetId]);
+  const base = kitBaseTile(ts);
   return LAYERS.some((layer) => { const t = m[layer]?.[y * map.width + x]; return typeof t === "number" && t >= 0 && tiles.has(base(t)); });
 }
 
 /** 드나드는 그림이 놓인 칸(칸 번호 y*w+x) — 「입구 그림 옆 맨바닥에 선 이벤트」 출하 검사(judge/discoverability.ts offArtEntrances)가 맵을 한 번 훑어 읽는다. */
 export function entranceArtCells(project: Project, map: GameMap): Set<number> {
   const out = new Set<number>();
-  const tiles = entranceArtTiles(project.tilesets[map.tilesetId]);
+  const tiles = entranceArtTiles(readTileset(project.tilesets, map.tilesetId));
   if (tiles && !tiles.size) return out;
   for (let y = 0; y < map.height; y++) for (let x = 0; x < map.width; x++) if (isEntranceArt(project, map, x, y)) out.add(y * map.width + x);
   return out;
