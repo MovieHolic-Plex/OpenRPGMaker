@@ -165,13 +165,20 @@ async function computePerDemoKeys(demoIds) {
 
   const keys = new Map();
   let fallbackFiles = null;
-  for (const demoId of demoIds) {
-    const inputs = new Set();
-    try {
-      await graphInputsForDemo(demoId, inputs);
-    } catch (error) {
-      if (process.env.CI) throw error;
-      inputs.clear();
+  const perDemoInputs = await Promise.all(
+    demoIds.map(async (demoId) => {
+      const inputs = new Set();
+      try {
+        await graphInputsForDemo(demoId, inputs);
+        return { demoId, inputs, error: null };
+      } catch (error) {
+        if (process.env.CI) throw error;
+        return { demoId, inputs: new Set(), error };
+      }
+    }),
+  );
+  for (const { demoId, inputs, error } of perDemoInputs) {
+    if (error) {
       if (!fallbackFiles) {
         console.warn(`bake:demos cache graph fallback (hashing src/**): ${error.message.split("\n")[0]}`);
         fallbackFiles = [];

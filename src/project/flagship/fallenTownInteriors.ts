@@ -57,7 +57,7 @@ type Home = {
 
 function run(project: Project, name: string, args: Record<string, unknown>): Run {
   const ctx = { project, assistantRun: false };
-  const res = runTool(ctx, name, args, { dryRun: false }) as Run;
+  const res = runTool(ctx, name, args, { dryRun: false, advisory: false, commitLint: false, shareUnchangedMaps: true }) as Run;
   if (!res.ok) throw new Error(`[fallen-town-interiors] ${name} failed: ${res.summary} ${JSON.stringify(res.issues ?? [])}`);
   Object.assign(project, ctx.project);
   return res;
@@ -297,7 +297,7 @@ export function buildFallenTownInteriors(project: Project, hubId: string, ids: {
         // 찍힌 칸 가운데 하나라도 바닥이 아니면 되돌린다.
         const before = project.maps[home.mapId]!;
         const snap = { upper: [...before.upperTiles], lowerOverlay: before.lowerOverlayTiles ? [...before.lowerOverlayTiles] : undefined, upperOverlay: before.upperOverlayTiles ? [...before.upperOverlayTiles] : undefined };
-        const res = runTool(ctx, "stamp_object", { objectId: `kit:atlas_biome_interior/hand-interior:${kit}`, mapId: home.mapId, x, y }, { dryRun: false }) as Run;
+        const res = runTool(ctx, "stamp_object", { objectId: `kit:atlas_biome_interior/hand-interior:${kit}`, mapId: home.mapId, x, y }, { dryRun: false, advisory: false, commitLint: false, shareUnchangedMaps: true }) as Run;
         if (res.ok) {
           const after = ctx.project.maps[home.mapId]!;
           const metaD = (ctx.project.tilesets[after.tilesetId] as unknown as { tileMeta?: ({ label?: string } | null)[] }).tileMeta ?? [];

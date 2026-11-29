@@ -12,6 +12,7 @@
 //  - 이 맵의 이벤트가 changeTile 로 바꾸는 칸(베는 덤불·여는 덩굴 문)은 지나갈 수 있다고 본다 — 퍼즐 너머 관장을 입구 앞으로 끌어내면
 //    퍼즐을 건너뛴다(transferReachability.sameMapPassages 와 같은 이유). 장치를 실제로 켤 수 있는지는 자동 플레이가 본다.
 import { canMove, isPassable } from "@/project/collision";
+import { readTileset } from "@/project/lazyTilesetRead";
 import { isCounterCell, MAX_COUNTER_REACH } from "@/project/counterTiles";
 import type { GameMap, Project } from "@/project/types";
 import { playerAnchors, sameMapPassages } from "./transferReachability";
@@ -94,7 +95,7 @@ export function npcStandReach(project: Project, map: GameMap): NpcStandReach | n
   const blocked = new Set<number>();
   const passages = sameMapPassages(map);
   const reach = bfs(project, map, anchors, blocked, passages, openableCells(map));
-  const tileset = project.tilesets?.[map.tilesetId] ?? null;
+  const tileset = project.tilesets ? (readTileset(project.tilesets, map.tilesetId) ?? null) : null;
   const cache = new Map<number, { x: number; y: number } | null>();
   const frontCell = (x: number, y: number): { x: number; y: number } | null => {
     if (x < 0 || y < 0 || x >= w || y >= map.height) return null;

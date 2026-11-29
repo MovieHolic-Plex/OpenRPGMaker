@@ -48,7 +48,7 @@ export function strandedByRemoval(project: Project, mapId: string, eventId: stri
   const elsewhere = new Set<string>();
   let dynamicElsewhere = false;
   for (const [key, value] of Object.entries(project as unknown as Node)) {
-    if (key === "maps") continue;
+    if (key === "maps" || key === "tilesets" || key === "assets") continue;
     for (const id of switchesSetIn(value, project)) elsewhere.add(id);
     if (key !== "scriptLibrary" && dynamicSwitchWriterIn(value, project)) dynamicElsewhere = true;
   }

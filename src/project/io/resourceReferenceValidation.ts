@@ -42,13 +42,17 @@ import { isRetiredResourceId } from "@/assets/retiredAssets";
 import { openingMapViewResourceIds } from "@/project/openingMapView";
 import { openingStillBaseId, openingStillResourceIds } from "@/project/openingStill";
 import { interactivePropSpriteIds } from "@/project/interactiveProps";
+import { readTileset } from "@/project/lazyTilesetRead";
 
 export function collectResourceIds(project: Project): Set<string> {
   const ids = new Set<string>();
   for (const id of Object.keys(project.assets.sprites)) ids.add(id);
   for (const id of Object.keys(project.assets.uploaded)) ids.add(id);
   for (const profile of project.resourceProfiles) if (profile.assetId) ids.add(profile.assetId);
-  for (const tileset of Object.values(project.tilesets)) ids.add(tileset.image.id);
+  for (const id of Object.keys(project.tilesets)) {
+    const tileset = readTileset(project.tilesets, id);
+    if (tileset) ids.add(tileset.image.id);
+  }
   for (const asset of GENERATED_ASSET_PLAN.assets) {
     if (asset.status === "promoted") ids.add(asset.resourceId);
   }

@@ -4,6 +4,7 @@
 // 아니면 그 그림(시트 칸 또는 이식 원본)을 대상 타일셋 뒤에 이식(tileGrafts)으로 붙여 새 번호로 옮긴다. 같은 그림이
 // 이미 이식돼 있으면 그 칸을 다시 쓴다. 그래서 생성 건물(fft-*)·성채 항구 나룻배 같은 장소 안 킷도 숲마을 맵에 찍힌다.
 import { bundledChipsetFrameCount } from "@/assets/bundled";
+import { readTileset } from "./lazyTilesetRead";
 import type { GameMap, Project, TileGraft, TilesetDef } from "./types";
 
 export interface StampPattern {
@@ -112,14 +113,38 @@ export function installStampAssets(project: Project, assets: Project["assets"]["
   }
 }
 
+/** 새 이식 슬롯을 대상 타일셋에 덧붙여야 하는지 읽기 전용으로 먼저 본다(불필요한 지연 타일셋 복제 방지). */
+function needsGraftSlots(source: TilesetDef, target: TilesetDef, tiles: readonly number[]): boolean {
+  if (source.tileSize !== target.tileSize || source === target) return false;
+  const sourceGrafts = graftMap(source);
+  const targetGrafts = graftMap(target);
+  const byPicture = new Map<string, number>();
+  for (const [tile, graft] of targetGrafts) byPicture.set(`${graft.sourceChipset}:${graft.sourceTile}`, tile);
+  for (const tile of new Set(tiles)) {
+    if (tile < 0) continue;
+    const picture = pictureOf(source, sourceGrafts, tile);
+    if (!picture) continue;
+    const own = pictureOf(target, targetGrafts, tile);
+    if (own && own.chip === picture.chip && own.tile === picture.tile) continue;
+    if (target.image.id === picture.chip && picture.tile < frames(target) && !targetGrafts.has(picture.tile)) continue;
+    if (byPicture.has(`${picture.chip}:${picture.tile}`)) continue;
+    return true;
+  }
+  return false;
+}
+
 /** Stamp `pattern` (numbers of `source`) onto `map` at (x, y). The map's tileset may grow grafts. */
 export function stampPattern(project: Project, map: GameMap, source: TilesetDef, pattern: StampPattern, x: number, y: number): StampResult {
-  const target = project.tilesets[map.tilesetId];
-  if (!target) throw new Error(`맵 ${map.id} 의 타일셋 ${map.tilesetId} 이 없습니다`);
+  const readonlyTarget = readTileset(project.tilesets, map.tilesetId);
+  if (!readonlyTarget) throw new Error(`맵 ${map.id} 의 타일셋 ${map.tilesetId} 이 없습니다`);
   if (x >= map.width || y >= map.height || x + pattern.width <= 0 || y + pattern.height <= 0) {
     throw new Error(`(${x},${y}) 에 ${pattern.width}×${pattern.height} 를 놓으면 맵 ${map.width}×${map.height} 과 겹치지 않습니다`);
   }
-  const translated = translateTiles(source, target, [...pattern.lower, ...pattern.upper]);
+  const allTiles = [...pattern.lower, ...pattern.upper];
+  const target = needsGraftSlots(source, readonlyTarget, allTiles)
+    ? project.tilesets[map.tilesetId]!
+    : readonlyTarget;
+  const translated = translateTiles(source, target, allTiles);
   const lost = [...translated.map].filter(([, to]) => to < 0).map(([from]) => from);
   if (lost.length) {
     throw new Error(`${source.id} 칸 ${lost.slice(0, 8).join(", ")}${lost.length > 8 ? ` 외 ${lost.length - 8}칸` : ""} 의 그림을 찾을 수 없어 찍지 않았습니다(타일셋 칸 수 ${source.count}, 시트 칸 수를 넘음)`);

@@ -273,10 +273,10 @@ jobs:
       - name: 데스크톱 패키지 압축
         if: steps.preflight.outputs.needed == 'true'
         env:
-          # 30분 고속 릴리스용: 레벨 1(고속 LZMA2) + 12스레드(40코어 mdc2-heavy 에서 3타깃 병렬 = 36스레드)로 압축 시간을 절반 이하로 줄인다.
+          # 30분 고속 릴리스용: 레벨 1(고속 LZMA2) + 16스레드(40코어 mdc2-heavy 에서 7z 사용 타깃은 win-nsis·win-portable 2개 = 32스레드, AppImage mksquashfs 여유 8코어).
           ELECTRON_BUILDER_COMPRESSION_LEVEL: 1
           SEVENZIP_MEMUSE: 2g
-          SEVENZIP_THREADS: 12
+          SEVENZIP_THREADS: 16
         run: |
           set -euo pipefail
           printf '%s\n' '{"type":"commonjs"}' > "$ELECTRON_BUILDER_CACHE/package.json"
@@ -339,30 +339,36 @@ jobs:
           mkdir -p "$RUNNER_TEMP/eb-linux" "$RUNNER_TEMP/eb-win-nsis" "$RUNNER_TEMP/eb-win-portable"
 
           (
+            t0=$SECONDS
             export TMPDIR="$RUNNER_TEMP/eb-linux"
             ELECTRON_BUILDER_7ZIP_PATH="$wrapper" npx --no-install electron-builder \
               --config scripts/electron-builder.config.mjs --publish never \
               --linux AppImage --x64 \
               -c.directories.output=dist-packages-linux
+            echo "[timing] linux AppImage: $((SECONDS - t0))s"
           ) > "$RUNNER_TEMP/eb-linux.log" 2>&1 &
           pid_linux=$!
 
           (
+            t0=$SECONDS
             export TMPDIR="$RUNNER_TEMP/eb-win-nsis"
             ELECTRON_BUILDER_7ZIP_PATH="$wrapper" npx --no-install electron-builder \
               --config scripts/electron-builder.config.mjs --publish never \
               --win nsis --x64 \
               -c.directories.output=dist-packages-win-nsis \
               '-c.nsis.artifactName=OPRN.Studio-Setup-${version}.${ext}'
+            echo "[timing] win nsis: $((SECONDS - t0))s"
           ) > "$RUNNER_TEMP/eb-win-nsis.log" 2>&1 &
           pid_nsis=$!
 
           (
+            t0=$SECONDS
             export TMPDIR="$RUNNER_TEMP/eb-win-portable"
             ELECTRON_BUILDER_7ZIP_PATH="$wrapper" npx --no-install electron-builder \
               --config scripts/electron-builder.config.mjs --publish never \
               --win portable --x64 \
               -c.directories.output=dist-packages-win-portable
+            echo "[timing] win portable: $((SECONDS - t0))s"
           ) > "$RUNNER_TEMP/eb-win-portable.log" 2>&1 &
           pid_portable=$!
 
@@ -450,8 +456,9 @@ jobs:
           for f in "$out"/latest.yml "$out"/latest-linux.yml "$out"/OPRN.Studio-Setup-*.exe.blockmap; do
             if [[ -s "$f" ]]; then feed+=("$f"); fi
           done
-          # 자산 9개(약 4.2GB)를 직렬로 올리면 2분 넘게 걸린다. 서로 다른 파일명이므로 최대 4개씩 병렬 업로드하고,
-          # 일시 오류는 자산별 3회까지 재시도한다. 하나라도 실패하면 스텝이 실패해 초안으로 남는다.
+          # 자산 9개(대용량 6개 ~4.1GB + 업데이트 파일 3개)는 GitHub Release 스트림당 속도 제한(~15MB/s)에 걸린다.
+          # 4병렬이면 대용량 6개가 2배치(46s+47s=98s)로 나뉜다(2026-11-29 v0.441.1 실측) — 9병렬로 한 배치에 올려 ~50초로 줄인다.
+          # 일시 오류는 자산별 3회까지 재시도하며, 하나라도 실패하면 스텝이 실패해 초안으로 남는다.
           assets=("${files[@]}" "${stable[@]}" "${feed[@]}")
           upload_one() {
             local file="$1"
@@ -469,7 +476,7 @@ jobs:
             echo "::error::업로드 실패: $file" >&2
             return 1
           }
-          max_parallel=4
+          max_parallel=9
           pids=()
           upload_status=0
           for asset in "${assets[@]}"; do

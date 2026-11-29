@@ -12,6 +12,7 @@
 //   3) 길: 치워서 연 칸에는 그 맵의 길 재료로 길을 깐다(길이 있는 맵만).
 // 맞는 자리가 맵에 하나도 없을 때만 거절한다.
 import { isPassable, passabilityOf } from "@/project/collision";
+import { readTileset } from "@/project/lazyTilesetRead";
 import { kitBaseTile } from "@/project/houseSetTiles";
 import { objectBaseLabel } from "@/project/objectFootprint";
 import { checkKitPlacement, checkReliefPlacement } from "@/project/kitPlacementRules";
@@ -326,7 +327,7 @@ function siteChecker(project: Project, map: GameMap, ts: TilesetDef, b: Building
 
 /** 그 건물이 설 수 없는 까닭을 자리마다 센 표(맵 전체) — «왜 이 맵에는 자리가 없는가» 를 잴 때. */
 export function buildingSiteReasons(project: Project, map: GameMap, b: BuildingStamp): Record<string, number> {
-  const ts = project.tilesets[map.tilesetId];
+  const ts = readTileset(project.tilesets, map.tilesetId);
   const out: Record<string, number> = {};
   if (!ts) return out;
   const { check } = siteChecker(project, map, ts, b);
@@ -343,7 +344,7 @@ export function buildingSiteReasons(project: Project, map: GameMap, b: BuildingS
  * 맞는 자리가 맵에 없으면 ToolError(code building-site) — 까닭과 걸어서 닿는 가장 가까운 땅을 적는다.
  */
 export function chooseBuildingSite(project: Project, map: GameMap, b: BuildingStamp, x: number, y: number): BuildingSite {
-  const ts = project.tilesets[map.tilesetId];
+  const ts = readTileset(project.tilesets, map.tilesetId);
   if (!ts) return { x, y, fronts: [], ways: [] };
   const { s, check, site } = siteChecker(project, map, ts, b);
   const { W, H } = s, pw = b.pattern.width, ph = b.pattern.height;
@@ -377,7 +378,7 @@ export function chooseBuildingSite(project: Project, map: GameMap, b: BuildingSt
 
 /** 찍기 전에: 발자국 아래 2~4층을 걷고(걸친 나무·소품·숲 머리는 그림 한 점을 통째로), 문 앞 길을 막은 나무·소품을 걷는다. 조수가 읽는 알림 줄. */
 export function clearBuildingSite(project: Project, map: GameMap, b: BuildingStamp, site: BuildingSite): { notes: string[]; cleared: number; opened: number[] } {
-  const ts = project.tilesets[map.tilesetId];
+  const ts = readTileset(project.tilesets, map.tilesetId);
   if (!ts) return { notes: [], cleared: 0, opened: [] };
   const index = pictureIndex(ts), W = map.width, H = map.height;
   const { pattern } = b, pw = pattern.width;
@@ -451,7 +452,7 @@ export function clearBuildingSite(project: Project, map: GameMap, b: BuildingSta
 /** 찍은 뒤: 치워서 연 문 앞 길에 그 맵의 길 재료로 길을 깔고, 여덟 걸음 안에 길이 있으면 거기까지 잇는다(길이 있는 맵 · 경사로 칸은 빼고). 깐 칸 수. */
 export function paveBuildingWays(project: Project, map: GameMap, site: BuildingSite, opened: readonly number[]): { paved: number; note?: string } {
   if (!opened.length) return { paved: 0 };
-  const W = map.width, ts = project.tilesets[map.tilesetId];
+  const W = map.width, ts = readTileset(project.tilesets, map.tilesetId);
   const lay = tilesetSurface(ts).lay;
   const fill = CONSTRUCTION_TOOLS_V3.find((tool) => tool.name === "fill_region");
   const front = site.fronts[0];

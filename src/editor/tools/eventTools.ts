@@ -2465,7 +2465,7 @@ function nearestPassableCellWhere(
     for (const key of cells) componentCache.set(key, cells.length);
     return cells.length;
   };
-  const tileset = project.tilesets?.[map.tilesetId];
+  const tileset = project.tilesets ? readTileset(project.tilesets, map.tilesetId) : undefined;
   const tileLabelAt = (layer: readonly number[] | undefined, idx: number): { label: string; star: boolean } => {
     const tileId = layer && idx >= 0 && idx < layer.length ? (layer[idx] ?? 0) : 0;
     if (!(tileId > 0)) return { label: "", star: false };
@@ -2586,7 +2586,7 @@ function transferEndpoint(
   // 문·계단·길 그림이 아닌 물건(수정·이끼·버섯 덩이…) 위 출입구는 «물건을 밟으면 순간 이동»으로 읽힌다(2026-10-25 J25: 동굴 1층 입구가 발광 이끼 위).
   const onProp = (x: number, y: number): boolean => {
     const idx = y * map.width + x;
-    const tileset = project.tilesets[map.tilesetId];
+    const tileset = readTileset(project.tilesets, map.tilesetId);
     return [map.upperTiles?.[idx], map.upperOverlayTiles?.[idx]].some((tile) => {
       if (typeof tile !== "number" || tile < 0) return false;
       const label = tileset?.tileMeta?.[tile]?.label ?? "";

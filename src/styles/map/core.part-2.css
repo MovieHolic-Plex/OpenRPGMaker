@@ -375,8 +375,8 @@ body.palette-select-keeps-scroll .chipset-sheet.tile-palette {
 /* 임시 세션은 오류가 아니다 — 빨강 대신 중립 정보 톤. */
 .persistence-mode-banner.is-save-skipped {
   align-items: center;
-  background: var(--bg-inset);
-  color: var(--text-1);
+  background: transparent;
+  color: var(--text-2);
   display: flex;
   gap: 8px;
   justify-content: center;
@@ -454,7 +454,7 @@ body.palette-select-keeps-scroll .chipset-sheet.tile-palette {
    높이 측정이 한 프레임 늦어도 「AI 설정 열기」가 클릭된다. */
 .image-generation-notice {
   align-items: center;
-  background: var(--bg-inset);
+  background: transparent;
   box-sizing: border-box;
   color: var(--text-1);
   flex-wrap: wrap;
@@ -472,7 +472,7 @@ body.palette-select-keeps-scroll .chipset-sheet.tile-palette {
 }
 
 .image-generation-notice-text {
-  min-width: 0;
+  display: none;
 }
 
 .image-generation-notice-action {

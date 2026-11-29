@@ -84,7 +84,7 @@ import { tileLayerHome } from "@/editor/tileLayerClassification";
 import { tileBackingTile } from "@/editor/tileLayerPolicy";
 import { COMBINED_TOWN_TILESET_ID, TILE } from "@/project/defaults/constants";
 import { withRetiredEasyRpgTilesets } from "./support/retiredEasyRpgTilesets";
-import { autotilePaintTile, classifyTerrainChip, paletteCatalogFor, paletteHasSmartCatalog, prefabChips, prefabThumbTiles, searchPaletteCatalog } from "@/editor/panels/tilePaletteCatalog";
+import { autotilePaintTile, brushPreviewMosaic, classifyPaletteUse, classifyTerrainChip, paletteBrushCards, paletteCatalogFor, paletteHasSmartCatalog, prefabChips, prefabThumbTiles, representativeMaterials, searchPaletteCatalog, shortPaletteName } from "@/editor/panels/tilePaletteCatalog";
 import { createBeodeulCityTileset } from "@/project/defaults/beodeulCity";
 import { createJoseonBaramTileset } from "@/project/defaults/joseonBaram";
 import { autotileRepresentativeTile, buildCustomPaletteModel, buildGridPaletteModel, CUSTOM_PALETTE_MIN_CELL_SIZE, makeCustomPalette, makeGridPalette, GRID_PALETTE_COLUMNS, gridPaletteDisplayTile } from "@/editor/panels/tilePaletteGrid";
@@ -3504,9 +3504,57 @@ describe("editorPanelsSuite25", () => {
         });
 
         it("builds beodeul prefabs and a named road card", () => {
-          const catalog = paletteCatalogFor(createBeodeulCityTileset());
+          const tileset = createBeodeulCityTileset();
+          const catalog = paletteCatalogFor(tileset);
           expect(catalog.prefabs.length).toBeGreaterThan(100);
           expect(catalog.terrain.some((card) => card.name.includes("버들항 길"))).toBe(true);
+          expect(shortPaletteName("버들항 · 풀밭")).toBe("풀밭");
+          expect(classifyPaletteUse({ name: "모랫길", tags: ["sand"] })).toBe("earth");
+          expect(classifyPaletteUse({ name: "길 포석" })).toBe("path");
+          expect(classifyPaletteUse({ name: "알 수 없는 칸" })).toBe("special");
+          expect(classifyPaletteUse({ name: "붉은 벽돌 벽", tags: ["brick"] })).toBe("structure");
+          expect(representativeMaterials(tileset, "earth").length).toBeLessThanOrEqual(6);
+          const englishGrass = {
+            id: "english-grass",
+            name: "English grass",
+            count: 2,
+            tileSize: 16,
+            tilesPerRow: 2,
+            image: { id: "english-grass", type: "bundled" as const },
+            kind: "custom" as const,
+            passability: [],
+            priority: [],
+            terrain: [],
+            tileMeta: [
+              { label: "Grass", tags: ["grass"] },
+              { label: "바닥", role: "floor", tags: ["floor"] },
+            ],
+          } as TilesetDef;
+          expect(representativeMaterials(englishGrass, "earth").map((item) => item.label)).toContain("Grass");
+          expect(representativeMaterials(englishGrass, "path").map((item) => item.label)).toContain("바닥");
+          expect(representativeMaterials(tileset, "water").length).toBeLessThanOrEqual(3);
+          expect(representativeMaterials(tileset, "path").length).toBeLessThanOrEqual(4);
+          const brushes = paletteBrushCards(tileset);
+          expect(brushes.slice(0, 4).map((card) => card.title)).toEqual(expect.arrayContaining(["풀밭", "강", "포석길"]));
+          expect(brushes.some((card) => card.title === "숲" && card.badge === "stamp")).toBe(true);
+          expect(brushes.find((card) => card.title === "강")?.badge).toBe("auto");
+          expect(new Set(brushes.map((card) => card.title)).size).toBe(brushes.length);
+          expect(brushes.every((card) => [...card.title].length <= 6 && !card.title.includes("\n"))).toBe(true);
+          const byTitle = (title: string) => brushes.find((card) => card.title === title);
+          const grass = brushPreviewMosaic(tileset, byTitle("풀밭")!);
+          const grassTiles = new Set(grass.tiles);
+          expect(grass.overlays.some((tile) => tile >= 0)).toBe(true);
+          const river = brushPreviewMosaic(tileset, byTitle("강")!);
+          const riverWater = river.tiles.filter((tile) => !grassTiles.has(tile));
+          expect(river.tiles.some((tile) => grassTiles.has(tile))).toBe(true);
+          expect(new Set(riverWater).size).toBeGreaterThan(1);
+          expect(river.columns).toBeGreaterThan(grass.columns);
+          const path = brushPreviewMosaic(tileset, byTitle("포석길")!);
+          expect(path.tiles.some((tile) => grassTiles.has(tile))).toBe(true);
+          expect(new Set(path.tiles.filter((tile) => !grassTiles.has(tile))).size).toBeGreaterThan(1);
+          const forest = brushPreviewMosaic(tileset, byTitle("숲")!);
+          expect(forest.tiles.some((tile) => grassTiles.has(tile))).toBe(true);
+          expect((forest.stacks ?? []).reduce((count, pile) => count + pile.length, 0)).toBeGreaterThan(8);
         });
       });
     });
