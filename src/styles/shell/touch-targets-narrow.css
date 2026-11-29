@@ -1,11 +1,6 @@
-/* 편집기 포인터 표적 바닥. 넓은 화면의 크롬도 24px 아래로 내려가지 않는다.
-   height 가 더 작아도 min-height 가 이긴다. 휴대 폭은 아래 미디어에서 32px. */
-.event-editor button,
-.event-editor summary,
-.database-modal-window button,
+/* 셸 포인터 표적 바닥. 이벤트·자료집·맵 단추는 각 표면 시트가 24px 를 갖는다. */
 .oprn-menu-bar button,
-.studio-tool-button,
-.fmh-mode-btn {
+.studio-tool-button {
   min-height: 24px;
 }
 

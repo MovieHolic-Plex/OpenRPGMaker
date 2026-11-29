@@ -7,6 +7,11 @@
    4) 사이드 도크(.is-docked): 모든 해상도에서 48px 중앙 정렬 아이콘 레일
    ========================================================================= */
 
+/* 자료집 포인터 표적 바닥. */
+.database-modal-window button {
+  min-height: 24px;
+}
+
 /* container for width query — window itself becomes container */
 .database-modal-backdrop .database-modal-window {
   container-type: inline-size;

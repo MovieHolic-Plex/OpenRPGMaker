@@ -1,9 +1,7 @@
 {
  "entry": "src/styles/index.css",
  "file": "src/styles/map/floating-minimap-hud.css",
- "contested": {
-  "cfc13708885f": ".fmh-mode-btn|min-height  (경쟁 2)"
- },
+ "contested": {},
  "winners": {
   "004f827f2ddd": "[map] none",
   "0052939e96e7": "[map] 10.5px",

@@ -57,6 +57,7 @@
   "1ab684326966": "[event] var(--text-2)",
   "1ba5ed77bcf2": "[event] ellipsis",
   "1bc8e81e17a9": "[event] center",
+  "1d28b81e95b5": "[event] 24px",
   "1d638c593cf9": "[event] 0",
   "1dc7efd8ef75": "[event] 2px 0 3px",
   "1ea35af406ed": "[event] grid",
@@ -414,6 +415,7 @@
   "f9f7bc79b283": "[event] absolute",
   "fae479f33545": "[event] center",
   "fe4f7b4e3d3a": "[event] 6px",
-  "fe8855e7b92f": "[event] 100%"
+  "fe8855e7b92f": "[event] 100%",
+  "ffba2494172a": "[event] 24px"
  }
 }
