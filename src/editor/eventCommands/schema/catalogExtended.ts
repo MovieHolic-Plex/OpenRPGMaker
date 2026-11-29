@@ -433,3 +433,14 @@ defineCommand({
   },
   summary: (c) => `엔딩 「${str(c.title) || "제목 없음"}」`,
 });
+
+defineCommand({
+  kind: "pluginCommand",
+  family: "system",
+  label: "플러그인 명령",
+  fields: {
+    pluginId: f.text("플러그인 ID"),
+    commandId: f.text("명령 ID"),
+  },
+  summary: (c) => `플러그인 ${str(c.pluginId) || "(미선택)"} · ${str(c.commandId) || "(명령 없음)"}`,
+});

@@ -134,6 +134,7 @@ describe("eventEditorCommandLabels", () => {
     "planSchedule",
     "runSchedule",
     "script",
+    "pluginCommand",
     "battleProcessing",
     "learnSkill",
     "changeExp",

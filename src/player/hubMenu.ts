@@ -29,9 +29,11 @@ import { resolvePlayResolution } from "@/project/playResolution";
 import { resolveTerms } from "@/project/terms";
 import type { PlaySession } from "@/project/session";
 import type { ActorInitialEquipment, ActorRecord, Project } from "@/project/types";
+import { getSessionPluginHost } from "@/player/plugins/pluginHost";
+import { renderPluginUiNode } from "@/player/plugins/uiRenderer";
 
-/** 허브가 그리는 쪽. hub 는 첫 화면, generic 은 옛 상세 목록을 같은 틀에 담은 쪽. */
-export type HubPage = "hub" | "items" | "skills" | "equipment" | "status" | "generic";
+/** 허브가 그리는 쪽. hub 는 첫 화면, plugin 은 플러그인 커스텀 탭, generic 은 옛 상세 목록을 같은 틀에 담은 쪽. */
+export type HubPage = "hub" | "items" | "skills" | "equipment" | "status" | "plugin" | "generic";
 
 /** 허브 메뉴를 쓸 게임인가. 기본으로 켜진다(옛 프로젝트·내보낸 게임도) — 「옛 메뉴」(menuLayout legacy)를 고른 게임과
  *  배우 파티로 싸우지 않는 게임(몬스터 파티·연애·전투 없는 이야기)은 자기 메뉴(옛 틀)를 쓴다. */
@@ -156,11 +158,15 @@ export type HubMenuOptions = PlayerStatusMenuOptions & {
   readonly hubCand: number;
   /** 스킬·장비·상태 쪽이 보이는 동료. */
   readonly hubActorId?: string;
+  /** 열린 플러그인 메뉴 탭(Phase 2). */
+  readonly hubPluginTab?: { readonly pluginId: string; readonly tabId: string };
   readonly hubActions: {
     /** 칸을 누르면: 커서만 옮기는 칸(격자·후보)은 처음 누를 때 커서만, 같은 칸을 다시 누르면 실행. */
     readonly focus: (key: string) => void;
     readonly openPage: (command: StatusMenuCommandId, actorId?: string) => void;
+    readonly openPluginTab?: (pluginId: string, tabId: string) => void;
     readonly back: () => void;
+    readonly refresh?: () => void;
   };
 };
 
@@ -176,7 +182,7 @@ export function renderHubMenu(options: HubMenuOptions): HTMLElement {
   const snapshot = createPlayerStatusMenuSnapshot(project, session, { waitModeEnabled: options.waitModeEnabled ?? true });
   const growthTabs = options.selectedCommand === "skills" && Boolean(options.skillActorId)
     && Boolean(createStatusMenuDetail(statusMenuDetailOptions(options, "skills")).tabs?.length);
-  const page = hubPageFor(options, growthTabs);
+  const page: HubPage = options.mode === "function" && options.hubPluginTab ? "plugin" : hubPageFor(options, growthTabs);
   const panel = document.createElement("div");
   panel.className = "main-menu hub-menu";
   panel.setAttribute("role", "dialog");
@@ -208,6 +214,7 @@ export function renderHubMenu(options: HubMenuOptions): HTMLElement {
   else if (page === "skills") drawSkills(ctx);
   else if (page === "equipment") drawEquipment(ctx);
   else if (page === "status") drawStatus(ctx);
+  else if (page === "plugin") drawPluginTab(ctx);
   else drawGeneric(ctx);
 
   // 알림 줄 — 사용 결과·거절 사유(컨트롤러 rejectInput 도 이 칸에 쓴다).
@@ -419,9 +426,13 @@ function drawHub(ctx: Ctx): void {
   const commands = listStatusMenuCommandIds(project, session);
   const tiles = HUB_TILE_COMMANDS.filter((command) => commands.includes(command));
   const others = commands.filter((command) => !isHubTileCommand(command));
+  const pluginTabs = getSessionPluginHost(session)?.listMenuTabs() ?? [];
+  const totalSysBtns = others.length + pluginTabs.length;
   const party = snapshot.partyRows.slice(0, 4);
   const n = Math.max(1, party.length);
-  const sysH = tall ? (others.length > 5 ? 54 : 44) : (H < 252 ? (others.length > 5 ? 60 : 50) : (others.length > 5 ? 64 : 54));
+  const sysH = tall
+    ? (totalSysBtns > 5 ? 58 : 44)
+    : (H < 252 ? (totalSysBtns > 5 ? 64 : 50) : (totalSysBtns > 5 ? 68 : 54));
   let cx: number, cy: number, cw: number, ch: number, tx: number, ty: number, tw: number, th: number, sx: number, sy: number, sw: number, sh: number;
   if (!tall) {
     // 동료가 적으면 카드를 넓히지 않고(혼자면 판 절반이 빈다) 그 자리를 오른쪽 칸에 준다.
@@ -483,6 +494,18 @@ function drawHub(ctx: Ctx): void {
     button.dataset.testid = `hub-sys-${command}`;
     button.textContent = statusMenuCommandLabel(command, options.waitModeEnabled ?? true, project);
     if (command === "to-title") button.classList.add("destructive");
+    btns.append(button);
+  });
+  pluginTabs.forEach((entry, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.hubK = `p${index}`;
+    button.dataset.testid = `plugin-menu-tab-${entry.pluginId}-${entry.tab.id}`;
+    button.dataset.playInputOwner = "play-ui";
+    button.textContent = entry.tab.label;
+    button.style.boxShadow = "inset 0 0 0 1px var(--hub-accent-line)";
+    button.style.color = "var(--hub-accent)";
+    bind(button, () => options.hubActions.openPluginTab?.(entry.pluginId, entry.tab.id));
     btns.append(button);
   });
   sys.append(btns);
@@ -789,6 +812,51 @@ function drawStatus(ctx: Ctx): void {
   }
 }
 
+
+function drawPluginTab(ctx: Ctx): void {
+  const { options, board } = ctx;
+  const { project, session, hubPluginTab } = options;
+  const pluginHost = getSessionPluginHost(session);
+  const entry = hubPluginTab
+    ? pluginHost?.listMenuTabs().find((t) => t.pluginId === hubPluginTab.pluginId && t.tab.id === hubPluginTab.tabId)
+    : undefined;
+  drawHead(ctx, entry?.tab.label ?? "플러그인", false);
+  const y0 = M + 22;
+  const holder = box(ctx, "hub-plugin", M, y0, board.w - 2 * M, board.h - y0 - M);
+  holder.dataset.testid = "plugin-menu-tab-body";
+  holder.dataset.playInputOwner = "play-ui";
+  holder.style.padding = "6px 8px";
+  holder.style.overflowY = "auto";
+  holder.style.scrollbarWidth = "none";
+  if (!pluginHost || !entry) {
+    const empty = document.createElement("div");
+    empty.className = "sm faint";
+    empty.textContent = "표시할 플러그인 내용이 없습니다.";
+    holder.append(empty);
+    return;
+  }
+  const allowedAssets = new Set(Object.keys(project.assets.uploaded));
+  const node = pluginHost.renderMenuTab(entry.pluginId, entry.tab.id, allowedAssets);
+  if (!node) {
+    const empty = document.createElement("div");
+    empty.className = "sm faint";
+    empty.textContent = "표시할 플러그인 내용이 없습니다.";
+    holder.append(empty);
+    return;
+  }
+  holder.append(
+    renderPluginUiNode(node, {
+      surface: "hub",
+      project,
+      provenanceLabel: entry.pluginName,
+      resolveResourceUrl: (id) => project.assets.uploaded[id]?.dataUrl,
+      onAction: (actionId, payload) => {
+        pluginHost.dispatchMenuTabAction(entry.pluginId, entry.tab.id, actionId, payload);
+        options.hubActions.refresh?.();
+      },
+    }),
+  );
+}
 
 function drawGeneric(ctx: Ctx): void {
   const { options, board } = ctx;

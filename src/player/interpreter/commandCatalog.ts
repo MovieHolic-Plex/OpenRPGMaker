@@ -1,4 +1,6 @@
 import { applyJournalLine } from "./journalCommands";
+import { executePluginCommand } from "./pluginCommand";
+import { getSessionPluginHost } from "@/player/plugins/pluginHost";
 import { normalizeLiftRide } from "@/project/eventCommands/liftRide";
 import { isParticlePreset, normalizeParticleDurationMs, normalizeParticleSizePercent, normalizeShakeDirection } from "@/project/eventCommands/cinematicStaging";
 import { playerChoiceText } from "@/project/choiceText";
@@ -1005,6 +1007,7 @@ export function executeCommand(
       killParty(state);
       return pause("gameOver", { kind: "gameOver", message: command.message, ...(command.gameOverId ? { gameOverId: command.gameOverId } : {}) });
     case "triggerEnding":
+      getSessionPluginHost(state.session)?.dispatchHook("onEnding", { endingId: command.endingId });
       return triggerEnding(state, frame, command.endingId);
     case "gameOver":
       return pause("gameOver", { kind: "gameOver", ...(command.gameOverId ? { gameOverId: command.gameOverId } : {}) });
@@ -1307,6 +1310,8 @@ export function executeCommand(
     }
     case "script":
       return executeScriptCommand(state, frame, command, executeCommand);
+    case "pluginCommand":
+      return executePluginCommand(state, frame, command, executeCommand);
     default:
       console.warn("[interpreter] 알 수 없는 command kind, 이벤트 중단");
       return { kind: "done" };

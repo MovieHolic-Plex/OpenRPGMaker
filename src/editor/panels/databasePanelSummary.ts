@@ -67,6 +67,7 @@ function recordCollectionForTab(tab: DatabaseTab): DatabaseCollection | undefine
     case "system":
     case "menuSystem":
     case "terms":
+    case "plugins":
     case "terrain":
     case "tilesets":
     case "variables":

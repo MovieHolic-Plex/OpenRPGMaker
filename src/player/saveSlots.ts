@@ -117,6 +117,8 @@ import { placeableDropItemId, placeableKey, type PlaceableObjectState } from "@/
 import { parseVehicleSessionState } from "@/project/vehicles";
 import { normalizeSceneLine, resolveVnExtras, saveSceneLine } from "@/project/vnExtras";
 import { normalizeJournalLines } from "@/project/storyJournal";
+import { normalizeGlobalPluginMetaMap, normalizePluginStateMap } from "@/project/plugins/validate";
+import type { GlobalPluginMetaMap } from "@/project/plugins/types";
 import { normalizeBestiarySession } from "@/project/bestiary";
 import { currentObjective } from "@/player/zoneFeedback";
 import { decodeMapBackgroundFlow, encodeMapBackgroundFlow } from "@/project/mapBackground";
@@ -292,6 +294,7 @@ export type SaveSnapshot = {
     readonly scheduleUses?: PlaySession["scheduleUses"];
     readonly scheduleRun?: PlaySession["scheduleRun"];
     readonly storyJournal?: PlaySession["storyJournal"];
+    readonly pluginState?: PlaySession["pluginState"];
     readonly bestiary?: PlaySession["bestiary"];
     readonly teleportPoints?: PlaySession["teleportPoints"];
     readonly playTimeSeconds?: number;
@@ -404,6 +407,35 @@ export function clearRecordKey(): string {
   const pinned = publicationSaveKey("auto");
   if (pinned) return pinned.replace(/:save-slot:v6:auto$/u, ":clear-record:v1");
   return `${saveSlotStorageNamespace ?? "oprn"}:clear-record:v1`;
+}
+
+/** 플러그인 회차 전역 메타 상태(뉴게임+·업적·최고기록) 키 — 게임별 독립 네임스페이스. */
+export function pluginGlobalMetaKey(): string {
+  const pinned = publicationSaveKey("auto");
+  if (pinned) return pinned.replace(/:save-slot:v6:auto$/u, ":plugin-meta:v1");
+  return `${saveSlotStorageNamespace ?? "oprn"}:plugin-meta:v1`;
+}
+
+export function readPluginGlobalMeta(storage: Storage | null = safeLocalStorage()): GlobalPluginMetaMap {
+  if (!storage) return {};
+  try {
+    const raw = storage.getItem(pluginGlobalMetaKey());
+    if (!raw) return {};
+    return normalizeGlobalPluginMetaMap(JSON.parse(raw));
+  } catch {
+    return {};
+  }
+}
+
+export function writePluginGlobalMeta(meta: GlobalPluginMetaMap, storage: Storage | null = safeLocalStorage()): boolean {
+  if (!storage) return false;
+  try {
+    const clean = normalizeGlobalPluginMetaMap(meta);
+    storage.setItem(pluginGlobalMetaKey(), JSON.stringify(clean));
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 /**
@@ -648,6 +680,7 @@ export function createSaveSnapshot(project: Project, input: PlaySession): SaveSn
       ...(session.scheduleUses && Object.keys(session.scheduleUses).length > 0 ? { scheduleUses: structuredClone(session.scheduleUses) } : {}),
       ...(session.scheduleRun ? { scheduleRun: { ...session.scheduleRun } } : {}),
       ...(session.storyJournal && session.storyJournal.length > 0 ? { storyJournal: structuredClone(session.storyJournal) } : {}),
+      ...(session.pluginState && Object.keys(session.pluginState).length > 0 ? { pluginState: structuredClone(session.pluginState) } : {}),
       ...(session.bestiary && Object.keys(session.bestiary).length > 0 ? { bestiary: structuredClone(session.bestiary) } : {}),
       ...(session.teleportPoints && session.teleportPoints.length > 0 ? { teleportPoints: structuredClone(session.teleportPoints) } : {}),
       playTimeSeconds: Math.floor(session.playTimeSeconds ?? 0),
@@ -1051,6 +1084,7 @@ export function applySaveSnapshot(project: Project, input: SaveSnapshot): PlaySe
   if (snapshot.session.scheduleUses) session.scheduleUses = structuredClone(snapshot.session.scheduleUses);
   if (snapshot.session.scheduleRun) session.scheduleRun = { ...snapshot.session.scheduleRun };
   if (snapshot.session.storyJournal) session.storyJournal = structuredClone(snapshot.session.storyJournal);
+  if (snapshot.session.pluginState) session.pluginState = structuredClone(snapshot.session.pluginState);
   if (snapshot.session.bestiary) session.bestiary = structuredClone(snapshot.session.bestiary);
   if (snapshot.session.teleportPoints) session.teleportPoints = structuredClone(snapshot.session.teleportPoints);
   if (typeof snapshot.session.playTimeSeconds === "number") session.playTimeSeconds = snapshot.session.playTimeSeconds;
@@ -1566,6 +1600,7 @@ function parseSessionRecord(session: Record<string, unknown>): ParsedSessionResu
       scheduleUses: isNestedNumberRecord(session.scheduleUses) ? session.scheduleUses : undefined,
       scheduleRun: isScheduleRun(session.scheduleRun) ? session.scheduleRun : undefined,
       storyJournal: normalizeJournalLines(session.storyJournal),
+      pluginState: normalizePluginStateMap(session.pluginState),
       bestiary: normalizeBestiarySession(session.bestiary),
       teleportPoints: Array.isArray(session.teleportPoints)
         ? session.teleportPoints.filter((p): p is NonNullable<PlaySession["teleportPoints"]>[number] =>

@@ -8,6 +8,7 @@
 import { storeProjectId, type StorePackManifest } from "@/assetStore/format";
 import { storeAnimationId, storeAppearanceId } from "@/assetStore/pack";
 import type { BattleAnimationRecord, CharacterAppearanceRecord, CharsetLabelOverride, Project, ResourceProfile, TilesetDef, UploadedAsset } from "@/project/types";
+import type { ProjectPlugin } from "@/project/plugins/types";
 
 export interface StoreAddSnapshot {
   readonly assets: Readonly<Record<string, UploadedAsset | null>>;
@@ -18,15 +19,18 @@ export interface StoreAddSnapshot {
   readonly appearances?: Readonly<Record<string, CharacterAppearanceRecord | null>>;
   /** 팩 전투 애니메이션(넣기 전 모습, 없었으면 null). 옛 되돌리기 기록에는 없다. */
   readonly animations?: Readonly<Record<string, BattleAnimationRecord | null>>;
+  /** 팩 플러그인(넣기 전 모습, 없었으면 null). */
+  readonly plugins?: Readonly<Record<string, ProjectPlugin | null>>;
 }
 
 /** 넣기가 건드릴 키 — 매니페스트만 보고 안다(넣기 전에 잡아야 하므로). */
-export function storeAddKeys(manifest: StorePackManifest, slug: string): { assetIds: string[]; tilesetIds: string[]; appearanceIds: string[]; animationIds: string[] } {
+export function storeAddKeys(manifest: StorePackManifest, slug: string): { assetIds: string[]; tilesetIds: string[]; appearanceIds: string[]; animationIds: string[]; pluginIds: string[] } {
   return {
     animationIds: (manifest.content.battleAnimations ?? []).map((record) => storeAnimationId(slug, record.id)),
     assetIds: Object.keys(manifest.content.assets).map((id) => storeProjectId(slug, id)),
     tilesetIds: Object.keys(manifest.content.tilesets).map((id) => storeProjectId(slug, id)),
     appearanceIds: (manifest.content.characters ?? []).filter((c) => c.portraits).map((c) => storeAppearanceId(slug, c.asset, c.characterIndex)),
+    pluginIds: (manifest.content.plugins ?? []).map((p) => p.id),
   };
 }
 
@@ -50,7 +54,7 @@ function withoutAppearances(project: Project, ids: ReadonlySet<string>): Project
   };
 }
 
-export function captureStoreAdd(project: Project, keys: { assetIds: readonly string[]; tilesetIds: readonly string[]; appearanceIds?: readonly string[]; animationIds?: readonly string[] }): StoreAddSnapshot {
+export function captureStoreAdd(project: Project, keys: { assetIds: readonly string[]; tilesetIds: readonly string[]; appearanceIds?: readonly string[]; animationIds?: readonly string[]; pluginIds?: readonly string[] }): StoreAddSnapshot {
   const assetSet = new Set(keys.assetIds);
   const own = <T>(record: Record<string, T>, id: string): T | null => (Object.hasOwn(record, id) ? structuredClone(record[id]!) : null);
   return {
@@ -60,6 +64,7 @@ export function captureStoreAdd(project: Project, keys: { assetIds: readonly str
     profiles: structuredClone(project.resourceProfiles.filter((profile) => profile.assetId !== undefined && assetSet.has(profile.assetId))),
     appearances: Object.fromEntries((keys.appearanceIds ?? []).map((id) => [id, structuredClone(project.database?.characterAppearances?.find((record) => record.id === id) ?? null)])),
     ...(keys.animationIds?.length ? { animations: Object.fromEntries(keys.animationIds.map((id) => [id, structuredClone(project.database?.battleAnimations?.find((record) => record.id === id) ?? null)])) } : {}),
+    ...(keys.pluginIds?.length ? { plugins: Object.fromEntries(keys.pluginIds.map((id) => [id, structuredClone((project.plugins ?? []).find((p) => p.id === id) ?? null)])) } : {}),
   };
 }
 
@@ -124,11 +129,19 @@ export function undoStoreAdd(project: Project, snapshot: StoreAddSnapshot): { ok
   const keys = new Set(Object.keys(snapshot.assets));
   project.charsetLabels = [...(project.charsetLabels ?? []).filter((label) => !keys.has(label.textureKey)), ...structuredClone(snapshot.labels)];
   project.resourceProfiles = [...project.resourceProfiles.filter((profile) => profile.assetId === undefined || !keys.has(profile.assetId)), ...structuredClone(snapshot.profiles)];
+  for (const [id, before] of Object.entries(snapshot.plugins ?? {})) {
+    const list = project.plugins ?? [];
+    const at = list.findIndex((p) => p.id === id);
+    if (before && at >= 0) list[at] = structuredClone(before);
+    else if (before) list.push(structuredClone(before));
+    else if (at >= 0) list.splice(at, 1);
+    project.plugins = list.length > 0 ? list : undefined;
+  }
   return { ok: true };
 }
 
-/** 이 상품이 프로젝트에 넣은 에셋·타일셋 id. */
-export function storeItemKeys(project: Project, slug: string): { assetIds: string[]; tilesetIds: string[]; appearanceIds: string[]; animationIds: string[] } {
+/** 이 상품이 프로젝트에 넣은 에셋·타일셋·플러그인 id. */
+export function storeItemKeys(project: Project, slug: string): { assetIds: string[]; tilesetIds: string[]; appearanceIds: string[]; animationIds: string[]; pluginIds: string[] } {
   const assetIds = Object.values(project.assets.uploaded).filter((asset) => asset.origin?.itemSlug === slug).map((asset) => asset.id);
   const assets = new Set(assetIds);
   const prefix = storeProjectId(slug, "");
@@ -137,7 +150,8 @@ export function storeItemKeys(project: Project, slug: string): { assetIds: strin
     .map((tileset) => tileset.id);
   const appearanceIds = (project.database?.characterAppearances ?? []).filter((record) => isStoreAppearance(record.id, prefix)).map((record) => record.id);
   const animationIds = (project.database?.battleAnimations ?? []).filter((record) => record.id.startsWith(`${prefix}anim-`)).map((record) => record.id);
-  return { assetIds, tilesetIds, appearanceIds, animationIds };
+  const pluginIds = (project.plugins ?? []).filter((p) => p.origin?.source === "store" && p.origin.slug === slug).map((p) => p.id);
+  return { assetIds, tilesetIds, appearanceIds, animationIds, pluginIds };
 }
 
 /** 프로젝트에서 이 상품을 뺀다(받아 둔 파일은 그대로). 쓰는 곳이 있으면 바꾸지 않는다. */
@@ -158,12 +172,17 @@ export function removeStaleStoreAssets(project: Project, staleIds: readonly stri
   return removeKeys(project, { assetIds: [...staleIds], tilesetIds });
 }
 
-function removeKeys(project: Project, keys: { assetIds: string[]; tilesetIds: string[]; appearanceIds?: string[]; animationIds?: string[] }): { ok: true; removed: number } | { ok: false; usedBy: string[] } {
+function removeKeys(project: Project, keys: { assetIds: string[]; tilesetIds: string[]; appearanceIds?: string[]; animationIds?: string[]; pluginIds?: string[] }): { ok: true; removed: number } | { ok: false; usedBy: string[] } {
   const appearances = new Set(keys.appearanceIds ?? []);
   const animations = new Set(keys.animationIds ?? []);
+  const pluginSet = new Set(keys.pluginIds ?? []);
   const ids = [...keys.assetIds, ...keys.tilesetIds, ...appearances, ...animations];
   const usedBy = storeItemUsages(withoutAppearances(project, new Set([...appearances, ...animations])), ids, new Set(keys.tilesetIds));
   if (usedBy.length > 0) return { ok: false, usedBy };
+  if (pluginSet.size > 0) {
+    const rest = (project.plugins ?? []).filter((p) => !pluginSet.has(p.id));
+    project.plugins = rest.length > 0 ? rest : undefined;
+  }
   if (animations.size > 0) project.database.battleAnimations = project.database.battleAnimations.filter((record) => !animations.has(record.id));
   if (appearances.size > 0) project.database.characterAppearances = (project.database.characterAppearances ?? []).filter((record) => !appearances.has(record.id));
   const assets = new Set(keys.assetIds);
@@ -171,5 +190,5 @@ function removeKeys(project: Project, keys: { assetIds: string[]; tilesetIds: st
   for (const id of keys.tilesetIds) delete project.tilesets[id];
   project.charsetLabels = (project.charsetLabels ?? []).filter((label) => !assets.has(label.textureKey));
   project.resourceProfiles = project.resourceProfiles.filter((profile) => profile.assetId === undefined || !assets.has(profile.assetId));
-  return { ok: true, removed: ids.length };
+  return { ok: true, removed: ids.length + pluginSet.size };
 }

@@ -84,7 +84,22 @@ export async function prepareManifestItem(
   const repository = projectRepository();
   const storedRefs = new Map<string, NonNullable<UploadedAsset["ref"]>>();
   const restoredDataUrls = new Map<string, string>();
-  const context: ApplyContext = { ...meta, storedRefs, restoredDataUrls };
+  let compilePluginSource: ApplyContext["compilePluginSource"];
+  if (manifest.content.plugins?.length) {
+    const { compilePlugin, preparePluginCompiler } = await import("@/editor/plugins/compilePlugin");
+    await preparePluginCompiler();
+    compilePluginSource = (source, existingPermissions) => {
+      const r = compilePlugin(source, { project: store.getCurrent(), existingPermissions });
+      return {
+        ok: r.ok,
+        compiled: r.compiled,
+        manifest: r.manifest,
+        sourceHash: r.sourceHash,
+        error: r.diagnostics.find((d) => d.severity === "error")?.message,
+      };
+    };
+  }
+  const context: ApplyContext = { ...meta, storedRefs, restoredDataUrls, ...(compilePluginSource ? { compilePluginSource } : {}) };
   // 복원한 dataUrl 은 캐시해 재사용한다.
   const currentTilesets = store.getCurrent().tilesets;
   const probeTilesets: Record<string, Project["tilesets"][string]> = {};
@@ -92,10 +107,10 @@ export async function prepareManifestItem(
     const existing = Object.hasOwn(currentTilesets, id) ? currentTilesets[id] : undefined;
     if (existing) probeTilesets[id] = existing;
   }
-  // 미리 돌려 보기용 빈 문서 — applyPackToProject 가 건드리는 칸(캐릭터 칸 설명·캐릭터 외형 포함)을 다 둔다.
+  // 미리 돌려 보기용 빈 문서 — applyPackToProject 가 건드리는 칸(캐릭터 칸 설명·캐릭터 외형·플러그인 포함)을 다 둔다.
   // database 를 빼면 짝 초상이 든 캐릭터 팩(char-gen 묶음 등)이 「characterAppearances」 읽기에서 죽는다(2026-10-21 실측).
   applyPackToProject({
-    tilesets: probeTilesets, assets: { uploaded: {} }, charsetLabels: [], database: { characterAppearances: [] },
+    tilesets: probeTilesets, assets: { uploaded: {} }, charsetLabels: [], database: { characterAppearances: [] }, plugins: [],
   } as unknown as Project, manifest, context);
   // 16칸(4x4) 전투 도트 시트의 칸 채움(missingCells·15번 투명). 서버도 같은 계약으로 막지만, 바꾼 스토어 주소·로컬 묶음도 여기서 거른다.
   const cellProblems = storeMonsterSheetCellProblems(manifest, await decodeMonsterSheets(manifest, blob));

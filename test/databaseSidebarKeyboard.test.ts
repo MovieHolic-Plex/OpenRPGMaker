@@ -67,6 +67,7 @@ const TAB_TESTID: Record<string, string> = {
   gameOver: "db-tab-game-over",
   characterGraphics: "db-tab-character-graphics",
   terms: "db-tab-terms",
+  plugins: "db-tab-plugins",
   switches: "db-tab-switches",
   variables: "db-tab-variables",
 };

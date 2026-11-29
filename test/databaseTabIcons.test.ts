@@ -66,7 +66,7 @@ afterEach(() => {
 describe("database tab icons", () => {
   // Break caught: a tab ships without an icon and silently falls back to a Korean letter.
   it("covers every rail tab, overview included", () => {
-    expect(RAIL_TABS.length).toBe(37);
+    expect(RAIL_TABS.length).toBe(38);
     const missing = RAIL_TABS.filter((tab) => !DATABASE_TAB_ICONS[tab]);
     expect(missing, "탭에 아이콘이 없다 — TAB_ICONS 에 추가할 것").toEqual([]);
   });

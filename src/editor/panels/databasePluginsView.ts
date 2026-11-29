@@ -1,0 +1,745 @@
+// editor/panels/databasePluginsView.ts — Plugin Manager & Phase 4 Editor Extension Hub (Database → 「플러그인」 tab).
+// Zero new CSS files needed: uses theme tokens & existing form primitives so CSS ratchets remain untouched.
+import { buildProjectPluginRecord, compilePluginAsync } from "@/editor/plugins/compilePlugin";
+import {
+  dispatchPluginEditorTabAction,
+  renderPluginEditorTab,
+  runPluginEditorAction,
+  runPluginEditorLintSync,
+  type EditorFilePickerBridge,
+} from "@/editor/plugins/editorPluginHost";
+import { renderPluginParamControl } from "@/editor/panels/eventEditor/commandBodyPlugin";
+import { renderPluginUiNode } from "@/player/plugins/uiRenderer";
+import { preloadScriptEngine } from "@/player/script/engine";
+import {
+  PLUGIN_PERMISSION_META,
+  PLUGIN_STARTER_TEMPLATES,
+  coercePluginParams,
+  diffPluginPermissions,
+  type ProjectPlugin,
+} from "@/project/plugins";
+import { store } from "@/project/store";
+import { clearChildren, el } from "@/util/dom";
+
+type DetailView = "params" | "editor" | "code";
+type GalleryCategory = "all" | "field" | "battle" | "meta" | "editor";
+
+const CATEGORY_LABELS: Record<GalleryCategory, string> = {
+  all: "전체",
+  field: "필드·생존",
+  battle: "전투",
+  meta: "메타·UI",
+  editor: "에디터(P4)",
+};
+
+let selectedPluginId: string | null = null;
+let activeDetailView: DetailView = "params";
+let statusBanner: { tone: "ok" | "error" | "info"; text: string } | null = null;
+let galleryOpen = true;
+let galleryCategory: GalleryCategory = "all";
+
+function styled<T extends HTMLElement>(node: T, rules: Partial<CSSStyleDeclaration>): T {
+  Object.assign(node.style, rules);
+  return node;
+}
+
+function makeBrowserFileBridge(): EditorFilePickerBridge {
+  return {
+    saveTextFile(name, text, mime) {
+      if (typeof document === "undefined" || typeof Blob === "undefined") return;
+      const blob = new Blob([text], { type: mime ?? "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    },
+  };
+}
+
+function setStatus(tone: "ok" | "error" | "info", text: string, rerender: () => void): void {
+  statusBanner = { tone, text };
+  rerender();
+}
+
+async function installSourceToProject(
+  source: string,
+  originSource: "local" | "template",
+  rerender: () => void,
+): Promise<void> {
+  const project = store.getCurrent();
+  const existing = project.plugins ?? [];
+  const res = await compilePluginAsync(source, { project });
+  if (!res.ok || !res.manifest) {
+    const first = res.diagnostics.find((d) => d.severity === "error");
+    setStatus("error", `컴파일 실패: ${first ? `L${first.line}: ${first.message}` : "알 수 없는 오류"}`, rerender);
+    return;
+  }
+  const prev = existing.find((p) => p.id === res.manifest!.id);
+  if (prev) {
+    const diff = diffPluginPermissions(prev.manifest.permissions, res.manifest.permissions);
+    if (diff.escalated) {
+      const ok = typeof window !== "undefined"
+        ? window.confirm(`플러그인 "${res.manifest.name}" 에 새 권한이 추가되었습니다:\n${diff.added.join(", ")}\n\n계속 업데이트할까요?`)
+        : true;
+      if (!ok) {
+        setStatus("info", "권한 상승이 취소되어 업데이트하지 않았습니다.", rerender);
+        return;
+      }
+    }
+  }
+  const record = buildProjectPluginRecord(source, res, {
+    existing: prev,
+    order: existing.length,
+    origin: { source: originSource, installedAt: new Date().toISOString() },
+  });
+  store.update(
+    (doc) => {
+      const list = doc.plugins ?? (doc.plugins = []);
+      const idx = list.findIndex((p) => p.id === record.id);
+      if (idx >= 0) list[idx] = record;
+      else list.push(record);
+    },
+    { scope: "project", label: `플러그인 설치: ${record.manifest.name}`, origin: "human" },
+  );
+  selectedPluginId = record.id;
+  setStatus("ok", `플러그인 "${record.manifest.name}" v${record.manifest.version} 설치 완료`, rerender);
+}
+
+export function renderPluginsTab(container: HTMLElement, rerender: () => void): void {
+  clearChildren(container);
+  const project = store.getCurrent();
+  const plugins = [...(project.plugins ?? [])].sort((a, b) => a.order - b.order);
+
+  if (!selectedPluginId || !plugins.some((p) => p.id === selectedPluginId)) {
+    selectedPluginId = plugins[0]?.id ?? null;
+  }
+  const selected = plugins.find((p) => p.id === selectedPluginId) ?? null;
+
+  const root = styled(el("div", { dataset: { testid: "db-plugins-view" } }), {
+    display: "flex",
+    flexDirection: "column",
+    gap: "12px",
+    padding: "12px 14px",
+  });
+
+  // ── Header toolbar ──────────────────────────────────────────────────────────
+  const topBar = styled(el("div"), {
+    display: "flex",
+    flexWrap: "wrap",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: "8px",
+  });
+  const titleBox = el("div");
+  titleBox.append(
+    styled(el("h3", { text: "플러그인 매니저 (QuickJS 샌드박스)" }), { margin: "0", fontSize: "15px" }),
+    styled(el("div", { text: "런타임 훅 · 이벤트 명령 · 선언형 HUD/메뉴 · Phase 4 에디터 확장을 안전하게 관리합니다." }), {
+      fontSize: "11.5px",
+      opacity: "0.75",
+    }),
+  );
+
+  const actions = styled(el("div"), { display: "flex", flexWrap: "wrap", gap: "6px", alignItems: "center" });
+
+  // 1. Starter templates selector
+  const tplSelect = el("select", { dataset: { testid: "plugin-template-select" } }) as HTMLSelectElement;
+  tplSelect.append(el("option", { text: "+ 스타터 플러그인 선택…", attrs: { value: "" } }));
+  for (const tpl of PLUGIN_STARTER_TEMPLATES) {
+    tplSelect.append(el("option", { text: `[${tpl.phases}] ${tpl.title}`, attrs: { value: tpl.id } }));
+  }
+  tplSelect.addEventListener("change", () => {
+    const picked = PLUGIN_STARTER_TEMPLATES.find((t) => t.id === tplSelect.value);
+    tplSelect.value = "";
+    if (picked) void installSourceToProject(picked.source, "template", rerender);
+  });
+
+  // 2. Local .ts file drop/picker
+  const fileInput = el("input", { attrs: { type: "file", accept: ".ts,.oprn-plugin.ts,.txt" }, dataset: { testid: "plugin-file-input" } }) as HTMLInputElement;
+  fileInput.style.display = "none";
+  fileInput.addEventListener("change", async () => {
+    const file = fileInput.files?.[0];
+    fileInput.value = "";
+    if (!file) return;
+    const text = await file.text();
+    await installSourceToProject(text, "local", rerender);
+  });
+  const importBtn = styled(el("button", { text: "로컬 .ts 가져오기", attrs: { type: "button" }, dataset: { testid: "plugin-import-btn" } }), {
+    padding: "5px 10px",
+    borderRadius: "6px",
+    cursor: "pointer",
+  });
+  importBtn.addEventListener("click", () => fileInput.click());
+
+  // 3. Toggle starter template gallery
+  const galleryBtn = styled(
+    el("button", {
+      text: galleryOpen ? `스타터 갤러리 접기 (${PLUGIN_STARTER_TEMPLATES.length})` : `스타터 갤러리 열기 (${PLUGIN_STARTER_TEMPLATES.length})`,
+      attrs: { type: "button" },
+      dataset: { testid: "plugin-gallery-toggle" },
+    }),
+    {
+      padding: "5px 10px",
+      borderRadius: "6px",
+      cursor: "pointer",
+    },
+  );
+  galleryBtn.addEventListener("click", () => {
+    galleryOpen = !galleryOpen;
+    rerender();
+  });
+
+  // 4. Open Asset Store (plugin filter)
+  const storeBtn = styled(el("button", { text: "스토어에서 찾기", attrs: { type: "button" }, dataset: { testid: "plugin-store-btn" } }), {
+    padding: "5px 10px",
+    borderRadius: "6px",
+    cursor: "pointer",
+  });
+  storeBtn.addEventListener("click", () => {
+    void import("@/editor/assetStore/storeWorkspace").then(({ openAssetStore }) => openAssetStore("browse"));
+  });
+
+  actions.append(tplSelect, galleryBtn, fileInput, importBtn, storeBtn);
+  topBar.append(titleBox, actions);
+  root.append(topBar);
+
+  if (statusBanner) {
+    const banner = styled(el("div", { text: statusBanner.text, dataset: { testid: "plugin-status-banner" } }), {
+      padding: "7px 10px",
+      borderRadius: "6px",
+      fontSize: "12px",
+      border: `1px solid ${statusBanner.tone === "error" ? "#f87171" : statusBanner.tone === "ok" ? "#34d399" : "#60a5fa"}`,
+      background: statusBanner.tone === "error" ? "rgba(239,68,68,0.12)" : statusBanner.tone === "ok" ? "rgba(16,185,129,0.12)" : "rgba(59,130,246,0.12)",
+    });
+    root.append(banner);
+  }
+
+  // ── Starter Template Gallery (10 built-in showcase templates) ──────────────
+  if (galleryOpen) {
+    const installedIds = new Set(plugins.map((p) => p.id));
+    const galleryBox = styled(el("div", { dataset: { testid: "plugin-starter-gallery" } }), {
+      border: "1px solid rgba(148,163,184,0.3)",
+      borderRadius: "8px",
+      padding: "10px 12px",
+      display: "flex",
+      flexDirection: "column",
+      gap: "8px",
+      background: "rgba(148,163,184,0.04)",
+    });
+
+    const galHeader = styled(el("div"), {
+      display: "flex",
+      flexWrap: "wrap",
+      alignItems: "center",
+      justifyContent: "space-between",
+      gap: "8px",
+    });
+
+    const filterRow = styled(el("div"), { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "4px" });
+    filterRow.append(styled(el("span", { text: `스타터 템플릿 (${PLUGIN_STARTER_TEMPLATES.length}종)` }), { fontWeight: "700", fontSize: "12px", marginRight: "6px" }));
+    for (const cat of ["all", "field", "battle", "meta", "editor"] as const) {
+      const active = galleryCategory === cat;
+      const chip = styled(
+        el("button", {
+          text: CATEGORY_LABELS[cat],
+          attrs: { type: "button" },
+          dataset: { testid: `plugin-gallery-cat-${cat}` },
+        }),
+        {
+          padding: "2px 8px",
+          fontSize: "11px",
+          borderRadius: "999px",
+          border: `1px solid ${active ? "var(--primary, #60a5fa)" : "rgba(148,163,184,0.35)"}`,
+          background: active ? "rgba(59,130,246,0.18)" : "transparent",
+          cursor: "pointer",
+        },
+      );
+      chip.addEventListener("click", () => {
+        galleryCategory = cat;
+        rerender();
+      });
+      filterRow.append(chip);
+    }
+
+    const bundleBtn = styled(
+      el("button", {
+        text: "추천 5종 한 번에 설치",
+        attrs: { type: "button" },
+        dataset: { testid: "plugin-install-bundle-btn" },
+      }),
+      {
+        padding: "3px 9px",
+        fontSize: "11px",
+        borderRadius: "6px",
+        cursor: "pointer",
+      },
+    );
+    bundleBtn.addEventListener("click", async () => {
+      const packIds = ["stamina-dash", "survival-hunger-torch", "roguelike-relics", "speedrun-timer", "balance-auditor"];
+      let added = 0;
+      for (const id of packIds) {
+        if ((store.getCurrent().plugins ?? []).some((p) => p.id === id)) continue;
+        const tpl = PLUGIN_STARTER_TEMPLATES.find((t) => t.id === id);
+        if (tpl) {
+          await installSourceToProject(tpl.source, "template", () => {});
+          added += 1;
+        }
+      }
+      setStatus("ok", added > 0 ? `추천 스타터 플러그인 ${added}종을 설치했습니다.` : "추천 5종이 이미 모두 설치되어 있습니다.", rerender);
+    });
+
+    galHeader.append(filterRow, bundleBtn);
+    galleryBox.append(galHeader);
+
+    const grid = styled(el("div"), {
+      display: "grid",
+      gridTemplateColumns: "repeat(auto-fill, minmax(215px, 1fr))",
+      gap: "8px",
+    });
+
+    const filtered = galleryCategory === "all"
+      ? PLUGIN_STARTER_TEMPLATES
+      : PLUGIN_STARTER_TEMPLATES.filter((t) => t.category === galleryCategory);
+
+    for (const tpl of filtered) {
+      const isInstalled = installedIds.has(tpl.id);
+      const card = styled(el("div", { dataset: { testid: `plugin-starter-card-${tpl.id}` } }), {
+        border: `1px solid ${isInstalled ? "rgba(52,211,153,0.45)" : "rgba(148,163,184,0.28)"}`,
+        borderRadius: "7px",
+        padding: "8px 10px",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "space-between",
+        gap: "6px",
+        background: isInstalled ? "rgba(16,185,129,0.06)" : "transparent",
+      });
+
+      const cardTop = el("div");
+      const metaRow = styled(el("div"), { display: "flex", justifyContent: "space-between", alignItems: "center", gap: "4px", marginBottom: "3px" });
+      metaRow.append(
+        styled(el("span", { text: CATEGORY_LABELS[tpl.category] }), {
+          fontSize: "10px",
+          padding: "1px 6px",
+          borderRadius: "999px",
+          border: "1px solid rgba(148,163,184,0.35)",
+          opacity: "0.85",
+        }),
+        styled(el("span", { text: tpl.phases }), { fontSize: "10px", opacity: "0.7" }),
+      );
+      cardTop.append(
+        metaRow,
+        styled(el("div", { text: tpl.title }), { fontWeight: "700", fontSize: "12px" }),
+        styled(el("div", { text: tpl.summary }), { fontSize: "11px", opacity: "0.78", marginTop: "2px", lineHeight: "1.35" }),
+      );
+
+      const installBtn = styled(
+        el("button", {
+          text: isInstalled ? "설치됨 · 선택" : "+ 1클릭 설치",
+          attrs: { type: "button" },
+          dataset: { testid: `plugin-starter-install-${tpl.id}` },
+        }),
+        {
+          alignSelf: "flex-start",
+          padding: "3px 8px",
+          fontSize: "11px",
+          borderRadius: "5px",
+          cursor: "pointer",
+        },
+      );
+      installBtn.addEventListener("click", () => {
+        if (isInstalled) {
+          selectedPluginId = tpl.id;
+          rerender();
+        } else {
+          void installSourceToProject(tpl.source, "template", rerender);
+        }
+      });
+
+      card.append(cardTop, installBtn);
+      grid.append(card);
+    }
+
+    galleryBox.append(grid);
+    root.append(galleryBox);
+  }
+
+  // ── Main split: list + detail ───────────────────────────────────────────────
+  const split = styled(el("div"), {
+    display: "grid",
+    gridTemplateColumns: "280px minmax(0, 1fr)",
+    gap: "12px",
+    alignItems: "start",
+  });
+
+  // Left: Plugin list
+  const listCol = styled(el("div", { dataset: { testid: "plugin-list" } }), {
+    display: "flex",
+    flexDirection: "column",
+    gap: "6px",
+  });
+
+  if (plugins.length === 0) {
+    const empty = styled(el("div"), {
+      padding: "16px",
+      borderRadius: "8px",
+      border: "1px dashed rgba(148,163,184,0.4)",
+      fontSize: "12px",
+      opacity: "0.8",
+    });
+    empty.textContent = "설치된 플러그인이 없습니다. 상단에서 스타터 템플릿을 추가하거나 .ts 파일을 가져와 보세요.";
+    listCol.append(empty);
+  } else {
+    for (let i = 0; i < plugins.length; i += 1) {
+      const p = plugins[i]!;
+      const isSelected = p.id === selected?.id;
+      const row = styled(el("div", { dataset: { testid: `plugin-row-${p.id}` } }), {
+        padding: "9px 10px",
+        borderRadius: "8px",
+        border: `1px solid ${isSelected ? "var(--primary, #60a5fa)" : "rgba(148,163,184,0.3)"}`,
+        background: isSelected ? "rgba(59,130,246,0.10)" : "rgba(148,163,184,0.06)",
+        cursor: "pointer",
+        display: "flex",
+        flexDirection: "column",
+        gap: "5px",
+      });
+      row.addEventListener("click", () => {
+        selectedPluginId = p.id;
+        rerender();
+      });
+
+      const head = styled(el("div"), { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px" });
+      const left = styled(el("div"), { display: "flex", alignItems: "center", gap: "6px", minWidth: "0" });
+      const toggle = el("input", { attrs: { type: "checkbox" }, dataset: { testid: `plugin-toggle-${p.id}` } }) as HTMLInputElement;
+      toggle.checked = p.enabled;
+      toggle.addEventListener("click", (e) => e.stopPropagation());
+      toggle.addEventListener("change", () => {
+        store.update(
+          (doc) => {
+            const target = doc.plugins?.find((item) => item.id === p.id);
+            if (target) target.enabled = toggle.checked;
+          },
+          { scope: "project", label: `플러그인 ${toggle.checked ? "켬" : "끔"}: ${p.manifest.name}`, origin: "human" },
+        );
+        rerender();
+      });
+      const nameEl = styled(el("span", { text: p.manifest.name }), { fontWeight: "700", fontSize: "12.5px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" });
+      left.append(toggle, nameEl);
+
+      const moveBtns = styled(el("div"), { display: "flex", gap: "3px" });
+      const makeOrderBtn = (label: string, delta: number, disabled: boolean) => {
+        const b = styled(el("button", { text: label, attrs: { type: "button" } }), { padding: "1px 5px", fontSize: "10px", cursor: disabled ? "default" : "pointer" }) as HTMLButtonElement;
+        b.disabled = disabled;
+        b.addEventListener("click", (e) => {
+          e.stopPropagation();
+          store.update(
+            (doc) => {
+              const sorted = [...(doc.plugins ?? [])].sort((a, c) => a.order - c.order);
+              const idx = sorted.findIndex((item) => item.id === p.id);
+              const swap = idx + delta;
+              if (idx < 0 || swap < 0 || swap >= sorted.length) return;
+              const tmp = sorted[idx]!;
+              sorted[idx] = sorted[swap]!;
+              sorted[swap] = tmp;
+              sorted.forEach((item, order) => { item.order = order; });
+              doc.plugins = sorted;
+            },
+            { scope: "project", label: `플러그인 순서 변경: ${p.manifest.name}`, origin: "human" },
+          );
+          rerender();
+        });
+        return b;
+      };
+      moveBtns.append(makeOrderBtn("↑", -1, i === 0), makeOrderBtn("↓", 1, i === plugins.length - 1));
+      head.append(left, moveBtns);
+
+      const metaLine = styled(el("div", { text: `${p.id} · v${p.manifest.version} · 권한 ${p.manifest.permissions.length}개` }), {
+        fontSize: "10.5px",
+        opacity: "0.7",
+      });
+
+      row.append(head, metaLine);
+      listCol.append(row);
+    }
+  }
+
+  // Right: Selected plugin inspector
+  const detailCol = styled(el("div"), {
+    border: "1px solid rgba(148,163,184,0.3)",
+    borderRadius: "8px",
+    padding: "12px 14px",
+    display: "flex",
+    flexDirection: "column",
+    gap: "10px",
+  });
+
+  if (!selected) {
+    detailCol.textContent = "왼쪽 목록에서 플러그인을 선택하면 파라미터 설정·에디터 도구·코드를 확인할 수 있습니다.";
+  } else {
+    renderSelectedPluginDetail(detailCol, selected, rerender);
+  }
+
+  split.append(listCol, detailCol);
+  root.append(split);
+  container.append(root);
+}
+
+function renderSelectedPluginDetail(host: HTMLElement, plugin: ProjectPlugin, rerender: () => void): void {
+  const project = store.getCurrent();
+
+  // Header + Uninstall
+  const head = styled(el("div"), { display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "8px" });
+  const titleWrap = el("div");
+  titleWrap.append(
+    styled(el("div", { text: `${plugin.manifest.name} (v${plugin.manifest.version})` }), { fontWeight: "700", fontSize: "14px" }),
+    styled(el("div", { text: plugin.manifest.description ?? "설명 없음" }), { fontSize: "12px", opacity: "0.78", marginTop: "2px" }),
+  );
+  const removeBtn = styled(el("button", { text: "제거", attrs: { type: "button" }, dataset: { testid: "plugin-remove-btn" } }), {
+    padding: "4px 9px",
+    borderRadius: "6px",
+    border: "1px solid #f87171",
+    color: "#f87171",
+    background: "transparent",
+    cursor: "pointer",
+  });
+  removeBtn.addEventListener("click", () => {
+    store.update(
+      (doc) => {
+        const rest = (doc.plugins ?? []).filter((p) => p.id !== plugin.id);
+        doc.plugins = rest.length > 0 ? rest : undefined;
+      },
+      { scope: "project", label: `플러그인 제거: ${plugin.manifest.name}`, origin: "human" },
+    );
+    selectedPluginId = null;
+    setStatus("info", `플러그인 "${plugin.manifest.name}" 을(를) 제거했습니다.`, rerender);
+  });
+  head.append(titleWrap, removeBtn);
+  host.append(head);
+
+  // Permission badges
+  const permRow = styled(el("div"), { display: "flex", flexWrap: "wrap", gap: "5px" });
+  for (const perm of plugin.manifest.permissions) {
+    const info = PLUGIN_PERMISSION_META[perm];
+    const chip = styled(el("span", { text: `${info.labelKo} (${perm})` }), {
+      fontSize: "10.5px",
+      padding: "2px 7px",
+      borderRadius: "999px",
+      border: `1px solid ${info.risk === "high" ? "#f87171" : info.risk === "medium" ? "#fbbf24" : "rgba(148,163,184,0.45)"}`,
+    });
+    permRow.append(chip);
+  }
+  host.append(permRow);
+
+  // Sub-tab bar
+  const subBar = styled(el("div"), { display: "flex", gap: "6px", borderBottom: "1px solid rgba(148,163,184,0.28)", paddingBottom: "8px" });
+  const subTabs: Array<{ id: DetailView; label: string }> = [
+    { id: "params", label: "파라미터 · 정보" },
+    { id: "editor", label: "에디터 도구 (Phase 4)" },
+    { id: "code", label: "TypeScript 코드" },
+  ];
+  for (const tab of subTabs) {
+    const btn = styled(el("button", { text: tab.label, attrs: { type: "button" }, dataset: { testid: `plugin-subtab-${tab.id}` } }), {
+      padding: "4px 10px",
+      borderRadius: "6px",
+      fontSize: "12px",
+      fontWeight: activeDetailView === tab.id ? "700" : "400",
+      border: `1px solid ${activeDetailView === tab.id ? "var(--primary, #60a5fa)" : "rgba(148,163,184,0.3)"}`,
+      background: activeDetailView === tab.id ? "rgba(59,130,246,0.16)" : "transparent",
+      cursor: "pointer",
+    });
+    btn.addEventListener("click", () => {
+      activeDetailView = tab.id;
+      rerender();
+    });
+    subBar.append(btn);
+  }
+  host.append(subBar);
+
+  if (activeDetailView === "params") {
+    const schema = plugin.manifest.params;
+    if (!schema || Object.keys(schema).length === 0) {
+      host.append(styled(el("p", { text: "선언된 파라미터가 없습니다." }), { fontSize: "12px", opacity: "0.75" }));
+    } else {
+      const current = coercePluginParams(schema, plugin.params);
+      const form = styled(el("div"), { display: "flex", flexDirection: "column", gap: "8px" });
+      for (const [key, def] of Object.entries(schema)) {
+        form.append(
+          renderPluginParamControl(project, key, def, current[key], (nextVal) => {
+            store.update(
+              (doc) => {
+                const target = doc.plugins?.find((p) => p.id === plugin.id);
+                if (target) target.params = { ...current, [key]: nextVal };
+              },
+              { scope: "project", label: `플러그인 설정: ${plugin.manifest.name}.${key}`, origin: "human" },
+            );
+            rerender();
+          }),
+        );
+      }
+      host.append(form);
+    }
+
+    const caps = styled(el("div"), {
+      display: "flex",
+      flexWrap: "wrap",
+      gap: "8px",
+      fontSize: "11px",
+      opacity: "0.8",
+      paddingTop: "8px",
+      borderTop: "1px solid rgba(148,163,184,0.22)",
+    });
+    caps.append(
+      el("span", { text: `훅: ${(plugin.manifest.hooks ?? []).join(", ") || "없음"}` }),
+      el("span", { text: `· 명령: ${(plugin.manifest.commands ?? []).map((c) => c.label).join(", ") || "없음"}` }),
+    );
+    host.append(caps);
+    return;
+  }
+
+  if (activeDetailView === "editor") {
+    const ed = plugin.manifest.editor;
+    if (!ed) {
+      host.append(styled(el("p", { text: "이 플러그인은 Phase 4 에디터 확장(액션·커스텀 탭·린트)을 선언하지 않았습니다." }), { fontSize: "12px", opacity: "0.75" }));
+      return;
+    }
+
+    // Actions
+    if (ed.actions?.length) {
+      const actBox = styled(el("div"), { display: "flex", flexDirection: "column", gap: "6px" });
+      actBox.append(styled(el("div", { text: "에디터 액션 (단일 Ctrl+Z 트랜잭션)" }), { fontWeight: "700", fontSize: "12px" }));
+      const btnRow = styled(el("div"), { display: "flex", flexWrap: "wrap", gap: "6px" });
+      for (const action of ed.actions) {
+        const btn = styled(el("button", { text: `▶ ${action.label}`, attrs: { type: "button", title: action.description ?? "" }, dataset: { testid: `plugin-editor-action-${action.id}` } }), {
+          padding: "5px 10px",
+          borderRadius: "6px",
+          cursor: "pointer",
+        });
+        btn.addEventListener("click", async () => {
+          const res = await runPluginEditorAction(store.getCurrent(), plugin, action.id, {}, makeBrowserFileBridge());
+          if (!res.ok) {
+            setStatus("error", `액션 실패: ${res.error}`, rerender);
+            return;
+          }
+          if (res.changed && res.nextProject) {
+            store.update(
+              (doc) => {
+                Object.assign(doc, res.nextProject);
+              },
+              { scope: "project", label: `플러그인 액션: ${plugin.manifest.name} · ${action.label}`, origin: "human" },
+            );
+          }
+          setStatus("ok", res.summary ?? `${action.label} 실행 완료`, rerender);
+        });
+        btnRow.append(btn);
+      }
+      actBox.append(btnRow);
+      host.append(actBox);
+    }
+
+    // Custom Tabs (Declarative UI DSL)
+    if (ed.tabs?.length) {
+      for (const tab of ed.tabs) {
+        const tabCard = styled(el("div", { dataset: { testid: `plugin-editor-tab-${tab.id}` } }), {
+          padding: "10px 12px",
+          borderRadius: "8px",
+          border: "1px solid rgba(148,163,184,0.28)",
+          display: "flex",
+          flexDirection: "column",
+          gap: "8px",
+        });
+        tabCard.append(styled(el("div", { text: `커스텀 DB 탭 · ${tab.label}` }), { fontWeight: "700", fontSize: "12px" }));
+        const tabBody = el("div", { text: "불러오는 중…" });
+        tabCard.append(tabBody);
+        host.append(tabCard);
+
+        const refreshTab = async (): Promise<void> => {
+          const res = await renderPluginEditorTab(store.getCurrent(), plugin, tab.id);
+          clearChildren(tabBody);
+          if (!res.ok) {
+            tabBody.textContent = `렌더 오류: ${res.error}`;
+            return;
+          }
+          if (!res.node) {
+            tabBody.textContent = "표시할 내용이 없습니다.";
+            return;
+          }
+          tabBody.append(
+            renderPluginUiNode(res.node, {
+              provenanceLabel: plugin.manifest.name,
+              surface: "editor",
+              resolveResourceUrl: (id) => store.getCurrent().assets.uploaded[id]?.dataUrl,
+              onAction: async (actionId, payload) => {
+                const actRes = await dispatchPluginEditorTabAction(store.getCurrent(), plugin, tab.id, actionId, payload, makeBrowserFileBridge());
+                if (actRes.ok && actRes.changed && actRes.nextProject) {
+                  store.update(
+                    (doc) => {
+                      Object.assign(doc, actRes.nextProject);
+                    },
+                    { scope: "project", label: `플러그인 탭: ${plugin.manifest.name}`, origin: "human" },
+                  );
+                }
+                await refreshTab();
+              },
+            }),
+          );
+        };
+        void refreshTab();
+      }
+    }
+
+    // Lint runner
+    if (ed.hasLint) {
+      const lintWrap = styled(el("div"), { display: "flex", flexDirection: "column", gap: "6px" });
+      const lintBtn = styled(el("button", { text: "플러그인 프로젝트 린트 실행", attrs: { type: "button" }, dataset: { testid: "plugin-lint-btn" } }), {
+        alignSelf: "flex-start",
+        padding: "5px 10px",
+        borderRadius: "6px",
+        cursor: "pointer",
+      });
+      const lintOut = styled(el("div"), { fontSize: "11.5px" });
+      lintBtn.addEventListener("click", async () => {
+        await preloadScriptEngine();
+        const issues = runPluginEditorLintSync(store.getCurrent()).filter((item) => item.pluginId === plugin.id);
+        clearChildren(lintOut);
+        if (issues.length === 0) {
+          lintOut.textContent = "경고 0건 — 이상 없음";
+        } else {
+          for (const issue of issues) {
+            lintOut.append(el("div", { text: `[${issue.severity}] ${issue.message}` }));
+          }
+        }
+      });
+      lintWrap.append(lintBtn, lintOut);
+      host.append(lintWrap);
+    }
+    return;
+  }
+
+  // Code editor sub-tab
+  const textarea = styled(el("textarea", { dataset: { testid: "plugin-source-editor" } }) as HTMLTextAreaElement, {
+    width: "100%",
+    minHeight: "280px",
+    fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+    fontSize: "11.5px",
+    padding: "8px 10px",
+    borderRadius: "6px",
+    border: "1px solid rgba(148,163,184,0.35)",
+    background: "#0f172a",
+    color: "#e2e8f0",
+  });
+  textarea.value = plugin.source;
+
+  const saveCodeBtn = styled(el("button", { text: "TypeScript 컴파일 & 저장", attrs: { type: "button" }, dataset: { testid: "plugin-compile-save-btn" } }), {
+    alignSelf: "flex-start",
+    padding: "5px 12px",
+    borderRadius: "6px",
+    cursor: "pointer",
+  });
+  saveCodeBtn.addEventListener("click", () => {
+    void installSourceToProject(textarea.value, plugin.origin?.source === "template" ? "template" : "local", rerender);
+  });
+
+  host.append(textarea, saveCodeBtn);
+}

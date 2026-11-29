@@ -53,12 +53,16 @@ function selectionOf(candidates: readonly UploadCandidate[]): PackSelection {
   return {
     tilesetIds: candidates.filter((c) => c.kind === "tileset" && form.picked.has(c.id)).map((c) => c.id),
     assetIds: candidates.filter((c) => c.kind === "asset" && form.picked.has(c.id)).map((c) => c.id),
+    pluginIds: candidates.filter((c) => c.kind === "plugin" && form.picked.has(c.id)).map((c) => c.id),
   };
 }
 
 /** 고른 것에서 스토어 종류를 짐작한다(타일셋과 다른 것이 섞이면 묶음). */
 function guessKind(project: Project, selection: PackSelection): StoreItemKind {
+  const pluginCount = selection.pluginIds?.length ?? 0;
   const assetKinds = selection.assetIds.map((id) => project.assets.uploaded[id]?.kind ?? "");
+  if (pluginCount > 0 && selection.tilesetIds.length === 0 && assetKinds.length === 0) return "plugin";
+  if (pluginCount > 0) return "pack";
   if (selection.tilesetIds.length > 0) return assetKinds.length > 0 ? "pack" : "tileset";
   const kinds = new Set(assetKinds.map((kind) => kind === "charset" ? "character" : kind === "faceset" ? "face"
     : kind.startsWith("battle") || kind === "monster" ? "battler" : kind === "music" ? "music" : kind === "sound" ? "sound" : kind === "icon" ? "icon" : "picture"));

@@ -144,6 +144,7 @@ import { diagnosticToken } from "@/util/diagnosticObserver";
 import { createRuntimePerfCounters, type RuntimePerfCounters } from "@/player/runtimePerfCounters";
 import { onRegistryValue } from "@/player/registryReady";
 import { syncDialogueCameraLift } from "@/player/dialogueCameraLift";
+import { initScenePlugins, rebindScenePlugins, updateScenePlugins } from "@/player/plugins/playScenePlugins";
 import type { EventOpacityOverrides } from "@/player/eventOpacityOverrides";
 
 const PhaserRuntime = getLoadedPhaser();
@@ -430,6 +431,7 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
     const releaseCulling = (): void => releaseRuntimeTileWindow(this);
     this.events.once("shutdown", releaseCulling);
     this.events.once("destroy", releaseCulling);
+    initScenePlugins(this, Boolean(this.game.registry.get("initialSession")));
     // player.ts 로딩 오버레이가 create 완료를 기다릴 수 있게 신호.
     reportStage("ready");
     const onReady: unknown = this.game.registry.get("onPlaySceneReady");
@@ -476,6 +478,7 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
     updateFieldStaging(this);
     updateForegroundAndRimLight(this);
     updatePixelFx(this, deltaMs);
+    updateScenePlugins(this, deltaMs);
     this.dialogueCameraLifted = syncDialogueCameraLift(
       this,
       this.game.registry.get("dialogueHost") as HTMLElement | undefined,
@@ -811,6 +814,7 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
     this.timeTintTransition = null;
     this.timeSleepInProgress = false;
     this.session = structuredClone(session);
+    rebindScenePlugins(this);
     // 불러오기·체크포인트·패배 복구는 주인공을 새로 세운다 — 추격자가 곧바로 잡지 않게 은총 시간을 다시 준다(J61).
     startChaseSpawnGrace(this);
     // 엔딩·CG 해금은 세이브가 아니라 이 기기 기록이다 — 불러오기·체크포인트·패배 복구로 세션을 갈아 끼워도 목록이 0 으로 돌아가지 않게 다시 비춘다.

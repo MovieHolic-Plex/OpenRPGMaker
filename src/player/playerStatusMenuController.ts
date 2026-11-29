@@ -18,7 +18,7 @@ import type { GrowthMenuTab } from "@/player/playerGrowthMenu";
 import { store } from "@/project/store";
 import { getPlayerPreferences, resetKeyBindings, updatePlayerPreferences } from "@/player/playerPreferences";
 import { createSaveSnapshot, getSaveSlotStatus, listSaveSlots, readAutosave, safeLocalStorage, saveToSlot, type SaveSlotIndex } from "@/player/saveSlots";
-import { renderPlayerStatusMenu, statusMenuAdjustControls, statusMenuControls } from "@/player/playerStatusMenu";
+import { attachPluginMenuTabs, renderPlayerStatusMenu, statusMenuAdjustControls, statusMenuControls } from "@/player/playerStatusMenu";
 import { activateHubElement, hubBoardFor, hubMenuEnabled, isHubTileCommand, nextHubFocus, renderHubMenu, HUB_TILE_COMMANDS } from "@/player/hubMenu";
 import { equipmentSlots } from "@/project/equipmentSlots";
 import type { PlayerStatusMenuOptions } from "@/player/playerStatusMenuTypes";
@@ -131,6 +131,7 @@ export function createPlayerStatusMenuController(options: PlayerStatusMenuContro
   let hubCand = -1;
   let hubActorId: string | undefined;
   let hubReturnFocus: string | undefined;
+  let hubPluginTab: { readonly pluginId: string; readonly tabId: string } | undefined;
   let confirmQuitGamePending = false;
   let optionsSubscreen: "key-bindings" | undefined;
   let capturingKeyAction: RemappableAction | undefined;
@@ -155,6 +156,7 @@ export function createPlayerStatusMenuController(options: PlayerStatusMenuContro
 
   const resetSubscreenState = (): void => {
     selectedDetailActionIndex = 0;
+    hubPluginTab = undefined;
     targetItemId = undefined;
     itemActionId = undefined;
     skillActorId = undefined;
@@ -459,14 +461,20 @@ export function createPlayerStatusMenuController(options: PlayerStatusMenuContro
       return undefined;
     })();
     const hub = hubMenuEnabled(project, session);
-    if (hub && mode === "main" && !/^[tcs]\d/.test(hubFocus ?? "")) hubFocus = hubReturnFocus;
+    if (hub && mode === "main" && !/^[tcsp]\d/.test(hubFocus ?? "")) hubFocus = hubReturnFocus;
     const panel = hub
       ? renderHubMenu({
         ...menuOptions,
         ...(liveStageRes ? { stageResolution: liveStageRes } : {}),
         board: hubBoardFor(project, viewport),
-        hubFocus, hubSel, hubCand, hubActorId,
-        hubActions: { focus: focusHub, openPage: openHubPage, back: hubBack },
+        hubFocus, hubSel, hubCand, hubActorId, hubPluginTab,
+        hubActions: {
+          focus: focusHub,
+          openPage: openHubPage,
+          openPluginTab: openHubPluginTab,
+          back: hubBack,
+          refresh: () => { renderMenu(); },
+        },
       })
       : renderPlayerStatusMenu({
         ...menuOptions,
@@ -475,6 +483,7 @@ export function createPlayerStatusMenuController(options: PlayerStatusMenuContro
     panel.dataset.detailState = detailStateKey();
     const changedPage = currentMenu()?.dataset.detailState !== panel.dataset.detailState;
     const live = replaceMenu(panel);
+    attachPluginMenuTabs(live, project, session, viewport);
     if (changedPage && currentMenu()) animateStatusMenuPage(live);
     // 새로 그린 패널이다. 저장된 스크롤이 있으면 아래에서 그대로 되돌리고, 없으면 목록이 맨 위라 첫 행은 이미
     // 보인다 — 어느 쪽이든 scrollIntoView 로 방금 만든 DOM 의 레이아웃을 강제할 이유가 없다(메뉴 첫 개방 83ms,
@@ -1578,6 +1587,15 @@ export function createPlayerStatusMenuController(options: PlayerStatusMenuContro
     options.emitMenuJuice("menu-select", renderMenu(undefined, selectedCommand));
   }
 
+  function openHubPluginTab(pluginId: string, tabId: string): void {
+    if (mode === "main" && hubFocus) hubReturnFocus = hubFocus;
+    resetSubscreenState();
+    hubPluginTab = { pluginId, tabId };
+    mode = "function";
+    hubFocus = "back";
+    options.emitMenuJuice("menu-select", renderMenu());
+  }
+
   function hubBack(): void {
     if (mode === "main") {
       options.closeMenuWithJuice();
@@ -1630,7 +1648,15 @@ export function createPlayerStatusMenuController(options: PlayerStatusMenuContro
     if (isConfirmMenuKey(key)) {
       const focused = panel.querySelector<HTMLElement>(".hub-foc");
       if (!focused) return rejectInput();
-      const result = activateHubElement(focused, { hubActions: { focus: focusHub, openPage: openHubPage, back: hubBack } });
+      const result = activateHubElement(focused, {
+        hubActions: {
+          focus: focusHub,
+          openPage: openHubPage,
+          openPluginTab: openHubPluginTab,
+          back: hubBack,
+          refresh: () => { renderMenu(); },
+        },
+      });
       if (result !== "done") return rejectInput(result.rejected);
       return true;
     }
@@ -1771,6 +1797,7 @@ export function createPlayerStatusMenuController(options: PlayerStatusMenuContro
   }
 
   function detailStateKey(): string {
+    if (hubPluginTab) return `plugin:${hubPluginTab.pluginId}:${hubPluginTab.tabId}`;
     if (isStatusMenuGroupEntryId(selectedCommand)) return `group:${selectedCommand}`;
     switch (selectedCommand) {
       case "items":

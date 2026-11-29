@@ -16,6 +16,7 @@ import { attachShopDecisionInput } from "@/player/shopDecisionInput";
 import { previewShopEquipment } from "@/player/shopEquipmentPreview";
 import { renderShopComparison, shopComparisonSummary, shopRecoverySummary } from "@/player/shopComparisonDom";
 import { emitRuntimeJuice } from "@/player/runtimeJuice";
+import { getSessionPluginHost } from "@/player/plugins";
 import {
   adjustShopQuantity,
   createShopOverlay,
@@ -79,7 +80,13 @@ export function playShop(
   }
   const emerald = isEmeraldMonsterStyle(store.getCurrent()) && !step.shopServiceKind && step.economy?.haggleEnabled !== true;
   const closed = shopIsClosed(scene.session, step);
-  const stockItems = shopItems(step);
+  const pluginHost = getSessionPluginHost(scene.session);
+  const stockItems = pluginHost && pluginHost.activeCount > 0
+    ? shopItems(step).map((item) => ({
+        ...item,
+        price: pluginHost.modifyShopPrice({ mode: "buy", itemId: item.id, price: item.price }),
+      }))
+    : shopItems(step);
   const terms = resolveTerms(store.getCurrent());
   const failedResult = () => (step.branchOnFailedTransaction ? ("failed" as const) : false);
   if (closed) {
@@ -659,7 +666,11 @@ export function handleShopTransaction(
       scene.syncRuntimeState();
       return { ok: false, status: "가진 개수가 부족합니다." };
     }
-    const listSell = resolveShopSellUnitPrice(store.getCurrent(), item.id, item.price);
+    const baseSell = resolveShopSellUnitPrice(store.getCurrent(), item.id, item.price);
+    const pluginHost = getSessionPluginHost(scene.session);
+    const listSell = pluginHost && pluginHost.activeCount > 0
+      ? pluginHost.modifyShopPrice({ mode: "sell", itemId: item.id, price: baseSell })
+      : baseSell;
     const unit = agreedPrice ?? listSell;
     if (unit < listSell || (item.price > listSell && unit >= item.price)) {
       scene.syncRuntimeState();

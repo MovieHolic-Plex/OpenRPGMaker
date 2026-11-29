@@ -24443,5 +24443,54 @@
     ],
     "probeCount": 2,
     "reactingCount": 0
+  },
+  "pluginCommand": {
+    "reactions": {
+      "plugin-cmd-command": "no-change",
+      "plugin-cmd-plugin": "no-change"
+    },
+    "initial": {
+      "testids": [
+        "event-command-edit-summary",
+        "plugin-cmd-command",
+        "plugin-cmd-plugin",
+        "plugin-command-form"
+      ],
+      "classes": [
+        "cream-command-form-head"
+      ],
+      "controls": {
+        "plugin-cmd-command": "input[text]{}",
+        "plugin-cmd-plugin": "input[text]{}"
+      },
+      "selectOptions": {},
+      "labels": [
+        "명령 ID",
+        "플러그인 ID"
+      ],
+      "tags": {
+        "div": 4,
+        "input": 2,
+        "label": 2,
+        "p": 1,
+        "span": 2
+      },
+      "tagByTestid": {
+        "event-command-edit-summary": "div",
+        "plugin-cmd-command": "input",
+        "plugin-cmd-plugin": "input",
+        "plugin-command-form": "div"
+      },
+      "texts": {
+        "event-command-edit-summary": "플러그인 명령"
+      },
+      "testidCount": 4,
+      "controlCount": 2
+    },
+    "classes": [
+      "cream-command-form-head"
+    ],
+    "probeCount": 2,
+    "reactingCount": 0
   }
 }

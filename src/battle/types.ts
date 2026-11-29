@@ -182,6 +182,26 @@ export interface BattleRuntimeOptions {
   // 런타임(src/battle)은 자체 완결성을 위해 직접 오디오를 재생하지 않고 위임한다.
   readonly playAudio?: (resourceId: string, loop: boolean, command?: Extract<Command, { kind: "playAudio" }>) => void;
   readonly stopAudio?: (channel?: AudioCommandChannel) => void;
+  /** Sandboxed OPRN Plugin v1 battle lifecycle & damage hooks (openwiki/plugins.md). */
+  readonly pluginHooks?: BattlePluginHooks;
+}
+
+export interface BattlePluginDamageContext {
+  readonly attackerId: string;
+  readonly attackerSide: "actor" | "enemy";
+  readonly targetId: string;
+  readonly targetSide: "actor" | "enemy";
+  readonly skillId?: string;
+  readonly damage: number;
+  readonly critical: boolean;
+  readonly magical: boolean;
+}
+
+export interface BattlePluginHooks {
+  readonly onBattleStart?: (troopId: TroopId) => void;
+  readonly onTurnStart?: (turn: number, troopId: TroopId) => void;
+  readonly onModifyDamage?: (ctx: BattlePluginDamageContext) => number;
+  readonly onBattleEnd?: (result: BattleResult, troopId: TroopId) => void;
 }
 
 export interface BattleSessionState {

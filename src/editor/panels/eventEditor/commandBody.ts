@@ -8,6 +8,7 @@ import { renderSchemaCommandBody } from "./schemaCommandBody";
 import { fuseMonstersBody, partySetBody, removeMonsterBody, setDifficultyBody, tradeMonsterBody } from "./commandBodySystemParty";
 import { COMMAND_KIND_OPTIONS, commandKindLabel } from "./options";
 import { scriptCommandBody } from "./commandBodyScript";
+import { pluginCommandBody } from "./commandBodyPlugin";
 import type { Command } from "@/project/types";
 import type { CommandEditContext } from "./types";
 
@@ -54,6 +55,7 @@ function renderSystemPartyCommandBody(context: CommandEditContext, cmd: Command)
     case "tradeMonster": return tradeMonsterBody(context, cmd);
     case "fuseMonsters": return fuseMonstersBody(context, cmd);
     case "script": return scriptCommandBody(context, cmd);
+    case "pluginCommand": return pluginCommandBody(context, cmd);
     default: return undefined;
   }
 }

@@ -368,6 +368,14 @@ function validateCommandShape(label: string, value: unknown): void {
       if (command.explanation !== undefined) requireRecord(`${label}.explanation`, command.explanation);
       return;
     }
+    case "pluginCommand": {
+      const pluginId = requireString(`${label}.pluginId`, command.pluginId);
+      const commandId = requireString(`${label}.command`, command.command);
+      assert(pluginId.length <= 64, `${label}.pluginId 는 64자 이하여야 합니다.`);
+      assert(commandId.length <= 64, `${label}.command 는 64자 이하여야 합니다.`);
+      if (command.args !== undefined) requireRecord(`${label}.args`, command.args);
+      return;
+    }
     case "spawnFieldEnemy": {
       const spawn = requireRecord(`${label}.spawn`, command.spawn) as { id?: unknown; troopId?: unknown; area?: unknown };
       requireString(`${label}.spawn.id`, spawn.id);

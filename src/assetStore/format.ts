@@ -4,6 +4,8 @@
  * 설계: docs/superpowers/specs/2026-10-06-asset-store-design.md, 위키 openwiki/asset-store.md.
  */
 import type { BattleAnimationRecord, TilesetDef, UploadedAsset } from "../project/types";
+import { PLUGIN_LIMITS, type PluginManifest } from "../project/plugins/types";
+import { validatePluginManifest } from "../project/plugins/validate";
 import { validateObjectSpec, type ObjectSpecV1 } from "../project/objectSpec";
 import { PIXEL_ENEMY_GRIDS, isExtendedPixelGrid, pixelEnemyGridDims, pixelEnemyOptionalCells, pixelEnemyReservedCells } from "../assets/pixelEnemyGrid";
 
@@ -37,11 +39,11 @@ export const STORE_LICENSE_LABELS: Readonly<Record<StoreLicense, string>> = {
   "REFMAP-MODIFIED": "REFMAP 약관(고친 그림) — 게임에 자유, 출처·「고침」 표기, 원본 재배포 금지",
 };
 
-export const STORE_ITEM_KINDS = ["tileset", "character", "face", "battler", "picture", "icon", "music", "sound", "animation", "pack"] as const;
+export const STORE_ITEM_KINDS = ["tileset", "character", "face", "battler", "picture", "icon", "music", "sound", "animation", "plugin", "pack"] as const;
 export type StoreItemKind = (typeof STORE_ITEM_KINDS)[number];
 export const STORE_KIND_LABELS: Readonly<Record<StoreItemKind, string>> = {
   tileset: "타일셋", character: "캐릭터", face: "얼굴", battler: "전투 그림",
-  picture: "그림", icon: "아이콘", music: "음악", sound: "효과음", animation: "전투 애니메이션", pack: "묶음",
+  picture: "그림", icon: "아이콘", music: "음악", sound: "효과음", animation: "전투 애니메이션", plugin: "플러그인", pack: "묶음",
 };
 
 /** 스토어가 지원하는 언어(편집기 i18n 과 같은 넷). zh 는 간체. */
@@ -59,6 +61,7 @@ export const STORE_KIND_NAMES: Readonly<Record<StoreItemKind, Readonly<Record<St
   music: { ko: "음악", en: "Music", ja: "音楽", zh: "音乐" },
   sound: { ko: "효과음", en: "Sound effects", ja: "効果音", zh: "音效" },
   animation: { ko: "전투 애니메이션", en: "Battle animations", ja: "戦闘アニメーション", zh: "战斗动画" },
+  plugin: { ko: "플러그인", en: "Plugins", ja: "プラグイン", zh: "插件" },
   pack: { ko: "묶음", en: "Bundles", ja: "バンドル", zh: "合集" },
 };
 export const STORE_LICENSE_NAMES: Readonly<Record<StoreLicense, Readonly<Record<StoreLocale, string>>>> = {
@@ -110,6 +113,8 @@ export const STORE_LIMITS = {
   animationTimings: 64,
   animationFollowUps: 4,
   animationFrameHold: 16,
+  /** 플러그인(content.plugins) 팩 상한. */
+  plugins: 16,
 } as const;
 
 /** 에디터 UploadedAsset.kind 중 스토어로 오갈 수 있는 것. */
@@ -229,6 +234,18 @@ export interface StorePackContent {
   objects?: StorePackObject[];
   /** 전투 애니메이션(2026-10-31). 시트는 같은 팩의 battle 에셋. 넣으면 database.battleAnimations 에 store_<slug>__anim-<id> 로 들어간다. */
   battleAnimations?: BattleAnimationRecord[];
+  /**
+   * 샌드박스 플러그인(OPRN Plugin v1, openwiki/plugins.md).
+   * 보안 L1: 미리 컴파일된 JS 는 싣지 않고 TypeScript `source` 와 `manifest` 만 수송한다. 설치 시 호스트가 직접 컴파일한다.
+   */
+  plugins?: StorePackPlugin[];
+}
+
+export interface StorePackPlugin {
+  readonly id: string;
+  readonly source: string;
+  readonly manifest: PluginManifest;
+  readonly readme?: string;
 }
 
 export interface StorePackManifest {
@@ -773,9 +790,11 @@ export function validateManifest(input: unknown): Validation<StorePackManifest> 
     }
   }
 
+  const rawContent = isRecord(m.content) ? m.content : null;
+  const hasPlugins = Array.isArray(rawContent?.plugins) && rawContent.plugins.length > 0;
   const blobs = new Map<string, StoreBlobRef>();
-  if (!Array.isArray(m.blobs) || m.blobs.length === 0 || m.blobs.length > STORE_LIMITS.blobs) {
-    errors.push(`blob 목록은 1~${STORE_LIMITS.blobs}개여야 합니다.`);
+  if (!Array.isArray(m.blobs) || (!hasPlugins && m.blobs.length === 0) || m.blobs.length > STORE_LIMITS.blobs) {
+    errors.push(`blob 목록은 ${hasPlugins ? "0" : "1"}~${STORE_LIMITS.blobs}개여야 합니다.`);
   } else {
     let total = 0;
     for (const raw of m.blobs) {
@@ -797,7 +816,35 @@ export function validateManifest(input: unknown): Validation<StorePackManifest> 
     const assets = content.assets as Record<string, unknown>;
     const tilesets = content.tilesets as Record<string, unknown>;
     const assetIds = new Set(Object.keys(assets));
-    if (assetIds.size === 0) errors.push("에셋이 하나도 없습니다.");
+    if (assetIds.size === 0 && !hasPlugins) errors.push("에셋이 하나도 없습니다.");
+    if (content.plugins !== undefined) {
+      if (!Array.isArray(content.plugins) || content.plugins.length > STORE_LIMITS.plugins) {
+        errors.push(`플러그인은 ${STORE_LIMITS.plugins}개 이하여야 합니다.`);
+      } else {
+        const seenPluginIds = new Set<string>();
+        for (const rawPlugin of content.plugins as unknown[]) {
+          if (!isRecord(rawPlugin)) { errors.push("플러그인 항목은 객체여야 합니다."); continue; }
+          if ("compiled" in rawPlugin && rawPlugin.compiled !== undefined) {
+            errors.push("보안 정책상 미리 컴파일된 JS(compiled)는 스토어 팩에 실을 수 없습니다. TypeScript source 만 포함하세요.");
+          }
+          if (!isString(rawPlugin.source, PLUGIN_LIMITS.maxSourceChars, 1)) {
+            errors.push(`플러그인 source 는 1~${PLUGIN_LIMITS.maxSourceChars}자여야 합니다.`);
+          }
+          const validated = validatePluginManifest(rawPlugin.manifest);
+          if (!validated.ok) {
+            for (const p of validated.problems) errors.push(`플러그인 매니페스트 오류: ${p}`);
+            continue;
+          }
+          if (rawPlugin.id !== validated.manifest.id) {
+            errors.push(`플러그인 id(${String(rawPlugin.id)})가 manifest.id(${validated.manifest.id})와 다릅니다.`);
+          }
+          if (seenPluginIds.has(validated.manifest.id)) {
+            errors.push(`같은 플러그인 id 가 중복되었습니다: ${validated.manifest.id}`);
+          }
+          seenPluginIds.add(validated.manifest.id);
+        }
+      }
+    }
     if (assetIds.size > STORE_LIMITS.assets) errors.push(`에셋은 ${STORE_LIMITS.assets}개 이하여야 합니다.`);
     if (Object.keys(tilesets).length > STORE_LIMITS.tilesets) errors.push(`타일셋은 ${STORE_LIMITS.tilesets}개 이하여야 합니다.`);
     for (const [id, raw] of Object.entries(assets)) {
