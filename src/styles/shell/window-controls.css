@@ -21,8 +21,9 @@ body.has-window-buttons { --window-caption-height: 48px; }
   position: fixed;
   top: 0;
   right: 0;
-  /* 모달·전체 화면 흐름(인터뷰 등) 위에서도 항상 눌려야 한다. 그 대신 큰 모달의 머리줄은 아래 「모달 머리줄」 규칙이 비켜 준다. */
-  z-index: 10000;
+  /* 모달·부팅 로더·전체 화면 흐름(인터뷰 등) 위에서도 항상 보이고 눌려야 한다.
+     그 대신 큰 모달의 머리줄은 아래 「모달 머리줄」 규칙이 비켜 준다. */
+  z-index: 200000;
   display: flex;
   align-items: stretch;
   height: var(--swc-height);
@@ -59,7 +60,19 @@ body.has-window-buttons { --window-caption-height: 48px; }
 .studio-window-controls .swc-button.is-fullscreen[aria-pressed="true"] { background: color-mix(in srgb, var(--swc-fg) 8%, transparent); }
 
 /* 전체화면은 OS 캡션 세 개와 다른 종류의 동작이라 얇은 구분선으로 떼어 둔다. */
-.studio-window-controls .swc-separator { align-self: center; width: 1px; height: 18px; margin: 0 4px 0 2px; background: color-mix(in srgb, var(--swc-fg) 22%, transparent); }
+.studio-window-controls .swc-separator { align-self: center; width: 1px; height: 18px; margin: 0 4px 0 2px; background: color-mix(in srgb, var(--swc-fg) 28%, transparent); }
+
+/* 첫 실행 사선 블레이드(.fr-root.is-blades)와 시작 화면 부팅 뼈대(.start-boot)는 OS 테마와 무관하게
+   고정 다크 배경(#090a0f·#111214)을 쓴다. 라이트 OS 의 --text-1(#1F1F1E) 이 그대로 쓰이면
+   어두운 상단 배경에 창 단추가 파묻히므로 밝은 전경·호버와 반투명 어두운 백드롭으로 전환한다. */
+body.has-window-buttons:has(.fr-root.is-blades, .start-boot) .studio-window-controls {
+  --swc-fg: #f8fafc;
+  --swc-hover: rgba(255, 255, 255, 0.14);
+  --swc-active: rgba(255, 255, 255, 0.22);
+  background: rgba(8, 9, 13, 0.42);
+  border-bottom-left-radius: 8px;
+  backdrop-filter: blur(8px);
+}
 
 /* Linux 는 Windows 와 같은 순서·기호. 둥근 호버만 약간 달리해 GNOME/KDE 의 느낌을 살린다. */
 .studio-window-controls.is-linux .swc-button { border-radius: 6px; margin: 6px 1px; height: calc(var(--swc-height) - 12px); width: 36px; }
@@ -86,6 +99,10 @@ body.has-window-chrome .ln-top {
   -webkit-app-region: drag;
 }
 body.has-window-chrome .ln-brand { -webkit-app-region: drag; }
+/* 시작 화면 부팅 뼈대와 편집기 부팅 로더가 떠 있는 동안에도 창을 끌고 옮길 수 있게 한다. */
+body.has-window-chrome .start-boot,
+body.has-window-chrome #oprn-boot-loader { -webkit-app-region: drag; }
+body.has-window-chrome #oprn-boot-loader :is(a, button, summary, details) { -webkit-app-region: no-drag; }
 /* 모달이 열리면 끌기 영역을 끈다. 크로미움은 끌기 영역을 층 순서와 무관하게 모으므로, 톱바 밑을 지나는 모달 머리줄의
    단추(데이터베이스 닫기 등)가 끌기에 먹혀 눌리지 않는다(실측 2026-10-14, 실제 X 클릭). */
 body.has-window-chrome:has([aria-modal="true"]:not([aria-hidden="true"] *), dialog[open]) :is(.oprn-menu-bar.studio-bar, .cf-top, .ln-top, .ln-brand) { -webkit-app-region: no-drag; }
