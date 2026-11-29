@@ -119,17 +119,18 @@ function actionEventNoiseRadius(trigger: string, commands: readonly Command[]): 
 
 export async function runEvent(scene: PlaySceneContext, eventId: string): Promise<void> {
   if (scene.running) return;
-  if (isFieldSpawnEventId(eventId) && isActionCombatSceneActive(scene)) return;
+  if (isFieldSpawnEventId(eventId) && isActionCombatSceneActive(scene)) { scene.lastActionTargetKey = ""; return; }
   if (isFieldSpawnEventId(eventId) && await runFieldSpawnEventBattle(scene, eventId)) return;
   const view = runtimeEventViewsForMap(store.getCurrent(), scene.map, scene.session, scene.eventPositions)
     .find((entry) => entry.event.id === eventId);
-  if (!view) return;
+  if (!view) { scene.lastActionTargetKey = ""; return; }
   const event = view.event;
   const page = view.page;
-  if (!page && event.condition && !evalCondition(scene.session, event.condition, undefined, { map: scene.map })) return;
+  if (!page && event.condition && !evalCondition(scene.session, event.condition, undefined, { map: scene.map })) { scene.lastActionTargetKey = ""; return; }
   const dialogue = dialogueUi(scene);
   if (!dialogue) {
     console.warn("[player] dialogue UI missing");
+    scene.lastActionTargetKey = "";
     return;
   }
   const commands = page?.commands ?? event.commands;
@@ -148,7 +149,8 @@ export async function runEvent(scene: PlaySceneContext, eventId: string): Promis
       armDialogueConfirmRelease();
       const action = await showGiftMenu(scene, event, page?.name);
       if (action === "talk") await runTalkPath(scene, event, commands, eventId, options);
-      if (action === "gift") await runGiftSelection(scene, event);
+      else if (action === "gift") await runGiftSelection(scene, event);
+      else scene.lastActionTargetKey = "";
       return;
     }
     await runTalkPath(scene, event, commands, eventId, options);

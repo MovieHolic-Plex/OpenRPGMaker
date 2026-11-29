@@ -67,7 +67,7 @@ export type NearbyActionTarget = {
 };
 
 /** 장소를 옮기는 페이지인가 — transfer 가 있고, 이름 붙은 대사를 하는 보이는 사람(대화 끝에 장면을 넘기는 인물)이 아니다. */
-function isTravelPage(page: RuntimeEventView["page"]): boolean {
+export function isTravelPage(page: RuntimeEventView["page"]): boolean {
   const commands = page?.commands ?? [];
   if (!commands.some((command) => command.kind === "transfer")) return false;
   const visible = page?.graphic && !page.graphic.transparent && page.graphic.sprite;

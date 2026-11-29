@@ -10,6 +10,8 @@ import { planPathfindMove } from "@/player/playScenePathfinding";
 import { startPlayerRoute } from "@/player/playerRouteState";
 import { isCutsceneInputLocked } from "@/player/cutsceneControl";
 import { runtimeEventViewsForMap } from "@/project/runtimeEventState";
+import { counterApproachCells } from "@/project/counterTiles";
+import { findActionableEventAt, findActionEventAcrossCounter, hasActionableBehavior, isTalkableAcrossCounter } from "@/player/counterActionTarget";
 import { doorEntryForTappedCell } from "@/project/doorEntries";
 import { currentTouchControls } from "@/player/touchControlSettings";
 import { inputTime, isTouchUiHost, TAP_MAX_MS as TOUCH_TAP_MAX_MS, TAP_MAX_MOVE as TOUCH_TAP_MAX_MOVE } from "@/player/touchTap";
@@ -167,24 +169,65 @@ export function handlePointerMove(scene: PlaySceneContext, tile: { x: number; y:
     const result = planPathfindMove(scene, { kind: "pathfindMove", target: "player", x, y, speed: 4, wait: false }, undefined);
     return result && result.moves.length > 0 ? [...result.moves] : null;
   };
-  if (!tappedEvent || !touch) {
+  const interactiveActionTap = Boolean(tappedEvent && tappedEvent.trigger.kind === "action" && hasActionableBehavior(tappedEvent));
+  if (!tappedEvent) {
     const moves = plan(tile.x, tile.y);
     if (moves && moves.length > 0) {
       startPointerRoute(scene, moves);
       return "walking";
     }
     if (!touch) return "noPath";
+  } else if (!touch && !interactiveActionTap) {
+    // 밟기 발판(playerTouch)이나 명령 없는 장식 이벤트만 직접 그 칸으로 걷는다.
+    // 대화 가능한 action NPC(머리 칸 클릭 포함)는 데스크톱에서도 반드시 접근+대화로 이어진다.
+    const moves = plan(tile.x, tile.y);
+    if (moves && moves.length > 0) {
+      startPointerRoute(scene, moves);
+      return "walking";
+    }
   }
-  // 사람·물건·막힌 칸: 곁 네 칸 중 가장 가까운 곳까지 걷고 그쪽을 보고, 사람·물건이면 말을 건다.
+  // 사람·물건·막힌 칸: 곁 인접 칸(및 카운터 너머로 말 걸 수 있는 칸) 중 가장 가까운 곳까지 걷고 그쪽을 본다.
+  const candidates: { readonly x: number; readonly y: number; readonly face: "up" | "down" | "left" | "right" }[] = [];
+  const seenCandidates = new Set<string>();
+  const addCandidate = (x: number, y: number, face: "up" | "down" | "left" | "right"): void => {
+    const key = `${x},${y}:${face}`;
+    if (seenCandidates.has(key)) return;
+    seenCandidates.add(key);
+    candidates.push({ x, y, face });
+  };
+  if (tappedEvent) {
+    const rect = tappedEvent.bodyRect;
+    for (let x = rect.left; x <= rect.right; x += 1) {
+      addCandidate(x, rect.bottom + 1, "up");
+      addCandidate(x, rect.top - 1, "down");
+    }
+    for (let y = rect.top; y <= rect.bottom; y += 1) {
+      addCandidate(rect.left - 1, y, "right");
+      addCandidate(rect.right + 1, y, "left");
+    }
+    if (isTalkableAcrossCounter(tappedEvent)) {
+      const tileset = project.tilesets[scene.map.tilesetId];
+      for (const spot of counterApproachCells(tileset, scene.map, rect)) {
+        const d = spot.face === "up" ? { x: 0, y: -1 } : spot.face === "down" ? { x: 0, y: 1 } : spot.face === "left" ? { x: -1, y: 0 } : { x: 1, y: 0 };
+        if (findActionableEventAt(scene, project, spot.x + d.x, spot.y + d.y)) continue;
+        const reached = findActionEventAcrossCounter(scene, project, spot.x + d.x, spot.y + d.y, d);
+        if (reached?.event.id === tappedEvent.event.id) addCandidate(spot.x, spot.y, spot.face);
+      }
+    }
+  } else {
+    for (const [dx, dy] of [[0, 1], [0, -1], [-1, 0], [1, 0]] as const) {
+      const neighbor = { x: tile.x + dx, y: tile.y + dy };
+      addCandidate(neighbor.x, neighbor.y, faceToward(neighbor, tile));
+    }
+  }
   let best: MoveCommand[] | null = null;
-  let bestNeighbor: { x: number; y: number } | null = null;
-  for (const [dx, dy] of [[0, 1], [0, -1], [-1, 0], [1, 0]] as const) {
-    const neighbor = { x: tile.x + dx, y: tile.y + dy };
-    const moves = plan(neighbor.x, neighbor.y);
-    if (moves && (!best || moves.length < best.length)) { best = moves; bestNeighbor = neighbor; }
+  let bestFace: "up" | "down" | "left" | "right" | null = null;
+  for (const candidate of candidates) {
+    const moves = plan(candidate.x, candidate.y);
+    if (moves && (!best || moves.length < best.length)) { best = moves; bestFace = candidate.face; }
   }
-  if (!best || !bestNeighbor) return "noPath";
-  const turn: MoveCommand = { kind: "turn", dir: faceToward(bestNeighbor, tile) };
+  if (!best || !bestFace) return "noPath";
+  const turn: MoveCommand = { kind: "turn", dir: bestFace };
   startPointerRoute(scene, [...best, turn]);
   if (tappedEvent) pendingTapActions.add(scene);
   return "approach";

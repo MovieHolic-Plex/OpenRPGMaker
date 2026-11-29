@@ -4,6 +4,7 @@ import { stampEmeraldSurface } from "@/player/emeraldSurfaces";
 import type { RuntimeEventView } from "@/project/runtimeEventState"
 import type { PlaySceneContext } from "@/player/playSceneTypes";
 import { footprintBounds, footprintContains } from "@/project/footprint";
+import { resolvePlayerBody } from "@/project/playerFootprint";
 import { objectClusterAt } from "@/project/objectFootprint";
 import { fieldGuidesOn, objectiveShown, promptTargetName } from "@/player/objectiveTarget";
 import { mapTileSize } from "@/project/tileGeometry";
@@ -14,6 +15,8 @@ import { choosePromptPlacement, objectiveHome, type ObjectivePlacement, type Pla
 import { applyHudYield } from "@/player/hudYield";
 import { eventMenuLocked } from "@/player/eventMenuLock";
 import { pickNearbyActionTarget } from "@/player/nearbyActionTarget";
+import { findActionEventAcrossCounter, isTalkableAcrossCounter } from "@/player/counterActionTarget";
+import { counterReachTarget } from "@/project/counterTiles";
 import {
   createZoneFeedbackModel,
   interactionPromptLabel,
@@ -77,6 +80,8 @@ export type ZoneFeedbackScene = {
   player?: { getBounds(): PlacementRect } | null;
   eventSprites?: ReadonlyMap<string, { visible: boolean; alpha: number; getBounds(): PlacementRect }>;
   map?: GameMap;
+  eventPositions?: PlaySceneContext["eventPositions"];
+  autonomousNPCs?: PlaySceneContext["autonomousNPCs"];
 };
 
 type FeedbackElements = {
@@ -472,11 +477,20 @@ function facingPrompt(scene: ZoneFeedbackScene): string | null {
     return rememberPrompt(scene.session, `${(scene.session as { currentMapId?: string }).currentMapId ?? ""}:hiding:${label}`) ? label : null;
   }
   const delta = facingDelta(scene.facing);
-  const targetX = scene.tileX + delta.x;
-  const targetY = scene.tileY + delta.y;
+  const playerBody = resolvePlayerBody(store.getCurrent(), scene.session);
+  const playerRect = footprintBounds(scene.tileX, scene.tileY, playerBody.footprint);
+  const targetX = delta.x < 0 ? playerRect.left - 1 : delta.x > 0 ? playerRect.right + 1 : scene.tileX;
+  const targetY = delta.y < 0 ? playerRect.top - 1 : delta.y > 0 ? playerRect.bottom + 1 : scene.tileY;
   const events = scene.activeRuntimeEvents("action");
-  const faced = events.find((event) => footprintContains(event.x, event.y, event.footprint, targetX, targetY))
-    ?? events.find((event) => footprintContains(event.x, event.y, event.footprint, scene.tileX, scene.tileY));
+  const frontActionable = events.find((event) => footprintContains(event.x, event.y, event.footprint, targetX, targetY) && promptForEvent(event) !== null);
+  const frontDirect = frontActionable ?? events.find((event) => footprintContains(event.x, event.y, event.footprint, targetX, targetY));
+  const acrossCounter = !frontActionable && scene.map
+    ? findCounterPromptTarget(scene, events, targetX, targetY, delta)
+    : undefined;
+  const faced = frontActionable
+    ?? acrossCounter
+    ?? events.find((event) => footprintContains(event.x, event.y, event.footprint, scene.tileX, scene.tileY) && promptForEvent(event) !== null)
+    ?? frontDirect;
   // 은신처는 가구 타일 위의 투명 이벤트라 들어가기 전엔 안 보인다 — 바로 곁(상하좌우)에 서면 등을 대고 있어도 「숨기」 를 띄운다(2026-10-29).
   const target = promptForEvent(faced) ? faced
     : events.find((event) => event.page?.interaction?.kind === "hiding" && Math.abs(event.x - scene.tileX) + Math.abs(event.y - scene.tileY) === 1)
@@ -485,6 +499,37 @@ function facingPrompt(scene: ZoneFeedbackScene): string | null {
       ?? faced;
   const label = promptForEvent(target);
   return rememberPrompt(scene.session, label && target ? `${(scene.session as { currentMapId?: string }).currentMapId ?? ""}:${target.event.id}:${target.pageId ?? ""}:${label}` : null) ? namedPrompt(scene, target, label) : null;
+}
+
+function findCounterPromptTarget(
+  scene: ZoneFeedbackScene,
+  events: readonly RuntimeEventView[],
+  targetX: number,
+  targetY: number,
+  delta: { readonly x: number; readonly y: number },
+): RuntimeEventView | undefined {
+  const map = scene.map;
+  if (!map) return undefined;
+  const project = store.getCurrent();
+  if (scene.eventPositions) {
+    const found = findActionEventAcrossCounter(
+      { map, session: scene.session, eventPositions: scene.eventPositions, autonomousNPCs: scene.autonomousNPCs },
+      project,
+      targetX,
+      targetY,
+      delta,
+    );
+    if (found) return found;
+  }
+  const tileset = project.tilesets[map.tilesetId];
+  let matched: RuntimeEventView | undefined;
+  counterReachTarget(tileset, map, { x: targetX, y: targetY }, delta, (x, y) => {
+    const view = events.find((event) => footprintContains(event.x, event.y, event.footprint, x, y) && isTalkableAcrossCounter(event));
+    if (!view) return false;
+    matched = view;
+    return true;
+  });
+  return matched;
 }
 
 /**
