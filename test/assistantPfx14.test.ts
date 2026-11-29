@@ -480,7 +480,8 @@ describe("assistantImageEvidence", () => {
       name: "shared assets",
       prepare: p => {
         p.assets.uploaded.shared = { id: "shared", name: "Image", kind: "tileset", dataUrl: "data:image/png;base64,AA==", meta: {} };
-        for (const tileset of Object.values(p.tilesets)) tileset.image = { type: "uploaded", id: "shared" };
+        const ids = new Set(Object.values(p.maps).map(map => map.tilesetId));
+        for (const id of ids) ownTileset(p, id).image = { type: "uploaded", id: "shared" };
       },
       change: p => {
         const asset = p.assets.uploaded.shared;
