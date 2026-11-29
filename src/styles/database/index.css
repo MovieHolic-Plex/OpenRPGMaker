@@ -2,10 +2,6 @@
    첫 줄의 @layer 선언은 허용된 유일한 비-import 줄이다: index.css 와 같은 순서 선언을 멱등으로 되풀이해, dev 모드에서 이 시트가
    index.css 보다 먼저 파싱되더라도(모듈 평가 순서) 레이어 순서가 import 순서에 기대지 않게 한다. */
 @layer tokens, base, components, shell, map, event, database, resources, runtime, overrides;
-@import "./from-editor-core-part-2.css" layer(database);
-@import "./from-editor-harness-suggestion.css" layer(database);
-@import "./from-editor-event-editor-legacy-part-1.css" layer(database);
-@import "./from-editor-event-editor-legacy-part-2.css" layer(database);
 @import "./core.part-1.css" layer(database);
 @import "./core.part-2.css" layer(database);
 @import "./core.part-3.css" layer(database);
@@ -17,7 +13,6 @@
 @import "./skill-item-visuals.css" layer(database);
 @import "./record-thumbs.css" layer(database);
 @import "./character-graphics.css" layer(database);
-@import "./from-editor-responsive-a.css" layer(database);
 @import "./actors.css" layer(database);
 @import "./actors.part-2.css" layer(database);
 @import "./actors.part-3.css" layer(database);
@@ -107,9 +102,6 @@
 @import "./ai-bar.part-3.css" layer(database);
 @import "./ai-bar.part-4.css" layer(database);
 @import "./character-appearances.css" layer(database);
-@import "./from-editor-world-panel.css" layer(database);
-@import "./from-editor-map-props.css" layer(database);
-@import "./from-editor-audio-test-dialog.css" layer(database);
 @import "./curve-editors.css" layer(database);
 @import "./battle-studio.css" layer(database);
 @import "./animation-editor.css" layer(database);

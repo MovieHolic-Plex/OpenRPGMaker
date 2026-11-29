@@ -6,7 +6,9 @@
   "1cbeaecce3bf": "[components.components] 1fr",
   "1f251abc0d82": "[components.components] start",
   "4144a86f03a2": "[components.components] repeat(auto-fit, minmax(130px, 1fr))",
+  "558a66942860": "[components] 400 12px/18px var(--font-ui)",
   "699837b5ad13": "[components.components] repeat(auto-fill, 48px)",
+  "7f928caaf48b": "[components] var(--space-2)",
   "963cfac0d72a": "[components.components] thin",
   "ae6c0845e1d5": "[components.components] repeat(2, minmax(0, 1fr))",
   "b193c90e83e6": "[components.components] var(--space-1)",
@@ -15,6 +17,7 @@
   "befc92834a35": "[components.components] grid",
   "bfc7fd004a15": "[components.components] repeat(2, minmax(0, 1fr))",
   "d1a86b0a0cb4": "[components.components] 100%",
-  "d8a1afbe447d": "[components.components] repeat(4, minmax(0, 1fr))"
+  "d8a1afbe447d": "[components.components] repeat(4, minmax(0, 1fr))",
+  "e0fe3e5bf304": "[components] var(--text-3)"
  }
 }

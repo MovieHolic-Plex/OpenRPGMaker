@@ -54,3 +54,1069 @@
   .canvas-ai-place-pop { animation: canvas-ai-place-out 1ms linear 2900ms both; }
   .canvas-ai-place-sprite { animation: none; }
 }
+
+/* inlined from ./from-shell-figma-editor-02-menus-toolbar-tools.css — same layer, same order */
+/* map 표면 — shell/figma-editor/02-menus-toolbar-tools.css 에서 옮겨 온 규칙(2026-09-11, Task 6.5 커밋 B). 선택자 주어가 map 어휘라 그 파일에서는
+   표면 밖 규칙이었거나, [레이어 보존] 표시가 있으면 레이어 순서가 특이도를 이기게 되어 오늘의 승자를 지키려면 이 레이어에 있어야 하는 규칙이다.
+   규칙 본문은 바이트 그대로이고, 이 파일은 원본의 @import 바로 다음에 들어가 오늘의 캐스케이드 위치를 보존한다.
+   각 규칙 앞 주석은 원본 파일:줄 이다. */
+
+/* shell/figma-editor/02-menus-toolbar-tools.css:55-65 */
+.tool-grid .btn,
+  .layer-btn,
+  .brush-size-btn,
+  .tool-command-row .icon-btn {
+    background: var(--control-bg);
+    border: 1px solid var(--editor-line);
+    border-radius: 6px;
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 6%, transparent);
+    color: var(--editor-text);
+  }
+
+/* shell/figma-editor/02-menus-toolbar-tools.css:78-85 */
+.tool-grid .btn:hover:not(:disabled),
+  .tool-grid .btn:focus-visible {
+    background: var(--control-bg-hover);
+    border-color: var(--editor-line-strong);
+    outline: var(--focus-outline);
+  }
+
+/* shell/figma-editor/02-menus-toolbar-tools.css:87-99 */
+.tool-grid .btn.active,
+  .tool-grid .btn[aria-pressed="true"],
+  .layer-btn.active,
+  .layer-btn[aria-pressed="true"],
+  .brush-size-btn.active,
+  .brush-size-btn[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent-border);
+    color: var(--on-accent);
+  }
+
+
+/* inlined from ./from-shell-figma-editor-03-layout-left-palette.css — same layer, same order */
+/* map 표면 — shell/figma-editor/03-layout-left-palette.css 에서 옮겨 온 규칙(2026-09-11, Task 6.5 커밋 B). 선택자 주어가 map 어휘라 그 파일에서는
+   표면 밖 규칙이었거나, [레이어 보존] 표시가 있으면 레이어 순서가 특이도를 이기게 되어 오늘의 승자를 지키려면 이 레이어에 있어야 하는 규칙이다.
+   규칙 본문은 바이트 그대로이고, 이 파일은 원본의 @import 바로 다음에 들어가 오늘의 캐스케이드 위치를 보존한다.
+   각 규칙 앞 주석은 원본 파일:줄 이다. */
+
+/* shell/figma-editor/03-layout-left-palette.css:73-80 */
+.left-panel-stack[data-testid="left-palette-root"] .palette-work-pane {
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    /* 가로 스크롤 금지 — 자식이 넘치면 줄바꿈/클립, 시트만 세로 스크롤 */
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+/* shell/figma-editor/03-layout-left-palette.css:82-86 */
+.left-panel-stack[data-testid="left-palette-root"] .palette-work-pane.is-paint {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+/* shell/figma-editor/03-layout-left-palette.css:88-93 */
+.left-panel-stack[data-testid="left-palette-root"] .palette-work-pane.is-paint .panel-section {
+    flex: 0 0 auto;
+    margin-bottom: 8px;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+/* shell/figma-editor/03-layout-left-palette.css:95-103 */
+.left-panel-stack[data-testid="left-palette-root"] .palette-work-pane.is-paint .chipset-sheet.tile-palette,
+  .left-panel-stack[data-testid="left-palette-root"] .palette-work-pane.is-paint [data-testid="tile-palette-clusters"] {
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    width: 100%;
+  }
+
+/* shell/figma-editor/03-layout-left-palette.css:132-146 */
+.tile-search-input {
+    appearance: none;
+    background: var(--bg-inset);
+    border: 1px solid var(--editor-line-strong);
+    border-radius: 6px;
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 6%, transparent);
+    color: var(--editor-text);
+    font: 500 16px/1.2 var(--font-ui);
+    height: 34px;
+    min-width: 0;
+    padding: 0 12px;
+  }
+
+/* shell/figma-editor/03-layout-left-palette.css:173-177 */
+
+/* shell/figma-editor/03-layout-left-palette.css:191-200 */
+.palette-option-button.active,
+  .chipset-band-button.active,
+  .stamp-button.active {
+    background: var(--accent);
+    border-color: var(--accent-border);
+    color: var(--on-accent);
+  }
+
+/* shell/figma-editor/03-layout-left-palette.css:202-206 */
+.tile-brush-row,
+  .tile-brush-neighborhood {
+    gap: 8px;
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+
+/* shell/figma-editor/03-layout-left-palette.css:208-211 */
+
+/* shell/figma-editor/03-layout-left-palette.css:213-217 */
+.structure-stamp-panel .tile-brush-label,
+  .structure-stamp-panel .tile-brush-assist,
+  .quick-tile-picker {
+    display: none;
+  }
+
+/* shell/figma-editor/03-layout-left-palette.css:219-223 */
+
+/* shell/figma-editor/03-layout-left-palette.css:225-228 */
+
+/* shell/figma-editor/03-layout-left-palette.css:230-233 */
+
+/* shell/figma-editor/03-layout-left-palette.css:235-237 */
+
+
+/* inlined from ./from-shell-figma-editor-04-chipset-events.css — same layer, same order */
+/* map 표면 — shell/figma-editor/04-chipset-events.css 에서 옮겨 온 규칙(2026-09-11, Task 6.5 커밋 B). 선택자 주어가 map 어휘라 그 파일에서는
+   표면 밖 규칙이었거나, [레이어 보존] 표시가 있으면 레이어 순서가 특이도를 이기게 되어 오늘의 승자를 지키려면 이 레이어에 있어야 하는 규칙이다.
+   규칙 본문은 바이트 그대로이고, 이 파일은 원본의 @import 바로 다음에 들어가 오늘의 캐스케이드 위치를 보존한다.
+   각 규칙 앞 주석은 원본 파일:줄 이다. */
+
+/* shell/figma-editor/04-chipset-events.css:1-14 */
+.chipset-sheet {
+    background: var(--bg-inset);
+    border: 1px solid var(--editor-line-strong);
+    border-radius: 0;
+    container-type: inline-size;
+    /* 작은 창: 고정 196px 대신 남는 세로 공간을 먹고 세로 스크롤만 */
+    flex: 1 1 auto;
+    height: auto;
+    max-height: none;
+    min-height: min(220px, 28vh);
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
+
+/* shell/figma-editor/04-chipset-events.css:16-23 */
+.chipset-sheet.tile-palette {
+    flex: 1 1 auto;
+    height: auto;
+    max-height: none;
+    min-height: min(220px, 28vh);
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+/* shell/figma-editor/04-chipset-events.css:25-33 */
+.chipset-grid {
+    --chipset-cell: 32px;
+    gap: 2px;
+    grid-template-columns: repeat(auto-fill, var(--chipset-cell));
+    justify-content: start;
+    min-width: 0;
+    padding: 2px;
+    width: 100%;
+  }
+
+/* shell/figma-editor/04-chipset-events.css:35-39 */
+.chipset-tile {
+    border-color: var(--border-default);
+    height: var(--chipset-cell);
+    width: var(--chipset-cell);
+  }
+
+/* shell/figma-editor/04-chipset-events.css:41-46 */
+.chipset-tile.active,
+  .chipset-tile:hover:not(:disabled),
+  .chipset-tile:focus-visible:not(:disabled) {
+    border-color: var(--accent-hover);
+    box-shadow: inset 0 0 0 1px var(--bg-canvas);
+  }
+
+/* shell/figma-editor/04-chipset-events.css:48-56 */
+.left-panel-stack .tile-tool-status {
+    background: transparent;
+    border-top: 1px solid var(--editor-line);
+    display: none;
+    gap: 10px;
+    grid-template-columns: 66px minmax(0, 1fr);
+    margin: 12px 0;
+    padding: 12px 0 0;
+  }
+
+/* shell/figma-editor/04-chipset-events.css:58-62 */
+.left-panel-stack .selected-tile-preview {
+    border: 1px solid var(--editor-line-strong);
+    height: 66px;
+    width: 66px;
+  }
+
+/* shell/figma-editor/04-chipset-events.css:64-68 */
+.left-panel-stack .tile-tool-status-grid {
+    display: grid;
+    gap: 8px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+/* shell/figma-editor/04-chipset-events.css:70-72 */
+.left-panel-stack .tile-tool-status-cell {
+    min-width: 0;
+  }
+
+/* shell/figma-editor/04-chipset-events.css:74-76 */
+.left-panel-stack .tile-tool-status-cell:nth-child(n + 5) {
+    display: none;
+  }
+
+/* shell/figma-editor/04-chipset-events.css:78-84 */
+.left-panel-stack .tile-tool-status-label {
+    color: var(--editor-text-muted);
+    display: block;
+    font-size: 12px;
+    line-height: 1.1;
+    margin-bottom: 3px;
+  }
+
+/* shell/figma-editor/04-chipset-events.css:86-98 */
+.left-panel-stack .tile-tool-status-value {
+    background: var(--bg-inset);
+    border: 1px solid var(--editor-line);
+    border-radius: 6px;
+    color: var(--editor-text);
+    display: block;
+    font: 500 15px/28px var(--font-ui);
+    min-height: 28px;
+    overflow: hidden;
+    padding: 0 8px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+/* shell/figma-editor/04-chipset-events.css:100-105 */
+.left-panel-stack .brush-control {
+    display: none;
+    gap: 2px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 10px 0 0;
+  }
+
+/* shell/figma-editor/04-chipset-events.css:107-113 */
+.left-panel-stack .brush-control-label {
+    color: var(--editor-text-muted);
+    display: block;
+    grid-column: 1 / -1;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+/* shell/figma-editor/04-chipset-events.css:115-117 */
+.left-panel-stack .brush-size-btn {
+    height: 32px;
+  }
+
+/* shell/figma-editor/04-chipset-events.css:119-127 */
+.left-panel-stack .tile-mapping-inspector {
+    background: transparent;
+    border-top: 1px solid var(--editor-line);
+    color: var(--editor-text);
+    display: grid;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 10px;
+  }
+
+/* shell/figma-editor/04-chipset-events.css:129-133 */
+.left-panel-stack .tile-mapping-title {
+    color: var(--editor-text);
+    font-size: 15px;
+    font-weight: 800;
+  }
+
+/* shell/figma-editor/04-chipset-events.css:135-139 */
+.left-panel-stack .tile-mapping-meta {
+    color: var(--editor-text-muted);
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+/* shell/figma-editor/04-chipset-events.css:147-153 */
+.event-editor-sidebar,
+  .event-list,
+  .event-editor-launch {
+    background: transparent;
+    border: 0;
+    color: var(--editor-text);
+  }
+
+/* shell/figma-editor/04-chipset-events.css:181-187 */
+.left-panel-stack[data-testid="left-palette-root"] .event-list-title {
+    background: var(--editor-panel-bg);
+  }
+
+/* shell/figma-editor/04-chipset-events.css:189-192 */
+.left-panel-stack[data-testid="left-palette-root"] .event-editor-launch,
+  .left-panel-stack[data-testid="left-palette-root"] .event-editor-sidebar > .empty-hint {
+    flex: 0 0 auto;
+  }
+
+/* shell/figma-editor/04-chipset-events.css:194-199 */
+.event-list-title {
+    color: var(--editor-text);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0;
+  }
+
+/* shell/figma-editor/04-chipset-events.css:201-208 */
+.event-list-empty,
+  .event-list-row,
+  .event-editor-launch {
+    background: var(--control-bg);
+    border: 1px solid var(--editor-line);
+    border-radius: 6px;
+    color: var(--editor-text-muted);
+  }
+
+/* shell/figma-editor/04-chipset-events.css:210-214 */
+.event-list-row {
+    min-height: 38px;
+    flex-shrink: 0;
+    padding: 4px 8px;
+  }
+
+/* shell/figma-editor/04-chipset-events.css:216-222 */
+.event-list-row:hover,
+  .event-list-row:focus-visible,
+  .event-list-row.active {
+    background: var(--control-bg-hover);
+    border-color: var(--editor-line-strong);
+    color: var(--editor-text);
+  }
+
+/* shell/figma-editor/04-chipset-events.css:224-227 */
+.event-list-name {
+    color: var(--editor-text);
+    font: 600 12px/1.25 var(--font-ui);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+/* shell/figma-editor/04-chipset-events.css:229-232 */
+.event-list-meta,
+  .event-editor-launch-meta {
+    color: var(--editor-text-muted);
+  }
+
+/* shell/figma-editor/04-chipset-events.css:234-237 */
+.event-list-icon {
+    background: var(--control-bg);
+    border-color: var(--editor-line);
+  }
+
+/* shell/figma-editor/04-chipset-events.css:251-253 */
+/* !important 제거(2026-09-17): CDP 로 3개 UI 모드에서 이 요소의 border-left 선언자를 셌더니
+   **이 규칙 하나뿐**이었고 인라인 스타일도 없다. 이길 상대가 없는 플래그였다. */
+.canvas-area {
+    border-left: 0;
+  }
+
+
+/* inlined from ./from-shell-figma-editor-05-canvas-statusbar.css — same layer, same order */
+/* map 표면 — shell/figma-editor/05-canvas-statusbar.css 에서 옮겨 온 규칙(2026-09-11, Task 6.5 커밋 B). 선택자 주어가 map 어휘라 그 파일에서는
+   표면 밖 규칙이었거나, [레이어 보존] 표시가 있으면 레이어 순서가 특이도를 이기게 되어 오늘의 승자를 지키려면 이 레이어에 있어야 하는 규칙이다.
+   규칙 본문은 바이트 그대로이고, 이 파일은 원본의 @import 바로 다음에 들어가 오늘의 캐스케이드 위치를 보존한다.
+   각 규칙 앞 주석은 원본 파일:줄 이다. */
+
+/* shell/figma-editor/05-canvas-statusbar.css:1-6 */
+.canvas-area,
+  .editor-layout .canvas-area {
+    /* 하단 상태바는 렌더하지 않는다. 캔버스가 하단까지 온전히 사용한다. */
+    --editor-canvas-chrome-top: 48px;
+    --editor-canvas-chrome-bottom: 0px;
+  }
+
+/* shell/figma-editor/05-canvas-statusbar.css:8-10 */
+.editor-canvas-scroll-shell {
+    background: var(--editor-canvas-bg);
+  }
+
+/* shell/figma-editor/05-canvas-statusbar.css:12-24 */
+.editor-layout .canvas-area .phaser-container {
+    background: var(--bg-canvas);
+    border: 0;
+    box-shadow: none;
+    box-sizing: border-box;
+    display: block;
+    height: 100%;
+    min-height: 100%;
+    min-width: 100%;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+  }
+
+/* shell/figma-editor/05-canvas-statusbar.css:32-34 */
+.editor-canvas-scroll-shell {
+    overflow: hidden;
+  }
+
+/* shell/figma-editor/05-canvas-statusbar.css:36-38 */
+.canvas-toolbar {
+    box-sizing: border-box;
+  }
+
+/* shell/figma-editor/05-canvas-statusbar.css:40-46 */
+
+/* shell/figma-editor/05-canvas-statusbar.css:48-52 */
+.zoom-button {
+    flex: 0 0 auto;
+    min-width: 44px;
+    white-space: nowrap;
+  }
+
+/* shell/figma-editor/05-canvas-statusbar.css:54-56 */
+.canvas-toolbar [data-testid="editor-map-screenshot-button"] {
+    min-width: 72px;
+  }
+
+/* shell/figma-editor/05-canvas-statusbar.css:58-62 */
+.map-lock-takeover-button {
+    font: 700 12px/1 var(--font-ui);
+    margin-left: 8px;
+    white-space: nowrap;
+  }
+
+/* shell/figma-editor/05-canvas-statusbar.css:64-69 */
+.map-lock-takeover-button:hover,
+  .map-lock-takeover-button:focus-visible {
+    background: var(--control-bg-hover);
+    outline: 1px solid var(--editor-blue);
+    outline-offset: 1px;
+  }
+
+
+/* inlined from ./from-shell-figma-editor-07-context-menu-responsive.css — same layer, same order */
+/* map 표면 — shell/figma-editor/07-context-menu-responsive.css 에서 옮겨 온 규칙(2026-09-11, Task 6.5 커밋 B). 선택자 주어가 map 어휘라 그 파일에서는
+   표면 밖 규칙이었거나, [레이어 보존] 표시가 있으면 레이어 순서가 특이도를 이기게 되어 오늘의 승자를 지키려면 이 레이어에 있어야 하는 규칙이다.
+   규칙 본문은 바이트 그대로이고, 이 파일은 원본의 @import 바로 다음에 들어가 오늘의 캐스케이드 위치를 보존한다.
+   각 규칙 앞 주석은 원본 파일:줄 이다. */
+
+/* shell/figma-editor/07-context-menu-responsive.css:9-11 */
+.left-panel-stack[data-testid="left-palette-root"] .chipset-band-nav::before {
+    flex: 0 0 76px;
+  }
+
+/* shell/figma-editor/07-context-menu-responsive.css:13-15 */
+
+/* shell/figma-editor/07-context-menu-responsive.css:17-19 */
+.left-panel-stack[data-testid="left-palette-root"] .brush-control-label {
+    grid-column: 1 / -1;
+  }
+
+/* shell/figma-editor/07-context-menu-responsive.css:49-55 */
+/* 2026-11: 좁은 창에서도 알약은 가운데에 남는다(양옆으로 늘리지 않는다). */
+@media (max-width: 900px) {
+  .canvas-toolbar {
+        gap: 4px;
+        padding: 7px;
+      }
+}
+
+/* shell/figma-editor/07-context-menu-responsive.css:57-60 */
+
+/* shell/figma-editor/07-context-menu-responsive.css:62-65 */
+@media (max-width: 900px) {
+  .zoom-button {
+        min-width: 38px;
+        padding: 0 7px;
+      }
+}
+
+/* shell/figma-editor/07-context-menu-responsive.css:67-69 */
+
+
+/* shell/figma-editor/07-context-menu-responsive.css:95-99 */
+@media (min-width: 901px) and (max-width: 1320px) {
+  .canvas-toolbar {
+        flex-wrap: nowrap;
+        gap: 4px;
+        padding: 6px;
+      }
+}
+
+/* shell/figma-editor/07-context-menu-responsive.css:101-104 */
+
+/* shell/figma-editor/07-context-menu-responsive.css:106-109 */
+@media (min-width: 901px) and (max-width: 1320px) {
+  .zoom-button {
+        min-width: 34px;
+        padding: 0 6px;
+      }
+}
+
+/* shell/figma-editor/07-context-menu-responsive.css:111-113 */
+
+
+/* inlined from ./from-shell-figma-editor-08-rm-palette-tools.css — same layer, same order */
+/* map 표면 — shell/figma-editor/08-rm-palette-tools.css 에서 옮겨 온 규칙(2026-09-11, Task 6.5 커밋 B). 선택자 주어가 map 어휘라 그 파일에서는
+   표면 밖 규칙이었거나, [레이어 보존] 표시가 있으면 레이어 순서가 특이도를 이기게 되어 오늘의 승자를 지키려면 이 레이어에 있어야 하는 규칙이다.
+   규칙 본문은 바이트 그대로이고, 이 파일은 원본의 @import 바로 다음에 들어가 오늘의 캐스케이드 위치를 보존한다.
+   각 규칙 앞 주석은 원본 파일:줄 이다. */
+
+/* shell/figma-editor/08-rm-palette-tools.css:26-29 */
+.left-panel-stack[data-testid="left-palette-root"] .palette-stamp-status {
+    display: none;
+  }
+
+/* shell/figma-editor/08-rm-palette-tools.css:31-37 */
+.left-panel-stack[data-testid="left-palette-root"] .palette-option-row {
+    display: grid;
+    gap: 4px;
+    grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+    margin: 0 0 8px;
+    max-width: 508px;
+  }
+
+/* shell/figma-editor/08-rm-palette-tools.css:352-358 */
+.left-panel-stack[data-testid="left-palette-root"] .palette-option-button,
+  .left-panel-stack[data-testid="left-palette-root"] .structure-stamp-panel .stamp-button {
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    height: 32px;
+  }
+
+/* shell/figma-editor/08-rm-palette-tools.css:360-368 */
+.left-panel-stack[data-testid="left-palette-root"] .palette-option-button:not(.active):not([aria-pressed="true"]),
+  .left-panel-stack[data-testid="left-palette-root"] .structure-stamp-panel .stamp-button:not(.active):not([aria-pressed="true"]),
+  .left-panel-stack[data-testid="left-palette-root"] .brush-size-btn:not(.active),
+  .left-panel-stack[data-testid="left-palette-root"] .tile-inspector-action:not(.active),
+  .left-panel-stack[data-testid="left-palette-root"] .chipset-band-more {
+    background: var(--control-bg);
+    border-color: var(--editor-line);
+    color: var(--editor-text);
+  }
+
+/* shell/figma-editor/08-rm-palette-tools.css:370-377 */
+.left-panel-stack[data-testid="left-palette-root"] .structure-stamp-panel {
+    align-items: center;
+    display: grid;
+    gap: 8px;
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0 0 8px;
+    max-width: 100%;
+  }
+
+/* shell/figma-editor/08-rm-palette-tools.css:379-385 */
+.left-panel-stack[data-testid="left-palette-root"] .structure-stamp-panel .stamp-picker {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    white-space: nowrap;
+  }
+
+/* shell/figma-editor/08-rm-palette-tools.css:387-389 */
+.left-panel-stack[data-testid="left-palette-root"] .structure-stamp-panel .tile-brush-label {
+    display: none;
+  }
+
+/* shell/figma-editor/08-rm-palette-tools.css:391-397 */
+.left-panel-stack[data-testid="left-palette-root"] .structure-stamp-panel .stamp-button {
+    flex: 0 0 auto;
+    height: 30px;
+    min-width: 74px;
+    padding: 0 12px;
+    width: auto;
+  }
+
+/* shell/figma-editor/08-rm-palette-tools.css:399-401 */
+.left-panel-stack[data-testid="left-palette-root"] .structure-stamp-panel .stamp-button:disabled {
+    display: none;
+  }
+
+/* shell/figma-editor/08-rm-palette-tools.css:403-412 */
+.left-panel-stack[data-testid="left-palette-root"] .chipset-band-nav {
+    align-items: end;
+    border-bottom: 1px solid var(--editor-line);
+    display: grid;
+    gap: 8px;
+    grid-template-columns: repeat(7, 48px) 32px;
+    margin: 6px 0 8px;
+    padding: 24px 0 10px;
+    position: relative;
+  }
+
+/* shell/figma-editor/08-rm-palette-tools.css:414-423 */
+.left-panel-stack[data-testid="left-palette-root"] .chipset-band-nav::before {
+    color: var(--editor-text);
+    content: "선택 타일";
+    font-size: 14px;
+    font-weight: 800;
+    left: 0;
+    line-height: 1.2;
+    position: absolute;
+    top: 0;
+  }
+
+/* shell/figma-editor/08-rm-palette-tools.css:425-434 */
+.left-panel-stack[data-testid="left-palette-root"] .chipset-band-button {
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 48px 48px;
+    border-radius: 5px;
+    flex: 0 0 48px;
+    height: 48px;
+    padding: 0;
+    width: 48px;
+  }
+
+/* shell/figma-editor/08-rm-palette-tools.css:436-446 */
+.left-panel-stack[data-testid="left-palette-root"] .chipset-band-more {
+    align-items: center;
+    border-radius: 6px;
+    color: var(--editor-text);
+    display: inline-flex;
+    font-size: 20px;
+    height: 32px;
+    justify-content: center;
+    padding: 0;
+    width: 32px;
+  }
+
+/* shell/figma-editor/08-rm-palette-tools.css:448-452 */
+.left-panel-stack[data-testid="left-palette-root"] .tile-palette-title {
+    display: block;
+    font-size: 15px;
+    margin: 0 0 6px;
+  }
+
+
+/* inlined from ./from-shell-figma-editor-09-rm-chipset-grid.css — same layer, same order */
+/* map 표면 — shell/figma-editor/09-rm-chipset-grid.css 에서 옮겨 온 규칙(2026-09-11, Task 6.5 커밋 B). 선택자 주어가 map 어휘라 그 파일에서는
+   표면 밖 규칙이었거나, [레이어 보존] 표시가 있으면 레이어 순서가 특이도를 이기게 되어 오늘의 승자를 지키려면 이 레이어에 있어야 하는 규칙이다.
+   규칙 본문은 바이트 그대로이고, 이 파일은 원본의 @import 바로 다음에 들어가 오늘의 캐스케이드 위치를 보존한다.
+   각 규칙 앞 주석은 원본 파일:줄 이다. */
+
+/* shell/figma-editor/09-rm-chipset-grid.css:1-8 */
+.left-panel-stack[data-testid="left-palette-root"] .chipset-sheet.tile-palette {
+    flex: 1 1 auto;
+    height: auto;
+    max-height: none;
+    min-height: min(240px, 32vh);
+    scrollbar-width: thin;
+    container-type: inline-size;
+  }
+
+/* shell/figma-editor/09-rm-chipset-grid.css:11-18 */
+.left-panel-stack[data-testid="left-palette-root"] .chipset-grid {
+    --chipset-cell: 32px;
+    box-sizing: border-box;
+    gap: 2px;
+    grid-template-columns: repeat(auto-fill, var(--chipset-cell));
+    justify-content: start;
+    padding: 0;
+  }
+
+/* shell/figma-editor/09-rm-chipset-grid.css:22-25 */
+.left-panel-stack[data-testid="left-palette-root"] .chipset-grid.oprn-palette-grid {
+    gap: 2px;
+    justify-content: start;
+  }
+
+/* shell/figma-editor/09-rm-chipset-grid.css:27-34 */
+.left-panel-stack[data-testid="left-palette-root"] .chipset-tile {
+    border-radius: 4px;
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    height: var(--chipset-cell);
+    min-width: 0;
+    width: var(--chipset-cell);
+  }
+
+/* shell/figma-editor/09-rm-chipset-grid.css:36-43 */
+.left-panel-stack[data-testid="left-palette-root"] .tile-palette-title-row {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+/* shell/figma-editor/09-rm-chipset-grid.css:45-51 */
+.left-panel-stack[data-testid="left-palette-root"] .tile-palette-title-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+/* shell/figma-editor/09-rm-chipset-grid.css:53-63 */
+.left-panel-stack[data-testid="left-palette-root"] .tile-tool-status {
+    align-items: start;
+    background: transparent;
+    border: 0;
+    border-top: 1px solid var(--editor-line);
+    display: grid;
+    gap: 8px;
+    grid-template-columns: 64px minmax(0, 1fr) 172px;
+    margin: 8px 0 4px;
+    padding: 8px 0 0;
+  }
+
+/* shell/figma-editor/09-rm-chipset-grid.css:65-70 */
+.left-panel-stack[data-testid="left-palette-root"] .selected-tile-preview {
+    background-repeat: no-repeat;
+    background-size: 64px auto;
+    height: 64px;
+    width: 64px;
+  }
+
+/* shell/figma-editor/09-rm-chipset-grid.css:72-76 */
+.left-panel-stack[data-testid="left-palette-root"] .tile-tool-status-grid {
+    display: grid;
+    gap: 4px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+/* shell/figma-editor/09-rm-chipset-grid.css:78-80 */
+.left-panel-stack[data-testid="left-palette-root"] .tile-tool-status-cell:nth-child(n + 5) {
+    display: block;
+  }
+
+/* shell/figma-editor/09-rm-chipset-grid.css:82-85 */
+.left-panel-stack[data-testid="left-palette-root"] .tile-tool-status-label {
+    font-size: 11px;
+    font-weight: 800;
+  }
+
+/* shell/figma-editor/09-rm-chipset-grid.css:87-91 */
+.left-panel-stack[data-testid="left-palette-root"] .tile-tool-status-value {
+    font-size: 13px;
+    line-height: 26px;
+    min-height: 26px;
+  }
+
+/* shell/figma-editor/09-rm-chipset-grid.css:93-97 */
+.left-panel-stack[data-testid="left-palette-root"] .tile-inspector-actions {
+    display: grid;
+    gap: 5px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+/* shell/figma-editor/09-rm-chipset-grid.css:99-108 */
+.left-panel-stack[data-testid="left-palette-root"] .tile-inspector-action {
+    align-items: center;
+    border-radius: 6px;
+    display: grid;
+    gap: 2px;
+    grid-template-rows: 18px 16px;
+    height: 44px;
+    justify-items: center;
+    padding: 4px 4px;
+  }
+
+/* inlined from ./from-shell-editor-ui-modes.css — same layer, same order */
+/* map 표면 — shell/editor-ui-modes.css 에서 옮겨 온 규칙(2026-09-11, Task 6.5 커밋 B). 선택자 주어가 map 어휘라 그 파일에서는
+   표면 밖 규칙이었거나, [레이어 보존] 표시가 있으면 레이어 순서가 특이도를 이기게 되어 오늘의 승자를 지키려면 이 레이어에 있어야 하는 규칙이다.
+   규칙 본문은 바이트 그대로이고, 이 파일은 원본의 @import 바로 다음에 들어가 오늘의 캐스케이드 위치를 보존한다.
+   각 규칙 앞 주석은 원본 파일:줄 이다. */
+
+/* shell/editor-ui-modes.css:73-77 */
+
+/* shell/editor-ui-modes.css:79-92 */
+
+/* shell/editor-ui-modes.css:95-98 */
+
+/* shell/editor-ui-modes.css:422-429 */
+/* 좌팔레트 폭 가둠. 아래 !important 들은 **측정 결과 실제 경쟁을 이기고 있다** —
+   같은 속성을 선언하는 규칙이 요소마다 2~5개씩 있다(2026-09-17, CDP getMatchedStylesForNode,
+   UI 모드 3종 전부에서 측정). 지우려면 요소별 캐스케이드를 다시 풀어야 한다.
+   단 min-width 는 선언자가 이 규칙뿐이라 플래그를 뗐다. */
+.left-panel-stack[data-testid="left-palette-root"] .chipset-sheet,
+.left-panel-stack[data-testid="left-palette-root"] .chipset-sheet.tile-palette {
+  max-width: 100% !important;
+  min-width: 0;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  width: 100% !important;
+}
+
+/* shell/editor-ui-modes.css:431-435 */
+.left-panel-stack[data-testid="left-palette-root"] .chipset-grid {
+  max-width: 100% !important;
+  min-width: 0 !important;
+  width: 100% !important;
+}
+
+/* shell/editor-ui-modes.css:438-440 */
+.left-panel-stack[data-testid="left-palette-root"] .chipset-sheet.oprn-palette {
+  container-type: inline-size;
+}
+
+/* shell/editor-ui-modes.css:442-450 */
+.left-panel-stack[data-testid="left-palette-root"] .chipset-grid.oprn-palette-grid {
+  --oprn-cols: 6;
+  --chipset-cell: min(32px, calc((100cqi - 12px) / 6));
+  grid-auto-rows: var(--chipset-cell);
+  grid-template-columns: repeat(6, var(--chipset-cell)) !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  width: max-content !important;
+}
+
+/* shell/editor-ui-modes.css:452-456 */
+.left-panel-stack[data-testid="left-palette-root"] .chipset-grid.oprn-palette-grid .chipset-tile {
+  height: var(--chipset-cell);
+  min-width: 0;
+  width: var(--chipset-cell);
+}
+
+/* shell/editor-ui-modes.css:460-463 */
+.left-panel-stack[data-testid="left-palette-root"] .chipset-sheet.custom-palette {
+  container-type: inline-size;
+  overflow-x: auto !important;
+}
+
+/* shell/editor-ui-modes.css:465-472 */
+.left-panel-stack[data-testid="left-palette-root"] .chipset-grid.custom-palette-grid {
+  --chipset-cell: max(var(--custom-min-cell), min(32px, calc(100cqi / var(--custom-cols))));
+  grid-auto-rows: var(--chipset-cell);
+  grid-template-columns: repeat(var(--custom-cols), var(--chipset-cell)) !important;
+  max-width: none !important;
+  min-width: calc(var(--custom-cols) * var(--custom-min-cell)) !important;
+  width: max-content !important;
+}
+
+/* 16열 이하 시트는 최소 칸 크기 대신 패널 안쪽 폭(100cqi = 세로 스크롤바를 뺀 내용 폭)에 맞춘다 —
+   최소 16px 을 지키면 16열이 256px 이 되어 248px 안쪽에서 마지막 열이 잘렸다(tilePaletteGrid.ts CUSTOM_PALETTE_FIT_COLUMNS). */
+.left-panel-stack[data-testid="left-palette-root"] .chipset-sheet.custom-palette.fits-panel .chipset-grid.custom-palette-grid {
+  --chipset-cell: min(32px, calc(100cqi / var(--custom-cols)));
+  min-width: 0 !important;
+}
+
+/* shell/editor-ui-modes.css:474-478 */
+.left-panel-stack[data-testid="left-palette-root"] .chipset-sheet.custom-palette.source-layout {
+  overflow-x: auto !important;
+}
+
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .source-layout .chipset-grid.custom-palette-grid {
+  --chipset-cell: 16px;
+  grid-template-columns: repeat(var(--custom-cols), var(--chipset-cell)) !important;
+  max-width: none !important;
+  gap: 0;
+}
+
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .source-layout .chipset-tile {
+  border-radius: 0;
+}
+
+.left-panel-stack[data-testid="left-palette-root"] .chipset-grid.custom-palette-grid .chipset-tile {
+  height: var(--chipset-cell);
+  min-width: 0;
+  width: var(--chipset-cell);
+}
+
+/* shell/editor-ui-modes.css:529-535 */
+.chipset-sheet-popout-body .chipset-sheet.tile-palette {
+  border: 0;
+  height: auto;
+  max-height: none;
+  min-height: 0;
+  overflow: visible;
+}
+
+/* shell/editor-ui-modes.css:537-541 */
+.chipset-sheet-popout-body .chipset-grid {
+  --chipset-cell: clamp(32px, calc((100cqw - 16px) / 10), 48px);
+  grid-template-columns: repeat(auto-fill, minmax(var(--chipset-cell), 1fr));
+  width: 100%;
+}
+
+/* shell/editor-ui-modes.css:543-549 */
+
+/* shell/editor-ui-modes.css:551-555 */
+.palette-sheet-tools .btn {
+  font-size: 11px;
+  height: 26px;
+  padding: 0 10px;
+}
+
+/* 2026-10-28 HIG C-41: 원본 배치 시트의 칸 배율(타일 탭의 「확대」). 2배 32px · 3배 48px, 가로로 스크롤한다. */
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .chipset-sheet.custom-palette[data-sheet-zoom="2"] .chipset-grid.custom-palette-grid {
+  --chipset-cell: 32px;
+  min-width: calc(var(--custom-cols) * 32px) !important;
+}
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .chipset-sheet.custom-palette[data-sheet-zoom="3"] .chipset-grid.custom-palette-grid {
+  --chipset-cell: 48px;
+  min-width: calc(var(--custom-cols) * 48px) !important;
+}
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .tile-sheet-zoom {
+  flex: 0 0 auto;
+  min-height: 28px;
+}
+
+
+/* inlined from ./from-shell-studio-bar-modern.css — same layer, same order */
+/* map 표면 — shell/studio-bar.modern.css 에서 옮겨 온 규칙(2026-09-11, Task 6.5 커밋 B). 선택자 주어가 map 어휘라 그 파일에서는
+   표면 밖 규칙이었거나, [레이어 보존] 표시가 있으면 레이어 순서가 특이도를 이기게 되어 오늘의 승자를 지키려면 이 레이어에 있어야 하는 규칙이다.
+   규칙 본문은 바이트 그대로이고, 이 파일은 원본의 @import 바로 다음에 들어가 오늘의 캐스케이드 위치를 보존한다.
+   각 규칙 앞 주석은 원본 파일:줄 이다. */
+
+/* shell/studio-bar.modern.css:618-626 */
+.canvas-toolbar {
+  align-items: center;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-pop);
+  gap: 4px;
+  padding: 5px;
+}
+
+/* shell/studio-bar.modern.css:628-639 */
+.canvas-toolbar .oprn-tool-button,
+.canvas-toolbar .canvas-toolbar-expand {
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-s);
+  box-shadow: none;
+  color: var(--text-1);
+  font: 600 12.5px/1 var(--font-ui);
+  height: 32px;
+  min-width: 32px;
+  padding: 0 8px;
+}
+
+/* shell/studio-bar.modern.css:641-648 */
+.canvas-toolbar .oprn-tool-button:hover:not(:disabled),
+.canvas-toolbar .oprn-tool-button:focus-visible,
+.canvas-toolbar .canvas-toolbar-expand:hover,
+.canvas-toolbar .canvas-toolbar-expand:focus-visible {
+  background: var(--bg-hover);
+  border-color: transparent;
+  outline: none;
+}
+
+/* shell/studio-bar.modern.css:650-653 */
+.canvas-toolbar .zoom-stepper-current {
+  background: var(--bg-inset);
+  min-width: 44px;
+}
+
+/* shell/studio-bar.modern.css:655-658 */
+.canvas-toolbar .zoom-stepper-btn {
+  color: var(--text-2);
+  font-size: 15px;
+}
+
+/* shell/studio-bar.modern.css:660-665 */
+.canvas-toolbar .oprn-tool-button.active,
+.canvas-toolbar .oprn-tool-button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: transparent;
+  color: var(--on-accent);
+}
+
+/* shell/studio-bar.modern.css:667-671 */
+.canvas-toolbar .canvas-toolbar-save-group {
+  border-left: 1px solid var(--border-subtle);
+  margin-left: 2px;
+  padding-left: 6px;
+}
+
+/* shell/studio-bar.modern.css:673-678 */
+.canvas-toolbar .canvas-ai-workbench {
+  border-left: 1px solid var(--border-subtle);
+  gap: 2px;
+  margin-left: 2px;
+  padding-left: 6px;
+}
+
+/* shell/studio-bar.modern.css:680-688 */
+.canvas-toolbar .canvas-ai-action {
+  border: 0;
+  border-radius: var(--radius-s);
+  color: var(--text-1);
+  font: 600 12.5px/1 var(--font-ui);
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 9px;
+}
+
+/* shell/studio-bar.modern.css:690-692 */
+.canvas-toolbar .canvas-ai-action svg {
+  color: var(--text-2);
+}
+
+/* shell/studio-bar.modern.css:694-697 */
+.canvas-toolbar .canvas-ai-action:hover {
+  background: var(--bg-hover);
+  border-color: transparent;
+}
+
+/* shell/studio-bar.modern.css:699-703 */
+.canvas-toolbar .canvas-ai-action.is-ask {
+  background: var(--accent-muted);
+  border: 0;
+  color: var(--accent);
+}
+
+/* shell/studio-bar.modern.css:705-707 */
+.canvas-toolbar .canvas-ai-action.is-ask svg {
+  color: var(--accent);
+}
+
+/* shell/studio-bar.modern.css:709-711 */
+.canvas-toolbar .canvas-ai-action.is-ask:hover {
+  background: var(--accent-border);
+}
+
+/* Compact map tools: one icon per action; zoom retains its numeric value. */
+.canvas-toolbar.is-icon-toolbar { gap: 3px; padding: 5px; border-radius: var(--radius-l); }
+.canvas-toolbar.is-icon-toolbar > .btn,
+.canvas-toolbar.is-icon-toolbar .canvas-ai-action,
+.canvas-toolbar.is-icon-toolbar .map-save-button { display: inline-flex; align-items: center; justify-content: center; width: 34px; min-width: 34px; height: 34px; min-height: 34px; padding: 0; background: transparent; border: 0; border-radius: var(--radius-s); color: var(--text-2); }
+.canvas-toolbar.is-icon-toolbar svg { width: 18px; height: 18px; flex-shrink: 0; }
+.canvas-toolbar.is-icon-toolbar .canvas-ai-action > span { display: none; }
+.canvas-toolbar.is-icon-toolbar > .btn:hover,
+.canvas-toolbar.is-icon-toolbar .canvas-ai-action:hover { background: var(--bg-hover); color: var(--text-1); }
+.canvas-toolbar.is-icon-toolbar > .btn[aria-pressed="true"],
+.canvas-toolbar.is-icon-toolbar .canvas-ai-action.is-ask { background: var(--accent-muted); color: var(--accent); }
+.canvas-toolbar.is-icon-toolbar .canvas-toolbar-zoom-group { border-left: 1px solid var(--border-subtle); padding-left: 6px; margin-left: 3px; }
+.canvas-toolbar.is-icon-toolbar button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.canvas-toolbar.is-icon-toolbar.is-expanded .canvas-toolbar-zoom-menu { display: none; }
+.canvas-toolbar.is-icon-toolbar .canvas-toolbar-zoom-group.is-menu-open .canvas-toolbar-zoom-menu { display: inline-flex; }
+/* 배율 목록은 배율 그룹 아래에 뜨는 팝오버다. 흐름 안에서 펼치면 툴바가 484→797px 로 늘어나
+   모든 단추가 왼쪽으로 313px 밀렸다. 닫기(Escape·바깥 누름)는 editorZoomToolbar.ts 가 맡는다. */
+.canvas-toolbar.is-icon-toolbar .canvas-toolbar-zoom-group { position: relative; }
+.canvas-toolbar.is-icon-toolbar .canvas-toolbar-zoom-group.is-menu-open .canvas-toolbar-zoom-menu {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  padding: var(--space-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-s);
+  background: var(--bg-raised);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--text-1) 12%, transparent);
+  white-space: nowrap;
+}
