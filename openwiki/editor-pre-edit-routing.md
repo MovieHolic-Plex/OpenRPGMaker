@@ -9,12 +9,19 @@
 `"upper"` 그대로 두고 `upperEditUnit`(기본 `"tile"` = 상위, `"object"` = 기물)이 둘을 가른다
 (`objectEditMode.ts` `editSurfaceOf`/`editSurfacePatch`, 단축키 Shift+2 상위 · Shift+4 기물, 명령 「레이어: 기물」).
 
+- **팔레트 맨 위 「기물 | 타일」**(`panels/paletteKindToggle.ts`, `palette-kind-toggle`): 따로 기억하는 상태가 없고 위 레이어 줄과 같은
+  `editSurfaceOf` 를 읽는다. 「타일」은 마지막으로 쓴 타일 층(바닥/상위, 기본 바닥)으로, 「기물」은 기물 보기로 간다. 이벤트·지형 붓에서는 숨는다.
+  `tilePalette.ts` 의 보조 자식(`isAuxiliaryPaletteChild`)이라 제자리 팔레트 재사용을 깨지 않는다.
 - **기물 보기**(`isObjectEditMode` = upper + object + 지형 붓·스포이트 아님): 팔레트는 기물 패널(`createLeftPropsPane`,
-  `palette-work-pane-objects`). 접힌 묶음 머리에도 앞 기물 세 개를 작은 그림으로 단다. 기물을 무장하지 않은 클릭은 칠하지 않고
+  `palette-work-pane-objects`) — 검색 칸 하나와 종류 묶음뿐이다(칩셋 이름·탭·거르개·설명 글 없음). 접힌 묶음 머리에 앞 기물 세 개를
+  작은 그림으로 단다. 상호작용 프롭(멀티프레임)은 탭 대신 「상호작용」 묶음 하나로 같은 목록 끝에 있고 같은 검색을 쓴다. 기물을 무장하지 않은 클릭은 칠하지 않고
   `structurePlacementAt` 으로 배치를 고른다(`selectedStructureId`). 끌면 통째로 옮기고(`structureMove`), 선택에는 경계 상자·
   **구성 표시**(바닥 타일 칸 호박색·상위 타일 칸 보라 둘레선, 작업 막대의 「● 바닥 n ● 상위 n」)·막힌 칸 옅은 빗금
   (실제 `collision.isPassable`)·작업 막대(복제·뒤집기·앞/뒤·타일로 풀기·삭제)가 붙는다. 막대는 위·아래 중 자기 상자와 이웃
   기물을 덜 가리는 쪽에 선다. Delete/Backspace 삭제, Ctrl/⌘+D 복제, Esc 해제(끄는 중이면 이동 취소).
+- **바닥+상위 섞인 기물**: 킷 행렬이 `rows[].tiles`(바닥)와 `rows[].upperTiles`(상위)를 함께 실으므로 데이터 변경은 필요 없다.
+  예: `bd-garden-gate`(정원 정문, 바닥 6·상위 14) — 놓기·고르기·끌어 옮기기·복제·삭제 모두 두 층이 같이 움직이고, 옛 자리 바닥은 `before` 로 돌아온다.
+  캔버스 독의 「오브젝트」 단추는 「기물」로 부르고, 단추 안 단축키 글자(O)는 개수로 읽혀 뺐다(title·`aria-keyshortcuts` 에 남는다).
 - 기물 보기에서는 바닥 층을 흐리지 않는다(`applyEditTileLayerPresentation(..., objectsView)`) — 기물은 두 층의 묶음이다.
 - **데이터**: 새 표가 없다. 모든 작업은 `map.structurePlacements`(배열 순서 = 겹침 순서)와 킷 정의만 쓴다
   (`structureObjectEdit.ts` 순수 계산, `structureObjectActions.ts` store 작업, 각각 Undo 한 번). 옮기기·앞/뒤는 기물이 칠한 칸·층만
