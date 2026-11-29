@@ -182,15 +182,17 @@ def main() -> None:
 
         dist_backup = tmp / "prev-dist-pack"
         had_prev_dist = dist_dir.exists()
+        new_pack_installed = False
         try:
             if had_prev_dist:
                 os.replace(dist_dir, dist_backup)
             os.replace(stage_out, dist_dir)
+            new_pack_installed = True
             _write_atomic(SPEC_PATH, spec_bytes)
             _write_atomic(SEED_PATH, next_seed_bytes)
             subprocess.run(["npm", "run", "-s", "harness", "--", "object-gen-v2", "ledger"], cwd=ROOT, check=True)
         except Exception:
-            if dist_dir.exists():
+            if new_pack_installed and dist_dir.exists():
                 shutil.rmtree(dist_dir, ignore_errors=True)
             if had_prev_dist and dist_backup.exists():
                 os.replace(dist_backup, dist_dir)
