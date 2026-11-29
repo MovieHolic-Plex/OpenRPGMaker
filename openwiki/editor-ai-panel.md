@@ -201,7 +201,7 @@ B안 2단계. 드래그·팀·바로 깔기·이벤트·대화가 제각기 있�
 - **파일**: 모델 `panels/aiJobList.ts`(줄기 → `JobRow`), 화면 `panels/aiJobListView.ts`, 그 자리 동작 `panels/aiJobActions.ts`(`locateRow`·`stopRow`·`reviewButtons`), 번호 `editor/aiJobNumbers.ts`.
 - **번호 = 지도 상자 번호**: `aiJobNumbers.jobNumber(key)` 하나가 열쇠(`p:<presence id>` · `stamp:<주문 id>` · `event:<작업 id>`)마다 번호를 준다. 지도 위 영역 상자(`aiMapPresence` 의 `#N` 알약)·이벤트 핀·바로 깔기 주문 사각형·목록 행이 같은 번호·같은 색(`jobTone` = 번호에서 나옴, 4색 순환)을 쓴다. 살아 있는 열쇠가 하나도 없을 때만 1 부터 다시 센다.
 - **드래그 일 표시**: 드래그 AI 는 Pi 채팅 턴이라 `source: "chat"` 이다. `aiChatPanel.handleRegionHandoff` 가 `send()` 전에 `markDragOrigin` 으로 표시하고 `aiPresence` 가 `Presence.drag` 로 싣는다 → 행 종류 「드래그」.
-- **이벤트는 보이기만**: 이벤트 AI 작업함(`eventAiQueue`)은 행으로만 나온다(「열기」는 `openEventAiJob`). 우클릭 J/K 일괄 배치·별도 이벤트 패널·「적용 뒤 선택 유지」는 그대로.
+- **이벤트 내 AI 는 오른쪽 조수와 완전 분리(`eventAiStatus.ts`, `eventEditLine.ts`, `eventAiQueueView.ts`, `modal.ts`)**: 한 줄 고치기·경고 빠른 수리·⋯ 조수에게 맡기기·우클릭「AI로 여기에 이벤트」(`eventAiQueue`, 공용 큐 기본 `autoPlace: true`)는 오른쪽 조수 채팅/작업 목록에 뜨지 않고, 맵 위 이벤트(또는 생성 칸) 왼쪽 위와 열린 이벤트 편집기 헤더 왼쪽 위의 작은 숫자 아이콘(`.map-event-ai-badge`, `.event-editor-ai-badge`)으로만 표시된다. 서로 다른 이벤트는 같은 맵에서도 병렬 실행되고, 같은 이벤트의 연속 요청은 FIFO 로 차례대로 반영된다.
 
 ### 렉 방지 계약 (깨지 말 것)
 
