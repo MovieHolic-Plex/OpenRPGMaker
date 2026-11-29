@@ -1,0 +1,3891 @@
+{
+  "schema": "oprn-store-pack/1",
+  "title": "Fallen Star P0 Medieval Interior Furniture Remake (object-gen-v2 Carbon Medium)",
+  "summary": "36 high-frequency medieval fantasy RPG interior furniture & container remakes for atlas_biome_interior (Fallen Star P0).",
+  "description": "Generated with object-gen-v2 0.1.0 (gemini-4-carbon (thought_level: medium)).",
+  "tags": [
+    "fantasy",
+    "medieval",
+    "interior",
+    "fallen-star",
+    "object-gen-v2",
+    "3/4"
+  ],
+  "kind": "tileset",
+  "license": "CC0",
+  "aiGenerated": true,
+  "credits": "object-gen-v2 (gemini-4-carbon (thought_level: medium))",
+  "content": {
+    "assets": {
+      "tex_ogv2-fallen-p0": {
+        "id": "tex_ogv2-fallen-p0",
+        "name": "ogv2-fallen-p0.png",
+        "kind": "tileset",
+        "blob": "6b54a8e39bebd3e9aea88725ee685fca8918124137837e844180cdc678e5d2ae",
+        "mime": "image/png",
+        "meta": {
+          "width": 256,
+          "height": 112,
+          "tileSize": 16,
+          "tilesPerRow": 16,
+          "frameCount": 99
+        },
+        "generation": {
+          "method": "generative-model",
+          "engine": "object-gen-v2 0.1.0",
+          "model": "gemini-4-carbon (thought_level: medium)"
+        }
+      }
+    },
+    "tilesets": {
+      "ts_ogv2-fallen-p0": {
+        "id": "ts_ogv2-fallen-p0",
+        "name": "Fallen Star P0 Medieval Interior Furniture Remake (object-gen-v2 Carbon Medium)",
+        "image": {
+          "type": "uploaded",
+          "id": "tex_ogv2-fallen-p0"
+        },
+        "kind": "custom",
+        "tileSize": 16,
+        "tilesPerRow": 16,
+        "count": 99,
+        "passability": [
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          }
+        ],
+        "priority": [
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "lower",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "lower",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "lower",
+          "upper",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower"
+        ],
+        "terrain": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tileMeta": [
+          {
+            "label": "통 (1,1)",
+            "description": "Part of kit fs-p0-barrel. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "창고",
+              "손질터(생선·고기)",
+              "찬 창고",
+              "대장간 작업장"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "담금질 통 (1,1)",
+            "description": "Part of kit fs-p0-quench-barrel. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "대장간",
+              "무기점",
+              "대장간 작업장"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "궤짝 (1,1)",
+            "description": "Part of kit fs-p0-crate. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "창고",
+              "대장간 작업장",
+              "술 창고·양조실",
+              "감방"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "상자 (1,1)",
+            "description": "Part of kit fs-p0-chest. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "침실",
+              "종탑",
+              "제의실",
+              "서고"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "서랍장 (1,1)",
+            "description": "Part of kit fs-p0-cupboard. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "집",
+              "침실",
+              "거실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "서랍장 (1,2)",
+            "description": "Part of kit fs-p0-cupboard. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "집",
+              "침실",
+              "거실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "약재 서랍장 (1,1)",
+            "description": "Part of kit fs-p0-apothecary-drawers. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "약국",
+              "조제실",
+              "조제실·연금술 방",
+              "약국 가게"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "약재 서랍장 (1,2)",
+            "description": "Part of kit fs-p0-apothecary-drawers. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "약국",
+              "조제실",
+              "조제실·연금술 방",
+              "약국 가게"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "스툴 (1,1)",
+            "description": "Part of kit fs-p0-stool. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "선술집 홀·바",
+              "거실·응접실",
+              "근위대 방·간수실",
+              "분장실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "의자 N (1,1)",
+            "description": "Part of kit fs-p0-chair-n. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "침실",
+              "서재",
+              "선술집 홀·바",
+              "식당"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "의자 S (1,1)",
+            "description": "Part of kit fs-p0-chair-s. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "선술집 홀·바",
+              "식당",
+              "도박장"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "의자 W (1,1)",
+            "description": "Part of kit fs-p0-chair-w. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "약국 가게",
+              "부엌",
+              "서고",
+              "선술집 홀·바"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "의자 E (1,1)",
+            "description": "Part of kit fs-p0-chair-e. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "약국 가게",
+              "서고",
+              "선술집 홀·바",
+              "식당"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "안락의자 (1,1)",
+            "description": "Part of kit fs-p0-armchair. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "서고",
+              "선술집 홀·바",
+              "거실·응접실",
+              "복도"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "벤치 2칸 (1,1)",
+            "description": "Part of kit fs-p0-bench-2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "예배당 본당",
+              "탈의실",
+              "선술집 홀·바",
+              "복도"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "벤치 2칸 (2,1)",
+            "description": "Part of kit fs-p0-bench-2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "예배당 본당",
+              "탈의실",
+              "선술집 홀·바",
+              "복도"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "벤치 3칸 (1,1)",
+            "description": "Part of kit fs-p0-bench-3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "예배당 본당",
+              "탈의실",
+              "선술집 홀·바",
+              "복도"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "벤치 3칸 (2,1)",
+            "description": "Part of kit fs-p0-bench-3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "예배당 본당",
+              "탈의실",
+              "선술집 홀·바",
+              "복도"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "벤치 3칸 (3,1)",
+            "description": "Part of kit fs-p0-bench-3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "예배당 본당",
+              "탈의실",
+              "선술집 홀·바",
+              "복도"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "소파 (1,1)",
+            "description": "Part of kit fs-p0-sofa. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "거실·응접실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "소파 (2,1)",
+            "description": "Part of kit fs-p0-sofa. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "거실·응접실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "아이 침대 (1,1)",
+            "description": "Part of kit fs-p0-child-bed. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "아이 방"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "아이 침대 (1,2)",
+            "description": "Part of kit fs-p0-child-bed. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "아이 방"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "침대 파랑 (1,1)",
+            "description": "Part of kit fs-p0-bed-blue. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "침실",
+              "여관 객실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "침대 파랑 (1,2)",
+            "description": "Part of kit fs-p0-bed-blue. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "침실",
+              "여관 객실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "침대 파랑 (1,3)",
+            "description": "Part of kit fs-p0-bed-blue. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "침실",
+              "여관 객실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "침대 초록 (1,1)",
+            "description": "Part of kit fs-p0-bed-green. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "침실",
+              "여관 객실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "침대 초록 (1,2)",
+            "description": "Part of kit fs-p0-bed-green. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "침실",
+              "여관 객실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "침대 초록 (1,3)",
+            "description": "Part of kit fs-p0-bed-green. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "침실",
+              "여관 객실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "침대 빨강 (1,1)",
+            "description": "Part of kit fs-p0-bed-red. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "침실",
+              "여관 객실",
+              "근위대 방·간수실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "침대 빨강 (1,2)",
+            "description": "Part of kit fs-p0-bed-red. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "침실",
+              "여관 객실",
+              "근위대 방·간수실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "침대 빨강 (1,3)",
+            "description": "Part of kit fs-p0-bed-red. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "침실",
+              "여관 객실",
+              "근위대 방·간수실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "2층 침대 (1,1)",
+            "description": "Part of kit fs-p0-bunk-bed. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "여관",
+              "병영",
+              "배"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "2층 침대 (2,1)",
+            "description": "Part of kit fs-p0-bunk-bed. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "여관",
+              "병영",
+              "배"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "2층 침대 (1,2)",
+            "description": "Part of kit fs-p0-bunk-bed. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "여관",
+              "병영",
+              "배"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "2층 침대 (2,2)",
+            "description": "Part of kit fs-p0-bunk-bed. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "여관",
+              "병영",
+              "배"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "2층 침대 (1,3)",
+            "description": "Part of kit fs-p0-bunk-bed. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "여관",
+              "병영",
+              "배"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "2층 침대 (2,3)",
+            "description": "Part of kit fs-p0-bunk-bed. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "여관",
+              "병영",
+              "배"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "책장 3w (1,1)",
+            "description": "Part of kit fs-p0-bookshelf-3w. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "서재",
+              "도서관",
+              "서고"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "책장 3w (2,1)",
+            "description": "Part of kit fs-p0-bookshelf-3w. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "서재",
+              "도서관",
+              "서고"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "책장 3w (3,1)",
+            "description": "Part of kit fs-p0-bookshelf-3w. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "서재",
+              "도서관",
+              "서고"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "책장 3w (1,2)",
+            "description": "Part of kit fs-p0-bookshelf-3w. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "서재",
+              "도서관",
+              "서고"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "책장 3w (2,2)",
+            "description": "Part of kit fs-p0-bookshelf-3w. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "서재",
+              "도서관",
+              "서고"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "책장 3w (3,2)",
+            "description": "Part of kit fs-p0-bookshelf-3w. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "서재",
+              "도서관",
+              "서고"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "책장 3w (1,3)",
+            "description": "Part of kit fs-p0-bookshelf-3w. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "서재",
+              "도서관",
+              "서고"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "책장 3w (2,3)",
+            "description": "Part of kit fs-p0-bookshelf-3w. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "서재",
+              "도서관",
+              "서고"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "책장 3w (3,3)",
+            "description": "Part of kit fs-p0-bookshelf-3w. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "서재",
+              "도서관",
+              "서고"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "옷장 (1,1)",
+            "description": "Part of kit fs-p0-wardrobe. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "침실",
+              "제의실",
+              "안방·왕의 침소",
+              "분장실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "옷장 (1,2)",
+            "description": "Part of kit fs-p0-wardrobe. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "침실",
+              "제의실",
+              "안방·왕의 침소",
+              "분장실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "서랍장 (1,1)",
+            "description": "Part of kit fs-p0-dresser. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "침실",
+              "귀족 방"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "서랍장 (2,1)",
+            "description": "Part of kit fs-p0-dresser. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "침실",
+              "귀족 방"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "서랍장 (1,2)",
+            "description": "Part of kit fs-p0-dresser. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "침실",
+              "귀족 방"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "서랍장 (2,2)",
+            "description": "Part of kit fs-p0-dresser. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "침실",
+              "귀족 방"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "괘종시계 (1,1)",
+            "description": "Part of kit fs-p0-clock. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "거실·응접실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "괘종시계 (1,2)",
+            "description": "Part of kit fs-p0-clock. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "거실·응접실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "성경대 (1,1)",
+            "description": "Part of kit fs-p0-lectern. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "예배당",
+              "신전",
+              "예배당 본당"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "성경대 (1,2)",
+            "description": "Part of kit fs-p0-lectern. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "예배당",
+              "신전",
+              "예배당 본당"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "카운터 3×1 (1,1)",
+            "description": "Part of kit fs-p0-counter-3x1. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "빵집 가게",
+              "무기 가게",
+              "옷가게",
+              "도박장"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "카운터 3×1 (2,1)",
+            "description": "Part of kit fs-p0-counter-3x1. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "빵집 가게",
+              "무기 가게",
+              "옷가게",
+              "도박장"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "카운터 3×1 (3,1)",
+            "description": "Part of kit fs-p0-counter-3x1. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "빵집 가게",
+              "무기 가게",
+              "옷가게",
+              "도박장"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "카운터 3×1 (1,2)",
+            "description": "Part of kit fs-p0-counter-3x1. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "빵집 가게",
+              "무기 가게",
+              "옷가게",
+              "도박장"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "카운터 3×1 (2,2)",
+            "description": "Part of kit fs-p0-counter-3x1. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "빵집 가게",
+              "무기 가게",
+              "옷가게",
+              "도박장"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "카운터 3×1 (3,2)",
+            "description": "Part of kit fs-p0-counter-3x1. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "빵집 가게",
+              "무기 가게",
+              "옷가게",
+              "도박장"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "카운터 4×1 (1,1)",
+            "description": "Part of kit fs-p0-counter-4x1. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "약국 가게",
+              "선술집 홀·바"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "카운터 4×1 (2,1)",
+            "description": "Part of kit fs-p0-counter-4x1. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "약국 가게",
+              "선술집 홀·바"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "카운터 4×1 (3,1)",
+            "description": "Part of kit fs-p0-counter-4x1. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "약국 가게",
+              "선술집 홀·바"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "카운터 4×1 (4,1)",
+            "description": "Part of kit fs-p0-counter-4x1. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "약국 가게",
+              "선술집 홀·바"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "카운터 4×1 (1,2)",
+            "description": "Part of kit fs-p0-counter-4x1. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "약국 가게",
+              "선술집 홀·바"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "카운터 4×1 (2,2)",
+            "description": "Part of kit fs-p0-counter-4x1. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "약국 가게",
+              "선술집 홀·바"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "카운터 4×1 (3,2)",
+            "description": "Part of kit fs-p0-counter-4x1. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "약국 가게",
+              "선술집 홀·바"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "카운터 4×1 (4,2)",
+            "description": "Part of kit fs-p0-counter-4x1. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "약국 가게",
+              "선술집 홀·바"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "작업대 2×1 (1,1)",
+            "description": "Part of kit fs-p0-work-2x1. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조제실·연금술 방",
+              "제의실",
+              "부엌",
+              "술 창고·양조실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "작업대 2×1 (2,1)",
+            "description": "Part of kit fs-p0-work-2x1. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조제실·연금술 방",
+              "제의실",
+              "부엌",
+              "술 창고·양조실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "작업대 3×1 (1,1)",
+            "description": "Part of kit fs-p0-work-3x1. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "빵 굽는 방",
+              "손질터(생선·고기)",
+              "대장간 작업장",
+              "재단 작업실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "작업대 3×1 (2,1)",
+            "description": "Part of kit fs-p0-work-3x1. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "빵 굽는 방",
+              "손질터(생선·고기)",
+              "대장간 작업장",
+              "재단 작업실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "작업대 3×1 (3,1)",
+            "description": "Part of kit fs-p0-work-3x1. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "빵 굽는 방",
+              "손질터(생선·고기)",
+              "대장간 작업장",
+              "재단 작업실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "작업대 3×2 (1,1)",
+            "description": "Part of kit fs-p0-work-3x2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "부엌",
+              "식료품 방",
+              "정비소",
+              "조제실·연금술 방"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "작업대 3×2 (2,1)",
+            "description": "Part of kit fs-p0-work-3x2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "부엌",
+              "식료품 방",
+              "정비소",
+              "조제실·연금술 방"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "작업대 3×2 (3,1)",
+            "description": "Part of kit fs-p0-work-3x2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "부엌",
+              "식료품 방",
+              "정비소",
+              "조제실·연금술 방"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "작업대 3×2 (1,2)",
+            "description": "Part of kit fs-p0-work-3x2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "부엌",
+              "식료품 방",
+              "정비소",
+              "조제실·연금술 방"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "작업대 3×2 (2,2)",
+            "description": "Part of kit fs-p0-work-3x2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "부엌",
+              "식료품 방",
+              "정비소",
+              "조제실·연금술 방"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "작업대 3×2 (3,2)",
+            "description": "Part of kit fs-p0-work-3x2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "부엌",
+              "식료품 방",
+              "정비소",
+              "조제실·연금술 방"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "식탁 1×1 (1,1)",
+            "description": "Part of kit fs-p0-dining-1x1. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "침실",
+              "부엌",
+              "서고",
+              "선술집 홀·바"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "식탁 2×1 (1,1)",
+            "description": "Part of kit fs-p0-dining-2x1. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "서고",
+              "선술집 홀·바",
+              "근위대 방·간수실",
+              "쉼터"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "식탁 2×1 (2,1)",
+            "description": "Part of kit fs-p0-dining-2x1. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "서고",
+              "선술집 홀·바",
+              "근위대 방·간수실",
+              "쉼터"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "식탁 3×1 (1,1)",
+            "description": "Part of kit fs-p0-dining-3x1. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "침실",
+              "부엌",
+              "서고",
+              "선술집 홀·바"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "식탁 3×1 (2,1)",
+            "description": "Part of kit fs-p0-dining-3x1. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "침실",
+              "부엌",
+              "서고",
+              "선술집 홀·바"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "식탁 3×1 (3,1)",
+            "description": "Part of kit fs-p0-dining-3x1. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "침실",
+              "부엌",
+              "서고",
+              "선술집 홀·바"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "책상 2×1 (1,1)",
+            "description": "Part of kit fs-p0-desk-2x1. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "침실",
+              "서재",
+              "제어실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "책상 2×1 (2,1)",
+            "description": "Part of kit fs-p0-desk-2x1. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "침실",
+              "서재",
+              "제어실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "책상 3×1 (1,1)",
+            "description": "Part of kit fs-p0-desk-3x1. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "서재"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "책상 3×1 (2,1)",
+            "description": "Part of kit fs-p0-desk-3x1. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "서재"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "책상 3×1 (3,1)",
+            "description": "Part of kit fs-p0-desk-3x1. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "서재"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "책상 3×2 (1,1)",
+            "description": "Part of kit fs-p0-desk-3x2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "침실",
+              "서재",
+              "제어실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "책상 3×2 (2,1)",
+            "description": "Part of kit fs-p0-desk-3x2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "침실",
+              "서재",
+              "제어실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "책상 3×2 (3,1)",
+            "description": "Part of kit fs-p0-desk-3x2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "침실",
+              "서재",
+              "제어실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "책상 3×2 (1,2)",
+            "description": "Part of kit fs-p0-desk-3x2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "침실",
+              "서재",
+              "제어실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "책상 3×2 (2,2)",
+            "description": "Part of kit fs-p0-desk-3x2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "침실",
+              "서재",
+              "제어실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "책상 3×2 (3,2)",
+            "description": "Part of kit fs-p0-desk-3x2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "침실",
+              "서재",
+              "제어실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          }
+        ],
+        "tileGroups": [],
+        "autotileGroups": [],
+        "structureKits": [
+          {
+            "id": "fs-p0-barrel",
+            "kind": "section",
+            "name": "통",
+            "width": 1,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  0
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "통 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "창고",
+                "손질터(생선·고기)",
+                "찬 창고",
+                "대장간 작업장"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "fs-p0-quench-barrel",
+            "kind": "section",
+            "name": "담금질 통",
+            "width": 1,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "담금질 통 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "대장간",
+                "무기점",
+                "대장간 작업장"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "fs-p0-crate",
+            "kind": "section",
+            "name": "궤짝",
+            "width": 1,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  2
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "궤짝 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "창고",
+                "대장간 작업장",
+                "술 창고·양조실",
+                "감방"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "fs-p0-chest",
+            "kind": "section",
+            "name": "상자",
+            "width": 1,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  3
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "상자 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "침실",
+                "종탑",
+                "제의실",
+                "서고"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "fs-p0-cupboard",
+            "kind": "section",
+            "name": "서랍장",
+            "width": 1,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  4
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  5
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "서랍장 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "집",
+                "침실",
+                "거실"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "fs-p0-apothecary-drawers",
+            "kind": "section",
+            "name": "약재 서랍장",
+            "width": 1,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  6
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  7
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "약재 서랍장 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "약국",
+                "조제실",
+                "조제실·연금술 방",
+                "약국 가게"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "fs-p0-stool",
+            "kind": "section",
+            "name": "스툴",
+            "width": 1,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  8
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "스툴 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "선술집 홀·바",
+                "거실·응접실",
+                "근위대 방·간수실",
+                "분장실"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "fs-p0-chair-n",
+            "kind": "section",
+            "name": "의자 N",
+            "width": 1,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  9
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "의자 N — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "침실",
+                "서재",
+                "선술집 홀·바",
+                "식당"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "fs-p0-chair-s",
+            "kind": "section",
+            "name": "의자 S",
+            "width": 1,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  10
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "의자 S — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "선술집 홀·바",
+                "식당",
+                "도박장"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "fs-p0-chair-w",
+            "kind": "section",
+            "name": "의자 W",
+            "width": 1,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  11
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "의자 W — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "약국 가게",
+                "부엌",
+                "서고",
+                "선술집 홀·바"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "fs-p0-chair-e",
+            "kind": "section",
+            "name": "의자 E",
+            "width": 1,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  12
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "의자 E — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "약국 가게",
+                "서고",
+                "선술집 홀·바",
+                "식당"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "fs-p0-armchair",
+            "kind": "section",
+            "name": "안락의자",
+            "width": 1,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  13
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "안락의자 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "서고",
+                "선술집 홀·바",
+                "거실·응접실",
+                "복도"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "fs-p0-bench-2",
+            "kind": "section",
+            "name": "벤치 2칸",
+            "width": 2,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  14,
+                  15
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "벤치 2칸 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "예배당 본당",
+                "탈의실",
+                "선술집 홀·바",
+                "복도"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "fs-p0-bench-3",
+            "kind": "section",
+            "name": "벤치 3칸",
+            "width": 3,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  16,
+                  17,
+                  18
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "벤치 3칸 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "예배당 본당",
+                "탈의실",
+                "선술집 홀·바",
+                "복도"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "fs-p0-sofa",
+            "kind": "section",
+            "name": "소파",
+            "width": 2,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  19,
+                  20
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "소파 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "거실·응접실"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "fs-p0-child-bed",
+            "kind": "section",
+            "name": "아이 침대",
+            "width": 1,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  21
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  22
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "아이 침대 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "아이 방"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "fs-p0-bed-blue",
+            "kind": "section",
+            "name": "침대 파랑",
+            "width": 1,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  23
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  24
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  25
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "침대 파랑 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "침실",
+                "여관 객실"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "fs-p0-bed-green",
+            "kind": "section",
+            "name": "침대 초록",
+            "width": 1,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  26
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  27
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  28
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "침대 초록 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "침실",
+                "여관 객실"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "fs-p0-bed-red",
+            "kind": "section",
+            "name": "침대 빨강",
+            "width": 1,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  29
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  30
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  31
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "침대 빨강 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "침실",
+                "여관 객실",
+                "근위대 방·간수실"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "fs-p0-bunk-bed",
+            "kind": "section",
+            "name": "2층 침대",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  32,
+                  33
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  34,
+                  35
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  36,
+                  37
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "2층 침대 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "여관",
+                "병영",
+                "배"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "fs-p0-bookshelf-3w",
+            "kind": "section",
+            "name": "책장 3w",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  38,
+                  39,
+                  40
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  41,
+                  42,
+                  43
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  44,
+                  45,
+                  46
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "책장 3w — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "서재",
+                "도서관",
+                "서고"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "fs-p0-wardrobe",
+            "kind": "section",
+            "name": "옷장",
+            "width": 1,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  47
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  48
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "옷장 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "침실",
+                "제의실",
+                "안방·왕의 침소",
+                "분장실"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "fs-p0-dresser",
+            "kind": "section",
+            "name": "서랍장",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  49,
+                  50
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  51,
+                  52
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "서랍장 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "침실",
+                "귀족 방"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "fs-p0-clock",
+            "kind": "section",
+            "name": "괘종시계",
+            "width": 1,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  53
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  54
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "괘종시계 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "거실·응접실"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "fs-p0-lectern",
+            "kind": "section",
+            "name": "성경대",
+            "width": 1,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  55
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  56
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "성경대 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "예배당",
+                "신전",
+                "예배당 본당"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "fs-p0-counter-3x1",
+            "kind": "section",
+            "name": "카운터 3×1",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  57,
+                  58,
+                  59
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  60,
+                  61,
+                  62
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "카운터 3×1 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "빵집 가게",
+                "무기 가게",
+                "옷가게",
+                "도박장"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "fs-p0-counter-4x1",
+            "kind": "section",
+            "name": "카운터 4×1",
+            "width": 4,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  63,
+                  64,
+                  65,
+                  66
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  67,
+                  68,
+                  69,
+                  70
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "카운터 4×1 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "약국 가게",
+                "선술집 홀·바"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "fs-p0-work-2x1",
+            "kind": "section",
+            "name": "작업대 2×1",
+            "width": 2,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  71,
+                  72
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "작업대 2×1 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "조제실·연금술 방",
+                "제의실",
+                "부엌",
+                "술 창고·양조실"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "fs-p0-work-3x1",
+            "kind": "section",
+            "name": "작업대 3×1",
+            "width": 3,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  73,
+                  74,
+                  75
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "작업대 3×1 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "빵 굽는 방",
+                "손질터(생선·고기)",
+                "대장간 작업장",
+                "재단 작업실"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "fs-p0-work-3x2",
+            "kind": "section",
+            "name": "작업대 3×2",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  76,
+                  77,
+                  78
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  79,
+                  80,
+                  81
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "작업대 3×2 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "부엌",
+                "식료품 방",
+                "정비소",
+                "조제실·연금술 방"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "fs-p0-dining-1x1",
+            "kind": "section",
+            "name": "식탁 1×1",
+            "width": 1,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  82
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "식탁 1×1 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "침실",
+                "부엌",
+                "서고",
+                "선술집 홀·바"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "fs-p0-dining-2x1",
+            "kind": "section",
+            "name": "식탁 2×1",
+            "width": 2,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  83,
+                  84
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "식탁 2×1 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "서고",
+                "선술집 홀·바",
+                "근위대 방·간수실",
+                "쉼터"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "fs-p0-dining-3x1",
+            "kind": "section",
+            "name": "식탁 3×1",
+            "width": 3,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  85,
+                  86,
+                  87
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "식탁 3×1 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "침실",
+                "부엌",
+                "서고",
+                "선술집 홀·바"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "fs-p0-desk-2x1",
+            "kind": "section",
+            "name": "책상 2×1",
+            "width": 2,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  88,
+                  89
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "책상 2×1 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "침실",
+                "서재",
+                "제어실"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "fs-p0-desk-3x1",
+            "kind": "section",
+            "name": "책상 3×1",
+            "width": 3,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  90,
+                  91,
+                  92
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "책상 3×1 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "서재"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "fs-p0-desk-3x2",
+            "kind": "section",
+            "name": "책상 3×2",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  93,
+                  94,
+                  95
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  96,
+                  97,
+                  98
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "책상 3×2 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "침실",
+                "서재",
+                "제어실"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "previews": [
+    "0bb1452a59dc802243085a85914efb904fad6f0f600d39065d1b0fdb14765f1c"
+  ],
+  "blobs": [
+    {
+      "sha256": "6b54a8e39bebd3e9aea88725ee685fca8918124137837e844180cdc678e5d2ae",
+      "mime": "image/png",
+      "bytes": 19846
+    },
+    {
+      "sha256": "0bb1452a59dc802243085a85914efb904fad6f0f600d39065d1b0fdb14765f1c",
+      "mime": "image/png",
+      "bytes": 24240
+    }
+  ]
+}

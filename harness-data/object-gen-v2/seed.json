@@ -147,6 +147,27 @@
       "piecesDir": "tiledata/wizarding-ogv2-v2/pieces",
       "packDir": "tiledata/wizarding-ogv2-v2/dist-pack",
       "count": 64
+    },
+    {
+      "id": "ogv2-fallen-p0",
+      "spec": "tiledata/atlas-biome-interior/ogv2-fallen-p0/spec.json",
+      "piecesDir": "tiledata/atlas-biome-interior/ogv2-fallen-p0/pieces",
+      "packDir": "tiledata/atlas-biome-interior/ogv2-fallen-p0/dist-pack",
+      "count": 36
+    },
+    {
+      "id": "ogv2-fallen-p1",
+      "spec": "tiledata/ogv2-fallen-p1/spec.json",
+      "piecesDir": "tiledata/ogv2-fallen-p1/pieces",
+      "packDir": "tiledata/ogv2-fallen-p1/dist-pack",
+      "count": 31
+    },
+    {
+      "id": "ogv2-fallen-p2",
+      "spec": "tiledata/ogv2-fallen-p2/spec.json",
+      "piecesDir": "tiledata/ogv2-fallen-p2/pieces",
+      "packDir": "tiledata/ogv2-fallen-p2/dist-pack",
+      "count": 65
     }
   ]
 }
