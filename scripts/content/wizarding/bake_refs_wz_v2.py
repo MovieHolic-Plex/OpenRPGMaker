@@ -411,7 +411,7 @@ def main() -> None:
     for g in DATA["tileGroups"]:
         if g["id"].startswith("wz:wz-v3-"):
             t = g["tileIds"][0]
-            dict_lines.append(f"| {g['name']} | `{g['id'][3:]}` | {t} ({len(g['tileIds'])}칸) | {'걷는다' if passable(t) else '막힘(물)'} |")
+            dict_lines.append(f"| {g['name']} | `{g['id']}` | {t} ({len(g['tileIds'])}칸) | {'걷는다' if passable(t) else '막힘(물)'} |")
     dict_lines.append("\n## 다중 칸 야외 조립 키트 전체 배열 (`stamp_tileset_object`)")
     for k in outdoor_kits:
         t_rows = [r["tiles"] for r in k["rows"]]

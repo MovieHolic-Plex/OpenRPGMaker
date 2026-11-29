@@ -23,8 +23,34 @@
         "wall-castle-stone"
       ],
       "description": "48×32 3열 주기의 고요한 스코틀랜드 석회암 성채 실내 벽면.",
-      "block": [],
-      "place": "ground"
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "place": "ground",
+      "passage": "blocked"
     },
     {
       "id": "wall-oak-wainscot",
@@ -42,8 +68,34 @@
         "wall-oak-wainscot"
       ],
       "description": "따뜻한 회벽 상단과 참나무 패널 허리판이 조화를 이루는 기숙사·도서관 벽면.",
-      "block": [],
-      "place": "ground"
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "place": "ground",
+      "passage": "blocked"
     },
     {
       "id": "wall-greenhouse-brick",
@@ -61,8 +113,34 @@
         "wall-greenhouse-brick"
       ],
       "description": "차분한 연철 격자 유리창과 적갈색 벽돌 하단으로 구성된 온실 실내 벽면.",
-      "block": [],
-      "place": "ground"
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "place": "ground",
+      "passage": "blocked"
     },
     {
       "id": "wall-shop-plaster",
@@ -80,8 +158,34 @@
         "wall-shop-plaster"
       ],
       "description": "부드러운 크림 회벽과 차분한 목재 허리판으로 마감한 마법 상점 벽면.",
-      "block": [],
-      "place": "ground"
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "place": "ground",
+      "passage": "blocked"
     },
     {
       "id": "wall-dungeon-slate",
@@ -99,8 +203,34 @@
         "wall-dungeon-slate"
       ],
       "description": "은은한 이끼 줄눈이 흐르는 청회색 지하 연금술 연구실 석벽.",
-      "block": [],
-      "place": "ground"
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "place": "ground",
+      "passage": "blocked"
     },
     {
       "id": "wall-infirmary-lime",
@@ -118,8 +248,34 @@
         "wall-infirmary-lime"
       ],
       "description": "단정하고 차분한 회백색 회벽과 다듬은 석재 하단 병동 벽면.",
-      "block": [],
-      "place": "ground"
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "place": "ground",
+      "passage": "blocked"
     },
     {
       "id": "edge-stone",
@@ -137,8 +293,46 @@
         "edge-stone"
       ],
       "description": "방 둘레 위에서 본 8px 두께의 다듬은 성채 돌벽 윗면 테두리 9조각.",
-      "block": [],
-      "place": "ground"
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "place": "ground",
+      "passage": "blocked"
     },
     {
       "id": "edge-oak",
@@ -156,8 +350,46 @@
         "edge-oak"
       ],
       "description": "방 둘레 위에서 본 8px 두께의 참나무 들보 벽 윗면 테두리 9조각.",
-      "block": [],
-      "place": "ground"
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "place": "ground",
+      "passage": "blocked"
     },
     {
       "id": "edge-dungeon",
@@ -175,8 +407,46 @@
         "edge-dungeon"
       ],
       "description": "방 둘레 위에서 본 8px 두께의 어두운 점판암 벽 윗면 테두리 9조각.",
-      "block": [],
-      "place": "ground"
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "place": "ground",
+      "passage": "blocked"
     },
     {
       "id": "door-gothic-arch",

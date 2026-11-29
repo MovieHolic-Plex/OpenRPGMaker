@@ -463,12 +463,12 @@ def build_room_templates() -> dict:
         ),
         dict(
             id="wz-great-hall:corridor#0", map="wz-great-hall", building="wz_great_hall", kind="corridor",
-            w=10, h=7, floor="wz-v3-in-floor-flagstone", wall="wz-v2-in-wall-portrait",
+            w=12, h=7, floor="wz-v3-in-floor-flagstone", wall="wz-v2-in-wall-portrait",
             items=[
-                dict(t="o", id="wz-v4-in-portrait-cluster", x=4, y=0),
+                dict(t="o", id="wz-v4-in-portrait-cluster", x=3, y=0),
                 dict(t="o", id="wz-v2-in-knight-armor", x=1, y=2),
-                dict(t="o", id="wz-v2-in-mirror-erised", x=7, y=2),
-                dict(t="o", id="wz-v2-in-trophy-case", x=4, y=4),
+                dict(t="o", id="wz-v2-in-trophy-case", x=6, y=2),
+                dict(t="o", id="wz-v2-in-mirror-erised", x=9, y=2),
             ],
         ),
 

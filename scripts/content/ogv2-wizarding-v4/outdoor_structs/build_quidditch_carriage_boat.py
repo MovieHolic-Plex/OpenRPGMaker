@@ -683,10 +683,10 @@ def build_goal_hoops() -> Canvas:
     """80x64 (5x4 tiles): Three staggered-height 3/4 brass Quidditch goalposts on stone plinths."""
     cv = Canvas(80, 64)
     # Slight 3/4 ground stagger: center post slightly back (plinth_cy=52, tallest hoop_cy=11),
-    # left post (cx=14, hoop_cy=16, plinth_cy=55), right post (cx=66, hoop_cy=18, plinth_cy=55)
+    # left post (cx=14, hoop_cy=16, plinth_cy=53), right post (cx=66, hoop_cy=18, plinth_cy=53)
     _draw_single_goalpost(cv, cx=40, hoop_cy=11, plinth_cy=52)
-    _draw_single_goalpost(cv, cx=14, hoop_cy=16, plinth_cy=55)
-    _draw_single_goalpost(cv, cx=66, hoop_cy=18, plinth_cy=55)
+    _draw_single_goalpost(cv, cx=14, hoop_cy=16, plinth_cy=53)
+    _draw_single_goalpost(cv, cx=66, hoop_cy=18, plinth_cy=53)
     return cv
 
 

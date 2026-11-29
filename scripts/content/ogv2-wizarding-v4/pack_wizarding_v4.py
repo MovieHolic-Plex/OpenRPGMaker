@@ -21,6 +21,7 @@ BUNDLE_DIR = ROOT / "tiledata" / "wizarding-ogv2-v4"
 PIECES_DIR = BUNDLE_DIR / "pieces"
 SPEC_PATH = BUNDLE_DIR / "spec.json"
 SEED_PATH = ROOT / "harness-data" / "object-gen-v2" / "seed.json"
+PALETTE_ABS = ROOT / "harness" / "object-gen-v2" / "palettes" / "fable-city.json"
 
 # (id, ko_name, spec_type, gate_kind, place, tags, desc)
 ITEMS_META = [
@@ -62,6 +63,35 @@ ITEMS_META = [
 ]
 
 
+def _validate_staged_manifest(manifest_path: Path) -> None:
+    doc = json.loads(manifest_path.read_text(encoding="utf-8"))
+    tilesets = (doc.get("content") or {}).get("tilesets") or {}
+    if not tilesets:
+        raise RuntimeError("No tilesets in staged manifest.json")
+    for ts in tilesets.values():
+        pass_arr = ts.get("passability") or []
+        meta_arr = ts.get("tileMeta") or []
+        for kit in ts.get("structureKits") or []:
+            kid = kit.get("id") or ""
+            if kid.startswith(("wall-", "edge-")):
+                for row in kit.get("rows") or []:
+                    for tid in row.get("tiles") or []:
+                        if tid < 0:
+                            continue
+                        p = pass_arr[tid]
+                        m = meta_arr[tid]
+                        if any(p.values()) or m.get("passage") != "blocked":
+                            raise RuntimeError(
+                                f"Kit {kid} tile {tid} must be blocked, got passability={p} passage={m.get('passage')}"
+                            )
+
+
+def _write_atomic(path: Path, data: bytes) -> None:
+    tmp = path.with_name(f".{path.name}.tmp-{os.getpid()}")
+    tmp.write_bytes(data)
+    os.replace(tmp, path)
+
+
 def main() -> None:
     if len(ITEMS_META) != 28:
         raise RuntimeError(f"Expected 28 items, got {len(ITEMS_META)}")
@@ -73,7 +103,11 @@ def main() -> None:
         OG.require_pass(str(png), kind=gkind, context="bundle", label=f"wizarding_world/v4/{pid}")
         im = Image.open(png).convert("RGBA")
         w, h = im.width // 16, im.height // 16
-        if place == "ground":
+        passage: str | None = None
+        if pid.startswith(("wall-", "edge-")):
+            block = [[x, y] for y in range(h) for x in range(w)]
+            passage = "blocked"
+        elif place == "ground":
             block = []
         elif pid.startswith(("door-", "sidedoor-", "wz-v4-in-")):
             block = []
@@ -81,7 +115,7 @@ def main() -> None:
             block = []
         else:
             block = [[x, y] for y in range(1 if h > 1 else 0, h) for x in range(w)]
-        entry = {
+        entry: dict[str, object] = {
             "id": pid,
             "name": ko_name,
             "type": stype,
@@ -94,6 +128,8 @@ def main() -> None:
         }
         if place:
             entry["place"] = place
+        if passage:
+            entry["passage"] = passage
         items.append(entry)
 
     spec_doc = {
@@ -102,27 +138,14 @@ def main() -> None:
         "summary": "Beodeul-standard 3x2 calm indoor walls (6), 8px wall-top edges (3), doors & open sidedoors (4), wall hangings (3), 3/4 stone/oak stairs (4), winter snow pines & highland flora (5), and calm Great Hall/hearth props (3)",
         "model": "gemini-4-carbon (thought_level: medium)",
         "license": "CC0",
-        "palette": str(Path(os.path.relpath(ROOT / "harness" / "object-gen-v2" / "palettes" / "fable-city.json", BUNDLE_DIR))),
+        "palette": str(Path(os.path.relpath(PALETTE_ABS, BUNDLE_DIR))),
         "piecesDir": "pieces",
         "items": items,
     }
-    SPEC_PATH.write_text(json.dumps(spec_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    spec_bytes = (json.dumps(spec_doc, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
 
-    dist_dir = BUNDLE_DIR / "dist-pack"
-    with tempfile.TemporaryDirectory(prefix="dist-pack-stage-", dir=str(BUNDLE_DIR)) as tmp_str:
-        stage_out = Path(tmp_str) / "dist-pack"
-        subprocess.run(
-            ["npm", "run", "-s", "harness", "--", "object-gen-v2", "pack", str(SPEC_PATH.relative_to(ROOT)), "--out", str(stage_out.relative_to(ROOT))],
-            cwd=ROOT,
-            check=True,
-        )
-        if not (stage_out / "manifest.json").is_file():
-            raise RuntimeError("Pack failed to produce manifest.json")
-        if dist_dir.exists():
-            shutil.rmtree(dist_dir)
-        shutil.move(str(stage_out), str(dist_dir))
-
-    seed = json.loads(SEED_PATH.read_text(encoding="utf-8"))
+    prev_seed_bytes = SEED_PATH.read_bytes() if SEED_PATH.is_file() else None
+    seed = json.loads(prev_seed_bytes.decode("utf-8")) if prev_seed_bytes is not None else {"batches": []}
     seed["batches"] = [b for b in seed["batches"] if b["id"] != "wizarding-ogv2-v4"]
     seed["batches"].append({
         "id": "wizarding-ogv2-v4",
@@ -131,8 +154,54 @@ def main() -> None:
         "packDir": "tiledata/wizarding-ogv2-v4/dist-pack",
         "count": 28,
     })
-    SEED_PATH.write_text(json.dumps(seed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    subprocess.run(["npm", "run", "-s", "harness", "--", "object-gen-v2", "ledger"], cwd=ROOT, check=True)
+    next_seed_bytes = (json.dumps(seed, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+
+    dist_dir = BUNDLE_DIR / "dist-pack"
+    prev_spec_bytes = SPEC_PATH.read_bytes() if SPEC_PATH.is_file() else None
+
+    with tempfile.TemporaryDirectory(prefix="dist-pack-stage-", dir=str(BUNDLE_DIR)) as tmp_str:
+        tmp = Path(tmp_str)
+        os.symlink(PIECES_DIR, tmp / "pieces")
+        staged_spec_doc = dict(spec_doc, palette=str(PALETTE_ABS))
+        spec_tmp = tmp / "spec.json"
+        spec_tmp.write_bytes((json.dumps(staged_spec_doc, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
+
+        stage_out = tmp / "dist-pack"
+        subprocess.run(
+            [
+                "npm", "run", "-s", "harness", "--", "object-gen-v2", "pack",
+                str(spec_tmp.relative_to(ROOT)), "--out", str(stage_out.relative_to(ROOT)),
+            ],
+            cwd=ROOT,
+            check=True,
+        )
+        manifest_file = stage_out / "manifest.json"
+        if not manifest_file.is_file():
+            raise RuntimeError("Pack failed to produce manifest.json in staging directory")
+        _validate_staged_manifest(manifest_file)
+
+        dist_backup = tmp / "prev-dist-pack"
+        had_prev_dist = dist_dir.exists()
+        try:
+            if had_prev_dist:
+                os.replace(dist_dir, dist_backup)
+            os.replace(stage_out, dist_dir)
+            _write_atomic(SPEC_PATH, spec_bytes)
+            _write_atomic(SEED_PATH, next_seed_bytes)
+            subprocess.run(["npm", "run", "-s", "harness", "--", "object-gen-v2", "ledger"], cwd=ROOT, check=True)
+        except Exception:
+            if dist_dir.exists():
+                shutil.rmtree(dist_dir, ignore_errors=True)
+            if had_prev_dist and dist_backup.exists():
+                os.replace(dist_backup, dist_dir)
+            if prev_spec_bytes is not None:
+                _write_atomic(SPEC_PATH, prev_spec_bytes)
+            elif SPEC_PATH.exists():
+                SPEC_PATH.unlink()
+            if prev_seed_bytes is not None:
+                _write_atomic(SEED_PATH, prev_seed_bytes)
+            raise
+
     print("Packed wizarding-ogv2-v4 (28 items) and updated seed.json + ledger.json")
 
 

@@ -48,364 +48,364 @@
         "count": 174,
         "passability": [
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
             "up": true,
@@ -1449,7 +1449,7 @@
             "label": "마법학교 다듬은 석회암 성벽 (1,1)",
             "description": "Part of kit wall-castle-stone. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -1463,7 +1463,7 @@
             "label": "마법학교 다듬은 석회암 성벽 (2,1)",
             "description": "Part of kit wall-castle-stone. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -1477,7 +1477,7 @@
             "label": "마법학교 다듬은 석회암 성벽 (3,1)",
             "description": "Part of kit wall-castle-stone. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -1491,7 +1491,7 @@
             "label": "마법학교 다듬은 석회암 성벽 (1,2)",
             "description": "Part of kit wall-castle-stone. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -1505,7 +1505,7 @@
             "label": "마법학교 다듬은 석회암 성벽 (2,2)",
             "description": "Part of kit wall-castle-stone. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -1519,7 +1519,7 @@
             "label": "마법학교 다듬은 석회암 성벽 (3,2)",
             "description": "Part of kit wall-castle-stone. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -1533,7 +1533,7 @@
             "label": "마법학교 회벽과 참나무 웨인스코팅 벽면 (1,1)",
             "description": "Part of kit wall-oak-wainscot. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -1547,7 +1547,7 @@
             "label": "마법학교 회벽과 참나무 웨인스코팅 벽면 (2,1)",
             "description": "Part of kit wall-oak-wainscot. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -1561,7 +1561,7 @@
             "label": "마법학교 회벽과 참나무 웨인스코팅 벽면 (3,1)",
             "description": "Part of kit wall-oak-wainscot. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -1575,7 +1575,7 @@
             "label": "마법학교 회벽과 참나무 웨인스코팅 벽면 (1,2)",
             "description": "Part of kit wall-oak-wainscot. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -1589,7 +1589,7 @@
             "label": "마법학교 회벽과 참나무 웨인스코팅 벽면 (2,2)",
             "description": "Part of kit wall-oak-wainscot. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -1603,7 +1603,7 @@
             "label": "마법학교 회벽과 참나무 웨인스코팅 벽면 (3,2)",
             "description": "Part of kit wall-oak-wainscot. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -1617,7 +1617,7 @@
             "label": "약초학 온실 연철 유리창과 벽돌 벽면 (1,1)",
             "description": "Part of kit wall-greenhouse-brick. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -1631,7 +1631,7 @@
             "label": "약초학 온실 연철 유리창과 벽돌 벽면 (2,1)",
             "description": "Part of kit wall-greenhouse-brick. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -1645,7 +1645,7 @@
             "label": "약초학 온실 연철 유리창과 벽돌 벽면 (3,1)",
             "description": "Part of kit wall-greenhouse-brick. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -1659,7 +1659,7 @@
             "label": "약초학 온실 연철 유리창과 벽돌 벽면 (1,2)",
             "description": "Part of kit wall-greenhouse-brick. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -1673,7 +1673,7 @@
             "label": "약초학 온실 연철 유리창과 벽돌 벽면 (2,2)",
             "description": "Part of kit wall-greenhouse-brick. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -1687,7 +1687,7 @@
             "label": "약초학 온실 연철 유리창과 벽돌 벽면 (3,2)",
             "description": "Part of kit wall-greenhouse-brick. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -1701,7 +1701,7 @@
             "label": "호그스미드 상점 따뜻한 회벽·목재 징두리 벽면 (1,1)",
             "description": "Part of kit wall-shop-plaster. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -1715,7 +1715,7 @@
             "label": "호그스미드 상점 따뜻한 회벽·목재 징두리 벽면 (2,1)",
             "description": "Part of kit wall-shop-plaster. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -1729,7 +1729,7 @@
             "label": "호그스미드 상점 따뜻한 회벽·목재 징두리 벽면 (3,1)",
             "description": "Part of kit wall-shop-plaster. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -1743,7 +1743,7 @@
             "label": "호그스미드 상점 따뜻한 회벽·목재 징두리 벽면 (1,2)",
             "description": "Part of kit wall-shop-plaster. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -1757,7 +1757,7 @@
             "label": "호그스미드 상점 따뜻한 회벽·목재 징두리 벽면 (2,2)",
             "description": "Part of kit wall-shop-plaster. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -1771,7 +1771,7 @@
             "label": "호그스미드 상점 따뜻한 회벽·목재 징두리 벽면 (3,2)",
             "description": "Part of kit wall-shop-plaster. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -1785,7 +1785,7 @@
             "label": "지하 마법약 교실 청회색 점판암 석벽 (1,1)",
             "description": "Part of kit wall-dungeon-slate. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -1799,7 +1799,7 @@
             "label": "지하 마법약 교실 청회색 점판암 석벽 (2,1)",
             "description": "Part of kit wall-dungeon-slate. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -1813,7 +1813,7 @@
             "label": "지하 마법약 교실 청회색 점판암 석벽 (3,1)",
             "description": "Part of kit wall-dungeon-slate. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -1827,7 +1827,7 @@
             "label": "지하 마법약 교실 청회색 점판암 석벽 (1,2)",
             "description": "Part of kit wall-dungeon-slate. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -1841,7 +1841,7 @@
             "label": "지하 마법약 교실 청회색 점판암 석벽 (2,2)",
             "description": "Part of kit wall-dungeon-slate. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -1855,7 +1855,7 @@
             "label": "지하 마법약 교실 청회색 점판암 석벽 (3,2)",
             "description": "Part of kit wall-dungeon-slate. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -1869,7 +1869,7 @@
             "label": "성채 병동 밝은 회백 석회암 벽면 (1,1)",
             "description": "Part of kit wall-infirmary-lime. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -1883,7 +1883,7 @@
             "label": "성채 병동 밝은 회백 석회암 벽면 (2,1)",
             "description": "Part of kit wall-infirmary-lime. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -1897,7 +1897,7 @@
             "label": "성채 병동 밝은 회백 석회암 벽면 (3,1)",
             "description": "Part of kit wall-infirmary-lime. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -1911,7 +1911,7 @@
             "label": "성채 병동 밝은 회백 석회암 벽면 (1,2)",
             "description": "Part of kit wall-infirmary-lime. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -1925,7 +1925,7 @@
             "label": "성채 병동 밝은 회백 석회암 벽면 (2,2)",
             "description": "Part of kit wall-infirmary-lime. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -1939,7 +1939,7 @@
             "label": "성채 병동 밝은 회백 석회암 벽면 (3,2)",
             "description": "Part of kit wall-infirmary-lime. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -1953,7 +1953,7 @@
             "label": "마법학교 석조 벽 윗면 8px 테두리 (1,1)",
             "description": "Part of kit edge-stone. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -1967,7 +1967,7 @@
             "label": "마법학교 석조 벽 윗면 8px 테두리 (2,1)",
             "description": "Part of kit edge-stone. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -1981,7 +1981,7 @@
             "label": "마법학교 석조 벽 윗면 8px 테두리 (3,1)",
             "description": "Part of kit edge-stone. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -1995,7 +1995,7 @@
             "label": "마법학교 석조 벽 윗면 8px 테두리 (1,2)",
             "description": "Part of kit edge-stone. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -2009,7 +2009,7 @@
             "label": "마법학교 석조 벽 윗면 8px 테두리 (3,2)",
             "description": "Part of kit edge-stone. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -2023,7 +2023,7 @@
             "label": "마법학교 석조 벽 윗면 8px 테두리 (1,3)",
             "description": "Part of kit edge-stone. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -2037,7 +2037,7 @@
             "label": "마법학교 석조 벽 윗면 8px 테두리 (2,3)",
             "description": "Part of kit edge-stone. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -2051,7 +2051,7 @@
             "label": "마법학교 석조 벽 윗면 8px 테두리 (3,3)",
             "description": "Part of kit edge-stone. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -2065,7 +2065,7 @@
             "label": "마법학교 참나무 벽 윗면 8px 테두리 (1,1)",
             "description": "Part of kit edge-oak. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -2079,7 +2079,7 @@
             "label": "마법학교 참나무 벽 윗면 8px 테두리 (2,1)",
             "description": "Part of kit edge-oak. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -2093,7 +2093,7 @@
             "label": "마법학교 참나무 벽 윗면 8px 테두리 (3,1)",
             "description": "Part of kit edge-oak. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -2107,7 +2107,7 @@
             "label": "마법학교 참나무 벽 윗면 8px 테두리 (1,2)",
             "description": "Part of kit edge-oak. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -2121,7 +2121,7 @@
             "label": "마법학교 참나무 벽 윗면 8px 테두리 (3,2)",
             "description": "Part of kit edge-oak. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -2135,7 +2135,7 @@
             "label": "마법학교 참나무 벽 윗면 8px 테두리 (1,3)",
             "description": "Part of kit edge-oak. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -2149,7 +2149,7 @@
             "label": "마법학교 참나무 벽 윗면 8px 테두리 (2,3)",
             "description": "Part of kit edge-oak. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -2163,7 +2163,7 @@
             "label": "마법학교 참나무 벽 윗면 8px 테두리 (3,3)",
             "description": "Part of kit edge-oak. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -2177,7 +2177,7 @@
             "label": "마법학교 지하 점판암 벽 윗면 8px 테두리 (1,1)",
             "description": "Part of kit edge-dungeon. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -2191,7 +2191,7 @@
             "label": "마법학교 지하 점판암 벽 윗면 8px 테두리 (2,1)",
             "description": "Part of kit edge-dungeon. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -2205,7 +2205,7 @@
             "label": "마법학교 지하 점판암 벽 윗면 8px 테두리 (3,1)",
             "description": "Part of kit edge-dungeon. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -2219,7 +2219,7 @@
             "label": "마법학교 지하 점판암 벽 윗면 8px 테두리 (1,2)",
             "description": "Part of kit edge-dungeon. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -2233,7 +2233,7 @@
             "label": "마법학교 지하 점판암 벽 윗면 8px 테두리 (3,2)",
             "description": "Part of kit edge-dungeon. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -2247,7 +2247,7 @@
             "label": "마법학교 지하 점판암 벽 윗면 8px 테두리 (1,3)",
             "description": "Part of kit edge-dungeon. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -2261,7 +2261,7 @@
             "label": "마법학교 지하 점판암 벽 윗면 8px 테두리 (2,3)",
             "description": "Part of kit edge-dungeon. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
@@ -2275,7 +2275,7 @@
             "label": "마법학교 지하 점판암 벽 윗면 8px 테두리 (3,3)",
             "description": "Part of kit edge-dungeon. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "walkable",
+            "passage": "blocked",
             "defaultLayer": "lower",
             "tags": [
               "실내",
