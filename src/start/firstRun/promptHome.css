@@ -165,7 +165,8 @@
 .fr-scene-hud { opacity: 0; transition: opacity 0.28s ease 0.1s; }
 .fr-blade.is-active .fr-scene-hud { opacity: 1; }
 .fr-blades-track.is-locked .fr-scene-hud,
-.fr-blades-track.is-locked .fr-blade-live-tag { opacity: 0; }
+.fr-blades-track.is-locked .fr-blade-live-tag { opacity: 0; visibility: hidden; }
+.fr-blades-track.is-locked .fr-blade.is-active .fr-scene-dmg { animation: none; }
 
 .fr-blade-live-tag {
   position: absolute; top: 68px; left: 76px; z-index: 8;
@@ -345,8 +346,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .fr-blade-live-dot,
-  .fr-blade.is-active .fr-scene-f1,
-  .fr-blade.is-active .fr-scene-f2,
+  .fr-blade.is-active .fr-scene .fr-scene-f1,
+  .fr-blade.is-active .fr-scene .fr-scene-f2,
   .fr-blade.is-active .fr-scene-rpg-char,
   .fr-blade.is-active .fr-scene-dmg,
   .fr-blade.is-active .fr-scene-mon-enemy,
@@ -355,6 +356,7 @@
   .fr-blade.is-active .fr-scene-souls-glow,
   .fr-blade.is-active .fr-scene-horror-cone,
   .fr-blade.is-active .fr-scene-horror-ghost { animation: none; }
+  .fr-blade.is-active .fr-scene .fr-scene-f2 { opacity: 0; }
 }
 .fr-blade-vignette {
   position: absolute;
