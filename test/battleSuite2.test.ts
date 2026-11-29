@@ -12,6 +12,9 @@ import battleFixture from "./fixtures/projects/battle-v3.json";
 import strictFixture from "./fixtures/projects/battle-strict-v3.json";
 import { isolateTimers } from "./mergedTeardown";
 import { RETRO_CLASS_SKILLS } from "@/assets/retroClassSkills";
+import { RETRO_ALL_FX_SHEETS } from "@/assets/retroSkillCatalog";
+import { RETRO_MONSTER_FX_SHEETS } from "@/assets/retroMonsterSkills";
+import { existsSync } from "node:fs";
 import { retroClassSkillTimeline, retroSoundForLayer } from "@/battle/retroSkillTimeline";
 import { battleSkillMpCost, battleSkillUseFailure, consumeBattleSkillResource, battleActorSkillFailure } from "@/battle/battleSkillUse";
 import { createScarloxyPokemonDemoProject } from "./support/scarloxyPokemonProject";
@@ -546,5 +549,21 @@ describe("battleSkillUse", () => {
         expect(runtime.snapshot().partyGauge).toBe(30);
       });
     });
+  });
+});
+
+describe("도트 연출 시트 파일", () => {
+  // classSheetUrl 은 템플릿 new URL 이라 Vite 가 glob 표로 바꾼다 — 파일이 없으면 「…/undefined」 를 요청하고 배경 층이 비었다
+  // (#4891 미사용 에셋 정리에서 backdrop 프레임 -f0/-f1 이 지워졌다, 2026-11-29 전투 VQA).
+  it("모든 층 시트와 backdrop 프레임 파일이 public 에 있다", () => {
+    const missing: string[] = [];
+    for (const layer of [...RETRO_ALL_FX_SHEETS, ...RETRO_MONSTER_FX_SHEETS]) {
+      if (!existsSync(`public/assets/generated/pixel-fx/${layer.key}.png`)) missing.push(layer.key);
+      if (layer.plane !== "backdrop") continue;
+      for (let frame = 0; frame < layer.frames; frame += 1) {
+        if (!existsSync(`public/assets/generated/pixel-fx/${layer.key}-f${frame}.png`)) missing.push(`${layer.key}-f${frame}`);
+      }
+    }
+    expect(missing).toEqual([]);
   });
 });
