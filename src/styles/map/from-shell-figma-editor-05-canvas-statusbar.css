@@ -23,8 +23,10 @@
     box-shadow: none;
     box-sizing: border-box;
     display: block;
-    height: 100%;
-    min-height: 100%;
+    /* 16px below the WebGL canvas is the horizontal camera track. The track must not
+       cover the canvas: Chromium then leaves the top 16 canvas pixels black. */
+    height: calc(100% - 16px);
+    min-height: calc(100% - 16px);
     min-width: 100%;
     overflow: hidden;
     position: relative;
