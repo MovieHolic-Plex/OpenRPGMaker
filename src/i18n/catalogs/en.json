@@ -3674,6 +3674,8 @@
 "결과를 검토하고 적용하세요. 적용 전까지 프로젝트는 바뀌지 않습니다.":"Review and apply the results. The project won't change until applied.",
 "결과를 바로 반영하거나 확인 후 적용합니다.":"Apply results immediately, or review before applying.",
 "결과를 저장할 변수 선택":"Select variable to store the result",
+"결과 번호를 변수에 저장(선택)":"Store the result number in a variable (optional)",
+"결과 번호":"Result number",
 "결과를 적용하거나 버린 뒤 보낼 수 있어요.":"You can send it after applying or discarding the results.",
 "결과를 정리하는 중":"Organizing results",
 "결과를 확인하고 고친다":"Checks and fixes results",

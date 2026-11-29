@@ -57,7 +57,7 @@ export function chanceBody(context: CommandEditContext, cmd: ChanceCommand): HTM
   function refreshDestination(): void {
     destination.dataset.variableId = resultVariableId;
     if (pickerButton) {
-      pickerButton.textContent = resultVariableId.trim() ? pickerButton.textContent : "결과를 저장할 변수 선택(선택)";
+      pickerButton.textContent = resultVariableId.trim() ? pickerButton.textContent : "결과를 저장할 변수 선택";
       pickerButton.setAttribute("aria-label", `결과 저장 변수: ${pickerButton.textContent}`);
     }
   }
@@ -83,7 +83,7 @@ export function chanceBody(context: CommandEditContext, cmd: ChanceCommand): HTM
       control.remove.title = control.remove.disabled ? "뽑을 결과가 하나 이상 필요합니다" : "결과 삭제";
       control.badge.textContent = active ? value : "뽑지 않음";
       control.badge.dataset.resultValue = value;
-      control.badge.setAttribute("aria-label", active ? `저장값 ${value}` : "뽑지 않음");
+      control.badge.setAttribute("aria-label", active ? `결과 번호 ${value}` : "뽑지 않음");
       control.meter.setAttribute("aria-valuenow", String(percent));
       control.meter.setAttribute("aria-label", `${row.label || `결과 ${index + 1}`} 확률`);
       control.fill.style.width = `${percent}%`;
@@ -188,7 +188,7 @@ export function chanceBody(context: CommandEditContext, cmd: ChanceCommand): HTM
           el("span", { class: "weighted-branch-percent-control", children: [chance, el("span", { text: "%", attrs: { "aria-hidden": "true" } })] }),
         ] }),
         remove, meter,
-        el("div", { class: "weighted-branch-mapping", children: [renderEditorIcon("arrowRight"), el("span", { text: "저장값" }), badge] }),
+        el("div", { class: "weighted-branch-mapping", children: [el("span", { text: "결과 번호" }), badge] }),
         error,
       ],
     });
@@ -213,7 +213,7 @@ export function chanceBody(context: CommandEditContext, cmd: ChanceCommand): HTM
   });
   destination.append(
     renderEditorIcon("arrowDown"),
-    el("span", { class: "weighted-branch-label", text: "뽑힌 결과의 저장값(선택)" }),
+    el("span", { class: "weighted-branch-label", text: "결과 번호를 변수에 저장(선택)" }),
     picker,
   );
   wrap.append(
