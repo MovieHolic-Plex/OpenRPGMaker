@@ -308,7 +308,7 @@
   "669ea1f4497c": "[(unlayered)] pointer",
   "673899dd1101": "[(unlayered)] 0",
   "676fa41aa8a3": "[(unlayered)] pointer",
-  "6868d01d2f75": "[(unlayered)] 92px",
+  "6868d01d2f75": "[(unlayered)] calc(66px + 3.5vh)",
   "68d604513128": "[(unlayered)] pointer",
   "68d8d2a50c39": "[(unlayered)] rgba(255, 255, 255, 0.3)",
   "69480f59ab4b": "[(unlayered)] var(--space-2)",

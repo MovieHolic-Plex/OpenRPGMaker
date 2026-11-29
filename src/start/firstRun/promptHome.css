@@ -187,11 +187,12 @@
 }
 
 /* .fr-blades-track(±42px) + .fr-blade-inner(±46px) 가 합계 88px 바깥으로 나가고,
-   skewX(-4deg) 사선으로 하단 오른쪽 경계가 안쪽으로 25~35px 들어온다.
+   skewX(-4deg) 사선으로 하단 오른쪽 경계가 0.5*H*tan(4deg) ≈ 3.5vh 만큼 안쪽으로 들어온다.
+   중간 블레이드는 right 를 calc(66px + 3.5vh) 로 높이 비례 보정하고,
    양 끝 블레이드(:first-child/:last-child)는 88px + 여백 36px = 124px 로 보정해 글자·버튼 잘림을 막는다. */
 .fr-blade-copy {
   position: absolute;
-  left: 76px; right: 92px; bottom: 38px;
+  left: 76px; right: calc(66px + 3.5vh); bottom: 38px;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
