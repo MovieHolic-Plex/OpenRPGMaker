@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { createBlankProject } from "@/project/defaults/blankProject";
-import { isPassable } from "@/project/collision";
+import { canMove, isPassable } from "@/project/collision";
 import { isDoorArtCell } from "@/project/staging/doorCells";
 import { newScenePolishIssues } from "@/project/lint/scenePolishLint";
 import { resolveMapBgm } from "@/project/mapMusic";
@@ -75,6 +75,30 @@ describe("authorWorldMap", () => {
     expect(landShare).toBeGreaterThan(0.28);
     expect(landShare).toBeLessThan(0.55);
     expect(Math.hypot(world.events[0]!.x - world.events[1]!.x, world.events[0]!.y - world.events[1]!.y)).toBeGreaterThan(8);
+    const kindOf = (tile: number) => project.tilesets[world.tilesetId]?.tileMeta?.[tile]?.tags?.[1];
+    const landCount = world.lowerTiles.filter((tile) => kindOf(tile) !== "sea").length;
+    const forestCount = world.upperTiles.filter((tile) => kindOf(tile ?? -1) === "forest" || kindOf(tile ?? -1) === "snowforest").length;
+    expect(forestCount / landCount).toBeGreaterThan(0.08);
+    expect(forestCount / landCount).toBeLessThan(0.16);
+    const reachable = (from: { x: number; y: number }, to: { x: number; y: number }) => {
+      const pending = [from];
+      const seen = new Set([`${from.x},${from.y}`]);
+      while (pending.length) {
+        const cell = pending.shift()!;
+        if (cell.x === to.x && cell.y === to.y) return true;
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
+          const next = { x: cell.x + dx, y: cell.y + dy };
+          const key = `${next.x},${next.y}`;
+          if (seen.has(key) || !canMove(project, world, cell.x, cell.y, next.x, next.y)) continue;
+          seen.add(key);
+          pending.push(next);
+        }
+      }
+      return false;
+    };
+    const townApproach = { x: world.events[0]!.x, y: world.events[0]!.y + 1 };
+    const caveApproach = { x: world.events[1]!.x, y: world.events[1]!.y + 1 };
+    expect(reachable(townApproach, caveApproach)).toBe(true);
     expect(newScenePolishIssues(before, project).some((issue) => issue.code === "scene-transfer-off-door")).toBe(false);
     const coastCenter = project.tilesets[world.tilesetId]?.autotileGroups?.find((group) => group.id === "worldmap-brush-grass-sea")?.variantMap?.["15"];
     const landTiles = world.lowerTiles.filter((tile) => tile !== world.lowerTiles[0]);
