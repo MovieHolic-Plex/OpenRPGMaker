@@ -57,7 +57,7 @@ import {
   SAY_BEAT_ALIAS_WARNING,
   type CutsceneBeat,
 } from "@/editor/cutscene";
-import { sharedFaceForCharset } from "@/project/sharedCharacterFaceResolver";
+import { sharedFaceForCharset, sharedFaceFromEventGraphic } from "@/project/sharedCharacterFaceResolver";
 import { reconcileSharedFaceWithCharset as reconcileFaceWithCharset } from "@/project/sharedCharacterFaceResolver";
 import { decodeCharsetFrameIndex } from "@/assets/easyrpgRtp";
 import { searchResources } from "@/assets/resourceSearch";
@@ -2010,7 +2010,18 @@ const makeVillager: ToolDefinition = {
       if (replacesDialoguePages) {
         event.pages = pages;
       } else if (args.graphic !== undefined) {
-        for (const page of event.pages ?? []) page.graphic = structuredClone(graphic);
+        for (const page of event.pages ?? []) {
+          page.graphic = structuredClone(graphic);
+          if (args.face === undefined) {
+            const paired = graphic.appearanceId
+              ? { kind: "changeFace" as const, appearanceId: graphic.appearanceId, resourceId: "", position: "left" as const, flipHorizontally: false }
+              : (() => {
+                const face = sharedFaceFromEventGraphic(graphic);
+                return face ? { kind: "changeFace" as const, ...face } : undefined;
+              })();
+            updateNpcPagePortrait(draft, page, paired, warnings);
+          }
+        }
       }
       if (!replacesDialoguePages && args.face !== undefined) {
         const requestedFace = resolvePlaceNpcFaceArg(args.face);

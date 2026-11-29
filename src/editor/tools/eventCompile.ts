@@ -703,20 +703,30 @@ export function compileSimplePage(
     const requested = options.face !== undefined ? options.face
       : page.face !== undefined ? faceFromSimplePage(page)
       : undefined;
-    const face = requested === undefined ? sharedFaceFromEventGraphic(graphic)
-      : requested === null ? null
-      : explicitFaceForGraphic(requested, graphic, name, options.warnings);
-    if (face) {
+    if (requested === undefined && graphic.appearanceId) {
       faceCommand = {
         kind: "changeFace",
-        resourceId: face.resourceId,
-        position: face.position ?? "left",
-        flipHorizontally: face.flipHorizontally ?? false,
+        appearanceId: graphic.appearanceId,
+        resourceId: "",
+        position: "left",
+        flipHorizontally: false,
       };
-    } else if (requested === undefined) {
-      options.warnings?.push(
-        `NPC '${name}' 공용 얼굴 매핑 없음(미검토·얼굴 없음 포함) — 얼굴을 자동 추정하지 않습니다.`,
-      );
+    } else {
+      const face = requested === undefined ? sharedFaceFromEventGraphic(graphic)
+        : requested === null ? null
+        : explicitFaceForGraphic(requested, graphic, name, options.warnings);
+      if (face) {
+        faceCommand = {
+          kind: "changeFace",
+          resourceId: face.resourceId,
+          position: face.position ?? "left",
+          flipHorizontally: face.flipHorizontally ?? false,
+        };
+      } else if (requested === undefined) {
+        options.warnings?.push(
+          `NPC '${name}' 공용 얼굴 매핑 없음(미검토·얼굴 없음 포함) — 얼굴을 자동 추정하지 않습니다.`,
+        );
+      }
     }
   }
   for (const line of lines) commands.push(textCommand(name, line));

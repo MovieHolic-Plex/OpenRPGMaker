@@ -13,6 +13,7 @@ import { AI_TEAM_WING_STATE_EVENT, type AiTeamWingPillState } from "@/editor/pan
 import { renderEventGraphicIcon } from "@/editor/panels/eventEditor/eventGraphicPreview";
 import { openEventEditorModal } from "@/editor/panels/eventEditor/modal";
 import { openMapPropertiesDialog } from "@/editor/panels/mapPropertiesDialog";
+import { resolveEventAppearanceGraphic } from "@/project/characterAppearances";
 import { eventDisplayName } from "@/project/eventDisplayName";
 import { isTileCellChange, store } from "@/project/store";
 import type { Command, EventPageGraphic, GameEvent, GameMap, Project } from "@/project/types";
@@ -56,7 +57,10 @@ function unitGlyph(kind: UnitKind): string {
 function unitGraphic(ev: GameEvent): EventPageGraphic | null {
   if (!ev.pages?.length) return null;
   for (const page of ev.pages) {
-    if (page.graphic.sprite) return page.graphic;
+    if ((page.graphic.sprite || page.graphic.appearanceId) && !page.graphic.transparent) return page.graphic;
+  }
+  for (const page of ev.pages) {
+    if (page.graphic.sprite || page.graphic.appearanceId) return page.graphic;
   }
   return ev.pages[0]?.graphic ?? null;
 }
@@ -169,8 +173,10 @@ export function mountAiSelectionContextStrip(
 
     syncPillBadge(event ? eventDisplayName(event) : null);
 
+    const rawGraphic = event ? unitGraphic(event) : null;
+    const resolvedGraphic = rawGraphic ? resolveEventAppearanceGraphic(project, rawGraphic) : null;
     const sig = event && map
-      ? `ev:${map.id}:${event.id}:${eventDisplayName(event)}:${classifyUnit(event)}:${triggerLabel(event.pages?.[0]?.trigger ?? event.trigger)}:${event.x},${event.y}:${unitGraphic(event)?.sprite?.id ?? ""}`
+      ? `ev:${map.id}:${event.id}:${eventDisplayName(event)}:${classifyUnit(event)}:${triggerLabel(event.pages?.[0]?.trigger ?? event.trigger)}:${event.x},${event.y}:${resolvedGraphic?.sprite?.id ?? ""}:${resolvedGraphic?.pattern ?? ""}:${rawGraphic?.appearanceId ?? ""}`
       : map
         ? `map:${map.id}:${map.name}:${map.width}x${map.height}:${map.events.length}:${modeLabel}`
         : "none";
@@ -183,7 +189,7 @@ export function mountAiSelectionContextStrip(
       const kind = classifyUnit(event);
       const name = eventDisplayName(event);
       const trig = triggerLabel(event.pages?.[0]?.trigger ?? event.trigger);
-      const graphic = unitGraphic(event);
+      const graphic = resolvedGraphic;
 
       const thumb = graphic?.sprite
         ? el("div", {

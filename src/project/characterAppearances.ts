@@ -87,14 +87,21 @@ export function resolveAppearancePortrait(
 export function resolveActorAppearance(project: Project, actor: ActorRecord): ActorRecord {
   const appearance = getCharacterAppearance(project, actor.appearanceId);
   if (!appearance) return actor;
-  return {
+  const resolved: ActorRecord = {
     ...actor,
     ...(appearance.charset ? {
       characterResourceId: appearance.charset.resourceId,
       characterIndex: appearance.charset.characterIndex,
     } : {}),
-    ...(appearance.face ? { faceResourceId: appearance.face.resourceId } : {}),
   };
+  if (appearance.face) {
+    resolved.faceResourceId = appearance.face.resourceId;
+  } else if (appearance.charset) {
+    const paired = reviewedFaceIdForCharset(appearance.charset.resourceId, appearance.charset.characterIndex);
+    if (paired) resolved.faceResourceId = paired;
+    else delete resolved.faceResourceId;
+  }
+  return resolved;
 }
 
 export function resolveEventAppearanceGraphic(project: Pick<Project, "database" | "assets">, graphic: EventPageGraphic): EventPageGraphic {

@@ -61,11 +61,11 @@ function repairPageFace(project: Project, page: EventPage): boolean {
 
 type FaceCommand = Extract<Command, { kind: "changeFace" }>;
 
-/** 실행 순서상 첫 changeFace. 분기 안도 본다(전투 승리 뒤 대사 등). */
+/** 실행 순서상 첫 비어 있지 않은 changeFace. 앞쪽 내레이션 초기화(resourceId "")는 건너뛴다. */
 function firstFace(commands: Command[]): { readonly list: Command[]; readonly index: number; readonly command: FaceCommand } | undefined {
   for (let index = 0; index < commands.length; index += 1) {
     const command = commands[index]!;
-    if (command.kind === "changeFace") return { list: commands, index, command };
+    if (command.kind === "changeFace" && (command.resourceId || command.appearanceId)) return { list: commands, index, command };
     for (const branch of nestedCommandLists(command)) {
       const nested = firstFace(branch as Command[]);
       if (nested) return nested;

@@ -16,7 +16,7 @@ import { loadKeyedCharsetImage } from "@/ai/toolImageCanvas";
 import type { ActorRecord, Command, EnemyRecord, EquipmentRecord, EquipmentStatBonuses, EventPageGraphic, GameEvent, ItemRecord, Project, SkillRecord, StateRecord } from "@/project/types";
 import { el } from "@/util/dom";
 import { isPlaceholderIcon, type IconCollection } from "@/editor/tools/itemIconTools";
-import { getCharacterAppearance, resolveEventAppearanceGraphic } from "@/project/characterAppearances";
+import { getCharacterAppearance, resolveActorAppearance, resolveEventAppearanceGraphic } from "@/project/characterAppearances";
 import { audioPlayback } from "./audioResourcePresentation";
 import {
   CHANGE_KIND_LABEL, listChangeItems, musicResourceOf, recordCollectionOf, undoChangeItem,
@@ -178,15 +178,26 @@ function baseCreationCardModel(project: Project, item: ChangeItem): CreationCard
   return null;
 }
 
-/** 이 이벤트의 외형이 공방에서 걷기 칩을 그리는 중인가 — 작업 줄 상태로 본다(실패·취소면 바로 꺼진다). */
+/** 이 이벤트·배우의 외형이 공방에서 걷기 칩을 그리는 중인가 — 작업 줄 상태로 본다. */
 export function eventAppearanceId(project: Project, item: ChangeItem): string | undefined {
-  return item.kind === "event" ? eventOf(project, item)?.pages?.find((page) => page.graphic?.appearanceId)?.graphic.appearanceId : undefined;
+  if (item.kind === "event") return eventOf(project, item)?.pages?.find((page) => page.graphic?.appearanceId)?.graphic.appearanceId;
+  if (item.kind === "actor") return recordOf<ActorRecord>(project, "actors", item.id)?.appearanceId;
+  return undefined;
 }
 
 export function eventCharsetGraphic(event: GameEvent): EventPageGraphic | undefined {
   const pages = event.pages ?? [];
   return pages.find((page) => page.graphic?.sprite?.id && !page.graphic.transparent)?.graphic
     ?? pages.find((page) => page.graphic?.sprite?.id)?.graphic;
+}
+
+/** 이벤트의 실제 걷기 칩(외형 appearanceId 포함)과 칸 번호. */
+export function resolvedEventCharset(project: Project, event: GameEvent): { readonly resourceId: string; readonly characterIndex: number } | null {
+  const raw = eventCharsetGraphic(event) ?? event.pages?.find((page) => page.graphic?.appearanceId && !page.graphic.transparent)?.graphic;
+  if (!raw) return null;
+  const graphic = resolveEventAppearanceGraphic(project, raw);
+  if (!graphic.sprite?.id) return null;
+  return { resourceId: graphic.sprite.id, characterIndex: charsetIndexOf(graphic) };
 }
 
 /** 걷기 칩 아래 방향 3칸을 제자리걸음으로(CSS steps). 칩이 없으면 null. */
@@ -216,14 +227,16 @@ function charsetIndexOf(graphic: EventPageGraphic | undefined, fallback?: number
   try { return decodeCharsetFrameIndex(graphic?.pattern ?? 0).characterIndex; } catch { return 0; }
 }
 
-function cardArt(project: Project, model: CreationCardModel): HTMLElement | null {
+function cardArt(project: Project, model: CreationCardModel, chipStatus: AppearanceChipStatus | null = null): HTMLElement | null {
   const { item } = model;
   const collection = recordCollectionOf(item.kind);
   if (item.kind === "actor") {
-    const record = recordOf<ActorRecord>(project, "actors", item.id);
-    if (!record) return null;
+    const raw = recordOf<ActorRecord>(project, "actors", item.id);
+    if (!raw) return null;
+    const record = resolveActorAppearance(project, raw);
     const face = record.faceResourceId ? recordListThumbnail("actors", record, project, 48) : null;
-    const walk = walkingCharset(project, record.characterResourceId, record.characterIndex ?? 0);
+    // 걷기 칩 생성 중·실패(임시 번들 칩)이고 새 얼굴이 이미 있으면 어긋난 임시 걷기 칩을 얼굴 옆에 나란히 세우지 않는다.
+    const walk = chipStatus && face ? null : walkingCharset(project, record.characterResourceId, record.characterIndex ?? 0);
     const parts = [face, walk].filter((node): node is HTMLElement => Boolean(node));
     return parts.length ? el("span", { class: "ai-work-creation-pair", children: parts }) : null;
   }
@@ -231,10 +244,11 @@ function cardArt(project: Project, model: CreationCardModel): HTMLElement | null
     const event = eventOf(project, item);
     const raw = event ? eventCharsetGraphic(event) ?? event.pages?.find((page) => page.graphic?.appearanceId)?.graphic : undefined;
     const graphic = raw ? resolveEventAppearanceGraphic(project, raw) : undefined;
-    const walk = graphic ? walkingCharset(project, graphic.sprite?.id, charsetIndexOf(graphic)) : null;
     const faceId = getCharacterAppearance(project, raw?.appearanceId)?.face?.resourceId;
     const faceUrl = faceId ? resolveAssetResourceUrl(faceId, { project }) : undefined;
     const face = faceUrl ? el("img", { class: "ai-work-creation-face", attrs: { src: faceUrl, alt: "", width: "48", height: "48" }, dataset: { testid: "ai-creation-face" } }) : null;
+    // 걷기 칩 생성 중·실패(임시 칩)이고 새 얼굴이 이미 있으면 어긋난 임시 걷기 칩을 나란히 세우지 않고 새 얼굴 + 상태 배지만 보인다.
+    const walk = chipStatus && face ? null : graphic ? walkingCharset(project, graphic.sprite?.id, charsetIndexOf(graphic)) : null;
     const parts = [face, walk].filter((node): node is HTMLElement => Boolean(node));
     return parts.length > 1 ? el("span", { class: "ai-work-creation-pair", children: parts }) : parts[0] ?? null;
   }
@@ -242,6 +256,21 @@ function cardArt(project: Project, model: CreationCardModel): HTMLElement | null
   if (!collection) return null;
   const record = recordOf<never>(project, collection, item.id);
   return record ? withoutPlaceholder(recordListThumbnail(collection, record, project, 48)) : null;
+}
+
+function cardArtKey(project: Project, item: ChangeItem, status: AppearanceChipStatus | null): string {
+  const appearanceId = eventAppearanceId(project, item);
+  const app = getCharacterAppearance(project, appearanceId);
+  if (item.kind === "actor") {
+    const actor = recordOf<ActorRecord>(project, "actors", item.id);
+    return JSON.stringify([actor?.appearanceId, actor?.characterResourceId, actor?.characterIndex, actor?.faceResourceId, app?.charset, app?.face, status?.state]);
+  }
+  if (item.kind === "event") {
+    const ev = eventOf(project, item);
+    const resolved = ev ? resolvedEventCharset(project, ev) : null;
+    return JSON.stringify([appearanceId, resolved, app?.charset, app?.face, status?.state]);
+  }
+  return "";
 }
 
 /** 그림이 없는 기록(아이콘 없이 만든 아이템)은 깨진 그림 표시 대신 이름 첫 글자 — 게임 상자 창과 같다. */
@@ -292,6 +321,11 @@ function speechBubble(speech: NonNullable<CreationCardModel["speech"]>, reduced:
   return bubble;
 }
 
+export interface AppearanceChipStatus {
+  readonly state: "making" | "failed";
+  readonly error?: string;
+}
+
 export interface CreationFeedDeps extends ChangeUndoDeps {
   readonly open: (item: ChangeItem) => void;
   /** 맵에 놓인 인물·이벤트를 맵 위에 잠깐 보인다(이름표). */
@@ -299,6 +333,8 @@ export interface CreationFeedDeps extends ChangeUndoDeps {
   readonly reducedMotion?: () => boolean;
   /** 이 외형의 걷기 칩을 공방이 그리는 중인가(작업 줄). */
   readonly makingAppearance?: (appearanceId: string | undefined) => boolean;
+  /** 이 외형의 공방 걷기 칩 작업 상태(진행 중·실패). 있으면 makingAppearance 보다 우선한다. */
+  readonly appearanceChipState?: (appearanceId: string | undefined) => AppearanceChipStatus | null;
 }
 
 export interface CreationFeed {
@@ -313,9 +349,29 @@ export interface CreationFeed {
 /** 카드가 너무 많으면 마지막 몇 장만 펼쳐 둔다(작업 줄이 카드로 뒤덮이지 않게). */
 const VISIBLE_CARDS = 12;
 
-function makingBadge(shown: boolean): HTMLElement {
-  const badge = el("span", { class: "ai-work-creation-standin", text: "걷기 칩 만드는 중", attrs: { title: "맞는 걷기 칩이 없어 가장 비슷한 칩을 잠시 세웠습니다 — 공방이 이 인물의 칩을 그리면(보통 5~12분) 저절로 바뀝니다." }, dataset: { testid: "ai-creation-making" } });
-  badge.hidden = !shown;
+const MAKING_TITLE = "맞는 걷기 칩이 없어 가장 비슷한 칩을 잠시 세웠습니다 — 공방이 이 인물의 칩을 그리면(보통 5~12분) 저절로 바뀝니다.";
+const FAILED_TITLE = "걷기 칩 생성이 실패해 임시 칩이 그대로 남아 있습니다. 공방 작업 줄에서 다시 시도하거나 외형에서 칩을 바꿔 주세요.";
+
+function applyMakingBadge(badge: HTMLElement, status: AppearanceChipStatus | null): void {
+  if (!status) {
+    badge.hidden = true;
+    delete badge.dataset.state;
+    return;
+  }
+  badge.hidden = false;
+  badge.dataset.state = status.state;
+  if (status.state === "failed") {
+    badge.textContent = "걷기 칩 생성 실패 · 임시 칩";
+    badge.title = status.error ? `${FAILED_TITLE} (${status.error})` : FAILED_TITLE;
+  } else {
+    badge.textContent = "걷기 칩 만드는 중";
+    badge.title = MAKING_TITLE;
+  }
+}
+
+function makingBadge(status: AppearanceChipStatus | null): HTMLElement {
+  const badge = el("span", { class: "ai-work-creation-standin", text: "걷기 칩 만드는 중", attrs: { title: MAKING_TITLE }, dataset: { testid: "ai-creation-making" } });
+  applyMakingBadge(badge, status);
   return badge;
 }
 
@@ -332,21 +388,31 @@ export function createCreationFeed(base: Project, deps: CreationFeedDeps): Creat
   let last: Project = base;
   const reduced = (): boolean => deps.reducedMotion?.() ?? false;
 
+  const chipStatus = (appearanceId: string | undefined): AppearanceChipStatus | null =>
+    deps.appearanceChipState ? deps.appearanceChipState(appearanceId) : deps.makingAppearance?.(appearanceId) === true ? { state: "making" } : null;
+
+  const glyphFallback = (model: CreationCardModel): HTMLElement =>
+    el("span", { class: "ai-work-creation-glyph", text: model.musicId ? "♪" : [...model.title.trim()][0] ?? CHANGE_KIND_LABEL[model.item.kind].slice(0, 1) });
+
+  const artKeys = new Map<HTMLElement, string>();
+
   const buildCard = (project: Project, model: CreationCardModel): HTMLElement => {
     const { item } = model;
-    const art = cardArt(project, model);
+    const status = chipStatus(eventAppearanceId(project, item));
+    const art = cardArt(project, model, status);
     const undo = el("button", { class: "ai-work-creation-undo", text: "되돌리기", attrs: { type: "button", "aria-label": `${model.title} 되돌리기` }, dataset: { testid: "ai-creation-undo" } }) as HTMLButtonElement;
     const open = el("button", { class: "ai-work-creation-open", attrs: { type: "button", "aria-label": `${model.title} 열기` }, dataset: { testid: "ai-creation-open" }, children: [
-      el("span", { class: "ai-work-creation-art", attrs: { "aria-hidden": "true" }, children: art ? [art] : [el("span", { class: "ai-work-creation-glyph", text: model.musicId ? "♪" : [...model.title.trim()][0] ?? CHANGE_KIND_LABEL[item.kind].slice(0, 1) })] }),
+      el("span", { class: "ai-work-creation-art", attrs: { "aria-hidden": "true" }, children: [art ?? glyphFallback(model)] }),
       el("span", { class: "ai-work-creation-text", children: [
         el("span", { class: "ai-work-creation-kind", text: model.kindLine }),
         placeholderBadge(model.placeholderArt === true),
-        makingBadge(deps.makingAppearance?.(eventAppearanceId(project, item)) === true),
+        makingBadge(status),
         el("strong", { class: "ai-work-creation-title", text: model.title }),
         ...(model.stats ? [el("span", { class: "ai-work-creation-stats", dataset: { testid: "ai-creation-stats" }, text: model.stats })] : []),
       ] }),
     ] }) as HTMLButtonElement;
     const card = el("li", { class: `ai-work-creation is-${item.kind}${reduced() ? " is-still" : ""}`, dataset: { testid: "ai-creation-card", kind: item.kind, id: item.id }, children: [open] });
+    if (item.kind === "event" || item.kind === "actor") artKeys.set(card, cardArtKey(project, item, status));
     card.append(el("span", { class: "ai-work-creation-actions", children: [...(model.musicId ? [playButton(project, model.musicId)] : []), undo] }));
     if (model.speech) card.append(speechBubble(model.speech, reduced()));
     open.addEventListener("click", () => deps.open(item));
@@ -360,22 +426,21 @@ export function createCreationFeed(base: Project, deps: CreationFeedDeps): Creat
     return card;
   };
 
-  // 외형을 입은 인물 카드: 작업 줄 상태로 「걷기 칩 만드는 중」을 켜고 끄고, 칩·얼굴이 바뀌었으면 그림을 다시 그린다.
-  const artKeys = new Map<HTMLElement, string>();
+  // 인물 카드(이벤트·배우): 작업 줄 상태로 「걷기 칩 만드는 중 / 생성 실패」를 켜고 끄고(외형 해제·되돌리기 포함), 칩·얼굴이 바뀌었으면 그림을 다시 그린다.
   const refreshCharacterCards = (project: Project): void => {
     for (const { card, item } of seen.values()) {
+      if (item.kind !== "event" && item.kind !== "actor") continue;
       const making = card.querySelector<HTMLElement>("[data-testid=ai-creation-making]");
       const appearanceId = eventAppearanceId(project, item);
-      if (!making || !appearanceId) continue;
-      making.hidden = deps.makingAppearance?.(appearanceId) !== true;
-      const app = getCharacterAppearance(project, appearanceId);
-      const key = JSON.stringify([app?.charset, app?.face]);
+      const status = appearanceId ? chipStatus(appearanceId) : null;
+      if (making) applyMakingBadge(making, status);
+      const key = cardArtKey(project, item, status);
       if (artKeys.get(card) === key) continue;
       artKeys.set(card, key);
       const model = creationCardModel(project, item);
-      const art = model ? cardArt(project, model) : null;
+      const art = model ? cardArt(project, model, status) : null;
       const slot = card.querySelector(".ai-work-creation-art");
-      if (art && slot) slot.replaceChildren(art);
+      if (slot && model) slot.replaceChildren(art ?? glyphFallback(model));
     }
   };
 

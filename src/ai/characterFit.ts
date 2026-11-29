@@ -79,6 +79,7 @@ export function chipFitsRole(entry: CharsetSemanticEntry | undefined, text: stri
   }
   if (role.elder && entry.age && entry.age !== "elder") return { fits: false, role, why: `「${entry.label}」 칩은 노인이 아니다` };
   if (role.child && entry.age && entry.age !== "child" && entry.age !== "youth") return { fits: false, role, why: `「${entry.label}」 칩은 아이가 아니다` };
+  if (!role.child && entry.age === "child") return { fits: false, role, why: `「${entry.label}」 칩은 어린이여서 어른 ${role.rule.label} 역할과 맞지 않는다` };
   if (role.gender && entry.gender && entry.gender !== "none" && entry.gender !== role.gender) return { fits: false, role, why: `「${entry.label}」 칩은 ${role.gender === "female" ? "여성" : "남성"}이 아니다` };
   return { fits: true, role };
 }

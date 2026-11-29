@@ -63,19 +63,42 @@ function buildAppearanceImagePrompt(slot: AppearanceGenerationSlot, name: string
 export interface AppearancePortraitTarget {
   readonly name: string;
   readonly description: string;
+  /** 걷기 칩을 교체하지 않고 현재 칩에 맞춰 얼굴만 그릴 때만 넘긴다 — 칩 스프라이트를 참조 그림으로 전달한다. */
+  readonly charset?: { readonly resourceId: string; readonly characterIndex: number };
 }
 
 const PORTRAIT_MAX_SIDE = 256;
 
-/** Pi 실행기 본량(render_request, data.appearancePortrait): 외형 설명만으로 얼굴 한 장 — 편집기는 그리기만, 등록·연결은 실행기가 한다. */
+/** Pi 실행기 본량(render_request, data.appearancePortrait): 외형 설명(과 faceOnly 일 때 현재 칩 참조)으로 얼굴 한 장 — 편집기는 그리기만, 등록·연결은 실행기가 한다. */
 export async function generateAppearancePortraitStill(
   target: AppearancePortraitTarget,
-  options: { readonly signal?: AbortSignal; readonly generateImage?: (request: GenerateAiImageRequest) => Promise<GeneratedImageAsset> } = {},
+  options: {
+    readonly project?: Project;
+    readonly signal?: AbortSignal;
+    readonly generateImage?: (request: GenerateAiImageRequest) => Promise<GeneratedImageAsset>;
+    readonly references?: (project: Project, record: CharacterAppearanceRecord, signal: AbortSignal) => Promise<readonly ImageReference[]>;
+  } = {},
 ): Promise<import("@/editor/openingImageGeneration").CinematicStillResult> {
   const prompt = buildAppearanceImagePrompt("face", target.name, target.description);
   try {
     options.signal?.throwIfAborted();
-    const image = await (options.generateImage ?? generateAiImage)({ prompt, purpose: "character-appearance", ...(options.signal ? { signal: options.signal } : {}) });
+    let referenceImages: readonly ImageReference[] | undefined;
+    if (target.charset && options.project) {
+      const refSignal = options.signal ?? new AbortController().signal;
+      const refs = await (options.references ?? collectAppearanceReferences)(
+        options.project,
+        { id: "appearance-portrait-ref", name: target.name, description: target.description, charset: target.charset },
+        refSignal,
+      ).catch(() => undefined);
+      if (refs?.length) referenceImages = refs;
+    }
+    options.signal?.throwIfAborted();
+    const image = await (options.generateImage ?? generateAiImage)({
+      prompt,
+      ...(referenceImages?.length ? { referenceImages } : {}),
+      purpose: "character-appearance",
+      ...(options.signal ? { signal: options.signal } : {}),
+    });
     options.signal?.throwIfAborted();
     const { decodeImage, encodePng, fitWithin } = await import("@/editor/cutsceneArt/imageProcess");
     const dataUrl = await encodePng(fitWithin(await decodeImage(image.dataUrl), PORTRAIT_MAX_SIDE));

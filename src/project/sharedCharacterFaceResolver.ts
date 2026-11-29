@@ -1,5 +1,6 @@
 import { findCharsetAsset } from "@/assets/charsetCatalog";
 import { decodeCharsetFrameIndex } from "@/assets/easyrpgRtp";
+import { isReviewedBundledFaceId, isSameBundledFaceCharacter } from "@/assets/reviewedCharsetFaces";
 import type { CharacterFace, CharacterGraphicsDocument } from "./characterGraphics";
 import type { EventPageGraphic, FaceGraphic } from "./types";
 import { defaultSharedCharacterGraphics, parseSharedCharacterGraphicsDocument, SHARED_CHARACTER_GRAPHICS_ENDPOINT } from "./sharedCharacterGraphicsSchema";
@@ -55,13 +56,24 @@ export function sharedFaceRow(resourceId: string): CharacterFace | null {
 export function reconcileSharedFaceWithCharset(faceResourceId: string, idOrTextureKey: string, characterIndex = 0): {
   readonly faceResourceId: string | null; readonly warning?: string;
 } {
+  const asset = findCharsetAsset(idOrTextureKey);
+  const canonical = asset?.textureKey ?? idOrTextureKey;
   const row = sharedCharsetRow(idOrTextureKey, characterIndex);
-  // 현대 연애 인물 칩은 짝 얼굴이 없다(reviewedCharsetFaces.ts) — 번들 얼굴을 붙이지 않는다.
-  if (!row && /^tex_oprn_charset_modern\d+$/u.test(findCharsetAsset(idOrTextureKey)?.textureKey ?? idOrTextureKey) && sharedFaceRow(faceResourceId)) {
-    return { faceResourceId: null, warning: `현대 연애 인물 칩 ${idOrTextureKey}#${characterIndex} 에는 맞는 번들 얼굴이 없어 얼굴 ${faceResourceId} 를 붙이지 않았습니다. 얼굴이 꼭 필요하면 generate_character_appearance 로 이 인물의 얼굴을 만드세요.` };
+  const isBundledFace = Boolean(sharedFaceRow(faceResourceId)) || isReviewedBundledFaceId(faceResourceId);
+  if (!isBundledFace) return { faceResourceId };
+  // 번들 차셋(FantasyPeople1~25·Scarloxy3~14·Modern·Wizarding·Heroes 등)인데 대응표에 행이 없으면 「얼굴 없음」으로 대조한다.
+  if (!row) {
+    if (asset || /^tex_oprn_charset_modern\d+$/u.test(canonical)) {
+      return {
+        faceResourceId: null,
+        warning: `걷기 그림 ${canonical}#${characterIndex} 에는 맞는 번들 얼굴이 없어 얼굴 ${faceResourceId} 를 붙이지 않았습니다. 얼굴이 꼭 필요하면 generate_character_appearance 로 이 인물의 얼굴을 만드세요.`,
+      };
+    }
+    return { faceResourceId };
   }
-  if (!row || !sharedFaceRow(faceResourceId)) return { faceResourceId };
-  if (row.status === "mapped" && row.faceResourceId === faceResourceId) return { faceResourceId };
+  if (row.status === "mapped" && row.faceResourceId && isSameBundledFaceCharacter(faceResourceId, row.faceResourceId)) {
+    return { faceResourceId };
+  }
   const target = row.status === "mapped" ? row.faceResourceId : null;
   return {
     faceResourceId: target,

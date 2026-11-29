@@ -69,6 +69,16 @@ const SYNONYMS: readonly {
   { terms: ["중년", "middle aged", "middle-aged"], age: "middle", tags: ["중년"] },
   { terms: ["노인", "늙은", "elder", "old", "aged"], age: "elder", tags: ["노인"] },
   { terms: ["merchant", "shopkeeper", "상인", "여관 주인", "여관주인"], tags: ["상인", "여관", "여관주인"] },
+  { terms: ["herbalist", "약초상", "약초사", "약초꾼"], tags: ["약초", "약초사", "약초꾼"] },
+  { terms: ["apothecary", "약사", "약제사"], tags: ["약제사", "약초"] },
+  { terms: ["alchemist", "연금술사"], tags: ["연금술사", "연금술"] },
+  { terms: ["item shop", "general store", "도구상", "도구점", "잡화상", "잡화점", "만물상"], tags: ["도구점", "만물상", "잡화", "행상", "상인"] },
+  { terms: ["weapon shop", "weaponsmith", "무기상", "무기점"], tags: ["무기", "무기점", "대장장이", "검"] },
+  { terms: ["armor shop", "armorsmith", "방어구상", "방어구점", "갑옷상", "갑옷점"], tags: ["방어구", "방어구점", "갑옷", "방패", "대장장이"] },
+  { terms: ["blacksmith", "smith", "대장장이", "대장간"], tags: ["대장장이", "모루", "망치"] },
+  { terms: ["florist", "flower seller", "꽃집", "꽃장수", "꽃가게", "플로리스트"], tags: ["꽃집", "꽃바구니", "꽃", "정원사"] },
+  { terms: ["fisherman", "fisher", "sailor", "어부", "낚시꾼", "뱃사람", "선원"], tags: ["어부", "선원", "항구", "포구", "낚시"] },
+  { terms: ["bard", "minstrel", "musician", "음유시인", "악사", "가수"], tags: ["음유시인", "악사", "류트", "하프"] },
   { terms: ["soldier", "guard", "병사"], tags: ["병사"] },
   { terms: ["knight", "기사"], tags: ["기사"] },
   { terms: ["priest", "cleric", "사제", "성직자"], tags: ["사제", "성직자"] },
@@ -321,16 +331,46 @@ function appearanceHits(term: string, appearance: string): boolean {
   return term.length >= 2 ? text.includes(term) : words.includes(term);
 }
 
-/** 질의에서 성별·나이·역할 같은 의도로 읽힌 낱말 — 라벨에 없어도 의도 검사를 통과했으면 맞은 것으로 친다. */
+/** 질의에서 성별·나이·분류 의도로 읽힌 낱말 — satisfiesIntent 가 직접 거르므로 라벨에 없어도 맞은 것으로 친다.
+ * 태그만 있는 역할 동의어(약초상·상인·연금술사 등)는 satisfiesIntent 가 거르지 않으므로 여기에 넣지 않는다. */
 function intentWords(normalized: string): ReadonlySet<string> {
   const tokens = englishTokens(normalized);
   const words = new Set<string>();
   for (const synonym of SYNONYMS) {
+    if (!synonym.gender && !synonym.age && !synonym.category) continue;
     for (const term of synonym.terms) {
       if (hasTerm(normalized, tokens, term)) normalizeQuery(term).split(" ").forEach((word) => words.add(word));
     }
   }
   return words;
+}
+
+/** 역할 동의어(태그만 있는 항목)로 읽힌 낱말 → 그 낱말이 가리키는 태그 목록. */
+function roleSynonymTagsForTerm(normalized: string): ReadonlyMap<string, readonly string[]> {
+  const tokens = englishTokens(normalized);
+  const map = new Map<string, string[]>();
+  for (const synonym of SYNONYMS) {
+    if (synonym.gender || synonym.age || synonym.category || !synonym.tags?.length) continue;
+    for (const term of synonym.terms) {
+      if (!hasTerm(normalized, tokens, term)) continue;
+      for (const word of normalizeQuery(term).split(" ")) {
+        const list = map.get(word) ?? [];
+        for (const tag of synonym.tags) if (!list.includes(tag)) list.push(tag);
+        map.set(word, list);
+      }
+    }
+  }
+  return map;
+}
+
+function termScoreForEntry(term: string, entry: CharsetSemanticEntry, roleTags: ReadonlyMap<string, readonly string[]>): number {
+  const direct = textMatchScore(term, entry);
+  if (direct > 0) return direct;
+  const tags = roleTags.get(term);
+  if (!tags) return 0;
+  let best = 0;
+  for (const tag of tags) best = Math.max(best, textMatchScore(tag, entry));
+  return best;
 }
 
 function tagScore(tags: ReadonlySet<string>, entry: CharsetSemanticEntry): number {
@@ -434,8 +474,9 @@ export function findNpcGraphicMatches(
   const intent = intentFromQuery(normalized);
   const queryTerms = normalized.split(/\s+/).filter((term) => term.length > 0);
   const intentTerms = intentWords(normalized);
+  const roleTags = roleSynonymTagsForTerm(normalized);
   const termHitsEntry = (term: string, entry: CharsetSemanticEntry): boolean =>
-    intentTerms.has(term) || textMatchScore(term, entry) > 0;
+    intentTerms.has(term) || termScoreForEntry(term, entry, roleTags) > 0;
   const strict = catalog
     .map((entry) => {
       if (!satisfiesIntent(entry, intent)) return { entry, score: 0 };
@@ -458,9 +499,9 @@ export function findNpcGraphicMatches(
   return catalog
     .map((entry) => {
       if (!satisfiesIntent(entry, intent)) return { entry, score: 0 };
-      const hits = described.filter((term) => textMatchScore(term, entry) > 0);
+      const hits = described.filter((term) => termScoreForEntry(term, entry, roleTags) > 0);
       if (hits.length === 0) return { entry, score: 0 };
-      return { entry, score: hits.length * 100 + intentScore(entry, intent) + hits.reduce((sum, term) => sum + textMatchScore(term, entry), 0) };
+      return { entry, score: hits.length * 100 + intentScore(entry, intent) + hits.reduce((sum, term) => sum + termScoreForEntry(term, entry, roleTags), 0) };
     })
     .filter((match) => match.score > 0)
     .sort((a, b) => b.score - a.score);
@@ -470,7 +511,8 @@ export function findNpcGraphicMatches(
 export function unmatchedNpcGraphicTerms(query: string, entry: CharsetSemanticEntry): string[] {
   const normalized = normalizeQuery(query);
   const intentTerms = intentWords(normalized);
-  return normalized.split(/\s+/).filter((term) => term && !intentTerms.has(term) && textMatchScore(term, entry) <= 0);
+  const roleTags = roleSynonymTagsForTerm(normalized);
+  return normalized.split(/\s+/).filter((term) => term && !intentTerms.has(term) && termScoreForEntry(term, entry, roleTags) <= 0);
 }
 
 /**
@@ -579,5 +621,5 @@ export function jrpgHeroesCharsetHint(overrides?: readonly CharsetLabelOverride[
   const list = heroes.map((entry) => `${entry.characterIndex}=${entry.label}`).join(", ");
   return `JRPG(크로노 트리거·FF6·클래식)를 만드는 중이면 주인공·동료·주요 NPC 칩은 RTP Actor 보다 CT·FF6풍 영웅 칩 Heroes1 을 먼저 고른다 — `
     + `textureKey ${heroes[0]!.textureKey}, characterIndex ${list}. query:"heroes" 로 전체를 본다. `
-    + `Heroes1 에는 짝 얼굴이 없으니 faceResourceId 는 list_resources(kind:"faceset") 에서 성별·머리색이 비슷한 얼굴을 고르거나 생략한다. 현대·연애·몬스터 수집 게임에는 해당 없다.`;
+    + `Heroes1 에는 짝 얼굴이 없으니 faceResourceId 는 생략하거나 외형을 만들어 generate_character_appearance 로 그린다. 현대·연애·몬스터 수집 게임에는 해당 없다.`;
 }
