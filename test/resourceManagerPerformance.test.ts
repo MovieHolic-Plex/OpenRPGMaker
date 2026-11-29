@@ -230,7 +230,6 @@ describe("charset viewport crop", () => {
   const sheets = [0, 1].map(i => ({ kind: "charset" as const, name: `sheet-${i}`, assetId: `easyrpg-charset-actor${i + 1}` }));
 
   it("paints both crops immediately in the test DOM", () => {
-    vi.spyOn(navigator, "userAgent", "get").mockReturnValue("Happy DOM");
     render("charset", sheets, []);
     const thumbs = [...root.querySelectorAll<HTMLElement>(".rm-charset-sheet-crop")];
     expect(thumbs).toHaveLength(2);
