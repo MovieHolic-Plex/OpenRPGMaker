@@ -3,12 +3,14 @@
 // 지우려 하거나(설치판 경로), 설치판이 칩만 띄우고 끝난다. 실제 교체·재시작은 CI e2e(app-update-e2e.yml)가 본다.
 import { describe, expect, it } from "vitest";
 import {
+  APP_UPDATE_CHECK_TIMEOUT_MS,
   APP_UPDATE_FIRST_CHECK_MS,
   APP_UPDATE_INTERVAL_MS,
   appUpdateButtonView,
   appUpdateChipText,
   appUpdateIndicatorView,
   appUpdateModeFor,
+  appUpdateQuitAndInstallOptions,
   compareSemver,
   isSafeReleaseDownloadUrl,
   portableDownloadUrl,
@@ -158,7 +160,10 @@ describe("appUpdateButtonView", () => {
       label: "확인 중…", action: "none", disabled: true,
     });
     expect(appUpdateButtonView({ ...base, state: { kind: "downloading", version: "0.421.0", percent: 42.4 } })).toMatchObject({
-      label: "내려받는 중 42%", action: "none", disabled: true,
+      label: "내려받는 중 42%", detail: "v0.421 을 내려받고 있어요 (42%).", action: "none", disabled: true,
+    });
+    expect(appUpdateButtonView({ ...base, state: { kind: "downloading", version: "0.421.0" } })).toMatchObject({
+      label: "다운로드 준비 중…", detail: "v0.421 내려받기를 준비하고 있어요…", action: "none", disabled: true,
     });
     expect(appUpdateButtonView({ ...base, state: { kind: "ready", version: "0.421.0" } })).toMatchObject({
       label: "v0.421 다시 시작", action: "install", disabled: false,
@@ -174,9 +179,18 @@ describe("appUpdateButtonView", () => {
     });
   });
 
-  it("자동 업데이트 확인 주기는 시작 15초 후·이후 15분 간격이다", () => {
+  it("자동 업데이트 확인 주기는 시작 15초 후·이후 15분 간격, 수동 확인 타임아웃은 15초다", () => {
     expect(APP_UPDATE_FIRST_CHECK_MS).toBe(15_000);
     expect(APP_UPDATE_INTERVAL_MS).toBe(15 * 60 * 1000);
+    expect(APP_UPDATE_CHECK_TIMEOUT_MS).toBe(15_000);
+  });
+});
+
+describe("appUpdateQuitAndInstallOptions", () => {
+  it("Windows NSIS 는 원클릭 진행 창이 바로 보이게 isSilent=false, Linux·e2e 는 무음 교체를 쓴다", () => {
+    expect(appUpdateQuitAndInstallOptions({ platform: "win32" })).toEqual({ isSilent: false, isForceRunAfter: true });
+    expect(appUpdateQuitAndInstallOptions({ platform: "win32", e2e: true })).toEqual({ isSilent: true, isForceRunAfter: true });
+    expect(appUpdateQuitAndInstallOptions({ platform: "linux" })).toEqual({ isSilent: true, isForceRunAfter: true });
   });
 });
 

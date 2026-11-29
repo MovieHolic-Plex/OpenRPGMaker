@@ -50,6 +50,28 @@ export interface AppUpdateWhatsNew {
 export const APP_UPDATE_REPO = { owner: "MovieHolic-Plex", repo: "OpenRPGMaker" } as const;
 export const APP_UPDATE_FIRST_CHECK_MS = 15_000;
 export const APP_UPDATE_INTERVAL_MS = 15 * 60 * 1000;
+export const APP_UPDATE_CHECK_TIMEOUT_MS = 15_000;
+
+export interface AppUpdateQuitAndInstallOptions {
+  readonly isSilent: boolean;
+  readonly isForceRunAfter: boolean;
+}
+
+/**
+ * quitAndInstall 인자.
+ * - Windows NSIS(oneClick: true): isSilent=true(/S) 로 띄우면 680MB 압축 해제 동안 15~40초간 아무 창도 안 떠
+ *   먹통처럼 보인다. isSilent=false 로 두면 마법사 없이 원클릭 진행 막대만 즉시 뜨고, autoRunAppAfterInstall=true 로
+ *   끝나자마자 새 앱이 자동 실행된다.
+ * - Linux AppImage · CI e2e: 무음 교체 후 즉시 재실행(isSilent=true, isForceRunAfter=true).
+ */
+export function appUpdateQuitAndInstallOptions(input: {
+  readonly platform: NodeJS.Platform | string;
+  readonly e2e?: boolean;
+}): AppUpdateQuitAndInstallOptions {
+  if (input.e2e) return { isSilent: true, isForceRunAfter: true };
+  if (input.platform === "win32") return { isSilent: false, isForceRunAfter: true };
+  return { isSilent: true, isForceRunAfter: true };
+}
 
 /**
  * 이 실행이 스스로 업데이트할 수 있는가. 판정은 설치 형태로만 한다.
@@ -221,8 +243,10 @@ export function appUpdateButtonView(status: AppUpdateStatus): AppUpdateButtonVie
         ? Math.max(0, Math.min(100, Math.round(state.percent)))
         : null;
       return {
-        label: pct !== null ? `내려받는 중 ${pct}%` : "내려받는 중…",
-        detail: `v${shortVersion(state.version)} 을 내려받고 있어요.`,
+        label: pct !== null ? `내려받는 중 ${pct}%` : "다운로드 준비 중…",
+        detail: pct !== null
+          ? `v${shortVersion(state.version)} 을 내려받고 있어요 (${pct}%).`
+          : `v${shortVersion(state.version)} 내려받기를 준비하고 있어요…`,
         action: "none",
         disabled: true,
       };

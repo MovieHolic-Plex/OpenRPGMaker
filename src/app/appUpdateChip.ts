@@ -18,7 +18,55 @@ import {
 import { attachDelayedTooltip, hideDelayedTooltip } from "@/editor/delayedTooltip";
 import { isTopModal, registerModal, unregisterModal } from "@/editor/ui/modalStack";
 import type { OprnUpdateBridge } from "@/project/persistence/electronRepository";
-import { toast } from "@/util/toast";
+import { dismissToastsByKey, toast } from "@/util/toast";
+
+const UPDATE_CHECK_TOAST_KEY = Symbol("app-update-check");
+const UPDATE_MOTION_STYLE_ID = "oprn-app-update-motion";
+
+function ensureUpdateMotionStyles(): void {
+  if (typeof document === "undefined" || !document.head) return;
+  if (document.getElementById(UPDATE_MOTION_STYLE_ID)) return;
+  const style = document.createElement("style");
+  style.id = UPDATE_MOTION_STYLE_ID;
+  style.textContent = [
+    "@keyframes oprn-update-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}",
+    "@keyframes oprn-update-slide{0%{transform:translateX(-110%)}100%{transform:translateX(270%)}}",
+    "[data-update-spinner='1']{animation:oprn-update-spin .75s linear infinite;flex:0 0 auto}",
+    "[data-update-indeterminate='1']{width:38%!important;animation:oprn-update-slide 1.25s ease-in-out infinite}",
+    "@media(prefers-reduced-motion:reduce){[data-update-spinner='1'],[data-update-indeterminate='1']{animation:none}}",
+  ].join("");
+  document.head.append(style);
+}
+
+function buildSpinnerSvg(sizePx = 14): SVGSVGElement {
+  ensureUpdateMotionStyles();
+  const svg = document.createElementNS(SVG_NS, "svg");
+  svg.setAttribute("data-update-spinner", "1");
+  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  Object.assign(svg.style, {
+    display: "block",
+    width: `${sizePx}px`,
+    height: `${sizePx}px`,
+    pointerEvents: "none",
+  });
+  const track = document.createElementNS(SVG_NS, "circle");
+  track.setAttribute("cx", "8");
+  track.setAttribute("cy", "8");
+  track.setAttribute("r", "6");
+  track.setAttribute("stroke", "currentColor");
+  track.setAttribute("stroke-opacity", "0.25");
+  track.setAttribute("stroke-width", "2");
+  const arc = document.createElementNS(SVG_NS, "path");
+  arc.setAttribute("d", "M8 2a6 6 0 0 1 6 6");
+  arc.setAttribute("stroke", "currentColor");
+  arc.setAttribute("stroke-width", "2");
+  arc.setAttribute("stroke-linecap", "round");
+  svg.append(track, arc);
+  return svg;
+}
 
 export type AppUpdateRestartMode = "wait" | "force";
 
@@ -130,10 +178,15 @@ export async function triggerAppUpdateCheck(options: {
     return;
   }
   watch(update);
+  // 초기 status 조회 전에도 클릭 즉시 반응이 보이게 한다.
+  if (!latest) {
+    toast("업데이트를 확인하고 있어요…", { kind: "ok", key: UPDATE_CHECK_TOAST_KEY, durationMs: 15_000 });
+  }
   const current = latest ?? await update.status().catch(() => null);
   if (current) publish(current);
   const state = current?.state;
   if (state?.kind === "ready") {
+    dismissToastsByKey(UPDATE_CHECK_TOAST_KEY);
     if (activeDialogOpener?.()) return;
     const { promise, joined } = runInstall(update, options.beforeRestart, (text) => toast(text, "ok"));
     try {
@@ -144,33 +197,44 @@ export async function triggerAppUpdateCheck(options: {
     return;
   }
   if (state?.kind === "available") {
+    dismissToastsByKey(UPDATE_CHECK_TOAST_KEY);
+    if (activeDialogOpener?.()) return;
     await update.openDownload();
     return;
   }
   if (state?.kind === "downloading") {
+    dismissToastsByKey(UPDATE_CHECK_TOAST_KEY);
+    if (activeDialogOpener?.()) return;
     toast(`v${shortVersion(state.version)} 을 내려받고 있어요.`, "ok");
     return;
   }
   if (state?.kind === "checking") {
-    toast("이미 업데이트를 확인하고 있어요.", "ok");
+    toast("이미 업데이트를 확인하고 있어요.", { kind: "ok", key: UPDATE_CHECK_TOAST_KEY, durationMs: 15_000 });
     return;
   }
-  toast("업데이트를 확인하고 있어요…", "ok");
+  toast("업데이트를 확인하고 있어요…", { kind: "ok", key: UPDATE_CHECK_TOAST_KEY, durationMs: 15_000 });
   try {
     const next = await update.check();
+    dismissToastsByKey(UPDATE_CHECK_TOAST_KEY);
     publish(next);
     switch (next.state.kind) {
       case "up-to-date":
         toast(`최신 버전이에요 (v${shortVersion(next.currentVersion)})`, "ok");
         break;
       case "downloading":
-        toast(`새 버전 v${shortVersion(next.state.version)} 을 내려받고 있어요.`, "ok");
+        if (!activeDialogOpener?.()) {
+          toast(`새 버전 v${shortVersion(next.state.version)} 을 내려받고 있어요.`, "ok");
+        }
         break;
       case "ready":
-        toast(`v${shortVersion(next.state.version)} 준비됨 · 오른쪽 상단 녹색 아이콘을 눌러 다시 시작할 수 있어요.`, "ok");
+        if (!activeDialogOpener?.()) {
+          toast(`v${shortVersion(next.state.version)} 준비됨 · 오른쪽 상단 녹색 아이콘을 눌러 다시 시작할 수 있어요.`, "ok");
+        }
         break;
       case "available":
-        toast(`새 버전 v${shortVersion(next.state.version)} 이 있어요. 오른쪽 상단 녹색 아이콘에서 내려받으세요.`, "ok");
+        if (!activeDialogOpener?.()) {
+          toast(`새 버전 v${shortVersion(next.state.version)} 이 있어요. 오른쪽 상단 녹색 아이콘에서 내려받으세요.`, "ok");
+        }
         break;
       case "error":
         toast(next.state.message, "error");
@@ -179,6 +243,7 @@ export async function triggerAppUpdateCheck(options: {
         break;
     }
   } catch (error) {
+    dismissToastsByKey(UPDATE_CHECK_TOAST_KEY);
     toast(error instanceof Error ? error.message : "업데이트를 확인하지 못했어요.", "error");
   }
 }
@@ -314,6 +379,7 @@ export function renderAppUpdateChip(options: AppUpdateChipOptions): { readonly e
     position: "relative",
     boxSizing: "border-box",
   });
+  button.style.setProperty("-webkit-app-region", "no-drag");
 
   const badge = document.createElement("span");
   badge.setAttribute("aria-hidden", "true");
@@ -357,6 +423,7 @@ export function renderAppUpdateChip(options: AppUpdateChipOptions): { readonly e
     readonly workNoticeTitle: HTMLDivElement;
     readonly workNoticeDesc: HTMLDivElement;
     readonly statusLine: HTMLDivElement;
+    readonly statusLineText: HTMLSpanElement;
     readonly hint: HTMLSpanElement;
     readonly laterBtn: HTMLButtonElement;
     readonly waitBtn: HTMLButtonElement;
@@ -554,8 +621,18 @@ export function renderAppUpdateChip(options: AppUpdateChipOptions): { readonly e
 
     refs.progWrap.style.display = isDownloading ? "flex" : "none";
     if (isDownloading) {
-      refs.progFill.style.width = `${view.percent ?? 15}%`;
-      refs.progPct.textContent = view.percent !== null ? `${view.percent}%` : "…";
+      if (view.percent !== null) {
+        delete refs.progFill.dataset.updateIndeterminate;
+        refs.progFill.style.width = `${view.percent}%`;
+        refs.progPct.textContent = `${view.percent}%`;
+      } else {
+        ensureUpdateMotionStyles();
+        refs.progFill.dataset.updateIndeterminate = "1";
+        refs.progFill.style.width = "38%";
+        refs.progPct.textContent = "준비 중…";
+      }
+    } else {
+      delete refs.progFill.dataset.updateIndeterminate;
     }
 
     // 변경 사항 목록은 내용이 바뀔 때만 갱신해 스크롤 위치와 포커스를 지킨다.
@@ -597,8 +674,8 @@ export function renderAppUpdateChip(options: AppUpdateChipOptions): { readonly e
       refs.workNotice.style.display = "none";
     }
 
-    refs.statusLine.style.display = busy && busyStatusText ? "block" : "none";
-    refs.statusLine.textContent = busyStatusText;
+    refs.statusLine.style.display = busy && busyStatusText ? "inline-flex" : "none";
+    refs.statusLineText.textContent = busyStatusText;
 
     refs.hint.textContent = isReady && !hasWork && !scheduledAfterWork ? "앱을 끌 때도 자동으로 적용돼요" : "";
 
@@ -618,13 +695,18 @@ export function renderAppUpdateChip(options: AppUpdateChipOptions): { readonly e
     refs.primaryBtn.dataset.testid = isReady && (hasWork || scheduledAfterWork)
       ? "app-update-force-action"
       : "app-update-popover-action";
-    refs.primaryBtn.textContent = busy
+    const primaryLabel = busy
       ? "업데이트 중…"
       : isReady
         ? (hasWork || scheduledAfterWork ? "지금 강제로 업데이트" : "지금 업데이트")
         : view.kind === "available"
           ? "새 버전 내려받기"
-          : view.percent !== null ? `내려받는 중 ${view.percent}%` : "내려받는 중…";
+          : view.percent !== null ? `내려받는 중 ${view.percent}%` : "다운로드 준비 중…";
+    if (busy || (isDownloading && view.percent === null)) {
+      refs.primaryBtn.replaceChildren(buildSpinnerSvg(14), document.createTextNode(primaryLabel));
+    } else {
+      refs.primaryBtn.textContent = primaryLabel;
+    }
     refs.primaryBtn.style.background = isDownloading ? "var(--bg-inset, rgba(127, 127, 127, 0.2))" : UPDATE_BADGE_BG;
     refs.primaryBtn.style.color = isDownloading ? "var(--text-3, inherit)" : "var(--on-accent, #ffffff)";
     refs.primaryBtn.style.cursor = busy || isDownloading ? "default" : "pointer";
@@ -877,14 +959,19 @@ export function renderAppUpdateChip(options: AppUpdateChipOptions): { readonly e
     workNotice.append(workNoticeTitle, workNoticeDesc);
 
     const statusLine = document.createElement("div");
+    statusLine.dataset.testid = "app-update-status-line";
     Object.assign(statusLine.style, {
       display: "none",
+      alignItems: "center",
+      gap: "8px",
       fontSize: "13.5px",
       fontWeight: "600",
       color: "var(--success, #18764F)",
       marginBottom: "14px",
       flex: "0 0 auto",
     });
+    const statusLineText = document.createElement("span");
+    statusLine.append(buildSpinnerSvg(14), statusLineText);
 
     // 하단 행동 줄
     const foot = document.createElement("div");
@@ -952,6 +1039,10 @@ export function renderAppUpdateChip(options: AppUpdateChipOptions): { readonly e
     primaryBtn.type = "button";
     primaryBtn.dataset.testid = "app-update-popover-action";
     Object.assign(primaryBtn.style, {
+      display: "inline-flex",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: "8px",
       height: "40px",
       padding: "0 18px",
       borderRadius: "var(--radius-2, 8px)",
@@ -1002,6 +1093,7 @@ export function renderAppUpdateChip(options: AppUpdateChipOptions): { readonly e
       workNoticeTitle,
       workNoticeDesc,
       statusLine,
+      statusLineText,
       hint,
       laterBtn,
       waitBtn,
@@ -1020,7 +1112,14 @@ export function renderAppUpdateChip(options: AppUpdateChipOptions): { readonly e
 
   const paint = (status: AppUpdateStatus): void => {
     currentStatus = status;
-    if (busy) return;
+    if (busy) {
+      if (status.state.kind !== "error") return;
+      // setImmediate 로 실행된 quitAndInstall 이 비동기 오류 이벤트로 실패하면 잠금을 풀고 오류를 알린다.
+      busy = false;
+      busyStatusText = "";
+      button.disabled = false;
+      toast(status.state.message, "error");
+    }
     const view = appUpdateIndicatorView(status.state);
     currentView = view;
     const visible = view !== null;
@@ -1099,6 +1198,10 @@ export function renderAppUpdateControl(options: AppUpdateControlOptions = {}): {
     button.className = options.buttonClassName;
   } else {
     Object.assign(button.style, {
+      display: "inline-flex",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: "7px",
       minHeight: "36px",
       padding: "0 16px",
       borderRadius: "var(--radius-s, 6px)",
@@ -1125,11 +1228,21 @@ export function renderAppUpdateControl(options: AppUpdateControlOptions = {}): {
   let busy = false;
   let currentAction: "check" | "install" | "download" | "none" = "check";
 
+  const setButtonContent = (label: string, spinning: boolean): void => {
+    if (spinning) button.replaceChildren(buildSpinnerSvg(14), document.createTextNode(label));
+    else button.textContent = label;
+  };
+
   const paint = (status: AppUpdateStatus): void => {
-    if (busy) return;
+    if (busy) {
+      if (status.state.kind !== "error") return;
+      busy = false;
+      button.disabled = false;
+    }
     const view = appUpdateButtonView(status);
     currentAction = view.action;
-    button.textContent = view.label;
+    const spinning = status.state.kind === "checking" || (status.state.kind === "downloading" && status.state.percent === undefined);
+    setButtonContent(view.label, spinning);
     button.disabled = view.disabled;
     button.style.opacity = view.disabled ? "0.65" : "";
     button.style.cursor = view.disabled ? "default" : "pointer";
@@ -1154,7 +1267,7 @@ export function renderAppUpdateControl(options: AppUpdateControlOptions = {}): {
       busy = true;
       button.disabled = true;
       const say = (text: string): void => {
-        button.textContent = text;
+        setButtonContent(text, true);
         detail.textContent = text;
       };
       const { promise, joined } = runInstall(update, options.beforeRestart, say);
@@ -1168,16 +1281,19 @@ export function renderAppUpdateControl(options: AppUpdateControlOptions = {}): {
     }
     if (currentAction === "check") {
       button.disabled = true;
-      button.textContent = "확인 중…";
+      setButtonContent("확인 중…", true);
       detail.textContent = "최신 버전을 확인하고 있어요.";
       void update.check().then((next) => {
         publish(next);
+        if (next.state.kind === "available" || next.state.kind === "downloading" || next.state.kind === "ready") {
+          activeDialogOpener?.();
+        }
       }, (error: unknown) => {
         const message = error instanceof Error ? error.message : "업데이트를 확인하지 못했어요.";
         detail.textContent = message;
         detail.style.color = "var(--danger, #dc2626)";
         button.disabled = false;
-        button.textContent = "다시 확인";
+        setButtonContent("다시 확인", false);
       });
     }
   });

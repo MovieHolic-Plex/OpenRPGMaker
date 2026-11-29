@@ -7,10 +7,12 @@ import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs
 import { join } from "node:path";
 import { OPRN_CHANNELS } from "../shared/channels";
 import {
+  APP_UPDATE_CHECK_TIMEOUT_MS,
   APP_UPDATE_FIRST_CHECK_MS,
   APP_UPDATE_INTERVAL_MS,
   APP_UPDATE_REPO,
   appUpdateModeFor,
+  appUpdateQuitAndInstallOptions,
   compareSemver,
   isSafeReleaseDownloadUrl,
   portableDownloadUrl,
@@ -255,6 +257,7 @@ async function attachUpdater(): Promise<void> {
     autoUpdater.logger = { info: () => {}, debug: () => {}, warn: (m: unknown) => console.warn("[update]", m), error: (m: unknown) => console.warn("[update]", m) };
     autoUpdater.autoDownload = mode === "auto";
     autoUpdater.autoInstallOnAppQuit = mode === "auto" && prefs.enabled;
+    autoUpdater.autoRunAppAfterInstall = true;
     autoUpdater.allowPrerelease = false;
     autoUpdater.allowDowngrade = false;
     autoUpdater.on("update-available", (info) => {
@@ -269,10 +272,10 @@ async function attachUpdater(): Promise<void> {
         });
       } else {
         manualDownloadOwned = manualCheckInFlight;
+        // 첫 download-progress 가 오기 전(blockmap 차등 계산)에는 percent 를 비워 「준비 중…」으로 알린다(0% 정체 방지).
         setState({
           kind: "downloading",
           version: info.version,
-          percent: 0,
           ...(releaseNotes.length > 0 ? { releaseNotes } : {}),
         });
       }
@@ -318,7 +321,9 @@ async function attachUpdater(): Promise<void> {
     });
     autoUpdater.on("error", (error) => {
       console.warn("[update] 오류:", error instanceof Error ? error.message : String(error));
-      const reportToUser = manualCheckInFlight || manualDownloadOwned || state.kind === "checking";
+      const wasInstalling = installing;
+      if (wasInstalling) installing = false;
+      const reportToUser = wasInstalling || manualCheckInFlight || manualDownloadOwned || state.kind === "checking";
       manualDownloadOwned = false;
       if (reportToUser) {
         setState({ kind: "error", message: friendlyUpdateError(error) });
@@ -359,14 +364,23 @@ export async function checkForAppUpdateNow(): Promise<AppUpdateStatus> {
   }
   manualCheckInFlight = true;
   setState({ kind: "checking" });
+  let checkTimeout: ReturnType<typeof setTimeout> | null = null;
   try {
-    await updater.checkForUpdates();
+    await Promise.race([
+      updater.checkForUpdates(),
+      new Promise<never>((_resolve, reject) => {
+        checkTimeout = setTimeout(() => {
+          reject(new Error("ETIMEDOUT: update check timed out"));
+        }, APP_UPDATE_CHECK_TIMEOUT_MS);
+      }),
+    ]);
   } catch (error) {
     console.warn("[update] 수동 확인 실패:", error instanceof Error ? error.message : String(error));
     if (state.kind === "checking" || state.kind === "downloading") {
       setState({ kind: "error", message: friendlyUpdateError(error) });
     }
   } finally {
+    if (checkTimeout) clearTimeout(checkTimeout);
     manualCheckInFlight = false;
     if (state.kind === "checking") {
       setState({ kind: "up-to-date", checkedAt: Date.now() });
@@ -381,14 +395,29 @@ export async function checkForAppUpdateNow(): Promise<AppUpdateStatus> {
  */
 export function installAppUpdate(): boolean {
   if (!updater || state.kind !== "ready" || installing) return false;
+  const activeUpdater = updater;
   installing = true;
   // 새 판은 이 실행의 process.env 를 물려받는다 — 이 실행이 쓴 워커·렌더러 경로를 떼야 새 판이 자기 경로를 찾는다.
   restoreLaunchEnv(process.env, launchEnv);
   e2eNote("install");
-  // 설치 후 새 판을 띄운다. AppImage 는 새 파일을 바로 띄우므로 그 실행이 아직 이 실행의 한 번만 실행 잠금과 겹친다 —
-  // 새 실행은 APPIMAGE_SILENT_INSTALL 표시를 보고 잠금이 풀릴 때까지 기다린다(boot.ts). app.relaunch 는 쓰지 않는다:
-  // 마운트된(FUSE) 옛 바이너리에서 띄운 재실행 도우미는 옛 실행이 끝나며 마운트가 풀릴 때 같이 사라졌다(2026-11-24 CI).
-  updater.quitAndInstall(true, true);
+  const { isSilent, isForceRunAfter } = appUpdateQuitAndInstallOptions({
+    platform: process.platform,
+    e2e: Boolean(e2eLog()),
+  });
+  // 다음 틱에 quitAndInstall 을 호출해 IPC 응답이 즉시 돌아가게 한다(Linux 동기 mv 중 렌더러 블로킹 방지).
+  // 워커·호스트·창 정리는 quitAndInstall 이 성공해 app.quit() → before-quit 에 진입한 뒤에만 수행한다
+  // (설치 실패 시 서비스가 닫힌 채 앱이 계속 떠 있지 않도록 보장).
+  // AppImage 는 새 파일을 바로 띄우므로 그 실행이 아직 이 실행의 한 번만 실행 잠금과 겹친다 —
+  // 새 실행은 APPIMAGE_SILENT_INSTALL 표시를 보고 잠금이 풀릴 때까지 기다린다(boot.ts).
+  setImmediate(() => {
+    try {
+      activeUpdater.quitAndInstall(isSilent, isForceRunAfter);
+    } catch (error) {
+      installing = false;
+      console.warn("[update] 설치 시작 실패:", error);
+      setState({ kind: "error", message: friendlyUpdateError(error) });
+    }
+  });
   return true;
 }
 
