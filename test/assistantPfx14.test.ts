@@ -469,12 +469,16 @@ describe("assistantImageEvidence", () => {
     { name: "sparse stack", change: p => { p.maps[p.startMapId].upperTileStacks = { 0: [1, 2] }; }, affected: 1 },
     { name: "event", change: p => { p.maps[p.startMapId].events.push({ id: "event", x: 0, y: 0, trigger: { kind: "action" }, commands: [] }); }, affected: 1 },
     { name: "tileset image", change: p => { ownTileset(p, p.maps[p.startMapId].tilesetId).image = { type: "uploaded", id: "replacement" }; }, affected: 1 },
-    { name: "shared assets", change: p => { p.assets.uploaded.replacement = { id: "replacement", name: "Image", kind: "tileset", dataUrl: "data:image/png;base64,AA==", meta: {} }; }, affected: 2 },
+    // 두 맵이 함께 쓰는 업로드 시트의 바이트가 바뀌면 둘 다 폐기하고, 아무 맵도 안 쓰는 업로드는 영수증을 건드리지 않는다(visualFingerprint = 렌더 투영).
+    { name: "shared assets", change: p => { p.assets.uploaded["shared-sheet"]!.dataUrl = "data:image/png;base64,BB=="; }, affected: 2 },
+    { name: "unused upload", change: p => { p.assets.uploaded.replacement = { id: "replacement", name: "Image", kind: "tileset", dataUrl: "data:image/png;base64,AA==", meta: {} }; }, affected: 0 },
   ];
   describe("render-input currentness", () => {
     it.each(mutations)("retires $name evidence for applicable maps without undo revival", ({ change, affected }) => {
       // Given separately tiled maps with delivered passing reviews.
       const project = createBlankProject(), first = project.maps[project.startMapId];
+      project.assets.uploaded["shared-sheet"] = { id: "shared-sheet", name: "Sheet", kind: "tileset", dataUrl: "data:image/png;base64,AA==", meta: {} };
+      ownTileset(project, first.tilesetId).image = { type: "uploaded", id: "shared-sheet" };
       project.tilesets.second = { ...structuredClone(project.tilesets[first.tilesetId]), id: "second" };
       project.maps.second = { ...structuredClone(first), id: "second", tilesetId: "second" };
       const evidence = new AssistantImageEvidence();
