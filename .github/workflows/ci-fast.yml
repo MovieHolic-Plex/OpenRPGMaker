@@ -69,6 +69,7 @@ jobs:
       # - test/·openwiki/·docs/·tiledata/·harness-data(2파일 제외)·assets(bgm-release-v1.json 제외)·대형 스크립트 폴더는 미사용.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
+          fetch-depth: 2   # 조건부 bake:demos 가드가 HEAD~1..HEAD 변경 파일을 판별한다
           persist-credentials: false
           filter: blob:none
           sparse-checkout-cone-mode: false
@@ -99,6 +100,9 @@ jobs:
             !*.webp
             !*.jpg
             !*.jpeg
+            scripts/content/bake-flagship-demos.mjs
+            scripts/content/bake-flagship-demos.mts
+            scripts/content/bake-demos-lib.mjs
             harness-data/game-concepts/seed.json
             harness-data/charset-actor/*.json
             harness-data/charset-actor/lawn16.png
@@ -181,6 +185,37 @@ jobs:
           wait "$charset_pid" || status=$?
           cat "$RUNNER_TEMP/charset.log"
           exit "$status"
+
+      # 데모·번들 타일셋·직렬화 변경 PR 이 desktop-release 단계에서 bake:demos 를 깨뜨려 초안이 고착되는 사고(v0.450.0, 2026-11-29)를
+      # 머지 전에 차단한다. 관련 없는 일반 PR 은 0초로 건너뛴다.
+      - name: 대표 데모 굽기 회귀 검사 (관련 변경 시)
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
+        run: |
+          set -euo pipefail
+          if ! git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+            echo "HEAD~1 없음 — 조건부 bake:demos 건너뜀"
+            exit 0
+          fi
+          changed="$(git diff --name-only HEAD~1..HEAD || true)"
+          needed="$(printf '%s\n' "$changed" | node --input-type=module -e '
+            import { readFileSync } from "node:fs";
+            import { shouldRunPrDemoBake } from "./scripts/content/bake-demos-lib.mjs";
+            const files = readFileSync(0, "utf8").split("\n").map((s) => s.trim()).filter(Boolean);
+            const result = shouldRunPrDemoBake(files);
+            if (result.run) {
+              console.error(`데모 굽기 관련 변경 ${result.matchedFiles.length}건: ${result.matchedFiles.slice(0, 6).join(", ")}`);
+              process.stdout.write("true");
+            } else {
+              console.error("데모·타일셋 관련 변경 0건 — bake:demos 건너뜀");
+              process.stdout.write("false");
+            }
+          ')"
+          if [[ "$needed" != "true" ]]; then
+            exit 0
+          fi
+          node scripts/content/bake-flagship-demos.mjs --no-bgm --no-cache --out "$RUNNER_TEMP/demo-bake-check"
+          rm -rf "$RUNNER_TEMP/demo-bake-check"
 
       - name: 타입체크 기록 저장
         if: github.event_name != 'pull_request' && hashFiles('.cache/typecheck-app.tsbuildinfo') != ''

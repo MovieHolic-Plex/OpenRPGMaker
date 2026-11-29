@@ -6,6 +6,18 @@
 
 <!-- releases -->
 
+## 0.452.0 — 2026-11-29
+
+### 주요 변경
+
+- **portraits** — add FantasyPeople 11-14 (31 chars: 48px faces, 72px busts, 144px fulls) (#5505) (`e8c866d`)
+- **portraits** — add FantasyPeople 7-10 (32 chars: 48px faces, 72px busts, 144px fulls) (#5504) (`d46b5bb`)
+
+### 기능
+
+- **portraits** — add FantasyPeople 11-14 (31 chars: 48px faces, 72px busts, 144px fulls) (#5505) (`e8c866d`)
+- **portraits** — add FantasyPeople 7-10 (32 chars: 48px faces, 72px busts, 144px fulls) (#5504) (`d46b5bb`)
+
 ## 0.451.0 — 2026-11-29
 
 ### 주요 변경

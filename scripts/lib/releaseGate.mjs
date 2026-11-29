@@ -17,7 +17,7 @@
 // 파일을 «새 실패» 로 센다. 기준 판에서 아예 안 돈 파일의 실패는 «기준 판에 없음» 으로 따로 세고,
 // 이것도 막는다(확인할 수 없는 빨강을 조용히 면제하지 않는다 — gatesRegression.mjs 와 같은 원칙).
 import { parseCommitSubject } from "./releaseNotes.mjs";
-import { UPDATE_FEED_SINCE } from "./releaseAssets.mjs";
+import { UPDATE_FEED_SINCE, highestReleaseTag } from "./releaseAssets.mjs";
 
 export const AUTO_RELEASE_RULES = Object.freeze({
   minUserCommits: 1,
@@ -224,6 +224,146 @@ export function evaluateReleaseCiFastReuse({
     reuse: true,
     waitForBase: false,
     reason: `버전·CHANGELOG 만 변경 · origin/main(${base.slice(0, 9)}) ci-fast 초록 재사용`,
+  };
+}
+
+const TRUSTED_RECOVERY_MARKER_AUTHORS = new Set(["github-actions[bot]"]);
+
+/**
+ * 추적 이슈 코멘트에서 특정 초안 태그에 대해 자동화 계정이 이미 복구 디스패치한 source_ref SHA 목록을 뽑는다.
+ * `{ author, body }` 객체를 받으면 신뢰된 자동화 작성자(`github-actions[bot]`)의 코멘트만 인정해 외부 위조를 차단한다.
+ * 형식: `<!-- draft-recovery tag=v0.450.0 source_ref=<40-hex> -->`
+ */
+export function parseRecoveryAttemptedShas(comments = [], tag = "", trustedAuthors = TRUSTED_RECOVERY_MARKER_AUTHORS) {
+  const out = new Set();
+  if (!tag || !Array.isArray(comments)) return out;
+  const pattern = /<!--\s*draft-recovery\s+tag=(v\d+\.\d+\.\d+)\s+source_ref=([0-9a-f]{40})\s*-->/giu;
+  for (const item of comments) {
+    let body = null;
+    if (typeof item === "string") {
+      body = item;
+    } else if (item && typeof item === "object") {
+      const author = typeof item.author === "string" ? item.author.trim().toLowerCase() : "";
+      if (!trustedAuthors.has(author)) continue;
+      body = typeof item.body === "string" ? item.body : null;
+    }
+    if (!body) continue;
+    for (const match of body.matchAll(pattern)) {
+      if (match[1] === tag) out.add(match[2].toLowerCase());
+    }
+  }
+  return out;
+}
+
+/**
+ * 산출물 대기 중인 초안(draft) 릴리스의 desktop-release 가 실패했거나 디스패치가 누락돼 멈춰 있을 때,
+ * 새 초록 origin/main 커밋으로 자동 복구(`desktop-release -f tag=<tag> -f source_ref=<sha>`)를
+ * 실행해도 안전한지 순수 판정한다. 동일 (tag, source_ref) 에 대해 최대 1회만 시도해 무한 재시도를 막는다.
+ *
+ * @param {object} input
+ * @param {{ tag: string, createdAt?: string | null }[]} input.draftReleases
+ * @param {{ number: number }[]} input.holdPrs
+ * @param {string | null} input.currentMainSha
+ * @param {string | null} [input.draftTagCommitSha]  초안 태그가 가리키는 실제 커밋 SHA (schedule 이 실패한 경우 구분용)
+ * @param {{ missing?: string[], pending?: unknown[], failed?: unknown[] } | null} input.mainChecksEvaluation
+ * @param {{ id?: number, status?: string, conclusion?: string | null, headSha?: string | null, event?: string | null, createdAt?: string | null }[] | null} input.desktopRuns
+ * @param {Iterable<string>} [input.attemptedSourceShas]  이 초안 태그에 대해 이미 source_ref 로 복구 시도한 SHA 목록
+ * @param {Date | string | number} input.now
+ * @param {number} [input.minAgeMinutes]
+ */
+export function evaluateDraftRecovery({
+  draftReleases = [],
+  holdPrs = [],
+  currentMainSha = null,
+  draftTagCommitSha = null,
+  mainChecksEvaluation = null,
+  desktopRuns = null,
+  attemptedSourceShas = [],
+  now = new Date(),
+  minAgeMinutes = 5,
+} = {}) {
+  if (!Array.isArray(draftReleases) || draftReleases.length === 0) {
+    return { recover: false, tag: null, sourceRef: null, reason: "산출물 대기 중인 초안 없음" };
+  }
+  const highestTag = highestReleaseTag(draftReleases.map((draft) => draft?.tag).filter(Boolean));
+  const targetDraft = draftReleases.find((draft) => draft?.tag === highestTag) ?? null;
+  if (!targetDraft) {
+    return { recover: false, tag: null, sourceRef: null, reason: "유효한 vX.Y.Z 초안 태그 없음" };
+  }
+  if (Array.isArray(holdPrs) && holdPrs.length > 0) {
+    return { recover: false, tag: targetDraft.tag, sourceRef: null, reason: "hold-release 라벨 활성" };
+  }
+  if (!Array.isArray(desktopRuns)) {
+    return { recover: false, tag: targetDraft.tag, sourceRef: null, reason: "desktop-release 실행 이력 조회 실패" };
+  }
+  if (attemptedSourceShas === null) {
+    return { recover: false, tag: targetDraft.tag, sourceRef: null, reason: "복구 시도 이력 조회 실패" };
+  }
+  if (desktopRuns.some((run) => run?.status && run.status !== "completed")) {
+    return { recover: false, tag: targetDraft.tag, sourceRef: null, reason: "desktop-release 실행 중 — 완료 대기" };
+  }
+  const isSha = (value) => typeof value === "string" && /^[0-9a-f]{40}$/iu.test(value.trim());
+  if (!isSha(currentMainSha)) {
+    return { recover: false, tag: targetDraft.tag, sourceRef: null, reason: "origin/main SHA 확인 불가" };
+  }
+  const mainSha = currentMainSha.trim().toLowerCase();
+  const tagSha = isSha(draftTagCommitSha) ? draftTagCommitSha.trim().toLowerCase() : null;
+  if (!mainChecksEvaluation || typeof mainChecksEvaluation !== "object") {
+    return { recover: false, tag: targetDraft.tag, sourceRef: null, reason: "origin/main ci-fast 체크 조회 실패" };
+  }
+  const missing = mainChecksEvaluation.missing ?? [];
+  const pending = mainChecksEvaluation.pending ?? [];
+  const failed = mainChecksEvaluation.failed ?? [];
+  if (failed.length > 0 || missing.length > 0 || pending.length > 0) {
+    return { recover: false, tag: targetDraft.tag, sourceRef: null, reason: `origin/main(${mainSha.slice(0, 9)}) ci-fast 미통과/진행 중` };
+  }
+
+  const nowMs = new Date(now).getTime();
+  const draftCreatedMs = targetDraft.createdAt ? new Date(targetDraft.createdAt).getTime() : Number.NaN;
+  const runsSinceDraft = desktopRuns.filter((run) => {
+    if (!Number.isFinite(draftCreatedMs) || !run?.createdAt) return true;
+    const createdMs = new Date(run.createdAt).getTime();
+    return Number.isFinite(createdMs) && createdMs >= draftCreatedMs - 60_000;
+  });
+
+  // 실제 빌드 소스 SHA 기준으로 중복 시도를 막는다:
+  // - 추적 이슈에 기록된 (tag, source_ref) 복구 시도 SHA
+  // - workflow_dispatch 로 실행된 headSha (schedule 실행은 항상 태그 커밋을 체크아웃하므로 main headSha 를 시도로 오인하지 않는다)
+  // - 실패 이력이 있을 때 초안 태그 자체 커밋(tagSha)은 이미 깨진 소스이므로 재시도 대상에서 제외
+  const attemptedShas = new Set();
+  for (const sha of attemptedSourceShas ?? []) {
+    if (isSha(sha)) attemptedShas.add(sha.trim().toLowerCase());
+  }
+  for (const run of runsSinceDraft) {
+    const sha = isSha(run?.headSha) ? run.headSha.trim().toLowerCase() : "";
+    if (run.event === "workflow_dispatch" && sha) {
+      attemptedShas.add(sha);
+    } else if (run.status === "completed" && run.conclusion !== "success" && tagSha) {
+      attemptedShas.add(tagSha);
+    }
+  }
+  if (attemptedShas.has(mainSha)) {
+    return { recover: false, tag: targetDraft.tag, sourceRef: null, reason: `origin/main(${mainSha.slice(0, 9)}) 소스로 이미 desktop-release 시도함` };
+  }
+
+  const hadFailedRun = runsSinceDraft.some((run) => run?.status === "completed" && run.conclusion !== "success");
+  if (hadFailedRun) {
+    return {
+      recover: true,
+      tag: targetDraft.tag,
+      sourceRef: mainSha,
+      reason: `직전 desktop-release 실패 후 새 초록 origin/main(${mainSha.slice(0, 9)}) 감지`,
+    };
+  }
+
+  if (Number.isFinite(draftCreatedMs) && Number.isFinite(nowMs) && nowMs - draftCreatedMs < minAgeMinutes * 60_000) {
+    return { recover: false, tag: targetDraft.tag, sourceRef: null, reason: `초안 생성 후 ${minAgeMinutes}분 미만 대기 중` };
+  }
+  return {
+    recover: true,
+    tag: targetDraft.tag,
+    sourceRef: mainSha,
+    reason: `진행 중인 desktop-release 없음 · 초록 origin/main(${mainSha.slice(0, 9)}) 로 복구`,
   };
 }
 
