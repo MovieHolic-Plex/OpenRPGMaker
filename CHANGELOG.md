@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.460.0 — 2026-11-29
+
+### 주요 변경
+
+- **monster,fallen-star** — add dedicated 5x4 pixel sheet for cult fanatic (#5522) (`ce53dc7`)
+
+### 기능
+
+- **monster,fallen-star** — add dedicated 5x4 pixel sheet for cult fanatic (#5522) (`ce53dc7`)
+
 ## 0.459.0 — 2026-11-29
 
 ### 주요 변경
