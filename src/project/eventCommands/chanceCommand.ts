@@ -49,9 +49,13 @@ export function pickChanceIndex(branches: readonly { readonly weight: number }[]
   return positive[positive.length - 1]?.index;
 }
 
-/** Number stored in resultVariableId: 0-based among positive-weight rows only. */
-export function chanceResultValue(branches: readonly { readonly weight: number }[], pickedIndex: number): number {
-  let value = 0;
+/** Number stored in resultVariableId: 1-based among positive-weight rows, or 0-based when resultIndexBase is 0. */
+export function chanceResultValue(
+  branches: readonly { readonly weight: number }[],
+  pickedIndex: number,
+  resultIndexBase: 0 | 1 = 1,
+): number {
+  let value = resultIndexBase;
   for (let index = 0; index < branches.length; index += 1) {
     const weight = branches[index]?.weight ?? 0;
     if (!(Number.isFinite(weight) && weight > 0)) continue;
@@ -77,6 +81,7 @@ export function chanceFromWeightedBranchFields(fields: M2CommandFields | undefin
       then: [],
     })),
     ...(resultVariableId ? { resultVariableId } : {}),
+    resultIndexBase: 0,
   };
 }
 

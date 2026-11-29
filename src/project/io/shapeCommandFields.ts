@@ -141,6 +141,9 @@ function validateCommandShape(label: string, value: unknown): void {
         validateCommandArray(`${row}.then`, branch.then);
       }
       if (command.resultVariableId !== undefined) requireString(`${label}.resultVariableId`, command.resultVariableId);
+      if (command.resultIndexBase !== undefined && command.resultIndexBase !== 0 && command.resultIndexBase !== 1) {
+        throw new Error(`${label}.resultIndexBase must be 0 or 1`);
+      }
       return;
     }
     case "loop":

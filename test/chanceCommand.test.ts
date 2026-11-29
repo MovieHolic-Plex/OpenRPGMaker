@@ -33,8 +33,10 @@ describe("chance command helpers", () => {
     expect(pickChanceIndex(branches, 0.999)).toBe(2);
     expect(pickChanceIndex([{ weight: 0 }, { weight: 0 }], 0.5)).toBeUndefined();
     expect(pickChanceIndex([], 0.5)).toBeUndefined();
-    expect(chanceResultValue(branches, 0)).toBe(0);
-    expect(chanceResultValue(branches, 2)).toBe(1);
+    expect(chanceResultValue(branches, 0)).toBe(1);
+    expect(chanceResultValue(branches, 2)).toBe(2);
+    expect(chanceResultValue(branches, 0, 0)).toBe(0);
+    expect(chanceResultValue(branches, 2, 0)).toBe(1);
   });
 
   it("keeps a stable distribution under a deterministic stream", () => {
@@ -93,6 +95,7 @@ describe("chance command helpers", () => {
     expect(migrated).toEqual({
       kind: "chance",
       resultVariableId: "var_roll",
+      resultIndexBase: 0,
       branches: [
         { label: "성공", weight: 70, then: [] },
         { label: "실패", weight: 30, then: [] },
@@ -145,8 +148,23 @@ describe("chance command helpers", () => {
     expect(session.switches.sw_after).toBe(true);
     expect(session.switches.sw_zero).toBeUndefined();
     expect(session.switches.sw_lose).toBeUndefined();
-    expect(session.variables.var_pick).toBe(0);
+    expect(session.variables.var_pick).toBe(1);
     expect(session.variables.var_nested).toBe(9);
+  });
+
+  it("keeps 0-based result numbers for migrated Weighted Branch commands", () => {
+    const session = slimSession(3);
+    const result = createInterpreter([{
+      kind: "chance",
+      resultVariableId: "var_pick",
+      resultIndexBase: 0,
+      branches: [
+        { label: "당첨", weight: 1, then: [] },
+        { label: "닫힘", weight: 0, then: [] },
+      ],
+    }], session).start();
+    expect(result.kind).toBe("done");
+    expect(session.variables.var_pick).toBe(0);
   });
 
   it("does not change the result variable when every weight is zero", () => {

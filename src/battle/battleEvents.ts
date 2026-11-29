@@ -574,7 +574,7 @@ export function createBattleEventRuntime(options: BattleEventRuntimeOptions): Ba
           const picked = pickChanceIndex(command.branches, nextRngFloat(battleEventChanceRng(options.state), "chance"));
           if (picked !== undefined) {
             if (command.resultVariableId?.trim()) {
-              options.state.variables[command.resultVariableId.trim()] = chanceResultValue(command.branches, picked);
+              options.state.variables[command.resultVariableId.trim()] = chanceResultValue(command.branches, picked, command.resultIndexBase ?? 1);
             }
             const branch = command.branches[picked]?.then ?? [];
             if (branch.length > 0) frames.push({ commands: branch, pc: 0 });

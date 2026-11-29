@@ -735,7 +735,7 @@ export function executeCommand(
       const picked = pickChanceIndex(command.branches, nextSessionRandom(state.session, "chance"));
       if (picked !== undefined) {
         if (command.resultVariableId?.trim()) {
-          setVariable(state.session, command.resultVariableId.trim(), "=", chanceResultValue(command.branches, picked));
+          setVariable(state.session, command.resultVariableId.trim(), "=", chanceResultValue(command.branches, picked, command.resultIndexBase ?? 1));
         }
         if (pushFrame(state, command.branches[picked]?.then ?? [])) return { kind: "continue" };
       }
