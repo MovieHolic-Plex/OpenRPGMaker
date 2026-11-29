@@ -8,6 +8,7 @@ import { offPurposeProps } from "@/ai/v2/place/roomPurpose";
 import { isRetiredInteriorTileset, retiredInteriorMessage } from "@/project/retiredInteriorTilesets";
 import { regionReferenceScene, preloadRegionReferenceScene, type RegionReferenceScene } from "@/project/regionReferenceImport";
 import { installStampAssets, stampPattern, type StampPattern } from "@/project/objectStamp";
+import { readTileset } from "@/project/lazyTilesetRead";
 import type { GameMap, Project, StructureKitDef, TilesetDef } from "@/project/types";
 import { catalogEntry, resolveObjectAlias, sharedObjectDef, sharedObjects, sharedPlaces } from "./sharedDesignCatalog";
 import { rejectSettlementPropOnRoute } from "./routePropPolicy";
@@ -16,7 +17,7 @@ import { squareSpot } from "./beodeulSquareGuard";
 import { isRoadCell } from "@/ai/v2/place/surface";
 import { protectedHouseCells } from "./houseProtection";
 import { chooseBuildingSite, clearBuildingSite, isBuildingKit, paveBuildingWays, type BuildingSite } from "./buildingSite";
-import { lookKit, withKitSite } from "@/project/kitLook";
+import { activeKitLook, lookKit, withKitSite } from "@/project/kitLook";
 import { rejectOnSceneStage } from "./sceneStageGuard";
 import { ToolError, type ToolDefinition } from "./types";
 import { roomSpecOf, type HandInteriorSpec } from "@/editor/handInterior/builder";
@@ -39,7 +40,7 @@ function flatTiles(spec: HandInteriorSpec): Set<number> {
  */
 function flatOverFlat(project: Project, map: GameMap, kit: StructureKitDef | undefined, pattern: StampPattern, ox: number, oy: number): string | null {
   const name = /hand-interior:(.+)$/u.exec(kit?.id ?? "")?.[1];
-  const spec = roomSpecOf(project.tilesets[map.tilesetId]);
+  const spec = roomSpecOf(readTileset(project.tilesets, map.tilesetId));
   if (!name || !spec || spec.objects[name]?.kind !== "flat") return null;
   const flats = flatTiles(spec);
   for (let dy = 0; dy < pattern.height; dy++) for (let dx = 0; dx < pattern.width; dx++) {
@@ -98,7 +99,7 @@ export function resolveObject(project: Project, requestedId: string): Resolved {
       const kit = scene.tileset.structureKits?.find(candidate => candidate.id === kitId) ?? fail(`${referenceId} 원본에 킷 ${kitId} 가 없습니다`);
       return { name: def.name, source: scene.tileset, pattern: kitPattern(kit), assets: scene.assets, defaultLayers: def.defaultLayers };
     }
-    const source = project.tilesets[def.source.tilesetId] ?? fail(`타일셋 ${def.source.tilesetId} 이 프로젝트에 없습니다`);
+    const source = readTileset(project.tilesets, def.source.tilesetId) ?? fail(`타일셋 ${def.source.tilesetId} 이 프로젝트에 없습니다`);
     return { name: def.name, source, assets: {}, defaultLayers: def.defaultLayers,
       pattern: { width: def.width, height: def.height, lower: def.lower ?? [], upper: def.upper ?? [] } };
   }
@@ -107,17 +108,21 @@ export function resolveObject(project: Project, requestedId: string): Resolved {
   if (prefix === "kit" || prefix === "group") {
     const slash = rest.indexOf("/");
     const tilesetId = rest.slice(0, slash), innerId = rest.slice(slash + 1);
-    const source = project.tilesets[tilesetId] ?? fail(`타일셋 ${tilesetId} 이 프로젝트에 없습니다`);
+    const readonlySource = readTileset(project.tilesets, tilesetId) ?? fail(`타일셋 ${tilesetId} 이 프로젝트에 없습니다`);
     if (prefix === "kit") {
-      const asked = source.structureKits?.find(entry => entry.id === innerId) ?? fail(`${tilesetId} 에 킷 ${innerId} 가 없습니다`);
+      const asked = readonlySource.structureKits?.find(entry => entry.id === innerId) ?? fail(`${tilesetId} 에 킷 ${innerId} 가 없습니다`);
       // 조수 실행이면 이 게임의 변형 그림으로(같은 칸 크기·같은 막힌 칸이라 배치·통행은 그대로) — 사람 편집은 고른 킷 그대로.
+      // houseSetKit/standVariantKit 이 타일셋에 graft 를 추가할 수 있으므로 activeKitLook 이 켜진 경우에만 초안 사본을 꺼낸다.
+      const source = activeKitLook() && !asked.ai?.variantOf
+        ? (project.tilesets[tilesetId] ?? readonlySource)
+        : readonlySource;
       const kit = lookKit(source, asked);
       return { name: kit.name ?? kit.id, source, pattern: kitPattern(kit), assets: {}, defaultLayers: "both",
         entrances: kit.parts?.filter(part => part.kind === "entrance"), kit };
     }
-    const group = source.tileGroups?.find(entry => entry.id === innerId) ?? fail(`${tilesetId} 에 타일 그룹 ${innerId} 이 없습니다`);
+    const group = readonlySource.tileGroups?.find(entry => entry.id === innerId) ?? fail(`${tilesetId} 에 타일 그룹 ${innerId} 이 없습니다`);
     const preview = group.previewMap ?? fail(`타일 그룹 ${innerId} 에는 도안(previewMap)이 없습니다`);
-    return { name: group.name, source, pattern: { width: preview.width, height: preview.height, lower: preview.lowerTiles, upper: preview.upperTiles }, assets: {}, defaultLayers: "both" };
+    return { name: group.name, source: readonlySource, pattern: { width: preview.width, height: preview.height, lower: preview.lowerTiles, upper: preview.upperTiles }, assets: {}, defaultLayers: "both" };
   }
   return fail(`공용 오브젝트 id 가 아닙니다: ${requestedId} — list_spatial_designs({kind:'object'}) 의 data.shared.rows[].id 를 쓰세요`);
 }
@@ -172,7 +177,7 @@ export const SHARED_OBJECT_TOOLS: readonly ToolDefinition[] = [
         lower: layers === "upper" ? blank : resolved.pattern.lower, upper: layers === "lower" ? blank : resolved.pattern.upper };
       // 놓기 규칙(물레방아는 물가에 걸쳐, 배는 물 위에, 건물은 뭍에 …) — 어기면 찍지 않는다(project/kitPlacementRules.ts).
       const kitDef = "kit" in resolved ? resolved.kit : undefined;
-      const mapTileset = project.tilesets[map.tilesetId];
+      const mapTileset = readTileset(project.tilesets, map.tilesetId);
       // 건물 터 고치기(buildingSite.ts, 2026-11-16 r6): site:'fix' 면 어긋난 자리를 거절하지 않고 가장 가까운 맞는 자리로 옮기고, 발자국 아래와 문 앞 길을 치운다.
       const building = args.site === "fix" && isBuildingKit(kitDef) && layers !== "lower"
         ? { name: resolved.name, objectId, source: resolved.source, pattern, kit: kitDef } : undefined;

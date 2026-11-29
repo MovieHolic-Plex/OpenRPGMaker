@@ -17,7 +17,7 @@ export type LoreExec = (project: Project, name: string, args: Record<string, unk
 /** 조수와 같은 도구 경로로 쓴다. 도구는 초안 사본에 쓰고, 결과를 project 에 덮는다. */
 export const loreExec: LoreExec = (project, name, args) => {
   const ctx = { project, assistantRun: false };
-  const res = runTool(ctx, name, args, { dryRun: false });
+  const res = runTool(ctx, name, args, { dryRun: false, advisory: false, commitLint: false, shareUnchangedMaps: true });
   if (!res.ok) throw new Error(`[demo-lore] ${name} failed: ${res.summary} ${JSON.stringify(res.issues ?? [])}`);
   Object.assign(project, ctx.project);
   return (res as { data?: unknown }).data;

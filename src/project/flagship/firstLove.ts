@@ -86,7 +86,7 @@ const BGM_HAPPY = "cc0-bgm-rtp-res-002"; // 현 패드·뮤직박스가 가벼�
 
 function execTool(project: Project, name: string, args: Record<string, unknown>): { data?: unknown; summary?: string } {
   const ctx = { project, assistantRun: false };
-  const res = runTool(ctx, name, args, { dryRun: false });
+  const res = runTool(ctx, name, args, { dryRun: false, advisory: false, commitLint: false, shareUnchangedMaps: true });
   if (!res.ok) throw new Error(`[first-love] ${name} failed: ${res.summary} ${JSON.stringify(res.issues ?? [])}`);
   Object.assign(project, ctx.project);
   return { data: res.data, summary: res.summary };

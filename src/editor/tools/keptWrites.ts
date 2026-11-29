@@ -128,6 +128,10 @@ export function droppedWritesNote(kept: readonly KeptWrite[]): string {
 export interface CarriedRecord { readonly mapId: string; readonly eventId: string; readonly key: Key; readonly eventJson: string }
 const carriedBySession = new WeakMap<object, CarriedRecord[]>();
 
+export function hasCarriedWrites(session: object): boolean {
+  return (carriedBySession.get(session)?.length ?? 0) > 0;
+}
+
 function eventIn(project: Project, mapId: string, eventId: string): GameEvent | undefined {
   return project.maps[mapId]?.events?.find((e) => e.id === eventId);
 }

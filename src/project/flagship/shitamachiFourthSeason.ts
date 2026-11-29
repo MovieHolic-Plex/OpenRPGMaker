@@ -192,7 +192,7 @@ function event(id: string, name: string, at: { x: number; y: number }, pages: Ev
 
 function execTool(project: Project, name: string, args: Record<string, unknown>): { summary?: string; data?: unknown } {
   const ctx = { project, assistantRun: false };
-  const res = runTool(ctx, name, args, { dryRun: false });
+  const res = runTool(ctx, name, args, { dryRun: false, advisory: false, commitLint: false, shareUnchangedMaps: true });
   if (!res.ok) throw new Error(`[shitamachi-fourth-season] ${name} failed: ${res.summary} ${JSON.stringify(res.issues ?? [])}`);
   Object.assign(project, ctx.project);
   return { summary: res.summary, data: res.data };

@@ -157,7 +157,7 @@ export function event(id: string, name: string, at: Cell, pages: EventPage[]): G
 
 export function execTool(project: Project, name: string, args: Record<string, unknown>): { summary?: string; data?: unknown } {
   const ctx = { project, assistantRun: false };
-  const res = runTool(ctx, name, args, { dryRun: false });
+  const res = runTool(ctx, name, args, { dryRun: false, advisory: false, commitLint: false, shareUnchangedMaps: true });
   if (!res.ok) throw new Error(`[maou-konbini] ${name} failed: ${res.summary} ${JSON.stringify(res.issues ?? [])}`);
   Object.assign(project, ctx.project);
   return { summary: res.summary, data: res.data };

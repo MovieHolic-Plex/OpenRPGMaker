@@ -11,6 +11,7 @@
  * - 거부할 때 같은 크기로 놓을 수 있는 가장 가까운 자리(왼쪽 위)를 함께 돌려준다 — 조수가 그 자리로 다시 부른다.
  */
 import { isPassable } from "./collision";
+import { readTileset } from "./lazyTilesetRead";
 import type { GameMap, Project, TilesetDef } from "./types";
 
 export type FootprintCell = { readonly dx: number; readonly dy: number; readonly foot: boolean };
@@ -62,7 +63,7 @@ export function footprintFromUpper(width: number, height: number, upper: readonl
 
 /** (ox,oy)=왼쪽 위에 놓을 때 첫 문제. 없으면 null. */
 export function footprintProblem(project: Project, map: GameMap, cells: readonly FootprintCell[], ox: number, oy: number): FootprintProblem | null {
-  const tileset = project.tilesets[map.tilesetId];
+  const tileset = readTileset(project.tilesets, map.tilesetId);
   for (const cell of cells) {
     const x = ox + cell.dx, y = oy + cell.dy;
     if (x < 0 || y < 0 || x >= map.width || y >= map.height) return { code: "object-out-of-bounds", x, y, why: "맵 밖이다" };
@@ -117,7 +118,7 @@ export function objectBaseLabel(label: string): string {
  * stamp_object 가 겹친 물체를 걷어 낼 때 쓴다(2026-10-25 J64: 학교 교실에 남은 소파·냉장고 때문에 책상 11번 거부).
  */
 export function objectClusterAt(project: Project, map: GameMap, x: number, y: number): { label: string; cells: number[] } | null {
-  const tileset = project.tilesets[map.tilesetId];
+  const tileset = readTileset(project.tilesets, map.tilesetId);
   const nameAt = (i: number): string => {
     const tile = objectAt(map, i, tileset);
     return tile >= 0 ? objectBaseLabel(tileset?.tileMeta?.[tile]?.label ?? "") : "";

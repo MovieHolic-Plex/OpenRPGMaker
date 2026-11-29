@@ -16,6 +16,7 @@ import { tilesetLookGround } from "@/assets/tilesetLooks";
 import bundledSheetCounts from "@/assets/bundledSheetCounts.json" with { type: "json" };
 import { standGrainTile, standOverlaySource, tilesetStandTableFor, type GrassGrainCells, type GrassGrainMix } from "@/assets/tilesetStands";
 import { activeTilesetLook } from "@/project/kitLook";
+import { readTileset } from "@/project/lazyTilesetRead";
 import { layerTileAt, setLayerTileAt } from "@/project/mapLayers";
 import { translateTiles } from "@/project/objectStamp";
 import type { GameMap, Project } from "@/project/types";
@@ -72,7 +73,7 @@ export function clearBeodeulGrassGrain(project: Project, map: GameMap, area?: Ar
  */
 export function pruneBeodeulGrassGrain(project: Project, map: GameMap): number {
   const over = map.lowerOverlayTiles;
-  const ts = project.tilesets[map.tilesetId];
+  const ts = readTileset(project.tilesets, map.tilesetId);
   if (!over || !ts || !tilesetStandTableFor(ts.id)?.grain) return 0;
   const grain = standGrainTile(ts);
   let grafts: Map<number, { sourceChipset: string; sourceTile: number }> | undefined;
@@ -89,7 +90,7 @@ export function pruneBeodeulGrassGrain(project: Project, map: GameMap): number {
 
 /** 그 맵의 타일셋에 적힌(또는 지금 도구가 적을) 겉모습의 풀 결을 깐다 — 다 지은 맵에 마지막으로 부른다. 겉모습에 grain 이 없으면 아무것도 하지 않는다. */
 export function layBeodeulGrassGrainForLook(project: Project, mapId: string, seed: number): BeodeulGrassGrainReport {
-  const map = project.maps[mapId], ts = map && project.tilesets[map.tilesetId];
+  const map = project.maps[mapId], ts = map && readTileset(project.tilesets, map.tilesetId);
   const look = ts ? activeTilesetLook(ts) : undefined;
   if (!map || !ts || !look?.grain) return { cells: 0, variants: 0, drift: 0, sprigs: 0 };
   return layBeodeulGrassGrain(project, map, look.grain, { seed, ground: tilesetLookGround(ts.id, look) });

@@ -28,7 +28,8 @@ import { newScenePolishIssues } from "@/project/lint/scenePolishLint";
 import { compactMapLayers, EXTRA_LAYER_KEYS, hasExtraLayers } from "@/project/mapLayers";
 import { formatTreePairRepairSummary, repairTreePairsOnMap } from "@/project/lint/repairTreePairs";
 import { resolveForestCanopyReplacementExemptTileIds } from "./forestComposition";
-import { commitChangeset, createDraft, finishDraftTilesets, shareUnchangedTilesets, summarizeChanges, tileBuffersDiffer, tileChangedMapIds } from "./changeset";
+import { commitChangeset, createDraft, finishDraftMaps, finishDraftTilesets, shareUnchangedTilesets, summarizeChanges, tileBuffersDiffer, tileChangedMapIds } from "./changeset";
+import { readTileset } from "@/project/lazyTilesetRead";
 import { normalizeArgsForSchema, validateArgs } from "./jsonSchema";
 import { applyArgAliases, describeArgError } from "./argRepair";
 import { getTool } from "./toolRegistry";
@@ -37,7 +38,7 @@ import { ToolError, withActiveToolLockRegion, type JsonSchema, type ToolContext,
 import { LIFE_SIM_ENABLED } from "../../../electron/shared/lifeSim";
 import { lifeRecordCollectionsChanged, lifeSimWriteRefusal } from "./lifeSimClosure";
 import { settleStepPages } from "@/project/blueprintStepPages";
-import { commitCarried, settleCarriedWrites } from "./keptWrites";
+import { commitCarried, hasCarriedWrites, settleCarriedWrites } from "./keptWrites";
 import { assertHouseProtection, captureHouseProtection, newlyBuiltHouseSnapshots, type HouseSnapshot } from "./houseProtection";
 
 export interface RunToolOptions {
@@ -48,6 +49,16 @@ export interface RunToolOptions {
    * newScenePolishIssues 169초·summarizeChanges 41초). 커밋 거부 검사(commitChangeset)는 그대로 돈다.
    */
   readonly advisory?: boolean;
+  /**
+   * false 면 매 도구 호출마다의 전체 projectLint 검사를 건너뛴다(assertSpatialToolChange 는 그대로 돈다). 기본 true.
+   * 수백 회 연속 도구를 부르는 데모 굽기용 — 데모 빌더 끝에서 serialize/deserialize·검증이 전체 프로젝트를 검사한다.
+   */
+  readonly commitLint?: boolean;
+  /**
+   * true 면 `createDraft` 가 도구가 실제로 읽는 맵만 지연 복제하고, 건드리지 않은 맵은 원본 참조를 공유한다.
+   * 호출자가 커밋 뒤 이전 `project` 를 즉시 폐기하는 데모 굽기(`assistantRun: false`) 전용. 기본 false.
+   */
+  readonly shareUnchangedMaps?: boolean;
 }
 
 /**
@@ -117,8 +128,9 @@ function argsWithCurrentMapTileset(ctx: ToolContext, tool: ToolDefinition, args:
  */
 function compactTouchedMapLayers(before: Project, draft: Project): void {
   for (const [id, map] of Object.entries(draft.maps)) {
-    if (!hasExtraLayers(map)) continue;
     const previous = before.maps[id];
+    if (previous === map) continue;
+    if (!hasExtraLayers(map)) continue;
     const touched = !previous
       || EXTRA_LAYER_KEYS.some((key) => map[key] !== undefined && previous[key] === undefined)
       || tileBuffersDiffer(previous, map);
@@ -339,7 +351,8 @@ export function runToolDefinition(
 
   // 쓰기 툴: draft에 적용.
   const before = ctx.project;
-  const draft = createDraft(before);
+  const lazyMaps = Boolean(options.shareUnchangedMaps && !ctx.assistantRun && !options.dryRun && !hasCarriedWrites(ctx));
+  const draft = createDraft(before, lazyMaps ? { lazyMaps: true } : undefined);
   let exec;
   let protectedHouses: HouseSnapshot[];
   let carried: ReturnType<typeof settleCarriedWrites> = { notes: [], next: [] };
@@ -367,6 +380,7 @@ export function runToolDefinition(
     const heldPages = ctx.assistantRun && draft.gameBlueprint ? settleStepPages(draft) : [];
     const runnerWarnings = [...(prunedNote ? [prunedNote] : []), ...(guarded?.warnings ?? []), ...heldPages];
     if (runnerWarnings.length) exec = { ...exec, warnings: [...runnerWarnings, ...(exec.warnings ?? [])] };
+    if (lazyMaps) finishDraftMaps(draft);
     compactTouchedMapLayers(before, draft);
     // 게임마다 한 가지 겉모습: 이 호출이 그 칩셋의 첫 맵을 지었으면 바닥·길·나무 겉모습을 게임 열쇠로 골라 타일셋에 적는다(project/tilesetLook.ts — 칸 번호는 그대로, 그림만).
     if (ctx.assistantRun) settleProjectLook(before, draft, ctx.lookKey, ctx.lookTaken);
@@ -400,7 +414,7 @@ export function runToolDefinition(
       for (const id of rasterMapIds) {
         const map = draft.maps[id];
         if (!map) continue;
-        const trees = repairTreePairsOnMap(map, draft.tilesets[map.tilesetId], repairOptions);
+        const trees = repairTreePairsOnMap(map, readTileset(draft.tilesets, map.tilesetId), repairOptions);
         repaired.canopiesPlaced += trees.canopiesPlaced;
         repaired.orphanTrunksRemoved += trees.orphanTrunksRemoved;
       }
@@ -431,7 +445,9 @@ export function runToolDefinition(
     // 왕복은 적용 커밋에 남기고, 클러스터는 타일이 바뀐 맵만 본다.
     const commit = commitChangeset(draft, before, {
       skipRoundtrip: true,
-      clusterMapIds: tileChangedMapIds(before, draft),
+      ...(options.commitLint === false
+        ? { skipLint: true }
+        : { clusterMapIds: tileChangedMapIds(before, draft) }),
     });
     if (!commit.ok) {
       const blocking = commit.blocking.length > 0 ? commit.blocking : commit.issues;
