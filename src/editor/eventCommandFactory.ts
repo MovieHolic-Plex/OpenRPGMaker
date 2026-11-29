@@ -18,6 +18,11 @@ export function newCommand(kind: Command["kind"]): Command {
       return { kind: "runSchedule", scheduleId: "" };
     case "fork":
       return { kind: "fork", condition: { kind: "switch", switchId: "", value: true }, then: [] };
+    case "chance":
+      return { kind: "chance", branches: [
+        { label: "결과 1", weight: 1, then: [] },
+        { label: "결과 2", weight: 1, then: [] },
+      ] };
     case "wait":
       return { kind: "wait", ms: 500 };
     case "inputWait":

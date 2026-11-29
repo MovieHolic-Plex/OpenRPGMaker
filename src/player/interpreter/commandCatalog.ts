@@ -32,6 +32,7 @@ import { changeLifeSkillXp } from "@/project/lifeSkillProgress";
 import { partySkillContext } from "@/project/partySkills";
 import { affectionVariableOwner } from "@/project/affectionVariables";
 import { friendshipKey, changeFriendship, changeGold, changeItem, changeParty, DEFAULT_MESSAGE_WINDOW_SETTINGS, evalCondition, getFriendship, getSwitch, changeActorSkill, nextSessionRandom, setSwitch, setTimer, setVariable, type ConditionEvalContext, type PlaySession } from "@/project/session";
+import { chanceResultValue, pickChanceIndex } from "@/project/eventCommands/chanceCommand";
 import type { SocialHost } from "@/project/socialKey";
 import { promoteActor } from "@/project/sessionClass";
 import { changeActorEquipment, changeActorExperience, changeActorLevel, changeActorVital, recoverAll } from "@/project/sessionActorCommands";
@@ -728,6 +729,16 @@ export function executeCommand(
       const host = conditionReadsSocialHost(command.condition) ? resolveSocialHost(state) ?? state.currentEventId : state.currentEventId;
       const branch = evalCondition(state.session, command.condition, host, locationEvalContext(state)) ? command.then : command.else ?? [];
       if (pushFrame(state, branch)) return { kind: "continue" };
+      return resumeNext(frame);
+    }
+    case "chance": {
+      const picked = pickChanceIndex(command.branches, nextSessionRandom(state.session, "chance"));
+      if (picked !== undefined) {
+        if (command.resultVariableId?.trim()) {
+          setVariable(state.session, command.resultVariableId.trim(), "=", chanceResultValue(command.branches, picked));
+        }
+        if (pushFrame(state, command.branches[picked]?.then ?? [])) return { kind: "continue" };
+      }
       return resumeNext(frame);
     }
     case "setSwitch": {
