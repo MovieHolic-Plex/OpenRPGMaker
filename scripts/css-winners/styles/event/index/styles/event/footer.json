@@ -29,7 +29,7 @@
   "104938d3777b": "[event] grid",
   "1102cecb689b": "[event] flex",
   "11558e14409b": "[event] flex",
-  "119cb57c0d8e": "[event] rgba(42,37,33,.20)",
+  "119cb57c0d8e": "[event] color-mix(in srgb, var(--text-1) 20%, transparent)",
   "11dd4a46162d": "[event] var(--text-1)",
   "12249124b2ff": "[event] 4px",
   "125d469ba896": "[event] 8px",

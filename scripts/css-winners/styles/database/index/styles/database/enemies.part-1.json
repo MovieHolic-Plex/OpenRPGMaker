@@ -158,7 +158,7 @@
   "ae261332662e": "[database] calc(100vh - 16px)",
   "af588631f954": "[database] var(--z-popover-high)",
   "b0bdf41174f2": "[database] 5px",
-  "b192cdfcd0f7": "[database] rgba(42, 37, 33, 0.14)",
+  "b192cdfcd0f7": "[database] color-mix(in srgb, var(--text-1) 14%, transparent)",
   "b22203be5b50": "[database] transparent",
   "b32f45eca790": "[database] 0",
   "b346a3353cce": "[database] 12px/1.2 var(--font-mono)",

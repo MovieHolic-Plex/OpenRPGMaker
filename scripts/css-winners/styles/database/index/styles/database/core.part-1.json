@@ -261,7 +261,7 @@
   "ed7f1f75c9ca": "[database] 8px",
   "ed8f01c2fe9e": "[database] 4px",
   "eddfabd88fc3": "[database] 0 1px",
-  "edf864919d81": "[database] 1px solid rgba(42, 37, 33, 0.14)",
+  "edf864919d81": "[database] 1px solid color-mix(in srgb, var(--text-1) 14%, transparent)",
   "ee9152c4f3b5": "[database] none",
   "eebeaff24e0f": "[database] min(960px, calc(100vw - 40px))",
   "f0f9819b3dc1": "[database] 0",

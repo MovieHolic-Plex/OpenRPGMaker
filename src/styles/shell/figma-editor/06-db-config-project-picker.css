@@ -176,7 +176,7 @@
   }
 
   .db-config-project-cover-tag {
-    background: rgba(42, 37, 33, 0.62);
+    background: color-mix(in srgb, var(--text-1) 62%, transparent);
     border-radius: 3px;
     bottom: 5px;
     color: var(--text-1);

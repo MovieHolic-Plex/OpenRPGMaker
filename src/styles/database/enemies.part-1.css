@@ -73,7 +73,7 @@
 
 .db-enemy-dialog-backdrop {
   align-items: center;
-  background: rgba(42, 37, 33, 0.14);
+  background: color-mix(in srgb, var(--text-1) 14%, transparent);
   display: flex;
   inset: 0;
   justify-content: center;

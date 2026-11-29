@@ -8,7 +8,7 @@
   display: grid;
   place-items: center;
   padding: 16px;
-  background: rgba(42, 37, 33, 0.18);
+  background: color-mix(in srgb, var(--text-1) 18%, transparent);
   backdrop-filter: blur(2px);
 }
 
@@ -18,11 +18,11 @@
   width: min(980px, calc(100vw - 24px));
   max-height: min(700px, calc(100vh - 24px));
   overflow: hidden;
-  border: 1px solid var(--border-default, rgba(42, 37, 33, 0.12));
+  border: 1px solid var(--border-default, color-mix(in srgb, var(--text-1) 12%, transparent));
   border-radius: var(--radius-l, 14px);
-  background: var(--bg-raised, #FFFDF8);
+  background: var(--bg-raised);
   box-shadow: var(--shadow-modal, 0 24px 64px rgba(0, 0, 0, 0.5));
-  color: var(--text-1, #2A2521);
+  color: var(--text-1);
   animation: help-modal-pop 120ms ease-out;
 }
 
@@ -45,10 +45,10 @@
   justify-content: space-between;
   gap: 12px;
   padding: 16px 18px 14px;
-  border-bottom: 1px solid var(--border-subtle, rgba(42, 37, 33, 0.12));
+  border-bottom: 1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 12%, transparent));
   background:
     linear-gradient(180deg, rgba(108, 121, 242, 0.1), rgba(108, 121, 242, 0) 90%),
-    color-mix(in srgb, var(--bg-raised, #FFFDF8) 86%, #000);
+    color-mix(in srgb, var(--bg-raised) 86%, #000);
 }
 
 .help-modal-titles {
@@ -83,7 +83,7 @@
   width: 32px;
   height: 32px;
   flex: 0 0 auto;
-  border: 1px solid var(--border-default, rgba(42, 37, 33, 0.12));
+  border: 1px solid var(--border-default, color-mix(in srgb, var(--text-1) 12%, transparent));
   border-radius: var(--radius-s, 6px);
   background: transparent;
   color: var(--text-2, #5C5348);
@@ -96,8 +96,8 @@
 
 .help-modal-close:hover {
   border-color: var(--accent);
-  background: var(--bg-hover, rgba(42, 37, 33, 0.06));
-  color: var(--text-1, #2A2521);
+  background: var(--bg-hover, color-mix(in srgb, var(--text-1) 6%, transparent));
+  color: var(--text-1);
 }
 
 .help-modal-layout {
@@ -112,8 +112,8 @@
   flex-direction: column;
   gap: 2px;
   padding: 14px 10px 14px 14px;
-  border-right: 1px solid var(--border-subtle, rgba(42, 37, 33, 0.12));
-  background: color-mix(in srgb, var(--bg-inset, #EFE9DC) 55%, var(--bg-raised, #FFFDF8));
+  border-right: 1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 12%, transparent));
+  background: color-mix(in srgb, var(--bg-inset) 55%, var(--bg-raised));
   overflow-y: auto;
 }
 
@@ -132,14 +132,14 @@
 }
 
 .help-modal-nav-item:hover {
-  background: var(--bg-hover, rgba(42, 37, 33, 0.06));
-  color: var(--text-1, #2A2521);
+  background: var(--bg-hover, color-mix(in srgb, var(--text-1) 6%, transparent));
+  color: var(--text-1);
 }
 
 /* 지금 절 표시는 배경 하나 — 옆 막대와 배경을 겹쳐 두 가지 표시가 동시에 보이지 않게 한다. */
 .help-modal-nav-item.active {
-  background: var(--accent-muted, var(--accent-muted));
-  color: var(--text-1, #2A2521);
+  background: var(--accent-muted);
+  color: var(--text-1);
 }
 
 .help-modal-body {
@@ -161,7 +161,7 @@
 /* 절 제목은 크기·굵기로만 나눈다(옆 강조 막대 없음). */
 .help-modal-section > h3 {
   margin: 0 0 10px;
-  color: var(--text-1, #2A2521);
+  color: var(--text-1);
   font: 700 17px/1.3 var(--font-ui, system-ui, "Malgun Gothic", sans-serif);
   letter-spacing: -0.01em;
 }
@@ -213,26 +213,26 @@
 .help-modal-note {
   margin: 12px 0 4px;
   padding: 10px 13px;
-  border: 1px solid var(--accent-border, var(--accent-border));
+  border: 1px solid var(--accent-border);
   border-radius: var(--radius-s, 6px);
-  background: var(--accent-muted, var(--accent-muted));
-  color: var(--text-1, #2A2521);
+  background: var(--accent-muted);
+  color: var(--text-1);
   font: 500 12.5px/1.6 var(--font-ui, system-ui, "Malgun Gothic", sans-serif);
 }
 
 .help-modal-figure {
   margin: 4px 0 14px;
-  border: 1px solid var(--border-default, rgba(42, 37, 33, 0.12));
+  border: 1px solid var(--border-default, color-mix(in srgb, var(--text-1) 12%, transparent));
   border-radius: var(--radius-m, 10px);
-  background: var(--bg-inset, #EFE9DC);
+  background: var(--bg-inset);
   overflow: hidden;
   transition: border-color var(--transition-med, 160ms ease), box-shadow var(--transition-med, 160ms ease),
     transform var(--transition-med, 160ms ease);
 }
 
 .help-modal-figure:hover {
-  border-color: var(--accent-border, var(--accent-border));
-  box-shadow: 0 6px 20px rgba(42, 37, 33, 0.08);
+  border-color: var(--accent-border);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--text-1) 8%, transparent);
   transform: translateY(-1px);
 }
 
@@ -240,7 +240,7 @@
   display: block;
   width: 100%;
   height: auto;
-  border-bottom: 1px solid var(--border-subtle, rgba(42, 37, 33, 0.12));
+  border-bottom: 1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 12%, transparent));
 }
 
 .help-modal-figure-caption {
@@ -257,14 +257,14 @@
 
 .help-modal-shortcut-card {
   padding: 10px 12px;
-  border: 1px solid var(--border-default, rgba(42, 37, 33, 0.12));
+  border: 1px solid var(--border-default, color-mix(in srgb, var(--text-1) 12%, transparent));
   border-radius: var(--radius-m, 10px);
-  background: var(--bg-inset, #EFE9DC);
+  background: var(--bg-inset);
   transition: border-color var(--transition-fast, 120ms ease);
 }
 
 .help-modal-shortcut-card:hover {
-  border-color: var(--accent-border, var(--accent-border));
+  border-color: var(--accent-border);
 }
 
 .help-modal-shortcut-card > h4 {
@@ -290,7 +290,7 @@
 
 .help-modal-shortcut-list dd {
   margin: 0;
-  color: var(--text-1, #2A2521);
+  color: var(--text-1);
   font: 500 12.5px/1.35 var(--font-ui, system-ui, "Malgun Gothic", sans-serif);
 }
 
@@ -298,11 +298,11 @@
   display: inline-block;
   min-width: 22px;
   padding: 2px 6px;
-  border: 1px solid var(--border-strong, rgba(42, 37, 33, 0.20));
+  border: 1px solid var(--border-strong, color-mix(in srgb, var(--text-1) 20%, transparent));
   border-bottom-width: 2px;
   border-radius: 5px;
   background: var(--bg-overlay, #FFFFFF);
-  color: var(--text-1, #2A2521);
+  color: var(--text-1);
   font: 600 11px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace;
   text-align: center;
   white-space: nowrap;
@@ -323,8 +323,8 @@
   display: flex;
   justify-content: flex-end;
   padding: 10px 16px;
-  border-top: 1px solid var(--border-subtle, rgba(42, 37, 33, 0.12));
-  background: color-mix(in srgb, var(--bg-raised, #FFFDF8) 86%, #000);
+  border-top: 1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 12%, transparent));
+  background: color-mix(in srgb, var(--bg-raised) 86%, #000);
 }
 
 .help-modal-close:focus-visible,
@@ -341,7 +341,7 @@
     flex-direction: row;
     flex-wrap: wrap;
     border-right: 0;
-    border-bottom: 1px solid var(--border-subtle, rgba(42, 37, 33, 0.12));
+    border-bottom: 1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 12%, transparent));
     padding: 10px;
   }
 }

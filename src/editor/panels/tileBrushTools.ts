@@ -29,19 +29,56 @@ const FAVORITE_LIMIT = 12;
 const favoriteTiles: number[] = [];
 /** 즐겨찾기·최근 타일이 바뀔 때 왓쪽 활동 막대의 「즐겨찾기」 패널이 다시 그린다. */
 export const TILE_SHORTCUTS_CHANGED_EVENT = "oprn:tile-shortcuts-changed";
+/** 팔레트 최근·즐겨찾기. 타일셋이 바뀌어도 번호만 남기고, 그리는 쪽에서 범위를 자른다. */
+export const TILE_SHORTCUTS_STORAGE_KEY = "oprn:tile-shortcuts:v1";
 function notifyTileShortcutsChanged(): void {
   if (typeof window !== "undefined" && typeof window.dispatchEvent === "function") window.dispatchEvent(new Event(TILE_SHORTCUTS_CHANGED_EVENT));
 }
 
+function persistTileShortcuts(): void {
+  try {
+    localStorage.setItem(TILE_SHORTCUTS_STORAGE_KEY, JSON.stringify({ recent: recentTiles, favorites: favoriteTiles }));
+  } catch {
+    // 저장소를 못 쓰는 환경(일부 테스트·사생활 모드)에서는 이번 세션 메모리만 쓴다.
+  }
+}
+
+function readStoredNumbers(value: unknown, limit: number): number[] {
+  if (!Array.isArray(value)) return [];
+  const out: number[] = [];
+  for (const item of value) {
+    if (typeof item !== "number" || !Number.isInteger(item) || item < 0) continue;
+    if (out.includes(item)) continue;
+    out.push(item);
+    if (out.length >= limit) break;
+  }
+  return out;
+}
+
+/** 저장본으로 최근·즐겨찾기를 다시 채운다. 팔레트가 열릴 때와 테스트에서 부른다. */
+export function reloadTileShortcutsFromStorage(): void {
+  recentTiles.length = 0;
+  favoriteTiles.length = 0;
+  try {
+    const raw = localStorage.getItem(TILE_SHORTCUTS_STORAGE_KEY);
+    if (!raw) return;
+    const parsed = JSON.parse(raw) as { recent?: unknown; favorites?: unknown };
+    recentTiles.push(...readStoredNumbers(parsed.recent, RECENT_LIMIT));
+    favoriteTiles.push(...readStoredNumbers(parsed.favorites, FAVORITE_LIMIT));
+  } catch {
+    recentTiles.length = 0;
+    favoriteTiles.length = 0;
+  }
+}
+
 export function toggleFavoriteTile(tile: number): void {
   const existingIndex = favoriteTiles.indexOf(tile);
-  if (existingIndex >= 0) {
-    favoriteTiles.splice(existingIndex, 1);
-    notifyTileShortcutsChanged();
-    return;
+  if (existingIndex >= 0) favoriteTiles.splice(existingIndex, 1);
+  else {
+    favoriteTiles.unshift(tile);
+    if (favoriteTiles.length > FAVORITE_LIMIT) favoriteTiles.length = FAVORITE_LIMIT;
   }
-  favoriteTiles.unshift(tile);
-  if (favoriteTiles.length > FAVORITE_LIMIT) favoriteTiles.length = FAVORITE_LIMIT;
+  persistTileShortcuts();
   notifyTileShortcutsChanged();
 }
 
@@ -59,6 +96,7 @@ export function recordRecentTile(tile: number): void {
   if (existingIndex > 0) recentTiles.splice(existingIndex, 1);
   recentTiles.unshift(tile);
   if (recentTiles.length > RECENT_LIMIT) recentTiles.length = RECENT_LIMIT;
+  persistTileShortcuts();
   notifyTileShortcutsChanged();
 }
 
@@ -70,7 +108,14 @@ export function recentTilesView(): readonly number[] {
 export function clearFavoriteTilesForTest(): void {
   favoriteTiles.length = 0;
   recentTiles.length = 0;
+  try {
+    localStorage.removeItem(TILE_SHORTCUTS_STORAGE_KEY);
+  } catch {
+    // 저장소가 없으면 메모리만 비운다.
+  }
 }
+
+reloadTileShortcutsFromStorage();
 
 export function isFavoriteTile(tile: number): boolean {
   return favoriteTiles.includes(tile);

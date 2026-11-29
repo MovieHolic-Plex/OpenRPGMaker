@@ -483,7 +483,7 @@
   "c9a6ec2e54aa": "[map] 13px",
   "c9a93bb1daf4": "[map] block",
   "cae117e77b80": "[map] column",
-  "cbcd3ebdbb1c": "[map] #EFE9DC",
+  "cbcd3ebdbb1c": "[map] var(--bg-inset)",
   "cbcfbaa116f5": "[map] 4px",
   "cc6708a6f178": "[map] 0",
   "cec7e894fa0f": "[map] 2px",

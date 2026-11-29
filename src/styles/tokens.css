@@ -1,6 +1,6 @@
 /* ============================================================================
    OPRN 디자인 토큰 — 단일 진실 공급원
-   중립 화이트 스튜디오 (neutral white + blue). 크림/골드·인디고 폐기(2026-11-03 개편안).
+   밝은 화이트 스튜디오 (cool white + blue). 따뜻한 회색은 화면을 탁하게 만들어 2026-11-29 에 걷었다.
    라이트가 기본이고, 다크는 base/theme.css 가 중립 회색으로 덮는다.
    전 영역(shell/editor/database/map/resources)은 여기 정의된 변수만 사용한다.
    가이드: src/styles/TOKENS.md
@@ -13,12 +13,12 @@
 
 :root {
   --bg-base: #FFFFFF;
-  --bg-surface: #F7F7F5;
+  --bg-surface: #FFFFFF;
   --bg-raised: #FFFFFF;
   --bg-overlay: #FFFFFF;
-  --bg-inset: #F2F2F0;
-  /* 맵 캔버스 둘레 — 중립 회색. Phaser 카메라 바탕도 이 토큰을 읽는다(src/editor/canvasSurround.ts). */
-  --bg-canvas: #E9E9E7;
+  --bg-inset: #F7FAFE;
+  /* 맵 캔버스 둘레 — 거의 흰 차가운 바탕. Phaser 카메라 바탕도 이 토큰을 읽는다(src/editor/canvasSurround.ts). */
+  --bg-canvas: #F4F8FC;
   --bg-glass: rgba(255, 255, 255, 0.92);
   /* 조수 패널 유리면 전용 — --bg-glass(셸 칩·상태바용)와 값이 다르므로 별도 토큰이다.
      알파 0.78 은 감독 선택값이다(2026-08-28).
@@ -36,32 +36,31 @@
   --glass-blur-panel: blur(24px) saturate(1.08);
   --bg-scrim: rgba(15, 15, 15, 0.40);
 
-  /* 상태 칠·선은 따뜻한 중립 잉크(55,53,47) 의 알파다 — 바탕이 흰색·#F7F7F5 어느 쪽이어도 같은 회색으로 읽힌다. */
-  --bg-hover: rgba(55, 53, 47, 0.06);
-  --bg-active: rgba(55, 53, 47, 0.10);
-  --control-bg: rgba(55, 53, 47, 0.04);
-  --control-bg-hover: rgba(55, 53, 47, 0.08);
-  --control-bg-active: rgba(55, 53, 47, 0.12);
+  /* 상태 칠·선은 차가운 슬레이트 잉크의 알파다. 따뜻한 갈색 회색은 화면을 탁하게 만든다. */
+  --bg-hover: rgba(18, 24, 38, 0.05);
+  --bg-active: rgba(18, 24, 38, 0.08);
+  --control-bg: rgba(18, 24, 38, 0.05);
+  --control-bg-hover: rgba(18, 24, 38, 0.08);
+  --control-bg-active: rgba(18, 24, 38, 0.12);
 
-  /* 머리카락 선. default 는 바탕 대비 1.33, strong 은 3.22(WCAG 1.4.11) — test/tokensContrast.test.ts. */
-  --border-subtle: rgba(55, 53, 47, 0.09);
-  --border-default: rgba(55, 53, 47, 0.16);
-  --border-strong: rgba(55, 53, 47, 0.56);
+  /* 머리카락 선. 0.10 이하는 흰 면 위에서 칸이 사라진다. default 는 예전 가시 바닥(0.16)을 차가운 잉크로 유지한다. */
+  --border-subtle: rgba(18, 24, 38, 0.08);
+  --border-default: rgba(18, 24, 38, 0.16);
+  --border-strong: rgba(18, 24, 38, 0.42);
 
-  --text-1: #1F1F1E;
-  --text-2: #5F5E5B;
-  /* 개편안 보조 글자 #91908C 는 순백 위 3.2:1 이라 AA 미달이다. #656460 은 #F2F2F0(inset) 5.28,
-     눌림(--control-bg-active) 위에서도 4.79 다(HIG C-04). */
-  --text-3: #656460;
-  --text-placeholder: #656460;
-  --text-disabled: #A3A29E;
+  --text-1: #121826;
+  --text-2: #243044;
+  /* 보조 글자는 흰 면 위 4.5 이상. 회색 안개보다 또렷한 남색. */
+  --text-3: #3E5168;
+  --text-placeholder: #3E5168;
+  --text-disabled: #8AA0B8;
 
   /* 단일 강조색. 개편안 #2383E2 는 흰 글자 대비 3.88 이라 칠로 못 쓴다 — 한 단계 어두운 #1F6FC5(흰 글자 5.07). */
-  --accent: #1F6FC5;
-  --accent-hover: #185BA3;
-  --accent-active: #164F8E;
-  --accent-muted: rgba(31, 111, 197, 0.08);
-  --accent-border: rgba(31, 111, 197, 0.45);
+  --accent: #1A6FE0;
+  --accent-hover: #155FBF;
+  --accent-active: #124F9E;
+  --accent-muted: rgba(26, 111, 224, 0.10);
+  --accent-border: rgba(26, 111, 224, 0.55);
   --on-accent: #ffffff;
 
   /* The author-requested cinematic entry uses its own night/paper pairing over scene art.
@@ -132,8 +131,8 @@
   --space-5: 24px;
   --space-6: 32px;
 
-  --shadow-pop: 0 4px 12px rgba(15, 15, 15, 0.08), 0 12px 32px rgba(15, 15, 15, 0.10);
-  --shadow-modal: 0 8px 24px rgba(15, 15, 15, 0.10), 0 24px 64px rgba(15, 15, 15, 0.14);
+  --shadow-pop: 0 1px 2px rgba(22, 36, 58, 0.06), 0 8px 24px rgba(22, 36, 58, 0.08);
+  --shadow-modal: 0 8px 24px rgba(22, 36, 58, 0.10), 0 24px 64px rgba(22, 36, 58, 0.14);
   --shadow-control: 0 0.5px 1px color-mix(in srgb, var(--black-soft) 8%, transparent), 0 2px 4px color-mix(in srgb, var(--black-soft) 6%, transparent);
 
   /* 포커스 표시(HIG C-01·C-108) — 불투명 accent 2px. 45% 알파였을 때 툴바 바탕 위 대비가 1.97:1 이라
@@ -243,9 +242,9 @@
   --gold-deep: #6E5424;
   --gold-soft: #E8D9A8;
   --gold-wash: rgba(138, 107, 47, 0.12);
-  --bg-well: #F2F2F0;
-  --scrollbar-thumb: rgba(55, 53, 47, 0.18);
-  --scrollbar-thumb-hover: rgba(55, 53, 47, 0.30);
+  --bg-well: #F4F8FC;
+  --scrollbar-thumb: rgba(18, 24, 38, 0.28);
+  --scrollbar-thumb-hover: rgba(18, 24, 38, 0.45);
 
   --empty-icon-bg: rgba(31, 111, 197, 0.08);
   --empty-icon-border: rgba(31, 111, 197, 0.24);

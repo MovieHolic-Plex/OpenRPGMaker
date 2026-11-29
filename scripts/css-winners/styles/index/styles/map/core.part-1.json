@@ -134,7 +134,7 @@
   "b7a5bc88be39": "[map] grid",
   "b82a1bf53c55": "[map] var(--control-bg)",
   "ba22fbfb4383": "[map] none",
-  "bc11ac1ce52e": "[map] rgba(42, 37, 33, 0.08)",
+  "bc11ac1ce52e": "[map] color-mix(in srgb, var(--text-1) 8%, transparent)",
   "bc3b02696a94": "[map] var(--accent)",
   "be1b8143fba7": "[map] color-mix(in srgb, var(--accent) 6%, transparent)",
   "c26f3497bf85": "[map] 0.01",

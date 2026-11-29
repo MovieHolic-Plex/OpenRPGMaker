@@ -140,7 +140,7 @@
 }
 
 .event-editor-modal-footer .event-editor-footer-button[data-testid="event-delete"] {
-  border-color: rgba(42,37,33,.20);
+  border-color: color-mix(in srgb, var(--text-1) 20%, transparent);
   color: var(--danger, #C6403D);
 }
 

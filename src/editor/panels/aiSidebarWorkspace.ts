@@ -27,7 +27,26 @@ import { createMapSidebarSection } from "./mapSidebarSection";
 import { renderThreadRow, subscribeThreadSearchChange, threadTitleMatches } from "./threadRows";
 
 const COLLAPSED_KEY = "oprn:left-column-collapsed:v2";
+const PALETTE_SHARE_KEY = "oprn:left-palette-share";
+const PALETTE_SHARE_MIN = 28;
+const PALETTE_SHARE_MAX = 78;
 const NARROW_START_WIDTH = 700;
+
+type PaletteShare = number | "auto";
+
+function clampPaletteShare(value: number): number {
+  return Math.min(PALETTE_SHARE_MAX, Math.max(PALETTE_SHARE_MIN, Math.round(value)));
+}
+
+function readPaletteShare(): PaletteShare {
+  try {
+    const saved = localStorage.getItem(PALETTE_SHARE_KEY);
+    if (saved === null || saved === "auto") return "auto";
+    const value = Number(saved);
+    if (Number.isFinite(value)) return clampPaletteShare(value);
+  } catch { /* restricted storage */ }
+  return "auto";
+}
 type PaneSurface = { readonly root: HTMLElement; show(): void; dispose(): void };
 
 const journeyScope = (): string => {
@@ -246,10 +265,71 @@ export function createAiSidebarWorkspace(
     dataset: { testid: "left-column-drawer" },
     children: [el("div", { class: "left-column-drawer-head", children: [back] }), ...Object.values(drawers).map((surface) => surface.root)],
   });
+  let paletteShare = readPaletteShare();
+  const splitter = el("div", {
+    class: "left-column-split",
+    attrs: {
+      role: "separator",
+      "aria-orientation": "horizontal",
+      "aria-label": "맵 목록과 타일 팔레트 경계",
+      "aria-valuemin": String(PALETTE_SHARE_MIN),
+      "aria-valuemax": String(PALETTE_SHARE_MAX),
+      "aria-valuenow": "36",
+      tabindex: "0",
+      title: "드래그로 팔레트 높이 조절 · 더블클릭하면 기본",
+    },
+    dataset: { testid: "left-palette-split" },
+  });
   const content = el("div", {
     class: "ai-chat-sidebar-content left-column-body",
     attrs: { id: "ai-sidebar-content" },
-    children: [gameWideSection, maps.root, tools, drawerShell],
+    children: [gameWideSection, maps.root, splitter, tools, drawerShell],
+  });
+  const sharePercent = (): number => {
+    if (paletteShare !== "auto") return paletteShare;
+    const height = Math.max(1, content.getBoundingClientRect().height);
+    return clampPaletteShare((tools.getBoundingClientRect().height / height) * 100);
+  };
+  const applyPaletteShare = (): void => {
+    content.style.setProperty("--left-palette-share", paletteShare === "auto" ? "auto" : `${paletteShare}%`);
+    splitter.setAttribute("aria-valuenow", String(sharePercent()));
+    splitter.dataset.share = paletteShare === "auto" ? "auto" : "fixed";
+  };
+  const storePaletteShare = (): void => {
+    try { localStorage.setItem(PALETTE_SHARE_KEY, paletteShare === "auto" ? "auto" : String(paletteShare)); } catch { /* restricted storage */ }
+  };
+  applyPaletteShare();
+  splitter.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0) return;
+    event.preventDefault();
+    const height = Math.max(1, content.getBoundingClientRect().height);
+    const startY = event.clientY;
+    const startShare = sharePercent();
+    const move = (next: PointerEvent): void => {
+      paletteShare = clampPaletteShare(startShare + ((startY - next.clientY) / height) * 100);
+      applyPaletteShare();
+    };
+    const end = (): void => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", end);
+      window.removeEventListener("pointercancel", end);
+      storePaletteShare();
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", end);
+    window.addEventListener("pointercancel", end);
+  });
+  splitter.addEventListener("dblclick", () => {
+    paletteShare = "auto";
+    applyPaletteShare();
+    storePaletteShare();
+  });
+  splitter.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
+    event.preventDefault();
+    paletteShare = clampPaletteShare(sharePercent() + (event.key === "ArrowUp" ? 4 : -4));
+    applyPaletteShare();
+    storePaletteShare();
   });
 
   const link = (id: "progress" | "props", icon: DeckIconName, label: string): HTMLButtonElement => el("button", {
@@ -328,6 +408,7 @@ export function createAiSidebarWorkspace(
     }
     newThreadButton.hidden = hideMain;
     gameWideSection.hidden = hideMain;
+    splitter.hidden = hideMain;
     tools.hidden = hideMain;
     maps.root.hidden = hideMain;
     drawerShell.hidden = collapsed || drawer === null;
