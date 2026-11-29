@@ -7,6 +7,7 @@ import {
   decideAutoRelease,
   diffFailedFiles,
   evaluateAppUpdateE2eNeed,
+  evaluateDraftRecovery,
   evaluateReleaseCiFastReuse,
   isManifestDiffOnlyRootVersion,
   isTransientGhError,
@@ -21,6 +22,7 @@ import {
   normalizePackageLockForHash,
   prunePerDemoCache,
   resolveDemoCacheScope,
+  shouldRunPrDemoBake,
   sortDemosByWeight,
 } from "../scripts/content/bake-demos-lib.mjs";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync } from "node:fs";
@@ -729,6 +731,103 @@ describe("releaseTooling", () => {
       expect(isTransientGhError("HTTP 403: Resource not accessible by integration")).toBe(false);
       expect(isTransientGhError("")).toBe(false);
     });
+
+    it("evaluateDraftRecovery 는 실패한 초안 뒤에 새 초록 origin/main 이 들어오면 SHA 당 1회 복구한다", () => {
+      const brokenSha = "1".repeat(40);
+      const fixedSha = "2".repeat(40);
+      const green = { missing: [], pending: [], failed: [] };
+      const draft = { tag: "v0.450.0", createdAt: "2026-11-29T14:17:06Z" };
+      const failedRun = {
+        id: 100,
+        status: "completed",
+        conclusion: "failure",
+        headSha: brokenSha,
+        event: "workflow_dispatch",
+        createdAt: "2026-11-29T14:17:13Z",
+      };
+
+      // 실패 후 새 초록 main 커밋 → 복구 디스패치
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [],
+          currentMainSha: fixedSha,
+          mainChecksEvaluation: green,
+          desktopRuns: [failedRun],
+          now: "2026-11-29T14:30:00Z",
+        }),
+      ).toMatchObject({ recover: true, tag: "v0.450.0", sourceRef: fixedSha });
+
+      // 같은 실패 SHA 그대로이면 무한 재시도 금지
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [],
+          currentMainSha: brokenSha,
+          mainChecksEvaluation: green,
+          desktopRuns: [failedRun],
+          now: "2026-11-29T14:30:00Z",
+        }).recover,
+      ).toBe(false);
+
+      // 진행 중인 desktop-release 가 있으면 대기
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [],
+          currentMainSha: fixedSha,
+          mainChecksEvaluation: green,
+          desktopRuns: [{ ...failedRun, status: "in_progress", conclusion: null }],
+          now: "2026-11-29T14:30:00Z",
+        }).recover,
+      ).toBe(false);
+
+      // hold-release 활성 또는 main ci-fast 미통과면 보류
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [{ number: 5501 }],
+          currentMainSha: fixedSha,
+          mainChecksEvaluation: green,
+          desktopRuns: [failedRun],
+          now: "2026-11-29T14:30:00Z",
+        }).recover,
+      ).toBe(false);
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [],
+          currentMainSha: fixedSha,
+          mainChecksEvaluation: { missing: [], pending: [{ name: "fast" }], failed: [] },
+          desktopRuns: [failedRun],
+          now: "2026-11-29T14:30:00Z",
+        }).recover,
+      ).toBe(false);
+
+      // 초안 직후(5분 미만) 실행 이력 없음 → 초기 디스패치와 경쟁하지 않고 대기
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [],
+          currentMainSha: fixedSha,
+          mainChecksEvaluation: green,
+          desktopRuns: [],
+          now: "2026-11-29T14:19:00Z",
+        }).recover,
+      ).toBe(false);
+
+      // 초안 후 5분 경과 + 디스패치 누락(이력 없음) → 복구 디스패치
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [],
+          currentMainSha: fixedSha,
+          mainChecksEvaluation: green,
+          desktopRuns: [],
+          now: "2026-11-29T14:23:00Z",
+        }),
+      ).toMatchObject({ recover: true, tag: "v0.450.0", sourceRef: fixedSha });
+    });
   });
 
   describe("데모 굽기 캐시·병렬 도우미 (bake-demos-lib)", () => {
@@ -768,6 +867,25 @@ describe("releaseTooling", () => {
       expect(isDemoCacheInputRelevant("assets/bgm-release-v1.json", "flagship")).toBe(true);
       expect(isDemoCacheInputRelevant("src/project/dialogueStyles.ts", "flagship")).toBe(false);
       expect(isDemoCacheInputRelevant("src/assets/sharedCharacterGraphics.json", "flagship")).toBe(false);
+    });
+
+    it("shouldRunPrDemoBake 는 데모·타일셋·코어 충돌 변경에만 true 를 돌려주고 일반 UI/문서 PR 은 건너뛴다", () => {
+      expect(shouldRunPrDemoBake(["src/editor/panels/database.ts", "README.md", "openwiki/release-and-version.md"])).toEqual({
+        run: false,
+        matchedFiles: [],
+      });
+      expect(shouldRunPrDemoBake(["src/assets/beodeulCityTileset.json"])).toEqual({
+        run: true,
+        matchedFiles: ["src/assets/beodeulCityTileset.json"],
+      });
+      expect(shouldRunPrDemoBake(["src/project/flagship/fallen/forestMaps.ts", "src/editor/app.ts"])).toEqual({
+        run: true,
+        matchedFiles: ["src/project/flagship/fallen/forestMaps.ts"],
+      });
+      expect(shouldRunPrDemoBake(["src/project/collision.ts"])).toEqual({
+        run: true,
+        matchedFiles: ["src/project/collision.ts"],
+      });
     });
 
     it("prunePerDemoCache 는 데모마다 최신 N개만 남기고 다른 데모의 항목은 지우지 않는다", () => {

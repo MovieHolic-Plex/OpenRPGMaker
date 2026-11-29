@@ -25,6 +25,7 @@ import {
   AUTO_RELEASE_RULES,
   decideAutoRelease,
   evaluateAppUpdateE2eNeed,
+  evaluateDraftRecovery,
   evaluateReleaseCiFastReuse,
   isManifestDiffOnlyRootVersion,
   isTransientGhError,
@@ -115,7 +116,10 @@ function gatherInputs(repo, now) {
   const lastPublished = published[0] ?? null;
   // 릴리스의 created_at 은 커밋 시각이다. 하루 상한은 발행 시각(published_at)으로 센다. 초안은 no-draft 검사가 따로 막는다.
   const recentReleaseTags = published.filter((release) => new Date(release.published_at).getTime() > dayAgo).map((release) => release.tag_name);
-  const draftTags = versioned.filter((release) => release.draft).map((release) => release.tag_name);
+  const draftReleases = versioned
+    .filter((release) => release.draft)
+    .map((release) => ({ tag: release.tag_name, createdAt: release.created_at ?? null }));
+  const draftTags = draftReleases.map((draft) => draft.tag);
 
   const sinceTag = lastPublished?.tag_name ?? null;
   git(["fetch", "origin", "main", "--tags", "--quiet"], { allowFailure: true });
@@ -134,6 +138,7 @@ function gatherInputs(repo, now) {
     commits,
     userCommits: selectUserFacingCommits(commits),
     recentReleaseTags,
+    draftReleases,
     draftTags,
     holdPrs,
     openReleasePr: openRelease
@@ -414,6 +419,49 @@ const summary = renderGateSummary({ decision, at: record.at, dryRun: args.dryRun
 console.log(summary);
 if (args.summary) appendFileSync(args.summary, summary);
 
+function readDesktopReleaseRuns(repo) {
+  try {
+    const raw = ghJson(["api", `repos/${repo}/actions/workflows/desktop-release.yml/runs?per_page=15`, "-q", ".workflow_runs"]) ?? [];
+    return Array.isArray(raw)
+      ? raw.map((entry) => ({
+          id: entry.id,
+          status: entry.status,
+          conclusion: entry.conclusion,
+          headSha: entry.head_sha,
+          event: entry.event,
+          createdAt: entry.created_at,
+        }))
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+function tryRecoverDraft(repo, inputs, now, { dryRun }) {
+  const currentMainSha = readRemoteMainSha(repo);
+  const mainChecksEvaluation = currentMainSha ? readCommitFastChecks(repo, currentMainSha) : null;
+  const desktopRuns = readDesktopReleaseRuns(repo);
+  const plan = evaluateDraftRecovery({
+    draftReleases: inputs.draftReleases,
+    holdPrs: inputs.holdPrs,
+    currentMainSha,
+    mainChecksEvaluation,
+    desktopRuns,
+    now,
+  });
+  if (!plan.recover) return { ...plan, dispatched: false };
+  if (dryRun) return { ...plan, dispatched: false, dryRun: true };
+  assertNoHold("recover");
+  const dispatched = gh(["workflow", "run", "desktop-release.yml", "-f", `tag=${plan.tag}`, "-f", `source_ref=${plan.sourceRef}`], {
+    allowFailure: true,
+    retryTransient: false,
+  });
+  if (dispatched === null) {
+    return { ...plan, dispatched: false, error: "desktop-release 복구 디스패치 실패" };
+  }
+  return { ...plan, dispatched: true };
+}
+
 let exitCode = 0;
 if (decision.release && !args.dryRun) {
   try {
@@ -426,6 +474,21 @@ if (decision.release && !args.dryRun) {
     record.error = error.message;
     record.notifiedIssue = notify(repo, `자동 릴리스가 도중에 멈춤: ${error.message}\n열린 release/next PR 이 있으면 다음 회차는 넘어간다. 사람이 확인해 머지하거나 닫는다.`);
     exitCode = 1;
+  }
+} else if (!decision.release && inputs.draftReleases.length > 0 && inputs.holdPrs.length === 0) {
+  try {
+    const recovery = tryRecoverDraft(repo, inputs, now, { dryRun: args.dryRun });
+    record.draftRecovery = recovery;
+    const note = recovery.dispatched
+      ? `\n초안 자동 복구: ${recovery.tag} → desktop-release 디스패치 (source_ref=${recovery.sourceRef.slice(0, 9)}, ${recovery.reason})\n`
+      : `\n초안 복구 판정: ${recovery.recover ? "건조 실행(디스패치 생략)" : "대기/생략"} (${recovery.reason})\n`;
+    console.log(note.trim());
+    if (args.summary) appendFileSync(args.summary, note);
+    if (recovery.dispatched) {
+      record.notifiedIssue = notify(repo, `${recovery.tag} 초안 자동 복구: ${recovery.reason}. desktop-release 를 source_ref=${recovery.sourceRef.slice(0, 9)} 로 다시 실행한다.`);
+    }
+  } catch (error) {
+    console.error(`[release-scheduled] 초안 복구 확인 실패: ${error.message}`);
   }
 }
 if (args.json) writeFileSync(args.json, `${JSON.stringify(record, null, 2)}\n`);
