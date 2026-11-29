@@ -18,7 +18,7 @@
         "id": "tex_beodeul-ogv2-v2",
         "name": "beodeul-ogv2-v2.png",
         "kind": "tileset",
-        "blob": "896c7a736927be429ea53a76aba8db9ebad4aaa551601e348e273c26818b108f",
+        "blob": "731e3d802e890b4ff9115ad5f2929cdc815b536397d97854226ff3dfe06533b2",
         "mime": "image/png",
         "meta": {
           "width": 256,
@@ -8781,18 +8781,18 @@
     }
   },
   "previews": [
-    "5ca00188634e30834238d8fb940e938abb0d903b5ffe78603feff65616768b72"
+    "715d5bd85cff560d52f0903345b1dacee36df1360b062f60ad59b3af5f5a60af"
   ],
   "blobs": [
     {
-      "sha256": "896c7a736927be429ea53a76aba8db9ebad4aaa551601e348e273c26818b108f",
+      "sha256": "731e3d802e890b4ff9115ad5f2929cdc815b536397d97854226ff3dfe06533b2",
       "mime": "image/png",
-      "bytes": 20996
+      "bytes": 17375
     },
     {
-      "sha256": "5ca00188634e30834238d8fb940e938abb0d903b5ffe78603feff65616768b72",
+      "sha256": "715d5bd85cff560d52f0903345b1dacee36df1360b062f60ad59b3af5f5a60af",
       "mime": "image/png",
-      "bytes": 26356
+      "bytes": 22449
     }
   ]
 }

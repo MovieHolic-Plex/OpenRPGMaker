@@ -213,21 +213,18 @@ def main() -> None:
         canon_imgs = {m: Image.open(at_dir / f"m{m:03d}.png").convert("RGBA") for m in AT.CANON}
         body_imgs = [Image.open(at_dir / f"b{i:02d}.png").convert("RGBA") for i in range(16)]
 
-        if at_slug == "yard-flag-dirt":
-            bodies_tids = list(saved_bodies_by_slug["yard-flag"])
-        else:
-            bodies_tids = []
-            for b_idx in range(16):
-                tid = alloc_slot(
-                    f"bdv2:at:{at_slug}:b{b_idx:02d}",
-                    body_imgs[b_idx],
-                    f"{ko_name} 속칸 ({b_idx % 4 + 1},{b_idx // 4 + 1})",
-                    f"{ko_name} 4×4(64px) 심리스 속칸 변형.",
-                    ["오토타일", *extra_tags, "바닥"],
-                    role=role_str,
-                )
-                bodies_tids.append(tid)
-            saved_bodies_by_slug[at_slug] = bodies_tids
+        bodies_tids = []
+        for b_idx in range(16):
+            tid = alloc_slot(
+                f"bdv2:at:{at_slug}:b{b_idx:02d}",
+                body_imgs[b_idx],
+                f"{ko_name} 속칸 ({b_idx % 4 + 1},{b_idx // 4 + 1})",
+                f"{ko_name} 4×4(64px) 심리스 속칸 변형.",
+                ["오토타일", *extra_tags, "바닥"],
+                role=role_str,
+            )
+            bodies_tids.append(tid)
+        saved_bodies_by_slug[at_slug] = bodies_tids
 
         tmap: dict[int, int] = {}
         for m in AT.CANON:

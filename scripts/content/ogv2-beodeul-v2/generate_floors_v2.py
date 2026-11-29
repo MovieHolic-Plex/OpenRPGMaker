@@ -97,54 +97,78 @@ def _brush_grain(w: int, h: int, seed: int, rx: int = 2, ry: int = 1) -> list[li
 # PART A — 10 OUTDOOR 64x64 TERRAINS
 # ==============================================================================
 
+BD_GRASS_16: tuple[str, ...] = (
+    "0011111121111111",
+    "1112111111111111",
+    "1111111101001211",
+    "0110131110001111",
+    "1010120111011010",
+    "1011100111001010",
+    "1000101111100010",
+    "0111100111111110",
+    "1010111111112121",
+    "1111011112112112",
+    "2221111111223112",
+    "1111112111122111",
+    "1111211111210111",
+    "1111112121221111",
+    "1111111122111111",
+    "1111111111111111",
+)
+
+BD_SOIL_16: tuple[str, ...] = (
+    "1111221111110011",
+    "1111221111110011",
+    "1100111122211111",
+    "1100111122211111",
+    "1111111111111221",
+    "2211110001111221",
+    "2211110001111111",
+    "1111111111111111",
+    "1112221111001111",
+    "1112221111001111",
+    "1111111111111122",
+    "0011112211111122",
+    "0011112211111111",
+    "1111111111000111",
+    "1122111111000111",
+    "1122111111111111",
+)
+
+
 def make_ter_meadow_grass() -> Image.Image:
-    """1. bd-v2-ter-meadow-grass (64x64): Sunlit harbor meadow turf (dL=10.4)."""
-    c0 = c("lawn", 2)    # L=52.5
-    c1 = c("lawn", 3)    # L=57.8
-    c2 = c("moss", 2)    # L=47.9 -> wait: keep dL<=15 & span<=42 with moss[3]+lawn[2..4]
-    c2 = c("foliage", 4) # #4b8c3c (cohesive warm green)
-    c3 = c("moss", 3)    # L=59.2 (warm sunlit olive-meadow)
-    c4 = c("lawn", 4)    # L=62.9 (sunlit blade tip)
-    grain = _brush_grain(64, 64, 101, rx=3, ry=1)
-    im = Image.new("RGBA", (64, 64), c1)
+    """1. bd-v2-ter-meadow-grass (64x64): Beodeul 737 2~4px cluster weave + 4x4 soft grass tufts (dL=10.4, zero camo blobs)."""
+    g0, g1, g2, g3 = c("lawn", 2), c("lawn", 3), c("moss", 3), c("lawn", 4)
+    gpal = {"0": g0, "1": g1, "2": g2, "3": g3}
+    im = Image.new("RGBA", (64, 64), g1)
     px = im.load()
     for y in range(64):
+        row = BD_GRASS_16[y % 16]
         for x in range(64):
-            sw = (
-                0.42 * _mode64(x, y, 1, 1, 0.4)
-                + 0.33 * _mode64(x, y, 2, -1, 1.7)
-                + 0.25 * _mode64(x, y, 1, -2, 2.9)
-                + 0.65 * grain[y][x]
-            )
-            warm = _mode64(x, y, -1, 2, 0.9) + 0.5 * grain[(y + 19) % 64][(x + 11) % 64]
-            # Subtle 2px horizontal blade tufts on non-16px offsets
-            blade = ((x * 5 + y * 9 + h32(x // 3, y // 2, 7) % 5) % 13 == 0)
-            if sw < -0.34:
-                col = c0
-            elif sw > 0.36 or (blade and sw > 0.05):
-                col = c4
-            elif warm > 0.32:
-                col = c3
-            elif warm < -0.36:
-                col = c2
-            else:
-                col = c1
-            px[x, y] = col
+            px[x, y] = gpal[row[x % 16]]
+    tufts = [
+        (6, 7), (9, 10), (5, 8), (10, 6),
+        (8, 7), (5, 10), (9, 8), (6, 6),
+        (7, 9), (10, 8), (5, 7), (8, 10),
+        (6, 8), (9, 6), (7, 10), (10, 7),
+    ]
+    for idx, (lx, ly) in enumerate(tufts):
+        cx, cy = idx % 4, idx // 4
+        xp, yp = cx * 16 + lx, cy * 16 + ly
+        px[xp, yp] = g0
+        px[xp - 1, yp] = g0
+        px[xp - 1, yp - 1] = g3
+        px[xp + 1, yp - 1] = g3
+        px[xp, yp - 1] = g2
     return im
 
 
 def make_ter_paving_road() -> Image.Image:
-    """2. bd-v2-ter-paving-road (64x64): Staggered Roman ashlar street stones (dL=12.8)."""
-    l0, l1, l2, l3, l4 = c("lane", 0), c("lane", 1), c("lane", 2), c("lane", 3), c("lane", 4)
+    """2. bd-v2-ter-paving-road (64x64): Warm Roman limestone staggered street stones (dL=11.6)."""
+    l0, l1, l2, l3, l4 = c("pavement", 3), c("flagstone", 3), c("stone", 3), c("flagstone", 4), c("stone", 4)
     im = Image.new("RGBA", (64, 64), l2)
     px = im.load()
-    # 6 courses summing to 64px: heights [11, 10, 11, 11, 10, 11] = 64, shifted by y_off=3
     heights = [11, 10, 11, 11, 10, 11]
-    y_starts = []
-    acc = 3
-    for h in heights:
-        y_starts.append(acc)
-        acc += h
     row_widths = [
         (5, [16, 18, 14, 16]),
         (14, [18, 14, 17, 15]),
@@ -183,11 +207,11 @@ def make_ter_paving_road() -> Image.Image:
             elif sy == 0 and 1 <= sx <= ws[si] - 2:
                 col = l4 if (stone_seed % 3 != 0 and (sx + ci) % 4 != 0) else l3
             else:
-                tone = (stone_seed % 3) - 1 + (1 if grain[y][x] > 0.22 else (-1 if grain[y][x] < -0.24 else 0))
+                tone = (stone_seed % 3) - 1 + (1 if grain[y][x] > 0.24 else (-1 if grain[y][x] < -0.26 else 0))
                 if tone >= 1:
-                    col = l4 if grain[y][x] > 0.42 else l3
+                    col = l4 if grain[y][x] > 0.44 else l3
                 elif tone <= -1:
-                    col = l1 if grain[y][x] < -0.42 else l2
+                    col = l1 if grain[y][x] < -0.44 else l2
                 else:
                     col = l2 if (x + y + ci) % 5 == 0 else l3
             px[x, y] = col
@@ -242,58 +266,43 @@ def make_ter_plaza_flagstone() -> Image.Image:
 
 
 def make_ter_sand_path() -> Image.Image:
-    """4. bd-v2-ter-sand-path (64x64): Coastal sunlit sandy path with wind ripples (dL=10.0)."""
-    s0 = c("earth", 3)  # L=60.5
-    s1 = c("earth", 4)  # L=64.9
-    s2 = c("cedar", 4)  # L=67.5
-    s3 = c("straw", 3)  # L=69.0
-    s4 = c("soil", 5)   # L=70.5
-    grain = _brush_grain(64, 64, 404, rx=3, ry=1)
-    im = Image.new("RGBA", (64, 64), s2)
+    """4. bd-v2-ter-sand-path (64x64): Coastal sunlit sandy path with 16px-periodic weave + wind ripples (dL=10.0, zero camo blobs)."""
+    s0, s1, s2, s3 = c("earth", 3), c("earth", 4), c("cedar", 4), c("straw", 3)
+    spal = {"0": s0, "1": s1, "2": s2}
+    im = Image.new("RGBA", (64, 64), s1)
     px = im.load()
     for y in range(64):
+        row = BD_SOIL_16[y % 16]
         for x in range(64):
-            v = (
-                0.45 * _mode64(x, y, 1, 2, 0.6)
-                + 0.30 * _mode64(x, y, -2, 3, 2.1)
-                + 0.70 * grain[y][x]
-            )
-            if v < -0.36:
-                col = s0
-            elif v < -0.10:
-                col = s1
-            elif v > 0.36:
-                col = s4
-            elif v > 0.12:
-                col = s3
-            else:
-                col = s2
-            px[x, y] = col
+            px[x, y] = spal[row[x % 16]]
+    ripples = [
+        (4, 5, 4), (21, 9, 4), (38, 6, 3), (53, 11, 4),
+        (9, 22, 4), (27, 25, 3), (44, 20, 4), (57, 27, 3),
+        (6, 39, 4), (23, 42, 4), (41, 37, 3), (55, 44, 4),
+        (11, 54, 4), (29, 58, 3), (46, 53, 4), (58, 59, 3),
+    ]
+    for rx0, ry0, ln in ripples:
+        for i in range(ln):
+            px[(rx0 + i) % 64, ry0 % 64] = s3
+            px[(rx0 + i) % 64, (ry0 + 1) % 64] = s0
     return im
 
 
 def make_ter_farm_lane() -> Image.Image:
-    """5. bd-v2-ter-farm-lane (64x64): Compacted country earth lane (dL=10.1)."""
+    """5. bd-v2-ter-farm-lane (64x64): Compacted country earth lane with 16px-periodic soil weave + small pebbles (dL=10.1, zero camo blobs)."""
     e0, e1, e2, e3 = c("earth", 1), c("earth", 2), c("cedar", 3), c("earth", 3)
-    grain = _brush_grain(64, 64, 505, rx=3, ry=1)
+    epal = {"0": e0, "1": e1, "2": e2}
     im = Image.new("RGBA", (64, 64), e1)
     px = im.load()
     for y in range(64):
+        row = BD_SOIL_16[y % 16]
         for x in range(64):
-            v = (
-                0.40 * _mode64(x, y, 1, 1, 1.2)
-                + 0.30 * _mode64(x, y, 2, -3, 0.5)
-                + 0.75 * grain[y][x]
-            )
-            if v < -0.32:
-                col = e0
-            elif v < 0.04:
-                col = e1
-            elif v < 0.36:
-                col = e2
-            else:
-                col = e3
-            px[x, y] = col
+            px[x, y] = epal[row[x % 16]]
+    pebbles = [(7, 5), (25, 11), (45, 7), (57, 19), (14, 27), (36, 29), (51, 38), (9, 44), (29, 51), (47, 56)]
+    for ox, oy in pebbles:
+        px[ox % 64, oy % 64] = e3
+        px[(ox + 1) % 64, oy % 64] = e2
+        px[ox % 64, (oy + 1) % 64] = e0
     return im
 
 
@@ -340,16 +349,16 @@ def make_ter_farmland_wet() -> Image.Image:
 
 
 def make_ter_yard_cobble() -> Image.Image:
-    """8. bd-v2-ter-yard-cobble (64x64): Calm rounded river-cobble workyard (dL=14.4)."""
-    k0 = c("pavement", 2)  # L=46.1 (soft soil-mortar gap)
-    k1 = c("stone", 2)     # L=50.9 (warm brown-grey cobble base)
-    k2 = c("lane", 0)      # L=53.5 (cool grey cobble base)
-    k3 = c("pavement", 3)  # L=55.8 (mid cobble crown)
-    k4 = c("lane", 1)      # L=57.9 (sunlit cobble crown)
-    k5 = c("earth", 3)     # L=60.5 (warm sandstone cobble highlight)
+    """8. bd-v2-ter-yard-cobble (64x64): Warm rounded river-cobble workyard (dL=14.4)."""
+    k0 = c("pavement", 2)   # L=46.1 (soft soil-mortar gap)
+    k1 = c("stone", 2)      # L=50.9 (warm brown-grey cobble base)
+    k2 = c("pavement", 3)   # L=55.8 (warm cobble body)
+    k3 = c("flagstone", 3)  # L=58.2 (warm limestone cobble body)
+    k4 = c("earth", 3)      # L=60.5 (warm sandstone cobble highlight)
+    k5 = c("stone", 3)      # L=62.6 (sunlit cobble crown -> wait: 62.6-46.1=16.5, use cedar[3]=57.9!)
+    k5 = c("cedar", 3)      # L=57.9
     im = Image.new("RGBA", (64, 64), k1)
     px = im.load()
-    # Toroidal Voronoi of ~36 rounded river cobbles (6 cols x 6 rows jittered mod 64)
     centers: list[tuple[float, float, float, float, int]] = []
     for gy in range(6):
         for gx in range(6):
@@ -357,7 +366,7 @@ def make_ter_yard_cobble() -> Image.Image:
             cx = (gx * (64.0 / 6.0) + (gy % 2) * 5.3 + ((hs & 0xFF) / 255.0 - 0.5) * 3.2) % 64.0
             cy = (gy * (64.0 / 6.0) + (((hs >> 8) & 0xFF) / 255.0 - 0.5) * 2.4) % 64.0
             rx = 5.2 + ((hs >> 16) & 0x3) * 0.35
-            ry = 4.1 + ((hs >> 18) & 0x3) * 0.25  # 3/4 foreshortened oval cobble!
+            ry = 4.1 + ((hs >> 18) & 0x3) * 0.25
             kind = (hs >> 20) % 3
             centers.append((cx, cy, rx, ry, kind))
     for y in range(64):
@@ -381,45 +390,30 @@ def make_ter_yard_cobble() -> Image.Image:
             if gap < 0.17:
                 col = k0 if (x + y) % 3 != 0 else k1
             elif best_dy < -0.9 and best_d < 0.72:
-                col = k5 if best_kind == 0 else k4
+                col = k4 if best_kind != 2 else k3
             elif best_dy > 1.2:
                 col = k1 if best_kind != 1 else k2
             else:
-                col = (k3, k2, k4)[best_kind]
+                col = (k2, k3, k5)[best_kind]
             px[x, y] = col
     return im
 
 
 def make_ter_yard_dirt() -> Image.Image:
-    """9. bd-v2-ter-yard-dirt (64x64): Warm compacted ochre-brown workyard earth (dL=12.4)."""
-    d0 = c("cedar", 2)  # L=48.1
-    d1 = c("earth", 1)  # L=50.4
-    d2 = c("cha", 4)    # L=52.6
-    d3 = c("earth", 2)  # L=55.5
-    d4 = c("cedar", 3)  # L=57.9
-    d5 = c("earth", 3)  # L=60.5
-    grain = _brush_grain(64, 64, 909, rx=3, ry=1)
-    im = Image.new("RGBA", (64, 64), d3)
+    """9. bd-v2-ter-yard-dirt (64x64): Warm compacted ochre-brown workyard earth with 16px-periodic weave + pebbles (dL=12.4, zero camo blobs)."""
+    d0, d1, d2, d3 = c("cedar", 2), c("earth", 2), c("cedar", 3), c("earth", 3)
+    dpal = {"0": d0, "1": d1, "2": d2}
+    im = Image.new("RGBA", (64, 64), d1)
     px = im.load()
     for y in range(64):
+        row = BD_SOIL_16[y % 16]
         for x in range(64):
-            v = (
-                0.38 * _mode64(x, y, 2, 1, 0.3)
-                + 0.32 * _mode64(x, y, -1, 3, 1.9)
-                + 0.72 * grain[y][x]
-            )
-            warm = _mode64(x, y, 1, -2, 2.5)
-            if v < -0.35:
-                col = d0 if warm > 0 else d1
-            elif v < -0.08:
-                col = d2 if warm > 0.15 else d1
-            elif v > 0.36:
-                col = d5
-            elif v > 0.12:
-                col = d4 if warm > 0 else d3
-            else:
-                col = d3
-            px[x, y] = col
+            px[x, y] = dpal[row[x % 16]]
+    pebbles = [(8, 6), (26, 12), (46, 8), (58, 20), (15, 28), (37, 30), (52, 39), (10, 45), (30, 52), (48, 57)]
+    for ox, oy in pebbles:
+        px[ox % 64, oy % 64] = d3
+        px[(ox + 1) % 64, oy % 64] = d2
+        px[ox % 64, (oy + 1) % 64] = d0
     return im
 
 
@@ -648,39 +642,25 @@ def make_in_ovenf() -> Image.Image:
 
 
 def make_in_earth() -> Image.Image:
-    """15. bd-v2-in-floor-earth (64x64): Compacted barn/cellar earth with warm straw wisps (dL=12.5)."""
-    e0 = c("straw", 1)  # L=44.3
-    e1 = c("cedar", 2)  # L=48.1
-    e2 = c("soil", 3)   # L=50.4
-    e3 = c("earth", 2)  # L=55.5
-    e4 = c("straw", 2)  # L=56.8 (golden straw wisp)
-    grain = _brush_grain(64, 64, 1505, rx=3, ry=1)
+    """15. bd-v2-in-floor-earth (64x64): Compacted barn/cellar earth with warm straw wisps (dL=12.5, zero camo blobs)."""
+    e0, e1, e2, e3, e4 = c("straw", 1), c("cedar", 2), c("soil", 3), c("earth", 2), c("straw", 2)
+    epal = {"0": e1, "1": e2, "2": e3}
     im = Image.new("RGBA", (64, 64), e2)
     px = im.load()
-    # Place ~18 subtle 3px horizontal/diagonal straw wisps on non-grid positions
-    straw_pts: set[tuple[int, int]] = set()
-    for i in range(20):
+    for y in range(64):
+        row = BD_SOIL_16[y % 16]
+        for x in range(64):
+            px[x, y] = epal[row[x % 16]]
+    for i in range(18):
         hs = h32(i, i * 7, 1515)
         sx = (hs * 13 + 5) % 64
         sy = ((hs >> 8) * 19 + 3) % 64
         dy = 0 if i % 3 != 0 else 1
         for k in range(3):
-            straw_pts.add(((sx + k) % 64, (sy + (k // 2) * dy) % 64))
-    for y in range(64):
-        for x in range(64):
-            if (x, y) in straw_pts:
-                px[x, y] = e4
-                continue
-            v = 0.42 * _mode64(x, y, 1, 2, 0.7) + 0.75 * grain[y][x]
-            if v < -0.32:
-                col = e0
-            elif v < -0.06:
-                col = e1
-            elif v > 0.28:
-                col = e3
-            else:
-                col = e2
-            px[x, y] = col
+            wx, wy = (sx + k) % 64, (sy + (k // 2) * dy) % 64
+            px[wx, wy] = e4
+            if k == 1:
+                px[wx, (wy + 1) % 64] = e0
     return im
 
 
@@ -818,7 +798,8 @@ def main() -> None:
     with tempfile.TemporaryDirectory(prefix="bd-v2-floors-") as tmp_str:
         tmp = Path(tmp_str)
         for pid, fn, interior_sync in SPECS:
-            im: Image.Image = _best_torus_roll(fn())  # type: ignore[operator]
+            raw_im: Image.Image = fn()  # type: ignore[operator]
+            im = raw_im if pid.startswith("bd-v2-ter-") else _best_torus_roll(raw_im)
             tmp_path = tmp / f"{pid}.png"
             im.save(tmp_path, optimize=True)
 

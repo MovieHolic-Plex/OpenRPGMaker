@@ -542,7 +542,7 @@ def synthesize_autotile_set(
             raise ValueError(f"{gid}: {cname} color {col} is not in fable-city.json")
 
     in_mode = str(cfg.get("in_mode", "calm"))
-    out_cell = _make_calm_16(out_img, out_pal, seed=seed + 13)
+    out_cell = out_img.crop((0, 0, TILE_SIZE, TILE_SIZE))
     in_base_16 = _make_inner_16(in_img, in_pal, ramps, mode=in_mode, seed=seed + 29)
 
     out_px = out_cell.load()
