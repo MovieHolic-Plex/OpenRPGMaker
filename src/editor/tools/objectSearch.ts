@@ -90,19 +90,20 @@ export function matchesPlace(object: Pick<SearchableObject, "name" | "tags">, pl
 const VARIANT_SUFFIX = /^(.*\S)\s+(?:[A-Z]|\d{1,2})$/u;
 
 /**
- * 같은 칩셋의 「이름 A·B·C」「… 1·2」 변형을 첫 행 하나로 접고 나머지 id 를 variantIds 로 붙인다.
+ * 같은 칩셋의 같은 이름, 또는 「이름 A·B·C」「… 1·2」 변형을 첫 행 하나로 접고 나머지 id 를 variantIds 로 붙인다.
  * 측정(2026-11-23): 편의점 A·B·C, 주유소(대형 캐노피) A·B 가 40행과 10개 선택을 나눠 먹어 쓰레기통·파라솔 탁자를 밀어냈다.
+ * 표시 이름이 같은 킷(차량 A/B/C 처럼 글자가 id 에만 있는 경우)도 같은 규칙으로 접는다 — 특정 낱말 예외는 두지 않는다.
  */
 export function collapseVariants<T extends { id: string; name: string; tilesetId?: string | null }>(rows: readonly T[]): (T & { variantIds?: string[] })[] {
   const groups = new Map<string, T & { variantIds?: string[] }>();
   const out: (T & { variantIds?: string[] })[] = [];
   for (const row of rows) {
-    const base = VARIANT_SUFFIX.exec(row.name)?.[1];
-    const key = base === undefined ? undefined : `${row.tilesetId ?? ""}|${base}`;
-    const head = key === undefined ? undefined : groups.get(key);
+    const suffixBase = VARIANT_SUFFIX.exec(row.name)?.[1];
+    const key = `${row.tilesetId ?? ""}|${suffixBase ?? row.name}`;
+    const head = groups.get(key);
     if (head) { (head.variantIds ??= []).push(row.id); continue; }
     const kept: T & { variantIds?: string[] } = { ...row };
-    if (key !== undefined) groups.set(key, kept);
+    groups.set(key, kept);
     out.push(kept);
   }
   return out;

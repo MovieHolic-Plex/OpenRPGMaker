@@ -1,9 +1,11 @@
-// 게임마다 한 가지 모습 — 같은 종류의 다른 그림(킷 ai.variantOf)을 게임 열쇠로 고른다.
+// 게임마다 한 가지 모습 — 같은 종류의 다른 그림(킷 ai.variantOf, 또는 같은 칩셋의 같은 이름)을 게임 열쇠로 고른다.
 //
 // 왜(오너 2026-11-12): 조수가 지은 게임이 다 비슷해 보였다 — 종류마다 그림이 한 장이고(우물·벤치·이정표 …) 빌더가 늘 그 id 를 찍었다.
 // 변형 킷은 원본과 발밑·통행이 같아(굽기가 맞춘다) 찍는 순간에 갈아 끼워도 배치·통행·도달이 그대로다. 고르는 자리는 킷 id 를 푸는
 // 두 곳(stamp_object·stamp_tileset_object)뿐이라 마을 구성기·v2 빌더·이름으로 찾은 기물(«우물»)이 모두 같은 그림을 받는다.
-// 한 게임은 한 모습이다: 열쇠 + 원본 id 로 고르므로 그 게임의 우물은 어느 맵에서나 같은 우물이다.
+// ai.variantOf 가족은 한 게임은 한 모습이다: 열쇠 + 원본 id 로 고르므로 그 게임의 우물은 어느 맵에서나 같은 우물이다.
+// 같은 이름 가족(표시 이름이 같고 발밑이 맞는 킷 — 차량 A/B/C 처럼 글자가 id 에만 있는 경우)은 원본 id 로 찍을 때만
+// 열쇠 + 자리(맵·칸)로 고른다. 같은 열쇠·같은 자리는 늘 같은 그림이고, 자리가 다르면 갈릴 수 있다. 변형 id 를 직접 댄 요청은 바꾸지 않는다.
 // 집은 킷마다 따로 고르지 않는다 — 게임의 집 벌(tileset.look.houses) 하나가 가족을 통째로 바꾼다(assets/houseSets.ts).
 import { houseSetKit } from "./houseSetKit";
 import { standVariantKit } from "./standKit";
@@ -93,11 +95,29 @@ function fitsWhereBaseFits(kit: StructureKitDef, base: StructureKitDef): boolean
   return true;
 }
 
-/** 원본 킷의 변형들(원본 자리에 그대로 들어가는 것만) — 킷 순서. 원본 자신은 들어 있지 않다. */
+function kitName(kit: StructureKitDef): string {
+  return kit.name || kit.id;
+}
+
+function isOpenKit(kit: StructureKitDef): boolean {
+  return !kit.ai?.variantOf && !kit.ai?.supersededBy;
+}
+
+/** 원본 킷의 변형들(원본 자리에 그대로 들어가는 것만) — 킷 순서. 원본 자신은 들어 있지 않다.
+ *  먼저 ai.variantOf 로 묶인 가족을 쓰고, 없으면 같은 칩셋에서 표시 이름이 같고 발밑이 맞는 킷을 쓴다.
+ *  같은 이름 가족은 목록의 첫 킷이 원본이다. 그 밖의 id 로 부르면 빈 배열(직접 고른 변형은 갈아 끼우지 않는다).
+ */
 export function kitVariants(tileset: Pick<TilesetDef, "structureKits"> | undefined, baseId: string): StructureKitDef[] {
-  const base = tileset?.structureKits?.find((kit) => kit.id === baseId);
+  const kits = tileset?.structureKits ?? [];
+  const base = kits.find((kit) => kit.id === baseId);
   if (!base) return [];
-  return (tileset?.structureKits ?? []).filter((kit) => kit.ai?.variantOf === baseId && fitsWhereBaseFits(kit, base));
+  const tagged = kits.filter((kit) => kit.ai?.variantOf === baseId && fitsWhereBaseFits(kit, base));
+  if (tagged.length) return tagged;
+  if (!isOpenKit(base)) return [];
+  const name = kitName(base);
+  const group = kits.filter((kit) => isOpenKit(kit) && kitName(kit) === name && fitsWhereBaseFits(kit, base));
+  if (group[0]?.id !== baseId) return [];
+  return group.filter((kit) => kit.id !== baseId);
 }
 
 /**
@@ -121,6 +141,11 @@ export function lookKit(tileset: Pick<TilesetDef, "structureKits"> | TilesetDef 
   const variants = kitVariants(tileset, kit.id);
   if (!variants.length) return kit;
   const options = [kit, ...variants];
+  const named = !variants[0]!.ai?.variantOf;
+  // ai.variantOf 가족은 게임 전체에서 한 모습(열쇠 + 원본). 같은 이름 가족은 자리마다 갈릴 수 있게 자리를 씨에 넣는다.
   // 함께 바뀌는 가족(변형의 ai.lookWith = 으뜸 원본)은 으뜸의 이름으로 뽑는다 — 벽면과 창 난 벽면이 한 게임에서 같은 순번이 된다.
-  return options[lookHash(`look|${key}|${variants[0]!.ai?.lookWith ?? kit.id}`) % options.length]!;
+  const seed = named
+    ? `look|${key}|${kit.id}|${site ?? ""}`
+    : `look|${key}|${variants[0]!.ai?.lookWith ?? kit.id}`;
+  return options[lookHash(seed) % options.length]!;
 }
