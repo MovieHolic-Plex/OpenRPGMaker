@@ -112,10 +112,78 @@ def gate(spec, tex, trees):
 
 def compose(spec, tex, trees):
     """→ (그림판 칸 목록, 표). 그림판 칸 0 은 비워 둔다(투명)."""
+    sys.path.insert(0, str(ROOT / "scripts/content/ogv2-beodeul-v2"))
+    import autotile_engine as AT
+
+    def make_look_blob47(in_64, out_64, edge_mode, seed_no):
+        in_a = np.array(in_64)
+        out_a = np.array(out_64)
+        in16 = in_a[:T, :T]
+        out16 = out_a[:T, :T]
+        in_dk = darker(in16)
+        in_dk2 = darkest(in16)
+        cols = sorted({tuple(int(v) for v in p) for p in in16[:, :, :3].reshape(-1, 3)}, key=lambda c: 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2])
+        in_hi = np.array([*cols[-1], 255], np.uint8)
+        bodies = [in_a[gy * T:(gy + 1) * T, gx * T:(gx + 1) * T].copy() for gy in range(4) for gx in range(4)]
+        canons = {}
+        amp = 0 if edge_mode == "curb" else 2
+        inset = {"N": 2, "E": 2, "S": 2, "W": 2} if edge_mode == "curb" else {"N": 3, "E": 2, "S": 2, "W": 2}
+        for cm in AT.CANON:
+            if cm == 255:
+                continue
+            cell = np.empty((T, T, 4), np.uint8)
+            for ly in range(T):
+                for lx in range(T):
+                    d, eff = AT._depth_and_side(cm, lx, ly, inset, amp, 3.0, seed_no)
+                    if eff is None or d >= 1.0:
+                        cell[ly, lx] = in_dk[ly, lx] if (edge_mode == "curb" and eff == "N" and d < 2.0) else in16[ly, lx]
+                    elif d >= 0.0:
+                        cell[ly, lx] = in_dk2 if edge_mode == "curb" else in_dk[ly, lx]
+                    elif edge_mode == "curb" and d >= -1.6:
+                        cell[ly, lx] = in_hi if eff in ("N", "W") else in_dk[ly, lx]
+                    else:
+                        cell[ly, lx] = out16[ly, lx]
+            canons[cm] = cell
+        return canons, bodies
+
     ts = json.loads(TS_PATH.read_text(encoding="utf-8"))
     groups = {g["id"]: g for g in ts["autotileGroups"]}
-    road_of = {k: groups["beodeul_road_autotile"]["variantMap"][str(k)] for k in range(16)}
-    sand_of = {k: groups["beodeul_sand_autotile"]["variantMap"][str(k)] for k in range(16)}
+    legacy_map_p = ROOT / "tiledata/beodeul-ogv2-v2/legacy-map.json"
+    if legacy_map_p.is_file():
+        leg = json.loads(legacy_map_p.read_text(encoding="utf-8"))["autotiles"]
+        road_of = {k: leg["beodeul_road_autotile"]["variantMap"][str(k)] for k in range(16)}
+        sand_of = {k: leg["beodeul_sand_autotile"]["variantMap"][str(k)] for k in range(16)}
+    else:
+        road_of = {k: groups["beodeul_road_autotile"]["variantMap"][str(k)] for k in range(16)}
+        sand_of = {k: groups["beodeul_sand_autotile"]["variantMap"][str(k)] for k in range(16)}
+
+    v2_meadow_grp = groups.get("beodeul_meadow_4x4")
+    v2_meadow_tids = list(v2_meadow_grp["memberTileIds"]) if v2_meadow_grp else []
+    v2_meadow_64_p = ROOT / "tiledata/beodeul-ogv2-v2/pieces/bd-v2-ter-meadow-grass.png"
+    v2_meadow_64 = Image.open(v2_meadow_64_p).convert("RGBA") if v2_meadow_64_p.is_file() else None
+
+    def tile16_to_64(arr16):
+        im16 = Image.fromarray(arr16, "RGBA")
+        im64 = Image.new("RGBA", (64, 64))
+        for gy in range(4):
+            for gx in range(4):
+                im64.paste(im16, (gx * T, gy * T))
+        return im64
+
+    v2_paved_specs = []
+    for gid, part, default_piece, default_mode, seed_no in (
+        ("beodeul_road_autotile", "road", "bd-v2-ter-paving-road.png", "curb", 9101),
+        ("beodeul_plaza_autotile", "plaza", "bd-v2-ter-plaza-flagstone.png", "curb", 9209),
+        ("beodeul_sand_autotile", "track", "bd-v2-ter-sand-path.png", "soft", 9311),
+    ):
+        g = groups.get(gid)
+        piece_p = ROOT / "tiledata/beodeul-ogv2-v2/pieces" / default_piece
+        if g and g.get("phaseVariants") and piece_p.is_file():
+            pv_maps = g["phaseVariants"]["maps"]
+            body_tids = [pv_maps[p]["255"] for p in range(16)]
+            canon_tids = {m: g["variantMap"][str(m)] for m in AT.CANON if m != 255}
+            v2_paved_specs.append((gid, part, Image.open(piece_p).convert("RGBA"), default_mode, seed_no, body_tids, canon_tids))
+
     sheets = {key: tiles_of(path, cols) for key, (path, cols) in SOURCES.items()}
     city = sheets["tex_beodeul_city"]
     refs = {part: city[t].copy() for part, t in REF.items()}
@@ -164,11 +232,30 @@ def compose(spec, tex, trees):
                 rim = ~outside & ~masks["tex_beodeul_city"]["track"][sd] & near(outside)
                 pic[rim] = darker(body)[rim]
                 out["tex_beodeul_city"][sd] = pic
+        # 4) v2 4×4 풀밭 및 47-블롭 길·광장·모랫길 칸(59776~) 합성
+        if new["ground"] is not None and v2_meadow_tids:
+            for tid in v2_meadow_tids:
+                out["tex_beodeul_city"][tid] = new["ground"]
+        if v2_meadow_64 is not None and v2_paved_specs:
+            out_grass_64 = tile16_to_64(new["ground"]) if new["ground"] is not None else v2_meadow_64
+            for gid, part, def_in_64, def_mode, seed_no, body_tids, canon_tids in v2_paved_specs:
+                if new[part] is None and new["ground"] is None:
+                    continue
+                in_64 = tile16_to_64(new[part]) if new[part] is not None else def_in_64
+                emode = ("soft" if edge in ("soft", "plank") else "curb") if part == "road" else def_mode
+                canon_ims, body_ims = make_look_blob47(in_64, out_grass_64, emode, seed_no)
+                for idx_b, tid in enumerate(body_tids):
+                    out["tex_beodeul_city"][tid] = body_ims[idx_b]
+                for cm, tid in canon_tids.items():
+                    out["tex_beodeul_city"][tid] = canon_ims[cm]
         built[sid] = out
     # 바닥 재질만 실린 칸은 바닥 재질마다 한 벌(같은 바닥을 쓰는 겉모습이 나눠 쓴다), 길·광장 화소가 섞인 칸은 겉모습마다 한 벌.
-    members = set(road_of.values()) | set(sand_of.values())
+    v2_paved_all = {tid for *_rest, btids, ctids in v2_paved_specs for tid in [*btids, *ctids.values()]}
+    members = set(road_of.values()) | set(sand_of.values()) | v2_paved_all
     city_m = masks["tex_beodeul_city"]
-    has_ground = city_m["ground"].any((1, 2))
+    has_ground = city_m["ground"].any((1, 2)).copy()
+    for tid in v2_meadow_tids:
+        has_ground[tid] = True
     has_paved = city_m["road"].any((1, 2)) | city_m["plaza"].any((1, 2)) | city_m["track"].any((1, 2))
     for t in members: has_paved[t] = True
     ground_targets = [int(t) for t in np.nonzero(has_ground & ~has_paved)[0]]
@@ -263,13 +350,28 @@ def main():
     text = json.dumps(table, ensure_ascii=False, separators=(",", ":")) + "\n"
     surf = table["parts"]["surface"]["options"]; tr = table["parts"]["trees"]["options"]
     print(f"그림판 {im.size[0]}×{im.size[1]} · 칸 {len(cells)}(표 {table['count']}) · 바닥 겉모습 {len(surf)}(바닥 칸 {len(table['targets']['ground'])} · 길·광장 칸 {len(table['targets']['paved'])}) · 나무 수종 {len(tr)}")
+    counts_p = ROOT / "src/assets/bundledSheetCounts.json"
+    counts_doc = json.loads(counts_p.read_text(encoding="utf-8"))
+    counts_doc["tex_beodeul_looks"] = {"count": table["count"], "tilesPerRow": COLS}
+    counts_lines = ["{\n"] + [
+        f'  "{k}": {json.dumps(v, ensure_ascii=False)}' + (",\n" if i + 1 < len(counts_doc) else "\n")
+        for i, (k, v) in enumerate(counts_doc.items())
+    ] + ["}\n"]
+    counts_text = "".join(counts_lines)
     if args.check:
-        same = OUT_JSON.exists() and OUT_JSON.read_text(encoding="utf-8") == text and OUT_PNG.exists() and np.array_equal(np.array(Image.open(OUT_PNG).convert("RGBA")), np.array(im))
+        same = (
+            OUT_JSON.exists()
+            and OUT_JSON.read_text(encoding="utf-8") == text
+            and counts_p.read_text(encoding="utf-8") == counts_text
+            and OUT_PNG.exists()
+            and np.array_equal(np.array(Image.open(OUT_PNG).convert("RGBA")), np.array(im))
+        )
         print("같다" if same else "다르다 — 다시 구워야 한다")
         sys.exit(0 if same else 1)
     OUT_PNG.parent.mkdir(parents=True, exist_ok=True)
     im.save(OUT_PNG, optimize=True)
     OUT_JSON.write_text(text, encoding="utf-8")
+    counts_p.write_text(counts_text, encoding="utf-8")
     print(f"썼다: {OUT_PNG.relative_to(ROOT)} ({OUT_PNG.stat().st_size // 1024} KB) · {OUT_JSON.relative_to(ROOT)} ({len(text) // 1024} KB)")
 
 

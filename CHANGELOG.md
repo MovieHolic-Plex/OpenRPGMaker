@@ -6,6 +6,35 @@
 
 <!-- releases -->
 
+## 0.449.1 — 2026-11-29
+
+### 주요 변경
+
+- **editor,project,assets** — AI 출입구·문 연결 버그 11건 수정 및 beodeul_city 건물 문 좌표 14건 보정 (#5486) (`45d02f8`)
+- **editor** — accept Korean replace phrasing in the event line (#5453) (`707150e`)
+
+### 수정
+
+- **editor,project,assets** — AI 출입구·문 연결 버그 11건 수정 및 beodeul_city 건물 문 좌표 14건 보정 (#5486) (`45d02f8`)
+- **editor** — accept Korean replace phrasing in the event line (#5453) (`707150e`)
+
+## 0.449.0 — 2026-11-29
+
+### 주요 변경
+
+- **wizarding-world** — calibrate floors to Beodeul low-contrast standard and add object-gen-v2 terrain rules (#5479) (`4265cf0`)
+- **opening,battle** — blueprint camera drift, base-aware graft sources, boot warnings, restore backdrop fx frames (#5476) (`d4a7a73`)
+- **editor** — keep resource gallery scroll when selecting (#5467) (`5f720d4`)
+
+### 기능
+
+- **wizarding-world** — calibrate floors to Beodeul low-contrast standard and add object-gen-v2 terrain rules (#5479) (`4265cf0`)
+
+### 수정
+
+- **opening,battle** — blueprint camera drift, base-aware graft sources, boot warnings, restore backdrop fx frames (#5476) (`d4a7a73`)
+- **editor** — keep resource gallery scroll when selecting (#5467) (`5f720d4`)
+
 ## 0.448.1 — 2026-11-29
 
 ### 주요 변경

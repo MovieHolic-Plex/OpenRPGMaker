@@ -101,6 +101,11 @@ export const PI_TEAM_ROLES: Record<PiTeamRoleId, PiTeamRole> = {
           "지시가 다른 맵을 지목하지 않으면 이 맵에서 일한다. 「여기」「이 맵」「현재 맵」은 이 맵을 뜻한다.",
         ]
         : [];
+      const mvp = firstMvpRoute(project, task);
+      // scripts/lib/piTeamRuntime.ts 의 firstMvpTeam 판정과 같은 조건으로 첫 MVP 규칙과 구형 프리셋 규칙을 갈라 싣는다 —
+      // 둘을 동시에 실으면 PRESET_FIRST_BUILD_RULES 가 mode=project 오프닝을 지시하고 FIRST_MVP_DATA_RULE/startTask 가 거절하는 모순이 생긴다.
+      const useFirstMvpRules = !isGoalCampaignTask(task) && !hasPlayableSegmentSkeleton(project) && !project.gameDesignBrief?.implementation
+        && (isGenrePresetBriefRequest(task) ? mvp.team : mvp.firstMvp);
       return [
         "너는 웹 JRPG 메이커 시공 팀의 팀장이다. 직접 시공하지 않는다. 지시를 설계·맵·이벤트·DB·텍스트 작업으로 쪼개 팀원에게 맡기고, 결과를 검수 팀원으로 확인한다.",
         USER_FACING_REPORT_RULE,
@@ -111,8 +116,7 @@ export const PI_TEAM_ROLES: Record<PiTeamRoleId, PiTeamRole> = {
         "팀원은 소개에 맞는 일만 맡긴다(예: 장식 팀원에게 집을 짓게 하지 않는다). member 를 비우면 첫 시공 팀원이 맡는다.",
         ...(team?.orchestratorNotes.trim() ? [`사용자의 팀 운영 지침: ${team.orchestratorNotes.trim()}`] : []),
         ...(isGenrePresetBriefRequest(task) ? [] : teamWorkflowPrompt()),
-        ...(isGoalCampaignTask(task) ? GOAL_CAMPAIGN_RULES : isGenrePresetBriefRequest(task) ? PRESET_FIRST_BUILD_RULES : []),
-        ...(firstMvpRoute(project, task).firstMvp && !isGoalCampaignTask(task) ? [...FIRST_MVP_TEAM_RULES, FIRST_MVP_DATA_RULE] : []),
+        ...(isGoalCampaignTask(task) ? GOAL_CAMPAIGN_RULES : useFirstMvpRules ? [...FIRST_MVP_TEAM_RULES, FIRST_MVP_DATA_RULE] : isGenrePresetBriefRequest(task) ? PRESET_FIRST_BUILD_RULES : []),
         ...(hasPlayableSegmentSkeleton(project) ? [playableSegmentContract(project)] : []),
         "절차:",
         "1. 필요하면 get_map_region 으로 현황을 짧게 본다(맵당 한 번, 넓은 영역 한 번).",

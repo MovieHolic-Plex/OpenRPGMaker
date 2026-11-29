@@ -2,6 +2,7 @@
 // 여기 규칙은 글 한 줄을 보고 참·거짓만 낸다. 한 요청의 결정은 intent.ts 가 한 번 모으고, 다른 파일은 readers.ts 로 읽는다.
 import type { Project } from "@/project/types";
 import { type GameBlueprint } from "@/project/gameBlueprint";
+import { isGenrePresetBriefRequest } from "@/ai/genrePresetBrief";
 import { PLACE_BUILD_WORDS } from "./place";
 
 const GAME = "게임|game|RPG|알피지";
@@ -56,6 +57,7 @@ export function wholeGameAsk(text: string): { readonly asked: boolean; readonly 
   const made = gameIsMade(text, form) || MAKE_THEN_GAME.test(text);
   if (SINGLE_PLACE.test(text) && !GAME_THEN_MAKE.test(text)) return no("asks for one room or map only");
   if (made) return yes("asks to make a game");
+  if (isGenrePresetBriefRequest(text)) return yes("confirmed genre preset brief — starts a game");
   if (form.into) return { asked: true, why: "asks to make it into a game («… 게임으로 만들어»)", into: true };
   if (START_GENRE_POSTER.test(text.trimStart())) return { asked: true, why: "first-screen poster request («사용자 의도 + 선택한 시작 장르») — starts a game", into: true };
   if (AS_A_GAME.test(text)) return yes("ends with «… as a game»");

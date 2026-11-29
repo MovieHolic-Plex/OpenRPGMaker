@@ -151,10 +151,10 @@ export const COMPOSE_STEAMPUNK_CITY_MAP_TOOL: ToolDefinition = {
   },
 };
 
-function gateEvent(id: string, name: string, at: Cell, to: { mapId: string; x: number; y: number }): GameEvent {
+function gateEvent(id: string, name: string, at: Cell, to: { mapId: string; x: number; y: number; direction?: "up" | "down" | "left" | "right" }): GameEvent {
   return {
     id, x: at.x, y: at.y, name, trigger: { kind: "playerTouch" }, commands: [],
-    pages: [{ id: `${id}_page`, name, conditions: [], graphic: { transparent: true }, trigger: { kind: "playerTouch" }, priority: "below", overlapForbidden: false, movement: { type: "fixed", speed: 3, frequency: 3 }, commands: [{ kind: "transfer", mapId: to.mapId as MapId, x: to.x, y: to.y, fade: "black" }] }],
+    pages: [{ id: `${id}_page`, name, conditions: [], graphic: { transparent: true }, trigger: { kind: "playerTouch" }, priority: "below", overlapForbidden: false, movement: { type: "fixed", speed: 3, frequency: 3 }, commands: [{ kind: "transfer", mapId: to.mapId as MapId, x: to.x, y: to.y, ...(to.direction ? { direction: to.direction } : {}), fade: "black" }] }],
   } as GameEvent;
 }
 function uniqueEventId(project: Project, base: string): string {
@@ -238,8 +238,8 @@ export const LINK_STEAMPUNK_INTERIOR_TOOL: ToolDefinition = {
     if (olds.length) outer.events = (outer.events ?? []).filter((e) => !olds.includes(e));
     if (taken.length) interior.events = (interior.events ?? []).filter((e) => !taken.includes(e));
     const enter: string[] = [], leave: string[] = [];
-    for (const c of fronts) { const id = uniqueEventId(draft, `ev_sp_enter_${interiorId.replace(/[^a-z0-9]+/gi, "_")}`); enter.push(id); outer.events = [...(outer.events ?? []), gateEvent(id, `${interior.name} 들어가기`, c, { mapId: interiorId, ...inLanding })]; }
-    for (const c of exit.cells) { const id = uniqueEventId(draft, `ev_sp_exit_${interiorId.replace(/[^a-z0-9]+/gi, "_")}`); leave.push(id); interior.events = [...(interior.events ?? []), gateEvent(id, `${outer.name} 로 나가기`, c, { mapId, ...outLanding })]; }
+    for (const c of fronts) { const id = uniqueEventId(draft, `ev_sp_enter_${interiorId.replace(/[^a-z0-9]+/gi, "_")}`); enter.push(id); outer.events = [...(outer.events ?? []), gateEvent(id, `${interior.name} 들어가기`, c, { mapId: interiorId, ...inLanding, direction: "up" })]; }
+    for (const c of exit.cells) { const id = uniqueEventId(draft, `ev_sp_exit_${interiorId.replace(/[^a-z0-9]+/gi, "_")}`); leave.push(id); interior.events = [...(interior.events ?? []), gateEvent(id, `${outer.name} 로 나가기`, c, { mapId, ...outLanding, direction: "down" })]; }
     const node = extractTreeNode(draft.mapTree, interiorId as MapId);
     if (node && !insertTreeNode(draft.mapTree, node, mapId as MapId)) insertTreeNode(draft.mapTree, node, "");
     return {

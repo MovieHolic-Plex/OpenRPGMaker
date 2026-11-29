@@ -50,11 +50,13 @@ export async function run(argv: string[]): Promise<number> {
 
   if (stage === "verify") {
     const hasPal = hasPaletteArg(rest);
+    const isTerrain = rest.includes("--terrain");
+    const defaultPal = isTerrain ? join(SUBREPO, "palettes/beodeul-ground.json") : DEFAULT_PALETTE;
     const hasNoBlack = rest.includes("--no-pure-black");
     return runPy([
       "verify",
       ...rest,
-      ...(hasPal ? [] : ["--palette", DEFAULT_PALETTE]),
+      ...(hasPal ? [] : ["--palette", defaultPal]),
       ...(hasNoBlack ? [] : ["--no-pure-black"]),
     ]);
   }
@@ -99,14 +101,14 @@ for b in seed["batches"]:
         sys.stderr.write(f"[object-gen-v2 ledger] missing expected PNGs in {b['id']}: {missing_ids[:10]}\\n")
         raise SystemExit(1)
 
-# 2) Map sprite stem -> actual PNG generator script (exclude pack_*/bake_*/assemble*/render_*/build_map* scripts)
-NON_GEN_PREFIXES = ("pack_", "bake_", "assemble", "build_map", "build_autotile", "autotile_", "render_", "run_all")
+# 2) Map sprite stem -> actual PNG generator script (exclude pack_*/bake_*/apply_*/assemble*/render_*/build_map* scripts)
+NON_GEN_PREFIXES = ("pack_", "bake_", "apply_", "assemble", "build_map", "build_autotile", "autotile_", "render_", "run_all")
 script_candidates = []
 for sc_dir in sorted((root / "scripts/content").glob("*")):
     if not sc_dir.is_dir() or sc_dir.name in ("dungeon-pilot", "fable-vs-carbon"):
         continue
     for py in sorted(sc_dir.rglob("*.py")):
-        if py.name.startswith(NON_GEN_PREFIXES):
+        if py.name == "bake.py" or py.name.startswith(NON_GEN_PREFIXES):
             continue
         txt = py.read_text(encoding="utf-8", errors="ignore")
         writes_png = (".save(" in txt) or ("save_png" in txt) or ("Image.fromarray" in txt)
