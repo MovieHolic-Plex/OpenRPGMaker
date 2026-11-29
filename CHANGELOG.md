@@ -6,6 +6,21 @@
 
 <!-- releases -->
 
+## 0.455.0 — 2026-11-29
+
+### 주요 변경
+
+- **editor** — WFC region fill brush with forest density styles (#5443) (`5f5dcce`)
+- **fallen-star,runtime** — craft shop UI, facesets, dialogue registers, cult fanatic art, brazier quiz & flame animation (#5510) (`90d5240`)
+
+### 기능
+
+- **editor** — WFC region fill brush with forest density styles (#5443) (`5f5dcce`)
+
+### 수정
+
+- **fallen-star,runtime** — craft shop UI, facesets, dialogue registers, cult fanatic art, brazier quiz & flame animation (#5510) (`90d5240`)
+
 ## 0.454.0 — 2026-11-29
 
 ### 주요 변경
