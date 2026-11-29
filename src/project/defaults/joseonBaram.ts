@@ -10,6 +10,7 @@ import { bundledJson } from "./bundledJson";
 /** 번들 정의 JSON — 처음 쓸 때 읽는다(bundledJson.ts). 칸 수·한 줄 폭은 같은 굽기가 쓰는 작은 시트 메타(`joseonBaramSheet.json`)에서 읽는다. */
 const data = () => bundledJson("joseonBaramTileset");
 import references from "@/assets/joseonBaramReferences.json" with { type: "json" };
+import { settleThemeBundleTail, type RelocationProject } from "./localTailRelocation";
 import type { AutotileGroup, PassFlag, StructureKitDef, TileAiMetadata, TileGroupMetadata, TilesetDef } from "../types";
 import type { TilesetReferenceCategory } from "../tilesetReferences";
 
@@ -81,12 +82,52 @@ export function ensureJoseonBaramReferences(tileset: TilesetDef): boolean {
  * 번들 배포 뒤 시트는 칸 끝에만 덧붙인다 — 앞 칸 번호가 바뀌면 이미 칠한 맵이 달라진다(동결 장부 tiledata/joseon-village/frozen-layout.json 이 해시로 지킨다).
  * 열 수(tilesPerRow)는 판이 늘면 바뀔 수 있다(64 → 128): 칸 번호는 그대로이고 시트 그림 안의 칸 위치만 달라진다. 칸이 더 적은 사본은 표를 번들 것으로 바꾸되 저자 부품·묶음·오토타일은 지킨다.
  */
-export function ensureJoseonBaramTileset(tileset: TilesetDef): boolean {
+const isOwnedJoseonId = (id: string): boolean => id.startsWith(JOSEON_BARAM_PREFIX) || id.startsWith("jb_");
+
+function joseonShapeSignature(
+  t: Pick<TilesetDef, "priority" | "passability" | "tileMeta" | "tileGroups" | "autotileGroups" | "animationStrips" | "structureKits">,
+  limit = t.priority.length,
+): string {
+  let out = "";
+  for (let i = 0; i < Math.min(limit, t.priority.length); i++) {
+    const m = t.tileMeta?.[i];
+    out += (t.priority[i] === "upper" ? "u" : "l") + (t.passability[i]?.up ? "1" : "0") + (m?.locked ? "k" : "");
+  }
+  const ownedAutotiles = (t.autotileGroups ?? []).filter((g) => isOwnedJoseonId(g.id)).length;
+  const ownedKits = (t.structureKits ?? []).filter((k) => isOwnedJoseonId(k.id)).length;
+  return `${out}|${ownedAutotiles}|${t.animationStrips?.length ?? 0}|${ownedKits}`;
+}
+
+let joseonBundledShape: string | undefined;
+function joseonBundleShape(): string {
+  return joseonBundledShape ??= joseonShapeSignature({
+    priority: data().priority as ("lower" | "upper")[],
+    passability: data().passability as PassFlag[],
+    tileMeta: data().tileMeta as TileAiMetadata[],
+    tileGroups: data().tileGroups as unknown as TileGroupMetadata[],
+    autotileGroups: data().autotileGroups as unknown as AutotileGroup[],
+    animationStrips: data().animationStrips,
+    structureKits: data().structureKits as unknown as StructureKitDef[],
+  });
+}
+
+export function ensureJoseonBaramTileset(tileset: TilesetDef, project?: RelocationProject): boolean {
   if (tileset.id !== JOSEON_BARAM_ID || tileset.image.type !== "bundled" || tileset.image.id !== JOSEON_BARAM_TEXTURE) return false;
   let changed = false;
   if (tileset.family !== JOSEON_BARAM_FAMILY) { tileset.family = JOSEON_BARAM_FAMILY; changed = true; }
   const shippedAutotiles = (data().autotileGroups as unknown as AutotileGroup[]);
   const sheetCopy = tileset.autotileGroups?.some(group => shippedAutotiles.some(ship => ship.id === group.id)) ?? false;
+  if (sheetCopy && tileset.tilesPerRow === sheet.tilesPerRow) {
+    const tail = settleThemeBundleTail(tileset, project, {
+      count: sheet.count,
+      fresh: createJoseonBaramTileset,
+      owned: isOwnedJoseonId,
+      ownedGroup: (id) => id.startsWith("jb:") || isOwnedJoseonId(id),
+      signature: joseonShapeSignature,
+      bundleSignature: joseonBundleShape,
+    });
+    if (tail !== undefined) return mergeShippedKits(tileset) || tail || changed;
+  }
   if (sheetCopy && tileset.count > sheet.count) return changed;
   if (sheetCopy && tileset.count === sheet.count) return mergeShippedKits(tileset) || changed;
   const fresh = createJoseonBaramTileset();

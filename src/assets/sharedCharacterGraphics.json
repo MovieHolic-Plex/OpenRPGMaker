@@ -3322,6 +3322,246 @@
       "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people4#7."
     },
     {
+      "textureKey": "tex_oprn_charset_fantasy_people5",
+      "characterIndex": 0,
+      "label": "장미 에메랄드 왕녀",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "role": "공주·왕녀"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-fantasy-people3-00",
+      "quality": "exact",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people5#0."
+    },
+    {
+      "textureKey": "tex_oprn_charset_fantasy_people5",
+      "characterIndex": 1,
+      "label": "왕국 근위대장",
+      "attributes": {
+        "kind": "사람",
+        "age": "중년",
+        "gender": "남성",
+        "role": "근위대장·기사단장"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-fantasy-people3-01",
+      "quality": "exact",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people5#1."
+    },
+    {
+      "textureKey": "tex_oprn_charset_fantasy_people5",
+      "characterIndex": 2,
+      "label": "왕국 재상",
+      "attributes": {
+        "kind": "사람",
+        "age": "노년",
+        "gender": "남성",
+        "role": "재상·대신"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-fantasy-people3-02",
+      "quality": "exact",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people5#2."
+    },
+    {
+      "textureKey": "tex_oprn_charset_fantasy_people5",
+      "characterIndex": 3,
+      "label": "성문 경비병",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "경비병·문지기"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-fantasy-people3-03",
+      "quality": "exact",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people5#3."
+    },
+    {
+      "textureKey": "tex_oprn_charset_fantasy_people5",
+      "characterIndex": 4,
+      "label": "은발 저택 노집사",
+      "attributes": {
+        "kind": "사람",
+        "age": "노년",
+        "gender": "남성",
+        "role": "집사·시종장"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-fantasy-people3-04",
+      "quality": "exact",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people5#4."
+    },
+    {
+      "textureKey": "tex_oprn_charset_fantasy_people5",
+      "characterIndex": 5,
+      "label": "홍련 화염 마도사",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "화염 마법사"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-fantasy-people3-05",
+      "quality": "exact",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people5#5."
+    },
+    {
+      "textureKey": "tex_oprn_charset_fantasy_people5",
+      "characterIndex": 6,
+      "label": "빙결 수정 마녀",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "role": "빙결 마도사·마녀"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-fantasy-people3-06",
+      "quality": "exact",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people5#6."
+    },
+    {
+      "textureKey": "tex_oprn_charset_fantasy_people5",
+      "characterIndex": 7,
+      "label": "뇌전 마도 술사",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "뇌전 술사·마검사"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-fantasy-people3-07",
+      "quality": "exact",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people5#7."
+    },
+    {
+      "textureKey": "tex_oprn_charset_fantasy_people6",
+      "characterIndex": 0,
+      "label": "전통 뿔 소환사 소녀",
+      "attributes": {
+        "kind": "사람",
+        "age": "어린이",
+        "gender": "여성",
+        "role": "소환사 소녀"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-fantasy-people3-08",
+      "quality": "exact",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people6#0."
+    },
+    {
+      "textureKey": "tex_oprn_charset_fantasy_people6",
+      "characterIndex": 1,
+      "label": "마법 도서관 사서",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "role": "사서·학자"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-fantasy-people3-09",
+      "quality": "exact",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people6#1."
+    },
+    {
+      "textureKey": "tex_oprn_charset_fantasy_people6",
+      "characterIndex": 2,
+      "label": "성좌 연금술사",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "연금술사·학자"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-fantasy-people3-10",
+      "quality": "exact",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people6#2."
+    },
+    {
+      "textureKey": "tex_oprn_charset_fantasy_people6",
+      "characterIndex": 3,
+      "label": "그림자 암살 자객",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "자객·닌자"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-fantasy-people3-11",
+      "quality": "exact",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people6#3."
+    },
+    {
+      "textureKey": "tex_oprn_charset_fantasy_people6",
+      "characterIndex": 4,
+      "label": "방랑 카드 도박사",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "도박사·방랑객"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-fantasy-people3-12",
+      "quality": "exact",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people6#4."
+    },
+    {
+      "textureKey": "tex_oprn_charset_fantasy_people6",
+      "characterIndex": 5,
+      "label": "황야 현상금 사냥꾼",
+      "attributes": {
+        "kind": "사람",
+        "age": "중년",
+        "gender": "남성",
+        "role": "현상금 사냥꾼·총잡이"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-fantasy-people3-13",
+      "quality": "exact",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people6#5."
+    },
+    {
+      "textureKey": "tex_oprn_charset_fantasy_people6",
+      "characterIndex": 6,
+      "label": "할리퀸 궁정 광대",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "궁정 광대·곡예사"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-fantasy-people3-14",
+      "quality": "exact",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people6#6."
+    },
+    {
+      "textureKey": "tex_oprn_charset_fantasy_people6",
+      "characterIndex": 7,
+      "label": "인자한 마을 촌장",
+      "attributes": {
+        "kind": "사람",
+        "age": "노년",
+        "gender": "남성",
+        "role": "촌장·마을 장로"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-fantasy-people3-15",
+      "quality": "exact",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people6#7."
+    },
+    {
       "textureKey": "tex_oprn_charset_scarloxy_people15",
       "characterIndex": 0,
       "label": "열혈 에이스 카이",
@@ -5768,6 +6008,182 @@
         "age": "청년",
         "gender": "남성",
         "role": "왕자·왕세자"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-fantasy-people3-00",
+      "label": "장미 에메랄드 왕녀",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people5#0.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "role": "공주·왕녀"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-fantasy-people3-01",
+      "label": "왕국 근위대장",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people5#1.",
+      "attributes": {
+        "kind": "사람",
+        "age": "중년",
+        "gender": "남성",
+        "role": "근위대장·기사단장"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-fantasy-people3-02",
+      "label": "왕국 재상",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people5#2.",
+      "attributes": {
+        "kind": "사람",
+        "age": "노년",
+        "gender": "남성",
+        "role": "재상·대신"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-fantasy-people3-03",
+      "label": "성문 경비병",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people5#3.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "경비병·문지기"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-fantasy-people3-04",
+      "label": "은발 저택 노집사",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people5#4.",
+      "attributes": {
+        "kind": "사람",
+        "age": "노년",
+        "gender": "남성",
+        "role": "집사·시종장"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-fantasy-people3-05",
+      "label": "홍련 화염 마도사",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people5#5.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "화염 마법사"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-fantasy-people3-06",
+      "label": "빙결 수정 마녀",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people5#6.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "role": "빙결 마도사·마녀"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-fantasy-people3-07",
+      "label": "뇌전 마도 술사",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people5#7.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "뇌전 술사·마검사"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-fantasy-people3-08",
+      "label": "전통 뿔 소환사 소녀",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people6#0.",
+      "attributes": {
+        "kind": "사람",
+        "age": "어린이",
+        "gender": "여성",
+        "role": "소환사 소녀"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-fantasy-people3-09",
+      "label": "마법 도서관 사서",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people6#1.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "role": "사서·학자"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-fantasy-people3-10",
+      "label": "성좌 연금술사",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people6#2.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "연금술사·학자"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-fantasy-people3-11",
+      "label": "그림자 암살 자객",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people6#3.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "자객·닌자"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-fantasy-people3-12",
+      "label": "방랑 카드 도박사",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people6#4.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "도박사·방랑객"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-fantasy-people3-13",
+      "label": "황야 현상금 사냥꾼",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people6#5.",
+      "attributes": {
+        "kind": "사람",
+        "age": "중년",
+        "gender": "남성",
+        "role": "현상금 사냥꾼·총잡이"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-fantasy-people3-14",
+      "label": "할리퀸 궁정 광대",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people6#6.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "궁정 광대·곡예사"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-fantasy-people3-15",
+      "label": "인자한 마을 촌장",
+      "note": "2026-11-29 FantasyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_fantasy_people6#7.",
+      "attributes": {
+        "kind": "사람",
+        "age": "노년",
+        "gender": "남성",
+        "role": "촌장·마을 장로"
       }
     },
     {

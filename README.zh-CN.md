@@ -72,6 +72,7 @@
 
 自 2026 年 10 月初首次公开以来加入的内容：
 
+- 🔌 **沙盒插件系统。** 无需原生 JS 猴子补丁，用运行在隔离 QuickJS-wasm 沙盒中的单文件 TypeScript 插件扩展游戏与编辑器。支持贴合游戏主题的 HUD 叠加层与菜单标签、自定义事件指令、战斗/商店/地图钩子、多周目元存档，以及编辑器自定义标签与检查器。内置 10 款入门模板插件（冲刺体力、战斗连击、肉鸽遗物、成就、速通计时器、悬赏板等），并支持通过素材商店打包分享。
 - 🎮 **手机和平板也能玩。** 导出的游戏支持触屏操作：屏幕摇杆、点击行走和对话、适合手指的菜单，并会根据竖屏或横屏调整布局。OPRN PLAY 上的游戏支持云存档。
 - 🎵 **助手帮你挑素材。** 按场景和氛围搜索素材商店，安装音乐并接到你的地图上。它还能阅读玩家对你游戏的评价，起草回复，撰写更新公告。
 - 🏰 **主题地下城。** 森林、冰窟、沼泽、金字塔、熔岩、矿坑、地下墓穴、法师之塔等，带楼梯、拉杆、关卡门和首领房间。
@@ -86,6 +87,7 @@
 |---|---|
 | 🤖 **AI 助手** | 用自然语言生成地图、村庄、室内、地下城、事件和对话。使用 Google（Gemini）或 ChatGPT（Codex）账号登录，无需 API 密钥。 |
 | 🛒 **素材商店** | [store.openrpgmaker.com](https://store.openrpgmaker.com/?lang=zh) 上的免费图块集、行走角色、立绘和音乐。可在编辑器里搜索，桌面版一键安装。也可以分享你自己的作品。 |
+| 🔌 **插件系统** | 运行在 QuickJS-wasm 沙盒中的单文件 TypeScript 插件，具备显式权限、声明式 HUD 与菜单 UI、10 款内置入门模板、编辑器扩展以及素材商店打包支持。 |
 | 🎨 **像素世界** | 罗马风港口城市、朝鲜时代村庄、日本城市、魔法学校、温馨室内和主题地下城。 |
 | 🗺️ **完整编辑器** | 分层图块地图、高度与悬崖、世界地图、角色/技能/道具/敌人数据库，以及带开关、变量和分支的经典事件指令列表。 |
 | 🎬 **演出效果** | 动态标题画面、开场动画、镜头运动、遮幅黑边、视差背景，以及拥有 16 种表情的对话立绘。 |
@@ -179,6 +181,7 @@ npm test                 # 单元测试（在 GitHub CI 上运行。本地未设
 ```
 
 - 架构、数据与编辑器文档位于 [`openwiki/`](openwiki/)（目前为韩语）——请从 [`openwiki/quickstart.md`](openwiki/quickstart.md) 和 [`openwiki/PROJECT_WIKI.md`](openwiki/PROJECT_WIKI.md) 开始。
+- 插件开发与架构指南（QuickJS-wasm 沙盒、`definePlugin(...)` TypeScript API、Phase 1–4 钩子、声明式 UI DSL 与 10 款入门模板）见 [`openwiki/plugins.md`](openwiki/plugins.md)（韩语）。
 - 编程智能体请先阅读 [`AGENTS.md`](AGENTS.md)。
 - 技术栈：Phaser + 原生 TypeScript DOM、SQLite 项目文件夹、Electron 桌面外壳。
 - 世界地图地点图标在单独的公开仓库 [oprn-worldmap-kit](https://github.com/MovieHolic-Plex/oprn-worldmap-kit) 里。

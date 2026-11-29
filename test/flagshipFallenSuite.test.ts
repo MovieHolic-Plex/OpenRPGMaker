@@ -29,6 +29,7 @@ import { FALLEN_SKILL_FX } from "@/project/flagship/fallen/pixelfx";
 import { runTool } from "@/editor/tools/toolRunner";
 import type { ToolContext } from "@/editor/tools/types";
 import { createBeodeulCityTileset } from "@/project/defaults/beodeulCity";
+import { isBeodeulSandPathLabel } from "@/project/flagship/fallen/forestMaps";
 
 describe("fallenAct2PierceWound", () => {
   isolateTimers();
@@ -761,6 +762,14 @@ describe("tileEffectPageMovement", () => {
         expect(page?.animationType).toBe("fixedGraphic");
         expect(page?.movement).toMatchObject({ type: "fixed", speed: expect.any(Number), frequency: expect.any(Number) });
       }
+    });
+
+    it("recognizes both legacy and v2 Beodeul sand-path tile labels for forest trail guards", () => {
+      expect(isBeodeulSandPathLabel("버들항 · 모랫길 오토타일 · 외딴 한 칸")).toBe(true);
+      expect(isBeodeulSandPathLabel("버들항 v2 바닥 · 버들항 모랫길 (모양 55)")).toBe(true);
+      expect(isBeodeulSandPathLabel("버들항 v2 바닥 · 버들항 모랫길 속칸 (1,3)")).toBe(true);
+      expect(isBeodeulSandPathLabel("버들항 · 풀밭")).toBe(false);
+      expect(isBeodeulSandPathLabel(undefined)).toBe(false);
     });
   });
 });

@@ -202,6 +202,22 @@ export const FANTASY_PEOPLE_PORTRAIT_SETS: readonly {
   { stem: "fp-golden-lion-king", name: "황금 사자 국왕", faceId: "generated-faceset-missing-fantasy-people2-13" },
   { stem: "fp-sapphire-high-queen", name: "사파이어 왕비", faceId: "generated-faceset-missing-fantasy-people2-14" },
   { stem: "fp-azure-crown-prince", name: "푸른 왕세자", faceId: "generated-faceset-missing-fantasy-people2-15" },
+  { stem: "fp-rose-emerald-princess", name: "장미 에메랄드 왕녀", faceId: "generated-faceset-missing-fantasy-people3-00" },
+  { stem: "fp-royal-guard-captain", name: "왕국 근위대장", faceId: "generated-faceset-missing-fantasy-people3-01" },
+  { stem: "fp-grand-chancellor-vizier", name: "왕국 재상", faceId: "generated-faceset-missing-fantasy-people3-02" },
+  { stem: "fp-town-halberd-sentry", name: "성문 경비병", faceId: "generated-faceset-missing-fantasy-people3-03" },
+  { stem: "fp-silver-manor-butler", name: "은발 저택 노집사", faceId: "generated-faceset-missing-fantasy-people3-04" },
+  { stem: "fp-crimson-pyromancer", name: "홍련 화염 마도사", faceId: "generated-faceset-missing-fantasy-people3-05" },
+  { stem: "fp-frost-crystal-sorceress", name: "빙결 수정 마녀", faceId: "generated-faceset-missing-fantasy-people3-06" },
+  { stem: "fp-storm-thunder-caller", name: "뇌전 마도 술사", faceId: "generated-faceset-missing-fantasy-people3-07" },
+  { stem: "fp-emerald-horn-summoner", name: "전통 뿔 소환사 소녀", faceId: "generated-faceset-missing-fantasy-people3-08" },
+  { stem: "fp-arcane-librarian-scholar", name: "마법 도서관 사서", faceId: "generated-faceset-missing-fantasy-people3-09" },
+  { stem: "fp-celestial-alchemist", name: "성좌 연금술사", faceId: "generated-faceset-missing-fantasy-people3-10" },
+  { stem: "fp-shadow-assassin-blade", name: "그림자 암살 자객", faceId: "generated-faceset-missing-fantasy-people3-11" },
+  { stem: "fp-scarlet-dice-gambler", name: "방랑 카드 도박사", faceId: "generated-faceset-missing-fantasy-people3-12" },
+  { stem: "fp-desert-bounty-hunter", name: "황야 현상금 사냥꾼", faceId: "generated-faceset-missing-fantasy-people3-13" },
+  { stem: "fp-harlequin-court-jester", name: "할리퀸 궁정 광대", faceId: "generated-faceset-missing-fantasy-people3-14" },
+  { stem: "fp-village-mayor-elder", name: "인자한 마을 촌장", faceId: "generated-faceset-missing-fantasy-people3-15" },
 ];
 const fantasyPeoplePortraits = FANTASY_PEOPLE_PORTRAIT_SETS.flatMap((set) => {
   const setId = `shared-${set.stem}-expressions`;
