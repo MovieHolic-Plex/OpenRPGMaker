@@ -141,7 +141,7 @@ export function syncPlayerAutoPose(scene: PlaySceneContext): void {
       if (applyPoseSlotFrame(scene, sheets.combatTextureKey, 1, pattern)) return;
     }
     if (combat.skillCharge) {
-      const held = combat.skillCharge.heldMs;
+      const held = combat.skillCharge.heldMs ?? 0;
       const pattern = held < 200 ? 0 : held < 500 ? 1 : 2;
       if (applyPoseSlotFrame(scene, sheets.combatTextureKey, 6, pattern)) return;
     }
