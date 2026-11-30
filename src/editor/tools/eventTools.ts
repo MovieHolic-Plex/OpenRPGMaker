@@ -15,8 +15,6 @@ import { CONFIGURE_OBJECT_BEHAVIOR, PURSUIT_SCHEMA, parsePursuit } from "./horro
 //              / duplicate_event / remove_event / move_event.
 
 import { findShadowedPages, shadowedPageWarnings } from "@/project/eventPageShadow";
-import { genreLockCharsetCatalogFilter, genreLockLimitsCharsets } from "@/project/genreLockCharsets";
-import { npcGraphicCatalogIsFiltered, withNpcGraphicCatalogFilter } from "@/assets/charsetQuery";
 import { EVENT_ANIMATION_TYPES } from "@/project/types";
 import { projectSetterShadowedPages } from "@/project/eventPageSetterShadow";
 import { nestedCommandLists } from "@/project/authoredCommandIndex";
@@ -74,7 +72,6 @@ import {
   resolveGraphicQuery,
   usedCharsetGraphicKeysOnMap,
   usedCharsetGraphicKeysOnMapCount,
-  usedCharsetGraphicKeysOnProject,
   type GraphicSpec,
 } from "./eventCompile";
 import { normalizeLowLevelCommandArray, validateLowLevelCommandArray } from "./commandArgs";
@@ -1729,29 +1726,16 @@ const placeNpc: ToolDefinition = {
     const specQuery = "query" in graphicSpec ? graphicSpec.query : undefined;
     const recurring = specQuery !== undefined && !('selectionId' in graphicSpec) ? recurringCharacterLook(draft, map.id, name) : undefined;
     if (recurring) normalizationWarnings.push(`같은 인물 '${name}' 이 ${recurring.mapId} 에 이미 있어 그 외형을 그대로 썼습니다(graphic.query "${specQuery}" 대신). 다른 모습이 의도라면 graphic 을 sprite 로 명시하세요.`);
-    // 허용 칩이 적은 장르 잠금 아래에서는 다른 맵에 선 다른 인물의 칩도 피한다(같은 사람은 recurring 이 같은 모습을 준다).
-    const avoidKeys = genreLockLimitsCharsets(draft) ? usedCharsetGraphicKeysOnProject(draft, name) : usedCharsetGraphicKeysOnMap(map);
-    // toolRunner(조수 경로) 밖에서 직접 place_npc 를 불러도 project.system.peopleChipLock / genreLock 이 걸려 있으면 허용 화풍 안에서 고른다.
-    const directStyleFilter = npcGraphicCatalogIsFiltered() ? undefined : genreLockCharsetCatalogFilter(draft);
-    const resolveDirectGraphic = () => resolveGraphic(graphicSpec, {
+    const avoidKeys = usedCharsetGraphicKeysOnMap(map);
+    const graphic = recurring?.graphic ?? resolveGraphic(graphicSpec, {
       avoidKeys,
       seed: `${map.id}:${name}:${x},${y}`,
       overrides: draft.charsetLabels,
     });
-    const graphic = recurring?.graphic ?? (directStyleFilter
-      ? withNpcGraphicCatalogFilter(directStyleFilter, resolveDirectGraphic)
-      : resolveDirectGraphic());
-    // 같은 칩이 한 맵에 3번째로 나오면 알린다(poke-adv-lock-1 #8: 허용 칩이 적은 잠금 아래에서 NPC 가 한 칩으로 몰렸다). 막지 않고, 다른 인물 칩을 고르게 한다.
+    // 같은 칩이 한 맵에 3번째로 나오면 알린다(poke-adv-lock-1 #8). 막지 않고, 다른 인물 칩을 고르게 한다.
     if (!graphic.transparent && graphic.sprite?.id) {
       const sameChip = usedCharsetGraphicKeysOnMapCount(map, graphic);
       if (sameChip >= 2) normalizationWarnings.push(`같은 걷기 칩(${graphic.sprite.id}#${decodeCharsetFrameIndex(typeof graphic.pattern === "number" ? graphic.pattern : 0).characterIndex})이 이 맵에 이미 ${sameChip}명 있어 ${sameChip + 1}번째가 됩니다 — 한 화면에 같은 얼굴이 셋 이상이면 어색합니다. list_npc_graphics 로 다른 인물 칩을 골라 graphic 으로 주세요(query 를 생략하거나 "villager" 로 두면 쓰이지 않은 칩이 먼저 골라집니다).`);
-    }
-    // 허용 칩이 적은 잠금(현대 연애): 다른 인물이 이미 쓴 칩을 직접 골랐으면(맵이 달라도) 알린다 — 칸이 모자라 어쩔 수 없을 때까지는 다른 칸을 쓰게 한다(2026-10-16 연애 첫 실측: 서로 다른 인물 셋이 같은 칩).
-    if (!graphic.transparent && graphic.sprite?.id && !recurring && genreLockLimitsCharsets(draft)) {
-      const key = `${graphic.sprite.id}#${decodeCharsetFrameIndex(typeof graphic.pattern === "number" ? graphic.pattern : 0).characterIndex}`;
-      if (usedCharsetGraphicKeysOnProject(draft, name).has(key)) {
-        normalizationWarnings.push(`이 칩(${key})은 이미 다른 인물이 쓰고 있어 '${name}' 이(가) 그 사람과 같은 얼굴이 됩니다 — list_npc_graphics 로 아직 안 쓴 허용 칩을 골라 graphic 으로 주세요(같은 사람이 다른 맵에 다시 나올 때만 같은 칩을 씁니다).`);
-      }
     }
     // 근접 유사 NPC: 상점 역할이면 id가 달라도 기존 이벤트로 합친다(상점 주인+상인 thrash).
     // 일반 NPC는 id 생략일 때만 병합 — 명시 id 2개는 의도적 복수 배치.

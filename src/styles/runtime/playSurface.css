@@ -28,10 +28,26 @@
 .player-layout.system-shell [data-play-input-owner="host-fullscreen"] * {
   pointer-events: auto !important;
 }
-.player-layout.system-shell [data-play-input-owner="license-notice"],
-.player-layout.system-shell [data-play-input-owner="touch-controls"] *,
-.player-layout.system-shell [data-play-input-owner="host-fullscreen"],
-.player-layout.system-shell [data-play-input-owner="host-fullscreen"] * {
+.player-layout.system-shell :is(
+  [data-play-input-owner="license-notice"],
+  [data-play-input-owner="touch-controls"] *,
+  [data-play-input-owner="host-fullscreen"],
+  [data-play-input-owner="host-fullscreen"] *,
+  .choice-btn:not(.is-disabled),
+  .choice-btn:not(.is-disabled) *,
+  .runtime-shop-overlay button:not(:disabled),
+  .runtime-shop-overlay button:not(:disabled) *,
+  .runtime-commerce-overlay button:not(:disabled),
+  .runtime-commerce-overlay button:not(:disabled) *,
+  .runtime-gift-overlay button:not(:disabled),
+  .runtime-gift-overlay button:not(:disabled) *,
+  .runtime-chest-overlay button:not(:disabled),
+  .runtime-chest-overlay button:not(:disabled) *,
+  .runtime-schedule-overlay button:not(:disabled):not([aria-disabled="true"]),
+  .runtime-schedule-overlay button:not(:disabled):not([aria-disabled="true"]) *,
+  .game-over-panel .game-over-choice:not(:disabled),
+  .number-input-box button:not(:disabled)
+) {
   cursor: pointer !important;
 }
 

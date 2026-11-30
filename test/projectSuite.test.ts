@@ -5,7 +5,7 @@ import type { GameEvent, Project, GameMap, PassFlag, TileAiMetadata, TilesetDef,
 import { projectRecoveredPathFromHref } from "@/project/projectRecoveryLocation";
 import { deserialize, serialize } from "@/project/io";
 import { applyCharacterGraphicsImport, exportCharacterGraphics, listCharacterSprites, listCharacterFaces, NPC_FACE_MAPPING_SCHEMA, parseCharacterGraphicsImport, seedGraphicAttributes } from "@/project/characterGraphics";
-import { counterReachTarget, deriveCounterTiles, effectiveCounterTiles, isCounterCell, setCounterTile } from "@/project/counterTiles";
+import { counterApproachCells, counterReachTarget, deriveCounterOverhangTiles, deriveCounterTiles, effectiveCounterTiles, isCounterCell, isCounterOverhangCell, setCounterTile } from "@/project/counterTiles";
 import { npcMoveDurationMs, npcMoveIntervalMs, npcWalkFrameMsForStep, PLAYER_WALK_STEP_MS } from "@/project/characterMotion";
 import { clampCinematicTextSize, parseCinematicPresentation, hasAuthoredTextOpening } from "@/project/cinematicPresentation";
 import { normalizeSystemRecords } from "@/project/databaseRecordModel";
@@ -271,6 +271,48 @@ describe("projectSuite", () => {
         setCounterTile(t, 4, false);
         expect(effectiveCounterTiles(t)).toEqual([]);
         expect(counterReachTarget(t, map(), { x: 1, y: 2 }, { x: 0, y: -1 }, () => true)).toBeNull();
+      });
+
+      it("crosses 2-row counter overhang in both directions only when paired with a solid counter", () => {
+        const t = tileset(), m = map();
+        expect(deriveCounterOverhangTiles(t)).toEqual([2]);
+        expect(isCounterOverhangCell(t, m, 1, 1)).toBe(true);
+        // 남쪽(y=3)에서 2행 카운터(막힌 y=2 + 통과 윗줄 y=1) 너머 북쪽 바닥(y=0) NPC에 닿는다.
+        expect(counterReachTarget(t, m, { x: 1, y: 2 }, { x: 0, y: -1 }, (x, y) => x === 1 && y === 0)).toEqual({ x: 1, y: 0 });
+        // 북쪽(y=0)에서 2행 카운터(통과 윗줄 y=1 + 막힌 y=2) 너머 남쪽 바닥(y=3) NPC에 닿는다.
+        expect(counterReachTarget(t, m, { x: 1, y: 1 }, { x: 0, y: 1 }, (x, y) => x === 1 && y === 3)).toEqual({ x: 1, y: 3 });
+        // 막힌 카운터 없이 통과 윗줄(y=1)만 단독으로 넘지 않는다(오탐 방지).
+        m.upperTiles[2 * m.width + 1] = -1;
+        expect(counterReachTarget(t, m, { x: 1, y: 1 }, { x: 0, y: 1 }, () => true)).toBeNull();
+      });
+
+      it("supports detail/decoration roles and rejects stools, tombs, feeders, and wall-covered cells", () => {
+        const meta = (label: string, role?: string, tags?: string[]): TileAiMetadata => ({ label, description: "", role: role as TileAiMetadata["role"], tags });
+        const t = {
+          id: "t2", name: "t2", image: { type: "bundled", id: "x" }, tileSize: 16, tilesPerRow: 8, count: 7,
+          passability: [OPEN, SHUT, SHUT, SHUT, SHUT, SHUT, SHUT],
+          priority: ["lower", "upper", "upper", "upper", "upper", "upper", "upper"],
+          terrain: [0, 0, 0, 0, 0, 0, 0],
+          tileMeta: [
+            meta("바닥", "floor"),
+            meta("식탁 조각 LB", "detail"),
+            meta("긴 나무 탁자", "decoration"),
+            meta("스툴", "detail", ["table"]),
+            meta("상 무덤", "prop", ["table tomb"]),
+            meta("새 모이대", "prop", ["bird table"]),
+            meta("벽면", "wall"),
+          ],
+        } as unknown as TilesetDef;
+        expect(deriveCounterTiles(t)).toEqual([1, 2]);
+        const m = { id: "m2", width: 3, height: 4, lowerTiles: new Array(12).fill(0), upperTiles: new Array(12).fill(-1), upperOverlayTiles: new Array(12).fill(-1), events: [] } as unknown as GameMap;
+        m.upperTiles[2 * 3 + 1] = 1;
+        expect(isCounterCell(t, m, 1, 2)).toBe(true);
+        // 위층에 벽 타일이 덮이면 카운터로 뚫리지 않는다.
+        m.upperOverlayTiles![2 * 3 + 1] = 6;
+        expect(isCounterCell(t, m, 1, 2)).toBe(false);
+        // counterApproachCells: 2행 카운터 북쪽 바닥(y=0)에 선 NPC 의 접근 칸에 남쪽(y=3, face up)이 포함된다.
+        const t1 = tileset(), m1 = map();
+        expect(counterApproachCells(t1, m1, { x: 1, y: 0 })).toContainEqual({ x: 1, y: 3, face: "up" });
       });
     });
     describe("NPC walk speed table", () => {

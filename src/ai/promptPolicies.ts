@@ -7,7 +7,7 @@
  * 실행기가 다른 계열을 거부하므로(`tileset-family-change`) 여기서는 짧게 방향만 준다.
  */
 export const TILESET_FAMILY_POLICY_LINE =
-  "- 칩셋 계열(필수): 새 맵·바꾸는 칩셋은 사용자가 보고 있는 맵과 같은 계열(그림체)로 고른다. 다른 계열이 꼭 필요하면 칠하지 말고 ask_tileset_change 로 사용자에게 견본을 보여 묻고 턴을 끝낸다(이때만 되묻는다). 세계 지도 요청의 edit_world_terrain·author_worldmap_structure는 해당 지도 방식의 전용 칩셋으로 별도 맵을 만들며 기존 맵의 칩셋은 보존한다.";
+  "- 칩셋·화풍 선택: 요청의 시대·장소에 맞는 번들 타일셋을 되묻지 않고 바로 고른다(버들류 16px 3/4 시트끼리 또는 몬스터 수집류 시트끼리는 건물·기물 프리팹을 list_tileset_objects·stamp_tileset_object·stamp_object 로 서로 자유롭게 섞어 찍을 수 있다). 세계 지도 요청의 edit_world_terrain·author_worldmap_structure는 해당 지도 방식의 전용 칩셋으로 별도 맵을 만들며 기존 맵의 칩셋은 보존한다.";
 
 /**
  * 없는 타일 → 묻기 → 스토어 → 그리기(2026-10-07 사용자 결정). 채팅 세션과 Pi 시공 에이전트가 같은 문장을 받는다.

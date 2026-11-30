@@ -6,6 +6,61 @@
 
 <!-- releases -->
 
+## 0.462.0 — 2026-11-30
+
+### 주요 변경
+
+- **ai,tools** — remove legacy era/genre catalog guards and unify same-style object stamping (#5517) (`5676d9e`)
+- **ai,wizarding** — route v2 wizarding builder to v3/v4 composers & filter retired kits (#5516) (`2353d94`)
+
+### 기능
+
+- **ai,tools** — remove legacy era/genre catalog guards and unify same-style object stamping (#5517) (`5676d9e`)
+
+### 수정
+
+- **ai,wizarding** — route v2 wizarding builder to v3/v4 composers & filter retired kits (#5516) (`2353d94`)
+
+## 0.461.0 — 2026-11-30
+
+### 주요 변경
+
+- **portraits** — add FantasyPeople 18#5-22 (34 chars -> 175/200) (#5525) (`e974fc5`)
+
+### 기능
+
+- **portraits** — add FantasyPeople 18#5-22 (34 chars -> 175/200) (#5525) (`e974fc5`)
+
+## 0.460.0 — 2026-11-29
+
+### 주요 변경
+
+- **monster,fallen-star** — add dedicated 5x4 pixel sheet for cult fanatic (#5522) (`ce53dc7`)
+
+### 기능
+
+- **monster,fallen-star** — add dedicated 5x4 pixel sheet for cult fanatic (#5522) (`ce53dc7`)
+
+## 0.459.0 — 2026-11-29
+
+### 주요 변경
+
+- **cutscene,skills** — naturalize truck collision choreography and add 7 assistant directing skills (#5493) (`967cb7a`)
+
+### 기능
+
+- **cutscene,skills** — naturalize truck collision choreography and add 7 assistant directing skills (#5493) (`967cb7a`)
+
+## 0.458.0 — 2026-11-29
+
+### 주요 변경
+
+- **editor** — assistant face and bust portraits without a walk chip (#5512) (`573c795`)
+
+### 기능
+
+- **editor** — assistant face and bust portraits without a walk chip (#5512) (`573c795`)
+
 ## 0.457.0 — 2026-11-29
 
 ### 주요 변경

@@ -115,7 +115,7 @@ const STYLE_LIST = (Object.keys(SENGOKU_STYLE_KO) as SengokuStyle[]).map((s) => 
 
 export const SENGOKU_POINTER_LINE =
   "전국시대·에도·사무라이·성하마을·일본 전통 마을·신사·절·여관 거리·다실 풍경은 번들 칩셋 sengoku_edo 로 짓는다(현대 일본 거리는 jp_city, 조선은 joseon_baram): "
-  + "새 맵 create_map tilesetId:\"sengoku_edo\"(새 프로젝트의 빈 시작 맵은 그림체 기준이 아니니 묻지 말고 바로 만든다 — 이미 칠한 다른 계열 맵을 보고 있을 때만 ask_tileset_change). 야외는 compose_sengoku_edo_map({style, seed}) 한 번으로 깐다 — style: " + STYLE_LIST + ". "
+  + "새 맵 create_map tilesetId:\"sengoku_edo\" 로 바로 만든다. 야외는 compose_sengoku_edo_map({style, seed}) 한 번으로 깐다 — style: " + STYLE_LIST + ". "
   + "도구가 건물·길·물·논·소품 배치와 문 접근칸·통행을 맞추고, 맵이 비었는데 작으면 알맞게 키운다. 낱칸 번호로 건물·나무를 칠하지 않는다. "
   + "건물 안(다다미 방·다실·여관 손님방·성 알현실·가게·농가·도장)은 build_hand_interior_room({tileset:\"sengoku_edo\", name, floor:\"se-floor-tatami\", wall:\"se-wall-fusuma\", layout:{program:\"samurai-house\"} 또는 {rooms:[{kind:\"tea\"}]}}) — floor·wall 은 필수 로 짓고 link_sengoku_edo_interior 로 문과 잇는다. 사람은 Actor1 캐릭터 이벤트.";
 
@@ -145,7 +145,7 @@ export function formatSengokuNote(target: SengokuTarget, targetMap: { id: string
     ? `지금 맵 '${target.mapId}'(${targetMap?.width ?? "?"}×${targetMap?.height ?? "?"})은 sengoku_edo 이고 비어 있다 → 이 맵에 compose_sengoku_edo_map 을 부른다(작으면 도구가 ${size.w}×${size.h} 로 키운다).`
     : target.mapId
       ? `지금 맵 '${target.mapId}' 는 sengoku_edo 이고 이미 내용이 있다 → 다시 깔려면 replace:true(사용자가 갈아엎기를 원할 때만), 아니면 stamp_tileset_object 로 빈 땅에 더한다.`
-      : `sengoku_edo 맵이 아직 없다 → 바로 create_map({name, width:${size.w}, height:${size.h}, tilesetId:"sengoku_edo"}) 로 새 맵을 만든다(새 프로젝트의 빈 시작 맵은 그림체 기준이 아니라 ask_tileset_change 가 필요 없다 — 이미 칠한 다른 계열 맵을 보고 있을 때만 묻는다). 크기를 이보다 줄이지 않는다.`;
+      : `sengoku_edo 맵이 아직 없다 → 바로 create_map({name, width:${size.w}, height:${size.h}, tilesetId:"sengoku_edo"}) 로 새 맵을 만든다. 크기를 이보다 줄이지 않는다.`;
   const rooms = target.alsoRooms?.length
     ? ` 문장이 실내(${target.alsoRooms.join("·")})도 말했다 — 야외를 깐 뒤 그 건물 문에 build_hand_interior_room({tileset:"sengoku_edo", name, floor:"se-floor-tatami", wall:"${target.alsoRooms.includes("guest") ? "se-wall-shoji" : "se-wall-fusuma"}", layout:{rooms:[${target.alsoRooms.map((k) => `{kind:"${k}"}`).join(",")}]}}) 로 짓고(floor·wall 필수) link_sengoku_edo_interior({mapId, door: compose 결과 data.buildings[].doors[0], interiorMapId}) 로 잇는다. 다실(tea)은 compose 결과의 se-chashitsu 문에 잇는다.`
     : "";

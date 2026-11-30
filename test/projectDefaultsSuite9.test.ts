@@ -1096,7 +1096,7 @@ describe("skyIsland", () => {
         const note = formatSkyIslandNote({ style: "dock" }, null);
         expect(note).toContain("compose_sky_island_map");
         expect(note).toContain('style "dock"');
-        expect(note).toContain("ask_tileset_change");
+        expect(note).toContain("create_map");
       });
       it("컨셉 카드 무대 낱말 → sky_island, 지을 수 있는 타일셋", () => {
         expect(SKY_ISLAND_CONCEPT_HINT["하늘섬·비공정"]).toBe(SKY_ISLAND_TILESET_ID);

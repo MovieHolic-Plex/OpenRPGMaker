@@ -116,12 +116,12 @@ export function refusalMessage(adapter: AdapterCaps, type: DungeonType): string 
     const found = adapter.found?.length ? ` 이미 있는 재료: ${adapter.found.join(", ")}.` : "";
     const need = adapter.missingArt?.length ? ` 어댑터에 모자란 그림: ${adapter.missingArt.join(", ")}.` : "";
     const ready = ADAPTERS.filter((a) => a.status === "ready").map((a) => `${a.label}: ${supportedTypes(a).join("·")}`).join(" / ");
-    return `이 칩셋은 ${type} 을 못 짓는다 — 「${label}」 ${NOT_YET}.${found}${need} 던전을 지을 수 있는 칩셋: ${ready}. 다른 칩셋으로 짓는 것은 사용자 승인(ask_tileset_change)이 필요하다.`;
+    return `이 칩셋은 ${type} 을 못 짓는다 — 「${label}」 ${NOT_YET}.${found}${need} 던전을 지을 수 있는 칩셋: ${ready}. 새 맵을 짓는 요청이면 지원 칩셋으로 짓고, 기존 맵 수정 요청이면 지원 불가임을 사용자에게 알려라.`;
   }
   const why = adapter.reasons[type] ?? `「${label}」 에 ${type} 그림이 없다`;
   const near = closestSupported(adapter, type);
   const list = supportedTypes(adapter).map((t) => (monsterVariantsText(adapter, t))).join(" · ");
-  return `이 칩셋은 ${type} 을 못 짓는다 — ${why}. ${near ? `가장 가까운 지원 종류: ${near.replace(":", " + variant ")}. ` : ""}이 칩셋이 짓는 종류: ${list}. 다른 칩셋으로 바꿔 칠하지 않는다(그림체가 달라진다). 다른 칩셋으로 짓는 것은 사용자 승인(ask_tileset_change)이 필요하다.`;
+  return `이 칩셋은 ${type} 을 못 짓는다 — ${why}. ${near ? `가장 가까운 지원 종류: ${near.replace(":", " + variant ")}. ` : ""}이 칩셋이 짓는 종류: ${list}. 지원 종류로 다시 부르거나, 새 맵을 짓는 요청일 때만 그 종류를 지원하는 어댑터(genre:'rpg' 등)로 지어라.`;
 }
 
 function monsterVariantsText(adapter: AdapterCaps, type: DungeonType): string {

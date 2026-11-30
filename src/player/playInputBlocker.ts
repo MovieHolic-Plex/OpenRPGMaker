@@ -37,6 +37,10 @@ const WHEEL_SCROLL_SELECTOR = [
   ".oprn-load-slots",
   ".dialogue-backlog-list",
   ".dialogue-log-list",
+  ".runtime-shop-item-list",
+  "[data-testid='shop-detail-scroll']",
+  ".runtime-gift-list",
+  ".runtime-schedule-list",
 ].join(", ");
 
 export function installPlayPointerBlocker(root: HTMLElement): () => void {
@@ -98,6 +102,17 @@ const POINTER_MENU_ITEM_SELECTOR = [
   ".oprn-status-menu .status-menu-command",
   ".battle-scene button.battle-command",
   ".battle-scene [data-battle-targetable='true']",
+  ".runtime-shop-overlay button",
+  ".runtime-shop-overlay input",
+  ".runtime-shop-overlay .runtime-shop-party-card",
+  ".runtime-commerce-overlay button",
+  ".runtime-gift-overlay button",
+  ".runtime-chest-overlay button",
+  ".runtime-schedule-overlay button",
+  ".game-over-panel .game-over-choice",
+  ".number-input-box button",
+  ".dialogue-log-close",
+  ".dialogue-backlog-close",
 ].join(", ");
 const POINTER_MENU_EVENTS = new Set<string>(["click", "mousedown", "mouseup", "pointerdown", "pointerup"]);
 
