@@ -6,7 +6,7 @@ import { listStatusMenuCommandIds, createPlayerStatusMenuSnapshot, listStatusMen
 import { renderPlayerStatusMenu } from "@/player/playerStatusMenu";
 import { normalizeActorRecord, totalExpForLevel } from "@/project/actorModel";
 import { useItemFromMenu, type MenuItemUseResult } from "@/player/playerItemUse";
-import { createSaveSnapshot, type SaveSlotReadResult, applySaveSnapshot } from "@/player/saveSlots";
+import { createSaveSnapshot, saveSlotKey, type SaveSlotReadResult, applySaveSnapshot } from "@/player/saveSlots";
 import type { PlayerStatusMenuActions } from "@/player/playerStatusMenuTypes";
 import { findByTestId, installFakeDom, renderWithFakeDom, FakeElement } from "./fakeDom";
 import { isolateTimers } from "./mergedTeardown";
@@ -21,7 +21,7 @@ import { sellPrice, renderShopItems, renderShopMenu, shopPromptText } from "@/pl
 import { DEFAULT_SHOP_MERCHANT_GOLD, resolveShopMerchantGold } from "@/project/shopStock";
 import { store } from "@/project/store";
 import type { ItemRecord } from "@/project/types/database";
-import { contentHash, mergeClearRecords, planSlot, savedAtMs } from "@/player/storeCloudSync";
+import { contentHash, localKeyOf, mergeClearRecords, planSlot, savedAtMs } from "@/player/storeCloudSync";
 import { cloudParentOrigin, parseCloudSlot, type CloudSlot } from "@/player/storeCloudBridge";
 import type { StoreGameBoot } from "@/player/storeGameHost";
 import { battleCommandsForActor } from "@/battle/battleCommands";
@@ -1350,10 +1350,17 @@ describe("playerSuite11", () => {
         expect(savedAtMs(JSON.stringify({ clearedAt: "2026-10-24T02:00:00Z" }))).toBe(Date.parse("2026-10-24T02:00:00Z"));
       });
 
-      it("rejects malformed cloud slots", () => {
-        expect(parseCloudSlot({ slot: "9", revision: 1, data: "{}" })).toBeNull();
+      it("accepts manual slots 1..20 plus auto/clear and rejects malformed cloud slots", () => {
+        expect(parseCloudSlot({ slot: "0", revision: 1, data: "{}" })).toBeNull();
+        expect(parseCloudSlot({ slot: "21", revision: 1, data: "{}" })).toBeNull();
         expect(parseCloudSlot({ slot: "1", revision: 0, data: "{}" })).toBeNull();
+        expect(parseCloudSlot({ slot: "4", revision: 1, data: "{}" })?.slot).toBe("4");
+        expect(parseCloudSlot({ slot: "20", revision: 3, data: "{}" })?.slot).toBe("20");
         expect(parseCloudSlot({ slot: "auto", revision: 2, data: "{}" })?.slot).toBe("auto");
+        expect(parseCloudSlot({ slot: "clear", revision: 1, data: "{}" })?.slot).toBe("clear");
+        expect(localKeyOf("4")).toBe(saveSlotKey(4));
+        expect(localKeyOf("20")).toBe(saveSlotKey(20));
+        expect(planSlot("20", older, null, undefined)).toEqual({ kind: "offer-upload", base: 0, keepCloudAsOther: false });
       });
     });
     describe("store cloud bridge parent origin", () => {
