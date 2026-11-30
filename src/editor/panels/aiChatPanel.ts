@@ -107,7 +107,6 @@ import { builtMapOf, checkPlanFollow } from "@/editor/imagePlanFollowCheck";
 import { isLocalCliProviderId, loadAssistantEngine, localCliOfProvider, saveAssistantEngine } from "@/ai/localCliEngine";
 import { GOAL_MAX_TURNS, GOAL_TIMEOUT_MS } from "@/ai/piAgent/goalCommand";
 import { store } from "@/project/store";
-import { pendingLazyBundledTilesetIds } from "@/project/bundledTilesetDiff";
 import { renderAiQuotaChip } from "./aiQuotaChip";
 import { parsePiCommand, plainPiCommand, runPiCommand, type ParsedPiCommand, type PiChangeReceipt, type PiRunOptions } from "./aiPiAgentCommand";
 import type { PiAgentEvent } from "@/ai/piAgent/protocol";
@@ -139,10 +138,8 @@ import { classifyPlainPiTurn, clarifyFollowUpText, selectedEventFact } from "@/a
 import { applyMonsterIntentStart, needsMonsterKitStart } from "@/project/genrePresets";
 import { resolveContextWindow } from "@/ai/contextCompaction";
 import { modelForRole } from "@/ai/modelRoles";
-import { primeSharedEntryDigests } from "@/project/persistence/core/contentDigest";
 import { yieldToTask } from "@/util/yieldToTask";
 import { warmHeavyWire } from "@/ai/piAgent/heavyWire";
-import { warmApplyCaches } from "@/editor/tools/applyChangesetToStore";
 import { createTurnTiming, type TurnTimingRecorder } from "@/ai/turnTiming";
 import { combineDiffs } from "@/project/projectCommitLog";
 import { el } from "@/util/dom";
@@ -752,35 +749,162 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   });
   let disposed = false;
   // 조수 첫 전송이 타일셋·자산 전체를 직렬화·해시하느라 메인 스레드를 수 초 멈추지 않게, 미리 만든다.
-  // 예약은 하나만 둔다 — 스토어 통지가 몰려도 한가한 틈에 한 번 돈다.
-  // 부팅 때는 하지 않는다 — 사용자가 입력창을 처음 누르거나 칠 때 시작한다(heavyWireWarmupArmed). 2026-11-26 실측(데스크톱, 빈 새 프로젝트):
-  // 패널이 뜨자마자 걸던 예약(requestIdleCallback timeout 5s)이 부팅 한가운데 메인 스레드를 6.7s 멈춰 «입력 가능»이 그만큼 늦었다.
+  // 단, 사용자가 채팅을 타이핑하는 동안 워밍업이 돌면 키 입력이 수 초간 얼어붙는다(2026-11-30 실측:
+  // primeSharedEntryDigests 4.0s + 동기 warmRoundtripCheck 3.5s → 단일 LongTask 4,270ms).
+  // 그래서 (1) 마지막 입력 뒤 WARMUP_TYPING_QUIET_MS 이상 조용할 때만 시작하고,
+  // (2) 진행 중 다시 타이핑하면 다음 12ms 슬라이스에서 즉시 일시정지하며,
+  // (3) send() 시점에는 대기자를 즉시 깨워 heavyWire 큐가 기다리지 않게 한다.
+  // 분할 불가능한 동기 warmRoundtripCheck 는 입력 유휴 워밍업에서 돌리지 않는다(첫 적용 시점이 수행).
+  const WARMUP_TYPING_QUIET_MS = 2_500;
   let heavyWireWarmupScheduled = false;
+  let heavyWireWarmupRunning = false;
+  let heavyWireWarmupPending = false;
   let heavyWireWarmupArmed = false;
-  const scheduleHeavyWireWarmup = (): void => {
-    if (!heavyWireWarmupArmed || heavyWireWarmupScheduled) return;
-    heavyWireWarmupScheduled = true;
-    const idle = (globalThis as { requestIdleCallback?: (cb: () => void, options?: { timeout: number }) => number }).requestIdleCallback;
-    const schedule = (run: () => void): void => {
-      if (typeof idle === "function") idle(run, { timeout: 5_000 });
-      else setTimeout(run, 500);
+  let lastTypingActivityAt = 0;
+  let warmupUrgentForSend = false;
+  let activePiDispatches = 0;
+  let warmupQuietTimer: ReturnType<typeof setTimeout> | null = null;
+  let warmupIdleHandle: number | null = null;
+  const warmupResumeWaiters = new Set<() => void>();
+  const nowPerf = (): number => (typeof performance !== "undefined" ? performance.now() : Date.now());
+  const isTypingQuiet = (): boolean =>
+    warmupUrgentForSend || activePiDispatches > 0 || lastTypingActivityAt === 0 || (nowPerf() - lastTypingActivityAt) >= WARMUP_TYPING_QUIET_MS;
+  const flushWarmupWaiters = (): void => {
+    for (const resolve of [...warmupResumeWaiters]) resolve();
+    warmupResumeWaiters.clear();
+  };
+  const clearWarmupTimers = (): void => {
+    if (warmupQuietTimer !== null) {
+      clearTimeout(warmupQuietTimer);
+      warmupQuietTimer = null;
+    }
+    if (warmupIdleHandle !== null) {
+      const cancelIdle = (globalThis as { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback;
+      if (typeof cancelIdle === "function") cancelIdle(warmupIdleHandle);
+      warmupIdleHandle = null;
+    }
+  };
+  const waitForTypingQuiet = (): Promise<void> => {
+    if (disposed || isTypingQuiet()) return Promise.resolve();
+    const remaining = Math.max(50, Math.ceil(WARMUP_TYPING_QUIET_MS - (nowPerf() - lastTypingActivityAt)));
+    return new Promise((resolve) => {
+      let timer: ReturnType<typeof setTimeout> | null = null;
+      const done = (): void => {
+        if (timer !== null) { clearTimeout(timer); timer = null; }
+        warmupResumeWaiters.delete(done);
+        resolve();
+      };
+      warmupResumeWaiters.add(done);
+      timer = setTimeout(done, remaining);
+    });
+  };
+  const yieldForWarmup = async (): Promise<void> => {
+    await yieldToTask();
+    while (!disposed && !isTypingQuiet()) {
+      await waitForTypingQuiet();
+    }
+  };
+  const scheduleWhenQuietIdle = (run: () => void): void => {
+    clearWarmupTimers();
+    const delay = isTypingQuiet()
+      ? 0
+      : Math.max(50, Math.ceil(WARMUP_TYPING_QUIET_MS - (nowPerf() - lastTypingActivityAt)));
+    const enqueueIdle = (): void => {
+      warmupQuietTimer = null;
+      if (disposed) return;
+      if (!isTypingQuiet()) {
+        scheduleWhenQuietIdle(run);
+        return;
+      }
+      const idle = (globalThis as { requestIdleCallback?: (cb: () => void, options?: { timeout: number }) => number }).requestIdleCallback;
+      if (typeof idle === "function") {
+        warmupIdleHandle = idle(() => {
+          warmupIdleHandle = null;
+          if (disposed) return;
+          if (!isTypingQuiet()) {
+            scheduleWhenQuietIdle(run);
+            return;
+          }
+          run();
+        }, { timeout: 5_000 });
+      } else {
+        warmupQuietTimer = setTimeout(() => {
+          warmupQuietTimer = null;
+          if (disposed) return;
+          if (!isTypingQuiet()) {
+            scheduleWhenQuietIdle(run);
+            return;
+          }
+          run();
+        }, 500);
+      }
     };
-    schedule(() => {
+    if (delay > 0) warmupQuietTimer = setTimeout(enqueueIdle, delay);
+    else enqueueIdle();
+  };
+  const scheduleHeavyWireWarmup = (): void => {
+    if (!heavyWireWarmupArmed || disposed) return;
+    if (heavyWireWarmupRunning) {
+      heavyWireWarmupPending = true;
+      return;
+    }
+    if (heavyWireWarmupScheduled) return;
+    heavyWireWarmupScheduled = true;
+    scheduleWhenQuietIdle(() => {
       heavyWireWarmupScheduled = false;
       if (disposed) return;
-      warmHeavyWire(() => store.getCurrent(), (run) => schedule(() => { if (!disposed) run(); }));
-      // 첫 체크포인트 적용의 왕복 검사·적용 권위 요약도 처음 한 번은 문서 전체를 훑는다 — 같은 한가한 틈에 미리 한다.
-      // 지연 번들 타일셋(bundledTilesetDiff.ts)이 남았으면 건너뛴다 — 문서 전체 요약은 모든 정의를 읽고 되돌린다. 첫 턴이 한다.
-      // 타일셋·업로드 자산 항목 요약은 먼저 양보하며 만든다 — 한가한 틈 하나가 그 요약(새 프로젝트 기본 자료만 약 1.5s)을 통째로 하면 입력 중에 멈췄다.
-      schedule(() => {
-        if (disposed) return;
-        const project = store.getCurrent();
-        if (pendingLazyBundledTilesetIds(project.tilesets).length !== 0) return;
-        void primeSharedEntryDigests(project, yieldToTask, () => disposed).then(() => {
-          if (!disposed && store.getCurrent() === project) warmApplyCaches(project);
-        }, () => undefined);
-      });
+      warmupUrgentForSend = false;
+      heavyWireWarmupRunning = true;
+      warmHeavyWire(
+        () => store.getCurrent(),
+        (stepRun) => {
+          if (disposed) return;
+          scheduleWhenQuietIdle(() => { if (!disposed) stepRun(); });
+        },
+        {
+          yieldNow: yieldForWarmup,
+          onDone: () => {
+            heavyWireWarmupRunning = false;
+            warmupUrgentForSend = false;
+            if (!disposed && heavyWireWarmupPending) {
+              heavyWireWarmupPending = false;
+              scheduleHeavyWireWarmup();
+            }
+          },
+        },
+      );
     });
+  };
+  const noteUserTypingActivity = (): void => {
+    lastTypingActivityAt = nowPerf();
+    if (heavyWireWarmupScheduled && !heavyWireWarmupRunning) {
+      heavyWireWarmupScheduled = false;
+      clearWarmupTimers();
+      scheduleHeavyWireWarmup();
+    }
+  };
+  const wakeWarmupForSend = (): void => {
+    if (heavyWireWarmupRunning) warmupUrgentForSend = true;
+    flushWarmupWaiters();
+  };
+  const withActivePiForeground = async <T>(run: () => Promise<T>): Promise<T> => {
+    activePiDispatches += 1;
+    wakeWarmupForSend();
+    try {
+      return await run();
+    } finally {
+      activePiDispatches = Math.max(0, activePiDispatches - 1);
+    }
+  };
+  let dialogueMeasurerWarmed = false;
+  const warmDialogueMeasurerOnce = (): void => {
+    if (disposed || dialogueMeasurerWarmed) return;
+    dialogueMeasurerWarmed = true;
+    void import("@/editor/panels/dialogueViewShared")
+      .then(({ warmDialogueMeasurerForTools }) => {
+        if (!disposed) warmDialogueMeasurerForTools(store.getCurrent());
+      })
+      .catch(() => undefined);
   };
   // 프로젝트 전환 리셋은 저장 범위 키가 아니라 런타임 identity id로 판정한다. 같은 모양의 새
   // 로컬 프로젝트는 scope가 같아도 새 identity를 발급받으므로 반드시 대화를 갈아야 한다.
@@ -934,11 +1058,12 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     const empty = !hasSpoken && !viewed.customTitle;
     const customTitle = viewed.customTitle?.trim() ?? "";
     const derived = deriveTitle(entries).trim();
-    const firstUserBubble = viewed.log.querySelector("[data-testid=ai-command-row-user]")?.textContent?.replace(/\s+/gu, " ").trim() ?? "";
-    const candidateTitle = customTitle
-      || (derived && derived !== "(빈 대화)"
-        ? derived
-        : (viewed.workCardTitle.trim() || firstUserBubble.slice(0, 40)));
+    const fallbackTitle = customTitle
+      || (derived && derived !== "(빈 대화)" ? derived : viewed.workCardTitle.trim());
+    const firstUserBubble = fallbackTitle
+      ? ""
+      : (viewed.log.querySelector("[data-testid=ai-command-row-user]")?.textContent?.replace(/\s+/gu, " ").trim() ?? "");
+    const candidateTitle = fallbackTitle || firstUserBubble.slice(0, 40);
     const titleAuthored = (!empty || Boolean(customTitle)) && Boolean(candidateTitle);
     const title = titleAuthored ? candidateTitle : "새 스레드";
 
@@ -972,8 +1097,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   };
   let lastHeadSig = "";
   let lastElsewhereSig = "";
-  const syncThreadChrome = (): void => {
-    const info = viewedThreadPresentation();
+  const syncThreadChrome = (precomputedInfo?: ReturnType<typeof viewedThreadPresentation>): void => {
+    const info = precomputedInfo ?? viewedThreadPresentation();
     const headSig = `${info.titleAuthored ? "1" : "0"}:${info.title}\0${info.homeAuthored ? "1" : "0"}:${info.homeLabel}`;
     if (headSig !== lastHeadSig) {
       lastHeadSig = headSig;
@@ -1016,7 +1141,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   // 턴 행 testid 가 아니라 **로그의 자식 유무**로 판정해야 한다 — 복원된 대화는 그 testid 를 달지
   // 않아 testid 로 세면 복원된 로그를 숨긴다. `:empty` 로도 못 잡는다 — 껍데기 안에 빈
   // .ai-chat-log 엘리먼트가 실제로 들어 있다.
-  const syncConversationState = (): void => {
+  const syncConversationState = (precomputedInfo?: ReturnType<typeof viewedThreadPresentation>): void => {
     if (disposed) return;
     publishViewedAiThreadState({
       id: viewed.id,
@@ -1024,13 +1149,24 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       homeDecided: viewed.homeDecided,
       empty: isBlankIdleThread(viewed),
     });
-    syncThreadChrome();
+    syncThreadChrome(precomputedInfo);
     if (!panelRoot) return;
-    panelRoot.dataset.aiConversation = viewed.log.childElementCount > 0 ? "active" : "empty";
-    panelRoot.dataset.aiConversationId = viewed.id;
+    const nextConversation = viewed.log.childElementCount > 0 ? "active" : "empty";
+    if (panelRoot.dataset.aiConversation !== nextConversation) {
+      panelRoot.dataset.aiConversation = nextConversation;
+    }
+    if (panelRoot.dataset.aiConversationId !== viewed.id) {
+      panelRoot.dataset.aiConversationId = viewed.id;
+    }
   };
   // 변경 0건 알림 전용 호스트 — 쓰기가 있는 턴은 승인 없이 바로 적용되므로 결정 카드·핀·모달이 없다.
   const proposalNoticeHost = el("div", { class: "ai-proposal-notice-host" });
+  const hasNonWhitespace = (value: string): boolean => {
+    if (value.length === 0) return false;
+    const c = value.charCodeAt(0);
+    if ((c >= 33 && c <= 126) || (c >= 0xac00 && c <= 0xd7a3) || (c >= 0x3131 && c <= 0x318e)) return true;
+    return value.trim().length > 0;
+  };
   // 전송 버튼은 "보낼 것이 있고 한가할 때"만 준버된 상태로 보이며, 이전엔 turnBusy 만 보서
   // 보낼 게 없을 때도 흔함 없이 활성이었고, 눌러도 send() 가 `if (!text) return` 으로
   // 조용하게 끝나 아무 피드백도 없었다.
@@ -1041,15 +1177,25 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   // 값을 넣고 click 하는 호출자도 조용하게 사망한다. 그래서 항상 초점·클릭 가능한
   // 상태로 두고, 준버 여부는 aria-disabled + 클래스로 말하고, 눌렸을 때는 send() 가
   // 이유를 돌려준다. 진짜 disabled 는 턴 진행 중(turnBusy)에만 쓴다.
+  let lastSendEmpty: boolean | null = null;
+  let lastSendBusy: boolean | null = null;
   const refreshSendEnabled = (): void => {
-    const empty = input.value.trim() === "";
+    const empty = !hasNonWhitespace(input.value);
+    const busy = viewed.turnBusy;
+    if (lastSendEmpty === empty && lastSendBusy === busy && !sendButton.disabled) return;
+    lastSendEmpty = empty;
+    lastSendBusy = busy;
     // 앞 턴이 도는 중에도 보낼 수 있다 — 그 요청은 맵별 대기열(aiMapRunQueue)로 간다: 다른 맵이면 바로 같이,
     // 같은 맵이면 앞 실행이 끝난 뒤(영역 드래그로 겹치지 않으면 동시 실행). 예전에는 여기서 버튼을 잠갔고 두 번째 요청은 버려졌다.
     sendButton.disabled = false;
     sendButton.classList.toggle("is-not-ready", empty);
-    sendButton.classList.toggle("is-queueing", viewed.turnBusy);
-    sendButton.title = viewed.turnBusy ? "보내면 대기열에 들어가요" : "보낼 지시를 입력하세요";
-    sendButton.setAttribute("aria-disabled", String(empty));
+    sendButton.classList.toggle("is-queueing", busy);
+    const nextTitle = busy ? "보내면 대기열에 들어가요" : "보낼 지시를 입력하세요";
+    if (sourceAttributeOf(sendButton, "title") !== nextTitle) sendButton.title = nextTitle;
+    const nextAriaDisabled = String(empty);
+    if (sendButton.getAttribute("aria-disabled") !== nextAriaDisabled) {
+      sendButton.setAttribute("aria-disabled", nextAriaDisabled);
+    }
   };
   let runningProgress: { startedAt: number; toolCount: number } | null = null;
   let runningPhaseStatus: string | null = null;
@@ -1143,22 +1289,21 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     dataset: { testid: "ai-input" },
   }) as HTMLTextAreaElement;
 
-  // 조수 워커(DOM 없음)의 대사 창 넘침 판정이 편집기 실측을 쓰도록, 입력을 시작할 때 대화창을 한 번 재 둔다(같은 설정이면 다시 안 잰다).
-  input.addEventListener("focus", () => {
-    void import("@/editor/panels/dialogueViewShared")
-      .then(({ warmDialogueMeasurerForTools }) => warmDialogueMeasurerForTools(store.getCurrent()))
-      .catch(() => undefined);
-  }, { once: true });
-  // 조수를 쓰려는 첫 손짓(누르기·키)에서 무거운 키 해시를 미리 만들기 시작한다 — 부팅 중 자동 포커스로는 시작하지 않는다.
+  // 조수를 쓰려는 첫 손짓(누르기·키)에서 무거운 키 해시 워밍업을 무장한다 — 실제 작업은 타이핑이 멈춘 유휴 시간에만 돈다.
+  // 대화창 실측(warmDialogueMeasurerOnce)은 포커스 시 store.update 로 DB 패널 전체 리렌더(170ms)를 유발하므로 첫 전송 시 실행한다.
   const armHeavyWireWarmup = (): void => {
     input.removeEventListener("pointerdown", armHeavyWireWarmup);
     input.removeEventListener("keydown", armHeavyWireWarmup);
+    noteUserTypingActivity();
     if (heavyWireWarmupArmed) return;
     heavyWireWarmupArmed = true;
     scheduleHeavyWireWarmup();
   };
   input.addEventListener("pointerdown", armHeavyWireWarmup);
   input.addEventListener("keydown", armHeavyWireWarmup);
+  input.addEventListener("pointerdown", noteUserTypingActivity);
+  input.addEventListener("compositionstart", noteUserTypingActivity);
+  input.addEventListener("compositionupdate", noteUserTypingActivity);
 
   const sendButton = el("button", {
     class: "ai-assistant-action ai-chat-send",
@@ -1199,8 +1344,10 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     return AUTONOMY_LEVELS.find((level) => level.id === id)?.label ?? null;
   };
   const derivedComposerMode = (): ComposerMode => (currentAutonomy().readOnly ? "ask" : "do");
+  let onInputFontSizeChanged: () => void = () => {};
   const applyPanelFontSize = (size: AiFontSize): void => {
     applyAiFontSize(panel, size);
+    onInputFontSizeChanged();
   };
 
   // 설정은 전용 모달로 연다(채팅 본문 인라인 폼 제거 — UX P0/P1).
@@ -2410,6 +2557,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   };
 
   let selectionTaskActive = false;
+  let selectionActionChipsDismissed = false;
   let dismissedSelectionKey: string | null = null;
   const currentSelectionForRegionTask = ():
     | { readonly mapId: string; readonly region: { readonly x: number; readonly y: number; readonly width: number; readonly height: number } }
@@ -3148,7 +3296,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     if (cli && journal.model && engine?.cli === cli && loadAiConfig().model !== journal.model) saveAssistantEngine({ ...engine, routineModel: journal.model, deepModel: journal.model });
     proceed();
   };
-  const runPiTurn = async (command: ParsedPiCommand, displayText: string, plan: PiRunPlan | null, opts: { readonly questionPromoted?: boolean; readonly slotClaimed?: boolean; readonly initialToolNames?: readonly string[]; readonly intentNote?: string | null;
+  const runPiTurnInner = async (command: ParsedPiCommand, displayText: string, plan: PiRunPlan | null, opts: { readonly questionPromoted?: boolean; readonly slotClaimed?: boolean; readonly initialToolNames?: readonly string[]; readonly intentNote?: string | null;
     /** 이 턴을 낸 스레드 — 없으면 보이는 스레드. 턴의 말풍선·작업 카드·저장·상태는 끝까지 이 스레드에 붙는다(그 사이 다른 스레드를 봐도). */
     readonly thread?: AiThread;
     /** 보낸 문장 말풍선을 send() 가 분류 전에 이미 붙였다. */
@@ -3415,6 +3563,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     if (tilesetQuestion && !disposed && threads.get(thread.id) === thread) showTilesetChangeCard(thread, tilesetQuestion);
     if (storeCards.length && !disposed && threads.get(thread.id) === thread) showStoreCards(thread, storeCards);
   };
+  const runPiTurn: typeof runPiTurnInner = (command, displayText, plan, opts) =>
+    withActivePiForeground(() => runPiTurnInner(command, displayText, plan, opts));
   /**
    * 스토어 카드(aiStoreCard). 넣기·그리기·있는 타일 고르기는 후속 요청을 평소 전송 경로로 보낸다. 올리기·숨기기는 카드 안에서 끝난다.
    * 없는 기물 그리기 요청(generate_missing_object)은 이 턴의 것을 모두 한 묶음 카드로 — 공방 작업 줄에 함께 서서 동시에 그리고,
@@ -3506,7 +3656,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       if (!sentFix && !thread.turnBusy) setStatusFor(thread, "대기");
     }
   };
-  const plainPiTurn = async (text: string, turnOptions?: {
+  const plainPiTurnInner = async (text: string, turnOptions?: {
     readonly team?: boolean;
     /** 같이 도는 실행(맵별 대기열)은 보낸 순간의 맵·선택으로 해석한다 — 사용자는 그 사이 다른 맵으로 옮겼을 수 있다. */
     readonly mapId?: string | null;
@@ -3586,6 +3736,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       timing,
     };
   };
+  const plainPiTurn: typeof plainPiTurnInner = (text, turnOptions) =>
+    withActivePiForeground(() => plainPiTurnInner(text, turnOptions));
   // ── 맵별 실행(aiMapRunQueue) ──
   // 각 스레드는 자기 집 맵(homeMapId)의 표를 대기열에 올리고 자기 로그에서 돈다 — 다른 맵이면 동시에 돌고,
   // 같은 맵이면 앞 스레드가 끝날 때까지 기다린다(맵 하나에 조수 한 명).
@@ -3689,13 +3841,14 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     });
   };
   const threadTitleOf = (threadId: string): string => knownThreadTitle(threadId) ?? "다른 스레드";
-  const dispatchPiSend = async (thread: AiThread, req: {
+  const dispatchPiSendInner = async (thread: AiThread, req: {
     readonly text: string;
     readonly closedDecisionNote?: string;
     readonly handoff: { readonly display: string; readonly full: string; readonly team?: boolean; readonly images?: readonly string[] } | null;
     readonly selection: PanelMapContext["selection"];
   }): Promise<void> => {
     if (disposed || threads.get(thread.id) !== thread) return;
+    warmDialogueMeasurerOnce();
     const say = (role: AiBubbleRole, line: string): HTMLElement => thread.logHost.appendBubble(role, line);
     const pendingClarify = thread.pendingClarify;
     const clarified = pendingClarify && !req.handoff && req.text && !req.text.startsWith("/")
@@ -3908,6 +4061,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       }
     }
   };
+  const dispatchPiSend: typeof dispatchPiSendInner = (thread, req) =>
+    withActivePiForeground(() => dispatchPiSendInner(thread, req));
   /**
    * 영역 드래그 지시가 현재 스레드를 이어 쓸지, 새 스레드로 분기할지 결정한다.
    * - 다른 맵 스레드·작업/대기 중인 스레드면 분기한다.
@@ -4045,7 +4200,9 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     if (event.key === "Enter" && !event.shiftKey && !composing) {
       event.preventDefault();
       void send();
+      return;
     }
+    noteUserTypingActivity();
   });
 
   // 컴포저가 AI 에게 넘기는 현재 맵/선택 영역 컨텍스트(컨텍스트 푸터·칩의 단일 소스).
@@ -4068,28 +4225,132 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   // 여러 줄 입력 자동 성장 — 고정 높이 창에 30줄이 갇혀 끝부분만 보이던 결함(적대 평가 P1).
   // 내용 높이에 맞춰 늘리고, 상한(요소 max-height)부터는 스크롤로 전환한다.
   // 바 높이가 변하는 유일한 경로이므로 여기서만 clearance 를 다시 잰다.
-  // 글자마다 height=auto → 재기 → 되돌리기를 하면 키 하나에 강제 레이아웃이 3번이다(2026-09-26 실측:
-  // 20자에 레이아웃 60회·스타일 74회). 줄 수가 늘 때는 scrollHeight 가 지금 높이를 넘는다 — 그때만 늘리고,
-  // 줄이 줄어들 수 있는 삭제·붙여넣기·비우기에서만 전체를 다시 잰다.
+  // 2026-11-30 최적화:
+  //  - minHeight/maxHeight 는 getComputedStyle 1회 캐시(글자 크기 변경·force 때만 무효화).
+  //  - 이미 minHeight 에서 축소 중이거나, 이미 maxHeight 에서 확장 중이면 0-reflow 즉시 반환
+  //    (이전엔 maxHeight 초과 시 scrollHeight > clientHeight 가 영원히 참이라 키마다 강제 레이아웃 4연타).
+  //  - input 이벤트에서는 rAF 1프레임 1회로 합쳐 동기 강제 레이아웃을 없애고, 높이가 실제로
+  //    바뀐 경우에만 syncCommandBarClearance() 를 호출한다.
   let lastInputLength = 0;
+  let lastNewlineCount = 0;
+  let lastAppliedInputHeight = 0;
+  let cachedInputMinHeight: number | null = null;
+  let cachedInputMaxHeight: number | null = null;
+  let inputHeightFrame: number | null = null;
+  let inputShrinkTimer: ReturnType<typeof setTimeout> | null = null;
+  let pendingShrinkSync = false;
+  const INPUT_SHRINK_DEBOUNCE_MS = 120;
+  const countNewlines = (value: string): number => {
+    let count = 0;
+    for (let i = value.indexOf("\n"); i !== -1; i = value.indexOf("\n", i + 1)) count += 1;
+    return count;
+  };
+  const cancelInputHeightSync = (): void => {
+    if (inputHeightFrame !== null && typeof cancelAnimationFrame === "function") {
+      cancelAnimationFrame(inputHeightFrame);
+    }
+    inputHeightFrame = null;
+    if (inputShrinkTimer !== null) {
+      clearTimeout(inputShrinkTimer);
+      inputShrinkTimer = null;
+    }
+    pendingShrinkSync = false;
+  };
+  const invalidateInputHeightMetrics = (): void => {
+    cachedInputMinHeight = null;
+    cachedInputMaxHeight = null;
+  };
+  const readInputHeightLimits = (): { readonly minHeight: number; readonly maxHeight: number } => {
+    if (cachedInputMinHeight !== null && cachedInputMaxHeight !== null) {
+      return { minHeight: cachedInputMinHeight, maxHeight: cachedInputMaxHeight };
+    }
+    if (typeof getComputedStyle !== "function") {
+      cachedInputMinHeight = 0;
+      cachedInputMaxHeight = 0;
+      return { minHeight: 0, maxHeight: 0 };
+    }
+    const style = getComputedStyle(input);
+    const minParsed = Number.parseFloat(style.minHeight);
+    const maxParsed = Number.parseFloat(style.maxHeight);
+    cachedInputMinHeight = Number.isFinite(minParsed) && minParsed > 0 ? minParsed : 0;
+    cachedInputMaxHeight = Number.isFinite(maxParsed) && maxParsed > 0 ? maxParsed : 0;
+    return { minHeight: cachedInputMinHeight, maxHeight: cachedInputMaxHeight };
+  };
   const syncInputHeight = (force = false): void => {
-    const length = input.value.length;
-    const shrinking = length < lastInputLength;
+    const wasPendingShrink = pendingShrinkSync;
+    cancelInputHeightSync();
+    if (force) invalidateInputHeightMetrics();
+    const value = input.value;
+    const length = value.length;
+    const newlines = countNewlines(value);
+    const shrinking = wasPendingShrink || length < lastInputLength || newlines < lastNewlineCount;
     lastInputLength = length;
-    if (!force && !shrinking && input.style.height && input.scrollHeight <= input.clientHeight) return;
+    lastNewlineCount = newlines;
+    const { minHeight, maxHeight } = readInputHeightLimits();
+    if (!force) {
+      if (!shrinking && maxHeight > 0 && lastAppliedInputHeight >= maxHeight) return;
+      const fitsCurrentBox = Boolean(input.style.height) && input.clientHeight > 0 && input.scrollHeight <= input.clientHeight;
+      if (shrinking && lastAppliedInputHeight > 0 && minHeight > 0 && lastAppliedInputHeight <= minHeight && fitsCurrentBox) return;
+      if (shrinking && maxHeight > 0 && lastAppliedInputHeight >= maxHeight && input.clientHeight > 0 && input.scrollHeight > input.clientHeight + 24) return;
+      if (!shrinking && fitsCurrentBox) return;
+    }
+    const prevHeight = lastAppliedInputHeight;
     input.style.height = "auto";
-    const minHeight = typeof getComputedStyle === "function"
-      ? Number.parseFloat(getComputedStyle(input).minHeight) || 0
-      : 0;
-    input.style.height = `${Math.max(minHeight, input.scrollHeight)}px`;
-    syncCommandBarClearance();
+    const rawHeight = input.scrollHeight;
+    const clamped = maxHeight > 0
+      ? Math.min(maxHeight, Math.max(minHeight, rawHeight))
+      : Math.max(minHeight, rawHeight);
+    input.style.height = `${clamped}px`;
+    lastAppliedInputHeight = clamped;
+    if (force || clamped !== prevHeight) syncCommandBarClearance();
+  };
+  const scheduleInputHeightSync = (): void => {
+    if (typeof requestAnimationFrame !== "function") {
+      syncInputHeight();
+      return;
+    }
+    const value = input.value;
+    const length = value.length;
+    const newlines = countNewlines(value);
+    // 같은 줄 안에서의 연속 백스페이스는 매 키마다 height="auto" 강제 레이아웃을 치지 않고
+    // 잠시 멈춘 뒤 한 번에 축소 높이를 잰다. 비우기(length===0)나 줄 수 변화는 즉시 반응한다.
+    if (length > 0 && length < lastInputLength && newlines === lastNewlineCount) {
+      const { minHeight } = readInputHeightLimits();
+      const fitsCurrentBox = Boolean(input.style.height) && input.clientHeight > 0 && input.scrollHeight <= input.clientHeight;
+      if (lastAppliedInputHeight > 0 && minHeight > 0 && lastAppliedInputHeight <= minHeight && fitsCurrentBox) {
+        lastInputLength = length;
+        lastNewlineCount = newlines;
+        return;
+      }
+      pendingShrinkSync = true;
+      if (inputShrinkTimer !== null) clearTimeout(inputShrinkTimer);
+      inputShrinkTimer = setTimeout(() => {
+        inputShrinkTimer = null;
+        if (!disposed) syncInputHeight();
+      }, INPUT_SHRINK_DEBOUNCE_MS);
+      return;
+    }
+    if (inputShrinkTimer !== null) {
+      clearTimeout(inputShrinkTimer);
+      inputShrinkTimer = null;
+    }
+    if (inputHeightFrame !== null) return;
+    inputHeightFrame = requestAnimationFrame(() => {
+      inputHeightFrame = null;
+      if (!disposed) syncInputHeight();
+    });
+  };
+  onInputFontSizeChanged = (): void => {
+    invalidateInputHeightMetrics();
+    syncInputHeight(true);
   };
   input.addEventListener("input", () => {
-    if (selectionTaskActive && input.value.trim().length > 0) {
+    noteUserTypingActivity();
+    if (selectionTaskActive && !selectionActionChipsDismissed && hasNonWhitespace(input.value)) {
+      selectionActionChipsDismissed = true;
       dismissSelectionActionChips();
     }
-    syncInputHeight();
-    refreshComposerPlaceholder();
+    scheduleInputHeightSync();
     refreshSendEnabled();
   });
   input.addEventListener("blur", () => hideVolatileIfIdle());
@@ -4116,13 +4377,14 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       { empty: info.empty, homeLabel: info.homeLabel },
     );
     setComposerPlaceholder(placeholder);
-    syncConversationState();
+    syncConversationState(info);
   };
   refreshComposerPlaceholderHook = refreshComposerPlaceholder;
   const clearSelectionTaskContext = (): void => {
     abortActiveSelectionRegionTask();
     if (!selectionTaskActive) return;
     selectionTaskActive = false;
+    selectionActionChipsDismissed = false;
     dismissedSelectionKey = selectionKeyOf(editorState.get().selection);
     refreshContextChips();
   };
@@ -4158,12 +4420,17 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   const selectionKeyOf = (sel: { mapId: string; x: number; y: number; width: number; height: number } | null): string | null =>
     sel ? `${sel.mapId}:${sel.x}:${sel.y}:${sel.width}:${sel.height}` : null;
   let syncPlanningMenu = (): void => {};
+  let lastObservedSelectionKey: string | null = null;
   const refreshContextChips = (): void => {
     if (typeof document === "undefined") return; // fakeDom 해제 후 잔존 구독 가드(테스트).
     const state = editorState.get();
     const project = store.getCurrent();
     const currentSelection = state.selection;
     const currentKey = selectionKeyOf(currentSelection);
+    if (currentKey !== lastObservedSelectionKey) {
+      lastObservedSelectionKey = currentKey;
+      selectionActionChipsDismissed = false;
+    }
     const currentMapId = state.currentMapId ?? project.startMapId ?? null;
     const runnableSelectionKey = currentSelection
       && currentMapId === currentSelection.mapId
@@ -5295,7 +5562,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     if (dock && overlayScrim.parentElement !== dock) dock.prepend(overlayScrim);
   };
   panel.addEventListener("oprn:ai-panel-collapse", mountOverlayScrim);
-  if (typeof requestAnimationFrame === "function") requestAnimationFrame(mountOverlayScrim);
+  if (typeof requestAnimationFrame === "function") requestAnimationFrame(() => { if (!disposed) mountOverlayScrim(); });
   commandBar.addEventListener("focusin", syncGlassIdle);
   commandBar.addEventListener("focusout", () => {
     // focusout 은 다음 포커스보다 먼저 난다 — 같은 틱의 새 activeElement 를 읽게 미룬다.
@@ -5883,6 +6150,9 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   activeAiChatPanelCleanup = () => {
     if (disposed) return;
     disposed = true;
+    clearWarmupTimers();
+    flushWarmupWaiters();
+    cancelInputHeightSync();
     activePanelThreads = null;
     teamBusOwner = null;
     quotaChip.dispose();

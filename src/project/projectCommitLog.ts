@@ -25,7 +25,7 @@ import { projectWireView } from "./io/serialize";
 import { primeBundledTilesetDiffViews } from "./bundledTilesetDiff";
 import { jsonContentDigest, primeSharedEntryDigests, trustSharedProjectEntries, withTrustedSharedEntries } from "./persistence/core/contentDigest";
 import { afterBootSettled } from "@/util/bootSettled";
-import { yieldToTask } from "@/util/yieldToTask";
+import { yieldToIdleSlice } from "@/util/yieldToTask";
 import type { CommitReviewStatus } from "./persistence/types";
 import { projectRepository } from "./persistence/repository";
 import type { ChangeSummary } from "@/project/types";
@@ -267,10 +267,10 @@ async function settlePendingManualDigestSliced(): Promise<void> {
   if (!project) return;
   const withoutDrafts = projectViewWithoutEventDrafts(project);
   const stale = () => pendingManualDigestProject !== project;
-  await primeBundledTilesetDiffViews(withoutDrafts, yieldToTask, stale);
+  await primeBundledTilesetDiffViews(withoutDrafts, yieldToIdleSlice, stale);
   if (stale()) return;
   const view = projectWireView(withoutDrafts);
-  await primeSharedEntryDigests(view, yieldToTask, stale);
+  await primeSharedEntryDigests(view, yieldToIdleSlice, stale);
   if (!stale()) settlePendingManualDigest(view);
 }
 

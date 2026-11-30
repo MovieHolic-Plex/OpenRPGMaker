@@ -14,11 +14,12 @@ import {
   createTransparentColorKeyCanvas,
   isColorKeyedChipsetTextureKey,
 } from "@/assets/chipsetTransparency";
-import { activeTileGrafts, activeTileGraftSourceChipsets, createGraftedTilesetCanvas, hasActiveTileGrafts } from "@/assets/tileGrafts";
+import { activeTileGrafts, activeTileGraftSourceChipsets, createGraftedTilesetCanvasSliced, hasActiveTileGrafts } from "@/assets/tileGrafts";
 import { tilesetLookSignature } from "@/assets/tilesetLooks";
 import type { TilesetDef } from "@/project/types";
 import { decodeDataUrlBytes } from "@/project/persistence/core/dataUrl";
 import { canvasPng, type CanvasPng } from "@/util/canvasPngDataUrl";
+import { yieldToTask } from "@/util/yieldToTask";
 import { withInlineAsset } from "@/assets/inlineAssetStore";
 
 export const TILE_GRAFT_IMAGE_BAKED_EVENT = "oprn:tileset-graft-image-baked";
@@ -257,7 +258,7 @@ async function bakeGraftedTilesetImage(
     const image = sources[index];
     if (image) sourceByKey.set(key, image);
   });
-  const canvas = createGraftedTilesetCanvas(tileset, base, (key) => sourceByKey.get(key) ?? null, skipped);
+  const canvas = await createGraftedTilesetCanvasSliced(tileset, base, (key) => sourceByKey.get(key) ?? null, yieldToTask, skipped);
   if (!canvas) return null;
   try {
     return await canvasPng(canvas);
@@ -311,7 +312,14 @@ function bundledChipsetPath(textureKey: string): string | null {
 function loadImage(url: string): Promise<HTMLImageElement | null> {
   return new Promise((resolve) => {
     const image = new Image();
-    image.onload = () => resolve(image);
+    image.decoding = "async";
+    image.onload = () => {
+      if (typeof image.decode === "function") {
+        void image.decode().catch(() => undefined).finally(() => resolve(image));
+      } else {
+        resolve(image);
+      }
+    };
     image.onerror = () => {
       console.warn(`[tileGrafts] 이미지 로드 실패: ${url}`);
       resolve(null);
