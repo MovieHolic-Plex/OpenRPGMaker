@@ -1,0 +1,1751 @@
+{
+  "schema": "steampunk-ogv2-v2-indoor/1",
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "tileSize": 16,
+  "counts": {
+    "floors": 8,
+    "walls": 6,
+    "objects": 38,
+    "furnitureAndProps": 36,
+    "doors": 2
+  },
+  "rooms": {
+    "workshop": {
+      "ko": "공방",
+      "defaultFloor": "sp-v2-flr-workshop-plank",
+      "altFloor": "sp-v2-flr-oak-herringbone",
+      "defaultWall": "sp-v2-iwall-brick-pipe",
+      "altWall": "sp-v2-iwall-brass-wainscot",
+      "door": "sp-v2-in-door-brass-arch",
+      "sidedoor": "sp-v2-in-sidedoor-brass"
+    },
+    "boiler-room": {
+      "ko": "보일러실",
+      "defaultFloor": "sp-v2-flr-boiler-ironplate",
+      "altFloor": "sp-v2-flr-brass-inlay-stone",
+      "defaultWall": "sp-v2-iwall-riveted-boiler",
+      "altWall": "sp-v2-iwall-brick-pipe",
+      "door": "sp-v2-in-door-brass-arch",
+      "sidedoor": "sp-v2-in-sidedoor-brass"
+    },
+    "engine-room": {
+      "ko": "기관실",
+      "defaultFloor": "sp-v2-flr-boiler-ironplate",
+      "altFloor": "sp-v2-flr-station-terrazzo",
+      "defaultWall": "sp-v2-iwall-clockwork-arch",
+      "altWall": "sp-v2-iwall-riveted-boiler",
+      "door": "sp-v2-in-door-brass-arch",
+      "sidedoor": "sp-v2-in-sidedoor-brass"
+    },
+    "lab": {
+      "ko": "연구실",
+      "defaultFloor": "sp-v2-flr-brass-inlay-stone",
+      "altFloor": "sp-v2-flr-victorian-checker",
+      "defaultWall": "sp-v2-iwall-brass-wainscot",
+      "altWall": "sp-v2-iwall-clockwork-arch",
+      "door": "sp-v2-in-door-brass-arch",
+      "sidedoor": "sp-v2-in-sidedoor-brass"
+    },
+    "inn": {
+      "ko": "여관",
+      "defaultFloor": "sp-v2-flr-oak-herringbone",
+      "altFloor": "sp-v2-flr-airship-teak",
+      "defaultWall": "sp-v2-iwall-mahogany-pub",
+      "altWall": "sp-v2-iwall-airship-cabin",
+      "door": "sp-v2-in-door-brass-arch",
+      "sidedoor": "sp-v2-in-sidedoor-brass"
+    },
+    "tavern": {
+      "ko": "선술집",
+      "defaultFloor": "sp-v2-flr-velvet-pub-carpet",
+      "altFloor": "sp-v2-flr-oak-herringbone",
+      "defaultWall": "sp-v2-iwall-mahogany-pub",
+      "altWall": "sp-v2-iwall-brick-pipe",
+      "door": "sp-v2-in-door-brass-arch",
+      "sidedoor": "sp-v2-in-sidedoor-brass"
+    }
+  },
+  "floors": [
+    {
+      "id": "sp-v2-flr-oak-herringbone",
+      "file": "sp-v2-flr-oak-herringbone.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor_floors/sp-v2-flr-oak-herringbone.png",
+      "ko": "빅토리아 참나무 헤링본 마루",
+      "width": 64,
+      "height": 64,
+      "cols": 4,
+      "rows": 4,
+      "rooms": [
+        "inn",
+        "tavern",
+        "workshop"
+      ],
+      "oklabDlSpan": 17.33,
+      "adjOklabDl": 2.42,
+      "pixelSha256": "9edf6b3e38bc53d0cef133b43059f9954fe55dd608c09c58fecb4728ce33c5b9"
+    },
+    {
+      "id": "sp-v2-flr-boiler-ironplate",
+      "file": "sp-v2-flr-boiler-ironplate.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor_floors/sp-v2-flr-boiler-ironplate.png",
+      "ko": "보일러실 리벳 무쇠 다이아몬드 철판 바닥",
+      "width": 64,
+      "height": 64,
+      "cols": 4,
+      "rows": 4,
+      "rooms": [
+        "boiler-room",
+        "engine-room"
+      ],
+      "oklabDlSpan": 16.87,
+      "adjOklabDl": 3.07,
+      "pixelSha256": "4da5fcb5b1e7f80cd0c67a22bab62f57e8e3f8ddcab5f27126a0465016c71a8e"
+    },
+    {
+      "id": "sp-v2-flr-brass-inlay-stone",
+      "file": "sp-v2-flr-brass-inlay-stone.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor_floors/sp-v2-flr-brass-inlay-stone.png",
+      "ko": "황동 상감 정밀 석회암 바닥",
+      "width": 64,
+      "height": 64,
+      "cols": 4,
+      "rows": 4,
+      "rooms": [
+        "lab",
+        "engine-room"
+      ],
+      "oklabDlSpan": 16.44,
+      "adjOklabDl": 2.81,
+      "pixelSha256": "c3fcaa98e34e27cdf72d4ba7f65ca60ba29a243bdd371428f35e43842c466e45"
+    },
+    {
+      "id": "sp-v2-flr-workshop-plank",
+      "file": "sp-v2-flr-workshop-plank.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor_floors/sp-v2-flr-workshop-plank.png",
+      "ko": "기름 먹인 태엽 공방 넓은 널마루",
+      "width": 64,
+      "height": 64,
+      "cols": 4,
+      "rows": 4,
+      "rooms": [
+        "workshop",
+        "tavern"
+      ],
+      "oklabDlSpan": 16.76,
+      "adjOklabDl": 2.44,
+      "pixelSha256": "9721e04b2cd786ccdb5acbd0c96a659280f06b1e686885bb21637e9ab7d190cd"
+    },
+    {
+      "id": "sp-v2-flr-victorian-checker",
+      "file": "sp-v2-flr-victorian-checker.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor_floors/sp-v2-flr-victorian-checker.png",
+      "ko": "빅토리아 버프·점판암 체크 타일 바닥",
+      "width": 64,
+      "height": 64,
+      "cols": 4,
+      "rows": 4,
+      "rooms": [
+        "lab",
+        "inn"
+      ],
+      "oklabDlSpan": 18.41,
+      "adjOklabDl": 2.65,
+      "pixelSha256": "847b537185f3025ec5adfc717574db191b7d17eb56e6d672c66411e801285b06"
+    },
+    {
+      "id": "sp-v2-flr-velvet-pub-carpet",
+      "file": "sp-v2-flr-velvet-pub-carpet.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor_floors/sp-v2-flr-velvet-pub-carpet.png",
+      "ko": "빅토리아 선술집 버건디·청동 능직 카펫",
+      "width": 64,
+      "height": 64,
+      "cols": 4,
+      "rows": 4,
+      "rooms": [
+        "tavern",
+        "inn"
+      ],
+      "oklabDlSpan": 14.45,
+      "adjOklabDl": 2.2,
+      "pixelSha256": "edfcbfaeb9225a9e352c747c038a1f85d2edeeba7f7ec732bd76946d2940b8b3"
+    },
+    {
+      "id": "sp-v2-flr-airship-teak",
+      "file": "sp-v2-flr-airship-teak.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor_floors/sp-v2-flr-airship-teak.png",
+      "ko": "비행정 선실 코킹 티크 갑판 마루",
+      "width": 64,
+      "height": 64,
+      "cols": 4,
+      "rows": 4,
+      "rooms": [
+        "inn",
+        "workshop"
+      ],
+      "oklabDlSpan": 16.23,
+      "adjOklabDl": 2.45,
+      "pixelSha256": "905f24001ca62fc6f4bfb047de206bf51efef9b689717994293593256ce500f3"
+    },
+    {
+      "id": "sp-v2-flr-station-terrazzo",
+      "file": "sp-v2-flr-station-terrazzo.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor_floors/sp-v2-flr-station-terrazzo.png",
+      "ko": "중앙역 대합실 연마 테라조 슬래브 바닥",
+      "width": 64,
+      "height": 64,
+      "cols": 4,
+      "rows": 4,
+      "rooms": [
+        "engine-room",
+        "lab"
+      ],
+      "oklabDlSpan": 17.52,
+      "adjOklabDl": 2.39,
+      "pixelSha256": "c067349f26ec9a83d230fbbb2712936e3b11dccd6300b7f1c7e6637a97bef5ed"
+    }
+  ],
+  "walls": [
+    {
+      "id": "sp-v2-iwall-brick-pipe",
+      "file": "sp-v2-iwall-brick-pipe.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor/sp-v2-iwall-brick-pipe.png",
+      "ko": "구리 증기 배관 적벽돌 공장 내벽",
+      "width": 48,
+      "height": 32,
+      "cols": 3,
+      "rows": 2,
+      "passage": "blocked",
+      "rooms": [
+        "workshop",
+        "boiler-room"
+      ],
+      "pixelSha256": "19190fd61ad44962a5daa175d4d3f58a1cb7701821bb49d8648a21ad33f799f1"
+    },
+    {
+      "id": "sp-v2-iwall-riveted-boiler",
+      "file": "sp-v2-iwall-riveted-boiler.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor/sp-v2-iwall-riveted-boiler.png",
+      "ko": "리벳 강철 격벽·화구 환기구 보일러 내벽",
+      "width": 48,
+      "height": 32,
+      "cols": 3,
+      "rows": 2,
+      "passage": "blocked",
+      "rooms": [
+        "boiler-room",
+        "engine-room"
+      ],
+      "pixelSha256": "b79cccbcd2ffa86478a0e7ee9851a2d21a655f40922c712a12be8543e050520e"
+    },
+    {
+      "id": "sp-v2-iwall-mahogany-pub",
+      "file": "sp-v2-iwall-mahogany-pub.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor/sp-v2-iwall-mahogany-pub.png",
+      "ko": "올리브 다마스크 벽지·마호가니 선술집 내벽",
+      "width": 48,
+      "height": 32,
+      "cols": 3,
+      "rows": 2,
+      "passage": "blocked",
+      "rooms": [
+        "tavern",
+        "inn"
+      ],
+      "pixelSha256": "f40decd901d35bc77bfac278e58e92c504847e7bb72c95d30755bb83542e9566"
+    },
+    {
+      "id": "sp-v2-iwall-brass-wainscot",
+      "file": "sp-v2-iwall-brass-wainscot.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor/sp-v2-iwall-brass-wainscot.png",
+      "ko": "양피지 회벽·황동 상감 호두나무 연구실 내벽",
+      "width": 48,
+      "height": 32,
+      "cols": 3,
+      "rows": 2,
+      "passage": "blocked",
+      "rooms": [
+        "lab",
+        "workshop"
+      ],
+      "pixelSha256": "7e8eceba03fee1aa1096c00b4b37d5597b9ff4bbb399bf396e06fc7674399741"
+    },
+    {
+      "id": "sp-v2-iwall-airship-cabin",
+      "file": "sp-v2-iwall-airship-cabin.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor/sp-v2-iwall-airship-cabin.png",
+      "ko": "황동 현창 티크 비행정 선실 내벽",
+      "width": 48,
+      "height": 32,
+      "cols": 3,
+      "rows": 2,
+      "passage": "blocked",
+      "rooms": [
+        "inn",
+        "workshop"
+      ],
+      "pixelSha256": "7fd5d79a10cacb10083c2f9c83353ec25d407d45b1b2ad03c2a8f74c97e74d35"
+    },
+    {
+      "id": "sp-v2-iwall-clockwork-arch",
+      "file": "sp-v2-iwall-clockwork-arch.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor/sp-v2-iwall-clockwork-arch.png",
+      "ko": "석회암·무쇠 아치 태엽 부조 기관실 내벽",
+      "width": 48,
+      "height": 32,
+      "cols": 3,
+      "rows": 2,
+      "passage": "blocked",
+      "rooms": [
+        "engine-room",
+        "lab"
+      ],
+      "pixelSha256": "a4024e0d65b50449bf35089149eeeea54cbb6b6d8ad3549b5bb63b29be40e6c5"
+    }
+  ],
+  "objects": [
+    {
+      "id": "sp-v2-in-boiler-furnace-core",
+      "file": "sp-v2-in-boiler-furnace-core.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor/sp-v2-in-boiler-furnace-core.png",
+      "ko": "리벳 증기 보일러 화로 코어",
+      "category": "sp-boiler",
+      "rooms": [
+        "boiler-room",
+        "engine-room"
+      ],
+      "tileW": 3,
+      "tileH": 3,
+      "width": 48,
+      "height": 48,
+      "kind": "wall",
+      "w": 3,
+      "h": 2,
+      "up": 16,
+      "surface": false,
+      "use": [
+        "light"
+      ],
+      "passage": "solid",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "pixelSha256": "a8408e5b60f8d27065b9a714b69de4facb6c031ab47ee125202cddd14d2434a8"
+    },
+    {
+      "id": "sp-v2-in-steam-turbine-dynamo",
+      "file": "sp-v2-in-steam-turbine-dynamo.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor/sp-v2-in-steam-turbine-dynamo.png",
+      "ko": "구리 코일 증기 터빈 발전기",
+      "category": "sp-boiler",
+      "rooms": [
+        "engine-room",
+        "boiler-room"
+      ],
+      "tileW": 4,
+      "tileH": 3,
+      "width": 64,
+      "height": 48,
+      "kind": "floor",
+      "w": 4,
+      "h": 2,
+      "up": 16,
+      "surface": false,
+      "use": [
+        "search"
+      ],
+      "passage": "solid",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "pixelSha256": "762a38f6c4b5c1b14ed56bff81cefe096eabb79209feab70c27faa6eddccc408"
+    },
+    {
+      "id": "sp-v2-in-brass-pressure-manifold",
+      "file": "sp-v2-in-brass-pressure-manifold.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor/sp-v2-in-brass-pressure-manifold.png",
+      "ko": "황동 다중 압력 밸브 매니폴드",
+      "category": "sp-boiler",
+      "rooms": [
+        "boiler-room",
+        "engine-room"
+      ],
+      "tileW": 3,
+      "tileH": 2,
+      "width": 48,
+      "height": 32,
+      "kind": "wall",
+      "w": 3,
+      "h": 1,
+      "up": 16,
+      "surface": false,
+      "use": [
+        "search"
+      ],
+      "passage": "solid",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "pixelSha256": "e0fe38e037a7922e616e252bc9d19cd912c417e5f4af5daf06b32045263b992d"
+    },
+    {
+      "id": "sp-v2-in-coal-hopper-bin",
+      "file": "sp-v2-in-coal-hopper-bin.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor/sp-v2-in-coal-hopper-bin.png",
+      "ko": "무연탄 리벳 석탄 호퍼함과 삽",
+      "category": "sp-boiler",
+      "rooms": [
+        "boiler-room"
+      ],
+      "tileW": 2,
+      "tileH": 2,
+      "width": 32,
+      "height": 32,
+      "kind": "floor",
+      "w": 2,
+      "h": 1,
+      "up": 16,
+      "surface": false,
+      "use": [
+        "search"
+      ],
+      "passage": "solid",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "pixelSha256": "89583bcfe7697c2afdb29fcce0c11835f18e40b56b5c65f2f24d2df7bfed97aa"
+    },
+    {
+      "id": "sp-v2-in-vertical-piston-press",
+      "file": "sp-v2-in-vertical-piston-press.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor/sp-v2-in-vertical-piston-press.png",
+      "ko": "수직 증기 유압 단조 프레스",
+      "category": "sp-boiler",
+      "rooms": [
+        "engine-room",
+        "workshop"
+      ],
+      "tileW": 2,
+      "tileH": 3,
+      "width": 32,
+      "height": 48,
+      "kind": "floor",
+      "w": 2,
+      "h": 1,
+      "up": 32,
+      "surface": false,
+      "use": [
+        "search"
+      ],
+      "passage": "solid",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "pixelSha256": "973a98386ea1b415978c72574d88de97fbdca34b1622f6cfc186741bdfd1e4f6"
+    },
+    {
+      "id": "sp-v2-in-copper-condenser-vat",
+      "file": "sp-v2-in-copper-condenser-vat.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor/sp-v2-in-copper-condenser-vat.png",
+      "ko": "구리 냉각 코일 응축 수조",
+      "category": "sp-boiler",
+      "rooms": [
+        "boiler-room",
+        "lab"
+      ],
+      "tileW": 2,
+      "tileH": 3,
+      "width": 32,
+      "height": 48,
+      "kind": "wall",
+      "w": 2,
+      "h": 1,
+      "up": 32,
+      "surface": false,
+      "use": [
+        "search"
+      ],
+      "passage": "solid",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "pixelSha256": "31e2719395549b059b137b192729c8637d256271c807d65b2fa816fd6b2d6e7f"
+    },
+    {
+      "id": "sp-v2-in-valve-control-desk",
+      "file": "sp-v2-in-valve-control-desk.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor/sp-v2-in-valve-control-desk.png",
+      "ko": "황동 계기판·레버 기관 제어 콘솔",
+      "category": "sp-boiler",
+      "rooms": [
+        "engine-room",
+        "boiler-room"
+      ],
+      "tileW": 3,
+      "tileH": 2,
+      "width": 48,
+      "height": 32,
+      "kind": "floor",
+      "w": 3,
+      "h": 1,
+      "up": 16,
+      "surface": false,
+      "use": [
+        "read"
+      ],
+      "passage": "solid",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "pixelSha256": "1b752fa7c7054eda9e8bf42d40ff5243d42e6f75993a9e42cb8c700fcfe78a81"
+    },
+    {
+      "id": "sp-v2-in-iron-catwalk-stairs",
+      "file": "sp-v2-in-iron-catwalk-stairs.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor/sp-v2-in-iron-catwalk-stairs.png",
+      "ko": "리벳 철제 캣워크 오르막 계단",
+      "category": "sp-boiler",
+      "rooms": [
+        "boiler-room",
+        "engine-room"
+      ],
+      "tileW": 2,
+      "tileH": 3,
+      "width": 32,
+      "height": 48,
+      "kind": "flat",
+      "w": 2,
+      "h": 3,
+      "up": 0,
+      "surface": false,
+      "use": [
+        "walk"
+      ],
+      "passage": "passable",
+      "block": [],
+      "pixelSha256": "727b6b7e62d1d199f69ddb2cb3e9be3d728c764f27bf77c45b2cf87fb3847c91",
+      "stairs": "up"
+    },
+    {
+      "id": "sp-v2-in-clockmaker-workbench",
+      "file": "sp-v2-in-clockmaker-workbench.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor/sp-v2-in-clockmaker-workbench.png",
+      "ko": "확대경 램프 시계공 정밀 작업대",
+      "category": "sp-workshop",
+      "rooms": [
+        "workshop"
+      ],
+      "tileW": 3,
+      "tileH": 2,
+      "width": 48,
+      "height": 32,
+      "kind": "floor",
+      "w": 3,
+      "h": 1,
+      "up": 16,
+      "surface": false,
+      "use": [
+        "sit",
+        "open"
+      ],
+      "passage": "solid",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "pixelSha256": "85c99d7d0da1ca45993717acace2cbe5359a49ed2d156aadd65953b8129a6d1e"
+    },
+    {
+      "id": "sp-v2-in-gear-lathe-machine",
+      "file": "sp-v2-in-gear-lathe-machine.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor/sp-v2-in-gear-lathe-machine.png",
+      "ko": "주철·황동 벨트 구동 기어 선반",
+      "category": "sp-workshop",
+      "rooms": [
+        "workshop",
+        "engine-room"
+      ],
+      "tileW": 3,
+      "tileH": 2,
+      "width": 48,
+      "height": 32,
+      "kind": "floor",
+      "w": 3,
+      "h": 1,
+      "up": 16,
+      "surface": false,
+      "use": [
+        "search"
+      ],
+      "passage": "solid",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "pixelSha256": "675df5eae6cdb1ad9ce6ba5765d2f7be7edbd532fa62ca1849d1ccda0068443d"
+    },
+    {
+      "id": "sp-v2-in-automaton-assembly-frame",
+      "file": "sp-v2-in-automaton-assembly-frame.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor/sp-v2-in-automaton-assembly-frame.png",
+      "ko": "태엽 오토마톤 조립 갠트리 프레임",
+      "category": "sp-workshop",
+      "rooms": [
+        "workshop",
+        "lab"
+      ],
+      "tileW": 2,
+      "tileH": 3,
+      "width": 32,
+      "height": 48,
+      "kind": "floor",
+      "w": 2,
+      "h": 1,
+      "up": 32,
+      "surface": false,
+      "use": [
+        "search"
+      ],
+      "passage": "solid",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "pixelSha256": "7b68c73d5ea7d61a9df0a48d7850dcde5b8171b892503c398f82894c7f451ea0"
+    },
+    {
+      "id": "sp-v2-in-blueprint-drafting-table",
+      "file": "sp-v2-in-blueprint-drafting-table.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor/sp-v2-in-blueprint-drafting-table.png",
+      "ko": "비행정 청사진 경사 제도대",
+      "category": "sp-workshop",
+      "rooms": [
+        "workshop",
+        "lab"
+      ],
+      "tileW": 3,
+      "tileH": 2,
+      "width": 48,
+      "height": 32,
+      "kind": "floor",
+      "w": 3,
+      "h": 1,
+      "up": 16,
+      "surface": false,
+      "use": [
+        "read"
+      ],
+      "passage": "solid",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "pixelSha256": "66299f39ca7c0d43b640e170f053ef6d955ba1010544fe48778c073fed5a7732"
+    },
+    {
+      "id": "sp-v2-in-brass-orrery-globe",
+      "file": "sp-v2-in-brass-orrery-globe.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor/sp-v2-in-brass-orrery-globe.png",
+      "ko": "황동 태엽 천문 혼천의 지구본",
+      "category": "sp-workshop",
+      "rooms": [
+        "lab",
+        "workshop"
+      ],
+      "tileW": 2,
+      "tileH": 2,
+      "width": 32,
+      "height": 32,
+      "kind": "floor",
+      "w": 2,
+      "h": 1,
+      "up": 16,
+      "surface": false,
+      "use": [
+        "read"
+      ],
+      "passage": "solid",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "pixelSha256": "18e233c6f043025b4b0b41655a87c2c73d5b00c59e705b90f228bcee827a7178"
+    },
+    {
+      "id": "sp-v2-in-voltaic-coil-rack",
+      "file": "sp-v2-in-voltaic-coil-rack.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor/sp-v2-in-voltaic-coil-rack.png",
+      "ko": "쌍둥이 구리 볼타 아크 방전 코일",
+      "category": "sp-workshop",
+      "rooms": [
+        "lab",
+        "engine-room"
+      ],
+      "tileW": 2,
+      "tileH": 3,
+      "width": 32,
+      "height": 48,
+      "kind": "wall",
+      "w": 2,
+      "h": 1,
+      "up": 32,
+      "surface": false,
+      "use": [
+        "search"
+      ],
+      "passage": "solid",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "pixelSha256": "bc239ecee266c0bea03cac4dea437d9a1da0335ec754e0ad0fe63d1e8ee1a38a"
+    },
+    {
+      "id": "sp-v2-in-alchemical-glass-distiller",
+      "file": "sp-v2-in-alchemical-glass-distiller.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor/sp-v2-in-alchemical-glass-distiller.png",
+      "ko": "연금 유리 레토르트·구리 냉각 증류대",
+      "category": "sp-workshop",
+      "rooms": [
+        "lab"
+      ],
+      "tileW": 3,
+      "tileH": 2,
+      "width": 48,
+      "height": 32,
+      "kind": "floor",
+      "w": 3,
+      "h": 1,
+      "up": 16,
+      "surface": false,
+      "use": [
+        "open",
+        "search"
+      ],
+      "passage": "solid",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "pixelSha256": "1360caec5f5103d303244d2dc41d5df06c71e7d9d638c68dcbf9799feb1e3d11"
+    },
+    {
+      "id": "sp-v2-in-parts-pigeonhole-shelf",
+      "file": "sp-v2-in-parts-pigeonhole-shelf.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor/sp-v2-in-parts-pigeonhole-shelf.png",
+      "ko": "태엽 부품 다칸 분류 목제 선반장",
+      "category": "sp-workshop",
+      "rooms": [
+        "workshop",
+        "lab"
+      ],
+      "tileW": 3,
+      "tileH": 3,
+      "width": 48,
+      "height": 48,
+      "kind": "wall",
+      "w": 3,
+      "h": 1,
+      "up": 32,
+      "surface": false,
+      "use": [
+        "search"
+      ],
+      "passage": "solid",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "pixelSha256": "6c56d3a3f259ae7b1d1df08d63951b93c6c7e648a2b9703f32538cf57ae6683f"
+    },
+    {
+      "id": "sp-v2-in-tool-pegboard-cabinet",
+      "file": "sp-v2-in-tool-pegboard-cabinet.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor/sp-v2-in-tool-pegboard-cabinet.png",
+      "ko": "공구 걸이 타공판·적색 서랍 공구함",
+      "category": "sp-workshop",
+      "rooms": [
+        "workshop",
+        "boiler-room"
+      ],
+      "tileW": 2,
+      "tileH": 3,
+      "width": 32,
+      "height": 48,
+      "kind": "wall",
+      "w": 2,
+      "h": 1,
+      "up": 32,
+      "surface": false,
+      "use": [
+        "open",
+        "search"
+      ],
+      "passage": "solid",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "pixelSha256": "e05fe4cf366278623bff77b1c043c85aeb6534fee00dd4bf2a5cd0df9d95b6d4"
+    },
+    {
+      "id": "sp-v2-in-battery-jar-bank",
+      "file": "sp-v2-in-battery-jar-bank.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor/sp-v2-in-battery-jar-bank.png",
+      "ko": "라이덴 유리 산성 전지 병 뱅크",
+      "category": "sp-workshop",
+      "rooms": [
+        "lab",
+        "engine-room"
+      ],
+      "tileW": 2,
+      "tileH": 2,
+      "width": 32,
+      "height": 32,
+      "kind": "floor",
+      "w": 2,
+      "h": 1,
+      "up": 16,
+      "surface": false,
+      "use": [
+        "search"
+      ],
+      "passage": "solid",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "pixelSha256": "c5dcc4b0ebf294f678ecb5e664583d455a33137fc287268a7964f0fcbfbcfa37"
+    },
+    {
+      "id": "sp-v2-in-mahogany-brass-bar",
+      "file": "sp-v2-in-mahogany-brass-bar.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor/sp-v2-in-mahogany-brass-bar.png",
+      "ko": "황동 발걸이 마호가니 선술집 바 카운터",
+      "category": "sp-tavern",
+      "rooms": [
+        "tavern",
+        "inn"
+      ],
+      "tileW": 4,
+      "tileH": 2,
+      "width": 64,
+      "height": 32,
+      "kind": "floor",
+      "w": 4,
+      "h": 1,
+      "up": 16,
+      "surface": false,
+      "use": [
+        "counter"
+      ],
+      "passage": "solid",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "pixelSha256": "7dbe0b7616738d0022090eb3b69d646e98d7f6fdc55bdbf72f55ee2448641830"
+    },
+    {
+      "id": "sp-v2-in-brass-beer-tap-backbar",
+      "file": "sp-v2-in-brass-beer-tap-backbar.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor/sp-v2-in-brass-beer-tap-backbar.png",
+      "ko": "거울·양주병·구리 술통 백바 진열장",
+      "category": "sp-tavern",
+      "rooms": [
+        "tavern"
+      ],
+      "tileW": 4,
+      "tileH": 3,
+      "width": 64,
+      "height": 48,
+      "kind": "wall",
+      "w": 4,
+      "h": 1,
+      "up": 32,
+      "surface": false,
+      "use": [
+        "search",
+        "counter"
+      ],
+      "passage": "solid",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "pixelSha256": "12905dd8e3c4805c6657516040178dbd0be08314984ec8595c535372b7032368"
+    },
+    {
+      "id": "sp-v2-in-pub-round-table-set",
+      "file": "sp-v2-in-pub-round-table-set.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor/sp-v2-in-pub-round-table-set.png",
+      "ko": "가스 등불과 맥주잔 원탁·스툴 세트",
+      "category": "sp-tavern",
+      "rooms": [
+        "tavern",
+        "inn"
+      ],
+      "tileW": 3,
+      "tileH": 3,
+      "width": 48,
+      "height": 48,
+      "kind": "floor",
+      "w": 3,
+      "h": 2,
+      "up": 16,
+      "surface": false,
+      "use": [
+        "sit"
+      ],
+      "passage": "solid",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "pixelSha256": "e6e90994b5de37f44a01d26796adfa3e8c96eacff51dd7c8062ac2a919eaddf8"
+    },
+    {
+      "id": "sp-v2-in-leather-chesterfield-sofa",
+      "file": "sp-v2-in-leather-chesterfield-sofa.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor/sp-v2-in-leather-chesterfield-sofa.png",
+      "ko": "단추 누빔 가죽 체스터필드 소파",
+      "category": "sp-tavern",
+      "rooms": [
+        "inn",
+        "tavern"
+      ],
+      "tileW": 3,
+      "tileH": 2,
+      "width": 48,
+      "height": 32,
+      "kind": "floor",
+      "w": 3,
+      "h": 1,
+      "up": 16,
+      "surface": false,
+      "use": [
+        "sit"
+      ],
+      "passage": "solid",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "pixelSha256": "77bad7b1b168b97f5f4a04d396295377fa3d2561037b3257be9fd57db4b73e83"
+    },
+    {
+      "id": "sp-v2-in-victorian-canopy-bed",
+      "file": "sp-v2-in-victorian-canopy-bed.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor/sp-v2-in-victorian-canopy-bed.png",
+      "ko": "황동 기둥 에메랄드 누빔 사주 침대",
+      "category": "sp-tavern",
+      "rooms": [
+        "inn"
+      ],
+      "tileW": 2,
+      "tileH": 3,
+      "width": 32,
+      "height": 48,
+      "kind": "floor",
+      "w": 2,
+      "h": 2,
+      "up": 16,
+      "surface": false,
+      "use": [
+        "sleep"
+      ],
+      "passage": "solid",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "pixelSha256": "b184b687f6d751803e457d39ec0cd8d83a7b6ec56154b36925ff0ecf8ab05c8f"
+    },
+    {
+      "id": "sp-v2-in-iron-frame-bunk-bed",
+      "file": "sp-v2-in-iron-frame-bunk-bed.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor/sp-v2-in-iron-frame-bunk-bed.png",
+      "ko": "황동 사다리 철제 2층 선원 침대",
+      "category": "sp-tavern",
+      "rooms": [
+        "inn"
+      ],
+      "tileW": 2,
+      "tileH": 3,
+      "width": 32,
+      "height": 48,
+      "kind": "floor",
+      "w": 2,
+      "h": 2,
+      "up": 16,
+      "surface": false,
+      "use": [
+        "sleep"
+      ],
+      "passage": "solid",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "pixelSha256": "61c64c90a4803169703f497857cd69544bdc6caf0ff189e95507333048a44d35"
+    },
+    {
+      "id": "sp-v2-in-cast-iron-potbelly-stove",
+      "file": "sp-v2-in-cast-iron-potbelly-stove.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor/sp-v2-in-cast-iron-potbelly-stove.png",
+      "ko": "주전자 얹은 주철 단지 난로",
+      "category": "sp-tavern",
+      "rooms": [
+        "inn",
+        "tavern",
+        "workshop"
+      ],
+      "tileW": 2,
+      "tileH": 3,
+      "width": 32,
+      "height": 48,
+      "kind": "wall",
+      "w": 2,
+      "h": 1,
+      "up": 32,
+      "surface": false,
+      "use": [
+        "light"
+      ],
+      "passage": "solid",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "pixelSha256": "acfd896e843a19a211d3bc3be522c3eca45c4e066465fe763113d62efd1ad578"
+    },
+    {
+      "id": "sp-v2-in-gramophone-horn-stand",
+      "file": "sp-v2-in-gramophone-horn-stand.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor/sp-v2-in-gramophone-horn-stand.png",
+      "ko": "나팔꽃 황동 혼 축음기 스탠드",
+      "category": "sp-tavern",
+      "rooms": [
+        "tavern",
+        "inn"
+      ],
+      "tileW": 1,
+      "tileH": 2,
+      "width": 16,
+      "height": 32,
+      "kind": "floor",
+      "w": 1,
+      "h": 1,
+      "up": 16,
+      "surface": false,
+      "use": [
+        "light"
+      ],
+      "passage": "solid",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "pixelSha256": "836ef9806a178103277a0aeead878e7c08e192434cf13228b4b922ccb9a96188"
+    },
+    {
+      "id": "sp-v2-in-grandfather-gear-clock",
+      "file": "sp-v2-in-grandfather-gear-clock.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor/sp-v2-in-grandfather-gear-clock.png",
+      "ko": "노출 태엽 진자 마호가니 괘종시계",
+      "category": "sp-tavern",
+      "rooms": [
+        "inn",
+        "workshop"
+      ],
+      "tileW": 1,
+      "tileH": 3,
+      "width": 16,
+      "height": 48,
+      "kind": "wall",
+      "w": 1,
+      "h": 1,
+      "up": 32,
+      "surface": false,
+      "use": [
+        "read"
+      ],
+      "passage": "solid",
+      "block": [
+        [
+          0,
+          2
+        ]
+      ],
+      "pixelSha256": "bf1f8241c9bc66fd5751fb892053a9c49570b1b3196e985a2ac48f21a28d97ce"
+    },
+    {
+      "id": "sp-v2-in-oak-wardrobe-trunk",
+      "file": "sp-v2-in-oak-wardrobe-trunk.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor/sp-v2-in-oak-wardrobe-trunk.png",
+      "ko": "거울 문짝 황동 장식 입식 옷장 트렁크",
+      "category": "sp-tavern",
+      "rooms": [
+        "inn"
+      ],
+      "tileW": 2,
+      "tileH": 3,
+      "width": 32,
+      "height": 48,
+      "kind": "wall",
+      "w": 2,
+      "h": 1,
+      "up": 32,
+      "surface": false,
+      "use": [
+        "open",
+        "search"
+      ],
+      "passage": "solid",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "pixelSha256": "e15abcd9d07db7aa0247715d48388308e6bf37b376edc0b2e730bdced4f07687"
+    },
+    {
+      "id": "sp-v2-in-luggage-steamer-stack",
+      "file": "sp-v2-in-luggage-steamer-stack.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor/sp-v2-in-luggage-steamer-stack.png",
+      "ko": "가죽 증기선 여행 트렁크·모자상자 더미",
+      "category": "sp-tavern",
+      "rooms": [
+        "inn"
+      ],
+      "tileW": 2,
+      "tileH": 2,
+      "width": 32,
+      "height": 32,
+      "kind": "floor",
+      "w": 2,
+      "h": 1,
+      "up": 16,
+      "surface": false,
+      "use": [
+        "open",
+        "search"
+      ],
+      "passage": "solid",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "pixelSha256": "a36b281357ddcf5cddfbc5ebb12ee4f07a94a813210e1464a2621ae3bf0632c8"
+    },
+    {
+      "id": "sp-v2-in-gas-chandelier-rug",
+      "file": "sp-v2-in-gas-chandelier-rug.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor/sp-v2-in-gas-chandelier-rug.png",
+      "ko": "태엽 문장 진홍·청록 빅토리아 양탄자",
+      "category": "sp-tavern",
+      "rooms": [
+        "inn",
+        "tavern"
+      ],
+      "tileW": 3,
+      "tileH": 3,
+      "width": 48,
+      "height": 48,
+      "kind": "flat",
+      "w": 3,
+      "h": 3,
+      "up": 0,
+      "surface": false,
+      "use": [],
+      "passage": "passable",
+      "block": [],
+      "pixelSha256": "f59f3b9ab7f39384572c5a678f062ecf4a188488b2012487f54f84b05b041f7d"
+    },
+    {
+      "id": "sp-v2-in-airship-helm-wheel",
+      "file": "sp-v2-in-airship-helm-wheel.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor/sp-v2-in-airship-helm-wheel.png",
+      "ko": "황동 나침의·기관 전신기 비행정 조타륜",
+      "category": "sp-airship",
+      "rooms": [
+        "engine-room",
+        "workshop"
+      ],
+      "tileW": 3,
+      "tileH": 2,
+      "width": 48,
+      "height": 32,
+      "kind": "floor",
+      "w": 3,
+      "h": 1,
+      "up": 16,
+      "surface": false,
+      "use": [
+        "read"
+      ],
+      "passage": "solid",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "pixelSha256": "7f63095f578c5a42895d5756e718342f4fe160307c7d90ec54f12f04fd070b0d"
+    },
+    {
+      "id": "sp-v2-in-navigation-chart-table",
+      "file": "sp-v2-in-navigation-chart-table.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor/sp-v2-in-navigation-chart-table.png",
+      "ko": "항로 양피지 해도·육분의 작전 탁자",
+      "category": "sp-airship",
+      "rooms": [
+        "lab",
+        "workshop"
+      ],
+      "tileW": 3,
+      "tileH": 2,
+      "width": 48,
+      "height": 32,
+      "kind": "floor",
+      "w": 3,
+      "h": 1,
+      "up": 16,
+      "surface": false,
+      "use": [
+        "read"
+      ],
+      "passage": "solid",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "pixelSha256": "cfa201fc6522b9b4c0d319d723a2298c47d769e32a2f40d88f1e1efc2da138c7"
+    },
+    {
+      "id": "sp-v2-in-brass-ticket-booth",
+      "file": "sp-v2-in-brass-ticket-booth.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor/sp-v2-in-brass-ticket-booth.png",
+      "ko": "구리 돔 시계 황동 창살 매표소 부스",
+      "category": "sp-airship",
+      "rooms": [
+        "inn",
+        "tavern"
+      ],
+      "tileW": 3,
+      "tileH": 3,
+      "width": 48,
+      "height": 48,
+      "kind": "wall",
+      "w": 3,
+      "h": 2,
+      "up": 16,
+      "surface": false,
+      "use": [
+        "counter"
+      ],
+      "passage": "solid",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "pixelSha256": "299373bd1e34989ff029ceaa552a4d55f32aa888064e40c32a625023190d77f9"
+    },
+    {
+      "id": "sp-v2-in-departure-flap-board",
+      "file": "sp-v2-in-departure-flap-board.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor/sp-v2-in-departure-flap-board.png",
+      "ko": "황동 기계식 플랩 출발 시각 안내판",
+      "category": "sp-airship",
+      "rooms": [
+        "engine-room",
+        "inn"
+      ],
+      "tileW": 3,
+      "tileH": 2,
+      "width": 48,
+      "height": 32,
+      "kind": "wall",
+      "w": 3,
+      "h": 1,
+      "up": 16,
+      "surface": false,
+      "use": [
+        "read"
+      ],
+      "passage": "solid",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "pixelSha256": "c9ab0845a438cee903983cb22334784fac8f87d2038dc16bc362b2735d54e45c"
+    },
+    {
+      "id": "sp-v2-in-station-oak-bench",
+      "file": "sp-v2-in-station-oak-bench.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor/sp-v2-in-station-oak-bench.png",
+      "ko": "주철 팔걸이 대합실 참나무 긴 벤치",
+      "category": "sp-airship",
+      "rooms": [
+        "inn",
+        "tavern"
+      ],
+      "tileW": 3,
+      "tileH": 2,
+      "width": 48,
+      "height": 32,
+      "kind": "floor",
+      "w": 3,
+      "h": 1,
+      "up": 16,
+      "surface": false,
+      "use": [
+        "sit"
+      ],
+      "passage": "solid",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "pixelSha256": "dca15cfe2281c4d01364ad245f658c341417016a800baef8fe880f37edc103da"
+    },
+    {
+      "id": "sp-v2-in-pneumatic-tube-terminal",
+      "file": "sp-v2-in-pneumatic-tube-terminal.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor/sp-v2-in-pneumatic-tube-terminal.png",
+      "ko": "황동 기송관 캡슐 우편 수신 단말대",
+      "category": "sp-airship",
+      "rooms": [
+        "lab",
+        "workshop"
+      ],
+      "tileW": 2,
+      "tileH": 3,
+      "width": 32,
+      "height": 48,
+      "kind": "wall",
+      "w": 2,
+      "h": 1,
+      "up": 32,
+      "surface": false,
+      "use": [
+        "search"
+      ],
+      "passage": "solid",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "pixelSha256": "51e86d8d386ab9f3f80ea975bea2bab2e485307df6adcd3e315c65153aa7ab8f"
+    },
+    {
+      "id": "sp-v2-in-door-brass-arch",
+      "file": "sp-v2-in-door-brass-arch.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor/sp-v2-in-door-brass-arch.png",
+      "ko": "리벳 강철·황동 아치 실내 통로문",
+      "category": "sp-door",
+      "rooms": [
+        "workshop",
+        "boiler-room",
+        "engine-room",
+        "lab",
+        "inn",
+        "tavern"
+      ],
+      "tileW": 1,
+      "tileH": 3,
+      "width": 16,
+      "height": 48,
+      "kind": "door",
+      "w": 1,
+      "h": 0,
+      "up": 0,
+      "surface": false,
+      "use": [
+        "walk"
+      ],
+      "passage": "passable",
+      "block": [],
+      "pixelSha256": "299a4666985f7b78f9a2a317523f88635f8cf82d5af9d33a2ff2be7d0d0702d8"
+    },
+    {
+      "id": "sp-v2-in-sidedoor-brass",
+      "file": "sp-v2-in-sidedoor-brass.png",
+      "path": "tiledata/steampunk-ogv2-v2/indoor/sp-v2-in-sidedoor-brass.png",
+      "ko": "황동 문목 옆 칸막이 트인 통로",
+      "category": "sp-door",
+      "rooms": [
+        "workshop",
+        "boiler-room",
+        "engine-room",
+        "lab",
+        "inn",
+        "tavern"
+      ],
+      "tileW": 1,
+      "tileH": 3,
+      "width": 16,
+      "height": 48,
+      "kind": "sidedoor",
+      "w": 1,
+      "h": 0,
+      "up": 0,
+      "surface": false,
+      "use": [
+        "walk"
+      ],
+      "passage": "passable",
+      "block": [],
+      "pixelSha256": "d54f0f6b42506a15cfff6f45f2f613d127f89d3f708ecf6ef2a1e2ab88393d6a"
+    }
+  ]
+}

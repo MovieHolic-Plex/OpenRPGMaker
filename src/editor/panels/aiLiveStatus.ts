@@ -116,6 +116,12 @@ export function createAiLiveStatus(options: { readonly baseProject: Project }): 
     return typeof id === "string" ? id : undefined;
   };
 
+  const setText = (node: HTMLElement, text: string): void => {
+    if (node.textContent === text) return;
+    const only = node.firstChild;
+    if (only && only.nodeType === 3 && only === node.lastChild) (only as Text).data = text;
+    else node.textContent = text;
+  };
   const paintLine = (): void => {
     const now = [...running.values()].at(-1);
     const done = steps.filter((step) => step.state === "done").length;
@@ -126,10 +132,12 @@ export function createAiLiveStatus(options: { readonly baseProject: Project }): 
       : finished
         ? (done ? `${done}단계를 마쳤어요` : steps.length ? `${steps.length}단계를 시도했지만 끝내지 못했어요` : fallback)
         : liveStatusHeadline({ action: idle, done, planned: planned.length });
-    line.textContent = text;
-    toggle.disabled = steps.length === 0 && planned.length === 0;
+    setText(line, text);
+    const nextDisabled = steps.length === 0 && planned.length === 0;
+    if (toggle.disabled !== nextDisabled) toggle.disabled = nextDisabled;
     // 단계 없이 끝난 턴(연결 실패·시작 거부)은 「요청을 읽고 있어요」를 남기지 않는다 — 실패 안내는 대화 쪽에 있다.
-    root.hidden = finished && steps.length === 0;
+    const nextHidden = finished && steps.length === 0;
+    if (root.hidden !== nextHidden) root.hidden = nextHidden;
   };
 
   const thumb = (step: LiveStep, which: "before" | "after"): HTMLElement => {

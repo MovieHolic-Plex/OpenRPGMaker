@@ -6,6 +6,39 @@
 
 <!-- releases -->
 
+## 0.481.0 — 2026-11-30
+
+### 주요 변경
+
+- **themes** — ship Carbon v2 steampunk_city overhaul & independent cyberpunk_city full-spectrum v8 (#5566) (`c104810`)
+- **editor** — eliminate AI chat typing lag and boot/palette main-thread stalls (#5601) (`cb82b6a`)
+- **editor,project** — cut relief pan spikes, digest traversal, and thumbnail churn further (#5594) (`19a5058`)
+
+### 기능
+
+- **themes** — ship Carbon v2 steampunk_city overhaul & independent cyberpunk_city full-spectrum v8 (#5566) (`c104810`)
+
+### 성능
+
+- **editor** — eliminate AI chat typing lag and boot/palette main-thread stalls (#5601) (`cb82b6a`)
+- **editor,project** — cut relief pan spikes, digest traversal, and thumbnail churn further (#5594) (`19a5058`)
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **v2** — jp city builder reads exact feature ids, no word rules (AUDIT §10 item 9) (#5605) (`d1a288b`)
+- **v2** — delete request skeleton and forced todo bounce (AUDIT §10 item 5) (#5607) (`179cf95`)
+- **v2** — delete request word tables unused after declare_turn (AUDIT §10 item 1) (#5606) (`61b5ddb`)
+- **v2** — kr-modern street shops from exact feature names (AUDIT §10 item 9) (#5603) (`4db66bb`)
+
+### 기타
+
+- v2: genre defaults read the declaration, not request words (§10 item 6a, AUDIT 4.6) (#5609) (`5aa3d21`)
+
+</details>
+
 ## 0.480.0 — 2026-11-30
 
 ### 주요 변경

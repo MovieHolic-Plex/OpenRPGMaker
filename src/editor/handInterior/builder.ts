@@ -18,6 +18,8 @@ import murimSpec from "@/assets/murimWuxiaRoomSpec.json" with { type: "json" };
 import campusSpec from "@/assets/modernCampusRoomSpec.json" with { type: "json" };
 import gothicSpec from "@/assets/gothicManorRoomSpec.json" with { type: "json" };
 import modernCitySpec from "@/assets/modernCityRoomSpec.json" with { type: "json" };
+import steampunkSpec from "@/assets/steampunkRoomSpec.json" with { type: "json" };
+import cyberpunkSpec from "@/assets/cyberpunkRoomSpec.json" with { type: "json" };
 import beodeulSpec from "@/assets/beodeulInteriorSpec.json" with { type: "json" };
 import { passabilityOf } from "@/project/collision";
 import { stairArrivalFacing, stairContractForKit, stairContractForSpecObject, type StairContract } from "@/project/stairs/contract";
@@ -123,6 +125,10 @@ export const GOTHIC_INTERIOR_SPEC = gothicSpec as unknown as HandInteriorSpec;
 /** 도쿄풍 현대 도시(modern_city) — 사무실·편의점·아파트·병동·로비·카페·은행·대합실·창고 사양을 scripts/content/modern-city-int/bake_interior.py 가 굽는다. 조립 규칙은 같다. */
 export const MODERN_CITY_INTERIOR_TILESET_ID = "modern_city";
 export const MODERN_CITY_INTERIOR_SPEC = modernCitySpec as unknown as HandInteriorSpec;
+export const STEAMPUNK_INTERIOR_TILESET_ID = "steampunk_city";
+export const STEAMPUNK_INTERIOR_SPEC = steampunkSpec as unknown as HandInteriorSpec;
+export const CYBERPUNK_INTERIOR_TILESET_ID = "cyberpunk_city";
+export const CYBERPUNK_INTERIOR_SPEC = cyberpunkSpec as unknown as HandInteriorSpec;
 /** 버들항 집 안(beodeul_city 번들의 실내 토막) — scripts/content/beodeul-interiors/bake.py 가 굽는다. 벽면이 바깥 집 재질을 따른다(looks). 조립 규칙은 같다. */
 export const BEODEUL_INTERIOR_TILESET_ID = "beodeul_city";
 export const BEODEUL_INTERIOR_SPEC = beodeulSpec as unknown as HandInteriorSpec;
@@ -131,6 +137,7 @@ export const HAND_INTERIOR_SPECS: Readonly<Record<string, HandInteriorSpec>> = {
   [HAND_INTERIOR_TILESET_ID]: HAND_INTERIOR_SPEC, [JP_INTERIOR_TILESET_ID]: JP_INTERIOR_SPEC, [WIZARDING_INTERIOR_TILESET_ID]: WIZARDING_INTERIOR_SPEC,
   [SENGOKU_INTERIOR_TILESET_ID]: SENGOKU_INTERIOR_SPEC, [MURIM_INTERIOR_TILESET_ID]: MURIM_INTERIOR_SPEC, [CAMPUS_INTERIOR_TILESET_ID]: CAMPUS_INTERIOR_SPEC,
   [GOTHIC_INTERIOR_TILESET_ID]: GOTHIC_INTERIOR_SPEC, [MODERN_CITY_INTERIOR_TILESET_ID]: MODERN_CITY_INTERIOR_SPEC,
+  [STEAMPUNK_INTERIOR_TILESET_ID]: STEAMPUNK_INTERIOR_SPEC, [CYBERPUNK_INTERIOR_TILESET_ID]: CYBERPUNK_INTERIOR_SPEC,
   [BEODEUL_INTERIOR_TILESET_ID]: BEODEUL_INTERIOR_SPEC,
 };
 

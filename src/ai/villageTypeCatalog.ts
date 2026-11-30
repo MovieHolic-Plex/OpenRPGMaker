@@ -247,9 +247,9 @@ export const VILLAGE_TYPES: readonly VillageType[] = [
     gap: "미국 소도시(목조 2층집·앞마당·식당) 칩셋이 없다", gapId: "american-town-kit", nearest: ["tokyo-downtown"] }),
 
   // ── 미래·SF ──
-  T({ id: "cyberpunk-street", ko: "사이버펑크 네온 거리", era: "future", chipset: "sf_station", status: "ready",
-    recipe: "create_map({tilesetId:\"sf_station\", width:48, height:30}) → compose_sf_station_map({kind:\"street\"})",
-    words: /사이버\s*펑크|네온\s*(?:거리|도시|마을|골목)|미래\s*(?:도시|거리|마을)|cyberpunk|neon\s*(?:street|city)/iu }),
+  T({ id: "cyberpunk-street", ko: "사이버펑크 네온 시티", era: "future", chipset: "cyberpunk_city", status: "ready",
+    recipe: "create_map({tilesetId:\"cyberpunk_city\", width:52, height:38}) → compose_cyberpunk_city_map({style:\"neon_avenue\"})",
+    words: /사이버\s*펑크|사이버펑크|네온\s*(?:거리|도시|마을|골목|시티|야시장)|구룡\s*(?:성채|뒷골목)|메가\s*코프|미래\s*(?:도시|거리|마을)|cyberpunk|neon\s*(?:street|city|avenue)/iu }),
   T({ id: "moon-colony", ko: "달·행성 정착지", era: "future", chipset: "sf_station", status: "ready",
     recipe: "create_map({tilesetId:\"sf_station\", width:38, height:20}) → compose_sf_station_map({kind:\"moonbase\"}) — 더 크면 아래 띠가 빈 월면으로 남는다(적대 검수)",
     words: /(?:달|화성|행성|우주)(?:\s*(?:위|표면|속)의?)?\s*(?:정착지|식민지|기지|콜로니|마을)|콜로니|정착지\s*\(?우주|space\s*colony|moon\s*base|mars\s*colony/iu }),

@@ -98,6 +98,7 @@ const TEXTURE_KEYS: Readonly<Record<string, BundledJsonKey>> = {
   tex_murim_wuxia: "murimWuxiaTileset",
   tex_modern_campus: "modernCampusTileset",
   tex_steampunk_city: "steampunkCityTileset",
+  tex_cyberpunk_city: "cyberpunkCityTileset",
   tex_snow_north: "snowNorthTileset",
   tex_desert_east: "desertEastTileset",
   tex_prehistoric: "prehistoricTileset",

@@ -20,6 +20,7 @@ import { canvasProgressStageOfEvent, startAiCanvasProgress, type AiCanvasProgres
 import { defaultYieldToUi } from "@/ai/yieldToUi";
 import { createAiLiveStatus } from "@/editor/panels/aiLiveStatus";
 import { createAiRunStream } from "@/editor/panels/aiRunStream";
+import { beginAiBackgroundActivity, endAiBackgroundActivity, isAiBackgroundActivityActive, onAiBackgroundActivityIdle } from "@/project/projectCommitLog";
 import { selectEditorMap } from "@/editor/mapSelection";
 import { clearMapDissolveVeil } from "@/editor/mapDissolveVeil";
 import { withAssistantViewTransition } from "@/editor/assistantViewSwitch";
@@ -886,13 +887,25 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     scheduleWhenQuietIdle(() => {
       heavyWireWarmupScheduled = false;
       if (disposed) return;
+      if (isAiBackgroundActivityActive()) {
+        onAiBackgroundActivityIdle(() => scheduleHeavyWireWarmup());
+        return;
+      }
       warmupUrgentForSend = false;
       heavyWireWarmupRunning = true;
       warmHeavyWire(
         () => store.getCurrent(),
         (stepRun) => {
           if (disposed) return;
-          scheduleWhenQuietIdle(() => { if (!disposed) stepRun(); });
+          const runStep = (): void => {
+            if (disposed) return;
+            if (!warmupUrgentForSend && isAiBackgroundActivityActive()) {
+              onAiBackgroundActivityIdle(() => scheduleWhenQuietIdle(runStep));
+              return;
+            }
+            stepRun();
+          };
+          scheduleWhenQuietIdle(runStep);
         },
         {
           yieldNow: yieldForWarmup,
@@ -3485,6 +3498,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     });
     const isBackgroundTicket = opts.slotTicket ? !opts.slotTicket.foreground : false;
     let turnPhase: string | undefined;
+    beginAiBackgroundActivity();
     try {
       await runPiCommand(command, {
         ...(isBackgroundTicket ? { background: true, focus: "visible-only" as const } : {}),
@@ -3555,6 +3569,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
         ...(opts?.polish ? { polish: opts.polish, timeoutMs: opts.polish.budgetMs + 10 * 60_000, maxTurns: Math.max(plan?.maxTurns ?? 0, 40 + 20 * opts.polish.maxRounds) } : {}),
       });
     } finally {
+      endAiBackgroundActivity();
       unsubscribeCreations();
       turnCreations.observe(store.getCurrent());
       progress.finish();

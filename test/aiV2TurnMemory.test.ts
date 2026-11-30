@@ -59,9 +59,9 @@ describe("aiV2TurnMemory", () => {
       stampTargets(store, indexProject(project));
       return JSON.parse(JSON.stringify(store.serialize("판타지 RPG 게임 하나 만들어 줘.")));
     }
-    function turnTwo(task: string, p: Project = project): TodoStore {
+    function turnTwo(_task: string, p: Project = project): TodoStore {
       const store = new TodoStore();
-      store.restore(turnOne(), carryOver(task, p, indexProject(p)));
+      store.restore(turnOne(), carryOver(indexProject(p)));
       return store;
     }
     describe("carrying the todo list into the next turn", () => {
@@ -77,12 +77,12 @@ describe("aiV2TurnMemory", () => {
       });
 
       it.each([
-        ["nothing changed, nothing named", "계속 해 줘", false, []],
-        ["the request names a check subject", "이어서 촌장 다시 세워 줘", false, ["chief"]],
-        ["the request names an item id", "이어서 smith 다시 해 줘", false, ["smith"]],
-        ["the request names the bound map", "계속. 황금궁 정원 좀 더 꾸며 줘", false, ["garden"]],
+        ["nothing changed", "계속 해 줘", false, []],
+        // 요청 글이 항목 이름·id·맵 이름을 말해도 다시 열지 않는다 — 다시 여는 것은 모델의 todo start 다(하네스 걷기 §10 5번).
+        ["the request names a check subject", "이어서 촌장 다시 세워 줘", false, []],
+        ["the request names an item id", "이어서 smith 다시 해 줘", false, []],
         ["the bound map changed since the block", "계속 해 줘", true, ["garden"]],
-      ] as const)("reopens only what changed or was named — %s", (_name, task, changeMap, reopened) => {
+      ] as const)("reopens only what changed — %s", (_name, task, changeMap, reopened) => {
         const p = structuredClone(project);
         if (changeMap) p.maps[mapId]!.width += 1;
         const store = turnTwo(task, p);
@@ -90,9 +90,21 @@ describe("aiV2TurnMemory", () => {
         for (const id of reopened) expect(store.get(id)!.attempts).toBe(0);
       });
 
-      it("a reopened item shows what was tried in the earlier turn", () => {
+      it("a reopened item shows what was tried in the earlier turn and resets retry budget only on explicit restart", () => {
         const store = turnTwo("이어서 smith 다시 해 줘");
-        expect(continuationPrompt(store)).toContain("already tried in an earlier turn: make_place, edit_place");
+        const smith = store.get("smith")!;
+        // 실패한 done() 호출로 start 가 불려도 기존 시도 수·실패 연속은 초기화되지 않는다.
+        expect(store.done(smith, { pass: false, detail: "아직 없음" })).toBe(false);
+        expect(smith.attempts).toBe(1);
+        expect(store.meta.get("smith")!.failSig).toBe("make_place:x");
+
+        const store2 = turnTwo("이어서 smith 다시 해 줘");
+        const smith2 = store2.get("smith")!;
+        store2.start(smith2, { resetBlocked: true }); // 모델이 todo(op:"start") 로 다시 연다
+        expect(smith2.attempts).toBe(0);
+        expect(store2.meta.get("smith")!.failSig).toBeUndefined();
+        expect(store2.meta.get("smith")!.sigStreak).toBeUndefined();
+        expect(continuationPrompt(store2)).toContain("already tried in an earlier turn: make_place, edit_place");
       });
 
       it("drops reviews of the previous turn's report instead of carrying them", () => {
@@ -154,7 +166,7 @@ describe("aiV2TurnMemory", () => {
         store.memory.vqa = saveVqaBook(book, store, project, "fp-turn1");
         return JSON.parse(JSON.stringify(store.serialize("게임 만들어 줘")));
       }
-      const continued = () => { const store = new TodoStore(); const state = saved(); store.loadMemory(state); store.restore(state, carryOver("계속 해 줘", project, indexProject(project))); return store; };
+      const continued = () => { const store = new TodoStore(); const state = saved(); store.loadMemory(state); store.restore(state, carryOver(indexProject(project))); return store; };
 
       it("stays small", () => {
         expect(JSON.stringify((saved() as { memory: unknown }).memory).length).toBeLessThan(2500);

@@ -86,10 +86,17 @@ const memos = new WeakMap<object, NodeMemo>();
  */
 let verifiedInEpoch: WeakSet<object> | null = null;
 
+/** 한 동기 구간 안에서 대조를 마친 노드 집합 핸들. 구간이 닫힌 뒤(외부 관찰자 실행 뒤)에는 재사용하지 않는다. */
+export type ContentDigestEpoch = WeakSet<object>;
+
+export function createContentDigestEpoch(): ContentDigestEpoch {
+  return new WeakSet<object>();
+}
+
 /** 이 구간 안에서는 같은 노드의 기억을 한 번만 대조한다. 구간 안에서 값을 제자리에서 고치면 안 된다. 중첩 호출은 바깥 구간을 쓴다. */
-export function withContentDigestEpoch<T>(run: () => T): T {
+export function withContentDigestEpoch<T>(run: () => T, epoch?: ContentDigestEpoch): T {
   if (verifiedInEpoch) return run();
-  verifiedInEpoch = new WeakSet();
+  verifiedInEpoch = epoch ?? new WeakSet();
   try { return run(); } finally { verifiedInEpoch = null; }
 }
 
@@ -198,7 +205,7 @@ export async function primeSharedEntryDigests(view: unknown, yieldNow: () => Pro
   }
 }
 
-const PRIME_SLICE_MS = 12;
+const PRIME_SLICE_MS = 5;
 /** 항목(0) → 필드(1) → 배열 원소(2) 까지 먼저 센다. 그 아래는 원소 하나 안에서 한 번에 센다(작다). */
 const PRIME_DEPTH = 2;
 /** 공유 항목 아래에서 미리 센 가지. 항목과 같이 믿음 안에서만 대조 없이 쓰인다. */
