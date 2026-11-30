@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { createBlankProject } from "@/project/defaults";
 import { cellLayerTiles, cloneExtraLayers, compactMapLayers, cropExtraLayers, hasExtraLayers, layerGroup, layerTileAt, malformedExtraLayerKeys, remapExtraLayers, setLayerTileAt, setShadowAt, shadowAt } from "@/project/mapLayers";
 import { applyMapDeltas, diffMapsForDelta, mapDeltaCellCount, type PiMapDelta } from "@/ai/piAgent/mapDelta";
-import type { GameMap, Project } from "@/project/types";
+import { absorbForeignChanges, absorbForeignMapChanges, hasForeignMapChanges } from "@/ai/piAgent/runLedger";
+import type { GameEvent, GameMap, Project } from "@/project/types";
 import { DEFAULT_TERRAIN_GAMEPLAY } from "@/project/terrainDesign";
 import { summarizeAgentGhostPreviewForProjectDiff } from "@/editor/agentGhostPreview";
 import { runTool } from "@/editor/tools";
@@ -146,6 +147,125 @@ describe("mapDelta", () => {
       const deltas = diffMapsForDelta(before, after);
       return { deltas, shadow: applyMapDeltas(before, deltas) };
     }
+    describe("runLedger — 체크포인트 ACK 에 섞인 남의 변경은 이 실행의 몫이 아니다", () => {
+      const event = (id: string, name: string, x: number): GameEvent => ({ id, name, x, y: 2, pages: [] }) as unknown as GameEvent;
+      /** t87u: 실행이 동쪽에 사람 하나·칸 하나를 놓고 보냈는데, ACK 에는 사람이 그 사이 고친 칸·놓은 NPC·새 맵이 섞여 왔다. */
+      function scenario() {
+        const base = seed();
+        const sent = clone(base);
+        sent.maps.map_east!.events = [...(sent.maps.map_east!.events ?? []), event("ev_901", "행상인", 3)];
+        sent.maps.map_east!.lowerTiles[10] = 5;
+        const ack = clone(sent);
+        ack.maps.map_east!.events = [...(ack.maps.map_east!.events ?? []), event("ev_902", "남의 NPC", 6)];
+        ack.maps.map_east!.upperTiles[50] = 8;
+        ack.maps.map_west!.lowerTiles[7] = 4;
+        ack.maps.map_north = { ...clone(base.maps.map_west!), id: "map_north", name: "북쪽", encounterRate: 0 } as GameMap;
+        return { base, sent, ack };
+      }
+
+      it("기준선에 남의 변경을 옮기면 기준선↔ACK 비교에는 이 실행이 쓴 이벤트·칸만 남는다", () => {
+        const { base, sent, ack } = scenario();
+        const runBase = absorbForeignChanges(base, sent, ack);
+        const own = diffMapsForDelta(runBase.maps, ack.maps);
+        expect(own.map((delta) => delta.mapId)).toEqual(["map_east"]);
+        expect(own[0]!.events?.upserts?.map((entry) => entry.id)).toEqual(["ev_901"]);
+        expect(own[0]!.events?.removed ?? []).toEqual([]);
+        expect(own[0]!.layers).toEqual([expect.objectContaining({ layer: "lower", cells: [{ i: 10, t: 5 }] })]);
+        // 남이 새로 만든 맵은 맵 칸까지 통째로 기준선에 들어간다 — 이 실행이 바꾼 맵으로 보이지 않는다.
+        expect(runBase.maps.map_north).toEqual(ack.maps.map_north);
+        expect(runBase.maps.map_north).not.toBe(ack.maps.map_north);
+        // 실행 시작 사본은 그대로다.
+        expect(base.maps.map_north).toBeUndefined();
+        expect(base.maps.map_east!.events?.some((entry) => entry.id === "ev_902")).toBe(false);
+      });
+
+      it("남이 층의 8분의 1 넘게 고쳐도 이 실행이 고친 칸은 기준선에 묻히지 않는다", () => {
+        const { base, sent } = scenario();
+        const ack = clone(sent);
+        const tiles = ack.maps.map_east!.lowerTiles;
+        for (let index = 100; index < 200; index += 1) tiles[index] = 9;
+        const runBase = absorbForeignChanges(base, sent, ack);
+        expect(runBase.maps.map_east!.lowerTiles[10]).toBe(base.maps.map_east!.lowerTiles[10]);
+        expect(runBase.maps.map_east!.lowerTiles[150]).toBe(9);
+      });
+
+      it("이 실행이 맵 크기를 바꿨어도 남이 고친 칸은 좌표로 옮겨 기준선에 들어가고, 기준선 크기는 그대로다", () => {
+        const { base } = scenario();
+        const sent = clone(base);
+        const east = sent.maps.map_east!;
+        const width = east.width + 4;
+        const resize = (tiles: number[]) => Array.from({ length: width * east.height }, (_, i) => (i % width < east.width ? tiles[Math.floor(i / width) * east.width + (i % width)]! : 0));
+        sent.maps.map_east = { ...east, width, lowerTiles: resize(east.lowerTiles), upperTiles: resize(east.upperTiles) } as GameMap;
+        const ack = clone(sent);
+        ack.maps.map_east!.lowerTiles[3 * width + 2] = 7; // (2,3) — 기준선 안
+        ack.maps.map_east!.lowerTiles[3 * width + east.width + 1] = 7; // 이 실행이 넓힌 칸 — 기준선 밖
+        const runBase = absorbForeignChanges(base, sent, ack);
+        expect(runBase.maps.map_east!.width).toBe(base.maps.map_east!.width);
+        expect(runBase.maps.map_east!.lowerTiles).toHaveLength(base.maps.map_east!.lowerTiles.length);
+        expect(runBase.maps.map_east!.lowerTiles[3 * east.width + 2]).toBe(7);
+      });
+
+      it("맵 칸 안의 숫자 배열(relief.levels)도 칸 단위로 — 이 실행이 고친 칸은 묻히지 않는다", () => {
+        const { base } = scenario();
+        const cells = base.maps.map_east!.width * base.maps.map_east!.height;
+        (base.maps.map_east as unknown as { relief: { levels: number[] } }).relief = { levels: new Array(cells).fill(0) };
+        const sent = clone(base);
+        (sent.maps.map_east as unknown as { relief: { levels: number[] } }).relief.levels[5] = 2;
+        const ack = clone(sent);
+        (ack.maps.map_east as unknown as { relief: { levels: number[] } }).relief.levels[9] = 1;
+        const levels = (absorbForeignChanges(base, sent, ack).maps.map_east as unknown as { relief: { levels: number[] } }).relief.levels;
+        expect(levels[5]).toBe(0);
+        expect(levels[9]).toBe(1);
+      });
+
+      it("옛 맵에 없던 2층을 이 실행이 만들었어도 남이 그 층에 놓은 칸은 기준선으로 간다", () => {
+        const { base } = scenario();
+        const cells = base.maps.map_east!.width * base.maps.map_east!.height;
+        delete (base.maps.map_east as { lowerOverlayTiles?: number[] }).lowerOverlayTiles;
+        const sent = clone(base);
+        const layer = new Array(cells).fill(-1);
+        layer[5] = 12;
+        (sent.maps.map_east as { lowerOverlayTiles?: number[] }).lowerOverlayTiles = layer;
+        const ack = clone(sent);
+        (ack.maps.map_east as { lowerOverlayTiles?: number[] }).lowerOverlayTiles![9] = 13;
+        const absorbed = (absorbForeignChanges(base, sent, ack).maps.map_east as { lowerOverlayTiles?: number[] }).lowerOverlayTiles!;
+        expect(absorbed[9]).toBe(13);
+        expect(absorbed[5]).toBe(-1);
+      });
+
+      it("이 실행이 만든 맵에 남의 손이 닿아도 그 맵은 기준선에 들어가지 않는다", () => {
+        const { base, sent } = scenario();
+        sent.maps.map_new = { ...clone(base.maps.map_west!), id: "map_new", name: "새 맵", events: [event("ev_903", "이 실행의 사람", 2)] } as GameMap;
+        const ack = clone(sent);
+        ack.maps.map_new!.lowerTiles[3] = 6;
+        const runBase = absorbForeignChanges(base, sent, ack);
+        expect(runBase.maps.map_new).toBeUndefined();
+      });
+
+      it("남의 새 맵만 와도 실행 시작 사본의 맵 사전은 고치지 않는다", () => {
+        const { base, sent } = scenario();
+        const ack = clone(sent);
+        ack.maps.map_north = { ...clone(base.maps.map_west!), id: "map_north", name: "북쪽" } as GameMap;
+        const before = base.maps;
+        const runBase = absorbForeignChanges(base, sent, ack);
+        expect(base.maps).toBe(before);
+        expect(base.maps.map_north).toBeUndefined();
+        expect(runBase.maps).not.toBe(base.maps);
+        expect(runBase.maps.map_north).toBeDefined();
+      });
+
+      it("시공 섀도우도 남의 변경을 조용히 받아 다음 map_delta 에 다시 싣지 않는다", () => {
+        const { sent, ack } = scenario();
+        const shadow = absorbForeignMapChanges(clone(sent.maps), sent.maps, ack.maps);
+        expect(diffMapsForDelta(shadow, ack.maps)).toEqual([]);
+      });
+
+      it("ACK 가 보낸 사본과 같으면 기준선은 같은 객체 그대로다", () => {
+        const { base, sent } = scenario();
+        expect(absorbForeignChanges(base, sent, clone(sent))).toBe(base);
+        expect(hasForeignMapChanges(sent.maps, clone(sent.maps))).toBe(false);
+      });
+    });
     describe("piAgent mapDelta", () => {
       it("타일 한 칸 변경은 그 칸만 싣고, 얹으면 원본과 같아진다", () => {
         const base = seed();

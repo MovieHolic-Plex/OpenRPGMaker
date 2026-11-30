@@ -6,7 +6,7 @@ import { sizeNoticeOnce } from "../judge/sizeNotice";
 import { alignCodeClues } from "../story/codeClues";
 import { realignEvidencePlaces } from "../story/mysteryEvidencePlaces";
 import { reviewKey } from "./carryOver";
-import type { PiAssistantV2Env } from "../shared/env";
+import { runBaseOf, type PiAssistantV2Env } from "../shared/env";
 import { adviseTurn, scopeAdviceToRequest, advisorSummary, compactToolLog } from "../judge/advisor";
 import { prepareDirectGateRepair, splitPreexisting, syncGateItems } from "../judge/gates";
 import { syncRoomZoneItems } from "../loop/roomZones";
@@ -39,6 +39,17 @@ function firstDraftTurn(env: PiAssistantV2Env): boolean {
 }
 
 /** afterMain = 모델이 멈출 때마다 한 번. 돌려주는 글이 있으면 그 글로 같은 대화를 한 차례 더 돌고, 없으면 턴이 끝난다. */
+/**
+ * 이미 있던 문제의 열쇠는 «이번 실행이 바꾼 것» 의 기준선에서 잰다. 기준선은 체크포인트 ACK 로 남의 맵 변경이 들어오면 굴러가므로
+ * (runLedger.ts) 바뀌었을 때만 다시 잰다 — 남이 그 사이 들인 문제를 이 실행의 결함으로 고치게 하지 않는다(2026-11-30 t87u).
+ */
+function refreshBaselineKeys(env: PiAssistantV2Env, state: { baselineKeys?: Set<string> | undefined; baselineKeysFor?: object | undefined }): void {
+  const base = runBaseOf(env);
+  if (state.baselineKeys && state.baselineKeysFor === base) return;
+  state.baselineKeysFor = base;
+  try { state.baselineKeys = v2BaselineGameKeys(base, env.request.task); } catch { state.baselineKeys = new Set(); }
+}
+
 export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRecheck>, "refreshChecks" | "stamp"> & Pick<ReturnType<typeof turnReinject>, "reinject" | "newBatch"> & Pick<ReturnType<typeof turnAutoBuild>, "autoBuild" | "lateBuildPending"> & Pick<ReturnType<typeof turnVqa>, "vqaStep"> & Pick<ReturnType<typeof turnLateTools>, "lateTool">) {
   const { session, store, state, preexisting, calls, vqaRounds, autoNotes, advisorItems, writeRequest, toolNames, autoTouched, leadItems, vqaStep, refreshChecks, stamp, reinject, newBatch, autoBuild, lateBuildPending, lateTool } = turn;
   // 끝맺음 관문이 고치는 법으로 이른 도구를 모델의 도구 목록에 올린다 — 묶음 밖 도구는 만들어 넣고(lateTools.ts), 묶음에 있지만 아직 안 실은 도구는 선언한다(모델은 목록에 없는 도구를 «없다» 고 읽었다).
@@ -131,7 +142,7 @@ export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRec
       // 영역 지시(편집 중 지시): 사소한 장면·외형 지적은 경고로만 돌려주고(0 추가 왕복),
       // 엔딩 미연결·0변경·전투 전멸·출구 길막 같은 치명적 플레이 불가 결함이 있을 때만 딱 1회 직행 보정을 허용한다.
       if (fastRegion) {
-        if (!state.baselineKeys) { try { state.baselineKeys = v2BaselineGameKeys(env.request.project, env.request.task); } catch { state.baselineKeys = new Set(); } }
+        refreshBaselineKeys(env, state);
         let fastIndex; try { fastIndex = indexProject(env.ctx.project); } catch { fastIndex = undefined; }
         const problems = timed("v2GateProblems", () => v2GateProblems(session, env)).problems;
         const current = splitPreexisting(problems, state.baselineKeys, store.baseline, fastIndex, autoTouched).current;
@@ -164,7 +175,7 @@ export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRec
         if (session.places.size > 0) {
           for (const note of await timedAsync("relook", () => relookChangedPlaces(env, session))) env.emit({ type: "execution_status", name: "v2.relook", ok: true, summary: note });
         }
-        if (!state.baselineKeys) { try { state.baselineKeys = v2BaselineGameKeys(env.request.project, env.request.task); } catch { state.baselineKeys = new Set(); } }
+        refreshBaselineKeys(env, state);
         let directIndex; try { directIndex = indexProject(env.ctx.project); } catch { directIndex = undefined; }
         const gate = timed("v2GateProblems", () => v2GateProblems(session, env));
         const split = splitPreexisting(gate.problems, state.baselineKeys, store.baseline, directIndex, autoTouched);
@@ -219,7 +230,7 @@ export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRec
       for (const note of await timedAsync("relook", () => relookChangedPlaces(env, session))) env.emit({ type: "execution_status", name: "v2.relook", ok: true, summary: note });
       // ④ 끝맺음 관문 — 남은 문제는 «한 바퀴 더» 글이 아니라 할 일 항목이다.
       const gate = timed("v2GateProblems", () => v2GateProblems(session, env));
-      if (!state.baselineKeys) { try { state.baselineKeys = v2BaselineGameKeys(env.request.project, env.request.task); } catch { state.baselineKeys = new Set(); } }
+      refreshBaselineKeys(env, state);
       let nowIndex; try { nowIndex = indexProject(env.ctx.project); } catch { nowIndex = undefined; }
       const draft = firstDraftTurn(env);
       const split = splitPreexisting(gate.problems, state.baselineKeys, store.baseline, nowIndex, autoTouched);

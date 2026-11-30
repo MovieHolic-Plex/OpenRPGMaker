@@ -3,11 +3,17 @@ import type { PiAgentEvent, PiAgentRequest } from "@/ai/piAgent/protocol";
 import type { PiToolCallRecord, PiToolShape, ResolvePiToolOptions } from "@/ai/piAgent/toolAdapter";
 import type { ImageReference } from "@/ai/imageReferences";
 import type { ToolContext } from "@/editor/tools/types";
+import type { Project } from "@/project/types";
 
 /** 조수 v2 가 runPiAgent 에 끼우는 두 갈고리. 환경은 이 실행의 사본·기록·보조 호출·1배 렌더를 그대로 넘긴다. */
 export interface PiAssistantV2Env {
   readonly ctx: ToolContext;
   readonly request: PiAgentRequest;
+  /**
+   * 실행별 변경 장부의 기준선(src/ai/piAgent/runLedger.ts) — 실행 시작 사본에 체크포인트 ACK 로 섞여 온 남의 맵 변경을 옮긴 것.
+   * «이번 실행이 바꾼 것» 을 재는 판정은 request.project 대신 이것과 비교한다(runBaseOf). 없으면 request.project.
+   */
+  readonly runBase?: () => Project;
   readonly emit: (event: PiAgentEvent) => void;
   /** 쓰기 기록 — 시공 재생 단계(constructionLogs)를 다음 체크포인트에 싣고 tool_end 요약을 채운다. */
   readonly record: (record: PiToolCallRecord) => void;
@@ -136,4 +142,9 @@ export function blueprintDesignerFromEnv(): BlueprintDesigner | undefined {
   const [provider, model, effort] = raw.split("|");
   if (!provider || !model) return undefined;
   return { provider, model, ...(effort === "low" || effort === "medium" || effort === "high" ? { effort } : {}) };
+}
+
+/** «이번 실행이 바꾼 것» 을 잴 기준선 — 장부가 있으면 그것, 없으면 실행 시작 사본. */
+export function runBaseOf(env: Pick<PiAssistantV2Env, "request" | "runBase">): Project {
+  return env.runBase?.() ?? env.request.project;
 }

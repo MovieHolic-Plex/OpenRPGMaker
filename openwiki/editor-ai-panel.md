@@ -1077,6 +1077,23 @@ base↔초안 diff 로 굴러가던 고스트가 턴 내내 먹을 재료가 없
 `test/piAgentMapDelta.test.ts`(증분 왕복 9건) · `test/aiPiGhostBridge.test.ts`(다리 8건).
 눈 증거: `node scripts/capture-pi-ghost-live.mjs` → `output/evidence/pi-ghost-live/`.
 
+## 실행별 변경 장부 — «이번 실행이 바꾼 것» 은 남의 변경을 빼고 잰다 (2026-11-30)
+
+실시간 적용 체크포인트의 ACK 는 편집기가 지금 스토어 위에 3-way 로 얹은 결과(`aiPiPublication.ts` → `applyProposedProject` 의
+`rebase`)라, 그 사이 사람이 고친 기물·타일이나 다른 실행이 놓은 사람이 섞여 워커의 `ctx.project` 로 돌아온다. 워커가 그 병합본을
+받는 것은 **그대로 둔다** — 다음 체크포인트의 계보(`rebase.lineage`)가 그 병합본이라, 워커가 제 사본만 들고 있으면 다음 체크포인트가
+남의 변경을 «되돌림» 으로 보내 3-way 가 그것을 지운다. 틀렸던 것은 그 뒤 «이번 실행이 바꾼 것» 을 실행 시작 사본(`request.project`)과
+비교해 잰 쪽이다(t87u 로그: 남의 NPC 에 칩·얼굴을 만들고, 사람 편집이 `map_delta` 로 AI 시공처럼 다시 흘렀다).
+
+| 조각 | 자리 | 계약 |
+| --- | --- | --- |
+| 장부 | `src/ai/piAgent/runLedger.ts` | `absorbForeignChanges(runBase, sent, ack)` 가 ACK 가 보낸 사본과 다른 맵 자리만 기준선에도 옮긴다 — 기준선↔`ctx.project` 비교에 이 실행의 몫만 남는다. 칸 배열은 칸 단위(이 실행이 맵 크기를 바꿨으면 좌상단 기준 좌표로 잇는다), 이벤트는 id 단위, 사전(스택·relief)은 열쇠마다 같은 규칙이다 — 전송용 `map_delta` 의 «층 통째» 증분을 쓰면 이 실행이 고친 칸까지 묻힌다. 남이 새로 만든 맵(보낸 사본에도 없던 맵)은 통째로(복제) 들어가고, 이 실행이 만든 맵은 건드리지 않으며, 남이 크기를 바꾼 맵은 ACK 쪽이 이긴다. 받은 맵 사전은 고치지 않는다(첫 기준선은 `request.project.maps` 자체). **맵 밖 키는 옮기지 않는다**(키 통째로 옮기면 같은 키 안의 이 실행 몫까지 묻힌다). |
+| 워커 | `scripts/lib/piAgentRuntime.ts` | 체크포인트마다 `runBase` 를 굴리고 시공 섀도우(`ghostShadow`)에도 같은 증분을 조용히 옮긴다 — 남의 변경은 `map_delta` 에 다시 실리지 않는다. 사람 만들기(`misfitCharacters`·`facelessNewAppearances`·`facelessFitCharacters`)·배치 품질·실내 완성 검사가 `runBase` 와 비교한다. 최종 `done`(`changedKeys`·적용)은 그대로 `request.project` 기준이다. |
+| v2 | `src/ai/v2/shared/env.ts` `runBaseOf(env)` | 끝맺음 관문(`gameFindings`·`variationStructureProblems`·«하나도 안 바뀜»)과 이미 있던 문제 열쇠(`afterMain.refreshBaselineKeys`, 기준선이 바뀌면 다시 잰다)가 이 기준선을 쓴다. |
+
+같은 맵 겹치는 실행은 이미 `mapRunLocks`(맵·영역 잠금)가 거절하고, 발행은 `aiPiPublication` 의 줄(queue) 하나로 차례대로 적용된다 —
+섞여 오는 남의 변경은 주로 사람 편집과 겹치지 않는 영역 실행이라 줄 세우기를 더하지 않았다. 검은 화면 깜빡임(캔버스 resize)과는 무관하다.
+
 ## 턴 슬롯은 의도 분류 전에 잡는다 + Pi 턴 감사 누적 (2026-09-16)
 
 실측(2026-09-16, 실제 OAuth 모델 `google-antigravity`/`gemini-3.7-flash` 로 조수를 구동): 전송 직후
