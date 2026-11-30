@@ -2,6 +2,7 @@ import { spriteFrameOrigin, type SpriteFrameOrigin } from "@/project/spriteFrame
 import { BUNDLED_EASYRPG_CHARSET_ASSETS } from "@/assets/bundled";
 import { findCharsetAsset } from "@/assets/charsetCatalog";
 import { CHARSET_ASSETS } from "@/assets/charsetCatalog";
+import { findGiantBossCharsetAsset, isGiantBossCharsetTextureKey } from "@/assets/giantBossCharsets";
 import { EASYRPG_PICTURE_ASSETS } from "@/assets/easyrpgRtp";
 import { resolveCc0IconAssetUrl } from "@/assets/cc0IconAssets";
 import { isGeneratedMonsterSprite } from "@/assets/generatedMonsterSprites";
@@ -34,6 +35,8 @@ export type EventSpriteTexture = {
   readonly gain?: number;
   /** 16px 격자 기반 멀티프레임 상호작용 오브젝트 스트립(`iprop:<id>`). `tileSize / 16` 배율로 그린다. */
   readonly propTileScale?: boolean;
+  /** 16px 격자 3×3(48×48px) 1:1 거대 보스 걷기 시트. `tileSize / 16` 배율로 그린다. */
+  readonly giantTileScale?: boolean;
 };
 
 /** Spatial overlay graphics may use catalog picture/charset ids. Event sprites stay on resolveEventSpriteTexture. */
@@ -63,6 +66,8 @@ export function resolveEventSpriteTexture(
   const uploadedCharsetDefinition = spriteDef?.image.type === "uploaded"
     && project.assets.uploaded[spriteDef.image.id]?.kind === "charset";
   if (spriteDef?.image.type === "bundled") {
+    const giantBoss = findGiantBossCharsetAsset(spriteDef.image.id);
+    if (giantBoss) return { texture: giantBoss.textureKey, frame, charset: true, giantTileScale: true, ...anchored };
     return { texture: spriteDef.image.id, frame, ...anchored };
   }
   if (spriteDef) return { texture: spriteId, frame, ...anchored, ...(uploadedCharsetDefinition ? { charset: true } : {}) };
@@ -87,6 +92,8 @@ export function resolveEventSpriteTexture(
   if (uploadedKind === "monster") return { texture: spriteId, frame: "__BASE", fitSize: 32, monster: true };
   if (uploadedKind === "charset") return { texture: spriteId, frame, charset: true };
   if (isSpriteLikeUpload(uploadedKind)) return { texture: spriteId, frame };
+  const giantBoss = findGiantBossCharsetAsset(spriteId);
+  if (giantBoss) return { texture: giantBoss.textureKey, frame, charset: true, giantTileScale: true };
   const charset = findCharsetAsset(spriteId);
   if (charset) return { texture: charset.textureKey, frame };
   if (isBundledCharsetTexture(spriteId)) return { texture: spriteId, frame };
@@ -120,7 +127,7 @@ export function withDerivedFieldFoe(
 }
 
 export function isCharsetSpriteTexture(texture: EventSpriteTexture | null): boolean {
-  return !!texture && (texture.charset === true || !!findCharsetAsset(texture.texture));
+  return !!texture && (texture.charset === true || !!findCharsetAsset(texture.texture) || isGiantBossCharsetTextureKey(texture.texture));
 }
 
 export function eventSpriteScale(
@@ -133,6 +140,9 @@ export function eventSpriteScale(
   /** 맵 캐릭터 크기 배율(mapCharacterSizeFactor) — 캐릭터 칩에만 곱한다. 상자·그림 이벤트는 칸 크기 그대로. */
   mapCharacterFactor = 1,
 ): number {
+  if (texture?.giantTileScale || (texture && isGiantBossCharsetTextureKey(texture.texture))) {
+    return normalizeCharacterScale(authoredScale) * (tileSize / 16) * mapCharacterFactor;
+  }
   if (isCharsetSpriteTexture(texture)) {
     // Derived field-foe frames are wider than a 24px chip but must scale exactly like one (never shrink, same on 48px maps).
     return characterRenderScale(texture?.derived ? CHARSET_FRAME_WIDTH : sprite.width, tileSize, { scale: authoredScale, scaleMode }, referenceTileSize) * mapCharacterFactor / (texture?.gain ?? 1);

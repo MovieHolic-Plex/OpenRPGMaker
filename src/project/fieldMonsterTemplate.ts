@@ -3,6 +3,7 @@
  * battle → fork(battleResult=victory) → clear switch + Erase Event + rewards.
  * Page 0 = live fight, page 1 = cleared transparent (last matching page wins).
  */
+import { findGiantBossCharsetAsset } from "@/assets/giantBossCharsets";
 import type {
   Command,
   EventPage,
@@ -80,12 +81,17 @@ export function buildFieldMonsterFightCommands(input: FieldMonsterFightCommandsI
 export function buildFieldMonsterPages(input: FieldMonsterPagesInput): EventPage[] {
   const fightId = `${input.eventId}_fight`;
   const clearedId = `${input.eventId}_cleared`;
+  const giantBoss = findGiantBossCharsetAsset(input.graphic?.sprite?.id);
+  const fightGraphic: EventPageGraphic = giantBoss && input.graphic
+    ? { ...structuredClone(input.graphic), scale: input.graphic.scale ?? 1, scaleMode: input.graphic.scaleMode ?? "auto" }
+    : structuredClone(input.graphic ?? {});
   return [
     {
       id: fightId,
       name: input.fightPageName ?? "전투",
       conditions: [...(input.fightConditions ?? [])],
-      graphic: structuredClone(input.graphic ?? {}),
+      graphic: fightGraphic,
+      ...(giantBoss ? { footprint: giantBoss.footprint, passRows: giantBoss.passRows } : {}),
       trigger: input.fightTrigger ?? { kind: "action" },
       priority: input.fightPriority ?? "same",
       overlapForbidden: input.fightOverlapForbidden ?? true,

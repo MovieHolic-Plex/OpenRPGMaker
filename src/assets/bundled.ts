@@ -69,6 +69,7 @@ import {
   LPC_WOODEN_FURNITURE_TILESET_TEXTURE_KEY,
 } from "@/project/defaults/constants";
 import { CHARSET_ASSETS } from "@/assets/charsetCatalog";
+import { GIANT_BOSS_CHARSET_ASSETS } from "@/assets/giantBossCharsets";
 import { vehicleSheet } from "@/project/vehicles";
 import { EASYRPG_PICTURE_ASSETS } from "@/assets/easyrpgRtp";
 import { FARMING_CROP_SPRITE_ASSETS } from "@/assets/farmingSprites";
@@ -313,6 +314,7 @@ const EXTRA_BUNDLED_IMAGE_ASSETS = [
   ...BUNDLED_EASYRPG_CHIPSET_ASSETS,
   ...BUNDLED_REFERENCE_CHIPSET_ASSETS,
   ...BUNDLED_EASYRPG_CHARSET_ASSETS,
+  ...GIANT_BOSS_CHARSET_ASSETS,
   ...PLACEABLE_OVERLAY_IMAGE_ASSETS,
 ] as const satisfies readonly BundledImageAsset[];
 
@@ -345,6 +347,10 @@ export function loadBundledAssets(scene: { readonly load: Pick<Phaser.Loader.Loa
     scene.load.image(loadKey, withInlineAsset(asset.path));
   }
   for (const asset of BUNDLED_EASYRPG_CHARSET_ASSETS) {
+    if (usedTextures && !usedTextures.has(asset.textureKey)) continue;
+    scene.load.image(rawCharsetTextureKey(asset.textureKey), withInlineAsset(asset.path));
+  }
+  for (const asset of GIANT_BOSS_CHARSET_ASSETS) {
     if (usedTextures && !usedTextures.has(asset.textureKey)) continue;
     scene.load.image(rawCharsetTextureKey(asset.textureKey), withInlineAsset(asset.path));
   }
@@ -617,7 +623,7 @@ function registerTransparentChipsetTexture(scene: Phaser.Scene, asset: BundledIm
 }
 
 function registerEasyRpgCharsetTextures(scene: Phaser.Scene, usedTextures: ReadonlySet<string> | null = null): void {
-  for (const asset of BUNDLED_EASYRPG_CHARSET_ASSETS) {
+  for (const asset of [...BUNDLED_EASYRPG_CHARSET_ASSETS, ...GIANT_BOSS_CHARSET_ASSETS]) {
     if (usedTextures && !usedTextures.has(asset.textureKey)) continue;
     if (scene.textures.exists(asset.textureKey)) continue;
     const rawKey = rawCharsetTextureKey(asset.textureKey);
@@ -640,7 +646,9 @@ function registerEasyRpgCharsetTextures(scene: Phaser.Scene, usedTextures: Reado
       console.error(`[assets] ${asset.textureKey} 텍스처 등록에 실패했습니다.`);
       continue;
     }
-    registerCharsetTextureFrames(texture);
+    const cellW = "cellWidth" in asset && typeof asset.cellWidth === "number" ? asset.cellWidth : CHARSET_FRAME_WIDTH;
+    const cellH = "cellHeight" in asset && typeof asset.cellHeight === "number" ? asset.cellHeight : CHARSET_FRAME_HEIGHT;
+    registerCharsetTextureFrames(texture, cellW, cellH);
   }
 }
 
@@ -755,7 +763,7 @@ export function ensureBundledProjectTextures(
     queue(loadKey, asset.path);
     chipsets.push(asset);
   }
-  for (const asset of BUNDLED_EASYRPG_CHARSET_ASSETS) {
+  for (const asset of [...BUNDLED_EASYRPG_CHARSET_ASSETS, ...GIANT_BOSS_CHARSET_ASSETS]) {
     if (!used.has(asset.textureKey) || scene.textures.exists(asset.textureKey)) continue;
     const loadKey = rawCharsetTextureKey(asset.textureKey);
     if (scene.textures.exists(loadKey) || inFlight.has(loadKey)) continue;
@@ -857,6 +865,9 @@ function projectBundledTextureKeys(project: Project): Set<string> {
     if (strings.has(asset.textureKey) && !unusedGraftSources.has(asset.textureKey)) keys.add(asset.textureKey);
   }
   for (const asset of BUNDLED_EASYRPG_CHARSET_ASSETS) {
+    if (strings.has(asset.id) || strings.has(asset.textureKey)) keys.add(asset.textureKey);
+  }
+  for (const asset of GIANT_BOSS_CHARSET_ASSETS) {
     if (strings.has(asset.id) || strings.has(asset.textureKey)) keys.add(asset.textureKey);
   }
   // 탈것 그림은 system.vehicles 가 있으면 쓴다(id 만 저장하므로 문자열 수집에 안 걸린다).
@@ -1051,17 +1062,21 @@ function fieldSpawnMonsterResourceIds(project: Project): readonly string[] {
   return ids;
 }
 
-function registerCharsetTextureFrames(texture: Phaser.Textures.Texture): void {
+function registerCharsetTextureFrames(
+  texture: Phaser.Textures.Texture,
+  cellWidth: number = CHARSET_FRAME_WIDTH,
+  cellHeight: number = CHARSET_FRAME_HEIGHT,
+): void {
   for (let frameIndex = 0; frameIndex < CHARSET_FRAME_COUNT; frameIndex += 1) {
     const column = frameIndex % CHARSET_SHEET_COLUMNS;
     const row = Math.floor(frameIndex / CHARSET_SHEET_COLUMNS);
     texture.add(
       frameIndex,
       0,
-      column * CHARSET_FRAME_WIDTH,
-      row * CHARSET_FRAME_HEIGHT,
-      CHARSET_FRAME_WIDTH,
-      CHARSET_FRAME_HEIGHT
+      column * cellWidth,
+      row * cellHeight,
+      cellWidth,
+      cellHeight
     );
   }
 }

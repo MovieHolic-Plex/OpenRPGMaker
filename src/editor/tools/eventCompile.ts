@@ -7,6 +7,7 @@ import { canonicalizeCommandFieldAlias, canonicalizeCommandFieldAliases } from "
 import { sharedFaceFromEventGraphic, sharedFaceForCharset } from "@/project/sharedCharacterFaceResolver";
 import { EASYRPG_RTP_ASSETS, charsetFrameIndex, decodeCharsetFrameIndex } from "@/assets/easyrpgRtp";
 import { CHARSET_ASSETS } from "@/assets/charsetCatalog";
+import { GIANT_BOSS_CHARSET_ASSETS } from "@/assets/giantBossCharsets";
 import { resolveCc0IconAssetUrl } from "@/assets/cc0IconAssets";
 import { interactivePropFrameIndex, interactivePropFromSpriteId } from "@/project/interactiveProps";
 import { reconcileSharedFaceWithCharset as reconcileFaceWithCharset } from "@/project/sharedCharacterFaceResolver";
@@ -100,6 +101,7 @@ const KNOWN_CHARSET_TEXTURE_KEYS = [
     ...EASYRPG_RTP_ASSETS.flatMap((asset) => (asset.category === "charset" && "textureKey" in asset ? [asset.textureKey] : [])),
     // 번들 차셋 전부(스칼록시·농장 동물 포함). 빠지면 대응표에 행이 있는 닭·소를 place_npc 가 해석하지 못해 거절했다(2026-09-28).
     ...CHARSET_ASSETS.map((asset) => asset.textureKey),
+    ...GIANT_BOSS_CHARSET_ASSETS.map((asset) => asset.textureKey),
     ...searchResources("charset", "*").flatMap((result) => {
       const parsed = parseCharsetSearchId(result.id);
       return parsed ? [parsed.textureKey] : [];

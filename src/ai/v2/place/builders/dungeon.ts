@@ -3,6 +3,7 @@
 // 기존 도구(upsert_enemy·upsert_troop·place_field_enemy·place_chest·remove_event)로 뒤에서 채운다:
 // 층마다 보이는 적 수, 가장 깊은 곳 상자, 보스 그림이 잡몹·수문장과 다르게.
 import { isBlankMap } from "@/editor/tools/mapEmptiness";
+import { findGiantBossCharsetAsset } from "@/assets/giantBossCharsets";
 import { ensureBossRest, ensureHealingAccess } from "../../story/healingAccess";
 import { DUNGEON_TYPES, type DungeonType } from "@/editor/dungeonKit/types";
 import { isPassable } from "@/project/collision";
@@ -231,7 +232,11 @@ export function enlargeBoss(run: BuildRun, mapId: string, d: Record<string, unkn
   const cur = run.ctx.project.maps[mapId]!.events.find((e) => e.id === ev.id)!;
   (cur.pages ?? []).forEach((page, pageIndex) => {
     if (!page.graphic?.sprite) return;
-    const res = run.call("patch_event_page", { mapId, eventId: cur.id, pageIndex, set: { graphic: { ...page.graphic, scale, scaleMode: "auto" }, footprint: { width: 3, height: 2 }, passRows: 1 } });
+    const giantBoss = findGiantBossCharsetAsset(page.graphic.sprite.id);
+    const patchSet = giantBoss
+      ? { graphic: { ...page.graphic, scale: 1, scaleMode: "auto" }, footprint: giantBoss.footprint, passRows: giantBoss.passRows }
+      : { graphic: { ...page.graphic, scale, scaleMode: "auto" }, footprint: { width: 3, height: 2 }, passRows: 1 };
+    const res = run.call("patch_event_page", { mapId, eventId: cur.id, pageIndex, set: patchSet });
     if (!res.ok) warnings.push(`보스 크게 그리기 실패: ${String(res.summary).slice(0, 140)}`);
   });
   return `${cur.name ?? cur.id} ${scale}배·몸 3×2 (${at.x},${at.y})`;
