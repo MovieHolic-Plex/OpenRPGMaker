@@ -6,6 +6,27 @@
 
 <!-- releases -->
 
+## 0.480.0 — 2026-11-30
+
+### 주요 변경
+
+- **charsets,player** — expand Actor1:0~7 Track A·B·C pose sheets (ActorPoses17~40) and party auto-poses (#5587) (`969ff9e`)
+
+### 기능
+
+- **charsets,player** — expand Actor1:0~7 Track A·B·C pose sheets (ActorPoses17~40) and party auto-poses (#5587) (`969ff9e`)
+
+<details>
+<summary>개발</summary>
+
+### CI
+
+- **related-tests** — cap default PR runs to fast narrow <=4 chunks, skip drafts, and share mdc2-ci slots safely (#5615) (`8dd4c27`)
+- **merge-pr** — harden concurrent merge retries, conflict fail-fast, parity shard transition, and check-run pagination (#5613) (`53ceed2`)
+- **fast** — route non-fork ci-fast to dedicated mdc2-ci-fast lane (6 runners) and merge parity to 1 shard (#5612) (`47d25ab`)
+
+</details>
+
 ## 0.479.0 — 2026-11-30
 
 ### 주요 변경
