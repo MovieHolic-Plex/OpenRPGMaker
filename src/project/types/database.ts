@@ -871,6 +871,11 @@ export interface EnemyRecord {
    * 생략 = 스킨 규칙대로 보인다.
    */
   hideHp?: boolean;
+  /**
+   * 보스 표지 — upsert_enemy{role:"boss"} 가 적는다(role:"normal" 이면 지운다). 판정(적 개성 검사 등)이 이름 낱말 대신 이 칸을 읽는다.
+   * 생략 = 일반 적(쓰러짐 연출 bossSink·hideHp 도 보스로 친다).
+   */
+  role?: "boss";
 }
 
 export interface EnemyStealItem {
