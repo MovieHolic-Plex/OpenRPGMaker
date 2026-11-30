@@ -2,7 +2,7 @@
 ;
 ; 목적:
 ;   설치 폴더(%LOCALAPPDATA%\Programs\oprn)나 기본 `Uninstall OPRN Studio.exe` 가
-;   손상·유실·잠김 상태여도, 이 단독 실행 파일(~150KB) 하나로 OPRN Studio 를
+;   손상·유실·잠김 상태여도, 이 단독 실행 파일(~70KB) 하나로 OPRN Studio 를
 ;   안전하고 완전히 제거한다.
 ;
 ; 빌드: `npm run build:uninstaller` (scripts/build-uninstaller.mjs -> dist-packages/OPRN.Studio-Uninstaller.exe)
@@ -12,7 +12,7 @@
 ;   --delete-app-data  --purge 와 동일
 ;
 ; 보호:
-;   사용자 프로젝트 폴더(`문서\OPRN Games`)는 어떤 옵션에서도 절대 삭제하지 않는다.
+;   사용자 프로젝트 폴더(`문서\OPRN Games`) 및 그 상위 폴더는 어떤 옵션에서도 절대 삭제하지 않는다.
 
 Unicode true
 SetCompressor zlib
@@ -58,6 +58,7 @@ OutFile "${OUT_FILE}"
 !insertmacro MUI_LANGUAGE "English"
 
 Var oprnNeedsReboot
+Var oprnCleanupIncomplete
 Var oprnPurgeData
 Var oprnRegInstallDir
 Var oprnRegShortcutName
@@ -65,19 +66,71 @@ Var oprnRegMenuDir
 
 !macro STANDALONE_STOP_PROCESSES
   Push $0
+  Push $1
   Push $9
   System::Call 'kernel32::GetCurrentProcessId()i.r9'
   DetailPrint "실행 중인 ${PRODUCT_NAME} 프로세스 종료 중..."
-  nsExec::Exec `"$SYSDIR\taskkill.exe" /F /T /IM "${APP_EXECUTABLE_FILENAME}" /FI "USERNAME eq %USERNAME%"`
+  ReadEnvStr $1 "USERNAME"
+  ${If} $1 != ""
+    nsExec::Exec `"$SYSDIR\taskkill.exe" /F /T /IM "${APP_EXECUTABLE_FILENAME}" /FI "USERNAME eq $1"`
+  ${Else}
+    nsExec::Exec `"$SYSDIR\taskkill.exe" /F /T /IM "${APP_EXECUTABLE_FILENAME}"`
+  ${EndIf}
   Pop $0
   IfFileExists "$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" 0 +5
     System::Call 'kernel32::SetEnvironmentVariable(t "OPRN_UNINST_DIR", t "$oprnRegInstallDir")'
     System::Call 'kernel32::SetEnvironmentVariable(t "OPRN_UNINST_SELF_PID", t "$9")'
-    nsExec::Exec `"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "$$me=[int]$$env:OPRN_UNINST_SELF_PID; $$la=$$env:LOCALAPPDATA; $$roots=@($$env:OPRN_UNINST_DIR,(Join-Path $$la 'Programs\${APP_PACKAGE_NAME}'),(Join-Path $$la 'Programs\${PRODUCT_NAME}'),(Join-Path $$la '${PRODUCT_NAME}\agents')) | Where-Object { $$_ -and $$_.Length -gt 4 }; Get-CimInstance Win32_Process -ErrorAction SilentlyContinue | Where-Object { $$_.ProcessId -ne $$me -and $$_.ExecutablePath } | ForEach-Object { $$p=$$_.ExecutablePath; foreach($$r in $$roots){ if($$p.StartsWith($$r,[System.StringComparison]::OrdinalIgnoreCase)){ Stop-Process -Id $$_.ProcessId -Force -ErrorAction SilentlyContinue; break } } }"`
+    nsExec::Exec `"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "$$me=[int]$$env:OPRN_UNINST_SELF_PID; $$la=$$env:LOCALAPPDATA; $$roots=@($$env:OPRN_UNINST_DIR,(Join-Path $$la 'Programs\${APP_PACKAGE_NAME}'),(Join-Path $$la 'Programs\${PRODUCT_NAME}'),(Join-Path $$la '${PRODUCT_NAME}\agents')) | Where-Object { $$_ -and $$_.Length -gt 4 } | ForEach-Object { $$_.TrimEnd('\') + '\' }; Get-CimInstance Win32_Process -ErrorAction SilentlyContinue | Where-Object { $$_.ProcessId -ne $$me -and $$_.ExecutablePath } | ForEach-Object { $$p=$$_.ExecutablePath; foreach($$r in $$roots){ if($$p.StartsWith($$r,[System.StringComparison]::OrdinalIgnoreCase)){ Stop-Process -Id $$_.ProcessId -Force -ErrorAction SilentlyContinue; break } } }"`
     Pop $0
   Sleep 400
   Pop $9
+  Pop $1
   Pop $0
+!macroend
+
+!macro STANDALONE_CHECK_PROTECTED_DIR _DIR _OUTVAR
+  Push $3
+  Push $4
+  Push $5
+  Push $6
+  StrCpy ${_OUTVAR} "1"
+  StrCpy $3 "${_DIR}"
+  ${Do}
+    StrCpy $4 $3 1 -1
+    ${If} $4 == "\"
+      StrCpy $3 $3 -1
+    ${Else}
+      ${Break}
+    ${EndIf}
+  ${Loop}
+
+  StrLen $4 $3
+  ${If} $4 > 4
+    ${If} $3 != "$PROFILE"
+    ${AndIf} $3 != "$DOCUMENTS"
+    ${AndIf} $3 != "$APPDATA"
+    ${AndIf} $3 != "$LOCALAPPDATA"
+    ${AndIf} $3 != "$DESKTOP"
+    ${AndIf} $3 != "$TEMP"
+    ${AndIf} $3 != "$LOCALAPPDATA\Programs"
+      StrCpy $5 "$DOCUMENTS\OPRN Games\"
+      StrCpy $6 "$3\"
+      StrLen $4 $6
+      StrCpy $5 $5 $4
+      ${If} $5 != $6
+        StrCpy $5 "$DOCUMENTS\OPRN Games\"
+        StrLen $4 $5
+        StrCpy $6 $6 $4
+        ${If} $6 != $5
+          StrCpy ${_OUTVAR} "0"
+        ${EndIf}
+      ${EndIf}
+    ${EndIf}
+  ${EndIf}
+  Pop $6
+  Pop $5
+  Pop $4
+  Pop $3
 !macroend
 
 !macro STANDALONE_FORCE_REMOVE_DIR _DIR
@@ -86,8 +139,8 @@ Var oprnRegMenuDir
   Push $2
   Push $8
   StrCpy $0 "${_DIR}"
-  StrLen $1 $0
-  ${If} $1 > 4
+  !insertmacro STANDALONE_CHECK_PROTECTED_DIR "$0" $1
+  ${If} $1 == "0"
   ${AndIf} ${FileExists} "$0\*.*"
     DetailPrint "폴더 정리 중: $0"
     StrCpy $2 0
@@ -112,14 +165,27 @@ Var oprnRegMenuDir
       ClearErrors
       Rename "$0" "$TEMP\oprn-uninstall-pending-$8"
       ${IfNot} ${Errors}
-        DetailPrint "사용 중인 폴더를 임시 위치로 격리하고 재부팅 시 삭제 예약했습니다."
+        ClearErrors
         RMDir /r /REBOOTOK "$TEMP\oprn-uninstall-pending-$8"
+        ${If} ${Errors}
+          DetailPrint "임시 경로로 격리했지만 관리자 권한이 없어 재부팅 삭제 예약에 실패했습니다: $TEMP\oprn-uninstall-pending-$8"
+          StrCpy $oprnCleanupIncomplete "1"
+        ${Else}
+          DetailPrint "사용 중인 폴더를 임시 위치로 격리하고 재부팅 시 삭제 예약했습니다."
+          StrCpy $oprnNeedsReboot "1"
+        ${EndIf}
       ${Else}
         ClearErrors
-        DetailPrint "사용 중인 폴더의 재부팅 시 삭제를 예약했습니다: $0"
         RMDir /r /REBOOTOK "$0"
+        ${If} ${Errors}
+          DetailPrint "잠긴 파일의 재부팅 삭제 예약에 실패했습니다(관리자 권한 필요): $0"
+          StrCpy $oprnCleanupIncomplete "1"
+        ${Else}
+          DetailPrint "사용 중인 폴더의 재부팅 시 삭제를 예약했습니다: $0"
+          StrCpy $oprnNeedsReboot "1"
+        ${EndIf}
       ${EndIf}
-      StrCpy $oprnNeedsReboot "1"
+      ClearErrors
     ${EndIf}
   ${EndIf}
   Pop $8
@@ -135,6 +201,7 @@ Function .onInit
   ${EndIf}
 
   StrCpy $oprnNeedsReboot "0"
+  StrCpy $oprnCleanupIncomplete "0"
   StrCpy $oprnPurgeData "0"
 
   Push $R0
@@ -160,7 +227,7 @@ Function .onInit
     ${If} $oprnPurgeData != "1"
       MessageBox MB_YESNOCANCEL|MB_ICONQUESTION \
         "${PRODUCT_NAME} 복구 제거 도구입니다.$\r$\n손상되거나 삭제되지 않는 설치를 강제로 정리합니다.$\r$\n$\r$\n설정·캐시·설치된 AI 에이전트까지 모두 삭제할까요?$\r$\n$\r$\n• 예(Y): 완전 삭제 (손상·실행 오류 복구 권장)$\r$\n• 아니요(N): 프로그램만 삭제 (설정·로그인·캐시 유지)$\r$\n• 취소: 중단$\r$\n$\r$\n※ 문서\OPRN Games 폴더의 게임 프로젝트는 삭제되지 않습니다." \
-        /SD IDNO IDYES standalone_purge IDNO standalone_keep
+        IDYES standalone_purge IDNO standalone_keep
       Quit
       standalone_purge:
         StrCpy $oprnPurgeData "1"
@@ -184,7 +251,7 @@ Section "RecoverUninstall"
   ; 1. 모든 관련 프로세스 종료
   !insertmacro STANDALONE_STOP_PROCESSES
 
-  ; 2. 설치 폴더 정리 (레지스트리 기록 경로 + 기본 경로 2종)
+  ; 2. 설치 폴더 정리 (레지스트리 기록 경로 + 기본 경로 2종, 문서\OPRN Games 는 보호 가드로 차단)
   ${If} $oprnRegInstallDir != ""
     !insertmacro STANDALONE_FORCE_REMOVE_DIR "$oprnRegInstallDir"
   ${EndIf}
@@ -246,8 +313,15 @@ Section "RecoverUninstall"
 
   System::Call 'shell32::SHChangeNotify(i 0x08000000, i 0, i 0, i 0)'
 
+  ${If} $oprnCleanupIncomplete == "1"
+    SetErrorLevel 1
+  ${EndIf}
+
   ${IfNot} ${Silent}
-    ${If} $oprnNeedsReboot == "1"
+    ${If} $oprnCleanupIncomplete == "1"
+      MessageBox MB_OK|MB_ICONEXCLAMATION \
+        "${PRODUCT_NAME} 등록 정보는 제거되었지만 사용 중이던 일부 파일이 남아 있습니다.$\r$\n$\r$\nWindows를 다시 시작하거나 관리자 권한으로 다시 실행해 주세요.$\r$\n(문서\OPRN Games 폴더의 게임 프로젝트는 그대로 보존되었습니다.)"
+    ${ElseIf} $oprnNeedsReboot == "1"
       MessageBox MB_OK|MB_ICONINFORMATION \
         "${PRODUCT_NAME} 복구 제거가 거의 완료되었습니다.$\r$\n$\r$\n사용 중이던 일부 파일은 Windows를 다시 시작하면 자동으로 정리됩니다.$\r$\n(문서\OPRN Games 폴더의 게임 프로젝트는 그대로 보존되었습니다.)"
     ${Else}

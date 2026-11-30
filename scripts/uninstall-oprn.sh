@@ -20,7 +20,11 @@ while (($# > 0)); do
     --dry-run) DRY_RUN=1 ;;
     --appimage)
       shift
-      APPIMAGE_PATH="${1:-}"
+      if (($# == 0)) || [[ -z "${1:-}" ]]; then
+        echo "--appimage 옵션에는 AppImage 파일 경로를 지정해야 합니다." >&2
+        exit 2
+      fi
+      APPIMAGE_PATH="$1"
       ;;
     -h|--help)
       sed -n '2,10p' "$0"
@@ -40,9 +44,33 @@ if [[ "$OS" != "Darwin" && "$OS" != "Linux" ]]; then
   exit 1
 fi
 
+if [[ -n "$APPIMAGE_PATH" ]]; then
+  if [[ -d "$APPIMAGE_PATH" ]]; then
+    echo "--appimage 경로는 디렉터리가 아니라 AppImage 파일이어야 합니다: $APPIMAGE_PATH" >&2
+    exit 2
+  fi
+  if [[ -e "$APPIMAGE_PATH" && ! -f "$APPIMAGE_PATH" && ! -L "$APPIMAGE_PATH" ]]; then
+    echo "--appimage 경로가 일반 파일이 아닙니다: $APPIMAGE_PATH" >&2
+    exit 2
+  fi
+fi
+
+is_protected_path() {
+  local raw="${1%/}"
+  [[ -z "$raw" || "$raw" == "/" || "$raw" == "$HOME" || "$raw" == "$HOME/Documents" ]] && return 0
+  local protected="$HOME/Documents/OPRN Games/"
+  local prefix="$raw/"
+  if [[ "$protected" == "$prefix"* || "$prefix" == "$protected"* ]]; then
+    return 0
+  fi
+  return 1
+}
+
 remove_path() {
   local target="$1"
-  [[ -z "$target" || "$target" == "/" || "$target" == "$HOME" ]] && return 0
+  if is_protected_path "$target"; then
+    return 0
+  fi
   if [[ -e "$target" || -L "$target" ]]; then
     if (( DRY_RUN )); then
       echo "  [dry-run] 삭제 예정: $target"
@@ -52,6 +80,16 @@ remove_path() {
       echo "  ✓ 삭제 완료: $target"
     fi
   fi
+}
+
+stop_matching_processes() {
+  local pattern="$1"
+  local pid
+  # 현재 셸($$)과 부모 셸($PPID)은 절대 종료하지 않는다.
+  while IFS= read -r pid; do
+    [[ -z "$pid" || "$pid" == "$$" || "$pid" == "$PPID" ]] && continue
+    kill "$pid" 2>/dev/null || true
+  done < <(pgrep -f "$pattern" 2>/dev/null || true)
 }
 
 echo "=== OPRN Studio 복구 언인스톨러 ($OS) ==="
@@ -78,11 +116,11 @@ fi
 
 echo "[1/3] 실행 중인 OPRN Studio 프로세스 종료..."
 if (( DRY_RUN )); then
-  echo "  [dry-run] pkill 생략"
+  echo "  [dry-run] 프로세스 종료 생략"
 else
-  pkill -f "OPRN Studio" 2>/dev/null || true
-  pkill -f "oprn-agent-mode-mcp.mjs" 2>/dev/null || true
-  pkill -f "dist-electron/ai-worker.mjs" 2>/dev/null || true
+  stop_matching_processes "OPRN Studio"
+  stop_matching_processes "oprn-agent-mode-mcp.mjs"
+  stop_matching_processes "dist-electron/ai-worker.mjs"
   sleep 0.4
 fi
 
@@ -95,8 +133,15 @@ if [[ "$OS" == "Darwin" ]]; then
   remove_path "$HOME/Library/Caches/oprn-updater"
   remove_path "$HOME/Library/Saved Application State/com.oprn.studio.savedState"
 else
-  if [[ -n "$APPIMAGE_PATH" ]]; then
-    remove_path "$APPIMAGE_PATH"
+  if [[ -n "$APPIMAGE_PATH" && ! -d "$APPIMAGE_PATH" ]]; then
+    if [[ -e "$APPIMAGE_PATH" || -L "$APPIMAGE_PATH" ]]; then
+      if (( DRY_RUN )); then
+        echo "  [dry-run] 삭제 예정 AppImage: $APPIMAGE_PATH"
+      else
+        rm -f -- "$APPIMAGE_PATH"
+        echo "  ✓ 삭제 완료: $APPIMAGE_PATH"
+      fi
+    fi
   fi
   remove_path "${XDG_CACHE_HOME:-$HOME/.cache}/oprn-updater"
   shopt -s nullglob

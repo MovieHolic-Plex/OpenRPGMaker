@@ -5,7 +5,7 @@
 .DESCRIPTION
   설치 폴더(%LOCALAPPDATA%\Programs\oprn)나 기본 Uninstall OPRN Studio.exe 가
   손상·유실·잠김 상태여도 OPRN Studio 를 안전하고 깨끗하게 제거합니다.
-  사용자 게임 프로젝트 폴더(문서\OPRN Games)는 절대 건드리지 않습니다.
+  사용자 게임 프로젝트 폴더(문서\OPRN Games)와 그 상위 경로는 절대 건드리지 않습니다.
 
 .PARAMETER Purge
   앱 설정·캐시·IndexedDB·설치된 AI 에이전트(%APPDATA%\OPRN Studio, %LOCALAPPDATA%\OPRN Studio)까지 완전 삭제합니다.
@@ -39,8 +39,22 @@ $UninstallRegPath = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\$
 $ProtocolRegPath = 'HKCU:\Software\Classes\oprn'
 
 $NeedsReboot = $false
+$CleanupIncomplete = $false
+$RemainingPaths = New-Object System.Collections.Generic.List[string]
 
-# MoveFileEx(MOVEFILE_DELAY_UNTIL_REBOOT = 4) — 잠긴 파일의 재부팅 후 자동 삭제 예약
+$DocumentsDir = [Environment]::GetFolderPath('MyDocuments')
+$ProtectedProjectsDir = if ($DocumentsDir) { (Join-Path $DocumentsDir 'OPRN Games').TrimEnd('\') + '\' } else { '' }
+$ProtectedRoots = @(
+  $env:USERPROFILE,
+  $DocumentsDir,
+  $env:APPDATA,
+  $env:LOCALAPPDATA,
+  ([Environment]::GetFolderPath('Desktop')),
+  $env:TEMP,
+  (Join-Path $env:LOCALAPPDATA 'Programs')
+) | Where-Object { $_ } | ForEach-Object { $_.TrimEnd('\') }
+
+# MoveFileEx(MOVEFILE_DELAY_UNTIL_REBOOT = 4) — 잠긴 파일의 재부팅 후 자동 삭제 예약 (관리자 권한 필요)
 Add-Type -TypeDefinition @"
 using System;
 using System.Runtime.InteropServices;
@@ -50,14 +64,67 @@ public static class OprnNativeMove {
 }
 "@ -ErrorAction SilentlyContinue
 
+function Invoke-NativeQuiet {
+  param([Parameter(Mandatory)][scriptblock]$Command)
+  # Windows PowerShell 5.1 에서 $ErrorActionPreference = 'Stop' + 2>$null 조합이
+  # 네이티브 명령의 stderr 를 종료 오류로 승격시키는 문제를 막는다.
+  $prev = $ErrorActionPreference
+  $ErrorActionPreference = 'Continue'
+  try {
+    & $Command
+  } finally {
+    $ErrorActionPreference = $prev
+  }
+}
+
+function Test-IsProtectedPath {
+  param([Parameter(Mandatory)][string]$Candidate)
+  try {
+    $full = [System.IO.Path]::GetFullPath($Candidate).TrimEnd('\')
+  } catch {
+    return $true
+  }
+  if ($full.Length -le 4) { return $true }
+  foreach ($root in $ProtectedRoots) {
+    if ($full.Equals($root, [System.StringComparison]::OrdinalIgnoreCase)) { return $true }
+  }
+  if ($ProtectedProjectsDir) {
+    $candidatePrefix = $full + '\'
+    if (
+      $ProtectedProjectsDir.StartsWith($candidatePrefix, [System.StringComparison]::OrdinalIgnoreCase) -or
+      $candidatePrefix.StartsWith($ProtectedProjectsDir, [System.StringComparison]::OrdinalIgnoreCase)
+    ) {
+      return $true
+    }
+  }
+  return $false
+}
+
 function Schedule-DeleteOnReboot {
   param([Parameter(Mandatory)][string]$TargetPath)
-  if (-not (Test-Path -LiteralPath $TargetPath)) { return }
+  if (-not (Test-Path -LiteralPath $TargetPath)) { return $true }
+  $allOk = $true
+  $lastWin32Error = 0
   Get-ChildItem -LiteralPath $TargetPath -Recurse -Force -ErrorAction SilentlyContinue |
     Sort-Object { $_.FullName.Length } -Descending |
-    ForEach-Object { [void][OprnNativeMove]::MoveFileEx($_.FullName, $null, 4) }
-  [void][OprnNativeMove]::MoveFileEx($TargetPath, $null, 4)
-  $script:NeedsReboot = $true
+    ForEach-Object {
+      if (-not [OprnNativeMove]::MoveFileEx($_.FullName, $null, 4)) {
+        $allOk = $false
+        $lastWin32Error = [System.Runtime.InteropServices.Marshal]::GetLastWin32Error()
+      }
+    }
+  if (-not [OprnNativeMove]::MoveFileEx($TargetPath, $null, 4)) {
+    $allOk = $false
+    $lastWin32Error = [System.Runtime.InteropServices.Marshal]::GetLastWin32Error()
+  }
+  if ($allOk) {
+    $script:NeedsReboot = $true
+    return $true
+  }
+  $script:CleanupIncomplete = $true
+  $script:RemainingPaths.Add($TargetPath)
+  Write-Host "  ✗ 재부팅 삭제 예약 실패 (Win32 error $lastWin32Error — 관리자 권한 필요): $TargetPath" -ForegroundColor Red
+  return $false
 }
 
 function Stop-OprnProcesses {
@@ -68,8 +135,13 @@ function Stop-OprnProcesses {
     return
   }
 
-  $null = & "$env:SystemRoot\System32\taskkill.exe" /F /T /IM "$ProductName.exe" 2>$null
-  $validRoots = @($Roots | Where-Object { $_ -and $_.Length -gt 4 } | Select-Object -Unique)
+  Invoke-NativeQuiet { $null = & "$env:SystemRoot\System32\taskkill.exe" /F /T /IM "$ProductName.exe" 2>$null }
+  $validRoots = @(
+    $Roots |
+      Where-Object { $_ -and $_.Length -gt 4 } |
+      ForEach-Object { $_.TrimEnd('\') + '\' } |
+      Select-Object -Unique
+  )
   $myPid = $PID
   Get-CimInstance Win32_Process -ErrorAction SilentlyContinue |
     Where-Object { $_.ProcessId -ne $myPid -and $_.ExecutablePath } |
@@ -87,7 +159,12 @@ function Stop-OprnProcesses {
 
 function Remove-DirReliably {
   param([Parameter(Mandatory)][string]$Path, [string[]]$ProcessRoots)
-  if (-not $Path -or $Path.Length -le 4) { return }
+  if (-not $Path -or (Test-IsProtectedPath -Candidate $Path)) {
+    if ($Path) {
+      Write-Host "  ⊘ 보호된 경로는 건너뜀: $Path" -ForegroundColor DarkYellow
+    }
+    return
+  }
   if (-not (Test-Path -LiteralPath $Path)) { return }
 
   if ($DryRun) {
@@ -97,7 +174,7 @@ function Remove-DirReliably {
 
   for ($attempt = 1; $attempt -le 5; $attempt++) {
     try {
-      $null = & "$env:SystemRoot\System32\attrib.exe" -R -H -S "$Path\*.*" /S /D 2>$null
+      Invoke-NativeQuiet { $null = & "$env:SystemRoot\System32\attrib.exe" -R -H -S "$Path\*.*" /S /D 2>$null }
       Remove-Item -LiteralPath $Path -Recurse -Force -ErrorAction Stop
       if (-not (Test-Path -LiteralPath $Path)) {
         Write-Host "  ✓ 삭제 완료: $Path" -ForegroundColor Green
@@ -116,11 +193,15 @@ function Remove-DirReliably {
     $pendingDir = Join-Path $env:TEMP ("oprn-uninstall-pending-" + [Environment]::TickCount)
     try {
       Move-Item -LiteralPath $Path -Destination $pendingDir -Force -ErrorAction Stop
-      Schedule-DeleteOnReboot -TargetPath $pendingDir
-      Write-Host "  ⚠ 잠긴 폴더를 임시 경로로 격리하고 재부팅 시 삭제 예약함: $Path" -ForegroundColor Yellow
+      if (Schedule-DeleteOnReboot -TargetPath $pendingDir) {
+        Write-Host "  ⚠ 잠긴 폴더를 임시 경로로 격리하고 재부팅 시 삭제 예약함: $Path" -ForegroundColor Yellow
+      } else {
+        Write-Host "  ⚠ 잠긴 폴더를 임시 경로로 격리했습니다(수동 삭제 또는 관리자 재실행 필요): $pendingDir" -ForegroundColor Yellow
+      }
     } catch {
-      Schedule-DeleteOnReboot -TargetPath $Path
-      Write-Host "  ⚠ 잠긴 폴더의 재부팅 시 삭제를 예약함: $Path" -ForegroundColor Yellow
+      if (Schedule-DeleteOnReboot -TargetPath $Path) {
+        Write-Host "  ⚠ 잠긴 폴더의 재부팅 시 삭제를 예약함: $Path" -ForegroundColor Yellow
+      }
     }
   }
 }
@@ -142,7 +223,7 @@ $InstallDirs = @(
   $RegInstallLocation,
   (Join-Path $env:LOCALAPPDATA "Programs\$AppPackageName"),
   (Join-Path $env:LOCALAPPDATA "Programs\$ProductName")
-) | Where-Object { $_ -and $_.Length -gt 4 } | Select-Object -Unique
+) | Where-Object { $_ -and -not (Test-IsProtectedPath -Candidate $_) } | Select-Object -Unique
 
 $ProcessRoots = @($InstallDirs) + @(
   (Join-Path $env:LOCALAPPDATA "$ProductName\agents")
@@ -236,6 +317,12 @@ foreach ($regPath in @($UninstallRegPath, $InstallRegPath, $ProtocolRegPath)) {
 Write-Host ''
 if ($DryRun) {
   Write-Host 'DryRun 완료 (실제 파일은 삭제되지 않았습니다).' -ForegroundColor Yellow
+} elseif ($CleanupIncomplete) {
+  Write-Host "$ProductName 등록 정보는 제거되었지만 잠긴 파일 일부가 남았습니다:" -ForegroundColor Red
+  foreach ($p in $RemainingPaths) { Write-Host "  - $p" -ForegroundColor Red }
+  Write-Host '관리자 권한 PowerShell 에서 이 스크립트를 다시 실행하거나 Windows 재부팅 후 위 경로를 삭제해 주세요.' -ForegroundColor Yellow
+  Write-Host '(문서\OPRN Games 폴더의 사용자 프로젝트는 그대로 보존되었습니다.)' -ForegroundColor Gray
+  exit 1
 } elseif ($NeedsReboot) {
   Write-Host "$ProductName 복구 제거가 거의 완료되었습니다." -ForegroundColor Yellow
   Write-Host '사용 중이던 일부 파일은 Windows 재부팅 시 자동으로 삭제됩니다.' -ForegroundColor Yellow

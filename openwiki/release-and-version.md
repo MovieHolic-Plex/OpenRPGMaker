@@ -272,7 +272,7 @@ DISPLAY=:78 xwininfo -root -tree | grep -i oprn   # 1272x766 창이 잡히면 �
 - **손상 설치 자가 복구 (`customUnInstallCheck`):** 재설치 시 기존 `Uninstall OPRN Studio.exe` 가 없거나 깨져 비정상 종료해도 중단(exit 2)하지 않고, 설치 폴더·손상된 `oprn-updater\pending`·`current.blockmap`·레지스트리를 직접 정리한 뒤 정상 설치를 이어 간다.
 - **잠긴 파일 격리·재부팅 예약 (`customRemoveFiles`):** `attrib -R -H -S` + 5회 재시도 후에도 잠긴 폴더는 `%TEMP%\oprn-uninstall-pending-*` 로 이름 변경해 원래 경로를 즉시 비우고 `/REBOOTOK` 으로 삭제를 예약한다. 자동 업데이트(`--updated`)는 5회 원자적 재시도 후에만 폴백하며 대화상자 없이 무음 유지한다.
 - **완전 정리 및 데이터 보호 (`customUnInit`·`OPRN_CLEAN_ARTIFACTS`):** 일반 제거 시 `HKCU\Software\Classes\oprn` 프로토콜 핸들러, `%LOCALAPPDATA%\oprn-updater`(700MB~1.4GB), 바로 가기, 임시 폴더를 정리하고, 대화형 프롬프트(또는 `--purge`/`--delete-app-data`) 선택 시 `%APPDATA%\OPRN Studio`·`%APPDATA%\oprn`·`%LOCALAPPDATA%\OPRN Studio`(에이전트 CLI)까지 제거한다. `문서\OPRN Games` 프로젝트 폴더는 절대 삭제하지 않는다.
-- **설치기 자체 제거 및 단독 복구 도구:** 기본 언인스톨러가 손상돼도 `OPRN.Studio-Setup.exe --uninstall` (또는 `/UNINSTALL`, `--purge`) 로 즉시 삭제할 수 있다. 단독 경량 복구 언인스톨러(`build/standalone-uninstaller.nsi` → `npm run build:uninstaller`, ~68KB)와 무설치 스크립트(`scripts/uninstall-oprn.ps1`·`scripts/uninstall-oprn.sh`)도 함께 제공한다.
+- **설치기 자체 제거 및 단독 복구 도구:** 기본 언인스톨러가 손상돼도 `OPRN.Studio-Setup.exe --uninstall` (완전 삭제는 `--uninstall --purge` 또는 `/UNINSTALL --purge`) 로 즉시 삭제할 수 있다. 단독 경량 복구 언인스톨러(`build/standalone-uninstaller.nsi` → `npm run build:uninstaller`, ~70KB)와 무설치 스크립트(`scripts/uninstall-oprn.ps1`·`scripts/uninstall-oprn.sh`)도 함께 제공한다.
 - **NSIS CRC32 빌드 검증:** `scripts/nsis-wine-shim/extract-uninstaller.cjs` 가 추출 직후 `FH_FLAGS_UNINSTALL` 과 CRC32(`512..crcOffset`)를 검증해, 윈도 실행 시 `"Installer integrity check has failed"` 로 깨진 언인스톨러가 릴리스에 실리지 않게 막는다 (`test/nsisUninstaller.test.mjs`).
 
 ## 커밋 메시지가 릴리스 노트의 원고다
