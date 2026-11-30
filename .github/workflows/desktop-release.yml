@@ -411,6 +411,27 @@ jobs:
           cmd=${1:-}
           if [ "$cmd" = "a" ] || [ "$cmd" = "u" ]; then
             shift
+            # --win nsis portable 통합 실행에서 portable 이 동일 win-unpacked 를 다시 압축(-2.nsis.7z)할 때,
+            # 직전 nsis 가 만든 동일 아키텍처 .nsis.7z(LZMA2+BCJ, portable.nsi 도 동일 Nsis7z 디코더 사용, 크기 차이 0.2%)를
+            # reflink 복사해 약 68초짜리 중복 7za 압축을 생략한다.
+            if [ "$cmd" = "a" ] && [ "${SEVENZIP_REUSE_NSIS_ARCHIVE:-}" = "1" ]; then
+              out_archive=""
+              has_dot_src=0
+              for a in "$@"; do
+                case "$a" in
+                  -*) ;;
+                  *-2.nsis.7z) [ -z "$out_archive" ] && out_archive="$a" ;;
+                  .) has_dot_src=1 ;;
+                esac
+              done
+              if [ -n "$out_archive" ] && [ "$has_dot_src" = 1 ] && [ ! -e "$out_archive" ]; then
+                base_archive="${out_archive%-2.nsis.7z}.nsis.7z"
+                if [ -s "$base_archive" ]; then
+                  cp --reflink=auto "$base_archive" "$out_archive"
+                  exit 0
+                fi
+              fi
+            fi
             # NSIS 차등 패키지(differentialPackage: true)가 -mx=1 위에 -md=1m 을 고정해 7za 가 3.3× 느려진다(실측).
             # SEVENZIP_DICT_OVERRIDE=256k 를 주면 동일 LZMA2(-ms=off -mf=BCJ)로 Nsis7z·blockmap·차등 업데이트를 그대로 유지하면서
             # 압축 시간을 1/3 로 줄이고 설치판 크기는 ~+0.8%(~5MB)만 늘어난다.
@@ -547,7 +568,7 @@ jobs:
           (
             t0=$SECONDS
             export TMPDIR="$RUNNER_TEMP/eb-win"
-            SEVENZIP_DICT_OVERRIDE=256k ELECTRON_BUILDER_7ZIP_PATH="$wrapper" npx --no-install electron-builder \
+            SEVENZIP_REUSE_NSIS_ARCHIVE=1 SEVENZIP_DICT_OVERRIDE=256k ELECTRON_BUILDER_7ZIP_PATH="$wrapper" npx --no-install electron-builder \
               --config scripts/electron-builder.config.mjs --publish never \
               --win nsis portable --x64 \
               -c.directories.output=dist-packages-win \
