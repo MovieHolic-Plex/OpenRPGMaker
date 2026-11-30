@@ -54,7 +54,7 @@ const renderedCache = new Map<string, HTMLCanvasElement>();
 const stageCache = new Map<string, HTMLCanvasElement>();
 const inFlightStages = new Map<string, Promise<HTMLCanvasElement | null>>();
 const mapContentHashes = new WeakMap<GameMap, number>();
-const pendingKeys = new Set<string>();
+const pendingTestIdsByKey = new Map<string, Set<string>>();
 let active = 0;
 const waiting: (() => void)[] = [];
 
@@ -93,12 +93,16 @@ export function createMapThumbnail(mapId: MapId, options: MapThumbnailOptions = 
 
   if (options.seedFrom && options.seedFrom.width > 0 && options.seedFrom.height > 0) blit(canvas, options.seedFrom, "pending");
   else paintFallback(canvas, mapId);
-  if (!pendingKeys.has(key)) {
-    pendingKeys.add(key);
+  const waitingTestIds = pendingTestIdsByKey.get(key);
+  if (waitingTestIds) {
+    // Another thumbnail with a different testId (e.g. a second agent viewing the same map) is already rendering this key; register so we also receive the completed blit.
+    waitingTestIds.add(testId);
+  } else {
+    pendingTestIdsByKey.set(key, new Set([testId]));
     // Let the editor canvas paint once before thumbnail rasterization starts. Canvas previews are
     // intentionally asynchronous, but a resolved Promise still runs before the browser gets a
     // paint opportunity and can make opening a large map feel frozen.
-    const start = (): void => { void paintFromMap(project, map, key, width, height, testId); };
+    const start = (): void => { void paintFromMap(project, map, key, width, height); };
     if (typeof window !== "undefined" && typeof window.setTimeout === "function") window.setTimeout(start, 0);
     else start();
   }
@@ -175,30 +179,36 @@ async function paintFromMap(
   key: string,
   width: number,
   height: number,
-  testId: string,
 ): Promise<void> {
+  const liveTargets = (): HTMLCanvasElement[] => {
+    const testIds = pendingTestIdsByKey.get(key);
+    if (!testIds) return [];
+    const targets: HTMLCanvasElement[] = [];
+    for (const id of testIds) targets.push(...liveCanvasesFor(id, key));
+    return targets;
+  };
   const tileset = project.tilesets[map.tilesetId];
   if (!tileset) {
-    pendingKeys.delete(key);
+    pendingTestIdsByKey.delete(key);
     return;
   }
   // If every canvas waiting on this key has already been unmounted or superseded by a newer checkpoint, skip work.
-  if (liveCanvasesFor(testId, key).length === 0) {
-    pendingKeys.delete(key);
+  if (liveTargets().length === 0) {
+    pendingTestIdsByKey.delete(key);
     return;
   }
   await acquire();
   try {
-    if (liveCanvasesFor(testId, key).length === 0) return;
+    if (liveTargets().length === 0) return;
     const stage = await renderStage(map, tileset, width, height);
     if (!stage) return;
     renderedCache.set(key, stage);
     evictOverflow();
-    for (const live of liveCanvasesFor(testId, key)) blit(live, stage, "map");
+    for (const live of liveTargets()) blit(live, stage, "map");
   } catch {
     // 대체 무늬가 이미 그려져 있다 — 목록 렌더가 썸네일 하나 때문에 멈추면 안 된다.
   } finally {
-    pendingKeys.delete(key);
+    pendingTestIdsByKey.delete(key);
     release();
   }
 }
