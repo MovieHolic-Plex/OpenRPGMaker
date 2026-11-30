@@ -6,6 +6,21 @@
 
 <!-- releases -->
 
+## 0.481.1 — 2026-11-30
+
+### 주요 변경
+
+- **editor** — sync portal warp badges per-frame and add visibility toggle (#5619) (`a6e4380`)
+- **editor,project** — eliminate checkpoint #1 freeze, share digest epoch, pause warmups during AI runs, and cut live DOM churn (#5596) (`7de29b8`)
+
+### 수정
+
+- **editor** — sync portal warp badges per-frame and add visibility toggle (#5619) (`a6e4380`)
+
+### 성능
+
+- **editor,project** — eliminate checkpoint #1 freeze, share digest epoch, pause warmups during AI runs, and cut live DOM churn (#5596) (`7de29b8`)
+
 ## 0.481.0 — 2026-11-30
 
 ### 주요 변경
