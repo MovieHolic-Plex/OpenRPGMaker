@@ -45,8 +45,8 @@ export function installSessionHooks(c: VerbContext) {
     return notes;
   };
   // 끝맺음 자동 짓기(2026-10-28 스위트): 청사진 장소가 없으면 make_place 와 같은 빌더로 짓고 앞 단계 장소와 잇는다.
-  // 종류는 모델이 이 실행에서 그 장소에 대해 말한 것(make_place 로 청한 명세 · 청사진·할 일에 적은 종류)이 먼저고, 없을 때만 이름 낱말이다 —
-  // 그래도 모르는 장소는 짓지 않고 모델에게 돌려준다(place/placeGuess.placeSpecFor). 있는데 시작에서 걸어 닿지 않으면 잇기만 한다. 칩셋 계열은 같은 종류 기존 맵에서 물려받는다.
+  // 종류는 모델이 이 실행에서 그 장소에 대해 말한 것(make_place 로 청한 명세 · 청사진·할 일에 적은 종류)뿐이다 — 이름 낱말로 추측하지 않는다.
+  // 모르는 장소는 짓지 않고 모델에게 돌려준다(place/placeGuess.placeSpecFor). 있는데 시작에서 걸어 닿지 않으면 잇기만 한다. 칩셋 계열은 같은 종류 기존 맵에서 물려받는다.
   session.buildPlaces = async () => {
     const bp = env.ctx.project.gameBlueprint;
     if (!bp) return [];
@@ -57,7 +57,7 @@ export function installSessionHooks(c: VerbContext) {
     const settle: { mapId: string; ids: string[] }[] = [];
     type Built = { mapId: string; spec?: PlaceSpec; result?: PlaceBuildResult };
     const recordOf = (mapId: string): Built => { const known = session.places.get(mapId); return { mapId, ...(known ? { spec: known.spec, result: known.result } : {}) }; };
-    // 지을 장소 — 세계 청사진이면 장소 목록(종류·들어오는 앞 장소), 아니면 단계에 나온 장소를 차례로(종류는 이름으로 추정).
+    // 지을 장소 — 세계 청사진이면 장소 목록(종류·들어오는 앞 장소), 아니면 단계에 나온 장소를 차례로(종류는 모델이 적은 사실에서).
     // 목록의 장소는 이름이 똑같은 맵만 «이미 지었다»로 본다(「별빛 마을」과 「별빛 마을 시장」은 다른 장소다) — 단계에서 온 장소는 예전처럼 느슨하게 맞춘다.
     const world = worldOf(env.ctx.project);
     const listed = bp.places ?? [];
@@ -145,7 +145,7 @@ export function installSessionHooks(c: VerbContext) {
       const door = roleDoor ? { x: roleDoor.front.x, y: roleDoor.front.y, kit: roleDoor.kit } : own ?? (world && kind?.indoor ? pickWorldDoor(world, kind, spare.length ? spare : free) : undefined);
       let map = mapOf(name, !!place);
       if (!map) {
-        const guess = world && kind ? worldPlaceSpec(world, kind, name) : placeSpecFor(name, env.ctx.project, bp.genre, String(task ?? ""), facts);
+        const guess = world && kind ? worldPlaceSpec(world, kind, name) : placeSpecFor(name, env.ctx.project, facts);
         // 종류를 모르는 장소는 짓지 않는다 — 틀리면 마을 한 장이 그 이름으로 선다. 모델이 종류를 적어 짓게 돌려준다(모델이 읽는 글).
         if (!guess) { untyped.push(name); continue; }
         const composed = !!parseWorldStyle(guess.style);
@@ -173,7 +173,7 @@ export function installSessionHooks(c: VerbContext) {
         };
         let tried = await attempt(builder, spec);
         // 모델이 보낸 명세가 지어지지 않으면 같은 종류의 기본 명세로 짓는다 — 종류는 그대로다.
-        const plain = !tried.result.ok && facts.asked ? placeSpecFor(name, env.ctx.project, bp.genre, String(task ?? ""), { kind: guess.type }) : undefined;
+        const plain = !tried.result.ok && facts.asked ? placeSpecFor(name, env.ctx.project, { kind: guess.type }) : undefined;
         const plainBuilder = plain ? builderFor(dressed(plain)) : undefined;
         if (plain && plainBuilder) {
           const again = await designMissingRooms(env, dressed(plain), `청사진 장소 「${name}」 자동 짓기(보낸 명세가 지어지지 않음)`);
@@ -207,7 +207,7 @@ export function installSessionHooks(c: VerbContext) {
       const known = session.places.get(map.id);
       if (parent.mapId !== map.id && env.ctx.project.maps[parent.mapId] && walkGame(env.ctx.project, [map.id]).unreached.includes(map.id)) {
         // 이미 선 맵은 맵이 사실이다 — 실내 맵은 실내로, 바깥 맵은 바깥 종류로 잇는다(이름으로 추측한 종류가 맵과 어긋나면 맵을 따른다).
-        const byName = placeSpecFor(map.name ?? name, env.ctx.project, bp.genre, String(task ?? ""), facts);
+        const byName = placeSpecFor(map.name ?? name, env.ctx.project, facts);
         const indoor = isIndoorMap(map);
         const spec = known?.spec ?? (byName && isInside(byName) === indoor ? byName : { type: indoor ? "interior" as const : "village" as const, name: map.name ?? name, size: "small" as const });
         const result: PlaceBuildResult = known?.result ?? { ok: true, mapIds: [map.id], summary: "", warnings: [], missingArt: [], calls: [] };

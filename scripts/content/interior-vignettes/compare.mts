@@ -37,7 +37,7 @@ function walk(project: Project, map: GameMap) {
 const rows: string[] = [];
 for (const mode of modes) for (const name of names) {
   const project = createBlankProject() as Project;
-  const spec0 = placeSpecFor(name, project, "RPG", `${name} 하나를 지어 줘`) ?? { type: "interior" as const, name, size: "small" as const };
+  const spec0 = placeSpecFor(name, project, { kind: "interior" }) ?? { type: "interior" as const, name, size: "small" as const };
   const spec = { ...spec0, salt, mapId: undefined, hints: { ...(spec0.hints ?? {}), furnish: mode, newMap: true } };
   const builder = builderFor(spec);
   if (!builder) { rows.push(`${mode}\t${name}\t빌더 없음`); continue; }
