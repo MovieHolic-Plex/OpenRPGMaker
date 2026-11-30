@@ -1,4 +1,5 @@
 import { activityNote, activityPhase, createActivityTrace, recordActivityEvent } from "@/ai/activityTrace";
+import { retainActivityTrace } from "@/ai/activityTraceArchive";
 import { createActivityView } from "./aiActivityView";
 import { bindActivityLevel } from "./aiActivityPreference";
 // A request owns its receipt in the conversation. No document-level work strip.
@@ -65,6 +66,7 @@ export function createInlineWorkCard(input: { title: string; onStop: () => void;
   activity.update(trace);
   const finish = (result: { readonly ok: boolean; readonly message?: string }): void => {
     trace = activityPhase(trace, result.ok ? "완료" : /중단|중지/.test(result.message ?? "") ? "중단" : "실패", Date.now(), result.ok ? undefined : result.message);
+    retainActivityTrace(trace);
     if (!hasBoard) activity.update(trace);
     root.dataset.state = result.ok ? "done" : "failed";
     if (ticker !== null) clearInterval(ticker);
@@ -82,7 +84,7 @@ export function createInlineWorkCard(input: { title: string; onStop: () => void;
     root, live, steps,
     recordActivity: (event) => {
       if (trace.phase === "준비") trace = activityPhase(trace, "실행 중");
-      trace = recordActivityEvent(trace, event); activity.update(trace);
+      trace = recordActivityEvent(trace, event); retainActivityTrace(trace); activity.update(trace);
     },
     setTitle: (text) => { title.setAttribute("title", text); },
     setStatusLine: (text) => {

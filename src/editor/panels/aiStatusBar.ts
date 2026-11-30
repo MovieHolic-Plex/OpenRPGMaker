@@ -117,7 +117,7 @@ export function mountAiStatusBar(): () => void {
   function openLogs(): void {
     // 로그·내려받기는 오른쪽 AI 창이 이미 갖고 있다 — 입구만 여기로 모은다.
     document.querySelector<HTMLElement>(".ai-collapsed-restore")?.click();
-    document.querySelector<HTMLElement>(".ai-workspace-log-trigger")?.click();
+    document.querySelector<HTMLElement>("[data-testid='ai-workspace-log-copy']")?.click();
   }
 
   function openFor(id: string, chip: HTMLElement): void {

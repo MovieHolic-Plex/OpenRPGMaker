@@ -3,6 +3,8 @@ import { el } from "@/util/dom";
 import { ASSISTANT_CHATGPT_MODEL, resolveChatGptRunEffort } from "@/ai/chatgptDefault";
 import { formatLocalCliCost } from "@/ai/localCliEngine";
 import { activityNote, activityPhase, recordActivityEvent } from "@/ai/activityTrace";
+import { retainActivityTrace } from "@/ai/activityTraceArchive";
+import { buildFlowEvent, CLIENT_FLOW_EVENT_PREFIX } from "@/ai/v2/turn/flowLog";
 import { createPiPublication } from "./aiPiPublication";
 import { createAssistantViewNavigation } from "@/editor/assistantViewNavigation";
 import { createAiFollowCamera, followsByDefault } from "@/editor/aiFollowCamera";
@@ -617,8 +619,38 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
   const runLog = startPiRunLog(logContext);
   // 실행 도중 판정이 바뀐 사실(마을 계약 해제 등). 보드 행에는 없어서 여기 모아 활동 로그 감사에 싣는다.
   const runNotes: string[] = [];
+  let finishFlowLogged = false;
   // boardState 는 push 마다 새 객체로 갈아 끼워지므로 호출 시점의 것을 싣는다.
   const finishLog = (facts: Omit<PiRunFacts, "board">): void => {
+    if (!finishFlowLogged && boardState.trace) {
+      finishFlowLogged = true;
+      const outcomeLabel = facts.stoppedReason ?? (facts.error ? "error" : facts.applied ? "applied" : "finished");
+      const nextTrace = recordActivityEvent(boardState.trace, buildFlowEvent({
+        stage: "client.finish",
+        where: "src/editor/panels/aiPiAgentCommand.ts#finishLog",
+        decision: outcomeLabel,
+        summary: `클라이언트 종료 · outcome=${outcomeLabel} applied=${facts.applied} published=${publication.count} changed=${facts.changedCount} toolErrors=${toolErrorCount}`,
+        prompt: command.task,
+        inputs: {
+          stoppedReason: facts.stoppedReason ?? null,
+          applied: facts.applied,
+          publishedCount: publication.count,
+          changedCount: facts.changedCount,
+          fatalErrors,
+          toolErrorCount,
+          stoppedByLimit,
+          harmonyManualReview,
+          unpublishedChanges,
+          streamErrors,
+          runNotes,
+          error: facts.error ?? null,
+        },
+        ok: !facts.error && fatalErrors === 0,
+      }, CLIENT_FLOW_EVENT_PREFIX), "system");
+      boardState = { ...boardState, trace: nextTrace };
+      retainActivityTrace(nextTrace);
+      if (!background && currentTeamActivity()?.trace?.id === nextTrace.id) publishTeamActivity(boardState);
+    }
     // 단계 기록은 이 행에 실린다 — 행을 만드는 자리가 하나라(startPiRunLog), 계측 때문에 두 번째 행을
     // 만들면 `npm run ai:log` 가 같은 실행을 두 건으로 세게 된다. 스냅숏은 읽기 전용이라 몇 번 찍어도 같다.
     const timing = options.timing?.snapshot();
@@ -634,7 +666,11 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
   if (!background) setTeamReviewActions(null);
   surface.appendCard(board.root);
   const sync = (): void => {
-    if (boardState.trace) boardState = { ...boardState, trace: activityPhase(boardState.trace, boardState.phase, Date.now(), teamBoardFailureReason(boardState)) };
+    if (boardState.trace) {
+      const nextTrace = activityPhase(boardState.trace, boardState.phase, Date.now(), teamBoardFailureReason(boardState));
+      boardState = { ...boardState, trace: nextTrace };
+      retainActivityTrace(nextTrace);
+    }
     board.update(boardState);
     surface.onActivity?.(boardState);
     if (!background) publishTeamActivity(boardState);
@@ -643,7 +679,37 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
     boardState = reduceTeamBoard(boardState, event);
     sync();
   };
-  sync();
+  push(buildFlowEvent({
+    stage: "client.entry",
+    where: "src/editor/panels/aiPiAgentCommand.ts#runPiAgentCommand",
+    decision: team ? "dispatch_team" : groups.length > 1 ? "dispatch_parallel" : "dispatch_single",
+    summary: `클라이언트 지시 접수 · mode=${command.mode} apply=${applyMode} provider=${provider} model=${effective.model ?? "(default)"}`,
+    prompt: command.task,
+    inputs: {
+      taskFull: command.task.slice(0, 2000),
+      mode: command.mode,
+      applyMode,
+      provider,
+      model: effective.model ?? null,
+      executionRole,
+      thinkingLevel: execThinkingLevel,
+      currentMapId: surface.getCurrentMapId(),
+      mapIds: command.mapIds,
+      groups,
+      region: command.region ?? null,
+      readOnly: Boolean(readOnly),
+      planOnly: Boolean(options.planOnly),
+      goalMode: Boolean(command.goalMode),
+      presetGenerationRequest,
+      segmentGate,
+      routingAudit: options.routingAudit ?? null,
+      projectSummary: {
+        mapCount: Object.keys(base.maps).length,
+        startMapId: base.startMapId,
+        hasBlueprint: Boolean(base.gameBlueprint),
+      },
+    },
+  }, CLIENT_FLOW_EVENT_PREFIX));
   const teamSpec = team ? loadTeamSpec() : undefined;
   // /goal is deliberately a larger run than the user's saved team preset. Keep the
   // saved team roles, but raise the coordinator/member budget for this invocation.
