@@ -55,7 +55,7 @@ import {
 import { openPublishingDialog } from "./publishingDialog";
 import { createWebPlayerExportPackage, webExportFileName } from "@/project/webExport";
 import { installDelayedTooltips } from "@/editor/delayedTooltipRollout";
-import { store, type AutoSaveState } from "@/project/store";
+import { isTileCellChange, store, type AutoSaveState } from "@/project/store";
 import type { Project } from "@/project/types";
 import { downloadBlob } from "@/util/downloadBlob";
 import { clearChildren, el } from "@/util/dom";
@@ -364,13 +364,16 @@ function renderStatusStrip(): HTMLElement {
   const paintTool = (): void => {
     const next = toolLabel(editorState.get().tool);
     if (tool.textContent !== next) tool.textContent = next;
-    tool.title = `지금 도구: ${next}`;
+    const nextTitle = `지금 도구: ${next}`;
+    if (tool.title !== nextTitle) tool.title = nextTitle;
   };
   const paintSave = (state: AutoSaveState): void => {
     const next = autosaveStripText(state);
     if (save.textContent !== next) save.textContent = next;
-    save.title = autosaveStatusText(state);
-    save.dataset.autosaveKind = isSessionNotPersisted(state) ? "unsaved-session" : state.kind;
+    const nextTitle = autosaveStatusText(state);
+    if (save.title !== nextTitle) save.title = nextTitle;
+    const nextKind = isSessionNotPersisted(state) ? "unsaved-session" : state.kind;
+    if (save.dataset.autosaveKind !== nextKind) save.dataset.autosaveKind = nextKind;
   };
   paintTool();
   paintSave(store.getAutoSaveState());
@@ -403,11 +406,15 @@ function renderMapCrumb(topbar: HTMLElement): HTMLElement {
   const paint = (): void => {
     const next = currentMapName();
     if (name && name.textContent !== next) name.textContent = next;
-    crumb.title = `${t("현재 맵")}: ${next}`;
+    const nextTitle = `${t("현재 맵")}: ${next}`;
+    if (crumb.title !== nextTitle) crumb.title = nextTitle;
   };
   paint();
   const offState = editorState.subscribe(paint);
-  const offStore = store.subscribe(paint);
+  const offStore = store.subscribe((_project, change) => {
+    if (isTileCellChange(change)) return;
+    paint();
+  });
   disposeMapCrumb = () => { offState(); offStore(); };
   return crumb;
 }
@@ -457,7 +464,8 @@ export function projectCrumbLabel(full: string): string {
  */
 function watchProjectMenuLabel(button: HTMLElement): () => void {
   let shown = projectMenuLabel();
-  return store.subscribe(() => {
+  return store.subscribe((_project, change) => {
+    if (isTileCellChange(change)) return;
     const next = projectMenuLabel();
     if (next === shown || !button.isConnected) return;
     shown = next;

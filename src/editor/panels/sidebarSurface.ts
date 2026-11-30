@@ -72,11 +72,14 @@ function positionCurrent(): void {
   const margin = 8;
   // 톱바 아래로 가두고 넘치는 본문은 표면 안에서 스크롤한다 — 키 큰 표면이 톱바·로고를 덮지 않게.
   const topInset = Math.max(margin, (document.querySelector('.topbar')?.getBoundingClientRect().bottom ?? 0) + 4);
-  panel.style.maxHeight = `${window.innerHeight - topInset - margin}px`;
+  const maxHeight = Math.max(0, window.innerHeight - topInset - margin);
+  // 스타일 쓰기 전에 panel 사각형을 읽어 쓰기→읽기 강제 레이아웃을 피한다.
   const box = panel.getBoundingClientRect();
+  const effectiveHeight = Math.min(box.height, maxHeight);
+  panel.style.maxHeight = `${maxHeight}px`;
   panel.style.left = `${Math.max(margin, Math.min(rect.left, window.innerWidth - box.width - margin))}px`;
   const below = window.innerHeight - rect.bottom - margin;
-  panel.style.top = `${Math.max(topInset, below >= box.height ? rect.bottom + 4 : rect.top - box.height - 4)}px`;
+  panel.style.top = `${Math.max(topInset, below >= effectiveHeight ? rect.bottom + 4 : rect.top - effectiveHeight - 4)}px`;
 }
 
 /** Nonmodal auxiliary work surfaces share dismissal, viewport anchoring and focus. */

@@ -311,6 +311,7 @@ function schedulePendingManualDigestWarmup(): void {
 
 /** 한가한 때의 기준 요약: 번들 타일셋 차이와 공유 항목을 양보하며 먼저 데운 뒤 센다. 그 사이 새 기준·사람 저장 커밋이 오면 그쪽이 센다. */
 async function settlePendingManualDigestSliced(): Promise<void> {
+  await yieldToIdleSlice();
   const project = pendingManualDigestProject;
   if (!project || aiBackgroundActivityCount > 0) return;
   const withoutDrafts = projectViewWithoutEventDrafts(project);

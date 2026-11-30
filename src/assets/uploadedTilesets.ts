@@ -5,6 +5,7 @@ import { applyRememberedChipsetBands, frameOriginForTexture, markChipsetTextureK
 import { bundledChipsetTileSize } from "@/assets/bundledChipsetGeometry";
 import { uploadedAssetUrl } from "@/project/persistence/assetAccessors";
 import { isPendingLazyTileset } from "@/project/bundledTilesetLazy";
+import { hasPendingDefaultTilesets, pendingDefaultTilesetBuilder } from "@/project/defaults/lazyDefaultTilesets";
 import type { Project, TilesetDef, TilesetAnimationStrip } from "@/project/types";
 
 /** Uploaded atlases cannot share the bundled exterior texture or its 480 fixed frames. */
@@ -84,8 +85,13 @@ export function registerTilesetStripAnimations(scene: Phaser.Scene, tileset: Til
  */
 export function uploadedGraftSourceIds(project?: Project): string[] {
   const ids = new Set<string>();
-  for (const tileset of Object.values(project?.tilesets ?? {})) {
-    for (const graft of tileset.tileGrafts ?? []) {
+  const tilesets = project?.tilesets;
+  if (!tilesets) return [];
+  const hasPending = hasPendingDefaultTilesets(tilesets);
+  for (const id of Object.keys(tilesets)) {
+    if (hasPending && pendingDefaultTilesetBuilder(tilesets, id)) continue;
+    const tileset = tilesets[id];
+    for (const graft of tileset?.tileGrafts ?? []) {
       if (project?.assets.uploaded[graft.sourceChipset]) ids.add(graft.sourceChipset);
     }
   }
@@ -99,17 +105,23 @@ export function loadUploadedTilesets(
 ): void {
   const queued = new Set<string>();
   const used = options.onlyMapTilesets && project ? mapTilesetIds(project) : null;
-  for (const tileset of Object.values(project?.tilesets ?? {})) {
-    if (tileset.image.type !== "uploaded") continue;
-    if (used && !used.has(tileset.id)) continue;
-    const asset = project?.assets.uploaded[tileset.image.id];
-    const imageUrl = asset ? uploadedAssetUrl(asset) : "";
-    if (!imageUrl) continue;
-    const key = uploadedTilesetTextureKey(tileset);
-    if (queued.has(key)) continue;
-    queued.add(key);
-    markChipsetTextureKey(key, tileset.tileSize);
-    scene.load.image(key, withInlineAsset(imageUrl));
+  const tilesets = project?.tilesets;
+  if (tilesets) {
+    const hasPending = hasPendingDefaultTilesets(tilesets);
+    for (const id of Object.keys(tilesets)) {
+      if (used && !used.has(id)) continue;
+      if (hasPending && pendingDefaultTilesetBuilder(tilesets, id)) continue;
+      const tileset = tilesets[id];
+      if (!tileset || tileset.image.type !== "uploaded") continue;
+      const asset = project?.assets.uploaded[tileset.image.id];
+      const imageUrl = asset ? uploadedAssetUrl(asset) : "";
+      if (!imageUrl) continue;
+      const key = uploadedTilesetTextureKey(tileset);
+      if (queued.has(key)) continue;
+      queued.add(key);
+      markChipsetTextureKey(key, tileset.tileSize);
+      scene.load.image(key, withInlineAsset(imageUrl));
+    }
   }
   for (const id of uploadedGraftSourceIds(project)) {
     const imageUrl = uploadedAssetUrl(project!.assets.uploaded[id]!);
@@ -137,7 +149,13 @@ export function registerUploadedTilesetFrames(
 }
 
 export function registerUploadedTilesets(scene: Phaser.Scene, project?: Project): void {
-  for (const tileset of Object.values(project?.tilesets ?? {})) {
+  const tilesets = project?.tilesets;
+  if (!tilesets) return;
+  const hasPending = hasPendingDefaultTilesets(tilesets);
+  for (const id of Object.keys(tilesets)) {
+    if (hasPending && pendingDefaultTilesetBuilder(tilesets, id)) continue;
+    const tileset = tilesets[id];
+    if (!tileset) continue;
     // 아직 되돌리지 않은 지연 번들 타일셋은 그 시트가 실린 뒤에만 읽는다(스트립 등록은 시트가 없으면 어차피 아무것도 안 한다) —
     // 읽으면 번들 정의를 읽고 되돌린다. 시트가 늦게 실리면 실린 뒤 여기를 다시 부른다(bundled.ts).
     if (isPendingLazyTileset(tileset) && !scene.textures.exists(tileset.image.id)) continue;
@@ -148,12 +166,21 @@ export function registerUploadedTilesets(scene: Phaser.Scene, project?: Project)
 }
 
 function sheetTileSize(project: Project | undefined, assetId: string): number {
-  const tilesets = Object.values(project?.tilesets ?? {});
-  const owner = tilesets.find((tileset) => tileset.image.type === "uploaded" && tileset.image.id === assetId);
-  if (owner) return owner.tileSize;
-  for (const tileset of tilesets) {
-    const graft = tileset.tileGrafts?.find((item) => item.sourceChipset === assetId);
-    if (graft?.sourceTileSize) return graft.sourceTileSize;
+  const dict = project?.tilesets;
+  if (dict) {
+    const hasPending = hasPendingDefaultTilesets(dict);
+    const materialized: TilesetDef[] = [];
+    for (const id of Object.keys(dict)) {
+      if (hasPending && pendingDefaultTilesetBuilder(dict, id)) continue;
+      const tileset = dict[id];
+      if (!tileset) continue;
+      if (tileset.image.type === "uploaded" && tileset.image.id === assetId) return tileset.tileSize;
+      materialized.push(tileset);
+    }
+    for (const tileset of materialized) {
+      const graft = tileset.tileGrafts?.find((item) => item.sourceChipset === assetId);
+      if (graft?.sourceTileSize) return graft.sourceTileSize;
+    }
   }
   return bundledChipsetTileSize(assetId);
 }
@@ -174,9 +201,12 @@ export function ensureUploadedTilesetTextures(scene: Phaser.Scene, project: Proj
   const pending = pendingSceneTilesets.get(scene) ?? new Set<string>();
   pendingSceneTilesets.set(scene, pending);
   const used = options.onlyMapTilesets ? mapTilesetIds(project) : null;
-  for (const tileset of Object.values(project.tilesets)) {
-    if (tileset.image.type !== "uploaded") continue;
-    if (used && !used.has(tileset.id)) continue;
+  const hasPending = hasPendingDefaultTilesets(project.tilesets);
+  for (const id of Object.keys(project.tilesets)) {
+    if (used && !used.has(id)) continue;
+    if (hasPending && pendingDefaultTilesetBuilder(project.tilesets, id)) continue;
+    const tileset = project.tilesets[id];
+    if (!tileset || tileset.image.type !== "uploaded") continue;
     const key = uploadedTilesetTextureKey(tileset);
     if (scene.textures.exists(key) || pending.has(key)) continue;
     const asset = project.assets.uploaded[tileset.image.id];

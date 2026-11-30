@@ -33,9 +33,21 @@ function ensureIdleInteractionWatcher(): void {
   document.addEventListener("pointerdown", mark, { capture: true, passive: true });
   document.addEventListener("click", mark, { capture: true, passive: true });
   document.addEventListener("wheel", mark, { capture: true, passive: true });
+  document.addEventListener("scroll", mark, { capture: true, passive: true });
 }
 
 if (typeof document !== "undefined") ensureIdleInteractionWatcher();
+
+/** 최근 quietMs 이내에 키 입력·클릭·스크롤 등 사용자 상호작용이 있었는지 돌려준다. */
+export function isUserInteracting(quietMs = IDLE_INTERACTION_QUIET_MS): boolean {
+  return remainingUserInteractionQuietMs(quietMs) > 0;
+}
+
+/** 사용자 상호작용이 멈춘 뒤 quietMs 가 채워질 때까지 남은 시간(ms). 이미 조용하면 0. */
+export function remainingUserInteractionQuietMs(quietMs = IDLE_INTERACTION_QUIET_MS): number {
+  if (lastUserInteractionAt <= 0) return 0;
+  return Math.max(0, quietMs - (Date.now() - lastUserInteractionAt));
+}
 
 /**
  * 추측성 백그라운드 예열(기준본 요약·수동 커밋 요약)용 한가한 양보.
