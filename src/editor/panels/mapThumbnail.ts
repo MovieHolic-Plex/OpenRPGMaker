@@ -53,7 +53,7 @@ const STAGE_ROW_CHUNK = 16;
 
 const renderedCache = new Map<string, HTMLCanvasElement>();
 const stageCache = new Map<string, HTMLCanvasElement>();
-const latestStageByMapId = new Map<MapId, HTMLCanvasElement>();
+const renderedMapIds = new Set<MapId>();
 const inFlightStages = new Map<string, Promise<HTMLCanvasElement | null>>();
 const mapContentHashes = new WeakMap<GameMap, number>();
 const pendingTestIdsByKey = new Map<string, Set<string>>();
@@ -97,9 +97,7 @@ export function createMapThumbnail(mapId: MapId, options: MapThumbnailOptions = 
     return canvas;
   }
 
-  const previousStage = latestStageByMapId.get(mapId);
   if (options.seedFrom && options.seedFrom.width > 0 && options.seedFrom.height > 0) blit(canvas, options.seedFrom, "pending");
-  else if (previousStage && previousStage.width > 0 && previousStage.height > 0) blit(canvas, previousStage, "pending");
   else paintFallback(canvas, mapId);
   releasePendingTestId(testId, key);
   pendingKeyByTestId.set(testId, key);
@@ -117,7 +115,7 @@ export function createMapThumbnail(mapId: MapId, options: MapThumbnailOptions = 
       void paintFromMap(project, map, key, width, height);
     };
     if (typeof window !== "undefined" && typeof window.setTimeout === "function") {
-      const delay = previousStage && map.width * map.height > 1024 ? UPDATE_COALESCE_MS : 0;
+      const delay = renderedMapIds.has(mapId) && map.width * map.height > 1024 ? UPDATE_COALESCE_MS : 0;
       const timer = window.setTimeout(start, delay);
       pendingTimersByKey.set(key, timer);
     } else {
@@ -320,7 +318,7 @@ export function renderSharedMapStage(
     }
 
     stageCache.set(sKey, full);
-    latestStageByMapId.set(map.id, full);
+    renderedMapIds.add(map.id);
     while (stageCache.size > STAGE_CACHE_MAX) {
       const oldest = stageCache.keys().next();
       if (oldest.done) break;
