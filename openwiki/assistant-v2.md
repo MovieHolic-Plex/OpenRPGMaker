@@ -79,7 +79,7 @@ v2 는 같은 실행기 위에서 역할을 나눈다.
 |---|---|
 | 글만 본 분류 `readRequest(task)` → `RequestText` | 범위 `scope`(question · audio · wholeGame · continue · place · edit) · 까닭 `why`(영어 한 줄) · `write` · `continuation` · `placeBuild` · `oneRoom` · `audio` · `combat` · `horror` · `puzzle` · `ending` · `art` · `tools`(도구 묶음) |
 | 프로젝트까지 본 분류 `classifyRequest(task, project)` → `RequestIntent` | 위 + `wholeGame`(이번 턴이 게임 하나를 짓는가) · `fresh` · `editOnly`. (요청 글, 프로젝트의 빈/청사진 상태)마다 한 번 계산해 기억한다 |
-| 옛 이름으로 읽기 `request/readers.ts` | `wantsWholeGame` `buildsWholeGame` `oneProjectGame` `editOnlyRequest` `leanPromptFor` `isWriteRequest` `CONTINUE_WORDS.test` `audioOnly` `musicOnly` `wantsGameTools` `v2ExtraToolNames` `asksForEncounters` … — 낱말을 다시 맞추지 않고 기록을 읽는다 |
+| 옛 이름으로 읽기 `request/readers.ts` | `wantsWholeGame` `buildsWholeGame` `oneProjectGame` `editOnlyRequest` `leanPromptFor` `isWriteRequest` `CONTINUE_WORDS.test` `audioOnly` `musicOnly` `wantsGameTools` `v2ExtraToolNames` `asksForEncounters` … — 낱말을 다시 맞추지 않고 기록을 읽는다. 끝맺음 검사용 원문 정규식(`asks*`)은 2026-11-30 지웠다(아래 「할 일 고리」의 `asked`) |
 | 낱말·규칙 | `request/scope.ts` `audio.ts` `combat.ts` `place.ts` `genre.ts` `asks.ts` `toolGroups.ts` `text.ts`(이름 가리기·절 나누기·한 글자 낱말) |
 | 실행 기록 | `exposeV2Tools` 가 턴마다 `v2.request.intent` 상태 한 줄(「요청 분류: scope … — why」)을 낸다 |
 
@@ -1007,6 +1007,13 @@ main 에서도 남쪽으로 이으면 같은 결함이 났다. 목적표 판의 
 
 - **todo 동사**(`loop/todoTools.ts`): `init/start/done/drop/block/append/bind/view`. 항목 = `src/ai/v2/todo/types.ts` `TodoItem`(id·phase·content·status·check·dependsOn·blockedReason·attempts·source model|gate|critic|vqa).
   `check` 는 `TodoCheck`(place·person·talk·battle·link·ending·item·present_evidence·objective·reachable·party_join·none), 판정은 `judge/todoChecks.ts runTodoCheck`(순수, 프로젝트만 읽음).
+- **바란 장치 선언 `check:{kind:"asked", what}`**(2026-11-30, 하네스 걷기 §10 4번): 요청 대조 게임 검사(날씨·흔들림·번쩍·추격 음악·상점·때에 따른 자리·들판·무작위 조우·적·엔딩·상태 이상·치료·연계기·단서 자물쇠·추격자 행동·앞 일 뒤·회상·막 끝·레터박스·오프닝·날마다·추격자/어둠/숨을 곳)는
+  요청 글 낱말이 아니라 모델이 할 일에 적은 `asked` 항목만 읽는다(`todo/types.ts` `TODO_ASKS` · `askedFeatures`, `judge/gameAskedChecks` · `gameStoryChecks` · `storyFlowChecks.flatPerDayPeople` · `requestedFeatures` · `combatChecks`).
+  선언하지 않은 장치는 검사하지 않는다(낱말 판정으로 돌아가지 않는다). `look_change`·`removal`·`random_encounters` 는 허락이다 — 선언 없이 기존 그림을 바꾸거나 이야기 이벤트를 지우거나 조우를 켜면 부작용으로 짚는다(`sideEffectChecks.unaskedChanges`·`combatProblems`).
+  `asked` 항목 자체는 선언으로 통과한다. `request/readers.ts` 의 원문 정규식 22개(`asksWorkingShop` … `requestedFeatureWord`)는 지웠다.
+- **«하나도 안 바뀜» 관문**(`judge/finishGate.ts`): 설정·스토어·질문 낱말(`asksSettingOnly`·`asksStoreOnly`·`asksToBeTold`)로 가르지 않는다. 이 턴이 부른 쓰기 도구(`loop.writeTools`) 중 설정·스토어 밖 도구가 있거나,
+  모델이 할 일에 기계 확인 항목(none·asked 밖)을 적었는데 프로젝트가 그대로면 짚는다. 설정·스토어 도구만 부른 턴은 자동 플레이 검사도 걸지 않는다.
+  `call_tool`(로컬 CLI 목록 고정)·이름 직접 호출로 부른 도구도 실제 이름으로 남는다: v2 사본은 `loop.wrapLate` 로 싸여 있고, 옛(v1) 도구로만 풀린 이름은 실행기 `resolveFallbackTool` 이 `hooks.wrapFallback`(= `wrapLate`)으로 한 번 싸서 싣는다.
   `done` 은 확인을 다시 돌려 ✗ 면 끝내지 않는다(실패 1회). 진행 중은 하나, `block` 은 기대는(dependsOn) 열린 항목도 막힘으로 닫는다.
   `block` 이유가 도구 거절이고 그 거절 글이 아직 안 쓴 다른 동사 이름을 일렀으면 한 번 되돌린다(terra boss-room: edit_place 거절 글의 make_place).
 - **id 묶기**(`loop/refs.ts`, 이름 오인 대책): 실행 시작 때 `indexProject`(맵(이벤트 뺀)·이벤트·아이템·적 그룹 지문)를 `store.baseline` 에 뜨고, 판정마다 기준선 대비 새로 생기거나 바뀐 것(`changed`)을 넘긴다 — `fresh`(기본) 항목은 원래 있던 것으로 ✓ 가 안 난다.

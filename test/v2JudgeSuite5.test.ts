@@ -227,9 +227,9 @@ describe("gameChecks", () => {
       it("counts an existing triggerEnding elsewhere in the project for an ending request", () => {
         const before = withBossEnding();
         const after = structuredClone(before);
-        expect(gameLines(before, after, "엔딩 장면 다듬어 줘").join("\n")).not.toMatch(/triggerEnding 명령이 없다/u);
+        expect(gameLines(before, after, "엔딩 장면 다듬어 줘", new Set(["ending"] as const)).join("\n")).not.toMatch(/triggerEnding 명령이 없다/u);
         const empty = createBlankProject();
-        expect(gameLines(empty, structuredClone(empty), "엔딩 장면 다듬어 줘").join("\n")).toMatch(/triggerEnding 명령이 없다/u);
+        expect(gameLines(empty, structuredClone(empty), "엔딩 장면 다듬어 줘", new Set(["ending"] as const)).join("\n")).toMatch(/triggerEnding 명령이 없다/u);
       });
     });
   });
@@ -323,7 +323,9 @@ describe("gameChecks", () => {
 
         const talky = structuredClone(before);
         talky.maps[mapId]!.events.push({ id: "ev_guard", name: "경비", x: 5, y: 5, pages: [{ conditions: [], trigger: "action", commands: [{ kind: "text", body: "!" }] }] } as unknown as GameEvent);
-        expect(gameLines(before, talky, "경비가 시야에 들면 「!」 하고 쫓아오게").join(" ")).toContain("쫓는 움직임");
+        expect(gameLines(before, talky, "경비가 시야에 들면 「!」 하고 쫓아오게", new Set(["chaser_behavior"] as const)).join(" ")).toContain("쫓는 움직임");
+        // 요청 낱말만으로는 검사하지 않는다 — 할 일 선언(asked chaser_behavior)이 있어야 본다.
+        expect(gameLines(before, talky, "경비가 시야에 들면 「!」 하고 쫓아오게").join(" ")).not.toContain("쫓는 움직임");
       });
     });
     describe("태어난 뒤 잠깐의 유예", () => {
@@ -437,12 +439,12 @@ describe("gameChecks", () => {
 
       it("a script that calls game.shake satisfies the shake check", () => {
         const after = withScriptEvent(before, "await game.shake(6, 40);");
-        expect(gameLines(before, after, shakeTask).some((p) => p.includes("흔들림"))).toBe(false);
+        expect(gameLines(before, after, shakeTask, new Set(["shake"] as const)).some((p) => p.includes("흔들림"))).toBe(false);
       });
 
       it("a script without a shake still gets the shake check", () => {
         const after = withScriptEvent(before, "await game.showMessage('clunk');");
-        expect(gameLines(before, after, shakeTask).some((p) => p.includes("흔들림"))).toBe(true);
+        expect(gameLines(before, after, shakeTask, new Set(["shake"] as const)).some((p) => p.includes("흔들림"))).toBe(true);
       });
 
       it("the cheat sheet lists helper types, so field names are not guessed", () => {
@@ -622,7 +624,7 @@ describe("gameChecks", () => {
         const before = createBlankProject();
         const after = structuredClone(before);
         after.system.battleBgmResourceId = "store_chase";
-        expect(gameLines(before, after, "아오오니 느낌으로 추격 음악 넣어줘").join("\n")).toMatch(/role:'chase'/u);
+        expect(gameLines(before, after, "아오오니 느낌으로 추격 음악 넣어줘", new Set(["chase_music"] as const)).join("\n")).toMatch(/role:'chase'/u);
       });
     });
   });

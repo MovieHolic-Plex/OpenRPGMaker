@@ -1,4 +1,4 @@
-// 조수 v2 게임 내용 검사 — 실행이 바꾼 이벤트·데이터를 요청 낱말과 맞대어 «흉내»와 «빠진 쪽»을 짚는다.
+// 조수 v2 게임 내용 검사 — 실행이 바꾼 이벤트·데이터를 할 일이 선언한 바란 장치(todo check kind:"asked")와 맞대어 «흉내»와 «빠진 쪽»을 짚는다.
 //
 // 왜(2026-10-24 새 12 사례): 비 → 화면 색만, 독 → 소리·번쩍임만, 엔딩 → 내레이션+타이틀, 우물 동전 → 물건이 없어도 고르기 창,
 // 암호 → 「이미 통과」 페이지 없음·선언 안 한 깃발. 모델이 「됐다」고 말해도 이 검사가 남은 문제를 끝맺음 관문에 올린다.
@@ -8,14 +8,15 @@ import { inlandBoats, dryBridges, placementProblems, type PlacementProblem } fro
 import { offPurposeProps } from "../place/roomPurpose";
 import { tagged, type Finding } from "./finding";
 import { gameCheck } from "./gameCheckReads";
+import { NO_ASKS, type TodoAsk } from "../todo/types";
 import { battleChecks, effectChecks, endingStateChecks, worldChecks } from "./gameAskedChecks";
 import { flagChecks, selfSwitchChecks } from "./gameFlagChecks";
 import { lookChecks, shownChecks } from "./gameShownChecks";
 import { sceneChecks, storyChecks } from "./gameStoryChecks";
 
 /** 실행이 바꾼 내용에서 요청과 어긋나는 것 — 끝맺음 관문이 고칠 거리로 올린다. 빈 배열이면 문제 없음. */
-export function gameContentProblems(before: Project, after: Project, task: string): Finding[] {
-  const check = gameCheck(before, after, task);
+export function gameContentProblems(before: Project, after: Project, task: string, asked: ReadonlySet<TodoAsk> = NO_ASKS): Finding[] {
+  const check = gameCheck(before, after, task, asked);
   // 차례가 곧 관문 항목의 차례다 — 바꾸지 않는다.
   return [
     ...effectChecks(check),
