@@ -3866,6 +3866,7 @@
    "event-graphic-resource-tex_easyrpg_charset_vehicles",
    "event-graphic-resource-tex_farming_charset_chicken",
    "event-graphic-resource-tex_farming_charset_cow",
+   "event-graphic-resource-tex_oprn_boss_charset_undead1",
    "event-graphic-resource-tex_oprn_charset_actor_poses1",
    "event-graphic-resource-tex_oprn_charset_actor_poses10",
    "event-graphic-resource-tex_oprn_charset_actor_poses11",
@@ -4039,7 +4040,7 @@
    "primary"
   ],
   "tags": {
-   "button": 141,
+   "button": 142,
    "details": 2,
    "div": 16,
    "fieldset": 2,
@@ -4050,7 +4051,7 @@
    "p": 3,
    "path": 1,
    "section": 1,
-   "span": 130,
+   "span": 131,
    "summary": 2,
    "svg": 1
   },
@@ -4086,6 +4087,7 @@
    "event-graphic-resource-tex_easyrpg_charset_vehicles": "button",
    "event-graphic-resource-tex_farming_charset_chicken": "button",
    "event-graphic-resource-tex_farming_charset_cow": "button",
+   "event-graphic-resource-tex_oprn_boss_charset_undead1": "button",
    "event-graphic-resource-tex_oprn_charset_actor_poses1": "button",
    "event-graphic-resource-tex_oprn_charset_actor_poses10": "button",
    "event-graphic-resource-tex_oprn_charset_actor_poses11": "button",
@@ -4245,6 +4247,7 @@
    "event-graphic-resource-tex_easyrpg_charset_vehicles": "button[button]{}",
    "event-graphic-resource-tex_farming_charset_chicken": "button[button]{}",
    "event-graphic-resource-tex_farming_charset_cow": "button[button]{}",
+   "event-graphic-resource-tex_oprn_boss_charset_undead1": "button[button]{}",
    "event-graphic-resource-tex_oprn_charset_actor_poses1": "button[button]{}",
    "event-graphic-resource-tex_oprn_charset_actor_poses10": "button[button]{}",
    "event-graphic-resource-tex_oprn_charset_actor_poses11": "button[button]{}",
@@ -4397,8 +4400,8 @@
    "태그, 쉼표로 구분",
    "패턴"
   ],
-  "testidCount": 161,
-  "controlCount": 151,
+  "testidCount": 162,
+  "controlCount": 152,
   "classCount": 39,
   "rootCount": 1
  },

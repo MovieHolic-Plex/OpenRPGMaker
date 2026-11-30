@@ -4,6 +4,7 @@ import { formatCall, nextForItem } from "../loop/nextCall";
 import { continuationPrompt, projectFingerprint, textHash, STOP_REASON_KO } from "../loop/continuation";
 import type { TodoItem } from "../todo/types";
 import type { TurnContext } from "./context";
+import { emitV2Flow } from "./flowLog";
 
 /** reinject = ② 재주입 하나 · newBatch = 판정자가 항목을 덧붙인 뒤의 재주입(묶음 수를 새로 센다). */
 export function turnReinject(turn: TurnContext) {
@@ -15,6 +16,16 @@ export function turnReinject(turn: TurnContext) {
     if (d.kind === "stop") {
       state.loopStop = STOP_REASON_KO[d.reason];
       env.emit({ type: "execution_status", name: "v2.loop.stop", ok: false, summary: `할 일 고리 멈춤 — ${state.loopStop} · 열림 ${c.open}/${c.total}`, data: { reason: d.reason, list: store.view() } });
+      emitV2Flow(env.emit, {
+        stage: "reinject",
+        where: "src/ai/v2/turn/reinject.ts#reinject",
+        decision: `stop:${d.reason}`,
+        summary: `재주입 중단 — ${state.loopStop} (${c.open}/${c.total} 열림)`,
+        why: d.reason,
+        prompt: env.request.task,
+        inputs: { counts: c, reinjections: state.reinjections, batchNote: batchNote ?? null, questions: session.questions.length },
+        ok: false,
+      });
       if (d.reason !== "ask_user") for (const item of store.open()) store.block(item, `고리 멈춤 — ${state.loopStop}`, "auto");
       return undefined;
     }
@@ -30,6 +41,16 @@ export function turnReinject(turn: TurnContext) {
     store.markOffered();
     state.pendingBrief = undefined;
     env.emit({ type: "execution_status", name: "v2.loop.continue", ok: true, summary: `할 일 재주입 ${d.n}/${8}(전체 ${state.reinjections}) — 열림 ${c.open}/${c.total}${batchNote ? ` · ${batchNote.slice(0, 80)}` : ""}`, data: { n: d.n, total: state.reinjections, open: c.open, items: c.total, prompt } });
+    emitV2Flow(env.emit, {
+      stage: "reinject",
+      where: "src/ai/v2/turn/reinject.ts#reinject",
+      decision: "continue",
+      summary: `재주입 실행 ${d.n}/8 (누적 ${state.reinjections}) · 열림 ${c.open}/${c.total}`,
+      why: batchNote ? batchNote.slice(0, 180) : "열린 할 일 항목 존재",
+      prompt: env.request.task,
+      inputs: { batchRound: d.n, totalReinjections: state.reinjections, counts: c, freshNext: state.freshNext },
+      effect: { promptPreview: prompt.slice(0, 600) },
+    });
     env.requireToolNextTurn?.();
     if (state.freshNext) { state.freshNext = false; env.freshContextNextTurn?.(); }
     return prompt;

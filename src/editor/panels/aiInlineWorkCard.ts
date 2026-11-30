@@ -1,4 +1,5 @@
 import { activityNote, activityPhase, createActivityTrace, recordActivityEvent } from "@/ai/activityTrace";
+import { retainActivityTrace } from "@/ai/activityTraceArchive";
 import { createActivityView } from "./aiActivityView";
 import { bindActivityLevel } from "./aiActivityPreference";
 // A request owns its receipt in the conversation. No document-level work strip.
@@ -16,7 +17,7 @@ import type { AiWorkCard } from "./aiWorkStrip";
  */
 export function createInlineWorkCard(input: { title: string; onStop: () => void; ownerless?: boolean; projectId?: string }): AiWorkCard {
   let trace = createActivityTrace(input.title, input.projectId);
-  const activity = createActivityView();
+  const activity = createActivityView({ archive: !input.ownerless });
   let hasBoard = false;
   let hasExtraProcess = false;
   let writes = 0;
@@ -65,7 +66,10 @@ export function createInlineWorkCard(input: { title: string; onStop: () => void;
   activity.update(trace);
   const finish = (result: { readonly ok: boolean; readonly message?: string }): void => {
     trace = activityPhase(trace, result.ok ? "완료" : /중단|중지/.test(result.message ?? "") ? "중단" : "실패", Date.now(), result.ok ? undefined : result.message);
-    if (!hasBoard) activity.update(trace);
+    if (!hasBoard) {
+      if (!input.ownerless) retainActivityTrace(trace);
+      activity.update(trace);
+    }
     root.dataset.state = result.ok ? "done" : "failed";
     if (ticker !== null) clearInterval(ticker);
     title.textContent = "작업 결과";
@@ -82,7 +86,9 @@ export function createInlineWorkCard(input: { title: string; onStop: () => void;
     root, live, steps,
     recordActivity: (event) => {
       if (trace.phase === "준비") trace = activityPhase(trace, "실행 중");
-      trace = recordActivityEvent(trace, event); activity.update(trace);
+      trace = recordActivityEvent(trace, event);
+      if (!hasBoard && !input.ownerless) retainActivityTrace(trace);
+      activity.update(trace);
     },
     setTitle: (text) => { title.setAttribute("title", text); },
     setStatusLine: (text) => {

@@ -7,6 +7,7 @@ import {
 } from "@/assets/charsetSemantics";
 import type { CharsetLabelOverride } from "@/project/types";
 import { sharedCharacterSemantics } from '@/project/sharedCharacters';
+import { GIANT_BOSS_CHARSET_SEMANTICS } from "@/assets/giantBossCharsets";
 
 type CharsetCategory = "actor" | "animal" | "monster" | "object" | "people" | "vehicle";
 
@@ -97,6 +98,11 @@ const SYNONYMS: readonly {
   { terms: ["animal", "동물"], category: "animal" },
   { terms: ["monster", "enemy", "몬스터", "적"], category: "monster" },
   { terms: ["undead", "언데드", "망자"], tags: ["언데드", "좀비", "해골", "미라", "강시", "밴시", "구울"] },
+  { terms: ["giant boss", "undead boss", "거대 보스", "언데드 보스", "대보스", "3x3 보스"], tags: ["거대보스", "3x3보스"] },
+  { terms: ["archlich", "lich", "리치", "대군주", "리치 대군주"], tags: ["리치", "대군주", "사령술사"] },
+  { terms: ["bone dragon", "skeletal dragon", "해골 드래곤", "본 드래곤", "골룡"], tags: ["해골드래곤", "골룡", "해골 용"] },
+  { terms: ["abomination", "누더기 괴수", "시체 괴수", "어보미네이션"], tags: ["시체괴수", "누더기괴수", "어보미네이션"] },
+  { terms: ["death knight", "deathlord", "데스나이트", "죽음의 기사", "사령 기마왕", "기마왕"], tags: ["기마왕", "데스나이트", "죽음의기사"] },
 ];
 
 const DEFAULT_CATEGORY_ORDER: readonly CharsetCategory[] = ["people", "actor", "animal", "monster", "object", "vehicle"];
@@ -143,7 +149,7 @@ function categoryOf(entry: CharsetSemanticEntry): CharsetCategory {
   // 전엔 아래에서 「object」로 떨어져 한 번도 검색되지 않았다(jrpg-real-1 J02).
   if (isHeroesEntry(entry)) return 'actor';
   if (entry.textureKey.startsWith('tex_farming_charset_')) return 'animal';
-  if (entry.textureKey.startsWith('tex_oprn_charset_undead')) return 'monster';
+  if (entry.textureKey.startsWith('tex_oprn_charset_undead') || entry.textureKey.startsWith('tex_oprn_boss_charset_')) return 'monster';
   const shortKey = textureShortKey(entry.textureKey);
   const base = shortKey.replace(/\d+$/, "");
   if (base === "vehicles") return "vehicle";
@@ -167,6 +173,11 @@ function directTextureAlias(normalized: string, catalog: readonly CharsetSemanti
   const undeadAlias = /^undead([1-9]\d*)$/u.exec(normalized);
   if (undeadAlias) {
     const key = `tex_oprn_charset_undead${undeadAlias[1]}`;
+    if (catalog.some((entry) => entry.textureKey === key)) return key;
+  }
+  const bossAlias = /^undead[-_]?boss(\d*)$/u.exec(normalized);
+  if (bossAlias) {
+    const key = `tex_oprn_boss_charset_undead${bossAlias[1] || "1"}`;
     if (catalog.some((entry) => entry.textureKey === key)) return key;
   }
   for (const entry of catalog) {
@@ -464,7 +475,7 @@ export function npcGraphicCatalogIsFiltered(): boolean {
 }
 
 function catalogFor(overrides?: readonly CharsetLabelOverride[]): readonly CharsetSemanticEntry[] {
-  const all = applyCharsetLabelOverrides([...CHARSET_SEMANTICS, ...sharedCharacterSemantics()], overrides);
+  const all = applyCharsetLabelOverrides([...CHARSET_SEMANTICS, ...GIANT_BOSS_CHARSET_SEMANTICS, ...sharedCharacterSemantics()], overrides);
   return activeCatalogFilter ? all.filter(activeCatalogFilter) : all;
 }
 

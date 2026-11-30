@@ -10,7 +10,8 @@
 import { agentGhostPreviewsForMap, getAgentGhostPreviewState, subscribeAgentGhostPreview } from "@/editor/agentGhostPreview";
 import { editorState } from "@/editor/editorState";
 import { resolveRegionClientRect } from "@/editor/regionClientRect";
-import { conversationCardCovers, isActive, PRESENCE_LABEL, subscribeAiPresence, type Presence, type PresenceRegion } from "@/editor/panels/aiPresence";
+import { markJobListEntry, toggleAiJobList } from "@/editor/panels/aiJobListView";
+import { conversationCardCovers, isActive, needsUser, PRESENCE_LABEL, subscribeAiPresence, urgencyRank, type Presence, type PresenceRegion } from "@/editor/panels/aiPresence";
 import {
   closePresencePopoverBySource,
   isPresencePopoverOpen,
@@ -24,6 +25,10 @@ import { yieldWhileGesture } from "@/editor/mapGestureState";
 import { createFrameBatch } from "@/util/frameBatch";
 import { el } from "@/util/dom";
 
+/** 맵 캔버스 왼쪽 위 아이콘 도크에 직접 표시하는 최대 병렬 AI 수 — 넘치면 `+N` 으로 묶는다. */
+const MAX_CORNER_ICONS = 4;
+const MINIMAP_SHOWN_EVENT = "oprn:floating-minimap-shown";
+
 interface Placed {
   readonly presence: Presence;
   readonly region: PresenceRegion | null;
@@ -32,6 +37,7 @@ interface Placed {
 }
 
 let layer: HTMLElement | null = null;
+let dock: HTMLElement | null = null;
 let placed: readonly Placed[] = [];
 let teardown: (() => void) | null = null;
 
@@ -90,14 +96,13 @@ function tagText(presence: Presence): string {
 }
 
 function regionClass(presence: Presence, region: PresenceRegion | null): string {
-  return `ai-map-region${region ? "" : " is-cornered"}${isActive(presence) ? " is-pulse" : ""}`;
+  return `ai-map-region${region ? "" : " is-cornered ai-status-map-corner-hidden"}${isActive(presence) ? " is-pulse" : ""}`;
 }
 
 /** 칸 하나에 쓰인 마지막 글. 같으면 DOM 을 건드리지 않는다. */
 const written = new WeakMap<HTMLElement, { cls: string; tone: string; state: string; name: string; text: string; slot: string; no: string }>();
 
 function buildRegion(presence: Presence, region: PresenceRegion | null, index: number, covered: boolean): HTMLElement {
-  const stopCanvas = (event: Event): void => { event.stopPropagation(); };
   const tag = el("button", {
     class: "ai-map-region-tag ai-status-map-tag",
     attrs: {
@@ -137,10 +142,185 @@ function buildRegion(presence: Presence, region: PresenceRegion | null, index: n
 
 function syncTagExpanded(openId: string | null): void {
   if (!layer?.isConnected) return;
-  for (const tag of layer.querySelectorAll<HTMLElement>(".ai-map-region-tag")) {
+  for (const tag of layer.querySelectorAll<HTMLElement>(".ai-map-region-tag, .ai-status-map-icon")) {
     const expanded = String((tag.dataset.presenceId ?? "") === (openId ?? ""));
     if (tag.getAttribute("aria-expanded") !== expanded) tag.setAttribute("aria-expanded", expanded);
   }
+}
+
+function stopCanvas(event: Event): void {
+  event.stopPropagation();
+}
+
+function ensureDock(): HTMLElement {
+  if (dock) return dock;
+  dock = el("div", {
+    class: "ai-status-map-dock",
+    dataset: { testid: "ai-status-map-dock" },
+    attrs: { role: "group", "aria-label": "이 맵에서 작업 중인 AI", hidden: "" },
+  });
+  return dock;
+}
+
+function syncDockOffset(): void {
+  if (!dock) return;
+  const hasMinimap = typeof document !== "undefined" && Boolean(document.querySelector(".floating-minimap-hud:not([hidden])"));
+  const next = hasMinimap ? "minimap" : "";
+  if ((dock.dataset.offset ?? "") !== next) {
+    if (next) dock.dataset.offset = next;
+    else delete dock.dataset.offset;
+  }
+}
+
+function dockItemsFor(items: readonly Placed[]): readonly Placed[] {
+  return items
+    .filter((item) => !(item.covered && !item.region && (item.presence.state === "review" || item.presence.state === "draft")))
+    .sort((a, b) => urgencyRank(a.presence) - urgencyRank(b.presence) || a.presence.no - b.presence.no);
+}
+
+function iconTitle(presence: Presence): string {
+  const detail = tagText(presence);
+  const head = presence.no > 0 ? `#${presence.no} ${presence.name}` : presence.name;
+  return detail ? `${head} · ${detail}` : head;
+}
+
+function iconGlyphText(state: Presence["state"]): string {
+  if (state === "review" || state === "failed") return "!";
+  if (state === "draft") return "✓";
+  return "";
+}
+
+function buildDockIcon(presence: Presence): HTMLButtonElement {
+  const title = iconTitle(presence);
+  return el("button", {
+    class: "ai-status-map-icon",
+    attrs: {
+      type: "button",
+      "aria-haspopup": "dialog",
+      "aria-expanded": String(isPresencePopoverOpen(presence.id)),
+      "aria-label": title,
+      title,
+    },
+    dataset: {
+      testid: "ai-status-map-icon",
+      presenceId: presence.id,
+      tone: String(presence.tone),
+      state: presence.state,
+      no: String(presence.no),
+    },
+    children: [
+      el("span", {
+        class: "ai-status-map-icon-glyph",
+        text: iconGlyphText(presence.state),
+        attrs: { "aria-hidden": "true" },
+      }),
+    ],
+    on: {
+      pointerdown: stopCanvas,
+      mousedown: stopCanvas,
+      click: (event) => {
+        event.stopPropagation();
+        togglePresencePopover(presence.id, event.currentTarget as HTMLElement, { source: "map", placement: "auto" });
+      },
+    },
+  }) as HTMLButtonElement;
+}
+
+function updateDockIcon(node: HTMLButtonElement, presence: Presence): void {
+  const title = iconTitle(presence);
+  if (node.dataset.tone !== String(presence.tone)) node.dataset.tone = String(presence.tone);
+  if (node.dataset.state !== presence.state) node.dataset.state = presence.state;
+  if (node.dataset.no !== String(presence.no)) node.dataset.no = String(presence.no);
+  if (node.title !== title) {
+    node.title = title;
+    node.setAttribute("aria-label", title);
+  }
+  const expanded = String(isPresencePopoverOpen(presence.id));
+  if (node.getAttribute("aria-expanded") !== expanded) node.setAttribute("aria-expanded", expanded);
+  const glyph = node.querySelector<HTMLElement>(".ai-status-map-icon-glyph");
+  const nextGlyph = iconGlyphText(presence.state);
+  if (glyph && glyph.textContent !== nextGlyph) glyph.textContent = nextGlyph;
+}
+
+function renderDock(): HTMLElement {
+  const tray = ensureDock();
+  const items = dockItemsFor(placed);
+  if (items.length === 0) {
+    if (!tray.hidden) tray.hidden = true;
+    delete tray.dataset.count;
+    if (tray.childElementCount > 0) tray.replaceChildren();
+    return tray;
+  }
+  if (tray.hidden) tray.hidden = false;
+  const countText = String(items.length);
+  if (tray.dataset.count !== countText) tray.dataset.count = countText;
+  syncDockOffset();
+
+  const shown = items.slice(0, MAX_CORNER_ICONS);
+  const overflow = items.slice(MAX_CORNER_ICONS);
+  const overflowAttention = overflow.some((item) => needsUser(item.presence));
+
+  const existingIcons = new Map<string, HTMLButtonElement>();
+  let existingMore: HTMLButtonElement | null = null;
+  for (const child of tray.children) {
+    if (!(child instanceof HTMLButtonElement)) continue;
+    if (child.classList.contains("ai-status-map-icon") && child.dataset.presenceId) {
+      existingIcons.set(child.dataset.presenceId, child);
+    } else if (child.classList.contains("ai-status-map-more")) {
+      existingMore = child;
+    }
+  }
+
+  const nextChildren: HTMLElement[] = [];
+  for (const { presence } of shown) {
+    const icon = existingIcons.get(presence.id);
+    if (icon) {
+      existingIcons.delete(presence.id);
+      updateDockIcon(icon, presence);
+      nextChildren.push(icon);
+    } else {
+      nextChildren.push(buildDockIcon(presence));
+    }
+  }
+  for (const stale of existingIcons.values()) stale.remove();
+
+  if (overflow.length > 0) {
+    const moreText = `+${overflow.length}`;
+    const moreTitle = `이 맵의 나머지 AI 작업 ${overflow.length}개 더 보기`;
+    const more = existingMore ?? (() => {
+      const btn = el("button", {
+        class: "ai-status-map-more",
+        attrs: { type: "button", "aria-haspopup": "dialog" },
+        dataset: { testid: "ai-status-map-more" },
+        on: {
+          pointerdown: stopCanvas,
+          mousedown: stopCanvas,
+          click: (event) => {
+            event.stopPropagation();
+            toggleAiJobList(event.currentTarget as HTMLElement);
+          },
+        },
+      }) as HTMLButtonElement;
+      markJobListEntry(btn);
+      return btn;
+    })();
+    if (more.textContent !== moreText) more.textContent = moreText;
+    if (more.title !== moreTitle) {
+      more.title = moreTitle;
+      more.setAttribute("aria-label", moreTitle);
+    }
+    const attention = String(overflowAttention);
+    if (more.dataset.attention !== attention) more.dataset.attention = attention;
+    nextChildren.push(more);
+  } else {
+    existingMore?.remove();
+  }
+
+  const current = Array.from(tray.children);
+  if (current.length !== nextChildren.length || nextChildren.some((node, i) => node !== current[i])) {
+    tray.replaceChildren(...nextChildren);
+  }
+  return tray;
 }
 
 /**
@@ -154,7 +334,11 @@ function render(): void {
   const root = ensureLayer();
   if (!root) return;
   const existing = new Map<string, HTMLElement>();
-  for (const node of root.children) if (node instanceof HTMLElement && node.dataset.presenceId) existing.set(node.dataset.presenceId, node);
+  for (const node of root.children) {
+    if (node instanceof HTMLElement && node.classList.contains("ai-map-region") && node.dataset.presenceId) {
+      existing.set(node.dataset.presenceId, node);
+    }
+  }
   const order: HTMLElement[] = [];
   placed.forEach(({ presence, region, covered }, index) => {
     const node = existing.get(presence.id);
@@ -184,6 +368,7 @@ function render(): void {
     order.push(node);
   });
   for (const node of existing.values()) node.remove();
+  order.push(renderDock());
   // 순서가 같으면 DOM 을 건드리지 않는다.
   const current = Array.from(root.children);
   if (current.length !== order.length || order.some((node, i) => node !== current[i])) root.replaceChildren(...order);
@@ -281,6 +466,7 @@ export function mountAiMapPresence(): () => void {
   const onContext = (): void => { invalidateLayerRect(); refresh(); };
   window.addEventListener("oprn:ai-panel-collapse", onContext);
   window.addEventListener(AI_STUDIO_CHANGE_EVENT, onContext);
+  window.addEventListener(MINIMAP_SHOWN_EVENT, syncDockOffset);
   window.addEventListener("resize", invalidateLayerRect);
   window.addEventListener("scroll", invalidateLayerRect, true);
   const observer = typeof ResizeObserver === "function" ? new ResizeObserver(invalidateLayerRect) : null;
@@ -300,11 +486,12 @@ export function mountAiMapPresence(): () => void {
     observer?.disconnect();
     window.removeEventListener("oprn:ai-panel-collapse", onContext);
     window.removeEventListener(AI_STUDIO_CHANGE_EVENT, onContext);
+    window.removeEventListener(MINIMAP_SHOWN_EVENT, syncDockOffset);
     window.removeEventListener("resize", invalidateLayerRect);
     window.removeEventListener("scroll", invalidateLayerRect, true);
     if (watchFrame && typeof cancelAnimationFrame === "function") cancelAnimationFrame(watchFrame);
     watchFrame = 0;
-    layer?.remove(); layer = null; placed = []; layerRectCache = null; teardown = null;
+    layer?.remove(); layer = null; dock = null; placed = []; layerRectCache = null; teardown = null;
   };
   return teardown;
 }

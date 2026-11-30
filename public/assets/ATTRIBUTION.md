@@ -238,6 +238,8 @@ source expands mechanically to a complete grid, with no shape generation or twee
   - 64 characters (`Wizarding1..5` all 35 slots—30 newly remade EasyRPG RTP humans + 5 creatures—and `ScarloxyPeople` Batch 2: `5#2..8#5` & `9#2..4`, 29 slots) with matching 48×48 faces (`generated/faceset/missing-wizarding1.png`–`missing-wizarding3.png`, `missing-scarloxy-people4.png`–`missing-scarloxy-people6.png`), 72px busts, and 144px full-body portraits (`shared/portraits/{wz,sc}-*/{bust,full}-base.png`, 128 PNGs; 24-color palette, `pa=0`), registered via `PAIRED_CHARSET_PORTRAIT_SETS` (99 sets total alongside `FANTASY_PEOPLE_PORTRAIT_SETS` 200).
 - **ScarloxyPeople Batch 3 (final 38 -> 94/94; 337/337 human/wizarding completion, 2026-11-30):**
   - Final 38 `ScarloxyPeople` slots (`8#6..9#1`, `9#5..14#3`, including Astra cast `14#0..3`) with matching 48×48 faces (`generated/faceset/missing-scarloxy-people6.png`–`missing-scarloxy-people8.png`), 72px busts, and 144px full-body portraits (`shared/portraits/sc-*/{bust,full}-base.png`, 76 PNGs; 24-color palette, `pa=0`), bringing `PAIRED_CHARSET_PORTRAIT_SETS` to 137 (`Heroes1` 8 + `Wizarding` 35 + `ScarloxyPeople` 94) + `FANTASY_PEOPLE_PORTRAIT_SETS` 200 = **337 / 337 (100%)**.
+- **Undead 1–2 (16/16), Existing Face-Only Humans (30/30), & Monsters/Animal (37/37) paired faces, busts & full-body portraits (83/83 · 420/420 100%, 2026-11-30):**
+  - 83 characters: all 16 `Undead1`–`Undead2` slots (`generated/faceset/missing-undead1.png`, 16 cells, 0 blanks + `shared/portraits/ud-*/{bust,full}-base.png`), all 30 remaining face-only humans (`Actor3#5`, `Actor4#5`, `People2/4/5` 18 slots, `Scarloxy legacy people1–2` 10 slots → `shared/portraits/{rtp-actor*,rtp-people*,sc-legacy*}/{bust,full}-base.png`), and all 37 remaining monsters & animal (`Animal#1`, `Monster2–6` → `shared/portraits/{rtp-animal-1,mon-*}/{bust,full}-base.png`; 23 via Antigravity `image-generator` + final 14 via Codex `codex-image-default`), totaling 182 new PNGs (24-color palette, `pa=0`), registered via `PAIRED_CHARSET_PORTRAIT_SETS` (220 sets total alongside `FANTASY_PEOPLE_PORTRAIT_SETS` 200 = **420 / 420 (100%)**).
 
 ### ScarloxyPeople 15–18 Paired 1:1 Facesets & 5-Expression Bust Portraits (2026-11-29)
 
@@ -249,6 +251,11 @@ source expands mechanically to a complete grid, with no shape generation or twee
 
 - 16 walking zombie & undead sprites (`generated/charsets/Undead1.png`–`Undead2.png`, 288×256 RGBA, 8 slots per sheet × 12 frames) authored via `char-gen-v2` (`gemini-4-carbon`, `full12` mode, 2-stage mechanical + blind visual QA locked) on 16 official EasyRPG RTP 24×32 walking bases (`People1:0,1,3,4`, `People3:4,6,7`, `People4:4`, `People5:3`, `Actor1:2,6`, `Actor2:3`, `Actor3:0,2`, `Actor4:5,6`).
 - Upstream EasyRPG RTP (`https://github.com/EasyRPG/RTP`) is licensed under Creative Commons Attribution 4.0 International (`easyrpg/COPYING`, full author credits in `easyrpg/AUTHORS.md`). Changes were made: palettes, heads, garments, and undead anatomy were redrawn across all 12 frames per character (`src/assets/undeadCharsets.json`). The upstream authors do not endorse these derivatives.
+
+### UndeadBoss1 3×3 Giant Boss Walking Charset (2026-11-30)
+
+- 4 original 3×3-tile (`48×48`px per frame, 1:1 native pixel density, 12-frame 4-direction walking) giant undead boss sprites packed in `generated/boss-charsets/UndeadBoss1.png` (`576×384` RGBA, slots `#0`–`#3`: Archlich Overlord, Ancient Bone Dragon, Colossal Flesh Abomination, Abyssal Dread Deathlord).
+- Original OPRN code-authored pixel art (`src/assets/giantBossCharsets.json`, `src/assets/giantBossCharsets.ts`); contains no third-party sprite pixels. Repository artwork terms apply.
 
 
 ## Generated bust and full-body portraits for the common expression library (2026-10-01)

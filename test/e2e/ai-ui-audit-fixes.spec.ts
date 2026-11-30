@@ -301,10 +301,11 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 1024, height: 768
       // 메뉴 항목(내보내기)을 누르면 메뉴가 닫힌다 — 「새 대화」 도 ⋯ 메뉴 안이므로 다시 연다(버튼 줄이기 2회차).
       await page.getByTestId("ai-command-menu-toggle").click();
       await page.getByTestId("ai-new-chat").click();
-      // 이전 스레드는 왼쪽 열 스레드 목록에서 고른다.
+      // 이전 스레드는 왼쪽 열 맵 줄의 대화 개수 배지 팝오버에서 고른다(방향 B).
       if (await page.getByTestId("editor-ai-sidebar").evaluate((n) => n.classList.contains("is-collapsed")).catch(() => false)) {
         await page.getByTestId("left-column-restore").click();
       }
+      await page.locator(".map-item.active [data-testid^='map-thread-count-'], [data-testid^='map-thread-count-']").first().click();
       await page.locator("[data-testid^='ai-thread-row-']").filter({ hasText: "UI_FIX_TRANSCRIPT" }).first().click();
       await expect(page.getByTestId("ai-chat-log")).toContainText(sentinel);
     });
