@@ -29,12 +29,12 @@ export interface KRGround {
   front(x: number, y: number): void;
 }
 /** 지구 종류가 고른 바닥 그림 이름(키트 mc-prop-kr-<이름>, 굽기 bake_kr_street.py) — 없는 이름·없는 키트는 기본 바닥. */
-export type KRGroundNames = Readonly<Partial<Record<"walk" | "alley" | "yard" | "lot" | "arcade" | "bike" | "deck" | "play" | "front", string>>>;
+export type KRGroundNames = Readonly<Partial<Record<"walk" | "alley" | "yard" | "lot" | "plaza" | "arcade" | "bike" | "deck" | "play" | "front", string>>>;
 
 export function koreanGround(b: Board, pal: MCPalette, names: KRGroundNames = {}): KRGround {
   // 바닥 그림 키트의 아래층 칸 배열을 가로·세로로 되풀이한다.
   const pat = (name: string | undefined) => { const k = name ? pal.kit(`mc-prop-kr-${name}`) : undefined; return k && k.rows.every((r) => r.tiles.every((t) => t >= 0)) ? (x: number, y: number) => k.rows[y % k.height]!.tiles[x % k.width]! : undefined; };
-  const P = { walk: pat(names.walk), alley: pat(names.alley), yard: pat(names.yard), lot: pat(names.lot), arcade: pat(names.arcade), bike: pat(names.bike), deck: pat(names.deck), play: pat(names.play), front: pat(names.front) };
+  const P = { walk: pat(names.walk), alley: pat(names.alley), yard: pat(names.yard), lot: pat(names.lot), plaza: pat(names.plaza ?? "plaza-stone"), tactile: pat("tactile-strip"), arcade: pat(names.arcade), bike: pat(names.bike), deck: pat(names.deck), play: pat(names.play), front: pat(names.front) };
   const side = pal.group("mc:sidewalk"), road = pal.group("mc:road"), curb = pal.group("mc:curb"), cross = pal.group("mc:crosswalk"), plaza = pal.group("mc:plaza");
   const green = pal.group("mc:green"), water = pal.group("mc:water"), manhole = pal.group("mc:marking-manhole");
   const yardOwn = pal.group("mc:kr-yard"), granite = pal.group("mc:interior-floor-mci-tile-concourse");
@@ -46,8 +46,9 @@ export function koreanGround(b: Board, pal: MCPalette, names: KRGroundNames = {}
   const outdoorFloor = (tiles: readonly number[], period: number, x: number, y: number) =>
     tiles[((y % period) * period + x % period) * 4];
   function paving(material: string | undefined, x: number, y: number) {
-    if (material === "pave-red") return plaza[0];
-    if (material === "pave-check") return plaza[(x + y) % 2];
+    if (material === "pave-red") return outdoorFloor(granite, 2, x, y) ?? plaza[0];
+    if (material === "pave-check") return outdoorFloor(granite, 2, x, y) ?? plaza[(x + y) % 2];
+    if (material === "pave-grey") return outdoorFloor(concrete, 4, x, y) ?? side[0];
     if (material === "pave-granite") return outdoorFloor(granite, 2, x, y);
     return undefined;
   }
@@ -70,11 +71,15 @@ export function koreanGround(b: Board, pal: MCPalette, names: KRGroundNames = {}
       for (let k = 0; k < width; k++) set(x, y0 + k, k === mid ? lineA : k === mid + 1 ? lineB : road[0], "road");
     },
     crosswalk: (x, y, across) => set(x, y, across === "ew" ? cross[0] : cross[1] ?? cross[0], "road"),
-    plaza: (x, y) => set(x, y, plaza[(x + y) % Math.max(1, plaza.length)] ?? side[0], "walk"),
+    plaza: (x, y) => set(x, y, P.plaza?.(x, y) ?? outdoorFloor(granite, 2, x, y) ?? plaza[(x + y) % Math.max(1, plaza.length)] ?? side[0], "walk"),
     lawn: (x, y) => set(x, y, green.length ? lawnTile(pal, x, y) : side[0], "park"),
     sand: (x, y) => set(x, y, green[3] ?? plaza[0] ?? side[0], "park"),
     water: (x, y) => set(x, y, water[0] ?? road[0], "bld"),
-    tactile: (x, y) => { if (tactTile >= 0 && b.in(x, y) && b.use[b.k(x, y)] === "walk" && b.upper[b.k(x, y)] < 0) b.lower[b.k(x, y)] = tactTile; },
+    tactile: (x, y) => {
+      if (!b.in(x, y) || b.use[b.k(x, y)] !== "walk" || b.upper[b.k(x, y)] >= 0) return;
+      const t = P.tactile?.(x, y) ?? tactTile;
+      if (t >= 0) b.lower[b.k(x, y)] = t;
+    },
     lot: (x, y) => set(x, y, P.lot?.(x, y) ?? lotGround, "yard"),
     arcade: (x, y) => { if (P.arcade) set(x, y, P.arcade(x, y), "walk"); else G.plaza(x, y); },
     bike: (x, y) => { if (P.bike) set(x, y, P.bike(x, y), "walk"); else G.plaza(x, y); },

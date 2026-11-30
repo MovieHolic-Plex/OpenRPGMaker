@@ -6,6 +6,40 @@
 
 <!-- releases -->
 
+## 0.474.0 — 2026-11-30
+
+### 주요 변경
+
+- **assets** — add paired faces, busts & full portraits for Wizarding 1–5 (35/35) and ScarloxyPeople Batch 2 (+29 → 56/94) (#5556) (`23f26cb`)
+
+### 기능
+
+- **assets** — add paired faces, busts & full portraits for Wizarding 1–5 (35/35) and ScarloxyPeople Batch 2 (+29 → 56/94) (#5556) (`23f26cb`)
+
+## 0.473.0 — 2026-11-30
+
+### 주요 변경
+
+- **monster** — add 22 verified JRPG 5x4 battle motion sheets (38 -> 60 base roster) (#5576) (`599bc80`)
+- **ci,release** — app-update-e2e 고속화·중복 PR 런 차단 및 bake:demos 캐시 키 단일 패스화 (#5573) (`8f191e2`)
+
+### 기능
+
+- **monster** — add 22 verified JRPG 5x4 battle motion sheets (38 -> 60 base roster) (#5576) (`599bc80`)
+
+### 성능
+
+- **ci,release** — app-update-e2e 고속화·중복 PR 런 차단 및 bake:demos 캐시 키 단일 패스화 (#5573) (`8f191e2`)
+
+<details>
+<summary>개발</summary>
+
+### 문서
+
+- **openwiki** — prune obsolete pages, merge duplicates, fix mojibake and stale facts (#5569) (`0f9d08d`)
+
+</details>
+
 ## 0.472.0 — 2026-11-30
 
 ### 주요 변경

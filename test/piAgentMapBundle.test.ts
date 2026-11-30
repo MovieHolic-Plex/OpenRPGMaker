@@ -869,7 +869,7 @@ describe("piAgent mapBundle", () => {
     expect(changedInside).toBe(true);
 
     const task = "여기 보스전과 엔딩 만들어 줘";
-    const missingEndingProblems = gateProblems(gameContentProblems(base, base, task).filter((f) => f.id === "엔딩"));
+    const missingEndingProblems = gateProblems(gameContentProblems(base, base, task, new Set(["ending"] as const)).filter((f) => f.id === "엔딩"));
     expect(missingEndingProblems.length).toBeGreaterThan(0);
     const baselineKeys = v2BaselineGameKeys(base, task);
     for (const p of missingEndingProblems) {

@@ -427,6 +427,70 @@ export const PAIRED_CHARSET_PORTRAIT_SETS: readonly {
   { stem: "sc-ranger", name: "레인저 · 초록 챙 모자", faceId: "generated-faceset-missing-scarloxy-people4-08" },
   { stem: "sc-clerk-m", name: "점원 · 청록 캡·앞치마(남)", faceId: "generated-faceset-missing-scarloxy-people4-09" },
   { stem: "sc-clerk-f", name: "점원 · 하늘색 리본·앞치마(여)", faceId: "generated-faceset-missing-scarloxy-people4-10" },
+  { stem: "wz-elder-wandmaker", name: "노년 지팡이 장인", faceId: "generated-faceset-missing-wizarding1-00" },
+  { stem: "wz-trial-student", name: "지팡이 시험 학생", faceId: "generated-faceset-missing-wizarding1-01" },
+  { stem: "wz-potions-master", name: "마법약 교사", faceId: "generated-faceset-missing-wizarding1-02" },
+  { stem: "wz-potions-student", name: "마법약 학생", faceId: "generated-faceset-missing-wizarding1-03" },
+  { stem: "wz-potions-assistant", name: "마법약 조교", faceId: "generated-faceset-missing-wizarding1-04" },
+  { stem: "wz-student-gryffindor", name: "그리핀도르 학생", faceId: "generated-faceset-missing-wizarding1-05" },
+  { stem: "wz-student-slytherin", name: "슬리데린 학생", faceId: "generated-faceset-missing-wizarding1-06" },
+  { stem: "wz-student-ravenclaw", name: "래번클로 학생", faceId: "generated-faceset-missing-wizarding1-07" },
+  { stem: "wz-student-hufflepuff", name: "후플푸프 학생", faceId: "generated-faceset-missing-wizarding1-08" },
+  { stem: "wz-professor", name: "교수", faceId: "generated-faceset-missing-wizarding1-09" },
+  { stem: "wz-caretaker", name: "성 관리인", faceId: "generated-faceset-missing-wizarding1-10" },
+  { stem: "wz-librarian", name: "사서", faceId: "generated-faceset-missing-wizarding1-11" },
+  { stem: "wz-owlpost-student", name: "부엉이 우편 담당 학생", faceId: "generated-faceset-missing-wizarding1-12" },
+  { stem: "wz-winter-postman", name: "겨울 마법 우편 배달원", faceId: "generated-faceset-missing-wizarding1-13" },
+  { stem: "wz-potions-apron", name: "마법약 앞치마 학생", faceId: "generated-faceset-missing-wizarding1-14" },
+  { stem: "wz-gear-mechanic", name: "기어 정비사", faceId: "generated-faceset-missing-wizarding1-15" },
+  { stem: "wz-carriage-guide", name: "마차 승차 안내인", faceId: "generated-faceset-missing-wizarding2-00" },
+  { stem: "wz-travel-student", name: "여행 망토 학생", faceId: "generated-faceset-missing-wizarding2-01" },
+  { stem: "wz-earmuff-student", name: "귀마개 약초학 학생", faceId: "generated-faceset-missing-wizarding2-02" },
+  { stem: "wz-greenhouse-professor", name: "온실 담당 교수", faceId: "generated-faceset-missing-wizarding2-03" },
+  { stem: "wz-night-healer", name: "야간 치료사", faceId: "generated-faceset-missing-wizarding2-04" },
+  { stem: "wz-bandaged-patient", name: "붕대 환자", faceId: "generated-faceset-missing-wizarding2-05" },
+  { stem: "wz-quidditch-gryffindor", name: "퀴디치 선수 (그리핀도르)", faceId: "generated-faceset-missing-wizarding2-06" },
+  { stem: "wz-quidditch-slytherin", name: "퀴디치 선수 (슬리데린)", faceId: "generated-faceset-missing-wizarding2-07" },
+  { stem: "wz-quidditch-ravenclaw", name: "퀴디치 선수 (래번클로)", faceId: "generated-faceset-missing-wizarding2-08" },
+  { stem: "wz-quidditch-hufflepuff", name: "퀴디치 선수 (후플푸프)", faceId: "generated-faceset-missing-wizarding2-09" },
+  { stem: "wz-boat-guide", name: "보트 안내인", faceId: "generated-faceset-missing-wizarding2-10" },
+  { stem: "wz-rowing-student", name: "노 젓는 학생", faceId: "generated-faceset-missing-wizarding2-11" },
+  { stem: "wz-honeydukes-packer", name: "허니듀크 포장 작업자", faceId: "generated-faceset-missing-wizarding2-12" },
+  { stem: "wz-wand-clerk", name: "마법 상점 직원", faceId: "generated-faceset-missing-wizarding2-13" },
+  { stem: "wz-cre-owl-barn", name: "헛간부엉이 (걷기 시트)", faceId: "generated-faceset-missing-wizarding2-14" },
+  { stem: "wz-cre-owl-eagle", name: "수리부엉이 (걷기 시트)", faceId: "generated-faceset-missing-wizarding2-15" },
+  { stem: "wz-cre-owl-snowy", name: "흰부엉이 (걷기 시트)", faceId: "generated-faceset-missing-wizarding3-00" },
+  { stem: "wz-cre-mandrake", name: "맨드레이크", faceId: "generated-faceset-missing-wizarding3-01" },
+  { stem: "wz-cre-frog", name: "초콜릿 개구리", faceId: "generated-faceset-missing-wizarding3-02" },
+  { stem: "sc-peddler", name: "행상인 · 갈색 둥근 모자", faceId: "generated-faceset-missing-scarloxy-people4-11" },
+  { stem: "sc-swimmer-m", name: "수영 선수 · 파란 수영모(남)", faceId: "generated-faceset-missing-scarloxy-people4-12" },
+  { stem: "sc-swimmer-f", name: "수영 선수 · 분홍 수영모(여)", faceId: "generated-faceset-missing-scarloxy-people4-13" },
+  { stem: "sc-sailor", name: "뱃사람 · 흰 선원 모자", faceId: "generated-faceset-missing-scarloxy-people4-14" },
+  { stem: "sc-lifeguard", name: "인명구조원 · 흰 선캡 붉은 십자", faceId: "generated-faceset-missing-scarloxy-people4-15" },
+  { stem: "sc-elder-m", name: "노인 · 흰 머리(남)", faceId: "generated-faceset-missing-scarloxy-people5-00" },
+  { stem: "sc-elder-f", name: "노인 · 회색 머리 보라 숄(여)", faceId: "generated-faceset-missing-scarloxy-people5-01" },
+  { stem: "sc-villager-m", name: "마을 아저씨 · 갈색 납작모자", faceId: "generated-faceset-missing-scarloxy-people5-02" },
+  { stem: "sc-villager-f", name: "마을 아주머니 · 하늘색 머릿수건 앞치마", faceId: "generated-faceset-missing-scarloxy-people5-03" },
+  { stem: "sc-villager-boy", name: "마을 소년 · 초록 민소매", faceId: "generated-faceset-missing-scarloxy-people5-04" },
+  { stem: "sc-kid-raincoat", name: "우비 어린이 · 노란 후드", faceId: "generated-faceset-missing-scarloxy-people5-05" },
+  { stem: "sc-kid-girl", name: "어린이 · 붉은 리본 분홍 원피스(여)", faceId: "generated-faceset-missing-scarloxy-people5-06" },
+  { stem: "sc-fortune-teller", name: "점쟁이 · 노란 터번 보라 로브", faceId: "generated-faceset-missing-scarloxy-people5-07" },
+  { stem: "sc-boss-ground", name: "땅 도장 보스", faceId: "generated-faceset-missing-scarloxy-people5-08" },
+  { stem: "sc-boss-fire", name: "불 도장 보스(검은 코트)", faceId: "generated-faceset-missing-scarloxy-people5-09" },
+  { stem: "sc-boss-water", name: "물 도장 보스(청록 머리)", faceId: "generated-faceset-missing-scarloxy-people5-10" },
+  { stem: "sc-boss-fighting", name: "격투 도장 보스", faceId: "generated-faceset-missing-scarloxy-people5-11" },
+  { stem: "sc-boss-flying", name: "비행 도장 보스", faceId: "generated-faceset-missing-scarloxy-people5-12" },
+  { stem: "sc-boss-poison", name: "독 도장 보스", faceId: "generated-faceset-missing-scarloxy-people5-13" },
+  { stem: "sc-boss-bug", name: "벌레 도장 보스", faceId: "generated-faceset-missing-scarloxy-people5-14" },
+  { stem: "sc-boss-ghost", name: "고스트 도장 보스", faceId: "generated-faceset-missing-scarloxy-people5-15" },
+  { stem: "sc-boss-steel", name: "강철 도장 보스", faceId: "generated-faceset-missing-scarloxy-people6-00" },
+  { stem: "sc-boss-dragon", name: "드래곤 도장 보스", faceId: "generated-faceset-missing-scarloxy-people6-01" },
+  { stem: "sc-student-blazer", name: "남학생 · 회색 블레이저 붉은 넥타이", faceId: "generated-faceset-missing-scarloxy-people6-02" },
+  { stem: "sc-station", name: "역무원 · 남색 제복 붉은 띠 모자", faceId: "generated-faceset-missing-scarloxy-people6-03" },
+  { stem: "sc-courier", name: "배달원 · 붉은 캡 노란 제복", faceId: "generated-faceset-missing-scarloxy-people6-04" },
+  { stem: "sc-lab-assistant-m", name: "연구소 조수(남) · 회백 가운", faceId: "generated-faceset-missing-scarloxy-people6-09" },
+  { stem: "sc-rancher", name: "목장 주인 · 카우보이 모자", faceId: "generated-faceset-missing-scarloxy-people6-10" },
+  { stem: "sc-breeder", name: "사육사 · 노란 두건 갈색 앞치마", faceId: "generated-faceset-missing-scarloxy-people6-11" },
 ];
 const pairedCharsetPortraits = PAIRED_CHARSET_PORTRAIT_SETS.flatMap((set) => {
   const setId = `shared-${set.stem}-expressions`;
@@ -537,10 +601,24 @@ export function sharedPortraitSetHasFaceCells(setId: string): boolean {
   return FACE_EXPRESSION_SETS.some((set) => set.id === setId);
 }
 
+const BY_SET_ID = new Map<string, SharedPortraitAsset[]>();
+for (const asset of SHARED_PORTRAIT_ASSETS) {
+  let list = BY_SET_ID.get(asset.setId);
+  if (!list) {
+    list = [];
+    BY_SET_ID.set(asset.setId, list);
+  }
+  list.push(asset);
+}
+const EXPRESSIONS_BY_SET_ID = new Map<string, readonly SharedPortraitExpression[]>();
+for (const [setId, list] of BY_SET_ID) {
+  const found = new Set(list.map((asset) => asset.expression));
+  EXPRESSIONS_BY_SET_ID.set(setId, SHARED_PORTRAIT_EXPRESSIONS.filter((expression) => found.has(expression)));
+}
+
 /** 이 세트에 실제로 그려져 있는 표정(공용 76종은 16개, 현대 연애 세트는 5개). */
 export function sharedPortraitExpressionsOfSet(setId: string): readonly SharedPortraitExpression[] {
-  const found = new Set(SHARED_PORTRAIT_ASSETS.filter((asset) => asset.setId === setId).map((asset) => asset.expression));
-  return SHARED_PORTRAIT_EXPRESSIONS.filter((expression) => found.has(expression));
+  return EXPRESSIONS_BY_SET_ID.get(setId) ?? [];
 }
 
 /** 공용 초상 하나가 참조되면 런타임이 대사 표정으로 바꿔 쓸 수 있는 같은 모양 5장(내보내기용). */
@@ -553,7 +631,7 @@ export function sharedPortraitExpressionSiblings(resourceId: string): readonly s
 
 /** 표정 세트 id → 그 세트의 흉상·전신 10장. */
 export function sharedPortraitsForSet(setId: string): readonly SharedPortraitAsset[] {
-  return SHARED_PORTRAIT_ASSETS.filter((asset) => asset.setId === setId);
+  return BY_SET_ID.get(setId) ?? [];
 }
 
 /** 얼굴 낱장 id(shared-<줄기>-expressions-NN) 또는 공용 초상 id → 표정 세트 id. */

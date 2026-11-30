@@ -102,6 +102,7 @@ export function checkLabel(check: TodoCheck | undefined, en = false): string {
     case "layout_built": return `「${check.map}」 칸 배치대로(방·기물·랜드마크)`;
     case "layout_review": return `「${check.map}」 자기 검토(review_layout)`;
     case "code_lock": return `번호 자물쇠 ${check.code}${check.on ? ` — 「${check.on}」` : ""}${check.hintAfter ? ` · ${check.hintAfter}번 틀리면 힌트` : ""}`;
+    case "asked": return `바란 장치 ${check.what}(끝맺음 검사)`;
   }
 }
 
@@ -124,6 +125,7 @@ function checkLabelEn(check: TodoCheck | undefined): string {
     case "layout_built": return `"${check.map}" laid as the layout (regions and pieces on the map, landmark reachable)`;
     case "layout_review": return `"${check.map}" self-reviewed as a player (review_layout rounds)`;
     case "code_lock": return `number lock ${check.code}${check.on ? ` on «${check.on}»` : ""}${check.hintAfter ? `, hint after ${check.hintAfter} wrong tries` : ""}`;
+    case "asked": return `asked feature ${check.what} (finish checks verify it)`;
   }
 }
 
