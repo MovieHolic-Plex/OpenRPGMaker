@@ -121,7 +121,7 @@ export type AiAssistantBridgeHandlers = {
   /** 지정한 스레드(대화 id)를 조수 창에 연다. */
   readonly openThread?: (id: string) => void;
   /** 지정한 집 맵(`null` = 게임 전체)에서 새 스레드를 시작한다. */
-  readonly startThread?: (homeMapId: string | null) => void;
+  readonly startThread?: (homeMapId: string | null, options?: StartAiThreadOptions) => void;
   /** 스레드 이름을 바꾼다(저장소 + 열린 대화 머리). */
   readonly renameThread?: (id: string, title: string) => Promise<boolean> | boolean;
   /** 스레드를 삭제한다(돌던 실행 정리 + 열린 스레드면 새 대화 전환). */
@@ -230,9 +230,14 @@ export function openAiThread(id: string): boolean {
 }
 
 /** 지정한 집 맵(`null` = 게임 전체)에서 새 스레드를 시작한다. 패널 미마운트면 false. */
-export function startAiThread(homeMapId: string | null): boolean {
+/** reveal:false — 조수 도크를 펼치지 않고 지금 대화만 그 맵으로 바꾼다(방향 C: 왼쪽 맵 줄 클릭은 맵만 바꾼다). */
+export interface StartAiThreadOptions {
+  readonly reveal?: boolean;
+}
+
+export function startAiThread(homeMapId: string | null, options?: StartAiThreadOptions): boolean {
   if (!handlers?.startThread) return false;
-  handlers.startThread(homeMapId);
+  handlers.startThread(homeMapId, options);
   return true;
 }
 

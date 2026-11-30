@@ -3,7 +3,9 @@
 // 팔레트(tilesetTileBackgroundStyle)와 동일한 타일 그림판 시트·타일 좌표 규약을 캔버스에 그린다.
 
 import { TILE_SIZE } from "@/assets/bundled";
-import { tilesetImageUrl } from "@/editor/tilesetImage";
+import { TILE_GRAFT_IMAGE_BAKED_EVENT } from "@/assets/tileGraftImageCache";
+import { hasActiveTileGrafts } from "@/assets/tileGrafts";
+import { tilesetBaseImageUrl, tilesetImageUrl } from "@/editor/tilesetImage";
 import { TILE } from "@/project/defaults/constants";
 import type { GameMap, SectionStructureKitDef, TilesetDef } from "@/project/types";
 
@@ -29,6 +31,37 @@ export type KitRenderInput = {
 
 const imageCache = new Map<string, HTMLImageElement>();
 
+type PendingGraftRedraw = {
+  readonly canvas: HTMLCanvasElement;
+  readonly tileset: TilesetDef;
+  readonly baseUrl: string;
+  drawnUrl: string;
+  readonly redraw: () => void;
+};
+
+const pendingGraftRedraws = new Set<PendingGraftRedraw>();
+let graftListenerInstalled = false;
+
+function ensureGraftRedrawListener(): void {
+  if (graftListenerInstalled || typeof window === "undefined" || typeof window.addEventListener !== "function") return;
+  graftListenerInstalled = true;
+  window.addEventListener(TILE_GRAFT_IMAGE_BAKED_EVENT, () => {
+    for (const entry of Array.from(pendingGraftRedraws)) {
+      if (!entry.canvas.isConnected) {
+        pendingGraftRedraws.delete(entry);
+        continue;
+      }
+      const nextUrl = tilesetImageUrl(entry.tileset);
+      if (nextUrl === entry.drawnUrl) continue;
+      entry.drawnUrl = nextUrl;
+      entry.redraw();
+      if (nextUrl !== entry.baseUrl) {
+        pendingGraftRedraws.delete(entry);
+      }
+    }
+  });
+}
+
 /**
  * 타일 셀 목록을 캔버스에 렌더한다. 타일 그림판 이미지는 비동기 로드 — 캔버스는 즉시 반환되고
  * 로드가 끝나는 프레임에 그려진다(제안 카드/팔레트 아이콘 용도로 충분).
@@ -37,17 +70,23 @@ export function renderTileCellsToCanvas(input: KitRenderInput): HTMLCanvasElemen
   const scale = input.scale ?? 2;
   const cellPx = TILE_SIZE * scale;
   const canvas = document.createElement("canvas");
-  canvas.width = Math.max(1, input.widthTiles * cellPx);
-  canvas.height = Math.max(1, input.heightTiles * cellPx);
+  canvas.width = Math.max(1, Math.round(input.widthTiles * cellPx));
+  canvas.height = Math.max(1, Math.round(input.heightTiles * cellPx));
   const context = canvas.getContext("2d");
   if (!context) return canvas;
   context.imageSmoothingEnabled = false;
-  if (!input.transparentBackground) {
-    context.fillStyle = "#101318";
-    context.fillRect(0, 0, canvas.width, canvas.height);
-  }
+
+  const paintBackground = (): void => {
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    if (!input.transparentBackground) {
+      context.fillStyle = "#101318";
+      context.fillRect(0, 0, canvas.width, canvas.height);
+    }
+  };
 
   const draw = (image: HTMLImageElement): void => {
+    paintBackground();
+    context.imageSmoothingEnabled = false;
     const backgroundTile = input.backgroundTile === undefined ? TILE.GRASS : input.backgroundTile;
     if (backgroundTile !== null && backgroundTile >= 0) {
       for (let y = 0; y < input.heightTiles; y += 1) {
@@ -64,11 +103,35 @@ export function renderTileCellsToCanvas(input: KitRenderInput): HTMLCanvasElemen
       }
     }
   };
-  canvas.dataset.previewState = "pending";
-  withTilesetImage(input.tileset, image => {
-    draw(image);
-    canvas.dataset.previewState = "ready";
-  }, () => { canvas.dataset.previewState = "error"; });
+
+  let drawGeneration = 0;
+  const startDraw = (): string => {
+    const generation = ++drawGeneration;
+    paintBackground();
+    canvas.dataset.previewState = "pending";
+    const url = tilesetImageUrl(input.tileset);
+    withTilesetImageUrl(url, (image) => {
+      if (generation !== drawGeneration) return;
+      draw(image);
+      canvas.dataset.previewState = "ready";
+    }, () => {
+      if (generation === drawGeneration) canvas.dataset.previewState = "error";
+    });
+    return url;
+  };
+
+  const baseUrl = tilesetBaseImageUrl(input.tileset);
+  const initialUrl = startDraw();
+  if (hasActiveTileGrafts(input.tileset) && initialUrl === baseUrl) {
+    ensureGraftRedrawListener();
+    pendingGraftRedraws.add({
+      canvas,
+      tileset: input.tileset,
+      baseUrl,
+      drawnUrl: initialUrl,
+      redraw: () => { startDraw(); },
+    });
+  }
   return canvas;
 }
 
@@ -137,8 +200,7 @@ function drawTile(
   );
 }
 
-function withTilesetImage(tileset: TilesetDef, draw: (image: HTMLImageElement) => void, failed: () => void): void {
-  const url = tilesetImageUrl(tileset);
+function withTilesetImageUrl(url: string, draw: (image: HTMLImageElement) => void, failed: () => void): void {
   const cached = imageCache.get(url);
   if (cached) {
     if (cached.complete && cached.naturalWidth > 0) {

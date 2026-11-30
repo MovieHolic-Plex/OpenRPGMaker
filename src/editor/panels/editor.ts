@@ -50,7 +50,9 @@ import { refreshAiConnectionStatus, resetAiConnectionStatusCache } from "@/edito
 import { installAutoProviderSwitching } from "@/editor/panels/aiAutoProvider";
 import { runStartupAiHealthCheck } from "@/editor/panels/aiStartupHealth";
 import { showConfirm } from "@/editor/ui/modal";
-import { renderCanvasToolbar } from "@/editor/panels/editorZoomToolbar";
+import { renderCanvasToolbar, setCanvasZoomPillHost } from "@/editor/panels/editorZoomToolbar";
+import { mountCanvasCommandBar } from "@/editor/panels/canvasCommandBar";
+import { mountCanvasLiveLine } from "@/editor/panels/canvasLiveLine";
 import { ensureReliefSidePanel, mountReliefToolbar } from "@/editor/panels/reliefToolbar";
 import { mountWfcRegionPrompt } from "@/editor/panels/wfcPrompt";
 import {
@@ -151,6 +153,7 @@ let disposeReliefToolbar: (() => void) | null = null;
 let disposeWfcPrompt: (() => void) | null = null;
 let disposeFloatingMinimapHud: (() => void) | null = null;
 let disposeEditorMoodPreview: (() => void) | null = null;
+let disposeCanvasCommandBar: (() => void) | null = null;
 let disposeCanvasBottomDock: (() => void) | null = null;
 let disposeAiSelectionContextStrip: (() => void) | null = null;
 let disposeWorldBoardHotkeys: (() => void) | null = null;
@@ -314,7 +317,15 @@ export function renderEditor(main: HTMLElement): void {
   persistenceBannerObserver?.observe(bannerHost);
   syncCanvasChromeOffsets();
   paintPersistenceBanner();
-  canvasArea.append(canvasScrollShell, mapLockBanner, canvasToolbar, authoringJourney, canvasStatus, cursorDiagnostics);
+  // 오른쪽 아래 배율 알약 [지도 | − 200% +] (방향 C). 미니맵은 평소 숨고 이 지도 단추가 띄운다.
+  const zoomPill = el("div", { class: "canvas-zoom-pill-host", dataset: { testid: "canvas-zoom-pill" } });
+  canvasArea.append(canvasScrollShell, mapLockBanner, zoomPill, authoringJourney, canvasStatus, cursorDiagnostics);
+  // 아래 한 줄 바 [도구 | 되돌리기 | ✦ 입력] + 바로 위 진행 줄(방향 C). 도구 칸은 예전 캔버스 알약 노드 그대로다.
+  disposeCanvasCommandBar?.();
+  const liveHost = el("div", { dataset: { testid: "canvas-live-line-host" } });
+  const commandBar = mountCanvasCommandBar(canvasArea, canvasToolbar, liveHost);
+  const disposeLiveLine = mountCanvasLiveLine(liveHost);
+  disposeCanvasCommandBar = () => { disposeLiveLine(); commandBar.dispose(); };
   // 「지형」 막대·지형지물 팝업 — 지형 도구일 때만 보인다(reliefToolbar.ts).
   disposeReliefToolbar?.();
   disposeReliefToolbar = mountReliefToolbar(canvasArea);
@@ -322,6 +333,7 @@ export function renderEditor(main: HTMLElement): void {
   disposeWfcPrompt = mountWfcRegionPrompt(canvasArea);
   disposeFloatingMinimapHud?.();
   disposeFloatingMinimapHud = mountFloatingMinimapHud(canvasArea);
+  setCanvasZoomPillHost(zoomPill);
   disposeEditorMoodPreview?.();
   disposeEditorMoodPreview = mountEditorMoodPreview(canvasArea, phaserContainer);
   disposeCanvasBottomDock?.();
@@ -753,6 +765,9 @@ function renderPersistenceModeBanner(): HTMLElement | null {
     const isDemo = flagshipDemoIdForLocation() !== null;
     // 임시 세션 띠(「임시 세션」)는 캔버스 세로를 먹었다. 저장 단추와 프로젝트 메뉴 내보내기가 같은 말을 한다.
     if (saveSkipped && !isDemo) return null;
+    // 방향 C(2026-11-30): 예제 띠(「예제 — 저장하려면 내보내기」)도 캔버스 위 28px 를 먹었다 — 톱바 경로 뒤 저장 글자
+    // 「예제 · 저장 안 됨」이 같은 말을 하고, 누르면 내보내기로 간다(menu.ts renderSaveButton). 띠 코드는 남긴다.
+    if (isDemo) return null;
     if ((saveSkipped || isDemo) && persistenceBannerDismissed) return null;
     const banner = el("div", {
       class: `persistence-mode-banner ${saveSkipped ? "is-save-skipped" : "is-local-only"}`,

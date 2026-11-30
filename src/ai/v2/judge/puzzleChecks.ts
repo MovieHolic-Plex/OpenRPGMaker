@@ -53,7 +53,6 @@ function texts(commands: unknown): string[] {
   });
   return out;
 }
-const LOCKED_WORDS = /잠겨|잠긴|잠겼|열리지\s*않|열쇠(가|를)?\s*(없|필요)|열쇠\s*구멍|locked/iu;
 
 /** 맵 하나의 걸어 닿는 칸 — 막는 칸(blocked)은 지나가지 않는다. 앵커가 없으면 null. */
 export function reachWithout(project: Project, map: GameMap, blocked: ReadonlySet<string>, followHops = false): Set<string> | null {
@@ -94,15 +93,30 @@ export function reachWithout(project: Project, map: GameMap, blocked: ReadonlySe
   return seen;
 }
 
-/** 열쇠(아이템)·스위치로 여는 «문» 이벤트: 첫 페이지가 잠겼다고 말하고, 뒤 페이지가 아이템·스위치 조건으로 연다. */
+/** 이 명령 목록에 이동(transfer)이 있나 — 갈래 안까지. */
+function hasTransfer(commands: unknown): boolean {
+  let found = false;
+  walk(commands, (cmd) => { if (cmd.kind === "transfer") found = true; });
+  return found;
+}
+
+/**
+ * 열쇠(아이템)·스위치로 여는 «문» 이벤트: 조건 없는 페이지는 지나가게 하지 않고(이동 없음), 뒤 페이지가 아이템·스위치 조건으로 연다
+ * (그 페이지에 이동이 있거나, 막던 페이지(priority same)와 달리 밟고 지나간다). lock_door 가 짓는 모양이 이것이다.
+ * 2026-11-30 하네스 걷기 §10 4번(6.9): 첫 페이지 대사의 «잠겨…» 낱말(LOCKED_WORDS)로 가르던 판정은 지웠다 — 페이지 데이터만 본다.
+ */
 function lockOf(ev: { pages?: unknown }): { key: string } | undefined {
   const pages = ((ev.pages as unknown[] | undefined) ?? []).map((p) => obj(p) ?? {});
   if (pages.length < 2) return undefined;
-  const first = pages[0]!;
-  if (conds(first).length || !texts(first.commands).some((t) => LOCKED_WORDS.test(t))) return undefined;
-  for (const page of pages.slice(1)) {
+  const at = pages.findIndex((p) => !conds(p).length);
+  if (at < 0) return undefined;
+  const locked = pages[at]!;
+  if (hasTransfer(locked.commands)) return undefined;
+  for (const page of pages.slice(at + 1)) {
     const c = conds(page).find((x) => (x.kind === "item" && x.present !== false) || (x.kind === "switch" && x.value !== false));
-    if (c) return { key: c.kind === "item" ? `아이템 ${String(c.itemId)}` : `스위치 ${String(c.switchId)}` };
+    if (!c) continue;
+    const opens = hasTransfer(page.commands) || (locked.priority === "same" && page.priority !== undefined && page.priority !== "same");
+    if (opens) return { key: c.kind === "item" ? `아이템 ${String(c.itemId)}` : `스위치 ${String(c.switchId)}` };
   }
   return undefined;
 }

@@ -94,6 +94,7 @@ const FIELD_LABELS: Readonly<Record<string, string>> = {
   lungeSpeedPercent: "달려드는 속도",
   collapseEffect: "쓰러지는 연출",
   hideHp: "HP 숨김(보스)",
+  role: "보스 표지",
   damageTypeRates: "받는 피해 계열 %",
   faceResourceId: "얼굴 그림",
   characterResourceId: "캐릭터 그림",

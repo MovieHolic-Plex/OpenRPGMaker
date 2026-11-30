@@ -3,7 +3,7 @@ import "./happyDomCanvas";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { applyCinematicCombo, resetMapMood } from "@/editor/actions";
 import { editorState } from "@/editor/editorState";
-import { classifyMinimapEvent, mountFloatingMinimapHud } from "@/editor/panels/floatingMinimapHud";
+import { classifyMinimapEvent, FLOATING_MAP_SWITCHER_OPEN_EVENT, FLOATING_MINIMAP_TOGGLE_EVENT, FLOATING_MOOD_POPOVER_OPEN_EVENT, isFloatingMinimapShown, mountFloatingMinimapHud } from "@/editor/panels/floatingMinimapHud";
 import { createBlankProject } from "@/project/defaults";
 import { COMBO_FLASHLIGHT_SOURCE_ID } from "@/project/postFx";
 import { store } from "@/project/store";
@@ -55,6 +55,8 @@ describe("floating minimap thumbnail", () => {
 
   beforeEach(() => {
     localStorage.removeItem("oprn:floating-minimap-collapsed");
+    // 방향 C: 미니맵은 평소 숨는다 — 썸네일을 보는 이 묶음은 띄운 채로 시작한다.
+    localStorage.setItem("oprn:floating-minimap-shown", "1");
     host = document.createElement("div");
     document.body.append(host);
   });
@@ -66,19 +68,38 @@ describe("floating minimap thumbnail", () => {
   });
 
   const thumb = (): HTMLCanvasElement | null => host.querySelector<HTMLCanvasElement>("[data-testid='floating-minimap-thumb']");
-  const collapse = (): void => host.querySelector<HTMLButtonElement>("[data-testid='floating-minimap-collapse']")!.click();
+  const close = (): void => host.querySelector<HTMLButtonElement>("[data-testid='floating-minimap-collapse']")!.click();
+  const toggle = (): void => { window.dispatchEvent(new Event(FLOATING_MINIMAP_TOGGLE_EVENT)); };
+  const card = (): HTMLElement => host.querySelector<HTMLElement>("[data-testid='floating-minimap-hud']")!;
 
-  it("redraws after tiles were edited while collapsed, even when the edit misses the first and middle cell", () => {
+  it("redraws after tiles were edited while hidden, even when the edit misses the first and middle cell", () => {
     const mapId = seed();
     dispose = mountFloatingMinimapHud(host);
     const before = thumb()!.dataset.thumbKey;
     expect(before).toBeTruthy();
 
-    collapse();
+    close();
+    expect(card().hidden).toBe(true);
+    expect(isFloatingMinimapShown()).toBe(false);
     store.update((p) => { p.maps[mapId]!.lowerTiles[5] = 7; }, { scope: "map", mapId });
-    collapse();
+    toggle();
+    expect(card().hidden).toBe(false);
 
     expect(thumb()!.dataset.thumbKey).not.toBe(before);
+  });
+
+  it("starts hidden unless it was shown before, and the mood/switcher events show it", () => {
+    localStorage.removeItem("oprn:floating-minimap-shown");
+    seed();
+    dispose = mountFloatingMinimapHud(host);
+    expect(card().hidden).toBe(true);
+    window.dispatchEvent(new Event(FLOATING_MOOD_POPOVER_OPEN_EVENT));
+    expect(card().hidden).toBe(false);
+    expect(localStorage.getItem("oprn:floating-minimap-shown")).toBe("1");
+    close();
+    expect(card().hidden).toBe(true);
+    window.dispatchEvent(new Event(FLOATING_MAP_SWITCHER_OPEN_EVENT));
+    expect(card().hidden).toBe(false);
   });
 
   it("keeps the same thumbnail canvas when a non-tile change (event added) leaves the picture unchanged", () => {

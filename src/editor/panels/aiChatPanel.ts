@@ -2064,9 +2064,11 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
    * 지정한 집 맵(`null` = 게임 전체)에서 새 스레드를 시작한다 — 왼쪽 「＋ 새로 시키기」·맵 줄 클릭·불일치 줄 단추가 부른다.
    * 보이는 스레드가 이미 그 집 맵으로 확정된 빈 스레드면 새로 만들지 않고 그대로 둔다.
    */
-  const startPanelThreadFor = (homeMapId: string | null): AiThread => {
-    workspace.showChat();
-    restoreCollapsed();
+  const startPanelThreadFor = (homeMapId: string | null, reveal = true): AiThread => {
+    if (reveal) {
+      workspace.showChat();
+      restoreCollapsed();
+    }
     closeAiAuthoringModal();
     clearPromptInspection();
     if (isBlankIdleThread(viewed) && viewed.homeDecided && viewed.homeMapId === homeMapId) {
@@ -6014,7 +6016,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     },
     abort: () => abortActiveTurn(),
     openThread: (id) => { void openPanelThread(id); },
-    startThread: (homeMapId) => { startPanelThreadFor(homeMapId); },
+    startThread: (homeMapId, options) => { startPanelThreadFor(homeMapId, options?.reveal !== false); },
     renameThread: (id, title) => renamePanelThread(id, title),
     deleteThread: (id) => deletePanelThread(id),
     // DB 모달 AI 바 등 외부 진입점이 "채팅 도크 열기"를 요청할 때 — 접힘만 해제한다.

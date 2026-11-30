@@ -51,8 +51,8 @@ for (const size of SIZES) {
 
       // 3) 보내기 버튼이 뷰포트 안에 온전히 존재
       const panel = page.getByTestId("ai-panel");
-      // 접힌 조수는 띠를 남기지 않는다 — 다시 여는 길은 상단바 「조수」 단추다(2026-11 목업).
-      const restore = page.getByTestId("topbar-assistant");
+      // 접힌 조수는 띠를 남기지 않는다 — 다시 여는 길은 아래 바의 ✦ 단추다(방향 C, 2026-11-30).
+      const restore = page.getByTestId("canvas-command-open-assistant");
       await expect(panel).toHaveClass(/is-collapsed/);
       await expect(page.getByTestId("ai-collapsed-restore")).toBeHidden();
       await expect(restore).toBeVisible();
