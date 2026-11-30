@@ -10,7 +10,7 @@ import { editorState } from "@/editor/editorState";
 import { COMMAND_PALETTE_OPEN_EVENT } from "@/editor/panels/commandPalette";
 import { selectSidebarLayer } from "@/editor/panels/leftLayerSwitcher";
 import { isLeftDrawerId, LEFT_COLUMN_TOGGLE_EVENT, LEFT_DRAWER_EVENT, LEFT_INSPECT_EVENT, type LeftDrawerId } from "@/editor/panels/leftColumnDrawer";
-import { getMapFilterQuery, setMapFilterQuery } from "@/editor/panels/mapList";
+import { getMapFilterQuery, LEFT_MAP_SEARCH_TOGGLE_EVENT, setMapFilterQuery } from "@/editor/panels/mapList";
 import { openMapEventSearchModal } from "@/editor/panels/mapEventSearchModal";
 import { ruleAuditViolationCountCached, RULE_AUDIT_UPDATED_EVENT } from "@/editor/panels/ruleAuditPanel";
 import { closeSidebarSurface } from "@/editor/panels/sidebarSurface";
@@ -123,6 +123,11 @@ export function createAiSidebarWorkspace(
       event.preventDefault();
       const query = search.value.trim();
       openMapEventSearchModal(query ? { initialQuery: query } : {});
+    } else if (event.key === "Escape" && !search.value && searchOpen) {
+      event.preventDefault();
+      event.stopPropagation();
+      searchOpen = false;
+      sync();
     } else if (event.key === "Escape" && search.value) {
       event.preventDefault();
       event.stopPropagation();
@@ -163,6 +168,9 @@ export function createAiSidebarWorkspace(
 
   let selectedScope: "map" | "gamewide" = "map";
   let expandedGameWide = false;
+  // 방향 C: 「게임 전체」 는 맵 트리 맨 위의 접힌 줄이다(시안 mock-C — 갈매기 · 이름 · 개수). 검색칸은 머리 단추로 연다.
+  let gameWideOpen = false;
+  let searchOpen = false;
   let lastCurrentMapId = editorState.get().currentMapId;
 
   const newThreadButton = el("button", {
@@ -182,6 +190,21 @@ export function createAiSidebarWorkspace(
   });
 
   const gameWideList = el("div", { class: "ai-thread-gamewide-list", attrs: { role: "group" } });
+  const gameWideToggleIcon = el("span", { class: "ai-thread-gamewide-chevron", attrs: { "aria-hidden": "true" } });
+  const gameWideToggle = el("button", {
+    class: "map-tree-toggle ai-thread-gamewide-toggle",
+    attrs: { type: "button", "aria-expanded": "false", "aria-label": "게임 전체 대화 펼치기", title: "펼치기" },
+    dataset: { testid: "ai-thread-gamewide-toggle" },
+    children: [gameWideToggleIcon],
+    on: {
+      click: (event) => {
+        event.stopPropagation();
+        gameWideOpen = !gameWideOpen;
+        renderGameWide();
+      },
+    },
+  });
+  const gameWideCount = el("span", { class: "map-tree-thread-count", dataset: { testid: "ai-thread-gamewide-count" } });
   const gameWideHead = el("button", {
     class: "ai-thread-gamewide-head",
     text: "게임 전체",
@@ -198,11 +221,12 @@ export function createAiSidebarWorkspace(
       },
     },
   });
+  const gameWideRow = el("div", { class: "ai-thread-gamewide-row", children: [gameWideToggle, gameWideHead, gameWideCount] });
   const gameWideSection = el("section", {
     class: "ai-thread-gamewide",
     attrs: { "aria-label": "게임 전체" },
     dataset: { testid: "ai-thread-gamewide" },
-    children: [gameWideHead, gameWideList],
+    children: [gameWideRow, gameWideList],
   });
 
   function currentFilterQuery(): string {
@@ -213,7 +237,15 @@ export function createAiSidebarWorkspace(
     const query = currentFilterQuery();
     const allRows = aiThreadList().snapshot().gameWide;
     const filtered = query ? allRows.filter((row) => threadTitleMatches(row.title, query)) : allRows;
-    const shown = !query && filtered.length > 3 && !expandedGameWide ? filtered.slice(0, 3) : filtered;
+    const open = Boolean(query) || gameWideOpen;
+    gameWideCount.textContent = allRows.length > 0 ? String(allRows.length) : "";
+    gameWideCount.hidden = allRows.length === 0;
+    gameWideToggle.hidden = allRows.length === 0;
+    gameWideToggle.setAttribute("aria-expanded", String(open));
+    gameWideToggle.setAttribute("aria-label", open ? "게임 전체 대화 접기" : "게임 전체 대화 펼치기");
+    gameWideToggle.title = open ? "접기" : "펼치기";
+    gameWideList.hidden = !open;
+    const shown = !open ? [] : !query && filtered.length > 3 && !expandedGameWide ? filtered.slice(0, 3) : filtered;
     const viewedId = viewedAiThreadState().id;
     const nodes: HTMLElement[] = shown.map((row) =>
       renderThreadRow(row, {
@@ -221,11 +253,11 @@ export function createAiSidebarWorkspace(
         onSelect: () => { selectedScope = "gamewide"; },
       }),
     );
-    if (!query && filtered.length > shown.length) {
+    if (open && !query && filtered.length > shown.length) {
       nodes.push(
         el("button", {
           class: "ai-thread-more",
-          text: "더 보기",
+          text: `${filtered.length - shown.length}개 더 보기`,
           attrs: { type: "button" },
           dataset: { testid: "ai-thread-gamewide-more" },
           on: {
@@ -397,7 +429,7 @@ export function createAiSidebarWorkspace(
     const collapsed = isEffectiveCollapsed();
     root.classList.toggle("is-collapsed", collapsed);
     root.classList.toggle("has-drawer", drawer !== null);
-    head.hidden = collapsed;
+    head.hidden = collapsed || (!searchOpen && !search.value.trim());
     content.hidden = collapsed;
     nav.hidden = collapsed;
     restore.hidden = !collapsed;
@@ -406,7 +438,8 @@ export function createAiSidebarWorkspace(
       closeSidebarSurface();
       closeSidebarInspectionMenus();
     }
-    newThreadButton.hidden = hideMain;
+    // 방향 C: 「＋ 새로 시키기」 는 DOM 에만 — 새 대화는 ⌘K 「조수: 이 맵에 새로 시키기」 · 조수 도크 · 아래 바가 맡는다.
+    newThreadButton.hidden = true;
     gameWideSection.hidden = hideMain;
     splitter.hidden = hideMain;
     tools.hidden = hideMain;
@@ -518,6 +551,21 @@ export function createAiSidebarWorkspace(
   window.addEventListener("oprn:ai-sidebar-tools", showMain);
   window.addEventListener("oprn:ai-sidebar-maps", showMain);
   window.addEventListener(LEFT_DRAWER_EVENT, onDrawerRequest);
+  const onSearchToggle = (): void => {
+    searchOpen = !(searchOpen || search.value.trim().length > 0);
+    if (!searchOpen && search.value) {
+      search.value = "";
+      setMapFilterQuery("");
+      renderGameWide();
+    }
+    sync();
+    if (searchOpen) {
+      try { search.focus({ preventScroll: true }); } catch { /* headless DOM */ }
+    }
+  };
+  window.addEventListener(LEFT_MAP_SEARCH_TOGGLE_EVENT, onSearchToggle);
+  // 「게임 전체」 줄은 맵 트리 맨 위(「맵」 머리 바로 아래)에 놓인다 — 시안 mock-C.
+  maps.setLead(gameWideSection);
   window.addEventListener(LEFT_COLUMN_TOGGLE_EVENT, onToggle);
   window.addEventListener(LEFT_INSPECT_EVENT, openInspection);
   window.addEventListener(AI_STUDIO_CHANGE_EVENT, onStudioChange);
@@ -537,6 +585,7 @@ export function createAiSidebarWorkspace(
     window.removeEventListener("oprn:ai-sidebar-tools", showMain);
     window.removeEventListener("oprn:ai-sidebar-maps", showMain);
     window.removeEventListener(LEFT_DRAWER_EVENT, onDrawerRequest);
+    window.removeEventListener(LEFT_MAP_SEARCH_TOGGLE_EVENT, onSearchToggle);
     window.removeEventListener(LEFT_COLUMN_TOGGLE_EVENT, onToggle);
     window.removeEventListener(LEFT_INSPECT_EVENT, openInspection);
     window.removeEventListener(AI_STUDIO_CHANGE_EVENT, onStudioChange);
