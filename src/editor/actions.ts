@@ -492,6 +492,17 @@ export function setMapRole(mapId: MapId, role: import("@/project/types").MapRole
   }, { scope: "map", mapId });
 }
 
+/** 맵 기획 메모(처음 의도·시대 분위기)를 저장한다. 빈 문자열/undefined 면 지운다. */
+export function setMapNote(mapId: MapId, note: string | undefined): void {
+  if (!allowMapMutation(mapId)) return;
+  store.update((p) => {
+    const map = p.maps[mapId];
+    if (!map) return;
+    const cleaned = typeof note === "string" ? note.trim().slice(0, 240) : "";
+    if (cleaned) map.note = cleaned; else delete map.note;
+  }, { scope: "map", mapId });
+}
+
 /** 옆보기(횡스크롤) 설정. enabled=false 면 네 필드를 모두 지워 탑다운으로 돌아간다. */
 export function setMapSideView(
   mapId: MapId,

@@ -27,6 +27,8 @@ import { installSessionHooks } from "./sessionHooks";
 import { retireSeedStart } from "../blankStart";
 import { fastApplyTurn } from "../turn/fastApply";
 import { SEED_START_MAP_ID } from "@/editor/tools/startOnBuiltMap";
+import { extractInitialMapIntentNote } from "@/project/mapSettingIntent";
+import { isUntouchedMap } from "@/project/projectBlankness";
 import { placeVerbs } from "./verbs/place";
 import { peopleVerbs } from "./verbs/people";
 import { puzzleVerbs } from "./verbs/puzzle";
@@ -53,11 +55,27 @@ export function createV2Tools(env: PiAssistantV2Env, session: V2Session): PiTool
   const { placeObject, dressRoomVerb, moveObject } = objectVerbs(c);
   const { makeGame } = makeGameVerbs({ ...c, personItem, eventItem });
 
+  const PLACE_STAMP_VERBS = new Set(["make_place", "build_places", "make_game"]);
   // 기록 없이 끝난 실패(빌더 없음·맵 없음·상한)와 예외도 tool_end 에 ok:false·이유가 실리게 한다 — 안 그러면 편집기에 빈 「성공」 줄이 남는다.
   const guard = (tool: PiToolShape): PiToolShape => ({ ...tool, async execute(id, params, signal) {
+    const beforeMaps = PLACE_STAMP_VERBS.has(tool.name) ? new Set(Object.keys(env.ctx.project.maps)) : undefined;
+    const beforeUntouched = PLACE_STAMP_VERBS.has(tool.name)
+      ? new Set(Object.values(env.ctx.project.maps).filter((m) => Boolean(m) && isUntouchedMap(m)).map((m) => m.id))
+      : undefined;
     let result: PiToolExecResult;
     try { result = await tool.execute(id, params, signal); }
     catch (error) { result = text({ ok: false, summary: `${tool.name} 실패: ${error instanceof Error ? error.message : String(error)}` }); }
+    if (beforeMaps && beforeUntouched) {
+      const initialNote = extractInitialMapIntentNote(String(task ?? ""));
+      if (initialNote) {
+        for (const map of Object.values(env.ctx.project.maps)) {
+          if (!map || map.note) continue;
+          if (!beforeMaps.has(map.id) || (beforeUntouched.has(map.id) && !isUntouchedMap(map))) {
+            map.note = initialNote;
+          }
+        }
+      }
+    }
     // 짓는 단계마다 청사진과 대조한 진행을 덧붙인다(2026-10-28) — 모델이 어느 항목을 구현했고 무엇이 남았는지 매번 본다.
     if (BLUEPRINT_PROGRESS_VERBS.has(tool.name)) { const note = blueprintProgressNote(env.ctx.project); if (note) result = { ...result, content: [...result.content, { type: "text", text: note }] }; }
     result = await settleSeedStart(result);
@@ -138,13 +156,21 @@ export function createV2Tools(env: PiAssistantV2Env, session: V2Session): PiTool
   // 설명 걷기·영어 사본·필요할 때 싣기는 노출 단계(toolExposure.ts exposeV2Tools)가 한다 — 처음부터 싣는 도구만 기준으로 걷어야
   // 나중에 싣는 도구를 가리키는 «같은 모양» 표시가 생기지 않는다. 게임 요청은 v2 도구 묶음 전부(v2ToolPool)를 같은 감싸개로 만들어 둔다.
   // 게임 도구 묶음은 요청 글과 프로젝트를 같이 본 기록에서 읽는다(게임 하나를 잇는 «계속» 도 받는다).
-  const gameTools = classifyRequest(t, env.ctx.project).tools.game;
+  const intent = classifyRequest(t, env.ctx.project);
+  const gameTools = intent.tools.game;
   const fastRegion = fastApplyTurn(t, env.ctx.project);
   const pool = (gameTools || fastRegion) && !audioOnly(t);
   // 이 요청의 묶음에 없는 v2 도구(끝맺음 관문이 고치는 법으로 이른 것)를 같은 감싸개로 하나 만들어 준다 — 처음 불릴 때 한 번만 묶음 전체를 짓는다.
   let poolTools: Map<string, PiToolShape> | undefined;
   session.repairTool = (name) => (poolTools ??= new Map(createGameTools(gameEnv, t, { pool: true }).map((tool) => [tool.name, afterWrite(escalate(flattenWrapperTool(tool, gameEnv.record)))] as const))).get(name);
-  return gameTools || fastRegion || wantsMusicTools(t) || wantsTerrainTools(t) || wantsStoreTools(t) ? [...verbs, ...createGameTools(gameEnv, t, { pool }).map((tool) => afterWrite(escalate(flattenWrapperTool(tool, gameEnv.record))))] : verbs;
+  if (gameTools || fastRegion || wantsMusicTools(t) || wantsTerrainTools(t) || wantsStoreTools(t)) {
+    return [...verbs, ...createGameTools(gameEnv, t, { pool }).map((tool) => afterWrite(escalate(flattenWrapperTool(tool, gameEnv.record))))];
+  }
+  if (intent.scope === "place" && !audioOnly(t)) {
+    const placeObjectTools = createGameTools(gameEnv, t, { onlyNames: ["list_spatial_designs", "stamp_object", "find_empty_ground"] });
+    return [...verbs, ...placeObjectTools.map((tool) => afterWrite(escalate(flattenWrapperTool(tool, gameEnv.record))))];
+  }
+  return verbs;
 }
 
 const FOUGHT_COPY_TOOLS: ReadonlySet<string> = new Set(["upsert_enemy", "tune_enemy", "upsert_troop", "simulate_battle"]);

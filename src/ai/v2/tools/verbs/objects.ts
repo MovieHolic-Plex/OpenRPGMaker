@@ -17,7 +17,7 @@ export function objectVerbs(c: VerbContext) {
   const { env, session, run, finishPlace, finishContent } = c;
   const placeObject: PiToolShape = {
     name: "place_object", label: "그린 물건 놓기", concurrency: "exclusive",
-    description: "Place an object drawn in the workshop and added to the chipset (objectId) on the map. Spot = a word (where) or the cell given by the critic or a follow-up (at). If blocked, the function moves it to nearby free floor.",
+    description: "Place a workshop-drawn object or a tileset/same-style object (objectId or exact Korean/English name) on the map. Spot = a word (where) or the cell given by the critic or a follow-up (at). If blocked, the function moves it to nearby free floor.",
     parameters: { type: "object", properties: { mapId: { type: "string" }, objectId: { type: "string" }, where: { type: "string" }, at: POINT }, required: ["mapId", "objectId"] },
     async execute(id, params) {
       const p = params as { mapId: string; objectId: string; where?: string; at?: { x: number; y: number } };

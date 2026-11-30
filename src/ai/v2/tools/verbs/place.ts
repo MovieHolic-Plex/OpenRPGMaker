@@ -188,7 +188,7 @@ export function placeVerbs(c: VerbContext) {
             const built = builder.build(run, spec);
             // 실내 종류는 이 세계의 바깥 장소 집 문에 바로 단다 — 잇기를 모델에게 넘기면 그 동사가 요청의 도구 목록에 없을 수 있다.
             const linked = built.ok && kind.indoor ? linkWorldRoom(c, world, kind, spec, built) : "";
-            const note = `«${asked.name}» was built as the «${kind.id}» kind of ${world.name} (${kind.about}): this project's maps use that chipset, so other chipsets and your own cell layout are not mixed in.${others ? ` For a place of another kind, call make_place with another place name and style ${others}.` : ""}${linked}`;
+            const note = `«${asked.name}» was built as the «${kind.id}» kind of ${world.name} (${kind.about}): keep props and buildings in this map's chipset era unless the user explicitly asked to mix another style/era (for explicitly requested extra buildings/objects, look up with list_spatial_designs and stamp with stamp_object).${others ? ` For a place of another kind, call make_place with another place name and style ${others}.` : ""}${linked}`;
             return finishPlace(id, "make_place", params, spec, builder.id, withSetupDefaults({ ...built, warnings: [note, ...built.warnings] }, builder.id, run.ctx.project, String(task ?? ""), freshStart, session.stageWrites), 0);
           }
         }
