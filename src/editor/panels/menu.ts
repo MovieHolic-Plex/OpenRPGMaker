@@ -226,14 +226,14 @@ function rebuildTopbar(topbar: HTMLElement): void {
   lead.append(renderProductBrand(), projectButton, ...(mode === "edit" ? [renderMapCrumb()] : []));
   menuBar.append(lead);
 
-  // 가운데 — 편집 칸 한 분절: 지형 · 바닥 · 상위 · 이벤트. 「지형」은 레이어가 아니라 붓(토글)이라 radiogroup 밖 첫 칸이다.
+  // 가운데 — 편집 칸 한 분절: 지형 · 바닥 · 상위 · 기물 · 이벤트. 「지형」은 레이어가 아니라 붓(토글)이라 radiogroup 밖 첫 칸이다.
   const center = el("div", { class: "studio-bar-center", dataset: { testid: "studio-bar-center" } });
   if (mode === "edit") {
     const [relief, layers] = makeLeftLayerSwitcher(editorState.get());
     layers.classList.add("header-layer-switcher");
-    let painted = `${editorState.get().layer}|${editorState.get().tool === "relief"}`;
+    let painted = `${editorState.get().layer}|${editorState.get().upperEditUnit}|${editorState.get().tool === "relief"}`;
     disposeLayerSwitcher = editorState.subscribe((state) => {
-      const key = `${state.layer}|${state.tool === "relief"}`;
+      const key = `${state.layer}|${state.upperEditUnit}|${state.tool === "relief"}`;
       // 켜진 칸이 그대로면(맵 전환·타일 선택 등) 단추를 훑지 않는다.
       if (key === painted) return;
       painted = key;

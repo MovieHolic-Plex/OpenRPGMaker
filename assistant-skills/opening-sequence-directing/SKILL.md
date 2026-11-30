@@ -1,0 +1,84 @@
+---
+name: opening-sequence-directing
+description: Use when authoring or reviewing openings, title art, CG, animatics, storybooks, or stage openings in OPRN. 오프닝·타이틀·시네마틱·애니메틱·그림책·무대 오프닝 연출·검수 시.
+---
+
+# 오프닝 시퀀스 연출
+
+반복 결함(그림 보행·64색 열화·끊기는 BGM·사분면 배경·소프트락·이중 발동) 방지(`read_assistant_skill({id:"opening-sequence-directing"})`).
+
+## 1. 경로 선택
+
+`get_opening`·`get_title_screen`·`list_opening_media` 확인 후 `plan_opening` 설계(`get_opening_direction`·`get_animatic_capabilities`·`get_opening_references`, 계획 `shots` 수=`scenes` 수).
+
+- **인게임 무대 (`author_opening_stage`):** 인물 보행·대사 **기본**. 앞 `scenes` 직후 `mapId` 1회 재생, 끝(스킵 포함)에 `startMapId`·`startPos` 이동.
+- **시네마틱 (`compose_opening`):** 480×270 원색(`key-cg`·`map-tour`·`title-card`·`day-sky`~`sea`, `bpm`·`motion`·`fx`·`sfx`·`captions`·`transition`) 1회 조립.
+- **저수준 애니메틱 (`create_opening_animatic_shot`):** `set_opening_sprite_states`·`set_opening_region_loop`·`upsert_opening_light_fx`·`upsert_opening_layer`·`animate_opening_layer`, `track:"title-intro"`, 레트로(`384×216`+`set_opening_pixel_grid`).
+- **그림책·정지·끄기 (`make_opening_storybook`·`set_opening`·`edit_opening`):** Enter 서사(4~8장, `progression:"confirm"`), `text`·`image`·`video`, `{enabled:false,scenes:[]}`.
+- **타이틀 (`generate_title_art`+`set_title_screen`):** 키아트(`preset`·`prompt`)+`logoStyle`·`transition`·효과.
+- **하이브리드:** CG·로고 2~3컷 `compose_opening`+보행 `author_opening_stage`(`stage` 보존).
+
+## 2. 절대 금지 — 그림 레이어 보행 (`opening-picture-walkers`)
+
+- `scenes`에서 `sheet`·`walk` 레이어가 `keys.x`·`keys.y`로 이동하면(`place_opening_charset_actor` 이동, `apply_opening_walk`) `review_opening`·`run_lint`가 `opening-picture-walkers`를 낸다.
+- **걷는 인물은 `place_npc`(`upsert_event`) 후 `author_opening_stage`(`moveActor`·`approach`·`enterVia`·`exitVia`)로 걷게 한다.** `scenes`엔 흉상·CG·하늘·스트립·로고만 둔다(`author_pixel_art` 막대인간·시트 배경 금지).
+
+## 3. 연속성 — `referenceResourceId`·단일 BGM·전환·자막
+
+1. **바이블·`referenceResourceId`:** `plan_opening`에 `bible`(기법 `artStyle`)·`angle`(절반 초과 중복 금지). `generate_opening_image`(핵심 `candidates:3`, 배경 `role:"backdrop"`+`cast:"nobody"`, 전경 `role:"foreground"`)는 `show_opening_image` 후 `referenceResourceId`(`referenceResourceIds` ≤2)로 연결.
+2. **단일 BGM:** `recommend_bgm` 또는 `get_soundtrack`→`generate_original_bgm`(`score.loop:true`) 곡을 `musicResourceId`·`configure_opening_music`에 **1회만** 걸어 유지. 효과음만 `sfx`·`upsert_opening_audio_cue`(+`generate_original_se`)로 `atMs` 배치.
+3. **전환:** 도입·여운 `fade`(550ms), 전진 ≥2곳 `dither`(600~650ms), 절정·로고 `flash`(240~280ms, `#fff6d8`) ≥3종 혼합(`set_opening_transition`).
+4. **자막·시간:** 큐당 1줄(≤30자), `durationMs`(6,000~9,500ms) ≥ `1000+(글자수/6)×1000`ms. `set_opening_caption`은 `letterbox`(`0.12`~`0.15`) 안 `#fff0dc`(대비 ≥4.5:1), 색 전환 ≤2회(384×216 `fontSize` 10~12, `presentation.text.size` 10~13·제목 ≤16). **`author_opening_stage`에 `say`가 있으면 `letterbox` 금지**(`scene-letterbox-dialogue`).
+
+## 4. 시작 맵 클린 인계
+
+- `startMapId` 존재·`startPos` 통행 필수(`start-position` 0). 로고 뒤 여분 샷 금지, 부팅 인트로는 `track:"title-intro"`(`configure_title_intro`·`configure_opening_entry`).
+- **`author_opening_stage` 안전망:** 주인공 숨김(`alpha:0`), 타 `auto`·`parallel` 정지(**이중 발동 차단**), 스킵 시 플래그 해제+`look` `reset:true`+`startMapId`·`startPos` `transfer`, 잔여 명령 제거(`scene-commands-after-transfer` 0) 자동 보장.
+- **수동 `script_cutscene`·`script_cutscene_staged`:** `trigger:"auto"`, `once:true`, 끝 `fade` `direction:"in"`+`{kind:"camera",mode:"return"}`. `fadeOut` 뒤 `transfer`는 `fade:"none"`, 암전 중 `tint` 금지(`scene-tint-clears-fade` 0), 도착 맵 `trigger:"auto"` 필수.
+
+## 5. 실전 레시피
+
+### 레시피 A — CG + 무대
+
+```ts
+plan_opening({intent:"출항",entry:"부두",bible:{premise:"종이 항로 개방",question:"누가?",motifs:["종"],palette:"#0d1b2a,#f4b860",artStyle:"2D cel art",voice:"단문"},shots:[{event:"종탑",composition:"근접",continuity:"새벽",angle:"close-up"},{event:"로고",composition:"전경",continuity:"여명",angle:"wide"}]})
+recommend_bgm({scene:"title",query:"새벽 피아노",limit:5})
+generate_opening_image({prompt:"Bell in fog",shot:"close-up",role:"backdrop",cast:"nobody",referenceResourceId:"os_1",candidates:2})
+show_opening_image({resourceId:"os_2"})
+compose_opening({bpm:80,musicResourceId:"bgm_1",shots:[{id:"s1",template:"key-cg",resourceId:"os_2",motion:"zoom-in",sfx:"bell",transition:"dither",captions:["종이 울렸다."]},{id:"s2",template:"title-card",mood:"dusk",sfx:"gong",transition:"flash",title:"안개항"}]})
+place_npc({mapId:"m1",id:"e1",name:"지기",x:10,y:12,movement:"fixed",pages:[{lines:["온다."]}]})
+author_opening_stage({mapId:"m1",eventId:"ev_s",beats:[{kind:"weather",weather:"fog",intensity:0.4},{kind:"moveActor",eventId:"e1",moves:[{kind:"move",dir:"right"},{kind:"turn",dir:"down"}],wait:true},{kind:"say",context:"narration",text:"닿았다."}]})
+preview_cutscene({mapId:"m1",eventId:"ev_s"})
+review_opening({})
+```
+
+### 레시피 B — 타이틀 + 원곡 + 애니메틱
+
+```ts
+generate_original_bgm({name:"맥동",brief:"종과 현악",score:{tempo:72,bars:8,loop:true,tracks:[{instrument:"bell",gain:0.65,pan:0,notes:[{pitch:69,beat:0,duration:4,velocity:0.7},{pitch:72,beat:4,duration:4,velocity:0.65},{pitch:76,beat:8,duration:4,velocity:0.72},{pitch:74,beat:12,duration:4,velocity:0.65},{pitch:69,beat:16,duration:4,velocity:0.7},{pitch:67,beat:20,duration:4,velocity:0.65},{pitch:71,beat:24,duration:4,velocity:0.7},{pitch:69,beat:28,duration:4,velocity:0.68}]}]}})
+generate_title_art({preset:"crystalCave",prompt:"Crystal lake",title:"파수꾼",artStyle:"16-bit pixel art",candidates:2})
+set_title_screen({musicResourceId:"bgm_1",logoStyle:"glow",transition:{kind:"flash",durationMs:600}})
+create_opening_animatic_shot({shotId:"c1",durationMs:7500,width:384,height:216})
+set_opening_pixel_grid({shotId:"c1",width:384,height:216})
+place_opening_background({shotId:"c1",layerId:"bg",resourceId:"os_1"})
+upsert_opening_layer({shotId:"c1",layer:{id:"fg",kind:"image",role:"foreground",resourceId:"os_2",anchorX:0,anchorY:0,x:0,y:0,width:384,height:216,opacity:0,keys:{opacity:[{atMs:0,value:0},{atMs:5000,value:1}]}}})
+set_opening_region_loop({shotId:"c1",layerId:"bg",region:{x:172,y:96,width:40,height:32,mode:"palette-cycle",colors:["#5cb8ff","#ffffff"]}})
+upsert_opening_light_fx({shotId:"c1",layerId:"b",kind:"shaft",x:140,y:16,width:64,height:152,pulse:{hz:0.6,amount:0.25,pattern:"pulse",seed:3}})
+animate_opening_camera({shotId:"c1",camera:{x:192,y:100,zoom:1,keys:{y:[{atMs:0,value:100},{atMs:7500,value:114}]}}})
+set_opening_caption({shotId:"c1",layerId:"cap",cues:[{atMs:500,text:"봉인이 뛰었다."}]})
+set_opening_transition({shotId:"c1",transition:{kind:"dither",durationMs:650}})
+configure_opening_music({musicResourceId:"bgm_1"})
+preview_opening_animatic({shotId:"c1",atMs:[0,3500,7000]})
+```
+
+## 6. 하지 말 것
+
+- **그림 보행(`opening-picture-walkers`)·배경 `(0,0)` 금지:** 보행은 `author_opening_stage`, 배경은 `place_opening_background`.
+- **전체 배경 스크롤·소수 줌·일반 CG `pixelGrid` 금지:** `scroll-x`/`scroll-y`는 하늘 띠만, 격자 `zoom`은 `1`·`2`, 일반 CG는 `compose_opening`.
+- **배경 중복·`titleGraphic` 오용·로고 겹침 금지:** 재사용·`titleGraphic` 배경 금지, 소품(`y:16..44`)·제목(`y:82..135`) 분리.
+
+## 7. 완료 전 확인
+
+- [ ] `show_opening_image`·`show_title_opening` 확인 및 `preview_opening_animatic` **≥25% 간격 2시각+** 검수(`inspect_opening_timeline`은 구조만)?
+- [ ] `author_opening_stage`·`script_cutscene` 후 `preview_cutscene` 호출?
+- [ ] `review_opening`(`warnings`·`styleLock.issueCount` 0) 및 `run_lint`(`opening-picture-walkers`·`start-position`·`scene-letterbox-dialogue`·`scene-commands-after-transfer`·`scene-tint-clears-fade`·`audio-unplayable` 0) 통과?

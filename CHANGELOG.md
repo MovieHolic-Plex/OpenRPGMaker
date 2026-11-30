@@ -6,6 +6,195 @@
 
 <!-- releases -->
 
+## 0.467.0 — 2026-11-30
+
+### 주요 변경
+
+- **charsets** — remake 30 Wizarding human sprites in EasyRPG RTP style via char-gen-v2 (Carbon 4 Medium) (#5546) (`ee8f73f`)
+- **portraits** — add Heroes 1 (8) + ScarloxyPeople 1-5#1 (27) faces & busts (#5533) (`329a453`)
+
+### 기능
+
+- **charsets** — remake 30 Wizarding human sprites in EasyRPG RTP style via char-gen-v2 (Carbon 4 Medium) (#5546) (`ee8f73f`)
+- **portraits** — add Heroes 1 (8) + ScarloxyPeople 1-5#1 (27) faces & busts (#5533) (`329a453`)
+
+## 0.466.0 — 2026-11-30
+
+### 주요 변경
+
+- **monster,fallen-star** — add humanoid mechanized Valen 5x4 transform sheet (#5551) (`4186d99`)
+
+### 기능
+
+- **monster,fallen-star** — add humanoid mechanized Valen 5x4 transform sheet (#5551) (`4186d99`)
+
+## 0.465.1 — 2026-11-30
+
+### 주요 변경
+
+- **update** — 앱을 켜 둔 채 여러 버전이 지나도 중간 버전에 머물지 않고 한 번의 재시작으로 최신 버전까지 바로 업데이트되며, 밀린 버전 수와 변경 내역을 최대 100판까지 모아 보여 줍니다. (#5530) (`2583120`)
+
+### 수정
+
+- **update** — 앱을 켜 둔 채 여러 버전이 지나도 중간 버전에 머물지 않고 한 번의 재시작으로 최신 버전까지 바로 업데이트되며, 밀린 버전 수와 변경 내역을 최대 100판까지 모아 보여 줍니다. (#5530) (`2583120`)
+
+## 0.465.0 — 2026-11-30
+
+### 주요 변경
+
+- **monster,fallen-star** — add battle-gen 5x4 boss sheets for Valen and Ash Collector (#5548) (`2718f5d`)
+
+### 기능
+
+- **monster,fallen-star** — add battle-gen 5x4 boss sheets for Valen and Ash Collector (#5548) (`2718f5d`)
+
+## 0.464.0 — 2026-11-30
+
+### 주요 변경
+
+- **charsets** — Actor1 8인 전체 포즈 시트 16종·128슬롯 설치 및 에디터 카탈로그 등록 (ActorPoses1~16) (#5532) (`a05d17c`)
+
+### 기능
+
+- **charsets** — Actor1 8인 전체 포즈 시트 16종·128슬롯 설치 및 에디터 카탈로그 등록 (ActorPoses1~16) (#5532) (`a05d17c`)
+
+## 0.463.2 — 2026-11-30
+
+### 주요 변경
+
+- **editor** — 조수 패널을 열 때 맵 칸이 순간 검게 깜빡이던 문제 (#5535) (`bfd52b4`)
+- **release** — 데스크톱 win doPack 통합·ondemand 단일 스캔·auto-release ci-fast 재사용 보정 (#5534) (`253b21e`)
+
+### 수정
+
+- **editor** — 조수 패널을 열 때 맵 칸이 순간 검게 깜빡이던 문제 (#5535) (`bfd52b4`)
+
+### 성능
+
+- **release** — 데스크톱 win doPack 통합·ondemand 단일 스캔·auto-release ci-fast 재사용 보정 (#5534) (`253b21e`)
+
+## 0.463.1 — 2026-11-30
+
+### 주요 변경
+
+- **monster,fallen-star** — replace cult-fanatic sheet via official battle-gen gif20 pipeline (#5536) (`8a1d84d`)
+
+### 수정
+
+- **monster,fallen-star** — replace cult-fanatic sheet via official battle-gen gif20 pipeline (#5536) (`8a1d84d`)
+
+## 0.463.0 — 2026-11-30
+
+### 주요 변경
+
+- **objects** — 같은 이름 기물은 자리마다 시드로 변형을 고른다 (#5521) (`31bbb46`)
+
+### 기능
+
+- **objects** — 같은 이름 기물은 자리마다 시드로 변형을 고른다 (#5521) (`31bbb46`)
+
+## 0.462.0 — 2026-11-30
+
+### 주요 변경
+
+- **ai,tools** — remove legacy era/genre catalog guards and unify same-style object stamping (#5517) (`5676d9e`)
+- **ai,wizarding** — route v2 wizarding builder to v3/v4 composers & filter retired kits (#5516) (`2353d94`)
+
+### 기능
+
+- **ai,tools** — remove legacy era/genre catalog guards and unify same-style object stamping (#5517) (`5676d9e`)
+
+### 수정
+
+- **ai,wizarding** — route v2 wizarding builder to v3/v4 composers & filter retired kits (#5516) (`2353d94`)
+
+## 0.461.0 — 2026-11-30
+
+### 주요 변경
+
+- **portraits** — add FantasyPeople 18#5-22 (34 chars -> 175/200) (#5525) (`e974fc5`)
+
+### 기능
+
+- **portraits** — add FantasyPeople 18#5-22 (34 chars -> 175/200) (#5525) (`e974fc5`)
+
+## 0.460.0 — 2026-11-29
+
+### 주요 변경
+
+- **monster,fallen-star** — add dedicated 5x4 pixel sheet for cult fanatic (#5522) (`ce53dc7`)
+
+### 기능
+
+- **monster,fallen-star** — add dedicated 5x4 pixel sheet for cult fanatic (#5522) (`ce53dc7`)
+
+## 0.459.0 — 2026-11-29
+
+### 주요 변경
+
+- **cutscene,skills** — naturalize truck collision choreography and add 7 assistant directing skills (#5493) (`967cb7a`)
+
+### 기능
+
+- **cutscene,skills** — naturalize truck collision choreography and add 7 assistant directing skills (#5493) (`967cb7a`)
+
+## 0.458.0 — 2026-11-29
+
+### 주요 변경
+
+- **editor** — assistant face and bust portraits without a walk chip (#5512) (`573c795`)
+
+### 기능
+
+- **editor** — assistant face and bust portraits without a walk chip (#5512) (`573c795`)
+
+## 0.457.0 — 2026-11-29
+
+### 주요 변경
+
+- **world** — 월드맵은 절반 속도로 걷고, 조수가 지역 이동 지도를 짓는다 (#5458) (`542d82b`)
+
+### 기능
+
+- **world** — 월드맵은 절반 속도로 걷고, 조수가 지역 이동 지도를 짓는다 (#5458) (`542d82b`)
+
+## 0.456.0 — 2026-11-29
+
+### 주요 변경
+
+- 에디터 기물 단위 편집 — 바닥 / 기물 / 이벤트 (#5495) (`9bfb4e0`)
+
+### 기능
+
+- 에디터 기물 단위 편집 — 바닥 / 기물 / 이벤트 (#5495) (`9bfb4e0`)
+
+## 0.455.0 — 2026-11-29
+
+### 주요 변경
+
+- **editor** — WFC region fill brush with forest density styles (#5443) (`5f5dcce`)
+- **fallen-star,runtime** — craft shop UI, facesets, dialogue registers, cult fanatic art, brazier quiz & flame animation (#5510) (`90d5240`)
+
+### 기능
+
+- **editor** — WFC region fill brush with forest density styles (#5443) (`5f5dcce`)
+
+### 수정
+
+- **fallen-star,runtime** — craft shop UI, facesets, dialogue registers, cult fanatic art, brazier quiz & flame animation (#5510) (`90d5240`)
+
+## 0.454.0 — 2026-11-29
+
+### 주요 변경
+
+- **portraits** — add fp11_1 + FantasyPeople 15-18#4 (30 chars: 48px faces, 72px busts, 144px fulls) (#5508) (`88255b7`)
+- **editor** — 이벤트 내 AI 오른쪽 조수 분리·이벤트 왼쪽 위 숫자 아이콘 통일 및 병렬 실행 (#5507) (`3f78c08`)
+
+### 기능
+
+- **portraits** — add fp11_1 + FantasyPeople 15-18#4 (30 chars: 48px faces, 72px busts, 144px fulls) (#5508) (`88255b7`)
+- **editor** — 이벤트 내 AI 오른쪽 조수 분리·이벤트 왼쪽 위 숫자 아이콘 통일 및 병렬 실행 (#5507) (`3f78c08`)
+
 ## 0.453.0 — 2026-11-29
 
 ### 주요 변경

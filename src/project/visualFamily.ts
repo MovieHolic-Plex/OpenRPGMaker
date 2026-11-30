@@ -45,8 +45,11 @@ export function faceFamilyOf(project: VisualFamilyContext | undefined, resourceI
   if (partyMatch) {
     return partyMatch[1] === "people" ? "fantasy-people-face" : "fantasy-creature-face";
   }
-  if (/^generated-faceset-missing-fantasy-people\d+-(\d+)$/u.test(id)) {
+  if (/^generated-faceset-missing-(?:fantasy-people|heroes|wizarding)\d+-(\d+)$/u.test(id)) {
     return "fantasy-people-face";
+  }
+  if (/^generated-faceset-missing-scarloxy-people\d+-(\d+)$/u.test(id)) {
+    return "scarloxy-face";
   }
   match = /^easyrpg-faceset-(actor1|actor2|people1|people2|monster)-(\d+)$/u.exec(id);
   if (match) {
@@ -56,7 +59,10 @@ export function faceFamilyOf(project: VisualFamilyContext | undefined, resourceI
   }
   // 공용 표정 세트: shared-<줄기>-expressions(-NN | -bust|full-<표정>)
   match = /^shared-(.+?)-expressions(?:-|$)/u.exec(id);
-  if (match && !isUploaded(project, resourceId)) return CREATURE_FACE_STEM.test(`${match[1]}-`) ? "fantasy-creature-face" : "fantasy-people-face";
+  if (match && !isUploaded(project, resourceId)) {
+    if (/^sc-/u.test(match[1])) return "scarloxy-face";
+    return CREATURE_FACE_STEM.test(`${match[1]}-`) ? "fantasy-creature-face" : "fantasy-people-face";
+  }
   if (isUploaded(project, resourceId)) return "uploaded";
   return "other";
 }

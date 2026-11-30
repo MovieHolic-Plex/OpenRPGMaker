@@ -1,0 +1,5319 @@
+{
+  "version": 2,
+  "sheets": [
+    "assets/generated/charsets/ActorPoses1.png",
+    "assets/generated/charsets/ActorPoses10.png",
+    "assets/generated/charsets/ActorPoses11.png",
+    "assets/generated/charsets/ActorPoses12.png",
+    "assets/generated/charsets/ActorPoses13.png",
+    "assets/generated/charsets/ActorPoses14.png",
+    "assets/generated/charsets/ActorPoses15.png",
+    "assets/generated/charsets/ActorPoses16.png",
+    "assets/generated/charsets/ActorPoses2.png",
+    "assets/generated/charsets/ActorPoses3.png",
+    "assets/generated/charsets/ActorPoses4.png",
+    "assets/generated/charsets/ActorPoses5.png",
+    "assets/generated/charsets/ActorPoses6.png",
+    "assets/generated/charsets/ActorPoses7.png",
+    "assets/generated/charsets/ActorPoses8.png",
+    "assets/generated/charsets/ActorPoses9.png"
+  ],
+  "entries": [
+    {
+      "id": "actor1-0-sleep",
+      "key": "actor1-0-sleep",
+      "label": "잠자는 주인공 (Actor1)",
+      "source": "Actor1:0",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses1.png",
+      "slotIndex": 0,
+      "poseSha256": "4a2187223d3f505bd207b1b62e2b8a4607a2f93f1d4f4727db940b78a09981f3",
+      "poses": [
+        {
+          "name": "supine",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-sleep/supine_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-sleep/supine_anim.gif"
+        },
+        {
+          "name": "side",
+          "width": 32,
+          "height": 24,
+          "frames": 2,
+          "orientation": "horizontal_left",
+          "rm2kCompatible": false,
+          "strip": "assets/generated/actor-poses/actor1-0-sleep/side_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-sleep/side_anim.gif"
+        },
+        {
+          "name": "sprawl",
+          "width": 32,
+          "height": 24,
+          "frames": 2,
+          "orientation": "horizontal_left",
+          "rm2kCompatible": false,
+          "strip": "assets/generated/actor-poses/actor1-0-sleep/sprawl_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-sleep/sprawl_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-0-sit",
+      "key": "actor1-0-sit",
+      "label": "앉아있는 주인공 (Actor1 · 4방향)",
+      "source": "Actor1:0",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses1.png",
+      "slotIndex": 1,
+      "poseSha256": "dc2800ca2c3025be560e54d27b60dd2084f143354b044936df405bb2b80b0da0",
+      "poses": [
+        {
+          "name": "sit_up",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-sit/sit_up_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-sit/sit_up_anim.gif"
+        },
+        {
+          "name": "sit_right",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-sit/sit_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-sit/sit_right_anim.gif"
+        },
+        {
+          "name": "sit_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-sit/sit_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-sit/sit_down_anim.gif"
+        },
+        {
+          "name": "sit_left",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-sit/sit_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-sit/sit_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-0-emote",
+      "key": "actor1-0-emote",
+      "label": "감정 연출 주인공 (Actor1 · 만세·놀람·숙임·기도)",
+      "source": "Actor1:0",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses1.png",
+      "slotIndex": 2,
+      "poseSha256": "e23b8019d388d6378429df4f5d93abb01de6b5a9b3349587386629ed24fcc655",
+      "poses": [
+        {
+          "name": "emote_cheer",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-emote/emote_cheer_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-emote/emote_cheer_anim.gif"
+        },
+        {
+          "name": "emote_shock",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-emote/emote_shock_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-emote/emote_shock_anim.gif"
+        },
+        {
+          "name": "emote_bow",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-emote/emote_bow_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-emote/emote_bow_anim.gif"
+        },
+        {
+          "name": "emote_pray",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-emote/emote_pray_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-emote/emote_pray_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-0-hurt",
+      "key": "actor1-0-hurt",
+      "label": "부상·무릎꿇은 주인공 (Actor1)",
+      "source": "Actor1:0",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses1.png",
+      "slotIndex": 3,
+      "poseSha256": "8ab38c4a27c9818e7ecb487f678493b6092622e933e2c6e3ffc13fe93d74bd2a",
+      "poses": [
+        {
+          "name": "hurt_front",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-hurt/hurt_front_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-hurt/hurt_front_anim.gif"
+        },
+        {
+          "name": "hurt_side",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-hurt/hurt_side_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-hurt/hurt_side_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-0-climb",
+      "key": "actor1-0-climb",
+      "label": "사다리 오르는 주인공 (Actor1)",
+      "source": "Actor1:0",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses1.png",
+      "slotIndex": 4,
+      "poseSha256": "e6737efa3bd448d70cc5732078ea988b20180dcd06b4aa63abfcbfbe8fa15299",
+      "poses": [
+        {
+          "name": "climb",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-climb/climb_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-climb/climb_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-0-swim",
+      "key": "actor1-0-swim",
+      "label": "수영하는 주인공 (Actor1 · 4방향)",
+      "source": "Actor1:0",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses1.png",
+      "slotIndex": 5,
+      "poseSha256": "2b50c8c8be6b10ada23bcdd08175608273eaf65cd9517817e275a29208e8c972",
+      "poses": [
+        {
+          "name": "swim_up",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-swim/swim_up_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-swim/swim_up_anim.gif"
+        },
+        {
+          "name": "swim_right",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-swim/swim_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-swim/swim_right_anim.gif"
+        },
+        {
+          "name": "swim_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-swim/swim_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-swim/swim_down_anim.gif"
+        },
+        {
+          "name": "swim_left",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-swim/swim_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-swim/swim_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-0-gather",
+      "key": "actor1-0-gather",
+      "label": "쪼그려 채집·조사하는 주인공 (Actor1)",
+      "source": "Actor1:0",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses1.png",
+      "slotIndex": 6,
+      "poseSha256": "fecdff59c32a0efc0fb0f76f424bfa8c98e3ee6a723e67b44303bdbc4404df66",
+      "poses": [
+        {
+          "name": "gather_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-gather/gather_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-gather/gather_down_anim.gif"
+        },
+        {
+          "name": "gather_side",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-gather/gather_side_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-gather/gather_side_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-0-life",
+      "key": "actor1-0-life",
+      "label": "일상 주인공 (Actor1 · 팔짱·독서)",
+      "source": "Actor1:0",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses1.png",
+      "slotIndex": 7,
+      "poseSha256": "917b6ebf94e8e6b047735082fd9c9385ebf0acfaec4ba42e48145fb79231358a",
+      "poses": [
+        {
+          "name": "life_arms",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-life/life_arms_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-life/life_arms_anim.gif"
+        },
+        {
+          "name": "life_read_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-life/life_read_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-life/life_read_down_anim.gif"
+        },
+        {
+          "name": "life_read_right",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-life/life_read_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-life/life_read_right_anim.gif"
+        },
+        {
+          "name": "life_read_left",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-life/life_read_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-life/life_read_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-0-fish",
+      "key": "actor1-0-fish",
+      "label": "낚시하는 주인공 (Actor1 · 3방향)",
+      "source": "Actor1:0",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses2.png",
+      "slotIndex": 0,
+      "poseSha256": "640aa165da94e7a60c98907dab7d06103f12e7fbb0bc81ef24cd567d7ba87f56",
+      "poses": [
+        {
+          "name": "fish_down",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-fish/fish_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-fish/fish_down_anim.gif"
+        },
+        {
+          "name": "fish_right",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-fish/fish_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-fish/fish_right_anim.gif"
+        },
+        {
+          "name": "fish_left",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-fish/fish_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-fish/fish_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-0-mine",
+      "key": "actor1-0-mine",
+      "label": "채광하는 주인공 (Actor1 · 곡괭이)",
+      "source": "Actor1:0",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses2.png",
+      "slotIndex": 1,
+      "poseSha256": "9bc98b0b430ca7851a859c1a6a7bdf8ffaaf2fe3883b54ca2608aa04e436450a",
+      "poses": [
+        {
+          "name": "mine_down",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-mine/mine_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-mine/mine_down_anim.gif"
+        },
+        {
+          "name": "mine_right",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-mine/mine_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-mine/mine_right_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-0-chop",
+      "key": "actor1-0-chop",
+      "label": "벌목하는 주인공 (Actor1 · 도끼)",
+      "source": "Actor1:0",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses2.png",
+      "slotIndex": 2,
+      "poseSha256": "ea2f642d2118ccc5bdb9b069d637431c45df7f89cbdf655c443cf4ba255b57d9",
+      "poses": [
+        {
+          "name": "chop_down",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-chop/chop_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-chop/chop_down_anim.gif"
+        },
+        {
+          "name": "chop_right",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-chop/chop_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-chop/chop_right_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-0-farm",
+      "key": "actor1-0-farm",
+      "label": "농사짓는 주인공 (Actor1 · 호미·물뿌리개)",
+      "source": "Actor1:0",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses2.png",
+      "slotIndex": 3,
+      "poseSha256": "4bfce4c870e97368ef57edc8fbf34fe6dc9cca64c3a83c4dfe63b2b414373151",
+      "poses": [
+        {
+          "name": "farm_hoe_down",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-farm/farm_hoe_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-farm/farm_hoe_down_anim.gif"
+        },
+        {
+          "name": "farm_hoe_right",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-farm/farm_hoe_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-farm/farm_hoe_right_anim.gif"
+        },
+        {
+          "name": "farm_water_down",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-farm/farm_water_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-farm/farm_water_down_anim.gif"
+        },
+        {
+          "name": "farm_water_right",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-farm/farm_water_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-farm/farm_water_right_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-0-craft",
+      "key": "actor1-0-craft",
+      "label": "요리·대장간 제작 주인공 (Actor1)",
+      "source": "Actor1:0",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses2.png",
+      "slotIndex": 4,
+      "poseSha256": "9b852bf3df5a44f8e433865a9de427031ac9fa4a29c4c7bc5731089a132da35c",
+      "poses": [
+        {
+          "name": "craft_pan",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-craft/craft_pan_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-craft/craft_pan_anim.gif"
+        },
+        {
+          "name": "craft_hammer",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-craft/craft_hammer_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-craft/craft_hammer_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-0-carry",
+      "key": "actor1-0-carry",
+      "label": "물건 들고 걷는 주인공 (Actor1 · 4방향)",
+      "source": "Actor1:0",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses2.png",
+      "slotIndex": 5,
+      "poseSha256": "b9b754575ae8e94c32b50ca2098e1c884be500d70fde1d4eebffed53d3b955f7",
+      "poses": [
+        {
+          "name": "carry_up",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-carry/carry_up_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-carry/carry_up_anim.gif"
+        },
+        {
+          "name": "carry_right",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-carry/carry_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-carry/carry_right_anim.gif"
+        },
+        {
+          "name": "carry_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-carry/carry_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-carry/carry_down_anim.gif"
+        },
+        {
+          "name": "carry_left",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-carry/carry_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-carry/carry_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-0-push",
+      "key": "actor1-0-push",
+      "label": "밀기 퍼즐 주인공 (Actor1 · 4방향)",
+      "source": "Actor1:0",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses2.png",
+      "slotIndex": 6,
+      "poseSha256": "f703aaca77f13e3333da20d6745dc780165557aae878e809a2d34dbb82b50787",
+      "poses": [
+        {
+          "name": "push_up",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-push/push_up_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-push/push_up_anim.gif"
+        },
+        {
+          "name": "push_right",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-push/push_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-push/push_right_anim.gif"
+        },
+        {
+          "name": "push_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-push/push_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-push/push_down_anim.gif"
+        },
+        {
+          "name": "push_left",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-push/push_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-push/push_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-0-music",
+      "key": "actor1-0-music",
+      "label": "춤·류트 연주 주인공 (Actor1)",
+      "source": "Actor1:0",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses2.png",
+      "slotIndex": 7,
+      "poseSha256": "f69eca2262e7b9f0fe1d106cc9aa42a4f9524a4307773eadb20e759151f1eccc",
+      "poses": [
+        {
+          "name": "music_dance",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-music/music_dance_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-music/music_dance_anim.gif"
+        },
+        {
+          "name": "music_lute",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-0-music/music_lute_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-0-music/music_lute_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-1-sleep",
+      "key": "actor1-1-sleep",
+      "label": "잠자는 히로인·빨간 로브 여성 (Actor1:1)",
+      "source": "Actor1:1",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses3.png",
+      "slotIndex": 0,
+      "poseSha256": "f70ca01e2e7bc73d776bcd6eacfa53cfa9cd0958774610f8f09361015702fd84",
+      "poses": [
+        {
+          "name": "supine",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-sleep/supine_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-sleep/supine_anim.gif"
+        },
+        {
+          "name": "side",
+          "width": 32,
+          "height": 24,
+          "frames": 2,
+          "orientation": "horizontal_left",
+          "rm2kCompatible": false,
+          "strip": "assets/generated/actor-poses/actor1-1-sleep/side_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-sleep/side_anim.gif"
+        },
+        {
+          "name": "sprawl",
+          "width": 32,
+          "height": 24,
+          "frames": 2,
+          "orientation": "horizontal_left",
+          "rm2kCompatible": false,
+          "strip": "assets/generated/actor-poses/actor1-1-sleep/sprawl_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-sleep/sprawl_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-1-sit",
+      "key": "actor1-1-sit",
+      "label": "앉아있는 히로인·빨간 로브 여성 (Actor1:1 · 4방향)",
+      "source": "Actor1:1",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses3.png",
+      "slotIndex": 1,
+      "poseSha256": "911ffd6ac4810f148343712238593edc6c9f6c3bb1424433173ff44edd30f20f",
+      "poses": [
+        {
+          "name": "sit_up",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-sit/sit_up_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-sit/sit_up_anim.gif"
+        },
+        {
+          "name": "sit_right",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-sit/sit_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-sit/sit_right_anim.gif"
+        },
+        {
+          "name": "sit_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-sit/sit_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-sit/sit_down_anim.gif"
+        },
+        {
+          "name": "sit_left",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-sit/sit_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-sit/sit_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-1-emote",
+      "key": "actor1-1-emote",
+      "label": "감정 연출 히로인·빨간 로브 여성 (Actor1:1 · 만세·놀람·숙임·기도)",
+      "source": "Actor1:1",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses3.png",
+      "slotIndex": 2,
+      "poseSha256": "6677cceac662ab1a906a00d2084c951947be53bb0bd320ac0b10d69c6b774fa4",
+      "poses": [
+        {
+          "name": "emote_cheer",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-emote/emote_cheer_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-emote/emote_cheer_anim.gif"
+        },
+        {
+          "name": "emote_shock",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-emote/emote_shock_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-emote/emote_shock_anim.gif"
+        },
+        {
+          "name": "emote_bow",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-emote/emote_bow_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-emote/emote_bow_anim.gif"
+        },
+        {
+          "name": "emote_pray",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-emote/emote_pray_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-emote/emote_pray_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-1-hurt",
+      "key": "actor1-1-hurt",
+      "label": "부상·무릎꿇은 히로인·빨간 로브 여성 (Actor1:1)",
+      "source": "Actor1:1",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses3.png",
+      "slotIndex": 3,
+      "poseSha256": "f1c64be0cda29e6e18c88761ef143f86a0aad867fac9d480ebe3c8b9a66f13f7",
+      "poses": [
+        {
+          "name": "hurt_front",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-hurt/hurt_front_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-hurt/hurt_front_anim.gif"
+        },
+        {
+          "name": "hurt_side",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-hurt/hurt_side_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-hurt/hurt_side_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-1-climb",
+      "key": "actor1-1-climb",
+      "label": "사다리 오르는 히로인·빨간 로브 여성 (Actor1:1)",
+      "source": "Actor1:1",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses3.png",
+      "slotIndex": 4,
+      "poseSha256": "6d03d47537a7d3b948fc6a4928ff2527ba32eb5e9b1d2db1a748fe662881dd38",
+      "poses": [
+        {
+          "name": "climb",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-climb/climb_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-climb/climb_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-1-swim",
+      "key": "actor1-1-swim",
+      "label": "수영하는 히로인·빨간 로브 여성 (Actor1:1 · 4방향)",
+      "source": "Actor1:1",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses3.png",
+      "slotIndex": 5,
+      "poseSha256": "d571b2277037408f209f97cb1a76036e7fa9b03134c98f756ee643adf518c62f",
+      "poses": [
+        {
+          "name": "swim_up",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-swim/swim_up_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-swim/swim_up_anim.gif"
+        },
+        {
+          "name": "swim_right",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-swim/swim_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-swim/swim_right_anim.gif"
+        },
+        {
+          "name": "swim_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-swim/swim_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-swim/swim_down_anim.gif"
+        },
+        {
+          "name": "swim_left",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-swim/swim_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-swim/swim_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-1-gather",
+      "key": "actor1-1-gather",
+      "label": "쪼그려 채집·조사하는 히로인·빨간 로브 여성 (Actor1:1)",
+      "source": "Actor1:1",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses3.png",
+      "slotIndex": 6,
+      "poseSha256": "2dc560bd27060c1cc4a9408dc127cf6db3f2e3739052ec0f43a871730bfa01ea",
+      "poses": [
+        {
+          "name": "gather_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-gather/gather_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-gather/gather_down_anim.gif"
+        },
+        {
+          "name": "gather_side",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-gather/gather_side_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-gather/gather_side_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-1-life",
+      "key": "actor1-1-life",
+      "label": "일상 히로인·빨간 로브 여성 (Actor1:1 · 팔짱·독서)",
+      "source": "Actor1:1",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses3.png",
+      "slotIndex": 7,
+      "poseSha256": "1e6f930c66f592ba2f5bd6e0a88aa409de681ebb94c002bc71864721c00274ef",
+      "poses": [
+        {
+          "name": "life_arms",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-life/life_arms_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-life/life_arms_anim.gif"
+        },
+        {
+          "name": "life_read_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-life/life_read_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-life/life_read_down_anim.gif"
+        },
+        {
+          "name": "life_read_right",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-life/life_read_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-life/life_read_right_anim.gif"
+        },
+        {
+          "name": "life_read_left",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-life/life_read_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-life/life_read_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-1-fish",
+      "key": "actor1-1-fish",
+      "label": "낚시하는 히로인·빨간 로브 여성 (Actor1:1 · 3방향)",
+      "source": "Actor1:1",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses4.png",
+      "slotIndex": 0,
+      "poseSha256": "fc7eeb4c4f240dc90588b475296d1a3a2a383937404a555536adc505537c663f",
+      "poses": [
+        {
+          "name": "fish_down",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-fish/fish_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-fish/fish_down_anim.gif"
+        },
+        {
+          "name": "fish_right",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-fish/fish_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-fish/fish_right_anim.gif"
+        },
+        {
+          "name": "fish_left",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-fish/fish_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-fish/fish_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-1-mine",
+      "key": "actor1-1-mine",
+      "label": "채광하는 히로인·빨간 로브 여성 (Actor1:1 · 곡괭이)",
+      "source": "Actor1:1",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses4.png",
+      "slotIndex": 1,
+      "poseSha256": "a988c8074eb2f56e84ea3c6098121843eefe012ac1801d9327dec5d4f6a6887c",
+      "poses": [
+        {
+          "name": "mine_down",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-mine/mine_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-mine/mine_down_anim.gif"
+        },
+        {
+          "name": "mine_right",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-mine/mine_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-mine/mine_right_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-1-chop",
+      "key": "actor1-1-chop",
+      "label": "벌목하는 히로인·빨간 로브 여성 (Actor1:1 · 도끼)",
+      "source": "Actor1:1",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses4.png",
+      "slotIndex": 2,
+      "poseSha256": "1b17e22ee3a65931a16b53c8c8b7793b2776359045dc6523baa2e2bf6a16ed6c",
+      "poses": [
+        {
+          "name": "chop_down",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-chop/chop_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-chop/chop_down_anim.gif"
+        },
+        {
+          "name": "chop_right",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-chop/chop_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-chop/chop_right_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-1-farm",
+      "key": "actor1-1-farm",
+      "label": "농사짓는 히로인·빨간 로브 여성 (Actor1:1 · 호미·물뿌리개)",
+      "source": "Actor1:1",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses4.png",
+      "slotIndex": 3,
+      "poseSha256": "5949e23713dbb0ec4dff5316036587f60b708916d59218100fec28fe7efd62a6",
+      "poses": [
+        {
+          "name": "farm_hoe_down",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-farm/farm_hoe_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-farm/farm_hoe_down_anim.gif"
+        },
+        {
+          "name": "farm_hoe_right",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-farm/farm_hoe_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-farm/farm_hoe_right_anim.gif"
+        },
+        {
+          "name": "farm_water_down",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-farm/farm_water_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-farm/farm_water_down_anim.gif"
+        },
+        {
+          "name": "farm_water_right",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-farm/farm_water_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-farm/farm_water_right_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-1-craft",
+      "key": "actor1-1-craft",
+      "label": "요리·대장간 제작 히로인·빨간 로브 여성 (Actor1:1)",
+      "source": "Actor1:1",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses4.png",
+      "slotIndex": 4,
+      "poseSha256": "0b4061c0537f3326faae2821b9d7c3d5c7268a77b4f2b3b7e18b10173911c0db",
+      "poses": [
+        {
+          "name": "craft_pan",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-craft/craft_pan_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-craft/craft_pan_anim.gif"
+        },
+        {
+          "name": "craft_hammer",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-craft/craft_hammer_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-craft/craft_hammer_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-1-carry",
+      "key": "actor1-1-carry",
+      "label": "물건 들고 걷는 히로인·빨간 로브 여성 (Actor1:1 · 4방향)",
+      "source": "Actor1:1",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses4.png",
+      "slotIndex": 5,
+      "poseSha256": "b1e57ff7b5f1344edad79f3ee32364b0b92861402ef4ebfffa41b415c963d167",
+      "poses": [
+        {
+          "name": "carry_up",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-carry/carry_up_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-carry/carry_up_anim.gif"
+        },
+        {
+          "name": "carry_right",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-carry/carry_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-carry/carry_right_anim.gif"
+        },
+        {
+          "name": "carry_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-carry/carry_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-carry/carry_down_anim.gif"
+        },
+        {
+          "name": "carry_left",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-carry/carry_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-carry/carry_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-1-push",
+      "key": "actor1-1-push",
+      "label": "밀기 퍼즐 히로인·빨간 로브 여성 (Actor1:1 · 4방향)",
+      "source": "Actor1:1",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses4.png",
+      "slotIndex": 6,
+      "poseSha256": "880ccac2e88665b98ee674caf5528b243320986ebd3356da7339187ce498ab3f",
+      "poses": [
+        {
+          "name": "push_up",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-push/push_up_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-push/push_up_anim.gif"
+        },
+        {
+          "name": "push_right",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-push/push_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-push/push_right_anim.gif"
+        },
+        {
+          "name": "push_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-push/push_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-push/push_down_anim.gif"
+        },
+        {
+          "name": "push_left",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-push/push_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-push/push_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-1-music",
+      "key": "actor1-1-music",
+      "label": "춤·류트 연주 히로인·빨간 로브 여성 (Actor1:1)",
+      "source": "Actor1:1",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses4.png",
+      "slotIndex": 7,
+      "poseSha256": "000cdb45f4ac24e752ce850a621e294a0b914f9f67be9bbdcdf9c6e48070f59f",
+      "poses": [
+        {
+          "name": "music_dance",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-music/music_dance_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-music/music_dance_anim.gif"
+        },
+        {
+          "name": "music_lute",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-1-music/music_lute_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-1-music/music_lute_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-2-sleep",
+      "key": "actor1-2-sleep",
+      "label": "잠자는 붉은 갑옷 기사 (Actor1:2)",
+      "source": "Actor1:2",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses5.png",
+      "slotIndex": 0,
+      "poseSha256": "67208d17b323699dc58457f204450b628c8a5718da1477a3c11eaea544582ad5",
+      "poses": [
+        {
+          "name": "supine",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-sleep/supine_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-sleep/supine_anim.gif"
+        },
+        {
+          "name": "side",
+          "width": 32,
+          "height": 24,
+          "frames": 2,
+          "orientation": "horizontal_left",
+          "rm2kCompatible": false,
+          "strip": "assets/generated/actor-poses/actor1-2-sleep/side_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-sleep/side_anim.gif"
+        },
+        {
+          "name": "sprawl",
+          "width": 32,
+          "height": 24,
+          "frames": 2,
+          "orientation": "horizontal_left",
+          "rm2kCompatible": false,
+          "strip": "assets/generated/actor-poses/actor1-2-sleep/sprawl_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-sleep/sprawl_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-2-sit",
+      "key": "actor1-2-sit",
+      "label": "앉아있는 붉은 갑옷 기사 (Actor1:2 · 4방향)",
+      "source": "Actor1:2",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses5.png",
+      "slotIndex": 1,
+      "poseSha256": "e3cee81b74778d3cfbf1852a2a9abf93790c04883a03b1ae089179b6e20e4ebe",
+      "poses": [
+        {
+          "name": "sit_up",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-sit/sit_up_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-sit/sit_up_anim.gif"
+        },
+        {
+          "name": "sit_right",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-sit/sit_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-sit/sit_right_anim.gif"
+        },
+        {
+          "name": "sit_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-sit/sit_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-sit/sit_down_anim.gif"
+        },
+        {
+          "name": "sit_left",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-sit/sit_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-sit/sit_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-2-emote",
+      "key": "actor1-2-emote",
+      "label": "감정 연출 붉은 갑옷 기사 (Actor1:2 · 만세·놀람·숙임·기도)",
+      "source": "Actor1:2",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses5.png",
+      "slotIndex": 2,
+      "poseSha256": "7acd685da6a7a246910740cea31c52f005192cd70a6f4745160024478506618d",
+      "poses": [
+        {
+          "name": "emote_cheer",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-emote/emote_cheer_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-emote/emote_cheer_anim.gif"
+        },
+        {
+          "name": "emote_shock",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-emote/emote_shock_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-emote/emote_shock_anim.gif"
+        },
+        {
+          "name": "emote_bow",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-emote/emote_bow_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-emote/emote_bow_anim.gif"
+        },
+        {
+          "name": "emote_pray",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-emote/emote_pray_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-emote/emote_pray_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-2-hurt",
+      "key": "actor1-2-hurt",
+      "label": "부상·무릎꿇은 붉은 갑옷 기사 (Actor1:2)",
+      "source": "Actor1:2",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses5.png",
+      "slotIndex": 3,
+      "poseSha256": "22b2d3833412c312d96188d52324173d5f92aaf609959206994355ee01871f6d",
+      "poses": [
+        {
+          "name": "hurt_front",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-hurt/hurt_front_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-hurt/hurt_front_anim.gif"
+        },
+        {
+          "name": "hurt_side",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-hurt/hurt_side_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-hurt/hurt_side_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-2-climb",
+      "key": "actor1-2-climb",
+      "label": "사다리 오르는 붉은 갑옷 기사 (Actor1:2)",
+      "source": "Actor1:2",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses5.png",
+      "slotIndex": 4,
+      "poseSha256": "52964c4890753d81fedee1af133120ddd9a2b0a4d18e7e1c085a5ad6a07d60aa",
+      "poses": [
+        {
+          "name": "climb",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-climb/climb_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-climb/climb_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-2-swim",
+      "key": "actor1-2-swim",
+      "label": "수영하는 붉은 갑옷 기사 (Actor1:2 · 4방향)",
+      "source": "Actor1:2",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses5.png",
+      "slotIndex": 5,
+      "poseSha256": "9c684ca99f0e1d2a9518170694ddc02350b6d6fb90394d1bb6244a5b04d3b2cc",
+      "poses": [
+        {
+          "name": "swim_up",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-swim/swim_up_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-swim/swim_up_anim.gif"
+        },
+        {
+          "name": "swim_right",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-swim/swim_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-swim/swim_right_anim.gif"
+        },
+        {
+          "name": "swim_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-swim/swim_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-swim/swim_down_anim.gif"
+        },
+        {
+          "name": "swim_left",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-swim/swim_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-swim/swim_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-2-gather",
+      "key": "actor1-2-gather",
+      "label": "쪼그려 채집·조사하는 붉은 갑옷 기사 (Actor1:2)",
+      "source": "Actor1:2",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses5.png",
+      "slotIndex": 6,
+      "poseSha256": "f29b778e7ce50049ed18031c298461912ce601c92e169a18d9b310e6457d6e38",
+      "poses": [
+        {
+          "name": "gather_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-gather/gather_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-gather/gather_down_anim.gif"
+        },
+        {
+          "name": "gather_side",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-gather/gather_side_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-gather/gather_side_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-2-life",
+      "key": "actor1-2-life",
+      "label": "일상 붉은 갑옷 기사 (Actor1:2 · 팔짱·독서)",
+      "source": "Actor1:2",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses5.png",
+      "slotIndex": 7,
+      "poseSha256": "37ff09dd2cf8746d5fef3989d7b1d5a294a99b2401465ae966a66d1ee5f935d5",
+      "poses": [
+        {
+          "name": "life_arms",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-life/life_arms_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-life/life_arms_anim.gif"
+        },
+        {
+          "name": "life_read_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-life/life_read_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-life/life_read_down_anim.gif"
+        },
+        {
+          "name": "life_read_right",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-life/life_read_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-life/life_read_right_anim.gif"
+        },
+        {
+          "name": "life_read_left",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-life/life_read_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-life/life_read_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-2-fish",
+      "key": "actor1-2-fish",
+      "label": "낚시하는 붉은 갑옷 기사 (Actor1:2 · 3방향)",
+      "source": "Actor1:2",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses6.png",
+      "slotIndex": 0,
+      "poseSha256": "6dba06cd4467c08b5f238a4151a2ea2d3b9d03a9b9ddee4a630d8f2150a735c6",
+      "poses": [
+        {
+          "name": "fish_down",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-fish/fish_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-fish/fish_down_anim.gif"
+        },
+        {
+          "name": "fish_right",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-fish/fish_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-fish/fish_right_anim.gif"
+        },
+        {
+          "name": "fish_left",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-fish/fish_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-fish/fish_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-2-mine",
+      "key": "actor1-2-mine",
+      "label": "채광하는 붉은 갑옷 기사 (Actor1:2 · 곡괭이)",
+      "source": "Actor1:2",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses6.png",
+      "slotIndex": 1,
+      "poseSha256": "451a542d7b8ef93c556735a29a8b984f7054c1366862d1985a9a10789d8c668c",
+      "poses": [
+        {
+          "name": "mine_down",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-mine/mine_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-mine/mine_down_anim.gif"
+        },
+        {
+          "name": "mine_right",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-mine/mine_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-mine/mine_right_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-2-chop",
+      "key": "actor1-2-chop",
+      "label": "벌목하는 붉은 갑옷 기사 (Actor1:2 · 도끼)",
+      "source": "Actor1:2",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses6.png",
+      "slotIndex": 2,
+      "poseSha256": "d450ec4a3792c099b82a0df6977f586313f1db1c08a3415fa92a450eecbfdbdb",
+      "poses": [
+        {
+          "name": "chop_down",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-chop/chop_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-chop/chop_down_anim.gif"
+        },
+        {
+          "name": "chop_right",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-chop/chop_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-chop/chop_right_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-2-farm",
+      "key": "actor1-2-farm",
+      "label": "농사짓는 붉은 갑옷 기사 (Actor1:2 · 호미·물뿌리개)",
+      "source": "Actor1:2",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses6.png",
+      "slotIndex": 3,
+      "poseSha256": "0226272c2b08ceefc35ba6cd2a1ddd5007e8bec09b84d9bf6f6f884861f545b2",
+      "poses": [
+        {
+          "name": "farm_hoe_down",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-farm/farm_hoe_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-farm/farm_hoe_down_anim.gif"
+        },
+        {
+          "name": "farm_hoe_right",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-farm/farm_hoe_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-farm/farm_hoe_right_anim.gif"
+        },
+        {
+          "name": "farm_water_down",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-farm/farm_water_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-farm/farm_water_down_anim.gif"
+        },
+        {
+          "name": "farm_water_right",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-farm/farm_water_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-farm/farm_water_right_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-2-craft",
+      "key": "actor1-2-craft",
+      "label": "요리·대장간 제작 붉은 갑옷 기사 (Actor1:2)",
+      "source": "Actor1:2",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses6.png",
+      "slotIndex": 4,
+      "poseSha256": "74823b5f10d80488af08e4b9b2ee07ef338cb95692cb4f9cef458bb00e7ccdd8",
+      "poses": [
+        {
+          "name": "craft_pan",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-craft/craft_pan_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-craft/craft_pan_anim.gif"
+        },
+        {
+          "name": "craft_hammer",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-craft/craft_hammer_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-craft/craft_hammer_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-2-carry",
+      "key": "actor1-2-carry",
+      "label": "물건 들고 걷는 붉은 갑옷 기사 (Actor1:2 · 4방향)",
+      "source": "Actor1:2",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses6.png",
+      "slotIndex": 5,
+      "poseSha256": "5df9bd5076f6520d2c5d1a88eae903fe28535ae9b9791c4b9d6fd985af7cdca5",
+      "poses": [
+        {
+          "name": "carry_up",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-carry/carry_up_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-carry/carry_up_anim.gif"
+        },
+        {
+          "name": "carry_right",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-carry/carry_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-carry/carry_right_anim.gif"
+        },
+        {
+          "name": "carry_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-carry/carry_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-carry/carry_down_anim.gif"
+        },
+        {
+          "name": "carry_left",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-carry/carry_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-carry/carry_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-2-push",
+      "key": "actor1-2-push",
+      "label": "밀기 퍼즐 붉은 갑옷 기사 (Actor1:2 · 4방향)",
+      "source": "Actor1:2",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses6.png",
+      "slotIndex": 6,
+      "poseSha256": "c64b0c017456966bc93260b12c8190dc8de066b93da4f457ddeffe6aacc48897",
+      "poses": [
+        {
+          "name": "push_up",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-push/push_up_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-push/push_up_anim.gif"
+        },
+        {
+          "name": "push_right",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-push/push_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-push/push_right_anim.gif"
+        },
+        {
+          "name": "push_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-push/push_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-push/push_down_anim.gif"
+        },
+        {
+          "name": "push_left",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-push/push_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-push/push_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-2-music",
+      "key": "actor1-2-music",
+      "label": "춤·류트 연주 붉은 갑옷 기사 (Actor1:2)",
+      "source": "Actor1:2",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses6.png",
+      "slotIndex": 7,
+      "poseSha256": "fee091894bf50f799e67a95cf944ac3a1d264287fbdbd6e0d1db08c3e0835b77",
+      "poses": [
+        {
+          "name": "music_dance",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-music/music_dance_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-music/music_dance_anim.gif"
+        },
+        {
+          "name": "music_lute",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-2-music/music_lute_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-2-music/music_lute_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-3-sleep",
+      "key": "actor1-3-sleep",
+      "label": "잠자는 붉은 갑옷 여기사 (Actor1:3)",
+      "source": "Actor1:3",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses7.png",
+      "slotIndex": 0,
+      "poseSha256": "dd942ee17b1d845c4e33f4654e80efe470a2f76f7f478dd94feb339e568c59fa",
+      "poses": [
+        {
+          "name": "supine",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-sleep/supine_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-sleep/supine_anim.gif"
+        },
+        {
+          "name": "side",
+          "width": 32,
+          "height": 24,
+          "frames": 2,
+          "orientation": "horizontal_left",
+          "rm2kCompatible": false,
+          "strip": "assets/generated/actor-poses/actor1-3-sleep/side_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-sleep/side_anim.gif"
+        },
+        {
+          "name": "sprawl",
+          "width": 32,
+          "height": 24,
+          "frames": 2,
+          "orientation": "horizontal_left",
+          "rm2kCompatible": false,
+          "strip": "assets/generated/actor-poses/actor1-3-sleep/sprawl_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-sleep/sprawl_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-3-sit",
+      "key": "actor1-3-sit",
+      "label": "앉아있는 붉은 갑옷 여기사 (Actor1:3 · 4방향)",
+      "source": "Actor1:3",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses7.png",
+      "slotIndex": 1,
+      "poseSha256": "e67a44300983630315af6e413c4135ccd929d333329c6648f91743f04175e8e5",
+      "poses": [
+        {
+          "name": "sit_up",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-sit/sit_up_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-sit/sit_up_anim.gif"
+        },
+        {
+          "name": "sit_right",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-sit/sit_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-sit/sit_right_anim.gif"
+        },
+        {
+          "name": "sit_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-sit/sit_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-sit/sit_down_anim.gif"
+        },
+        {
+          "name": "sit_left",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-sit/sit_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-sit/sit_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-3-emote",
+      "key": "actor1-3-emote",
+      "label": "감정 연출 붉은 갑옷 여기사 (Actor1:3 · 만세·놀람·숙임·기도)",
+      "source": "Actor1:3",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses7.png",
+      "slotIndex": 2,
+      "poseSha256": "142c44bd2c1bbadea010e6982f58d3914eb575e00300e3aaaa72b3829873ced0",
+      "poses": [
+        {
+          "name": "emote_cheer",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-emote/emote_cheer_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-emote/emote_cheer_anim.gif"
+        },
+        {
+          "name": "emote_shock",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-emote/emote_shock_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-emote/emote_shock_anim.gif"
+        },
+        {
+          "name": "emote_bow",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-emote/emote_bow_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-emote/emote_bow_anim.gif"
+        },
+        {
+          "name": "emote_pray",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-emote/emote_pray_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-emote/emote_pray_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-3-hurt",
+      "key": "actor1-3-hurt",
+      "label": "부상·무릎꿇은 붉은 갑옷 여기사 (Actor1:3)",
+      "source": "Actor1:3",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses7.png",
+      "slotIndex": 3,
+      "poseSha256": "0f38941f52091a0de6dbb15823d8ca09db2c4c44ae58bd7b92f7c57466a400a2",
+      "poses": [
+        {
+          "name": "hurt_front",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-hurt/hurt_front_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-hurt/hurt_front_anim.gif"
+        },
+        {
+          "name": "hurt_side",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-hurt/hurt_side_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-hurt/hurt_side_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-3-climb",
+      "key": "actor1-3-climb",
+      "label": "사다리 오르는 붉은 갑옷 여기사 (Actor1:3)",
+      "source": "Actor1:3",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses7.png",
+      "slotIndex": 4,
+      "poseSha256": "0a55e83b1906a6fcf020c6afa9e6496858a73b28111be6922fd98fd66dcbc1f1",
+      "poses": [
+        {
+          "name": "climb",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-climb/climb_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-climb/climb_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-3-swim",
+      "key": "actor1-3-swim",
+      "label": "수영하는 붉은 갑옷 여기사 (Actor1:3 · 4방향)",
+      "source": "Actor1:3",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses7.png",
+      "slotIndex": 5,
+      "poseSha256": "5b7a21e89efc05a6293ca19e233d6d370275a988f41e5bd04f8ecb0c332c3c13",
+      "poses": [
+        {
+          "name": "swim_up",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-swim/swim_up_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-swim/swim_up_anim.gif"
+        },
+        {
+          "name": "swim_right",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-swim/swim_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-swim/swim_right_anim.gif"
+        },
+        {
+          "name": "swim_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-swim/swim_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-swim/swim_down_anim.gif"
+        },
+        {
+          "name": "swim_left",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-swim/swim_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-swim/swim_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-3-gather",
+      "key": "actor1-3-gather",
+      "label": "쪼그려 채집·조사하는 붉은 갑옷 여기사 (Actor1:3)",
+      "source": "Actor1:3",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses7.png",
+      "slotIndex": 6,
+      "poseSha256": "c3453600c8d1c3793cf4450a9e75e09be6463a46b07b2a8044a4e0bea706c0d5",
+      "poses": [
+        {
+          "name": "gather_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-gather/gather_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-gather/gather_down_anim.gif"
+        },
+        {
+          "name": "gather_side",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-gather/gather_side_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-gather/gather_side_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-3-life",
+      "key": "actor1-3-life",
+      "label": "일상 붉은 갑옷 여기사 (Actor1:3 · 팔짱·독서)",
+      "source": "Actor1:3",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses7.png",
+      "slotIndex": 7,
+      "poseSha256": "7038cc814992e9a7ec30c2e51eb95c15f4a4034a7dbb6d2fc1241d630d8b53b4",
+      "poses": [
+        {
+          "name": "life_arms",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-life/life_arms_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-life/life_arms_anim.gif"
+        },
+        {
+          "name": "life_read_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-life/life_read_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-life/life_read_down_anim.gif"
+        },
+        {
+          "name": "life_read_right",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-life/life_read_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-life/life_read_right_anim.gif"
+        },
+        {
+          "name": "life_read_left",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-life/life_read_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-life/life_read_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-3-fish",
+      "key": "actor1-3-fish",
+      "label": "낚시하는 붉은 갑옷 여기사 (Actor1:3 · 3방향)",
+      "source": "Actor1:3",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses8.png",
+      "slotIndex": 0,
+      "poseSha256": "7766cc286c352a0c4be4683af6d9bfdfb403f7e9dc72682457efab37b8f8bb49",
+      "poses": [
+        {
+          "name": "fish_down",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-fish/fish_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-fish/fish_down_anim.gif"
+        },
+        {
+          "name": "fish_right",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-fish/fish_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-fish/fish_right_anim.gif"
+        },
+        {
+          "name": "fish_left",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-fish/fish_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-fish/fish_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-3-mine",
+      "key": "actor1-3-mine",
+      "label": "채광하는 붉은 갑옷 여기사 (Actor1:3 · 곡괭이)",
+      "source": "Actor1:3",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses8.png",
+      "slotIndex": 1,
+      "poseSha256": "a394c24961f4170fffb03b00c0b42138a24a13d2acf3b9fa7fd9beb3a78ff29d",
+      "poses": [
+        {
+          "name": "mine_down",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-mine/mine_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-mine/mine_down_anim.gif"
+        },
+        {
+          "name": "mine_right",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-mine/mine_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-mine/mine_right_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-3-chop",
+      "key": "actor1-3-chop",
+      "label": "벌목하는 붉은 갑옷 여기사 (Actor1:3 · 도끼)",
+      "source": "Actor1:3",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses8.png",
+      "slotIndex": 2,
+      "poseSha256": "fd845e2eca09362935a9049d1c8c4a095c99c3d86a5eb2f5713e4115242d47a0",
+      "poses": [
+        {
+          "name": "chop_down",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-chop/chop_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-chop/chop_down_anim.gif"
+        },
+        {
+          "name": "chop_right",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-chop/chop_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-chop/chop_right_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-3-farm",
+      "key": "actor1-3-farm",
+      "label": "농사짓는 붉은 갑옷 여기사 (Actor1:3 · 호미·물뿌리개)",
+      "source": "Actor1:3",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses8.png",
+      "slotIndex": 3,
+      "poseSha256": "30850cdcf5bd97cee9b3340822b04e112906b80aeb8046875d03eca64e0fce4c",
+      "poses": [
+        {
+          "name": "farm_hoe_down",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-farm/farm_hoe_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-farm/farm_hoe_down_anim.gif"
+        },
+        {
+          "name": "farm_hoe_right",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-farm/farm_hoe_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-farm/farm_hoe_right_anim.gif"
+        },
+        {
+          "name": "farm_water_down",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-farm/farm_water_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-farm/farm_water_down_anim.gif"
+        },
+        {
+          "name": "farm_water_right",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-farm/farm_water_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-farm/farm_water_right_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-3-craft",
+      "key": "actor1-3-craft",
+      "label": "요리·대장간 제작 붉은 갑옷 여기사 (Actor1:3)",
+      "source": "Actor1:3",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses8.png",
+      "slotIndex": 4,
+      "poseSha256": "06e3c5b722722b073ea3438a4d3e891422be95d944dee93bffabb12cde519b99",
+      "poses": [
+        {
+          "name": "craft_pan",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-craft/craft_pan_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-craft/craft_pan_anim.gif"
+        },
+        {
+          "name": "craft_hammer",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-craft/craft_hammer_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-craft/craft_hammer_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-3-carry",
+      "key": "actor1-3-carry",
+      "label": "물건 들고 걷는 붉은 갑옷 여기사 (Actor1:3 · 4방향)",
+      "source": "Actor1:3",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses8.png",
+      "slotIndex": 5,
+      "poseSha256": "bbc7c727f0461b5967f5b8452f13a44ca23bc4c90cf44fd914dea14dde3d0064",
+      "poses": [
+        {
+          "name": "carry_up",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-carry/carry_up_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-carry/carry_up_anim.gif"
+        },
+        {
+          "name": "carry_right",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-carry/carry_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-carry/carry_right_anim.gif"
+        },
+        {
+          "name": "carry_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-carry/carry_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-carry/carry_down_anim.gif"
+        },
+        {
+          "name": "carry_left",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-carry/carry_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-carry/carry_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-3-push",
+      "key": "actor1-3-push",
+      "label": "밀기 퍼즐 붉은 갑옷 여기사 (Actor1:3 · 4방향)",
+      "source": "Actor1:3",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses8.png",
+      "slotIndex": 6,
+      "poseSha256": "a9df5d658a291150e35473345a1f76b5ccb25deee29ee0b42a2b60b7d3efe88e",
+      "poses": [
+        {
+          "name": "push_up",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-push/push_up_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-push/push_up_anim.gif"
+        },
+        {
+          "name": "push_right",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-push/push_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-push/push_right_anim.gif"
+        },
+        {
+          "name": "push_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-push/push_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-push/push_down_anim.gif"
+        },
+        {
+          "name": "push_left",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-push/push_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-push/push_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-3-music",
+      "key": "actor1-3-music",
+      "label": "춤·류트 연주 붉은 갑옷 여기사 (Actor1:3)",
+      "source": "Actor1:3",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses8.png",
+      "slotIndex": 7,
+      "poseSha256": "15b7b423469b5b91b1c65e9e349c7bcd1e928e0825470beb17ad51488702992d",
+      "poses": [
+        {
+          "name": "music_dance",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-music/music_dance_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-music/music_dance_anim.gif"
+        },
+        {
+          "name": "music_lute",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-3-music/music_lute_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-3-music/music_lute_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-4-sleep",
+      "key": "actor1-4-sleep",
+      "label": "잠자는 광대모자 마법사 (Actor1:4)",
+      "source": "Actor1:4",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses9.png",
+      "slotIndex": 0,
+      "poseSha256": "99e8406a0f4e3c217d175f515e60d3a9806c32244a695167ec6c2a3190031e21",
+      "poses": [
+        {
+          "name": "supine",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-sleep/supine_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-sleep/supine_anim.gif"
+        },
+        {
+          "name": "side",
+          "width": 32,
+          "height": 24,
+          "frames": 2,
+          "orientation": "horizontal_left",
+          "rm2kCompatible": false,
+          "strip": "assets/generated/actor-poses/actor1-4-sleep/side_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-sleep/side_anim.gif"
+        },
+        {
+          "name": "sprawl",
+          "width": 32,
+          "height": 24,
+          "frames": 2,
+          "orientation": "horizontal_left",
+          "rm2kCompatible": false,
+          "strip": "assets/generated/actor-poses/actor1-4-sleep/sprawl_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-sleep/sprawl_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-4-sit",
+      "key": "actor1-4-sit",
+      "label": "앉아있는 광대모자 마법사 (Actor1:4 · 4방향)",
+      "source": "Actor1:4",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses9.png",
+      "slotIndex": 1,
+      "poseSha256": "96c41344275e880135d83c149712febdabd0eaa505332b3d95d81fcfa288b0a6",
+      "poses": [
+        {
+          "name": "sit_up",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-sit/sit_up_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-sit/sit_up_anim.gif"
+        },
+        {
+          "name": "sit_right",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-sit/sit_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-sit/sit_right_anim.gif"
+        },
+        {
+          "name": "sit_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-sit/sit_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-sit/sit_down_anim.gif"
+        },
+        {
+          "name": "sit_left",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-sit/sit_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-sit/sit_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-4-emote",
+      "key": "actor1-4-emote",
+      "label": "감정 연출 광대모자 마법사 (Actor1:4 · 만세·놀람·숙임·기도)",
+      "source": "Actor1:4",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses9.png",
+      "slotIndex": 2,
+      "poseSha256": "de5d8f68d581ace82b63a2f2013af0bb4282bc193f2cc108befbb29a374810e2",
+      "poses": [
+        {
+          "name": "emote_cheer",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-emote/emote_cheer_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-emote/emote_cheer_anim.gif"
+        },
+        {
+          "name": "emote_shock",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-emote/emote_shock_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-emote/emote_shock_anim.gif"
+        },
+        {
+          "name": "emote_bow",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-emote/emote_bow_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-emote/emote_bow_anim.gif"
+        },
+        {
+          "name": "emote_pray",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-emote/emote_pray_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-emote/emote_pray_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-4-hurt",
+      "key": "actor1-4-hurt",
+      "label": "부상·무릎꿇은 광대모자 마법사 (Actor1:4)",
+      "source": "Actor1:4",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses9.png",
+      "slotIndex": 3,
+      "poseSha256": "05201a8ce2303a5419228b135a3378242074b85dbf229f2ac1789a35ab68d768",
+      "poses": [
+        {
+          "name": "hurt_front",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-hurt/hurt_front_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-hurt/hurt_front_anim.gif"
+        },
+        {
+          "name": "hurt_side",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-hurt/hurt_side_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-hurt/hurt_side_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-4-climb",
+      "key": "actor1-4-climb",
+      "label": "사다리 오르는 광대모자 마법사 (Actor1:4)",
+      "source": "Actor1:4",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses9.png",
+      "slotIndex": 4,
+      "poseSha256": "6f69fef04cb74ace30fa100a078e8a61ec357b91ad0b58046092407e9a363fad",
+      "poses": [
+        {
+          "name": "climb",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-climb/climb_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-climb/climb_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-4-swim",
+      "key": "actor1-4-swim",
+      "label": "수영하는 광대모자 마법사 (Actor1:4 · 4방향)",
+      "source": "Actor1:4",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses9.png",
+      "slotIndex": 5,
+      "poseSha256": "a35a3d91bd515a65c2778342780e43c0cbf766766f4080a2472565ee6c5388eb",
+      "poses": [
+        {
+          "name": "swim_up",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-swim/swim_up_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-swim/swim_up_anim.gif"
+        },
+        {
+          "name": "swim_right",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-swim/swim_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-swim/swim_right_anim.gif"
+        },
+        {
+          "name": "swim_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-swim/swim_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-swim/swim_down_anim.gif"
+        },
+        {
+          "name": "swim_left",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-swim/swim_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-swim/swim_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-4-gather",
+      "key": "actor1-4-gather",
+      "label": "쪼그려 채집·조사하는 광대모자 마법사 (Actor1:4)",
+      "source": "Actor1:4",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses9.png",
+      "slotIndex": 6,
+      "poseSha256": "b3760d86ad56b4544365f9741b7eff49b0e9ca28c62c772a9c73d0cd57671521",
+      "poses": [
+        {
+          "name": "gather_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-gather/gather_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-gather/gather_down_anim.gif"
+        },
+        {
+          "name": "gather_side",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-gather/gather_side_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-gather/gather_side_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-4-life",
+      "key": "actor1-4-life",
+      "label": "일상 광대모자 마법사 (Actor1:4 · 팔짱·독서)",
+      "source": "Actor1:4",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses9.png",
+      "slotIndex": 7,
+      "poseSha256": "889dfd5f34ed891da29fe8ef370914ad8ad3381382d24750678db81aece2947e",
+      "poses": [
+        {
+          "name": "life_arms",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-life/life_arms_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-life/life_arms_anim.gif"
+        },
+        {
+          "name": "life_read_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-life/life_read_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-life/life_read_down_anim.gif"
+        },
+        {
+          "name": "life_read_right",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-life/life_read_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-life/life_read_right_anim.gif"
+        },
+        {
+          "name": "life_read_left",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-life/life_read_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-life/life_read_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-4-fish",
+      "key": "actor1-4-fish",
+      "label": "낚시하는 광대모자 마법사 (Actor1:4 · 3방향)",
+      "source": "Actor1:4",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses10.png",
+      "slotIndex": 0,
+      "poseSha256": "2519a6a351d89854de3bb1162c6e9e4036f881f6b8f17e7f89e9cbece936aabe",
+      "poses": [
+        {
+          "name": "fish_down",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-fish/fish_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-fish/fish_down_anim.gif"
+        },
+        {
+          "name": "fish_right",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-fish/fish_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-fish/fish_right_anim.gif"
+        },
+        {
+          "name": "fish_left",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-fish/fish_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-fish/fish_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-4-mine",
+      "key": "actor1-4-mine",
+      "label": "채광하는 광대모자 마법사 (Actor1:4 · 곡괭이)",
+      "source": "Actor1:4",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses10.png",
+      "slotIndex": 1,
+      "poseSha256": "8a63238146b6aadd3ab369fe294948277befb95c64d9cb1f161d1428a661c202",
+      "poses": [
+        {
+          "name": "mine_down",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-mine/mine_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-mine/mine_down_anim.gif"
+        },
+        {
+          "name": "mine_right",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-mine/mine_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-mine/mine_right_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-4-chop",
+      "key": "actor1-4-chop",
+      "label": "벌목하는 광대모자 마법사 (Actor1:4 · 도끼)",
+      "source": "Actor1:4",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses10.png",
+      "slotIndex": 2,
+      "poseSha256": "f262ec6bb2d3f19d7ff8e3d3fd759bbcced67bee91a6fb5761e93ce5e1935b96",
+      "poses": [
+        {
+          "name": "chop_down",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-chop/chop_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-chop/chop_down_anim.gif"
+        },
+        {
+          "name": "chop_right",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-chop/chop_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-chop/chop_right_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-4-farm",
+      "key": "actor1-4-farm",
+      "label": "농사짓는 광대모자 마법사 (Actor1:4 · 호미·물뿌리개)",
+      "source": "Actor1:4",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses10.png",
+      "slotIndex": 3,
+      "poseSha256": "d110035e123723b49fbc6d8f5426f99437278a8404ccaee7ee279bbdccf131c3",
+      "poses": [
+        {
+          "name": "farm_hoe_down",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-farm/farm_hoe_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-farm/farm_hoe_down_anim.gif"
+        },
+        {
+          "name": "farm_hoe_right",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-farm/farm_hoe_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-farm/farm_hoe_right_anim.gif"
+        },
+        {
+          "name": "farm_water_down",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-farm/farm_water_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-farm/farm_water_down_anim.gif"
+        },
+        {
+          "name": "farm_water_right",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-farm/farm_water_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-farm/farm_water_right_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-4-craft",
+      "key": "actor1-4-craft",
+      "label": "요리·대장간 제작 광대모자 마법사 (Actor1:4)",
+      "source": "Actor1:4",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses10.png",
+      "slotIndex": 4,
+      "poseSha256": "43ce94fc11388817afe4eec4cd67ed9dfc2399812d6b1a81468052c82a6fc884",
+      "poses": [
+        {
+          "name": "craft_pan",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-craft/craft_pan_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-craft/craft_pan_anim.gif"
+        },
+        {
+          "name": "craft_hammer",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-craft/craft_hammer_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-craft/craft_hammer_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-4-carry",
+      "key": "actor1-4-carry",
+      "label": "물건 들고 걷는 광대모자 마법사 (Actor1:4 · 4방향)",
+      "source": "Actor1:4",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses10.png",
+      "slotIndex": 5,
+      "poseSha256": "1c95d9b572685da0357957a41a5b5681e2c17a6879190162b905441487fe0ca8",
+      "poses": [
+        {
+          "name": "carry_up",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-carry/carry_up_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-carry/carry_up_anim.gif"
+        },
+        {
+          "name": "carry_right",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-carry/carry_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-carry/carry_right_anim.gif"
+        },
+        {
+          "name": "carry_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-carry/carry_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-carry/carry_down_anim.gif"
+        },
+        {
+          "name": "carry_left",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-carry/carry_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-carry/carry_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-4-push",
+      "key": "actor1-4-push",
+      "label": "밀기 퍼즐 광대모자 마법사 (Actor1:4 · 4방향)",
+      "source": "Actor1:4",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses10.png",
+      "slotIndex": 6,
+      "poseSha256": "2451cdab1c9d3648cad4d5ca62dc9556d386fd66f97223a20bf766a51c8a8da7",
+      "poses": [
+        {
+          "name": "push_up",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-push/push_up_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-push/push_up_anim.gif"
+        },
+        {
+          "name": "push_right",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-push/push_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-push/push_right_anim.gif"
+        },
+        {
+          "name": "push_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-push/push_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-push/push_down_anim.gif"
+        },
+        {
+          "name": "push_left",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-push/push_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-push/push_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-4-music",
+      "key": "actor1-4-music",
+      "label": "춤·류트 연주 광대모자 마법사 (Actor1:4)",
+      "source": "Actor1:4",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses10.png",
+      "slotIndex": 7,
+      "poseSha256": "23f7211557321db4102c63924e8b63a3ad2f5eb580022c0a84651dd34739dc27",
+      "poses": [
+        {
+          "name": "music_dance",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-music/music_dance_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-music/music_dance_anim.gif"
+        },
+        {
+          "name": "music_lute",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-4-music/music_lute_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-4-music/music_lute_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-5-sleep",
+      "key": "actor1-5-sleep",
+      "label": "잠자는 보라머리 마녀 (Actor1:5)",
+      "source": "Actor1:5",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses11.png",
+      "slotIndex": 0,
+      "poseSha256": "347ef9af886c40fa9b0e28cf7e8691b89cdb08efd28ef9ccbbb124d27be07d3a",
+      "poses": [
+        {
+          "name": "supine",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-sleep/supine_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-sleep/supine_anim.gif"
+        },
+        {
+          "name": "side",
+          "width": 32,
+          "height": 24,
+          "frames": 2,
+          "orientation": "horizontal_left",
+          "rm2kCompatible": false,
+          "strip": "assets/generated/actor-poses/actor1-5-sleep/side_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-sleep/side_anim.gif"
+        },
+        {
+          "name": "sprawl",
+          "width": 32,
+          "height": 24,
+          "frames": 2,
+          "orientation": "horizontal_left",
+          "rm2kCompatible": false,
+          "strip": "assets/generated/actor-poses/actor1-5-sleep/sprawl_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-sleep/sprawl_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-5-sit",
+      "key": "actor1-5-sit",
+      "label": "앉아있는 보라머리 마녀 (Actor1:5 · 4방향)",
+      "source": "Actor1:5",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses11.png",
+      "slotIndex": 1,
+      "poseSha256": "062c7153edffe1c33cb9cf9577b607159a1d39f2cad4b2c597e115c2232f92bc",
+      "poses": [
+        {
+          "name": "sit_up",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-sit/sit_up_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-sit/sit_up_anim.gif"
+        },
+        {
+          "name": "sit_right",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-sit/sit_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-sit/sit_right_anim.gif"
+        },
+        {
+          "name": "sit_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-sit/sit_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-sit/sit_down_anim.gif"
+        },
+        {
+          "name": "sit_left",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-sit/sit_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-sit/sit_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-5-emote",
+      "key": "actor1-5-emote",
+      "label": "감정 연출 보라머리 마녀 (Actor1:5 · 만세·놀람·숙임·기도)",
+      "source": "Actor1:5",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses11.png",
+      "slotIndex": 2,
+      "poseSha256": "cf590624396a6e962c45037ee525fc1f1ea88237e133b6348ad97f72b8b6ebf8",
+      "poses": [
+        {
+          "name": "emote_cheer",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-emote/emote_cheer_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-emote/emote_cheer_anim.gif"
+        },
+        {
+          "name": "emote_shock",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-emote/emote_shock_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-emote/emote_shock_anim.gif"
+        },
+        {
+          "name": "emote_bow",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-emote/emote_bow_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-emote/emote_bow_anim.gif"
+        },
+        {
+          "name": "emote_pray",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-emote/emote_pray_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-emote/emote_pray_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-5-hurt",
+      "key": "actor1-5-hurt",
+      "label": "부상·무릎꿇은 보라머리 마녀 (Actor1:5)",
+      "source": "Actor1:5",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses11.png",
+      "slotIndex": 3,
+      "poseSha256": "c9c0bc9239139fe4bc0e0c77e5d0701195c9baba1e08261ec94f581966f3b6ae",
+      "poses": [
+        {
+          "name": "hurt_front",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-hurt/hurt_front_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-hurt/hurt_front_anim.gif"
+        },
+        {
+          "name": "hurt_side",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-hurt/hurt_side_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-hurt/hurt_side_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-5-climb",
+      "key": "actor1-5-climb",
+      "label": "사다리 오르는 보라머리 마녀 (Actor1:5)",
+      "source": "Actor1:5",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses11.png",
+      "slotIndex": 4,
+      "poseSha256": "a117f3422d7597d12403533e32339a81ebe72c3f12a323d62774f4da16ea87fb",
+      "poses": [
+        {
+          "name": "climb",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-climb/climb_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-climb/climb_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-5-swim",
+      "key": "actor1-5-swim",
+      "label": "수영하는 보라머리 마녀 (Actor1:5 · 4방향)",
+      "source": "Actor1:5",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses11.png",
+      "slotIndex": 5,
+      "poseSha256": "71ac97ff871d5ba7b4b9faeee12c40a9c3afdab34b121edaf9cabf85b77b0289",
+      "poses": [
+        {
+          "name": "swim_up",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-swim/swim_up_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-swim/swim_up_anim.gif"
+        },
+        {
+          "name": "swim_right",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-swim/swim_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-swim/swim_right_anim.gif"
+        },
+        {
+          "name": "swim_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-swim/swim_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-swim/swim_down_anim.gif"
+        },
+        {
+          "name": "swim_left",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-swim/swim_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-swim/swim_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-5-gather",
+      "key": "actor1-5-gather",
+      "label": "쪼그려 채집·조사하는 보라머리 마녀 (Actor1:5)",
+      "source": "Actor1:5",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses11.png",
+      "slotIndex": 6,
+      "poseSha256": "bc64102df98ae1a32b966ec550a2741f292c2fd1a5723ab1cd4bef515edbedca",
+      "poses": [
+        {
+          "name": "gather_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-gather/gather_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-gather/gather_down_anim.gif"
+        },
+        {
+          "name": "gather_side",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-gather/gather_side_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-gather/gather_side_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-5-life",
+      "key": "actor1-5-life",
+      "label": "일상 보라머리 마녀 (Actor1:5 · 팔짱·독서)",
+      "source": "Actor1:5",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses11.png",
+      "slotIndex": 7,
+      "poseSha256": "d72869d4def42637109aecb4292bfd0a14eb7c7f97db3a9972348c1630cd291d",
+      "poses": [
+        {
+          "name": "life_arms",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-life/life_arms_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-life/life_arms_anim.gif"
+        },
+        {
+          "name": "life_read_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-life/life_read_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-life/life_read_down_anim.gif"
+        },
+        {
+          "name": "life_read_right",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-life/life_read_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-life/life_read_right_anim.gif"
+        },
+        {
+          "name": "life_read_left",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-life/life_read_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-life/life_read_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-5-fish",
+      "key": "actor1-5-fish",
+      "label": "낚시하는 보라머리 마녀 (Actor1:5 · 3방향)",
+      "source": "Actor1:5",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses12.png",
+      "slotIndex": 0,
+      "poseSha256": "29167ca8c3ea3041431741dfec8e575e3f46ba0522bfea8e41af2f656138db8d",
+      "poses": [
+        {
+          "name": "fish_down",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-fish/fish_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-fish/fish_down_anim.gif"
+        },
+        {
+          "name": "fish_right",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-fish/fish_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-fish/fish_right_anim.gif"
+        },
+        {
+          "name": "fish_left",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-fish/fish_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-fish/fish_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-5-mine",
+      "key": "actor1-5-mine",
+      "label": "채광하는 보라머리 마녀 (Actor1:5 · 곡괭이)",
+      "source": "Actor1:5",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses12.png",
+      "slotIndex": 1,
+      "poseSha256": "5e7e60b7dff44f0db2791662c63e6b375ca7b076bb8b7338b193a7dc0873734f",
+      "poses": [
+        {
+          "name": "mine_down",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-mine/mine_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-mine/mine_down_anim.gif"
+        },
+        {
+          "name": "mine_right",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-mine/mine_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-mine/mine_right_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-5-chop",
+      "key": "actor1-5-chop",
+      "label": "벌목하는 보라머리 마녀 (Actor1:5 · 도끼)",
+      "source": "Actor1:5",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses12.png",
+      "slotIndex": 2,
+      "poseSha256": "ce04dd54aed1115b2d7385e69ca1b3729d6b5b8f284798099c811203b7c39a2f",
+      "poses": [
+        {
+          "name": "chop_down",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-chop/chop_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-chop/chop_down_anim.gif"
+        },
+        {
+          "name": "chop_right",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-chop/chop_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-chop/chop_right_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-5-farm",
+      "key": "actor1-5-farm",
+      "label": "농사짓는 보라머리 마녀 (Actor1:5 · 호미·물뿌리개)",
+      "source": "Actor1:5",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses12.png",
+      "slotIndex": 3,
+      "poseSha256": "6976042af469ca9b65e74dcca0943fbfc2d28f3d12eaf63e97d2caa0f8971290",
+      "poses": [
+        {
+          "name": "farm_hoe_down",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-farm/farm_hoe_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-farm/farm_hoe_down_anim.gif"
+        },
+        {
+          "name": "farm_hoe_right",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-farm/farm_hoe_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-farm/farm_hoe_right_anim.gif"
+        },
+        {
+          "name": "farm_water_down",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-farm/farm_water_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-farm/farm_water_down_anim.gif"
+        },
+        {
+          "name": "farm_water_right",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-farm/farm_water_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-farm/farm_water_right_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-5-craft",
+      "key": "actor1-5-craft",
+      "label": "요리·대장간 제작 보라머리 마녀 (Actor1:5)",
+      "source": "Actor1:5",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses12.png",
+      "slotIndex": 4,
+      "poseSha256": "e9c7a19748e6c5a1c2279954abe3ff31491b27b848d79e62bc8e7003c12a7461",
+      "poses": [
+        {
+          "name": "craft_pan",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-craft/craft_pan_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-craft/craft_pan_anim.gif"
+        },
+        {
+          "name": "craft_hammer",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-craft/craft_hammer_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-craft/craft_hammer_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-5-carry",
+      "key": "actor1-5-carry",
+      "label": "물건 들고 걷는 보라머리 마녀 (Actor1:5 · 4방향)",
+      "source": "Actor1:5",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses12.png",
+      "slotIndex": 5,
+      "poseSha256": "778c761fde42b8aaf9cca981062a76200d993d59a455eff2b397fcd85ab342b0",
+      "poses": [
+        {
+          "name": "carry_up",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-carry/carry_up_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-carry/carry_up_anim.gif"
+        },
+        {
+          "name": "carry_right",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-carry/carry_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-carry/carry_right_anim.gif"
+        },
+        {
+          "name": "carry_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-carry/carry_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-carry/carry_down_anim.gif"
+        },
+        {
+          "name": "carry_left",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-carry/carry_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-carry/carry_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-5-push",
+      "key": "actor1-5-push",
+      "label": "밀기 퍼즐 보라머리 마녀 (Actor1:5 · 4방향)",
+      "source": "Actor1:5",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses12.png",
+      "slotIndex": 6,
+      "poseSha256": "98cbe409fdbd3778af9d0d68d1fe5a218c9f16ac98f5b75650fb793795f209b7",
+      "poses": [
+        {
+          "name": "push_up",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-push/push_up_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-push/push_up_anim.gif"
+        },
+        {
+          "name": "push_right",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-push/push_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-push/push_right_anim.gif"
+        },
+        {
+          "name": "push_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-push/push_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-push/push_down_anim.gif"
+        },
+        {
+          "name": "push_left",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-push/push_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-push/push_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-5-music",
+      "key": "actor1-5-music",
+      "label": "춤·류트 연주 보라머리 마녀 (Actor1:5)",
+      "source": "Actor1:5",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses12.png",
+      "slotIndex": 7,
+      "poseSha256": "82e1bed40de76bc55b246845a9bc40feb907086315868da3243ad1cdf00c9627",
+      "poses": [
+        {
+          "name": "music_dance",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-music/music_dance_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-music/music_dance_anim.gif"
+        },
+        {
+          "name": "music_lute",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-5-music/music_lute_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-5-music/music_lute_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-6-sleep",
+      "key": "actor1-6-sleep",
+      "label": "잠자는 파란 로브 마법사 (Actor1:6)",
+      "source": "Actor1:6",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses13.png",
+      "slotIndex": 0,
+      "poseSha256": "27c2b555e773b07fcc55b46594f300c2b36b1a1ccb81e84a1ee3508ba8211241",
+      "poses": [
+        {
+          "name": "supine",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-sleep/supine_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-sleep/supine_anim.gif"
+        },
+        {
+          "name": "side",
+          "width": 32,
+          "height": 24,
+          "frames": 2,
+          "orientation": "horizontal_left",
+          "rm2kCompatible": false,
+          "strip": "assets/generated/actor-poses/actor1-6-sleep/side_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-sleep/side_anim.gif"
+        },
+        {
+          "name": "sprawl",
+          "width": 32,
+          "height": 24,
+          "frames": 2,
+          "orientation": "horizontal_left",
+          "rm2kCompatible": false,
+          "strip": "assets/generated/actor-poses/actor1-6-sleep/sprawl_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-sleep/sprawl_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-6-sit",
+      "key": "actor1-6-sit",
+      "label": "앉아있는 파란 로브 마법사 (Actor1:6 · 4방향)",
+      "source": "Actor1:6",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses13.png",
+      "slotIndex": 1,
+      "poseSha256": "acb6f301b8db8d06a08d0fc8418965d8d8acb790284aeb086b4f201d1b1e893b",
+      "poses": [
+        {
+          "name": "sit_up",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-sit/sit_up_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-sit/sit_up_anim.gif"
+        },
+        {
+          "name": "sit_right",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-sit/sit_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-sit/sit_right_anim.gif"
+        },
+        {
+          "name": "sit_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-sit/sit_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-sit/sit_down_anim.gif"
+        },
+        {
+          "name": "sit_left",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-sit/sit_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-sit/sit_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-6-emote",
+      "key": "actor1-6-emote",
+      "label": "감정 연출 파란 로브 마법사 (Actor1:6 · 만세·놀람·숙임·기도)",
+      "source": "Actor1:6",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses13.png",
+      "slotIndex": 2,
+      "poseSha256": "a9811591272144b2b6b23bcc4576b3019ec3db7378416a391b0755479af071cd",
+      "poses": [
+        {
+          "name": "emote_cheer",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-emote/emote_cheer_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-emote/emote_cheer_anim.gif"
+        },
+        {
+          "name": "emote_shock",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-emote/emote_shock_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-emote/emote_shock_anim.gif"
+        },
+        {
+          "name": "emote_bow",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-emote/emote_bow_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-emote/emote_bow_anim.gif"
+        },
+        {
+          "name": "emote_pray",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-emote/emote_pray_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-emote/emote_pray_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-6-hurt",
+      "key": "actor1-6-hurt",
+      "label": "부상·무릎꿇은 파란 로브 마법사 (Actor1:6)",
+      "source": "Actor1:6",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses13.png",
+      "slotIndex": 3,
+      "poseSha256": "dab8bd4cae4785a005f47dbf127aa35cd8b3bf1e1cedc569cb6c04cb4423dac6",
+      "poses": [
+        {
+          "name": "hurt_front",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-hurt/hurt_front_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-hurt/hurt_front_anim.gif"
+        },
+        {
+          "name": "hurt_side",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-hurt/hurt_side_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-hurt/hurt_side_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-6-climb",
+      "key": "actor1-6-climb",
+      "label": "사다리 오르는 파란 로브 마법사 (Actor1:6)",
+      "source": "Actor1:6",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses13.png",
+      "slotIndex": 4,
+      "poseSha256": "07e30c7ce219d4e1e84d89d23ac61f21c2a023675d962e1f4aa0c1974f2d8cef",
+      "poses": [
+        {
+          "name": "climb",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-climb/climb_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-climb/climb_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-6-swim",
+      "key": "actor1-6-swim",
+      "label": "수영하는 파란 로브 마법사 (Actor1:6 · 4방향)",
+      "source": "Actor1:6",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses13.png",
+      "slotIndex": 5,
+      "poseSha256": "2988efa12257122e4bcce4c145e2f383cf5052e6bd74256ab00ecaac037ec9d1",
+      "poses": [
+        {
+          "name": "swim_up",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-swim/swim_up_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-swim/swim_up_anim.gif"
+        },
+        {
+          "name": "swim_right",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-swim/swim_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-swim/swim_right_anim.gif"
+        },
+        {
+          "name": "swim_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-swim/swim_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-swim/swim_down_anim.gif"
+        },
+        {
+          "name": "swim_left",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-swim/swim_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-swim/swim_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-6-gather",
+      "key": "actor1-6-gather",
+      "label": "쪼그려 채집·조사하는 파란 로브 마법사 (Actor1:6)",
+      "source": "Actor1:6",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses13.png",
+      "slotIndex": 6,
+      "poseSha256": "d08d0a7772b16bf567370bc08babad1e48c74fdb584642758d4bf8b451fe874f",
+      "poses": [
+        {
+          "name": "gather_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-gather/gather_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-gather/gather_down_anim.gif"
+        },
+        {
+          "name": "gather_side",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-gather/gather_side_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-gather/gather_side_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-6-life",
+      "key": "actor1-6-life",
+      "label": "일상 파란 로브 마법사 (Actor1:6 · 팔짱·독서)",
+      "source": "Actor1:6",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses13.png",
+      "slotIndex": 7,
+      "poseSha256": "05d849788ea92d075e5b4da2d01c0c890bbbf7593714d2289dc86cca13acdc78",
+      "poses": [
+        {
+          "name": "life_arms",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-life/life_arms_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-life/life_arms_anim.gif"
+        },
+        {
+          "name": "life_read_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-life/life_read_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-life/life_read_down_anim.gif"
+        },
+        {
+          "name": "life_read_right",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-life/life_read_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-life/life_read_right_anim.gif"
+        },
+        {
+          "name": "life_read_left",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-life/life_read_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-life/life_read_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-6-fish",
+      "key": "actor1-6-fish",
+      "label": "낚시하는 파란 로브 마법사 (Actor1:6 · 3방향)",
+      "source": "Actor1:6",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses14.png",
+      "slotIndex": 0,
+      "poseSha256": "6f27943d4296b87e3f297f63cc95645a4419508a564c8b5b8250ebb25f770ceb",
+      "poses": [
+        {
+          "name": "fish_down",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-fish/fish_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-fish/fish_down_anim.gif"
+        },
+        {
+          "name": "fish_right",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-fish/fish_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-fish/fish_right_anim.gif"
+        },
+        {
+          "name": "fish_left",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-fish/fish_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-fish/fish_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-6-mine",
+      "key": "actor1-6-mine",
+      "label": "채광하는 파란 로브 마법사 (Actor1:6 · 곡괭이)",
+      "source": "Actor1:6",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses14.png",
+      "slotIndex": 1,
+      "poseSha256": "8a312cf84f7384f0ded032b0cdc6ecca8b1407a06997a957b279a1c9a6e1ec57",
+      "poses": [
+        {
+          "name": "mine_down",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-mine/mine_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-mine/mine_down_anim.gif"
+        },
+        {
+          "name": "mine_right",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-mine/mine_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-mine/mine_right_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-6-chop",
+      "key": "actor1-6-chop",
+      "label": "벌목하는 파란 로브 마법사 (Actor1:6 · 도끼)",
+      "source": "Actor1:6",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses14.png",
+      "slotIndex": 2,
+      "poseSha256": "6cf68d271e8217ea20ddccbdd8aac1d0db3914d4e1e7f0776225816a63f929f7",
+      "poses": [
+        {
+          "name": "chop_down",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-chop/chop_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-chop/chop_down_anim.gif"
+        },
+        {
+          "name": "chop_right",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-chop/chop_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-chop/chop_right_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-6-farm",
+      "key": "actor1-6-farm",
+      "label": "농사짓는 파란 로브 마법사 (Actor1:6 · 호미·물뿌리개)",
+      "source": "Actor1:6",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses14.png",
+      "slotIndex": 3,
+      "poseSha256": "26da3f6c43dafab25bd4aab7741235ff2f25509d8a4585f2be8cf6b0b09362e5",
+      "poses": [
+        {
+          "name": "farm_hoe_down",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-farm/farm_hoe_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-farm/farm_hoe_down_anim.gif"
+        },
+        {
+          "name": "farm_hoe_right",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-farm/farm_hoe_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-farm/farm_hoe_right_anim.gif"
+        },
+        {
+          "name": "farm_water_down",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-farm/farm_water_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-farm/farm_water_down_anim.gif"
+        },
+        {
+          "name": "farm_water_right",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-farm/farm_water_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-farm/farm_water_right_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-6-craft",
+      "key": "actor1-6-craft",
+      "label": "요리·대장간 제작 파란 로브 마법사 (Actor1:6)",
+      "source": "Actor1:6",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses14.png",
+      "slotIndex": 4,
+      "poseSha256": "c55f52000a90d31a8c44d4d28132b7c6dfb740b9ba84c159c0d1445f24b312bb",
+      "poses": [
+        {
+          "name": "craft_pan",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-craft/craft_pan_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-craft/craft_pan_anim.gif"
+        },
+        {
+          "name": "craft_hammer",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-craft/craft_hammer_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-craft/craft_hammer_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-6-carry",
+      "key": "actor1-6-carry",
+      "label": "물건 들고 걷는 파란 로브 마법사 (Actor1:6 · 4방향)",
+      "source": "Actor1:6",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses14.png",
+      "slotIndex": 5,
+      "poseSha256": "4fdab95417843b585e73d8d1163873e63d707952c6e57514b26eb01c03e3f181",
+      "poses": [
+        {
+          "name": "carry_up",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-carry/carry_up_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-carry/carry_up_anim.gif"
+        },
+        {
+          "name": "carry_right",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-carry/carry_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-carry/carry_right_anim.gif"
+        },
+        {
+          "name": "carry_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-carry/carry_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-carry/carry_down_anim.gif"
+        },
+        {
+          "name": "carry_left",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-carry/carry_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-carry/carry_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-6-push",
+      "key": "actor1-6-push",
+      "label": "밀기 퍼즐 파란 로브 마법사 (Actor1:6 · 4방향)",
+      "source": "Actor1:6",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses14.png",
+      "slotIndex": 6,
+      "poseSha256": "0464d066c8ccb7cf86b6c940018634cf4d54303b881adefd106e3529a4f13f47",
+      "poses": [
+        {
+          "name": "push_up",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-push/push_up_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-push/push_up_anim.gif"
+        },
+        {
+          "name": "push_right",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-push/push_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-push/push_right_anim.gif"
+        },
+        {
+          "name": "push_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-push/push_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-push/push_down_anim.gif"
+        },
+        {
+          "name": "push_left",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-push/push_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-push/push_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-6-music",
+      "key": "actor1-6-music",
+      "label": "춤·류트 연주 파란 로브 마법사 (Actor1:6)",
+      "source": "Actor1:6",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses14.png",
+      "slotIndex": 7,
+      "poseSha256": "2010ad90a7712d9d51cf10737d33aeb10c07991b15f324f133c8984036f6e2be",
+      "poses": [
+        {
+          "name": "music_dance",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-music/music_dance_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-music/music_dance_anim.gif"
+        },
+        {
+          "name": "music_lute",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-6-music/music_lute_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-6-music/music_lute_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-7-sleep",
+      "key": "actor1-7-sleep",
+      "label": "잠자는 파란 모자 여성 마법사 (Actor1:7)",
+      "source": "Actor1:7",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses15.png",
+      "slotIndex": 0,
+      "poseSha256": "d32b57154987970a83e0f102987a5de098c9ececeedb479237041e1b67cdfc1a",
+      "poses": [
+        {
+          "name": "supine",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-sleep/supine_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-sleep/supine_anim.gif"
+        },
+        {
+          "name": "side",
+          "width": 32,
+          "height": 24,
+          "frames": 2,
+          "orientation": "horizontal_left",
+          "rm2kCompatible": false,
+          "strip": "assets/generated/actor-poses/actor1-7-sleep/side_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-sleep/side_anim.gif"
+        },
+        {
+          "name": "sprawl",
+          "width": 32,
+          "height": 24,
+          "frames": 2,
+          "orientation": "horizontal_left",
+          "rm2kCompatible": false,
+          "strip": "assets/generated/actor-poses/actor1-7-sleep/sprawl_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-sleep/sprawl_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-7-sit",
+      "key": "actor1-7-sit",
+      "label": "앉아있는 파란 모자 여성 마법사 (Actor1:7 · 4방향)",
+      "source": "Actor1:7",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses15.png",
+      "slotIndex": 1,
+      "poseSha256": "9976b7ca47780c782d35fc2f604ab191e45bb26dc6b307593abf912d243b1940",
+      "poses": [
+        {
+          "name": "sit_up",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-sit/sit_up_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-sit/sit_up_anim.gif"
+        },
+        {
+          "name": "sit_right",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-sit/sit_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-sit/sit_right_anim.gif"
+        },
+        {
+          "name": "sit_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-sit/sit_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-sit/sit_down_anim.gif"
+        },
+        {
+          "name": "sit_left",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-sit/sit_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-sit/sit_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-7-emote",
+      "key": "actor1-7-emote",
+      "label": "감정 연출 파란 모자 여성 마법사 (Actor1:7 · 만세·놀람·숙임·기도)",
+      "source": "Actor1:7",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses15.png",
+      "slotIndex": 2,
+      "poseSha256": "bdd8ccd069e247cc78408e6e35307588a4cb18bc8a1cb6f5c36150ec8f70be6b",
+      "poses": [
+        {
+          "name": "emote_cheer",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-emote/emote_cheer_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-emote/emote_cheer_anim.gif"
+        },
+        {
+          "name": "emote_shock",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-emote/emote_shock_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-emote/emote_shock_anim.gif"
+        },
+        {
+          "name": "emote_bow",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-emote/emote_bow_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-emote/emote_bow_anim.gif"
+        },
+        {
+          "name": "emote_pray",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-emote/emote_pray_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-emote/emote_pray_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-7-hurt",
+      "key": "actor1-7-hurt",
+      "label": "부상·무릎꿇은 파란 모자 여성 마법사 (Actor1:7)",
+      "source": "Actor1:7",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses15.png",
+      "slotIndex": 3,
+      "poseSha256": "89d56d005f4e4934d78fb5afbb5e13ad4eb412cb30f22ea502644b5b8f67d181",
+      "poses": [
+        {
+          "name": "hurt_front",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-hurt/hurt_front_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-hurt/hurt_front_anim.gif"
+        },
+        {
+          "name": "hurt_side",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-hurt/hurt_side_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-hurt/hurt_side_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-7-climb",
+      "key": "actor1-7-climb",
+      "label": "사다리 오르는 파란 모자 여성 마법사 (Actor1:7)",
+      "source": "Actor1:7",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses15.png",
+      "slotIndex": 4,
+      "poseSha256": "4d88807fc17d3c5fc79a4cef0f03d69b9978b92256775d90ffbf3fa557d207c4",
+      "poses": [
+        {
+          "name": "climb",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-climb/climb_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-climb/climb_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-7-swim",
+      "key": "actor1-7-swim",
+      "label": "수영하는 파란 모자 여성 마법사 (Actor1:7 · 4방향)",
+      "source": "Actor1:7",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses15.png",
+      "slotIndex": 5,
+      "poseSha256": "a704c93df4812c3b7b2b5085d1cd335f11a732ad3a39aa021c9f0e364bdb5357",
+      "poses": [
+        {
+          "name": "swim_up",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-swim/swim_up_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-swim/swim_up_anim.gif"
+        },
+        {
+          "name": "swim_right",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-swim/swim_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-swim/swim_right_anim.gif"
+        },
+        {
+          "name": "swim_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-swim/swim_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-swim/swim_down_anim.gif"
+        },
+        {
+          "name": "swim_left",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-swim/swim_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-swim/swim_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-7-gather",
+      "key": "actor1-7-gather",
+      "label": "쪼그려 채집·조사하는 파란 모자 여성 마법사 (Actor1:7)",
+      "source": "Actor1:7",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses15.png",
+      "slotIndex": 6,
+      "poseSha256": "1a8a74ce64310fd502eb65f5a49b64c761218842fb9b958fc5d6925f0c17384a",
+      "poses": [
+        {
+          "name": "gather_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-gather/gather_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-gather/gather_down_anim.gif"
+        },
+        {
+          "name": "gather_side",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-gather/gather_side_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-gather/gather_side_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-7-life",
+      "key": "actor1-7-life",
+      "label": "일상 파란 모자 여성 마법사 (Actor1:7 · 팔짱·독서)",
+      "source": "Actor1:7",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses15.png",
+      "slotIndex": 7,
+      "poseSha256": "d87cfed8ce6cdcfdf607fedda2adcf80fcf3ed76b65c408dbd91f71eb37cac17",
+      "poses": [
+        {
+          "name": "life_arms",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-life/life_arms_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-life/life_arms_anim.gif"
+        },
+        {
+          "name": "life_read_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-life/life_read_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-life/life_read_down_anim.gif"
+        },
+        {
+          "name": "life_read_right",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-life/life_read_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-life/life_read_right_anim.gif"
+        },
+        {
+          "name": "life_read_left",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-life/life_read_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-life/life_read_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-7-fish",
+      "key": "actor1-7-fish",
+      "label": "낚시하는 파란 모자 여성 마법사 (Actor1:7 · 3방향)",
+      "source": "Actor1:7",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses16.png",
+      "slotIndex": 0,
+      "poseSha256": "0603d03793fa38ef18fedae45b1145e81d728e072921b92e46470ffd8d2fbde3",
+      "poses": [
+        {
+          "name": "fish_down",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-fish/fish_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-fish/fish_down_anim.gif"
+        },
+        {
+          "name": "fish_right",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-fish/fish_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-fish/fish_right_anim.gif"
+        },
+        {
+          "name": "fish_left",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-fish/fish_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-fish/fish_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-7-mine",
+      "key": "actor1-7-mine",
+      "label": "채광하는 파란 모자 여성 마법사 (Actor1:7 · 곡괭이)",
+      "source": "Actor1:7",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses16.png",
+      "slotIndex": 1,
+      "poseSha256": "fb6c63049c0a5f2164c620da126c83c11ee54e0efba1007a28a80c41ed68ef0b",
+      "poses": [
+        {
+          "name": "mine_down",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-mine/mine_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-mine/mine_down_anim.gif"
+        },
+        {
+          "name": "mine_right",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-mine/mine_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-mine/mine_right_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-7-chop",
+      "key": "actor1-7-chop",
+      "label": "벌목하는 파란 모자 여성 마법사 (Actor1:7 · 도끼)",
+      "source": "Actor1:7",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses16.png",
+      "slotIndex": 2,
+      "poseSha256": "cd3910c82c0231e9d2eb1c59f890f8e0404ed1d3bb74622b8d79e397cd5a5c2d",
+      "poses": [
+        {
+          "name": "chop_down",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-chop/chop_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-chop/chop_down_anim.gif"
+        },
+        {
+          "name": "chop_right",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-chop/chop_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-chop/chop_right_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-7-farm",
+      "key": "actor1-7-farm",
+      "label": "농사짓는 파란 모자 여성 마법사 (Actor1:7 · 호미·물뿌리개)",
+      "source": "Actor1:7",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses16.png",
+      "slotIndex": 3,
+      "poseSha256": "118d51342fb76b17b6363f047beddd7959ec0436f63a32676aeeb179fc5b5eac",
+      "poses": [
+        {
+          "name": "farm_hoe_down",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-farm/farm_hoe_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-farm/farm_hoe_down_anim.gif"
+        },
+        {
+          "name": "farm_hoe_right",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-farm/farm_hoe_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-farm/farm_hoe_right_anim.gif"
+        },
+        {
+          "name": "farm_water_down",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-farm/farm_water_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-farm/farm_water_down_anim.gif"
+        },
+        {
+          "name": "farm_water_right",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-farm/farm_water_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-farm/farm_water_right_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-7-craft",
+      "key": "actor1-7-craft",
+      "label": "요리·대장간 제작 파란 모자 여성 마법사 (Actor1:7)",
+      "source": "Actor1:7",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses16.png",
+      "slotIndex": 4,
+      "poseSha256": "9deb29f7e2bb3e4a4f564b405d7184d198f7b9173ac51fa09b8ad5d386492200",
+      "poses": [
+        {
+          "name": "craft_pan",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-craft/craft_pan_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-craft/craft_pan_anim.gif"
+        },
+        {
+          "name": "craft_hammer",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-craft/craft_hammer_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-craft/craft_hammer_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-7-carry",
+      "key": "actor1-7-carry",
+      "label": "물건 들고 걷는 파란 모자 여성 마법사 (Actor1:7 · 4방향)",
+      "source": "Actor1:7",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses16.png",
+      "slotIndex": 5,
+      "poseSha256": "66f103a88acf7bedb8f73ed1782868f6304f542d4309cbbd60e18cd8a4f6e914",
+      "poses": [
+        {
+          "name": "carry_up",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-carry/carry_up_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-carry/carry_up_anim.gif"
+        },
+        {
+          "name": "carry_right",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-carry/carry_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-carry/carry_right_anim.gif"
+        },
+        {
+          "name": "carry_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-carry/carry_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-carry/carry_down_anim.gif"
+        },
+        {
+          "name": "carry_left",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-carry/carry_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-carry/carry_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-7-push",
+      "key": "actor1-7-push",
+      "label": "밀기 퍼즐 파란 모자 여성 마법사 (Actor1:7 · 4방향)",
+      "source": "Actor1:7",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses16.png",
+      "slotIndex": 6,
+      "poseSha256": "97dc949beeb0ab48fa43fb011fa21bfb914066cd22a691d7bea4e56e1c5d9b1a",
+      "poses": [
+        {
+          "name": "push_up",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-push/push_up_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-push/push_up_anim.gif"
+        },
+        {
+          "name": "push_right",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-push/push_right_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-push/push_right_anim.gif"
+        },
+        {
+          "name": "push_down",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-push/push_down_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-push/push_down_anim.gif"
+        },
+        {
+          "name": "push_left",
+          "width": 24,
+          "height": 32,
+          "frames": 2,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-push/push_left_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-push/push_left_anim.gif"
+        }
+      ]
+    },
+    {
+      "id": "actor1-7-music",
+      "key": "actor1-7-music",
+      "label": "춤·류트 연주 파란 모자 여성 마법사 (Actor1:7)",
+      "source": "Actor1:7",
+      "model": "gemini-4-carbon",
+      "sheetFile": "ActorPoses16.png",
+      "slotIndex": 7,
+      "poseSha256": "f5fe43cbbaddc9b95988a863b1c2f23f47f5d7f6bbe1bcbb678ee2aeb89e7292",
+      "poses": [
+        {
+          "name": "music_dance",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-music/music_dance_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-music/music_dance_anim.gif"
+        },
+        {
+          "name": "music_lute",
+          "width": 24,
+          "height": 32,
+          "frames": 3,
+          "orientation": "vertical",
+          "rm2kCompatible": true,
+          "strip": "assets/generated/actor-poses/actor1-7-music/music_lute_strip.png",
+          "gif": "assets/generated/actor-poses/actor1-7-music/music_lute_anim.gif"
+        }
+      ]
+    }
+  ]
+}

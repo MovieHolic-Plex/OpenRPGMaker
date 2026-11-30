@@ -1,7 +1,5 @@
 import type { SmallTaskPrimitive } from "./types";
 import { CORE_PRIMITIVES } from "./core/commands";
-import { EXPANSION_PRIMITIVES } from "./expansionCommands";
-import { EXPANSION_V3_PRIMITIVES } from "./expansionCommandsV3";
 import { collectSmallTaskHost } from "./host";
 import * as unit01 from "./units/01-cmd-dialogue";
 import * as unit02 from "./units/02-cmd-flow";
@@ -45,8 +43,6 @@ export const PRIMITIVE_UNITS = [
 export const PRIMITIVES: readonly SmallTaskPrimitive[] = [
   ...CORE_PRIMITIVES,
   ...PRIMITIVE_UNITS.flatMap<SmallTaskPrimitive>(unit => unit.PRIMITIVES),
-  ...EXPANSION_PRIMITIVES,
-  ...EXPANSION_V3_PRIMITIVES,
 ];
 
 export const smallTaskHost = collectSmallTaskHost(PRIMITIVE_UNITS);

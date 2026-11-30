@@ -1,0 +1,14 @@
+OPRN world-map BGM license (v1)
+
+These twelve loops are original scores written for OPRN Studio and rendered by the
+built-in synthesizer in src/assets/originalMusic.ts (scripts/content/render-worldmap-bgm.mts).
+They are not recordings of existing songs, not third-party libraries, and not Google Lyria.
+
+1. You may use, edit, remix, loop and ship these tracks in any game or interactive project,
+   free or commercial, on any platform, without paying royalties and without asking.
+2. You may use them in trailers, streams and videos that promote or show that game.
+3. You may NOT resell, re-license or redistribute the raw audio files on their own or as part
+   of a music, sound or stock library.
+4. Do not present them as a known commercial soundtrack or as composed by a third party.
+   Attribution is appreciated but not required:
+   "Music: OPRN world-map BGM (original score, built-in synthesizer)".

@@ -8,6 +8,7 @@ import type { Project } from "@/project/types";
 import {
   CAST_PORTRAIT_SETS,
   FANTASY_PEOPLE_PORTRAIT_SETS,
+  PAIRED_CHARSET_PORTRAIT_SETS,
   MODERN_PORTRAIT_EXPRESSIONS,
   MODERN_PORTRAIT_SETS,
   SHARED_PORTRAIT_ASSETS,
@@ -26,7 +27,8 @@ describe("공용 표정 세트 흉상·전신", () => {
       2432
       + MODERN_PORTRAIT_SETS.length * 2 * MODERN_PORTRAIT_EXPRESSIONS.length
       + CAST_PORTRAIT_SETS.length * SHARED_PORTRAIT_DIALOGUE_EXPRESSIONS.length
-      + FANTASY_PEOPLE_PORTRAIT_SETS.length * 2,
+      + FANTASY_PEOPLE_PORTRAIT_SETS.length * 2
+      + PAIRED_CHARSET_PORTRAIT_SETS.length * 2,
     );
     const missing = SHARED_PORTRAIT_ASSETS.filter((asset) => !existsSync(path.join("public", asset.path))).map((asset) => asset.path);
     expect(missing).toEqual([]);

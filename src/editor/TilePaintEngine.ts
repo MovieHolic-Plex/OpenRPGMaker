@@ -146,6 +146,7 @@ export class TilePaintEngine {
     this.deps.updatePointerStatus(ptr);
 
     const tool = editorState.get().tool;
+    if (tool === "wfc") return;
     const layer = editorState.get().layer;
     if (!canEditMap(mid) && toolCanMutateMap(tool)) {
       this.deps.setPaintState({ isPainting: false, lastPaintKey: "" });
@@ -817,6 +818,8 @@ export class TilePaintEngine {
       activePaletteStamp: null,
       selectedTile: pick.tile,
       layer: pick.layer,
+      // 칸 하나를 집은 것은 칸 단위로 칠하겠다는 뜻 — 상위 타일이면 「상위」로 연다.
+      ...(pick.layer === "upper" ? { upperEditUnit: "tile" as const, activeInteractivePropId: null } : {}),
       tool: "paint",
       paintShape: "pen",
     });

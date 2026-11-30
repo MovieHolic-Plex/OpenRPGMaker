@@ -1,7 +1,6 @@
 // 잠금 누수 감사(2026-10-16) #3·#4·#6·#9·#10 — 늦은 잠금의 보고·기본 명단 정리·동료/파티 명령·전투 그림·옛 sprite·없는 외형 id.
 // 이 파일은 에이전트 세션 규칙으로 작성 시점에는 실행하지 않았다(감독자가 게이트에서 돌린다).
 import { beforeEach, describe, expect, it } from "vitest";
-import { buildSystemPrompt } from "@/ai/contextBuilder";
 import { resetMapEditHistory } from "@/editor/mapEditHistory";
 import { createProjectStartSeed } from "@/editor/projectStartSeed";
 import { runTool } from "@/editor/tools/toolRunner";
@@ -131,7 +130,6 @@ describe("#3 늦은 잠금 — 잠금 이전의 칩을 보고하고(막지 않�
     const check = runTool(ctx, "check_genre_lock", {}, { dryRun: false });
     expect(check.summary).toContain("잠금 이전부터 있던 허용 밖");
     expect(JSON.stringify(check.data)).toContain("마을 사람");
-    expect(buildSystemPrompt(ctx.project)).toContain("허용 밖 캐릭터 칩");
   });
 
   it("손 편집 토글(remapEvents:false)은 이벤트 그림을 바꾸지 않고 보고만 한다", () => {

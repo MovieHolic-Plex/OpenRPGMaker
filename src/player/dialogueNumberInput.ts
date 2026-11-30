@@ -70,6 +70,7 @@ export function showNumberInput(
         role: "dialog",
         "aria-modal": "true",
         "aria-labelledby": NUMBER_INPUT_TITLE_ID,
+        "data-play-input-owner": "play-ui",
       },
     }) as HTMLFormElement;
     helpers.applyTextSettings(overlay, box, request);

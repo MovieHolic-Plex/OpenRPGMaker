@@ -1,4 +1,6 @@
 import type { GameMap, MapId, MapTreeNode, Project } from "./types";
+import { WORLD_MAP_BGM_FADE_MS, WORLD_MAP_DEFAULT_BGM_ID } from "@/assets/worldmapBgmAssets";
+import { isWorldPaceMap } from "./worldMapPace";
 
 /** 맵 BGM 해석 결과. */
 export type MapBgmResolution =
@@ -60,8 +62,14 @@ export function resolveMapBgm(
       if (resourceId && switches[entry.switchId] === true) return { kind: "play", resourceId };
     }
   }
-  const own = decide(project.maps[mapId]);
+  const here = project.maps[mapId];
+  const own = decide(here);
   if (own) return own;
+  // 곡을 안 정한 월드맵은 부모 마을 곡을 물려받지 않고 월드맵 기본곡을 튼다.
+  // mode "parent" 는 저작자가 상속을 고른 것이라 그대로 올라간다. none 은 위에서 이미 무음.
+  if (isWorldPaceMap(here) && here?.bgm?.mode !== "parent") {
+    return { kind: "play", resourceId: WORLD_MAP_DEFAULT_BGM_ID, fadeInMs: WORLD_MAP_BGM_FADE_MS };
+  }
   for (const ancestorId of mapAncestorIds(project.mapTree, mapId)) {
     const inherited = decide(project.maps[ancestorId]);
     if (inherited) return inherited;

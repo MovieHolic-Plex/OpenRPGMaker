@@ -15,14 +15,17 @@ import { mapTileSize } from "@/project/tileGeometry";
 import {
   airshipCanLand,
   boardedVehicleId,
-  parkedVehicleAt,
+  parkedVehiclesAt,
   setParkedVehicleLocation,
+  vehicleCanEnter,
   vehicleSheet,
   VEHICLE_IDS,
   vehicleCharacterIndex,
   vehicleLocation,
   type VehicleId,
 } from "@/project/vehicles";
+
+const WATERCRAFT_IDS: ReadonlySet<VehicleId> = new Set(["boat", "ship", "raft"]);
 
 type VehicleSprite = Phaser.GameObjects.Sprite;
 const vehicleSprites = new WeakMap<object, Map<VehicleId, VehicleSprite>>();
@@ -41,7 +44,10 @@ export function tryBoardVehicle(scene: PlaySceneContext): boolean {
   if (scene.moving || scene.playerHop || boardedVehicleId(scene.session)) return false;
   const project = store.getCurrent();
   for (const cell of [frontOf(scene), { x: scene.tileX, y: scene.tileY }]) {
-    const id = parkedVehicleAt(project, scene.session, scene.map.id, cell.x, cell.y);
+    // 배·대형선·뗏목은 실제 물 칸에 떠 있을 때만 탈 수 있으며, 같은 칸에 놓인 다른 탈것(예: 비행선)은 건너뛰지 않는다.
+    const id = parkedVehiclesAt(project, scene.session, scene.map.id, cell.x, cell.y).find(
+      (candidate) => !WATERCRAFT_IDS.has(candidate) || vehicleCanEnter(project, scene.map, candidate, cell.x, cell.y),
+    );
     if (!id) continue;
     const parked = scene.session.vehicle?.positions?.[id];
     scene.session.vehicle = { ...(scene.session.vehicle ?? {}), boardedId: id };

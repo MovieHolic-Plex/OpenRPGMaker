@@ -42,6 +42,9 @@ import { partyMembersKnowingSkill, partySkillContext } from "@/project/partySkil
 import { getSessionCheckpoint, restoreSessionCheckpoint, setSessionCheckpoint } from "@/player/checkpoints";
 import { nextChaseDecision, type ChaseRuntimeState } from "@/player/chaseAi";
 import { isPlayerHiding, pursuitTarget, toggleHiding } from "@/player/horrorRuntime";
+import { findActionableEventAt, findActionEventAcrossCounter } from "@/player/counterActionTarget";
+import { footprintBounds } from "@/project/footprint";
+import { resolvePlayerBody } from "@/project/playerFootprint";
 import type { AutonomousMover } from "@/player/playSceneTypes";
 import { followerPositions, recordFollowerPlayerStep, removeFollowerFromSession, resetFollowerTrailNearPlayer, resolveCompanionRules, type FollowerWorld } from "@/project/followers";
 import { npcMoveDurationMs, npcMoveIntervalMs } from "@/player/playScenePageMoveRoutes";
@@ -1197,11 +1200,21 @@ function runInteractStep(state: RunnerState, expectedEventId?: string): string |
     return null;
   }
   const delta = directionDelta(state.facing);
-  for (const target of [
-    { mapId: map.id, x: state.session.x + delta.x, y: state.session.y + delta.y },
-    { mapId: map.id, x: state.session.x, y: state.session.y },
-  ]) {
-    const event = findRuntimeEventAtInMap(state.project, map, state.session, state.eventPositions, target.x, target.y, "action");
+  const body = footprintBounds(state.session.x, state.session.y, resolvePlayerBody(state.project, state.session).footprint);
+  const frontTarget = {
+    mapId: map.id,
+    x: delta.x > 0 ? body.right + 1 : delta.x < 0 ? body.left - 1 : state.session.x,
+    y: delta.y > 0 ? body.bottom + 1 : delta.y < 0 ? body.top - 1 : state.session.y,
+  };
+  const underfootTarget = { mapId: map.id, x: state.session.x, y: state.session.y };
+  const counterScene = { map, session: state.session, eventPositions: state.eventPositions };
+  for (const [index, target] of [frontTarget, underfootTarget].entries()) {
+    const event = index === 0
+      ? findActionableEventAt(counterScene, state.project, target.x, target.y)
+        ?? findActionEventAcrossCounter(counterScene, state.project, target.x, target.y, delta)
+        ?? findRuntimeEventAtInMap(state.project, map, state.session, state.eventPositions, target.x, target.y, "action")
+      : findActionableEventAt(counterScene, state.project, target.x, target.y)
+        ?? findRuntimeEventAtInMap(state.project, map, state.session, state.eventPositions, target.x, target.y, "action");
     if (event) {
       if (expectedEventId !== undefined && event.event.id !== expectedEventId) return `Interaction target: expected ${expectedEventId}, actual ${event.event.id}`;
       delete state.failedSelection;

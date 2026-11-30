@@ -1,3 +1,4 @@
+import { isObjectEditMode } from "@/editor/objectEditMode";
 import type Phaser from "phaser";
 import { editorState, type Layer, type TileSelection } from "@/editor/editorState";
 import { createChipsetTileObject, createRawChipsetTileObject } from "@/editor/chipsetTileRender";
@@ -252,7 +253,7 @@ export function renderEditSceneTileCells(
   if (!map) return { tileObjectsUpdated: 0 };
   prepareReliefRead(map);
   const mapOnlyCapture = isMapOnlyCaptureMode();
-  const activeLayer = mapOnlyCapture ? "event" : editorState.get().layer;
+  const activeLayer = mapOnlyCapture ? "event" : presentationLayer();
   // lower 재추가가 upper 위에 올라가지 않도록 항상 lower → upper 순으로 그린다.
   // (컨테이너 분리 후에도 유지 — 같은 컨테이너 안 순서 보장은 아니지만 이웃 셀 간
   // 쿼터 합성 프레임이 낡은 조각 위에 그려지는 순서는 이 정렬이 읽기 쉽게 지켜준다.)
@@ -293,7 +294,7 @@ export function renderEditSceneTileCells(
 function renderTiles(context: EditSceneRenderContext, map: GameMap, mapOnlyCapture: boolean): number {
   const tileset = store.getCurrent().tilesets[map.tilesetId];
   if (!tileset) return 0;
-  const activeLayer = mapOnlyCapture ? "event" : editorState.get().layer;
+  const activeLayer = mapOnlyCapture ? "event" : presentationLayer();
   const window = mapOnlyCapture || !context.tileIndex || !shouldLazilyRenderEditMap(map)
     ? { minX: 0, minY: 0, maxX: map.width - 1, maxY: map.height - 1 }
     : cameraTileWindow(context.scene, map);
@@ -330,11 +331,11 @@ export function renderVisibleEditSceneTiles(
     for (let x = window.minX; x <= window.maxX; x++) {
       const lowerKey = tileIndexKey("lower", x, y);
       if (!context.tileIndex.has(lowerKey)) {
-        tileObjectsUpdated += renderTileCellLayer(context, map, editorState.get().layer, "lower", x, y).length;
+        tileObjectsUpdated += renderTileCellLayer(context, map, presentationLayer(), "lower", x, y).length;
       }
       const upperKey = tileIndexKey("upper", x, y);
       if (!context.tileIndex.has(upperKey)) {
-        tileObjectsUpdated += renderTileCellLayer(context, map, editorState.get().layer, "upper", x, y).length;
+        tileObjectsUpdated += renderTileCellLayer(context, map, presentationLayer(), "upper", x, y).length;
       }
     }
   }
@@ -342,10 +343,19 @@ export function renderVisibleEditSceneTiles(
   return { tileObjectsUpdated };
 }
 
+/**
+ * 타일 흐림 판정에 쓰는 「지금 보는 층」. 「기물」 보기는 바닥·상위 묶음을 다루므로 어느 층도 흐리지 않는다 —
+ * "objects" 는 아래 비교("upper"/"event"/"lower")에 걸리지 않아 두 층이 모두 선명하다.
+ */
+function presentationLayer(): Layer | "objects" {
+  const state = editorState.get();
+  return isObjectEditMode(state) ? "objects" : state.layer;
+}
+
 function renderTileCellLayer(
   context: EditSceneRenderContext,
   map: GameMap,
-  activeLayer: Layer,
+  activeLayer: Layer | "objects",
   layer: "lower" | "upper",
   x: number,
   y: number

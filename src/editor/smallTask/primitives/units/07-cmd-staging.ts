@@ -29,6 +29,8 @@ import { troopAfterBattleLists } from "@/project/troopAfterBattle";
 import type { AudioCommandChannel, Command, EventPage, GameMap, LightSourceAnchor, Project } from "@/project/types";
 import { commandListAt, eventName, scopedPage, updateScopedPage } from "../core/helpers";
 import { PrimitiveError, STALE_COMMAND_LIST } from "../errors";
+import { expansionPrimitivesForKinds } from "../expansionCommands";
+import { expansionV3PrimitivesForKinds } from "../expansionCommandsV3";
 import type { PrimitiveContext, SmallTaskPrimitive } from "../types";
 
 export const UNIT = "07-cmd-staging";
@@ -608,6 +610,10 @@ function makePrimitive(kind: Kind, mode: Mode): SmallTaskPrimitive {
   };
 }
 
-export const PRIMITIVES: readonly SmallTaskPrimitive[] = (Object.keys(specs) as Kind[]).flatMap(
-  kind => [makePrimitive(kind, "insert"), makePrimitive(kind, "update")],
-);
+export const PRIMITIVES: readonly SmallTaskPrimitive[] = [
+  ...(Object.keys(specs) as Kind[]).flatMap(
+    kind => [makePrimitive(kind, "insert"), makePrimitive(kind, "update")],
+  ),
+  ...expansionPrimitivesForKinds(UNIT, ["locationBanner", "impactFrame"]),
+  ...expansionV3PrimitivesForKinds(UNIT, ["bossIntroCard", "scrollingText", "crisisCountdown"]),
+];

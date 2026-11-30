@@ -10,6 +10,7 @@ import type { Project, StructureKitDef } from "@/project/types";
 
 const BASE = "test-bench", VARIANT = "test-bench-variant", VARIANT2 = "test-bench-variant-2", LONE = "test-lone";
 const PAIR_A = "test-pair-a", PAIR_B = "test-pair-b";
+const SAME = "test-same-a", SAME_B = "test-same-b", SAME_C = "test-same-c", SAME_NAME = "같은 이름 기물";
 const GAMES = Array.from({ length: 40 }, (_, n) => JSON.stringify(["project", `game-${n}`]));
 
 // 빈 프로젝트를 한 번만 만들고 시험마다 사본을 쓴다(만드는 데 1초 남짓 — 게임 열두 개를 매번 새로 만들면 CI 에서 시간 한도를 넘는다)
@@ -38,7 +39,13 @@ function buildProjectWithVariants(): { project: Project; mapId: string; tilesetI
     plain(LONE, kit("bd-prop-well_roofed")),
     // 변형이 한 장씩인 종류 둘 — 서로 따로 갈려야 한다
     plain(PAIR_A, kit("bd-prop-bench_wood")), variant(`${PAIR_A}-v`, kit("bd-prop-flowerbox_long"), PAIR_A),
-    plain(PAIR_B, kit("bd-prop-bench_wood")), variant(`${PAIR_B}-v`, kit("bd-prop-flowerbed"), PAIR_B)];
+    plain(PAIR_B, kit("bd-prop-bench_wood")), variant(`${PAIR_B}-v`, kit("bd-prop-flowerbed"), PAIR_B),
+    // 표시 이름·설명·태그가 같고 variantOf 가 없는 세 장 — 원본 id 로 찍으면 자리마다 갈린다
+    { ...plain(SAME, kit("bd-prop-bench_wood")), name: SAME_NAME, ai: { ...aiOf(kit("bd-prop-bench_wood")), description: "같은 이름 기물 시험 그림", tags: ["same-name"] } },
+    { ...plain(SAME_B, kit("bd-prop-flowerbox_long")), name: SAME_NAME, ai: { ...aiOf(kit("bd-prop-flowerbox_long")), description: "같은 이름 기물 시험 그림", tags: ["same-name"] } },
+    { ...plain(SAME_C, kit("bd-prop-flowerbed")), name: SAME_NAME, ai: { ...aiOf(kit("bd-prop-flowerbed")), description: "같은 이름 기물 시험 그림", tags: ["same-name"] } },
+    // 이름은 같고 설명이 다르면(같은 칸 크기) 가족이 아니다
+    { ...plain("test-same-other", kit("bd-prop-bench_wood")), name: SAME_NAME, ai: { ...aiOf(kit("bd-prop-bench_wood")), description: "다른 설명의 같은 이름", tags: ["same-name"] } }];
   return { project, mapId, tilesetId };
 }
 const upperAt = (project: Project, mapId: string, x: number, y: number) => project.maps[mapId]!.upperTiles[y * project.maps[mapId]!.width + x];
@@ -133,4 +140,78 @@ describe("킷 변형 고르기", () => {
       expect((res.data as { objectId?: string }).objectId).toBe(expected.id);
     }
   }, 60_000);
+
+  it("같은 이름 가족: 원본 id 만 자리마다 갈리고, 같은 열쇠·같은 자리는 같은 그림 · 변형 id 는 그대로", () => {
+    const { project, tilesetId } = projectWithVariants();
+    const ts = project.tilesets[tilesetId]!;
+    const a = ts.structureKits!.find((k) => k.id === SAME)!;
+    const b = ts.structureKits!.find((k) => k.id === SAME_B)!;
+    const c = ts.structureKits!.find((k) => k.id === SAME_C)!;
+    expect(kitVariants(ts, SAME).map((k) => k.id)).toEqual([SAME_B, SAME_C]);
+    expect(kitVariants(ts, SAME_B)).toEqual([]);
+    expect(kitVariants(ts, SAME_C)).toEqual([]);
+    expect(kitVariants(ts, "test-same-other")).toEqual([]);
+    const key = GAMES[3]!;
+    expect(lookKit(ts, ts.structureKits!.find((k) => k.id === "test-same-other")!, key, "map|4|4").id).toBe("test-same-other");
+    expect(lookKit(ts, a, key, "map|4|4").id).toBe(lookKit(ts, a, key, "map|4|4").id);
+    expect(lookKit(ts, a, key)).toBe(lookKit(ts, a, key)); // 자리 없으면 킷마다 한 장
+    expect(lookKit(ts, a)).toBe(a);
+    for (const k of GAMES) {
+      expect(lookKit(ts, b, k, "map|4|4")).toBe(b);
+      expect(lookKit(ts, c, k, "map|8|8")).toBe(c);
+    }
+    const sites = Array.from({ length: 24 }, (_, n) => `map|${n * 3}|${n}`);
+    const picks = sites.map((site) => lookKit(ts, a, key, site).id);
+    expect(sites.map((site) => lookKit(ts, a, key, site).id)).toEqual(picks);
+    expect(new Set(picks)).toEqual(new Set([SAME, SAME_B, SAME_C]));
+    // 열쇠가 바뀌어도 같은 자리의 결과는 결정적이다
+    const other = GAMES[8]!;
+    expect(lookKit(ts, a, other, "map|4|4").id).toBe(lookKit(ts, a, other, "map|4|4").id);
+  });
+
+  it("stamp_object·stamp_tileset_object: 같은 이름 가족은 한 요청의 자리마다 갈리고, 같은 자리는 반복해도 같다", () => {
+    const { project, mapId, tilesetId } = projectWithVariants();
+    const ctx = { project, currentMapId: mapId, assistantRun: true, lookKey: GAMES[5]! };
+    const ts = project.tilesets[tilesetId]!;
+    const base = ts.structureKits!.find((k) => k.id === SAME)!;
+    const spots = [{ x: 4, y: 4 }, { x: 8, y: 4 }, { x: 12, y: 4 }, { x: 4, y: 8 }, { x: 8, y: 8 }, { x: 12, y: 8 }];
+    const seen = new Set<string>();
+    for (const spot of spots) {
+      const expected = lookKit(ts, base, ctx.lookKey, `${mapId}|${spot.x}|${spot.y}`);
+      expect(runTool(ctx, "stamp_object", { objectId: `kit:${tilesetId}/${SAME}`, mapId, x: spot.x, y: spot.y }).ok).toBe(true);
+      expect(upperAt(ctx.project, mapId, spot.x, spot.y)).toBe(expected.rows[0]!.upperTiles![0]);
+      seen.add(expected.id);
+    }
+    expect(seen.size).toBeGreaterThan(1);
+    // 같은 자리에 다시 찍으면(덮어쓰기) 같은 그림
+    const first = lookKit(ts, base, ctx.lookKey, `${mapId}|4|4`);
+    expect(runTool(ctx, "stamp_object", { objectId: `kit:${tilesetId}/${SAME}`, mapId, x: 4, y: 4, onOverlap: "replace" }).ok).toBe(true);
+    expect(upperAt(ctx.project, mapId, 4, 4)).toBe(first.rows[0]!.upperTiles![0]);
+    // 변형 id 를 직접 대면 갈아 끼우지 않는다
+    expect(runTool(ctx, "stamp_object", { objectId: `kit:${tilesetId}/${SAME_B}`, mapId, x: 16, y: 4 }).ok).toBe(true);
+    expect(upperAt(ctx.project, mapId, 16, 4)).toBe(ts.structureKits!.find((k) => k.id === SAME_B)!.rows[0]!.upperTiles![0]);
+    // stamp_tileset_object 의 site 는 at ?? base 좌표(맨 아래 줄). 높이 1이면 at 과 base 가 같다.
+    const named = runTool(ctx, "stamp_tileset_object", { mapId, objectId: SAME, base: { x: 16, y: 10 } });
+    expect(named.ok, named.summary).toBe(true);
+    const expectedNamed = lookKit(ts, base, ctx.lookKey, `${mapId}|16|10`);
+    expect((named.data as { objectId?: string }).objectId).toBe(expectedNamed.id);
+    expect(upperAt(ctx.project, mapId, 16, 10)).toBe(expectedNamed.rows[0]!.upperTiles![0]);
+  }, 60_000);
+
+  it("집 벌이 덮는 킷은 이름·설명·태그를 맞춰도 같은 이름 가족이 아니다", () => {
+    const { project, tilesetId } = projectWithVariants();
+    expect(tilesetId).toBe("beodeul_city");
+    const ts = project.tilesets[tilesetId]!;
+    const a = ts.structureKits!.find((k) => k.id === "bd-house-h101_0")!;
+    const b = ts.structureKits!.find((k) => k.id === "bd-house-h102_0")!;
+    expect(a).toBeDefined();
+    expect(b).toBeDefined();
+    // 설명·태그를 같게 맞춰도 집 벌 표가 이미 그림을 맡고 있으면 킷 id 는 그대로다
+    b.ai = { ...b.ai!, description: a.ai?.description ?? "", tags: [...(a.ai?.tags ?? [])] };
+    expect(a.name).toBe(b.name);
+    expect(kitVariants(ts, a.id)).toEqual([]);
+    const key = GAMES[3]!;
+    expect(lookKit(ts, a, key, "map|4|26")).toBe(a);
+    expect(lookKit(ts, b, key, "map|4|26")).toBe(b);
+  });
 });

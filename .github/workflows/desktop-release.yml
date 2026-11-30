@@ -381,10 +381,14 @@ jobs:
       - name: 데스크톱 패키지 압축
         if: steps.preflight.outputs.needed == 'true'
         env:
-          # 30분 고속 릴리스용: 레벨 1(고속 LZMA2) + 40코어 mdc2-heavy 배분(win-nsis 20 · win-portable 12 · AppImage mksquashfs 16).
+          # 고속 릴리스용: 레벨 1(고속 LZMA2) + 40코어 mdc2-heavy 단계별 최대 활용.
+          # 1단계(t=0~90s): win-nsis(24) + AppImage mksquashfs(16) = 40코어 정확 배분.
+          # 2단계(nsis 완료 후): win-portable 은 doPack 없이 7za 만 실행되므로 유휴 코어를 모아 32스레드로 단축.
           ELECTRON_BUILDER_COMPRESSION_LEVEL: 1
-          SEVENZIP_MEMUSE: 2g
-          SEVENZIP_THREADS: 16
+          SEVENZIP_MEMUSE: 4g
+          SEVENZIP_THREADS: 24
+          SEVENZIP_NSIS_THREADS: 24
+          SEVENZIP_PORTABLE_THREADS: 32
           MKSQUASHFS_GZIP_LEVEL: 3
           MKSQUASHFS_THREADS: 16
         run: |
@@ -403,29 +407,62 @@ jobs:
           cat > "$wrapper" << 'EOF'
           #!/bin/sh
           set -eu
-          limit=${SEVENZIP_MEMUSE:-2g}
+          limit=${SEVENZIP_MEMUSE:-4g}
           cmd=${1:-}
           if [ "$cmd" = "a" ] || [ "$cmd" = "u" ]; then
             shift
+            # --win nsis portable 통합 실행에서 portable 이 동일 win-unpacked 를 다시 압축(-2.nsis.7z)할 때,
+            # 직전 nsis 가 만든 동일 아키텍처 .nsis.7z(LZMA2+BCJ, portable.nsi 도 동일 Nsis7z 디코더 사용, 크기 차이 0.2%)를
+            # reflink 복사해 약 68초짜리 중복 7za 압축을 생략한다.
+            if [ "$cmd" = "a" ] && [ "${SEVENZIP_REUSE_NSIS_ARCHIVE:-}" = "1" ]; then
+              out_archive=""
+              has_dot_src=0
+              for a in "$@"; do
+                case "$a" in
+                  -*) ;;
+                  *-2.nsis.7z) [ -z "$out_archive" ] && out_archive="$a" ;;
+                  .) has_dot_src=1 ;;
+                esac
+              done
+              if [ -n "$out_archive" ] && [ "$has_dot_src" = 1 ] && [ ! -e "$out_archive" ]; then
+                base_archive="${out_archive%-2.nsis.7z}.nsis.7z"
+                if [ -s "$base_archive" ]; then
+                  cp --reflink=auto "$base_archive" "$out_archive"
+                  exit 0
+                fi
+              fi
+            fi
             # NSIS 차등 패키지(differentialPackage: true)가 -mx=1 위에 -md=1m 을 고정해 7za 가 3.3× 느려진다(실측).
             # SEVENZIP_DICT_OVERRIDE=256k 를 주면 동일 LZMA2(-ms=off -mf=BCJ)로 Nsis7z·blockmap·차등 업데이트를 그대로 유지하면서
             # 압축 시간을 1/3 로 줄이고 설치판 크기는 ~+0.8%(~5MB)만 늘어난다.
-            if [ -n "${SEVENZIP_DICT_OVERRIDE:-}" ]; then
-              first=1
-              for a in "$@"; do
-                if [ "$first" = 1 ]; then
-                  set --
-                  first=0
-                fi
-                case "$a" in
-                  -md=*) set -- "$@" "-md=${SEVENZIP_DICT_OVERRIDE}" ;;
-                  *) set -- "$@" "$a" ;;
-                esac
-              done
+            # --win nsis portable 통합 실행에서는 nsis(-md=*) 완료 후 portable 이 순차 실행되므로 스레드를 단계별로 다르게 준다.
+            is_nsis_diff=0
+            for a in "$@"; do
+              case "$a" in
+                -md=*) is_nsis_diff=1; break ;;
+              esac
+            done
+            if [ "$is_nsis_diff" = 1 ]; then
+              threads=${SEVENZIP_NSIS_THREADS:-${SEVENZIP_THREADS:-2}}
+              if [ -n "${SEVENZIP_DICT_OVERRIDE:-}" ]; then
+                first=1
+                for a in "$@"; do
+                  if [ "$first" = 1 ]; then
+                    set --
+                    first=0
+                  fi
+                  case "$a" in
+                    -md=*) set -- "$@" "-md=${SEVENZIP_DICT_OVERRIDE}" ;;
+                    *) set -- "$@" "$a" ;;
+                  esac
+                done
+              fi
+            else
+              threads=${SEVENZIP_PORTABLE_THREADS:-${SEVENZIP_THREADS:-2}}
             fi
             # 26.18 의 번들 7-Zip 은 메모리 상한을 지원한다. 구형 시스템 7z 는 스레드만 제한한다.
             if [ "${OPRN_7ZIP_MEMCAP:-}" = true ] || [ "${OPRN_7ZIP##*/}" = 7zz ]; then
-              exec "$OPRN_7ZIP" "$cmd" "-mmemuse=$limit" "-mmt=${SEVENZIP_THREADS:-2}" "$@"
+              exec "$OPRN_7ZIP" "$cmd" "-mmemuse=$limit" "-mmt=$threads" "$@"
             fi
             exec "$OPRN_7ZIP" "$cmd" -mmt=2 "$@"
           fi
@@ -511,10 +548,11 @@ jobs:
               appimage_tools_env=(APPIMAGE_TOOLS_PATH="$fast_appimage")
             fi
           fi
-          # AppImage · Windows NSIS · Windows Portable 세 타깃을 mdc2-heavy(40코어)에서 격리된 출력·TMPDIR 로 동시에 굽는다.
-          # 각 타깃이 전체 electron-builder 수명주기(doPack → afterPack → app-update.yml → blockmap → latest*.yml)를 그대로 탄다.
-          rm -rf dist-packages dist-packages-linux dist-packages-win-nsis dist-packages-win-portable
-          mkdir -p "$RUNNER_TEMP/eb-linux" "$RUNNER_TEMP/eb-win-nsis" "$RUNNER_TEMP/eb-win-portable"
+          # Linux AppImage 와 Windows(NSIS + Portable 통합)를 mdc2-heavy(40코어)에서 격리된 출력·TMPDIR 로 동시에 굽는다.
+          # Windows 는 --win nsis portable 한 프로세스로 묶어 doPack(Electron zip·app.asar·rcedit·app-update.yml)을 1회만 수행하고,
+          # 1단계 nsis(24스레드)+AppImage(16스레드)=40코어, 2단계 portable(32스레드)로 유휴 코어 없이 압축한다.
+          rm -rf dist-packages dist-packages-linux dist-packages-win dist-packages-win-nsis dist-packages-win-portable
+          mkdir -p "$RUNNER_TEMP/eb-linux" "$RUNNER_TEMP/eb-win"
 
           (
             t0=$SECONDS
@@ -529,33 +567,21 @@ jobs:
 
           (
             t0=$SECONDS
-            export TMPDIR="$RUNNER_TEMP/eb-win-nsis"
-            SEVENZIP_THREADS=20 SEVENZIP_DICT_OVERRIDE=256k ELECTRON_BUILDER_7ZIP_PATH="$wrapper" npx --no-install electron-builder \
+            export TMPDIR="$RUNNER_TEMP/eb-win"
+            SEVENZIP_REUSE_NSIS_ARCHIVE=1 SEVENZIP_DICT_OVERRIDE=256k ELECTRON_BUILDER_7ZIP_PATH="$wrapper" npx --no-install electron-builder \
               --config scripts/electron-builder.config.mjs --publish never \
-              --win nsis --x64 \
-              -c.directories.output=dist-packages-win-nsis \
+              --win nsis portable --x64 \
+              -c.directories.output=dist-packages-win \
               '-c.nsis.artifactName=OPRN.Studio-Setup-${version}.${ext}'
-            echo "[timing] win nsis: $((SECONDS - t0))s"
-          ) > "$RUNNER_TEMP/eb-win-nsis.log" 2>&1 &
-          pid_nsis=$!
-
-          (
-            t0=$SECONDS
-            export TMPDIR="$RUNNER_TEMP/eb-win-portable"
-            SEVENZIP_THREADS=12 ELECTRON_BUILDER_7ZIP_PATH="$wrapper" npx --no-install electron-builder \
-              --config scripts/electron-builder.config.mjs --publish never \
-              --win portable --x64 \
-              -c.directories.output=dist-packages-win-portable
-            echo "[timing] win portable: $((SECONDS - t0))s"
-          ) > "$RUNNER_TEMP/eb-win-portable.log" 2>&1 &
-          pid_portable=$!
+            echo "[timing] win nsis+portable: $((SECONDS - t0))s"
+          ) > "$RUNNER_TEMP/eb-win.log" 2>&1 &
+          pid_win=$!
 
           status=0
           wait "$pid_linux" || { echo "::error::Linux AppImage 패키징 실패"; status=1; }
-          wait "$pid_nsis" || { echo "::error::Windows NSIS 패키징 실패"; status=1; }
-          wait "$pid_portable" || { echo "::error::Windows Portable 패키징 실패"; status=1; }
+          wait "$pid_win" || { echo "::error::Windows NSIS+Portable 패키징 실패"; status=1; }
 
-          for target in linux win-nsis win-portable; do
+          for target in linux win; do
             echo "::group::electron-builder ($target)"
             cat "$RUNNER_TEMP/eb-$target.log"
             echo "::endgroup::"
@@ -567,13 +593,11 @@ jobs:
           for f in dist-packages-linux/*.AppImage dist-packages-linux/latest-linux.yml; do
             mv -- "$f" dist-packages/
           done
-          for f in dist-packages-win-nsis/OPRN.Studio-Setup-*.exe dist-packages-win-nsis/OPRN.Studio-Setup-*.exe.blockmap dist-packages-win-nsis/latest.yml; do
+          for f in dist-packages-win/*.exe dist-packages-win/OPRN.Studio-Setup-*.exe.blockmap dist-packages-win/latest.yml; do
+            [[ "$(basename "$f")" == *.__uninstaller.exe ]] && continue
             mv -- "$f" dist-packages/
           done
-          for f in dist-packages-win-portable/*.exe; do
-            mv -- "$f" dist-packages/
-          done
-          rm -rf dist-packages-linux dist-packages-win-nsis dist-packages-win-portable
+          rm -rf dist-packages-linux dist-packages-win
 
       # 시험 빌드는 여기서 끝난다: 형식(설치판은 NSIS 설치기, portable 은 스플래시를 품은 자기 해제 exe)과 크기를 남긴다.
       - name: 시험 빌드 산출물 보고

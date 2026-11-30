@@ -1,4 +1,10 @@
 import { eventSmallTask } from "@/editor/smallTask/capsule";
+import {
+  cancelEventAiRuns,
+  dismissEventAiStatus,
+  eventAiBadgeForEvent,
+  subscribeEventAiStatus,
+} from "@/editor/eventAiStatus";
 import "@/styles/event/index.css";
 import { preloadRuntimeStyles } from "@/app/runtimeStyles";
 import { warmEditorPickerAssets } from "@/assets/editorAssetWarmup";
@@ -628,6 +634,10 @@ function openDraftEventEditorModal(request: OpenEventEditorRequest): void {
     refreshModalFooterStatus(footer, request);
     refreshModalHeaderSaveState(header, footer);
   });
+  const unsubscribeAiStatus = subscribeEventAiStatus(() => {
+    refreshModalHeaderAiBadge(header, request.mapId, request.eventId);
+  });
+  refreshModalHeaderAiBadge(header, request.mapId, request.eventId);
   const checkpointTimer = globalThis.setInterval(() => {
     const diff = eventDraftDiffById(store.getCurrent(), request.mapId, request.eventId);
     if (diff && diff.changes.length > 0) checkpointEventDraft(request.mapId, request.eventId);
@@ -669,6 +679,12 @@ function openDraftEventEditorModal(request: OpenEventEditorRequest): void {
     unsubscribeEditor();
     unsubscribeViewLevel();
     unsubscribeAutoSave();
+    unsubscribeAiStatus();
+    const openAiPop = header.querySelector<HTMLElement>('[data-testid="event-editor-ai-status-pop"]');
+    if (openAiPop && !openAiPop.hidden) {
+      openAiPop.hidden = true;
+      unregisterModal(openAiPop);
+    }
     if (!saved) discardEventDraft(request.mapId, request.eventId);
     // Let all child cleanup listeners run while the parent remains attached.
     queueMicrotask(() => backdrop.remove());
@@ -934,10 +950,47 @@ function renderModalHeader(
   }) as HTMLDetailsElement;
   bindDetailsEscape(headerMore);
 
+  const aiStatusPop = el("section", {
+    class: "event-editor-ai-status-pop",
+    attrs: { role: "dialog", "aria-label": "이벤트 AI 상태", hidden: "" },
+    dataset: { testid: "event-editor-ai-status-pop" },
+  });
+  const closeAiStatusPop = (restoreFocus = false): void => {
+    if (aiStatusPop.hidden) return;
+    aiStatusPop.hidden = true;
+    aiBadge.setAttribute("aria-expanded", "false");
+    unregisterModal(aiStatusPop);
+    if (restoreFocus && !aiBadge.hidden && aiBadge.isConnected) aiBadge.focus({ preventScroll: true });
+  };
+  const aiBadge = el("button", {
+    class: "event-editor-ai-badge",
+    attrs: { type: "button", hidden: "", translate: "no", "aria-haspopup": "dialog", "aria-expanded": "false" },
+    dataset: { testid: "event-editor-ai-badge" },
+    on: {
+      click: (event) => {
+        event.stopPropagation();
+        const badge = eventAiBadgeForEvent(mapId, eventId);
+        if (!badge) { closeAiStatusPop(); return; }
+        if (!aiStatusPop.hidden) { closeAiStatusPop(true); return; }
+        populateModalHeaderAiStatusPop(aiStatusPop, badge, mapId, eventId, () => closeAiStatusPop(true));
+        aiStatusPop.hidden = false;
+        aiBadge.setAttribute("aria-expanded", "true");
+        registerModal(aiStatusPop, () => closeAiStatusPop(true));
+        (aiStatusPop.querySelector<HTMLElement>('[data-testid="event-editor-ai-stop"]')
+          ?? aiStatusPop.querySelector<HTMLElement>("button"))?.focus({ preventScroll: true });
+      },
+    },
+  }) as HTMLButtonElement;
+  const aiBadgeWrap = el("div", {
+    class: "event-editor-ai-badge-wrap",
+    children: [aiBadge, aiStatusPop],
+  });
+
   const header = el("header", {
     class: "event-editor-modal-header",
     dataset: { testid: "event-editor-titlebar" },
     children: [
+      aiBadgeWrap,
       el("label", {
         class: "event-editor-name-field",
         children: [
@@ -1008,6 +1061,113 @@ function renderModalHeader(
     ],
   });
   return header;
+}
+
+function populateModalHeaderAiStatusPop(
+  pop: HTMLElement,
+  badge: NonNullable<ReturnType<typeof eventAiBadgeForEvent>>,
+  mapId: MapId,
+  eventId: string,
+  closePop: () => void,
+): void {
+  const focusedTestId = document.activeElement instanceof HTMLElement && pop.contains(document.activeElement)
+    ? document.activeElement.dataset.testid
+    : undefined;
+  const stateText =
+    badge.state === "running"
+      ? (badge.queuedCount > 0 ? `실행 ${badge.runningCount} · 대기 ${badge.queuedCount}` : `AI ${badge.runningCount}개 실행 중`)
+      : badge.state === "queued"
+        ? `AI ${badge.queuedCount}개 대기 중`
+        : badge.state === "error"
+          ? "실패"
+          : "완료";
+  const list = el("ul", {
+    class: "event-editor-ai-status-list",
+    children: badge.runs.map((run) => el("li", {
+      class: "event-editor-ai-status-item",
+      children: [
+        el("span", { class: "event-editor-ai-status-prompt", text: run.prompt || "이벤트 AI" }),
+        el("span", {
+          class: "event-editor-ai-status-sub",
+          text: run.state === "error"
+            ? (run.error || "요청을 처리하지 못했어요.")
+            : run.stage || (run.state === "running" ? "작업 중…" : run.state === "queued" ? "대기 중" : "완료"),
+        }),
+      ],
+    })),
+  });
+  const actions = el("div", { class: "event-editor-ai-status-actions" });
+  if (badge.activeCount > 0) {
+    actions.append(el("button", {
+      class: "btn small",
+      attrs: { type: "button" },
+      dataset: { testid: "event-editor-ai-stop" },
+      text: "중단",
+      on: { click: () => { cancelEventAiRuns(mapId, eventId); closePop(); } },
+    }));
+  } else {
+    actions.append(el("button", {
+      class: "btn small",
+      attrs: { type: "button" },
+      dataset: { testid: "event-editor-ai-dismiss" },
+      text: "치우기",
+      on: { click: () => { dismissEventAiStatus(mapId, eventId); closePop(); } },
+    }));
+  }
+  actions.append(el("button", {
+    class: "btn small ghost",
+    attrs: { type: "button" },
+    dataset: { testid: "event-editor-ai-close" },
+    text: "닫기",
+    on: { click: () => closePop() },
+  }));
+  pop.replaceChildren(
+    el("div", {
+      class: "event-editor-ai-status-head",
+      children: [el("strong", { text: "이벤트 AI" }), el("span", { text: stateText })],
+    }),
+    list,
+    actions,
+  );
+  if (focusedTestId) {
+    (pop.querySelector<HTMLElement>(`[data-testid="${focusedTestId}"]`)
+      ?? pop.querySelector<HTMLElement>('[data-testid="event-editor-ai-close"]')
+      ?? pop.querySelector<HTMLElement>("button"))?.focus({ preventScroll: true });
+  }
+}
+
+function refreshModalHeaderAiBadge(header: HTMLElement, mapId: MapId, eventId: string): void {
+  const node = header.querySelector<HTMLButtonElement>('[data-testid="event-editor-ai-badge"]');
+  const pop = header.querySelector<HTMLElement>('[data-testid="event-editor-ai-status-pop"]');
+  if (!node) return;
+  const badge = eventAiBadgeForEvent(mapId, eventId);
+  if (!badge) {
+    node.hidden = true;
+    node.textContent = "";
+    node.setAttribute("aria-expanded", "false");
+    delete node.dataset.state;
+    delete node.dataset.count;
+    if (pop && !pop.hidden) {
+      pop.hidden = true;
+      unregisterModal(pop);
+    }
+    return;
+  }
+  node.hidden = false;
+  node.textContent = badge.text;
+  node.dataset.state = badge.state;
+  node.dataset.count = String(badge.activeCount);
+  node.style.setProperty("--event-ai-tone", badge.toneCss);
+  node.title = badge.title;
+  node.setAttribute("aria-label", badge.title);
+  if (pop && !pop.hidden) {
+    populateModalHeaderAiStatusPop(pop, badge, mapId, eventId, () => {
+      pop.hidden = true;
+      node.setAttribute("aria-expanded", "false");
+      unregisterModal(pop);
+      if (!node.hidden && node.isConnected) node.focus({ preventScroll: true });
+    });
+  }
 }
 
 /**
@@ -1424,7 +1584,9 @@ export function installFocusTrap(backdropEl: HTMLElement, windowEl: HTMLElement)
     dirty = false;
   };
   const trap = (event: KeyboardEvent): void => {
-    if (event.key !== "Tab" || !isTopModal(backdropEl)) return;
+    const aiPop = windowEl.querySelector<HTMLElement>('[data-testid="event-editor-ai-status-pop"]');
+    const owningTop = isTopModal(backdropEl) || Boolean(aiPop && !aiPop.hidden && isTopModal(aiPop));
+    if (event.key !== "Tab" || !owningTop) return;
     if (observer?.takeRecords().length) dirty = true;
     // Without observer support, recompute rather than use stale boundaries.
     if (dirty || !observer || (first && !usable(first)) || (last && !usable(last))) refresh();
@@ -1443,13 +1605,14 @@ export function installFocusTrap(backdropEl: HTMLElement, windowEl: HTMLElement)
   return () => { doc.removeEventListener("keydown", trap, true); observer?.disconnect(); view?.removeEventListener("resize", invalidate); };
 }
 function focusFirstDialogControl(root: HTMLElement): void {
-  const first = root.querySelector<HTMLElement>(
+  const candidates = root.querySelectorAll<HTMLElement>(
     ".event-editor-modal-body input:not(:disabled), " +
       ".event-editor-modal-body select:not(:disabled), " +
       ".event-editor-modal-body textarea:not(:disabled), " +
       ".event-editor-modal-body button:not(:disabled), " +
       "button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled)"
   );
+  const first = Array.from(candidates).find((node) => !node.hidden && !node.closest("[hidden]"));
   if (first instanceof HTMLElement) first.focus({ preventScroll: true });
   root.scrollTo({ left: 0, top: 0 });
 }

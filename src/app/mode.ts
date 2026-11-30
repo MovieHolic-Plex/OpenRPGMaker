@@ -667,6 +667,8 @@ export async function startEditGame(parent: HTMLElement): Promise<Phaser.Game> {
     DESTROY: CoreEvents.DESTROY,
     VISIBLE: CoreEvents.VISIBLE,
     RESUME: CoreEvents.RESUME,
+    // 시험용 가짜 Phaser 에는 Scale.Events 가 없을 수 있다 — 없으면 게이트가 크기 보정을 걸지 않는다.
+    SCALE_RESIZE: PhaserRuntime.Scale.Events?.RESIZE,
   });
   game?.destroy(true);
   game = next;

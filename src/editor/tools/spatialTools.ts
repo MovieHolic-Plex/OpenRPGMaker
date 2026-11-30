@@ -19,14 +19,25 @@ import { resolveSpatialDesign } from "@/project/spatial/resolve";
 import type { Project } from "@/project/types";
 import type { SpatialAuthoringDocument, SpatialConnection, SpatialId, SpatialOccurrence } from "@/project/spatial/types";
 import { authorizeSpatialToolChange, consumeSpatialToolPreview, issueSpatialToolPreview } from "./spatialToolState";
-import { collapseVariants, formatCounts, describeObjectFilter, matchesObjectFilter, matchesPlace, objectQueryRank, parseObjectFilter, topCounts } from "./objectSearch";
+import { collapseVariants, formatCounts, describeObjectFilter, matchesObjectFilter, matchesPlace, objectQueryRank, parseObjectFilter, topCounts, variantFoldCatalog } from "./objectSearch";
 import { buildSceneKit, findObjectScene } from "./objectScenes";
+import { eraAffinityRank, tilesetEraGroup } from "@/project/mapSettingIntent";
+import { isUntouchedMap } from "@/project/projectBlankness";
 import { tilesetFamily } from "@/project/tilesetFamily";
 import { SPATIAL_APPLY_SCHEMA, SPATIAL_BUILD_SCHEMA, SPATIAL_GET_SCHEMA, SPATIAL_LIST_SCHEMA, SPATIAL_OCCURRENCE_SCHEMA, SPATIAL_UPSERT_SCHEMA } from "./spatialToolSchemas";
 import { ToolError, type ToolDefinition } from "./types";
 import { referenceManifest, referenceOwnerManifest } from '@/project/tilesetReferences';
 import { readSpatialReferenceTool } from './spatialReferenceTools';
-import { monsterTilesetHiddenInRun } from '@/project/genreLockMonsterAssets';
+
+function foldCatalogFor(project: Project, entry: { id: string; tilesetId?: string | null }): string | undefined {
+  if (!entry.id.startsWith("kit:")) return undefined;
+  const slash = entry.id.indexOf("/");
+  if (slash < 0) return undefined;
+  const tilesetId = entry.tilesetId ?? entry.id.slice(4, slash);
+  const kit = project.tilesets[tilesetId]?.structureKits?.find((item) => item.id === entry.id.slice(slash + 1));
+  return kit ? variantFoldCatalog(kit.ai?.description, kit.ai?.tags) : undefined;
+}
+
 
 const kinds = ["object", "space", "place", "region", "world"] as const;
 const collections = { object: "objects", space: "spaces", place: "places", region: "regions", world: "worlds" } as const;
@@ -122,8 +133,8 @@ export const SPATIAL_TOOLS: readonly ToolDefinition[] = [
     description: "Read a completed region example: frozen tile rows, tile passage/priority, image and authoring lessons. Omit id to list examples. Works without spatial activation. Rows are zero-based; tile arrays are row-major and -1 means empty. Follow nextRow to recover the whole map; this is a reference, not a procedural design or build command. To put the place itself into the project (new map or pasted into a map), call import_region_reference instead of repainting these rows.",
     parameters: { type: "object", properties: { id: { type: "string" }, row: { type: "integer", minimum: 0 }, rows: { type: "integer", minimum: 1, maximum: 16 } }, additionalProperties: false },
     prepare: args => typeof args.id === "string" ? preloadRegionReference(args.id) : Promise.resolve(),
-    run(project, args) {
-      if (args.id === undefined) return { summary: "완성 지역 사례", data: { references: structuredClone([...REGION_REFERENCES, ...PLACE_REFERENCES, ...sharedRegionReferences()].filter(reference => !monsterTilesetHiddenInRun(project, (reference as { tilesetId?: string }).tilesetId)).map(referenceOwnerManifest)) } };
+    run(_project, args) {
+      if (args.id === undefined) return { summary: "완성 지역 사례", data: { references: structuredClone([...REGION_REFERENCES, ...PLACE_REFERENCES, ...sharedRegionReferences()].map(referenceOwnerManifest)) } };
       try { return { summary: "완성 지역 사례 원본", data: readRegionReference(String(args.id), args.row === undefined ? 0 : Number(args.row), args.rows === undefined ? 8 : Number(args.rows)) }; }
       catch (error) { throw new ToolError(error instanceof Error ? error.message : String(error), { code: "invalid-args" }); }
     },
@@ -179,7 +190,7 @@ export const SPATIAL_TOOLS: readonly ToolDefinition[] = [
     },
   },
   { name: "list_spatial_designs", mode: "read", domains: ["world", "map", "database"],
-    description: "Discover saved canonical designs across all project tilesets; query matches id, name or tags. object = reusable appearance/prop, including building exteriors; place = room, floor, yard, complete facility or settlement. Use environment:interior/outdoor for a direct place and placeKind:facility/settlement/natural for a grouped place. For a complete house search kind:place; query with the name exactly as the user said it; only for an unnamed building exterior use kind:object with the exterior tag 건물 외형. Context designs are only samples: search this full library before declaring an asset missing. List rows use kind:place plus placeKind:facility|settlement|natural; get_spatial_design returns the original upsert body. Read-only; never activates or seeds an empty library. When data.active is false the project has no spatialAuthoring document and canonical design/build tools reject with spatial-inactive; read_region_reference remains available — activation is a user-side editor action, not a tool. data.shared always lists the shared library every project sees (the editor 장소/오브젝트 tabs): kind:place rows are registered and reviewed places (use import_region_reference with the row id), kind:object rows are the shared object catalog (obj:… — leafless trees per climate, volcano peaks, climate terrain pieces such as lava pools, fumaroles, basalt, mesas and dunes, harbor boats/mooring posts/cargo, the gatehouse, generated buildings and house exteriors, village props like wells, lanterns, notice boards) plus this project's other kits (kit:/group:). Each row has owner (where it belongs — next to what), passage, tilesetId and preview; place it with stamp_object using the row id and follow owner. Put rows tagged with place (place/use word) first, narrow with surface (floor|water|wall), maxWidth/maxHeight and family (art family; pass mapId to rank the current map's family first) — rows whose name or own tag equals the query come first; variants of one object (name A/B/C, 1/2) fold into one row with variantIds; each row carries family and the summary counts rows per family. When query or place names a place (편의점 앞, 수산시장, 조선 장터, 교실…), data.shared.sceneKit lists role slots (건물·큰 구조, 바닥 소품, 생활 소품, 조명·간판, 자연) with everyday object words and matching rows: furnish the scene by picking from every slot (one building, then props per slot) instead of several variants of the building. Page with limit/offset (default 40, data.shared.nextOffset).",
+    description: "Discover saved canonical designs across all project tilesets; query matches id, name or tags. object = reusable appearance/prop, including building exteriors; place = room, floor, yard, complete facility or settlement. Use environment:interior/outdoor for a direct place and placeKind:facility/settlement/natural for a grouped place. For a complete house search kind:place; query with the name exactly as the user said it; only for an unnamed building exterior use kind:object with the exterior tag 건물 외형. Context designs are only samples: search this full library before declaring an asset missing. List rows use kind:place plus placeKind:facility|settlement|natural; get_spatial_design returns the original upsert body. Read-only; never activates or seeds an empty library. When data.active is false the project has no spatialAuthoring document and canonical design/build tools reject with spatial-inactive; read_region_reference remains available — activation is a user-side editor action, not a tool. data.shared always lists the shared library every project sees (the editor 장소/오브젝트 tabs): kind:place rows are registered and reviewed places (use import_region_reference with the row id), kind:object rows are the shared object catalog (obj:… — leafless trees per climate, volcano peaks, climate terrain pieces such as lava pools, fumaroles, basalt, mesas and dunes, harbor boats/mooring posts/cargo, the gatehouse, generated buildings and house exteriors, village props like wells, lanterns, notice boards) plus this project's other kits (kit:/group:). Each row has owner (where it belongs — next to what), passage, tilesetId and preview; place it with stamp_object using the row id and follow owner. Put rows tagged with place (place/use word) first, narrow with surface (floor|water|wall), maxWidth/maxHeight and family (art family; pass mapId to rank the current map's family first) — rows whose name or own tag equals the query come first; variants of one object (the same name, or name A/B/C, 1/2) fold into one row with variantIds; stamping that row id without a specific variant id lets the tool pick among them from the project seed and placement; each row carries family and the summary counts rows per family. When query or place names a place (편의점 앞, 수산시장, 조선 장터, 교실…), data.shared.sceneKit lists role slots (건물·큰 구조, 바닥 소품, 생활 소품, 조명·간판, 자연) with everyday object words and matching rows: furnish the scene by picking from every slot (one building, then props per slot) instead of several variants of the building. Page with limit/offset (default 40, data.shared.nextOffset).",
     parameters: SPATIAL_LIST_SCHEMA,
     run(project, args) {
       const kind = args.kind === undefined ? undefined : parseKind(args.kind, "kind");
@@ -188,12 +199,23 @@ export const SPATIAL_TOOLS: readonly ToolDefinition[] = [
       const offset = args.offset === undefined ? 0 : Math.max(0, Number(args.offset));
       // Shared places/objects are read-only rows every project sees, with or without spatialAuthoring.
       const activeTilesetIds = Object.values(project.maps).map(m => m?.tilesetId).filter((id): id is string => Boolean(id));
-      const candidates = [...(!kind || kind === "place" ? sharedPlaces() : []), ...(!kind || kind === "object" ? sharedObjects(project) : [])]
-        // 몬스터 수집 칩셋의 장소·기물은 몬스터 프로젝트(또는 몬스터 요청 턴)가 아니면 조수 검색에 나오지 않는다(genreLockMonsterAssets.ts).
-        .filter(entry => !monsterTilesetHiddenInRun(project, entry.tilesetId));
+      const candidates = [...(!kind || kind === "place" ? sharedPlaces() : []), ...(!kind || kind === "object" ? sharedObjects(project) : [])];
       const queryWords = query.toLocaleLowerCase().split(/\s+/u).filter(Boolean);
       const filter = parseObjectFilter(args);
-      const mapFamily = typeof args.mapId === "string" && project.maps[args.mapId] ? tilesetFamily(project, project.maps[args.mapId]!.tilesetId) : undefined;
+      const explicitMap = typeof args.mapId === "string" ? project.maps[args.mapId] : undefined;
+      // mapId 를 생략한 호출도 저작된 맵들의 시대가 하나로 일치하면 그 시대를 기본 정렬 맥락으로 삼는다
+      // (빈 기본 시작 맵 하나만 있는 createBlankProject 상태는 중립으로 둔다).
+      const inferredMap = explicitMap ?? (() => {
+        const authored = Object.values(project.maps).filter((m) => Boolean(m) && (!isUntouchedMap(m) || Boolean(m.note) || m.tilesetId !== "beodeul_city"));
+        if (!authored.length) return undefined;
+        const eraOf = (m: (typeof authored)[number]) => tilesetEraGroup(project.tilesets[m.tilesetId] ?? m.tilesetId);
+        const recognized = authored.filter((m) => eraOf(m) !== undefined);
+        const eras = new Set(recognized.map(eraOf));
+        if (eras.size !== 1) return undefined;
+        return recognized.find((m) => m.id === project.startMapId) ?? recognized[0];
+      })();
+      const mapFamily = inferredMap ? tilesetFamily(project, inferredMap.tilesetId) : undefined;
+      const mapEra = inferredMap ? tilesetEraGroup(project.tilesets[inferredMap.tilesetId] ?? inferredMap.tilesetId, mapFamily) : undefined;
       const familyArg = typeof args.family === "string" && args.family.trim() ? args.family.trim() : undefined;
       const wantFamily = familyArg === undefined ? undefined : project.tilesets[familyArg] ? tilesetFamily(project, familyArg) : familyArg;
       const familyOf = new Map<string, string>();
@@ -203,18 +225,38 @@ export const SPATIAL_TOOLS: readonly ToolDefinition[] = [
         if (family === undefined) { family = tilesetFamily(project, entry.tilesetId); familyOf.set(entry.tilesetId, family); }
         return family;
       };
+      const affinityOf = (entry: { tilesetId: string | null }): number => wantFamily !== undefined || !inferredMap
+        ? 0
+        : eraAffinityRank({
+          mapTilesetId: inferredMap.tilesetId,
+          mapFamily,
+          mapEra,
+          mapNote: inferredMap.note,
+          entryTilesetId: entry.tilesetId,
+          entryFamily: entryFamily(entry),
+          query,
+        });
       const filtered = candidates.filter(entry => (wantFamily === undefined || entryFamily(entry) === wantFamily)
         && matchesObjectFilter({ ...entry, width: entry.width ?? 0, height: entry.height ?? 0, surface: entry.kind === "object" ? entry.surface : undefined }, filter));
       const strict = filtered.filter(entry => matchesQuery(entry, query));
       const shared = (strict.length > 0 || queryWords.length <= 1 ? strict : filtered.filter(entry => queryWords.some(word => matchesQuery(entry, word))))
         // 순위(objectSearch.objectQueryRank): 이름·자기 태그가 질의와 같음 → 이름에 낱말 → 자기 태그에 낱말 → 칩셋 이름 태그로만 맞음.
-        // 같은 순위면 지금 맵과 같은 계열(mapId) → 사용자 선택 → 맵에 쓰인 칩셋 → 카탈로그 순서.
+        // 대상 맵(inferredMap)이 있으면 일반 명사(의자·벤치·가로등·나무) 검색 시 현재 맵의 시대·기획 메모(note)에 맞는 오브젝트를 다른 시대보다 앞에 둔다.
         .map((entry, index) => {
           const sheetName = entry.tilesetId ? project.tilesets[entry.tilesetId]?.name : undefined;
           const sheetTags = new Set([...(sheetName ? [sheetName] : []), "타일셋 킷"]);
-          return { entry, index, placed: matchesPlace(entry, filter.place), rank: objectQueryRank({ ...entry, width: entry.width ?? 0, height: entry.height ?? 0 }, query, sheetTags) };
+          return {
+            entry,
+            index,
+            placed: matchesPlace(entry, filter.place),
+            rank: objectQueryRank({ ...entry, width: entry.width ?? 0, height: entry.height ?? 0 }, query, sheetTags),
+            affinity: affinityOf(entry),
+          };
         })
-        .sort((a, b) => Number(b.placed) - Number(a.placed) || a.rank - b.rank
+        .sort((a, b) => Number(b.placed) - Number(a.placed)
+          || ((a.rank <= 2) === (b.rank <= 2) ? (b.affinity - a.affinity) : 0)
+          || a.rank - b.rank
+          || b.affinity - a.affinity
           || (mapFamily === undefined ? 0 : Number(entryFamily(b.entry) === mapFamily) - Number(entryFamily(a.entry) === mapFamily))
           || Number(b.entry.tags.includes("사용자 선택")) - Number(a.entry.tags.includes("사용자 선택"))
           || Number(activeTilesetIds.includes(b.entry.tilesetId ?? "")) - Number(activeTilesetIds.includes(a.entry.tilesetId ?? ""))
@@ -230,9 +272,9 @@ export const SPATIAL_TOOLS: readonly ToolDefinition[] = [
       }
       const sceneFound = kind === "place" ? undefined : findObjectScene(query, filter.place);
       const sceneKit = sceneFound && buildSceneKit(sceneFound,
-        collapseVariants(filtered.filter(entry => entry.kind === "object"))
-          .map((entry, index) => ({ entry, index, same: mapFamily !== undefined && entryFamily(entry) === mapFamily }))
-          .sort((a, b) => Number(b.same) - Number(a.same) || a.index - b.index).map(({ entry }) => entry),
+        collapseVariants(filtered.filter(entry => entry.kind === "object").map(entry => ({ ...entry, foldCatalog: foldCatalogFor(project, entry) })))
+          .map((entry, index) => ({ entry, index, affinity: affinityOf(entry), same: mapFamily !== undefined && entryFamily(entry) === mapFamily }))
+          .sort((a, b) => b.affinity - a.affinity || Number(b.same) - Number(a.same) || a.index - b.index).map(({ entry }) => entry),
         [...queryWords, ...(filter.place ? filter.place.split(/\s+/u) : [])]);
       const sceneKitData = sceneKit && sceneKit.slots.length ? { place: sceneKit.place, trigger: sceneKit.trigger,
         suggested: sceneKit.suggested.map(row => ({ id: row.id, name: row.name })),
@@ -240,7 +282,7 @@ export const SPATIAL_TOOLS: readonly ToolDefinition[] = [
           items: slot.items.map(item => ({ word: item.word, rows: item.rows.map(row => { const family = entryFamily(row);
             return { id: row.id, name: row.name, tilesetId: row.tilesetId, width: row.width, height: row.height, ...(family ? { family } : {}) }; }) })) })) } : undefined;
       const byFamily = topCounts(shared.flatMap(entry => entryFamily(entry) ?? []), 6);
-      const collapsed = collapseVariants(shared);
+      const collapsed = collapseVariants(shared.map(entry => ({ ...entry, foldCatalog: foldCatalogFor(project, entry) })));
       const folded = shared.length - collapsed.length;
       const sharedPage = { total: collapsed.length, offset,
         rows: collapsed.slice(offset, offset + limit).map(entry => { const family = entryFamily(entry); return family ? { ...entry, family } : entry; }),

@@ -13,7 +13,7 @@ import { commandListAt, eventName, koreanSentence, scopedPage, updateScopedPage 
 import { PrimitiveError, STALE_COMMAND_LIST } from "./errors";
 import type { PrimitiveContext, SmallTaskPrimitive } from "./types";
 
-type ExpansionKind =
+export type ExpansionKind =
   | "setStringVariable"
   | "inputText"
   | "readDocument"
@@ -24,7 +24,6 @@ type ExpansionKind =
   | "impactFrame";
 
 type Spec = {
-  readonly unit: string;
   readonly title: string;
   readonly fields: Record<string, JsonSchema>;
   readonly requiredOnInsert?: readonly string[];
@@ -46,7 +45,6 @@ const enumField = (description: string, values: readonly string[]): JsonSchema =
 
 const SPECS: Record<ExpansionKind, Spec> = {
   setStringVariable: {
-    unit: "03-cmd-switch-var",
     title: "문자열 변수 조작",
     fields: {
       stringVariableId: strField("조작할 문자열 변수 식별자."),
@@ -56,7 +54,6 @@ const SPECS: Record<ExpansionKind, Spec> = {
     requiredOnInsert: ["stringVariableId"],
   },
   inputText: {
-    unit: "01-cmd-dialogue",
     title: "암호 · 문자열 입력",
     fields: {
       stringVariableId: strField("입력값을 저장할 문자열 변수 식별자."),
@@ -70,7 +67,6 @@ const SPECS: Record<ExpansionKind, Spec> = {
     requiredOnInsert: ["stringVariableId"],
   },
   readDocument: {
-    unit: "01-cmd-dialogue",
     title: "문서 · 쪽지 열람",
     fields: {
       title: strField("문서 제목."),
@@ -81,7 +77,6 @@ const SPECS: Record<ExpansionKind, Spec> = {
     requiredOnInsert: ["title", "pages"],
   },
   actionGauge: {
-    unit: "01-cmd-dialogue",
     title: "시전 · 채집 게이지",
     fields: {
       label: strField("게이지 위에 표시할 행동 문구."),
@@ -93,7 +88,6 @@ const SPECS: Record<ExpansionKind, Spec> = {
     requiredOnInsert: ["label"],
   },
   locationBanner: {
-    unit: "07-cmd-staging",
     title: "장소 · 챕터 배너",
     fields: {
       title: strField("배너 본제목."),
@@ -106,7 +100,6 @@ const SPECS: Record<ExpansionKind, Spec> = {
     requiredOnInsert: ["title"],
   },
   speechBubble: {
-    unit: "01-cmd-dialogue",
     title: "필드 말풍선 대사",
     fields: {
       text: strField("말풍선 대사 문구."),
@@ -117,7 +110,6 @@ const SPECS: Record<ExpansionKind, Spec> = {
     requiredOnInsert: ["text"],
   },
   pushPullObject: {
-    unit: "09-cmd-move-system",
     title: "오브젝트 밀기 · 당기기",
     fields: {
       targetEventId: strField("밀거나 당길 이벤트 식별자(비우면 이 이벤트)."),
@@ -134,7 +126,6 @@ const SPECS: Record<ExpansionKind, Spec> = {
     },
   },
   impactFrame: {
-    unit: "07-cmd-staging",
     title: "타격 정지 · 임팩트 연출",
     fields: {
       preset: enumField("임팩트 프리셋.", ["hit", "roar", "collapse", "lightning"]),
@@ -166,12 +157,12 @@ function mergeCommand(base: Command, spec: Spec, args: Record<string, unknown>):
   return candidate;
 }
 
-function makePair(kind: ExpansionKind): readonly SmallTaskPrimitive[] {
+function makePair(unit: string, kind: ExpansionKind): readonly SmallTaskPrimitive[] {
   const spec = SPECS[kind];
   return [
     {
       id: `cmd.${kind}.insert`,
-      unit: spec.unit,
+      unit,
       title: `${spec.title} 추가`,
       covers: { commandKinds: [kind] },
       targets: ["event"],
@@ -205,7 +196,7 @@ function makePair(kind: ExpansionKind): readonly SmallTaskPrimitive[] {
     },
     {
       id: `cmd.${kind}.update`,
-      unit: spec.unit,
+      unit,
       title: `${spec.title} 수정`,
       covers: { commandKinds: [kind] },
       targets: ["event"],
@@ -242,4 +233,6 @@ function makePair(kind: ExpansionKind): readonly SmallTaskPrimitive[] {
   ];
 }
 
-export const EXPANSION_PRIMITIVES: readonly SmallTaskPrimitive[] = (Object.keys(SPECS) as ExpansionKind[]).flatMap(makePair);
+export function expansionPrimitivesForKinds(unit: string, kinds: readonly ExpansionKind[]): readonly SmallTaskPrimitive[] {
+  return kinds.flatMap((kind) => makePair(unit, kind));
+}

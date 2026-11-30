@@ -29,7 +29,7 @@ export function validateCharacterAppearances(value: unknown): void {
     if (record.portraitExpressions !== undefined) {
       const sets = requireRecord(`${label}.portraitExpressions`, record.portraitExpressions);
       for (const [mode, rawMap] of Object.entries(sets)) {
-        assert(mode === "bust" || mode === "full", `${label}.portraitExpressions.${mode} must be bust or full`);
+        assert(mode === "face" || mode === "bust" || mode === "full", `${label}.portraitExpressions.${mode} must be face, bust, or full`);
         for (const [expression, resourceId] of Object.entries(requireRecord(`${label}.portraitExpressions.${mode}`, rawMap))) {
           assert(requireString(`${label}.portraitExpressions.${mode}.${expression}`, resourceId).trim().length > 0,
             `${label}.portraitExpressions.${mode}.${expression} is blank`);
@@ -64,8 +64,11 @@ export function characterAppearanceReferenceIssues(project: Project): string[] {
     for (const [mode, map] of Object.entries(appearance.portraitExpressions ?? {})) {
       for (const [expression, id] of Object.entries(map ?? {})) {
         if (!id) continue;
-        const kind = project.assets.uploaded[id]?.kind ?? (findSharedPortrait(id) ? "picture" : undefined);
-        if (kind !== "picture") issues.push(`characterAppearance ${appearance.id}: portraitExpressions.${mode}.${expression} requires an existing picture resource: ${id}`);
+        const expectedKind = mode === "face" ? "faceset" : "picture";
+        const kind = project.assets.uploaded[id]?.kind
+          ?? (mode === "face" && FACESET_FACE_ASSETS.some((asset) => asset.id === id) ? "faceset" : undefined)
+          ?? (findSharedPortrait(id) ? "picture" : undefined);
+        if (kind !== expectedKind) issues.push(`characterAppearance ${appearance.id}: portraitExpressions.${mode}.${expression} requires an existing ${expectedKind} resource: ${id}`);
       }
     }
   }

@@ -692,11 +692,26 @@ describe("releaseTooling", () => {
       expect(evaluateReleaseCiFastReuse(base)).toMatchObject({ reuse: true, waitForBase: false });
     });
 
-    it("origin/main 의 ci-fast 가 진행 중이면 중복 디스패치 대신 그 판을 기다린다", () => {
+    it("origin/main 의 ci-fast 가 진행 중이거나 체크 등록 대기 중이면 중복 디스패치 대신 그 판을 기다린다", () => {
       expect(
         evaluateReleaseCiFastReuse({
           ...base,
           baseChecksEvaluation: { missing: [], pending: [{ name: "fast" }], failed: [] },
+        }),
+      ).toMatchObject({ reuse: false, waitForBase: true });
+      // 머지 직후 4개 잡 중 일부만 등록된 상태(pending + missing)
+      expect(
+        evaluateReleaseCiFastReuse({
+          ...base,
+          baseChecksEvaluation: { missing: ["fast-parity"], pending: [{ name: "fast" }], failed: [] },
+        }),
+      ).toMatchObject({ reuse: false, waitForBase: true });
+      // 워크플로 런은 queued/in_progress 인데 아직 체크런 등록 전(missing + baseCiFastActive)
+      expect(
+        evaluateReleaseCiFastReuse({
+          ...base,
+          baseChecksEvaluation: { missing: ["fast", "fast-static"], pending: [], failed: [] },
+          baseCiFastActive: true,
         }),
       ).toMatchObject({ reuse: false, waitForBase: true });
     });

@@ -1,5 +1,9 @@
 # Asset Attribution
 
+## OPRN world-map BGM (2026-11-29)
+
+`oprn-worldmap-bgm/*.ogg` are twelve original overworld loops. Scores live in `scripts/content/render-worldmap-bgm.mts` and are rendered by the built-in synthesizer `src/assets/originalMusic.ts`. They are not third-party recordings and not Google Lyria. Terms: `oprn-worldmap-bgm/LICENSE.txt`. Registered in `src/assets/worldmapBgmAssets.ts`.
+
 ## OPRN BGM — Fallen Star battle music (2026-11-04)
 
 `oprn-bgm/fallen/*.ogg` are 8 battle/boss tracks from the OPRN BGM library, generated with Google Lyria 3.5 (Flow Music) and carrying an inaudible SynthID watermark. They are **not CC0**: they may be used, edited, looped and shipped in any game (free or commercial) without royalties, but the raw audio may not be resold or redistributed on its own. Full terms in `oprn-bgm/LICENSE.txt`. Credit line shown in the Fallen Star ending credits: "Music: OPRN BGM (AI-generated, Google Lyria)". Registered in `src/assets/oprnBgmAssets.ts` (ids `oprn-bgm-<file stem>`).
@@ -220,11 +224,22 @@ source expands mechanically to a complete grid, with no shape generation or twee
 
 ### FantasyPeople Paired Facesets & Pixel Portraits (2026-11-29)
 
-- AI-generated via Antigravity `image-generator` at the user's request so bundled `FantasyPeople1`–`FantasyPeople14` (111/112, `FP11 #1` queued) walking sprites have matching 48×48 faces, 72px dialogue busts, and 144px full-body pixel-art portraits (24-color chroma-preserving palette, binary alpha on busts/fulls, `#76b8f2` RM2000 sky-blue background on 48×48 faces).
-- Inputs: 8× front+side sprite sheets from `generated/charsets/FantasyPeople1.png`–`FantasyPeople14.png` plus the house pixel-art bust/full style sheet.
-- Runtime facesets: `generated/faceset/missing-fantasy-people1.png`–`missing-fantasy-people7.png` (111 active cells across 7 4×4 sheets); standalone faces sliced via `node scripts/slice-faceset-sheets.mjs`.
-- Runtime portraits: `shared/portraits/fp-*/{bust,full}-base.png` (222 PNGs across 111 characters).
-- Pairing: `src/assets/sharedCharacterGraphics.json` (`tex_oprn_charset_fantasy_people1..14`) and `src/assets/sharedPortraitAssets.ts` (`FANTASY_PEOPLE_PORTRAIT_SETS`).
+- AI-generated via Antigravity `image-generator` at the user's request so all 200 bundled `FantasyPeople1`–`FantasyPeople25` walking sprites have matching 48×48 faces, 72px dialogue busts, and 144px full-body pixel-art portraits (24-color chroma-preserving palette, binary alpha on busts/fulls, `#76b8f2` RM2000 sky-blue background on 48×48 faces).
+- Inputs: 8× front+side sprite sheets from `generated/charsets/FantasyPeople1.png`–`FantasyPeople25.png` plus the house pixel-art bust/full style sheet.
+- Runtime facesets: `generated/faceset/missing-fantasy-people1.png`–`missing-fantasy-people13.png` (200 active cells across 13 4×4 sheets); standalone faces sliced via `node scripts/slice-faceset-sheets.mjs`.
+- Runtime portraits: `shared/portraits/fp-*/{bust,full}-base.png` (400 PNGs across 200 characters).
+- Pairing: `src/assets/sharedCharacterGraphics.json` (`tex_oprn_charset_fantasy_people1..25`) and `src/assets/sharedPortraitAssets.ts` (`FANTASY_PEOPLE_PORTRAIT_SETS`).
+- **Heroes 1 & ScarloxyPeople 1–5#1 paired faces, busts & full-body portraits (2026-11-30):**
+  - 35 characters (`Heroes1` 8/8 + `ScarloxyPeople1..5#1` 27/94) with matching 48×48 faces (`generated/faceset/missing-heroes1.png`, `missing-scarloxy-people3.png`–`missing-scarloxy-people4.png`), 72px busts, and 144px full-body portraits (`shared/portraits/{hr,sc}-*/{bust,full}-base.png`, 70 PNGs; 24-color palette, `pa=0`), registered via `PAIRED_CHARSET_PORTRAIT_SETS`.
+- **Wizarding 1–4 EasyRPG RTP 2-head walking sprites remake (2026-11-30):**
+  - 30 human characters (`Wizarding1.png`–`Wizarding3.png` slots `#0`–`#7` and `Wizarding4.png` slots `#0`–`#5`, `wz-chr-elder-wandmaker`..`wz-chr-wand-clerk`) remade in authentic RM2000 / EasyRPG RTP 2-head style via `char-gen-v2` (`--style easyrpg`, `doll12`/`full12`, Carbon 4 Medium `gemini-4-carbon`, Stage-1 `verify` + Stage-2 Independent Blind Visual QA 30/30 PASS).
+  - Source `.chr.txt` picks archived in `char-gen-v2/catalog/wizarding-easyrpg-30/`; 5 small creature slots (`Wizarding4` `#6–#7`, `Wizarding5` `#0–#2`) preserved intact.
+
+### ScarloxyPeople 15–18 Paired 1:1 Facesets & 5-Expression Bust Portraits (2026-11-29)
+
+- 32 empty-handed 24×32 12-frame walking sprites (`generated/charsets/ScarloxyPeople15.png`–`ScarloxyPeople18.png`) authored via `char-gen-v2` (`gemini-4-carbon`, 2-stage mechanical + blind canary QA locked) on Scarloxy MPWSP01 CC-BY-4.0 proportions (Ismael Garcia).
+- Paired 5-expression 64×64 pixel-art dialogue busts (`shared/portraits/sc-*/bust-{base,happy,sad,angry,surprised}.png`, 160 PNGs; 16-color indexed quantize, binary alpha, Astra cast-portrait Stage-1 + blind canary VQA locked) and zero-resize 1:1 48×48 close-up faces (`generated/faceset/missing-scarloxy-people1.png` and `missing-scarloxy-people2.png`, `#82b9e4` backdrop, sliced via `node scripts/slice-faceset-sheets.mjs`).
+- Pairing: `src/assets/scarloxyPeopleCharsets.json`, `src/assets/sharedCharacterGraphics.json` (`tex_oprn_charset_scarloxy_people15..18`), and `src/assets/sharedPortraitAssets.ts` (`CAST_PORTRAIT_SETS`).
 
 
 ## Generated bust and full-body portraits for the common expression library (2026-10-01)

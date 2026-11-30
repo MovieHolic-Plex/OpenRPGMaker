@@ -34,8 +34,10 @@ export function installFallenMonsterArtWithoutBundle(_project: Project): void {
 }
 
 /**
- * 사람 적 그림 6종 — 걷기 칩 전투 시트를 쓰던 적 행만 번들 5×4 시트 id 로 돌린다.
+ * 사람 적 그림 — 걷기 칩 전투 시트를 쓰던 적 행만 번들 5×4 시트 id 로 돌린다.
  * 같은 `charset-battler-actor1-2` 를 파티 배우(성기사)도 쓰므로 그 id 를 덮지 않고 전용 id 를 쓴다.
+ * 교단 광신도·첩자·심문 사제·참회자·궁수·사냥개지기도 번들 5×4 도트 시트로 통일해
+ * 전투 화면과 괴물 도감(별지기의 관찰 수첩)에서 깨지거나 작은 48px 칩으로 남지 않게 한다.
  */
 const FS_HUMAN_ART_16: readonly { readonly from: string; readonly to: string }[] = [
   { from: "charset-battler-actor1-2", to: "generated-enemy-inq-soldier" },
@@ -44,6 +46,13 @@ const FS_HUMAN_ART_16: readonly { readonly from: string; readonly to: string }[]
   { from: "charset-battler-actor1-3", to: "generated-enemy-sarah" },
   { from: "charset-battler-people3-7", to: "generated-enemy-inq-spearman" },
   { from: "charset-battler-actor3-1", to: "generated-enemy-flagellant" },
+  { from: "charset-battler-actor3-2", to: "generated-enemy-cult-fanatic" },
+  { from: "charset-battler-actor2-0", to: "generated-enemy-bandit-mask" },
+  { from: "charset-battler-actor1-6", to: "generated-enemy-cult-preacher" },
+  { from: "charset-battler-people4-4", to: "generated-enemy-flagellant" },
+  { from: "charset-battler-actor2-3", to: "generated-enemy-inq-soldier" },
+  { from: "charset-battler-actor4-2", to: "generated-enemy-inq-spearman" },
+  { from: "charset-battler-fs-valen", to: "generated-enemy-valen" },
 ];
 
 export function applyFallenMonsterArt16(project: Project): void {

@@ -13,7 +13,7 @@ import { commandListAt, eventName, koreanSentence, scopedPage, updateScopedPage 
 import { PrimitiveError, STALE_COMMAND_LIST } from "./errors";
 import type { PrimitiveContext, SmallTaskPrimitive } from "./types";
 
-type ExpansionV3Kind =
+export type ExpansionV3Kind =
   | "inspectHotspot"
   | "combinationLock"
   | "characterLeap"
@@ -26,7 +26,6 @@ type ExpansionV3Kind =
   | "crisisCountdown";
 
 type Spec = {
-  readonly unit: string;
   readonly title: string;
   readonly fields: Record<string, JsonSchema>;
   readonly requiredOnInsert?: readonly string[];
@@ -48,7 +47,6 @@ const enumField = (description: string, values: readonly string[]): JsonSchema =
 
 const SPECS: Record<ExpansionV3Kind, Spec> = {
   inspectHotspot: {
-    unit: "01-cmd-dialogue",
     title: "장면 포인트 조사",
     fields: {
       title: strField("조사 화면 상단 제목."),
@@ -75,7 +73,6 @@ const SPECS: Record<ExpansionV3Kind, Spec> = {
     requiredOnInsert: ["title"],
   },
   combinationLock: {
-    unit: "01-cmd-dialogue",
     title: "다이얼 · 자물쇠 퍼즐",
     fields: {
       prompt: strField("자물쇠 안내 문구."),
@@ -87,7 +84,6 @@ const SPECS: Record<ExpansionV3Kind, Spec> = {
     requiredOnInsert: ["answer"],
   },
   characterLeap: {
-    unit: "09-cmd-move-system",
     title: "점프 · 포물선 도약",
     fields: {
       dx: numField("가로 이동 칸 수(-12~12).", -12, 12),
@@ -100,7 +96,6 @@ const SPECS: Record<ExpansionV3Kind, Spec> = {
     },
   },
   throwProjectile: {
-    unit: "09-cmd-move-system",
     title: "투사체 · 원거리 투척",
     fields: {
       style: enumField("투사체 외형.", ["arrow", "stone", "fireball", "magic", "gift"]),
@@ -111,7 +106,6 @@ const SPECS: Record<ExpansionV3Kind, Spec> = {
     },
   },
   toastNotification: {
-    unit: "01-cmd-dialogue",
     title: "획득 · 알림 토스트",
     fields: {
       title: strField("토스트 알림 제목."),
@@ -126,7 +120,6 @@ const SPECS: Record<ExpansionV3Kind, Spec> = {
     requiredOnInsert: ["title"],
   },
   bossIntroCard: {
-    unit: "07-cmd-staging",
     title: "보스 · 강적 등장 컷인",
     fields: {
       epithet: strField("상단 칭호·이명."),
@@ -139,7 +132,6 @@ const SPECS: Record<ExpansionV3Kind, Spec> = {
     requiredOnInsert: ["title"],
   },
   radialChoiceWheel: {
-    unit: "01-cmd-dialogue",
     title: "4방향 행동 선택 휠",
     fields: {
       prompt: strField("상단 안내 문구."),
@@ -153,7 +145,6 @@ const SPECS: Record<ExpansionV3Kind, Spec> = {
     requiredOnInsert: ["upLabel", "rightLabel", "variableId"],
   },
   scrollingText: {
-    unit: "07-cmd-staging",
     title: "서사 · 스태프롤 스크롤",
     fields: {
       heading: strField("상단 머리말 제목."),
@@ -165,7 +156,6 @@ const SPECS: Record<ExpansionV3Kind, Spec> = {
     requiredOnInsert: ["body"],
   },
   visionCone: {
-    unit: "09-cmd-move-system",
     title: "경비 시야각 콘 표시",
     fields: {
       targetEventId: strField("시야를 켤 경비 이벤트 식별자(비우면 이 이벤트)."),
@@ -177,7 +167,6 @@ const SPECS: Record<ExpansionV3Kind, Spec> = {
     },
   },
   crisisCountdown: {
-    unit: "07-cmd-staging",
     title: "위기 탈출 카운트다운",
     fields: {
       mode: enumField("카운트다운 시작(start) 또는 정지(stop).", ["start", "stop"]),
@@ -208,12 +197,12 @@ function mergeCommand(base: Command, spec: Spec, args: Record<string, unknown>):
   return candidate;
 }
 
-function makePair(kind: ExpansionV3Kind): readonly SmallTaskPrimitive[] {
+function makePair(unit: string, kind: ExpansionV3Kind): readonly SmallTaskPrimitive[] {
   const spec = SPECS[kind];
   return [
     {
       id: `cmd.${kind}.insert`,
-      unit: spec.unit,
+      unit,
       title: `${spec.title} 추가`,
       covers: { commandKinds: [kind] },
       targets: ["event"],
@@ -247,7 +236,7 @@ function makePair(kind: ExpansionV3Kind): readonly SmallTaskPrimitive[] {
     },
     {
       id: `cmd.${kind}.update`,
-      unit: spec.unit,
+      unit,
       title: `${spec.title} 수정`,
       covers: { commandKinds: [kind] },
       targets: ["event"],
@@ -284,4 +273,6 @@ function makePair(kind: ExpansionV3Kind): readonly SmallTaskPrimitive[] {
   ];
 }
 
-export const EXPANSION_V3_PRIMITIVES: readonly SmallTaskPrimitive[] = (Object.keys(SPECS) as ExpansionV3Kind[]).flatMap(makePair);
+export function expansionV3PrimitivesForKinds(unit: string, kinds: readonly ExpansionV3Kind[]): readonly SmallTaskPrimitive[] {
+  return kinds.flatMap((kind) => makePair(unit, kind));
+}

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "sheets": 14,
+ "sheets": 18,
  "sheetName": "ScarloxyPeople{n} · Scarloxy 변형 인물 · OPRN",
  "selection": {
   "by": "user-delegated-to-supervisor",
@@ -2399,6 +2399,908 @@
     "model": "char-gen (OPRN 자체 생성기, codex 엔진) 칩 편집 + 감독 선택(by: supervisor); 옛 바탕 머리색 잔재(보라)는 같은 칩의 머리색으로 화소 치환",
     "baseChip": "ScarloxyPeople12:7 (char-gen edit)",
     "slotRgbaSha256": "89031fd550cb4657d9fb961d1cebc244d3bd400650a9dfbc61114b0e548f1856"
+   }
+  },
+  {
+   "id": "sc-blaze-ace",
+   "name": "열혈 에이스 카이",
+   "desc": "Scarloxy1:0 표준 11px 둥근 진홍·흰색 배틀 캡모자 돔과 귀 옆을 채우는 짙은 갈색 구레나룻·뒷머리, 네이비·레드 오픈 배틀 재킷과 노란 이너티, 등 황록 캠핑 배낭을 멘 소년 에이스 트레이너(양손 빈손 보행).",
+   "genre": "몬스터 수집",
+   "role": "에이스 트레이너",
+   "gender": "male",
+   "age": "youth",
+   "tags": [
+    "에이스",
+    "트레이너",
+    "주인공",
+    "모자",
+    "재킷",
+    "소년",
+    "배틀",
+    "ace",
+    "trainer"
+   ],
+   "sheet": 15,
+   "index": 0,
+   "source": {
+    "harnessKey": "sc-blaze-ace",
+    "model": "char-gen-v2 0.2.0 (gemini-4-carbon, 2-stage QA locked)",
+    "baseChip": "ScarloxyTemplate:0 (doll12 empty-handed)",
+    "gridSha256": "d2f685fcc7b320471ba0d6f3bec76989165765a4cbcbf2917f1580d45b5fc823",
+    "slotRgbaSha256": "dbf75147cad89f62853477f641c83ccea2a9cc9e4f6d9d22b7aac9721c6e5405"
+   }
+  },
+  {
+   "id": "sc-flora-botanist",
+   "name": "약초 원예사 플로라",
+   "desc": "Scarloxy1:3처럼 매끈한 올리브그린 베레모 돔과 양볼·귀 옆을 부드럽게 감싸 내려오는 민트그린 단발 컬 옆머리, 크림 블라우스와 밤색 가드닝 에이프런·가죽 크로스백 차림의 식물 원예사 트레이너(양손 빈손 보행).",
+   "genre": "몬스터 수집",
+   "role": "식물 연구가·원예사",
+   "gender": "female",
+   "age": "youth",
+   "tags": [
+    "원예사",
+    "식물학자",
+    "약초",
+    "베레모",
+    "앞치마",
+    "풀",
+    "트레이너",
+    "botanist",
+    "flora"
+   ],
+   "sheet": 15,
+   "index": 1,
+   "source": {
+    "harnessKey": "sc-flora-botanist",
+    "model": "char-gen-v2 0.2.0 (gemini-4-carbon, 2-stage QA locked)",
+    "baseChip": "ScarloxyTemplate:0 (doll12 empty-handed)",
+    "gridSha256": "74677119edf6da262eed001c1fdac71bcf33d2af07fd34072880e8af9d22ed54",
+    "slotRgbaSha256": "59438b6aab18263be83902544b91700e4d804843c501aa0e57eedaecf8f6a48a"
+   }
+  },
+  {
+   "id": "sc-volt-skater",
+   "name": "일렉트릭 보더 볼트",
+   "desc": "Scarloxy1:1 스타일의 금발 볼륨 스윕 헤어와 이마에 밀착된 코발트블루 스포츠 헤드밴드(귀 옆 금발 옆머리·구레나룻 완전 밀착!), 시안·다크네이비 레이싱 집업 베스트와 반바지, 등 뒤에 비스듬히 멘 네온옐로 스케이트보드(양손 빈손 3x3 치비 주먹 스윙).",
+   "genre": "몬스터 수집",
+   "role": "스케이터 트레이너",
+   "gender": "male",
+   "age": "youth",
+   "tags": [
+    "스케이터",
+    "보더",
+    "스포츠",
+    "머리띠",
+    "금발",
+    "트레이너",
+    "전기",
+    "skater",
+    "boarder"
+   ],
+   "sheet": 15,
+   "index": 2,
+   "source": {
+    "harnessKey": "sc-volt-skater",
+    "model": "char-gen-v2 0.2.0 (gemini-4-carbon, 2-stage QA locked)",
+    "baseChip": "ScarloxyTemplate:0 (doll12 empty-handed)",
+    "gridSha256": "a2269ded65af0a00d82da661a6d2aee76222b0ddee275045415357a86fbfdc3e",
+    "slotRgbaSha256": "770d0941e709928c898dc42b3e3353537163d0590a776c9cdf6304882a11116d"
+   }
+  },
+  {
+   "id": "sc-nurse-serena",
+   "name": "몬스터 치유사 세레나",
+   "desc": "정수리 작은 화이트 너스 캡과 매끄럽게 이어지는 코랄핑크 둥근 웨이브 보브 두상(양옆 핑크 옆머리 컬), 화이트·로즈핑크 투톤 케어 유니폼과 에이프런을 입은 센터 치유사 NPC(양손 빈손 보행).",
+   "genre": "몬스터 수집",
+   "role": "센터 직원·간호사",
+   "gender": "female",
+   "age": "youth",
+   "tags": [
+    "간호사",
+    "치유사",
+    "센터 직원",
+    "회복",
+    "유니폼",
+    "분홍 머리",
+    "nurse",
+    "healer"
+   ],
+   "sheet": 15,
+   "index": 3,
+   "source": {
+    "harnessKey": "sc-nurse-serena",
+    "model": "char-gen-v2 0.2.0 (gemini-4-carbon, 2-stage QA locked)",
+    "baseChip": "ScarloxyTemplate:0 (doll12 empty-handed)",
+    "gridSha256": "00727c47534203d2b914371730523aae07ee5771d9ba8454487e617db65774b6",
+    "slotRgbaSha256": "6b3ee12ce8da4037474d348294594431e4d48428098a4c7a4983ba7c89449a5e"
+   }
+  },
+  {
+   "id": "sc-bug-leo",
+   "name": "곤충채집 소년 레오",
+   "desc": "ScarloxyTemplate:2 구릿빛 단신 아동 소체 위에 폭 13~14px의 아담하고 둥근 황토 밀짚 모자(초록 리본 띠)와 귀 옆 밤색 구레나룻·옆머리, 연녹색 탐험 셔츠와 청록 채집통 크로스백·반바지 차림의 꼬마 곤충채집가(양손 빈손 보행).",
+   "genre": "몬스터 수집",
+   "role": "곤충채집 소년",
+   "gender": "male",
+   "age": "child",
+   "tags": [
+    "곤충채집",
+    "소년",
+    "어린이",
+    "밀짚모자",
+    "벌레",
+    "트레이너",
+    "bug catcher",
+    "kid"
+   ],
+   "sheet": 15,
+   "index": 4,
+   "source": {
+    "harnessKey": "sc-bug-leo",
+    "model": "char-gen-v2 0.2.0 (gemini-4-carbon, 2-stage QA locked)",
+    "baseChip": "ScarloxyTemplate:0 (doll12 empty-handed)",
+    "gridSha256": "572662b649dc250e88b76a235cdb64eac8041d8a57b1942b33e2df3cc076a092",
+    "slotRgbaSha256": "b41dae7c48b5634529801e2d8fcc208a030d150d22e3f720f4cb0dd79dbf8d83"
+   }
+  },
+  {
+   "id": "sc-prof-cedar",
+   "name": "몬스터 생태박사 시더",
+   "desc": "ScarloxyTemplate:3 장신 성인 소체 위에 단정한 애쉬브라운 볼륨 가르마 헤어와 귀 옆 옆머리·구레나룻, 올리브 베스트·버건디 타이 위에 아이보리 오픈 연구 가운을 걸친 몬스터 생태박사(양손 빈손 보행).",
+   "genre": "몬스터 수집",
+   "role": "몬스터 박사·연구원",
+   "gender": "male",
+   "age": "middle",
+   "tags": [
+    "박사",
+    "교수",
+    "연구원",
+    "가운",
+    "생태학자",
+    "연구소",
+    "professor",
+    "researcher"
+   ],
+   "sheet": 15,
+   "index": 5,
+   "source": {
+    "harnessKey": "sc-prof-cedar",
+    "model": "char-gen-v2 0.2.0 (gemini-4-carbon, 2-stage QA locked)",
+    "baseChip": "ScarloxyTemplate:0 (doll12 empty-handed)",
+    "gridSha256": "083058d5bc02b5a40539c2dc82e8daf9010bd4d3488fca2436332c9a6002a3d7",
+    "slotRgbaSha256": "102e7286b0c428b6d89e4d7ac25fcdc9cf5d321d04eb9697659ec36a7dda8f91"
+   }
+  },
+  {
+   "id": "sc-frost-kimono",
+   "name": "설산 무녀 관장 유키",
+   "desc": "ScarloxyTemplate:3 장신 소체 위에 아이스블루·은청색 롱 헤어(붉은 동백 머리핀 + 히메컷 옆머리와 풍성한 뒷머리), 남색·순백 눈꽃 하오리 기모노와 진홍 오비 띠를 매치한 설산 체육관 관장(양손 빈손 보행).",
+   "genre": "몬스터 수집",
+   "role": "얼음 도장 관장",
+   "gender": "female",
+   "age": "youth",
+   "tags": [
+    "도장 보스",
+    "관장",
+    "얼음",
+    "설산",
+    "기모노",
+    "무녀",
+    "gym leader",
+    "ice"
+   ],
+   "sheet": 15,
+   "index": 6,
+   "source": {
+    "harnessKey": "sc-frost-kimono",
+    "model": "char-gen-v2 0.2.0 (gemini-4-carbon, 2-stage QA locked)",
+    "baseChip": "ScarloxyTemplate:0 (doll12 empty-handed)",
+    "gridSha256": "ea1e6b9d7551a9df5cb6b62a474560aa5e815924fabbd9d9e86cf43a6ffe9203",
+    "slotRgbaSha256": "43167acd7710318d0ef567cd1dcecc2989cffeab05b56cffefd8a8b6a19042f1"
+   }
+  },
+  {
+   "id": "sc-ruin-hiker",
+   "name": "고대유적 탐사가 바위",
+   "desc": "ScarloxyTemplate:1 황갈색 피부 소체 위에 황동 랜턴 배지가 달린 카키 사파리 탐험 모자(12~13px 매끈한 둥근 돔)와 그 아래 짙은 갈색 구레나룻·더부룩한 옆머리, 머스터드 필드 재킷과 가죽 크로스벨트·등산 배낭 차림의 유적 탐사가(양손 빈손 보행).",
+   "genre": "몬스터 수집",
+   "role": "유적 탐사가·등산가",
+   "gender": "male",
+   "age": "youth",
+   "tags": [
+    "탐사가",
+    "등산가",
+    "유적",
+    "사파리모",
+    "바위",
+    "땅",
+    "hiker",
+    "explorer"
+   ],
+   "sheet": 15,
+   "index": 7,
+   "source": {
+    "harnessKey": "sc-ruin-hiker",
+    "model": "char-gen-v2 0.2.0 (gemini-4-carbon, 2-stage QA locked)",
+    "baseChip": "ScarloxyTemplate:0 (doll12 empty-handed)",
+    "gridSha256": "f4106c513ca7eb90ce25e77d294b6f2844f8b5e88e42fd8f17ba77b3712f516d",
+    "slotRgbaSha256": "460e176f759aaeb23999676d953f66ba75e0960a81587cf7274447dc8160c7d6"
+   }
+  },
+  {
+   "id": "sc-pyro-leader",
+   "name": "화염 관장 볼케이노",
+   "desc": "ScarloxyTemplate:3 장신 소체 위에 불꽃처럼 솟은 진홍·오렌지 볼륨 스파이키 헤어(이마 고글 밴드 밀착 + 귀 옆 붉은 구레나룻·옆머리), 다크차콜·레드 플레임 롱코트와 골드 벨트를 착용한 화염 체육관 관장(양손 빈손 보행).",
+   "genre": "몬스터 수집",
+   "role": "불 도장 관장",
+   "gender": "male",
+   "age": "youth",
+   "tags": [
+    "도장 보스",
+    "관장",
+    "불",
+    "화염",
+    "고글",
+    "코트",
+    "gym leader",
+    "fire"
+   ],
+   "sheet": 16,
+   "index": 0,
+   "source": {
+    "harnessKey": "sc-pyro-leader",
+    "model": "char-gen-v2 0.2.0 (gemini-4-carbon, 2-stage QA locked)",
+    "baseChip": "ScarloxyTemplate:0 (doll12 empty-handed)",
+    "gridSha256": "fde72e9636931c67341a629a8ce2717e56f8fc17cb64f0afe2b83c166aa8d8da",
+    "slotRgbaSha256": "4031be0ee44df1f85de4fcf4c9b96a39b382a24a4990c2f17d05bc3c2ac289e9"
+   }
+  },
+  {
+   "id": "sc-aqua-diver",
+   "name": "심해 관장 코랄",
+   "desc": "ScarloxyTemplate:1 구릿빛 소체 위에 아쿠아·청록 물결 웨이브 보브 두상(산호 머리띠 일체형 돔 + 양볼 감싸는 청록 옆머리 컬), 딥블루·펄화이트 마린 튜닉을 입은 심해 체육관 관장(양손 빈손 보행).",
+   "genre": "몬스터 수집",
+   "role": "물 도장 관장",
+   "gender": "female",
+   "age": "youth",
+   "tags": [
+    "도장 보스",
+    "관장",
+    "물",
+    "바다",
+    "다이버",
+    "수영",
+    "gym leader",
+    "water"
+   ],
+   "sheet": 16,
+   "index": 1,
+   "source": {
+    "harnessKey": "sc-aqua-diver",
+    "model": "char-gen-v2 0.2.0 (gemini-4-carbon, 2-stage QA locked)",
+    "baseChip": "ScarloxyTemplate:0 (doll12 empty-handed)",
+    "gridSha256": "635851b54d58e63d3d7e2f433969da0a6e9e73738fca4bb8fc105c06fd8aa5cc",
+    "slotRgbaSha256": "32e37eb2befecb5925513f8d11e915e9242c30a00ddc994dd4c14152202302f2"
+   }
+  },
+  {
+   "id": "sc-thunder-dj",
+   "name": "일렉트로 관장 비트",
+   "desc": "네온라임·다크틸 투톤 둥근 비니 모자(목에 건 소형 헤드폰)와 귀 옆 다크틸 구레나룻·옆머리, 퍼플·옐로 스트리트 테크 파카를 입은 전기 체육관 관장(양손 빈손 보행).",
+   "genre": "몬스터 수집",
+   "role": "전기 도장 관장",
+   "gender": "male",
+   "age": "youth",
+   "tags": [
+    "도장 보스",
+    "관장",
+    "전기",
+    "디제이",
+    "헤드폰",
+    "비니",
+    "gym leader",
+    "electric"
+   ],
+   "sheet": 16,
+   "index": 2,
+   "source": {
+    "harnessKey": "sc-thunder-dj",
+    "model": "char-gen-v2 0.2.0 (gemini-4-carbon, 2-stage QA locked)",
+    "baseChip": "ScarloxyTemplate:0 (doll12 empty-handed)",
+    "gridSha256": "3211719113e358ea7e5927cd136362a01e57868837c18ffc9ef9b2ff67960f69",
+    "slotRgbaSha256": "781ed6b5332fe06ec3abaab17835ac70e5fa7e071a8570b944e569931ab1dc0a"
+   }
+  },
+  {
+   "id": "sc-fighting-sensei",
+   "name": "격투 사범 강철",
+   "desc": "ScarloxyTemplate:3 장신 소체 위에 흑남색 단정한 스파이키 헤어와 이마에 밀착된 붉은 하치마키 머리띠(귀 옆 흑갈색 구레나룻·옆머리 필수!), 남색 깃 포인트 무도 도복과 검은 띠(양손 빈손 3x3 정권 치비 주먹 스윙).",
+   "genre": "몬스터 수집",
+   "role": "격투 도장 관장",
+   "gender": "male",
+   "age": "youth",
+   "tags": [
+    "도장 보스",
+    "관장",
+    "사범",
+    "격투",
+    "무도가",
+    "도복",
+    "머리띠",
+    "gym leader",
+    "fighting"
+   ],
+   "sheet": 16,
+   "index": 3,
+   "source": {
+    "harnessKey": "sc-fighting-sensei",
+    "model": "char-gen-v2 0.2.0 (gemini-4-carbon, 2-stage QA locked)",
+    "baseChip": "ScarloxyTemplate:0 (doll12 empty-handed)",
+    "gridSha256": "d116fe3caa2da955c6011c570ba03e69bb9bb6f3860f783856e0c32a1b7aa09d",
+    "slotRgbaSha256": "ac782fee7816a56d91cb8bdc715fd90afe4804d8356d3c0aee1ce32ae2297d36"
+   }
+  },
+  {
+   "id": "sc-psychic-oracle",
+   "name": "점성술 관장 루나",
+   "desc": "미드나잇 퍼플 둥근 베일 캡(초승달 금장식)과 매끈히 이어진 라일락 옆머리 컬, 남보라·골드 별자리 로브 드레스를 입은 에스퍼 체육관 관장(양손 빈손 보행).",
+   "genre": "몬스터 수집",
+   "role": "에스퍼 도장 관장",
+   "gender": "female",
+   "age": "youth",
+   "tags": [
+    "도장 보스",
+    "관장",
+    "에스퍼",
+    "초능력",
+    "점성술",
+    "베일",
+    "gym leader",
+    "psychic"
+   ],
+   "sheet": 16,
+   "index": 4,
+   "source": {
+    "harnessKey": "sc-psychic-oracle",
+    "model": "char-gen-v2 0.2.0 (gemini-4-carbon, 2-stage QA locked)",
+    "baseChip": "ScarloxyTemplate:0 (doll12 empty-handed)",
+    "gridSha256": "23f43b42752e46249e2e28d160c87c4b1edecb7f5b2cb9393cb3ab8acff3da12",
+    "slotRgbaSha256": "a95cda824232d6e92890d949b2a5eb78e3b617e091105241a2a1dee77dfc1280"
+   }
+  },
+  {
+   "id": "sc-steel-knight",
+   "name": "강철 관장 아이언",
+   "desc": "ScarloxyTemplate:3 장신 소체 위에 은청색·실버 기사풍 가르마 헤어(슬레이트 눈썹·옆머리 구레나룻), 짙은 네이비·황동 견장 커맨더 코트를 입은 강철 체육관 관장(양손 빈손 보행).",
+   "genre": "몬스터 수집",
+   "role": "강철 도장 관장",
+   "gender": "male",
+   "age": "youth",
+   "tags": [
+    "도장 보스",
+    "관장",
+    "강철",
+    "지휘관",
+    "은발",
+    "제복",
+    "gym leader",
+    "steel"
+   ],
+   "sheet": 16,
+   "index": 5,
+   "source": {
+    "harnessKey": "sc-steel-knight",
+    "model": "char-gen-v2 0.2.0 (gemini-4-carbon, 2-stage QA locked)",
+    "baseChip": "ScarloxyTemplate:0 (doll12 empty-handed)",
+    "gridSha256": "8d3c9a7384974df957b9f2c82fab5915c6620387c075f27373c4c8611bccd700",
+    "slotRgbaSha256": "818a73f4295048a4b97dc1c718bce1cf5f0445db892a28defead5b1e157e03e2"
+   }
+  },
+  {
+   "id": "sc-dragon-tamer",
+   "name": "드래곤 관장 드레이크",
+   "desc": "ScarloxyTemplate:3 장신 소체 위에 코발트네이비 와일드 스윕 헤어와 작은 진홍 용각 서클릿(귀 옆 네이비 옆머리), 차콜·크림슨 드래곤 망토 제복을 입은 드래곤 관장(양손 빈손 보행).",
+   "genre": "몬스터 수집",
+   "role": "드래곤 도장 관장",
+   "gender": "male",
+   "age": "youth",
+   "tags": [
+    "도장 보스",
+    "관장",
+    "드래곤",
+    "조련사",
+    "망토",
+    "챔피언",
+    "gym leader",
+    "dragon"
+   ],
+   "sheet": 16,
+   "index": 6,
+   "source": {
+    "harnessKey": "sc-dragon-tamer",
+    "model": "char-gen-v2 0.2.0 (gemini-4-carbon, 2-stage QA locked)",
+    "baseChip": "ScarloxyTemplate:0 (doll12 empty-handed)",
+    "gridSha256": "d9717496e9259d7471bbf194933577ee34c59641a4990b1fb3ef04ad6bfabb7d",
+    "slotRgbaSha256": "a9097c807896f66778128ad2bf8c04692f81c19cb69b13a5c5bbd023a59e0942"
+   }
+  },
+  {
+   "id": "sc-fairy-idol",
+   "name": "페어리 스타 리본",
+   "desc": "ScarloxyTemplate:2 구릿빛 단신 소체 위에 레몬블론드·피치 트윈컬 보브 두상(딸기 리본 핀 + 통통한 옆머리 컬), 파스텔 민트·마젠타 프릴 아이돌 의상을 입은 페어리 관장(양손 빈손 보행).",
+   "genre": "몬스터 수집",
+   "role": "페어리 도장 관장·아이돌",
+   "gender": "female",
+   "age": "youth",
+   "tags": [
+    "도장 보스",
+    "관장",
+    "페어리",
+    "아이돌",
+    "스타",
+    "리본",
+    "gym leader",
+    "fairy",
+    "idol"
+   ],
+   "sheet": 16,
+   "index": 7,
+   "source": {
+    "harnessKey": "sc-fairy-idol",
+    "model": "char-gen-v2 0.2.0 (gemini-4-carbon, 2-stage QA locked)",
+    "baseChip": "ScarloxyTemplate:0 (doll12 empty-handed)",
+    "gridSha256": "1318bb8816b3d7617fadecc8be448583b2eec5d319fa9252ba36a6717ee624a5",
+    "slotRgbaSha256": "d6f246296e2e1f9f979939b54bcf3eca2a8c2e4754fb3cb95b95a8e16161d32d"
+   }
+  },
+  {
+   "id": "sc-rival-silver",
+   "name": "냉혹한 라이벌 실버",
+   "desc": "와인레드·크림슨 비대칭 샤기 볼륨 헤어(귀 옆 진홍 옆머리 다발), 다크차콜·퍼플 라인 라이벌 재킷과 크로스 스트랩을 착용한 냉혹한 라이벌(양손 빈손 보행).",
+   "genre": "몬스터 수집",
+   "role": "라이벌 트레이너",
+   "gender": "male",
+   "age": "youth",
+   "tags": [
+    "라이벌",
+    "트레이너",
+    "붉은 머리",
+    "차콜 재킷",
+    "배틀러",
+    "rival",
+    "trainer"
+   ],
+   "sheet": 17,
+   "index": 0,
+   "source": {
+    "harnessKey": "sc-rival-silver",
+    "model": "char-gen-v2 0.2.0 (gemini-4-carbon, 2-stage QA locked)",
+    "baseChip": "ScarloxyTemplate:0 (doll12 empty-handed)",
+    "gridSha256": "40401dd15fd8510b7a44a00f7537629ed00018d916543f0d48a4ca8c8f0747c2",
+    "slotRgbaSha256": "2a96e5cb64df0a050e6b5dbb9ae49b11e5e8203d40e10ec19c3b385a34cb763e"
+   }
+  },
+  {
+   "id": "sc-rival-bianca",
+   "name": "명랑 라이벌 벨라",
+   "desc": "크림 화이트 둥근 클로슈 모자(초록 리본 띠)와 허니블론드 단발 옆머리 컬, 오렌지 니트 베스트와 초록 스커트·숄더백을 멘 명랑 라이벌(양손 빈손 보행).",
+   "genre": "몬스터 수집",
+   "role": "라이벌 트레이너",
+   "gender": "female",
+   "age": "youth",
+   "tags": [
+    "라이벌",
+    "트레이너",
+    "모자",
+    "금발",
+    "명랑",
+    "소녀",
+    "rival",
+    "trainer"
+   ],
+   "sheet": 17,
+   "index": 1,
+   "source": {
+    "harnessKey": "sc-rival-bianca",
+    "model": "char-gen-v2 0.2.0 (gemini-4-carbon, 2-stage QA locked)",
+    "baseChip": "ScarloxyTemplate:0 (doll12 empty-handed)",
+    "gridSha256": "3cbd28f0111b09e4912eeb9b68e33ff4d94ff5f1c4071aebb8c393c00a0c1d97",
+    "slotRgbaSha256": "886213b33255101426feef07ecd1d69360f318df6b6d4fc822272f78bef98a76"
+   }
+  },
+  {
+   "id": "sc-nebula-grunt-m",
+   "name": "네뷸라단 단원 남",
+   "desc": "ScarloxyTemplate:1 소체 위에 마젠타 배지가 박힌 다크퍼플 베레 캡과 청록색 구레나룻·옆머리, 차콜·네온마젠타 악의 조직 유니폼을 입은 네뷸라단 남성 단원(양손 빈손 보행).",
+   "genre": "몬스터 수집",
+   "role": "악당 조직 단원",
+   "gender": "male",
+   "age": "youth",
+   "tags": [
+    "단원",
+    "악당",
+    "네뷸라단",
+    "조직",
+    "제복",
+    "베레모",
+    "grunt",
+    "villain"
+   ],
+   "sheet": 17,
+   "index": 2,
+   "source": {
+    "harnessKey": "sc-nebula-grunt-m",
+    "model": "char-gen-v2 0.2.0 (gemini-4-carbon, 2-stage QA locked)",
+    "baseChip": "ScarloxyTemplate:0 (doll12 empty-handed)",
+    "gridSha256": "027eacaeb2640f48e1ec2e54a2e80245d8d69bec65a623f973670b07398d1d1b",
+    "slotRgbaSha256": "65201d7e8f2a5bcb3a2885d4371bee0c67b45c1ae2df0e07a3726d2ef0c39851"
+   }
+  },
+  {
+   "id": "sc-nebula-grunt-f",
+   "name": "네뷸라단 단원 여",
+   "desc": "다크퍼플 둥근 캡모자와 매끈히 이어진 시안민트 단발 보브 옆머리, 차콜·마젠타 크롭 유니폼 재킷과 화이트 부츠 스커트를 입은 네뷸라단 여성 단원(양손 빈손 보행).",
+   "genre": "몬스터 수집",
+   "role": "악당 조직 단원",
+   "gender": "female",
+   "age": "youth",
+   "tags": [
+    "단원",
+    "악당",
+    "네뷸라단",
+    "조직",
+    "제복",
+    "여단원",
+    "grunt",
+    "villain"
+   ],
+   "sheet": 17,
+   "index": 3,
+   "source": {
+    "harnessKey": "sc-nebula-grunt-f",
+    "model": "char-gen-v2 0.2.0 (gemini-4-carbon, 2-stage QA locked)",
+    "baseChip": "ScarloxyTemplate:0 (doll12 empty-handed)",
+    "gridSha256": "2a6576e5b9ab0ebfdac9311e0f5effc1505c63c26dea306047c1e86fa8131c5f",
+    "slotRgbaSha256": "05bbbce38b662ca417940d7d8178fc8d85f3aff523d915c60980bc2571e33747"
+   }
+  },
+  {
+   "id": "sc-nebula-admin",
+   "name": "네뷸라단 간부 아레스",
+   "desc": "ScarloxyTemplate:3 장신 소체 위에 자수정·바이올렛 슬릭 가르마 헤어(보라 옆머리 구레나룻), 아이보리·골드·다크네이비 사령관 롱코트 제복을 입은 네뷸라단 간부(양손 빈손 보행).",
+   "genre": "몬스터 수집",
+   "role": "악당 조직 간부",
+   "gender": "male",
+   "age": "youth",
+   "tags": [
+    "간부",
+    "보스",
+    "악당",
+    "네뷸라단",
+    "조직",
+    "사령관",
+    "admin",
+    "boss"
+   ],
+   "sheet": 17,
+   "index": 4,
+   "source": {
+    "harnessKey": "sc-nebula-admin",
+    "model": "char-gen-v2 0.2.0 (gemini-4-carbon, 2-stage QA locked)",
+    "baseChip": "ScarloxyTemplate:0 (doll12 empty-handed)",
+    "gridSha256": "17213d810d919e4efac5380b654836ebfc930b7af5fb0972bf79de06dad86e8a",
+    "slotRgbaSha256": "3b256979ae0bdafdb3bb038a6f07ace1a21f673a10682dacd152a6d8c339acf0"
+   }
+  },
+  {
+   "id": "sc-ranger-red",
+   "name": "몬스터 레인저 레온",
+   "desc": "ScarloxyTemplate:1 소체 위에 진홍·화이트 레인저 캡과 짙은 밤색 구레나룻·옆머리, 레드·네이비 레인저 재킷과 노란 스카프·등 통신 백팩을 멘 몬스터 레인저(양손 빈손 보행).",
+   "genre": "몬스터 수집",
+   "role": "몬스터 레인저",
+   "gender": "male",
+   "age": "youth",
+   "tags": [
+    "레인저",
+    "순찰대",
+    "구조대",
+    "스카프",
+    "모자",
+    "트레이너",
+    "ranger",
+    "patrol"
+   ],
+   "sheet": 17,
+   "index": 5,
+   "source": {
+    "harnessKey": "sc-ranger-red",
+    "model": "char-gen-v2 0.2.0 (gemini-4-carbon, 2-stage QA locked)",
+    "baseChip": "ScarloxyTemplate:0 (doll12 empty-handed)",
+    "gridSha256": "9d5ac573e00c4168bfceff89677d667b0fb31144010cb92757f0bb21fef6e81e",
+    "slotRgbaSha256": "2788f53c50ecb673e4069c754c1141e616fa8a8177cfebeab945d24186f84b73"
+   }
+  },
+  {
+   "id": "sc-biker-punk",
+   "name": "폭주 배틀러 스파크",
+   "desc": "ScarloxyTemplate:3 장신 소체 위에 핫핑크·마젠타 볼륨 스윕 헤어와 다크퍼플 이마 반다나(자주색 옆머리·구레나룻), 네이비 가죽 라이더 재킷과 체인 벨트를 찬 폭주 배틀러(양손 빈손 보행).",
+   "genre": "몬스터 수집",
+   "role": "라이더·폭주족 배틀러",
+   "gender": "male",
+   "age": "youth",
+   "tags": [
+    "라이더",
+    "폭주족",
+    "배틀러",
+    "가죽 재킷",
+    "반다나",
+    "불량배",
+    "biker",
+    "punk"
+   ],
+   "sheet": 17,
+   "index": 6,
+   "source": {
+    "harnessKey": "sc-biker-punk",
+    "model": "char-gen-v2 0.2.0 (gemini-4-carbon, 2-stage QA locked)",
+    "baseChip": "ScarloxyTemplate:0 (doll12 empty-handed)",
+    "gridSha256": "86cc008894215f8f625bcfa26175137f41f69b502bc491ed3f6cc5a8c0843b8e",
+    "slotRgbaSha256": "08d0c6f18b8d5dde8e512dafdc7552088af551166a8f6c302394009a2d257470"
+   }
+  },
+  {
+   "id": "sc-hex-medium",
+   "name": "영계 영매사 미즈키",
+   "desc": "ScarloxyTemplate:2 단신 소체 위에 짙은 흑보라·자주 둥근 보브 두상(이마 백색 부적 밴드 + 보브 옆머리), 백색·자주 무녀 하카마 의상을 입은 영계 영매사(양손 빈손 보행).",
+   "genre": "몬스터 수집",
+   "role": "영매사·고스트 술사",
+   "gender": "female",
+   "age": "youth",
+   "tags": [
+    "영매사",
+    "점쟁이",
+    "고스트",
+    "부적",
+    "오컬트",
+    "트레이너",
+    "medium",
+    "hex"
+   ],
+   "sheet": 17,
+   "index": 7,
+   "source": {
+    "harnessKey": "sc-hex-medium",
+    "model": "char-gen-v2 0.2.0 (gemini-4-carbon, 2-stage QA locked)",
+    "baseChip": "ScarloxyTemplate:0 (doll12 empty-handed)",
+    "gridSha256": "b325ae6217ff0ccac274ab9d9d7183a89e82b076ec787d6a00efc556af6c4271",
+    "slotRgbaSha256": "89f26962d18e1b0e154f1e635bc3fa1c724c109cafd8724552552a30dbd4aeb4"
+   }
+  },
+  {
+   "id": "sc-mart-clerk",
+   "name": "상점 점원 민트",
+   "desc": "스카이블루·화이트 11px 둥근 상점 캡모자와 밝은 갈색 구레나룻·옆머리, 코발트블루·화이트 상점 에이프런 베스트와 네이비 팬츠를 입은 몬스터 상점 점원(양손 빈손 보행).",
+   "genre": "몬스터 수집",
+   "role": "프렌들리숍 점원",
+   "gender": "male",
+   "age": "youth",
+   "tags": [
+    "점원",
+    "상인",
+    "상점",
+    "마트",
+    "프렌들리숍",
+    "조끼",
+    "clerk",
+    "shopkeeper",
+    "mart"
+   ],
+   "sheet": 18,
+   "index": 0,
+   "source": {
+    "harnessKey": "sc-mart-clerk",
+    "model": "char-gen-v2 0.2.0 (gemini-4-carbon, 2-stage QA locked)",
+    "baseChip": "ScarloxyTemplate:0 (doll12 empty-handed)",
+    "gridSha256": "6a417fa2807a19b462c061f228ca6bc6e56db99a2d19d09338006bcf4f2dbb62",
+    "slotRgbaSha256": "da68a7248853a3252aa669d3f6e1a7d37f933c11b9e8ff22d46ad2c3a0943720"
+   }
+  },
+  {
+   "id": "sc-breeder-hana",
+   "name": "몬스터 브리더 하나",
+   "desc": "ScarloxyTemplate:1 소체 위에 따뜻한 오렌지 두건 캡과 오렌지브라운 양갈래 옆머리 컬, 옐로 체크 셔츠와 리프그린 멜빵 에이프런을 입은 몬스터 브리더(양손 빈손 보행).",
+   "genre": "몬스터 수집",
+   "role": "몬스터 사육사·브리더",
+   "gender": "female",
+   "age": "youth",
+   "tags": [
+    "사육사",
+    "브리더",
+    "목장",
+    "앞치마",
+    "두건",
+    "돌봄",
+    "breeder",
+    "daycare"
+   ],
+   "sheet": 18,
+   "index": 1,
+   "source": {
+    "harnessKey": "sc-breeder-hana",
+    "model": "char-gen-v2 0.2.0 (gemini-4-carbon, 2-stage QA locked)",
+    "baseChip": "ScarloxyTemplate:0 (doll12 empty-handed)",
+    "gridSha256": "6c1882f1d56d0bfb5d9c854de503065c8e3ccb62255f67c61ea717397e791a27",
+    "slotRgbaSha256": "722e8208410cbe0bf2ee4ac848956a3992b67d3d2f4e0531783a2e75faa167f4"
+   }
+  },
+  {
+   "id": "sc-chef-pierre",
+   "name": "배틀 카페 셰프 피에르",
+   "desc": "ScarloxyTemplate:3 장신 소체 위에 아담하고 둥근 크림화이트 셰프 모자(밤색 옆머리·구레나룻과 매끈 연결), 버건디 넥스카프와 더블버튼 셰프 코트·차콜 팬츠 차림의 배틀 카페 셰프(양손 빈손 보행).",
+   "genre": "몬스터 수집",
+   "role": "요리사·카페 셰프",
+   "gender": "male",
+   "age": "youth",
+   "tags": [
+    "요리사",
+    "셰프",
+    "카페",
+    "식당",
+    "조리복",
+    "요리",
+    "chef",
+    "cook"
+   ],
+   "sheet": 18,
+   "index": 2,
+   "source": {
+    "harnessKey": "sc-chef-pierre",
+    "model": "char-gen-v2 0.2.0 (gemini-4-carbon, 2-stage QA locked)",
+    "baseChip": "ScarloxyTemplate:0 (doll12 empty-handed)",
+    "gridSha256": "ce3037d64fe7c091cf0aaa3fac32ad54d21739d4b93e21695a274d72ff88d77b",
+    "slotRgbaSha256": "8e1d752d773b6d10f6fd04181d05878046b0fa783a5e19b4090ed4e4f913af7e"
+   }
+  },
+  {
+   "id": "sc-sailor-anchovy",
+   "name": "항구 선원 마린",
+   "desc": "ScarloxyTemplate:1 소체 위에 화이트·네이비 12px 둥근 세일러 캡모자와 짙은 갈색 구레나룻·옆머리, 네이비·화이트 세일러 튜닉과 빨간 스카프를 멘 항구 선원 트레이너(양손 빈손 보행).",
+   "genre": "몬스터 수집",
+   "role": "뱃사람·항구 선원",
+   "gender": "male",
+   "age": "youth",
+   "tags": [
+    "선원",
+    "뱃사람",
+    "항구",
+    "선착장",
+    "세일러",
+    "바다",
+    "sailor",
+    "mariner"
+   ],
+   "sheet": 18,
+   "index": 3,
+   "source": {
+    "harnessKey": "sc-sailor-anchovy",
+    "model": "char-gen-v2 0.2.0 (gemini-4-carbon, 2-stage QA locked)",
+    "baseChip": "ScarloxyTemplate:0 (doll12 empty-handed)",
+    "gridSha256": "f4372c11b8b0d56191ab4b041d2451b9bd843e912fce2ab8409349bc8546454d",
+    "slotRgbaSha256": "c5fc9bdf77b327f313583e78709150f8c26b8c194a3b6811c448c3c94fd60a53"
+   }
+  },
+  {
+   "id": "sc-gentleman-duke",
+   "name": "신사 수집가 아서",
+   "desc": "ScarloxyTemplate:3 장신 소체 위에 차콜·와인 밴드 둥근 중절모와 은회색 단정한 옆머리·구레나룻, 버건디 보타이와 브라운 트위드 쓰리피스 수트를 입은 신사 수집가(양손 빈손 보행).",
+   "genre": "몬스터 수집",
+   "role": "신사·수집가",
+   "gender": "male",
+   "age": "middle",
+   "tags": [
+    "신사",
+    "수집가",
+    "부호",
+    "중절모",
+    "정장",
+    "중년",
+    "gentleman",
+    "collector"
+   ],
+   "sheet": 18,
+   "index": 4,
+   "source": {
+    "harnessKey": "sc-gentleman-duke",
+    "model": "char-gen-v2 0.2.0 (gemini-4-carbon, 2-stage QA locked)",
+    "baseChip": "ScarloxyTemplate:0 (doll12 empty-handed)",
+    "gridSha256": "658d436c55cf493019f323d72ea7fee559db581b6e84eeb28824d428a54a982f",
+    "slotRgbaSha256": "ed3fd836b27955ece6c14a905716354f84c955056e4d1ff7897666e739f191ca"
+   }
+  },
+  {
+   "id": "sc-school-kid",
+   "name": "트레이너 스쿨 유나",
+   "desc": "ScarloxyTemplate:2 단신 아동 소체 위에 노란 통학 모자와 다크초콜릿 단발 옆머리, 네이비 세일러 교복과 빨간 리본·등 빨간 란도셀 가방을 멘 트레이너 스쿨 학생(양손 빈손 보행).",
+   "genre": "몬스터 수집",
+   "role": "학생·어린이 트레이너",
+   "gender": "female",
+   "age": "child",
+   "tags": [
+    "학생",
+    "여학생",
+    "어린이",
+    "소녀",
+    "스쿨",
+    "교복",
+    "트레이너",
+    "school kid",
+    "student"
+   ],
+   "sheet": 18,
+   "index": 5,
+   "source": {
+    "harnessKey": "sc-school-kid",
+    "model": "char-gen-v2 0.2.0 (gemini-4-carbon, 2-stage QA locked)",
+    "baseChip": "ScarloxyTemplate:0 (doll12 empty-handed)",
+    "gridSha256": "349db14541d905157aafa732d024bf2ecf7f8fc1ee7714156e7ea23fc87fbdc7",
+    "slotRgbaSha256": "3af12a43e839f57044e44a087bc80a9cecb520c858c353a828fcb89aeab69865"
+   }
+  },
+  {
+   "id": "sc-archaeo-curator",
+   "name": "박물관 학예사 올리비아",
+   "desc": "ScarloxyTemplate:3 장신 소체 위에 와인브라운 웨이브 보브 두상(골드 헤어밴드 + 풍성한 옆머리 컬), 베이지 트렌치 베스트와 에메랄드 블라우스·스커트를 입은 박물관 학예사(양손 빈손 보행).",
+   "genre": "몬스터 수집",
+   "role": "박물관 학예사·고고학자",
+   "gender": "female",
+   "age": "youth",
+   "tags": [
+    "학예사",
+    "큐레이터",
+    "박물관",
+    "고고학자",
+    "연구가",
+    "유물",
+    "curator",
+    "archaeologist"
+   ],
+   "sheet": 18,
+   "index": 6,
+   "source": {
+    "harnessKey": "sc-archaeo-curator",
+    "model": "char-gen-v2 0.2.0 (gemini-4-carbon, 2-stage QA locked)",
+    "baseChip": "ScarloxyTemplate:0 (doll12 empty-handed)",
+    "gridSha256": "ee4302107a2eb443d1350fe1f8d847104a0fdf7ae33c205475265aab991737d5",
+    "slotRgbaSha256": "2be00d5ac4a63bce411be2c3d12bee99380ffbc17ab7624b777c774630216c8f"
+   }
+  },
+  {
+   "id": "sc-officer-patrol",
+   "name": "마을 순찰경관 제니",
+   "desc": "골드 별 배지가 박힌 네이비 순찰 정모와 틸블루 풍성한 옆머리·웨이브 뒷머리, 코발트블루·레드 라인 순찰 제복과 벨트를 착용한 마을 순찰경관(양손 빈손 보행).",
+   "genre": "몬스터 수집",
+   "role": "경찰·순찰경관",
+   "gender": "female",
+   "age": "youth",
+   "tags": [
+    "경찰",
+    "순경",
+    "순찰경관",
+    "경비",
+    "제복",
+    "치안",
+    "officer",
+    "police"
+   ],
+   "sheet": 18,
+   "index": 7,
+   "source": {
+    "harnessKey": "sc-officer-patrol",
+    "model": "char-gen-v2 0.2.0 (gemini-4-carbon, 2-stage QA locked)",
+    "baseChip": "ScarloxyTemplate:0 (doll12 empty-handed)",
+    "gridSha256": "ef8c60b39fc37bc60ebf91c479bf9394434f1e2db40baa15b6241585c0ab42d8",
+    "slotRgbaSha256": "daa02fcca2a85f6a08be9f7e5b9d360e7f3834e4e18e340909e04ba10314e51c"
    }
   }
  ]

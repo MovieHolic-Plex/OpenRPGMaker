@@ -27,8 +27,12 @@ type TintObject = {
   isTinted?: boolean;
 };
 
-export function applyEditTileLayerPresentation(tileIndex: EditSceneTileIndex, activeLayer: Layer): void {
-  const neutral = isMapOnlyCaptureMode();
+/**
+ * objectsView: 「기물」 보기. 기물은 바닥·상위 타일의 묶음이라 어느 층도 흐리게 두지 않는다
+ * (상위 레이어처럼 바닥을 흐리면 맵 전체가 바랜 듯 보이고 기물의 바닥 칸이 안 읽힌다).
+ */
+export function applyEditTileLayerPresentation(tileIndex: EditSceneTileIndex, activeLayer: Layer, objectsView = false): void {
+  const neutral = isMapOnlyCaptureMode() || objectsView;
   for (const [key, objects] of tileIndex) {
     const lower = key.startsWith("lower:");
     for (const object of objects) {

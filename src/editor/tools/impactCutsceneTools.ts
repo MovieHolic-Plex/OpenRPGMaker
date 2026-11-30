@@ -102,19 +102,42 @@ export function buildImpactChoreography(input: ImpactChoreographyInput): ImpactC
   const contactX = Math.round(facingLeft ? victimX + victim.width * 0.65 : victimX + victim.width * 0.35 - vehicle.width);
   const fromX = facingLeft ? W + 8 : -vehicle.width - 8;
   const exitX = facingLeft ? -vehicle.width - 16 : W + 16;
-  const flyX = Math.round(victimX + (facingLeft ? -1 : 1) * W * 0.35);
-  const flyY = Math.round(-victim.height * 2);
 
   const walk: RecordValue[] = [];
   const walkFrames = victim.walk;
   for (let i = 1; i <= WALK_STEPS; i += 1) {
-    const yFrom = Math.round(yStart + ((yEnd - yStart) * (i - 1)) / WALK_STEPS);
     const yTo = Math.round(yStart + ((yEnd - yStart) * i) / WALK_STEPS);
-    if (walkFrames) {
-      walk.push({ kind: "picture", action: "erase", pictureId: "pic2" });
-      walk.push({ kind: "picture", action: "show", pictureId: "pic2", resourceId: walkFrames[WALK_CYCLE[(i - 1) % WALK_CYCLE.length]!], x: victimX, y: yFrom });
-    }
-    walk.push({ kind: "picture", action: "move", pictureId: "pic2", x: victimX, y: yTo, durationMs: WALK_STEP_MS, wait: true });
+    const frame = walkFrames ? walkFrames[WALK_CYCLE[(i - 1) % WALK_CYCLE.length]!] : undefined;
+    walk.push({ kind: "picture", action: "move", pictureId: "pic2", ...(frame ? { resourceId: frame } : {}), x: victimX, y: yTo, durationMs: WALK_STEP_MS, wait: true });
+  }
+  const flingMs = 560;
+  const flingSteps = 5;
+  const flingTargetX = facingLeft ? Math.min(victimX - Math.round(W * 0.48), -victim.width - 20) : Math.max(victimX + Math.round(W * 0.48), W + 20);
+  const arcPeak = Math.max(36, Math.min(72, Math.round(victim.height * 1.6)));
+  const spinTotal = facingLeft ? -540 : 540;
+  const flingBeats: RecordValue[] = [];
+  const truckExitMs = 620;
+  for (let i = 1; i <= flingSteps; i += 1) {
+    const u = i / flingSteps;
+    const segMs = Math.round(flingMs / flingSteps);
+    const horiz = 1 - Math.pow(1 - u, 1.35);
+    const fx = Math.round(victimX + (flingTargetX - victimX) * horiz);
+    const apex = 0.38;
+    const lift = arcPeak * (1 - Math.pow((u - apex) / apex, 2) * 0.45);
+    const fy = Math.round(yEnd - lift);
+    const popScale = Math.round(100 * (1 + 0.1 * Math.sin(u * Math.PI)));
+    flingBeats.push({
+      kind: "picture",
+      action: "move",
+      pictureId: "pic2",
+      x: fx,
+      y: fy,
+      scale: popScale,
+      rotation: Math.round(spinTotal * u),
+      opacity: i === flingSteps ? 0 : 255,
+      durationMs: segMs,
+    });
+    if (i < flingSteps) flingBeats.push({ kind: "wait", ms: segMs });
   }
   const beats: RecordValue[] = [
     { kind: "fade", direction: "out", durationMs: 0 },
@@ -129,25 +152,25 @@ export function buildImpactChoreography(input: ImpactChoreographyInput): ImpactC
     ...walk,
     ...(victim.shock
       ? [
-        { kind: "picture", action: "erase", pictureId: "pic2" },
-        { kind: "picture", action: "show", pictureId: "pic2", resourceId: victim.shock, x: victimX, y: yEnd },
+        { kind: "picture", action: "move", pictureId: "pic2", resourceId: victim.shock, x: victimX, y: yEnd, durationMs: 0 },
       ]
       : []),
-    { kind: "shake", intensity: 3, durationMs: 350 },
+    { kind: "shake", intensity: 3, durationMs: 320, axis: "horizontal", wait: false },
     ...(input.honkSeResourceId ? [{ kind: "music", action: "se", resourceId: input.honkSeResourceId }] : []),
     { kind: "say", context: "shout", autoAdvance: true, text: input.honkText, position: "top" },
-    { kind: "wait", ms: 500 },
+    { kind: "wait", ms: 380 },
     { kind: "picture", action: "show", pictureId: "pic3", resourceId: vehicle.id, x: fromX, y: vehicleY },
-    { kind: "picture", action: "move", pictureId: "pic3", x: contactX, y: vehicleY, durationMs: 520, wait: true },
+    { kind: "picture", action: "move", pictureId: "pic3", x: contactX, y: vehicleY, durationMs: 480, wait: true },
     { kind: "music", action: "se", resourceId: input.impactSeResourceId },
-    { kind: "flash", color: "white", durationMs: 600 },
-    { kind: "shake", intensity: 9, durationMs: 900 },
-    { kind: "parallel", beats: [
-      // 날아가는 동안만 2배(정수 배율 — 도트가 뭉개지지 않는다).
-      { kind: "picture", action: "move", pictureId: "pic2", x: flyX, y: flyY, scale: 200, rotation: 720, opacity: 0, durationMs: 800 },
-      { kind: "picture", action: "move", pictureId: "pic3", x: exitX, y: vehicleY, durationMs: 700 },
-    ] },
-    { kind: "wait", ms: 900 },
+    { kind: "flash", color: "white", durationMs: 260, wait: false },
+    { kind: "shake", intensity: 9, durationMs: 480, axis: "horizontal", wait: false },
+    // 60ms 짧은 히트스톱 뒤 인물 포물선 날아감 + 트럭 통과를 동시에 시작한다.
+    { kind: "wait", ms: 60 },
+    { kind: "picture", action: "move", pictureId: "pic3", x: exitX, y: vehicleY, durationMs: truckExitMs },
+    ...flingBeats,
+    { kind: "wait", ms: Math.max(0, truckExitMs - flingMs) + 120 },
+    { kind: "picture", action: "erase", pictureId: "pic2" },
+    { kind: "picture", action: "erase", pictureId: "pic3" },
     { kind: "picture", action: "show", pictureId: "pic5", resourceId: CUTSCENE_WHITE_RESOURCE_ID, x: 0, y: 0, scale: Math.max(W, H) * 50, opacity: 0 },
     { kind: "picture", action: "move", pictureId: "pic5", x: 0, y: 0, scale: Math.max(W, H) * 50, opacity: 255, durationMs: 900, wait: true },
     ...input.afterLines.flatMap((text): RecordValue[] => [{ kind: "say", context: "narration", text }, { kind: "wait", ms: 300 }]),

@@ -14,4 +14,4 @@ export const JOSEON_POINTER_LINE =
   + "들어갈 수 있는 집은 list_joseon_doors({mapId}) 로 건물 문(문 칸·디딤돌·이름)을 보고 link_joseon_interior({mapId, door, place:\"joseon-in-inn-22x16\"}) 한 번으로 방을 가져와 잇는다(create_transfer_pair 로 디딤돌에 발판을 깔지 않는다 — 들어가기는 디딤돌에서 문 쪽으로 밀 때만이다). "
   + "새로 깔 때는 create_map({tilesetId:\"joseon_baram\"}) 뒤 list_tileset_references({tilesetId:\"joseon_baram\"}) 의 조립법·조각 사전을 읽고, 집·나무·담·소품·실내 벽(jb-in_…) 조각은 "
   + "stamp_object({objectId:\"kit:joseon_baram/jb-…\"}) 로 찍는다(조각 id 는 list_spatial_designs({kind:\"object\", query:\"조선\"})). "
-  + "build_hand_interior_room·author_village·author_beodeul_town 은 이 칩셋을 짓지 못한다. 보는 맵이 다른 계열이면 ask_tileset_change(toTilesetId:\"joseon_baram\") 로 묻는다.";
+  + "build_hand_interior_room·author_village·author_beodeul_town 은 이 칩셋 베이스 맵을 직접 짜지 못한다(단, 다른 버들류 시트 맵 위에 한옥·조선 기물을 스탬프 이식해 섞는 것은 가능).";

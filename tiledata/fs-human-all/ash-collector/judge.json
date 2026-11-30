@@ -1,0 +1,14 @@
+{
+ "pass": true,
+ "wolfLevel": 4,
+ "score": 4,
+ "failed": [],
+ "reason": "The empty black hood with no eyes and the gold-trimmed shoulders face right, and in attack the steel scythe sweeps out to the right while the tattered charcoal cloak streams left; the figure floats clearly above the red ground line. The idle cells sink and rise visibly, hit tilts the body up and back, and dead lies flat with the scythe on the ground.",
+ "model": [
+  "claude-opus-5-5"
+ ],
+ "effort": "medium",
+ "hiddenControlsRejected": 1,
+ "pixelSha": "c19c01c6099f09194140867a10a4d45bcdc3eb53901497716451a74fd6f2ee6b",
+ "standard": "battle-gen/1"
+}

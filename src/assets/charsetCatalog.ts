@@ -14,6 +14,7 @@ import { MODERN_CHARSET_ASSETS } from "@/assets/modernCharsets";
 import { SCARLOXY_PEOPLE_CHARSET_ASSETS } from "@/assets/scarloxyPeopleCharsets";
 import { WIZARDING_CHARSET_ASSETS } from "@/assets/wizardingCharsets";
 import { FALLEN_MIRROR_CHARSET_ASSETS } from "@/assets/fallenMirrorCharsets";
+import { ACTOR_POSES_CHARSET_ASSETS } from "@/assets/actorPosesCharsets";
 import type { UploadedAsset } from "@/project/types";
 import { uploadedAssetUrl } from "@/project/persistence/assetAccessors";
 
@@ -29,6 +30,7 @@ export const CHARSET_ASSETS: readonly EasyRpgCharsetAsset[] = [
   ...MODERN_CHARSET_ASSETS,
   ...SCARLOXY_PEOPLE_CHARSET_ASSETS,
   ...FALLEN_MIRROR_CHARSET_ASSETS,
+  ...ACTOR_POSES_CHARSET_ASSETS,
 ];
 
 /**

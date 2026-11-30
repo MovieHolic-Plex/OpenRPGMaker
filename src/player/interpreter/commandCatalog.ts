@@ -398,15 +398,18 @@ function executeM2Command(
     return pause("wait", { kind: "wait", ms: HIDE_SHOW_SCREEN_FADE_MS });
   }
 
-  // 일회성 화면 효과: 상태 기록(executeM2RuntimeCommand) 후 블로킹 pause 로 플레이어에 위임.
+  // 일회성 화면 효과: 상태 기록(executeM2RuntimeCommand) 후 플레이어에 위임.
+  // wait:false(컷신 동시 연출 등)이면 화면을 막지 않고 바로 다음 명령과 함께 돈다.
   if (entry.title === "Flash Screen" && executeM2RuntimeCommand(state.session, entry, command, m2Context)) {
     const rgb = screenColorToRgb(fieldString(command.fields, "color", "white"));
+    const wait = fieldBoolean(command.fields, "wait", true);
     return pause("flashScreen", {
       kind: "flashScreen",
       red: rgb.red,
       green: rgb.green,
       blue: rgb.blue,
       durationMs: clampMs(fieldNumber(command.fields, "durationMs", 300)),
+      ...(wait ? {} : { wait: false }),
     });
   }
 
@@ -423,22 +426,26 @@ function executeM2Command(
     );
     if (plan.kind !== "flash") return resumeNext(frame);
     const rgb = screenColorToRgb(plan.color);
+    const wait = fieldBoolean(command.fields, "wait", true);
     return pause("flashScreen", {
       kind: "flashScreen",
       red: rgb.red,
       green: rgb.green,
       blue: rgb.blue,
       durationMs: clampMs(plan.durationMs),
+      ...(wait ? {} : { wait: false }),
     });
   }
 
   if (entry.title === "Shake Screen" && executeM2RuntimeCommand(state.session, entry, command, m2Context)) {
     const direction = normalizeShakeDirection(command.fields.direction);
+    const wait = fieldBoolean(command.fields, "wait", true);
     return pause("shakeScreen", {
       kind: "shakeScreen",
       intensity: fieldNumber(command.fields, "intensity", 3),
       durationMs: clampMs(fieldNumber(command.fields, "durationMs", 400)),
       ...(direction !== "both" ? { direction } : {}),
+      ...(wait ? {} : { wait: false }),
     });
   }
 

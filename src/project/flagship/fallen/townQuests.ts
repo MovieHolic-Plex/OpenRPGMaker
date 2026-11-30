@@ -34,8 +34,8 @@ const TOMA = "빵집 아저씨 토마";
 const ROHAN = "대장장이 로한";
 const BRAM = "숲지기 브람";
 
-/** 새 화자 이름 → 얼굴을 빌릴 기존 화자(chronoBell 의 얼굴 표에 덧붙인다). */
-export const FS_QUEST_FACE_ALIASES: Readonly<Record<string, string>> = { [MIRE]: "빵집 아주머니", [RINO]: KNIGHT };
+/** 새 화자 이름 → 얼굴을 빌릴 기존 화자(chronoBell 의 얼굴 표에 덧붙인다). 리노는 chronoBell 에서 고유 흉상을 받는다. */
+export const FS_QUEST_FACE_ALIASES: Readonly<Record<string, string>> = { [MIRE]: "빵집 아주머니" };
 
 const SW_IRIS = "sw_fs_iris_joined";
 
@@ -242,8 +242,8 @@ function placeRino(project: Project, hub: GameMap): void {
     fork(all(sw(Q1_ON), sw(Q1_DONE, false), sw(Q1_RINO, false), has(FS_BREAD_FLAT)), [
       narrate("납작빵을 하나 건넸다."),
       item(FS_BREAD_FLAT, -1),
-      say(KNIGHT, "…고맙다. 아침부터 아무것도 못 먹었어."),
-      say(KNIGHT, "심문관님이 이틀 안에 북쪽 숲을 직접 뒤지신대.\n그 전에 숲 지도를 외워 두라셔."),
+      say(KNIGHT, "…고맙다. 아침부터 아무것도 먹지 못했다."),
+      say(KNIGHT, "심문관님께서 이틀 안에 북쪽 숲을 직접 수색하신다더군.\n그 전에 숲 지도를 외워 두라 명하셨다."),
       say(RINO, "…어디로 가든 난 못 본 거다.\n이름은 리노다. 잊어라."),
       setSw(named),
       setSw(Q1_RINO),
@@ -326,7 +326,7 @@ function toma(project: Project): void {
       shop(full, BAKERY),
     ] },
     { name: "이리스 합류 뒤", conditions: [sw(SW_IRIS)], commands: [
-      say(TOMA, "어, 반죽이 부풀었어요!\n오늘은 빵이 다 있어요, 카엘."),
+      say(TOMA, "어이쿠, 반죽이 부풀었어요!\n오늘은 빵이 다 있어요, 카엘."),
       say(TOMA, "기계 아가씨도 빵을 먹나요?\n…먹는 흉내라도 내면 하나 싸 줄게요."),
       fork(all(sw(Q1_ON, false), sw(Q1_DONE, false)), [
         say(TOMA, "아, 아까 식은 납작빵도 남았는데 아침 거르신 분들께 좀 전해 줄래요?\n북문 문지기, 오스본 어르신, 심문회 기사님, 브람 아저씨께요."),
@@ -398,7 +398,7 @@ function marta(project: Project): void {
   ];
   const complete: Command[] = [
     say(MARTA, "여섯 벌, 다 있네요. 누가 가져갔대요?\n…토비요? 알았어요. 화 안 낼게요."),
-    say(MARTA, "약속대로 하룻밤은 공짜예요.\n토비한테는 내가 따로 얘기할게요."),
+    say(MARTA, "약속대로 하룻밤은 공짜예요.\n토비한테는 제가 따로 잘 타이를게요."),
     item(FS_SILVER_SPOON, -6),
     narrate("「무료 숙박권」을 받았다."),
     item(FS_FREE_NIGHT, 1),

@@ -84,6 +84,7 @@ export const FS_INQ_BUSTS: Readonly<Record<string, string>> = {
   "심문 사제": "shared-black-headband-expressions-bust-base",
   "심문회 궁수": "shared-green-goggles-expressions-bust-base",
   "사냥개지기": "shared-actor2-red-band-blonde-expressions-bust-base",
+  "사슬 참회자": "shared-actor2-masked-expressions-bust-base",
   "포로": "shared-black-martial-expressions-bust-base",
 };
 

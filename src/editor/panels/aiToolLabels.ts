@@ -39,6 +39,7 @@ export const TOOL_LABELS: Readonly<Record<string, ToolLabelEntry>> = {
   paint_road: build("길 놓기", "road"),
   paint_tiles: build("타일 칠하기", "grid"),
   fill_region: build("영역 채우기", "grid"),
+  fill_region_wfc: build("영역 자동 채우기", "tree"),
   clear_region: build("영역 비우기", "grid"),
   place_props: build("소품 놓기", "box"),
   place_door: build("문 달기", "door"),
@@ -197,6 +198,7 @@ export const TOOL_LABELS: Readonly<Record<string, ToolLabelEntry>> = {
   upsert_world_codex: world("설정집 쓰기", "book"),
   set_party: system("파티 구성"),
   get_world_structure_rules: inspect("월드 지형 규칙 읽기", "map"),
+  author_world_map: world("월드맵 만들기", "map"),
   author_world_bridge: world("다리 놓기", "road"),
   author_world_mountain: world("산 쌓기", "map"),
   read_region_reference: inspect("지역 예시 읽기", "map"),
@@ -377,6 +379,7 @@ export const TOOL_LABELS: Readonly<Record<string, ToolLabelEntry>> = {
   read_assistant_skill: inspect("조수 스킬 읽기", "book"),
   read_ai_doc: inspect("AI 문서 읽기", "book"),
   generate_character_appearance: build("캐릭터 그림 만들기", "user"),
+  upsert_character_appearance: build("캐릭터 외형 만들기", "user"),
   generate_walk_chip: build("걷기 칩 만들기", "user"),
   // ── 2026-10-18 감사: activeTools() 에 있었지만 사전에 없던 툴 ──
   list_authoring_presets: inspect("제작 프리셋 찾기", "list"),

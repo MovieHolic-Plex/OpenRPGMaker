@@ -24,6 +24,7 @@ import { jsonEqual } from "@/util/structuralJson";
 import { displayText } from "../../target";
 import { commandListAt, scopedPage, updateScopedPage } from "../core/helpers";
 import { PrimitiveError, STALE_COMMAND_LIST } from "../errors";
+import { expansionPrimitivesForKinds } from "../expansionCommands";
 import type { PrimitiveContext, SmallTaskPrimitive } from "../types";
 
 export const UNIT = "03-cmd-switch-var";
@@ -600,4 +601,5 @@ export const PRIMITIVES: readonly SmallTaskPrimitive[] = [
   // 새 기억은 기존 자료집 스위치를 사용한다. 저장된 옛 기억은 그 종류를 유지하며 고친다.
   { ...switchInsert, id: "cmd.setFlag.insert", title: "기억 추가 (스위치 사용)", aliasOf: switchInsert.id, covers: {} },
   primitive("setFlag", "이전 방식의 기억", true),
+  ...expansionPrimitivesForKinds(UNIT, ["setStringVariable"]),
 ];
