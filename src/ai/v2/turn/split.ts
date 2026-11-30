@@ -152,7 +152,7 @@ export function toolCatalog(tools: readonly { readonly name: string; readonly de
 }
 
 /** 리드의 계획 지시(영어). 리드는 도구를 부르지 않는다 — 워커가 따를 할 일과 사양만 쓴다. */
-export function leadPlanMessages(input: { task: string; skeleton?: string; digest: string; tools: string }): { role: "system" | "user"; content: string }[] {
+export function leadPlanMessages(input: { task: string; digest: string; tools: string }): { role: "system" | "user"; content: string }[] {
   return [
     { role: "system", content: [
       "You are the LEAD designer of an RPG editor assistant. A cheaper WORKER model will carry out your plan with the editor tools; you never call tools yourself.",
@@ -165,7 +165,6 @@ export function leadPlanMessages(input: { task: string; skeleton?: string; diges
     ].join("\n") },
     { role: "user", content: [
       `User request (Korean):\n${input.task}`,
-      input.skeleton ? `\nRequired elements extracted by the editor:\n${input.skeleton}` : "",
       `\nProject now:\n${input.digest}`,
       `\nWorker tools:\n${input.tools}`,
     ].join("\n") },
