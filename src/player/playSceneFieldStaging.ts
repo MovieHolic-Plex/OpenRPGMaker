@@ -1,3 +1,5 @@
+import { actor1PoseSheetsForIndex } from "@/assets/actorPosesCharsets";
+import { charsetFrameIndex, decodeCharsetFrameIndex } from "@/assets/easyrpgRtp";
 import { syncLiftRide } from "@/player/playSceneLiftRide";
 import { characterBaseOrigin } from "./characterOrigin";
 // 타입만 가져온다. 값 import 는 phaser.esm.js 를 끌어와 모듈 평가 때 `window` 를 읽는다 —
@@ -335,7 +337,27 @@ export function applySpriteLookStep(scene: PlaySceneContext, step: SpriteLookSte
 }
 
 /** 효과를 입히기 전 값. 효과가 풀리면 이것으로 돌려놓는다(이동 경로가 준 불투명도 등을 지키려고). */
-type AppliedLook = { readonly alpha: number; lastGhostAt: number; lastX: number; lastY: number };
+type AppliedLook = {
+  readonly alpha: number;
+  readonly baseScaleX: number;
+  readonly baseTextureKey: string | undefined;
+  readonly baseFrameName: string | number | undefined;
+  poseTextureActive: boolean;
+  poseFrameOverride: boolean;
+  poseStartedAt: number;
+  activeActionPose: ActionPoseKind | undefined;
+  curOffsetX: number;
+  curOffsetY: number;
+  curAngle: number;
+  curSquash: number;
+  lastFrameAt: number;
+  lastGhostAt: number;
+  lastX: number;
+  lastY: number;
+};
+
+type ActionPoseKind = "slash" | "guard" | "hurt" | "push";
+const ACTOR1_BASE_TEXTURE = "tex_easyrpg_charset_actor1";
 
 const applied = new WeakMap<object, AppliedLook>();
 
@@ -347,7 +369,120 @@ const POSE_ORIGIN: Record<NonNullable<SpriteLook["pose"]>, { x: number; y: numbe
   fallenLeft: { x: 0, y: 0.5, angle: -90 },
   crouch: { x: 0.5, y: 1, angle: 0 },
   float: { x: 0.5, y: 1, angle: 0 },
+  slash: { x: 0.5, y: 1, angle: 0 },
+  guard: { x: 0.5, y: 1, angle: 0 },
+  hurt: { x: 0.5, y: 1, angle: 0 },
+  push: { x: 0.5, y: 1, angle: 0 },
 };
+
+function isActionPose(pose: SpriteLook["pose"]): pose is ActionPoseKind {
+  return pose === "slash" || pose === "guard" || pose === "hurt" || pose === "push";
+}
+
+function numericFrame(frameName: string | number | undefined): number | undefined {
+  if (typeof frameName === "number" && Number.isFinite(frameName)) return frameName;
+  if (typeof frameName === "string" && /^\d+$/u.test(frameName)) return Number(frameName);
+  return undefined;
+}
+
+/**
+ * Tier 1: Actor1(0~7) 스프라이트에 액션 포즈(slash/guard/hurt/push)가 걸리면 이미 구워진 ActorPoses 시트를 자동 적용한다.
+ * 시트가 없거나 Actor1이 아닌 일반 NPC면 false를 반환해 Tier 0 프로시저럴(기울기·스쿼시)로 폴백한다.
+ */
+function applyActor1ActionPoseTexture(
+  scene: PlaySceneContext,
+  sprite: Phaser.GameObjects.Sprite,
+  state: AppliedLook,
+  pose: ActionPoseKind,
+  now: number,
+): boolean {
+  if (state.baseTextureKey !== ACTOR1_BASE_TEXTURE) return false;
+  const baseFrame = numericFrame(state.baseFrameName);
+  if (baseFrame === undefined) return false;
+  if (typeof sprite.setTexture !== "function" || typeof sprite.setFrame !== "function") return false;
+  const decoded = decodeCharsetFrameIndex(baseFrame);
+  const sheets = actor1PoseSheetsForIndex(decoded.characterIndex);
+  if (!sheets) return false;
+  const textureKey = pose === "push" ? sheets.minigameTextureKey : sheets.combatTextureKey;
+  if (typeof scene.textures?.exists !== "function" || !scene.textures.exists(textureKey)) return false;
+  const slot = pose === "slash" ? 2 : pose === "guard" ? 5 : pose === "hurt" ? 7 : 6;
+  if (state.activeActionPose !== pose) {
+    state.activeActionPose = pose;
+    state.poseStartedAt = now;
+  }
+  const elapsed = Math.max(0, now - state.poseStartedAt);
+  // 0 → 1 → 2 액션 3프레임 전개(80ms 간격, 가드/피격은 1↔2 유지)
+  const pattern = pose === "guard" || pose === "hurt"
+    ? (elapsed < 90 ? 1 : 2)
+    : Math.min(2, Math.floor(elapsed / 75));
+  if (sprite.texture?.key !== textureKey) sprite.setTexture(textureKey);
+  sprite.setFrame(charsetFrameIndex({ characterIndex: slot, direction: decoded.direction, pattern }));
+  state.poseTextureActive = true;
+  return true;
+}
+
+function restoreBasePoseTexture(sprite: Phaser.GameObjects.Sprite, state: AppliedLook): void {
+  if (!state.poseTextureActive && !state.poseFrameOverride) return;
+  const hadTextureSwap = state.poseTextureActive;
+  state.poseTextureActive = false;
+  state.poseFrameOverride = false;
+  state.activeActionPose = undefined;
+  if (hadTextureSwap && state.baseTextureKey && typeof sprite.setTexture === "function" && sprite.texture?.key !== state.baseTextureKey) {
+    sprite.setTexture(state.baseTextureKey);
+  }
+  if (state.baseFrameName !== undefined && typeof sprite.setFrame === "function") {
+    sprite.setFrame(state.baseFrameName);
+  }
+}
+
+/**
+ * Tier 0: 포즈 시트가 없는 일반 NPC용 프로시저럴 모션 폴백.
+ * 걷기 칩셋의 팔다리 전개 프레임(pattern 0 ↔ 2) + 상체 기울임 + 짧은 포물선 홉(liftPx)으로 몸동작을 살린다.
+ */
+function proceduralActionPose(
+  sprite: Phaser.GameObjects.Sprite,
+  state: AppliedLook,
+  pose: ActionPoseKind,
+  now: number,
+): { angle: number; squash: number; liftPx: number } {
+  if (state.activeActionPose !== pose) {
+    state.activeActionPose = pose;
+    state.poseStartedAt = now;
+  }
+  const elapsed = Math.max(0, now - state.poseStartedAt);
+  const frameNum = numericFrame(state.baseFrameName);
+  const decoded = frameNum !== undefined ? decodeCharsetFrameIndex(frameNum) : undefined;
+  const dir = decoded?.direction ?? "right";
+  const sign = dir === "left" ? -1 : 1;
+
+  // 팔다리가 앞으로 뻗는 걷기 프레임(0 ↔ 2)을 빠르게 교차해 "휘두름/밀침/비틀거림" 느낌을 부여
+  if (decoded && typeof sprite.setFrame === "function") {
+    const stride = (pose === "slash" || pose === "push")
+      ? (Math.floor(elapsed / 65) % 2 === 0 ? 0 : 2)
+      : pose === "hurt" ? 2 : 1;
+    sprite.setFrame(charsetFrameIndex({ characterIndex: decoded.characterIndex, direction: decoded.direction, pattern: stride }));
+    state.poseFrameOverride = true;
+  }
+
+  switch (pose) {
+    case "slash": {
+      // 돌진 순간 살짝 3.5px 공중 홉 + 앞으로 숙임
+      const hop = Math.sin(Math.min(1, elapsed / 170) * Math.PI) * 3.8;
+      return { angle: sign * 12, squash: 1.06, liftPx: hop };
+    }
+    case "push": {
+      const hop = Math.sin(Math.min(1, elapsed / 150) * Math.PI) * 2.4;
+      return { angle: sign * 14, squash: 0.93, liftPx: hop };
+    }
+    case "guard":
+      return { angle: -sign * 6, squash: 0.88, liftPx: 0 };
+    case "hurt": {
+      // 맞는 순간 살짝 위로 2.5px 들렸다가 내려앉는 피격 반동
+      const recoilHop = Math.sin(Math.min(1, elapsed / 160) * Math.PI) * 2.8;
+      return { angle: -sign * 14, squash: 0.82, liftPx: recoilHop };
+    }
+  }
+}
 
 function hexToInt(hex: string): number {
   return Number.parseInt(hex.slice(1), 16);
@@ -369,17 +504,35 @@ function applyLook(scene: PlaySceneContext, sprite: Phaser.GameObjects.Sprite, r
   const baseOrigin = characterBaseOrigin(sprite);
   if (isEmptySpriteLook(look)) {
     if (!state) return;
-    // 풀기 — 맵 동기화가 쓰는 기본값(저작 발 기준점 · 정비율 · 회전 0)으로 되돌린다.
+    // 풀기 — 맵 동기화가 쓰는 기본값(저작 발 기준점 · 정비율 · 회전 0 · 원래 텍스처)으로 되돌린다.
+    restoreBasePoseTexture(sprite, state);
     sprite.clearTint();
     sprite.setFlipX(false);
     sprite.setAngle(0);
     sprite.setOrigin(baseOrigin.x, baseOrigin.y);
-    sprite.setScale(sprite.scaleX);
+    sprite.setScale(state.baseScaleX);
     sprite.setAlpha(state.alpha);
     applied.delete(sprite);
     return;
   }
-  const current = state ?? { alpha: sprite.alpha, lastGhostAt: now, lastX: sprite.x, lastY: sprite.y };
+  const current: AppliedLook = state ?? {
+    alpha: sprite.alpha,
+    baseScaleX: sprite.scaleX || 1,
+    baseTextureKey: sprite.texture?.key,
+    baseFrameName: sprite.frame?.name,
+    poseTextureActive: false,
+    poseFrameOverride: false,
+    poseStartedAt: now,
+    activeActionPose: undefined,
+    curOffsetX: 0,
+    curOffsetY: 0,
+    curAngle: 0,
+    curSquash: 1,
+    lastFrameAt: now,
+    lastGhostAt: now,
+    lastX: sprite.x,
+    lastY: sprite.y,
+  };
   if (!state) applied.set(sprite, current);
   const definite = look as SpriteLook;
 
@@ -388,18 +541,59 @@ function applyLook(scene: PlaySceneContext, sprite: Phaser.GameObjects.Sprite, r
     else sprite.setTint(hexToInt(definite.tint));
   } else sprite.clearTint();
   sprite.setFlipX(definite.flip === true);
+
+  let actionFallback: { angle: number; squash: number; liftPx: number } | undefined;
+  if (isActionPose(definite.pose)) {
+    const appliedSheet = applyActor1ActionPoseTexture(scene, sprite, current, definite.pose, now);
+    if (!appliedSheet) {
+      if (current.poseTextureActive) restoreBasePoseTexture(sprite, current);
+      actionFallback = proceduralActionPose(sprite, current, definite.pose, now);
+    }
+  } else {
+    restoreBasePoseTexture(sprite, current);
+  }
+
   const pose = definite.pose ? POSE_ORIGIN[definite.pose] : { x: 0.5, y: 1, angle: 0 };
   const fallen = definite.pose === "fallen" || definite.pose === "fallenLeft";
+  const worldScale = runtimeMapWorldScale(scene);
+  const width = Math.max(1, sprite.width);
+  const height = Math.max(1, sprite.height);
+  const effScaleX = Math.max(0.0001, current.baseScaleX);
+
+  // 부드러운 탄력 보간(τ ≈ 28ms): 뚝뚝 순간이동하지 않고 훅 달려들고 튕겨나가는 감속 모션
+  const dt = Math.max(0, Math.min(80, now - current.lastFrameAt));
+  current.lastFrameAt = now;
+  const k = dt === 0 ? 1 : 1 - Math.exp(-dt / 28);
+  const targetOx = definite.offsetX ?? 0;
+  const targetOy = (definite.offsetY ?? 0) - (actionFallback?.liftPx ?? 0);
+  const targetAngle = pose.angle + (actionFallback?.angle ?? 0) + (definite.angle ?? 0);
+  const targetSquash = definite.squash ?? (definite.pose === "crouch" ? 0.75 : actionFallback?.squash ?? 1);
+
+  current.curOffsetX += (targetOx - current.curOffsetX) * k;
+  current.curOffsetY += (targetOy - current.curOffsetY) * k;
+  // fallen(±90°)은 즉시 눕히고, 작은 기울기만 보간
+  current.curAngle = fallen ? targetAngle : current.curAngle + (targetAngle - current.curAngle) * k;
+  current.curSquash += (targetSquash - current.curSquash) * k;
+
+  let originX = fallen ? pose.x : baseOrigin.x;
   let originY = fallen ? pose.y : baseOrigin.y;
   if (definite.pose === "float") {
     // 위로 3~7px 오르내림. 원점으로 올리므로 걷기 트윈의 y 와 다투지 않는다.
-    const height = Math.max(1, sprite.height);
-    const lift = (5 + 2 * Math.sin(now / 420)) * runtimeMapWorldScale(scene) / Math.max(0.0001, sprite.scaleY || 1);
+    const lift = (5 + 2 * Math.sin(now / 420)) * worldScale / effScaleX;
     originY = baseOrigin.y + lift / height;
   }
-  sprite.setOrigin(fallen ? pose.x : baseOrigin.x, originY);
-  sprite.setAngle(pose.angle + (definite.angle ?? 0));
-  sprite.setScale(sprite.scaleX, definite.pose === "crouch" ? sprite.scaleX * 0.75 : sprite.scaleX);
+  const shiverPx = definite.shiver ? Math.sin(now / 22) * 2.4 : 0;
+  const dx = current.curOffsetX + shiverPx;
+  const dy = current.curOffsetY;
+  if (Math.abs(dx) > 0.05) originX -= (dx * worldScale) / (effScaleX * width);
+  if (Math.abs(dy) > 0.05) originY -= (dy * worldScale) / (effScaleX * height);
+
+  sprite.setOrigin(originX, originY);
+  sprite.setAngle(current.curAngle);
+
+  const squashY = current.curSquash;
+  const squashX = Math.abs(squashY - 1) < 0.005 ? 1 : 1 + (1 - squashY) * 0.42;
+  sprite.setScale(current.baseScaleX * squashX, current.baseScaleX * squashY);
   sprite.setAlpha(definite.alpha ?? current.alpha);
 
   if (definite.afterimage) spawnAfterimage(scene, sprite, current, now);

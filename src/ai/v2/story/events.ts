@@ -36,6 +36,8 @@ export const EVENT_CARD =
   "face{who,toward} = look toward / wait{ms} / fade{dir:'in'|'out'} / " +
   "tint{tone:'night'|'dusk'|'dawn'|'sepia'|'clear'} = screen color (night stays night after the cutscene; use clear to undo) / weather{weather:'rain'|'storm'|'snow'|'fog'|'none',intensity?:0~1} = real weather (rain starts → weather rain; do not fake it with tint; it stays after the cutscene) / shake{strength?:'weak'|'medium'|'strong',axis?:'vertical'(quake, thud)|'horizontal'(impact),ms?} = screen shake (do not fake a quake with camera) / flash{color?:'white'|'#rrggbb',ms?} = flash (lightning, explosion — do not fake it with fade) / music{action:'bgm'|'se'|'bgs'|'stop'|'fade',query} = change background music (festival, battle music…) · sound effect · bgs = ambient loop under the music (wind, heartbeat, hum) — query is a sound word (horror: 비명 scream · 심장 heartbeat · 삐걱 creak · 물방울 drip · 웅웅 hum · 속삭임 whisper · 쾅 bang · 발소리 footsteps are synthesized by the function) / emote{who,emote:'!'|'?'|'♥'|'땀'|'화'|'…'|'zzz'} = emotion icon over the head (use this for a surprised «!», not a line) / camera{to} = move the camera to a spot word, a person or 'x,y' to show it; to:'back' returns to the hero (it also returns at the end if you forget) / " +
   "look{who,as:'shadow'|'ghost'|'normal'} = black silhouette · translucent ghost · normal look / vanish{who} = vanish like smoke (a «passing» shadow walks to a spot word on the opposite side from where it appeared and vanishes — walking next to someone makes it a «visiting» scene) / " +
+  "clash{a,b,rounds?:1~4,style?:'duel'|'brawl'|'shove'|'cross',pace?:'slow'|'normal'|'fast',mood?:'comic'|'serious'|'heavy'|'desperate',finisher?:'none'|'knockback'|'kneelA'|'kneelB'|'fallA'|'fallB'} = two characters fight on the map (comic brawl, serious silent duel/cross-slash with afterimage & kneel, heavy slow blows, or desperate exhausted struggle; works on ANY NPC) / " +
+  "particles{who?,preset:'sparkle'|'magic'|'heal'|'fire'|'smoke'|'dust'|'explosion'|'splash'|'paper'|'petals',ms?} = burst particles on a character / " +
   "choose{who,text?,options:[{label, lines?:[…], gold?, item?, count?}×2–4]} = the player picks an answer; each branch has its own reply (haggling, persuading, a confession) and can move gold (gold:-25 = the player pays 25; not enough gold ends that branch with a refusal) or give an item by DB name. With after:'<NPC>' the choice runs once at the end of that NPC's talk, so it cannot be repeated for profit. Beats after choose play in every branch. " +
   "Town and person names in lines must be the ones already in map names and existing NPC lines (do not invent new ones). " +
   "who: 주인공·player·hero = the player; any other name = a person appearing in the cutscene (bring them in with appear first, or use an NPC name already on the map). " +
@@ -114,6 +116,7 @@ export function buildEvent(run: BuildRun, spec: EventSpec): EventBuildResult {
   for (const b of spec.beats) {
     if (b.do === "appear") { noteName(b.who); if (!appearBeat.has(b.who)) appearBeat.set(b.who, b); }
     else if (b.do === "say" || b.do === "walk" || b.do === "face" || b.do === "look" || b.do === "vanish") noteName(b.who);
+    else if (b.do === "clash") { noteName(b.a); noteName(b.b); }
   }
   const knownName = (s: string): boolean => names.includes(s) || !!findNpcByName(map!, s);
   for (const b of spec.beats) {
@@ -509,6 +512,30 @@ export function buildEvent(run: BuildRun, spec: EventSpec): EventBuildResult {
         vanished.add(key);
         effects.push(`${b.who} vanishes in a puff of smoke and is removed from the map`);
         sim.snapshot(`${b.who} 사라짐`);
+        break;
+      }
+      case "clash": {
+        const keyA = keyOf(b.a) ?? ensureActor(b.a, i);
+        const keyB = keyOf(b.b) ?? ensureActor(b.b, i);
+        if (!keyA || !keyB) { warnings.push(`clash: 싸울 인물 '${b.a}' 또는 '${b.b}' 을(를) 찾지 못했다.`); break; }
+        const cellA = sim.actors.get(keyA)?.cell;
+        const cellB = sim.actors.get(keyB)?.cell;
+        const dir = cellA && cellB ? dirTo(cellA, cellB) : "right";
+        const rounds = Math.max(1, Math.min(4, Math.round(b.rounds ?? (b.style === "cross" ? 1 : 2))));
+        const style = b.style ?? "duel";
+        const pace = b.pace;
+        const mood = b.mood;
+        const finisher = b.finisher ?? "none";
+        out.push({ kind: "clash", a: idFor(keyA), b: idFor(keyB), rounds, style, ...(pace ? { pace } : {}), ...(mood ? { mood } : {}), finisher, dir });
+        effects.push(`${b.a} and ${b.b} clash (${style}/${mood ?? "default"}/${pace ?? "default"}, ${rounds} rounds${finisher !== "none" ? `, finisher ${finisher}` : ""})`);
+        sim.snapshot(`${b.a}↔${b.b} 충돌`);
+        break;
+      }
+      case "particles": {
+        const key = b.who ? (keyOf(b.who) ?? ensureActor(b.who, i)) : PLAYER;
+        if (!key) { warnings.push(`particles: 대상 '${b.who}' 을(를) 찾지 못했다.`); break; }
+        out.push({ kind: "particles", preset: b.preset, target: idFor(key), durationMs: Math.max(200, Math.min(5000, Math.round(b.ms ?? 900))), sizePercent: 180 });
+        effects.push(`${b.preset} particles burst on ${b.who ?? "player"}`);
         break;
       }
     }

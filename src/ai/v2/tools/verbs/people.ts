@@ -54,8 +54,15 @@ export function peopleVerbs(c: VerbContext) {
     },
   };
   const BEAT_ITEM = { type: "object", properties: {
-        do: { type: "string", enum: ["walk", "say", "appear", "face", "wait", "fade", "tint", "weather", "shake", "flash", "music", "emote", "camera", "look", "vanish", "choose"] },
+        do: { type: "string", enum: ["walk", "say", "appear", "face", "wait", "fade", "tint", "weather", "shake", "flash", "music", "emote", "camera", "look", "vanish", "choose", "clash", "particles"] },
         who: { type: "string" }, to: { type: "string", description: "spot word (or 'x,y')" }, text: { type: "string" },
+        a: { type: "string", description: "clash: first character name" }, b: { type: "string", description: "clash: second character name" },
+        rounds: { type: "integer", description: "clash: 1–4 exchanges (default 2)" },
+        style: { type: "string", enum: ["duel", "brawl", "shove", "cross"], description: "clash: duel=교대 공방, brawl=난투, shove=밀치기, cross=긴 대치 후 스쳐 지나는 일섬" },
+        pace: { type: "string", enum: ["slow", "normal", "fast"], description: "clash: slow=느리고 묵직·지친 템포, normal=보통, fast=급박" },
+        mood: { type: "string", enum: ["comic", "serious", "heavy", "desperate"], description: "clash: comic=말풍선·경쾌, serious=말풍선 없음·대치 정적·잔상, heavy=묵직한 일격, desperate=지치고 비틀거리는 싸움" },
+        finisher: { type: "string", enum: ["none", "knockback", "kneelA", "kneelB", "fallA", "fallB"], description: "clash: ending motion (kneelA/B = serious kneel)" },
+        preset: { type: "string", enum: ["sparkle", "magic", "heal", "fire", "smoke", "dust", "explosion", "splash", "paper", "petals"], description: "particles: burst kind" },
         where: { type: "string" }, looks: { type: "string" }, toward: { type: "string" }, ms: { type: "number" }, dir: { type: "string", enum: ["in", "out"] },
         tone: { type: "string", enum: ["night", "dusk", "dawn", "sepia", "clear"] }, as: { type: "string", enum: ["shadow", "ghost", "normal"] },
         weather: { type: "string", enum: ["rain", "storm", "snow", "fog", "none"] }, intensity: { type: "number" },
@@ -82,7 +89,7 @@ export function peopleVerbs(c: VerbContext) {
   };
   const addEvent: PiToolShape = {
     name: "add_event", label: "사건·컷신", concurrency: "exclusive",
-    description: "Make a cutscene or dialogue event as a list of beats (walk/say/appear/face/wait/fade/tint/weather/shake/flash/music/emote/camera/look/vanish/choose). choose = the player picks an answer and each branch replies differently (haggling, persuading, confessing) — use it instead of hand-writing choices with patch_event_page. The function decides walkable paths and spots and checks with a preview probe.",
+    description: "Make a cutscene or dialogue event as a list of beats (walk/say/appear/face/wait/fade/tint/weather/shake/flash/music/emote/camera/look/vanish/choose/clash/particles). clash{a,b,rounds?,style?:'duel'|'brawl'|'shove'|'cross',pace?:'slow'|'normal'|'fast',mood?:'comic'|'serious'|'heavy'|'desperate',finisher?:'none'|'knockback'|'kneelA'|'kneelB'|'fallA'|'fallB'} stages two NPCs/characters fighting or dueling right on the map (even without combat sprites). choose = the player picks an answer and each branch replies differently (haggling, persuading, confessing) — use it instead of hand-writing choices with patch_event_page. The function decides walkable paths and spots and checks with a preview probe.",
     parameters: { type: "object", properties: { event: { type: "object", properties: {
       kind: { type: "string", enum: ["cutscene", "talk", "trigger"] }, mapId: { type: "string" },
       when: { type: "string", enum: ["game-start", "enter", "touch", "talk"], description: "game-start = once when the game starts (start map) · enter = once when the player enters this map (arrival spot) · touch = when the player steps on the scene cell (where/at) · talk = when talked to" }, where: { type: "string" }, at: POINT,
