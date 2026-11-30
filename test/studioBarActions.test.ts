@@ -55,7 +55,7 @@ vi.mock("@/editor/aiBootIntent", async (importOriginal) => {
 });
 vi.mock("@/editor/conceptFeedOverlay", () => ({ openConceptFeedOverlay: mocks.openConceptFeedOverlay }));
 
-const { renderTopbar, autosaveStatusText, projectMenuLabel } = await import("@/editor/panels/menu");
+const { renderTopbar, autosaveStatusText, projectMenuLabel, projectCrumbLabel } = await import("@/editor/panels/menu");
 const { listEditorCommands } = await import("@/editor/commandRegistry");
 
 class MemoryStorage implements Storage {
@@ -238,6 +238,9 @@ describe("스튜디오 바 — 한 줄, 집 하나", () => {
 
     store.replace({ ...project, meta: { ...project.meta, title: "   " } });
     expect(projectMenuLabel()).toBe("제목 없는 프로젝트");
+    expect(projectCrumbLabel("아스트라 호라이즌: 다우닝 시티와 여명의 날개")).toBe("아스트라 호라이즌");
+    expect(projectCrumbLabel("별빛 마을 — 1장")).toBe("별빛 마을");
+    expect(projectCrumbLabel("제목 없는 프로젝트")).toBe("제목 없는 프로젝트");
     topbar = render();
     expect(findByTestId(topbar, "menu-project")?.textContent).toContain("제목 없는 프로젝트");
   });
@@ -288,8 +291,9 @@ describe("스튜디오 바 — 한 줄, 집 하나", () => {
     expect(save?.getAttribute("title")).toBe("프로젝트 저장 (Ctrl+S)");
     expect(save?.getAttribute("aria-keyshortcuts")).toBe("Control+S");
     expect(save?.dataset.autosaveKind).toBe("idle");
-    // 저장 글자는 오른쪽 묶음에 있다(시안: 조수 뒤, 테스트 실행 앞).
-    expect(findByTestId(findByTestId(topbar, "editor-topbar-trailing") as FakeElement, "toolbar-save")).not.toBeNull();
+    // 방향 C(2026-11-30): 저장 글자는 왼쪽 경로 바로 뒤의 옅은 글자다(맥의 「— 편집됨」 자리).
+    expect(findByTestId(findByTestId(topbar, "studio-bar-lead") as FakeElement, "toolbar-save")).not.toBeNull();
+    expect(findByTestId(findByTestId(topbar, "editor-topbar-trailing") as FakeElement, "toolbar-save")).toBeNull();
 
     save?.click();
     expect(mocks.saveProjectNow).toHaveBeenCalledTimes(1);
@@ -299,7 +303,9 @@ describe("스튜디오 바 — 한 줄, 집 하나", () => {
     expect(save?.textContent).toBe("저장 중");
     listener?.({ kind: "saved", at: new Date(2026, 8, 3, 9, 7).getTime() });
     expect(save?.dataset.autosaveKind).toBe("saved");
-    expect(save?.textContent).toBe("저장됨 09:07");
+    // 방향 C: 평소에는 옅은 「저장됨」 한 낱말, 시각은 title 에만.
+    expect(save?.textContent).toBe("저장됨");
+    expect(save?.getAttribute("title")).toBe("저장됨 09:07 — 프로젝트 저장 (Ctrl+S)");
     expect(findByTestId(topbar, "toolbar-save-autosave")?.textContent).toBe("자동 저장됨 09:07");
     listener?.({ kind: "error", message: "network", retryCount: 1 });
     expect(save?.dataset.autosaveKind).toBe("error");
@@ -322,16 +328,42 @@ describe("스튜디오 바 — 한 줄, 집 하나", () => {
     expect(mocks.openResourceModal).toHaveBeenCalledTimes(1);
   });
 
-  it("조수 단추가 조수 도크를 펼친다", () => {
-    // Break: 시안의 「조수」 단추가 장식으로만 남는다(눌러도 아무 일 없음).
+  it("조수 단추(DOM 에만 — 방향 C 입구는 아래 바 ✦)가 여전히 조수 도크를 펼친다", () => {
+    // Break: 숨긴 「조수」 단추가 장식으로만 남는다(⌘K·테스트 경로가 눌러도 아무 일 없음).
     const topbar = render();
     const assistant = findByTestId(topbar, "topbar-assistant");
     expect(assistant?.textContent).toContain("조수");
+    expect(assistant?.getAttribute("aria-hidden")).toBe("true");
     assistant?.click();
     expect(mocks.openAiAssistantPanel).toHaveBeenCalledTimes(1);
   });
 
-  it("오른쪽 묶음은 시안 순서다 — 자료집 · 소재 · 조수 · 저장됨 · ▷ 테스트 실행 · ⋯", () => {
+  it("왼쪽 묶음은 시안 순서다 — ◧ 왼쪽 열 · 프로젝트 / 맵 ⌄ · 저장됨 (상품 점은 DOM 에만)", () => {
+    // Break: 방향 C 톱바가 예전 「O OPRN Studio」 점 + 오른쪽 저장 글자로 돌아간다.
+    const topbar = render();
+    const lead = findByTestId(topbar, "studio-bar-lead") as FakeElement;
+    const order: string[] = [];
+    const walk = (node: FakeElement): void => {
+      if (node.dataset.testid) order.push(node.dataset.testid);
+      for (const child of node.children) walk(child);
+    };
+    walk(lead);
+    const shown = ["topbar-sidebar-toggle", "menu-project", "menu-map-crumb", "toolbar-save"];
+    expect(order.filter((id) => shown.includes(id))).toEqual(shown);
+    expect(findByTestId(topbar, "editor-product-brand")?.getAttribute("aria-hidden")).toBe("true");
+  });
+
+  it("맵 이름 메뉴가 맵 설정 · 분위기 · 월드 보드 · 맵 바꾸기 · 미니맵을 든다(예전 미니맵 머리 단추들)", () => {
+    // Break: 미니맵을 숨기면서 그 머리의 ⚙ · ☀ · ◈ 입구가 화면에서 사라진다.
+    const topbar = render();
+    const popup = openMenu(topbar, "menu-map-crumb");
+    expect(popup).not.toBeNull();
+    for (const id of ["menu-map-settings", "menu-map-mood", "menu-map-world-board", "menu-map-switch", "menu-map-minimap"]) {
+      expect(findByTestId(popup as FakeElement, id), id).not.toBeNull();
+    }
+  });
+
+  it("오른쪽 묶음은 시안 순서다 — 자료집 · 소재 · 조수 · ▷ 테스트 실행 · ⋯", () => {
     // Break: 세션·디버그 단추가 다시 톱바에 늘어서 초보자의 첫 화면을 채운다.
     const topbar = render();
     const trailing = findByTestId(topbar, "editor-topbar-trailing") as FakeElement;
@@ -341,11 +373,11 @@ describe("스튜디오 바 — 한 줄, 집 하나", () => {
       for (const child of node.children) walk(child);
     };
     walk(trailing);
-    const shown = ["toolbar-database", "toolbar-resource-manager", "topbar-assistant", "toolbar-save", "topbar-test-play", "menu-more-tools"];
+    const shown = ["toolbar-database", "toolbar-resource-manager", "topbar-assistant", "topbar-test-play", "menu-more-tools"];
     expect(order.filter((id) => shown.includes(id))).toEqual(shown);
     // 버튼 줄이기 2회차: 소재·⋯ 는 DOM 에만 남고 보이지 않는다 — 둘 다 왼쪽 프로젝트 메뉴 항목이 맡는다.
-    for (const moved of ["toolbar-resource-manager", "menu-more-tools"]) expect(findByTestId(topbar, moved)?.getAttribute("aria-hidden"), moved).toBe("true");
-    for (const kept of ["toolbar-database", "topbar-assistant", "topbar-test-play"]) expect(findByTestId(topbar, kept)?.getAttribute("aria-hidden"), kept).not.toBe("true");
+    for (const moved of ["toolbar-resource-manager", "topbar-assistant", "menu-more-tools"]) expect(findByTestId(topbar, moved)?.getAttribute("aria-hidden"), moved).toBe("true");
+    for (const kept of ["toolbar-database", "topbar-test-play"]) expect(findByTestId(topbar, kept)?.getAttribute("aria-hidden"), kept).not.toBe("true");
     // ⌘K 로만 닿는 것 — 톱바 어디에도 단추가 없다.
     for (const gone of [
       "toolbar-world", "toolbar-sound-test", "toolbar-search", "topbar-battle-test", "topbar-ai-studio",

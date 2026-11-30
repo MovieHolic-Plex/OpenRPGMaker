@@ -17,6 +17,7 @@ import { isMapEditLockTakeoverImmediate, mapEditLockLastActivityText, type MapEd
 import { openNewEventEditorModal } from "@/editor/panels/eventEditor/modal";
 import { normalizeAiDockButtonChrome, persistenceModeBannerText } from "@/editor/panels/editor";
 import { renderCanvasToolbar } from "@/editor/panels/editorZoomToolbar";
+import { renderCanvasZoomPill } from "@/editor/panels/canvasToolPill";
 import { projectWithoutEventDrafts } from "@/project/eventDrafts";
 import { _resetEventDraftVaultForTest } from "@/project/eventDraftVault";
 import { auxCompositeKey, bindAuxDetails, getAuxOpen, getAuxOpenSet, isAuxOpen, setAuxOpen, setAuxClosed, syncAuxHosts } from "@/editor/panels/eventEditor/auxOpenController";
@@ -840,8 +841,12 @@ describe("panelsEventEditorSuite14", () => {
         const toolbar = document.createElement("div");
 
         renderCanvasToolbar(toolbar);
+        // 방향 C: 배율은 오른쪽 아래 알약이 따로 든다.
+        const zoomPill = document.createElement("div");
+        renderCanvasZoomPill(zoomPill);
 
-        const zoomGroup = findByTestId(fakeElement(toolbar), "editor-zoom-group");
+        expect(findByTestId(fakeElement(toolbar), "editor-zoom-group")).toBeNull();
+        const zoomGroup = findByTestId(fakeElement(zoomPill), "editor-zoom-group");
         expect(zoomGroup?.textContent).toContain("200%");
         expect(zoomGroup?.textContent).not.toContain("맵 저장");
         expect(findByTestId(fakeElement(toolbar), "editor-map-save-group")).toBeNull();
