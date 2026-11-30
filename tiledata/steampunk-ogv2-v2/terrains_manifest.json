@@ -1,6 +1,6 @@
 {
   "schema": "steampunk-ogv2-v2-terrains/1",
-  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "palette": "tiledata/steampunk-city/steampunk-fable-master.json",
   "tileSize": 16,
   "blobs47": [
     0,
@@ -839,7 +839,7 @@
       "role": "terrain",
       "oklabDlSpan": 14.97,
       "adjOklabDl": 1.44,
-      "pixelSha256": "39bbec4947913cdb0c547296bae685abe08f294cc7edb27c522b2eda48be5c3d"
+      "pixelSha256": "71829edec0924af347e3bd3876a76b9f0d9ad13b9523661ea2137300edefc791"
     },
     {
       "id": "sp-v2-ter-coal-cinder",
@@ -854,7 +854,7 @@
       "role": "terrain",
       "oklabDlSpan": 17.12,
       "adjOklabDl": 1.01,
-      "pixelSha256": "21c26801f4e5cc6921e5faca444cd04e7dd4a7b22d718db736b8ca8c68ecd774"
+      "pixelSha256": "2a78226a535fe2b40245e9bef198e38da007747ac4d9373313457b1ba761fb8e"
     },
     {
       "id": "sp-v2-ter-soot-cobble",
@@ -869,7 +869,7 @@
       "role": "terrain",
       "oklabDlSpan": 18.12,
       "adjOklabDl": 2.76,
-      "pixelSha256": "dba54e6ff44741896a52dae3360c4af6edc1aa69635b68c45e1c23454b97a8e4"
+      "pixelSha256": "60e43efad4f0ba7329a139154104510d528fa5221cef9d538cf2a4ebe4c03acc"
     },
     {
       "id": "sp-v2-ter-red-brick-pave",
@@ -884,7 +884,7 @@
       "role": "terrain",
       "oklabDlSpan": 14.85,
       "adjOklabDl": 2.95,
-      "pixelSha256": "8893d795a28fe086a341ebf812ef6dbb52312b6ac35f080671f62ff7baa37579"
+      "pixelSha256": "b561a4cc1d644dcea95519350d0bd4203c233eea81d3b510170872d48803568a"
     },
     {
       "id": "sp-v2-ter-brass-grate-deck",
@@ -899,7 +899,7 @@
       "role": "terrain",
       "oklabDlSpan": 18.43,
       "adjOklabDl": 2.8,
-      "pixelSha256": "1f3c95c3e058adc3ed6b594654c6c255f5f4419829295840758533748678ac19"
+      "pixelSha256": "22065d0ca6341b63930ee8f74ad92712067e8f21dd85b977ebb4fbc0057930c0"
     },
     {
       "id": "sp-v2-ter-canal-water",
@@ -912,9 +912,9 @@
       "rows": 4,
       "passage": "blocked",
       "role": "water",
-      "oklabDlSpan": 13.95,
-      "adjOklabDl": 1.31,
-      "pixelSha256": "0588fd3b0d11e84e35b5701c7065556ec2bea65612f3c9af406ed7161acc8f98"
+      "oklabDlSpan": 13.9,
+      "adjOklabDl": 1.35,
+      "pixelSha256": "e943a31375d877d54346ee99b933049922fd9deb347a4a4a8f9d5ff4076add37"
     }
   ],
   "autotiles": [
@@ -1240,7 +1240,7 @@
         31,
         46
       ],
-      "pixelSha256": "039c9ad8dc35904d431ac80124f10da82a3404e3e7fabe41e2638be4856881cc"
+      "pixelSha256": "3d9d5c26e370157afc5f0581cbf1a7d141c44fed44a1e08495086c70a930d567"
     },
     {
       "id": "sp-v2-at-cobble-on-cinder",
@@ -1564,7 +1564,7 @@
         31,
         46
       ],
-      "pixelSha256": "116821030f18af2c575a75e50972a4a76244b4f5ded4b93d37ea67b4511325a1"
+      "pixelSha256": "e76b8541b7c006459ac5ba08cf57028b878d159572cc30285e8596c649f1a1c2"
     },
     {
       "id": "sp-v2-at-brick-on-cobble",
@@ -1888,7 +1888,7 @@
         31,
         46
       ],
-      "pixelSha256": "2998a4deb3190294c266fbe3a20b78d14118eb72c94a7727d42b166c4e8e9c49"
+      "pixelSha256": "8b4b2390468f5d9998107df60938a814c49b97f38ae8bcf50f153820617a4f5b"
     },
     {
       "id": "sp-v2-at-brass-grate-on-cinder",
@@ -2212,7 +2212,7 @@
         31,
         46
       ],
-      "pixelSha256": "8a7f452459a1480925da43db35c02749388863a4610a3efa0b00be7fb4afe1e9"
+      "pixelSha256": "6a2ea03ce3d2090b64e820ad3f18afd182b503c87a67e74661cb137192ec30bb"
     },
     {
       "id": "sp-v2-at-cinder-on-turf",
@@ -2536,7 +2536,7 @@
         31,
         46
       ],
-      "pixelSha256": "0d34afa49b3812ab4e02c339ccec0add0386fc2236aba8b86111536c15f44473"
+      "pixelSha256": "250824a3990b7726d45a3b5c897ba9c621e716c6278096b45bd7898481fc2da2"
     },
     {
       "id": "sp-v2-at-canal-on-cobble",
@@ -2860,7 +2860,7 @@
         31,
         46
       ],
-      "pixelSha256": "f887292217d4c0f4e0e7e998cc753b62052dec839cb873136d75f347474a3a11"
+      "pixelSha256": "7931ae49e45bb26e49d8774acd152601e11afef0bef5845cf5e1723714636e60"
     }
   ]
 }

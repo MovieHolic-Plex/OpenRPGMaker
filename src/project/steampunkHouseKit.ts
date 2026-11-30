@@ -6,7 +6,14 @@ export type SteampunkWallMaterial =
   | "brass-iron"
   | "soot-ashlar"
   | "timber-industrial"
-  | "copper-arcade";
+  | "copper-arcade"
+  | "bath-honey-stone"
+  | "oxblood-glazed"
+  | "prussian-enamel-iron"
+  | "racing-green-arcade"
+  | "burnished-copper-plate"
+  | "sage-half-timber"
+  | "portland-imperial";
 
 export type SteampunkRoofMaterial =
   | "soot-slate"
@@ -15,7 +22,11 @@ export type SteampunkRoofMaterial =
   | "mansard-lead"
   | "crimson-tile"
   | "sawtooth-glass"
-  | "copper-vault";
+  | "copper-vault"
+  | "welsh-plum-slate"
+  | "burnished-copper-seam"
+  | "prussian-mansard"
+  | "emerald-glazed-tile";
 
 export type SteampunkHouseShape =
   | "rect"
@@ -43,6 +54,8 @@ export type SteampunkAddonStampId =
   | "bay-automaton"
   | "bay-apothecary"
   | "bay-bakery"
+  | "bay-bookshop"
+  | "bay-haberdasher"
   | "door-iron-double"
   | "door-victorian-pub"
   | "door-shop-brass"
@@ -121,6 +134,13 @@ export const STEAMPUNK_WALL_MATERIALS: readonly SteampunkWallMaterial[] = [
   "soot-ashlar",
   "timber-industrial",
   "copper-arcade",
+  "bath-honey-stone",
+  "oxblood-glazed",
+  "prussian-enamel-iron",
+  "racing-green-arcade",
+  "burnished-copper-plate",
+  "sage-half-timber",
+  "portland-imperial",
 ];
 
 export const STEAMPUNK_ROOF_MATERIALS: readonly SteampunkRoofMaterial[] = [
@@ -131,6 +151,10 @@ export const STEAMPUNK_ROOF_MATERIALS: readonly SteampunkRoofMaterial[] = [
   "crimson-tile",
   "sawtooth-glass",
   "copper-vault",
+  "welsh-plum-slate",
+  "burnished-copper-seam",
+  "prussian-mansard",
+  "emerald-glazed-tile",
 ];
 
 /**

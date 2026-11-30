@@ -282,7 +282,13 @@ def gen_win_brass_porthole() -> Canvas:
 
 
 # =============================================================================
-# Shared 3/4 Projecting Steampunk Bay Shopfront Shell (32x32) for #5..#8
+# Shared 3/4 Projecting Steampunk Bay Shopfront Shell (32x32) for all 6 Shop Bays
+#   - y=0..3: 100% transparent (preserves 4px roof eave shadow!)
+#   - y=4..7: 3/4 sloped enameled/copper/striped-awning bay hood
+#   - y=8..9: Entablature / valance & gilded_brass bosses
+#   - y=10..22: Angled 3/4 side panes + central showcase window (x=7..24)
+#   - y=23..28: Carved sill & panelled wainscoting skirt
+#   - y=29..31: Grounded 3/4 stone & brass threshold step
 # =============================================================================
 def _draw_bay_shell(
     cv: Canvas,
@@ -294,56 +300,60 @@ def _draw_bay_shell(
     frame_idxs: tuple[int, int, int, int],
     skirt_panel_ramp: str,
     skirt_panel_idxs: tuple[int, int, int],
-    sill_ramp: str = "stone",
+    sill_ramp: str = "portland_ivory",
     valance_color: RGBA | None = None,
     brass_accents: bool = True,
+    stripe_hood_ramp: str | None = None,
+    metal_threshold: bool = True,
 ) -> None:
     f_out, f_dark, f_mid, f_lit = frame_idxs
     max_hood = len(RAMPS[hood_ramp]) - 1
+    max_stripe = (len(RAMPS[stripe_hood_ramp]) - 1) if stripe_hood_ramp else 0
 
-    hood_spans = {1: (5, 26), 2: (4, 27), 3: (3, 28), 4: (2, 29), 5: (1, 30), 6: (1, 30)}
+    hood_spans = {4: (4, 27), 5: (3, 28), 6: (2, 29), 7: (1, 30)}
     for y, (xl, xr) in hood_spans.items():
         for x in range(xl, xr + 1):
-            if x in (xl, xr) or y == 1:
-                if y == 1 and xl < x < xr:
-                    cv.set(x, y, R(hood_ramp, min(max_hood, 4 if x < 18 else 2)))
+            if x in (xl, xr) or y == 4:
+                if y == 4 and xl < x < xr:
+                    cv.set(x, y, R(hood_ramp, min(max_hood, max(2, max_hood - (3 if x < 18 else 5)))))
                 else:
                     cv.set(x, y, R(frame_ramp, f_out))
                 continue
             u = (x - xl) / max(1, xr - xl)
+            use_stripe = stripe_hood_ramp is not None and ((x // 3) % 2 == 1)
+            active_ramp = stripe_hood_ramp if use_stripe else hood_ramp
+            rmax = max_stripe if use_stripe else max_hood
             hi = (
-                min(max_hood, max_hood - (0 if y < 5 else 1)) if u < 0.18
-                else min(max_hood, max_hood - 1) if u < 0.52
-                else max(1, max_hood - 2) if u < 0.82
-                else max(1, max_hood - 4)
+                min(rmax, rmax - (1 if y < 7 else 2)) if u < 0.22
+                else min(rmax, rmax - 2) if u < 0.56
+                else max(1, rmax - 4) if u < 0.82
+                else max(1, rmax - 6)
             )
-            c = R(hood_ramp, hi)
-            if x in (6, 11, 16, 20, 25) and y >= 2:
+            c = R(active_ramp, hi)  # type: ignore[arg-type]
+            if stripe_hood_ramp is None and x in (6, 11, 16, 20, 25) and y >= 5:
                 c = R(hood_rib_ramp, hood_rib_idx[0] if x < 17 else hood_rib_idx[1])
-            elif y == 6:
-                c = R(hood_ramp, max(1, hi - 1))
+            elif y == 7:
+                c = R(active_ramp, max(1, hi - 1))  # type: ignore[arg-type]
             cv.set(x, y, c)
 
     for x in range(1, 31):
         if x in (1, 30):
-            cv.set(x, 7, R(frame_ramp, f_out))
             cv.set(x, 8, R(frame_ramp, f_out))
+            cv.set(x, 9, R(frame_ramp, f_out))
             continue
         if x < 6:
-            cv.set(x, 7, R(frame_ramp, f_lit))
-            cv.set(x, 8, R(frame_ramp, f_mid))
+            cv.set(x, 8, R(frame_ramp, f_lit))
+            cv.set(x, 9, R(frame_ramp, f_mid))
         elif x > 25:
-            cv.set(x, 7, R(frame_ramp, f_mid))
-            cv.set(x, 8, R(frame_ramp, f_dark))
-        else:
-            cv.set(x, 7, valance_color if (valance_color and x % 2 == 0) else R(frame_ramp, f_lit))
             cv.set(x, 8, R(frame_ramp, f_mid))
+            cv.set(x, 9, R(frame_ramp, f_dark))
+        else:
+            cv.set(x, 8, valance_color if (valance_color and x % 2 == 0) else R(frame_ramp, f_lit))
+            cv.set(x, 9, R(frame_ramp, f_dark if x in (2, 29) else f_mid))
 
-    for x in range(2, 30):
-        cv.set(x, 9, R(frame_ramp, f_out if x in (2, 29) else f_dark))
     if brass_accents:
         for bx in (6, 15, 16, 25):
-            cv.set(bx, 8, R("yellow", 5 if bx < 20 else 4))
+            cv.set(bx, 8, R("gilded_brass", 12 if bx < 20 else 9))
 
     for y in range(10, 23):
         cv.set(2, y, R(frame_ramp, f_out))
@@ -352,19 +362,19 @@ def _draw_bay_shell(
         cv.set(6, y, R(frame_ramp, f_dark))
         cv.set(25, y, R(frame_ramp, f_mid))
         cv.set(26, y, R(frame_ramp, f_dark))
-        cv.set(3, y, R("yellow", 4 if y > 12 else 3))
-        cv.set(4, y, R("orange", 4 if y > 13 else 3))
-        cv.set(27, y, R("orange", 3 if y > 12 else 2))
-        cv.set(28, y, R("orange", 2 if y > 13 else 1))
+        cv.set(3, y, R("gaslight_amber", 11 if y > 12 else 9))
+        cv.set(4, y, R("gilded_brass", 9 if y > 13 else 7))
+        cv.set(27, y, R("gilded_brass", 7 if y > 12 else 5))
+        cv.set(28, y, R("gilded_brass", 5 if y > 13 else 3))
         if y == 13:
             for sx, fi in ((3, f_mid), (4, f_mid), (27, f_dark), (28, f_dark)):
                 cv.set(sx, y, R(frame_ramp, fi))
 
-    cv.set(1, 23, R(sill_ramp, 1))
+    cv.set(1, 23, R(sill_ramp, 2))
     cv.set(30, 23, R(sill_ramp, 0))
     max_sill = len(RAMPS[sill_ramp]) - 1
     for x in range(2, 30):
-        idx = max_sill if x < 20 else (max_sill - 1 if x < 26 else max(2, max_sill - 3))
+        idx = max_sill - 1 if x < 20 else (max_sill - 2 if x < 26 else max(2, max_sill - 5))
         cv.set(x, 23, R(sill_ramp, idx))
 
     p_sh, p_mid, p_hi = skirt_panel_idxs
@@ -385,44 +395,43 @@ def _draw_bay_shell(
 
     if brass_accents:
         for bx in (5, 15, 16, 25):
-            cv.set(bx, 24, R("yellow", 4 if bx < 20 else 3))
+            cv.set(bx, 24, R("gilded_brass", 10 if bx < 20 else 8))
 
-    for x in range(4, 28):
-        cv.set(x, 29, R(frame_ramp, f_out if x in (4, 27) else f_dark))
-    for bx in (5, 6, 7, 15, 16, 24, 25, 26):
-        cv.set(bx, 30, R(frame_ramp, f_out))
+    _draw_stone_threshold(cv, 2, 29, 29, metal_lip=metal_threshold)
 
 
 # =============================================================================
 # 5. sp-v2-bay-clockmaker.png (32x32)
+#    Royal cobalt_enamel + gilded_brass horologist bay with escapement gears & watches!
 # =============================================================================
 def gen_bay_clockmaker() -> Canvas:
     cv = Canvas(32, 32)
     _draw_bay_shell(
         cv,
-        hood_ramp="teal",
-        hood_rib_ramp="yellow",
-        hood_rib_idx=(4, 3),
-        frame_ramp="darkwood",
-        frame_idxs=(0, 1, 3, 5),
-        skirt_panel_ramp="wood",
-        skirt_panel_idxs=(2, 3, 4),
-        sill_ramp="stone",
+        hood_ramp="cobalt_enamel",
+        hood_rib_ramp="gilded_brass",
+        hood_rib_idx=(11, 8),
+        frame_ramp="cobalt_enamel",
+        frame_idxs=(0, 3, 6, 9),
+        skirt_panel_ramp="cobalt_enamel",
+        skirt_panel_idxs=(4, 6, 8),
+        sill_ramp="gilded_brass",
+        valance_color=R("gilded_brass", 12),
         brass_accents=True,
     )
-    # Warm mahogany horologist backdrop (x=7..24, y=10..22)
+    # Warm walnut_burl & velvet horologist backdrop (x=7..24, y=10..22)
     for y in range(10, 23):
         for x in range(7, 25):
             if y == 10:
-                cv.set(x, y, R("darkwood", 0))
+                cv.set(x, y, R("cobalt_enamel", 1))
             elif y >= 21:
-                cv.set(x, y, R("wood", 4 if y == 21 else 2))
+                cv.set(x, y, R("walnut_burl", 8 if y == 21 else 5))
             else:
-                cv.set(x, y, R("darkwood", 2 if (x + y) % 3 else 1))
-    cv.set(8, 11, R("coolwhite", 5))
-    cv.set(9, 11, R("glass", 5))
+                cv.set(x, y, R("walnut_burl", 3 if (x + y) % 3 else 2))
+    cv.set(8, 11, R("portland_ivory", 11))
+    cv.set(9, 11, R("aether_cyan", 9))
 
-    # LEFT (x=8..14, y=13..20): Large interlocking brass & copper gear wheels!
+    # LEFT (x=8..14, y=13..20): Large interlocking gilded_brass & burnished_copper gear wheels!
     gear_pts = [
         (10, 13), (11, 13),
         (9, 14), (10, 14), (11, 14), (12, 14),
@@ -432,203 +441,339 @@ def gen_bay_clockmaker() -> Canvas:
         (10, 18), (11, 18),
     ]
     for gx, gy in gear_pts:
-        cv.set(gx, gy, R("yellow", 5 if gx <= 11 and gy <= 16 else 4))
-    cv.fill_rect(10, 15, 2, 2, R("orange", 3))
-    # Meshed copper pinion gear (x=12..15, y=17..20)
+        cv.set(gx, gy, R("gilded_brass", 12 if gx <= 11 and gy <= 16 else 9))
+    cv.fill_rect(10, 15, 2, 2, R("burnished_copper", 8))
     for gx in range(12, 16):
         for gy in range(17, 21):
-            if (gx in (12, 15) and gy in (17, 20)):
+            if gx in (12, 15) and gy in (17, 20):
                 continue
-            cv.set(gx, gy, R("orange", 4 if gy < 19 else 3))
-    cv.set(13, 18, R("kuro", 1))
+            cv.set(gx, gy, R("burnished_copper", 9 if gy < 19 else 6))
+    cv.set(13, 18, R("cobalt_enamel", 2))
 
-    # CENTER (x=16..19, y=11..19): Two hanging brass pocket-watches on golden chains!
+    # CENTER (x=16..19, y=11..19): Two hanging gilded_brass pocket-watches on golden chains!
     for wx, wy_c in ((16, 15), (19, 17)):
         for cy_ch in range(11, wy_c - 1):
-            cv.set(wx, cy_ch, R("yellow", 3))
-        cv.fill_rect(wx - 1, wy_c - 1, 3, 3, R("yellow", 5))
-        cv.set(wx, wy_c, R("cream", 6))
+            cv.set(wx, cy_ch, R("gilded_brass", 8))
+        cv.fill_rect(wx - 1, wy_c - 1, 3, 3, R("gilded_brass", 11))
+        cv.set(wx, wy_c, R("gaslight_amber", 13))
 
-    # RIGHT (x=21..23, y=12..20): Miniature grandfather clock face & swinging brass pendulum
-    cv.fill_rect(21, 12, 3, 4, R("wood", 4))
-    cv.set(22, 13, R("cream", 6))
-    cv.vline(22, 16, 19, R("yellow", 4))
-    cv.fill_rect(21, 19, 3, 2, R("yellow", 5))
+    # RIGHT (x=21..23, y=12..20): Miniature teak grandfather clock & swinging gilded pendulum
+    cv.fill_rect(21, 12, 3, 4, R("teak_varnish", 8))
+    cv.set(22, 13, R("gaslight_amber", 13))
+    cv.vline(22, 16, 19, R("gilded_brass", 9))
+    cv.fill_rect(21, 19, 3, 2, R("gilded_brass", 12))
     return cv
 
 
 # =============================================================================
 # 6. sp-v2-bay-automaton.png (32x32)
+#    Gleaming burnished_copper + aether_cyan inventor showcase!
 # =============================================================================
 def gen_bay_automaton() -> Canvas:
     cv = Canvas(32, 32)
     _draw_bay_shell(
         cv,
-        hood_ramp="steel",
-        hood_rib_ramp="yellow",
-        hood_rib_idx=(5, 3),
-        frame_ramp="kuro",
-        frame_idxs=(0, 1, 2, 4),
-        skirt_panel_ramp="steel",
-        skirt_panel_idxs=(1, 2, 3),
-        sill_ramp="pavement",
+        hood_ramp="burnished_copper",
+        hood_rib_ramp="gilded_brass",
+        hood_rib_idx=(12, 8),
+        frame_ramp="prussian_iron",
+        frame_idxs=(0, 2, 5, 8),
+        skirt_panel_ramp="burnished_copper",
+        skirt_panel_idxs=(4, 6, 8),
+        sill_ramp="pewter_zinc",
+        valance_color=R("aether_cyan", 9),
         brass_accents=True,
     )
-    # Deep inventor's workshop interior (x=7..24, y=10..22)
+    # Tinted aether_cyan side panes
+    for y in range(10, 23):
+        if y != 13:
+            cv.set(3, y, R("aether_cyan", 9 if y < 16 else 7))
+            cv.set(4, y, R("aether_cyan", 6))
+            cv.set(27, y, R("aether_cyan", 5))
+            cv.set(28, y, R("prussian_iron", 3))
+
+    # Deep Prussian inventor's workshop interior (x=7..24, y=10..22)
     for y in range(10, 23):
         for x in range(7, 25):
-            cv.set(x, y, R("steel", 3) if y >= 21 else R("kuro", 1 if (x + y) % 4 == 0 else 0))
-    cv.set(8, 11, R("coolwhite", 5))
+            cv.set(x, y, R("pewter_zinc", 6) if y >= 21 else R("prussian_iron", 2 if (x + y) % 4 == 0 else 1))
+    cv.set(8, 11, R("aether_cyan", 11))
 
-    # LEFT (x=8..10, y=12..20): Rolled cyan engineering blueprint sheet & brass tube
-    cv.fill_rect(8, 12, 3, 6, R("blue", 4))
-    cv.vline(8, 12, 17, R("blue", 5))
-    cv.set(9, 14, R("white", 6))  # crisp schematic diagram lines (zero text!)
-    cv.set(10, 15, R("glass", 6))
-    cv.set(9, 16, R("glass", 5))
-    cv.fill_rect(8, 18, 3, 3, R("orange", 4))
+    # LEFT (x=8..10, y=12..20): Rolled luminous aether_cyan blueprint & copper tube
+    cv.fill_rect(8, 12, 3, 6, R("stained_sapphire", 7))
+    cv.vline(8, 12, 17, R("aether_cyan", 8))
+    cv.set(9, 14, R("aether_cyan", 11))
+    cv.set(10, 15, R("aether_cyan", 10))
+    cv.set(9, 16, R("aether_cyan", 9))
+    cv.fill_rect(8, 18, 3, 3, R("burnished_copper", 8))
 
-    # CENTER (x=12..19, y=11..20): Gleaming Brass Clockwork Automaton Bust on Pedestal!
-    # Domed brass cranium (x=14..17, y=11..15)
-    cv.hline(14, 17, 11, R("yellow", 5))
-    cv.fill_rect(13, 12, 6, 4, R("yellow", 4))
-    cv.vline(13, 12, 14, R("yellow", 5))
-    cv.vline(18, 12, 15, R("orange", 3))
-    # Glowing cyan ocular lenses at y=13!
-    cv.set(14, 13, R("glass", 6))
-    cv.set(17, 13, R("glass", 6))
-    cv.hline(15, 16, 15, R("orange", 2))  # articulated jaw seam
-    # Broad copper/brass shoulder pauldrons & glowing heart-gear torso (x=12..19, y=16..20)
-    cv.fill_rect(12, 16, 8, 4, R("orange", 4))
-    cv.hline(12, 14, 16, R("yellow", 5))
-    cv.vline(19, 16, 19, R("cha", 2))
-    cv.fill_rect(15, 17, 2, 2, R("glass", 5))  # glowing aether-steam chest core!
-    cv.hline(13, 18, 20, R("kuro", 2))
+    # CENTER (x=12..19, y=11..20): Burnished-Copper & Gilded-Brass Automaton Bust!
+    cv.hline(14, 17, 11, R("gilded_brass", 12))
+    cv.fill_rect(13, 12, 6, 4, R("burnished_copper", 9))
+    cv.vline(13, 12, 14, R("gilded_brass", 11))
+    cv.vline(18, 12, 15, R("burnished_copper", 5))
+    cv.set(14, 13, R("aether_cyan", 11))
+    cv.set(17, 13, R("aether_cyan", 11))
+    cv.hline(15, 16, 15, R("burnished_copper", 4))
+    cv.fill_rect(12, 16, 8, 4, R("burnished_copper", 8))
+    cv.hline(12, 14, 16, R("gilded_brass", 11))
+    cv.vline(19, 16, 19, R("burnished_copper", 4))
+    cv.fill_rect(15, 17, 2, 2, R("aether_cyan", 10))  # glowing aether chest core!
+    cv.hline(13, 18, 20, R("prussian_iron", 4))
 
-    # RIGHT (x=21..23, y=14..20): Brass flywheel & precision caliper on stand
-    cv.stroke_rect(21, 14, 3, 4, R("yellow", 4))
-    cv.set(22, 15, R("orange", 3))
-    cv.vline(22, 18, 20, R("steel", 4))
+    # RIGHT (x=21..23, y=14..20): Gilded flywheel & precision caliper on stand
+    cv.stroke_rect(21, 14, 3, 4, R("gilded_brass", 10))
+    cv.set(22, 15, R("aether_cyan", 9))
+    cv.vline(22, 18, 20, R("pewter_zinc", 8))
     return cv
 
 
 # =============================================================================
 # 7. sp-v2-bay-apothecary.png (32x32)
+#    british_racing_green + alchem_emerald + voltaic_violet glowing alchemical bay!
 # =============================================================================
 def gen_bay_apothecary() -> Canvas:
     cv = Canvas(32, 32)
     _draw_bay_shell(
         cv,
-        hood_ramp="ibushi",
-        hood_rib_ramp="orange",
-        hood_rib_idx=(4, 2),
-        frame_ramp="kuro",
-        frame_idxs=(0, 1, 3, 4),
-        skirt_panel_ramp="ibushi",
-        skirt_panel_idxs=(1, 2, 3),
-        sill_ramp="stone",
+        hood_ramp="british_racing_green",
+        hood_rib_ramp="gilded_brass",
+        hood_rib_idx=(11, 8),
+        frame_ramp="british_racing_green",
+        frame_idxs=(0, 2, 5, 8),
+        skirt_panel_ramp="glazed_emerald",
+        skirt_panel_idxs=(4, 6, 8),
+        sill_ramp="honey_bathstone",
+        valance_color=R("alchem_emerald", 9),
         brass_accents=True,
     )
     for y in range(10, 23):
         for x in range(7, 25):
-            cv.set(x, y, R("wood", 3) if y in (16, 22) else R("ink", 0 if y == 10 else 1))
-    # Tinted emerald/cyan side panes
+            cv.set(x, y, R("walnut_burl", 6) if y in (16, 22) else R("british_racing_green", 1 if y > 10 else 0))
+    # Tinted alchem_emerald & voltaic_violet side panes
     for y in range(10, 23):
         if y != 13:
-            cv.set(3, y, R("glass", 5 if y < 16 else 4))
-            cv.set(4, y, R("teal", 4))
-            cv.set(27, y, R("green", 3))
-            cv.set(28, y, R("teal", 2))
+            cv.set(3, y, R("alchem_emerald", 9 if y < 16 else 7))
+            cv.set(4, y, R("glazed_emerald", 7))
+            cv.set(27, y, R("voltaic_violet", 7))
+            cv.set(28, y, R("british_racing_green", 3))
 
-    # CENTER (x=14..18, y=11..21): Sparking Copper-Wound Tesla Coil!
-    cv.fill_rect(14, 19, 5, 3, R("darkwood", 3))
-    cv.hline(14, 18, 19, R("yellow", 4))
+    # CENTER (x=14..18, y=11..21): Sparking Burnished-Copper Tesla Coil!
+    cv.fill_rect(14, 19, 5, 3, R("walnut_burl", 5))
+    cv.hline(14, 18, 19, R("gilded_brass", 10))
     for cy_coil in range(14, 19):
-        cv.hline(15, 17, cy_coil, R("orange", 4 if cy_coil % 2 == 0 else 3))
-    # Brass torus terminal + bright cyan electric plasma arcs!
-    cv.hline(15, 17, 13, R("yellow", 5))
-    cv.set(16, 12, R("white", 6))
+        cv.hline(15, 17, cy_coil, R("burnished_copper", 9 if cy_coil % 2 == 0 else 7))
+    cv.hline(15, 17, 13, R("gilded_brass", 12))
+    cv.set(16, 12, R("aether_cyan", 11))
     for ax, ay, ac in (
-        (14, 12, R("glass", 6)), (13, 11, R("coolwhite", 5)),
-        (18, 12, R("glass", 6)), (19, 11, R("glass", 5)),
-        (16, 11, R("glass", 6)),
+        (14, 12, R("voltaic_violet", 10)), (13, 11, R("aether_cyan", 11)),
+        (18, 12, R("aether_cyan", 10)), (19, 11, R("voltaic_violet", 9)),
+        (16, 11, R("aether_cyan", 10)),
     ):
         cv.set(ax, ay, ac)
 
-    # LEFT SHELVES (x=8..11): Emerald & Violet glowing alchemical vials
-    cv.hline(9, 10, 11, R("cedar", 4))
-    cv.fill_rect(8, 12, 4, 4, R("green", 4))
-    cv.set(9, 13, R("green", 5))
-    cv.set(8, 12, R("white", 6))
+    # LEFT SHELVES (x=8..11): Luminous alchem_emerald & voltaic_violet glowing bottles
+    cv.hline(9, 10, 11, R("gilded_brass", 9))
+    cv.fill_rect(8, 12, 4, 4, R("alchem_emerald", 7))
+    cv.set(9, 13, R("alchem_emerald", 10))
+    cv.set(8, 12, R("alchem_emerald", 11))
 
-    cv.hline(9, 10, 17, R("cedar", 4))
-    cv.fill_rect(8, 18, 4, 4, R("pink", 4))
-    cv.set(9, 19, R("pink", 5))
-    cv.set(8, 18, R("white", 6))
+    cv.hline(9, 10, 17, R("gilded_brass", 9))
+    cv.fill_rect(8, 18, 4, 4, R("voltaic_violet", 7))
+    cv.set(9, 19, R("voltaic_violet", 10))
+    cv.set(8, 18, R("voltaic_violet", 11))
 
-    # RIGHT SHELVES (x=20..23): Cyan aether flask & Golden elixir retort
-    cv.hline(21, 22, 11, R("cedar", 4))
-    cv.fill_rect(20, 12, 4, 4, R("glass", 5))
-    cv.set(21, 13, R("glass", 6))
-    cv.set(20, 12, R("white", 6))
+    # RIGHT SHELVES (x=20..23): Aether cyan flask & ruby/amber elixir retorts
+    cv.hline(21, 22, 11, R("gilded_brass", 9))
+    cv.fill_rect(20, 12, 4, 4, R("aether_cyan", 8))
+    cv.set(21, 13, R("aether_cyan", 10))
+    cv.set(20, 12, R("portland_ivory", 11))
 
-    cv.hline(21, 22, 17, R("cedar", 4))
-    cv.fill_rect(20, 18, 4, 4, R("yellow", 5))
-    cv.vline(23, 18, 21, R("orange", 4))
-    cv.set(20, 18, R("white", 6))
+    cv.hline(21, 22, 17, R("gilded_brass", 9))
+    cv.fill_rect(20, 18, 4, 4, R("stained_ruby", 9))
+    cv.vline(23, 18, 21, R("crimson_enamel", 5))
+    cv.set(20, 18, R("gaslight_amber", 12))
     return cv
 
 
 # =============================================================================
 # 8. sp-v2-bay-bakery.png (32x32)
+#    crimson_enamel + marigold_awning striped canopy + honey_bathstone warm pies!
 # =============================================================================
 def gen_bay_bakery() -> Canvas:
     cv = Canvas(32, 32)
     _draw_bay_shell(
         cv,
-        hood_ramp="aka",
-        hood_rib_ramp="cream",
-        hood_rib_idx=(5, 4),
-        frame_ramp="cha",
-        frame_idxs=(0, 1, 3, 5),
-        skirt_panel_ramp="cream",
-        skirt_panel_idxs=(3, 4, 5),
-        sill_ramp="wood",
-        valance_color=R("cream", 6),
+        hood_ramp="crimson_enamel",
+        hood_rib_ramp="marigold_awning",
+        hood_rib_idx=(10, 8),
+        frame_ramp="crimson_enamel",
+        frame_idxs=(0, 3, 6, 8),
+        skirt_panel_ramp="honey_bathstone",
+        skirt_panel_idxs=(6, 8, 10),
+        sill_ramp="honey_bathstone",
+        valance_color=R("marigold_awning", 10),
         brass_accents=True,
+        stripe_hood_ramp="marigold_awning",
+        metal_threshold=False,
     )
     for y in range(10, 23):
         for x in range(7, 25):
-            cv.set(x, y, R("wood", 3 if (x + y) % 3 == 0 else 2))
-    cv.hline(7, 24, 15, R("cedar", 5))
-    cv.hline(7, 24, 22, R("cedar", 5))
+            cv.set(x, y, R("teak_varnish", 5 if (x + y) % 3 == 0 else 4))
+    cv.hline(7, 24, 15, R("honey_bathstone", 9))
+    cv.hline(7, 24, 22, R("honey_bathstone", 9))
 
-    # LEFT (x=8..13): Golden-crust Victorian meat & berry pies on brass cooling trays
-    cv.hline(8, 12, 13, R("yellow", 5))
-    cv.hline(8, 12, 14, R("orange", 4))
-    cv.set(10, 12, R("red", 4))
+    # LEFT (x=8..13): Golden-crust honey_bathstone & marigold Victorian berry pies
+    cv.hline(8, 12, 13, R("honey_bathstone", 10))
+    cv.hline(8, 12, 14, R("marigold_awning", 8))
+    cv.set(10, 12, R("crimson_enamel", 8))
 
-    cv.hline(8, 13, 19, R("cream", 5))
-    cv.hline(8, 13, 20, R("orange", 4))
-    cv.hline(8, 13, 21, R("cha", 4))
+    cv.hline(8, 13, 19, R("honey_bathstone", 11))
+    cv.hline(8, 13, 20, R("marigold_awning", 9))
+    cv.hline(8, 13, 21, R("oiled_leather", 8))
 
-    # CENTER (x=14..18, y=11..21): Gleaming Copper Steam Coffee/Tea Urn!
-    cv.set(16, 11, R("white", 6))  # tiny steam wisp
-    cv.hline(15, 17, 12, R("yellow", 5))  # brass dome lid
-    cv.fill_rect(14, 13, 5, 6, R("orange", 4))
-    cv.vline(14, 13, 18, R("yellow", 5))  # sunlit left highlight
-    cv.vline(18, 13, 18, R("cha", 2))     # shaded right side
-    cv.set(16, 15, R("cream", 6))         # tiny pressure dial on coffee urn!
-    cv.set(13, 16, R("yellow", 4))        # brass tap spigot
-    cv.vline(15, 19, 21, R("yellow", 4))  # tripod legs
-    cv.vline(17, 19, 21, R("orange", 3))
+    # CENTER (x=14..18, y=11..21): Gleaming Burnished-Copper Steam Coffee/Tea Urn!
+    cv.set(16, 11, R("portland_ivory", 11))
+    cv.hline(15, 17, 12, R("gilded_brass", 12))
+    cv.fill_rect(14, 13, 5, 6, R("burnished_copper", 8))
+    cv.vline(14, 13, 18, R("gilded_brass", 11))
+    cv.vline(18, 13, 18, R("burnished_copper", 4))
+    cv.set(16, 15, R("gaslight_amber", 13))
+    cv.set(13, 16, R("gilded_brass", 10))
+    cv.vline(15, 19, 21, R("gilded_brass", 10))
+    cv.vline(17, 19, 21, R("burnished_copper", 6))
 
-    # RIGHT (x=19..23): Tiered Victorian pastries & loaves
-    cv.fill_rect(20, 12, 4, 3, R("orange", 4))
-    cv.hline(20, 23, 12, R("yellow", 5))
-    cv.hline(19, 23, 19, R("white", 6))
-    cv.hline(19, 23, 20, R("aka", 5))
-    cv.hline(20, 22, 21, R("coolwhite", 4))
+    # RIGHT (x=19..23): Tiered rose-berry tarts & golden brioche loaves
+    cv.fill_rect(20, 12, 4, 3, R("marigold_awning", 8))
+    cv.hline(20, 23, 12, R("honey_bathstone", 11))
+    cv.hline(19, 23, 19, R("portland_ivory", 11))
+    cv.hline(19, 23, 20, R("rose_petal", 8))
+    cv.hline(20, 22, 21, R("honey_bathstone", 9))
+    return cv
+
+
+# =============================================================================
+# 8b. sp-v2-bay-bookshop.png (32x32)
+#     walnut_burl + burgundy_velvet + gilded_brass antiquarian book & celestial globe bay!
+# =============================================================================
+def gen_bay_bookshop() -> Canvas:
+    cv = Canvas(32, 32)
+    _draw_bay_shell(
+        cv,
+        hood_ramp="burgundy_velvet",
+        hood_rib_ramp="gilded_brass",
+        hood_rib_idx=(11, 8),
+        frame_ramp="walnut_burl",
+        frame_idxs=(0, 3, 6, 9),
+        skirt_panel_ramp="burgundy_velvet",
+        skirt_panel_idxs=(4, 6, 8),
+        sill_ramp="honey_bathstone",
+        valance_color=R("gilded_brass", 11),
+        brass_accents=True,
+        metal_threshold=True,
+    )
+    # Warm walnut library interior with burgundy_velvet display cloth (x=7..24, y=10..22)
+    for y in range(10, 23):
+        for x in range(7, 25):
+            if y >= 21:
+                cv.set(x, y, R("burgundy_velvet", 7 if y == 21 else 5))
+            else:
+                cv.set(x, y, R("walnut_burl", 2 if (x + y) % 3 else 1))
+    cv.hline(7, 14, 16, R("walnut_burl", 7))
+    cv.set(8, 11, R("gaslight_amber", 12))
+
+    # LEFT (x=8..14): Leather-bound & gilded folio volumes in crimson, cobalt, emerald & brass
+    book_spines = [
+        (8, 12, 4, "crimson_enamel", 8),
+        (9, 11, 5, "cobalt_enamel", 8),
+        (10, 12, 4, "gilded_brass", 10),
+        (11, 11, 5, "british_racing_green", 8),
+        (12, 13, 3, "plum_slate", 8),
+        (13, 12, 4, "oiled_leather", 9),
+    ]
+    for bx, by0, bh, bramp, bidx in book_spines:
+        cv.vline(bx, by0, by0 + bh - 1, R(bramp, bidx))
+        cv.set(bx, by0 + 1, R("gilded_brass", 12))  # gold-leaf spine band!
+
+    # Open illuminated parchment quarto on brass lectern (x=8..13, y=18..20)
+    cv.fill_rect(8, 18, 6, 2, R("parchment_linen", 12))
+    cv.vline(11, 18, 19, R("walnut_burl", 4))
+    cv.set(9, 18, R("crimson_enamel", 8))  # illuminated rubric initial
+    cv.hline(9, 12, 20, R("gilded_brass", 9))
+
+    # RIGHT/CENTER (x=16..23, y=12..20): Gilded-Brass Armillary Celestial Globe!
+    cv.stroke_rect(17, 13, 5, 5, R("gilded_brass", 11))
+    cv.fill_rect(18, 14, 3, 3, R("cobalt_enamel", 8))
+    cv.set(18, 14, R("aether_cyan", 10))
+    cv.set(19, 15, R("gilded_brass", 12))  # ecliptic brass meridian band
+    cv.set(20, 15, R("gilded_brass", 10))
+    cv.vline(19, 18, 20, R("gilded_brass", 9))
+    cv.hline(17, 21, 20, R("walnut_burl", 8))
+    # Tall brass oil reading lamp at x=23
+    cv.set(23, 14, R("gaslight_amber", 13))
+    cv.set(23, 15, R("gaslight_amber", 10))
+    cv.vline(23, 16, 20, R("gilded_brass", 10))
+    return cv
+
+
+# =============================================================================
+# 8c. sp-v2-bay-haberdasher.png (32x32)
+#     royal_navy_cloth + rose_petal + portland_ivory Victorian tailor & millinery showcase!
+# =============================================================================
+def gen_bay_haberdasher() -> Canvas:
+    cv = Canvas(32, 32)
+    _draw_bay_shell(
+        cv,
+        hood_ramp="royal_navy_cloth",
+        hood_rib_ramp="gilded_brass",
+        hood_rib_idx=(12, 9),
+        frame_ramp="royal_navy_cloth",
+        frame_idxs=(0, 3, 6, 9),
+        skirt_panel_ramp="portland_ivory",
+        skirt_panel_idxs=(6, 8, 10),
+        sill_ramp="portland_ivory",
+        valance_color=R("rose_petal", 9),
+        brass_accents=True,
+        stripe_hood_ramp="portland_ivory",
+        metal_threshold=True,
+    )
+    # Crisp salon interior with portland_ivory & rose_petal draped backdrop (x=7..24, y=10..22)
+    for y in range(10, 23):
+        for x in range(7, 25):
+            if y >= 21:
+                cv.set(x, y, R("royal_navy_cloth", 6 if y == 21 else 4))
+            elif x in (7, 8, 23, 24):
+                cv.set(x, y, R("rose_petal", 6 if x < 16 else 4))
+            else:
+                cv.set(x, y, R("royal_navy_cloth", 2 if (x + y) % 3 else 1))
+
+    # LEFT (x=9..13): Silk Victorian Top Hat with brass buckle & rose_petal millinery bonnet!
+    # Silk top hat on brass hat-stand (y=12..16)
+    cv.fill_rect(10, 12, 3, 3, R("boiler_soot", 4))
+    cv.vline(10, 12, 14, R("boiler_soot", 7))
+    cv.hline(10, 12, 14, R("crimson_enamel", 8))
+    cv.set(11, 14, R("gilded_brass", 12))
+    cv.hline(9, 13, 15, R("boiler_soot", 5))
+    # Rose-petal ribboned bonnet below (y=18..20)
+    cv.fill_rect(9, 18, 4, 2, R("rose_petal", 9))
+    cv.hline(9, 12, 18, R("rose_petal", 11))
+    cv.set(11, 20, R("portland_ivory", 11))
+
+    # CENTER (x=14..18, y=11..20): Tailored Victorian Dress Form / Waistcoat Mannequin!
+    cv.set(16, 11, R("gilded_brass", 12))  # brass neck finial
+    cv.fill_rect(14, 12, 5, 4, R("rose_petal", 8))
+    cv.vline(16, 12, 15, R("portland_ivory", 11))  # ivory lace jabot / shirtfront
+    cv.vline(14, 12, 15, R("rose_petal", 10))
+    cv.fill_rect(15, 16, 3, 2, R("gilded_brass", 10))  # corseted brass-buckled waist
+    cv.fill_rect(14, 18, 5, 3, R("rose_petal", 7))
+    cv.vline(14, 18, 20, R("rose_petal", 10))
+
+    # RIGHT (x=20..22, y=12..20): Gleaming Brass Tailoring Shears & Lavender Silk Bolts!
+    cv.set(20, 12, R("gilded_brass", 12))
+    cv.set(22, 12, R("gilded_brass", 11))
+    cv.set(21, 13, R("gilded_brass", 10))
+    cv.vline(21, 14, 16, R("tarnished_silver", 12))
+    cv.fill_rect(20, 18, 3, 3, R("lavender_bloom", 9))
+    cv.hline(20, 22, 18, R("portland_ivory", 11))
     return cv
 
 
@@ -1349,6 +1494,8 @@ def main() -> None:
         ("sp-v2-bay-automaton.png", gen_bay_automaton()),
         ("sp-v2-bay-apothecary.png", gen_bay_apothecary()),
         ("sp-v2-bay-bakery.png", gen_bay_bakery()),
+        ("sp-v2-bay-bookshop.png", gen_bay_bookshop()),
+        ("sp-v2-bay-haberdasher.png", gen_bay_haberdasher()),
         ("sp-v2-door-iron-double.png", gen_door_iron_double()),
         ("sp-v2-door-victorian-pub.png", gen_door_victorian_pub()),
         ("sp-v2-door-shop-brass.png", gen_door_shop_brass()),
@@ -1360,7 +1507,7 @@ def main() -> None:
         ("sp-v2-turret-belfry-copper.png", gen_turret_belfry_copper()),
         ("sp-v2-sign-gear-hanging.png", gen_sign_gear_hanging()),
     ]
-    assert len(specs) == 18
+    assert len(specs) == 20
 
     for filename, cv in specs:
         stem = filename[:-4]

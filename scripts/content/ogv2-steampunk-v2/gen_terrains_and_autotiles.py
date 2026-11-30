@@ -219,12 +219,12 @@ def brass_grate_16(wx: int, wy: int) -> RGBA:
 
 
 def canal_water_16(wx: int, wy: int) -> RGBA:
-    """Deep dark-teal industrial canal 16x16 base weave."""
+    """Deep Thames emerald-teal industrial canal 16x16 base weave."""
     lx, ly = wx % 16, wy % 16
-    w0 = R("navy", 1)         # #181c4c (L=25.5)
-    w1 = R("teal", 0)         # #0c2a34 (L=26.8)
-    w2 = R("midori", 1)       # #1c3638 (L=31.3)
-    w3 = R("teal", 1)         # #144a50 (L=37.7)
+    w0 = R("thames_emerald", 2)
+    w1 = R("thames_emerald", 3)
+    w2 = R("thames_emerald", 4)
+    w3 = R("thames_emerald", 5)
     if ly in (4, 12) and 3 <= ((lx + (6 if ly == 12 else 0)) % 16) <= 6:
         return w3
     if ly in (5, 13) and 3 <= ((lx + (6 if ly == 13 else 0)) % 16) <= 6:
@@ -374,16 +374,16 @@ def gen_brass_grate_deck() -> Image.Image:
 
 
 def gen_canal_water() -> Image.Image:
-    """6. sp-v2-ter-canal-water.png (64x64): Deep industrial canal dark-teal water (blocked)."""
+    """6. sp-v2-ter-canal-water.png (64x64): Deep Thames emerald-teal canal water (blocked)."""
     im = Image.new("RGBA", (64, 64))
     px = im.load()
     assert px is not None
-    w0 = R("navy", 1)         # #181c4c (L=25.5)
-    w1 = R("teal", 0)         # #0c2a34 (L=26.8)
-    w2 = R("midori", 1)       # #1c3638 (L=31.3)
-    w3 = R("navy", 2)         # #262e6c (L=33.2)
-    w4 = R("teal", 1)         # #144a50 (L=37.7)
-    w5 = R("midori", 2)       # #2a4e48 (L=39.5)
+    w0 = R("thames_emerald", 2)
+    w1 = R("thames_emerald", 3)
+    w2 = R("thames_emerald", 4)
+    w3 = R("canal_oil_sheen", 3)
+    w4 = R("thames_emerald", 5)
+    w5 = R("canal_oil_sheen", 4)
 
     for y in range(64):
         for x in range(64):
@@ -397,7 +397,7 @@ def gen_canal_water() -> Image.Image:
             else:
                 px[x, y] = w1
 
-    # Toroidal horizontal industrial canal wavelets & subtle oil-teal glints
+    # Toroidal horizontal industrial canal wavelets & subtle emerald-teal glints
     glints = [
         (5, 6, 5, True), (25, 4, 4, False), (46, 9, 5, True),
         (13, 19, 5, False), (35, 22, 5, True), (53, 26, 4, False),
@@ -744,7 +744,7 @@ def main() -> None:
 
     manifest = {
         "schema": "steampunk-ogv2-v2-terrains/1",
-        "palette": "harness/object-gen-v2/palettes/fable-city.json",
+        "palette": "tiledata/steampunk-city/steampunk-fable-master.json",
         "tileSize": 16,
         "blobs47": BLOBS_47,
         "maskToShape": MASK_TO_SHAPE,

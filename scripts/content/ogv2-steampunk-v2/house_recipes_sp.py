@@ -37,11 +37,15 @@ T = 16
 
 ROOF_RAMP_MAP: dict[str, str] = {
     "soot-slate": "kawara",
-    "verdigris-copper": "teal",
+    "verdigris-copper": "verdigris_mint",
     "rusted-iron": "steel",
     "mansard-lead": "ibushi",
     "crimson-tile": "brick",
     "sawtooth-glass": "kawara",
+    "welsh-plum-slate": "plum_slate",
+    "burnished-copper-seam": "burnished_copper",
+    "prussian-mansard": "prussian_iron",
+    "emerald-glazed-tile": "british_racing_green",
 }
 
 
@@ -82,37 +86,48 @@ def _make_victorian_small_sash() -> Image.Image:
     return im
 
 
+ALL_WALL_KEYS = (
+    "victorian-brick",
+    "brass-iron",
+    "soot-ashlar",
+    "timber-industrial",
+    "copper-arcade",
+    "bath-honey-stone",
+    "oxblood-glazed",
+    "prussian-enamel-iron",
+    "racing-green-arcade",
+    "burnished-copper-plate",
+    "sage-half-timber",
+    "portland-imperial",
+)
+
+ALL_ROOF_KEYS = (
+    "soot-slate",
+    "verdigris-copper",
+    "rusted-iron",
+    "mansard-lead",
+    "crimson-tile",
+    "sawtooth-glass",
+    "welsh-plum-slate",
+    "burnished-copper-seam",
+    "prussian-mansard",
+    "emerald-glazed-tile",
+    "copper-vault",
+)
+
+
 class SPModularBank:
     def __init__(self) -> None:
-        self.walls = {
-            k: _load_crop_grid(f"sp-v2-wall-{k}")
-            for k in (
-                "victorian-brick",
-                "brass-iron",
-                "soot-ashlar",
-                "timber-industrial",
-                "copper-arcade",
-            )
-        }
+        self.walls = {k: _load_crop_grid(f"sp-v2-wall-{k}") for k in ALL_WALL_KEYS}
         self.wall_sheets = {
             k: Image.open(MODULAR_DIR / f"sp-v2-wall-{k}.png").convert("RGBA")
-            for k in ("victorian-brick", "brass-iron", "soot-ashlar", "timber-industrial")
+            for k in ALL_WALL_KEYS
+            if k != "copper-arcade"
         }
         self.jetty = _load_crop_grid("sp-v2-band-brass-girder")[0]
         self.girder = self.jetty
         self.parapet = _load_crop_grid("sp-v2-parapet-iron-rail")[0]
-        self.roofs = {
-            k: _load_crop_grid(f"sp-v2-roof-{k}")
-            for k in (
-                "soot-slate",
-                "verdigris-copper",
-                "rusted-iron",
-                "mansard-lead",
-                "crimson-tile",
-                "sawtooth-glass",
-                "copper-vault",
-            )
-        }
+        self.roofs = {k: _load_crop_grid(f"sp-v2-roof-{k}") for k in ALL_ROOF_KEYS}
         self.stamps = {
             k: Image.open(MODULAR_DIR / f"sp-v2-{k}.png").convert("RGBA")
             for k in (
@@ -124,6 +139,8 @@ class SPModularBank:
                 "bay-automaton",
                 "bay-apothecary",
                 "bay-bakery",
+                "bay-bookshop",
+                "bay-haberdasher",
                 "door-iron-double",
                 "door-victorian-pub",
                 "door-shop-brass",
@@ -180,6 +197,7 @@ class HouseRecipe:
     door_stamp: str = "door-shop-brass"
     door_dx: int = 1
     door_dy: int | None = None
+    fascia_ramp: str | None = None
     addons: list[AddonPlacement] = field(default_factory=list)
 
 
@@ -320,8 +338,12 @@ def _paint_party_wall_pier_and_firewall(
 
 
 def _roof_trim_pair(roof_key: str) -> tuple[RGBA, RGBA]:
-    if roof_key in ("verdigris-copper", "mansard-lead"):
-        return R("yellow", 5), R("orange", 3)
+    if roof_key in ("verdigris-copper", "burnished-copper-seam", "emerald-glazed-tile"):
+        return R("antique_bronze", 8), R("antique_bronze", 5)
+    if roof_key == "welsh-plum-slate":
+        return R("honey_bathstone", 9), R("honey_bathstone", 6)
+    if roof_key in ("mansard-lead", "prussian-mansard"):
+        return R("portland_ivory", 9), R("portland_ivory", 6)
     if roof_key in ("rusted-iron", "sawtooth-glass"):
         return R("steel", 5), R("steel", 3)
     return R("stone", 6), R("stone", 4)
@@ -992,6 +1014,23 @@ def assemble_house_recipe(recipe: HouseRecipe, bank: SPModularBank) -> Assembled
             pc = 0 if rx == 0 else (2 if rx == W - 1 else 1)
             _paste(canvas, bank.parapet[pc], rx, rh - 1)
 
+    # Optional Victorian painted enamel & gilded-brass storefront fascia board above ground floor!
+    if recipe.fascia_ramp and H >= rh + 2 and recipe.shape in ("rect", "gable", "rowhouse_2", "rowhouse_3"):
+        cpx_f = canvas.load()
+        assert cpx_f is not None
+        fy0 = (H - 2) * T - 5
+        fx0 = 1 * T - 4
+        fx1 = (W - 1) * T + 3
+        fr = recipe.fascia_ramp
+        for x in range(fx0, fx1 + 1):
+            is_edge = x in (fx0, fx1)
+            cpx_f[x, fy0] = R("antique_bronze", 1) if is_edge else R("gilded_brass", 9)
+            cpx_f[x, fy0 + 1] = R("antique_bronze", 1) if is_edge else R(fr, 7)
+            dot = (not is_edge) and (fx0 + 5 <= x <= fx1 - 5) and (x % 5 in (1, 2))
+            cpx_f[x, fy0 + 2] = R("antique_bronze", 1) if is_edge else (R("gilded_brass", 11) if dot else R(fr, 5))
+            cpx_f[x, fy0 + 3] = R("antique_bronze", 1) if is_edge else R(fr, 3)
+            cpx_f[x, fy0 + 4] = R("antique_bronze", 0)
+
     # Stamp main entrance door last
     door_im = bank.stamps[recipe.door_stamp]
     door_w = door_im.width // T
@@ -1018,19 +1057,20 @@ A = AddonPlacement
 HOUSE_RECIPES_40: list[HouseRecipe] = [
     # ── Group 1 (01..10): Narrow & Mid Victorian Shops, Clockmaker, Automaton, Apothecary, Pub, Steam-Laundry ──
     HouseRecipe(
-        id="sp-v2-house-01", ko="진홍 기와 산업반목조 협소 태엽 수리점",
-        desc="크림·오커 산업용 반목조 박공 아래 황동 트랜섬 상점문과 새시창·원형 현창이 단정히 놓인 4칸 태엽 수리점.",
-        tags=["모듈집", "상점", "태엽공방", "박공", "소형"],
-        shape="gable", w=4, h=5, wall="timber-industrial", roof="crimson-tile", roof_h=2,
-        stud_seams=(2,), h_beam_rows=(3,),
+        id="sp-v2-house-01", ko="진홍 기와 세이지 반목조 협소 고서·태엽 공방",
+        desc="세이지 그린 반목조 박공 아래 호두나무 고서 쇼윈도와 원형 현창이 단정히 놓인 4칸 고서·태엽 공방.",
+        tags=["모듈집", "상점", "고서점", "박공", "소형"],
+        shape="gable", w=4, h=5, wall="sage-half-timber", roof="crimson-tile", roof_h=2,
+        fascia_ramp="burgundy_velvet",
         door_stamp="door-shop-brass", door_dx=1,
         addons=[A("win-victorian-sash", 2, 3), A("win-brass-porthole", 1, 2), A("win-brass-porthole", 2, 2)],
     ),
     HouseRecipe(
-        id="sp-v2-house-02", ko="청록 동판 빅토리안 적벽돌 시계장인 공방",
-        desc="산화 청록 동판 박공과 적벽돌 외벽 아래 정밀 톱니·회중시계 쇼윈도와 증기 배기관을 갖춘 5칸 시계점.",
+        id="sp-v2-house-02", ko="청록 동판 옥스블러드 유약벽돌 시계장인 공방",
+        desc="산화 청록 동판 박공과 옥스블러드 유약 벽돌 외벽 아래 정밀 톱니·회중시계 쇼윈도와 증기 배기관을 갖춘 5칸 시계점.",
         tags=["모듈집", "상점", "시계공방", "청록동판", "박공"],
-        shape="gable", w=5, h=7, wall="victorian-brick", roof="verdigris-copper", roof_h=3,
+        shape="gable", w=5, h=7, wall="oxblood-glazed", roof="verdigris-copper", roof_h=3,
+        fascia_ramp="british_racing_green",
         door_stamp="door-shop-brass", door_dx=1,
         addons=[
             A("bay-clockmaker", 2, 5),
@@ -1039,10 +1079,11 @@ HOUSE_RECIPES_40: list[HouseRecipe] = [
         ],
     ),
     HouseRecipe(
-        id="sp-v2-house-03", ko="녹슨 철판 보일러철골 오토마톤 제작소",
-        desc="리벳 보일러 철판과 황동 모서리 앵글 안쪽으로 오토마톤 흉상 쇼윈도와 벽돌 연통이 솟은 5칸 기공소.",
+        id="sp-v2-house-03", ko="광택 동판 프러시안 법랑철골 오토마톤 제작소",
+        desc="프러시안 블루 법랑 철판과 황동 모서리 안쪽으로 오토마톤 흉상 쇼윈도와 벽돌 연통이 솟은 5칸 기공소.",
         tags=["모듈집", "상점", "오토마톤", "철골", "박공"],
-        shape="gable", w=5, h=7, wall="brass-iron", roof="rusted-iron", roof_h=3,
+        shape="gable", w=5, h=7, wall="prussian-enamel-iron", roof="burnished-copper-seam", roof_h=3,
+        fascia_ramp="cobalt_enamel",
         door_stamp="door-shop-brass", door_dx=1,
         addons=[
             A("bay-automaton", 2, 5),
@@ -1051,10 +1092,11 @@ HOUSE_RECIPES_40: list[HouseRecipe] = [
         ],
     ),
     HouseRecipe(
-        id="sp-v2-house-04", ko="망사르드 납슬레이트 테슬라 연금 약국",
-        desc="런던 그을음 석회암 박공과 방전 테슬라 코일·발광 시약병 쇼윈도를 갖춘 5칸 전기연금 약방.",
+        id="sp-v2-house-04", ko="에메랄드 유약기와 레이싱그린 테슬라 연금 약국",
+        desc="브리티시 레이싱 그린 아케이드 외벽과 방전 테슬라 코일·발광 시약병 쇼윈도를 갖춘 5칸 전기연금 약방.",
         tags=["모듈집", "상점", "연금약국", "테슬라", "박공"],
-        shape="gable", w=5, h=7, wall="soot-ashlar", roof="mansard-lead", roof_h=3,
+        shape="gable", w=5, h=7, wall="racing-green-arcade", roof="emerald-glazed-tile", roof_h=3,
+        fascia_ramp="british_racing_green",
         door_stamp="door-shop-brass", door_dx=3,
         addons=[
             A("bay-apothecary", 1, 5),
@@ -1063,10 +1105,11 @@ HOUSE_RECIPES_40: list[HouseRecipe] = [
         ],
     ),
     HouseRecipe(
-        id="sp-v2-house-05", ko="진홍 기와 산업반목조 스팀 커피·파이 베이커리",
-        desc="동제 증기 커피 추출기와 구운 파이 쇼윈도, 지붕 도머창과 벽돌 굴뚝이 어우러진 5칸 베이커리.",
+        id="sp-v2-house-05", ko="웨일스 자색슬레이트 바스스톤 스팀 커피·베이커리",
+        desc="따뜻한 꿀빛 바스 석회암 외벽에 동제 증기 커피 추출기와 구운 파이 쇼윈도, 도머창이 어우러진 5칸 베이커리.",
         tags=["모듈집", "상점", "베이커리", "커피하우스"],
-        shape="rect", w=5, h=5, wall="timber-industrial", roof="crimson-tile", roof_h=3,
+        shape="rect", w=5, h=5, wall="bath-honey-stone", roof="welsh-plum-slate", roof_h=3,
+        fascia_ramp="crimson_enamel",
         door_stamp="door-shop-brass", door_dx=1,
         addons=[
             A("bay-bakery", 2, 3),
@@ -1125,24 +1168,26 @@ HOUSE_RECIPES_40: list[HouseRecipe] = [
         ],
     ),
     HouseRecipe(
-        id="sp-v2-house-10", ko="쌍쇼윈도 7칸 청록박공 왕립 태엽·기계 백화점",
-        desc="황동 거더와 3층 박공 아래 시계공방·오토마톤 쌍쇼윈도와 중앙 출입문이 완벽한 대칭을 이루는 7칸 백화점.",
+        id="sp-v2-house-10", ko="쌍쇼윈도 7칸 프러시안망사르드 왕립 양장·서점 백화점",
+        desc="포틀랜드 석회암과 옥스블러드 벽돌 아래 고서점·양장점 쌍쇼윈도와 중앙 출입문이 대칭을 이루는 7칸 백화점.",
         tags=["모듈집", "상점", "백화점", "쌍쇼윈도", "박공"],
-        shape="gable", w=7, h=8, wall="victorian-brick", wall_top="soot-ashlar", roof="verdigris-copper", roof_h=3, jetty_y=2,
+        shape="gable", w=7, h=8, wall="oxblood-glazed", wall_top="portland-imperial", roof="prussian-mansard", roof_h=3, jetty_y=2,
+        fascia_ramp="cobalt_enamel",
         door_stamp="door-shop-brass", door_dx=3,
         addons=[
-            A("bay-clockmaker", 1, 6), A("bay-automaton", 4, 6),
+            A("bay-bookshop", 1, 6), A("bay-haberdasher", 4, 6),
             A("win-victorian-sash", 1, 3), A("win-victorian-sash", 3, 3), A("win-victorian-sash", 5, 3),
             A("roof-smokestack-brick", 1, 0), A("roof-smokestack-brick", 5, 0),
         ],
     ),
 
-    # ── Group 2 (11..18): 2-Unit & 3-Unit London Brick/Ashlar Rowhouses & Terraced Workshops ──
+    # ── Group 2 (11..18): 2-Unit & 3-Unit London Brick/Ashlar/Bathstone Rowhouses & Terraced Workshops ──
     HouseRecipe(
-        id="sp-v2-house-11", ko="2연동 블룸즈버리 적벽돌 방화벽 연립주택",
-        desc="두 채의 4칸 런던 적벽돌 타운하우스가 공유 맞벽 기둥과 석조·황동 지붕 방화벽으로 연결된 8칸 연립주택.",
+        id="sp-v2-house-11", ko="2연동 블룸즈버리 적벽돌·바스스톤 방화벽 연립주택",
+        desc="런던 적벽돌과 꿀빛 바스 석회암 타운하우스가 공유 맞벽 기둥과 지붕 방화벽으로 연결된 8칸 연립주택.",
         tags=["모듈집", "연립주택", "로우하우스", "벽돌", "2연동"],
-        shape="rowhouse_2", w=8, h=6, wall="victorian-brick", roof="soot-slate", secondary_roof="mansard-lead", roof_h=3,
+        shape="rowhouse_2", w=8, h=6, wall="victorian-brick", right_unit_wall="bath-honey-stone",
+        roof="soot-slate", secondary_roof="welsh-plum-slate", roof_h=3,
         door_stamp="door-shop-brass", door_dx=1,
         addons=[
             A("win-victorian-sash", 2, 4), A("win-small-sash", 1, 3), A("win-small-sash", 2, 3),
@@ -1151,24 +1196,25 @@ HOUSE_RECIPES_40: list[HouseRecipe] = [
         ],
     ),
     HouseRecipe(
-        id="sp-v2-house-12", ko="2연동 하이스트리트 시계점·베이커리 연립상가",
-        desc="그을음 석회암 시계점과 적벽돌 베이커리가 중앙 방화벽을 사이에 두고 나란히 이어진 10칸 테라스 상가.",
-        tags=["모듈집", "연립상가", "테라스", "시계점", "베이커리"],
-        shape="rowhouse_2", w=10, h=6, wall="soot-ashlar", right_unit_wall="victorian-brick",
-        roof="verdigris-copper", secondary_roof="crimson-tile", roof_h=3,
+        id="sp-v2-house-12", ko="2연동 하이스트리트 서점·양장점 연립상가",
+        desc="포틀랜드 석회암 고서점과 레이싱그린 양장점이 중앙 방화벽을 사이에 두고 나란히 이어진 10칸 테라스 상가.",
+        tags=["모듈집", "연립상가", "테라스", "서점", "양장점"],
+        shape="rowhouse_2", w=10, h=6, wall="portland-imperial", right_unit_wall="racing-green-arcade",
+        roof="prussian-mansard", secondary_roof="emerald-glazed-tile", roof_h=3,
+        fascia_ramp="burgundy_velvet",
         door_stamp="door-shop-brass", door_dx=1,
         addons=[
-            A("bay-clockmaker", 2, 4), A("win-small-sash", 1, 3), A("win-small-sash", 3, 3),
-            A("door-shop-brass", 6, 4), A("bay-bakery", 7, 4), A("win-small-sash", 6, 3), A("win-small-sash", 8, 3),
+            A("bay-bookshop", 2, 4), A("win-small-sash", 1, 3), A("win-small-sash", 3, 3),
+            A("door-shop-brass", 6, 4), A("bay-haberdasher", 7, 4), A("win-small-sash", 6, 3), A("win-small-sash", 8, 3),
             A("roof-exhaust-brass", 3, 0), A("roof-smokestack-brick", 8, 0),
         ],
     ),
     HouseRecipe(
         id="sp-v2-house-13", ko="2연동 황동거더 오토마톤·연금약국 공방 테라스",
-        desc="반목조 연금약국과 보일러철골 오토마톤 공방이 황동 거더와 방화벽으로 결속된 10칸 산업 테라스.",
+        desc="세이지 반목조 연금약국과 동판 리벳 오토마톤 공방이 황동 거더와 방화벽으로 결속된 10칸 산업 테라스.",
         tags=["모듈집", "연립공방", "테라스", "오토마톤", "연금술"],
-        shape="rowhouse_2", w=10, h=7, wall="timber-industrial", right_unit_wall="brass-iron",
-        roof="crimson-tile", secondary_roof="rusted-iron", roof_h=3, jetty_y=1,
+        shape="rowhouse_2", w=10, h=7, wall="sage-half-timber", right_unit_wall="burnished-copper-plate",
+        roof="crimson-tile", secondary_roof="burnished-copper-seam", roof_h=3, jetty_y=1,
         door_stamp="door-shop-brass", door_dx=3,
         addons=[
             A("bay-apothecary", 1, 5), A("win-brass-porthole", 1, 3), A("win-brass-porthole", 3, 3),
@@ -1177,10 +1223,11 @@ HOUSE_RECIPES_40: list[HouseRecipe] = [
         ],
     ),
     HouseRecipe(
-        id="sp-v2-house-14", ko="2연동 켄싱턴 망사르드 도머 석회암 타운하우스",
-        desc="박공 없이 단정한 망사르드·슬레이트 처마와 도머 다락창을 방화벽으로 구획한 8칸 런던 귀족 타운하우스.",
+        id="sp-v2-house-14", ko="2연동 켄싱턴 프러시안망사르드 도머 포틀랜드 타운하우스",
+        desc="박공 없이 단정한 프러시안 망사르드·자색 슬레이트 처마와 도머 다락창을 방화벽으로 구획한 8칸 귀족 타운하우스.",
         tags=["모듈집", "타운하우스", "망사르드", "석회암", "2연동"],
-        shape="rowhouse_2", w=8, h=7, wall="soot-ashlar", roof="mansard-lead", secondary_roof="soot-slate",
+        shape="rowhouse_2", w=8, h=7, wall="portland-imperial", right_unit_wall="bath-honey-stone",
+        roof="prussian-mansard", secondary_roof="welsh-plum-slate",
         roof_h=3, unit_gable=False, jetty_y=1,
         door_stamp="door-shop-brass", door_dx=1,
         addons=[
@@ -1191,12 +1238,12 @@ HOUSE_RECIPES_40: list[HouseRecipe] = [
         ],
     ),
     HouseRecipe(
-        id="sp-v2-house-15", ko="3연동 화이트채플 적벽돌·석회암 장인 연립주택",
-        desc="적벽돌·석회암·적벽돌 3개 호실이 두 줄의 석조 방화벽과 공유 기둥으로 이어진 12칸 장인 연립주택.",
+        id="sp-v2-house-15", ko="3연동 화이트채플 삼색 조적 장인 연립주택",
+        desc="옥스블러드·바스스톤·적벽돌 3개 호실이 두 줄의 석조 방화벽과 공유 기둥으로 이어진 12칸 장인 연립주택.",
         tags=["모듈집", "연립주택", "3연동", "화이트채플", "테라스"],
         shape="rowhouse_3", w=12, h=6,
-        wall="victorian-brick", mid_unit_wall="soot-ashlar", right_unit_wall="victorian-brick",
-        roof="soot-slate", secondary_roof="verdigris-copper", tertiary_roof="soot-slate", roof_h=3,
+        wall="oxblood-glazed", mid_unit_wall="bath-honey-stone", right_unit_wall="victorian-brick",
+        roof="soot-slate", secondary_roof="verdigris-copper", tertiary_roof="welsh-plum-slate", roof_h=3,
         door_stamp="door-shop-brass", door_dx=5,
         addons=[
             A("door-shop-brass", 1, 4), A("win-factory-arch", 2, 4), A("win-small-sash", 1, 3), A("win-small-sash", 2, 3),
@@ -1207,11 +1254,11 @@ HOUSE_RECIPES_40: list[HouseRecipe] = [
     ),
     HouseRecipe(
         id="sp-v2-house-16", ko="3연동 코그휠 앨리 삼색 박공 기공사 아케이드",
-        desc="산업반목조·적벽돌·보일러철골 3개 공방이 나란히 맞물려 증기 배관과 아치창을 뽐내는 12칸 아케이드.",
+        desc="세이지 반목조·레이싱그린·프러시안 법랑철골 3개 공방이 나란히 맞물려 증기 배관과 아치창을 뽐내는 12칸 아케이드.",
         tags=["모듈집", "연립상가", "3연동", "아케이드", "기공사"],
         shape="rowhouse_3", w=12, h=6,
-        wall="timber-industrial", mid_unit_wall="victorian-brick", right_unit_wall="brass-iron",
-        roof="crimson-tile", secondary_roof="mansard-lead", tertiary_roof="rusted-iron", roof_h=3,
+        wall="sage-half-timber", mid_unit_wall="racing-green-arcade", right_unit_wall="prussian-enamel-iron",
+        roof="crimson-tile", secondary_roof="emerald-glazed-tile", tertiary_roof="burnished-copper-seam", roof_h=3,
         door_stamp="door-shop-brass", door_dx=1,
         addons=[
             A("win-victorian-sash", 2, 4), A("win-brass-porthole", 1, 3), A("win-brass-porthole", 2, 3),
@@ -1221,12 +1268,13 @@ HOUSE_RECIPES_40: list[HouseRecipe] = [
         ],
     ),
     HouseRecipe(
-        id="sp-v2-house-17", ko="3연동 벨그레이비아 망사르드 황동거더 귀족 테라스",
-        desc="연속된 망사르드 납슬레이트 지붕과 도머창·황동 거더 띠장이 품격 있게 이어진 12칸 상류층 연립 테라스.",
+        id="sp-v2-house-17", ko="3연동 벨그레이비아 포틀랜드 망사르드 귀족 테라스",
+        desc="연속된 프러시안·납 망사르드 지붕과 도머창·포틀랜드 백석 외벽이 품격 있게 이어진 12칸 상류층 연립 테라스.",
         tags=["모듈집", "연립주택", "3연동", "벨그레이비아", "망사르드"],
         shape="rowhouse_3", w=12, h=7,
-        wall="soot-ashlar", mid_unit_wall="soot-ashlar", right_unit_wall="soot-ashlar",
-        roof="mansard-lead", roof_h=3, unit_gable=False, jetty_y=1,
+        wall="portland-imperial", mid_unit_wall="bath-honey-stone", right_unit_wall="portland-imperial",
+        roof="prussian-mansard", secondary_roof="mansard-lead", tertiary_roof="prussian-mansard",
+        roof_h=3, unit_gable=False, jetty_y=1,
         door_stamp="door-shop-brass", door_dx=5,
         addons=[
             A("door-shop-brass", 1, 5), A("win-victorian-sash", 2, 5), A("win-small-sash", 1, 3), A("win-small-sash", 2, 3),
@@ -1291,10 +1339,10 @@ HOUSE_RECIPES_40: list[HouseRecipe] = [
         ],
     ),
     HouseRecipe(
-        id="sp-v2-house-22", ko="ㄴ자형 망사르드 왕립 특허·전신국 청사",
-        desc="동쪽 전신국 날개채와 본동 시계공방 쇼윈도·밀착 간판·새시창이 조화를 이루는 9×8 특허·전신국.",
+        id="sp-v2-house-22", ko="ㄴ자형 프러시안망사르드 왕립 특허·전신국 청사",
+        desc="포틀랜드 석회암 동쪽 날개채와 본동 시계공방 쇼윈도·밀착 간판·새시창이 조화를 이루는 9×8 특허·전신국.",
         tags=["모듈집", "ㄴ자형", "전신국", "청사", "다중날개"],
-        shape="L_right", w=9, h=8, wall="soot-ashlar", roof="mansard-lead", roof_h=3, wing_w=3,
+        shape="L_right", w=9, h=8, wall="portland-imperial", roof="prussian-mansard", roof_h=3, wing_w=3,
         door_stamp="door-shop-brass", door_dx=4, door_dy=5,
         addons=[
             A("bay-clockmaker", 1, 4), A("sign-right", 3, 4, px_offset_x=2),
@@ -1303,10 +1351,10 @@ HOUSE_RECIPES_40: list[HouseRecipe] = [
         ],
     ),
     HouseRecipe(
-        id="sp-v2-house-23", ko="T자형 10칸 청록동판 왕립 발명가 길드 회관",
-        desc="10칸 석회암 본관 정중앙에 4칸 청록동판 박공 현관동이 돌출되어 리벳 철제 쌍문이 대칭인 길드 회관.",
+        id="sp-v2-house-23", ko="T자형 10칸 청록동판 바스스톤 왕립 발명가 길드 회관",
+        desc="10칸 꿀빛 바스 석회암 본관 정중앙에 4칸 청록동판 박공 현관동이 돌출된 길드 회관.",
         tags=["모듈집", "T자형", "길드회관", "청록동판", "다중날개"],
-        shape="T_center", w=10, h=8, wall="soot-ashlar", roof="verdigris-copper", roof_h=3, wing_w=4,
+        shape="T_center", w=10, h=8, wall="bath-honey-stone", roof="verdigris-copper", roof_h=3, wing_w=4,
         door_stamp="door-iron-double", door_dx=4, door_dy=7,
         addons=[
             A("win-brass-porthole", 4, 5), A("win-brass-porthole", 5, 5),
@@ -1407,10 +1455,10 @@ HOUSE_RECIPES_40: list[HouseRecipe] = [
 
     # ── Group 4 (31..40): Stepped Corner Clocktower Pavilions, Iron-Rail Boiler Keeps & Copper-Glass Conservatories ──
     HouseRecipe(
-        id="sp-v2-house-31", ko="우측 사각 시계탑 파빌리온 중앙 전신·시보국",
-        desc="원통 사일로 없이 석회암 본관과 직교 조적으로 일체화된 우측 3칸 청록동판 시계탑 파빌리온의 9×7 시보국.",
+        id="sp-v2-house-31", ko="우측 사각 시계탑 파빌리온 포틀랜드 중앙 시보국",
+        desc="포틀랜드 석회암 본관과 직교 조적으로 일체화된 우측 3칸 청록동판 시계탑 파빌리온의 9×7 시보국.",
         tags=["모듈집", "시계탑", "파빌리온", "전신국", "청록동판"],
-        shape="rect", w=9, h=7, wall="soot-ashlar", roof="verdigris-copper", roof_h=3,
+        shape="rect", w=9, h=7, wall="portland-imperial", roof="verdigris-copper", roof_h=3,
         right_turret=True, turret_clock=True,
         door_stamp="door-victorian-pub", door_dx=2,
         addons=[
@@ -1421,10 +1469,10 @@ HOUSE_RECIPES_40: list[HouseRecipe] = [
         ],
     ),
     HouseRecipe(
-        id="sp-v2-house-32", ko="좌측 사각 시계탑 적벽돌 증기 중앙역사",
-        desc="왼편 3칸 적벽돌 사각 시계탑과 오른편 6칸 박공 대합실의 4연속 아치 채광창·철제 쌍문이 결합된 9×7 중앙역사.",
+        id="sp-v2-house-32", ko="좌측 사각 시계탑 옥스블러드 증기 중앙역사",
+        desc="왼편 3칸 옥스블러드 유약벽돌 사각 시계탑과 오른편 6칸 박공 대합실의 4연속 아치 채광창이 결합된 9×7 중앙역사.",
         tags=["모듈집", "시계탑", "중앙역", "기차역", "벽돌"],
-        shape="gable", w=9, h=7, wall="victorian-brick", roof="soot-slate", roof_h=3,
+        shape="gable", w=9, h=7, wall="oxblood-glazed", roof="welsh-plum-slate", roof_h=3,
         left_turret=True, turret_clock=True,
         door_stamp="door-iron-double", door_dx=5,
         addons=[
@@ -1435,10 +1483,10 @@ HOUSE_RECIPES_40: list[HouseRecipe] = [
         ],
     ),
     HouseRecipe(
-        id="sp-v2-house-33", ko="쌍첨탑 종루 파빌리온 제국 기관사 의사당",
-        desc="양끝 4면 망사르드 사각 종루 파빌리온과 정중앙 석회암 박공·천문 시계·철제 쌍문이 대칭인 10×7 의사당.",
+        id="sp-v2-house-33", ko="쌍첨탑 종루 파빌리온 바스스톤 제국 의사당",
+        desc="양끝 4면 프러시안 망사르드 사각 종루 파빌리온과 정중앙 바스 석회암 박공·천문 시계가 대칭인 10×7 의사당.",
         tags=["모듈집", "쌍시계탑", "의사당", "대형", "망사르드"],
-        shape="gable", w=10, h=7, wall="soot-ashlar", roof="mansard-lead", roof_h=3,
+        shape="gable", w=10, h=7, wall="bath-honey-stone", roof="prussian-mansard", roof_h=3,
         left_turret=True, right_turret=True, turret_clock=False,
         door_stamp="door-iron-double", door_dx=4,
         addons=[

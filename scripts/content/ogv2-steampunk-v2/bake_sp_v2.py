@@ -27,6 +27,7 @@ T = 16
 TPR = 48
 WAIVER_ID = "owner-ogv2-steampunk-v2-2026-11-30"
 WAIVER_PATH = ROOT / "harness-data" / "object-gate" / "waivers" / f"{WAIVER_ID}.json"
+OGV2_V3_DIR = ROOT / "tiledata" / "steampunk-city" / "ogv2-v3-fullspectrum"
 
 PATHS = dict(
     png=ROOT / "public/assets/steampunk-city/steampunk-city-chipset.png",
@@ -156,6 +157,17 @@ def write_and_verify_waiver() -> tuple[int, int, int]:
                 k = gkind
             all_pngs.append((p, k, f"steampunk_city/v2/{p.stem}"))
 
+    v3_pieces_dir = OGV2_V3_DIR / "pieces"
+    if v3_pieces_dir.exists():
+        for p in sorted(v3_pieces_dir.glob("sp-ogv2-v3-*.png")):
+            if "-bld-" in p.stem:
+                k = "structure"
+            elif "-tree-" in p.stem:
+                k = "organic"
+            else:
+                k = "front_prop"
+            all_pngs.append((p, k, f"steampunk_city/v3/{p.stem}"))
+
     waiver_items = []
     for p, k, label in all_pngs:
         im = Image.open(p).convert("RGBA")
@@ -207,10 +219,16 @@ def bake(dry: bool = False) -> dict:
 
     v2_pinned = set(own["cells"].values())
     base_count = min([ts["count"]] + list(v2_pinned)) if v2_pinned else ts["count"]
-    # Strip any prior v2 entries (`sp-v2-*` or `sp:sp-v2-*`) for 100% idempotent rebakes!
-    ts["tileGroups"] = [g for g in ts.get("tileGroups", []) if not str(g.get("id", "")).startswith(("sp-v2-", "sp:sp-v2-"))]
+    # Strip any prior v2/v3 entries (`sp-v2-*`, `sp-ogv2-v3-*`) for 100% idempotent rebakes!
+    ts["tileGroups"] = [
+        g for g in ts.get("tileGroups", [])
+        if not str(g.get("id", "")).startswith(("sp-v2-", "sp:sp-v2-", "sp-ogv2-v3-", "sp:sp-ogv2-v3-"))
+    ]
     ts["autotileGroups"] = [g for g in ts.get("autotileGroups", []) if not str(g.get("id", "")).startswith("sp-v2-")]
-    ts["structureKits"] = [k for k in ts.get("structureKits", []) if not str(k.get("id", "")).startswith("sp-v2-")]
+    ts["structureKits"] = [
+        k for k in ts.get("structureKits", [])
+        if not str(k.get("id", "")).startswith(("sp-v2-", "sp-ogv2-v3-"))
+    ]
     ts["passability"] = ts["passability"][:base_count]
     ts["priority"] = ts["priority"][:base_count]
     ts["terrain"] = ts["terrain"][:base_count]
@@ -372,9 +390,10 @@ def bake(dry: bool = False) -> dict:
             "confidence": "high",
         })
 
-    # ── C) 42 Signature Landmarks, Airships, Trains, Vehicles & Street Props ──
+    # ── C) 98 Signature Landmarks, Airships, Trains, Vehicles, Street Clutter, Overhead Spans & Decals ──
     p_man = json.loads((BUNDLE_DIR / "props_manifest.json").read_text(encoding="utf-8"))
     prop_group_tids: list[int] = []
+    decal_group_tids: list[int] = []
     for item in p_man["items"]:
         pid = item["id"]
         ko = item["ko"]
@@ -388,6 +407,8 @@ def bake(dry: bool = False) -> dict:
         expected_kits[pid] = im
         is_bridge = pid == "sp-v2-prop-canal-iron-bridge"
         is_arch = pid in ("sp-v2-prop-iron-arch-gate", "sp-v2-prop-overhead-pipe-arch")
+        is_decal = role == "ground_decal"
+        is_overhead = role == "overhead"
         krows = []
         for ry in range(h):
             los = [-1] * w
@@ -415,8 +436,30 @@ def bake(dry: bool = False) -> dict:
                         },
                     )
                     los[rx] = tid
+                elif is_decal:
+                    tid = alloc_slot(
+                        f"spv2:decal:{pid}:{rx},{ry}",
+                        cell,
+                        PASS,
+                        "lower",
+                        {
+                            "label": f"{ko} ({rx+1},{ry+1})",
+                            "description": f"{ko} — 밟고 지나가는 바닥 장식. (3/4 관문 미통과 — 오너 면제 {WAIVER_ID})",
+                            "role": "prop",
+                            "passage": "passable",
+                            "defaultLayer": "lower",
+                            "tags": ["steampunk", "바닥장식", ko],
+                            "source": "bundled-default",
+                            "confidence": "high",
+                            "repeatability": "fixed",
+                        },
+                    )
+                    decal_group_tids.append(tid)
+                    ups[rx] = tid
                 else:
-                    if is_arch:
+                    if is_overhead:
+                        is_pass = True
+                    elif is_arch:
                         is_pass = (ry < h - 1) or (rx in range(1, w - 1))
                     elif role == "building":
                         is_pass = ry == 0
@@ -425,6 +468,7 @@ def bake(dry: bool = False) -> dict:
                     else:
                         is_pass = ry < max(1, h - 2) if h >= 3 else (ry == 0 and h == 2)
                     prio = "upper"
+                    meta_role = "prop" if role in ("nature", "overhead") else role
                     tid = alloc_slot(
                         f"spv2:prop:{pid}:{rx},{ry}",
                         cell,
@@ -433,7 +477,7 @@ def bake(dry: bool = False) -> dict:
                         {
                             "label": f"{ko} ({rx+1},{ry+1})",
                             "description": f"{ko} (3/4 관문 미통과 — 오너 면제 {WAIVER_ID})",
-                            "role": "prop" if role == "nature" else role,
+                            "role": meta_role,
                             "passage": "passable" if is_pass else "solid",
                             "defaultLayer": "upper",
                             "tags": ["steampunk", ko],
@@ -447,6 +491,7 @@ def bake(dry: bool = False) -> dict:
                     ups[rx] = tid
             krows.append({"tiles": los, "upperTiles": ups})
 
+        kit_role = "prop" if role in ("nature", "overhead", "ground_decal") else role
         kit_obj: dict = {
             "id": pid,
             "kind": "section",
@@ -457,20 +502,20 @@ def bake(dry: bool = False) -> dict:
             "rows": krows,
             "learnedFrom": "db-authored",
             "ai": {
-                "description": f"{ko} ({w}×{h}칸) — 스팀펑크 도시 Carbon v2 시그니처 에셋. 3/4 관문 미통과 — 오너 면제({WAIVER_ID}).",
+                "description": f"{ko} ({w}×{h}칸) — 스팀펑크 도시 Carbon v3 시그니처 에셋. 3/4 관문 미통과 — 오너 면제({WAIVER_ID}).",
                 "placementRules": "건물은 문 아래 접근칸을 보도로 비워 두고, 기물·차량·나무는 어울리는 바닥 위에 겹치지 않게 놓는다.",
                 "tags": ["steampunk", role, ko],
-                "role": "prop" if role == "nature" else role,
+                "role": kit_role,
                 "repeatability": "fixed",
-                "layerHome": "upper",
+                "layerHome": "lower" if is_decal else "upper",
                 "themes": ["스팀펑크"],
                 "origin": "ai",
                 "confidence": "high",
             },
         }
         if role == "building" and door_meta:
-            ddx = int(door_meta.get("dx", w // 2))
-            ddy = int(door_meta.get("dy", h - 1))
+            ddx = int(door_meta.get("dx", door_meta.get("x", w // 2)))
+            ddy = int(door_meta.get("dy", door_meta.get("y", h - 1)))
             dw = int(door_meta.get("w", 1))
             kit_obj["parts"] = [{"id": "door", "kind": "entrance", "dx": ddx, "dy": ddy, "w": dw, "h": 1, "note": "출입구"}]
             kit_obj["ai"]["access"] = [{"dx": ddx + k, "dy": h} for k in range(dw)]
@@ -479,18 +524,132 @@ def bake(dry: bool = False) -> dict:
     if prop_group_tids:
         new_groups.append({
             "id": "sp:sp-v2-props-landmarks",
-            "name": "스팀펑크 v2 비행선·열차·랜드마크·거리기물",
+            "name": "스팀펑크 v3 비행선·열차·옴니버스·거리클러터·공중스팬",
             "role": "prop",
             "defaultLayer": "upper",
             "layerHome": "upper",
             "tileIds": sorted(set(prop_group_tids)),
-            "description": "황동 비행선·증기 기관차·시계탑·가스등·가로수 등 스팀펑크 v2 기물 칸 모음.",
+            "description": "황동 비행선·증기 기관차·2층 옴니버스·점포 클러터·공중 가랜드 등 스팀펑크 기물 칸 모음.",
             "placementRules": "조립 키트(sp-v2-*) 단위로 배치한다.",
             "source": "bundled-default",
             "confidence": "high",
         })
+    if decal_group_tids:
+        new_groups.append({
+            "id": "sp:sp-v2-ground-decals",
+            "name": "스팀펑크 v3 주물 맨홀·석탄투입구·환기격자·징검돌 바닥장식",
+            "role": "prop",
+            "defaultLayer": "lower",
+            "layerHome": "lower",
+            "tileIds": sorted(set(decal_group_tids)),
+            "description": "밟고 지나가는 빅토리아 거리 주물 맨홀·석탄투입구·발광 격자·빗물 웅덩이 바닥 장식 칸 모음.",
+            "placementRules": "도로·보도 위에 겹쳐 찍으며 통행을 막지 않는다.",
+            "source": "bundled-default",
+            "confidence": "high",
+        })
 
-    # ── D) 32 Modular Building Parts + 18 Addon Kits + 40 VQA-Verified Steampunk Houses ──
+    # ── C2) 30 Official object-gen-v2 v3 Full-Spectrum Masterpieces (`sp-ogv2-v3-*`) ──
+    v3_spec_path = OGV2_V3_DIR / "spec.json"
+    if v3_spec_path.exists():
+        v3_spec = json.loads(v3_spec_path.read_text(encoding="utf-8"))
+        v3_pieces = OGV2_V3_DIR / v3_spec.get("piecesDir", "pieces")
+        v3_tids: list[int] = []
+        for item in v3_spec.get("items", []):
+            pid = item["id"]
+            png_p = v3_pieces / f"{pid}.png"
+            if not png_p.exists():
+                raise FileNotFoundError(f"Missing v3 piece: {png_p}")
+            ko = item["name"]
+            w, h = int(item["w"]), int(item["h"])
+            itype = item.get("type", "prop")
+            is_over_span = item.get("place") == "roof"
+            is_tree = item.get("urbanClass") == "tree-boulevard"
+            door_meta = item.get("door")
+            im = Image.open(png_p).convert("RGBA")
+            assert im.size == (w * T, h * T), f"{pid}: {im.size} != {(w*T, h*T)}"
+            assert_clean_sprite(im, pid)
+            expected_kits[pid] = im
+            krows = []
+            for ry in range(h):
+                los = [-1] * w
+                ups = [-1] * w
+                for rx in range(w):
+                    cell = im.crop((rx * T, ry * T, (rx + 1) * T, (ry + 1) * T))
+                    if not np.asarray(cell)[:, :, 3].any():
+                        continue
+                    if is_over_span:
+                        is_pass = True
+                    elif itype == "building":
+                        is_pass = ry == 0
+                    elif is_tree:
+                        is_pass = ry < h - 1
+                    else:
+                        is_pass = ry < max(1, h - 1) if h >= 2 else False
+                    tid = alloc_slot(
+                        f"spv3:ogv2:{pid}:{rx},{ry}",
+                        cell,
+                        PASS if is_pass else SOLID,
+                        "upper",
+                        {
+                            "label": f"{ko} ({rx+1},{ry+1})",
+                            "description": f"{ko} — object-gen-v2 풀스펙트럼 Carbon Medium 에셋. (3/4 관문 미통과 — 오너 면제 {WAIVER_ID})",
+                            "role": "building" if itype == "building" else "prop",
+                            "passage": "passable" if is_pass else "solid",
+                            "defaultLayer": "upper",
+                            "tags": ["steampunk", "ogv2-v3", *item.get("tags", []), ko],
+                            "source": "bundled-default",
+                            "confidence": "high",
+                            "repeatability": "fixed",
+                            "layerBacking": "none",
+                        },
+                    )
+                    v3_tids.append(tid)
+                    ups[rx] = tid
+                krows.append({"tiles": los, "upperTiles": ups})
+            kit_role = "building" if itype == "building" else "prop"
+            kit_obj = {
+                "id": pid,
+                "kind": "section",
+                "name": ko,
+                "width": w,
+                "height": h,
+                "tileSize": 16,
+                "rows": krows,
+                "learnedFrom": "db-authored",
+                "ai": {
+                    "description": f"{ko} ({w}×{h}칸) — object-gen-v2 v3 풀스펙트럼 시그니처 에셋. 3/4 관문 미통과 — 오너 면제({WAIVER_ID}).",
+                    "placementRules": "건물은 문 아래 접근칸을 보도로 비워 두고, 차량·노점·나무·기물은 어울리는 바닥에 놓는다.",
+                    "tags": ["steampunk", "ogv2-v3", *item.get("tags", []), ko],
+                    "role": kit_role,
+                    "repeatability": "fixed",
+                    "layerHome": "upper",
+                    "themes": ["스팀펑크"],
+                    "origin": "ai",
+                    "confidence": "high",
+                },
+            }
+            if itype == "building" and door_meta:
+                ddx = int(door_meta.get("dx", w // 2))
+                ddy = int(door_meta.get("dy", h - 1))
+                dw = int(door_meta.get("w", 1))
+                kit_obj["parts"] = [{"id": "door", "kind": "entrance", "dx": ddx, "dy": ddy, "w": dw, "h": 1, "note": "출입구"}]
+                kit_obj["ai"]["access"] = [{"dx": ddx + k, "dy": h} for k in range(dw)]
+            new_kits.append(kit_obj)
+        if v3_tids:
+            new_groups.append({
+                "id": "sp:sp-ogv2-v3-masterpieces",
+                "name": "스팀펑크 v3 object-gen-v2 풀스펙트럼 건물·차량·가로수·노점 30종",
+                "role": "prop",
+                "defaultLayer": "upper",
+                "layerHome": "upper",
+                "tileIds": sorted(set(v3_tids)),
+                "description": "Carbon Medium object-gen-v2 정밀 조형 건물 6종·포터급 차량 6종·노점/테라스 6종·점포클러터 6종·가로수/공중스팬 6종.",
+                "placementRules": "키트(sp-ogv2-v3-*) 단위로 배치한다.",
+                "source": "bundled-default",
+                "confidence": "high",
+            })
+
+    # ── D) 32 Modular Building Parts + 20 Addon Kits + 40 VQA-Verified Steampunk Houses ──
     bank = SPModularBank()
     mod_tids: list[int] = []
     house_cell_cache: dict[tuple[str, bool, bool], int] = {}
@@ -510,6 +669,13 @@ def bake(dry: bool = False) -> dict:
         "soot-ashlar": "런던 그을린 석회암 외벽",
         "timber-industrial": "산업 반목조 회벽 외벽",
         "copper-arcade": "수정궁 동판 유리 아케이드벽",
+        "bath-honey-stone": "배스 허니골드 석회암 외벽",
+        "oxblood-glazed": "맨체스터 옥스블러드 유약벽돌 외벽",
+        "prussian-enamel-iron": "프러시안블루 에나멜 주철판 외벽",
+        "racing-green-arcade": "브리티시 레이싱그린 에나멜 외벽",
+        "burnished-copper-plate": "연마 적동 리벳 보일러판 외벽",
+        "sage-half-timber": "세이지그린 반목조 회벽 외벽",
+        "portland-imperial": "임페리얼 포틀랜드 백석 외벽",
     }
     for wkey, wgrid in bank.walls.items():
         ko = wall_ko[wkey]
@@ -590,6 +756,10 @@ def bake(dry: bool = False) -> dict:
         "crimson-tile": "빅토리아 진홍 기와 지붕",
         "sawtooth-glass": "톱니 채광창 공장 지붕",
         "copper-vault": "수정궁 동판 유리 볼트 지붕",
+        "welsh-plum-slate": "웨일스 플럼 슬레이트 지붕",
+        "burnished-copper-seam": "연마 적동 거멀접기 지붕",
+        "prussian-mansard": "프러시안 징크 망사르드 지붕",
+        "emerald-glazed-tile": "에메랄드 유약 기와 지붕",
     }
     for rkey, rgrid in bank.roofs.items():
         ko = roof_ko[rkey]

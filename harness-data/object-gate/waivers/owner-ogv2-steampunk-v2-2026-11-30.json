@@ -18,7 +18,7 @@
       "height": 64
     },
     {
-      "pixelSha256": "e191734ba505c3e347805b8805fb7a42aff0e13fa3cb5b63a4aeb2e850968537",
+      "pixelSha256": "e943a31375d877d54346ee99b933049922fd9deb347a4a4a8f9d5ff4076add37",
       "kind": "terrain",
       "label": "steampunk_city/v2/sp-v2-ter-canal-water",
       "width": 64,
@@ -67,7 +67,7 @@
       "height": 64
     },
     {
-      "pixelSha256": "de16aa5c9a0d529e46adeaba13c81fe53a274c1092887204f4c16f65d7562a67",
+      "pixelSha256": "7931ae49e45bb26e49d8774acd152601e11afef0bef5845cf5e1723714636e60",
       "kind": "terrain",
       "label": "steampunk_city/v2/sp-v2-at-canal-on-cobble",
       "width": 192,
@@ -466,30 +466,44 @@
       "height": 16
     },
     {
-      "pixelSha256": "f6f2365f0614c619459ea22d53adfadfa5e26f0430a935f7184cf208b450f91c",
+      "pixelSha256": "66183234e2de9f40ad9d252c76802f6e61d24734df757546164dcc8976a175b6",
       "kind": "structure",
       "label": "steampunk_city/v2/sp-v2-bay-apothecary",
       "width": 32,
       "height": 32
     },
     {
-      "pixelSha256": "d67ae905195463e1948ecbba029d035e0138fecda69b6bd8ceeba2fccdc04f94",
+      "pixelSha256": "f3af95a991b2d8b1d58faa314fc6f95c1f85f6b5f7e46912258ca58ae15b77dc",
       "kind": "structure",
       "label": "steampunk_city/v2/sp-v2-bay-automaton",
       "width": 32,
       "height": 32
     },
     {
-      "pixelSha256": "c528bdd82c894aa28f2adf224e086321c04479efb9eae73252b85160224ce1a9",
+      "pixelSha256": "5d1b82564375b2b24701d6c0f0324a092b346cae830257b15a297b5dc22c69a1",
       "kind": "structure",
       "label": "steampunk_city/v2/sp-v2-bay-bakery",
       "width": 32,
       "height": 32
     },
     {
-      "pixelSha256": "ac21ed16573f9e582c5ee284bc80ba36c447dc5d9d015f15e30854ea8971e068",
+      "pixelSha256": "2628c40ebd8f5feb6b06f2e228deb8fac0d686eafad30627c3d00bd47912d8f2",
+      "kind": "structure",
+      "label": "steampunk_city/v2/sp-v2-bay-bookshop",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "88f7f651eb55829eae86f4e93efc7428956f23c76e203dfba58d5fc1f94f6160",
       "kind": "structure",
       "label": "steampunk_city/v2/sp-v2-bay-clockmaker",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "d22b6aa16952f46b712d0cff2dad907c2d4b359591c6c003c7bbcbeeef6d3a11",
+      "kind": "structure",
+      "label": "steampunk_city/v2/sp-v2-bay-haberdasher",
       "width": 32,
       "height": 32
     },
@@ -529,6 +543,13 @@
       "height": 16
     },
     {
+      "pixelSha256": "0b0f7a3e602a8fd4486e49499654e5b254dac70f2c66e5696eef3af6b3e7b073",
+      "kind": "structure",
+      "label": "steampunk_city/v2/sp-v2-roof-burnished-copper-seam",
+      "width": 96,
+      "height": 48
+    },
+    {
       "pixelSha256": "2b7b31c2b96bde15113b68e7616025246c0e94ba37f470054b34ecb42328a027",
       "kind": "structure",
       "label": "steampunk_city/v2/sp-v2-roof-copper-vault",
@@ -536,7 +557,7 @@
       "height": 48
     },
     {
-      "pixelSha256": "2d1b9c8aac7293c57df7c9c69e17f12f78a479287beeec1bcdbc03b783e09411",
+      "pixelSha256": "581752a8de42e7e708e5a264fb1915bbd15266c0b5e7acc0e5c24f1eaa9ddbaa",
       "kind": "structure",
       "label": "steampunk_city/v2/sp-v2-roof-crimson-tile",
       "width": 96,
@@ -550,6 +571,13 @@
       "height": 32
     },
     {
+      "pixelSha256": "ea7631e84432fecbcf604b7b1e6c7fc60c9c17da7f034a1ad5399d6630afc2aa",
+      "kind": "structure",
+      "label": "steampunk_city/v2/sp-v2-roof-emerald-glazed-tile",
+      "width": 96,
+      "height": 48
+    },
+    {
       "pixelSha256": "b66ed9484979090f358a8d6f4defd1fd7ef3db551610240c3b7f514e6f069ef0",
       "kind": "structure",
       "label": "steampunk_city/v2/sp-v2-roof-exhaust-brass",
@@ -557,21 +585,28 @@
       "height": 32
     },
     {
-      "pixelSha256": "c3937ea32e03aedf69a0714b88d9c875b79cfad83c90922bdadae560e45cf860",
+      "pixelSha256": "d95bcc34581920164be566d4b6e0eae7c1620081756eff9fb0f19590312e4ee8",
       "kind": "structure",
       "label": "steampunk_city/v2/sp-v2-roof-mansard-lead",
       "width": 96,
       "height": 48
     },
     {
-      "pixelSha256": "86738eebd56fa4cce9b7c6ef60970c7f8e108fed7115df8aca3e1c143f580e57",
+      "pixelSha256": "480c4965fcb85ce170d54b0b4e32e1329093cdc7ef719df9fbdf2528c6e7166a",
+      "kind": "structure",
+      "label": "steampunk_city/v2/sp-v2-roof-prussian-mansard",
+      "width": 96,
+      "height": 48
+    },
+    {
+      "pixelSha256": "6dcaee266e45733562b304340f844ee7807358259d87893868fd3c16cd773dd4",
       "kind": "structure",
       "label": "steampunk_city/v2/sp-v2-roof-rusted-iron",
       "width": 96,
       "height": 48
     },
     {
-      "pixelSha256": "0f6ee8035917d0222c261d455e48ce772ef692f2511a31d09a19c802ef9e10ab",
+      "pixelSha256": "b178b82b5997f6a82aca550220fd421b8f9a02fb6129046f8cc7362ef3bdb047",
       "kind": "structure",
       "label": "steampunk_city/v2/sp-v2-roof-sawtooth-glass",
       "width": 96,
@@ -585,16 +620,23 @@
       "height": 32
     },
     {
-      "pixelSha256": "e81f4653fdd587fed36a8a10fc6f96127eae23caed905bd498554c8d565bafda",
+      "pixelSha256": "aab000a9129ca8f53c66d49d0dd0f3bab5e8783a6d97d2798ffa2bd182c86fff",
       "kind": "structure",
       "label": "steampunk_city/v2/sp-v2-roof-soot-slate",
       "width": 96,
       "height": 48
     },
     {
-      "pixelSha256": "64dda88526820cfa6da744b7854ca8a3118a37571868720ad86a2e7272f14332",
+      "pixelSha256": "209edbc130944121794b9733dcaf599ad49c553a78ae9861e7b97086d3acd79b",
       "kind": "structure",
       "label": "steampunk_city/v2/sp-v2-roof-verdigris-copper",
+      "width": 96,
+      "height": 48
+    },
+    {
+      "pixelSha256": "1f669b8fc4836beaa26fe37f146fcdfb209853d3c41003c3a109795dac3c8b5f",
+      "kind": "structure",
+      "label": "steampunk_city/v2/sp-v2-roof-welsh-plum-slate",
       "width": 96,
       "height": 48
     },
@@ -613,9 +655,23 @@
       "height": 64
     },
     {
-      "pixelSha256": "4637f4cb5e7b8c8a468d84803f3ce258a7ed91abf88861f4c1fcf3e6721f5697",
+      "pixelSha256": "7dba5b7b2622d6c00562415a28ee5d24ffba5603b8ad41faacd805d9c46649d7",
+      "kind": "structure",
+      "label": "steampunk_city/v2/sp-v2-wall-bath-honey-stone",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "15fe777405a8bc12cf235cfa3b1f98354d70843d1b869730b0b405774e41332a",
       "kind": "structure",
       "label": "steampunk_city/v2/sp-v2-wall-brass-iron",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "7a6d2d791055de4bd27c4d1933716843892e8928aa8f4334f9c077947fa9b6f6",
+      "kind": "structure",
+      "label": "steampunk_city/v2/sp-v2-wall-burnished-copper-plate",
       "width": 64,
       "height": 48
     },
@@ -627,7 +683,42 @@
       "height": 32
     },
     {
-      "pixelSha256": "bb813a83df4ac5065c23ec3aea353f8ca175f23e7a5218feff34f40bc23f62f9",
+      "pixelSha256": "343ab94c3a84789bb18e62c134c28ca08ef33904f1b33d6b3b072ec132a67c85",
+      "kind": "structure",
+      "label": "steampunk_city/v2/sp-v2-wall-oxblood-glazed",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "3e75059a16eb5e15a5183aa7328897e5a99b3ecf6c276b9240ee29450f30eb11",
+      "kind": "structure",
+      "label": "steampunk_city/v2/sp-v2-wall-portland-imperial",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "7fffbac68919af477796d64969c2c7fa309d59e6dccadb5ff83a7ecdc2e30a21",
+      "kind": "structure",
+      "label": "steampunk_city/v2/sp-v2-wall-prussian-enamel-iron",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "c4d19318f0ffac8b2f3b0ab3336582d90c0d0a42b6f04ca4b51ab914375dc20a",
+      "kind": "structure",
+      "label": "steampunk_city/v2/sp-v2-wall-racing-green-arcade",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "23dc3538c74818587b24d0bdc87f19d6d04bd2233052ccfaf327b6fea668d31d",
+      "kind": "structure",
+      "label": "steampunk_city/v2/sp-v2-wall-sage-half-timber",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "b801cf0c1abaac86db7e81a94f57fb05c7508622cdfb173e25c1821fd186c98b",
       "kind": "structure",
       "label": "steampunk_city/v2/sp-v2-wall-soot-ashlar",
       "width": 64,
@@ -648,7 +739,7 @@
       "height": 48
     },
     {
-      "pixelSha256": "383f0632de017b629c7812ec254f93ea077bd620860313bc6e4800d000d22d00",
+      "pixelSha256": "35d375276066bc289b40563cd0dca171b5b1d4945ed6ca6c4c81f65257227890",
       "kind": "structure",
       "label": "steampunk_city/v2/sp-v2-wall-victorian-brick",
       "width": 64,
@@ -975,6 +1066,216 @@
       "label": "steampunk_city/v2/sp-v2-prop-water-tower-rivet",
       "width": 48,
       "height": 80
+    },
+    {
+      "pixelSha256": "5ebc00c22842d85f71efc89e77ac2755aeb0cd76ff2ff2c53b26b561782f7f74",
+      "kind": "front_prop",
+      "label": "steampunk_city/v3/sp-ogv2-v3-aframe-pub-sign",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "4c157f4f7017b43a415854acfb445bb9d8e71321c07a0978591bee1d47d4dbeb",
+      "kind": "front_prop",
+      "label": "steampunk_city/v3/sp-ogv2-v3-apothecary-vitrine",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "36ead65fdeb1921a73a786a69dc29f8d2cd07f62d7c271751eac7a1b58d1a5cb",
+      "kind": "front_prop",
+      "label": "steampunk_city/v3/sp-ogv2-v3-barrel-organ-cart",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "9b7fdb5eaef4db5aa94e8a86c8a3c00af36af4bd1cb6421bc87300fcbd809ec6",
+      "kind": "structure",
+      "label": "steampunk_city/v3/sp-ogv2-v3-bld-bathstone-bakery",
+      "width": 80,
+      "height": 96
+    },
+    {
+      "pixelSha256": "a27a2c297725c47451879f86aa10031655f7654e759c916802de633b34601828",
+      "kind": "structure",
+      "label": "steampunk_city/v3/sp-ogv2-v3-bld-cobalt-telegraph",
+      "width": 80,
+      "height": 112
+    },
+    {
+      "pixelSha256": "852461bee4d029e00ba7887c218985545cf6b6bee5ac90bc9b4dc8245c2ad1c5",
+      "kind": "structure",
+      "label": "steampunk_city/v3/sp-ogv2-v3-bld-copper-foundry-hall",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "pixelSha256": "69fc10a15db9e2c81b13b748c59c30d391f2ce8fb877132e0f679f367d7c05a6",
+      "kind": "structure",
+      "label": "steampunk_city/v3/sp-ogv2-v3-bld-crimson-tavern",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "pixelSha256": "90a53c3690071ad7183ce73fb540bd653794d47f9fd085b4287b4b00284a88d0",
+      "kind": "structure",
+      "label": "steampunk_city/v3/sp-ogv2-v3-bld-prussian-haberdasher",
+      "width": 80,
+      "height": 96
+    },
+    {
+      "pixelSha256": "8730195f341610102118209d904eaf779235a2f6e9c7c29d07d12160b24f11b0",
+      "kind": "structure",
+      "label": "steampunk_city/v3/sp-ogv2-v3-bld-royal-apothecary",
+      "width": 80,
+      "height": 96
+    },
+    {
+      "pixelSha256": "a31de6185de9b749fbf3cabda5dbd00d9ef58c7f10e9f5503ba95b6bd30a591c",
+      "kind": "front_prop",
+      "label": "steampunk_city/v3/sp-ogv2-v3-delivery-tricycle-r",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "b34d01e841b2ab4753fb4cbd5ba591665f7cd3a4773f7a7be32b505950715933",
+      "kind": "front_prop",
+      "label": "steampunk_city/v3/sp-ogv2-v3-foundry-flywheel-skid",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "0b6f2ab46d29b288f75746b7b06334b41323c8e2a340ea644114d2c6f979f73a",
+      "kind": "front_prop",
+      "label": "steampunk_city/v3/sp-ogv2-v3-foundry-lorry-copper-r",
+      "width": 80,
+      "height": 32
+    },
+    {
+      "pixelSha256": "144fbf4ee65e3348ed30c65379852b3ea36be2d186b333086d3e86aa2b5ce7f0",
+      "kind": "front_prop",
+      "label": "steampunk_city/v3/sp-ogv2-v3-fruit-crate-display",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "400d2e5306bcf7395e12de05ba063538a55ef6f38b15b4a28453a0c82b49ea75",
+      "kind": "front_prop",
+      "label": "steampunk_city/v3/sp-ogv2-v3-hansom-cab-r",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "36a301ea47d1b2355e0c4b55e8ceca21acf59401312701dd6a05a305bd2cae26",
+      "kind": "front_prop",
+      "label": "steampunk_city/v3/sp-ogv2-v3-over-copper-pipe-gantry-4w",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "39733840c91e40987ee990f5e530ecae130086c28544368f359cda515f7e9998",
+      "kind": "front_prop",
+      "label": "steampunk_city/v3/sp-ogv2-v3-over-jubilee-bunting-4w",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "f2dc94213f395979b0ce325d0d6c716059e108a00eef46ca4482553df49ae231",
+      "kind": "front_prop",
+      "label": "steampunk_city/v3/sp-ogv2-v3-penny-farthing-duo",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "756d61c1dcec74c7dc26bf66beaf0361c1a976d857530e59d3585d14463395d8",
+      "kind": "front_prop",
+      "label": "steampunk_city/v3/sp-ogv2-v3-pneumatic-post-pillar",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "7439cb75b311f3092a61331e0bcc40c56aa154f7bbeabeb007bb1e2342a6c9c3",
+      "kind": "front_prop",
+      "label": "steampunk_city/v3/sp-ogv2-v3-pub-barrel-vignette",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "ea88d159ce2d5756681ba3bbce8b525c6151c846225f7bf288d992fe84ddd9f9",
+      "kind": "front_prop",
+      "label": "steampunk_city/v3/sp-ogv2-v3-quayside-cargo-hoist",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "c1a36c99254606ba849aa6d91905956ecbc403d8fa98b3f8b11e1f719eca6809",
+      "kind": "front_prop",
+      "label": "steampunk_city/v3/sp-ogv2-v3-royal-coupe-cobalt-r",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "ee98a66286d8c8d224c4fac51f8e60d019600212d80b152b041092bbc6c1c9d6",
+      "kind": "front_prop",
+      "label": "steampunk_city/v3/sp-ogv2-v3-royal-coupe-nose",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "79b5f20b9471f11a65ff82330d63309d4770fa45fa4808d8c9cc7ce96d54266a",
+      "kind": "front_prop",
+      "label": "steampunk_city/v3/sp-ogv2-v3-stall-antiquarian-books",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "99535509c94d0dbb1350a4f2da62863335496acaff7d6a2ca4a75c64f8096741",
+      "kind": "front_prop",
+      "label": "steampunk_city/v3/sp-ogv2-v3-stall-flower-pavilion",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "2fffd66d372e803f1bb27ec3ab4e618e74a753b28d7db020718a215dac89941c",
+      "kind": "front_prop",
+      "label": "steampunk_city/v3/sp-ogv2-v3-stall-pie-samovar",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "63b6b59a41a61bc29448bc37dfbdf7c1e5ea49aa9f034d209a01c8840dc01380",
+      "kind": "front_prop",
+      "label": "steampunk_city/v3/sp-ogv2-v3-steam-omnibus-r",
+      "width": 96,
+      "height": 48
+    },
+    {
+      "pixelSha256": "83d20f6a0155a009ee924be383cecd575174d35761633b1293ebed28c2194817",
+      "kind": "front_prop",
+      "label": "steampunk_city/v3/sp-ogv2-v3-tea-terrace-crimson",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "67da9195cdd13ffcd22dbce4533e386e7f9bba16e5260d9c0da5ded83f328602",
+      "kind": "front_prop",
+      "label": "steampunk_city/v3/sp-ogv2-v3-tea-terrace-emerald",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "be042f9a6cdcce55a1e2911061adfeed80c7a492053cd91e0a797e8a81f2bc4d",
+      "kind": "organic",
+      "label": "steampunk_city/v3/sp-ogv2-v3-tree-botanical-linden",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "63469f54f625ec1b831e4c82db9266ddad108d4440e83b7aa53d9b772ca79597",
+      "kind": "organic",
+      "label": "steampunk_city/v3/sp-ogv2-v3-tree-copper-beech",
+      "width": 48,
+      "height": 64
     }
   ]
 }
