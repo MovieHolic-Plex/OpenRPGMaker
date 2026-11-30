@@ -11,7 +11,9 @@ name: ci-fast
 # 예측 불가다 — 실측으로 변경 6건이면 454파일 254초지만, 코어 모듈을 스치면 1,247파일로
 # 번져 30분을 넘긴다. 푸시 레인의 게이트로 쓸 수 없다. 로컬 반복용 도구로 남긴다.
 #
-# 러너는 모두 GitHub 호스티드(ubuntu-latest)다 (2026-11-24, ci-github-offload).
+# 러너 (2026-11-30): 비포크 PR·main 은 mdc2 전용 레인(mdc2-ci-fast: mdc2-7~12, 6대 · 러너별 4코어/18GB · 슬라이스 24코어/120GB 상한)에서 즉시 실행하고, 포크 PR·vars.CI_MDC2=='off' 는 GitHub 호스티드(ubuntu-latest)로 폴백한다.
+#   배경: 호스티드 Pro 40슬롯 중 비필수 ci-related-tests 가 38슬롯을 점유해 필수 ci-fast(실행 1~2분)가 3~10분씩 큐 대기했다.
+#   아래는 2026-11-24 호스티드 전면 이전 당시 기록이다:
 # 왜: mdc2 러너(18대)는 에이전트 레인·VM 과 메모리 251GB 를 나눠 쓴다. CI 가 몰리면 MemAvailable 20GB·load 200 까지
 # 가고 러너가 전부 offline 이 됐다(2026-11-24 12:09~12:56Z). 그 하루 mdc2 위 ci-fast 잡의 대기는 중앙 145~243초,
 # 최대 2,589초였고, 호스티드는 같은 기간 대기 p90 2초였다. 공개 저장소라 호스티드는 무료이고 분 제한이 없다.
@@ -61,9 +63,17 @@ permissions:
 jobs:
   fast:
     name: fast
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event_name != 'pull_request_target' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.CI_MDC2 != 'off' && fromJSON('["self-hosted","linux","x64","mdc2","mdc2-ci-fast"]') || 'ubuntu-latest' }}
     timeout-minutes: 45
     steps:
+      # mdc2 러너는 작업 폴더를 잡 사이에 남긴다(job-completed 훅). 잡마다 sparse 목록이 달라
+      # 이전 잡의 sparse 설정이 남으면 추적 파일이 빠진 채 체크아웃된다. 빈 폴더에서 받는다(_tool 캐시는 유지).
+      - name: mdc2 작업 폴더 비우기
+        if: runner.environment == 'self-hosted'
+        run: |
+          set -euo pipefail
+          find "$GITHUB_WORKSPACE" -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +
+
       # fast(워커 컴파일·타입체크·캐릭터 하네스 verify.py·앱 빌드)에 필요한 파일만 받는다(48,453파일·1.81GB → 7,343파일·250MB).
       # - public/assets/** 는 src 가 정적 import 하는 JSON 9개와 charset-actor verify.py 가 읽는 걷기 시트·라이선스만 포함.
       # - test/·openwiki/·docs/·tiledata/·harness-data(2파일 제외)·assets(bgm-release-v1.json 제외)·대형 스크립트 폴더는 미사용.
@@ -228,14 +238,22 @@ jobs:
   # mdc2 4샤드는 샤드당 시험 79~141초였고, 호스티드 `fast`·`fast-static` 이 약 3분이다. 둘로 나눠도
   # parity 는 그 임계 경로 안에 든다. parity 가 임계 경로가 되면 그때 샤드를 늘린다.
   fast-parity:
-    name: fast-parity (${{ matrix.shard }}/2)
-    runs-on: ubuntu-latest
+    name: fast-parity (${{ matrix.shard }}/1)
+    runs-on: ${{ github.event_name != 'pull_request_target' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.CI_MDC2 != 'off' && fromJSON('["self-hosted","linux","x64","mdc2","mdc2-ci-fast"]') || 'ubuntu-latest' }}
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2]
+        shard: [1]
     steps:
+      # mdc2 러너는 작업 폴더를 잡 사이에 남긴다(job-completed 훅). 잡마다 sparse 목록이 달라
+      # 이전 잡의 sparse 설정이 남으면 추적 파일이 빠진 채 체크아웃된다. 빈 폴더에서 받는다(_tool 캐시는 유지).
+      - name: mdc2 작업 폴더 비우기
+        if: runner.environment == 'self-hosted'
+        run: |
+          set -euo pipefail
+          find "$GITHUB_WORKSPACE" -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +
+
       # parity 는 test/parity + src 코드·JSON 만 import 한다(test/parity 내 파일 읽기 0).
       # 그림·소리·대형 데이터 폴더(tiledata·harness-data·public/assets/region-references 407MB 등)를 빼 체크아웃을 줄인다.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -281,15 +299,23 @@ jobs:
       # 분할은 결정적이고 두 샤드의 합집합이 test/parity 전체다(누락·중복 없음).
       # 샤드 수가 파일 수보다 많으면 vitest 가 에러로 멈춘다.
       # 겹쳐 도는 편집기 저장·로드 사례는 기본 15초를 넘길 수 있다.
-      - name: parity 스위트 (샤드 ${{ matrix.shard }}/2)
-        run: npm run test:parity -- --shard=${{ matrix.shard }}/2 --testTimeout=60000
+      - name: parity 스위트 (샤드 ${{ matrix.shard }}/1)
+        run: npm run test:parity -- --shard=${{ matrix.shard }}/1 --testTimeout=60000
 
   # 정적 검사 묶음. `fast`·`fast-parity` 와 **동시에** 돌고 서로를 기다리지 않는다(2026-11-08 의 100초 절감이 여기서 나온다).
   # 각 항목은 순수 함수/정적 분석이라 다른 단계의 산출물을 쓰지 않는다(러너도 따로다).
   fast-static:
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event_name != 'pull_request_target' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.CI_MDC2 != 'off' && fromJSON('["self-hosted","linux","x64","mdc2","mdc2-ci-fast"]') || 'ubuntu-latest' }}
     timeout-minutes: 45
     steps:
+      # mdc2 러너는 작업 폴더를 잡 사이에 남긴다(job-completed 훅). 잡마다 sparse 목록이 달라
+      # 이전 잡의 sparse 설정이 남으면 추적 파일이 빠진 채 체크아웃된다. 빈 폴더에서 받는다(_tool 캐시는 유지).
+      - name: mdc2 작업 폴더 비우기
+        if: runner.environment == 'self-hosted'
+        run: |
+          set -euo pipefail
+          find "$GITHUB_WORKSPACE" -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +
+
       # fast-static 은 정적·JSON 검사만 돈다(48,454파일·1.81GB → 15,342파일·388MB).
       # - check:runtime-assets 는 OPRN_RUNTIME_ASSETS_GIT_TREE=1 로 git HEAD 트리의 public/ 목록을 검사하므로 public/ 미디어가 불필요하다.
       # - openwiki-index.mjs 는 git ls-files 로 추적 경로를 대조한다.

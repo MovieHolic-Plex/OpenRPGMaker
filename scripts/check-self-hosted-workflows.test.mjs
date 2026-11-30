@@ -12,12 +12,15 @@ const safeExpression = "${{ " + `${targetCheck} && (${forkCheck}) && fromJSON('$
 
 const fastRunner = safeExpression.replace(labels, labels.replace('"mdc2"', '"mdc2","mdc2-fast"'));
 const heavyRunner = fastRunner.replace("mdc2-fast", "mdc2-heavy");
+const ciFastRunner = safeExpression
+  .replace(labels, labels.replace('"mdc2"', '"mdc2","mdc2-ci-fast"'))
+  .replace("&& fromJSON", "&& vars.CI_MDC2 != 'off' && fromJSON");
 const workflowSource = (name) => readFileSync(new URL(`../.github/workflows/${name}.yml`, import.meta.url), "utf8");
 
-test("heavy Linux CI runs on GitHub-hosted runners and only light or release jobs stay on mdc2", () => {
+test("heavy Linux CI runs on GitHub-hosted runners while ci-fast and light/release jobs use guarded mdc2 lanes", () => {
   const hosted = "ubuntu-latest";
   for (const [workflow, jobs] of Object.entries({
-    "ci-fast": { fast: hosted, "fast-parity": hosted, "fast-static": hosted },
+    "ci-fast": { fast: ciFastRunner, "fast-parity": ciFastRunner, "fast-static": ciFastRunner },
     "ci-full": { static: hosted, "shard-plan": hosted, tests: hosted },
     "ci-vitest-files": { covered: hosted, vitest: hosted },
     "ci-related-tests": { select: hosted, "related-tests": hosted },
@@ -122,4 +125,15 @@ test("requires a single expression and a JSON array with self-hosted and mdc2", 
   assert.equal(isAllowedRunsOn(safeExpression.replace(labels, '["mdc2","linux"]')), false);
   assert.equal(isAllowedRunsOn(safeExpression.replace(labels, '["self-hosted","mdc2",]')), false);
   assert.equal(isAllowedRunsOn([safeExpression]), false);
+});
+
+test("allows an optional repo kill-switch (vars.* != '...') or matrix switch only as extra AND terms", () => {
+  assert.equal(isAllowedRunsOn(ciFastRunner), true);
+  assert.equal(isAllowedRunsOn(ciFastRunner.replace("vars.CI_MDC2 != 'off' &&", "vars.CI_MDC2 != 'off' ||")), false);
+  assert.equal(isAllowedRunsOn(ciFastRunner.replace(`(${forkCheck}) && `, "")), false);
+  const ciChunkRunner = safeExpression
+    .replace(labels, labels.replace('"mdc2"', '"mdc2","mdc2-ci"'))
+    .replace("&& fromJSON", "&& matrix.mdc2 && fromJSON");
+  assert.equal(isAllowedRunsOn(ciChunkRunner), true);
+  assert.equal(isAllowedRunsOn(ciChunkRunner.replace("matrix.mdc2 &&", "matrix.mdc2 ||")), false);
 });
