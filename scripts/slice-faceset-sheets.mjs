@@ -155,8 +155,20 @@ const MISSING_FACE_NAMES = {
   "missing-fantasy-people11": [
     "결계 방호 마도사", "초록 온실 식물마녀", "태양신전 원로 성기사", "대성당 성가대 수녀",
     "산사 종루 노승려", "수정구 점술사 여인", "마법 두루마리 필사가", "마법지팡이 세공 장인",
-    "마도 태엽 기공사", "해안 절벽 등대지기", "범선 일등 항해사", "빈 칸",
+    "마도 태엽 기공사", "해안 절벽 등대지기", "범선 일등 항해사", "남해 향신료 무역상",
     "부두 그물 직조 아낙", "사막 유목 풍수사", "오아시스 유리병 여상인", "황금 바자르 보석상",
+  ],
+  "missing-fantasy-people12": [
+    "대초원 기마 궁수", "초원 독수리 노샤먼", "북방 피오르드 음유전사", "설원 모피 사냥꾼",
+    "온천 여관 여장", "청죽 피리 유랑 악사", "동방 비취 어사 관료", "동방 성문 파수 포졸",
+    "비단 자수 직녀", "고산 차밭 청년 일꾼", "방울 부적 도사", "빙하 썰매꾼 청년",
+    "화산 유황 연금사", "보물상자 자물쇠 장인", "미궁 등불 길잡이", "미궁 야영지 요리사",
+  ],
+  "missing-fantasy-people13": [
+    "고대유물 감정사 소녀", "유랑단 곡예 무용수", "향로 정화 수녀", "유랑 인형극 단장",
+    "참나무 숲 나무꾼", "나루터 강 뱃사공", "봄축제 화관 아가씨", "밤까마귀 비밀 전령",
+    "빈 칸", "빈 칸", "빈 칸", "빈 칸",
+    "빈 칸", "빈 칸", "빈 칸", "빈 칸",
   ],
 };
 
@@ -192,6 +204,8 @@ const SHEETS = [
   sheet("assets/generated/faceset/missing-scarloxy-people2.png", "generated-faceset-missing-scarloxy-people2", "missing"),
   sheet("assets/generated/faceset/missing-fantasy-people10.png", "generated-faceset-missing-fantasy-people10", "missing"),
   sheet("assets/generated/faceset/missing-fantasy-people11.png", "generated-faceset-missing-fantasy-people11", "missing"),
+  sheet("assets/generated/faceset/missing-fantasy-people12.png", "generated-faceset-missing-fantasy-people12", "missing"),
+  sheet("assets/generated/faceset/missing-fantasy-people13.png", "generated-faceset-missing-fantasy-people13", "missing"),
 ];
 
 function sheet(sheetPath, sheetResourceId, origin) {
