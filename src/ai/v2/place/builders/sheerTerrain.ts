@@ -6,7 +6,7 @@
 // 마을 종류에 더 가깝거나 어디에도 안 걸리면 마을 빌더가 받는다(강가·포구 마을의 한 번 거절). type route(#4742)는 늘 이 빌더가 가장 가까운 종류로.
 // 하는 일: 맵 하나(종류의 크기, 버들항 칩셋)를 만들거나 빈 지금 맵을 그 크기로 맞추고 build_sheer_terrain 한 번. 맵 배경은 도구가 견본으로 건다.
 // 배경 그림 생성(generate_map_background)은 이 실행 경로(v2 도구 묶음)에 없다 — 결과 한 줄이 견본을 썼다고 알린다(지어내지 않는다).
-import { isBlankMap } from "@/editor/tools/mapEmptiness";
+import { blankCurrentMap } from "../placeTarget";
 import { BEODEUL_VILLAGE_KINDS, rankKindsByWord } from "@/editor/tools/beodeulVillageKinds";
 import { SHEER_KINDS, sheerKindById, type SheerKind } from "@/editor/tools/sheerTerrainPlan";
 import type { SheerBuildReport } from "@/editor/tools/sheerTerrainBuild";
@@ -79,15 +79,18 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
   const warnings: string[] = [];
   if (picked.asked) warnings.push(`hints.kind "${picked.asked}" is not a sheer terrain kind; built as ${kind.id} (nearest). ${sheerKindMenu(picked.asked)}`);
   const size = spec.size ?? "medium";
-  const [W, H] = kind.size[size] ?? kind.size.medium;
+  const [kw, kh] = kind.size[size] ?? kind.size.medium;
+  // 맵 크기(spec.mapSize → hints.width·height, place/placeTarget.ts)를 적었으면 그 크기로 깎는다.
+  const side = (v: unknown) => (typeof v === "number" && v > 0 ? Math.max(24, Math.min(120, Math.round(v))) : undefined);
+  const hw = side(spec.hints?.width), hh = side(spec.hints?.height);
+  const [W, H] = [hw ?? kw, hh ?? kh];
   const fail = (summary: string): PlaceBuildResult => ({ ok: false, mapIds: previous?.result.mapIds ?? [], summary, warnings, missingArt: [], calls: run.calls.slice(first) });
   // 맵: 다시 짓기는 같은 맵, 명세의 mapId, 지금 보는 빈 버들항 맵(크기를 맞춘다), 아니면 새 맵
   const project = () => run.ctx.project;
   let mapId = previous?.result.mapIds[0] ?? spec.mapId;
   if (mapId && project().maps[mapId] && project().maps[mapId]!.events.length > 0) return fail(`${spec.name}: not rebuilt — map ${mapId} already has ${project().maps[mapId]!.events.length} event(s), rebuilding would erase them.`);
   if (!mapId) {
-    const cur = run.ctx.currentMapId ? project().maps[run.ctx.currentMapId] : undefined;
-    if (cur && cur.tilesetId === BEODEUL_TILESET && isBlankMap(cur)) mapId = cur.id;
+    mapId = blankCurrentMap(run, spec, (cur) => cur.tilesetId === BEODEUL_TILESET);
   }
   if (mapId && project().maps[mapId]) {
     const map = project().maps[mapId]!;

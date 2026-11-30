@@ -5,6 +5,7 @@
 // 조선 칩셋으로 한 장을 짓는 결정론 경로는 등록 장소(import_region_reference — 마을 20호·실내 방 6·궁 내부 4·사냥터·동굴)뿐이라
 // 이 빌더는 모델이 고른 판(spec.preset — 2026-11-30 부터 낱말로 고르지 않는다)의 장소 하나를 가져온다. 모델은 칸·좌표를 쓰지 않는다. 고르지 못하는 것은 missingArt 로 알린다.
 import { isBlankMap } from "@/editor/tools/mapEmptiness";
+import { askedPlaceTarget } from "../placeTarget";
 import { prepareTool } from "@/editor/tools/asyncToolRunner";
 import { isPassable } from "@/project/collision";
 import type { GameMap, Project } from "@/project/types";
@@ -117,7 +118,7 @@ function target(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): { reuse
     if (previous) return { refuse: `${map.name} 에 이미 이벤트·사람 ${map.events.length}개가 있어 다시 짓지 않는다 — 다시 지으면 다 지워진다. 남은 문제는 add_people·move_event·stamp_object 로 고치거나 보고에 적는다.` };
     return {};
   }
-  for (const id of [spec.hints?.newMap === true ? undefined : run.ctx.currentMapId, project.startMapId]) {
+  for (const id of askedPlaceTarget(spec) === "new" ? [] : [run.ctx.currentMapId, project.startMapId]) {
     const map = id ? project.maps[id] : undefined;
     if (map && isBlankMap(map)) return { reuse: map.id };
   }
