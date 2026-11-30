@@ -4,7 +4,6 @@
 // (오토타일은 기존 엔진이 이웃을 맞춘다) structureKit 스탬프를 켠다.
 // 낱장 탭은 메타데이터 이름으로 용도별 묶음을 보여주고, 칸 격자 자체는 tilePalette 가 유지한다.
 
-import { objectModePointerIntent } from "@/editor/objectEditMode";
 import { requestAiRegionHandoff } from "@/editor/aiRegionHandoff";
 import { editorState } from "@/editor/editorState";
 import { dismissLocationDrawModeForTool } from "@/editor/locationDrawMode";
@@ -84,16 +83,12 @@ let filterOpen = false;
 let favoritesManage = false;
 let menuOpen = false;
 let rawSheetOpen = false;
-let hoverLabel: string | null = null;
 let searchTimer: ReturnType<typeof setTimeout> | null = null;
 let restoreCardFocus: string | null = null;
 const expandedUses = new Set<PaletteUseGroupId>();
 const variantUses = new Set<PaletteUseGroupId>();
 let menuEl: HTMLElement | null = null;
 let tipEl: HTMLElement | null = null;
-let hoverTipEl: HTMLElement | null = null;
-let hoverCaptionNode: Text | null = null;
-let hoverInstalled = false;
 let dismissMenu: ((event: Event) => void) | null = null;
 let sharedPrefabLoadSeq = 0;
 
@@ -115,7 +110,6 @@ export function resetSmartPaletteForTests(): void {
   favoritesManage = false;
   menuOpen = false;
   rawSheetOpen = false;
-  hoverLabel = null;
   expandedUses.clear();
   expandedDefaultsApplied = false;
   variantUses.clear();
@@ -126,9 +120,6 @@ export function resetSmartPaletteForTests(): void {
   closePaletteTileMenu();
   clearMenuDismiss();
   hidePaletteTileTip();
-  hoverTipEl?.remove();
-  hoverTipEl = null;
-  hoverCaptionNode = null;
 }
 
 export function currentPaletteView(tileset: TilesetDef): PaletteViewId {
@@ -160,7 +151,6 @@ export function smartPaletteInputToken(tileset: TilesetDef): string {
     menuOpen ? "menu" : "",
     rawSheetOpen ? "raw" : "",
     activeTerrainId ?? "",
-    hoverLabel ?? "",
     open,
   ].join("|");
 }
@@ -168,11 +158,6 @@ export function smartPaletteInputToken(tileset: TilesetDef): string {
 export function clearSmartTerrainSelection(): void {
   sharedPrefabLoadSeq += 1;
   activeTerrainId = null;
-  hoverLabel = null;
-}
-
-export function setPaletteHoverLabel(label: string | null): void {
-  hoverLabel = label;
 }
 
 export function isRawPaletteSheetOpen(): boolean {
@@ -627,7 +612,6 @@ function makeAdvancedTile(tileset: TilesetDef, index: number, onSelectTile: (ind
       click: () => {
         sharedPrefabLoadSeq += 1;
         activeTerrainId = null;
-        hoverLabel = null;
         onSelectTile(index);
       },
       mouseenter: () => showPaletteTileTip(button, label),
@@ -780,7 +764,6 @@ function makeMiniTile(
       click: () => {
         sharedPrefabLoadSeq += 1;
         activeTerrainId = null;
-        hoverLabel = null;
         onSelectTile(index);
       },
     },
@@ -961,7 +944,6 @@ function makeNamedTile(
       click: () => {
         sharedPrefabLoadSeq += 1;
         activeTerrainId = null;
-        hoverLabel = null;
         onSelectTile(index);
       },
     },
@@ -974,7 +956,6 @@ function selectTerrainCard(card: BrushCard): void {
   sharedPrefabLoadSeq += 1;
   dismissLocationDrawModeForTool("paint");
   activeTerrainId = terrain.id;
-  hoverLabel = card.title;
   recordRecentTile(terrain.paintTile);
   const state = editorState.get();
   const keep = state.tool === "paint" || state.tool === "fill" || state.tool === "erase";
@@ -1010,7 +991,6 @@ function activateSharedPrefabStamp(tilesetId: string, entry: SharedPrefabEntry):
   }
   dismissLocationDrawModeForTool("paint");
   activeTerrainId = null;
-  hoverLabel = `${entry.title} (${entry.sourceTilesetName})`;
   editorState.set({
     activePaletteStamp: paletteStampFromKit(installed, tilesetId),
     activeInteractivePropId: null,
@@ -1024,7 +1004,6 @@ function selectSharedPrefabCard(tileset: TilesetDef, entry: SharedPrefabEntry, o
   const active = editorState.get().activePaletteStamp?.kitId === entry.installedKitId;
   activeTerrainId = null;
   if (active) {
-    hoverLabel = null;
     editorState.set({ activePaletteStamp: null });
     onRerender();
     return;
@@ -1107,12 +1086,10 @@ function selectPrefabCard(tileset: TilesetDef, card: BrushCard): void {
   const active = editorState.get().activePaletteStamp?.kitId === prefab.id;
   activeTerrainId = null;
   if (active) {
-    hoverLabel = null;
     editorState.set({ activePaletteStamp: null });
     return;
   }
   dismissLocationDrawModeForTool("paint");
-  hoverLabel = card.title;
   recordRecentTile(prefab.paintTile);
   editorState.set({
     activePaletteStamp: paletteStampFromKit(prefab.kit, tileset.id),
@@ -1421,7 +1398,6 @@ function openPaletteTileMenu(
   menu.append(menuItem("palette-menu-select", "이 타일 선택", false, () => {
     closePaletteTileMenu();
     activeTerrainId = null;
-    hoverLabel = null;
     onSelectTile(index);
   }));
   menu.append(menuItem("palette-menu-favorite", favorite ? "즐겨찾기에서 빼기" : "즐겨찾기에 추가", false, () => {
@@ -1518,54 +1494,4 @@ function showPaletteTileTip(anchor: HTMLElement, text: string): void {
 
 function hidePaletteTileTip(): void {
   if (tipEl) tipEl.hidden = true;
-}
-
-/** 맵 캔버스 위에 지금 칠할 브러시·타일 이름을 붙인다. 칸 그림 미리보기는 기존 호버가 그린다. */
-export function ensurePaletteHoverCaption(): void {
-  if (hoverInstalled || typeof document === "undefined") return;
-  hoverInstalled = true;
-  document.addEventListener("pointermove", (event) => {
-    const target = event.target;
-    if (!(target instanceof Element)) return;
-    const canvas = target.closest("[data-testid='edit-canvas']");
-    // 기물 모드에서 놓을 것을 고르지 않았으면 클릭은 고르기다 — 칠할 타일 이름을 붙이지 않는다.
-    if (!canvas || editorState.get().tool !== "paint" || objectModePointerIntent(editorState.get()) === "select") {
-      if (hoverTipEl) hoverTipEl.hidden = true;
-      return;
-    }
-    const text = currentHoverCaption();
-    if (!text) {
-      if (hoverTipEl) hoverTipEl.hidden = true;
-      return;
-    }
-    if (!hoverTipEl) {
-      hoverCaptionNode = document.createTextNode("");
-      hoverTipEl = el("div", {
-        class: "palette-hover-caption",
-        attrs: { role: "status" },
-        dataset: { testid: "palette-hover-caption" },
-        children: [hoverCaptionNode],
-      });
-      document.body.append(hoverTipEl);
-    }
-    hoverTipEl.hidden = false;
-    const caption = `맵 위 미리보기 · ${text}`;
-    if (hoverCaptionNode && hoverCaptionNode.data !== caption) hoverCaptionNode.data = caption;
-    hoverTipEl.style.left = `${event.clientX + 14}px`;
-    hoverTipEl.style.top = `${Math.max(8, event.clientY - 36)}px`;
-  });
-}
-
-function currentHoverCaption(): string {
-  if (hoverLabel) return hoverLabel;
-  const state = editorState.get();
-  // 기물을 골라 둔 동안 클릭은 그 기물을 놓는다 — 뒤에 남은 칩셋 타일 이름을 붙이면 엉뚱한 것을 말한다.
-  if (state.activePaletteStamp) return state.activePaletteStamp.label ?? "";
-  if (state.selectedTile < 0) return "";
-  const project = store.getCurrent();
-  const mapId = state.currentMapId ?? project.startMapId;
-  const map = project.maps[mapId];
-  const tileset = map ? project.tilesets[map.tilesetId] : undefined;
-  if (!tileset || state.selectedTile >= tileset.count) return "";
-  return tileShortLabel(tileset, state.selectedTile);
 }

@@ -646,8 +646,7 @@
   color: var(--text-3);
 }
 
-.palette-tile-tip,
-.palette-hover-caption {
+.palette-tile-tip {
   position: fixed;
   z-index: 80;
   margin: 0;
@@ -662,13 +661,7 @@
   white-space: nowrap;
 }
 
-.palette-hover-caption {
-  background: var(--accent-muted);
-  color: var(--accent);
-}
-
-.palette-tile-tip[hidden],
-.palette-hover-caption[hidden] {
+.palette-tile-tip[hidden] {
   display: none;
 }
 

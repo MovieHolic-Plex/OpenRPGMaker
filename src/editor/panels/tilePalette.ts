@@ -45,7 +45,6 @@ import { paletteHasSmartCatalog } from "@/editor/panels/tilePaletteCatalog";
 import {
   clearSmartTerrainSelection,
   currentPaletteView,
-  ensurePaletteHoverCaption,
   installPaletteTileContextMenu,
   isRawPaletteSheetOpen,
   makePaletteAdvancedBrowser,
@@ -410,7 +409,6 @@ export function renderTilePalette(container: HTMLElement): void {
 
   const inputs = paletteRenderInputs();
   if (inputs) renderedPaletteInputs.set(container, { shell: liveShell, inputs });
-  ensurePaletteHoverCaption();
   applyRovingTabindex(container);
   restoreFocus(container, focusSnapshot);
   if (palette && previousPaletteScroll) restorePaletteScroll(container, palette, previousPaletteScroll);
