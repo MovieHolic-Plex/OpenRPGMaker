@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.465.0 — 2026-11-30
+
+### 주요 변경
+
+- **monster,fallen-star** — add battle-gen 5x4 boss sheets for Valen and Ash Collector (#5548) (`2718f5d`)
+
+### 기능
+
+- **monster,fallen-star** — add battle-gen 5x4 boss sheets for Valen and Ash Collector (#5548) (`2718f5d`)
+
 ## 0.464.0 — 2026-11-30
 
 ### 주요 변경
