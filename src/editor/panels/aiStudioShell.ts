@@ -1245,14 +1245,13 @@ export function createStudioShell(options: StudioShellOptions): StudioShell {
     refreshBriefing();
     directorBoard.refresh();
     if (!attachedTo) return;
-    if (parked.length > 0) return;
     if (monitorStage.querySelector("[data-testid=edit-canvas]")) return;
     const showingEmpty = monitorStage.querySelector("[data-testid=ai-studio-monitor-empty]");
-    // 부팅 때 oprn:ai-studio=1 이면 attach 시점에 캔버스가 아직 document 에 없다.
-    // 빈 자리만 두고 끝나지 말고, 캔버스·줌이 생기면 다시 입양한다.
+    // 부팅 때 oprn:ai-studio=1 이면 attach 시점에 캔버스가 아직 document 에 없다(헤더 도구 트레이만 먼저 입양될 수 있다).
+    // 빈 자리만 두고 끝나지 말고, 캔버스가 붙거나 아직 아무것도 입양되지 않은 상태에서 줌이 생기면 다시 입양한다.
     if (showingEmpty && typeof document !== "undefined") {
       const canvasReady = document.querySelector("[data-testid=edit-canvas]");
-      const zoomReady = document.querySelector("[data-testid=editor-zoom-controls]");
+      const zoomReady = parked.length === 0 ? document.querySelector("[data-testid=editor-zoom-controls]") : null;
       if (canvasReady || zoomReady) {
         adoptLiveMap();
         return;
