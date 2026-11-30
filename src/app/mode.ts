@@ -667,6 +667,7 @@ export async function startEditGame(parent: HTMLElement): Promise<Phaser.Game> {
     DESTROY: CoreEvents.DESTROY,
     VISIBLE: CoreEvents.VISIBLE,
     RESUME: CoreEvents.RESUME,
+    SCALE_RESIZE: PhaserRuntime.Scale.Events.RESIZE,
   });
   game?.destroy(true);
   game = next;

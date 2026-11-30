@@ -13,6 +13,13 @@
 //
 // 렌더를 건너뛴 프레임은 GL/2D 컨텍스트를 전혀 건드리지 않으므로 캔버스는 마지막으로 그린
 // 그림을 그대로 보여 준다(preserveDrawingBuffer 와 무관 — 그리지 않은 프레임은 합성할 새 버퍼가 없다).
+//
+// 단 하나의 예외가 캔버스 버퍼 크기 변경이다. `canvas.width/height` 를 바꾸는 순간 버퍼는 비워지고
+// (불투명 컨텍스트라 검정), 다음 렌더 전에 페인트가 오면 맵 칸 전체가 검게 한 번 깜빡인다. 조수 패널을
+// 열거나 지시를 보내 레이아웃이 바뀌면 `fitCanvas` 가 Phaser 루프 **밖**(rAF·ResizeObserver)에서
+// `scale.resize` 를 부르므로 이 창이 실제로 열렸다(2026-11-30 실측, 조수 패널 열기마다 검은 프레임 2~4장).
+// 그래서 스케일 RESIZE 를 보면: 루프 밖이면 같은 태스크의 마이크로태스크에서 즉시 한 번 그리고,
+// 루프 안이면 이번 step 의 렌더를 스로틀 없이 보장한다 — 비워진 버퍼가 합성될 틈이 없다.
 
 export const EDIT_RENDER_IDLE_MS = 500;
 export const EDIT_RENDER_IDLE_HEARTBEAT_MS = 1000;
@@ -36,6 +43,8 @@ export type EditRenderGateEvents = {
   readonly DESTROY: string;
   readonly VISIBLE: string;
   readonly RESUME: string;
+  /** `Phaser.Scale.Events.RESIZE` — 캔버스 버퍼가 비워지는 순간. 없으면 크기 변경 보정을 걸지 않는다. */
+  readonly SCALE_RESIZE?: string;
 };
 
 type GateEmitter = {
@@ -65,6 +74,11 @@ export type EditRenderGateGame = {
     } | null;
   };
   readonly canvas?: HTMLCanvasElement | null;
+  /** Phaser ScaleManager. RESIZE 를 구독해 비워진 버퍼를 페인트 전에 다시 채운다. */
+  readonly scale?: {
+    on(event: string, fn: (...args: unknown[]) => void): unknown;
+    off(event: string, fn: (...args: unknown[]) => void): unknown;
+  } | null;
 };
 
 type GateState = {
@@ -80,6 +94,8 @@ type GateState = {
   slowFrameEma: number;
   /** 누르기·떼기 직후 첫 렌더는 스로틀을 건너뛴다 — 마지막 칸이 100ms 늦게 보이면 안 된다. */
   flushNext: boolean;
+  /** 루프 밖에서 버퍼가 비워져 마이크로태스크 렌더가 예약돼 있다. */
+  resizedOutsideStep: boolean;
   renderedFrames: number;
   skippedFrames: number;
 };
@@ -115,7 +131,7 @@ export function editRenderGateStats(game: object | null | undefined): { readonly
 export function installEditRenderGate(game: EditRenderGateGame, events: EditRenderGateEvents): void {
   if (gates.has(game) || typeof game.step !== "function" || !game.loop) return;
   const now = performance.now();
-  const gate: GateState = { lastActiveAt: now, lastRenderAt: -Infinity, frameRequested: false, pendingFrames: 0, prevStepRendered: false, lastStepAt: now, slowFrameEma: 0, flushNext: false, renderedFrames: 0, skippedFrames: 0 };
+  const gate: GateState = { lastActiveAt: now, lastRenderAt: -Infinity, frameRequested: false, pendingFrames: 0, prevStepRendered: false, lastStepAt: now, slowFrameEma: 0, flushNext: false, resizedOutsideStep: false, renderedFrames: 0, skippedFrames: 0 };
   gates.set(game, gate);
 
   // true: setTimeout 로 전환, false: rAF 로 복귀, null: 유지(히스테리시스). 루프가 자고 있거나 raf 가 없으면 무시.
@@ -136,6 +152,15 @@ export function installEditRenderGate(game: EditRenderGateGame, events: EditRend
   };
 
   const gatedStep = (time: number, delta: number): void => {
+    inStep = true;
+    try {
+      runStep(time, delta);
+    } finally {
+      inStep = false;
+    }
+  };
+
+  const runStep = (time: number, delta: number): void => {
     if (game.pendingDestroy) {
       game.runDestroy();
       return;
@@ -165,16 +190,42 @@ export function installEditRenderGate(game: EditRenderGateGame, events: EditRend
       gate.skippedFrames += 1;
       return;
     }
+    if (gate.pendingFrames > 0) gate.pendingFrames -= 1;
+    renderFrame(renderer, time, delta, at);
+  };
+
+  const renderFrame = (renderer: NonNullable<EditRenderGateGame["renderer"]>, time: number, delta: number, at: number): void => {
     gate.lastRenderAt = at;
     gate.flushNext = false;
     gate.frameRequested = false;
-    if (gate.pendingFrames > 0) gate.pendingFrames -= 1;
+    gate.resizedOutsideStep = false;
     gate.renderedFrames += 1;
+    const emitter = game.events;
     renderer.preRender();
     emitter.emit(events.PRE_RENDER, renderer, time, delta);
     game.scene.render(renderer);
     renderer.postRender();
     emitter.emit(events.POST_RENDER, renderer, time, delta);
+  };
+
+  // 캔버스 버퍼 크기가 바뀌었다 = 버퍼가 비워졌다. 다음 페인트 전에 반드시 다시 그린다.
+  let inStep = false;
+  const onScaleResize = (): void => {
+    gate.frameRequested = true;
+    gate.flushNext = true;
+    if (inStep || gate.resizedOutsideStep) return;
+    gate.resizedOutsideStep = true;
+    // 마이크로태스크: 리사이즈를 부른 코드(맞춤·CSS 크기 동기화)가 끝난 뒤, 이 태스크의 페인트 전에 돈다.
+    // 같은 태스크에서 크기가 여러 번 바뀌어도 한 번만 그린다.
+    queueMicrotask(() => {
+      if (!gate.resizedOutsideStep) return; // 그 사이 step 이 이미 그렸다.
+      gate.resizedOutsideStep = false;
+      const renderer = game.renderer;
+      // 루프가 시작되기 전(부팅 중 첫 맞춤)에는 렌더러가 아직 준비되지 않았다 — step 이 첫 프레임을 그린다.
+      if (!renderer || !game.loop.started || game.pendingDestroy || game.isPaused || !gates.has(game)) return;
+      const at = performance.now();
+      renderFrame(renderer, at, 0, at);
+    });
   };
   // Game.start 가 `this.step.bind(this)` 를 루프에 넘기므로, 시작 전이면 자기 속성으로 덮는 것으로 충분하다.
   game.step = gatedStep;
@@ -222,6 +273,8 @@ export function installEditRenderGate(game: EditRenderGateGame, events: EditRend
   };
   const boundCanvas = game.canvas ?? null;
   canvasListeners(boundCanvas, true);
+  const scale = events.SCALE_RESIZE ? game.scale ?? null : null;
+  if (scale && events.SCALE_RESIZE) scale.on(events.SCALE_RESIZE, onScaleResize);
   game.events.on(events.VISIBLE, wake);
   game.events.on(events.RESUME, wake);
   game.events.once(events.DESTROY, () => {
@@ -231,6 +284,7 @@ export function installEditRenderGate(game: EditRenderGateGame, events: EditRend
       window.removeEventListener("resize", wake);
     }
     canvasListeners(boundCanvas, false);
+    if (scale && events.SCALE_RESIZE) scale.off(events.SCALE_RESIZE, onScaleResize);
     gates.delete(game);
   });
 }
