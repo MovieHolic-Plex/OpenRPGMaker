@@ -109,8 +109,8 @@ export async function runWfcFill(theme: WfcThemeId, seed?: number, options: { re
         if (x < 0 || y < 0 || x >= draft.width || y >= draft.height) continue;
         upper[y * draft.width + x] = cell.tile;
       }
-    }, { label: "WFC", cells: [...haloCells(region, map.width, map.height), ...upperCells(region)] });
-  }, { label: "WFC" });
+    }, { label: "자동 채우기", cells: [...haloCells(region, map.width, map.height), ...upperCells(region)] });
+  }, { label: "자동 채우기" });
   const record: WfcFillRecord = {
     mapId: selection.mapId,
     x: region.x,
@@ -164,8 +164,8 @@ async function paintForestFill(
       const painted = paintForestRegion(project, draft, tileset, { ...region, seed, density, pond });
       props = painted.props;
       canopy = painted.canopy;
-    }, { label: "WFC", cells: [...haloCells(region, map.width, map.height), ...upperCells(region)] });
-  }, { label: "WFC" });
+    }, { label: "자동 채우기", cells: [...haloCells(region, map.width, map.height), ...upperCells(region)] });
+  }, { label: "자동 채우기" });
   const record: WfcFillRecord = {
     mapId: selection.mapId,
     x: region.x,

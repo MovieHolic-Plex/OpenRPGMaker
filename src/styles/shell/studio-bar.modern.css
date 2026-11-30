@@ -51,10 +51,40 @@
 }
 
 .studio-bar-center {
+  align-items: center;
   display: flex;
+  gap: 10px;
   justify-content: center;
   justify-self: center;
   min-width: 0;
+}
+
+.studio-tool-tray-slot {
+  align-items: center;
+  display: inline-flex;
+  flex: 0 0 auto;
+}
+
+.studio-tool-tray-slot:empty {
+  display: none;
+}
+
+.studio-bar-trailing-divider {
+  background: var(--border-subtle);
+  flex: 0 0 auto;
+  height: 16px;
+  margin: 0 4px;
+  width: 1px;
+}
+
+.studio-bar-trailing .studio-bar-update-check {
+  margin-right: 4px;
+}
+
+.studio-bar-trailing .studio-tool-button:not(:has(.studio-tool-button-label)) {
+  justify-content: center;
+  padding: 0;
+  width: 32px;
 }
 
 .studio-bar .editor-topbar-trailing {
@@ -99,7 +129,7 @@
   align-items: center;
   color: var(--text-1);
   display: inline-flex;
-  flex: 0 1 auto;
+  flex: 0 0 auto;
   font: 500 13px/1 var(--font-ui);
   gap: 0;
   margin-left: -8px;
@@ -984,6 +1014,12 @@
   max-width: 96px;
 }
 
+/* 3단계 이상: 보조 아이콘(⌘K·AI 설정)을 접는다 — Ctrl+K 와 프로젝트 메뉴가 같은 기능을 연다. */
+.studio-bar:is([data-fit-level="3"], [data-fit-level="4"]) .studio-bar-trailing [data-testid="workspace-command-palette-button"],
+.studio-bar:is([data-fit-level="3"], [data-fit-level="4"]) .studio-bar-trailing [data-testid="studio-ai-settings"] {
+  display: none;
+}
+
 /* 4단계(200% 확대·폰 폭): 그래도 넘치면 바를 두 줄로 나눈다. 윗줄 = 프로젝트 | 자료·저장·실행, 아랫줄 = 편집 칸 분절.
    전에는 바를 가로로 밀고 오른쪽 묶음을 sticky 로 붙여, 390 폭에서 오른쪽 묶음이 레이어 분절과 프로젝트 이름을
    덮었다(레이어 단추 4개가 저장 글자 뒤에 숨고 이름이 「새 프」로 잘림, app-ux-vqa 상단 막대 1·2·5·25·64·74번, 2026-11-23).
@@ -1002,6 +1038,8 @@
 }
 
 .oprn-menu-bar.studio-bar[data-fit-level="4"] > .studio-bar-center {
+  flex-wrap: wrap;
+  gap: 6px;
   grid-area: center;
   justify-self: stretch;
 }
