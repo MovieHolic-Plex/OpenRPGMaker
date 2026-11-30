@@ -7,16 +7,19 @@
 // 2026-12-01 하네스 걷기 §10 6번: 요청 글의 「게임」「연애」「전투」「용사」「소녀」 낱말을 읽지 않는다 — 이 턴의 선언(declare_turn)과 빈 프로젝트 상태만 본다.
 //   게임 시작 = 빈 프로젝트의 첫 장소 또는 scope wholeGame · 연애 = genre romance · 전투 = foes·boss·encounters 또는 battle·boss·fieldEnemy 주제 · 검사 주인공 그대로 = genre adventure.
 import { applyRomanceDefaults } from "@/project/romancePreset";
-import { GENRE_LOCK_PRESETS } from "@/project/genreLock";
+import { GENRE_LOCK_PRESETS, refreshGrandfatheredCharsets } from "@/project/genreLock";
+import { genreLockCharsetCatalogFilter } from "@/project/genreLockCharsets";
 import { fieldMenu, storyFieldMenu } from "@/project/fieldMenu";
 import { gameHasCombat } from "@/project/combatPresence";
-import { resolveNpcGraphic } from "@/assets/charsetQuery";
+import { resolveNpcGraphic, withNpcGraphicCatalogFilter } from "@/assets/charsetQuery";
 import { findCharsetAsset } from "@/assets/charsetCatalog";
 import { charsetBattlerForCharacter } from "@/assets/charsetBattlers";
 import { sharedFaceIdForCharset } from "@/project/sharedCharacterFaceResolver";
 import type { Project } from "@/project/types";
 import { declaredTurn, type TurnDeclaration } from "./request/declaration";
 const PRISTINE_HERO = new Set([undefined, "easyrpg-charset-actor1"]);
+const isPristineHero = (hero: Project["database"]["actors"][number] | undefined): boolean =>
+  !!hero && PRISTINE_HERO.has(hero.characterResourceId) && (hero.characterIndex ?? 0) === 0;
 
 /** 첫 현대 장소를 지은 뒤 한 번. 깐 것 이름 목록(보고용). */
 const gameStart = (turn: TurnDeclaration | undefined, freshStart: boolean): boolean => freshStart || turn?.scope === "wholeGame";
@@ -26,18 +29,22 @@ const wantsCombat = (turn: TurnDeclaration | undefined): boolean =>
 export function applyModernSetupDefaults(project: Project, task: string, freshStart = false): string[] {
   const applied: string[] = [];
   const turn = declaredTurn(task);
+  const hero = project.database.actors.find((actor) => actor.id === "actor_hero") ?? project.database.actors[0];
+  // 연애 기본값이 장르 잠금을 켜며 기본 주인공을 현대 기본 칩(남성)으로 바꾸기 전에 손대지 않은 주인공인지 확인한다.
+  const pristineHero = isPristineHero(hero);
   if (gameStart(turn, freshStart) && turn?.genre === "romance" && !project.system.genreLock) {
     applied.push(...applyRomanceDefaults(project, { force: true }).map((name) => `연애 기본값 ${name}`));
   }
-  const hero = project.database.actors.find((actor) => actor.id === "actor_hero") ?? project.database.actors[0];
-  // 주인공 모습을 선언했으면(여자 주인공 등) 그 모습으로 — 현대 기본 칩(남성)보다 먼저.
-  const declaredLook = turn?.hero ? redressStoryHero(project, turn) : undefined;
-  if (declaredLook) applied.push(declaredLook);
-  else if (hero && PRISTINE_HERO.has(hero.characterResourceId) && (hero.characterIndex ?? 0) === 0) {
+  // 주인공 모습을 선언했으면(여자 주인공 등) 그 모습으로 — 연애 잠금·현대 기본 칩(남성)보다 먼저.
+  const declaredLook = turn?.hero && pristineHero ? redressStoryHero(project, turn, { allowOverride: true }) : undefined;
+  if (declaredLook) {
+    if (project.system.genreLock) refreshGrandfatheredCharsets(project);
+    applied.push(declaredLook);
+  } else if (isPristineHero(hero)) {
     const look = GENRE_LOCK_PRESETS.romance.charsets!.playerDefault;
-    hero.characterResourceId = look.resourceId;
-    hero.characterIndex = look.characterIndex;
-    if (hero.faceResourceId === "easyrpg-faceset-actor1-00") delete hero.faceResourceId;
+    hero!.characterResourceId = look.resourceId;
+    hero!.characterIndex = look.characterIndex;
+    if (hero!.faceResourceId === "easyrpg-faceset-actor1-00") delete hero!.faceResourceId;
     applied.push("주인공 현대 칩");
   }
   applied.push(...applyStorySetupDefaults(project, task, freshStart));
@@ -54,7 +61,12 @@ export const STORY_SETUP_HUD = { theme: "minimal", vitals: false, clock: true, t
  */
 export function applyStorySetupDefaults(project: Project, task: string, freshStart = false): string[] {
   const turn = declaredTurn(task);
-  if (!gameStart(turn, freshStart) || wantsCombat(turn)) return [];
+  if (!gameStart(turn, freshStart)) return [];
+  if (wantsCombat(turn)) {
+    // 전투 게임은 HUD·메뉴 기본값을 깔지 않지만, 선언한 주인공 모습은 적용한다.
+    const look = turn?.hero ? redressStoryHero(project, turn) : undefined;
+    return look ? [look] : [];
+  }
   const applied: string[] = [];
   if (project.system.fieldHud === undefined) {
     project.system.fieldHud = { ...STORY_SETUP_HUD };
@@ -99,13 +111,14 @@ export function heroQuery(hero: TurnDeclaration["hero"]): string {
   }
 }
 
-function redressStoryHero(project: Project, turn: TurnDeclaration | undefined): string | undefined {
+function redressStoryHero(project: Project, turn: TurnDeclaration | undefined, options: { readonly allowOverride?: boolean } = {}): string | undefined {
   const hero = project.database.actors.find((actor) => actor.id === "actor_hero") ?? project.database.actors[0];
-  if (!hero || !PRISTINE_HERO.has(hero.characterResourceId) || (hero.characterIndex ?? 0) !== 0) return undefined;
+  if (!hero || (!options.allowOverride && !isPristineHero(hero))) return undefined;
   // 모험가·용사가 주인공인 판타지 이야기(전투를 선언하지 않았어도)는 검사 차림이 맞다 — 선언의 genre adventure. 주인공 모습을 선언했으면 그 모습이 먼저다.
   if (turn?.genre === "adventure" && !turn.hero) return undefined;
   const query = heroQuery(turn?.hero);
-  const pick = resolveNpcGraphic(query);
+  const filter = genreLockCharsetCatalogFilter(project);
+  const pick = (filter ? withNpcGraphicCatalogFilter(filter, () => resolveNpcGraphic(query)) : null) ?? resolveNpcGraphic(query);
   const asset = pick ? findCharsetAsset(pick.textureKey) : undefined;
   if (!pick || !asset) return undefined;
   const pristineFace = hero.faceResourceId === undefined || hero.faceResourceId === "easyrpg-faceset-actor1-00";

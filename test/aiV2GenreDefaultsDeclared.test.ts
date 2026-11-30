@@ -49,6 +49,39 @@ describe("genre defaults read the declaration", () => {
     expect(applied.some((l) => l.includes("「젊은 여성」"))).toBe(true);
     expect(applied).not.toContain("주인공 현대 칩");
   });
+  it("a romance lock start applies a declared heroine instead of the male modern default, keeps modern default when undeclared, and preserves custom hero graphics", () => {
+    const modernStart = () => {
+      const p = createBlankProject() as Project;
+      p.maps[p.startMapId]!.tilesetId = "modern_city";
+      return p;
+    };
+    const heroine = modernStart();
+    const applied = applyModernSetupDefaults(heroine, wholeGame("g13", { genre: "romance", hero: { gender: "female" } }));
+    const hero = heroine.database.actors.find((a) => a.id === "actor_hero")!;
+    expect(heroine.system.genreLock?.preset).toBe("romance");
+    expect(applied.some((l) => l.startsWith("주인공 차림"))).toBe(true);
+    expect(`${hero.characterResourceId}#${hero.characterIndex}`).not.toBe("oprn-charset-modern2#2");
+    expect(hero.characterResourceId).toMatch(/^oprn-charset-modern/u);
+
+    const undeclared = modernStart();
+    applyModernSetupDefaults(undeclared, wholeGame("g14", { genre: "romance" }));
+    const defaultHero = undeclared.database.actors.find((a) => a.id === "actor_hero")!;
+    expect(`${defaultHero.characterResourceId}#${defaultHero.characterIndex}`).toBe("oprn-charset-modern2#2");
+
+    const custom = modernStart();
+    const customHero = custom.database.actors.find((a) => a.id === "actor_hero")!;
+    customHero.characterResourceId = "oprn-charset-modern1";
+    customHero.characterIndex = 5;
+    applyModernSetupDefaults(custom, wholeGame("g15", { genre: "romance", hero: { gender: "male", age: "old" } }));
+    expect(`${customHero.characterResourceId}#${customHero.characterIndex}`).toBe("oprn-charset-modern1#5");
+  });
+  it("a combat game skips story HUD/menu defaults but still applies a declared hero look", () => {
+    const p = createBlankProject() as Project;
+    const applied = applyStorySetupDefaults(p, wholeGame("g16", { foes: true, hero: { gender: "female" } }));
+    expect(applied.some((l) => l.includes("「젊은 여성」"))).toBe(true);
+    expect(p.system.fieldHud).toBeUndefined();
+    expect(p.meta.oprnFieldMenu).toBeUndefined();
+  });
   it("a declared hero look wins over genre adventure", () => {
     const p = createBlankProject() as Project;
     expect(applyStorySetupDefaults(p, wholeGame("g11", { genre: "adventure", hero: { gender: "female" } })).some((l) => l.includes("「젊은 여성」"))).toBe(true);
