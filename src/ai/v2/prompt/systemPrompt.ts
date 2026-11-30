@@ -5,8 +5,8 @@
 // 바뀐 글은 scripts/qa/assistant-v2/dumpPrompt.mts 로 통째 본다.
 import type { Project } from "@/project/types";
 import { HAND_INTERIOR_TILESET_ID } from "@/editor/handInterior/builder";
-import { JOSEON_CARD, JOSEON_WORDS } from "../place/builders/joseon";
-import { WIZARDING_CARD, WIZARDING_WORDS } from "../place/builders/wizarding";
+import { JOSEON_CARD } from "../place/builders/joseon";
+import { WIZARDING_CARD } from "../place/builders/wizarding";
 import { PEOPLE_CARD } from "../place/people";
 import { EVENT_CARD } from "../story/events";
 import { DRAW_OBJECT_CARD } from "../place/drawObject";
@@ -37,6 +37,12 @@ export interface V2PromptOptions {
   readonly canGenerateImages?: boolean;
 }
 
+/** 지시문이 처음부터 싣는 화풍 판 카드 — 지금 맵(없으면 시작 맵)의 칩셋이 그 화풍일 때. make_place 의 화풍 관문(tools/context.ts styleGate)이 같은 답을 쓴다. */
+export function stylePromptCards(project: Project, currentMapId?: string): ReadonlySet<"joseon" | "wizarding"> {
+  const id = project.maps[currentMapId ?? project.startMapId]?.tilesetId;
+  return new Set(id === "joseon_baram" ? ["joseon"] : id === "wizarding_world" ? ["wizarding"] : []);
+}
+
 /** 요청·프로젝트가 맞을 때만 싣는 카드. lean 이면(장소를 짓지 않는 요청·구성기 세계) 실내 칩셋 목록은 싣지 않는다 — read_specs 가 준다. */
 export function conditionalCards(project: Project, currentMapId?: string, task = "", lean = false, key = "", options?: V2PromptOptions): string[] {
   const intent = classifyRequest(task, project);
@@ -45,8 +51,9 @@ export function conditionalCards(project: Project, currentMapId?: string, task =
   const tileset = project.tilesets[project.maps[currentMapId ?? project.startMapId]?.tilesetId ?? ""];
   const monster = MONSTER_WORDS.test(topic) || /^oprn-monster/u.test(tileset?.family ?? "");
   const contract = project.gameDesignBrief?.implementation?.harnessId === "romance-scene";
-  const joseon = JOSEON_WORDS.test(topic) || tileset?.id === "joseon_baram";
-  const wizarding = WIZARDING_WORDS.test(topic) || tileset?.id === "wizarding_world";
+  // 조선·마법 학교 판 목록은 지금 맵이 그 칩셋일 때만 싣는다 — 요청 낱말로 싣지 않는다. 모델이 그 화풍을 처음 고르면 make_place 가 카드를 돌려준다(styleGate).
+  const joseon = stylePromptCards(project, currentMapId).has("joseon");
+  const wizarding = stylePromptCards(project, currentMapId).has("wizarding");
   // 실내 칩셋 목록(약 1.6만 자)은 실내 방을 짓거나 고치는 요청에만 싣는다 — 「상점 주인 세워 줘」의 「상점」은 방을 짓는 말이 아니다.
   const interior = !lean && (INTERIOR_WORDS.test(topic) || tileset?.id === HAND_INTERIOR_TILESET_ID);
   const soundCard = audio.sound ? [`[Sound-effect request — use these tools]\n${SOUND_TIER.card}`] : [];

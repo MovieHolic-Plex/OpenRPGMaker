@@ -26,6 +26,7 @@ import { terrainReachability } from "@/project/terrainReachability";
 import { dungeonArgs, enlargeBoss } from "./dungeon";
 import { planTroops } from "./dungeonFoes";
 import { COAST_TERRAIN_NOTE, villageArgs, villageMapSize } from "./village";
+import { NOT_BEODEUL_VILLAGE, placeStyleOf } from "../placeStyles";
 import { ensureBossRest, ensureHealingAccess } from "../../story/healingAccess";
 
 const TS = "beodeul_city";
@@ -45,7 +46,7 @@ export const hasDungeonLayout = (spec: PlaceSpec): boolean => isObj(spec.dungeon
 export const hasVillageLayout = (spec: PlaceSpec): boolean => isObj(spec.villageLayout) && (((spec.villageLayout as BboxVillageLayout).roads as unknown[] | undefined)?.length ?? 0) + (((spec.villageLayout as BboxVillageLayout).buildings as unknown[] | undefined)?.length ?? 0) > 0;
 /** 칸 배치 던전을 받는 명세(type dungeon — 동굴은 옛 빌더). */
 export const bboxDungeonSpec = (spec: PlaceSpec): boolean => bboxPlacesOn() && spec.type === "dungeon";
-const VILLAGE_STYLE_OK = (spec: PlaceSpec) => spec.type === "village" && !/jp-modern|modern-city|wizarding|sengoku/.test(spec.style ?? "");
+const VILLAGE_STYLE_OK = (spec: PlaceSpec) => spec.type === "village" && !NOT_BEODEUL_VILLAGE.has(placeStyleOf(spec) ?? "");
 /** 칸 배치 마을을 받는 명세(코드 지형을 쓰는 마을). */
 export function bboxVillageSpec(spec: PlaceSpec): boolean {
   if (!bboxPlacesOn() || !VILLAGE_STYLE_OK(spec)) return false;

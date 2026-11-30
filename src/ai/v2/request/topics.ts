@@ -203,8 +203,10 @@ export function smallJobTools(topics: readonly GameTopic[], facets: JobFacets, g
   // 무작위 조우를 말했으면 조우 표가, 가게를 말했으면 진열 도구가 먼저다.
   // 주제마다 첫 도구(그 일을 하는 도구)를 먼저 모으고 받침 도구는 그 뒤에 — 주제가 여럿이어도 상자의 place_chest 가 다른 주제의 받침 도구에 밀리지 않는다.
   // 장치 주제(DEVICE_TOPICS)의 도구는 사건 쓰기(upsert_event, 1.2만 자)보다 먼저다 — 그 장치를 한 호출로 짓는 도구가 글자 상한에서 밀리면 모델은 이벤트 명령으로 손 조립한다.
-  const device = SMALL_TOPIC_ORDER.filter((key) => topics.includes(key) && DEVICE_TOPICS.has(key)).flatMap((key) => SMALL_BY_TOPIC[key]!);
-  const lists = SMALL_TOPIC_ORDER.filter((key) => topics.includes(key) && !DEVICE_TOPICS.has(key)).map((key) => SMALL_BY_TOPIC[key]!);
+  // 돌아다니는 적(fieldEnemy)도 한 호출로 짓는 도구(place_field_enemy)가 있어 이 순서만 같이 탄다 — 장소 가르기(DEVICE_TOPICS)는 그대로.
+  const oneCall = (key: GameTopic): boolean => DEVICE_TOPICS.has(key) || key === "fieldEnemy";
+  const device = SMALL_TOPIC_ORDER.filter((key) => topics.includes(key) && oneCall(key)).flatMap((key) => SMALL_BY_TOPIC[key]!);
+  const lists = SMALL_TOPIC_ORDER.filter((key) => topics.includes(key) && !oneCall(key)).map((key) => SMALL_BY_TOPIC[key]!);
   const byTopic = [...(combat.encounters ? ["set_encounter_table"] : []), ...(facets.sells ? ["set_shop_stock"] : []), ...lists.flatMap((list) => list.slice(0, 1)), ...lists.flatMap((list) => list.slice(1))];
   const dress = groups.dress ? [...V2_DRESS_TOOLS, "move_object"] : [];
   const terrain = groups.terrain ? ["list_spatial_designs", "stamp_object", "fill_region"] : [];

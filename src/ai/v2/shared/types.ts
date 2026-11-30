@@ -61,8 +61,10 @@ export interface PlaceSpec {
   readonly variety?: string;
   /** 던전 바깥 문(make_place·make_game 이 넣는다, 모델은 쓰지 않는다): 들어오는 바깥 맵과 그 맵의 세계 방향 가장자리 길 칸 — author_dungeon entrance 로 바로 잇는다(dungeonGates.ts). */
   readonly gate?: { readonly fromMapId: string; readonly x: number; readonly y: number };
-  /** 화풍·문화권 낱말: fantasy(기본) · jp-modern · wizarding · sengoku · modern-city … 카드가 고를 수 있는 값을 준다. */
+  /** 화풍 id(place/placeStyles.ts PLACE_STYLES — fantasy(기본) · joseon · kr-modern · jp-modern · wizarding · sengoku · modern · monster) 또는 world:<세계>:<종류> · pool:<칩셋>. 모델이 고른다 — 코드는 이름·요청 낱말로 고르지 않는다. */
   readonly style?: string;
+  /** 그 화풍의 미리 짜인 판 id(조선 gungnae·inn, 마법 학교 great-hall·quidditch, 한국 거리 district·실내 program, 일본 region·program …). 모델이 고른다 — 없으면 그 화풍의 기본 판. */
+  readonly preset?: string;
   /** 던전·동굴 주제: cave · catacomb · castle · temple · volcano · ice · mine … */
   readonly theme?: string;
   readonly size?: PlaceSize;

@@ -23,9 +23,9 @@
 2026-11-24 오너 결정(레인 fix1124-ai-gen)으로 기본이 v2 다. v1 기본이라 v2 다양화 수정(#4955·#4960~#4962)이 사용자 화면에 닿지 않았다.
 되돌리는 길: `?assistant=v1` 또는 `localStorage['oprn:assistant-v2']='0'`(하네스 v1 비교 판은 `'0'` 을 적는다).
 
-**첫 MVP 생성은 팀 실행이다 — 몬스터 수집만 v2 단일**(2026-11-26 team-mvp-revive-r3; 11-24 에 단일로 되돌렸던 것을 다시 켬다).
-`src/ai/piAgent/firstMvpRoute.ts` 는 빈 프로젝트의 게임 하나 요청을 `firstMvp`(작업 카드 «MVP까지 만들었어요»)로 표시하고 팀으로 보낸다.
-몬스터 수집(`system.genre === "monster-collect"` 또는 `isMonsterRequestTurn`)은 자기 캠페인 경로라 단일이다. 장르 프리셋 첫 요청은 예전처럼 팀, `/goal` 은 자기 경로다.
+**첫 MVP 생성은 회상·모험 변주 판만 팀 실행이다 — 나머지는 v2 단일**(2026-11-26 team-mvp-revive-r3, 2026-11-29 장르 나누기; 2026-11-30 코드 대조로 고침).
+`src/ai/piAgent/firstMvpRoute.ts` 는 빈 프로젝트의 게임 하나 요청(또는 장르 프리셋 첫 요청)을 `firstMvp`(작업 카드 «MVP까지 만들었어요»)로 표시한다. 팀으로 보내는 것은 변주 판(`deckFor`)이 `recall`·`adventure` 일 때뿐이고(장르 프리셋 요청은 adventure-jrpg 이거나 «모험·JRPG» 를 말할 때만 adventure 판), 다른 장르·판 없음은 v2 단일이다(팀 경로를 그 장르로 아직 재지 않았다).
+몬스터 수집(`system.genre === "monster-collect"` 또는 `isMonsterRequestTurn`)은 자기 캠페인 경로라 단일이다. `/goal` 은 자기 경로다.
 첫 MVP 팀의 흐름(`scripts/lib/piTeamRuntime.ts` `firstMvpTeam`):
 1. 팀장이 `build_world` 로 장소 3~5장과 문을 선언한다(노드 5개 초과·맵 5장 초과는 거절). 그 직후 런타임이 `src/ai/piAgent/teamMvpPrebuild.ts` 로
    장소 맵마다 결정적 생성기를 한 번 돌린다 — 마을 `author_beodeul_town`, 던전·들판 `author_dungeon`(장치 없음), 실내 `build_hand_interior_room`.
