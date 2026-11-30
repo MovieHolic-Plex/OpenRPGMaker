@@ -30,7 +30,10 @@ export function applyModernSetupDefaults(project: Project, task: string, freshSt
     applied.push(...applyRomanceDefaults(project, { force: true }).map((name) => `연애 기본값 ${name}`));
   }
   const hero = project.database.actors.find((actor) => actor.id === "actor_hero") ?? project.database.actors[0];
-  if (hero && PRISTINE_HERO.has(hero.characterResourceId) && (hero.characterIndex ?? 0) === 0) {
+  // 주인공 모습을 선언했으면(여자 주인공 등) 그 모습으로 — 현대 기본 칩(남성)보다 먼저.
+  const declaredLook = turn?.hero ? redressStoryHero(project, turn) : undefined;
+  if (declaredLook) applied.push(declaredLook);
+  else if (hero && PRISTINE_HERO.has(hero.characterResourceId) && (hero.characterIndex ?? 0) === 0) {
     const look = GENRE_LOCK_PRESETS.romance.charsets!.playerDefault;
     hero.characterResourceId = look.resourceId;
     hero.characterIndex = look.characterIndex;
@@ -84,14 +87,24 @@ function stripFactoryHeroGear(project: Project): number {
 
 /**
  * 전투 없는 이야기 게임의 손대지 않은 기본 주인공(판타지 칩 Actor1 0번, 검과 방패를 든 두건 검사)을 평범한 사람 차림으로 갈아입힌다(J43).
- * 그림은 이름표가 아니라 그림 설명으로 찾는다(list_npc_graphics 와 같은 검색) — 청년 남성 주민(요청 글의 소녀·여자 낱말은 읽지 않는다 — 조수가 upsert_actor 로 바꾼다). 얼굴은 그 칩의 검토된 짝 얼굴, 없으면 비운다(다른 인물의 얼굴을 빌리지 않는다). 저작자가 이미 바꾼 주인공은 그대로.
+ * 그림은 이름표가 아니라 그림 설명으로 찾는다(list_npc_graphics 와 같은 검색) — 선언의 hero(성별·나이)로 고른다: 소녀·젊은 여성·할머니·소년·청년 남성·할아버지. 선언이 없으면 청년 남성(요청 글의 소녀·여자 낱말은 읽지 않는다). 얼굴은 그 칩의 검토된 짝 얼굴, 없으면 비운다(다른 인물의 얼굴을 빌리지 않는다). 저작자가 이미 바꾼 주인공은 그대로.
  */
+/** 선언된 주인공 모습 → 칩 검색어(list_npc_graphics 의 그림 설명 낱말). 성별이 없으면 남성, 나이가 없으면 젊은이. */
+export function heroQuery(hero: TurnDeclaration["hero"]): string {
+  const female = hero?.gender === "female";
+  switch (hero?.age) {
+    case "child": return female ? "소녀" : "소년";
+    case "old": return female ? "할머니" : "할아버지";
+    default: return female ? "젊은 여성" : "청년 남성";
+  }
+}
+
 function redressStoryHero(project: Project, turn: TurnDeclaration | undefined): string | undefined {
   const hero = project.database.actors.find((actor) => actor.id === "actor_hero") ?? project.database.actors[0];
   if (!hero || !PRISTINE_HERO.has(hero.characterResourceId) || (hero.characterIndex ?? 0) !== 0) return undefined;
-  // 모험가·용사가 주인공인 판타지 이야기(전투를 선언하지 않았어도)는 검사 차림이 맞다 — 선언의 genre adventure.
-  if (turn?.genre === "adventure") return undefined;
-  const query = "청년 남성";
+  // 모험가·용사가 주인공인 판타지 이야기(전투를 선언하지 않았어도)는 검사 차림이 맞다 — 선언의 genre adventure. 주인공 모습을 선언했으면 그 모습이 먼저다.
+  if (turn?.genre === "adventure" && !turn.hero) return undefined;
+  const query = heroQuery(turn?.hero);
   const pick = resolveNpcGraphic(query);
   const asset = pick ? findCharsetAsset(pick.textureKey) : undefined;
   if (!pick || !asset) return undefined;

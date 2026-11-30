@@ -319,14 +319,14 @@ interface GameBlueprintLoop {
 ## 장르 기본값은 선언만 읽는다 (2026-12-01, 하네스 걷기 §10 6번 · AUDIT 4.6)
 
 `genreDefaults.ts` 는 요청 글의 「게임」「연애」「전투」「용사」「소녀」 낱말(`GAME_SETUP_WORDS` · `ROMANCE_SETUP_WORDS` · `BATTLE_WORDS` · `SWORD_HERO_WORDS` · `HEROINE_WORDS`)을 읽지 않는다. 낱말 표는 지웠다.
-`declare_turn` 에 `genre` 칸(adventure · romance · horror · mystery · recall · warm · puzzle · monster, 모르는 값은 버린다)을 더했다.
+`declare_turn` 에 `hero` 칸(주인공 성별 female·male · 나이 child·young·old)과 `genre` 칸(adventure · romance · horror · mystery · recall · warm · puzzle · monster, 모르는 값은 버린다)을 더했다.
 
 | 기본값 | 예전 (낱말) | 지금 (선언) |
 |---|---|---|
 | 게임 시작인가 | 「게임」 낱말 또는 빈 프로젝트 | 빈 프로젝트의 첫 장소 또는 `scope:"wholeGame"` |
 | 연애 기본값 | 연애 낱말 | `genre:"romance"` |
 | 이야기 HUD · 이야기 ESC 메뉴를 건너뛰는 전투 | 전투 낱말 | `foes` · `boss` · `encounters` 또는 주제 battle · boss · fieldEnemy |
-| 검사 주인공 그대로 | 용사 · 모험 낱말 | `genre:"adventure"` |
-| 주인공 차림 | 소녀 낱말이면 젊은 여성 | 늘 청년 남성 — 여자 주인공은 조수가 `upsert_actor` 로 바꾼다 |
+| 검사 주인공 그대로 | 용사 · 모험 낱말 | `genre:"adventure"`(주인공 모습을 선언하지 않았을 때) |
+| 주인공 차림 | 소녀 · 여자 낱말이면 젊은 여성 | 선언의 `hero: {gender, age}` — female: child 소녀 · young 젊은 여성 · old 할머니, male: 소년 · 청년 남성 · 할아버지(`heroQuery`). 없으면 청년 남성. 현대 게임도 선언한 모습이 현대 기본 칩(남성)보다 먼저다 |
 
 선언이 없는 턴은 기본값(scope edit)이라 빈 프로젝트가 아니면 아무것도 깔지 않는다. 시험 `test/aiV2GenreDefaultsDeclared.test.ts`.
