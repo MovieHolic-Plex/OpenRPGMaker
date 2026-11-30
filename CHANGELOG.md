@@ -6,6 +6,21 @@
 
 <!-- releases -->
 
+## 0.463.2 — 2026-11-30
+
+### 주요 변경
+
+- **editor** — 조수 패널을 열 때 맵 칸이 순간 검게 깜빡이던 문제 (#5535) (`bfd52b4`)
+- **release** — 데스크톱 win doPack 통합·ondemand 단일 스캔·auto-release ci-fast 재사용 보정 (#5534) (`253b21e`)
+
+### 수정
+
+- **editor** — 조수 패널을 열 때 맵 칸이 순간 검게 깜빡이던 문제 (#5535) (`bfd52b4`)
+
+### 성능
+
+- **release** — 데스크톱 win doPack 통합·ondemand 단일 스캔·auto-release ci-fast 재사용 보정 (#5534) (`253b21e`)
+
 ## 0.463.1 — 2026-11-30
 
 ### 주요 변경
