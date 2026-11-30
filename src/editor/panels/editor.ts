@@ -1356,7 +1356,7 @@ function scheduleIdlePlayRuntimeWarmup(): void {
   };
   const ric = (window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback;
   if (typeof ric === "function") ric(run, { timeout: 2500 });
-  else window.setTimeout(run, 1200);
+  else if (typeof window.setTimeout === "function") window.setTimeout(run, 1200);
 }
 
 function onTestPlayWindowRequest(event: Event): void {
