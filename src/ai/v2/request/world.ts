@@ -6,7 +6,6 @@ import { blueprintDesignerFromEnv } from "../shared/env";
 import { buildsWholeGame, oneProjectGame } from "./readers";
 import { WORLDS, pickWorld, worldOf, type WorldSetting } from "../place/world";
 import { isComposedWorld } from "../place/world";
-import { enforcingGenreLock, genreLockAllowsTileset } from "@/project/genreLock";
 import { isLivedMap } from "@/editor/tools/livedMap";
 import { hasThemeWord } from "@/ai/villageChipsetPool";
 import { isGenrePresetBriefRequest } from "@/ai/genrePresetBrief";
@@ -25,8 +24,8 @@ export function gameVariation(project: Project, projectKey: string | undefined, 
   const preset = isGenrePresetBriefRequest(text);
   if (preset && !options.preset) return {};
   if (!(buildsWholeGame(project, text) || (options.preset && preset)) || oneProjectGame(project, text) || blueprintDesignerFromEnv()) return {};
-  // 몬스터 수집·장르 잠금 게임은 정해진 길(몬스터 마을 빌더)이 있다 — 변주를 얹지 않는다.
-  if (MONSTER_WORDS.test(withoutIntentNote(text)) || enforcingGenreLock(project)) return {};
+  // 몬스터 수집 게임은 정해진 길(몬스터 마을 빌더)이 있다 — 변주를 얹지 않는다.
+  if (MONSTER_WORDS.test(withoutIntentNote(text))) return {};
   const words = worldRequestWords(text);
   const have = WORLDS.filter((w) => project.tilesets[w.tilesetId]);
   const lived = Object.values(project.maps).some((m) => isLivedMap(m));
@@ -46,9 +45,6 @@ export function worldForRequest(project: Project, projectKey: string | undefined
   // 프로젝트를 같이 본 판정을 쓴다 — 지은 것이 있는 프로젝트의 «…게임으로 만들어 줘» 는 고치기라 세계를 고르지 않는다.
   if (!buildsWholeGame(project, text) || oneProjectGame(project, text) || blueprintDesignerFromEnv()) return undefined;
   const world = pickWorld(project, projectKey, worldRequestWords(text)) ?? gameVariation(project, projectKey, text).world;
-  // 장르 잠금(몬스터 수집 등)이 막는 칩셋의 세계는 고르지 않는다 — 2026-11-23 mvp-first-start 실측: 몬스터 수집 씨앗에 «모험» 낱말로
-  // 우주 정거장 세계를 골라 make_place 가 매번 거절됐고 맵 1장으로 끝났다(전·후 모두). 세계가 없으면 장르 길(몬스터 마을 빌더)이 맡는다.
-  if (world && enforcingGenreLock(project) && !genreLockAllowsTileset(project, world.tilesetId)) return undefined;
   return world;
 }
 

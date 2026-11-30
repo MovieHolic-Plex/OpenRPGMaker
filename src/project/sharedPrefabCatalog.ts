@@ -282,6 +282,31 @@ export function preloadSharedPrefabSource(entry: Pick<SharedPrefabEntry, "source
 }
 
 /**
+ * 프리팹 id(`shared:...`, `kit:...`, 원본 `kitId`) 또는 정확한 이름으로 후보 원본 타일셋 id 들을 찾는다.
+ * 브라우저 지연 로딩(`prepare`)에서 `bundledTilesetById` 동기 XHR 폴백 없이 미리 읽어 둘 때 쓴다.
+ */
+export function findSharedPrefabSourceTilesetIds(rawQuery: string): string[] {
+  const q = rawQuery.trim();
+  if (!q || !sharedPrefabCatalogReady()) return [];
+  const pools = allEntriesByStyle();
+  const matched = new Set<string>();
+  for (const list of [pools.beodeul, pools.monster]) {
+    for (const entry of list) {
+      if (entry.sourceTilesetId === BEODEUL_OBJECTS_SOURCE_ID) continue;
+      if (
+        entry.installedKitId === q
+        || entry.kitId === q
+        || `kit:${entry.sourceTilesetId}/${entry.kitId}` === q
+        || entry.title === q
+      ) {
+        matched.add(entry.sourceTilesetId);
+      }
+    }
+  }
+  return [...matched];
+}
+
+/**
  * 선택한 공유 프리팹 1개를 대상 타일셋에 온디맨드 이식(`tileGrafts` + `structureKits`)하고 설치된 킷을 돌려준다.
  * 이미 설치된 경우 새 슬롯을 늘리지 않고 기존 킷을 즉시 반환한다(멱등).
  */

@@ -97,7 +97,7 @@ export const SKY_ISLAND_EXPOSED_TOOLS: readonly string[] = [
 
 /** 시스템 프롬프트 한 줄 — 칩셋이 **프로젝트에 있을 때만** 붙는다. */
 export const SKY_ISLAND_POINTER_LINE =
-  "하늘섬·공중섬·떠 있는 섬·구름 위 신전·비공정 부두 풍경은 번들 칩셋 sky_island 로 짓는다: 새 맵 create_map tilesetId:\"sky_island\"(보는 맵이 다른 계열이면 ask_tileset_change 로 견본을 보이고 묻는다), "
+  "하늘섬·공중섬·떠 있는 섬·구름 위 신전·비공정 부두 풍경은 번들 칩셋 sky_island 로 짓는다: 새 맵 create_map tilesetId:\"sky_island\" 로 만들고, "
   + "그다음 compose_sky_island_map({style, seed}) 한 번으로 섬·건물·다리·소품을 함께 깐다 — style: village 마을 · shrine 신전 섬 · dock 비공정 부두 · archipelago 섬 사슬 · room-cottage/room-shrine/room-cabin/room-observatory 실내. "
   + "빈 맵이면 도구가 크기를 맞춘다. 낱칸 번호로 섬을 칠하지 않는다. 건물 실내는 room-… 로 새 맵을 짓고 link_sky_island_interior 로 문과 잇는다. 사람은 Actor1 캐릭터 이벤트로 놓는다.";
 
@@ -124,7 +124,7 @@ export function formatSkyIslandNote(target: SkyIslandTarget, targetMap: { id: st
     ? `지금 맵 '${target.mapId}'(${targetMap?.width ?? "?"}×${targetMap?.height ?? "?"})은 하늘섬 칩셋이고 비어 있다 → 이 맵에 compose_sky_island_map({mapId:"${target.mapId}", style:"${target.style}", seed}) 를 부른다(작으면 도구가 늘린다).`
     : target.mapId
       ? `지금 맵 '${target.mapId}' 는 하늘섬 칩셋이고 이미 내용이 있다 → 다시 짜려면 compose_sky_island_map({replace:true}) 를, 더하기만 하려면 list_tileset_objects → stamp_tileset_object 로 빈 풀에 더한다(기존 칸을 지우지 않는다).`
-      : `하늘섬 맵이 아직 없다 → create_map({name, width:50, height:34, tilesetId:"sky_island"}) 로 새 맵을 만들고 compose_sky_island_map({style:"${target.style}", seed}) 를 부른다. 먼저 묻지 않는다 — create_map 이 «계열이 다르다»로 거부됐을 때만 칠하지 말고 ask_tileset_change(toTilesetId:"sky_island", reason) 로 견본을 보이고 이 턴을 끝낸다(빈 시작 맵에서는 거부되지 않는다).`;
+      : `하늘섬 맵이 아직 없다 → create_map({name, width:50, height:34, tilesetId:"sky_island"}) 로 새 맵을 바로 만들고 compose_sky_island_map({style:"${target.style}", seed}) 를 부른다.`;
   return [
     `[하늘섬 시공 — 하늘섬 칩셋] 이 요청의 칩셋은 번들 하늘섬 칩셋(sky_island)이다. 문장에서 읽은 구성은 ${STYLE_KO[target.style]}(style "${target.style}")이다 — 요청이 다른 것을 말하면 그쪽을 고른다. author_beodeul_town·다른 칩셋 도구는 쓰지 않는다.`,
     where,

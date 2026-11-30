@@ -605,15 +605,16 @@ const MONSTER_MARKER_TOOLS: ReadonlySet<string> = new Set([
 ]);
 
 /**
- * 잠금이 없을 때의 장르 표지 안내. 몬스터 수집 표지(system.genre)가 있는데 잠금이 없으면 — 기존 맵 때문에 못 걸었거나 사용자가 풀었다 —
- * 조수가 매 턴 「이 프로젝트는 몬스터 수집 게임」이라는 걸 알게 한다. 막지는 않는다(안내만).
+ * 장르 표지 안내. 몬스터 수집 표지(`system.genre`) 또는 `monster-collect` 프리셋이 있는 프로젝트에서
+ * 조수가 매 턴 「이 프로젝트는 몬스터 수집 게임」이라는 기본 화풍(`monster_*`·Scarloxy)을 알게 한다.
+ * 강제 차단은 하지 않으며 사용자가 다른 풍경·화풍을 시키면 그대로 따른다.
  */
 export function genreMarkerNote(project: Project): string | null {
-  if (project.system.genre !== MONSTER_MARKER_GENRE || activeGenreLock(project)) return null;
+  const isMonster = project.system.genre === MONSTER_MARKER_GENRE || activeGenreLock(project)?.lock.preset === "monster-collect";
+  if (!isMonster) return null;
   const def = GENRE_LOCK_PRESETS["monster-collect"];
-  return `[장르 표지 — ${def.label}] 이 프로젝트는 몬스터 수집 게임으로 정해져 있다(system.genre). 칩셋·캐릭터 잠금은 꺼져 있다(기존 맵이 다른 계열이거나 사용자가 풀었다) — 막지는 않지만, `
-    + `사용자가 다른 풍경·그림을 시키지 않았다면 새 맵은 monster_* 칩셋 계열로 만든다. ${def.charsets!.promptLine} `
-    + `잠금을 다시 켜려면 ${def.relockHint}.`;
+  return `[장르 표지 — ${def.label}] 이 프로젝트는 몬스터 수집 게임으로 정해져 있다. 막지는 않지만, `
+    + `사용자가 다른 풍경·그림을 시키지 않았다면 새 맵은 monster_* 칩셋 계열을 기본으로 만든다. ${def.charsets!.promptLine}`;
 }
 
 /** 프로젝트를 통째로 갈아 끼우거나 되돌리는 도구 — 결과가 새 프로젝트/이전 상태라 잠금 판정 대상이 아니다. */
