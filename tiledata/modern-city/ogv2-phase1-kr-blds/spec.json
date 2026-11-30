@@ -649,9 +649,8 @@
         "한국 아파트 단지 경비실",
         "kr-guardhouse"
       ],
-      "description": "슬레이트 처마 지붕과 코너 유리초소 창, 단정한 경비 명패와 택배 상자·안전고깔이 놓인 단지 경비실.",
-      "rule": "도로·골목 북쪽 변에 배치(남쪽 출입구)",
-      "generatorScript": "scripts/content/ogv2-urban-std/w01_redraw_blds.py"
+      "description": "슬래브 지붕 실외기와 3면 유리창·택배 상자 더미·라바콘이 놓인 단지 경비초소.",
+      "rule": "도로·골목 북쪽 변에 배치(남쪽 출입구)"
     },
     {
       "id": "mc-bld-kr-gosiwon-A",
@@ -1071,9 +1070,8 @@
         "한국 유리 커튼월 오피스텔 1호",
         "kr-officetel"
       ],
-      "description": "은은한 하늘 반사광 복층유리 커튼월과 알루미늄 멀리언, 옥상 공조 설비·1층 화강석 로비를 갖춘 오피스텔.",
-      "rule": "도로·골목 북쪽 변에 배치(남쪽 출입구)",
-      "generatorScript": "scripts/content/ogv2-urban-std/w01_redraw_blds.py"
+      "description": "냉각탑·옥탑 기계실과 청회색 복층유리 커튼월, 1층 화강석 로비를 갖춘 6층 오피스텔.",
+      "rule": "도로·골목 북쪽 변에 배치(남쪽 출입구)"
     },
     {
       "id": "mc-bld-kr-officetel-B",
@@ -3186,9 +3184,8 @@
         "한국 3층 태권도·한의원·백반 상가",
         "kr-sangga3"
       ],
-      "description": "적벽돌·화강석 멀리언 외벽과 절제된 3층 태권도·2층 한의원·1층 백반식당 간판, 따뜻한 1층 식당 진열창을 갖춘 근린상가.",
-      "rule": "도로·골목 북쪽 변에 배치(남쪽 출입구)",
-      "generatorScript": "scripts/content/ogv2-urban-std/w01_redraw_blds.py"
+      "description": "파란 물탱크 옥상과 3층 태권도·2층 한의원·1층 백반식당 가로·돌출간판이 걸린 근린상가.",
+      "rule": "도로·골목 북쪽 변에 배치(남쪽 출입구)"
     },
     {
       "id": "mc-bld-kr-sangga3-B",
@@ -4321,9 +4318,8 @@
         "한국 2층 동네 세탁·수선 상가",
         "kr-laundry"
       ],
-      "description": "평탄한 방수 파라펫 옥상과 적벽돌 2층 살림집, 청색 어닝 세탁·수선 간판과 셔츠 진열창이 밝은 상가.",
-      "rule": "도로·골목 북쪽 변에 배치(남쪽 출입구)",
-      "generatorScript": "scripts/content/ogv2-urban-std/w01_redraw_blds.py"
+      "description": "옥상 기물을 얹을 수 있는 평탄한 녹색 방수 옥상과 1층 다림질 옷걸이 창·세탁수선 간판 상가.",
+      "rule": "도로·골목 북쪽 변에 배치(남쪽 출입구)"
     },
     {
       "id": "mc-bld-kr-realty",
@@ -4512,9 +4508,8 @@
         "한국 단층 명당 복권방 상가",
         "kr-lotto"
       ],
-      "description": "파라펫 평지붕 실외기와 네잎클로버 남색·금색 복권 간판, 밝은 추첨 안내 진열창을 갖춘 단층 복권 판매점.",
-      "rule": "도로·골목 북쪽 변에 배치(남쪽 출입구)",
-      "generatorScript": "scripts/content/ogv2-urban-std/w01_redraw_blds.py"
+      "description": "네잎클로버 로고와 1등 당첨 안내문, 남색·황금색 명당복권방 간판이 달린 단층 복권 판매점.",
+      "rule": "도로·골목 북쪽 변에 배치(남쪽 출입구)"
     },
     {
       "id": "mc-bld-kr-stationery",
@@ -6169,9 +6164,8 @@
         "한국 공원 목재루버 공중화장실",
         "kr-toilet"
       ],
-      "description": "징크 채광 지붕과 따뜻한 삼나무 수직 루버 가림벽, 중앙 세면대와 절제된 남녀 픽토그램을 갖춘 공원 화장실.",
-      "rule": "도로·골목 북쪽 변에 배치(남쪽 출입구)",
-      "generatorScript": "scripts/content/ogv2-urban-std/w01_redraw_blds.py"
+      "description": "징크 평지붕 채광창과 적벽돌 남녀 안내 표지, 중앙 원목 루버 가림벽을 갖춘 현대식 공중화장실.",
+      "rule": "도로·골목 북쪽 변에 배치(남쪽 출입구)"
     },
     {
       "id": "mc-bld-kr-church",
