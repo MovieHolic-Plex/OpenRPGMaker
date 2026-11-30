@@ -70,7 +70,12 @@ def build_store_pack(
     for item in items:
         pid = item["id"]
         png_path = pieces_dir / f"{pid}.png"
-        rep = verify_sprite(png_path, allowed, forbid_pure_black=True)
+        rep = verify_sprite(
+            png_path,
+            allowed,
+            forbid_pure_black=True,
+            urban_class=item.get("urbanClass"),
+        )
         if not rep.ok:
             raise ValueError(f"{pid} failed verification: {', '.join(rep.errors)}")
         im = Image.open(png_path).convert("RGBA")

@@ -82,7 +82,8 @@
   "kr-gucheong",
   "kr-cinema",
   "kr-mart",
-  "kr-elementary"
+  "kr-elementary",
+  "kr-firestation"
  ],
  "wish": {
   "conv": [
@@ -154,6 +155,7 @@
    "police"
   ],
   "fire": [
+   "kr-firestation",
    "fire"
   ],
   "parking": [
@@ -182,12 +184,24 @@
     "kr-bunsik",
     "kr-chicken",
     "kr-cafe",
+    "kr-olive",
+    "kr-vet",
+    "kr-bookcafe",
     "kr-pharmacy",
     "kr-salon",
     "kr-sangga3",
     "kr-sangga5",
     "kr-pcnorae",
     "kr-hagwon",
+    "kr-hanokcafe",
+    "kr-florist",
+    "kr-laundry",
+    "kr-realty",
+    "kr-stationery",
+    "kr-lotto",
+    "kr-clinic",
+    "kr-bank",
+    "kr-officetel",
     "conv",
     "cafe",
     "shop",
@@ -197,6 +211,9 @@
    "avoid": [
     "school",
     "fire",
+    "hotel",
+    "fire-escape",
+    "police",
     "warehouse",
     "kr-apt-corridor",
     "kr-apt-tower",
@@ -276,7 +293,11 @@
     "kr-pharmacy",
     "kr-salon",
     "kr-pcnorae",
-    "kr-hagwon"
+    "kr-hagwon",
+    "kr-olive",
+    "kr-vet",
+    "kr-bookcafe",
+    "kr-firestation"
    ],
    "limit": 4,
    "space": 0,
@@ -463,7 +484,11 @@
     "kr-pharmacy",
     "kr-salon",
     "kr-pcnorae",
-    "kr-hagwon"
+    "kr-hagwon",
+    "kr-olive",
+    "kr-vet",
+    "kr-bookcafe",
+    "kr-firestation"
    ],
    "rowLimit": 4
   }
@@ -1557,17 +1582,17 @@
    "mc-prop-hedge-a"
   ],
   "yardTree": [
-   "mc-prop-blossom-a",
-   "mc-prop-blossom-b",
-   "mc-prop-ginkgo-a",
-   "mc-prop-ginkgo-b",
-   "mc-prop-conifer-a",
-   "mc-prop-street-tree-a",
-   "mc-prop-street-tree-b"
+   "mc-prop-kr-street-zelkova-s",
+   "mc-prop-kr-street-ginkgo-s",
+   "mc-prop-kr-street-pine",
+   "mc-prop-conifer-a"
   ],
   "tree": [
    "mc-prop-keyaki-a",
    "mc-prop-keyaki-b",
+   "mc-prop-kr-zelkova-a",
+   "mc-prop-kr-ginkgo-autumn",
+   "mc-prop-kr-cherry-spring",
    "mc-prop-ginkgo-big-a"
   ],
   "pole": [
@@ -1575,31 +1600,20 @@
    "mc-prop-pole-b"
   ],
   "parked": [
-   "mc-veh-car2-a",
-   "mc-veh-car2-a-black",
-   "mc-veh-car2-a-white",
-   "mc-veh-car2-a-navy",
-   "mc-veh-car2-c",
-   "mc-veh-car2-c-red",
-   "mc-veh-car2-c-beige",
-   "mc-veh-car2-c-green",
-   "mc-veh-car2-a-l",
-   "mc-veh-car2-c-white-l",
-   "mc-veh-car2-c-navy-l",
-   "mc-veh-taxi-b",
-   "mc-veh-car2-a-beige-l"
+   "mc-prop-kr-sedan-white-r",
+   "mc-prop-kr-sedan-black-l",
+   "mc-prop-kr-taxi-orange-r",
+   "mc-prop-kr-suv-navy-l",
+   "mc-prop-kr-porter-blue-r",
+   "mc-prop-kr-bongo-white-l",
+   "mc-prop-kr-hagwon-van-r",
+   "mc-prop-kr-parcel-truck-l"
   ],
   "parkedNose": [
-   "mc-veh-car-front-a",
-   "mc-veh-car-front-a-black",
-   "mc-veh-car-front-a-white",
-   "mc-veh-car-front-c",
-   "mc-veh-car-front-c-navy",
-   "mc-veh-car-front-c-red",
-   "mc-veh-car-back-a",
-   "mc-veh-car-back-b-white",
-   "mc-veh-car-back-c-beige",
-   "mc-veh-car-back-a-green"
+   "mc-prop-kr-suv-white-nose",
+   "mc-prop-kr-porter-nose",
+   "mc-prop-kr-sedan-gray-nose",
+   "mc-prop-kr-taxi-orange-nose"
   ],
   "stall": [
    "mc-prop-stall-a",

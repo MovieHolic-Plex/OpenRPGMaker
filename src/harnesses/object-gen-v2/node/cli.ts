@@ -188,7 +188,7 @@ for b in seed["batches"]:
             "height": im.height,
             "pixelSha256": p_sha,
             "fileSha256": f_sha,
-            "generatorScript": script_of.get(f"{b['id']}:{stem}"),
+            "generatorScript": s_it.get("generatorScript") or script_of.get(f"{b['id']}:{stem}"),
             "promptBrief": s_it.get("description") or s_it.get("name") or stem,
             "packRef": pack_ref,
         })

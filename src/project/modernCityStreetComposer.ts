@@ -151,9 +151,11 @@ function park(b: Board, r: () => number, x0: number, y0: number, x1: number, y1:
     const x = x0 + Math.floor(r() * Math.max(1, w - 4)), y = y0 + Math.floor(r() * Math.max(1, h - 5));
     if (b.prop("mc-prop-park-tree-a", x, y, ["park"], 1)) break;
   }
-  const trees = b.pal.kit("mc-prop-keyaki-a")
-    ? ["mc-prop-keyaki-a", "mc-prop-keyaki-b", "mc-prop-ginkgo-big-a", "mc-prop-blossom-a", "mc-prop-blossom-b", "mc-prop-conifer-a"]
-    : ["mc-prop-blossom-a", "mc-prop-blossom-b", "mc-prop-ginkgo-a", "mc-prop-ginkgo-b", "mc-prop-street-tree-a", "mc-prop-conifer-a"];
+  const trees = b.pal.kit("mc-prop-kr-zelkova-a")
+    ? ["mc-prop-keyaki-a", "mc-prop-keyaki-b", "mc-prop-kr-zelkova-a", "mc-prop-kr-ginkgo-autumn", "mc-prop-kr-cherry-spring", "mc-prop-conifer-a"]
+    : b.pal.kit("mc-prop-keyaki-a")
+      ? ["mc-prop-keyaki-a", "mc-prop-keyaki-b", "mc-prop-ginkgo-big-a", "mc-prop-blossom-a", "mc-prop-blossom-b", "mc-prop-conifer-a"]
+      : ["mc-prop-blossom-a", "mc-prop-blossom-b", "mc-prop-ginkgo-a", "mc-prop-ginkgo-b", "mc-prop-street-tree-a", "mc-prop-conifer-a"];
   let n = 0;
   for (let tries = 0; tries < 80 && n < Math.max(4, Math.floor(w * h / 28)); tries++) {
     const x = x0 + Math.floor(r() * (w - 1)), y = y0 + 2 + Math.floor(r() * Math.max(1, h - 3));
@@ -203,7 +205,10 @@ function roadsideVerge(b: Board, r: () => number, y0: number, y1: number) {
       if (kind === "garden") {
         const cx = lx0 + Math.floor((ix1 - lx0) / 2);
         for (let y = y0; y <= y1; y++) for (const X of [cx, cx + 1]) if (X <= ix1) paveAt(X, y);   // 보도에서 드는 오솔길
-        const big = h >= 6 ? ["mc-prop-park-tree-a", "mc-prop-keyaki-a", "mc-prop-keyaki-b", "mc-prop-ginkgo-big-a"] : h >= 5 ? ["mc-prop-keyaki-a", "mc-prop-keyaki-b", "mc-prop-ginkgo-big-a"] : ["mc-prop-blossom-a", "mc-prop-blossom-b", "mc-prop-ginkgo-a"];
+        const compactTrees = b.pal.kit("mc-prop-kr-street-zelkova-s")
+          ? ["mc-prop-kr-street-zelkova-s", "mc-prop-kr-street-ginkgo-s", "mc-prop-kr-street-pine"]
+          : ["mc-prop-blossom-a", "mc-prop-blossom-b", "mc-prop-ginkgo-a"];
+        const big = h >= 6 ? ["mc-prop-park-tree-a", "mc-prop-keyaki-a", "mc-prop-keyaki-b", ...(b.pal.kit("mc-prop-kr-zelkova-a") ? ["mc-prop-kr-zelkova-a", "mc-prop-kr-ginkgo-autumn", "mc-prop-kr-cherry-spring"] : ["mc-prop-ginkgo-big-a"])] : h >= 5 ? ["mc-prop-keyaki-a", "mc-prop-keyaki-b", ...(b.pal.kit("mc-prop-kr-zelkova-a") ? ["mc-prop-kr-zelkova-a", "mc-prop-kr-ginkgo-autumn", "mc-prop-kr-cherry-spring"] : ["mc-prop-ginkgo-big-a"])] : compactTrees;
         tryProp(big, lx0, cx - 1, y1, ["park"], 0);
         tryProp(big, cx + 2, ix1, y1, ["park"], 0);
         if (h >= 5) for (let X = lx0; X + 1 <= ix1; X += 2) if (X + 1 < cx || X > cx + 1) b.prop(pick(r, ["mc-prop-hedge-a", "mc-prop-hedge-b"]), X, y0, ["park"]);

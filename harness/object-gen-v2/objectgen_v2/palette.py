@@ -11,6 +11,22 @@ from PIL import Image
 
 TILE_SIZE = 16
 
+# Canonical 16px-grid urban vehicle & street-tree footprints anchored to:
+#   - 1-ton cargo truck `mc-prop-kr-porter-blue-r` (5x2 side, 2x3 nose)
+#   - Boulevard zelkova tree `mc-c-city-tree-keyaki` (3x4 boulevard, 2x3 sidewalk)
+URBAN_SCALE_CLASSES: dict[str, tuple[tuple[int, int], ...]] = {
+    "bike-side": ((2, 2),),
+    "bike-nose": ((1, 2),),
+    "car-side": ((4, 2),),
+    "car-nose": ((2, 3),),
+    "truck-side": ((5, 2),),
+    "truck-nose": ((2, 3),),
+    "bus-side": ((6, 2), (7, 3)),
+    "bus-nose": ((2, 4),),
+    "tree-sidewalk": ((2, 3),),
+    "tree-boulevard": ((3, 4),),
+}
+
 
 def _parse_hex(value: str) -> tuple[int, int, int] | None:
     s = value.strip()
@@ -55,11 +71,20 @@ def load_palette(path: str | Path) -> set[tuple[int, int, int]]:
 
 
 def pixel_sha256(path: str | Path) -> str:
-    """Compute canonical WxH + RGBA bytes SHA-256 matching OpenRPGMaker object-gate."""
-    im = Image.open(path).convert("RGBA")
+    """Compute canonical normalized WxH:RGBA SHA-256 matching OpenRPGMaker object-gate."""
+    rgba = Image.open(path).convert("RGBA")
+    alpha = rgba.getchannel("A")
+    box = alpha.getbbox()
+    if box is None:
+        norm = Image.new("RGBA", (0, 0))
+    else:
+        cropped = rgba.crop(box)
+        clear = Image.new("RGBA", cropped.size, (0, 0, 0, 0))
+        mask = cropped.getchannel("A").point(lambda a: 255 if a > 0 else 0)
+        norm = Image.composite(cropped, clear, mask)
     h = hashlib.sha256()
-    h.update(f"{im.width}x{im.height}\n".encode("ascii"))
-    h.update(im.tobytes())
+    h.update(f"{norm.width}x{norm.height}:".encode("ascii"))
+    h.update(norm.tobytes())
     return h.hexdigest()
 
 
@@ -103,6 +128,7 @@ def verify_sprite(
     forbid_pure_black: bool = False,
     max_oklab_dl: float | None = None,
     max_adj_dl: float | None = None,
+    urban_class: str | None = None,
 ) -> SpriteReport:
     p = Path(path)
     im = Image.open(p).convert("RGBA")
@@ -173,6 +199,15 @@ def verify_sprite(
         errors.append(f"oklab_dl_span={dl_span:.2f} exceeds max_oklab_dl={max_oklab_dl:.2f}")
     if max_adj_dl is not None and adj_dl > max_adj_dl:
         errors.append(f"adj_oklab_dl={adj_dl:.2f} exceeds max_adj_dl={max_adj_dl:.2f}")
+    if urban_class is not None:
+        allowed_dims = URBAN_SCALE_CLASSES.get(urban_class)
+        if allowed_dims is None:
+            errors.append(f"unknown urban_class={urban_class!r}")
+        elif w % tile_size == 0 and h % tile_size == 0:
+            tw, th = w // tile_size, h // tile_size
+            if (tw, th) not in allowed_dims:
+                fmt = " or ".join(f"{aw}x{ah}" for aw, ah in allowed_dims)
+                errors.append(f"urban_class={urban_class} requires {fmt} tiles, got {tw}x{th}")
 
     return SpriteReport(
         path=p,
