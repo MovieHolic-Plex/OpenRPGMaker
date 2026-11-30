@@ -3,7 +3,7 @@ import { eventCommandPickerSearchEntries, eventCommandPickerTabEntries, EVENT_CO
 import { type M2CommandPickerPage, M2_COMMAND_CATALOG, type M2CommandCatalogEntry } from "@/project/eventCommands/m2Catalog";
 import { COMMAND_PRESENTATION_DESCRIPTORS, commandPresentationDescriptor, commandPresentationGroupLabel } from "@/editor/eventCommands/commandPresentation";
 import { COMMAND_GUARANTEES } from "@/project/commandGuaranteeRegistry";
-import { mapScreenNativeSurfaceGroup, pickerPageForM2Command } from "@/project/eventCommands/m2PickerLayout";
+import { mapScreenNativeSurfaceGroup, pickerPageForM2Command, quickAuthoringNativeSurfaceGroup } from "@/project/eventCommands/m2PickerLayout";
 import { COMMAND_KINDS } from "@/project/commandKindRegistry";
 import type { Command } from "@/project/types";
 import { COMMAND_KIND_OPTIONS, PAGE_COMMAND_BUTTONS, commandKindLabel } from "@/editor/panels/eventEditor/options";
@@ -80,8 +80,11 @@ describe("commandPresentation", () => {
       for (const placement of EVENT_COMMAND_PICKER_NATIVE_ONLY_PLACEMENTS) {
         const descriptor = commandPresentationDescriptor(placement.kind);
         expect(placement.page).toBe(descriptor.page);
-        // 탭 3 저작면은 가족 라벨보다 정밀하다 — 조명·날씨 / 그림 / 화면 연출 헤딩을 kind 단위로 잡는다.
-        const surfaceGroup = placement.page === 3 ? mapScreenNativeSurfaceGroup(placement.kind) : undefined;
+        const surfaceGroup = placement.page === 1
+          ? quickAuthoringNativeSurfaceGroup(placement.kind)
+          : placement.page === 3
+            ? mapScreenNativeSurfaceGroup(placement.kind)
+            : undefined;
         expect(placement.group).toBe(surfaceGroup ?? commandPresentationGroupLabel(descriptor.group));
       }
     });
@@ -114,12 +117,21 @@ describe("eventEditorCommandLabels", () => {
     "fork",
     "setSwitch",
     "setVariable",
+    "setStringVariable",
     "timer",
     "advanceTime",
     "advanceCropGrowth",
     "setTime",
     "sleepUntilMorning",
     "inputNumber",
+    "inputText",
+    "readDocument",
+    "actionGauge",
+    "speechBubble",
+    "toastNotification",
+    "inspectHotspot",
+    "combinationLock",
+    "radialChoiceWheel",
     "inputWait",
     "label",
     "gotoLabel",
@@ -127,6 +139,10 @@ describe("eventEditorCommandLabels", () => {
     "breakLoop",
     "transfer",
     "moveEvent",
+    "pushPullObject",
+    "characterLeap",
+    "throwProjectile",
+    "visionCone",
     "setEventGraphicPattern",
     "changeTile",
     "callCommonEvent",
@@ -178,6 +194,12 @@ describe("eventEditorCommandLabels", () => {
     "setWeather",
     "showAnimation",
     "showEmote",
+    "floatingText",
+    "locationBanner",
+    "impactFrame",
+    "bossIntroCard",
+    "scrollingText",
+    "crisisCountdown",
     "showPicture",
     "erasePicture",
     "playAudio",

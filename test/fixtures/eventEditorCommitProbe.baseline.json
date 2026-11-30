@@ -98,6 +98,109 @@
   "commitCount": 3,
   "noCommitCount": 1
  },
+ "inputText": {
+  "probes": {
+   "input-text-var-id-input": "replaceCommand {\"allowCancel\":true,\"kind\":\"inputText\",\"maxLength\":16,\"prompt\":\"암호를 입력하세요\",\"stringVariableId\":\"__p_2a2521__\"}",
+   "input-text-prompt-input": "replaceCommand {\"allowCancel\":true,\"kind\":\"inputText\",\"maxLength\":16,\"prompt\":\"__p_156028__\",\"stringVariableId\":\"str_var_1\"}",
+   "input-text-placeholder-input": "replaceCommand {\"allowCancel\":true,\"kind\":\"inputText\",\"maxLength\":16,\"placeholder\":\"__p_550e4f__\",\"prompt\":\"암호를 입력하세요\",\"stringVariableId\":\"str_var_1\"}",
+   "input-text-default-input": "replaceCommand {\"allowCancel\":true,\"defaultValue\":\"__p_3df22b__\",\"kind\":\"inputText\",\"maxLength\":16,\"prompt\":\"암호를 입력하세요\",\"stringVariableId\":\"str_var_1\"}",
+   "input-text-max-length-input": "replaceCommand {\"allowCancel\":true,\"kind\":\"inputText\",\"maxLength\":64,\"prompt\":\"암호를 입력하세요\",\"stringVariableId\":\"str_var_1\"}",
+   "input-text-allow-cancel-select": "replaceCommand {\"allowCancel\":false,\"kind\":\"inputText\",\"maxLength\":16,\"prompt\":\"암호를 입력하세요\",\"stringVariableId\":\"str_var_1\"}",
+   "input-text-cancel-switch>select#0": "replaceCommand {\"allowCancel\":true,\"cancelSwitchId\":\"switch_shared_relay_tide\",\"kind\":\"inputText\",\"maxLength\":16,\"prompt\":\"암호를 입력하세요\",\"stringVariableId\":\"str_var_1\"}"
+  },
+  "probeCount": 7,
+  "commitCount": 7,
+  "noCommitCount": 0
+ },
+ "readDocument": {
+  "probes": {
+   "read-document-title-input": "replaceCommand {\"kind\":\"readDocument\",\"pages\":[\"첫 페이지\"],\"style\":\"parchment\",\"title\":\"__p_8547fa__\"}",
+   "read-document-subtitle-input": "replaceCommand {\"kind\":\"readDocument\",\"pages\":[\"첫 페이지\"],\"style\":\"parchment\",\"subtitle\":\"__p_f95f8f__\",\"title\":\"낡은 일지\"}",
+   "read-document-style-select": "replaceCommand {\"kind\":\"readDocument\",\"pages\":[\"첫 페이지\"],\"style\":\"terminal\",\"title\":\"낡은 일지\"}",
+   "read-document-pages-textarea": "replaceCommand {\"kind\":\"readDocument\",\"pages\":[\"__p_0717a7__\"],\"style\":\"parchment\",\"title\":\"낡은 일지\"}"
+  },
+  "probeCount": 4,
+  "commitCount": 4,
+  "noCommitCount": 0
+ },
+ "actionGauge": {
+  "probes": {
+   "action-gauge-label-input": "replaceCommand {\"allowCancel\":true,\"durationMs\":1500,\"kind\":\"actionGauge\",\"label\":\"__p_611282__\",\"style\":\"gather\"}",
+   "action-gauge-style-select": "replaceCommand {\"allowCancel\":true,\"durationMs\":1500,\"kind\":\"actionGauge\",\"label\":\"약초 채집 중...\",\"style\":\"pray\"}",
+   "action-gauge-duration-input": "replaceCommand {\"allowCancel\":true,\"durationMs\":7507,\"kind\":\"actionGauge\",\"label\":\"약초 채집 중...\",\"style\":\"gather\"}",
+   "action-gauge-allow-cancel-select": "replaceCommand {\"allowCancel\":false,\"durationMs\":1500,\"kind\":\"actionGauge\",\"label\":\"약초 채집 중...\",\"style\":\"gather\"}",
+   "action-gauge-result-switch>select#0": "replaceCommand {\"allowCancel\":true,\"durationMs\":1500,\"kind\":\"actionGauge\",\"label\":\"약초 채집 중...\",\"resultSwitchId\":\"switch_shared_relay_tide\",\"style\":\"gather\"}"
+  },
+  "probeCount": 5,
+  "commitCount": 5,
+  "noCommitCount": 0
+ },
+ "speechBubble": {
+  "probes": {
+   "speech-bubble-text-input": "replaceCommand {\"durationMs\":1800,\"kind\":\"speechBubble\",\"mood\":\"normal\",\"target\":{\"eventId\":\"\"},\"text\":\"__p_f78dce__\"}",
+   "speech-bubble-mood-select": "replaceCommand {\"durationMs\":1800,\"kind\":\"speechBubble\",\"mood\":\"thought\",\"target\":{\"eventId\":\"\"},\"text\":\"거기 누구냐!\"}",
+   "speech-bubble-target-select": "replaceCommand {\"durationMs\":1800,\"kind\":\"speechBubble\",\"mood\":\"normal\",\"target\":{\"x\":0,\"y\":0},\"text\":\"거기 누구냐!\"}",
+   "speech-bubble-event-id-input": "replaceCommand {\"durationMs\":1800,\"kind\":\"speechBubble\",\"mood\":\"normal\",\"target\":{\"eventId\":\"\"},\"text\":\"거기 누구냐!\"}",
+   "speech-bubble-x-input": "replaceCommand {\"durationMs\":1800,\"kind\":\"speechBubble\",\"mood\":\"normal\",\"target\":{\"eventId\":\"\"},\"text\":\"거기 누구냐!\"}",
+   "speech-bubble-y-input": "replaceCommand {\"durationMs\":1800,\"kind\":\"speechBubble\",\"mood\":\"normal\",\"target\":{\"eventId\":\"\"},\"text\":\"거기 누구냐!\"}",
+   "speech-bubble-duration-input": "replaceCommand {\"durationMs\":7524,\"kind\":\"speechBubble\",\"mood\":\"normal\",\"target\":{\"eventId\":\"\"},\"text\":\"거기 누구냐!\"}",
+   "speech-bubble-wait-select": "replaceCommand {\"durationMs\":1800,\"kind\":\"speechBubble\",\"mood\":\"normal\",\"target\":{\"eventId\":\"\"},\"text\":\"거기 누구냐!\",\"wait\":true}"
+  },
+  "probeCount": 8,
+  "commitCount": 8,
+  "noCommitCount": 0
+ },
+ "inspectHotspot": {
+  "probes": {
+   "inspect-hotspot-title-input": "replaceCommand {\"allowCancel\":true,\"hotspots\":[{\"clueText\":\"열쇠 자국이 있다.\",\"label\":\"책상 서랍\",\"x\":32,\"y\":48}],\"kind\":\"inspectHotspot\",\"title\":\"__p_920845__\"}",
+   "inspect-hotspot-subtitle-input": "replaceCommand {\"allowCancel\":true,\"hotspots\":[{\"clueText\":\"열쇠 자국이 있다.\",\"label\":\"책상 서랍\",\"x\":32,\"y\":48}],\"kind\":\"inspectHotspot\",\"subtitle\":\"__p_0b8ef8__\",\"title\":\"현장 조사\"}",
+   "inspect-hotspot-items-textarea": "replaceCommand {\"allowCancel\":true,\"hotspots\":[{\"clueText\":\"__p_e3b5a5__을(를) 살펴보았다.\",\"label\":\"__p_e3b5a5__\",\"x\":5,\"y\":32}],\"kind\":\"inspectHotspot\",\"title\":\"현장 조사\"}",
+   "inspect-hotspot-allow-cancel-select": "replaceCommand {\"allowCancel\":false,\"hotspots\":[{\"clueText\":\"열쇠 자국이 있다.\",\"label\":\"책상 서랍\",\"x\":32,\"y\":48}],\"kind\":\"inspectHotspot\",\"title\":\"현장 조사\"}",
+   "inspect-hotspot-completed-switch>select#0": "replaceCommand {\"allowCancel\":true,\"completedSwitchId\":\"switch_shared_relay_tide\",\"hotspots\":[{\"clueText\":\"열쇠 자국이 있다.\",\"label\":\"책상 서랍\",\"x\":32,\"y\":48}],\"kind\":\"inspectHotspot\",\"title\":\"현장 조사\"}"
+  },
+  "probeCount": 5,
+  "commitCount": 5,
+  "noCommitCount": 0
+ },
+ "combinationLock": {
+  "probes": {
+   "combination-lock-prompt-input": "replaceCommand {\"allowCancel\":true,\"answer\":\"739\",\"kind\":\"combinationLock\",\"mode\":\"digits\",\"prompt\":\"__p_45dccc__\"}",
+   "combination-lock-mode-select": "replaceCommand {\"allowCancel\":true,\"answer\":\"적청녹\",\"kind\":\"combinationLock\",\"mode\":\"gems\",\"prompt\":\"다이얼을 맞추세요\"}",
+   "combination-lock-answer-input": "replaceCommand {\"allowCancel\":true,\"answer\":\"56056\",\"kind\":\"combinationLock\",\"mode\":\"digits\",\"prompt\":\"다이얼을 맞추세요\"}",
+   "combination-lock-cancel-select": "replaceCommand {\"allowCancel\":false,\"answer\":\"739\",\"kind\":\"combinationLock\",\"mode\":\"digits\",\"prompt\":\"다이얼을 맞추세요\"}",
+   "combination-lock-success-switch>select#0": "replaceCommand {\"allowCancel\":true,\"answer\":\"739\",\"kind\":\"combinationLock\",\"mode\":\"digits\",\"prompt\":\"다이얼을 맞추세요\",\"successSwitchId\":\"switch_shared_relay_tide\"}"
+  },
+  "probeCount": 5,
+  "commitCount": 5,
+  "noCommitCount": 0
+ },
+ "radialChoiceWheel": {
+  "probes": {
+   "radial-wheel-prompt-input": "replaceCommand {\"allowCancel\":true,\"kind\":\"radialChoiceWheel\",\"prompt\":\"__p_7abdb4__\",\"rightLabel\":\"밀기\",\"upLabel\":\"조사\",\"variableId\":\"var1\"}",
+   "radial-wheel-up-input": "replaceCommand {\"allowCancel\":true,\"kind\":\"radialChoiceWheel\",\"prompt\":\"행동 선택\",\"rightLabel\":\"밀기\",\"upLabel\":\"__p_b36f54__\",\"variableId\":\"var1\"}",
+   "radial-wheel-right-input": "replaceCommand {\"allowCancel\":true,\"kind\":\"radialChoiceWheel\",\"prompt\":\"행동 선택\",\"rightLabel\":\"__p_78d8e9__\",\"upLabel\":\"조사\",\"variableId\":\"var1\"}",
+   "radial-wheel-down-input": "replaceCommand {\"allowCancel\":true,\"downLabel\":\"__p_83682d__\",\"kind\":\"radialChoiceWheel\",\"prompt\":\"행동 선택\",\"rightLabel\":\"밀기\",\"upLabel\":\"조사\",\"variableId\":\"var1\"}",
+   "radial-wheel-left-input": "replaceCommand {\"allowCancel\":true,\"kind\":\"radialChoiceWheel\",\"leftLabel\":\"__p_6bc304__\",\"prompt\":\"행동 선택\",\"rightLabel\":\"밀기\",\"upLabel\":\"조사\",\"variableId\":\"var1\"}",
+   "radial-wheel-variable>select#0": "replaceCommand {\"allowCancel\":true,\"kind\":\"radialChoiceWheel\",\"prompt\":\"행동 선택\",\"rightLabel\":\"밀기\",\"upLabel\":\"조사\",\"variableId\":\"var_0020\"}",
+   "radial-wheel-cancel-select": "replaceCommand {\"allowCancel\":false,\"kind\":\"radialChoiceWheel\",\"prompt\":\"행동 선택\",\"rightLabel\":\"밀기\",\"upLabel\":\"조사\",\"variableId\":\"var1\"}"
+  },
+  "probeCount": 7,
+  "commitCount": 7,
+  "noCommitCount": 0
+ },
+ "toastNotification": {
+  "probes": {
+   "toast-notification-title-input": "replaceCommand {\"durationMs\":2000,\"kind\":\"toastNotification\",\"title\":\"__p_7b1e3c__\",\"tone\":\"item\"}",
+   "toast-notification-subtitle-input": "replaceCommand {\"durationMs\":2000,\"kind\":\"toastNotification\",\"subtitle\":\"__p_8e3ed2__\",\"title\":\"단서 획득!\",\"tone\":\"item\"}",
+   "toast-notification-tone-select": "replaceCommand {\"durationMs\":2000,\"kind\":\"toastNotification\",\"title\":\"단서 획득!\",\"tone\":\"warning\"}",
+   "toast-notification-duration-input": "replaceCommand x2 {\"durationMs\":7723,\"kind\":\"toastNotification\",\"title\":\"단서 획득!\",\"tone\":\"item\"}",
+   "toast-notification-gold-input": "replaceCommand x2 {\"durationMs\":2000,\"grantGold\":913161,\"kind\":\"toastNotification\",\"title\":\"단서 획득!\",\"tone\":\"item\"}",
+   "toast-notification-wait-select": "replaceCommand {\"durationMs\":2000,\"kind\":\"toastNotification\",\"title\":\"단서 획득!\",\"tone\":\"item\",\"wait\":true}"
+  },
+  "probeCount": 6,
+  "commitCount": 6,
+  "noCommitCount": 0
+ },
  "label": {
   "probes": {
    "event-command-label-name": "replaceCommand {\"kind\":\"label\",\"name\":\"__p_f60b5a__\"}"
@@ -148,6 +251,16 @@
   },
   "probeCount": 5,
   "commitCount": 5,
+  "noCommitCount": 0
+ },
+ "setStringVariable": {
+  "probes": {
+   "set-string-variable-id-input": "replaceCommand {\"kind\":\"setStringVariable\",\"op\":\"=\",\"stringVariableId\":\"__p_41043a__\",\"value\":\"암호정답\"}",
+   "set-string-variable-op-select": "replaceCommand {\"kind\":\"setStringVariable\",\"op\":\"clear\",\"stringVariableId\":\"str_var_1\"}",
+   "set-string-variable-value-input": "replaceCommand {\"kind\":\"setStringVariable\",\"op\":\"=\",\"stringVariableId\":\"str_var_1\",\"value\":\"__p_7da2d2__\"}"
+  },
+  "probeCount": 3,
+  "commitCount": 3,
   "noCommitCount": 0
  },
  "timer": {
@@ -233,6 +346,71 @@
   "probeCount": 18,
   "commitCount": 5,
   "noCommitCount": 13
+ },
+ "pushPullObject": {
+  "probes": {
+   "push-pull-mode-select": "replaceCommand {\"direction\":\"fromPlayer\",\"kind\":\"pushPullObject\",\"mode\":\"pull\",\"passabilityCheck\":true,\"speed\":3,\"steps\":1,\"wait\":true}",
+   "push-pull-direction-select": "replaceCommand {\"direction\":\"left\",\"kind\":\"pushPullObject\",\"mode\":\"push\",\"passabilityCheck\":true,\"speed\":3,\"steps\":1,\"wait\":true}",
+   "push-pull-event-id-input": "replaceCommand {\"direction\":\"fromPlayer\",\"kind\":\"pushPullObject\",\"mode\":\"push\",\"passabilityCheck\":true,\"speed\":3,\"steps\":1,\"targetEventId\":\"__p_88382d__\",\"wait\":true}",
+   "push-pull-steps-input": "replaceCommand {\"direction\":\"fromPlayer\",\"kind\":\"pushPullObject\",\"mode\":\"push\",\"passabilityCheck\":true,\"speed\":3,\"steps\":8,\"wait\":true}",
+   "push-pull-speed-input": "replaceCommand {\"direction\":\"fromPlayer\",\"kind\":\"pushPullObject\",\"mode\":\"push\",\"passabilityCheck\":true,\"speed\":6,\"steps\":1,\"wait\":true}",
+   "push-pull-passability-select": "replaceCommand {\"direction\":\"fromPlayer\",\"kind\":\"pushPullObject\",\"mode\":\"push\",\"passabilityCheck\":false,\"speed\":3,\"steps\":1,\"wait\":true}",
+   "push-pull-success-switch>select#0": "replaceCommand {\"direction\":\"fromPlayer\",\"kind\":\"pushPullObject\",\"mode\":\"push\",\"passabilityCheck\":true,\"speed\":3,\"steps\":1,\"successSwitchId\":\"switch_shared_relay_tide\",\"wait\":true}",
+   "push-pull-goal-enable-select": "replaceCommand {\"direction\":\"fromPlayer\",\"goalX\":0,\"goalY\":0,\"kind\":\"pushPullObject\",\"mode\":\"push\",\"passabilityCheck\":true,\"speed\":3,\"steps\":1,\"wait\":true}",
+   "push-pull-goal-x-input": "replaceCommand {\"direction\":\"fromPlayer\",\"kind\":\"pushPullObject\",\"mode\":\"push\",\"passabilityCheck\":true,\"speed\":3,\"steps\":1,\"wait\":true}",
+   "push-pull-goal-y-input": "replaceCommand {\"direction\":\"fromPlayer\",\"kind\":\"pushPullObject\",\"mode\":\"push\",\"passabilityCheck\":true,\"speed\":3,\"steps\":1,\"wait\":true}",
+   "push-pull-goal-switch>select#0": "replaceCommand {\"direction\":\"fromPlayer\",\"kind\":\"pushPullObject\",\"mode\":\"push\",\"passabilityCheck\":true,\"speed\":3,\"steps\":1,\"wait\":true}",
+   "push-pull-wait-select": "replaceCommand {\"direction\":\"fromPlayer\",\"kind\":\"pushPullObject\",\"mode\":\"push\",\"passabilityCheck\":true,\"speed\":3,\"steps\":1,\"wait\":false}"
+  },
+  "probeCount": 12,
+  "commitCount": 12,
+  "noCommitCount": 0
+ },
+ "characterLeap": {
+  "probes": {
+   "character-leap-target-select": "replaceCommand {\"durationMs\":360,\"dustEffect\":true,\"dx\":2,\"dy\":0,\"heightPx\":20,\"kind\":\"characterLeap\",\"passabilityCheck\":true,\"target\":{\"eventId\":\"ev_target\"},\"wait\":true}",
+   "character-leap-event-id-input": "replaceCommand x2 {\"durationMs\":360,\"dustEffect\":true,\"dx\":2,\"dy\":0,\"heightPx\":20,\"kind\":\"characterLeap\",\"passabilityCheck\":true,\"target\":\"player\",\"wait\":true}",
+   "character-leap-dx-input": "replaceCommand x2 {\"durationMs\":360,\"dustEffect\":true,\"dx\":-8,\"dy\":0,\"heightPx\":20,\"kind\":\"characterLeap\",\"passabilityCheck\":true,\"target\":\"player\",\"wait\":true}",
+   "character-leap-dy-input": "replaceCommand x2 {\"durationMs\":360,\"dustEffect\":true,\"dx\":2,\"dy\":2,\"heightPx\":20,\"kind\":\"characterLeap\",\"passabilityCheck\":true,\"target\":\"player\",\"wait\":true}",
+   "character-leap-height-input": "replaceCommand x2 {\"durationMs\":360,\"dustEffect\":true,\"dx\":2,\"dy\":0,\"heightPx\":17,\"kind\":\"characterLeap\",\"passabilityCheck\":true,\"target\":\"player\",\"wait\":true}",
+   "character-leap-duration-input": "replaceCommand x2 {\"durationMs\":1121,\"dustEffect\":true,\"dx\":2,\"dy\":0,\"heightPx\":20,\"kind\":\"characterLeap\",\"passabilityCheck\":true,\"target\":\"player\",\"wait\":true}",
+   "character-leap-dust-select": "replaceCommand {\"durationMs\":360,\"dustEffect\":false,\"dx\":2,\"dy\":0,\"heightPx\":20,\"kind\":\"characterLeap\",\"passabilityCheck\":true,\"target\":\"player\",\"wait\":true}",
+   "character-leap-wait-select": "replaceCommand {\"durationMs\":360,\"dustEffect\":true,\"dx\":2,\"dy\":0,\"heightPx\":20,\"kind\":\"characterLeap\",\"passabilityCheck\":true,\"target\":\"player\",\"wait\":false}"
+  },
+  "probeCount": 8,
+  "commitCount": 8,
+  "noCommitCount": 0
+ },
+ "throwProjectile": {
+  "probes": {
+   "throw-projectile-style-select": "replaceCommand {\"arcHeightPx\":18,\"durationMs\":360,\"from\":{\"eventId\":\"\"},\"kind\":\"throwProjectile\",\"style\":\"gift\",\"to\":\"player\",\"wait\":true}",
+   "throw-projectile-from-select": "replaceCommand {\"arcHeightPx\":18,\"durationMs\":360,\"from\":{\"eventId\":\"ev_src\"},\"kind\":\"throwProjectile\",\"style\":\"arrow\",\"to\":\"player\",\"wait\":true}",
+   "throw-projectile-from-event-input": "replaceCommand x2 {\"arcHeightPx\":18,\"durationMs\":360,\"from\":{\"eventId\":\"\"},\"kind\":\"throwProjectile\",\"style\":\"arrow\",\"to\":\"player\",\"wait\":true}",
+   "throw-projectile-to-select": "replaceCommand {\"arcHeightPx\":18,\"durationMs\":360,\"from\":{\"eventId\":\"\"},\"kind\":\"throwProjectile\",\"style\":\"arrow\",\"to\":{\"x\":8,\"y\":5},\"wait\":true}",
+   "throw-projectile-to-event-input": "replaceCommand x2 {\"arcHeightPx\":18,\"durationMs\":360,\"from\":{\"eventId\":\"\"},\"kind\":\"throwProjectile\",\"style\":\"arrow\",\"to\":\"player\",\"wait\":true}",
+   "throw-projectile-x-input": "replaceCommand x2 {\"arcHeightPx\":18,\"durationMs\":360,\"from\":{\"eventId\":\"\"},\"kind\":\"throwProjectile\",\"style\":\"arrow\",\"to\":\"player\",\"wait\":true}",
+   "throw-projectile-y-input": "replaceCommand x2 {\"arcHeightPx\":18,\"durationMs\":360,\"from\":{\"eventId\":\"\"},\"kind\":\"throwProjectile\",\"style\":\"arrow\",\"to\":\"player\",\"wait\":true}",
+   "throw-projectile-arc-input": "replaceCommand x2 {\"arcHeightPx\":39,\"durationMs\":360,\"from\":{\"eventId\":\"\"},\"kind\":\"throwProjectile\",\"style\":\"arrow\",\"to\":\"player\",\"wait\":true}",
+   "throw-projectile-duration-input": "replaceCommand x2 {\"arcHeightPx\":18,\"durationMs\":1473,\"from\":{\"eventId\":\"\"},\"kind\":\"throwProjectile\",\"style\":\"arrow\",\"to\":\"player\",\"wait\":true}",
+   "throw-projectile-hit-switch>select#0": "replaceCommand {\"arcHeightPx\":18,\"durationMs\":360,\"from\":{\"eventId\":\"\"},\"hitSwitchId\":\"switch_shared_relay_tide\",\"kind\":\"throwProjectile\",\"style\":\"arrow\",\"to\":\"player\",\"wait\":true}",
+   "throw-projectile-wait-select": "replaceCommand {\"arcHeightPx\":18,\"durationMs\":360,\"from\":{\"eventId\":\"\"},\"kind\":\"throwProjectile\",\"style\":\"arrow\",\"to\":\"player\",\"wait\":false}"
+  },
+  "probeCount": 11,
+  "commitCount": 11,
+  "noCommitCount": 0
+ },
+ "visionCone": {
+  "probes": {
+   "vision-cone-mode-select": "replaceCommand {\"kind\":\"visionCone\",\"mode\":\"disable\"}",
+   "vision-cone-event-input": "replaceCommand x2 {\"angleDeg\":70,\"color\":\"amber\",\"kind\":\"visionCone\",\"mode\":\"enable\",\"rangeTiles\":4,\"targetEventId\":\"__p_4d78f7__\"}",
+   "vision-cone-range-input": "replaceCommand x2 {\"angleDeg\":70,\"color\":\"amber\",\"kind\":\"visionCone\",\"mode\":\"enable\",\"rangeTiles\":7}",
+   "vision-cone-angle-input": "replaceCommand x2 {\"angleDeg\":135,\"color\":\"amber\",\"kind\":\"visionCone\",\"mode\":\"enable\",\"rangeTiles\":4}",
+   "vision-cone-color-select": "replaceCommand {\"angleDeg\":70,\"color\":\"cyan\",\"kind\":\"visionCone\",\"mode\":\"enable\",\"rangeTiles\":4}",
+   "vision-cone-detected-switch>select#0": "replaceCommand {\"angleDeg\":70,\"color\":\"amber\",\"detectedSwitchId\":\"switch_shared_relay_tide\",\"kind\":\"visionCone\",\"mode\":\"enable\",\"rangeTiles\":4}"
+  },
+  "probeCount": 6,
+  "commitCount": 6,
+  "noCommitCount": 0
  },
  "setEventGraphicPattern": {
   "probes": {
@@ -666,6 +844,84 @@
   },
   "probeCount": 3,
   "commitCount": 3,
+  "noCommitCount": 0
+ },
+ "floatingText": {
+  "probes": {
+   "floating-text-input": "replaceCommand {\"durationMs\":1200,\"kind\":\"floatingText\",\"target\":{\"eventId\":\"\"},\"text\":\"__p_b97a00__\",\"tone\":\"reward\"}",
+   "floating-text-tone-select": "replaceCommand {\"durationMs\":1200,\"kind\":\"floatingText\",\"target\":{\"eventId\":\"\"},\"text\":\"+1 약초\",\"tone\":\"heal\"}",
+   "floating-text-target-select": "replaceCommand {\"durationMs\":1200,\"kind\":\"floatingText\",\"target\":{\"x\":0,\"y\":0},\"text\":\"+1 약초\",\"tone\":\"reward\"}",
+   "floating-text-event-id-input": "replaceCommand {\"durationMs\":1200,\"kind\":\"floatingText\",\"target\":{\"eventId\":\"\"},\"text\":\"+1 약초\",\"tone\":\"reward\"}",
+   "floating-text-x-input": "replaceCommand {\"durationMs\":1200,\"kind\":\"floatingText\",\"target\":{\"eventId\":\"\"},\"text\":\"+1 약초\",\"tone\":\"reward\"}",
+   "floating-text-y-input": "replaceCommand {\"durationMs\":1200,\"kind\":\"floatingText\",\"target\":{\"eventId\":\"\"},\"text\":\"+1 약초\",\"tone\":\"reward\"}",
+   "floating-text-duration-input": "replaceCommand {\"durationMs\":7256,\"kind\":\"floatingText\",\"target\":{\"eventId\":\"\"},\"text\":\"+1 약초\",\"tone\":\"reward\"}",
+   "floating-text-wait-select": "replaceCommand {\"durationMs\":1200,\"kind\":\"floatingText\",\"target\":{\"eventId\":\"\"},\"text\":\"+1 약초\",\"tone\":\"reward\",\"wait\":true}"
+  },
+  "probeCount": 8,
+  "commitCount": 8,
+  "noCommitCount": 0
+ },
+ "locationBanner": {
+  "probes": {
+   "location-banner-eyebrow-input": "replaceCommand {\"durationMs\":2400,\"eyebrow\":\"__p_403895__\",\"kind\":\"locationBanner\",\"theme\":\"classic\",\"title\":\"버들항\"}",
+   "location-banner-title-input": "replaceCommand {\"durationMs\":2400,\"eyebrow\":\"제1장\",\"kind\":\"locationBanner\",\"theme\":\"classic\",\"title\":\"__p_cc7258__\"}",
+   "location-banner-subtitle-input": "replaceCommand {\"durationMs\":2400,\"eyebrow\":\"제1장\",\"kind\":\"locationBanner\",\"subtitle\":\"__p_355fa0__\",\"theme\":\"classic\",\"title\":\"버들항\"}",
+   "location-banner-theme-select": "replaceCommand {\"durationMs\":2400,\"eyebrow\":\"제1장\",\"kind\":\"locationBanner\",\"theme\":\"minimal\",\"title\":\"버들항\"}",
+   "location-banner-duration-input": "replaceCommand {\"durationMs\":7468,\"eyebrow\":\"제1장\",\"kind\":\"locationBanner\",\"theme\":\"classic\",\"title\":\"버들항\"}",
+   "location-banner-wait-select": "replaceCommand {\"durationMs\":2400,\"eyebrow\":\"제1장\",\"kind\":\"locationBanner\",\"theme\":\"classic\",\"title\":\"버들항\",\"wait\":true}"
+  },
+  "probeCount": 6,
+  "commitCount": 6,
+  "noCommitCount": 0
+ },
+ "impactFrame": {
+  "probes": {
+   "impact-frame-preset-select": "replaceCommand x2 {\"durationMs\":420,\"flashColor\":\"yellow\",\"hitstopMs\":140,\"kind\":\"impactFrame\",\"preset\":\"lightning\",\"shakeIntensity\":7,\"wait\":true}",
+   "impact-frame-flash-select": "replaceCommand {\"durationMs\":320,\"flashColor\":\"none\",\"hitstopMs\":110,\"kind\":\"impactFrame\",\"preset\":\"hit\",\"shakeIntensity\":6,\"wait\":true}",
+   "impact-frame-hitstop-input": "replaceCommand {\"durationMs\":320,\"flashColor\":\"white\",\"hitstopMs\":600,\"kind\":\"impactFrame\",\"preset\":\"hit\",\"shakeIntensity\":6,\"wait\":true}",
+   "impact-frame-shake-input": "replaceCommand {\"durationMs\":320,\"flashColor\":\"white\",\"hitstopMs\":110,\"kind\":\"impactFrame\",\"preset\":\"hit\",\"shakeIntensity\":12,\"wait\":true}",
+   "impact-frame-duration-input": "replaceCommand {\"durationMs\":3000,\"flashColor\":\"white\",\"hitstopMs\":110,\"kind\":\"impactFrame\",\"preset\":\"hit\",\"shakeIntensity\":6,\"wait\":true}",
+   "impact-frame-wait-select": "replaceCommand {\"durationMs\":320,\"flashColor\":\"white\",\"hitstopMs\":110,\"kind\":\"impactFrame\",\"preset\":\"hit\",\"shakeIntensity\":6,\"wait\":false}"
+  },
+  "probeCount": 6,
+  "commitCount": 6,
+  "noCommitCount": 0
+ },
+ "bossIntroCard": {
+  "probes": {
+   "boss-intro-epithet-input": "replaceCommand {\"durationMs\":2200,\"epithet\":\"__p_806f5a__\",\"kind\":\"bossIntroCard\",\"theme\":\"boss\",\"title\":\"크라켄 로드\",\"wait\":true}",
+   "boss-intro-title-input": "replaceCommand {\"durationMs\":2200,\"epithet\":\"심연의 파수꾼\",\"kind\":\"bossIntroCard\",\"theme\":\"boss\",\"title\":\"__p_ee6dc2__\",\"wait\":true}",
+   "boss-intro-subtitle-input": "replaceCommand {\"durationMs\":2200,\"epithet\":\"심연의 파수꾼\",\"kind\":\"bossIntroCard\",\"subtitle\":\"__p_a56ade__\",\"theme\":\"boss\",\"title\":\"크라켄 로드\",\"wait\":true}",
+   "boss-intro-theme-select": "replaceCommand {\"durationMs\":2200,\"epithet\":\"심연의 파수꾼\",\"kind\":\"bossIntroCard\",\"theme\":\"duel\",\"title\":\"크라켄 로드\",\"wait\":true}",
+   "boss-intro-duration-input": "replaceCommand x2 {\"durationMs\":3303,\"epithet\":\"심연의 파수꾼\",\"kind\":\"bossIntroCard\",\"theme\":\"boss\",\"title\":\"크라켄 로드\",\"wait\":true}",
+   "boss-intro-wait-select": "replaceCommand {\"durationMs\":2200,\"epithet\":\"심연의 파수꾼\",\"kind\":\"bossIntroCard\",\"theme\":\"boss\",\"title\":\"크라켄 로드\",\"wait\":false}"
+  },
+  "probeCount": 6,
+  "commitCount": 6,
+  "noCommitCount": 0
+ },
+ "scrollingText": {
+  "probes": {
+   "scrolling-text-heading-input": "replaceCommand {\"backdrop\":\"dim\",\"body\":\"안개 너머로 항해가 시작되었다.\",\"heading\":\"__p_8b5e35__\",\"kind\":\"scrollingText\",\"skippable\":true,\"speedPxPerSec\":36}",
+   "scrolling-text-body-textarea": "replaceCommand {\"backdrop\":\"dim\",\"body\":\"__p_1ef402__\",\"heading\":\"제1장\",\"kind\":\"scrollingText\",\"skippable\":true,\"speedPxPerSec\":36}",
+   "scrolling-text-backdrop-select": "replaceCommand {\"backdrop\":\"transparent\",\"body\":\"안개 너머로 항해가 시작되었다.\",\"heading\":\"제1장\",\"kind\":\"scrollingText\",\"skippable\":true,\"speedPxPerSec\":36}",
+   "scrolling-text-speed-input": "replaceCommand x2 {\"backdrop\":\"dim\",\"body\":\"안개 너머로 항해가 시작되었다.\",\"heading\":\"제1장\",\"kind\":\"scrollingText\",\"skippable\":true,\"speedPxPerSec\":18}",
+   "scrolling-text-skippable-select": "replaceCommand {\"backdrop\":\"dim\",\"body\":\"안개 너머로 항해가 시작되었다.\",\"heading\":\"제1장\",\"kind\":\"scrollingText\",\"skippable\":false,\"speedPxPerSec\":36}"
+  },
+  "probeCount": 5,
+  "commitCount": 5,
+  "noCommitCount": 0
+ },
+ "crisisCountdown": {
+  "probes": {
+   "crisis-countdown-mode-select": "replaceCommand {\"kind\":\"crisisCountdown\",\"mode\":\"stop\"}",
+   "crisis-countdown-label-input": "replaceCommand {\"durationSec\":45,\"kind\":\"crisisCountdown\",\"label\":\"__p_f3369a__\",\"mode\":\"start\",\"style\":\"danger\"}",
+   "crisis-countdown-duration-input": "replaceCommand x2 {\"durationSec\":8,\"kind\":\"crisisCountdown\",\"label\":\"신전 붕괴까지\",\"mode\":\"start\",\"style\":\"danger\"}",
+   "crisis-countdown-style-select": "replaceCommand {\"durationSec\":45,\"kind\":\"crisisCountdown\",\"label\":\"신전 붕괴까지\",\"mode\":\"start\",\"style\":\"stealth\"}",
+   "crisis-countdown-expire-switch>select#0": "replaceCommand {\"durationSec\":45,\"expireSwitchId\":\"switch_shared_relay_tide\",\"kind\":\"crisisCountdown\",\"label\":\"신전 붕괴까지\",\"mode\":\"start\",\"style\":\"danger\"}"
+  },
+  "probeCount": 5,
+  "commitCount": 5,
   "noCommitCount": 0
  },
  "showPicture": {

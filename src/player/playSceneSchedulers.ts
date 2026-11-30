@@ -5,6 +5,21 @@ import { queueScheduledBattle, resumeScheduledBattle } from "./scheduledBattle";
 import { isRuntimeEventIdle } from "@/player/runtimeConditionWait";
 import { showSceneEmote } from "@/player/playSceneEmotes";
 import {
+  playImpactFrame,
+  playLocationBannerOverlay,
+  playPushPullObject,
+  playSpeechBubble,
+} from "@/player/playSceneExpansionRuntime";
+import {
+  applyCrisisCountdownStep,
+  applyVisionConeStep,
+  playBossIntroOverlay,
+  playCharacterLeap,
+  playThrowProjectile,
+  playToastNotificationOverlay,
+} from "@/player/playSceneExpansionRuntimeV3";
+import { showSceneFloatingText } from "@/player/playSceneFloatingText";
+import {
   clearAudioState,
   erasePictureState,
   setAudioState,
@@ -421,6 +436,47 @@ export function applyNonBlockingStep(scene: PlaySceneContext, step: StepResult, 
         step.durationMs,
       );
       return true;
+    case "floatingText":
+      void showSceneFloatingText(scene, { ...step, wait: false }, currentEventId);
+      return true;
+    case "locationBanner":
+      void playLocationBannerOverlay(scene, step);
+      return true;
+    case "speechBubble":
+      void playSpeechBubble(scene, step, currentEventId);
+      return true;
+    case "pushPullObject":
+      void playPushPullObject(scene, step, currentEventId);
+      return true;
+    case "impactFrame":
+      void playImpactFrame(scene, step);
+      return true;
+    case "characterLeap":
+      void playCharacterLeap(scene, step, currentEventId);
+      return true;
+    case "throwProjectile":
+      void playThrowProjectile(scene, step, currentEventId);
+      return true;
+    case "toastNotification":
+      void playToastNotificationOverlay(scene, step);
+      return true;
+    case "bossIntroCard":
+      void playBossIntroOverlay(scene, step);
+      return true;
+    case "visionCone":
+      applyVisionConeStep(scene, step, currentEventId);
+      return true;
+    case "crisisCountdown":
+      applyCrisisCountdownStep(scene, step);
+      return true;
+    case "inputText":
+    case "readDocument":
+    case "actionGauge":
+    case "inspectHotspot":
+    case "combinationLock":
+    case "radialChoiceWheel":
+    case "scrollingText":
+      return false;
     case "playMovie":
       void playMovieOverlay(scene, { ...step, wait: false });
       return true;

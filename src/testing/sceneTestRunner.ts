@@ -154,7 +154,7 @@ const REWARD_PROOF_COMMANDS: ReadonlySet<Command["kind"]> = new Set([
   "text", "changeFace", "displayTextSettings", "choices", "fork", "setSwitch", "setVariable",
   "setSelfSwitch", "setFlag", "label", "gotoLabel", "loop", "breakLoop", "callCommonEvent",
   "transfer", "wait", "changeGold", "changeItem", "giveMonster", "moveMonster", "changeParty",
-  "playAudio", "stopAudio", "showPicture", "erasePicture", "showEmote", "setWeather",
+  "playAudio", "stopAudio", "showPicture", "erasePicture", "showEmote", "floatingText", "setStringVariable", "locationBanner", "speechBubble", "impactFrame", "toastNotification", "bossIntroCard", "scrollingText", "crisisCountdown", "setWeather",
   "cutsceneControl", "setEventGraphicPattern",
 ]);
 
@@ -1598,7 +1598,29 @@ function pump(state: RunnerState, interp: Interpreter, first: StepResult): PumpS
         step = interp.resume(undefined);
         break;
       case "showEmote":
+      case "floatingText":
+      case "locationBanner":
+      case "speechBubble":
+      case "pushPullObject":
+      case "impactFrame":
+      case "readDocument":
+      case "inspectHotspot":
+      case "combinationLock":
+      case "characterLeap":
+      case "throwProjectile":
+      case "toastNotification":
+      case "bossIntroCard":
+      case "radialChoiceWheel":
+      case "scrollingText":
+      case "visionCone":
+      case "crisisCountdown":
         step = interp.resume(undefined);
+        break;
+      case "inputText":
+        step = interp.resume(step.defaultValue);
+        break;
+      case "actionGauge":
+        step = interp.resume(true);
         break;
       case "showAnimation":
         startSceneAnimation(state, step.animationId);

@@ -59,6 +59,33 @@ import {
 import { graphicForPatternPreview } from "./commandBodyAdvanced";
 import { renderEventGraphicPreview } from "./eventGraphicPreview";
 import { decodeCharsetFrameIndex } from "@/assets/easyrpgRtp";
+import {
+  clampFloatingTextDurationMs,
+  FLOATING_TEXT_TONE_COLORS,
+  floatingTextToneLabel,
+} from "@/project/floatingText";
+import {
+  actionGaugeStage,
+  impactFrameStage,
+  inputTextStage,
+  locationBannerStage,
+  pushPullObjectStage,
+  readDocumentStage,
+  speechBubbleStage,
+  stringVariableStage,
+} from "./commandPreviewExpansion";
+import {
+  bossIntroCardStage,
+  characterLeapStage,
+  combinationLockStage,
+  crisisCountdownStage,
+  inspectHotspotStage,
+  radialChoiceWheelStage,
+  scrollingTextStage,
+  throwProjectileStage,
+  toastNotificationStage,
+  visionConeStage,
+} from "./commandPreviewExpansionV3";
 import type { Command } from "@/project/types";
 import type { ActiveFace, PreviewSimState } from "./previewSimulation";
 import { getSimSwitch, getSimVariable, getSimItem } from "./previewSimulation";
@@ -160,6 +187,25 @@ const visualPreviewHandlers: VisualPreviewHandlers = {
   removeLight: removeLightStage,
   setWeather: weatherStage,
   showAnimation: animationStage,
+  floatingText: floatingTextStage,
+  setStringVariable: stringVariableStage,
+  inputText: inputTextStage,
+  readDocument: readDocumentStage,
+  actionGauge: actionGaugeStage,
+  locationBanner: locationBannerStage,
+  speechBubble: speechBubbleStage,
+  pushPullObject: pushPullObjectStage,
+  impactFrame: impactFrameStage,
+  inspectHotspot: inspectHotspotStage,
+  combinationLock: combinationLockStage,
+  characterLeap: characterLeapStage,
+  throwProjectile: throwProjectileStage,
+  toastNotification: toastNotificationStage,
+  bossIntroCard: bossIntroCardStage,
+  radialChoiceWheel: radialChoiceWheelStage,
+  scrollingText: scrollingTextStage,
+  visionCone: visionConeStage,
+  crisisCountdown: crisisCountdownStage,
   playMovie: movieStage,
   erasePicture: erasePictureStage,
   changeTile: changeTileChipStage,
@@ -202,6 +248,8 @@ function m2VisualPreview(cmd: Extract<Command, { kind: "m2Command" }>, context?:
   if (title === "Open Save Menu") return screenMock("저장", "title");
   if (title === "Game Over") return screenMock("GAME OVER", "gameover");
   if (title === "Return to Title Screen") return screenMock("타이틀 화면", "title");
+  if (title === "UI Command" || cmd.commandId === "m2-214-ui-command") return uiCommandStage(cmd);
+  if (title === "Quest Objective" || cmd.commandId === "m2-208-quest-objective") return questObjectiveStage(cmd);
   return summaryCard(cmd, context);
 }
 
@@ -2151,4 +2199,120 @@ function describeRuntimeEffect(cmd: Command, simState: PreviewSimState, _hostEve
     default:
       return null;
   }
+}
+
+function floatingTextTargetPreviewLabel(target: Extract<Command, { kind: "floatingText" }>["target"]): string {
+  if (target === "player") return "주인공 머리 위";
+  if ("eventId" in target) return target.eventId.trim() ? `이벤트 ${target.eventId}` : "이 이벤트 머리 위";
+  return `좌표 (${target.x}, ${target.y})`;
+}
+
+function floatingTextStage(cmd: Extract<Command, { kind: "floatingText" }>): HTMLElement {
+  const tone = cmd.tone ?? "info";
+  const stage = el("div", {
+    class: "ecp-stage ecp-floating-text-stage",
+    dataset: { testid: "ecp-floating-text-stage", tone },
+  });
+  const screen = el("div", { class: "ecp-fx-screen ecp-floating-text-screen" });
+  const bubble = el("div", {
+    class: "ecp-floating-text-bubble",
+    text: cmd.text.trim() || "문구를 입력하세요",
+    dataset: { testid: "ecp-floating-text-bubble" },
+  });
+  bubble.style.color = FLOATING_TEXT_TONE_COLORS[tone];
+  const actorMarker = el("div", {
+    class: "ecp-floating-text-anchor",
+    text: "▲",
+    attrs: { "aria-hidden": "true" },
+  });
+  screen.append(bubble, actorMarker);
+  stage.append(
+    screen,
+    el("div", {
+      class: "ecp-fx-caption",
+      text: `${floatingTextToneLabel(tone)} · ${floatingTextTargetPreviewLabel(cmd.target)} · ${clampFloatingTextDurationMs(cmd.durationMs)}ms${cmd.wait ? " · 대기" : ""}`,
+    }),
+  );
+  return stage;
+}
+
+const UI_SURFACE_PREVIEW_LABELS: Readonly<Record<string, string>> = {
+  toast: "토스트 알림",
+  hud: "상단 HUD",
+  banner: "중앙 배너",
+  menuPrompt: "메뉴 안내",
+  objectiveChip: "목표 배지",
+};
+
+function uiCommandStage(cmd: Extract<Command, { kind: "m2Command" }>): HTMLElement {
+  const fields = cmd.fields ?? {};
+  const surface = String(fields.surface ?? "toast") || "toast";
+  const message = String(fields.message ?? "").trim() || "새로운 단서를 발견했습니다!";
+  const durationMs = Math.max(200, Number(fields.durationMs ?? 1600) || 1600);
+  const stage = el("div", {
+    class: "ecp-stage ecp-ui-command-stage",
+    dataset: { testid: "ecp-ui-command-stage", surface },
+  });
+  const screen = el("div", {
+    class: `ecp-fx-screen ecp-ui-command-screen ecp-ui-surface-${surface}`,
+  });
+  const pill = el("div", {
+    class: "ecp-ui-command-pill",
+    children: [
+      el("span", { class: "ecp-ui-command-tag", text: UI_SURFACE_PREVIEW_LABELS[surface] ?? surface }),
+      el("span", { class: "ecp-ui-command-text", text: message }),
+    ],
+  });
+  screen.append(pill);
+  stage.append(
+    screen,
+    el("div", {
+      class: "ecp-fx-caption",
+      text: `${UI_SURFACE_PREVIEW_LABELS[surface] ?? surface} · ${surface === "objectiveChip" ? "상시 표시" : `${durationMs}ms`}`,
+    }),
+  );
+  return stage;
+}
+
+const QUEST_STATE_PREVIEW_LABELS: Readonly<Record<string, string>> = {
+  start: "시작",
+  update: "갱신",
+  complete: "완료",
+  fail: "실패",
+};
+
+function questObjectiveStage(cmd: Extract<Command, { kind: "m2Command" }>): HTMLElement {
+  const fields = cmd.fields ?? {};
+  const state = String(fields.state ?? "start") || "start";
+  const questId = String(fields.questId ?? "").trim() || "quest_main";
+  const objectiveId = String(fields.objectiveId ?? "").trim();
+  const body = String(fields.text ?? "").trim() || "목표 설명이 여기에 표시됩니다.";
+  const stage = el("div", {
+    class: "ecp-stage ecp-quest-stage",
+    dataset: { testid: "ecp-quest-stage", questState: state },
+  });
+  const screen = el("div", { class: "ecp-fx-screen ecp-quest-screen" });
+  const card = el("div", {
+    class: "ecp-quest-card",
+    dataset: { state },
+    children: [
+      el("div", {
+        class: "ecp-quest-head",
+        children: [
+          el("span", { class: "ecp-quest-badge", text: QUEST_STATE_PREVIEW_LABELS[state] ?? state }),
+          el("span", { class: "ecp-quest-id", text: objectiveId ? `${questId} · ${objectiveId}` : questId }),
+        ],
+      }),
+      el("div", { class: "ecp-quest-body", text: body }),
+    ],
+  });
+  screen.append(card);
+  stage.append(
+    screen,
+    el("div", {
+      class: "ecp-fx-caption",
+      text: `퀘스트 ${QUEST_STATE_PREVIEW_LABELS[state] ?? state} · ${questId}`,
+    }),
+  );
+  return stage;
 }

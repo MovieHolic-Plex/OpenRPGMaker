@@ -4,7 +4,9 @@ export const OWNERSHIP = {
   "01-cmd-dialogue": {
     commandKinds: [
       "text", "changeFace", "choices", "presentItem", "inputWait",
-      "inputNumber", "enterHeroName", "displayTextSettings",
+      "inputNumber", "inputText", "readDocument", "actionGauge", "speechBubble",
+      "toastNotification", "inspectHotspot", "combinationLock", "radialChoiceWheel",
+      "enterHeroName", "displayTextSettings",
     ],
   },
   "02-cmd-flow": {
@@ -15,7 +17,7 @@ export const OWNERSHIP = {
   },
   "03-cmd-switch-var": {
     commandKinds: [
-      "setSwitch", "setVariable", "setSelfSwitch", "setFlag",
+      "setSwitch", "setVariable", "setStringVariable", "setSelfSwitch", "setFlag",
     ],
   },
   "04-cmd-items-shops": {
@@ -39,7 +41,9 @@ export const OWNERSHIP = {
   },
   "07-cmd-staging": {
     commandKinds: [
-      "showAnimation", "showEmote", "showPicture", "erasePicture", "playAudio",
+      "showAnimation", "showEmote", "floatingText", "locationBanner", "impactFrame",
+      "bossIntroCard", "scrollingText", "crisisCountdown",
+      "showPicture", "erasePicture", "playAudio",
       "stopAudio", "playMovie", "setLighting", "addLight", "removeLight",
       "setWeather",
     ],
@@ -53,7 +57,8 @@ export const OWNERSHIP = {
   },
   "09-cmd-move-system": {
     commandKinds: [
-      "transfer", "moveEvent", "setEventGraphicPattern", "changeTile", "checkpointSave",
+      "transfer", "moveEvent", "pushPullObject", "characterLeap", "throwProjectile", "visionCone",
+      "setEventGraphicPattern", "changeTile", "checkpointSave",
       "killPlayer", "triggerEnding", "gameOver", "ending", "returnToTitle",
       "openSaveMenu", "runControl", "setDifficulty",
     ],

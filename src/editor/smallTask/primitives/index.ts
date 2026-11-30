@@ -40,7 +40,10 @@ export const PRIMITIVE_UNITS = [
   unit25, unit26, unit27, unit28, unit29, unit30,
 ] as const;
 
-export const PRIMITIVES: readonly SmallTaskPrimitive[] = [...CORE_PRIMITIVES, ...PRIMITIVE_UNITS.flatMap<SmallTaskPrimitive>(unit => unit.PRIMITIVES)];
+export const PRIMITIVES: readonly SmallTaskPrimitive[] = [
+  ...CORE_PRIMITIVES,
+  ...PRIMITIVE_UNITS.flatMap<SmallTaskPrimitive>(unit => unit.PRIMITIVES),
+];
 
 export const smallTaskHost = collectSmallTaskHost(PRIMITIVE_UNITS);
 export const commandDeletionGuard = smallTaskHost.commandDeletionGuard;
