@@ -1,0 +1,25 @@
+{
+  "base_count": 1662,
+  "count": 4644,
+  "rows": 97,
+  "sheetPx": [
+    768,
+    1552
+  ],
+  "autotiles": 6,
+  "total_kits": 277,
+  "v2_kits_added": 136,
+  "v2_houses": 40,
+  "roomspec_floors": 8,
+  "roomspec_walls": 6,
+  "roomspec_objects": 38,
+  "gate": {
+    "checked": 138,
+    "passed": 0,
+    "provisional": 0,
+    "owner_waived": 138,
+    "status": "3/4 관문 미통과 — 오너 면제"
+  },
+  "definition_violations": 23,
+  "reassembly_mismatched": 0
+}

@@ -1,0 +1,1326 @@
+{
+  "schema": "cyberpunk-ogv2-indoor/1",
+  "packId": "cyberpunk-ogv2-v1",
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "tileSize": 16,
+  "counts": {
+    "indoorFloors": 8,
+    "interiorWalls": 6,
+    "interiorObjects": 38,
+    "totalIndoorDirPngs": 44
+  },
+  "venues": [
+    {
+      "venue": "ripperdoc-clinic",
+      "name": "리퍼닥 사이버웨어 클리닉",
+      "floor": "cp-v1-flr-clinic-polymer",
+      "wall": "cp-v1-iwall-clinic-sterile",
+      "objects": [
+        "cp-v1-in-surgical-cyber-chair",
+        "cp-v1-in-cyberarm-display-case",
+        "cp-v1-in-biomonitor-console",
+        "cp-v1-in-cryo-med-pod",
+        "cp-v1-in-autodoc-sterilizer",
+        "cp-v1-in-med-supply-rack",
+        "cp-v1-in-chrome-operating-cart",
+        "cp-v1-in-x-ray-lightboard-desk"
+      ]
+    },
+    {
+      "venue": "neon-club",
+      "name": "네온 나이트클럽 & 신스바",
+      "floor": "cp-v1-flr-club-dark-slate",
+      "accentFloor": "cp-v1-flr-vip-crimson-rug",
+      "wall": "cp-v1-iwall-neon-club",
+      "objects": [
+        "cp-v1-in-neon-synth-bar-counter",
+        "cp-v1-in-holo-liquor-backbar",
+        "cp-v1-in-dj-turntable-booth",
+        "cp-v1-in-vip-curved-booth",
+        "cp-v1-in-neon-cocktail-table",
+        "cp-v1-in-club-speaker-stack",
+        "cp-v1-in-holo-dancer-pedestal",
+        "cp-v1-in-arcade-cabinet-pair",
+        "cp-v1-in-dancefloor-neon-rug",
+        "cp-v1-in-bouncer-velvet-barrier"
+      ]
+    },
+    {
+      "venue": "netrunner-den",
+      "name": "넷러너 해커 벙커 & 서버실",
+      "floor": "cp-v1-flr-hacker-cable-mat",
+      "accentFloor": "cp-v1-flr-server-grate",
+      "wall": "cp-v1-iwall-hacker-bunker",
+      "secondaryWall": "cp-v1-iwall-server-vault",
+      "objects": [
+        "cp-v1-in-netrunner-ice-bath",
+        "cp-v1-in-triple-monitor-rig",
+        "cp-v1-in-netrunner-recliner",
+        "cp-v1-in-blade-server-rack",
+        "cp-v1-in-cooling-cryo-tower",
+        "cp-v1-in-tangled-cable-junction",
+        "cp-v1-in-emp-weapon-locker",
+        "cp-v1-in-pizza-energy-crate-table"
+      ]
+    },
+    {
+      "venue": "megacorp-lobby",
+      "name": "메가코프 중역 로비 & 연구실",
+      "floor": "cp-v1-flr-corp-marble",
+      "wall": "cp-v1-iwall-megacorp-sleek",
+      "objects": [
+        "cp-v1-in-corp-reception-desk",
+        "cp-v1-in-security-laser-gate",
+        "cp-v1-in-holo-city-projection-table",
+        "cp-v1-in-exec-leather-desk",
+        "cp-v1-in-prototype-cyber-stasis-vat",
+        "cp-v1-in-smart-glass-partition"
+      ]
+    },
+    {
+      "venue": "capsule-hab",
+      "name": "구룡 캡슐합 & 뒷골목 국수집",
+      "floor": "cp-v1-flr-kowloon-tile",
+      "accentFloor": "cp-v1-flr-garage-epoxy",
+      "wall": "cp-v1-iwall-kowloon-grime",
+      "objects": [
+        "cp-v1-in-capsule-sleep-pod-stack",
+        "cp-v1-in-alley-ramen-counter",
+        "cp-v1-in-noodle-broth-boiler",
+        "cp-v1-in-plastic-stool-table",
+        "cp-v1-in-rusted-locker-pair",
+        "cp-v1-in-neon-window-shrine"
+      ]
+    }
+  ],
+  "indoorFloors": [
+    {
+      "id": "cp-v1-flr-clinic-polymer",
+      "file": "indoor_floors/cp-v1-flr-clinic-polymer.png",
+      "name": "리퍼닥 클리닉 멸균 폴리머 바닥",
+      "venue": "ripperdoc-clinic",
+      "w": 4,
+      "h": 4,
+      "pixelSize": [
+        64,
+        64
+      ],
+      "place": "ground",
+      "layer": "lower",
+      "passage": "walkable",
+      "oklabDlSpan": 16.69,
+      "adjOklabDl": 1.27,
+      "pixelSha256": "57cbcfc30759f349b703d01471be576df301d68fce18d4bf4ce1ab66caef0816",
+      "tags": [
+        "indoor",
+        "floor",
+        "clinic",
+        "polymer"
+      ]
+    },
+    {
+      "id": "cp-v1-flr-club-dark-slate",
+      "file": "indoor_floors/cp-v1-flr-club-dark-slate.png",
+      "name": "네온 나이트클럽 다크 슬레이트 바닥",
+      "venue": "neon-club",
+      "w": 4,
+      "h": 4,
+      "pixelSize": [
+        64,
+        64
+      ],
+      "place": "ground",
+      "layer": "lower",
+      "passage": "walkable",
+      "oklabDlSpan": 13.59,
+      "adjOklabDl": 2.45,
+      "pixelSha256": "4d137d6911633c0ef93a148a6190bf4ee251e4f4737aacc83752f01a087997f4",
+      "tags": [
+        "indoor",
+        "floor",
+        "club",
+        "slate"
+      ]
+    },
+    {
+      "id": "cp-v1-flr-hacker-cable-mat",
+      "file": "indoor_floors/cp-v1-flr-hacker-cable-mat.png",
+      "name": "넷러너 벙커 정전기방지 케이블 매트 바닥",
+      "venue": "netrunner-den",
+      "w": 4,
+      "h": 4,
+      "pixelSize": [
+        64,
+        64
+      ],
+      "place": "ground",
+      "layer": "lower",
+      "passage": "walkable",
+      "oklabDlSpan": 15.68,
+      "adjOklabDl": 1.89,
+      "pixelSha256": "46b4b88de60012fb4f55d324ac8487cda5c2d0907b95df6d6741c702d7d85e40",
+      "tags": [
+        "indoor",
+        "floor",
+        "hacker",
+        "mat"
+      ]
+    },
+    {
+      "id": "cp-v1-flr-corp-marble",
+      "file": "indoor_floors/cp-v1-flr-corp-marble.png",
+      "name": "메가코프 로비 연마 백색 대리석 바닥",
+      "venue": "megacorp-lobby",
+      "w": 4,
+      "h": 4,
+      "pixelSize": [
+        64,
+        64
+      ],
+      "place": "ground",
+      "layer": "lower",
+      "passage": "walkable",
+      "oklabDlSpan": 18.63,
+      "adjOklabDl": 2.06,
+      "pixelSha256": "559c2be620f2fa7cb579fc95b504800e794cdf68a4c1467086d8bb8a05816df6",
+      "tags": [
+        "indoor",
+        "floor",
+        "corp",
+        "marble"
+      ]
+    },
+    {
+      "id": "cp-v1-flr-kowloon-tile",
+      "file": "indoor_floors/cp-v1-flr-kowloon-tile.png",
+      "name": "구룡 캡슐합·국수집 노후 세라믹 타일 바닥",
+      "venue": "capsule-hab",
+      "w": 4,
+      "h": 4,
+      "pixelSize": [
+        64,
+        64
+      ],
+      "place": "ground",
+      "layer": "lower",
+      "passage": "walkable",
+      "oklabDlSpan": 15.94,
+      "adjOklabDl": 2.56,
+      "pixelSha256": "b5af3c1440051cd6a441d5d7cc7802d77e8151e7629ec004943848fb4d18404b",
+      "tags": [
+        "indoor",
+        "floor",
+        "kowloon",
+        "tile"
+      ]
+    },
+    {
+      "id": "cp-v1-flr-server-grate",
+      "file": "indoor_floors/cp-v1-flr-server-grate.png",
+      "name": "서버 볼트 타공 냉각 그레이팅 바닥",
+      "venue": "netrunner-den",
+      "w": 4,
+      "h": 4,
+      "pixelSize": [
+        64,
+        64
+      ],
+      "place": "ground",
+      "layer": "lower",
+      "passage": "walkable",
+      "oklabDlSpan": 16.04,
+      "adjOklabDl": 1.87,
+      "pixelSha256": "51fb18f343eb54afc37af093175aabfe44dcafa6d10c05f4fdea84bccf772834",
+      "tags": [
+        "indoor",
+        "floor",
+        "server",
+        "grate"
+      ]
+    },
+    {
+      "id": "cp-v1-flr-vip-crimson-rug",
+      "file": "indoor_floors/cp-v1-flr-vip-crimson-rug.png",
+      "name": "VIP 라운지 크림슨 벨벳 능직 카펫",
+      "venue": "neon-club",
+      "w": 4,
+      "h": 4,
+      "pixelSize": [
+        64,
+        64
+      ],
+      "place": "ground",
+      "layer": "lower",
+      "passage": "walkable",
+      "oklabDlSpan": 14.94,
+      "adjOklabDl": 1.7,
+      "pixelSha256": "be17abdb117b619793b0a619ce1ac5ff42c479075f7cdeff8652f5296f3c9d5d",
+      "tags": [
+        "indoor",
+        "floor",
+        "vip",
+        "rug"
+      ]
+    },
+    {
+      "id": "cp-v1-flr-garage-epoxy",
+      "file": "indoor_floors/cp-v1-flr-garage-epoxy.png",
+      "name": "사이버 정비고 청회색 에폭시 바닥",
+      "venue": "capsule-hab",
+      "w": 4,
+      "h": 4,
+      "pixelSize": [
+        64,
+        64
+      ],
+      "place": "ground",
+      "layer": "lower",
+      "passage": "walkable",
+      "oklabDlSpan": 13.38,
+      "adjOklabDl": 1.49,
+      "pixelSha256": "3c1d16cb0dc5c2eaa1898eab75c668d1d50e88114dab35c68f62b63106090c50",
+      "tags": [
+        "indoor",
+        "floor",
+        "garage",
+        "epoxy"
+      ]
+    }
+  ],
+  "interiorWalls": [
+    {
+      "id": "cp-v1-iwall-clinic-sterile",
+      "file": "indoor/cp-v1-iwall-clinic-sterile.png",
+      "name": "리퍼닥 클리닉 멸균 메드테크 내벽",
+      "venue": "ripperdoc-clinic",
+      "type": "wall",
+      "w": 3,
+      "h": 2,
+      "pixelSize": [
+        48,
+        32
+      ],
+      "passage": "blocked",
+      "pixelSha256": "6e14519300e6c233359d87728825b144e6c06a3ee77dc0e0c345990aa08be01d",
+      "tags": [
+        "indoor",
+        "wall",
+        "clinic"
+      ]
+    },
+    {
+      "id": "cp-v1-iwall-neon-club",
+      "file": "indoor/cp-v1-iwall-neon-club.png",
+      "name": "네온 클럽 어쿠스틱 핑크네온 내벽",
+      "venue": "neon-club",
+      "type": "wall",
+      "w": 3,
+      "h": 2,
+      "pixelSize": [
+        48,
+        32
+      ],
+      "passage": "blocked",
+      "pixelSha256": "7b480c3b0b80ab51e9d39f81574d78f6a0bbb13f0b03180596fcb686d15e46c0",
+      "tags": [
+        "indoor",
+        "wall",
+        "club"
+      ]
+    },
+    {
+      "id": "cp-v1-iwall-hacker-bunker",
+      "file": "indoor/cp-v1-iwall-hacker-bunker.png",
+      "name": "넷러너 벙커 콘크리트 배선 내벽",
+      "venue": "netrunner-den",
+      "type": "wall",
+      "w": 3,
+      "h": 2,
+      "pixelSize": [
+        48,
+        32
+      ],
+      "passage": "blocked",
+      "pixelSha256": "8f813cc04bc00e43a698f796b0a1a39b766bb5eb1ab19d940a6a5ae5aa2a226c",
+      "tags": [
+        "indoor",
+        "wall",
+        "hacker"
+      ]
+    },
+    {
+      "id": "cp-v1-iwall-megacorp-sleek",
+      "file": "indoor/cp-v1-iwall-megacorp-sleek.png",
+      "name": "메가코프 흑요석 브라스 인레이 내벽",
+      "venue": "megacorp-lobby",
+      "type": "wall",
+      "w": 3,
+      "h": 2,
+      "pixelSize": [
+        48,
+        32
+      ],
+      "passage": "blocked",
+      "pixelSha256": "0fab9d23f5b2ebd849f663dc87d5b38d2289e1a48326db1589175724a204a703",
+      "tags": [
+        "indoor",
+        "wall",
+        "corp"
+      ]
+    },
+    {
+      "id": "cp-v1-iwall-kowloon-grime",
+      "file": "indoor/cp-v1-iwall-kowloon-grime.png",
+      "name": "구룡 노후 타일 배관 내벽",
+      "venue": "capsule-hab",
+      "type": "wall",
+      "w": 3,
+      "h": 2,
+      "pixelSize": [
+        48,
+        32
+      ],
+      "passage": "blocked",
+      "pixelSha256": "ecf6d8b0ca197f0184c38b1b38a0d91cd9ff0fa79771bd579c4fb45fd7a26899",
+      "tags": [
+        "indoor",
+        "wall",
+        "kowloon"
+      ]
+    },
+    {
+      "id": "cp-v1-iwall-server-vault",
+      "file": "indoor/cp-v1-iwall-server-vault.png",
+      "name": "서버 볼트 장갑 격벽 텔레메트리 내벽",
+      "venue": "netrunner-den",
+      "type": "wall",
+      "w": 3,
+      "h": 2,
+      "pixelSize": [
+        48,
+        32
+      ],
+      "passage": "blocked",
+      "pixelSha256": "fefdcba4b73f34993d968ed1c1c8e37c98dfcd81c7be96f4614062470c0d19a7",
+      "tags": [
+        "indoor",
+        "wall",
+        "server"
+      ]
+    }
+  ],
+  "interiorObjects": [
+    {
+      "id": "cp-v1-in-surgical-cyber-chair",
+      "file": "indoor/cp-v1-in-surgical-cyber-chair.png",
+      "name": "사이버웨어 시술 로봇 체어",
+      "venue": "ripperdoc-clinic",
+      "type": "prop",
+      "place": "object",
+      "layer": "upper",
+      "w": 2,
+      "h": 3,
+      "pixelSize": [
+        32,
+        48
+      ],
+      "opaquePixels": 829,
+      "uniqueColors": 18,
+      "pixelSha256": "9a935946d26ca31ed5327219862d5cd0ae0ff22757172ab99c321b278d604f92",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "ripperdoc-clinic",
+        "object"
+      ]
+    },
+    {
+      "id": "cp-v1-in-cyberarm-display-case",
+      "file": "indoor/cp-v1-in-cyberarm-display-case.png",
+      "name": "크롬 사이버암 조명 진열장",
+      "venue": "ripperdoc-clinic",
+      "type": "prop",
+      "place": "object",
+      "layer": "upper",
+      "w": 3,
+      "h": 3,
+      "pixelSize": [
+        48,
+        48
+      ],
+      "opaquePixels": 1852,
+      "uniqueColors": 21,
+      "pixelSha256": "64bc425b663aaf32dd8dd4aef0e064243e6ad6e68e69575dfe3185ec3427a823",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "ripperdoc-clinic",
+        "object"
+      ]
+    },
+    {
+      "id": "cp-v1-in-biomonitor-console",
+      "file": "indoor/cp-v1-in-biomonitor-console.png",
+      "name": "생체신호 바이탈 모니터 콘솔",
+      "venue": "ripperdoc-clinic",
+      "type": "prop",
+      "place": "object",
+      "layer": "upper",
+      "w": 2,
+      "h": 2,
+      "pixelSize": [
+        32,
+        32
+      ],
+      "opaquePixels": 718,
+      "uniqueColors": 16,
+      "pixelSha256": "2d91d1a3bc47ba98da884d094c03c09b0ffd729265e000c22099c5a3f6ace285",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "ripperdoc-clinic",
+        "object"
+      ]
+    },
+    {
+      "id": "cp-v1-in-cryo-med-pod",
+      "file": "indoor/cp-v1-in-cryo-med-pod.png",
+      "name": "크라이오 메드 스테이시스 포드",
+      "venue": "ripperdoc-clinic",
+      "type": "prop",
+      "place": "object",
+      "layer": "upper",
+      "w": 2,
+      "h": 3,
+      "pixelSize": [
+        32,
+        48
+      ],
+      "opaquePixels": 982,
+      "uniqueColors": 17,
+      "pixelSha256": "e71510cdf488b6e1f0a5573e3c9e9312a9ac0c7fd6b1161cee537987d5501371",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "ripperdoc-clinic",
+        "object"
+      ]
+    },
+    {
+      "id": "cp-v1-in-autodoc-sterilizer",
+      "file": "indoor/cp-v1-in-autodoc-sterilizer.png",
+      "name": "오토닥 UV 플라즈마 멸균기",
+      "venue": "ripperdoc-clinic",
+      "type": "prop",
+      "place": "object",
+      "layer": "upper",
+      "w": 2,
+      "h": 2,
+      "pixelSize": [
+        32,
+        32
+      ],
+      "opaquePixels": 622,
+      "uniqueColors": 13,
+      "pixelSha256": "60afcacffbd53ecb488257358e3e3536dd3a23baee36f41706d17be9beb50c22",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "ripperdoc-clinic",
+        "object"
+      ]
+    },
+    {
+      "id": "cp-v1-in-med-supply-rack",
+      "file": "indoor/cp-v1-in-med-supply-rack.png",
+      "name": "리퍼닥 의료키트·바이알 선반",
+      "venue": "ripperdoc-clinic",
+      "type": "prop",
+      "place": "object",
+      "layer": "upper",
+      "w": 3,
+      "h": 3,
+      "pixelSize": [
+        48,
+        48
+      ],
+      "opaquePixels": 1762,
+      "uniqueColors": 29,
+      "pixelSha256": "30131f4afad16f076b37826045940ef5f2445caca23e2823c9cd56c087179ad2",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "ripperdoc-clinic",
+        "object"
+      ]
+    },
+    {
+      "id": "cp-v1-in-chrome-operating-cart",
+      "file": "indoor/cp-v1-in-chrome-operating-cart.png",
+      "name": "크롬 수술 기구 트롤리",
+      "venue": "ripperdoc-clinic",
+      "type": "prop",
+      "place": "object",
+      "layer": "upper",
+      "w": 2,
+      "h": 2,
+      "pixelSize": [
+        32,
+        32
+      ],
+      "opaquePixels": 514,
+      "uniqueColors": 14,
+      "pixelSha256": "6aea5ed55fddf46dcb7fd6d18047a822c656e0edbec1d52999df977075e7c79c",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "ripperdoc-clinic",
+        "object"
+      ]
+    },
+    {
+      "id": "cp-v1-in-x-ray-lightboard-desk",
+      "file": "indoor/cp-v1-in-x-ray-lightboard-desk.png",
+      "name": "사이버골격 엑스레이 판독 데스크",
+      "venue": "ripperdoc-clinic",
+      "type": "prop",
+      "place": "object",
+      "layer": "upper",
+      "w": 3,
+      "h": 2,
+      "pixelSize": [
+        48,
+        32
+      ],
+      "opaquePixels": 1200,
+      "uniqueColors": 17,
+      "pixelSha256": "bc54495c5adafeac320abe8e9e854cd6ba8beb2bdad949c3b29111df03490791",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "ripperdoc-clinic",
+        "object"
+      ]
+    },
+    {
+      "id": "cp-v1-in-neon-synth-bar-counter",
+      "file": "indoor/cp-v1-in-neon-synth-bar-counter.png",
+      "name": "네온 언더글로우 신스바 카운터",
+      "venue": "neon-club",
+      "type": "prop",
+      "place": "object",
+      "layer": "upper",
+      "w": 4,
+      "h": 2,
+      "pixelSize": [
+        64,
+        32
+      ],
+      "opaquePixels": 1514,
+      "uniqueColors": 24,
+      "pixelSha256": "63b14d3344e47ac6d94b21df540e662cf63065be64d081324de1966a332a96c2",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "neon-club",
+        "object"
+      ]
+    },
+    {
+      "id": "cp-v1-in-holo-liquor-backbar",
+      "file": "indoor/cp-v1-in-holo-liquor-backbar.png",
+      "name": "홀로그램 보틀 백바 진열장",
+      "venue": "neon-club",
+      "type": "prop",
+      "place": "object",
+      "layer": "upper",
+      "w": 4,
+      "h": 3,
+      "pixelSize": [
+        64,
+        48
+      ],
+      "opaquePixels": 2638,
+      "uniqueColors": 29,
+      "pixelSha256": "88d56930f0ad2c23f083b5cc6239233788166676768741b4019a35f495069ba4",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "neon-club",
+        "object"
+      ]
+    },
+    {
+      "id": "cp-v1-in-dj-turntable-booth",
+      "file": "indoor/cp-v1-in-dj-turntable-booth.png",
+      "name": "네온 스펙트럼 DJ 턴테이블 부스",
+      "venue": "neon-club",
+      "type": "prop",
+      "place": "object",
+      "layer": "upper",
+      "w": 4,
+      "h": 2,
+      "pixelSize": [
+        64,
+        32
+      ],
+      "opaquePixels": 1594,
+      "uniqueColors": 17,
+      "pixelSha256": "818cb65c8f9dc9b48028ece07082eec2e96ebf32e09fabafd94ba2c29665c13c",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "neon-club",
+        "object"
+      ]
+    },
+    {
+      "id": "cp-v1-in-vip-curved-booth",
+      "file": "indoor/cp-v1-in-vip-curved-booth.png",
+      "name": "마젠타 가죽 VIP 라운지 소파",
+      "venue": "neon-club",
+      "type": "prop",
+      "place": "object",
+      "layer": "upper",
+      "w": 3,
+      "h": 2,
+      "pixelSize": [
+        48,
+        32
+      ],
+      "opaquePixels": 1144,
+      "uniqueColors": 10,
+      "pixelSha256": "7439205040c80f4b2bd10dd7b0857ecdccdaaafa191d756ab653d560d7153833",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "neon-club",
+        "object"
+      ]
+    },
+    {
+      "id": "cp-v1-in-neon-cocktail-table",
+      "file": "indoor/cp-v1-in-neon-cocktail-table.png",
+      "name": "시안 림 네온 칵테일 테이블",
+      "venue": "neon-club",
+      "type": "prop",
+      "place": "object",
+      "layer": "upper",
+      "w": 2,
+      "h": 2,
+      "pixelSize": [
+        32,
+        32
+      ],
+      "opaquePixels": 398,
+      "uniqueColors": 10,
+      "pixelSha256": "18834764718d13b206ec6c1b404e88618ccdc9bdea1c0162b3cfc4c061fc7094",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "neon-club",
+        "object"
+      ]
+    },
+    {
+      "id": "cp-v1-in-club-speaker-stack",
+      "file": "indoor/cp-v1-in-club-speaker-stack.png",
+      "name": "대형 클럽 서브우퍼 스피커 스택",
+      "venue": "neon-club",
+      "type": "prop",
+      "place": "object",
+      "layer": "upper",
+      "w": 2,
+      "h": 3,
+      "pixelSize": [
+        32,
+        48
+      ],
+      "opaquePixels": 1038,
+      "uniqueColors": 9,
+      "pixelSha256": "5a284627e0c62fcebb85999ee4c9db6555df951a88ce5e3b4c4c82aeb551c7c8",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "neon-club",
+        "object"
+      ]
+    },
+    {
+      "id": "cp-v1-in-holo-dancer-pedestal",
+      "file": "indoor/cp-v1-in-holo-dancer-pedestal.png",
+      "name": "홀로그램 댄서 프로젝션 포디움",
+      "venue": "neon-club",
+      "type": "prop",
+      "place": "object",
+      "layer": "upper",
+      "w": 2,
+      "h": 2,
+      "pixelSize": [
+        32,
+        32
+      ],
+      "opaquePixels": 491,
+      "uniqueColors": 9,
+      "pixelSha256": "ec106ca7ff50ae418271b56769e107fffeca78f0720a28162df97bf16ed2ece4",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "neon-club",
+        "object"
+      ]
+    },
+    {
+      "id": "cp-v1-in-arcade-cabinet-pair",
+      "file": "indoor/cp-v1-in-arcade-cabinet-pair.png",
+      "name": "네온 레트로 아케이드 캐비닛 페어",
+      "venue": "neon-club",
+      "type": "prop",
+      "place": "object",
+      "layer": "upper",
+      "w": 2,
+      "h": 3,
+      "pixelSize": [
+        32,
+        48
+      ],
+      "opaquePixels": 1176,
+      "uniqueColors": 16,
+      "pixelSha256": "bd1176636773197b0a6e24219c264388360141318313c4966134b93d4d998ace",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "neon-club",
+        "object"
+      ]
+    },
+    {
+      "id": "cp-v1-in-dancefloor-neon-rug",
+      "file": "indoor/cp-v1-in-dancefloor-neon-rug.png",
+      "name": "네온 매트릭스 댄스플로어 패드",
+      "venue": "neon-club",
+      "type": "prop",
+      "place": "ground",
+      "layer": "lower",
+      "w": 4,
+      "h": 3,
+      "pixelSize": [
+        64,
+        48
+      ],
+      "opaquePixels": 3072,
+      "uniqueColors": 21,
+      "pixelSha256": "50f444e275d99fdeabc7d54d047420e33abc3c5bc76722dcea5a78b57bebabc1",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "neon-club",
+        "ground"
+      ]
+    },
+    {
+      "id": "cp-v1-in-bouncer-velvet-barrier",
+      "file": "indoor/cp-v1-in-bouncer-velvet-barrier.png",
+      "name": "크롬 VIP 바운서 벨벳 차단봉",
+      "venue": "neon-club",
+      "type": "prop",
+      "place": "object",
+      "layer": "upper",
+      "w": 3,
+      "h": 1,
+      "pixelSize": [
+        48,
+        16
+      ],
+      "opaquePixels": 240,
+      "uniqueColors": 6,
+      "pixelSha256": "deb0dc2e468f72214c266bd9bd4b647685f32a242824c9cb0746553d8bd79114",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "neon-club",
+        "object"
+      ]
+    },
+    {
+      "id": "cp-v1-in-netrunner-ice-bath",
+      "file": "indoor/cp-v1-in-netrunner-ice-bath.png",
+      "name": "넷러너 냉각 아이스배스 욕조",
+      "venue": "netrunner-den",
+      "type": "prop",
+      "place": "object",
+      "layer": "upper",
+      "w": 2,
+      "h": 3,
+      "pixelSize": [
+        32,
+        48
+      ],
+      "opaquePixels": 1064,
+      "uniqueColors": 16,
+      "pixelSha256": "9c33f6aabab4676edae81cdd5ef5e7469bb20b64947ddd9b1104f1e53048fdc9",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "netrunner-den",
+        "object"
+      ]
+    },
+    {
+      "id": "cp-v1-in-triple-monitor-rig",
+      "file": "indoor/cp-v1-in-triple-monitor-rig.png",
+      "name": "커브드 트리플 모니터 사이버덱 리그",
+      "venue": "netrunner-den",
+      "type": "prop",
+      "place": "object",
+      "layer": "upper",
+      "w": 3,
+      "h": 2,
+      "pixelSize": [
+        48,
+        32
+      ],
+      "opaquePixels": 1200,
+      "uniqueColors": 19,
+      "pixelSha256": "8928907f885e37b9c0a0a9e91df2082e90eefcfab4fc38de229661a7d8ee9e15",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "netrunner-den",
+        "object"
+      ]
+    },
+    {
+      "id": "cp-v1-in-netrunner-recliner",
+      "file": "indoor/cp-v1-in-netrunner-recliner.png",
+      "name": "뉴럴잭 해커 리클라이너 체어",
+      "venue": "netrunner-den",
+      "type": "prop",
+      "place": "object",
+      "layer": "upper",
+      "w": 2,
+      "h": 2,
+      "pixelSize": [
+        32,
+        32
+      ],
+      "opaquePixels": 560,
+      "uniqueColors": 14,
+      "pixelSha256": "4c37a022223e0069ace684136543a5b1ea18bca08cb66b35b7f697ff0b61e93e",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "netrunner-den",
+        "object"
+      ]
+    },
+    {
+      "id": "cp-v1-in-blade-server-rack",
+      "file": "indoor/cp-v1-in-blade-server-rack.png",
+      "name": "고밀도 블레이드 서버 랙 타워",
+      "venue": "netrunner-den",
+      "type": "prop",
+      "place": "object",
+      "layer": "upper",
+      "w": 2,
+      "h": 3,
+      "pixelSize": [
+        32,
+        48
+      ],
+      "opaquePixels": 1090,
+      "uniqueColors": 12,
+      "pixelSha256": "93c5f8c34fa8a419deb5a01a8a8a920e6eef7f0bcd4f34b9fa31f6385b7688b0",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "netrunner-den",
+        "object"
+      ]
+    },
+    {
+      "id": "cp-v1-in-cooling-cryo-tower",
+      "file": "indoor/cp-v1-in-cooling-cryo-tower.png",
+      "name": "액체질소 서버 냉각 타워",
+      "venue": "netrunner-den",
+      "type": "prop",
+      "place": "object",
+      "layer": "upper",
+      "w": 2,
+      "h": 3,
+      "pixelSize": [
+        32,
+        48
+      ],
+      "opaquePixels": 930,
+      "uniqueColors": 13,
+      "pixelSha256": "dfa004f64af3d6ac12328b7a7b3be555c8d841f36779f4257f611cfe4b8f6935",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "netrunner-den",
+        "object"
+      ]
+    },
+    {
+      "id": "cp-v1-in-tangled-cable-junction",
+      "file": "indoor/cp-v1-in-tangled-cable-junction.png",
+      "name": "바닥 고압 케이블 분기 정션박스",
+      "venue": "netrunner-den",
+      "type": "prop",
+      "place": "ground",
+      "layer": "lower",
+      "w": 2,
+      "h": 2,
+      "pixelSize": [
+        32,
+        32
+      ],
+      "opaquePixels": 347,
+      "uniqueColors": 14,
+      "pixelSha256": "23f75f1283310dc1cbc5343b56145709ce39aa9b5c7970a25692e36b5f08f10b",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "netrunner-den",
+        "ground"
+      ]
+    },
+    {
+      "id": "cp-v1-in-emp-weapon-locker",
+      "file": "indoor/cp-v1-in-emp-weapon-locker.png",
+      "name": "전술 스마트건·EMP 무기 보관함",
+      "venue": "netrunner-den",
+      "type": "prop",
+      "place": "object",
+      "layer": "upper",
+      "w": 2,
+      "h": 3,
+      "pixelSize": [
+        32,
+        48
+      ],
+      "opaquePixels": 1090,
+      "uniqueColors": 13,
+      "pixelSha256": "9b8771b90420c3eecaf0e3435855ad8f497d3e6c44d052cf58e90f5ac207c28d",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "netrunner-den",
+        "object"
+      ]
+    },
+    {
+      "id": "cp-v1-in-pizza-energy-crate-table",
+      "file": "indoor/cp-v1-in-pizza-energy-crate-table.png",
+      "name": "피자·에너지캔 폴리머 크레이트 테이블",
+      "venue": "netrunner-den",
+      "type": "prop",
+      "place": "object",
+      "layer": "upper",
+      "w": 2,
+      "h": 2,
+      "pixelSize": [
+        32,
+        32
+      ],
+      "opaquePixels": 550,
+      "uniqueColors": 16,
+      "pixelSha256": "9666ebfe63981a572ab3f6dfef31203e977f0dbb6e09fdf3cf0ee39f5a3e138f",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "netrunner-den",
+        "object"
+      ]
+    },
+    {
+      "id": "cp-v1-in-corp-reception-desk",
+      "file": "indoor/cp-v1-in-corp-reception-desk.png",
+      "name": "메가코프 흑요석·골드 리셉션 데스크",
+      "venue": "megacorp-lobby",
+      "type": "prop",
+      "place": "object",
+      "layer": "upper",
+      "w": 4,
+      "h": 2,
+      "pixelSize": [
+        64,
+        32
+      ],
+      "opaquePixels": 1598,
+      "uniqueColors": 12,
+      "pixelSha256": "61d0191af2e8f678a85e27cad23e3af640322d32e66137ddcb9e2ce020cb7fc2",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "megacorp-lobby",
+        "object"
+      ]
+    },
+    {
+      "id": "cp-v1-in-security-laser-gate",
+      "file": "indoor/cp-v1-in-security-laser-gate.png",
+      "name": "보안 레이저 체크포인트 게이트",
+      "venue": "megacorp-lobby",
+      "type": "prop",
+      "place": "object",
+      "layer": "upper",
+      "w": 3,
+      "h": 2,
+      "pixelSize": [
+        48,
+        32
+      ],
+      "opaquePixels": 760,
+      "uniqueColors": 11,
+      "pixelSha256": "85d881e1f669c00ff71e13c93e50d6ca105c7bd3b0e332dee9bd83185b04ac3c",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "megacorp-lobby",
+        "object"
+      ]
+    },
+    {
+      "id": "cp-v1-in-holo-city-projection-table",
+      "file": "indoor/cp-v1-in-holo-city-projection-table.png",
+      "name": "홀로그램 도심 스카이라인 작전 테이블",
+      "venue": "megacorp-lobby",
+      "type": "prop",
+      "place": "object",
+      "layer": "upper",
+      "w": 3,
+      "h": 3,
+      "pixelSize": [
+        48,
+        48
+      ],
+      "opaquePixels": 1481,
+      "uniqueColors": 14,
+      "pixelSha256": "958bb1962ba710ed7fc40480592c2c325320bab3116ed9e55ae6eb9e9b8696af",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "megacorp-lobby",
+        "object"
+      ]
+    },
+    {
+      "id": "cp-v1-in-exec-leather-desk",
+      "file": "indoor/cp-v1-in-exec-leather-desk.png",
+      "name": "중역실 다크월넛·블랙레더 데스크",
+      "venue": "megacorp-lobby",
+      "type": "prop",
+      "place": "object",
+      "layer": "upper",
+      "w": 3,
+      "h": 2,
+      "pixelSize": [
+        48,
+        32
+      ],
+      "opaquePixels": 1012,
+      "uniqueColors": 15,
+      "pixelSha256": "604f85869a3a8ee9efe5e7235ed0b33c039259d77e3d3fcf2d2275b2adb579c5",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "megacorp-lobby",
+        "object"
+      ]
+    },
+    {
+      "id": "cp-v1-in-prototype-cyber-stasis-vat",
+      "file": "indoor/cp-v1-in-prototype-cyber-stasis-vat.png",
+      "name": "프로토타입 사이버체 배양 배트",
+      "venue": "megacorp-lobby",
+      "type": "prop",
+      "place": "object",
+      "layer": "upper",
+      "w": 2,
+      "h": 3,
+      "pixelSize": [
+        32,
+        48
+      ],
+      "opaquePixels": 1034,
+      "uniqueColors": 15,
+      "pixelSha256": "110ed639bdcef4ba33987b732903efddbff753c21da86fa74875b0e2e2961276",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "megacorp-lobby",
+        "object"
+      ]
+    },
+    {
+      "id": "cp-v1-in-smart-glass-partition",
+      "file": "indoor/cp-v1-in-smart-glass-partition.png",
+      "name": "스마트 프로스트 글래스 파티션",
+      "venue": "megacorp-lobby",
+      "type": "prop",
+      "place": "object",
+      "layer": "upper",
+      "w": 3,
+      "h": 2,
+      "pixelSize": [
+        48,
+        32
+      ],
+      "opaquePixels": 1136,
+      "uniqueColors": 11,
+      "pixelSha256": "d8774232ddd5a54b41f10e9c7b332d1cba06b7a9f21c5671742329cb6413bfc9",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "megacorp-lobby",
+        "object"
+      ]
+    },
+    {
+      "id": "cp-v1-in-capsule-sleep-pod-stack",
+      "file": "indoor/cp-v1-in-capsule-sleep-pod-stack.png",
+      "name": "구룡 2층 캡슐 수면 포드 스택",
+      "venue": "capsule-hab",
+      "type": "prop",
+      "place": "object",
+      "layer": "upper",
+      "w": 3,
+      "h": 3,
+      "pixelSize": [
+        48,
+        48
+      ],
+      "opaquePixels": 1934,
+      "uniqueColors": 20,
+      "pixelSha256": "c7c03712ab64d42692f346cdedecab470d206b6a12a952f8a61504a552a883ff",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "capsule-hab",
+        "object"
+      ]
+    },
+    {
+      "id": "cp-v1-in-alley-ramen-counter",
+      "file": "indoor/cp-v1-in-alley-ramen-counter.png",
+      "name": "뒷골목 라멘 카운터·홍등 매대",
+      "venue": "capsule-hab",
+      "type": "prop",
+      "place": "object",
+      "layer": "upper",
+      "w": 4,
+      "h": 2,
+      "pixelSize": [
+        64,
+        32
+      ],
+      "opaquePixels": 1462,
+      "uniqueColors": 16,
+      "pixelSha256": "113002f5107c9b86a9b2f61fb9a997c6a8e1a2d14c4160ba27b9b85b3aea8367",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "capsule-hab",
+        "object"
+      ]
+    },
+    {
+      "id": "cp-v1-in-noodle-broth-boiler",
+      "file": "indoor/cp-v1-in-noodle-broth-boiler.png",
+      "name": "스테인리스 육수 면수 보일러",
+      "venue": "capsule-hab",
+      "type": "prop",
+      "place": "object",
+      "layer": "upper",
+      "w": 2,
+      "h": 2,
+      "pixelSize": [
+        32,
+        32
+      ],
+      "opaquePixels": 574,
+      "uniqueColors": 11,
+      "pixelSha256": "ac1ae0f32f336049476b9eef6d74f9f2b9b3805f93c57a2dbf2adcf215eb3ba0",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "capsule-hab",
+        "object"
+      ]
+    },
+    {
+      "id": "cp-v1-in-plastic-stool-table",
+      "file": "indoor/cp-v1-in-plastic-stool-table.png",
+      "name": "접이식 철제 테이블·플라스틱 스툴",
+      "venue": "capsule-hab",
+      "type": "prop",
+      "place": "object",
+      "layer": "upper",
+      "w": 2,
+      "h": 2,
+      "pixelSize": [
+        32,
+        32
+      ],
+      "opaquePixels": 438,
+      "uniqueColors": 18,
+      "pixelSha256": "0c49d6f202cbc532ae7c2517171639f4e6de756d30c799343dd1f375f17a583e",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "capsule-hab",
+        "object"
+      ]
+    },
+    {
+      "id": "cp-v1-in-rusted-locker-pair",
+      "file": "indoor/cp-v1-in-rusted-locker-pair.png",
+      "name": "녹슨 구룡 철제 트윈 사물함",
+      "venue": "capsule-hab",
+      "type": "prop",
+      "place": "object",
+      "layer": "upper",
+      "w": 2,
+      "h": 3,
+      "pixelSize": [
+        32,
+        48
+      ],
+      "opaquePixels": 1126,
+      "uniqueColors": 17,
+      "pixelSha256": "a07599c2b836119c0fd4308d664bc3a2094183a3a2fd7a2a2e15d4a436c39a44",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "capsule-hab",
+        "object"
+      ]
+    },
+    {
+      "id": "cp-v1-in-neon-window-shrine",
+      "file": "indoor/cp-v1-in-neon-window-shrine.png",
+      "name": "네온 향로 사이버 벽감 신단",
+      "venue": "capsule-hab",
+      "type": "prop",
+      "place": "object",
+      "layer": "upper",
+      "w": 2,
+      "h": 2,
+      "pixelSize": [
+        32,
+        32
+      ],
+      "opaquePixels": 694,
+      "uniqueColors": 13,
+      "pixelSha256": "8fd81f9eda563e01b27badf003e189e1fcc6516e28603688781b9c57292af19e",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "capsule-hab",
+        "object"
+      ]
+    }
+  ]
+}

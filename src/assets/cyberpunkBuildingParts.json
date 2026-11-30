@@ -1,0 +1,1257 @@
+{
+  "version": 1,
+  "tilesetId": "cyberpunk_city",
+  "walls": {
+    "brutalist-concrete": [
+      [
+        727,
+        728,
+        729,
+        730
+      ],
+      [
+        731,
+        732,
+        733,
+        734
+      ],
+      [
+        735,
+        736,
+        737,
+        738
+      ]
+    ],
+    "megacorp-curtainwall": [
+      [
+        739,
+        740,
+        741,
+        742
+      ],
+      [
+        743,
+        744,
+        745,
+        746
+      ],
+      [
+        747,
+        748,
+        749,
+        750
+      ]
+    ],
+    "kowloon-shanty": [
+      [
+        751,
+        752,
+        753,
+        754
+      ],
+      [
+        755,
+        756,
+        757,
+        758
+      ],
+      [
+        759,
+        760,
+        761,
+        762
+      ]
+    ],
+    "dark-polymer": [
+      [
+        763,
+        764,
+        765,
+        766
+      ],
+      [
+        767,
+        768,
+        769,
+        770
+      ],
+      [
+        771,
+        772,
+        773,
+        774
+      ]
+    ],
+    "neon-atrium": [
+      [
+        775,
+        776,
+        777,
+        778
+      ],
+      [
+        779,
+        780,
+        781,
+        782
+      ]
+    ]
+  },
+  "jetty": [
+    783,
+    784,
+    785
+  ],
+  "parapet": [
+    786,
+    787,
+    788
+  ],
+  "roofs": {
+    "tar-gravel": [
+      [
+        789,
+        790,
+        791,
+        792,
+        793,
+        794
+      ],
+      [
+        795,
+        796,
+        797,
+        798,
+        799,
+        800
+      ],
+      [
+        801,
+        802,
+        803,
+        804,
+        805,
+        806
+      ]
+    ],
+    "solar-grid": [
+      [
+        807,
+        808,
+        809,
+        810,
+        811,
+        812
+      ],
+      [
+        813,
+        814,
+        815,
+        816,
+        817,
+        818
+      ],
+      [
+        819,
+        820,
+        821,
+        822,
+        823,
+        824
+      ]
+    ],
+    "kowloon-tin": [
+      [
+        825,
+        826,
+        827,
+        828,
+        829,
+        830
+      ],
+      [
+        831,
+        832,
+        833,
+        834,
+        835,
+        836
+      ],
+      [
+        837,
+        838,
+        839,
+        840,
+        841,
+        842
+      ]
+    ],
+    "corp-helideck": [
+      [
+        843,
+        844,
+        845,
+        846,
+        847,
+        848
+      ],
+      [
+        849,
+        850,
+        851,
+        852,
+        853,
+        854
+      ],
+      [
+        855,
+        856,
+        857,
+        858,
+        859,
+        860
+      ]
+    ],
+    "copper-cooling": [
+      [
+        861,
+        862,
+        863,
+        864,
+        865,
+        866
+      ],
+      [
+        867,
+        868,
+        869,
+        870,
+        871,
+        872
+      ],
+      [
+        873,
+        874,
+        875,
+        876,
+        877,
+        878
+      ]
+    ],
+    "cyber-mansard": [
+      [
+        879,
+        880,
+        881,
+        882,
+        883,
+        884
+      ],
+      [
+        885,
+        886,
+        887,
+        888,
+        889,
+        890
+      ],
+      [
+        891,
+        892,
+        893,
+        894,
+        895,
+        896
+      ]
+    ],
+    "atrium-vault": [
+      [
+        897,
+        898,
+        899
+      ],
+      [
+        900,
+        901,
+        902
+      ],
+      [
+        903,
+        904,
+        905
+      ]
+    ]
+  },
+  "stamps": {
+    "win-corp-ribbon": [
+      [
+        906
+      ],
+      [
+        907
+      ]
+    ],
+    "win-kowloon-cage": [
+      [
+        908
+      ],
+      [
+        909
+      ]
+    ],
+    "win-holo-roundel": [
+      [
+        910,
+        911
+      ],
+      [
+        912,
+        913
+      ]
+    ],
+    "win-vent-casement": [
+      [
+        914
+      ]
+    ],
+    "bay-ripperdoc": [
+      [
+        915,
+        916
+      ],
+      [
+        917,
+        918
+      ]
+    ],
+    "bay-ramen-bar": [
+      [
+        919,
+        920
+      ],
+      [
+        921,
+        922
+      ]
+    ],
+    "bay-cyber-tech": [
+      [
+        923,
+        924
+      ],
+      [
+        925,
+        926
+      ]
+    ],
+    "bay-konbini": [
+      [
+        927,
+        928
+      ],
+      [
+        929,
+        930
+      ]
+    ],
+    "door-corp-sliding": [
+      [
+        931,
+        932
+      ],
+      [
+        933,
+        934
+      ]
+    ],
+    "door-club-neon": [
+      [
+        935,
+        936
+      ],
+      [
+        937,
+        938
+      ]
+    ],
+    "door-alley-shutter": [
+      [
+        939
+      ],
+      [
+        940
+      ]
+    ],
+    "door-atrium-glass": [
+      [
+        941,
+        942
+      ],
+      [
+        943,
+        944
+      ]
+    ],
+    "sign-fascia-cyan": [
+      [
+        945,
+        946
+      ]
+    ],
+    "sign-fascia-pink": [
+      [
+        947,
+        948
+      ]
+    ],
+    "sign-blade-vertical": [
+      [
+        949
+      ],
+      [
+        950
+      ]
+    ],
+    "wall-ac-cluster": [
+      [
+        951
+      ]
+    ],
+    "roof-hvac-chiller": [
+      [
+        952,
+        953
+      ],
+      [
+        954,
+        955
+      ]
+    ],
+    "roof-water-tank": [
+      [
+        956
+      ],
+      [
+        957
+      ]
+    ],
+    "roof-holo-antenna": [
+      [
+        958
+      ],
+      [
+        959
+      ]
+    ],
+    "roof-billboard-frame": [
+      [
+        960,
+        961
+      ],
+      [
+        962,
+        963
+      ]
+    ]
+  },
+  "buildings": [
+    {
+      "id": "cp-v1-bld-01",
+      "name": "구룡 골목 협소 심야 라멘집",
+      "shape": "rect",
+      "width": 5,
+      "height": 7,
+      "wall": "kowloon-shanty",
+      "roof": "kowloon-tin",
+      "doorDx": 3,
+      "doorDy": 6,
+      "doorW": 1,
+      "tags": [
+        "사이버펑크",
+        "상점",
+        "라멘집",
+        "구룡",
+        "소형"
+      ]
+    },
+    {
+      "id": "cp-v1-bld-02",
+      "name": "청록 네온 뒷골목 리퍼닥 시술소",
+      "shape": "rect",
+      "width": 5,
+      "height": 7,
+      "wall": "brutalist-concrete",
+      "roof": "tar-gravel",
+      "doorDx": 1,
+      "doorDy": 6,
+      "doorW": 1,
+      "tags": [
+        "사이버펑크",
+        "클리닉",
+        "리퍼닥",
+        "상점",
+        "골목"
+      ]
+    },
+    {
+      "id": "cp-v1-bld-03",
+      "name": "24시 네온 사이버 편의점 콘비니",
+      "shape": "rect",
+      "width": 6,
+      "height": 7,
+      "wall": "dark-polymer",
+      "roof": "tar-gravel",
+      "doorDx": 1,
+      "doorDy": 6,
+      "doorW": 2,
+      "tags": [
+        "사이버펑크",
+        "편의점",
+        "콘비니",
+        "상점",
+        "24시"
+      ]
+    },
+    {
+      "id": "cp-v1-bld-04",
+      "name": "케이블 띠장 3층 사이버 전당포",
+      "shape": "rect",
+      "width": 5,
+      "height": 7,
+      "wall": "kowloon-shanty",
+      "roof": "kowloon-tin",
+      "doorDx": 1,
+      "doorDy": 6,
+      "doorW": 1,
+      "tags": [
+        "사이버펑크",
+        "전당포",
+        "구룡",
+        "상점",
+        "골목"
+      ]
+    },
+    {
+      "id": "cp-v1-bld-05",
+      "name": "태양광 옥상 넷러너 서브컬처 카페",
+      "shape": "rect",
+      "width": 6,
+      "height": 7,
+      "wall": "dark-polymer",
+      "roof": "solar-grid",
+      "doorDx": 1,
+      "doorDy": 6,
+      "doorW": 2,
+      "tags": [
+        "사이버펑크",
+        "카페",
+        "넷러너",
+        "태양광",
+        "상점"
+      ]
+    },
+    {
+      "id": "cp-v1-bld-06",
+      "name": "구리 냉각관 드론·임플란트 수리공방",
+      "shape": "rect",
+      "width": 7,
+      "height": 7,
+      "wall": "brutalist-concrete",
+      "roof": "copper-cooling",
+      "doorDx": 3,
+      "doorDy": 6,
+      "doorW": 1,
+      "tags": [
+        "사이버펑크",
+        "공방",
+        "드론",
+        "수리점",
+        "상점"
+      ]
+    },
+    {
+      "id": "cp-v1-bld-07",
+      "name": "전면 크라운 네온 브루탈리즘 전당 상회",
+      "shape": "crown",
+      "width": 6,
+      "height": 7,
+      "wall": "brutalist-concrete",
+      "roof": "tar-gravel",
+      "doorDx": 1,
+      "doorDy": 6,
+      "doorW": 2,
+      "tags": [
+        "사이버펑크",
+        "상회",
+        "브루탈리즘",
+        "크라운",
+        "상점"
+      ]
+    },
+    {
+      "id": "cp-v1-bld-08",
+      "name": "구룡 쇠창살 4층 벌집 하숙·국수 상가",
+      "shape": "rect",
+      "width": 6,
+      "height": 8,
+      "wall": "kowloon-shanty",
+      "roof": "kowloon-tin",
+      "doorDx": 1,
+      "doorDy": 7,
+      "doorW": 1,
+      "tags": [
+        "사이버펑크",
+        "구룡",
+        "하숙집",
+        "상가주택",
+        "고층"
+      ]
+    },
+    {
+      "id": "cp-v1-bld-09",
+      "name": "장갑 맨사드 지붕 신스 브레인댄스 바",
+      "shape": "rect",
+      "width": 6,
+      "height": 7,
+      "wall": "dark-polymer",
+      "roof": "cyber-mansard",
+      "doorDx": 2,
+      "doorDy": 6,
+      "doorW": 2,
+      "tags": [
+        "사이버펑크",
+        "클럽",
+        "브레인댄스",
+        "맨사드",
+        "유흥가"
+      ]
+    },
+    {
+      "id": "cp-v1-bld-10",
+      "name": "쌍쇼윈도 8칸 메가코프 스트리트 메디마트",
+      "shape": "crown",
+      "width": 8,
+      "height": 7,
+      "wall": "brutalist-concrete",
+      "roof": "solar-grid",
+      "doorDx": 3,
+      "doorDy": 6,
+      "doorW": 2,
+      "tags": [
+        "사이버펑크",
+        "복합상가",
+        "커튼월",
+        "메디마트",
+        "상점"
+      ]
+    },
+    {
+      "id": "cp-v1-bld-11",
+      "name": "단차 2연립 구룡 라멘·리퍼닥 골목 블록",
+      "shape": "rowhouse_2",
+      "width": 10,
+      "height": 7,
+      "wall": "kowloon-shanty",
+      "roof": "kowloon-tin",
+      "doorDx": 3,
+      "doorDy": 6,
+      "doorW": 1,
+      "tags": [
+        "사이버펑크",
+        "연립상가",
+        "구룡",
+        "단차블록",
+        "2연립"
+      ]
+    },
+    {
+      "id": "cp-v1-bld-12",
+      "name": "2연립 넷러너 테크숍·24시 콘비니 블록",
+      "shape": "rowhouse_2",
+      "width": 12,
+      "height": 7,
+      "wall": "dark-polymer",
+      "roof": "solar-grid",
+      "doorDx": 1,
+      "doorDy": 6,
+      "doorW": 2,
+      "tags": [
+        "사이버펑크",
+        "연립상가",
+        "콘비니",
+        "테크숍",
+        "2연립"
+      ]
+    },
+    {
+      "id": "cp-v1-bld-13",
+      "name": "단차 2연립 커튼월 오피스·심야 클럽 블록",
+      "shape": "rowhouse_2",
+      "width": 11,
+      "height": 8,
+      "wall": "megacorp-curtainwall",
+      "roof": "copper-cooling",
+      "doorDx": 2,
+      "doorDy": 7,
+      "doorW": 2,
+      "tags": [
+        "사이버펑크",
+        "연립상가",
+        "오피스",
+        "클럽",
+        "2연립"
+      ]
+    },
+    {
+      "id": "cp-v1-bld-14",
+      "name": "2연립 구룡 야시장 전당포·식당 밀집 블록",
+      "shape": "rowhouse_2",
+      "width": 10,
+      "height": 7,
+      "wall": "kowloon-shanty",
+      "roof": "kowloon-tin",
+      "doorDx": 1,
+      "doorDy": 6,
+      "doorW": 1,
+      "tags": [
+        "사이버펑크",
+        "구룡",
+        "야시장",
+        "연립상가",
+        "2연립"
+      ]
+    },
+    {
+      "id": "cp-v1-bld-15",
+      "name": "3연립 15칸 나이트마켓 종합 아케이드 블록",
+      "shape": "rowhouse_3",
+      "width": 15,
+      "height": 7,
+      "wall": "kowloon-shanty",
+      "roof": "kowloon-tin",
+      "doorDx": 6,
+      "doorDy": 6,
+      "doorW": 1,
+      "tags": [
+        "사이버펑크",
+        "3연립",
+        "아케이드",
+        "야시장",
+        "상점가"
+      ]
+    },
+    {
+      "id": "cp-v1-bld-16",
+      "name": "3연립 14칸 네온 엔터테인먼트 스트리트",
+      "shape": "rowhouse_3",
+      "width": 14,
+      "height": 7,
+      "wall": "dark-polymer",
+      "roof": "tar-gravel",
+      "doorDx": 6,
+      "doorDy": 6,
+      "doorW": 2,
+      "tags": [
+        "사이버펑크",
+        "3연립",
+        "유흥가",
+        "클럽",
+        "상점가"
+      ]
+    },
+    {
+      "id": "cp-v1-bld-17",
+      "name": "3연립 16칸 메가코프 하층 상업 회랑",
+      "shape": "rowhouse_3",
+      "width": 16,
+      "height": 8,
+      "wall": "megacorp-curtainwall",
+      "roof": "copper-cooling",
+      "doorDx": 6,
+      "doorDy": 7,
+      "doorW": 2,
+      "tags": [
+        "사이버펑크",
+        "3연립",
+        "상업회랑",
+        "메가코프",
+        "대형"
+      ]
+    },
+    {
+      "id": "cp-v1-bld-18",
+      "name": "2연립 11칸 중공업 냉각·바이오 클리닉 블록",
+      "shape": "rowhouse_2",
+      "width": 11,
+      "height": 7,
+      "wall": "brutalist-concrete",
+      "roof": "copper-cooling",
+      "doorDx": 1,
+      "doorDy": 6,
+      "doorW": 2,
+      "tags": [
+        "사이버펑크",
+        "2연립",
+        "클리닉",
+        "산업블록",
+        "리퍼닥"
+      ]
+    },
+    {
+      "id": "cp-v1-bld-19",
+      "name": "L자형 야시장 네온 아케이드 코너 상가",
+      "shape": "L_left",
+      "width": 10,
+      "height": 8,
+      "wall": "kowloon-shanty",
+      "roof": "tar-gravel",
+      "doorDx": 1,
+      "doorDy": 7,
+      "doorW": 2,
+      "tags": [
+        "사이버펑크",
+        "L자형",
+        "야시장",
+        "아케이드",
+        "다중날개"
+      ]
+    },
+    {
+      "id": "cp-v1-bld-20",
+      "name": "ㄴ자형 트라우마 메디컬 응급 센터",
+      "shape": "L_right",
+      "width": 10,
+      "height": 8,
+      "wall": "brutalist-concrete",
+      "roof": "solar-grid",
+      "doorDx": 7,
+      "doorDy": 7,
+      "doorW": 2,
+      "tags": [
+        "사이버펑크",
+        "ㄴ자형",
+        "트라우마센터",
+        "병원",
+        "다중날개"
+      ]
+    },
+    {
+      "id": "cp-v1-bld-21",
+      "name": "L자형 크롬 신스웨이브 나이트클럽",
+      "shape": "L_left",
+      "width": 9,
+      "height": 8,
+      "wall": "dark-polymer",
+      "roof": "cyber-mansard",
+      "doorDx": 5,
+      "doorDy": 5,
+      "doorW": 2,
+      "tags": [
+        "사이버펑크",
+        "L자형",
+        "나이트클럽",
+        "신스클럽",
+        "다중날개"
+      ]
+    },
+    {
+      "id": "cp-v1-bld-22",
+      "name": "ㄴ자형 넷러너 데이터 신디케이트 지부",
+      "shape": "L_right",
+      "width": 10,
+      "height": 8,
+      "wall": "megacorp-curtainwall",
+      "roof": "copper-cooling",
+      "doorDx": 2,
+      "doorDy": 5,
+      "doorW": 2,
+      "tags": [
+        "사이버펑크",
+        "ㄴ자형",
+        "신디케이트",
+        "데이터센터",
+        "다중날개"
+      ]
+    },
+    {
+      "id": "cp-v1-bld-23",
+      "name": "T자형 10칸 메가코프 리저널 플라자",
+      "shape": "T_center",
+      "width": 10,
+      "height": 8,
+      "wall": "megacorp-curtainwall",
+      "roof": "solar-grid",
+      "doorDx": 4,
+      "doorDy": 7,
+      "doorW": 2,
+      "tags": [
+        "사이버펑크",
+        "T자형",
+        "메가코프",
+        "플라자",
+        "다중날개"
+      ]
+    },
+    {
+      "id": "cp-v1-bld-24",
+      "name": "T자형 10칸 사이버 바이오텍 연구 본부",
+      "shape": "T_center",
+      "width": 10,
+      "height": 8,
+      "wall": "brutalist-concrete",
+      "roof": "copper-cooling",
+      "doorDx": 4,
+      "doorDy": 7,
+      "doorW": 2,
+      "tags": [
+        "사이버펑크",
+        "T자형",
+        "바이오텍",
+        "연구소",
+        "다중날개"
+      ]
+    },
+    {
+      "id": "cp-v1-bld-25",
+      "name": "T자형 10칸 언더그라운드 아레나 클럽",
+      "shape": "T_center",
+      "width": 10,
+      "height": 8,
+      "wall": "dark-polymer",
+      "roof": "tar-gravel",
+      "doorDx": 4,
+      "doorDy": 7,
+      "doorW": 2,
+      "tags": [
+        "사이버펑크",
+        "T자형",
+        "아레나",
+        "클럽",
+        "다중날개"
+      ]
+    },
+    {
+      "id": "cp-v1-bld-26",
+      "name": "ㄷ자형 10칸 나이트마켓 중정 푸드코트",
+      "shape": "U_court",
+      "width": 10,
+      "height": 8,
+      "wall": "kowloon-shanty",
+      "roof": "kowloon-tin",
+      "doorDx": 4,
+      "doorDy": 5,
+      "doorW": 2,
+      "tags": [
+        "사이버펑크",
+        "ㄷ자형",
+        "중정",
+        "푸드코트",
+        "다중날개"
+      ]
+    },
+    {
+      "id": "cp-v1-bld-27",
+      "name": "ㄷ자형 10칸 트라우마 메디컬 중앙 병원",
+      "shape": "U_court",
+      "width": 10,
+      "height": 8,
+      "wall": "brutalist-concrete",
+      "roof": "corp-helideck",
+      "doorDx": 4,
+      "doorDy": 5,
+      "doorW": 2,
+      "tags": [
+        "사이버펑크",
+        "ㄷ자형",
+        "병원",
+        "헬리데크",
+        "다중날개"
+      ]
+    },
+    {
+      "id": "cp-v1-bld-28",
+      "name": "ㄷ자형 12칸 대안뜰 테크 신디케이트 거래소",
+      "shape": "U_court",
+      "width": 12,
+      "height": 8,
+      "wall": "dark-polymer",
+      "roof": "solar-grid",
+      "doorDx": 5,
+      "doorDy": 5,
+      "doorW": 2,
+      "tags": [
+        "사이버펑크",
+        "ㄷ자형",
+        "거래소",
+        "신디케이트",
+        "대형"
+      ]
+    },
+    {
+      "id": "cp-v1-bld-29",
+      "name": "L자형 10칸 커튼월 금융 익스체인지 플라자",
+      "shape": "L_left",
+      "width": 10,
+      "height": 8,
+      "wall": "megacorp-curtainwall",
+      "roof": "tar-gravel",
+      "doorDx": 1,
+      "doorDy": 7,
+      "doorW": 2,
+      "tags": [
+        "사이버펑크",
+        "L자형",
+        "금융",
+        "커튼월",
+        "다중날개"
+      ]
+    },
+    {
+      "id": "cp-v1-bld-30",
+      "name": "ㄴ자형 10칸 사이버 보안 용병단 길드관",
+      "shape": "L_right",
+      "width": 10,
+      "height": 8,
+      "wall": "dark-polymer",
+      "roof": "copper-cooling",
+      "doorDx": 7,
+      "doorDy": 7,
+      "doorW": 2,
+      "tags": [
+        "사이버펑크",
+        "ㄴ자형",
+        "용병단",
+        "보안",
+        "다중날개"
+      ]
+    },
+    {
+      "id": "cp-v1-bld-31",
+      "name": "셋백 포디움 8칸 메가코프 지사 타워",
+      "shape": "setback_tower",
+      "width": 8,
+      "height": 9,
+      "wall": "brutalist-concrete",
+      "roof": "solar-grid",
+      "doorDx": 3,
+      "doorDy": 8,
+      "doorW": 2,
+      "tags": [
+        "사이버펑크",
+        "셋백타워",
+        "메가코프",
+        "고층",
+        "커튼월"
+      ]
+    },
+    {
+      "id": "cp-v1-bld-32",
+      "name": "헬리데크 셋백 10칸 아라사카급 본사 타워",
+      "shape": "setback_tower",
+      "width": 10,
+      "height": 10,
+      "wall": "dark-polymer",
+      "roof": "corp-helideck",
+      "doorDx": 4,
+      "doorDy": 9,
+      "doorW": 2,
+      "tags": [
+        "사이버펑크",
+        "셋백타워",
+        "헬리데크",
+        "본사",
+        "메가코프"
+      ]
+    },
+    {
+      "id": "cp-v1-bld-33",
+      "name": "구리 냉각 셋백 10칸 AI 메인프레임 타워",
+      "shape": "setback_tower",
+      "width": 10,
+      "height": 10,
+      "wall": "brutalist-concrete",
+      "roof": "copper-cooling",
+      "doorDx": 4,
+      "doorDy": 9,
+      "doorW": 2,
+      "tags": [
+        "사이버펑크",
+        "셋백타워",
+        "데이터센터",
+        "AI타워",
+        "대형"
+      ]
+    },
+    {
+      "id": "cp-v1-bld-34",
+      "name": "네온 빌보드 셋백 10칸 미디어 방송국 타워",
+      "shape": "setback_tower",
+      "width": 10,
+      "height": 9,
+      "wall": "dark-polymer",
+      "roof": "cyber-mansard",
+      "doorDx": 4,
+      "doorDy": 8,
+      "doorW": 2,
+      "tags": [
+        "사이버펑크",
+        "셋백타워",
+        "방송국",
+        "미디어",
+        "빌보드"
+      ]
+    },
+    {
+      "id": "cp-v1-bld-35",
+      "name": "우측 직각 코너 펜트하우스 사이버 레지던스",
+      "shape": "corner_penthouse",
+      "width": 8,
+      "height": 7,
+      "wall": "brutalist-concrete",
+      "roof": "solar-grid",
+      "doorDx": 2,
+      "doorDy": 6,
+      "doorW": 2,
+      "tags": [
+        "사이버펑크",
+        "펜트하우스",
+        "레지던스",
+        "코너타워",
+        "아파트"
+      ]
+    },
+    {
+      "id": "cp-v1-bld-36",
+      "name": "좌측 코너 펜트하우스 신디케이트 호텔",
+      "shape": "corner_penthouse",
+      "width": 9,
+      "height": 8,
+      "wall": "dark-polymer",
+      "roof": "cyber-mansard",
+      "doorDx": 5,
+      "doorDy": 7,
+      "doorW": 2,
+      "tags": [
+        "사이버펑크",
+        "펜트하우스",
+        "호텔",
+        "신디케이트",
+        "코너타워"
+      ]
+    },
+    {
+      "id": "cp-v1-bld-37",
+      "name": "양측 쌍펜트하우스 메가코프 커맨드 게이트",
+      "shape": "corner_penthouse",
+      "width": 10,
+      "height": 8,
+      "wall": "megacorp-curtainwall",
+      "roof": "tar-gravel",
+      "doorDx": 4,
+      "doorDy": 7,
+      "doorW": 2,
+      "tags": [
+        "사이버펑크",
+        "쌍펜트하우스",
+        "메가코프",
+        "사령부",
+        "대형"
+      ]
+    },
+    {
+      "id": "cp-v1-bld-38",
+      "name": "헬리데크 방호 흉벽 NCPD 치안 본부",
+      "shape": "helideck_precinct",
+      "width": 8,
+      "height": 6,
+      "wall": "dark-polymer",
+      "roof": "corp-helideck",
+      "doorDx": 3,
+      "doorDy": 5,
+      "doorW": 2,
+      "tags": [
+        "사이버펑크",
+        "치안본부",
+        "경찰서",
+        "헬리데크",
+        "요새"
+      ]
+    },
+    {
+      "id": "cp-v1-bld-39",
+      "name": "소형 6칸 대칭 네온 유리 아트리움 파빌리온",
+      "shape": "conservatory",
+      "width": 6,
+      "height": 5,
+      "wall": "neon-atrium",
+      "roof": "atrium-vault",
+      "doorDx": 2,
+      "doorDy": 4,
+      "doorW": 2,
+      "tags": [
+        "사이버펑크",
+        "아트리움",
+        "사이버몰",
+        "유리온실",
+        "소형"
+      ]
+    },
+    {
+      "id": "cp-v1-bld-40",
+      "name": "장형 8칸 대칭 홀로그램 사이버몰 갤러리아",
+      "shape": "conservatory",
+      "width": 8,
+      "height": 5,
+      "wall": "neon-atrium",
+      "roof": "atrium-vault",
+      "doorDx": 3,
+      "doorDy": 4,
+      "doorW": 2,
+      "tags": [
+        "사이버펑크",
+        "아트리움",
+        "갤러리아",
+        "사이버몰",
+        "장형"
+      ]
+    },
+    {
+      "id": "cp-v1-bld-41",
+      "name": "T자형 10칸 대칭 중앙 볼트 네온 사이버몰 본관",
+      "shape": "conservatory_T",
+      "width": 10,
+      "height": 7,
+      "wall": "neon-atrium",
+      "roof": "atrium-vault",
+      "doorDx": 4,
+      "doorDy": 6,
+      "doorW": 2,
+      "tags": [
+        "사이버펑크",
+        "아트리움",
+        "T자형",
+        "사이버몰",
+        "대형"
+      ]
+    },
+    {
+      "id": "cp-v1-bld-42",
+      "name": "우측 커튼월 펜트하우스 총괄 신디케이트 타워",
+      "shape": "corner_penthouse",
+      "width": 9,
+      "height": 8,
+      "wall": "brutalist-concrete",
+      "roof": "copper-cooling",
+      "doorDx": 2,
+      "doorDy": 7,
+      "doorW": 2,
+      "tags": [
+        "사이버펑크",
+        "펜트하우스",
+        "신디케이트",
+        "총괄본부",
+        "플래그십"
+      ]
+    }
+  ]
+}

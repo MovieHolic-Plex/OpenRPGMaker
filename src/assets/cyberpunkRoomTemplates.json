@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "source": "scripts/content/ogv2-cyberpunk-v1 — 사이버펑크 네온 시티 Carbon v1 방 견본",
+  "templates": {
+    "cyberpunk_city": [
+      {
+        "id": "cp-ripperdoc:ripperdoc_clinic#0",
+        "map": "cp-ripperdoc",
+        "building": "cp_ripperdoc",
+        "kind": "ripperdoc_clinic",
+        "w": 12,
+        "h": 8,
+        "floor": "cp-v1-flr-clinic-polymer",
+        "wall": "cp-v1-iwall-clinic-sterile",
+        "items": [
+          { "t": "o", "id": "cp-v1-in-cyberarm-display-case", "x": 1, "y": 2 },
+          { "t": "o", "id": "cp-v1-in-med-supply-rack", "x": 8, "y": 2 },
+          { "t": "o", "id": "cp-v1-in-surgical-cyber-chair", "x": 4, "y": 4 },
+          { "t": "o", "id": "cp-v1-in-biomonitor-console", "x": 2, "y": 5 },
+          { "t": "o", "id": "cp-v1-in-chrome-operating-cart", "x": 8, "y": 5 }
+        ]
+      },
+      {
+        "id": "cp-ripperdoc:cyber_recovery#0",
+        "map": "cp-ripperdoc",
+        "building": "cp_ripperdoc",
+        "kind": "cyber_recovery",
+        "w": 9,
+        "h": 7,
+        "floor": "cp-v1-flr-clinic-polymer",
+        "wall": "cp-v1-iwall-clinic-sterile",
+        "items": [
+          { "t": "o", "id": "cp-v1-in-cryo-med-pod", "x": 1, "y": 2 },
+          { "t": "o", "id": "cp-v1-in-autodoc-sterilizer", "x": 6, "y": 2 },
+          { "t": "o", "id": "cp-v1-in-x-ray-lightboard-desk", "x": 4, "y": 4 }
+        ]
+      },
+      {
+        "id": "cp-neon-club:neon_dancehall#0",
+        "map": "cp-neon-club",
+        "building": "cp_club",
+        "kind": "neon_dancehall",
+        "w": 13,
+        "h": 9,
+        "floor": "cp-v1-flr-club-dark-slate",
+        "wall": "cp-v1-iwall-neon-club",
+        "items": [
+          { "t": "o", "id": "cp-v1-in-club-speaker-stack", "x": 1, "y": 2 },
+          { "t": "o", "id": "cp-v1-in-dj-turntable-booth", "x": 4, "y": 2 },
+          { "t": "o", "id": "cp-v1-in-club-speaker-stack", "x": 10, "y": 2 },
+          { "t": "o", "id": "cp-v1-in-dancefloor-neon-rug", "x": 4, "y": 4 },
+          { "t": "o", "id": "cp-v1-in-arcade-cabinet-pair", "x": 1, "y": 5 },
+          { "t": "o", "id": "cp-v1-in-holo-dancer-pedestal", "x": 9, "y": 5 }
+        ]
+      },
+      {
+        "id": "cp-neon-club:vip_synth_bar#0",
+        "map": "cp-neon-club",
+        "building": "cp_club",
+        "kind": "vip_synth_bar",
+        "w": 11,
+        "h": 8,
+        "floor": "cp-v1-flr-vip-crimson-rug",
+        "wall": "cp-v1-iwall-neon-club",
+        "items": [
+          { "t": "o", "id": "cp-v1-in-holo-liquor-backbar", "x": 1, "y": 2 },
+          { "t": "o", "id": "cp-v1-in-vip-curved-booth", "x": 7, "y": 2 },
+          { "t": "o", "id": "cp-v1-in-neon-synth-bar-counter", "x": 1, "y": 4 },
+          { "t": "o", "id": "cp-v1-in-neon-cocktail-table", "x": 7, "y": 4 },
+          { "t": "o", "id": "cp-v1-in-bouncer-velvet-barrier", "x": 6, "y": 6 }
+        ]
+      },
+      {
+        "id": "cp-netrunner-den:netrunner_bunker#0",
+        "map": "cp-netrunner-den",
+        "building": "cp_netrunner",
+        "kind": "netrunner_bunker",
+        "w": 12,
+        "h": 8,
+        "floor": "cp-v1-flr-hacker-cable-mat",
+        "wall": "cp-v1-iwall-hacker-bunker",
+        "items": [
+          { "t": "o", "id": "cp-v1-in-triple-monitor-rig", "x": 1, "y": 2 },
+          { "t": "o", "id": "cp-v1-in-emp-weapon-locker", "x": 9, "y": 2 },
+          { "t": "o", "id": "cp-v1-in-netrunner-recliner", "x": 2, "y": 4 },
+          { "t": "o", "id": "cp-v1-in-tangled-cable-junction", "x": 5, "y": 4 },
+          { "t": "o", "id": "cp-v1-in-netrunner-ice-bath", "x": 8, "y": 5 },
+          { "t": "o", "id": "cp-v1-in-pizza-energy-crate-table", "x": 2, "y": 6 }
+        ]
+      },
+      {
+        "id": "cp-netrunner-den:server_vault#0",
+        "map": "cp-netrunner-den",
+        "building": "cp_netrunner",
+        "kind": "server_vault",
+        "w": 10,
+        "h": 7,
+        "floor": "cp-v1-flr-server-grate",
+        "wall": "cp-v1-iwall-server-vault",
+        "items": [
+          { "t": "o", "id": "cp-v1-in-blade-server-rack", "x": 1, "y": 2 },
+          { "t": "o", "id": "cp-v1-in-cooling-cryo-tower", "x": 4, "y": 2 },
+          { "t": "o", "id": "cp-v1-in-blade-server-rack", "x": 7, "y": 2 },
+          { "t": "o", "id": "cp-v1-in-tangled-cable-junction", "x": 4, "y": 4 }
+        ]
+      },
+      {
+        "id": "cp-megacorp-lobby:corp_atrium#0",
+        "map": "cp-megacorp-lobby",
+        "building": "cp_megacorp",
+        "kind": "corp_atrium",
+        "w": 13,
+        "h": 8,
+        "floor": "cp-v1-flr-corp-marble",
+        "wall": "cp-v1-iwall-megacorp-sleek",
+        "items": [
+          { "t": "o", "id": "cp-v1-in-prototype-cyber-stasis-vat", "x": 1, "y": 2 },
+          { "t": "o", "id": "cp-v1-in-corp-reception-desk", "x": 4, "y": 2 },
+          { "t": "o", "id": "cp-v1-in-prototype-cyber-stasis-vat", "x": 10, "y": 2 },
+          { "t": "o", "id": "cp-v1-in-security-laser-gate", "x": 2, "y": 5 },
+          { "t": "o", "id": "cp-v1-in-smart-glass-partition", "x": 8, "y": 5 }
+        ]
+      },
+      {
+        "id": "cp-megacorp-lobby:exec_office#0",
+        "map": "cp-megacorp-lobby",
+        "building": "cp_megacorp",
+        "kind": "exec_office",
+        "w": 10,
+        "h": 8,
+        "floor": "cp-v1-flr-vip-crimson-rug",
+        "wall": "cp-v1-iwall-megacorp-sleek",
+        "items": [
+          { "t": "o", "id": "cp-v1-in-exec-leather-desk", "x": 2, "y": 2 },
+          { "t": "o", "id": "cp-v1-in-smart-glass-partition", "x": 6, "y": 2 },
+          { "t": "o", "id": "cp-v1-in-holo-city-projection-table", "x": 2, "y": 4 },
+          { "t": "o", "id": "cp-v1-in-vip-curved-booth", "x": 6, "y": 5 }
+        ]
+      },
+      {
+        "id": "cp-capsule-hab:capsule_quarters#0",
+        "map": "cp-capsule-hab",
+        "building": "cp_hab",
+        "kind": "capsule_quarters",
+        "w": 11,
+        "h": 8,
+        "floor": "cp-v1-flr-kowloon-tile",
+        "wall": "cp-v1-iwall-kowloon-grime",
+        "items": [
+          { "t": "o", "id": "cp-v1-in-capsule-sleep-pod-stack", "x": 1, "y": 2 },
+          { "t": "o", "id": "cp-v1-in-capsule-sleep-pod-stack", "x": 7, "y": 2 },
+          { "t": "o", "id": "cp-v1-in-rusted-locker-pair", "x": 1, "y": 5 },
+          { "t": "o", "id": "cp-v1-in-plastic-stool-table", "x": 7, "y": 5 }
+        ]
+      },
+      {
+        "id": "cp-capsule-hab:alley_lounge#0",
+        "map": "cp-capsule-hab",
+        "building": "cp_hab",
+        "kind": "alley_lounge",
+        "w": 9,
+        "h": 7,
+        "floor": "cp-v1-flr-garage-epoxy",
+        "wall": "cp-v1-iwall-kowloon-grime",
+        "items": [
+          { "t": "o", "id": "cp-v1-in-neon-window-shrine", "x": 1, "y": 2 },
+          { "t": "o", "id": "cp-v1-in-arcade-cabinet-pair", "x": 6, "y": 2 },
+          { "t": "o", "id": "cp-v1-in-plastic-stool-table", "x": 2, "y": 4 },
+          { "t": "o", "id": "cp-v1-in-pizza-energy-crate-table", "x": 5, "y": 5 }
+        ]
+      },
+      {
+        "id": "cp-ramen-bar:ramen_counter_hall#0",
+        "map": "cp-ramen-bar",
+        "building": "cp_ramen",
+        "kind": "ramen_counter_hall",
+        "w": 11,
+        "h": 8,
+        "floor": "cp-v1-flr-kowloon-tile",
+        "wall": "cp-v1-iwall-kowloon-grime",
+        "items": [
+          { "t": "o", "id": "cp-v1-in-alley-ramen-counter", "x": 2, "y": 2 },
+          { "t": "o", "id": "cp-v1-in-neon-window-shrine", "x": 8, "y": 2 },
+          { "t": "o", "id": "cp-v1-in-plastic-stool-table", "x": 2, "y": 5 },
+          { "t": "o", "id": "cp-v1-in-plastic-stool-table", "x": 7, "y": 5 }
+        ]
+      },
+      {
+        "id": "cp-ramen-bar:back_kitchen#0",
+        "map": "cp-ramen-bar",
+        "building": "cp_ramen",
+        "kind": "back_kitchen",
+        "w": 9,
+        "h": 7,
+        "floor": "cp-v1-flr-garage-epoxy",
+        "wall": "cp-v1-iwall-kowloon-grime",
+        "items": [
+          { "t": "o", "id": "cp-v1-in-noodle-broth-boiler", "x": 1, "y": 2 },
+          { "t": "o", "id": "cp-v1-in-noodle-broth-boiler", "x": 4, "y": 2 },
+          { "t": "o", "id": "cp-v1-in-rusted-locker-pair", "x": 6, "y": 3 },
+          { "t": "o", "id": "cp-v1-in-plastic-stool-table", "x": 2, "y": 4 }
+        ]
+      }
+    ]
+  },
+  "programs": {
+    "cyberpunk_city": {
+      "cp_ripperdoc": [
+        { "map": "cp-ripperdoc", "kinds": ["ripperdoc_clinic", "cyber_recovery"] }
+      ],
+      "cp_club": [
+        { "map": "cp-neon-club", "kinds": ["neon_dancehall", "vip_synth_bar"] }
+      ],
+      "cp_netrunner": [
+        { "map": "cp-netrunner-den", "kinds": ["netrunner_bunker", "server_vault"] }
+      ],
+      "cp_megacorp": [
+        { "map": "cp-megacorp-lobby", "kinds": ["corp_atrium", "exec_office"] }
+      ],
+      "cp_hab": [
+        { "map": "cp-capsule-hab", "kinds": ["capsule_quarters", "alley_lounge"] }
+      ],
+      "cp_ramen": [
+        { "map": "cp-ramen-bar", "kinds": ["ramen_counter_hall", "back_kitchen"] }
+      ]
+    }
+  }
+}

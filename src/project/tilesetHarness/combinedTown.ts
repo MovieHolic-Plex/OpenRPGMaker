@@ -87,8 +87,10 @@ function applyCustomChipsetMinimalHarness(tileset: TilesetDef): boolean {
       || tileset.image.id === "tex_murim_wuxia"
       // 하늘섬: 칸마다 통행·레이어를 굽기(bake_si.py)에서 정해 둔 정의다
       || tileset.image.id === "tex_sky_island"
-      // 스팀펑크 도시: 칸마다 통행·레이어를 굽기(bake_sp.py)에서 정해 둔 정의다
+      // 스팀펑크 도시 / 사이버펑크 네온 시티 / SF 정거장: 칸마다 통행·레이어를 굽기에서 정해 둔 정의다
       || tileset.image.id === "tex_steampunk_city"
+      || tileset.image.id === "tex_cyberpunk_city"
+      || tileset.image.id === "tex_sf_station"
       // 현대 학교·캠퍼스: 칸마다 통행·레이어를 굽기(bake_mc.py)에서 정해 둔 정의다
       || tileset.image.id === "tex_modern_campus"
       // 선사 시대 원시 세계: 칸마다 통행·레이어를 굽기(bake_ph.py)에서 정해 둔 정의다
