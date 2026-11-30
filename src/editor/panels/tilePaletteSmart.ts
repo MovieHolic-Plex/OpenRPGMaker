@@ -962,7 +962,7 @@ export function syncSmartPaletteCardSelection(root: HTMLElement): boolean {
   for (const card of smart.querySelectorAll<HTMLElement>(".palette-brush-card")) {
     syncBrushCardNodeActive(card);
   }
-  for (const grid of smart.querySelectorAll<HTMLElement>(".palette-card-grid")) {
+  for (const grid of smart.querySelectorAll<HTMLElement>(".palette-card-window")) {
     syncCardTabStop(grid, { preferSelected: true, clearRestore: false });
   }
   restoreCardFocus = null;

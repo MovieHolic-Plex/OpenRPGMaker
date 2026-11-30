@@ -4,6 +4,7 @@ import { editorState, editorStateChangedOnlyPaintPick } from "@/editor/editorSta
 import { mountFloatingDoodadWindow } from "@/editor/panels/floatingDoodadWindow";
 import { createLeftPropsPane } from "@/editor/panels/leftPropsPane";
 import { renderTilePalette } from "@/editor/panels/tilePalette";
+import { resetSmartPaletteForTests } from "@/editor/panels/tilePaletteSmart";
 import { TilePaintEngine } from "@/editor/TilePaintEngine";
 import { createBlankProject } from "@/project/defaults";
 import { store } from "@/project/store";
@@ -278,5 +279,69 @@ describe("floatingDoodadWindow — 2×2 tree single placement", () => {
     standalone.root.querySelector<HTMLButtonElement>('[data-testid="left-props-more"]')!.click();
     expect(standalone.root.querySelector<HTMLButtonElement>('[data-prop-id="left-prop-0"]')).toBe(standaloneFirst);
     standalone.dispose();
+  });
+
+  it("synchronizes tabIndex and recent tiles in place when clicking brush cards in palette-card-window", () => {
+    resetSmartPaletteForTests();
+    try {
+      const { mapId, tileset } = seedProjectWithTreeKit();
+      const kitA: SectionStructureKitDef = {
+        ...structuredClone(TREE_2X2_KIT),
+        id: "brush-kit-a",
+        name: "나무 A",
+        rows: [
+          { tiles: [-1, -1], upperTiles: [10, 11] },
+          { tiles: [-1, -1], upperTiles: [12, 13] },
+        ],
+      };
+      const kitB: SectionStructureKitDef = {
+        ...structuredClone(TREE_2X2_KIT),
+        id: "brush-kit-b",
+        name: "나무 B",
+        rows: [
+          { tiles: [-1, -1], upperTiles: [14, 15] },
+          { tiles: [-1, -1], upperTiles: [16, 17] },
+        ],
+      };
+      store.update((draft) => {
+        draft.tilesets[tileset.id]!.structureKits = [kitA, kitB];
+      });
+      editorState.set({
+        currentMapId: mapId,
+        layer: "lower",
+        tool: "paint",
+        paintShape: "pen",
+        activePaletteStamp: null,
+        activeInteractivePropId: null,
+      });
+
+      const paletteHost = document.createElement("div");
+      paletteHost.dataset.testid = "smart-palette-root";
+      host.append(paletteHost);
+      renderTilePalette(paletteHost);
+
+      const cardWindow = paletteHost.querySelector<HTMLElement>(".palette-card-window")!;
+      expect(cardWindow).not.toBeNull();
+      const cards = Array.from(cardWindow.querySelectorAll<HTMLButtonElement>(".palette-brush-card"));
+      expect(cards.length).toBeGreaterThanOrEqual(2);
+      const [cardA, cardB] = cards as [HTMLButtonElement, HTMLButtonElement];
+      expect(cardA.tabIndex).toBe(0);
+      expect(cardB.tabIndex).toBe(-1);
+
+      // Focus card A, then click card B: DOM stays mounted, the single roving tab stop moves to B,
+      // and the recent-tiles row updates in place without rebuilding the palette.
+      cardA.focus();
+      cardB.click();
+      expect(paletteHost.querySelector(".palette-card-window")).toBe(cardWindow);
+      expect(cardB.getAttribute("aria-selected")).toBe("true");
+      expect(cardB.tabIndex).toBe(0);
+      expect(cardA.getAttribute("aria-selected")).toBe("false");
+      expect(cardA.tabIndex).toBe(-1);
+      expect(Array.from(cardWindow.querySelectorAll<HTMLElement>('[tabindex="0"]'))).toEqual([cardB]);
+      const tileB = cardB.dataset.paletteTile;
+      expect(paletteHost.querySelector(`[data-testid="palette-recent-${tileB}"]`)).not.toBeNull();
+    } finally {
+      resetSmartPaletteForTests();
+    }
   });
 });
