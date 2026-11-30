@@ -17,6 +17,7 @@ import { titleMismatch, offPremiseArt, openingWithoutPlace } from "@/ai/v2/judge
 import { requestedTitle } from "@/ai/v2/request/title";
 import { editorDefaultsLeft, endingClosureProblems, shipBlockers, titleSpoilers } from "@/ai/v2/judge/shipChecks";
 import { wantsWholeGame } from "@/ai/v2/request/readers";
+import { declareTurn } from "@/ai/v2/request/declaration";
 import { getTool } from "@/editor/tools";
 import { isolateTimers } from "./mergedTeardown";
 
@@ -148,6 +149,7 @@ describe("mvpFirstStart", () => {
   describe("world pick under a genre lock", () => {
     const task = startScreenPrompt({ choiceId: "adventure-jrpg", intent: "모험 게임을 만들어 줘." })!;
     it("still picks a world even if a legacy monster-collect genreLock field is present", async () => {
+      declareTurn(task, { scope: "wholeGame" });
       const project = await createProjectStartSeed("adventure-jrpg", "새 프로젝트", "ai", "wide");
       expect(worldForRequest(project, "k", task)).toBeDefined();
       enableGenreLock(project, "monster-collect");
@@ -159,6 +161,8 @@ describe("mvpFirstStart", () => {
     const jrpg = startScreenPrompt({ choiceId: "adventure-jrpg", intent: "용사가 마을에서 출발해 숲 너머 동굴의 마물을 물리치는 모험 게임을 만들어 줘." })!;
     const space = startScreenPrompt({ choiceId: "adventure-jrpg", intent: "우주 정거장에서 시작하는 모험 게임을 만들어 줘." })!;
     it("keeps the fantasy adventure off the space station and still honours a space request", async () => {
+      declareTurn(jrpg, { scope: "wholeGame" });
+      declareTurn(space, { scope: "wholeGame" });
       const project = await createProjectStartSeed("adventure-jrpg", "새 프로젝트", "ai", "wide");
       expect(project.tilesets.sf_station).toBeDefined();
       expect(worldRequestWords(jrpg)).not.toMatch(/SF|veil/u);
@@ -242,6 +246,9 @@ describe("shipArtChecks", () => {
       });
 
       it("only whole-game requests are ship-checked; title spoilers always", () => {
+        // 2026-11-30 §10 1번: 범위는 낱말이 아니라 모델의 declare_turn 선언으로 정한다. 선언 없는 턴은 기본값(edit).
+        expect(wantsWholeGame("검은 장미 저택 공포 게임 만들어 줘")).toBe(false);
+        declareTurn("검은 장미 저택 공포 게임 만들어 줘", { scope: "wholeGame" });
         expect(wantsWholeGame("검은 장미 저택 공포 게임 만들어 줘")).toBe(true);
         expect(wantsWholeGame("촌장을 광장으로 옮겨 줘")).toBe(false);
         const p = createBlankProject() as Project;
