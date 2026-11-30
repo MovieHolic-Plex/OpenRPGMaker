@@ -6371,7 +6371,7 @@
       "characterIndex": 3,
       "label": "고철 로봇",
       "attributes": {
-        "kind": "사람",
+        "kind": "기계",
         "role": "기계 동료"
       },
       "status": "mapped",
@@ -11046,7 +11046,7 @@
       "label": "고철 로봇",
       "note": "2026-11-30 Heroes 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_heroes1#3.",
       "attributes": {
-        "kind": "사람",
+        "kind": "기계",
         "role": "기계 동료"
       }
     },

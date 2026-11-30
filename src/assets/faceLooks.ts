@@ -411,7 +411,7 @@ export const FACE_LOOKS: Readonly<Record<string, FaceLook>> = {
   "generated-faceset-missing-heroes1-00": h("youth", "젊은 남성 양서 기사. 남청색 판금 투구에 눈 돌기 두 개가 솟았고 얼굴이 투구 아래로 보인다. 은회색 어깨받이, 어깨에서 늘어진 짙은 남색 망토, 허리 오른쪽에 긴 칼."),
   "generated-faceset-missing-heroes1-01": h("youth", "젊은 여성 원시 전사 소녀. 밤갈색 머리를 땋아 묶은 맨머리 소녀. 털가죽 어깨 망토와 짧은 가죽 치마, 목에 뼈 목걸이, 허리 오른쪽에 뼈 단검, 맨발."),
   "generated-faceset-missing-heroes1-02": h("youth", "젊은 여성 마법사 소녀. 높게 묶은 은청색 머리에 별 머리핀, 넓은 소매의 보라 로브와 짧은 치마, 목에 큰 분홍 리본, 허리 오른쪽에 두루마리 주머니."),
-  "generated-faceset-missing-heroes1-03": h("youth", "인물 고철 로봇. 구리색과 쇠색 금속 구체 머리에 머리 위 둥근 안테나, 푸른 유리창 눈 둘. 녹슨 구리와 쇠색 상자형 몸통, 가슴 해치와 나사, 한쪽 팔은 집게."),
+  "generated-faceset-missing-heroes1-03": { kind: "machine", look: "고철 로봇. 구리색과 쇠색 금속 구체 머리에 머리 위 둥근 안테나, 푸른 유리창 눈 둘. 녹슨 구리와 쇠색 상자형 몸통, 가슴 해치와 나사, 한쪽 팔은 집게." },
   "generated-faceset-missing-heroes1-04": h("youth", "인물 도적 정찰병. 모래색과 짙은 갈색 두건에 머리띠, 얼굴 아래를 가린 목도리, 가죽 어깨 조끼, 허리 양쪽에 단검 두 자루."),
   "generated-faceset-missing-heroes1-05": h("youth", "젊은 여성 연보라 마법사. 연보라 긴 머리를 낮은 한 갈래로 묶고 이마에 얇은 금속 머리띠. 흰 망토와 군청색 짧은 원피스, 가슴에 작은 보석, 흰 장갑."),
   "generated-faceset-missing-heroes1-06": h("elder", "노인 남성 노장군. 흰 머리와 풍성한 흰 콧수염, 어깨에 금술이 달린 짙은 남색 군복, 가슴에 훈장 두 줄, 어깨에 붉은 짧은 망토, 허리 오른쪽에 지휘봉."),
