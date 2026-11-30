@@ -123,7 +123,7 @@ export function buildV2SystemPrompt(project: Project, currentMapId?: string, tas
       ? V2_DIRECT_CORE_PROMPT
       : V2_CORE_PROMPT;
   // 앞 실행이 남긴 열린 할 일 — «계속» 은 낱말로 알아보지 않는다. 이어 하는 요청이면 모델이 scope continue 를 선언하고, 그때 목록이 되살아난다.
-  const offer = !fast && !todo?.initialized && hasOpenPriorTodo(project) ? ["[Unfinished list from the previous run] If this request carries on that work, declare scope continue — the open items come back."] : [];
+  const offer = !fast && !todo?.initialized && hasOpenPriorTodo(project) ? ["[Unfinished list from the previous run] If this request carries on that work, declare scope continue — the open items come back (a blocked item stays blocked; reopen one the user asks about again with todo(op:\"start\", task:<id>))."] : [];
   // 월드맵 개념 전체는 월드맵이 있는 프로젝트에만 — 그 밖에는 한 줄(core.ts WORLD_MAP_LINE, read_specs world_map 으로 꺼낸다).
   const worldMap = Object.values(project.maps ?? {}).some(isWorldPaceMap) ? WORLD_MAP_CONCEPT : WORLD_MAP_LINE;
   return [core, ...(fast ? [] : [DECLARE_TURN_LINE]), worldMap, ...carried, ...offer, ...blueprintPin(project), "[Knowledge cards]", ...knowledgeCards(project, currentMapId, task, projectKey, options), projectBrief(project, currentMapId)];
