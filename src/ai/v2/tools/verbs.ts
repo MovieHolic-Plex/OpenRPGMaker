@@ -172,7 +172,9 @@ export function createV2Tools(env: PiAssistantV2Env, session: V2Session): PiTool
     return [...verbs, ...createGameTools(gameEnv, t, { pool }).map((tool) => afterWrite(escalate(flattenWrapperTool(tool, gameEnv.record))))];
   }
   if (intent.scope === "place" && !audioOnly(t)) {
-    const placeObjectTools = createGameTools(gameEnv, t, { onlyNames: ["list_spatial_designs", "stamp_object", "find_empty_ground"] });
+    const placeObjectTools = createGameTools(gameEnv, t, {
+      onlyNames: ["list_spatial_designs", "stamp_object", "find_empty_ground", "create_transfer_pair", "set_map_door", "list_map_locations", "build_hand_interior_room", "build_region_place"],
+    });
     return [...verbs, ...placeObjectTools.map((tool) => afterWrite(escalate(flattenWrapperTool(tool, gameEnv.record))))];
   }
   return verbs;

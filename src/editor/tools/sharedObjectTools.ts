@@ -9,6 +9,7 @@ import { isRetiredInteriorTileset, retiredInteriorMessage } from "@/project/reti
 import { regionReferenceScene, preloadRegionReferenceScene, type RegionReferenceScene } from "@/project/regionReferenceImport";
 import { installStampAssets, stampPattern, type StampPattern } from "@/project/objectStamp";
 import { readTileset } from "@/project/lazyTilesetRead";
+import { formatNonEntrancePartsNote, resolveKitParts } from "@/project/kitSemantics";
 import type { GameMap, Project, StructureKitDef, TilesetDef } from "@/project/types";
 import { catalogEntry, resolveObjectAlias, sharedObjectDef, sharedObjects, sharedPlaces } from "./sharedDesignCatalog";
 import { rejectSettlementPropOnRoute } from "./routePropPolicy";
@@ -97,7 +98,8 @@ export function resolveObject(project: Project, requestedId: string): Resolved {
       const { referenceId, kitId } = def.source;
       const scene = sceneOf(referenceId);
       const kit = scene.tileset.structureKits?.find(candidate => candidate.id === kitId) ?? fail(`${referenceId} 원본에 킷 ${kitId} 가 없습니다`);
-      return { name: def.name, source: scene.tileset, pattern: kitPattern(kit), assets: scene.assets, defaultLayers: def.defaultLayers };
+      return { name: def.name, source: scene.tileset, pattern: kitPattern(kit), assets: scene.assets, defaultLayers: def.defaultLayers,
+        entrances: kit.parts?.filter(part => part.kind === "entrance"), kit };
     }
     const source = readTileset(project.tilesets, def.source.tilesetId) ?? fail(`타일셋 ${def.source.tilesetId} 이 프로젝트에 없습니다`);
     return { name: def.name, source, assets: {}, defaultLayers: def.defaultLayers,
@@ -293,6 +295,27 @@ export const SHARED_OBJECT_TOOLS: readonly ToolDefinition[] = [
       let result;
       try { result = stampPattern(project, map, resolved.source, pattern, Number(args.x), Number(args.y)); }
       catch (error) { return fail(error instanceof Error ? error.message : String(error)); }
+      // 타 타일셋의 건물 킷(입구 부위 있음)을 찍었으면 이식된 타일 번호로 대상 타일셋 structureKits 에도 등록한다 —
+      // 그래야 buildingEntrances · isEntranceArt · create_transfer_pair 가 이식된 집의 문을 진짜 문으로 알아보고 부딪힘 트리거를 단다.
+      if (kitDef && resolved.entrances?.length && resolved.source.id !== map.tilesetId && result.tileMap) {
+        const targetTs = project.tilesets[map.tilesetId];
+        if (targetTs) {
+          const graftedId = `grafted:${resolved.source.id}:${kitDef.id}`;
+          if (!(targetTs.structureKits ?? []).some((k) => k.id === graftedId)) {
+            const tileMap = result.tileMap;
+            const remap = (t: number) => (t < 0 ? -1 : (tileMap.get(t) ?? -1));
+            const cloned: StructureKitDef = {
+              ...structuredClone(kitDef),
+              id: graftedId,
+              rows: kitDef.rows.map((row) => ({
+                tiles: row.tiles.map(remap),
+                ...(row.upperTiles ? { upperTiles: row.upperTiles.map(remap) } : {}),
+              })),
+            };
+            targetTs.structureKits = [...(targetTs.structureKits ?? []), cloned];
+          }
+        }
+      }
       const sitePaved = site && siteCleared ? paveBuildingWays(project, map, site, siteCleared.opened) : undefined;
       if (sitePaved?.note) siteNotes.push(sitePaved.note);
       let startNote: string | null = null;
@@ -321,13 +344,25 @@ export const SHARED_OBJECT_TOOLS: readonly ToolDefinition[] = [
         ...(result.slotsAdded > 0 ? [`${map.tilesetId} 에 그림 ${result.slotsAdded}칸을 이식해 붙였다(${resolved.source.id} 그림)`] : []),
         ...boxedInNote(project, map, stampBounds, pocketBefore),
       ];
-      // 입구 부위가 있는 킷(특수 건물 등)은 맵 좌표 입구를 돌려준다 — 길을 입구 바로 아래 칸에서 끝내고 이벤트를 입구 칸에 둔다.
-      const entrances = (resolved.entrances ?? []).map(part => ({ x: Number(args.x) + part.dx, y: Number(args.y) + part.dy + part.h - 1, note: part.note ?? "" }));
+      // 입구·상호작용·점원 등 부위가 있는 킷은 맵 절대 좌표로 해석해 돌려준다.
+      const resolvedParts = kitDef ? resolveKitParts(kitDef, { x: Number(args.x), y: Number(args.y) }) : [];
+      const entrances = resolvedParts.length
+        ? resolvedParts
+          .filter((p) => p.kind === "entrance")
+          .map((p) => ({ x: p.x, y: p.y, width: p.width, front: p.front ?? { x: p.x, y: p.y + 1 }, note: p.note }))
+        : (resolved.entrances ?? []).map(part => {
+          const ex = Number(args.x) + part.dx;
+          const ey = Number(args.y) + part.dy + (part.h ?? 1) - 1;
+          const front = part.approach ? { x: Number(args.x) + part.approach.dx, y: Number(args.y) + part.approach.dy } : { x: ex, y: ey + 1 };
+          return { x: ex, y: ey, width: part.w ?? 1, front, note: part.note ?? "" };
+        });
       const entranceText = entrances.length
-        ? ` · 입구 ${entrances.map(e => `(${e.x},${e.y})`).join(" ")} — 이벤트는 입구 칸, 길은 입구 바로 아래 칸 ${entrances.map(e => `(${e.x},${e.y + 1})`).join(" ")} 에서 끝낸다`
+        ? ` · 입구 문 ${entrances.map(e => `(${e.x},${e.y})${e.width > 1 ? ` 폭${e.width}` : ""} [문앞 (${e.front.x},${e.front.y})]`).join(" ")} — 들어가게 하려면 실내 맵을 만들고 create_transfer_pair 로 이 문 칸에 잇는다`
         : "";
-      return { summary: `「${resolved.name}」 → ${map.id} (${result.rect.x},${result.rect.y}) ${result.rect.width}×${result.rect.height} · ${result.cells}칸${entranceText}`,
-        data: { objectId, mapId: map.id, layers, ...result, ...(entrances.length ? { entrances } : {}),
+      const partsText = formatNonEntrancePartsNote(resolvedParts);
+      const { tileMap: _tileMap, ...publicResult } = result;
+      return { summary: `「${resolved.name}」 → ${map.id} (${result.rect.x},${result.rect.y}) ${result.rect.width}×${result.rect.height} · ${result.cells}칸${entranceText}${partsText}`,
+        data: { objectId, mapId: map.id, layers, ...publicResult, ...(entrances.length ? { entrances } : {}), ...(resolvedParts.length ? { parts: resolvedParts } : {}),
           ...(site ? { site: { x: site.x, y: site.y, moved: !!site.movedWhy, cleared: siteCleared?.cleared ?? 0, opened: siteCleared?.opened.length ?? 0, paved: sitePaved?.paved ?? 0 } } : {}) }, ...(warnings.length ? { warnings } : {}) };
     },
   },

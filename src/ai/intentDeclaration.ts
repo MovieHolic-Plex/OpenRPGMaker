@@ -613,11 +613,17 @@ const THEME_ENTRANCE_KIT_TILESETS: ReadonlySet<string> = new Set([
   COMBINED_TOWN_TILESET_ID,
   "forest_harmony",
   "joseon_baram",
+  "modern_city",
+  "murim_wuxia",
   "snow_north",
   "desert_east",
   "pirate_isles",
   "steampunk_city",
   "sengoku_edo",
+  "sky_island",
+  "wasteland_ruins",
+  "sf_station",
+  "wizarding_world",
 ]);
 
 /** build_region_place 가 실제로 외관·구조 키트를 지원하는 칩셋인지 검사한다(미지원 칩셋에서 호출 거절 왕복 방지). */
@@ -652,7 +658,8 @@ export function formatV2RegionNote(scope: ScopeNoteInput, requestText: string, t
   const { mapId, region } = scope;
   return [
     `[선택 영역] 사용자가 맵 \`${mapId}\` 의 (${region.x},${region.y}) ${region.width}×${region.height} 사각형을 고르고 이 요청을 보냈다 — 「여기」「이 자리」는 이 사각형이다.`,
-    "- 이 사각형 밖의 타일·이벤트는 바꾸지 않는다. 좌표를 받는 도구에는 이 사각형 안의 칸을 쓴다.",
+    "- 이 사각형 밖의 바깥 맵 타일·이벤트는 바꾸지 않는다. 좌표를 받는 도구에는 이 사각형 안의 칸을 쓴다.",
+    "- 집·상점·건물을 짓는 경우(외관만 요청한 게 아니라면) 새 실내 맵을 함께 만들고, 건물의 실제 문 칸(entrances/doorFront)과 실내 출구를 create_transfer_pair(또는 link_*_interior)로 잇는다.",
   ].join("\n");
 }
 

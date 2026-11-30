@@ -12,7 +12,7 @@ import { EVENT_CARD } from "../story/events";
 import { DRAW_OBJECT_CARD } from "../place/drawObject";
 import { MONSTER_TOWN_CARD } from "../place/builders/monsterTown";
 import { SCENE_CARD } from "../story/scene";
-import { DRESS_CARD, TERRAIN_CARD } from "./mapEditCards";
+import { DRESS_CARD, HOUSE_INTERIOR_CARD, TERRAIN_CARD } from "./mapEditCards";
 import { gameCard } from "./gameCard";
 import { MAKE_GAME_CARD, makeGameOn } from "../story/makeGame";
 import { BLUEPRINT_CARD, blueprintPin } from "../story/blueprint";
@@ -24,7 +24,7 @@ import { MUSIC_TIER, SOUND_TIER, fallenCard, storeCard } from "../request/toolGr
 import { resolveOpeningPolicy, type OpeningAuthoringPolicy } from "../request/openingPolicy";
 import { leanPromptFor } from "../request/readers";
 import { classifyRequest, type RequestIntent } from "../request/intent";
-import { INTERIOR_WORDS } from "../request/place";
+import { EXTERIOR_ONLY_WORDS, HOUSE_BUILD_WORDS, INTERIOR_WORDS } from "../request/place";
 import { MONSTER_WORDS, CHOICE_SCENE_WORDS } from "../request/genre";
 import { directV2Turn, fastApplyTurn } from "../turn/fastApply";
 import { V2_CORE_PROMPT, V2_DIRECT_CORE_PROMPT, V2_FAST_REGION_CORE_PROMPT, WORLD_MAP_CONCEPT, WORLD_MAP_LINE, WORLD_MAP_WORDS } from "./core";
@@ -47,8 +47,9 @@ export function conditionalCards(project: Project, currentMapId?: string, task =
   const contract = project.gameDesignBrief?.implementation?.harnessId === "romance-scene";
   const joseon = JOSEON_WORDS.test(topic) || tileset?.id === "joseon_baram";
   const wizarding = WIZARDING_WORDS.test(topic) || tileset?.id === "wizarding_world";
-  // 실내 칩셋 목록(약 1.6만 자)은 실내 방을 짓거나 고치는 요청에만 싣는다 — 「상점 주인 세워 줘」의 「상점」은 방을 짓는 말이 아니다.
-  const interior = !lean && (INTERIOR_WORDS.test(topic) || tileset?.id === HAND_INTERIOR_TILESET_ID);
+  // 실내 칩셋 목록(약 1.6만 자)은 실내 방 또는 들어가는 집을 짓는 요청에만 싣는다 — 「상점 주인 세워 줘」의 「상점」은 방을 짓는 말이 아니다.
+  const houseInterior = HOUSE_BUILD_WORDS.test(topic) && !EXTERIOR_ONLY_WORDS.test(topic);
+  const interior = !lean && (INTERIOR_WORDS.test(topic) || (!intent.wholeGame && houseInterior) || tileset?.id === HAND_INTERIOR_TILESET_ID);
   const soundCard = audio.sound ? [`[Sound-effect request — use these tools]\n${SOUND_TIER.card}`] : [];
   const byRequest = audio.only
     ? [`[${audio.musicOnly ? "Music" : "Sound-effect"}-only request — only find, install and assign sounds. Do not change maps, events or objects (mention existing problems in the report as notes only)]`, ...(audio.music ? [MUSIC_TIER.card] : []), ...(audio.sound ? [SOUND_TIER.card] : [])]
@@ -57,6 +58,7 @@ export function conditionalCards(project: Project, currentMapId?: string, task =
   return [
     ...(interior ? [interiorCatalogCard(project, currentMapId, task, key)] : []), ...(monster ? [MONSTER_TOWN_CARD] : []), ...(joseon ? [JOSEON_CARD] : []), ...(wizarding ? [WIZARDING_CARD] : []),
     ...(contract || CHOICE_SCENE_WORDS.test(topic) ? [SCENE_CARD] : []), ...byRequest,
+    ...(houseInterior && !audio.only && !intent.wholeGame ? [HOUSE_INTERIOR_CARD] : []),
     ...(tools.terrain && !audio.only ? [TERRAIN_CARD] : []), ...(tools.dress && !audio.only ? [DRESS_CARD] : []), ...(tools.store ? [storeCard(tools)] : []),
     ...(makeGameOn() && intent.makeGame ? [MAKE_GAME_CARD] : []),
     // 농사·낚시를 말한 요청 — 생활 시스템이 닫혀 있으면 흉내 내지 않고 알린다(editor/tools/lifeSimClosure.ts).

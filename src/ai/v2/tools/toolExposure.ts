@@ -231,7 +231,7 @@ const REGION_RECIPE_UP_FRONT: readonly string[] = [
   "place_npc", "add_people", "get_database_records", "inspect", "ask_user",
 ];
 const REGION_DIRECT_UP_FRONT: readonly string[] = [
-  "fill_region_wfc", "list_spatial_designs", "stamp_object", "find_empty_ground", "furnish_outdoor_area", "lay_beodeul_grass",
+  "fill_region_wfc", "list_spatial_designs", "stamp_object", "create_transfer_pair", "find_empty_ground", "furnish_outdoor_area", "lay_beodeul_grass",
   "fill_region", "tile_erase", "list_tileset_references", "read_tileset_reference",
   "place_npc", "add_people", "add_event", "upsert_event", "get_database_records", "list_npc_graphics", "inspect", "ask_user",
 ];
@@ -243,6 +243,9 @@ function parseArchetypeRecommendedTools(task: string): string[] {
 function regionIntentTools(task: string): string[] {
   const out: string[] = [];
   if (/숲|마을|밭|논|연못|호수|수풀/u.test(task)) out.push("fill_region_wfc");
+  if (/집|주택|민가|오두막|살림집|건물|가게|상점|여관|주점|대장간|교회|성당|빵집|약방|카페|저택|실내|house|building|cottage|cabin|interior/iu.test(task)) {
+    out.push("build_region_place", "build_hand_interior_room", "create_transfer_pair", "set_map_door");
+  }
   if (/퀘스트|의뢰|부탁|심부름|토벌|quest/iu.test(task)) {
     out.push("create_quest", "declare_story_flag", "place_npc", "upsert_event");
   }
