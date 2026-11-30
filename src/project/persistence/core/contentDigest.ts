@@ -268,17 +268,40 @@ function tokenOf(value: unknown, key: string): string | undefined {
   return nodeToken(record);
 }
 
+function tokenOfObject(value: object, key: string | number): string | undefined {
+  const record = value as Record<string, unknown>;
+  if (typeof record.toJSON === "function" || value instanceof Number || value instanceof String || value instanceof Boolean) {
+    const k = typeof key === "string" ? key : String(key);
+    const parsed = JSON.parse(JSON.stringify({ [k]: value })) as Record<string, unknown>;
+    return Object.prototype.hasOwnProperty.call(parsed, k) ? tokenOf(parsed[k], k) : undefined;
+  }
+  return nodeToken(record);
+}
+
 function isObject(value: unknown): value is object {
   return value !== null && typeof value === "object";
 }
 
 function nodeToken(node: Record<string, unknown>): string {
-  const keys = Array.isArray(node) ? null : Object.keys(node);
-  const items = keys ? null : (node as unknown as unknown[]);
-  const length = keys ? keys.length : items!.length;
   const memo = memos.get(node);
   if (memo && (verifiedInEpoch?.has(node) || (trustingShared && (trustedShared.has(node) || primedShared.has(node))))) return memo.token;
-  if (memo && memo.length === length && isFresh(node, keys, items, length, memo)) {
+  const isArray = Array.isArray(node);
+  if (memo) {
+    if (isArray) {
+      const items = node as unknown as unknown[];
+      if (memo.keys === null && memo.length === items.length && isFreshArray(items, memo)) {
+        verifiedInEpoch?.add(node);
+        return memo.token;
+      }
+    } else if (memo.keys !== null && !hasPendingDefaultTilesets(node) && isFreshObject(node, memo)) {
+      verifiedInEpoch?.add(node);
+      return memo.token;
+    }
+  }
+  const keys = isArray ? null : Object.keys(node);
+  const items = isArray ? (node as unknown as unknown[]) : null;
+  const length = keys ? keys.length : items!.length;
+  if (memo && !isArray && memo.length === length && isFresh(node, keys, items, length, memo)) {
     verifiedInEpoch?.add(node);
     return memo.token;
   }
@@ -341,6 +364,77 @@ function nodeToken(node: Record<string, unknown>): string {
  * 하나씩 해시하는 비용을 없앤다. 글은 `{`·`[` 로, 해시 토큰은 `#` 로 시작해 둘이 겹치지 않는다.
  */
 const INLINE_TEXT = 256;
+
+function isFreshArray(items: readonly unknown[], memo: NodeMemo): boolean {
+  const length = items.length;
+  const values = memo.values;
+  const tokens = memo.tokens;
+  if (tokens === NO_SLOTS) {
+    for (let index = 0; index < length; index++) {
+      const value = items[index];
+      if (value !== values[index] || isObject(value)) return false;
+    }
+    return true;
+  }
+  if (values === NO_SLOTS) {
+    for (let index = 0; index < length; index++) {
+      const value = items[index];
+      if (!isObject(value) || tokenOfObject(value, index) !== tokens[index]) return false;
+    }
+    return true;
+  }
+  for (let index = 0; index < length; index++) {
+    const value = items[index];
+    const token = tokens[index];
+    if (isObject(value)) {
+      if (tokenOfObject(value, index) !== token) return false;
+    } else if (token !== undefined || value !== values[index]) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function isFreshObject(node: Record<string, unknown>, memo: NodeMemo): boolean {
+  const memoKeys = memo.keys!;
+  const length = memo.length;
+  const values = memo.values;
+  const tokens = memo.tokens;
+  let index = 0;
+  if (tokens === NO_SLOTS) {
+    for (const key in node) {
+      if (!Object.prototype.hasOwnProperty.call(node, key)) continue;
+      if (index >= length || memoKeys[index] !== key) return false;
+      const value = node[key];
+      if (value !== values[index] || isObject(value)) return false;
+      index++;
+    }
+    return index === length;
+  }
+  if (values === NO_SLOTS) {
+    for (const key in node) {
+      if (!Object.prototype.hasOwnProperty.call(node, key)) continue;
+      if (index >= length || memoKeys[index] !== key) return false;
+      const value = node[key];
+      if (!isObject(value) || tokenOfObject(value, key) !== tokens[index]) return false;
+      index++;
+    }
+    return index === length;
+  }
+  for (const key in node) {
+    if (!Object.prototype.hasOwnProperty.call(node, key)) continue;
+    if (index >= length || memoKeys[index] !== key) return false;
+    const value = node[key];
+    const token = tokens[index];
+    if (isObject(value)) {
+      if (tokenOfObject(value, key) !== token) return false;
+    } else if (token !== undefined || value !== values[index]) {
+      return false;
+    }
+    index++;
+  }
+  return index === length;
+}
 
 function isFresh(node: Record<string, unknown>, keys: readonly string[] | null, items: readonly unknown[] | null, length: number, memo: NodeMemo): boolean {
   if ((keys === null) !== (memo.keys === null)) return false;
