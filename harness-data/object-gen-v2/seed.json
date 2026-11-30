@@ -196,6 +196,13 @@
       "piecesDir": "tiledata/wizarding-ogv2-v4/pieces",
       "packDir": "tiledata/wizarding-ogv2-v4/dist-pack",
       "count": 28
+    },
+    {
+      "id": "wizarding-ogv2-v5",
+      "spec": "tiledata/wizarding-ogv2-v5/spec.json",
+      "piecesDir": "tiledata/wizarding-ogv2-v5/pieces",
+      "packDir": "tiledata/wizarding-ogv2-v5/dist-pack",
+      "count": 32
     }
   ]
 }

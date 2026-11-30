@@ -414,38 +414,6 @@
      "characterIndex": 3
     },
     {
-     "id": "wz-chr-student-gryffindor",
-     "name": "그리핀도르 학생",
-     "desc": "그리핀도르 학생 — 검은 로브·붉은+금 넥타이·로브 안감",
-     "textureKey": "tex_oprn_charset_wizarding1",
-     "resourceId": "oprn-charset-wizarding1",
-     "characterIndex": 5
-    },
-    {
-     "id": "wz-chr-student-slytherin",
-     "name": "슬리데린 학생",
-     "desc": "슬리데린 학생 — 검은 로브·녹+은 넥타이·로브 안감",
-     "textureKey": "tex_oprn_charset_wizarding1",
-     "resourceId": "oprn-charset-wizarding1",
-     "characterIndex": 6
-    },
-    {
-     "id": "wz-chr-student-ravenclaw",
-     "name": "래번클로 학생",
-     "desc": "래번클로 학생 — 검은 로브·청+청동 넥타이·로브 안감",
-     "textureKey": "tex_oprn_charset_wizarding1",
-     "resourceId": "oprn-charset-wizarding1",
-     "characterIndex": 7
-    },
-    {
-     "id": "wz-chr-student-hufflepuff",
-     "name": "후플푸프 학생",
-     "desc": "후플푸프 학생 — 검은 로브·황+흑 넥타이·로브 안감",
-     "textureKey": "tex_oprn_charset_wizarding2",
-     "resourceId": "oprn-charset-wizarding2",
-     "characterIndex": 0
-    },
-    {
      "id": "wz-chr-professor",
      "name": "교수",
      "desc": "긴 보라 로브·뾰족 모자·흰 수염, 금 단추 줄.",
@@ -1277,14 +1245,6 @@
    ],
    "npcs": [
     {
-     "id": "wz-chr-potions-master",
-     "name": "마법약 교사",
-     "desc": "마법약 교사 — 데모에서 승인된 native 걷기 시트.",
-     "textureKey": "tex_oprn_charset_wizarding1",
-     "resourceId": "oprn-charset-wizarding1",
-     "characterIndex": 2
-    },
-    {
      "id": "wz-chr-potions-student",
      "name": "마법약 학생",
      "desc": "마법약 학생 — 데모에서 승인된 native 걷기 시트.",
@@ -1864,14 +1824,6 @@
    ],
    "npcs": [
     {
-     "id": "wz-chr-elder-wandmaker",
-     "name": "노년 지팡이 장인",
-     "desc": "노년 지팡이 장인 — 데모에서 승인된 native 걷기 시트.",
-     "textureKey": "tex_oprn_charset_wizarding1",
-     "resourceId": "oprn-charset-wizarding1",
-     "characterIndex": 0
-    },
-    {
      "id": "wz-chr-trial-student",
      "name": "지팡이 시험 학생",
      "desc": "지팡이 시험 학생 — 데모에서 승인된 native 걷기 시트.",
@@ -2084,14 +2036,6 @@
    "decals": [],
    "npcs": [
     {
-     "id": "wz-chr-student-ravenclaw",
-     "name": "래번클로 학생",
-     "desc": "래번클로 학생 — 검은 로브·청+청동 넥타이·로브 안감",
-     "textureKey": "tex_oprn_charset_wizarding1",
-     "resourceId": "oprn-charset-wizarding1",
-     "characterIndex": 7
-    },
-    {
      "id": "wz-chr-professor",
      "name": "교수",
      "desc": "긴 보라 로브·뾰족 모자·흰 수염, 금 단추 줄.",
@@ -2114,14 +2058,6 @@
      "textureKey": "tex_oprn_charset_wizarding3",
      "resourceId": "oprn-charset-wizarding3",
      "characterIndex": 3
-    },
-    {
-     "id": "wz-chr-quidditch-ravenclaw",
-     "name": "퀴디치 선수 (래번클로)",
-     "desc": "청색 경기복에 청동띠, 가죽 모자, 보호대, 등에 빗자루",
-     "textureKey": "tex_oprn_charset_wizarding4",
-     "resourceId": "oprn-charset-wizarding4",
-     "characterIndex": 0
     }
    ]
   },
@@ -2367,14 +2303,6 @@
    ],
    "npcs": [
     {
-     "id": "wz-chr-student-hufflepuff",
-     "name": "후플푸프 학생",
-     "desc": "후플푸프 학생 — 검은 로브·황+흑 넥타이·로브 안감",
-     "textureKey": "tex_oprn_charset_wizarding2",
-     "resourceId": "oprn-charset-wizarding2",
-     "characterIndex": 0
-    },
-    {
      "id": "wz-chr-earmuff-student",
      "name": "귀마개 약초학 학생",
      "desc": "큰 털 귀마개·목도리·가죽 장갑을 낀 약초학 학생",
@@ -2389,14 +2317,6 @@
      "textureKey": "tex_oprn_charset_wizarding3",
      "resourceId": "oprn-charset-wizarding3",
      "characterIndex": 3
-    },
-    {
-     "id": "wz-chr-quidditch-hufflepuff",
-     "name": "퀴디치 선수 (후플푸프)",
-     "desc": "노랑 경기복에 검은 띠, 보호대, 등에 빗자루",
-     "textureKey": "tex_oprn_charset_wizarding4",
-     "resourceId": "oprn-charset-wizarding4",
-     "characterIndex": 1
     },
     {
      "id": "wz-cre-mandrake",
@@ -2748,7 +2668,7 @@
    "npcs": [
     {
      "id": "wz-chr-honeydukes-packer",
-     "name": "허니듀크 포장 작업자",
+     "name": "마법 과자점 포장 작업자",
      "desc": "분홍 줄무늬 앞치마와 매듭 두건의 사탕 가게 포장 작업자",
      "textureKey": "tex_oprn_charset_wizarding4",
      "resourceId": "oprn-charset-wizarding4",
@@ -3191,38 +3111,6 @@
      "textureKey": "tex_oprn_charset_wizarding3",
      "resourceId": "oprn-charset-wizarding3",
      "characterIndex": 3
-    },
-    {
-     "id": "wz-chr-quidditch-gryffindor",
-     "name": "퀴디치 선수 (그리핀도르)",
-     "desc": "진홍 경기복에 금띠, 팔·무릎 보호대, 등에 빗자루",
-     "textureKey": "tex_oprn_charset_wizarding3",
-     "resourceId": "oprn-charset-wizarding3",
-     "characterIndex": 6
-    },
-    {
-     "id": "wz-chr-quidditch-slytherin",
-     "name": "퀴디치 선수 (슬리데린)",
-     "desc": "녹색 경기복에 은띠, 이마 위 고글, 보호대, 등에 빗자루",
-     "textureKey": "tex_oprn_charset_wizarding3",
-     "resourceId": "oprn-charset-wizarding3",
-     "characterIndex": 7
-    },
-    {
-     "id": "wz-chr-quidditch-ravenclaw",
-     "name": "퀴디치 선수 (래번클로)",
-     "desc": "청색 경기복에 청동띠, 가죽 모자, 보호대, 등에 빗자루",
-     "textureKey": "tex_oprn_charset_wizarding4",
-     "resourceId": "oprn-charset-wizarding4",
-     "characterIndex": 0
-    },
-    {
-     "id": "wz-chr-quidditch-hufflepuff",
-     "name": "퀴디치 선수 (후플푸프)",
-     "desc": "노랑 경기복에 검은 띠, 보호대, 등에 빗자루",
-     "textureKey": "tex_oprn_charset_wizarding4",
-     "resourceId": "oprn-charset-wizarding4",
-     "characterIndex": 1
     }
    ]
   },
@@ -3407,22 +3295,6 @@
     }
    ],
    "npcs": [
-    {
-     "id": "wz-chr-elder-wandmaker",
-     "name": "노년 지팡이 장인",
-     "desc": "노년 지팡이 장인 — 데모에서 승인된 native 걷기 시트.",
-     "textureKey": "tex_oprn_charset_wizarding1",
-     "resourceId": "oprn-charset-wizarding1",
-     "characterIndex": 0
-    },
-    {
-     "id": "wz-chr-quidditch-hufflepuff",
-     "name": "퀴디치 선수 (후플푸프)",
-     "desc": "노랑 경기복에 검은 띠, 보호대, 등에 빗자루",
-     "textureKey": "tex_oprn_charset_wizarding4",
-     "resourceId": "oprn-charset-wizarding4",
-     "characterIndex": 1
-    },
     {
      "id": "wz-chr-boat-guide",
      "name": "보트 안내인",

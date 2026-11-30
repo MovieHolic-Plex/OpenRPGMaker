@@ -23,10 +23,12 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "src" / "harnesses" / "_core"))
 sys.path.insert(0, str(ROOT / "scripts" / "content" / "jp-city"))
 sys.path.insert(0, str(ROOT / "scripts" / "content" / "ogv2-wizarding-v3"))
+sys.path.insert(0, str(ROOT / "scripts" / "content" / "ogv2-wizarding-v5"))
 
 import object_gate as OG  # noqa: E402
 import bake_lib as BL     # noqa: E402
 import autotile_v3 as AT  # noqa: E402
+import bake_v5_into_wz as BV5  # noqa: E402
 
 T = 16
 TPR = 48
@@ -786,6 +788,7 @@ def verify_v2_gate(sliced: list[tuple[str, Path, str, list[str], bool]] | None =
         check_gate(V4_PIECES_DIR / f"{pid}.png", gkind, pid)
     for oid, _w, _h, _up, _okind, gkind, *_r in V4_OGV2_UPGRADES:
         check_gate(V4_PIECES_DIR / f"{oid}.png", gkind, oid)
+    BV5.verify_v5_gate_items(check_gate)
 
     if blocked:
         sys.stderr.write(f"[bake_wz_v2] BLOCKED sprites ({len(blocked)}): {blocked[:5]}\n")
@@ -1755,6 +1758,15 @@ def bake_v2(dry: bool = False) -> dict:
     rs["ceilingCorners"] = clean_corners
     rs["objects"] = clean_objs
 
+    # K) v5 Tile-Modular Building Parts + 18 Addon Kits + 42 Assembled Houses
+    v5_stats = BV5.bake_v5_sections(
+        alloc_slot=alloc_slot,
+        new_kits=new_kits,
+        new_groups=new_groups,
+        expected_kits=expected_kits,
+        dry=dry,
+    )
+
     # Assemble updated sheet & tileset arrays (preserving ALL previous pinned cells & metadata!)
     total_rows = math.ceil(count / TPR)
     if total_rows * T > BL.MAX_H:
@@ -1791,7 +1803,7 @@ def bake_v2(dry: bool = False) -> dict:
     new_kit_ids = {k["id"] for k in new_kits}
     kept_kits = []
     for k in ts["structureKits"]:
-        if k["id"] in new_kit_ids or k["id"].startswith(("wz-v2-", "wz-v4-")):
+        if k["id"] in new_kit_ids or k["id"].startswith(("wz-v2-", "wz-v4-", "wz-v5-")):
             continue
         if k["id"].startswith("wz-ogv2-") and isinstance(k.get("ai"), dict) and k["ai"].get("snap") == "wall":
             k["ai"]["snap"] = "wall-north"
@@ -1860,6 +1872,7 @@ def bake_v2(dry: bool = False) -> dict:
         "rows": total_rows,
         "sheetPx": [TPR * T, total_rows * T],
         "v2_kits_added": len(new_kits),
+        "v5_modular": v5_stats,
         "total_kits": len(ts["structureKits"]),
         "roomspec_floors": len(rs["floors"]),
         "roomspec_walls": len(rs["walls"]),
