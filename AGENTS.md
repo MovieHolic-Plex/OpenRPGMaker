@@ -11,8 +11,8 @@ This repository uses a project-local OpenWiki layer so coding agents can underst
 
 1. **`openwiki/quickstart.md`** — 환경 보정(워크트리 `node_modules`/`.env.local`), **어떤 명령이 진짜 게이트인지와
    그 기준선 실측값**, 기능→진입 파일 표. 3분이면 읽는다. 이걸 건너뛰면 가짜 오류를 디버깅하게 된다.
-2. **`openwiki/INDEX.md`** — 위키 절 좌표. **커밋하지 않는 생성 파일이다 — 체크아웃에 없으면 `node scripts/openwiki-index.mjs` 를 한 번 돌려 만든다**(1분 안, 패키지 불필요; `npm run wt create|adopt` 가 만들어 준다). 위키는 187쪽 · 7194KB · 약 2,108,898 토큰이고
-   30쪽은 읽기 도구 상한 50KB 를 넘어 **통째로 읽으면 조용히 잘린다**. 그중 8쪽은 가장 큰 절도 상한을 넘는다. 필요한 범위만 줄 번호로 잘라 읽어라.
+2. **`openwiki/INDEX.md`** — 위키 절 좌표. **커밋하지 않는 생성 파일이다 — 체크아웃에 없으면 `node scripts/openwiki-index.mjs` 를 한 번 돌려 만든다**(1분 안, 패키지 불필요; `npm run wt create|adopt` 가 만들어 준다). 2026-11-30 정리 기준 위키는 144쪽 · ~4,060KB · 약 1,195,000 토큰이고,
+   17쪽은 읽기 도구 상한 50KB 를 넘어 **통째로 읽으면 조용히 잘린다**(모든 절은 50KB 미만). 필요한 범위만 줄 번호로 잘라 읽어라.
 
 ## 하네스 (hard rule)
 
@@ -143,9 +143,8 @@ This repository uses a project-local OpenWiki layer so coding agents can underst
 2. The focused OpenWiki page for the area you will edit (크기는 INDEX 에서 먼저 확인):
    - Editor pre-edit routing & cautions: `openwiki/editor-pre-edit-routing.md` (read first for any editor change)
    - Editor observability — mutation 계측 초크포인트, 편집 감사 로그, 오류 트랩, 디버깅 레시피: `openwiki/editor-observability.md` (read before adding an editing feature or debugging "방금 뭘 했더니 이렇게 됐다")
-   - Editor event authoring: `openwiki/editor-event-authoring.md` + `openwiki/editor-event-commands.md` + `openwiki/editor-event-command-fixes.md`
+   - Editor event authoring: `openwiki/editor-event-authoring.md` + `openwiki/editor-event-commands.md`
    - Editor database: `openwiki/editor-database.md`
-   - 세계 생성 규칙 (물·숲·길 수치와 낱말 판정의 저장 필드 `system.worldGen` — 2026-11-22 현재 탭·생성기 연결 없음, 저장·검증만): `openwiki/world-generation-rules.md`
    - 버들항 v6 · 로마풍 항구 도시 (Python 손 도트 100×100 을 칸으로 자른 공용 타일셋 beodeul_city 23,936칸·animationStrips 1,699·구역/건물/소품 키트 120, 참고문서 4용도·정본 저장·조수 시험, 다음 판 참고 그림): `openwiki/beodeul-city.md`
    - 던전 주제 열넷 (조수 `author_dungeon` 의 숲·늪·피라미드·마법탑·마계·얼음 등 종류, 배치 가족 linear/hub/loop/vertical, 주제 장치 lever·bridge·teleporter·minecart·iceslide·sandpit, 게임 참고 inspiration, 주제 적, 새 그림 키트 이름 `bd-pick-dungeon-theme-*`): `openwiki/dungeon-themes.md`
    - 조선(바람의나라풍) 칩셋 joseon_baram · 손 도트 조각 291종+실내·사냥터·동굴 키트·오토타일 19종을 공용 번들 타일셋으로 (변환기 `build-joseon-tileset.py`, 시트 여러 장 합치기, 칸 통행 X/C/F·꼬리 복사본, 참고문서 6용도, 지도 15장 저장·장소 카드, 재실행 한 줄 `rebuild-joseon.sh`): `openwiki/joseon-baram.md`

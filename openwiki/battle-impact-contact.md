@@ -49,8 +49,7 @@
 
 ## 검증·재현
 
-`verify-shots/battle-impact/README.md`와 각 녹화의 `SUMMARY.md`를 먼저 읽는다.
-화면은 편집기 play가 아닌 `player.html + exportProjectStoreShim`. 녹화 fixture만 변경하며 SQLite/원격 프로젝트에 쓰지 않는다.
+화면은 편집기 play가 아닌 `player.html` + `exportProjectStoreShim`. 녹화 fixture만 변경하며 SQLite/원격 프로젝트에 쓰지 않는다.
 
 ```sh
 node scripts/qa/runtime/retro2003-skills-gif.mjs --set class --skills hero_cross_slash,mage_fireball,mage_chain_lightning,cleric_heal_light --fps 30 --impact-audit --out output/battle-impact/verified
@@ -62,6 +61,3 @@ node scripts/qa/runtime/retro2003-skills-gif.mjs --set class --skills hero_cross
 픽셀 접촉 그림, 행동 뒤 잔여 FX를 관측한다. 같은 정지 안에서 FX/포즈가 변하거나 몸의 애니메이션이 running이면 실패다.
 1.8배속은 실제 Shift 입력으로 설정한다. critical/miss는 녹화 사본의 해당 스킬 확률만 바꾼다.
 GIF는 무음이다. 효과음의 실제 발화 시각은 report의 `audioStarts`에 남지만 청취 품질을 대신하지 않는다.
-
-회귀 계약: `test/battlePlaybackClock.test.ts`, `test/battleImpactTimeline.test.ts`.
-세션 AGENTS 규칙에 따라 로컬 vitest·전체 typecheck·gates는 실행하지 않았다.

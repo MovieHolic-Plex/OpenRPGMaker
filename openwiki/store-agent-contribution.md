@@ -2,7 +2,7 @@
 
 코딩 에이전트(Claude Code 서브에이전트·omp·Codex 등)가 만든 그림·소리를 **주인 계정 이름으로**
 `store.openrpgmaker.com` 에 제출하는 길이다. 명령 하나, 토큰 파일 하나, 승인은 사람이 한다.
-서버 쪽 구현은 비공개 저장소 `OpenRPGMaker-store` PR #6(`scope='agent'` 토큰, `migrations/008_agent_tokens.sql`).
+서버 쪽 구현은 비공개 저장소 `OpenRPGMaker-store` PR #6(`scope='agent'` 토큰, OpenRPGMaker-store: migrations/008_agent_tokens.sql).
 편집기 안 AI 조수는 이 길이 아니라 `store_*` 도구를 쓴다(`openwiki/asset-store.md`).
 
 ## 한 줄 요약
@@ -26,7 +26,7 @@ npm run -s store -- publish /tmp/my-pack --agent "claude-code opus-5.5"   # 검�
 | `publish <폴더> [--draft]` | 검사 → 없는 파일만 올리기 → 새 상품 제출. `--draft` 는 써도 되고 안 써도 같다(제출은 항상 확인 대기). |
 | `version <slug> <폴더>` | **에이전트가 제출한** 내 상품에 새 판본. 사람이 올린 상품에는 못 올린다(서버 403). |
 | `mine` | 내 계정 상품과 상태, 제출한 에이전트. |
-| `preview <폴더> [--scene out.png]` | **제출 전 일회용 미리보기.** 내용 검사(3/4 관문은 빼고) → 파일 올리기 → 스토어 비공개 미리보기. 결과 `previewUrl`(상품 화면 모습, 주인이 브라우저에서도 연다)·`sceneUrl`(480×270 게임 장면, 크기 비교 캐릭터 옆). `--scene` 이면 장면 PNG(×2)를 받아 저장한다. 미리보기 id 는 팩 폴더 `.scratch.json`(권한 600). 나만 보고, 24시간 뒤 지워지며, 목록·운영 대기열에 안 나온다. |
+| `preview <폴더> [--scene out.png]` | **제출 전 일회용 미리보기.** 내용 검사(3/4 관문은 빼고) → 파일 올리기 → 스토어 비공개 미리보기. 결과 `previewUrl`(상품 화면 모습, 주인이 브라우저에서도 연다)·`sceneUrl`(480×270 게임 장면, 크기 비교 캐릭터 옆). `--scene` 이면 장면 PNG(×2)를 받아 저장한다. 미리보기 id 는 팩 폴더의 임시 스크래치 JSON(권한 600)에 저장된다. 나만 보고, 24시간 뒤 지워지며, 목록·운영 대기열에 안 나온다. |
 | `submit <폴더> [--slug <내 상품>]` | 그 미리보기를 제출. 미리보기 뒤 `manifest.json` 이 바뀌었으면 거절(다시 preview). **3/4 관문을 포함한 검사를 다시 하고** 통과해야 보낸다. `--slug` 면 그 상품의 새 판본. |
 | `discard <폴더>` | 미리보기 버리기. |
 
@@ -62,7 +62,7 @@ npm run -s store -- publish /tmp/my-pack --agent "claude-code opus-5.5"   # 검�
 ## 토큰과 보안
 
 - 발급·끊기: 주인이 스토어에 로그인 → 「내 상품」 → 「에이전트 토큰」(`/me/agent-tokens`). 라벨 = 에이전트 이름(예 `claude-code/opus-5.5`), 1~365일(기본 90). 비밀값은 만든 직후 **한 번만** 보인다.
-  서버 셸 발급(비밀값을 화면에 찍지 않고 파일로)은 스토어 저장소 `deploy/README.md` 「에이전트 제출 토큰」.
+  서버 셸 발급(비밀값을 화면에 찍지 않고 파일로)은 OpenRPGMaker-store deploy/README.md 「에이전트 제출 토큰」.
 - 저장 위치(이 기계의 에이전트가 읽는 곳): `~/.config/oprn-store/agent-token`(운영), 다른 주소는 `~/.config/oprn-store/agent-token.<호스트>_<포트>`
   (스테이징 `agent-token.mdc-server_18320`), 또는 `OPRN_STORE_AGENT_TOKEN_FILE`. **권한 600 이 아니면 명령이 거절한다.**
   `umask 077; mkdir -p ~/.config/oprn-store; cat > ~/.config/oprn-store/agent-token` 으로 붙여 넣는다.
@@ -76,4 +76,4 @@ npm run -s store -- publish /tmp/my-pack --agent "claude-code opus-5.5"   # 검�
 - 운영·스테이징 모두 서버 `09b7fc9993` 배포, 운영 `/healthz` 200.
 - 이 기계(mdc-server)에 운영 토큰 `mdc-server coding agents`(90일)와 스테이징 시험 토큰(7일)이 설치돼 있다.
 - 스테이징에서 `init → publish → pending → 에이전트 승인 시도 403 → 주인 공개 → 「만든 에이전트」 표시` 를 확인했고 시험 상품은 지웠다.
-- 스토어 #8(`141618c883`, 스테이징만): `/make`·기기 코드 에이전트 토큰·`/me/agent` 고르기/승인·일회용 미리보기. 이 저장소의 `preview`·`submit`·`discard` 를 로컬 스토어에서 확인했다(타일 팩은 submit 에서 3/4 관문에 막힘 = 정상, 캐릭터 팩은 pending 제출, discard 후 `.scratch.json` 삭제).
+- 스토어 #8(`141618c883`, 스테이징만): `/make`·기기 코드 에이전트 토큰·`/me/agent` 고르기/승인·일회용 미리보기. 이 저장소의 `preview`·`submit`·`discard` 를 로컬 스토어에서 확인했다(타일 팩은 submit 에서 3/4 관문에 막힘 = 정상, 캐릭터 팩은 pending 제출, discard 후 임시 스크래치 파일 삭제).

@@ -71,10 +71,33 @@ bun scripts/content/measure-quest-candidates.mts <games root> --split tune|repor
   공용 이벤트에서만 켜는 값은 맵 위치가 없어 칸을 누를 수 없지만 「닿지 않음」은 아니다.
 - 이동: `resolveQuestJumpTarget` 이 맵·이벤트 존재를 확인하고, 화면은 자료집을 닫은 뒤 `focusEditorRegion`(채팅 답변 링크와 같은 경로: 맵 선택·카메라·강조)
   + `editorState` 의 `selectedEventId` 로 그 이벤트를 고른다. 데려갈 수 없는 칸은 비활성 버튼에 이유를 적는다.
-- 테스트 `test/questTable.test.ts`.
+- 테스트 `test/projectQuestSuite.test.ts`.
 
 ## 다루지 않는 것
 
 - 저장소 밖 `~/claude-viz/save-check/check.py` 에는 항목을 넣지 않았다 — 그 검사기는 고정본(`checker-pinned`)으로 루프가 돈다.
 - 등록한 초안의 단계 문구는 「<맵>의 <이벤트> — 해결한다」 꼴이다. 다듬기는 `define_quest` 로 같은 id 를 다시 쓴다.
 - 탐지기는 공용 이벤트(commonEvents) 안의 대사·쓰기를 보지 않는다.
+
+
+## 퀘스트 프리셋 28종과 AI 저작 계약 (2026-10-01, 구 `quest-preset-research.md` 통합)
+
+고정 프리셋 27종 + 직접 조합 1종. 목표 원형은 9종(`talk/collect/kill/reach/inspect/deliver/choice/escort/craft`)이며 최대 12단계를 연결한다.
+
+| 분류 | 구성 |
+|---|---|
+| 인물과 조사 | 심부름, 사건 조사, 증언 맞추기 |
+| 수집과 거래 | 분실물 찾기, 물품 배달, 재료 모으기, 교환 사슬, 제작 의뢰, 반복 의뢰 |
+| 탐험과 퍼즐 | 보물 추적, 유적 탐사, 순찰과 답사, 단서와 수수께끼, 장치 작동 |
+| 전투와 구조 | 위협 제거, 안전한 동행, 구출과 귀환, 현상금 보스, 연속 전투, 도전과 결투 |
+| 선택과 관계 | 여러 해결 방법, 선택과 결과, 동료 영입 |
+| 세계와 이야기 | 마을의 변화, 과거와 미래, 시간대 약속, 연속 이야기, 직접 조합 |
+
+코드 정본: `src/project/quest/questPresetIds.ts`(저장 ID), `questPresets.ts`(구조·예시·요청), `questDef.ts`(DSL), `questValidation.ts`(사전 참조 검사), `questCompiler.ts`(실제 이벤트).
+
+- `presetId` 와 실제 단계 종류·순서가 일치해야 하며 여러 단계 프리셋은 `order:"sequence"`. 직접 조합/수정은 `presetId:"custom"` + `blueprint:[목표 종류,...]`.
+- `step.label` 은 게임의 목표 문구다(내부 아이템 ID 노출 금지). 없는 참조·불가능한 수집 수량·잘못된 구조는 적용 전 거절한다.
+- `onAcceptItems` 는 수락 시 배달품/제작 재료 지급. `deliver` 는 소지 수량 확인 후 소비, `gives` 는 교환 수령품.
+- `choice.options` 는 오답(`completes:false`, 비용·진행 무변경)·비용(`cost.gold/items`)·전투(`troopId`, 승리만 완료·패배/도주 재도전 가능)·결과(`effects`)를 지원한다.
+- `escort` 는 이름 있는 네이티브 follower 를 추가하고 목적지에서 그 동행자만 제거한다(이름 기반 `followerPresent` 확인, NPC 는 도착 지점에 남음, 전투 배우 영입과 별개).
+- `craft` 는 `system.craftRecipes` 제작 명령·결과 변수를 사용. `repeatable` 은 완료 대화에서 재수락(단계/수집량 초기화, 회차별 보상 1회). `requiresQuestKeys` 는 선행 단계형 퀘스트 보고 완료 요구. `worldChanges` 는 보고 뒤 기존 NPC/소품 조건 페이지 추가. `timePhase` 약속 프리셋은 시간 시스템 활성화 필요.

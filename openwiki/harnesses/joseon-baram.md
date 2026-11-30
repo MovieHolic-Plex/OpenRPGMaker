@@ -101,4 +101,3 @@ npm run harness -- joseon-baram build --dry && npm run harness -- joseon-baram b
 | `src/harnesses/joseon-baram/node/cli.ts` | `run(argv)` — 단계 → 기존 python/bash 스폰 · 판정·재굽기·지도 ledger 기록 |
 | `src/harnesses/joseon-baram/node/{paths,ledger}.ts` | 경로(환경변수 돌림) · ledger 덧붙이기 |
 | `src/harnesses/joseon-baram/bridge.py` | palette·validate·list·gate·status·review 다리(기존 모듈을 import 해서 부른다) |
-| `test/harnesses/joseonBaram.test.ts` | 매니페스트·시드·CLI·가벼운 단계 실행·`--dry` 계획 시험 |

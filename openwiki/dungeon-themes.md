@@ -184,10 +184,10 @@ type 을 안 준 요청은 지은 층의 type 으로 주제를 고른다.
 (`src/ai/v2/place/builders/dungeon.ts` `pickDungeonKind`). 모델의 자유 낱말을 정규식 표로 읽던 것(`TYPE_WORDS`·`GIMMICK_WORDS`·`gimmickCue`)은 없앴다.
 
 **시공기가 «닿지 않는 방» 으로 멈추던 것(main 에도 있던 결함, 2026-11-15):** ① 굴 문법에서 두께 고르기가 좁은 목을 메워 방 하나가 통째로 끊기면 그 방의 바닥이 모두 지워졌다 → 통째로 끊긴 방은 굴을 뚫어 잇는다(`dungeonKit/grid.ts` `tunnelLostRooms`).
-② 바닥 구멍 계단의 도착 칸이 뒤에 놓인 물건 사이에 갇혔다 → 물건을 놓을 때 도착 칸 곁 한 칸은 길에 이어져 있어야 한다(`compose.ts` `arrivals`). 시험 `test/dungeonLostRooms.test.ts`.
+② 바닥 구멍 계단의 도착 칸이 뒤에 놓인 물건 사이에 갇혔다 → 물건을 놓을 때 도착 칸 곁 한 칸은 길에 이어져 있어야 한다(`compose.ts` `arrivals`). 시험 `test/dungeon.test.ts` (`dungeonLostRooms`).
 
 **레버·열쇠 문:** 문을 닫은 채 입구에서 레버까지 닿아야 하고, 문은 맵을 앞쪽·뒤쪽으로 실제로 갈라야 한다(`src/editor/tools/dungeonGateAudit.ts` — 시공 도구·판정·시험이 같은 물채움 검사를 쓴다). 뒤에 놓는 궤·쉼 수정이 길을 끊으면 되돌린다.
 **보스 그림:** 한 게임의 보스는 서로 다른 그림을 쓴다(`story/currentFoes.ts` `distinctBossFoe`).
 
 다시 굽는 순서: `make_spec.py` → (그림이 바뀌었으면) `npm run harness -- object-gate owner-waive --manifest tiledata/beodeul-dungeon/fable/waive-manifest.json --batch fable-dungeons-beodeul-2026-11-15 --replace …` → `bake.py` → `bake.py --check`.
-시험: `test/beodeulDungeonSkins.test.ts` · `test/aiV2DungeonKind.test.ts` · `test/dungeonLeverGateReach.test.ts` · `test/aiV2BossArtPerGame.test.ts`. 여러 씨앗 훑기: `scripts/qa/dungeon-gate-sweep.mts`.
+시험: `test/beodeulDungeonSkins.test.ts` · `test/aiV2.test.ts` (`aiV2DungeonKind`) · `test/dungeonLeverGateReach.test.ts` · `test/aiPfx1.test.ts` (`aiV2BossArtPerGame`). 여러 씨앗 훑기: `scripts/qa/dungeon-gate-sweep.mts`.

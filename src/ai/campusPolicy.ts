@@ -1,7 +1,7 @@
 // 현대 학교·캠퍼스(modern_campus) 조수 연결 — 학원·학교·동아리·교실 요청이 «칩셋이 프로젝트에 있을 때만» 이 칩셋으로 가게 한다.
 // jpCityPolicy.ts 와 같은 모양(대상 판정 + 포인터 줄 + 상세 줄 + 노트)이다. 차이:
 //  - modern_campus 는 번들에 구워졌다(2026-10-14, 야외·실내 조각 한 시트, defaultAssets 의 ensureBundledTilesets 가 모든 프로젝트에 붙인다). 그래도 길은 `프로젝트에 칩셋이 있을 때만` 열린다.
-//    칩셋이 없으면 포인터 줄도 안 붙고(없는 칩셋을 «있다»고 말하지 않는다) 대상도 null 이다 — 활성화 절차는 openwiki/modern-campus-interior.md 「활성화」.
+//    칩셋이 없으면 포인터 줄도 안 붙고(없는 칩셋을 «있다»고 말하지 않는다) 대상도 null 이다 — 활성화 절차는 openwiki/modern-campus.md 「활성화」.
 //  - 일본 학교(일본풍 학교·소학교)는 jp_city 가 이긴다. 사용자가 칩셋을 이름으로 부르면(modern_campus·oprn-campus) 낱말 없이도 간다.
 // 주의: 이 파일의 노트·문장은 모델 지시문(task)에 실린다 — requestsModernMap 의 PAW 전용 게이트를 켜는 낱말(현대·모던·modern 한글/영문)을 쓰지 않는다.
 //       (칩셋 id `modern_campus` 자체는 식별자라 낱말 판정 대상이 아니다 — 문장 속에서는 「캠퍼스 칩셋」이라고만 쓴다.)

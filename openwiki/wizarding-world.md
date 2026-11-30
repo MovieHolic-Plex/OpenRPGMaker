@@ -75,7 +75,7 @@
 
 배선: `bundled.ts`(항목·칸 수), `bundledChipsetGeometry.ts`(열 수), `defaultAssets.ts`(`ensureBundledTilesets`·`bundledEasyRpgTilesetBase`), `tilesetFamily.ts`,
 `tilesetHarness/combinedTown.ts`(제외), 캐릭터는 `charsetCatalog.ts`·`generatedAssetResourceResolver.ts`·`resourceReferenceValidation.ts`·`charsetSemantics.ts`,
-장소는 `regionReferences.ts`·`regionReferenceSnapshots.ts`, 테스트 `test/bundledTilesetIdParity.test.ts`.
+장소는 `regionReferences.ts`·`regionReferenceSnapshots.ts`, 테스트 `test/projectDefaultsSuite4.test.ts`.
 
 ## 굽기 순서 (한 번에)
 

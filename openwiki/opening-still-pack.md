@@ -18,10 +18,9 @@ description/provenance sidecar. The pinned image archive and manifest are unchan
 
 `assets/opening-still-library-plan.json` is a **production plan, not delivered art**:
 24 worlds × 12 narrative shots × 8 lighting setups = 2,304 pending images.
-`node scripts/plan-opening-still-library.mjs` expands it to
-`artifacts/stills-library-plan.json`, including prompts and intended descriptions.
-Use `bun scripts/generate-opening-stills.mts --plan artifacts/stills-library-plan.json
---staging artifacts/stills-library-staging --jobs 3 --limit 32` for bounded batches.
+`node scripts/plan-opening-still-library.mjs` expands it to a staging plan file under
+`artifacts/` (including prompts and intended descriptions).
+Use `bun scripts/generate-opening-stills.mts --plan <plan-json> --staging artifacts/stills-library-staging --jobs 3 --limit 32` for bounded batches.
 Generated entries have `reviewStatus:pending`; inspect actual pixels, correct the
 description/cautions, reject lettering/collage/defects, then approve explicitly.
 Both catalog generation and packing reject unapproved rows. Approved v1 contains
@@ -54,11 +53,10 @@ resetting the queue and spending quota again. Separate `.queue.lock` and
 `.generate.lock` prevent competing writers. Inspect their owner PID before
 removing a stale lock after a process crash; do not automatically delete locks.
 
-`queue-status.json` shows progress and the next attempt; `run-status.json` is a
-unique receipt for the latest batch. `review/index.html` and 32-image pages are
-rebuilt after each batch. They label unreviewed descriptions as **generation
-requests**, not verified descriptions. Finishing generation means
-`awaiting_review`; the queue never changes the catalog, approves images or
+The staging queue-status and run-status JSON receipts record progress, next attempt, and latest
+batch metadata. Local staging review HTML pages (32 images per page) are rebuilt after each batch.
+They label unreviewed descriptions as **generation requests**, not verified descriptions. Finishing
+generation means `awaiting_review`; the queue never changes the catalog, approves images or
 publishes a Release.
 
 This task's running service is `oprn-opening-stills.service` in the user systemd
@@ -151,10 +149,9 @@ for subdirectory hosting and standalone HTML as well.
 ## Verification and examples
 
 `test/openingStillPack.test.mjs`: generator syntax, install/verify/repair, missing
-members preserving the old pack, checksum and manifest validation.
-`test/openingDelivery.test.ts`: titled new-project seed, removal/disable preserved
-through actual store normalization, catalog search + roundtrip, CDN export, and
-attribution rebasing/embedding.
+members preserving the old pack, checksum and manifest validation. Opening delivery
+contracts cover titled new-project seed, removal/disable through store normalization,
+catalog search + roundtrip, CDN export, and attribution rebasing/embedding.
 
 `scripts/qa/save-opening-examples.mts` authors two isolated example IDs,
 `oprn-opening-winter-1126` and `oprn-opening-ocean-1126`, saves to Supabase and reloads

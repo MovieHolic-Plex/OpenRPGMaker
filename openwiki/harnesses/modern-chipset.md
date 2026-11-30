@@ -1,8 +1,8 @@
 # modern-chipset — 현대(modern4) 칩셋 도트 하네스
 
-타일셋 종류마다 하네스를 따로 둔다(조선·포켓몬풍 야외 등은 별도). 이 하네스는 modern4 현대 거리 칩셋 전용 — 목표 도시 그림 톤(채도 55%), 위에서 내려다본 시점이고, 기물 종류(kind)는 이 안에서 늘린다. 지금은 `vehicle` 만 있다.
+타일셋 종류마다 하네스를 따로 둔다(조선·포켓몬풍 야외 등은 별도). 이 하네스는 modern4 현대 거리 칩셋 전용 — 목표 도시 그림 톤(채도 55%), 위에서 내려다본 3/4 시점이다. 초기 차량(`vehicle`) 기물 도트에서 확장되어 현재는 **60×60 도시 조립(`compose_town.py`), 번들 타일셋 `modern_city` 굽기(`bake`), 주차장 공용 등록(`publish-parking`)**까지 담당한다.
 
-modern4 팔레트 거리 칩셋(도쿄 지구 맵용 `jp_shopstreet16`)의 자동차·버스·트럭·열차를 **3/4 시점**으로 찍는다.
+modern4 팔레트 거리 칩셋(초기 `vehicle` 시트와 현재 `modern_city` 번들)의 자동차·버스·트럭·열차 및 도시 기물을 **3/4 시점**으로 찍는다.
 생성 이미지가 아니라 pxgrid 로 한 글자씩 놓는 손 도트다(`monster-collect-species` 와 다르다).
 
 ## 왜 만들었나 (2026-10-01)
@@ -38,7 +38,7 @@ pick ─► harness-data/modern-chipset/picked/<탈것>-<시점>.pxg|png + ledge
 
 ## 도시 조립 (2026-10-03)
 `compose_town.py` + `town_lib.py` 가 60×60칸(960×960px) 도시를 조립한다. 에셋은 `harness-data/modern-chipset/town_assets.json` + `town_assets_a1.json`(건물·옥상 설비·간판) + `town_assets_a2.json`(거리 소품·나무·차량) 을 병합해 읽는다. 슬롯 `[x,폭,높이]` 는 시트 PNG 에서 **측정한 값**이며 코드에 크기를 박지 않는다. 새 슬롯 이름을 만들면 코드가 그 이름을 실제로 쓰는지 확인하라(2026-10-03: v2 옥상 설비가 이름 불일치로 한 라운드 동안 안 쓰였다).
-- 실행: `bash /tmp/city/run2.sh <seed>` 대신 `compose_town.py --out … --ground … --props … --car … --assets harness-data/modern-chipset/town_assets.json --seed N`, 여러 시드 검사는 `--check 3,5,8`(audit 70항목, 위반 있으면 종료코드 1).
+- 실행: `compose_town.py --out … --ground … --props … --car … --assets harness-data/modern-chipset/town_assets.json --seed N`, 여러 시드 검사는 `--check 3,5,8`(audit 70항목, 위반 있으면 종료코드 1).
 - 규칙: 같은 건물 도시당 2회 상한, 지붕색 변형(벽색과 독립), 구워진 옥상 설비를 지우고 15~25% 재배치, 도로 표시, 접지 그림자, 돌출 간판은 창을 가리지 않는다, 노변 주차는 연석 쪽 한 줄에만, 공사 구역은 도시당 1곳.
 - 알려진 약점: 건물 수 시드 평균 약 20(목표 28) — 상한·뒷줄 노출 규칙이 겹침, 차종 다양성 부족, 주유소 캐노피 판.
 - 검수 방식: 독립 적대적 시각 QA(읽기 전용, 확대 크롭 ≥18/시드) → 지적 → 에셋 재생성(하네스)·코드 수정 → 반복. 검수자 보고서는 파일을 못 쓰므로 최종 답에서 받는다.
@@ -61,7 +61,7 @@ pick ─► harness-data/modern-chipset/picked/<탈것>-<시점>.pxg|png + ledge
 전체 키트 재조립·정의 검사를 쓰기 전에 실행한다. `mc-parking` 공용 참고문서는 전체 배열·원본 좌표 사전·정상/위층 누락 오류 그림을 포함한다.
 
 `npm run harness -- modern-chipset save-parking-project --project-dir <새 폴더> --evidence <증거 폴더>`로
-실제 SQLite 프로젝트를 만들고 닫은 뒤 다시 연다. 증거 폴더에는 등록 전 `previous-tileset.json`을 두며,
+실제 SQLite 프로젝트를 만들고 닫은 뒤 다시 연다. 증거 폴더에는 등록 전 타일셋 스냅숏을 두며,
 새 프로젝트/기존 번들 갱신, 엔진 보행 연결·벽/차량 막힘을 함께 확인한다. 기존 프로젝트 폴더는 덮어쓰지 않는다.
 재로드한 JSON에 `npm run qa:runtime -- --scenario parking-approved --project <reloaded-project.json>`을 적용하면
 출하 플레이어 경로의 보행·차량 앞뒤 가림을 확인할 수 있다.
@@ -121,7 +121,7 @@ Claude는 같은 native interior-props 실행기의 최소 도구/MCP 설정을 
 
 정본 저장은 `save-parking-project --project-dir <새 폴더> --evidence <증거 폴더>
 --recipe tiledata/modern-city/parking-facility/recipe.json`으로 한다.
-기존 칩셋 사본 `previous-tileset.json`으로 기존 프로젝트 갱신도 확인하며 저자 문서는 보존한다.
+증거 폴더의 등록 전 칩셋 사본으로 기존 프로젝트 갱신도 확인하며 저자 문서는 보존한다.
 2026-10-05 실측: 577키트 재조립 불일치 0, 시설 12면/차량6대, 보행 연결313칸.
 정본 `parking-facility-20261005`는 저장 후 닫고 다시 읽었다. 플레이어 최종 검수는 별도이며
 기존 두 면/확장판의 런타임 PASS를 새 시설에 재사용하지 않는다.

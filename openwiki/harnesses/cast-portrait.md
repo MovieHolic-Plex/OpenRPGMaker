@@ -132,8 +132,7 @@ r1 원본은 「머리가 너무 작다」·「표정마다 그림이 밀린다�
 
 ## 기록 위치
 
-- 판(round) 작업물: `qa-runs/harnesses/cast-portrait/<project>/<round>/`(커밋 안 함) — 후보 폴더, `checks.json`, `blind.json`(글자↔후보, 검수자에게 보이지 않음),
-  `_blind/`(검수 묶음과 `REVIEW-PROMPT.md`), `_dialogue/`(대사창 촬영), `verdicts.json`.
+- 판(round) 작업물(gitignore 산출물): `qa-runs/harnesses/cast-portrait/<project>/<round>/` 아래에 후보 폴더, 실행 출력 파일(검사 결과 `checks.json`, 눈가림 매핑 `blind.json` — 검수자에게 보이지 않음, `_blind/` 내 검수 묶음과 프롬프트 `REVIEW-PROMPT.md`, `_dialogue/` 대사창 촬영, `verdicts.json`)이 생성된다.
 - 커밋되는 것: 규격 `harness-data/cast-portrait/projects/*.json`, 캐스트 측정 `harness-data/cast-portrait/<project>/baseline.json`,
   사람 선택 `harness-data/cast-portrait/<project>/picks.json`(해시·검사 측정·판정 원문·보정 근거를 함께 담는다).
 - 대사창 촬영은 후보 그림을 픽스처 `assets.uploaded` 에 데이터 URL 로 넣어 진짜 플레이어(`player.html`, `qa:runtime` 시나리오

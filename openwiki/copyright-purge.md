@@ -22,7 +22,7 @@
   `public/assets/reviewed-places` 전부), 강변 숲마을 장소, 공용 오브젝트 카탈로그 254개와 미리보기(`public/assets/shared-objects`),
   참고 맵에서 잘라 온 집 형태 `ref-walled-*`·`ref-castle-*`.
 - 아직 남은 것(2단계에서 같이 간다): 지운 장소 미리보기 중 **타일셋 참고문서가 그림으로 쓰는 것**
-  (`bundledReferenceImageManifest.json`·`forestHarmonyTileset.json`·`sharedCastleReferences.json` 등이 가리킴)과 그 칩셋 자체.
+  (`bundledReferenceImageManifest.json`, 삭제된 forestHarmonyTileset.json · sharedCastleReferences.json 등이 가리킴)과 그 칩셋 자체.
 
 ## 2단계 — 자산 (2026-10-07 완료)
 
@@ -48,11 +48,12 @@
 ## 3단계 — 지운 칩셋에 묶인 코드·문서 (2026-10-07)
 
 - 데모·쇼케이스 프로젝트: 지운 칩셋 위에 그린 것은 전부 지웠다(이슬 마을 예제, 농장·상점·Ember·녹턴·하늘계단·눈산·얼음 평원·
-  시장 마을·집 쇼케이스 등). 남은 예제는 Scarloxy 데모 하나다.
+  시장 마을·집 쇼케이스 등). 정리 직후 남은 예제는 Scarloxy 데모 하나였다.
+  *(후속 갱신: 이후 자체 제작 칩셋·자산 기반으로 현재 플래그십 데모 `chrono-bell`, `fallen-star`, `shitamachi`, `first-love`, `emerald`가 구축되어 구 Scarloxy 단일 예제 상태를 대체했다.)*
 - 시공기·도구: 숲마을·합본 마을의 마을·집·울타리·성 시공기, 팩 마을(Rasak·REFMAP·PAW) 도구, EasyRPG 던전·실내 세션,
   숲 레시피, 키큰 풀, Tibo 실내, 기후·바이옴 기본값을 지웠다. 조수 도구 목록·지시문에서도 그 이름을 뺐다.
 - 스크립트: 지운 그림·모듈을 읽던 재생성·렌더·등록 스크립트(`scripts/content/paw-maps`·rasak·refmap·숲마을 건물·기후·
-  RPG 던전/실내/장소 등), 벤치마크(`src/benchmark`, `benchmark.html`, agent-bench), `fixture:sync`.
+  RPG 던전/실내/장소 등), 벤치마크(src/benchmark, benchmark.html, agent-bench — 삭제됨), `fixture:sync`.
 - `tiledata/`: rasak-fantasy·rasak-modern·refmap·climate-villages·forest-harmony-buildings·forest-stone-well·
   atlas-dungeons·atlas-towns·rpg-dungeons.
 - 증거: Slates·성채·숲마을·기후·마을 시공기 화면(`verify-shots/`·`.omo/evidence/`·`docs/experiments/slates-astra*`).
@@ -64,7 +65,7 @@
 ### 남은 일
 
 - 남긴 그림의 출처 중 지운 시트에서 색·질감을 표본으로 딴 것이 있다(손 도트 실내 v5 일부 바닥·벽은 지운
-  `atlas-biomes/jungle-chipset.png`, 탈것 `atlas-scenes/vehicles.png` 는 EasyRPG 배 시트). 다시 그릴지는 따로 정한다.
+  atlas-biomes/jungle-chipset.png, 탈것 `atlas-scenes/vehicles.png` 는 EasyRPG 배 시트). 다시 그릴지는 따로 정한다.
   그 재생성 스크립트(`scripts/content/atlas-scenes/vehicle_art.py`, `atlas-pick/worldmap_check.py`)는 입력 시트가 없어 지금은 돌지 않는다.
 - 남은 증거 화면 중 지운 칩셋이 우연히 찍힌 것(편집기 UI 캡처 등)은 일일이 보지 않았다.
 - 위키 본문 곳곳에 지운 기능을 가리키는 문장이 남아 있다(지운 쪽으로 가는 링크 포함). 해당 쪽을 고칠 때 같이 정리한다.
@@ -96,5 +97,5 @@ EasyRPG RTP 는 CC BY 4.0 이다(https://github.com/EasyRPG/RTP). 저작자 표�
   object-gate(3/4)는 키트 다섯과 숲 묶음 둘을 봤다. 3/4 판정은 7/7 이고, 화풍은 6 PASS·1 REFER(woodland-north 판정 2/4)였다. 프로필이 보정되지 않은 상태라 7장 모두 18323 허용이 필요했다.
   허용 7장은 #3157 형식의 위임 기록(`by: delegated`, 근거 `receipt-trees-r6.json`)이다.
   ATTRIBUTION 은 「Beodeul trees and forest ground: redrawn by hand」 절로 바뀌었다.
-- 지운 잔여물: `public/market-harness-*`(EasyRPG 혼합 마을 사본), `public/assets/generated/forest-harmony`(숲마을 생성 소품), `city_v6/v3_final.png`, `tiledata/jp-city/forest-r3/spec-tree-x8.png`.
+- 지운 잔여물: public/market-harness-*(EasyRPG 혼합 마을 사본), public/assets/generated/forest-harmony(숲마을 생성 소품), city_v6/v3_final.png, tiledata/jp-city/forest-r3/spec-tree-x8.png (모두 삭제됨).
   사본은 `~/backups/beodeul-provenance-20261021/removed/`에 있다. git 이력은 다시 쓰지 않았다.

@@ -33,7 +33,6 @@ LegacyDb/원격에는 쓰지 않는다. `--dry`는 준비·그림 대조만 한�
 - 지도 사본의 실제 지형 설정·캐릭터 크기·장소 좌표와 필요한 업로드 그림을 함께 보존한다.
   새 맵은 `worldmap_<새 mapId>` 전용 타일셋을 소유하여 공용 원본·다른 사본과 편집을 공유하지 않는다.
   전이 이벤트는 원본 스냅샷에 보존하며 새 맵으로 가져올 때 기본값은 제외다.
-- 근거: `verify-shots/worldmap-shared-db/publication.json`, `contract.json`, 실제 조수 호출의 `assistant-*/summary.json`.
 
 ## 사람 선택만 굽기
 

@@ -17,7 +17,7 @@ modern-chipset 하네스가 합성한 도시(건물·도로·소품·차량)를 
 - 정의 모듈 `src/project/defaults/modernCity.ts` — `createModernCityTileset`, `ensureModernCityTileset`, `ensureModernCityReferences`, `isModernCityTileset`.
 - 시트 그림 `public/assets/modern-city/modern-city-chipset.png`, 시트 메타 `src/assets/modernCitySheet.json`(`count`, `tilesPerRow`), 정의 `src/assets/modernCityTileset.json` — 굽기 스크립트(`src/harnesses/modern-chipset/bake_tileset.py`)가 만든다.
 - 참고문서 `src/assets/modernCityReferences.json` (`TilesetReferenceCategory[]`, 이미지 바이트 없음).
-- 배선: `src/assets/bundled.ts`(항목·`bundledChipsetFrameCount`), `src/assets/bundledChipsetGeometry.ts`(열 수), `src/project/defaults/defaultAssets.ts`(`ensureBundledTilesets` 기존 사본 블록·`bundledEasyRpgTilesetBase`), `src/project/tilesetHarness/combinedTown.ts`(RM2k3 투명 칩 보정 제외), `test/bundledTilesetIdParity.test.ts`.
+- 배선: `src/assets/bundled.ts`(항목·`bundledChipsetFrameCount`), `src/assets/bundledChipsetGeometry.ts`(열 수), `src/project/defaults/defaultAssets.ts`(`ensureBundledTilesets` 기존 사본 블록·`bundledEasyRpgTilesetBase`), `src/project/tilesetHarness/combinedTown.ts`(RM2k3 투명 칩 보정 제외), `test/projectDefaultsSuite4.test.ts`.
 
 ## 기존 프로젝트 갱신 규칙
 
@@ -98,7 +98,7 @@ modern-chipset 하네스가 합성한 도시(건물·도로·소품·차량)를 
 - 참고문서: 용도 `mc-story-objects`(문서 1·그림 3 — 사전·순서·12×5 보도 조립 예제 전체 배열·정상/오류 그림, 검사 `E_OBJ_LAYER`·`E_OBJ_INCOMPLETE`·`E_OBJ_PASSAGE`). `python3 scripts/content/modern-city-street/refs_story.py`(문서 틀은 칩셋 공용 `scripts/content/story-objects/refs_lib.py`), 그림 `public/assets/modern-city-story-references/`, 저장본 `tiledata/modern-city/objects/refs/`. `bake_refs.py` 는 JSON 을 통째로 다시 쓰므로 끝에서 이 용도를 다시 붙인다(실내 용도와 같은 방식).
 - 탐침(모델 없음): `bun scripts/content/story-objects/probe.mts modern_city <out> --base-sheet <고치기 전 시트> --saved <저장본>` — `compose_modern_city_street`(60×48, 씨앗 1) 보도에 v2 `place_object` 로 놓는다. 현대 도시는 `tilesetSurface().road` 가 보도이므로 탐침 구역(`chipsets.json` 의 `placeArea`)을 손으로 정했다. 놓기 도구는 서 있는 기물을 차도(아스팔트) 위에 놓으려 하면 거절하고 옆 보도로 옮긴다.
 - 기존 저장본: 이 칩셋 끝(13831~)에 다른 칩셋 그림을 붙여 쓴 프로젝트가 실제로 있다(저장본 r1-horror · r1-romance · r1broken-horror). `ensureModernCityTileset(tileset, project)` 의 `settleThemeBundleTail`(`openwiki/runtime-project-schema.md` 「시트 끝에 칸을 끼운 번들」)이 그 이식 꼬리를 새 번들 끝 뒤로 밀고 다섯 키트를 채운다(r1-horror 사본: 킷 0 → 5, 이식 칸 13831~13834 → 13879~13882, 이 칩셋 맵 3장 그림 같음).
-- 검사 `test/modernCityStoryObjects.test.ts`. 화면 증거 `verify-shots/modern-city-story-objects/`.
+- 검사 `test/projectDefaultsSuite7.test.ts` (`modernCityStoryObjects`). 화면 증거 `verify-shots/modern-city-story-objects/`.
 
 ## 실내 (2026-10-14, `scripts/content/modern-city-int/`)
 
@@ -108,28 +108,10 @@ modern-chipset 하네스가 합성한 도시(건물·도로·소품·차량)를 
 - 예제 9장 `examples.py --render` → `tiledata/modern-city/interior/examples/*.json`. 실내 60칸 넘는 한 방은 기둥·알코브로 꺾었다(ㅁ자 경고 0). `layout.ts` 의 `DOOR_OF` 에 병동·대기 복도(병원 문)·뒷방(철문)·회의실(유리문) 한 줄.
 - 엔진 검사 `qa/check-rooms.mts`(평면·program 두 경로 18장, 엔진 BFS) · 변조 `qa/tamper.mts`(6종 코드+좌표) · 참고문서 `refs_interior.py` → 용도 `mc-interior`(문서 10·그림 20, `public/assets/modern-city-interior-references/`). `bake_refs.py` 가 끝에서 저장본(`tiledata/modern-city/interior/refs/category.json`)을 다시 붙인다.
 - 문 이음 `link_modern_city_interior`(거리 문 ↔ 실내 출입구 틈 왕복, 막힌 문 칸에는 이벤트 없음).
-- **나무 바닥 A안 (2026-10-20, 사용자 「나무 바닥이 좀 아쉽다」):** `art_shell.floor_wood_oak`·`floor_wood_dark` 색 규칙만 바꿨다(판 끝 자리·헤링본 짜임·`cols/rows/lay` 그대로 → `floorLayX`·`test/roomKit.test.ts` 값 불변).
-  참나무: 판 사이 틈은 그 판보다 한 단만(예전엔 모든 4px 띠 밑줄이 가장 어두운 단 → 화소 31% 가 틈, 골덴 줄무늬), 판 끝 이음만 가장 어두운 단, 판 톤 8갈래 + 꿀색 판·끊긴 윗 빛·결·옹이·결 점. 짙은 마루: 붉은 rose 판 대신 갈색 호두(rose 1·wood 0·rose 2, 틈 rose 0) — 벽돌 벽과 갈린다.
-  굽기는 **제자리** `rebake_wood_seat.py`(사양에 적힌 10240..10271 32칸에 그대로 붙이고 `pins.json`·`interior/baked.json` 의 옛 내용 해시 키를 새 키로 바꿔 적는다). `bake_interior.py` 로 구우면 내용 해시가 달라 끝에 덧붙고(옛 맵은 옛 그림) 시트가 이미 4608px 라 `assert rows*16 <= 4096` 에서 멈춘다.
-  저장된 맵은 칸 번호가 같으므로 새 그림을 그대로 받는다(의도한 그림 교체). 관문: `tiledata/modern-city/interior/_gate_r15/` 바닥 주기 그림 2장 kind terrain — **object-gate PASS 3/4+style on profile `ee216f0de5822996` which is REJECTED (uncalibrated) — provisional, not a valid pass**(`object-gate check --context bundle` 은 거절). 굽기는 `bake_interior.gate` 와 같은 규칙으로 «미보정 임시통과»를 세고 굽는다.
-  1회차(판 안 명암 3단·칸 정보량 낮음)는 화풍 불합격이라 결 점·옹이·끊긴 빛을 더해 2회차에 넘었다. 지금 그대로의 예전 바닥도 같은 프로필에서 화풍 불합격이었다.
-- **앉는 기물 다시 그림(굽지 않음):** `art_seat.py` 가 나무·사무·카페 의자 네 방향과 금속 벤치를 같은 칸 크기로 다시 그렸다(호두 틀 + 세이지 방석으로 나무 바닥·탁자와 다른 단, 등받이 윗면, 판 밑 그늘). 관문 2회차 11장 통과 0·보류 2 — 옆·뒤를 보는 의자는 규칙상 자동 통과가 없다(`rules.ts HUMAN_DEFINED_SEAT_FACINGS`). 사람 승인 경로가 생기면 `rebake_wood_seat.py --seats`. 안락의자·3인 소파는 다시 그려도 나무 바닥 대비가 떨어져(47→27) 뺐다.
-- **앉는 기물 3/4·품질 2차(2026-10-20, `seats34.py` · 굽기 `rebake_seats34.py`):** 19종(영화관·강당 3연석, 휠체어, 노래방 ㄱ자 소파, 판사석, 목욕 의자, 안락의자 4방향, 나무 의자 4방향, 카페·사무 의자 동서, 3인 소파 북향)을 기존 색·칸 그대로 다시 그렸다 — 큰 부분마다 윗면 띠(뒤 모서리 · 판 · 앞 모서리 빛) + 앞면 3행, 바깥 윤곽만 재질의 가장 어두운 단, 서향은 위치만 뒤집고 빛은 늘 왼쪽 위(`Side`). `art_seat.py` 의 같은 id 그림은 이것으로 대체된다. 관문: `mci-armchair`·`mci-bar-stool` 은 통과했지만, origin/main 에서 판정 프로필 ee216f0de5822996 가 다시 rejected(미보정)로 바뀌어 `rebake_seats34.py` 가 거절한다 — 아직 아무것도 굽지 않았다. 보정이 끝나면 `rebake_seats34.py <id>` 로 제자리에 굽는다(사양 칸 번호 불변). 동·서·북향 11종은 규칙상 보류(사람 승인 대기), 남향·무방향 7종은 화풍/3/4 불합격이라 굽지 않았다(그림 코드는 남아 있다). 목욕 의자를 굽게 되면 `r10/home.py bath_stool` 이 이 그림을 돌려주게 바꿔야 `rebake_inplace.py` 가 되돌리지 않는다.
-- **앉는 기물 연구 2 — 사람 합격(2026-10-20, http://mdc-server:18301/seat-study-2.html):** 앉는 기물 89종(jp_city 57 · modern_city 25 · 손 도트 v5 7)을 두 기준작(손 도트 v5 `chair_S`, jp `hs-bench-row-s`)에 맞춰 RTP 규칙으로 다시 그렸고 사용자가 전부 합격(「의자들은 다 괜찮네 합격」, 그린 크기 그대로)시켰다. 정본 그림 `tiledata/seats34/study2/art/`, 사람 판정(화소 해시) `human-verdicts.json`, 그림 코드 `scripts/content/{jp-city/interior,modern-city-int,hand-interior}/seats_study2/`. modern_city 는 `seats34.py` 끝에서 이 그림이 `DRAW` 를 대체하고 `PENDING` 에서 빠진다(사람이 동·서·북향도 합격). jp_city 는 블록마다 `seat34.apply_study2(R)` 가 관문 pass 영수증이 있는 id 만 굽는 그림을 바꾼다. **사람 합격은 3/4 관문 영수증을 대신하지 않는다** — 프로필 1db03a95223e5b0b 가 rejected(미보정)라 영수증 0장, 아무것도 굽지 않았다. 목록·굽는 길 `tiledata/seats34/study2/needs-receipt.json`. 손 도트 v5 7종은 `candidates/*/w135-A` · `arena.py curule_seat_s2`(등록 안 함)로 남아 고르기(18302)+`build_tileset.py` 를 따로 거쳐야 한다.
-
-- **3/4 다시 그림 r16 (2026-10-20, `scripts/content/modern-city-int/r16/`):** 감사(`~/claude-viz/interior-props-34-audit-1`)의 의자 밖 FAIL 234종을 4배로 다시 판정해
-  진짜 121 · 거짓 113(`tiledata/modern-city/interior/r16/rejudge.json`, 항목마다 한 줄 근거)으로 나누고 진짜만 고쳤다.
-  원본은 기물마다 행 문자열 격자 `interior/r16/grids/<id>.json`(`grid.py extract|check|show|colors`, 색은 램프+원래 실내 그림 색만).
-  고친 방식: 윗면 4~6행(먼 가장자리 어둡게 → 앞 가장자리 밝게) + 처마 그늘 1행, 자리는 위쪽 빈 행이나 앞면의 반복 행 1~2개에서 얻는다 — 크기·칸·통행 불변.
-  굽기는 **제자리** `r16/rebake.py [--check] [--only ids.json]`(사양 칸 번호에 붙이고 `pins.json`·`interior/baked.json` 키를 새 내용 해시로). 다른 기물과 같이 쓰는 칸을 혼자 바꾸면 멈춘다.
-  `r10/rebake_inplace.py` 가 끝에서 r16 굽기를 다시 불러 코드 그림이 격자를 되돌리지 않게 한다.
-  런타임 확인: `r16/qa_project.mts`(실조수 modern_city 저장본 + 예제 9장) → `npm run qa:runtime -- --scenario modern-interior-props --project …`(크로미움 백지면 `unshare -rn` 안에서).
-  화풍 다시 그림 21종(`interior/r16/quality.json`): 3/4 합격·오판 319종을 루브릭(`~/claude-viz/interior-props-quality-rubric-1.json`)으로 훑어 「안 읽히는」 것만(바코드 옷걸이·십자 족자·무덤 같은 증인석 등) 같은 칸 안에서 새로 그렸다. 독립 Argon 재검수 30/30 통과.
-  object-gate: `r16/gate_items.py` 로 내보내 `object-gate review --batch` — 프로필이 미보정(rejected)이라 영수증은 임시일 뿐 통과가 아니다.
-  **관문 없이 머지된 뒤 재검수(2026-10-20):** #3080·#3083·#3086 은 유효 영수증 없이 머지됐다(`interior/r16/needs-receipt.json`, 관문 재보정 뒤 이 목록으로 다시 받는다).
-  142종 전부를 독립 적대 판정자(Argon, 그린 이와 다름)가 3/4+루브릭 Q1~Q6 으로 다시 봤고 1차에 92종 FAIL(대부분 화풍: 큰 면 단색·부속마다 근흑 상자 윤곽·떠 있는 부품).
-  FAIL 은 고쳐 다시 판정하기를 최대 9차까지 반복해 142/142 PASS(`interior/r16/rejudge2.json`, 기물마다 차수별 판정·근거). 작업자 절차 `interior/r16/WORKER2.md`.
-  교훈: 「최소 수정(윗면만)」은 3/4 는 고쳐도 화풍 루브릭을 못 넘는다 — 처음부터 Q2/Q3/Q5(3단 명암·재료색 윤곽·재질 결)를 같이 고쳐야 한다.
+- **나무 바닥·앉는 기물·r16 3/4 재작화 (2026-10-20):**
+  - 나무 바닥(`art_shell.floor_wood_oak`·`floor_wood_dark`): 판 사이 틈 대비 완화·호두색 짙은 마루, **제자리** `rebake_wood_seat.py` 로 10240..10271 32칸 교체(`floorLayX`·`test/roomKit.test.ts` 불변, 미보정 프로필 임시통과).
+  - 앉는 기물(`seats34.py` · `seats_study2/`): 89종(modern_city 25) 사람 합격(`tiledata/seats34/study2/human-verdicts.json`)을 받았으나 3/4 관문 프로필 미보정으로 미굽기(`needs-receipt.json`). 보정 후 `rebake_seats34.py <id>` 로 제자리 굽기.
+  - 의자 외 r16 재작화(`scripts/content/modern-city-int/r16/`): 142종 격자(`interior/r16/grids/<id>.json`)를 **제자리** `r16/rebake.py` 로 굽는다(`r10/rebake_inplace.py` 끝에서 재호출). 관문 재보정 대기 목록 `interior/r16/needs-receipt.json`. 교훈: 윗면만 최소 수정하면 화풍 루브릭(Q2/Q3/Q5: 3단 명암·재료색 윤곽·재질 결)에서 떨어지므로 함께 고친다.
 
 ## 공간 규모 규격 · 학생/직장인 하루 18곳 (2026-10-18, `src/editor/handInterior/venueScale.ts`·`dailyVenues.ts`)
 
@@ -186,24 +168,9 @@ modern-chipset 하네스가 합성한 도시(건물·도로·소품·차량)를 
 
 - 장소 id `modern-city-60x60`, 맵 id `modern-city-example`. `bake_map.py --publish`가 `public/assets/region-references/modern-city.{oprn.json,png}`, `src/project/regionReferences/modern-city.json`(스냅샷), `src/project/modernCityPlaceReferences.ts` 를 쓴다. 등록은 TS 두 군데: `regionReferences.ts`(import·`PLACE_REFERENCES` 펼침)·`regionReferenceSnapshots.ts`(`SNAPSHOT_FILES` 한 줄). 내려받기 `.oprn.json` 은 약 6.3MB(타일셋 메타 포함, 이미지 바이트 없음).
 
-## 승인된 작은 지하 주차장 (2026-10-05)
+## 지하 주차장 (`mc-parking-two-bays`)
 
-`mc-parking-two-bays`는 14×7칸 고정 구역이다. 아래층 환경과 위층 차량을 함께 찍어야 한다.
-`mc-parking` 참고문서에 전체 두 층 배열·칸 좌표·정상/오류 비교를 동봉했다.
-등록 입구는 `modern-chipset publish-parking`, 정본 생성은 `save-parking-project`다.
-6회차 선택 그림의 7필수조건/9축 PASS를 보존하며, 공용 칸은 9,998→10,037로 39개만 덧붙였다.
-기존 칸 번호·화소 변경 0, 576키트 재조립 불일치 0. 기존 프로젝트에도 `ensureModernCityTileset`과
-`ensureModernCityReferences`로 키트/학습 자료가 들어간다. 전체 시설은 이 고정 구역을 반복해서 만들지 않는다.
-
-그룹의 lower/upper/mixed 설명 정정도 같은 칸 수의 기존 프로젝트에 전달되도록
-번들 갱신 서명에 그룹 id·defaultLayer·layerHome을 포함한다. 주차장 정본에서 실제로
-lower→mixed 갱신을 저장·재로드했다. 개별 칸의 통행/우선순위와 맵 배열은 바뀌지 않는다.
-
-### 12면 확장 실험
-
-같은 승인 칩으로 416×288px(두 면 표본의 4.78배), 두 차로/연결로/12면/차량6대를 조립했다.
-공용 `mc-parking`에 전체 배열·조립 규칙·실험 이미지·누락 소재를 추가했다. 독립 시각 판정은
-조립 PASS, 시설 INCOMPLETE다. 새 기둥·천장 조명·벽/출입부 키트가 갖춰지기 전에는 이 그림을 완성 시설의 근거로 쓰지 않는다.
+14×7칸 고정 구역(아래층 환경 + 위층 차량, 참고문서 `mc-parking`, 칸 9,998→10,037 덧붙이기). 번들 갱신 서명에 그룹 id·`defaultLayer`·`layerHome` 을 포함해 기존 프로젝트에도 전달된다. 등록·12면 확장 실험 상세는 [modern-chipset.md](harnesses/modern-chipset.md) 를 본다.
 
 ## 실시간 주행·교차로 90° 회전 차량 및 AI 조수 자동 배선 (2026-10-17)
 
