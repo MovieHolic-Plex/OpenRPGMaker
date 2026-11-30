@@ -162,33 +162,6 @@ def main() -> None:
     seen_ids = set()
     seen_names = set()
     items = []
-    redrawn_provenance: dict[str, tuple[str, str]] = {
-        "mc-bld-kr-sangga3-A": (
-            "scripts/content/ogv2-urban-std/w01_redraw_blds.py",
-            "적벽돌·화강석 멀리언 외벽과 절제된 3층 태권도·2층 한의원·1층 백반식당 간판, 따뜻한 1층 식당 진열창을 갖춘 근린상가.",
-        ),
-        "mc-bld-kr-officetel-A": (
-            "scripts/content/ogv2-urban-std/w01_redraw_blds.py",
-            "은은한 하늘 반사광 복층유리 커튼월과 알루미늄 멀리언, 옥상 공조 설비·1층 화강석 로비를 갖춘 오피스텔.",
-        ),
-        "mc-bld-kr-laundry": (
-            "scripts/content/ogv2-urban-std/w01_redraw_blds.py",
-            "평탄한 방수 파라펫 옥상과 적벽돌 2층 살림집, 청색 어닝 세탁·수선 간판과 셔츠 진열창이 밝은 상가.",
-        ),
-        "mc-bld-kr-guardhouse": (
-            "scripts/content/ogv2-urban-std/w01_redraw_blds.py",
-            "슬레이트 처마 지붕과 코너 유리초소 창, 단정한 경비 명패와 택배 상자·안전고깔이 놓인 단지 경비실.",
-        ),
-        "mc-bld-kr-toilet": (
-            "scripts/content/ogv2-urban-std/w01_redraw_blds.py",
-            "징크 채광 지붕과 따뜻한 삼나무 수직 루버 가림벽, 중앙 세면대와 절제된 남녀 픽토그램을 갖춘 공원 화장실.",
-        ),
-        "mc-bld-kr-lotto": (
-            "scripts/content/ogv2-urban-std/w01_redraw_blds.py",
-            "파라펫 평지붕 실외기와 네잎클로버 남색·금색 복권 간판, 밝은 추첨 안내 진열창을 갖춘 단층 복권 판매점.",
-        ),
-    }
-
     for bid, w, h, tier, prog, ddx, dw, roof_empty, ko, desc in PHASE1_BUILDINGS:
         assert bid not in seen_ids, f"dup id {bid}"
         assert ko not in seen_names, f"dup ko {ko}"
@@ -203,9 +176,7 @@ def main() -> None:
         if roof_empty:
             tags.append("roof:empty")
         block = [[x, y] for y in range(1, h) for x in range(w)]
-        override = redrawn_provenance.get(bid)
-        eff_desc = override[1] if override else desc
-        item_entry = {
+        items.append({
             "id": bid,
             "name": ko,
             "type": "building",
@@ -214,12 +185,9 @@ def main() -> None:
             "block": block,
             "tags": tags,
             "words": [ko, f"kr-{raw_type}"],
-            "description": eff_desc,
+            "description": desc,
             "rule": "도로·골목 북쪽 변에 배치(남쪽 출입구)",
-        }
-        if override:
-            item_entry["generatorScript"] = override[0]
-        items.append(item_entry)
+        })
 
     spec = {
         "packId": "ogv2-phase1-kr-blds",

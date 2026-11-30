@@ -1,36 +1,6 @@
 {
-  "note": "object-gate owner-waive manifest for owner-ogv2-urban-std-v2-2026-11-30 (Urban Standard 24 sprites: 6 redrawn KR buildings + 4 new KR buildings + 8 vehicles + 6 trees).",
+  "note": "object-gate owner-waive manifest for owner-ogv2-urban-std-v2-2026-11-30 (Urban Standard 30 sprites: 12 legacy flat-box replacements + 4 new KR buildings + 8 vehicles + 6 trees).",
   "items": [
-    {
-      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-kr-sangga3-A.png",
-      "kind": "structure",
-      "label": "modern_city/ogv2_urban_std_blds/mc-bld-kr-sangga3-A"
-    },
-    {
-      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-kr-officetel-A.png",
-      "kind": "structure",
-      "label": "modern_city/ogv2_urban_std_blds/mc-bld-kr-officetel-A"
-    },
-    {
-      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-kr-laundry.png",
-      "kind": "structure",
-      "label": "modern_city/ogv2_urban_std_blds/mc-bld-kr-laundry"
-    },
-    {
-      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-kr-guardhouse.png",
-      "kind": "structure",
-      "label": "modern_city/ogv2_urban_std_blds/mc-bld-kr-guardhouse"
-    },
-    {
-      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-kr-toilet.png",
-      "kind": "structure",
-      "label": "modern_city/ogv2_urban_std_blds/mc-bld-kr-toilet"
-    },
-    {
-      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-kr-lotto.png",
-      "kind": "structure",
-      "label": "modern_city/ogv2_urban_std_blds/mc-bld-kr-lotto"
-    },
     {
       "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-kr-olive.png",
       "kind": "structure",
@@ -50,6 +20,66 @@
       "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-kr-firestation.png",
       "kind": "structure",
       "label": "modern_city/ogv2_urban_std_blds/mc-bld-kr-firestation"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-conv-A.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_urban_std_legacy_replace/mc-bld-conv-A"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-conv-B.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_urban_std_legacy_replace/mc-bld-conv-B"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-cafe-A.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_urban_std_legacy_replace/mc-bld-cafe-A"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-shop-A.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_urban_std_legacy_replace/mc-bld-shop-A"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-office-A.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_urban_std_legacy_replace/mc-bld-office-A"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-low3-A.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_urban_std_legacy_replace/mc-bld-low3-A"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-bank-A.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_urban_std_legacy_replace/mc-bld-bank-A"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-mid4-C.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_urban_std_legacy_replace/mc-bld-mid4-C"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-hospital-A.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_urban_std_legacy_replace/mc-bld-hospital-A"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-apt-balcony-A.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_urban_std_legacy_replace/mc-bld-apt-balcony-A"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-hotel-A.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_urban_std_legacy_replace/mc-bld-hotel-A"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-office-wide-C.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_urban_std_legacy_replace/mc-bld-office-wide-C"
     },
     {
       "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-prop-kr-sedan-white-r.png",

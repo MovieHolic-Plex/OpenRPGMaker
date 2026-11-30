@@ -57,6 +57,10 @@ export const MODERN_CITY_STREET_MAX = { w: 120, h: 100 } as const;
 const MUST: readonly string[][] = [["conv"], ["office", "office-wide", "mid4"], ["hospital"], ["cafe"], ["bank"], ["apartment", "apt-balcony", "balcony2", "low3"], ["mid6", "hotel", "dept"]];
 /** 한 맵에 하나뿐인 랜드마크(옥상 헬기장 병원·백화점·호텔·관공서·타워) — 둘이 서면 복제한 거리로 보인다(R6 VQA: 헬기장 병원 셋). 나머지 종류는 둘까지. */
 const ONE_PER_MAP: ReadonlySet<string> = new Set(["hospital", "dept", "hotel", "police", "fire", "post", "tower10", "tower10b", "school"]);
+const CARBON_MODERN_BLDS: ReadonlySet<string> = new Set([
+  "mc-bld-conv-A", "mc-bld-conv-B", "mc-bld-cafe-A", "mc-bld-shop-A", "mc-bld-office-A", "mc-bld-low3-A",
+  "mc-bld-bank-A", "mc-bld-mid4-C", "mc-bld-hospital-A", "mc-bld-apt-balcony-A", "mc-bld-hotel-A", "mc-bld-office-wide-C",
+]);
 function typeLimit(type: string): number { return ONE_PER_MAP.has(type) ? 1 : 2; }
 
 
@@ -65,6 +69,7 @@ function frontage(b: Board, r: () => number, x0: number, x1: number, accessY: nu
   const all = b.pal.buildingKits();
   const byType = new Map<string, string[]>();
   for (const id of all) { const t = mcBuildingType(id); if (!MC_BUILDING_TYPES[t]) continue; (byType.get(t) ?? byType.set(t, []).get(t)!).push(id); }
+  for (const [t, ids] of byType) { const carbon = ids.filter((id) => CARBON_MODERN_BLDS.has(id)); if (carbon.length) byType.set(t, carbon); }
   let x = x0 + (r() < 0.5 ? 0 : 1), prev = "";
   const fitsKit = (id: string, at: number) => { const k = b.kit(id); return k.height <= maxH && at + k.width - 1 <= x1 && b.fits(id, at, accessY - k.height, ["walk", "ground"]); };
   // 랜드마크: 이 블록에서 정한 자리(landmark.x)까지는 보통 건물로 채우고, 그 자리에 랜드마크를 세운 뒤 이어 간다.

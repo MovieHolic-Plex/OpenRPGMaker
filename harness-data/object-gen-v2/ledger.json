@@ -3,7 +3,7 @@
   "seed": "harness-data/object-gen-v2/seed.json",
   "palette": "harness/object-gen-v2/palettes/fable-city.json",
   "totalBatches": 27,
-  "totalSprites": 929,
+  "totalSprites": 935,
   "batches": [
     {
       "id": "pcbang-ogv2",
@@ -2425,7 +2425,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-apt-corridor-A"
           }
         },
@@ -2441,7 +2441,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-apt-corridor-B"
           }
         },
@@ -2457,7 +2457,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-apt-corridor-C"
           }
         },
@@ -2473,7 +2473,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-apt-tower-A"
           }
         },
@@ -2489,7 +2489,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-apt-tower-B"
           }
         },
@@ -2505,7 +2505,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-apt-tower-C"
           }
         },
@@ -2521,7 +2521,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-bank"
           }
         },
@@ -2537,7 +2537,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-bathhouse"
           }
         },
@@ -2553,7 +2553,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-butcher"
           }
         },
@@ -2569,7 +2569,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-cafe"
           }
         },
@@ -2585,7 +2585,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-church"
           }
         },
@@ -2601,7 +2601,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-cinema"
           }
         },
@@ -2617,7 +2617,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-clinic"
           }
         },
@@ -2633,7 +2633,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-cobbler"
           }
         },
@@ -2649,7 +2649,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-conv-A"
           }
         },
@@ -2665,7 +2665,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-conv-B"
           }
         },
@@ -2681,7 +2681,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-dasedae-A"
           }
         },
@@ -2697,7 +2697,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-dasedae-B"
           }
         },
@@ -2713,7 +2713,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-dept"
           }
         },
@@ -2729,7 +2729,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-elementary"
           }
         },
@@ -2745,7 +2745,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-factory"
           }
         },
@@ -2761,7 +2761,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-florist"
           }
         },
@@ -2777,7 +2777,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-fruit"
           }
         },
@@ -2793,7 +2793,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-gas"
           }
         },
@@ -2809,7 +2809,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-gosiwon-A"
           }
         },
@@ -2825,7 +2825,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-gosiwon-B"
           }
         },
@@ -2834,14 +2834,14 @@
           "png": "tiledata/modern-city/ogv2-phase1-kr-blds/pieces/mc-bld-kr-guardhouse.png",
           "width": 48,
           "height": 64,
-          "pixelSha256": "9ce7a40f219c0685529dd78b992705df8f2ca51de44021096abbc5a0a7c00a95",
-          "fileSha256": "e7acba095c1c8bf12b7aab496315d167513b492a956529c258cad231c65bc201",
-          "generatorScript": "scripts/content/ogv2-urban-std/w01_redraw_blds.py",
-          "promptBrief": "슬레이트 처마 지붕과 코너 유리초소 창, 단정한 경비 명패와 택배 상자·안전고깔이 놓인 단지 경비실.",
+          "pixelSha256": "9df791362208648b988a6547157321df8da1e51794483e516f285db5df5e5192",
+          "fileSha256": "5da3785b20fbae8a2f84e1342dec997d7e5a4cae9e536a4cf12932ad3b5ce560",
+          "generatorScript": "scripts/content/ogv2-phase1/w01_kr_villas.py",
+          "promptBrief": "슬래브 지붕 실외기와 3면 유리창·택배 상자 더미·라바콘이 놓인 단지 경비초소.",
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-guardhouse"
           }
         },
@@ -2857,7 +2857,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-gucheong"
           }
         },
@@ -2873,7 +2873,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-hanokcafe"
           }
         },
@@ -2889,7 +2889,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-hardware"
           }
         },
@@ -2905,7 +2905,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-hospital"
           }
         },
@@ -2921,7 +2921,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-jumin"
           }
         },
@@ -2937,7 +2937,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-ktx"
           }
         },
@@ -2946,14 +2946,14 @@
           "png": "tiledata/modern-city/ogv2-phase1-kr-blds/pieces/mc-bld-kr-laundry.png",
           "width": 64,
           "height": 96,
-          "pixelSha256": "c264920cc5cd9dbf6e3536eee36afeccdda28a4b77e902e7a81e311e643bb145",
-          "fileSha256": "40935057c4b63c8214690626d3c643272f1df361cb1729aadf55987097e386b6",
-          "generatorScript": "scripts/content/ogv2-urban-std/w01_redraw_blds.py",
-          "promptBrief": "평탄한 방수 파라펫 옥상과 적벽돌 2층 살림집, 청색 어닝 세탁·수선 간판과 셔츠 진열창이 밝은 상가.",
+          "pixelSha256": "0f4a6bd22742a05239fca717abcdde476a76a120b1b89fdb396acfba138ed9dc",
+          "fileSha256": "1e55ba5e27d9a2e7083ce154d671916ffd975a9c028c2b85210f6fd67c8a0c07",
+          "generatorScript": "scripts/content/ogv2-phase1/w05_kr_neighborhood_shops.py",
+          "promptBrief": "옥상 기물을 얹을 수 있는 평탄한 녹색 방수 옥상과 1층 다림질 옷걸이 창·세탁수선 간판 상가.",
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-laundry"
           }
         },
@@ -2969,7 +2969,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-library"
           }
         },
@@ -2978,14 +2978,14 @@
           "png": "tiledata/modern-city/ogv2-phase1-kr-blds/pieces/mc-bld-kr-lotto.png",
           "width": 64,
           "height": 80,
-          "pixelSha256": "86e018a30047cb7a36544ef4afebf16aef189a98e5bd11c3a6e284e13771c877",
-          "fileSha256": "8228fa8c15f66c495ba63da9d72b72c3d17f6dc238a9ce3ee4ffbc735baa1ac2",
-          "generatorScript": "scripts/content/ogv2-urban-std/w01_redraw_blds.py",
-          "promptBrief": "파라펫 평지붕 실외기와 네잎클로버 남색·금색 복권 간판, 밝은 추첨 안내 진열창을 갖춘 단층 복권 판매점.",
+          "pixelSha256": "762a638b5448e91a24bafdfb6da6a4e4d2b47eb394a3496203529e31291c61d1",
+          "fileSha256": "ea3b2a611b3147d9d45c90f49087018249e6aa91b358bed8e4b986047844a12f",
+          "generatorScript": "scripts/content/ogv2-phase1/w05_kr_neighborhood_shops.py",
+          "promptBrief": "네잎클로버 로고와 1등 당첨 안내문, 남색·황금색 명당복권방 간판이 달린 단층 복권 판매점.",
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-lotto"
           }
         },
@@ -3001,7 +3001,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-market"
           }
         },
@@ -3017,7 +3017,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-mart"
           }
         },
@@ -3026,14 +3026,14 @@
           "png": "tiledata/modern-city/ogv2-phase1-kr-blds/pieces/mc-bld-kr-officetel-A.png",
           "width": 80,
           "height": 144,
-          "pixelSha256": "de88e87467bf551791b402f27eab51781971a88395495bfd5370bf39b228439a",
-          "fileSha256": "c70885bf9308297122c5150ea965335b7c458a81ec9a37828b800ec7c2a346a0",
-          "generatorScript": "scripts/content/ogv2-urban-std/w01_redraw_blds.py",
-          "promptBrief": "은은한 하늘 반사광 복층유리 커튼월과 알루미늄 멀리언, 옥상 공조 설비·1층 화강석 로비를 갖춘 오피스텔.",
+          "pixelSha256": "9687156990da13946e5d5b93062b5c668203bf526aea44c9d5eaaa9e584b341c",
+          "fileSha256": "7453b9fdea2330d879236a27d1ef3766404c2ebe1a739caa9eac921de7ebf295",
+          "generatorScript": "scripts/content/ogv2-phase1/w02_kr_oneroom_officetel.py",
+          "promptBrief": "냉각탑·옥탑 기계실과 청회색 복층유리 커튼월, 1층 화강석 로비를 갖춘 6층 오피스텔.",
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-officetel-A"
           }
         },
@@ -3049,7 +3049,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-officetel-B"
           }
         },
@@ -3065,7 +3065,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-policebox"
           }
         },
@@ -3081,7 +3081,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-post"
           }
         },
@@ -3097,7 +3097,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-realty"
           }
         },
@@ -3113,7 +3113,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-ricecake"
           }
         },
@@ -3122,14 +3122,14 @@
           "png": "tiledata/modern-city/ogv2-phase1-kr-blds/pieces/mc-bld-kr-sangga3-A.png",
           "width": 80,
           "height": 128,
-          "pixelSha256": "bc7633bb50d006785c3cfa96ffdcac987f8aa9e3324ed87842a39a64e6949843",
-          "fileSha256": "8aa12c33a3e50217e66bd85f5d1aadb57ffd2d6aec261d82f027da5727df5b25",
-          "generatorScript": "scripts/content/ogv2-urban-std/w01_redraw_blds.py",
-          "promptBrief": "적벽돌·화강석 멀리언 외벽과 절제된 3층 태권도·2층 한의원·1층 백반식당 간판, 따뜻한 1층 식당 진열창을 갖춘 근린상가.",
+          "pixelSha256": "bce0d7cc4d51f758887832e685295ee2e34366d3d2b7b1aa9d4ac6ba6110792b",
+          "fileSha256": "55d33df8075ea918a9511380b3791292257c68a1c7a51c5ec058c6ca23eead89",
+          "generatorScript": "scripts/content/ogv2-phase1/w04_kr_sangga_mid.py",
+          "promptBrief": "파란 물탱크 옥상과 3층 태권도·2층 한의원·1층 백반식당 가로·돌출간판이 걸린 근린상가.",
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-sangga3-A"
           }
         },
@@ -3145,7 +3145,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-sangga3-B"
           }
         },
@@ -3161,7 +3161,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-sangga3-C"
           }
         },
@@ -3177,7 +3177,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-sangga5-A"
           }
         },
@@ -3193,7 +3193,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-sangga5-B"
           }
         },
@@ -3209,7 +3209,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-stationery"
           }
         },
@@ -3225,7 +3225,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-subway"
           }
         },
@@ -3241,7 +3241,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-terminal"
           }
         },
@@ -3257,7 +3257,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-ticket"
           }
         },
@@ -3266,14 +3266,14 @@
           "png": "tiledata/modern-city/ogv2-phase1-kr-blds/pieces/mc-bld-kr-toilet.png",
           "width": 64,
           "height": 64,
-          "pixelSha256": "8e2c4eb5fcac5400ed97e270be427d57543479fdb86203748dd6515dcc37365b",
-          "fileSha256": "d2cfeb5f43bc571c62138279f31ab92eb9f3cf8f82e4c1029702ea2533f2bff6",
-          "generatorScript": "scripts/content/ogv2-urban-std/w01_redraw_blds.py",
-          "promptBrief": "징크 채광 지붕과 따뜻한 삼나무 수직 루버 가림벽, 중앙 세면대와 절제된 남녀 픽토그램을 갖춘 공원 화장실.",
+          "pixelSha256": "3864e85207d6a32c2426daedce9a28bd16e85639d412669576a78a5c1596dee3",
+          "fileSha256": "5bf04cb7986449ca142722a5473d9dd3751ce03d95b4a1b1e13ad98316a116b1",
+          "generatorScript": "scripts/content/ogv2-phase1/w07_kr_public_civic.py",
+          "promptBrief": "징크 평지붕 채광창과 적벽돌 남녀 안내 표지, 중앙 원목 루버 가림벽을 갖춘 현대식 공중화장실.",
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-toilet"
           }
         },
@@ -3289,7 +3289,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-tower"
           }
         },
@@ -3305,7 +3305,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-univ"
           }
         },
@@ -3321,7 +3321,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-univhospital"
           }
         },
@@ -3337,7 +3337,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-villa-A"
           }
         },
@@ -3353,7 +3353,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-villa-B"
           }
         },
@@ -3369,7 +3369,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-phase1-kr-blds",
             "assetId": "tex_ogv2-phase1-kr-blds",
-            "sheetBlob": "3e96b0525c09baf28ec3afce0a0422b46814c1d36a6dc761fb0470cc1ee88f89",
+            "sheetBlob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
             "kitId": "mc-bld-kr-villa-C"
           }
         }
@@ -14724,21 +14724,133 @@
       "spec": "tiledata/modern-city/ogv2-urban-std-v2/spec.json",
       "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
       "model": "gemini-4-carbon (thought_level: medium)",
-      "count": 24,
+      "count": 30,
       "items": [
+        {
+          "id": "mc-bld-apt-balcony-A",
+          "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-apt-balcony-A.png",
+          "width": 96,
+          "height": 176,
+          "pixelSha256": "0e6736a68a2e76bcafa887123fa605aa77557c1504024365a80a37f715e2d0e3",
+          "fileSha256": "00003da92e62dbcf60702b0799148899cc02f9b5d57e22f3f802cdff8817ad5e",
+          "generatorScript": "scripts/content/ogv2-urban-std/w06_legacy_midhigh_blds.py",
+          "promptBrief": "태양광·엘리베이터 옥탑 지붕과 입체 난간·실외기 발코니, 105동 명패와 화강석 필로티 현관 아파트.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-urban-std-v2",
+            "assetId": "tex_ogv2-urban-std-v2",
+            "sheetBlob": "407dff19fa4a7c975bbac76f0a394e979afb9bbde2f5a0424f73a61654cb0d1a",
+            "kitId": "mc-bld-apt-balcony-A"
+          }
+        },
+        {
+          "id": "mc-bld-bank-A",
+          "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-bank-A.png",
+          "width": 112,
+          "height": 128,
+          "pixelSha256": "37f3b3882c5a142aa14adec335f8b09c8ec9f22b0e2381efdfe3e275f6effb3d",
+          "fileSha256": "99fa8a47aaf9326a471068a39b97557072acf6117a4ecedf28247f239011a6aa",
+          "generatorScript": "scripts/content/ogv2-urban-std/w06_legacy_midhigh_blds.py",
+          "promptBrief": "채광창 석재 옥상과 수직 열주 외벽, 코발트색 중앙은행 간판과 자동화코너를 갖춘 은행 빌딩.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-urban-std-v2",
+            "assetId": "tex_ogv2-urban-std-v2",
+            "sheetBlob": "407dff19fa4a7c975bbac76f0a394e979afb9bbde2f5a0424f73a61654cb0d1a",
+            "kitId": "mc-bld-bank-A"
+          }
+        },
+        {
+          "id": "mc-bld-cafe-A",
+          "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-cafe-A.png",
+          "width": 80,
+          "height": 96,
+          "pixelSha256": "83f52afafaa5ed1af13199a340a2a64ee94446dae6e833aeadec18133c2f965b",
+          "fileSha256": "424697a445acefc065644843d8dd5d69849c0c961cc619c7b36a7aaa5725082d",
+          "generatorScript": "scripts/content/ogv2-urban-std/w05_legacy_lowmid_blds.py",
+          "promptBrief": "로스터 연통 옥상과 2층 아치 라운지창, 원목 커피공방 간판과 줄무늬 어닝을 갖춘 2층 카페.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-urban-std-v2",
+            "assetId": "tex_ogv2-urban-std-v2",
+            "sheetBlob": "407dff19fa4a7c975bbac76f0a394e979afb9bbde2f5a0424f73a61654cb0d1a",
+            "kitId": "mc-bld-cafe-A"
+          }
+        },
+        {
+          "id": "mc-bld-conv-A",
+          "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-conv-A.png",
+          "width": 80,
+          "height": 80,
+          "pixelSha256": "2be2164e4f5c5ec9e7383af6909da0b8d9677bd35d9319a9b464968f482df51d",
+          "fileSha256": "ca35d7577bc1bdcfa1845c7f9023a51f5ddcf119365c8c954c1d78e5c710c5e6",
+          "generatorScript": "scripts/content/ogv2-urban-std/w05_legacy_lowmid_blds.py",
+          "promptBrief": "3/4 파라펫 실외기 옥상과 청색·호박색 편의점 한글 간판, 음료 쇼케이스가 밝은 단층 편의점.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-urban-std-v2",
+            "assetId": "tex_ogv2-urban-std-v2",
+            "sheetBlob": "407dff19fa4a7c975bbac76f0a394e979afb9bbde2f5a0424f73a61654cb0d1a",
+            "kitId": "mc-bld-conv-A"
+          }
+        },
+        {
+          "id": "mc-bld-conv-B",
+          "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-conv-B.png",
+          "width": 80,
+          "height": 80,
+          "pixelSha256": "0ec7faa68fc52022eeca5838ba493b491f58e348329f8dd7a7a73cb8aa24f94a",
+          "fileSha256": "fe04a4ba40527bd07cd676ccc4e59e1e4a25b00947a17290469979460c3ef423",
+          "generatorScript": "scripts/content/ogv2-urban-std/w05_legacy_lowmid_blds.py",
+          "promptBrief": "녹색 우레탄 방수 옥상과 진녹색·금색 우리마트 한글 간판, 청과·스낵 진열창을 갖춘 단층 마트.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-urban-std-v2",
+            "assetId": "tex_ogv2-urban-std-v2",
+            "sheetBlob": "407dff19fa4a7c975bbac76f0a394e979afb9bbde2f5a0424f73a61654cb0d1a",
+            "kitId": "mc-bld-conv-B"
+          }
+        },
+        {
+          "id": "mc-bld-hospital-A",
+          "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-hospital-A.png",
+          "width": 112,
+          "height": 160,
+          "pixelSha256": "90bdb0f9aeb61e9cd241b480ce2d08570598d11a13284a1af95cf46c3063b31b",
+          "fileSha256": "9a673797c020a881ae3fc7ed0ccedea886c4d84e0ade76d80ca5e100bba2123c",
+          "generatorScript": "scripts/content/ogv2-urban-std/w06_legacy_midhigh_blds.py",
+          "promptBrief": "노란 안전링 팔각 헬리패드 옥상과 청결한 병동 창, 청록 시민병원 간판과 응급 캐노피 종합병원.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-urban-std-v2",
+            "assetId": "tex_ogv2-urban-std-v2",
+            "sheetBlob": "407dff19fa4a7c975bbac76f0a394e979afb9bbde2f5a0424f73a61654cb0d1a",
+            "kitId": "mc-bld-hospital-A"
+          }
+        },
+        {
+          "id": "mc-bld-hotel-A",
+          "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-hotel-A.png",
+          "width": 112,
+          "height": 176,
+          "pixelSha256": "f2aea6855bde6677a9368c00b3da2505aa333e0720ca54e605e009eae4817af4",
+          "fileSha256": "f532d61fd574c1155afdc334ceb20856795a7ebe31089d1ae1c56222f90bc0f1",
+          "generatorScript": "scripts/content/ogv2-urban-std/w06_legacy_midhigh_blds.py",
+          "promptBrief": "루프탑 라운지 데크와 따뜻한 객실 조명이 비치는 석재 외벽, 버건디 서울호텔 캐노피 호텔 빌딩.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-urban-std-v2",
+            "assetId": "tex_ogv2-urban-std-v2",
+            "sheetBlob": "407dff19fa4a7c975bbac76f0a394e979afb9bbde2f5a0424f73a61654cb0d1a",
+            "kitId": "mc-bld-hotel-A"
+          }
+        },
         {
           "id": "mc-bld-kr-bookcafe",
           "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-kr-bookcafe.png",
           "width": 80,
           "height": 112,
-          "pixelSha256": "bb1b2fc68d0548a3721ae751f0c3ffc78a5d703fadad3382d4220750bc7d2d3d",
-          "fileSha256": "a7f696ff1df9d61ff42dc830add61f2283b438cd73922c500c75758cfc91db8a",
+          "pixelSha256": "73fccab147964f995a0d08a1b52a1f18999b18f20eeb1fa0d525425f6d1ef401",
+          "fileSha256": "4a5a4b8bd5984c71fffaf52dfc6fdcce109b734c0f931a2500a713a1091546e0",
           "generatorScript": "scripts/content/ogv2-urban-std/w02_new_blds.py",
-          "promptBrief": "목재 루프탑 테라스와 적벽돌·월넛 원목 외벽, 창문 너머 황금빛 서가가 비치는 3층 독립서점 북카페.",
+          "promptBrief": "목재 루프탑 테라스와 적벽돌·월넛 외벽, 또렷한 별숲서점 간판과 황금빛 서가가 비치는 3층 북카페.",
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "9994258cb594b545abac1f71f5e98c21a6910226123810d3253e3f84a81f5e8b",
+            "sheetBlob": "407dff19fa4a7c975bbac76f0a394e979afb9bbde2f5a0424f73a61654cb0d1a",
             "kitId": "mc-bld-kr-bookcafe"
           }
         },
@@ -14747,79 +14859,15 @@
           "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-kr-firestation.png",
           "width": 96,
           "height": 112,
-          "pixelSha256": "8df2cbe0ece97fb2e3add9bca7aa5a867990c0551367c95441c919ef18de98a7",
-          "fileSha256": "d033e5e9a229d9e042de0687f3168bc41e6a223ecb434af689cb7ec29b916729",
+          "pixelSha256": "fa7a82cff2468673057e6b778eafd4e2235d85e10f2dbadd7cbde42fe1d336c4",
+          "fileSha256": "da45b2727db2bffbecd25b465023c58d3f5ea162b7d6233e8c96f0dec3dffb2c",
           "generatorScript": "scripts/content/ogv2-urban-std/w02_new_blds.py",
-          "promptBrief": "옥상 사이렌 철탑과 진홍색 2연속 소방차 차고 셔터, 119 안전센터 현판과 민원 현관을 갖춘 소방청사.",
+          "promptBrief": "옥상 사이렌 철탑과 진홍색 2연속 소방차 차고 셔터, 선명한 버들소방서 간판과 민원 현관을 갖춘 소방청사.",
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "9994258cb594b545abac1f71f5e98c21a6910226123810d3253e3f84a81f5e8b",
+            "sheetBlob": "407dff19fa4a7c975bbac76f0a394e979afb9bbde2f5a0424f73a61654cb0d1a",
             "kitId": "mc-bld-kr-firestation"
-          }
-        },
-        {
-          "id": "mc-bld-kr-guardhouse",
-          "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-kr-guardhouse.png",
-          "width": 48,
-          "height": 64,
-          "pixelSha256": "9ce7a40f219c0685529dd78b992705df8f2ca51de44021096abbc5a0a7c00a95",
-          "fileSha256": "e7acba095c1c8bf12b7aab496315d167513b492a956529c258cad231c65bc201",
-          "generatorScript": "scripts/content/ogv2-urban-std/w01_redraw_blds.py",
-          "promptBrief": "슬레이트 처마 지붕과 코너 유리초소 창, 단정한 경비 명패와 택배 상자·안전고깔이 놓인 단지 경비실.",
-          "packRef": {
-            "tilesetId": "ts_ogv2-urban-std-v2",
-            "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "9994258cb594b545abac1f71f5e98c21a6910226123810d3253e3f84a81f5e8b",
-            "kitId": "mc-bld-kr-guardhouse"
-          }
-        },
-        {
-          "id": "mc-bld-kr-laundry",
-          "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-kr-laundry.png",
-          "width": 64,
-          "height": 96,
-          "pixelSha256": "c264920cc5cd9dbf6e3536eee36afeccdda28a4b77e902e7a81e311e643bb145",
-          "fileSha256": "40935057c4b63c8214690626d3c643272f1df361cb1729aadf55987097e386b6",
-          "generatorScript": "scripts/content/ogv2-urban-std/w01_redraw_blds.py",
-          "promptBrief": "평탄한 방수 파라펫 옥상과 적벽돌 2층 살림집, 청색 어닝 세탁·수선 간판과 셔츠 진열창이 밝은 상가.",
-          "packRef": {
-            "tilesetId": "ts_ogv2-urban-std-v2",
-            "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "9994258cb594b545abac1f71f5e98c21a6910226123810d3253e3f84a81f5e8b",
-            "kitId": "mc-bld-kr-laundry"
-          }
-        },
-        {
-          "id": "mc-bld-kr-lotto",
-          "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-kr-lotto.png",
-          "width": 64,
-          "height": 80,
-          "pixelSha256": "86e018a30047cb7a36544ef4afebf16aef189a98e5bd11c3a6e284e13771c877",
-          "fileSha256": "8228fa8c15f66c495ba63da9d72b72c3d17f6dc238a9ce3ee4ffbc735baa1ac2",
-          "generatorScript": "scripts/content/ogv2-urban-std/w01_redraw_blds.py",
-          "promptBrief": "파라펫 평지붕 실외기와 네잎클로버 남색·금색 복권 간판, 밝은 추첨 안내 진열창을 갖춘 단층 복권 판매점.",
-          "packRef": {
-            "tilesetId": "ts_ogv2-urban-std-v2",
-            "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "9994258cb594b545abac1f71f5e98c21a6910226123810d3253e3f84a81f5e8b",
-            "kitId": "mc-bld-kr-lotto"
-          }
-        },
-        {
-          "id": "mc-bld-kr-officetel-A",
-          "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-kr-officetel-A.png",
-          "width": 80,
-          "height": 144,
-          "pixelSha256": "de88e87467bf551791b402f27eab51781971a88395495bfd5370bf39b228439a",
-          "fileSha256": "c70885bf9308297122c5150ea965335b7c458a81ec9a37828b800ec7c2a346a0",
-          "generatorScript": "scripts/content/ogv2-urban-std/w01_redraw_blds.py",
-          "promptBrief": "은은한 하늘 반사광 복층유리 커튼월과 알루미늄 멀리언, 옥상 공조 설비·1층 화강석 로비를 갖춘 오피스텔.",
-          "packRef": {
-            "tilesetId": "ts_ogv2-urban-std-v2",
-            "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "9994258cb594b545abac1f71f5e98c21a6910226123810d3253e3f84a81f5e8b",
-            "kitId": "mc-bld-kr-officetel-A"
           }
         },
         {
@@ -14827,47 +14875,15 @@
           "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-kr-olive.png",
           "width": 64,
           "height": 96,
-          "pixelSha256": "fe96d4e2599bccca17af50d01d808b32afbd7a5e3e457ea882e820ec1d72926a",
-          "fileSha256": "c61f0a2544197acf78554b51652db761ed4e43f9782986d6e94b550ec2777c30",
+          "pixelSha256": "eff01933af475672aca09497b6ce8708765068e5cec95b3aa43f196e7a2ed287",
+          "fileSha256": "d700e6fd12960318d956838114702db3fb17f0d1964e60da79369f6e24fd970a",
           "generatorScript": "scripts/content/ogv2-urban-std/w02_new_blds.py",
-          "promptBrief": "차콜·민트그린 현대식 파사드와 화장품 진열대가 비치는 1층 통유리 쇼윈도, 2층 화분 테라스를 갖춘 뷰티 상가.",
+          "promptBrief": "차콜·민트그린 파사드와 또렷한 초록뷰티 한글 간판, 화장품 진열대가 비치는 1층 쇼윈도를 갖춘 상가.",
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "9994258cb594b545abac1f71f5e98c21a6910226123810d3253e3f84a81f5e8b",
+            "sheetBlob": "407dff19fa4a7c975bbac76f0a394e979afb9bbde2f5a0424f73a61654cb0d1a",
             "kitId": "mc-bld-kr-olive"
-          }
-        },
-        {
-          "id": "mc-bld-kr-sangga3-A",
-          "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-kr-sangga3-A.png",
-          "width": 80,
-          "height": 128,
-          "pixelSha256": "bc7633bb50d006785c3cfa96ffdcac987f8aa9e3324ed87842a39a64e6949843",
-          "fileSha256": "8aa12c33a3e50217e66bd85f5d1aadb57ffd2d6aec261d82f027da5727df5b25",
-          "generatorScript": "scripts/content/ogv2-urban-std/w01_redraw_blds.py",
-          "promptBrief": "적벽돌·화강석 멀리언 외벽과 절제된 3층 태권도·2층 한의원·1층 백반식당 간판, 따뜻한 1층 식당 진열창을 갖춘 근린상가.",
-          "packRef": {
-            "tilesetId": "ts_ogv2-urban-std-v2",
-            "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "9994258cb594b545abac1f71f5e98c21a6910226123810d3253e3f84a81f5e8b",
-            "kitId": "mc-bld-kr-sangga3-A"
-          }
-        },
-        {
-          "id": "mc-bld-kr-toilet",
-          "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-kr-toilet.png",
-          "width": 64,
-          "height": 64,
-          "pixelSha256": "8e2c4eb5fcac5400ed97e270be427d57543479fdb86203748dd6515dcc37365b",
-          "fileSha256": "d2cfeb5f43bc571c62138279f31ab92eb9f3cf8f82e4c1029702ea2533f2bff6",
-          "generatorScript": "scripts/content/ogv2-urban-std/w01_redraw_blds.py",
-          "promptBrief": "징크 채광 지붕과 따뜻한 삼나무 수직 루버 가림벽, 중앙 세면대와 절제된 남녀 픽토그램을 갖춘 공원 화장실.",
-          "packRef": {
-            "tilesetId": "ts_ogv2-urban-std-v2",
-            "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "9994258cb594b545abac1f71f5e98c21a6910226123810d3253e3f84a81f5e8b",
-            "kitId": "mc-bld-kr-toilet"
           }
         },
         {
@@ -14875,15 +14891,95 @@
           "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-kr-vet.png",
           "width": 64,
           "height": 96,
-          "pixelSha256": "de347511698e71ac8991fc0af9326d2bc84b5b65bea42534bf6e591e7312df69",
-          "fileSha256": "97e84e0dc3abd0362cbc26feb21188a2b8069a32c2b3ae6eb0bd2fc23f52e9a8",
+          "pixelSha256": "f4769516e73b58acc5448eea6a28ab71a7c6dfbdc65a0e3b66c46eb20795ada4",
+          "fileSha256": "e8120715f043718679978553edfc48022c8db5b5f0c66d01dc8a292866492e09",
           "generatorScript": "scripts/content/ogv2-urban-std/w02_new_blds.py",
-          "promptBrief": "크림 라임스톤·세이지그린 외벽과 발바닥 엠블럼 동물병원 간판, 채광 좋은 1층 대기실 창을 갖춘 동물병원.",
+          "promptBrief": "크림 라임스톤·세이지그린 외벽과 큼직한 동물병원 한글 간판, 채광 좋은 1층 대기실 창을 갖춘 동물병원.",
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "9994258cb594b545abac1f71f5e98c21a6910226123810d3253e3f84a81f5e8b",
+            "sheetBlob": "407dff19fa4a7c975bbac76f0a394e979afb9bbde2f5a0424f73a61654cb0d1a",
             "kitId": "mc-bld-kr-vet"
+          }
+        },
+        {
+          "id": "mc-bld-low3-A",
+          "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-low3-A.png",
+          "width": 96,
+          "height": 128,
+          "pixelSha256": "2494e57783044c25fc3e694a77b923678f0d89f4ca3fda4433cf7f2b99238f33",
+          "fileSha256": "6d9e0889a58e95a25373035d67cc1dc21d6f98ad0ce71fed55d0f05d482e5eb3",
+          "generatorScript": "scripts/content/ogv2-urban-std/w05_legacy_lowmid_blds.py",
+          "promptBrief": "파란 물탱크 방수 옥상과 화분 난간 살림집 창, 황토색 동네빵집 간판과 베이커리 진열창 상가주택.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-urban-std-v2",
+            "assetId": "tex_ogv2-urban-std-v2",
+            "sheetBlob": "407dff19fa4a7c975bbac76f0a394e979afb9bbde2f5a0424f73a61654cb0d1a",
+            "kitId": "mc-bld-low3-A"
+          }
+        },
+        {
+          "id": "mc-bld-mid4-C",
+          "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-mid4-C.png",
+          "width": 96,
+          "height": 144,
+          "pixelSha256": "6314c96a42ebcda6ad79debd4829365ce021e2b8a95461b525d44cc0195cd201",
+          "fileSha256": "0521c46f8d16ae1abe2a363ba5733a3ed6e430d1a31139b39f779c2019c36a94",
+          "generatorScript": "scripts/content/ogv2-urban-std/w06_legacy_midhigh_blds.py",
+          "promptBrief": "스테인리스 물탱크 옥상과 4층 커튼월 창, 청록색 제일약국 간판과 밝은 조제실 진열창 복합빌딩.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-urban-std-v2",
+            "assetId": "tex_ogv2-urban-std-v2",
+            "sheetBlob": "407dff19fa4a7c975bbac76f0a394e979afb9bbde2f5a0424f73a61654cb0d1a",
+            "kitId": "mc-bld-mid4-C"
+          }
+        },
+        {
+          "id": "mc-bld-office-A",
+          "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-office-A.png",
+          "width": 96,
+          "height": 112,
+          "pixelSha256": "730287ca5ae4f84a7251e68e57983d5db97e843193fb4ab26dd58026ed8a9194",
+          "fileSha256": "d1e9c6ef29105daeb7fc050800c0c9ea5c76fc2324ed319e0956496c3f8f582b",
+          "generatorScript": "scripts/content/ogv2-urban-std/w05_legacy_lowmid_blds.py",
+          "promptBrief": "옥탑 공조기 옥상과 멀리언 커튼월 창, 남색 세무회계 간판과 석재 로비 현관을 갖춘 3층 사무빌딩.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-urban-std-v2",
+            "assetId": "tex_ogv2-urban-std-v2",
+            "sheetBlob": "407dff19fa4a7c975bbac76f0a394e979afb9bbde2f5a0424f73a61654cb0d1a",
+            "kitId": "mc-bld-office-A"
+          }
+        },
+        {
+          "id": "mc-bld-office-wide-C",
+          "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-office-wide-C.png",
+          "width": 128,
+          "height": 176,
+          "pixelSha256": "54bf195e46bd2356f32bb9fbd08207d5c33d25027b231d3c30dcde8c88793c7f",
+          "fileSha256": "fc3239da3577c6d32fcaabb2547cd0d70a9a91f8527fc29b62b1e36b6df23357",
+          "generatorScript": "scripts/content/ogv2-urban-std/w06_legacy_midhigh_blds.py",
+          "promptBrief": "쌍둥이 냉각탑 옥상과 화강석 수직 피어 4분할 복층유리 커튼월, 대한빌딩 석재 콜로네이드 본사 사옥.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-urban-std-v2",
+            "assetId": "tex_ogv2-urban-std-v2",
+            "sheetBlob": "407dff19fa4a7c975bbac76f0a394e979afb9bbde2f5a0424f73a61654cb0d1a",
+            "kitId": "mc-bld-office-wide-C"
+          }
+        },
+        {
+          "id": "mc-bld-shop-A",
+          "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-shop-A.png",
+          "width": 80,
+          "height": 112,
+          "pixelSha256": "a5e921de4e40cabeff662850f0f8cf7a0ff9894e331e323be6e1e68da342b21a",
+          "fileSha256": "c7862f5a63a67f2b39b3a5a0d06d550c879be26767f77abc79264b60ced01552",
+          "generatorScript": "scripts/content/ogv2-urban-std/w05_legacy_lowmid_blds.py",
+          "promptBrief": "채광창 석재 옥상과 버건디·아이보리 의류잡화 간판, 마네킹 쇼윈도를 갖춘 2층 상점.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-urban-std-v2",
+            "assetId": "tex_ogv2-urban-std-v2",
+            "sheetBlob": "407dff19fa4a7c975bbac76f0a394e979afb9bbde2f5a0424f73a61654cb0d1a",
+            "kitId": "mc-bld-shop-A"
           }
         },
         {
@@ -14898,7 +14994,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "9994258cb594b545abac1f71f5e98c21a6910226123810d3253e3f84a81f5e8b",
+            "sheetBlob": "407dff19fa4a7c975bbac76f0a394e979afb9bbde2f5a0424f73a61654cb0d1a",
             "kitId": "mc-prop-kr-bongo-white-l"
           }
         },
@@ -14914,7 +15010,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "9994258cb594b545abac1f71f5e98c21a6910226123810d3253e3f84a81f5e8b",
+            "sheetBlob": "407dff19fa4a7c975bbac76f0a394e979afb9bbde2f5a0424f73a61654cb0d1a",
             "kitId": "mc-prop-kr-cherry-spring"
           }
         },
@@ -14930,7 +15026,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "9994258cb594b545abac1f71f5e98c21a6910226123810d3253e3f84a81f5e8b",
+            "sheetBlob": "407dff19fa4a7c975bbac76f0a394e979afb9bbde2f5a0424f73a61654cb0d1a",
             "kitId": "mc-prop-kr-city-bus-r"
           }
         },
@@ -14946,7 +15042,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "9994258cb594b545abac1f71f5e98c21a6910226123810d3253e3f84a81f5e8b",
+            "sheetBlob": "407dff19fa4a7c975bbac76f0a394e979afb9bbde2f5a0424f73a61654cb0d1a",
             "kitId": "mc-prop-kr-ginkgo-autumn"
           }
         },
@@ -14962,7 +15058,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "9994258cb594b545abac1f71f5e98c21a6910226123810d3253e3f84a81f5e8b",
+            "sheetBlob": "407dff19fa4a7c975bbac76f0a394e979afb9bbde2f5a0424f73a61654cb0d1a",
             "kitId": "mc-prop-kr-sedan-black-l"
           }
         },
@@ -14978,7 +15074,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "9994258cb594b545abac1f71f5e98c21a6910226123810d3253e3f84a81f5e8b",
+            "sheetBlob": "407dff19fa4a7c975bbac76f0a394e979afb9bbde2f5a0424f73a61654cb0d1a",
             "kitId": "mc-prop-kr-sedan-gray-nose"
           }
         },
@@ -14994,7 +15090,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "9994258cb594b545abac1f71f5e98c21a6910226123810d3253e3f84a81f5e8b",
+            "sheetBlob": "407dff19fa4a7c975bbac76f0a394e979afb9bbde2f5a0424f73a61654cb0d1a",
             "kitId": "mc-prop-kr-sedan-white-r"
           }
         },
@@ -15010,7 +15106,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "9994258cb594b545abac1f71f5e98c21a6910226123810d3253e3f84a81f5e8b",
+            "sheetBlob": "407dff19fa4a7c975bbac76f0a394e979afb9bbde2f5a0424f73a61654cb0d1a",
             "kitId": "mc-prop-kr-street-ginkgo-s"
           }
         },
@@ -15026,7 +15122,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "9994258cb594b545abac1f71f5e98c21a6910226123810d3253e3f84a81f5e8b",
+            "sheetBlob": "407dff19fa4a7c975bbac76f0a394e979afb9bbde2f5a0424f73a61654cb0d1a",
             "kitId": "mc-prop-kr-street-pine"
           }
         },
@@ -15042,7 +15138,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "9994258cb594b545abac1f71f5e98c21a6910226123810d3253e3f84a81f5e8b",
+            "sheetBlob": "407dff19fa4a7c975bbac76f0a394e979afb9bbde2f5a0424f73a61654cb0d1a",
             "kitId": "mc-prop-kr-street-zelkova-s"
           }
         },
@@ -15058,7 +15154,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "9994258cb594b545abac1f71f5e98c21a6910226123810d3253e3f84a81f5e8b",
+            "sheetBlob": "407dff19fa4a7c975bbac76f0a394e979afb9bbde2f5a0424f73a61654cb0d1a",
             "kitId": "mc-prop-kr-suv-navy-l"
           }
         },
@@ -15074,7 +15170,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "9994258cb594b545abac1f71f5e98c21a6910226123810d3253e3f84a81f5e8b",
+            "sheetBlob": "407dff19fa4a7c975bbac76f0a394e979afb9bbde2f5a0424f73a61654cb0d1a",
             "kitId": "mc-prop-kr-taxi-orange-nose"
           }
         },
@@ -15090,7 +15186,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "9994258cb594b545abac1f71f5e98c21a6910226123810d3253e3f84a81f5e8b",
+            "sheetBlob": "407dff19fa4a7c975bbac76f0a394e979afb9bbde2f5a0424f73a61654cb0d1a",
             "kitId": "mc-prop-kr-taxi-orange-r"
           }
         },
@@ -15106,7 +15202,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "9994258cb594b545abac1f71f5e98c21a6910226123810d3253e3f84a81f5e8b",
+            "sheetBlob": "407dff19fa4a7c975bbac76f0a394e979afb9bbde2f5a0424f73a61654cb0d1a",
             "kitId": "mc-prop-kr-zelkova-a"
           }
         }

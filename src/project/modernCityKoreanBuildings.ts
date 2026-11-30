@@ -24,7 +24,7 @@ export function koreanBuildingCatalog(pal: MCPalette): KRCand[] {
       out.push({ id, type: `kr-${rawType}`, tier: (tag("tier:") as KRTier | undefined) ?? "medium", w: kit.width, h: kit.height, name: kit.name ?? rawType, ...(program ? { program } : {}) });
       continue;
     }
-    const m = /^mc-bld-(.+?)-[A-C](?:-.+)?$/.exec(id); if (!m) continue;
+    const m = /^mc-bld-(.+?)-[A-C]$/.exec(id); if (!m) continue;
     const type = m[1]!;
     const tier = (Object.keys(D.oldTier) as KRTier[]).find((t) => D.oldTier[t]!.includes(type)); if (!tier) continue;
     const info = MC_BUILDING_TYPES[type];
@@ -67,7 +67,8 @@ export function fillBuildingRow(b: Board, r: () => number, cat: readonly KRCand[
     }
     if (!chosen) {
       const rem = x1 - x + 1;
-      const weight = (c: KRCand): number => {
+      const weight = (c: KRCand, onlyKr: boolean): number => {
+        if (onlyKr && !c.type.startsWith("kr-")) return 0;
         if ((c.type === prev?.type && !mix.repeat) || !usable(c, x)) return 0;
         if (mix.only ? !mix.only.includes(c.type) : mix.avoid?.includes(c.type)) return 0;
         let w = mix.tiers[c.tier] ?? 0; if (w <= 0) return 0;
@@ -79,8 +80,10 @@ export function fillBuildingRow(b: Board, r: () => number, cat: readonly KRCand[
         const left = rem - c.w - (mix.space ?? 0);
         return w * (left === 0 ? 2.5 : left > 0 && left <= 2 ? 1.5 : left <= 4 ? 0.2 : 1); // 남는 1~2칸은 골목 틈이 된다 — 3~4칸은 어정쩡하다
       };
-      let sameH = 0; let ws = cat.map(weight), total = ws.reduce((a, c) => a + c, 0);
-      if (total <= 0) { sameH = 0.5; ws = cat.map(weight); total = ws.reduce((a, c) => a + c, 0); }
+      let sameH = 0, ws = cat.map((c) => weight(c, true)), total = ws.reduce((a, c) => a + c, 0);
+      if (total <= 0) { sameH = 0.5; ws = cat.map((c) => weight(c, true)); total = ws.reduce((a, c) => a + c, 0); }
+      if (total <= 0) { sameH = 0; ws = cat.map((c) => weight(c, false)); total = ws.reduce((a, c) => a + c, 0); }
+      if (total <= 0) { sameH = 0.5; ws = cat.map((c) => weight(c, false)); total = ws.reduce((a, c) => a + c, 0); }
       if (total <= 0) break;
       let t = r() * total;
       chosen = cat[ws.findIndex((w) => (t -= w) < 0)] ?? cat[ws.findIndex((w) => w > 0)]!;

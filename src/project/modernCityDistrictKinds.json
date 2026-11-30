@@ -297,7 +297,14 @@
     "kr-olive",
     "kr-vet",
     "kr-bookcafe",
-    "kr-firestation"
+    "kr-firestation",
+    "kr-hospital",
+    "kr-terminal",
+    "kr-subway",
+    "kr-gucheong",
+    "kr-cinema",
+    "kr-elementary",
+    "kr-factory"
    ],
    "limit": 4,
    "space": 0,
@@ -496,7 +503,7 @@
  "lots": {
   "parking": {
    "w": [
-    7,
+    8,
     10
    ]
   },

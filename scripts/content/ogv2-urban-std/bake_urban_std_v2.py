@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
-"""object-gen-v2 Urban Standard Batch (24 Korean City Sprites) pack & bundle baker.
+"""object-gen-v2 Urban Standard v2.1 Pack & Bundle Baker (30 Carbon Medium Sprites + 6 Phase 1 Restorations).
 
 Includes:
-  - 6 Redrawn Korean urban buildings (replacing weakest Phase 1 sprites in-place)
-  - 4 New Korean urban buildings (mc-bld-kr-olive, vet, bookcafe, firestation)
+  - Restores the 6 Phase 1 Korean buildings (sangga3-A, officetel-A, laundry, guardhouse, toilet, lotto)
+    to their crisp bold-sign Phase 1 originals in-place.
+  - 4 Bold-sign New Korean urban buildings (mc-bld-kr-olive, vet, bookcafe, firestation)
+  - 12 Carbon Medium replacement urban buildings replacing flat signless legacy boxes
+    (conv-A, conv-B, cafe-A, shop-A, office-A, low3-A, bank-A, mid4-C, hospital-A, apt-balcony-A, hotel-A, office-wide-C)
+    allocated on dedicated pinned tile IDs so legacy raw tile IDs (629..2917) remain untouched.
   - 8 Standardized Korean city vehicles (car-side 4x2, truck-side 5x2, bus-side 6x2, car-nose 2x3)
   - 6 Clustered Keyaki-standard Korean street trees (tree-boulevard 3x4, tree-sidewalk 2x3)
 
@@ -18,7 +22,6 @@ from __future__ import annotations
 import json
 import math
 import re
-import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -51,38 +54,64 @@ WAIVER_BATCH_ID = "owner-ogv2-urban-std-v2-2026-11-30"
 T = 16
 ENGLISH_WORD_RE = re.compile(r"[A-Za-z]{2,}")
 
-# 1) 6 Redrawn Phase 1 Korean Buildings (in-place replacement)
-# (id, w, h, tier, program_or_none, door_dx, door_w, roof_empty, ko, desc)
-REDRAW_BUILDINGS: list[tuple[str, int, int, str, str | None, int, int, bool, str, str]] = [
+# 0) 6 Restored Phase 1 Korean Buildings (restored from P1_DIR originals!)
+RESTORE_PHASE1_BUILDINGS: list[tuple[str, int, int, str, str | None, int, int, bool, str, str]] = [
     ("mc-bld-kr-sangga3-A", 5, 8, "medium", "mc_restaurant", 2, 1, False, "한국 3층 태권도·한의원·백반 상가",
-     "적벽돌·화강석 멀리언 외벽과 절제된 3층 태권도·2층 한의원·1층 백반식당 간판, 따뜻한 1층 식당 진열창을 갖춘 근린상가."),
+     "파란 물탱크 옥상과 3층 태권도·2층 한의원·1층 백반식당 가로·돌출간판이 걸린 근린상가."),
     ("mc-bld-kr-officetel-A", 5, 9, "large", "mc_officetel", 2, 1, False, "한국 유리 커튼월 오피스텔 1호",
-     "은은한 하늘 반사광 복층유리 커튼월과 알루미늄 멀리언, 옥상 공조 설비·1층 화강석 로비를 갖춘 오피스텔."),
+     "냉각탑·옥탑 기계실과 청회색 복층유리 커튼월, 1층 화강석 로비를 갖춘 6층 오피스텔."),
     ("mc-bld-kr-laundry", 4, 6, "small", "mc_laundry", 1, 2, True, "한국 2층 동네 세탁·수선 상가",
-     "평탄한 방수 파라펫 옥상과 적벽돌 2층 살림집, 청색 어닝 세탁·수선 간판과 셔츠 진열창이 밝은 상가."),
+     "옥상 기물을 얹을 수 있는 평탄한 녹색 방수 옥상과 1층 다림질 옷걸이 창·세탁수선 간판 상가."),
     ("mc-bld-kr-guardhouse", 3, 4, "small", None, 1, 1, False, "한국 아파트 단지 경비실",
-     "슬레이트 처마 지붕과 코너 유리초소 창, 단정한 경비 명패와 택배 상자·안전고깔이 놓인 단지 경비실."),
+     "슬래브 지붕 실외기와 3면 유리창·택배 상자 더미·라바콘이 놓인 단지 경비초소."),
     ("mc-bld-kr-toilet", 4, 4, "small", None, 1, 2, False, "한국 공원 목재루버 공중화장실",
-     "징크 채광 지붕과 따뜻한 삼나무 수직 루버 가림벽, 중앙 세면대와 절제된 남녀 픽토그램을 갖춘 공원 화장실."),
-    ("mc-bld-kr-lotto", 4, 5, "small", "mc_konbini", 2, 1, False, "한국 단층 명당 복권방 상가",
-     "파라펫 평지붕 실외기와 네잎클로버 남색·금색 복권 간판, 밝은 추첨 안내 진열창을 갖춘 단층 복권 판매점."),
+     "징크 평지붕 채광창과 적벽돌 남녀 안내 표지, 중앙 원목 루버 가림벽을 갖춘 현대식 공중화장실."),
+    ("mc-bld-kr-lotto", 4, 5, "small", "mc_konbini", 1, 2, False, "한국 단층 명당 복권방 상가",
+     "네잎클로버 로고와 1등 당첨 안내문, 남색·황금색 명당복권방 간판이 달린 단층 복권 판매점."),
 ]
 
-# 2) 4 Brand-New Korean Urban Buildings
+# 1) 4 Brand-New Korean Urban Buildings (with bold 9x10 Hangul fascia signs)
 NEW_BUILDINGS: list[tuple[str, int, int, str, str | None, int, int, bool, str, str]] = [
-    ("mc-bld-kr-olive", 4, 6, "small", "mc_olive_daiso", 1, 2, False, "한국 2층 뷰티·생활용품 드러그스토어 상가",
-     "차콜·민트그린 현대식 파사드와 화장품 진열대가 비치는 1층 통유리 쇼윈도, 2층 화분 테라스를 갖춘 뷰티 상가."),
+    ("mc-bld-kr-olive", 4, 6, "small", "mc_olive_daiso", 1, 2, False, "한국 2층 초록뷰티 드러그스토어 상가",
+     "차콜·민트그린 파사드와 또렷한 초록뷰티 한글 간판, 화장품 진열대가 비치는 1층 쇼윈도를 갖춘 상가."),
     ("mc-bld-kr-vet", 4, 6, "small", "mc_clinic", 1, 2, False, "한국 2층 우리동물병원 상가",
-     "크림 라임스톤·세이지그린 외벽과 발바닥 엠블럼 동물병원 간판, 채광 좋은 1층 대기실 창을 갖춘 동물병원."),
-    ("mc-bld-kr-bookcafe", 5, 7, "medium", "mc_library", 2, 1, False, "한국 3층 동네 독립서점·북카페 빌딩",
-     "목재 루프탑 테라스와 적벽돌·월넛 원목 외벽, 창문 너머 황금빛 서가가 비치는 3층 독립서점 북카페."),
-    ("mc-bld-kr-firestation", 6, 7, "medium", "mc_fire_station", 4, 1, False, "한국 119 안전센터 소방서 청사",
-     "옥상 사이렌 철탑과 진홍색 2연속 소방차 차고 셔터, 119 안전센터 현판과 민원 현관을 갖춘 소방청사."),
+     "크림 라임스톤·세이지그린 외벽과 큼직한 동물병원 한글 간판, 채광 좋은 1층 대기실 창을 갖춘 동물병원."),
+    ("mc-bld-kr-bookcafe", 5, 7, "medium", "mc_library", 2, 1, False, "한국 3층 별숲서점 독립북카페 빌딩",
+     "목재 루프탑 테라스와 적벽돌·월넛 외벽, 또렷한 별숲서점 간판과 황금빛 서가가 비치는 3층 북카페."),
+    ("mc-bld-kr-firestation", 6, 7, "medium", "mc_fire_station", 4, 1, False, "한국 버들소방서 119 안전센터 청사",
+     "옥상 사이렌 철탑과 진홍색 2연속 소방차 차고 셔터, 선명한 버들소방서 간판과 민원 현관을 갖춘 소방청사."),
+]
+
+# 2) 12 Carbon Medium Replacements for Flat Signless Legacy Buildings
+# (id, w, h, door_dx, door_w, pack_ko, desc)
+LEGACY_REPLACE_BUILDINGS: list[tuple[str, int, int, int, int, str, str]] = [
+    ("mc-bld-conv-A", 5, 5, 1, 3, "현대 도심 24시 편의점 상가 1호",
+     "3/4 파라펫 실외기 옥상과 청색·호박색 편의점 한글 간판, 음료 쇼케이스가 밝은 단층 편의점."),
+    ("mc-bld-conv-B", 5, 5, 1, 3, "현대 동네 우리마트 편의점 상가 2호",
+     "녹색 우레탄 방수 옥상과 진녹색·금색 우리마트 한글 간판, 청과·스낵 진열창을 갖춘 단층 마트."),
+    ("mc-bld-cafe-A", 5, 6, 1, 3, "현대 2층 적벽돌 커피공방 카페",
+     "로스터 연통 옥상과 2층 아치 라운지창, 원목 커피공방 간판과 줄무늬 어닝을 갖춘 2층 카페."),
+    ("mc-bld-shop-A", 5, 7, 2, 1, "현대 2층 의류잡화 편집숍 상가",
+     "채광창 석재 옥상과 버건디·아이보리 의류잡화 간판, 마네킹 쇼윈도를 갖춘 2층 상점."),
+    ("mc-bld-office-A", 6, 7, 2, 2, "현대 3층 화강석 세무회계 오피스",
+     "옥탑 공조기 옥상과 멀리언 커튼월 창, 남색 세무회계 간판과 석재 로비 현관을 갖춘 3층 사무빌딩."),
+    ("mc-bld-low3-A", 6, 8, 2, 2, "현대 3층 동네빵집 적벽돌 상가주택",
+     "파란 물탱크 방수 옥상과 화분 난간 살림집 창, 황토색 동네빵집 간판과 베이커리 진열창 상가주택."),
+    ("mc-bld-bank-A", 7, 8, 2, 3, "현대 3층 화강석 열주 중앙은행 지점",
+     "채광창 석재 옥상과 수직 열주 외벽, 코발트색 중앙은행 간판과 자동화코너를 갖춘 은행 빌딩."),
+    ("mc-bld-mid4-C", 6, 9, 2, 2, "현대 4층 청록 스팬드럴 제일약국 빌딩",
+     "스테인리스 물탱크 옥상과 4층 커튼월 창, 청록색 제일약국 간판과 밝은 조제실 진열창 복합빌딩."),
+    ("mc-bld-hospital-A", 7, 10, 2, 3, "현대 5층 팔각 헬리패드 시민병원 본관",
+     "노란 안전링 팔각 헬리패드 옥상과 청결한 병동 창, 청록 시민병원 간판과 응급 캐노피 종합병원."),
+    ("mc-bld-apt-balcony-A", 6, 11, 2, 2, "현대 7층 샌드스톤 발코니 주거 아파트",
+     "태양광·엘리베이터 옥탑 지붕과 입체 난간·실외기 발코니, 105동 명패와 화강석 필로티 현관 아파트."),
+    ("mc-bld-hotel-A", 7, 11, 2, 3, "현대 7층 부티크 서울호텔 본관",
+     "루프탑 라운지 데크와 따뜻한 객실 조명이 비치는 석재 외벽, 버건디 서울호텔 캐노피 호텔 빌딩."),
+    ("mc-bld-office-wide-C", 8, 11, 3, 2, "현대 7층 커튼월 대한빌딩 대형 오피스",
+     "쌍둥이 냉각탑 옥상과 화강석 수직 피어 4분할 복층유리 커튼월, 대한빌딩 석재 콜로네이드 본사 사옥."),
 ]
 
 # 3) 8 Standardized City Vehicles + 6 Keyaki-Standard Street Trees
-# (id, gate_kind, mode, urban_class, w, h, extra_tags, ko, desc)
-# Sets use sangga/office/campus/station/market/river (excluding apt) so apt-complex seed 7 PRNG stays 100% invariant.
 URBAN_PROPS: list[tuple[str, str, str, str, int, int, list[str], str, str]] = [
     ("mc-prop-kr-sedan-white-r", "structure", "solid_all", "car-side", 4, 2, ["slot:parked", "set:sangga", "max:4"],
      "한국 흰색 중형 승용차(오른쪽 향함)", "파노라마 선루프와 알로이 휠을 갖춘 4×2 표준 규격 흰색 중형 세단."),
@@ -124,7 +153,7 @@ def assert_no_pure_black(im: Image.Image, label: str) -> None:
 
 def pack_batch() -> None:
     items = []
-    for bid, w, h, tier, prog, *_r, ko, desc in REDRAW_BUILDINGS + NEW_BUILDINGS:
+    for bid, w, h, tier, prog, *_r, ko, desc in NEW_BUILDINGS:
         assert not ENGLISH_WORD_RE.search(ko), f"ASCII word in {ko}"
         tags = ["country:kr", f"tier:{tier}", "한국", "건물"]
         if prog:
@@ -137,6 +166,19 @@ def pack_batch() -> None:
             "h": h,
             "block": [[x, y] for y in range(1, h) for x in range(w)],
             "tags": tags,
+            "words": [ko, bid],
+            "description": desc,
+        })
+    for bid, w, h, _dx, _dw, ko, desc in LEGACY_REPLACE_BUILDINGS:
+        assert not ENGLISH_WORD_RE.search(ko), f"ASCII word in {ko}"
+        items.append({
+            "id": bid,
+            "name": ko,
+            "type": "building",
+            "w": w,
+            "h": h,
+            "block": [[x, y] for y in range(1, h) for x in range(w)],
+            "tags": ["modern-city", "건물"],
             "words": [ko, bid],
             "description": desc,
         })
@@ -169,11 +211,11 @@ def pack_batch() -> None:
             "words": [ko, pid],
             "description": desc,
         })
-    assert len(items) == 24, len(items)
+    assert len(items) == 30, len(items)
     spec = {
         "packId": "ogv2-urban-std-v2",
-        "title": "한국 도시 스탠다드 24종 (저품질 건물 재작화 6·신규 건물 4·표준 차량 8·군집 가로수 6)",
-        "summary": "Carbon Medium 1-pass 3/4 Korean urban standard buildings, standardized vehicles & clustered street trees (24 sprites)",
+        "title": "한국·현대 도시 스탠다드 30종 (구형 평면 건물 교체 12·신규 건물 4·표준 차량 8·군집 가로수 6)",
+        "summary": "Carbon Medium 1-pass 3/4 urban buildings with bold Korean signage, standardized vehicles & clustered street trees (30 sprites)",
         "model": "gemini-4-carbon (thought_level: medium)",
         "license": "CC0",
         "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
@@ -190,26 +232,32 @@ def pack_batch() -> None:
 
 def all_manifest_entries() -> list[tuple[Path, str, str]]:
     out: list[tuple[Path, str, str]] = []
-    for bid, w, h, *_r in REDRAW_BUILDINGS + NEW_BUILDINGS:
+    for bid, w, h, *_r in NEW_BUILDINGS:
         p = PIECES_DIR / f"{bid}.png"
         im = Image.open(p).convert("RGBA")
         assert im.size == (w * T, h * T), f"{bid}: {im.size}"
         assert_no_pure_black(im, bid)
         out.append((p, "structure", f"modern_city/ogv2_urban_std_blds/{bid}"))
+    for bid, w, h, *_r in LEGACY_REPLACE_BUILDINGS:
+        p = PIECES_DIR / f"{bid}.png"
+        im = Image.open(p).convert("RGBA")
+        assert im.size == (w * T, h * T), f"{bid}: {im.size}"
+        assert_no_pure_black(im, bid)
+        out.append((p, "structure", f"modern_city/ogv2_urban_std_legacy_replace/{bid}"))
     for pid, gk, _mode, _ucls, w, h, *_r in URBAN_PROPS:
         p = PIECES_DIR / f"{pid}.png"
         im = Image.open(p).convert("RGBA")
         assert im.size == (w * T, h * T), f"{pid}: {im.size}"
         assert_no_pure_black(im, pid)
         out.append((p, gk, f"modern_city/ogv2_urban_std_props/{pid}"))
-    assert len(out) == 24, len(out)
+    assert len(out) == 30, len(out)
     return out
 
 
 def write_manifest() -> None:
     items = [{"png": str(p.relative_to(ROOT)), "kind": gk, "label": lbl} for p, gk, lbl in all_manifest_entries()]
     MANIFEST_PATH.write_text(json.dumps({
-        "note": f"object-gate owner-waive manifest for {WAIVER_BATCH_ID} (Urban Standard 24 sprites: 6 redrawn KR buildings + 4 new KR buildings + 8 vehicles + 6 trees).",
+        "note": f"object-gate owner-waive manifest for {WAIVER_BATCH_ID} (Urban Standard 30 sprites: 12 legacy flat-box replacements + 4 new KR buildings + 8 vehicles + 6 trees).",
         "items": items,
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote manifest ({len(items)} items) -> {MANIFEST_PATH}")
@@ -224,6 +272,14 @@ def check_gate() -> tuple[list[str], list[tuple[str, str]]]:
             opened.append(lbl)
         else:
             blocked.append((lbl, why))
+    # Also verify the 6 restored Phase 1 originals still open cleanly under Phase 1 waiver
+    for bid, w, h, *_r in RESTORE_PHASE1_BUILDINGS:
+        p = P1_DIR / f"{bid}.png"
+        im = Image.open(p).convert("RGBA")
+        assert im.size == (w * T, h * T), f"phase1 {bid}: {im.size}"
+        why = OG.refusal(im, kind="structure", context="bundle")
+        if why is not None:
+            blocked.append((f"phase1/{bid}", why))
     return opened, blocked
 
 
@@ -238,7 +294,8 @@ def bake(dry: bool = False) -> None:
     p2_own = json.loads(P2_OWN_PATH.read_text(encoding="utf-8")) if P2_OWN_PATH.exists() else {"version": 1, "cells": {}}
     own = json.loads(OWN_PATH.read_text(encoding="utf-8")) if OWN_PATH.exists() else {"version": 1, "cells": {}}
 
-    # Reject duplicate/conflicting tile ID ownership across own, p2_own, and pins BEFORE any write
+    # Drop obsolete ogv2kr:bld:mc-bld-kr-{sangga3-A,officetel-A,laundry,guardhouse,toilet,lotto} duplicates from own
+    # if they matched p2_own, while keeping them valid across maps.
     tid_owner: dict[int, str] = {}
     key_tid: dict[str, int] = {}
     for map_label, cell_map in (("own", own.get("cells", {})), ("p2_own", p2_own.get("cells", {})), ("pins", pins.get("cells", {}))):
@@ -252,12 +309,6 @@ def bake(dry: bool = False) -> None:
             if prev_key is not None and prev_key != pk:
                 raise SystemExit(f"Tile ID {tid_i} is owned by multiple keys ({prev_key!r} vs {pk!r} in {map_label})")
             tid_owner[tid_i] = pk
-
-    # Sync the 6 redrawn buildings into ogv2-phase1-kr-blds/pieces so phase1 stays consistent too
-    if not dry:
-        for bid, *_r in REDRAW_BUILDINGS:
-            shutil.copy2(PIECES_DIR / f"{bid}.png", P1_DIR / f"{bid}.png")
-        subprocess.run(["python3", str(ROOT / "scripts" / "content" / "ogv2-phase1" / "pack_phase1.py")], cwd=ROOT, check=True)
 
     cols = ts["tilesPerRow"]
     assert cols == 48, cols
@@ -274,6 +325,7 @@ def bake(dry: bool = False) -> None:
 
     mine: dict[int, tuple[Image.Image, dict, str, dict | None]] = {}
     new_kits: list[dict] = []
+    existing_kits_by_id = {k["id"]: k for k in ts.get("structureKits", [])}
 
     def alloc_slot(pin_key: str, cell_im: Image.Image, pass_obj: dict, prio: str, meta_obj: dict) -> int:
         nonlocal count
@@ -293,19 +345,108 @@ def bake(dry: bool = False) -> None:
         mine[tid] = (cell_im, pass_obj, prio, meta_obj)
         return tid
 
-    # 1) 6 Redrawn + 4 New Korean Buildings
-    for bid, w, h, tier, prog, door_dx, door_w, roof_empty, ko, desc in REDRAW_BUILDINGS + NEW_BUILDINGS:
-        assert not ENGLISH_WORD_RE.search(ko), f"ASCII word in {ko}"
+    # 0) Restore 6 Phase 1 Korean Buildings + Bake 4 New Korean Buildings
+    for src_dir, bld_list, batch_tag in (
+        (P1_DIR, RESTORE_PHASE1_BUILDINGS, "owner-ogv2-phase2-kr-complete-2026-11-29"),
+        (PIECES_DIR, NEW_BUILDINGS, WAIVER_BATCH_ID),
+    ):
+        for bid, w, h, tier, prog, door_dx, door_w, roof_empty, ko, desc in bld_list:
+            assert not ENGLISH_WORD_RE.search(ko), f"ASCII word in {ko}"
+            im = Image.open(src_dir / f"{bid}.png").convert("RGBA")
+            krows = []
+            for ry in range(h):
+                ups = []
+                for rx in range(w):
+                    pin_key = f"ogv2kr:bld:{bid}:{rx},{ry}"
+                    cell = im.crop((rx * T, ry * T, rx * T + T, ry * T + T))
+                    if not cell.getbbox():
+                        old_tid = p2_own["cells"].get(pin_key) or own["cells"].get(pin_key)
+                        if old_tid is not None:
+                            mine[old_tid] = (Image.new("RGBA", (T, T), (0, 0, 0, 0)), PASS, "lower", None)
+                        ups.append(-1)
+                        continue
+                    tid = alloc_slot(
+                        pin_key,
+                        cell,
+                        SOLID,
+                        "upper",
+                        {
+                            "label": f"{ko} ({rx},{ry})",
+                            "description": f"{desc} (3/4 관문 미통과 — 오너 면제 {batch_tag})",
+                            "role": "building",
+                            "passage": "solid",
+                            "defaultLayer": "upper",
+                            "tags": ["modern-city", "building", "country:kr", ko],
+                            "source": "bundled-default",
+                            "confidence": "high",
+                            "repeatability": "fixed",
+                            "layerBacking": "none",
+                        },
+                    )
+                    ups.append(tid)
+                krows.append({"tiles": [-1] * w, "upperTiles": ups})
+
+            tags = ["modern-city", "building", "country:kr", f"tier:{tier}", ko]
+            if prog:
+                tags.append(f"program:{prog}")
+            if roof_empty:
+                tags.append("roof:empty")
+
+            ai_obj: dict = {
+                "description": f"{ko} {w}×{h}칸. {desc} — 3/4 관문 미통과 — 오너 면제({batch_tag}).",
+                "placementRules": "땅(보도) 위 위층. 키트 아래 한 줄이 문 앞 접근 칸(보도)이어야 한다.",
+                "tags": tags,
+                "role": "building",
+                "repeatability": "fixed",
+                "layerHome": "upper",
+                "themes": ["현대 도시"],
+                "origin": "ai",
+                "confidence": "high",
+            }
+            parts = []
+            if prog:
+                ai_obj["access"] = [{"dx": door_dx + dx, "dy": h} for dx in range(door_w)]
+                parts.append({
+                    "id": "door",
+                    "kind": "entrance",
+                    "dx": door_dx,
+                    "dy": h - 1,
+                    "w": door_w,
+                    "h": 1,
+                    "note": "문 칸(그림) — 문 칸 자체는 막힘, 바로 아래 보도 칸이 문 앞 접근 칸",
+                })
+            if roof_empty:
+                ai_obj["roofFace"] = {"dx": 0, "dy": 1, "w": w, "h": 1, "empty": True}
+
+            kit_obj: dict = {
+                "id": bid,
+                "kind": "section",
+                "name": ko,
+                "width": w,
+                "height": h,
+                "tileSize": 16,
+                "rows": krows,
+                "learnedFrom": "db-authored",
+                "ai": ai_obj,
+            }
+            if parts:
+                kit_obj["parts"] = parts
+            new_kits.append(kit_obj)
+
+    # 1.5) 12 Carbon Medium Replacements for Flat Signless Legacy Buildings
+    # Allocate fresh `ogv2kr:legacybld:<bid>:<rx>,<ry>` tile slots so existing shared tiles (629..2917) stay untouched!
+    for bid, w, h, door_dx, door_w, pack_ko, desc in LEGACY_REPLACE_BUILDINGS:
+        orig_kit = existing_kits_by_id[bid]
+        orig_name = orig_kit["name"]
         im = Image.open(PIECES_DIR / f"{bid}.png").convert("RGBA")
         krows = []
         for ry in range(h):
             ups = []
             for rx in range(w):
-                pin_key = f"ogv2kr:bld:{bid}:{rx},{ry}"
+                pin_key = f"ogv2kr:legacybld:{bid}:{rx},{ry}"
                 cell = im.crop((rx * T, ry * T, rx * T + T, ry * T + T))
                 if not cell.getbbox():
-                    # If an existing redrawn slot became transparent, clear its old pixels cleanly
-                    old_tid = p2_own["cells"].get(pin_key) or own["cells"].get(pin_key)
+                    old_tid = own["cells"].get(pin_key)
                     if old_tid is not None:
                         mine[old_tid] = (Image.new("RGBA", (T, T), (0, 0, 0, 0)), PASS, "lower", None)
                     ups.append(-1)
@@ -316,12 +457,12 @@ def bake(dry: bool = False) -> None:
                     SOLID,
                     "upper",
                     {
-                        "label": f"{ko} ({rx},{ry})",
+                        "label": f"{orig_name} ({rx},{ry})",
                         "description": f"{desc} (3/4 관문 미통과 — 오너 면제 {WAIVER_BATCH_ID})",
                         "role": "building",
                         "passage": "solid",
                         "defaultLayer": "upper",
-                        "tags": ["modern-city", "building", "country:kr", ko],
+                        "tags": ["modern-city", "building", pack_ko],
                         "source": "bundled-default",
                         "confidence": "high",
                         "repeatability": "fixed",
@@ -331,52 +472,13 @@ def bake(dry: bool = False) -> None:
                 ups.append(tid)
             krows.append({"tiles": [-1] * w, "upperTiles": ups})
 
-        tags = ["modern-city", "building", "country:kr", f"tier:{tier}", ko]
-        if prog:
-            tags.append(f"program:{prog}")
-        if roof_empty:
-            tags.append("roof:empty")
-
-        ai_obj: dict = {
-            "description": f"{ko} {w}×{h}칸. {desc} — 3/4 관문 미통과 — 오너 면제({WAIVER_BATCH_ID}).",
-            "placementRules": "땅(보도) 위 위층. 키트 아래 한 줄이 문 앞 접근 칸(보도)이어야 한다.",
-            "tags": tags,
-            "role": "building",
-            "repeatability": "fixed",
-            "layerHome": "upper",
-            "themes": ["현대 도시"],
-            "origin": "ai",
-            "confidence": "high",
-        }
-        parts = []
-        if prog:
-            ai_obj["access"] = [{"dx": door_dx + dx, "dy": h} for dx in range(door_w)]
-            parts.append({
-                "id": "door",
-                "kind": "entrance",
-                "dx": door_dx,
-                "dy": h - 1,
-                "w": door_w,
-                "h": 1,
-                "note": "문 칸(그림) — 문 칸 자체는 막힘, 바로 아래 보도 칸이 문 앞 접근 칸",
-            })
-        if roof_empty:
-            ai_obj["roofFace"] = {"dx": 0, "dy": 1, "w": w, "h": 1, "empty": True}
-
-        kit_obj: dict = {
-            "id": bid,
-            "kind": "section",
-            "name": ko,
-            "width": w,
-            "height": h,
-            "tileSize": 16,
-            "rows": krows,
-            "learnedFrom": "db-authored",
-            "ai": ai_obj,
-        }
-        if parts:
-            kit_obj["parts"] = parts
-        new_kits.append(kit_obj)
+        orig_ai = dict(orig_kit.get("ai") or {})
+        orig_ai["description"] = f"{pack_ko} ({orig_name}) {w}×{h}칸. {desc} — 3/4 관문 미통과 — 오너 면제({WAIVER_BATCH_ID})."
+        orig_ai["access"] = [{"dx": door_dx + dx, "dy": h} for dx in range(door_w)]
+        updated_legacy = dict(orig_kit)
+        updated_legacy["rows"] = krows
+        updated_legacy["ai"] = orig_ai
+        new_kits.append(updated_legacy)
 
     # 2) 8 Standardized Vehicles + 6 Keyaki-Standard Street Trees
     for pid, _gk, mode, _ucls, w, h, xtags, ko, desc in URBAN_PROPS:
@@ -394,7 +496,7 @@ def bake(dry: bool = False) -> None:
                     continue
                 if mode == "solid_all":
                     p_obj, prio, layer_home = SOLID, "upper", "upper"
-                else:  # "prop" (trees: bottom row solid trunk/planter, upper rows passable overhead canopy!)
+                else:
                     is_solid = ry == h - 1
                     p_obj, prio, layer_home = (SOLID if is_solid else PASS), "upper", "upper"
 
@@ -445,7 +547,6 @@ def bake(dry: bool = False) -> None:
             },
         })
 
-    # Replace in-place for the 6 redrawn kits, append the 18 brand-new kits
     by_new = {k["id"]: k for k in new_kits}
     updated_kits: list[dict] = []
     seen_ids: set[str] = set()
@@ -519,7 +620,8 @@ def bake(dry: bool = False) -> None:
         "tiles_after": count,
         "tiles_added_or_updated": len(mine),
         "sheet_size": list(out_sheet.size),
-        "kr_buildings_redrawn": len(REDRAW_BUILDINGS),
+        "phase1_kr_buildings_restored": len(RESTORE_PHASE1_BUILDINGS),
+        "legacy_flat_buildings_replaced": len(LEGACY_REPLACE_BUILDINGS),
         "kr_buildings_added": len(NEW_BUILDINGS),
         "kr_vehicles_and_trees_added": len(URBAN_PROPS),
     }
@@ -534,7 +636,7 @@ def bake(dry: bool = False) -> None:
     PINS_PATH.write_text(json.dumps(pins, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     OWN_PATH.write_text(json.dumps(own, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     REPORT_PATH.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print("BAKED URBAN STD 24 OK:", json.dumps(report, ensure_ascii=False))
+    print("BAKED URBAN STD 30 OK:", json.dumps(report, ensure_ascii=False))
 
 
 if __name__ == "__main__":
