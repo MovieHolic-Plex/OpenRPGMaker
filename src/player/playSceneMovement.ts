@@ -18,6 +18,7 @@ import { advancePursuitDoors, currentHidingInteraction, isPlayerHiding, pushObje
 import { refreshRuntimeEntities } from "./playSceneMapRuntime";
 import { conditionWaitScenes } from "@/player/runtimeConditionWait";
 import { canMoveFootprint, inBounds, isPassable, ledgeDirectionAt } from "@/project/collision";
+import { qaGodModeForScene, qaNoclipForScene, qaNoEncountersForScene } from "@/player/qaRuntimeControls";
 import { slideAfterStep, slideRuleAt } from "@/project/slideTiles";
 import { findActionableEventAt, findActionEventAcrossCounter } from "@/player/counterActionTarget";
 import { objectClusterAt } from "@/project/objectFootprint";
@@ -1144,7 +1145,7 @@ function transitRectBlocked(scene: Pick<PlaySceneContext, "map">, rect: { left: 
 }
 
 export function playerCanStep(
-  scene: Pick<PlaySceneContext, "map" | "tileX" | "tileY"> & Partial<Pick<PlaySceneContext, "session">>,
+  scene: Pick<PlaySceneContext, "map" | "tileX" | "tileY"> & Partial<Pick<PlaySceneContext, "session" | "game">>,
   body: PlayerBody,
   dx: number,
   dy: number
@@ -1152,6 +1153,9 @@ export function playerCanStep(
   const project = store.getCurrent();
   const toX = scene.tileX + dx;
   const toY = scene.tileY + dy;
+  if (qaNoclipForScene(scene)) {
+    return inBounds(scene.map, toX, toY);
+  }
   return canMoveFootprint(
     project,
     scene.map,
@@ -1169,20 +1173,13 @@ export function playerCanStep(
   ));
 }
 
-/**
- * 목적지에서 주인공의 **통행 사각**을 막는 이벤트. 1x1 이면 목적지 한 칸 질의와 같다(항등).
- *
- * 몸 사각이 아니라 통행 사각인 이유: passRows 로 열어 둔 상체 칸에는 NPC 가 실제로 들어와
- * 서 있을 수 있고(그게 사각을 둘로 쪼갠 목적이다), 그걸 막힘으로 세면 주인공이 자기 상체에
- * 갇힌다. 선행 모서리만 보지 않고 목적지 사각 전체를 보는 것은 워프 착지 검사
- * (resolveFootprintLanding)와 같은 판정을 쓰기 위한 것이고, 더 막는 쪽이 fail-closed 다.
- */
 export function findBlockingEventForPlayerBody(
-  scene: Pick<PlaySceneContext, "map" | "session" | "eventPositions">,
+  scene: Pick<PlaySceneContext, "map" | "session" | "eventPositions"> & Partial<Pick<PlaySceneContext, "game">>,
   body: PlayerBody,
   x: number,
   y: number
 ): RuntimeEventView | undefined {
+  if (qaNoclipForScene(scene)) return undefined;
   return findBlockingEventOverlappingRect(
     store.getCurrent(),
     scene.map,
@@ -1233,6 +1230,7 @@ let encounterStepCounter = 0;
 let encounterAccumulator = 0;
 
 export function applyTerrainStepDamage(scene: PlaySceneContext): boolean {
+  if (qaGodModeForScene(scene)) return false;
   const terrain = terrainRecordAt(store.getCurrent(), { mapId: scene.map.id, x: scene.tileX, y: scene.tileY });
   const damage = terrain?.record.damage ?? 0;
   if (damage <= 0) return false;
@@ -1244,6 +1242,7 @@ export function applyTerrainStepDamage(scene: PlaySceneContext): boolean {
 
 export function maybeTriggerRandomEncounter(scene: PlaySceneContext): void {
   if (scene.running) return; // 이미 전투/이벤트 진행 중이면 무시
+  if (qaNoEncountersForScene(scene)) return;
   // 도망 뒤 무적 걸음·벌레퇴치: 걸음마다 남은 수를 줄인다(조우율이 0인 마을 걸음도 센다). 효과가 끝난 걸음엔 문장을 띄운다.
   const guard = tickEncounterGuard(scene.session);
   if (guard.expiredItemId !== undefined) {

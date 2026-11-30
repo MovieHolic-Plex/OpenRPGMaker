@@ -398,6 +398,9 @@ export function editorStateChangedOnlySelectedTileAndLayer(previous: EditorState
 const PAINT_PICK_KEYS: ReadonlySet<keyof EditorState> = new Set<keyof EditorState>([
   "selectedTile",
   "activePaletteStamp",
+  "activeInteractivePropId",
+  "reliefDoodad",
+  "upperEditUnit",
   "paintShape",
   "brushSize",
   "tool",

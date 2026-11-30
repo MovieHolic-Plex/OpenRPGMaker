@@ -281,6 +281,13 @@ export function listEditorCommands(): readonly EditorCommand[] {
       const anchor = document.querySelector<HTMLButtonElement>('[data-testid="canvas-command-send"]');
       if (anchor) void import("@/editor/smallTask/capsule").then((m) => m.openCanvasSmallTask(anchor));
     } },
+    // 방향 C: 왼쪽 열 「＋ 새로 시키기」 단추는 DOM 에만 — 새 대화는 여기와 조수 도크의 새 대화 단추가 연다.
+    { id: "assistant-new-thread", label: "조수: 이 맵에 새로 시키기", category: "화면", keywords: ["new", "thread", "chat", "assistant", "새 대화", "새로 시키기", "스레드"], run: () => {
+      void import("@/editor/aiAssistantBridge").then(({ startAiThread }) => {
+        const mapId = editorState.get().currentMapId;
+        startAiThread(mapId && store.getCurrent().maps[mapId] ? mapId : null);
+      });
+    } },
     { id: "floating-map-switcher-open", label: "맵: 빠른 맵 전환 열기", category: "화면", keywords: ["map", "switch", "jump", "맵", "전환", "이동"], run: () => window.dispatchEvent(new Event(FLOATING_MAP_SWITCHER_OPEN_EVENT)) },
     { id: "floating-doodad-palette-toggle", label: "오브젝트: 플로팅 오브젝트 팔레트 열기/닫기 (O)", category: "화면", keywords: ["object", "doodad", "prop", "stamp", "오브젝트", "두댓", "기물", "팔레트"], hotkey: "O", run: () => window.dispatchEvent(new Event(FLOATING_DOODAD_PALETTE_TOGGLE_EVENT)) },
     { id: "world-board-toggle", label: "월드: 월드 보드 열기/닫기 (M)", category: "화면", keywords: ["world", "board", "graph", "map", "월드", "보드", "맵 연결"], hotkey: "M", run: () => window.dispatchEvent(new Event("oprn:world-board-toggle")) },
