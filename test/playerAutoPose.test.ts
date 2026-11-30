@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { ACTOR_POSES_CHARSETS, actor1PoseSheetsForIndex } from "@/assets/actorPosesCharsets";
+import {
+  ACTOR_POSES_CHARSET_ASSETS,
+  ACTOR_POSES_CHARSET_SEMANTICS,
+  actor1PoseSheetsForIndex,
+} from "@/assets/actorPosesCharsets";
 import { charsetFrameIndex } from "@/assets/easyrpgRtp";
 import { applyPlayerHopAutoPose, restorePlayerBasePose, syncPlayerAutoPose } from "@/player/playerAutoPose";
 import type { PlaySceneContext } from "@/player/playSceneTypes";
@@ -29,7 +33,8 @@ function createFullPlayerDouble(initialKey: string) {
 
 describe("Actor1 8-party pose catalog & runtime auto-pose", () => {
   it("maps all 8 Actor1 party indices (0..7) to unique 5-track sheet bundles across ActorPoses1..40", () => {
-    expect(ACTOR_POSES_CHARSETS).toHaveLength(40);
+    expect(ACTOR_POSES_CHARSET_ASSETS).toHaveLength(40);
+    expect(ACTOR_POSES_CHARSET_SEMANTICS).toHaveLength(320);
     const seenKeys = new Set<string>();
     for (let idx = 0; idx < 8; idx += 1) {
       const bundle = actor1PoseSheetsForIndex(idx);
@@ -58,13 +63,14 @@ describe("Actor1 8-party pose catalog & runtime auto-pose", () => {
   it("applies dash and hop poses for Actor1 party members and restores base texture when finished", () => {
     const project = createBlankProject();
     const lead = project.database.actors[0]!;
-    lead.character = {
-      sprite: { type: "bundled", id: "tex_easyrpg_charset_actor1" },
-      characterIndex: 7,
-    };
+    delete lead.appearanceId;
+    lead.characterResourceId = "tex_easyrpg_charset_actor1";
+    lead.characterIndex = 7;
     store.replace(project);
     const session = startSession(project);
     const playerSprite = resolvePlayerSpriteResource(project, session);
+    expect(playerSprite.texture).toBe("tex_easyrpg_charset_actor1");
+    expect(playerSprite.characterIndex).toBe(7);
     const { sprite } = createFullPlayerDouble(playerSprite.texture);
 
     const scene = {
