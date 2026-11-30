@@ -270,31 +270,69 @@ function tilesetDoodadsFor(tileset: TilesetDef): readonly UnifiedDoodad[] {
   return out;
 }
 
+function uploadedInteractivePropSignature(
+  uploaded: ReturnType<typeof store.getCurrent>["assets"]["uploaded"] | undefined,
+): string {
+  if (!uploaded) return "";
+  const parts: string[] = [];
+  for (const [id, asset] of Object.entries(uploaded)) {
+    const raw = (asset as { readonly meta?: { readonly interactiveProp?: { readonly id?: string; readonly sha256?: string } } } | undefined)?.meta?.interactiveProp;
+    if (raw && typeof raw.id === "string") {
+      parts.push(`${id}:${raw.id}:${raw.sha256 ?? ""}`);
+    }
+  }
+  return parts.join("|");
+}
+
+let unifiedCacheTileset: TilesetDef | undefined;
+let unifiedCacheUploadedSig = "";
+let unifiedCacheList: readonly UnifiedDoodad[] = [];
+let unifiedCacheByKey = new Map<string, UnifiedDoodad>();
+
 function unifiedDoodadsFor(tileset: TilesetDef | undefined): readonly UnifiedDoodad[] {
   if (!tileset) return [];
-  const base = tilesetDoodadsFor(tileset);
-  const props = allInteractiveProps(store.getCurrent());
-  if (props.length === 0) return base;
-
-  const out: UnifiedDoodad[] = [...base];
-  const seenKeys = new Set(base.map((it) => it.key));
-  // 5) Real multi-frame Interactive Props (chests, wardrobes, jars, torches, signs, doors...)
-  for (const prop of props) {
-    const key = `interactive:${prop.id}`;
-    if (seenKeys.has(key)) continue;
-    seenKeys.add(key);
-    const tw = Math.max(1, Math.round(prop.frameWidth / 16));
-    const th = Math.max(1, Math.round(prop.frameHeight / 16));
-    out.push({
-      key,
-      source: "interactive",
-      tab: "interactive",
-      name: prop.name,
-      sizeLabel: `${tw}×${th}`,
-      prop,
-    });
+  const project = store.getCurrent();
+  const uploadedSig = uploadedInteractivePropSignature(project.assets.uploaded);
+  if (tileset === unifiedCacheTileset && uploadedSig === unifiedCacheUploadedSig) {
+    return unifiedCacheList;
   }
-  return out;
+  const base = tilesetDoodadsFor(tileset);
+  const props = allInteractiveProps(project);
+  let result: readonly UnifiedDoodad[];
+  if (props.length === 0) {
+    result = base;
+  } else {
+    const out: UnifiedDoodad[] = [...base];
+    const seenKeys = new Set(base.map((it) => it.key));
+    // 5) Real multi-frame Interactive Props (chests, wardrobes, jars, torches, signs, doors...)
+    for (const prop of props) {
+      const key = `interactive:${prop.id}`;
+      if (seenKeys.has(key)) continue;
+      seenKeys.add(key);
+      const tw = Math.max(1, Math.round(prop.frameWidth / 16));
+      const th = Math.max(1, Math.round(prop.frameHeight / 16));
+      out.push({
+        key,
+        source: "interactive",
+        tab: "interactive",
+        name: prop.name,
+        sizeLabel: `${tw}×${th}`,
+        prop,
+      });
+    }
+    result = out;
+  }
+  unifiedCacheTileset = tileset;
+  unifiedCacheUploadedSig = uploadedSig;
+  unifiedCacheList = result;
+  unifiedCacheByKey = new Map(result.map((it) => [it.key, it]));
+  return result;
+}
+
+function unifiedDoodadMapFor(tileset: TilesetDef | undefined): ReadonlyMap<string, UnifiedDoodad> {
+  if (!tileset) return new Map();
+  unifiedDoodadsFor(tileset);
+  return unifiedCacheByKey;
 }
 
 function drawRampIcon(stairs: boolean, bridgeAxis?: "horizontal" | "vertical"): HTMLCanvasElement {
@@ -338,10 +376,15 @@ function drawRampIcon(stairs: boolean, bridgeAxis?: "horizontal" | "vertical"): 
   return canvas;
 }
 
-function renderDoodadPreview(item: UnifiedDoodad, tileset: TilesetDef | undefined, targetPx = 62): HTMLElement {
+function renderDoodadPreview(
+  item: UnifiedDoodad,
+  tileset: TilesetDef | undefined,
+  targetPx = 62,
+  animate = false,
+): HTMLElement {
   if (item.source === "interactive") {
     const scale = Math.max(1, Math.min(3, Math.floor(targetPx / Math.max(item.prop.frameWidth, item.prop.frameHeight))));
-    const elNode = createInteractivePropStripPreview(item.prop, { scale });
+    const elNode = createInteractivePropStripPreview(item.prop, { scale, animate });
     elNode.classList.add("fdw-cell-canvas");
     return elNode;
   }
@@ -585,8 +628,8 @@ export function mountFloatingDoodadWindow(
         } finally {
           suppressEditorSync = false;
         }
-        if (viewMode === "split" || wasHouseMode) renderBody();
-        else syncSelectionInPlace();
+        if (wasHouseMode) syncHouseBarInPlace(currentTileset());
+        syncSelectionInPlace();
       },
     },
   }) as HTMLButtonElement;
@@ -645,24 +688,37 @@ export function mountFloatingDoodadWindow(
     saveRecentKeys(recentKeys);
   }
 
-  function resolveRecentItems(allItems: readonly UnifiedDoodad[]): readonly UnifiedDoodad[] {
-    const byKey = new Map(allItems.map((it) => [it.key, it]));
+  function resolveRecentItems(tileset: TilesetDef | undefined): readonly UnifiedDoodad[] {
+    const byKey = unifiedDoodadMapFor(tileset);
     return recentKeys.map((k) => byKey.get(k)).filter((it): it is UnifiedDoodad => Boolean(it));
   }
 
-  function renderRecentBar(allItems: readonly UnifiedDoodad[], tileset: TilesetDef | undefined): void {
-    const resolved = resolveRecentItems(allItems);
-    clearChildren(recentBar);
+  let lastRecentSig = "";
+
+  function renderRecentBar(tileset: TilesetDef | undefined): void {
+    const resolved = resolveRecentItems(tileset);
     if (resolved.length === 0) {
+      if (!recentBar.hidden) clearChildren(recentBar);
       recentBar.hidden = true;
+      lastRecentSig = "";
       return;
     }
+    const sig = `${tileset?.id ?? ""}|${resolved.map((it) => it.key).join(",")}`;
+    if (sig === lastRecentSig && !recentBar.hidden) {
+      resolved.forEach((item, idx) => {
+        const slot = recentBar.querySelector<HTMLButtonElement>(`[data-testid="floating-doodad-recent-${idx + 1}"]`);
+        if (slot) slot.classList.toggle("is-active", isItemSelected(item));
+      });
+      return;
+    }
+    lastRecentSig = sig;
+    clearChildren(recentBar);
     recentBar.hidden = false;
     recentBar.append(el("span", { class: "fdw-recent-label", text: "최근" }));
     resolved.forEach((item, idx) => {
       const slotNum = idx + 1;
       const active = isItemSelected(item);
-      const thumb = renderDoodadPreview(item, tileset, 18);
+      const thumb = renderDoodadPreview(item, tileset, 18, false);
       thumb.classList.add("fdw-recent-thumb");
       recentBar.append(el("button", {
         class: "fdw-recent-slot" + (active ? " is-active" : ""),
@@ -691,15 +747,67 @@ export function mountFloatingDoodadWindow(
     if (clearPickBtn.hidden !== nextClearHidden) clearPickBtn.hidden = nextClearHidden;
   }
 
+  let renderedItems: readonly UnifiedDoodad[] = [];
+  let renderedCount = 0;
+  let renderedGridEl: HTMLElement | null = null;
+  let renderedSplitListEl: HTMLElement | null = null;
+  let renderedSplitPreviewCol: HTMLElement | null = null;
+  let renderedSplitFocusKey = "";
+  let renderedMoreBtn: HTMLButtonElement | null = null;
+  let renderedHouseBar: HTMLElement | null = null;
+  let lastBodyLayoutKey = "";
+  const deferredCellPreviews = new WeakMap<Element, () => void>();
+  let cellPreviewObserver: IntersectionObserver | null = null;
+
+  function resetCellPreviewObserver(): void {
+    cellPreviewObserver?.disconnect();
+    cellPreviewObserver = typeof IntersectionObserver === "function"
+      ? new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const run = deferredCellPreviews.get(entry.target);
+          if (run) {
+            deferredCellPreviews.delete(entry.target);
+            cellPreviewObserver?.unobserve(entry.target);
+            run();
+          }
+        }
+      }, { root: body, rootMargin: "200px 0px" })
+      : null;
+  }
+
+  function renderSplitPreview(
+    previewCol: HTMLElement,
+    focus: UnifiedDoodad | undefined,
+    tileset: TilesetDef | undefined,
+  ): void {
+    const nextKey = focus ? `${tileset?.id ?? ""}|${focus.key}` : "";
+    if (nextKey === renderedSplitFocusKey && previewCol.childElementCount > 0) return;
+    renderedSplitFocusKey = nextKey;
+    clearChildren(previewCol);
+    if (!focus) return;
+    const previewEl = renderDoodadPreview(focus, tileset, 160, true);
+    previewEl.classList.add("fdw-big-canvas");
+    previewCol.append(
+      el("div", {
+        class: "fdw-big-stage",
+        children: [
+          el("span", { class: "fdw-big-meta", text: focus.sizeLabel }),
+          previewEl,
+        ],
+      }),
+      el("div", { class: "fdw-big-caption", text: focus.name }),
+    );
+  }
+
   function syncSelectionInPlace(): void {
     if (!open) return;
     const tileset = currentTileset();
-    const profile = detectArtStyleProfile(tileset);
-    const allItems = unifiedDoodadsFor(tileset);
-    const items = filteredItems(tileset, profile);
-    applySelectionStatus(items.length, items.find(isItemSelected));
+    const itemByKey = unifiedDoodadMapFor(tileset);
+    const items = renderedItems;
+    const activeItem = items.find(isItemSelected);
+    applySelectionStatus(items.length, activeItem);
 
-    const itemByKey = new Map(allItems.map((it) => [it.key, it]));
     for (const btn of body.querySelectorAll<HTMLButtonElement>('[data-testid^="floating-doodad-item-"]')) {
       const key = btn.dataset.testid?.slice("floating-doodad-item-".length) ?? "";
       const item = itemByKey.get(key);
@@ -708,7 +816,10 @@ export function mountFloatingDoodadWindow(
       const pressed = String(active);
       if (btn.getAttribute("aria-pressed") !== pressed) btn.setAttribute("aria-pressed", pressed);
     }
-    const resolvedRecent = resolveRecentItems(allItems);
+    if (viewMode === "split" && renderedSplitPreviewCol) {
+      renderSplitPreview(renderedSplitPreviewCol, activeItem ?? items[0], tileset);
+    }
+    const resolvedRecent = resolveRecentItems(tileset);
     resolvedRecent.forEach((item, idx) => {
       const slot = recentBar.querySelector<HTMLButtonElement>(`[data-testid="floating-doodad-recent-${idx + 1}"]`);
       if (slot) slot.classList.toggle("is-active", isItemSelected(item));
@@ -757,15 +868,13 @@ export function mountFloatingDoodadWindow(
     } finally {
       suppressEditorSync = false;
     }
-    if (viewMode === "split") {
-      renderBody();
-    } else {
-      const tileset = currentTileset();
-      renderRecentBar(unifiedDoodadsFor(tileset), tileset);
-      // 집 짓기 모드를 빠져나왔다면 막대의 토글·양식 버튼이 낡은 상태를 쥐고 있으므로 통째로 다시 만든다.
-      if (wasHouseMode !== isHouseModeState(editorState.get())) renderBody();
-      else syncSelectionInPlace();
+    const tileset = currentTileset();
+    renderRecentBar(tileset);
+    // 집 짓기 모드를 빠져나왔다면 막대만 제자리 교체 — 스크롤과 그리드 DOM 은 그대로 둔다.
+    if (wasHouseMode !== isHouseModeState(editorState.get())) {
+      syncHouseBarInPlace(tileset);
     }
+    syncSelectionInPlace();
   }
 
   function filteredItems(tileset: TilesetDef | undefined, profile: ArtStyleProfile): readonly UnifiedDoodad[] {
@@ -789,104 +898,217 @@ export function mountFloatingDoodadWindow(
     });
   }
 
-  function renderBody(): void {
-    if (!open) return;
-    const tileset = currentTileset();
-    lastRenderedTileset = tileset;
-    lastRenderedUploaded = store.getCurrent().assets.uploaded;
-    const profile = detectArtStyleProfile(tileset);
-    styleLockBtn.classList.toggle("is-locked", styleLocked);
-    styleLockBtn.setAttribute("aria-pressed", String(styleLocked));
-    styleLockBtn.textContent = styleLocked ? `🔒 ${profile.label} 고정` : "🔓 전체 화풍";
-
-    renderRecentBar(unifiedDoodadsFor(tileset), tileset);
-    const items = filteredItems(tileset, profile);
-    clearChildren(body);
-
+  function buildHouseBar(tileset: TilesetDef | undefined): HTMLElement | null {
     const state = editorState.get();
     const houseModeActive = state.tool === "relief" && state.terrainBrush === "house";
     const houseStyles = tileset ? quickHouseStyles(tileset) : [];
     const houseCatalog = tileset ? quickHouseCatalog(tileset) : [];
+    if (activeTab !== "structure" || (houseStyles.length === 0 && houseCatalog.length === 0)) return null;
 
-    if (activeTab === "structure" && (houseStyles.length > 0 || houseCatalog.length > 0)) {
-      const styleOptions: { readonly id: string; readonly label: string; readonly apply: () => void }[] = [
-        ...houseStyles.map((stId) => ({
-          id: `style:${stId}`,
-          label: quickHouseStyleName(stId),
-          apply: () => editorState.set({ terrainHouseStyle: stId, terrainHouseKitId: null, terrainHouseResize: "house" }),
-        })),
-        ...houseCatalog.slice(0, 8).map((kit) => ({
-          id: `kit:${kit.id}`,
-          label: kit.name ?? kit.id,
-          apply: () => editorState.set({ terrainHouseKitId: kit.id, terrainHouseResize: "house" }),
-        })),
-      ];
-      const currentStyleId = state.terrainHouseKitId
-        ? `kit:${state.terrainHouseKitId}`
-        : `style:${state.terrainHouseStyle}`;
-      const matchedIdx = Math.max(0, styleOptions.findIndex((o) => o.id === currentStyleId));
-      const activeStyleObj = styleOptions[matchedIdx] ?? styleOptions[0]!;
-      const activeLabel = state.terrainHouseKitId
-        ? (houseCatalog.find((k) => k.id === state.terrainHouseKitId)?.name ?? activeStyleObj.label)
-        : activeStyleObj.label;
+    const styleOptions: { readonly id: string; readonly label: string; readonly apply: () => void }[] = [
+      ...houseStyles.map((stId) => ({
+        id: `style:${stId}`,
+        label: quickHouseStyleName(stId),
+        apply: () => editorState.set({ terrainHouseStyle: stId, terrainHouseKitId: null, terrainHouseResize: "house" }),
+      })),
+      ...houseCatalog.slice(0, 8).map((kit) => ({
+        id: `kit:${kit.id}`,
+        label: kit.name ?? kit.id,
+        apply: () => editorState.set({ terrainHouseKitId: kit.id, terrainHouseResize: "house" }),
+      })),
+    ];
+    const currentStyleId = state.terrainHouseKitId
+      ? `kit:${state.terrainHouseKitId}`
+      : `style:${state.terrainHouseStyle}`;
+    const matchedIdx = Math.max(0, styleOptions.findIndex((o) => o.id === currentStyleId));
+    const activeStyleObj = styleOptions[matchedIdx] ?? styleOptions[0]!;
+    const activeLabel = state.terrainHouseKitId
+      ? (houseCatalog.find((k) => k.id === state.terrainHouseKitId)?.name ?? activeStyleObj.label)
+      : activeStyleObj.label;
 
-      const styleCycleBtn = el("button", {
-        class: "fdw-house-select",
-        attrs: { type: "button", title: "클릭할 때마다 맞춤 집 양식을 전환합니다" },
-        dataset: { testid: "fdw-house-style" },
-        text: `양식: ${activeLabel} ▾`,
-        on: {
-          click: () => {
-            const nextOpt = styleOptions[(matchedIdx + 1) % styleOptions.length]!;
-            nextOpt.apply();
-            if (!houseModeActive) selectTerrainDesignTool("house");
-          },
+    const styleCycleBtn = el("button", {
+      class: "fdw-house-select",
+      attrs: { type: "button", title: "클릭할 때마다 맞춤 집 양식을 전환합니다" },
+      dataset: { testid: "fdw-house-style" },
+      text: `양식: ${activeLabel} ▾`,
+      on: {
+        click: () => {
+          const nextOpt = styleOptions[(matchedIdx + 1) % styleOptions.length]!;
+          nextOpt.apply();
+          if (!houseModeActive) selectTerrainDesignTool("house");
         },
-      });
+      },
+    });
 
-      const storiesBtn = el("button", {
-        class: "fdw-house-chip",
-        attrs: { type: "button", title: "집 층수 전환 (1층 ↔ 2층)" },
-        dataset: { testid: "fdw-house-stories" },
-        text: `${state.terrainHouseStories}층`,
-        on: {
-          click: () => {
-            editorState.set({ terrainHouseStories: state.terrainHouseStories === 1 ? 2 : 1, terrainHouseKitId: null });
-            if (!houseModeActive) selectTerrainDesignTool("house");
-          },
+    const storiesBtn = el("button", {
+      class: "fdw-house-chip",
+      attrs: { type: "button", title: "집 층수 전환 (1층 ↔ 2층)" },
+      dataset: { testid: "fdw-house-stories" },
+      text: `${state.terrainHouseStories}층`,
+      on: {
+        click: () => {
+          editorState.set({ terrainHouseStories: state.terrainHouseStories === 1 ? 2 : 1, terrainHouseKitId: null });
+          if (!houseModeActive) selectTerrainDesignTool("house");
         },
-      });
+      },
+    });
 
-      const houseToggleBtn = el("button", {
-        class: "fdw-house-toggle" + (houseModeActive ? " is-active" : ""),
-        attrs: { type: "button", "aria-pressed": String(houseModeActive), title: "맵의 빈 땅에서 원하는 너비만큼 드래그해 맞춤 집을 바로 세웁니다" },
-        dataset: { testid: "fdw-house-drag-toggle" },
-        text: houseModeActive ? "🏠 드래그 집 짓는 중" : "🏠 드래그 집 짓기",
-        on: {
-          click: () => {
-            if (houseModeActive) {
-              editorState.set({ tool: "paint", terrainBrush: "crayon", terrainHouseDrag: null });
-            } else {
-              selectInteractivePropBrush(null);
-              editorState.set({ activePaletteStamp: null, reliefDoodad: null, terrainDesignOpen: false });
-              if (houseStyles.length > 0) {
-                editorState.set({ terrainHouseStyle: houseStyles[0]!, terrainHouseKitId: null, terrainHouseResize: "house" });
-              }
-              selectTerrainDesignTool("house");
+    const houseToggleBtn = el("button", {
+      class: "fdw-house-toggle" + (houseModeActive ? " is-active" : ""),
+      attrs: { type: "button", "aria-pressed": String(houseModeActive), title: "맵의 빈 땅에서 원하는 너비만큼 드래그해 맞춤 집을 바로 세웁니다" },
+      dataset: { testid: "fdw-house-drag-toggle" },
+      text: houseModeActive ? "🏠 드래그 집 짓는 중" : "🏠 드래그 집 짓기",
+      on: {
+        click: () => {
+          if (houseModeActive) {
+            editorState.set({ tool: "paint", terrainBrush: "crayon", terrainHouseDrag: null });
+          } else {
+            selectInteractivePropBrush(null);
+            editorState.set({ activePaletteStamp: null, reliefDoodad: null, terrainDesignOpen: false });
+            if (houseStyles.length > 0) {
+              editorState.set({ terrainHouseStyle: houseStyles[0]!, terrainHouseKitId: null, terrainHouseResize: "house" });
             }
-          },
+            selectTerrainDesignTool("house");
+          }
         },
-      });
+      },
+    });
 
-      body.append(el("div", {
-        class: "fdw-house-bar" + (houseModeActive ? " is-active" : ""),
-        dataset: { testid: "fdw-house-builder" },
-        children: [
-          houseToggleBtn,
-          styleCycleBtn,
-          ...(houseStyles.length > 0 && !state.terrainHouseKitId ? [storiesBtn] : []),
-        ],
-      }));
+    return el("div", {
+      class: "fdw-house-bar" + (houseModeActive ? " is-active" : ""),
+      dataset: { testid: "fdw-house-builder" },
+      children: [
+        houseToggleBtn,
+        styleCycleBtn,
+        ...(houseStyles.length > 0 && !state.terrainHouseKitId ? [storiesBtn] : []),
+      ],
+    });
+  }
+
+  function syncHouseBarInPlace(tileset: TilesetDef | undefined): void {
+    const nextBar = buildHouseBar(tileset);
+    if (renderedHouseBar && renderedHouseBar.isConnected) {
+      if (nextBar) {
+        renderedHouseBar.replaceWith(nextBar);
+        renderedHouseBar = nextBar;
+      } else {
+        renderedHouseBar.remove();
+        renderedHouseBar = null;
+      }
+    } else if (nextBar) {
+      body.prepend(nextBar);
+      renderedHouseBar = nextBar;
+    }
+  }
+
+  function makeSplitRow(item: UnifiedDoodad, active: boolean): HTMLButtonElement {
+    return el("button", {
+      class: "fdw-split-row" + (active ? " is-active" : ""),
+      attrs: { type: "button", title: `${item.name} (${item.sizeLabel})`, "aria-pressed": String(active) },
+      dataset: { testid: `floating-doodad-item-${item.key}` },
+      children: [
+        el("span", { class: "fdw-split-name", text: item.name }),
+        el("span", { class: "fdw-split-size", text: item.sizeLabel }),
+      ],
+      on: { click: () => activateItem(item) },
+    }) as HTMLButtonElement;
+  }
+
+  function makeGridCell(item: UnifiedDoodad, tileset: TilesetDef | undefined, active: boolean, eager = true): HTMLButtonElement {
+    const stage = el("div", { class: "fdw-cell-stage" });
+    const mountPreview = (): void => {
+      const previewEl = renderDoodadPreview(item, tileset, 62, false);
+      previewEl.classList.add("fdw-cell-canvas");
+      stage.append(previewEl);
+    };
+    const cell = el("button", {
+      class: "fdw-cell" + (active ? " is-active" : ""),
+      attrs: { type: "button", title: `${item.name} (${item.sizeLabel})`, "aria-pressed": String(active) },
+      dataset: { testid: `floating-doodad-item-${item.key}` },
+      children: [
+        el("span", { class: "fdw-cell-size", text: item.sizeLabel }),
+        stage,
+        el("span", { class: "fdw-cell-label", text: item.name }),
+      ],
+      on: { click: () => activateItem(item) },
+    }) as HTMLButtonElement;
+    if (eager || !cellPreviewObserver) {
+      mountPreview();
+    } else {
+      deferredCellPreviews.set(cell, mountPreview);
+      cellPreviewObserver.observe(cell);
+    }
+    return cell;
+  }
+
+  function appendNextPage(): void {
+    const tileset = currentTileset();
+    const prev = renderedCount;
+    visibleLimit += PAGE_INCREMENT;
+    const nextSlice = renderedItems.slice(prev, visibleLimit);
+    if (viewMode === "split") {
+      if (!renderedSplitListEl) {
+        renderBody();
+        return;
+      }
+      const beforeNode = renderedMoreBtn && renderedMoreBtn.parentElement === renderedSplitListEl ? renderedMoreBtn : null;
+      for (const item of nextSlice) {
+        const row = makeSplitRow(item, isItemSelected(item));
+        if (beforeNode) renderedSplitListEl.insertBefore(row, beforeNode);
+        else renderedSplitListEl.append(row);
+      }
+    } else {
+      if (!renderedGridEl) {
+        renderBody();
+        return;
+      }
+      renderedGridEl.append(...nextSlice.map((item, idx) => makeGridCell(item, tileset, isItemSelected(item), idx < 8)));
+    }
+    renderedCount = prev + nextSlice.length;
+    if (renderedMoreBtn) {
+      const remaining = renderedItems.length - renderedCount;
+      if (remaining <= 0) {
+        renderedMoreBtn.remove();
+        renderedMoreBtn = null;
+      } else {
+        renderedMoreBtn.textContent = `+ ${remaining}개 더 보기`;
+      }
+    }
+  }
+
+  function renderBody(): void {
+    if (!open) return;
+    const tileset = currentTileset();
+    lastRenderedTileset = tileset;
+    lastRenderedUploadedSig = uploadedInteractivePropSignature(store.getCurrent().assets.uploaded);
+    const profile = detectArtStyleProfile(tileset);
+    const layoutKey = `${tileset?.id ?? ""}|${activeTab}|${viewMode}|${searchQuery.trim().toLowerCase()}|${styleLocked ? 1 : 0}`;
+    const preserveScroll = layoutKey === lastBodyLayoutKey;
+    const prevBodyScroll = preserveScroll ? body.scrollTop : 0;
+    const prevSplitScroll = preserveScroll ? (renderedSplitListEl?.scrollTop ?? 0) : 0;
+    lastBodyLayoutKey = layoutKey;
+
+    styleLockBtn.classList.toggle("is-locked", styleLocked);
+    styleLockBtn.setAttribute("aria-pressed", String(styleLocked));
+    styleLockBtn.textContent = styleLocked ? `🔒 ${profile.label} 고정` : "🔓 전체 화풍";
+
+    renderRecentBar(tileset);
+    const items = filteredItems(tileset, profile);
+    renderedItems = items;
+    renderedCount = 0;
+    renderedGridEl = null;
+    renderedSplitListEl = null;
+    renderedSplitPreviewCol = null;
+    renderedSplitFocusKey = "";
+    renderedMoreBtn = null;
+    renderedHouseBar = null;
+    resetCellPreviewObserver();
+    clearChildren(body);
+
+    const houseBar = buildHouseBar(tileset);
+    if (houseBar) {
+      renderedHouseBar = houseBar;
+      body.append(houseBar);
     }
 
     const activeItem = items.find(isItemSelected);
@@ -924,69 +1146,47 @@ export function mountFloatingDoodadWindow(
       const shown = items.slice(0, visibleLimit);
       for (const item of shown) {
         const active = isItemSelected(item) || item.key === activeItem?.key;
-        listCol.append(el("button", {
-          class: "fdw-split-row" + (active ? " is-active" : ""),
-          attrs: { type: "button", title: `${item.name} (${item.sizeLabel})` },
-          dataset: { testid: `floating-doodad-item-${item.key}` },
-          children: [
-            el("span", { class: "fdw-split-name", text: item.name }),
-            el("span", { class: "fdw-split-size", text: item.sizeLabel }),
-          ],
-          on: { click: () => activateItem(item) },
-        }));
+        listCol.append(makeSplitRow(item, active));
       }
-      if (items.length > visibleLimit) {
-        listCol.append(el("button", {
+      renderedCount = shown.length;
+      if (items.length > renderedCount) {
+        const moreBtn = el("button", {
           class: "fdw-more-btn",
           attrs: { type: "button" },
-          text: `+ ${items.length - visibleLimit}개 더 보기`,
-          on: { click: () => { visibleLimit += PAGE_INCREMENT; renderBody(); } },
-        }));
+          text: `+ ${items.length - renderedCount}개 더 보기`,
+          on: { click: appendNextPage },
+        }) as HTMLButtonElement;
+        renderedMoreBtn = moreBtn;
+        listCol.append(moreBtn);
       }
-      const focus = activeItem ?? shown[0]!;
-      const previewEl = renderDoodadPreview(focus, tileset, 160);
-      previewEl.classList.add("fdw-big-canvas");
-      previewCol.append(
-        el("div", {
-          class: "fdw-big-stage",
-          children: [
-            el("span", { class: "fdw-big-meta", text: focus.sizeLabel }),
-            previewEl,
-          ],
-        }),
-        el("div", { class: "fdw-big-caption", text: focus.name }),
-      );
+      renderedSplitListEl = listCol;
+      renderedSplitPreviewCol = previewCol;
+      renderSplitPreview(previewCol, activeItem ?? shown[0], tileset);
       body.append(el("div", { class: "fdw-split", children: [listCol, previewCol] }));
+      if (prevSplitScroll > 0) listCol.scrollTop = prevSplitScroll;
       return;
     }
 
     const grid = el("div", { class: "fdw-grid" });
     const shown = items.slice(0, visibleLimit);
-    for (const item of shown) {
-      const active = isItemSelected(item);
-      const previewEl = renderDoodadPreview(item, tileset, 62);
-      previewEl.classList.add("fdw-cell-canvas");
-      grid.append(el("button", {
-        class: "fdw-cell" + (active ? " is-active" : ""),
-        attrs: { type: "button", title: `${item.name} (${item.sizeLabel})`, "aria-pressed": String(active) },
-        dataset: { testid: `floating-doodad-item-${item.key}` },
-        children: [
-          el("span", { class: "fdw-cell-size", text: item.sizeLabel }),
-          el("div", { class: "fdw-cell-stage", children: [previewEl] }),
-          el("span", { class: "fdw-cell-label", text: item.name }),
-        ],
-        on: { click: () => activateItem(item) },
-      }));
+    for (let idx = 0; idx < shown.length; idx += 1) {
+      const item = shown[idx]!;
+      grid.append(makeGridCell(item, tileset, isItemSelected(item), idx < 16));
     }
+    renderedGridEl = grid;
+    renderedCount = shown.length;
     body.append(grid);
-    if (items.length > visibleLimit) {
-      body.append(el("button", {
+    if (items.length > renderedCount) {
+      const moreBtn = el("button", {
         class: "fdw-more-btn",
         attrs: { type: "button" },
-        text: `+ ${items.length - visibleLimit}개 더 보기`,
-        on: { click: () => { visibleLimit += PAGE_INCREMENT; renderBody(); } },
-      }));
+        text: `+ ${items.length - renderedCount}개 더 보기`,
+        on: { click: appendNextPage },
+      }) as HTMLButtonElement;
+      renderedMoreBtn = moreBtn;
+      body.append(moreBtn);
     }
+    if (prevBodyScroll > 0) body.scrollTop = prevBodyScroll;
   }
 
   function applySize(): void {
@@ -1104,10 +1304,15 @@ export function mountFloatingDoodadWindow(
   titleBar.addEventListener("pointerup", endDrag);
   titleBar.addEventListener("pointercancel", endDrag);
 
+  let searchTimer: ReturnType<typeof setTimeout> | null = null;
   searchInput.addEventListener("input", () => {
     searchQuery = searchInput.value;
     visibleLimit = INITIAL_PAGE_SIZE;
-    renderBody();
+    if (searchTimer !== null) clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      searchTimer = null;
+      renderBody();
+    }, 80);
   });
 
   const onKeyDown = (event: KeyboardEvent): void => {
@@ -1126,7 +1331,7 @@ export function mountFloatingDoodadWindow(
     }
     if (open && event.key >= "1" && event.key <= String(MAX_RECENT_DOODADS)) {
       const idx = Number(event.key) - 1;
-      const resolved = resolveRecentItems(unifiedDoodadsFor(currentTileset()));
+      const resolved = resolveRecentItems(currentTileset());
       const match = resolved[idx];
       if (match) {
         event.preventDefault();
@@ -1140,7 +1345,7 @@ export function mountFloatingDoodadWindow(
   window.addEventListener(FLOATING_DOODAD_PALETTE_TOGGLE_EVENT, onToggleEvent);
 
   let lastRenderedTileset: TilesetDef | undefined;
-  let lastRenderedUploaded: unknown;
+  let lastRenderedUploadedSig = "";
   let lastEditorSnapshot = editorState.get();
   const unsubEditor = editorState.subscribe((state) => {
     const prev = lastEditorSnapshot;
@@ -1157,7 +1362,8 @@ export function mountFloatingDoodadWindow(
       || state.terrainHouseKitId !== prev.terrainHouseKitId
       || state.terrainHouseStories !== prev.terrainHouseStories
     ) {
-      renderBody();
+      syncHouseBarInPlace(currentTileset());
+      syncSelectionInPlace();
       return;
     }
     if (
@@ -1166,23 +1372,17 @@ export function mountFloatingDoodadWindow(
       || state.reliefDoodad !== prev.reliefDoodad
       || state.tool !== prev.tool
     ) {
-      if (viewMode === "split") renderBody();
-      else syncSelectionInPlace();
+      syncSelectionInPlace();
     }
   });
   const unsubStore = store.subscribe((project, change) => {
     if (!open) return;
-    if (change.scope === "map") {
-      if (isTileCellChange(change)) return;
-      const nextTileset = currentTileset();
-      if (nextTileset === lastRenderedTileset && project.assets.uploaded === lastRenderedUploaded) return;
-      lastRenderedTileset = nextTileset;
-      lastRenderedUploaded = project.assets.uploaded;
-      renderBody();
-      return;
-    }
-    lastRenderedTileset = currentTileset();
-    lastRenderedUploaded = project.assets.uploaded;
+    if (isTileCellChange(change)) return;
+    const nextTileset = currentTileset();
+    const nextUploadedSig = uploadedInteractivePropSignature(project.assets.uploaded);
+    if (nextTileset === lastRenderedTileset && nextUploadedSig === lastRenderedUploadedSig) return;
+    lastRenderedTileset = nextTileset;
+    lastRenderedUploadedSig = nextUploadedSig;
     renderBody();
   });
 
@@ -1193,6 +1393,12 @@ export function mountFloatingDoodadWindow(
     setOpen,
     toggle: () => setOpen(!open),
     dispose: () => {
+      if (searchTimer !== null) {
+        clearTimeout(searchTimer);
+        searchTimer = null;
+      }
+      cellPreviewObserver?.disconnect();
+      cellPreviewObserver = null;
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener(FLOATING_DOODAD_PALETTE_TOGGLE_EVENT, onToggleEvent);
       unsubEditor();
