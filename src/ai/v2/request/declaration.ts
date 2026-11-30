@@ -14,6 +14,9 @@ export type RequestScope = typeof TURN_SCOPES[number];
 export const TURN_JOBS = ["people", "logic", "move", "sell"] as const;
 export type TurnJob = typeof TURN_JOBS[number];
 export const TURN_AUDIO = ["music", "sound", "both"] as const;
+/** 게임 장르 — 변주 덱 id(adventure·romance·horror·mystery·recall·warm)와 puzzle·monster. 장르 기본값(genreDefaults)이 읽는다. */
+export const TURN_GENRES = ["adventure", "romance", "horror", "mystery", "recall", "warm", "puzzle", "monster"] as const;
+export type TurnGenre = typeof TURN_GENRES[number];
 
 export interface TurnDeclaration {
   readonly scope: RequestScope;
@@ -26,6 +29,7 @@ export interface TurnDeclaration {
   /** 요청이 말한 게임 주제 — 게임 카드의 그 줄과 그 일의 도구를 싣는다. */ readonly topics?: readonly GameTopic[];
   /** 이 턴에 쓸 도구 묶음. */ readonly kits?: readonly ToolKit[];
   /** 작은 일의 생김새 — 사람 세우기·조건/대사/사건 짜기·옮기기/지우기·사고팔기. */ readonly jobs?: readonly TurnJob[];
+  /** 이 게임의 장르(요청이 말했거나 게임 하나를 만들 때 모델이 고른 것). */ readonly genre?: TurnGenre;
 }
 
 /** 선언이 없을 때의 고정 기본 — 낱말로 짐작하지 않는다. */
@@ -45,6 +49,7 @@ export const TURN_DECLARATION_SCHEMA = {
     boss: { type: "boolean", description: "a boss fight is wanted" },
     topics: { type: "array", items: { type: "string", enum: [...GAME_TOPICS] }, description: "game topics the request names (each loads its card line and tools)" },
     kits: { type: "array", items: { type: "string", enum: [...TOOL_KIT_IDS] }, description: `tool kits this turn needs: ${TOOL_KIT_IDS.map((k) => `${k} = ${TOOL_KITS[k]}`).join("; ")}` },
+    genre: { type: "string", enum: [...TURN_GENRES], description: "the game's genre when the request names one or you are making a whole game (adventure = sword-and-quest RPG; recall = flashback story; warm = slice of life)" },
     jobs: { type: "array", items: { type: "string", enum: [...TURN_JOBS] }, description: "small-job shape: people = place new people · logic = conditions, dialogue or events · move = move or remove existing things · sell = buying and selling" },
   },
   required: ["scope"],
@@ -61,7 +66,8 @@ export function parseTurnDeclaration(raw: unknown): { readonly turn?: TurnDeclar
   const bool = (k: string) => o[k] === true ? { [k]: true } : {};
   const audio = typeof o.audio === "string" && (TURN_AUDIO as readonly string[]).includes(o.audio) ? { audio: o.audio as typeof TURN_AUDIO[number] } : {};
   const topics = pick(o.topics, GAME_TOPICS), kits = pick(o.kits, TOOL_KIT_IDS), jobs = pick(o.jobs, TURN_JOBS);
-  return { turn: { scope, ...bool("oneRoom"), ...bool("manyMaps"), ...audio, ...bool("encounters"), ...bool("foes"), ...bool("boss"), ...(topics.length ? { topics } : {}), ...(kits.length ? { kits } : {}), ...(jobs.length ? { jobs } : {}) } };
+  const genre = typeof o.genre === "string" && (TURN_GENRES as readonly string[]).includes(o.genre) ? { genre: o.genre as TurnGenre } : {};
+  return { turn: { scope, ...bool("oneRoom"), ...bool("manyMaps"), ...audio, ...bool("encounters"), ...bool("foes"), ...bool("boss"), ...(topics.length ? { topics } : {}), ...(kits.length ? { kits } : {}), ...(jobs.length ? { jobs } : {}), ...genre } };
 }
 
 // 요청 글(실행 지시문 그대로)마다 그 턴의 선언 — 판정은 task 만 받는 자리가 많아 글을 열쇠로 둔다. 턴이 시작할 때 지우고(clearTurnDeclaration) init 이 적는다.
