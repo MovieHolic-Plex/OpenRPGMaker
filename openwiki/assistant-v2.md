@@ -2278,7 +2278,7 @@ v1 의 `script_cutscene` 비트로 옮긴다(`events.ts`).
   빈 칸(0)으로 확정해 «맞지 않는다»가 먼저 떴다. 빈 값 확정은 확인 단추를 직접 누를 때만.
 - **청사진 영문 id 대사**(`codeClues.shownToken`·`humanizeBlueprintTokens`): gives/needs 가 `clue_number` 같은 영문 id 면 대사에는 뜻 낱말(단서·열쇠…)로.
 - **청사진 장소가 빈 맵**(`blankStart.renameBareBlueprintPlaces`·`moveBareEvents`, `finishAutoBuild`·`verbs.buildPlaces`): 장소가 잔디 한 장뿐인 맵(「빈 맵」)이면
-  요청·제목의 장소 낱말(「잠긴 방」…)로 이름을 바꿔 장소 자동 짓기가 실제 방을 짓고, 빈 맵의 이벤트를 그 방으로 옮긴 뒤 시작을 옮기고 빈 맵을 지운다.
+  정해진 이름 「방」(겹치면 「방 2」…)으로 바꿔 장소 자동 짓기가 실제 방을 짓고(2026-11-30: 요청·제목의 장소 낱말 정규식 `PLACE_NOUN` 으로 이름을 고르던 것은 지웠다 — 이름은 모델이 청사진에 적는다), 빈 맵의 이벤트를 그 방으로 옮긴 뒤 시작을 옮기고 빈 맵을 지운다.
   옮긴 이벤트는 시작을 옮긴 뒤 `repairEventReach` 로 이름이 가리키는 물건(책상…)·문 그림 칸에 앉힌다. 오프닝·타이틀이 빈 맵 화면(`map-view:<id>`)을 쓰면
   지우기 전에 첫 장소 화면으로 바꾼다(무결성 검사가 지우기를 막았다).
 
