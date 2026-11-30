@@ -705,11 +705,11 @@ function bindPlayWindowHotkeys(windowNode: HTMLElement, runControls: boolean): (
   const onBlur = (): void => setQaCtrlNoclipHeld(false);
   document.addEventListener("keydown", onKeyDown);
   document.addEventListener("keyup", onKeyUp);
-  window.addEventListener("blur", onBlur);
+  window.addEventListener?.("blur", onBlur);
   return () => {
     document.removeEventListener("keydown", onKeyDown);
     document.removeEventListener("keyup", onKeyUp);
-    window.removeEventListener("blur", onBlur);
+    window.removeEventListener?.("blur", onBlur);
     setQaCtrlNoclipHeld(false);
   };
 }
@@ -745,7 +745,12 @@ function handleQuickSaveSlotAction(slot: QaSaveSlotIndex, forceSave: boolean, pl
 }
 
 function ensureQaBarStyles(): void {
-  if (typeof document === "undefined" || document.getElementById("test-play-qa-bar-style")) return;
+  if (
+    typeof document === "undefined" ||
+    typeof document.getElementById !== "function" ||
+    !document.head ||
+    document.getElementById("test-play-qa-bar-style")
+  ) return;
   const style = document.createElement("style");
   style.id = "test-play-qa-bar-style";
   style.textContent = `
