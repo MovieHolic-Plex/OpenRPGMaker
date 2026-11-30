@@ -390,6 +390,25 @@ describe("eventCompile", () => {
       it("화자가 없으면 그대로다", () => {
         expect(stripSpeakerEcho("안녕", undefined)).toBe("안녕");
       });
+      // 2026-11-30: 끼운 얼굴·대사 줄만큼 밀린 번호(commands[2])로 보고돼 모델이 자기 commands[1] 을 찾지 못했다.
+      it("compileSimplePages 는 모델이 보낸 commands 번호로 모양 오류를 말한다", () => {
+        expect(() => compileSimplePages("ev", "보리", [{ lines: ["어서 와요"], commands: [{ kind: "text", body: "안녕" }, { kind: "shop", itemIds: "item_potion" } as never] }], { transparent: true }, { injectFace: false }))
+          .toThrow(/pages\[0\]\.commands\[1\]\.itemIds/);
+      });
+
+      it("compileSimplePages 는 갈래 안 상점 별칭(stock 만)도 먼저 고치고, 깨진 갈래 칸은 TypeError 대신 모양 오류로 말한다", () => {
+        const nested = { kind: "choices", options: [{ text: "사기", branch: [{ kind: "shop", stock: [{ itemId: "item_potion" }] }] }, { text: "아니", branch: [] }] } as never;
+        const [page] = compileSimplePages("ev", "보리", [{ lines: ["어서 와요"], commands: [nested] }], { transparent: true }, { injectFace: false });
+        const choices = page!.commands.find((command) => command.kind === "choices") as Extract<Command, { kind: "choices" }>;
+        expect(choices.options[0]!.branch[0]).toMatchObject({ kind: "shop", itemIds: ["item_potion"] });
+        let thrown: unknown;
+        try { compileSimplePages("ev", "보리", [{ lines: ["어서 와요"], commands: [{ kind: "choices", options: null } as never] }], { transparent: true }, { injectFace: false }); }
+        catch (error) { thrown = error; }
+        expect(thrown).toBeInstanceOf(Error);
+        expect(thrown).not.toBeInstanceOf(TypeError);
+        expect(String((thrown as Error).message)).toContain("pages[0].commands[0]");
+      });
+
       it("compileSimplePage / compileSimplePages 가 lines 와 commands 의 화자 머리표를 저장 시점에 걷는다", () => {
         const page = compileSimplePage(
           "ev_p0",

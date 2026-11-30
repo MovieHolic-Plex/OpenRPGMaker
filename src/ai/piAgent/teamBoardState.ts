@@ -214,7 +214,10 @@ export function reduceTeamBoard(state: TeamBoardState, event: PiAgentEvent): Tea
         conflicts: event.conflicts,
         turns: event.stats.turns || agent.turns,
         toolCalls: event.stats.toolCalls || agent.toolCalls,
-      }, { kind: "done", ok: event.ok, summary: trimLine(event.summary || agent.summary, 600), stats: event.stats }));
+      }, {
+        // 실패한 끝은 제 말만 남긴다 — 비었을 때 앞의 답(agent.summary)을 대신 적으면 실패 사유가 그 답이 된다(teamBoardFailureReason).
+        kind: "done", ok: event.ok, summary: trimLine(event.ok ? event.summary || agent.summary : event.summary, 600), stats: event.stats,
+      }));
     case "review":
       return updateAgent(state, event.agentId, (agent) => appendLog({
         ...agent,
@@ -274,6 +277,21 @@ export function markTeamBoardAborted(state: TeamBoardState): TeamBoardState {
 
 export function markTeamBoardFailed(state: TeamBoardState, message: string): TeamBoardState {
   return { ...state, phase: "실패", error: message };
+}
+
+/** 「실패」로 접힌 까닭 — 판의 오류, 없으면 실패한 구성원이 남긴 마지막 오류(없으면 보고·마지막 줄). 실패가 아니면 undefined. */
+export function teamBoardFailureReason(state: TeamBoardState): string | undefined {
+  if (state.phase !== "실패") return undefined;
+  const agentReason = (agent: TeamBoardAgent): string => {
+    // 보고(summary)는 오류 전에 한 말일 수 있다 — assistant 뒤 error 면 summary 는 앞의 답이다. 그래서 과정 행에서 고른다:
+    // 나중에 남은 쪽(마지막 error, 또는 그 뒤의 실패한 done 보고). 제공자 오류 뒤 실행이 이어지다 다른 까닭으로 실패하면 그 까닭이 답이다.
+    const last = [...agent.log].reverse().find((entry) => entry.kind === "error" || (entry.kind === "done" && !entry.ok && entry.summary.trim().length > 0));
+    const fromLog = last?.kind === "error" ? last.text : last?.kind === "done" ? last.summary : "";
+    return fromLog || agent.summary || agent.lastLine;
+  };
+  return state.error
+    || state.agents.filter(agent => agent.state === "실패").map(agent => `${agent.roleLabel}: ${agentReason(agent)}`).join("\n")
+    || undefined;
 }
 
 export function teamBoardTotals(state: TeamBoardState): { agents: number; toolCalls: number; toolErrors: number; running: number } {

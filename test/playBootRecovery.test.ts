@@ -41,6 +41,9 @@ const AUTO_START_KEY = "oprn:test-play-auto-start";
 // 가짜 setTimeout 으로 걸어 둔 감시 시한이 먼저 터져 자기가 기다리는 변화를 못 본다.
 const realSetTimeout = globalThis.setTimeout.bind(globalThis);
 const realClearTimeout = globalThis.clearTimeout.bind(globalThis);
+// 신호 기다림의 진짜 시계 상한. CI 샤드가 무거우면(같은 샤드 워커 OOM) 30초 가짜 시계 밀기만 5초를 넘었다(2026-11-30 #5537
+// related-tests(5): 같은 파일 다른 테스트도 1.3~1.7배 느려졌고 이 한 건이 5.8초로 떨어졌다). CI testTimeout(30초) 안에서 넉넉히 둔다.
+const SIGNAL_WAIT_MS = 15_000;
 
 type FakeScene = {
   applySession: () => void;
@@ -105,7 +108,7 @@ function nextBootSuccess(): Promise<void> {
     const timeout = realSetTimeout(() => {
       window.removeEventListener(AUTHORING_TEST_BOOT_SUCCESS_EVENT, ready);
       reject(new Error("Boot success signal missing"));
-    }, 5_000);
+    }, SIGNAL_WAIT_MS);
     window.addEventListener(AUTHORING_TEST_BOOT_SUCCESS_EVENT, ready, { once: true });
   });
 }
@@ -117,7 +120,7 @@ function nextRecoveryPanel(): Promise<HTMLElement> {
     const timeout = realSetTimeout(() => {
       observer.disconnect();
       reject(new Error("복구 패널이 나타나지 않았습니다."));
-    }, 5_000);
+    }, SIGNAL_WAIT_MS);
     const observer = new MutationObserver(() => {
       const panel = document.querySelector<HTMLElement>("[data-testid='play-recovery-panel']");
       if (!panel) return;
@@ -177,7 +180,8 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe("test play boot recovery", () => {
+// 한 테스트가 신호를 두 번(복구 패널 → 다시 부팅) 기다릴 수 있다 — 두 대기와 준비 시간을 모두 담는다.
+describe("test play boot recovery", { timeout: SIGNAL_WAIT_MS * 2 + 15_000 }, () => {
   it("shows the thrown boot reason in the recovery panel", async () => {
     const recovery = nextRecoveryPanel();
     modeMocks.startPlayGame.mockRejectedValueOnce(new Error("WebGL 컨텍스트 생성 실패"));

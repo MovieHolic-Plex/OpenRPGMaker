@@ -169,6 +169,17 @@ describe("restoreLaunchEnv", () => {
     restoreLaunchEnv(env, launch);
     expect(env).toEqual({ PATH: "/bin", OPRN_RENDERER_DIR: "/user/dist" });
   });
+
+  it("저장소 뿌리(OPRN_REPO_ROOT)도 켜질 때 값으로 돌린다 — 새 판이 옛 설치 경로를 물려받지 않게", () => {
+    const fresh = snapshotLaunchEnv({});
+    const env: Record<string, string | undefined> = { OPRN_REPO_ROOT: "/tmp/.mount_old/resources/app.asar" };
+    restoreLaunchEnv(env, fresh);
+    expect(env).toEqual({});
+    const given = snapshotLaunchEnv({ OPRN_REPO_ROOT: "/home/me/oprn" });
+    const later: Record<string, string | undefined> = { OPRN_REPO_ROOT: "/tmp/.mount_old/resources/app.asar" };
+    restoreLaunchEnv(later, given);
+    expect(later).toEqual({ OPRN_REPO_ROOT: "/home/me/oprn" });
+  });
 });
 
 describe("compareSemver", () => {

@@ -21,6 +21,9 @@ export default {
     "package.json",
     // 패키지 안에서 런타임에 읽는 것들. dist/ 에 이미 복사된 것은 위 줄이 담는다.
     "scripts/lib/**",
+    // 호스트가 OPRN_REPO_ROOT(앱 경로) 아래에서 읽는 고정 커밋 표 — 공방 생성기·월드맵 키트 캐시를 찾는다.
+    "tiledata/gen-kits.lock.json",
+    "tiledata/worldmap-kit.lock.json",
     "!**/*.d.mts",
   ],
   asar: true,

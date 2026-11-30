@@ -388,6 +388,25 @@ v2 는 로직 낱말(`SCRIPT_TIER`)이 맞으면 네 도구를 처음부터 싣�
   레코드를 다섯 번 다시 보내다 끝났다. 원래 없던 칸(`farmTool:"hoe"`)·저장값과 형이 다른 칸(`"noLimit"`→5)은 버리고 경고한다.
   `event` 안에 넣어 보낸 `replacePages` 는 저장 전에 뗀다.
 
+## EasyRPG 계열 칩셋 차단 — 대체품이 생기기 전까지 (2026-10-06)
+
+사용자 결정: 「대체품이 생기기 전까지 막고」, 등록 장소는 「조수 추천 목록에 넣어놔라」.
+
+- **판정** `src/project/retiredEasyRpgTilesets.ts::isRetiredEasyRpgTileset` — `easyrpg_chipset_*`, `forest_harmony*`(설원·화산·사막·가을),
+  `atlas_biome_*`(0~2729 가 숲마을 재칠, `atlas_biome_dungeon` 은 EasyRPG 배·던전 재묶음), `oprn_dungeon_*`, 그 밖에 `tilesetFamily==="easyrpg"`(Tibo·탈것 시트).
+  사본 타일셋은 `referenceSourceTilesetId` 를 따라간다. 예외: 월드맵 셋(`easyrpg_chipset_world`·`easyrpg_chipset_retro_world`·`atlas_biome_world`)과 손 도트 실내 `atlas_biome_interior`.
+- **집행** `toolRunner.rejectRetiredEasyRpgMaps` — 쓰기 도구가 끝난 뒤 **새 맵**이나 **칩셋이 바뀐 맵**이 폐기 칩셋이면 `retired-easyrpg-tileset` 으로 거부하고
+  프로젝트를 되돌린다. `ToolContext.assistantRun` 이 켜진 실행(Pi 런타임 `piAgentRuntime`, `AssistantSession.toolContext`)에서만 돈다 —
+  편집기 UI·명령 팔레트·콘텐츠 스크립트는 그대로다. 이미 깐 맵은 사람·조수 모두 계속 고친다.
+  `import_region_reference`(`LIBRARY_IMPORT_TOOLS`)는 면제 — 숲마을·던전 등록 장소는 그대로 추천·가져오기 대상이다. 공용 오브젝트 찍기, `build_concept_example` 도 막지 않는다.
+- **숨김** `run_dungeon_room_pipeline`·`start_dungeon_room_session`·`advance_dungeon_room_build`·`evaluate_dungeon_room`·`list_dungeon_room_themes`·`generate_map` 은
+  `deprecated` + `supersededBy: import_region_reference`(`toolRegistry.retireEasyRpgGenerator`). 실행은 남는다(옛 테스트·스크립트).
+  `author_village` 숲마을 모드와 `author_house` 연결 실내(EasyRPG 실내)는 숨기지 않았고 실행기가 막는다.
+- **안내 문구** 모험 보완(`adventureCompletion.ts`)·맥락(`contextBuilder.ts`)·몬스터 장르 체육관(`welcomeGenrePresets.ts`, `qa/gameCheck/monster.ts`)·월드맵 마을 힌트(`worldTerrainTools.townArtHint`)는
+  던전=등록 장소 가져오기, 체육관·등대 꼭대기 방=`build_hand_interior_room`, 맞는 장소가 없으면 「아직 만들 수 없다」 보고로 바꿨다.
+- **기본 칩셋** `defaultOutdoorTilesetId` 는 버들항이 있으면 버들항이다. 버들항 맵이 하나도 없고 EasyRPG 계열 맵만 있는 옛 프로젝트만 숲마을을 유지한다.
+  예전엔 버들항 아닌 맵(실내 v5·세계 지도) 하나만 있어도 숲마을로 새었다. `build_world` 의 모든 역할(던전·실내 포함) 자리 맵도 이 기본값을 쓰고, 채움 칸은 `blankFillTileFor` 다(합본 마을 잔디 번호를 버들항에 깔던 결함).
+- 스키마 계약 테스트(`generateMap`·`connectedDungeonGeneration`)는 숨김을 풀어 확인한다. 대체 칩셋이 생기면 이 차단을 해당 계열로 풀거나 생성기를 옮긴다.
 
 ## FF6 마석 성장 도구 — upsert_equipment_slot · apGrants · levelUpBonus (2026-10-15)
 
@@ -1079,7 +1098,7 @@ GitHub 출처 6건), `find_tools` 발견 후 다음 턴 실행까지 실측했�
 - 시험 regionPlaceTools 계약(외관·실내·왕복·품목·병합 무손실·되돌리기·거부), 능력 표 `scripts/qa/region-directives/`.
 - 빠른 적용 및 무-Todo 직행(2026-11-25, 오너 «우선 깔고, 그 후에 검증하고 경고… 적당히», 2026-11-28 Sol 6.2 직행 확장):
   - 선택 영역 노트(`REGION_PLACE_NOTE_MARK` · `V2_REGION_SELECTION_MARK`, 전체 게임 제작 제외)는 `fastApplyTurn` 으로, 게임 전체 제작(`buildsWholeGame`)이 아닌 모든 일반 편집·오디오·단일 장소·질문 요청은 `directV2Turn`(`src/ai/v2/turn/fastApply.ts`)으로 가린다.
-  - `directV2Turn` 은 할 일(`todo`) 목록과 `todoId` 래핑·첫 쓰기 되돌림(`firstWriteBounces`)·`v2.no_todo`·리드 계획·독립 검토자(`v2.advisor`, 기본 비활성 · `OPRN_V2_ADVISOR=1` 선택)를 건너뛴다(`modelHooks.ts` · `afterMain.ts` · `finishTurn.ts` · `support.ts`). 선택 영역은 사소한 외형·장면 지적만 경고(`v2.fast.warnings`)로 넘기고 엔딩 미연결·0변경·전투 전멸·출구 길막 같은 치명적 플레이 불가 결함에만 최대 1회 보정(`v2.fast.repair`)하며, 일반 `directV2Turn` 은 결정론적 `v2GateProblems` 통과 시 추가 왕복 0회로 종료하고 결함 발견 시 최대 1회 보정(`v2.direct.repair`)한다(`v2BaselineGameKeys` 는 이번 턴 요청 낱말 미충족 결함을 기존 결함으로 면제하지 않음).
+  - `directV2Turn` 은 할 일(`todo`) 목록과 `todoId` 래핑·첫 쓰기 되돌림(`firstWriteBounces`)·`v2.no_todo`·리드 계획·독립 검토자(`v2.advisor`, 기본 비활성 · `OPRN_V2_ADVISOR=1` 선택)를 건너뛴다(`modelHooks.ts` · `afterMain.ts` · `finishTurn.ts` · `support.ts`). 선택 영역은 사소한 외형·장면 지적만 경고(`v2.fast.warnings`)로 넘기고 엔딩 미연결·0변경·전투 전멸·출구 길막 같은 치명적 플레이 불가 결함에만 최대 1회 보정(`v2.fast.repair`, 판정은 `fastApply.ts` `isFatalFastRegionProblem`)하며 — 회복 수단 없음(`no-healing`)은 경고다(2026-11-30: 영역 사냥터 지시에 요청 밖 회복의 샘을 짓게 했다), 일반 `directV2Turn` 은 결정론적 `v2GateProblems` 통과 시 추가 왕복 0회로 종료하고 결함 발견 시 최대 1회 보정(`v2.direct.repair`)한다(`v2BaselineGameKeys` 는 이번 턴 요청 낱말 미충족 결함을 기존 결함으로 면제하지 않음).
   - 선택 영역 턴은 전면 도구(`upFront`, 상한 58k자)에 권장 아키타입 도구(`building_place`·`start_point`·`boss`·`quest` 포함)·JRPG 의도 도구(`regionIntentTools`)·영역 시공 도구·참고문서 도구를 바로 실어 `load_tools`+`call_tool` 왕복을 없앤다(`toolExposure.ts`) — 별도 대사 윤문 후처리(`dialoguePolishHook`)도 명시 요청이 없으면 생략한다.
   - 드래그 영역 쓰기 가드(`regionWriteGuard.ts`)는 이번 턴에 생성된 실내·던전 자식 맵과 후속 호출 편집(`turnStartMapIds`), 기존 맵으로의 왕복 복귀 문 추가, 공유 타일셋의 비파괴 끝 슬롯/이식 확장을 허용하고, `ToolContext.lockRegion` 아래 `fill_region` 벽 틈 확장·오토타일 재계산과 이벤트 자동 착지는 잠금 사각형 안으로 클리핑된다(`constructionTools.ts` · `eventTools.ts`). 단일 사용자 드래그 병합(`mergeMapBundles(..., { allowRegionGlobals: true })`)은 `quests`·`storyFlags`·`endings`·`session`·`titleScreen` 및 충돌 없는 DB 레코드 수정을 3방향 병합한다.
   - `build_region_place` 보강: 시작 위치 매몰 시 문 앞으로 자동 이전, 영역 내 수풀·소품 장애물 자동 정리 재시도, `peopleChipLock` 안전 역할 대체 체인, 슬림 스타터 DB 무기점·빵집 자동 품목 시드, 예배당·집 파티 회복, 살림집 주인 출구 길목 회피, `joseon_baram` 동계열 내실 연결(`link_joseon_interior`).

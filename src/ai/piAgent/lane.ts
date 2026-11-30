@@ -120,7 +120,7 @@ export function laneBundleIds(project: Project, spec: LaneSpec): string[] {
 export function reduceLane(state: LaneState, event: LaneEvent): LaneState {
   if (state.trace && ["done", "error", "stopped", "applied", "discarded"].includes(event.type)) {
     const phase = ({ done: "검토 대기", error: "실패", stopped: "중단", applied: "적용됨", discarded: "버림" } as Record<string, string>)[event.type]!;
-    state = { ...state, trace: activityPhase(state.trace, phase) };
+    state = { ...state, trace: activityPhase(state.trace, phase, Date.now(), event.type === "error" ? event.message : undefined) };
   }
   switch (event.type) {
     case "activity": return state.trace ? { ...state, trace: recordActivityEvent(state.trace, event.event) } : state;

@@ -954,6 +954,23 @@ AI 대화 창 자체도 상단 `ai-collapse`로 접는다. 왼쪽 도구 패널 
 `reconcile(merged.project)`로 최종 수용 결과를 표시한다. 하위 done의 전체 프로젝트는
 다른 팀원의 변경을 덮어쓸 수 있으므로 최종 결과로 취급하지 않는다.
 
+## 실행별 변경 장부 — «이번 실행이 바꾼 것» 은 남의 변경을 빼고 잰다 (2026-11-30)
+
+실시간 적용 체크포인트의 ACK 는 편집기가 지금 스토어 위에 3-way 로 얹은 결과(`aiPiPublication.ts` → `applyProposedProject` 의
+`rebase`)라, 그 사이 사람이 고친 기물·타일이나 다른 실행이 놓은 사람이 섞여 워커의 `ctx.project` 로 돌아온다. 워커가 그 병합본을
+받는 것은 **그대로 둔다** — 다음 체크포인트의 계보(`rebase.lineage`)가 그 병합본이라, 워커가 제 사본만 들고 있으면 다음 체크포인트가
+남의 변경을 «되돌림» 으로 보내 3-way 가 그것을 지운다. 틀렸던 것은 그 뒤 «이번 실행이 바꾼 것» 을 실행 시작 사본(`request.project`)과
+비교해 잰 쪽이다(t87u 로그: 남의 NPC 에 칩·얼굴을 만들고, 사람 편집이 `map_delta` 로 AI 시공처럼 다시 흘렀다).
+
+| 조각 | 자리 | 계약 |
+| --- | --- | --- |
+| 장부 | `src/ai/piAgent/runLedger.ts` | `absorbForeignChanges(runBase, sent, ack)` 가 ACK 가 보낸 사본과 다른 맵 자리만 기준선에도 옮긴다 — 기준선↔`ctx.project` 비교에 이 실행의 몫만 남는다. 칸 배열은 칸 단위(이 실행이 맵 크기를 바꿨으면 좌상단 기준 좌표로 잇는다), 이벤트는 id 단위, 사전(스택·relief)은 열쇠마다 같은 규칙이다 — 전송용 `map_delta` 의 «층 통째» 증분을 쓰면 이 실행이 고친 칸까지 묻힌다. 남이 새로 만든 맵(보낸 사본에도 없던 맵)은 통째로(복제) 들어가고, 이 실행이 만든 맵은 건드리지 않으며, 남이 크기를 바꾼 맵은 ACK 쪽이 이긴다. 받은 맵 사전은 고치지 않는다(첫 기준선은 `request.project.maps` 자체). **맵 밖 키는 옮기지 않는다**(키 통째로 옮기면 같은 키 안의 이 실행 몫까지 묻힌다). |
+| 워커 | `scripts/lib/piAgentRuntime.ts` | 체크포인트마다 `runBase` 를 굴리고 시공 섀도우(`ghostShadow`)에도 같은 증분을 조용히 옮긴다 — 남의 변경은 `map_delta` 에 다시 실리지 않는다. 사람 만들기(`misfitCharacters`·`facelessNewAppearances`·`facelessFitCharacters`)·배치 품질·실내 완성 검사가 `runBase` 와 비교한다. 최종 `done`(`changedKeys`·적용)은 그대로 `request.project` 기준이다. |
+| v2 | `src/ai/v2/shared/env.ts` `runBaseOf(env)` | 끝맺음 관문(`gameFindings`·`variationStructureProblems`·«하나도 안 바뀜»)과 이미 있던 문제 열쇠(`afterMain.refreshBaselineKeys`, 기준선이 바뀌면 다시 잰다)가 이 기준선을 쓴다. |
+
+같은 맵 겹치는 실행은 이미 `mapRunLocks`(맵·영역 잠금)가 거절하고, 발행은 `aiPiPublication` 의 줄(queue) 하나로 차례대로 적용된다 —
+섞여 오는 남의 변경은 주로 사람 편집과 겹치지 않는 영역 실행이라 줄 세우기를 더하지 않았다. 검은 화면 깜빡임(캔버스 resize)과는 무관하다.
+
 
 ## 조수 채팅은 Pi 하나다 — 세션 경로를 걷어냈다 (2026-09-11)
 
@@ -1255,6 +1272,11 @@ without role selections retain their prior behavior.
 - **AI 그림 생성은 큐 단위다 (2026-09-04):** 같은 필드가 내부에 `createImageGenerationQueue()`(`src/ai/imageGenerationQueue.ts`, FIFO·직렬 기본·취소/재시도/끝난 항목 지우기)를 들고, 버튼은 단발 요청 대신 작업을 쌓는다. 만드는 동안에도 프롬프트를 계속 추가할 수 있고, 실패한 작업은 에러 메시지와 함께 목록에 남으며 `다시 시도` 로 살린다. 완료 작업은 큐가 돌려준 dataUrl 을 `insertGeneratedPictureAsset()` 으로 등록한 뒤 기존 `onInserted` 로 넘기므로 호출부(적 그래픽 행·얼굴 폼·리소스 피커)는 그대로다. 스타일은 기존 폼 시트(구 06-page-modern-forms.css 의 `ai-image-queue-*`)에 얹는다 — 새 시트는 CSS 파일 수 래칫에 걸린다. 계약: imageGenerationQueue 계약(상태 기계 8건), aiImageGenerateQueue 계약(UI 6건).
 
 - **AI 그림 생성은 showPicture 폼에서 끝난다 (2026-09-03, 위 공용 필드로 통합):** 「그림 표시」 폼의 `AI로 만들기`(`src/editor/panels/eventEditor/showPictureAiField.ts`)가 `generateAiImage()`(`src/ai/imageGenerationClient.ts`, 요청 모델 `gemini-3.8-flash` — 대화 제공자와 무관한 Antigravity 고정 경로, 상세는 `editor-ai-tools.md` 「이미지 생성은 Antigravity 한 경로뿐이다」)로 그림을 만들고 `insertGeneratedPictureAsset()`(`src/editor/generatedPictureAsset.ts`)으로 `project.assets.uploaded`(`kind: "picture"` + resourceProfile)에 심은 뒤 그 id 를 커맨드 `resourceId` 에 넣는다. 빈 프롬프트는 요청하지 않고, 401 은 인증 안내를 그대로 올린다. 계약: showPictureForm 계약, generatedPictureAsset 계약, imageGenerationClient 계약.
+
+## 맵 실행 예약과 대기열 대기 (2026-11-30)
+
+- `src/ai/piAgent/mapRunLocks.mjs`: 브라우저·companion·팀이 공유하는 예약 정책. 같은 프로젝트의 맵 집합이 겹치면 두 번째 호출을 거절한다. 맵 범위가 없거나 제한 없는 작업/팀 요청은 프로젝트 전체를 예약한다.
+- 편집기 대기열과 예약 범위는 다르다(2026-11-30): 대기열(`aiMapRunQueue`)은 스레드의 집 맵 id 하나로 줄 세우고, 예약은 그 맵의 하위 트리 전체(시작 맵은 맵 트리의 뿌리라 모든 맵)나 프로젝트 전체를 잡는다. 그래서 대기열을 통과한 턴도 예약에서 막힐 수 있다. `runPiCommand` 는 이때 거절하지 않고 `acquireWhenFree` 로 예약이 풀릴 때까지 기다린다(상태 「앞 작업 끝나는 중…」, 안내 한 줄, 중단 신호가 오면 예약 없이 끝). 회귀: `test/piAgentMapBundle.test.ts`.
 
 
 ## 빠른 연결 — OpenRouter 키 하나로 시작 (2026-11-03)

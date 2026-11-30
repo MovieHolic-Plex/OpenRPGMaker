@@ -48,14 +48,17 @@ export interface CharacterRole {
 }
 
 /**
- * 역할은 이름(과 role 인자)에서만 읽는다 — 대사에서 읽으면 「여관에 가 봐」 하는 미라가 여관 주인이 된다.
- * 나이·성별은 이름에 없을 때만 대사까지 본다. 역할 낱말이 없으면 undefined(판정하지 않는다).
+ * 역할은 role 인자(`told`)와 이름에서만 읽는다 — 대사에서 읽으면 「여관에 가 봐」 하는 미라가 여관 주인이 된다.
+ * 명시한 role 이 있으면 그것이 이긴다: 이름과 이어 붙여 첫 규칙을 고르면 role 「행상인」인 「들꽃 장수」가 꽃집이 됐다(2026-11-30).
+ * role 이 있는데 아는 역할이 아니면 판정하지 않는다. 나이·성별은 role·이름에 없을 때만 대사까지 본다.
  */
-export function characterRoleOf(text: string, name = text): CharacterRole | undefined {
-  const rule = ROLE_RULES.find((entry) => entry.role.test(name));
+export function characterRoleOf(text: string, name = text, told = ""): CharacterRole | undefined {
+  const said = told.trim();
+  const rule = ROLE_RULES.find((entry) => entry.role.test(said || name));
   if (!rule) return undefined;
-  const look = (re: RegExp) => re.test(name) || re.test(text);
-  const gender = FEMALE.test(name) ? "female" : MALE.test(name) ? "male" : FEMALE.test(text) ? "female" : MALE.test(text) ? "male" : undefined;
+  const named = `${said} ${name}`;
+  const look = (re: RegExp) => re.test(named) || re.test(text);
+  const gender = FEMALE.test(named) ? "female" : MALE.test(named) ? "male" : FEMALE.test(text) ? "female" : MALE.test(text) ? "male" : undefined;
   return { rule, elder: look(ELDER), child: look(CHILD), ...(gender ? { gender } : {}) };
 }
 
@@ -70,8 +73,8 @@ export interface ChipFit {
 }
 
 /** 칩 설명이 역할을 보여 주는가. 역할 낱말이 없는 이름이나 카탈로그 밖 칩은 맞는 것으로 친다. */
-export function chipFitsRole(entry: CharsetSemanticEntry | undefined, text: string, name = text): ChipFit {
-  const role = characterRoleOf(text, name);
+export function chipFitsRole(entry: CharsetSemanticEntry | undefined, text: string, name = text, told = ""): ChipFit {
+  const role = characterRoleOf(text, name, told);
   if (!role || !entry) return { fits: true };
   const look = entryText(entry);
   if (!role.rule.looks.some((word) => look.includes(word.toLowerCase()))) {

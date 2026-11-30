@@ -202,7 +202,7 @@
       "spec": "tiledata/modern-city/ogv2-urban-std-v2/spec.json",
       "piecesDir": "tiledata/modern-city/ogv2-urban-std-v2/pieces",
       "packDir": "tiledata/modern-city/ogv2-urban-std-v2/dist-pack",
-      "count": 24
+      "count": 30
     }
   ]
 }

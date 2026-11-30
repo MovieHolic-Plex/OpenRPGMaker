@@ -46,7 +46,7 @@ export function misfitCharacters(project: Project, base: Project): MisfitCharact
       const sprite = visibleSprite(event);
       if (!sprite || project.assets.uploaded[sprite.id]) continue;
       const told = characterRoleText(project, mapId, event.id);
-      const fit = chipFitsRole(charsetEntryOf(sprite.id, sprite.characterIndex), `${told} ${eventRoleText(event)}`, `${told} ${event.name}`);
+      const fit = chipFitsRole(charsetEntryOf(sprite.id, sprite.characterIndex), `${told} ${eventRoleText(event)}`, event.name ?? "", told);
       if (!fit.fits && fit.role) out.push({ mapId, eventId: event.id, name: told ? `${event.name.trim()} (${told})` : event.name.trim(), role: fit.role, why: fit.why ?? '' });
     }
   }
@@ -69,7 +69,7 @@ export function facelessFitCharacters(project: Project, base: Project): MisfitCh
       if (!sprite || reviewedFaceIdForCharset(sprite.id, sprite.characterIndex)) continue;
       if ((event.pages ?? []).some(page => hasFaceCommand(page.commands ?? []))) continue;
       const told = characterRoleText(project, mapId, event.id);
-      const fit = chipFitsRole(charsetEntryOf(sprite.id, sprite.characterIndex), `${told} ${eventRoleText(event)}`, `${told} ${event.name}`);
+      const fit = chipFitsRole(charsetEntryOf(sprite.id, sprite.characterIndex), `${told} ${eventRoleText(event)}`, event.name ?? "", told);
       const chipKey = `${sprite.id}#${sprite.characterIndex}`;
       if (!fit.fits || !fit.role) continue;
       const same = out.find(entry => entry.chipKey === chipKey);

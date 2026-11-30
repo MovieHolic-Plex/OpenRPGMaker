@@ -23,6 +23,18 @@ import { editorState } from "@/editor/editorState";
 
 describe("commandFieldAliases", () => {
   isolateTimers();
+  // 2026-11-30 들판 행상인: 정본 칸 stock 에만 품목을 적어 「itemIds가 배열이 아닙니다」로 place_npc 가 반려됐다.
+  it("shop.stock 의 품목으로 비어 있는 itemIds 를 채운다", () => {
+    const rows: Record<string, unknown> = { kind: "shop", stock: [{ itemId: "item_potion", priceOverride: 50 }, { itemId: "item_ether" }] };
+    expect(canonicalizeCommandFieldAlias(rows)).toContain("itemIds");
+    expect(rows).toMatchObject({ itemIds: ["item_potion", "item_ether"], stock: [{ itemId: "item_potion", priceOverride: 50 }, { itemId: "item_ether" }] });
+    const ids: Record<string, unknown> = { kind: "shop", stock: ["item_potion", "item_antidote"] };
+    canonicalizeCommandFieldAlias(ids);
+    expect(ids).toEqual({ kind: "shop", itemIds: ["item_potion", "item_antidote"] });
+    const kept: Record<string, unknown> = { kind: "shop", itemIds: ["item_potion"], stock: [{ itemId: "item_ether" }] };
+    expect(canonicalizeCommandFieldAlias(kept)).toBeUndefined();
+    expect(kept.itemIds).toEqual(["item_potion"]);
+  });
   // 결과 분기를 써 놓고 branchOnResult 를 빠뜨리거나 전투 설정을 battleProcessing 칸에 한 번 더 감싼 명령
   // — 첫 관장의 승리 분기(배지·엔딩)가 한 번도 돌지 않았다(2026-10-06 qa:game monster-collect r2).
   describe("battleBranchAlias", () => {
