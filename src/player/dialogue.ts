@@ -1624,12 +1624,22 @@ export function createDialogueUI(
           setHiddenState(false);
           scheduleReading();
           // 같은 누름의 click 이 게임(맵 터치 이동)에 닿지 않게 한 번 삼킨다.
+          // 다음 누름이 시작되면 잔여 삼키기를 즉시 해제해 방금 뜬 선택지 클릭이 먹히지 않게 한다.
+          let armed = true;
+          const disarm = (): void => {
+            if (!armed) return;
+            armed = false;
+            host.removeEventListener("click", swallowClick, true);
+            host.removeEventListener("pointerdown", disarm, true);
+            window.clearTimeout(timerId);
+          };
           const swallowClick = (clickEvent: Event): void => {
             swallow(clickEvent);
-            host.removeEventListener("click", swallowClick, true);
+            disarm();
           };
           host.addEventListener("click", swallowClick, true);
-          window.setTimeout(() => host.removeEventListener("click", swallowClick, true), 500);
+          host.addEventListener("pointerdown", disarm, true);
+          const timerId = window.setTimeout(disarm, 500);
         };
         const onHiddenKey = (event: KeyboardEvent): void => {
           if (event.key === "Control" || event.key === "Shift" || event.key === "Alt" || event.key === "Meta") return;
@@ -1890,6 +1900,8 @@ export function createDialogueUI(
       // 열린 직후, 이 선택지가 keydown 을 하나도 받지 않은 채 들어온 키보드발 클릭(detail 0)만 버린다.
       const openedAt = performance.now();
       let sawKeyDown = false;
+      let sawPointerDown = false;
+      choicesEl.addEventListener("pointerdown", () => { sawPointerDown = true; });
       const cleanup = (): void => {
         settled = true;
         document.removeEventListener("keydown", onKey);
@@ -2021,7 +2033,7 @@ export function createDialogueUI(
         btn.addEventListener("mouseenter", () => setSelected(idx));
         btn.addEventListener("focus", () => setSelected(idx));
         btn.addEventListener("click", (event) => {
-          if (event.isTrusted && event.detail === 0 && !sawKeyDown && performance.now() - openedAt < 400) return;
+          if (event.isTrusted && event.detail === 0 && !sawKeyDown && !sawPointerDown && performance.now() - openedAt < 400) return;
           pick(idx);
         });
         buttons.push(btn);
