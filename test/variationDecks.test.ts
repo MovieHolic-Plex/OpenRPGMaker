@@ -1,6 +1,7 @@
 // 장르 변주 데크·뽑기·카드 — 짓는 길이 실제 코드의 표에 있는지, 같은 씨앗은 같은 결과인지, 사용자 말이 이기는지, 카드가 600자 안인지.
 // 지시문 글(문장)은 못박지 않는다 — 기계가 읽는 값(길 낱말·개수·순서·길이)만 본다.
 import { describe, expect, it } from "vitest";
+import { wholeGame } from "./support/declare";
 import { getTool } from "@/editor/tools/toolRegistry";
 import { createV2Tools } from "@/ai/v2/tools/verbs";
 import { V2Session } from "@/ai/v2/turn/session";
@@ -227,7 +228,8 @@ describe("structure tools", () => {
   });
 });
 
-const HORROR_TASK = "밤의 미술관에 갇힌 아이가 빠져나가는 공포 게임을 만들어 줘.";
+// 게임 하나인지는 모델의 선언이 정한다(§10 1번).
+const HORROR_TASK = wholeGame("밤의 미술관에 갇힌 아이가 빠져나가는 공포 게임을 만들어 줘.");
 
 /** 카드 구조가 name 을 이름 대는 호러 게임 하나의 v2 동사 이름들(그런 카드가 없으면 빈 묶음). */
 function cardVerbs(name: string): Set<string> {

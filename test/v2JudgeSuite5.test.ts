@@ -27,6 +27,7 @@ import type { StorePackManifest } from "@/assetStore/format";
 import { runToolAsync } from "@/editor/tools/asyncToolRunner";
 import { createEmptyToolProject } from "@/editor/tools/emptyProject";
 import { isolateTimers } from "./mergedTeardown";
+import { declared } from "./support/declare";
 import { findNpcGraphicMatches } from "@/assets/charsetQuery";
 import { lookMismatches, pristineFantasyHero, titleBackdropMismatch } from "@/ai/v2/judge/lookChecks";
 import { charsetFrameIndex } from "@/assets/easyrpgRtp";
@@ -172,18 +173,22 @@ describe("gameChecks", () => {
         expect(resolveMapBgm(project, "m")).toMatchObject({ kind: "play", resourceId: "calm" });
       });
     });
+    // 2026-11-30 §10 1번: 음악만인지는 낱말이 아니라 모델의 선언(scope audio · audio music)이 정한다. 선언 없는 글은 음악만이 아니다.
     describe("music-only requests", () => {
+      const musicOnlyTurn = { scope: "audio", audio: "music" } as const;
+      declared("아오오니 느낌으로 추격 음악", musicOnlyTurn);
+      declared("투더문처럼 잔잔하게 엔딩곡", musicOnlyTurn);
+      declared("추격자 만들고 추격 음악", { scope: "edit", audio: "music", topics: ["chase"] });
       it.each([
-        ["아오오니 느낌으로 추격 음악", true],
-        ["투더문처럼 잔잔하게 엔딩곡", true],
-        ["테일즈런너처럼 신나는 거 마을에 깔아 줘", true],
-        ["배경음악 추가해 줘", true],
-        ["엔딩곡 만들어 줘", true],
-        ["보스 만들고 보스곡 넣어 줘", false],
-        ["추격자 만들고 추격 음악", false],
-        ["마을을 만들고 배경음악 깔아 줘", false],
-        ["파판처럼 마을 만들어", false],
-      ] as const)("「%s」 music-only = %s", (task, expected) => {
+        ["아오오니 느낌으로 추격 음악", musicOnlyTurn, true],
+        ["배경음악 추가해 줘", musicOnlyTurn, true],
+        ["엔딩곡 만들어 줘", musicOnlyTurn, true],
+        ["보스 만들고 보스곡 넣어 줘", { scope: "edit", boss: true, audio: "music" }, false],
+        ["마을을 만들고 배경음악 깔아 줘", { scope: "place", audio: "music" }, false],
+        ["파판처럼 마을 만들어", { scope: "place" }, false],
+        ["테일즈런너처럼 신나는 거 마을에 깔아 줘", undefined, false],
+      ] as const)("「%s」 music-only = %s", (task, turn, expected) => {
+        if (turn) declared(task, turn);
         expect(musicOnly(task)).toBe(expected);
       });
 

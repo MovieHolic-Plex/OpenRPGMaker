@@ -22,6 +22,7 @@ import type { PlaceSpec } from "@/ai/v2/shared/types";
 import { SURFACES, tilesetSurface } from "@/project/tilesetSurface";
 import { isRoadCell, roadMaterial, surfaceKind } from "@/ai/v2/place/surface";
 import { isolateTimers } from "./mergedTeardown";
+import { declared } from "./support/declare";
 
 describe("aiV2AfterPage", () => {
   isolateTimers();
@@ -59,8 +60,10 @@ describe("aiV2AfterPage", () => {
       expect(ev.pages[1]!.conditions.some((c) => (c as { kind: string }).kind === "selfSwitch")).toBe(true);
       expect(JSON.stringify(ev.pages[2]!.commands)).toContain("밤 추억");
     });
-    it("loads HUD and menu tools for HUD/menu words", () => {
-      expect(v2ExtraToolNames("HUD 를 끄고 메뉴에서 스킬·장비를 빼 줘")).toEqual(expect.arrayContaining(["set_field_hud", "configure_field_menu"]));
+    // 2026-11-30 §10 1번: 도구 묶음은 낱말이 아니라 선언의 kits 로 싣는다.
+    it("loads HUD and menu tools for a declared hud_menu kit", () => {
+      expect(v2ExtraToolNames("HUD 를 끄고 메뉴에서 스킬·장비를 빼 줘")).not.toContain("set_field_hud");
+      expect(v2ExtraToolNames(declared("HUD 를 끄고 메뉴에서 스킬·장비를 빼 줘", { scope: "edit", kits: ["hud_menu"] }))).toEqual(expect.arrayContaining(["set_field_hud", "configure_field_menu"]));
     });
   });
 });

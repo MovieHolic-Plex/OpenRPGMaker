@@ -9,8 +9,11 @@ import { V2Session } from "@/ai/v2/turn/session";
 import { OPENING_DIRECTOR_TOOLS } from "@/editor/tools/openingDirectorTools";
 import { OPENING_STAGE_TOOLS } from "@/editor/tools/openingStageTools";
 import { coerceToolArgs } from "@/ai/piAgent/argCoerce";
+import { declared } from "./support/declare";
 
 describe("openingPolicy", () => {
+  // 2026-11-30 §10 1번: 오프닝 일인지는 낱말이 아니라 모델의 선언(topics·kits opening)이 정한다.
+  declared("새 게임 오프닝 만들어 줘", { scope: "edit", topics: ["opening"], kits: ["opening"] });
   it("gives every model the same opening tools — only image generation hides generate_art (no model-name tiers)", () => {
     const p = createBlankProject() as Project;
     const runExposure = (model: string, canGenerateImages: boolean) => {
