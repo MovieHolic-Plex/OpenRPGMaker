@@ -4,7 +4,7 @@
 // 않고 맵 id 해시로 만든 대체 무늬를 남긴다. 캐시 키는 맵 내용 시그니처라서 타일을
 // 고치면 자동으로 다시 렌더된다. 캐시는 렌더된 캔버스를 그대로 들고 있는다 — data URL
 // 로 두면 재렌더마다 이미지 디코드를 기다려야 해서 행이 한 번 비어 보인다.
-import { drawMapTileLayer, loadTilesetImage } from "@/editor/mapTileDraw";
+import { drawMapTileLayer, drawMapTileLayers, loadTilesetImage } from "@/editor/mapTileDraw";
 import { store } from "@/project/store";
 import type { GameMap, MapId, Project, TilesetDef } from "@/project/types";
 import { el } from "@/util/dom";
@@ -88,6 +88,7 @@ export function createMapThumbnail(mapId: MapId, options: MapThumbnailOptions = 
   canvas.dataset.thumbKey = key;
   const cached = renderedCache.get(key);
   if (cached) {
+    releasePendingTestId(testId, key);
     // 최근 쓴 것을 뒤로 보낸다(LRU) — 화면에 보이는 썸네일이 먼저 버려지지 않게.
     renderedCache.delete(key);
     renderedCache.set(key, cached);
@@ -99,19 +100,7 @@ export function createMapThumbnail(mapId: MapId, options: MapThumbnailOptions = 
   if (options.seedFrom && options.seedFrom.width > 0 && options.seedFrom.height > 0) blit(canvas, options.seedFrom, "pending");
   else if (previousStage && previousStage.width > 0 && previousStage.height > 0) blit(canvas, previousStage, "pending");
   else paintFallback(canvas, mapId);
-  const priorKey = pendingKeyByTestId.get(testId);
-  if (priorKey && priorKey !== key) {
-    const priorSet = pendingTestIdsByKey.get(priorKey);
-    priorSet?.delete(testId);
-    if (priorSet && priorSet.size === 0) {
-      pendingTestIdsByKey.delete(priorKey);
-      const priorTimer = pendingTimersByKey.get(priorKey);
-      if (priorTimer !== undefined && typeof window !== "undefined") {
-        window.clearTimeout(priorTimer);
-        pendingTimersByKey.delete(priorKey);
-      }
-    }
-  }
+  releasePendingTestId(testId, key);
   pendingKeyByTestId.set(testId, key);
   const waitingTestIds = pendingTestIdsByKey.get(key);
   if (waitingTestIds) {
@@ -201,6 +190,37 @@ function hashMapContent(map: GameMap): number {
   return hash;
 }
 
+function releasePendingTestId(testId: string, nextKey?: string): void {
+  const priorKey = pendingKeyByTestId.get(testId);
+  if (!priorKey || priorKey === nextKey) return;
+  pendingKeyByTestId.delete(testId);
+  const priorSet = pendingTestIdsByKey.get(priorKey);
+  priorSet?.delete(testId);
+  if (priorSet && priorSet.size === 0) {
+    pendingTestIdsByKey.delete(priorKey);
+    const priorTimer = pendingTimersByKey.get(priorKey);
+    if (priorTimer !== undefined && typeof window !== "undefined") {
+      window.clearTimeout(priorTimer);
+      pendingTimersByKey.delete(priorKey);
+    }
+  }
+}
+
+function clearPendingKey(key: string): void {
+  const doneIds = pendingTestIdsByKey.get(key);
+  if (doneIds) {
+    for (const id of doneIds) {
+      if (pendingKeyByTestId.get(id) === key) pendingKeyByTestId.delete(id);
+    }
+  }
+  pendingTestIdsByKey.delete(key);
+  const timer = pendingTimersByKey.get(key);
+  if (timer !== undefined && typeof window !== "undefined") {
+    window.clearTimeout(timer);
+    pendingTimersByKey.delete(key);
+  }
+}
+
 async function paintFromMap(
   project: Project,
   map: GameMap,
@@ -215,19 +235,18 @@ async function paintFromMap(
     for (const id of testIds) targets.push(...liveCanvasesFor(id, key));
     return targets;
   };
+  const isSuperseded = (): boolean => {
+    const testIds = pendingTestIdsByKey.get(key);
+    return !testIds || testIds.size === 0 || store.getCurrent().maps[map.id] !== map;
+  };
   const tileset = project.tilesets[map.tilesetId];
-  if (!tileset) {
-    pendingTestIdsByKey.delete(key);
-    return;
-  }
-  // If every canvas waiting on this key has already been unmounted or superseded by a newer checkpoint, skip work.
-  if (liveTargets().length === 0) {
-    pendingTestIdsByKey.delete(key);
+  if (!tileset || isSuperseded()) {
+    clearPendingKey(key);
     return;
   }
   await acquire();
   try {
-    if (liveTargets().length === 0) return;
+    if (isSuperseded()) return;
     const stage = await renderStage(map, tileset, width, height);
     if (!stage) return;
     renderedCache.set(key, stage);
@@ -236,13 +255,7 @@ async function paintFromMap(
   } catch {
     // 대체 무늬가 이미 그려져 있다 — 목록 렌더가 썸네일 하나 때문에 멈추면 안 된다.
   } finally {
-    const doneIds = pendingTestIdsByKey.get(key);
-    if (doneIds) {
-      for (const id of doneIds) {
-        if (pendingKeyByTestId.get(id) === key) pendingKeyByTestId.delete(id);
-      }
-    }
-    pendingTestIdsByKey.delete(key);
+    clearPendingKey(key);
     release();
   }
 }
@@ -290,18 +303,18 @@ export function renderSharedMapStage(
     fullContext.fillStyle = "#1b2430";
     fullContext.fillRect(0, 0, stageWidth, stageHeight);
 
-    const shouldSlice = typeof window !== "undefined" && map.width * map.height > 1024;
-    for (const layer of ["lower", "upper"] as const) {
-      if (!shouldSlice) {
-        drawMapTileLayer(fullContext, image, map, tileset, layer, stageScale);
-        continue;
-      }
-      for (let start = 0; start < map.height; start += STAGE_ROW_CHUNK) {
-        // Abort superseded map snapshots mid-render so rapid checkpoints/paints never finish dead work.
-        if (store.getCurrent().maps[map.id] !== map) return null;
-        const end = Math.min(map.height, start + STAGE_ROW_CHUNK);
-        drawMapTileLayer(fullContext, image, map, tileset, layer, stageScale, { start, end });
-        if (end < map.height || layer === "lower") await yieldToTask();
+    const shouldSlice = typeof window !== "undefined" && typeof drawMapTileLayer === "function" && map.width * map.height > 1024;
+    if (!shouldSlice) {
+      drawMapTileLayers(fullContext, image, map, tileset, stageScale);
+    } else {
+      for (const layer of ["lower", "upper"] as const) {
+        for (let start = 0; start < map.height; start += STAGE_ROW_CHUNK) {
+          // Abort superseded map snapshots mid-render so rapid checkpoints/paints never finish dead work.
+          if (store.getCurrent().maps[map.id] !== map) return null;
+          const end = Math.min(map.height, start + STAGE_ROW_CHUNK);
+          drawMapTileLayer(fullContext, image, map, tileset, layer, stageScale, { start, end });
+          if (end < map.height || layer === "lower") await yieldToTask();
+        }
       }
     }
 
