@@ -45,17 +45,17 @@ const EVENT_PASS_FILL_COLOR = 0x0a246a;
 const EVENT_PASS_FILL_ALPHA = 0.38;
 /** 몸 사각이 겹친 이벤트의 외곽선. 저작 시점 경고이고 lint 와 같은 판정식을 쓴다(D5). */
 const EVENT_OVERLAP_STROKE_COLOR = 0xff6b6b;
-const EVENT_BADGE_FILL_COLOR = 0x1f2937;
-const EVENT_BADGE_FILL_ALPHA = 0.72;
-const EVENT_BADGE_STROKE_COLOR = 0xcbd5e1;
-const EVENT_BADGE_STROKE_ALPHA = 0.95;
 const EVENT_BADGE_ALPHA = 0.95;
 /**
  * 타일 레이어(바닥·상위·높이)에서 배지가 평소에 쉬는 불투명도. 2026-11 목업 대조: 칠하는 동안 Ⓔ 가 맵 전체에 진하게
  * 박혀 타일을 가린다는 지적 → 리드 결정 「흐리게」 — 숨기지 않고 옅게 두었다가, 마우스를 올린 칸만 진하게(EVENT_BADGE_ALPHA).
  * 이벤트 레이어에서는 배지 대신 캐릭터 그림·마커를 원래 진하기로 그린다(아래 renderEventMarkers 의 이벤트 레이어 갈래).
  */
-export const EVENT_BADGE_REST_ALPHA = 0.35;
+export const EVENT_BADGE_REST_ALPHA = 0.85;
+/** 칠하는 레이어의 이벤트 점(방향 C) — 시안의 호박색(--amber #f59e0b)과 흰 테. */
+const EVENT_DOT_COLOR = 0xf59e0b;
+const EVENT_DOT_STROKE_COLOR = 0xffffff;
+const EVENT_DOT_HALO_ALPHA = 0.2;
 export const EVENT_BADGE_HOVER_ALPHA = EVENT_BADGE_ALPHA;
 /** 배지 컨테이너에 붙이는 칸 표지(`"x,y"`). EditScene 이 마우스가 올라간 칸의 배지만 진하게 할 때 찾는다. */
 export const EVENT_BADGE_TILE_KEY = "eventBadgeTile";
@@ -448,20 +448,16 @@ export function eventPageAtGameStart(event: GameEvent, project: Project, map: Ga
 }
 
 function createEventBadgeMarker(scene: Phaser.Scene, x: number, y: number, tileSize: number): Phaser.GameObjects.Container {
+  // 방향 C(2026-11-30, 시안 mock-C): 칠하는 레이어의 이벤트 표시는 작은 호박색 점 하나다.
+  // 예전 「Ⓔ」 원 배지는 지도 위에 글자를 흩뿌려 그림을 가렸다. 무엇인지는 마우스를 올리면 뜨는 이벤트 말풍선이 말하고,
+  // 그림·몸 사각은 이벤트 레이어에서 본다. 마우스를 올린 칸은 EditScene 이 진하게 올린다(highlightEventBadgeAt).
   const marker = scene.add.container(x, y);
-  const badge = scene.add.circle(0, 0, tileSize / 2 - 2, EVENT_BADGE_FILL_COLOR, EVENT_BADGE_FILL_ALPHA);
-  badge.setStrokeStyle(1, EVENT_BADGE_STROKE_COLOR, EVENT_BADGE_STROKE_ALPHA);
-  const label = scene.add.text(0, 0, "E", {
-    color: "#ffffff",
-    fontFamily: projectFontStack(store.getCurrent().system.fonts, "mono"),
-    fontSize: `${tileSize - 7}px`,
-    fontStyle: "bold",
-  }).setOrigin(0.5);
-  marker.add(badge);
-  marker.add(label);
-  // 배지는 이벤트 레이어가 아닐 때(바닥·상위·높이) 그림 없는 이벤트를 알리는 유일한 표시다.
-  // 예전에는 여기서 알파를 0.45 배로 더 낮춰(2026-09-21) 채움이 거의 투명해지고 「E」가 안 읽혔다.
-  // 평소엔 옅게 쉬고(EVENT_BADGE_REST_ALPHA), 마우스를 올린 칸만 EditScene 이 진하게 올린다(highlightEventBadgeAt).
+  const radius = Math.max(2.5, tileSize * 0.14);
+  const halo = scene.add.circle(0, 0, radius + Math.max(2, tileSize * 0.09), EVENT_DOT_COLOR, EVENT_DOT_HALO_ALPHA);
+  const dot = scene.add.circle(0, 0, radius, EVENT_DOT_COLOR, 1);
+  dot.setStrokeStyle(1, EVENT_DOT_STROKE_COLOR, 0.9);
+  marker.add(halo);
+  marker.add(dot);
   marker.setAlpha(EVENT_BADGE_REST_ALPHA);
   return marker;
 }
