@@ -21,7 +21,6 @@ import { el } from "@/util/dom";
 import { setImageWarmQueueSuspended } from "@/assets/imageWarmQueue";
 import { editorPlayBootDiagnosticSink } from "@/app/editorPlayBootDiagnostics";
 import { preloadRuntimeStyles } from "@/app/runtimeStyles";
-import { warmPlayGameRuntime } from "@/player/createPlayGame";
 import {
   getQaQuickSaveSlot,
   getQaRuntimeState,
@@ -104,20 +103,6 @@ let unsubscribeQaBar: (() => void) | null = null;
 // 테스트 실행 중 뷰포트 크기 프리셋(기본 / HD / 레트로 / 모바일).
 type QaViewportPreset = "auto" | "1280x720" | "640x480" | "390x844";
 let activeViewportPreset: QaViewportPreset = "auto";
-let warmupScheduled = false;
-
-/** 편집기 유휴 시간에 플레이 런타임 청크·CSS 를 미리 데워 첫 테스트 실행 지연을 줄인다. */
-export function scheduleTestPlayWarmup(): void {
-  if (warmupScheduled || typeof window === "undefined") return;
-  warmupScheduled = true;
-  const run = (): void => {
-    void warmPlayGameRuntime().catch(() => undefined);
-    void preloadRuntimeStyles().catch(() => undefined);
-  };
-  const ric = (window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback;
-  if (typeof ric === "function") ric(run, { timeout: 2500 });
-  else window.setTimeout(run, 1200);
-}
 
 /** 작업자가 마지막으로 고른 자동 시작 여부. 기본값은 ON — 편집→테스트 왕복에서 타이틀 걷기를 없앤다. */
 const AUTO_START_STORAGE_KEY = `${STORAGE_PREFIX}test-play-auto-start`;

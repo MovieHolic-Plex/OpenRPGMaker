@@ -61,7 +61,6 @@ import {
   openSelectedEventTestModal,
   openTestPlayModal,
   openTroopBattleTestModal,
-  scheduleTestPlayWarmup,
 } from "@/editor/panels/testPlayModal";
 // 좌측 패널 본문(팔레트·맵 트리)은 이제 패널 레지스트리가 그린다 — 여기서 직접 import 하지 않는다.
 // 선택 타일만 바뀐 경우는 시트를 다시 그리지 않도록 팔레트가 활성 칸만 옮긴다.
@@ -400,7 +399,7 @@ export function renderEditor(main: HTMLElement): void {
   window.addEventListener("resize", onWindowResize);
   window.addEventListener(TEMPORARY_SESSION_EXPORTED_EVENT, paintPersistenceBanner);
   window.addEventListener("oprn:test-play-window", onTestPlayWindowRequest);
-  scheduleTestPlayWarmup();
+  scheduleIdlePlayRuntimeWarmup();
   window.addEventListener(AUTHORING_TEST_BOOT_SUCCESS_EVENT, onAuthoringTestBootSuccess);
   window.addEventListener(OPEN_AUTHORING_JOURNEY_EVENT, onOpenAuthoringJourney);
   bindMapSurfaceFocusHandoff(phaserContainer);
@@ -1345,6 +1344,19 @@ export function normalizeAiDockButtonChrome(panel: HTMLElement): void {
   };
   button.addEventListener("click", update);
   update();
+}
+
+let playRuntimeWarmupScheduled = false;
+function scheduleIdlePlayRuntimeWarmup(): void {
+  if (playRuntimeWarmupScheduled || typeof window === "undefined") return;
+  playRuntimeWarmupScheduled = true;
+  const run = (): void => {
+    void import("@/player/createPlayGame").then((m) => m.warmPlayGameRuntime()).catch(() => undefined);
+    void import("@/app/runtimeStyles").then((m) => m.preloadRuntimeStyles()).catch(() => undefined);
+  };
+  const ric = (window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback;
+  if (typeof ric === "function") ric(run, { timeout: 2500 });
+  else window.setTimeout(run, 1200);
 }
 
 function onTestPlayWindowRequest(event: Event): void {
