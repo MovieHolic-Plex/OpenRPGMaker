@@ -1,7 +1,10 @@
 import { editorState } from "@/editor/editorState";
 import { renderHostConnectionIndicator } from "@/editor/teamSession";
 import { makeLeftLayerSwitcher, paintLayerSwitcher, selectSidebarLayer } from "./leftLayerSwitcher";
-import { openLeftDrawer } from "./leftColumnDrawer";
+import { openLeftDrawer, toggleLeftColumn } from "./leftColumnDrawer";
+import { openMapPropertiesDialog } from "./mapPropertiesDialog";
+import { toggleWorldBoard } from "./worldBoardModal";
+import { FLOATING_MAP_SWITCHER_OPEN_EVENT, FLOATING_MINIMAP_TOGGLE_EVENT, FLOATING_MOOD_POPOVER_OPEN_EVENT, isFloatingMinimapShown } from "./floatingMinimapHud";
 import { isTextEditingElement } from "@/editor/hotkeys";
 import { hasOpenModalLayer } from "@/editor/ui/modalStack";
 import { captureFocus, restoreFocus } from "./sidebarFocus";
@@ -31,6 +34,7 @@ import { openWorldPanel } from "@/editor/panels/worldEntries";
 import { deserialize, ProjectFormatError } from "@/project/io";
 import { createScarloxyDemoProject } from "@/project/defaults/defaultProject";
 import type { FlagshipDemoId } from "@/project/flagship/types";
+import { flagshipDemoIdForLocation } from "@/editor/devShowcaseProjects";
 import {
   createProjectPackage,
   ProjectPackageError,
@@ -97,7 +101,7 @@ import { runWhenPointerReleased } from "@/editor/pointerStrokeGate";
 // 세계관·음악·찾기·랜덤 전투·AI 스튜디오·보기·명령 팔레트 칩·저장 기록·편집 이름·전체화면은 ⌘K 명령으로만
 // 닿는다(commandRegistry). 단추를 그리던 함수는 아래 「⌘K 로 옮긴 톱바 단추」 묶음에 남겨 되살릴 수 있게 했다.
 
-type MenuId = "project" | "help" | "more-tools" | "language";
+type MenuId = "project" | "map-crumb" | "help" | "more-tools" | "language";
 
 const autoSaveLog = createLogger("autosave");
 
@@ -223,7 +227,15 @@ function rebuildTopbar(topbar: HTMLElement): void {
   // 프로젝트 이름 ▾ 이 톱바의 메뉴 하나다 — 소재·도움말·언어·AI 설정(예전 ⋯)도 이 안에 둔다(버튼 줄이기 2회차).
   const projectButton = renderMenu("project", projectLabel, () => menuCommands("project", topbar), { className: "studio-project-button", chevron: true, title: `프로젝트 메뉴 — ${projectLabel}` });
   disposeProjectLabel = watchProjectMenuLabel(projectButton);
-  lead.append(renderProductBrand(), projectButton, ...(mode === "edit" ? [renderMapCrumb()] : []));
+  // 방향 C(2026-11-30): 왼쪽 끝은 왼쪽 열 접기 단추다(예전 미니맵 머리의 ◧). 상품 점은 DOM 에만 남긴다.
+  // 저장 상태는 경로 바로 뒤의 옅은 글자다(맥의 「— 편집됨」 자리). 맵 이름은 맵 메뉴(설정·분위기·월드 보드·미니맵)다.
+  lead.append(
+    renderSidebarToggle(),
+    hiddenTopbarControl(renderProductBrand()),
+    projectButton,
+    ...(mode === "edit" ? [renderMapCrumb(topbar)] : []),
+    renderSaveButton(),
+  );
   menuBar.append(lead);
 
   // 가운데 — 편집 칸 한 분절: 지형 · 바닥 · 상위 · 기물 · 이벤트. 「지형」은 레이어가 아니라 붓(토글)이라 radiogroup 밖 첫 칸이다.
@@ -258,7 +270,6 @@ function rebuildTopbar(topbar: HTMLElement): void {
     hiddenTopbarControl(toolButton({ testId: "toolbar-resource-manager", icon: "image", label: headerLabel("resources"), title: headerLabel("resourceLibrary"), onClick: () => openResourceModal() })),
     toolButton({ testId: "topbar-assistant", icon: TOPBAR_ICONS.sparkle, label: "조수", title: "조수 열기", onClick: () => openAssistantDock() }),
     ...(mode === "edit" ? [renderHostConnectionIndicator()] : []),
-    renderSaveButton(),
   );
   if (mode === "edit") trailing.append(renderTestPlayButton());
   // 앱 업데이트 녹색 아이콘 — 새 버전이 있을 때만 오른쪽 상단에 보인다(데스크톱 앱만, src/app/appUpdateChip.ts).
@@ -351,16 +362,20 @@ function currentMapName(): string {
  * 경로의 둘째 칸 「프로젝트 / 지금 맵」. 맵 이름은 저자가 쓴 글이라 번역하지 않는다.
  * 맵 전환·이름 바꾸기 때 글자만 바꾼다 — 톱바를 다시 그리지 않는다.
  */
-function renderMapCrumb(): HTMLElement {
-  const name = el("span", { class: "studio-crumb-map-name", attrs: { translate: "no", "data-i18n-skip": "" } });
+function renderMapCrumb(topbar: HTMLElement): HTMLElement {
+  const button = renderMenu("map-crumb", currentMapName(), () => menuCommands("map-crumb", topbar), { className: "studio-crumb-map-button", chevron: true, title: t("맵 메뉴") });
+  const name = button.querySelector<HTMLElement>(".oprn-menu-item-label");
+  name?.classList.add("studio-crumb-map-name");
+  name?.setAttribute("translate", "no");
+  name?.setAttribute("data-i18n-skip", "");
   const crumb = el("span", {
     class: "studio-crumb-map",
     dataset: { testid: "topbar-crumb-map" },
-    children: [el("span", { class: "studio-crumb-sep", attrs: { "aria-hidden": "true" }, text: "/" }), name],
+    children: [el("span", { class: "studio-crumb-sep", attrs: { "aria-hidden": "true" }, text: "/" }), button],
   });
   const paint = (): void => {
     const next = currentMapName();
-    if (name.textContent !== next) name.textContent = next;
+    if (name && name.textContent !== next) name.textContent = next;
     crumb.title = `${t("현재 맵")}: ${next}`;
   };
   paint();
@@ -368,6 +383,29 @@ function renderMapCrumb(): HTMLElement {
   const offStore = store.subscribe(paint);
   disposeMapCrumb = () => { offState(); offStore(); };
   return crumb;
+}
+
+/** 맵 메뉴 — 예전 떠 있는 미니맵 머리의 ◈ 월드 보드 · ☀ 분위기 · ⚙ 맵 설정과 맵 바꾸기 · 미니맵 보기가 여기 모인다. */
+function mapMenuCommands(): readonly MenuCommand[] {
+  const id = editorState.get().currentMapId;
+  const map = id ? store.getCurrent().maps[id] : undefined;
+  return [
+    { ...item(t("맵 설정…"), "menu-map-settings", () => { if (id && map) openMapPropertiesDialog(id, map.name); }, "gear"), disabled: !map },
+    item(t("분위기 · 광원"), "menu-map-mood", () => window.dispatchEvent(new Event(FLOATING_MOOD_POPOVER_OPEN_EVENT)), "mood"),
+    { ...item(t("월드 보드"), "menu-map-world-board", () => toggleWorldBoard(), "globe"), shortcut: "M", keys: "M" },
+    { kind: "separator" },
+    item(t("맵 바꾸기…"), "menu-map-switch", () => window.dispatchEvent(new Event(FLOATING_MAP_SWITCHER_OPEN_EVENT)), "map"),
+    item(isFloatingMinimapShown() ? t("미니맵 숨기기") : t("미니맵 보기"), "menu-map-minimap", () => window.dispatchEvent(new Event(FLOATING_MINIMAP_TOGGLE_EVENT))),
+  ];
+}
+
+/** 왼쪽 열 접기/펴기 — 예전에는 미니맵 머리의 ◧ 와 왼쪽 열 아래 단추 둘이었다. */
+const SIDEBAR_ICON: readonly SvgNodeSpec[] = [
+  { tag: "rect", attrs: { x: "3.5", y: "4.5", width: "15", height: "13", rx: "2.5" } },
+  { tag: "path", attrs: { d: "M8.5 4.5v13" } },
+];
+function renderSidebarToggle(): HTMLElement {
+  return toolButton({ testId: "topbar-sidebar-toggle", icon: SIDEBAR_ICON, title: t("왼쪽 열 접기/펴기"), onClick: () => toggleLeftColumn() });
 }
 
 /** 프로젝트 메뉴의 얼굴은 프로젝트 이름이다 — 지금 어느 프로젝트를 만지는지 톱바가 말해야 한다. */
@@ -434,7 +472,7 @@ function renderSaveButton(): HTMLElement {
     // 저장하지 않는 세션은 실패가 아니다 — 빨간 「저장 실패」 대신 회색 「저장 안 됨 · 이 탭만」.
     button.dataset.autosaveKind = notPersisted ? "unsaved-session" : state.kind;
     button.classList.toggle("is-failing", saveFailureEpisode);
-    const text = blocked ? "저장 실패" : autosaveStripText(state);
+    const text = blocked ? "저장 실패" : notPersisted && flagshipDemoIdForLocation() !== null ? t("예제 · 저장 안 됨") : autosaveStripText(state);
     if (label.textContent !== text) label.textContent = text;
     const actionLabel = failureDetail === null ? saveLabel : "저장 실패 상세";
     button.title = actionLabel;
@@ -1024,6 +1062,8 @@ function positionMenuPopup(popup: HTMLElement, trigger: HTMLElement): void {
 
 function menuCommands(id: MenuId, topbar: HTMLElement): readonly MenuCommand[] {
   switch (id) {
+    case "map-crumb":
+      return mapMenuCommands();
     case "project":
       // 파일 메뉴의 관례: 만들기·열기·저장이 맨 위다. 저장은 톱바 저장 단추와 같은 한 동작이고, 메뉴에서는
       // 단축키를 보여 주는 자리다. 내보내기 성격 항목 넷은 하위 메뉴 하나로 묶는다(IS-051 — 항목 이름 24자 이하).

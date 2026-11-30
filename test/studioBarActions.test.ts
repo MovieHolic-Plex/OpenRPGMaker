@@ -288,8 +288,9 @@ describe("스튜디오 바 — 한 줄, 집 하나", () => {
     expect(save?.getAttribute("title")).toBe("프로젝트 저장 (Ctrl+S)");
     expect(save?.getAttribute("aria-keyshortcuts")).toBe("Control+S");
     expect(save?.dataset.autosaveKind).toBe("idle");
-    // 저장 글자는 오른쪽 묶음에 있다(시안: 조수 뒤, 테스트 실행 앞).
-    expect(findByTestId(findByTestId(topbar, "editor-topbar-trailing") as FakeElement, "toolbar-save")).not.toBeNull();
+    // 방향 C(2026-11-30): 저장 글자는 왼쪽 경로 바로 뒤의 옅은 글자다(맥의 「— 편집됨」 자리).
+    expect(findByTestId(findByTestId(topbar, "studio-bar-lead") as FakeElement, "toolbar-save")).not.toBeNull();
+    expect(findByTestId(findByTestId(topbar, "editor-topbar-trailing") as FakeElement, "toolbar-save")).toBeNull();
 
     save?.click();
     expect(mocks.saveProjectNow).toHaveBeenCalledTimes(1);
@@ -331,7 +332,32 @@ describe("스튜디오 바 — 한 줄, 집 하나", () => {
     expect(mocks.openAiAssistantPanel).toHaveBeenCalledTimes(1);
   });
 
-  it("오른쪽 묶음은 시안 순서다 — 자료집 · 소재 · 조수 · 저장됨 · ▷ 테스트 실행 · ⋯", () => {
+  it("왼쪽 묶음은 시안 순서다 — ◧ 왼쪽 열 · 프로젝트 / 맵 ⌄ · 저장됨 (상품 점은 DOM 에만)", () => {
+    // Break: 방향 C 톱바가 예전 「O OPRN Studio」 점 + 오른쪽 저장 글자로 돌아간다.
+    const topbar = render();
+    const lead = findByTestId(topbar, "studio-bar-lead") as FakeElement;
+    const order: string[] = [];
+    const walk = (node: FakeElement): void => {
+      if (node.dataset.testid) order.push(node.dataset.testid);
+      for (const child of node.children) walk(child);
+    };
+    walk(lead);
+    const shown = ["topbar-sidebar-toggle", "menu-project", "menu-map-crumb", "toolbar-save"];
+    expect(order.filter((id) => shown.includes(id))).toEqual(shown);
+    expect(findByTestId(topbar, "editor-product-brand")?.getAttribute("aria-hidden")).toBe("true");
+  });
+
+  it("맵 이름 메뉴가 맵 설정 · 분위기 · 월드 보드 · 맵 바꾸기 · 미니맵을 든다(예전 미니맵 머리 단추들)", () => {
+    // Break: 미니맵을 숨기면서 그 머리의 ⚙ · ☀ · ◈ 입구가 화면에서 사라진다.
+    const topbar = render();
+    const popup = openMenu(topbar, "menu-map-crumb");
+    expect(popup).not.toBeNull();
+    for (const id of ["menu-map-settings", "menu-map-mood", "menu-map-world-board", "menu-map-switch", "menu-map-minimap"]) {
+      expect(findByTestId(popup as FakeElement, id), id).not.toBeNull();
+    }
+  });
+
+  it("오른쪽 묶음은 시안 순서다 — 자료집 · 소재 · 조수 · ▷ 테스트 실행 · ⋯", () => {
     // Break: 세션·디버그 단추가 다시 톱바에 늘어서 초보자의 첫 화면을 채운다.
     const topbar = render();
     const trailing = findByTestId(topbar, "editor-topbar-trailing") as FakeElement;
@@ -341,7 +367,7 @@ describe("스튜디오 바 — 한 줄, 집 하나", () => {
       for (const child of node.children) walk(child);
     };
     walk(trailing);
-    const shown = ["toolbar-database", "toolbar-resource-manager", "topbar-assistant", "toolbar-save", "topbar-test-play", "menu-more-tools"];
+    const shown = ["toolbar-database", "toolbar-resource-manager", "topbar-assistant", "topbar-test-play", "menu-more-tools"];
     expect(order.filter((id) => shown.includes(id))).toEqual(shown);
     // 버튼 줄이기 2회차: 소재·⋯ 는 DOM 에만 남고 보이지 않는다 — 둘 다 왼쪽 프로젝트 메뉴 항목이 맡는다.
     for (const moved of ["toolbar-resource-manager", "menu-more-tools"]) expect(findByTestId(topbar, moved)?.getAttribute("aria-hidden"), moved).toBe("true");
