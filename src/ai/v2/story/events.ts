@@ -117,6 +117,7 @@ export function buildEvent(run: BuildRun, spec: EventSpec): EventBuildResult {
     if (b.do === "appear") { noteName(b.who); if (!appearBeat.has(b.who)) appearBeat.set(b.who, b); }
     else if (b.do === "say" || b.do === "walk" || b.do === "face" || b.do === "look" || b.do === "vanish") noteName(b.who);
     else if (b.do === "clash") { noteName(b.a); noteName(b.b); }
+    else if (b.do === "particles") noteName(b.who);
   }
   const knownName = (s: string): boolean => names.includes(s) || !!findNpcByName(map!, s);
   for (const b of spec.beats) {

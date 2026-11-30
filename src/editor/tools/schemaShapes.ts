@@ -374,7 +374,10 @@ const CUTSCENE_BEAT_BASE_SCHEMA: JsonSchema = {
       enum: [...DIALOGUE_CONTEXT_IDS],
       description: "say 전용 대사 종류. narration(내레이션)·thought(속마음)·whisper·shout·radio·sign(표지판)·letter(편지)·system(안내). 일반 대사는 생략.",
     },
-    style: { type: "string", enum: [...DIALOGUE_STYLE_IDS], description: "say 전용. 이 대사만 다른 대화창. 보통 생략." },
+    style: {
+      type: "string",
+      description: `say 비트: 이 대사만 다른 대화창(${DIALOGUE_STYLE_IDS.join("|")}, 보통 생략). clash 비트: 싸움 양식(duel|brawl|shove|cross).`,
+    },
     container: { type: "string", enum: [...DIALOGUE_CONTAINER_IDS], description: `say 전용 대사 그릇:\n${dialogueContainerGuideLines().join("\n")}\n마을 사람 잡담은 bark, 무전·동료 한마디는 corner.` },
     position: { type: "string", enum: ["auto", "top", "center", "bottom"], description: `say 전용. 대화창 위치. 생략/auto = 화면 속 주인공을 가리지 않는 쪽으로 자동. top·center·bottom = 고정(그림·인물이 화면 아래쪽에 있으면 top). 흉상·전신 초상이 있는 줄은 위치와 상관없이 항상 아래로 나온다(초상 없는 줄만 이 설정을 따른다).` },
     face: FACE_SCHEMA,

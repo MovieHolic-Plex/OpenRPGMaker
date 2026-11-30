@@ -57,6 +57,7 @@ import {
   CHARSET_FRAME_HEIGHT,
   CHARSET_FRAME_WIDTH,
   CHARSET_SHEET_COLUMNS,
+  decodeCharsetFrameIndex,
 } from "@/assets/easyrpgRtp";
 import {
   chipsetLoadTextureKey,
@@ -899,7 +900,7 @@ function projectBundledTextureKeys(project: Project): Set<string> {
           const sid = g?.sprite?.id;
           if (sid === "easyrpg-charset-actor1" || sid === "tex_easyrpg_charset_actor1") {
             const p = g?.pattern;
-            if (typeof p === "number" && p >= 0 && p < 8) actor1Indices.add(Math.trunc(p));
+            if (typeof p === "number" && Number.isFinite(p)) actor1Indices.add(decodeCharsetFrameIndex(p).characterIndex);
             else for (let i = 0; i < 8; i += 1) actor1Indices.add(i);
           }
         }

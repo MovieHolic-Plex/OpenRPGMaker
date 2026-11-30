@@ -5188,7 +5188,7 @@ function rejectHandMovedActorPictures(rawBeats: unknown): void {
  * (2026-10-02 조수 시험: 엠버킷이 사람 그림으로 나옴). 몬스터는 staged 의 그림 배우(list_monster_resources 소재)로 세운다.
  * 단, 사람 NPC 2명이 서로 다투는 연출(인간 이름·clash 비트)은 오탐 차단하지 않는다.
  */
-const MONSTER_MOVER_HINT = /(?:monster|beast|dragon|slime|goblin|orc|demon|boss|wolf|emberkit|atrox|괴수|몬스터|마물|마수|드래곤|슬라임|고블린|오크|마왕|보스|엠버킷|늑대|괴물)/iu;
+const MONSTER_MOVER_HINT = /(?:(?<![a-z])(?:monster|beast|dragon|slime|goblin|orc|demon|boss|wolf|emberkit|atrox)(?![a-z])|괴수|몬스터|마물|마수|드래곤|슬라임|고블린|오크|마왕|보스|엠버킷|늑대|괴물)/iu;
 function rejectCharsetMonsterAttack(rawBeats: unknown): void {
   let movesMonsterActor = false;
   let animates = false;

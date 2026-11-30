@@ -1538,7 +1538,7 @@ function validateReservedLabels(beat: CutsceneBeat, path: string, errors: string
 }
 
 function validateFlowBeat(beat: CutsceneBeat, path: string, context: CutsceneValidationContext, errors: string[]): void {
-  if ((beat.kind === "transfer" || beat.kind === "ending") && /\]\.beats\[/u.test(path)) {
+  if ((beat.kind === "transfer" || beat.kind === "ending" || beat.kind === "clash") && /\]\.beats\[/u.test(path)) {
     errors.push(`${path}: ${beat.kind} 비트는 parallel 안에 둘 수 없습니다 — 최상위 beats 에 두세요.`);
   }
   if (beat.kind === "switch") {

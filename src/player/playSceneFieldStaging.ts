@@ -340,8 +340,8 @@ export function applySpriteLookStep(scene: PlaySceneContext, step: SpriteLookSte
 type AppliedLook = {
   readonly alpha: number;
   readonly baseScaleX: number;
-  readonly baseTextureKey: string | undefined;
-  readonly baseFrameName: string | number | undefined;
+  baseTextureKey: string | undefined;
+  baseFrameName: string | number | undefined;
   poseTextureActive: boolean;
   poseFrameOverride: boolean;
   poseStartedAt: number;
@@ -541,6 +541,11 @@ function applyLook(scene: PlaySceneContext, sprite: Phaser.GameObjects.Sprite, r
     else sprite.setTint(hexToInt(definite.tint));
   } else sprite.clearTint();
   sprite.setFlipX(definite.flip === true);
+
+  if (!current.poseTextureActive && !current.poseFrameOverride) {
+    current.baseTextureKey = sprite.texture?.key;
+    current.baseFrameName = sprite.frame?.name;
+  }
 
   let actionFallback: { angle: number; squash: number; liftPx: number } | undefined;
   if (isActionPose(definite.pose)) {
