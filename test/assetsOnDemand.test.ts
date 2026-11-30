@@ -66,18 +66,36 @@ it("keeps demo-used portrait folders and files that differ from the commit, move
     return bytes;
   };
   const used = write("assets/shared/portraits/people1-boy/bust-happy.png", new Uint8Array([1]));
+  const usedCustom = write("assets/shared/portraits/people1-boy/full-worry.png", new Uint8Array([1, 2]));
+  const unusedCustom = write("assets/shared/portraits/people1-boy/full-sleepy.png", new Uint8Array([1, 3]));
   const free = write("assets/shared/portraits/people2-lion/bust-base.png", new Uint8Array([2]));
   write("assets/shared/portraits/people3-cat/bust-base.png", new Uint8Array([3]));
   const place = write("assets/region-references/gungnae.oprn.json", new Uint8Array([4]));
+  const usedPlace = write("assets/region-references/beodeul.oprn.json", new Uint8Array([4, 5]));
   write("assets/region-references/gungnae.png", new Uint8Array([5]));
   const blobs = new Map([
     ["assets/shared/portraits/people1-boy/bust-happy.png", blob(used)],
+    ["assets/shared/portraits/people1-boy/full-worry.png", blob(usedCustom)],
+    ["assets/shared/portraits/people1-boy/full-sleepy.png", blob(unusedCustom)],
     ["assets/shared/portraits/people2-lion/bust-base.png", blob(free)],
     ["assets/shared/portraits/people3-cat/bust-base.png", blob(new Uint8Array([99]))],
     ["assets/region-references/gungnae.oprn.json", blob(place)],
+    ["assets/region-references/beodeul.oprn.json", blob(usedPlace)],
   ]);
-  const plan = planOnDemand({ distDir: dist, blobs, demos: '{"faceResourceId":"shared-people1-boy-expressions-02","faces":[{"assetId":"shared-people2-lion-expressions-00"}]}' });
-  expect(plan.moved.map((item: { rel: string }) => item.rel).sort()).toEqual(["assets/region-references/gungnae.oprn.json", "assets/shared/portraits/people2-lion/bust-base.png"]);
-  expect(plan.kept.demo).toEqual(["assets/shared/portraits/people1-boy/bust-happy.png"]);
+  const plan = planOnDemand({
+    distDir: dist,
+    blobs,
+    demos: '{"faceResourceId":"shared-people1-boy-expressions-02","portraitId":"shared-people1-boy-expressions-bust-worry","ref":"assets/region-references/beodeul.oprn.json","faces":[{"assetId":"shared-people2-lion-expressions-00"}]}',
+  });
+  expect(plan.moved.map((item: { rel: string }) => item.rel).sort()).toEqual([
+    "assets/region-references/gungnae.oprn.json",
+    "assets/shared/portraits/people1-boy/full-sleepy.png",
+    "assets/shared/portraits/people2-lion/bust-base.png",
+  ]);
+  expect(plan.kept.demo.sort()).toEqual([
+    "assets/region-references/beodeul.oprn.json",
+    "assets/shared/portraits/people1-boy/bust-happy.png",
+    "assets/shared/portraits/people1-boy/full-worry.png",
+  ]);
   expect(plan.kept.untracked).toEqual(["assets/shared/portraits/people3-cat/bust-base.png"]);
 });

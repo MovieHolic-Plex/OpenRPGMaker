@@ -255,12 +255,30 @@ function readCommitFastChecks(repo, sha) {
   }
 }
 
+function hasActiveBaseCiFastRun(repo, sha) {
+  if (!sha) return false;
+  try {
+    const runs = ghJson(["api", `repos/${repo}/actions/workflows/ci-fast.yml/runs?head_sha=${sha}&per_page=5`, "-q", ".workflow_runs"]) ?? [];
+    return Array.isArray(runs) && runs.some((entry) => entry?.status && entry.status !== "completed");
+  } catch {
+    return false;
+  }
+}
+
+function readCommitAgeSeconds(sha) {
+  if (!sha) return Number.POSITIVE_INFINITY;
+  const raw = git(["show", "-s", "--format=%ct", sha], { allowFailure: true });
+  const ts = raw ? Number(raw.trim()) : Number.NaN;
+  if (!Number.isFinite(ts) || ts <= 0) return Number.POSITIVE_INFINITY;
+  return Math.max(0, Math.floor(Date.now() / 1000) - ts);
+}
+
 function inspectReleaseCiFastReuse(repo, pr) {
   if (!pr?.baseRefOid || !pr?.headRefOid) {
     return evaluateReleaseCiFastReuse({});
   }
   git(["fetch", "origin", "main", "release/next", "--quiet"], { allowFailure: true });
-  const currentMainSha = readRemoteMainSha(repo);
+  let currentMainSha = readRemoteMainSha(repo);
   const parentsRaw = git(["rev-list", "--parents", "-n", "1", pr.headRefOid], { allowFailure: true }) ?? "";
   const parentParts = parentsRaw.trim().split(/\s+/u).filter(Boolean);
   const prParentSha = parentParts.length === 2 ? parentParts[1] : null;
@@ -278,7 +296,36 @@ function inspectReleaseCiFastReuse(repo, pr) {
     const afterLock = git(["show", `${pr.headRefOid}:package-lock.json`], { allowFailure: true });
     lockfileDiffOnlyVersion = isManifestDiffOnlyRootVersion(beforeLock, afterLock);
   }
-  const baseChecksEvaluation = pr.baseRefOid ? readCommitFastChecks(repo, pr.baseRefOid) : null;
+  let baseChecksEvaluation = pr.baseRefOid ? readCommitFastChecks(repo, pr.baseRefOid) : null;
+  let baseCiFastActive = baseChecksEvaluation && (baseChecksEvaluation.missing?.length ?? 0) > 0 && (baseChecksEvaluation.failed?.length ?? 0) === 0
+    ? hasActiveBaseCiFastRun(repo, pr.baseRefOid)
+    : false;
+  // main 에 방금 머지된 커밋(45초 이내)은 GitHub push 웹훅이 ci-fast 런을 등록하기까지 수 초 걸린다.
+  // 구조 조건이 맞는데 체크만 아직 비어 있으면 최대 2회(16초) 짧게 재확인해 불필요한 release/next 중복 ci-fast(2분)를 막는다.
+  for (let probe = 0; probe < 2; probe += 1) {
+    const preview = evaluateReleaseCiFastReuse({
+      baseSha: pr.baseRefOid,
+      currentMainSha,
+      prParentSha,
+      changedFiles,
+      packageManifestDiffOnlyVersion,
+      lockfileDiffOnlyVersion,
+      baseChecksEvaluation,
+      baseCiFastActive,
+    });
+    const missingOnly = !preview.reuse && !preview.waitForBase
+      && baseChecksEvaluation
+      && (baseChecksEvaluation.failed?.length ?? 0) === 0
+      && (baseChecksEvaluation.missing?.length ?? 0) > 0
+      && !baseCiFastActive;
+    if (!missingOnly || readCommitAgeSeconds(pr.baseRefOid) > 45) return preview;
+    run("sleep", ["8"]);
+    currentMainSha = readRemoteMainSha(repo);
+    baseChecksEvaluation = readCommitFastChecks(repo, pr.baseRefOid);
+    baseCiFastActive = baseChecksEvaluation && (baseChecksEvaluation.missing?.length ?? 0) > 0 && (baseChecksEvaluation.failed?.length ?? 0) === 0
+      ? hasActiveBaseCiFastRun(repo, pr.baseRefOid)
+      : false;
+  }
   return evaluateReleaseCiFastReuse({
     baseSha: pr.baseRefOid,
     currentMainSha,
@@ -287,6 +334,7 @@ function inspectReleaseCiFastReuse(repo, pr) {
     packageManifestDiffOnlyVersion,
     lockfileDiffOnlyVersion,
     baseChecksEvaluation,
+    baseCiFastActive,
   });
 }
 
@@ -302,9 +350,14 @@ function waitForBaseCiFast(repo, pr, timeoutMin = 20) {
     const evaluation = readCommitFastChecks(repo, pr.baseRefOid);
     if (!evaluation) return { reuse: false, reason: "origin/main ci-fast 조회 실패" };
     if (evaluation.failed.length > 0) return { reuse: false, reason: `origin/main(${pr.baseRefOid.slice(0, 9)}) ci-fast 실패/취소` };
-    if (evaluation.missing.length > 0) return { reuse: false, reason: `origin/main(${pr.baseRefOid.slice(0, 9)}) ci-fast 누락` };
-    if (evaluation.pending.length === 0) {
+    if (evaluation.missing.length === 0 && evaluation.pending.length === 0) {
       return { reuse: true, reason: `origin/main(${pr.baseRefOid.slice(0, 9)}) 진행 중이던 ci-fast 초록 완료 재사용` };
+    }
+    if (evaluation.missing.length > 0 && evaluation.pending.length === 0) {
+      const stillStarting = (Date.now() - startedAt) < 30_000 || hasActiveBaseCiFastRun(repo, pr.baseRefOid);
+      if (!stillStarting) {
+        return { reuse: false, reason: `origin/main(${pr.baseRefOid.slice(0, 9)}) ci-fast 누락` };
+      }
     }
     const now = Date.now();
     if (now >= deadline) {
