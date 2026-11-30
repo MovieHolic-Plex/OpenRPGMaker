@@ -619,12 +619,13 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
   const runLog = startPiRunLog(logContext);
   // 실행 도중 판정이 바뀐 사실(마을 계약 해제 등). 보드 행에는 없어서 여기 모아 활동 로그 감사에 싣는다.
   const runNotes: string[] = [];
-  let finishFlowLogged = false;
+  let lastFinishFlowKey = "";
   // boardState 는 push 마다 새 객체로 갈아 끼워지므로 호출 시점의 것을 싣는다.
   const finishLog = (facts: Omit<PiRunFacts, "board">): void => {
-    if (!finishFlowLogged && boardState.trace) {
-      finishFlowLogged = true;
-      const outcomeLabel = facts.stoppedReason ?? (facts.error ? "error" : facts.applied ? "applied" : "finished");
+    const outcomeLabel = facts.stoppedReason ?? (facts.error ? "error" : facts.applied ? "applied" : "finished");
+    const finishFlowKey = `${outcomeLabel}|${facts.applied}|${facts.changedCount}|${facts.error ?? ""}`;
+    if (finishFlowKey !== lastFinishFlowKey && boardState.trace) {
+      lastFinishFlowKey = finishFlowKey;
       const nextTrace = recordActivityEvent(boardState.trace, buildFlowEvent({
         stage: "client.finish",
         where: "src/editor/panels/aiPiAgentCommand.ts#finishLog",

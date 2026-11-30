@@ -372,20 +372,24 @@ export function exposeV2Tools(env: PiAssistantV2Env, allTools: readonly PiToolSh
         unknown.length ? `Unknown tool name(s): ${unknown.join(", ")}. Loadable names: ${[...lazy.keys()].filter((n) => !loaded.has(n)).join(", ")}.` : "",
       ].filter(Boolean);
       const summary = lines.join("\n") || "Nothing to load — pass names:[…] from the lists in this tool's description.";
-      env.emit({
-        type: "execution_status",
-        name: "v2.flow.load_tools",
-        ok: unknown.length === 0,
-        at: Date.now(),
-        summary: `[load_tools] loaded=${got.length} already=${already.length} unknown=${unknown.length}`,
-        data: {
-          stage: "load_tools",
-          where: "src/ai/v2/tools/toolExposure.ts#loadTools.execute",
-          decision: unknown.length ? "partial_or_unknown" : "loaded",
-          inputs: { requested: names, lazyToolsVia: env.lazyToolsVia ?? "declareTool" },
-          effect: { loaded: got.map((t) => t.name), already, unknown },
-        },
-      });
+      try {
+        env.emit({
+          type: "execution_status",
+          name: "v2.flow.load_tools",
+          ok: unknown.length === 0,
+          at: Date.now(),
+          summary: `[load_tools] loaded=${got.length} already=${already.length} unknown=${unknown.length}`,
+          data: {
+            stage: "load_tools",
+            where: "src/ai/v2/tools/toolExposure.ts#loadTools.execute",
+            decision: unknown.length ? "partial_or_unknown" : "loaded",
+            inputs: { requested: names, lazyToolsVia: env.lazyToolsVia ?? "declareTool" },
+            effect: { loaded: got.map((t) => t.name), already, unknown },
+          },
+        });
+      } catch {
+        // 흐름 로그 발행 실패로 성공한 load_tools 결과를 깨뜨리지 않는다.
+      }
       return { content: [{ type: "text", text: JSON.stringify({ ok: got.length > 0 || already.length > 0, summary }) }], details: { ok: got.length > 0 || already.length > 0, summary } } as Awaited<ReturnType<PiToolShape["execute"]>>;
     },
   } as PiToolShape;

@@ -62,7 +62,7 @@ export function createAiInbox(options: { readonly openLogs: () => void }): { roo
         el("h4", { text: `${presence.action} — ${presence.name}${where}` }),
         ...(presence.note ? [el("p", { text: presence.note, attrs: { translate: "no" } })] : []),
         el("div", { class: "ai-inbox-actions", children: [
-          el("button", { class: "ai-inbox-btn", text: "로그 복사", attrs: { type: "button" }, on: { click: () => options.openLogs() } }),
+          el("button", { class: "ai-inbox-btn", text: "최근 로그 복사", attrs: { type: "button" }, on: { click: () => options.openLogs() } }),
           el("button", { class: "ai-inbox-btn", text: "확인했어요", attrs: { type: "button" }, dataset: { testid: "ai-inbox-dismiss" }, on: { click: () => dismissPresence(presence.id) } }),
         ] }),
       ],
