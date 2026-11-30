@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.461.0 — 2026-11-30
+
+### 주요 변경
+
+- **portraits** — add FantasyPeople 18#5-22 (34 chars -> 175/200) (#5525) (`e974fc5`)
+
+### 기능
+
+- **portraits** — add FantasyPeople 18#5-22 (34 chars -> 175/200) (#5525) (`e974fc5`)
+
 ## 0.460.0 — 2026-11-29
 
 ### 주요 변경
