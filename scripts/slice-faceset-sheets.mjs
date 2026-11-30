@@ -214,9 +214,21 @@ const MISSING_FACE_NAMES = {
   ],
   "missing-scarloxy-people6": [
     "강철 도장 보스", "드래곤 도장 보스", "남학생 · 회색 블레이저 붉은 넥타이", "역무원 · 남색 제복 붉은 띠 모자",
-    "배달원 · 붉은 캡 노란 제복", "빈 칸", "빈 칸", "빈 칸",
-    "빈 칸", "연구소 조수(남) · 회백 가운", "목장 주인 · 카우보이 모자", "사육사 · 노란 두건 갈색 앞치마",
-    "빈 칸", "빈 칸", "빈 칸", "빈 칸",
+    "배달원 · 붉은 캡 노란 제복", "등대지기 · 노란 우비", "낚시 대회 참가자 · 베이지 버킷햇", "포획 대회 참가자 · 노란 바이저",
+    "연구소 조수 · 하늘색 머리띠 가운(여)", "연구소 조수(남) · 회백 가운", "목장 주인 · 카우보이 모자", "사육사 · 노란 두건 갈색 앞치마",
+    "요리사 · 높은 흰 모자(여)", "야구 소년 · 남색 캡", "서퍼 · 금발 하늘색 상의", "체조 소년 · 노란 상의",
+  ],
+  "missing-scarloxy-people7": [
+    "사진가 · 붉은 캡 회색 조끼", "소풍 소녀 · 분홍 머리", "캡 소녀 · 자주 캡", "신입 트레이너(소년) · 남색 모자",
+    "금발 소년 · 팥색 십자 후드", "청록 머리 · 주황 조끼 초록 반바지", "보라 머리 · 민트 십자 후드", "회청 머리 · 흰 탱크톱",
+    "황갈 머리 소녀 · 연두 줄무늬 후드", "붉은 머리 · 초록 줄무늬 후드", "보라 올림머리 소녀 · 청록 상의", "적갈 머리 · 흰 탱크톱 보라 띠",
+    "갈색 머리 · 보라 줄무늬 후드", "올리브 머리 · 붉은 재킷 흰 탱크톱", "파란 캡 · 올리브 십자 상의", "갈색 둥근 모자 · 연두 티셔츠",
+  ],
+  "missing-scarloxy-people8": [
+    "흰 머리 · 청록 십자 상의", "갈색 머리 · 하늘색 조끼", "금발 · 파란 조끼", "청록 머리 소녀 · 카키 줄무늬 상의",
+    "남색 캡 · 초록 십자 상의", "자주 머리 · 분홍 십자 상의", "청록 캡 · 노란 상의", "갈색 머리 · 하늘색 반팔",
+    "검은 모자 · 붉은 줄무늬 상의", "남청 머리 · 갈색 십자 상의", "아스트라 엄마", "아스트라 천문박사",
+    "아스트라 주인공", "아스트라 센터 직원", "빈 칸", "빈 칸",
   ],
 };
 
@@ -262,6 +274,8 @@ const SHEETS = [
   sheet("assets/generated/faceset/missing-wizarding3.png", "generated-faceset-missing-wizarding3", "missing"),
   sheet("assets/generated/faceset/missing-scarloxy-people5.png", "generated-faceset-missing-scarloxy-people5", "missing"),
   sheet("assets/generated/faceset/missing-scarloxy-people6.png", "generated-faceset-missing-scarloxy-people6", "missing"),
+  sheet("assets/generated/faceset/missing-scarloxy-people7.png", "generated-faceset-missing-scarloxy-people7", "missing"),
+  sheet("assets/generated/faceset/missing-scarloxy-people8.png", "generated-faceset-missing-scarloxy-people8", "missing"),
 ];
 
 function sheet(sheetPath, sheetResourceId, origin) {
