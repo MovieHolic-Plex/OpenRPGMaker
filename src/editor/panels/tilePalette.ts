@@ -2,7 +2,7 @@ import "@/styles/shell/object-palette.css";
 import { el } from "@/util/dom";
 import { isObjectEditMode } from "@/editor/objectEditMode";
 import { createLeftPropsPane } from "@/editor/panels/leftPropsPane";
-import { PALETTE_KIND_TOGGLE_TESTID, paletteKindToggle } from "@/editor/panels/paletteKindToggle";
+import { PALETTE_KIND_TOGGLE_TESTID } from "@/editor/panels/paletteKindToggle";
 import { editorState } from "@/editor/editorState";
 import type { Layer } from "@/editor/editorState";
 import { recentTilesView, recordRecentTile } from "@/editor/panels/tileBrushTools";
@@ -144,10 +144,9 @@ function clearNonAuxiliaryChildren(container: HTMLElement): void {
 
 function mountPaletteShell(container: HTMLElement, shell: HTMLElement): void {
   clearNonAuxiliaryChildren(container);
-  // 「기물 | 타일」 스위치는 늘 맨 위 — 셸은 그 뒤, 나머지 보조 패널 앞에 단다.
-  const kindToggle = paletteKindToggle();
-  if (container.firstChild !== kindToggle) container.prepend(kindToggle);
-  const firstAux = Array.from(container.childNodes).find((node) => node !== kindToggle && isAuxiliaryPaletteChild(node)) ?? null;
+  // 방향 C(2026-11-30): 팔레트는 톱바 레이어를 따른다 — 예전 맨 위 「기물 | 타일」 스위치는 같은 상태의 두 번째
+  // 입구라 더는 달지 않는다(paletteKindToggle.ts 는 남는다). 셸은 보조 패널 앞에 단다.
+  const firstAux = Array.from(container.childNodes).find((node) => isAuxiliaryPaletteChild(node)) ?? null;
   if (firstAux) container.insertBefore(shell, firstAux);
   else container.append(shell);
   ensureReliefSidePanel(container);

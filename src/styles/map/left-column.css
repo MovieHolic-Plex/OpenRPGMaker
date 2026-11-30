@@ -400,3 +400,52 @@
 }
 .ai-thread-gamewide-list > .ai-thread-more { margin-left: 4px; }
 .ai-thread-more:hover { background: var(--bg-hover); color: var(--text-1); }
+
+/* ── 방향 C 팔레트(2026-11-30, 시안 mock-C.png): 브러시는 이름 없는 56px 견본 4열 · 칩은 한 줄 ─────────── */
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-card-window.is-brush,
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-card-grid.is-brush {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-brush-card {
+  padding: 0;
+  border-radius: 10px;
+  background: var(--bg-base);
+  box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--text-1) 10%, transparent);
+}
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-brush-card.is-active {
+  box-shadow: 0 0 0 2px var(--bg-base), 0 0 0 4px var(--accent);
+}
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-brush-card .palette-card-name,
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-brush-badge,
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-brush-sub {
+  display: none;
+}
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-smart-chips {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-smart-chip {
+  flex: none;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--text-1) 7%, transparent);
+  color: var(--text-2);
+  font: 500 12px/1 var(--font-ui);
+}
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-smart-chip.is-active,
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-smart-chip[aria-pressed="true"] {
+  background: var(--text-1);
+  color: var(--bg-base);
+}
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-shortcut-row .palette-icon-button:not(.is-active) {
+  border-color: transparent;
+  background: transparent;
+  color: var(--text-2);
+}
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-shortcut-row .palette-icon-button:not(.is-active):hover {
+  background: var(--bg-hover);
+  color: var(--text-1);
+}

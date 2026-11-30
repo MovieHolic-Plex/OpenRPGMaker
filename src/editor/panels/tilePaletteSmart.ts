@@ -364,12 +364,12 @@ function makeStyleScopeChips(
     attrs: { role: "toolbar", "aria-label": "화풍 테마 범위" },
     dataset: { testid: "palette-style-scope-chips" },
   });
-  const addChip = (id: PaletteStyleScope, label: string): void => {
+  const addChip = (id: PaletteStyleScope, label: string, title = label): void => {
     const selected = effectiveScope === id;
     row.append(el("button", {
       class: "palette-smart-chip" + (selected ? " is-active" : ""),
       text: label,
-      attrs: { type: "button", "aria-pressed": selected ? "true" : "false" },
+      attrs: { type: "button", "aria-pressed": selected ? "true" : "false", title },
       dataset: { testid: `palette-scope-${id}`, paletteScope: id },
       on: {
         click: () => {
@@ -379,8 +379,9 @@ function makeStyleScopeChips(
       },
     }));
   };
-  if (ownCount > 0) addChip("map", "현재 맵");
-  addChip("all", `${artStyleGroupLabel(style)} 전체`);
+  // 방향 C: 칩은 한 줄 가로 스크롤이다 — 글자를 줄이고 긴 이름은 title 이 말한다.
+  if (ownCount > 0) addChip("map", "이 맵", "현재 맵");
+  addChip("all", "전체", `${artStyleGroupLabel(style)} 전체`);
   for (const chip of sharedThemeChipsForStyle(style)) {
     addChip(chip.id, chip.label);
   }
@@ -403,11 +404,15 @@ export function makePaletteSmartBody(
   const ownAllCards = paletteBrushCards(tileset);
   const style = tilesetArtStyleGroup(tileset);
   const effectiveScope = resolveEffectiveStyleScope(style, ownAllCards.length);
+  // 방향 C(2026-11-30): 머리 줄은 「바닥 타일」 제목 + 검색·⋯ 다(시안 mock-C). 자주 쓰는 타일 줄은 ⋯ 메뉴 맨 위로 옮겼다.
   const row = makeFrequentRow(tileset, onSelectTile, onRerender);
+  const recent = row.querySelector<HTMLElement>(".palette-recent-section");
   const chrome = makePaletteContextChrome(tileset, onRerender);
   const head = chrome.querySelector<HTMLElement>(".palette-context-head");
   if (head) {
     head.classList.add("is-on-swatch");
+    const menu = head.querySelector<HTMLElement>(".palette-more-menu");
+    if (recent && menu) menu.prepend(recent, el("hr", { class: "palette-more-rule" }));
     row.append(head);
   }
   shell.append(row, chrome);
@@ -698,6 +703,7 @@ function makeFrequentRow(
   onRerender: () => void,
 ): HTMLElement {
   const row = el("div", { class: "palette-shortcut-row", dataset: { testid: "palette-shortcut-row" } });
+  row.append(el("span", { class: "palette-head-title", dataset: { testid: "palette-head-title" }, text: paletteHeadTitle() }));
   const tiles = el("div", { class: "palette-recent-tiles", attrs: { role: "list", "aria-label": "자주 쓰는" } });
   for (const index of frequentTiles(tileset)) {
     const button = makeMiniTile(tileset, index, `palette-recent-${index}`, onSelectTile);
@@ -716,8 +722,19 @@ function makeFrequentRow(
     }
     tiles.append(button);
   }
-  row.append(tiles);
+  row.append(el("div", {
+    class: "palette-recent-section",
+    children: [el("span", { class: "palette-more-heading", text: "자주 쓰는 타일" }), tiles],
+  }));
   return row;
+}
+
+/** 팔레트 머리 제목 — 톱바에서 고른 레이어를 그대로 말한다(팔레트는 레이어를 따른다). */
+function paletteHeadTitle(): string {
+  const layer = editorState.get().layer;
+  if (layer === "upper") return "상위 타일";
+  if (layer === "lower") return "바닥 타일";
+  return "타일";
 }
 
 function frequentTiles(tileset: TilesetDef): number[] {
