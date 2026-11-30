@@ -241,6 +241,7 @@ export function renderSharedMapStage(
     if (pixelWidth <= 0 || pixelHeight <= 0) return null;
 
     const image = await loadTilesetImage(tileset);
+    if (typeof document === "undefined") return null;
     if ("complete" in image && (!image.complete || image.naturalWidth === 0)) return null;
 
     const stageScale = Math.min(1, stageMaxEdge / Math.max(pixelWidth, pixelHeight));
@@ -294,7 +295,7 @@ async function renderStage(
 ): Promise<HTMLCanvasElement | null> {
   const stageMaxEdge = Math.max(STAGE_MAX_EDGE, targetWidth * BACKING_SCALE, targetHeight * BACKING_SCALE);
   const full = await renderSharedMapStage(map, tileset, stageMaxEdge);
-  if (!full) return null;
+  if (!full || typeof document === "undefined") return null;
   const stageWidth = full.width;
   const stageHeight = full.height;
 
@@ -325,6 +326,7 @@ async function renderStage(
  * 그 사이 맵 B 로 바뀐 같은 testid 캔버스(플로팅 미니맵)에 A 그림을 덮어썼다.
  */
 function liveCanvasesFor(testId: string, key: string): HTMLCanvasElement[] {
+  if (typeof document === "undefined") return [];
   return Array.from(document.querySelectorAll<HTMLCanvasElement>(`canvas[data-testid="${testId}"]`))
     .filter((canvas) => canvas.dataset.thumbKey === key);
 }

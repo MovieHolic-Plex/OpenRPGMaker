@@ -70,6 +70,7 @@ export function mountAiStatusBar(): () => void {
   /** 하단 상태 줄 표시 스위치 — #5328(우측 팀 날개) + 2026-11-28(지도 위 시공 배지 팝오버)로 비활성화. */
   const bottomBarEnabled = false;
   if (!bottomBarEnabled) {
+    root.hidden = true;
     return () => {
       offSummaryEntry();
       root.remove();
