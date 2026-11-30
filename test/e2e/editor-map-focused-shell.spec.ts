@@ -43,36 +43,23 @@ test("edit mode restores existing chrome, removes the bottom bar, and exposes sc
   await expect(page.getByTestId("ai-settings-modal")).toHaveCSS("position", "fixed");
   await expect(page.getByTestId("ai-settings-modal")).toHaveCSS("display", "grid");
   await expect(page.locator(".ai-settings-window")).toHaveCSS("display", "grid");
-  // 왼쪽 메뉴 다섯(계정·모델·작업·표시·사용량), 겹쳐 뜨는 고급 시트는 없다(2026-11-23).
-  await expect(page.getByTestId("ai-settings-rail").getByRole("button")).toHaveCount(5);
+  // 왼쪽 메뉴 둘(AI 연결 · 작업/표시), 겹쳐 뜨는 고급 시트는 없다.
+  await expect(page.getByTestId("ai-settings-rail").getByRole("button")).toHaveCount(2);
   await expect(page.getByTestId("ai-settings-advanced")).toHaveCount(0);
   await openAdvancedAiSettings(page);
 
-  // The folded role controls must still fit when the sheet is opened on a narrow window.
+  // The work/display controls must fit cleanly on a narrow window.
   await page.setViewportSize({ width: 490, height: 720 });
-  await page.getByTestId("ai-settings-model-progress").locator("summary").click();
-  await page.getByTestId("ai-settings-model-screen").locator("summary").click();
   const content = page.locator(".ai-settings-content");
   const paneRight = await content.evaluate(element => element.getBoundingClientRect().left + element.clientWidth);
-  for (const role of ["ultrabrain", "vision", "writer", "deep", "build"]) {
-    const effort = page.locator(`[data-custom-select-for="ai-config-${role}-reasoning"]`);
-    await expect(effort).toBeVisible();
-    const box = await effort.boundingBox();
-    expect(box, role).not.toBeNull();
-    expect((box?.x ?? 0) + (box?.width ?? 0), role).toBeLessThanOrEqual(paneRight + 0.5);
-  }
+  const fontTrigger = page.locator('[data-custom-select-for="ai-font-size"]');
+  await expect(fontTrigger).toBeVisible();
+  const box = await fontTrigger.boundingBox();
+  expect(box).not.toBeNull();
+  expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(paneRight + 0.5);
 
   await expect(page.getByTestId("ai-settings-body")).toHaveCSS("overflow-y", "hidden");
   await expect(content).toHaveCSS("overflow-y", "auto");
-  const scroll = await content.evaluate((element) => {
-    element.scrollTop = element.scrollHeight;
-    return {
-      top: element.scrollTop,
-      clientHeight: element.clientHeight,
-      scrollHeight: element.scrollHeight,
-    };
-  });
-  expect(scroll.scrollHeight).toBeGreaterThan(scroll.clientHeight);
   expect(scroll.top).toBeGreaterThan(0);
   // 수동 「지금 저장」은 없다 — 본문 끝은 자동 저장 상태만 보여 준다.
   await expect(page.getByTestId("ai-config-saved-hint")).toBeVisible();
@@ -118,28 +105,9 @@ test("ChatGPT sign-in and quality share the settings connection and role control
   await search.fill("AI settings");
   await page.getByTestId("command-palette-item-command-topbar-ai-settings").click();
   const modal = page.getByTestId("ai-settings-modal");
-  const alternatives = modal.getByText("Other ways to connect", { exact: true });
-  const google = modal.getByTestId("ai-auth-quick-google-antigravity");
-  await expect(google).toBeHidden();
-  const localPrograms = modal.getByTestId("ai-settings-local-programs");
-  await expect(localPrograms).toBeHidden();
+  await expect(modal.getByTestId("ai-three-providers")).toBeVisible();
   await modal.getByRole("button", { name: "Sign in with ChatGPT" }).click();
-  await expect(modal.getByTestId("ai-settings-chatgpt-account")).toContainText("you@example.com");
-  await alternatives.click();
-  await expect(google).toBeVisible();
-  await expect(localPrograms).toBeVisible();
-  await expect(localPrograms.getByTestId("start-settings-engine-codex")).toBeHidden();
-  await alternatives.click();
-
-  await modal.getByTestId("ai-settings-tab-model").click();
-  const balanced = modal.getByRole("radio", { name: "Balanced" });
-  const best = modal.getByRole("radio", { name: "Best quality" });
-  await expect(balanced).toBeChecked();
-  await balanced.press("ArrowRight");
-  await expect(best).toBeChecked();
-  await expect(best).toBeFocused();
-  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("oprn:ai-config") ?? "{}"));
-  expect(saved.roleModels.deep).toMatchObject({ model: "gpt-6.2-sol", thinkingLevel: "high" });
+  await expect(modal.getByTestId("ai-provider-detail")).toContainText("you@example.com");
 
   await modal.getByTestId("ai-settings-tab-work").click();
   const polish = modal.getByRole("switch", { name: "Polish dialogue after building" });
@@ -148,14 +116,8 @@ test("ChatGPT sign-in and quality share the settings connection and role control
   await polish.press("Space");
   await expect(polish).toBeChecked();
 
-  await openAdvancedAiSettings(page);
-  await modal.getByTestId("ai-settings-model-screen").locator("summary").click();
-  await modal.getByTestId("ai-config-vision-model").fill("gpt-6.2-astra");
-  await expect(modal.getByText("Models are customized by role in Advanced.")).toBeVisible();
-  await expect(balanced).not.toBeChecked();
-  await expect(best).not.toBeChecked();
   await modal.getByTestId("ai-settings-tab-account").click();
-  await modal.getByRole("button", { name: "Sign out of ChatGPT" }).click();
+  await modal.getByTestId("ai-provider-disconnect-gpt").click();
   await expect(modal.getByRole("button", { name: "Sign in with ChatGPT" })).toBeVisible();
   expect(actions).toEqual(["login", "logout"]);
 });

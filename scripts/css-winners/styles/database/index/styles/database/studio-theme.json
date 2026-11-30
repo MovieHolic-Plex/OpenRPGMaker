@@ -58,7 +58,7 @@
   "3b12e2fe83f8": "[database] var(--shadow-pop)",
   "3b89a59d3839": "[database] 11.5px",
   "3c700612f204": "[database] 8px 12px",
-  "3c9bb25e8d26": "[database] var(--bg-surface)",
+  "3c9bb25e8d26": "[database] var(--bg-inset)",
   "3d524a654653": "[database] 8px",
   "41e7a5e773fb": "[database] var(--db-studio-danger-muted, rgba(185, 28, 28, 0.10))",
   "422662d1aaef": "[database] visible !important",

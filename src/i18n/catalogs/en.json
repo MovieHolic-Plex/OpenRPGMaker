@@ -20359,5 +20359,8 @@
 "＋ 채집물 추가":"＋ Add gatherable",
 "＋ 추가":"＋ Add",
 "＋ 행동 추가":"＋ Add action",
-"＝ 대입":"＝ Assign"
+"＝ 대입":"＝ Assign",
+"작업 · 표시":"Work & Display",
+"API 키 · 커스텀 서버":"API key & custom server",
+"OpenRouter 키 또는 OpenAI 호환 서버 연결":"Connect with an OpenRouter key or OpenAI-compatible server"
 }
