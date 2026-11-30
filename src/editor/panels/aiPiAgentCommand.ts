@@ -58,7 +58,7 @@ import { createPiGhostBridge, scopePiGhostEvent } from "./aiPiGhostBridge";
 import { loadAiConfig, reportTransportHealth } from "@/ai/llmClient";
 import { isQuotaOrRateLimitError, quotaFailureCopy, quotaStatusLine } from "@/ai/providerQuota";
 import { getOhMyPiProvider, parseOhMyPiProvider } from "@/ai/ohMyPiProviders";
-import { mapRunScope, independentMapRunRoots, settleMapRuns } from "@/ai/piAgent/mapRunLocks.mjs";
+import { acquireWhenFree, mapRunScope, independentMapRunRoots, settleMapRuns } from "@/ai/piAgent/mapRunLocks.mjs";
 import { findRegionWriteViolation } from "@/ai/piAgent/regionWriteGuard";
 import { editorAiMapRuns } from "@/ai/piAgent/editorMapRunLocks";
 import { aiProjectRunKey } from "@/editor/aiMapRunOwnership";
@@ -368,17 +368,23 @@ export async function runPiCommand(
   if (!command.goalMode && command.mode !== "team" && !options.polish && isAssistantV2Enabled()) options = { ...options, assistantVersion: "v2", skipPlanTurn: true };
   const projectKey = aiProjectRunKey();
   const lockRegion = command.mode !== "team" && command.region ? command.region : null;
-  editorAiMapRuns.refreshBundles(projectKey, store.getCurrent());
-  const claim = editorAiMapRuns.acquire(projectKey, mapRunScope({
-    mode: command.mode, mapIds: command.mapIds, project: store.getCurrent(), scopeStrict: command.scopedByUser === true,
-    ...(lockRegion ? { region: lockRegion } : {}),
-  }), "Pi", [], lockRegion);
-  if (!claim.ok) {
+  const attempt = () => {
+    editorAiMapRuns.refreshBundles(projectKey, store.getCurrent());
+    return editorAiMapRuns.acquire(projectKey, mapRunScope({
+      mode: command.mode, mapIds: command.mapIds, project: store.getCurrent(), scopeStrict: command.scopedByUser === true,
+      ...(lockRegion ? { region: lockRegion } : {}),
+    }), "Pi", [], lockRegion);
+  };
+  // 대기열(맵 하나 키)과 잠금(하위 트리·프로젝트 전체)의 범위가 달라 대기열을 통과해도 여기서 막힐 수 있다 — 버리지 않고 기다린다.
+  // 비어 있으면 바로 잡는다 — 이미 끊긴 신호도 실행 본문이 「중단」 결과를 게시하게 둔다. 기다림만 신호로 끊는다.
+  const first = attempt();
+  const claim = first.ok ? first : await acquireWhenFree(editorAiMapRuns, attempt, surface.signal ?? null, () => {
+    surface.setStatus("앞 작업 끝나는 중…");
     surface.appendBubble("system", lockRegion
-      ? "겹치는 영역의 조수 작업이 이미 진행 중이에요. 앞선 작업이 끝난 뒤 다시 요청해 주세요."
-      : "같은 맵의 조수 작업이 이미 진행 중이에요. 앞선 작업이 끝난 뒤 다시 요청해 주세요.");
-    return false;
-  }
+      ? "겹치는 영역에서 앞선 조수 작업이 진행 중이에요. 끝나면 이어서 시작합니다."
+      : "이 맵을 함께 다루는 앞선 조수 작업이 진행 중이에요. 끝나면 이어서 시작합니다.");
+  });
+  if (!claim) return false;
   if (surface.signal) editorAiMapRuns.bindSignal(surface.signal, claim.release);
   try { return await runOwnedPiCommand(command, surface, options, projectKey); }
   finally { claim.release(); }

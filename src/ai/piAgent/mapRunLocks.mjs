@@ -76,6 +76,36 @@ export function createMapRunLocks() {
   };
 }
 
+// 잠금이 겹치면 거절하지 않고 풀릴 때까지 기다린다(2026-11-30 사용자 「이런 말이 왜 뜨는거냐」).
+// 채팅 대기열(aiMapRunQueue)은 스레드의 집 맵 하나만 키로 보지만, 잠금은 그 맵의 하위 트리 전체를 잡는다 — 시작 맵은
+// 맵 트리의 뿌리라 모든 맵을 품는다. 그래서 시작 맵에서 도는 작업이 있으면 새 맵 스레드는 대기열을 바로 통과한 뒤
+// 여기서 「같은 맵의 조수 작업이 이미 진행 중」으로 0초 만에 버려졌다. attempt 는 매번 최신 맵 트리로 다시 잡는 함수다.
+// signal 이 끊기면 null.
+export function acquireWhenFree(locks, attempt, signal = null, onWait = null) {
+  if (signal?.aborted) return Promise.resolve(null);
+  const first = attempt();
+  if (first.ok) return Promise.resolve(first);
+  onWait?.(first);
+  if (signal?.aborted) return Promise.resolve(null);
+  return new Promise(resolve => {
+    let done = false;
+    const finish = (value) => {
+      if (done) return;
+      done = true;
+      unsubscribe();
+      signal?.removeEventListener("abort", onAbort);
+      resolve(value);
+    };
+    const onAbort = () => finish(null);
+    const unsubscribe = locks.subscribe(() => {
+      if (done) return;
+      const next = attempt();
+      if (next.ok) finish(next);
+    });
+    signal?.addEventListener("abort", onAbort, { once: true });
+  });
+}
+
 /**
  * Ownership includes the map's subtree: the existing merger accepts that bundle.
  * Maps in `independent` (other than the requested roots) start their own bundle, so a parent's ownership stops there.
