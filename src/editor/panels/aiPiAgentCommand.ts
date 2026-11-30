@@ -66,6 +66,8 @@ import { aiProjectRunKey } from "@/editor/aiMapRunOwnership";
 import { composePiTask } from "@/ai/piAgent/executionRoute";
 import { isAssistantV2Enabled } from "@/ai/v2/shared/switch";
 import { buildPiRunRequest, buildUltrabrainPlanRequest, needsUltrabrainPlanTurn, prefersCallerThinking, withUltrabrainPlan } from "@/ai/piAgent/plainTurn";
+import { primeSharedEntryDigests } from "@/project/persistence/core/contentDigest";
+import { yieldToTask } from "@/util/yieldToTask";
 import { applyProposedProject, captureApplyAuthority } from "@/editor/tools/applyChangesetToStore";
 import { mapLossConfirmRequest } from "@/ai/mapDestructionConfirm";
 import { requestAssistantDecision } from "./aiDecisionPrompt";
@@ -436,6 +438,10 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
   // 부팅 정규화를 첫 화면 뒤로 미뤘으면(새 빌드 첫 실행) 끝난 문서를 기준으로 잡는다 — 정규화 전 기준은 곧 낡은 기준이 된다.
   // 중단은 여기서 던지지 않는다 — 아래 실행 경로가 중단을 「cancelled」 결과로 보고한다(던지면 결과 4축이 비어 남는다).
   await store.whenBootNormalized();
+  // 적용 권위 요약(아래 captureApplyAuthority)은 처음 한 번 타일셋·업로드 자산 항목 전부(새 프로젝트 기본 자료만 7천만 자)를 훑는다.
+  // 그 항목들은 제자리에서 고치지 않는 공유 항목이라 하나씩 양보하며 미리 요약해 믿어 둔다 — 그러면 아래 동기 요약은 맵·DB 만 센다.
+  // 왜(2026-11-30 실측, 91MB 프로젝트): 첫 전송 직후 이 요약 하나가 메인 스레드를 약 1.5s 세웠다(조수에게 지시하면 에디터가 멈춤).
+  await primeSharedEntryDigests(store.getCurrent(), yieldToTask, () => surface.signal?.aborted === true);
   const base = store.getCurrent();
   const { base: proposalBase, baseline } = captureApplyAuthority(base);
   const config = loadAiConfig();
