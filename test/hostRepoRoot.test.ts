@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -29,7 +29,11 @@ describe("hostRepoRoot", () => {
     try {
       const outfile = join(dir, "workshopGen.cjs");
       await build({ entryPoints: [join(REPO, "scripts/lib/workshopGen.mjs")], bundle: true, format: "cjs", platform: "node", outfile, logLevel: "silent", external: ["node:*"] });
-      process.env.OPRN_REPO_ROOT = REPO;
+      // CI 체크아웃에는 tiledata 가 없을 수 있다 — 가짜 저장소 뿌리에 lock 만 둔다.
+      const root = join(dir, "repo");
+      mkdirSync(join(root, "tiledata"), { recursive: true });
+      writeFileSync(join(root, "tiledata", "gen-kits.lock.json"), JSON.stringify({ kits: { "char-gen": { commit: "0123456789abcdef0123" } } }));
+      process.env.OPRN_REPO_ROOT = root;
       const saved = { cache: process.env.OPRN_GEN_KITS_CACHE, kit: process.env.OPRN_GEN_KIT_CHAR_GEN };
       process.env.OPRN_GEN_KITS_CACHE = join(dir, "cache");
       delete process.env.OPRN_GEN_KIT_CHAR_GEN;
@@ -44,7 +48,7 @@ describe("hostRepoRoot", () => {
         if (saved.kit !== undefined) process.env.OPRN_GEN_KIT_CHAR_GEN = saved.kit;
       }
       expect(message).not.toMatch(/Received undefined/);
-      if (message) expect(message).toMatch(/char-gen 생성기가 이 컴퓨터에 없어요/);
+      expect(message).toMatch(/char-gen 생성기가 이 컴퓨터에 없어요/);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
