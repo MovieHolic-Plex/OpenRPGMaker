@@ -6,6 +6,37 @@
 
 <!-- releases -->
 
+## 0.478.0 — 2026-11-30
+
+### 주요 변경
+
+- **test-play,qa** — 테스트 실행 고속화·QA 워크벤치 및 AI QA 브리지 추가 (#5599) (`da62d38`)
+- **ai-v2** — declare_turn — request intent from the model's declaration, no keyword classifier (AUDIT §10.1 part A) (#5583) (`4d6e613`)
+
+### 기능
+
+- **test-play,qa** — 테스트 실행 고속화·QA 워크벤치 및 AI QA 브리지 추가 (#5599) (`da62d38`)
+- **ai-v2** — declare_turn — request intent from the model's declaration, no keyword classifier (AUDIT §10.1 part A) (#5583) (`4d6e613`)
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **ai-v2** — place target / mapSize — one rule for every builder (AUDIT §11, item 1 part B) (#5597) (`afa3c5b`)
+
+</details>
+
+## 0.477.1 — 2026-11-30
+
+### 주요 변경
+
+- **editor** — 기물 창 스크롤 튐·빈 썸네일 및 클릭·배치 렉 제거 (#5592) (`36fa9f1`)
+
+### 수정
+
+- **editor** — 기물 창 스크롤 튐·빈 썸네일 및 클릭·배치 렉 제거 (#5592) (`36fa9f1`)
+
 ## 0.477.0 — 2026-11-30
 
 ### 주요 변경

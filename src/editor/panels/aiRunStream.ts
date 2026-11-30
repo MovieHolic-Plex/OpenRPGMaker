@@ -49,6 +49,18 @@ export function formatClock(ms: number): string {
 
 const hue = (lane: TimelineLane | undefined): string => RUN_STREAM_HUES[(lane?.hue ?? 0) % RUN_STREAM_HUES.length]!;
 const withLane = <T extends HTMLElement>(node: T, lane: TimelineLane | undefined): T => { node.style.setProperty("--lane", hue(lane)); return node; };
+function setText(node: HTMLElement, text: string): void {
+  if (node.textContent === text) return;
+  const only = node.firstChild;
+  if (only && only.nodeType === 3 && only === node.lastChild) (only as Text).data = text;
+  else node.textContent = text;
+}
+function setHidden(node: HTMLElement, hidden: boolean): void {
+  if (node.hidden !== hidden) node.hidden = hidden;
+}
+function setAttr(node: HTMLElement, name: string, value: string): void {
+  if (node.getAttribute(name) !== value) node.setAttribute(name, value);
+}
 
 export function createAiRunStream(options: AiRunStreamOptions): AiRunStream {
   const now = options.now ?? (() => Date.now());
@@ -141,32 +153,52 @@ export function createAiRunStream(options: AiRunStreamOptions): AiRunStream {
     return [...seen.values()].slice(-PREVIEW_LIMIT);
   };
 
+  let lastTodosSig = "";
+  let lastPreviewsSig = "";
+  let lastBodySig = "";
+  let lastEndSig = "";
+
   const paintPreviews = (snap: TimelineSnapshot): void => {
     const targets = previewTargets(snap);
-    previews.hidden = targets.length === 0;
+    setHidden(previews, targets.length === 0);
+    if (targets.length === 0) {
+      if (lastPreviewsSig !== "") { lastPreviewsSig = ""; previews.replaceChildren(); }
+      return;
+    }
     const at = now();
-    const cards = targets.map(({ mapId, lane, row }) => {
+    const working = snap.lanes.filter((l) => l.state === "running" && l.role !== "orchestrator").length;
+    const descriptors = targets.map(({ mapId, lane, row }) => {
       const version = previewVersion.get(mapId) ?? 0;
+      const running = row?.state === "running" || lane?.state === "running";
+      const line = row ? `${row.state === "running" ? labelRunningForm(row.label) : `${row.state === "failed" ? "!" : "✓"} ${row.label}`} ${formatSeconds(row.durationMs ?? at - row.startedAt)}` : "";
+      const who = [lane?.title, lane?.mapName ?? options.mapName?.(mapId)].filter(Boolean).join(" · ");
+      return { mapId, lane, version, running, line, who };
+    });
+    const sig = JSON.stringify([working, descriptors.map((d) => [d.mapId, d.version, d.running, d.who, d.line, hue(d.lane)])]);
+    if (sig === lastPreviewsSig) return;
+    lastPreviewsSig = sig;
+    const cards = descriptors.map(({ mapId, lane, version, running, line, who }) => {
       let cached = previewNodes.get(mapId);
       if (!cached || cached.version !== version) {
         cached = { version, node: createMapThumbnail(mapId, { width: PREVIEW_W, height: PREVIEW_H, className: "ai-run-preview-canvas", testId: `ai-run-preview-${mapId}` }) };
         previewNodes.set(mapId, cached);
       }
-      const running = row?.state === "running" || lane?.state === "running";
-      const line = row ? `${row.state === "running" ? labelRunningForm(row.label) : `${row.state === "failed" ? "!" : "✓"} ${row.label}`} ${formatSeconds(row.durationMs ?? at - row.startedAt)}` : "";
       return withLane(el("button", {
         class: `ai-run-preview${running ? " is-running" : ""}`, attrs: { type: "button", title: "누르면 이 맵을 열어요" },
         dataset: { testid: "ai-run-preview", mapId },
         on: { click: () => options.onPreview?.(mapId) },
-        children: [cached.node, el("span", { class: "ai-run-preview-who", text: [lane?.title, lane?.mapName ?? options.mapName?.(mapId)].filter(Boolean).join(" · ") }), el("span", { class: "ai-run-preview-tool", text: line })],
+        children: [cached.node, el("span", { class: "ai-run-preview-who", text: who }), el("span", { class: "ai-run-preview-tool", text: line })],
       }), lane);
     });
-    const working = snap.lanes.filter((l) => l.state === "running" && l.role !== "orchestrator").length;
     previews.replaceChildren(el("p", { class: "ai-run-previews-head", text: working ? `일꾼 미리보기 · ${working} 작업 중` : "일꾼 미리보기" }), ...cards);
   };
 
   const paintTodos = (snap: TimelineSnapshot): void => {
-    todos.hidden = snap.todos.length === 0;
+    setHidden(todos, snap.todos.length === 0);
+    const sig = snap.todos.length === 0 ? "" : JSON.stringify(snap.todos.map((todo) => [todo.state, todo.text]));
+    if (sig === lastTodosSig) return;
+    lastTodosSig = sig;
+    if (!sig) { todos.replaceChildren(); return; }
     const marks = { open: "○", now: "●", done: "✓", dropped: "–", blocked: "!" } as const;
     todos.replaceChildren(...snap.todos.map((todo) => el("li", { class: `ai-run-todo is-${todo.state}`, dataset: { state: todo.state }, children: [
       el("span", { class: "ai-run-todo-mark", attrs: { "aria-hidden": "true" }, text: marks[todo.state] }), el("span", { text: todo.text }),
@@ -174,12 +206,16 @@ export function createAiRunStream(options: AiRunStreamOptions): AiRunStream {
   };
 
   const paintEnd = (snap: TimelineSnapshot): void => {
-    end.hidden = !snap.outcome || snap.finishedAt === null;
-    if (end.hidden || !snap.outcome) return;
+    const hideEnd = !snap.outcome || snap.finishedAt === null;
+    setHidden(end, hideEnd);
+    if (hideEnd || !snap.outcome) return;
     const spent = formatClock((snap.finishedAt ?? now()) - snap.startedAt);
+    const sig = JSON.stringify([snap.outcome.ok, snap.outcome.stoppedEarly, snap.outcome.changedMaps, snap.outcome.tools, spent, options.firstMvp]);
+    if (sig === lastEndSig) return;
+    lastEndSig = sig;
     const head = !snap.outcome.ok ? (snap.outcome.stoppedEarly ? `도중에 멈췄어요 · ${snap.outcome.stoppedEarly}` : "끝내지 못했어요")
       : options.firstMvp ? "MVP까지 만들었어요" : "끝났어요";
-    end.classList.toggle("is-failed", !snap.outcome.ok);
+    if (end.classList.contains("is-failed") !== !snap.outcome.ok) end.classList.toggle("is-failed", !snap.outcome.ok);
     const draftLink = snap.outcome.ok && options.firstMvp && options.onDraftView
       ? [el("button", { class: "ai-run-stream-draft-link", text: "초안 한 장 보기", attrs: { type: "button" }, dataset: { testid: "ai-run-stream-draft-link" }, on: { click: () => options.onDraftView?.() } })]
       : [];
@@ -191,22 +227,33 @@ export function createAiRunStream(options: AiRunStreamOptions): AiRunStream {
     const paintStart = typeof performance !== "undefined" ? performance.now() : 0;
     const snap = timeline.snapshot();
     const lanesById = new Map(snap.lanes.map((lane) => [lane.id, lane]));
-    title.textContent = snap.team ? `팀 실행 · 조수 ${snap.lanes.length}` : "조수 실행";
-    clock.textContent = formatClock((snap.finishedAt ?? now()) - snap.startedAt);
-    segLanes.setAttribute("aria-pressed", String(view === "lanes"));
-    segTime.setAttribute("aria-pressed", String(view === "time"));
-    segRow.hidden = snap.lanes.length < 2;
-    head.hidden = snap.finishedAt !== null && snap.lanes.length < 2;
+    setText(title, snap.team ? `팀 실행 · 조수 ${snap.lanes.length}` : "조수 실행");
+    setText(clock, formatClock((snap.finishedAt ?? now()) - snap.startedAt));
+    setAttr(segLanes, "aria-pressed", String(view === "lanes"));
+    setAttr(segTime, "aria-pressed", String(view === "time"));
+    setHidden(segRow, snap.lanes.length < 2);
+    setHidden(head, snap.finishedAt !== null && snap.lanes.length < 2);
     paintTodos(snap);
     paintPreviews(snap);
-    if (view === "lanes" || snap.lanes.length < 2) body.replaceChildren(...snap.lanes.map((lane) => laneBlock(lane, snap.rows, lanesById)));
-    else {
-      const all = visibleRows(snap.rows, TIME_ROW_LIMIT);
-      body.replaceChildren(el("ul", { class: "ai-run-rows is-timeline", children: all.rows.map((row) => rowElement(row, lanesById, true)) }));
+    const at = now();
+    const mode = view === "lanes" || snap.lanes.length < 2 ? "lanes" : "time";
+    const bodySig = JSON.stringify([
+      mode,
+      snap.lanes.map((l) => [l.id, l.title, l.mapName, l.rawName, l.state, l.role, l.hue, l.text.trim()]),
+      snap.rows.map((r) => [r.laneId, r.kind, r.state, r.label, r.name, r.args, r.result, r.changedCells, r.realMs, r.quiet, r.kind === "tool" ? formatSeconds(r.durationMs ?? at - r.startedAt) : ""]),
+    ]);
+    if (bodySig !== lastBodySig) {
+      lastBodySig = bodySig;
+      if (mode === "lanes") body.replaceChildren(...snap.lanes.map((lane) => laneBlock(lane, snap.rows, lanesById)));
+      else {
+        const all = visibleRows(snap.rows, TIME_ROW_LIMIT);
+        body.replaceChildren(el("ul", { class: "ai-run-rows is-timeline", children: all.rows.map((row) => rowElement(row, lanesById, true)) }));
+      }
     }
-    body.hidden = body.childElementCount === 0;
+    setHidden(body, body.childElementCount === 0);
     paintEnd(snap);
-    root.dataset.state = snap.finishedAt === null ? "running" : snap.outcome?.ok ? "done" : "failed";
+    const nextState = snap.finishedAt === null ? "running" : snap.outcome?.ok ? "done" : "failed";
+    if (root.dataset.state !== nextState) root.dataset.state = nextState;
     if (options.onPaint && typeof performance !== "undefined") options.onPaint(performance.now() - paintStart);
   };
 

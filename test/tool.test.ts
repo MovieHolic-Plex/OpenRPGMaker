@@ -17,6 +17,7 @@ import { runToolAsync } from "@/editor/tools/asyncToolRunner";
 import { clearStoreMusicCache, isStoreCardRequest } from "@/editor/tools/storeTools";
 import { projectSeCue } from "@/project/seCues";
 import { isolateTimers } from "./mergedTeardown";
+import { declared, wholeGame } from "./support/declare";
 import { scheduler } from "node:timers/promises";
 import { allTools } from "@/editor/tools/toolRegistry";
 import { createBlankProject } from "@/project/defaults";
@@ -32,7 +33,8 @@ describe("toolGroups", () => {
   isolateTimers();
   describe("aiV2QuestExposure", () => {
     isolateTimers();
-    const EXPLORE = "귀여운 고양이가 주인공인 탐험 게임 만들어줘";
+    // 2026-11-30 §10 1번: 게임 하나인지는 모델의 declare_turn 선언이 정한다.
+    const EXPLORE = wholeGame("귀여운 고양이가 주인공인 탐험 게임 만들어줘");
     describe("v2 whole-game quest exposure (fs-use-tools G1)", () => {
       it("offers create_quest for a game request that names no quest words, but not for a small edit", () => {
         expect(v2ExtraToolNames(EXPLORE)).toContain("create_quest");
@@ -62,22 +64,26 @@ describe("toolGroups", () => {
       "보스곡 좀 웅장한 걸로 바꿔 줘",
       "카트라이더 같은 BGM 깔아줘",
     ];
+    // 2026-11-30 §10 1번: 음악 일인지는 낱말이 아니라 선언(scope audio · audio music)이 정한다. 선언 없는 글은 음악 요청이 아니다.
+    const music = (task: string) => declared(task, { scope: "audio", audio: "music" });
     describe("v2 music routing", () => {
-      it.each(MUSIC_REQUESTS)("loads the music tools for 「%s」", (task) => {
+      it.each(MUSIC_REQUESTS)("loads the music tools for 「%s」", (raw) => {
+        expect(wantsMusicTools(raw)).toBe(false);
+        const task = music(raw);
         expect(wantsMusicTools(task)).toBe(true);
         expect(musicAsked(task)).toBe(true);
         const names = v2ExtraToolNames(task);
         for (const tool of ["store_find_music", "store_install", "set_game_audio", "recommend_bgm"]) expect(names).toContain(tool);
       });
 
-      it("a game name in a build request loads music alongside, not instead of, the map verbs", () => {
-        const task = "파판처럼 마을 만들어";
+      it("a place declaration with music loads music alongside, not instead of, the map verbs", () => {
+        const task = declared("파판처럼 마을 만들어", { scope: "place", audio: "music" });
         expect(wantsMusicTools(task)).toBe(true);
         // 게임 요소 묶음은 싣지 않는다 — 덧붙는 것은 음악 묶음뿐이고, 맵 동사(make_place…)는 verbs.ts 가 늘 싣는다.
         expect(wantsGameTools(task)).toBe(false);
         expect(v2ExtraToolNames(task)).toEqual([...MUSIC_TIER.tools]);
-        // 짓는 요청의 게임 이름은 화풍일 수 있다 — 끝맺음 검사가 곡을 요구하지 않는다.
-        expect(musicAsked(task)).toBe(false);
+        // 짓는 요청의 게임 이름이 화풍일 뿐이면 모델은 audio 를 적지 않는다 — 그때 끝맺음 검사는 곡을 요구하지 않는다.
+        expect(musicAsked(declared("파판처럼 마을 만들어 줘", { scope: "place" }))).toBe(false);
       });
 
       it.each(["계곡 맵 만들어 줘", "곡괭이 아이템 추가해 줘", "굴곡진 길을 내 줘", "NPC가 노래를 부르는 장면", "포켓몬 마을 만들어"])("does not treat 「%s」 as a music request", (task) => {
@@ -106,7 +112,6 @@ describe("toolGroups", () => {
         const lines = expandStoreMusicQuery(task).lines;
         expect(lines[0]).toBe(line);
         expect(lines).toContain(fallback);
-        expect(wantsMusicTools(task)).toBe(true);
       });
 
       it.each(["이브닝 파티 장면 만들어 줘", "불 꺼(off) 스위치", "산 위처럼 높은 탑", "오프닝 연출", "오프라인 저장"])("guarded names do not hit in 「%s」", (task) => {
@@ -114,11 +119,10 @@ describe("toolGroups", () => {
         expect(expandStoreMusicQuery(task).lines.filter((line) => line === "gallery-mystery" || line === "eerie-minimal" || line === "dark-folk-fantasy")).toEqual([]);
       });
 
-      it("a bare guarded name is not a music request, the guarded name with a feel word is", () => {
+      it("no request text is a music request by its words — only the declaration loads the music tools", () => {
         expect(wantsMusicTools("이브닝 파티 장면 만들어 줘")).toBe(false);
-        expect(wantsMusicTools("불 꺼(off) 스위치")).toBe(false);
-        expect(wantsMusicTools("OFF처럼")).toBe(true);
-        expect(wantsMusicTools("이브처럼")).toBe(true);
+        expect(wantsMusicTools("OFF처럼")).toBe(false);
+        expect(wantsMusicTools(music("이브처럼"))).toBe(true);
       });
     });
     describe("set_game_audio ending", () => {
@@ -147,7 +151,7 @@ describe("toolGroups", () => {
         const ev = ctx.project.maps.m1!.events.find((e) => e.id === "ev_end")! as unknown as { commands?: { kind: string; presentation?: { musicResourceId?: string } }[]; pages?: { commands: { kind: string; presentation?: { musicResourceId?: string } }[] }[] };
         const cmd = (ev.pages?.[0]?.commands ?? ev.commands ?? []).find((c) => c.kind === "ending");
         expect(cmd?.presentation?.musicResourceId).toBe("end_song");
-        const task = "투더문처럼 잔잔하게 엔딩곡";
+        const task = music("투더문처럼 잔잔하게 엔딩곡");
         expect(gameLines(before, before, task).some((p) => p.includes("[게임 검사 음악]"))).toBe(true);
         expect(gameLines(before, ctx.project, task).some((p) => p.includes("[게임 검사 음악]"))).toBe(false);
       });
@@ -322,8 +326,12 @@ describe("toolGroups", () => {
         expect(runTool(startCtx, "set_game_audio", { role: "maps", resourceId: "bgm_town", mapIds: ["nope"] }, { dryRun: false }).ok).toBe(false);
       });
     });
-    describe("효과음 낱말 길", () => {
-      it.each(["효과음 전부 레트로로 바꿔 줘", "타격음 더 묵직하게", "발소리 넣어 줘", "SE 를 8비트 느낌으로", "사운드 이펙트 현대적으로"])("「%s」 는 효과음 묶음만 싣는다", (task) => {
+    // 2026-11-30 §10 1번: 효과음 일인지는 선언(scope audio · audio sound)이 정한다 — 낱말로 고르지 않는다.
+    const sound = (task: string) => declared(task, { scope: "audio", audio: "sound" });
+    describe("효과음 선언 길", () => {
+      it.each(["효과음 전부 레트로로 바꿔 줘", "타격음 더 묵직하게", "발소리 넣어 줘", "SE 를 8비트 느낌으로", "사운드 이펙트 현대적으로"])("「%s」 는 효과음 묶음만 싣는다", (raw) => {
+        expect(wantsSound(raw)).toBe(false);
+        const task = sound(raw);
         expect(wantsSound(task)).toBe(true);
         expect(soundOnly(task)).toBe(true);
         expect(audioOnly(task)).toBe(true);
@@ -332,22 +340,25 @@ describe("toolGroups", () => {
         expect(names).not.toContain("stamp_object");
       });
 
-      it("「사운드 이펙트」는 음악 요청이 아니다, 「사운드트랙」은 음악", () => {
-        expect(wantsMusic("사운드 이펙트 현대적으로")).toBe(false);
+      it("효과음 선언은 음악 요청이 아니다, 음악 선언은 효과음이 아니다", () => {
+        expect(wantsMusic(sound("사운드 이펙트 현대적으로"))).toBe(false);
         expect(musicAsked("사운드 이펙트 현대적으로")).toBe(false);
-        expect(wantsMusic("사운드트랙 넣어 줘")).toBe(true);
-        expect(wantsSound("사운드트랙 넣어 줘")).toBe(false);
+        const track = declared("사운드트랙 넣어 줘", { scope: "audio", audio: "music" });
+        expect(wantsMusic(track)).toBe(true);
+        expect(wantsSound(track)).toBe(false);
       });
 
       it("다른 일이 섞이면 효과음만이 아니다", () => {
-        expect(soundOnly("보스 만들고 쓰러지는 소리 넣어 줘")).toBe(false);
-        expect(wantsSound("보스 만들고 쓰러지는 소리 넣어 줘")).toBe(true);
+        const mixed = declared("보스 만들고 쓰러지는 소리 넣어 줘", { scope: "edit", boss: true, audio: "sound" });
+        expect(soundOnly(mixed)).toBe(false);
+        expect(wantsSound(mixed)).toBe(true);
         expect(wantsSound("마을 만들어 줘")).toBe(false);
       });
 
       it("끝맺음 검사: 효과음 요청에 자리 표가 그대로면 짚는다", () => {
         const before = createEmptyToolProject();
         const after = structuredClone(before);
+        sound("타격음 더 묵직하게");
         expect(gameLines(before, after, "타격음 더 묵직하게").some((p) => p.startsWith("[게임 검사 효과음]"))).toBe(true);
         after.system.seCues = { damage: "snd_hit" };
         expect(gameLines(before, after, "타격음 더 묵직하게").some((p) => p.startsWith("[게임 검사 효과음]"))).toBe(false);

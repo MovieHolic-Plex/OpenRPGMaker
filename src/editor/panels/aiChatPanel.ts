@@ -4277,15 +4277,14 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     const value = input.value;
     const length = value.length;
     const newlines = countNewlines(value);
-    const addedLines = newlines > lastNewlineCount;
-    const shrinking = !addedLines && (wasPendingShrink || length < lastInputLength || newlines < lastNewlineCount);
+    const shrinking = wasPendingShrink || length < lastInputLength || newlines < lastNewlineCount;
     lastInputLength = length;
     lastNewlineCount = newlines;
     const { minHeight, maxHeight } = readInputHeightLimits();
     if (!force) {
+      if (!shrinking && maxHeight > 0 && lastAppliedInputHeight >= maxHeight) return;
       const fitsCurrentBox = Boolean(input.style.height) && input.clientHeight > 0 && input.scrollHeight <= input.clientHeight;
       if (shrinking && lastAppliedInputHeight > 0 && minHeight > 0 && lastAppliedInputHeight <= minHeight && fitsCurrentBox) return;
-      if (!shrinking && maxHeight > 0 && lastAppliedInputHeight >= maxHeight) return;
       if (shrinking && maxHeight > 0 && lastAppliedInputHeight >= maxHeight && input.clientHeight > 0 && input.scrollHeight > input.clientHeight + 24) return;
       if (!shrinking && fitsCurrentBox) return;
     }

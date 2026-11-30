@@ -19,6 +19,7 @@ import { exposeV2Tools } from "@/ai/v2/tools/toolExposure";
 import { isRegistryTool } from "@/ai/v2/loop/argGuard";
 import type { PiAssistantV2Env } from "@/ai/v2/shared/env";
 import type { ToolContext } from "@/editor/tools/types";
+import { wholeGame } from "./support/declare";
 
 // 2026-11-10 오너 「자꾸 '비슷한' 맵을 만들어내는 조수도 문제」: 게임 하나를 만드는 요청이 요청과 상관없이 버들항 마을 + 동굴 + 숲길 4장이었다.
 // 게임마다 세계(칩셋 한 벌)를 고르고, 장소를 그 세계의 서로 다른 종류로 build_places 가 짓는다(src/ai/v2/place/world.ts).
@@ -173,7 +174,8 @@ describe("build_places — 한 세계의 장소를 짓고 잇는다", () => {
     };
     return { ctx, env, tools, call };
   }
-  const task = "북방 설원에서 벌어지는 게임 하나 만들어 줘.";
+  // 게임 하나인지는 모델의 선언이 정한다(§10 1번) — 세계는 선언한 게임 하나에서만 고른다.
+  const task = wholeGame("북방 설원에서 벌어지는 게임 하나 만들어 줘.");
   const places = [{ name: "눈마을", kind: "village" }, { name: "겨울 장터", kind: "market" }, { name: "얼어붙은 호수", kind: "lake" }, { name: "얼음 절벽", kind: "ice-cliff" }, { name: "촌장 회관", kind: "longhall" }, { name: "얼음 동굴", kind: "ice-cave" }];
   const blueprint = { title: "설원 시험", genre: "모험", playerGoal: "단서를 따라 얼음 동굴까지 가자.", places, steps: mixed(["눈마을", "촌장 회관", "겨울 장터", "얼어붙은 호수", "얼음 절벽", "얼음 동굴"]), ending: { name: "끝", how: "끝났다.", feeling: "안도" } };
 
@@ -192,7 +194,7 @@ describe("build_places — 한 세계의 장소를 짓고 잇는다", () => {
     expect(sys).toContain("[World of this game — Snowbound North]");
     expect(sys).not.toContain("[Village type:village]");
     // 열쇠가 없어도 요청이 세계를 말하면 카드가 실린다. 낱말 없는 요청은 열쇠가 없으면 종전 지시문이다.
-    expect(buildV2SystemPrompt(project, project.startMapId, "판타지 RPG 게임 하나 만들어 줘.").join("\n")).toContain("[Village type:village]");
+    expect(buildV2SystemPrompt(project, project.startMapId, wholeGame("판타지 RPG 게임 하나 만들어 줘.")).join("\n")).toContain("[Village type:village]");
   });
 
   it("장소가 안 맞는 청사진은 두 번 돌려보내고, 그 뒤에는 메워서 건다", async () => {

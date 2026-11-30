@@ -10,8 +10,9 @@
 import { autotileRepresentativeTile } from "@/editor/panels/tilePaletteGrid";
 import { autotileGroupLayer, autotileVariantForMask, AUTOTILE_DIR, canonicalAutotileMask8 } from "@/project/defaults/autotileEngine";
 import { autotileGroupsForTileset } from "@/project/defaults/autotileGroups";
-import { isRetiredObject } from "@/project/retiredObjects";
+import { isFreshBundledTileset } from "@/project/bundledTilesetLazy";
 import { isStoreOwnedEntry } from "@/project/projectClone";
+import { isRetiredObject } from "@/project/retiredObjects";
 import { store } from "@/project/store";
 import { tilesetArtStyleGroup } from "@/project/tilesetArtStyleGroup";
 import type {
@@ -1124,13 +1125,14 @@ function fnvMixStr(hash: number, text: string | undefined): number {
   return h;
 }
 
-const storeOwnedCatalogTokenCache = new WeakMap<TilesetDef, string>();
+const storeOwnedCatalogTokens = new WeakMap<TilesetDef, string>();
 const liveStoreCatalogTokenCache = new WeakMap<TilesetDef, { readonly lineage: number; readonly generation: number; readonly token: string }>();
 
 function catalogToken(tileset: TilesetDef): string {
-  // 스토어 소유 타일셋은 제자리 수정 금지(projectClone 계약) — 27,648칸 FNV 해싱을 매 호출 반복하지 않는다.
-  if (isStoreOwnedEntry(tileset)) {
-    const cached = storeOwnedCatalogTokenCache.get(tileset);
+  // 불변/스토어 소유 타일셋은 제자리 수정 금지(projectClone 계약) — 27,648칸 FNV 해싱을 매 호출 반복하지 않는다.
+  const immutable = isStoreOwnedEntry(tileset) || Object.isFrozen(tileset) || isFreshBundledTileset(tileset);
+  if (immutable) {
+    const cached = storeOwnedCatalogTokens.get(tileset);
     if (cached !== undefined) return cached;
   }
   const liveCurrent = store.getCurrent()?.tilesets?.[tileset.id] === tileset;
@@ -1193,7 +1195,7 @@ function catalogToken(tileset: TilesetDef): string {
     meta.length,
     sig.toString(16),
   ].join("|");
-  if (isStoreOwnedEntry(tileset)) storeOwnedCatalogTokenCache.set(tileset, token);
+  if (immutable) storeOwnedCatalogTokens.set(tileset, token);
   if (storeVer) liveStoreCatalogTokenCache.set(tileset, { lineage: storeVer.lineage, generation: storeVer.generation, token });
   return token;
 }

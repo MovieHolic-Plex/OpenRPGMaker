@@ -79,12 +79,12 @@ export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRec
       const direct = directV2Turn(env.request.project, env.request.task);
       // 무-Todo 직행 턴은 todo 없이 바로 도구를 부른다 — 도구를 하나도 안 부르고 글로만 답했을 때만 한 번 재촉한다.
       if (direct && !store.initialized) {
-        if (writeRequest && !calls.length && !session.questions.length && state.noTodoKicks < 1) {
+        if (writeRequest() && !calls.length && !session.questions.length && state.noTodoKicks < 1) {
           state.noTodoKicks += 1;
           env.emit({ type: "execution_status", name: "v2.no_tool", ok: false, summary: "직행 턴에 도구 호출 없이 멈춤 — 직접 실행 재요청(1/1)" });
           return "[No tool ran] Nothing was changed yet. Call the needed editing or building tool directly now (do not write tool calls as plain text), then summarize briefly.";
         }
-      } else if (writeRequest && !store.initialized && state.noTodoKicks < 2) {
+      } else if (writeRequest() && !store.initialized && state.noTodoKicks < 2) {
         // 쓰기 요청인데 할 일 목록이 끝내 안 생겼다 — 도구를 하나도 안 부르고 글로 끝낸 것이다. 2026-11-01 cheap r5 flash:
         // 첫 답에 todo 호출을 ```tool_call``` 글 묶음으로 «써» 놓고 멈춰 아무것도 안 지은 채 끝났다(목록이 없으니 재주입도 없었다).
         state.noTodoKicks += 1;
@@ -167,7 +167,7 @@ export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRec
       // 비-게임전체 일반 요청(edit·audio·place·question)의 무-Todo 직행 경로:
       // 결정론적 관문(v2GateProblems)이 깨끗하면 추가 왕복 0회로 즉시 끝내고, 실제 결함이 있을 때만 딱 1회 보정 왕복을 허용한다.
       if (direct && !store.initialized) {
-        if (!writeRequest && session.loop.writeCalls === 0) {
+        if (!writeRequest() && session.loop.writeCalls === 0) {
           state.directClean = true;
           return undefined;
         }

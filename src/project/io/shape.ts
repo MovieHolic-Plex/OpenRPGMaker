@@ -104,11 +104,14 @@ export function validateProjectV2(data: JsonRecord): ProjectV2 {
 }
 
 /** 현재(v4) 프로젝트 셰이프 검증. v3 저장본은 migrateV3toV4 가 얼굴 짝을 바꾼 뒤 여기로 들어온다. */
-export function validateProjectV4(data: JsonRecord, options?: { readonly adoptParsed?: boolean }): Project {
+export function validateProjectV4(
+  data: JsonRecord,
+  options?: { readonly adoptParsed?: boolean; readonly skipValidatedTilesetIds?: ReadonlySet<string> },
+): Project {
   const spatialAuthoring = data.spatialAuthoring === undefined ? undefined : validateSpatialAuthoring(data.spatialAuthoring);
   validateAudioDescriptions(data.audioDescriptions);
   validateMonsterMetadata(data.monsterMetadata);
-  const project = normalizeProjectV4(data, options?.adoptParsed === true);
+  const project = normalizeProjectV4(data, options?.adoptParsed === true, options?.skipValidatedTilesetIds);
   // Spatial authoring is validated against the normalized project before reference
   // repair, so a canonical overview pair cannot be pruned as an unknown reference.
   if (spatialAuthoring !== undefined) {
@@ -135,7 +138,11 @@ function ownedParsedProject(data: JsonRecord): Project {
   return data as unknown as Project;
 }
 
-function normalizeProjectV4(data: JsonRecord, adoptParsed = false): Project {
+function normalizeProjectV4(
+  data: JsonRecord,
+  adoptParsed = false,
+  skipValidatedTilesetIds?: ReadonlySet<string>,
+): Project {
   assertGrowthShape(data.growth);
   validateMeta(data.meta);
   validateAssets(data.assets);
@@ -144,6 +151,7 @@ function normalizeProjectV4(data: JsonRecord, adoptParsed = false): Project {
   // 지연 번들 타일셋은 되돌릴 때까지 검사를 미룬다(validateProjectV2 와 같은 이유).
   for (const id of Object.keys(tilesets)) {
     if (pendingDefaultTilesetBuilder(tilesets, id)) continue;
+    if (skipValidatedTilesetIds?.has(id)) continue;
     const tileset = tilesets[id];
     if (!isPendingLazyTileset(tileset)) validateTileset(id, tileset);
   }
