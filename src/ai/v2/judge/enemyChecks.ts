@@ -7,7 +7,6 @@ import type { Project } from "@/project/types";
 import { allCommands } from "./combatChecks";
 import { tagged, type Finding } from "./finding";
 
-const BOSS_WORDS = /boss|보스|마왕|魔王|드래곤|dragon|용왕|수문장|두목|우두머리|군주/iu;
 const isBasicAttack = (skillId: string, name: string): boolean => skillId === "skill_attack" || /_attack$/u.test(skillId) || name === "공격";
 
 /** 그 적의 기술 이름(기본 공격 제외) — 적 개성을 재는 단위. 적을 고르는 쪽(place/placeTheme)도 같은 값으로 고른다. */
@@ -44,12 +43,12 @@ function foesOf(project: Project, troopIds: Iterable<string>): Foe[] {
   for (const troopId of troopIds) {
     const troop = project.database.troops.find((t) => t.id === troopId);
     if (!troop) continue;
-    const bossTroop = BOSS_WORDS.test(troop.name);
     for (const enemyId of troop.members?.map((m) => m.enemyId) ?? troop.enemyIds) {
       const enemy = enemyById.get(enemyId);
       if (!enemy) continue;
       const foe = byName.get(enemy.name) ?? { name: enemy.name, boss: false, skills: new Set<string>(), ids: new Set<string>() };
-      const boss = bossTroop || BOSS_WORDS.test(`${enemy.id} ${enemy.name}`) || enemy.collapseEffect === "bossSink";
+      // 보스는 데이터로 — 보스 표지(upsert_enemy role:"boss")·보스 쓰러짐 연출·HP 숨김. 이름 낱말(보스·마왕…)로 가르던 표는 2026-11-30 지웠다(AUDIT 6.8).
+      const boss = enemy.role === "boss" || enemy.collapseEffect === "bossSink" || enemy.hideHp === true;
       foe.boss = foe.boss || boss;
       byName.set(enemy.name, foe);
       foe.ids.add(enemy.id);

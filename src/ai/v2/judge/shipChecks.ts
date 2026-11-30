@@ -23,7 +23,7 @@ import { assemblyTimeMismatches } from "@/project/blueprintAssembly";
 import { battleSites, healingSources } from "./combatChecks";
 import { buildsWholeGame } from "../request/readers";
 import { Obj, ShipBlocker, allCommands, textOf } from "./shipCheckReads";
-import { openingWithoutPlace, offPremiseArt, defaultPlaceLeaks, titleMismatch, openingMissing, bundledPictureLeft } from "./shipArtChecks";
+import { openingWithoutPlace, endingsOnDefaultTitleArt, defaultPlaceLeaks, titleMismatch, openingMissing, bundledPictureLeft } from "./shipArtChecks";
 import { chaserWithoutHiding, requestedFeatureGaps } from "./requestedFeatures";
 import { NO_ASKS, type TodoAsk } from "../todo/types";
 
@@ -324,7 +324,7 @@ export function shipBlockers(project: Project, task: string, asked: ReadonlySet<
     message: `전투가 있는데(${sites.slice(0, 3).join(", ")}${sites.length > 3 ? ` 외 ${sites.length - 3}곳` : ""}) 여관·회복약·회복 기술·상점 회복약이 하나도 없어 깎인 HP 가 돌아오지 않는다 — build_blueprint_path 를 다시 부르면 시작 맵에 회복의 샘(전원 회복·저장)과 시작 회복약 3개를 넣고 목표 줄이 샘 자리를 가리킨다. 직접 고치려면 place_savepoint{mapId:시작 맵, heal:true} 와 set_session_start{inventory:{item_potion:3}}.`,
     evidence: `battleSites=${sites.length} healingSources=0`,
   }] : [];
-  const all: ShipBlocker[] = [...reloadBlock, ...blueprint, ...noHealing, ...hidden, ...unlit, ...invisible, ...offArt, ...repeats, ...tints, ...objectives, ...romance, ...editorDefaultsLeft(project), ...bundledPictureLeft(project), ...openingMissing(project), ...endingClosureProblems(project), ...endingConditionsUnset(project), ...openingWithoutPlace(project), ...offPremiseArt(project, task), ...defaultPlaceLeaks(project, task), ...titleMismatch(project, task), ...assemblyTimeMismatches(project).map((m): ShipBlocker => ({ id: "assembly-time-mismatch", message: m.message, evidence: m.evidence })), ...requestedFeatureGaps(project, asked), ...chaserWithoutHiding(project), ...selfLoops, ...silentExits, ...bossTalk, ...strays, ...sparkles, ...unreachable, ...spoilers];
+  const all: ShipBlocker[] = [...reloadBlock, ...blueprint, ...noHealing, ...hidden, ...unlit, ...invisible, ...offArt, ...repeats, ...tints, ...objectives, ...romance, ...editorDefaultsLeft(project), ...bundledPictureLeft(project), ...openingMissing(project), ...endingClosureProblems(project), ...endingConditionsUnset(project), ...openingWithoutPlace(project), ...endingsOnDefaultTitleArt(project), ...defaultPlaceLeaks(project, task), ...titleMismatch(project), ...assemblyTimeMismatches(project).map((m): ShipBlocker => ({ id: "assembly-time-mismatch", message: m.message, evidence: m.evidence })), ...requestedFeatureGaps(project, asked), ...chaserWithoutHiding(project), ...selfLoops, ...silentExits, ...bossTalk, ...strays, ...sparkles, ...unreachable, ...spoilers];
   // 첫 판 MVP 는 엔딩·결말을 만들지 않는다(2026-11-23 오너) — 엔딩 그림·맺음 글·엔딩 호출을 묻는 항목은 일감이 아니다.
   return endsAtMvp(project) ? all.filter((b) => !/ending/u.test(b.id)) : all;
 }

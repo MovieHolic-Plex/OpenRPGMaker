@@ -211,20 +211,19 @@ export function titleBackdropMismatch(project: Project, task: string): Finding[]
 // ───────────────────────── 주인공 모습 ↔ 장르 ─────────────────────────
 
 /**
- * 판타지가 아닌 게임(현대 장소·연애·공포·이야기)에 주인공이 공장 기본 판타지 검사(Actor1 0번 — 두건·망토·검·방패)로 남았다(J43).
- * 출하 검사(shipChecks hero-look)는 «게임을 만들어 줘» 요청에만 돈다 — 이 검사는 이미 지은 게임을 고치는 요청에서도, 맵이 현대 칩셋이거나
- * 요청·제목이 현대·이야기 쪽이면 짚는다. 고칠 때 이름표가 아니라 그림 설명(list_npc_graphics 의 appearance)으로 고른다.
+ * 현대 칩셋 맵이 있는 게임에 주인공이 공장 기본 판타지 검사(Actor1 0번 — 두건·망토·검·방패)로 남았다(J43).
+ * 출하 검사(shipChecks hero-look)는 «게임을 만들어 줘» 요청에만 돈다 — 이 검사는 이미 지은 게임을 고치는 요청에서도 짚는다.
+ * 2026-11-30 하네스 걷기 §10 4번(6.7): 요청·제목의 현대·연애·공포/용사·모험 낱말로 가르던 판정은 지웠다 — 맵 칩셋(데이터)만 본다.
+ * 고칠 때 이름표가 아니라 그림 설명(list_npc_graphics 의 appearance)으로 고른다.
  */
-export function pristineFantasyHero(project: Project, task: string): Finding[] {
+export function pristineFantasyHero(project: Project): Finding[] {
   const hero = project.database.actors.find((a) => a.id === "actor_hero") ?? project.database.actors[0];
   if (!hero || (hero.characterResourceId !== undefined && hero.characterResourceId !== "easyrpg-charset-actor1") || (hero.characterIndex ?? 0) !== 0) return [];
   const modernMaps = Object.values(project.maps).filter((map) => {
     const family = project.tilesets[map.tilesetId ?? ""]?.family ?? "";
     return /modern|jp|kr-|city/iu.test(family) || /^(jp_city|modern|kr_)/u.test(map.tilesetId ?? "");
   });
-  const story = `${task} ${project.meta.title ?? ""} ${(project.system.titleScreen as { title?: string } | undefined)?.title ?? ""}`;
-  const nonFantasy = modernMaps.length > 0 || MODERN.test(story) || /연애|공포|호러|회상|추리|일상|장난감|태엽|동화|romance|horror|mystery/iu.test(story);
-  if (!nonFantasy || /용사|모험|검사|기사|전사|영웅|퀘스트|마왕|rpg|hero|adventure|quest|knight/iu.test(story)) return [];
-  const where = modernMaps.length ? `현대 맵 ${modernMaps.slice(0, 2).map((m) => m.name).join("·")}` : "이 이야기";
+  if (!modernMaps.length) return [];
+  const where = `현대 맵 ${modernMaps.slice(0, 2).map((m) => m.name).join("·")}`;
   return [tagged("game", "주인공", `주인공(${hero.name}, ${hero.id})이 편집기 기본 판타지 검사 칩(easyrpg-charset-actor1 0번: 두건·망토, 검·방패 장비)이다 — ${where}에 맞지 않는다. list_npc_graphics{query:<주인공의 나이·성별·차림 낱말>} 의 appearance 를 읽고 맞는 칸으로 upsert_actor{id:'${hero.id}', characterResourceId, characterIndex, faceResourceId(그 칸의 face, 없으면 비움)} 하고, 전투가 없으면 initialEquipment 의 weapon·shield 를 비운다.`)];
 }

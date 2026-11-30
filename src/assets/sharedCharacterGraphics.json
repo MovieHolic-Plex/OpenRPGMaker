@@ -7728,6 +7728,571 @@
       "faceResourceId": "generated-faceset-missing-scarloxy-people6-11",
       "quality": "exact",
       "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people9#4."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people8",
+      "characterIndex": 6,
+      "label": "등대지기 · 노란 우비",
+      "attributes": {
+        "kind": "사람",
+        "age": "중년",
+        "gender": "남성",
+        "role": "등대지기"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people6-05",
+      "quality": "exact",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people8#6."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people8",
+      "characterIndex": 7,
+      "label": "낚시 대회 참가자 · 베이지 버킷햇",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "일반 트레이너"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people6-06",
+      "quality": "exact",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people8#7."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people9",
+      "characterIndex": 0,
+      "label": "포획 대회 참가자 · 노란 바이저",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "일반 트레이너"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people6-07",
+      "quality": "exact",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people9#0."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people9",
+      "characterIndex": 1,
+      "label": "연구소 조수 · 하늘색 머리띠 가운(여)",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "role": "연구원"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people6-08",
+      "quality": "exact",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people9#1."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people9",
+      "characterIndex": 5,
+      "label": "요리사 · 높은 흰 모자(여)",
+      "attributes": {
+        "kind": "사람",
+        "age": "중년",
+        "gender": "여성",
+        "role": "식당 주인"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people6-12",
+      "quality": "exact",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people9#5."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people9",
+      "characterIndex": 6,
+      "label": "야구 소년 · 남색 캡",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "일반 트레이너"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people6-13",
+      "quality": "exact",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people9#6."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people9",
+      "characterIndex": 7,
+      "label": "서퍼 · 금발 하늘색 상의",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "일반 트레이너"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people6-14",
+      "quality": "exact",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people9#7."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people10",
+      "characterIndex": 0,
+      "label": "체조 소년 · 노란 상의",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "일반 트레이너"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people6-15",
+      "quality": "exact",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people10#0."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people10",
+      "characterIndex": 1,
+      "label": "사진가 · 붉은 캡 회색 조끼",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "일반 트레이너"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people7-00",
+      "quality": "exact",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people10#1."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people10",
+      "characterIndex": 2,
+      "label": "소풍 소녀 · 분홍 머리",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "role": "일반 트레이너"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people7-01",
+      "quality": "exact",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people10#2."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people10",
+      "characterIndex": 3,
+      "label": "캡 소녀 · 자주 캡",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "role": "일반 트레이너"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people7-02",
+      "quality": "exact",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people10#3."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people10",
+      "characterIndex": 4,
+      "label": "신입 트레이너(소년) · 남색 모자",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "일반 트레이너"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people7-03",
+      "quality": "exact",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people10#4."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people11",
+      "characterIndex": 0,
+      "label": "금발 소년 · 팥색 십자 후드",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "마을 주민"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people7-04",
+      "quality": "exact",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people11#0."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people11",
+      "characterIndex": 1,
+      "label": "청록 머리 · 주황 조끼 초록 반바지",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "일반 트레이너"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people7-05",
+      "quality": "exact",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people11#1."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people11",
+      "characterIndex": 2,
+      "label": "보라 머리 · 민트 십자 후드",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "마을 주민"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people7-06",
+      "quality": "exact",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people11#2."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people11",
+      "characterIndex": 3,
+      "label": "회청 머리 · 흰 탱크톱",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "일반 트레이너"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people7-07",
+      "quality": "exact",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people11#3."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people11",
+      "characterIndex": 4,
+      "label": "황갈 머리 소녀 · 연두 줄무늬 후드",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "role": "마을 주민"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people7-08",
+      "quality": "exact",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people11#4."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people11",
+      "characterIndex": 5,
+      "label": "붉은 머리 · 초록 줄무늬 후드",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "일반 트레이너"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people7-09",
+      "quality": "exact",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people11#5."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people11",
+      "characterIndex": 6,
+      "label": "보라 올림머리 소녀 · 청록 상의",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "role": "마을 주민"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people7-10",
+      "quality": "exact",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people11#6."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people11",
+      "characterIndex": 7,
+      "label": "적갈 머리 · 흰 탱크톱 보라 띠",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "일반 트레이너"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people7-11",
+      "quality": "exact",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people11#7."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people12",
+      "characterIndex": 0,
+      "label": "갈색 머리 · 보라 줄무늬 후드",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "마을 주민"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people7-12",
+      "quality": "exact",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people12#0."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people12",
+      "characterIndex": 1,
+      "label": "올리브 머리 · 붉은 재킷 흰 탱크톱",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "일반 트레이너"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people7-13",
+      "quality": "exact",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people12#1."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people12",
+      "characterIndex": 2,
+      "label": "파란 캡 · 올리브 십자 상의",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "일반 트레이너"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people7-14",
+      "quality": "exact",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people12#2."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people12",
+      "characterIndex": 3,
+      "label": "갈색 둥근 모자 · 연두 티셔츠",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "role": "마을 주민"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people7-15",
+      "quality": "exact",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people12#3."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people12",
+      "characterIndex": 4,
+      "label": "흰 머리 · 청록 십자 상의",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "마을 주민"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people8-00",
+      "quality": "exact",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people12#4."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people12",
+      "characterIndex": 5,
+      "label": "갈색 머리 · 하늘색 조끼",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "일반 트레이너"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people8-01",
+      "quality": "exact",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people12#5."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people12",
+      "characterIndex": 6,
+      "label": "금발 · 파란 조끼",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "일반 트레이너"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people8-02",
+      "quality": "exact",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people12#6."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people12",
+      "characterIndex": 7,
+      "label": "청록 머리 소녀 · 카키 줄무늬 상의",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "role": "마을 주민"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people8-03",
+      "quality": "exact",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people12#7."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people13",
+      "characterIndex": 0,
+      "label": "남색 캡 · 초록 십자 상의",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "일반 트레이너"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people8-04",
+      "quality": "exact",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people13#0."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people13",
+      "characterIndex": 1,
+      "label": "자주 머리 · 분홍 십자 상의",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "마을 주민"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people8-05",
+      "quality": "exact",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people13#1."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people13",
+      "characterIndex": 2,
+      "label": "청록 캡 · 노란 상의",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "일반 트레이너"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people8-06",
+      "quality": "exact",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people13#2."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people13",
+      "characterIndex": 3,
+      "label": "갈색 머리 · 하늘색 반팔",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "마을 주민"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people8-07",
+      "quality": "exact",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people13#3."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people13",
+      "characterIndex": 4,
+      "label": "검은 모자 · 붉은 줄무늬 상의",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "role": "마을 주민"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people8-08",
+      "quality": "exact",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people13#4."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people13",
+      "characterIndex": 5,
+      "label": "남청 머리 · 갈색 십자 상의",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "마을 주민"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people8-09",
+      "quality": "exact",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people13#5."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people14",
+      "characterIndex": 0,
+      "label": "아스트라 엄마",
+      "attributes": {
+        "kind": "사람",
+        "gender": "여성",
+        "role": "마을 주민"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people8-10",
+      "quality": "exact",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people14#0."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people14",
+      "characterIndex": 1,
+      "label": "아스트라 천문박사",
+      "attributes": {
+        "kind": "사람",
+        "gender": "남성",
+        "role": "박사"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people8-11",
+      "quality": "exact",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people14#1."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people14",
+      "characterIndex": 2,
+      "label": "아스트라 주인공",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "주인공"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people8-12",
+      "quality": "exact",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people14#2."
+    },
+    {
+      "textureKey": "tex_oprn_charset_scarloxy_people14",
+      "characterIndex": 3,
+      "label": "아스트라 센터 직원",
+      "attributes": {
+        "kind": "사람",
+        "gender": "여성",
+        "role": "센터 직원"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-scarloxy-people8-13",
+      "quality": "exact",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people14#3."
     }
   ],
   "faces": [
@@ -12908,6 +13473,419 @@
         "age": "청년",
         "gender": "여성",
         "role": "사육사"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people6-05",
+      "label": "등대지기 · 노란 우비",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people8#6.",
+      "attributes": {
+        "kind": "사람",
+        "age": "중년",
+        "gender": "남성",
+        "role": "등대지기"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people6-06",
+      "label": "낚시 대회 참가자 · 베이지 버킷햇",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people8#7.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "일반 트레이너"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people6-07",
+      "label": "포획 대회 참가자 · 노란 바이저",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people9#0.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "일반 트레이너"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people6-08",
+      "label": "연구소 조수 · 하늘색 머리띠 가운(여)",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people9#1.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "role": "연구원"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people6-12",
+      "label": "요리사 · 높은 흰 모자(여)",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people9#5.",
+      "attributes": {
+        "kind": "사람",
+        "age": "중년",
+        "gender": "여성",
+        "role": "식당 주인"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people6-13",
+      "label": "야구 소년 · 남색 캡",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people9#6.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "일반 트레이너"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people6-14",
+      "label": "서퍼 · 금발 하늘색 상의",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people9#7.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "일반 트레이너"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people6-15",
+      "label": "체조 소년 · 노란 상의",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people10#0.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "일반 트레이너"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people7-00",
+      "label": "사진가 · 붉은 캡 회색 조끼",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people10#1.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "일반 트레이너"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people7-01",
+      "label": "소풍 소녀 · 분홍 머리",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people10#2.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "role": "일반 트레이너"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people7-02",
+      "label": "캡 소녀 · 자주 캡",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people10#3.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "role": "일반 트레이너"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people7-03",
+      "label": "신입 트레이너(소년) · 남색 모자",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people10#4.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "일반 트레이너"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people7-04",
+      "label": "금발 소년 · 팥색 십자 후드",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people11#0.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "마을 주민"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people7-05",
+      "label": "청록 머리 · 주황 조끼 초록 반바지",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people11#1.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "일반 트레이너"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people7-06",
+      "label": "보라 머리 · 민트 십자 후드",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people11#2.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "마을 주민"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people7-07",
+      "label": "회청 머리 · 흰 탱크톱",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people11#3.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "일반 트레이너"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people7-08",
+      "label": "황갈 머리 소녀 · 연두 줄무늬 후드",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people11#4.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "role": "마을 주민"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people7-09",
+      "label": "붉은 머리 · 초록 줄무늬 후드",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people11#5.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "일반 트레이너"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people7-10",
+      "label": "보라 올림머리 소녀 · 청록 상의",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people11#6.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "role": "마을 주민"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people7-11",
+      "label": "적갈 머리 · 흰 탱크톱 보라 띠",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people11#7.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "일반 트레이너"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people7-12",
+      "label": "갈색 머리 · 보라 줄무늬 후드",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people12#0.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "마을 주민"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people7-13",
+      "label": "올리브 머리 · 붉은 재킷 흰 탱크톱",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people12#1.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "일반 트레이너"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people7-14",
+      "label": "파란 캡 · 올리브 십자 상의",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people12#2.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "일반 트레이너"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people7-15",
+      "label": "갈색 둥근 모자 · 연두 티셔츠",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people12#3.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "role": "마을 주민"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people8-00",
+      "label": "흰 머리 · 청록 십자 상의",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people12#4.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "마을 주민"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people8-01",
+      "label": "갈색 머리 · 하늘색 조끼",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people12#5.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "일반 트레이너"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people8-02",
+      "label": "금발 · 파란 조끼",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people12#6.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "일반 트레이너"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people8-03",
+      "label": "청록 머리 소녀 · 카키 줄무늬 상의",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people12#7.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "여성",
+        "role": "마을 주민"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people8-04",
+      "label": "남색 캡 · 초록 십자 상의",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people13#0.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "일반 트레이너"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people8-05",
+      "label": "자주 머리 · 분홍 십자 상의",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people13#1.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "마을 주민"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people8-06",
+      "label": "청록 캡 · 노란 상의",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people13#2.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "일반 트레이너"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people8-07",
+      "label": "갈색 머리 · 하늘색 반팔",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people13#3.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "마을 주민"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people8-08",
+      "label": "검은 모자 · 붉은 줄무늬 상의",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people13#4.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "role": "마을 주민"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people8-09",
+      "label": "남청 머리 · 갈색 십자 상의",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people13#5.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "마을 주민"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people8-10",
+      "label": "아스트라 엄마",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people14#0.",
+      "attributes": {
+        "kind": "사람",
+        "gender": "여성",
+        "role": "마을 주민"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people8-11",
+      "label": "아스트라 천문박사",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people14#1.",
+      "attributes": {
+        "kind": "사람",
+        "gender": "남성",
+        "role": "박사"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people8-12",
+      "label": "아스트라 주인공",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people14#2.",
+      "attributes": {
+        "kind": "사람",
+        "age": "청년",
+        "gender": "남성",
+        "role": "주인공"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-scarloxy-people8-13",
+      "label": "아스트라 센터 직원",
+      "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people14#3.",
+      "attributes": {
+        "kind": "사람",
+        "gender": "여성",
+        "role": "센터 직원"
       }
     }
   ]
