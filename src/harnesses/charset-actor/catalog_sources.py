@@ -16,7 +16,7 @@ import recipes as R
 CATALOG_FILES = ('charsetCatalog.ts', 'easyrpgRtp.ts', 'scarloxyPack.ts',
                  'farmingSprites.ts', 'oprnMonsterCharsets.ts', 'harnessMonsterArt.ts',
                  'harnessMonsterBundle.json', 'wizardingCharsets.ts',
-                 'wizardingCharsets.json', 'heroesCharsets.ts', 'heroesCharsets.json', 'fantasyPeopleCharsets.ts', 'fantasyPeopleCharsets.json', 'modernCharsets.ts', 'modernCharsets.json', 'scarloxyPeopleCharsets.ts', 'scarloxyPeopleCharsets.json', 'actorPosesCharsets.ts', 'sharedCharacterGraphics.json')
+                 'wizardingCharsets.json', 'heroesCharsets.ts', 'heroesCharsets.json', 'fantasyPeopleCharsets.ts', 'fantasyPeopleCharsets.json', 'modernCharsets.ts', 'modernCharsets.json', 'scarloxyPeopleCharsets.ts', 'scarloxyPeopleCharsets.json', 'undeadCharsets.ts', 'undeadCharsets.json', 'actorPosesCharsets.ts', 'sharedCharacterGraphics.json')
 WALKING_GROUPS = {'Actor', 'People', 'Monster', 'Animal', 'Scarloxy', 'Farm', 'Template'}
 
 
@@ -115,6 +115,25 @@ def scarloxy_people_catalog(directory):
                  group=group[1]) for number in range(1, count + 1)]
 
 
+def undead_catalog(directory):
+    """Baked EasyRPG RTP-derived zombie & undead chip sheets (oprn-creature family). Count lives in the roster."""
+    source = (directory / 'undeadCharsets.ts').read_text()
+    block = source.split('export const UNDEAD_CHARSET_ASSETS', 1)
+    if len(block) != 2:
+        raise ValueError('좀비·언데드 캐릭터 원본 목록을 찾을 수 없습니다')
+    body = block[1].split('satisfies', 1)[0]
+    fields = dict(re.findall(r'(\w+):\s*`([^`]*)`', body))
+    group = re.search(r'group:\s*"([^"]+)"', body)
+    count = json.loads((directory / 'undeadCharsets.json').read_text()).get('sheets')
+    if not group or not isinstance(count, int) or count < 1 or not all(fields.get(key) and '${n}' in fields[key] for key in ('id', 'name', 'path', 'textureKey')):
+        raise ValueError('좀비·언데드 캐릭터 원본 목록 형식을 읽을 수 없습니다')
+    return [dict(id=fields['id'].replace('${n}', str(number)),
+                 name=fields['name'].replace('${n}', str(number)),
+                 path=fields['path'].replace('${n}', str(number)),
+                 textureKey=fields['textureKey'].replace('${n}', str(number)),
+                 group=group[1]) for number in range(1, count + 1)]
+
+
 def fallen_mirror_catalog(directory):
     """Fallen Star tower lens-mirror object chip (fallenMirrorCharsets.ts): one literal entry, read field by field."""
     source = (directory / 'fallenMirrorCharsets.ts').read_text()
@@ -179,6 +198,7 @@ def editor_catalog():
     providers = re.findall(r'\.\.\.([A-Z_]+)', (directory / 'charsetCatalog.ts').read_text().split('export const CHARSET_ASSETS:')[1].split('];')[0])
     expected = {'EASYRPG_CHARSET_ASSETS', 'SCARLOXY_CHARSET_ASSETS',
                 'FARMING_ANIMAL_CHARSET_ASSETS', 'OPRN_MONSTER_CHARSET_ASSETS',
+                'UNDEAD_CHARSET_ASSETS',
                 'HARNESS_MONSTER_CHARSET_ASSETS', 'WIZARDING_CHARSET_ASSETS', 'HEROES_CHARSET_ASSETS', 'FANTASY_PEOPLE_CHARSET_ASSETS', 'MODERN_CHARSET_ASSETS',
                 'SCARLOXY_PEOPLE_CHARSET_ASSETS', 'FALLEN_MIRROR_CHARSET_ASSETS', 'ACTOR_POSES_CHARSET_ASSETS'}
     if set(providers) != expected:
@@ -209,6 +229,7 @@ def editor_catalog():
     result.extend(fantasy_people_catalog(directory))
     result.extend(modern_catalog(directory))
     result.extend(scarloxy_people_catalog(directory))
+    result.extend(undead_catalog(directory))
     result.extend(fallen_mirror_catalog(directory))
     result.extend(actor_poses_catalog(directory))
     if len({r['id'] for r in result}) != len(result):
@@ -275,6 +296,9 @@ def create(name='에디터 전체 캐릭터 원본'):
                 continue
             if entry['group'] == 'FantasyPeople':
                 skipped.append(dict(assetId=entry['id'], reason='판타지 직업·마을 인물 칩(easyrpg-charset-batch 채택)은 산출물이다. 카탈로그에 연결돼 있고, 봉인된 20시트 걷기 원본에는 넣지 않는다'))
+                continue
+            if entry['group'] == 'Undead':
+                skipped.append(dict(assetId=entry['id'], reason='좀비·언데드 칩(char-gen-v2 채택)은 산출물이다. 카탈로그에 연결돼 있고, 봉인된 20시트 걷기 원본에는 넣지 않는다'))
                 continue
             if entry['id'].startswith('oprn-charset-harness-monster'):
                 skipped.append(dict(assetId=entry['id'], reason='몬스터 수집 따라다니기 칩은 카탈로그에 연결돼 있고, 봉인된 20시트 걷기 원본에는 넣지 않는다'))

@@ -25,7 +25,7 @@ describe("charsetReferenceRoutes", () => {
       expect(king.filter(id => id.startsWith('charset:tex_easyrpg_charset_'))).toEqual(['charset:tex_easyrpg_charset_people3:0']);
       expect(king.filter(id => !id.startsWith('charset:tex_easyrpg_charset_')).every(id => id.startsWith('charset:tex_oprn_charset_fantasy_people'))).toBe(true);
       expect(searchResources('charset', 'golem').map(row => row.id).sort()).toEqual([
-        'charset:tex_easyrpg_charset_monster2:4', 'charset:tex_easyrpg_charset_monster4:5',
+        'charset:tex_easyrpg_charset_monster2:4', 'charset:tex_easyrpg_charset_monster4:5', 'charset:tex_oprn_charset_undead2:7',
       ]);
       // 5de42f955f: RefmapDoll 에 실제 흑발 여성 마법사 칩이 생겼다. 계약은 「다른 머리색을 흑발로 우기지 않는다」: 원본 EasyRPG 칩은 나오지 않고,
       // 나오는 칩은 모두 검은 머리 태그를 가진다.

@@ -3530,7 +3530,7 @@
    "input": 21,
    "label": 23,
    "legend": 5,
-   "option": 145,
+   "option": 147,
    "path": 1,
    "polyline": 1,
    "section": 1,
@@ -3720,7 +3720,7 @@
   },
   "selectOptions": {
    "event-page-move-route-graphic-select": [
-    "<103개>",
+    "<105개>",
     "",
     "tex_oprn_charset_actor_poses16"
    ],
@@ -3796,7 +3796,7 @@
    "드묾",
    "말 거리",
    "매우 자주",
-   "모습(직접 입력)Actor# (Actor)Actor# (Actor)Actor# (Actor)Actor# (Actor)Animal (Animal)Monster# (Monster)Monster# (Monster)Monster# (Monster)Object# (Object)Object# (Object)People# (People)People# (People)People# (People)People# (People)People# (People)Template (Template)Vehicles (Vehicles)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)scarloxy-charset-people# (Scarloxy)scarloxy-charset-people# (Scarloxy)chicken (Farm)cow (Farm)Monster# (Monster)Monster# (Monster)Monster# (Monster)dawning-skybirds (Monster)chips-# (Monster)chips-# (Monster)chips-# (Monster)chips-# (Monster)chips-# (Monster)chips-# (Monster)chips-# (Monster)chips-# (Monster)Wizarding# (Wizarding)Wizarding# (Wizarding)Wizarding# (Wizarding)Wizarding# (Wizarding)Wizarding# (Wizarding)Heroes# (Heroes)Modern# (Modern)Modern# (Modern)Modern# (Modern)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)FallenMirror# (OPRN 기물)ActorPoses# (OPRN 포즈)ActorPoses# (OPRN 포즈)ActorPoses# (OPRN 포즈)ActorPoses# (OPRN 포즈)ActorPoses# (OPRN 포즈)ActorPoses# (OPRN 포즈)ActorPoses# (OPRN 포즈)ActorPoses# (OPRN 포즈)ActorPoses# (OPRN 포즈)ActorPoses# (OPRN 포즈)ActorPoses# (OPRN 포즈)ActorPoses# (OPRN 포즈)ActorPoses# (OPRN 포즈)ActorPoses# (OPRN 포즈)ActorPoses# (OPRN 포즈)ActorPoses# (OPRN 포즈)People# (People)",
+   "모습(직접 입력)Actor# (Actor)Actor# (Actor)Actor# (Actor)Actor# (Actor)Animal (Animal)Monster# (Monster)Monster# (Monster)Monster# (Monster)Object# (Object)Object# (Object)People# (People)People# (People)People# (People)People# (People)People# (People)Template (Template)Vehicles (Vehicles)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)FantasyPeople# (FantasyPeople)scarloxy-charset-people# (Scarloxy)scarloxy-charset-people# (Scarloxy)chicken (Farm)cow (Farm)Monster# (Monster)Monster# (Monster)Monster# (Monster)dawning-skybirds (Monster)Undead# (Undead)Undead# (Undead)chips-# (Monster)chips-# (Monster)chips-# (Monster)chips-# (Monster)chips-# (Monster)chips-# (Monster)chips-# (Monster)chips-# (Monster)Wizarding# (Wizarding)Wizarding# (Wizarding)Wizarding# (Wizarding)Wizarding# (Wizarding)Wizarding# (Wizarding)Heroes# (Heroes)Modern# (Modern)Modern# (Modern)Modern# (Modern)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)ScarloxyPeople# (ScarloxyPeople)FallenMirror# (OPRN 기물)ActorPoses# (OPRN 포즈)ActorPoses# (OPRN 포즈)ActorPoses# (OPRN 포즈)ActorPoses# (OPRN 포즈)ActorPoses# (OPRN 포즈)ActorPoses# (OPRN 포즈)ActorPoses# (OPRN 포즈)ActorPoses# (OPRN 포즈)ActorPoses# (OPRN 포즈)ActorPoses# (OPRN 포즈)ActorPoses# (OPRN 포즈)ActorPoses# (OPRN 포즈)ActorPoses# (OPRN 포즈)ActorPoses# (OPRN 포즈)ActorPoses# (OPRN 포즈)ActorPoses# (OPRN 포즈)People# (People)",
    "모습: People# (People)",
    "반복 실행",
    "보통",
@@ -3939,6 +3939,8 @@
    "event-graphic-resource-tex_oprn_charset_scarloxy_people7",
    "event-graphic-resource-tex_oprn_charset_scarloxy_people8",
    "event-graphic-resource-tex_oprn_charset_scarloxy_people9",
+   "event-graphic-resource-tex_oprn_charset_undead1",
+   "event-graphic-resource-tex_oprn_charset_undead2",
    "event-graphic-resource-tex_oprn_charset_wizarding1",
    "event-graphic-resource-tex_oprn_charset_wizarding2",
    "event-graphic-resource-tex_oprn_charset_wizarding3",
@@ -4013,7 +4015,7 @@
    "primary"
   ],
   "tags": {
-   "button": 115,
+   "button": 117,
    "details": 2,
    "div": 16,
    "fieldset": 2,
@@ -4024,7 +4026,7 @@
    "p": 3,
    "path": 1,
    "section": 1,
-   "span": 104,
+   "span": 106,
    "summary": 2,
    "svg": 1
   },
@@ -4133,6 +4135,8 @@
    "event-graphic-resource-tex_oprn_charset_scarloxy_people7": "button",
    "event-graphic-resource-tex_oprn_charset_scarloxy_people8": "button",
    "event-graphic-resource-tex_oprn_charset_scarloxy_people9": "button",
+   "event-graphic-resource-tex_oprn_charset_undead1": "button",
+   "event-graphic-resource-tex_oprn_charset_undead2": "button",
    "event-graphic-resource-tex_oprn_charset_wizarding1": "button",
    "event-graphic-resource-tex_oprn_charset_wizarding2": "button",
    "event-graphic-resource-tex_oprn_charset_wizarding3": "button",
@@ -4266,6 +4270,8 @@
    "event-graphic-resource-tex_oprn_charset_scarloxy_people7": "button[button]{}",
    "event-graphic-resource-tex_oprn_charset_scarloxy_people8": "button[button]{}",
    "event-graphic-resource-tex_oprn_charset_scarloxy_people9": "button[button]{}",
+   "event-graphic-resource-tex_oprn_charset_undead1": "button[button]{}",
+   "event-graphic-resource-tex_oprn_charset_undead2": "button[button]{}",
    "event-graphic-resource-tex_oprn_charset_wizarding1": "button[button]{}",
    "event-graphic-resource-tex_oprn_charset_wizarding2": "button[button]{}",
    "event-graphic-resource-tex_oprn_charset_wizarding3": "button[button]{}",
@@ -4319,8 +4325,8 @@
    "태그, 쉼표로 구분",
    "패턴"
   ],
-  "testidCount": 135,
-  "controlCount": 125,
+  "testidCount": 137,
+  "controlCount": 127,
   "classCount": 39,
   "rootCount": 1
  },

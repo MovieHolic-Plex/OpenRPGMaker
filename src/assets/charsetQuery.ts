@@ -96,6 +96,7 @@ const SYNONYMS: readonly {
   { terms: ["actor", "hero", "영웅", "주인공"], category: "actor" },
   { terms: ["animal", "동물"], category: "animal" },
   { terms: ["monster", "enemy", "몬스터", "적"], category: "monster" },
+  { terms: ["undead", "언데드", "망자"], tags: ["언데드", "좀비", "해골", "미라", "강시", "밴시", "구울"] },
 ];
 
 const DEFAULT_CATEGORY_ORDER: readonly CharsetCategory[] = ["people", "actor", "animal", "monster", "object", "vehicle"];
@@ -142,6 +143,7 @@ function categoryOf(entry: CharsetSemanticEntry): CharsetCategory {
   // 전엔 아래에서 「object」로 떨어져 한 번도 검색되지 않았다(jrpg-real-1 J02).
   if (isHeroesEntry(entry)) return 'actor';
   if (entry.textureKey.startsWith('tex_farming_charset_')) return 'animal';
+  if (entry.textureKey.startsWith('tex_oprn_charset_undead')) return 'monster';
   const shortKey = textureShortKey(entry.textureKey);
   const base = shortKey.replace(/\d+$/, "");
   if (base === "vehicles") return "vehicle";
@@ -160,6 +162,11 @@ function directTextureAlias(normalized: string, catalog: readonly CharsetSemanti
   const fpAlias = /^fantasy[-_]?people(\d*)$/u.exec(normalized);
   if (fpAlias) {
     const key = `tex_oprn_charset_fantasy_people${fpAlias[1] || "1"}`;
+    if (catalog.some((entry) => entry.textureKey === key)) return key;
+  }
+  const undeadAlias = /^undead([1-9]\d*)$/u.exec(normalized);
+  if (undeadAlias) {
+    const key = `tex_oprn_charset_undead${undeadAlias[1]}`;
     if (catalog.some((entry) => entry.textureKey === key)) return key;
   }
   for (const entry of catalog) {
@@ -209,6 +216,29 @@ export function npcGraphicPersonQuery(text: string): string | undefined {
     if (term && !words.includes(term)) words.push(term);
   }
   return words.length ? words.join(" ") : undefined;
+}
+
+/**
+ * 글에서 성별·나이로 읽힌 낱말을 덜어 낸 나머지 질의(«female zombie» → «zombie», «늙은 해골 병사» → «해골 병사»).
+ * 몬스터·언데드 칩은 성별이 `none` 이고 나이가 없어 성별·나이 낱말이 섞인 질의로는 `satisfiesIntent` 에서 걸러진다 — 적을 고르는 쪽이 본체 낱말만으로 다시 물을 때 쓴다.
+ */
+export function npcGraphicWithoutPersonTerms(text: string): string | undefined {
+  const base = normalizeQuery(text);
+  let out = ` ${base} `;
+  const terms = SYNONYMS
+    .filter((s) => s.gender || s.age)
+    .flatMap((s) => s.terms.map((t) => normalizeQuery(t)))
+    .sort((a, b) => b.length - a.length);
+  for (const term of terms) {
+    if (!term) continue;
+    if (/^[a-z0-9-]+(?: [a-z0-9-]+)*$/.test(term)) {
+      out = out.replace(new RegExp(`(?<![a-z0-9-])${term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![a-z0-9-])`, "g"), " ");
+    } else {
+      out = out.split(term).join(" ");
+    }
+  }
+  const trimmed = out.trim().replace(/\s+/g, " ");
+  return trimmed && trimmed !== base ? trimmed : undefined;
 }
 
 /** 성별·나이만 가리키는 낱말(낱말 표의 성별·나이 줄의 낱말·꼬리표)과 «주민», 시트 갈래 낱말(«주인공») — 칩의 차림을 가리키지 않는다. */
