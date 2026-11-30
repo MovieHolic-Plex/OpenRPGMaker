@@ -217,7 +217,8 @@ export function createCanvasActivity(getProject: () => Project): CanvasActivity 
     if (pendingAttention) {
       const att = pendingAttention;
       pendingAttention = null;
-      if (!active.size && workers.size === 1) show("attention", att.label, att.target);
+      const onlyWorker = workers.size === 1 ? workers.values().next().value : undefined;
+      if (!active.size && onlyWorker?.phase === "attention") show("attention", att.label, att.target);
     }
   };
   const scheduleUi = (): void => {
@@ -269,6 +270,7 @@ export function createCanvasActivity(getProject: () => Project): CanvasActivity 
         worker.mapId = event.mapId ?? undefined;
         worker.mapName = event.mapName ?? undefined;
         worker.phase = "thinking";
+        pendingAttention = null;
         scheduleUi();
       } else if (event.type === "tool_start") {
         const worker = ensureWorker(agentId);
@@ -292,14 +294,16 @@ export function createCanvasActivity(getProject: () => Project): CanvasActivity 
         if (history.length > 3) history.shift();
         processed += 1;
         recentDirty = true;
-        if (!event.ok && !active.size && workers.size === 1) pendingAttention = text;
+        pendingAttention = !event.ok && !active.size && workers.size === 1 ? text : null;
         scheduleUi();
       } else if (event.type === "start" || event.type === "turn") {
         const worker = ensureWorker(agentId);
         if (!latestFor(agentId)) worker.phase = "thinking";
+        pendingAttention = null;
         scheduleUi();
       } else if (event.type === "error") {
         ensureWorker(agentId).phase = "attention";
+        pendingAttention = null;
         scheduleUi();
       } else if (event.type === "done") {
         if (raw.type === "done") {
@@ -307,10 +311,12 @@ export function createCanvasActivity(getProject: () => Project): CanvasActivity 
           for (const worker of workers.values()) if (worker.phase !== "failed") worker.phase = "done";
         } else clearWorker(agentId);
         ensureWorker(agentId).phase = event.stoppedEarly ? "failed" : "done";
+        pendingAttention = null;
         scheduleUi();
       } else if (event.type === "agent_done") {
         clearWorker(event.agentId);
         ensureWorker(event.agentId).phase = event.ok ? "done" : "failed";
+        pendingAttention = null;
         scheduleUi();
       }
     },

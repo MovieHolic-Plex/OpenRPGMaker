@@ -49,26 +49,47 @@ export function yieldWhileGesture(apply: () => void, state: { off: (() => void) 
 export function waitForMapGestureIdle(signal?: AbortSignal, maxWaitMs = 900): Promise<void> {
   if (!active || signal?.aborted) return Promise.resolve();
   return new Promise<void>((resolve) => {
-    let done = false;
+    let settled = false;
     let off: (() => void) | null = null;
     let timer: ReturnType<typeof setTimeout> | null = null;
-    const finish = (): void => {
-      if (done) return;
-      done = true;
+    let rafId = 0;
+    const cleanup = (): void => {
       off?.();
       off = null;
       if (timer !== null) { clearTimeout(timer); timer = null; }
-      signal?.removeEventListener("abort", finish);
-      // Let one frame paint the user's completed stroke/pan before running heavy apply work.
+      if (rafId && typeof cancelAnimationFrame === "function") { cancelAnimationFrame(rafId); rafId = 0; }
+      signal?.removeEventListener("abort", onAbortOrDeadline);
+    };
+    const resolveNow = (): void => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      resolve();
+    };
+    const onAbortOrDeadline = (): void => {
+      // Resolve directly without waiting on rAF so cancellation or deadline expiry never stalls in background tabs.
+      resolveNow();
+    };
+    const onGestureEnd = (): void => {
+      if (settled) return;
+      off?.();
+      off = null;
+      // Let one frame paint the user's completed stroke/pan before running heavy apply work,
+      // while keeping the deadline timer and abort listener active until resolution.
       if (typeof requestAnimationFrame === "function" && !signal?.aborted) {
-        requestAnimationFrame(() => resolve());
+        if (!rafId) {
+          rafId = requestAnimationFrame(() => {
+            rafId = 0;
+            resolveNow();
+          });
+        }
       } else {
-        resolve();
+        resolveNow();
       }
     };
-    off = subscribeMapGesture((on) => { if (!on) finish(); });
-    timer = setTimeout(finish, maxWaitMs);
-    signal?.addEventListener("abort", finish, { once: true });
+    off = subscribeMapGesture((on) => { if (!on) onGestureEnd(); });
+    timer = setTimeout(onAbortOrDeadline, maxWaitMs);
+    signal?.addEventListener("abort", onAbortOrDeadline, { once: true });
   });
 }
 

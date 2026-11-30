@@ -169,11 +169,15 @@ export class AgentGhostPreviewRenderer {
   } | null = null;
   private cachedChipSize: { readonly key: string; readonly width: number; readonly height: number } | null = null;
   private geomObserver: ResizeObserver | null = null;
+  private geomObservedCanvas: HTMLCanvasElement | null = null;
+  private geomObservedHost: HTMLElement | null = null;
   private geomTeardownBound = false;
   private readonly onWindowResize = (): void => { this.cachedCanvasGeom = null; };
   private readonly disposeGeomObserver = (): void => {
     this.geomObserver?.disconnect();
     this.geomObserver = null;
+    this.geomObservedCanvas = null;
+    this.geomObservedHost = null;
     if (typeof window !== "undefined") window.removeEventListener("resize", this.onWindowResize);
     this.cachedCanvasGeom = null;
     this.geomTeardownBound = false;
@@ -727,10 +731,14 @@ export class AgentGhostPreviewRenderer {
     };
     if (canvasRect.width > 0 && canvasRect.height > 0 && typeof ResizeObserver === "function") {
       this.cachedCanvasGeom = next;
-      this.geomObserver?.disconnect();
-      this.geomObserver = new ResizeObserver(() => { this.cachedCanvasGeom = null; });
-      this.geomObserver.observe(canvas);
-      if (host) this.geomObserver.observe(host);
+      if (!this.geomObserver || this.geomObservedCanvas !== canvas || this.geomObservedHost !== host) {
+        this.geomObserver?.disconnect();
+        this.geomObservedCanvas = canvas;
+        this.geomObservedHost = host;
+        this.geomObserver = new ResizeObserver(() => { this.cachedCanvasGeom = null; });
+        this.geomObserver.observe(canvas);
+        if (host) this.geomObserver.observe(host);
+      }
       if (typeof window !== "undefined") window.addEventListener("resize", this.onWindowResize);
       if (!this.geomTeardownBound) {
         this.geomTeardownBound = true;
