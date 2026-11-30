@@ -234,7 +234,7 @@ test("real panel rejects early completion, verifies applied dimensions and keeps
     await page.getByTestId("oprn-tool-undo").click();
     await expect(page.getByTestId("ai-sticky-item").first()).not.toHaveAttribute("data-status", "verified");
     artifacts.invalidated = await capture(page, "sticky-invalidated");
-    await page.getByTestId("topbar-assistant").click();
+    await page.getByTestId("canvas-command-open-assistant").click();
     await page.getByTestId("ai-command-menu-toggle").click(); // 「새 대화」 는 ⋯ 메뉴 안(버튼 줄이기 2회차)
     await page.getByTestId("ai-new-chat").click();
     await expect(note).toHaveCount(0);
