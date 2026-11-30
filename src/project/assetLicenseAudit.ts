@@ -386,12 +386,14 @@ export function auditProjectAssetLicenses(project: Project): ProjectAssetLicense
       || lowerId.startsWith("generated-faceset-missing-fantasy-")
       || lowerId.startsWith("generated-faceset-missing-heroes")
       || lowerId.startsWith("generated-faceset-missing-wizarding")
+      || lowerId.startsWith("generated-faceset-missing-undead")
       || lowerPath.includes("generated/faceset/missing-people")
       || lowerPath.includes("generated/faceset/missing-monster")
       || lowerPath.includes("generated/faceset/missing-party-")
       || lowerPath.includes("generated/faceset/missing-fantasy-")
       || lowerPath.includes("generated/faceset/missing-heroes")
       || lowerPath.includes("generated/faceset/missing-wizarding")
+      || lowerPath.includes("generated/faceset/missing-undead")
     ) {
       usesEasyRpgRtpGraphics = true;
     }
