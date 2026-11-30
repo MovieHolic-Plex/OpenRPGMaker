@@ -160,7 +160,6 @@ import { repositionMapLocationLayer } from "@/editor/mapLocationLayer";
 import { repositionRegionChunkOverlay } from "@/editor/regionTask/regionChunkOverlayView";
 import { repositionEventAiQueuePins } from "@/editor/eventAiQueue/eventAiQueueView";
 import { repositionAiMapPresence } from "@/editor/aiMapPresence";
-import { notifyRightDragRegionSelected } from "@/editor/selectionChipHint";
 import { computeMapViewport } from "@/ai/mapViewportContext";
 import {
   focusSelectionActionPrompt,
@@ -1743,7 +1742,6 @@ export class EditScene extends PhaserRuntime.Scene {
       // 갈아 끼우고(입력해 둔 지시문은 따라온다) 칩 바나 첫사용 힌트는 띄우지 않는다 —
       // 창이 이미 그 자리에 있고, 칩 바는 창이 열려 있는 동안 물러나 있다.
       if (retargetRegionTaskModal(rect, screen)) return;
-      notifyRightDragRegionSelected();
       // 같은 영역을 다시 잡으면 selectTileRegion 은 통지 없이 끝난다.
       // 그래도 놓는 순간 바와 입력 초점은 다시 나타나야 한다.
       this.focusSelectionPromptOnRender = true;
@@ -4076,7 +4074,7 @@ export class EditScene extends PhaserRuntime.Scene {
           popupSize,
           canvasSize,
           // lastRightDragScreen 은 viewport 좌표 — 캔버스 내 좌표로 변환해 전달.
-          // 선택 칩을 드래그 놓은 자리(context-menu 처럼)에 띄운다.
+          // 가로는 놓은 점에 가깝게, 위치는 선택 영역을 가리지 않게 고른다.
           pointer: this.lastRightDragScreen
             ? {
                 x: this.lastRightDragScreen.x - canvasRect.left,
