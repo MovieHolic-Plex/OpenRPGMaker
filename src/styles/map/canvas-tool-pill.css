@@ -275,3 +275,75 @@ body.has-assistant-open .canvas-tool-pill .small-task-trigger {
   bottom: calc(100% + 12px);
   top: auto;
 }
+
+/* ── 상단 헤더 중앙 도구 트레이(.canvas-header-tray-slot) ─────────────────────────────────
+   캔버스 플로팅 알약을 헤더로 올린 자리다. 52px 스튜디오 바 높이에 맞춰 28px 단추·9px 반경으로
+   옆 레이어 분절(.studio-layer-segment)과 시각 리듬을 맞춘다. */
+.canvas-header-tray-slot .canvas-toolbar,
+.canvas-header-tray-slot .canvas-tool-pill {
+  align-items: center;
+  backdrop-filter: none;
+  background: color-mix(in srgb, var(--text-1) 6%, transparent);
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  box-shadow: none;
+  display: inline-flex;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  gap: 2px;
+  left: auto;
+  max-width: none;
+  padding: 2px;
+  position: static;
+  top: auto;
+  transform: none;
+}
+
+.canvas-header-tray-slot .canvas-tool-pill-button {
+  border-radius: 7px;
+  color: var(--text-2);
+  font: 500 12.5px/1 var(--font-ui);
+  height: 28px;
+  min-width: 28px;
+  padding: 0 7px;
+}
+
+.canvas-header-tray-slot .canvas-tool-pill-button:not(:has(.canvas-tool-pill-button-text)) {
+  padding: 0;
+  width: 28px;
+}
+
+.canvas-header-tray-slot .canvas-tool-pill-icon {
+  height: 15px;
+  stroke-width: 1.7;
+  width: 15px;
+}
+
+.canvas-header-tray-slot .canvas-tool-pill-button-text {
+  display: inline;
+  margin-left: 4px;
+}
+
+.canvas-header-tray-slot .canvas-tool-pill-button.is-active,
+.canvas-header-tray-slot .canvas-tool-pill-button.is-active:hover {
+  background: var(--accent);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--accent) 30%, transparent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.canvas-header-tray-slot .canvas-tool-pill-divider {
+  background: var(--border-default);
+  height: 16px;
+  margin: 0 3px;
+}
+
+/* 헤더 넘침 맞춤 2단계 이상: 「영역」 글자를 걷어 아이콘만 남긴다(title·aria-label 유지). */
+.studio-bar:is([data-fit-level="2"], [data-fit-level="3"], [data-fit-level="4"]) .canvas-header-tray-slot .canvas-tool-pill-button-text {
+  display: none;
+}
+
+.studio-bar:is([data-fit-level="2"], [data-fit-level="3"], [data-fit-level="4"]) .canvas-header-tray-slot .canvas-tool-pill-button {
+  padding: 0;
+  width: 28px;
+}

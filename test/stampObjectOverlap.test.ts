@@ -8,6 +8,7 @@ import { canonicalizeCommandFieldAlias } from "@/project/eventCommands/commandFi
 import { v2ExtraToolNames } from "@/ai/v2/request/readers";
 import { runSceneTest } from "@/testing/sceneTestRunner";
 import { isolateTimers } from "./mergedTeardown";
+import { declared } from "./support/declare";
 
 // stamp_object 겹침 처리(2026-10-25 J64): 학교 교실에 남은 소파·냉장고 때문에 책상 11번 거부 — 쓰임에 안 맞는 가구는 걷어 내고,
 // onOverlap:'nearest' 는 가까운 빈 자리에, 'replace' 는 겹친 가구를 걷고 찍는다.
@@ -102,8 +103,9 @@ describe("partyConditionAliases", () => {
     });
   });
   describe("v2 도구 묶음", () => {
-    it("틈을 건너는 요청은 place_field_obstacle 을 싣는다", () => {
-      expect(v2ExtraToolNames("두 장 모두 길을 가로지르는 얼음 틈이 하나씩 있어서 새라가 파티에 있을 때만 건널 수 있어.")).toContain("place_field_obstacle");
+    // 2026-11-30 §10 1번: 도구 묶음은 낱말이 아니라 선언의 kits 로 싣는다.
+    it("틈을 건너는 선언(field_gap)은 place_field_obstacle 을 싣는다", () => {
+      expect(v2ExtraToolNames(declared("두 장 모두 길을 가로지르는 얼음 틈이 하나씩 있어서 새라가 파티에 있을 때만 건널 수 있어.", { scope: "edit", kits: ["field_gap"] }))).toContain("place_field_obstacle");
     });
   });
 });

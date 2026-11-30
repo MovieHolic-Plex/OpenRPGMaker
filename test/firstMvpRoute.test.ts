@@ -11,13 +11,14 @@ describe("firstMvpRoute", () => {
   const fresh = () => createNewProjectSeed(null);
 
   it("runs a first MVP as a team only for the measured genres (recall, JRPG adventure); other genres stay on the v2 single run", () => {
-    for (const text of ["회상 형 게임 만들어 줘", "용사가 마을에서 출발해 숲 너머 동굴의 마물을 물리치는 모험 게임을 만들어 줘."]) {
+    // 2026-11-30 §10 1번: 경로는 낱말이 아니라 앱 표지(첫 화면 «사용자 의도:» · 장르 프리셋)로 정한다.
+    for (const text of ["회상 형 게임 만들어 줘", "용사가 마을에서 출발해 숲 너머 동굴의 마물을 물리치는 모험 게임을 만들어 줘."].map((t) => buildWelcomeFreeTextPrompt(t))) {
       const route = firstMvpRoute(fresh(), text);
       expect(route.firstMvp, text).toBe(true);
       expect(route.team, text).toBe(true);
     }
     // 호러는 팀 2/2 가 끝 지점에 못 닿은 채 나갔다(2026-11-26 variant-remeasure) — 재지 않은 장르는 단일.
-    for (const text of ["밤의 미술관에 갇힌 아이가 단서를 모아 빠져나가는 공포 게임을 만들어 줘.", buildWelcomeFreeTextPrompt("추리 게임 만들어 줘")]) {
+    for (const text of [buildWelcomeFreeTextPrompt("밤의 미술관에 갇힌 아이가 단서를 모아 빠져나가는 공포 게임을 만들어 줘."), buildWelcomeFreeTextPrompt("추리 게임 만들어 줘")]) {
       const route = firstMvpRoute(fresh(), text);
       expect(route.firstMvp, text).toBe(true);
       expect(route.team, text).toBe(false);
@@ -25,18 +26,20 @@ describe("firstMvpRoute", () => {
   });
 
   it("keeps a monster-collect first build on the single run", () => {
-    const route = firstMvpRoute(fresh(), "몬스터를 모으며 모험하는 게임을 만들어 줘.");
+    const route = firstMvpRoute(fresh(), buildWelcomeFreeTextPrompt("몬스터를 모으며 모험하는 게임을 만들어 줘."));
     expect(route.firstMvp).toBe(true);
     expect(route.team).toBe(false);
     const genre = fresh();
     genre.system.genre = "monster-collect";
-    expect(firstMvpRoute(genre, "모험 게임 만들어 줘").team).toBe(false);
+    expect(firstMvpRoute(genre, buildWelcomeFreeTextPrompt("모험 게임 만들어 줘")).team).toBe(false);
   });
 
   it("keeps small edits, questions and goal commands single", () => {
     expect(firstMvpRoute(fresh(), "이 집 지붕 색 빨갛게 바꿔 줘").team).toBe(false);
     expect(firstMvpRoute(fresh(), "타일셋이 뭐가 있어?").team).toBe(false);
     expect(firstMvpRoute(fresh(), "/goal 항구 지방을 탐험하는 RPG를 처음부터 만들어줘").team).toBe(false);
+    // 대화창의 한 줄 요청은 낱말로 게임 하나를 짐작하지 않는다 — v2 단일이 declare_turn 으로 범위를 정한다.
+    expect(firstMvpRoute(fresh(), "용사가 마을에서 출발해 숲 너머 동굴의 마물을 물리치는 모험 게임을 만들어 줘.")).toMatchObject({ firstMvp: false, team: false });
   });
 
   it("keeps whole-game requests single once the project has authored events", () => {
@@ -62,9 +65,9 @@ describe("firstMvpRoute", () => {
 describe("첫 MVP 팀 실행의 첫 판 약속", () => {
   const fresh = () => createNewProjectSeed(null);
 
-  it("팀장 지시문에 첫 MVP 범위가 실린다(장르 프리셋이 아닌 한 줄 요청도)", () => {
+  it("팀장 지시문에 첫 MVP 범위가 실린다(장르 프리셋이 아닌 첫 화면 한 줄 요청도)", () => {
     const project = fresh();
-    const prompt = PI_TEAM_ROLES.orchestrator.systemPrompt(project, [], "이세계에 떨어진 마왕 살아남기 게임 만들어 줘").join("\n");
+    const prompt = PI_TEAM_ROLES.orchestrator.systemPrompt(project, [], buildWelcomeFreeTextPrompt("이세계에 떨어진 마왕 살아남기 게임 만들어 줘")).join("\n");
     expect(prompt).toContain(FIRST_MVP_TEAM_RULES[0]);
     expect(prompt).toContain(MVP_REACHED_SWITCH);
   });

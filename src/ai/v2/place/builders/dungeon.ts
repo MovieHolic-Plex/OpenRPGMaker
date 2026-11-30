@@ -2,7 +2,7 @@
 // 명세 낱말(한·영)을 도구 손잡이(type·direction·gimmick·troops·inspiration)로 옮기고, 도구가 손잡이로 못 하는 것만
 // 기존 도구(upsert_enemy·upsert_troop·place_field_enemy·place_chest·remove_event)로 뒤에서 채운다:
 // 층마다 보이는 적 수, 가장 깊은 곳 상자, 보스 그림이 잡몹·수문장과 다르게.
-import { isBlankMap } from "@/editor/tools/mapEmptiness";
+import { blankCurrentMap } from "../placeTarget";
 import { ensureBossRest, ensureHealingAccess } from "../../story/healingAccess";
 import { DUNGEON_TYPES, type DungeonType } from "@/editor/dungeonKit/types";
 import { isPassable } from "@/project/collision";
@@ -22,7 +22,7 @@ export const DUNGEON_CARD =
   "[Dungeon/cave type:dungeon|cave] Beodeul chipset. theme = exactly one of: forest · swamp · volcano · ice · pyramid · tower · otherworld (demon realm) · castle · catacomb · temple (ruins) · " +
   "mine · sewer · labyrinth · cave · sunken (drowned temple) · hideout (bandit cave); omitted = chosen per game. size small|medium|large, floors 1–5 (towers go up, the rest go down; the boss is in the innermost room of the last floor). " +
   "features: name foes that should appear here (늑대 wolf · 유령 ghost · 미라 mummy · 전갈 scorpion · 눈알 eyeball · 갑옷 armor · 박쥐 bat) and bosses (히드라 hydra · 붉은 용 red dragon · 얼음 용 ice dragon · 대마법사 archmage · 마계의 군주 demon lord). Leave place names in name. " +
-  "Also supports boss · chests · enemies, trap devices (sand trap), bridge, magic circle, lever, ice slide, minecart, flooded (flooded room), goblin lair. " +
+  "Also supports boss · chests · enemies · empty (no foes), trap devices (sand trap), bridge, magic circle, lever, ice slide, minecart, flooded (flooded room), goblin lair. " +
   "You design the floor: spec.dungeonDesign = {entrance side, rooms[{id, role(entrance·boss·treasure·lake·camp·shrine·hall·grotto), size, shape(blob·cavern·long·shaft·ring·twin), at spot in the map, water(none·pool·lake·stream), features}], links[{from,to,kind}]} — vocabulary and sample pictures in dungeon_parts; the function only fixes overlap, paths and reachability (a call without a design is sent back once). " +
   "hints: variant (another layout) · direction (up|down) · gimmick · inspiration (a game name, e.g. «like Elden Ring»). For towers pick each floor yourself: floorShapes «cross,spiral,hall» (bottom floor first — middle ring·gallery·cross·spiral·twin, top ring·hall·observatory), floorGimmicks «none,teleporter» (middle-floor devices lever·bridge·teleporter·minecart·iceslide·sandpit·none). Fix with edit_place set.dungeonDesign (the whole fixed design) · variant · features — single props cannot be edited.";
 
@@ -33,7 +33,6 @@ const TYPES: readonly DungeonType[] = DUNGEON_TYPES;
 
 interface DungeonState { readonly args: Record<string, unknown>; readonly seed?: number; readonly variant?: number; readonly floors: readonly string[] }
 
-const words = (spec: PlaceSpec): string => [spec.name, spec.style, spec.theme, ...(spec.features ?? []), ...Object.values(spec.hints ?? {}).map(String)].join(" ").toLowerCase();
 const num = (v: unknown): number | undefined => (typeof v === "number" && Number.isFinite(v) ? v : undefined);
 
 /**
@@ -72,19 +71,15 @@ export function dungeonArgs(spec: PlaceSpec, keepType?: DungeonType): DungeonPla
   const args: Record<string, unknown> = {};
   const missing: string[] = [];
   const warnings: string[] = [];
-  const text = words(spec);
   const kind = pickDungeonKind(spec, keepType);
   const type: DungeonType = KIND_FLAGS[kind]?.type ?? (kind as DungeonType);
   const feats = new Set((spec.features ?? []).map(token));
   args.type = type;
   if (spec.size) args.size = spec.size;
   const floors = Math.max(1, Math.min(5, Math.round(spec.floors ?? 1)));
-  const upWords = /tower|탑|꼭대기|위층|top\s*floor|summit/.test(text);
-  const downWords = /지하|아래층|맨\s*아래|basement|underground|below/.test(text);
-  if (floors > 1) { args.floors = floors; args.direction = type === "tower" || (upWords && !downWords) ? "up" : "down"; }
-  else if (upWords && type !== "tower") warnings.push("탑이지만 floors 가 1 이다 — 층수를 주면 위로 오른다");
-  const empty = /no.?enem|적\s*없|빈\s*던전|empty/.test(text);
-  args.populate = !empty;
+  // 층 방향·적 없음은 이름 낱말로 읽지 않는다(AUDIT §7): 탑은 위로, 나머지는 아래로 — hints.direction 이 덮는다. 적 없는 던전은 features «empty»(또는 hints.populate:false).
+  if (floors > 1) { args.floors = floors; args.direction = type === "tower" ? "up" : "down"; }
+  args.populate = !(feats.has("empty") || feats.has("no enemies"));
   if (KIND_FLAGS[kind]?.flag === "flooded" || feats.has("flooded") || feats.has("flooded room")) {
     if (["cave", "volcano", "ice", "forest", "swamp", "otherworld", "labyrinth"].includes(type)) warnings.push(`${type} 은 물에 잠기지 않는다(flooded 는 방 문법 던전만) — 무시했다`);
     else args.flooded = true;
@@ -101,7 +96,6 @@ export function dungeonArgs(spec: PlaceSpec, keepType?: DungeonType): DungeonPla
     if (type === "cave") args.lair = true;
     else warnings.push("고블린 소굴은 동굴 type 에서만 된다 — 무시했다");
   }
-  if (/torch|횃불|door|문\s*지정/.test(text)) warnings.push("조각(문·횃불) 지정은 못 한다 — 도구가 알아서 놓는다");
   for (const [key, value] of Object.entries(spec.hints ?? {})) {
     // 스키마 칸을 0·빈 값으로 다 채우는 모델(terra)이 있다 — 빈 값은 「안 줬다」로 읽는다. 마을의 hints.layout(자리 객체)이 던전 layout(배치 가족 낱말)으로
     // 넘어가 author_dungeon 인자 검증에 걸렸다(2026-10-30 dd1030 terra 같은 요청 3판 모두 실패).
@@ -138,9 +132,7 @@ export function dungeonArgs(spec: PlaceSpec, keepType?: DungeonType): DungeonPla
 function targetMapId(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): string | undefined {
   if (previous?.result.mapIds[0]) return previous.result.mapIds[0];
   if (spec.mapId) return spec.mapId;
-  const cur = run.ctx.currentMapId ? run.ctx.project.maps[run.ctx.currentMapId] : undefined;
-  if (cur && cur.tilesetId === BEODEUL_TILESET && isBlankMap(cur)) return cur.id;
-  return undefined;
+  return blankCurrentMap(run, spec, (cur) => cur.tilesetId === BEODEUL_TILESET);
 }
 
 interface FloorRoom { id: string; kind: string; x: number; y: number; w: number; h: number }
@@ -400,7 +392,8 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
   else if (relink) base.entrance = { fromMapId: relink.fromMapId, x: relink.x, y: relink.y };
   const gateAt = base.entrance as { x: number; y: number } | undefined;
   const firstCall = run.calls.length;
-  const wanted = words(spec);
+  // 요청 확인은 명세 칸만 본다(이름 낱말 아님): features 의 장치·적·보스와 계획(plan.foes·plan.boss).
+  const feats = new Set((spec.features ?? []).map(token));
   const wantsFoes = args.populate !== false;
   const wantsChest = args.populate !== false;
   let usedTroops: Record<string, unknown> | undefined;
@@ -421,7 +414,7 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
     const keyHash = spec.variety ? [...`${spec.variety}|${spec.name}`].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0, 17) : undefined;
     const seed0 = num(args.seed) ?? (keyHash !== undefined ? keyHash % 90000 : (nameHash + (spec.salt ?? Math.floor(Math.random() * 90000))) % 90000);
     let best = undefined as { seed: number; score: number; gimmick?: unknown; twin?: Twin } | undefined;
-    const requestedLever = /레버|lever/.test(wanted) || spec.hints?.gimmick === "lever" || spec.hints?.puzzle === "lever";
+    const requestedLever = feats.has("lever") || spec.hints?.gimmick === "lever" || spec.hints?.puzzle === "lever";
     // 생성물끼리 유사도 관문(structureSimilarity.ts): 시험판 맵이 이 게임에 이미 있는 맵과 구조가 VARIETY_GATE 이상 같으면 그 씨앗은 뒤로 미루고,
     // 모든 씨앗이 걸리면 코드가 고른 문법을 다른 문법으로 한 번 바꿔 다시 지어 본다(모델이 준 설계·문법은 바꾸지 않는다).
     const before = new Set(Object.keys(run.ctx.project.maps));
@@ -517,7 +510,7 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
   const placedTroops = floors.flatMap((id) => (project.maps[id]?.events ?? []).filter((e) => isFoe(e.id)).flatMap((e) => JSON.stringify(e).match(/troop_[a-z0-9_]+/g)?.slice(0, 1) ?? []));
   const givenField = ((usedTroops as { field?: string[] } | undefined)?.field ?? []);
   const fieldTroops = [...new Set([...givenField, ...placedTroops])];
-  if (!fieldTroops.length && /박쥐|bat|해골|거미|고블린|슬라임|늑대|좀비|유령/u.test(wanted)) warnings.push("요청한 적 그룹을 찾지 못했다");
+  if (!fieldTroops.length && plan.foes.length > 0) warnings.push("요청한 적 그룹을 찾지 못했다");
   topUp(into, floors, floorData, fieldTroops, wantsFoes, wantsChest, type === "tower" || (args.direction === "up" && floors.length > 1), warnings);
   if (into !== run) { run.calls.push(...into.calls); run.ctx.project = into.ctx.project; }
   // 보스만 크게(2.5배). 중간 수문장은 파티와 같은 크기로 둔다 — 2배로 키운 24px 칩은 도트가 뭉툭해져
@@ -534,7 +527,7 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
     const bossTroop = JSON.stringify(bossEv).match(/troop_[a-z0-9_]+/)?.[0];
     const others = floors.flatMap((id) => (run.ctx.project.maps[id]?.events ?? []).filter((e) => isFoe(e.id) || /_guardian$/.test(e.id))).map((e) => art(run.ctx.project, JSON.stringify(e).match(/troop_[a-z0-9_]+/)?.[0]));
     if (others.includes(art(run.ctx.project, bossTroop))) warnings.push("보스 그림이 잡몹·수문장 그림과 같다");
-  } else if (/boss|보스|주인|군주|용|히드라|대마법사/u.test(wanted)) warnings.push("보스를 놓지 못했다");
+  } else if (plan.boss || feats.has("boss")) warnings.push("보스를 놓지 못했다");
   // 적을 둔 던전인데 이 게임에 회복할 길이 하나도 없으면 시작 맵에 회복의 샘·시작 회복약(2026-10-29 vm1 flash jrpg 「전투 못 이김」).
   let healNote = "";
   try { const heal = ensureHealingAccess(run); if (heal.length) healNote = ` · 회복 길을 넣었다: ${heal.join(", ")}`; } catch { /* 회복 넣기 실패는 던전을 깨지 않는다 */ }

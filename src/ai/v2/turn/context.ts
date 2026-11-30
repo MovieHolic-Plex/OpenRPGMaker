@@ -1,4 +1,5 @@
 // 한 턴의 문맥 — 세션·할 일 목록·바뀌는 상태·판정자 장부를 한 객체로 만든다(앞 턴의 할 일과 화면 검수 장부를 이어 받는 것까지). 2026-11-11 리팩토링 R3: scripts/lib/assistantV2Runtime.ts 의 runAssistantV2 머리에서 옮겼다.
+import type { PiToolShape } from "@/ai/piAgent/toolAdapter";
 import type { Project } from "../../../project/types";
 import type { PiAgentEvent, PiAgentRequest } from "../../piAgent/protocol";
 import { V2Session } from "./session";
@@ -7,7 +8,8 @@ import { loadVqaBook } from "./vqaItems";
 import { carryOver } from "./carryOver";
 import type { PiAssistantV2Env } from "../shared/env";
 import { type AdvisorToolCall, type AdvisorVerdict } from "../judge/advisor";
-import { CONTINUE_WORDS, isWriteRequest } from "../request/readers";
+import { isWriteRequest } from "../request/readers";
+import { clearTurnDeclaration } from "../request/declaration";
 import { type V2ToolExposure } from "../tools/toolExposure";
 import { changedSince, indexProject } from "../loop/refs";
 import { vqaEnabled } from "./support";
@@ -28,6 +30,8 @@ export interface TurnIo {
 export function createTurnContext(request: PiAgentRequest, options: TurnOptions, io: TurnIo) {
   const session = new V2Session();
   const store = session.todo;
+  // 이 턴의 선언은 이 턴이 적는다 — 같은 글로 온 앞 턴의 선언을 지운다(request/declaration.ts).
+  clearTurnDeclaration(request.task);
   const started = Date.now();
   /** 이 턴 동안 바뀌는 상태 — 판정자들이 같이 읽고 쓴다. 칸마다 주인은 이 객체 하나다(지역 let 을 여기로 모았다). */
   const state = {
@@ -59,6 +63,10 @@ export function createTurnContext(request: PiAgentRequest, options: TurnOptions,
     skeletonShown: false,
     changedNow: undefined as ReturnType<typeof changedSince> | undefined,
     exposure: undefined as V2ToolExposure | undefined,
+    /** 노출 전의 도구 전부 — 선언 뒤 싣기(turn/declare.ts)가 선언한 요청의 처음 목록을 다시 잰다. */
+    allTools: undefined as readonly PiToolShape[] | undefined,
+    /** 이 턴에 declare_turn 을 받았다. */
+    declared: false,
     leadPlan: undefined as string | undefined,
     leadReviews: 0,
     /** 이어 하기 기록(src/ai/piAgent/runResume.ts) — 체크포인트마다 적용 호출 키를 더해 assistantTodo.memory.resume 에 싣는다. 요청에 resume 이 없으면 쓰지 않는다. */
@@ -84,10 +92,14 @@ export function createTurnContext(request: PiAgentRequest, options: TurnOptions,
   // 앞 턴이 지은 장소의 설계 — 맵이 그대로일 때만 이어 받는다(다음 턴의 edit_place 가 그 설계에서 고친다, tools/placeMemory.ts).
   const carriedPlaces = loadPlaces(store.memory.places, session, request.project as Project, store.baseline);
   if (carriedPlaces.restored || carriedPlaces.stale) options.onEvent?.({ type: "execution_status", name: "v2.places.restore", ok: true, at: Date.now(), summary: `앞 턴의 장소 설계 ${carriedPlaces.restored}곳을 이어 받음${carriedPlaces.stale ? ` · ${carriedPlaces.stale}곳은 맵이 조수 밖에서 바뀌어 버림` : ""}`, data: carriedPlaces });
-  if (CONTINUE_WORDS.test(request.task) && store.restore(priorTodo, carryOver(request.task, request.project as Project, store.baseline ?? { maps: new Map(), events: new Map(), items: new Map(), troops: new Map() }))) {
+  // 앞 실행의 할 일은 턴 시작에 되살리지 않는다 — «계속» 을 낱말로 알아보던 판정을 지웠다(하네스 걷기 §10 1번). 지시문이 열린 목록이 있다고 알리고,
+  // 모델이 scope continue 를 선언하면 그때 되살린다(turn/declare.ts restorePrior).
+  const restorePrior = (): boolean => {
+    if (store.initialized || !store.restore(priorTodo, carryOver(request.task, request.project as Project, store.baseline ?? { maps: new Map(), events: new Map(), items: new Map(), troops: new Map() }))) return false;
     const c = store.counts();
     options.onEvent?.({ type: "execution_status", name: "v2.todo.restore", ok: true, at: Date.now(), summary: `앞 실행의 할 일을 이어 받음 — ${c.open}개 열림 · ${c.blocked}개는 막힌 채(다시 다투지 않음)`, data: { list: store.view() } });
-  }
+    return true;
+  };
   // 시작 저장본에 이미 있던 게임 검사 문제(기존 결함) — 관문 항목으로 만들지 않고 보고에만 싣는다. 처음 관문을 볼 때 한 번 잰다.
   const preexisting = new Map<string, string>();
   // 검토자의 재료: 이 실행의 도구 기록과 마지막 보고 초안. 사용자 화면으로 가는 이벤트를 그대로 흘려보내며 옆에서 모은다.
@@ -104,7 +116,8 @@ export function createTurnContext(request: PiAgentRequest, options: TurnOptions,
   // → ⑥ 화면 검수 결함을 vqa 항목으로(게임 전체 요청만). ④~⑥ 이 항목을 덧붙이면 같은 고리로 ② 부터 다시. 아무것도 없으면 끝 — 최종 보고는 기계 표.
   const autoNotes: string[] = [];
   const advisorItems = new Set<string>();
-  const writeRequest = isWriteRequest(request);
+  /** 무엇을 바꾸라는 요청인가 — 이 턴의 선언(declare_turn)을 부를 때마다 읽는다(선언 전에는 고정 기본 edit 이라 쓰기다). */
+  const writeRequest = (): boolean => isWriteRequest(request);
   /** 이 실행에 노출한 동사·도구 이름 — 관문 항목이 이르는 도구가 없으면 그 항목은 돌리지 않는다. */
   const toolNames = new Set<string>();
   // 청사진 자동 짓기(장소 → 경로 → 출구·이동 칸 마감 → 조립 기본값). 한 실행에 한 번씩(세션 깃발) + 늦게 생긴 청사진.
@@ -112,7 +125,7 @@ export function createTurnContext(request: PiAgentRequest, options: TurnOptions,
   const autoTouched = new Map<string, string>();
   // 리드·워커 나누기(OPRN_V2_SPLIT, src/ai/v2/turn/split.ts) — 리드 계획 글과 검토 상태.
   const leadItems = new Set<string>();
-  return { request, options, io, session, store, started, state, preexisting, calls, argsById, vqaRounds, vqaBook, carriedVqaFp, autoNotes, advisorItems, writeRequest, toolNames, autoTouched, leadItems };
+  return { request, options, io, session, store, started, state, preexisting, calls, argsById, vqaRounds, vqaBook, carriedVqaFp, autoNotes, advisorItems, writeRequest, toolNames, autoTouched, leadItems, restorePrior };
 }
 
 export type TurnContext = ReturnType<typeof createTurnContext>;

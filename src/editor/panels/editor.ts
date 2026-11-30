@@ -50,7 +50,7 @@ import { refreshAiConnectionStatus, resetAiConnectionStatusCache } from "@/edito
 import { installAutoProviderSwitching } from "@/editor/panels/aiAutoProvider";
 import { runStartupAiHealthCheck } from "@/editor/panels/aiStartupHealth";
 import { showConfirm } from "@/editor/ui/modal";
-import { renderCanvasToolbar, setCanvasZoomPillHost } from "@/editor/panels/editorZoomToolbar";
+import { registerCanvasToolbarNode, renderCanvasToolbar, setCanvasZoomPillHost } from "@/editor/panels/editorZoomToolbar";
 import { mountCanvasCommandBar } from "@/editor/panels/canvasCommandBar";
 import { mountCanvasLiveLine } from "@/editor/panels/canvasLiveLine";
 import { ensureReliefSidePanel, mountReliefToolbar } from "@/editor/panels/reliefToolbar";
@@ -320,10 +320,11 @@ export function renderEditor(main: HTMLElement): void {
   // 오른쪽 아래 배율 알약 [지도 | − 200% +] (방향 C). 미니맵은 평소 숨고 이 지도 단추가 띄운다.
   const zoomPill = el("div", { class: "canvas-zoom-pill-host", dataset: { testid: "canvas-zoom-pill" } });
   canvasArea.append(canvasScrollShell, mapLockBanner, zoomPill, authoringJourney, canvasStatus, cursorDiagnostics);
-  // 아래 한 줄 바 [도구 | 되돌리기 | ✦ 입력] + 바로 위 진행 줄(방향 C). 도구 칸은 예전 캔버스 알약 노드 그대로다.
+  // 도구 트레이(붓·영역·자동 채우기·↶↷)는 상단 헤더 중앙 슬롯에 올리고, 아래 바는 슬림 AI 입력 바로 둔다.
+  registerCanvasToolbarNode(canvasToolbar);
   disposeCanvasCommandBar?.();
   const liveHost = el("div", { dataset: { testid: "canvas-live-line-host" } });
-  const commandBar = mountCanvasCommandBar(canvasArea, canvasToolbar, liveHost);
+  const commandBar = mountCanvasCommandBar(canvasArea, null, liveHost);
   const disposeLiveLine = mountCanvasLiveLine(liveHost);
   disposeCanvasCommandBar = () => { disposeLiveLine(); commandBar.dispose(); };
   // 「지형」 막대·지형지물 팝업 — 지형 도구일 때만 보인다(reliefToolbar.ts).
@@ -399,6 +400,7 @@ export function renderEditor(main: HTMLElement): void {
   window.addEventListener("resize", onWindowResize);
   window.addEventListener(TEMPORARY_SESSION_EXPORTED_EVENT, paintPersistenceBanner);
   window.addEventListener("oprn:test-play-window", onTestPlayWindowRequest);
+  scheduleIdlePlayRuntimeWarmup();
   window.addEventListener(AUTHORING_TEST_BOOT_SUCCESS_EVENT, onAuthoringTestBootSuccess);
   window.addEventListener(OPEN_AUTHORING_JOURNEY_EVENT, onOpenAuthoringJourney);
   bindMapSurfaceFocusHandoff(phaserContainer);
@@ -646,6 +648,7 @@ export function teardownEditor(): void {
   mapTreeResizer = null;
   phaserHost = null;
   canvasToolbarRoot = null;
+  registerCanvasToolbarNode(null);
   disposeCanvasStatus?.();
   disposeCanvasStatus = null;
   window.removeEventListener(OPEN_AUTHORING_JOURNEY_EVENT, onOpenAuthoringJourney);
@@ -1345,8 +1348,25 @@ export function normalizeAiDockButtonChrome(panel: HTMLElement): void {
   update();
 }
 
+let playRuntimeWarmupScheduled = false;
+function scheduleIdlePlayRuntimeWarmup(): void {
+  if (playRuntimeWarmupScheduled || typeof window === "undefined") return;
+  playRuntimeWarmupScheduled = true;
+  const run = (): void => {
+    void import("@/player/createPlayGame").then((m) => m.warmPlayGameRuntime()).catch(() => undefined);
+    void import("@/app/runtimeStyles").then((m) => m.preloadRuntimeStyles()).catch(() => undefined);
+  };
+  const ric = (window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback;
+  if (typeof ric === "function") ric(run, { timeout: 2500 });
+  else if (typeof window.setTimeout === "function") window.setTimeout(run, 1200);
+}
+
 function onTestPlayWindowRequest(event: Event): void {
   const detail = event instanceof CustomEvent ? event.detail : undefined;
+  if (isHereTestRequest(detail)) {
+    void openTestPlayModal({ mapId: detail.mapId, x: detail.x, y: detail.y });
+    return;
+  }
   if (isMapTestRequest(detail)) {
     selectEditorMap(detail.mapId);
     void openTestPlayModal();
@@ -1365,6 +1385,15 @@ function onTestPlayWindowRequest(event: Event): void {
     return;
   }
   void openTestPlayModal();
+}
+
+function isHereTestRequest(value: unknown): value is { readonly kind: "here"; readonly mapId: string; readonly x: number; readonly y: number } {
+  if (typeof value !== "object" || value === null) return false;
+  return "kind" in value &&
+    value.kind === "here" &&
+    "mapId" in value && typeof value.mapId === "string" &&
+    "x" in value && typeof value.x === "number" &&
+    "y" in value && typeof value.y === "number";
 }
 
 function isMapTestRequest(value: unknown): value is { readonly kind: "map"; readonly mapId: string } {

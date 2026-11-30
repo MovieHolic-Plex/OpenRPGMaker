@@ -69,6 +69,7 @@ import {
   LPC_WOODEN_FURNITURE_TILESET_TEXTURE_KEY,
 } from "@/project/defaults/constants";
 import { CHARSET_ASSETS } from "@/assets/charsetCatalog";
+import { actor1PoseSheetsForIndex } from "@/assets/actorPosesCharsets";
 import { vehicleSheet } from "@/project/vehicles";
 import { EASYRPG_PICTURE_ASSETS } from "@/assets/easyrpgRtp";
 import { FARMING_CROP_SPRITE_ASSETS } from "@/assets/farmingSprites";
@@ -858,6 +859,24 @@ function projectBundledTextureKeys(project: Project): Set<string> {
   }
   for (const asset of BUNDLED_EASYRPG_CHARSET_ASSETS) {
     if (strings.has(asset.id) || strings.has(asset.textureKey)) keys.add(asset.textureKey);
+  }
+  // Actor1(0~7) 파티 인물을 쓰는 프로젝트는 해당 인물의 런타임 자동 포즈(액션 전투·점프·밀기·빙판 슬라이드) 시트를 함께 적재한다.
+  if (keys.has("tex_easyrpg_charset_actor1")) {
+    const actor1Indices = new Set<number>([0]);
+    for (const actor of project.database.actors ?? []) {
+      const resId = actor.characterResourceId;
+      if (!resId || resId === "easyrpg-charset-actor1" || resId === "tex_easyrpg_charset_actor1") {
+        actor1Indices.add(actor.characterIndex ?? 0);
+      }
+    }
+    for (const idx of actor1Indices) {
+      const sheets = actor1PoseSheetsForIndex(idx);
+      if (!sheets) continue;
+      keys.add(sheets.dailyTextureKey);
+      keys.add(sheets.minigameTextureKey);
+      keys.add(sheets.combatTextureKey);
+      keys.add(sheets.exploreTextureKey);
+    }
   }
   // 탈것 그림은 system.vehicles 가 있으면 쓴다(id 만 저장하므로 문자열 수집에 안 걸린다).
   for (const vehicle of project.system.vehicles ?? []) keys.add(vehicleSheet(vehicle.id).textureKey);

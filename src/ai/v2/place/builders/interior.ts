@@ -37,6 +37,7 @@ const COMPOSED_KINDS: ReadonlySet<string> = new Set(["study"]);
 /** 그 단의 집 안에 적어도 있어야 하는 방 수(구성 표의 가장 작은 평면 — 중형 2 · 대형 4 · 초대형 8). */
 import { TIER_MIN_ROOMS } from "../doorHouse";
 import { knownWordCount } from "../unknownWords";
+import { askedPlaceTarget } from "../placeTarget";
 
 export const INTERIOR_CARD = `[Interior interior] make_place({type:"interior", name, layout:{…}}) — inns, taverns, shops, libraries, studies, jails, chapels, forges, guild halls, houses inside.
 - ★ You design every cell: put one cell layout in spec.layout — map size, the landmark, the outer wall ring, partition walls (wall to wall), doors on those walls, the entrance, one label per room (floor, purpose), wall_items bound to a wall (windows, shelves, fireplace, beds, stairs up) and floor objects (catalog ids). Code lays it exactly as written — nothing is added, moved or chosen for you — and checks it: unknown id, overlap, out of bounds, open walls, unlabelled pockets, wall-face rules, a door that joins nothing, unreachable rooms, landmark placement. A failed check comes back as Rejected / You sent / Fixed call: fix exactly what it names. You get 2 repairs; after that, pieces that still fail are left out and the rest is laid.
@@ -83,8 +84,8 @@ export const interiorBuilder: PlaceBuilder = {
     if ("note" in sheet && sheet.note) notes.push(sheet.note);
     const roomSpec = roomSpecOf(run.ctx.project.tilesets[tilesetId]);
     if (!roomSpec) return { ok: false, mapIds: [], summary: `실내 칩셋 ${tilesetId} 이 이 프로젝트에 없다`, warnings: [], missingArt: [spec.name], calls: run.calls };
-    // hints.newMap: make_place 가 「이번에 지은 다른 장소」를 덮지 않게 새 맵을 요구했다(2026-10-25 G27: 지하 예배당을 지은 맵에 저택을 다시 지어 예배당이 사라졌다).
-    const mapId: string | undefined = prev?.mapId ?? spec.mapId ?? (spec.hints?.newMap === true ? undefined : run.ctx.currentMapId ?? run.ctx.project.startMapId);
+    // target new(또는 hints.newMap): make_place 가 「이번에 지은 다른 장소」를 덮지 않게 새 맵을 요구했다(2026-10-25 G27: 지하 예배당을 지은 맵에 저택을 다시 지어 예배당이 사라졌다).
+    const mapId: string | undefined = prev?.mapId ?? spec.mapId ?? (askedPlaceTarget(spec) === "new" ? undefined : run.ctx.currentMapId ?? run.ctx.project.startMapId);
     // 칸 배치(spec.layout, 2026-10-31): 모델이 모든 칸을 썼다 — 견본·묶음·방 그래프 길을 거치지 않고 그대로 깔고 검증만 한다(interiorLayoutBuild.ts).
     // 큰 집(문이 달린 집 킷의 단이 중형 이상)에 방이 모자란 칸 배치가 오면 그 집의 단과 필요한 방 수를 말해 돌려보낸다 — 고치기를 다 쓰면 구성 표대로 짓는다(interiorTier.ts).
     const prevTier = (prev as { tier?: TierState } | undefined)?.tier;

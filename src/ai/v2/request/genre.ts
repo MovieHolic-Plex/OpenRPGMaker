@@ -1,12 +1,6 @@
 // 장르·주제 낱말 — 공포·퍼즐·연애·몬스터 수집·대화 장면, 그리고 어느 세계든 어울리는 요청(모험·무엇이든).
 import { kw } from "./text";
 
-export const HORROR_WORDS = /공포|호러|무서|오싹|귀신|유령|괴물|좀비|저택|폐교|폐병원|병원|추격|쫓아|쫓기|숨어|숨을 곳|옷장|손전등|어둠|비명|깜짝|horror|scary|ghost|haunted/iu;
-
-const PUZZLE_WORDS = /퍼즐|단서|금고|비밀번호|암호|열쇠|잠긴|잠겨|탈출|수수께끼|puzzle|clue|escape|riddle/iu;
-/** 퍼즐 사슬 동사를 실을 글인가 — 단서·자물쇠·잠긴 방·탈출, 그리고 공포(숨기·쫓기에 잠긴 문이 따른다). */
-export const puzzleAsk = (text: string): boolean => HORROR_WORDS.test(text) || PUZZLE_WORDS.test(text);
-
 /** 연애 게임 낱말(연애 기본값을 깐다). */
 export const ROMANCE_SETUP_WORDS = new RegExp(String.raw`연애|데이트|${kw("썸")}|썸\s*타|고백|공략|호감도|러브|미연시|romance|dating`, "iu");
 

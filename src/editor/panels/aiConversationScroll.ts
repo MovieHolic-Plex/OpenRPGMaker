@@ -42,13 +42,10 @@ export function conversationScroll(log: HTMLElement): ConversationScroll {
     frame = requestAnimationFrame(() => { frame = undefined; scroll(); });
   };
   const changed = () => {
-    if (disposed) return;
-    if (!follow) { if (notice.hidden) notice.hidden = false; return; }
-    // Synchronous appends and streaming text use the same policy. A later image
-    // resize also follows, without turning the reader's earlier position into a jump.
-    scroll();
-    if (frame !== undefined || typeof requestAnimationFrame !== "function") return;
-    frame = requestAnimationFrame(() => { frame = undefined; scroll(); });
+    // Batch scrollHeight read/write into the next animation frame in browsers so
+    // streaming DOM appends do not trigger synchronous forced layouts.
+    // Environments without requestAnimationFrame (unit tests) still scroll synchronously.
+    schedule();
   };
   const stopFollowing = () => {
     follow = false;

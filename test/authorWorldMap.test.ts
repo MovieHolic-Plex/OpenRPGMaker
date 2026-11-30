@@ -14,6 +14,7 @@ import { classifyRequest } from "@/ai/v2/request/intent";
 import { buildV2SystemPrompt } from "@/ai/v2/prompt/systemPrompt";
 import { WORLDMAP_BGM_ASSETS } from "@/assets/worldmapBgmAssets";
 import type { GameEvent } from "@/project/types";
+import { declared } from "./support/declare";
 
 function transfer(event: GameEvent): { mapId: string; x: number; y: number; direction?: string } {
   const command = event.pages?.[0]?.commands[0] as { kind?: string; mapId?: string; x?: number; y?: number; direction?: string };
@@ -33,7 +34,9 @@ describe("authorWorldMap", () => {
     expect(asked).toContain("read_specs");
     expect(placeSpecCards("world_map").join("\n")).toContain("two-way transfer");
     expect(asked).toContain("author_world_map");
-    const intent = classifyRequest("월드맵을 만들어라", blank);
+    // 2026-11-30 §10 1번: 범위는 낱말이 아니라 선언으로 정한다 — 빈 프로젝트의 선언 전 차림은 첫 장소 짓기(§11), 선언하면 그 범위다.
+    expect(classifyRequest("월드맵을 만들어라", blank)).toMatchObject({ scope: "edit", declared: false, editOnly: false });
+    const intent = classifyRequest(declared("월드맵을 만들어라", { scope: "place" }), blank);
     expect(intent.scope).toBe("place");
     expect(v2ToolPool()).toContain("author_world_map");
     expect(v2ToolPool()).not.toContain("edit_world_terrain");

@@ -15,7 +15,8 @@ import type { GameMap, Project } from "@/project/types";
 type Data = { mapId: string; houses: number; entrance: { x: number; y: number }; doors: { kit: string; x: number; y: number; reached: boolean }[] };
 
 /** r5 의 기록된 마을 요청 — 조수가 자리를 준 강가 마을(땅 씨앗 44829, 38×48). 높은 곳 건물을 북쪽 단의 좁은 턱에 청했다. */
-const R5 = { type: "village", name: "물레강 마을", theme: "river", size: "medium", hints: { water: "river", landform: "flat", houseCount: 5, roofs: "red", terrainSeed: 44829,
+// r5 에서 실제로 지어진 인자: 그때는 이름에 땅 모양 낱말이 없다며 모델의 landform:"flat" 을 버렸다. 그 덮어쓰기를 지운 뒤(AUDIT §7)에도 같은 마을을 재도록 그 칸을 뺀다.
+const R5 = { type: "village", name: "물레강 마을", theme: "river", size: "medium", hints: { water: "river", houseCount: 5, roofs: "red", terrainSeed: 44829,
   layout: { gather: { x: 17, y: 30 }, landmark: { x: 18, y: 6 }, anchor: { x: 24, y: 28 }, work: { x: 15, y: 22 }, houses: [{ x: 24, y: 20, kind: "medium" }, { x: 32, y: 22, kind: "small" }, { x: 32, y: 32, kind: "large" }, { x: 22, y: 38, kind: "small" }, { x: 30, y: 42, kind: "medium" }],
     fields: [{ x: 17, y: 44 }, { x: 26, y: 45 }], orchards: [{ x: 34, y: 38 }], pastures: [{ x: 30, y: 5 }], forests: [{ x: 36, y: 28 }, { x: 14, y: 12 }], props: [{ x: 20, y: 26 }, { x: 14, y: 33 }], exits: ["east"] }, width: 38, height: 48 } } as unknown as PlaceSpec;
 const R5_KEY = JSON.stringify(["project", "154683ba-d3cf-4df7-93d2-14f4960debac"]);
