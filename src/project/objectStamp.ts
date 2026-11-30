@@ -21,6 +21,8 @@ export interface StampResult {
   readonly cells: number;
   readonly slotsAdded: number;
   readonly remapped: number;
+  /** source tile id → target tile id 매핑(타 타일셋 건물 이식 시 구조 키트 입구 등록에 사용). */
+  readonly tileMap?: ReadonlyMap<number, number>;
   /** 이미 다른 위층 그림(나무 수관·지붕 등)이 있던 칸을 덮어쓴 칸들. 소품이 수관 위에 얹히는 실수를 알린다. */
   readonly coveredUpper: readonly { x: number; y: number }[];
 }
@@ -172,5 +174,5 @@ export function stampPattern(project: Project, map: GameMap, source: TilesetDef,
   const remapped = [...translated.map].filter(([from, to]) => from !== to && to >= 0).length;
   const rx = Math.max(0, x), ry = Math.max(0, y);
   return { rect: { x: rx, y: ry, width: Math.min(map.width, x + pattern.width) - rx, height: Math.min(map.height, y + pattern.height) - ry },
-    clipped, cells, slotsAdded: translated.slotsAdded, remapped, coveredUpper };
+    clipped, cells, slotsAdded: translated.slotsAdded, remapped, tileMap: translated.map, coveredUpper };
 }

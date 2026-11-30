@@ -226,11 +226,11 @@ const BEODEUL_ONLY_TOOLS: ReadonlySet<string> = new Set(["author_forest_route"])
 const SMALL_TOOL_CHARS = 34_000;
 const FAST_REGION_TOOL_CHARS = 58_000;
 const REGION_RECIPE_UP_FRONT: readonly string[] = [
-  "build_region_place", "set_shop_stock", "build_hand_interior_room", "list_spatial_designs", "stamp_object",
+  "build_region_place", "create_transfer_pair", "set_shop_stock", "build_hand_interior_room", "list_spatial_designs", "stamp_object",
   "place_npc", "add_people", "get_database_records", "inspect", "ask_user",
 ];
 const REGION_DIRECT_UP_FRONT: readonly string[] = [
-  "fill_region_wfc", "list_spatial_designs", "stamp_object", "find_empty_ground", "furnish_outdoor_area", "lay_beodeul_grass",
+  "fill_region_wfc", "list_spatial_designs", "stamp_object", "create_transfer_pair", "find_empty_ground", "furnish_outdoor_area", "lay_beodeul_grass",
   "fill_region", "tile_erase", "list_tileset_references", "read_tileset_reference",
   "place_npc", "add_people", "add_event", "upsert_event", "get_database_records", "list_npc_graphics", "inspect", "ask_user",
 ];

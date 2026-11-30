@@ -1,4 +1,4 @@
-import { isEntranceArt } from "@/ai/v2/place/entrances";
+import { buildingEntrances, isEntranceArt } from "@/ai/v2/place/entrances";
 import { isRoadCell } from "@/ai/v2/place/surface";
 import { jsonEqual } from "@/util/structuralJson";
 import { readMap, readTileset } from "@/project/lazyTilesetRead";
@@ -3240,26 +3240,73 @@ const createTransferPair: ToolDefinition = {
     // 문 칸(doorAt)을 단 끝: doorAt 이 x,y 와 같은 칸이면 문앞만 준 것으로 읽고, 문앞이 막혀 그 자리에 못 잇으면 doorAt 없이
     // 가장 가까운 닿는 칸으로 옮겨 잇고 알린다 — 거절하면 모델이 같은 문앞으로 되풀이하다 이음이 막혔다.
     const relocated: string[] = [];
-    const resolveEnd = (projectView: Project, map: GameMap, end: typeof a, label: "A" | "B") => {
+    const isIndoorMapLike = (map: GameMap): boolean => {
+      const m = map as unknown as { mapRole?: string; climate?: { mode?: string } };
+      return m.mapRole === "interior" || m.climate?.mode === "indoor";
+    };
+    const resolveEnd = (projectView: Project, map: GameMap, end: typeof a, label: "A" | "B", otherMap: GameMap) => {
       if (end.doorAt && end.doorAt.x === end.x && end.doorAt.y === end.y) delete end.doorAt;
-      // AI가 막힌 문 그림 칸 자체를 doorAt 없이 x,y 로 넘긴 경우: 바로 남쪽 문앞 칸 + doorAt 으로 먼저 풀어, 1칸 길목에서 옆 맨바닥으로 튕기지 않게 한다.
+      // AI가 막힌 문 그림 칸 자체(1×2 세로 문의 윗칸 포함)를 doorAt 없이 x,y 로 넘긴 경우:
+      // 세로로 이어진 문 그림 맨 아랫칸 + 바로 남쪽 문앞 칸으로 먼저 풀어, 1칸 길목에서 옆 맨바닥으로 튕기지 않게 한다.
       if (!end.doorAt && onDoor && inMapBounds(map, end.x, end.y) && !isPassable(projectView, map, end.x, end.y)
-        && isEntranceArt(roTilesets, map, end.x, end.y) && inMapBounds(map, end.x, end.y + 1)
-        && isPassable(projectView, map, end.x, end.y + 1)
-        && !map.events.some((ev) => (ev.x === end.x && ev.y === end.y) || (ev.x === end.x && ev.y === end.y + 1))) {
-        const doorCell = { x: end.x, y: end.y };
-        try {
-          const direct = resolveTransferEndpoint(projectView, map, { x: end.x, y: end.y + 1, doorAt: doorCell, triggerOnDoor: onDoor }, label, reachNotes);
-          if (direct) {
-            end.doorAt = doorCell;
-            end.y = end.y + 1;
-            return direct;
+        && isEntranceArt(roTilesets, map, end.x, end.y)) {
+        let bottomY = end.y;
+        while (bottomY + 1 < map.height && !isPassable(projectView, map, end.x, bottomY + 1) && isEntranceArt(roTilesets, map, end.x, bottomY + 1)) {
+          bottomY += 1;
+        }
+        if (inMapBounds(map, end.x, bottomY + 1)
+          && isPassable(projectView, map, end.x, bottomY + 1)
+          && !map.events.some((ev) => (ev.x === end.x && ev.y === bottomY) || (ev.x === end.x && ev.y === bottomY + 1))) {
+          const doorCell = { x: end.x, y: bottomY };
+          try {
+            const direct = resolveTransferEndpoint(projectView, map, { x: end.x, y: bottomY + 1, doorAt: doorCell, triggerOnDoor: onDoor }, label, reachNotes);
+            if (direct) {
+              end.doorAt = doorCell;
+              end.y = bottomY + 1;
+              return direct;
+            }
+          } catch (error) {
+            if (!(error instanceof ToolError)) throw error;
           }
-        } catch (error) {
-          if (!(error instanceof ToolError)) throw error;
         }
       }
       const door = end.doorAt ?? doorAbove(map, end);
+      // AI가 집의 벽·지붕 칸(막힘)이나 실내로 연결하는 집 앞 맨바닥을 실제 문에서 1~2칸 어긋나게 넘긴 경우:
+      // 같은 건물의 비어 있는 선언 입구 문(buildingEntrances)이 바로 옆에 유일하게 있으면 그 진짜 문에 맞춘다.
+      if (!door && onDoor && inMapBounds(map, end.x, end.y)
+        && end.x > 0 && end.y > 0 && end.x < map.width - 1 && end.y < map.height - 1
+        && !isEntranceArt(roTilesets, map, end.x, end.y)
+        && (!isPassable(projectView, map, end.x, end.y) || isIndoorMapLike(otherMap))) {
+        const candidates = buildingEntrances(roTilesets, map)
+          .filter((e) => !map.events.some((ev) => (ev.x === e.x && ev.y === e.y) || (ev.x === e.front.x && ev.y === e.front.y)))
+          .map((e) => {
+            const dDoor = Math.abs(e.x - end.x) + Math.abs(e.y - end.y);
+            const dFront = Math.abs(e.front.x - end.x) + Math.abs(e.front.y - end.y);
+            const dx = Math.abs(e.x - end.x);
+            const dyMin = Math.min(Math.abs(e.y - end.y), Math.abs(e.front.y - end.y));
+            return { e, dist: Math.min(dDoor, dFront), dDoor, dx, dyMin };
+          })
+          .filter((c) => c.dx <= 2 && c.dyMin <= 1 && c.dist <= 3)
+          .sort((u, v) => u.dist - v.dist || u.dDoor - v.dDoor || u.e.y - v.e.y || u.e.x - v.e.x);
+        const best = candidates[0];
+        const second = candidates[1];
+        const sameWideDoor = Boolean(best && second && best.e.y === second.e.y && Math.abs(best.e.x - second.e.x) === 1 && best.e.kit === second.e.kit);
+        if (best && (!second || second.dist > best.dist || sameWideDoor)) {
+          const origX = end.x, origY = end.y;
+          try {
+            const snapped = resolveTransferEndpoint(projectView, map, { x: best.e.front.x, y: best.e.front.y, doorAt: { x: best.e.x, y: best.e.y }, triggerOnDoor: onDoor }, label, reachNotes);
+            if (snapped) {
+              end.x = best.e.front.x;
+              end.y = best.e.front.y;
+              end.doorAt = { x: best.e.x, y: best.e.y };
+              reachNotes.push(`${label}: 요청 좌표 (${origX},${origY}) 대신 바로 옆 건물 문 (${best.e.x},${best.e.y}) [문앞 (${best.e.front.x},${best.e.front.y})] 에 출입구를 맞췄습니다.`);
+              return snapped;
+            }
+          } catch (error) {
+            if (!(error instanceof ToolError)) throw error;
+          }
+        }
+      }
       const loose = () => resolveTransferEndpoint(projectView, map, { x: end.x, y: end.y }, label, reachNotes);
       if (!door) return loose();
       try { return resolveTransferEndpoint(projectView, map, { x: end.x, y: end.y, doorAt: door, triggerOnDoor: onDoor }, label, reachNotes); }
@@ -3310,7 +3357,7 @@ const createTransferPair: ToolDefinition = {
       if (map.events.some((event) => event.x === door.x && event.y === door.y)) return { ...endpoint, bump: false };
       return { gate: door, landing: endpoint.gate, bump: !isPassable(draft, map, door.x, door.y) };
     };
-    const endpointA = resolveEnd(draft, mapA, a, "A");
+    const endpointA = resolveEnd(draft, mapA, a, "A", mapB);
     const boundA = endpointA ? onDoorCell(mapA, a, endpointA) : null;
     // 같은 맵 안 양방향 출입구: A의 최종 gate/landing 칸만 임시 점유 처리해 B가 같은 칸이나 A 착지점에 겹치지 않게 한다(버려질 예비 착지 칸은 막지 않음).
     const sameMapView = (): { project: Project; map: GameMap } => {
@@ -3325,7 +3372,7 @@ const createTransferPair: ToolDefinition = {
       return { project: { ...draft, maps: { ...draft.maps, [mapB.id]: reservedMap } }, map: reservedMap };
     };
     const bView = sameMapView();
-    const endpointB = resolveEnd(bView.project, bView.map, b, "B");
+    const endpointB = resolveEnd(bView.project, bView.map, b, "B", mapA);
     if (!endpointA || !boundA || !endpointB) {
       // 어느 쪽 출입구가 왜 실패했는지 짚는다 — 종전에는 두 쪽을 뭉뚱그려 같은 안내만 냈다.
       const failures = [
