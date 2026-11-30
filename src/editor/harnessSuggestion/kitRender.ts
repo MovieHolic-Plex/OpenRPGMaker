@@ -5,7 +5,7 @@
 import { TILE_SIZE } from "@/assets/bundled";
 import { TILE_GRAFT_IMAGE_BAKED_EVENT } from "@/assets/tileGraftImageCache";
 import { hasActiveTileGrafts } from "@/assets/tileGrafts";
-import { tilesetImageUrl } from "@/editor/tilesetImage";
+import { tilesetBaseImageUrl, tilesetImageUrl } from "@/editor/tilesetImage";
 import { TILE } from "@/project/defaults/constants";
 import type { GameMap, SectionStructureKitDef, TilesetDef } from "@/project/types";
 
@@ -34,6 +34,7 @@ const imageCache = new Map<string, HTMLImageElement>();
 type PendingGraftRedraw = {
   readonly canvas: HTMLCanvasElement;
   readonly tileset: TilesetDef;
+  readonly baseUrl: string;
   drawnUrl: string;
   readonly redraw: () => void;
 };
@@ -54,7 +55,7 @@ function ensureGraftRedrawListener(): void {
       if (nextUrl === entry.drawnUrl) continue;
       entry.drawnUrl = nextUrl;
       entry.redraw();
-      if (nextUrl.startsWith("blob:") || nextUrl.startsWith("data:")) {
+      if (nextUrl !== entry.baseUrl) {
         pendingGraftRedraws.delete(entry);
       }
     }
@@ -103,23 +104,30 @@ export function renderTileCellsToCanvas(input: KitRenderInput): HTMLCanvasElemen
     }
   };
 
+  let drawGeneration = 0;
   const startDraw = (): string => {
+    const generation = ++drawGeneration;
     paintBackground();
     canvas.dataset.previewState = "pending";
     const url = tilesetImageUrl(input.tileset);
     withTilesetImageUrl(url, (image) => {
+      if (generation !== drawGeneration) return;
       draw(image);
       canvas.dataset.previewState = "ready";
-    }, () => { canvas.dataset.previewState = "error"; });
+    }, () => {
+      if (generation === drawGeneration) canvas.dataset.previewState = "error";
+    });
     return url;
   };
 
+  const baseUrl = tilesetBaseImageUrl(input.tileset);
   const initialUrl = startDraw();
-  if (hasActiveTileGrafts(input.tileset) && !initialUrl.startsWith("blob:") && !initialUrl.startsWith("data:")) {
+  if (hasActiveTileGrafts(input.tileset) && initialUrl === baseUrl) {
     ensureGraftRedrawListener();
     pendingGraftRedraws.add({
       canvas,
       tileset: input.tileset,
+      baseUrl,
       drawnUrl: initialUrl,
       redraw: () => { startDraw(); },
     });

@@ -1240,6 +1240,22 @@ function syncMountedSmartPaletteSelection(): boolean {
   if (status && !updateSelectedTileStatus(status, state.selectedTile, tileset, map)) {
     status.replaceWith(makeSelectedTileStatus(state.selectedTile, tileset, map));
   }
+  const options = root.querySelector<HTMLElement>(".sidebar-paint-options");
+  const controls = options?.querySelector<HTMLElement>('[data-testid="tile-brush-controls"]');
+  if (options && controls) {
+    const nextControls = makeTileBrushControls(state, renderPalettePreservingViewport);
+    if (!patchBrushControlsInPlace(controls, nextControls)) controls.replaceWith(nextControls);
+    const activeControls = options.querySelector<HTMLElement>('[data-testid="tile-brush-controls"]') ?? nextControls;
+    const shape = options.querySelector<HTMLElement>(".sidebar-shape-select");
+    const wantsShape = state.tool === "paint" && !state.activePaletteStamp;
+    if (wantsShape) {
+      const nextShape = makePaintShapeSelect({ map, rerender: renderPalettePreservingViewport, state, tileset });
+      if (shape) shape.replaceWith(nextShape);
+      else activeControls.after(nextShape);
+    } else {
+      shape?.remove();
+    }
+  }
   syncTileBrushAssistSelection(root, state.selectedTile, tileset);
   rememberMountedPaletteInputs(root);
   return true;

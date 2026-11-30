@@ -693,25 +693,26 @@ export function mountFloatingDoodadWindow(
     return recentKeys.map((k) => byKey.get(k)).filter((it): it is UnifiedDoodad => Boolean(it));
   }
 
-  let lastRecentSig = "";
+  let lastRecentItems: readonly UnifiedDoodad[] = [];
 
   function renderRecentBar(tileset: TilesetDef | undefined): void {
     const resolved = resolveRecentItems(tileset);
     if (resolved.length === 0) {
       if (!recentBar.hidden) clearChildren(recentBar);
       recentBar.hidden = true;
-      lastRecentSig = "";
+      lastRecentItems = [];
       return;
     }
-    const sig = `${tileset?.id ?? ""}|${resolved.map((it) => it.key).join(",")}`;
-    if (sig === lastRecentSig && !recentBar.hidden) {
+    const sameItems = resolved.length === lastRecentItems.length
+      && resolved.every((item, idx) => item === lastRecentItems[idx]);
+    if (sameItems && !recentBar.hidden) {
       resolved.forEach((item, idx) => {
         const slot = recentBar.querySelector<HTMLButtonElement>(`[data-testid="floating-doodad-recent-${idx + 1}"]`);
         if (slot) slot.classList.toggle("is-active", isItemSelected(item));
       });
       return;
     }
-    lastRecentSig = sig;
+    lastRecentItems = resolved;
     clearChildren(recentBar);
     recentBar.hidden = false;
     recentBar.append(el("span", { class: "fdw-recent-label", text: "최근" }));

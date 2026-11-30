@@ -966,7 +966,10 @@ function makeBrushCard(
           && before.tool === after.tool
           && before.autoConnectMode === after.autoConnectMode
           && before.paintShape === after.paintShape;
-        if (layoutSame && onSelectionSync?.()) return;
+        if (layoutSame && onSelectionSync?.()) {
+          restoreCardFocus = null;
+          return;
+        }
         onRerender();
       },
     },
