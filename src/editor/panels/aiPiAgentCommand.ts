@@ -1365,6 +1365,7 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
     reason: `Pi ${team ? "팀" : `에이전트 ${groups.length}개`}, 툴콜 ${toolCalls}회`,
     // 실행 중 사람·다른 맵의 실행이 고친 것은 병합으로 살린다(겹친 자리는 지금 값).
     rebase: { lineage: publication.count ? publication.project : base },
+    ownedProposal: true,
     ...(surface.focus ? { focus: surface.focus } : {}),
   }));
     if (!appliedResult.ok) {

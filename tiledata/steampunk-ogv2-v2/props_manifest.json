@@ -1,0 +1,546 @@
+{
+  "bundle": "steampunk-ogv2-v2",
+  "category": "props",
+  "count": 42,
+  "items": [
+    {
+      "id": "sp-v2-bld-airship-mooring-tower",
+      "file": "sp-v2-bld-airship-mooring-tower.png",
+      "ko": "비행선 계류 철골 첨탑",
+      "w": 4,
+      "h": 8,
+      "role": "building",
+      "passable_rows": [
+        0,
+        1,
+        2
+      ],
+      "door": {
+        "x": 1,
+        "y": 7,
+        "w": 2
+      }
+    },
+    {
+      "id": "sp-v2-bld-grand-clocktower",
+      "file": "sp-v2-bld-grand-clocktower.png",
+      "ko": "빅토리아 대시계탑",
+      "w": 5,
+      "h": 9,
+      "role": "building",
+      "passable_rows": [
+        0,
+        1,
+        2
+      ],
+      "door": {
+        "x": 2,
+        "y": 8,
+        "w": 1
+      }
+    },
+    {
+      "id": "sp-v2-bld-rotunda-pump-house",
+      "file": "sp-v2-bld-rotunda-pump-house.png",
+      "ko": "청록 돔 증기 펌프장 로툰다",
+      "w": 6,
+      "h": 6,
+      "role": "building",
+      "passable_rows": [
+        0,
+        1
+      ],
+      "door": {
+        "x": 2,
+        "y": 5,
+        "w": 2
+      }
+    },
+    {
+      "id": "sp-v2-prop-gantry-steam-crane",
+      "file": "sp-v2-prop-gantry-steam-crane.png",
+      "ko": "부두 문형 증기 크레인",
+      "w": 5,
+      "h": 5,
+      "role": "prop",
+      "passable_rows": [
+        0,
+        1
+      ],
+      "door": null
+    },
+    {
+      "id": "sp-v2-prop-canal-iron-bridge",
+      "file": "sp-v2-prop-canal-iron-bridge.png",
+      "ko": "운하 리벳 아치 철교",
+      "w": 6,
+      "h": 4,
+      "role": "prop",
+      "passable_rows": [
+        1,
+        2
+      ],
+      "door": null
+    },
+    {
+      "id": "sp-v2-prop-iron-arch-gate",
+      "file": "sp-v2-prop-iron-arch-gate.png",
+      "ko": "태엽 문장 연철 아치 정문",
+      "w": 6,
+      "h": 4,
+      "role": "prop",
+      "passable_rows": [
+        0,
+        1,
+        2
+      ],
+      "door": null
+    },
+    {
+      "id": "sp-v2-prop-brass-airship-dirigible",
+      "file": "sp-v2-prop-brass-airship-dirigible.png",
+      "ko": "황동 늑골 대형 비행선",
+      "w": 10,
+      "h": 5,
+      "role": "prop",
+      "passable_rows": [
+        0,
+        1
+      ],
+      "door": null
+    },
+    {
+      "id": "sp-v2-prop-scout-steam-skiff",
+      "file": "sp-v2-prop-scout-steam-skiff.png",
+      "ko": "동판 선수 정찰 증기 쾌속정",
+      "w": 6,
+      "h": 3,
+      "role": "prop",
+      "passable_rows": [
+        0
+      ],
+      "door": null
+    },
+    {
+      "id": "sp-v2-prop-steam-locomotive",
+      "file": "sp-v2-prop-steam-locomotive.png",
+      "ko": "흑철·황동 증기 기관차",
+      "w": 7,
+      "h": 3,
+      "role": "prop",
+      "passable_rows": [
+        0
+      ],
+      "door": null
+    },
+    {
+      "id": "sp-v2-prop-coal-tender-car",
+      "file": "sp-v2-prop-coal-tender-car.png",
+      "ko": "리벳 석탄 탄수차",
+      "w": 4,
+      "h": 3,
+      "role": "prop",
+      "passable_rows": [
+        0
+      ],
+      "door": null
+    },
+    {
+      "id": "sp-v2-prop-pullman-coach",
+      "file": "sp-v2-prop-pullman-coach.png",
+      "ko": "진홍·크림 풀먼 객차",
+      "w": 6,
+      "h": 3,
+      "role": "prop",
+      "passable_rows": [
+        0
+      ],
+      "door": null
+    },
+    {
+      "id": "sp-v2-prop-steam-coupe-r",
+      "file": "sp-v2-prop-steam-coupe-r.png",
+      "ko": "황동·버건디 증기 쿠페(측면)",
+      "w": 4,
+      "h": 2,
+      "role": "prop",
+      "passable_rows": [
+        0
+      ],
+      "door": null
+    },
+    {
+      "id": "sp-v2-prop-steam-coupe-n",
+      "file": "sp-v2-prop-steam-coupe-n.png",
+      "ko": "황동·버건디 증기 쿠페(정면)",
+      "w": 2,
+      "h": 3,
+      "role": "prop",
+      "passable_rows": [
+        0
+      ],
+      "door": null
+    },
+    {
+      "id": "sp-v2-prop-steam-lorry-r",
+      "file": "sp-v2-prop-steam-lorry-r.png",
+      "ko": "1톤 증기 보일러 화물트럭(측면)",
+      "w": 5,
+      "h": 2,
+      "role": "prop",
+      "passable_rows": [
+        0
+      ],
+      "door": null
+    },
+    {
+      "id": "sp-v2-prop-steam-lorry-n",
+      "file": "sp-v2-prop-steam-lorry-n.png",
+      "ko": "1톤 증기 보일러 화물트럭(정면)",
+      "w": 2,
+      "h": 3,
+      "role": "prop",
+      "passable_rows": [
+        0
+      ],
+      "door": null
+    },
+    {
+      "id": "sp-v2-prop-canal-steam-barge",
+      "file": "sp-v2-prop-canal-steam-barge.png",
+      "ko": "운하 화물 증기 바지선",
+      "w": 6,
+      "h": 3,
+      "role": "prop",
+      "passable_rows": [
+        0
+      ],
+      "door": null
+    },
+    {
+      "id": "sp-v2-prop-railway-track-h",
+      "file": "sp-v2-prop-railway-track-h.png",
+      "ko": "침목 자갈 강철 선로(가로)",
+      "w": 4,
+      "h": 2,
+      "role": "prop",
+      "passable_rows": [
+        0,
+        1
+      ],
+      "door": null
+    },
+    {
+      "id": "sp-v2-prop-railway-buffer",
+      "file": "sp-v2-prop-railway-buffer.png",
+      "ko": "강철·침목 선로 차막이",
+      "w": 2,
+      "h": 2,
+      "role": "prop",
+      "passable_rows": [
+        0
+      ],
+      "door": null
+    },
+    {
+      "id": "sp-v2-prop-overhead-pipe-arch",
+      "file": "sp-v2-prop-overhead-pipe-arch.png",
+      "ko": "고가 보온 증기 배관교",
+      "w": 4,
+      "h": 3,
+      "role": "prop",
+      "passable_rows": [
+        0,
+        1
+      ],
+      "door": null
+    },
+    {
+      "id": "sp-v2-prop-steam-pipe-run-h",
+      "file": "sp-v2-prop-steam-pipe-run-h.png",
+      "ko": "지상 이중 동관·압력밸브",
+      "w": 3,
+      "h": 2,
+      "role": "prop",
+      "passable_rows": [
+        0
+      ],
+      "door": null
+    },
+    {
+      "id": "sp-v2-prop-tesla-transformer",
+      "file": "sp-v2-prop-tesla-transformer.png",
+      "ko": "고압 황동 테슬라 변압기",
+      "w": 3,
+      "h": 4,
+      "role": "prop",
+      "passable_rows": [
+        0,
+        1
+      ],
+      "door": null
+    },
+    {
+      "id": "sp-v2-prop-water-tower-rivet",
+      "file": "sp-v2-prop-water-tower-rivet.png",
+      "ko": "철골 리벳 고가 급수탑",
+      "w": 3,
+      "h": 5,
+      "role": "prop",
+      "passable_rows": [
+        0,
+        1,
+        2
+      ],
+      "door": null
+    },
+    {
+      "id": "sp-v2-prop-gaslight-double",
+      "file": "sp-v2-prop-gaslight-double.png",
+      "ko": "빅토리아 쌍등 가스 가로등",
+      "w": 1,
+      "h": 3,
+      "role": "prop",
+      "passable_rows": [
+        0,
+        1
+      ],
+      "door": null
+    },
+    {
+      "id": "sp-v2-prop-gaslight-single",
+      "file": "sp-v2-prop-gaslight-single.png",
+      "ko": "주물 단등 가스 가로등",
+      "w": 1,
+      "h": 3,
+      "role": "prop",
+      "passable_rows": [
+        0,
+        1
+      ],
+      "door": null
+    },
+    {
+      "id": "sp-v2-prop-pillar-postbox",
+      "file": "sp-v2-prop-pillar-postbox.png",
+      "ko": "진홍 주물 원통 우체통",
+      "w": 1,
+      "h": 2,
+      "role": "prop",
+      "passable_rows": [
+        0
+      ],
+      "door": null
+    },
+    {
+      "id": "sp-v2-prop-newsstand-kiosk",
+      "file": "sp-v2-prop-newsstand-kiosk.png",
+      "ko": "팔각 동판지붕 신문·매표 가판대",
+      "w": 3,
+      "h": 3,
+      "role": "prop",
+      "passable_rows": [
+        0
+      ],
+      "door": null
+    },
+    {
+      "id": "sp-v2-prop-market-gear-stall",
+      "file": "sp-v2-prop-market-gear-stall.png",
+      "ko": "황동 고글·태엽 노점 가판대",
+      "w": 3,
+      "h": 3,
+      "role": "prop",
+      "passable_rows": [
+        0
+      ],
+      "door": null
+    },
+    {
+      "id": "sp-v2-prop-market-roast-stall",
+      "file": "sp-v2-prop-market-roast-stall.png",
+      "ko": "증기 솥 군밤·파이 노점 수레",
+      "w": 3,
+      "h": 3,
+      "role": "prop",
+      "passable_rows": [
+        0
+      ],
+      "door": null
+    },
+    {
+      "id": "sp-v2-prop-automaton-sentinel",
+      "file": "sp-v2-prop-automaton-sentinel.png",
+      "ko": "황동 태엽 기사 동상",
+      "w": 2,
+      "h": 3,
+      "role": "prop",
+      "passable_rows": [
+        0,
+        1
+      ],
+      "door": null
+    },
+    {
+      "id": "sp-v2-prop-gear-fountain",
+      "file": "sp-v2-prop-gear-fountain.png",
+      "ko": "황동 혼천의·기어 광장 분수",
+      "w": 4,
+      "h": 4,
+      "role": "prop",
+      "passable_rows": [
+        0
+      ],
+      "door": null
+    },
+    {
+      "id": "sp-v2-prop-park-iron-bench",
+      "file": "sp-v2-prop-park-iron-bench.png",
+      "ko": "연철·참나무 공원 벤치",
+      "w": 2,
+      "h": 2,
+      "role": "prop",
+      "passable_rows": [
+        0
+      ],
+      "door": null
+    },
+    {
+      "id": "sp-v2-prop-coal-ore-cart",
+      "file": "sp-v2-prop-coal-ore-cart.png",
+      "ko": "석탄 만재 주철 광차",
+      "w": 2,
+      "h": 2,
+      "role": "prop",
+      "passable_rows": [
+        0
+      ],
+      "door": null
+    },
+    {
+      "id": "sp-v2-prop-crate-barrel-cluster",
+      "file": "sp-v2-prop-crate-barrel-cluster.png",
+      "ko": "화물 나무상자·황동테 오크통 더미",
+      "w": 3,
+      "h": 2,
+      "role": "prop",
+      "passable_rows": [
+        0
+      ],
+      "door": null
+    },
+    {
+      "id": "sp-v2-prop-steam-vent-grate",
+      "file": "sp-v2-prop-steam-vent-grate.png",
+      "ko": "황동 환기구·증기 분출구",
+      "w": 2,
+      "h": 2,
+      "role": "prop",
+      "passable_rows": [
+        0
+      ],
+      "door": null
+    },
+    {
+      "id": "sp-v2-prop-iron-railing-h",
+      "file": "sp-v2-prop-iron-railing-h.png",
+      "ko": "연철 창살·석주 가로 난간",
+      "w": 3,
+      "h": 1,
+      "role": "fence",
+      "passable_rows": [],
+      "door": null
+    },
+    {
+      "id": "sp-v2-prop-brass-hydrant-meter",
+      "file": "sp-v2-prop-brass-hydrant-meter.png",
+      "ko": "황동 압력 소화전·계량기",
+      "w": 1,
+      "h": 2,
+      "role": "prop",
+      "passable_rows": [
+        0
+      ],
+      "door": null
+    },
+    {
+      "id": "sp-v2-nat-london-plane-tree",
+      "file": "sp-v2-nat-london-plane-tree.png",
+      "ko": "주물 보호판 런던 플라타너스 가로수",
+      "w": 3,
+      "h": 4,
+      "role": "nature",
+      "passable_rows": [
+        0,
+        1,
+        2
+      ],
+      "door": null
+    },
+    {
+      "id": "sp-v2-nat-autumn-elm-tree",
+      "file": "sp-v2-nat-autumn-elm-tree.png",
+      "ko": "석재 연석 단풍 느릅나무 가로수",
+      "w": 3,
+      "h": 4,
+      "role": "nature",
+      "passable_rows": [
+        0,
+        1,
+        2
+      ],
+      "door": null
+    },
+    {
+      "id": "sp-v2-nat-sidewalk-sapling",
+      "file": "sp-v2-nat-sidewalk-sapling.png",
+      "ko": "연철 보호대 보도 어린 가로수",
+      "w": 2,
+      "h": 3,
+      "role": "nature",
+      "passable_rows": [
+        0,
+        1
+      ],
+      "door": null
+    },
+    {
+      "id": "sp-v2-nat-victorian-hedge",
+      "file": "sp-v2-nat-victorian-hedge.png",
+      "ko": "석회암 화분 정형 회양목 생울타리",
+      "w": 3,
+      "h": 2,
+      "role": "nature",
+      "passable_rows": [
+        0
+      ],
+      "door": null
+    },
+    {
+      "id": "sp-v2-nat-brass-conservatory-urn",
+      "file": "sp-v2-nat-brass-conservatory-urn.png",
+      "ko": "황동 주물 온실 꽃항아리 화분",
+      "w": 1,
+      "h": 2,
+      "role": "nature",
+      "passable_rows": [
+        0
+      ],
+      "door": null
+    },
+    {
+      "id": "sp-v2-nat-soot-dead-tree",
+      "file": "sp-v2-nat-soot-dead-tree.png",
+      "ko": "그을린 제철소 고목",
+      "w": 3,
+      "h": 4,
+      "role": "nature",
+      "passable_rows": [
+        0,
+        1,
+        2
+      ],
+      "door": null
+    }
+  ]
+}

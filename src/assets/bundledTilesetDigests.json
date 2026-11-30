@@ -55,6 +55,10 @@
     "digest": "7e8c616cb4afaae45ca75cec9a7375a33a82071cb6b75981a285e486335e5753",
     "count": 15770
   },
+  "cyberpunk_city": {
+    "digest": "417dd5d94315f4d5285c63f1abead1385885775f8a7e0e4c31f4142e18b17b65",
+    "count": 4053
+  },
   "desert_east": {
     "digest": "04f63d5a74701778cb0cb205bdcea4bc5b97cf6fac1aaaa97aa8d8bd2e046693",
     "count": 1874
@@ -180,8 +184,8 @@
     "count": 1180
   },
   "steampunk_city": {
-    "digest": "1ba111fa26f5bb9c795dd612a458e963d540d854afd5b8d6b63103df9539481b",
-    "count": 1662
+    "digest": "fcd1bbad6c781b3702b074429b9e6634542ecda9480572b42f10feef0669eee0",
+    "count": 4644
   },
   "wasteland_ruins": {
     "digest": "d36bf23053e8fec90fe55f6e030f7063ea30cf7e8902c18cec2c3940ce7ca905",

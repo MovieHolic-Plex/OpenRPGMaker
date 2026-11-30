@@ -62,6 +62,7 @@ import { installDelayedTooltips } from "@/editor/delayedTooltipRollout";
 import { loadAiConfig } from "@/ai/llmClient";
 import { getAiConnectionStatus } from "@/editor/panels/aiConnectionStatus";
 import { isAssistantEndpointReady } from "@/ai/assistantEndpoint";
+import { sourceAttributeOf } from "@/i18n/domTranslator";
 
 /** 이 칸 수를 넘는 「지우기」는 두 번 눌러야 실행된다. 3×4 이하는 즉시 실행(기존 동작). */
 export const CLEAR_CONFIRM_CELLS = 12;
@@ -214,6 +215,8 @@ function iconButton(input: {
   }) as HTMLButtonElement;
 }
 
+const promptAutosizeState = new WeakMap<HTMLTextAreaElement, { lastValue: string; lastHeight: number; lastOverflow: string }>();
+
 function autosizePrompt(prompt: HTMLTextAreaElement): void {
   const style = prompt.style;
   if (!style) return;
@@ -221,10 +224,35 @@ function autosizePrompt(prompt: HTMLTextAreaElement): void {
   const padding = 10;
   const min = lineHeight + padding;
   const max = lineHeight * PROMPT_MAX_LINES + padding;
+  const value = prompt.value;
+  const state = promptAutosizeState.get(prompt);
+  if (state) {
+    const pureAppend = value.startsWith(state.lastValue);
+    state.lastValue = value;
+    const fitsCurrentBox = Boolean(style.height) && prompt.clientHeight > 0 && prompt.scrollHeight <= prompt.clientHeight;
+    if (!pureAppend && state.lastHeight <= min && fitsCurrentBox) return;
+    if (pureAppend && state.lastHeight >= max) {
+      const nextOverflow = prompt.scrollHeight > max ? "auto" : state.lastOverflow;
+      if (state.lastOverflow !== nextOverflow) {
+        style.overflowY = nextOverflow;
+        state.lastOverflow = nextOverflow;
+      }
+      return;
+    }
+    if (pureAppend && fitsCurrentBox) return;
+  }
   style.height = "auto";
   const content = prompt.scrollHeight || min;
-  style.height = `${Math.min(max, Math.max(min, content))}px`;
-  style.overflowY = content > max ? "auto" : "hidden";
+  const nextHeight = Math.min(max, Math.max(min, content));
+  const nextOverflow = content > max ? "auto" : "hidden";
+  style.height = `${nextHeight}px`;
+  if (!state || state.lastOverflow !== nextOverflow) style.overflowY = nextOverflow;
+  if (state) {
+    state.lastHeight = nextHeight;
+    state.lastOverflow = nextOverflow;
+  } else {
+    promptAutosizeState.set(prompt, { lastValue: value, lastHeight: nextHeight, lastOverflow: nextOverflow });
+  }
 }
 
 /**
@@ -431,24 +459,30 @@ export function renderSelectionActionChips(
     onClick: () => submitPrompt(),
   });
 
+  const hasNonWhitespace = (val: string): boolean => {
+    if (val.length === 0) return false;
+    const c = val.charCodeAt(0);
+    if ((c >= 33 && c <= 126) || (c >= 0xac00 && c <= 0xd7a3) || (c >= 0x3131 && c <= 0x318e)) return true;
+    return val.trim().length > 0;
+  };
   const syncSendState = (): void => {
-    const isArchMode = isArchetypeDrawer(drawerMode);
-    const empty = prompt.value.trim().length === 0;
-    const canSubmitWithoutText = isArchMode;
-    send.classList?.toggle?.("is-empty", empty && !canSubmitWithoutText);
-    send.disabled = !aiReady || (empty && !canSubmitWithoutText);
     const activeArch = isArchetypeDrawer(drawerMode) ? activeArchetypeInfo(drawerMode) : null;
-    send.setAttribute(
-      "title",
-      !aiReady
-        ? "AI 연결 후 실행할 수 있어요"
-        : activeArch
-          ? `${activeArch.icon} ${activeArch.label} 상세 프롬프트로 AI 실행 (Enter)`
-          : empty
-            ? "할 일을 적으면 실행할 수 있어요 (Enter)"
-            : aiPreset.title,
-    );
-    prompt.setAttribute("placeholder", defaultPlaceholder());
+    const empty = !hasNonWhitespace(prompt.value);
+    const canSubmitWithoutText = activeArch !== null;
+    const isEmptyVisual = empty && !canSubmitWithoutText;
+    send.classList?.toggle?.("is-empty", isEmptyVisual);
+    const nextDisabled = !aiReady || isEmptyVisual;
+    if (send.disabled !== nextDisabled) send.disabled = nextDisabled;
+    const nextTitle = !aiReady
+      ? "AI 연결 후 실행할 수 있어요"
+      : activeArch
+        ? `${activeArch.icon} ${activeArch.label} 상세 프롬프트로 AI 실행 (Enter)`
+        : empty
+          ? "할 일을 적으면 실행할 수 있어요 (Enter)"
+          : aiPreset.title;
+    if (sourceAttributeOf(send, "title") !== nextTitle) send.setAttribute("title", nextTitle);
+    const nextPlaceholder = defaultPlaceholder();
+    if (sourceAttributeOf(prompt, "placeholder") !== nextPlaceholder) prompt.setAttribute("placeholder", nextPlaceholder);
   };
 
   const dismiss = (): void => {

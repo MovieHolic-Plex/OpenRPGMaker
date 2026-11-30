@@ -179,6 +179,7 @@ export interface EditorState {
   // 붙여넣기 미리보기 모드 — 클립보드 고스트가 커서를 추종하고 클릭으로 확정.
   pastePreview: { x: number; y: number } | null;
   showGrid: boolean;
+  showPortalBadges: boolean;
   showLayoutBboxes: boolean;
   /** Prototype WFC fill is running on the worker. */
   wfcBusy: boolean;
@@ -269,6 +270,7 @@ class EditorStateStore {
     clipboard: null,
     pastePreview: null,
     showGrid: true,
+    showPortalBadges: true,
     showLayoutBboxes: false,
     wfcBusy: false,
     wfcSerial: 0,
@@ -416,6 +418,7 @@ const EVENT_EDITOR_IGNORED_KEYS: ReadonlySet<keyof EditorState> = new Set<keyof 
   ...CANVAS_OVERLAY_EDITOR_KEYS,
   "zoom",
   "showGrid",
+  "showPortalBadges",
   "showLayoutBboxes",
   "selectedTile",
   "activePaletteStamp",

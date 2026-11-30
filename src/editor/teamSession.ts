@@ -61,7 +61,10 @@ export function startTeamSession(): void {
     Object.assign(link.style, { color: '#596c50', fontWeight: '600', whiteSpace: 'nowrap', textDecoration: 'none' });
     link.textContent = '팀 관리 ↗'; bar.append(link);
   }
-  if (TEAM_COLLAB_ENABLED) document.body.append(bar);
+  if (TEAM_COLLAB_ENABLED) {
+    document.body.append(bar);
+    document.body.classList.add('has-team-session-bar');
+  }
   syncTeamReadOnlyUi();
   const poll = async () => {
     if (running) return;

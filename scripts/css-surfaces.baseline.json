@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T13:59:39.305Z",
+  "generatedAt": "2026-11-30T18:06:18.034Z",
   "counts": {
     "tokens": {
       "important": 0,
@@ -838,13 +838,16 @@
     "R2|database/tabs-b-assistant-panel/01-legacy-preview-panel.css|.ai-preview-status|ai-preview-status",
     "R2|database/tabs-b-assistant-panel/01-legacy-preview-panel.css|.ai-preview-validation-details summary|ai-preview-validation-details",
     "R2|database/tabs-b-assistant-panel/01-legacy-preview-panel.css|.ai-preview-validation-details|ai-preview-validation-details",
-    "R2|database/tabs-b-assistant-panel/01-legacy-preview-panel.css|body:has(.database-modal-backdrop:not(.is-parked)) .right-panel|right-panel",
     "R2|database/tabs-b-assistant-panel/01-legacy-preview-panel.css|body:has(.right-panel) .ai-assistant-panel|right-panel",
+    "R2|database/tabs-b-assistant-panel/01-legacy-preview-panel.css|body:has(> .database-modal-backdrop:not(.is-parked)) .right-panel|right-panel",
+    "R2|database/tabs-b-assistant-panel/02-chat-dock.css|.ai-activity-view|ai-activity-view",
     "R2|database/tabs-b-assistant-panel/02-chat-dock.css|.ai-authoring-example-chip:hover|ai-authoring-example-chip",
     "R2|database/tabs-b-assistant-panel/02-chat-dock.css|.ai-authoring-example-chips|ai-authoring-example-chips",
     "R2|database/tabs-b-assistant-panel/02-chat-dock.css|.ai-authoring-example-chip|ai-authoring-example-chip",
     "R2|database/tabs-b-assistant-panel/02-chat-dock.css|.ai-authoring-examples-title|ai-authoring-examples-title",
     "R2|database/tabs-b-assistant-panel/02-chat-dock.css|.ai-authoring-examples|ai-authoring-examples",
+    "R2|database/tabs-b-assistant-panel/02-chat-dock.css|.ai-canvas-activity|ai-canvas-activity",
+    "R2|database/tabs-b-assistant-panel/02-chat-dock.css|.ai-canvas-progress|ai-canvas-progress",
     "R2|database/tabs-b-assistant-panel/02-chat-dock.css|.ai-chat-panel.chat-dock-float.is-collapsed > .ai-collapsed-restore|ai-collapsed-restore",
     "R2|database/tabs-b-assistant-panel/02-chat-dock.css|.ai-next-steps-list|ai-next-steps-list",
     "R2|database/tabs-b-assistant-panel/03-three-tier-ia.css|.ai-action-zone:empty|ai-action-zone",

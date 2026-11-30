@@ -56,7 +56,16 @@ export function createAiWorkspace(options: {
     starterButtons.push(button); starter.append(button);
   }
   body.prepend(starter);
-  const syncDraft = () => starterButtons.forEach(button => button.disabled = Boolean(options.input.value.trim()));
+  let lastHasDraft: boolean | null = null;
+  const syncDraft = () => {
+    const val = options.input.value;
+    const c = val.length > 0 ? val.charCodeAt(0) : 0;
+    const hasDraft = val.length > 0
+      && ((c >= 33 && c <= 126) || (c >= 0xac00 && c <= 0xd7a3) || (c >= 0x3131 && c <= 0x318e) || val.trim().length > 0);
+    if (lastHasDraft === hasDraft) return;
+    lastHasDraft = hasDraft;
+    starterButtons.forEach(button => { button.disabled = hasDraft; });
+  };
   options.input.addEventListener("input", syncDraft); syncDraft();
   const sync = () => {
     const count = team.root.querySelectorAll('[data-testid="ai-team-member"]').length;

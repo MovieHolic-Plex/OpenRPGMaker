@@ -22,6 +22,15 @@ type CompiledTemplate = {
   readonly target: string;
 };
 
+type TemplateEntry = {
+  readonly key: string;
+  readonly target: string;
+  readonly weight: number;
+  readonly fixedHangul: number;
+  readonly requiredLiteral: string;
+  compiled: CompiledTemplate | null;
+};
+
 export type ScopedTranslation = { readonly selector: string; readonly target: string };
 
 export type Translator = {
@@ -87,14 +96,39 @@ export type TranslatorOptions = {
   readonly joinSeparators?: Readonly<Partial<Record<(typeof SEGMENT_SEPARATORS)[number], string>>>;
 };
 
+function createTemplateEntry(key: string, target: string): TemplateEntry {
+  const fixed = key.replace(PLACEHOLDER, "");
+  let longestLiteral = "";
+  let last = 0;
+  for (const match of key.matchAll(PLACEHOLDER)) {
+    const piece = key.slice(last, match.index);
+    if (piece.length > longestLiteral.length) longestLiteral = piece;
+    last = (match.index ?? 0) + match[0].length;
+  }
+  const trailing = key.slice(last);
+  if (trailing.length > longestLiteral.length) longestLiteral = trailing;
+  return {
+    key,
+    target,
+    weight: fixed.length,
+    fixedHangul: hangulCount(fixed),
+    requiredLiteral: longestLiteral,
+    compiled: null,
+  };
+}
+
+function getCompiledTemplate(entry: TemplateEntry): CompiledTemplate {
+  if (!entry.compiled) entry.compiled = compileTemplate(entry.key, entry.target);
+  return entry.compiled;
+}
+
 export function createTranslator(catalog: Catalog, options: TranslatorOptions = {}): Translator {
   const pluralRules = new Intl.PluralRules(options.locale ?? "en");
   const joinSeparators = options.joinSeparators ?? {};
   const exact = new Map<string, string>();
-  const byHead = new Map<string, string[]>();
-  const byTail = new Map<string, string[]>();
-  const loose: string[] = [];
-  const compiled = new Map<string, CompiledTemplate>();
+  const byHead = new Map<string, TemplateEntry[]>();
+  const byTail = new Map<string, TemplateEntry[]>();
+  const loose: TemplateEntry[] = [];
 
   const scopedEntries = new Map<string, ScopedTranslation[]>();
   const dataNames = new Map<string, string>();
@@ -103,9 +137,10 @@ export function createTranslator(catalog: Catalog, options: TranslatorOptions = 
     if (typeof target !== "string" || target.length === 0) continue;
     const scopedKey = SCOPED_KEY.exec(source);
     if (scopedKey) {
-      const list = scopedEntries.get(normalizeSource(scopedKey[2])) ?? [];
+      const normalized = normalizeSource(scopedKey[2]);
+      const list = scopedEntries.get(normalized) ?? [];
       list.push({ selector: scopedKey[1], target });
-      scopedEntries.set(normalizeSource(scopedKey[2]), list);
+      scopedEntries.set(normalized, list);
       continue;
     }
     const dataKey = DATA_KEY.exec(source);
@@ -118,19 +153,22 @@ export function createTranslator(catalog: Catalog, options: TranslatorOptions = 
       exact.set(key, target);
       continue;
     }
-    const head = key.slice(0, key.search(PLACEHOLDER));
+    const firstIdx = key.search(PLACEHOLDER);
+    if (firstIdx < 0) {
+      exact.set(key, target);
+      continue;
+    }
+    const head = key.slice(0, firstIdx);
     const tailStart = [...key.matchAll(PLACEHOLDER)].pop();
     const tail = tailStart ? key.slice((tailStart.index ?? 0) + tailStart[0].length) : "";
-    if (tailStart === undefined) {
-      exact.set(key, target);
-    } else if (head.length >= BUCKET_CHARS) {
-      push(byHead, head.slice(0, BUCKET_CHARS), key);
+    const entry = createTemplateEntry(key, target);
+    if (head.length >= BUCKET_CHARS) {
+      push(byHead, head.slice(0, BUCKET_CHARS), entry);
     } else if (tail.length >= BUCKET_CHARS) {
-      push(byTail, tail.slice(-BUCKET_CHARS), key);
+      push(byTail, tail.slice(-BUCKET_CHARS), entry);
     } else {
-      loose.push(key);
+      loose.push(entry);
     }
-    compiled.set(key, compileTemplate(key, target));
   }
 
   for (const [name, target] of dataNames) if (!exact.has(name)) exact.set(name, target);
@@ -138,24 +176,28 @@ export function createTranslator(catalog: Catalog, options: TranslatorOptions = 
   const translateExact = (text: string): string | null => exact.get(text) ?? null;
 
   const translateTemplate = (text: string): string | null => {
-    const candidates = [
-      ...(byHead.get(text.slice(0, BUCKET_CHARS)) ?? []),
-      ...(byTail.get(text.slice(-BUCKET_CHARS)) ?? []),
-      ...loose,
-    ];
     // 고정부가 가장 긴 템플릿이 가장 구체적이다 — "{0}개" 보다 "맵 {0}개" 가 먼저.
-    let best: { template: CompiledTemplate; values: string[]; weight: number; fixedHangul: number } | null = null;
-    for (const key of candidates) {
-      const template = compiled.get(key);
-      if (!template) continue;
-      const match = template.pattern.exec(text);
-      if (!match) continue;
-      const weight = key.replace(PLACEHOLDER, "").length;
-      if (best && best.weight >= weight) continue;
-      best = { template, values: match.slice(1), weight, fixedHangul: hangulCount(key.replace(PLACEHOLDER, "")) };
-    }
+    type BestMatch = { template: CompiledTemplate; values: string[]; weight: number; fixedHangul: number };
+    const scan = (bucket: readonly TemplateEntry[] | undefined, current: BestMatch | null): BestMatch | null => {
+      if (!bucket) return current;
+      let next = current;
+      for (let i = 0; i < bucket.length; i += 1) {
+        const entry = bucket[i]!;
+        if (next && next.weight >= entry.weight) continue;
+        if (entry.requiredLiteral.length > 0 && !text.includes(entry.requiredLiteral)) continue;
+        const template = getCompiledTemplate(entry);
+        const match = template.pattern.exec(text);
+        if (!match) continue;
+        next = { template, values: match.slice(1), weight: entry.weight, fixedHangul: entry.fixedHangul };
+      }
+      return next;
+    };
+    let best: BestMatch | null = null;
+    best = scan(byHead.get(text.slice(0, BUCKET_CHARS)), best);
+    best = scan(byTail.get(text.slice(-BUCKET_CHARS)), best);
+    best = scan(loose, best);
     if (!best) return null;
-    const { template, values } = best;
+    const { template, values, fixedHangul } = best;
     // 인자는 정확 일치, 안 되면 「칠하기 · 9개」 같은 조각 이은 라벨로 번역한다.
     const filled = values.map((value) => {
       if (!containsHangul(value)) return value;
@@ -165,7 +207,7 @@ export function createTranslator(catalog: Catalog, options: TranslatorOptions = 
     // 동적 자리에 남는 한국어가 고정부 한국어보다 많으면 짧은 템플릿이 긴 문장을 잘못 잡은 것이다
     // ("{0} 용어" ← "타일 팔레트와 맵 트리 · 쉬운 용어"). 반쯤 번역보다 원문 그대로가 낫다.
     const leftover = filled.reduce((sum, value) => sum + hangulCount(value), 0);
-    if (leftover >= best.fixedHangul && leftover > 0) return null;
+    if (leftover >= fixedHangul && leftover > 0) return null;
     const valueOf = (index: string): string | null => {
       const slot = template.order.indexOf(Number(index));
       return slot < 0 ? null : (filled[slot] ?? "");
@@ -203,7 +245,10 @@ export function createTranslator(catalog: Catalog, options: TranslatorOptions = 
     const splitSource = masked.includes(separator) ? masked : text;
     let changed = false;
     const parts = splitAt(text, splitSource, separator).map((part) => {
-      const hit = translatePiece(part) ?? translateSegments(part);
+      let hit = translatePiece(part);
+      if (hit === null && SEGMENT_SEPARATORS.some((candidate) => part.includes(candidate))) {
+        hit = translateSegments(part);
+      }
       if (hit !== null) changed = true;
       return hit ?? part;
     });
@@ -251,7 +296,7 @@ function splitAt(text: string, positions: string, separator: string): string[] {
   return parts;
 }
 
-function push(map: Map<string, string[]>, key: string, value: string): void {
+function push<T>(map: Map<string, T[]>, key: string, value: T): void {
   const list = map.get(key);
   if (list) list.push(value);
   else map.set(key, [value]);

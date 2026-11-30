@@ -8,6 +8,8 @@
 import type { Project } from "@/project/types";
 import { assetsJsonPieces, sharedDictionaryJsonPieces, stringifyAssets, stringifySharedDictionary } from "@/project/io/sharedDictionaryJson";
 import { pendingLazyBundledTilesetIds, preloadPendingLazyBundledTilesets } from "@/project/bundledTilesetDiff";
+import { isPendingLazyTileset } from "@/project/bundledTilesetLazy";
+import { hasPendingDefaultTilesets, pendingDefaultTilesetBuilder } from "@/project/defaults/lazyDefaultTilesets";
 import { jsonContentDigest, primeSharedEntryDigests, trustSharedProjectEntries, withTrustedSharedEntries } from "@/project/persistence/core/contentDigest";
 import { seedBundledTilesetDigests } from "@/project/bundledTilesetDigests";
 import { sha256HexPiecesSliced } from "@/util/sha256";
@@ -108,12 +110,17 @@ function heavyJsonPieces(key: PiHeavyProjectKey, value: object): Iterable<string
   return [JSON.stringify(value)];
 }
 
-function heavyHash(key: PiHeavyProjectKey, value: object): Promise<string | null> {
+function heavyHash(
+  key: PiHeavyProjectKey,
+  value: object,
+  yieldNow: () => Promise<void> = yieldToTask,
+  options?: { readonly skipBundledSeed?: boolean },
+): Promise<string | null> {
   const inflight = inflightByValue.get(value);
   if (inflight) return inflight;
   const run = (queueByKey.get(key) ?? Promise.resolve()).then(() => {
     const memo = hashMemo.get(value);
-    return memo ?? computeHeavyHash(key, value);
+    return memo ?? computeHeavyHash(key, value, yieldNow, options);
   });
   const settled = run.catch(() => undefined);
   queueByKey.set(key, settled);
@@ -125,14 +132,38 @@ function heavyHash(key: PiHeavyProjectKey, value: object): Promise<string | null
   return run;
 }
 
-async function computeHeavyHash(key: PiHeavyProjectKey, value: object): Promise<string | null> {
+async function seedBundledTilesetsSliced(
+  tilesets: Record<string, unknown>,
+  yieldNow: () => Promise<void>,
+): Promise<void> {
+  const hasPending = hasPendingDefaultTilesets(tilesets);
+  const now = () => (typeof performance !== "undefined" ? performance.now() : Date.now());
+  let sliceStart = now();
+  for (const id of Object.keys(tilesets)) {
+    if (hasPending && pendingDefaultTilesetBuilder(tilesets, id)) continue;
+    const entry = tilesets[id];
+    if (!entry || typeof entry !== "object" || isPendingLazyTileset(entry)) continue;
+    seedBundledTilesetDigests({ tilesets: { [id]: entry } as Project["tilesets"] });
+    if (now() - sliceStart >= 12) {
+      await yieldNow();
+      sliceStart = now();
+    }
+  }
+}
+
+async function computeHeavyHash(
+  key: PiHeavyProjectKey,
+  value: object,
+  yieldNow: () => Promise<void> = yieldToTask,
+  options?: { readonly skipBundledSeed?: boolean },
+): Promise<string | null> {
   // 타일셋·업로드 자산 항목은 제자리에서 고치지 않는다(projectClone 계약) — 공유 항목을 믿고 요약한다.
-  // 번들 정의와 값이 같은 타일셋 항목은 구운 요약을 심는다(조수 세션과 같은 길, bundledTilesetDigests.ts) — 2026-11-26 실측: 빈 새 프로젝트에서
-  // 이 요약이 타일셋 74MiB 를 처음부터 훑어 4.6s 였다. 심은 요약은 믿음 안에서만 쓰인다.
-  // 항목 요약은 하나씩 양보하며 미리 만든다(믿은 항목은 그대로 지난다) — 아래 사전 요약이 한 덩어리로 7천만 자를 훑지 않게.
-  if (key === "tilesets") await primeSharedEntryDigests({ tilesets: value }, yieldToTask);
-  if (key === "assets") await primeSharedEntryDigests({ assets: value }, yieldToTask);
-  if (key === "tilesets") seedBundledTilesetDigests({ tilesets: value as Project["tilesets"] });
+  // 포그라운드 전송(planHeavyWire)에서는 구운 번들 요약을 primeSharedEntryDigests 보다 **먼저** 심어 총 대기 시간을 줄인다.
+  // 반면 추측성 백그라운드 예열(warmHeavyWire, skipBundledSeed: true)에서는 분할 불가능한 bundledTilesetById() 동기 생성(400~600ms)을
+  // 피하고 primeSharedEntryDigests 의 6ms 슬라이스만으로 같은 요약을 계산해 프레임 드롭·입력 렉을 없앤다.
+  if (key === "tilesets" && !options?.skipBundledSeed) await seedBundledTilesetsSliced(value as Record<string, unknown>, yieldNow);
+  if (key === "tilesets") await primeSharedEntryDigests({ tilesets: value }, yieldNow);
+  if (key === "assets") await primeSharedEntryDigests({ assets: value }, yieldNow);
   const digest = withTrustedSharedEntries(() => {
     const token = jsonContentDigest(value);
     if (key === "tilesets") trustSharedProjectEntries({ tilesets: value });
@@ -143,7 +174,7 @@ async function computeHeavyHash(key: PiHeavyProjectKey, value: object): Promise<
     const known = recallHash(key, digest);
     if (known !== undefined) return known;
   }
-  const { hex: hash, length } = await sha256HexPiecesSliced(heavyJsonPieces(key, value), yieldToTask);
+  const { hex: hash, length } = await sha256HexPiecesSliced(heavyJsonPieces(key, value), yieldNow);
   if (length < MIN_HEAVY_BYTES) return null;
   if (digest !== undefined) rememberHash(key, digest, hash);
   return hash;
@@ -180,19 +211,33 @@ export async function planHeavyWire<T extends { project: Project }>(request: T):
  * 키마다 따로 예약해 한가한 조각 하나가 키 하나만 맡는다. 결과는 위 기억(hashMemo·recentByKey)에만 남고, 그 사이 내용이 바뀌면
  * 턴이 요약 대조로 알아채 다시 만든다 — 미리 만든 값이 틀린 해시로 쓰일 수 없다.
  */
-export function warmHeavyWire(getProject: () => Project, schedule: (run: () => void) => void): void {
-  if (typeof crypto === "undefined" || !crypto.subtle) return;
+export function warmHeavyWire(
+  getProject: () => Project,
+  schedule: (run: () => void) => void,
+  options?: { readonly yieldNow?: () => Promise<void>; readonly onDone?: () => void },
+): void {
+  if (typeof crypto === "undefined" || !crypto.subtle) {
+    options?.onDone?.();
+    return;
+  }
+  const yieldNow = options?.yieldNow ?? yieldToTask;
   const step = (index: number): void => {
     const key = PI_HEAVY_PROJECT_KEYS[index];
-    if (!key) return;
+    if (!key) {
+      options?.onDone?.();
+      return;
+    }
     schedule(() => {
       const value = (getProject() as unknown as Record<string, unknown>)[key];
       const next = () => step(index + 1);
       if (!value || typeof value !== "object" || hashMemo.has(value)) { next(); return; }
-      // 지연 번들 타일셋이 남았으면 미리 만들지 않는다 — 글을 만들면 모든 정의를 읽고 되돌린다(로드가 아낀 것을 한가할 때 다시 쓴다).
+      // 지연 번들 타일셋(diff 지연 또는 기본 타일셋 지연)이 남았으면 미리 만들지 않는다 — 글을 만들면 모든 정의를 읽고 되돌린다(로드가 아낀 것을 한가할 때 다시 쓴다).
       // 첫 조수 턴(planHeavyWire)이 정의를 비동기로 읽고 만든다.
-      if (key === "tilesets" && pendingLazyBundledTilesetIds(value as Record<string, unknown>).length > 0) { next(); return; }
-      void heavyHash(key, value).then((made) => { if (made) hashMemo.set(value, made); }, () => undefined).finally(next);
+      if (
+        key === "tilesets"
+        && (hasPendingDefaultTilesets(value) || pendingLazyBundledTilesetIds(value as Record<string, unknown>).length > 0)
+      ) { next(); return; }
+      void heavyHash(key, value, yieldNow, { skipBundledSeed: true }).then((made) => { if (made) hashMemo.set(value, made); }, () => undefined).finally(next);
     });
   };
   step(0);

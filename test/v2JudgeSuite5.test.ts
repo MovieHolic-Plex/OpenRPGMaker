@@ -27,7 +27,7 @@ import type { StorePackManifest } from "@/assetStore/format";
 import { runToolAsync } from "@/editor/tools/asyncToolRunner";
 import { createEmptyToolProject } from "@/editor/tools/emptyProject";
 import { isolateTimers } from "./mergedTeardown";
-import { declared } from "./support/declare";
+import { declared, wholeGame } from "./support/declare";
 import { findNpcGraphicMatches } from "@/assets/charsetQuery";
 import { lookMismatches, pristineFantasyHero, titleBackdropMismatch } from "@/ai/v2/judge/lookChecks";
 import { charsetFrameIndex } from "@/assets/easyrpgRtp";
@@ -64,14 +64,14 @@ describe("gameChecks", () => {
     describe("story ESC menu (J39)", () => {
       it("a non-combat game start gets the story menu; a battle game keeps the default", () => {
         const story = createBlankProject() as Project;
-        expect(applyStorySetupDefaults(story, "폐업 직전 장난감 가게 회상 스토리 게임")).toContain("ESC 메뉴 이야기용");
+        expect(applyStorySetupDefaults(story, wholeGame("폐업 직전 장난감 가게 회상 스토리 게임", { genre: "recall" }))).toContain("ESC 메뉴 이야기용");
         const commands = fieldMenu(story)!.entries.map((e) => e.command);
         expect(commands).not.toContain("skills");
         expect(commands).not.toContain("equipment");
         expect(commands).toContain("save");
 
         const battle = createBlankProject() as Project;
-        applyStorySetupDefaults(battle, "보스와 전투가 있는 게임");
+        applyStorySetupDefaults(battle, wholeGame("보스와 전투가 있는 게임", { foes: true, boss: true }));
         expect(battle.meta.oprnFieldMenu).toBeUndefined();
       });
 

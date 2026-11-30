@@ -195,6 +195,18 @@
 .tile-section-settings[aria-expanded="true"] { color: var(--text-1); }
 .tile-section-settings[aria-expanded="true"] .tile-section-chevron { transform: rotate(180deg); }
 .tile-section-settings[hidden], .tile-brush-settings[hidden] { display: none; }
+.tile-section-portal-toggle.is-active {
+  background: var(--accent-muted);
+  color: var(--accent);
+}
+.tile-section-portal-toggle.is-active:hover {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--accent);
+}
+.tile-section-portal-toggle-arrow {
+  font-size: 12px;
+  line-height: 1;
+}
 .tile-view-filters { display: flex; flex-direction: column; gap: 4px; flex: none; padding: 0 2px 4px; }
 .tile-view-filters > .tile-section-settings { align-self: flex-start; }
 .tile-view-filters[hidden] { display: none; }

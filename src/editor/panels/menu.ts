@@ -5,6 +5,7 @@ import { openLeftDrawer, toggleLeftColumn } from "./leftColumnDrawer";
 import { openMapPropertiesDialog } from "./mapPropertiesDialog";
 import { toggleWorldBoard } from "./worldBoardModal";
 import { FLOATING_MAP_SWITCHER_OPEN_EVENT, FLOATING_MINIMAP_TOGGLE_EVENT, FLOATING_MOOD_POPOVER_OPEN_EVENT, isFloatingMinimapShown } from "./floatingMinimapHud";
+import { isCanvasPortalBadgesShown, toggleCanvasPortalBadges } from "./canvasPortalBadges";
 import { isTextEditingElement } from "@/editor/hotkeys";
 import { hasOpenModalLayer } from "@/editor/ui/modalStack";
 import { captureFocus, restoreFocus } from "./sidebarFocus";
@@ -54,7 +55,7 @@ import {
 import { openPublishingDialog } from "./publishingDialog";
 import { createWebPlayerExportPackage, webExportFileName } from "@/project/webExport";
 import { installDelayedTooltips } from "@/editor/delayedTooltipRollout";
-import { store, type AutoSaveState } from "@/project/store";
+import { isTileCellChange, store, type AutoSaveState } from "@/project/store";
 import type { Project } from "@/project/types";
 import { downloadBlob } from "@/util/downloadBlob";
 import { clearChildren, el } from "@/util/dom";
@@ -363,13 +364,16 @@ function renderStatusStrip(): HTMLElement {
   const paintTool = (): void => {
     const next = toolLabel(editorState.get().tool);
     if (tool.textContent !== next) tool.textContent = next;
-    tool.title = `지금 도구: ${next}`;
+    const nextTitle = `지금 도구: ${next}`;
+    if (tool.title !== nextTitle) tool.title = nextTitle;
   };
   const paintSave = (state: AutoSaveState): void => {
     const next = autosaveStripText(state);
     if (save.textContent !== next) save.textContent = next;
-    save.title = autosaveStatusText(state);
-    save.dataset.autosaveKind = isSessionNotPersisted(state) ? "unsaved-session" : state.kind;
+    const nextTitle = autosaveStatusText(state);
+    if (save.title !== nextTitle) save.title = nextTitle;
+    const nextKind = isSessionNotPersisted(state) ? "unsaved-session" : state.kind;
+    if (save.dataset.autosaveKind !== nextKind) save.dataset.autosaveKind = nextKind;
   };
   paintTool();
   paintSave(store.getAutoSaveState());
@@ -402,11 +406,15 @@ function renderMapCrumb(topbar: HTMLElement): HTMLElement {
   const paint = (): void => {
     const next = currentMapName();
     if (name && name.textContent !== next) name.textContent = next;
-    crumb.title = `${t("현재 맵")}: ${next}`;
+    const nextTitle = `${t("현재 맵")}: ${next}`;
+    if (crumb.title !== nextTitle) crumb.title = nextTitle;
   };
   paint();
   const offState = editorState.subscribe(paint);
-  const offStore = store.subscribe(paint);
+  const offStore = store.subscribe((_project, change) => {
+    if (isTileCellChange(change)) return;
+    paint();
+  });
   disposeMapCrumb = () => { offState(); offStore(); };
   return crumb;
 }
@@ -422,6 +430,7 @@ function mapMenuCommands(): readonly MenuCommand[] {
     { kind: "separator" },
     item(t("맵 바꾸기…"), "menu-map-switch", () => window.dispatchEvent(new Event(FLOATING_MAP_SWITCHER_OPEN_EVENT)), "map"),
     item(isFloatingMinimapShown() ? t("미니맵 숨기기") : t("미니맵 보기"), "menu-map-minimap", () => window.dispatchEvent(new Event(FLOATING_MINIMAP_TOGGLE_EVENT))),
+    item(isCanvasPortalBadgesShown() ? t("포털 배지 숨기기") : t("포털 배지 보기"), "menu-map-portal-badges", () => { toggleCanvasPortalBadges(); }),
   ];
 }
 
@@ -455,7 +464,8 @@ export function projectCrumbLabel(full: string): string {
  */
 function watchProjectMenuLabel(button: HTMLElement): () => void {
   let shown = projectMenuLabel();
-  return store.subscribe(() => {
+  return store.subscribe((_project, change) => {
+    if (isTileCellChange(change)) return;
     const next = projectMenuLabel();
     if (next === shown || !button.isConnected) return;
     shown = next;

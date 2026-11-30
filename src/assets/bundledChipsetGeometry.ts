@@ -11,6 +11,7 @@ import murimWuxiaSheet from "./murimWuxiaSheet.json" with { type: "json" };
 import skyIslandSheet from "./skyIslandSheet.json" with { type: "json" };
 import beodeulWavePlacesSheet from "./beodeulWavePlacesSheet.json" with { type: "json" };
 import steampunkCitySheet from "./steampunkCitySheet.json" with { type: "json" };
+import cyberpunkCitySheet from "./cyberpunkCitySheet.json" with { type: "json" };
 import modernCampusSheet from "./modernCampusSheet.json" with { type: "json" };
 import sfStationSheet from "./sfStationSheet.json" with { type: "json" };
 import wastelandRuinsSheet from "./wastelandRuinsSheet.json" with { type: "json" };
@@ -90,6 +91,7 @@ export function bundledChipsetTilesPerRow(key: string): number {
   if (key === "tex_sky_island") return skyIslandSheet.tilesPerRow;
   if (key === "tex_beodeul_wave_places") return beodeulWavePlacesSheet.tilesPerRow;
   if (key === "tex_steampunk_city") return steampunkCitySheet.tilesPerRow;
+  if (key === "tex_cyberpunk_city") return cyberpunkCitySheet.tilesPerRow;
   if (key === "tex_modern_campus") return modernCampusSheet.tilesPerRow;
   if (key === "tex_sf_station") return sfStationSheet.tilesPerRow;
   if (key === "tex_wasteland_ruins") return wastelandRuinsSheet.tilesPerRow;

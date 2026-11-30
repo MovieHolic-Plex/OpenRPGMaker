@@ -93,7 +93,7 @@ v2 는 같은 실행기 위에서 역할을 나눈다.
 4. **쓰기 요청·직행 턴은 부를 때마다 읽는다** — `turn.writeRequest()`·`direct()` 가 선언 뒤 바뀐다(질문 선언이면 «아무것도 안 바뀜» 재촉이 없다).
 5. **검토자의 소리만 문구(6.11)** 는 선언의 `scope audio` 를 읽는다.
 
-아직 남은 낱말 표(이 선언을 읽지 않고 요청 글을 본다 — 다음 PR 에서 지운다): `request/scope.ts` `audio.ts` `combat.ts` `place.ts` `genre.ts` `asks.ts` 의 단어 상수, `toolGroups.ts` 묶음의 `words`, `topics.ts TOPIC_WORDS`, `text.ts maskNames`,  요청 뼈대(`loop/requestSkeleton.ts`).
+**요청 낱말 표를 지웠다 (2026-12-01, 하네스 걷기 §10 1번 3부).** 선언이 들어선 뒤 아무도 읽지 않던 `request/` 의 낱말 상수와 판정 함수 약 70개를 지웠다 — `audio.ts`(음악·효과음 낱말과 `audioAsk` — 이제 `AudioAsk` 모양만 남고 값은 선언의 `audio` 에서 온다), `topics.ts TOPIC_WORDS`·`gameTopics`, `toolGroups.ts` 묶음마다의 `words`, `scope.ts`·`asks.ts`·`combat.ts`·`place.ts`·`genre.ts` 의 쓰이지 않던 단어 상수(`LINK_MAPS_WORDS` `ENDING_WORK_WORDS` `QUEST_WORDS` `STATE_WORDS` `HORROR_WORDS` `BATTLE_TOOL_WORDS` …), `text.ts maskNames`·`clauses`. 아래 옛 절에 나오는 이 이름들은 그때의 기록이다. 아직 남은 낱말(다음 PR — §10 5–7·9번): 장르·세계 표(`genre.ts` `world.ts`, 청사진 칸으로), `place.ts` 던전 쪽·작은 방, `scope.ts asksToContinue`·`isEscapeBlueprint`, 요청 뼈대(`loop/requestSkeleton.ts`).
 
 증거(모델 없음): 시험 aiV2TurnDeclaration 계약 — 선언 없음 → edit 기본, 선언별 범위·도구 묶음·카드, 빈 프로젝트 → 장소 짓기, continue → 할 일 되살림.
 
@@ -396,6 +396,7 @@ v2 장소 낱말이 village·dungeon·cave·interior 넷뿐이었고, 테마 구
 **장소 화풍·판은 모델이 고른다 — `spec.style` · `spec.preset` (2026-11-30, #5563).** 오너: «똑똑한 모델만 쓸 거라 정규식으로 고르지 않는다». 전에는 장소 이름·테마 낱말(「한양」「궁궐」「호그와트」「역 앞」「라멘」…)로 빌더·화풍·하위 배치를 골랐다(`builders/*` 의 `matches`·`namedVillageSpec`·지구 낱말 표).
 - `make_place`·`edit_place` 의 `spec.style` 은 enum(`place/placeStyles.ts` `PLACE_STYLES`): `fantasy`(기본 — 안 적으면 이것) · `joseon` · `kr-modern` · `jp-modern` · `wizarding` · `sengoku` · `modern` · `monster`, 그리고 구조값 `world:<세계>:<종류>`·`pool:<칩셋>`. 모르는 값은 거절 글로 목록을 돌려준다(`unknownPlaceStyle`).
 - `spec.preset` 은 화풍마다의 배치 id(`presetOf`, 모르는 id 는 `unknownPreset` 거절). 안 적으면 정해진 기본: joseon 은 종류에 따라 집·동굴·마을(이름 해시)/궁내, wizarding 은 대강당·안뜰, kr-modern 은 지구 `auto`·집 프로그램 apartment, jp-modern 은 상점가·집 1층.
+- kr-modern 거리의 가게는 `spec.features` 에 가게 이름을 그대로 쓴다(`KR_STREET_SHOPS` — 이름·목적 글을 낱말로 읽지 않는다, 2026-12-01; [modern-city](modern-city.md)).
 - 빌더는 이름을 읽지 않는다 — 화풍이 없으면 화풍 빌더(조선·마법 학교·한국 현대·몬스터 마을)는 받지 않는다. 거리·집의 기본 빌더는 일본 도시 그대로다.
 - 지시문: 늘 싣는 카드는 짧은 화풍 카드(`placeStyleCard` — id 만)다. 판 id 목록은 그 화풍을 처음 쓸 때 화풍 관문(`tools/context.ts` `styleGate`, 실패 아님)이 카드로 돌려준다. 한국·일본 현대 판 목록(`MODERN_KR_PRESETS_CARD`·`JP_CITY_PRESETS_CARD`)은 `read_specs{names:["street"]}` 에도 든다. `read_specs` 의 이름 목록에는 화풍 판 카드를 넣지 않는다(작은 일 도구 글 상한).
 - 마을 칩셋 풀(`villageChipsetPool.ts` `localizeVillagePoolSpec`)은 style·theme·`hints.theme`·`hints.kind` 가 모두 비었을 때만 건다 — 모델이 «해안 마을» 을 고르면 그대로 짓는다.
@@ -768,7 +769,7 @@ main 에서도 남쪽으로 이으면 같은 결함이 났다. 목적표 판의 
 | 열린 항목 | 그대로 열림 |
 | 막힌 항목 | **막힌 채로** — 시도 수·마지막 실패 글·부른 동사(`meta.tried`, 8개까지)·막힌 이유가 같이 온다 |
 | 막힌 항목인데 대상(묶인 맵·이벤트, 장소 열쇠의 맵, 항목 글의 맵·이벤트 id)이 막힌 뒤로 바뀜(`meta.targetFp`) | 다시 연다(시도 수는 새로 세고, 마지막 실패와 부른 동사는 재주입 글에 «already tried in an earlier turn: …» 으로 실린다) |
-| 막힌 항목인데 이번 요청이 그 항목을 짚음(항목 id · 확인이 찾는 이름 · 묶인 맵 이름) | 다시 연다 |
+| 막힌 항목인데 이번 요청 글이 그 이름을 말함 | 다시 열지 않는다(2026-12-01, §10 5번 — 요청 글에서 이름을 찾던 `namedByRequest` 를 지웠다). 조수가 `todo(op:"start")` 로 다시 연다 — 지시문의 «[Unfinished list from the previous run]» 줄이 그렇게 알린다 |
 | 화면 검수 항목 | 대상이 바뀌어도 열지 않는다 — 이번 턴 화면 검수가 장부로 다시 본다(요청이 짚으면 연다) |
 | 검토자·리드 항목(앞 턴의 보고를 두고 한 지적) | 뺀다 — 그 보고는 이제 없고 이번 턴 보고는 다시 검토한다 |
 
@@ -1018,7 +1019,7 @@ main 에서도 남쪽으로 이으면 같은 결함이 났다. 목적표 판의 
 
 ```
 요청 ─▶ [첫 호출 todo init 강제] ─▶ 항목 start → 동사 → done(기계 확인) ─┐
-          (Agent: tool_choice 이름 지정, 로컬 CLI: 목록 없이 쓰기 동사 → 되돌림 2번 → 요청 한 줄로 대신 init)
+          (Agent: tool_choice 이름 지정, 로컬 CLI: 목록 없이 쓰기 동사 → 되돌리지 않고 요청 한 줄로 대신 init — 2026-12-01 §10 5번)
                                                                           │ 모델이 멈춤(afterMain)
    ┌──────────────────────────────────────────────────────────────────────┘
    ▼
@@ -1069,7 +1070,7 @@ main 에서도 남쪽으로 이으면 같은 결함이 났다. 목적표 판의 
 - **갈고리(2026-10-30, 싼 모델 terra 기준 — `loop/hookStats.ts`, 발화마다 `v2.hook.<이름>` 상태, 끝 `v2.summary` data.hooks 에 수)**:
     | 갈고리 | 언제 | 무엇 | 발화 기록(`v2.hook.<이름>`) |
     |---|---|---|---|
-    | H1 요청 뼈대 | 목록 전 첫 호출 / init·자동 init 직후 | 뼈대 카드 / 덮이지 않은 확인 요소를 «요청 뼈대» gate 항목으로 | `skeleton_card` · `skeleton` |
+    | H1 요청 뼈대 | **지웠다**(2026-12-01, 하네스 걷기 §10 5번) | — | — |
     | H2 인자 검사 | 모든 동사 실행 전 / 거절 직후 | 빈 기본값 걷기·규칙 표 보정 또는 돌려보냄 / 같은 id 로 고쳐 다시 | `arg_fix` · `arg_reject` · `retry_fix` |
     | H3 다음 호출 | 고쳐도 거절된 쓰기 뒤 | «[다음 호출] 동사(뼈대)» + 다음 차례 그 동사 우선(SoftToolRequirement) | `next_call` · `prefer` |
     | H4 쓰기 직후 확인 | 쓰기 동사 성공 직후 | 묶인 항목 기계 확인 — ✓ 자동 닫음+다음 호출, ✗ 이유 | `auto_check` · `auto_done` |
@@ -1079,9 +1080,8 @@ main 에서도 남쪽으로 이으면 같은 결함이 났다. 목적표 판의 
     | H8 전략 바꾸기 | 같은 항목 같은 거절 두 번째 | 막지 않고 전략 글 한 번(그다음은 막힘) | `strategy` |
 
     모두 `options.v2` 가 있을 때만 걸린다 — 실행기 `getToolChoice` 우선은 v2 환경의 `preferToolNextTurn` 로만 서고, 문맥 정리는 `options.v2.stateCard` 가 있을 때만 돈다. v1·편집기 조수(옵션 v2 없음)는 그대로다.
-  - H1 요청 뼈대(`loop/requestSkeleton.ts`): 요청 글에서 낱말 규칙으로 필수 요소를 뽑는다 — 「X가 말을 걸/나타나/경고/맞이」→인물+대사, 「X를 만나/심문」·「X와 흥정/대화」→인물+대사, 「X와 싸우/X를 쓰러뜨리」→인물, 싸우·전투·몬스터·관장전→전투(보스·관장전·마왕 상대면 boss, «쓰러뜨린 뒤»류 지난 일은 뺀다), 엔딩→엔딩(«X로 돌아와» 맵), 「X를 주는/받는」→지급.
-    목록을 적기 전 호출에는 상태 카드로 뼈대를 보이고(`v2.hook.skeleton_card`), init(또는 자동 init) 뒤 모델 목록이 덮지 못한(같은 확인 종류+이름 맞음, 전투·엔딩은 종류만) 요소를 «요청 뼈대» 단계 gate 항목(열쇠 skeleton:…)으로 덧붙인다(`skeleton`). 다시 init 해 덮이면 그 항목은 뺀다.
-    장소·이동·합류·증거·갈림길·상자·다리·흥정처럼 이름을 모델이 정하거나 확인 종류가 없는 요소는 덧붙이지 않고 카드의 «잊지 말 것» 줄에만 둔다— 동료 합류는 이름(만나는·말 거는 인물)이 있으면 party_join 항목으로 덧붙인다.
+  - H1 요청 뼈대는 **지웠다**(2026-12-01, 하네스 걷기 §10 5번): 요청 글에서 낱말 규칙(「X가 말을 걸」·「X와 싸우」·싸우·전투·엔딩…)으로 필수 요소를 뽑아 목록 전 상태 카드로 보이고, init 뒤 모델 목록이 덮지 못한 요소를 «요청 뼈대» gate 항목으로 덧붙이던 것이다. 리드 계획(`turn/split.ts leadPlanMessages`)에 싣던 «Required elements extracted by the editor» 도 뺐다. 목록은 모델이 쓰고 판정자는 모델 목록만 본다. `loop/requestSkeleton.ts` 에는 장르 쪽이 쓰는 `withoutDeclinedFights` 하나만 남았다(§10 6·7번에서 지운다).
+  - 첫 쓰기 되돌림(`firstWriteBounces`)도 지웠다: 목록 없이 쓰기 동사를 부르면 되돌리지 않고 요청 한 줄 목록을 대신 적은 뒤 그대로 실행한다(`v2.todo.auto_init`). 첫 호출을 todo 로 이끄는 tool_choice(선언 뒤 게임 하나)는 그대로다.
   - H2 인자 검사·보정(`loop/argGuard.ts`, 감싸개가 모든 동사 실행 전에): 레지스트리 도구의 선택 칸 중 빈 글·빈 배열·null·잎이 다 기본값인 객체를 걷어 낸다(terra 는 스키마의 모든 칸을 기본값으로 채웠다 — patrol.directions:[]·graphic{…""}·members:[]·referencePurpose:"").
     규칙 표 `PRE_RULES`(도구 거절 글에서 뽑음): create_transfer_pair doorAt=출입구 칸 → 걸을 수 있는 쪽으로 doorAt=(x,y-1) 또는 출입구=(doorAt.x,doorAt.y+1), 둘 다 안 되면 doorAt 뺌 ·
     place_field_enemy 보초에 patrol 뺌 · upsert_troop 적이 비면 이름 맞는 적 하나(하나뿐일 때, 아니면 돌려보냄+후보) · 이벤트 id 가 그 맵에 없으면 다른 맵에 하나뿐일 때 맵을, 이벤트 이름이면 id 로(아니면 돌려보냄+그 맵 이벤트 목록) ·

@@ -9,6 +9,7 @@
 import { canMove, isPassable } from "@/project/collision";
 import { isDoorArtCell } from "@/project/staging/doorCells";
 import type { GameEvent, GameMap, Project } from "@/project/types";
+import { buildingEntrances, isEntranceArt } from "./entrances";
 
 type Cell = { readonly x: number; readonly y: number };
 const DIRS = [[0, -1], [0, 1], [-1, 0], [1, 0]] as const;
@@ -338,13 +339,14 @@ export function inlandBoats(project: Project, map: GameMap): Cell[] {
 
 // ───────────── 맵 하나 검사(끝맺음 관문) ─────────────
 
-export interface PlacementProblem { readonly kind: "npc-lane" | "npc-exit" | "npc-counter" | "event-object" | "transfer-prop" | "door-bare"; readonly eventId: string; readonly name: string; readonly at: Cell; readonly detail: string }
+export interface PlacementProblem { readonly kind: "npc-lane" | "npc-exit" | "npc-counter" | "event-object" | "transfer-prop" | "door-bare" | "door-off-art"; readonly eventId: string; readonly name: string; readonly at: Cell; readonly detail: string }
 
 export function placementProblems(project: Project, map: GameMap, eventIds?: ReadonlySet<string>): PlacementProblem[] {
   const out: PlacementProblem[] = [];
   const w = map.width;
   const lanes = laneCells(project, map);
   let throats: Set<number> | undefined;
+  let bldgDoors: ReturnType<typeof buildingEntrances> | undefined;
   for (const ev of map.events ?? []) {
     if (eventIds && !eventIds.has(ev.id)) continue;
     const name = ev.name ?? ev.id;
@@ -362,18 +364,40 @@ export function placementProblems(project: Project, map: GameMap, eventIds?: Rea
       continue;
     }
     if (hasTransfer(ev)) {
-      // 출입구(2026-10-25 J25): 물건(수정·이끼·버섯) 그림 위 출입구, 문·계단·굴 입구 그림 없이 맨땅에서 던전으로 들어가는 출입구.
+      // 출입구(2026-10-25 J25): 물건(수정·이끼·버섯) 그림 위 출입구, 문·계단·굴 입구 그림 없이 맨땅에서 던전·실내로 들어가는 출입구, 건물 문 옆 빈 칸에 놓인 출입구.
       // 건물 정면·역사(驛舍) 칸 위 출입구는 문간이다 — 바닥 소품(수정·이끼·버섯·돌·풀·상자·통) 위만 짚는다.
-      const prop = isDoorArtCell(project, map, ev.x, ev.y) ? undefined : upperLabelsAt(project, map, ev.x, ev.y).find((l) => !GATE_ART.test(l) && LOOSE_PROP.test(l));
+      const prop = isDoorArtCell(project, map, ev.x, ev.y) || isEntranceArt(project, map, ev.x, ev.y) ? undefined : upperLabelsAt(project, map, ev.x, ev.y).find((l) => !GATE_ART.test(l) && LOOSE_PROP.test(l));
       if (prop) out.push({ kind: "transfer-prop", eventId: ev.id, name, at: { x: ev.x, y: ev.y }, detail: `출입구 (${ev.x},${ev.y}) 가 물건 그림 「${prop.replace(/\s*\([^)]*\)\s*$/u, "")}」 위에 있다 — 물건을 밟으면 순간 이동하는 것처럼 보인다` });
-      const to = transferTargets(ev).map((id) => project.maps[id]).find((m) => m && (m as unknown as { mapRole?: string }).mapRole === "dungeon");
-      const outdoor = (map as unknown as { mapRole?: string; climate?: { mode?: string } }).mapRole !== "dungeon" && (map as unknown as { climate?: { mode?: string } }).climate?.mode !== "indoor";
-      const art = [0, -1, 1].some((dy) => isDoorArtCell(project, map, ev.x, ev.y + dy) || [...labelsAt(project, map, ev.x, ev.y + dy)].some((l) => GATE_ART.test(l) && !/길|path|road|모랫길|흙길/iu.test(l)));
+      const edge = ev.x === 0 || ev.y === 0 || ev.x === map.width - 1 || ev.y === map.height - 1;
+      const srcMeta = map as unknown as { mapRole?: string; climate?: { mode?: string } };
+      const outdoor = srcMeta.mapRole !== "dungeon" && srcMeta.mapRole !== "interior" && srcMeta.climate?.mode !== "indoor";
+      const targets = transferTargets(ev).map((id) => project.maps[id]).filter((m): m is GameMap => Boolean(m));
+      const toInterior = targets.find((m) => { const mr = m as unknown as { mapRole?: string; climate?: { mode?: string } }; return mr.mapRole === "interior" || mr.climate?.mode === "indoor"; });
+      const toDungeon = targets.find((m) => (m as unknown as { mapRole?: string }).mapRole === "dungeon");
+      // 바로 옆 1~2칸에 비어 있는 건물 문이 있는데 문 그림 칸도, 문 바로 앞 정면 칸(trigger:"front")도 아닌 옆 칸에 출입구가 놓였으면 짚는다.
+      if (outdoor && !edge && !isEntranceArt(project, map, ev.x, ev.y) && (toInterior || toDungeon)) {
+        bldgDoors ??= buildingEntrances(project, map);
+        const onDoorFront = bldgDoors.some((d) => d.front.x === ev.x && d.front.y === ev.y);
+        if (!onDoorFront) {
+          const nearDoor = bldgDoors
+            .filter((d) => !(map.events ?? []).some((other) => other.id !== ev.id && hasTransfer(other) && other.x === d.x && other.y === d.y))
+            .filter((d) => Math.abs(d.x - ev.x) <= 2 && Math.min(Math.abs(d.y - ev.y), Math.abs(d.front.y - ev.y)) <= 1)
+            .sort((a, b) => (Math.abs(a.x - ev.x) + Math.abs(a.y - ev.y)) - (Math.abs(b.x - ev.x) + Math.abs(b.y - ev.y)))[0];
+          if (nearDoor) {
+            out.push({ kind: "door-off-art", eventId: ev.id, name, at: { x: ev.x, y: ev.y }, detail: `출입구 (${ev.x},${ev.y}) 가 바로 옆 건물 문 (${nearDoor.x},${nearDoor.y}) [문앞 (${nearDoor.front.x},${nearDoor.front.y})] 이 아닌 빈 칸에 있다` });
+            continue;
+          }
+        }
+      }
+      const to = toDungeon ?? toInterior;
+      const art = [0, -1, 1].some((dy) => isEntranceArt(project, map, ev.x, ev.y + dy) || isDoorArtCell(project, map, ev.x, ev.y + dy) || [...labelsAt(project, map, ev.x, ev.y + dy)].some((l) => GATE_ART.test(l) && !/길|path|road|모랫길|흙길/iu.test(l)));
       // 맵 가장자리 출구는 길 끝이 맡는다 — 맵 밖으로 이어지는 길이 곧 입구다(caveGates.dressBareCaveGates·edgeExitRoads 와 같은 규칙).
       // 가장자리 칸 위에는 굴 입구를 찍을 자리도 없다: 2026-10-30 omo-loop-1030b 미완료 5판이 버들마을 (0,23)·(21,0) 출구에 갱구를 찍다
       // «transfer 목적지가 통행 불가»·«완성된 집 보호 영역»으로 거절되고 항목이 막힘으로 끝났다.
-      const edge = ev.x === 0 || ev.y === 0 || ev.x === map.width - 1 || ev.y === map.height - 1;
-      if (to && outdoor && !art && !edge) out.push({ kind: "door-bare", eventId: ev.id, name, at: { x: ev.x, y: ev.y }, detail: `「${to.name ?? to.id}」(던전)으로 들어가는 출입구 (${ev.x},${ev.y}) 에 굴 입구·문·계단 그림이 없다 — 맨땅·풀밭에서 갑자기 동굴로 들어간다` });
+      if (to && outdoor && !art && !edge) {
+        const destKind = toDungeon ? "던전" : "실내";
+        out.push({ kind: "door-bare", eventId: ev.id, name, at: { x: ev.x, y: ev.y }, detail: `「${to.name ?? to.id}」(${destKind})으로 들어가는 출입구 (${ev.x},${ev.y}) 에 ${toDungeon ? "굴 입구·문·계단" : "건물 문"} 그림이 없다 — 맨땅·풀밭에서 갑자기 ${destKind}로 들어간다` });
+      }
       continue;
     }
     // 조사 이벤트(결정 키, 그림 없음) — 이름이 말하는 물건 위에 있어야 한다.

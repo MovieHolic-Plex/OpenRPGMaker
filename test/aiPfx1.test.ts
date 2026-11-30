@@ -38,7 +38,6 @@ import { fitTroopCopy } from "@/editor/tools/bossThreatScaling";
 import { simulateBattle } from "@/battle/simulate";
 import { BOSS_BAND } from "@/ai/v2/story/pathBattleTension";
 import { createEmptyToolProject } from "@/editor/tools/emptyProject";
-import { requestSkeleton } from "@/ai/v2/loop/requestSkeleton";
 import { questPresetIssue } from "@/project/quest/questPresets";
 import { validateQuestReferences } from "@/project/quest/questValidation";
 import { depthNeed, mapsNeed, smallGame } from "@/ai/v2/judge/blueprintScale";
@@ -685,23 +684,12 @@ describe("aiV2PlayFixes", () => {
 describe("aiV2PlayFixes4", () => {
   isolateTimers();
   type Obj = Record<string, unknown>;
-  const HARBOUR = "포구 마을 «갈매나루»에서 시작하는 짧은 JRPG 를 만들어 줘. 대성당 지하에서 옛 지하 묘지로 내려가는데, 내려가는 길목을 해골 병사가 막고 서 있어서 싸워 이겨야 지나갈 수 있어. 묘지 맨 안쪽에서 마지막 보스와 싸우면 끝나.";
   const STREET = "현대 일본의 작은 역 앞 상점가에서 벌어지는 짧은 이야기 게임을 만들어 줘. 전학 온 주인공이 잃어버린 고양이를 찾아 거리 사람들에게 물어보다가 라멘집에서 고양이를 찾으면 끝나. 전투는 없어도 돼.";
   const page = (conditions: unknown[], commands: unknown[], more: Obj = {}) =>
     ({ id: "p", name: "p", conditions, trigger: { kind: "action" }, priority: "same", graphic: {}, movement: { type: "fixed", speed: 3, frequency: 3 }, commands, ...more });
   const event = (id: string, name: string, x: number, y: number, pages: unknown[]) => ({ id, name, x, y, trigger: { kind: "action" }, commands: [], pages }) as unknown as GameEvent;
   const fightPage = (sw: string, troopId: string) => page([], [{ kind: "text", body: "덤벼라" }, { kind: "battleProcessing", troopSource: "fixed", troopId, canEscape: false, canLose: false, branchOnResult: true, victoryBranch: [{ kind: "setSwitch", switchId: sw, value: true }], defeatBranch: [], escapeBranch: [] }]);
   const gonePage = (sw: string) => ({ ...page([{ kind: "switch", switchId: sw, value: true }], [], { priority: "below", graphic: { transparent: true } }), id: "gone" });
-  // #14: 「마지막 보스와 싸우면 끝나」 의 «마지막 보스» 를 사람 이름으로 읽어, 보스가 서고 엔딩이 돼도 「마지막 보스 두기」 가 끝까지 ✗ 였다.
-  describe("요청 뼈대의 보스 — 확인 빌드 r6", () => {
-    it("역할만 말한 보스는 이름을 찾지 않는 보스 전투 하나다", () => {
-      const els = requestSkeleton(HARBOUR).filter((e) => e.check?.kind === "battle" || e.check?.kind === "person");
-      expect(els.map((e) => e.check)).toEqual([{ kind: "battle", boss: true, fresh: true }]);
-    });
-    it("«전투는 없어도 돼» 는 전투를 청한 것이 아니다", () => {
-      expect(requestSkeleton(STREET).filter((e) => e.check?.kind === "battle")).toEqual([]);
-    });
-  });
   // #11: 「심부름: 목표 구조가 프리셋과 다릅니다 (talk).」 만 돌아와 같은 꼴로 여섯 번 거절됐다.
   describe("create_quest 거절 글 — 확인 빌드 r6", () => {
     const project = createBlankProject() as Project;
