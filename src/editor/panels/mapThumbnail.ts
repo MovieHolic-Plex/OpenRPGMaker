@@ -79,7 +79,7 @@ export function createMapThumbnail(mapId: MapId, options: MapThumbnailOptions = 
     return canvas;
   }
 
-  const key = thumbnailKey(mapId, map, width, height);
+  const key = thumbnailKey(mapId, map, width, height, project.tilesets[map.tilesetId]);
   // 렌더 완료 시 이 키의 캔버스에만 그린다 — 같은 testid 를 쓰는 다른 맵·옛 내용 캔버스를 덮지 않게.
   canvas.dataset.thumbKey = key;
   const cached = renderedCache.get(key);
@@ -105,9 +105,25 @@ export function createMapThumbnail(mapId: MapId, options: MapThumbnailOptions = 
   return canvas;
 }
 
+const tilesetIdentityIds = new WeakMap<TilesetDef, number>();
+let nextTilesetIdentityId = 1;
+
+function tilesetRenderRevision(tileset: TilesetDef | undefined): string {
+  if (!tileset) return "";
+  let id = tilesetIdentityIds.get(tileset);
+  if (id === undefined) {
+    id = nextTilesetIdentityId++;
+    tilesetIdentityIds.set(tileset, id);
+  }
+  const imageKey = JSON.stringify(tileset.image);
+  const grafts = tileset.tileGrafts?.length ?? 0;
+  return `${id}:${imageKey}:${tileset.transparentColor ?? ""}:${tileset.tileSize}:${tileset.tilesPerRow}:${grafts}`;
+}
+
 /** 썸네일 캐시 키 — 같은 값이면 createMapThumbnail 이 같은 그림을 낸다. 호출자가 다시 만들지 판단할 때 쓴다. */
 export function mapThumbnailKey(mapId: MapId, map: GameMap, width: number, height: number): string {
-  return thumbnailKey(mapId, map, Math.max(1, Math.round(width)), Math.max(1, Math.round(height)));
+  const tileset = store.getCurrent().tilesets[map.tilesetId];
+  return thumbnailKey(mapId, map, Math.max(1, Math.round(width)), Math.max(1, Math.round(height)), tileset);
 }
 
 function mapContentHash(map: GameMap): number {
@@ -119,13 +135,13 @@ function mapContentHash(map: GameMap): number {
   return hash;
 }
 
-/** 캐시 키에 목표 크기가 들어가야 한다 — 안 넣으면 40×30 스테이지가 큰 미리보기로 확대된다. */
-function thumbnailKey(mapId: MapId, map: GameMap, width: number, height: number): string {
-  return `${mapId}:${map.tilesetId}:${width}x${height}:${(mapContentHash(map) >>> 0).toString(36)}`;
+/** 캐시 키에 목표 크기와 타일셋 렌더 입력이 들어가야 한다 — 안 넣으면 크기/타일셋 변경 시 옛 스테이지를 재사용한다. */
+function thumbnailKey(mapId: MapId, map: GameMap, width: number, height: number, tileset?: TilesetDef): string {
+  return `${mapId}:${map.tilesetId}:${tilesetRenderRevision(tileset)}:${width}x${height}:${(mapContentHash(map) >>> 0).toString(36)}`;
 }
 
 function stageCacheKey(map: GameMap, tileset: TilesetDef, stageMaxEdge: number): string {
-  return `${map.id}:${tileset.id}:${stageMaxEdge}:${(mapContentHash(map) >>> 0).toString(36)}`;
+  return `${map.id}:${tileset.id}:${tilesetRenderRevision(tileset)}:${stageMaxEdge}:${(mapContentHash(map) >>> 0).toString(36)}`;
 }
 
 function hashMapContent(map: GameMap): number {
@@ -252,9 +268,11 @@ export function renderSharedMapStage(
   })();
 
   inFlightStages.set(sKey, task);
-  void task.finally(() => {
+  const cleanup = (): void => {
     if (inFlightStages.get(sKey) === task) inFlightStages.delete(sKey);
-  });
+  };
+  // Attach resolving handlers so a rejected `task` does not create a second unhandled rejection.
+  void task.then(cleanup, cleanup);
   return task;
 }
 

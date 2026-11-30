@@ -501,7 +501,11 @@ export function mountAiTeamWing(
       const thumbCacheId = `${agent.agentId}:${agent.mapId}`;
       const thumbKey = mapThumbnailKey(agent.mapId, mapObj, THUMB_W, THUMB_H);
       let cachedThumb = agentThumbCache.get(thumbCacheId);
-      if (!cachedThumb || cachedThumb.key !== thumbKey) {
+      if (
+        !cachedThumb
+        || cachedThumb.key !== thumbKey
+        || (cachedThumb.node.dataset.thumbState !== "map" && !cachedThumb.node.isConnected)
+      ) {
         cachedThumb = {
           key: thumbKey,
           node: createMapThumbnail(agent.mapId, {

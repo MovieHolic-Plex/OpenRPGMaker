@@ -92,7 +92,8 @@ export async function replayRecording(dir: string, options: { readonly phases?: 
       ...(wire.unchangedTilesetIds.length ? { unchangedTilesetIds: wire.unchangedTilesetIds } : {}),
     });
     const merged = restoreCheckpointProject(project, published ?? project, wire.unchangedKeys, wire.unchangedTilesetIds);
-    ctx.project = merged;
+    // Detach ctx.project from the store-adopted published snapshot so subsequent replay tool calls never mutate store state.
+    ctx.project = snapshotProjectKeepingHeavy(merged);
     accepted = snapshotProjectKeepingHeavy(merged);
     finishSpatialToolAcceptance(ctx.project);
   };
