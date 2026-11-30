@@ -295,12 +295,12 @@ describe("renderSelectionActionChips — 컨텍스트 우선순위 HUD & 구역 
   it("조우 아키타입의 작업 명세는 의도 메모라 요청 낱말 판정이 읽지 않는다", () => {
     const project = createBlankProject();
     const map = project.maps[project.startMapId]!;
-    const prompt = buildEncounterArchetypePrompt({ archetypeId: "hunting_ground", project, map, selection: { x: 13, y: 5, width: 6, height: 9 }, zoneLabel: "빈 들판", zoneSaved: false });
+    const prompt = buildEncounterArchetypePrompt({ archetypeId: "hunting_ground", project, map, selection: { x: 13, y: 5, width: 6, height: 9 }, zone: null, suggestedCell: null, zoneLabel: "빈 들판", zoneSaved: false });
     expect(prompt).toContain("chase 여부");
     expect(userText(prompt)).toContain("사냥터 무리");
     expect(userText(prompt)).not.toContain("chase 여부");
     expect(asksChaserBehavior(prompt)).toBe(false);
-    const memo = buildEncounterArchetypePrompt({ archetypeId: "hunting_ground", project, map, selection: { x: 13, y: 5, width: 6, height: 9 }, zoneLabel: "빈 들판", zoneSaved: false, userMemo: "플레이어를 보면 쫓아오게" });
+    const memo = buildEncounterArchetypePrompt({ archetypeId: "hunting_ground", project, map, selection: { x: 13, y: 5, width: 6, height: 9 }, zone: null, suggestedCell: null, zoneLabel: "빈 들판", zoneSaved: false, userMemo: "플레이어를 보면 쫓아오게" });
     expect(asksChaserBehavior(memo)).toBe(true);
   });
 
