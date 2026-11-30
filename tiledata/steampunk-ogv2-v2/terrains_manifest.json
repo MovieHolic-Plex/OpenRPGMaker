@@ -897,9 +897,9 @@
       "rows": 4,
       "passage": "passable",
       "role": "terrain",
-      "oklabDlSpan": 18.43,
-      "adjOklabDl": 2.8,
-      "pixelSha256": "22065d0ca6341b63930ee8f74ad92712067e8f21dd85b977ebb4fbc0057930c0"
+      "oklabDlSpan": 15.34,
+      "adjOklabDl": 2.81,
+      "pixelSha256": "de9246051a4f080d9a5756a75ec80d1cf4be58b14c33b2088cafad463bc0276f"
     },
     {
       "id": "sp-v2-ter-canal-water",
@@ -1888,7 +1888,7 @@
         31,
         46
       ],
-      "pixelSha256": "8b4b2390468f5d9998107df60938a814c49b97f38ae8bcf50f153820617a4f5b"
+      "pixelSha256": "e76b74d0225190e6710da9b515af922d32d05e89b61bdbc94a11c9b5f7d2b23b"
     },
     {
       "id": "sp-v2-at-brass-grate-on-cinder",
@@ -2212,7 +2212,7 @@
         31,
         46
       ],
-      "pixelSha256": "6a2ea03ce3d2090b64e820ad3f18afd182b503c87a67e74661cb137192ec30bb"
+      "pixelSha256": "10828d0542936aecd8975f8a3e3d6894daac09db166d8cd4567138ec5257f3e5"
     },
     {
       "id": "sp-v2-at-cinder-on-turf",
@@ -2860,7 +2860,7 @@
         31,
         46
       ],
-      "pixelSha256": "7931ae49e45bb26e49d8774acd152601e11afef0bef5845cf5e1723714636e60"
+      "pixelSha256": "9380c6aba234b2d8c56996fa870ab964f0da6883011d167afd8e6aafd429435e"
     }
   ]
 }

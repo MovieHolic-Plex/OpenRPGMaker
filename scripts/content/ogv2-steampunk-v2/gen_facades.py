@@ -53,7 +53,7 @@ def _draw_stone_threshold(cv: Canvas, x0: int, x1: int, y0: int = 29, metal_lip:
     for x in range(x0 + 1, x1):
         u = (x - x0) / max(1, w - 1)
         if metal_lip and (x % 4 == 1):
-            cv.set(x, y0, R("yellow", 4 if u < 0.6 else 3))
+            cv.set(x, y0, R("tarnished_silver", 11 if u < 0.6 else 8))
         else:
             cv.set(x, y0, R("stone", 6 if u < 0.45 else (5 if u < 0.82 else 4)))
     cv.set(x0, y0 + 1, R("kuro", 0))
@@ -83,39 +83,38 @@ def gen_win_factory_arch() -> Canvas:
     for y in range(8, 22):
         arch_bounds[y] = (3, 12)
 
-    # Riveted cast-iron & brick segmental arch surround
+    # Riveted cast-iron & stone segmental arch surround + cool sapphire factory glass!
     for y, (xl, xr) in arch_bounds.items():
         for x in range(xl, xr + 1):
             if x in (xl, xr) or y == 4:
-                cv.set(x, y, R("kuro", 0))
+                cv.set(x, y, R("prussian_iron", 0))
             elif y <= 6:
-                # Brick/stone arch voussoirs + brass keystone at x=7..8
                 if x in (7, 8):
-                    cv.set(x, y, R("yellow", 4 if x == 7 else 3))
+                    cv.set(x, y, R("portland_ivory", 10 if x == 7 else 8))
                 else:
                     cv.set(x, y, R("steel", 4 if x < 8 else 2))
             else:
                 cv.set(x, y, R("steel", 4 if x == 4 else 2))
 
-    # 3x3 iron-mullioned glowing factory glass (x=5..10, y=7..21)
+    # 3x3 iron-mullioned cool reflective factory glass (x=5..10, y=7..21)
     for y in range(7, 22):
         gl, gr = (6, 9) if y == 7 else (5, 10)
         for x in range(gl, gr + 1):
             if x in (7, 8) and y == 7:
-                c = R("kuro", 1)
+                c = R("prussian_iron", 1)
             elif x == 7 or y in (11, 16):
-                # Crisp dark cast-iron muntin bars
-                c = R("kuro", 1)
+                c = R("prussian_iron", 1)
             else:
-                # Warm amber workshop/furnace glow + upper specular glint
-                if (x, y) in ((5, 8), (6, 8), (5, 9)):
-                    c = R("cream", 6)
-                elif y <= 10:
-                    c = R("yellow", 5 if x < 7 else 4)
-                elif y <= 15:
-                    c = R("yellow", 5) if (x in (6, 9)) else R("orange", 4)
+                if (x, y) in ((5, 8), (6, 8), (5, 9), (8, 12)):
+                    c = R("coolwhite", 5)
+                elif (x + y) % 5 == 0 and y < 16:
+                    c = R("aether_cyan", 9)
+                elif y <= 11:
+                    c = R("stained_sapphire", 8 if x < 7 else 7)
+                elif y <= 16:
+                    c = R("stained_sapphire", 6 if x < 8 else 5)
                 else:
-                    c = R("orange", 4 if x < 8 else 3)
+                    c = R("prussian_iron", 5 if x < 8 else 4)
             cv.set(x, y, c)
 
     # Riveted stone & steel sill at y=22..23, x=2..13 (ends cleanly at y=23!)
@@ -136,63 +135,57 @@ def gen_win_factory_arch() -> Canvas:
 # =============================================================================
 def gen_win_victorian_sash() -> Canvas:
     cv = Canvas(16, 32)
-    # Moulded stone & brass cornice hood (y=4..6, x=2..13)
-    cv.set(2, 4, R("kuro", 0))
-    cv.set(13, 4, R("kuro", 0))
+    # Moulded Portland limestone cornice hood + crisp white-painted Victorian sash & cool reflective glass!
+    cv.set(2, 4, R("prussian_iron", 0))
+    cv.set(13, 4, R("prussian_iron", 0))
     for x in range(3, 13):
-        cv.set(x, 4, R("stone", 6 if x < 9 else 5))
+        cv.set(x, 4, R("portland_ivory", 10 if x < 9 else 8))
     for x in range(2, 14):
         if x in (2, 13):
-            cv.set(x, 5, R("kuro", 0))
-            cv.set(x, 6, R("kuro", 0))
+            cv.set(x, 5, R("prussian_iron", 0))
+            cv.set(x, 6, R("prussian_iron", 0))
         else:
-            cv.set(x, 5, R("yellow", 5 if x in (7, 8) else 4) if x < 10 else R("orange", 3))
-            cv.set(x, 6, R("darkwood", 1))
+            cv.set(x, 5, R("portland_ivory", 9 if x < 10 else 6))
+            cv.set(x, 6, R("walnut_burl", 1))
 
-    # Polished mahogany & brass outer sash casing (x=3..12, y=7..21)
-    cv.fill_rect(3, 7, 10, 15, R("darkwood", 1))
-    cv.vline(3, 7, 21, R("kuro", 0))
-    cv.vline(12, 7, 21, R("kuro", 0))
-    cv.vline(4, 7, 21, R("yellow", 4))
-    cv.vline(11, 7, 21, R("orange", 3))
+    cv.fill_rect(3, 7, 10, 15, R("walnut_burl", 1))
+    cv.vline(3, 7, 21, R("prussian_iron", 0))
+    cv.vline(12, 7, 21, R("prussian_iron", 0))
+    cv.vline(4, 7, 21, R("portland_ivory", 10))
+    cv.vline(11, 7, 21, R("portland_ivory", 6))
 
-    # Double-hung glazed panes (x=5..10, y=7..13 upper sash, y=15..21 lower sash)
     for y in range(7, 22):
         if y == 14:
-            # Brass meeting rail + central sash latch
             for x in range(4, 12):
-                cv.set(x, y, R("yellow", 5 if x in (7, 8) else 4))
+                cv.set(x, y, R("portland_ivory", 10 if x < 9 else 7))
             continue
         for x in range(5, 11):
             if x == 7 and y < 14:
-                cv.set(x, y, R("darkwood", 2))
+                cv.set(x, y, R("portland_ivory", 8))
                 continue
-            if (x, y) in ((5, 8), (6, 8), (5, 9)):
+            if (x, y) in ((5, 8), (6, 8), (5, 9), (6, 16), (5, 17)):
                 c = R("coolwhite", 5)
+            elif (x + y) % 5 == 0:
+                c = R("aether_cyan", 9)
             elif y < 14:
-                c = R("glass", 5 if x < 8 else 4) if y < 11 else R("yellow", 4)
+                c = R("stained_sapphire", 8 if x < 8 else 6)
             else:
-                c = R("cream", 6) if (x == 6 and y == 17) else (R("yellow", 5) if y < 19 else R("orange", 4))
+                c = R("welsh_blue_slate", 7 if y < 19 else 5)
             cv.set(x, y, c)
 
-    # Projecting 3/4 carved stone sill (y=22..23, x=2..13 — stops at y=23!)
-    cv.set(2, 22, R("kuro", 0))
-    cv.set(13, 22, R("kuro", 0))
+    cv.set(2, 22, R("prussian_iron", 0))
+    cv.set(13, 22, R("prussian_iron", 0))
     for x in range(3, 13):
-        cv.set(x, 22, R("stone", 6 if x < 9 else 4))
-    cv.set(2, 23, R("kuro", 0))
-    cv.set(13, 23, R("kuro", 0))
+        cv.set(x, 22, R("portland_ivory", 10 if x < 9 else 7))
+    cv.set(2, 23, R("prussian_iron", 0))
+    cv.set(13, 23, R("prussian_iron", 0))
     for x in range(3, 13):
         cv.set(x, 23, R("stone", 3 if x < 9 else 1))
     return cv
 
 
-# =============================================================================
-# 3. sp-v2-win-brass-clock.png (32x32)
-#    Illuminated Victorian astronomical gear clockface!
-#    CRITICAL: Centered at (15.5, 13.5), r <= 9.8 -> x=5..26, y=4..23 (clears eave & plinth!)
-# =============================================================================
 def gen_win_brass_clock() -> Canvas:
+    """Porcelain & pewter-copper astronomical clockface (0% yellow!)."""
     cv = Canvas(32, 32)
     cx, cy = 15.5, 13.5
 
@@ -203,55 +196,44 @@ def gen_win_brass_clock() -> Canvas:
             r = math.hypot(dx, dy)
             if r > 9.9:
                 continue
-
             light_dot = (-dx * 0.72 - dy * 0.69) / max(0.001, r)
-
             if r >= 8.9:
-                cv.set(x, y, R("kuro", 0))
+                cv.set(x, y, R("prussian_iron", 0))
             elif r >= 7.1:
-                # Heavy riveted brass bezel ring
                 ang = math.atan2(dy, dx)
                 rivet = abs(((ang / math.pi) * 4.0) - round((ang / math.pi) * 4.0)) < 0.12 and 7.6 <= r <= 8.4
                 if rivet:
-                    cv.set(x, y, R("white", 6) if light_dot > 0 else R("yellow", 5))
+                    cv.set(x, y, R("coolwhite", 5) if light_dot > 0 else R("tarnished_silver", 10))
                 elif light_dot > 0.35:
-                    cv.set(x, y, R("yellow", 5))
+                    cv.set(x, y, R("burnished_copper", 9))
                 elif light_dot > -0.2:
-                    cv.set(x, y, R("yellow", 4))
+                    cv.set(x, y, R("burnished_copper", 7))
                 else:
-                    cv.set(x, y, R("orange", 3 if light_dot > -0.6 else 2))
+                    cv.set(x, y, R("burnished_copper", 4 if light_dot > -0.6 else 2))
             elif r >= 6.3:
-                # Inner dark iron shadow rim
-                cv.set(x, y, R("kuro", 1 if light_dot > 0 else 0))
+                cv.set(x, y, R("prussian_iron", 1 if light_dot > 0 else 0))
             else:
-                # Illuminated warm opal-glass astronomical dial
                 if 3.2 <= r <= 4.1:
-                    # Concentric inner brass astronomical gear ring
                     ang = math.atan2(dy, dx)
                     tooth = int(((ang + math.pi) / (2 * math.pi)) * 12) % 2 == 0
-                    cv.set(x, y, R("orange", 4 if tooth else 3))
+                    cv.set(x, y, R("stained_sapphire", 8 if tooth else 6))
                 elif r >= 5.2 and (abs(dx) < 0.7 or abs(dy) < 0.7 or abs(abs(dx) - abs(dy)) < 0.65):
-                    # Crisp dark hour tick marks (zero text/digits!)
-                    cv.set(x, y, R("kuro", 2))
+                    cv.set(x, y, R("prussian_iron", 2))
                 else:
-                    cv.set(x, y, R("cream", 6) if light_dot > 0.15 else (R("yellow", 5) if r < 3.2 else R("cream", 5)))
+                    cv.set(x, y, R("coolwhite", 5) if light_dot > 0.15 else R("portland_ivory", 10 if r < 3.2 else 9))
 
-    # Crisp dark iron clock hands (~10:10 Victorian watchmaker angle) + gleaming brass center hub
-    for hx, hy in ((14, 13), (13, 12), (12, 11)):  # Hour hand (upper-left)
-        cv.set(hx, hy, R("kuro", 0))
-    for mx, my in ((17, 13), (18, 12), (19, 11), (20, 10)):  # Minute hand (upper-right)
-        cv.set(mx, my, R("kuro", 0))
-    cv.vline(15, 9, 12, R("orange", 3))  # Delicate astronomical meridian pointer
-    cv.fill_rect(15, 13, 2, 2, R("yellow", 5))
-    cv.set(16, 14, R("orange", 4))
+    for hx, hy in ((14, 13), (13, 12), (12, 11)):
+        cv.set(hx, hy, R("prussian_iron", 0))
+    for mx, my in ((17, 13), (18, 12), (19, 11), (20, 10)):
+        cv.set(mx, my, R("prussian_iron", 0))
+    cv.vline(15, 9, 12, R("crimson_enamel", 7))
+    cv.fill_rect(15, 13, 2, 2, R("burnished_copper", 8))
+    cv.set(16, 14, R("burnished_copper", 5))
     return cv
 
 
-# =============================================================================
-# 4. sp-v2-win-brass-porthole.png (16x16)
-#    CRITICAL: y=0..4 transparent, y=5..15 round riveted brass porthole!
-# =============================================================================
 def gen_win_brass_porthole() -> Canvas:
+    """Riveted russet-copper & cool sapphire porthole (0% yellow!)."""
     cv = Canvas(16, 16)
     cx, cy = 7.5, 10.0
     for y in range(5, 16):
@@ -262,22 +244,22 @@ def gen_win_brass_porthole() -> Canvas:
             if r > 5.35:
                 continue
             if r >= 4.45:
-                cv.set(x, y, R("kuro", 0))
+                cv.set(x, y, R("prussian_iron", 0))
             elif r >= 3.15:
                 rivet = (x in (5, 10) and y in (6, 14)) or (x in (3, 12) and y == 10)
                 if rivet:
-                    cv.set(x, y, R("cream", 6) if x <= 7 else R("yellow", 5))
+                    cv.set(x, y, R("coolwhite", 5) if x <= 7 else R("tarnished_silver", 10))
                 elif dx + dy < 0:
-                    cv.set(x, y, R("yellow", 5 if dx < 0 else 4))
+                    cv.set(x, y, R("burnished_copper", 8 if dx < 0 else 7))
                 else:
-                    cv.set(x, y, R("orange", 3 if dy < 2 else 2))
+                    cv.set(x, y, R("burnished_copper", 5 if dy < 2 else 3))
             else:
                 if x == 7 or y == 10:
-                    cv.set(x, y, R("kuro", 1))
+                    cv.set(x, y, R("prussian_iron", 1))
                 elif x <= 6 and y <= 9:
-                    cv.set(x, y, R("cream", 6))
+                    cv.set(x, y, R("coolwhite", 5))
                 else:
-                    cv.set(x, y, R("yellow", 5 if y < 10 else 4))
+                    cv.set(x, y, R("aether_cyan", 9) if y < 10 else R("stained_sapphire", 7))
     return cv
 
 
@@ -353,7 +335,7 @@ def _draw_bay_shell(
 
     if brass_accents:
         for bx in (6, 15, 16, 25):
-            cv.set(bx, 8, R("gilded_brass", 12 if bx < 20 else 9))
+            cv.set(bx, 8, R("tarnished_silver", 11 if bx < 20 else 8))
 
     for y in range(10, 23):
         cv.set(2, y, R(frame_ramp, f_out))
@@ -362,10 +344,10 @@ def _draw_bay_shell(
         cv.set(6, y, R(frame_ramp, f_dark))
         cv.set(25, y, R(frame_ramp, f_mid))
         cv.set(26, y, R(frame_ramp, f_dark))
-        cv.set(3, y, R("gaslight_amber", 11 if y > 12 else 9))
-        cv.set(4, y, R("gilded_brass", 9 if y > 13 else 7))
-        cv.set(27, y, R("gilded_brass", 7 if y > 12 else 5))
-        cv.set(28, y, R("gilded_brass", 5 if y > 13 else 3))
+        cv.set(3, y, R("aether_cyan", 9 if y < 15 else 7))
+        cv.set(4, y, R("stained_sapphire", 8 if y < 16 else 6))
+        cv.set(27, y, R("stained_sapphire", 6 if y < 15 else 5))
+        cv.set(28, y, R("prussian_iron", 4))
         if y == 13:
             for sx, fi in ((3, f_mid), (4, f_mid), (27, f_dark), (28, f_dark)):
                 cv.set(sx, y, R(frame_ramp, fi))
@@ -395,7 +377,7 @@ def _draw_bay_shell(
 
     if brass_accents:
         for bx in (5, 15, 16, 25):
-            cv.set(bx, 24, R("gilded_brass", 10 if bx < 20 else 8))
+            cv.set(bx, 24, R("tarnished_silver", 10 if bx < 20 else 8))
 
     _draw_stone_threshold(cv, 2, 29, 29, metal_lip=metal_threshold)
 
@@ -409,17 +391,16 @@ def gen_bay_clockmaker() -> Canvas:
     _draw_bay_shell(
         cv,
         hood_ramp="cobalt_enamel",
-        hood_rib_ramp="gilded_brass",
+        hood_rib_ramp="tarnished_silver",
         hood_rib_idx=(11, 8),
         frame_ramp="cobalt_enamel",
         frame_idxs=(0, 3, 6, 9),
         skirt_panel_ramp="cobalt_enamel",
         skirt_panel_idxs=(4, 6, 8),
-        sill_ramp="gilded_brass",
-        valance_color=R("gilded_brass", 12),
+        sill_ramp="portland_ivory",
+        valance_color=R("portland_ivory", 11),
         brass_accents=True,
     )
-    # Warm walnut_burl & velvet horologist backdrop (x=7..24, y=10..22)
     for y in range(10, 23):
         for x in range(7, 25):
             if y == 10:
@@ -431,7 +412,6 @@ def gen_bay_clockmaker() -> Canvas:
     cv.set(8, 11, R("portland_ivory", 11))
     cv.set(9, 11, R("aether_cyan", 9))
 
-    # LEFT (x=8..14, y=13..20): Large interlocking gilded_brass & burnished_copper gear wheels!
     gear_pts = [
         (10, 13), (11, 13),
         (9, 14), (10, 14), (11, 14), (12, 14),
@@ -441,7 +421,7 @@ def gen_bay_clockmaker() -> Canvas:
         (10, 18), (11, 18),
     ]
     for gx, gy in gear_pts:
-        cv.set(gx, gy, R("gilded_brass", 12 if gx <= 11 and gy <= 16 else 9))
+        cv.set(gx, gy, R("tarnished_silver", 12 if gx <= 11 and gy <= 16 else 9))
     cv.fill_rect(10, 15, 2, 2, R("burnished_copper", 8))
     for gx in range(12, 16):
         for gy in range(17, 21):
@@ -450,18 +430,16 @@ def gen_bay_clockmaker() -> Canvas:
             cv.set(gx, gy, R("burnished_copper", 9 if gy < 19 else 6))
     cv.set(13, 18, R("cobalt_enamel", 2))
 
-    # CENTER (x=16..19, y=11..19): Two hanging gilded_brass pocket-watches on golden chains!
     for wx, wy_c in ((16, 15), (19, 17)):
         for cy_ch in range(11, wy_c - 1):
-            cv.set(wx, cy_ch, R("gilded_brass", 8))
-        cv.fill_rect(wx - 1, wy_c - 1, 3, 3, R("gilded_brass", 11))
-        cv.set(wx, wy_c, R("gaslight_amber", 13))
+            cv.set(wx, cy_ch, R("tarnished_silver", 9))
+        cv.fill_rect(wx - 1, wy_c - 1, 3, 3, R("burnished_copper", 9))
+        cv.set(wx, wy_c, R("coolwhite", 5))
 
-    # RIGHT (x=21..23, y=12..20): Miniature teak grandfather clock & swinging gilded pendulum
-    cv.fill_rect(21, 12, 3, 4, R("teak_varnish", 8))
-    cv.set(22, 13, R("gaslight_amber", 13))
-    cv.vline(22, 16, 19, R("gilded_brass", 9))
-    cv.fill_rect(21, 19, 3, 2, R("gilded_brass", 12))
+    cv.fill_rect(21, 12, 3, 4, R("walnut_burl", 7))
+    cv.set(22, 13, R("coolwhite", 5))
+    cv.vline(22, 16, 19, R("tarnished_silver", 10))
+    cv.fill_rect(21, 19, 3, 2, R("burnished_copper", 9))
     return cv
 
 
@@ -507,21 +485,21 @@ def gen_bay_automaton() -> Canvas:
     cv.fill_rect(8, 18, 3, 3, R("burnished_copper", 8))
 
     # CENTER (x=12..19, y=11..20): Burnished-Copper & Gilded-Brass Automaton Bust!
-    cv.hline(14, 17, 11, R("gilded_brass", 12))
+    cv.hline(14, 17, 11, R("tarnished_silver", 12))
     cv.fill_rect(13, 12, 6, 4, R("burnished_copper", 9))
-    cv.vline(13, 12, 14, R("gilded_brass", 11))
+    cv.vline(13, 12, 14, R("tarnished_silver", 11))
     cv.vline(18, 12, 15, R("burnished_copper", 5))
     cv.set(14, 13, R("aether_cyan", 11))
     cv.set(17, 13, R("aether_cyan", 11))
     cv.hline(15, 16, 15, R("burnished_copper", 4))
     cv.fill_rect(12, 16, 8, 4, R("burnished_copper", 8))
-    cv.hline(12, 14, 16, R("gilded_brass", 11))
+    cv.hline(12, 14, 16, R("tarnished_silver", 11))
     cv.vline(19, 16, 19, R("burnished_copper", 4))
     cv.fill_rect(15, 17, 2, 2, R("aether_cyan", 10))  # glowing aether chest core!
     cv.hline(13, 18, 20, R("prussian_iron", 4))
 
     # RIGHT (x=21..23, y=14..20): Gilded flywheel & precision caliper on stand
-    cv.stroke_rect(21, 14, 3, 4, R("gilded_brass", 10))
+    cv.stroke_rect(21, 14, 3, 4, R("tarnished_silver", 10))
     cv.set(22, 15, R("aether_cyan", 9))
     cv.vline(22, 18, 20, R("pewter_zinc", 8))
     return cv
@@ -542,7 +520,7 @@ def gen_bay_apothecary() -> Canvas:
         frame_idxs=(0, 2, 5, 8),
         skirt_panel_ramp="glazed_emerald",
         skirt_panel_idxs=(4, 6, 8),
-        sill_ramp="honey_bathstone",
+        sill_ramp="portland_ivory",
         valance_color=R("alchem_emerald", 9),
         brass_accents=True,
     )
@@ -559,10 +537,10 @@ def gen_bay_apothecary() -> Canvas:
 
     # CENTER (x=14..18, y=11..21): Sparking Burnished-Copper Tesla Coil!
     cv.fill_rect(14, 19, 5, 3, R("walnut_burl", 5))
-    cv.hline(14, 18, 19, R("gilded_brass", 10))
+    cv.hline(14, 18, 19, R("tarnished_silver", 10))
     for cy_coil in range(14, 19):
         cv.hline(15, 17, cy_coil, R("burnished_copper", 9 if cy_coil % 2 == 0 else 7))
-    cv.hline(15, 17, 13, R("gilded_brass", 12))
+    cv.hline(15, 17, 13, R("tarnished_silver", 12))
     cv.set(16, 12, R("aether_cyan", 11))
     for ax, ay, ac in (
         (14, 12, R("voltaic_violet", 10)), (13, 11, R("aether_cyan", 11)),
@@ -572,23 +550,23 @@ def gen_bay_apothecary() -> Canvas:
         cv.set(ax, ay, ac)
 
     # LEFT SHELVES (x=8..11): Luminous alchem_emerald & voltaic_violet glowing bottles
-    cv.hline(9, 10, 11, R("gilded_brass", 9))
+    cv.hline(9, 10, 11, R("tarnished_silver", 9))
     cv.fill_rect(8, 12, 4, 4, R("alchem_emerald", 7))
     cv.set(9, 13, R("alchem_emerald", 10))
     cv.set(8, 12, R("alchem_emerald", 11))
 
-    cv.hline(9, 10, 17, R("gilded_brass", 9))
+    cv.hline(9, 10, 17, R("tarnished_silver", 9))
     cv.fill_rect(8, 18, 4, 4, R("voltaic_violet", 7))
     cv.set(9, 19, R("voltaic_violet", 10))
     cv.set(8, 18, R("voltaic_violet", 11))
 
     # RIGHT SHELVES (x=20..23): Aether cyan flask & ruby/amber elixir retorts
-    cv.hline(21, 22, 11, R("gilded_brass", 9))
+    cv.hline(21, 22, 11, R("tarnished_silver", 9))
     cv.fill_rect(20, 12, 4, 4, R("aether_cyan", 8))
     cv.set(21, 13, R("aether_cyan", 10))
     cv.set(20, 12, R("portland_ivory", 11))
 
-    cv.hline(21, 22, 17, R("gilded_brass", 9))
+    cv.hline(21, 22, 17, R("tarnished_silver", 9))
     cv.fill_rect(20, 18, 4, 4, R("stained_ruby", 9))
     cv.vline(23, 18, 21, R("crimson_enamel", 5))
     cv.set(20, 18, R("gaslight_amber", 12))
@@ -600,78 +578,74 @@ def gen_bay_apothecary() -> Canvas:
 #    crimson_enamel + marigold_awning striped canopy + honey_bathstone warm pies!
 # =============================================================================
 def gen_bay_bakery() -> Canvas:
+    """Crimson & Portland-white striped patisserie canopy + copper coffee urn & berry tarts (0% yellow!)."""
     cv = Canvas(32, 32)
     _draw_bay_shell(
         cv,
         hood_ramp="crimson_enamel",
-        hood_rib_ramp="marigold_awning",
-        hood_rib_idx=(10, 8),
+        hood_rib_ramp="portland_ivory",
+        hood_rib_idx=(11, 8),
         frame_ramp="crimson_enamel",
         frame_idxs=(0, 3, 6, 8),
-        skirt_panel_ramp="honey_bathstone",
+        skirt_panel_ramp="portland_ivory",
         skirt_panel_idxs=(6, 8, 10),
-        sill_ramp="honey_bathstone",
-        valance_color=R("marigold_awning", 10),
+        sill_ramp="portland_ivory",
+        valance_color=R("portland_ivory", 11),
         brass_accents=True,
-        stripe_hood_ramp="marigold_awning",
+        stripe_hood_ramp="portland_ivory",
         metal_threshold=False,
     )
     for y in range(10, 23):
         for x in range(7, 25):
-            cv.set(x, y, R("teak_varnish", 5 if (x + y) % 3 == 0 else 4))
-    cv.hline(7, 24, 15, R("honey_bathstone", 9))
-    cv.hline(7, 24, 22, R("honey_bathstone", 9))
+            cv.set(x, y, R("walnut_burl", 4 if (x + y) % 3 == 0 else 3))
+    cv.hline(7, 24, 15, R("portland_ivory", 9))
+    cv.hline(7, 24, 22, R("portland_ivory", 9))
 
-    # LEFT (x=8..13): Golden-crust honey_bathstone & marigold Victorian berry pies
-    cv.hline(8, 12, 13, R("honey_bathstone", 10))
-    cv.hline(8, 12, 14, R("marigold_awning", 8))
-    cv.set(10, 12, R("crimson_enamel", 8))
+    # LEFT (x=8..13): Frosted berry cakes & terracotta-crusted pastries
+    cv.hline(8, 12, 13, R("portland_ivory", 11))
+    cv.hline(8, 12, 14, R("terracotta_ornament", 8))
+    cv.set(10, 12, R("crimson_enamel", 9))
 
-    cv.hline(8, 13, 19, R("honey_bathstone", 11))
-    cv.hline(8, 13, 20, R("marigold_awning", 9))
-    cv.hline(8, 13, 21, R("oiled_leather", 8))
+    cv.hline(8, 13, 19, R("rose_petal", 10))
+    cv.hline(8, 13, 20, R("terracotta_ornament", 8))
+    cv.hline(8, 13, 21, R("walnut_burl", 7))
 
-    # CENTER (x=14..18, y=11..21): Gleaming Burnished-Copper Steam Coffee/Tea Urn!
-    cv.set(16, 11, R("portland_ivory", 11))
-    cv.hline(15, 17, 12, R("gilded_brass", 12))
+    # CENTER (x=14..18, y=11..21): Gleaming Burnished-Copper & Silver Steam Coffee Urn!
+    cv.set(16, 11, R("coolwhite", 5))
+    cv.hline(15, 17, 12, R("tarnished_silver", 12))
     cv.fill_rect(14, 13, 5, 6, R("burnished_copper", 8))
-    cv.vline(14, 13, 18, R("gilded_brass", 11))
+    cv.vline(14, 13, 18, R("burnished_copper", 10))
     cv.vline(18, 13, 18, R("burnished_copper", 4))
-    cv.set(16, 15, R("gaslight_amber", 13))
-    cv.set(13, 16, R("gilded_brass", 10))
-    cv.vline(15, 19, 21, R("gilded_brass", 10))
+    cv.set(16, 15, R("aether_cyan", 10))
+    cv.set(13, 16, R("tarnished_silver", 10))
+    cv.vline(15, 19, 21, R("burnished_copper", 9))
     cv.vline(17, 19, 21, R("burnished_copper", 6))
 
-    # RIGHT (x=19..23): Tiered rose-berry tarts & golden brioche loaves
-    cv.fill_rect(20, 12, 4, 3, R("marigold_awning", 8))
-    cv.hline(20, 23, 12, R("honey_bathstone", 11))
+    # RIGHT (x=19..23): Tiered rose-berry tarts & glazed pastries
+    cv.fill_rect(20, 12, 4, 3, R("terracotta_ornament", 8))
+    cv.hline(20, 23, 12, R("portland_ivory", 11))
     cv.hline(19, 23, 19, R("portland_ivory", 11))
-    cv.hline(19, 23, 20, R("rose_petal", 8))
-    cv.hline(20, 22, 21, R("honey_bathstone", 9))
+    cv.hline(19, 23, 20, R("rose_petal", 9))
+    cv.hline(20, 22, 21, R("terracotta_ornament", 7))
     return cv
 
 
-# =============================================================================
-# 8b. sp-v2-bay-bookshop.png (32x32)
-#     walnut_burl + burgundy_velvet + gilded_brass antiquarian book & celestial globe bay!
-# =============================================================================
 def gen_bay_bookshop() -> Canvas:
     cv = Canvas(32, 32)
     _draw_bay_shell(
         cv,
         hood_ramp="burgundy_velvet",
-        hood_rib_ramp="gilded_brass",
+        hood_rib_ramp="tarnished_silver",
         hood_rib_idx=(11, 8),
         frame_ramp="walnut_burl",
         frame_idxs=(0, 3, 6, 9),
         skirt_panel_ramp="burgundy_velvet",
         skirt_panel_idxs=(4, 6, 8),
-        sill_ramp="honey_bathstone",
-        valance_color=R("gilded_brass", 11),
+        sill_ramp="portland_ivory",
+        valance_color=R("portland_ivory", 10),
         brass_accents=True,
         metal_threshold=True,
     )
-    # Warm walnut library interior with burgundy_velvet display cloth (x=7..24, y=10..22)
     for y in range(10, 23):
         for x in range(7, 25):
             if y >= 21:
@@ -679,39 +653,35 @@ def gen_bay_bookshop() -> Canvas:
             else:
                 cv.set(x, y, R("walnut_burl", 2 if (x + y) % 3 else 1))
     cv.hline(7, 14, 16, R("walnut_burl", 7))
-    cv.set(8, 11, R("gaslight_amber", 12))
+    cv.set(8, 11, R("aether_cyan", 10))
 
-    # LEFT (x=8..14): Leather-bound & gilded folio volumes in crimson, cobalt, emerald & brass
     book_spines = [
         (8, 12, 4, "crimson_enamel", 8),
         (9, 11, 5, "cobalt_enamel", 8),
-        (10, 12, 4, "gilded_brass", 10),
+        (10, 12, 4, "verdigris_mint", 8),
         (11, 11, 5, "british_racing_green", 8),
         (12, 13, 3, "plum_slate", 8),
-        (13, 12, 4, "oiled_leather", 9),
+        (13, 12, 4, "burnished_copper", 8),
     ]
     for bx, by0, bh, bramp, bidx in book_spines:
         cv.vline(bx, by0, by0 + bh - 1, R(bramp, bidx))
-        cv.set(bx, by0 + 1, R("gilded_brass", 12))  # gold-leaf spine band!
+        cv.set(bx, by0 + 1, R("portland_ivory", 11))
 
-    # Open illuminated parchment quarto on brass lectern (x=8..13, y=18..20)
-    cv.fill_rect(8, 18, 6, 2, R("parchment_linen", 12))
+    cv.fill_rect(8, 18, 6, 2, R("portland_ivory", 11))
     cv.vline(11, 18, 19, R("walnut_burl", 4))
-    cv.set(9, 18, R("crimson_enamel", 8))  # illuminated rubric initial
-    cv.hline(9, 12, 20, R("gilded_brass", 9))
+    cv.set(9, 18, R("crimson_enamel", 8))
+    cv.hline(9, 12, 20, R("burnished_copper", 8))
 
-    # RIGHT/CENTER (x=16..23, y=12..20): Gilded-Brass Armillary Celestial Globe!
-    cv.stroke_rect(17, 13, 5, 5, R("gilded_brass", 11))
+    cv.stroke_rect(17, 13, 5, 5, R("burnished_copper", 9))
     cv.fill_rect(18, 14, 3, 3, R("cobalt_enamel", 8))
     cv.set(18, 14, R("aether_cyan", 10))
-    cv.set(19, 15, R("gilded_brass", 12))  # ecliptic brass meridian band
-    cv.set(20, 15, R("gilded_brass", 10))
-    cv.vline(19, 18, 20, R("gilded_brass", 9))
+    cv.set(19, 15, R("tarnished_silver", 12))
+    cv.set(20, 15, R("burnished_copper", 9))
+    cv.vline(19, 18, 20, R("burnished_copper", 7))
     cv.hline(17, 21, 20, R("walnut_burl", 8))
-    # Tall brass oil reading lamp at x=23
-    cv.set(23, 14, R("gaslight_amber", 13))
-    cv.set(23, 15, R("gaslight_amber", 10))
-    cv.vline(23, 16, 20, R("gilded_brass", 10))
+    cv.set(23, 14, R("alchem_emerald", 10))
+    cv.set(23, 15, R("alchem_emerald", 8))
+    cv.vline(23, 16, 20, R("burnished_copper", 8))
     return cv
 
 
@@ -751,7 +721,7 @@ def gen_bay_haberdasher() -> Canvas:
     cv.fill_rect(10, 12, 3, 3, R("boiler_soot", 4))
     cv.vline(10, 12, 14, R("boiler_soot", 7))
     cv.hline(10, 12, 14, R("crimson_enamel", 8))
-    cv.set(11, 14, R("gilded_brass", 12))
+    cv.set(11, 14, R("tarnished_silver", 12))
     cv.hline(9, 13, 15, R("boiler_soot", 5))
     # Rose-petal ribboned bonnet below (y=18..20)
     cv.fill_rect(9, 18, 4, 2, R("rose_petal", 9))
@@ -759,18 +729,18 @@ def gen_bay_haberdasher() -> Canvas:
     cv.set(11, 20, R("portland_ivory", 11))
 
     # CENTER (x=14..18, y=11..20): Tailored Victorian Dress Form / Waistcoat Mannequin!
-    cv.set(16, 11, R("gilded_brass", 12))  # brass neck finial
+    cv.set(16, 11, R("tarnished_silver", 12))  # brass neck finial
     cv.fill_rect(14, 12, 5, 4, R("rose_petal", 8))
     cv.vline(16, 12, 15, R("portland_ivory", 11))  # ivory lace jabot / shirtfront
     cv.vline(14, 12, 15, R("rose_petal", 10))
-    cv.fill_rect(15, 16, 3, 2, R("gilded_brass", 10))  # corseted brass-buckled waist
+    cv.fill_rect(15, 16, 3, 2, R("tarnished_silver", 10))  # corseted brass-buckled waist
     cv.fill_rect(14, 18, 5, 3, R("rose_petal", 7))
     cv.vline(14, 18, 20, R("rose_petal", 10))
 
     # RIGHT (x=20..22, y=12..20): Gleaming Brass Tailoring Shears & Lavender Silk Bolts!
-    cv.set(20, 12, R("gilded_brass", 12))
-    cv.set(22, 12, R("gilded_brass", 11))
-    cv.set(21, 13, R("gilded_brass", 10))
+    cv.set(20, 12, R("tarnished_silver", 12))
+    cv.set(22, 12, R("tarnished_silver", 11))
+    cv.set(21, 13, R("tarnished_silver", 10))
     cv.vline(21, 14, 16, R("tarnished_silver", 12))
     cv.fill_rect(20, 18, 3, 3, R("lavender_bloom", 9))
     cv.hline(20, 22, 18, R("portland_ivory", 11))
@@ -794,7 +764,7 @@ def gen_door_iron_double() -> Canvas:
         table = {5: 4, 6: 7, 7: 9, 8: 10}
         return table.get(y, 10)
 
-    # Riveted stone & cast-iron industrial portal arch (y=1..28)
+    # Twin riveted boiler-iron double doors with russet-copper straps & cool sapphire portholes (0% yellow!)
     for y in range(1, 29):
         hw = outer_hw(y)
         xl, xr = 16 - hw, 15 + hw
@@ -804,35 +774,31 @@ def gen_door_iron_double() -> Canvas:
             if dhw > 0 and dxl <= x <= dxr:
                 continue
             if x in (xl, xr) or y == 1:
-                cv.set(x, y, R("kuro", 0))
+                cv.set(x, y, R("prussian_iron", 0))
             elif y <= 5 and x in (15, 16):
-                # Brass keystone boss
-                cv.set(x, y, R("yellow", 5 if x == 15 else 4))
+                cv.set(x, y, R("burnished_copper", 8 if x == 15 else 6))
             elif x < 16:
                 riv = (y % 4 == 2) and (x == xl + 2)
-                cv.set(x, y, R("yellow", 4) if riv else R("ibushi", 5 if x == xl + 1 else 4))
+                cv.set(x, y, R("tarnished_silver", 10) if riv else R("ibushi", 5 if x == xl + 1 else 4))
             else:
                 riv = (y % 4 == 2) and (x == xr - 2)
-                cv.set(x, y, R("orange", 3) if riv else R("ibushi", 3 if x < xr - 1 else 1))
+                cv.set(x, y, R("pewter_zinc", 7) if riv else R("ibushi", 3 if x < xr - 1 else 1))
 
-    # Twin riveted boiler-iron double doors (x=6..25, y=5..28)
     for y in range(5, 29):
         dhw = inner_hw(y)
         dxl, dxr = 16 - dhw, 15 + dhw
         for x in range(dxl, dxr + 1):
             if x in (15, 16):
-                cv.set(x, y, R("yellow", 4) if (x == 15 and y % 4 == 0) else R("kuro", 0 if x == 16 else 2))
+                cv.set(x, y, R("tarnished_silver", 10) if (x == 15 and y % 4 == 0) else R("prussian_iron", 0 if x == 16 else 2))
             elif x == dxl or y <= 6:
-                cv.set(x, y, R("kuro", 0))
+                cv.set(x, y, R("prussian_iron", 0))
             elif y in (15, 25):
-                # Horizontal riveted brass reinforcement straps
-                cv.set(x, y, R("yellow", 5 if x % 3 == 0 else 4) if x < 15 else R("orange", 4 if x % 3 == 0 else 3))
+                cv.set(x, y, R("burnished_copper", 8 if x % 3 == 0 else 6) if x < 15 else R("burnished_copper", 6 if x % 3 == 0 else 4))
             elif x in (7, 14, 17, 24) and (y % 3 == 1):
                 cv.set(x, y, R("steel", 5 if x < 15 else 4))
             else:
-                cv.set(x, y, R("steel", 3 if x < 15 else 2) if y < 22 else R("kuro", 2 if x < 15 else 1))
+                cv.set(x, y, R("steel", 3 if x < 15 else 2) if y < 22 else R("prussian_iron", 2 if x < 15 else 1))
 
-    # Twin round brass-rimmed illuminated porthole windows on upper leaves (cx=10.5 & 20.5, cy=10.5)
     for pcx in (10, 20):
         for py in range(8, 14):
             for px in range(pcx - 2, pcx + 4):
@@ -840,126 +806,108 @@ def gen_door_iron_double() -> Canvas:
                 if d > 3.2:
                     continue
                 if d >= 2.2:
-                    cv.set(px, py, R("yellow", 5 if px <= pcx else 4))
+                    cv.set(px, py, R("burnished_copper", 8 if px <= pcx else 5))
                 else:
-                    cv.set(px, py, R("cream", 6) if (px == pcx and py == 9) else R("yellow", 5))
+                    cv.set(px, py, R("coolwhite", 5) if (px == pcx and py == 9) else R("aether_cyan", 9))
 
-    # Brass valve-wheel / lever latches at center (y=18..20)
-    for lx, col in ((12, 5), (13, 4), (18, 4), (19, 3)):
-        cv.set(lx, 19, R("yellow", col))
-        cv.set(lx, 20, R("orange", max(2, col - 1)))
+    for lx, col in ((12, 11), (13, 9), (18, 9), (19, 7)):
+        cv.set(lx, 19, R("tarnished_silver", col))
+        cv.set(lx, 20, R("pewter_zinc", max(4, col - 3)))
 
     _draw_stone_threshold(cv, 1, 30, 29, metal_lip=True)
     return cv
 
 
-# =============================================================================
-# 10. sp-v2-door-victorian-pub.png (32x32)
-#     Carved mahogany & warm etched-glass double Victorian pub/hotel doors!
-# =============================================================================
 def gen_door_victorian_pub() -> Canvas:
+    """Carved mahogany & cool frosted sapphire etched-glass double Victorian pub doors (0% yellow!)."""
     cv = Canvas(32, 32)
-    # Moulded mahogany & brass entablature cornice (y=2..6, x=1..30)
     for x in range(1, 31):
-        cv.set(x, 2, R("darkwood", 0))
-        cv.set(x, 3, R("darkwood", 0) if x in (1, 30) else R("yellow", 5 if x < 20 else 4))
-        cv.set(x, 4, R("darkwood", 0) if x in (1, 30) else R("cha", 5 if x < 18 else 3))
-        cv.set(x, 5, R("darkwood", 1 if x % 2 == 0 else 0))
+        cv.set(x, 2, R("walnut_burl", 0))
+        cv.set(x, 3, R("walnut_burl", 0) if x in (1, 30) else R("portland_ivory", 10 if x < 20 else 8))
+        cv.set(x, 4, R("walnut_burl", 0) if x in (1, 30) else R("burgundy_velvet", 7 if x < 18 else 5))
+        cv.set(x, 5, R("walnut_burl", 1 if x % 2 == 0 else 0))
 
-    # Outer carved mahogany pilasters (x=2..5 and x=26..29, y=6..28)
     for y in range(6, 29):
-        cv.set(2, y, R("darkwood", 0))
-        cv.set(3, y, R("cha", 5 if y % 6 != 0 else 6))
-        cv.set(4, y, R("cha", 4))
-        cv.set(5, y, R("darkwood", 1))
-        cv.set(26, y, R("cha", 3))
-        cv.set(27, y, R("cha", 2))
-        cv.set(28, y, R("darkwood", 1))
-        cv.set(29, y, R("darkwood", 0))
+        cv.set(2, y, R("walnut_burl", 0))
+        cv.set(3, y, R("walnut_burl", 7 if y % 6 != 0 else 8))
+        cv.set(4, y, R("walnut_burl", 5))
+        cv.set(5, y, R("walnut_burl", 2))
+        cv.set(26, y, R("walnut_burl", 4))
+        cv.set(27, y, R("walnut_burl", 3))
+        cv.set(28, y, R("walnut_burl", 1))
+        cv.set(29, y, R("walnut_burl", 0))
 
-    # Warm stained/etched glass transom fanlight (x=6..25, y=6..10)
     for y in range(6, 10):
         for x in range(6, 26):
             if x in (11, 15, 16, 20):
-                cv.set(x, y, R("yellow", 4))
+                cv.set(x, y, R("portland_ivory", 9))
             else:
-                cv.set(x, y, R("yellow", 5) if (10 <= x <= 21 and y in (7, 8)) else R("orange", 4))
-    cv.hline(5, 26, 10, R("darkwood", 0))
-    cv.hline(6, 25, 11, R("cha", 4))
+                cv.set(x, y, R("aether_cyan", 9) if (10 <= x <= 21 and y in (7, 8)) else R("stained_sapphire", 7))
+    cv.hline(5, 26, 10, R("walnut_burl", 0))
+    cv.hline(6, 25, 11, R("walnut_burl", 5))
 
-    # Twin mahogany pub leaves (x=6..15 & x=16..25, y=12..28)
     for y in range(12, 29):
         for x in range(6, 26):
             if x in (15, 16):
-                cv.set(x, y, R("darkwood", 0 if x == 16 else 2))
+                cv.set(x, y, R("walnut_burl", 0 if x == 16 else 2))
             elif y >= 26:
-                # Gleaming brass kickplates at bottom of pub doors!
-                cv.set(x, y, R("yellow", 5 if (x < 15 and y == 26) else 4) if x < 22 else R("orange", 3))
+                cv.set(x, y, R("burnished_copper", 7 if (x < 15 and y == 26) else 5) if x < 22 else R("burnished_copper", 4))
             elif 13 <= y <= 20 and (8 <= x <= 13 or 18 <= x <= 23):
-                # Warm glowing amber etched-glass pub panes
                 etched = (x in (10, 11, 20, 21) and y in (15, 16, 17))
-                cv.set(x, y, R("cream", 6) if etched else (R("yellow", 5) if y < 18 else R("orange", 4)))
+                cv.set(x, y, R("coolwhite", 5) if etched else (R("stained_sapphire", 8) if y < 17 else R("stained_sapphire", 6)))
             elif 22 <= y <= 25 and (8 <= x <= 13 or 18 <= x <= 23):
-                cv.set(x, y, R("cha", 5 if y == 22 else 3))
+                cv.set(x, y, R("burgundy_velvet", 6 if y == 22 else 4))
             else:
-                cv.set(x, y, R("cha", 4 if x < 15 else 3))
+                cv.set(x, y, R("walnut_burl", 5 if x < 15 else 3))
 
-    # Twin vertical brass push-plates (x=14 & x=17, y=18..22)
     for py in range(18, 23):
-        cv.set(14, py, R("yellow", 5))
-        cv.set(17, py, R("yellow", 4))
+        cv.set(14, py, R("tarnished_silver", 11))
+        cv.set(17, py, R("tarnished_silver", 9))
 
     _draw_stone_threshold(cv, 1, 30, 29)
     return cv
 
 
-# =============================================================================
-# 11. sp-v2-door-shop-brass.png (16x32)
-#     Single Victorian shop door with brass fanlight transom!
-# =============================================================================
 def gen_door_shop_brass() -> Canvas:
+    """Single Victorian walnut & British-racing-green shop door with frosted sapphire fanlight (0% yellow!)."""
     cv = Canvas(16, 32)
-    # Brass-trimmed mahogany cornice lintel (y=2..5, x=1..14)
     for x in range(1, 15):
-        cv.set(x, 2, R("darkwood", 0))
-        cv.set(x, 3, R("darkwood", 0) if x in (1, 14) else R("yellow", 5 if x < 10 else 4))
-        cv.set(x, 4, R("darkwood", 0) if x in (1, 14) else R("cha", 4 if x < 10 else 3))
-        cv.set(x, 5, R("darkwood", 1))
+        cv.set(x, 2, R("walnut_burl", 0))
+        cv.set(x, 3, R("walnut_burl", 0) if x in (1, 14) else R("portland_ivory", 10 if x < 10 else 8))
+        cv.set(x, 4, R("walnut_burl", 0) if x in (1, 14) else R("british_racing_green", 6 if x < 10 else 4))
+        cv.set(x, 5, R("walnut_burl", 1))
 
-    # Door casing (x=2..13, y=6..28) + brass-spoked transom window (y=6..9)
     for y in range(6, 29):
-        cv.set(2, y, R("darkwood", 0))
-        cv.set(3, y, R("yellow", 4) if y in (6, 10, 27) else R("cha", 5))
-        cv.set(12, y, R("cha", 2))
-        cv.set(13, y, R("darkwood", 0))
+        cv.set(2, y, R("walnut_burl", 0))
+        cv.set(3, y, R("portland_ivory", 9) if y in (6, 10, 27) else R("walnut_burl", 6))
+        cv.set(12, y, R("walnut_burl", 3))
+        cv.set(13, y, R("walnut_burl", 0))
 
     for y in range(6, 10):
         for x in range(4, 12):
             if x in (7, 8) or (y == 8 and x in (5, 10)):
-                cv.set(x, y, R("yellow", 4))
+                cv.set(x, y, R("portland_ivory", 9))
             else:
-                cv.set(x, y, R("yellow", 5) if y in (7, 8) else R("orange", 4))
-    cv.hline(3, 12, 10, R("darkwood", 1))
+                cv.set(x, y, R("aether_cyan", 9) if y in (7, 8) else R("stained_sapphire", 7))
+    cv.hline(3, 12, 10, R("walnut_burl", 1))
 
-    # Mahogany door leaf (x=4..11, y=11..28) with upper glass + lower brass/wood panel
     for y in range(11, 29):
         for x in range(4, 12):
             if y >= 27:
-                cv.set(x, y, R("yellow", 4 if x < 9 else 3))
+                cv.set(x, y, R("burnished_copper", 7 if x < 9 else 5))
             elif 12 <= y <= 18 and 5 <= x <= 10:
                 if x == 7 or y == 15:
-                    cv.set(x, y, R("yellow", 3))
+                    cv.set(x, y, R("portland_ivory", 8))
                 else:
-                    cv.set(x, y, R("cream", 6) if (x == 6 and y == 13) else R("yellow", 5 if y < 16 else 4))
+                    cv.set(x, y, R("coolwhite", 5) if (x == 6 and y == 13) else R("stained_sapphire", 8 if y < 16 else 6))
             elif 21 <= y <= 25 and 5 <= x <= 10:
-                cv.set(x, y, R("cha", 5 if y == 21 or x == 5 else 3))
+                cv.set(x, y, R("british_racing_green", 6 if y == 21 or x == 5 else 4))
             else:
-                cv.set(x, y, R("cha", 4 if x < 9 else 2))
+                cv.set(x, y, R("walnut_burl", 5 if x < 9 else 3))
 
-    # Brass lever handle at x=9..10, y=19..20
-    cv.set(10, 19, R("yellow", 5))
-    cv.set(9, 19, R("yellow", 5))
-    cv.set(10, 20, R("orange", 4))
+    cv.set(10, 19, R("tarnished_silver", 11))
+    cv.set(9, 19, R("tarnished_silver", 11))
+    cv.set(10, 20, R("pewter_zinc", 7))
 
     _draw_stone_threshold(cv, 1, 14, 29)
     return cv
@@ -987,19 +935,19 @@ def gen_door_arcade_glass() -> Canvas:
                 elif y >= 24 and (x <= 4 or x >= 27):
                     cv.set(x, y, R("stone", 5 if x <= 4 else 3))
                 elif x < 16:
-                    cv.set(x, y, R("yellow", 4) if x == xl + 1 else R("orange", 3))
+                    cv.set(x, y, R("verdigris_mint", 8) if x == xl + 1 else R("burnished_copper", 6))
                 else:
-                    cv.set(x, y, R("cha", 3 if x < xr - 1 else 1))
+                    cv.set(x, y, R("burnished_copper", 4 if x < xr - 1 else 2))
                 continue
 
             if y == 11:
-                cv.set(x, y, R("yellow", 5) if x in (8, 15, 16, 23) else R("cha", 2))
+                cv.set(x, y, R("tarnished_silver", 11) if x in (8, 15, 16, 23) else R("burnished_copper", 4))
                 continue
             if x in (15, 16) and y >= 12:
-                cv.set(x, y, R("yellow", 4) if x == 15 else R("kuro", 1))
+                cv.set(x, y, R("verdigris_mint", 7) if x == 15 else R("prussian_iron", 1))
                 continue
             if y >= 25:
-                cv.set(x, y, R("yellow", 4 if x < 16 else 3) if y == 25 else R("cha", 2 if x < 16 else 1))
+                cv.set(x, y, R("verdigris_mint", 7 if x < 16 else 5) if y == 25 else R("burnished_copper", 4 if x < 16 else 2))
                 continue
 
             if y < 11:
@@ -1008,23 +956,22 @@ def gen_door_arcade_glass() -> Canvas:
                 ang = math.atan2(dy, dx)
                 spoke = abs(((ang / math.pi) * 6.0) - round((ang / math.pi) * 6.0)) < 0.08
                 if spoke:
-                    c = R("orange", 3)
+                    c = R("burnished_copper", 6)
                 elif abs(dx) < 4 and y >= 7:
-                    c = R("yellow", 5)
+                    c = R("aether_cyan", 10)
                 else:
                     c = R("glass", 6 if x < 15 else 5)
             else:
                 if (x in (10, 21)) or (y in (16, 21)):
-                    c = R("orange", 3 if x < 16 else 2)
+                    c = R("burnished_copper", 6 if x < 16 else 4)
                 elif (x + y) % 5 == 0 and y < 19:
-                    c = R("white", 6)
+                    c = R("coolwhite", 5)
                 elif 12 <= x <= 19 and 13 <= y <= 19:
                     c = R("glass", 6) if (x + y) % 2 == 0 else R("teal", 4)
                 else:
                     c = R("glass", 5 if x < 16 else 4)
             cv.set(x, y, c)
 
-    # Full-width wrought-copper & verdigris spandrel frame (x=0..31, y=0..10) so copper-arcade arches NEVER bleed!
     for y in range(0, 11):
         hw = 0 if y == 0 else arch_hw(y)
         xl, xr = (99, -1) if y == 0 else (16 - hw, 15 + hw)
@@ -1032,26 +979,23 @@ def gen_door_arcade_glass() -> Canvas:
             if xl <= x <= xr:
                 continue
             if y in (0, 1):
-                cv.set(x, y, R("teal", 3) if (x % 8 in (2, 3)) else R("kuro", 1 if y == 0 else 2))
+                cv.set(x, y, R("verdigris_mint", 6) if (x % 8 in (2, 3)) else R("prussian_iron", 1 if y == 0 else 2))
             elif x in (0, 31) or y == 2:
-                cv.set(x, y, R("kuro", 1))
+                cv.set(x, y, R("prussian_iron", 1))
             elif (x in (4, 27) and 4 <= y <= 8) or (y == 5 and x in (3, 5, 26, 28)):
-                cv.set(x, y, R("yellow", 4 if x < 16 else 3))
+                cv.set(x, y, R("verdigris_mint", 7 if x < 16 else 5))
             else:
-                cv.set(x, y, R("cha", 2) if (x + y) % 2 == 0 else R("kuro", 1))
+                cv.set(x, y, R("burnished_copper", 3) if (x + y) % 2 == 0 else R("prussian_iron", 1))
 
-    for hx0, hi in ((13, 5), (17, 4)):
-        cv.set(hx0, 18, R("yellow", hi))
-        cv.set(hx0, 19, R("yellow", hi))
-        cv.set(hx0 + 1, 19, R("orange", 4))
+    for hx0, hi in ((13, 11), (17, 9)):
+        cv.set(hx0, 18, R("tarnished_silver", hi))
+        cv.set(hx0, 19, R("tarnished_silver", hi))
+        cv.set(hx0 + 1, 19, R("pewter_zinc", 7))
 
     _draw_stone_threshold(cv, 1, 30, 29)
     return cv
 
 
-# =============================================================================
-# 13. sp-v2-roof-dormer.png (16x32)
-# =============================================================================
 def gen_roof_dormer() -> Canvas:
     cv = Canvas(16, 32)
     for y in range(3, 15):
@@ -1059,51 +1003,49 @@ def gen_roof_dormer() -> Canvas:
         rxl, rxr = 8 - roof_hw, 7 + roof_hw
         for x in range(rxl, rxr + 1):
             if x in (rxl, rxr):
-                cv.set(x, y, R("kuro", 0))
+                cv.set(x, y, R("prussian_iron", 0))
             elif x < 8:
                 cv.set(x, y, R("kawara", 4 if (y % 3 == 0) else 6))
             else:
                 cv.set(x, y, R("kawara", 1 if (y % 3 == 0) else 3))
 
     for ry in range(3, 7):
-        cv.set(7, ry, R("yellow", 4))
-        cv.set(8, ry, R("orange", 3))
-    cv.set(7, 2, R("yellow", 5))
-    cv.set(8, 2, R("orange", 4))
+        cv.set(7, ry, R("tarnished_silver", 10))
+        cv.set(8, ry, R("pewter_zinc", 6))
+    cv.set(7, 2, R("coolwhite", 5))
+    cv.set(8, 2, R("pewter_zinc", 7))
 
-    # Riveted brass/iron front gable bargeboards & cream/stone tympanum (y=6..14)
     for y in range(6, 15):
         ghw = min(6, 1 + (y - 6) * 5 // 8)
         gxl, gxr = 8 - ghw, 7 + ghw
         for x in range(gxl, gxr + 1):
             d = min(x - gxl, gxr - x)
             if d == 0:
-                cv.set(x, y, R("kuro", 0))
+                cv.set(x, y, R("prussian_iron", 0))
             elif d == 1:
-                cv.set(x, y, R("yellow", 4) if x < 8 else R("orange", 2))
+                cv.set(x, y, R("portland_ivory", 10) if x < 8 else R("portland_ivory", 7))
             else:
-                cv.set(x, y, R("cream", 5 if x < 8 else 4))
+                cv.set(x, y, R("portland_ivory", 9 if x < 8 else 6))
 
-    # Dormer cheeks & warm gaslit window (y=15..26, x=2..13)
     for y in range(15, 27):
-        cv.set(2, y, R("kuro", 0 if y == 15 else 2))
+        cv.set(2, y, R("prussian_iron", 0 if y == 15 else 2))
         cv.set(3, y, R("steel", 4))
         cv.set(12, y, R("steel", 2))
-        cv.set(13, y, R("kuro", 0))
+        cv.set(13, y, R("prussian_iron", 0))
 
         if y == 15:
-            cv.hline(4, 11, y, R("kuro", 1))
+            cv.hline(4, 11, y, R("prussian_iron", 1))
         elif y == 26:
             for sx in range(3, 13):
                 cv.set(sx, y, R("stone", 6 if sx < 9 else 4))
         elif y == 20:
-            cv.hline(4, 11, y, R("kuro", 1))
+            cv.hline(4, 11, y, R("portland_ivory", 9))
         else:
             for x in range(4, 12):
                 if x in (7, 8):
-                    cv.set(x, y, R("kuro", 2 if x == 7 else 1))
+                    cv.set(x, y, R("portland_ivory", 8 if x == 7 else 6))
                 else:
-                    cv.set(x, y, R("cream", 6) if (x == 5 and y == 17) else R("yellow", 5 if y < 22 else 4))
+                    cv.set(x, y, R("coolwhite", 5) if (x == 5 and y == 17) else R("stained_sapphire", 8 if y < 22 else 6))
 
     cv.hline(2, 13, 27, R("stone", 3))
     cv.set(2, 27, R("kuro", 0))
@@ -1155,7 +1097,7 @@ def gen_roof_smokestack_brick() -> Canvas:
             elif is_band:
                 riv = x in (5, 8, 10)
                 if x <= 8:
-                    cv.set(x, y, R("yellow", 5) if riv else R("steel", 4))
+                    cv.set(x, y, R("tarnished_silver", 11) if riv else R("steel", 4))
                 else:
                     cv.set(x, y, R("orange", 3) if riv else R("kuro", 2))
             elif x <= 8:
@@ -1181,8 +1123,8 @@ def gen_roof_smokestack_brick() -> Canvas:
 #     Twin polished brass & copper steam exhaust pipes with crisp steam wisps!
 # =============================================================================
 def gen_roof_exhaust_brass() -> Canvas:
+    """Twin burnished-copper & gunmetal-steel steam exhaust pipes (0% yellow!)."""
     cv = Canvas(16, 32)
-    # Crisp white/coolwhite steam wisps above both pipe mouths (binary alpha!)
     for sx, sy, sc in (
         (4, 0, R("white", 6)), (5, 0, R("coolwhite", 5)),
         (3, 1, R("white", 6)), (4, 1, R("coolwhite", 4)), (5, 2, R("coolwhite", 3)),
@@ -1190,105 +1132,90 @@ def gen_roof_exhaust_brass() -> Canvas:
     ):
         cv.set(sx, sy, sc)
 
-    # Left taller brass pipe (x=2..7, y=3..26) with flared cowl at y=3..5
     for x in range(2, 8):
-        cv.set(x, 3, R("kuro", 0) if x in (2, 7) else R("yellow", 5 if x < 5 else 4))
-        cv.set(x, 4, R("kuro", 0) if x in (2, 7) else R("ink", 0))
-        cv.set(x, 5, R("kuro", 0) if x in (2, 7) else R("orange", 4 if x < 5 else 3))
+        cv.set(x, 3, R("prussian_iron", 0) if x in (2, 7) else R("burnished_copper", 9 if x < 5 else 7))
+        cv.set(x, 4, R("prussian_iron", 0) if x in (2, 7) else R("ink", 0))
+        cv.set(x, 5, R("prussian_iron", 0) if x in (2, 7) else R("burnished_copper", 7 if x < 5 else 5))
     for y in range(6, 27):
         collar = y in (11, 18, 24)
-        cv.set(2, y, R("kuro", 0) if collar else TRANSPARENT)
-        cv.set(3, y, R("kuro", 0))
-        cv.set(4, y, R("yellow", 5))
-        cv.set(5, y, R("yellow", 4) if not collar else R("yellow", 5))
-        cv.set(6, y, R("orange", 3))
-        cv.set(7, y, R("kuro", 0))
+        cv.set(2, y, R("prussian_iron", 0) if collar else TRANSPARENT)
+        cv.set(3, y, R("prussian_iron", 0))
+        cv.set(4, y, R("burnished_copper", 9))
+        cv.set(5, y, R("burnished_copper", 7) if not collar else R("tarnished_silver", 11))
+        cv.set(6, y, R("burnished_copper", 4))
+        cv.set(7, y, R("prussian_iron", 0))
 
-    # Right shorter copper pipe (x=8..13, y=7..26) with flared cowl at y=7..9
     for x in range(8, 14):
-        cv.set(x, 7, R("kuro", 0) if x in (8, 13) else R("orange", 5 if x < 11 else 4))
-        cv.set(x, 8, R("kuro", 0) if x in (8, 13) else R("ink", 0))
-        cv.set(x, 9, R("kuro", 0) if x in (8, 13) else R("cha", 5 if x < 11 else 3))
+        cv.set(x, 7, R("prussian_iron", 0) if x in (8, 13) else R("pewter_zinc", 9 if x < 11 else 7))
+        cv.set(x, 8, R("prussian_iron", 0) if x in (8, 13) else R("ink", 0))
+        cv.set(x, 9, R("prussian_iron", 0) if x in (8, 13) else R("pewter_zinc", 7 if x < 11 else 5))
     for y in range(10, 27):
         collar = y in (14, 21)
-        cv.set(8, y, R("kuro", 0))
-        cv.set(9, y, R("orange", 5 if collar else 4))
-        cv.set(10, y, R("orange", 4 if collar else 3))
-        cv.set(11, y, R("cha", 3))
-        cv.set(12, y, R("kuro", 0))
+        cv.set(8, y, R("prussian_iron", 0))
+        cv.set(9, y, R("tarnished_silver", 10) if collar else R("pewter_zinc", 8))
+        cv.set(10, y, R("pewter_zinc", 7 if collar else 6))
+        cv.set(11, y, R("pewter_zinc", 4))
+        cv.set(12, y, R("prussian_iron", 0))
 
-    # Iron cross-clamp uniting both pipes at y=18
     cv.hline(3, 12, 18, R("steel", 3))
-    cv.set(3, 18, R("kuro", 0))
-    cv.set(12, 18, R("kuro", 0))
+    cv.set(3, 18, R("prussian_iron", 0))
+    cv.set(12, 18, R("prussian_iron", 0))
 
-    # Bolted steel roof flange base (y=27..30, x=2..13)
     for y in range(27, 30):
         for x in range(2, 14):
             if x in (2, 13):
-                cv.set(x, y, R("kuro", 0))
+                cv.set(x, y, R("prussian_iron", 0))
             elif y == 28 and x in (4, 7, 10, 11):
-                cv.set(x, y, R("yellow", 4))
+                cv.set(x, y, R("tarnished_silver", 10))
             else:
                 cv.set(x, y, R("steel", 4 if x < 8 else 2))
     for x in range(3, 13):
-        cv.set(x, 30, R("kuro", 0))
+        cv.set(x, 30, R("prussian_iron", 0))
     return cv
 
 
-# =============================================================================
-# 16. sp-v2-wall-steam-pipe.png (16x32)
-#     Vertical copper steam pipe + round brass pressure gauge + shutoff valve!
-#     CRITICAL: x=0..3 and x=12..15 100% transparent -> zero quoin/pilaster hits!
-# =============================================================================
 def gen_wall_steam_pipe() -> Canvas:
+    """Vertical burnished-copper steam pipe + silver-rimmed white pressure gauge (0% yellow!)."""
     cv = Canvas(16, 32)
-    # Top wall-entry elbow at y=3..5, x=5..10 (keeps y=0..2 transparent!)
     for x in range(5, 11):
-        cv.set(x, 3, R("kuro", 0))
-        cv.set(x, 4, R("kuro", 0) if x in (5, 10) else R("yellow", 5 if x < 8 else 3))
+        cv.set(x, 3, R("prussian_iron", 0))
+        cv.set(x, 4, R("prussian_iron", 0) if x in (5, 10) else R("burnished_copper", 8 if x < 8 else 5))
 
-    # Vertical copper conduit shaft (x=6..9, y=5..28)
     for y in range(5, 29):
-        cv.set(5, y, R("kuro", 0) if y in (7, 23, 27, 28) else TRANSPARENT)
+        cv.set(5, y, R("prussian_iron", 0) if y in (7, 23, 27, 28) else TRANSPARENT)
         if y in (7, 23):
-            # Bolted iron wall mounting clamp
             cv.hline(4, 11, y, R("steel", 4))
-            cv.set(4, y, R("kuro", 0))
-            cv.set(11, y, R("kuro", 0))
-            cv.set(5, y, R("yellow", 5))
-            cv.set(10, y, R("orange", 3))
+            cv.set(4, y, R("prussian_iron", 0))
+            cv.set(11, y, R("prussian_iron", 0))
+            cv.set(5, y, R("tarnished_silver", 11))
+            cv.set(10, y, R("pewter_zinc", 6))
             continue
-        cv.set(6, y, R("kuro", 0))
-        cv.set(7, y, R("yellow", 4) if (y % 5 == 0) else R("orange", 4))
-        cv.set(8, y, R("orange", 3))
-        cv.set(9, y, R("kuro", 0))
+        cv.set(6, y, R("prussian_iron", 0))
+        cv.set(7, y, R("burnished_copper", 9) if (y % 5 == 0) else R("burnished_copper", 7))
+        cv.set(8, y, R("burnished_copper", 5))
+        cv.set(9, y, R("prussian_iron", 0))
 
-    # Round Brass Pressure Gauge at x=4..11, y=10..17!
     for y in range(10, 18):
         for x in range(4, 12):
             if (x in (4, 11) and y in (10, 11, 16, 17)) or (x in (5, 10) and y in (10, 17)):
                 continue
             on_rim = (x in (4, 11)) or (y in (10, 17)) or (x in (5, 10) and y in (11, 16))
             if on_rim:
-                cv.set(x, y, R("kuro", 0) if (x == 11 or y == 17) else R("yellow", 5 if x <= 7 else 4))
+                cv.set(x, y, R("prussian_iron", 0) if (x == 11 or y == 17) else R("tarnished_silver", 10 if x <= 7 else 7))
             else:
-                cv.set(x, y, R("white", 6) if (x <= 7 and y <= 13) else R("cream", 5))
-    # Red/dark pressure needle inside dial
-    cv.set(7, 14, R("kuro", 0))
-    cv.set(8, 13, R("red", 4))
-    cv.set(9, 12, R("red", 4))
+                cv.set(x, y, R("coolwhite", 5) if (x <= 7 and y <= 13) else R("portland_ivory", 9))
+    cv.set(7, 14, R("prussian_iron", 0))
+    cv.set(8, 13, R("crimson_enamel", 8))
+    cv.set(9, 12, R("crimson_enamel", 8))
 
-    # Red-enamel & brass shutoff handwheel at x=5..10, y=19..21
-    cv.hline(6, 9, 19, R("red", 4))
-    cv.hline(5, 10, 20, R("red", 5))
-    cv.set(7, 20, R("yellow", 5))
-    cv.hline(6, 9, 21, R("red", 2))
+    cv.hline(6, 9, 19, R("crimson_enamel", 7))
+    cv.hline(5, 10, 20, R("crimson_enamel", 9))
+    cv.set(7, 20, R("tarnished_silver", 11))
+    cv.hline(6, 9, 21, R("crimson_enamel", 4))
 
-    # Grounded steel base flange at y=27..29, x=5..10
     for x in range(5, 11):
-        cv.set(x, 28, R("kuro", 0) if x in (5, 10) else R("steel", 4 if x < 8 else 2))
-        cv.set(x, 29, R("kuro", 0))
+        cv.set(x, 28, R("prussian_iron", 0) if x in (5, 10) else R("steel", 4 if x < 8 else 2))
+        cv.set(x, 29, R("prussian_iron", 0))
     return cv
 
 
@@ -1301,13 +1228,13 @@ def gen_turret_belfry_copper() -> Canvas:
 
     # 1. Brass lightning-rod & cogwheel weathervane finial (y=0..4)
     cv.set(23, 0, R("coolwhite", 5))
-    cv.set(23, 1, R("yellow", 5))
+    cv.set(23, 1, R("tarnished_silver", 11))
     cv.set(24, 1, R("orange", 4))
     for wx, wc in ((21, 5), (22, 4), (23, 5), (24, 4), (25, 3), (26, 2)):
-        cv.set(wx, 2, R("yellow" if wc >= 4 else "orange", wc))
-    cv.set(23, 3, R("yellow", 5))
+        cv.set(wx, 2, R("tarnished_silver", wc + 5))
+    cv.set(23, 3, R("tarnished_silver", 11))
     cv.set(24, 3, R("orange", 3))
-    cv.hline(22, 25, 4, R("yellow", 4))
+    cv.hline(22, 25, 4, R("tarnished_silver", 9))
 
     # 2. Steep 3-face planar octagonal oxidized verdigris-copper spire (y=5..32) + brass hip ribs!
     for y in range(5, 33):
@@ -1325,11 +1252,11 @@ def gen_turret_belfry_copper() -> Canvas:
             if y == 32 or (x in (xl, xr)):
                 cv.set(x, y, R("kuro", 0))
             elif on_l_hip:
-                cv.set(x, y, R("yellow", 5))
+                cv.set(x, y, R("tarnished_silver", 11))
             elif on_r_hip:
                 cv.set(x, y, R("orange", 3))
             elif on_arris:
-                cv.set(x, y, R("yellow", 4) if x == f1 else R("orange", 3))
+                cv.set(x, y, R("tarnished_silver", 9) if x == f1 else R("orange", 3))
             else:
                 # 3 planar copper facets: left sunlit (teal 4..5), center mid (teal 3..4), right shaded (teal 1..2)
                 idx = 5 if x < f1 else (3 if x <= f2 else 1)
@@ -1364,7 +1291,7 @@ def gen_turret_belfry_copper() -> Canvas:
                 continue
             if y >= 55:
                 ring_hi = y in (55, 57, 59, 61)
-                cv.set(x, y, R("yellow", 4) if (ring_hi and y == 55 and x < f2) else R("ibushi", min(6, base + 1) if ring_hi else max(1, base - 2)))
+                cv.set(x, y, R("tarnished_silver", 9) if (ring_hi and y == 55 and x < f2) else R("ibushi", min(6, base + 1) if ring_hi else max(1, base - 2)))
                 continue
             if x in (f1, f2):
                 # Crisp vertical brass/stone octagonal arris seam!
@@ -1392,11 +1319,11 @@ def gen_turret_belfry_copper() -> Canvas:
     for y in range(47, 53):
         for x in range(21, 27):
             if y == 52:
-                cv.set(x, y, R("yellow", 4))
+                cv.set(x, y, R("tarnished_silver", 9))
             elif x in (21, 26):
                 cv.set(x, y, R("kuro", 0))
             else:
-                cv.set(x, y, R("kuro", 1) if y % 2 == 0 else R("yellow", 4))
+                cv.set(x, y, R("kuro", 1) if y % 2 == 0 else R("tarnished_silver", 9))
 
     # Side facet narrow vertical slit louvers (x=9..10 and x=37..38, y=41..49)
     for y in range(41, 50):
@@ -1413,35 +1340,31 @@ def gen_turret_belfry_copper() -> Canvas:
 #     Flush-mounted wrought-iron & brass cogwheel pub/guild sign (ZERO text!)
 # =============================================================================
 def gen_sign_gear_hanging() -> Canvas:
+    """Flush-mounted wrought-iron & russet-copper/pewter cogwheel pub/guild sign (0% yellow!)."""
     cv = Canvas(16, 16)
-    # Flush left-edge wrought-iron wall mounting backplate (x=0..1, y=1..10)
     for y in range(1, 11):
-        cv.set(0, y, R("kuro", 0))
-        cv.set(1, y, R("yellow", 4) if y in (2, 9) else R("steel", 3))
+        cv.set(0, y, R("prussian_iron", 0))
+        cv.set(1, y, R("tarnished_silver", 10) if y in (2, 9) else R("steel", 3))
 
-    # Horizontal wrought-iron arm (x=2..14, y=2..3) + curled scroll finial
     for x in range(2, 14):
         cv.set(x, 2, R("steel", 4 if x < 11 else 3))
-        cv.set(x, 3, R("kuro", 1))
-    cv.set(13, 1, R("yellow", 4))
-    cv.set(14, 1, R("kuro", 2))
-    cv.set(14, 2, R("kuro", 0))
+        cv.set(x, 3, R("prussian_iron", 1))
+    cv.set(13, 1, R("tarnished_silver", 10))
+    cv.set(14, 1, R("prussian_iron", 2))
+    cv.set(14, 2, R("prussian_iron", 0))
 
-    # Diagonal S-brace under arm (x=2..6, y=4..7)
     for bx, by, bc in (
-        (2, 7, R("kuro", 1)),
+        (2, 7, R("prussian_iron", 1)),
         (3, 6, R("steel", 3)),
-        (4, 5, R("kuro", 2)),
+        (4, 5, R("prussian_iron", 2)),
         (5, 4, R("steel", 3)),
     ):
         cv.set(bx, by, bc)
 
-    # Twin short brass/iron chains (x=5 and x=11, y=4..5)
     for cx_ch in (5, 11):
-        cv.set(cx_ch, 4, R("yellow", 4))
-        cv.set(cx_ch, 5, R("kuro", 1))
+        cv.set(cx_ch, 4, R("tarnished_silver", 10))
+        cv.set(cx_ch, 5, R("prussian_iron", 1))
 
-    # Gleaming 8-tooth Brass Cogwheel Emblem (centered at 8.5, 10.5, x=4..13, y=6..15, ZERO text!)
     cx, cy = 8.5, 10.5
     for y in range(6, 16):
         for x in range(4, 14):
@@ -1450,18 +1373,17 @@ def gen_sign_gear_hanging() -> Canvas:
             r = math.hypot(dx, dy)
             if r > 4.8:
                 continue
-            ang = math.atan2(dy, dx)
             tooth = (abs(dx) < 1.1 or abs(dy) < 1.1 or abs(abs(dx) - abs(dy)) < 0.85)
             if r >= 3.85 and not tooth:
                 continue
             if r >= 4.15:
-                cv.set(x, y, R("kuro", 0) if (dx > 0.5 or dy > 0.5) else R("yellow", 5))
+                cv.set(x, y, R("prussian_iron", 0) if (dx > 0.5 or dy > 0.5) else R("burnished_copper", 9))
             elif r <= 1.3:
-                cv.set(x, y, R("kuro", 0))  # open center axle bore
+                cv.set(x, y, R("prussian_iron", 0))
             elif r <= 2.3:
-                cv.set(x, y, R("orange", 4 if dx < 0 else 3))  # warm copper inner collar
+                cv.set(x, y, R("crimson_enamel", 8 if dx < 0 else 6))
             else:
-                cv.set(x, y, R("white", 6) if (x == 6 and y == 8) else R("yellow", 5 if (dx + dy < 0.5) else 4))
+                cv.set(x, y, R("coolwhite", 5) if (x == 6 and y == 8) else R("burnished_copper", 8 if (dx + dy < 0.5) else 6))
     return cv
 
 

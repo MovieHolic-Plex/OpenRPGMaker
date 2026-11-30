@@ -59,28 +59,28 @@ def _load_crop_grid(stem: str) -> list[list[Image.Image]]:
 
 
 def _make_victorian_small_sash() -> Image.Image:
-    """16x16 brass-trimmed upper Victorian sash window (y=5..15, preserves y=0..4 eave shadow!)."""
+    """16x16 Portland-framed upper Victorian sash window with cool reflective sapphire glass (0% yellow!)."""
     im = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
     px = im.load()
     assert px is not None
     for x in range(3, 13):
-        px[x, 5] = R("kuro", 0) if x in (3, 12) else R("stone", 6 if x < 9 else 4)
-        px[x, 6] = R("kuro", 0) if x in (3, 12) else R("yellow", 4 if x < 9 else 3)
+        px[x, 5] = R("prussian_iron", 0) if x in (3, 12) else R("portland_ivory", 10 if x < 9 else 7)
+        px[x, 6] = R("prussian_iron", 0) if x in (3, 12) else R("portland_ivory", 8 if x < 9 else 6)
     for y in range(7, 14):
-        px[3, y] = R("kuro", 0)
-        px[4, y] = R("darkwood", 3)
-        px[11, y] = R("darkwood", 1)
-        px[12, y] = R("kuro", 0)
+        px[3, y] = R("prussian_iron", 0)
+        px[4, y] = R("portland_ivory", 9)
+        px[11, y] = R("portland_ivory", 6)
+        px[12, y] = R("prussian_iron", 0)
         for x in range(5, 11):
             if y == 10:
-                px[x, y] = R("yellow", 4)
+                px[x, y] = R("portland_ivory", 8)
             elif x == 7 and y < 10:
-                px[x, y] = R("darkwood", 2)
+                px[x, y] = R("portland_ivory", 7)
             else:
-                c = R("cream", 6) if (x == 6 and y == 8) else (R("yellow", 5) if y in (8, 9, 11, 12) else R("orange", 4))
+                c = R("coolwhite", 5) if (x == 6 and y == 8) else (R("stained_sapphire", 8) if y in (8, 9) else R("stained_sapphire", 6))
                 px[x, y] = c
     for x in range(2, 14):
-        px[x, 14] = R("kuro", 0) if x in (2, 13) else R("stone", 6 if x < 9 else 4)
+        px[x, 14] = R("prussian_iron", 0) if x in (2, 13) else R("portland_ivory", 10 if x < 9 else 7)
     for x in range(3, 13):
         px[x, 15] = R("stone", 2 if x < 9 else 0)
     return im
@@ -278,13 +278,13 @@ def _paint_industrial_studs_and_beams(
         for py in range(y_top, y_bot_px):
             bolt = (py % 10 == 4)
             if 0 <= px_l < canvas.width:
-                cpx[px_l, py] = R("yellow", 4) if bolt else R("wood", 3)
+                cpx[px_l, py] = R("tarnished_silver", 9) if bolt else R("wood", 3)
             if 0 <= px_r < canvas.width:
                 cpx[px_r, py] = R("kuro", 1) if bolt else R("darkwood", 2)
     for hy_tile in h_beam_rows:
         py0 = hy_tile * T
         for px in range(3, W * T - 3):
-            cpx[px, py0] = R("wood", 4) if (px % 8 != 4) else R("yellow", 4)
+            cpx[px, py0] = R("wood", 4) if (px % 8 != 4) else R("tarnished_silver", 9)
             cpx[px, py0 + 1] = R("darkwood", 2)
 
 
@@ -300,19 +300,19 @@ def _paint_party_wall_pier_and_firewall(
     assert cpx is not None
     seam_px = seam_tile_x * T
 
-    # 1) Stepped stone & brass-capped roof party-wall firewall coping (py = 2 .. rh*T - 1)
+    # 1) Stepped stone & copper-capped roof party-wall firewall coping (py = 2 .. rh*T - 1)
     for py in range(2, rh_tiles * T):
         if py == 2:
-            cols = (R("kuro", 0), R("kuro", 0), R("kuro", 0), R("kuro", 0))
+            cols = (R("prussian_iron", 0), R("prussian_iron", 0), R("prussian_iron", 0), R("prussian_iron", 0))
         elif py == 3:
-            cols = (R("kuro", 1), R("yellow", 5), R("orange", 4), R("kuro", 1))
+            cols = (R("prussian_iron", 1), R("portland_ivory", 10), R("portland_ivory", 7), R("prussian_iron", 1))
         else:
             step = (py % 4 == 0)
             cols = (
                 R("ibushi", 2),
                 R("stone", 4 if step else 6),
                 R("stone", 3 if step else 4),
-                R("kuro", 1),
+                R("prussian_iron", 1),
             )
         for dx, col in enumerate(cols):
             cpx[seam_px - 2 + dx, py] = col
@@ -321,14 +321,14 @@ def _paint_party_wall_pier_and_firewall(
     y0_px, y1_px = rh_tiles * T, H_tiles * T
     for y in range(y0_px, y1_px):
         if y == y1_px - 1:
-            cols = (R("kuro", 0), R("kuro", 0), R("kuro", 0), R("kuro", 0))
+            cols = (R("prussian_iron", 0), R("prussian_iron", 0), R("prussian_iron", 0), R("prussian_iron", 0))
         elif y >= y1_px - 8:
-            cols = (R("stone", 4), R("pavement", 3), R("pavement", 2), R("kuro", 1))
+            cols = (R("stone", 4), R("pavement", 3), R("pavement", 2), R("prussian_iron", 1))
         elif wall_key == "timber-industrial":
-            cols = (R("wood", 4), R("darkwood", 3), R("darkwood", 2), R("kuro", 1))
+            cols = (R("walnut_burl", 6), R("darkwood", 3), R("darkwood", 2), R("prussian_iron", 1))
         elif wall_key == "brass-iron":
             riv = (y % 6 == 2)
-            cols = (R("yellow", 5 if riv else 4), R("orange", 4), R("steel", 2), R("kuro", 1))
+            cols = (R("tarnished_silver", 10) if riv else R("burnished_copper", 7), R("burnished_copper", 5), R("steel", 2), R("prussian_iron", 1))
         else:
             cols = (R("stone", 5), R("stone", 4), R("ibushi", 3), R("ibushi", 1))
         if y < y0_px + 3:
@@ -339,9 +339,9 @@ def _paint_party_wall_pier_and_firewall(
 
 def _roof_trim_pair(roof_key: str) -> tuple[RGBA, RGBA]:
     if roof_key in ("verdigris-copper", "burnished-copper-seam", "emerald-glazed-tile"):
-        return R("antique_bronze", 8), R("antique_bronze", 5)
+        return R("burnished_copper", 8), R("burnished_copper", 5)
     if roof_key == "welsh-plum-slate":
-        return R("honey_bathstone", 9), R("honey_bathstone", 6)
+        return R("lavender_ashlar", 9), R("lavender_ashlar", 6)
     if roof_key in ("mansard-lead", "prussian-mansard"):
         return R("portland_ivory", 9), R("portland_ivory", 6)
     if roof_key in ("rusted-iron", "sawtooth-glass"):
@@ -395,19 +395,19 @@ def _paint_wall_matched_gable(
                 if px in (xl, xr):
                     cpx[px, py] = R("darkwood", 0) if is_timber else R("kuro", 0)
                 elif dy == gh - 3:
-                    cpx[px, py] = R("yellow", 4) if is_brass_wall else (R("wood", 4) if is_timber else hi_trim)
+                    cpx[px, py] = R("burnished_copper", 7) if is_brass_wall else (R("walnut_burl", 6) if is_timber else hi_trim)
                 elif dy == gh - 2:
                     riv = (px % 5 == 0)
-                    cpx[px, py] = R("yellow", 5) if riv else (R("darkwood", 2) if is_timber else sh_trim)
+                    cpx[px, py] = R("tarnished_silver", 10) if riv else (R("darkwood", 2) if is_timber else sh_trim)
                 else:
-                    cpx[px, py] = R("darkwood", 0) if is_timber else R("kuro", 0)
+                    cpx[px, py] = R("darkwood", 0) if is_timber else R("prussian_iron", 0)
             elif d_edge == 0:
-                cpx[px, py] = R("darkwood", 0) if is_timber else R("kuro", 0)
+                cpx[px, py] = R("darkwood", 0) if is_timber else R("prussian_iron", 0)
             elif d_edge in (1, 2):
                 if is_timber:
-                    cpx[px, py] = R("wood", 4 if px < cx_mid else 3) if d_edge == 1 else R("darkwood", 2)
+                    cpx[px, py] = R("walnut_burl", 6 if px < cx_mid else 4) if d_edge == 1 else R("darkwood", 2)
                 elif is_brass_wall:
-                    cpx[px, py] = R("yellow", 5 if px < cx_mid else 4) if d_edge == 1 else R("orange", 3)
+                    cpx[px, py] = R("burnished_copper", 8 if px < cx_mid else 6) if d_edge == 1 else R("burnished_copper", 4)
                 else:
                     cpx[px, py] = (hi_trim if px < cx_mid else sh_trim) if d_edge == 1 else R("ibushi", 2)
             elif d_edge == 3:
@@ -419,24 +419,23 @@ def _paint_wall_matched_gable(
                     base_c = R("darkwood", 3 if px == cx_mid - 1 else 2)
                 cpx[px, py] = base_c
 
-    # Brass-rimmed round steampunk attic louver oculus (wy0 = gy_bot - 13)
+    # Silver/copper-rimmed cool sapphire attic oculus (wy0 = gy_bot - 13, 0% yellow!)
     wy0 = gy_bot - 13
     for wy in range(wy0, wy0 + 7):
         whw = 2 if wy in (wy0, wy0 + 6) else 3
         for wx in range(cx_mid - whw, cx_mid + whw):
             if wy == wy0 + 6:
-                cpx[wx, wy] = R("yellow", 4)
+                cpx[wx, wy] = R("portland_ivory", 8)
             elif wx in (cx_mid - whw, cx_mid + whw - 1) or wy == wy0:
-                cpx[wx, wy] = R("yellow", 5 if wx < cx_mid else 3)
+                cpx[wx, wy] = R("tarnished_silver", 10 if wx < cx_mid else 7)
             elif wx == cx_mid - 1 or wy == wy0 + 3:
-                cpx[wx, wy] = R("kuro", 1)
+                cpx[wx, wy] = R("prussian_iron", 1)
             else:
-                cpx[wx, wy] = R("cream", 6) if (wy == wy0 + 2 and wx < cx_mid) else R("yellow", 4)
+                cpx[wx, wy] = R("coolwhite", 5) if (wy == wy0 + 2 and wx < cx_mid) else R("stained_sapphire", 8)
 
-    # Brass lightning-rod finial at gable peak
     if gy_top - 1 >= 1:
-        cpx[cx_mid - 1, gy_top - 1] = R("yellow", 5)
-        cpx[cx_mid, gy_top - 1] = R("orange", 4)
+        cpx[cx_mid - 1, gy_top - 1] = R("tarnished_silver", 11)
+        cpx[cx_mid, gy_top - 1] = R("burnished_copper", 7)
     return cx_mid, gy_top
 
 
@@ -661,9 +660,9 @@ def _paint_copper_vault_t_wing(canvas: Image.Image, bank: SPModularBank, wx0: in
             elif on_r_verge:
                 cpx[px, py] = v_rverge_px[T - 1 - (wing_x1_px - px), py % T]
             elif on_val:
-                cpx[px, py] = R("yellow", 4 if px < mid_px else 3) if (px - xl == 1 or xr - px == 1) else R("kuro", 0)
+                cpx[px, py] = R("verdigris_mint", 8 if px < mid_px else 5) if (px - xl == 1 or xr - px == 1) else R("prussian_iron", 0)
             elif on_spine:
-                cpx[px, py] = R("yellow", 5 if px == mid_px - 1 else 4) if py % 4 != 0 else R("cha", 2)
+                cpx[px, py] = R("verdigris_mint", 8 if px == mid_px - 1 else 6) if py % 4 != 0 else R("burnished_copper", 4)
             elif is_eave_gutter:
                 dy_e = wing_eave_bot_py - py
                 e_rgba = v_eave_px[px % T, T - 1 - dy_e]
@@ -733,7 +732,7 @@ def _paint_steampunk_corner_pavilion(
         # Brass/stone stringcourse molding separating upper clock stage from lower hall stage
         belt_py = 62 if H >= 7 else 56
         for lx in range(2, 3 * T - 2):
-            cpx[ox + lx, belt_py] = R("yellow", 4) if wall_key == "brass-iron" else R("stone", 5 if lx < 24 else 4)
+            cpx[ox + lx, belt_py] = R("tarnished_silver", 9) if wall_key == "brass-iron" else R("stone", 5 if lx < 24 else 4)
             cpx[ox + lx, belt_py + 1] = R("kuro", 1)
 
     # 2) Steep 4-hipped copper/slate pavilion spire (py = 4 .. 31) sampled from `bank.roofs[roof_key]`
@@ -744,7 +743,7 @@ def _paint_steampunk_corner_pavilion(
 
     # Brass lightning-rod & cog finial (py = 1..4)
     cpx[ox + 23, 0] = R("coolwhite", 5)
-    cpx[ox + 23, 1] = R("yellow", 5)
+    cpx[ox + 23, 1] = R("tarnished_silver", 11)
     cpx[ox + 24, 1] = R("orange", 4)
     for py in (2, 3):
         cpx[ox + 23, py] = R("yellow", 5 if py == 2 else 4)
@@ -788,14 +787,14 @@ def _paint_steampunk_corner_pavilion(
             if lx in (gxl, gxr) or dy == 11:
                 cpx[px, py] = R("kuro", 0)
             elif lx in (gxl + 1, gxr - 1):
-                cpx[px, py] = R("yellow", 5 if lx < 24 else 3)
+                cpx[px, py] = R("tarnished_silver", 11 if lx < 24 else 7)
             elif 5 <= dy <= 10 and 22 <= lx <= 25:
                 if dy == 10:
                     cpx[px, py] = R("stone", 5)
                 elif lx == 23 or dy == 7:
                     cpx[px, py] = R("kuro", 1)
                 else:
-                    cpx[px, py] = R("cream", 6) if (dy <= 6 and lx == 22) else R("yellow", 4)
+                    cpx[px, py] = R("coolwhite", 5) if (dy <= 6 and lx == 22) else R("stained_sapphire", 8)
             else:
                 cpx[px, py] = R("ibushi", 5 if lx < 24 else 3)
 
@@ -1024,12 +1023,12 @@ def assemble_house_recipe(recipe: HouseRecipe, bank: SPModularBank) -> Assembled
         fr = recipe.fascia_ramp
         for x in range(fx0, fx1 + 1):
             is_edge = x in (fx0, fx1)
-            cpx_f[x, fy0] = R("antique_bronze", 1) if is_edge else R("gilded_brass", 9)
-            cpx_f[x, fy0 + 1] = R("antique_bronze", 1) if is_edge else R(fr, 7)
+            cpx_f[x, fy0] = R("prussian_iron", 1) if is_edge else R("portland_ivory", 9)
+            cpx_f[x, fy0 + 1] = R("prussian_iron", 1) if is_edge else R(fr, 7)
             dot = (not is_edge) and (fx0 + 5 <= x <= fx1 - 5) and (x % 5 in (1, 2))
-            cpx_f[x, fy0 + 2] = R("antique_bronze", 1) if is_edge else (R("gilded_brass", 11) if dot else R(fr, 5))
-            cpx_f[x, fy0 + 3] = R("antique_bronze", 1) if is_edge else R(fr, 3)
-            cpx_f[x, fy0 + 4] = R("antique_bronze", 0)
+            cpx_f[x, fy0 + 2] = R("prussian_iron", 1) if is_edge else (R("portland_ivory", 11) if dot else R(fr, 5))
+            cpx_f[x, fy0 + 3] = R("prussian_iron", 1) if is_edge else R(fr, 3)
+            cpx_f[x, fy0 + 4] = R("prussian_iron", 0)
 
     # Stamp main entrance door last
     door_im = bank.stamps[recipe.door_stamp]

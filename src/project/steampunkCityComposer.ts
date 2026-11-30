@@ -998,7 +998,7 @@ function canonMask8(m: number): number {
 const V2_SHORT_BUILDING_POOLS: Readonly<Record<string, readonly string[]>> = {
   inn: ["sp-ogv2-v3-bld-crimson-tavern", "sp-v2-house-21", "sp-v2-house-25"],
   tavern: ["sp-ogv2-v3-bld-crimson-tavern", "sp-v2-house-07", "sp-v2-house-30"],
-  "shop-gears": ["sp-ogv2-bld-automaton-shop", "sp-v2-house-02", "sp-ogv2-v3-bld-prussian-haberdasher"],
+  "shop-gears": ["sp-ogv2-v3-bld-prussian-haberdasher", "sp-v2-house-02", "sp-v2-house-03"],
   "shop-apoth": ["sp-ogv2-v3-bld-royal-apothecary", "sp-v2-house-04", "sp-v2-house-37"],
   "shop-bakery": ["sp-ogv2-v3-bld-bathstone-bakery", "sp-v2-house-05", "sp-v2-house-10"],
   "row-3": ["sp-v2-house-11", "sp-v2-house-14", "sp-v2-house-17"],
@@ -1007,13 +1007,13 @@ const V2_SHORT_BUILDING_POOLS: Readonly<Record<string, readonly string[]>> = {
   "row-soot-3": ["sp-v2-house-13", "sp-v2-house-09", "sp-v2-house-16"],
   "row-soot-4": ["sp-v2-house-16", "sp-v2-house-13", "sp-v2-house-20"],
   "guild-hall": ["sp-ogv2-v3-bld-cobalt-telegraph", "sp-v2-house-23", "sp-v2-house-27", "sp-v2-house-40"],
-  "clock-tower": ["sp-ogv2-bld-clockwork-tower", "sp-v2-bld-grand-clocktower", "sp-v2-house-31", "sp-v2-house-33"],
+  "clock-tower": ["sp-ogv2-v3-bld-cobalt-telegraph", "sp-v2-house-31", "sp-v2-house-33"],
   factory: ["sp-ogv2-v3-bld-copper-foundry-hall", "sp-v2-house-24", "sp-v2-house-19", "sp-v2-house-28"],
   "boiler-house": ["sp-ogv2-v3-bld-copper-foundry-hall", "sp-v2-house-35", "sp-v2-house-36", "sp-v2-house-06"],
   warehouse: ["sp-v2-house-26", "sp-v2-house-20", "sp-v2-house-34"],
   "dock-warehouse": ["sp-ogv2-bld-airship-mooring", "sp-v2-house-26", "sp-v2-house-21"],
   station: ["sp-ogv2-bld-locomotive-depot", "sp-v2-house-32"],
-  workshop: ["sp-ogv2-bld-automaton-shop", "sp-ogv2-v3-bld-copper-foundry-hall", "sp-v2-house-03"],
+  workshop: ["sp-ogv2-v3-bld-copper-foundry-hall", "sp-v2-house-03", "sp-v2-house-02"],
   lab: ["sp-ogv2-v3-bld-royal-apothecary", "sp-ogv2-v3-bld-cobalt-telegraph", "sp-v2-house-38"],
   "pump-house": ["sp-v2-bld-rotunda-pump-house", "sp-v2-house-35"],
 };
@@ -1598,9 +1598,9 @@ function composeSteampunkV2Outdoor(
     const streetNorthPools: readonly (readonly string[])[] = [
       ["sp-ogv2-v3-bld-royal-apothecary", "sp-v2-house-04", "sp-v2-house-02"],
       ["sp-ogv2-v3-bld-crimson-tavern", "sp-v2-house-07", "sp-v2-house-12"],
-      ["sp-ogv2-bld-clockwork-tower", "sp-ogv2-v3-bld-cobalt-telegraph", "sp-v2-house-31"],
+      ["sp-ogv2-v3-bld-cobalt-telegraph", "sp-v2-house-31", "sp-v2-house-33"],
       ["sp-ogv2-v3-bld-bathstone-bakery", "sp-v2-house-10", "sp-v2-house-15"],
-      ["sp-ogv2-v3-bld-prussian-haberdasher", "sp-ogv2-bld-automaton-shop", "sp-v2-house-11"],
+      ["sp-ogv2-v3-bld-prussian-haberdasher", "sp-v2-house-03", "sp-v2-house-11"],
       ["sp-v2-house-14", "sp-v2-house-05", "sp-v2-house-01"],
     ];
     packBuildingRow(b, 2, W - 3, northRoadY - 2, northRoadY + 1, "cobble", allowStreet, wantQueue, streetNorthPools, seed, true);
@@ -1615,9 +1615,9 @@ function composeSteampunkV2Outdoor(
       packBuildingRow(b, 2, cx - 9, southRoadY - 2, southRoadY + 1, "cobble", allowStreet, wantQueue, midWestPools, seed + 3, true);
     }
     const midEastPools: readonly (readonly string[])[] = [
-      ["sp-ogv2-bld-automaton-shop", "sp-ogv2-v3-bld-royal-apothecary", "sp-v2-house-04"],
+      ["sp-ogv2-v3-bld-royal-apothecary", "sp-v2-house-04", "sp-v2-house-02"],
       ["sp-ogv2-v3-bld-crimson-tavern", "sp-v2-house-38", "sp-v2-house-11"],
-      ["sp-ogv2-v3-bld-cobalt-telegraph", "sp-v2-house-02"],
+      ["sp-ogv2-v3-bld-cobalt-telegraph", "sp-v2-house-03"],
     ];
     if (W - (cx + 9) >= 8) {
       packBuildingRow(b, cx + 9, W - 2, southRoadY - 2, southRoadY + 1, "cobble", allowStreet, wantQueue, midEastPools, seed + 7, true);
@@ -1647,32 +1647,31 @@ function composeSteampunkV2Outdoor(
         "sp-ogv2-v3-penny-farthing-duo",
         "sp-ogv2-v3-barrel-organ-cart",
       ],
-      ["sp-ogv2-v3-aframe-pub-sign", "sp-ogv2-v3-pneumatic-post-pillar", "sp-ogv2-gaslamp-gauge-pillar"],
+      ["sp-ogv2-v3-aframe-pub-sign", "sp-ogv2-v3-pneumatic-post-pillar"],
       seed,
     );
 
-    // Central Jubilee Brick Plaza: Celestial Orrery + 3 Bespoke Pavilions + Brass Newsboy Kiosk + Barrel Organ + Tea Terraces!
-    b.placePropNearSafe("sp-ogv2-orrery-celestial", [[cx + 3, northRoadY + 4], [cx - 5, northRoadY + 4]], ["brick", "cobble"], 0);
+    // Central Jubilee Brick Plaza: Stone/Copper Fountain + 3 Bespoke Pavilions + Barrel Organ + Tea Terraces!
+    b.placePropNearSafe("sp-v2-prop-gear-fountain", [[cx + 2, northRoadY + 4], [cx - 5, northRoadY + 4]], ["brick", "cobble"], 0);
     b.placePropNearSafe("sp-ogv2-v3-stall-flower-pavilion", [[cx - 6, northRoadY + 3], [cx - 7, northRoadY + 4]], ["brick", "cobble"], 0);
     b.placePropNearSafe("sp-ogv2-v3-stall-pie-samovar", [[cx + 3, southRoadY - 5], [cx + 4, northRoadY + 7]], ["brick", "cobble"], 0);
     b.placePropNearSafe("sp-ogv2-v3-stall-antiquarian-books", [[cx - 6, southRoadY - 5], [cx - 7, southRoadY - 6]], ["brick", "cobble"], 0);
-    b.placePropNearSafe("sp-ogv2-newsboy-kiosk-brass", [[cx + 5, northRoadY + 4], [cx - 8, northRoadY + 4]], ["cobble", "brick"], 0);
     b.placePropNearSafe("sp-ogv2-v3-barrel-organ-cart", [[cx - 3, northRoadY + 7], [cx + 2, northRoadY + 7]], ["brick", "cobble"], 0);
     b.placePropNearSafe("sp-ogv2-v3-penny-farthing-duo", [[cx - 8, northRoadY + 7], [cx + 6, northRoadY + 7]], ["cobble", "brick"], 0);
     b.placePropNearSafe("sp-ogv2-v3-tea-terrace-crimson", [[cx - 3, southRoadY - 4], [4, southRoadY + 3]], ["brick", "cobble", "turf"], 0);
     b.placePropNearSafe("sp-ogv2-v3-tea-terrace-emerald", [[cx + 2, northRoadY + 8], [W - 8, southRoadY + 3]], ["brick", "cobble", "turf"], 0);
 
-    // Porter-scale OGv2 Steam Omnibus, Hansom Cab, Cobalt Roadster, Racing-Green Coupe & Steam Carriage parked in curb lanes!
+    // Porter-scale OGv2 Steam Omnibus, Hansom Cab, Cobalt Roadster, Racing-Green Coupe & Copper Lorry parked in curb lanes!
     b.placePropNearSafe("sp-ogv2-v3-steam-omnibus-r", [[4, northRoadY + 2], [4, southRoadY + 2], [cx + 4, southRoadY + 2]], ["cobble", "turf"], 0);
     b.placePropNearSafe("sp-ogv2-v3-hansom-cab-r", [[W - 10, northRoadY + 2], [W - 10, southRoadY + 2]], ["cobble", "turf"], 0);
     b.placePropNearSafe("sp-ogv2-v3-royal-coupe-cobalt-r", [[12, northRoadY + 2], [13, southRoadY + 2]], ["cobble", "turf"], 0);
     b.placePropNearSafe("sp-ogv2-v3-royal-coupe-nose", [[cx - 9, southRoadY - 5], [cx + 7, southRoadY - 5]], ["cobble", "brick"], 0);
-    b.placePropNearSafe("sp-ogv2-steam-carriage-r", [[W - 17, northRoadY + 2], [W - 18, southRoadY + 2]], ["cobble", "turf"], 0);
+    b.placePropNearSafe("sp-ogv2-v3-foundry-lorry-copper-r", [[W - 17, northRoadY + 2], [W - 18, southRoadY + 2]], ["cobble", "turf"], 0);
     b.placePropNearSafe("sp-ogv2-v3-delivery-tricycle-r", [[cx + 3, southRoadY + 3], [18, southRoadY + 3]], ["cobble", "turf"], 0);
 
-    // Gaslamp gauge pillars, benches & 100% Keyaki-standard Copper Beech + Botanical Linden boulevard trees!
+    // Wrought-iron gaslights, benches & 100% Keyaki-standard Copper Beech + Botanical Linden boulevard trees!
     for (const gx of [6, 15, cx - 3, cx + 2, W - 16, W - 7]) {
-      b.placePropNearSafe("sp-ogv2-gaslamp-gauge-pillar", [[gx, northRoadY + 2], [gx, southRoadY + 2]], allowStreet, 0);
+      b.placePropNearSafe("sp-v2-prop-gaslight-single", [[gx, northRoadY + 2], [gx, southRoadY + 2]], allowStreet, 0);
     }
     b.placePropNearSafe("sp-v2-prop-park-iron-bench", [[6, southRoadY + 4], [10, southRoadY + 4]], ["turf", "cobble"], 0);
     b.placePropNearSafe("sp-v2-prop-park-iron-bench", [[W - 9, southRoadY + 4], [W - 13, southRoadY + 4]], ["turf", "cobble"], 0);
@@ -1724,13 +1723,13 @@ function composeSteampunkV2Outdoor(
     b.zone("증기 철도·기관차 승강장", "railway", { x: 2, y: railY - 1, w: W - 4, h: 4 });
     b.zone("석탄재 하역 측선", "siding", { x: 2, y: southRoadY - 1, w: W - 4, h: H - southRoadY });
 
-    // Tier 1: Dense North Foundry & Boiler Row (mixing colorful Cobalt Telegraph, Bathstone, Oxblood & Copper halls!)
+    // Tier 1: Dense North Foundry & Boiler Row (cool iron, Prussian blue, oxblood & russet copper!)
     const indNorthPools: readonly (readonly string[])[] = [
       ["sp-ogv2-v3-bld-copper-foundry-hall", "sp-v2-house-24", "sp-v2-house-19"],
       ["sp-ogv2-v3-bld-royal-apothecary", "sp-v2-house-35", "sp-v2-house-03"],
-      ["sp-ogv2-bld-clockwork-tower", "sp-v2-bld-rotunda-pump-house", "sp-v2-house-32"],
+      ["sp-v2-bld-rotunda-pump-house", "sp-v2-house-32", "sp-v2-house-31"],
       ["sp-ogv2-v3-bld-cobalt-telegraph", "sp-v2-house-20", "sp-v2-house-26"],
-      ["sp-ogv2-bld-automaton-shop", "sp-v2-house-16", "sp-v2-house-09"],
+      ["sp-ogv2-v3-bld-prussian-haberdasher", "sp-v2-house-16", "sp-v2-house-09"],
     ];
     packBuildingRow(b, 2, W - 3, northRoadY - 2, northRoadY + 1, "cobbleCinder", allowInd, wantQueue, indNorthPools, seed, true);
 
@@ -1744,7 +1743,7 @@ function composeSteampunkV2Outdoor(
     }
     const indEastPools: readonly (readonly string[])[] = [
       ["sp-ogv2-bld-locomotive-depot", "sp-v2-house-34"],
-      ["sp-ogv2-bld-automaton-shop", "sp-ogv2-v3-bld-crimson-tavern"],
+      ["sp-ogv2-v3-bld-crimson-tavern", "sp-ogv2-v3-bld-copper-foundry-hall"],
     ];
     if (W - (cx + 5) >= 8) {
       packBuildingRow(b, cx + 4, W - 3, platformRoadY - 2, platformRoadY, "cobbleCinder", allowInd, wantQueue, indEastPools, seed + 9, true);
@@ -1773,19 +1772,18 @@ function composeSteampunkV2Outdoor(
     stampOverheadSpanSafe(b, "sp-ogv2-v3-over-copper-pipe-gantry-4w", cx - 2, northRoadY + 2);
     stampOverheadSpanSafe(b, "sp-ogv2-v3-over-copper-pipe-gantry-4w", cx - 2, platformRoadY - 1);
 
-    // Genuine OGv2 industrial machinery, boilers, Tesla dynamos, flywheel skids, copper lorries & coal hoppers!
+    // Cool iron, russet-copper & aether-cyan foundry machinery, flywheel skids, copper lorries & coal hoppers!
     hugStorefrontClutter(
       b,
       allowInd,
-      ["sp-ogv2-steam-vent-manhole", "sp-ogv2-v3-quayside-cargo-hoist", "sp-ogv2-v3-apothecary-vitrine"],
-      ["sp-ogv2-gaslamp-gauge-pillar", "sp-ogv2-v3-pneumatic-post-pillar"],
+      ["sp-ogv2-v3-quayside-cargo-hoist", "sp-ogv2-v3-apothecary-vitrine", "sp-ogv2-v3-pub-barrel-vignette"],
+      ["sp-ogv2-v3-pneumatic-post-pillar", "sp-ogv2-v3-aframe-pub-sign"],
       seed,
     );
-    b.placePropNearSafe("sp-ogv2-brass-boiler-engine", [[cx - 5, northRoadY + 3], [4, northRoadY + 3]], allowInd, 0);
-    b.placePropNearSafe("sp-ogv2-aether-tesla-dynamo", [[cx + 3, northRoadY + 3], [W - 7, northRoadY + 3]], allowInd, 0);
-    b.placePropNearSafe("sp-ogv2-pneumatic-tube-hub", [[14, northRoadY + 3], [cx - 6, platformRoadY - 3]], allowInd, 0);
-    b.placePropNearSafe("sp-ogv2-difference-engine", [[W - 9, northRoadY + 3], [cx + 12, northRoadY + 3]], allowInd, 0);
-    b.placePropNearSafe("sp-ogv2-alchem-copper-still", [[8, northRoadY + 3], [cx + 8, northRoadY + 3]], allowInd, 0);
+    b.placePropNearSafe("sp-v2-prop-gantry-steam-crane", [[cx - 6, northRoadY + 3], [4, northRoadY + 3]], allowInd, 0);
+    b.placePropNearSafe("sp-v2-prop-tesla-transformer", [[cx + 4, northRoadY + 3], [W - 7, northRoadY + 3]], allowInd, 0);
+    b.placePropNearSafe("sp-v2-prop-water-tower-rivet", [[W - 8, northRoadY + 2], [14, northRoadY + 2]], allowInd, 0);
+    b.placePropNearSafe("sp-ogv2-v3-quayside-cargo-hoist", [[12, northRoadY + 3], [cx + 12, northRoadY + 3]], allowInd, 0);
     b.placePropNearSafe("sp-ogv2-v3-foundry-flywheel-skid", [[5, southRoadY + 1], [11, southRoadY + 1]], allowInd, 0);
     b.placePropNearSafe("sp-ogv2-v3-foundry-flywheel-skid", [[W - 9, southRoadY + 1], [cx + 12, southRoadY + 1]], allowInd, 0);
     b.placePropNearSafe("sp-ogv2-v3-foundry-lorry-copper-r", [[cx + 4, southRoadY + 1], [15, southRoadY + 1]], allowInd, 0);
@@ -1794,10 +1792,9 @@ function composeSteampunkV2Outdoor(
     b.placePropNearSafe("sp-ogv2-coal-hopper-cart", [[9, southRoadY + 1], [18, southRoadY + 1]], allowInd, 0);
     b.placePropNearSafe("sp-ogv2-coal-hopper-cart", [[cx + 11, southRoadY + 1], [W - 14, southRoadY + 1]], allowInd, 0);
     b.placePropNearSafe("sp-ogv2-v3-stall-pie-samovar", [[cx - 5, southRoadY + 1], [cx + 3, southRoadY + 1]], allowInd, 0);
-    b.placePropNearSafe("sp-ogv2-steam-vent-manhole", [[cx - 4, northRoadY + 2], [cx + 3, platformRoadY + 1]], allowInd, 0);
 
     for (const gx of [7, cx - 3, cx + 2, W - 8]) {
-      b.placePropNearSafe("sp-ogv2-gaslamp-gauge-pillar", [[gx, northRoadY + 2], [gx, southRoadY + 1]], allowInd, 0);
+      b.placePropNearSafe("sp-v2-prop-gaslight-single", [[gx, northRoadY + 2], [gx, southRoadY + 1]], allowInd, 0);
     }
     b.scatterTreesSafe(["sp-ogv2-v3-tree-copper-beech", "sp-ogv2-v3-tree-botanical-linden"], 6, ["cinder"]);
 
@@ -1892,18 +1889,18 @@ function composeSteampunkV2Outdoor(
       "sp-ogv2-v3-pub-barrel-vignette",
       "sp-ogv2-v3-apothecary-vitrine",
     ],
-    ["sp-ogv2-v3-aframe-pub-sign", "sp-ogv2-v3-pneumatic-post-pillar", "sp-ogv2-gaslamp-gauge-pillar"],
+    ["sp-ogv2-v3-aframe-pub-sign", "sp-ogv2-v3-pneumatic-post-pillar"],
     seed,
   );
 
   // Canal steam barge floating cleanly inside the 7-wide southern canal basin
   b.placePropNearSafe("sp-v2-prop-canal-steam-barge", [[canalX - 1, bridgeY + 7], [canalX - 1, bridgeY + 6]], ["canal"], 0);
 
-  // Brass dirigible & genuine OGv2 mini airship skiff on the South-East Airship Apron!
+  // Silver-linen & crimson Imperial Dirigible + Royal Roadster on the South-East Airship Apron!
   b.placePropNearSafe("sp-v2-prop-brass-airship-dirigible", [[W - 12, bridgeY + 5], [W - 13, bridgeY + 6]], allowDock, 1);
-  b.placePropNearSafe("sp-ogv2-mini-airship-skiff", [[W - 10, H - 6], [startX + 4, H - 6]], allowDock, 0);
+  b.placePropNearSafe("sp-ogv2-v3-royal-coupe-cobalt-r", [[W - 10, H - 5], [startX + 4, H - 5]], allowDock, 0);
 
-  // Quayside davit hoists, bespoke stalls, tea terraces, copper stills, vehicles & Keyaki-standard boulevard trees!
+  // Quayside davit hoists, bespoke stalls, tea terraces, vehicles & Keyaki-standard boulevard trees!
   b.placePropNearSafe("sp-ogv2-v3-quayside-cargo-hoist", [[canalX - 4, northQuayY + 2], [canalX - 4, bridgeY - 3]], allowDock, 0);
   b.placePropNearSafe("sp-ogv2-v3-quayside-cargo-hoist", [[canalX + 5, bridgeY - 3], [canalX + 5, northQuayY + 3]], allowDock, 0);
   b.placePropNearSafe("sp-ogv2-v3-stall-pie-samovar", [[canalX + 10, northQuayY + 2], [canalX + 14, northQuayY + 2]], allowDock, 0);
@@ -1911,13 +1908,13 @@ function composeSteampunkV2Outdoor(
   b.placePropNearSafe("sp-ogv2-v3-stall-antiquarian-books", [[4, northQuayY + 1], [8, northQuayY + 1]], allowDock, 0);
   b.placePropNearSafe("sp-ogv2-v3-tea-terrace-emerald", [[canalX + 10, bridgeY - 3], [W - 7, northQuayY + 3]], allowDock, 0);
   b.placePropNearSafe("sp-ogv2-v3-tea-terrace-crimson", [[7, bridgeY - 3], [startX + 3, bridgeY + 4]], allowDock, 0);
-  b.placePropNearSafe("sp-ogv2-alchem-copper-still", [[W - 6, northQuayY + 2], [startX + 4, northQuayY + 3]], allowDock, 0);
-  b.placePropNearSafe("sp-ogv2-telescope-brass-dome", [[W - 6, bridgeY - 3], [canalX + 19, bridgeY - 3]], allowDock, 0);
+  b.placePropNearSafe("sp-ogv2-v3-apothecary-vitrine", [[W - 6, northQuayY + 2], [startX + 4, northQuayY + 3]], allowDock, 0);
+  b.placePropNearSafe("sp-ogv2-v3-foundry-flywheel-skid", [[W - 7, bridgeY - 3], [canalX + 19, bridgeY - 3]], allowDock, 0);
   b.placePropNearSafe("sp-ogv2-v3-hansom-cab-r", [[canalX + 10, bridgeY + 1], [4, bridgeY + 1]], allowDock, 0);
   b.placePropNearSafe("sp-ogv2-v3-delivery-tricycle-r", [[startX + 2, H - 4], [10, H - 4]], allowDock, 0);
 
   for (const gx of [11, canalX + 5, startX + 2, W - 5]) {
-    b.placePropNearSafe("sp-ogv2-gaslamp-gauge-pillar", [[gx, bridgeY - 3], [gx, H - 5]], allowDock, 0);
+    b.placePropNearSafe("sp-v2-prop-gaslight-double", [[gx, bridgeY - 3], [gx, H - 5]], allowDock, 0);
   }
   b.scatterTreesSafe(
     ["sp-ogv2-v3-tree-botanical-linden", "sp-ogv2-v3-tree-copper-beech"],

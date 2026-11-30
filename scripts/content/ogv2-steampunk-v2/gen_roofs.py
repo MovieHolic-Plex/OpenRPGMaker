@@ -112,11 +112,11 @@ def build_styles() -> list[RoofStyle]:
     )
     cream_wall = (
         R("stone", 1),
-        R("cream", 1),
-        R("cream", 3),
-        R("cream", 4),
-        R("cream", 5),
-        R("cream", 6),
+        R("portland_ivory", 3),
+        R("portland_ivory", 5),
+        R("portland_ivory", 7),
+        R("portland_ivory", 9),
+        R("portland_ivory", 10),
     )
     stone_frame = (
         R("welsh_blue_slate", 0),
@@ -141,57 +141,57 @@ def build_styles() -> list[RoofStyle]:
     )
 
     patinated_bronze_trim = (
-        R("antique_bronze", 0),
-        R("antique_bronze", 2),
-        R("antique_bronze", 4),
-        R("antique_bronze", 6),
-        R("verdigris_mint", 5),
-        R("antique_bronze", 8),
+        R("burnished_copper", 0),
+        R("burnished_copper", 2),
+        R("burnished_copper", 4),
+        R("verdigris_mint", 4),
+        R("verdigris_mint", 6),
+        R("verdigris_mint", 8),
     )
     patinated_bronze_frame = (
-        R("antique_bronze", 0),
-        R("antique_bronze", 3),
-        R("antique_bronze", 5),
-        R("antique_bronze", 7),
-        R("antique_bronze", 9),
+        R("burnished_copper", 0),
+        R("burnished_copper", 3),
+        R("burnished_copper", 5),
+        R("verdigris_mint", 6),
+        R("verdigris_mint", 8),
     )
     bathstone_trim = (
-        R("honey_bathstone", 0),
-        R("honey_bathstone", 3),
-        R("honey_bathstone", 5),
-        R("honey_bathstone", 7),
-        R("honey_bathstone", 9),
-        R("honey_bathstone", 11),
+        R("plum_slate", 0),
+        R("lavender_ashlar", 3),
+        R("lavender_ashlar", 5),
+        R("lavender_ashlar", 7),
+        R("lavender_ashlar", 9),
+        R("lavender_ashlar", 11),
     )
     bathstone_frame = (
-        R("honey_bathstone", 0),
-        R("honey_bathstone", 3),
-        R("honey_bathstone", 6),
-        R("honey_bathstone", 9),
-        R("honey_bathstone", 11),
+        R("plum_slate", 0),
+        R("lavender_ashlar", 3),
+        R("lavender_ashlar", 6),
+        R("lavender_ashlar", 9),
+        R("lavender_ashlar", 11),
     )
     bathstone_wall = (
-        R("honey_bathstone", 2),
-        R("honey_bathstone", 4),
-        R("honey_bathstone", 6),
-        R("honey_bathstone", 7),
-        R("honey_bathstone", 9),
-        R("cotswold_limestone", 12),
+        R("lavender_ashlar", 2),
+        R("lavender_ashlar", 4),
+        R("lavender_ashlar", 6),
+        R("lavender_ashlar", 7),
+        R("lavender_ashlar", 9),
+        R("portland_ivory", 11),
     )
     bronze_trim = (
-        R("antique_bronze", 0),
-        R("antique_bronze", 2),
-        R("antique_bronze", 4),
-        R("antique_bronze", 6),
-        R("antique_bronze", 8),
-        R("antique_bronze", 10),
+        R("burnished_copper", 0),
+        R("burnished_copper", 2),
+        R("burnished_copper", 4),
+        R("burnished_copper", 6),
+        R("burnished_copper", 8),
+        R("burnished_copper", 10),
     )
     bronze_frame = (
-        R("antique_bronze", 0),
-        R("antique_bronze", 3),
-        R("antique_bronze", 6),
-        R("antique_bronze", 8),
-        R("antique_bronze", 10),
+        R("burnished_copper", 0),
+        R("burnished_copper", 3),
+        R("burnished_copper", 5),
+        R("burnished_copper", 7),
+        R("burnished_copper", 9),
     )
     portland_wall = (
         R("portland_ivory", 2),
@@ -493,7 +493,7 @@ def shingle_pixel(x: int, y: int, st: RoofStyle, shade_bias: int = 0) -> RGBA:
             return R("cha", 1) if is_rust else s[0]
         if ly_sheet == 6 and (x % 4 == 1):
             # Sheet edge rivet
-            return R("yellow", 3) if is_rust else s[6]
+            return R("burnished_copper", 7) if is_rust else s[6]
         if cx_rib == 0:
             return a[3] if is_rust else s[5]
         if cx_rib == 1:
@@ -502,31 +502,26 @@ def shingle_pixel(x: int, y: int, st: RoofStyle, shade_bias: int = 0) -> RGBA:
             return a[1] if is_rust else s[3]
         return a[0] if is_rust else s[1]
 
-    # Special mode 3: Factory slate with glowing warm-lit industrial skylight strips on mid-row (y=18..26)
+    # Special mode 3: Factory slate with cool sky-reflective industrial skylight strips on mid-row (y=18..26)
     if st.mode == "sawtooth_glass" and 18 <= y <= 26 and x < 48:
-        # Close outer iron end-stiles cleanly inside left/right verges (x=5 and x=43)
         if x in (5, 43):
-            return R("kuro", 0)
+            return R("prussian_iron", 0)
         if y == 18:
-            # Upper steel/brass skylight cap rail
-            return R("yellow", 4) if (x % 4 in (1, 2)) else R("steel", 4)
+            return R("tarnished_silver", 10) if (x % 4 in (1, 2)) else R("steel", 4)
         if y == 19:
-            return R("kuro", 0)
+            return R("prussian_iron", 0)
         if y == 26:
-            # Lower skylight lead/steel sill flashing
-            return R("steel", 3) if (x % 4 != 0) else R("kuro", 1)
-        # Skylight glazing y=20..25 with dark iron mullions every 4px
+            return R("steel", 3) if (x % 4 != 0) else R("prussian_iron", 1)
         mx = x % 4
         if mx == 0:
-            return R("kuro", 1) if y < 25 else R("kuro", 0)
-        # Warm glowing factory skylight glass + diagonal specular highlight
+            return R("prussian_iron", 1) if y < 25 else R("prussian_iron", 0)
         if mx == 1 and y in (20, 21):
-            return R("cream", 6)
+            return R("coolwhite", 5)
         if y in (20, 21):
-            return R("yellow", 5)
+            return R("aether_cyan", 9)
         if y in (22, 23):
-            return R("yellow", 4) if mx == 1 else R("orange", 4)
-        return R("orange", 3) if mx < 3 else R("orange", 2)
+            return R("stained_sapphire", 8) if mx == 1 else R("stained_sapphire", 6)
+        return R("stained_sapphire", 5) if mx < 3 else R("prussian_iron", 4)
 
     # Standard slate / mansard scallop / crimson clay tile
     py = (y % 16) // 4
@@ -765,7 +760,7 @@ def draw_front_gable(c: Canvas, st: RoofStyle) -> None:
             else:
                 c.set(x, y, w[5] if (gh % 4 == 0 and is_left) else (w[4] if gh % 5 != 0 else w[3]))
 
-    # Brass-rimmed round steampunk louver/porthole oculus at x=68..75, y=14..23
+    # Silver/copper-rimmed round steampunk louver/porthole oculus at x=68..75, y=14..23
     for y in range(14, 24):
         for x in range(68, 76):
             dx = min(abs(x - 71), abs(x - 72))
@@ -774,32 +769,32 @@ def draw_front_gable(c: Canvas, st: RoofStyle) -> None:
             if dist > 5:
                 continue
             if dist >= 4 or y in (14, 23) or x in (68, 75):
-                c.set(x, y, R("yellow", 5) if (x <= 71 and y <= 18) else R("orange", 3))
+                c.set(x, y, R("tarnished_silver", 10) if (x <= 71 and y <= 18) else R("pewter_zinc", 5))
             elif x in (71, 72) and y in (18, 19):
-                c.set(x, y, R("yellow", 4))  # central brass hub
+                c.set(x, y, R("coolwhite", 5))
             elif x == 71 or y == 18:
-                c.set(x, y, R("kuro", 1))
+                c.set(x, y, R("prussian_iron", 1))
             else:
-                c.set(x, y, R("yellow", 5) if x <= 71 else R("orange", 3))
+                c.set(x, y, R("aether_cyan", 9) if x <= 71 else R("stained_sapphire", 6))
 
     # Horizontal tie-beam girder along y=29..31
     for x in range(49, 95):
         rivet = (x % 6 == 2)
         c.set(x, 29, f[4] if x < 88 else f[3])
-        c.set(x, 30, R("yellow", 4) if rivet else f[2])
+        c.set(x, 30, R("tarnished_silver", 10) if rivet else f[2])
         c.set(x, 31, f[0])
     c.set(49, 29, f[0])
     c.set(94, 29, f[0])
 
-    # Brass lightning-rod finial at peak (x=70..73, y=0..3)
+    # Copper/silver lightning-rod finial at peak (x=70..73, y=0..3)
     c.set(71, 0, f[0])
     c.set(72, 0, f[0])
     c.set(70, 1, f[0])
-    c.set(71, 1, R("yellow", 5))
-    c.set(72, 1, R("orange", 4))
+    c.set(71, 1, R("coolwhite", 5))
+    c.set(72, 1, R("burnished_copper", 7))
     c.set(73, 1, f[0])
     c.set(70, 2, f[4])
-    c.set(71, 2, R("yellow", 5))
+    c.set(71, 2, R("tarnished_silver", 11))
     c.set(72, 2, t[3])
     c.set(73, 2, f[1])
     c.set(71, 3, f[4])
@@ -920,14 +915,14 @@ def generate_copper_vault() -> Canvas:
     """
     c = Canvas(48, 48, TRANSPARENT)
 
-    ir0 = R("kuro", 0)
-    cp1 = R("cha", 2)
-    cp2 = R("orange", 3)
-    cp3 = R("orange", 4)
-    br4 = R("yellow", 4)
-    br5 = R("yellow", 5)
-    vd3 = R("teal", 3)
-    vd4 = R("teal", 4)
+    ir0 = R("prussian_iron", 0)
+    cp1 = R("burnished_copper", 3)
+    cp2 = R("burnished_copper", 6)
+    cp3 = R("burnished_copper", 8)
+    br4 = R("verdigris_mint", 7)
+    br5 = R("verdigris_mint", 9)
+    vd3 = R("verdigris_mint", 4)
+    vd4 = R("verdigris_mint", 6)
 
     gl1 = R("glass", 1)
     gl2 = R("glass", 2)

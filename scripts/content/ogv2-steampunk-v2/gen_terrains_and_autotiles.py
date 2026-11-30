@@ -184,16 +184,16 @@ def red_brick_16(wx: int, wy: int) -> RGBA:
 
 
 def brass_grate_16(wx: int, wy: int) -> RGBA:
-    """Industrial cast-iron floorplate with brass corner rivets & diamond tread (16x16)."""
+    """Industrial cast-iron floorplate with copper corner rivets & diamond tread (16x16)."""
     lx, ly = wx % 16, wy % 16
-    seam = R("tarmac", 2)     # #434151 (L=38.4)
-    dk = R("tarmac", 3)       # #4c4a5a (L=41.7)
-    trim = R("straw", 1)      # #5f5230 (L=44.3)
-    mid = R("tarmac", 4)      # #565464 (L=45.4)
-    hi = R("tarmac", 5)       # #615f6e (L=49.3)
-    st_hi = R("steel", 3)     # #646874 (L=51.8)
-    br0 = R("earth", 1)       # #7e5c44 (L=50.4)
-    br1 = R("straw", 2)       # #857644 (L=56.8)
+    seam = R("tarmac", 2)             # #434151 (L=38.4)
+    dk = R("tarmac", 3)               # #4c4a5a (L=41.7)
+    trim = R("pewter_zinc", 3)        # cool wrought-iron zinc bevel
+    mid = R("tarmac", 4)              # #565464 (L=45.4)
+    hi = R("tarmac", 5)               # #615f6e (L=49.3)
+    st_hi = R("steel", 3)             # #646874 (L=51.8)
+    br0 = R("burnished_copper", 3)    # russet copper lug
+    br1 = R("burnished_copper", 5)    # russet copper corner rivet
 
     if lx == 15 or ly == 15:
         return seam
@@ -356,9 +356,9 @@ def gen_brass_grate_deck() -> Image.Image:
     for y in range(64):
         for x in range(64):
             px[x, y] = brass_grate_16(x, y)
-    # Add alternating inspection hatch / brass nameplate detail in diagonal 16x16 plates
-    br_mid = R("earth", 2)       # #8d6b4f (L=55.5)
-    br_dk = R("straw", 1)        # #5f5230 (L=44.3)
+    # Add alternating inspection hatch / copper nameplate detail in diagonal 16x16 plates
+    br_mid = R("burnished_copper", 5)
+    br_dk = R("pewter_zinc", 3)
     st_lo = R("tarmac", 2)       # #434151 (L=38.4)
     for cy in range(4):
         for cx in range(4):
@@ -460,10 +460,10 @@ def _render_autotile_cell(mode: str, m: int) -> Image.Image:
 
             elif mode == "brick-on-cobble":
                 d, eff = AT._mask_depth(m, lx, ly, 3, 3, 3, 3, amp=0, radius=2.0, seed=13)
-                c_hi = R("stone", 5)    # #c4b8ac dressed sandstone curb highlight
-                c_top = R("stone", 3)   # #928484 dressed sandstone curb body
-                c_br = R("straw", 3)    # #aa9c5c brass pin accent
-                c_sh = R("tarmac", 2)   # #434151 mortar shadow
+                c_hi = R("stone", 5)             # #c4b8ac dressed sandstone curb highlight
+                c_top = R("stone", 3)            # #928484 dressed sandstone curb body
+                c_br = R("burnished_copper", 6)  # russet copper pin accent
+                c_sh = R("tarmac", 2)            # #434151 mortar shadow
                 if eff is None or d >= 1.0:
                     px[lx, ly] = R("brick", 2) if (eff == "N" and d < 1.8) else red_brick_16(lx, ly)
                 elif d >= 0.0:
@@ -482,10 +482,10 @@ def _render_autotile_cell(mode: str, m: int) -> Image.Image:
 
             elif mode == "brass-grate-on-cinder":
                 d, eff = AT._mask_depth(m, lx, ly, 3, 3, 3, 3, amp=0, radius=2.0, seed=17)
-                c_br_hi = R("yellow", 3)   # #d4ac38 brass rivet glint
-                c_br_md = R("straw", 2)    # #857644 tarnished brass angle bar
-                c_st_hi = R("steel", 4)    # #848a92 steel bevel
-                c_flange = R("asphalt", 1) # #2a2838 cast-iron drop shadow
+                c_br_hi = R("burnished_copper", 8)  # russet copper rivet glint
+                c_br_md = R("pewter_zinc", 5)       # wrought iron-zinc angle bar
+                c_st_hi = R("steel", 4)             # #848a92 steel bevel
+                c_flange = R("asphalt", 1)          # #2a2838 cast-iron drop shadow
                 if eff is None or d >= 1.0:
                     px[lx, ly] = R("tarmac", 2) if (eff == "N" and d < 1.8) else brass_grate_16(lx, ly)
                 elif d >= 0.0:
@@ -538,7 +538,7 @@ def _render_autotile_cell(mode: str, m: int) -> Image.Image:
                     if joint:
                         px[lx, ly] = c_cop_jt
                     elif ring:
-                        px[lx, ly] = R("straw", 3)  # brass mooring ring glint
+                        px[lx, ly] = R("burnished_copper", 7)  # copper mooring ring glint
                     else:
                         px[lx, ly] = c_cop_hi if (d < -1.0 and eff in ("N", "W")) else c_cop_md
                 else:

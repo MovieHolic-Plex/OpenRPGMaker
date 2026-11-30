@@ -18,7 +18,7 @@
         "id": "tex_ogv2-v3-fullspectrum",
         "name": "ogv2-v3-fullspectrum.png",
         "kind": "tileset",
-        "blob": "8feaa542c44bf47143575726b5d69a99ce5948426afabd03f53ce72a47ef4489",
+        "blob": "82ac45cef18ec0ccb0407158d854602cc9ff693957078cfa88098266cc0f5d90",
         "mime": "image/png",
         "meta": {
           "width": 256,
@@ -10459,18 +10459,18 @@
     }
   },
   "previews": [
-    "a64ffe4f2714a11da3746961c6eb6c67fc1e85bbbc1c5b1eec23fa6f0b493c9c"
+    "992753849f40d2540fd61c8e487e513ef31fdceea8798bb0996bccf4e80ce1da"
   ],
   "blobs": [
     {
-      "sha256": "8feaa542c44bf47143575726b5d69a99ce5948426afabd03f53ce72a47ef4489",
+      "sha256": "82ac45cef18ec0ccb0407158d854602cc9ff693957078cfa88098266cc0f5d90",
       "mime": "image/png",
-      "bytes": 65998
+      "bytes": 66688
     },
     {
-      "sha256": "a64ffe4f2714a11da3746961c6eb6c67fc1e85bbbc1c5b1eec23fa6f0b493c9c",
+      "sha256": "992753849f40d2540fd61c8e487e513ef31fdceea8798bb0996bccf4e80ce1da",
       "mime": "image/png",
-      "bytes": 79900
+      "bytes": 80291
     }
   ]
 }

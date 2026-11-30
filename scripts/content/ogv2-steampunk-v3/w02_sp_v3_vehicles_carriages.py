@@ -168,7 +168,7 @@ def draw_spoked_brass_wheel(
     fender_lit: int = 8,
     fender_mid: int = 5,
 ) -> None:
-    """Round iron-shod tire + spoked gilded_brass rim + optional sculpted wheel-arch."""
+    """Round iron-shod tire + spoked gunmetal/silver-steel rim + optional sculpted wheel-arch."""
     if dark_back:
         for y in range(cy - r, cy + r + 1):
             for x in range(cx - r, cx + r + 1):
@@ -176,8 +176,8 @@ def draw_spoked_brass_wheel(
                 if r - 1.1 <= d <= r + 0.42:
                     cv.px(x, y, "boiler_soot", 0 if y >= cy else 2)
                 elif d < r - 1.1 and (x == cx or y == cy or abs(x - cx) == abs(y - cy)):
-                    cv.px(x, y, "antique_bronze", 4)
-        cv.px(cx, cy, "gilded_brass", 6)
+                    cv.px(x, y, "prussian_iron", 3)
+        cv.px(cx, cy, "tarnished_silver", 7)
         return
 
     # Optional rounded wheel-well shadow gap + curved fender lip above tire
@@ -198,17 +198,17 @@ def draw_spoked_brass_wheel(
             if math.hypot(x - cx, y - cy) <= r - 0.8:
                 cv.px(x, y, "boiler_soot", 0)
 
-    # 8-spoke gilded_brass & teak star (cardinal + 45-degree diagonals)
+    # 8-spoke forged silver-steel & gunmetal star (cardinal + 45-degree diagonals)
     for step in range(-r + 1, r):
         s_idx = 10 if step < 0 else 7
-        cv.px(cx + step, cy, "gilded_brass", s_idx)
-        cv.px(cx, cy + step, "gilded_brass", s_idx)
+        cv.px(cx + step, cy, "tarnished_silver", s_idx)
+        cv.px(cx, cy + step, "tarnished_silver", s_idx)
     diag = max(1, int(round((r - 1) * 0.72)))
     for step in range(-diag, diag + 1):
-        cv.px(cx + step, cy + step, "gilded_brass", 8 if step <= 0 else 6)
-        cv.px(cx + step, cy - step, "gilded_brass", 9 if step <= 0 else 7)
+        cv.px(cx + step, cy + step, "pewter_zinc", 8 if step <= 0 else 5)
+        cv.px(cx + step, cy - step, "pewter_zinc", 9 if step <= 0 else 6)
 
-    # Outer vulcanized boiler_soot tire + inner brass felloe ring
+    # Outer vulcanized boiler_soot tire + inner silver-pewter felloe ring
     for y in range(cy - r, cy + r + 1):
         for x in range(cx - r, cx + r + 1):
             d = math.hypot(x - cx, y - cy)
@@ -220,18 +220,18 @@ def draw_spoked_brass_wheel(
                 else:
                     cv.px(x, y, "boiler_soot", 1)
             elif r - 1.75 <= d < r - 0.85 and r >= 5:
-                cv.px(x, y, "gilded_brass", 9 if (x + y <= cx + cy) else 5)
+                cv.px(x, y, "tarnished_silver", 10 if (x + y <= cx + cy) else 6)
 
-    # Gleaming brass hubcap
+    # Gleaming silver-steel & copper hubcap
     if heavy_hub or r >= 5:
-        cv.rect(cx - 1, cy - 1, cx + 1, cy + 1, "gilded_brass", 7)
-        cv.px(cx - 1, cy - 1, "gilded_brass", 11)
-        cv.px(cx, cy, "gilded_brass", 12)
-        cv.px(cx + 1, cy + 1, "gilded_brass", 4)
+        cv.rect(cx - 1, cy - 1, cx + 1, cy + 1, "pewter_zinc", 7)
+        cv.px(cx - 1, cy - 1, "tarnished_silver", 12)
+        cv.px(cx, cy, "burnished_copper", 9)
+        cv.px(cx + 1, cy + 1, "prussian_iron", 3)
     else:
-        cv.px(cx, cy, "gilded_brass", 12)
-        cv.px(cx - 1, cy, "gilded_brass", 9)
-        cv.px(cx, cy - 1, "gilded_brass", 10)
+        cv.px(cx, cy, "tarnished_silver", 12)
+        cv.px(cx - 1, cy, "pewter_zinc", 9)
+        cv.px(cx, cy - 1, "tarnished_silver", 10)
 
 
 def paint_steampunk_glass(
@@ -245,24 +245,24 @@ def paint_steampunk_glass(
     warm_interior: bool = False,
     seat_velvet: bool = False,
 ) -> None:
-    """Glazed window with optional warm gaslit saloon depth & diagonal cyan/white glint."""
+    """Glazed Victorian window with cool sapphire/slate depth & diagonal cyan/white glint."""
     for y in range(y0, y1 + 1):
         dy = y - y0
         for x in range(x0, x1 + 1):
-            if warm_interior and y == y0 + 1 and (x - x0) in (2, 3, x1 - x0 - 2):
-                cv.px(x, y, "gaslight_amber", 9)
-            elif seat_velvet and y >= y1 - 1:
+            if seat_velvet and y >= y1 - 1:
                 cv.px(x, y, "burgundy_velvet", 6 if y == y1 - 1 else 4)
+            elif warm_interior and y == y0 + 1 and (x - x0) in (2, 3, x1 - x0 - 2):
+                cv.px(x, y, "stained_sapphire", 8)
             else:
-                cv.px(x, y, "glass", 2 if y <= y0 + 1 else 1)
+                cv.px(x, y, "stained_sapphire", 5 if y <= y0 + 1 else 3)
 
             rel = (x - gleam_x) + dy
             if rel == 0:
                 cv.px(x, y, "coolwhite" if y <= y0 + 2 else "aether_cyan", 5 if y <= y0 + 2 else 10)
             elif rel == 1:
-                cv.px(x, y, "aether_cyan", 8)
+                cv.px(x, y, "aether_cyan", 9)
             elif rel == 4:
-                cv.px(x, y, "glass", 5)
+                cv.px(x, y, "welsh_blue_slate", 8)
 
 
 def draw_steam_puff(cv: Canvas, puffs: list[tuple[float, float, float, float]]) -> None:
@@ -274,18 +274,18 @@ def draw_steam_puff(cv: Canvas, puffs: list[tuple[float, float, float, float]]) 
 
 
 def draw_brass_lamp(cv: Canvas, x: int, y: int, right_facing: bool = True) -> None:
-    """Compact glowing gaslight_amber Victorian brass carriage/headlamp."""
+    """Compact glowing aether_cyan / coolwhite Victorian silver-pewter arc-lamp headlight."""
     if right_facing:
-        cv.rect(x, y, x + 2, y + 2, "gilded_brass", 7)
-        cv.px(x, y, "gilded_brass", 10)
-        cv.px(x, y + 2, "gilded_brass", 4)
-        cv.vline(x + 2, y, y + 2, "gaslight_amber", 11)
-        cv.px(x + 2, y + 1, "gaslight_amber", 13)
-        cv.px(x + 1, y + 1, "gaslight_amber", 10)
+        cv.rect(x, y, x + 2, y + 2, "pewter_zinc", 7)
+        cv.px(x, y, "tarnished_silver", 11)
+        cv.px(x, y + 2, "prussian_iron", 3)
+        cv.vline(x + 2, y, y + 2, "aether_cyan", 10)
+        cv.px(x + 2, y + 1, "coolwhite", 5)
+        cv.px(x + 1, y + 1, "aether_cyan", 9)
     else:
-        cv.rect(x, y, x + 2, y + 2, "gilded_brass", 7)
-        cv.vline(x, y, y + 2, "gaslight_amber", 11)
-        cv.px(x, y + 1, "gaslight_amber", 13)
+        cv.rect(x, y, x + 2, y + 2, "pewter_zinc", 7)
+        cv.vline(x, y, y + 2, "aether_cyan", 10)
+        cv.px(x, y + 1, "coolwhite", 5)
 
 
 # =============================================================================
@@ -303,12 +303,12 @@ def gen_steam_omnibus_r(ramps: dict[str, list[tuple[int, int, int]]]) -> Canvas:
     draw_spoked_brass_wheel(cv, 74, 38, 4, dark_back=True)
     cv.rect(18, 36, 80, 39, "boiler_soot", 1)
     cv.hline(20, 78, 36, "prussian_iron", 2)
-    # Underslung copper steam cylinder & gleaming piston rod between axles
+    # Underslung russet-copper steam cylinder & gleaming piston rod between axles
     cv.rect(38, 37, 52, 40, "burnished_copper", 5)
     cv.hline(39, 51, 38, "burnished_copper", 9)
     cv.hline(38, 52, 40, "burnished_copper", 2)
-    cv.vline(42, 37, 40, "gilded_brass", 9)
-    cv.vline(48, 37, 40, "gilded_brass", 9)
+    cv.vline(42, 37, 40, "tarnished_silver", 10)
+    cv.vline(48, 37, 40, "tarnished_silver", 10)
     cv.hline(53, 66, 38, "tarnished_silver", 11)
     cv.hline(53, 66, 39, "pewter_zinc", 5)
 
@@ -319,68 +319,68 @@ def gen_steam_omnibus_r(ramps: dict[str, list[tuple[int, int, int]]]) -> Canvas:
     cv.hline(16, 72, 11, "walnut_burl", 4)
     cv.hline(17, 73, 14, "walnut_burl", 6)
 
-    # Far-side (north) ornate gilded_brass safety railing (y=5..7)
-    cv.hline(16, 70, 5, "gilded_brass", 9)
-    cv.hline(16, 70, 6, "gilded_brass", 5)
+    # Far-side (north) ornate wrought-iron & silver-steel safety railing (y=5..7)
+    cv.hline(16, 70, 5, "tarnished_silver", 10)
+    cv.hline(16, 70, 6, "prussian_iron", 4)
     for rx in range(17, 71, 4):
-        cv.vline(rx, 5, 7, "gilded_brass", 8)
-    cv.px(16, 4, "gilded_brass", 12)
-    cv.px(70, 4, "gilded_brass", 12)
+        cv.vline(rx, 5, 7, "pewter_zinc", 8)
+    cv.px(16, 4, "tarnished_silver", 13)
+    cv.px(70, 4, "tarnished_silver", 13)
 
-    # 4 Rows of angled 3/4 teak_varnish passenger benches on upper deck (x=23, 34, 45, 56)
+    # 4 Rows of angled 3/4 walnut_burl passenger benches on upper deck (x=23, 34, 45, 56)
     for bx in (23, 34, 45, 56):
         # Bench seat cushion/slats visible from 3/4 top-down
-        cv.poly([(bx + 1, 8), (bx + 6, 8), (bx + 8, 13), (bx + 3, 13)], "teak_varnish", 6)
-        cv.line(bx + 2, 9, bx + 4, 13, "teak_varnish", 8)
+        cv.poly([(bx + 1, 8), (bx + 6, 8), (bx + 8, 13), (bx + 3, 13)], "walnut_burl", 6)
+        cv.line(bx + 2, 9, bx + 4, 13, "walnut_burl", 8)
         # Angled backrest with sunlit top rail
-        cv.line(bx, 7, bx + 2, 13, "teak_varnish", 3)
-        cv.line(bx + 1, 7, bx + 3, 13, "teak_varnish", 9)
-        cv.line(bx + 2, 7, bx + 4, 13, "teak_varnish", 10)
-        # Brass armrest bracket
-        cv.px(bx + 4, 12, "gilded_brass", 10)
-        cv.px(bx + 5, 13, "gilded_brass", 8)
+        cv.line(bx, 7, bx + 2, 13, "walnut_burl", 3)
+        cv.line(bx + 1, 7, bx + 3, 13, "teak_varnish", 8)
+        cv.line(bx + 2, 7, bx + 4, 13, "walnut_burl", 9)
+        # Silver-steel armrest bracket
+        cv.px(bx + 4, 12, "tarnished_silver", 11)
+        cv.px(bx + 5, 13, "pewter_zinc", 8)
 
     # Front curved upper-deck wind-deflector apron (x=66..75, y=6..15)
     cv.poly([(67, 6), (72, 7), (75, 14), (70, 15)], "crimson_enamel", 7)
     cv.line(71, 7, 75, 14, "crimson_enamel", 9)
-    cv.line(72, 7, 76, 14, "gilded_brass", 10)
-    cv.line(67, 6, 71, 7, "gilded_brass", 11)
+    cv.line(72, 7, 76, 14, "tarnished_silver", 11)
+    cv.line(67, 6, 71, 7, "tarnished_silver", 12)
 
-    # Near-side (south) ornate gilded_brass safety railing & crimson valance (y=12..17)
-    cv.hline(18, 74, 12, "gilded_brass", 11)
-    cv.hline(18, 74, 13, "gilded_brass", 7)
+    # Near-side (south) ornate silver-steel & wrought-iron safety railing & crimson valance (y=12..17)
+    cv.hline(18, 74, 12, "tarnished_silver", 12)
+    cv.hline(18, 74, 13, "prussian_iron", 5)
     for rx in range(19, 74, 3):
-        cv.vline(rx, 12, 15, "gilded_brass", 9 if rx % 6 == 1 else 6)
+        cv.vline(rx, 12, 15, "pewter_zinc", 9 if rx % 6 == 1 else 6)
         if rx + 1 < 74:
-            cv.px(rx + 1, 14, "gilded_brass", 10)
-    cv.px(18, 11, "gilded_brass", 13)
-    cv.px(46, 11, "gilded_brass", 12)
-    cv.px(74, 11, "gilded_brass", 13)
-    # Beveled crimson cornice board with brass filigree dots (zero text!)
+            cv.px(rx + 1, 14, "tarnished_silver", 10)
+    cv.px(18, 11, "coolwhite", 5)
+    cv.px(46, 11, "tarnished_silver", 13)
+    cv.px(74, 11, "coolwhite", 5)
+    # Beveled crimson cornice board with silver filigree dots (zero text!)
     cv.hline(17, 75, 15, "crimson_enamel", 8)
     cv.hline(16, 75, 16, "crimson_enamel", 5)
     for fx in range(21, 72, 4):
-        cv.px(fx, 15, "gilded_brass", 11)
-        cv.px(fx + 2, 16, "gilded_brass", 8)
-    cv.hline(16, 75, 17, "gilded_brass", 10)
+        cv.px(fx, 15, "coolwhite", 4)
+        cv.px(fx + 2, 16, "tarnished_silver", 9)
+    cv.hline(16, 75, 17, "tarnished_silver", 11)
 
-    # 4) Lower Saloon — Portland-Ivory Window Band (y=18..28) & Crimson Belly (y=29..38)
-    # Portland-ivory upper coach body (x=15..76, y=18..28)
-    cv.rect(16, 18, 75, 27, "portland_ivory", 9)
-    cv.hline(16, 75, 18, "portland_ivory", 11)
-    cv.hline(16, 75, 27, "portland_ivory", 7)
+    # 4) Lower Saloon — Coolwhite Window Band (y=18..28) & Crimson Belly (y=29..38)
+    # Coolwhite & Portland-Ivory upper coach body (x=15..76, y=18..28)
+    cv.rect(16, 18, 75, 27, "coolwhite", 4)
+    cv.hline(16, 75, 18, "coolwhite", 5)
+    cv.hline(16, 75, 27, "coolwhite", 2)
     cv.vline(15, 17, 28, "portland_ivory", 1)
     cv.vline(76, 18, 28, "portland_ivory", 2)
 
     # 4 Arched Glazed Saloon Windows (x=19..28, 31..40, 43..52, 55..64, y=19..26)
     for wx0 in (19, 31, 43, 55):
         wx1 = wx0 + 9
-        # Brass arched window frame
-        cv.rect(wx0, 19, wx1, 26, "gilded_brass", 7)
-        cv.hline(wx0 + 1, wx1 - 1, 19, "gilded_brass", 10)
-        # Beveled Victorian arch corners in portland_ivory
-        cv.px(wx0, 19, "portland_ivory", 8)
-        cv.px(wx1, 19, "portland_ivory", 7)
+        # Wrought-iron & silver arched window frame
+        cv.rect(wx0, 19, wx1, 26, "prussian_iron", 3)
+        cv.hline(wx0 + 1, wx1 - 1, 19, "pewter_zinc", 9)
+        # Beveled Victorian arch corners in coolwhite
+        cv.px(wx0, 19, "coolwhite", 3)
+        cv.px(wx1, 19, "coolwhite", 2)
         paint_steampunk_glass(
             cv,
             wx0 + 1,
@@ -391,10 +391,10 @@ def gen_steam_omnibus_r(ramps: dict[str, list[tuple[int, int, int]]]) -> Canvas:
             warm_interior=True,
             seat_velvet=True,
         )
-        # Upper arched transom muntin bar in brass
-        cv.hline(wx0 + 1, wx1 - 1, 21, "gilded_brass", 8)
-        cv.px(wx0 + 1, 20, "gilded_brass", 6)
-        cv.px(wx1 - 1, 20, "gilded_brass", 6)
+        # Upper arched transom muntin bar in wrought-iron
+        cv.hline(wx0 + 1, wx1 - 1, 21, "prussian_iron", 4)
+        cv.px(wx0 + 1, 20, "pewter_zinc", 7)
+        cv.px(wx1 - 1, 20, "pewter_zinc", 7)
 
     # Front Driver's Open/Glazed Cab Bay (x=67..75, y=19..27)
     cv.rect(67, 19, 74, 26, "boiler_soot", 1)
@@ -402,14 +402,14 @@ def gen_steam_omnibus_r(ramps: dict[str, list[tuple[int, int, int]]]) -> Canvas:
     # Raked front glass windshield edge (x=74..76, y=19..25)
     for wy in range(19, 26):
         cv.px(75, wy, "aether_cyan" if wy <= 21 else "glass", 10 if wy <= 21 else 4)
-        cv.px(76, wy, "gilded_brass", 9)
-    # Teak & brass helm wheel inside driver cab
-    cv.line(70, 26, 72, 22, "gilded_brass", 10)
+        cv.px(76, wy, "tarnished_silver", 10)
+    # Teak & steel helm wheel inside driver cab
+    cv.line(70, 26, 72, 22, "tarnished_silver", 11)
     cv.line(71, 22, 73, 23, "teak_varnish", 9)
     draw_brass_lamp(cv, 74, 24, right_facing=True)
 
-    # Gilded brass waist rail + Royal Crimson beveled tumblehome lower saloon (y=28..38)
-    cv.hline(15, 76, 28, "gilded_brass", 11)
+    # Forged silver waist rail + Royal Crimson beveled tumblehome lower saloon (y=28..38)
+    cv.hline(15, 76, 28, "tarnished_silver", 12)
     cv.hline(15, 76, 29, "crimson_enamel", 9)
     cv.hline(15, 76, 30, "crimson_enamel", 8)
     cv.rect(15, 31, 76, 34, "crimson_enamel", 6)
@@ -419,13 +419,13 @@ def gen_steam_omnibus_r(ramps: dict[str, list[tuple[int, int, int]]]) -> Canvas:
     # Recessed Victorian coachwork molding panels (pure geometric trim, zero text)
     for px0, px1 in [(34, 48), (50, 64)]:
         cv.rect(px0, 31, px1, 34, "crimson_enamel", 5)
-        cv.hline(px0 + 1, px1 - 1, 31, "gilded_brass", 9)
-        cv.hline(px0 + 1, px1 - 1, 34, "gilded_brass", 6)
-        cv.vline(px0, 31, 34, "gilded_brass", 8)
-        cv.vline(px1, 31, 34, "gilded_brass", 6)
-        cv.hline(px0 + 3, px1 - 3, 32, "portland_ivory", 10)
+        cv.hline(px0 + 1, px1 - 1, 31, "tarnished_silver", 10)
+        cv.hline(px0 + 1, px1 - 1, 34, "pewter_zinc", 6)
+        cv.vline(px0, 31, 34, "tarnished_silver", 9)
+        cv.vline(px1, 31, 34, "pewter_zinc", 6)
+        cv.hline(px0 + 3, px1 - 3, 32, "coolwhite", 5)
 
-    # 5) Rear Curved Boarding Platform, Spiral Staircase & Brass Grab-Pole (x=4..17, y=11..38)
+    # 5) Rear Curved Boarding Platform, Spiral Staircase & Steel Grab-Pole (x=4..17, y=11..38)
     # Open rear conductor platform & lower stepboard (x=5..16, y=35..38)
     cv.rect(5, 35, 16, 37, "walnut_burl", 5)
     cv.hline(5, 16, 35, "teak_varnish", 9)
@@ -433,8 +433,8 @@ def gen_steam_omnibus_r(ramps: dict[str, list[tuple[int, int, int]]]) -> Canvas:
     cv.vline(4, 34, 37, "crimson_enamel", 2)
     # Rear saloon entry doorway arch (x=11..15, y=19..34)
     cv.rect(11, 19, 15, 34, "walnut_burl", 2)
-    cv.rect(12, 20, 14, 27, "glass", 1)
-    cv.px(13, 21, "gaslight_amber", 9)
+    cv.rect(12, 20, 14, 27, "stained_sapphire", 5)
+    cv.px(13, 21, "aether_cyan", 10)
 
     # Sweeping curved staircase stringer & stepped teak treads spiraling up (x=5..16, y=13..35)
     stair_steps = [
@@ -451,18 +451,18 @@ def gen_steam_omnibus_r(ramps: dict[str, list[tuple[int, int, int]]]) -> Canvas:
         cv.hline(sx0, sx1, sy + 1, "crimson_enamel", 6)
         cv.px(sx0 - 1, sy, "crimson_enamel", 0)
         cv.px(sx0 - 1, sy + 1, "crimson_enamel", 0)
-    # Curved outer crimson modesty shield & sweeping brass handrail
+    # Curved outer crimson modesty shield & sweeping silver-steel handrail
     cv.line(5, 33, 14, 14, "crimson_enamel", 7)
-    cv.line(5, 30, 14, 12, "gilded_brass", 11)
-    cv.line(6, 30, 15, 12, "gilded_brass", 8)
-    # Vertical floor-to-ceiling brass conductor grab-pole (x=15, y=16..37)
-    cv.vline(15, 16, 37, "gilded_brass", 11)
-    cv.vline(16, 18, 36, "gilded_brass", 6)
+    cv.line(5, 30, 14, 12, "tarnished_silver", 12)
+    cv.line(6, 30, 15, 12, "pewter_zinc", 8)
+    # Vertical floor-to-ceiling forged-silver conductor grab-pole (x=15, y=16..37)
+    cv.vline(15, 16, 37, "tarnished_silver", 12)
+    cv.vline(16, 18, 36, "pewter_zinc", 6)
     # Rear ruby tail-lantern
     cv.rect(4, 31, 5, 33, "stained_ruby", 9)
     cv.px(4, 32, "stained_ruby", 12)
 
-    # 6) Sculpted Front Burnished-Copper Boiler Nose, Brass Chimney & Steam Puff (x=76..91)
+    # 6) Sculpted Front Russet-Copper Boiler Nose, Copper Chimney & Steam Puff (x=76..91)
     # Trailing multi-lobed white steam puffs drifting back-left (x=66..82, y=2..8)
     draw_steam_puff(
         cv,
@@ -474,51 +474,51 @@ def gen_steam_omnibus_r(ramps: dict[str, list[tuple[int, int, int]]]) -> Canvas:
         ],
     )
 
-    # Tall Flared Brass Chimney Stack (x=81..85, y=8..23)
-    cv.rect(81, 10, 85, 23, "gilded_brass", 7)
-    cv.vline(81, 10, 23, "gilded_brass", 4)
-    cv.vline(82, 10, 23, "gilded_brass", 11)
-    cv.vline(83, 10, 23, "gilded_brass", 12)
-    cv.vline(85, 10, 23, "burnished_copper", 3)
-    cv.hline(80, 86, 16, "burnished_copper", 8)
-    cv.px(82, 16, "gilded_brass", 12)
+    # Tall Flared Terracotta/Oxblood Copper Chimney Stack (x=81..85, y=8..23)
+    cv.rect(81, 10, 85, 23, "terracotta_ornament", 6)
+    cv.vline(81, 10, 23, "oxblood_brick", 4)
+    cv.vline(82, 10, 23, "terracotta_ornament", 9)
+    cv.vline(83, 10, 23, "burnished_copper", 10)
+    cv.vline(85, 10, 23, "oxblood_brick", 2)
+    cv.hline(80, 86, 16, "tarnished_silver", 10)
+    cv.px(82, 16, "coolwhite", 5)
     # Flared Victorian crown with 3/4 oval soot bore
-    cv.rect(79, 8, 87, 10, "gilded_brass", 9)
+    cv.rect(79, 8, 87, 10, "terracotta_ornament", 8)
     cv.hline(80, 86, 8, "boiler_soot", 0)
-    cv.hline(79, 87, 9, "gilded_brass", 12)
-    cv.hline(80, 86, 10, "gilded_brass", 5)
+    cv.hline(79, 87, 9, "tarnished_silver", 11)
+    cv.hline(80, 86, 10, "oxblood_brick", 4)
 
-    # 3/4 Cylindrical Burnished-Copper Boiler Bonnet (x=76..90, y=22..36)
+    # 3/4 Cylindrical Russet-Copper & Oxblood Boiler Bonnet (x=76..90, y=22..36)
     # Top 3/4 curved boiler plane (y=22..26)
-    cv.poly([(76, 22), (88, 23), (90, 26), (76, 26)], "burnished_copper", 8)
+    cv.poly([(76, 22), (88, 23), (90, 26), (76, 26)], "terracotta_ornament", 8)
     cv.hline(77, 87, 23, "burnished_copper", 10)
-    cv.hline(78, 88, 24, "burnished_copper", 11)
-    cv.hline(77, 87, 22, "burnished_copper", 0)
-    # Side cylindrical copper belly & brass boiler straps (y=27..36)
-    cv.rect(76, 27, 89, 35, "burnished_copper", 6)
+    cv.hline(78, 88, 24, "terracotta_ornament", 10)
+    cv.hline(77, 87, 22, "oxblood_brick", 0)
+    # Side cylindrical russet-copper belly & silver-steel boiler straps (y=27..36)
+    cv.rect(76, 27, 89, 35, "terracotta_ornament", 6)
     cv.hline(76, 89, 27, "burnished_copper", 9)
-    cv.hline(76, 89, 28, "burnished_copper", 7)
-    cv.hline(76, 89, 33, "burnished_copper", 4)
-    cv.hline(76, 89, 35, "burnished_copper", 2)
-    cv.hline(76, 89, 36, "burnished_copper", 0)
+    cv.hline(76, 89, 28, "terracotta_ornament", 7)
+    cv.hline(76, 89, 33, "oxblood_brick", 5)
+    cv.hline(76, 89, 35, "oxblood_brick", 3)
+    cv.hline(76, 89, 36, "oxblood_brick", 0)
     for bx in (79, 86):
-        cv.vline(bx, 23, 35, "gilded_brass", 9)
-        cv.px(bx, 24, "gilded_brass", 12)
-        cv.px(bx, 28, "gilded_brass", 11)
-    # Louvered side vents & glowing furnace firebox peephole
+        cv.vline(bx, 23, 35, "tarnished_silver", 10)
+        cv.px(bx, 24, "coolwhite", 5)
+        cv.px(bx, 28, "tarnished_silver", 12)
+    # Louvered side vents & red-ember furnace firebox peephole
     for lx in (81, 83, 84):
-        cv.vline(lx, 29, 32, "burnished_copper", 2)
+        cv.vline(lx, 29, 32, "oxblood_brick", 2)
     cv.rect(77, 30, 78, 32, "boiler_soot", 0)
     cv.px(77, 31, "furnace_ember", 9)
-    cv.px(78, 31, "gaslight_amber", 11)
+    cv.px(78, 31, "furnace_ember", 7)
 
-    # Arched Brass Radiator Nose & Glowing Gaslight Headlamps (x=88..92, y=24..36)
-    cv.rect(88, 25, 90, 35, "gilded_brass", 8)
+    # Arched Gunmetal/Silver-Steel Radiator Nose & Cool Arc-Lamp Headlamps (x=88..92, y=24..36)
+    cv.rect(88, 25, 90, 35, "pewter_zinc", 8)
     cv.vline(89, 26, 34, "boiler_soot", 1)
-    cv.vline(90, 25, 35, "gilded_brass", 11)
-    cv.vline(91, 26, 35, "gilded_brass", 3)
+    cv.vline(90, 25, 35, "tarnished_silver", 12)
+    cv.vline(91, 26, 35, "prussian_iron", 3)
     draw_brass_lamp(cv, 89, 26, right_facing=True)
-    cv.hline(89, 92, 35, "gilded_brass", 9)
+    cv.hline(89, 92, 35, "tarnished_silver", 10)
 
     # 7) Sculpted Fender Wheel-Arches & Spoked Brass Wheels
     draw_spoked_brass_wheel(
@@ -544,25 +544,25 @@ def gen_hansom_cab_r(ramps: dict[str, list[tuple[int, int, int]]]) -> Canvas:
     draw_spoked_brass_wheel(cv, 19, 22, 4, dark_back=True)
     draw_spoked_brass_wheel(cv, 47, 23, 3, dark_back=True)
     cv.rect(14, 23, 53, 25, "boiler_soot", 1)
-    cv.hline(25, 45, 24, "gilded_brass", 6)
+    cv.hline(25, 45, 24, "pewter_zinc", 7)
 
     # 2) Rear Vertical Burnished-Copper Micro-Boiler & Pressure Gauge (x=3..16, y=4..24)
     # Steam wisp above micro-boiler flue (x=3..8, y=3..6)
     draw_steam_puff(cv, [(7.5, 5.0, 1.5, 1.1), (4.8, 3.8, 1.8, 1.2)])
-    # Slim brass flue pipe (x=8..10, y=6..11)
-    cv.rect(8, 6, 10, 11, "gilded_brass", 8)
-    cv.vline(9, 6, 11, "gilded_brass", 12)
-    cv.hline(7, 11, 6, "gilded_brass", 10)
+    # Slim silver-pewter flue pipe (x=8..10, y=6..11)
+    cv.rect(8, 6, 10, 11, "pewter_zinc", 8)
+    cv.vline(9, 6, 11, "tarnished_silver", 12)
+    cv.hline(7, 11, 6, "tarnished_silver", 10)
 
-    # Round Brass Pressure Gauge at (x=12..15, y=7..10)
-    cv.rect(12, 7, 15, 10, "gilded_brass", 8)
+    # Round Silver Pressure Gauge at (x=12..15, y=7..10)
+    cv.rect(12, 7, 15, 10, "tarnished_silver", 9)
     cv.rect(13, 8, 14, 9, "white", 6)
     cv.px(13, 8, "crimson_enamel", 7)
-    cv.px(12, 7, "gilded_brass", 11)
+    cv.px(12, 7, "coolwhite", 5)
 
     # Boiler support bracket at x=3..16, y=22..24 (starts strictly at x=3!)
     cv.rect(3, 22, 16, 24, "prussian_iron", 1)
-    cv.hline(3, 15, 22, "gilded_brass", 8)
+    cv.hline(3, 15, 22, "tarnished_silver", 9)
     cv.vline(3, 21, 24, "prussian_iron", 0)
 
     # Vertical cylindrical burnished_copper micro-boiler (x=5..14, y=10..22)
@@ -577,14 +577,14 @@ def gen_hansom_cab_r(ramps: dict[str, list[tuple[int, int, int]]]) -> Canvas:
     cv.vline(12, 12, 21, "burnished_copper", 4)
     cv.vline(13, 12, 21, "burnished_copper", 2)
     cv.vline(14, 12, 21, "burnished_copper", 0)
-    # Riveted brass boiler bands & firebox ember grate
+    # Riveted silver-steel boiler bands & firebox ember grate
     for by in (13, 18, 21):
-        cv.hline(5, 14, by, "gilded_brass", 9)
-        cv.px(7, by, "gilded_brass", 12)
-        cv.px(11, by, "gilded_brass", 10)
+        cv.hline(5, 14, by, "tarnished_silver", 10)
+        cv.px(7, by, "coolwhite", 5)
+        cv.px(11, by, "pewter_zinc", 8)
     cv.rect(7, 19, 10, 20, "boiler_soot", 0)
     cv.px(8, 19, "furnace_ember", 9)
-    cv.px(9, 20, "gaslight_amber", 11)
+    cv.px(9, 20, "furnace_ember", 7)
 
     # 3) Curved 3/4 Oiled-Leather Folding Hood Top-Plane (x=16..42, y=3..11 — 9px top plane!)
     cv.poly([(18, 3), (38, 3), (42, 10), (15, 10)], "oiled_leather", 7)
@@ -598,8 +598,8 @@ def gen_hansom_cab_r(ramps: dict[str, list[tuple[int, int, int]]]) -> Canvas:
     for rx in (23, 29, 35):
         cv.line(rx, 4, rx - 1, 9, "oiled_leather", 4)
         cv.line(rx + 1, 4, rx, 9, "oiled_leather", 10)
-    # Scalloped burgundy_velvet & brass front canopy valance (y=10..11)
-    cv.hline(16, 42, 10, "gilded_brass", 10)
+    # Scalloped burgundy_velvet & silver front canopy valance (y=10..11)
+    cv.hline(16, 42, 10, "tarnished_silver", 11)
     for vx in range(16, 43):
         cv.px(vx, 11, "burgundy_velvet", 8 if vx % 2 == 0 else 4)
 
@@ -609,28 +609,28 @@ def gen_hansom_cab_r(ramps: dict[str, list[tuple[int, int, int]]]) -> Canvas:
     cv.line(16, 11, 15, 18, "walnut_burl", 0)
     cv.line(15, 18, 17, 24, "burgundy_velvet", 0)
 
-    # Brass folding S-iron landau bar on rear leather pillar (x=17..21, y=8..14)
-    cv.line(18, 8, 21, 13, "gilded_brass", 11)
-    cv.px(18, 8, "gilded_brass", 13)
-    cv.px(21, 13, "gilded_brass", 12)
+    # Silver-steel folding S-iron landau bar on rear leather pillar (x=17..21, y=8..14)
+    cv.line(18, 8, 21, 13, "tarnished_silver", 11)
+    cv.px(18, 8, "coolwhite", 5)
+    cv.px(21, 13, "tarnished_silver", 12)
 
-    # Beveled Brass-Framed Cabin Window (x=22..33, y=12..17) + Open Front Arch (x=35..41)
-    cv.rect(22, 12, 33, 17, "gilded_brass", 8)
-    cv.hline(23, 32, 12, "gilded_brass", 11)
+    # Beveled Silver-Framed Cabin Window (x=22..33, y=12..17) + Open Front Arch (x=35..41)
+    cv.rect(22, 12, 33, 17, "pewter_zinc", 8)
+    cv.hline(23, 32, 12, "tarnished_silver", 11)
     cv.px(22, 12, "walnut_burl", 7)
     cv.px(33, 12, "walnut_burl", 5)
     paint_steampunk_glass(cv, 23, 13, 32, 16, gleam_x=25, warm_interior=True, seat_velvet=True)
 
     # Open front passenger aperture under hood (x=35..41, y=12..17)
     cv.rect(35, 12, 40, 17, "boiler_soot", 1)
-    # Plush burgundy velvet backrest & brass grab-rail visible inside
+    # Plush burgundy velvet backrest & silver grab-rail visible inside
     cv.rect(35, 14, 37, 17, "burgundy_velvet", 7)
     cv.px(36, 14, "burgundy_velvet", 9)
     cv.vline(34, 12, 18, "walnut_burl", 8)
-    cv.vline(41, 11, 18, "gilded_brass", 10)
+    cv.vline(41, 11, 18, "tarnished_silver", 11)
 
     # Lower Sculpted Burgundy-Velvet Belly & Walnut Frame (x=17..44, y=18..24)
-    cv.hline(17, 43, 18, "gilded_brass", 10)
+    cv.hline(17, 43, 18, "tarnished_silver", 11)
     cv.hline(17, 44, 19, "burgundy_velvet", 8)
     cv.rect(17, 20, 43, 22, "burgundy_velvet", 6)
     cv.hline(18, 43, 23, "burgundy_velvet", 3)
@@ -638,42 +638,42 @@ def gen_hansom_cab_r(ramps: dict[str, list[tuple[int, int, int]]]) -> Canvas:
     # Walnut burl inlaid scroll panel on lower door (x=26..39, y=20..22)
     cv.rect(27, 20, 38, 22, "walnut_burl", 5)
     cv.hline(28, 37, 20, "walnut_burl", 8)
-    cv.hline(29, 36, 21, "gilded_brass", 9)
+    cv.hline(29, 36, 21, "tarnished_silver", 10)
 
-    # Glowing gaslight_amber carriage lamp mounted on cab brow pillar (x=41..44, y=12..15)
+    # Cool arc-lamp carriage lamp mounted on cab brow pillar (x=41..44, y=12..15)
     draw_brass_lamp(cv, 42, 12, right_facing=True)
-    cv.px(43, 15, "gilded_brass", 9)
+    cv.px(43, 15, "tarnished_silver", 9)
 
     # 5) Front Clockwork Steering Cowl & Nose Lamp (x=44..60, y=15..24 — exact right edge x=60!)
-    # 3/4 Sloped Walnut & Brass Clockwork Bonnet Top-Plane (x=44..58, y=15..18)
+    # 3/4 Sloped Walnut & Silver Clockwork Bonnet Top-Plane (x=44..58, y=15..18)
     cv.poly([(44, 15), (56, 16), (59, 18), (44, 18)], "walnut_burl", 7)
     cv.hline(45, 55, 16, "walnut_burl", 9)
-    cv.hline(45, 57, 17, "gilded_brass", 10)
+    cv.hline(45, 57, 17, "tarnished_silver", 10)
     cv.hline(45, 56, 15, "walnut_burl", 0)
 
-    # Side Clockwork Gear Escapement Bay & Curved Brass Dash Scroll (x=44..60, y=19..24)
+    # Side Clockwork Gear Escapement Bay & Curved Steel Dash Scroll (x=44..60, y=19..24)
     cv.rect(44, 19, 58, 23, "walnut_burl", 4)
     cv.hline(44, 57, 24, "walnut_burl", 0)
-    # Visible recessed brass clockwork gearwheel & copper spring coil (x=46..53, y=19..22)
+    # Visible recessed silver-steel clockwork gearwheel & russet-copper spring coil (x=46..53, y=19..22)
     cv.rect(46, 19, 53, 22, "boiler_soot", 0)
-    cv.rect(47, 20, 50, 21, "gilded_brass", 9)
-    cv.px(48, 19, "gilded_brass", 11)
-    cv.px(48, 22, "gilded_brass", 7)
+    cv.rect(47, 20, 50, 21, "tarnished_silver", 10)
+    cv.px(48, 19, "coolwhite", 5)
+    cv.px(48, 22, "pewter_zinc", 7)
     cv.px(51, 20, "burnished_copper", 9)
     cv.px(52, 21, "burnished_copper", 7)
-    # Swept front brass swan-neck bumper & glowing front carriage lamp (ending at x=60!)
-    cv.vline(58, 17, 23, "gilded_brass", 10)
-    cv.vline(59, 18, 23, "gilded_brass", 6)
+    # Swept front forged-silver swan-neck bumper & cool front carriage lamp (ending at x=60!)
+    cv.vline(58, 17, 23, "tarnished_silver", 11)
+    cv.vline(59, 18, 23, "pewter_zinc", 6)
     draw_brass_lamp(cv, 58, 17, right_facing=True)  # x=58..60!
-    cv.px(60, 22, "gilded_brass", 11)
-    cv.px(59, 23, "gilded_brass", 8)
+    cv.px(60, 22, "tarnished_silver", 12)
+    cv.px(59, 23, "pewter_zinc", 8)
 
-    # 6) Fender Arches & Classic Hansom Spoked Brass Wheels (rear r=5, front r=4)
+    # 6) Fender Arches & Classic Hansom Spoked Silver-Steel Wheels (rear r=5, front r=4)
     draw_spoked_brass_wheel(
-        cv, 21, 24, 5, heavy_hub=True, fender_ramp="gilded_brass", fender_lit=11, fender_mid=7
+        cv, 21, 24, 5, heavy_hub=True, fender_ramp="burgundy_velvet", fender_lit=9, fender_mid=5
     )
     draw_spoked_brass_wheel(
-        cv, 50, 25, 4, heavy_hub=False, fender_ramp="gilded_brass", fender_lit=11, fender_mid=7
+        cv, 50, 25, 4, heavy_hub=False, fender_ramp="burgundy_velvet", fender_lit=9, fender_mid=5
     )
     return cv
 
@@ -700,12 +700,12 @@ def gen_royal_coupe_cobalt_r(ramps: dict[str, list[tuple[int, int, int]]]) -> Ca
         cv.px(lx - 1, y, "portland_ivory", 2)
         cv.px(rx + 1, y, "portland_ivory", 2)
     cv.hline(12, 40, 10, "portland_ivory", 11)
-    # Ornate gilded_brass roof luggage rail & finials
-    cv.hline(18, 33, 5, "gilded_brass", 10)
+    # Ornate silver-steel roof luggage rail & finials
+    cv.hline(18, 33, 5, "tarnished_silver", 11)
     for rx in (19, 25, 32):
-        cv.px(rx, 6, "gilded_brass", 7)
-    cv.px(18, 4, "gilded_brass", 12)
-    cv.px(33, 4, "gilded_brass", 12)
+        cv.px(rx, 6, "pewter_zinc", 7)
+    cv.px(18, 4, "coolwhite", 5)
+    cv.px(33, 4, "coolwhite", 5)
 
     # 3) Glazed Coupe Greenhouse & Raked Front Windshield (x=12..42, y=7..16)
     for y in range(11, 17):
@@ -721,15 +721,15 @@ def gen_royal_coupe_cobalt_r(ramps: dict[str, list[tuple[int, int, int]]]) -> Ca
         for wx in range(fx0, fx1 + 1):
             is_glint = (wx == fx0 + 1 and y <= 12)
             cv.px(wx, y, "aether_cyan" if is_glint else "glass", 10 if is_glint else 2)
-        cv.px(fx1 + 1, y, "gilded_brass", 9)
+        cv.px(fx1 + 1, y, "tarnished_silver", 10)
 
-    # Brass-trimmed coupe door window (x=20..36, y=11..15) + oval opera window (x=14..17)
-    cv.rect(19, 11, 37, 15, "gilded_brass", 7)
+    # Silver-trimmed coupe door window (x=20..36, y=11..15) + oval opera window (x=14..17)
+    cv.rect(19, 11, 37, 15, "pewter_zinc", 8)
     paint_steampunk_glass(cv, 20, 12, 36, 15, gleam_x=24, warm_interior=True)
-    cv.rect(14, 12, 17, 15, "gilded_brass", 7)
+    cv.rect(14, 12, 17, 15, "pewter_zinc", 8)
     cv.rect(15, 13, 16, 14, "aether_cyan", 8)
     cv.px(15, 13, "coolwhite", 5)
-    cv.hline(12, 42, 16, "gilded_brass", 10)
+    cv.hline(12, 42, 16, "tarnished_silver", 11)
 
     # 4) Rear Boat-Tail Deck (x=3..11, y=13..24) & Sleek Tapered Cobalt Hood (x=42..60, y=12..24)
     # Rear tapered boat-tail trunk in cobalt_enamel (starts strictly at x=3!)
@@ -737,56 +737,56 @@ def gen_royal_coupe_cobalt_r(ramps: dict[str, list[tuple[int, int, int]]]) -> Ca
     cv.hline(4, 11, 14, "cobalt_enamel", 9)
     cv.rect(4, 15, 11, 16, "cobalt_enamel", 7)
     cv.vline(3, 15, 22, "cobalt_enamel", 0)
-    # Brass trunk strap & ruby tail-lantern
-    cv.vline(7, 14, 17, "gilded_brass", 9)
+    # Silver trunk strap & ruby tail-lantern
+    cv.vline(7, 14, 17, "tarnished_silver", 10)
     cv.rect(3, 16, 5, 18, "stained_ruby", 9)
     cv.px(4, 17, "stained_ruby", 12)
 
     # Sleek Tapered 3/4 Cobalt-Enamel Hood Top-Plane (x=42..58, y=12..16)
     cv.hline(43, 56, 12, "cobalt_enamel", 0)
     cv.hline(42, 57, 13, "cobalt_enamel", 10)
-    cv.hline(42, 58, 14, "gilded_brass", 11)   # Central brass hood hinge spine
+    cv.hline(42, 58, 14, "tarnished_silver", 12)  # Central silver hood hinge spine
     cv.hline(42, 58, 15, "cobalt_enamel", 8)
     cv.hline(42, 59, 16, "cobalt_enamel", 9)
-    # Winged brass radiator mascot at (57, 11..12)
-    cv.px(57, 11, "gilded_brass", 13)
-    cv.px(56, 12, "gilded_brass", 11)
+    # Winged silver radiator mascot at (57, 11..12)
+    cv.px(57, 11, "coolwhite", 5)
+    cv.px(56, 12, "tarnished_silver", 12)
 
-    # 5) Main Cobalt-Enamel Roadster Flank, Aether Sight-Glass, Brass Louvers & Copper Manifold
+    # 5) Main Cobalt-Enamel Roadster Flank, Aether Sight-Glass, Steel Louvers & Copper Manifold
     cv.hline(4, 59, 17, "cobalt_enamel", 9)
     cv.rect(4, 18, 59, 22, "cobalt_enamel", 6)
     cv.hline(5, 58, 23, "cobalt_enamel", 3)
     cv.hline(6, 57, 24, "cobalt_enamel", 0)
     cv.vline(60, 15, 23, "cobalt_enamel", 0)
 
-    # Door shutlines & brass pull handle
+    # Door shutlines & silver pull handle
     cv.vline(19, 17, 23, "cobalt_enamel", 2)
     cv.vline(36, 17, 23, "cobalt_enamel", 2)
-    cv.hline(22, 24, 18, "gilded_brass", 11)
+    cv.hline(22, 24, 18, "tarnished_silver", 12)
 
     # Glowing aether_cyan Core Sight-Glass on Cowl Flank (x=37..42, y=17..20)
-    cv.rect(37, 17, 42, 20, "gilded_brass", 7)
-    cv.hline(38, 41, 17, "gilded_brass", 11)
+    cv.rect(37, 17, 42, 20, "pewter_zinc", 8)
+    cv.hline(38, 41, 17, "tarnished_silver", 12)
     cv.rect(38, 18, 41, 19, "aether_cyan", 9)
     cv.hline(39, 40, 18, "aether_cyan", 11)
     cv.px(38, 19, "aether_cyan", 6)
 
-    # Brass hood louvers (x=45..53, y=17..18) & 3 External Burnished-Copper Exhaust Manifold Pipes!
+    # Gunmetal/silver hood louvers (x=45..53, y=17..18) & 3 External Burnished-Copper Exhaust Manifold Pipes!
     for lx in (45, 47, 49, 51, 53):
-        cv.vline(lx, 17, 18, "gilded_brass", 9)
+        cv.vline(lx, 17, 18, "prussian_iron", 3)
     for px_pipe in (45, 48, 51):
         cv.line(px_pipe, 19, px_pipe - 2, 23, "burnished_copper", 9)
         cv.px(px_pipe, 19, "burnished_copper", 11)
-    # Underslung burnished_copper collector pipe & brass running board (x=21..44, y=23..25)
-    cv.hline(21, 44, 23, "gilded_brass", 9)
+    # Underslung burnished_copper collector pipe & silver running board (x=21..44, y=23..25)
+    cv.hline(21, 44, 23, "tarnished_silver", 10)
     cv.hline(22, 45, 24, "burnished_copper", 8)
     cv.hline(22, 44, 25, "burnished_copper", 3)
 
-    # Front Brass Radiator Nose & Glowing Gaslight Headlamp (ending strictly at x=60!)
-    cv.vline(58, 14, 23, "gilded_brass", 10)
-    cv.vline(59, 15, 23, "gilded_brass", 7)
+    # Front Silver-Steel Radiator Nose & Cool Arc-Lamp Headlamp (ending strictly at x=60!)
+    cv.vline(58, 14, 23, "tarnished_silver", 11)
+    cv.vline(59, 15, 23, "pewter_zinc", 7)
     draw_brass_lamp(cv, 57, 15, right_facing=True)
-    cv.px(60, 22, "gilded_brass", 9)
+    cv.px(60, 22, "tarnished_silver", 10)
 
     # 6) Sweeping Roadster Fenders & Spoked Brass Wheels (cx=14 & cx=49, cy=25, r=4)
     draw_spoked_brass_wheel(
@@ -818,16 +818,16 @@ def gen_royal_coupe_nose(ramps: dict[str, list[tuple[int, int, int]]]) -> Canvas
     cv.px(26, 7, "british_racing_green", 0)
     cv.px(4, 8, "british_racing_green", 0)
     cv.px(26, 8, "british_racing_green", 0)
-    # Brass luggage strap & ruby corner taillights
-    cv.vline(11, 6, 8, "gilded_brass", 9)
-    cv.vline(19, 6, 8, "gilded_brass", 8)
+    # Silver luggage strap & ruby corner taillights
+    cv.vline(11, 6, 8, "tarnished_silver", 10)
+    cv.vline(19, 6, 8, "pewter_zinc", 8)
     cv.px(5, 7, "stained_ruby", 10)
     cv.px(25, 7, "stained_ruby", 9)
 
     # 2) Rear Window Sliver (y=9..11, x=5..25)
     cv.rect(5, 9, 25, 11, "boiler_soot", 0)
-    cv.rect(6, 10, 24, 11, "glass", 1)
-    cv.hline(8, 12, 10, "aether_cyan", 8)
+    cv.rect(6, 10, 24, 11, "stained_sapphire", 5)
+    cv.hline(8, 12, 10, "aether_cyan", 9)
     for y in range(9, 12):
         cv.px(4, y, "british_racing_green", 0)
         cv.px(26, y, "british_racing_green", 0)
@@ -843,41 +843,41 @@ def gen_royal_coupe_nose(ramps: dict[str, list[tuple[int, int, int]]]) -> Canvas
         cv.px(26, y, "glass", 1)                       # Right side window sliver
         cv.px(27, y, "british_racing_green", 0)
     cv.hline(5, 25, 12, "british_racing_green", 10)
-    cv.hline(5, 25, 21, "gilded_brass", 10)            # Brass front roof brow molding
-    # Stitched oiled_leather landau roof inset framed in brass beading (x=8..22, y=14..19)
+    cv.hline(5, 25, 21, "tarnished_silver", 11)        # Silver front roof brow molding
+    # Stitched oiled_leather landau roof inset framed in silver beading (x=8..22, y=14..19)
     cv.rect(8, 14, 22, 19, "oiled_leather", 5)
     cv.hline(8, 22, 14, "oiled_leather", 8)
     cv.hline(9, 21, 16, "oiled_leather", 6)
-    cv.vline(8, 14, 19, "gilded_brass", 8)
-    cv.vline(22, 14, 19, "gilded_brass", 6)
+    cv.vline(8, 14, 19, "tarnished_silver", 9)
+    cv.vline(22, 14, 19, "pewter_zinc", 7)
 
-    # 4) Brass-Framed Front Windshield (y=22..29, x=4..26) + Side Cowl Lamps (x=2..28 = 27px!)
-    cv.rect(4, 22, 26, 29, "gilded_brass", 7)
-    cv.hline(4, 26, 22, "gilded_brass", 11)
+    # 4) Silver-Steel Framed Front Windshield (y=22..29, x=4..26) + Side Cowl Lamps (x=2..28 = 27px!)
+    cv.rect(4, 22, 26, 29, "pewter_zinc", 8)
+    cv.hline(4, 26, 22, "tarnished_silver", 12)
     for y in range(23, 29):
         dy = y - 23
         cv.px(3, y, "british_racing_green", 0)
-        cv.px(4, y, "gilded_brass", 10)
-        cv.px(26, y, "gilded_brass", 5)
+        cv.px(4, y, "tarnished_silver", 11)
+        cv.px(26, y, "pewter_zinc", 6)
         cv.px(27, y, "british_racing_green", 0)
         for x in range(5, 26):
-            cv.px(x, y, "glass", 2 if y <= 25 else 1)
+            cv.px(x, y, "stained_sapphire", 5 if y <= 25 else 3)
             # Twin crisp diagonal specular sky/cyan reflections
             s = (x - 6) + dy
             if s in (3, 4, 5):
                 cv.px(x, y, "coolwhite" if s == 4 else "aether_cyan", 5 if s == 4 else 9)
             elif s in (10, 11):
                 cv.px(x, y, "aether_cyan", 8 if s == 10 else 6)
-    # Teak steering wheel rim peek & brass wiper bar
+    # Teak steering wheel rim peek & silver wiper bar
     cv.hline(18, 22, 27, "teak_varnish", 8)
     cv.hline(18, 22, 28, "boiler_soot", 0)
-    cv.hline(6, 24, 29, "gilded_brass", 8)
+    cv.hline(6, 24, 29, "tarnished_silver", 9)
 
-    # Twin side brass cowl mirrors/lanterns at x=2..3 and x=27..28 (exact 27px span x=2..28!)
-    cv.rect(2, 25, 3, 27, "gilded_brass", 9)
-    cv.px(2, 26, "gaslight_amber", 12)
-    cv.rect(27, 25, 28, 27, "gilded_brass", 7)
-    cv.px(28, 26, "gaslight_amber", 11)
+    # Twin side silver cowl mirrors/arc-lamps at x=2..3 and x=27..28 (exact 27px span x=2..28!)
+    cv.rect(2, 25, 3, 27, "tarnished_silver", 10)
+    cv.px(2, 26, "aether_cyan", 11)
+    cv.rect(27, 25, 28, 27, "pewter_zinc", 8)
+    cv.px(28, 26, "aether_cyan", 10)
 
     # 5) Tapered 3/4 British-Racing-Green Hood Top-Plane (y=30..36, narrowing toward grille)
     cv.hline(4, 26, 30, "british_racing_green", 9)
@@ -887,7 +887,7 @@ def gen_royal_coupe_nose(ramps: dict[str, list[tuple[int, int, int]]]) -> Canvas
         hx1 = 25 - taper
         cv.hline(hx0, 14, y, "british_racing_green", 8 if y <= 33 else 7)
         cv.hline(16, hx1, y, "british_racing_green", 6 if y <= 33 else 5)
-        cv.px(15, y, "gilded_brass", 11)               # Central brass hood hinge spine!
+        cv.px(15, y, "tarnished_silver", 12)               # Central silver hood hinge spine!
         cv.px(hx0 - 1, y, "british_racing_green", 2)
         cv.px(hx1 + 1, y, "british_racing_green", 2)
     # External copper exhaust headers peeking in fender valleys (x=6..7 & x=23..24, y=33..36)
@@ -912,35 +912,35 @@ def gen_royal_coupe_nose(ramps: dict[str, list[tuple[int, int, int]]]) -> Canvas
             cv.px(25, y, "british_racing_green", 8)
         cv.px(23, y, "british_racing_green", 1)
 
-    # 7) Arched Vertical-Slat Gilded-Brass Radiator Grille (x=9..21, y=35..42)
-    cv.hline(11, 19, 35, "gilded_brass", 12)
-    cv.px(15, 34, "gilded_brass", 13)                  # Winged brass radiator cap ornament
-    cv.rect(9, 36, 21, 42, "gilded_brass", 9)
-    cv.vline(9, 36, 42, "gilded_brass", 11)
-    cv.vline(21, 36, 42, "gilded_brass", 6)
+    # 7) Arched Vertical-Slat Gunmetal & Silver-Steel Radiator Grille (x=9..21, y=35..42)
+    cv.hline(11, 19, 35, "tarnished_silver", 12)
+    cv.px(15, 34, "coolwhite", 5)                       # Winged silver radiator cap ornament
+    cv.rect(9, 36, 21, 42, "pewter_zinc", 9)
+    cv.vline(9, 36, 42, "tarnished_silver", 12)
+    cv.vline(21, 36, 42, "gunmetal_blue", 6)
     for gx in range(10, 21):
         for gy in range(37, 42):
             if gx % 2 == 0:
-                cv.px(gx, gy, "gilded_brass", 8 if gx < 16 else 6)
+                cv.px(gx, gy, "tarnished_silver", 9 if gx < 16 else 7)
             else:
                 cv.px(gx, gy, "boiler_soot", 0)
 
-    # 8) Twin Round Glowing Gaslight-Amber Brass Headlamps (x=4..8 & x=22..26, y=36..40)
+    # 8) Twin Round Cool Aether-Cyan & Coolwhite Arc-Lamp Headlamps (x=4..8 & x=22..26, y=36..40)
     for lx in (4, 22):
-        cv.rect(lx, 36, lx + 4, 40, "gilded_brass", 8)
+        cv.rect(lx, 36, lx + 4, 40, "pewter_zinc", 8)
         cv.px(lx, 36, "british_racing_green", 4)
         cv.px(lx + 4, 36, "british_racing_green", 3)
         cv.px(lx, 40, "british_racing_green", 2)
         cv.px(lx + 4, 40, "british_racing_green", 2)
-        cv.hline(lx + 1, lx + 3, 36, "gilded_brass", 12)
-        cv.rect(lx + 1, 37, lx + 3, 39, "gaslight_amber", 11)
-        cv.px(lx + 2, 38, "gaslight_amber", 13)
-        cv.px(lx + 1, 37, "gaslight_amber", 12)
+        cv.hline(lx + 1, lx + 3, 36, "tarnished_silver", 12)
+        cv.rect(lx + 1, 37, lx + 3, 39, "aether_cyan", 9)
+        cv.px(lx + 2, 38, "coolwhite", 5)
+        cv.px(lx + 1, 37, "aether_cyan", 11)
 
-    # 9) Tubular Brass Front Bumper Bar, Treaded Tires & Axle (y=41..45)
-    cv.hline(3, 27, 41, "gilded_brass", 11)
-    cv.hline(4, 26, 42, "gilded_brass", 6)
-    cv.px(15, 43, "gilded_brass", 9)                   # Starting crank handle
+    # 9) Tubular Forged-Silver Front Bumper Bar, Treaded Tires & Axle (y=41..45)
+    cv.hline(3, 27, 41, "tarnished_silver", 12)
+    cv.hline(4, 26, 42, "pewter_zinc", 6)
+    cv.px(15, 43, "tarnished_silver", 9)                # Starting crank handle
 
     # Left & Right Front Tires (x=3..7 and x=23..27, y=42..45)
     for tx0 in (3, 23):
@@ -1002,32 +1002,32 @@ def gen_foundry_lorry_copper_r(ramps: dict[str, list[tuple[int, int, int]]]) -> 
         # 3/4 circular copper pipe-mouth bores on left end (x=13..14)
         cv.px(13, py + 1, "burnished_copper", 1)
         cv.px(14, py, "burnished_copper", 11)
-    # Brass strapping bands around copper pipe bundle
-    cv.vline(16, 7, 16, "gilded_brass", 10)
-    cv.vline(19, 7, 16, "gilded_brass", 8)
+    # Silver strapping bands around copper pipe bundle
+    cv.vline(16, 7, 16, "tarnished_silver", 11)
+    cv.vline(19, 7, 16, "pewter_zinc", 8)
 
     # 3) Walnut-Burl Slatted Stake-Bed on Left (x=3..49, y=16..22 — Porter bed anchor!)
     cv.hline(4, 49, 16, "walnut_burl", 10)             # Sunlit top bed rail
     for by, b_idx in [(17, 7), (18, 5), (19, 8), (20, 5), (21, 7), (22, 3)]:
         cv.hline(4, 49, by, "walnut_burl", b_idx)
     cv.vline(3, 16, 22, "walnut_burl", 0)
-    # Vertical prussian_iron & brass stake-posts along bed
+    # Vertical prussian_iron & silver stake-posts along bed
     for sx in (4, 15, 27, 38, 49):
         cv.vline(sx, 16, 22, "prussian_iron", 5)
-        cv.px(sx, 17, "gilded_brass", 10)
-        cv.px(sx, 21, "gilded_brass", 8)
+        cv.px(sx, 17, "tarnished_silver", 11)
+        cv.px(sx, 21, "pewter_zinc", 8)
     # Rear ruby tail-lantern at left corner (x=3..4, y=21..23)
     cv.rect(3, 21, 4, 23, "stained_ruby", 9)
     cv.px(3, 22, "stained_ruby", 12)
 
-    # 4) Brass Boiler Smokestack & Steam Puff behind/beside Cab (x=46..53, y=1..17)
+    # 4) Russet-Copper & Gunmetal Boiler Smokestack & Steam Puff behind/beside Cab (x=46..53, y=1..17)
     draw_steam_puff(cv, [(49.5, 2.5, 1.8, 1.2), (46.5, 1.8, 1.5, 1.0)])
-    cv.rect(50, 4, 52, 17, "gilded_brass", 8)
-    cv.vline(51, 4, 17, "gilded_brass", 12)
-    cv.vline(50, 4, 17, "gilded_brass", 5)
-    cv.hline(49, 53, 4, "gilded_brass", 11)
+    cv.rect(50, 4, 52, 17, "burnished_copper", 7)
+    cv.vline(51, 4, 17, "burnished_copper", 10)
+    cv.vline(50, 4, 17, "burnished_copper", 4)
+    cv.hline(49, 53, 4, "tarnished_silver", 11)
     cv.hline(50, 52, 3, "boiler_soot", 0)
-    cv.hline(49, 53, 9, "burnished_copper", 8)
+    cv.hline(49, 53, 9, "pewter_zinc", 9)
 
     # 5) Riveted Prussian-Iron Cab with 3/4 Roof on Right (x=52..77, y=5..24)
     # 3/4 Cab Roof Top-Plane (x=53..68, y=5..10 — exact Porter COE roof depth!)
@@ -1038,9 +1038,9 @@ def gen_foundry_lorry_copper_r(ramps: dict[str, list[tuple[int, int, int]]]) -> 
         cv.hline(53, rx, y, "prussian_iron", 8 if y <= 8 else 7)
         if y in (7, 9):
             cv.hline(55, 65, y, "prussian_iron", 6)    # Stamped iron roof ribs
-    # Brass roof rivets
+    # Silver-steel roof rivets
     for rx in (54, 58, 62, 66):
-        cv.px(rx, 6, "gilded_brass", 10)
+        cv.px(rx, 6, "tarnished_silver", 11)
 
     # Raked front windshield (x=67..73, y=6..15)
     for y in range(6, 16):
@@ -1054,11 +1054,11 @@ def gen_foundry_lorry_copper_r(ramps: dict[str, list[tuple[int, int, int]]]) -> 
 
     # Cab Side Window & Riveted Door (x=53..71, y=11..24)
     cv.rect(53, 11, 71, 16, "prussian_iron", 6)
-    cv.rect(55, 11, 67, 16, "gilded_brass", 7)
+    cv.rect(55, 11, 67, 16, "pewter_zinc", 8)
     paint_steampunk_glass(cv, 56, 12, 66, 15, gleam_x=59)
-    # Brass commercial side mirror at A-pillar (x=68..70, y=13..15)
-    cv.rect(68, 13, 70, 15, "gilded_brass", 9)
-    cv.px(69, 14, "gilded_brass", 12)
+    # Silver-steel commercial side mirror at A-pillar (x=68..70, y=13..15)
+    cv.rect(68, 13, 70, 15, "pewter_zinc", 9)
+    cv.px(69, 14, "tarnished_silver", 12)
 
     # Lower Riveted Prussian-Iron Cab & Snub Burnished-Copper Boiler Nose (x=53..77, y=17..24)
     cv.hline(53, 73, 17, "prussian_iron", 9)
@@ -1066,13 +1066,13 @@ def gen_foundry_lorry_copper_r(ramps: dict[str, list[tuple[int, int, int]]]) -> 
     cv.rect(53, 22, 73, 23, "prussian_iron", 4)
     cv.hline(53, 74, 24, "prussian_iron", 1)
     cv.vline(52, 6, 24, "prussian_iron", 0)
-    # Brass door handle & iron rivets
-    cv.hline(56, 58, 18, "gilded_brass", 11)
+    # Silver door handle & iron rivets
+    cv.hline(56, 58, 18, "tarnished_silver", 12)
     for ry in (19, 22):
         cv.px(54, ry, "prussian_iron", 9)
         cv.px(68, ry, "prussian_iron", 9)
 
-    # Snub Burnished-Copper Boiler Nose-Cone & Brass Headlamp (x=72..77, y=15..24)
+    # Snub Burnished-Copper Boiler Nose-Cone & Arc-Lamp Headlamp (x=72..77, y=15..24)
     cv.rect(72, 16, 76, 23, "burnished_copper", 7)
     cv.hline(72, 76, 15, "burnished_copper", 10)
     cv.vline(77, 16, 23, "burnished_copper", 0)
@@ -1085,8 +1085,8 @@ def gen_foundry_lorry_copper_r(ramps: dict[str, list[tuple[int, int, int]]]) -> 
     # Horizontal copper steam cylinder + steel piston rod between wheels (x=26..48, y=23..26)
     cv.rect(28, 23, 39, 26, "burnished_copper", 6)
     cv.hline(29, 38, 24, "burnished_copper", 9)
-    cv.vline(31, 23, 26, "gilded_brass", 9)
-    cv.vline(36, 23, 26, "gilded_brass", 9)
+    cv.vline(31, 23, 26, "tarnished_silver", 10)
+    cv.vline(36, 23, 26, "tarnished_silver", 10)
     cv.hline(40, 47, 24, "tarnished_silver", 11)
     cv.hline(40, 47, 25, "pewter_zinc", 5)
 
@@ -1111,36 +1111,36 @@ def gen_delivery_tricycle_r(ramps: dict[str, list[tuple[int, int, int]]]) -> Can
 
     # 2) Far-Side Twin Rear Tricycle Wheel Peek (cx=12, cy=22, r=4 — unmistakable tricycle!)
     draw_spoked_brass_wheel(cv, 12, 22, 4, dark_back=True)
-    # Rear carrier frame & brass differential axle bar
+    # Rear carrier frame & forged-steel differential axle bar
     cv.rect(4, 20, 15, 22, "prussian_iron", 2)
-    cv.hline(4, 15, 20, "gilded_brass", 8)
+    cv.hline(4, 15, 20, "pewter_zinc", 8)
 
-    # 3) Crimson-Enamel & Oiled-Leather Brass-Strapped Parcel Trunk on Rear Axle (x=2..13, y=9..20)
+    # 3) Crimson-Enamel & Oiled-Leather Silver-Strapped Parcel Trunk on Rear Axle (x=2..13, y=9..20)
     # 3/4 Domed/Beveled Trunk Top Lid (x=3..13, y=9..13 — 5px top plane!)
     cv.hline(4, 12, 9, "crimson_enamel", 0)
     cv.hline(3, 13, 10, "crimson_enamel", 10)
     cv.rect(3, 11, 13, 12, "crimson_enamel", 8)
-    cv.hline(2, 13, 13, "gilded_brass", 10)            # Brass lid seam rim
+    cv.hline(2, 13, 13, "tarnished_silver", 11)         # Silver lid seam rim
     # Trunk Front/Side Body (x=2..13, y=14..19)
     cv.rect(3, 14, 13, 18, "crimson_enamel", 6)
     cv.hline(3, 13, 19, "crimson_enamel", 3)
     cv.vline(2, 10, 19, "crimson_enamel", 0)
     cv.vline(13, 10, 19, "crimson_enamel", 2)
-    # Twin oiled_leather parcel straps & gilded_brass buckles (x=5 & x=10)
+    # Twin oiled_leather parcel straps & silver buckles (x=5 & x=10)
     for sx in (5, 10):
         cv.vline(sx, 10, 19, "oiled_leather", 8)
         cv.px(sx, 10, "oiled_leather", 11)
-        cv.px(sx, 14, "gilded_brass", 12)
-    # Brass corner brackets & postal crest medallion (zero text!)
-    cv.px(3, 14, "gilded_brass", 10)
-    cv.px(12, 14, "gilded_brass", 9)
-    cv.rect(7, 15, 8, 16, "gilded_brass", 11)
+        cv.px(sx, 14, "tarnished_silver", 12)
+    # Silver corner brackets & postal crest medallion (zero text!)
+    cv.px(3, 14, "tarnished_silver", 10)
+    cv.px(12, 14, "pewter_zinc", 9)
+    cv.rect(7, 15, 8, 16, "coolwhite", 4)
 
     # 4) Compact Burnished-Copper Micro-Boiler & Tiny White Steam Wisp (x=14..19, y=5..23)
     draw_steam_puff(cv, [(13.5, 6.8, 1.3, 1.0), (11.2, 5.2, 1.5, 1.1)])
-    # Slim brass whistle flue (x=15..16, y=8..13)
-    cv.vline(15, 8, 13, "gilded_brass", 11)
-    cv.vline(16, 9, 13, "gilded_brass", 6)
+    # Slim silver whistle flue (x=15..16, y=8..13)
+    cv.vline(15, 8, 13, "tarnished_silver", 12)
+    cv.vline(16, 9, 13, "pewter_zinc", 6)
     # Cylindrical burnished_copper boiler in center frame (x=14..19, y=13..22)
     cv.hline(15, 18, 13, "burnished_copper", 10)
     cv.rect(14, 14, 19, 21, "burnished_copper", 6)
@@ -1148,32 +1148,32 @@ def gen_delivery_tricycle_r(ramps: dict[str, list[tuple[int, int, int]]]) -> Can
     cv.vline(15, 14, 21, "burnished_copper", 9)
     cv.vline(16, 14, 21, "burnished_copper", 10)
     cv.vline(19, 14, 21, "burnished_copper", 0)
-    cv.hline(14, 19, 17, "gilded_brass", 10)
-    cv.hline(14, 19, 21, "gilded_brass", 8)
+    cv.hline(14, 19, 17, "tarnished_silver", 11)
+    cv.hline(14, 19, 21, "pewter_zinc", 8)
     cv.px(17, 19, "furnace_ember", 9)                  # Glowing pilot ember
 
-    # 5) Oiled-Leather Saddle, Tubular Frame & Swept Brass Handlebars (x=13..27, y=7..24)
+    # 5) Oiled-Leather Saddle, Tubular Frame & Swept Silver-Steel Handlebars (x=13..27, y=7..24)
     # Sprung oiled_leather saddle (x=13..17, y=10..12)
     cv.hline(13, 17, 10, "oiled_leather", 11)
     cv.hline(13, 17, 11, "oiled_leather", 7)
-    cv.px(14, 12, "gilded_brass", 9)
+    cv.px(14, 12, "tarnished_silver", 10)
 
-    # Tubular prussian_iron & brass frame + front steering fork
+    # Tubular prussian_iron & silver-steel frame + front steering fork
     cv.line(16, 22, 22, 13, "prussian_iron", 7)
     cv.line(17, 22, 22, 14, "prussian_iron", 4)
-    cv.line(21, 10, 24, 24, "gilded_brass", 9)
+    cv.line(21, 10, 24, 24, "tarnished_silver", 10)
     cv.line(22, 11, 25, 24, "prussian_iron", 3)
 
-    # Swept-back gilded_brass handlebars, leather grip & brass bell (x=18..23, y=7..10)
-    cv.line(21, 9, 19, 8, "gilded_brass", 12)
+    # Swept-back silver-steel handlebars, leather grip & silver bell (x=18..23, y=7..10)
+    cv.line(21, 9, 19, 8, "tarnished_silver", 12)
     cv.hline(18, 19, 8, "oiled_leather", 8)
-    cv.px(22, 7, "gilded_brass", 13)                   # Brass handlebar bell
-    # Front glowing gaslight_amber headlamp (x=23..25, y=11..13)
+    cv.px(22, 7, "coolwhite", 5)                       # Silver handlebar bell
+    # Front cool aether_cyan arc-lamp headlamp (x=23..25, y=11..13)
     draw_brass_lamp(cv, 23, 11, right_facing=True)
 
-    # Brass chain-drive sprocket linking micro-boiler to rear axle (x=9..16, y=23..25)
-    cv.hline(9, 16, 23, "gilded_brass", 8)
-    cv.hline(9, 16, 25, "antique_bronze", 4)
+    # Steel chain-drive sprocket linking micro-boiler to rear axle (x=9..16, y=23..25)
+    cv.hline(9, 16, 23, "pewter_zinc", 8)
+    cv.hline(9, 16, 25, "prussian_iron", 3)
 
     # 6) Spoked Brass Near-Rear & Front Wheels (r=4, cy=24) with Crimson/Brass Mudguards
     draw_spoked_brass_wheel(
