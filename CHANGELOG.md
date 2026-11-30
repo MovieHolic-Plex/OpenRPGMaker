@@ -6,6 +6,30 @@
 
 <!-- releases -->
 
+## 0.479.0 — 2026-11-30
+
+### 주요 변경
+
+- **editor** — 상단 헤더 아이콘 미니멀 개편 — 업데이트 확인·도구 트레이 이동·자동 채우기 개명 (#5604) (`53f4975`)
+- **editor,project** — cut AI assistant streaming & checkpoint lag across 4 bottleneck clusters (#5591) (`8f53367`)
+
+### 기능
+
+- **editor** — 상단 헤더 아이콘 미니멀 개편 — 업데이트 확인·도구 트레이 이동·자동 채우기 개명 (#5604) (`53f4975`)
+
+### 성능
+
+- **editor,project** — cut AI assistant streaming & checkpoint lag across 4 bottleneck clusters (#5591) (`8f53367`)
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **ai-v2** — village/dungeon builders read spec ids, not name words (AUDIT §7, item 9) (#5598) (`3e971a4`)
+
+</details>
+
 ## 0.478.0 — 2026-11-30
 
 ### 주요 변경
