@@ -6,6 +6,21 @@
 
 <!-- releases -->
 
+## 0.469.0 — 2026-11-30
+
+### 주요 변경
+
+- **player** — expand cloud save slots to 1..20 and live-update sync status (#5558) (`aa93441`)
+- **battle** — 후퇴 결과 화면 정상화 및 화면 크기별 몬스터 진형 배치 보정 (#5555) (`46674db`)
+
+### 기능
+
+- **player** — expand cloud save slots to 1..20 and live-update sync status (#5558) (`aa93441`)
+
+### 수정
+
+- **battle** — 후퇴 결과 화면 정상화 및 화면 크기별 몬스터 진형 배치 보정 (#5555) (`46674db`)
+
 ## 0.468.0 — 2026-11-30
 
 ### 주요 변경
