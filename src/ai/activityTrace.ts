@@ -38,6 +38,7 @@ export const ACTIVITY_APPLYING_SUMMARY = "작업 끝 · 맵에 반영 중";
 export const ACTIVITY_APPLIED_SUMMARY = "맵에 반영됨";
 export const ACTIVITY_BYTE_LIMIT = 2_000_000;
 const PAYLOAD_LIMIT = 24_000;
+const PAYLOAD_EXPANSION_LIMIT = 5_000;
 const SECRET_KEY = /(?:authorization|cookie|password|secret|api[_-]?key|access[_-]?token|refresh[_-]?token|credential|^token$)/i;
 function redact(text: string): string {
   return text.replace(/\bBearer\s+[^\s"']+/gi, "Bearer [가림]")
@@ -51,15 +52,22 @@ export function activityText(text: string, max = 12_000): string {
 /** Bounds work as well as output size; large tile arrays/images never expand in the journal. */
 export function activityPayload(value: unknown): unknown {
   let budget = PAYLOAD_LIMIT;
-  const seen = new WeakSet<object>();
+  // 지금 내려가는 길의 조상만 — 같은 객체를 두 칸이 나눠 가진 것(fieldSpawn·fieldSpawns[0])은 순환이 아니다(2026-11-30).
+  const ancestors = new Set<object>();
+  // 나눠 가진 객체는 칸마다 다시 펼치므로 펼치는 수에도 상한을 둔다(숫자 배열은 글자 예산을 거의 쓰지 않는다).
+  let expansions = 0;
   const visit = (v: unknown, depth: number): unknown => {
     if (budget <= 0) return "[크기 상한으로 생략]";
     if (v === undefined || v === null || typeof v === "boolean" || typeof v === "number") return v ?? null;
     if (typeof v === "string") { const result = activityText(v, Math.max(0, Math.min(12_000, budget))); budget -= result.length; return result; }
     if (typeof v !== "object") return String(v);
-    if (seen.has(v)) return "[순환 참조]";
+    if (ancestors.has(v)) return "[순환 참조]";
     if (depth >= 7) return "[깊이 상한으로 생략]";
-    seen.add(v);
+    if (++expansions > PAYLOAD_EXPANSION_LIMIT) return "[크기 상한으로 생략]";
+    ancestors.add(v);
+    try { return expand(v, depth); } finally { ancestors.delete(v); }
+  };
+  const expand = (v: object, depth: number): unknown => {
     if (Array.isArray(v)) {
       const out = v.slice(0, 120).map(item => visit(item, depth + 1));
       if (v.length > 120) out.push(`[나머지 ${v.length - 120}개 생략]`);
@@ -125,7 +133,9 @@ export function recordActivityEvent(trace: ActivityTrace, event: PiAgentEvent, a
     // No private thinking text and no per-token rows. Retain one connection/stream receipt per actor.
     const name = event.type === "heartbeat" ? "connection.heartbeat" : "model.stream";
     const index = lastIndex(trace.entries, e => e.actor === actor && e.name === name);
-    return put(trace, { ...base, id: trace.entries[index]?.id ?? base.id, name, summary: event.type === "heartbeat" ? "연결 확인" : "모델 응답 생성 중", output: { lastAt: at, count: Number((trace.entries[index]?.output as { count?: number })?.count ?? 0) + 1 } }, index);
+    // 행은 제자리에 남으므로 at 은 처음 본 때로 두고 마지막 신호는 endedAt 에 싣는다 — at 을 옮기면 복사한 로그의 시각이 뒤섞인다(2026-11-30).
+    const opened = trace.entries[index];
+    return put(trace, { ...base, at: opened?.at ?? at, endedAt: at, id: opened?.id ?? base.id, name, summary: event.type === "heartbeat" ? "연결 확인" : "모델 응답 생성 중", output: { lastAt: at, count: Number((opened?.output as { count?: number })?.count ?? 0) + 1 } }, index);
   }
   if (event.type === "execution_status" && event.name === "checkpoint.apply" && event.ok !== false) {
     // 적용이 끝났다 — ACK 를 보내고 워커의 tool_end 가 돌아오기까지 「반영 중」으로 남기지 않는다.
