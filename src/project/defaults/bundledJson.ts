@@ -151,6 +151,15 @@ export function bundledJsonKeysForProject(project: {
     const lookKey = LOOK_TEXTURE_KEYS[textureKey];
     if (lookKey) lookKeys.add(lookKey);
   };
+  const addForTilesetId = (tilesetId: string): void => {
+    if (tilesetId === "beodeul_city" || tilesetId === "default") {
+      addForTexture("tex_beodeul_city");
+      lookKeys.add("beodeulStands");
+      lookKeys.add("beodeulHouseSets");
+      return;
+    }
+    addForTexture(`tex_${tilesetId}`);
+  };
   let needsRelief = false;
   const mapTilesetIds = new Set<string>();
   const tilesets = project.tilesets;
@@ -159,7 +168,10 @@ export function bundledJsonKeysForProject(project: {
     if (map?.relief) needsRelief = true;
     if (map?.tilesetId) {
       mapTilesetIds.add(map.tilesetId);
-      if (!hasPending || !pendingDefaultTilesetBuilder(tilesets, map.tilesetId)) {
+      if (hasPending && pendingDefaultTilesetBuilder(tilesets, map.tilesetId)) {
+        // 아직 깨어나지 않은 지연 기본 번들 타일셋도 id 로부터 정의 JSON 키를 미리 수집한다(지연 자리를 깨우지 않는다).
+        addForTilesetId(map.tilesetId);
+      } else {
         const ts = tilesets?.[map.tilesetId];
         if (ts?.image?.type === "bundled") addForTexture(ts.image.id);
       }
@@ -169,7 +181,10 @@ export function bundledJsonKeysForProject(project: {
   if (tilesets) {
     for (const tilesetId of Object.keys(tilesets)) {
       if (mapsOnly && !mapTilesetIds.has(tilesetId)) continue;
-      if (hasPending && pendingDefaultTilesetBuilder(tilesets, tilesetId)) continue;
+      if (hasPending && pendingDefaultTilesetBuilder(tilesets, tilesetId)) {
+        addForTilesetId(tilesetId);
+        continue;
+      }
       const ts = tilesets[tilesetId];
       if (!ts) continue;
       // 집 벌·서 있는 기물 표는 텍스처가 아니라 타일셋 id(beodeul_city)로 찾는다(houseSetTableFor·tilesetStands) — 텍스처로만 모으면
