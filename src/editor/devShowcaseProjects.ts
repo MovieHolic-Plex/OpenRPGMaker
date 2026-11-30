@@ -15,7 +15,7 @@ const CANONICAL_PROJECT_PARAM = "projectRecovered";
 /** `?demo=` 이 대표 데모를 가리키면 그 id. 데모 빌더(예제 그림 수십 MB)는 이 값이 있을 때만 받는다. */
 export function flagshipDemoIdForLocation(): FlagshipDemoId | null {
   if (typeof window === "undefined") return null;
-  const rawDemo = new URLSearchParams(window.location.search).get("demo");
+  const rawDemo = new URLSearchParams(window.location?.search ?? "").get("demo");
   const demo = rawDemo === "fallen-star" ? "chrono-bell" : rawDemo === "astra-horizon" ? "emerald-crown" : rawDemo;
   return isFlagshipDemoId(demo) ? demo : null;
 }
