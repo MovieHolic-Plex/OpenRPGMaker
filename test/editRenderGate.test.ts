@@ -143,6 +143,58 @@ describe("editRenderGate", () => {
     expect(editRenderGateStats({})).toBeNull();
   });
 
+  describe("canvas buffer resize (조수 패널을 열 때 검은 프레임)", () => {
+    const RESIZE_EVENTS = { ...EVENTS, SCALE_RESIZE: "resize" };
+
+    function idleResizableGame() {
+      const { game, calls } = fakeGame();
+      const scale = new EventEmitter();
+      const withScale = Object.assign(game, { scale });
+      withScale.loop.started = true;
+      installEditRenderGate(withScale, RESIZE_EVENTS);
+      frame(withScale);
+      clock += EDIT_RENDER_IDLE_MS;
+      frame(withScale);
+      expect(calls.render).toBe(1);
+      return { game: withScale, calls, scale };
+    }
+
+    it("repaints before the next paint when the buffer is resized outside the loop", async () => {
+      const { calls, scale } = idleResizableGame();
+      // fitCanvas 는 rAF 에서 scale.resize 를 부른다 — Phaser step 밖이다. 버퍼는 이미 비워졌다.
+      scale.emit("resize");
+      scale.emit("resize");
+      expect(calls.render).toBe(1);
+      await Promise.resolve();
+      // 같은 태스크의 크기 변경 여러 번은 한 번만 다시 그린다.
+      expect(calls.render).toBe(2);
+      expect(calls.preRender).toBe(2);
+      expect(calls.postRender).toBe(2);
+    });
+
+    it("renders in the same step, unthrottled, when the resize happens inside the loop", async () => {
+      const { game, calls, scale } = idleResizableGame();
+      game.scene.update = () => { calls.update += 1; scale.emit("resize"); };
+      frame(game);
+      expect(calls.render).toBe(2);
+      await Promise.resolve();
+      expect(calls.render).toBe(2);
+    });
+
+    it("skips the out-of-loop repaint before the loop starts and after destroy", async () => {
+      const { game, calls } = fakeGame();
+      const scale = new EventEmitter();
+      const withScale = Object.assign(game, { scale });
+      installEditRenderGate(withScale, RESIZE_EVENTS);
+      scale.emit("resize");
+      await Promise.resolve();
+      expect(calls.render).toBe(0);
+      withScale.loop.started = true;
+      withScale.events.emit(EVENTS.DESTROY);
+      expect(scale.listenerCount("resize")).toBe(0);
+    });
+  });
+
   describe("window input wake", () => {
     type Listener = (event: Event) => void;
     let listeners: Map<string, Listener[]>;
