@@ -95,6 +95,13 @@ describe("battle retreat (escape) presentation", () => {
     for (let i = 0; i < 200 && runtime.snapshot().phase !== "actorCommand"; i += 1) runtime.tick(1000);
     vi.advanceTimersByTime(3000);
 
+    let sawDefeatFlash = false;
+    const origAdd = controller.root.classList.add.bind(controller.root.classList);
+    vi.spyOn(controller.root.classList, "add").mockImplementation((...tokens: string[]) => {
+      if (tokens.includes("battle-flash-defeat")) sawDefeatFlash = true;
+      return origAdd(...tokens);
+    });
+
     controller.root.querySelector<HTMLButtonElement>("[data-testid='actor-command-escape']")?.click();
     vi.advanceTimersByTime(8000);
 
@@ -102,6 +109,7 @@ describe("battle retreat (escape) presentation", () => {
     expect(panel?.dataset.battleResult).toBe("escape");
     expect(panel?.querySelector(".battle-result-subtitle")?.textContent).toBe("무사히 전투에서 빠져나왔다.");
     expect(controller.root.dataset.battleDirectorStep).toBe("result");
+    expect(sawDefeatFlash).toBe(false);
     expect(controller.root.classList.contains("battle-flash-defeat")).toBe(false);
     expect(panel?.style.translate).toBe("");
   });
