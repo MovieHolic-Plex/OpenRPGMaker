@@ -34,11 +34,17 @@ function safeReadOffsets(line) {
     const at = hit.index + (typeofPrefix?.length ?? 0);
     safe.add(at);
     const from = hit.index + hit[0].length;
-    if (op?.includes("&&")) { guarded.push({ name, from, to: line.length }); continue; }
     // typeof 는 «쓸 수 있는 URL» 을 세우는 비교(=== "string" · !== "undefined")일 때만 확인이다 — `=== "undefined" ? f(X.url)` 는 아니다.
-    if (typeofPrefix && !op && !/^\s*(?:===?\s*["']string["']|!==?\s*["']undefined["'])\s*(?:\?(?![.?])|&&)/.test(line.slice(from))) continue;
+    let guardOp = op, guardEnd = from;
+    if (typeofPrefix && !op) {
+      const compared = /^\s*(?:===?\s*["']string["']|!==?\s*["']undefined["'])\s*(\?(?![.?])|&&)/.exec(line.slice(from));
+      if (!compared) continue;
+      guardOp = compared[1];
+      guardEnd = from + compared[0].length;
+    }
+    if (guardOp?.includes("&&")) { guarded.push({ name, from: guardEnd, to: line.length }); continue; }
     // `?` 확인(또는 typeof … ?) — 참 갈래는 그 뒤 첫 `:` 까지다.
-    const question = op ? from : line.indexOf("?", from);
+    const question = guardEnd - 1;
     if (question < 0) continue;
     const colon = line.indexOf(":", question);
     guarded.push({ name, from: question, to: colon < 0 ? line.length : colon });

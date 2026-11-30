@@ -127,6 +127,17 @@ describe("aiTeam", () => {
         expect(reason).not.toContain("제공자 오류");
       });
 
+      it("keeps the recorded error when a failed completion brings no summary of its own", () => {
+        let state = team();
+        state = reduceTeamBoard(state, { type: "agent_event", agentId: "a", event: { type: "assistant", text: "남쪽 길을 놓겠습니다." } });
+        state = reduceTeamBoard(state, { type: "agent_event", agentId: "a", event: { type: "error", message: "적용 실패(stale-base)" } });
+        state = reduceTeamBoard(state, { type: "agent_done", agentId: "a", ok: false, summary: "",
+          stats: { ms: 2000, turns: 2, toolCalls: 0, toolErrors: 0 }, changedKeys: [], spills: [], conflicts: [], at: 4000 });
+        const reason = teamBoardFailureReason({ ...state, phase: "실패" });
+        expect(reason).toContain("적용 실패(stale-base)");
+        expect(reason).not.toContain("남쪽 길을 놓겠습니다");
+      });
+
       it("orders overlapping tool receipts by completion time", () => {
         let state = team();
         for (const event of [

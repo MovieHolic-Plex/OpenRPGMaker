@@ -180,7 +180,8 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe("test play boot recovery", () => {
+// 한 테스트가 신호를 두 번(복구 패널 → 다시 부팅) 기다릴 수 있다 — 두 대기와 준비 시간을 모두 담는다.
+describe("test play boot recovery", { timeout: SIGNAL_WAIT_MS * 2 + 15_000 }, () => {
   it("shows the thrown boot reason in the recovery panel", async () => {
     const recovery = nextRecoveryPanel();
     modeMocks.startPlayGame.mockRejectedValueOnce(new Error("WebGL 컨텍스트 생성 실패"));

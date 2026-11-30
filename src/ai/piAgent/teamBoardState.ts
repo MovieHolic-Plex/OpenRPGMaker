@@ -214,7 +214,10 @@ export function reduceTeamBoard(state: TeamBoardState, event: PiAgentEvent): Tea
         conflicts: event.conflicts,
         turns: event.stats.turns || agent.turns,
         toolCalls: event.stats.toolCalls || agent.toolCalls,
-      }, { kind: "done", ok: event.ok, summary: trimLine(event.summary || agent.summary, 600), stats: event.stats }));
+      }, {
+        // 실패한 끝은 제 말만 남긴다 — 비었을 때 앞의 답(agent.summary)을 대신 적으면 실패 사유가 그 답이 된다(teamBoardFailureReason).
+        kind: "done", ok: event.ok, summary: trimLine(event.ok ? event.summary || agent.summary : event.summary, 600), stats: event.stats,
+      }));
     case "review":
       return updateAgent(state, event.agentId, (agent) => appendLog({
         ...agent,
