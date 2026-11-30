@@ -19,6 +19,8 @@ import { stripSpeakerEcho } from "@/project/dialogueSpeakerEcho";
 import { readMap } from "@/project/lazyTilesetRead";
 import type { Command, EventPage, EventPageCondition, EventPageGraphic, FaceGraphic, Project } from "@/project/types";
 import { ToolError } from "./types";
+import { validateLowLevelCommandArray } from "./commandArgs";
+import { nestedCommandLists } from "@/project/authoredCommandIndex";
 import type { SimplePage, SimplePageChoice } from "./types";
 
 const PASSIVE_MOVEMENT: EventPage["movement"] = { type: "fixed", speed: 3, frequency: 3 };
@@ -747,7 +749,11 @@ export function compileSimplePage(
       cancelBehavior: "choice2",
     });
   }
-  commands.push(...normalizeCommands(page.commands, `${path}.commands`, options.warnings));
+  const authored = normalizeCommands(page.commands, `${path}.commands`, options.warnings);
+  // 모양은 얼굴·대사 줄을 끼우기 전에 본다 — 뒤의 이벤트 검사는 끼운 changeFace 만큼 밀린 번호(commands[2])를 말해
+  // 모델이 자기가 보낸 commands[1] 을 찾지 못했다(2026-11-30 상점 NPC). 아직 컴파일 안 한 스크립트는 뒤 검사가 컴파일한 뒤 본다.
+  if (!hasScriptCommand(authored)) validateLowLevelCommandArray(`${path}.commands`, authored);
+  commands.push(...authored);
   // 얼굴은 맨 앞 한 번이 아니라 이 인물이 말하는 줄 바로 앞에만 — 내레이션·다른 화자 줄에 이 인물 얼굴이 남지 않게 한다
   // (2026-10-29 마법학교 천문탑: 「망원경 곁에 파란 모자의 여인이…」 내레이션에 교수 흉상이 떴다). 저자가 직접 넣은 changeFace 가 있으면 그 자리를 따른다.
   const placed = faceCommand && !containsCommandKind(commands, "changeFace") ? placeSpeakerFace(commands, name, faceCommand) : commands;
@@ -764,6 +770,10 @@ export function compileSimplePage(
     movement: options.movement ?? DEFAULT_NPC_MOVEMENT,
     commands: placed,
   };
+}
+
+function hasScriptCommand(commands: readonly Command[]): boolean {
+  return commands.some((command) => command.kind === "script" || nestedCommandLists(command).some(hasScriptCommand));
 }
 
 function containsCommandKind(commands: readonly Command[], kind: Command["kind"]): boolean {

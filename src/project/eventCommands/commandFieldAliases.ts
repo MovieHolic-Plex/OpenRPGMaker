@@ -482,6 +482,19 @@ export function canonicalizeCommandFieldAlias(raw: unknown): string | undefined 
     }
     return undefined;
   }
+  if (command.kind === "shop" && !Array.isArray(command.itemIds) && Array.isArray(command.stock) && command.stock.length > 0) {
+    // 품목을 stock 에만 적은 사례(2026-11-30 들판 행상인: `{kind:"shop",stock:[…]}`) — stock 은 정본 칸인데 itemIds 가 없다고 반려됐다.
+    // stock 줄의 itemId(또는 품목 ID 글)를 itemIds 로 모은다. 글만 적은 stock 은 정본 모양이 아니라 itemIds 로 옮기고 지운다.
+    const stock = command.stock as unknown[];
+    const ids = stock.map(entry => typeof entry === "string" ? entry : (entry as { itemId?: unknown } | null)?.itemId);
+    if (!ids.every((id): id is string => typeof id === "string" && id.trim().length > 0)) return undefined;
+    command.itemIds = [...new Set(ids.map(id => id.trim()))];
+    if (stock.every(entry => typeof entry === "string")) {
+      delete command.stock;
+      return "shop.stock(품목 ID 글) 을 itemIds 로 옮겼습니다.";
+    }
+    return "shop.stock 의 itemId 로 itemIds 를 채웠습니다(stock 의 계절·가격은 그대로).";
+  }
   if (command.kind === "text" && typeof command.body !== "string") {
     // 대사 본문을 `text` 로 쓴 사례(2026-09-24 갤러리 호러: `{kind:"text",text:"엄마: …"}` 가 한 이벤트에 여섯 줄)
     // — 「대사는 string body가 필요합니다」로 upsert_event 4건이 통째로 반려됐다. 문장 명령의 본문 칸은 body 하나라

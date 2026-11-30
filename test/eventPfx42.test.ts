@@ -390,6 +390,12 @@ describe("eventCompile", () => {
       it("화자가 없으면 그대로다", () => {
         expect(stripSpeakerEcho("안녕", undefined)).toBe("안녕");
       });
+      // 2026-11-30: 끼운 얼굴·대사 줄만큼 밀린 번호(commands[2])로 보고돼 모델이 자기 commands[1] 을 찾지 못했다.
+      it("compileSimplePages 는 모델이 보낸 commands 번호로 모양 오류를 말한다", () => {
+        expect(() => compileSimplePages("ev", "보리", [{ lines: ["어서 와요"], commands: [{ kind: "text", body: "안녕" }, { kind: "shop", itemIds: "item_potion" } as never] }], { transparent: true }, { injectFace: false }))
+          .toThrow(/pages\[0\]\.commands\[1\]\.itemIds/);
+      });
+
       it("compileSimplePage / compileSimplePages 가 lines 와 commands 의 화자 머리표를 저장 시점에 걷는다", () => {
         const page = compileSimplePage(
           "ev_p0",
