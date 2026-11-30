@@ -228,6 +228,8 @@ DISPLAY=:78 xwininfo -root -tree | grep -i oprn   # 1272x766 창이 잡히면 �
 그다음 `scripts/desktop-png-optimize.mjs` 가 패키지에 남은 `dist` PNG 를 oxipng(고정 판, SHA-256 확인)로 무손실 재압축한다.
 저장소 원본은 그대로다(그림 해시를 쓰는 관문과 웹 빌드가 원본을 본다). 2026-11-23 실측: 초상 밖 PNG 8,860장 188.0MB → 124.7MB, RGBA 화소 차이 0.
 
+**`public/` 체크아웃·패키징 완결성 가드 (2026-12-01):** `mdc2` 셀프호스티드 러너는 잡 사이에 작업 폴더를 남기므로, `ci-fast`·`ci-related-tests` 가 남긴 `.git/info/sparse-checkout`(`!public/**`, `!*.png`, `!public/assets/shared/**`)이 `desktop-release` 로 누수되면 `public/` 전체가 빠진 359MB 패키지가 오류 없이 발행됐다(v0.478~v0.486 실측). 모든 `mdc2` 워크플로(`desktop-release`·`auto-release`·`security-audit` 포함)는 `actions/checkout` 직전에 `$GITHUB_WORKSPACE` 를 비우고(`scripts/check-self-hosted-workflows.test.mjs` 로 강제), `desktop-release.yml` 과 `scripts/release-desktop.mjs` 는 `scripts/verify-desktop-dist.mjs` 로 체크아웃 직후(`--stage checkout`: `git ls-files public/` 전부 실존)와 패키징 직전(`--stage dist`: 모든 `public/` 추적 파일이 `dist/` 또는 `ondemand-assets.json` 으로 커버 + PNG 0개 차단)을 이중 검증한다. `desktop-ondemand-assets.mjs`·`desktop-png-optimize.mjs` 도 추적 자산 누락·PNG 0개를 즉시 실패 처리한다.
+
 ## 앱 자동 업데이트 (2026-11-24, app-auto-update)
 
 데스크톱 앱이 GitHub 릴리스에서 스스로 새 판을 받는다. 코드는 `electron/main/appUpdate.ts`(메인)·

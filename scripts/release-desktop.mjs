@@ -148,6 +148,7 @@ try {
     PATH: `${join(buildDir, "scripts/nsis-wine-shim")}:${process.env.PATH ?? ""}`,
     USE_SYSTEM_WINE: "true",
   };
+  execFileSync("node", ["scripts/verify-desktop-dist.mjs", "--stage", "checkout"], { cwd: buildDir, stdio: "inherit", env });
   execFileSync("npm", ["ci"], { cwd: buildDir, stdio: "inherit", env });
   execFileSync("node", ["scripts/build-electron.mjs"], { cwd: buildDir, stdio: "inherit", env });
   // 카탈로그 BGM 은 데스크톱이 처음 재생할 때 받는다(electron/main/bgmOnDemand.ts) — 281곡 모두 «쓸 수 있음».
@@ -158,6 +159,8 @@ try {
   execFileSync("node", ["scripts/desktop-ondemand-assets.mjs"], { cwd: buildDir, stdio: "inherit", env });
   // 패키지에 실릴 PNG 를 무손실로 다시 압축한다(scripts/desktop-png-optimize.mjs). 저장소 원본은 그대로다.
   execFileSync("node", ["scripts/desktop-png-optimize.mjs"], { cwd: buildDir, stdio: "inherit", env });
+  // 패키징 직전 dist/·ondemand-assets.json·dist-electron/ 완결성 확인(public/ 누락 방지).
+  execFileSync("node", ["scripts/verify-desktop-dist.mjs", "--stage", "dist"], { cwd: buildDir, stdio: "inherit", env });
   // icon-tool.js is CJS. Without this, Node walks up to ~/package.json ("type":"module") and dies on require.
   writeFileSync(join(homedir(), ".cache/electron-builder/package.json"), "{\"type\":\"commonjs\"}\n");
   execFileSync(
