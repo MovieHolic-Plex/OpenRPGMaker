@@ -252,7 +252,7 @@ def draw_granite_planter(
                     cv.set(x, y, so[1])
                 elif groundcover == "soil_cherry":
                     # Dark loam with soft moss flecks under cherry tree
-                    v = (x * 7 + y * 13) % 7
+                    v = (x * 3 + y * 13) % 7
                     if v == 0:
                         cv.set(x, y, mo[2])
                     elif v in (1, 2):
@@ -261,7 +261,7 @@ def draw_granite_planter(
                         cv.set(x, y, so[1] if x > mx else so[3])
                 else:
                     # Lush moss & low turf cushion tufts (2-3px clusters)
-                    zone = ((x // 2) * 5 + (y // 2) * 3) % 5
+                    zone = ((x // 2) * 3 + (y // 2) * 2) % 5
                     if x > mx + 3 and y > y0 + 2:
                         cv.set(x, y, mo[2] if zone < 3 else so[2])
                     elif zone == 0:
@@ -1016,9 +1016,8 @@ def main() -> None:
     for filename, urban_cls, fn in jobs:
         cv = fn(ramps)
         out_path = OUT_DIR / filename
-        cv.save(out_path)
 
-        # In-script sanity assertion for locked palette, binary alpha, and zero #000000
+        # In-script sanity assertion for locked palette, binary alpha, and zero #000000 before saving
         pv = av = pb = opaque = 0
         for row in cv.px:
             for r, g, b, a in row:
@@ -1033,6 +1032,7 @@ def main() -> None:
         assert pv == 0 and av == 0 and pb == 0 and opaque > 0, (
             f"{filename}: pv={pv} av={av} pb={pb} opaque={opaque}"
         )
+        cv.save(out_path)
         print(f"Wrote {out_path.relative_to(REPO_ROOT)} ({cv.w}x{cv.h}, {urban_cls}, opaque={opaque})")
 
 

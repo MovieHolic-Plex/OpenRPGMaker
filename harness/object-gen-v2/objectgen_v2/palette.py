@@ -71,11 +71,20 @@ def load_palette(path: str | Path) -> set[tuple[int, int, int]]:
 
 
 def pixel_sha256(path: str | Path) -> str:
-    """Compute canonical WxH + RGBA bytes SHA-256 matching OpenRPGMaker object-gate."""
-    im = Image.open(path).convert("RGBA")
+    """Compute canonical normalized WxH:RGBA SHA-256 matching OpenRPGMaker object-gate."""
+    rgba = Image.open(path).convert("RGBA")
+    alpha = rgba.getchannel("A")
+    box = alpha.getbbox()
+    if box is None:
+        norm = Image.new("RGBA", (0, 0))
+    else:
+        cropped = rgba.crop(box)
+        clear = Image.new("RGBA", cropped.size, (0, 0, 0, 0))
+        mask = cropped.getchannel("A").point(lambda a: 255 if a > 0 else 0)
+        norm = Image.composite(cropped, clear, mask)
     h = hashlib.sha256()
-    h.update(f"{im.width}x{im.height}\n".encode("ascii"))
-    h.update(im.tobytes())
+    h.update(f"{norm.width}x{norm.height}:".encode("ascii"))
+    h.update(norm.tobytes())
     return h.hexdigest()
 
 

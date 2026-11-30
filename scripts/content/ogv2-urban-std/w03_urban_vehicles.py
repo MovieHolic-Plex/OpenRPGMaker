@@ -314,7 +314,7 @@ def gen_sedan_white_r(ramps: dict[str, list[tuple[int, int, int]]]) -> Canvas:
 
     # Main Lower Body & Doors (x=3..60, y=17..25)
     cv.hline(4, 59, 17, "white", 6)
-    cv.rect(4, 18, 59, 20, "coolwhite", 4)
+    cv.rect(4, 18, 59, 22, "coolwhite", 4)
     cv.hline(6, 56, 21, "coolwhite", 2)   # Dynamic sculpted character crease shadow
     cv.hline(6, 56, 22, "coolwhite", 5)   # Character crease catchlight
     cv.hline(4, 59, 23, "coolwhite", 3)
@@ -420,7 +420,7 @@ def gen_sedan_black_l(ramps: dict[str, list[tuple[int, int, int]]]) -> Canvas:
     # Sculpted Obsidian Doors & Lower Chrome Garnish (x=3..60, y=17..25)
     cv.hline(4, 59, 17, "kuro", 4)
     cv.hline(4, 59, 18, "kuro", 3)
-    cv.rect(4, 19, 59, 21, "kuro", 1)
+    cv.rect(4, 19, 59, 22, "kuro", 1)
     cv.hline(6, 57, 22, "kuro", 2)
     cv.hline(4, 59, 23, "kuro", 1)
     cv.hline(20, 43, 23, "steel", 5)  # Executive lower door chrome trim

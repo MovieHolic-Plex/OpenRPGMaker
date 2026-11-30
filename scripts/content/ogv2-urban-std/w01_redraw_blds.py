@@ -329,7 +329,7 @@ def fill_brick_region(
             elif (x - x0 + offset) % 6 == 0:
                 col = C("stone", 3)
             else:
-                h = ((x * 7 + course * 13) % 7)
+                h = ((x * 3 + course * 13) % 7)
                 if h == 0:
                     col = C("brick", 5)
                 elif h in (1, 2):

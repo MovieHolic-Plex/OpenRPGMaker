@@ -18,7 +18,7 @@
         "id": "tex_ogv2-urban-std-v2",
         "name": "ogv2-urban-std-v2.png",
         "kind": "tileset",
-        "blob": "80ad19cb893faa78cc1f3c806ec643ad06fa1edd316a1322a16fc0df31fa277c",
+        "blob": "9994258cb594b545abac1f71f5e98c21a6910226123810d3253e3f84a81f5e8b",
         "mime": "image/png",
         "meta": {
           "width": 320,
@@ -1740,228 +1740,6 @@
             "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
             "up": false,
             "down": false,
             "left": false,
@@ -1992,40 +1770,10 @@
             "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
             "up": false,
@@ -2064,28 +1812,16 @@
             "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
             "up": false,
@@ -2100,28 +1836,292 @@
             "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
             "up": false,
@@ -2743,70 +2743,70 @@
           "lower",
           "lower",
           "lower",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "lower",
-          "lower",
-          "lower",
-          "lower",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "lower",
-          "lower",
-          "lower",
-          "lower",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "lower",
-          "lower",
-          "lower",
-          "lower",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "lower",
-          "lower",
-          "lower",
-          "lower",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "lower",
-          "lower",
-          "lower",
-          "lower",
-          "lower",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
           "lower",
           "lower",
           "lower",
           "lower",
           "lower",
           "lower",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
           "lower",
           "lower",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
           "lower",
           "lower",
           "upper",
@@ -7757,7 +7757,7 @@
             "label": "한국 흰색 중형 승용차(오른쪽 향함) (1,1)",
             "description": "Part of kit mc-prop-kr-sedan-white-r. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -7773,7 +7773,7 @@
             "label": "한국 흰색 중형 승용차(오른쪽 향함) (2,1)",
             "description": "Part of kit mc-prop-kr-sedan-white-r. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -7789,7 +7789,7 @@
             "label": "한국 흰색 중형 승용차(오른쪽 향함) (3,1)",
             "description": "Part of kit mc-prop-kr-sedan-white-r. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -7805,7 +7805,7 @@
             "label": "한국 흰색 중형 승용차(오른쪽 향함) (4,1)",
             "description": "Part of kit mc-prop-kr-sedan-white-r. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -7885,7 +7885,7 @@
             "label": "한국 흑진주 고급 승용차(왼쪽 향함) (1,1)",
             "description": "Part of kit mc-prop-kr-sedan-black-l. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -7901,7 +7901,7 @@
             "label": "한국 흑진주 고급 승용차(왼쪽 향함) (2,1)",
             "description": "Part of kit mc-prop-kr-sedan-black-l. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -7917,7 +7917,7 @@
             "label": "한국 흑진주 고급 승용차(왼쪽 향함) (3,1)",
             "description": "Part of kit mc-prop-kr-sedan-black-l. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -7933,7 +7933,7 @@
             "label": "한국 흑진주 고급 승용차(왼쪽 향함) (4,1)",
             "description": "Part of kit mc-prop-kr-sedan-black-l. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -8013,7 +8013,7 @@
             "label": "한국 서울 주황 법인택시(오른쪽 향함) (1,1)",
             "description": "Part of kit mc-prop-kr-taxi-orange-r. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -8029,7 +8029,7 @@
             "label": "한국 서울 주황 법인택시(오른쪽 향함) (2,1)",
             "description": "Part of kit mc-prop-kr-taxi-orange-r. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -8045,7 +8045,7 @@
             "label": "한국 서울 주황 법인택시(오른쪽 향함) (3,1)",
             "description": "Part of kit mc-prop-kr-taxi-orange-r. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -8061,7 +8061,7 @@
             "label": "한국 서울 주황 법인택시(오른쪽 향함) (4,1)",
             "description": "Part of kit mc-prop-kr-taxi-orange-r. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -8141,7 +8141,7 @@
             "label": "한국 남색 패밀리 승합형 다목적차(왼쪽 향함) (1,1)",
             "description": "Part of kit mc-prop-kr-suv-navy-l. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -8157,7 +8157,7 @@
             "label": "한국 남색 패밀리 승합형 다목적차(왼쪽 향함) (2,1)",
             "description": "Part of kit mc-prop-kr-suv-navy-l. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -8173,7 +8173,7 @@
             "label": "한국 남색 패밀리 승합형 다목적차(왼쪽 향함) (3,1)",
             "description": "Part of kit mc-prop-kr-suv-navy-l. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -8189,7 +8189,7 @@
             "label": "한국 남색 패밀리 승합형 다목적차(왼쪽 향함) (4,1)",
             "description": "Part of kit mc-prop-kr-suv-navy-l. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -8269,7 +8269,7 @@
             "label": "한국 흰색 1톤 냉동탑차(왼쪽 향함) (1,1)",
             "description": "Part of kit mc-prop-kr-bongo-white-l. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -8285,7 +8285,7 @@
             "label": "한국 흰색 1톤 냉동탑차(왼쪽 향함) (2,1)",
             "description": "Part of kit mc-prop-kr-bongo-white-l. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -8301,7 +8301,7 @@
             "label": "한국 흰색 1톤 냉동탑차(왼쪽 향함) (3,1)",
             "description": "Part of kit mc-prop-kr-bongo-white-l. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -8317,7 +8317,7 @@
             "label": "한국 흰색 1톤 냉동탑차(왼쪽 향함) (4,1)",
             "description": "Part of kit mc-prop-kr-bongo-white-l. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -8333,7 +8333,7 @@
             "label": "한국 흰색 1톤 냉동탑차(왼쪽 향함) (5,1)",
             "description": "Part of kit mc-prop-kr-bongo-white-l. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -8429,7 +8429,7 @@
             "label": "한국 파란 간선 시내버스(오른쪽 향함) (1,1)",
             "description": "Part of kit mc-prop-kr-city-bus-r. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -8445,7 +8445,7 @@
             "label": "한국 파란 간선 시내버스(오른쪽 향함) (2,1)",
             "description": "Part of kit mc-prop-kr-city-bus-r. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -8461,7 +8461,7 @@
             "label": "한국 파란 간선 시내버스(오른쪽 향함) (3,1)",
             "description": "Part of kit mc-prop-kr-city-bus-r. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -8477,7 +8477,7 @@
             "label": "한국 파란 간선 시내버스(오른쪽 향함) (4,1)",
             "description": "Part of kit mc-prop-kr-city-bus-r. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -8493,7 +8493,7 @@
             "label": "한국 파란 간선 시내버스(오른쪽 향함) (5,1)",
             "description": "Part of kit mc-prop-kr-city-bus-r. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -8509,7 +8509,7 @@
             "label": "한국 파란 간선 시내버스(오른쪽 향함) (6,1)",
             "description": "Part of kit mc-prop-kr-city-bus-r. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -8621,7 +8621,7 @@
             "label": "한국 주차된 은회색 중형 승용차(정면) (1,1)",
             "description": "Part of kit mc-prop-kr-sedan-gray-nose. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -8637,7 +8637,7 @@
             "label": "한국 주차된 은회색 중형 승용차(정면) (2,1)",
             "description": "Part of kit mc-prop-kr-sedan-gray-nose. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -8653,7 +8653,7 @@
             "label": "한국 주차된 은회색 중형 승용차(정면) (1,2)",
             "description": "Part of kit mc-prop-kr-sedan-gray-nose. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -8669,7 +8669,7 @@
             "label": "한국 주차된 은회색 중형 승용차(정면) (2,2)",
             "description": "Part of kit mc-prop-kr-sedan-gray-nose. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -8717,7 +8717,7 @@
             "label": "한국 주차된 주황 법인택시(정면) (1,1)",
             "description": "Part of kit mc-prop-kr-taxi-orange-nose. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -8733,7 +8733,7 @@
             "label": "한국 주차된 주황 법인택시(정면) (2,1)",
             "description": "Part of kit mc-prop-kr-taxi-orange-nose. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -8749,7 +8749,7 @@
             "label": "한국 주차된 주황 법인택시(정면) (1,2)",
             "description": "Part of kit mc-prop-kr-taxi-orange-nose. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -8765,7 +8765,7 @@
             "label": "한국 주차된 주황 법인택시(정면) (2,2)",
             "description": "Part of kit mc-prop-kr-taxi-orange-nose. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -11906,18 +11906,18 @@
     }
   },
   "previews": [
-    "5121af13a224ad5d0e24c1a32e7b54fb26349d7cb866e43e7e8da1c8d3f094eb"
+    "171fe67e20912880743cdae14bfc95be5d0a0cfc2935bdf270e1617457a96041"
   ],
   "blobs": [
     {
-      "sha256": "80ad19cb893faa78cc1f3c806ec643ad06fa1edd316a1322a16fc0df31fa277c",
+      "sha256": "9994258cb594b545abac1f71f5e98c21a6910226123810d3253e3f84a81f5e8b",
       "mime": "image/png",
-      "bytes": 47232
+      "bytes": 47937
     },
     {
-      "sha256": "5121af13a224ad5d0e24c1a32e7b54fb26349d7cb866e43e7e8da1c8d3f094eb",
+      "sha256": "171fe67e20912880743cdae14bfc95be5d0a0cfc2935bdf270e1617457a96041",
       "mime": "image/png",
-      "bytes": 59032
+      "bytes": 59913
     }
   ]
 }

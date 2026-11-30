@@ -140,8 +140,22 @@ def pack_batch() -> None:
             "words": [ko, bid],
             "description": desc,
         })
-    for pid, _gk, _mode, ucls, w, h, xtags, ko, desc in URBAN_PROPS:
+    for pid, _gk, mode, ucls, w, h, xtags, ko, desc in URBAN_PROPS:
         assert not ENGLISH_WORD_RE.search(ko), f"ASCII word in {ko}"
+        im = Image.open(PIECES_DIR / f"{pid}.png").convert("RGBA")
+        if mode == "solid_all":
+            block = [
+                [x, y]
+                for y in range(h)
+                for x in range(w)
+                if im.crop((x * T, y * T, (x + 1) * T, (y + 1) * T)).getbbox()
+            ]
+        else:
+            block = [
+                [x, h - 1]
+                for x in range(w)
+                if im.crop((x * T, (h - 1) * T, (x + 1) * T, h * T)).getbbox()
+            ]
         items.append({
             "id": pid,
             "name": ko,
@@ -150,6 +164,7 @@ def pack_batch() -> None:
             "urbanClass": ucls,
             "w": w,
             "h": h,
+            "block": block,
             "tags": ["country:kr", "한국", *xtags],
             "words": [ko, pid],
             "description": desc,
@@ -217,22 +232,42 @@ def bake(dry: bool = False) -> None:
     if blocked:
         raise SystemExit("3/4 관문 출구에서 막힘 %d:\n" % len(blocked) + "\n".join("  %s: %s" % b for b in blocked[:15]))
 
-    # Sync the 6 redrawn buildings into ogv2-phase1-kr-blds/pieces so phase1 stays consistent too
-    if not dry:
-        for bid, *_r in REDRAW_BUILDINGS:
-            shutil.copy2(PIECES_DIR / f"{bid}.png", P1_DIR / f"{bid}.png")
-        subprocess.run(["python3", str(ROOT / "scripts" / "content" / "ogv2-phase1" / "pack_phase1.py")], cwd=ROOT, check=True)
-
     sheet = Image.open(PNG_PATH).convert("RGBA")
     ts = json.loads(TS_PATH.read_text(encoding="utf-8"))
     pins = json.loads(PINS_PATH.read_text(encoding="utf-8"))
     p2_own = json.loads(P2_OWN_PATH.read_text(encoding="utf-8")) if P2_OWN_PATH.exists() else {"version": 1, "cells": {}}
     own = json.loads(OWN_PATH.read_text(encoding="utf-8")) if OWN_PATH.exists() else {"version": 1, "cells": {}}
 
+    # Reject duplicate/conflicting tile ID ownership across own, p2_own, and pins BEFORE any write
+    tid_owner: dict[int, str] = {}
+    key_tid: dict[str, int] = {}
+    for map_label, cell_map in (("own", own.get("cells", {})), ("p2_own", p2_own.get("cells", {})), ("pins", pins.get("cells", {}))):
+        for pk, tid_val in cell_map.items():
+            tid_i = int(tid_val)
+            prev_tid = key_tid.get(pk)
+            if prev_tid is not None and prev_tid != tid_i:
+                raise SystemExit(f"Conflicting tile ID for key {pk!r} in {map_label}: {tid_i} != {prev_tid}")
+            key_tid[pk] = tid_i
+            prev_key = tid_owner.get(tid_i)
+            if prev_key is not None and prev_key != pk:
+                raise SystemExit(f"Tile ID {tid_i} is owned by multiple keys ({prev_key!r} vs {pk!r} in {map_label})")
+            tid_owner[tid_i] = pk
+
+    # Sync the 6 redrawn buildings into ogv2-phase1-kr-blds/pieces so phase1 stays consistent too
+    if not dry:
+        for bid, *_r in REDRAW_BUILDINGS:
+            shutil.copy2(PIECES_DIR / f"{bid}.png", P1_DIR / f"{bid}.png")
+        subprocess.run(["python3", str(ROOT / "scripts" / "content" / "ogv2-phase1" / "pack_phase1.py")], cwd=ROOT, check=True)
+
     cols = ts["tilesPerRow"]
     assert cols == 48, cols
     count0 = ts["count"]
-    count = max([count0] + [v + 1 for v in own["cells"].values()] + [v + 1 for v in pins["cells"].values()])
+    count = max(
+        [count0]
+        + [v + 1 for v in own["cells"].values()]
+        + [v + 1 for v in p2_own["cells"].values()]
+        + [v + 1 for v in pins["cells"].values()]
+    )
 
     PASS = {"up": True, "down": True, "left": True, "right": True}
     SOLID = {"up": False, "down": False, "left": False, "right": False}

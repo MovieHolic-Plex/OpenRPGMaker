@@ -64,7 +64,7 @@ description: "Batch-produce authentic 16px-grid 3/4 top-down RPG objects, furnit
 3. **버들항(`beodeul`) 형태 문법 + 무후광 오토타일:**
    - 구름/얼룩(Camo Blob) 대신 **버들항 8px 단 높이(16px당 2단) 석재 마름질·널빤지·비정렬 둥근 포석** 형태를 그리되, 윗테 절반(`~6%`)에만 은은한 하이라이트를 두고 줄눈은 몸통보다 `1단(3~4 ΔL)`만 어둡게 잡는다.
    - `lowerTiles`에 놓이는 47-블롭 오토타일은 3D 연석·눈둑·풀잎 물가(`Depression`) 바깥 화소를 기본 지형의 **16×16 주기 바탕 직조(`grass_weave_16`/`snow_weave_16`)와 바이트 일치**시켜 사각 테두리 후광(Halo)이 생기지 않게 한다.
-   - `spec.json`에서 모든 지형·바닥에 `"place": "ground"`(물 지형은 추가로 `"passage": "blocked"` 또는 `"block"`)를 지정해 하층(`lower`)에 배치한다.
+   - `spec.json`에서 모든 지형·바닥에 `"place": "ground"`(물 지형은 추가로 `"passage": "blocked"`)를 지정해 하층(`lower`)에 배치한다.
    - 검증 명령: `npm run harness -- object-gen-v2 verify <pieces폴더> --max-oklab-dl 20.0 --max-adj-dl 3.2`
 
 ## 3/4 관문(`object-gate`) 및 번들·스토어 규칙
