@@ -141,13 +141,13 @@ describe("characterMaking", () => {
       expect(faces(ctx.project, "ev_weapon").every((command) => command.appearanceId === appearanceId)).toBe(true);
     });
 
-    // FantasyPeople 1–25 · Heroes1 · ScarloxyPeople 1–5#1 은 짝 얼굴·흉상·전신이 채워졌다 — 얼굴 없는 칩 시험은 아직 얼굴이 없는 ScarloxyPeople5#2 를 쓴다.
+    // FantasyPeople 1–25 · Heroes1 · ScarloxyPeople 1–5#1 은 짝 얼굴·흉상·전신이 채워졌다 — 얼굴 없는 칩 시험은 아직 얼굴이 없는 ScarloxyPeople5#5 를 쓴다.
     it("칩은 맞는데 짝 얼굴이 없는 사람은 걷기 칩 없이 얼굴만 그린다", async () => {
       const base = createBlankProject();
       const ctx: ToolContext = { project: structuredClone(base) };
-      villager(ctx, "ev_officer", "마을 상인", "charset:tex_oprn_charset_scarloxy_people5:2");
+      villager(ctx, "ev_sailor", "항구 선원", "charset:tex_oprn_charset_scarloxy_people5:5");
       const targets = facelessFitCharacters(ctx.project, base);
-      expect(targets.map((t) => t.eventId)).toEqual(["ev_officer"]);
+      expect(targets.map((t) => t.eventId)).toEqual(["ev_sailor"]);
       const started: string[] = [];
       const [made] = await makeCharacters(targets, { ctx, runTool: (c, n, a) => runTool(c, n, a, { dryRun: false }), chipsLeft: 5, faceOnly: true, startChip: async (id) => { started.push(id); }, drawFace: async () => drew("appearance-face_t6") });
       expect(started).toEqual([]);
@@ -158,17 +158,17 @@ describe("characterMaking", () => {
     it("같은 칩을 입은 사람 여럿은 한 외형·한 얼굴을 나눠 쓴다", async () => {
       const base = createBlankProject();
       const ctx: ToolContext = { project: structuredClone(base) };
-      villager(ctx, "ev_officer1", "마을 상인 A", "charset:tex_oprn_charset_scarloxy_people5:2");
-      villager(ctx, "ev_officer2", "마을 상인 B", "charset:tex_oprn_charset_scarloxy_people5:2");
+      villager(ctx, "ev_sailor1", "항구 선원 A", "charset:tex_oprn_charset_scarloxy_people5:5");
+      villager(ctx, "ev_sailor2", "항구 선원 B", "charset:tex_oprn_charset_scarloxy_people5:5");
       const targets = facelessFitCharacters(ctx.project, base);
       expect(targets).toHaveLength(1);
       let draws = 0;
       const seenTargets: unknown[] = [];
       const [made] = await makeCharacters(targets, { ctx, runTool: (c, n, a) => runTool(c, n, a, { dryRun: false }), chipsLeft: 5, faceOnly: true, drawFace: async (args) => { draws += 1; seenTargets.push(args.appearancePortrait); return drew("appearance-face_t7"); } });
       expect(draws).toBe(1);
-      expect((seenTargets[0] as { charset?: { resourceId: string; characterIndex: number } }).charset).toEqual({ resourceId: "tex_oprn_charset_scarloxy_people5", characterIndex: 2 });
+      expect((seenTargets[0] as { charset?: { resourceId: string; characterIndex: number } }).charset).toEqual({ resourceId: "tex_oprn_charset_scarloxy_people5", characterIndex: 5 });
       const wearing = ctx.project.maps[ctx.project.startMapId]!.events.filter((event) => event.pages?.some((page) => page.graphic?.appearanceId === made!.appearanceId));
-      expect(wearing.map((event) => event.id).sort()).toEqual(["ev_officer1", "ev_officer2"]);
+      expect(wearing.map((event) => event.id).sort()).toEqual(["ev_sailor1", "ev_sailor2"]);
     });
 
     it("걷기 칩 시작이 실패하거나 경로가 없으면 외형 연결을 되돌리고 새 얼굴을 그리지 않는다", async () => {
