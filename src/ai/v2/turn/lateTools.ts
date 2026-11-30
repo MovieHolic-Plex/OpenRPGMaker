@@ -8,12 +8,12 @@ import { emitV2Flow } from "./flowLog";
 
 // 2026-11-16 db-review B #2: 전에는 «쓰기 요청» 판정(요청 낱말 정규식)일 때만 지었다 — 「안 쓰는 스킬 정리해서 지워 줘」가 질문으로 갈려
 // 이름으로 부른 delete·prune 도구가 «없다» 가 됐다. 이제 요청이 읽기 전용(readOnly — 사용자가 고른 모드)일 때만 막는다. 낱말 짐작이 빗나가도 쓰기 도구는 닿는다.
-export function turnLateTools(turn: Pick<TurnContext, "session" | "state" | "toolNames" | "request" | "options">) {
+export function turnLateTools(turn: Pick<TurnContext, "session" | "state" | "toolNames" | "request"> & Partial<Pick<TurnContext, "options">>) {
   const { session, state, toolNames, request, options } = turn;
   const canWrite = !request.readOnly;
   /** 필요할 때 싣는 표에 있으면 그 사본, 없으면(읽기 전용이 아닌 요청) v2 도구 묶음에서 같은 감싸개로 하나 지어 표에 올린다. 처음부터 실린 도구·v2 에 없는 이름은 undefined. */
   const lateTool = (name: string): PiToolShape | undefined => {
-    const emit = state.liveEnv?.emit ?? options.onEvent;
+    const emit = state.liveEnv?.emit ?? options?.onEvent;
     const exposure = state.exposure;
     if (!exposure) return undefined;
     const have = exposure.lazy.get(name);

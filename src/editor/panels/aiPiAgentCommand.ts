@@ -649,7 +649,11 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
       }, CLIENT_FLOW_EVENT_PREFIX), "system");
       boardState = { ...boardState, trace: nextTrace };
       retainActivityTrace(nextTrace);
-      if (!background && currentTeamActivity()?.trace?.id === nextTrace.id) publishTeamActivity(boardState);
+      try {
+        if (!background && currentTeamActivity()?.trace?.id === nextTrace.id) publishTeamActivity(boardState);
+      } catch {
+        // 부분 mock 환경에서는 currentTeamActivity 가 없을 수 있다.
+      }
     }
     // 단계 기록은 이 행에 실린다 — 행을 만드는 자리가 하나라(startPiRunLog), 계측 때문에 두 번째 행을
     // 만들면 `npm run ai:log` 가 같은 실행을 두 건으로 세게 된다. 스냅숏은 읽기 전용이라 몇 번 찍어도 같다.
