@@ -24,7 +24,7 @@ import { projectViewWithoutEventDrafts } from "./eventDrafts";
 import { projectWireView } from "./io/serialize";
 import { jsonContentDigest, primeSharedEntryDigests, trustSharedProjectEntries, withTrustedSharedEntries } from "./persistence/core/contentDigest";
 import { afterBootSettled } from "@/util/bootSettled";
-import { yieldToTask } from "@/util/yieldToTask";
+import { yieldToIdleSlice } from "@/util/yieldToTask";
 import type { CommitReviewStatus } from "./persistence/types";
 import { projectRepository } from "./persistence/repository";
 import type { ChangeSummary } from "@/project/types";
@@ -264,7 +264,7 @@ let pendingManualDigestScheduled = false;
 async function settlePendingManualDigestSliced(): Promise<void> {
   const project = pendingManualDigestProject;
   if (!project) return;
-  await primeSharedEntryDigests(projectWireView(projectViewWithoutEventDrafts(project)), yieldToTask, () => pendingManualDigestProject !== project);
+  await primeSharedEntryDigests(projectWireView(projectViewWithoutEventDrafts(project)), yieldToIdleSlice, () => pendingManualDigestProject !== project);
   if (pendingManualDigestProject === project) settlePendingManualDigest();
 }
 

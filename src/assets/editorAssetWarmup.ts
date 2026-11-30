@@ -22,16 +22,60 @@ import {
   warmImageUrls,
 } from "@/assets/imageWarmQueue";
 import { transparentColorKeyDataUrl } from "@/assets/transparentColorKeyBackground";
+import { yieldToTask } from "@/util/yieldToTask";
 
 export type EditorWarmupTier = "picker" | "library";
 
-const BACKGROUND_CONCURRENCY = 4;
+// 배경 색키 워밍은 동시 4장씩 돌면 부팅 직후 채팅 입력 중 getImageData 4연타(220ms LongTask)를 만든다.
+// 배경 경로는 1장씩 순차 + 사용자 타이핑 유휴 가드로 돌고, 피커를 직접 연 demand 경로만 즉시 병렬 처리한다.
+const BACKGROUND_CONCURRENCY = 1;
 const DEMAND_CONCURRENCY = 6;
 const IDLE_FALLBACK_MS = 800;
 const IDLE_TIMEOUT_MS = 3_000;
+const TYPING_QUIET_MS = 2_500;
 
 const tierWarms = new Map<EditorWarmupTier, Promise<void>>();
 let backgroundScheduled = false;
+let backgroundGeneration = 0;
+let lastTextInputActivityAt = 0;
+let detachInputActivityWatch: (() => void) | null = null;
+
+function nowPerf(): number {
+  return typeof performance !== "undefined" ? performance.now() : Date.now();
+}
+
+function isTextInputElement(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  const tag = target.tagName;
+  return tag === "TEXTAREA" || tag === "INPUT" || target.isContentEditable;
+}
+
+function attachBackgroundInputWatch(): void {
+  if (detachInputActivityWatch || typeof document === "undefined" || typeof document.addEventListener !== "function") return;
+  const onActivity = (event: Event): void => {
+    if (isTextInputElement(event.target)) lastTextInputActivityAt = nowPerf();
+  };
+  document.addEventListener("keydown", onActivity, { capture: true, passive: true });
+  document.addEventListener("input", onActivity, { capture: true, passive: true });
+  detachInputActivityWatch = () => {
+    document.removeEventListener("keydown", onActivity, { capture: true });
+    document.removeEventListener("input", onActivity, { capture: true });
+    detachInputActivityWatch = null;
+  };
+}
+
+function waitForTextInputQuiet(generation: number): Promise<void> {
+  if (generation !== backgroundGeneration) return Promise.resolve();
+  const elapsed = lastTextInputActivityAt > 0 ? nowPerf() - lastTextInputActivityAt : TYPING_QUIET_MS;
+  if (elapsed >= TYPING_QUIET_MS) return Promise.resolve();
+  const remaining = Math.max(50, Math.ceil(TYPING_QUIET_MS - elapsed));
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      if (generation !== backgroundGeneration) { resolve(); return; }
+      void waitForTextInputQuiet(generation).then(resolve);
+    }, remaining);
+  });
+}
 
 export function editorWarmupUrls(tier: EditorWarmupTier): readonly string[] {
   const paths = tier === "picker" ? pickerCatalogPaths() : libraryCatalogPaths();
@@ -56,8 +100,14 @@ export function scheduleEditorAssetWarmup(): void {
   if (backgroundScheduled) return;
   backgroundScheduled = true;
   if (!imageWarmSupported() || prefersReducedData()) return;
+  const generation = backgroundGeneration;
+  attachBackgroundInputWatch();
   onIdle(() => {
-    void warmColorKeyPaths(editorWarmupColorKeyPaths(), BACKGROUND_CONCURRENCY);
+    if (generation !== backgroundGeneration) return;
+    void warmColorKeyPaths(editorWarmupColorKeyPaths(), BACKGROUND_CONCURRENCY, { background: true, generation })
+      .finally(() => {
+        if (generation === backgroundGeneration) detachInputActivityWatch?.();
+      });
   });
 }
 
@@ -67,6 +117,9 @@ export function warmEditorPickerAssets(): Promise<void> {
 }
 
 export function resetEditorAssetWarmup(): void {
+  backgroundGeneration += 1;
+  lastTextInputActivityAt = 0;
+  detachInputActivityWatch?.();
   tierWarms.clear();
   backgroundScheduled = false;
 }
@@ -90,12 +143,23 @@ async function warmPickerTier(concurrency: number): Promise<void> {
 
 // 색키 처리는 캔버스 픽셀 루프 + PNG 재인코딩이라 CPU 를 쓴다 — 동시 처리 수를 묶어
 // 편집기 입력이 끊기지 않게 한다.
-async function warmColorKeyPaths(paths: readonly string[], concurrency: number): Promise<void> {
+async function warmColorKeyPaths(
+  paths: readonly string[],
+  concurrency: number,
+  options?: { readonly background?: boolean; readonly generation?: number },
+): Promise<void> {
   const queue = [...paths];
+  const isBackground = options?.background === true;
+  const generation = options?.generation ?? backgroundGeneration;
   const workers = Array.from({ length: Math.min(concurrency, queue.length) }, async () => {
     for (;;) {
+      if (isBackground && generation !== backgroundGeneration) return;
       const next = queue.shift();
       if (next === undefined) return;
+      if (isBackground) {
+        await waitForTextInputQuiet(generation);
+        if (generation !== backgroundGeneration) return;
+      }
       try {
         await runImageWarmTask(async () => {
           await transparentColorKeyDataUrl(next);
@@ -103,6 +167,7 @@ async function warmColorKeyPaths(paths: readonly string[], concurrency: number):
       } catch {
         // 워밍 실패는 무해하다 — 피커가 열릴 때 같은 경로로 다시 시도하고 폴백도 있다.
       }
+      if (isBackground) await yieldToTask();
     }
   });
   await Promise.all(workers);

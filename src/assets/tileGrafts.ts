@@ -190,6 +190,80 @@ export function createGraftedTilesetCanvas(
   return canvas;
 }
 
+/**
+ * 비동기 슬라이스 이식 합성 — `createGraftedTilesetCanvas` 와 화소 단위로 동일하지만,
+ * 10ms 예산마다 `yieldNow()` 로 메인 스레드를 양보해 200~300ms 단일 LongTask 를 없앤다.
+ */
+export async function createGraftedTilesetCanvasSliced(
+  tileset: Pick<TilesetDef, "count" | "tileSize" | "tilesPerRow" | "tileGrafts">,
+  base: GraftSource,
+  resolveSourceImage: (sourceChipset: string) => GraftSource | null,
+  yieldNow: () => Promise<void>,
+  expectedMissing?: ReadonlySet<string>,
+  budgetMs = 10,
+): Promise<HTMLCanvasElement | null> {
+  const grafts = activeTileGrafts(tileset);
+  const tileSize = tileset.tileSize;
+  const rows = Math.ceil(tileCountWithGrafts(tileset) / Math.max(1, tileset.tilesPerRow));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(sourceWidth(base), tileset.tilesPerRow * tileSize);
+  canvas.height = Math.max(sourceHeight(base), rows * tileSize);
+  const context = canvas.getContext("2d");
+  if (!context) return null;
+  const now = () => (typeof performance !== "undefined" ? performance.now() : Date.now());
+  context.imageSmoothingEnabled = false;
+  context.drawImage(base, 0, 0);
+  await yieldNow();
+  let sliceStart = now();
+  const missing = new Map<string, number>();
+  let index = 0;
+  while (index < grafts.length) {
+    const graft = grafts[index]!;
+    const source = resolveSourceImage(graft.sourceChipset);
+    if (!source) {
+      if (!expectedMissing?.has(graft.sourceChipset)) missing.set(graft.sourceChipset, (missing.get(graft.sourceChipset) ?? 0) + 1);
+      index += 1;
+      continue;
+    }
+    const geometry = graftSourceGeometry(graft);
+    const sourceTileSize = geometry.tileSize;
+    let run = 1;
+    while (index + run < grafts.length) {
+      const next = grafts[index + run]!;
+      if (next.sourceChipset !== graft.sourceChipset || next.targetTile !== graft.targetTile + run || next.sourceTile !== graft.sourceTile + run) break;
+      if (next.targetTile % Math.max(1, tileset.tilesPerRow) === 0 || next.sourceTile % Math.max(1, geometry.tilesPerRow) === 0) break;
+      const nextGeometry = graftSourceGeometry(next);
+      if (nextGeometry.tileSize !== sourceTileSize || nextGeometry.tilesPerRow !== geometry.tilesPerRow) break;
+      run += 1;
+    }
+    const src = tileXY(graft.sourceTile, geometry.tilesPerRow, sourceTileSize);
+    const dst = tileXY(graft.targetTile, tileset.tilesPerRow, tileSize);
+    context.clearRect(dst.x, dst.y, tileSize * run, tileSize);
+    context.drawImage(
+      source,
+      src.x,
+      src.y,
+      sourceTileSize * run,
+      sourceTileSize,
+      dst.x,
+      dst.y,
+      tileSize * run,
+      tileSize
+    );
+    index += run;
+    if (index < grafts.length && now() - sliceStart >= budgetMs) {
+      await yieldNow();
+      sliceStart = now();
+    }
+  }
+  if (missing.size > 0) {
+    const skipped = [...missing.values()].reduce((sum, count) => sum + count, 0);
+    const sample = [...missing.keys()].slice(0, 5).join(", ");
+    console.warn(`[tileGrafts] 소스 타일 그림판 ${missing.size}장을 찾지 못해 이식 ${skipped}칸을 건너뜁니다: ${sample}${missing.size > 5 ? " …" : ""}`);
+  }
+  return canvas;
+}
+
 type GraftGeometry = { tileSize: number; tilesPerRow: number };
 /** 업로드 그림판 키 → 그 그림판을 쓰는 타일셋의 칸 배치. 프로젝트를 아는 쪽(tilesetImage.ts·헤드리스 렌더)이 등록한다. */
 let uploadedGraftGeometry: (sourceChipset: string) => GraftGeometry | null = () => null;
