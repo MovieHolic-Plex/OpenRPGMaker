@@ -975,6 +975,16 @@ main 에서도 남쪽으로 이으면 같은 결함이 났다. 목적표 판의 
   - 낱말로 고르지 않는다. 짓기 경로에 들어갈지는 §10-1 의 턴 선언(`declare_turn`) 몫이다.
 - 실측(모델 없음, 빈 프로젝트): fantasy 마을 기본 → 시작 맵을 42×42 로 키움 · `mapSize 60×46` → 60×46 · `target:"new"` → 새 맵 50×40, 빈 시작 맵 0 · kr-modern 거리 `mapSize 50×36` → 시작 맵 50×36 · 실내 `mapSize` → 배치 크기(16×11)와 알림 · 던전 `target:"new"` → 새 맵 39×57. 시험 `test/aiV2PlaceTarget.test.ts`.
 
+## 마을·던전 빌더는 이름을 읽지 않는다 — `spec.theme` · `spec.features` id (2026-12-01, AUDIT §7 · §10-9)
+
+- `villageArgs`(`src/ai/v2/place/builders/village.ts`)가 장소 이름·특징·구역 글에서 테마·꼴·숲·성벽·포구·어촌·밭·헛간 낱말을 찾던 것을 지웠다.
+  - 테마: `spec.theme`(또는 `hints.theme`)이 `VILLAGE_THEMES`(river · coast · desert · snow · swamp) id 일 때만. 모르는 값은 알리고 버린다.
+  - 특징: `spec.features` 의 `VILLAGE_FEATURES` id(plaza · riverbank · scatter · harbour · walls · forest · dense forest · conifer · broadleaf · fishing · fields · barn)만. `harbor`·`dense` 는 같은 id 로 읽는다. 모르는 값은 알린다. 밭·헛간 덧붙이기(`farmAddons`)도 이 id 를 본다.
+  - 이름에 땅 모양 낱말이 없으면 모델이 적은 `landform`·`terrain`·`tiers`·`high`·`settle` 힌트를 버리던 덮어쓰기와, 무협·여관 낱말 알림을 지웠다.
+- 마을 카드(`VILLAGE_CARD`)가 두 id 목록을 싣는다.
+- 던전(`dungeonArgs`): 여러 층의 방향은 이름의 «탑·지하» 낱말이 아니라 종류(tower = 위, 나머지 = 아래)와 `hints.direction`, 적 없는 던전은 이름의 «빈 던전» 이 아니라 `features:["empty"]`(또는 `hints.populate:false`). 문·횃불 낱말 알림은 지웠다. 적·보스 종은 전처럼 features 에서 읽는다.
+- 시험 `test/builderSpecFields.test.ts`.
+
 
 ## 켜는 법
 

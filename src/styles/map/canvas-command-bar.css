@@ -24,6 +24,12 @@
   z-index: var(--z-canvas-chip);
 }
 
+/* 도구 트레이가 상단 헤더로 올라간 슬림 AI 입력 바. */
+.canvas-command-bar.is-slim {
+  padding: 5px 6px 5px 10px;
+  width: 460px;
+}
+
 /* 영역을 끌어 막대가 들어오면 바 전체가 초점 고리를 두른다(시안 mock-C). */
 .canvas-command-bar.has-selection {
   box-shadow: 0 0 0 1.5px var(--accent), 0 0 0 5px color-mix(in srgb, var(--accent) 14%, transparent), var(--shadow-pop);
