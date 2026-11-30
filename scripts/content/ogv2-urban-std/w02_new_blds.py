@@ -539,20 +539,20 @@ def build_kr_olive() -> Canvas:
         cv.vline(wx1, 29, 48, C("steel", 3))
 
         ix0, ix1 = wx0 + 1, wx1 - 1
-        cv.rect(ix0, 29, ix1, 37, C("cream", 5))
-        cv.rect(ix0, 38, ix1, 48, C("cream", 4))
+        cv.rect(ix0, 29, ix1, 37, C("coolwhite", 5))
+        cv.rect(ix0, 38, ix1, 48, C("coolwhite", 4))
         cv.set(ix0 + 1, 30, C("white", 6))
-        cv.set(ix0 + 2, 30, C("cream", 6))
-        cv.set(ix0 + 1, 31, C("cream", 6))
+        cv.set(ix0 + 2, 30, C("glass", 6))
+        cv.set(ix0 + 1, 31, C("glass", 6))
 
         mid_x = (ix0 + ix1) // 2
         cv.vline(mid_x, 29, 32, C("kuro", 2))
         cv.hline(mid_x - 1, mid_x + 1, 33, C("green", 3))
-        cv.hline(mid_x - 1, mid_x + 1, 34, C("yellow", 5))
-        cv.set(mid_x, 35, C("cream", 6))
+        cv.hline(mid_x - 1, mid_x + 1, 34, C("white", 6))
+        cv.set(mid_x, 35, C("coolwhite", 5))
 
-        cv.hline(ix0 + 1, ix1 - 1, 44, C("wood", 4))
-        cv.rect(ix0 + 2, 45, ix1 - 2, 48, C("cream", 3))
+        cv.hline(ix0 + 1, ix1 - 1, 44, C("steel", 4))
+        cv.rect(ix0 + 2, 45, ix1 - 2, 48, C("coolwhite", 3))
         cv.set(ix0 + 2, 42, C("pink", 4))
         cv.set(ix0 + 2, 43, C("pink", 3))
         cv.set(ix0 + 4, 42, C("teal", 4))
@@ -603,12 +603,12 @@ def build_kr_olive() -> Canvas:
         shadow=C("kuro", 0),
         clip_box=sign_clip,
     )
-    # Tiny golden-white beauty sparkle at top-left of leaf (x=6..8, y=56..58)
-    cv.set(7, 56, C("yellow", 5))
+    # Crisp silver-white beauty sparkle at top-left of leaf (x=6..8, y=56..58)
+    cv.set(7, 56, C("coolwhite", 5))
     cv.set(6, 57, C("white", 6))
     cv.set(7, 57, C("white", 6))
-    cv.set(8, 57, C("yellow", 5))
-    cv.set(7, 58, C("yellow", 5))
+    cv.set(8, 57, C("coolwhite", 5))
+    cv.set(7, 58, C("coolwhite", 5))
 
     # Crisp 9w x 10h Hangul "초록뷰티" + 1px drop shadow (x=17..55, y=55..65)
     cv.text_hangul_10(
@@ -627,7 +627,7 @@ def build_kr_olive() -> Canvas:
         for x in range(1, 61):
             stripe = ((x - 1) // 4) % 2 == 0
             if y == 71:
-                cv.set(x, y, C("white", 5) if not stripe else C("foliage", 5))
+                cv.set(x, y, C("coolwhite", 5) if not stripe else C("foliage", 5))
             else:
                 cv.set(x, y, C("green", 4 if y < 70 else 3) if stripe else C("foliage", 5 if y < 70 else 4))
     cv.vline(1, 68, 71, C("green", 1))
@@ -641,17 +641,17 @@ def build_kr_olive() -> Canvas:
     cv.vline(3, 73, 92, C("kuro", 4))
     cv.vline(58, 73, 92, C("kuro", 3))
 
-    # Left warm-lit cosmetics showcase window (x=4..15, y=74..90)
+    # Left crisp LED-lit cosmetics showcase window (x=4..15, y=74..90)
     cv.frame(4, 74, 15, 90, C("kuro", 0))
-    cv.rect(5, 75, 14, 89, C("cream", 6))
-    cv.hline(5, 14, 75, C("yellow", 5))
-    cv.set(6, 77, C("white", 6))
-    cv.hline(6, 13, 82, C("white", 4))
-    cv.rect(6, 86, 13, 89, C("wood", 5))
-    cv.hline(6, 13, 86, C("cedar", 6))
+    cv.rect(5, 75, 14, 89, C("coolwhite", 5))
+    cv.hline(5, 14, 75, C("white", 6))
+    cv.set(6, 77, C("glass", 6))
+    cv.hline(6, 13, 82, C("steel", 4))
+    cv.rect(6, 86, 13, 89, C("steel", 3))
+    cv.hline(6, 13, 86, C("coolwhite", 4))
     cv.rect(6, 79, 7, 81, C("pink", 4))
     cv.rect(9, 79, 10, 81, C("teal", 4))
-    cv.rect(12, 78, 13, 81, C("yellow", 4))
+    cv.rect(12, 78, 13, 81, C("blue", 4))
     cv.set(7, 84, C("green", 4))
     cv.set(7, 85, C("green", 3))
     cv.set(10, 84, C("pink", 3))
@@ -659,14 +659,14 @@ def build_kr_olive() -> Canvas:
     cv.set(12, 84, C("teal", 3))
     cv.set(12, 85, C("teal", 4))
 
-    # Right warm-lit cosmetics showcase window (x=48..57, y=74..90)
+    # Right crisp LED-lit cosmetics showcase window (x=48..57, y=74..90)
     cv.frame(48, 74, 57, 90, C("kuro", 0))
-    cv.rect(49, 75, 56, 89, C("cream", 6))
-    cv.hline(49, 56, 75, C("yellow", 5))
-    cv.hline(50, 55, 81, C("white", 4))
-    cv.hline(50, 55, 86, C("white", 4))
+    cv.rect(49, 75, 56, 89, C("coolwhite", 5))
+    cv.hline(49, 56, 75, C("white", 6))
+    cv.hline(50, 55, 81, C("steel", 4))
+    cv.hline(50, 55, 86, C("steel", 4))
     cv.rect(50, 87, 55, 89, C("foliage", 4))
-    for bx, col in ((50, C("pink", 4)), (52, C("yellow", 4)), (54, C("teal", 4))):
+    for bx, col in ((50, C("pink", 4)), (52, C("green", 4)), (54, C("teal", 4))):
         cv.vline(bx, 78, 80, col)
         cv.vline(bx, 83, 85, col)
 
@@ -683,8 +683,8 @@ def build_kr_olive() -> Canvas:
     cv.frame(16, 74, 47, 94, C("kuro", 0))
     cv.hline(17, 46, 74, C("foliage", 5))
     # Illuminated transom header (y=75..77)
-    cv.rect(18, 75, 45, 77, C("cream", 6))
-    cv.hline(19, 44, 76, C("yellow", 5))
+    cv.rect(18, 75, 45, 77, C("coolwhite", 5))
+    cv.hline(19, 44, 76, C("white", 6))
     cv.rect(28, 75, 35, 77, C("green", 4))
     cv.hline(29, 34, 76, C("white", 6))
 
@@ -701,7 +701,7 @@ def build_kr_olive() -> Canvas:
                 elif y < 85:
                     cv.set(x, y, C("glass", 4))
                 else:
-                    cv.set(x, y, C("cream", 5) if (x + y) % 3 == 0 else C("glass", 3))
+                    cv.set(x, y, C("coolwhite", 4) if (x + y) % 3 == 0 else C("glass", 3))
         cv.hline(lx0, lx1, 91, C("steel", 4))
     cv.vline(29, 83, 88, C("white", 6))
     cv.vline(34, 83, 88, C("white", 6))
@@ -713,8 +713,8 @@ def build_kr_olive() -> Canvas:
     cv.rect(57, 92, 59, 94, C("pavement", 3))
     cv.rect(19, 92, 44, 93, C("green", 2))
     cv.hline(21, 42, 92, C("foliage", 4))
-    cv.rect(16, 94, 47, 95, C("pavement", 5))
-    cv.hline(17, 46, 94, C("pavement", 6))
+    cv.rect(16, 94, 47, 95, C("coolwhite", 4))
+    cv.hline(17, 46, 94, C("coolwhite", 5))
     cv.hline(2, 15, 95, C("pavement", 1))
     cv.hline(48, 60, 95, C("pavement", 1))
 
@@ -728,26 +728,26 @@ def build_kr_vet() -> Canvas:
     cv = Canvas(64, 96)
 
     # Soft right-side 3/4 drop shadow
-    cv.rect(60, 5, 61, 93, C("stone", 0))
-    cv.vline(60, 6, 92, C("stone", 1))
+    cv.rect(60, 5, 61, 93, C("kuro", 1))
+    cv.vline(60, 6, 92, C("kuro", 2))
 
     # --- 3/4 ROOF SKYLIGHT & CLINIC AC (y=2..22, ~24% top depth) ---
-    cv.frame(2, 3, 59, 22, C("stone", 0))
-    cv.hline(3, 58, 3, C("cream", 6))
-    cv.hline(3, 58, 4, C("cream", 4))
-    cv.hline(4, 57, 5, C("stone", 2))
-    cv.rect(3, 4, 4, 21, C("cream", 5))
-    cv.rect(57, 4, 58, 21, C("cream", 4))
+    cv.frame(2, 3, 59, 22, C("kuro", 1))
+    cv.hline(3, 58, 3, C("coolwhite", 5))
+    cv.hline(3, 58, 4, C("coolwhite", 3))
+    cv.hline(4, 57, 5, C("steel", 2))
+    cv.rect(3, 4, 4, 21, C("coolwhite", 4))
+    cv.rect(57, 4, 58, 21, C("coolwhite", 3))
 
     for y in range(6, 22):
         for x in range(5, 57):
             if (x - 5) % 12 == 0 or (y - 6) % 7 == 0:
-                cv.set(x, y, C("stone", 3))
+                cv.set(x, y, C("steel", 3))
             else:
-                cv.set(x, y, C("stone", 4 if (x + y * 3) % 5 != 0 else 5))
+                cv.set(x, y, C("steel", 4 if (x + y * 3) % 5 != 0 else 5))
 
     # Bright 3/4 clinic roof skylight (x=8..31, y=7..18)
-    cv.rect(9, 8, 32, 19, C("stone", 2))
+    cv.rect(9, 8, 32, 19, C("steel", 2))
     cv.frame(8, 7, 31, 18, C("steel", 2))
     cv.frame(9, 8, 30, 17, C("coolwhite", 5))
     for y in range(9, 17):
@@ -764,7 +764,7 @@ def build_kr_vet() -> Canvas:
                     cv.set(x, y, C("glass", 3))
 
     # Rotary turbine vent & clinic HVAC AC condenser (x=36..55, y=6..15)
-    cv.rect(37, 12, 43, 15, C("stone", 2))
+    cv.rect(37, 12, 43, 15, C("steel", 2))
     cv.rect(37, 10, 41, 14, C("steel", 3))
     cv.rect(36, 7, 42, 10, C("steel", 4))
     cv.hline(37, 41, 6, C("steel", 6))
@@ -773,87 +773,87 @@ def build_kr_vet() -> Canvas:
     cv.vline(41, 7, 10, C("steel", 5))
     draw_ac_unit(cv, 46, 7, 9, 7)
 
-    # Front parapet cornice in cream limestone & sage-teal (y=22..25)
-    cv.rect(1, 22, 60, 25, C("stone", 0))
-    cv.hline(2, 59, 22, C("cream", 6))
-    cv.hline(2, 59, 23, C("cream", 5))
-    cv.hline(2, 59, 24, C("midori", 4))
-    cv.hline(2, 59, 25, C("stone", 2))
+    # Front parapet cornice in clinical white porcelain & mint-teal (y=22..25)
+    cv.rect(1, 22, 60, 25, C("kuro", 1))
+    cv.hline(2, 59, 22, C("white", 6))
+    cv.hline(2, 59, 23, C("coolwhite", 4))
+    cv.hline(2, 59, 24, C("teal", 4))
+    cv.hline(2, 59, 25, C("kuro", 2))
 
-    # --- 2F CREAM LIMESTONE & SAGE-TEAL FACADE (y=26..53) ---
+    # --- 2F CLINICAL COOL-WHITE PORCELAIN & MINT-TEAL FACADE (y=26..53) ---
     for y in range(26, 54):
         course = (y - 26) // 6
         for x in range(2, 60):
             if (y - 26) % 6 == 0:
-                cv.set(x, y, C("cream", 3))
+                cv.set(x, y, C("coolwhite", 2))
             elif (x + course * 5) % 11 == 0:
-                cv.set(x, y, C("cream", 4))
+                cv.set(x, y, C("coolwhite", 3))
             else:
-                cv.set(x, y, C("cream", 5 if x < 48 else 4))
-    cv.vline(2, 26, 53, C("stone", 0))
-    cv.vline(59, 26, 53, C("stone", 0))
+                cv.set(x, y, C("coolwhite", 4 if x < 48 else 3))
+    cv.vline(2, 26, 53, C("kuro", 1))
+    cv.vline(59, 26, 53, C("kuro", 1))
     for qy in range(27, 52, 6):
-        cv.rect(3, qy, 5, qy + 3, C("cream", 6))
-        cv.rect(56, qy, 58, qy + 3, C("stone", 5))
+        cv.rect(3, qy, 5, qy + 3, C("coolwhite", 5))
+        cv.rect(56, qy, 58, qy + 3, C("steel", 5))
 
     # Two welcoming 2F grooming / inpatient windows (x=8..28, x=34..54, y=28..48)
     for idx, (wx0, wx1) in enumerate(((8, 28), (34, 54))):
-        cv.rect(wx0 - 1, 27, wx1 + 1, 28, C("midori", 4))
-        cv.hline(wx0 - 1, wx1 + 1, 27, C("midori", 6))
-        cv.frame(wx0, 28, wx1, 48, C("midori", 1))
+        cv.rect(wx0 - 1, 27, wx1 + 1, 28, C("teal", 4))
+        cv.hline(wx0 - 1, wx1 + 1, 27, C("teal", 5))
+        cv.frame(wx0, 28, wx1, 48, C("teal", 1))
         cv.frame(wx0 + 1, 29, wx1 - 1, 47, C("teal", 4))
 
         ix0, ix1 = wx0 + 2, wx1 - 2
-        cv.rect(ix0, 30, ix1, 46, C("cream", 6))
+        cv.rect(ix0, 30, ix1, 46, C("coolwhite", 5))
         mid_x = (ix0 + ix1) // 2
-        cv.hline(mid_x - 2, mid_x + 2, 30, C("yellow", 5))
-        cv.hline(mid_x - 1, mid_x + 1, 31, C("yellow", 4))
+        cv.hline(mid_x - 2, mid_x + 2, 30, C("white", 6))
+        cv.hline(mid_x - 1, mid_x + 1, 31, C("glass", 6))
 
         for cy in range(30, 46):
             w_curt = 3 if cy < 38 else 2
-            cv.hline(ix0, ix0 + w_curt - 1, cy, C("kinari", 4 if cy % 2 == 0 else 5))
-            cv.hline(ix1 - w_curt + 1, ix1, cy, C("kinari", 3 if cy % 2 == 0 else 4))
+            cv.hline(ix0, ix0 + w_curt - 1, cy, C("coolwhite", 3 if cy % 2 == 0 else 4))
+            cv.hline(ix1 - w_curt + 1, ix1, cy, C("coolwhite", 2 if cy % 2 == 0 else 3))
         cv.hline(ix0, ix0 + 2, 39, C("teal", 4))
         cv.hline(ix1 - 2, ix1, 39, C("teal", 4))
 
         if idx == 0:
-            cv.rect(mid_x - 4, 43, mid_x + 4, 46, C("coolwhite", 4))
+            cv.rect(mid_x - 4, 43, mid_x + 4, 46, C("steel", 5))
             cv.hline(mid_x - 4, mid_x + 4, 43, C("white", 6))
-            cv.rect(mid_x - 1, 40, mid_x + 1, 42, C("cedar", 4))
-            cv.rect(mid_x, 38, mid_x + 2, 40, C("cedar", 5))
-            cv.set(mid_x - 1, 38, C("wood", 3))
+            cv.rect(mid_x - 1, 40, mid_x + 1, 42, C("white", 5))
+            cv.rect(mid_x, 38, mid_x + 2, 40, C("white", 6))
+            cv.set(mid_x - 1, 38, C("kuro", 3))
             cv.set(mid_x + 2, 39, C("kuro", 1))
         else:
-            cv.hline(ix0 + 3, ix1 - 3, 38, C("cedar", 4))
+            cv.hline(ix0 + 3, ix1 - 3, 38, C("steel", 4))
             cv.rect(mid_x - 3, 36, mid_x - 2, 37, C("teal", 4))
             cv.rect(mid_x + 1, 36, mid_x + 2, 37, C("pink", 4))
             cv.rect(mid_x - 3, 43, mid_x + 3, 46, C("teal", 4))
             cv.rect(mid_x - 1, 41, mid_x + 1, 43, C("white", 6))
 
-        cv.vline(mid_x, 29, 47, C("midori", 2))
+        cv.vline(mid_x, 29, 47, C("teal", 2))
 
-        # Limestone sill + potted herbs (y=49..52)
-        cv.rect(wx0 - 1, 49, wx1 + 1, 50, C("stone", 6))
-        cv.hline(wx0 - 1, wx1 + 1, 51, C("cream", 3))
+        # Silver-stone sill + potted herbs (y=49..52)
+        cv.rect(wx0 - 1, 49, wx1 + 1, 50, C("coolwhite", 5))
+        cv.hline(wx0 - 1, wx1 + 1, 51, C("steel", 3))
         for px in (wx0 + 4, mid_x, wx1 - 4):
-            cv.rect(px - 1, 48, px + 1, 49, C("brick", 4))
+            cv.rect(px - 1, 48, px + 1, 49, C("pink", 3))
             draw_foliage_cluster(cv, px, 46, 2, 1, mint=True)
 
-    # --- BOLD 14px FRAMED SAGE-GREEN FASCIA: "동물병원" + PAW/CROSS (y=54..67) ---
-    cv.hline(2, 59, 53, C("stone", 6))
+    # --- BOLD 14px FRAMED TEAL-MINT FASCIA: "동물병원" + PAW/CROSS (y=54..67) ---
+    cv.hline(2, 59, 53, C("coolwhite", 5))
     sign_clip = draw_framed_fascia_14(
         cv,
         x0=2,
         y0=54,
         x1=59,
-        outer_col=C("midori", 0),
-        trim_hi=C("cream", 5),
-        trim_lo=C("midori", 5),
-        bg_main=C("midori", 2),
-        bg_top_sheen=C("midori", 3),
+        outer_col=C("teal", 0),
+        trim_hi=C("coolwhite", 5),
+        trim_lo=C("teal", 5),
+        bg_main=C("teal", 2),
+        bg_top_sheen=C("teal", 3),
     )
 
-    # Cute 11w x 10h cream paw-print with centered green veterinary cross (x=4..14, y=56..65)
+    # Cute 11w x 10h white paw-print with centered green veterinary cross (x=4..14, y=56..65)
     paw_cross_rows = (
         "00011011000",
         "00011011000",
@@ -870,82 +870,82 @@ def build_kr_vet() -> Canvas:
         4,
         56,
         paw_cross_rows,
-        fg=C("cream", 6),
-        sub=C("green", 3),
-        shadow=C("midori", 0),
+        fg=C("white", 6),
+        sub=C("green", 4),
+        shadow=C("teal", 0),
         clip_box=sign_clip,
     )
-    cv.set(9, 62, C("green", 4))
+    cv.set(9, 62, C("green", 5))
 
     # Crisp 9w x 10h Hangul "동물병원" + 1px drop shadow (x=17..55, y=55..65)
     cv.text_hangul_10(
         17,
         55,
         ("동", "물", "병", "원"),
-        fg=C("cream", 6),
-        sub=C("cream", 3),
-        shadow=C("midori", 0),
+        fg=C("white", 6),
+        sub=C("coolwhite", 3),
+        shadow=C("teal", 0),
         gap=1,
         clip_box=sign_clip,
     )
 
-    # --- SOFT SAGE-TEAL & CREAM TRIM AWNING (y=68..72) ---
+    # --- CRISP TEAL & COOL-WHITE STRIPED AWNING (y=68..72) ---
     for y in range(68, 72):
         for x in range(2, 60):
             stripe = ((x - 2) // 4) % 2 == 0
             if y == 71:
                 if (x % 2) == 0:
-                    cv.set(x, y, C("teal", 4) if stripe else C("cream", 5))
+                    cv.set(x, y, C("teal", 4) if stripe else C("coolwhite", 5))
                 else:
-                    cv.set(x, y, C("midori", 1))
+                    cv.set(x, y, C("teal", 1))
             else:
-                cv.set(x, y, C("teal", 3 if y == 70 else 4) if stripe else C("cream", 6 if y == 68 else 5))
-    cv.hline(2, 59, 72, C("stone", 2))
+                cv.set(x, y, C("teal", 3 if y == 70 else 4) if stripe else C("coolwhite", 5 if y == 68 else 4))
+    cv.hline(2, 59, 72, C("kuro", 2))
 
-    # --- 1F SUNLIT RECEPTION & DOUBLE GLASS DOORS AT x=16..47 (y=73..95) ---
-    cv.rect(2, 73, 59, 93, C("cream", 5))
-    cv.vline(2, 73, 94, C("stone", 0))
-    cv.vline(59, 73, 94, C("stone", 0))
-    cv.vline(3, 73, 92, C("cream", 6))
-    cv.vline(58, 73, 92, C("cream", 4))
+    # --- 1F CLINICAL WHITE RECEPTION & DOUBLE GLASS DOORS AT x=16..47 (y=73..95) ---
+    cv.rect(2, 73, 59, 93, C("coolwhite", 4))
+    cv.vline(2, 73, 94, C("kuro", 1))
+    cv.vline(59, 73, 94, C("kuro", 1))
+    cv.vline(3, 73, 92, C("coolwhite", 5))
+    cv.vline(58, 73, 92, C("coolwhite", 3))
 
-    # Left sunlit reception window (x=4..15, y=75..90)
-    cv.frame(4, 75, 15, 90, C("midori", 1))
-    cv.frame(5, 76, 14, 89, C("midori", 4))
-    cv.rect(6, 77, 13, 88, C("cream", 6))
-    cv.hline(7, 12, 77, C("yellow", 5))
-    cv.rect(6, 85, 13, 88, C("wood", 5))
-    cv.hline(6, 13, 85, C("cedar", 6))
+    # Left reception window (x=4..15, y=75..90)
+    cv.frame(4, 75, 15, 90, C("teal", 1))
+    cv.frame(5, 76, 14, 89, C("teal", 4))
+    cv.rect(6, 77, 13, 88, C("coolwhite", 5))
+    cv.hline(7, 12, 77, C("white", 6))
+    cv.rect(6, 85, 13, 88, C("steel", 4))
+    cv.hline(6, 13, 85, C("white", 6))
     cv.rect(8, 81, 12, 84, C("teal", 4))
     cv.hline(9, 11, 80, C("teal", 2))
     cv.rect(10, 82, 11, 83, C("kuro", 1))
-    cv.hline(8, 12, 83, C("cream", 5))
+    cv.hline(8, 12, 83, C("coolwhite", 5))
 
     # Right waiting-room window (x=48..57, y=75..90)
-    cv.frame(48, 75, 57, 90, C("midori", 1))
-    cv.frame(49, 76, 56, 89, C("midori", 4))
-    cv.rect(50, 77, 55, 88, C("cream", 6))
-    cv.hline(51, 54, 77, C("yellow", 5))
-    cv.vline(54, 80, 87, C("cedar", 4))
-    cv.hline(52, 55, 80, C("cedar", 5))
-    cv.hline(53, 55, 83, C("cedar", 5))
+    cv.frame(48, 75, 57, 90, C("teal", 1))
+    cv.frame(49, 76, 56, 89, C("teal", 4))
+    cv.rect(50, 77, 55, 88, C("coolwhite", 5))
+    cv.hline(51, 54, 77, C("white", 6))
+    cv.vline(54, 80, 87, C("steel", 4))
+    cv.hline(52, 55, 80, C("coolwhite", 4))
+    cv.hline(53, 55, 83, C("coolwhite", 4))
     cv.rect(50, 86, 53, 88, C("teal", 3))
 
     # Potted sage shrub on right sidewalk (x=51..57, y=87..94 — outside x=16..47 door!)
     draw_foliage_cluster(cv, 54, 88, 3, 2, mint=False)
-    cv.rect(52, 91, 56, 94, C("brick", 4))
-    cv.hline(51, 57, 90, C("brick", 5))
+    cv.rect(52, 91, 56, 94, C("steel", 4))
+    cv.hline(51, 57, 90, C("coolwhite", 5))
 
     # Centered double glass entrance spanning door_dx=1, door_w=2 (x=16..47, y=74..95)
-    cv.rect(16, 74, 47, 94, C("midori", 3))
-    cv.frame(16, 74, 47, 94, C("midori", 0))
+    cv.rect(16, 74, 47, 94, C("teal", 3))
+    cv.frame(16, 74, 47, 94, C("teal", 0))
     cv.hline(17, 46, 74, C("teal", 5))
-    cv.rect(18, 75, 45, 77, C("cream", 6))
-    cv.hline(20, 43, 76, C("yellow", 5))
+    cv.rect(18, 75, 45, 77, C("coolwhite", 5))
+    cv.hline(20, 43, 76, C("white", 6))
 
-    cv.rect(18, 78, 45, 93, C("midori", 1))
-    cv.frame(19, 78, 31, 92, C("cream", 5))
-    cv.frame(32, 78, 44, 92, C("cream", 5))
+    cv.rect(18, 78, 45, 93, C("teal", 1))
+    cv.frame(19, 78, 31, 92, C("coolwhite", 5))
+    cv.frame(32, 78, 44, 92, C("coolwhite", 5))
     for lx0, lx1 in ((20, 30), (33, 43)):
         for y in range(79, 90):
             for x in range(lx0, lx1 + 1):
@@ -955,20 +955,20 @@ def build_kr_vet() -> Canvas:
                 elif y < 85:
                     cv.set(x, y, C("glass", 4))
                 else:
-                    cv.set(x, y, C("cream", 5) if (x + y) % 2 == 0 else C("glass", 5))
+                    cv.set(x, y, C("coolwhite", 4) if (x + y) % 2 == 0 else C("glass", 5))
         cv.rect(lx0, 90, lx1, 91, C("teal", 4))
-    cv.vline(29, 83, 87, C("yellow", 4))
-    cv.vline(34, 83, 87, C("yellow", 4))
+    cv.vline(29, 83, 87, C("white", 6))
+    cv.vline(34, 83, 87, C("white", 6))
 
-    # Limestone base plinth & recessed entrance step (y=92..95)
-    cv.rect(2, 92, 15, 94, C("stone", 5))
-    cv.rect(48, 92, 50, 94, C("stone", 5))
+    # Granite base plinth & recessed entrance step (y=92..95)
+    cv.rect(2, 92, 15, 94, C("steel", 4))
+    cv.rect(48, 92, 50, 94, C("steel", 4))
     cv.rect(19, 92, 44, 93, C("teal", 2))
-    cv.hline(22, 41, 92, C("midori", 5))
-    cv.rect(16, 94, 47, 95, C("cream", 5))
-    cv.hline(17, 46, 94, C("cream", 6))
-    cv.hline(2, 15, 95, C("stone", 2))
-    cv.hline(48, 60, 95, C("stone", 2))
+    cv.hline(22, 41, 92, C("teal", 5))
+    cv.rect(16, 94, 47, 95, C("coolwhite", 4))
+    cv.hline(17, 46, 94, C("coolwhite", 5))
+    cv.hline(2, 15, 95, C("kuro", 2))
+    cv.hline(48, 60, 95, C("kuro", 2))
 
     return cv
 
@@ -980,67 +980,67 @@ def build_kr_bookcafe() -> Canvas:
     cv = Canvas(80, 112)
 
     # Right 3/4 building shadow strip
-    cv.rect(76, 5, 77, 109, C("brick", 0))
-    cv.vline(76, 6, 108, C("brick", 1))
+    cv.rect(76, 5, 77, 109, C("kawara", 0))
+    cv.vline(76, 6, 108, C("kawara", 1))
 
-    # --- 3/4 WOODEN ROOFTOP PERGOLA TERRACE (y=0..23) ---
-    cv.frame(3, 3, 75, 23, C("brick", 0))
-    cv.hline(4, 74, 3, C("stone", 5))
-    cv.hline(4, 74, 4, C("brick", 3))
-    cv.rect(4, 4, 5, 22, C("stone", 5))
-    cv.rect(73, 4, 74, 22, C("stone", 4))
+    # --- 3/4 SLATE & STEEL ROOFTOP PERGOLA TERRACE (y=0..23) ---
+    cv.frame(3, 3, 75, 23, C("kawara", 0))
+    cv.hline(4, 74, 3, C("coolwhite", 4))
+    cv.hline(4, 74, 4, C("kawara", 4))
+    cv.rect(4, 4, 5, 22, C("coolwhite", 4))
+    cv.rect(73, 4, 74, 22, C("kawara", 5))
 
-    # Warm walnut/cedar rooftop deck planks (y=5..22)
+    # Cool blue-slate terrace pavers (y=5..22)
     for y in range(5, 23):
         plank_row = (y - 5) // 3
         for x in range(6, 73):
             if (y - 5) % 3 == 0:
-                cv.set(x, y, C("wood", 2))
+                cv.set(x, y, C("kawara", 2))
             elif (x + plank_row * 5) % 13 == 0:
-                cv.set(x, y, C("wood", 3))
+                cv.set(x, y, C("kawara", 3))
             else:
                 sh = 4 if (x + plank_row * 3) % 5 != 0 else 5
-                cv.set(x, y, C("cedar", sh - 1))
+                cv.set(x, y, C("kawara", sh))
 
-    # Brick rooftop stair bulkhead on top-left (x=5..20, y=0..15)
-    cv.rect(7, 3, 22, 16, C("wood", 1))
-    cv.rect(4, 0, 21, 2, C("stone", 5))
-    cv.frame(4, 0, 21, 2, C("brick", 0))
-    cv.hline(5, 20, 0, C("stone", 6))
+    # Slate rooftop stair bulkhead on top-left (x=5..20, y=0..15)
+    cv.rect(7, 3, 22, 16, C("kawara", 1))
+    cv.rect(4, 0, 21, 2, C("coolwhite", 4))
+    cv.frame(4, 0, 21, 2, C("kawara", 0))
+    cv.hline(5, 20, 0, C("coolwhite", 5))
     for y in range(3, 15):
         for x in range(5, 20):
             if y % 3 == 0:
-                cv.set(x, y, C("brick", 2))
+                cv.set(x, y, C("kawara", 2))
             else:
-                cv.set(x, y, C("brick", 4 if (x + y * 3) % 5 != 0 else 3))
-    cv.frame(5, 2, 20, 15, C("brick", 0))
-    cv.rect(11, 5, 16, 14, C("darkwood", 3))
-    cv.frame(11, 5, 16, 14, C("darkwood", 0))
-    cv.set(15, 10, C("yellow", 4))
-    cv.set(8, 6, C("yellow", 5))
-    cv.set(8, 7, C("orange", 4))
+                cv.set(x, y, C("kawara", 4 if (x + y * 3) % 5 != 0 else 3))
+    cv.frame(5, 2, 20, 15, C("kawara", 0))
+    cv.rect(11, 5, 16, 14, C("steel", 3))
+    cv.frame(11, 5, 16, 14, C("kuro", 1))
+    cv.set(15, 10, C("white", 6))
+    cv.set(8, 6, C("white", 6))
+    cv.set(8, 7, C("glass", 5))
 
-    # 3/4 wooden pergola posts, overhead rafters & warm string lights (x=22..72, y=1..14)
-    cv.hline(22, 72, 2, C("wood", 5))
-    cv.hline(22, 72, 3, C("darkwood", 2))
-    cv.hline(24, 71, 7, C("wood", 4))
+    # 3/4 dark-steel pergola posts, overhead rafters & moonlight string bulbs (x=22..72, y=1..14)
+    cv.hline(22, 72, 2, C("steel", 4))
+    cv.hline(22, 72, 3, C("kuro", 2))
+    cv.hline(24, 71, 7, C("steel", 3))
     for rx in range(25, 71, 4):
-        cv.vline(rx, 1, 8, C("cedar", 4))
-        cv.set(rx + 1, 8, C("wood", 1))
+        cv.vline(rx, 1, 8, C("steel", 4))
+        cv.set(rx + 1, 8, C("kuro", 1))
     for px in (23, 47, 71):
-        cv.vline(px, 2, 14, C("darkwood", 1))
-        cv.vline(px + 1, 2, 14, C("wood", 4))
+        cv.vline(px, 2, 14, C("kuro", 1))
+        cv.vline(px + 1, 2, 14, C("steel", 4))
     for lx in range(27, 70, 6):
-        cv.set(lx, 5, C("yellow", 5))
-        cv.set(lx, 6, C("orange", 4))
+        cv.set(lx, 5, C("white", 6))
+        cv.set(lx, 6, C("glass", 6))
 
-    # Cozy rooftop cafe bistro table & chairs (x=50..63, y=11..19)
-    cv.rect(50, 13, 52, 17, C("darkwood", 2))
-    cv.rect(61, 13, 63, 17, C("darkwood", 2))
-    cv.rect(53, 12, 60, 15, C("cream", 5))
-    cv.hline(54, 59, 12, C("cream", 6))
+    # Rooftop cafe bistro table & chairs (x=50..63, y=11..19)
+    cv.rect(50, 13, 52, 17, C("kuro", 2))
+    cv.rect(61, 13, 63, 17, C("kuro", 2))
+    cv.rect(53, 12, 60, 15, C("coolwhite", 4))
+    cv.hline(54, 59, 12, C("white", 6))
     cv.vline(56, 16, 18, C("kuro", 1))
-    cv.set(55, 13, C("brick", 4))
+    cv.set(55, 13, C("blue", 4))
     cv.set(58, 13, C("white", 6))
 
     # Wrought-iron front terrace railing & potted shrubs (y=17..22)
@@ -1048,110 +1048,110 @@ def build_kr_bookcafe() -> Canvas:
     for rx in range(7, 72, 3):
         cv.vline(rx, 19, 22, C("kuro", 1))
     for bx0, bx1 in ((8, 19), (26, 39), (64, 72)):
-        cv.rect(bx0, 19, bx1, 22, C("wood", 3))
-        cv.hline(bx0, bx1, 19, C("cedar", 4))
+        cv.rect(bx0, 19, bx1, 22, C("steel", 3))
+        cv.hline(bx0, bx1, 19, C("coolwhite", 4))
         for fx in range(bx0 + 1, bx1, 3):
             draw_foliage_cluster(cv, fx + 1, 17, 2, 1, mint=False)
 
-    # Molded stone & walnut cornice (y=24..26)
-    cv.rect(2, 24, 76, 26, C("brick", 0))
-    cv.hline(3, 75, 24, C("stone", 6))
+    # Molded silver-granite & slate cornice (y=24..26)
+    cv.rect(2, 24, 76, 26, C("kawara", 0))
+    cv.hline(3, 75, 24, C("coolwhite", 5))
     for x in range(3, 76):
-        cv.set(x, 25, C("wood", 3) if x % 2 == 0 else C("stone", 4))
-    cv.hline(3, 75, 26, C("brick", 1))
+        cv.set(x, 25, C("kawara", 3) if x % 2 == 0 else C("coolwhite", 3))
+    cv.hline(3, 75, 26, C("kawara", 1))
 
-    # --- 3F & 2F STAGGERED RED-BRICK FACADE (y=27..88) ---
+    # --- 3F & 2F STAGGERED BLUE-SLATE ASHLAR FACADE (y=27..88) ---
     for y in range(27, 89):
         course = (y - 27) // 3
         is_mortar_h = (y - 27) % 3 == 0
         for x in range(3, 76):
             if is_mortar_h:
-                cv.set(x, y, C("brick", 2 if (x + course * 2) % 3 != 0 else 1))
+                cv.set(x, y, C("kawara", 2 if (x + course * 2) % 3 != 0 else 1))
             elif (x + (course % 2) * 3) % 6 == 0:
-                cv.set(x, y, C("brick", 2))
+                cv.set(x, y, C("kawara", 2))
             else:
                 v = (x * 5 + course * 7) % 11
                 sh = 5 if (v == 0 and x < 55) else (3 if v in (1, 2) else 4)
-                cv.set(x, y, C("brick", sh))
-    cv.vline(3, 27, 109, C("brick", 0))
-    cv.vline(75, 27, 109, C("brick", 0))
+                cv.set(x, y, C("kawara", sh))
+    cv.vline(3, 27, 109, C("kawara", 0))
+    cv.vline(75, 27, 109, C("kawara", 0))
 
-    # Warm limestone corner quoins
+    # Silver-granite corner quoins
     for qy in range(28, 72, 6):
-        cv.rect(4, qy, 6, qy + 3, C("stone", 5))
-        cv.rect(72, qy, 74, qy + 3, C("stone", 4))
+        cv.rect(4, qy, 6, qy + 3, C("coolwhite", 4))
+        cv.rect(72, qy, 74, qy + 3, C("coolwhite", 3))
 
-    # Stone belt-course between 3F and 2F (y=50..51)
-    cv.hline(3, 75, 50, C("stone", 5))
-    cv.hline(3, 75, 51, C("brick", 1))
+    # Silver-granite belt-course between 3F and 2F (y=50..51)
+    cv.hline(3, 75, 50, C("coolwhite", 4))
+    cv.hline(3, 75, 51, C("kawara", 1))
 
     def draw_book_window(wx0: int, wy0: int, wx1: int, wy1: int, floor_idx: int) -> None:
-        cv.hline(wx0 - 1, wx1 + 1, wy0 - 1, C("stone", 5))
-        cv.rect(wx0 - 1, wy1 + 1, wx1 + 1, wy1 + 2, C("stone", 5))
-        cv.hline(wx0 - 1, wx1 + 1, wy1 + 1, C("stone", 6))
-        cv.frame(wx0, wy0, wx1, wy1, C("darkwood", 0))
-        cv.frame(wx0 + 1, wy0 + 1, wx1 - 1, wy1 - 1, C("wood", 3))
+        cv.hline(wx0 - 1, wx1 + 1, wy0 - 1, C("coolwhite", 4))
+        cv.rect(wx0 - 1, wy1 + 1, wx1 + 1, wy1 + 2, C("coolwhite", 4))
+        cv.hline(wx0 - 1, wx1 + 1, wy1 + 1, C("coolwhite", 5))
+        cv.frame(wx0, wy0, wx1, wy1, C("kuro", 0))
+        cv.frame(wx0 + 1, wy0 + 1, wx1 - 1, wy1 - 1, C("steel", 4))
 
         ix0, iy0, ix1, iy1 = wx0 + 2, wy0 + 2, wx1 - 2, wy1 - 2
-        cv.rect(ix0, iy0, ix1, iy1, C("orange", 4))
-        cv.rect(ix0, iy0, ix1, iy0 + 2, C("yellow", 5))
+        cv.rect(ix0, iy0, ix1, iy1, C("coolwhite", 4))
+        cv.rect(ix0, iy0, ix1, iy0 + 2, C("white", 6))
 
         spine_cols = (
-            C("yellow", 5),
+            C("blue", 4),
             C("red", 3),
-            C("cream", 6),
+            C("coolwhite", 5),
             C("teal", 3),
-            C("orange", 5),
-            C("cedar", 5),
+            C("navy", 4),
+            C("pink", 3),
             C("blue", 3),
-            C("yellow", 4),
+            C("green", 3),
         )
         for sy in range(iy0 + 3, iy1, 4):
-            cv.hline(ix0, ix1, sy, C("wood", 2))
+            cv.hline(ix0, ix1, sy, C("kuro", 3))
             for sx in range(ix0, ix1 + 1):
                 if sy + 2 <= iy1:
                     col = spine_cols[(sx * 3 + sy * 5 + floor_idx) % len(spine_cols)]
                     cv.vline(sx, sy + 1, min(iy1, sy + 2), col)
 
         mx = (ix0 + ix1) // 2
-        cv.hline(mx - 1, mx + 1, iy1 - 2, C("yellow", 5))
-        cv.set(mx, iy1 - 3, C("cream", 6))
-        cv.set(ix0, iy0, C("white", 6))
+        cv.hline(mx - 1, mx + 1, iy1 - 2, C("white", 6))
+        cv.set(mx, iy1 - 3, C("glass", 6))
+        cv.set(ix0, iy0, C("glass", 6))
 
-        cv.vline(mx, wy0 + 1, wy1 - 1, C("darkwood", 1))
-        cv.hline(wx0 + 1, wx1 - 1, wy0 + 6, C("darkwood", 1))
+        cv.vline(mx, wy0 + 1, wy1 - 1, C("kuro", 1))
+        cv.hline(wx0 + 1, wx1 - 1, wy0 + 6, C("kuro", 1))
 
     # 3F & 2F tall mullioned bookshelf windows
     for wx0, wx1 in ((10, 25), (32, 47), (54, 69)):
         draw_book_window(wx0, 29, wx1, 47, floor_idx=3)
         draw_book_window(wx0, 54, wx1, 71, floor_idx=2)
 
-    # --- BOLD 14px WALNUT-AND-BRASS FASCIA: "별숲서점" + OPEN BOOK (y=75..88) ---
-    cv.hline(7, 71, 74, C("brick", 1))
+    # --- BOLD 14px MIDNIGHT-NAVY & SILVER FASCIA: "별숲서점" + OPEN BOOK (y=75..88) ---
+    cv.hline(7, 71, 74, C("kawara", 1))
     sign_clip = draw_framed_fascia_14(
         cv,
         x0=7,
         y0=75,
         x1=71,
-        outer_col=C("darkwood", 0),
-        trim_hi=C("yellow", 4),
-        trim_lo=C("yellow", 2),
-        bg_main=C("darkwood", 1),
-        bg_top_sheen=C("darkwood", 2),
+        outer_col=C("navy", 0),
+        trim_hi=C("coolwhite", 5),
+        trim_lo=C("steel", 4),
+        bg_main=C("navy", 1),
+        bg_top_sheen=C("navy", 2),
     )
-    # Brass corner rivets inside signboard panel
+    # Brushed-chrome corner rivets inside signboard panel
     for rx in (10, 68):
-        cv.set(rx, 78, C("yellow", 5))
-        cv.set(rx, 85, C("yellow", 4))
+        cv.set(rx, 78, C("white", 6))
+        cv.set(rx, 85, C("coolwhite", 4))
 
-    # Flanking warm brass wall sconces on outer brick piers (x=5 & x=73, y=79..84)
+    # Flanking cool-white wall sconces on outer slate piers (x=5 & x=73, y=79..84)
     for sx in (5, 73):
-        cv.set(sx, 79, C("yellow", 5))
-        cv.rect(sx - 1, 80, sx + 1, 82, C("cream", 6))
-        cv.hline(sx - 1, sx + 1, 79, C("darkwood", 1))
-        cv.vline(sx, 83, 84, C("yellow", 3))
+        cv.set(sx, 79, C("white", 6))
+        cv.rect(sx - 1, 80, sx + 1, 82, C("coolwhite", 5))
+        cv.hline(sx - 1, sx + 1, 79, C("kuro", 1))
+        cv.vline(sx, 83, 84, C("steel", 4))
 
-    # Crisp 11w x 9h open-book + star emblem in cream & brass (x=12..22, y=77..85)
+    # Crisp 11w x 9h open-book + star emblem in white & cyan (x=12..22, y=77..85)
     open_book_rows = (
         "00000100000",
         "01110001110",
@@ -1167,110 +1167,110 @@ def build_kr_bookcafe() -> Canvas:
         12,
         77,
         open_book_rows,
-        fg=C("cream", 6),
-        sub=C("cream", 3),
-        shadow=C("darkwood", 0),
+        fg=C("white", 6),
+        sub=C("coolwhite", 3),
+        shadow=C("navy", 0),
         clip_box=sign_clip,
     )
-    cv.set(17, 77, C("yellow", 5))  # tiny golden star above open book
-    cv.vline(17, 79, 84, C("yellow", 4))  # brass center book spine
-    cv.set(17, 85, C("red", 3))  # crimson bookmark ribbon tip
+    cv.set(17, 77, C("glass", 6))  # bright silver-blue star above open book
+    cv.vline(17, 79, 84, C("blue", 4))
+    cv.set(17, 85, C("red", 4))  # crimson bookmark ribbon tip
 
     # Crisp 9w x 10h Hangul "별숲서점" + 1px drop shadow (x=26..64, y=76..86)
     cv.text_hangul_10(
         26,
         76,
         ("별", "숲", "서", "점"),
-        fg=C("cream", 6),
-        sub=C("cream", 3),
-        shadow=C("darkwood", 0),
+        fg=C("white", 6),
+        sub=C("coolwhite", 3),
+        shadow=C("navy", 0),
         gap=1,
         clip_box=sign_clip,
     )
 
-    # --- 1F WALNUT BAY WINDOWS & WOOD-FRAMED GLASS DOOR AT x=32..47 (y=89..111) ---
-    cv.rect(3, 89, 75, 90, C("darkwood", 1))
-    cv.hline(4, 74, 89, C("wood", 5))
-    cv.hline(4, 74, 90, C("wood", 3))
+    # --- 1F CHARCOAL-STEEL BAY WINDOWS & GLASS DOOR AT x=32..47 (y=89..111) ---
+    cv.rect(3, 89, 75, 90, C("kuro", 1))
+    cv.hline(4, 74, 89, C("steel", 5))
+    cv.hline(4, 74, 90, C("kuro", 3))
 
-    cv.rect(3, 91, 75, 109, C("wood", 2))
-    cv.vline(3, 91, 110, C("darkwood", 0))
-    cv.vline(75, 91, 110, C("darkwood", 0))
-    cv.vline(4, 91, 108, C("wood", 4))
-    cv.vline(74, 91, 108, C("wood", 3))
+    cv.rect(3, 91, 75, 109, C("kuro", 2))
+    cv.vline(3, 91, 110, C("kuro", 0))
+    cv.vline(75, 91, 110, C("kuro", 0))
+    cv.vline(4, 91, 108, C("kuro", 4))
+    cv.vline(74, 91, 108, C("kuro", 3))
 
     # Left featured book display bay window (x=6..30, y=92..105)
-    cv.frame(6, 92, 30, 105, C("darkwood", 0))
-    cv.frame(7, 93, 29, 104, C("cedar", 4))
-    cv.rect(8, 94, 28, 103, C("cream", 5))
-    cv.hline(9, 27, 94, C("yellow", 5))
-    cv.hline(8, 28, 101, C("wood", 4))
+    cv.frame(6, 92, 30, 105, C("kuro", 0))
+    cv.frame(7, 93, 29, 104, C("steel", 4))
+    cv.rect(8, 94, 28, 103, C("coolwhite", 5))
+    cv.hline(9, 27, 94, C("white", 6))
+    cv.hline(8, 28, 101, C("steel", 4))
     cv.rect(10, 97, 13, 100, C("red", 3))
-    cv.set(11, 98, C("cream", 6))
+    cv.set(11, 98, C("white", 6))
     cv.rect(16, 96, 19, 100, C("teal", 3))
-    cv.hline(17, 18, 97, C("yellow", 5))
+    cv.hline(17, 18, 97, C("white", 6))
     cv.rect(22, 97, 25, 100, C("blue", 3))
     cv.set(23, 98, C("white", 6))
-    cv.vline(18, 93, 104, C("darkwood", 2))
-    cv.rect(6, 106, 30, 109, C("darkwood", 3))
-    cv.frame(8, 107, 17, 108, C("wood", 4))
-    cv.frame(19, 107, 28, 108, C("wood", 4))
+    cv.vline(18, 93, 104, C("kuro", 2))
+    cv.rect(6, 106, 30, 109, C("kuro", 3))
+    cv.frame(8, 107, 17, 108, C("steel", 4))
+    cv.frame(19, 107, 28, 108, C("steel", 4))
 
-    # Right roastery cafe bay window (x=49..73, y=92..105)
-    cv.frame(49, 92, 73, 105, C("darkwood", 0))
-    cv.frame(50, 93, 72, 104, C("cedar", 4))
-    cv.rect(51, 94, 71, 103, C("cream", 5))
-    cv.hline(52, 70, 94, C("yellow", 5))
-    cv.vline(61, 94, 96, C("darkwood", 2))
-    cv.hline(60, 62, 97, C("orange", 4))
-    cv.set(61, 98, C("yellow", 5))
-    cv.rect(52, 100, 70, 103, C("wood", 4))
-    cv.rect(55, 98, 58, 100, C("steel", 4))
-    cv.rect(65, 98, 67, 100, C("orange", 4))
-    cv.vline(61, 93, 104, C("darkwood", 2))
-    cv.rect(49, 106, 73, 109, C("darkwood", 3))
-    cv.frame(57, 107, 67, 108, C("wood", 4))
+    # Right reading cafe bay window (x=49..73, y=92..105)
+    cv.frame(49, 92, 73, 105, C("kuro", 0))
+    cv.frame(50, 93, 72, 104, C("steel", 4))
+    cv.rect(51, 94, 71, 103, C("coolwhite", 5))
+    cv.hline(52, 70, 94, C("white", 6))
+    cv.vline(61, 94, 96, C("kuro", 2))
+    cv.hline(60, 62, 97, C("blue", 4))
+    cv.set(61, 98, C("white", 6))
+    cv.rect(52, 100, 70, 103, C("steel", 4))
+    cv.rect(55, 98, 58, 100, C("steel", 5))
+    cv.rect(65, 98, 67, 100, C("teal", 4))
+    cv.vline(61, 93, 104, C("kuro", 2))
+    cv.rect(49, 106, 73, 109, C("kuro", 3))
+    cv.frame(57, 107, 67, 108, C("steel", 4))
 
-    # Wooden A-frame chalkboard at x=49..55, y=101..110 (strictly outside x=32..47 door!)
-    cv.rect(49, 101, 55, 109, C("cedar", 4))
-    cv.hline(49, 55, 101, C("cedar", 6))
+    # Slate A-frame menu board at x=49..55, y=101..110 (strictly outside x=32..47 door!)
+    cv.rect(49, 101, 55, 109, C("steel", 4))
+    cv.hline(49, 55, 101, C("coolwhite", 5))
     cv.rect(50, 102, 54, 107, C("kuro", 1))
-    cv.hline(51, 53, 103, C("yellow", 5))
-    cv.hline(51, 53, 105, C("cream", 6))
-    cv.set(52, 106, C("orange", 4))
-    cv.set(49, 110, C("wood", 3))
-    cv.set(55, 110, C("wood", 3))
+    cv.hline(51, 53, 103, C("white", 6))
+    cv.hline(51, 53, 105, C("glass", 5))
+    cv.set(52, 106, C("teal", 4))
+    cv.set(49, 110, C("kuro", 2))
+    cv.set(55, 110, C("kuro", 2))
 
     # Potted shrub on far right (x=69..74, y=102..110)
     draw_foliage_cluster(cv, 71, 104, 2, 2, mint=False)
-    cv.rect(69, 107, 73, 110, C("brick", 4))
-    cv.hline(69, 73, 107, C("brick", 5))
+    cv.rect(69, 107, 73, 110, C("kawara", 4))
+    cv.hline(69, 73, 107, C("coolwhite", 4))
 
-    # Center wood-framed glass door at x=32..47 (door_dx=2, door_w=1)
-    cv.rect(32, 91, 47, 110, C("darkwood", 2))
-    cv.frame(32, 91, 47, 110, C("darkwood", 0))
-    cv.rect(34, 92, 45, 93, C("yellow", 5))
-    cv.hline(35, 44, 92, C("cream", 6))
-    cv.frame(34, 94, 45, 109, C("wood", 4))
-    cv.rect(35, 95, 44, 108, C("wood", 3))
-    cv.frame(36, 96, 43, 104, C("darkwood", 1))
+    # Center steel-framed glass door at x=32..47 (door_dx=2, door_w=1)
+    cv.rect(32, 91, 47, 110, C("kuro", 2))
+    cv.frame(32, 91, 47, 110, C("kuro", 0))
+    cv.rect(34, 92, 45, 93, C("coolwhite", 5))
+    cv.hline(35, 44, 92, C("white", 6))
+    cv.frame(34, 94, 45, 109, C("steel", 5))
+    cv.rect(35, 95, 44, 108, C("kuro", 3))
+    cv.frame(36, 96, 43, 104, C("kuro", 1))
     for y in range(97, 104):
         for x in range(37, 43):
             if (x - 37) + (y - 97) in (2, 3):
                 cv.set(x, y, C("glass", 6))
             elif y < 101:
-                cv.set(x, y, C("glass", 3))
+                cv.set(x, y, C("glass", 4))
             else:
-                cv.set(x, y, C("orange", 4) if (x + y) % 2 == 0 else C("yellow", 5))
-    cv.frame(36, 106, 43, 108, C("wood", 5))
-    cv.set(43, 103, C("yellow", 5))
-    cv.set(43, 104, C("yellow", 4))
+                cv.set(x, y, C("coolwhite", 4) if (x + y) % 2 == 0 else C("glass", 3))
+    cv.frame(36, 106, 43, 108, C("steel", 5))
+    cv.set(43, 103, C("white", 6))
+    cv.set(43, 104, C("coolwhite", 4))
 
-    # Flagstone plinth & doorstep (y=109..111)
-    cv.hline(3, 31, 110, C("stone", 4))
-    cv.hline(48, 75, 110, C("stone", 4))
-    cv.rect(32, 109, 47, 111, C("stone", 5))
-    cv.hline(33, 46, 109, C("stone", 6))
+    # Granite plinth & doorstep (y=109..111)
+    cv.hline(3, 31, 110, C("steel", 3))
+    cv.hline(48, 75, 110, C("steel", 3))
+    cv.rect(32, 109, 47, 111, C("coolwhite", 4))
+    cv.hline(33, 46, 109, C("coolwhite", 5))
     cv.hline(3, 31, 111, C("pavement", 1))
     cv.hline(48, 76, 111, C("pavement", 1))
 

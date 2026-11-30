@@ -3,7 +3,7 @@
   "seed": "harness-data/object-gen-v2/seed.json",
   "palette": "harness/object-gen-v2/palettes/fable-city.json",
   "totalBatches": 27,
-  "totalSprites": 935,
+  "totalSprites": 943,
   "batches": [
     {
       "id": "pcbang-ogv2",
@@ -14724,21 +14724,21 @@
       "spec": "tiledata/modern-city/ogv2-urban-std-v2/spec.json",
       "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
       "model": "gemini-4-carbon (thought_level: medium)",
-      "count": 30,
+      "count": 38,
       "items": [
         {
           "id": "mc-bld-apt-balcony-A",
           "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-apt-balcony-A.png",
           "width": 96,
           "height": 176,
-          "pixelSha256": "0fe74632b40293818a2e673609646c6ef63bd9fba261ab7618f790b2e1dede05",
-          "fileSha256": "eaff76637123ff81c991d50f08e1a409b2aee5fd4614e5bf7e8bd8718c08102d",
+          "pixelSha256": "02468447f5f8d67d6f0a7b19d7dc9ea541a8a13c884a939d42fb558d79c47df4",
+          "fileSha256": "e43c4223862ce4be39d51a647176a70a16ca0dbd456ce9f1feb562f13d9102ab",
           "generatorScript": "scripts/content/ogv2-urban-std/w06_legacy_midhigh_blds.py",
-          "promptBrief": "태양광·엘리베이터 옥탑 지붕과 입체 난간·실외기 발코니, 105동 명패와 화강석 필로티 현관 아파트.",
+          "promptBrief": "태양광·엘리베이터 옥탑 지붕과 쿨화이트 외벽·청회색 계단실 코어, 105동 명패와 화강석 필로티 현관 아파트.",
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "5443c5b79c3d67805cb72f5ff668fd8c83edd299d9b3aa64752c131626c07227",
+            "sheetBlob": "96aefa0071761c800f1881c6f72aea836c84b465d4a27c3a8db420c7eabe5789",
             "kitId": "mc-bld-apt-balcony-A"
           }
         },
@@ -14754,7 +14754,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "5443c5b79c3d67805cb72f5ff668fd8c83edd299d9b3aa64752c131626c07227",
+            "sheetBlob": "96aefa0071761c800f1881c6f72aea836c84b465d4a27c3a8db420c7eabe5789",
             "kitId": "mc-bld-bank-A"
           }
         },
@@ -14763,14 +14763,14 @@
           "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-cafe-A.png",
           "width": 80,
           "height": 96,
-          "pixelSha256": "8d02a8b493d730ed8bf98386172b99d5f5bd9b0bd5d1c448aa9570bc58c75e34",
-          "fileSha256": "7617b69c14def8d1d28b4d77c8d211e9dd8a324721c70c83e413bac3d3e8d2f1",
+          "pixelSha256": "20351c758caa644b457f4d4212df8da2533736ec6ea7f1f5e7e14a8ae3624df7",
+          "fileSha256": "f34f8f27486200dee90c055b32fef312f0539116226a6270e3babc3a44569904",
           "generatorScript": "scripts/content/ogv2-urban-std/w05_legacy_lowmid_blds.py",
-          "promptBrief": "로스터 연통 옥상과 2층 아치 라운지창, 원목 커피공방 간판과 줄무늬 어닝을 갖춘 2층 카페.",
+          "promptBrief": "스테인리스 로스터 연통 옥상과 2층 아치 라운지창, 차콜·백색 커피공방 간판과 네이비 줄무늬 어닝 2층 카페.",
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "5443c5b79c3d67805cb72f5ff668fd8c83edd299d9b3aa64752c131626c07227",
+            "sheetBlob": "96aefa0071761c800f1881c6f72aea836c84b465d4a27c3a8db420c7eabe5789",
             "kitId": "mc-bld-cafe-A"
           }
         },
@@ -14779,14 +14779,14 @@
           "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-conv-A.png",
           "width": 80,
           "height": 80,
-          "pixelSha256": "e7e8630b9bc29a6eb55592f36006ff25c603274b18759c1239614bdced53bb65",
-          "fileSha256": "ea777e2ef43d86f8cdb372ab7b358de8116529d398cc22df3bff7115f6196cbb",
+          "pixelSha256": "b38bc8ff119a728a99b541620584228e2f61e7eca2caa1b9dc05ba2b82f04a92",
+          "fileSha256": "46e486085706d1fba11d642b01540a700dcf53e0849f331bd0ebc14e45314e0a",
           "generatorScript": "scripts/content/ogv2-urban-std/w05_legacy_lowmid_blds.py",
-          "promptBrief": "3/4 파라펫 실외기 옥상과 청색·호박색 편의점 한글 간판, 음료 쇼케이스가 밝은 단층 편의점.",
+          "promptBrief": "3/4 파라펫 실외기 옥상과 청색·실버 편의점 한글 간판, 음료 쇼케이스가 밝은 단층 편의점.",
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "5443c5b79c3d67805cb72f5ff668fd8c83edd299d9b3aa64752c131626c07227",
+            "sheetBlob": "96aefa0071761c800f1881c6f72aea836c84b465d4a27c3a8db420c7eabe5789",
             "kitId": "mc-bld-conv-A"
           }
         },
@@ -14795,14 +14795,14 @@
           "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-conv-B.png",
           "width": 80,
           "height": 80,
-          "pixelSha256": "e5cb937501562a6dcbc50ad58e53df4cb07be9f613f42303ccb30eb9b99220fe",
-          "fileSha256": "74e5393d7fc8db5f5b673500328c2400c901a4d96256142ece6f04991d6d96a7",
+          "pixelSha256": "cc0d1c7d9775d37d92fc2ea9e60575afde46e84875dfd14c50e84239ba753add",
+          "fileSha256": "e13e9febc3750b83a80a16c66a1106d52b2e0b4d7b29b08914466417c30df99c",
           "generatorScript": "scripts/content/ogv2-urban-std/w05_legacy_lowmid_blds.py",
-          "promptBrief": "녹색 우레탄 방수 옥상과 진녹색·금색 우리마트 한글 간판, 청과·스낵 진열창을 갖춘 단층 마트.",
+          "promptBrief": "녹색 우레탄 방수 옥상과 은백색 타일·진녹색 우리마트 한글 간판, 청과·스낵 진열창을 갖춘 단층 마트.",
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "5443c5b79c3d67805cb72f5ff668fd8c83edd299d9b3aa64752c131626c07227",
+            "sheetBlob": "96aefa0071761c800f1881c6f72aea836c84b465d4a27c3a8db420c7eabe5789",
             "kitId": "mc-bld-conv-B"
           }
         },
@@ -14818,7 +14818,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "5443c5b79c3d67805cb72f5ff668fd8c83edd299d9b3aa64752c131626c07227",
+            "sheetBlob": "96aefa0071761c800f1881c6f72aea836c84b465d4a27c3a8db420c7eabe5789",
             "kitId": "mc-bld-hospital-A"
           }
         },
@@ -14827,14 +14827,14 @@
           "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-hotel-A.png",
           "width": 112,
           "height": 176,
-          "pixelSha256": "897601ec2eaa9f9dea0233618a53f2f388413fbe2dcb961dcf071c4ef3ddc878",
-          "fileSha256": "dcac5aaaa963d01aa34ac356a45156679f46cfeb71d362dee9707a4fb9b78bad",
+          "pixelSha256": "d6ef6bfaefbb507c5b6953a9a4392883263ca169e8d83d44186d015b7d60a6f1",
+          "fileSha256": "f6fbfa6739fd7226ad8a6b559d2389f6ebc2ef3ea1c870d80343375d93f55203",
           "generatorScript": "scripts/content/ogv2-urban-std/w06_legacy_midhigh_blds.py",
-          "promptBrief": "루프탑 라운지 데크와 따뜻한 객실 조명이 비치는 석재 외벽, 버건디 서울호텔 캐노피 호텔 빌딩.",
+          "promptBrief": "슬레이트 루프탑 라운지와 은백색 화강석 플루팅 열주 외벽, 미드나잇 네이비·실버 서울호텔 본관 빌딩.",
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "5443c5b79c3d67805cb72f5ff668fd8c83edd299d9b3aa64752c131626c07227",
+            "sheetBlob": "96aefa0071761c800f1881c6f72aea836c84b465d4a27c3a8db420c7eabe5789",
             "kitId": "mc-bld-hotel-A"
           }
         },
@@ -14843,14 +14843,14 @@
           "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-kr-bookcafe.png",
           "width": 80,
           "height": 112,
-          "pixelSha256": "cd1b26446b60fa3e63aa9386fe2a43f2aa221d0f008ebaff88b2b454c783a546",
-          "fileSha256": "193a4dfb11afa358c6dca1acf4596f156d83445d00cd8e353042a2857ece1567",
+          "pixelSha256": "45fa3fef37cf43bdc3f9b2e68f6442514f27d7b87a07cc4edacc7c143c661424",
+          "fileSha256": "65483d799b1f9cc14ff2a826cdd908e9ac8d3d4daebd83a928eca7382d831191",
           "generatorScript": "scripts/content/ogv2-urban-std/w02_new_blds.py",
-          "promptBrief": "목재 루프탑 테라스와 적벽돌·월넛 외벽, 또렷한 별숲서점 간판과 황금빛 서가가 비치는 3층 북카페.",
+          "promptBrief": "슬레이트 루프탑 테라스와 청회색 석재·차콜 철골 외벽, 네이비·백색 별숲서점 간판과 서가 창을 갖춘 3층 서점.",
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "5443c5b79c3d67805cb72f5ff668fd8c83edd299d9b3aa64752c131626c07227",
+            "sheetBlob": "96aefa0071761c800f1881c6f72aea836c84b465d4a27c3a8db420c7eabe5789",
             "kitId": "mc-bld-kr-bookcafe"
           }
         },
@@ -14866,7 +14866,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "5443c5b79c3d67805cb72f5ff668fd8c83edd299d9b3aa64752c131626c07227",
+            "sheetBlob": "96aefa0071761c800f1881c6f72aea836c84b465d4a27c3a8db420c7eabe5789",
             "kitId": "mc-bld-kr-firestation"
           }
         },
@@ -14875,14 +14875,14 @@
           "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-kr-olive.png",
           "width": 64,
           "height": 96,
-          "pixelSha256": "38a3c085d7b6d27f01a3ef4c92ca0b118543a9aa18434a7287e6f0facdf79b6f",
-          "fileSha256": "648e022aca75fda9288052cdcddaf4c84bf7fcc9969b61043e8781ace681953f",
+          "pixelSha256": "3ccc5677b915c35c3ea28fd1967bde584c2ed4de0d0a77c36153c5623caac913",
+          "fileSha256": "911595e3d135d330ee1cc4307e7a34fc10945e8e2bf2a325c92dea48ff8ffadb",
           "generatorScript": "scripts/content/ogv2-urban-std/w02_new_blds.py",
           "promptBrief": "차콜·민트그린 파사드와 또렷한 초록뷰티 한글 간판, 화장품 진열대가 비치는 1층 쇼윈도를 갖춘 상가.",
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "5443c5b79c3d67805cb72f5ff668fd8c83edd299d9b3aa64752c131626c07227",
+            "sheetBlob": "96aefa0071761c800f1881c6f72aea836c84b465d4a27c3a8db420c7eabe5789",
             "kitId": "mc-bld-kr-olive"
           }
         },
@@ -14891,14 +14891,14 @@
           "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-kr-vet.png",
           "width": 64,
           "height": 96,
-          "pixelSha256": "1723b03fc0f421bbfe6df4d90e1efcd25a2fbb8351bf6ae89e0d2ff9debfbe18",
-          "fileSha256": "c0b17056cccf265c98ad6ff87fbb4721b24d188dd4ac455d943f58c25c8fa35f",
+          "pixelSha256": "06991c8ccbd81d4fc6c3ae90d545df502935f62737f03e4341c2e8ba9fcbf683",
+          "fileSha256": "7137e86fe4d63d5cc5afaf76d69ef48a3e2d3ec3e3c3d714a068be26053ab6ce",
           "generatorScript": "scripts/content/ogv2-urban-std/w02_new_blds.py",
-          "promptBrief": "크림 라임스톤·세이지그린 외벽과 큼직한 동물병원 한글 간판, 채광 좋은 1층 대기실 창을 갖춘 동물병원.",
+          "promptBrief": "포세린 쿨화이트·민트틸 외벽과 선명한 백색 동물병원 한글 간판, 밝은 1층 진료 대기실 창을 갖춘 동물병원.",
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "5443c5b79c3d67805cb72f5ff668fd8c83edd299d9b3aa64752c131626c07227",
+            "sheetBlob": "96aefa0071761c800f1881c6f72aea836c84b465d4a27c3a8db420c7eabe5789",
             "kitId": "mc-bld-kr-vet"
           }
         },
@@ -14907,14 +14907,14 @@
           "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-low3-A.png",
           "width": 96,
           "height": 128,
-          "pixelSha256": "08290fbd852bad92e1da81be237ceef232ee7201ca23eac5817c5d1c563312c8",
-          "fileSha256": "2a056c67d6e9a061c9bb08e423005dcb397ccbd57870d76fd1455257aee80982",
+          "pixelSha256": "1e31de5e1e90d5664ea0a71f6a615cf5aea9064e30acfad52e4cb112f561c8a6",
+          "fileSha256": "1cc4561dac0626f8a2e0de262cd993c21537f55c4d741b8e883ac91032fb2054",
           "generatorScript": "scripts/content/ogv2-urban-std/w05_legacy_lowmid_blds.py",
-          "promptBrief": "파란 물탱크 방수 옥상과 화분 난간 살림집 창, 황토색 동네빵집 간판과 베이커리 진열창 상가주택.",
+          "promptBrief": "파란 물탱크 방수 옥상과 은백색 화강석 살림집 창, 남색·백색 동네빵집 간판과 베이커리 진열창 상가주택.",
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "5443c5b79c3d67805cb72f5ff668fd8c83edd299d9b3aa64752c131626c07227",
+            "sheetBlob": "96aefa0071761c800f1881c6f72aea836c84b465d4a27c3a8db420c7eabe5789",
             "kitId": "mc-bld-low3-A"
           }
         },
@@ -14930,7 +14930,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "5443c5b79c3d67805cb72f5ff668fd8c83edd299d9b3aa64752c131626c07227",
+            "sheetBlob": "96aefa0071761c800f1881c6f72aea836c84b465d4a27c3a8db420c7eabe5789",
             "kitId": "mc-bld-mid4-C"
           }
         },
@@ -14946,7 +14946,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "5443c5b79c3d67805cb72f5ff668fd8c83edd299d9b3aa64752c131626c07227",
+            "sheetBlob": "96aefa0071761c800f1881c6f72aea836c84b465d4a27c3a8db420c7eabe5789",
             "kitId": "mc-bld-office-A"
           }
         },
@@ -14955,14 +14955,14 @@
           "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-office-wide-C.png",
           "width": 128,
           "height": 176,
-          "pixelSha256": "84436848ff09413d6a13296621e81370b93ce3771e93ba8fea6d99f42c19573f",
-          "fileSha256": "d6b4b47d0a97ba2809e4459e6a3c3b01b9ffde24fb122650846b92e902a5a5e6",
+          "pixelSha256": "091feef523b992383a6dfc3e11dfba1758bc714f8e36061eaa8cdae82b8dfa8a",
+          "fileSha256": "22ee1654e01d1f95680ed1e8e6f7629043b31bca5a19e93f332839551b125471",
           "generatorScript": "scripts/content/ogv2-urban-std/w06_legacy_midhigh_blds.py",
-          "promptBrief": "쌍둥이 냉각탑 옥상과 화강석 수직 피어 4분할 복층유리 커튼월, 대한빌딩 석재 콜로네이드 본사 사옥.",
+          "promptBrief": "쌍둥이 냉각탑 옥상과 화강석 수직 피어 4분할 복층유리 커튼월, 차콜·크롬 대한빌딩 콜로네이드 본사 사옥.",
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "5443c5b79c3d67805cb72f5ff668fd8c83edd299d9b3aa64752c131626c07227",
+            "sheetBlob": "96aefa0071761c800f1881c6f72aea836c84b465d4a27c3a8db420c7eabe5789",
             "kitId": "mc-bld-office-wide-C"
           }
         },
@@ -14971,14 +14971,14 @@
           "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-shop-A.png",
           "width": 80,
           "height": 112,
-          "pixelSha256": "990bb4ce23f3d281c5f02e628e7c6aa065d64d93c6b6674900571f1b240048de",
-          "fileSha256": "3618ba6b379e6e6e738fb70d8d5461919e8726ddeddae16e50cd0714e09f4c5b",
+          "pixelSha256": "4e939fdf9628b9897168366e5b744d98bb7347fc033513ed5a082e4827c6bb96",
+          "fileSha256": "510263b5989f77195a58033870c413eb7fba0074d2ba79ad934620c08b77459f",
           "generatorScript": "scripts/content/ogv2-urban-std/w05_legacy_lowmid_blds.py",
-          "promptBrief": "채광창 석재 옥상과 버건디·아이보리 의류잡화 간판, 마네킹 쇼윈도를 갖춘 2층 상점.",
+          "promptBrief": "채광창 석재 옥상과 백색 화강석·차콜 외벽, 네이비·백색 의류잡화 간판과 마네킹 쇼윈도를 갖춘 2층 상점.",
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "5443c5b79c3d67805cb72f5ff668fd8c83edd299d9b3aa64752c131626c07227",
+            "sheetBlob": "96aefa0071761c800f1881c6f72aea836c84b465d4a27c3a8db420c7eabe5789",
             "kitId": "mc-bld-shop-A"
           }
         },
@@ -14994,7 +14994,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "5443c5b79c3d67805cb72f5ff668fd8c83edd299d9b3aa64752c131626c07227",
+            "sheetBlob": "96aefa0071761c800f1881c6f72aea836c84b465d4a27c3a8db420c7eabe5789",
             "kitId": "mc-prop-kr-bongo-white-l"
           }
         },
@@ -15010,7 +15010,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "5443c5b79c3d67805cb72f5ff668fd8c83edd299d9b3aa64752c131626c07227",
+            "sheetBlob": "96aefa0071761c800f1881c6f72aea836c84b465d4a27c3a8db420c7eabe5789",
             "kitId": "mc-prop-kr-cherry-spring"
           }
         },
@@ -15026,7 +15026,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "5443c5b79c3d67805cb72f5ff668fd8c83edd299d9b3aa64752c131626c07227",
+            "sheetBlob": "96aefa0071761c800f1881c6f72aea836c84b465d4a27c3a8db420c7eabe5789",
             "kitId": "mc-prop-kr-city-bus-r"
           }
         },
@@ -15042,8 +15042,120 @@
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "5443c5b79c3d67805cb72f5ff668fd8c83edd299d9b3aa64752c131626c07227",
+            "sheetBlob": "96aefa0071761c800f1881c6f72aea836c84b465d4a27c3a8db420c7eabe5789",
             "kitId": "mc-prop-kr-ginkgo-autumn"
+          }
+        },
+        {
+          "id": "mc-prop-kr-market-floor",
+          "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-prop-kr-market-floor.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "7fa71d0fe2d0f7e135585ec2fbdfdc7a93106a513ff17a3fab741e1e9b5d8f02",
+          "fileSha256": "88ed3405eefbfcae0cb6fa20894bc941362db99dc8aaae92aec1f483849828a1",
+          "generatorScript": "scripts/content/ogv2-urban-std/w07_kr_ground_tiles.py",
+          "promptBrief": "중앙 스테인리스 배수 트렌치와 진회색 미끄럼방지 석재를 갖춘 2×2 시장 통로 바닥.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-urban-std-v2",
+            "assetId": "tex_ogv2-urban-std-v2",
+            "sheetBlob": "96aefa0071761c800f1881c6f72aea836c84b465d4a27c3a8db420c7eabe5789",
+            "kitId": "mc-prop-kr-market-floor"
+          }
+        },
+        {
+          "id": "mc-prop-kr-pave-check",
+          "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-prop-kr-pave-check.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "a32314aa1d05918dfb84e30f7dcdf8a2e676c5b8d2525dbec99bca116c8b1485",
+          "fileSha256": "c7908cbb832a3c81b229da8f36ef4fe27f009180b22be2090f5c33c5f58215cb",
+          "generatorScript": "scripts/content/ogv2-urban-std/w07_kr_ground_tiles.py",
+          "promptBrief": "은백색·청회색 화강석 블록이 격자로 맞물린 2×2 한국 도심 투수 보도블록 바닥.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-urban-std-v2",
+            "assetId": "tex_ogv2-urban-std-v2",
+            "sheetBlob": "96aefa0071761c800f1881c6f72aea836c84b465d4a27c3a8db420c7eabe5789",
+            "kitId": "mc-prop-kr-pave-check"
+          }
+        },
+        {
+          "id": "mc-prop-kr-pave-granite",
+          "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-prop-kr-pave-granite.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "66664cc1ee01994ba397952991ffc104cb3ad4e0dcd233dfcc2a4b66770605c6",
+          "fileSha256": "e0440d7bad8cc668b717b63ed68486abc9128d7709e896c3e8543760500bbfb8",
+          "generatorScript": "scripts/content/ogv2-urban-std/w07_kr_ground_tiles.py",
+          "promptBrief": "버너구이 마감 은백색 포천석 화강암 장방형 판석 2×2 보도 바닥.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-urban-std-v2",
+            "assetId": "tex_ogv2-urban-std-v2",
+            "sheetBlob": "96aefa0071761c800f1881c6f72aea836c84b465d4a27c3a8db420c7eabe5789",
+            "kitId": "mc-prop-kr-pave-granite"
+          }
+        },
+        {
+          "id": "mc-prop-kr-pave-grey",
+          "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-prop-kr-pave-grey.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "1a9936d97ab710c75e8b7df4ce54f1c9e994a075fdac118c84bd59d4973fa1b4",
+          "fileSha256": "c66a0e687224b5343d7c5060af05db691d53203e281c6a0295d72042d1e8e155",
+          "generatorScript": "scripts/content/ogv2-urban-std/w07_kr_ground_tiles.py",
+          "promptBrief": "엇갈려 깔린 담회색 직사각 콘크리트 보도블록 2×2 바닥.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-urban-std-v2",
+            "assetId": "tex_ogv2-urban-std-v2",
+            "sheetBlob": "96aefa0071761c800f1881c6f72aea836c84b465d4a27c3a8db420c7eabe5789",
+            "kitId": "mc-prop-kr-pave-grey"
+          }
+        },
+        {
+          "id": "mc-prop-kr-pave-red",
+          "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-prop-kr-pave-red.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "4080d41a45d62cbdbee24433fdfa434251bb21fdfb22554e05ad14f23995735f",
+          "fileSha256": "7f7df13f7cd6cf6c92c472f2a6a65790b1affc4912f0d09d6a4f91f4d8436a57",
+          "generatorScript": "scripts/content/ogv2-urban-std/w07_kr_ground_tiles.py",
+          "promptBrief": "차분한 고벽돌과 은회색 화강암 띠를 교차 배치한 2×2 투수 보도블록 바닥.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-urban-std-v2",
+            "assetId": "tex_ogv2-urban-std-v2",
+            "sheetBlob": "96aefa0071761c800f1881c6f72aea836c84b465d4a27c3a8db420c7eabe5789",
+            "kitId": "mc-prop-kr-pave-red"
+          }
+        },
+        {
+          "id": "mc-prop-kr-play-floor",
+          "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-prop-kr-play-floor.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "5181363b4e4b0b542621ca7cdf6da37e179763b92fe419fddd1ef031a5d26fb3",
+          "fileSha256": "44b8dc176674c09dd0e11a9a4fbb8a509acb1ff04aaf9c862e19009423a92c34",
+          "generatorScript": "scripts/content/ogv2-urban-std/w07_kr_ground_tiles.py",
+          "promptBrief": "청록색·코발트색 투톤 충격흡수 고무 매트를 격자로 시공한 2×2 놀이터 바닥.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-urban-std-v2",
+            "assetId": "tex_ogv2-urban-std-v2",
+            "sheetBlob": "96aefa0071761c800f1881c6f72aea836c84b465d4a27c3a8db420c7eabe5789",
+            "kitId": "mc-prop-kr-play-floor"
+          }
+        },
+        {
+          "id": "mc-prop-kr-plaza-stone",
+          "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-prop-kr-plaza-stone.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "437342cf9bfe4313a04e80848ca90d9172a59047f432f990338adf0f44d2ef51",
+          "fileSha256": "1fa86cf379135146e85a161543ef0c647cbb16912015641ae8afdecc9bf40220",
+          "generatorScript": "scripts/content/ogv2-urban-std/w07_kr_ground_tiles.py",
+          "promptBrief": "은백색·청회색 화강암 테두리 모듈을 맞춘 2×2 광장·보행전용거리 판석 바닥.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-urban-std-v2",
+            "assetId": "tex_ogv2-urban-std-v2",
+            "sheetBlob": "96aefa0071761c800f1881c6f72aea836c84b465d4a27c3a8db420c7eabe5789",
+            "kitId": "mc-prop-kr-plaza-stone"
           }
         },
         {
@@ -15058,7 +15170,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "5443c5b79c3d67805cb72f5ff668fd8c83edd299d9b3aa64752c131626c07227",
+            "sheetBlob": "96aefa0071761c800f1881c6f72aea836c84b465d4a27c3a8db420c7eabe5789",
             "kitId": "mc-prop-kr-sedan-black-l"
           }
         },
@@ -15074,7 +15186,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "5443c5b79c3d67805cb72f5ff668fd8c83edd299d9b3aa64752c131626c07227",
+            "sheetBlob": "96aefa0071761c800f1881c6f72aea836c84b465d4a27c3a8db420c7eabe5789",
             "kitId": "mc-prop-kr-sedan-gray-nose"
           }
         },
@@ -15090,7 +15202,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "5443c5b79c3d67805cb72f5ff668fd8c83edd299d9b3aa64752c131626c07227",
+            "sheetBlob": "96aefa0071761c800f1881c6f72aea836c84b465d4a27c3a8db420c7eabe5789",
             "kitId": "mc-prop-kr-sedan-white-r"
           }
         },
@@ -15106,7 +15218,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "5443c5b79c3d67805cb72f5ff668fd8c83edd299d9b3aa64752c131626c07227",
+            "sheetBlob": "96aefa0071761c800f1881c6f72aea836c84b465d4a27c3a8db420c7eabe5789",
             "kitId": "mc-prop-kr-street-ginkgo-s"
           }
         },
@@ -15122,7 +15234,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "5443c5b79c3d67805cb72f5ff668fd8c83edd299d9b3aa64752c131626c07227",
+            "sheetBlob": "96aefa0071761c800f1881c6f72aea836c84b465d4a27c3a8db420c7eabe5789",
             "kitId": "mc-prop-kr-street-pine"
           }
         },
@@ -15138,7 +15250,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "5443c5b79c3d67805cb72f5ff668fd8c83edd299d9b3aa64752c131626c07227",
+            "sheetBlob": "96aefa0071761c800f1881c6f72aea836c84b465d4a27c3a8db420c7eabe5789",
             "kitId": "mc-prop-kr-street-zelkova-s"
           }
         },
@@ -15154,8 +15266,24 @@
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "5443c5b79c3d67805cb72f5ff668fd8c83edd299d9b3aa64752c131626c07227",
+            "sheetBlob": "96aefa0071761c800f1881c6f72aea836c84b465d4a27c3a8db420c7eabe5789",
             "kitId": "mc-prop-kr-suv-navy-l"
+          }
+        },
+        {
+          "id": "mc-prop-kr-tactile-strip",
+          "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-prop-kr-tactile-strip.png",
+          "width": 32,
+          "height": 16,
+          "pixelSha256": "a936683dda57ca743116c1de7151bfb93b8a8aace33c2588eb746dd2ef5a00d4",
+          "fileSha256": "451e9040fab3938edcd14fa93d52aad93dd5144002d5390e33a3f3251dbaeb2b",
+          "generatorScript": "scripts/content/ogv2-urban-std/w07_kr_ground_tiles.py",
+          "promptBrief": "은백색 화강암 보도블록 중앙에 4px 선형 점자 유도선을 매립한 2×1 보도블록.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-urban-std-v2",
+            "assetId": "tex_ogv2-urban-std-v2",
+            "sheetBlob": "96aefa0071761c800f1881c6f72aea836c84b465d4a27c3a8db420c7eabe5789",
+            "kitId": "mc-prop-kr-tactile-strip"
           }
         },
         {
@@ -15170,7 +15298,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "5443c5b79c3d67805cb72f5ff668fd8c83edd299d9b3aa64752c131626c07227",
+            "sheetBlob": "96aefa0071761c800f1881c6f72aea836c84b465d4a27c3a8db420c7eabe5789",
             "kitId": "mc-prop-kr-taxi-orange-nose"
           }
         },
@@ -15186,7 +15314,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "5443c5b79c3d67805cb72f5ff668fd8c83edd299d9b3aa64752c131626c07227",
+            "sheetBlob": "96aefa0071761c800f1881c6f72aea836c84b465d4a27c3a8db420c7eabe5789",
             "kitId": "mc-prop-kr-taxi-orange-r"
           }
         },
@@ -15202,7 +15330,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-urban-std-v2",
             "assetId": "tex_ogv2-urban-std-v2",
-            "sheetBlob": "5443c5b79c3d67805cb72f5ff668fd8c83edd299d9b3aa64752c131626c07227",
+            "sheetBlob": "96aefa0071761c800f1881c6f72aea836c84b465d4a27c3a8db420c7eabe5789",
             "kitId": "mc-prop-kr-zelkova-a"
           }
         }

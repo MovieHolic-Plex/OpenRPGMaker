@@ -75,9 +75,9 @@ NEW_BUILDINGS: list[tuple[str, int, int, str, str | None, int, int, bool, str, s
     ("mc-bld-kr-olive", 4, 6, "small", "mc_olive_daiso", 1, 2, False, "한국 2층 초록뷰티 드러그스토어 상가",
      "차콜·민트그린 파사드와 또렷한 초록뷰티 한글 간판, 화장품 진열대가 비치는 1층 쇼윈도를 갖춘 상가."),
     ("mc-bld-kr-vet", 4, 6, "small", "mc_clinic", 1, 2, False, "한국 2층 우리동물병원 상가",
-     "크림 라임스톤·세이지그린 외벽과 큼직한 동물병원 한글 간판, 채광 좋은 1층 대기실 창을 갖춘 동물병원."),
+     "포세린 쿨화이트·민트틸 외벽과 선명한 백색 동물병원 한글 간판, 밝은 1층 진료 대기실 창을 갖춘 동물병원."),
     ("mc-bld-kr-bookcafe", 5, 7, "medium", "mc_library", 2, 1, False, "한국 3층 별숲서점 독립북카페 빌딩",
-     "목재 루프탑 테라스와 적벽돌·월넛 외벽, 또렷한 별숲서점 간판과 황금빛 서가가 비치는 3층 북카페."),
+     "슬레이트 루프탑 테라스와 청회색 석재·차콜 철골 외벽, 네이비·백색 별숲서점 간판과 서가 창을 갖춘 3층 서점."),
     ("mc-bld-kr-firestation", 6, 7, "medium", "mc_fire_station", 4, 1, False, "한국 버들소방서 119 안전센터 청사",
      "옥상 사이렌 철탑과 진홍색 2연속 소방차 차고 셔터, 선명한 버들소방서 간판과 민원 현관을 갖춘 소방청사."),
 ]
@@ -86,29 +86,29 @@ NEW_BUILDINGS: list[tuple[str, int, int, str, str | None, int, int, bool, str, s
 # (id, w, h, door_dx, door_w, pack_ko, desc)
 LEGACY_REPLACE_BUILDINGS: list[tuple[str, int, int, int, int, str, str]] = [
     ("mc-bld-conv-A", 5, 5, 2, 1, "현대 도심 24시 편의점 상가 1호",
-     "3/4 파라펫 실외기 옥상과 청색·호박색 편의점 한글 간판, 음료 쇼케이스가 밝은 단층 편의점."),
+     "3/4 파라펫 실외기 옥상과 청색·실버 편의점 한글 간판, 음료 쇼케이스가 밝은 단층 편의점."),
     ("mc-bld-conv-B", 5, 5, 2, 1, "현대 동네 우리마트 편의점 상가 2호",
-     "녹색 우레탄 방수 옥상과 진녹색·금색 우리마트 한글 간판, 청과·스낵 진열창을 갖춘 단층 마트."),
-    ("mc-bld-cafe-A", 5, 6, 2, 1, "현대 2층 적벽돌 커피공방 카페",
-     "로스터 연통 옥상과 2층 아치 라운지창, 원목 커피공방 간판과 줄무늬 어닝을 갖춘 2층 카페."),
-    ("mc-bld-shop-A", 5, 7, 2, 1, "현대 2층 의류잡화 편집숍 상가",
-     "채광창 석재 옥상과 버건디·아이보리 의류잡화 간판, 마네킹 쇼윈도를 갖춘 2층 상점."),
+     "녹색 우레탄 방수 옥상과 은백색 타일·진녹색 우리마트 한글 간판, 청과·스낵 진열창을 갖춘 단층 마트."),
+    ("mc-bld-cafe-A", 5, 6, 2, 1, "현대 2층 슬레이트 커피공방 카페",
+     "스테인리스 로스터 연통 옥상과 2층 아치 라운지창, 차콜·백색 커피공방 간판과 네이비 줄무늬 어닝 2층 카페."),
+    ("mc-bld-shop-A", 5, 7, 2, 1, "현대 2층 화강석 의류잡화 편집숍 상가",
+     "채광창 석재 옥상과 백색 화강석·차콜 외벽, 네이비·백색 의류잡화 간판과 마네킹 쇼윈도를 갖춘 2층 상점."),
     ("mc-bld-office-A", 6, 7, 2, 2, "현대 3층 화강석 세무회계 오피스",
      "옥탑 공조기 옥상과 멀리언 커튼월 창, 남색 세무회계 간판과 석재 로비 현관을 갖춘 3층 사무빌딩."),
-    ("mc-bld-low3-A", 6, 8, 2, 2, "현대 3층 동네빵집 적벽돌 상가주택",
-     "파란 물탱크 방수 옥상과 화분 난간 살림집 창, 황토색 동네빵집 간판과 베이커리 진열창 상가주택."),
+    ("mc-bld-low3-A", 6, 8, 2, 2, "현대 3층 동네빵집 화강석 상가주택",
+     "파란 물탱크 방수 옥상과 은백색 화강석 살림집 창, 남색·백색 동네빵집 간판과 베이커리 진열창 상가주택."),
     ("mc-bld-bank-A", 7, 8, 2, 3, "현대 3층 화강석 열주 중앙은행 지점",
      "채광창 석재 옥상과 수직 열주 외벽, 코발트색 중앙은행 간판과 자동화코너를 갖춘 은행 빌딩."),
     ("mc-bld-mid4-C", 6, 9, 2, 2, "현대 4층 청록 스팬드럴 제일약국 빌딩",
      "스테인리스 물탱크 옥상과 4층 커튼월 창, 청록색 제일약국 간판과 밝은 조제실 진열창 복합빌딩."),
     ("mc-bld-hospital-A", 7, 10, 2, 3, "현대 5층 팔각 헬리패드 시민병원 본관",
      "노란 안전링 팔각 헬리패드 옥상과 청결한 병동 창, 청록 시민병원 간판과 응급 캐노피 종합병원."),
-    ("mc-bld-apt-balcony-A", 6, 11, 2, 2, "현대 7층 샌드스톤 발코니 주거 아파트",
-     "태양광·엘리베이터 옥탑 지붕과 입체 난간·실외기 발코니, 105동 명패와 화강석 필로티 현관 아파트."),
-    ("mc-bld-hotel-A", 7, 11, 2, 3, "현대 7층 부티크 서울호텔 본관",
-     "루프탑 라운지 데크와 따뜻한 객실 조명이 비치는 석재 외벽, 버건디 서울호텔 캐노피 호텔 빌딩."),
+    ("mc-bld-apt-balcony-A", 6, 11, 2, 2, "현대 7층 쿨화이트 발코니 주거 아파트",
+     "태양광·엘리베이터 옥탑 지붕과 쿨화이트 외벽·청회색 계단실 코어, 105동 명패와 화강석 필로티 현관 아파트."),
+    ("mc-bld-hotel-A", 7, 11, 2, 3, "현대 7층 화강석 서울호텔 본관",
+     "슬레이트 루프탑 라운지와 은백색 화강석 플루팅 열주 외벽, 미드나잇 네이비·실버 서울호텔 본관 빌딩."),
     ("mc-bld-office-wide-C", 8, 11, 3, 2, "현대 7층 커튼월 대한빌딩 대형 오피스",
-     "쌍둥이 냉각탑 옥상과 화강석 수직 피어 4분할 복층유리 커튼월, 대한빌딩 석재 콜로네이드 본사 사옥."),
+     "쌍둥이 냉각탑 옥상과 화강석 수직 피어 4분할 복층유리 커튼월, 차콜·크롬 대한빌딩 콜로네이드 본사 사옥."),
 ]
 
 # 3) 8 Standardized City Vehicles + 6 Keyaki-Standard Street Trees
@@ -141,6 +141,26 @@ URBAN_PROPS: list[tuple[str, str, str, str, int, int, list[str], str, str]] = [
      "한국 보도 노란 은행나무 가로수(소형 보호판형)", "단정한 노란 은행잎 군집 수관과 주철 보호판을 갖춘 2×3 보도 은행나무."),
     ("mc-prop-kr-street-pine", "organic", "prop", "tree-sidewalk", 2, 3, ["slot:yardTree", "set:river", "max:12"],
      "한국 도심 조경 적송 소나무(화강석 화단형)", "붉은 수피 곡선 줄기와 층층 솔잎 수관 패드가 살아있는 2×3 도심 조경 소나무."),
+]
+
+# 4) 8 Korean Urban Cool-Granite & Permeable Block Ground Patterns (replacing legacy yellow plaza/tactile fallbacks)
+KR_GROUND_TILES: list[tuple[str, int, int, str, str]] = [
+    ("mc-prop-kr-pave-check", 2, 2, "한국 도심 투톤 회색 투수 보도블록",
+     "은백색·청회색 화강석 블록이 격자로 맞물린 2×2 한국 도심 투수 보도블록 바닥."),
+    ("mc-prop-kr-pave-grey", 2, 2, "한국 회색 콘크리트 보도블록",
+     "엇갈려 깔린 담회색 직사각 콘크리트 보도블록 2×2 바닥."),
+    ("mc-prop-kr-pave-granite", 2, 2, "한국 포천석 은백색 화강암 판석",
+     "버너구이 마감 은백색 포천석 화강암 장방형 판석 2×2 보도 바닥."),
+    ("mc-prop-kr-pave-red", 2, 2, "한국 고벽돌·화강암 경계 보도블록",
+     "차분한 고벽돌과 은회색 화강암 띠를 교차 배치한 2×2 투수 보도블록 바닥."),
+    ("mc-prop-kr-plaza-stone", 2, 2, "한국 광장 청회색·은백색 화강암 판석",
+     "은백색·청회색 화강암 테두리 모듈을 맞춘 2×2 광장·보행전용거리 판석 바닥."),
+    ("mc-prop-kr-market-floor", 2, 2, "한국 전통시장 배수 트렌치 석재 바닥",
+     "중앙 스테인리스 배수 트렌치와 진회색 미끄럼방지 석재를 갖춘 2×2 시장 통로 바닥."),
+    ("mc-prop-kr-tactile-strip", 2, 1, "한국 화강암 보도 점자 유도블록",
+     "은백색 화강암 보도블록 중앙에 4px 선형 점자 유도선을 매립한 2×1 보도블록."),
+    ("mc-prop-kr-play-floor", 2, 2, "한국 어린이놀이터 청록 탄성 안전매트",
+     "청록색·코발트색 투톤 충격흡수 고무 매트를 격자로 시공한 2×2 놀이터 바닥."),
 ]
 
 
@@ -211,11 +231,25 @@ def pack_batch() -> None:
             "words": [ko, pid],
             "description": desc,
         })
-    assert len(items) == 30, len(items)
+    for gid, w, h, ko, desc in KR_GROUND_TILES:
+        assert not ENGLISH_WORD_RE.search(ko), f"ASCII word in {ko}"
+        items.append({
+            "id": gid,
+            "name": ko,
+            "type": "terrain",
+            "place": "ground",
+            "w": w,
+            "h": h,
+            "block": [],
+            "tags": ["country:kr", "한국", "ground"],
+            "words": [ko, gid],
+            "description": desc,
+        })
+    assert len(items) == 38, len(items)
     spec = {
         "packId": "ogv2-urban-std-v2",
-        "title": "한국·현대 도시 스탠다드 30종 (구형 평면 건물 교체 12·신규 건물 4·표준 차량 8·군집 가로수 6)",
-        "summary": "Carbon Medium 1-pass 3/4 urban buildings with bold Korean signage, standardized vehicles & clustered street trees (30 sprites)",
+        "title": "한국·현대 도시 스탠다드 38종 (구형 평면 건물 교체 12·신규 건물 4·표준 차량 8·군집 가로수 6·화강암 보도 바닥 8)",
+        "summary": "Carbon Medium 1-pass 3/4 cool-granite urban buildings, bold Korean signage, standardized vehicles, street trees & Korean paving (38 sprites)",
         "model": "gemini-4-carbon (thought_level: medium)",
         "license": "CC0",
         "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
@@ -228,6 +262,10 @@ def pack_batch() -> None:
         cwd=ROOT,
         check=True,
     )
+    mf_txt = (DIST_DIR / "manifest.json").read_text(encoding="utf-8")
+    for blob in (DIST_DIR / "blobs").glob("*.png"):
+        if blob.stem not in mf_txt:
+            blob.unlink()
 
 
 def all_manifest_entries() -> list[tuple[Path, str, str]]:
@@ -250,14 +288,20 @@ def all_manifest_entries() -> list[tuple[Path, str, str]]:
         assert im.size == (w * T, h * T), f"{pid}: {im.size}"
         assert_no_pure_black(im, pid)
         out.append((p, gk, f"modern_city/ogv2_urban_std_props/{pid}"))
-    assert len(out) == 30, len(out)
+    for gid, w, h, *_r in KR_GROUND_TILES:
+        p = PIECES_DIR / f"{gid}.png"
+        im = Image.open(p).convert("RGBA")
+        assert im.size == (w * T, h * T), f"{gid}: {im.size}"
+        assert_no_pure_black(im, gid)
+        out.append((p, "terrain", f"modern_city/ogv2_urban_std_ground/{gid}"))
+    assert len(out) == 38, len(out)
     return out
 
 
 def write_manifest() -> None:
     items = [{"png": str(p.relative_to(ROOT)), "kind": gk, "label": lbl} for p, gk, lbl in all_manifest_entries()]
     MANIFEST_PATH.write_text(json.dumps({
-        "note": f"object-gate owner-waive manifest for {WAIVER_BATCH_ID} (Urban Standard 30 sprites: 12 legacy flat-box replacements + 4 new KR buildings + 8 vehicles + 6 trees).",
+        "note": f"object-gate owner-waive manifest for {WAIVER_BATCH_ID} (Urban Standard 38 sprites: 12 legacy replacements + 4 new KR buildings + 8 vehicles + 6 trees + 8 KR cool-stone ground tiles).",
         "items": items,
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote manifest ({len(items)} items) -> {MANIFEST_PATH}")
@@ -565,6 +609,59 @@ def bake(dry: bool = False) -> None:
             },
         })
 
+    # 3) 8 Korean Urban Cool-Granite & Block Ground Tiles (lower-layer repeatable patterns)
+    for gid, w, h, ko, desc in KR_GROUND_TILES:
+        assert not ENGLISH_WORD_RE.search(ko), f"ASCII word in {ko}"
+        im = gated_images[PIECES_DIR / f"{gid}.png"]
+        krows = []
+        for ry in range(h):
+            lows = []
+            for rx in range(w):
+                cell = im.crop((rx * T, ry * T, rx * T + T, ry * T + T))
+                assert cell.getbbox(), f"{gid} ({rx},{ry}): empty ground cell"
+                tid = alloc_slot(
+                    f"ogv2kr:ground:{gid}:{rx},{ry}",
+                    cell,
+                    PASS,
+                    "lower",
+                    {
+                        "label": f"{ko} ({rx},{ry})",
+                        "description": f"{desc} (3/4 관문 미통과 — 오너 면제 {WAIVER_BATCH_ID})",
+                        "role": "terrain",
+                        "passage": "passable",
+                        "defaultLayer": "lower",
+                        "tags": ["modern-city", "ground", "walk", "country:kr", ko],
+                        "source": "bundled-default",
+                        "confidence": "high",
+                        "repeatability": "repeat",
+                        "layerBacking": "none",
+                    },
+                )
+                lows.append(tid)
+            krows.append({"tiles": lows, "upperTiles": [-1] * w})
+
+        new_kits.append({
+            "id": gid,
+            "kind": "section",
+            "name": ko,
+            "width": w,
+            "height": h,
+            "tileSize": 16,
+            "rows": krows,
+            "learnedFrom": "db-authored",
+            "ai": {
+                "description": f"{desc} — 아래층 반복 바닥 칸, 걷는다(차선 아님). 3/4 관문 미통과 — 오너 면제({WAIVER_BATCH_ID}).",
+                "placementRules": "보도·광장·시장 통로 아래층에 가로·세로 반복 배치.",
+                "tags": ["modern-city", "terrain", "ground", "country:kr", ko],
+                "role": "terrain",
+                "repeatability": "repeat",
+                "layerHome": "lower",
+                "themes": ["현대 도시", "한국 도시"],
+                "origin": "ai",
+                "confidence": "high",
+            },
+        })
+
     by_new = {k["id"]: k for k in new_kits}
     updated_kits: list[dict] = []
     seen_ids: set[str] = set()
@@ -643,6 +740,7 @@ def bake(dry: bool = False) -> None:
         "legacy_flat_buildings_replaced": len(LEGACY_REPLACE_BUILDINGS),
         "kr_buildings_added": len(NEW_BUILDINGS),
         "kr_vehicles_and_trees_added": len(URBAN_PROPS),
+        "kr_ground_tiles_added": len(KR_GROUND_TILES),
     }
 
     if dry:
@@ -655,7 +753,7 @@ def bake(dry: bool = False) -> None:
     PINS_PATH.write_text(json.dumps(pins, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     OWN_PATH.write_text(json.dumps(own, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     REPORT_PATH.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print("BAKED URBAN STD 30 OK:", json.dumps(report, ensure_ascii=False))
+    print("BAKED URBAN STD 38 OK:", json.dumps(report, ensure_ascii=False))
 
 
 if __name__ == "__main__":
