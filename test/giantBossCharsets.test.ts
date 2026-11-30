@@ -134,5 +134,12 @@ describe("3x3 Giant Boss Walking Charset (UndeadBoss1, 48x48 native 1:1)", () =>
     });
     expect(layout.sprite).toEqual({ x: 0, y: 0, width: 576, height: 576 });
     expect(searchResources("charset", "golem").some((r) => r.id.includes("boss_charset"))).toBe(false);
+
+    project.database.characterAppearances = [{
+      id: "look_boss",
+      name: "Boss Look",
+      charset: { resourceId: "tex_oprn_boss_charset_undead1", index: 1 },
+    }];
+    expect(derivedScaleForBody({ width: 3, height: 3 }, { appearanceId: "look_boss" })).toBe(1);
   });
 });
