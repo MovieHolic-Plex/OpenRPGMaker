@@ -85,6 +85,7 @@ import {
 } from "@/player/actionCombatTypes";
 import { mountActionHud } from "@/player/actionHud";
 import { updateActionAlliesForScene } from "@/player/actionAllies";
+import { doorWalkInActive } from "@/player/playSceneDoorEntry";
 import { restorePlayerBasePose, syncPlayerAutoPose } from "@/player/playerAutoPose";
 import type { ActionCombatObservation, ActionCombatOutcome } from "@/testing/actionCombatProof";
 
@@ -207,7 +208,7 @@ export function updateActionCombatForScene(scene: PlaySceneContext, deltaMs: num
   const state = scene.actionCombatState;
   if (!state) return;
   if (scene.running) {
-    restorePlayerBasePose(scene);
+    if (!scene.playerHop && !doorWalkInActive(scene)) restorePlayerBasePose(scene);
     return;
   }
   // 히트스톱: 남은 시간이 있으면 이번 프레임 갱신을 건너뛴다(입력 큐는 막지 않음).
