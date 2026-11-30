@@ -3380,7 +3380,9 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       turnReference.finish();
       if (thread.canvasProgress === progress) thread.canvasProgress = null;
       if (thread.composerOwner === piOwner) {
-        finishWorkCard({ ok: phase !== "실패" && phase !== "중단", message: phase === "검토 대기" ? "검토 필요" : phase === "실패" ? "실패" : phase === "중단" ? "중단" : undefined }, thread);
+        // 잠금을 기다리다 멈춘 실행은 활동 단계가 없다 — 신호로 「중단」을 보인다(상태줄 turnOk 와 같은 판단).
+        const stopped = phase === "중단" || piRun.signal.aborted;
+        finishWorkCard({ ok: phase !== "실패" && !stopped, message: phase === "검토 대기" ? "검토 필요" : phase === "실패" ? "실패" : stopped ? "중단" : undefined }, thread);
       }
       syncTeamStopHandler();
       refreshAbortButton();
