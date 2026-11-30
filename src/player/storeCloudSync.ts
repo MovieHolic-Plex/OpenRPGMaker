@@ -8,7 +8,7 @@
 //     한쪽만 바뀜 → 그쪽을 따른다. 둘 다 바뀜(충돌) → 저장 시각이 늦은 쪽이 칸을 차지하고, 다른 쪽은 「다른 기기 세이브」로 남긴다.
 //     조용히 지우는 일은 없다. 불러오기 화면에서 언제든 맞바꿔 고를 수 있다.
 // - 이 브라우저에 있던 세이브를 계정에 처음 올리는 것은 묻고 나서다(공용 PC 에서 남의 세이브가 내 계정으로 가지 않게).
-import { autosaveKey, clearRecordKey, saveSlotKey } from "@/player/saveSlots";
+import { autosaveKey, clearRecordKey, saveSlotKey, type SaveSlotIndex } from "@/player/saveSlots";
 import type { StoreGameBoot } from "@/player/storeGameHost";
 import { CLOUD_SLOTS, connectStoreCloud, type CloudBridge, type CloudSlot, type CloudSlotName } from "@/player/storeCloudBridge";
 
@@ -73,7 +73,7 @@ export const cloudOtherKey = (boot: StoreGameBoot, slot: CloudSlotName): string 
 export function localKeyOf(slot: CloudSlotName): string {
   if (slot === "auto") return autosaveKey();
   if (slot === "clear") return clearRecordKey();
-  return saveSlotKey(Number(slot) as 1 | 2 | 3);
+  return saveSlotKey(Number(slot) as SaveSlotIndex);
 }
 
 function readMeta(storage: Storage, boot: StoreGameBoot, account: string): CloudMeta {
@@ -180,13 +180,28 @@ export function chooseCloudOtherSave(slot: CloudSlotName): boolean {
 /** 저장·불러오기 화면 한 줄. 스토어 play 화면 밖(내보낸 게임·새 창)이면 null — 지금 화면 그대로. */
 export function cloudSaveStatusText(): string | null {
   if (!present) return null;
-  if (!present.signedIn || !active) return "☁ 이 브라우저에만 저장됨 — 로그인하면 기기 간 이어하기";
+  if (!present.signedIn || !active) return "☁ 이 브라우저에만 저장됨 — 위 로그인 버튼으로 클라우드 동기화";
   switch (active.status) {
     case "pending": return "☁ 클라우드에 올리는 중…";
     case "error": return "☁ 클라우드 저장 실패 — 이 브라우저에는 저장됨";
     case "local-only": return "☁ 이 브라우저에만 저장됨(계정에 올리지 않기로 함)";
     default: return "☁ 클라우드 저장됨";
   }
+}
+
+function refreshStatusDom(): void {
+  if (typeof document === "undefined") return;
+  const text = cloudSaveStatusText();
+  if (!text) return;
+  for (const node of document.querySelectorAll<HTMLElement>("[data-testid='cloud-save-status']")) {
+    node.textContent = text;
+  }
+}
+
+function setSyncStatus(sync: ActiveSync, status: Status, bridgeState?: "on" | "pending" | "synced" | "error"): void {
+  sync.status = status;
+  if (bridgeState) sync.bridge.state(bridgeState);
+  refreshStatusDom();
 }
 
 // ── 부팅 ──────────────────────────────────────────────────────────────
@@ -219,8 +234,7 @@ export async function startStoreCloudSync(root: HTMLElement, boot: StoreGameBoot
   active = sync;
   if (!cloud) {
     // 목록을 못 받았다(네트워크·서버). 로컬만으로 돈다 — 쓰기는 다음에 다시 시도한다.
-    sync.status = "error";
-    bridge.state("error");
+    setSyncStatus(sync, "error", "error");
     sync.restoreHook = installHook(sync);
     return { bridge: true, signedIn: true, pulled: 0, conflicts: 0, offered: 0 };
   }
@@ -268,7 +282,7 @@ export async function startStoreCloudSync(root: HTMLElement, boot: StoreGameBoot
       if (choice === "upload") pushes.push(offer);
       else sync.meta.slots[offer.slot] = { rev: offer.base, hash: contentHash(local), localOnly: true };
     }
-    if (choice !== "upload") sync.status = "local-only";
+    if (choice !== "upload") setSyncStatus(sync, "local-only");
     saveMeta(sync);
   }
   sync.restoreHook = installHook(sync);
@@ -279,7 +293,7 @@ export async function startStoreCloudSync(root: HTMLElement, boot: StoreGameBoot
     sync.meta.slots[push.slot] = { rev: push.base, hash: "" };
     void pushSlot(sync, push.slot);
   }
-  if (pushes.length === 0 && sync.status !== "local-only") bridge.state("synced");
+  if (pushes.length === 0 && sync.status !== "local-only") setSyncStatus(sync, "synced", "synced");
   if (conflicts > 0) showCloudToast(root, "다른 기기 세이브가 있어요 — 불러오기 화면에서 고를 수 있어요");
   return { bridge: true, signedIn: true, pulled, conflicts, offered: offers.length };
 }
@@ -315,7 +329,7 @@ function installHook(sync: ActiveSync): () => void {
 function schedulePush(sync: ActiveSync, slot: CloudSlotName, delay: number): void {
   const timer = sync.timers.get(slot);
   if (timer) clearTimeout(timer);
-  if (sync.status !== "error") { sync.status = "pending"; }
+  if (sync.status !== "error") { setSyncStatus(sync, "pending", "pending"); }
   sync.timers.set(slot, setTimeout(() => { sync.timers.delete(slot); void pushSlot(sync, slot); }, delay));
 }
 
@@ -328,7 +342,7 @@ async function pushSlot(sync: ActiveSync, slot: CloudSlotName, attempt = 0): Pro
   const meta = sync.meta.slots[slot];
   if (meta && !meta.localOnly && meta.hash === hash) { settle(sync); return; }
   sync.inFlight.add(slot);
-  sync.status = "pending";
+  setSyncStatus(sync, "pending", "pending");
   try {
     const savedAt = savedAtMs(local);
     const result = await sync.bridge.put(slot, local, meta?.rev ?? 0, savedAt ? new Date(savedAt).toISOString() : null);
@@ -358,8 +372,7 @@ async function pushSlot(sync: ActiveSync, slot: CloudSlotName, attempt = 0): Pro
         sync.status = "synced";
       }
     } else {
-      sync.status = "error";
-      sync.bridge.state("error");
+      setSyncStatus(sync, "error", "error");
       setTimeout(() => { if (active === sync) schedulePush(sync, slot, 0); }, RETRY_DELAY_MS);
       return;
     }
@@ -372,8 +385,7 @@ async function pushSlot(sync: ActiveSync, slot: CloudSlotName, attempt = 0): Pro
 
 function settle(sync: ActiveSync): void {
   if (sync.inFlight.size > 0 || sync.timers.size > 0 || sync.status === "error") return;
-  sync.status = "synced";
-  sync.bridge.state("synced");
+  setSyncStatus(sync, "synced", "synced");
 }
 
 // ── 작은 창 ────────────────────────────────────────────────────────────

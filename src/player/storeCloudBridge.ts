@@ -9,7 +9,11 @@
 // 부모가 없거나(새 창·내보낸 zip·데스크톱) 답이 없으면 null — 플레이어는 지금처럼 브라우저 저장만 쓴다.
 import type { StoreGameBoot } from "@/player/storeGameHost";
 
-export const CLOUD_SLOTS = ["1", "2", "3", "auto", "clear"] as const;
+export const CLOUD_SLOTS = [
+  "1", "2", "3", "4", "5", "6", "7", "8", "9", "10",
+  "11", "12", "13", "14", "15", "16", "17", "18", "19", "20",
+  "auto", "clear",
+] as const;
 export type CloudSlotName = (typeof CLOUD_SLOTS)[number];
 
 export interface CloudSlot {
@@ -32,8 +36,8 @@ export interface CloudBridge {
   readonly account: string;
   list(): Promise<CloudSlot[] | null>;
   put(slot: CloudSlotName, payload: string, baseRevision: number, savedAt: string | null): Promise<CloudPutResult>;
-  /** play 화면 아래 줄을 바꾼다(on·synced·error). */
-  state(state: "on" | "synced" | "error"): void;
+  /** play 화면 상단 배지·아래 줄을 바꾼다(on·pending·synced·error). */
+  state(state: "on" | "pending" | "synced" | "error"): void;
 }
 
 const isSlotName = (value: unknown): value is CloudSlotName => typeof value === "string" && (CLOUD_SLOTS as readonly string[]).includes(value);
