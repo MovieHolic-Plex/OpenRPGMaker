@@ -6,6 +6,18 @@
 
 <!-- releases -->
 
+## 0.467.0 — 2026-11-30
+
+### 주요 변경
+
+- **charsets** — remake 30 Wizarding human sprites in EasyRPG RTP style via char-gen-v2 (Carbon 4 Medium) (#5546) (`ee8f73f`)
+- **portraits** — add Heroes 1 (8) + ScarloxyPeople 1-5#1 (27) faces & busts (#5533) (`329a453`)
+
+### 기능
+
+- **charsets** — remake 30 Wizarding human sprites in EasyRPG RTP style via char-gen-v2 (Carbon 4 Medium) (#5546) (`ee8f73f`)
+- **portraits** — add Heroes 1 (8) + ScarloxyPeople 1-5#1 (27) faces & busts (#5533) (`329a453`)
+
 ## 0.466.0 — 2026-11-30
 
 ### 주요 변경
