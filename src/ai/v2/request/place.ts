@@ -32,6 +32,15 @@ const HOUSE_NOUNS = String.raw`${kw("집", "안")}|빵집|찻집|술집|꽃집|�
 const EN_HOUSE_BUILD_VERBS = String.raw`\b(?:build|make|add|create|place|put|construct)\b`;
 /** 집·건물 한 채를 짓거나 놓는 요청(NPC·마을 전체 제외) — 단일 집 실내 누락 마감 검사(gameAskedChecks.ts)가 읽는다. */
 export const HOUSE_BUILD_WORDS = new RegExp(`(?:${HOUSE_NOUNS})${NOT_THE_PLACE}[^.!?\\n]{0,16}(?:${BUILD_VERBS}|놓아|놔|세워|세우|두어|둬|올려)|(?:새|새로운|new)\\s*(?:${HOUSE_NOUNS})|${EN_HOUSE_BUILD_VERBS}[^.!?\\n]{0,20}(?:${HOUSE_NOUNS})${NOT_THE_PLACE}`, "iu");
+
+const SETTLEMENT_LOCATION_RE = /(?:마을|도시|거리|골목)(?:에|에서|의|안|밖|한쪽|근처|주변|옆)|\b(?:in|at|on|near|by|around|inside|outside)\s+(?:the\s+|this\s+|that\s+|a\s+)?(?:village|town|city|street)\b/giu;
+const WHOLE_SETTLEMENT_RE = /마을|도시|거리|골목|성채|왕국|\b(?:village|town|city|street)\b/iu;
+
+/** 단일 집·건물 시공 요청(외관만·마을 전체 제외)인지 판정한다. */
+export function asksSingleHouseBuild(topic: string): boolean {
+  if (!HOUSE_BUILD_WORDS.test(topic) || EXTERIOR_ONLY_WORDS.test(topic)) return false;
+  return !WHOLE_SETTLEMENT_RE.test(topic.replace(SETTLEMENT_LOCATION_RE, " "));
+}
 /** 이미 있는 맵에 물길·다리·작은 물건을 덧그리는 요청(맵을 새로 짓지 않는다) — v1 결정론 덧그리기 도구 셋. */
 export const TERRAIN_WORDS = /다리\s*(를|가|위|에|앞|옆|건너|밑|아래|목)|돌다리|나무다리|(?<![가-힣])강(?:을|이|물)|강 상류|강 하류|개울|냇물|시냇|연못을|물길|폭포|레버|팻말|표지판|간판|bridge|lever|signpost/iu;
 
