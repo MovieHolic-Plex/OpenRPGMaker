@@ -121,16 +121,16 @@ function drawBox(png: PNG, x: number, y: number, w: number, h: number, rgb: [num
   }
 }
 
-function makeGriddedPng(raw1x: Buffer, ox: number, oy: number, w: number, h: number) {
+function makeGriddedPng(raw1x: Buffer, ox: number, oy: number, w: number, h: number, tileSize: number) {
   const src = PNG.sync.read(raw1x);
-  const scale = 4;
-  const cellPx = 16 * scale;
+  const scale = Math.max(2, Math.round(64 / tileSize));
+  const cellPx = tileSize * scale;
   const pad = 28;
   const dst = new PNG({ width: pad + w * cellPx + 4, height: pad + h * cellPx + 4 });
   for (let y = 0; y < dst.height; y++) for (let x = 0; x < dst.width; x++) putPx(dst, x, y, 22, 26, 36, 255);
-  for (let py = 0; py < h * 16; py++) {
-    for (let px = 0; px < w * 16; px++) {
-      const si = ((oy * 16 + py) * src.width + (ox * 16 + px)) * 4;
+  for (let py = 0; py < h * tileSize; py++) {
+    for (let px = 0; px < w * tileSize; px++) {
+      const si = ((oy * tileSize + py) * src.width + (ox * tileSize + px)) * 4;
       for (let dy = 0; dy < scale; dy++) for (let dx = 0; dx < scale; dx++) {
         putPx(dst, pad + px * scale + dx, pad + py * scale + dy, src.data[si]!, src.data[si + 1]!, src.data[si + 2]!, 255);
       }
@@ -168,6 +168,25 @@ function renderOverlay(base: PNG, pad: number, cellPx: number, passage: readonly
   return PNG.sync.write(out);
 }
 
+const ALLOWED_RAW_PASSAGE_RE = /^[.X*O#D ]*$/u;
+
+/** 모델이 반환한 통행 행렬의 크기·문자 형식을 먼저 검증한다(누락·오형식을 모두 '.'로 덮지 않게). */
+function validateRawPassageGrid(kit: SectionStructureKitDef, rawGrid: unknown): string[] {
+  if (!Array.isArray(rawGrid) || rawGrid.length !== kit.height) {
+    return [`passage grid must have ${kit.height} rows (got ${Array.isArray(rawGrid) ? rawGrid.length : typeof rawGrid})`];
+  }
+  const errors: string[] = [];
+  for (let y = 0; y < kit.height; y++) {
+    const row = rawGrid[y];
+    if (typeof row !== "string" || row.length !== kit.width) {
+      errors.push(`passage row ${y} must be string of length ${kit.width}`);
+    } else if (!ALLOWED_RAW_PASSAGE_RE.test(row)) {
+      errors.push(`passage row ${y} contains disallowed characters: ${JSON.stringify(row)}`);
+    }
+  }
+  return errors;
+}
+
 /** 타일이 아예 없는 빈 칸은 모델이 `*`/`X`를 넣어도 강제로 ` `(공백)으로 정리한다. */
 function normalizePassageWithEmptyCells(kit: SectionStructureKitDef, rawGrid: readonly string[]): string[] {
   const out: string[] = [];
@@ -194,9 +213,9 @@ function normalizeParts(kit: SectionStructureKitDef, rawParts: readonly any[]): 
     if (!raw || typeof raw !== "object" || !VALID_PART_KINDS.has(String(raw.kind))) continue;
     const dx = Number(raw.dx ?? raw.x);
     const dy = Number(raw.dy ?? raw.y);
-    const w = Math.max(1, Number(raw.w ?? 1));
-    const h = Math.max(1, Number(raw.h ?? 1));
-    if (!Number.isInteger(dx) || !Number.isInteger(dy)) continue;
+    const w = raw.w === undefined ? 1 : Number(raw.w);
+    const h = raw.h === undefined ? 1 : Number(raw.h);
+    if (!Number.isInteger(dx) || !Number.isInteger(dy) || !Number.isInteger(w) || !Number.isInteger(h) || w < 1 || h < 1) continue;
     if (dx < 0 || dy < 0 || dx + w > kit.width || dy + h > kit.height) continue;
     seq += 1;
     const approachRaw = raw.approach;
@@ -305,13 +324,14 @@ async function mapOne(kit: SectionStructureKitDef) {
     }
   }
 
+  const tileSize = kit.tileSize ?? ts!.tileSize ?? 16;
   const raw1x = renderMapPng({ ...proj, startMapId: "" } as Project, map, 1).png;
-  const { png: gridPng, buf: gridBuf, pad, cellPx } = makeGriddedPng(raw1x, ox, oy, kit.width, kit.height);
+  const { png: gridPng, buf: gridBuf, pad, cellPx } = makeGriddedPng(raw1x, ox, oy, kit.width, kit.height, tileSize);
 
   const prompt = [
-    `Annotate a 16px-tile 3/4 top-down RPG pixel-art object using OpenRPGMaker's canonical ObjectSpecV1 passage grid and StructureKitPart schema.`,
+    `Annotate a ${tileSize}px-tile 3/4 top-down RPG pixel-art object using OpenRPGMaker's canonical ObjectSpecV1 passage grid and StructureKitPart schema.`,
     `Kit: "${kit.name ?? kit.id}" (${kit.id}) | Size: ${kit.width} cols (dx=0..${kit.width - 1}) x ${kit.height} rows (dy=0..${kit.height - 1}).`,
-    `Image has 16px tile grid lines with column indices along top and row indices along left.`,
+    `Image has ${tileSize}px tile grid lines with column indices along top and row indices along left.`,
     ``,
     `passage[dy] (exact length ${kit.width}, ${kit.height} rows) uses ONLY these 4 characters:`,
     `  "." = walkable floor / flat ground`,
@@ -338,9 +358,11 @@ async function mapOne(kit: SectionStructureKitDef) {
   const ms = Date.now() - t0;
   const match = reply.match(/\{[\s\S]*\}/u);
   const parsed = JSON.parse(match ? match[0] : reply);
-  const passage = normalizePassageWithEmptyCells(kit, Array.isArray(parsed.passage) ? parsed.passage : []);
+  const currentPassage = kitPassageGrid(ts!, kit);
+  const passageErrors = validateRawPassageGrid(kit, parsed.passage);
+  const passage = passageErrors.length === 0 ? normalizePassageWithEmptyCells(kit, parsed.passage as string[]) : currentPassage;
   const parts = normalizeParts(kit, Array.isArray(parsed.parts) ? parsed.parts : []);
-  const validationErrors = validateKitParts(kit, parts);
+  const validationErrors = [...passageErrors, ...validateKitParts(kit, parts)];
   const overlayFile = `${kit.id.replace(/[^a-zA-Z0-9._-]/gu, "_")}-overlay.png`;
   const overlayBuf = renderOverlay(gridPng, pad, cellPx, passage, parts);
   writeFileSync(resolve(outDir, overlayFile), overlayBuf);
@@ -351,7 +373,7 @@ async function mapOne(kit: SectionStructureKitDef) {
     name: kit.name ?? kit.id,
     size: { w: kit.width, h: kit.height },
     objectType: String(parsed.objectType ?? "other"),
-    currentPassage: kitPassageGrid(ts!, kit),
+    currentPassage,
     proposedPassage: passage,
     currentParts: kit.parts ?? [],
     proposedParts: parts,

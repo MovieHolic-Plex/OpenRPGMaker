@@ -96,6 +96,7 @@ function makeOutdoorProjectWithKits(): {
           { tiles: [-1, -1, -1], upperTiles: [1, 3, 1] },
         ],
         parts: [{ id: "door", kind: "entrance", dx: 1, dy: 1, w: 1, h: 1 }],
+        learnedFrom: "pack-preset",
       },
     ],
   };

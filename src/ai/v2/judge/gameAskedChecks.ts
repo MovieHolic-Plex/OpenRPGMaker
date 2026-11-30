@@ -103,37 +103,30 @@ export function worldChecks({ before, after, task, changed, kinds, asked }: Game
     const asksSingleHouse = HOUSE_BUILD_WORDS.test(own) && !EXTERIOR_ONLY_WORDS.test(own)
       && !/마을|도시|거리|골목|성채|왕국|\b(?:village|town|city|street)\b/iu.test(withoutWhere);
     if (asksSingleHouse) {
-      const hasAnyNewIndoor = Object.keys(after.maps).some((id) => {
-        if (before.maps[id]) return false;
-        const m = after.maps[id] as unknown as { mapRole?: string; climate?: { mode?: string } };
-        return m.mapRole === "interior" || m.climate?.mode === "indoor";
-      });
-      if (!hasAnyNewIndoor) {
-        const unlinked: { mapId: string; mapName: string; x: number; y: number; front: { x: number; y: number } }[] = [];
-        for (const map of Object.values(after.maps)) {
-          const prevMap = before.maps[map.id];
-          if (!prevMap) continue;
-          const m = map as unknown as { mapRole?: string; climate?: { mode?: string } };
-          if (m.mapRole === "interior" || m.mapRole === "dungeon" || m.climate?.mode === "indoor") continue;
-          const prevDoors = new Set(buildingEntrances(before, prevMap).map((d) => `${d.x},${d.y}`));
-          for (const d of buildingEntrances(after, map)) {
-            if (prevDoors.has(`${d.x},${d.y}`)) continue;
-            const linked = (map.events ?? []).some((ev) =>
-              ev.x === d.x && (ev.y === d.y || ev.y === d.front.y)
-              && JSON.stringify(ev.pages ?? ev.commands ?? []).includes('"kind":"transfer"'),
-            );
-            if (!linked) unlinked.push({ mapId: map.id, mapName: map.name ?? map.id, x: d.x, y: d.y, front: d.front });
-          }
+      const unlinked: { mapId: string; mapName: string; x: number; y: number; front: { x: number; y: number } }[] = [];
+      for (const map of Object.values(after.maps)) {
+        const prevMap = before.maps[map.id];
+        if (!prevMap) continue;
+        const m = map as unknown as { mapRole?: string; climate?: { mode?: string } };
+        if (m.mapRole === "interior" || m.mapRole === "dungeon" || m.climate?.mode === "indoor") continue;
+        const prevDoors = new Set(buildingEntrances(before, prevMap).map((d) => `${d.x},${d.y}`));
+        for (const d of buildingEntrances(after, map)) {
+          if (prevDoors.has(`${d.x},${d.y}`)) continue;
+          const linked = (map.events ?? []).some((ev) =>
+            ev.x === d.x && (ev.y === d.y || ev.y === d.front.y)
+            && JSON.stringify(ev.pages ?? ev.commands ?? []).includes('"kind":"transfer"'),
+          );
+          if (!linked) unlinked.push({ mapId: map.id, mapName: map.name ?? map.id, x: d.x, y: d.y, front: d.front });
         }
-        if (unlinked.length) {
-          const d = unlinked[0]!;
-          problems.push(tagged(
-            "game",
-            "집 실내",
-            `요청에 집·건물 시공이 있어 「${d.mapName}」(${d.mapId}) 에 새 건물 문 (${d.x},${d.y}) [문앞 (${d.front.x},${d.front.y})] 이 세워졌지만 들어갈 실내 맵과 문 이동 이벤트가 없다 — 외관만 요청한 게 아니면 build_hand_interior_room(또는 make_place type:'interior')으로 실내 맵을 만들고 create_transfer_pair({a:{mapId:'${d.mapId}', x:${d.x}, y:${d.y}}, b:{mapId:<실내 mapId>, x:<출구x>, y:<출구y>}}) 로 실제 문 칸에 잇는다.`,
-            { target: { mapId: d.mapId }, variant: "no-interior" },
-          ));
-        }
+      }
+      if (unlinked.length) {
+        const d = unlinked[0]!;
+        problems.push(tagged(
+          "game",
+          "집 실내",
+          `요청에 집·건물 시공이 있어 「${d.mapName}」(${d.mapId}) 에 새 건물 문 (${d.x},${d.y}) [문앞 (${d.front.x},${d.front.y})] 이 세워졌지만 들어갈 실내 맵과 문 이동 이벤트가 없다 — 외관만 요청한 게 아니면 build_hand_interior_room(또는 make_place type:'interior')으로 실내 맵을 만들고 create_transfer_pair({a:{mapId:'${d.mapId}', x:${d.x}, y:${d.y}}, b:{mapId:<실내 mapId>, x:<출구x>, y:<출구y>}}) 로 실제 문 칸에 잇는다.`,
+          { target: { mapId: d.mapId }, variant: "no-interior" },
+        ));
       }
     }
   }

@@ -369,20 +369,24 @@ export function placementProblems(project: Project, map: GameMap, eventIds?: Rea
       const prop = isDoorArtCell(project, map, ev.x, ev.y) || isEntranceArt(project, map, ev.x, ev.y) ? undefined : upperLabelsAt(project, map, ev.x, ev.y).find((l) => !GATE_ART.test(l) && LOOSE_PROP.test(l));
       if (prop) out.push({ kind: "transfer-prop", eventId: ev.id, name, at: { x: ev.x, y: ev.y }, detail: `출입구 (${ev.x},${ev.y}) 가 물건 그림 「${prop.replace(/\s*\([^)]*\)\s*$/u, "")}」 위에 있다 — 물건을 밟으면 순간 이동하는 것처럼 보인다` });
       const edge = ev.x === 0 || ev.y === 0 || ev.x === map.width - 1 || ev.y === map.height - 1;
-      const outdoor = (map as unknown as { mapRole?: string; climate?: { mode?: string } }).mapRole !== "dungeon" && (map as unknown as { climate?: { mode?: string } }).climate?.mode !== "indoor";
+      const srcMeta = map as unknown as { mapRole?: string; climate?: { mode?: string } };
+      const outdoor = srcMeta.mapRole !== "dungeon" && srcMeta.mapRole !== "interior" && srcMeta.climate?.mode !== "indoor";
       const targets = transferTargets(ev).map((id) => project.maps[id]).filter((m): m is GameMap => Boolean(m));
       const toInterior = targets.find((m) => { const mr = m as unknown as { mapRole?: string; climate?: { mode?: string } }; return mr.mapRole === "interior" || mr.climate?.mode === "indoor"; });
       const toDungeon = targets.find((m) => (m as unknown as { mapRole?: string }).mapRole === "dungeon");
-      // 바로 옆 1~2칸에 비어 있는 건물 문이 있는데 문 그림 칸이 아닌 맨바닥·벽 칸에 출입구가 놓였으면 짚는다.
+      // 바로 옆 1~2칸에 비어 있는 건물 문이 있는데 문 그림 칸도, 문 바로 앞 정면 칸(trigger:"front")도 아닌 옆 칸에 출입구가 놓였으면 짚는다.
       if (outdoor && !edge && !isEntranceArt(project, map, ev.x, ev.y) && (toInterior || toDungeon)) {
         bldgDoors ??= buildingEntrances(project, map);
-        const nearDoor = bldgDoors
-          .filter((d) => !(map.events ?? []).some((other) => other.id !== ev.id && hasTransfer(other) && other.x === d.x && other.y === d.y))
-          .filter((d) => Math.abs(d.x - ev.x) <= 2 && Math.min(Math.abs(d.y - ev.y), Math.abs(d.front.y - ev.y)) <= 1)
-          .sort((a, b) => (Math.abs(a.x - ev.x) + Math.abs(a.y - ev.y)) - (Math.abs(b.x - ev.x) + Math.abs(b.y - ev.y)))[0];
-        if (nearDoor) {
-          out.push({ kind: "door-off-art", eventId: ev.id, name, at: { x: ev.x, y: ev.y }, detail: `출입구 (${ev.x},${ev.y}) 가 바로 옆 건물 문 (${nearDoor.x},${nearDoor.y}) [문앞 (${nearDoor.front.x},${nearDoor.front.y})] 이 아닌 빈 칸에 있다` });
-          continue;
+        const onDoorFront = bldgDoors.some((d) => d.front.x === ev.x && d.front.y === ev.y);
+        if (!onDoorFront) {
+          const nearDoor = bldgDoors
+            .filter((d) => !(map.events ?? []).some((other) => other.id !== ev.id && hasTransfer(other) && other.x === d.x && other.y === d.y))
+            .filter((d) => Math.abs(d.x - ev.x) <= 2 && Math.min(Math.abs(d.y - ev.y), Math.abs(d.front.y - ev.y)) <= 1)
+            .sort((a, b) => (Math.abs(a.x - ev.x) + Math.abs(a.y - ev.y)) - (Math.abs(b.x - ev.x) + Math.abs(b.y - ev.y)))[0];
+          if (nearDoor) {
+            out.push({ kind: "door-off-art", eventId: ev.id, name, at: { x: ev.x, y: ev.y }, detail: `출입구 (${ev.x},${ev.y}) 가 바로 옆 건물 문 (${nearDoor.x},${nearDoor.y}) [문앞 (${nearDoor.front.x},${nearDoor.front.y})] 이 아닌 빈 칸에 있다` });
+            continue;
+          }
         }
       }
       const to = toDungeon ?? toInterior;

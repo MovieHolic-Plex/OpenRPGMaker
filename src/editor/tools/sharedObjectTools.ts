@@ -297,13 +297,15 @@ export const SHARED_OBJECT_TOOLS: readonly ToolDefinition[] = [
       catch (error) { return fail(error instanceof Error ? error.message : String(error)); }
       // 타 타일셋의 건물 킷(입구 부위 있음)을 찍었으면 이식된 타일 번호로 대상 타일셋 structureKits 에도 등록한다 —
       // 그래야 buildingEntrances · isEntranceArt · create_transfer_pair 가 이식된 집의 문을 진짜 문으로 알아보고 부딪힘 트리거를 단다.
+      // 부분 레이어("lower")로 먼저 찍고 나중에 "upper"/"both"로 다시 찍어도 기존 미매핑(-1) 칸이 최신 이식 타일로 보강되도록 병합한다.
       if (kitDef && resolved.entrances?.length && resolved.source.id !== map.tilesetId && result.tileMap) {
         const targetTs = project.tilesets[map.tilesetId];
         if (targetTs) {
           const graftedId = `grafted:${resolved.source.id}:${kitDef.id}`;
-          if (!(targetTs.structureKits ?? []).some((k) => k.id === graftedId)) {
-            const tileMap = result.tileMap;
-            const remap = (t: number) => (t < 0 ? -1 : (tileMap.get(t) ?? -1));
+          const tileMap = result.tileMap;
+          const remap = (t: number) => (t < 0 ? -1 : (tileMap.get(t) ?? -1));
+          const existingIdx = (targetTs.structureKits ?? []).findIndex((k) => k.id === graftedId);
+          if (existingIdx < 0) {
             const cloned: StructureKitDef = {
               ...structuredClone(kitDef),
               id: graftedId,
@@ -313,6 +315,33 @@ export const SHARED_OBJECT_TOOLS: readonly ToolDefinition[] = [
               })),
             };
             targetTs.structureKits = [...(targetTs.structureKits ?? []), cloned];
+          } else {
+            const prev = targetTs.structureKits![existingIdx]!;
+            if (prev.kind === "section") {
+              const merged: StructureKitDef = {
+                ...prev,
+                rows: kitDef.rows.map((row, ry) => {
+                  const prevRow = prev.rows[ry];
+                  return {
+                    tiles: row.tiles.map((t, rx) => {
+                      const mapped = remap(t);
+                      return mapped >= 0 ? mapped : (prevRow?.tiles?.[rx] ?? -1);
+                    }),
+                    ...(row.upperTiles
+                      ? {
+                        upperTiles: row.upperTiles.map((t, rx) => {
+                          const mapped = remap(t);
+                          return mapped >= 0 ? mapped : (prevRow?.upperTiles?.[rx] ?? -1);
+                        }),
+                      }
+                      : {}),
+                  };
+                }),
+              };
+              const nextKits = [...(targetTs.structureKits ?? [])];
+              nextKits[existingIdx] = merged;
+              targetTs.structureKits = nextKits;
+            }
           }
         }
       }

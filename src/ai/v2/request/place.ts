@@ -29,8 +29,9 @@ export const buildsPlaceBeyondWhere = (topic: string): boolean => PLACE_BUILD_WO
 export const EXTERIOR_ONLY_WORDS = /외관\s*만|겉\s*만|겉모습\s*만|실내\s*(?:없이|빼고|말고|안\s*만들)|장식\s*용|exterior\s*only|outside\s*only|no\s*interior/iu;
 
 const HOUSE_NOUNS = String.raw`${kw("집", "안")}|빵집|찻집|술집|꽃집|옷집|빈집|옛집|시골집|초가집|기와집|살림집|오두막|주택|민가|저택|상점|가게(?!\s*(?:해|할\s*수|하게|하도록|돼|되[게면어도]|이어))|여관|주점|대장간|교회|성당|약방|창고|건물|\b(?:house|cottage|cabin|hut|shop|inn|tavern|bakery|smithy|chapel|building)\b`;
+const EN_HOUSE_BUILD_VERBS = String.raw`\b(?:build|make|add|create|place|put|construct)\b`;
 /** 집·건물 한 채를 짓거나 놓는 요청(NPC·마을 전체 제외) — 단일 집 실내 누락 마감 검사(gameAskedChecks.ts)가 읽는다. */
-export const HOUSE_BUILD_WORDS = new RegExp(`(?:${HOUSE_NOUNS})${NOT_THE_PLACE}[^.!?\\n]{0,16}(?:${BUILD_VERBS}|놓아|놔|세워|세우|두어|둬|올려)|(?:새|새로운|new)\\s*(?:${HOUSE_NOUNS})`, "iu");
+export const HOUSE_BUILD_WORDS = new RegExp(`(?:${HOUSE_NOUNS})${NOT_THE_PLACE}[^.!?\\n]{0,16}(?:${BUILD_VERBS}|놓아|놔|세워|세우|두어|둬|올려)|(?:새|새로운|new)\\s*(?:${HOUSE_NOUNS})|${EN_HOUSE_BUILD_VERBS}[^.!?\\n]{0,20}(?:${HOUSE_NOUNS})${NOT_THE_PLACE}`, "iu");
 /** 이미 있는 맵에 물길·다리·작은 물건을 덧그리는 요청(맵을 새로 짓지 않는다) — v1 결정론 덧그리기 도구 셋. */
 export const TERRAIN_WORDS = /다리\s*(를|가|위|에|앞|옆|건너|밑|아래|목)|돌다리|나무다리|(?<![가-힣])강(?:을|이|물)|강 상류|강 하류|개울|냇물|시냇|연못을|물길|폭포|레버|팻말|표지판|간판|bridge|lever|signpost/iu;
 
