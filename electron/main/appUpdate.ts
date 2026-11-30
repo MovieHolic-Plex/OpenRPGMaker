@@ -3,7 +3,7 @@
 // 공급자는 GitHub 릴리스다(공개 저장소). 패키지 안 app-update.yml(electron-builder publish 설정)이 주소를 갖는다.
 // 릴리스 워크플로가 latest.yml·latest-linux.yml·blockmap 을 올린 판부터 실제로 받는다 — 그 전 판은 확인이 404 로 끝나고 조용히 넘어간다.
 import { app, BrowserWindow, ipcMain, shell } from "electron";
-import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { OPRN_CHANNELS } from "../shared/channels";
 import {
@@ -18,11 +18,13 @@ import {
   portableDownloadUrl,
   releasesLatestPageUrl,
   restoreLaunchEnv,
+  shouldRefreshPreparedUpdate,
   snapshotLaunchEnv,
   summarizeReleaseNotes,
-  summarizeReleaseNotesRange,
+  summarizeReleaseNotesRangeDetailed,
   isReleaseNoteHeading,
   type ReleaseFeedEntry,
+  type ReleaseNotesRangeSummary,
   type AppUpdateMode,
   type AppUpdateState,
   type AppUpdateStatus,
@@ -43,10 +45,14 @@ let prefs: StoredPrefs = { enabled: true };
 let whatsNew: AppUpdateWhatsNew | null = null;
 let updater: Updater | null = null;
 let attachPromise: Promise<void> | null = null;
+let firstCheckTimer: ReturnType<typeof setTimeout> | null = null;
 let timer: ReturnType<typeof setInterval> | null = null;
 let installing = false;
+let checkInFlight = false;
 let manualCheckInFlight = false;
 let manualDownloadOwned = false;
+let preparedFallbackOnCheckError: Extract<AppUpdateState, { readonly kind: "ready" }> | null = null;
+let readyRefreshInFlight: Promise<AppUpdateStatus> | null = null;
 /** 켜질 때의 경로 환경 변수. 이 모듈은 main.ts 가 import 할 때 평가되므로 startApp 이 값을 쓰기 전이다. */
 const launchEnv = snapshotLaunchEnv(process.env);
 
@@ -68,9 +74,24 @@ function readPrefs(): StoredPrefs {
   try {
     if (!existsSync(prefsPath())) return { enabled: true };
     const raw = JSON.parse(readFileSync(prefsPath(), "utf8")) as Partial<StoredPrefs>;
-    const pending = raw.pending && typeof raw.pending.version === "string" && Array.isArray(raw.pending.lines)
-      ? { version: raw.pending.version, lines: raw.pending.lines.filter((line): line is string => typeof line === "string") }
-      : undefined;
+    const rawPending = raw.pending;
+    const pending: AppUpdateWhatsNew | undefined =
+      rawPending && typeof rawPending.version === "string" && Array.isArray(rawPending.lines)
+        ? {
+            version: rawPending.version,
+            ...(typeof rawPending.fromVersion === "string" && rawPending.fromVersion.trim()
+              ? { fromVersion: rawPending.fromVersion.trim() }
+              : {}),
+            ...(typeof rawPending.versionCount === "number" && Number.isFinite(rawPending.versionCount) && rawPending.versionCount > 0
+              ? { versionCount: Math.floor(rawPending.versionCount) }
+              : {}),
+            ...(typeof rawPending.omittedVersionCount === "number" && Number.isFinite(rawPending.omittedVersionCount) && rawPending.omittedVersionCount > 0
+              ? { omittedVersionCount: Math.floor(rawPending.omittedVersionCount) }
+              : {}),
+            ...(rawPending.moreThanFetched === true ? { moreThanFetched: true } : {}),
+            lines: rawPending.lines.filter((line): line is string => typeof line === "string"),
+          }
+        : undefined;
     return { enabled: raw.enabled !== false, ...(pending ? { pending } : {}) };
   } catch {
     return { enabled: true };
@@ -111,33 +132,88 @@ function friendlyUpdateError(error: unknown): string {
   return "업데이트를 확인하지 못했어요. 잠시 후 다시 시도해 주세요.";
 }
 
-async function check(): Promise<void> {
-  if (!updater || !prefs.enabled || installing) return;
-  if (state.kind === "ready" || state.kind === "checking" || state.kind === "downloading") return;
+/**
+ * GitHub 웹 `releases/latest` JSON 으로 현재 최신 정식 태그만 가볍게 확인한다(API 60/hr 제한 없음).
+ * 이미 `ready` 상태일 때 665MB 캐시 재해싱이나 UI 깜빡임 없이 더 새 판이 나왔는지 먼저 확인하기 위해 쓴다.
+ */
+async function fetchLatestPublishedVersion(timeoutMs = 8_000): Promise<string | null> {
+  if (e2eLog()) return null;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
   try {
+    const response = await fetch(releasesLatestPageUrl(), {
+      headers: {
+        Accept: "application/json",
+        "User-Agent": `OPRN-Studio/${app.getVersion()}`,
+      },
+      signal: controller.signal,
+    });
+    if (!response.ok) return null;
+    const data = (await response.json()) as { tag_name?: unknown };
+    const latest = typeof data.tag_name === "string" ? data.tag_name.replace(/^v/i, "").trim() : "";
+    return latest || null;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+/**
+ * `ready` 상태(이전 판 다운로드 완료)에서 재시작 없이 더 새 판으로 갈아탈 때,
+ * electron-updater 가 `cacheDir/current.blockmap` 에 미리 복사해 둔 중간 판의 blockmap 을 지운다.
+ * 지우지 않으면 설치된 구버전 `installer.exe` 와 중간 판 blockmap 이 어긋나 차등 다운로드가 체크섬 불일치로 실패하고
+ * 665MB 전체 재다운로드로 떨어진다. 비워 두면 electron-updater 가 서버에서 현재 실행 버전의 정품 blockmap 을 받아 차등 성공한다.
+ */
+function clearStaleCachedBlockMap(activeUpdater: Updater): void {
+  try {
+    const helper = (activeUpdater as unknown as { downloadedUpdateHelper?: { cacheDir?: unknown } }).downloadedUpdateHelper;
+    if (typeof helper?.cacheDir !== "string" || !helper.cacheDir) return;
+    rmSync(join(helper.cacheDir, "current.blockmap"), { force: true });
+  } catch {
+    // 무시 — 없거나 삭제 실패해도 electron-updater 가 전체 받기로 안전하게 폴백한다.
+  }
+}
+
+async function check(): Promise<void> {
+  if (!updater || !prefs.enabled || installing || checkInFlight) return;
+  if (state.kind === "checking" || state.kind === "downloading") return;
+  checkInFlight = true;
+  try {
+    if (state.kind === "ready") {
+      if (e2eLog()) return;
+      const preparedVersion = state.version;
+      const latest = await fetchLatestPublishedVersion();
+      if (installing || state.kind !== "ready" || state.version !== preparedVersion) return;
+      if (!shouldRefreshPreparedUpdate(preparedVersion, latest)) return;
+      clearStaleCachedBlockMap(updater);
+    }
     await updater.checkForUpdates();
   } catch (error) {
     // 오프라인·릴리스에 latest.yml 이 아직 없음 등. 자동 확인은 사용자에게 보일 일이 아니다.
     console.warn("[update] 확인 실패:", error instanceof Error ? error.message : String(error));
+  } finally {
+    checkInFlight = false;
   }
 }
 
 const RELEASE_NOTES_MAX_ITEMS = 10;
 // 여러 버전이 밀렸을 때 재시작 뒤 안내에도 같은 목록을 보인다(제목 줄 포함) — 옛 8줄 한도는 한 판 분량이었다.
 const WHATS_NEW_MAX_ITEMS = 45;
-const RELEASE_RANGE_FETCH_COUNT = 30;
+// 15~30분 자동 릴리스 환경에서는 하루만 지나도 30판이 넘는다 — GitHub API 1회 상한인 100판까지 한 번에 조회한다.
+const RELEASE_RANGE_FETCH_COUNT = 100;
 
-type RangeCache = { readonly key: string; readonly notes: readonly string[] };
+type RangeCache = { readonly key: string; readonly summary: ReleaseNotesRangeSummary };
 let rangeCache: RangeCache | null = null;
 
-/** 지금 판 초과·latest 이하의 릴리스 변경을 모은다. 실패·없음은 빈 배열(호출한 쪽이 한 판짜리 노트를 그대로 둔다). */
-async function fetchReleaseNotesRange(latest: string): Promise<readonly string[]> {
-  if (e2eLog()) return [];
+/** 지금 판 초과·latest 이하의 릴리스 변경과 버전 수 통계를 모은다. 실패·없음은 null(호출한 쪽이 한 판짜리 노트를 그대로 둔다). */
+async function fetchReleaseNotesRange(latest: string): Promise<ReleaseNotesRangeSummary | null> {
+  if (e2eLog()) return null;
   const plain = String(latest).replace(/^v/i, "").trim();
-  if (!plain) return [];
+  if (!plain) return null;
   const current = app.getVersion();
   const key = `${current}→${plain}`;
-  if (rangeCache?.key === key) return rangeCache.notes;
+  if (rangeCache?.key === key) return rangeCache.summary;
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 8_000);
   try {
@@ -149,39 +225,69 @@ async function fetchReleaseNotesRange(latest: string): Promise<readonly string[]
       },
       signal: controller.signal,
     });
-    if (!response.ok) return [];
+    if (!response.ok) return null;
     const data = (await response.json()) as unknown;
-    if (!Array.isArray(data)) return [];
-    const notes = summarizeReleaseNotesRange(data as readonly ReleaseFeedEntry[], current, plain, { perVersionMax: 5, totalMax: WHATS_NEW_MAX_ITEMS - 5 });
-    rangeCache = { key, notes };
-    return notes;
+    if (!Array.isArray(data)) return null;
+    const summary = summarizeReleaseNotesRangeDetailed(data as readonly ReleaseFeedEntry[], current, plain, {
+      perVersionMax: 5,
+      totalMax: WHATS_NEW_MAX_ITEMS - 5,
+      fetchedLimit: RELEASE_RANGE_FETCH_COUNT,
+    });
+    rangeCache = { key, summary };
+    return summary;
   } catch {
-    return [];
+    return null;
   } finally {
     clearTimeout(timeout);
   }
 }
 
 /**
- * 밀린 중간 버전이 있으면 그 변경까지 모아 노트를 바꿔 끼운다. 밀린 게 하나뿐이면 노트가 이미 그 한 판 것이라 바꾸지 않는다.
+ * 밀린 중간 버전이 있으면 그 변경과 통합 버전 수까지 모아 상태를 보강한다.
+ * 밀린 게 하나뿐이면 노트가 이미 그 한 판 것이라 노트 본문은 바꾸지 않는다.
  * 릴리스 목록을 못 읽으면(오프라인·속도 제한) 받아 둔 한 판짜리 노트가 그대로 남는다.
  */
 function hydrateReleaseNotes(version: string, existing: readonly string[]): void {
   if (e2eLog()) return;
-  void fetchReleaseNotesRange(version).then((notes) => {
-    if (notes.length === 0) return;
-    // 한 판짜리 결과(제목 없음)는 이미 가진 노트가 있으면 그대로 둔다.
-    if (existing.length > 0 && !notes.some(isReleaseNoteHeading)) return;
+  void fetchReleaseNotesRange(version).then((summary) => {
+    if (!summary) return;
+    const notes = summary.lines;
+    const shouldReplaceNotes = notes.length > 0 && (existing.length === 0 || notes.some(isReleaseNoteHeading));
+    const versionMeta = {
+      ...(summary.versionCount > 0 ? { versionCount: summary.versionCount } : {}),
+      ...(summary.omittedVersionCount > 0 ? { omittedVersionCount: summary.omittedVersionCount } : {}),
+      ...(summary.moreThanFetched ? { moreThanFetched: true as const } : {}),
+    };
+    const hasMeta = Object.keys(versionMeta).length > 0;
+    if (!shouldReplaceNotes && !hasMeta) return;
     if (state.kind === "downloading" && state.version === version) {
-      setState({ ...state, releaseNotes: notes });
+      setState({
+        ...state,
+        ...versionMeta,
+        ...(shouldReplaceNotes ? { releaseNotes: notes } : {}),
+      });
     } else if (state.kind === "ready" && state.version === version) {
-      setState({ ...state, releaseNotes: notes });
+      const nextNotes = shouldReplaceNotes ? notes : (state.releaseNotes ?? existing);
+      setState({
+        ...state,
+        ...versionMeta,
+        ...(nextNotes.length > 0 ? { releaseNotes: nextNotes } : {}),
+      });
       if (prefs.pending?.version === version) {
-        prefs.pending = { version, lines: notes.slice(0, WHATS_NEW_MAX_ITEMS) };
+        prefs.pending = {
+          version,
+          fromVersion: prefs.pending.fromVersion ?? app.getVersion(),
+          ...versionMeta,
+          lines: nextNotes.slice(0, WHATS_NEW_MAX_ITEMS),
+        };
         writePrefs();
       }
     } else if (state.kind === "available" && state.version === version) {
-      setState({ ...state, releaseNotes: notes });
+      setState({
+        ...state,
+        ...versionMeta,
+        ...(shouldReplaceNotes ? { releaseNotes: notes } : {}),
+      });
     }
   });
 }
@@ -231,10 +337,15 @@ async function checkViaGithubRelease(): Promise<void> {
 }
 
 function schedule(): void {
+  if (firstCheckTimer) clearTimeout(firstCheckTimer);
+  firstCheckTimer = null;
   if (timer) clearInterval(timer);
   timer = null;
   if (!prefs.enabled || mode === "off") return;
-  setTimeout(() => void check(), APP_UPDATE_FIRST_CHECK_MS);
+  firstCheckTimer = setTimeout(() => {
+    firstCheckTimer = null;
+    void check();
+  }, APP_UPDATE_FIRST_CHECK_MS);
   timer = setInterval(() => void check(), APP_UPDATE_INTERVAL_MS);
 }
 
@@ -261,6 +372,8 @@ async function attachUpdater(): Promise<void> {
     autoUpdater.allowPrerelease = false;
     autoUpdater.allowDowngrade = false;
     autoUpdater.on("update-available", (info) => {
+      // 새 버전 감지로 실제 다운로드(또는 수동 안내) 단계에 진입하므로 이전 ready 복원 스냅샷을 비운다.
+      preparedFallbackOnCheckError = null;
       const releaseNotes = summarizeReleaseNotes(info.releaseNotes, RELEASE_NOTES_MAX_ITEMS);
       if (mode === "manual") {
         manualDownloadOwned = false;
@@ -286,10 +399,8 @@ async function attachUpdater(): Promise<void> {
       const percent = Math.max(0, Math.min(100, Math.round(progress.percent ?? 0)));
       if (state.percent === percent) return;
       setState({
-        kind: "downloading",
-        version: state.version,
+        ...state,
         percent,
-        ...(state.releaseNotes && state.releaseNotes.length > 0 ? { releaseNotes: state.releaseNotes } : {}),
       });
     });
     autoUpdater.on("update-not-available", () => {
@@ -301,14 +412,26 @@ async function attachUpdater(): Promise<void> {
     autoUpdater.on("update-downloaded", (info) => {
       manualDownloadOwned = false;
       const fromDownloaded = summarizeReleaseNotes(info.releaseNotes, RELEASE_NOTES_MAX_ITEMS);
-      const fromDownloading = state.kind === "downloading" && state.version === info.version ? (state.releaseNotes ?? []) : [];
+      const prevDownloading = state.kind === "downloading" && state.version === info.version ? state : null;
+      const fromDownloading = prevDownloading?.releaseNotes ?? [];
       // 내려받는 동안 밀린 판까지 모은 노트(제목 줄 있음)가 있으면 그것이 우선이다 — 피드 노트는 최신 한 판뿐이다.
       const releaseNotes = fromDownloading.some(isReleaseNoteHeading) ? fromDownloading : fromDownloaded.length > 0 ? fromDownloaded : fromDownloading;
-      prefs.pending = { version: info.version, lines: releaseNotes.slice(0, WHATS_NEW_MAX_ITEMS) };
+      const versionMeta = {
+        ...(prevDownloading?.versionCount ? { versionCount: prevDownloading.versionCount } : {}),
+        ...(prevDownloading?.omittedVersionCount ? { omittedVersionCount: prevDownloading.omittedVersionCount } : {}),
+        ...(prevDownloading?.moreThanFetched ? { moreThanFetched: true as const } : {}),
+      };
+      prefs.pending = {
+        version: info.version,
+        fromVersion: app.getVersion(),
+        ...versionMeta,
+        lines: releaseNotes.slice(0, WHATS_NEW_MAX_ITEMS),
+      };
       writePrefs();
       setState({
         kind: "ready",
         version: info.version,
+        ...versionMeta,
         ...(releaseNotes.length > 0 ? { releaseNotes } : {}),
       });
       hydrateReleaseNotes(info.version, releaseNotes);
@@ -323,9 +446,13 @@ async function attachUpdater(): Promise<void> {
       console.warn("[update] 오류:", error instanceof Error ? error.message : String(error));
       const wasInstalling = installing;
       if (wasInstalling) installing = false;
+      const fallbackReady = state.kind === "checking" ? preparedFallbackOnCheckError : null;
+      preparedFallbackOnCheckError = null;
       const reportToUser = wasInstalling || manualCheckInFlight || manualDownloadOwned || state.kind === "checking";
       manualDownloadOwned = false;
-      if (reportToUser) {
+      if (fallbackReady) {
+        setState(fallbackReady);
+      } else if (reportToUser) {
         setState({ kind: "error", message: friendlyUpdateError(error) });
       } else if (state.kind === "downloading") {
         setState({ kind: "idle" });
@@ -340,29 +467,69 @@ async function attachUpdater(): Promise<void> {
 
 /** 사용자가 직접 「업데이트 확인」을 눌렀을 때 실행한다. 자동 업데이트 토글과 무관하게 동작한다. */
 export async function checkForAppUpdateNow(): Promise<AppUpdateStatus> {
+  if (readyRefreshInFlight) {
+    return readyRefreshInFlight;
+  }
   if (state.kind === "downloading") {
     manualDownloadOwned = true;
     return status();
   }
-  if (installing || state.kind === "ready" || state.kind === "checking") {
+  if (installing || state.kind === "checking") {
     return status();
   }
   if (mode === "off") {
     await checkViaGithubRelease();
     return status();
   }
+  let previousReady: Extract<AppUpdateState, { readonly kind: "ready" }> | null = null;
+  if (state.kind === "ready") {
+    if (e2eLog() || !updater) return status();
+    const prepared = state;
+    const task = (async (): Promise<AppUpdateStatus> => {
+      const latest = await fetchLatestPublishedVersion(APP_UPDATE_CHECK_TIMEOUT_MS);
+      if (installing || state.kind !== "ready" || state.version !== prepared.version) {
+        return status();
+      }
+      if (!shouldRefreshPreparedUpdate(prepared.version, latest)) {
+        return status();
+      }
+      if (!updater) return status();
+      clearStaleCachedBlockMap(updater);
+      previousReady = prepared;
+      return runManualUpdaterCheck(previousReady);
+    })().finally(() => {
+      if (readyRefreshInFlight === task) readyRefreshInFlight = null;
+    });
+    readyRefreshInFlight = task;
+    return task;
+  }
+  return runManualUpdaterCheck(null);
+}
+
+async function runManualUpdaterCheck(
+  previousReady: Extract<AppUpdateState, { readonly kind: "ready" }> | null,
+): Promise<AppUpdateStatus> {
   try {
     await attachUpdater();
   } catch (error) {
     console.warn("[update] 업데이트 모듈을 읽지 못했습니다:", error);
-    setState({ kind: "error", message: friendlyUpdateError(error) });
+    if (previousReady) {
+      setState(previousReady);
+    } else {
+      setState({ kind: "error", message: friendlyUpdateError(error) });
+    }
     return status();
   }
   if (!updater) {
-    setState({ kind: "error", message: "업데이트 모듈을 초기화하지 못했어요." });
+    if (previousReady) {
+      setState(previousReady);
+    } else {
+      setState({ kind: "error", message: "업데이트 모듈을 초기화하지 못했어요." });
+    }
     return status();
   }
   manualCheckInFlight = true;
+  preparedFallbackOnCheckError = previousReady;
   setState({ kind: "checking" });
   let checkTimeout: ReturnType<typeof setTimeout> | null = null;
   try {
@@ -376,14 +543,18 @@ export async function checkForAppUpdateNow(): Promise<AppUpdateStatus> {
     ]);
   } catch (error) {
     console.warn("[update] 수동 확인 실패:", error instanceof Error ? error.message : String(error));
-    if (state.kind === "checking" || state.kind === "downloading") {
+    if (state.kind === "checking" && previousReady) {
+      // 다운로드가 시작되기 전 확인 단계에서 실패했으면 이미 받아 둔 설치 파일을 보존한다.
+      setState(previousReady);
+    } else if (state.kind === "checking" || state.kind === "downloading") {
       setState({ kind: "error", message: friendlyUpdateError(error) });
     }
   } finally {
     if (checkTimeout) clearTimeout(checkTimeout);
     manualCheckInFlight = false;
+    preparedFallbackOnCheckError = null;
     if (state.kind === "checking") {
-      setState({ kind: "up-to-date", checkedAt: Date.now() });
+      setState(previousReady ?? { kind: "up-to-date", checkedAt: Date.now() });
     }
   }
   return status();

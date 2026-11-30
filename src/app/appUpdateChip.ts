@@ -8,9 +8,11 @@
 import {
   appUpdateButtonView,
   appUpdateIndicatorView,
+  appUpdateVersionJumpLabel,
   isReleaseNoteHeading,
   releaseNoteHeadingText,
   releasePageUrl,
+  releasesListPageUrl,
   shortVersion,
   type AppUpdateIndicatorView,
   type AppUpdateStatus,
@@ -185,23 +187,6 @@ export async function triggerAppUpdateCheck(options: {
   const current = latest ?? await update.status().catch(() => null);
   if (current) publish(current);
   const state = current?.state;
-  if (state?.kind === "ready") {
-    dismissToastsByKey(UPDATE_CHECK_TOAST_KEY);
-    if (activeDialogOpener?.()) return;
-    const { promise, joined } = runInstall(update, options.beforeRestart, (text) => toast(text, "ok"));
-    try {
-      await promise;
-    } catch (error) {
-      if (!joined) toast(error instanceof Error ? error.message : String(error), "error");
-    }
-    return;
-  }
-  if (state?.kind === "available") {
-    dismissToastsByKey(UPDATE_CHECK_TOAST_KEY);
-    if (activeDialogOpener?.()) return;
-    await update.openDownload();
-    return;
-  }
   if (state?.kind === "downloading") {
     dismissToastsByKey(UPDATE_CHECK_TOAST_KEY);
     if (activeDialogOpener?.()) return;
@@ -214,6 +199,7 @@ export async function triggerAppUpdateCheck(options: {
   }
   toast("업데이트를 확인하고 있어요…", { kind: "ok", key: UPDATE_CHECK_TOAST_KEY, durationMs: 15_000 });
   try {
+    // 이미 ready/available 상태라도 그사이 더 새 버전이 나왔을 수 있으므로 먼저 최신 판 여부를 확인한다.
     const next = await update.check();
     dismissToastsByKey(UPDATE_CHECK_TOAST_KEY);
     publish(next);
@@ -227,14 +213,25 @@ export async function triggerAppUpdateCheck(options: {
         }
         break;
       case "ready":
-        if (!activeDialogOpener?.()) {
-          toast(`v${shortVersion(next.state.version)} 준비됨 · 오른쪽 상단 녹색 아이콘을 눌러 다시 시작할 수 있어요.`, "ok");
+        if (activeDialogOpener?.()) return;
+        if (state?.kind === "ready") {
+          const { promise, joined } = runInstall(update, options.beforeRestart, (text) => toast(text, "ok"));
+          try {
+            await promise;
+          } catch (error) {
+            if (!joined) toast(error instanceof Error ? error.message : String(error), "error");
+          }
+          return;
         }
+        toast(`v${shortVersion(next.state.version)} 준비됨 · 오른쪽 상단 녹색 아이콘을 눌러 다시 시작할 수 있어요.`, "ok");
         break;
       case "available":
-        if (!activeDialogOpener?.()) {
-          toast(`새 버전 v${shortVersion(next.state.version)} 이 있어요. 오른쪽 상단 녹색 아이콘에서 내려받으세요.`, "ok");
+        if (activeDialogOpener?.()) return;
+        if (state?.kind === "available") {
+          await update.openDownload();
+          return;
         }
+        toast(`새 버전 v${shortVersion(next.state.version)} 이 있어요. 오른쪽 상단 녹색 아이콘에서 내려받으세요.`, "ok");
         break;
       case "error":
         toast(next.state.message, "error");
@@ -418,6 +415,7 @@ export function renderAppUpdateChip(options: AppUpdateChipOptions): { readonly e
     readonly progPct: HTMLSpanElement;
     readonly notesList: HTMLUListElement;
     readonly notesEmpty: HTMLParagraphElement;
+    readonly notesOmitted: HTMLParagraphElement;
     readonly releaseLink: HTMLButtonElement;
     readonly workNotice: HTMLDivElement;
     readonly workNoticeTitle: HTMLDivElement;
@@ -612,8 +610,16 @@ export function renderAppUpdateChip(options: AppUpdateChipOptions): { readonly e
     refs.title.textContent = isDownloading
       ? `v${view.version} 내려받는 중`
       : `v${view.version} 업데이트`;
-    refs.sub.style.display = currentVer ? "inline-flex" : "none";
-    refs.sub.textContent = currentVer ? `v${currentVer} → v${view.version}` : "";
+    const isMultiVersion = (view.versionCount ?? 0) > 1;
+    refs.sub.style.display = currentVer || isMultiVersion ? "inline-flex" : "none";
+    refs.sub.textContent = currentVer || isMultiVersion
+      ? appUpdateVersionJumpLabel({
+          currentVersion: currentStatus?.currentVersion,
+          targetVersion: view.version,
+          versionCount: view.versionCount,
+          moreThanFetched: view.moreThanFetched,
+        })
+      : "";
 
     refs.closeBtn.disabled = busy;
     refs.closeBtn.style.cursor = busy ? "default" : "pointer";
@@ -652,6 +658,19 @@ export function renderAppUpdateChip(options: AppUpdateChipOptions): { readonly e
       }
     }
 
+    if (view.omittedVersionCount > 0 || view.moreThanFetched) {
+      refs.notesOmitted.style.display = "block";
+      refs.notesOmitted.textContent = view.moreThanFetched && view.omittedVersionCount > 0
+        ? `외 ${view.omittedVersionCount}+개 이전 버전의 변경이 함께 반영돼요.`
+        : view.moreThanFetched
+          ? "더 오래된 이전 버전의 변경까지 모두 함께 반영돼요."
+          : `외 ${view.omittedVersionCount}개 이전 버전의 변경이 함께 반영돼요.`;
+    } else {
+      refs.notesOmitted.style.display = "none";
+      refs.notesOmitted.textContent = "";
+    }
+    refs.releaseLink.textContent = isMultiVersion ? "모든 버전 릴리스 노트 보기 ↗" : "전체 릴리스 노트 보기 ↗";
+
     // 조수 작업 중 안내 배너 (예약 상태 / 진행 중 선택)
     if (isReady && (hasWork || scheduledAfterWork) && !busy) {
       refs.workNotice.style.display = "flex";
@@ -677,7 +696,9 @@ export function renderAppUpdateChip(options: AppUpdateChipOptions): { readonly e
     refs.statusLine.style.display = busy && busyStatusText ? "inline-flex" : "none";
     refs.statusLineText.textContent = busyStatusText;
 
-    refs.hint.textContent = isReady && !hasWork && !scheduledAfterWork ? "앱을 끌 때도 자동으로 적용돼요" : "";
+    refs.hint.textContent = isReady && !hasWork && !scheduledAfterWork
+      ? (isMultiVersion ? "한 번의 재시작으로 밀린 버전이 모두 적용돼요" : "앱을 끌 때도 자동으로 적용돼요")
+      : "";
 
     refs.laterBtn.textContent = scheduledAfterWork ? "예약 취소" : isReady ? "나중에" : "닫기";
     refs.laterBtn.dataset.testid = scheduledAfterWork ? "app-update-cancel-wait" : "app-update-later";
@@ -909,6 +930,16 @@ export function renderAppUpdateChip(options: AppUpdateChipOptions): { readonly e
       lineHeight: "1.6",
       color: "var(--text-2, inherit)",
     });
+    const notesOmitted = document.createElement("p");
+    notesOmitted.dataset.testid = "app-update-popover-omitted";
+    Object.assign(notesOmitted.style, {
+      margin: "10px 0 0",
+      display: "none",
+      fontSize: "13px",
+      lineHeight: "1.45",
+      color: "var(--text-3, inherit)",
+      flex: "0 0 auto",
+    });
     const releaseLink = document.createElement("button");
     releaseLink.type = "button";
     releaseLink.dataset.testid = "app-update-popover-release-link";
@@ -929,7 +960,7 @@ export function renderAppUpdateChip(options: AppUpdateChipOptions): { readonly e
     releaseLink.addEventListener("click", () => {
       if (currentView) window.open(currentView.releaseUrl, "_blank", "noopener");
     });
-    bodyBox.append(notesHead, notesList, notesEmpty, releaseLink);
+    bodyBox.append(notesHead, notesList, notesEmpty, notesOmitted, releaseLink);
 
     const workNotice = document.createElement("div");
     workNotice.dataset.testid = "app-update-work-notice";
@@ -1088,6 +1119,7 @@ export function renderAppUpdateChip(options: AppUpdateChipOptions): { readonly e
       progPct,
       notesList,
       notesEmpty,
+      notesOmitted,
       releaseLink,
       workNotice,
       workNoticeTitle,
@@ -1390,6 +1422,8 @@ export function showAppUpdateWhatsNewOnce(): void {
       flex: "0 0 auto",
     });
     icon.append(buildUpdateIconSvg("check", 22));
+    const titleWrap = document.createElement("div");
+    Object.assign(titleWrap.style, { minWidth: "0", display: "flex", flexDirection: "column", gap: "5px" });
     const title = document.createElement("div");
     title.textContent = `v${version}으로 업데이트했어요`;
     Object.assign(title.style, {
@@ -1399,7 +1433,31 @@ export function showAppUpdateWhatsNewOnce(): void {
       letterSpacing: "-0.01em",
       color: "var(--text-1, inherit)",
     });
-    headLeft.append(icon, title);
+    titleWrap.append(title);
+    const isMultiWhatsNew = (news.versionCount ?? 0) > 1;
+    if (news.fromVersion || isMultiWhatsNew) {
+      const sub = document.createElement("span");
+      sub.dataset.testid = "app-update-whats-new-range";
+      sub.textContent = appUpdateVersionJumpLabel({
+        currentVersion: news.fromVersion,
+        targetVersion: news.version,
+        versionCount: news.versionCount,
+        moreThanFetched: news.moreThanFetched,
+      });
+      Object.assign(sub.style, {
+        alignSelf: "flex-start",
+        padding: "2px 9px",
+        borderRadius: "var(--radius-pill, 999px)",
+        background: "var(--bg-inset, rgba(127, 127, 127, 0.12))",
+        color: "var(--text-2, inherit)",
+        fontFamily: "var(--font-mono, monospace)",
+        fontSize: "12.5px",
+        fontWeight: "500",
+        lineHeight: "1.35",
+      });
+      titleWrap.append(sub);
+    }
+    headLeft.append(icon, titleWrap);
 
     const closeBtn = document.createElement("button");
     closeBtn.type = "button";
@@ -1467,9 +1525,27 @@ export function showAppUpdateWhatsNewOnce(): void {
       bodyBox.append(empty);
     }
 
+    const omittedCount = typeof news.omittedVersionCount === "number" && news.omittedVersionCount > 0 ? news.omittedVersionCount : 0;
+    if (omittedCount > 0 || news.moreThanFetched) {
+      const omitted = document.createElement("p");
+      omitted.dataset.testid = "app-update-whats-new-omitted";
+      omitted.textContent = news.moreThanFetched && omittedCount > 0
+        ? `외 ${omittedCount}+개 이전 버전의 변경이 함께 반영됐어요.`
+        : news.moreThanFetched
+          ? "더 오래된 이전 버전의 변경까지 모두 함께 반영됐어요."
+          : `외 ${omittedCount}개 이전 버전의 변경이 함께 반영됐어요.`;
+      Object.assign(omitted.style, {
+        margin: "10px 0 0",
+        fontSize: "13px",
+        lineHeight: "1.45",
+        color: "var(--text-3, inherit)",
+      });
+      bodyBox.append(omitted);
+    }
+
     const releaseLink = document.createElement("button");
     releaseLink.type = "button";
-    releaseLink.textContent = "전체 릴리스 노트 보기 ↗";
+    releaseLink.textContent = isMultiWhatsNew ? "모든 버전 릴리스 노트 보기 ↗" : "전체 릴리스 노트 보기 ↗";
     Object.assign(releaseLink.style, {
       marginTop: "12px",
       padding: "0",
@@ -1483,7 +1559,7 @@ export function showAppUpdateWhatsNewOnce(): void {
       alignSelf: "flex-start",
     });
     releaseLink.addEventListener("click", () => {
-      window.open(releasePageUrl(news.version), "_blank", "noopener");
+      window.open(isMultiWhatsNew ? releasesListPageUrl() : releasePageUrl(news.version), "_blank", "noopener");
     });
     bodyBox.append(releaseLink);
 
