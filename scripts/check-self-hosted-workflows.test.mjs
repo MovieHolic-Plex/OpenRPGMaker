@@ -12,15 +12,18 @@ const safeExpression = "${{ " + `${targetCheck} && (${forkCheck}) && fromJSON('$
 
 const fastRunner = safeExpression.replace(labels, labels.replace('"mdc2"', '"mdc2","mdc2-fast"'));
 const heavyRunner = fastRunner.replace("mdc2-fast", "mdc2-heavy");
+const ciChunkRunner = safeExpression
+  .replace(labels, labels.replace('"mdc2"', '"mdc2","mdc2-ci"'))
+  .replace("&& fromJSON", "&& matrix.mdc2 && fromJSON");
 const workflowSource = (name) => readFileSync(new URL(`../.github/workflows/${name}.yml`, import.meta.url), "utf8");
 
-test("heavy Linux CI runs on GitHub-hosted runners and only light or release jobs stay on mdc2", () => {
+test("heavy Linux CI runs on GitHub-hosted runners; related-tests chunks share mdc2 free slots", () => {
   const hosted = "ubuntu-latest";
   for (const [workflow, jobs] of Object.entries({
     "ci-fast": { fast: hosted, "fast-parity": hosted, "fast-static": hosted },
     "ci-full": { static: hosted, "shard-plan": hosted, tests: hosted },
     "ci-vitest-files": { covered: hosted, vitest: hosted },
-    "ci-related-tests": { select: hosted, "related-tests": hosted },
+    "ci-related-tests": { select: hosted, "related-tests": ciChunkRunner },
     "ci-full-blame": { blame: hosted },
     "auto-release": { decide: fastRunner },
     "security-audit": { audit: fastRunner },
@@ -122,4 +125,11 @@ test("requires a single expression and a JSON array with self-hosted and mdc2", 
   assert.equal(isAllowedRunsOn(safeExpression.replace(labels, '["mdc2","linux"]')), false);
   assert.equal(isAllowedRunsOn(safeExpression.replace(labels, '["self-hosted","mdc2",]')), false);
   assert.equal(isAllowedRunsOn([safeExpression]), false);
+});
+
+test("allows a per-chunk matrix switch only as an extra AND term", () => {
+  assert.equal(isAllowedRunsOn(ciChunkRunner), true);
+  assert.equal(isAllowedRunsOn(ciChunkRunner.replace("matrix.mdc2 &&", "matrix.mdc2 ||")), false);
+  assert.equal(isAllowedRunsOn(ciChunkRunner.replace("matrix.mdc2", "inputs.mdc2")), false);
+  assert.equal(isAllowedRunsOn(ciChunkRunner.replace(`(${forkCheck}) && `, "")), false);
 });

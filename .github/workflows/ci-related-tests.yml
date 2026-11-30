@@ -8,7 +8,10 @@ name: ci-related-tests
 #   «넓은 변경»(그래프로 닿는 시험 > 1200 또는 바뀐 파일 > 80 — 공용 허브 모듈을 건드린 PR)은 상한 없이 닿는 시험 전부를 12조각으로 돈다(ci-full 의 그 PR 판).
 #   조각 잡 이름은 `related-tests (n)` 이다. 정보용인 것은 그대로다(merge-pr 필수 체크 아님).
 #   아래 «깊이 1» 설명은 옛 판의 근거로 남긴다.
-# 러너는 ci-vitest-files.yml 과 같은 GitHub 호스티드(ubuntu-latest)다(#5022 가 무거운 잡을 호스티드로 옮겼다).
+# 러너: 2026-12-01 부터 mdc2(CI 러너 5대: mdc2-2~6, 러너마다 4코어/20GB, 슬라이스 20코어/100GB 상한)와 GitHub 호스티드가 나눠 맡는다.
+#   related-select 가 mdc2 의 oprn-ci-slots(https://mdc2.tail9e7432.ts.net:8443/oprn-ci-slots/status — 토큰 없음, systemd·/proc 만 본다)에
+#   빈 자리를 묻고 그만큼만 mdc2 로 보낸다. mdc2 가 바쁘거나(메모리 40GB 미만·load 32 초과 포함) 꺼져 있으면 0 자리 → 전부 호스티드.
+#   포크 PR 은 늘 호스티드다. 끄기: 저장소 변수 CI_MDC2=off(코드 변경 없음).
 #
 # 왜 (2026-11-24): PR 에는 ci-fast(타입체크·빌드·패리티·정적)만 돌고 전체 vitest(약 3,000파일, 시험 시간 합 16.5시간)는 ci-full 만 돈다.
 #   그래서 «내가 바꾼 코드의 시험» 이 빨간 채 머지돼 4시간 뒤 ci-full 에서야 잡혔다. `npm run test:changed`(vitest --changed)는 import 그래프를
@@ -109,6 +112,9 @@ jobs:
           BASE: ${{ inputs.base }}
           HEAD_REF: ${{ inputs.head }}
           SELECTOR_ARGS: ${{ inputs.selector_args }}
+          # mdc2 와 호스티드가 조각을 나눠 맡는다(2026-12-01). 포크 PR 은 mdc2 에 가지 않는다(공개 저장소). 끄기: 저장소 변수 CI_MDC2=off.
+          USE_MDC2: ${{ vars.CI_MDC2 != 'off' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
+          MDC2_SLOTS_URL: https://mdc2.tail9e7432.ts.net:8443/oprn-ci-slots/claim
         run: |
           set -euo pipefail
           if [ "$EVENT" = "pull_request" ]; then base="HEAD^1"; head="HEAD"; else base="$BASE"; head="${HEAD_REF:-HEAD}"; fi
@@ -116,6 +122,23 @@ jobs:
           # shellcheck disable=SC2086 — SELECTOR_ARGS 는 공백으로 나눈 인자 목록이다(수동 실행 전용).
           node scripts/vitest-related.mjs --base "$base" --head "$head" --out "$RUNNER_TEMP/related/all.list" --matrix "$RUNNER_TEMP/related/matrix.json" --summary "$GITHUB_STEP_SUMMARY" $SELECTOR_ARGS
           count=$(grep -c . "$RUNNER_TEMP/related/all.list" || true)
+          # mdc2 자리 나누기: mdc2 의 oprn-ci-slots 가 지금 비어 있는 CI 러너 수만큼만 내준다(내준 자리는 150초 예약).
+          # 응답이 없거나(꺼짐·네트워크) 0 이면 전 조각이 호스티드다 — mdc2 를 기다리며 멈추는 조각은 없다.
+          want=$(node -p 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).chunk.length' "$RUNNER_TEMP/related/matrix.json")
+          granted=0
+          if [ "$USE_MDC2" = "true" ] && [ "$count" != "0" ]; then
+            resp=$(curl -fsS -m 5 "${MDC2_SLOTS_URL}?want=${want}&run=${GITHUB_RUN_ID}" 2>/dev/null || true)
+            granted=$(node -e 'let g = 0; try { g = JSON.parse(process.argv[1]).granted; } catch {} console.log(Number.isInteger(g) && g > 0 ? g : 0)' "$resp")
+            echo "mdc2 자리: 조각 ${want}개 중 ${granted}개 (${resp:-응답 없음})"
+          fi
+          node -e '
+            const fs = require("fs");
+            const [file, granted] = [process.argv[1], Number(process.argv[2])];
+            const { chunk } = JSON.parse(fs.readFileSync(file, "utf8"));
+            const include = chunk.map((id, i) => ({ chunk: id, mdc2: i < granted }));
+            fs.writeFileSync(file, JSON.stringify({ include }));
+          ' "$RUNNER_TEMP/related/matrix.json" "$granted"
+          echo "mdc2 조각 ${granted}개 · 호스티드 $((want - granted))개" >> "$GITHUB_STEP_SUMMARY"
           {
             echo "count=${count}"
             echo "mode=$(cat "$RUNNER_TEMP/related/mode.txt")"
@@ -137,7 +160,8 @@ jobs:
     name: related-tests (${{ matrix.chunk }})
     needs: select
     if: needs.select.outputs.count != '0'
-    runs-on: ubuntu-latest
+    # related-select 가 조각마다 정한 러너(matrix.mdc2: mdc2 빈 자리만큼 true, 나머지 false → ubuntu-latest). 포크 PR 은 이 식에서도 호스티드다.
+    runs-on: ${{ github.event_name != 'pull_request_target' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && matrix.mdc2 && fromJSON('["self-hosted","linux","x64","mdc2","mdc2-ci"]') || 'ubuntu-latest' }}
     # 넓은 변경은 시간 상자 없이 닿는 시험 전부를 돈다(조각 12개 — 한 조각 예상 40분 안팎).
     timeout-minutes: ${{ needs.select.outputs.mode == 'wide' && 120 || 20 }}
     strategy:

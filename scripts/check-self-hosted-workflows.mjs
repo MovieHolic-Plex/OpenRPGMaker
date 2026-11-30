@@ -24,6 +24,8 @@ const MDC2_EXPRESSION = new RegExp([
   `(?:${HEAD_REPOSITORY}\\s*==\\s*${REPOSITORY}|${REPOSITORY}\\s*==\\s*${HEAD_REPOSITORY})`,
   String.raw`\)`,
   "&&",
+  // 선택: 조각별 스위치(matrix.<키>). AND 로만 붙어 포크 검사를 우회할 수 없다(ci-related-tests 의 mdc2 자리 나누기).
+  String.raw`(?:matrix\.[A-Za-z_][A-Za-z0-9_-]*\s*&&)?`,
   String.raw`fromJSON\s*\(\s*'(?<labels>[^']*)'\s*\)`,
   String.raw`\|\|`,
   "'(?<fallback>[^']*)'",
