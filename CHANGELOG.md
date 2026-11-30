@@ -6,6 +6,26 @@
 
 <!-- releases -->
 
+## 0.486.0 — 2026-11-30
+
+### 주요 변경
+
+- **modern-city** — 한국 지역 도시 Wave 1 30종(읍내·부산 항구·산복도로) 고밀도 도트 및 신규 3개 지구 추가 (#5617) (`bf31645`)
+- **ai** — guard map zoom/resolution mutations and fix smaller-than-screen lint (#5631) (`ca33bd9`)
+- **editor** — eliminate root style invalidations, forced layouts, and checkpoint CPU/GC churn during AI runs (#5629) (`786f655`)
+
+### 기능
+
+- **modern-city** — 한국 지역 도시 Wave 1 30종(읍내·부산 항구·산복도로) 고밀도 도트 및 신규 3개 지구 추가 (#5617) (`bf31645`)
+
+### 수정
+
+- **ai** — guard map zoom/resolution mutations and fix smaller-than-screen lint (#5631) (`ca33bd9`)
+
+### 성능
+
+- **editor** — eliminate root style invalidations, forced layouts, and checkpoint CPU/GC churn during AI runs (#5629) (`786f655`)
+
 ## 0.485.0 — 2026-11-30
 
 ### 주요 변경
