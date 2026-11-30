@@ -354,14 +354,13 @@ export function renderMapList(container: HTMLElement, options?: MapListOptions):
       const frameId = globalThis.requestAnimationFrame(() => {
         mapListRevealFrames.delete(container);
         if (!tree.isConnected) return;
+        const row = tree.querySelector<HTMLElement>(`[data-testid="map-tree-node-${activeId}"]`);
+        if (!row) return;
         if (tree.clientHeight === 0) return;
         mapListLastScrolledActiveId.set(container, activeId);
         if (tree.scrollHeight <= tree.clientHeight) return;
-        const row = tree.querySelector<HTMLElement>(`[data-testid="map-tree-node-${activeId}"]`);
-        if (row) {
-          scrollWithinScroller(row, tree, "nearest");
-          mapListScrollTop.set(container, tree.scrollTop);
-        }
+        scrollWithinScroller(row, tree, "nearest");
+        mapListScrollTop.set(container, tree.scrollTop);
       });
       mapListRevealFrames.set(container, frameId);
     }
