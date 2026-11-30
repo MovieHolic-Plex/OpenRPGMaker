@@ -65,7 +65,8 @@ export function describeScopedMaps(project: Project, mapIds: readonly string[]):
   return mapIds.map((id) => {
     const map = project.maps[id];
     if (!map) return `- ${id}: (프로젝트에 없음 — 새로 만들어야 할 수도 있다)`;
-    return `- ${id} "${map.name}" ${map.width}×${map.height}`;
+    const notePart = map.note ? ` · 기획메모: "${map.note.replace(/"/gu, "'")}"(사용자가 다른 시대를 명시하지 않으면 이 의도·시대 기물 우선)` : "";
+    return `- ${id} "${map.name}" ${map.width}×${map.height}${notePart}`;
   });
 }
 

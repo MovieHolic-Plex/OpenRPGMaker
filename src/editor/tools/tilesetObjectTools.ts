@@ -23,6 +23,7 @@ import {
 import { ToolError, type ToolDefinition, type ToolExecResult } from "./types";
 import { requireMap } from "./mapHelpers";
 import { familyObjectBundlesFor } from "@/project/familyObjectBundles";
+import { eraAffinityRank, tilesetEraGroup } from "@/project/mapSettingIntent";
 import { OBJECT_FILTER_PROPERTIES, collapseVariants, describeObjectFilter, matchesPlace, formatCounts, kitSurface, matchesObjectFilter, objectQueryRank, parseObjectFilter, topCounts, variantFoldCatalog } from "./objectSearch";
 
 const KIND_TAGS = new Set(["decal", "prop", "tall", "wallmount", "door", "overhead"]);
@@ -259,19 +260,35 @@ const listTilesetObjects: ToolDefinition = {
     const collapsed = collapseVariants(ranked.map(entry => ({ ...entry, id: entry.kit.id, name: entry.kit.name ?? entry.kit.id, tilesetId: map.tilesetId, foldCatalog: variantFoldCatalog(entry.kit.ai?.description, entry.kit.ai?.tags) })));
     const ownIds = new Set(collapsed.map((row) => row.id));
     const includeStyle = (scope === "style" || (collapsed.length === 0 && query.length > 0)) && sharedPrefabCatalogReady() && Boolean(tileset);
+    const mapEra = tileset ? tilesetEraGroup(tileset) : undefined;
     const styleEntries = includeStyle && tileset
-      ? querySharedPrefabsForTileset(tileset, { theme: "all", ...(query ? { query } : {}) }).entries.filter((entry) => {
-        if (ownIds.has(entry.installedKitId) || ownIds.has(entry.kitId)) return false;
-        const searchable = {
-          id: entry.installedKitId,
-          name: entry.title,
-          tags: [entry.sourceTilesetName, entry.theme],
-          width: entry.width,
-          height: entry.height,
-          surface: "floor" as const,
-        };
-        return matchesObjectFilter(searchable, filter);
-      })
+      ? querySharedPrefabsForTileset(tileset, { theme: "all", ...(query ? { query } : {}) }).entries
+        .filter((entry) => {
+          if (ownIds.has(entry.installedKitId) || ownIds.has(entry.kitId)) return false;
+          const searchable = {
+            id: entry.installedKitId,
+            name: entry.title,
+            tags: [entry.sourceTilesetName, entry.theme],
+            width: entry.width,
+            height: entry.height,
+            surface: "floor" as const,
+          };
+          return matchesObjectFilter(searchable, filter);
+        })
+        .map((entry, idx) => ({
+          entry,
+          idx,
+          affinity: eraAffinityRank({
+            mapTilesetId: tileset.id,
+            mapFamily: tileset.family,
+            mapEra,
+            mapNote: map.note,
+            entryTilesetId: entry.sourceTilesetId,
+            query,
+          }),
+        }))
+        .sort((a, b) => b.affinity - a.affinity || a.idx - b.idx)
+        .map(({ entry }) => entry)
       : [];
     const ownRows = collapsed.map(({ kit, source, searchable, variantIds }) => {
       const axes = growth(kit);

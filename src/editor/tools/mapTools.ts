@@ -8,6 +8,7 @@ import { isRetiredInteriorTileset, retiredInteriorMessage } from "@/project/reti
 import { isRetiredEasyRpgTileset, retiredEasyRpgMessage } from "@/project/retiredEasyRpgTilesets";
 import { isMapLoop, mapLoopLabel, mapLoopsX, mapLoopsY, MAP_LOOP_VALUES } from "@/project/mapLoop";
 import { isMapRoleKind, MAP_ROLE_LABELS } from "@/project/mapRole";
+import { normalizeMapNote } from "@/project/mapSettingIntent";
 import { worldMapDefaultBgm } from "@/assets/worldmapBgmAssets";
 import { isCombinedTownCompatibleTileset } from "@/project/tilesetHarness";
 import { defaultOutdoorTilesetId, defaultToolTilesetId } from "@/project/defaults/outdoorTileset";
@@ -254,6 +255,7 @@ const createMap: ToolDefinition = {
       bgmResourceId: { type: "string", description: "맵 BGM 리소스 id. 있으면 자동 선택을 건너뛴다." },
       themeScene: { type: "string", description: `테마 장면 "장면" 또는 "장면:스타일" — 맵을 만들고 그 칩셋 구성기를 바로 불러 길·건물·물·나무까지 한 번에 깐다(width·height 를 생략하면 그 장면의 권장 크기). 장면: ${THEME_SCENES.map((scene) => scene.id).join("|")}` },
       tilesetId: { type: "string", description: "타일셋 id(생략 시 숲마을 · 거리별 잔디, 사용자가 보는 맵이 다른 계열 칩셋이면 그 맵의 칩셋. 실내·던전은 해당 칩셋을 명시). 프로젝트에 있는 타일셋만." },
+      note: { type: "string", description: "선택. 이 맵의 처음 기획 의도·시대 분위기 한 줄 메모(예: '서울 현대 오피스 거리와 야외 카페'). 후속 편집에서 어울리는 시대 오브젝트를 고르는 기준이 된다." },
       bgm: {
         type: "object",
         description: "명시적 BGM 설정. 있으면 자동 선택을 건너뛴다.",
@@ -277,7 +279,7 @@ const createMap: ToolDefinition = {
       }
       const { themeScene: _themeScene, ...rest } = args;
       void _themeScene;
-      return runThemedMap(draft, parsed.scene, {
+      const themed = runThemedMap(draft, parsed.scene, {
         name: String(rest.name ?? ""),
         ...(typeof rest.id === "string" ? { id: rest.id } : {}),
         ...(typeof rest.width === "number" ? { width: rest.width } : {}),
@@ -285,6 +287,12 @@ const createMap: ToolDefinition = {
         ...(typeof rest.seed === "number" ? { seed: rest.seed } : {}),
         ...(parsed.style !== undefined ? { style: parsed.style } : {}),
       }, (innerDraft, innerArgs) => createMap.run(innerDraft, { ...innerArgs, [THEMED_INNER_ARG]: true, ...(rest.bgmResourceId !== undefined ? { bgmResourceId: rest.bgmResourceId } : {}), ...(rest.bgm !== undefined ? { bgm: rest.bgm } : {}) }));
+      const themedNote = normalizeMapNote(rest.note);
+      const themedMapId = (themed.data as { mapId?: string } | undefined)?.mapId;
+      if (themedNote && themedMapId && draft.maps[themedMapId]) {
+        draft.maps[themedMapId].note = themedNote;
+      }
+      return themed;
     }
     if (typeof args.width !== "number" || typeof args.height !== "number") {
       throw new ToolError("width 와 height 가 필요합니다(themeScene 을 주면 생략 가능). 예: create_map({\"name\":\"북쪽 들판\",\"width\":40,\"height\":30})", { code: "invalid-args" });
@@ -324,6 +332,7 @@ const createMap: ToolDefinition = {
       lowerTiles: new Array<number>(size).fill(blankFillTileFor(tilesetId, isCombinedTownCompatibleTileset(tileset) ? TILE.GRASS : TILE.EMPTY)),
       upperTiles: new Array<number>(size).fill(TILE.EMPTY),
       events: [],
+      ...(normalizeMapNote(args.note) ? { note: normalizeMapNote(args.note)! } : {}),
     };
     const borderArg = args.border;
     if (borderArg !== undefined && borderArg !== "none" && borderArg !== "wall") {
@@ -2260,6 +2269,8 @@ const setMapProperties: ToolDefinition = {
         enum: ["town", "dungeon", "field", "interior", "world", "auto"],
         description: "맵 성격 — 마을/던전/필드/실내/월드맵. 월드맵은 걸음이 절반이 되고, 곡이 비어 있으면 월드맵 기본곡을 넣는다. \"auto\" 는 지워서 자동 추정으로 되돌린다.",
       },
+      note: { type: "string", description: "이 맵의 기획 의도·시대 분위기 메모(예: '서울 현대 오피스 거리와 야외 카페'). 후속 편집에서 어울리는 시대 오브젝트를 고를 때 참고한다." },
+      clearNote: { type: "boolean", description: "기획 메모를 비운다." },
       flags: {
         type: "object",
         properties: { disableSave: { type: "boolean" }, disableTeleport: { type: "boolean" }, disableEscape: { type: "boolean" } },
@@ -2455,6 +2466,19 @@ const setMapProperties: ToolDefinition = {
         }
       } else {
         throw new ToolError(`mapRole 은 town/dungeon/field/interior/world/auto 중 하나여야 합니다(받은 값: ${JSON.stringify(args.mapRole)}).`, { code: "map-role-invalid", mapId: map.id });
+      }
+    }
+    if (args.clearNote === true) {
+      delete map.note;
+      changed.push("기획메모=비움");
+    } else if (args.note !== undefined) {
+      const cleanedNote = normalizeMapNote(args.note);
+      if (cleanedNote) {
+        map.note = cleanedNote;
+        changed.push(`기획메모='${cleanedNote.slice(0, 40)}'`);
+      } else {
+        delete map.note;
+        changed.push("기획메모=비움");
       }
     }
     if (args.flags && typeof args.flags === "object" && !Array.isArray(args.flags)) {

@@ -4,7 +4,7 @@ import { guessMapRole, type MapRole } from "@/ai/mapPlacementContext";
 import { selectField as climateSelectField } from "@/editor/panels/databaseControls";
 import {
   resizeMap, renameMap, setMapEncounterRate, setMapEncounterTable, setMapFieldSpawns, setMapTileset,
-  setMapTroopIds, setStartMap, setStartPos, setMapBackground, setMapBgm, setMapBattleBgm, setMapBgs, setMapBattleBackground, setMapFlags, setMapLoop, setMapSideView, setMapMinimap, setMapRole, setMapCharacterScale,
+  setMapTroopIds, setStartMap, setStartPos, setMapBackground, setMapBgm, setMapBattleBgm, setMapBgs, setMapBattleBackground, setMapFlags, setMapLoop, setMapSideView, setMapMinimap, setMapRole, setMapNote, setMapCharacterScale,
   setMapCloudShadows, setMapClimate, setMapSunlight, setMapTransit,
 } from "@/editor/actions";
 import { mapRoadBands, planMapTransit } from "@/editor/tools/transitTools";
@@ -408,6 +408,22 @@ function renderGeneralTab(host: HTMLElement, map: import("@/project/types").Game
   roleSelect.addEventListener("change", () => setMapRole(map.id, isMapRoleKind(roleSelect.value) ? roleSelect.value : undefined));
   section.append(fieldRow("맵 성격", roleSelect));
   section.append(el("p", { class: "map-props-hint", text: "AI 조수가 이 값을 기준으로 배치 맥락과 상자 보상 수준을 맞춥니다." }));
+
+  const noteInput = el("input", {
+    attrs: {
+      type: "text",
+      maxlength: "240",
+      placeholder: "예: 서울 현대 오피스 거리와 야외 카페 (처음 기획 의도)",
+      "aria-label": "기획 메모",
+    },
+    value: map.note ?? "",
+    dataset: { testid: "map-note-input" },
+    on: {
+      change: (event) => setMapNote(map.id, (event.currentTarget as HTMLInputElement).value),
+    },
+  }) as HTMLInputElement;
+  section.append(fieldRow("기획 메모", noteInput));
+  section.append(el("p", { class: "map-props-hint", text: "이 맵의 처음 기획 의도·시대 분위기입니다. 조수가 후속 편집에서 어울리는 시대 오브젝트를 고를 때 참고합니다." }));
 
   // 캐릭터 크기 — 월드맵처럼 칸이 작은 지도에서 걷는 캐릭터를 줄이는 선택 옵션
   const sizeSelect = el("select", {

@@ -350,11 +350,45 @@ describe("bundled Beodeul placeable objects", () => {
 
     const listedHanok = runTool(ctx, "list_tileset_objects", { mapId: "kr_city", query: "기와집", scope: "style" });
     expect(listedHanok.ok, listedHanok.summary).toBe(true);
-    const hanokRow = (listedHanok.data as { objects: { id: string; sourceTilesetId?: string }[] }).objects.find(
-      (row) => row.sourceTilesetId === "joseon_baram",
-    );
-    expect(hanokRow).toBeDefined();
+    const hanokRow = (listedHanok.data as { objects: { id: string; sourceTilesetId?: string }[] }).objects[0];
+    expect(hanokRow?.sourceTilesetId).toBe("joseon_baram");
     const stampedHanok = runTool(ctx, "stamp_tileset_object", { mapId: "kr_city", objectId: hanokRow!.id, base: { x: 11, y: 10 } });
     expect(stampedHanok.ok, stampedHanok.summary).toBe(true);
+  });
+
+  it("prioritizes modern objects over medieval Beodeul props on a pure modern_city map while preserving map.note", () => {
+    const project = createBlankProject();
+    const ctx = { project };
+    const created = runTool(ctx, "create_map", {
+      id: "gangnam",
+      name: "강남 거리",
+      width: 24,
+      height: 18,
+      tilesetId: "modern_city",
+      note: "서울 강남 현대 오피스 거리와 야외 카페 테라스",
+    });
+    expect(created.ok, created.summary).toBe(true);
+    delete ctx.project.maps.map_blank_start;
+    ctx.project.startMapId = "gangnam";
+
+    // map.note persists across serialize/deserialize
+    const reloaded = deserialize(serialize(ctx.project));
+    expect(reloaded.maps.gangnam?.note).toBe("서울 강남 현대 오피스 거리와 야외 카페 테라스");
+
+    // Default list_tileset_objects on modern_city does not mix medieval Beodeul family props
+    const ownList = runTool(ctx, "list_tileset_objects", { mapId: "gangnam", query: "벤치" });
+    expect(ownList.ok, ownList.summary).toBe(true);
+    const ownRows = (ownList.data as { objects: { id: string; source?: string }[] }).objects;
+    expect(ownRows.length).toBeGreaterThan(0);
+    expect(ownRows.every((r) => !r.id.startsWith("bd-object:"))).toBe(true);
+
+    // Even when mapId is omitted in list_spatial_designs, generic queries rank modern_city/jp_city ahead of medieval beodeul_city
+    for (const q of ["벤치", "가로등", "의자"]) {
+      const shared = runTool(ctx, "list_spatial_designs", { kind: "object", query: q, limit: 5 });
+      expect(shared.ok, shared.summary).toBe(true);
+      const rows = (shared.data as { shared: { rows: { id: string; tilesetId: string | null }[] } }).shared.rows;
+      expect(rows.length).toBeGreaterThan(0);
+      expect(["modern_city", "jp_city", "modern_campus"]).toContain(rows[0]!.tilesetId);
+    }
   });
 });
