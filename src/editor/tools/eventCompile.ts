@@ -3,7 +3,7 @@
 // graphic.query 해석은 charsetQuery의 별칭/자유 질의 매처에 위임한다.
 
 import { fixActorPartyConditions, fixVarConditions } from "@/project/eventCommands/commandFieldAliases";
-import { canonicalizeCommandFieldAlias } from "@/project/eventCommands/commandFieldAliases";
+import { canonicalizeCommandFieldAlias, canonicalizeCommandFieldAliases } from "@/project/eventCommands/commandFieldAliases";
 import { sharedFaceFromEventGraphic, sharedFaceForCharset } from "@/project/sharedCharacterFaceResolver";
 import { EASYRPG_RTP_ASSETS, charsetFrameIndex, decodeCharsetFrameIndex } from "@/assets/easyrpgRtp";
 import { CHARSET_ASSETS } from "@/assets/charsetCatalog";
@@ -752,6 +752,9 @@ export function compileSimplePage(
   const authored = normalizeCommands(page.commands, `${path}.commands`, options.warnings);
   // 모양은 얼굴·대사 줄을 끼우기 전에 본다 — 뒤의 이벤트 검사는 끼운 changeFace 만큼 밀린 번호(commands[2])를 말해
   // 모델이 자기가 보낸 commands[1] 을 찾지 못했다(2026-11-30 상점 NPC). 아직 컴파일 안 한 스크립트는 뒤 검사가 컴파일한 뒤 본다.
+  // 갈래 안 명령의 별칭(shop.stock → itemIds 등)도 먼저 고친다 — 뒤의 이벤트 검사 경로(normalizeEventCommandArrays)가 하던 재귀 보정을
+  // 이른 모양 검사가 앞질러 갈래 안 상점을 반려하지 않게. 정본 명령은 그대로다.
+  canonicalizeCommandFieldAliases(authored);
   if (!hasScriptCommand(authored)) validateLowLevelCommandArray(`${path}.commands`, authored);
   commands.push(...authored);
   // 얼굴은 맨 앞 한 번이 아니라 이 인물이 말하는 줄 바로 앞에만 — 내레이션·다른 화자 줄에 이 인물 얼굴이 남지 않게 한다
@@ -772,8 +775,15 @@ export function compileSimplePage(
   };
 }
 
-function hasScriptCommand(commands: readonly Command[]): boolean {
-  return commands.some((command) => command.kind === "script" || nestedCommandLists(command).some(hasScriptCommand));
+/** 아직 검사 전 명령이라 갈래 칸이 깨져 있을 수 있다(`choices.options:null`·`loop` 의 body 없음) — 그때는 없다고 보고 모양 검사가 그 칸을 짚게 둔다. */
+function hasScriptCommand(commands: readonly unknown[]): boolean {
+  return commands.some((command) => {
+    if (!command || typeof command !== "object") return false;
+    if ((command as { kind?: unknown }).kind === "script") return true;
+    let branches: readonly unknown[] = [];
+    try { branches = nestedCommandLists(command as Command); } catch { branches = []; }
+    return branches.some((branch) => Array.isArray(branch) && hasScriptCommand(branch));
+  });
 }
 
 function containsCommandKind(commands: readonly Command[], kind: Command["kind"]): boolean {

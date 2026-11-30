@@ -2698,9 +2698,11 @@ const makeHuntingGround: ToolDefinition = {
     if (entries.length > 0) map.encounterTable = entries;
     else if (!randomOff) delete map.encounterTable;
     const rateNote = applyEncounterRate(map, args.encounterRate, entries.length > 0);
+    // 보고는 맵에 남은 표다 — 끈 사냥터가 있던 표를 그대로 두면 그 표를 말한다(빈 entries 가 아니라).
+    const table = map.encounterTable ?? [];
     return {
-      summary: `${map.name} 사냥터 구성 — 스폰 ${spawns.map((s) => s.id).join(",")}, 트룹 ${allTroops.join(",")}, 인카운터 ${entries.length}개${rateNote === undefined ? "" : ` — ${rateNote}`}`,
-      data: { mapId: map.id, fieldSpawn: spawn, fieldSpawns: spawns, encounterTable: entries, encounterRate: map.encounterRate ?? 0 },
+      summary: `${map.name} 사냥터 구성 — 스폰 ${spawns.map((s) => s.id).join(",")}, 트룹 ${allTroops.join(",")}, 인카운터 ${table.length}개${rateNote === undefined ? "" : ` — ${rateNote}`}`,
+      data: { mapId: map.id, fieldSpawn: spawn, fieldSpawns: spawns, encounterTable: table, encounterRate: map.encounterRate ?? 0 },
       ...(phaseWarnings.length ? { warnings: phaseWarnings } : {}),
     };
   },

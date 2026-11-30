@@ -396,6 +396,19 @@ describe("eventCompile", () => {
           .toThrow(/pages\[0\]\.commands\[1\]\.itemIds/);
       });
 
+      it("compileSimplePages 는 갈래 안 상점 별칭(stock 만)도 먼저 고치고, 깨진 갈래 칸은 TypeError 대신 모양 오류로 말한다", () => {
+        const nested = { kind: "choices", options: [{ text: "사기", branch: [{ kind: "shop", stock: [{ itemId: "item_potion" }] }] }, { text: "아니", branch: [] }] } as never;
+        const [page] = compileSimplePages("ev", "보리", [{ lines: ["어서 와요"], commands: [nested] }], { transparent: true }, { injectFace: false });
+        const choices = page!.commands.find((command) => command.kind === "choices") as Extract<Command, { kind: "choices" }>;
+        expect(choices.options[0]!.branch[0]).toMatchObject({ kind: "shop", itemIds: ["item_potion"] });
+        let thrown: unknown;
+        try { compileSimplePages("ev", "보리", [{ lines: ["어서 와요"], commands: [{ kind: "choices", options: null } as never] }], { transparent: true }, { injectFace: false }); }
+        catch (error) { thrown = error; }
+        expect(thrown).toBeInstanceOf(Error);
+        expect(thrown).not.toBeInstanceOf(TypeError);
+        expect(String((thrown as Error).message)).toContain("pages[0].commands[0]");
+      });
+
       it("compileSimplePage / compileSimplePages 가 lines 와 commands 의 화자 머리표를 저장 시점에 걷는다", () => {
         const page = compileSimplePage(
           "ev_p0",

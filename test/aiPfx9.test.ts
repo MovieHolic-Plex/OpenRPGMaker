@@ -201,6 +201,8 @@ describe("aiV2LayRefusals", () => {
       expect(nextAfterFailure("place_npc", { role: "행상인", graphic: { query: "merchant" } }, refusal, project, withGraphics)!.args).toEqual({ query: "행상인" });
       expect(nextAfterFailure("place_npc", { graphic: { query: "merchant" } }, refusal, project, withGraphics)!.args).toEqual({ query: "merchant" });
       expect(nextAfterFailure("place_npc", {}, refusal, project, withGraphics)!.args).toEqual({ query: "여관 안주인 아주머니" });
+      // 그림 목록이 모르는 역할 낱말이면 생김새(graphic.query)로 찾는다 — 빈 목록을 돌려주는 검색을 시키지 않는다.
+      expect(nextAfterFailure("place_npc", { role: "xyzzy", graphic: { query: "merchant" } }, refusal, project, withGraphics)!.args).toEqual({ query: "merchant" });
     });
   });
   describe("깔기 요청의 도구 층 — 거절이 다음 길을 막지 않는다", () => {
