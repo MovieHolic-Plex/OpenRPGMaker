@@ -147,10 +147,16 @@ function resolveOpenAnchor(): HTMLElement | null {
   if (!openId) return null;
   const selector = openSource === "map" ? ".ai-status-map-icon, .ai-map-region-tag" : openSource === "bar" ? ".ai-status-chip" : null;
   if (!selector) return null;
+  let fallback: HTMLElement | null = null;
   for (const node of document.querySelectorAll<HTMLElement>(selector)) {
-    if (node.dataset.presenceId === openId) return node;
+    if (node.dataset.presenceId !== openId) continue;
+    const cornerHidden = Boolean(node.closest?.(".ai-status-map-corner-hidden"));
+    const rect = node.getBoundingClientRect();
+    if (!cornerHidden && (rect.width > 0 || rect.height > 0)) return node;
+    if (!cornerHidden) fallback = node;
+    else fallback ??= node;
   }
-  return null;
+  return fallback;
 }
 
 export function repositionPresencePopover(): void {
