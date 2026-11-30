@@ -59,7 +59,7 @@ tilesetId `modern_city` · 이미지 `public/assets/modern-city/modern-city-chip
 ```
 
 ### 4. 정상/오류 변조 실험·검출 범위·엔진 층 대조 (`AI-REFERENCE-CONTRACT` 6·7·8항)
-- **정상/오류 나란한 그림**: `mc-img-kr-road-errors`(`/assets/modern-city-kr-road-references/kr-road-errors.png`). 실제 정답 배열에 3종 변조를 가해 자동 검사기로 검출한 결과 총 **12칸** 오류·**2560px** 화소 불일치를 확인했다:
+- **정상/오류 나란한 그림**: `mc-img-kr-road-errors`(`/assets/modern-city-kr-road-references/kr-road-errors.png`). 실제 정답 배열에 3종 변조를 가해 자동 검사기로 검출한 결과 총 **12칸** 오류·**2048px** 화소 불일치를 확인했다:
   - `E_LANE_ROW_TRUNCATED`: `(0,5),(1,5),(0,6),(1,6)` 4칸을 보도 `7`로 잘라 황색 복선 중앙선 행이 소실됨.
   - `E_ROAD_IN_UPPER_LAYER`: `(5,0),(6,0),(5,1),(6,1)` 4칸을 `upperTiles`로 옮기고 `lowerTiles = -1`로 비워 1층 결손 발생.
   - `E_CROSSWALK_OVERWRITTEN`: 서쪽 횡단보도 `(4,4)..(4,7)` 4칸 위에 `mc-prop-kr-road-4lane` 열을 덮어 찍어 횡단보도가 끊김.

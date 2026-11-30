@@ -69,12 +69,7 @@ def _render_map(sheet: Image.Image, tpr: int, lower: list[int], upper: list[int]
     for i, tid in enumerate(upper):
         if tid >= 0:
             px, py = (i % w) * T, (i // w) * T
-            if lower[i] < 0:
-                # Half-crop upper tile when base is missing so E_ROAD_IN_UPPER_LAYER defect is unmistakable
-                half = _cell(sheet, tid, tpr).crop((0, 0, T, T // 2))
-                im.alpha_composite(half, (px, py))
-            else:
-                im.alpha_composite(_cell(sheet, tid, tpr), (px, py))
+            im.alpha_composite(_cell(sheet, tid, tpr), (px, py))
     return im
 
 
