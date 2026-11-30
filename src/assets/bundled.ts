@@ -747,7 +747,10 @@ export function ensureUploadedCharsetTextures(
         const latest = deferred!.project;
         const callbacks = [...deferred!.callbacks];
         deferred!.callbacks.clear();
-        if (!isSceneActiveForLoad(scene)) return;
+        if (!isSceneActiveForLoad(scene)) {
+          uploadedCharsetDeferred.delete(scene);
+          return;
+        }
         ensureUploadedCharsetTextures(scene, latest, callbacks.length > 0 ? () => { for (const cb of callbacks) cb(); } : undefined);
       });
     }
@@ -791,23 +794,27 @@ function scheduleBundledTextureRetry(
   loadKey: string,
   path: string,
   onRegistered?: () => void,
-): void {
-  if (!isRetryableAssetPath(path) || !isSceneActiveForLoad(scene)) return;
+): boolean {
+  if (!isRetryableAssetPath(path) || !isSceneActiveForLoad(scene)) return false;
   const counts = bundledLoadRetryCounts.get(scene) ?? new Map<string, number>();
   bundledLoadRetryCounts.set(scene, counts);
   const current = counts.get(loadKey) ?? 0;
-  if (current >= MAX_BUNDLED_TEXTURE_RETRIES) return;
+  if (current >= MAX_BUNDLED_TEXTURE_RETRIES) return false;
   const timers = bundledLoadRetryTimers.get(scene) ?? new Map<string, ReturnType<typeof setTimeout>>();
   bundledLoadRetryTimers.set(scene, timers);
-  if (timers.has(loadKey)) return;
+  if (timers.has(loadKey)) return true;
   const nextAttempt = current + 1;
   counts.set(loadKey, nextAttempt);
   const timer = setTimeout(() => {
     timers.delete(loadKey);
-    if (!isSceneActiveForLoad(scene)) return;
+    if (!isSceneActiveForLoad(scene)) {
+      clearBundledLoadCallbacks(scene, loadKey);
+      return;
+    }
     ensureBundledProjectTextures(scene, project, onRegistered);
   }, BUNDLED_TEXTURE_RETRY_BASE_MS * nextAttempt);
   timers.set(loadKey, timer);
+  return true;
 }
 
 /**
@@ -915,7 +922,10 @@ export function ensureBundledProjectTextures(
         const latestProject = deferred!.project;
         const callbacks = [...deferred!.callbacks];
         deferred!.callbacks.clear();
-        if (!isSceneActiveForLoad(scene)) return;
+        if (!isSceneActiveForLoad(scene)) {
+          bundledLoadsDeferred.delete(scene);
+          return;
+        }
         const notify = callbacks.length > 0 ? () => { for (const cb of callbacks) cb(); } : undefined;
         ensureBundledProjectTextures(scene, latestProject, notify);
       });
@@ -960,7 +970,6 @@ export function ensureBundledProjectTextures(
       if (isColorKeyedChipsetTextureKey(asset.textureKey)) registerTransparentChipsetTexture(scene, asset);
       if (!scene.textures.exists(asset.textureKey)) {
         failedChipsets.push({ asset, loadKey });
-        clearBundledLoadCallbacks(scene, loadKey);
         continue;
       }
       loadedChipsetCount += 1;
@@ -991,9 +1000,8 @@ export function ensureBundledProjectTextures(
       if (scene.textures.exists(loadKey)) {
         counts?.delete(loadKey);
         flushBundledLoadCallbacks(scene, loadKey);
-      } else {
+      } else if (!scheduleBundledTextureRetry(scene, project, loadKey, asset.path, onRegistered)) {
         clearBundledLoadCallbacks(scene, loadKey);
-        scheduleBundledTextureRetry(scene, project, loadKey, asset.path, onRegistered);
       }
     }
     for (const asset of cropAssets) {
@@ -1001,9 +1009,8 @@ export function ensureBundledProjectTextures(
       if (scene.textures.exists(asset.id)) {
         counts?.delete(asset.id);
         flushBundledLoadCallbacks(scene, asset.id);
-      } else {
+      } else if (!scheduleBundledTextureRetry(scene, project, asset.id, asset.path, onRegistered)) {
         clearBundledLoadCallbacks(scene, asset.id);
-        scheduleBundledTextureRetry(scene, project, asset.id, asset.path, onRegistered);
       }
     }
     for (const asset of objectAssets) {
@@ -1011,9 +1018,8 @@ export function ensureBundledProjectTextures(
       if (scene.textures.exists(asset.id)) {
         counts?.delete(asset.id);
         flushBundledLoadCallbacks(scene, asset.id);
-      } else {
+      } else if (!scheduleBundledTextureRetry(scene, project, asset.id, asset.path, onRegistered)) {
         clearBundledLoadCallbacks(scene, asset.id);
-        scheduleBundledTextureRetry(scene, project, asset.id, asset.path, onRegistered);
       }
     }
     for (const [id, prop] of propEntries) {
@@ -1029,7 +1035,9 @@ export function ensureBundledProjectTextures(
     if (charsetKeys.size > 0) registerEasyRpgCharsetTextures(scene, charsetKeys);
     if (cropIds.size > 0) registerFarmingCropFrames(scene, cropIds);
     for (const { asset, loadKey } of failedChipsets) {
-      scheduleBundledTextureRetry(scene, project, loadKey, asset.path, onRegistered);
+      if (!scheduleBundledTextureRetry(scene, project, loadKey, asset.path, onRegistered)) {
+        clearBundledLoadCallbacks(scene, loadKey);
+      }
     }
     onRegistered?.();
   });
@@ -1039,30 +1047,42 @@ export function ensureBundledProjectTextures(
 /**
  * preload 단계에서 일시적 네트워크/429 오류로 실패해 플레이스홀더로 대체된 번들 칩셋을 복구한다.
  * 플레이스홀더 텍스처를 먼저 지우고 `ensureBundledProjectTextures` 의 재시도 경로로 다시 받아 프레임·애니메이션을 복원한다.
+ * `onRecovered` 에는 이번 복구에서 실제로 텍스처가 복원된 번들 칩셋 키(원본·raw loadKey 포함) 집합이 전달된다.
  */
 export function recoverFailedBundledChipsets(
   scene: Phaser.Scene,
   project: Project,
   failedLoadKeys: Iterable<string>,
-  onRecovered: () => void,
+  onRecovered: (recoveredKeys: ReadonlySet<string>) => void,
 ): void {
   const byLoadKey = new Map<string, BundledImageAsset>();
   for (const asset of [...BUNDLED_EASYRPG_CHIPSET_ASSETS, ...BUNDLED_REFERENCE_CHIPSET_ASSETS]) {
     byLoadKey.set(asset.textureKey, asset);
     byLoadKey.set(chipsetLoadTextureKey(asset.textureKey), asset);
   }
-  let removedAny = false;
+  const targetAssets: BundledImageAsset[] = [];
+  const seenTextureKeys = new Set<string>();
   for (const failedKey of failedLoadKeys) {
     const asset = byLoadKey.get(failedKey);
-    if (!asset) continue;
+    if (!asset || seenTextureKeys.has(asset.textureKey)) continue;
+    seenTextureKeys.add(asset.textureKey);
     const loadKey = chipsetLoadTextureKey(asset.textureKey);
     if (scene.textures.exists(loadKey)) scene.textures.remove(loadKey);
     if (loadKey !== asset.textureKey && scene.textures.exists(asset.textureKey)) scene.textures.remove(asset.textureKey);
-    removedAny = true;
+    targetAssets.push(asset);
   }
-  if (!removedAny) return;
+  if (targetAssets.length === 0) return;
   bundledLoadRetryCounts.get(scene)?.clear();
-  ensureBundledProjectTextures(scene, project, onRecovered);
+  ensureBundledProjectTextures(scene, project, () => {
+    const recovered = new Set<string>();
+    for (const asset of targetAssets) {
+      if (scene.textures.exists(asset.textureKey)) {
+        recovered.add(asset.textureKey);
+        recovered.add(chipsetLoadTextureKey(asset.textureKey));
+      }
+    }
+    if (recovered.size > 0) onRecovered(recovered);
+  });
 }
 
 function uploadedSourceWidth(source: HTMLImageElement | HTMLCanvasElement): number {

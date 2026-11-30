@@ -46,6 +46,7 @@ function startOrDeferImageRequest(
   request: QueuedImageRequest,
 ): void {
   if (!sceneStillAlive(scene)) {
+    deferredQueues.delete(scene);
     inFlight.delete(request.textureKey);
     request.resolve(undefined);
     return;
@@ -115,21 +116,25 @@ export function ensureSceneImageTexture(
   options?: { readonly retries?: number },
 ): Promise<string | undefined> {
   if (scene.textures.exists(textureKey)) return Promise.resolve(textureKey);
+  if (!sceneStillAlive(scene)) return Promise.resolve(undefined);
   const inFlight = pendingLoads.get(scene) ?? new Map<string, Promise<string | undefined>>();
   pendingLoads.set(scene, inFlight);
   const existing = inFlight.get(textureKey);
   if (existing) return existing;
 
   const maxRetries = Math.max(0, options?.retries ?? (isRetryableImageUrl(url) ? DEFAULT_IMAGE_RETRIES : 0));
+  let resolvePromise!: (key: string | undefined) => void;
   const promise = new Promise<string | undefined>((resolve) => {
-    startOrDeferImageRequest(scene, inFlight, {
-      textureKey,
-      url,
-      attempt: 0,
-      maxRetries,
-      resolve,
-    });
+    resolvePromise = resolve;
   });
+  // 동기 완료 경로가 inFlight.delete 를 실행하기 전에 반드시 먼저 등록한다(종료된 실패 캐시 잔류 방지).
   inFlight.set(textureKey, promise);
+  startOrDeferImageRequest(scene, inFlight, {
+    textureKey,
+    url,
+    attempt: 0,
+    maxRetries,
+    resolve: resolvePromise,
+  });
   return promise;
 }

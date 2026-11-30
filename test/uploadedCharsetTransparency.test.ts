@@ -329,10 +329,13 @@ describe("uploaded charset transparency", () => {
       (tileset as { textureKey: string }).textureKey = "tex_joseon_baram";
       let redrawn = 0;
 
-      // 1차 시도 실패(텍스처 미등록 채 complete)
+      // 1차 시도 실패(텍스처 미등록 채 complete) — 함께 대기하던 두 번째 호출자 콜백도 보존돼야 한다.
+      let secondCaller = 0;
       ensureBundledProjectTextures(harness.scene, project, () => { redrawn += 1; });
+      ensureBundledProjectTextures(harness.scene, project, () => { secondCaller += 1; });
       harness.completeLoad();
       expect(harness.textures.has("tex_joseon_baram")).toBe(false);
+      expect(secondCaller).toBe(0);
 
       // 백오프 뒤 자동 재시도 → 성공
       vi.advanceTimersByTime(400);
@@ -341,17 +344,63 @@ describe("uploaded charset transparency", () => {
       harness.completeLoad();
       expect(harness.textures.get("tex_joseon_baram")!.frames.length).toBeGreaterThan(1140);
       expect(redrawn).toBeGreaterThanOrEqual(2);
+      expect(secondCaller).toBe(1);
 
-      // PlayScene 플레이스홀더 복구 경로: 기존 플레이스홀더 제거 후 재다운로드
-      let recovered = 0;
-      recoverFailedBundledChipsets(harness.scene, project, ["tex_joseon_baram"], () => { recovered += 1; });
+      // PlayScene 플레이스홀더 복구 경로: 기존 플레이스홀더 제거 후 재다운로드하고 복구된 키만 보고한다.
+      harness.addTexture("unrelated_charset_placeholder", sourceImage(24, 32));
+      let recoveredKeys: ReadonlySet<string> = new Set();
+      recoverFailedBundledChipsets(harness.scene, project, ["tex_joseon_baram", "unrelated_charset_placeholder"], (keys) => { recoveredKeys = keys; });
       expect(harness.textures.has("tex_joseon_baram")).toBe(false);
+      expect(harness.textures.has("unrelated_charset_placeholder")).toBe(true);
       harness.addTexture("tex_joseon_baram", sourceImage(480, 608));
       harness.completeLoad();
       expect(harness.textures.has("tex_joseon_baram")).toBe(true);
-      expect(recovered).toBe(1);
+      expect(recoveredKeys.has("tex_joseon_baram")).toBe(true);
+      expect(recoveredKeys.has("unrelated_charset_placeholder")).toBe(false);
     } finally {
       vi.useRealTimers();
     }
+  });
+
+  it("does not cache a failed promise when ensureSceneImageTexture is called while scene is inactive", async () => {
+    const { ensureSceneImageTexture } = await import("@/player/playSceneImageTexture");
+    let active = false;
+    const textures = new Set<string>();
+    const listeners = new Map<string, Set<(...args: unknown[]) => void>>();
+    const queued: string[] = [];
+    const scene = {
+      sys: { isActive: () => active },
+      textures: { exists: (key: string) => textures.has(key) },
+      load: {
+        isLoading: () => false,
+        image: (key: string) => { queued.push(key); },
+        once: (event: string, fn: (...args: unknown[]) => void) => {
+          const set = listeners.get(event) ?? new Set();
+          set.add(fn);
+          listeners.set(event, set);
+        },
+        on: (event: string, fn: (...args: unknown[]) => void) => {
+          const set = listeners.get(event) ?? new Set();
+          set.add(fn);
+          listeners.set(event, set);
+        },
+        off: (event: string, fn: (...args: unknown[]) => void) => {
+          listeners.get(event)?.delete(fn);
+        },
+        start: () => {
+          const key = queued.at(-1)!;
+          textures.add(key);
+          for (const fn of [...(listeners.get(`filecomplete-image-${key}`) ?? [])]) fn();
+        },
+      },
+    };
+
+    expect(await ensureSceneImageTexture(scene as never, "tex_lazy", "/assets/lazy.png")).toBeUndefined();
+    expect(queued).toHaveLength(0);
+
+    // 씬이 활성화된 뒤 같은 키를 다시 요청하면 캐시된 실패가 아니라 실제 로드를 진행해야 한다.
+    active = true;
+    expect(await ensureSceneImageTexture(scene as never, "tex_lazy", "/assets/lazy.png")).toBe("tex_lazy");
+    expect(queued).toEqual(["tex_lazy"]);
   });
 });
