@@ -1436,6 +1436,23 @@ API 키 로그인, 환경 변수 키(`env: true`), 이미 엔진을 고른 사�
 - 이 하네스는 dev-showcase 경로다. 실제 Electron/호스트 저장 경로(`viewSubmit`, `saveMapPatch`)는 재지 않았다. 병목 1의 «저장 복제 건너뛰기» 는 하네스 환경 한정 효과다.
 - 하네스 한 번의 편차가 크다(팀 최대 정지 2~4 s 는 실행마다 다르다). 판정은 p95·Long Task 합·ACK 중앙값 같은 합계로 하고, 한 번의 최댓값으로 회귀를 선언하지 마라.
 
+### 2차 렉 개선 (2026-11-30 실측, 같은 96×80 마을 · `STREAM_SEC=16`)
+
+| 지표 | 수정 전(`before`) | 수정 후(`after3`) | 변화 |
+|---|---|---|---|
+| stream 체크포인트 ACK 중앙값 | 4,560 ms | 425 ms | -90.7% |
+| team 체크포인트 ACK 중앙값 | 1,600 ms | 347 ms | -78.3% |
+| stream Long Task 합 / 최대 | 32,361 / 4,638 ms | 14,338 / 2,366 ms | -55.7% / -49.0% |
+| team Long Task 합 / 최대 | 26,025 / 2,666 ms | 12,804 / 853 ms | -50.8% / -68.0% |
+| stream 프레임 gap 최대 / renderCost p95 | 5,518.2 / 349 ms | 2,398.3 / 42.7 ms | -56.5% / -87.8% |
+| team 프레임 gap p95 / 최대 / renderCost p95 | 466.2 / 2,712.9 / 435.8 ms | 189.3 / 904.2 / 33.2 ms | -59.4% / -66.7% / -92.4% |
+
+고친 핵심 병목:
+1. **인라인 미니맵 `structuredClone`·아틀라스 재구이 + 중복 썸네일 래스터화 제거** — `aiActivityTelemetry.createInlineMinimap` 이 도구 이벤트마다 수 MB 타일셋을 `structuredClone` 하고 빈 캐시로 아틀라스를 다시 구워 6~7초+GC를 태웠다. `mapThumbnail.renderSharedMapStage` 로 4개 소비자(맵 목록·플로팅 미니맵·팀 날개·활동 미니맵)가 단일 512px 스테이지를 공유하고, 큰 맵은 16행 단위로 `yieldToTask` 분할 렌더한다.
+2. **체크포인트 릴리프 전체 재굽기(`fullReasons.ground`) 차단** — `reliefGroundSurface.ts` 가 비-맵 스코프 변경에 `grounds.clear()` 하던 것을 `projectSwitch` 로 한정하고, 같은 타일셋·크기의 새 맵 스냅숏은 `old.cells` 제자리 diff 로 `old.surface` 정체성을 유지해 증분 창 패스로 전환했다.
+3. **체크포인트 왕복 검사(`checkRoundtrip`) 및 피-체크포인트 복제·커밋 diff 슬라이싱** — `sharedDictionaryJson.runFastRoundtripCheck` 가 이미 검증된 불변 타일셋·미수정 번들 타일셋의 15~67MB 재직렬화·재파싱과 `referenceDocumentsOwner` 11.3MB 재복제를 건너뛰고 얕은 사본으로 참조·공간 검증만 유지한다. `aiPiPublication` 체크포인트처럼 소유권이 완전히 넘어오는 경로는 `ownedProposal: true` 로 생 초안이 없을 때 `cloneKeepingDigests` 를 생략하고, `projectCommitLog.settlePendingManualDigestSliced` 는 `primeBundledTilesetDiffViews` 를 먼저 슬라이싱한다.
+4. **숨겨진 DB 모달 · 비활성 상태바 · 스트리밍 강제 레이아웃 및 DOM 재구축 제거** — 닫힌 `databaseModal`(체크포인트당 ~200ms + `scrollTop` 1만 회), 비활성 `aiStatusBar`, 오버레이 없는 `editorMoodPreview`, `aiConversationScroll`·`agentPreviewRenderers` 강제 레이아웃을 rAF/지연 갱신으로 전환하고, `aiTeamSidebar`·`aiRunStream`·`aiCanvasActivity`·`aiTeamBoard`·`aiActivityView`·`aiTeamWing` 에 시그니처 가드와 `characterData` 갱신을 넣었다. `tilePaletteCatalog.catalogToken` 은 불변·번들 타일셋을 `WeakMap` 메모이즈한다.
+
 ## 이미지 용도 분리 — 배경·대형은 이미지 모델, 도트는 텍스트 모델 (2026-10-16, 미결 5건 결정 2026-10-16)
 
 사용자 요청: 「AI 설정에서 이미지 생성 모델을 용도별로 분리. 배경·대형 이미지(타이틀·오프닝·컷신 스틸 등)는 GPT 생성형 이미지, 도트를 찍어야 하는 것(타일셋·캐릭터셋 등)은 Argon 또는 Claude(코드 손 도트).」

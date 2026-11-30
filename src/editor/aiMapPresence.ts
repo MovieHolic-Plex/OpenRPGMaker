@@ -200,10 +200,15 @@ export function repositionAiMapPresence(): void {
 let watchFrame = 0;
 let watchTicks = 0;
 function watch(): void {
-  if (watchFrame || placed.length === 0 || typeof requestAnimationFrame !== "function") return;
+  if (!placed.some(item => item.region)) {
+    if (watchFrame && typeof cancelAnimationFrame === "function") cancelAnimationFrame(watchFrame);
+    watchFrame = 0;
+    return;
+  }
+  if (watchFrame || typeof requestAnimationFrame !== "function") return;
   const step = (): void => {
     watchFrame = 0;
-    if (placed.length === 0 || !layer?.isConnected || typeof requestAnimationFrame !== "function") return;
+    if (placed.length === 0 || !layer?.isConnected || !placed.some(item => item.region) || typeof requestAnimationFrame !== "function") return;
     // 레이어 사각형은 캐시한다 — 프레임마다 읽으면 같은 프레임의 앞선 DOM 쓰기(작업 목록·상태 줄) 뒤에서 강제 레이아웃이 돈다.
     // 크기·스크롤·도크 변화는 아래 무효화 훅이 알리고, 놓친 변화도 0.5초 안에 바로잡는다.
     watchTicks += 1;
