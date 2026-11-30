@@ -2,10 +2,9 @@
 
 `system.monsterCampaign` opts an authored game into three ESC → 기록 commands:
 몬스터 도감, 지역 지도, 배지·목표. Games without this definition retain their existing
-commands and collection behavior. The definition contract is
-`docs/content/monster-expedition-contract.md`; the UI helper temporarily mirrors it
-as `MonsterCampaignDefinition` in `src/project/monsterJournal.ts` so isolated agents
-can build before the shared `SystemRecords` field is integrated.
+commands and collection behavior. The UI helper defines `MonsterCampaignDefinition`
+in `src/project/monsterJournal.ts` alongside the `SystemRecords.monsterCampaign` contract
+(see [monster-expedition.md](monster-expedition.md)).
 
 ## Ownership and receipts
 
@@ -52,16 +51,11 @@ remains 320×240. The default pixel menu owns window chrome and fonts.
 
 ## Browser evidence and limitations
 
-`verify-shots/monster-campaign-menu/SUMMARY.md` records an engine-only 60-species
-fixture with placeholder artwork. It exercises the native menu controller, ESC
-and Enter navigation, touch actions, unknown information hiding, live badges,
-prerequisite objectives, give/evolve/box/release receipts, defeat/victory capture
-and save-snapshot roundtrip. This is not final authored-game or SQLite evidence.
-
-Reproduce with a running `npm run dev:worktree`, then
+An engine-only 60-species fixture exercises the native menu controller, ESC and Enter
+navigation, touch actions, unknown information hiding, live badges, prerequisite
+objectives, give/evolve/box/release receipts, defeat/victory capture, and save-snapshot
+roundtrip. Reproduce with a running `npm run dev:worktree`, then
 `OPRN_QA_URL=http://127.0.0.1:<port> node scripts/qa/runtime/monster-campaign-menu.probe.mjs`.
-The probe runs no suites or typecheck. The campaign supervisor owns final
-shipping-player QA and SQLite save/reload evidence.
 
 ## Authored field menu and assistant tools (2026-10-04)
 
@@ -138,7 +132,7 @@ See [Emerald runtime surfaces](emerald-runtime-surfaces.md) for the opt-in480×3
 (에메랄드 스킨 CSS: 설명이 32px 행에서 라벨과 겹치던 것을 고쳤다).
 
 **QA.** `node scripts/qa/runtime/monster-badge.mjs <project.json> [outDir]` (player.html 직접 스크립트; 크로미움이 백지면 `unshare -rn` 으로 감싼다).
-시작 → 교수 → 1관 관장 실제 입력 전투 → 연출 프레임 연속 캡처(`frames/`, `frames.json`) → ESC 메뉴 → 배지 화면. 디버그 쓰기는 SUMMARY 에 적힌다
+시작 → 교수 → 1관 관장 실제 입력 전투 → 연출 프레임 연속 캡처 → ESC 메뉴 → 배지 화면. 디버그 쓰기는 SUMMARY 에 적힌다
 (맵 텔레포트·퍼즐 스위치·리더 레벨 ≥14). `BADGE_QA_MENU_ONLY=1` 은 연출을 건너뛰고 배지 스위치만 켜 배지 화면만 찍는다. 헤드리스(swiftshader)에서는 프레임이 초당 1~2장이라 떠오르는 구간은 1~2장만 잡힌다.
 
 ## 보관함(PC) 상자 화면 (2026-10-16, poke-sys-collect)
@@ -148,7 +142,7 @@ See [Emerald runtime surfaces](emerald-runtime-surfaces.md) for the opt-in480×3
 - 화면: `playerMonsterBoxDetail.ts`(레이아웃 `campaign-box`, 항목 = 머리 ◀ 이름 ▶ 3개 + 30칸), 커서 규칙 `playerMonsterBoxGrid.ts`(순수), 컨트롤러 `boxGridActive`/`stepBox`. 다른 칸으로 옮기기(`startBoxMove`→`boxPlace`)·파티로 데려가기·놓아주기(2단계 확인, 지닌 도구는 가방으로, 도감 기록은 유지). 파티의 마지막 한 마리는 맡기지 않는다.
 - 필드 PC: 새 명령이 아니라 「메뉴 화면 열기」(`m2-078`) 에 `fields.screen='monster-box'`. `commandCatalog` 가 `openMenuScreen{screen}` 으로, `player.ts` 가 `statusMenu.openMonsterBox()`(단독 열기, `pcMode` — Esc 로 닫으면 이벤트 이어짐). 조수 도구 `place_monster_pc`(투명 이벤트, 이미 있는 컴퓨터 그림 위).
 - 파티가 가득 찬 뒤 포획하면 에메랄드 결과 문구에 「…는 보관함으로 보내졌다!」.
-- 한계: 비 에메랄드 스킨은 옛 평평한 목록. PC 그림은 새로 만들지 않았다. 증거 http://mdc-server:18301/poke-sys-collect-1.html. 단위 시험 `test/monsterCollectBox.test.ts` 는 작성만 했고 미실행.
+- 한계: 비 에메랄드 스킨은 옛 평평한 목록. PC 그림은 새로 만들지 않았다.
 
 ## 스타팅 고르기 확인 · 저장 칸 요약 (2026-10-16, poke-sys-collect)
 
@@ -156,7 +150,7 @@ See [Emerald runtime surfaces](emerald-runtime-surfaces.md) for the opt-in480×3
 - **저장 칸 요약** — `src/project/monsterSaveSummary.ts`: 스냅샷의 선택 필드 `monsterSummary {caught,dexTotal,badges,badgeTotal,party,trainer?}`. `monsterDexSpeciesIds` 가 비면(다른 장르) 필드 자체를 쓰지 않아 저장 바이트가 같다. `saveSlots.ts` 의 `createSaveSnapshot`/`parseSnapshotValue` 가 쓰고 읽는다(모양이 틀리면 버리고 연다). 표시: 메뉴 저장 화면은 고른 칸의 쇼케이스에 「도감 · 배지 · 주인공 · 장소 · 시간 · 파티」(행의 오른쪽 값은 쇼케이스가 열리면 목록 폭이 좁아져 「저장됨」으로 둔다), 불러오기 패널 카드는 셋째 줄 `oprn-load-slot-monster`.
 - **불러오기 패널 에메랄드 스킨** — `playerLoadPanel` 이 `dataset.monsterStyle="emerald"` 를 달고 `emeraldSurfaces.css` 끝의 블록(크림 창·진한 청록 글자)이 덮는다. 색은 이름 색·color-mix 만(새 hex 없음).
 - 프로브: `QA_STARTER=scripts/qa/runtime/collect-menu-starter.after.mjs … --lab`, `QA_AFTER=…collect-menu-save.after.mjs`, `…collect-menu-load.after.mjs`(저장 후 새로고침 — 프로브가 saveNamespace 를 sessionStorage 에 고정해 새로고침 뒤에도 같은 칸을 읽는다).
-- 한계: 이어하기(오토세이브) 카드도 같은 줄을 쓰지만 이번 캡처는 수동 칸만. 메뉴 구성(「이어하기」가 필드 메뉴에 없음 — 저장만 있음)은 바꾸지 않았다. 단위 시험 `test/monsterCollectStarterSave.test.ts` 는 작성만 했고 미실행.
+- 한계: 이어하기(오토세이브) 카드도 같은 줄을 쓰지만 이번 캡처는 수동 칸만. 메뉴 구성(「이어하기」가 필드 메뉴에 없음 — 저장만 있음)은 바꾸지 않았다.
 
 ## 개체 정체성: 별명·성별·색이 다른 개체 (2026-10-16, poke-sys-collect)
 
@@ -166,7 +160,7 @@ See [Emerald runtime surfaces](emerald-runtime-surfaces.md) for the opt-in480×3
 - 화면(에메랄드): 파티 목록 이름 앞 ★(색이 다른 개체) + 이름 뒤 ♂(royalblue)·♀(crimson) — **픽셀 글꼴(Galmuri9)의 ♀ 는 「우」처럼 보여서 글자열에 넣지 않고 `[data-monster-gender] .status-menu-target-name::after` 로 시스템 글꼴로 붙인다.** 색이 다른 개체의 그림은 새 그림 없이 `filter: hue-rotate(150deg)`(목록 얼굴·요약 큰 그림). 요약 능력치 쪽에 「성별 수컷/암컷」 반쪽 줄(상태 이상이 있으면 상태가 그 자리를 쓴다).
 - 별명: 요약 「관리」 쪽 「별명 바꾸기」 → 같은 줄이 글자 입력(`StatusMenuDetailEntry.textInput`, 최대 8글자, Enter 확정 / Esc 취소, 비우면 종 이름). 게임 키 핸들러는 `isTextEntryTarget` 로 입력창의 글자를 이미 거른다 — 입력창은 keydown 을 stopPropagation. `renameMonster` 순수 함수.
 - 같이 고친 것: #2711(Galmuri9 18px) 뒤로 작은 파티 칸 다섯의 이름/HP 두 줄이 겹쳐 있었다(`grid-template-rows 18px 14px` → 20px 20px, vital 줄 높이 20px) · 「보관함 보기 / 6마리」 겹침(flex 로) · 요약의 「다음 레벨까지」 줄 바꿈(「다음 Lv」).
-- 프로브: `QA_PROJECT_PATCH=/tmp/psc/identity.patch.mjs QA_AFTER=scripts/qa/runtime/collect-menu-identity.after.mjs`(패치는 모든 종 genderRatio 0.5·shinyRate 2). 단위 시험 `test/monsterCollectIdentity.test.ts` 작성만, 미실행.
+- 프로브: `QA_PROJECT_PATCH=/tmp/psc/identity.patch.mjs QA_AFTER=scripts/qa/runtime/collect-menu-identity.after.mjs`(패치는 모든 종 genderRatio 0.5·shinyRate 2).
 - **④ 알·부화 — 구현하지 않았다. 최소 설계안**: `MonsterInstance.egg?: { stepsLeft: number; speciesId }` 로 「알」 개체를 파티에 둔다(전투 불참·메뉴엔 「알」 이름과 남은 걸음 막대). 걸음 수는 `session.stepCount`(이미 있는 걸음 카운터)가 줄이고 0 이 되면 `giveMonster` 처럼 같은 개체 번호로 종 개체로 바뀌며 도감 포획 기록. 알을 얻는 길은 이벤트 명령 한 칸(`giveMonster` 에 `egg:true`) 하나로 충분하고, 교배는 별도 설계가 필요하다. **알 그림이 번들에 없다** — 새 그림 금지 규칙과 맞부딪히므로 사람이 알 그림을 정한 뒤에 만든다.
 
 

@@ -41,7 +41,7 @@ import { assignStoreBgmToNewMaps } from "../place/autoStoreBgm";
 
 export function createV2Tools(env: PiAssistantV2Env, session: V2Session): PiToolShape[] {
   const c = makeVerbContext(env, session);
-  const { task, lean, requestWorld } = c;
+  const { task, requestWorld } = c;
   // 사용자가 시드 시작 맵(map_blank_start) 위에서 직접 영역을 드래그해 시킨 턴이면 그 맵을 자리표시로 지우지 않는다.
   const regionOnSeedMap = fastApplyTurn(task, env.ctx.project) && (env.request.currentMapId === SEED_START_MAP_ID || env.request.mapIds.includes(SEED_START_MAP_ID));
   const seedWasStart = env.request.project.startMapId === SEED_START_MAP_ID && !regionOnSeedMap;
@@ -141,7 +141,7 @@ export function createV2Tools(env: PiAssistantV2Env, session: V2Session): PiTool
   const cardNames = (name: string): boolean => cardTools.has(name);
   const canGenerateArt = env.canGenerateImages ?? Boolean(env.generateImage);
   const openingArtAllowed = canGenerateArt && classifyRequest(String(task ?? ""), env.ctx.project).topics.includes("opening");
-  const verbs = [writeBlueprint, ...(lean ? [readSpecs] : []), ...(requestWorld() ? [buildWorld] : []), buildBlueprintPathVerb, makePlace, ...(makeGameOn() && wantsMakeGame(String(task ?? "")) ? [makeGame] : []), editPlace, reviewLayout, findPiecesVerb, moveObject, dressRoomVerb, addPeople, addEvent, addScene, ...(wantsBossEncounter(String(task ?? "")) ? [addBossEncounter] : []), ...(wantsEndingScene(String(task ?? "")) ? [addEndingScene] : []), ...(wantsPuzzle(String(task ?? "")) || cardNames("author_puzzle_chain") ? [authorPuzzleChain] : []), sealLockedRoomVerb, setObjectiveVerb, drawObjectVerb, ...(buildsWholeGame(env.ctx.project, String(task ?? "")) || readRequest(String(task ?? "")).art || openingArtAllowed ? [generateArtVerb] : []), placeObject, inspect, roomPartsVerb, createDungeonPartsVerb(env, () => session.places.values(), session.nonce), restoreEvent, ...(helpersOn() ? [askHelpers] : []), askUser]
+  const verbs = [writeBlueprint, readSpecs, ...(requestWorld() ? [buildWorld] : []), buildBlueprintPathVerb, makePlace, ...(makeGameOn() && wantsMakeGame(String(task ?? "")) ? [makeGame] : []), editPlace, reviewLayout, findPiecesVerb, moveObject, dressRoomVerb, addPeople, addEvent, addScene, ...(wantsBossEncounter(String(task ?? "")) ? [addBossEncounter] : []), ...(wantsEndingScene(String(task ?? "")) ? [addEndingScene] : []), ...(wantsPuzzle(String(task ?? "")) || cardNames("author_puzzle_chain") ? [authorPuzzleChain] : []), sealLockedRoomVerb, setObjectiveVerb, drawObjectVerb, ...(buildsWholeGame(env.ctx.project, String(task ?? "")) || readRequest(String(task ?? "")).art || openingArtAllowed ? [generateArtVerb] : []), placeObject, inspect, roomPartsVerb, createDungeonPartsVerb(env, () => session.places.values(), session.nonce), restoreEvent, ...(helpersOn() ? [askHelpers] : []), askUser]
     // 음악만 바라는 요청은 맵·이벤트를 쓰는 동사를 싣지 않는다 — 보기·묻기만(2026-10-30 r12: 추격 음악 요청에 상자를 찍었다).
     .filter((tool) => !audioOnly(String(task ?? "")) || MUSIC_ONLY_VERBS.has(tool.name))
     .map((tool) => guard(flattenWrapperTool(tool)));

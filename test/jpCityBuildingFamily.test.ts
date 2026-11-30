@@ -79,8 +79,8 @@ describe("jp_city building family", () => {
     }
 
     it("builds the r6 request with new-family buildings only and stands the requested shops itself", () => {
-      // 모델이 실제로 보낸 인자 그대로(r6b-jpcity calls.json #6)
-      const { ctx, res, composed, map, kits, plan } = build("game-a", { type: "street", name: "역 앞 상점가", style: "jp-modern", size: "small", salt: 7191,
+      // 모델이 실제로 보낸 인자(r6b-jpcity calls.json #6) + 역전 판(preset) — 2026-11-30 부터 이름의 «역» 으로 지역을 고르지 않는다.
+      const { ctx, res, composed, map, kits, plan } = build("game-a", { type: "street", name: "역 앞 상점가", style: "jp-modern", preset: "station_plaza", size: "small", salt: 7191,
         features: ["상점가", "konbini", "ramen", "서점", "police box", "vending", "bench", "lamp", "post box"], hints: { length: "short", shops: "conbini,ramen,books" } });
       expect(res.ok, res.summary).toBe(true);
       expect(composed.tool).toBe("compose_jp_city_street");
@@ -92,7 +92,7 @@ describe("jp_city building family", () => {
       expect(res.missingArt.filter((m) => /못 세움|모르는 낱말/.test(m))).toEqual([]);
       // 구성기가 세운 라멘집 문이 실내로 이어진다
       const ramen = plan.placed.find((p) => p.kit?.id === "jp-bldg-f-ramen")!;
-      const inner = JP_CITY_BUILDER.build({ ctx, calls: [], call: (tool: string, args: Record<string, unknown>) => runTool(ctx, tool, args, { dryRun: false }) } as unknown as BuildRun, { type: "house", name: "라멘집", style: "jp-modern", zones: [{ kind: "ramen" }], salt: 3 } as unknown as PlaceSpec);
+      const inner = JP_CITY_BUILDER.build({ ctx, calls: [], call: (tool: string, args: Record<string, unknown>) => runTool(ctx, tool, args, { dryRun: false }) } as unknown as BuildRun, { type: "house", name: "라멘집", style: "jp-modern", preset: "ramen", salt: 3 } as unknown as PlaceSpec);
       expect(inner.ok, inner.summary).toBe(true);
       const link = runTool(ctx, "link_jp_city_interior", { mapId: map.id, door: { x: ramen.x + ramen.doors[0]!, y: ramen.foot }, interiorMapId: inner.mapIds[0] }, { dryRun: false });
       expect(link.ok, link.summary).toBe(true);
@@ -100,9 +100,9 @@ describe("jp_city building family", () => {
 
     it("builds town districts and the village form with the new family too", () => {
       for (const [key, spec, kind] of [
-        ["game-e", { type: "street", name: "역전 거리", style: "jp-modern", size: "large", salt: 5, features: ["station", "bakery", "izakaya", "bank"] }, "ekimae"],
-        ["game-f", { type: "village", name: "신사 앞 마을", style: "jp-modern", size: "large", salt: 6, features: ["shrine", "sushi", "greengrocer", "koban"] }, "tera-machi"],
-        ["game-b", { type: "street", name: "오피스 거리", style: "jp-modern", size: "medium", salt: 7, features: ["office district", "cafe"] }, "zakkyo"],
+        ["game-e", { type: "street", name: "역전 거리", style: "jp-modern", preset: "station_plaza", size: "large", salt: 5, features: ["station", "bakery", "izakaya", "bank"] }, "ekimae"],
+        ["game-f", { type: "village", name: "신사 앞 마을", style: "jp-modern", preset: "torii_shrine_precinct", size: "large", salt: 6, features: ["shrine", "sushi", "greengrocer", "koban"] }, "tera-machi"],
+        ["game-b", { type: "street", name: "오피스 거리", style: "jp-modern", preset: "business_district", size: "medium", salt: 7, features: ["office district", "cafe"] }, "zakkyo"],
       ] as const) {
         const { res, composed, kits } = build(key, spec);
         expect(res.ok, res.summary).toBe(true);
@@ -129,7 +129,7 @@ describe("jp_city building family", () => {
         expect(tiles.filter((t) => !blocked(t)), id).toEqual([]);
       }
       // 실제 호출 길(새 거리): 새 건물의 지붕 칸은 모두 막힌 칸이고, 시작 칸은 큰 걷는 덩이의 길 칸이다
-      const { ctx, map, plan } = build("game-a", { type: "street", name: "역 앞 상점가", style: "jp-modern", size: "small", salt: 7191,
+      const { ctx, map, plan } = build("game-a", { type: "street", name: "역 앞 상점가", style: "jp-modern", preset: "station_plaza", size: "small", salt: 7191,
         features: ["상점가", "konbini", "ramen", "서점", "police box", "vending", "bench", "lamp", "post box"], hints: { length: "short", shops: "conbini,ramen,books" } });
       const roofs: string[] = [];
       for (const p of plan.placed) {

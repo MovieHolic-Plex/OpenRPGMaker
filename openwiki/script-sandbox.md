@@ -147,12 +147,11 @@
 
 의도적으로 안 건드린 것: 로드 검증(`commandReferenceValidation`, 위 이유), `gameCheck/commands.ts`(스키마가 없는 kind 는 필드 검사 대상 아님),
 `autoPlay`(실제 인터프리터로 스크립트를 돌리지 않는 시뮬레이션), 전투 이벤트(스크립트는 트룹 페이지에서 안 돈다).
-회귀: `test/scriptEffectsValidation.test.ts`.
 
 ## API 행 추가 절차
 
 1. `apiSpec.ts` 에 행 추가(영문 doc, `ko`, 필요하면 `refs`, `awaits`). 2. `hostApi.ts` 에 구현 — 빠지면 컴파일 오류.
-3. 새 타입이 필요하면 `dts.ts` 머리 부분. 4. `test/scriptSandbox.test.ts` 에 행동 고정. `HOST_API` 키 = `SCRIPT_API` 이름 테스트가 이미 있다.
+3. 새 타입이 필요하면 `dts.ts` 머리 부분. 4. 에 행동 고정. `HOST_API` 키 = `SCRIPT_API` 이름 테스트가 이미 있다.
 5. 이 문서와 조수 스킬 문서(`assistant-skills/…`)의 표.
 
 명령 kind 를 새로 만들 때 `script` 가 걸린 목록(같은 checklist): `commandKindRegistry`, `types/events.ts`, `commandGuaranteeRegistry`,
@@ -298,7 +297,7 @@
 - **변환:** 「명령으로 풀기」(풀릴 때만)와 툴바 「도구 → { } 스크립트로 바꾸기」(페이지 전체)는 남겼다. 누를 때만 바뀐다 — 옛 프로젝트를 열고 닫으면 이벤트 JSON 해시가 파일과 같고(버들 마을 상점 주인, 명령 101개), 바꾸기 → 풀기 왕복 뒤 명령이 원본과 같다(키 순서만 다름).
 - 조수 쪽 짝(#4145): 읽히는 것은 전부 명령, 스크립트는 1~3줄 조각(공식·목록 반복·순서 판정·타이머·정확한 시각·난수)만 — 결과를 변수/스위치에 두고 둘레 명령이 읽는다. 그러면 목록에서 스크립트가 「계산: …」 한두 줄로 보인다.
 - `explanation`(모델이 쓴 요약, sourceHash 에 묶임)은 명령에 그대로 저장되고 목록 줄 끝에 ` — 첫 문장` 으로만 붙는다(최신일 때).
-- 테스트: `test/scriptLines.test.ts`(풀리는 스크립트 = 명령 줄, 안 풀리면 「계산」·「조건 분기」 줄), `test/scriptInsight.test.ts`(낱말·기호 읽기, 풀기 어댑터).
+- 
 
 ### 가독성 2차 (2026-11-01)
 
@@ -319,7 +318,7 @@
 - **분류 표시**: 줄마다 붙던 낱말 알약(대화·흐름·시스템)을 14~16px 아이콘만으로 줄였다(스크립트 줄은 인라인, 일반 줄은 `command-list-4.css` 끝 규칙 — 낱말은 `title`·`data-label` 에 남는다). 돈·아이템 쓰기는 `changeGold`·`changeItem` 분류(이전엔 「흐름」).
 - **접기**: 이름 없는 코드 줄이 셋 이상 이어지면 「계산 N줄 — 펼치기」 한 줄. 「+ 이 분기에 명령 추가」는 목록 위에 포인터가 있을 때만 보인다.
 - **조수 짝**: `assistant-skills/event-scripts/SKILL.md` 「Name things for the reader」 — 모든 `const`/`let` 꼬리에 한국어 이름, 셀프 스위치 `@label`, 블록마다 한 줄 제목, 스위치·변수 이름은 짧게.
-- 측정·전후 그림: `~/claude-viz/event-readability.html`. 테스트: `test/eventReadability.test.ts`(짧은 이름·이름표·읽기·조사), `test/scriptInsight.test.ts`·`test/scriptLines.test.ts`(문장·제목·칩·접기·else-if).
+- 측정·전후 그림: `~/claude-viz/event-readability.html`. 테스트:·.
 
 ## 실조수 데모 (2026-10-31)
 

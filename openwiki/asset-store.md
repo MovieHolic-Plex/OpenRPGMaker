@@ -15,8 +15,8 @@
 | Electron 중계 | `electron/main/assetStore.ts`·`assetStoreClient.ts` | 렌더러 대신 요청·해시 확인·디스크 캐시·토큰(safeStorage) |
 | 공식 팩 게시기 | `scripts/store/*.mts` | 번들 타일셋·건물 검수 팩을 스토어에 올린다(아래 「게시기」) |
 | 컨셉 게시 | `src/harnesses/game-concepts/node/publish.ts` | 사람이 받은 컨셉 카드만 올린다 |
-| 서버·DB·검열·R2 | `OpenRPGMaker-store/src/`, `migrations/` | 업로드 검증, 심사, 목록, 파일 제공 |
-| 서버 CLI | `OpenRPGMaker-store/scripts/storeCli.ts` | 운영자용 찾기·받기·올리기·숨기기 |
+| 서버·DB·검열·R2 | OpenRPGMaker-store: src/, migrations/ | 업로드 검증, 심사, 목록, 파일 제공 |
+| 서버 CLI | OpenRPGMaker-store: scripts/storeCli.ts | 운영자용 찾기·받기·올리기·숨기기 |
 | 코딩 에이전트 제출 | `scripts/store/agentStore.mts` (`npm run -s store -- …`) | 주인이 발급한 에이전트 토큰으로 제출 — 항상 확인 대기. `openwiki/store-agent-contribution.md` |
 
 스테이징 실행 상태는 저장소가 아니라 배포가 정한다. 2026-10-20 감사 때 스테이징은 분리 전 10-07 빌드였다
@@ -25,7 +25,7 @@
 ## 계약 동기화 절차
 
 계약 파일은 `src/assetStore/{format,pack,sniff}.ts` + `src/project/objectSpec.ts`(2026-10-20, 기물 설명서)(+ 컨셉 `src/concepts/format.ts`)다. 스토어 저장소는 같은 파일을
-바이트 그대로 들고, CI(`scripts/check-contract.mjs`)가 편집기 커밋 하나에 고정한 해시와 비교한다.
+바이트 그대로 들고, 스토어 CI(OpenRPGMaker-store: scripts/check-contract.mjs)가 편집기 커밋 하나에 고정한 해시와 비교한다.
 
 1. 편집기 PR 에서 계약 파일을 바꾼다 — 필드는 **더하기만** 한다(`oprn-store-pack/1` 이름은 그대로). 검증을 조이는 변경은
    지금 올라가 있는 상품이 다 통과하는지 먼저 읽기 전용으로 확인한다.
@@ -74,44 +74,41 @@ gzip 은 풀린 크기에도 같은 상한(`maxOutputLength`). 캐시 blob 은 �
 `applyPackToProject` 는 프로젝트를 건드리기 전에 그림 규격(캐릭터 시트 등)과 타일셋 칸이 그림 안에 드는지 본다.
 `validateManifest` 는 `__proto__`·`constructor`·`prototype` id, `count` 와 통행·층 배열 길이가 다른 타일셋, `--` 든 slug 를 받지 않는다.
 
-### 몬스터 전투 도트 시트 (2026-10-30)
+### 몬스터 전투 도트 시트 (현행 기본 5×4 · 구형 3×3/4×4 호환)
 
-스토어 몬스터(`kind: "monster"`, 한 칸 PNG)는 전투에서 움직이는 3×3 시트를 함께 실을 수 있다. 계약은 프로젝트 공방 시트와 **같은**
+스토어 몬스터(`kind: "monster"`, 한 칸 PNG)는 전투에서 움직이는 도트 포즈 시트(현행 번들·권장 규격 **5×4 = 20칸**, 구형 팩 호환으로 3×3·4×4 도 수용)를 함께 실을 수 있다. 계약은 프로젝트 공방 시트와 **같은**
 `meta.pixelEnemySheet`(`src/project/types/base.ts` `UploadedPixelEnemySheetMeta`)라 넣을 때 번역하지 않는다.
 
 ```json
-"drake": { "kind": "monster", "blob": "<cell×cell PNG>", "meta": { "width": 64, "height": 64, "oprnBattler": { … },
-  "pixelEnemySheet": { "sheetResourceId": "drake-sheet", "cell": 64, "motion": "swoop", "idleFrameMs": 180, "skillCell": true } } },
-"drake-sheet": { "kind": "picture", "blob": "<(3·cell)×(3·cell) PNG>", "meta": { "width": 192, "height": 192, "frameWidth": 64, "frameHeight": 64, "frames": 9 } }
+"drake": { "kind": "monster", "blob": "<cell×cell PNG>", "meta": { "width": 96, "height": 96, "oprnBattler": { … },
+  "pixelEnemySheet": { "sheetResourceId": "drake-sheet", "cell": 96, "grid": "5x4", "motion": "swoop", "idleFrameMs": 180, "skillCell": true } } },
+"drake-sheet": { "kind": "picture", "blob": "<(5·cell)×(4·cell) PNG>", "meta": { "width": 480, "height": 384, "frameWidth": 96, "frameHeight": 96, "frames": 20 } }
 ```
 
-- 칸 배치·기준선은 번들 시트와 같다(`src/assets/pixelEnemySheets.ts` 머리 주석): 1행 idle a·b·c, 2행 windup·move·attack, 3행 recover(skillCell 이면 스킬 방출)·hit·dead, 오른쪽 보기, 가로 중심 cell/2, 바닥 y=cell−4. 초상은 idle_a 와 같은 그림.
+- 칸 배치·기준선은 번들 시트와 같다(`src/assets/pixelEnemySheets.ts` 머리 주석 — 2026-11-26 이후 정식 번들 48종은 전부 5×4): 0~8(idle a·b·c, windup, move, attack, recover, hit, dead) + 9~19 확장 칸, 오른쪽 보기, 가로 중심 cell/2, 바닥 y=cell−4. 초상은 `idle_a` 와 같은 그림.
 - `validateManifest`(`monsterSheetProblems`): 몬스터 에셋에만, `sheetResourceId` 는 같은 팩의 다른 picture PNG, `cell` 48·64·96·128·192·256(128 이상은 업로드·스토어 시트만 — 공방 생성기는 48·64·96 만 그린다), `motion` 은 `STORE_MONSTER_MOTIONS`(런타임 7종), `idleFrameMs` 60~2000 정수, `skillCell` 은 true 또는 없음.
-- 크기 검사 `storeMonsterSheetSizeProblems`(초상 cell×cell, 시트 3cell×3cell)는 바이트가 있는 곳에서 돈다: `applyPackToProject`(프로젝트를 건드리기 전)·`scripts/store/agentStore.mts` check/submit.
+- 크기 검사 `storeMonsterSheetSizeProblems`(초상 cell×cell, 시트 cols·cell × rows·cell)는 바이트가 있는 곳에서 돈다: `applyPackToProject`(프로젝트를 건드리기 전)·`scripts/store/agentStore.mts` check/submit.
 - 넣기: `applyPackToProject` 가 `sheetResourceId` 를 `storeProjectId` 로 바꾼다. 그 뒤로는 전투(`projectPixelEnemySheet`)·자료집 미리보기·웹 내보내기(`collectUsedUploadedAssetIds` 가 meta 로 이어진 시트를 함께 싣는다)가 공방 시트와 같은 길을 탄다. 다른 종류 에셋에 붙은 표식은 넣을 때 버린다.
 - 올리기: `closeSelection` 이 몬스터의 시트 자산을 의존으로 딸려 보낸다.
 - 공방(`isAuthoredMonsterAsset`)은 출처(`origin`)가 있는 몬스터를 자기 저작물로 치지 않는다 — 스토어 그림을 레시피로 덮어 그리지 않는다.
 - 조수: `list_monster_resources`·`get_monster_resource` 가 시트로 움직이는 소재에 `battleMotion` 을 붙이고 설명이 그것을 먼저 고르라고 한다. `store_install` 결과는 `monsters[{resourceId, name, battleMotion?}]`.
-- 테스트 `test/assetStoreMonsterMotion.test.ts`.
 
-#### 16칸(4×4) 시트 (2026-10-31)
+#### 16칸(4×4) 시트 호환 계약
 
-`pixelEnemySheet.grid: "4x4"`(생략 = `"3x3"`)이면 시트는 4cell×4cell, 시트 그림 meta `frames: 16`. 칸 번호는 격자 폭과 무관한 **행 우선 번호**다:
+`pixelEnemySheet.grid: "4x4"`(생략 = 구형 `"3x3"`)이면 시트는 4cell×4cell, 시트 그림 meta `frames: 16`. 칸 번호는 격자 폭과 무관한 **행 우선 번호**다:
 0 idle_a · 1 idle_b · 2 idle_c · 3 windup · 4 move · 5 attack · 6 recover · 7 hit · 8 dead(0~8 = 3×3 과 같은 이름·순서) ·
-9 attack_mid · 10 cast_charge · 11 cast_release · 12 guard · 13 weak(런타임 미사용 — 그리지 않아도 된다, 아래) · 14 intro · 15 예약(완전 투명). 기준선·가운데·알파 규칙은 3×3 과 같다.
+9 attack_mid · 10 cast_charge · 11 cast_release · 12 guard · 13 weak(4×4 런타임 미사용) · 14 intro · 15 예약(완전 투명). 기준선·가운데·알파 규칙은 같다.
 
 ```json
 "pixelEnemySheet": { "sheetResourceId": "slime-sheet", "cell": 64, "motion": "hop", "idleFrameMs": 220, "skillCell": true, "grid": "4x4", "missingCells": [12, 13] }
 ```
 
-- `missingCells`(선택, 9~14 만, 중복 금지, grid 4x4 에만): 그리지 못한 확장 칸. 0~8 은 비울 수 없다.
-- 검사: `monsterSheetProblems`(grid·missingCells·frames 9/16), `storeMonsterSheetSizeProblems`(시트 n·cell), 칸 채움 `storeMonsterSheetCellProblems`(0~8·적지 않은 9~14 는 그려져 있어야, 15·missingCells 는 알파 0). 칸 채움은 PNG 를 풀 수 있는 곳에서 돈다 — 스토어 서버 `checkBlobs`(`src/png.ts decodePng`), `scripts/store/agentStore.mts`(pngjs), 편집기 넣기 `prepareManifestItem`(`createImageBitmap`, 못 풀면 건너뜀).
-- 런타임 대체(`pixelEnemyFrame`·`PIXEL_ENEMY_EXTRA_FALLBACK`): attack_mid 없음 → windup 에서 바로 attack, cast_charge → windup, cast_release → attack, guard·intro → 그 동작을 하지 않는다. **16칸 시트의 13 weak 칸은 그려 있어도 전투가 쓰지 않는다**(2026-11-08 오너 결정 — HP 25% 이하에서 weak 와 대기가 번갈아 깜빡였다). 새 시트는 13을 `missingCells` 에 넣어 비워도 되고, 이미 그린 시트·팩도 그대로 받는다. 동작 설명은 [전투 런타임](runtime-battle.md) 「16칸 시트」.
-- 조수: 16칸 소재에 `battleCells: 16` 이 더 붙는다(`monsterBattleCells`), `store_install` 요약이 16칸 수를 센다.
-- 자료집 미리보기는 대기 루프 아래 15칸을 이름과 함께 펼치고 빠진 칸은 흐리게 「없음」.
-- 테스트 `test/enemyPixelSheet16.test.ts`.
+- `missingCells`(선택, 4×4 는 9~14, 5×4 는 9~19, 중복 금지): 그리지 못한 확장 칸. 0~8 은 비울 수 없다.
+- 검사: `monsterSheetProblems`(grid·missingCells·frames 9/16/20), `storeMonsterSheetSizeProblems`, 칸 채움 `storeMonsterSheetCellProblems`(0~8·적지 않은 확장 칸은 그려져 있어야, 4×4 의 15 및 `missingCells` 는 알파 0). 칸 채움은 PNG 를 풀 수 있는 곳에서 돈다 — 스토어 서버 `checkBlobs`, `scripts/store/agentStore.mts`(pngjs), 편집기 넣기 `prepareManifestItem`.
+- 런타임 대체(`pixelEnemyFrame`·`PIXEL_ENEMY_EXTRA_FALLBACK`): attack_mid 없음 → windup 에서 바로 attack, cast_charge → windup, cast_release → attack, guard·intro → 그 동작 생략. 4×4 의 13 weak 칸은 런타임 미사용(5×4 에서만 HP ≤ 25% 대기).
+- 조수: 16칸 소재에 `battleCells: 16`(`monsterBattleCells`), 자료집 미리보기는 대기 루프 아래 확장 칸을 펼친다.
 
-#### 20칸(5×4) 시트 (2026-11-09)
+#### 20칸(5×4) 시트 (현행 표준, 2026-11-09~)
 
 `pixelEnemySheet.grid: "5x4"`(5열×4행)이면 시트는 5cell×4cell(가로 5·세로 4), 시트 그림 meta `frames: 20`. 번호는 같은 행 우선이고 0~14 는 4×4 와 같은 이름이다. 4×4 의 예약 칸 15 가 5×4 에서는 그려지는 칸이 된다. 열·행 수와 "확장 칸을 읽는 배치" 판정은 순수 모듈 `src/assets/pixelEnemyGrid.ts`(`pixelEnemyGridDims`·`isExtendedPixelGrid`·`pixelEnemyOptionalCells`·`pixelEnemyReservedCells`) 한 곳이다. 3×3·4×4 시트는 위치 문자열까지 예전과 같다.
 
@@ -140,7 +137,7 @@ gzip 은 풀린 크기에도 같은 상한(`maxOutputLength`). 캐시 blob 은 �
 넣기(`applyPackBattleAnimations`): `database.battleAnimations` 에 `store_<slug>__anim-<id>`(`storeAnimationId`)로, 시트·소리·후속 id 를 바꿔 넣는다.
 **같은 id 레코드가 이미 있으면 덮지 않는다** — 넣은 뒤 저자가 고친 이름·타이밍이 남고, 다시 넣기는 레코드에 아무것도 하지 않는다(새 판본의 레코드 변경도 반영 안 됨, 지우고 다시 넣어야 한다).
 되돌리기·빼기(`storeUndo.ts`)는 레코드도 함께 다룬다. 기술이 쓰고 있으면 빼기가 막힌다. 조수 `store_install` 결과 `animations[]` 의 id 를 `upsert_skill`·`upsert_item` 의 `animationId` 로 건다.
-웹 내보내기는 레코드의 `resourceId`·소리 id 문자열로 시트·소리를 싣는다(`collectUsedUploadedAssetIds`). 시험 `test/assetStoreBattleAnimations.test.ts`.
+웹 내보내기는 레코드의 `resourceId`·소리 id 문자열로 시트·소리를 싣는다(`collectUsedUploadedAssetIds`).
 
 ### 캐릭터 칸의 짝 초상 (char-gen 캐릭터 세트, 2026-10-20)
 
@@ -165,7 +162,7 @@ faceset(48×48 얼굴)·picture(흉상·전신) 에셋을 가리킨다. 표정 �
 `listAudioResources` 가 이 값으로 태그(장르·장면 영/한·분위기·루프/징글)와 설명(출처 `ai-listening`)을 만들고,
 `recommend_bgm` 은 `scene` 을 곡 이름 대신 `sceneRoles` 로 맞추며 `scene`+`query` 를 같이 주면 그 장면 곡 안에서 장르·분위기로 순위를 매긴다(장면 안에 맞는 곡이 없으면 `sceneFallback`).
 후보에는 `music` 칸이 붙는다. 장르 곡이 프로젝트에 없으면 `store_search(kind:"music")` 로 찾아 사용자에게 권하고, 넣기는 허락 뒤 `store_install`.
-값은 팩 제작자가 실제로 들어 보고 적는다 — 이름에서 짐작해 채우지 않는다. 시험: `test/storeMusicPick.test.ts`.
+값은 팩 제작자가 실제로 들어 보고 적는다 — 이름에서 짐작해 채우지 않는다.
 
 ### 조수가 스토어 음악을 찾아 넣는다 (2026-10-25)
 
@@ -177,12 +174,11 @@ faceset(48×48 얼굴)·picture(흉상·전신) 에셋을 가리킨다. 표정 �
   (`scripts/lib/workerStore.ts` → `setWorkerStoreAccess`, `src/assetStore/storeAccess.ts`). 공개 목록·매니페스트·파일만 읽는다.
 - **`store_find_music`** (`src/editor/tools/storeTools.ts`): `scene`(town·field·dungeon·battle·boss·victory·sad·tense·chase·title·ending) + `query`(장르) + `mood` 로
   음악 팩 매니페스트를 받아 곡 단위로 순위를 매긴다(`src/assetStore/storeMusicPick.ts` `rankStoreMusic` — 장면이 먼저, 실제로 들리는 장르 `genreKo` 가 팩 줄보다 무겁고, 승리는 징글·그 밖은 루프).
-  공포 낱말(공포·호러·무서운·괴담·오싹·귀신·scary …)이 있으면 장면이 무엇이든 공포 계열 줄(`HORROR_FAMILY_LINES` horror·chase-horror·school-horror·dark-fairytale·eerie-minimal)이 +4, 그 밖의 줄은 사용자가 그 줄을 따로 말하지 않았으면(「공포 피아노」의 피아노) −8. 「게임」「배경음악」 같은 아무 곡에나 붙는 말은 점수 낱말이 아니다(`GENERIC_WORDS` — 「공포 게임」의 「게임」이 캐주얼 레이스 로비 곡의 결 「레트로 게임 감성」에 맞아 1위였다). 단위 `test/storeMusicFeel.test.ts` 「horror-word music requests」.
-  **팩 목록은 전부 본다**(2026-10-30, 실조수 e2e 14/16 → 수정): `listAllStoreMusicPacks` 가 `catalog{kind:music}` 첫 쪽의 `total`·`pageSize` 로 나머지 쪽을 두 쪽씩 받는다(상한 8쪽·120팩). 예전 16팩 자르기 때문에 18팩 중 호러·판타지 팩이 안 보였다.
-  목록은 스토어 주소마다 5분, 매니페스트는 `slug@판본`마다 세션 내내 캐시한다(곡 파일은 받지 않는다). 목록이 상한에 걸렸을 때만 검색어로 한 번 더 찾는다.
-  **1위 추천**: 후보에 `rank`·`why`(장면·게임 결 줄·맞은 낱말)를 붙이고 1위만 `recommended:true`. 게임 이름에서 줄을 읽었으면(`feelFrom.line`, 예: 파판 → symphonic-jrpg) 그 줄이 아닌 곡은 `fallback:true`. summary 는 1위 slug·assetId 를 적고 「사용자가 다른 곡을 말하지 않았으면 바꾸지 않는다」고 시킨다(「파판 전투곡」에 3위를 넣었다).
+  공포 낱말(공포·호러·무서운·괴담·오싹·귀신·scary …)이 있으면 장면이 무엇이든 공포 계열 줄(`HORROR_FAMILY_LINES` horror·chase-horror·school-horror·dark-fairytale·eerie-minimal)이 +4, 그 밖의 줄은 사용자가 그 줄을 따로 말하지 않았으면 −8. 「게임」「배경음악」 같은 일반 낱말은 점수 낱말이 아니다(`GENERIC_WORDS`).
+  **팩 목록은 전부 본다**: `listAllStoreMusicPacks` 가 `catalog{kind:music}` 첫 쪽의 `total`·`pageSize` 로 나머지 쪽을 두 쪽씩 받는다(상한 8쪽·120팩). 목록은 스토어 주소마다 5분, 매니페스트는 `slug@판본`마다 세션 내내 캐시한다(곡 파일은 받지 않는다). 목록이 상한에 걸렸을 때만 검색어로 한 번 더 찾는다.
+  **1위 추천**: 후보에 `rank`·`why`(장면·게임 결 줄·맞은 낱말)를 붙이고 1위만 `recommended:true`. 게임 이름에서 줄을 읽었으면(`feelFrom.line`) 그 줄이 아닌 곡은 `fallback:true`.
   **미술관 = town**: 조수가 `scene:'dungeon'` 을 줘도 요청 말에 미술관·갤러리·박물관·저택이 있고 던전 낱말이 없으면 town 으로 읽는다(`townPlaceOverDungeon`).
-  **연결 자리**: 음악 카드(`MUSIC_TIER`)와 `set_game_audio` 설명이 「mapIds 에는 맵 목록의 mapId 값, 맵을 말하지 않았으면 시작 맵·지금 보는 맵, 곡과 이름이 비슷한 맵을 고르지 않는다」고 시킨다(「이브 같은 미술관 BGM」을 동굴 맵에 걸었다). 카드에 「타일셋 id」를 적지 않는다 — 부정문이 오히려 그 값을 떠올리게 한다. 조수 v2 맵 목록(`src/ai/v2/prompt.ts` `projectBrief`)은 `- mapId=map_x 「이름」 (칩셋 beodeul_city, 20×15) ← 시작 맵·지금 보는 맵` 꼴이다(2026-10-30 실조수: 칩셋 id 가 이름표 없이 맵 id 옆에 있어 7번 중 5번 mapIds 에 칩셋 id 를 넣었다; 단위 `test/v2ProjectBriefMapIds.test.ts`). 틀린 mapIds 는 `mapIdsError` 가 실제 맵 id(이름, 시작 맵 표시)와 「타일셋 id 다」를 돌려준다. 단위 `test/storeMusicPaging.test.ts`.
+  **연결 자리**: 음악 카드(`MUSIC_TIER`)와 `set_game_audio` 설명이 「`mapIds` 에는 맵 목록의 `mapId` 값, 맵을 말하지 않았으면 시작 맵·지금 보는 맵, 곡과 이름이 비슷한 맵을 고르지 않는다」고 시킨다. 조수 v2 프로젝트 요약(`projectBrief`)은 `- mapId=map_x 「이름」 (칩셋 beodeul_city, 20×15) ← 시작 맵·지금 보는 맵` 꼴이며 틀린 `mapIds` 는 `mapIdsError` 가 실제 맵 id 와 「타일셋 id 다」를 돌려준다.
 - **기본은 바로 넣기 + 바꾸기 쪽지.** 사용자가 음악을 청하면 조수가 묻지 않고 가장 맞는 곡을 `store_install` 로 넣고 `set_game_audio` 로 잇는다(결과 `autoInstall:true`).
   턴 뒤 패널이 짧은 쪽지(`ai-store-music-note`: 「넣었어요: 곡 · 장면·분위기 (바꾸기)」)를 띄운다 — 「바꾸기」(`ai-store-music-swap`)는 같은 검색의 다른 후보를 미리 듣기와 「이걸로」(`ai-store-music-take`)로 펼치고,
   누르면 그 곡만 받아 「앞 곡이 연결된 자리를 이 곡으로 바꿔라」 후속 요청을 보낸다. 쪽지는 답을 기다리는 질문이 아니다(`isAutoMusicChoice`, `isStoreCardRequest` 는 false).
@@ -190,64 +186,43 @@ faceset(48×48 얼굴)·picture(흉상·전신) 에셋을 가리킨다. 표정 �
   「넣기」는 `addStoreItemToProject(slug,{assetIds:[곡]})` 뒤 「원래 요청을 이어서 하라」 후속 요청을 보낸다. 이때 음악 팩을 `store_install` 하면 `store-ask-first` 로 거절된다(사용자가 이번 글에서 스토어를 직접 말했으면 `userAsked:true`).
 - **글은 짧게.** 카드·쪽지의 곡 줄은 제목, 장면·분위기 태그(+AI 생성), 한 줄 설명(30자)만 보인다.
 - **곡 하나만 넣기.** `store_install({slug,assetIds})` 는 `subsetMusicManifest` 로 고른 곡만 남겨 그 파일 하나만 받는다(팩 전체를 받지 않는다 — 편집기 창 쪽은 데스크톱 다리 `store.manifest` 로 매니페스트만 받고 곡 파일만 `store.blob`).
-  출처(`origin`: 상품·판본·라이선스·`aiGenerated`·크레딧)가 그대로 붙는다. 카드 「넣기」는 곧바로 `assets/` 파일 참조(ref)로 넣고, 워커의 자동 넣기는 문서에 dataUrl 로 들어갔다가 호스트가 저장 뒤(세션 처음 몇 번)·다음 열기 때 `assets/` 파일로 뗀다.
+  출처(`origin`: 상품·판본·라이선스·`aiGenerated`·크레딧)가 그대로 붙는다. 카드 「넣기」는 곧바로 `assets/` 파일 참조(ref)로 넣고, 워커의 자동 넣기는 문서에 dataUrl 로 들어갔다가 호스트가 저장 뒤·다음 열기 때 `assets/` 파일로 뗀다.
   결과의 `resourceIds` 를 `set_game_audio` 에 넘긴다. ref 만 있는 곡도 `set_game_audio` 가 받는다(워커에는 주소 해석기가 없다).
 - **곡 고르기 점수**(`scoreStoreMusic`): 장면 > 사용자가 말한 장르(장르 이름 +6, 팩 줄 낱말 +6, 조선 팩은 실제로 들리는 만큼 3/1.5) > 분위기. 장르를 말했는데 다른 장르 곡은 −6.
-  장르를 말하지 않았으면 프로젝트에 이미 든 스토어 곡의 줄을 따른다(같은 줄 +4×비율, 한 줄이 절반 넘는데 다른 줄이면 −8) — 판타지 게임의 「으스스한 던전」에 호러 팩 트립합이 붙던 것(2026-10-25 실조수)을 막는다.
-  스토어 곡이 아직 없는 새 게임은 게임 이름·맵 이름의 세계 낱말(한양·도깨비·체육관·용사…, `projectHintLines`)로 줄을 짐작한다(합 0.5) — 몬스터 게임 「웅장한 타이틀」에 판타지 타이틀이 붙던 것.
-- **결(feelTags)과 게임 이름 요청**(2026-10-29). 새 음악 팩은 줄을 `meta.oprnMusic.genre`(`snes-jrpg`·`symphonic-jrpg`·`orchestral-melodrama`·`casual-race`·`piano-story`, 옛 팩은 `genreLine` — `readStoreMusicMeta` 가 둘 다 읽는다)로,
-  실제로 들리는 결을 `feelTags`(한·영, 예: 「16비트 SNES 음색」「16-bit SNES」「잔잔한 솔로 피아노」)로 싣는다. 결이 query 낱말과 맞으면 +5(장르 이름 다음), mood 낱말이면 +2. 결이 없는 옛 팩 점수는 그대로다.
+  장르를 말하지 않았으면 프로젝트에 이미 든 스토어 곡의 줄을 따른다(같은 줄 +4×비율, 한 줄이 절반 넘는데 다른 줄이면 −8).
+  스토어 곡이 아직 없는 새 게임은 게임 이름·맵 이름의 세계 낱말(`projectHintLines`)로 줄을 짐작한다(합 0.5).
+- **결(`feelTags`)과 게임 이름 요청**(2026-10-29). 새 음악 팩은 줄을 `meta.oprnMusic.genre`(`snes-jrpg`·`symphonic-jrpg`·`orchestral-melodrama`·`casual-race`·`piano-story`, 옛 팩은 `genreLine` — `readStoreMusicMeta` 가 둘 다 읽는다)로,
+  실제로 들리는 결을 `feelTags`(한·영)로 싣는다. 결이 query 낱말과 맞으면 +5(장르 이름 다음), mood 낱말이면 +2.
   결은 `briefStoreMusic`·`recommend_bgm` 의 `feel` 칸과 오디오 목록 태그·설명(「느낌 …」)에 실린다.
-  곡 메타에는 **게임 이름을 싣지 않는다**(원작과 거리 두기). 「크로노트리거 느낌」「투더문 같은 피아노」「테일즈런너처럼」「파판 전투곡」「마그나카르타풍 OST」는
-  조수 쪽 표 `GAME_FEELS`(`storeMusicPick.ts`, 한·영·일 표기·약칭)가 이름을 지우고 결 낱말 + 가리키는 줄(첫 줄 +4, 나머지 +2 — 새 팩이 없으면 옛 판타지 팩으로 물러선다)로 바꾼다(`expandStoreMusicQuery`).
-  그래서 도구 설명·v2 음악 카드는 「사용자의 말을 게임 이름째 query 에 넣어라, 장르를 지어내지 마라, 그 게임 곡이라고 말하지 마라」고 시킨다. 결과에 `feelFrom{games, heardAs}` 가 붙는다.
-  게임 제목에 든 이름(「파판풍 모험」)도 `projectHintLines` 가 그 게임의 첫 줄로 짐작한다. 짧은 영문 낱말(sf·sfc·ff·dq)은 같아야만 맞는다(`wordHits`, 「sfc」가 SF 줄에 걸리지 않게).
-  줄 낱말에는 분위기 낱말(애절·서사·감성)을 넣지 않는다 — 줄 낱말을 말하면 다른 줄 곡이 모두 −6 이 되기 때문이다.
-  단위 `test/storeMusicFeel.test.ts`, 실조수 요청 `g-music-feel-*`(5건, 팩 게시 뒤 위 `--store-url` 로 돌린다).
-- **장면 여럿 = 카드 하나.** (먼저 묻기일 때) 「게임 음악 전부」처럼 `store_find_music` 을 장면마다 부르면 패널이 한 카드로 묶는다(장면마다 「고르기」, 맨 아래 「고른 곡 넣기」 한 번 → 후속 요청 하나). v2 는 카드를 띄운 실행을 사용자 질문으로 보고 끝맺음 관문이 넣기를 재촉하지 않는다.
+  곡 메타에는 **게임 이름을 싣지 않는다**(원작과 거리 두기). 게임 이름 요청은 조수 쪽 표 `GAME_FEELS`(`storeMusicPick.ts`)가 이름을 지우고 결 낱말 + 가리키는 줄로 바꾼다(`expandStoreMusicQuery`, 결과에 `feelFrom{games, heardAs}`).
+  짧은 영문 낱말(`sf`·`sfc`·`ff`·`dq`)은 `wordHits` 로 완전 일치만 매칭한다. 줄 낱말에는 분위기 낱말(애절·서사·감성)을 넣지 않는다.
+- **장면 여럿 = 카드 하나.** (먼저 묻기일 때) 장면마다 `store_find_music` 을 부르면 패널이 한 카드로 묶는다. v2 는 카드를 띄운 실행을 사용자 질문으로 보고 끝맺음 관문이 넣기를 재촉하지 않는다.
 - **보스전만 다른 곡.** `set_game_audio role:"boss"`(+`troopIds`, 비우면 이름에 보스·마왕·드래곤·관장 등이 든 부대)는 그 `battleProcessing` 앞뒤에 `m2-027-change-system-bgm`(battle set / reset)을 넣는다. 다시 불러도 한 쌍만 남는다.
-- **추격 곡**(2026-10-30, 실조수 e2e 「아오오니 느낌으로 추격 음악」이 모든 전투 곡에 걸렸다 → 수정). 장면 id 는 정확히 `chase` 다(`STORE_MUSIC_SCENES`) — 호러 팩(`chase-horror` 줄 등)이 쫓길 때 곡에 `sceneRoles:["chase"]` 를 싣는다. 순위는 chase 곡이 먼저, 없으면 tense 곡(+5, `SCENE_NEAR`), 전투 곡은 빠진다. `recommend_bgm scene:'tense'` 도 chase 곡을 받는다.
-  연결은 `set_game_audio role:"chase"`(+`mapIds`, 비우면 모든 추격자): 추격자(`movement.type:'chase'` 페이지, `make_chase_scene`)가 **스위치로 깨어나면** 그 스위치를 켜는 `setSwitch` 바로 앞에 `fork{switch 꺼짐 → m2-063-memorize-current-bgm + playAudio{channel:'bgm'}}`(이미 켜져 있을 때 금고를 다시 조사해도 추격 곡을 «기억한 곡»으로 덮지 않는다 — 덮으면 끌 때 되돌아오지 않았다; 옛 무조건 두 줄은 다시 걸 때 이 묶음으로 바뀐다), 끄는 `setSwitch` 바로 뒤에 `m2-064-play-memorized-bgm`(이동 경로 안의 setSwitch 는 건드리지 않는다). **늘 있는 추격자**(조건 없음)나 켜는 명령을 못 찾은 추격자는 그 맵의 배경음을 추격 곡으로 한다(맵을 나가면 다음 맵 곡). 다시 걸면 곡만 바꾼다. 추격자가 없으면 `chaser-not-found` 로 거절한다 — 추격자를 새로 만들지 않는다. 끝맺음 검사는 추격 음악 요청이 `battle-default` 를 바꾸면 돌려보낸다.
-  **추격 상태를 따라간다**(2026-10-30 실조수 r12 후속): 켜는 순간의 곡 바꾸기만으로는 스위치가 켜진 채 맵에 다시 들어오거나 잡혀서(패배 복구) 다시 시작하면 맵 진입 곡(평소 곡)이 깔렸다. 그래서 스위치로 깨우는 추격자의 맵에 `GameMap.bgmWhileSwitch:[{switchId, resourceId}]`(스위치가 켜진 동안의 진입 곡)를 남긴다 — `bgm` 과 따로라 맵 속성에서 BGM 을 바꿔도 지워지지 않는다. 해석은 `project/mapMusic.ts resolveMapBgm` 하나이고, 세션 스위치를 넘기는 런타임 맵 진입(`player/mapBgm.ts startMapBgm` — 맵 이동·패배 복구·세이브에 곡이 없을 때)만 본다(편집기 미리보기·추천은 평소 곡). 스위치를 끄면 기존대로 `m2-064` 가 기억한 곡을 튼다. 출하 플레이어(`wholeGamePlayer` + 소리 타임라인 프로브)로 확인: 켜기 → 추격 곡, 잡혀서 다시 시작 → 추격 곡, 다른 맵 → 그 맵 곡, 다시 들어오기 → 추격 곡, 끄기 → 기억한 곡. 단위 `test/chaseMusicPersists.test.ts`.
-- **scene 다른 말·빠진 scene.** `store_find_music` 의 `scene` 은 enum 이 없다(검사기가 「village」를 도구에 닿기 전에 거절했다). `normalizeStoreMusicScene` 이 village·city·마을 → town, maps·map·필드·월드맵 → field, 던전·동굴 → dungeon, 미술관·갤러리·박물관·저택(걸어 다니며 살피는 실내) → town, 추격·도망 → chase 등으로 바꾸고, 빠졌거나 모르는 말이면 `inferStoreMusicScene` 이 scene·query·need·mood 낱말로 짐작한다(추격이 긴장보다, 보스가 전투보다 먼저). 그래도 모르면 장면 없이 장르·분위기로 고른다. 결과 summary 에 「scene X → Y 로 읽었다」를 싣는다. `set_game_audio` 는 `bgmResourceId`·`musicResourceId` 등을 `resourceId` 로 옮겨 받는다(`argRepair.ts` `TOOL_ARG_ALIASES`, 경고를 남긴다). 단위 `test/storeMusicChase.test.ts`.
-- **실조수 시험 씨앗**(`src/harnesses/assistant-capability/node/musicStorePrepare.ts`): 모든 장르에 보스를 이기면 열리는 엔딩 `ending_main` 하나(「엔딩곡」 시험이 곡을 걸 자리), `horror` 장르는 지하실 금고 → `sw_chase_on` → 추격자 `ev_chaser`(추격 곡 시험).
-- **엔딩곡.** `set_game_audio role:"ending"`(+`endingIds`, 비우면 모든 엔딩과 이벤트의 `kind:'ending'` 명령)은 `project.endings[].presentation.musicResourceId`(엔딩 화면 「ending-music」, `playSceneOverlays.ts`)에 건다. 걸 엔딩이 없으면 거절한다 — 엔딩을 새로 만들지 않는다.
-- **음악 요청 알아보기**(2026-10-30, 실조수 e2e 5/8 → 수정). v2 는 `src/ai/v2/musicWords.ts` 한 곳에서 음악 요청을 판정한다: 음악·브금·bgm·사운드·선율·노래(부르는 장면 제외), 장면 붙은 「~곡」(엔딩곡·전투곡·보스곡·타이틀곡…; 계곡·곡괭이는 안 걸린다), 그리고 `GAME_FEELS` 의 모든 게임 이름 + 느낌·처럼·풍·같은(`STORE_MUSIC_GAME_NAME_SOURCE` — **표에 줄을 더하면 여기서도 맞는다**).
-  게임 요소 낱말이 없으면 음악 묶음(`MUSIC_TIER`)만 맵 동사 위에 덧붙인다(맵 동사를 대신하지 않는다 — 「파판처럼 마을 만들어」도 make_place 를 그대로 쓴다). 끝맺음 음악 검사(`gameChecks.ts`)는 `musicAsked` — 짓는 요청의 게임 이름(화풍일 수 있다)에는 곡을 요구하지 않는다. 엔딩곡 연결도 「걸었다」로 센다.
-  음악 카드는 「음악만 바라는 요청은 맵을 다시 짓거나 이벤트·엔딩을 새로 만들지 않는다」고 시킨다(실패 판에서 도구가 없던 조수가 마을을 다시 짓고 엔딩 이벤트를 새로 만들었다). 단위 `test/assistantMusicRouting.test.ts`.
-  **음악만 바라는 요청**(`musicWords.ts musicOnly` — 음악 요청이고 곡 낱말 밖에 짓기·고치기·이벤트·사람 말이 없다: 「아오오니 느낌으로 추격 음악」「잔잔하게 엔딩곡」「배경음악 추가해 줘」는 그렇다, 「보스 만들고 보스곡」「추격자 만들고 추격 음악」은 아니다)은 2026-10-30 r12(검토자의 «체크포인트가 추격자 시야 안» 우려가 관문 글로 넘어가 조수가 상자를 찍고 `make_chase_scene` 을 불렀다) 뒤로 범위를 묶는다:
-  ① 도구는 음악 묶음(+스토어 묶음)만 — 「추격」「엔딩」 낱말이 게임 도구를 끌어오지 않는다(`game.ts v2ExtraToolNames`), v2 동사는 `inspect`·`ask_user` 만(`verbs.ts`). ② 끝맺음 관문(`v2GateProblems`)은 `[게임 검사 음악|실행|부작용]` 만 일감으로 넘기고 나머지(이미 있던 위협·출하 차단…)는 `v2.music-only.notes` 기록으로만 남긴다. ③ 검토자(`advisor.ts scopeAdviceToRequest`)는 요청 밖 지적(출하 차단·끊긴 고리·그 밖의 우려)을 참고(aside)로 낮춘다 — 보고 주장·삭제·빠진 부분은 그대로 막는다. 참고는 「고치지 않는다, 보고에 참고로만」이라는 머리말로만 넘어간다(`scripts/lib/assistantV2Runtime.ts`).
-  **엔딩 검사**(`gameChecks.ts`): 「엔딩」 요청의 «triggerEnding 이 없다»는 이번에 바꾼 이벤트만이 아니라 프로젝트 전체(맵 이벤트·공통 이벤트)에서 찾고, 음악만 바라는 엔딩곡 요청에는 묻지 않는다(r11: 이미 있던 `ev_boss` 의 triggerEnding 을 못 봤다).
-  새 줄(2026-10-30, 팩 게시 전): `dark-folk-fantasy`·`gallery-mystery`·`chase-horror`·`dark-fairytale`·`dream-ambient`·`eerie-minimal`·`school-horror`·`chiptune-indie-rpg`.
-  일반 낱말은 `LINE_WORDS`, 게임 이름은 `GAME_FEELS` 에만 넣고, 각 게임 줄의 lines 둘째 이후가 새 팩이 없을 때 물러설 옛 줄(fantasy·piano-story·horror·scifi·monster)이다.
-  흔한 낱말과 겹치는 이름(이브·イヴ·off·오프·위처)은 `guarded` — 바로 뒤에 느낌·처럼·풍·같은이 올 때만 그 게임이다(「이브닝」「불 꺼(off)」「위처럼」은 안 걸린다). 「Ib」「off rpg」는 낱말째 맞는다.
-  남은 것: 모델이 「I encountered an error…」 사과문을 내면 `scripts/lib/assistantV2Runtime.ts` 가 숨기기만 하고 그 차례를 다시 돌리지 않는다(재시도 장치가 이벤트 수신기 안에 없어 이번에는 손대지 않음).
-- 시험: 단위 `test/storeMusicInstall.test.ts`·`test/storeMusicFeel.test.ts`. 실조수: `bun src/harnesses/assistant-capability/node/musicStorePrepare.ts <dir> <fantasy|joseon|monster> <제목>`(마을·동굴·보스전 시드) →
-  `node src/harnesses/assistant-capability/node/wholeGameSession.mjs --project-dir <dir>/project --out <dir>/session --v2 --store-url <스테이징> [--store-ask-first]`.
-  브라우저 편집기에는 데스크톱 다리가 없어서 드라이버가 읽기 전용 스토어 다리를 붙인다(`storeBridgeShim.mjs`). 요청 목록은 `harness-data/space-craft/seed.json` 의 `g-music-*`.
-  출하 플레이어 재생 확인: `wholeGamePlayer.mjs --project-dir <dir>/project --out <dir>/player --serve` 뒤
-  `musicPlayProbe.mjs --boot <dir>/player/player-url.json --out <dir>/probe [--title] [--map 맵:x:y] [--event 맵:x:y:방향] [--win]` — 실제로 시간이 흐르는 `<audio>` 만 「재생」으로 센다(엔진 요청 기록만으로는 안 됨). 오프닝은 건너뛴다(오프닝 동안은 오프닝 곡이 맞다).
-  2026-10-25 스테이징 실조수(v2·Argon, 판타지·몬스터 자동 넣기 + 조선 카드): 첫 판 14자리 중 9자리 적합(Argon 청취) → 고친 뒤 새 프로젝트 11요청 15자리 중 11자리.
-  모든 곡이 `assets/` 파일·저장 뒤 재로드 유지, 출하 플레이어에서 타이틀·마을·던전·전투·보스·승리 15자리 모두 재생 확인. 남은 빗나감은 곡 자체(조선 팩 마을·전투·보스가 조선풍으로 안 들림, 몬스터 타이틀).
-  고친 것: 위 점수 규칙·카드 묶기·boss 자동 고르기, 그리고 v2 가 음악 요청을 다 건 뒤에도 「실패」로 끝나던 것(v1 의 게임 시스템 검토 검사 `PiGameSystemProduction` 을 v2 에서 끈다 — v2 에는 그 검토 도구가 없다).
+- **추격 곡**(2026-10-30). 장면 id 는 `chase` (`STORE_MUSIC_SCENES`) — 순위는 chase 곡이 먼저, 없으면 tense 곡(+5, `SCENE_NEAR`), 전투 곡은 빠진다. `recommend_bgm scene:'tense'` 도 chase 곡을 받는다.
+  연결은 `set_game_audio role:"chase"`(+`mapIds`, 비우면 모든 추격자): 스위치로 깨어나는 추격자(`movement.type:'chase'`, `make_chase_scene`)는 켜는 `setSwitch` 앞에 `fork{switch 꺼짐 → m2-063-memorize-current-bgm + playAudio{channel:'bgm'}}`, 끄는 `setSwitch` 뒤에 `m2-064-play-memorized-bgm` 을 건다. 늘 있는 추격자는 맵 BGM 을 추격 곡으로 설정한다. 추격자가 없으면 `chaser-not-found` 로 거절.
+  **추격 상태 유지:** 스위치로 깨우는 추격자 맵에 `GameMap.bgmWhileSwitch:[{switchId, resourceId}]` 를 기록한다 — `project/mapMusic.ts resolveMapBgm` 과 런타임 `player/mapBgm.ts startMapBgm` 이 스위치가 켜진 동안 맵 재진입·패배 복구에서도 추격 곡을 유지한다.
+- **scene 별칭·누락 보정:** `normalizeStoreMusicScene` 이 village·city·마을 → town, maps·map·필드·월드맵 → field, 던전·동굴 → dungeon, 미술관·갤러리·박물관·저택 → town, 추격·도망 → chase 등으로 정규화하고, 비어 있으면 `inferStoreMusicScene` 으로 추정한다. `set_game_audio` 는 `bgmResourceId`·`musicResourceId` 를 `resourceId` 로 옮겨 받는다(`argRepair.ts` `TOOL_ARG_ALIASES`).
+- **실조수 시험 씨앗**(`src/harnesses/assistant-capability/node/musicStorePrepare.ts`): 모든 장르에 보스 승리 엔딩 `ending_main`, `horror` 장르에 지하실 금고 → `sw_chase_on` → 추격자 `ev_chaser`.
+- **엔딩곡.** `set_game_audio role:"ending"`(+`endingIds`)은 `project.endings[].presentation.musicResourceId` (`playSceneOverlays.ts`)에 건다. 걸 엔딩이 없으면 거절.
+- **음악·효과음 요청 분류:** v2 요청 분류기(`musicAsked` / `musicOnly` / `wantsSound` / `soundOnly`)가 음악·효과음·`GAME_FEELS` 게임 이름 표현을 판정한다. 흔한 낱말과 겹치는 이름(이브·off·위처 등)은 `guarded` 로 뒤에 느낌·처럼·풍·같은이 올 때만 매칭한다.
+  음악/효과음만 바라는 요청(`audioOnly`)은 ① 도구 노출을 오디오·스토어 묶음과 `inspect`·`ask_user` 로 제한하고, ② 끝맺음 관문은 `[게임 검사 음악|효과음|실행|부작용]` 만 일감으로 넘기며, ③ 검토자(`advisor.ts scopeAdviceToRequest`)는 요청 밖 지적을 참고(aside)로 낮춘다.
+  새 줄: `dark-folk-fantasy`·`gallery-mystery`·`chase-horror`·`dark-fairytale`·`dream-ambient`·`eerie-minimal`·`school-horror`·`chiptune-indie-rpg`.
+- **실조수·재생 확인:** `bun src/harnesses/assistant-capability/node/musicStorePrepare.ts <dir> <fantasy|joseon|monster> <제목>` → `wholeGameSession.mjs --v2 --store-url <스테이징>` (`storeBridgeShim.mjs`), 재생 확인은 `wholeGamePlayer.mjs --serve` + `musicPlayProbe.mjs`(실제로 시간이 흐르는 `<audio>` 만 재생으로 집계).
 
 ### 효과음 팩과 조수 (2026-10-30)
 
 - 팩: kind `sound`, OGG, 소리마다 `meta.oprnSound`(판 1 — `slots`(1..4, 첫째가 주 자리)·`group`·`style` retro|modern·`set`·`variant` a|b|c·`mood`·`intensity`·`durationSec`·`loopable`·`pairWith`·`summaryKo`·`feelTags`, 참고용 `qa`).
-  지금 팩 8개 = retro·modern × UI·전투·마법·필드. 절차 합성이라 `aiGenerated:false`·크레딧 「OPRN 합성 효과음」 — AI 표시가 붙지 않는다. 에셋 id 는 `oprn-sfx-<style>-<cue>-<a|b|c>`.
+  지금 팩 8개 = retro·modern × UI·전투·마법·필드. 절차 합성이라 `aiGenerated:false`·크레딧 「OPRN 합성 효과음」. 에셋 id 는 `oprn-sfx-<style>-<cue>-<a|b|c>`.
 - 읽기 `src/assets/storeSoundMeta.ts` `readStoreSoundMeta`: 자리 id 는 `@/project/seCues` 목록. 옛 이름 별칭(collapse→faint, evasion→miss …)을 풀고,
   아는 자리가 하나도 없으면 null, 모르는 새 자리 id 는 버리지 않고 `extraSlots`(태그)로 넘긴다. 프로젝트에 넣은 소리는 `audioResourceCatalog` 가 이 값으로 태그·설명을 단다.
-- 고르기 `src/assetStore/storeSoundPick.ts`: 점수 = 주 자리 +20 / 다른 자리 +14 / 가족 기본 자리(magic-fire 를 원하는데 cast) +6 / 안 맞으면 −30, 화풍 ±8, 분위기 낱말 +2, A안 +1, qa 는 /20 동점 깨기.
+- 고르기 `src/assetStore/storeSoundPick.ts`: 점수 = 주 자리 +20 / 다른 자리 +14 / 가족 기본 자리 +6 / 안 맞으면 −30, 화풍 ±8, 분위기 낱말 +2, A안 +1, qa 는 /20 동점 깨기.
   `planSoundStyle` 은 한 화풍으로 자리마다 한 소리(기본 A안). `subsetAudioManifest` 가 곡·소리 몇 개만 남긴 매니페스트를 만든다(음악과 공용).
 - 조수 도구(`src/editor/tools/storeTools.ts`): `store_find_sound{cue, style, mood, query}` — 효과음 팩 목록 전부(쪽 넘김·캐시 `sound|주소`) → 매니페스트(slug@판본 캐시)만 읽고 소리 단위로 줄 세운다,
   1위에 recommended·why. `autoInstall:false`(「먼저 묻기」)면 `store-sound-choice` 카드(`aiStoreCard.ts` soundChoiceCard, 미리듣기·넣기). 넣은 뒤 `set_game_audio{role:'se', cue, resourceId}`.
   화풍 통째는 `set_game_audio{role:'sfx-style', style, variant?, cues?}` 한 번 — prepare 가 팩마다 고른 소리 파일만 받고, run 이 넣고 `system.seCues` 를 채운다(먼저 묻기면 거절).
 - `set_game_audio` 의 다른 변화: `role:'maps'` 에 mapIds 가 없으면 지금 보는 맵 → 시작 맵 → 하나뿐인 맵에 걸고 결과 글에 그렇다고 쓴다(틀린 mapIds 는 여전히 거절).
   `role:'se'` 는 프로젝트 전체 자리라 mapIds 를 받지 않는다. 메뉴 역할(cursor·confirm·cancel)도 자리 표에 같이 건다.
-- v2 낱말 길(`src/ai/v2/musicWords.ts`): `wantsSound`(효과음·SE·SFX·사운드 이펙트·타격음·발소리…) → `SOUND_TIER` 묶음·카드. `soundOnly` 는 `musicOnly` 의 짝 —
-  맵·이벤트 동사를 싣지 않고 검토자·끝맺음 관문의 소리 밖 지적은 참고로 낮춘다(`audioOnly`). 「사운드 이펙트」의 「사운드」는 음악 낱말로 세지 않는다.
-  끝맺음 검사 `[게임 검사 효과음]`: 효과음만 바라는 요청에 효과음 연결(seCues·타이틀 소리·패배/도주·지형 발소리)이 그대로면 짚는다.
-- 시험: `test/storeSoundPick.test.ts`(매니페스트 사본 `test/fixtures/oprn-sfx-*-battle.manifest.json` — 실제 팩에서 소리 6개만 남김, 소리 파일 없음). 런타임 쪽은 `openwiki/runtime-battle.md` 「효과음 자리」.
+- v2 효과음 요청(`wantsSound` / `soundOnly` → `SOUND_TIER`): 끝맺음 검사 `[게임 검사 효과음]` 이 효과음만 바라는 요청에 `seCues`·타이틀 소리·패배/도주·지형 발소리 변경이 없는 경우를 짚는다. 런타임 쪽은 `openwiki/runtime-battle.md` 참고.
 
 ### 환경음(BGS)·대사·감정·징글 자리 (2026-10-31)
 
@@ -279,7 +254,6 @@ faceset(48×48 얼굴)·picture(흉상·전신) 에셋을 가리킨다. 표정 �
 - 조수: `upsert_item`·`upsert_equipment`·`upsert_skill`·`upsert_state` 는 아이콘을 안 주면 프로젝트에 이미 있는 스토어 아이콘 중 자신 있는 것을 붙이고 경고 줄로 알린다(`dbTools` `autoStoreIcon`).
   `assign_store_icons{collections?, ids?, overwrite?}`(`src/editor/tools/storeIconTools.ts`) — 빈 레코드를 한꺼번에 채운다. 스토어가 연결돼 있으면 아이콘 팩 매니페스트만 읽어 더 맞는 것을 고르고 고른 파일만 받는다.
   `store_install` 결과의 `icons[]` 도 같은 자원 id 를 준다.
-- 시험: `test/assetStoreIcons.test.ts`.
 
 ## 게시기
 
@@ -306,7 +280,7 @@ npm run -s store:publish-bundle -- --list | --title "<제목>" --dry | --target 
 npm run harness -- game-concepts publish --target staging|prod --yes-prod|http://127.0.0.1:<포트>
 ```
 
-- 같은 내용은 건너뛰고(`DATA/store-uploads.json`), 내용이 바뀌면 같은 상품에 판본을 더한다. 상품 찾기는 운영자 세션의
+- 같은 내용은 건너뛰고(DATA/store-uploads.json 기록), 내용이 바뀌면 같은 상품에 판본을 더한다. 상품 찾기는 운영자 세션의
   `/api/v1/me` 로 한다(공개 목록 첫 쪽만 보던 옛 방식은 상품이 24개를 넘자 중복을 만들었다).
 - 운영은 plan 이 보여 준 `contentHash` 를 `--confirm` 으로 돌려줘야 올라간다.
 - **스토어 출구의 칸 검사(2026-11-15, `scripts/store/storeExitGate.mts`).** 두 게시기(`publish-bundle` · `publish-buildings`)는 올리기 전에
@@ -343,7 +317,7 @@ npm run harness -- game-concepts publish --target staging|prod --yes-prod|http:/
 | `src/editor/assetStore/storeWorkspace.ts` | 창 껍데기·둘러보기·상세·넣기/되돌리기·받아 둔 것·내 프로젝트·신고 |
 | `src/editor/assetStore/storeShare.ts` | 「내 에셋 나누기」 3걸음 마법사(고르기 → 자동 검사·소개 → 미리보기·올리기) |
 | `src/editor/assetStore/storeText.ts` | 사람 문장(순수): 라이선스 한 문장, 「들어오는 것」, 크기, 오류 → 제목·고칠 방법·단추 |
-| `src/editor/assetStore/storeUndo.ts` | 넣기 직전 모습 캡처·되돌리기·빼기·옛 판본 찌꺼기 정리(순수, `test/assetStoreUndo.test.ts`) |
+| `src/editor/assetStore/storeUndo.ts` | 넣기 직전 모습 캡처·되돌리기·빼기·옛 판본 찌꺼기 정리(순수) |
 
 - **탭 id 는 그대로**(`browse|installed|project|upload`, testid `store-tab-*`), 이름만 쉬운 말: 둘러보기 · 받아 둔 것 · 내 프로젝트 · 내 에셋 나누기.
 - **첫 화면**: 종류 큰 칸 6개(`store-category-<kind>`: 땅·건물 타일, 캐릭터, 음악, 효과음, 게임 시작 세트, 얼굴) + 추천 한 개 + 인기 목록. 첫 방문 안내 띠(`store-first-run`, localStorage `oprn:store.firstRunDone`).
@@ -380,34 +354,34 @@ npm run harness -- game-concepts publish --target staging|prod --yes-prod|http:/
 
 에이전트 제출은 승인 전까지 `status: "pending"` 이다. 같은 계정으로 로그인한 주인은 자기 초안을 자기 편집기에서 쓸 수 있다.
 
-- 받기: 상세(`item`)·`/bundle`·`/manifest` 모두 토큰을 붙인다. 받을 때 상세가 `pending` 이면 `installed.json` 기록에 `draft: true`(선택 필드 — 옛 기록은 그대로 읽힌다).
+- 받기: 상세(`item`)·`/bundle`·`/manifest` 모두 토큰을 붙인다. 받을 때 상세가 `pending` 이면 설치 기록(installed JSON)에 `draft: true`(선택 필드 — 옛 기록은 그대로 읽힌다).
 - 표시: 받아 둔 것·상세·내 프로젝트 줄에 배지 「초안 · 나만 보임 · 공유 안 됨」(`store-draft-badge`). 받은 목록을 새로 볼 때(1분에 한 번, 로그인 승인 직후 바로) `refreshDrafts` 가 상태를 다시 보고, 공개(`visible`)되면 `draft` 를 떼어 배지가 사라진다.
-- 공유 차단: 넣기는 초안이어도 같은 `applyPackToProject` 라 모든 에셋에 스토어 `origin` 이 남는다. `storePublishBlockReason` 이 `origin` 이 있는 에셋과 그 에셋을 그림으로 쓰는 타일셋을 막으므로 다시 올리거나 나눌 수 없다(`test/assetStoreDeepLink.test.ts` 「keeps store origin on an applied draft」).
+- 공유 차단: 넣기는 초안이어도 같은 `applyPackToProject` 라 모든 에셋에 스토어 `origin` 이 남는다. `storePublishBlockReason` 이 `origin` 이 있는 에셋과 그 에셋을 그림으로 쓰는 타일셋을 막으므로 다시 올리거나 나눌 수 없다.
 
 ## 바로 플레이 게임 (2026-10-23)
 
 스토어의 「게임」 칸(`/games`, `/games/<slug>`, `/games/<slug>/play?v=<판본>`)에서 게임을 브라우저로 바로 플레이한다.
-서버 계약은 비공개 저장소 OpenRPGMaker-store `src/games.ts`·`migrations/012_games.sql`, 판본 규칙은 `openwiki/release-and-version.md` 「스토어 바로 플레이 게임 판본」.
+서버 계약은 비공개 저장소 OpenRPGMaker-store (src/games.ts · migrations/012_games.sql), 판본 규칙은 `openwiki/release-and-version.md` 「스토어 바로 플레이 게임 판본」.
 
 **격리(게임 코드는 스토어 출처에서 돌지 않는다).**
 - **게임 진열대는 `play.openrpgmaker.com`(2026-10-24~)**, 에셋 스토어는 `store.openrpgmaker.com`. 같은 스토어 앱이 Host 로 나눠 받고
   옛 `store…/games…` 는 301. 로그인은 하나 — 호스트마다 `__Host-` 세션 쿠키, play 의 로그인은 스토어 `/sso/authorize` 의 60초 일회용 코드로 이어 받는다.
   게시 API 는 여전히 스토어 주소(편집기·`store:publish-game`). 새 판본은 play 만 품을 수 있게 굽는다(분리 전 판본은 다시 게시해야 play 에서 열린다).
-  상세: 스토어 저장소 `deploy/README.md` 「게임 진열대」.
+  상세: OpenRPGMaker-store deploy/README.md 「게임 진열대」.
 - 판본 파일은 별도 출처에서 나간다. 운영 스토어가 품는 출처는 2026-10-24 부터 **`games-kr.openrpgmaker.com`**(서울 seogo 직접, Cloudflare 안 거침 —
   KT 회선이 Cloudflare LAX 로 붙어 큰 파일이 300초 넘게 걸린 일이 있었다). `games.openrpgmaker.com`(Cloudflare 경유)은 예비로 그대로 둔다.
   고르는 값은 스토어 env `STORE_GAMES_PUBLIC_BASE`. games-kr 은 엣지 잠금 대신 IP 마다 요청·연결 제한(`deploy/nginx-games-kr.conf.template`).
   경로는 `<출처>/<slug>/<판본>/`. 운영은 seogo 의 nginx 가상 호스트가 디스크
   `/var/lib/oprn-store/games` 를 그대로 내보낸다(스토어 앱으로 가지 않음, 쿠키 없음, nosniff, 확장자별 형식, 판본 파일 immutable,
-  html 은 `frame-ancestors` 를 스토어로 제한, Cloudflare 엣지 밖 직접 접속 403). 템플릿: 스토어 저장소 `deploy/nginx-games.conf.template`.
-  스테이징은 같은 규칙의 `scripts/games-host.mjs`(http://mdc-server:18322).
+  html 은 `frame-ancestors` 를 스토어로 제한, Cloudflare 엣지 밖 직접 접속 403). 템플릿: OpenRPGMaker-store deploy/nginx-games.conf.template.
+  스테이징은 같은 규칙의 OpenRPGMaker-store scripts/games-host.mjs (http://mdc-server:18322).
 - **나라별 출처(2026-10-31).** 한국 밖 방문자는 판본 파일을 **`games-cdn.openrpgmaker.com`**(R2 버킷 `oprn-games` 사용자 도메인, Cloudflare 엣지 캐시)에서 받는다.
   한국(`CF-IPCountry: KR`)과 나라를 모르는 요청은 지금처럼 games-kr. 고르는 곳은 play 화면(`/games/<slug>/play`) 하나 —
   응답 머리 `x-oprn-game-origin` 이 고른 출처. 게시하면 스토어가 디스크 판본 폴더를 바이트 그대로(서버가 쓴 index.html·CSP 해시 포함) 사본 버킷에 올리고,
   다 놓인 판본만 사본으로 보낸다. 세이브가 갈라지지 않게 고른 출처는 게임마다 쿠키에 남고, 사본을 켜기 전에 그 게임을 플레이한 사람은 games-kr 에 남는다.
   사본 쪽 머리(nosniff·`frame-ancestors`·HSTS)와 경로 제한(GET 만, `_files/`·index 아닌 html 막음)은 Cloudflare 규칙이 붙인다. play CSP `frame-src` 는 두 출처.
   플레이어 쪽 바꿀 것은 없다: `storeGame.embedders`(play)와 클라우드 세이브 다리(`event.origin` = iframe 출처)는 출처마다 그대로 돈다.
-  되돌리기는 스토어 env `STORE_GAMES_MIRROR_SERVE=off` + 재시작 한 줄. 상세·채우기 명령: 스토어 저장소 `deploy/README.md` 「게임 판본 해외 사본」.
+  되돌리기는 스토어 env `STORE_GAMES_MIRROR_SERVE=off` + 재시작 한 줄. 상세·채우기 명령: OpenRPGMaker-store deploy/README.md 「게임 판본 해외 사본」.
 - 스토어 쪽은 `<iframe sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-fullscreen">` 으로 품는다. 출처가 달라서
   allow-same-origin 은 게임 출처 자신의 저장소(세이브)만 연다. 스토어 페이지 CSP `frame-src` 는 게임 출처(games-kr·games-cdn)만.
 - 스토어 세션 쿠키는 https 에서 `__Host-oprn_store_session`(Secure·Path=/·Domain 없음). 옛 이름은 2026-11-23 까지 한 번 받아 새 이름으로 다시 준다.
@@ -415,12 +389,12 @@ npm run harness -- game-concepts publish --target staging|prod --yes-prod|http:/
 - 진입 문서 index.html 은 서버가 공식 플레이어 틀로 쓴다: meta CSP(부팅 스크립트 해시), `__OPENRPG_BOOT__.storeGame`(slug·판본·세이브 이름·품을 수 있는 출처).
   플레이어는 품은 쪽이 스토어가 아니면 부팅하지 않는다(`src/player/storeGameHost.ts`).
 
-**클라우드 세이브(2026-10-24).** 로그인한 사람의 세이브를 계정에 둔다 — 브라우저·기기를 바꿔도 이어서 한다.
+**클라우드 세이브(2026-10-24, `#5558` 슬롯 확장).** 로그인한 사람의 세이브를 계정에 둔다 — 브라우저·기기를 바꿔도 이어서 한다.
 - 게임 iframe(games-* 출처)은 쿠키·csrf·토큰을 절대 받지 않는다. 플레이어(`src/player/storeCloudBridge.ts`)가 부모(play 화면)에
-  postMessage 로 「목록/이 칸 쓰기」를 부탁하고, 부모 `public/cloudsave.js`(스토어 저장소)가 같은 출처 API `GET/PUT /api/v1/saves/<slug>[/<칸>]` 을
+  postMessage 로 「목록/이 칸 쓰기」를 부탁하고, 부모 OpenRPGMaker-store public/cloudsave.js 가 같은 출처 API `GET/PUT /api/v1/saves/<slug>[/<칸>]` 을
   play 세션 + `x-csrf-token` 으로 부른다. 양쪽 다 `event.source`(바로 그 창) + `event.origin`(부팅값 embedders / iframe 출처) + slug 를 확인하고,
   보낼 때 targetOrigin 을 고정한다(`*` 없음). 부모는 자기 화면의 게임 slug 만 다룬다 — 같은 games 출처의 다른 게임은 남의 세이브를 못 본다.
-- 서버(스토어 `src/gameSaves.ts`, `migrations/016_game_saves.sql`): (사용자, 게임, 칸 1·2·3·auto·clear) 한 줄. 판(revision) compare-and-swap —
+- 서버(OpenRPGMaker-store: src/gameSaves.ts, migrations/016_game_saves.sql): (사용자, 게임, 칸) 한 줄. 플레이어 슬롯 목록은 `CLOUD_SLOTS = ["1", …, "20", "auto", "clear"]` (`src/player/storeCloudBridge.ts`, 수동 20칸 + 자동 + 클리어). 판(revision) compare-and-swap —
   낡은 판으로 쓰면 409 + 지금 값. 칸 2MB·사람 64MB, JSON 객체만, 사람·IP 분당 요청과 시간당 바이트 한도.
 - 맞추기(`src/player/storeCloudSync.ts`): 브라우저에 먼저 쓰고(지금과 같음) `Storage.setItem` 훅이 디바운스로 올린다. 판본이 아니라 게임에 묶이고,
   판본별 이어하기(`storeGameHost.ts`)는 그대로다. 칸마다 「이 계정과 마지막으로 맞춘 판·내용 해시」를 `oprn-export:store:<slug>:cloud-sync:v1` 에 둔다.
@@ -432,17 +406,17 @@ npm run harness -- game-concepts publish --target staging|prod --yes-prod|http:/
 - 「불러오는 중」 화면(`bootLoader.ts`): 표지·이름·진행 막대(project.json 바이트 → 첫 화면 파일 수), 끝나면 「시작하기」(첫 입력 = 소리 잠금 해제).
 - 첫 화면 목록(`scenePreload.ts` `firstPlayableUrls`): 타이틀·오프닝·system 글자·메뉴 효과음 + 엔진 부팅 텍스처(가짜 로더로 `loadBundledAssets` 를 그대로 받아 적음)
   + 시작 맵(타일셋·화자 얼굴·BGM) + 시작 파티. 소리는 받은 바이트를 blob 으로 쥐고 있다(`preloadedAudio.ts`, 큰 WAV 가 캐시에 안 남는 문제).
-- 시작한 뒤 뒤에서 **판본의 모든 파일**: 가까운 맵 → 코드 조각·스킬 효과 시트 → 나머지. 목록은 판본에 실린 `preload-files.json`(게시 때 생성).
+- 시작한 뒤 뒤에서 **판본의 모든 파일**: 가까운 맵 → 코드 조각·스킬 효과 시트 → 나머지. 목록은 판본에 실린 preload-files JSON(게시 때 생성).
   맵 이동은 페이드아웃과 함께 새 맵 파일 받기를 걸고(`prefetchMapAssets`), 페이드 뒤에서 남은 것을 기다린다(`holdForMapAssets`, 300ms 넘으면 「불러오는 중…」). 전투 첫 화면은 #3306 관문이 기다린다.
-- **그림 묶음**(`project/storeGamePacks.ts`·`player/preloadPacks.ts`): 512KB 이하 그림을 2MB 안팎 `packs/pNNN.json`({v:1, files:[[경로, base64]]})
-  으로 묶어 싣고(첫 화면 파일 제외, 가까운 맵 순), `preload-files.json` 은 `{v:2, files, packs}`. 플레이어가 묶음을 풀어 Cache Storage
-  `oprn-pack:/<slug>/<판본>/` 에 넣고, 판본 폴더 범위 서비스 워커 `preload-sw.js`(공식 파일, 신뢰 해시)가 그림 GET 만 캐시에서 준다.
+- **그림 묶음**(`project/storeGamePacks.ts`·`player/preloadPacks.ts`): 512KB 이하 그림을 2MB 안팎 packs/pNNN.json ({v:1, files:[[경로, base64]]})
+  으로 묶어 싣고(첫 화면 파일 제외, 가까운 맵 순), preload-files 목록은 `{v:2, files, packs}`. 플레이어가 묶음을 풀어 Cache Storage
+  `oprn-pack:/<slug>/<판본>/` 에 넣고, 판본 폴더 범위 서비스 워커 preload-sw.js(공식 파일, 신뢰 해시)가 그림 GET 만 캐시에서 준다.
   요청 3,500 → 약 200, 전체 미리 받기 32~39초 → 13~18초(운영, 서울). 서비스 워커를 못 쓰면(보안 문맥 아님·사파리 일부) 낱개로 받는다.
   보안(적대 검수 반영): 목록에 적힌 그림 경로만·`..`·다른 출처 거부, 매직 넘버 확인, 묶음 4MB 상한, 서비스 워커는 캐시 응답 몸통만 꺼내
   확장자 형식·nosniff·`CSP: sandbox` 로 새로 만든다. 옛 판본 묶음 캐시는 지운다. http 스테이징(mdc-server)은 보안 문맥이 아니라 묶음이 꺼진다 —
   localhost 로 포워딩해 잰다.
 - 받기는 파일마다 12초 동안 바이트가 없으면 끊고 다시 받는다(최대 4번). 없는 파일(404)은 건너뛴다.
-- 게시 도구(노드)는 2MB 넘는 WAV 를 MP3 192k 로 바꿔 싣고 `loading.json` 의 `aliases` 에 적는다 — 주소를 만드는 `withInlineAsset` 이 바꿔 부른다.
+- 게시 도구(노드)는 2MB 넘는 WAV 를 MP3 192k 로 바꿔 싣고 loading JSON 의 `aliases` 에 적는다 — 주소를 만드는 `withInlineAsset` 이 바꿔 부른다.
   편집기 안 게시는 아직 원본 WAV 를 싣는다(ffmpeg 없음).
 - QA 표지: `<html data-preload-started-at / -background-at / -background-done-at / -background-files>`. 「늦게 뜬 파일」 = 시작 뒤 fetch 가 아닌 네트워크 자원.
 
@@ -492,14 +466,14 @@ npm run harness -- game-concepts publish --target staging|prod --yes-prod|http:/
 - PR 번호·브랜치 이름·커밋 해시·uuid·`ev_gate_…` 같은 내부 id 는 **화면에서만** 걷어 낸다. 그래도 플레이어가 읽을 말로 쓴다.
 - `changes`(맵·이벤트·캐릭터 더함/바꿈/뺌)는 따로 「게임 내용 변화」 개수로 보이고 이름은 접어 둔다 — 바뀐 점 글에 같은 목록을 다시 쓸 필요 없다.
 - 명령줄: `--changelog "1막 개편\n+ 용 보스\n! 저장 오류"`(글자 `\n` = 줄바꿈) 또는 `--changelog-file notes.txt`. 편집기 칸은 여러 줄 그대로.
-- 스토어 쪽 구현: OpenRPGMaker-store `src/web/changelog.ts`(`parseChangelog`·`softenJargon`, 테스트 `test/changelog.test.ts`).
+- 스토어 쪽 구현: OpenRPGMaker-store src/web/changelog.ts (`parseChangelog`·`softenJargon`).
 
 **제작자 목소리(2026-10-25, 스팀 「이벤트 및 공지」 참고).** 게임 화면에 작가가 직접 쓰는 글 두 가지가 붙는다.
 
 - **소식 글**: 제목(120자)·마크다운 본문(20000자)·선택 판본·고정. 게임 화면 위쪽에 최신 글 카드, 「소식」 탭(`/games/<slug>/news`), 글 한 쪽(`/news/<id>`).
 - **판본 코멘트**: 판본마다 작가 말투 한두 문장(600자). 「업데이트 기록」의 자동 묶음(새 기능·개선·버그 수정) 위에 보인다. 빈 글을 보내면 지운다. 판본 행은 고칠 수 없으므로 서버는 따로 저장한다.
 - **누가 쓰나**: 서버가 game.author_id(또는 운영자)로 판단한다. 보류 낱말에 걸린 작가 글은 보류(작가·운영자만 봄) → 운영자가 공개.
-- **안전한 마크다운**: `# ## ###`, `-`/`1.` 목록, `>` 인용, `---`, 코드, `**굵게**` `*기울임*` `` `코드` ``, `[글](https://…)`, `![설명](경로)`. HTML 은 글자 그대로 보인다. 그림은 **그 판본에 실제로 든 파일 경로**나 게임 파일·공개 CDN 의 https 주소만 보이고, 나머지는 설명 글만 남는다.
+- **안전한 마크다운**: `# ## ###`, `-`/`1.` 목록, `>` 인용, `---`, 코드, `**굵게**` `*기울임*` `` `코드` ``, 링크 및 이미지 문법. HTML 은 글자 그대로 보인다. 그림은 **그 판본에 실제로 든 파일 경로**나 게임 파일·공개 CDN 의 https 주소만 보이고, 나머지는 설명 글만 남는다.
 - **API(스토어 주소, Bearer 토큰)**: `GET/POST /api/v1/games/:slug/posts`, `PUT/DELETE …/posts/:id`, `PUT …/versions/:label/comment`. 판본 올리기(`POST …/publish`)도 `comment`·`post` 를 같이 받는다.
 - **편집기**: 출판 대화상자 「스토어 게임」 칸에 「이 판본 코멘트」 칸과 「소식 글 같이 올리기」(제목·본문·고정)가 있다. 올린 뒤 결과 줄에 코멘트·글 상태가 남는다.
 - **명령줄**(`scripts/store/publish-game.mts`): 판본과 함께 `--comment "…"` `--post-title "…"` `--post-body "…"`/`--post-file news.md` `--post-pin`. 판본 없이 글만: `--news <slug> --post-title … [--post-version 1.3] [--comment "…" --comment-version 1.3]`.
@@ -513,4 +487,4 @@ npm run harness -- game-concepts publish --target staging|prod --yes-prod|http:/
 - 불만을 다룬 소식 글은 새 도구가 아니라 `store_game_reviews` → `store_game_changes` → `store_game_post` 카드로 잇는다(실제로 고친 불만만 고쳤다고 쓴다).
 - 조수 v2 는 `src/ai/v2/game.ts` 의 `STORE_TIERS`(평가·답글·소식 낱말 세 묶음)가 맞을 때만 이 도구와 한 줄 사용법 카드를 싣는다. 프로젝트를 바꾸지 않는 일이라 끝맺음 관문의 「하나도 바뀌지 않았다」 검사에서 뺀다(만들기·고치기 동사가 함께 있으면 빼지 않는다).
 - 브리지: `oprn:store.gameReviews`(GET `…/reviews?rsort&rfilter&limit`), `oprn:store.reviewReply`.
-- 스토어 쪽 구현: `migrations/017_creator_voice.sql`, `src/markdown.ts`, `src/posts.ts`, 화면 `src/web/discoverPages.ts`(`gameNewsPage`·`gamePostPage`·`postEditorPage`).
+- 스토어 쪽 구현: OpenRPGMaker-store migrations/017_creator_voice.sql, src/markdown.ts, src/posts.ts, src/web/discoverPages.ts (`gameNewsPage`·`gamePostPage`·`postEditorPage`).

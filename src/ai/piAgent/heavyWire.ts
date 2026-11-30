@@ -6,10 +6,12 @@
 // 호스트가 캐시를 잃었으면(재시작·축출) 409 heavy-missing 을 돌려주고, 그 해시의 내용만 다시 보낸다.
 
 import type { Project } from "@/project/types";
-import { stringifyAssets, stringifySharedDictionary } from "@/project/io/sharedDictionaryJson";
+import { assetsJsonPieces, sharedDictionaryJsonPieces, stringifyAssets, stringifySharedDictionary } from "@/project/io/sharedDictionaryJson";
 import { pendingLazyBundledTilesetIds, preloadPendingLazyBundledTilesets } from "@/project/bundledTilesetDiff";
-import { jsonContentDigest, trustSharedProjectEntries, withTrustedSharedEntries } from "@/project/persistence/core/contentDigest";
+import { jsonContentDigest, primeSharedEntryDigests, trustSharedProjectEntries, withTrustedSharedEntries } from "@/project/persistence/core/contentDigest";
 import { seedBundledTilesetDigests } from "@/project/bundledTilesetDigests";
+import { sha256HexPiecesSliced } from "@/util/sha256";
+import { yieldToTask } from "@/util/yieldToTask";
 
 export const PI_HEAVY_PROJECT_KEYS = ["tilesets", "database", "assets"] as const;
 export type PiHeavyProjectKey = (typeof PI_HEAVY_PROJECT_KEYS)[number];
@@ -39,10 +41,12 @@ export interface HeavySource {
 /** 호스트(오리진)별로 이미 보낸 해시. 호스트가 잃었으면 409 로 알려 준다 — 이 표는 추측일 뿐 권위가 아니다. */
 const sentByOrigin = new Map<string, Set<string>>();
 
-async function sha256Hex(text: string): Promise<string> {
-  const bytes = new TextEncoder().encode(text);
-  const digest = await crypto.subtle.digest("SHA-256", bytes);
-  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+/**
+ * 글(또는 이어 붙일 조각들)의 SHA-256. 한 번에 UTF-8 배열로 만들어 crypto.subtle 에 넘기지 않고 조각째 흘리며 12ms 마다 양보한다.
+ * 왜(2026-11-30 실측, 91MB 프로젝트 첫 전송): 타일셋 글 약 7천만 자의 인코딩(약 0.5s)·subtle 복사(약 0.3s)가 한 덩어리로 메인 스레드를 세웠다.
+ */
+async function sha256Hex(text: string | Iterable<string>): Promise<string> {
+  return (await sha256HexPiecesSliced(typeof text === "string" ? [text] : text, yieldToTask)).hex;
 }
 
 /**
@@ -97,6 +101,13 @@ function heavyJson(key: PiHeavyProjectKey, value: object): string {
   return JSON.stringify(value);
 }
 
+/** heavyJson 과 같은 글을 이어 붙이면 되는 조각 — 타일셋·자산은 항목 하나씩 만들어 해시가 사이사이 양보할 수 있다. */
+function heavyJsonPieces(key: PiHeavyProjectKey, value: object): Iterable<string> {
+  if (key === "tilesets") return sharedDictionaryJsonPieces(value);
+  if (key === "assets") return assetsJsonPieces(value);
+  return [JSON.stringify(value)];
+}
+
 function heavyHash(key: PiHeavyProjectKey, value: object): Promise<string | null> {
   const inflight = inflightByValue.get(value);
   if (inflight) return inflight;
@@ -118,6 +129,9 @@ async function computeHeavyHash(key: PiHeavyProjectKey, value: object): Promise<
   // 타일셋·업로드 자산 항목은 제자리에서 고치지 않는다(projectClone 계약) — 공유 항목을 믿고 요약한다.
   // 번들 정의와 값이 같은 타일셋 항목은 구운 요약을 심는다(조수 세션과 같은 길, bundledTilesetDigests.ts) — 2026-11-26 실측: 빈 새 프로젝트에서
   // 이 요약이 타일셋 74MiB 를 처음부터 훑어 4.6s 였다. 심은 요약은 믿음 안에서만 쓰인다.
+  // 항목 요약은 하나씩 양보하며 미리 만든다(믿은 항목은 그대로 지난다) — 아래 사전 요약이 한 덩어리로 7천만 자를 훑지 않게.
+  if (key === "tilesets") await primeSharedEntryDigests({ tilesets: value }, yieldToTask);
+  if (key === "assets") await primeSharedEntryDigests({ assets: value }, yieldToTask);
   if (key === "tilesets") seedBundledTilesetDigests({ tilesets: value as Project["tilesets"] });
   const digest = withTrustedSharedEntries(() => {
     const token = jsonContentDigest(value);
@@ -129,9 +143,8 @@ async function computeHeavyHash(key: PiHeavyProjectKey, value: object): Promise<
     const known = recallHash(key, digest);
     if (known !== undefined) return known;
   }
-  const json = heavyJson(key, value);
-  if (json.length < MIN_HEAVY_BYTES) return null;
-  const hash = await sha256Hex(json);
+  const { hex: hash, length } = await sha256HexPiecesSliced(heavyJsonPieces(key, value), yieldToTask);
+  if (length < MIN_HEAVY_BYTES) return null;
   if (digest !== undefined) rememberHash(key, digest, hash);
   return hash;
 }

@@ -1,7 +1,6 @@
 # game-concepts — 새 게임 피드의 공식 컨셉 카드
 
 새 게임 피드(`src/start/conceptFeed/`)에 올라가는 공식 컨셉을 만든다. 컨셉 한 장 = 제목·훅·설명·분류·장르 틀·주인공·무대·첫 장면·기획 5칸·도트 썸네일(`src/concepts/format.ts`, `oprn-concept/1`).
-설계는 `docs/superpowers/specs/2026-10-07-concept-feed-design.md`.
 
 ## 규칙
 
@@ -37,11 +36,10 @@ npm run harness -- game-concepts bundle [--size N]                              
 받기(18321)는 330개 전부 했지만, 내보내는 것은 시드 `lineup`(slug 목록)뿐이다.
 
 - **지을 수 있다** = `src/concepts/format.ts` `isBuildableConcept` — `tilesetHint` 가 `BUILDABLE_CONCEPT_TILESETS`
-  (`joseon_baram`·`wizarding_world`·`jp_city`·`beodeul_city`) 중 하나이고, 장르 틀이 `UNBUILDABLE_CONCEPT_PRESETS`(`monster-collect` —
-  첫 구간 도로 `author_wild_route` 가 버들항 전용)가 아닐 것. 시드 `tilesetHints` 값과 이 목록은 같아야 한다(`test/conceptSource.test.ts`).
+  15종(`joseon_baram`·`wizarding_world`·`jp_city`·`beodeul_city`·`pirate_isles`·`sengoku_edo`·`sky_island`·`steampunk_city`·`modern_campus`·`sf_station`·`gothic_manor`·`prehistoric`·`desert_east`·`snow_north`·`modern_city`) 중 하나이고, 장르 틀이 `UNBUILDABLE_CONCEPT_PRESETS`(`monster-collect` 및 `LIFE_SIM_ENABLED=false` 일 때 `farm-life`)가 아닐 것. 시드 `tilesetHints` 값과 이 목록은 같아야 한다(`test/source.test.ts`).
 - `lineupCandidates()`(`node/data.ts`) = lineup ∩ 받음(현재 그림 해시) ∩ 지을 수 있음. 빠진 항목은 까닭을 경고로 찍는다. lineup 이 없으면 받은 것 중 지을 수 있는 것 전부.
 - 앱도 같은 판정으로 거른다 — 번들·스토어 쪽·비슷한 컨셉에서 못 짓는 것을 숨기고, 분류 칩은 번들에 실제로 있는 분류만 낸다(`ConceptSource.tags`).
-  「내가 쓴 컨셉」 초안도 네 무대 중 하나·몬스터 수집 아닌 장르 틀만 고르게 하고, 어기면 다시 묻는다(`src/concepts/draft.ts`).
+  「내가 쓴 컨셉」 초안도 준비된 무대(`BUILDABLE_CONCEPT_TILESETS`) 중 하나·지원되는 장르 틀만 고르게 하고, 어기면 다시 묻는다(`src/concepts/draft.ts`).
 - 첫 라인업(20): 조선 6 · 일본 도시 5 · 마법 학교 5 · 버들항 4. 모두 그림 검사 통과, 비슷한 변주(마법사 in 조선·편의점 계열)는 하나씩만. 분류 12개(몬스터 수집·SF 없음).
 - **칩셋이 준비되면**: `BUILDABLE_CONCEPT_TILESETS`·시드 `tilesetHints` 에 더하고, 그 무대 컨셉 slug 를 `lineup` 에 넣은 뒤 `bundle`·`publish`.
 

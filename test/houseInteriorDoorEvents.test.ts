@@ -213,7 +213,7 @@ describe("house interior & proper door transfer events", () => {
     expect(rightTrigger!.pages?.[0]?.priority).toBe("same");
   });
 
-  it("v2 prompts & tools expose house-interior guidance and create_transfer_pair for house requests without bloating whole-game or exterior-only prompts", () => {
+  it("v2 tools expose create_transfer_pair & build_region_place for house requests without bloating village or whole-game prompts", () => {
     const p = createBlankProject();
     const shoot = (task: string) => {
       const env = {
@@ -231,12 +231,9 @@ describe("house interior & proper door transfer events", () => {
     };
 
     const house = shoot("마을에 집 하나 지어 줘");
-    expect(house.text).toContain("[House / enterable building — interior + proper door transfer]");
-    expect(house.text).toContain("[Interior catalog —");
     expect(house.upFront).toContain("create_transfer_pair");
-
-    const exteriorOnly = shoot("마을에 집 하나 외관만 지어 줘");
-    expect(exteriorOnly.text).not.toContain("[House / enterable building — interior + proper door transfer]");
+    expect(house.upFront).toContain("build_region_place");
+    expect(house.upFront).toContain("build_hand_interior_room");
 
     const village = shoot("작은 마을 하나 만들어 줘");
     expect(village.text).not.toContain("[Interior catalog —");

@@ -325,7 +325,7 @@ RTP 얼굴(`easyrpg-faceset-*`)이 짝인 경우만 쓴다 — 72명 중 59명. 
 원래 실행·판정·결정은 보존하고 `runs/20261003-propagation/` 에 기존 서 있는 자세에서 다시 전파한 비교본을 둔다.
 시각 검수 점수는 다시 받지 않았으므로 이전 점수를 새 비교본에 복사하지 않는다. 그림 근거는 저장소 밖
 `~/.local/share/oprn/charset-actor-harness/evidence/20261003-propagation/` 에 있다.
-머리·옷의 방향 일관성, 남겨 둔 소지품의 가독성은 별도 저작·검수 과제로 남는다. 상세 계약은 `openwiki/charset-actor-harness.md`.
+머리·옷의 방향 일관성, 남겨 둔 소지품의 가독성은 별도 저작·검수 과제로 남는다. 상세 계약은 `openwiki/harnesses/charset-actor.md`.
 
 ## 설명 (`desc.json`) — 조수가 NPC 를 고를 때 읽는다 (2026-10-03)
 `loop` 끝에 Sonnet 이 그림만 보고(`sheet_x8.png`·`strip.png`·생성 얼굴) `describe.md` 형식으로 쓴다: `label`·`gender`·

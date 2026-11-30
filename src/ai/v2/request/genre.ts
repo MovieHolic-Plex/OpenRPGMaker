@@ -18,15 +18,17 @@ export const SWORD_HERO_WORDS = /용사|모험|검사|기사|전사|영웅|퀘�
 /** 주인공이 여자라고 말한 요청. */
 export const HEROINE_WORDS = /소녀|여자|여성|아가씨|그녀|girl|woman|heroine/iu;
 
-/** 요청·프로젝트가 맞을 때만 싣는 카드(각 한 장) — 몬스터 수집 마을, 두 선택 대화 장면. */
+/** 몬스터 수집 낱말 — 세계 고르기(request/world.ts)만 쓴다(AUDIT 3.6). 지시문 카드는 낱말로 싣지 않는다. */
 export const MONSTER_WORDS = /포켓몬|몬스터 ?수집|monster[- ]?collect|pok[eé]mon|트레이너|체육관|연구소|몬스터 ?센터/iu;
-
-/** 두 선택 대화 장면(add_scene) 카드를 실을 낱말. 컷신·연출 요청 낱말은 asks.ts 의 SCENE_WORDS 다. */
-export const CHOICE_SCENE_WORDS = /대화 ?장면|선택지|고백|속마음|연애|데이트|첫 ?만남|romance|confess/iu;
 
 export const WASTELAND_WORDS = /좀비|아포칼립스|종말|황무지|폐허\s*도시|포스트\s*아포|\b(?:zombies?|apocalypse|wasteland|post[-\s]?apocalyptic)\b/iu;
 
 export const BEODEUL_WORDS = /버들\s*항|beodeul/iu;
+/**
+ * 게임 하나 만들기 요청이 조선 세계를 말하나(place/world.ts 세계 고르기 — 지시문을 짜기 전에 정한다). 장소 빌더·화풍은 이 낱말을 읽지 않는다 —
+ * 장소 하나의 화풍은 모델이 spec.style 로 고른다(place/placeStyles.ts).
+ */
+export const JOSEON_WORLD_WORDS = /joseon|조선|한양|사극|고려|삼국\s*시대|한옥|양반|저잣거리|포도청|포졸|관아|동헌|사또|주막|암행어사|바람의\s*나라/iu;
 
 export const FANTASY_WORDS = /판타지|용사|마왕|기사|왕국|검과|드래곤|\b(?:fantasy|hero|knight|dragon|kingdom)\b/iu;
 

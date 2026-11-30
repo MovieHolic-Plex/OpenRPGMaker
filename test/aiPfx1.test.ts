@@ -42,8 +42,7 @@ import { requestSkeleton } from "@/ai/v2/loop/requestSkeleton";
 import { questPresetIssue } from "@/project/quest/questPresets";
 import { validateQuestReferences } from "@/project/quest/questValidation";
 import { depthNeed, mapsNeed, smallGame } from "@/ai/v2/judge/blueprintScale";
-import { shipBlockers, sizeNotices } from "@/ai/v2/judge/shipChecks";
-import { sizeNoticeOnce } from "@/ai/v2/judge/sizeNotice";
+import { shipBlockers } from "@/ai/v2/judge/shipChecks";
 import { findBarSpot } from "@/ai/v2/place/barSpot";
 import { anchorsOf, blockersOf, bodyReached, eventBlocks, reachFrom } from "@/ai/v2/judge/eventReach";
 import { chainFightStepsIn, endAfterFinalFightIn } from "@/ai/v2/story/fightStepChain";
@@ -222,8 +221,9 @@ describe("aiV2HouseDoorCard", () => {
 
     it("마을 결과가 그 마을의 실내 카드를 싣고(지시문의 카드는 v5), 문 목록은 건물 이름과 단을 싣는다", async () => {
       const t = turn();
-      // 지시문: 빈 프로젝트에서는 턴을 시작할 때 v5 카드가 실린다(마을이 아직 없다)
-      expect(buildV2SystemPrompt(t.ctx.project, t.start, TASK, undefined, "house-door-card").join("\n")).toContain(`[Interior catalog — chipset ${HAND_INTERIOR_TILESET_ID}`);
+      // 지시문은 실내 목록을 요청 낱말로 싣지 않는다(손 도트 실내 맵일 때만) — 모델이 read_specs 로 읽는다. 빈 프로젝트면 v5 카드(마을이 아직 없다).
+      expect(buildV2SystemPrompt(t.ctx.project, t.start, TASK, undefined, "house-door-card").join("\n")).not.toContain("[Interior catalog — chipset");
+      expect((await t.call("read_specs", { names: ["interior"] })).join("\n")).toContain(`[Interior catalog — chipset ${HAND_INTERIOR_TILESET_ID}`);
       const built = await t.village();
       expect(built[0]).toContain('"ok":true');
       const card = built.find((p) => p.includes("[Interior catalog — chipset beodeul_city"));
@@ -746,23 +746,9 @@ describe("aiV2PlayFixes4", () => {
       expect(mapsNeed(full, 6)).toBe(6);
       expect(depthNeed(full, 5)).toBe(5);
     });
-    it("맵 · 퀘스트 · 진행 깊이의 모자람은 출하 차단이 아니라 알림이다", () => {
+    it("맵 · 퀘스트 · 진행 깊이의 모자람은 출하 차단도 알림도 아니다(2026-11-30 크기 알림 삭제 — 게임 크기는 모델이 정한다)", () => {
       const full = withBlueprint({});
       expect(shipBlockers(full, STREET).some((b) => /-min$/u.test(b.id))).toBe(false);
-      expect(sizeNotices(full, STREET).map((b) => b.id)).toEqual(["maps-min", "quests-min", "act-depth-min"]);
-      // 작은 게임에는 곁 퀘스트를 알리지도 않는다.
-      expect(sizeNotices(withBlueprint({ scale: "small" }), STREET).map((b) => [b.id, b.evidence])).toEqual([["maps-min", "counted=0 need=2 uncounted=1"], ["act-depth-min", "small depth=0 need=3"]]);
-      // 게임을 만드는 요청이 아니면 알릴 것도 없다.
-      expect(sizeNotices(createBlankProject() as Project, "촌장을 광장으로 옮겨 줘")).toEqual([]);
-    });
-    it("알림은 실행 하나에 한 번, 영어로, 거절이 아니라고 적어 준다", () => {
-      const full = withBlueprint({});
-      const store = {};
-      const first = sizeNoticeOnce(store, full, STREET);
-      expect(first).toContain("[Size notice — not a requirement, nothing is blocked.");
-      expect(first).toContain("[ship maps-min]");
-      expect(sizeNoticeOnce(store, full, STREET)).toBe("");
-      expect(sizeNoticeOnce({}, createBlankProject() as Project, "촌장을 광장으로 옮겨 줘")).toBe("");
     });
   });
   // #6 · 플레이 a3 · a5: «길목을 막고 선 해골 병사» 가 폭 8칸 홀에 서서 옆으로 지나 보스에게 갔다.
@@ -1060,7 +1046,7 @@ describe("aiV2PlayFixes4", () => {
       before.database.enemies.push({ ...structuredClone(e0), id: "enemy_path_x_ghost", name: "창백한 유령" } as never);
       const after = structuredClone(before);
       after.database.enemies.find((e) => e.id === "enemy_path_x_ghost")!.stats.attack += 7;
-      expect(unaskedChanges(before, after, "재밌는 게임 만들어 줘").filter((f) => f.ko.includes("창백한 유령"))).toEqual([]);
+      expect(unaskedChanges(before, after).filter((f) => f.ko.includes("창백한 유령"))).toEqual([]);
       expect(databaseChangeReport(before, after).join("\n")).not.toContain("창백한 유령");
       // Database record edits are reported, not blocked (#4762 databaseChangeReport) — an edited original shows in the report.
       after.database.enemies[0]!.stats.attack += 7;

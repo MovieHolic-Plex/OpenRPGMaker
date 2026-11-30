@@ -17,18 +17,15 @@ import { romanceCompletionGaps } from "@/qa/gameCheck/romance";
 import { invisibleStoryEvents, objectiveGaps, offArtEntrances, doorCellBlocked, repeatedDayDialogue, lingeringHeavyTints } from "./discoverability";
 import { fieldMenu } from "@/project/fieldMenu";
 import { FACTORY_HERO_ARMS } from "../genreDefaults";
-import { BLUEPRINT_PATH_IDS, strayStepCopies, walkBlueprint } from "../story/blueprint";
-import { countMaps, MIN_COUNTED_MAPS, MIN_MAP_CELLS, planLinks } from "./mapCount";
-import { MAX_SAME_KIND, worldOf } from "../place/world";
-import { MIN_ACT_DEPTH, progressionDepth } from "./actDepth";
-import { depthNeed, endsAtMvp, mapsNeed, smallGame } from "./blueprintScale";
-import { countQuests, MIN_COUNTED_QUESTS } from "./questCount";
+import { strayStepCopies, walkBlueprint } from "../story/blueprint";
+import { endsAtMvp } from "./blueprintScale";
 import { assemblyTimeMismatches } from "@/project/blueprintAssembly";
 import { battleSites, healingSources } from "./combatChecks";
-import { buildsWholeGame, oneProjectGame } from "../request/readers";
+import { buildsWholeGame } from "../request/readers";
 import { Obj, ShipBlocker, allCommands, textOf } from "./shipCheckReads";
 import { openingWithoutPlace, offPremiseArt, defaultPlaceLeaks, titleMismatch, openingMissing, bundledPictureLeft } from "./shipArtChecks";
 import { chaserWithoutHiding, requestedFeatureGaps } from "./requestedFeatures";
+import { NO_ASKS, type TodoAsk } from "../todo/types";
 
 /**
  * 조건이 맞아야만 옮기는 출구인데, 조건이 안 맞을 때 켜지는 페이지(조건 없는 페이지)에 대사가 없다 — 걸어 들어가도 아무 말 없이 막힌다.
@@ -265,97 +262,7 @@ export function titleSpoilers(project: Project): ShipBlocker[] {
   return hit ? [{ id: "title-spoiler", message: `게임 제목 「${title}」이 퍼즐 답(${hit})을 말한다 — 제목에서 숫자를 빼거나 다른 제목으로 바꾼다(set_title_screen{title}).`, evidence: `title=${title} code=${hit}` }] : [];
 }
 /** 조언자·끝맺음 관문이 같이 쓰는 출하 차단 목록(게임을 만드는 요청일 때만). 제목 스포일러는 어느 요청이든. */
-/**
- * 세는 맵이 최소 수(MIN_COUNTED_MAPS)보다 적다 — 오너 2026-11-10 「맵을 가장 우선」. 척도(scripts/fs-scale)가 세는 규칙 그대로(닿고·100칸·타일 6종·이벤트·다른 배치).
- * 실측(2026-11-10, 비몬스터 5판): 세는 맵 1·1·1·2·2장. 못 센 맵마다 이유를 적는다 — 이유가 없으면 조수가 세지 않는 맵만 계속 짓는다.
- * 한 장소 게임(방탈출·「방 하나」)은 최소 1장. 3번 되풀이되면 할 일 고리가 막힘으로 닫고 최종 보고에 남긴다(42분 상한).
- */
-export function mapsMinBlocker(project: Project, task: string): ShipBlocker[] {
-  // 작은 게임(청사진 scale)은 청사진이 말한 장소 수만큼만 센다 — 요청에 없는 맵을 채우게 하지 않는다(judge/blueprintScale.ts).
-  const need = oneProjectGame(project, task) ? 1 : mapsNeed(project, MIN_COUNTED_MAPS);
-  const { counted, uncounted } = countMaps(project);
-  if (counted.length >= need) return [];
-  const why = uncounted.slice(0, 5).map((m) => `「${m.name}」(${m.id}) ${m.detail}`).join(" · ");
-  const missing = need - counted.length;
-  // 만든 맵이 시작 맵에서 문으로 안 닿으면(2026-11-10 forest-0039 6장·ninja-0038 4장이 세는 맵 1/4) 문구 대신 이을 호출을 준다 —
-  // 무리(서로 이어진 안 닿는 맵끼리) 하나씩, 호출은 문구 맨 끝(열쇠는 앞 160자). 청사진 경로를 다시 지으면 단 문이 사라질 수 있다(forest).
-  const plan = planLinks(project, counted);
-  const group = plan.groups.find((g) => g.cell);
-  const linkCall = plan.from && group?.cell
-    ? ` 안 닿는 맵 무리 ${plan.groups.length}개 — 문을 단 뒤에는 build_blueprint_path 를 다시 부르지 않는다(다시 지으면 문이 사라질 수 있다). Next call: create_transfer_pair(${JSON.stringify({ a: { mapId: plan.from.mapId, ...plan.from.cell }, b: { mapId: group.mapId, ...group.cell } })})`
-    : "";
-  // 세계 청사진 게임(world.ts)이면 그 세계의 아직 안 쓴 종류로 장소를 더하게 한다 — make_place·숲길로 다른 칩셋 맵을 채우지 않게.
-  const world = worldOf(project);
-  if (world) {
-    const usedKinds = (project.gameBlueprint?.places ?? []).map((pl) => pl.kind);
-    const spare = world.kinds.filter((k) => usedKinds.filter((u) => u === k.id).length < MAX_SAME_KIND).sort((x, y) => usedKinds.filter((u) => u === x.id).length - usedKinds.filter((u) => u === y.id).length).slice(0, 5).map((k) => k.id);
-    return [{
-      id: "maps-min",
-      message: `Counted maps ${counted.length}/${need} — ${missing} more. Add places of this world with build_places{add:[{name, kind, from}]} (kinds not used up yet: ${spare.join(" · ")}), then give each a person or an examine event. A map counts when it is reached by doors from the start, has ${MIN_MAP_CELLS}+ cells and its own layout.${why ? ` Not counted: ${why}.` : ""}${linkCall}`,
-      evidence: `counted=${counted.length} need=${need} uncounted=${uncounted.length}`,
-    }];
-  }
-  return [{
-    id: "maps-min",
-    // 할 일 항목의 열쇠는 문구 앞 160자(숫자는 #) — 바뀌는 부분(안 세는 맵 목록)은 고정 문장 뒤에 둔다. 앞에 두면 맵을 지을 때마다 열쇠가 바뀌어 «3번 뒤 막힘» 이 안 걸린다.
-    message: `세는 맵이 ${counted.length}/${need}장이다 — ${missing}장 더. 새 장소는 make_place{spec:{type:"village"|"dungeon"|"interior", name}} 로 지어 문(transfer)으로 잇고 사람·조사 이벤트를 하나 이상 둔다(청사진 경로면 build_blueprint_path). 맵은 ${MIN_MAP_CELLS}칸 이상(실내는 10×10 이상)·타일 6종 이상·다른 맵과 다른 배치여야 센다.${why ? ` 안 세는 맵: ${why}.` : ""}${linkCall}`,
-    evidence: `counted=${counted.length} need=${need} uncounted=${uncounted.length}`,
-  }];
-}
-
-/**
- * 세는 퀘스트가 모자라면 출하 차단(2026-11-10 리드: 맵 다음 퀘스트 — 점수당 노력이 가장 큰 항목). 척도(questFacts)와 같은 규칙으로 센다.
- * 한 장소 요청은 최소 1개(mapsMinBlocker 와 같은 낱말 판정). 문구는 고정 문장을 앞에 둔다 — 할 일 열쇠가 앞 160자라 바뀌는 목록은 뒤로.
- */
-export function questsMinBlocker(project: Project, task: string): ShipBlocker[] {
-  // 작은 게임(청사진 scale)에는 곁 퀘스트를 요구하지 않는다 — 요청이 청하지 않은 일이다(judge/blueprintScale.ts).
-  if (smallGame(project)) return [];
-  const need = oneProjectGame(project, task) ? 1 : MIN_COUNTED_QUESTS;
-  const { counted, uncounted } = countQuests(project);
-  if (counted.length >= need) return [];
-  const why = uncounted.slice(0, 4).map((q) => `「${q.title}」(${q.id}) ${q.detail}`).join(" · ");
-  return [{
-    id: "quests-min",
-    message: `세는 퀘스트가 ${counted.length}/${need}개다 — ${need - counted.length}개 더. 퀘스트마다 단계 2개 이상, 단계마다 서로 다른 label 이 있어야 센다(label 없는 단계는 안 센다), 제목은 퀘스트마다 다르게: create_quest{def:{key:"q_<영문>", title:"<제목>", order:"sequence", giver:{create:{mapId,x,y,name}}, steps:[{kind:"talk", label:"<1단계 목표>", target:{create:{mapId,x,y,name}}, lines:["…"]}, {kind:"talk", label:"<2단계 목표>", target:{create:{mapId,x,y,name}}, lines:["…"]}]}}. 물건을 나르는 의뢰(술통·편지·약)는 실제 물건을 옮긴다: onAcceptItems:[{itemId,count:1}] + 단계 {kind:"deliver", itemId, count:1, target, label, lines}(먼저 upsert_item) — talk 단계는 아무것도 나르지 않는다.${why ? ` 안 세는 퀘스트: ${why}.` : ""}`,
-    evidence: `counted=${counted.length} need=${need} uncounted=${uncounted.length}`,
-  }];
-}
-
-/**
- * 진행 깊이(척도 act_structure)가 모자라면 출하 차단(2026-11-10 리드·오너: 맵 다음 act_structure — 청사진 단계 늘리기). 척도(progressionDepth)와 같은 규칙으로 잰다 —
- * 청사진 단계 수가 아니라 «스위치를 켜고 다음 이벤트가 그 스위치를 조건으로 읽는» 사슬의 길이라서, 이름만 늘리거나 이미 있는 이벤트 이름을 붙여도 통과하지 못한다.
- * 한 장소 게임(방탈출·「방 하나」)은 면제(깊이 1). 문구는 고정 문장을 앞에 둔다 — 할 일 열쇠가 앞 160자라 바뀌는 숫자는 뒤로.
- */
-export function actDepthMinBlocker(project: Project, task: string): ShipBlocker[] {
-  if (oneProjectGame(project, task)) return [];
-  const depth = progressionDepth(project);
-  // 작은 게임(청사진 scale)은 제 청사진 단계가 이어진 만큼만 깊으면 된다 — 단계를 늘려 다시 쓰라고 하지 않는다.
-  const needDepth = depthNeed(project, MIN_ACT_DEPTH);
-  if (depth >= needDepth) return [];
-  // 처방이 «청사진 단계를 늘려 다시 써라» 인 관문이다 — 청사진이 이미 그만큼 길고(서로 다른 단계 이벤트 MIN+1 개 이상) 그 경로가 엔딩까지 이어져 있으면 올리지 않는다.
-  // 깊이는 스위치·변수로 이어진 사슬만 센다: 가운데 단계 하나가 물건으로 넘기면(고르기 단계의 gives 가 아이템) 7단계 경로가 깊이 3 으로 재어진다.
-  // 2026-11-12 Terra 측정 r1-fun: 7단계·7장소 경로를 다 지은 뒤 이 관문이 서서 모델이 사람 이름만 바꿔 청사진을 다시 썼고, 이야기 줄이 두 벌이 돼 첫 마을에서 막혔다(눈가림 재미 2).
-  const bp = project.gameBlueprint;
-  if (bp && new Set(bp.steps.map((step) => `${step.place}\u0000${step.event}`)).size > needDepth
-    && !walkBlueprint(project).blockers.some((b) => BLUEPRINT_PATH_IDS.has(b.id) || b.id === "blueprint-place-missing" || b.id === "blueprint-place-unreachable")) return [];
-  return [{
-    id: "act-depth-min",
-    message: needDepth < MIN_ACT_DEPTH
-      ? `이야기가 이어지는 단계(진행 깊이)가 ${depth}/${needDepth} 이다 — 청사진 단계가 서로 이어지지 않았다. build_blueprint_path 를 한 번 불러 단계마다 앞 단계가 켠 스위치를 조건으로 읽게 한다. 전투·상점이 든 단계 이벤트는 다시 지어지지 않으니 patch_event_page 로 앞 단계가 켠 스위치를 조건으로 잇는다.`
-      : `이야기가 이어지는 단계(진행 깊이)가 ${depth}/${MIN_ACT_DEPTH} 이다 — 청사진 단계를 늘린다. write_blueprint 로 핵심 경로를 6~8단계로 다시 쓰고(장소를 2곳 이상 나눠 둔다) build_blueprint_path 를 한 번 부른다. 새 단계의 event 는 아직 없는 새 이름으로 — 이미 있는 이벤트 이름을 쓰면 사슬이 늘지 않는다. 전투·상점이 든 단계 이벤트는 다시 지어지지 않으니 patch_event_page 로 앞 단계가 켠 스위치를 조건으로 잇는다.`,
-    evidence: `${needDepth < MIN_ACT_DEPTH ? "small " : ""}depth=${depth} need=${needDepth}`,
-  }];
-}
-
-/**
- * 크기 알림 — 세는 맵·세는 퀘스트·진행 깊이가 요청 크기에 못 미친다. 출하 차단이 아니다(2026-11-16 오너: 벽을 기본값으로 — 게임이 깨지는 것이 아니면
- * 거절하지 않고 알린다). 할 일 항목이 되지 않고, 모델에게 한 번 알린다(judge/sizeNotice.ts). 게임을 만드는 요청에만.
- */
-export function sizeNotices(project: Project, task: string): ShipBlocker[] {
-  return buildsWholeGame(project, task) ? [...mapsMinBlocker(project, task), ...questsMinBlocker(project, task), ...actDepthMinBlocker(project, task)] : [];
-}
-
-export function shipBlockers(project: Project, task: string): ShipBlocker[] {
+export function shipBlockers(project: Project, task: string, asked: ReadonlySet<TodoAsk> = NO_ASKS): ShipBlocker[] {
   const spoilers = titleSpoilers(project);
   // 「끝까지 만들어 줘」 같은 이어 하기 요청은 낱말 판정(wantsWholeGame)에 안 걸려 출하 검사가 통째로 꺼졌다(2026-11-09 village-1: 2턴째에 엔딩 기본 그림이 항목이 안 됐다).
   // 청사진은 첫 요청문을 들고 있다 — 게임을 만드는 요청으로 시작한 프로젝트면 이어 하는 턴도 같은 출하 검사를 받는다.
@@ -417,7 +324,7 @@ export function shipBlockers(project: Project, task: string): ShipBlocker[] {
     message: `전투가 있는데(${sites.slice(0, 3).join(", ")}${sites.length > 3 ? ` 외 ${sites.length - 3}곳` : ""}) 여관·회복약·회복 기술·상점 회복약이 하나도 없어 깎인 HP 가 돌아오지 않는다 — build_blueprint_path 를 다시 부르면 시작 맵에 회복의 샘(전원 회복·저장)과 시작 회복약 3개를 넣고 목표 줄이 샘 자리를 가리킨다. 직접 고치려면 place_savepoint{mapId:시작 맵, heal:true} 와 set_session_start{inventory:{item_potion:3}}.`,
     evidence: `battleSites=${sites.length} healingSources=0`,
   }] : [];
-  const all: ShipBlocker[] = [...reloadBlock, ...blueprint, ...noHealing, ...hidden, ...unlit, ...invisible, ...offArt, ...repeats, ...tints, ...objectives, ...romance, ...editorDefaultsLeft(project), ...bundledPictureLeft(project), ...openingMissing(project), ...endingClosureProblems(project), ...endingConditionsUnset(project), ...openingWithoutPlace(project), ...offPremiseArt(project, task), ...defaultPlaceLeaks(project, task), ...titleMismatch(project, task), ...assemblyTimeMismatches(project).map((m): ShipBlocker => ({ id: "assembly-time-mismatch", message: m.message, evidence: m.evidence })), ...requestedFeatureGaps(project, task), ...chaserWithoutHiding(project), ...selfLoops, ...silentExits, ...bossTalk, ...strays, ...sparkles, ...unreachable, ...spoilers];
+  const all: ShipBlocker[] = [...reloadBlock, ...blueprint, ...noHealing, ...hidden, ...unlit, ...invisible, ...offArt, ...repeats, ...tints, ...objectives, ...romance, ...editorDefaultsLeft(project), ...bundledPictureLeft(project), ...openingMissing(project), ...endingClosureProblems(project), ...endingConditionsUnset(project), ...openingWithoutPlace(project), ...offPremiseArt(project, task), ...defaultPlaceLeaks(project, task), ...titleMismatch(project, task), ...assemblyTimeMismatches(project).map((m): ShipBlocker => ({ id: "assembly-time-mismatch", message: m.message, evidence: m.evidence })), ...requestedFeatureGaps(project, asked), ...chaserWithoutHiding(project), ...selfLoops, ...silentExits, ...bossTalk, ...strays, ...sparkles, ...unreachable, ...spoilers];
   // 첫 판 MVP 는 엔딩·결말을 만들지 않는다(2026-11-23 오너) — 엔딩 그림·맺음 글·엔딩 호출을 묻는 항목은 일감이 아니다.
   return endsAtMvp(project) ? all.filter((b) => !/ending/u.test(b.id)) : all;
 }

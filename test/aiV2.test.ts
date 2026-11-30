@@ -42,7 +42,7 @@ import { NEIGHBORHOOD_KONBINI } from "@/editor/handInterior/neighborhoodKonbini"
 import { isPassable } from "@/project/collision";
 import { computeReachableCells } from "@/project/lint/reachability";
 import { combatProblems, healingSources, stepsPerEncounter, weakPaidSkills } from "@/ai/v2/judge/combatChecks";
-import { withEncountersOnlyWhenAsked } from "@/ai/v2/game";
+import { withEncounterRateRequired } from "@/ai/v2/game";
 import type { PiToolShape } from "@/ai/piAgent/toolAdapter";
 import { findingLine } from "@/ai/v2/judge/finding";
 import { englishToolMessage } from "@/ai/v2/loop/failureText";
@@ -641,7 +641,8 @@ describe("aiV2BuilderCover", () => {
 
 describe("aiV2CityInteriorSeed", () => {
   isolateTimers();
-  const house: PlaceSpec = { type: "house", name: "역 앞 카페", style: "kr-modern", variety: "game-a" };
+  // 실내 판은 모델이 고른 preset — 이름(«카페»)으로 고르지 않는다.
+  const house: PlaceSpec = { type: "house", name: "역 앞 카페", style: "kr-modern", preset: "cafe", variety: "game-a" };
   describe("modern interior seeds", () => {
     it("keeps the same floor plan for a game and room when a fresh tool call has a new salt", () => {
       expect(cityInteriorSeed({ ...house, salt: 17 })).toEqual(cityInteriorSeed({ ...house, salt: 9001 }));
@@ -679,7 +680,7 @@ describe("aiV2CityInteriorSeed", () => {
     });
   });
   describe("new Korean convenience stores", () => {
-    const store: PlaceSpec = { type: "house", name: "편의점", style: "kr-modern" };
+    const store: PlaceSpec = { type: "house", name: "편의점", style: "kr-modern", preset: "konbini" };
     const task = "편의점 실내 맵을 만들어 줘. 진열대랑 계산대, 음료 냉장고가 있게 해 줘.";
 
     it("stocks compact walkable aisles while different games can mirror the plan", () => {
@@ -777,7 +778,7 @@ describe("aiV2CombatChecks", () => {
       map.encounterTable = [{ troopId: "troop_slime", weight: 1 }];
       map.encounterRate = 25;
       expect(combatLines(before, after, WHOLE).some((p) => p.startsWith("[게임 검사 조우]"))).toBe(true);
-      expect(combatLines(before, after, `${WHOLE} 숲에서는 랜덤으로 몬스터가 나와.`).some((p) => p.startsWith("[게임 검사 조우]"))).toBe(false);
+      expect(combatLines(before, after, `${WHOLE} 숲에서는 랜덤으로 몬스터가 나와.`, new Set(["random_encounters"] as const)).some((p) => p.startsWith("[게임 검사 조우]"))).toBe(false);
     });
 
     it("leaves small non-combat edits alone", () => {
@@ -785,17 +786,11 @@ describe("aiV2CombatChecks", () => {
       expect(combatLines(after, structuredClone(after), "촌장 대사를 바꿔 줘")).toEqual([]);
     });
 
-    it("set_encounter_table defaults to off when the request has no encounter words", async () => {
-      const seen: unknown[] = [];
-      const tool: PiToolShape = { name: "set_encounter_table", label: "", description: "", parameters: {}, async execute(_id, params) { seen.push(params); return { content: [{ type: "text", text: "{}" }] }; } };
-      const [quiet] = withEncountersOnlyWhenAsked([tool], WHOLE);
-      await quiet!.execute("1", { mapId: "m", entries: [] });
-      expect((seen[0] as { encounterRate?: number }).encounterRate).toBe(0);
-      await quiet!.execute("2", { mapId: "m", entries: [], encounterRate: 8 });
-      expect((seen[1] as { encounterRate?: number }).encounterRate).toBe(8);
-      const [asked] = withEncountersOnlyWhenAsked([tool], "동굴에서 랜덤 인카운터가 나오게");
-      await asked!.execute("3", { mapId: "m", entries: [] });
-      expect((seen[2] as { encounterRate?: number }).encounterRate).toBeUndefined();
+    it("set_encounter_table and make_hunting_ground take encounterRate as a required field — no request words decide it", () => {
+      const tool = (name: string): PiToolShape => ({ name, label: "", description: "", parameters: { type: "object", properties: { mapId: { type: "string" }, encounterRate: { type: "integer" } }, required: ["mapId"] }, async execute() { return { content: [{ type: "text", text: "{}" }] }; } });
+      const [table, hunt, other] = withEncounterRateRequired([tool("set_encounter_table"), tool("make_hunting_ground"), tool("place_field_enemy")]);
+      for (const t of [table!, hunt!]) expect((t.parameters as { required: string[] }).required).toEqual(["mapId", "encounterRate"]);
+      expect((other!.parameters as { required: string[] }).required).toEqual(["mapId"]);
     });
 
     it("steps per encounter follows the runtime accumulator", () => {

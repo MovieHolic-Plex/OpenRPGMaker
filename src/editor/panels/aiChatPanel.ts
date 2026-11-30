@@ -139,6 +139,8 @@ import { classifyPlainPiTurn, clarifyFollowUpText, selectedEventFact } from "@/a
 import { applyMonsterIntentStart, needsMonsterKitStart } from "@/project/genrePresets";
 import { resolveContextWindow } from "@/ai/contextCompaction";
 import { modelForRole } from "@/ai/modelRoles";
+import { primeSharedEntryDigests } from "@/project/persistence/core/contentDigest";
+import { yieldToTask } from "@/util/yieldToTask";
 import { warmHeavyWire } from "@/ai/piAgent/heavyWire";
 import { warmApplyCaches } from "@/editor/tools/applyChangesetToStore";
 import { createTurnTiming, type TurnTimingRecorder } from "@/ai/turnTiming";
@@ -769,10 +771,14 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       warmHeavyWire(() => store.getCurrent(), (run) => schedule(() => { if (!disposed) run(); }));
       // 첫 체크포인트 적용의 왕복 검사·적용 권위 요약도 처음 한 번은 문서 전체를 훑는다 — 같은 한가한 틈에 미리 한다.
       // 지연 번들 타일셋(bundledTilesetDiff.ts)이 남았으면 건너뛴다 — 문서 전체 요약은 모든 정의를 읽고 되돌린다. 첫 턴이 한다.
+      // 타일셋·업로드 자산 항목 요약은 먼저 양보하며 만든다 — 한가한 틈 하나가 그 요약(새 프로젝트 기본 자료만 약 1.5s)을 통째로 하면 입력 중에 멈췄다.
       schedule(() => {
         if (disposed) return;
         const project = store.getCurrent();
-        if (pendingLazyBundledTilesetIds(project.tilesets).length === 0) warmApplyCaches(project);
+        if (pendingLazyBundledTilesetIds(project.tilesets).length !== 0) return;
+        void primeSharedEntryDigests(project, yieldToTask, () => disposed).then(() => {
+          if (!disposed && store.getCurrent() === project) warmApplyCaches(project);
+        }, () => undefined);
       });
     });
   };

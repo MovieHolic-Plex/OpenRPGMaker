@@ -17,8 +17,7 @@ import type { Project } from "@/project/types";
 import type { PiAssistantV2Env } from "../shared/env";
 import { V2_TOOL_EN, type ToolTextEn } from "./toolTextEn";
 import { classifyRequest, describeIntent } from "../request/intent";
-import { HIGH_ONLY_OPENING_TOOLS, resolveOpeningPolicy } from "../request/openingPolicy";
-import { getOhMyPiProvider } from "@/ai/ohMyPiProviders";
+import { resolveOpeningPolicy } from "../request/openingPolicy";
 import { PLACE_BUILD_VERBS } from "../prompt/placeSpecs";
 import { composedWorldFor, gameVariation } from "../request/world";
 import { leanPromptFor } from "../request/readers";
@@ -227,7 +226,7 @@ const BEODEUL_ONLY_TOOLS: ReadonlySet<string> = new Set(["author_forest_route"])
 const SMALL_TOOL_CHARS = 34_000;
 const FAST_REGION_TOOL_CHARS = 58_000;
 const REGION_RECIPE_UP_FRONT: readonly string[] = [
-  "build_region_place", "set_shop_stock", "build_hand_interior_room", "list_spatial_designs", "stamp_object",
+  "build_region_place", "create_transfer_pair", "set_shop_stock", "build_hand_interior_room", "list_spatial_designs", "stamp_object",
   "place_npc", "add_people", "get_database_records", "inspect", "ask_user",
 ];
 const REGION_DIRECT_UP_FRONT: readonly string[] = [
@@ -238,33 +237,6 @@ const REGION_DIRECT_UP_FRONT: readonly string[] = [
 function parseArchetypeRecommendedTools(task: string): string[] {
   const m = /\(권장 도구:\s*([^)\n]+)\)/u.exec(task);
   return m ? m[1]!.split(",").map((s) => s.trim()).filter(Boolean) : [];
-}
-/** 드래그 선택 영역 자유 지시의 JRPG 핵심 의도 도구 — load_tools 왕복 0회로 첫 턴부터 바로 쓸 수 있게 앞순위로 싣는다. */
-function regionIntentTools(task: string): string[] {
-  const out: string[] = [];
-  if (/숲|마을|밭|논|연못|호수|수풀/u.test(task)) out.push("fill_region_wfc");
-  if (/집|주택|민가|오두막|살림집|건물|가게|상점|여관|주점|대장간|교회|성당|빵집|약방|카페|저택|실내|house|building|cottage|cabin|interior/iu.test(task)) {
-    out.push("build_region_place", "build_hand_interior_room", "create_transfer_pair", "set_map_door");
-  }
-  if (/퀘스트|의뢰|부탁|심부름|토벌|quest/iu.test(task)) {
-    out.push("create_quest", "declare_story_flag", "place_npc", "upsert_event");
-  }
-  if (/상자|보물|아이템|장비|무기|방패|갑옷|포션|회복약|상점|팔게|chest|loot|weapon|armor|item|shop/iu.test(task)) {
-    out.push("place_chest", "upsert_equipment", "upsert_item", "set_shop_stock");
-  }
-  if (/몬스터|슬라임|고블린|적\b|사냥터|전투|보스|무리|조우|밸런스|monster|enemy|troop|hunt|boss|battle/iu.test(task)) {
-    out.push("make_hunting_ground", "place_field_enemy", "place_battle_blocker", "upsert_enemy", "upsert_troop", "simulate_battle", "upsert_event");
-  }
-  if (/엔딩|결말|클리어|평화|타이틀|제목|ending|clear|title/iu.test(task)) {
-    out.push("define_ending", "list_endings", "set_title_screen", "upsert_event");
-  }
-  if (/시작\s*(?:지점|위치|곳|장소)|소지품|초기\s*(?:골드|돈|아이템)|동료|합류|영입|파티|start|companion|ally|party/iu.test(task)) {
-    out.push("set_start_position", "set_session_start", "add_companion", "upsert_actor", "set_party");
-  }
-  if (/레버|퍼즐|기믹|스위치|발판|자물쇠|암호|비밀|함정|세이브|저장|문\s*(?:열|잠|연결)|이동|lever|puzzle|save|trap|door/iu.test(task)) {
-    out.push("author_map_puzzle", "list_puzzle_presets", "place_trap", "place_savepoint", "lock_door", "create_transfer_pair");
-  }
-  return out;
 }
 /** 앞(급한 것)부터 상한 안에 드는 도구 이름 — 안 드는 것은 건너뛰고 필요할 때 싣는다. */
 function withinSmallBudget(ordered: readonly PiToolShape[], maxChars = SMALL_TOOL_CHARS): Set<string> {
@@ -286,37 +258,29 @@ export function exposeV2Tools(env: PiAssistantV2Env, allTools: readonly PiToolSh
   const task = String(env.request.task ?? "");
   // 이 요청을 어떻게 갈랐는지 실행 기록에 한 줄 남긴다 — 지시문·도구·검사가 모두 이 분류를 읽는다.
   const intent = classifyRequest(task, env.ctx.project);
-  const openingPolicy = resolveOpeningPolicy({
-    model: env.modelId ?? (env.request.model?.trim() || (env.request.provider ? getOhMyPiProvider(env.request.provider)?.defaultModel : undefined)),
-    canGenerateImages: env.canGenerateImages ?? Boolean(env.generateImage),
-  });
+  const openingPolicy = resolveOpeningPolicy({ canGenerateImages: env.canGenerateImages ?? Boolean(env.generateImage) });
   env.emit({
     type: "execution_status",
     name: "v2.request.intent",
     ok: true,
-    summary: `요청 분류: ${describeIntent(intent)} · 오프닝 ${openingPolicy.tier}${openingPolicy.canGenerateImages ? " (+CG)" : " (무생성)"}`,
-    data: { scope: intent.scope, wholeGame: intent.wholeGame, why: intent.why, openingTier: openingPolicy.tier, canGenerateImages: openingPolicy.canGenerateImages },
+    summary: `요청 분류: ${describeIntent(intent)} · 오프닝${openingPolicy.canGenerateImages ? " (+CG)" : " (무생성)"}`,
+    data: { scope: intent.scope, wholeGame: intent.wholeGame, why: intent.why, canGenerateImages: openingPolicy.canGenerateImages },
   });
   const lazyOn = intent.tools.game && !intent.audio.musicOnly;
   // 장소를 짓지 않는 요청(readers.leanPromptFor)이면 장소 짓기 동사도 필요할 때 싣는다 — 지시문의 장소 카드와 함께 빠진다.
   // 구성기 세계의 게임(world.ts)도 같다 — 장소는 build_places 가 짓는다. 버들항 전용 숲길 도구는 그 세계에 싣지 않는다(다른 칩셋 맵이 섞인다).
   const composedWorld = composedWorldFor(env.ctx.project, env.request.projectKey ? String(env.request.projectKey) : undefined, task);
   if (composedWorld) tools = tools.filter((t) => !BEODEUL_ONLY_TOOLS.has(t.name));
-  // 오프닝 모델 등급·이미지 생성 유무에 맞춘 도구 걸러내기:
-  // - medium 등급: 다중 레이어 애니메틱 연출 도구는 기본 노출/추천에서 빼서 엔진 무대·단순 map-view·그림책 경로에 집중시킨다.
-  // - 이미지 생성 불가(오프닝 단독 요청): generate_art 를 노출에서 빼서 로그인 오류 헛시도를 차단한다.
-  const hideForOpeningPolicy = (name: string): boolean =>
-    (!openingPolicy.allowAnimaticDirecting && HIGH_ONLY_OPENING_TOOLS.has(name))
-    || (!openingPolicy.canGenerateImages && !intent.wholeGame && name === "generate_art");
+  // 이미지 생성 불가(오프닝 단독 요청): generate_art 를 노출에서 빼서 로그인 오류 헛시도를 차단한다. 모델 이름으로 도구를 가르지 않는다(2026-11-30).
+  const hideForOpeningPolicy = (name: string): boolean => !openingPolicy.canGenerateImages && !intent.wholeGame && name === "generate_art";
   const lean = leanPromptFor(env.ctx.project, task);
   const fastRegion = fastApplyTurn(task, env.ctx.project);
   const placeLazy = lean || composedWorld || fastRegion;
-  // 선택 영역 직행 턴: load_tools + call_tool 왕복을 없애기 위해 권장 도구·영역 시공 도구를 처음부터 바로 싣고 전체 맵 재작성 동사(make_place·write_blueprint)는 뒤로 뺀다.
+  // 선택 영역 직행 턴: 권장 도구(구조화된 «(권장 도구: …)» 표지)·고정 영역 묶음을 처음부터 싣고 — 요청 낱말로 도구를 고르지 않는다(나머지는 load_tools) — 전체 맵 재작성 동사(make_place·write_blueprint)는 뒤로 뺀다.
   const regionNames = fastRegion
     ? [...new Set([
       ...parseArchetypeRecommendedTools(task),
       ...(task.includes(REGION_PLACE_NOTE_MARK) ? REGION_RECIPE_UP_FRONT : []),
-      ...regionIntentTools(task),
       ...intent.smallTools,
       ...(task.includes(REGION_PLACE_NOTE_MARK) ? [] : REGION_DIRECT_UP_FRONT),
     ])]

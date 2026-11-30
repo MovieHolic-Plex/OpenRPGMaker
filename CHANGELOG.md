@@ -6,6 +6,64 @@
 
 <!-- releases -->
 
+## 0.474.0 — 2026-11-30
+
+### 주요 변경
+
+- **assets** — add paired faces, busts & full portraits for Wizarding 1–5 (35/35) and ScarloxyPeople Batch 2 (+29 → 56/94) (#5556) (`23f26cb`)
+
+### 기능
+
+- **assets** — add paired faces, busts & full portraits for Wizarding 1–5 (35/35) and ScarloxyPeople Batch 2 (+29 → 56/94) (#5556) (`23f26cb`)
+
+## 0.473.0 — 2026-11-30
+
+### 주요 변경
+
+- **monster** — add 22 verified JRPG 5x4 battle motion sheets (38 -> 60 base roster) (#5576) (`599bc80`)
+- **ci,release** — app-update-e2e 고속화·중복 PR 런 차단 및 bake:demos 캐시 키 단일 패스화 (#5573) (`8f191e2`)
+
+### 기능
+
+- **monster** — add 22 verified JRPG 5x4 battle motion sheets (38 -> 60 base roster) (#5576) (`599bc80`)
+
+### 성능
+
+- **ci,release** — app-update-e2e 고속화·중복 PR 런 차단 및 bake:demos 캐시 키 단일 패스화 (#5573) (`8f191e2`)
+
+<details>
+<summary>개발</summary>
+
+### 문서
+
+- **openwiki** — prune obsolete pages, merge duplicates, fix mojibake and stale facts (#5569) (`0f9d08d`)
+
+</details>
+
+## 0.472.0 — 2026-11-30
+
+### 주요 변경
+
+- **ai-v2** — 장소 화풍·판을 모델이 고르는 style·preset 으로 — 낱말 정규식 고르기 걷어냄 (#5563) (`0453d1b`)
+- **ai** — 조수 보내기 순간 멈춤 — 첫 전송의 요약·해시를 양보하며 한다 (#5567) (`79ccae1`)
+
+### 기능
+
+- **ai-v2** — 장소 화풍·판을 모델이 고르는 style·preset 으로 — 낱말 정규식 고르기 걷어냄 (#5563) (`0453d1b`)
+
+### 수정
+
+- **ai** — 조수 보내기 순간 멈춤 — 첫 전송의 요약·해시를 양보하며 한다 (#5567) (`79ccae1`)
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **ai-v2** — drop override wrappers and forcing loops (harness removal 2) (#5568) (`21cfde8`)
+
+</details>
+
 ## 0.471.0 — 2026-11-30
 
 ### 주요 변경

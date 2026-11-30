@@ -154,3 +154,59 @@ export function sha256HexTextSync(value: string): string {
 
 /** Synchronous byte digest for transactional tool mutations. */
 export function sha256HexBytesSync(bytes: Uint8Array): string { return sha256Fallback(bytes); }
+
+/**
+ * 이어 붙인 글(pieces.join(""))의 SHA-256 을 조각째로 흘려 계산한다 — 글 전체를 잇거나 UTF-8 배열로 만들지 않고,
+ * 쉬지 않고 `budgetMs` 를 넘게 일했으면 `yieldNow` 로 이벤트 루프에 양보한다. 결과는 `sha256HexText(pieces.join(""))` 와 같다.
+ * 조각 경계에서 서로게이트 쌍이 갈리면 한 단위를 다음 창으로 넘긴다(잇고 나서 인코딩한 것과 같은 바이트).
+ *
+ * 왜(2026-11-30 실측, 빈 새 프로젝트 + 마을 6개 · 91MB): 조수 첫 전송의 무거운 키 해시가 타일셋 글 7천만 자를 한 번에 잇고
+ * (약 0.4s) UTF-8 로 바꾸고(약 0.5s) crypto.subtle 에 복사(약 0.3s)하느라 메인 스레드를 한 덩어리로 세웠다.
+ */
+export async function sha256HexPiecesSliced(
+  pieces: Iterable<string>,
+  yieldNow: () => Promise<void>,
+  budgetMs = 12,
+): Promise<{ readonly hex: string; readonly length: number }> {
+  const hasher = new Sha256();
+  const encoder = new TextEncoder();
+  const buffer = new Uint8Array(TEXT_WINDOW * 3 + 3);
+  const now = () => (typeof performance !== "undefined" ? performance.now() : Date.now());
+  let sliceStart = now();
+  let length = 0;
+  let carry = "";
+  const iterator = pieces[Symbol.iterator]();
+  const isHighSurrogate = (code: number) => code >= 0xd800 && code <= 0xdbff;
+  for (;;) {
+    if (now() - sliceStart >= budgetMs) {
+      await yieldNow();
+      sliceStart = now();
+    }
+    const next = iterator.next();
+    if (next.done) break;
+    let text = carry ? carry + next.value : next.value;
+    length += next.value.length;
+    carry = "";
+    // 조각이 서로게이트 앞 반쪽으로 끝나면 그 한 단위는 다음 조각과 함께 인코딩한다.
+    if (text.length > 0 && isHighSurrogate(text.charCodeAt(text.length - 1))) {
+      carry = text.slice(-1);
+      text = text.slice(0, -1);
+    }
+    for (let start = 0; start < text.length;) {
+      let end = Math.min(start + TEXT_WINDOW, text.length);
+      if (end < text.length && isHighSurrogate(text.charCodeAt(end - 1))) end -= 1;
+      const { written } = encoder.encodeInto(start === 0 && end === text.length ? text : text.slice(start, end), buffer);
+      hasher.update(buffer, written);
+      start = end;
+      if (start < text.length && now() - sliceStart >= budgetMs) {
+        await yieldNow();
+        sliceStart = now();
+      }
+    }
+  }
+  if (carry) {
+    const { written } = encoder.encodeInto(carry, buffer);
+    hasher.update(buffer, written);
+  }
+  return { hex: hasher.digestHex(), length };
+}

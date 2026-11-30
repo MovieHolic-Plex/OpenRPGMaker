@@ -42,22 +42,14 @@ npm run harness -- <id> <단계> [옵션]    # src/harnesses/<id>/node/cli.ts �
 
 ## 하네스 목록
 
-- [game-concepts](game-concepts.md) — 새 게임 피드의 공식 컨셉 카드·도트 썸네일·사람 받기/버리기·스토어 게시
-- [interview-scene-bank](interview-scene-bank.md) — 새 게임 인터뷰 1,457개 누적 선택 배경의 생성 요청·원본 도트 관문·해시 시각 판정·합격작 배포
+등록된 **27개** 하네스의 정본 목록과 범위·시드·단계는 생성 파일 `src/harnesses/INDEX.md`(`npm run harness -- list`)를 따른다.
 
-- [worldmap-icons](worldmap-icons.md) — 월드맵 아이콘 검수·사람 선택·현재 해시 확인·공용 시트 굽기
-
-- [monster-collect-species](monster-collect-species.md) — 몬스터 수집(포켓몬류) 종 앞·뒤 전투 스프라이트
-- [jp-city](jp-city.md) — 일본 도시 칩셋(jp_city · modern3) 주택가·역·공원·신사 그림 후보
-- [joseon-baram](joseon-baram.md) — 조선(바람의나라풍) 칩셋 joseon_baram 조각 관문·판정·지도 관문·재굽기·16구역 적대 검수 (기존 도구를 한 입구로)
-- [murim-chipset](murim-chipset.md) — 무림(중국 무협) 칩셋 murim_wuxia 조각 후보(코드 손 도트)·잠긴 팔레트·기계 관문·고르기 시트·사람 pick(해시에 묶임)
-
-- [dungeon-chipset](dungeon-chipset.md) — 공용 던전·동굴 칩셋(beodeul_dungeon · 버들항과 같은 oprn-atlas 계열) 손 도트 후보·관문·사람 고르기
-- [pokemon-character-casting](pokemon-character-casting.md) — native NPC 후보의 사용자 Allow/Deny·SQLite 판정·현재 승인에 묶인 출력과 공용 등록.
-- [cast-portrait](cast-portrait.md) — 대사 흉상을 기존 캐스트와 같은 경로·규격으로: 프로젝트별 캐스트 규격·축소 금지·기계 검사·캐스트 줄과 실제 대사창·눈가림 「같은 작가?」 판정·사람 선택(해시)
-- [battle-backdrop](battle-backdrop.md) — 전투가 벌어지는 맵 캡처를 참고로 생성형 측면 전투 배경 → 맵 팔레트 320×180 도트화 → 기계 검사·판정 → 사람 선택(해시) → 트룹·맵에 설치. 조수 도구 generate_battle_backdrop
-- [interactive-props](interactive-props.md) — 시대별 상호작용 오브젝트 100종 멀티프레임 PNG 스트립 시드·기계 관문·GIF 검수 시트·해시 승인·런타임 카탈로그 굽기 (`fx:prop:<id>`)
-
+- [assistant-capability](assistant-capability.md) · [battle-backdrop](battle-backdrop.md) · [battle-trainer-sprites](battle-trainer-sprites.md) · [beodeul-architecture](beodeul-architecture.md) · [beodeul-building-review](beodeul-building-review.md)
+- [building-kit](building-kit.md) · [cast-portrait](cast-portrait.md) · [charset-actor](charset-actor.md) · [dungeon-chipset](dungeon-chipset.md) · [game-concepts](game-concepts.md)
+- [interactive-props](interactive-props.md) · [interior-props](interior-props.md) · [interview-scene-bank](interview-scene-bank.md) · [joseon-baram](joseon-baram.md) · [jp-city](jp-city.md)
+- [map-objects](map-objects.md) · [modern-chipset](modern-chipset.md) · [monster-collect-species](monster-collect-species.md) · [murim-chipset](murim-chipset.md) · [object-gate](object-gate.md)
+- [object-gen-v2](object-gen-v2.md) · [pokemon-character-casting](pokemon-character-casting.md) · [pokemon-character-motion](pokemon-character-motion.md) · [romance-scene](romance-scene.md) · [space-craft](space-craft.md)
+- [super-harness](super-harness.md) · [worldmap-icons](worldmap-icons.md)
 
 ## 다른 실행기와 공유하는 하네스 목록
 
@@ -66,5 +58,4 @@ Python 슈퍼하네스의 기획·재료 조사·그림 준비 작업도 이 목
 장르 scope, 시드, 문서, 단계, native 진입점과 실제 workshop 로더 존재 여부를 보존하고
 실행 함수나 정규화 코드를 JSON에 직렬화하지 않는다. 별도 수동 목록을 만들지 않는다.
 `entrypoints.cli=true`는 감독 실행·사용자 결정·공용 등록·프로젝트 설치 어댑터가 모두 있다는 뜻이 아니다.
-전체 제작의 연결 계약과 현재 구현 범위는
-`docs/superpowers/specs/2026-10-05-unified-harness-production.md`를 따른다.
+통합 운영 계약과 현재 연결 범위는 [super-harness-integration.md](super-harness-integration.md)를 따른다.

@@ -26,11 +26,10 @@ Both conditions must hold:
 1. `project.system.actionCombat.enabled === true`
 2. `map.actionCombat === true`
 
-If either condition is falsy, field-spawn contact routes to standard turn-based battles via `runFieldSpawnEventBattle` in `src/player/playSceneFieldSpawns.ts`. When both are true, contact enters real-time action combat in `src/player/playSceneActionCombat.ts`, and random encounters on that map are suppressed (`test/actionEncounterGuard.test.ts`).
+If either condition is falsy, field-spawn contact routes to standard turn-based battles via `runFieldSpawnEventBattle` in `src/player/playSceneFieldSpawns.ts`. When both are true, contact enters real-time action combat in `src/player/playSceneActionCombat.ts`, and random encounters on that map are suppressed (`test/battleActionSuite.test.ts`).
 
-The shipped action maps are:
+The shipped action map is:
 - `map_mine_1f` in the farming demo project (`createFarmingDemoProject` in `src/project/defaults/defaultProject.ts`), spawning `troop_bat_swarm` and `troop_golem_guard`.
-- `map_mine_1f` (`ACTION_DEMO_MAP_ID`) in `createActionCombatDemoProject` (`src/project/defaults/actionCombatDemoProject.ts`, persisted under project id `rpg-zzu-action-demo`).
 
 ## Architecture and pure rule modules
 
@@ -170,7 +169,7 @@ Action combat is no longer player-centric. Combatants carry a faction, and each 
 
 Authored stance is read-only at runtime. Live changes ride the sparse overlay `PlaySession.factionStanceOverrides`, owned by `src/project/factionRuntime.ts`: keys are `JSON.stringify([from, to])` pairs (a separator inside an id cannot collide, and the save stays human-readable), values are continuous and clamped to `-2..2` so a 0.25 reputation step is not rounded away, and `effectiveFactionStance` reads the overlay over the resolved table while still taking `Math.min` of both directions. `setEffectiveFactionStance` / `adjustEffectiveFactionStance` back the `changeFactionStance` event command (`=` sets, `+=` / `-=` accumulate through the current effective value); `applyPlayerKillReputation` cools the defeated faction plus its friends toward the player and warms its enemies by the same weight when `factions.playerKillReputation` is authored. The scene shares one overlay object (`playSceneActionCombat.ts` assigns `scene.session.factionStanceOverrides ??= {}`), so a mid-fight change re-targets existing NPCs on the next retarget tick.
 
-Persistence is split by what each boundary knows. `createSaveSnapshot` writes the overlay only when it is non-empty, so old saves and projects without factions stay byte-identical. The shared slot/autosave wire parser (`parseSessionRecord`) calls `parseFactionStanceOverrides` **without** a table because it has no `Project` yet, so it validates key/value shape only — the same reason calendar normalization waits for `applySaveSnapshot`. `applySaveSnapshot(project, snapshot)` then passes `resolveFactionTable(project.factions)`, and any key naming a faction that no longer exists is dropped: otherwise stale pairs accumulate through every later save, and every lookup would alias them into the reserved `enemy` slot through the unknown-id fallback, quietly shifting the player's standing with real enemies. Reusing a deleted faction's id inherits its overlay on purpose. Id is identity for session state, exactly as it already is for `killedFieldSpawns` and `switches`; if you want a clean slate, use a new id. Contract: `test/factionRuntimePersistence.test.ts`.
+Persistence is split by what each boundary knows. `createSaveSnapshot` writes the overlay only when it is non-empty, so old saves and projects without factions stay byte-identical. The shared slot/autosave wire parser (`parseSessionRecord`) calls `parseFactionStanceOverrides` **without** a table because it has no `Project` yet, so it validates key/value shape only — the same reason calendar normalization waits for `applySaveSnapshot`. `applySaveSnapshot(project, snapshot)` then passes `resolveFactionTable(project.factions)`, and any key naming a faction that no longer exists is dropped: otherwise stale pairs accumulate through every later save, and every lookup would alias them into the reserved `enemy` slot through the unknown-id fallback, quietly shifting the player's standing with real enemies. reusing a deleted faction's id inherits its overlay on purpose. Id is identity for session state, exactly as it already is for `killedFieldSpawns` and `switches`; if you want a clean slate, use a new id. Contract: `test/battleActionSuite.test.ts`.
 
 ### Pure rule module
 
@@ -208,7 +207,7 @@ There is no new budget system. Field spawns already cap concurrency with `maxAli
 
 `src/editor/actionCombatRuntimeProbe.ts` exports
 `runActionCombatTest(project, { mapId, signal?, timeoutMs? })`.
-It copies the project and opens a separate `export-player/player.html` iframe,
+It copies the project and opens a separate built player (`player.html`) iframe,
 with the exported store shim and explicit `qaInstrumentation` boot capability.
 It never enters editor play mode, writes authored content, or treats the
 turn-based `sceneTestRunner` contact simulation as action evidence.
@@ -262,7 +261,7 @@ runner does not expose this async receipt transport. It starts a private
 Vite server on **45973**, tests the existing authored action demo on
 `map_mine_1f`, and writes
 `verify-shots/runtime-qa/action-rpg/{SUMMARY.md,receipt.json,player-proof.png}`.
-Read `SUMMARY.md` first. No LegacyDb or project-content writes are made.
+Read `SUMMARY.md` first. No SQLite or project-content writes are made.
 The scenario uses a blank host and the real `/export-player/` deployment from
 `devPlayerBundlesPlugin`, without browser request routing. The plugin builds the
 player and standalone bundles on first access; `npm run build:player` is the
@@ -270,37 +269,13 @@ production player build command. Only the private probe boot resolves public
 game resources against the parent editor directory: normal exported games still
 resolve assets inside their own deployment directory.
 
-### Pure rule unit tests
-- `test/actionAttackWindow.test.ts`: Attack buffering lifetime and single-fire timing.
-- `test/actionCombatMath.test.ts`: Damage formulas and variance injection.
-- `test/actionCombatConfig.test.ts`: System config and map opt-in gating.
-- `test/actionContactDamage.test.ts`: Closing motion requirement for contact hits.
-- `test/actionDodge.test.ts`: Stamina expenditure and i-frame windows.
-- `test/actionGuard.test.ts`: Damage reduction clamping and continuous stamina drain.
-- `test/actionHitbox.test.ts` & `test/actionHitboxOverlap.test.ts`: Swing geometry and sub-tile overlap.
-- `test/actionHitstop.test.ts`: Hitstop delta consumption.
-- `test/actionKiting.test.ts`: Ranged enemy retreat/hold/advance decisions.
-- `test/actionKnockback.test.ts`: Grid displacement, resistance rolls, and obstacle blocking.
-- `test/actionSkillSlots.test.ts`: Action skill slot resolution and cycling.
-- `test/actionStagger.test.ts`: Windup cancellation and post-stagger recovery cooldowns.
-- `test/actionCombatMpCost.test.ts`: Skill MP and ammo costs.
-- `test/actionEnemyAuthoring.test.ts`: Schema normalization for enemy profiles.
-- `test/actionCombatEditorFields.test.ts`: Database editor fields and clamps.
-- `test/actionEncounterGuard.test.ts`: Random encounter suppression on action maps.
-- `test/actionSurvival.test.ts`: Zombie grouping, kill persistence, and spawn limits.
-- `test/actionSimulate.test.ts` & `test/actionSimulateSharedRules.test.ts`: Headless simulation using shared rule modules.
-- `test/actionDemoProject.test.ts`: Action demo project schema and wiring.
-- `test/actionTools.test.ts`: AI tools for configuring action combat and enemies.
-- `test/factionStance.test.ts`: stance matrix defaults, `Math.min` symmetrization, aggression gating, unknown-id fallback, reserved-faction override, `protectedFromNpcs`, normalization drops, and a serialize/deserialize roundtrip that does not bump the schema version.
-- `test/factionTargeting.test.ts`: nearest-hostile selection, candidate-order independence with id tiebreak, aggro range gate, own-faction and self exclusion, all four aggression levels, retaliation latch precedence and fallback, NPC damage and protection floor, plus a 40-tick order-independence check.
-- `test/factionNpcCombat.test.ts`: scene-level integration on a stubbed Phaser surface — faction precedence (spawn > record > reserved), hostile factions killing each other with the player away, no gold/exp/kill-persistence from NPC kills, neutral factions never engaging, a protected faction surviving at 1 HP, no contact damage from an enemy engaged elsewhere, and the legacy path where a hostile enemy still attacks the player.
-- `test/factionRuntime.test.ts`: overlay absence matching authored behaviour, ordered-pair keys, absolute/delta clamping with fractional reputation preserved, more-hostile resolution for asymmetric loaded overlays, and player-kill reputation spreading to allies and enemies.
-- `test/factionRuntimePersistence.test.ts`: overlay roundtrip through the known-field parser, overlay keys dropped for deleted factions, deliberate inheritance on id reuse, legacy snapshots without the field, and an existing NPC target flipping after the shared overlay changes.
+### Pure rule and faction unit tests
+- `test/battleActionSuite.test.ts`: Consolidated action-combat and faction suite covering attack buffering, combat math, config/map opt-in, closing contact damage, dodge i-frames, guard reduction/drain, swing hitbox & sub-tile overlap, hitstop, kiting, knockback, skill slots, stagger, MP/ammo costs, enemy/editor authoring clamps, encounter suppression, survival/kill persistence, headless simulation, AI action tools, faction stance/targeting, runtime stance overlays, and save-slot persistence.
+- `test/factionNpcCombat.test.ts`: Scene-level integration on a stubbed Phaser surface (faction precedence, NPC-vs-NPC combat, no player rewards/kill persistence on NPC kills, neutral/protected factions, player-only contact damage).
 
 ### E2E browser specifications
 - `test/e2e/action-combat.spec.ts`: Full real-time attack, dodge, guard, and enemy response in browser player.
 - `test/e2e/action-survival.spec.ts`: Survival mechanics, stamina depletion, and persistent kills.
-- `test/e2e/_verify-action-demo.spec.ts`: End-to-end demo validation.
 
 ## Feature16 field skill profiles (2026-09-21)
 
@@ -349,7 +324,7 @@ ignored. No project-service content writes are part of these checks.
 - **전술 격자 전투** 명령 `tacticsBattle {troopId, width?=8, height?=6, canLose?, victoryBranch?, defeatBranch?}` — 파티와 적 그룹을 격자 양 끝에 세우고
   이동력 안 이동 + 인접 공격을 번갈아 하다 한쪽이 전멸하면 끝난다. 결과는 `session.battleResult` 와 분기로 이어지고 canLose=false 에 지면 게임 오버.
   `src/player/tacticsBattle.ts`(규칙) · `tacticsBattleOverlay.ts`(키보드 UI) · `playSceneTactics.ts`.
-- 테스트: `test/mgL8SideView.test.ts`, `mgL8ActionAllies`, `mgL8TacticsBattle`, `test/commandContracts/tacticsBattle.contract.test.ts`. QA: `scripts/qa/runtime/mg-l8-modes.scenario.mjs`.
+- 테스트: `test/battleActionSuite.test.ts` (옆보기·동료 AI·전술 격자 전투 계약 포함). QA: `scripts/qa/runtime/mg-l8-modes.scenario.mjs`.
 
 ## 지형 높이 게임 규칙 (2026-10-03)
 

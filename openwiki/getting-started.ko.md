@@ -15,7 +15,7 @@ README 에서 옮긴 자세한 안내입니다. 소개와 4개 언어 요약은 
    **아직 없는 새 폴더의 전체 경로**를 입력하세요(예: `/Users/이름/Documents/my-rpg`). 이 폴더에 프로젝트가 만들어집니다.
    - `~/Documents/...`처럼 `~`로 쓰면 홈 폴더로 풀리지 않고, 저장소 안에 `~`라는 폴더가 생깁니다.
    - 이미 있는 일반 폴더는 덮어쓰지 않고 거절합니다(`PROJECT_MISSING`).
-   - 정한 폴더는 `.oprn-local.json`에 기록되어 다음부터는 묻지 않습니다.
+   - 정한 폴더는 로컬 설정 파일(.oprn-local.json)에 기록되어 다음부터는 묻지 않습니다.
 4. **기다립니다.** 실행할 때마다 앱을 다시 빌드하므로 1분 이상 걸릴 수 있습니다. 끝나면 브라우저에 `http://127.0.0.1:9999`가 열립니다.
    처음 화면은 몇 초간 비어 있을 수 있습니다. 잠시 기다리세요.
 5. **터미널 창은 열어 두세요.** 닫으면 앱도 꺼집니다. 끝낼 때는 터미널에서 `Ctrl-C`를 누릅니다.
@@ -46,7 +46,7 @@ README 에서 옮긴 자세한 안내입니다. 소개와 4개 언어 요약은 
 node scripts/oprn-store.mjs restore /전체/경로/backups/백업폴더 --out /전체/경로/새복구폴더
 ```
 
-복구에는 프로젝트 DB와 백업에 속한 `assets/`가 함께 필요합니다. 손상되거나 소재가 빠진 백업은 복구를 중단합니다. 앱에서는 ‘열기’로 새 복구 폴더를 선택하고, 개인 브라우저 실행기는 `.oprn-local.json`의 `projectDir`를 새 경로로 지정한 뒤 다시 실행하세요.
+복구에는 프로젝트 DB와 백업에 속한 `assets/`가 함께 필요합니다. 손상되거나 소재가 빠진 백업은 복구를 중단합니다. 앱에서는 ‘열기’로 새 복구 폴더를 선택하고, 개인 브라우저 실행기는 로컬 설정 파일(.oprn-local.json)의 `projectDir`를 새 경로로 지정한 뒤 다시 실행하세요.
 
 ### 막혔을 때
 
@@ -57,7 +57,7 @@ node scripts/oprn-store.mjs restore /전체/경로/backups/백업폴더 --out /�
 | `NODE_VERSION` | Node.js 24가 아닙니다. 24 LTS를 설치한 뒤 터미널을 새로 여세요. |
 | `PORT_BUSY` | 9999 포트를 이미 쓰는 프로그램이 있습니다. 전에 실행한 터미널이 아직 열려 있는지 확인하세요. |
 | `PROJECT_MISSING` | 이미 있는 폴더인데 OPRN 프로젝트가 아닙니다. 아직 없는 새 폴더 경로를 입력하세요. |
-| 다른 프로젝트 폴더를 쓰고 싶음 | `npm run mac:launch -- --project-dir <폴더 경로>`로 실행하거나, `.oprn-local.json`을 지운 뒤 다시 실행하세요. |
+| 다른 프로젝트 폴더를 쓰고 싶음 | `npm run mac:launch -- --project-dir <폴더 경로>`로 실행하거나, .oprn-local.json을 지운 뒤 다시 실행하세요. |
 
 ## 개발자용 명령
 
@@ -206,7 +206,7 @@ CDN 스트리밍을 계속 쓰거나 새 팩을 제작하는 관리자는 [`open
 npm run dev
 ```
 
-로그인이 없으면 `AI 설정 → Google Gemini → 로그인`이 Antigravity 기기 코드 로그인을 시작합니다. 기본 모델은 `gemini-3.7-flash`입니다.
+로그인이 없으면 `AI 설정 → Google Gemini → 로그인`이 Antigravity 기기 코드 로그인을 시작합니다. 현재 기본 모델은 출하 기본 `gpt-6.2-sol`(Codex)이며, Gemini/API 기본값은 `gemini-4-argon`입니다.
 
 - **DEV / PREVIEW (`npm run dev`, `npm start`)**: vite가 `/auth/*`·`/v1/chat/completions`를 페이지와 같은 오리진에 붙입니다. 브라우저는 `127.0.0.1:17832`를 치지 않습니다 — 그 포트는 oh-my-pi 단독 동반 서비스가 **이 머신 루프백**에서 듣는 주소입니다.
 - **단독 동반 서비스**가 필요할 때만:
@@ -298,9 +298,8 @@ npm run test:node      # node:test. test/**/*.test.mjs 를 탐색해서 실행 (
 
 - `test/interpreter.test.ts` — 이벤트 명령 상태머신
 - `test/migration.test.ts` — v1 저장본을 현재 스키마로 읽고, 직렬화 왕복과 잘못된 파일을 거부
-- `test/defaults.test.ts` / `test/collision.test.ts` — 프로젝트 무결성, 통행 기반 충돌
 - `test/tileActions.m1.test.ts` / `test/eventActions.test.ts` — 페인트/채우기, 명령 경로
-- `test/battleRuntime.test.ts` / `test/battleRuntimeDb.test.ts` — 사이드뷰 전투 런타임
+- `test/battleRuntime.test.ts` — 사이드뷰 전투 런타임
 - `test/eventCommandReorder.test.ts` — 이벤트 명령 드래그 재정렬
 - `test/editorHotkeys.test.ts` — 에디터 단축키
 

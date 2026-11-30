@@ -66,9 +66,22 @@ Bind actual tokens to `{slotId,index}` rather than assuming source slot index 0.
 The containing compilation-scope resolver and shared preview/session handoff are
 parent/core dependencies; this lane does not own those modules.
 
-UI acceptance is pending: no canvas/inspector/gesture/browser changes are claimed
-here. The adapter regressions use real controller/compiler/store/history calls,
-not permissive handle mocks or fixture re-instantiation as the action:
-the focused `placedSpace*.test.ts` files, including actual-empty composition
-with the frozen repetition template still present. Evidence is under
-`output/evidence/tile-to-world/placed-space-edit`.
+## Spaces canvas: actual placed members (구 `spatial-space-member-ui.md` 통합)
+
+- The Database Spaces canvas edits one selected composition. Source mode patches `library.spaces`; placed mode reads actual children from `(parentId, parentSlot.slotId, parentSlot.index)` and never from frozen slot recipes or source IDs.
+- **Binding:** Tokens use `[data-testid=spatial-member-<slotId>-<index>]` with opaque `occurrenceId` (deleted indices stay absent; source tokens remain `spatial-slot-<slotId>`). Move/chips/remove/add/quantity go through `previewPlacedSpaceEdit(controller, editAuthoringDraft(...).value, { occurrenceId, compile, edit })` + `retainAuthoringPreview`, where `compile` comes from `spatialAuthoringCompileScope`. Apply is the only adoption. Required and slot recipes stay slot-wide; quantity is persisted capacity (not surviving count); chips edit the selected member only. Drop/Enter adds one fixed member with a fresh opaque slot ID; Clone selects the new occurrence as a bare clone (`초안`).
+- **Geometry:** `SPACE_TILE_PX` (24) is shared by raster scale (`24/16`), token CSS, `tileOf`, keyboard nudge, and named ports. Interior art translates by `-spaceLayout().room` so local `(0,0)` matches the handle grid.
+
+## Placed-place child editing (구 `placed-place-edits.md` 통합)
+
+- **Ownership (`src/editor/spatial/placedPlaceEdits.ts`):** Owns association-based placed-child proposals via the real `SpatialAuthoringController` (never adopts projects, records history, refreshes siblings, or mutates live designs directly).
+- **Mutation contract:** `previewPlacedPlaceEdit(controller, issuedDraft, { edit, compile })` (where `compile` comes from `spatialAuthoringCompileScope` and must contain the edited parent):
+  - `move`: `{ parentId, slot: { slotId, index }, position: { x, y, level } }` resolves the actual child by persisted `parentSlot` and syncs its position and frozen slot (facility children validate integer levels 1..3).
+  - `add`: `{ parentId, slot, rootId, seed, generatorVersion }` instantiates only the selected reusable subtree, attaches `parentId`/`parentSlot`, removes it from `rootOccurrenceIds`, merges closed frozen dependencies (rejecting conflicting definitions/rasters), and compiles the supplied owner without re-expanding siblings.
+  - `delete`: `{ parentId, slot: { slotId, index }, externalConnections: "reject" | "remove" }` resolves the actual child and uses exact `delete-occurrence` with explicit compilation, keeping frozen template gaps.
+  - `patchPlacedPlace` is the pure property/slot-position seam for `spatialPlaceDraft.patchOccurrencePlace`; connection edits use the typed `edit-connection` controller operation with concrete endpoint IDs.
+- **Actual read models & lifecycle data:**
+  - `placedPlaceChildren(project, parentId)` returns surviving actual child rows (persisted slot/index, opaque `occurrenceId`, actual x/y/level, frozen source/name, and `{ tab: "spaces" | "places", mode: "instances", occurrenceId }` drill destination).
+  - `spatialPlaceQuery.previewPlaceDelete` exposes exact `inspectSpatialOccurrenceDeletion` data in `occurrence` (owned artifacts, non-owning projections, affected connections, external impacts).
+  - `placedPlaceCloneProposal({ occurrenceId, rootId })` returns a deliberately uncompiled bare-clone request and selects the proposed occurrence only after preview succeeds.
+- Place canvas/inspector/commands bind `placedPlaceChildren` tokens, picker add, move, level, delete, `edit-connection` floor links, and persisted drill destinations through `previewPlacedPlaceEdit` + `retainAuthoringPreview`.

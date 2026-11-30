@@ -57,13 +57,17 @@ describe("Korean district materials and saved streets", () => {
   });
 
   // 호스티드 러너에서 단독으로도 15~17초 걸린다(ci-vitest-files 45671861464, ci-full 45620536375) — 기본 15초 대신 60초.
-  it("uses a named district for a new place and preserves a pre-district street on rebuild", () => {
+  it("uses the chosen district preset for a new place and preserves a pre-district street on rebuild", () => {
     const project = createBlankProject();
     const run = () => createBuildRun({ project, currentMapId: project.startMapId });
+    // 지구 종류는 모델이 고른 preset — 이름(«아파트 단지»)으로 고르지 않는다(2026-11-30).
     const spec = { type: "street" as const, name: "오래된 해솔 아파트 단지", style: "kr-modern", hints: { seed: 3 } };
-    const built = MODERN_KR_BUILDER.build(run(), spec);
+    const built = MODERN_KR_BUILDER.build(run(), { ...spec, preset: "apt-complex" });
     expect(built.ok, built.summary).toBe(true);
     expect(built.state).toMatchObject({ district: "apt-complex" });
+    const other = createBlankProject();
+    const nameOnly = MODERN_KR_BUILDER.build(createBuildRun({ project: other, currentMapId: other.startMapId }), spec);
+    expect(nameOnly.calls.find(c => c.tool === "compose_modern_city_street")!.args).toMatchObject({ district: "auto" });
     const legacy = { builder: MODERN_KR_BUILDER.id, spec, rounds: 1, result: { ...built, state: { seed: 3 } } };
     const rebuilt = MODERN_KR_BUILDER.build(run(), spec, legacy);
     expect(rebuilt.ok, rebuilt.summary).toBe(true);

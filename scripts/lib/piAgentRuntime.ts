@@ -100,7 +100,6 @@ import { isModelStallError, isTransientProviderStreamError, modelStallFailure, m
 import { assertSafeOpenAiCompatUrl, explainOpenAiCompatRunError, guardedOpenAiCompatFetch, openAiCompatStreamDeadlines, shapeOpenAiCompatCall } from "./openAiCompatModel.ts";
 import { isOpenAiCompatProviderId } from "../../src/ai/openAiCompat.ts";
 import { PLAN_EXECUTION_REKICK, ULTRABRAIN_PLAN_HEADING } from "../../src/ai/piAgent/planExecution.ts";
-import { WHOLE_GAME_REKICKS, thinGameSign, unbuiltGameSigns, wholeGameRekickPrompt, widenGamePrompt } from "../../src/ai/v2/judge/wholeGameRekick.ts";
 import { wantsWholeGame } from "../../src/ai/v2/request/readers.ts";
 import { applyLookDefaults } from "../../src/ai/v2/story/shipDefaults.ts";
 import { DIALOGUE_POLISH_FAMILIES, DIALOGUE_POLISH_MAX_ROUNDS, DIALOGUE_POLISH_ROUND_TOKENS, DIALOGUE_POLISH_ROUND_TURNS, DIALOGUE_POLISH_TOOLS, baseDialogueTexts, dialoguePolishHookEnabled, dialoguePolishPairs, dialoguePolishReportText, dialoguePolishRewriteGate, dialoguePolishRoundPrompt, dialoguePolishWanted, emptyMeaningTally, emptyPolishReport, isRunWrittenText, lintPolishLines, noteDialoguePolishCall, runWrittenDialogueLines, screenPolishEdits, type DialoguePolishPair, type DialoguePolishReport } from "../../src/ai/piAgent/dialoguePolishHook.ts";
@@ -2130,6 +2129,7 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
   // 미노출 툴 호출 구제 — 축소 노출(core+도메인) 아래서 모델이 find_tools 없이 곧바로 이름을
   // 쳐도, 레지스트리에 있고 실행 경계(readOnly·toolNames) 안이면 실제로 실행된다.
   // 경계 밖 이름은 undefined → 평범한 "tool not found" 결과가 모델의 자가수정을 돌린다.
+  const fallbackWrapped = new Map<string, PiToolShape>();
   const resolveFallbackTool = (name: string) => {
     // 완성 뒤 윤문 차례에는 윤문 도구 밖의 이름을 풀지 않는다(dialoguePolishHook.ts — 그 차례는 글만 고친다).
     if (polishBudget && !DIALOGUE_POLISH_TOOLS.includes(name)) return undefined;
@@ -2138,7 +2138,13 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
       const lazy = options.v2.lazyTool?.(name);
       if (lazy) { ensureV2Tool(name); return tools.find((tool) => tool.name === name); }
       const v1 = shapeFor(name);
-      if (v1) { if (!exposed.has(name)) declare(v1); return v1; }
+      if (v1) {
+        // 할 일 감싸개로 한 번만 싼다 — call_tool 로 부른 옛 도구도 writeTools 에 실제 이름으로 남는다.
+        const shaped = fallbackWrapped.get(name) ?? options.v2.wrapFallback?.(v1) ?? v1;
+        fallbackWrapped.set(name, shaped);
+        if (!exposed.has(name)) declare(shaped);
+        return shaped;
+      }
       const text = options.v2.unknownToolText?.(name);
       return text ? { name, label: name, description: text, parameters: { type: "object", additionalProperties: true }, async execute() { throw new Error(text); } } as PiToolShape : undefined;
     }
@@ -2763,32 +2769,6 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
       emit({ type: "execution_status", name: "plan_execution_rekick", ok: false, summary: "계획만 다시 쓰고 바뀐 것 없이 끝나 실행을 한 번 더 요청합니다." });
       await promptResuming(PLAN_EXECUTION_REKICK);
     }
-    // 게임 하나를 만드는 요청인데 뼈대(「기억의 조각 → 첫 구간 끝」)만 남았거나 엔딩이 하나도 없이 «확인하겠습니다» 같은 말로 턴이 끝났다
-    // (2026-10-25 Salad S3: 58판 중 9판이 뼈대만 남긴 채 끝났다 — 오류 없이 모델이 다음 할 일을 말하고 멈췄다). 최대 3번 이어 짓게 한다.
-    if (!options.v2 && !fatal && !rejected && !request.readOnly && !options.readOnlyTools && wantsWholeGame(request.task)) {
-      for (let kick = 1; kick <= WHOLE_GAME_REKICKS && turns < maxTurns && !fatal && !rejected && !options.signal?.aborted; kick++) {
-        const missing = unbuiltGameSigns(ctx.project, request.task);
-        if (!missing.length) break;
-        const beforeKick = ctx.project;
-        emit({ type: "execution_status", name: "whole_game_rekick", ok: false, summary: `게임이 아직 다 지어지지 않아 이어 짓게 합니다(${kick}/${WHOLE_GAME_REKICKS}): ${missing.join(" / ").slice(0, 300)}` });
-        await promptResuming(wholeGameRekickPrompt(missing));
-        if (kick > 1 && changedProjectKeys(beforeKick, ctx.project).length === 0) break;
-      }
-      // 다 지어졌는데(엔딩·맵·회복) 너무 얇으면 한 번 넓혀 짓게 한다 — 실측(2026-11-05 gpt-only-game 1~7차): 「학교 연애」·「좀비 생존」이 매번 맵 1장·이벤트 1~4개로 끝났다.
-      // 한 번만 민다(너비는 취향이라 없어도 끝낼 수 있는 게임이다). 더 급한 이어 짓기 신호가 남아 있으면 미룬다.
-      // 턴이 40 이상 남았을 때만 넓힌다 — 상한 가까이에서 넓히면 문을 못 잇은 맵이 남는다.
-      const thin = turns <= maxTurns - 40 && !fatal && !rejected && !options.signal?.aborted && !unbuiltGameSigns(ctx.project, request.task).length ? thinGameSign(ctx.project, request.task) : undefined;
-      if (thin) {
-        emit({ type: "execution_status", name: "whole_game_widen", ok: false, summary: `게임이 얇아 한 번 넓혀 짓게 합니다: ${thin}` });
-        await promptResuming(widenGamePrompt(thin));
-        // 넓히다 끊긴 것(엔딩 출구·문)이 있으면 한 번 더 이어 짓는다.
-        const broken = turns < maxTurns && !fatal && !rejected && !options.signal?.aborted ? unbuiltGameSigns(ctx.project, request.task) : [];
-        if (broken.length) {
-          emit({ type: "execution_status", name: "whole_game_rekick", ok: false, summary: `넓힌 뒤 게임이 다시 덜 지어졌다 — 이어 짓게 합니다: ${broken.join(" / ").slice(0, 300)}` });
-          await promptResuming(wholeGameRekickPrompt(broken));
-        }
-      }
-    }
     // v2 할 일 고리(src/ai/v2/loop): 모델이 멈출 때마다 afterMain 이 열린 항목·기계 확인 ✗·관문·비평·화면 검수를 보고 숨은 재주입 글을 돌려준다.
     // 같은 대화로 이어 돈다(로컬 CLI 도 같은 세션). 멈춤 규칙(묶음당 8·진척 없음 2·서명 같음·ask_user)은 afterMain 안에 있다.
     for (let round = 0; options.v2?.afterMain && v2Env && round < (options.v2?.maxRounds ?? 2) && !fatal && !rejected && !options.signal?.aborted && turns < maxTurns; round++) {
@@ -3023,15 +3003,6 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
         longestRepair = Math.max(longestRepair, Date.now() - repairStarted);
       }
       if (featureChecklist.roundCount) { featureChecklist.finish(); emitFeatureChecklist(featureChecklist.latest()?.verdicts.every((v) => v.state === "pass") ?? false); }
-      // 고치기 두르기가 지은 게임을 되돌릴 수 있다 — 이어 짓기 신호를 한 번 더 본다(위 이어 짓기는 두르기 전에 돈다).
-      // 실측(2026-11-05 gpt-only-game 좀비 생존 4차): 확인표 고치기에서 author_dungeon{rebuild:true} 가 엔딩 출구 포함 이벤트 8개를 지웠다.
-      if (!options.v2 && !fatal && !rejected && turns < maxTurns && !options.signal?.aborted && wantsWholeGame(request.task)) {
-        const missing = unbuiltGameSigns(ctx.project, request.task);
-        if (missing.length) {
-          emit({ type: "execution_status", name: "whole_game_rekick", ok: false, summary: `고치기 뒤 게임이 다시 덜 지어졌다 — 이어 짓게 합니다: ${missing.join(" / ").slice(0, 300)}` });
-          await promptResuming(wholeGameRekickPrompt(missing));
-        }
-      }
     }
     // v1 게임 하나를 만드는 요청: 모델이 끝내 안 고른 겉모습 기본값(전투 곡·전투 배경·파티 모습·창 모양·게임 오버)을 v2 끝맺음과 같은 규칙으로 채운다.
     // 실측(2026-11-05 gpt-only-game 5차, Terra 혼자): 다섯 판 모두 엔딩까지 플레이됐지만 네 판이 편집기 기본 전투 곡·배경·게임 오버를 그대로 냈다.

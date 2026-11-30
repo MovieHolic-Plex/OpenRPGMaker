@@ -49,8 +49,11 @@ describe("openwiki mojibake index", () => {
     for (const [path, row] of expected) {
       expect(listed.get(path)).toEqual(row);
     }
-    expect(section).toContain("문장 끝 물음표");
+    if (expected.size === 0) {
+      expect(section).toContain("없다.");
+    } else {
+      expect(section).toContain("문장 끝 물음표");
+    }
     expect(listed.has("openwiki/getting-started.ko.md")).toBe(false);
-    expect(listed.has("openwiki/editor-event-command-fixes.md")).toBe(true);
   });
 });

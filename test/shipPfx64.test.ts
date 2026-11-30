@@ -1,19 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { measure, countedContent } from "../scripts/fs-scale/score.mjs";
-import { MIN_ACT_DEPTH, progressionDepth } from "@/ai/v2/judge/actDepth";
-import { actDepthMinBlocker, mapsMinBlocker, editorDefaultsLeft } from "@/ai/v2/judge/shipChecks";
+import { progressionDepth } from "@/ai/v2/judge/actDepth";
+import { editorDefaultsLeft } from "@/ai/v2/judge/shipChecks";
 import { freshBlankProject as createBlankProject } from "./support/blankProject";
 import type { Project, GameMap, GameEvent } from "@/project/types";
 import { normalizeGameBlueprint } from "@/project/gameBlueprint";
 import { createBuildRun } from "@/ai/v2/shared/buildRun";
 import { buildPuzzleChain, type ChainLink } from "@/ai/v2/story/puzzle";
-import { walkBlueprint, escapeLeaks } from "@/ai/v2/story/blueprint";
+import { escapeLeaks } from "@/ai/v2/story/blueprint";
 import type { ToolContext } from "@/editor/tools/types";
 import { isEscapeBlueprint } from "@/ai/v2/request/scope";
-import { countMaps, MIN_COUNTED_MAPS, MIN_MAP_CELLS, MIN_TILE_KINDS, planLinks } from "@/ai/v2/judge/mapCount";
-import { splitPreexisting, syncGateItems } from "@/ai/v2/judge/gates";
-import { gateProblems } from "@/ai/v2/judge/finishGate";
-import { tagged } from "@/ai/v2/judge/finding";
+import { countMaps, MIN_MAP_CELLS, MIN_TILE_KINDS, planLinks } from "@/ai/v2/judge/mapCount";
 import { TodoStore } from "@/ai/v2/loop/todoStore";
 import { runTool } from "@/editor/tools/toolRunner";
 import { deserialize, serialize } from "@/project/io";
@@ -55,11 +52,6 @@ describe("shipChecks", () => {
       events: transfer ? [...events, event(`go_${id}`, [{ kind: "transfer", mapId: transfer, x: 1, y: 1 }])] : events,
     });
     const doc = (maps: Record<string, unknown>, extra: Doc = {}): Doc => ({ startMapId: "m1", maps, commonEvents: [], endings: [], quests: [], database: {}, system: {}, meta: {}, ...extra });
-    const asProject = (d: Doc, request = "마을과 던전이 있는 모험 게임을 만들어 줘"): Project => {
-      const p = createBlankProject() as unknown as Doc;
-      Object.assign(p, d, { gameBlueprint: { request, title: "t", genre: "g", premise: "p", playerGoal: "g", steps: [], ending: { name: "e", how: "h", feeling: "f" } } });
-      return p as unknown as Project;
-    };
     const chain = (n: number): Doc => {
       const evs = Array.from({ length: n }, (_, i) => event(`step${i}`, [say(`단계 ${i} 대사`), setSwitch(`s_${i}`)], i > 0 ? [gate(`s_${i - 1}`)] : []));
       return doc({ m1: mapWith("m1", evs, 0, "m2"), m2: mapWith("m2", [event("far", [say("다른 맵")])], 1) });
@@ -81,27 +73,6 @@ describe("shipChecks", () => {
         expect(progressionDepth(cases["3단계 사슬"] as unknown as Project)).toBe(2);
         expect(progressionDepth(cases["5단계 사슬"] as unknown as Project)).toBe(4);
         expect(progressionDepth(cases["8단계 사슬"] as unknown as Project)).toBe(7);
-      });
-    });
-    describe("act-depth-min 출하 차단", () => {
-      it("깊이가 모자라면 write_blueprint 6~8단계·새 이름·patch_event_page 를 한 문장에 싣는다", () => {
-        const [b] = actDepthMinBlocker(asProject(cases["3단계 사슬"]!), "마을과 던전이 있는 모험 게임을 만들어 줘");
-        expect(b!.id).toBe("act-depth-min");
-        expect(b!.message).toContain(`2/${MIN_ACT_DEPTH}`);
-        expect(b!.message).toContain("write_blueprint");
-        expect(b!.message).toContain("새 이름");
-        expect(b!.message).toContain("patch_event_page");
-      });
-      it("깊이가 충분하면 차단이 없다", () => {
-        expect(actDepthMinBlocker(asProject(cases["8단계 사슬"]!), "마을과 던전이 있는 모험 게임을 만들어 줘")).toEqual([]);
-      });
-      it("이름만 늘리거나 같은 이벤트를 복사해도 깊이가 늘지 않아 막힌다", () => {
-        expect(progressionDepth(cases["이름만 다른 같은 이벤트"] as unknown as Project)).toBeLessThan(MIN_ACT_DEPTH);
-        expect(actDepthMinBlocker(asProject(cases["이름만 다른 같은 이벤트"]!), "마을과 던전이 있는 모험 게임을 만들어 줘")).toHaveLength(1);
-      });
-      it("방탈출·한 장소 게임은 면제다", () => {
-        expect(actDepthMinBlocker(asProject(cases["사슬 없음"]!, "방탈출 게임 하나 만들어 줘"), "방탈출 게임 하나 만들어 줘")).toEqual([]);
-        expect(actDepthMinBlocker(asProject(cases["사슬 없음"]!, "방 하나만 있는 게임 만들어줘"), "방 하나만 있는 게임 만들어줘")).toEqual([]);
       });
     });
   });
@@ -166,47 +137,6 @@ describe("shipChecks", () => {
         expect(shared(after)).toEqual([]);
       });
     });
-    describe("act-depth-min: 청사진 경로가 이미 길고 이어져 있으면 «다시 써라» 를 올리지 않는다", () => {
-      const task = "사막 오아시스 모험 게임 하나 만들어 줘.";
-      const names = ["나디아", "자히르", "라일라", "파리드", "사미라", "모래의 파수꾼", "잠든 왕의 수호자"];
-      const gives = ["샘의 부탁", "상인의 단서", "라일라의 약속", "대상의 신뢰", "왕실의 진실", "열린 피라미드", "달샘의 귀환"];
-      function game(steps: number, itemAt: number): Project {
-        const { ctx, build } = start();
-        const used = names.slice(0, steps);
-        const built = build(used.map((name, i): ChainLink => ({
-          role: i === steps - 1 ? "ending" : "pickup", name, person: "마을 사람", at: { x: 2 + i * 2, y: 4 }, lines: [`${name}의 말.`],
-          ...(i ? { needs: gives[i - 1]! } : {}), ...(i === steps - 1 ? {} : { reward: i === itemAt ? { item: gives[i]! } : { flag: gives[i]! } }),
-        })));
-        expect(built.ok).toBe(true);
-        const project = ctx.project;
-        const place = project.maps[project.startMapId]!.name || project.startMapId;
-        project.gameBlueprint = normalizeGameBlueprint({
-          title: CHAIN, genre: "모험", playerGoal: "샘을 되살리자.", ending: { name: CHAIN, how: "물이 돌아왔다.", feeling: "안도" },
-          steps: used.map((name, i) => ({ id: `s${i + 1}`, kind: "talk", who: name, place, event: name, action: `${name}에게 말을 건다`, ...(i ? { needs: gives[i - 1] } : {}), gives: gives[i], feeling: "설렘" })),
-        });
-        return project;
-      }
-
-      it("7단계 경로(가운데 한 단계가 물건을 준다)를 다 지은 판: 깊이는 모자라게 재어져도 관문은 서지 않는다", () => {
-        const project = game(7, 2);
-        expect(walkBlueprint(project).blockers).toEqual([]);
-        expect(progressionDepth(project)).toBeLessThan(MIN_ACT_DEPTH);
-        expect(actDepthMinBlocker(project, task)).toEqual([]);
-      });
-
-      it("청사진이 짧으면(4단계) 종전대로 선다", () => {
-        const project = game(4, -1);
-        expect(actDepthMinBlocker(project, task).map((b) => b.id)).toEqual(["act-depth-min"]);
-      });
-
-      it("청사진은 길어도 경로가 끊겨 있으면(단계 이벤트가 없다) 종전대로 선다", () => {
-        const project = game(7, -1);
-        const map = project.maps[project.startMapId]!;
-        map.events = map.events.filter((ev) => (ev as { name?: string }).name !== "파리드");
-        expect(walkBlueprint(project).blockers.length).toBeGreaterThan(0);
-        expect(actDepthMinBlocker(project, task).map((b) => b.id)).toEqual(["act-depth-min"]);
-      });
-    });
   });
   describe("aiV2EscapeScope", () => {
     isolateTimers();
@@ -258,16 +188,6 @@ describe("shipChecks", () => {
         expect(leaks.map((l) => l.toMapId)).toEqual(["map_edge"]);
       });
     });
-    describe("맵 최소와 갇힌 방 판정이 같은 편이다", () => {
-      it("«감옥에서 탈출» 청사진은 맵 최소 1장만 요구한다(문을 지우는 쪽과 반대로 작동하지 않는다)", () => {
-        const p = projectWithExit("감옥 탈출 게임", "감옥에서 탈출한다");
-        expect(mapsMinBlocker(p, "감옥 탈출 게임을 만들어 줘")[0]?.message).toContain("/1장");
-      });
-      it("«숲에서 탈출» 청사진은 맵 최소(현재 6장)를 그대로 요구한다", () => {
-        const p = projectWithExit("무서운 숲에서 탈출하는 게임 만들어줘", "숲에서 탈출한다");
-        expect(mapsMinBlocker(p, "숲 탈출 게임을 만들어 줘")[0]?.message).toContain("/6장");
-      });
-    });
   });
   describe("aiV2MapCount", () => {
     isolateTimers();
@@ -315,44 +235,6 @@ describe("shipChecks", () => {
         expect(MIN_MAP_CELLS).toBe(100); expect(MIN_TILE_KINDS).toBe(6);
       });
     });
-    describe("maps-min 출하 차단", () => {
-      const whole = "포켓몬 같은 몬스터 수집 모험 게임 만들어줘";
-      const asProject = (d: Doc, request = whole): Project => { const p = createBlankProject() as unknown as Doc; Object.assign(p, d, { gameBlueprint: { request, title: "t", genre: "g", premise: "p", playerGoal: "g", steps: [], ending: { name: "e", how: "h", feeling: "f" } } }); return p as unknown as Project; };
-      it("세는 맵이 모자라면 장수·부족분·못 센 이유·make_place 를 한 문장에 싣는다", () => {
-        const [b] = mapsMinBlocker(asProject(cases["넓이 모자란 맵"]!), whole);
-        expect(b!.id).toBe("maps-min");
-        expect(b!.message).toContain(`1/${MIN_COUNTED_MAPS}장`);
-        expect(b!.message).toContain(`${MIN_COUNTED_MAPS - 1}장 더`);
-        expect(b!.message).toContain("넓이 72칸<100");
-        expect(b!.message).toContain("make_place");
-      });
-      it("세는 맵이 최소 수 이상이면 차단이 없다", () => {
-        expect(mapsMinBlocker(asProject(cases["문으로 이어진 여섯 장"]!), whole)).toEqual([]);
-      });
-      it("네 장은 더 이상 통과하지 않는다 — 최소 6장(오너 「맵을 가장 우선」, 4 에서 한 단계 올림)", () => {
-        expect(MIN_COUNTED_MAPS).toBe(6);
-        const [b] = mapsMinBlocker(asProject(cases["문으로 이어진 네 장"]!), whole);
-        expect(b!.message).toContain("4/6장");
-        expect(b!.message).toContain("2장 더");
-      });
-      it("방 하나짜리 게임(방탈출)은 한 장이면 통과한다", () => {
-        expect(mapsMinBlocker(asProject(cases["시작 맵 하나"]!, "방 하나만 있는 방탈출 게임 만들어줘"), "방 하나만 있는 방탈출 게임 만들어줘")).toEqual([]);
-      });
-      it("안 세는 맵 이름이 달라도 할 일 항목의 열쇠(문구 앞 160자, 숫자는 #)는 같다 — 3번 뒤 막힘이 걸리려면 열쇠가 안정해야 한다", () => {
-        const key = (text: string) => text.replace(/\d+/gu, "#").replace(/\s+/gu, " ").trim().slice(0, 160);
-        const named = (name: string): Doc => doc({ m1: map("m1", { events: [event("a", [transferTo("m2")])] }), m2: { ...map("m2", { w: 9, h: 8, seed: 1 }), name } });
-        const [x] = mapsMinBlocker(asProject(named("창고")), whole), [y] = mapsMinBlocker(asProject(named("지하 통로의 아주 긴 이름")), whole);
-        expect(key(`[출하 차단 ${x!.id}] ${x!.message}`)).toBe(key(`[출하 차단 ${y!.id}] ${y!.message}`));
-        expect(x!.message).toContain("창고");
-        expect(y!.message).toContain("지하 통로");
-      });
-      it("이어 하는 턴에서도 «기존 결함» 으로 면제되지 않는다(시작 저장본에 이미 있어도 이번 턴이 끝낼 일)", () => {
-        const problem = gateProblems([tagged("ship", "maps-min", "세는 맵이 1/6장이다 — 5장 더.")])[0]!;
-        const { current, preexisting } = splitPreexisting([problem], new Set([problem.textKey!]), undefined, undefined);
-        expect(current).toHaveLength(1);
-        expect(preexisting).toHaveLength(0);
-      });
-    });
   });
   describe("aiV2MapLink", () => {
     isolateTimers();
@@ -360,9 +242,6 @@ describe("shipChecks", () => {
     // 안 닿는 맵 무리가 있으면 맵 관문이 이을 호출(create_transfer_pair)을 문구 맨 끝에 싣고 syncGateItems 가 항목의 다음 호출로 넘긴다.
     // 에이전트 세션 규칙으로 작성 시점에는 실행하지 않았다(CI 에서 돈다).
 
-    const whole = "마을과 던전이 있는 모험 게임을 만들어 줘";
-    /** verbs.ts gameProblemTexts 가 출하 차단 줄에 붙이는 꼬리 문장 — 호출은 문구 맨 끝이 아니다. */
-    const gateText = (message: string): string => `[출하 차단 maps-min] ${message} 고치지 못하면 «완성»이라고 쓰지 말고 남은 기본값으로 보고한다.`;
     /**
      * 말 거는 이벤트 하나 — 실제 프로젝트에 있을 수 있는 온전한 페이지로 만든다(name · graphic · priority · movement 포함).
      * 이 칸들이 빠진 페이지는 저장본 읽기(deserialize)가 받지 않고 upsert_event 가 채워 넣으므로 프로젝트 안에 생기지 않는다 —
@@ -406,46 +285,9 @@ describe("shipChecks", () => {
         expect(plan.from!.cell).toMatchObject({ x: expect.any(Number), y: expect.any(Number) });
       });
 
-      it("맵 관문 문구 맨 끝에 create_transfer_pair 호출이 있고, 열쇠(앞 160자)에는 안 들어간다", () => {
-        const [blocker] = mapsMinBlocker(isolatedProject(2), whole);
-        expect(blocker!.id).toBe("maps-min");
-        expect(blocker!.message).toMatch(/ Next call: create_transfer_pair\(\{"a":\{"mapId":"[^"]+","x":\d+,"y":\d+\},"b":\{"mapId":"iso_\d","x":\d+,"y":\d+\}\}\)$/u);
-        const key = (text: string) => text.replace(/\d+/gu, "#").replace(/\s+/gu, " ").trim().slice(0, 160);
-        expect(key(`[출하 차단 maps-min] ${blocker!.message}`)).not.toContain("Next call");
-        expect(key(`[출하 차단 maps-min] ${blocker!.message}`)).not.toContain("iso_");
-      });
 
-      it("syncGateItems 를 거치면 항목 내용(220자 절단)에는 호출이 없어도 meta.nextCall 이 그 호출이다", () => {
-        const [blocker] = mapsMinBlocker(isolatedProject(2), whole);
-        const store = new TodoStore();
-        const text = gateText(blocker!.message);
-        const { opened } = syncGateItems(store, [{ key: "game:" + text.replace(/\d+/gu, "#").slice(0, 160), text, source: "gate" }], new Set(), new Set(["create_transfer_pair"]));
-        expect(opened).toHaveLength(1);
-        expect(opened[0]!.content).not.toContain("Next call");
-        const next = store.meta.get(opened[0]!.id)?.nextCall;
-        expect(next?.verb).toBe("create_transfer_pair");
-        expect(JSON.parse(/\((\{.*\})\)$/u.exec(next!.text)![1]!)).toMatchObject({ a: { mapId: expect.any(String) }, b: { mapId: expect.stringMatching(/^iso_/u) } });
-      });
 
-      it("그 호출을 실제 도구로 실행하면 닿는 맵이 늘어난다(도구가 받아들이는 좌표인 증거)", () => {
-        const ctx: ToolContext = { project: isolatedProject(2) };
-        // 시험이 만든 프로젝트는 저장본으로 읽히는 것이어야 한다 — 읽히지 않는 모양으로는 도구가 무엇을 받아들이는지 증명하지 못한다.
-        expect(() => deserialize(serialize(ctx.project))).not.toThrow();
-        const before = countMaps(ctx.project);
-        const [blocker] = mapsMinBlocker(ctx.project, whole);
-        const call = /Next call: (\w+)\((\{.*\})\)\s*$/u.exec(blocker!.message)!;
-        const result = runTool(ctx, call[1]!, JSON.parse(call[2]!) as Record<string, unknown>);
-        expect(result.ok, result.summary).toBe(true);
-        const after = countMaps(ctx.project);
-        expect(after.uncounted.filter((u) => u.reason === "unreachable").length).toBeLessThan(before.uncounted.filter((u) => u.reason === "unreachable").length);
-        expect(() => deserialize(serialize(ctx.project))).not.toThrow(); // 도구가 만든 문 이벤트까지 담고도 읽힌다
-      });
 
-      it("안 닿는 맵이 없으면(작거나 이벤트가 없어 못 센 경우) 호출을 싣지 않는다", () => {
-        const project = createBlankProject();
-        const [blocker] = mapsMinBlocker(project, whole);
-        expect(blocker!.message).not.toContain("Next call");
-      });
     });
   });
   // 화면 검수 판정 규칙(2026-11-11 J-B2): 같은 결함 가르기 · 항목 열쇠 · 급(막음/다듬기) · 자동 오프닝 · 찍을 자리.

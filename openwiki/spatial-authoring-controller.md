@@ -1,14 +1,8 @@
 # Shared spatial authoring controller
 
-Manual source-build API, frozen-input disclosure and compile-owner routing:
-[Manual spatial source-build core](spatial-manual-build.md).
-
 ## Status and ownership
 
-Task11's backend supports object, space and place authoring through the real project
-store and existing project/map history. It consumes task34's explicit overview
-associations. This is not whole-task11 acceptance: geography compiler integration,
-real panel wiring, Q2/Q3 browser acceptance and the lead's combined build remain open.
+The shared spatial authoring controller supports object, space, place, region, and world authoring through the real project store, existing project/map history, and explicit overview associations.
 
 The public types are in `src/editor/spatial/authoringTypes.ts`, originally published
 in `5a0eddd43c30b6345b494024ebbc34c12443792a`. The runtime factory is
@@ -38,8 +32,7 @@ issues a new detached handle. `continueDraft(preview, ancestor?)` can require th
 the preview descends from an exact active draft/proposal generation. Its issuer,
 spent and live-stale checks retain priority. Private ancestry spans all intermediate
 previews/continuations; no persisted schema or independent-branch invalidation is
-introduced. See the manual-build page for both placed adapters' handoff recipe.
-
+introduced. See "Manual spatial source-build core" below for both placed adapters' handoff recipe.
 
 Results discriminate on `kind: "ok" | "error"`. Errors expose `code`, `message`
 and optional `detail`; expected invalid input, unsupported compilation, stale
@@ -63,7 +56,7 @@ retained later in the transitive traversal; constructor spelling cannot alias a
 surviving sibling or its descendants. Removed ports are released only after the
 previous owned raster digest passes preflight.
 
-AV11-01's permanent regression is `test/spatialAuthoringRefreshCollision.test.ts`:
+AV11-01's permanent regression is:
 the legal deleted-index-0 / renamed-index-1 fixture retains both indexes through
 compiled preview, apply and project IO. Ordinary sparse and transitive opaque-ID
 controls remain covered, plus missing-floor occurrence/port collision cases.
@@ -128,10 +121,10 @@ blocked-cell checks; atlas mismatch, oversize, stale content, overlapping unmana
 events and inaccessible ports reject the detached proposal. Projection bindings
 still confer no replacement authority. Source-only edits do not refresh instances.
 
-Compiler regressions are in `test/spatialOwnedObjectCompile.test.ts`; they build
+Compiler regressions are in; they build
 two actual mixed-layer authored objects before editing their shared source, and
 cover selective repaint, shrink, preservation, digest-adoption rejection and
-invalid targets. `test/spatialOwnedObjectRefresh.test.ts` separately exercises the
+invalid targets. separately exercises the
 real controller bridge: selective mixed-layer refresh, exact sibling/outside-cell
 preservation, whole-project apply/undo/redo, continued refresh, forged editable
 footprints, first builds, and stored/forged digest rejection. Compiler-only tests
@@ -218,10 +211,8 @@ payloads, including opaque saved IDs. If the same concrete port moves, only sour
 coordinates and transfer destination coordinates change; saved IDs and other
 payload fields remain intact. Mismatched old endpoints or ownership reject rather
 than being hidden by restoring old commands after compilation. No persisted
-provenance or schema field is added.
-
-`test/spatialConnectionIdentity.test.ts` promotes the independent AV-CONNECTION-01
-fixture and its seven passing controls. `test/spatialConnectionRecompile.test.ts`
+provenance or schema field is added. promotes the independent AV-CONNECTION-01
+fixture and its seven passing controls.
 covers moved-port identity retention with real interpreter destinations and rejects
 mismatched old graph/pair proof. The original independent RED report remains under
 `output/evidence/tile-to-world/connection-edit/independent/`; correction evidence is
@@ -279,15 +270,20 @@ passed. This lane neither changes that test nor modifies activation to hide the
 failure. Some LSP refresh requests hit the existing 3000ms tool deadline; the
 scoped TypeScript compiler check passed without altered limits or suppressions.
 
-Final integration remains explicit:
+## Manual spatial source-build core (구 `spatial-manual-build.md` 통합)
 
-- Bind the real factory in the parent UI composition root with
-  `bindSpatialAuthoringControllerFactory(createSpatialAuthoringController)`.
-  UI access must preserve the issued draft handle. UI files are owned by the panel lanes.
-- Integrate task10's real region/world compiler and replace the current honest
-  `unsupported` geography witness with positive region/world controller scenarios.
-- Exercise task34 cleanup against task10-produced geography, including shared
-  markers and nested world/region delete/refresh with exact undo/redo. The current
-  task34 contract witnesses cover the backend seam, not geography generation.
-- Complete Q2/Q3 through actual panel surfaces and the lead's single combined
-  build/acceptance batch. No UI, CSS, image or live publication approval is claimed.
+### Public entry points & inputs (`src/editor/panels/spatialBuildActions.ts`)
+
+- `resolveSpatialBuildSource(card)` returns a `SpatialAuthoringResult` containing an explicit `SpatialDesignReference<"object" | "space" | "place">`. Only canonical gallery records carry `card.canonicalSource`; compatibility room rules, house shapes, concept bundles, and unconverted kits return `canonical-copy-required`. Never reconstruct identity from `localId`, labels, provenance, or kit ID.
+- `previewSpatialSourceBuild(input: SpatialSourceBuildInput)` issues a detached instantiate-and-compile proposal through the shared controller. `spatialBuildProposal()` exposes frozen `input` plus the issued `preview`. Version: `MANUAL_SPATIAL_BUILD_VERSION = "manual-spatial-build-v1"`.
+- Allocate a fresh opaque `SpatialId` once for `rootId` and pass an explicit integer seed (UI prefills `DEFAULT_SPATIAL_BUILD_SEED = 7`; empty/non-integer rejects without coercing to 0). Space/place passes `destination: { kind: "new-maps" }`; standalone objects pass `destination: { kind: "map", currentMapId, selection, entry }` with matching `selection.mapId` and explicit entry (no fallback to `(0,0)`).
+- Changing the selected source, destination, or seed never silently retargets a displayed proposal (`build-proposal-pending`). Frozen input copies prevent external mutation. `retainAuthoringPreview(preview)` verifies issuer, baseline, unconsumed handle, and active shared session lineage (`continueDraft(preview, activePreview ?? activeDraft)` — superseded handles return `code: stale, detail: authoring-session-lineage`).
+- `applyAuthoringPreview()` commits the issued preview as one project-history step and selects its root in the matching instances tab; `visiblePlaceSelection` preserves explicit `occurrenceId` selection over created-design fallbacks.
+
+### Compile owner for placed adapters (`src/editor/spatial/authoringScope.ts`)
+
+- `spatialAuthoringCompileScope(document, occurrenceId, target?) -> SpatialCompileRequest` resolves the containing compile root from persisted `parentId` associations (never guessing from ID spelling or projection metadata). Standalone space roots compile themselves; nested rooms/objects/places compile their containing root place; geography containment selects its canonical region/world ancestor. Standalone object roots require an explicit retained stamp target; all other roots reject a target.
+
+### Source Build UI controls
+
+- Shared Database spatial chrome (`spatialStage`): `[data-testid=spatial-build]` (시공), `[data-testid=spatial-build-seed]`, frozen disclosure `[data-testid=spatial-build-input]`, and object target controls (`spatial-build-map`, `spatial-build-rect-*`, `spatial-build-entry-*`). Seed/target fields sync in place on `input`/`change` without remounting (preserving focus/caret) and reset on `store.replaceProject`. `[data-testid=spatial-preview]` stays source-save edit-only; `[data-testid=spatial-apply]` adopts the issued build preview.

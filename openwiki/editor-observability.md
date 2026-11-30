@@ -1,5 +1,3 @@
-> 저장소 전환 안내(2026-09-21): 아래 옛 원격 DB·설정·명령은 과거 기록이다. 현재 저장·이관 지침은 [프로젝트 저장 전환](storage-retirement.md)과 AGENTS를 따른다.
-
 # Editor Observability — 계측 초크포인트 · 편집 감사 로그 · 오류 트랩
 
 ## 여러 단계 되돌리기와 초안 보관 비용 (2026-10-04)
@@ -46,8 +44,7 @@
 기존 `projectSnapshotSharingTilesets`로 만든다. 나머지 데이터는 깊게 복제하며 타일셋·업로드 항목은 쓰기 시 복제 계약으로 보호한다.
 명시적으로 타일셋까지 되돌리는 `beforeTilesets` 스냅샷은 기존 깊은 복제 동작을 유지한다.
 
-바닥 붓과 높이 붓 모두 그리기 → undo → redo → undo를 브라우저에서 확인했다. 회귀 계약은
-`test/mapEditHistorySharedAssets.test.ts`(복원된 타일·프로젝트 제목, 공유 자산 정체성)이다. 로컬 vitest·게이트는
+바닥 붓과 높이 붓 모두 그리기 → undo → redo → undo를 브라우저에서 확인했다. 회귀 계약은이다. 로컬 vitest·게이트는
 AGENTS의 실행 제한에 따라 돌리지 않았다. 화면·관측 기록은 `verify-shots/relief-rough-brush/continued/`를 본다.
 
 편집기의 mutation 경로를 건드리기 전에, 그리고 "방금 뭘 했더니 이렇게 됐다" 를 사후에 재구성해야 할 때 읽는다.
@@ -88,7 +85,6 @@ AGENTS의 실행 제한에 따라 돌리지 않았다. 화면·관측 기록은 
 그림을 다시 만들지 않는다. `activityMediaArchive.ts`는 텍스트 로그와 별도 IDB에 PNG/렌더 재료를 보존하며,
 `ActivityEntry.visuals`에는 참조만 기록한다. 도구 완료와 초안 적용/저장 성공을 혼동하지 말 것.
 이미지 누락은 로그나 도구 실행 실패로 전파하지 않는다. 상세 계약은 `editor-ai-panel.md`의 이미지 중심 피드 절.
-
 
 `src/ai/activityTrace.ts`의 실행 영수증은 편집 감사/opt-in 진단과 별도다. 기본 작업 표시가
 `간단히 보기`여도 도구 입력·결과·실패는 정해진 상한 안에서 보존한다. `매우 자세히 보기`는
@@ -131,8 +127,7 @@ AGENTS의 실행 제한에 따라 돌리지 않았다. 화면·관측 기록은 
   publication. An initially disabled operation cannot join a later session.
   Asset receipts retain `ok: false` even when fallback textures let play reach
   `ready` afterward; ready is not proof that all assets loaded successfully.
-  Raw boot logs and host sinks are unchanged and do not require this token.
-  `scripts/qa/issue693-boot-diagnostics.mjs` replays four real Test Play cases;
+  Raw boot logs and host sinks are unchanged and do not require this token. replays four real Test Play cases;
   it defers Phaser's asset XHR, not the earlier editor Image warmup.
 - `savedGeneration` means the latest observed accepted save in this session, not
   proof that every running scene executes that revision. Null means unknown.
@@ -143,8 +138,7 @@ AGENTS의 실행 제한에 따라 돌리지 않았다. 화면·관측 기록은 
   replacement before confirmation creates no artifact or transcript. No network send.
 - Focused tests: `localDiagnosticSession`, `localDiagnosticsWorkflow`,
   `localDiagnosticSources`, and local-diagnostics cases in movement, interpreter,
-  house transfer, persistence proof and AI-panel suites. Browser replay:
-  `scripts/qa/issue693-diagnostics.mjs` (Firefox, real editor/Test Play, isolated
+  house transfer, persistence proof and AI-panel suites. Browser replay: (Firefox, real editor/Test Play, isolated
   local dev showcase, non-origin traffic blocked). Port 38425;
   `VITE_CACHE_DIR=/dev/shm/rpg-zzu-issue693-diagnostics/vite`. Captures and confirmed
   file default to `/dev/shm/rpg-zzu-issue693-diagnostics/evidence`.
@@ -238,9 +232,7 @@ AI 로 만든 편집 전량이 `{ scope: "project" }` + 라벨 없음 + `origin:
 - **diff 를 초크포인트에서 새로 계산하지 않는다.** 호출부가 이미 `ChangeSummary` 를 들고 있다
   (`applyAnnotation()` 이 그걸 `fields` 로 바꾼다). `applyProposedProject` 만 예외적으로
   `summarizeChanges` 를 부르는데, **`store.replace` 전에** 불러야 한다 — 교체 전 스토어가 필요하고
-  라벨이 그 시점에 확정돼야 한다. 값이 0 인 축은 싣지 않는다(0 이 스무 줄이면 정작 바뀐 축을 못 찾는다).
-
-`test/aiApplyActivityLabels.test.ts` 가 이 계약을 고정하고, 마지막 케이스가
+  라벨이 그 시점에 확정돼야 한다. 값이 0 인 축은 싣지 않는다(0 이 스무 줄이면 정작 바뀐 축을 못 찾는다). 가 이 계약을 고정하고, 마지막 케이스가
 "AI 경로를 전부 돌려도 `unlabeledEditActivityCount() === 0` 이고 `origin: "human"` 엔트리가 없다" 를 잠근다.
 
 ### 요청 중 사람 칸 의도 (2026-10-04)
@@ -313,7 +305,7 @@ historical; a faster successful run alone doesn't prove the lifetime correction.
 Sources: [session](../src/ai/assistantSession.ts), [runner](../src/editor/panels/aiTurnRunner.ts),
 [Panel](../src/editor/panels/aiChatPanel.ts), [bridge](../src/editor/aiAssistantBridge.ts),
 [apply boundary](../src/editor/tools/applyChangesetToStore.ts).
-See [source-bound evidence and limits](../output/evidence/ai-harness/p3/README.md).
+Evidence path: `output/evidence/ai-harness/p3/`.
 No durable checkpoints, remote schema or distributed/two-tab writer guarantee is implied.
 
 ## P2 outcome publication (2026-09-06)
@@ -322,7 +314,7 @@ Use typed outcome fields to distinguish execution, goal assessment and current
 delivery. Don't infer them from assistant prose, status labels, scheduler
 `done/skipped` or legacy `stoppedReason`. The latter keeps its existing values.
 [Contract and UI hooks](editor-ai-panel.md#p2-run-outcomes-and-user-scope-actions-2026-09-06)
-describe the axes; [P2 evidence](../output/evidence/ai-harness/p2/README.md) records
+describe the axes; `output/evidence/ai-harness/p2/` records
 which actual entry points were exercised.
 
 | Surface | Current contract |
@@ -524,7 +516,7 @@ log.warn("편집 행위 기록 실패", error);
 | store 를 바꾸면서 되돌리기 스냅샷을 남기지 않는 파일 24개 | `test/storeUndoSnapshotInventory.test.ts` (2026-09-14 실측) | 그 경로로 바뀐 것은 Ctrl+Z 로 되돌아가지 않는다(감사 로그에는 남는다). ~~명단을 손으로 관리하면 썩는다 — 구조 테스트로 고정하는 것이 후속 과제다~~ **고정함 (2026-09-14)** — 명단은 이제 그 테스트의 `KNOWN_WITHOUT_SNAPSHOT` 이 정본이고, **여기 다시 적지 않는다**. 양방향 래칫이라 새 구멍이 생겨도, 고친 파일을 명단에서 안 빼도 실패한다 |
 | ~~`resetMapEditHistory()` 프로덕션 호출 0건~~ **고침 (2026-08-29)** | 이전 실측: `grep -rn "resetMapEditHistory" src/` → 정의 1건뿐, 호출은 테스트에만. 그래서 프로젝트를 갈아탄 뒤 Ctrl+Z 가 **이전 프로젝트의 스냅샷**을 새 프로젝트에 적용했다 | `ProjectChangeAnnotation.projectSwitch` 신호로 끝난다. 신호를 싣는 경로는 네 곳이다 — `replaceProject()`, `loadNewRemoteProject()`, `loadNewRemoteProjectTransactionally()`(웰컴 장르 프리셋 경로), `reconnectRemotePersistence()`(작업 선택기에서 저장된 프로젝트 열기). `reloadFromRemote()` 는 **같은 projectId** 를 다시 읽는 경로라 의도적으로 싣지 않는다.
 
-**함정 (실측으로 데이터 손실을 만들었다): `replaceProject()` 는 프로젝트 교체 전용이 아니다 — AI 제안 적용 경로이기도 하다.** `applyChangesetToStore.ts` 는 `recordProjectSnapshot()` 을 찍은 **직후** `reset_project` 턴에서 `replaceProject()` 를 부른다. 마커를 무조건 싣게 두면 구독자가 방금 찍은 되돌리기 스냅샷을 동기적으로 지우고, 그러면서 `aiProposalCard` 는 「되돌리려면 Ctrl+Z」라고 안내한다 — 거짓 복구 약속과 함께 복구 불가가 된다. AI 초기화는 **같은 projectId·같은 원격 행의 대량 편집**이지 교체가 아니므로, 그 호출부는 `{ ...change, projectSwitch: false }` 로 명시적으로 빠져나온다. 그래서 필드 타입이 `?: true` 가 아니라 `?: boolean` 이다. 계약 테스트: `test/projectResetTool.test.ts` 의 「keeps the pre-reset project available through undo」.
+**함정 (실측으로 데이터 손실을 만들었다): `replaceProject()` 는 프로젝트 교체 전용이 아니다 — AI 제안 적용 경로이기도 하다.** `applyChangesetToStore.ts` 는 `recordProjectSnapshot()` 을 찍은 **직후** `reset_project` 턴에서 `replaceProject()` 를 부른다. 마커를 무조건 싣게 두면 구독자가 방금 찍은 되돌리기 스냅샷을 동기적으로 지우고, 그러면서 `aiProposalCard` 는 「되돌리려면 Ctrl+Z」라고 안내한다 — 거짓 복구 약속과 함께 복구 불가가 된다. AI 초기화는 **같은 projectId·같은 원격 행의 대량 편집**이지 교체가 아니므로, 그 호출부는 `{ ...change, projectSwitch: false }` 로 명시적으로 빠져나온다. 그래서 필드 타입이 `?: true` 가 아니라 `?: boolean` 이다. 계약 테스트: 의 「keeps the pre-reset project available through undo」.
 
 **아직 마커가 없는 곳 하나 — `clearAll()`(`store.ts:821`).** 이건 `createBlankProject()` 로 `this.current` 를 통째로 갈아치우는 진짜 전체 초기화인데 마커 없이 emit 한다. **오늘은 도달 불가**라서 결함이 아니다 — 참조가 정의 자신, 「새 프로젝트」 메뉴가 이걸 일부러 안 쓰게 됐다는 `menu.ts:728` 의 설명 주석, 그리고 `storeMutationInstrumentation.test.ts:120` 뿐이다. 다만 **누군가 `clearAll()` 을 UI 에 다시 연결하면 이 문서 맨 위의 Ctrl+Z 교차 오염이 조용히 되살아난다.** 그때 `projectSwitch: true` 를 함께 실어야 한다. `mapEditHistory` 가 `store.subscribe` 로 받아 스스로 리셋한다(`installProjectSwitchHistoryReset`, `tileActions.ts` 의 lazy-guard 패턴). **`store.replace()` 자신에 리셋을 걸지 마라** — undo 가 스냅샷을 적용하는 경로가 바로 `store.replace()` 다(`mapEditHistory.ts:122`, `:304`). 교체 호출부마다 리셋을 박는 방식도 기각했다(교체 경로가 4곳 이상이라 이 버그가 생긴 방식을 반복한다). 계약 테스트: `test/mapEditHistoryProjectSwitch.test.ts` |
 | `getCurrent()` 가 라이브 참조를 반환한다 | `return this.readOnlyProjectSnapshot ?? this.current` (`store.ts:552`). `interface Project` 에 `readonly` 0개 | 호출자가 반환값을 직접 고치면 store 를 지나지 않은 변경이 되어 계측·generation·자동저장 전부를 우회한다. 지금은 규율로만 유지된다(`beginReadOnlyProjectSnapshot` 은 런타임 소비자용 임시 창) |
@@ -554,7 +546,7 @@ npx vitest run test/storeUndoSnapshotInventory.test.ts
 - 하네스(검증·밑그림 NPC): 코드가 이유를 붙인다.
 - 프론트 클릭: `사용자 클릭: <label>` (`recordAiUiEvent`).
 - 편집 행위: `EditActivityEntry.reason` — AI 적용은 툴 reason, 사람 편집은 라벨에서 만든다.
-- 저장: 같은 값이 localStorage + LegacyDb `payload_json` / `entries_json` / 커밋 첨부 슬라이스에 실립니다. 중간 업서트는 `aiTurnRunner` 의 매 `tool_call`.
+- 저장: 같은 값이 localStorage + 프로젝트 저장소 `payload_json` / `entries_json` / 커밋 첨부 슬라이스에 실립니다. 중간 업서트는 `aiTurnRunner` 의 매 `tool_call`.
 
 ## 맵 화면이 버벅일 때 (2026-09-24)
 
@@ -566,9 +558,6 @@ npx vitest run test/storeUndoSnapshotInventory.test.ts
 
 ## 검증
 
-- 계측·라벨·병합 회귀: `npm test -- test/editActivityRecording.test.ts` (초크포인트 6메서드, 라벨 없는 집계, NPC 편집 세션 재현, 연속 병합, `EventDiff` 라벨).
-- 미러 엔드포인트 계약: `npm test -- test/editActivityEndpoint.test.ts` (상수와 미들웨어 경로가 어긋나면 404 로 조용히 죽는다).
-- 커밋 첨부 계약: `npm test -- test/commitEditActivityAttachment.test.ts` (patch_json 에 실리는지, 커서가 반복을 막는지, 상한이 숫자로 남는지, 리더 CLI 가 같은 키를 읽는지).
 - 위키 변경만 했으면 `npm run openwiki:verify`.
 
 ## Feature16 저작 보조 관측 경계 (2026-09-21)
@@ -630,7 +619,6 @@ requestEditRenderFrame으로 한 프레임만 요청하고, 카메라·포인터
 원문을 실행하여 84→1회/6묶음 504→6회를 재확인했다. 84개 완료를 6프레임으로 나누면
 84→6회다(`verify-shots/perf-editor-subs/texture-node.json`). 실제 Phaser 수명 이벤트 연결은
 이 호출 수 하네스 범위 밖이며, 과거 테스트 실행 이력과 정정 후 코드 검토는 SUMMARY에서 구분한다.
-
 
 ## 조수 적용·체크리스트 경로의 전체 문서 비용 (2026-09-28)
 
@@ -707,7 +695,6 @@ requestEditRenderFrame으로 한 프레임만 요청하고, 카메라·포인터
   `warmApplyCaches` 로 미리 한다). 복구 체크포인트(`captureCheckpoint` — 적용 대기 초안을 통째로 싣는다)와 Pi 레인의 출발 사본
   (`aiLaneManager` 의 `structuredClone(store.getCurrent())`)은 손대지 않았다.
 
-
 ## store.update copy-on-write 와 자동저장 요약 (2026-09-30)
 
 큰 프로젝트(타일셋 385개·279MB)에서 편집 한 번이 `store.update` 복제 약 120ms, 자동저장 diff 약 1.1s 였다.
@@ -744,8 +731,6 @@ requestEditRenderFrame으로 한 프레임만 요청하고, 카메라·포인터
 projectSwitch:false로 알리며 undo와 진행 중 AI 의도를 폐기하지 않는다.
 해시 계산 뒤에는 generation/lineage/대상/dirty/in-flight를 재확인한다. 실제 자산·맵·기획
 변경이나 잘못된 해시는 기존 projectSwitch와 충돌 검사를 그대로 통과해야 한다.
-
-
 
 ## 편집기 UX 지연 조사 (2026-10-04)
 

@@ -13,7 +13,7 @@
 | 킷 ↔ 설명서 | `src/project/objectSpecKits.ts` | `objectSpecOfKit`(정식 spec → 공방 옛 태그), `specFromLegacyWorkshopTags`, `migrateLegacyWorkshopKit` |
 | 정본 자리 | `SectionStructureKitDef.spec` (`src/project/types/base.ts`) | 기물이 속한 타일셋의 구조 킷 |
 | 스토어 팩 | `StorePackContent.objects[]` (`src/assetStore/format.ts`) = `{tileset, kit, spec}` | `buildPack` 이 킷 spec 에서 만든다(`packObjects`). 넣을 때 킷에 spec 이 없으면 목록에서 붙인다 |
-| object-gen | `schema/objectspec.v1.schema.json`, `types/objectspec.ts`, `objectgen/spec.py` | 같은 계약. 필드를 바꾸면 이쪽과 같이 고친다(tile-gen 사본은 2026-10-21 지형 전환 때 지웠다) |
+| object-gen(외부 비공개 저장소 `MovieHolic-Plex/object-gen`) | `schema/objectspec.v1.schema.json`, `types/objectspec.ts`, `objectgen/spec.py` (외부 레포 경로) | 같은 계약. 필드를 바꾸면 이쪽과 같이 고친다(tile-gen 사본은 2026-10-21 지형 전환 때 지웠다) |
 
 ## 규칙
 
@@ -32,7 +32,7 @@
 
 ## 시험
 
-`test/objectSpec.test.ts` — 검사, 옛 태그 → 설명서, 공방 굽기 spec, 팩 목록·매니페스트 검사.
+`test/projectSuite12.test.ts` (`describe("objectSpec")`) — 검사, 옛 태그 → 설명서, 공방 굽기 spec, 팩 목록·매니페스트 검사.
 
 ## 구조 킷 의미 좌표(`parts`) · 통행성(`★`) 매핑 (2026-11-30)
 
