@@ -41,7 +41,7 @@ export interface RequestIntent extends RequestText {
   /** 이번 턴이 게임 하나를 짓는 일이다 — 범위가 wholeGame 이거나, 이어 하기가 게임 하나로 시작한 프로젝트를 잇는다. 출하 검사·끝맺음 조립·화면 검수가 이것으로 켜진다. */
   readonly wholeGame: boolean;
   /** 빈 프로젝트(이벤트·엔딩 없음)다. */ readonly fresh: boolean;
-  /** 장소를 짓지 않는 요청이다(고치기·질문·소리·이어 하기) — 장소 카드·짓기 동사를 필요할 때만 싣는다. 빈 프로젝트에서는 쓰는 요청이면 늘 false(§11 — 상태가 정한다). */ readonly editOnly: boolean;
+  /** 장소를 짓지 않는 요청이다(고치기·질문·소리·이어 하기) — 장소 카드·짓기 동사를 필요할 때만 싣는다. 빈 프로젝트에서 선언 전에는 false(§11 — 상태가 정한다). */ readonly editOnly: boolean;
 }
 
 const PUZZLE_TOPICS: ReadonlySet<GameTopic> = new Set<GameTopic>(["codeLock", "lockDoor", "gates", "hidePush"] as GameTopic[]);
@@ -107,7 +107,7 @@ export function readRequest(task: string | undefined): RequestText {
 /**
  * 선언과 프로젝트 상태를 같이 본 분류 — (글, 선언, 프로젝트의 빈/청사진 상태)마다 한 번만 계산한다.
  * 이어 하기(scope continue)는 게임 하나로 시작한 프로젝트(청사진이 있다)에서 게임 하나 범위를 물려받는다.
- * 빈 프로젝트에 쓰는 요청은 무엇이든 첫 장소를 짓는 시작이다 — 장소 카드와 짓기 동사를 상태로 싣는다(§11 — 낱말로 고르지 않는다).
+ * 빈 프로젝트의 선언 전 차림은 첫 장소를 짓는 시작이다 — 장소 카드와 짓기 동사를 상태로 싣는다(§11 — 낱말로 고르지 않는다).
  */
 export function classifyRequest(task: string | undefined, project: Pick<Project, "maps" | "endings" | "gameBlueprint"> & Partial<Pick<Project, "database">>): RequestIntent {
   const text = readRequest(task);
@@ -118,7 +118,8 @@ export function classifyRequest(task: string | undefined, project: Pick<Project,
     const inherits = text.scope === "continue" && !!blueprint;
     const wholeGame = text.scope === "wholeGame" || inherits;
     const why = inherits ? `${text.why}; continues a whole-game blueprint` : text.why;
-    const freshBuild = fresh && text.write && !text.audio.only;
+    // 빈 프로젝트에서 선언 전(턴 시작의 지시문·처음 목록)은 첫 장소를 짓는 차림이다. 모델이 edit·question 등을 선언하면 그 선언을 따른다.
+    const freshBuild = fresh && !text.declared;
     const editOnly = !!text.own.trim() && text.scope !== "wholeGame" && text.scope !== "place" && !freshBuild;
     // 지은 것을 고치는 작은 일·게임 하나를 잇는 «계속» 은 게임 도구 묶음을 받는다 — 이벤트를 찾고 고칠 도구가 있어야 한다.
     const editsBuilt = editOnly && !text.audio.only;
