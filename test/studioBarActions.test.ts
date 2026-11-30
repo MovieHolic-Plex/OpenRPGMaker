@@ -55,7 +55,7 @@ vi.mock("@/editor/aiBootIntent", async (importOriginal) => {
 });
 vi.mock("@/editor/conceptFeedOverlay", () => ({ openConceptFeedOverlay: mocks.openConceptFeedOverlay }));
 
-const { renderTopbar, autosaveStatusText, projectMenuLabel } = await import("@/editor/panels/menu");
+const { renderTopbar, autosaveStatusText, projectMenuLabel, projectCrumbLabel } = await import("@/editor/panels/menu");
 const { listEditorCommands } = await import("@/editor/commandRegistry");
 
 class MemoryStorage implements Storage {
@@ -238,6 +238,9 @@ describe("스튜디오 바 — 한 줄, 집 하나", () => {
 
     store.replace({ ...project, meta: { ...project.meta, title: "   " } });
     expect(projectMenuLabel()).toBe("제목 없는 프로젝트");
+    expect(projectCrumbLabel("아스트라 호라이즌: 다우닝 시티와 여명의 날개")).toBe("아스트라 호라이즌");
+    expect(projectCrumbLabel("별빛 마을 — 1장")).toBe("별빛 마을");
+    expect(projectCrumbLabel("제목 없는 프로젝트")).toBe("제목 없는 프로젝트");
     topbar = render();
     expect(findByTestId(topbar, "menu-project")?.textContent).toContain("제목 없는 프로젝트");
   });
@@ -300,7 +303,9 @@ describe("스튜디오 바 — 한 줄, 집 하나", () => {
     expect(save?.textContent).toBe("저장 중");
     listener?.({ kind: "saved", at: new Date(2026, 8, 3, 9, 7).getTime() });
     expect(save?.dataset.autosaveKind).toBe("saved");
-    expect(save?.textContent).toBe("저장됨 09:07");
+    // 방향 C: 평소에는 옅은 「저장됨」 한 낱말, 시각은 title 에만.
+    expect(save?.textContent).toBe("저장됨");
+    expect(save?.getAttribute("title")).toBe("저장됨 09:07 — 프로젝트 저장 (Ctrl+S)");
     expect(findByTestId(topbar, "toolbar-save-autosave")?.textContent).toBe("자동 저장됨 09:07");
     listener?.({ kind: "error", message: "network", retryCount: 1 });
     expect(save?.dataset.autosaveKind).toBe("error");
