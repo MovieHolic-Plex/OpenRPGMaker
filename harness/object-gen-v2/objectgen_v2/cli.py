@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 from .pack import build_store_pack
-from .palette import load_palette, verify_sprite
+from .palette import URBAN_SCALE_CLASSES, load_palette, verify_sprite
 from .sheet import build_contact_sheets, build_gallery_html
 
 
@@ -34,6 +34,7 @@ def cmd_verify(args: argparse.Namespace) -> int:
             forbid_pure_black=args.no_pure_black,
             max_oklab_dl=args.max_oklab_dl,
             max_adj_dl=args.max_adj_dl,
+            urban_class=args.urban_class,
         )
         rows.append(rep)
         status = "PASS" if rep.ok else "FAIL"
@@ -123,6 +124,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_ver.add_argument("--no-pure-black", action="store_true", help="Fail if any #000000 pixel is present")
     p_ver.add_argument("--max-oklab-dl", type=float, help="Max allowed OKLab lightness span (0..100); use <=20.0 for terrains/floors")
     p_ver.add_argument("--max-adj-dl", type=float, help="Max allowed mean adjacent-pixel OKLab |dL|; use <=3.2 for terrains/floors")
+    p_ver.add_argument(
+        "--urban-class",
+        choices=sorted(URBAN_SCALE_CLASSES),
+        help="Enforce canonical city vehicle/tree tile footprint (e.g. car-side=4x2, car-nose=2x3, truck-side=5x2, tree-boulevard=3x4)",
+    )
     p_ver.set_defaults(func=cmd_verify)
 
     p_sh = sub.add_parser("sheet", help="Build 4x QA contact sheet PNGs (+ optional HTML gallery)")

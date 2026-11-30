@@ -196,6 +196,13 @@
       "piecesDir": "tiledata/wizarding-ogv2-v4/pieces",
       "packDir": "tiledata/wizarding-ogv2-v4/dist-pack",
       "count": 28
+    },
+    {
+      "id": "ogv2-urban-std-v2",
+      "spec": "tiledata/modern-city/ogv2-urban-std-v2/spec.json",
+      "piecesDir": "tiledata/modern-city/ogv2-urban-std-v2/pieces",
+      "packDir": "tiledata/modern-city/ogv2-urban-std-v2/dist-pack",
+      "count": 24
     }
   ]
 }

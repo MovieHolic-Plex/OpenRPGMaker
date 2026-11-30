@@ -18,7 +18,7 @@
         "id": "tex_ogv2-phase1-kr-blds",
         "name": "ogv2-phase1-kr-blds.png",
         "kind": "tileset",
-        "blob": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
+        "blob": "c8bb3695b80434916110d3484617cd4556e5be38f5d8b308e6bfad202c414ecb",
         "mime": "image/png",
         "meta": {
           "width": 384,
@@ -70250,18 +70250,18 @@
     }
   },
   "previews": [
-    "065d0ba925fe2fed18dae23a02a5eb112abb6cb7c64c4db4d3afebaa994cd569"
+    "ba95f396fbeee177eb6c9ad98e2190a533490ead21a830f7114fd34f095fddb8"
   ],
   "blobs": [
     {
-      "sha256": "9247c87f4f08b8b0f451cb09c556f4beee32bdadd9619a9bf1fd71a6e2dddf50",
+      "sha256": "c8bb3695b80434916110d3484617cd4556e5be38f5d8b308e6bfad202c414ecb",
       "mime": "image/png",
-      "bytes": 262587
+      "bytes": 261812
     },
     {
-      "sha256": "065d0ba925fe2fed18dae23a02a5eb112abb6cb7c64c4db4d3afebaa994cd569",
+      "sha256": "ba95f396fbeee177eb6c9ad98e2190a533490ead21a830f7114fd34f095fddb8",
       "mime": "image/png",
-      "bytes": 333812
+      "bytes": 332750
     }
   ]
 }
