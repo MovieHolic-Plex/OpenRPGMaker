@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.466.0 — 2026-11-30
+
+### 주요 변경
+
+- **monster,fallen-star** — add humanoid mechanized Valen 5x4 transform sheet (#5551) (`4186d99`)
+
+### 기능
+
+- **monster,fallen-star** — add humanoid mechanized Valen 5x4 transform sheet (#5551) (`4186d99`)
+
 ## 0.465.1 — 2026-11-30
 
 ### 주요 변경
