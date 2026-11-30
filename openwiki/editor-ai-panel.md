@@ -1087,7 +1087,7 @@ base↔초안 diff 로 굴러가던 고스트가 턴 내내 먹을 재료가 없
 
 | 조각 | 자리 | 계약 |
 | --- | --- | --- |
-| 장부 | `src/ai/piAgent/runLedger.ts` | `absorbForeignChanges(runBase, sent, ack)` 가 ACK 가 보낸 사본과 다른 맵 자리만 기준선에도 옮긴다 — 기준선↔`ctx.project` 비교에 이 실행의 몫만 남는다. 칸 배열은 칸 단위, 이벤트는 id 단위, 칸 사전(스택)은 열쇠 단위다 — 전송용 `map_delta` 의 «층 통째» 증분을 쓰면 이 실행이 고친 칸까지 묻힌다. 남이 새로 만든 맵(보낸 사본에도 없던 맵)은 통째로(복제) 들어가고, 이 실행이 만든 맵은 건드리지 않으며, 남이 크기를 바꾼 맵은 ACK 쪽이 이긴다. 받은 맵 사전은 고치지 않는다(첫 기준선은 `request.project.maps` 자체). **맵 밖 키는 옮기지 않는다**(키 통째로 옮기면 같은 키 안의 이 실행 몫까지 묻힌다). |
+| 장부 | `src/ai/piAgent/runLedger.ts` | `absorbForeignChanges(runBase, sent, ack)` 가 ACK 가 보낸 사본과 다른 맵 자리만 기준선에도 옮긴다 — 기준선↔`ctx.project` 비교에 이 실행의 몫만 남는다. 칸 배열은 칸 단위(이 실행이 맵 크기를 바꿨으면 좌상단 기준 좌표로 잇는다), 이벤트는 id 단위, 사전(스택·relief)은 열쇠마다 같은 규칙이다 — 전송용 `map_delta` 의 «층 통째» 증분을 쓰면 이 실행이 고친 칸까지 묻힌다. 남이 새로 만든 맵(보낸 사본에도 없던 맵)은 통째로(복제) 들어가고, 이 실행이 만든 맵은 건드리지 않으며, 남이 크기를 바꾼 맵은 ACK 쪽이 이긴다. 받은 맵 사전은 고치지 않는다(첫 기준선은 `request.project.maps` 자체). **맵 밖 키는 옮기지 않는다**(키 통째로 옮기면 같은 키 안의 이 실행 몫까지 묻힌다). |
 | 워커 | `scripts/lib/piAgentRuntime.ts` | 체크포인트마다 `runBase` 를 굴리고 시공 섀도우(`ghostShadow`)에도 같은 증분을 조용히 옮긴다 — 남의 변경은 `map_delta` 에 다시 실리지 않는다. 사람 만들기(`misfitCharacters`·`facelessNewAppearances`·`facelessFitCharacters`)·배치 품질·실내 완성 검사가 `runBase` 와 비교한다. 최종 `done`(`changedKeys`·적용)은 그대로 `request.project` 기준이다. |
 | v2 | `src/ai/v2/shared/env.ts` `runBaseOf(env)` | 끝맺음 관문(`gameFindings`·`variationStructureProblems`·«하나도 안 바뀜»)과 이미 있던 문제 열쇠(`afterMain.refreshBaselineKeys`, 기준선이 바뀌면 다시 잰다)가 이 기준선을 쓴다. |
 

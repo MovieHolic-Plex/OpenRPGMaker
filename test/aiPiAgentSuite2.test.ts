@@ -189,6 +189,35 @@ describe("mapDelta", () => {
         expect(runBase.maps.map_east!.lowerTiles[150]).toBe(9);
       });
 
+      it("이 실행이 맵 크기를 바꿨어도 남이 고친 칸은 좌표로 옮겨 기준선에 들어가고, 기준선 크기는 그대로다", () => {
+        const { base } = scenario();
+        const sent = clone(base);
+        const east = sent.maps.map_east!;
+        const width = east.width + 4;
+        const resize = (tiles: number[]) => Array.from({ length: width * east.height }, (_, i) => (i % width < east.width ? tiles[Math.floor(i / width) * east.width + (i % width)]! : 0));
+        sent.maps.map_east = { ...east, width, lowerTiles: resize(east.lowerTiles), upperTiles: resize(east.upperTiles) } as GameMap;
+        const ack = clone(sent);
+        ack.maps.map_east!.lowerTiles[3 * width + 2] = 7; // (2,3) — 기준선 안
+        ack.maps.map_east!.lowerTiles[3 * width + east.width + 1] = 7; // 이 실행이 넓힌 칸 — 기준선 밖
+        const runBase = absorbForeignChanges(base, sent, ack);
+        expect(runBase.maps.map_east!.width).toBe(base.maps.map_east!.width);
+        expect(runBase.maps.map_east!.lowerTiles).toHaveLength(base.maps.map_east!.lowerTiles.length);
+        expect(runBase.maps.map_east!.lowerTiles[3 * east.width + 2]).toBe(7);
+      });
+
+      it("맵 칸 안의 숫자 배열(relief.levels)도 칸 단위로 — 이 실행이 고친 칸은 묻히지 않는다", () => {
+        const { base } = scenario();
+        const cells = base.maps.map_east!.width * base.maps.map_east!.height;
+        (base.maps.map_east as unknown as { relief: { levels: number[] } }).relief = { levels: new Array(cells).fill(0) };
+        const sent = clone(base);
+        (sent.maps.map_east as unknown as { relief: { levels: number[] } }).relief.levels[5] = 2;
+        const ack = clone(sent);
+        (ack.maps.map_east as unknown as { relief: { levels: number[] } }).relief.levels[9] = 1;
+        const levels = (absorbForeignChanges(base, sent, ack).maps.map_east as unknown as { relief: { levels: number[] } }).relief.levels;
+        expect(levels[5]).toBe(0);
+        expect(levels[9]).toBe(1);
+      });
+
       it("이 실행이 만든 맵에 남의 손이 닿아도 그 맵은 기준선에 들어가지 않는다", () => {
         const { base, sent } = scenario();
         sent.maps.map_new = { ...clone(base.maps.map_west!), id: "map_new", name: "새 맵", events: [event("ev_903", "이 실행의 사람", 2)] } as GameMap;

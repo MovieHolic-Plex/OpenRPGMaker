@@ -23,15 +23,55 @@ const same = (a: unknown, b: unknown): boolean => a === b || JSON.stringify(a) =
 const isCells = (value: unknown): value is readonly unknown[] => Array.isArray(value) && value.every((cell) => typeof cell === "number");
 const isRecord = (value: unknown): value is Loose => !!value && typeof value === "object" && !Array.isArray(value);
 
-/** 칸 배열: ACK 가 보낸 사본과 다른 칸만 ACK 값으로. 길이가 다르면(이 실행이 크기를 바꿨다) 칸 번호가 맞지 않아 건드리지 않는다. */
-function absorbCells(target: unknown, sent: readonly unknown[], ack: readonly unknown[]): unknown[] | undefined {
-  if (!Array.isArray(target) || target.length !== ack.length || sent.length !== ack.length) return undefined;
+/** 맵 칸 배열의 너비·높이 — 이 실행이 맵 크기를 바꿨으면 기준선과 보낸 사본의 칸 번호를 좌표로 잇는다. */
+interface Grids { readonly target: { readonly width: number; readonly height: number }; readonly sent: { readonly width: number; readonly height: number } }
+
+/**
+ * 칸 배열: ACK 가 보낸 사본과 다른 칸만 ACK 값으로. 길이가 같으면 칸 번호 그대로, 이 실행이 맵 크기를 바꿔 길이가 다르면
+ * (좌상단 기준 — resize_map 과 같다) 좌표로 옮기고 기준선 밖 칸은 버린다. 어느 쪽으로도 맞지 않으면 건드리지 않는다.
+ */
+function absorbCells(target: unknown, sent: readonly unknown[], ack: readonly unknown[], grids?: Grids): unknown[] | undefined {
+  if (!Array.isArray(target) || sent.length !== ack.length) return undefined;
+  let indexOf: (index: number) => number;
+  if (target.length === ack.length) indexOf = (index) => index;
+  else if (grids && sent.length === grids.sent.width * grids.sent.height && target.length === grids.target.width * grids.target.height) {
+    const { width: sw } = grids.sent, { width: tw, height: th } = grids.target;
+    indexOf = (index) => { const x = index % sw, y = Math.floor(index / sw); return x < tw && y < th ? y * tw + x : -1; };
+  } else return undefined;
   let out: unknown[] | undefined;
   for (let index = 0; index < ack.length; index += 1) {
-    if (sent[index] === ack[index] || target[index] === ack[index]) continue;
-    (out ??= [...target])[index] = ack[index];
+    if (sent[index] === ack[index]) continue;
+    const at = indexOf(index);
+    if (at < 0 || target[at] === ack[index]) continue;
+    (out ??= [...target])[at] = ack[index];
   }
   return out;
+}
+
+const REMOVE = Symbol("remove");
+/**
+ * 값 하나를 흡수한다: 칸 배열은 칸 단위(absorbCells), 사전은 열쇠마다 다시 이 규칙(맵 칸 안의 relief.levels·ramps 같은 칸 배열도 칸 단위),
+ * 그 밖은 값째. 바뀐 게 없으면 undefined, 지울 자리면 REMOVE.
+ */
+function absorbValue(current: unknown, before: unknown, after: unknown, grids: Grids): unknown {
+  if (before === after) return undefined;
+  if (isCells(before) && isCells(after)) {
+    // 보낸 것과 ACK 의 길이가 다르면(남이 배열 길이를 바꿨다) 칸 번호로 잇지 못한다 — 남의 변경을 값째 받는다.
+    if (before.length !== after.length) return structuredClone(after);
+    return absorbCells(current, before, after, grids);
+  }
+  if (isRecord(before) && isRecord(after) && isRecord(current)) {
+    let entries: Loose | undefined;
+    for (const sub of new Set([...Object.keys(before), ...Object.keys(after)])) {
+      const next = absorbValue((entries ?? current)[sub], before[sub], after[sub], grids);
+      if (next === undefined) continue;
+      entries ??= { ...current };
+      if (next === REMOVE) delete entries[sub]; else entries[sub] = next;
+    }
+    return entries;
+  }
+  if (same(before, after)) return undefined;
+  return after === undefined ? REMOVE : structuredClone(after);
 }
 
 /** 이벤트: id 마다 보낸 것과 ACK 가 다르면 ACK 쪽(없으면 지움). 이 실행만 바꾼 이벤트는 그대로 남는다. */
@@ -60,6 +100,7 @@ function absorbMap(target: GameMap, sent: GameMap, ack: GameMap): GameMap | unde
     out ??= { ...(target as unknown as Loose) };
     if (value === undefined) delete out[key]; else out[key] = value;
   };
+  const grids: Grids = { target: { width: target.width, height: target.height }, sent: { width: sent.width, height: sent.height } };
   for (const key of new Set([...Object.keys(s), ...Object.keys(k)])) {
     const before = s[key], after = k[key];
     if (before === after) continue;
@@ -67,20 +108,12 @@ function absorbMap(target: GameMap, sent: GameMap, ack: GameMap): GameMap | unde
     if (key === "events") {
       const events = absorbEvents(current, before, after);
       if (events) write(key, events);
-    } else if (isCells(before) && isCells(after)) {
-      const cells = absorbCells(current, before, after);
-      if (cells) write(key, cells);
-    } else if (isRecord(before) && isRecord(after) && isRecord(current)) {
-      let entries: Loose | undefined;
-      for (const sub of new Set([...Object.keys(before), ...Object.keys(after)])) {
-        if (same(before[sub], after[sub])) continue;
-        entries ??= { ...current };
-        if (after[sub] === undefined) delete entries[sub]; else entries[sub] = structuredClone(after[sub]);
-      }
-      if (entries) write(key, entries);
-    } else if (!same(before, after)) {
-      write(key, after === undefined ? undefined : structuredClone(after));
+      continue;
     }
+    // 크기 칸 자체는 이 실행의 몫이다(이 실행이 크기를 바꿨으면 기준선 크기를 지킨다) — 남의 크기 변경은 위에서 맵째 받았다.
+    if (key === "width" || key === "height") continue;
+    const next = absorbValue(current, before, after, grids);
+    if (next === REMOVE) write(key, undefined); else if (next !== undefined) write(key, next);
   }
   return out as GameMap | undefined;
 }
