@@ -4,7 +4,6 @@ import { placeFactKey } from "../../place/placeGuess";
 import { adoptGrownLayout } from "../../place/builders/interiorTierLayout";
 import type { PiToolShape, PiToolExecResult } from "@/ai/piAgent/toolAdapter";
 import { interiorCatalogCard, placeSpecKindOf } from "../../prompt/placeSpecs";
-import { INTERIOR_WORDS } from "../../request/place";
 import { hasLayout, layoutDeclNote } from "../../place/builders/interiorLayoutBuild";
 import { LAYOUT_FORMAT, LAYOUT_TAG, applyLayoutPatch, layoutGiven, layoutPatchIsEmpty, patchedWholeLayout, type InteriorLayout, type LayoutPatch } from "../../place/interiorLayout";
 import { layoutReviewRounds, REVIEWS_TAG } from "../../place/layoutReview";
@@ -287,11 +286,11 @@ export function placeVerbs(c: VerbContext) {
         const bounces = (session.designBounced.get(spec.name) ?? 0) + 1;
         session.designBounced.set(spec.name, bounces);
         // 재료(기물 이름표·견본 배치)를 같이 돌려준다 — 되돌려 보내기를 «실패»로 읽고 짓기를 그만둔 모델이 있었다(2026-10-29 flash 「마법사의 서재」).
-        // 칩셋 목록 카드가 지시문에 없었으면(실내 낱말 없는 요청) 여기서 한 번 싣는다.
+        // 칩셋 목록 카드가 지시문에 없었고 read_specs 로도 안 읽었으면 여기서 한 번 싣는다.
         // 바깥 칩셋의 표(버들항)로 검사될 장소면 그 표의 카드를 준다 — 지시문의 카드가 다른 칩셋의 것일 수 있다(턴을 시작한 뒤 마을이 섰다).
         const table = layoutTableOf(env.ctx.project, spec, env.ctx.currentMapId);
         const ownTable = table !== HAND_INTERIOR_TILESET_ID;
-        const cardShown = ownTable ? interiorCardShown(table) : lean ? specShown("interior") : INTERIOR_WORDS.test(String(task ?? "")) || env.ctx.project.maps[env.ctx.currentMapId ?? ""]?.tilesetId === HAND_INTERIOR_TILESET_ID;
+        const cardShown = ownTable ? interiorCardShown(table) : lean ? specShown("interior") : interiorCardShown(HAND_INTERIOR_TILESET_ID);
         return text({ ok: false, notFailure: true, ...(cardShown ? {} : { catalog: (ownTable ? showInteriorCard(table) : undefined) ?? interiorCatalogCard(env.ctx.project, env.ctx.currentMapId, String(task ?? ""), String(env.request.projectKey ?? "")) }), summary: `Not built yet (not a failure) — you design "${spec.name}" cell by cell.${bounces > 1 ? ` This is reminder ${bounces}/${LAYOUT_BOUNCES}: hand-pixel interiors are built from spec.layout; zones, design and anchors are not used for them — send the place with spec.layout and nothing in zones.` : ""} Call make_place again with spec.layout: ${LAYOUT_FORMAT}. Ids are in the [Interior catalog] card; the grid rules are in the interior card. One place is one map with the rooms it needs (an inn: hall, kitchen, stairs, guest rooms; a jail: guard room, corridor, cells). Code lays the layout exactly and checks it.`,
           });
       }

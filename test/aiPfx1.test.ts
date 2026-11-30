@@ -221,8 +221,9 @@ describe("aiV2HouseDoorCard", () => {
 
     it("마을 결과가 그 마을의 실내 카드를 싣고(지시문의 카드는 v5), 문 목록은 건물 이름과 단을 싣는다", async () => {
       const t = turn();
-      // 지시문: 빈 프로젝트에서는 턴을 시작할 때 v5 카드가 실린다(마을이 아직 없다)
-      expect(buildV2SystemPrompt(t.ctx.project, t.start, TASK, undefined, "house-door-card").join("\n")).toContain(`[Interior catalog — chipset ${HAND_INTERIOR_TILESET_ID}`);
+      // 지시문은 실내 목록을 요청 낱말로 싣지 않는다(손 도트 실내 맵일 때만) — 모델이 read_specs 로 읽는다. 빈 프로젝트면 v5 카드(마을이 아직 없다).
+      expect(buildV2SystemPrompt(t.ctx.project, t.start, TASK, undefined, "house-door-card").join("\n")).not.toContain("[Interior catalog — chipset");
+      expect((await t.call("read_specs", { names: ["interior"] })).join("\n")).toContain(`[Interior catalog — chipset ${HAND_INTERIOR_TILESET_ID}`);
       const built = await t.village();
       expect(built[0]).toContain('"ok":true');
       const card = built.find((p) => p.includes("[Interior catalog — chipset beodeul_city"));
