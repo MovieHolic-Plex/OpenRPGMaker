@@ -275,7 +275,7 @@ export function listEditorCommands(): readonly EditorCommand[] {
     { id: "left-drawer-workshop", label: "화면: 공방 열기", category: "화면", keywords: ["workshop", "harness", "공방", "도트", "후보"], run: () => openLeftDrawer("workshop") },
     { id: "left-drawer-store", label: "화면: 에셋 스토어 열기", category: "화면", keywords: ["store", "asset", "market", "스토어", "에셋", "장터"], run: () => openLeftDrawer("store") },
     { id: "left-column-toggle", label: "화면: 왼쪽 열 접기/펴기", category: "화면", keywords: ["sidebar", "left", "collapse", "사이드바", "왼쪽", "접기", "펴기"], run: () => toggleLeftColumn() },
-    { id: "floating-minimap-toggle", label: "화면: 플로팅 미니맵 접기/펴기", category: "화면", keywords: ["minimap", "floating", "hud", "미니맵", "플로팅", "접기", "펴기"], run: () => window.dispatchEvent(new Event(FLOATING_MINIMAP_TOGGLE_EVENT)) },
+    { id: "floating-minimap-toggle", label: "화면: 미니맵 보기/숨기기", category: "화면", keywords: ["minimap", "floating", "hud", "미니맵", "플로팅", "접기", "펴기"], run: () => window.dispatchEvent(new Event(FLOATING_MINIMAP_TOGGLE_EVENT)) },
     { id: "floating-map-switcher-open", label: "맵: 빠른 맵 전환 열기", category: "화면", keywords: ["map", "switch", "jump", "맵", "전환", "이동"], run: () => window.dispatchEvent(new Event(FLOATING_MAP_SWITCHER_OPEN_EVENT)) },
     { id: "floating-doodad-palette-toggle", label: "오브젝트: 플로팅 오브젝트 팔레트 열기/닫기 (O)", category: "화면", keywords: ["object", "doodad", "prop", "stamp", "오브젝트", "두댓", "기물", "팔레트"], hotkey: "O", run: () => window.dispatchEvent(new Event(FLOATING_DOODAD_PALETTE_TOGGLE_EVENT)) },
     { id: "world-board-toggle", label: "월드: 월드 보드 열기/닫기 (M)", category: "화면", keywords: ["world", "board", "graph", "map", "월드", "보드", "맵 연결"], hotkey: "M", run: () => window.dispatchEvent(new Event("oprn:world-board-toggle")) },

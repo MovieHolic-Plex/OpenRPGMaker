@@ -24,6 +24,7 @@ import { installDelayedTooltips } from "@/editor/delayedTooltipRollout";
 import { runWhenPointerReleased } from "@/editor/pointerStrokeGate";
 import { canvasSmallTask } from "@/editor/smallTask/capsule";
 import { makeSvgIcon } from "@/editor/panels/tileToolbarIcons";
+import { FLOATING_MINIMAP_SHOWN_EVENT, FLOATING_MINIMAP_TOGGLE_EVENT, isFloatingMinimapShown } from "@/editor/panels/floatingMinimapHud";
 import { clearChildren, el } from "@/util/dom";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -142,7 +143,6 @@ export function renderCanvasToolPill(container: HTMLElement): void {
   const key = pillKey(state);
   const memo = pillRenderMemo.get(container);
   if (memo && memo.key === key && memo.first !== null && container.firstElementChild === memo.first && memo.first.isConnected) return;
-  const zoomMenuWasOpen = container.querySelector(".canvas-tool-pill-zoom.is-menu-open") !== null;
   clearChildren(container);
   container.classList.add("canvas-tool-pill");
   container.classList.toggle("is-wfc", state.tool === "wfc");
@@ -181,9 +181,87 @@ export function renderCanvasToolPill(container: HTMLElement): void {
     on: { click: () => { runUndoWithFeedback(); } },
   }) as HTMLButtonElement;
   undo.disabled = !canUndo;
-  container.append(undo, makeZoomControl(state.zoom, zoomMenuWasOpen), canvasSmallTask());
+  container.append(undo, canvasSmallTask());
   installDelayedTooltips(container);
   pillRenderMemo.set(container, { key, first: container.firstElementChild });
+}
+
+/**
+ * 오른쪽 아래 배율 알약(방향 C, 2026-11-30) — [지도 | − 200% +]. 지도 단추는 떠 있는 미니맵을 띄우고 숨긴다.
+ * 배율 글자를 누르면 예전과 같은 배율 목록이 위로 열린다(testid editor-zoom-* 계약은 목록이 지킨다).
+ */
+export function renderCanvasZoomPill(container: HTMLElement): void {
+  installMinimapShownRefresh(container);
+  const state = editorState.get();
+  const shown = isFloatingMinimapShown();
+  const key = `${state.zoom}|${shown ? 1 : 0}`;
+  const memo = pillRenderMemo.get(container);
+  if (memo && memo.key === key && memo.first !== null && container.firstElementChild === memo.first && memo.first.isConnected) return;
+  const zoomMenuWasOpen = container.querySelector(".canvas-tool-pill-zoom.is-menu-open") !== null;
+  clearChildren(container);
+  container.classList.add("canvas-zoom-pill");
+  container.setAttribute("role", "toolbar");
+  container.setAttribute("aria-label", "보기");
+  const current = state.zoom;
+  const step = (delta: number): void => { editorState.set({ zoom: stepEditorZoom(delta, EDITOR_ZOOM_LEVELS, current) }); };
+  const minimap = el("button", {
+    class: "canvas-tool-pill-button canvas-zoom-pill-map" + (shown ? " is-active" : ""),
+    children: [zoomPillIcon("map")],
+    attrs: { type: "button", "aria-label": shown ? "미니맵 숨기기" : "미니맵 보기", "aria-pressed": String(shown), title: shown ? "미니맵 숨기기" : "미니맵 보기" },
+    dataset: { testid: "canvas-zoom-minimap" },
+    on: { click: () => window.dispatchEvent(new Event(FLOATING_MINIMAP_TOGGLE_EVENT)) },
+  });
+  const out = el("button", {
+    class: "canvas-tool-pill-button canvas-zoom-pill-step",
+    children: [zoomPillIcon("minus")],
+    attrs: { type: "button", "aria-label": "축소", title: "축소 (−)" },
+    dataset: { testid: "canvas-zoom-out" },
+    on: { click: () => step(-1) },
+  }) as HTMLButtonElement;
+  const zoomIn = el("button", {
+    class: "canvas-tool-pill-button canvas-zoom-pill-step",
+    children: [zoomPillIcon("plus")],
+    attrs: { type: "button", "aria-label": "확대", title: "확대 (+)" },
+    dataset: { testid: "canvas-zoom-in" },
+    on: { click: () => step(1) },
+  }) as HTMLButtonElement;
+  out.disabled = EDITOR_ZOOM_LEVELS.indexOf(current) <= 0;
+  zoomIn.disabled = EDITOR_ZOOM_LEVELS.indexOf(current) >= EDITOR_ZOOM_LEVELS.length - 1;
+  container.append(minimap, el("span", { class: "canvas-tool-pill-divider", attrs: { "aria-hidden": "true" } }), out, makeZoomControl(current, zoomMenuWasOpen), zoomIn);
+  installDelayedTooltips(container);
+  pillRenderMemo.set(container, { key, first: container.firstElementChild });
+}
+
+const ZOOM_PILL_ICONS = {
+  map: "M6 2.8L2.5 4v9.2L6 12l4 1.2 3.5-1.2V2.8L10 4z M6 2.8V12 M10 4v9.2",
+  minus: "M3.5 8h9",
+  plus: "M8 3.5v9 M3.5 8h9",
+} as const;
+
+function zoomPillIcon(name: keyof typeof ZOOM_PILL_ICONS): SVGSVGElement {
+  const svg = document.createElementNS(SVG_NS, "svg");
+  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("width", "16");
+  svg.setAttribute("height", "16");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  svg.setAttribute("class", "canvas-tool-pill-icon");
+  const path = document.createElementNS(SVG_NS, "path");
+  path.setAttribute("d", ZOOM_PILL_ICONS[name]);
+  svg.append(path);
+  return svg;
+}
+
+let minimapListenerHost: HTMLElement | null = null;
+
+function installMinimapShownRefresh(container: HTMLElement): void {
+  if (minimapListenerHost === container) return;
+  const first = minimapListenerHost === null;
+  minimapListenerHost = container;
+  if (!first || typeof window === "undefined" || typeof window.addEventListener !== "function") return;
+  window.addEventListener(FLOATING_MINIMAP_SHOWN_EVENT, () => {
+    if (minimapListenerHost?.isConnected) renderCanvasZoomPill(minimapListenerHost);
+  });
 }
 
 /** 「200%」 글자 단추 — 누르면 배율 목록이 아래에 뜬다. −/+ 는 목록 맨 위 한 줄에 둔다. */
@@ -319,4 +397,5 @@ export function mountCanvasStatus(host: HTMLElement, positionNode: HTMLElement):
 export function resetCanvasToolPillForTests(): void {
   detachZoomMenuDismiss?.();
   historyListenerHost = null;
+  minimapListenerHost = null;
 }
