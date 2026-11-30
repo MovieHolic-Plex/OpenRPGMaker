@@ -1577,8 +1577,8 @@ export function mountBattleScene(options: BattleDomOptions): BattleDomController
     syncPlaybackStatus();
     syncEnemyListPanel(enemyPanel, snapshot.enemies, presentation, sequenceBusy);
     rebuildCommandPanelIfNeeded(snapshot);
-    syncResultHost(snapshot, showingResult);
     applyBattleDirectorState(root, directorState, snapshot);
+    syncResultHost(snapshot, showingResult);
     trainerIntro?.sync(directorState);
     // 명령 국면에 들어오면 커서 버튼이 포커스를 갖는다. acting 중 host 가 display:none 이라
     // rebuild 시점의 focus() 가 실패하고, 이후 시그니처가 같아 재포커스가 없었다(실측 BODY).
@@ -1858,8 +1858,10 @@ export function mountBattleScene(options: BattleDomOptions): BattleDomController
       // 도장만 걷는다. data-battle-finale 은 전투가 닫힐 때까지 둔다 — 지우면 결과 패널이 뜨는 순간
       // 승리 줌(1.035)과 전멸 흑백이 한 프레임에 원상으로 튀었다.
       field.querySelector(".battle-finale-stamp")?.remove();
-      if (finaleCelebrated !== snapshot.result) {
-        emitBattleJuice(snapshot.result === "victory" ? "victory" : snapshot.result === "defeat" ? "defeat" : "escape", root);
+      // 도주는 onEscapeOutcome(true) 에서 이미 도주음을 울렸고 승리/패배 섬광이 없다 —
+      // 예전에는 escape 에도 defeat 붉은 플래시와 중복 도주음이 터졌다.
+      if (snapshot.result !== "escape" && finaleCelebrated !== snapshot.result) {
+        emitBattleJuice(snapshot.result === "victory" ? "victory" : "defeat", root);
         flashBattleField(root, snapshot.result === "victory" ? "victory" : "defeat");
       }
       // 몬스터 장르: 몬스터가 레벨이 올랐으면 승리음이 끝난 뒤 레벨 업 소리(다른 장르는 playMonsterSfx 가 false).
