@@ -6,6 +6,25 @@
 
 <!-- releases -->
 
+## 0.488.0 — 2026-11-30
+
+### 주요 변경
+
+- **ai,store** — unify bundled, char-gen/object-gen, and store asset usage with opt-out auto-search (#5639) (`02ffa2e`)
+- **opening** — add 60 2D game opening techniques and animatic primitives (#5640) (`561c9d3`)
+- **desktop** — 데스크톱 앱 패키지에서 이미지·오디오·칩셋·초상 등 기본 내장 에셋이 누락되던 빌드 결함을 수정하고 패키징 전 자산 완결성 검증을 추가했습니다. (#5642) (`00098d4`)
+- **assets,editor,player** — prevent missed bundled chipset downloads, loader races, and transient 429/network failures (#5630) (`0ebcbf0`)
+
+### 기능
+
+- **ai,store** — unify bundled, char-gen/object-gen, and store asset usage with opt-out auto-search (#5639) (`02ffa2e`)
+- **opening** — add 60 2D game opening techniques and animatic primitives (#5640) (`561c9d3`)
+
+### 수정
+
+- **desktop** — 데스크톱 앱 패키지에서 이미지·오디오·칩셋·초상 등 기본 내장 에셋이 누락되던 빌드 결함을 수정하고 패키징 전 자산 완결성 검증을 추가했습니다. (#5642) (`00098d4`)
+- **assets,editor,player** — prevent missed bundled chipset downloads, loader races, and transient 429/network failures (#5630) (`0ebcbf0`)
+
 ## 0.487.0 — 2026-11-30
 
 ### 주요 변경
