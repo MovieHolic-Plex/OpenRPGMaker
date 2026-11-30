@@ -376,7 +376,9 @@ export async function runPiCommand(
     }), "Pi", [], lockRegion);
   };
   // 대기열(맵 하나 키)과 잠금(하위 트리·프로젝트 전체)의 범위가 달라 대기열을 통과해도 여기서 막힐 수 있다 — 버리지 않고 기다린다.
-  const claim = await acquireWhenFree(editorAiMapRuns, attempt, surface.signal ?? null, () => {
+  // 비어 있으면 바로 잡는다 — 이미 끊긴 신호도 실행 본문이 「중단」 결과를 게시하게 둔다. 기다림만 신호로 끊는다.
+  const first = attempt();
+  const claim = first.ok ? first : await acquireWhenFree(editorAiMapRuns, attempt, surface.signal ?? null, () => {
     surface.setStatus("앞 작업 끝나는 중…");
     surface.appendBubble("system", lockRegion
       ? "겹치는 영역에서 앞선 조수 작업이 진행 중이에요. 끝나면 이어서 시작합니다."
