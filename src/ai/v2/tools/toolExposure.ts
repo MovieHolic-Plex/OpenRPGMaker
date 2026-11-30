@@ -277,20 +277,36 @@ function withinSmallBudget(ordered: readonly PiToolShape[], maxChars = SMALL_TOO
   return keep;
 }
 
-export function exposeV2Tools(env: PiAssistantV2Env, allTools: readonly PiToolShape[]): V2ToolExposure {
+/** 선언이 바랄 때만 처음부터 싣는 v2 동사 — 동사는 늘 지어지고(verbs.ts), 선언이 없거나 바라지 않으면 필요할 때 싣는다. */
+export const DECLARED_VERBS: ReadonlySet<string> = new Set(["make_game", "add_boss_encounter", "add_ending_scene", "author_puzzle_chain", "generate_art", "read_specs"]);
+/** 이 선언(과 프로젝트 상태)이 그 동사를 처음부터 바라나 — 노출 단계와 선언 뒤 싣기(turn/declare.ts)가 같은 답을 쓴다. */
+export function declaredVerbWanted(name: string, intent: ReturnType<typeof classifyRequest>, project: Project, projectKey: string | undefined, task: string, lean: boolean, openingCg: boolean): boolean {
+  switch (name) {
+    case "make_game": return intent.makeGame;
+    case "add_boss_encounter": return intent.combat.boss;
+    case "add_ending_scene": return intent.ending;
+    // 변주 카드 구조 축이 이름 댄 동사는 선언에 없어도 싣는다 — 카드가 «author_puzzle_chain 으로 지어라» 하는데 동사가 없으면 따를 수 없다.
+    case "author_puzzle_chain": return intent.puzzle || (gameVariation(project, projectKey, task).variation?.structure?.tools ?? []).includes(name);
+    case "generate_art": return intent.wholeGame || (openingCg && intent.topics.includes("opening"));
+    case "read_specs": return lean;
+    default: return true;
+  }
+}
+
+/** later = 처음 목록에서 뺄 이름(직행 턴의 todo) · quiet = 분류 기록을 남기지 않는다(선언 뒤 다시 잴 때). */
+export function exposeV2Tools(env: PiAssistantV2Env, allTools: readonly PiToolShape[], options: { readonly later?: ReadonlySet<string>; readonly quiet?: boolean } = {}): V2ToolExposure {
   let tools = allTools;
   const task = String(env.request.task ?? "");
   // 이 요청을 어떻게 갈랐는지 실행 기록에 한 줄 남긴다 — 지시문·도구·검사가 모두 이 분류를 읽는다.
   const intent = classifyRequest(task, env.ctx.project);
   const openingPolicy = resolveOpeningPolicy({ canGenerateImages: env.canGenerateImages ?? Boolean(env.generateImage) });
-  env.emit({
+  if (!options.quiet) env.emit({
     type: "execution_status",
     name: "v2.request.intent",
     ok: true,
     summary: `요청 분류: ${describeIntent(intent)} · 오프닝${openingPolicy.canGenerateImages ? " (+CG)" : " (무생성)"}`,
     data: { scope: intent.scope, wholeGame: intent.wholeGame, why: intent.why, canGenerateImages: openingPolicy.canGenerateImages },
   });
-  const lazyOn = intent.tools.game && !intent.audio.musicOnly;
   // 장소를 짓지 않는 요청(readers.leanPromptFor)이면 장소 짓기 동사도 필요할 때 싣는다 — 지시문의 장소 카드와 함께 빠진다.
   // 구성기 세계의 게임(world.ts)도 같다 — 장소는 build_places 가 짓는다. 버들항 전용 숲길 도구는 그 세계에 싣지 않는다(다른 칩셋 맵이 섞인다).
   const composedWorld = composedWorldFor(env.ctx.project, env.request.projectKey ? String(env.request.projectKey) : undefined, task);
@@ -331,8 +347,11 @@ export function exposeV2Tools(env: PiAssistantV2Env, allTools: readonly PiToolSh
   // (2026-11-26 variant-remeasure 호러: «낮과 밤 두 번» 판이 configure_time_system 을 한 번도 싣지 않았다).
   const structureTools = new Set(intent.wholeGame && !repairTurn ? gameVariation(env.ctx.project, env.request.projectKey ? String(env.request.projectKey) : undefined, task).variation?.structure?.tools ?? [] : []);
   const pinned = (name: string) => intent.wholeGame && (WHOLE_GAME_ALWAYS.has(name) || structureTools.has(name) || (repairTurn ? WHOLE_GAME_REPAIR.has(name) : WHOLE_GAME_FIRST_BUILD.has(name)));
-  const isLazy = (t: PiToolShape) => hideForOpeningPolicy(t.name) ? true : small ? !small.has(t.name) : pinned(t.name) ? false : later(t.name) || (placeLazy && PLACE_BUILD_VERBS.has(t.name))
-    || (lazyOn && !!getTool(t.name) && (!V2_UP_FRONT.has(t.name) || !offeredSet.has(t.name)));
+  const unwanted = (name: string) => DECLARED_VERBS.has(name) && !declaredVerbWanted(name, intent, env.ctx.project, env.request.projectKey ? String(env.request.projectKey) : undefined, task, lean, openingPolicy.allowGeneratedOpeningCg);
+  // declare_turn 은 늘 처음부터 — 첫 호출이다.
+  const isLazy = (t: PiToolShape) => t.name === "declare_turn" ? false : hideForOpeningPolicy(t.name) || unwanted(t.name) || !!options.later?.has(t.name) ? true : small ? !small.has(t.name) : pinned(t.name) ? false : later(t.name) || (placeLazy && PLACE_BUILD_VERBS.has(t.name))
+    // v1 도구는 늘 V2_UP_FRONT ∩ 이 요청 묶음만 처음부터 싣는다 — 도구는 선언 전에 다 지어지고(verbs.ts), 나머지는 load_tools·이름 호출·선언 뒤 싣기(turn/declare.ts)로 온다.
+    || (!!getTool(t.name) && (!V2_UP_FRONT.has(t.name) || !offeredSet.has(t.name)));
   const seen: ShapeIndex = new Map();
   const upFront = tools.filter((t) => !isLazy(t)).map((t) => collapseRepeats(englishToolCopy(t, true), seen));
   const lazy = new Map<string, PiToolShape>();
