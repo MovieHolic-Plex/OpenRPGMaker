@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.468.0 — 2026-11-30
+
+### 주요 변경
+
+- **assets,object-gen-v2** — standardize urban vehicle/tree/building specs and bake 24 Carbon Medium city sprites (#5552) (`9870e8c`)
+
+### 기능
+
+- **assets,object-gen-v2** — standardize urban vehicle/tree/building specs and bake 24 Carbon Medium city sprites (#5552) (`9870e8c`)
+
 ## 0.467.0 — 2026-11-30
 
 ### 주요 변경
