@@ -856,6 +856,7 @@
 "API 키":"API 密钥",
 "API 키 · ChatGPT · Claude · Google · 내 PC 프로그램":"API 密钥 · ChatGPT · Claude · Google · 本机程序",
 "API 키 · OpenRouter · 직접 서버 · 연결 한도 보기":"API 密钥 · OpenRouter · 直连服务器 · 查看连接上限",
+"API 키 · 커스텀 서버":"API 密钥与自定义服务器",
 "API 키 없음":"无 API 密钥",
 "API 키 저장됨 {0}":"API 密钥已保存 {0}",
 "API 키가 필요합니다. 설정을 열어 LLM API 키와 baseUrl을 입력하세요.":"需要 API 密钥。请打开设置并输入 LLM API 密钥和 baseUrl。",
@@ -1147,6 +1148,7 @@
 "OpenRouter API 키를 붙여 넣어 주세요.":"请粘贴 OpenRouter API 密钥。",
 "OpenRouter 에서 키 만들기":"在 OpenRouter 创建密钥",
 "OpenRouter 키":"OpenRouter 密钥",
+"OpenRouter 키 또는 OpenAI 호환 서버 연결":"使用 OpenRouter 密钥或 OpenAI 兼容服务器连接",
 "OpenRouter 키가 필요해요.":"需要 OpenRouter 密钥。",
 "Opus 5.5 하나가 계획부터 만들기까지 해요.":"Opus 5.5 独自完成从计划到制作的全部工作。",
 "PNG·JPEG (표준)":"PNG·JPEG(标准)",
@@ -14329,6 +14331,7 @@
 "작업 {0}":"工作 {0}",
 "작업 {0}개":"{0}项任务",
 "작업 {0}단계":"任务 {0} 步",
+"작업 · 표시":"工作与显示",
 "작업 결과":"任务结果",
 "작업 결과를 확인하는 중":"正在检查工作结果",
 "작업 계획":"任务计划",
@@ -19778,8 +19781,5 @@
 "＋ 채집물 추가":"＋ 添加采集物",
 "＋ 추가":"＋ 添加",
 "＋ 행동 추가":"＋ 添加行动",
-"＝ 대입":"＝ 赋值",
-"작업 · 표시":"工作与显示",
-"API 키 · 커스텀 서버":"API 密钥与自定义服务器",
-"OpenRouter 키 또는 OpenAI 호환 서버 연결":"使用 OpenRouter 密钥或 OpenAI 兼容服务器连接"
+"＝ 대입":"＝ 赋值"
 }
