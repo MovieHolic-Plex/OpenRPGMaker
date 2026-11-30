@@ -61,7 +61,6 @@
   display: none;
 }
 
-.ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-deck-rail-actions > button.ai-workspace-log-trigger,
 .ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-deck-rail-actions > button.ai-deck-wide-open,
 .ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-deck-rail-actions > button.ai-suggestion-peek-header {
   display: none;

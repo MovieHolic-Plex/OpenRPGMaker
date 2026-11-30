@@ -5830,8 +5830,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     class: "ai-command-menu-item ai-assistant-menu-row",
     attrs: { type: "button", role: "menuitem" },
     dataset: { testid: "ai-command-menu-logs" },
-    children: [deckIcon("export"), el("span", { class: "ai-command-menu-label", text: "로그" })],
-    on: { click: () => { closeCommandMenu(); panel.querySelector<HTMLButtonElement>("[data-testid='ai-workspace-logs-toggle']")?.click(); } },
+    children: [deckIcon("copy"), el("span", { class: "ai-command-menu-label", text: "로그 복사" })],
+    on: { click: () => { closeCommandMenu(); panel.querySelector<HTMLButtonElement>("[data-testid='ai-workspace-log-copy']")?.click(); } },
   });
   commandMenu.replaceChildren(
     composerShell.newChatButton,

@@ -1,6 +1,7 @@
 import { retainActivityVisuals } from "./activityMediaArchive";
 import type { ActivityVisualRef } from "./activityVisual";
 import type { PiAgentEvent } from "./piAgent/protocol";
+import { isFlowStatusName } from "./v2/turn/flowLog";
 
 /** Display-independent, bounded execution receipts. Never retains a project or private thinking. */
 export interface ActivityEntry {
@@ -31,12 +32,12 @@ export interface ActivityTrace {
   readonly bytes: number;
   readonly serial: number;
 }
-export const ACTIVITY_ENTRY_LIMIT = 2000;
+export const ACTIVITY_ENTRY_LIMIT = 3000;
 /** 도구가 일을 끝내고 결과를 맵에 적용하는 중인 행의 요약. 화면은 이 문구로 「반영 중」을 알아본다. */
 export const ACTIVITY_APPLYING_SUMMARY = "작업 끝 · 맵에 반영 중";
 /** 브라우저가 적용을 끝낸 행. 워커의 tool_end(ACK 왕복 뒤)가 오면 그 결과로 덮인다. */
 export const ACTIVITY_APPLIED_SUMMARY = "맵에 반영됨";
-export const ACTIVITY_BYTE_LIMIT = 2_000_000;
+export const ACTIVITY_BYTE_LIMIT = 4_000_000;
 const PAYLOAD_LIMIT = 24_000;
 const PAYLOAD_EXPANSION_LIMIT = 5_000;
 const SECRET_KEY = /(?:authorization|cookie|password|secret|api[_-]?key|access[_-]?token|refresh[_-]?token|credential|^token$)/i;
@@ -145,7 +146,7 @@ export function recordActivityEvent(trace: ActivityTrace, event: PiAgentEvent, a
     if (index >= 0) trace = put(trace, { ...trace.entries[index]!, status: "ok", summary: ACTIVITY_APPLIED_SUMMARY }, index);
   }
   switch (event.type) {
-    case "execution_status": return put(trace, { ...base, name: event.name, kind: "status", summary: activityText(event.summary), status: event.ok === false ? "error" : "info", output: activityPayload(event.data) });
+    case "execution_status": return put(trace, { ...base, name: event.name, kind: isFlowStatusName(event.name) ? "flow" : "status", summary: activityText(event.summary), status: event.ok === false ? "error" : "info", output: activityPayload(event.data) });
     case "start": return put(trace, { ...base, summary: "모델 실행 시작", output: activityPayload(event) });
     case "turn": return put(trace, { ...base, summary: `모델 응답 대기 · ${event.index}번째 단계`, output: { index: event.index } });
     case "agent_spawn": return put(trace, { ...base, actor: event.agentId, summary: "작업 배정", output: activityPayload(event) });
