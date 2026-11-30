@@ -22,18 +22,26 @@ import { applyTransparentColorKeyBackground } from "@/assets/transparentColorKey
  * 보이는 칸만 시트를 읽고 색상 키를 뺀다. 같은 경로의 칸은 `transparentColorKeyDataUrl` 캐시를 공유한다.
  * 테스트 DOM 은 관찰자가 없거나 전부 교차로 알려 주므로 바로 그린다.
  */
+export type CharsetCellDimensions = {
+  readonly cellWidth?: number;
+  readonly cellHeight?: number;
+};
+
 export function applyCharsetFrameCropWhenVisible(
   target: HTMLElement,
   imagePath: string,
   selection: CharsetFrameSelection,
   scale = 1,
   root?: Element | null,
+  cellSize?: CharsetCellDimensions,
 ): void {
+  const cellW = cellSize?.cellWidth ?? CHARSET_FRAME_WIDTH;
+  const cellH = cellSize?.cellHeight ?? CHARSET_FRAME_HEIGHT;
   target.style.boxSizing = "content-box";
   target.style.backgroundClip = "padding-box";
-  target.style.width = `${CHARSET_FRAME_WIDTH * scale}px`;
-  target.style.height = `${CHARSET_FRAME_HEIGHT * scale}px`;
-  const paint = (): void => applyCharsetFrameCrop(target, imagePath, selection, scale);
+  target.style.width = `${cellW * scale}px`;
+  target.style.height = `${cellH * scale}px`;
+  const paint = (): void => applyCharsetFrameCrop(target, imagePath, selection, scale, cellSize);
   const testDom = typeof navigator !== "undefined" && /happy-?dom|jsdom/i.test(navigator.userAgent);
   if (testDom || typeof IntersectionObserver !== "function") {
     paint();
@@ -59,22 +67,31 @@ export function applyCharsetFrameCrop(
   target: HTMLElement,
   imagePath: string,
   selection: CharsetFrameSelection,
-  scale = 1
+  scale = 1,
+  cellSize?: CharsetCellDimensions,
 ): void {
+  const cellW = cellSize?.cellWidth ?? CHARSET_FRAME_WIDTH;
+  const cellH = cellSize?.cellHeight ?? CHARSET_FRAME_HEIGHT;
   target.style.boxSizing = "content-box";
   target.style.backgroundClip = "padding-box";
   target.style.backgroundRepeat = "no-repeat";
-  target.style.width = `${CHARSET_FRAME_WIDTH * scale}px`;
-  target.style.height = `${CHARSET_FRAME_HEIGHT * scale}px`;
+  target.style.width = `${cellW * scale}px`;
+  target.style.height = `${cellH * scale}px`;
   applyTransparentColorKeyBackground(target, imagePath);
-  target.style.backgroundSize = `${CHARSET_SHEET_COLUMNS * CHARSET_FRAME_WIDTH * scale}px ${
-    CHARSET_SHEET_ROWS * CHARSET_FRAME_HEIGHT * scale
+  target.style.backgroundSize = `${CHARSET_SHEET_COLUMNS * cellW * scale}px ${
+    CHARSET_SHEET_ROWS * cellH * scale
   }px`;
-  target.style.backgroundPosition = charsetFrameCropPosition(selection, scale);
+  target.style.backgroundPosition = charsetFrameCropPosition(selection, scale, cellSize);
 }
 
 /** 같은 시트의 다른 프레임 배경 위치 — 걷기 애니메이션 CSS 변수에 넣는 값. */
-export function charsetFrameCropPosition(selection: CharsetFrameSelection, scale = 1): string {
+export function charsetFrameCropPosition(
+  selection: CharsetFrameSelection,
+  scale = 1,
+  cellSize?: CharsetCellDimensions,
+): string {
   const source = charsetFrameSource(selection);
-  return `-${source.x * scale}px -${source.y * scale}px`;
+  const ratioX = (cellSize?.cellWidth ?? CHARSET_FRAME_WIDTH) / CHARSET_FRAME_WIDTH;
+  const ratioY = (cellSize?.cellHeight ?? CHARSET_FRAME_HEIGHT) / CHARSET_FRAME_HEIGHT;
+  return `-${source.x * ratioX * scale}px -${source.y * ratioY * scale}px`;
 }

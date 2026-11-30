@@ -3,6 +3,7 @@
 // 기존 도구(upsert_enemy·upsert_troop·place_field_enemy·place_chest·remove_event)로 뒤에서 채운다:
 // 층마다 보이는 적 수, 가장 깊은 곳 상자, 보스 그림이 잡몹·수문장과 다르게.
 import { blankCurrentMap } from "../placeTarget";
+import { findGiantBossCharsetAsset } from "@/assets/giantBossCharsets";
 import { ensureBossRest, ensureHealingAccess } from "../../story/healingAccess";
 import { DUNGEON_TYPES, type DungeonType } from "@/editor/dungeonKit/types";
 import { isPassable } from "@/project/collision";
@@ -188,9 +189,21 @@ export function enlargeBoss(run: BuildRun, mapId: string, d: Record<string, unkn
   const occupied = new Set(map.events.filter((e) => e.id !== ev.id).map((e) => e.y * w + e.x));
   const free = (x: number, y: number) => x >= 0 && y >= 0 && x < w && y < map.height && isPassable(project, map, x, y) && !occupied.has(y * w + x)
     && (map.upperTiles?.[y * w + x] ?? -1) < 0;
-  const stillConnected = (bx: number, by: number): boolean => {
+  const giantMeta = (ev.pages ?? []).map((pg) => findGiantBossCharsetAsset(pg.graphic?.sprite?.id)).find(Boolean);
+  const bodyW = giantMeta ? giantMeta.footprint.width : 3;
+  const bodyH = giantMeta ? giantMeta.footprint.height : 2;
+  const stillConnected = (bx: number, by: number, blockRows: number): boolean => {
     if (!reach || !start) return true;
-    const blocked = new Set([bx - 1, bx, bx + 1].map((x) => by * w + x));
+    const blocked = new Set<number>();
+    for (let r = 0; r < blockRows; r++) {
+      const ry = by - r;
+      if (ry < 0 || ry >= map.height) return false;
+      for (const dx of [-1, 0, 1]) {
+        const rx = bx + dx;
+        if (rx < 0 || rx >= w) return false;
+        blocked.add(ry * w + rx);
+      }
+    }
     if (blocked.has(start.y * w + start.x)) return false;
     const seen = new Uint8Array(reach.length);
     const q = [start]; seen[start.y * w + start.x] = 1;
@@ -199,34 +212,61 @@ export function enlargeBoss(run: BuildRun, mapId: string, d: Record<string, unkn
       if (x < 0 || y < 0 || x >= w || y >= map.height || seen[k] || !reach[k] || blocked.has(k)) continue;
       seen[k] = 1; q.push({ x, y });
     }
-    // 보스 앞(발밑 줄 아래 한 칸)에 설 수 있어야 싸움을 건다.
+    // 보스 앞(발밑 줄 아래 한 칸)이나 막힌 충돌 행 옆에 설 수 있어야 싸움을 건다.
     for (let k = 0; k < reach.length; k++) if (reach[k] && !blocked.has(k) && !seen[k]) return false;
-    return [bx - 1, bx, bx + 1].some((x) => seen[(by + 1) * w + x]) || seen[by * w + bx - 2] === 1 || seen[by * w + bx + 2] === 1;
+    const canStandFront = by + 1 < map.height && [bx - 1, bx, bx + 1].some((x) => x >= 0 && x < w && seen[(by + 1) * w + x] === 1);
+    const canStandSide = Array.from({ length: blockRows }, (_, r) => by - r).some(
+      (ry) => ry >= 0 && ((bx - 2 >= 0 && seen[ry * w + bx - 2] === 1) || (bx + 2 < w && seen[ry * w + bx + 2] === 1)),
+    );
+    return canStandFront || canStandSide;
   };
-  const fits = (x: number, y: number) => [-1, 0, 1].every((dx) => free(x + dx, y) && free(x + dx, y - 1)) && stillConnected(x, y);
+  const fits = (x: number, y: number, blockRows: number) =>
+    [-1, 0, 1].every((dx) => Array.from({ length: bodyH }, (_, r) => free(x + dx, y - r)).every(Boolean)) && stillConnected(x, y, blockRows);
   const room = roomsOf(d).find((r) => inRoom(r, ev));
-  let at: Pt | undefined = fits(ev.x, ev.y) ? { x: ev.x, y: ev.y } : undefined;
-  if (!at && allowMove) {
+  const findSpot = (blockRows: number): Pt | undefined => {
+    if (fits(ev.x, ev.y, blockRows)) return { x: ev.x, y: ev.y };
+    if (!allowMove) return undefined;
     const cands: (Pt & { dd: number })[] = [];
-    for (let y = 1; y < map.height - 1; y++) for (let x = 1; x < w - 1; x++) {
+    for (let y = bodyH - 1; y < map.height - 1; y++) for (let x = 1; x < w - 1; x++) {
       const dd = Math.abs(x - ev.x) + Math.abs(y - ev.y);
-      if ((room ? inRoom(room, { x, y }) && inRoom(room, { x: x - 1, y: y - 1 }) && inRoom(room, { x: x + 1, y }) : dd <= 4) && fits(x, y)) cands.push({ x, y, dd });
+      if ((room ? inRoom(room, { x, y }) && inRoom(room, { x: x - 1, y: y - (bodyH - 1) }) && inRoom(room, { x: x + 1, y }) : dd <= 4) && fits(x, y, blockRows)) cands.push({ x, y, dd });
     }
     cands.sort((a, b) => a.dd - b.dd);
     for (const c of cands.slice(0, 6)) {
       const moved = run.call("move_event", { mapId, eventId: ev.id, x: c.x, y: c.y });
       const now = run.ctx.project.maps[mapId]?.events.find((e) => e.id === ev.id);
-      if (moved.ok && now && now.x === c.x && now.y === c.y) { at = c; break; }
+      if (moved.ok && now && now.x === c.x && now.y === c.y) return c;
     }
+    return undefined;
+  };
+  let effPassRows = giantMeta ? giantMeta.passRows : 1;
+  let at = findSpot(effPassRows);
+  if (!at && giantMeta && effPassRows > 1) {
+    effPassRows = 1;
+    at = findSpot(1);
   }
-  if (!at) { warnings.push(`보스(${ev.name ?? ev.id}): 3×2 몸이 들어갈 빈 바닥이 없어 1칸 크기 그대로 둔다`); return undefined; }
+  if (!at) {
+    if (giantMeta) {
+      const curEv = run.ctx.project.maps[mapId]?.events.find((e) => e.id === ev.id);
+      (curEv?.pages ?? []).forEach((page, pageIndex) => {
+        if (!page.footprint || (page.footprint.width === 1 && page.footprint.height === 1 && (page.passRows ?? 1) === 1)) return;
+        run.call("patch_event_page", { mapId, eventId: curEv!.id, pageIndex, set: { footprint: { width: 1, height: 1 }, passRows: 1 } });
+      });
+    }
+    warnings.push(`보스(${ev.name ?? ev.id}): ${bodyW}×${bodyH} 몸이 들어갈 빈 바닥이 없어 1칸 크기 그대로 둔다`);
+    return undefined;
+  }
   const cur = run.ctx.project.maps[mapId]!.events.find((e) => e.id === ev.id)!;
   (cur.pages ?? []).forEach((page, pageIndex) => {
     if (!page.graphic?.sprite) return;
-    const res = run.call("patch_event_page", { mapId, eventId: cur.id, pageIndex, set: { graphic: { ...page.graphic, scale, scaleMode: "auto" }, footprint: { width: 3, height: 2 }, passRows: 1 } });
+    const giantBoss = findGiantBossCharsetAsset(page.graphic.sprite.id);
+    const patchSet = giantBoss
+      ? { graphic: { ...page.graphic, scale: 1, scaleMode: "auto" }, footprint: giantBoss.footprint, passRows: effPassRows }
+      : { graphic: { ...page.graphic, scale, scaleMode: "auto" }, footprint: { width: 3, height: 2 }, passRows: 1 };
+    const res = run.call("patch_event_page", { mapId, eventId: cur.id, pageIndex, set: patchSet });
     if (!res.ok) warnings.push(`보스 크게 그리기 실패: ${String(res.summary).slice(0, 140)}`);
   });
-  return `${cur.name ?? cur.id} ${scale}배·몸 3×2 (${at.x},${at.y})`;
+  return `${cur.name ?? cur.id} ${giantMeta ? 1 : scale}배·몸 ${bodyW}×${bodyH} (${at.x},${at.y})`;
 }
 
 /** 층마다 보이는 적 수·가장 깊은 곳 상자를 맞춘다(도구 손잡이가 없는 것만). */

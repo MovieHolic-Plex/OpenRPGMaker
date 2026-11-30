@@ -21807,6 +21807,7 @@
     "event-graphic-resource-tex_easyrpg_charset_vehicles",
     "event-graphic-resource-tex_farming_charset_chicken",
     "event-graphic-resource-tex_farming_charset_cow",
+    "event-graphic-resource-tex_oprn_boss_charset_undead1",
     "event-graphic-resource-tex_oprn_charset_actor_poses1",
     "event-graphic-resource-tex_oprn_charset_actor_poses10",
     "event-graphic-resource-tex_oprn_charset_actor_poses11",
@@ -21991,6 +21992,7 @@
     "event-graphic-resource-tex_easyrpg_charset_vehicles": "button{}",
     "event-graphic-resource-tex_farming_charset_chicken": "button{}",
     "event-graphic-resource-tex_farming_charset_cow": "button{}",
+    "event-graphic-resource-tex_oprn_boss_charset_undead1": "button{}",
     "event-graphic-resource-tex_oprn_charset_actor_poses1": "button{}",
     "event-graphic-resource-tex_oprn_charset_actor_poses10": "button{}",
     "event-graphic-resource-tex_oprn_charset_actor_poses11": "button{}",
@@ -22226,6 +22228,7 @@
     "scarloxy-charset-people1",
     "scarloxy-charset-people2",
     "가운데",
+    "거대 언데드 보스 1 (3×3)",
     "대상 이벤트",
     "동물",
     "몬스터 1",
@@ -22255,7 +22258,7 @@
     "패턴"
    ],
    "tags": {
-    "button": 139,
+    "button": 140,
     "div": 16,
     "fieldset": 2,
     "input": 8,
@@ -22263,7 +22266,7 @@
     "legend": 2,
     "option": 2,
     "select": 1,
-    "span": 128
+    "span": 129
    },
    "tagByTestid": {
     "event-command-edit-summary": "div",
@@ -22308,6 +22311,7 @@
     "event-graphic-resource-tex_easyrpg_charset_vehicles": "button",
     "event-graphic-resource-tex_farming_charset_chicken": "button",
     "event-graphic-resource-tex_farming_charset_cow": "button",
+    "event-graphic-resource-tex_oprn_boss_charset_undead1": "button",
     "event-graphic-resource-tex_oprn_charset_actor_poses1": "button",
     "event-graphic-resource-tex_oprn_charset_actor_poses10": "button",
     "event-graphic-resource-tex_oprn_charset_actor_poses11": "button",
@@ -22428,8 +22432,8 @@
     "event-command-edit-summary": "모습 바꾸기",
     "event-command-frame-walk-preview": ""
    },
-   "testidCount": 157,
-   "controlCount": 148
+   "testidCount": 158,
+   "controlCount": 149
   },
   "classes": [
    "active",

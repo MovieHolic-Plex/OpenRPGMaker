@@ -49,17 +49,43 @@ export const SURFACES: Readonly<Record<string, SurfaceDecl>> = {
   sengoku_edo: { road: { tags: ["흙길", "돌길"] } },
   murim_wuxia: { road: { tags: ["흙길", "돌길", "산길", "청석"] } },
   steampunk_city: {
-    road: { tags: ["길", "도로", "보도", "포석", "화강암 연석 포석길", "빅토리아 적벽돌 광장"] },
+    road: {
+      tags: [
+        "길",
+        "도로",
+        "보도",
+        "포석",
+        "그을음 낀 빅토리아 화강암 포석",
+        "헤링본 적벽돌 광장 포장",
+        "화강암 연석 포석길 (공원 잔디 위)",
+        "화강암 연석 포석길 (석탄재 마당 위)",
+        "빅토리아 적벽돌 광장 (화강암 포석 위)",
+        "석탄재 공업 오솔길 (공원 잔디 위)",
+      ],
+    },
     lay: [
       { group: "sp-v2-at-cobble-on-turf", material: "화강암 연석 포석길 (공원 잔디 위)" },
       { group: "sp-v2-at-brick-on-cobble", material: "빅토리아 적벽돌 광장 (화강암 포석 위)" },
     ],
   },
   cyberpunk_city: {
-    road: { tags: ["도로", "길", "보도", "포석", "사이버 폴리머 보도 판석", "젖은 도심 아스팔트 도로", "구룡 뒷골목 노후 콘크리트 판석"] },
+    road: {
+      tags: [
+        "도로",
+        "길",
+        "보도",
+        "포석",
+        "사이버 폴리머 보도 판석",
+        "젖은 도심 아스팔트 도로",
+        "구룡 뒷골목 노후 콘크리트 판석",
+        "사이버 보도 연석 오토타일 (젖은 아스팔트 바탕)",
+        "구룡 골목 콘크리트 오토타일 (젖은 아스팔트 바탕)",
+        "메가코프 기하 광장 타일 오토타일 (사이버 보도 바탕)",
+      ],
+    },
     lay: [
       { group: "cp-v1-at-sidewalk-on-tarmac", material: "사이버 보도 연석 오토타일 (젖은 아스팔트 바탕)" },
-      { group: "cp-v1-at-alley-on-tarmac", material: "구룡 뒷골목 콘크리트 오토타일 (젖은 아스팔트 바탕)" },
+      { group: "cp-v1-at-alley-on-tarmac", material: "구룡 골목 콘크리트 오토타일 (젖은 아스팔트 바탕)" },
     ],
   },
   pirate_isles: {
