@@ -51,6 +51,8 @@ import { installAutoProviderSwitching } from "@/editor/panels/aiAutoProvider";
 import { runStartupAiHealthCheck } from "@/editor/panels/aiStartupHealth";
 import { showConfirm } from "@/editor/ui/modal";
 import { renderCanvasToolbar, setCanvasZoomPillHost } from "@/editor/panels/editorZoomToolbar";
+import { mountCanvasCommandBar } from "@/editor/panels/canvasCommandBar";
+import { mountCanvasLiveLine } from "@/editor/panels/canvasLiveLine";
 import { ensureReliefSidePanel, mountReliefToolbar } from "@/editor/panels/reliefToolbar";
 import { mountWfcRegionPrompt } from "@/editor/panels/wfcPrompt";
 import {
@@ -151,6 +153,7 @@ let disposeReliefToolbar: (() => void) | null = null;
 let disposeWfcPrompt: (() => void) | null = null;
 let disposeFloatingMinimapHud: (() => void) | null = null;
 let disposeEditorMoodPreview: (() => void) | null = null;
+let disposeCanvasCommandBar: (() => void) | null = null;
 let disposeCanvasBottomDock: (() => void) | null = null;
 let disposeAiSelectionContextStrip: (() => void) | null = null;
 let disposeWorldBoardHotkeys: (() => void) | null = null;
@@ -316,7 +319,13 @@ export function renderEditor(main: HTMLElement): void {
   paintPersistenceBanner();
   // 오른쪽 아래 배율 알약 [지도 | − 200% +] (방향 C). 미니맵은 평소 숨고 이 지도 단추가 띄운다.
   const zoomPill = el("div", { class: "canvas-zoom-pill-host", dataset: { testid: "canvas-zoom-pill" } });
-  canvasArea.append(canvasScrollShell, mapLockBanner, canvasToolbar, zoomPill, authoringJourney, canvasStatus, cursorDiagnostics);
+  canvasArea.append(canvasScrollShell, mapLockBanner, zoomPill, authoringJourney, canvasStatus, cursorDiagnostics);
+  // 아래 한 줄 바 [도구 | 되돌리기 | ✦ 입력] + 바로 위 진행 줄(방향 C). 도구 칸은 예전 캔버스 알약 노드 그대로다.
+  disposeCanvasCommandBar?.();
+  const liveHost = el("div", { dataset: { testid: "canvas-live-line-host" } });
+  const commandBar = mountCanvasCommandBar(canvasArea, canvasToolbar, liveHost);
+  const disposeLiveLine = mountCanvasLiveLine(liveHost);
+  disposeCanvasCommandBar = () => { disposeLiveLine(); commandBar.dispose(); };
   // 「지형」 막대·지형지물 팝업 — 지형 도구일 때만 보인다(reliefToolbar.ts).
   disposeReliefToolbar?.();
   disposeReliefToolbar = mountReliefToolbar(canvasArea);
