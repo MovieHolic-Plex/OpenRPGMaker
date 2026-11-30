@@ -145,7 +145,7 @@ describe("characterMaking", () => {
     it("칩은 맞는데 짝 얼굴이 없는 사람은 걷기 칩 없이 얼굴만 그린다", async () => {
       const base = createBlankProject();
       const ctx: ToolContext = { project: structuredClone(base) };
-      villager(ctx, "ev_officer", "마을 경찰관", "charset:tex_oprn_charset_scarloxy_people1:0");
+      villager(ctx, "ev_officer", "마을 경비병", "charset:tex_oprn_charset_scarloxy_people1:0");
       const targets = facelessFitCharacters(ctx.project, base);
       expect(targets.map((t) => t.eventId)).toEqual(["ev_officer"]);
       const started: string[] = [];
@@ -158,8 +158,8 @@ describe("characterMaking", () => {
     it("같은 칩을 입은 사람 여럿은 한 외형·한 얼굴을 나눠 쓴다", async () => {
       const base = createBlankProject();
       const ctx: ToolContext = { project: structuredClone(base) };
-      villager(ctx, "ev_officer1", "마을 경찰관 A", "charset:tex_oprn_charset_scarloxy_people1:0");
-      villager(ctx, "ev_officer2", "마을 경찰관 B", "charset:tex_oprn_charset_scarloxy_people1:0");
+      villager(ctx, "ev_officer1", "마을 경비병 A", "charset:tex_oprn_charset_scarloxy_people1:0");
+      villager(ctx, "ev_officer2", "마을 경비병 B", "charset:tex_oprn_charset_scarloxy_people1:0");
       const targets = facelessFitCharacters(ctx.project, base);
       expect(targets).toHaveLength(1);
       let draws = 0;
