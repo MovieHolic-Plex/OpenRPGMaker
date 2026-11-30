@@ -6,6 +6,21 @@
 
 <!-- releases -->
 
+## 0.483.0 — 2026-11-30
+
+### 주요 변경
+
+- **assets** — complete paired portraits for Undead 1–2 (16), face-only humans (30), and all monsters/animal (37) — 83/83 · 420/420 100% (#5614) (`ac241b3`)
+- **ci-fast** — parallelize demo-bake & electron-store tsc, restore 2-shard parity, and hardlink ext4 node_modules cache (#5624) (`0efeff7`)
+
+### 기능
+
+- **assets** — complete paired portraits for Undead 1–2 (16), face-only humans (30), and all monsters/animal (37) — 83/83 · 420/420 100% (#5614) (`ac241b3`)
+
+### 성능
+
+- **ci-fast** — parallelize demo-bake & electron-store tsc, restore 2-shard parity, and hardlink ext4 node_modules cache (#5624) (`0efeff7`)
+
 ## 0.482.0 — 2026-11-30
 
 ### 주요 변경
