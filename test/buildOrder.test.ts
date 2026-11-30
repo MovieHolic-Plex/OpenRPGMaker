@@ -298,6 +298,14 @@ describe("characterFit", () => {
       expect(characterRoleOf("미라 여관에 가 봐", "미라")).toBeUndefined();
       expect(characterRoleOf("무기점 주인 늙은 영감님", "무기점 주인")?.elder).toBe(true);
     });
+
+    // 2026-11-30: role 「행상인」 + 이름 「들꽃 장수」를 이어 붙여 첫 규칙(꽃집)이 이겼다.
+    it("명시한 role 이 이름보다 이긴다", () => {
+      expect(characterRoleOf("들꽃 장수", "들꽃 장수")?.rule.label).toBe("꽃집");
+      expect(characterRoleOf("행상인 들꽃 장수", "들꽃 장수", "행상인")?.rule.label).toBe("상인");
+      expect(characterRoleOf("들꽃 장수", "들꽃 장수", "마을 사람")).toBeUndefined();
+      expect(characterRoleOf("들꽃 장수 할머니", "들꽃 장수 할머니", "행상인")).toMatchObject({ elder: true, gender: "female" });
+    });
   });
 });
 

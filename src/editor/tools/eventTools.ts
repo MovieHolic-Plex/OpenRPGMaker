@@ -1877,7 +1877,7 @@ function roleChipWarning(draft: Project, mapId: string, event: GameEvent, role: 
   const g = event.pages?.find((page) => page.graphic?.sprite?.id && !page.graphic.transparent && !page.graphic.appearanceId)?.graphic;
   if (!g?.sprite || !event.name) return [];
   const told = characterRoleText(draft, mapId, event.id);
-  const fit = chipFitsRole(charsetEntryOf(g.sprite.id, decodeCharsetFrameIndex(typeof g.pattern === "number" ? g.pattern : 0).characterIndex), `${told} ${eventRoleText(event)}`, `${told} ${event.name}`);
+  const fit = chipFitsRole(charsetEntryOf(g.sprite.id, decodeCharsetFrameIndex(typeof g.pattern === "number" ? g.pattern : 0).characterIndex), `${told} ${eventRoleText(event)}`, event.name ?? "", told);
   return fit.fits ? [] : [`그림이 역할과 맞지 않는다: ${fit.why}. 맞는 칸이 없으면 이대로 두거나 generate_walk_chip 을 부른다 — 부르지 않아도 실행 끝에 걷기 칩과 얼굴을 새로 만든다.`];
 }
 
