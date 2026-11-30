@@ -116,19 +116,29 @@ function demoText(distDir) {
 export function planOnDemand({ distDir, blobs, demos }) {
   const moved = [];
   const kept = { demo: [], untracked: [] };
+  const seen = new Set();
   for (const rule of ONDEMAND_RULES) {
     const dir = join(distDir, rule.prefix);
     if (!existsSync(dir)) continue;
     for (const file of walk(dir)) {
       const rel = relative(distDir, file).split("\\").join("/");
       if (!rule.match(rel)) continue;
+      seen.add(rel);
       if (rule.usedByDemo(rel, demos)) { kept.demo.push(rel); continue; }
       const bytes = readFileSync(file);
       if (blobs.get(rel) !== blobId(bytes)) { kept.untracked.push(rel); continue; }
       moved.push({ rel, file, bytes: bytes.length, sha256: createHash("sha256").update(bytes).digest("hex") });
     }
   }
-  return { moved, kept };
+  const missing = [];
+  for (const rel of blobs.keys()) {
+    if (seen.has(rel)) continue;
+    if (ONDEMAND_RULES.some((rule) => rel.startsWith(rule.prefix) && rule.match(rel))) {
+      missing.push(rel);
+    }
+  }
+  missing.sort();
+  return { moved, kept, missing };
 }
 
 function main() {
@@ -139,6 +149,10 @@ function main() {
   const onRemote = git(["branch", "-r", "--contains", commit]).trim() || git(["tag", "--points-at", commit]).trim();
   if (!onRemote) process.stderr.write(`warning: ${commit} 가 원격 브랜치·태그에 없다 — 푸시 전까지 앱이 뺀 파일을 받지 못한다\n`);
   const plan = planOnDemand({ distDir, blobs: trackedBlobs(ONDEMAND_RULES.map((r) => r.prefix)), demos: demoText(distDir) });
+  if (plan.missing.length > 0) {
+    const sample = plan.missing.slice(0, 10).join(", ");
+    throw new Error(`ondemand: ${plan.missing.length} git-tracked public asset(s) missing from ${relative(REPO_ROOT, distDir) || "dist"} (sparse-checkout 오염 또는 copyPublicDir 누락 의심): ${sample}`);
+  }
   const total = plan.moved.reduce((sum, item) => sum + item.bytes, 0);
   process.stdout.write(`ondemand: ${plan.moved.length} files ${(total / 1e6).toFixed(1)}MB out of the package; kept ${plan.kept.demo.length} demo-referenced, ${plan.kept.untracked.length} not matching ${commit.slice(0, 9)}\n`);
   if (dry) return;

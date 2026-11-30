@@ -178,6 +178,15 @@ jobs:
             exit 1
           fi
 
+      # mdc2 러너는 작업 폴더를 잡 사이에 남긴다(job-completed 훅). ci-fast·ci-related-tests 가 남긴
+      # `.git/info/sparse-checkout`(`!public/**`, `!*.png`, `!public/assets/shared/**`)이 섞이면
+      # public/ 전체가 빠진 채 359MB 패키지가 구워졌다(2026-12-01 v0.478~v0.486 실측). 빈 폴더에서 받는다(_tool 캐시는 유지).
+      - name: mdc2 작업 폴더 비우기
+        if: runner.environment == 'self-hosted' && (steps.preflight.outputs.needed == 'true' || steps.preflight.outputs.draft == 'true')
+        run: |
+          set -euo pipefail
+          find "$GITHUB_WORKSPACE" -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +
+
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         if: steps.preflight.outputs.needed == 'true' || steps.preflight.outputs.draft == 'true'
         with:
@@ -186,13 +195,15 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
           # 데스크톱 빌드에 쓰지 않는 대용량 작업·문서·시험 폴더(~1.2GB: tiledata·harness-data·assets/source·test 등)는 받지 않는다.
-          # vite.config.ts(genKitsDrift) 가 읽는 tiledata/gen-kits.lock.json 과 src/concepts/draft.ts 가 import 하는 harness-data/game-concepts/ 는 유지한다.
+          # vite.config.ts(genKitsDrift) 가 읽는 tiledata/gen-kits.lock.json, electron-builder APP_FILES 의 tiledata/worldmap-kit.lock.json,
+          # src/concepts/draft.ts 가 import 하는 harness-data/game-concepts/ 는 유지한다.
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /*
             !/tiledata/*
             /tiledata/gen-kits.lock.json
+            /tiledata/worldmap-kit.lock.json
             !/harness-data/*
             /harness-data/game-concepts/
             !/assets/source/
@@ -212,6 +223,11 @@ jobs:
         if: steps.preflight.outputs.needed == 'true' || steps.preflight.outputs.draft == 'true'
         with:
           node-version: 24
+
+      # sparse-checkout 오염 등으로 public/ 추적 파일이 하나라도 빠졌으면 무거운 빌드 전에 1초 안에 실패시킨다.
+      - name: 체크아웃 public/ 자산 완결성 확인
+        if: steps.preflight.outputs.needed == 'true'
+        run: node scripts/verify-desktop-dist.mjs --stage checkout
 
       - name: 릴리스 캐시와 bun
         if: steps.preflight.outputs.needed == 'true'
@@ -377,6 +393,8 @@ jobs:
           test -s dist/ondemand-assets.json
           # 패키지에 실릴 PNG 를 무손실로 다시 압축한다(oxipng, 화소 그대로). 저장소 원본은 그대로다.
           node scripts/desktop-png-optimize.mjs
+          # electron-builder 직전: git 추적 public/ 전부가 dist 또는 ondemand-assets.json 으로 커버되는지 검증한다.
+          node scripts/verify-desktop-dist.mjs --stage dist
 
       - name: 데스크톱 패키지 압축
         if: steps.preflight.outputs.needed == 'true'
