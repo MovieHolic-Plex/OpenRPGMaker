@@ -1,0 +1,428 @@
+/* 아래 한 줄 바와 진행 줄 — 방향 C(2026-11-30, 시안 mock-C.png · mock-C-working.png).
+   src/editor/panels/canvasCommandBar.ts · canvasLiveLine.ts. 도구 칸은 예전 캔버스 알약(.canvas-toolbar) 노드를
+   그대로 담으므로, 그 위치 규칙(가운데 위 top 16px)을 여기서 끄고 바 안의 한 칸으로 만든다.
+   이 파일은 map/index.css 맨 끝이라 같은 특이도의 알약·선택 막대 규칙보다 뒤에서 이긴다. */
+
+.canvas-command-bar {
+  align-items: center;
+  backdrop-filter: var(--glass-blur-panel);
+  background: var(--bg-glass);
+  border: 0.5px solid color-mix(in srgb, var(--text-1) 10%, transparent);
+  border-radius: 18px;
+  bottom: 18px;
+  box-shadow: var(--shadow-pop);
+  box-sizing: border-box;
+  display: flex;
+  gap: 2px;
+  left: 50%;
+  max-width: calc(100% - 300px);
+  padding: 6px;
+  position: absolute;
+  transform: translateX(-50%);
+  transition: box-shadow 140ms ease;
+  width: 700px;
+  z-index: var(--z-canvas-chip);
+}
+
+/* 영역을 끌어 막대가 들어오면 바 전체가 초점 고리를 두른다(시안 mock-C). */
+.canvas-command-bar.has-selection {
+  box-shadow: 0 0 0 1.5px var(--accent), 0 0 0 5px color-mix(in srgb, var(--accent) 14%, transparent), var(--shadow-pop);
+}
+
+/* 도구 칸 — 예전 알약을 바 안의 납작한 줄로. */
+.canvas-area .canvas-command-bar .canvas-toolbar {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  flex: none;
+  left: auto;
+  max-width: none;
+  padding: 0;
+  position: static;
+  top: auto;
+  transform: none;
+}
+
+.canvas-command-bar .canvas-tool-pill-button {
+  border-radius: 10px;
+  color: var(--text-2);
+  height: 36px;
+  min-width: 36px;
+  padding: 0;
+  width: 36px;
+}
+
+.canvas-command-bar .canvas-tool-pill-icon {
+  height: 18px;
+  width: 18px;
+}
+
+/* 고른 도구는 파란 판(시안 .tool.on). */
+.canvas-command-bar .canvas-tool-pill-button.is-active,
+.canvas-command-bar .canvas-tool-pill-button.is-active:hover {
+  background: var(--accent);
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--accent) 35%, transparent);
+  color: var(--on-accent);
+}
+
+/* 도구 글자(「영역」 · 「WFC」)는 바에서 숨긴다 — 이름은 title · aria-label 이 말한다. */
+.canvas-command-bar .canvas-tool-pill-button-text {
+  display: none;
+}
+
+.canvas-command-bar .canvas-tool-pill-divider,
+.canvas-command-divider {
+  background: color-mix(in srgb, var(--text-1) 10%, transparent);
+  flex: none;
+  height: 22px;
+  margin: 0 5px;
+  width: 1px;
+}
+
+/* ✦ 입력 칸 */
+.canvas-command-composer {
+  align-items: center;
+  display: flex;
+  flex: 1 1 auto;
+  gap: 9px;
+  min-width: 0;
+  padding-left: 6px;
+}
+
+.canvas-command-composer[hidden] {
+  display: none;
+}
+
+.canvas-command-spark {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  color: var(--accent);
+  cursor: pointer;
+  display: inline-flex;
+  flex: none;
+  height: 28px;
+  justify-content: center;
+  padding: 0;
+  width: 24px;
+}
+
+.canvas-command-spark-icon,
+.canvas-command-send-icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.canvas-command-spark-icon { stroke-width: 1.8; }
+.canvas-command-send-icon { stroke-width: 2.2; }
+
+.canvas-command-input {
+  background: transparent;
+  border: 0;
+  color: var(--text-1);
+  flex: 1 1 auto;
+  font: 400 14px/22px var(--font-ui);
+  height: 22px;
+  margin: 0;
+  min-width: 0;
+  outline: none;
+  padding: 0;
+  resize: none;
+}
+
+.canvas-command-input::placeholder {
+  color: var(--text-3);
+}
+
+.canvas-command-send {
+  align-items: center;
+  background: var(--accent);
+  border: 0;
+  border-radius: 50%;
+  color: var(--on-accent);
+  cursor: pointer;
+  display: inline-flex;
+  flex: none;
+  height: 32px;
+  justify-content: center;
+  padding: 0;
+  width: 32px;
+}
+
+.canvas-command-send.is-empty {
+  background: color-mix(in srgb, var(--text-2) 16%, transparent);
+  color: var(--on-accent);
+  cursor: default;
+}
+
+.canvas-command-spark:focus-visible,
+.canvas-command-send:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* 영역 선택 막대가 꽂히는 자리 — 비어 있으면 자리를 차지하지 않는다. */
+.canvas-command-selection-slot {
+  display: contents;
+}
+
+/* 꽂힌 선택 막대: 떠 있는 카드 모양을 벗고 바의 입력 칸이 된다.
+   빠른 동작 줄 · 서랍 · 더 보기는 바 위로 뜨는 판이다(「선택한 W×H」 조각을 누르면 빠른 동작 줄이 펼쳐진다). */
+.canvas-command-bar .selection-action-chips.is-docked {
+  animation: none;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: row;
+  max-width: none;
+  min-width: 0;
+  padding: 0 0 0 6px;
+  position: static;
+  width: auto;
+}
+
+.canvas-command-bar .selection-action-chips.is-docked .selection-action-drawer-composer {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  flex: 1 1 auto;
+  gap: 9px;
+  padding: 0;
+}
+
+.canvas-command-bar .selection-action-chips.is-docked .selection-action-drawer-composer > .selection-action-spark {
+  display: none;
+}
+
+.canvas-command-bar .selection-action-chips.is-docked .selection-action-prompt {
+  font-size: 14px;
+  height: 32px;
+  line-height: 22px;
+}
+
+.canvas-command-bar .selection-action-chips.is-docked .selection-action-chip.selection-action-send {
+  border-radius: 50%;
+  height: 32px;
+  min-width: 32px;
+  width: 32px;
+}
+
+.selection-action-size-chip {
+  display: none;
+}
+
+.selection-action-chips.is-docked .selection-action-size-chip {
+  align-items: center;
+  background: var(--accent-muted);
+  border: 0;
+  border-radius: 8px;
+  color: var(--accent);
+  cursor: pointer;
+  display: inline-flex;
+  flex: none;
+  font: 600 12.5px/1 var(--font-ui);
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px 0 7px;
+  white-space: nowrap;
+}
+
+.selection-action-chips.is-docked .selection-action-size-chip svg {
+  fill: none;
+  height: 13px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  width: 13px;
+}
+
+.selection-action-chips.is-docked .selection-action-size-chip[aria-expanded="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.canvas-command-bar .selection-action-chips.is-docked .selection-action-compact-row,
+.canvas-command-bar .selection-action-chips.is-docked .selection-action-drawer:not([hidden]),
+.canvas-command-bar .selection-action-chips.is-docked .selection-action-reason:not(:empty) {
+  backdrop-filter: var(--glass-blur-panel);
+  background: var(--bg-glass);
+  border: 0.5px solid color-mix(in srgb, var(--text-1) 10%, transparent);
+  border-radius: 14px;
+  bottom: calc(100% + 10px);
+  box-shadow: var(--shadow-pop);
+  left: 0;
+  margin: 0;
+  padding: 6px;
+  position: absolute;
+}
+
+.canvas-command-bar .selection-action-chips.is-docked:not(.is-actions-open) .selection-action-compact-row {
+  display: none;
+}
+
+.canvas-command-bar .selection-action-chips.is-docked .selection-action-drawer:not([hidden]) {
+  right: 0;
+}
+
+.canvas-command-bar .selection-action-chips.is-docked.is-actions-open .selection-action-drawer:not([hidden]),
+.canvas-command-bar .selection-action-chips.is-docked.is-actions-open .selection-action-more-popover {
+  bottom: calc(100% + 64px);
+}
+
+/* 진행 줄(바 바로 위 한 줄, 시안 mock-C-working) */
+.canvas-live-line-host {
+  bottom: 84px;
+  display: flex;
+  justify-content: center;
+  left: 50%;
+  max-width: calc(100% - 300px);
+  pointer-events: none;
+  position: absolute;
+  transform: translateX(-50%);
+  z-index: var(--z-canvas-chip);
+}
+
+.canvas-live-line {
+  align-items: center;
+  backdrop-filter: var(--glass-blur-panel);
+  background: var(--bg-glass);
+  border: 0.5px solid color-mix(in srgb, var(--text-1) 10%, transparent);
+  border-radius: 20px;
+  box-shadow: var(--shadow-pop);
+  display: flex;
+  gap: 10px;
+  height: 40px;
+  overflow: hidden;
+  padding: 0 6px 0 14px;
+  pointer-events: auto;
+  white-space: nowrap;
+}
+
+.canvas-live-line[hidden] {
+  display: none;
+}
+
+.canvas-live-items {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+  min-width: 0;
+}
+
+.canvas-live-item {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  color: var(--text-2);
+  cursor: pointer;
+  display: inline-flex;
+  font: 500 12.5px/1 var(--font-ui);
+  gap: 6px;
+  height: 28px;
+  padding: 0 2px;
+}
+
+.canvas-live-item.is-lead {
+  color: var(--text-1);
+  font-size: 13px;
+  font-weight: 650;
+  gap: 9px;
+}
+
+.canvas-live-item:hover {
+  color: var(--text-1);
+}
+
+.canvas-live-item:focus-visible,
+.canvas-live-stop:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.canvas-live-glyph {
+  background: var(--accent);
+  border-radius: 50%;
+  flex: none;
+  height: 6px;
+  width: 6px;
+}
+
+.canvas-live-glyph[data-state="needs-input"],
+.canvas-live-glyph[data-state="failed"],
+.canvas-live-item[data-attention="true"] .canvas-live-glyph {
+  background: var(--warning);
+}
+
+.canvas-live-glyph[data-state="applied"] {
+  background: var(--text-3);
+}
+
+.canvas-live-glyph.is-spinner {
+  animation: canvas-live-spin 0.9s linear infinite;
+  background: transparent;
+  border: 2px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  border-top-color: var(--accent);
+  box-sizing: border-box;
+  height: 14px;
+  width: 14px;
+}
+
+@keyframes canvas-live-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .canvas-live-glyph.is-spinner { animation: none; }
+}
+
+.canvas-live-sep {
+  background: color-mix(in srgb, var(--text-1) 10%, transparent);
+  flex: none;
+  height: 16px;
+  width: 1px;
+}
+
+.canvas-live-stop {
+  align-items: center;
+  background: color-mix(in srgb, var(--text-2) 14%, transparent);
+  border: 0;
+  border-radius: 50%;
+  color: var(--text-1);
+  cursor: pointer;
+  display: inline-flex;
+  flex: none;
+  height: 28px;
+  justify-content: center;
+  margin-left: 2px;
+  padding: 0;
+  width: 28px;
+}
+
+.canvas-live-stop::before {
+  background: currentColor;
+  border-radius: 2px;
+  content: "";
+  height: 9px;
+  width: 9px;
+}
+
+.canvas-live-stop[hidden] {
+  display: none;
+}
+
+.canvas-live-action {
+  font-weight: 650;
+}
+
+.canvas-live-detail {
+  color: var(--text-2);
+  font-weight: 400;
+}

@@ -28,6 +28,18 @@ function mapNameOf(presence: Presence): string {
   return map?.name ?? "";
 }
 
+/** 첫 항목은 동작을 굵게, 나머지(· 맵 · 단계)를 옅게 — 시안 mock-C-working. */
+function liveLineParts(presence: Presence, lead: boolean): HTMLElement[] {
+  const text = liveLineText(presence, lead);
+  if (!lead) return [el("span", { class: "canvas-live-text", text })];
+  const action = presence.action || presence.name;
+  const rest = text.startsWith(action) ? text.slice(action.length) : "";
+  return [el("span", {
+    class: "canvas-live-text",
+    children: [el("strong", { class: "canvas-live-action", text: rest ? action : text }), ...(rest ? [el("span", { class: "canvas-live-detail", text: rest })] : [])],
+  })];
+}
+
 /** 첫 항목의 글: 「집 짓는 중 · 실바나 마을 · 3단계」. 다른 항목은 맵 이름만(점 색이 상태를 말한다). */
 export function liveLineText(presence: Presence, lead: boolean): string {
   const map = mapNameOf(presence);
@@ -87,7 +99,7 @@ export function mountCanvasLiveLine(host: HTMLElement): () => void {
           dataset: { testid: "canvas-live-item", presenceId: presence.id, state: presence.state, attention: String(needsUser(presence)) },
           children: [
             el("span", { class: `canvas-live-glyph${isActive(presence) && lead ? " is-spinner" : ""}`, dataset: { state: presence.state }, attrs: { "aria-hidden": "true" } }),
-            el("span", { class: "canvas-live-text", text: liveLineText(presence, lead) }),
+            ...liveLineParts(presence, lead),
           ],
           on: { click: (event) => togglePresencePopover(presence.id, event.currentTarget as HTMLElement, { source: "bar", placement: "above", barEl: root }) },
         }));
