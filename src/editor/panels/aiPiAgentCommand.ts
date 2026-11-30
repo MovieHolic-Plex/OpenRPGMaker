@@ -442,9 +442,14 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
   // 그 항목들은 제자리에서 고치지 않는 공유 항목이라 하나씩 양보하며 미리 요약해 믿어 둔다 — 그러면 아래 동기 요약은 맵·DB 만 센다.
   // 왜(2026-11-30 실측, 91MB 프로젝트): 첫 전송 직후 이 요약 하나가 메인 스레드를 약 1.5s 세웠다(조수에게 지시하면 에디터가 멈춤).
   // 중단돼도 끝까지 미리 한다(양보하며) — 여기서 멈추면 아래 동기 요약이 남은 항목을 한 덩어리로 다시 센다. 중단 결과는 아래 실행 경로가 낸다.
+  const primedIdentity = store.getProjectIdentity().id;
   await primeSharedEntryDigests(store.getCurrent(), yieldToTask);
   // 미리 하기는 큰 프로젝트에서 수 초 양보한다 — 그 사이 다른 프로젝트를 열었으면 이 실행의 기준을 새 프로젝트로 잡지 않는다.
-  if (aiProjectRunKey() !== projectKey) return false;
+  // 런타임 정체성 id 로 본다(실행 키는 저장소 준비 전후로 모양이 바뀐다 — 같은 프로젝트를 «바뀜» 으로 보면 안 된다).
+  if (store.getProjectIdentity().id !== primedIdentity) {
+    surface.appendBubble("system", "준비하는 사이 다른 프로젝트가 열려서 이 지시는 시작하지 않았어요.");
+    return false;
+  }
   const base = store.getCurrent();
   const { base: proposalBase, baseline } = captureApplyAuthority(base);
   const config = loadAiConfig();
