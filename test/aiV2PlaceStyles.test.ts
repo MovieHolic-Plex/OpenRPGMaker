@@ -60,7 +60,8 @@ describe("builder dispatch reads style, never the name", () => {
   it.each(cases)("%o → %s", (s, id) => {
     const got = builderFor(spec(s))?.id;
     if (id) expect(got).toBe(id);
-    else expect([JOSEON_BUILDER.id, WIZARDING_BUILDER.id, MODERN_KR_BUILDER.id, JP_CITY_BUILDER.id, MONSTER_TOWN_BUILDER.id]).not.toContain(got);
+    // 화풍을 안 적으면 그 화풍 빌더가 받지 않는다(거리·집의 기본은 일본 도시 빌더 — 이름과 상관없다).
+    else expect([JOSEON_BUILDER.id, WIZARDING_BUILDER.id, MODERN_KR_BUILDER.id, MONSTER_TOWN_BUILDER.id]).not.toContain(got);
   });
 });
 

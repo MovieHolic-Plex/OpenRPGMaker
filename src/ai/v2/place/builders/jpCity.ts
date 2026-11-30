@@ -521,8 +521,12 @@ export const JP_CITY_BUILDER: PlaceBuilder = {
 
 /** v2 계획 모델에게 주는 일본 도시 지식(≤900자). */
 export const JP_CITY_CARD =
-  "[Modern Japan type:street|house, style jp-modern] street = one street map. spec.preset picks its layout: shopping (default) · residential · shitamachi (alley) · shotengai (covered arcade) · a street kind id · or one district " +
-  `(one map = one district grammar): ${JP_REGION_PRESET_LINE} (or any compose_jp_region id). The code does not read the name or features to pick these. features words: ` +
+  "[Modern Japan type:street|house, style jp-modern] street = one street map; spec.preset picks its layout (shopping default · residential · shitamachi · shotengai · a street kind · a district — list on first use). features words: " +
   "shops konbini·izakaya·ramen·cafe·sento·bento·machiya·apartment·office·garage, props vending/자판기·park/공원·crosswalk/횡단보도·signal·bus stop·post box·river/다리 (bridge)·bench·sakura·bicycle·car·lamp. " +
-  "size small 40×28 · medium 48×36 · large 60×48. house = one home or shop interior; spec.preset = program id (default house-1f; floors 2 = two floors + stairs): " + JP_HOUSE_PROGRAM_IDS_LINE + ". " +
+  "size small 40×28 · medium 48×36 · large 60×48. house = one home or shop interior; spec.preset = program id (default house-1f; floors 2 = two floors + stairs). " +
   "Without a preset, zones kind can set rooms directly (ldk·washitsu·bedroom·kitchen·genkan·bath·toilet·study). Props to leave out: hints.avoidProps «bike,vend,…» (or a feature like «no bicycle»). After building a street and its interiors, link each shop door with link_jp_city_interior{mapId:street, door:{x,y} from the summary «문: … (x,y)», interiorMapId} — it places both transfers, the door kind and the konbini chime (no extra sound command). People: add_people / add_street_walkers. Towers and subway lines are not possible here (reported). hints: variant·parkForest. For a station front pick the layout yourself: hints.length short|medium|long, hints.plaza rotary|crossing|square, hints.landmark fountain|hachiko|clock|zelkova|kiosk, hints.shops «books,cafe,…» (4–7 in order from books·cafe·pharmacy·ramen·bakery·izakaya·sushi·soba·teishoku·flower·barber·cleaning·wagashi·conbini·parking·office), hints.mirror — set only what the request decided (every layout has a crosswalk). Leave unmentioned knobs empty — empty varies per run; filled makes the same request always give the same street.";
+
+/** 판(preset) 목록 — 화풍을 처음 쓸 때(make_place 화풍 관문) 또는 read_specs street 로 준다(지시문 예산). */
+export const JP_CITY_PRESETS_CARD =
+  "[jp-modern presets] street spec.preset: shopping (default) · residential · shitamachi (alley) · shotengai (covered arcade) · a street kind id · or one district " +
+  `(one map = one district grammar): ${JP_REGION_PRESET_LINE} (or any compose_jp_region id). house spec.preset = program id (default house-1f): ${JP_HOUSE_PROGRAM_IDS_LINE}.`;

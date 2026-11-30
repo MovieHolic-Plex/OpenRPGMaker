@@ -111,7 +111,9 @@ export function makeVerbContext(env: PiAssistantV2Env, session: V2Session) {
   const promptStyles = stylePromptCards(env.ctx.project, env.ctx.currentMapId);
   const styleGate = (verb: string, style: string | undefined) => {
     const kind = STYLE_SPEC_KINDS.find((k) => k === style);
-    if (!kind || !env.contextEpoch || promptStyles.has(kind) || session.specsShown.get(kind) === epoch()) return undefined;
+    // 한국·일본 현대 판 목록은 street 카드(read_specs·specGate)에도 들어 있다 — 그걸 받았으면 준 것으로 센다.
+    const viaStreet = (kind === "kr-modern" || kind === "jp-modern") && session.specsShown.get("street") === epoch();
+    if (!kind || !env.contextEpoch || (promptStyles as ReadonlySet<string>).has(kind) || viaStreet || session.specsShown.get(kind) === epoch()) return undefined;
     return withSpecText({ ok: false, notFailure: true, summary: `Not done yet (not a failure): this is your first ${verb} with style «${kind}» in this conversation, so its presets follow. Pick spec.preset (and zones[].kind) from them, then call ${verb} again.` }, showSpecs([kind]));
   };
   const problemCount = (seen: Seen | undefined, mapIds: readonly string[], reviewLayoutSpace: boolean) => !seen ? Infinity

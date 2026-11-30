@@ -76,9 +76,9 @@ const line = (presets: readonly PlacePreset[]): string => presets.map((p) => `${
 
 /** 화풍 카드 — 장소 짓기 카드 맨 앞에 싣는다. style·preset 은 모델이 고른다(코드는 낱말로 고르지 않는다). */
 export function placeStyleCard(): string {
-  return `[Place style — you choose] spec.style is exactly one id: ${PLACE_STYLES.map((s) => `${s.id} = ${s.about}`).join("; ")}. `
-    + "Leave it out for fantasy (a village with no style, theme or hints.kind gets this game's own village chipset instead). The code never guesses style from names or words — a Joseon tavern needs style:\"joseon\", a Seoul street needs style:\"kr-modern\". "
-    + "spec.preset picks one prepared layout of that style (ids are in the style's card); leave it out for that style's default.";
+  return `[Place style — you choose] spec.style = one id: ${PLACE_STYLES.map((s) => s.id).join(" · ")} (ids explained in the make_place schema). `
+    + "Omit for fantasy; a village with no style, theme or hints.kind gets this game's own village chipset. Never guessed from names — a Joseon tavern needs style:\"joseon\". "
+    + "spec.preset = one prepared layout of that style (its ids come with the style's card on first use); omit for the default.";
 }
 
 export { line as presetLine };

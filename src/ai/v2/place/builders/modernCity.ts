@@ -174,8 +174,11 @@ export const MODERN_KR_BUILDER: PlaceBuilder = {
   build: (run, spec, previous) => (spec.type === "house" ? buildHouse(run, spec, previous) : buildStreet(run, spec, previous)),
 };
 
+/** 늘 싣는 짧은 카드 — 판(preset) 목록은 화풍을 처음 쓸 때 MODERN_KR_PRESETS_CARD 로 준다(지시문 예산). */
 export const MODERN_KR_CARD =
-  "[Modern Korea type:street|house, style kr-modern] Put style:\"kr-modern\" for Seoul or present-day Korea (the code does not read names for this). " +
-  `street = Korean district, sized to the requested shops. spec.preset = district id: ${KR_DISTRICT_KINDS.map((k) => k.id).join(", ")} (no preset = chosen by game key). ` +
-  "features can request shops: 편의점, 카페, 은행, 병원, 사무실, 호텔, 백화점, 아파트, 주택, 빵집, 우체국, 경찰서. " +
-  `house = one interior in that city; spec.preset = its program id (no preset = apartment): ${KR_HOUSE_PROGRAM_LINE}.`;
+  "[Modern Korea type:street|house, style kr-modern] street = Korean district sized to the requested shops; house = one interior in that city. " +
+  "features can request shops: 편의점, 카페, 은행, 병원, 사무실, 호텔, 백화점, 아파트, 주택, 빵집, 우체국, 경찰서. spec.preset = district id (street) or program id (house) — the list comes on first use.";
+
+export const MODERN_KR_PRESETS_CARD =
+  `[kr-modern presets] street spec.preset = district id: ${KR_DISTRICT_KINDS.map((k) => k.id).join(", ")} (no preset = chosen by game key). ` +
+  `house spec.preset = program id (no preset = apartment): ${KR_HOUSE_PROGRAM_LINE}.`;

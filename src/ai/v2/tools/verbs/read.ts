@@ -1,6 +1,6 @@
 // 읽기·묻기 동사 — read_specs · room_parts · inspect · restore_event · ask_user · ask_helpers.
 import type { PiToolShape } from "@/ai/piAgent/toolAdapter";
-import { PLACE_SPEC_KINDS } from "../../prompt/placeSpecs";
+import { READABLE_SPEC_KINDS } from "../../prompt/placeSpecs";
 import { HAND_INTERIOR_TILESET_ID } from "@/editor/handInterior/builder";
 import { createBuildRun } from "../../shared/buildRun";
 import { builderFor } from "../../place/builders";
@@ -20,11 +20,11 @@ export function readVerbs(c: VerbContext) {
   const readSpecs: PiToolShape = {
     name: "read_specs", label: "장소 카드 읽기", concurrency: "shared",
     description: "Read the specs for building places (they are not in your prompt). interior = inns, shops, studies, jails, houses inside (with the interior chipset catalog); village; dungeon (also caves); street (modern Japan/Korea streets and houses); people (NPCs); draw_object. Read the kinds you will build, once, before the first build call of that kind.",
-    parameters: { type: "object", properties: { names: { type: "array", items: { type: "string", enum: [...PLACE_SPEC_KINDS, "all"] } } }, required: ["names"], additionalProperties: false },
+    parameters: { type: "object", properties: { names: { type: "array", items: { type: "string", enum: [...READABLE_SPEC_KINDS, "all"] } } }, required: ["names"], additionalProperties: false },
     async execute(_id, params) {
       const asked = ((params as { names?: unknown })?.names ?? []) as unknown[];
-      const kinds = asked.includes("all") ? [...PLACE_SPEC_KINDS] : PLACE_SPEC_KINDS.filter((k) => asked.includes(k));
-      if (!kinds.length) return text({ ok: false, summary: `Pass names from: ${PLACE_SPEC_KINDS.join(", ")} (or all).` });
+      const kinds = asked.includes("all") ? [...READABLE_SPEC_KINDS] : READABLE_SPEC_KINDS.filter((k) => asked.includes(k));
+      if (!kinds.length) return text({ ok: false, summary: `Pass names from: ${READABLE_SPEC_KINDS.join(", ")} (or all).` });
       return withSpecText({ ok: true, summary: `Specs for ${kinds.join(", ")} follow — use them in your build calls.` }, showSpecs(kinds));
     },
   };
