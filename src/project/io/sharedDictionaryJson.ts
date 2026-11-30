@@ -417,9 +417,13 @@ export function runFastRoundtripCheck(project: Project, unchangedBaseline?: Proj
         piece = JSON.stringify(value);
       }
     } else if (key === "tilesets" && isPlainRecord(value)) {
+      const referencedTilesetIds = new Set<string>();
+      for (const map of Object.values(project.maps)) {
+        if (map?.tilesetId) referencedTilesetIds.add(map.tilesetId);
+      }
       const tilesetParts: string[] = [];
       for (const id of Object.keys(value)) {
-        if (pendingDefaultTilesetBuilder(project.tilesets, id)) continue;
+        if (pendingDefaultTilesetBuilder(project.tilesets, id) && !referencedTilesetIds.has(id)) continue;
         const entry = value[id];
         const full = (project.tilesets as Record<string, unknown>)[id];
         const candidate = isBundledTilesetDiffView(entry) && isPlainRecord(full) && !Object.hasOwn(full, "terrainTemplates")

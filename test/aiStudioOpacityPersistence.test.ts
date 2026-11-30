@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { clearConversations } from "@/ai/conversationStore";
 import { editorState } from "@/editor/editorState";
 import { renderAiChatPanel, teardownAiChatPanel, whenAiChatPanelSettled } from "@/editor/panels/aiChatPanel";
-import { AI_BACKGROUND_OPACITY_KEY } from "@/editor/panels/aiPanelLayout";
+import { AI_BACKGROUND_OPACITY_KEY, applyAiBackgroundOpacity, saveAiBackgroundOpacity } from "@/editor/panels/aiPanelLayout";
 import { closeAiSettingsModal, openAiSettingsModal } from "@/editor/panels/aiSettingsModal";
 import { renderTopbar } from "@/editor/panels/menu";
 import { listEditorCommands } from "@/editor/commandRegistry";
@@ -56,7 +56,7 @@ async function boot(): Promise<HTMLElement> {
 function openTopbarAiSettings(): void {
   expect(listEditorCommands().some((entry) => entry.id === "topbar-ai-settings"), "⌘K AI 설정 명령").toBe(true);
   openAiSettingsModal();
-  control("ai-settings-tab-display").click();
+  control("ai-settings-tab-work").click();
 }
 
 /**
@@ -68,29 +68,25 @@ function toggleStudioFromCommand(): void {
   requestAiStudioToggle();
 }
 
-function setDensity(value: number): void {
-  openTopbarAiSettings();
-  const range = control<HTMLInputElement>("ai-background-opacity");
-  expect(range.type).toBe("range");
-  range.value = String(value);
-  range.dispatchEvent(new Event("input", { bubbles: true }));
-  control("ai-settings-close").click();
+function setDensity(panel: HTMLElement, value: number): void {
+  saveAiBackgroundOpacity(value);
+  applyAiBackgroundOpacity(panel, value);
 }
 
 function expectDensity(panel: HTMLElement, value: number): void {
   expect(localStorage.getItem(AI_BACKGROUND_OPACITY_KEY)).toBe(String(value));
   expect(panel.style.getPropertyValue("--ai-background-opacity")).toBe(`${value}%`);
   openTopbarAiSettings();
-  expect(control<HTMLInputElement>("ai-background-opacity").value).toBe(String(value));
+  expect(control<HTMLSelectElement>("ai-font-size").value).toBe("large");
   control("ai-settings-close").click();
 }
 
 describe("studio background-density preference lifecycle", () => {
   // Happy DOM is intentional: FakeDom's style attribute does not reset its style object.
   it.each(["ai-studio-exit", "studio-command", "ai-collapse"])("preserves current preferences through studio entry and %s", async (exitControl) => {
-    // Given a real settings input on a mounted floating panel.
+    // Given a mounted floating panel with saved density & font preferences.
     const panel = await boot();
-    setDensity(100);
+    setDensity(panel, 100);
     expectDensity(panel, 100);
 
     // When studio opens from the ⌘K command and exits or collapses.
@@ -138,11 +134,11 @@ describe("studio background-density preference lifecycle", () => {
   it("keeps settings changed during studio instead of restoring an entry snapshot", async () => {
     // Given studio entered with a different density.
     const panel = await boot();
-    setDensity(100);
+    setDensity(panel, 100);
     toggleStudioFromCommand();
 
     // When the active studio's settings change, then exit and enter again.
-    setDensity(78);
+    setDensity(panel, 78);
     expectDensity(panel, 78);
     control("ai-studio-exit").click();
     expectDensity(panel, 78);

@@ -179,7 +179,7 @@ import { TilePaintEngine } from "@/editor/TilePaintEngine";
 import { DragOperationHandler } from "@/editor/DragOperationHandler";
 import { findWorkingEventCoveringPoint } from "@/project/eventDrafts";
 import { topTileInStack } from "@/project/mapOverlayTiles";
-import type { GameMap, MapId } from "@/project/types";
+import type { GameMap, MapId, Project } from "@/project/types";
 import { clearMapDissolveVeil } from "@/editor/mapDissolveVeil";
 import { prefersReducedMotion } from "@/util/reducedMotion";
 import { toast } from "@/util/toast";
@@ -208,7 +208,7 @@ import { cellLift, reliefCellLiftPx, reliefLiftField, reliefPickCell, reliefRead
 import type { ReliefData } from "@/project/relief/types";
 import { ReliefLiveStrips } from "@/editor/reliefLiveStrips";
 import { SunlightLayer } from "@/player/sunlightLayer";
-import { ensureTilesetTexture } from "@/editor/tilesetImage";
+import { ensureTilesetTexture, tilesetTextureKey } from "@/editor/tilesetImage";
 import { isUserInteracting } from "@/util/yieldToTask";
 
 const PhaserRuntime = getLoadedPhaser();
@@ -597,7 +597,11 @@ export class EditScene extends PhaserRuntime.Scene {
     host?.querySelector("[data-map-loading]")?.remove();
     host?.removeAttribute("aria-busy");
     this.initTextureRedraw();
-    registerBundledFrames(this, store.getCurrent());
+    const initialProject = store.getCurrent();
+    registerBundledFrames(this, initialProject);
+    // preload 진행 중 프로젝트 교체·정규화가 일어나거나 일시 로드 실패가 난 번들/업로드 칩셋을 즉시 보충한다.
+    ensureUploadedTilesetTextures(this, initialProject, this.requestTextureRedraw, { onlyMapTilesets: true });
+    ensureBundledProjectTextures(this, initialProject, this.requestTextureRedraw);
     this.cameras.main.setBackgroundColor(readCanvasSurroundColor());
     this.detachCanvasSurround = watchCanvasSurroundColor((color) => {
       this.cameras.main.setBackgroundColor(color);
@@ -1326,9 +1330,21 @@ export class EditScene extends PhaserRuntime.Scene {
   // 부팅은 맵이 쓰지 않는 이식 소스 칩셋을 싣지 않는다(bundled.ts unusedGraftSourceTextureKeys). 칠하기·맵 편집이 이식 칸을 처음 두면
   // 프레임당 한 번만 확인해 그때 싣는다. 싣는 동안 그 칸은 가져오기 길과 같이 바탕 시트로 그려지고, 끝나면 다시 굽는다.
   private graftSourceCheckQueued = false;
-  // 이미 싣기를 부탁한 소스 칩셋 키. 타일셋 객체로 기억하면 같은 타일셋에서 두 번째로 새 소스가 필요해질 때
-  // (기물을 하나 더 찍을 때) 다시 부탁하지 않아 그 기물이 빈 칸으로 그려졌다 — 소스 키 단위로 기억한다.
-  private readonly graftSourcesRequested = new Set<string>();
+  // 소스 키별 마지막 요청 시각. 영구 Set 으로 막으면 일시 실패(429·네트워크) 뒤 다시는 복구되지 않으므로 짧은 쿨다운만 둔다.
+  private readonly graftSourcesRequestedAt = new Map<string, number>();
+  private static readonly GRAFT_SOURCE_RETRY_COOLDOWN_MS = 3_000;
+
+  private mapNeedsTilesetTexture(project: Project, mapId: MapId | null): boolean {
+    if (!mapId || !this.textures) return false;
+    const map = project.maps[mapId];
+    const tileset = map ? project.tilesets[map.tilesetId] : undefined;
+    if (!tileset) return false;
+    if (tileset.image.type === "bundled") {
+      return !this.textures.exists(tileset.image.id);
+    }
+    return !this.textures.exists(tilesetTextureKey(tileset));
+  }
+
   private queueGraftSourceCheck(): void {
     if (this.graftSourceCheckQueued) return;
     this.graftSourceCheckQueued = true;
@@ -1339,10 +1355,14 @@ export class EditScene extends PhaserRuntime.Scene {
       const map = mapId ? project.maps[mapId] : undefined;
       const tileset = map ? project.tilesets[map.tilesetId] : undefined;
       if (!map || !tileset) return;
+      const now = Date.now();
       const missing = unloadedGraftSourcesForMap(map, tileset, (key) => this.textures.exists(key))
-        .filter((key) => !this.graftSourcesRequested.has(key));
+        .filter((key) => {
+          const last = this.graftSourcesRequestedAt.get(key);
+          return last === undefined || now - last >= EditScene.GRAFT_SOURCE_RETRY_COOLDOWN_MS;
+        });
       if (missing.length === 0) return;
-      for (const key of missing) this.graftSourcesRequested.add(key);
+      for (const key of missing) this.graftSourcesRequestedAt.set(key, now);
       ensureBundledProjectTextures(this, project, this.requestTextureRedraw);
     });
   }
@@ -1352,14 +1372,20 @@ export class EditScene extends PhaserRuntime.Scene {
     // 자료 보관함에서 방금 가져온 캐릭셋은 preload 가 끝난 뒤에 생긴다 — 텍스처를 뒤늦게
     // 실어 주지 않으면 그 캐릭셋을 쓴 이벤트가 새로고침 전까지 빈 칸으로 보인다.
     // 타일 칠하기(scope: "map")마다 업로드 목록을 훑지 않도록 자산/프로젝트 변경에서만 돈다.
-    // 예외: 이벤트를 넣는 맵 편집(eventId 가 있고 칸 목록이 없다). AI 작업함 배치가 이 경로다 —
-    // 이게 없으면 번들 캐릭셋(상자·주민)을 처음 쓰는 이벤트가 빈 칸 표식으로만 보였다(2026-09-28 실측).
+    // 예외:
+    //  1) 이벤트를 넣는 맵 편집(eventId 가 있고 칸 목록이 없다). AI 작업함 배치가 이 경로다 —
+    //     이게 없으면 번들 캐릭셋(상자·주민)을 처음 쓰는 이벤트가 빈 칸 표식으로만 보였다(2026-09-28 실측).
+    //  2) 맵 칩셋 변경(setMapTileset 등은 scope: "map" 이다) 등으로 대상 맵의 번들/업로드 타일셋 텍스처가
+    //     아직 씬에 없는 경우 — 건너뛰면 캔버스 전체가 빠진 텍스처(__MISSING)로 그려진다.
+    const currentProject = store.getCurrent();
+    const targetMapId = (change.scope === "map" ? change.mapId : undefined) ?? this.mapId();
     const addsEventGraphic = change.scope === "map" && Boolean(change.eventId) && !change.cells?.length;
-    if (change.scope !== "map" || addsEventGraphic) {
-      ensureUploadedCharsetTextures(this, store.getCurrent(), this.requestTextureRedraw);
-      ensureUploadedEventSpriteTextures(this, store.getCurrent(), this.requestTextureRedraw);
-      ensureUploadedTilesetTextures(this, store.getCurrent(), this.requestTextureRedraw, { onlyMapTilesets: true });
-      ensureBundledProjectTextures(this, store.getCurrent(), this.requestTextureRedraw);
+    const needsTilesetTexture = change.scope === "map" && this.mapNeedsTilesetTexture(currentProject, targetMapId);
+    if (change.scope !== "map" || addsEventGraphic || needsTilesetTexture) {
+      ensureUploadedCharsetTextures(this, currentProject, this.requestTextureRedraw);
+      ensureUploadedEventSpriteTextures(this, currentProject, this.requestTextureRedraw);
+      ensureUploadedTilesetTextures(this, currentProject, this.requestTextureRedraw, { onlyMapTilesets: true });
+      ensureBundledProjectTextures(this, currentProject, this.requestTextureRedraw);
     } else {
       this.queueGraftSourceCheck();
     }
@@ -2881,9 +2907,11 @@ export class EditScene extends PhaserRuntime.Scene {
     if (!mid) return;
     const mapChanged = this.lastRenderedMapId !== mid;
     if (mapChanged) {
-      // 다른 맵으로 넘어갔다 — 그 맵의 업로드 타일셋은 아직 안 올렸을 수 있다(부팅은 쓰는 맵 것만 올린다).
+      // 다른 맵으로 넘어갔다 — 그 맵의 업로드·번들 타일셋은 아직 안 올렸을 수 있다(부팅은 쓰는 맵 것만 올린다).
       // 맵 전환은 editorState 변경이라 redrawForStoreChange 를 타지 않는다.
-      ensureUploadedTilesetTextures(this, store.getCurrent(), this.requestTextureRedraw, { onlyMapTilesets: true });
+      const currentProject = store.getCurrent();
+      ensureUploadedTilesetTextures(this, currentProject, this.requestTextureRedraw, { onlyMapTilesets: true });
+      ensureBundledProjectTextures(this, currentProject, this.requestTextureRedraw);
       this.navigationGeometry = null;
       this.lastNavGeometryKey = "";
       this.lastPointerTile = null;
@@ -2896,6 +2924,12 @@ export class EditScene extends PhaserRuntime.Scene {
       this.dragOperationHandler?.clear();
       this.lastMaterializedTileWindowKey = "";
       this.autoFit = { mapId: mid, appliedZoom: editorState.get().zoom, key: "" };
+    } else {
+      const currentProject = store.getCurrent();
+      if (this.mapNeedsTilesetTexture(currentProject, mid)) {
+        ensureUploadedTilesetTextures(this, currentProject, this.requestTextureRedraw, { onlyMapTilesets: true });
+        ensureBundledProjectTextures(this, currentProject, this.requestTextureRedraw);
+      }
     }
     this.lastRenderedMapId = mid;
     this.lastChunkVisibilityKey = "";

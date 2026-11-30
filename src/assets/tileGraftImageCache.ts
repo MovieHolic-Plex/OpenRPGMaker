@@ -341,7 +341,10 @@ function bundledChipsetPath(textureKey: string): string | null {
   return BUNDLED_CHIPSET_PATH_BY_KEY.get(textureKey) ?? null;
 }
 
-function loadImage(url: string): Promise<HTMLImageElement | null> {
+const GRAFT_IMAGE_MAX_RETRIES = 2;
+const GRAFT_IMAGE_RETRY_BASE_MS = 300;
+
+function loadImageOnce(url: string): Promise<HTMLImageElement | null> {
   return new Promise((resolve) => {
     const image = new Image();
     image.decoding = "async";
@@ -352,10 +355,21 @@ function loadImage(url: string): Promise<HTMLImageElement | null> {
         resolve(image);
       }
     };
-    image.onerror = () => {
-      console.warn(`[tileGrafts] 이미지 로드 실패: ${url}`);
-      resolve(null);
-    };
+    image.onerror = () => resolve(null);
     image.src = url;
   });
+}
+
+async function loadImage(url: string): Promise<HTMLImageElement | null> {
+  const retryable = url.length > 0 && !url.startsWith("data:") && !url.startsWith("blob:");
+  const attempts = retryable ? GRAFT_IMAGE_MAX_RETRIES + 1 : 1;
+  for (let attempt = 0; attempt < attempts; attempt += 1) {
+    const loaded = await loadImageOnce(url);
+    if (loaded) return loaded;
+    if (attempt + 1 < attempts) {
+      await new Promise((resolve) => setTimeout(resolve, GRAFT_IMAGE_RETRY_BASE_MS * (attempt + 1)));
+    }
+  }
+  console.warn(`[tileGrafts] 이미지 로드 실패: ${url}`);
+  return null;
 }

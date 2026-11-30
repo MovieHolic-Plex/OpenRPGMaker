@@ -90,38 +90,17 @@ describe("editorPanelsSuite29", () => {
       store.replace(previous, { preserveEventDrafts: false });
     });
     describe("자료집 단일 통합 레일", () => {
-      afterEach(() => {
-        window.localStorage.removeItem("oprn:database.railCollapsed");
-      });
-
-      it("2단 그룹 띠를 두지 않고 모든 활성 구획 탭을 단일 레일에 한 번에 노출한다", () => {
+      it("2단 그룹 띠와 메뉴 접기 단추를 두지 않고 모든 활성 구획 탭을 단일 레일에 상시 노출한다", () => {
         const root = host();
+        const tabs = root.querySelector<HTMLElement>(".db-tabs")!;
         expect(root.querySelector('[data-testid="db-group-strip"]')).toBeNull();
+        expect(root.querySelector('[data-testid="db-rail-collapse-toggle"]')).toBeNull();
+        expect(tabs.style.left).toBe("");
         expect(root.querySelector<HTMLElement>('[data-testid="db-tab-classes"]')).not.toBeNull();
         expect(root.querySelector<HTMLElement>('[data-testid="db-tab-enemies"]')).not.toBeNull();
         expect(root.querySelector<HTMLElement>('[data-testid="db-tab-system"]')).not.toBeNull();
         expect(root.querySelector<HTMLElement>('[data-testid="db-tab-classes"]')?.dataset.inView).toBeUndefined();
         expect(root.querySelector<HTMLElement>('[data-testid="db-tab-enemies"]')?.dataset.inView).toBeUndefined();
-      });
-
-      it("메뉴 접기 단추로 196px↔52px 접기를 토글·기억하며 인라인 left 를 쓰지 않는다", () => {
-        const root = host();
-        const toggle = root.querySelector<HTMLElement>('[data-testid="db-rail-collapse-toggle"]')!;
-        const tabs = root.querySelector<HTMLElement>(".db-tabs")!;
-        expect(root.dataset.railCollapsed).toBe("0");
-        expect(toggle.getAttribute("aria-expanded")).toBe("true");
-        expect(tabs.style.left).toBe("");
-
-        toggle.click();
-        expect(root.dataset.railCollapsed).toBe("1");
-        expect(toggle.getAttribute("aria-expanded")).toBe("false");
-        expect(window.localStorage.getItem("oprn:database.railCollapsed")).toBe("1");
-        expect(tabs.style.left).toBe("");
-
-        // 접힌 상태에서 검색 입력에 포커스가 가면 자동으로 다시 펼친다.
-        root.querySelector<HTMLInputElement>('[data-testid="db-tab-search"]')!.dispatchEvent(new Event("focus"));
-        expect(root.dataset.railCollapsed).toBe("0");
-        expect(toggle.getAttribute("aria-expanded")).toBe("true");
       });
 
       it("휴대 폭 상단 바는 바텀 시트를 열고(검색·스크림 포함), 탭을 고르면 닫히며 소속 그룹·탭 이름을 단다", () => {

@@ -101,7 +101,7 @@ export function closeSelection(project: Project, selection: PackSelection): { ti
     if (sheetId) assetIds.add(sheetId);
   }
   // 선택한 캐릭터 시트(charset)에 characterAppearances 로 묶인 업로드 짝 초상(얼굴·흉상·전신·표정)도 함께 동반 패키징한다.
-  for (const record of project.database.characterAppearances ?? []) {
+  for (const record of project.database?.characterAppearances ?? []) {
     const csId = record.charset?.resourceId;
     if (!csId || !assetIds.has(csId) || project.assets.uploaded[csId]?.kind !== "charset") continue;
     const linkedIds = [
@@ -339,7 +339,7 @@ export function packCharacters(project: Project, assets: Readonly<Record<string,
   const out: StorePackCharacter[] = [];
   const seen = new Set<string>();
   const appearanceFor = (textureKey: string, characterIndex: number): CharacterAppearanceRecord | undefined =>
-    (project.database.characterAppearances ?? []).find(
+    (project.database?.characterAppearances ?? []).find(
       (record) => record.charset?.resourceId === textureKey && (record.charset.characterIndex ?? 0) === characterIndex,
     );
   for (const entry of project.charsetLabels ?? []) {
@@ -361,7 +361,7 @@ export function packCharacters(project: Project, assets: Readonly<Record<string,
       ...(portraits ? { portraits } : {}),
     });
   }
-  for (const record of project.database.characterAppearances ?? []) {
+  for (const record of project.database?.characterAppearances ?? []) {
     const cs = record.charset;
     if (!cs || cs.characterIndex < 0 || cs.characterIndex > 7) continue;
     const asset = assets[cs.resourceId];

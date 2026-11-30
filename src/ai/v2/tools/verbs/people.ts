@@ -54,8 +54,15 @@ export function peopleVerbs(c: VerbContext) {
     },
   };
   const BEAT_ITEM = { type: "object", properties: {
-        do: { type: "string", enum: ["walk", "say", "appear", "face", "wait", "fade", "tint", "weather", "shake", "flash", "music", "emote", "camera", "look", "vanish", "choose"] },
+        do: { type: "string", enum: ["walk", "say", "appear", "face", "wait", "fade", "tint", "weather", "shake", "flash", "music", "emote", "camera", "look", "vanish", "choose", "clash", "particles"] },
         who: { type: "string" }, to: { type: "string", description: "spot word (or 'x,y')" }, text: { type: "string" },
+        a: { type: "string", description: "clash: fighter A" }, b: { type: "string", description: "clash: fighter B" },
+        rounds: { type: "integer", description: "clash: 1–4 rounds (default 2)" },
+        style: { type: "string", enum: ["duel", "brawl", "shove", "cross"], description: "clash: duel|brawl|shove|cross (standoff & dash-past)" },
+        pace: { type: "string", enum: ["slow", "normal", "fast"], description: "clash: tempo" },
+        mood: { type: "string", enum: ["comic", "serious", "heavy", "desperate"], description: "clash: serious/heavy/desperate omit comic emotes" },
+        finisher: { type: "string", enum: ["none", "knockback", "kneelA", "kneelB", "fallA", "fallB"], description: "clash: ending motion" },
+        preset: { type: "string", enum: ["sparkle", "magic", "heal", "fire", "smoke", "dust", "explosion", "splash", "paper", "petals"], description: "particles preset" },
         where: { type: "string" }, looks: { type: "string" }, toward: { type: "string" }, ms: { type: "number" }, dir: { type: "string", enum: ["in", "out"] },
         tone: { type: "string", enum: ["night", "dusk", "dawn", "sepia", "clear"] }, as: { type: "string", enum: ["shadow", "ghost", "normal"] },
         weather: { type: "string", enum: ["rain", "storm", "snow", "fog", "none"] }, intensity: { type: "number" },
@@ -82,7 +89,7 @@ export function peopleVerbs(c: VerbContext) {
   };
   const addEvent: PiToolShape = {
     name: "add_event", label: "사건·컷신", concurrency: "exclusive",
-    description: "Make a cutscene or dialogue event as a list of beats (walk/say/appear/face/wait/fade/tint/weather/shake/flash/music/emote/camera/look/vanish/choose). choose = the player picks an answer and each branch replies differently (haggling, persuading, confessing) — use it instead of hand-writing choices with patch_event_page. The function decides walkable paths and spots and checks with a preview probe.",
+    description: "Make a cutscene or dialogue event as a list of beats (walk/say/appear/face/wait/fade/tint/weather/shake/flash/music/emote/camera/look/vanish/choose/clash/particles). clash{a,b,style?,pace?,mood?,finisher?} stages two characters fighting/dueling on the map (works on any NPC). choose = branching player choice with replies/gold/item — use it instead of hand-writing choices with patch_event_page. Decides walkable paths and checks with a preview probe.",
     parameters: { type: "object", properties: { event: { type: "object", properties: {
       kind: { type: "string", enum: ["cutscene", "talk", "trigger"] }, mapId: { type: "string" },
       when: { type: "string", enum: ["game-start", "enter", "touch", "talk"], description: "game-start = once when the game starts (start map) · enter = once when the player enters this map (arrival spot) · touch = when the player steps on the scene cell (where/at) · talk = when talked to" }, where: { type: "string" }, at: POINT,

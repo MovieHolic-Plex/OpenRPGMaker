@@ -58,40 +58,14 @@ describe("aiBackgroundOpacity", () => {
       expect(panel.style.opacity || "").toBe("");
     });
   });
-  describe("settings background control", () => {
-    it.each(["input", "change"])("%s applies through topbar entry, persists and reopens", (eventType) => {
-      const panel = document.createElement("aside");
-      panel.className = "ai-chat-panel";
-      document.body.append(panel);
+  describe("settings display section", () => {
+    it("keeps font size in the simplified work/display tab and omits retired opacity/disabled image controls", () => {
       const modal = openAiSettingsModal() as unknown as FakeElement;
+      findByTestId(modal, "ai-settings-tab-work")?.click();
       const display = findByTestId(modal, "ai-settings-section-display")!;
       expect(findByTestId(display, "ai-font-size")).not.toBeNull();
-      const slider = findByTestId(display, "ai-background-opacity")!;
-      expect(slider).not.toBeNull();
-      expect(slider.getAttribute("type")).toBe("range");
-      expect(slider.getAttribute("min")).toBe("78");
-      expect(slider.getAttribute("max")).toBe("100");
-      expect(slider.getAttribute("step")).toBe("1");
-      expect(slider.getAttribute("id")).toBeTruthy();
-      expect(modal.querySelectorAll("label").some((label) => label.getAttribute("for") === slider.getAttribute("id"))).toBe(true);
-      expect(slider.value).toBe("82");
-      slider.value = "93";
-      slider.dispatchEvent(new Event(eventType));
-      expect(panel.style.getPropertyValue("--ai-background-opacity")).toBe("93%");
-      expect(findByTestId(display, "ai-background-opacity-value")?.textContent).toBe("93%");
-      expect(storage.get(KEY)).toBe("93");
-      closeAiSettingsModal();
-      const reopened = openAiSettingsModal() as unknown as FakeElement;
-      expect(findByTestId(reopened, "ai-background-opacity")?.value).toBe("93");
-    });
-    it("also updates an explicitly supplied detached panel", () => {
-      const panel = document.createElement("aside");
-      const modal = openAiSettingsModal({ fontRoot: panel }) as unknown as FakeElement;
-      const slider = findByTestId(modal, "ai-background-opacity")!;
-      expect(slider).not.toBeNull();
-      slider.value = "100";
-      slider.dispatchEvent(new Event("input"));
-      expect(panel.style.getPropertyValue("--ai-background-opacity")).toBe("100%");
+      expect(findByTestId(display, "ai-background-opacity")).toBeNull();
+      expect(findByTestId(display, "ai-render-weight")).toBeNull();
     });
   });
 });
@@ -109,16 +83,6 @@ describe("aiImageSettings", () => {
     });
   });
   afterEach(() => { dispose?.(); dispose = undefined; restoreDom(); vi.unstubAllGlobals(); });
-  function form() {
-    const view = renderAiSettingsForm({});
-    dispose = view.dispose;
-    const get = (id: string) => {
-      const control = findByTestId(view.element as unknown as FakeElement, id);
-      if (!control) throw new Error(id);
-      return control;
-    };
-    return { get };
-  }
   describe("ChatGPT image settings", () => {
     it.each([
       ["google-antigravity", "gemini-3.1-flash-image"],
@@ -144,16 +108,13 @@ describe("aiImageSettings", () => {
       });
     });
 
-    it("제공자와 모델 선택에 ChatGPT 한 항목만 보인다", () => {
+    it("단순화 모달은 수정 불가(disabled) 이미지 제공자·모델 행을 노출하지 않는다", () => {
       localStorage.setItem(AI_CONFIG_STORAGE_KEY, JSON.stringify({ ...defaultAiConfig(), imageProviderId: "google-antigravity", imageModel: "gemini-3.1-flash-image" }));
-      const view = form();
-      expect(view.get("ai-settings-model-image-provider").textContent).toContain("ChatGPT");
-      expect(view.get("ai-settings-model-image").textContent).toContain("ChatGPT");
-      expect(view.get("ai-config-image-provider").getAttribute("disabled")).not.toBeNull();
-      expect(view.get("ai-config-image-provider").options.map((option) => option.value)).toEqual(["openai-codex"]);
-      expect(view.get("ai-config-image-model").options.map((option) => option.value)).toEqual(["codex-image-default"]);
-      expect(view.get("ai-config-image-model").value).toBe("codex-image-default");
-      expect(view.get("ai-config-image-status").textContent).toContain("그림은 ChatGPT 로만 그려요");
+      const view = renderAiSettingsForm({});
+      dispose = view.dispose;
+      const root = view.element as unknown as FakeElement;
+      expect(findByTestId(root, "ai-config-image-provider")).toBeNull();
+      expect(findByTestId(root, "ai-config-image-model")).toBeNull();
     });
 
     it("ChatGPT 요청에 참조 그림과 취소를 전달하고 실제 응답 모델을 기록한다", async () => {

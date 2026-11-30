@@ -615,11 +615,11 @@ export function findNpcGraphicMatches(
   const exactAlias = exactAliasMatches(normalized, fullCatalog);
   if (exactAlias) return exactAlias;
 
-  // 포즈 전용 시트(ActorPoses1~40, 320슬롯)는 포즈·동작 낱말이 있을 때만 포함한다 —
+  // 포즈 전용 시트(ActorPoses1~40, 320슬롯)는 포즈·동작 낱말이 있거나 라벨이 정확히 일치할 때(사용자 라벨 덮어쓰기 등)만 포함한다 —
   // 일반 역할 검색("대장장이", "기사", "어부", "연금술사")의 상위 20칸 중 8칸을 포즈 시트가 차지하던 결함 방지.
   const catalog = POSE_QUERY_RE.test(normalized)
     ? fullCatalog
-    : fullCatalog.filter((entry) => categoryOf(entry) !== "pose");
+    : fullCatalog.filter((entry) => categoryOf(entry) !== "pose" || entry.label.toLowerCase() === normalized);
 
   // 라벨과 글자 그대로 같은 칸은 최우선(2000점)으로 올리되, 같은 낱말에 맞는 다른 팩 후보(FantasyPeople·Undead·Scarloxy·Wizarding)를
   // 버리지 않고 뒤에 이어 붙인다 — 이전에는 "좀비"→1건(Undead 16종 숨김), "왕"/"수녀"/"집사"/"교수"→1건으로 잘렸다.

@@ -6,7 +6,8 @@ import { afterBootSettled } from "@/util/bootSettled";
 import { isTopModal, registerModal, unregisterModal } from "@/editor/ui/modalStack";
 import { store } from "@/project/store";
 import { pendingLazyBundledTilesetIds, preloadPendingLazyBundledTilesets } from "@/project/bundledTilesetDiff";
-import { hasPendingDefaultTilesets } from "@/project/defaults/lazyDefaultTilesets";
+import { preloadBundledTilesetDefinitions } from "@/project/defaults/defaultAssets";
+import { hasPendingDefaultTilesets, pendingDefaultTilesetBuilder } from "@/project/defaults/lazyDefaultTilesets";
 import { yieldToIdleSlice } from "@/util/yieldToTask";
 
 /**
@@ -50,11 +51,19 @@ function hasPendingLazyTilesets(): boolean {
   return !!project && (hasPendingDefaultTilesets(project.tilesets) || pendingLazyBundledTilesetIds(project.tilesets).length > 0);
 }
 
-/** 자료집은 모든 타일셋을 읽는다 — 지연 번들 타일셋의 정의를 먼저 비동기로 읽는다(bundledTilesetDiff.ts). */
+/** 자료집은 모든 타일셋을 읽는다 — 지연 번들 타일셋(diff·기본 지연 자리 모두)의 정의를 먼저 비동기로 읽는다. */
 function loadDatabaseModalWithTilesets(): Promise<DatabaseModalModule> {
   const project = store.getCurrent();
-  const definitions = project && hasPendingLazyTilesets() ? preloadPendingLazyBundledTilesets(project.tilesets) : null;
-  return definitions ? Promise.all([loadDatabaseModal(), definitions]).then(([mod]) => mod) : loadDatabaseModal();
+  if (!project || !hasPendingLazyTilesets()) return loadDatabaseModal();
+  const pendingDefaults = hasPendingDefaultTilesets(project.tilesets)
+    ? Object.keys(project.tilesets).filter((id) => Boolean(pendingDefaultTilesetBuilder(project.tilesets, id)))
+    : [];
+  const diffPreload = preloadPendingLazyBundledTilesets(project.tilesets);
+  const defaultPreload = pendingDefaults.length > 0 ? preloadBundledTilesetDefinitions(pendingDefaults) : null;
+  const waits: Promise<unknown>[] = [loadDatabaseModal()];
+  if (diffPreload) waits.push(diffPreload);
+  if (defaultPreload) waits.push(defaultPreload);
+  return waits.length > 1 ? Promise.all(waits).then(([mod]) => mod as DatabaseModalModule) : loadDatabaseModal();
 }
 
 function runningUnderTest(): boolean {

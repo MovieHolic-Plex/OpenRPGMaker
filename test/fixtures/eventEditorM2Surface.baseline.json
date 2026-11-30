@@ -25583,7 +25583,11 @@
     "fallen",
     "fallenLeft",
     "crouch",
-    "float"
+    "float",
+    "slash",
+    "guard",
+    "hurt",
+    "push"
    ],
    "m2-command-target-option-select": [
     "player",
@@ -25625,7 +25629,7 @@
    "div": 18,
    "input": 4,
    "label": 11,
-   "option": 29,
+   "option": 33,
    "select": 7
   },
   "tagByTestid": {

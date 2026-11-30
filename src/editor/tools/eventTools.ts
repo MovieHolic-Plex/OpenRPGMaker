@@ -5196,9 +5196,11 @@ function rejectHandMovedActorPictures(rawBeats: unknown): void {
 /**
  * 맵 NPC(차셋) 몬스터가 다가와 공격 애니메이션을 쏘는 컷신 — 차셋 시트에는 몬스터 그림이 없어 사람·동물 그림이 몬스터 행세를 한다
  * (2026-10-02 조수 시험: 엠버킷이 사람 그림으로 나옴). 몬스터는 staged 의 그림 배우(list_monster_resources 소재)로 세운다.
+ * 단, 사람 NPC 2명이 서로 다투는 연출(인간 이름·clash 비트)은 오탐 차단하지 않는다.
  */
+const MONSTER_MOVER_HINT = /(?:(?<![a-z])(?:monster|beast|dragon|slime|goblin|orc|demon|boss|wolf|emberkit|atrox)(?![a-z])|괴수|몬스터|마물|마수|드래곤|슬라임|고블린|오크|마왕|보스|엠버킷|늑대|괴물)/iu;
 function rejectCharsetMonsterAttack(rawBeats: unknown): void {
-  let movesOtherActor = false;
+  let movesMonsterActor = false;
   let animates = false;
   const visit = (beats: unknown): void => {
     if (!Array.isArray(beats)) return;
@@ -5207,14 +5209,16 @@ function rejectCharsetMonsterAttack(rawBeats: unknown): void {
       const b = beat as Record<string, unknown>;
       if (b.kind === "parallel") { visit(b.beats); continue; }
       if (b.kind === "animation") animates = true;
-      const mover = b.target ?? b.eventId ?? b.actorId;
-      if (b.kind === "moveActor" && typeof mover === "string" && mover !== "player" && mover !== "@player" && mover !== "this-event" && mover !== "screen") movesOtherActor = true;
+      const mover = b.target ?? b.eventId ?? b.actorId ?? b.actor;
+      if (b.kind === "moveActor" && typeof mover === "string" && MONSTER_MOVER_HINT.test(mover)) {
+        movesMonsterActor = true;
+      }
     }
   };
   visit(rawBeats);
-  if (movesOtherActor && animates) {
+  if (movesMonsterActor && animates) {
     throw new ToolError(
-      "다른 NPC 를 움직여 공격 애니메이션을 쏘는 컷신은 script_cutscene 으로 만들지 않습니다 — 차셋 NPC 로는 몬스터 그림이 나오지 않아 사람·동물 그림이 몬스터 행세를 합니다. "
+      "몬스터를 차셋 NPC 로 움직여 공격 애니메이션을 쏘는 컷신은 script_cutscene 으로 만들지 않습니다 — 차셋 시트에는 몬스터 그림이 없어 사람 그림이 몬스터 행세를 합니다. "
       + "script_cutscene_staged 로 만드세요: actors 에 {name:'몬스터', resourceId:<list_monster_resources 의 scarloxy-monster-… 소재>}, 주인공은 {ghost:true, tile:{x,y}}, "
       + "steps 에 enter/move → turn(주인공 방향 확인) → animate(animationId:'anim_…', actor:'주인공')·se·shake 를 선언하세요.",
       { code: "use-staged-cutscene" },
@@ -5235,7 +5239,8 @@ const scriptCutscene: ToolDefinition = {
     "letterbox{show,size?,durationMs}(영화식 위아래 검은 띠 — 중요한 장면 시작에 넣는다. 컷신 끝에 자동으로 걷힘, 남기려면 keep:true), " +
     "freeze{show?,style?:'warm|mono|sepia|cool|none',durationMs?}(만화식 정지 화면 — 부딪힘·첫 만남·결정적 순간에 지금 화면을 하얗게 번쩍 멈춘 한 장으로 세운다. 대사는 그 위에. 컷신 끝에 자동으로 풀림, show:false 로 직접 풀기), " +
     "particles{preset:'sparkle|magic|heal|fire|smoke|dust|explosion|splash|paper|petals',target:'player'|이벤트 id|생략+x,y,durationMs,sizePercent?(25~400, 1배 화면에서 작게 보이는 부딪힘·폭발은 200 안팎),wait}(한 인물·한 칸에서 터지는 효과 — 보물=sparkle, 주문=magic, 회복=heal, 사라짐=smoke, 착지=dust, 폭발=explosion, 부딪혀 서류가 흩날림=paper, 벚꽃 꽃잎=petals), " +
-    "look{target,pose:'normal|fallen|fallenLeft|crouch|float',tint:'red|blue|green|yellow|purple|gray|black|white|none|#rrggbb',tintFill,flip,angle,afterimage,alpha,reset}(인물 모습 — 기절·잠=fallen, 숨기=crouch, 유령=float+alpha 0.6, 독=tint green, 실루엣=tint black+tintFill, 빠른 이동 잔상=afterimage. 컷신 뒤에도 남으니 되돌릴 땐 {reset:true}), " +
+    "look{target,pose:'normal|fallen|fallenLeft|crouch|float|slash|guard|hurt|push',tint:'red|blue|green|yellow|purple|gray|black|white|none|#rrggbb',tintFill,flip,angle,afterimage,alpha,offsetX,offsetY,shiver,squash,reset}(인물 모습 — 기절·잠=fallen, 숨기·무릎=crouch, 유령=float+alpha 0.6, 공격·가드·피격·밀침=slash/guard/hurt/push(Actor1은 실제 포즈 시트 자동 적용), 독=tint green, 실루엣=tint black+tintFill, 빠른 이동 잔상=afterimage. 컷신 뒤에도 남으니 되돌릴 땐 {reset:true}), " +
+    "clash{a,b,rounds?:1~4,style?:'duel|brawl|shove|cross',pace?:'slow|normal|fast',mood?:'comic|serious|heavy|desperate',finisher?:'none|knockback|kneelA|kneelB|fallA|fallB',dir?,se?,animationId?}(두 인물이 맵 위에서 직접 다투거나 결투하는 연출 — 포즈 없는 일반 NPC도 서브타일 돌진·반동·스쿼시로, Actor1은 자동 전투 포즈로 연출), " +
     "emote{target,emote:'exclamation|question|heart|heartBroken|smile|music|sweat|anger|ellipsis|sleep|sparkle|idea',durationMs,wait}(머리 위 감정 말풍선 — 놀람=exclamation), weather{weather:'none|rain|storm|snow|fog',intensity:0~1,durationMs}, " +
     "wait{ms}, parallel{beats}(동시에 — 예: 폭발 particles 와 shake 와 flash 를 한 번에), label, jump. 연출 조합 레시피는 read_directing_guide. " +
     "진행 비트 switch{switchId|key,value} · transfer{mapId,x,y,facing,fade} · ending{endingId} — 기억/장면 진입·다음 장면으로 넘어가는 문·엔딩 컷신도 이 툴 하나로 쓴다(Esc 건너뛰기로도 스위치·이동·엔딩은 빠지지 않는다). " +

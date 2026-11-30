@@ -12,7 +12,21 @@ description: Use when authoring or reviewing openings, title art, CG, animatics,
 `get_opening`·`get_title_screen`·`list_opening_media` 확인 후 `plan_opening` 설계(`get_opening_direction`·`get_animatic_capabilities`·`get_opening_references`, 계획 `shots` 수=`scenes` 수).
 
 - **인게임 무대 (`author_opening_stage`):** 인물 보행·대사 **기본**. 앞 `scenes` 직후 `mapId` 1회 재생, 끝(스킵 포함)에 `startMapId`·`startPos` 이동.
-- **시네마틱 (`compose_opening`):** 480×270 원색(`key-cg`·`map-tour`·`title-card`·`day-sky`~`sea`, `bpm`·`motion`·`fx`·`sfx`·`captions`·`transition`) 1회 조립.
+- **시네마틱 (`compose_opening`):** 480×270 원색 1회 조립(`vignette`·`grain`·`bpm`·`motion`·`fx`·`sfx`·`captions`·`transition`).
+  - 이미지 기반: `key-cg`(Ken Burns) · `diorama`(2.5D 원경/중경실루엣/전경 시차) · `before-after`(동일 구도 평온→사건 크로스모프+플래시/흔들림) · `living-still`(시네마그래프: `livingRegion`+`glowSpot`)
+  - 애니메이틱·엔진: `split-panels`(BPM 사선 만화 컷 2~4분할) · `kinetic-beat`(0.8~2.6초 비트 컷 타이포+실루엣) · `map-tour`(`matchCut:true`로 `author_opening_stage` 직결) · `title-card` · 자연 파노라마(`day-sky`~`sea`)
+  - 2D 명작 확장 60종 라이브러리(`compose_opening` template):
+    - **시네마틱/공간(10):** `diorama` · `before-after` · `living-still` · `map-tour`(`matchCut:true`) · `long-march` · `clockwork-gears` · `vertical-ascent` · `underwater-descent` · `train-window` · `campfire-cosmos`
+    - **신화/예술/동양화(10):** `tactical-map` · `stained-glass` · `shadow-puppet` · `sumi-ink-scroll` · `tarot-spread` · `constellation-draw` · `woodcut-fable` · `mosaic-tiles` · `ukiyo-waves` · `alchemy-circle`
+    - **그래픽/애니OP/팝(10):** `split-panels` · `kinetic-beat` · `popup-collage` · `saul-bass-noir` · `newspaper-montage` · `polaroid-memory` · `film-strip-reel` · `duotone-clash` · `wanted-bounty` · `neon-billboard`
+    - **다이아제틱/SF/기기(10):** `crt-terminal` · `blueprint-spec` · `radar-sonar` · `cctv-quad` · `cassette-deck` · `warp-starfield` · `rpg-boot-1bit` · `handheld-boot` · `glitch-corrupt` · `satellite-zoom`
+    - **호러/심리/추리(10):** `sketchbook` · `poem-drop` · `venetian-noir` · `evidence-board` · `heartbeat-ecg` · `flashlight-cone` · `eye-awakening` · `broken-mirror` · `blood-moon-eclipse` · `rainy-window`
+    - **모험/감성/액션/무대(10):** `blossom-breeze` · `stage-curtain` · `horizon-highway` · `ocean-voyage` · `season-cycle` · `sword-slash-reveal` · `party-lineup` · `comic-impact` · `storybook-turn` · `lantern-festival`
+- **장르별 4대 아키타입:**
+  - 서사 시네마틱(JRPG·판타지): `diorama` → `before-after` → `title-card` → `author_opening_stage`
+  - 스타일리시 몽타주(현대·추리·액션): `kinetic-beat` → `split-panels`(흉상) → `title-card` → `map-tour`(`matchCut:true`)
+  - 리빙 일러스트(연애·감성·동화): `living-still` ×2 → `map-tour` → `author_opening_stage`
+  - 순수 엔진 무대(레트로·CG 없음): `kinetic-beat` → `map-tour`(`matchCut:true`) → `author_opening_stage`
 - **저수준 애니메틱 (`create_opening_animatic_shot`):** `set_opening_sprite_states`·`set_opening_region_loop`·`upsert_opening_light_fx`·`upsert_opening_layer`·`animate_opening_layer`, `track:"title-intro"`, 레트로(`384×216`+`set_opening_pixel_grid`).
 - **그림책·정지·끄기 (`make_opening_storybook`·`set_opening`·`edit_opening`):** Enter 서사(4~8장, `progression:"confirm"`), `text`·`image`·`video`, `{enabled:false,scenes:[]}`.
 - **타이틀 (`generate_title_art`+`set_title_screen`):** 키아트(`preset`·`prompt`)+`logoStyle`·`transition`·효과.

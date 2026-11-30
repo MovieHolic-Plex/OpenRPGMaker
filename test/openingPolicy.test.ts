@@ -6,7 +6,9 @@ import { buildV2SystemPrompt } from "@/ai/v2/prompt/systemPrompt";
 import { exposeV2Tools } from "@/ai/v2/tools/toolExposure";
 import { createV2Tools } from "@/ai/v2/tools/verbs";
 import { V2Session } from "@/ai/v2/turn/session";
-import { OPENING_DIRECTOR_TOOLS } from "@/editor/tools/openingDirectorTools";
+import { DIRECTOR_TEMPLATES, OPENING_DIRECTOR_TOOLS } from "@/editor/tools/openingDirectorTools";
+import { validateOpeningAnimatic } from "@/project/openingAnimatic";
+import { isMovingPictureShot } from "@/project/openingQuality";
 import { OPENING_STAGE_TOOLS } from "@/editor/tools/openingStageTools";
 import { coerceToolArgs } from "@/ai/piAgent/argCoerce";
 import { declared } from "./support/declare";
@@ -157,5 +159,44 @@ describe("openingPolicy", () => {
     const exposed = exposeV2Tools(env, createV2Tools(env, new V2Session()));
     const visible = new Set([...exposed.tools.map((t) => t.name), ...exposed.offered]);
     expect(visible.has("animate_opening_camera")).toBe(true);
+  });
+
+  it("composes and validates all 60+ director templates without errors", () => {
+    const compose = OPENING_DIRECTOR_TOOLS.find((t) => t.name === "compose_opening")!;
+    const p = createBlankProject() as Project;
+    p.assets.uploaded["cg-1"] = {
+      id: "cg-1",
+      kind: "backdrop",
+      name: "cg1.png",
+      mimeType: "image/png",
+      dataUrl: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=",
+      width: 480,
+      height: 270,
+    };
+    p.assets.uploaded["cg-2"] = { ...p.assets.uploaded["cg-1"], id: "cg-2", name: "cg2.png" };
+    expect(DIRECTOR_TEMPLATES.length).toBeGreaterThanOrEqual(66);
+    for (const template of DIRECTOR_TEMPLATES) {
+      compose.run(p, {
+        bpm: 92,
+        shots: [
+          {
+            template,
+            resourceId: "cg-1",
+            afterResourceId: "cg-2",
+            title: "테스트 타이틀",
+            subtitle: "부제목",
+            captions: ["첫 번째 대사", "두 번째 대사"],
+            durationMs: 2400,
+          },
+        ],
+      });
+      const scene = p.system.opening?.scenes[0];
+      expect(scene?.kind, template).toBe("animatic");
+      expect(scene?.composition, template).toBeDefined();
+      expect(() => validateOpeningAnimatic(scene!.composition!, scene!.durationMs), template).not.toThrow();
+      if (template !== "title-card") {
+        expect(isMovingPictureShot(scene!), `${template} should count as moving shot`).toBe(true);
+      }
+    }
   });
 });

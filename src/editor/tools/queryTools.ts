@@ -680,21 +680,32 @@ function searchFacesets(project: Project, query: string): Pick<ResourceSearchRes
     });
     const bundled = browse ? interleaveByPack(bundledRaw) : bundledRaw;
     const bundledIds = new Set(bundled.map((face) => face.id));
-    const othersBase: { id: string; label: string; description: string; haystack: string }[] = [];
-    const othersExpr: { id: string; label: string; description: string; haystack: string }[] = [];
+    type FaceRow = { id: string; label: string; description: string; haystack: string };
+    const uploadedBase: FaceRow[] = [];
+    const uploadedExpr: FaceRow[] = [];
+    const otherBundledBase: FaceRow[] = [];
+    const otherBundledExpr: FaceRow[] = [];
     const othersSeen = new Set<string>();
+    const isBundledExpressionVariant = (id: string): boolean => /-expressions-(?:0[1-9]|1\d)$/u.test(id);
     const pushOther = (id: string, name: string, searchTerms: readonly string[] | undefined) => {
       if (bundledIds.has(id) || othersSeen.has(id)) return;
       if (findSharedPortrait(id) && !uploaded?.[id]) return;
       othersSeen.add(id);
+      const isUploaded = Boolean(uploaded?.[id]);
       const appInfo = appearanceInfoByPortraitId.get(id);
       const baseDesc = faceReferenceMetadata(id, name, project).description || "업로드·생성 얼굴";
       const description = appInfo ? `${baseDesc} 짝 걷기 그림: ${appInfo.pairText}.`.trim() : baseDesc;
       const haystack = `${id} ${name} ${(searchTerms ?? []).join(" ")} ${appInfo?.extraTags ?? ""} ${appInfo?.pairText ?? ""}`.toLowerCase();
       if (!matchesTerms(haystack)) return;
-      const item = { id, label: appInfo ? `${appInfo.label} (${name})` : name, description, haystack };
-      if (appInfo?.isExpression) othersExpr.push(item);
-      else othersBase.push(item);
+      const item: FaceRow = { id, label: appInfo ? `${appInfo.label} (${name})` : name, description, haystack };
+      if (isUploaded) {
+        if (appInfo?.isExpression) uploadedExpr.push(item);
+        else uploadedBase.push(item);
+      } else if (appInfo?.isExpression || isBundledExpressionVariant(id)) {
+        otherBundledExpr.push(item);
+      } else {
+        otherBundledBase.push(item);
+      }
     };
     for (const option of listDatabaseResourceOptions("faceset", project)) {
       pushOther(option.id, option.name, option.searchTerms);
@@ -705,7 +716,8 @@ function searchFacesets(project: Project, query: string): Pick<ResourceSearchRes
       if (!asset) continue;
       pushOther(portraitId, asset.name || appInfo.label, undefined);
     }
-    const others = wantsExpression ? [...othersBase, ...othersExpr] : othersBase;
+    const uploadedOthers = wantsExpression ? [...uploadedBase, ...uploadedExpr] : uploadedBase;
+    const otherBundled = wantsExpression ? [...otherBundledBase, ...otherBundledExpr] : [...otherBundledBase, ...otherBundledExpr];
     // 공용 흉상·전신도 짝 걷기 그림의 태그·라벨을 함께 검색한다.
     // 표정 파생(16종)이 한 인물당 16칸을 차지해 다른 인물(FantasyPeople·Wizarding·Scarloxy 등)을 밀어내지 않도록
     // 표정을 명시한 질의가 아니면 -base 초상을 먼저 보여 준다.
@@ -728,16 +740,19 @@ function searchFacesets(project: Project, query: string): Pick<ResourceSearchRes
     const exprPortraits = portraits.filter(asset => !asset.isBase);
     const basePortraits = browse ? interleaveByPack(basePortraitsRaw) : basePortraitsRaw;
     const orderedPortraits = wantsExpression ? portraits : [...basePortraits, ...exprPortraits];
-    // 프로젝트에 직접 넣은 업로드/스토어/char-gen-v2 초상(othersBase)을 번들보다 맨 앞에 둔다.
+    // 프로젝트에 직접 넣은 업로드/스토어/char-gen-v2 초상(uploadedBase)만 번들보다 맨 앞에 두고,
+    // 번들 표정 시트(shared-*-expressions-00..15)가 기본 짝 얼굴(easyrpg/FantasyPeople)을 가리지 않게 뒤에 둔다.
     const candidates = browse
       ? [
-          ...othersBase,
+          ...uploadedBase,
           ...Array.from({ length: Math.max(bundled.length, basePortraits.length) }, (_, i) => [bundled[i], basePortraits[i]])
             .flat().filter((face): face is (typeof bundled)[number] => face !== undefined),
-          ...othersExpr,
+          ...otherBundledBase,
+          ...uploadedExpr,
           ...exprPortraits,
+          ...otherBundledExpr,
         ]
-      : [...others, ...bundled, ...orderedPortraits, ...(wantsExpression ? [] : othersExpr)];
+      : [...uploadedOthers, ...bundled, ...orderedPortraits, ...otherBundled, ...(wantsExpression ? [] : uploadedExpr)];
     const seen = new Set<string>();
     return candidates
       .filter((face) => matchesTerms(face.haystack))

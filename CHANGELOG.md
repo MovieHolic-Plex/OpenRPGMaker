@@ -6,6 +6,25 @@
 
 <!-- releases -->
 
+## 0.487.0 — 2026-11-30
+
+### 주요 변경
+
+- **editor,database** — simplify AI settings to 2 tabs, align Database UI to macOS settings tone, and remove rail collapse button (#5636) (`17e1b80`)
+- **cutscene,ai** — add NPC clash beat with sub-tile physics, ActorPoses NPC binding, and pace/mood controls (#5637) (`fe47bf4`)
+- **installer** — 손상된 설치에서도 삭제·재설치가 막히지 않도록 NSIS 복구 언인스톨러, 잔여 프로세스·잠긴 파일 격리 삭제, 업데이터 캐시/`oprn://` 프로토콜 정리 및 단독 복구 도구를 추가했습니다. (#5632) (`38c0c7a`)
+- **ai,terrain** — switch assistant hill tools from legacy map.relief lift to 1:1 flat-grid terrain (#5626) (`07c6b31`)
+
+### 기능
+
+- **editor,database** — simplify AI settings to 2 tabs, align Database UI to macOS settings tone, and remove rail collapse button (#5636) (`17e1b80`)
+- **cutscene,ai** — add NPC clash beat with sub-tile physics, ActorPoses NPC binding, and pace/mood controls (#5637) (`fe47bf4`)
+
+### 수정
+
+- **ai,terrain** — switch assistant hill tools from legacy map.relief lift to 1:1 flat-grid terrain (#5626) (`07c6b31`)
+- **installer** — 손상된 설치에서도 삭제·재설치가 막히지 않도록 NSIS 복구 언인스톨러, 잔여 프로세스·잠긴 파일 격리 삭제, 업데이터 캐시/`oprn://` 프로토콜 정리 및 단독 복구 도구를 추가했습니다. (#5632) (`38c0c7a`)
+
 ## 0.486.0 — 2026-11-30
 
 ### 주요 변경

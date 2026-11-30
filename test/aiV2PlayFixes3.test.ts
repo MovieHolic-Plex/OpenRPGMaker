@@ -235,7 +235,12 @@ describe("이름 있는 사람의 칩", () => {
     const map = project.maps[project.startMapId]!;
     return people.map(([who, looks], i) => {
       const pick = pickPersonGraphic(project, map, who, looks, true)!;
-      map.events = [...(map.events ?? []), event(`ev_p${i}`, who, i, 0, [page([], [], "action", { graphic: chip(pick.textureKey.replace("tex_easyrpg_charset_", ""), pick.characterIndex) })]) as unknown as GameEvent];
+      const graphic = {
+        sprite: { type: "bundled", id: pick.textureKey },
+        direction: "down",
+        pattern: charsetFrameIndex({ characterIndex: pick.characterIndex, direction: "down", pattern: 1 }),
+      };
+      map.events = [...(map.events ?? []), event(`ev_p${i}`, who, i, 0, [page([], [], "action", { graphic })]) as unknown as GameEvent];
       return pick;
     });
   };
