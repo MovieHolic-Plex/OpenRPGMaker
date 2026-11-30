@@ -24,11 +24,12 @@ const NEVER_SELECTOR = ["script", "style", "[data-i18n-skip]", ".player-layout"]
 // 안의 글자(사용자 입력)만 건너뛰고, placeholder·title 같은 자기 속성은 번역하는 요소.
 const TEXT_ONLY_SKIP_SELECTOR = ["textarea", "code", "pre", "[contenteditable='true']", "[contenteditable='']"].join(",");
 
-type Shown = { source: string; shown: string; gen: number };
+type Shown = { source: string; shown: string; gen: number; scoped: boolean; dataOnly: boolean };
 
 const textState = new WeakMap<Text, Shown>();
 const attrState = new WeakMap<Element, Map<string, Shown>>();
 const TRANSLATION_CACHE_LIMIT = 4096;
+let nextPassGeneration = 1;
 
 // 앱 코드가 화면 글자를 다시 읽어 한국어 원문과 비교하는 곳(상태 문구·확대 단추 등)은
 // textContent 대신 이 두 함수를 쓴다. 번역 계층이 없거나 아직 안 바꾼 노드면 화면 값 그대로다.
@@ -60,7 +61,7 @@ export type DomTranslator = {
 
 export function installDomTranslator(root: Node, initial: Translator | null): DomTranslator {
   let translator = initial;
-  let generation = 1;
+  let generation = nextPassGeneration++;
   const cache = new Map<string, string | null>();
 
   const lookup = (source: string): string | null => {
@@ -104,18 +105,19 @@ export function installDomTranslator(root: Node, initial: Translator | null): Do
   const translateText = (node: Text, knownMode?: "normal" | "dataOnly"): void => {
     const current = node.data;
     const state = textState.get(node);
-    if (state && state.shown === current && state.gen === generation) return;
+    const dataOnly = knownMode !== undefined ? knownMode === "dataOnly" : dataNameOnly(node.parentElement);
+    if (state && state.shown === current && state.gen === generation && !state.scoped && state.dataOnly === dataOnly) return;
     if (!translator && !state) return;
     const source = state && state.shown === current ? state.source : current;
     if (!containsHangul(source)) {
       if (state) textState.delete(node);
       return;
     }
-    const dataOnly = knownMode !== undefined ? knownMode === "dataOnly" : dataNameOnly(node.parentElement);
     if (knownMode === undefined && !dataOnly && textSkipped(node.parentElement)) return;
+    const hasScoped = !dataOnly && (translator?.scoped(source.trim()).length ?? 0) > 0;
     const next = (dataOnly ? lookupDataName(source) : lookupAt(source, node.parentElement)) ?? source;
     if (next !== current) node.data = next;
-    textState.set(node, { source, shown: next, gen: generation });
+    textState.set(node, { source, shown: next, gen: generation, scoped: hasScoped, dataOnly });
   };
 
   const translateAttributes = (element: Element, knownMode?: "normal" | "dataOnly"): void => {
@@ -126,7 +128,13 @@ export function installDomTranslator(root: Node, initial: Translator | null): Do
       if (current === null) continue;
       const states = attrState.get(element);
       const state = states?.get(name);
-      if (state && state.shown === current && state.gen === generation) continue;
+      if (state && state.shown === current && state.gen === generation && !state.scoped) {
+        if (resolvedDataOnly === undefined) {
+          resolvedDataOnly = dataNameOnly(element);
+          if (!resolvedDataOnly && skipped(element)) return;
+        }
+        if (state.dataOnly === resolvedDataOnly) continue;
+      }
       if (!translator && !state) continue;
       const source = state && state.shown === current ? state.source : current;
       if (!containsHangul(source)) continue;
@@ -134,10 +142,11 @@ export function installDomTranslator(root: Node, initial: Translator | null): Do
         resolvedDataOnly = dataNameOnly(element);
         if (!resolvedDataOnly && skipped(element)) return;
       }
+      const hasScoped = !resolvedDataOnly && (translator?.scoped(source.trim()).length ?? 0) > 0;
       const next = (resolvedDataOnly ? lookupDataName(source) : lookupAt(source, element)) ?? source;
       if (next !== current) element.setAttribute(name, next);
       const map = states ?? new Map<string, Shown>();
-      map.set(name, { source, shown: next, gen: generation });
+      map.set(name, { source, shown: next, gen: generation, scoped: hasScoped, dataOnly: resolvedDataOnly });
       if (!states) attrState.set(element, map);
     }
   };
@@ -204,12 +213,12 @@ export function installDomTranslator(root: Node, initial: Translator | null): Do
     for (const record of records) {
       if (record.type === "childList") {
         record.addedNodes.forEach((node) => {
-          if (node.isConnected) addedRoots.add(node);
+          if (root.contains(node)) addedRoots.add(node);
         });
       } else if (record.type === "characterData") {
-        if (record.target.isConnected) dirtyTexts.add(record.target as Text);
+        if (root.contains(record.target)) dirtyTexts.add(record.target as Text);
       } else if (record.type === "attributes") {
-        if (record.target.isConnected) dirtyAttrs.add(record.target as Element);
+        if (root.contains(record.target)) dirtyAttrs.add(record.target as Element);
       }
     }
     if (addedRoots.size > 1) {
@@ -243,7 +252,7 @@ export function installDomTranslator(root: Node, initial: Translator | null): Do
   return {
     retranslate(next: Translator | null): void {
       translator = next;
-      generation += 1;
+      generation = nextPassGeneration++;
       cache.clear();
       translateTree(root);
       observer.takeRecords();

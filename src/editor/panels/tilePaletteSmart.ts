@@ -1280,8 +1280,9 @@ async function decodeTilesetSource(url: string, image: HTMLImageElement): Promis
     }
   }
   if (!image.complete || image.naturalWidth <= 0) {
+    if (image.complete && image.naturalWidth === 0) return null;
     const loaded = await new Promise<boolean>((resolve) => {
-      if (image.complete && image.naturalWidth > 0) { resolve(true); return; }
+      if (image.complete) { resolve(image.naturalWidth > 0); return; }
       image.addEventListener("load", () => resolve(image.naturalWidth > 0), { once: true });
       image.addEventListener("error", () => resolve(false), { once: true });
     });

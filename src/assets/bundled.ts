@@ -1076,10 +1076,8 @@ function collectProjectStrings(value: unknown, out: Set<string>, parentKey = "")
 export function collectPlayReferencedStrings(project: Project): Set<string> {
   const strings = new Set<string>();
   collectProjectStrings({ ...project, resourceProfiles: [], tilesets: {} }, strings);
-  const hasPending = hasPendingDefaultTilesets(project.tilesets);
   for (const id of Object.keys(project.tilesets)) {
     if (!strings.has(id)) continue;
-    if (hasPending && pendingDefaultTilesetBuilder(project.tilesets, id)) continue;
     const tileset = project.tilesets[id];
     if (!tileset) continue;
     const immutable = isStoreOwnedEntry(tileset) || Object.isFrozen(tileset) || isFreshBundledTileset(tileset);

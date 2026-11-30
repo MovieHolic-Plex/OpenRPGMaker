@@ -184,12 +184,13 @@ export async function primeSharedEntryDigests(view: unknown, yieldNow: () => Pro
       // 그 항목은 미리 하지 않고 예전처럼 뒤의 요약 경로가 맡는다.
       if (isPendingLazyTileset(entry)) continue;
       if (trustedShared.has(entry) && memos.has(entry)) continue;
-      const existing = primingInFlight.get(entry);
-      if (existing) {
+      let existing = primingInFlight.get(entry);
+      while (existing) {
         await existing;
         if (isStale()) return;
-        continue;
+        existing = primingInFlight.get(entry);
       }
+      if (trustedShared.has(entry) && memos.has(entry)) continue;
       let release!: () => void;
       const gate = new Promise<void>((resolve) => { release = resolve; });
       primingInFlight.set(entry, gate);

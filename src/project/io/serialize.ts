@@ -73,7 +73,8 @@ export function projectWireView(project: Project, options?: { readonly keepRefer
       };
       if (!lazyParts) lazyParts = new Map();
       lazyParts.set(id, readThrough);
-      if (parts) parts.set(id, readThrough);
+      parts = ensureParts(parts, index);
+      parts.set(id, readThrough);
       continue;
     }
     const tileset = project.tilesets[id]!;
