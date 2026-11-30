@@ -15,14 +15,13 @@
 // editor-zoom-*)을 이 알약이 가진다 — 왼쪽 도구 줄의 같은 두 단추는 palette-tool-paint/fill 로 물러났다(한 화면에
 // 같은 testid 가 둘이면 Playwright strict 모드가 깨진다). 되돌리기는 왼쪽 쌍이 oprn-tool-undo 를 지키므로 canvas-tool-undo.
 import { editorState, EDITOR_ZOOM_LEVELS, type EditorState, type EditorZoom } from "@/editor/editorState";
-import { runUndoWithFeedback } from "@/editor/hotkeys";
+import { runRedoWithFeedback, runUndoWithFeedback } from "@/editor/hotkeys";
 import { getMapEditHistoryState, MAP_EDIT_HISTORY_EVENT, pendingHistoryLabels } from "@/editor/mapEditHistory";
 import { isLocationDrawMode } from "@/editor/locationDrawMode";
 import { layerUiLabel, toolLabel, uiLabel } from "@/editor/uiCopy";
 import { selectTileTool, selectWfcTool, isTileToolbarItemActive } from "@/editor/panels/tileToolbarActions";
 import { installDelayedTooltips } from "@/editor/delayedTooltipRollout";
 import { runWhenPointerReleased } from "@/editor/pointerStrokeGate";
-import { canvasSmallTask } from "@/editor/smallTask/capsule";
 import { makeSvgIcon } from "@/editor/panels/tileToolbarIcons";
 import { FLOATING_MINIMAP_SHOWN_EVENT, FLOATING_MINIMAP_TOGGLE_EVENT, isFloatingMinimapShown } from "@/editor/panels/floatingMinimapHud";
 import { clearChildren, el } from "@/util/dom";
@@ -34,6 +33,7 @@ const PILL_ICONS = {
   select: "",
   fill: "M3 7l5-5 5 5-5 5z M13.5 10.5c0 1-.7 2-1.5 2s-1.5-1-1.5-2 1.5-2.5 1.5-2.5 1.5 1.5 1.5 2.5z",
   undo: "M4 6.5h6a3.5 3.5 0 010 7H7 M6.5 3.5L3.5 6.5l3 3",
+  redo: "M12 6.5H6a3.5 3.5 0 000 7h3 M9.5 3.5l3 3-3 3",
   wfc: "M2.5 2.5h4.5v4.5H2.5z M9 2.5h4.5v4.5H9z M2.5 9h4.5v4.5H2.5z M9 9h4.5v4.5H9z",
   reroll: "M13 4.5A5.2 5.2 0 103.2 8 M13 2.5v2.6h-2.6",
 } as const;
@@ -116,7 +116,9 @@ function pillKey(state: EditorState): string {
     state.wfcBusy ? 1 : 0,
     isLocationDrawMode() ? 1 : 0,
     history.canUndo ? 1 : 0,
+    history.canRedo ? 1 : 0,
     pendingHistoryLabels().undo ?? "",
+    pendingHistoryLabels().redo ?? "",
   ].join("|");
 }
 
@@ -181,7 +183,20 @@ export function renderCanvasToolPill(container: HTMLElement): void {
     on: { click: () => { runUndoWithFeedback(); } },
   }) as HTMLButtonElement;
   undo.disabled = !canUndo;
-  container.append(undo, canvasSmallTask());
+  const history = getMapEditHistoryState();
+  const pendingRedo = pendingHistoryLabels().redo;
+  const redoName = history.canRedo && pendingRedo ? `다시 하기: ${pendingRedo}` : "다시 하기";
+  const redo = el("button", {
+    class: "canvas-tool-pill-button",
+    children: [pillIcon("redo")],
+    attrs: { type: "button", "aria-label": redoName, title: `${redoName} (Ctrl+Shift+Z / ⌘⇧Z)` },
+    dataset: { testid: "canvas-tool-redo" },
+    on: { click: () => { runRedoWithFeedback(); } },
+  }) as HTMLButtonElement;
+  redo.disabled = !history.canRedo;
+  // 방향 C(2026-11-30): 알약은 아래 한 줄 바의 도구 칸이다 — 「조수에게 맡기기」(작은 일)는 바의 입력이 대신하고,
+  // 작은 일 창은 ⌘K 「조수: 작은 일 맡기기」(openCanvasSmallTask)로 연다.
+  container.append(undo, redo);
   installDelayedTooltips(container);
   pillRenderMemo.set(container, { key, first: container.firstElementChild });
 }
