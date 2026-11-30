@@ -106,6 +106,26 @@ let draggingMapIds: MapId[] = [];
 let renamingMapId: MapId | null = null;
 const selectedMapIds = new Set<MapId>();
 const expandedThreadMaps = new Set<MapId>();
+/**
+ * 방향 C(2026-11-30, 시안 mock-C): 맵마다 스레드는 접혀 있고 줄 끝에 개수만 보인다. 지금 맵만 펼쳐 3개 + 「N개 더 보기」.
+ * 하위 맵 없이 스레드만 가진 맵은 갈매기가 스레드를 여닫는다. 사용자가 연(다른 맵) · 닫은(지금 맵) 것은 이 세션 동안 기억한다.
+ */
+const openThreadMaps = new Set<MapId>();
+const closedThreadMaps = new Set<MapId>();
+const THREAD_PEEK = 3;
+
+function threadsOpenFor(mapId: MapId, isActive: boolean, query: string): boolean {
+  if (query) return true;
+  return isActive ? !closedThreadMaps.has(mapId) : openThreadMaps.has(mapId);
+}
+
+function toggleThreadsFor(mapId: MapId, isActive: boolean): void {
+  if (isActive) {
+    if (closedThreadMaps.has(mapId)) closedThreadMaps.delete(mapId);
+    else closedThreadMaps.add(mapId);
+  } else if (openThreadMaps.has(mapId)) openThreadMaps.delete(mapId);
+  else openThreadMaps.add(mapId);
+}
 let lastClickedMapId: MapId | null = null;
 const EMPTY_THREAD_SNAPSHOT: ThreadListSnapshot = { gameWide: [], byMap: new Map(), echoes: new Map() };
 
@@ -140,6 +160,18 @@ function mapThreadBadgeElements(
 // Navigation notifies editor-state subscribers synchronously. Track the actual
 // container render so subscribed panes and standalone switchers both refresh once.
 const mapListRenderVersions = new WeakMap<HTMLElement, number>();
+
+/** 방향 C: 「맵」 머리의 검색 단추가 왼쪽 열 검색칸을 여닫는다(aiSidebarWorkspace 가 듣는다). */
+export const LEFT_MAP_SEARCH_TOGGLE_EVENT = "oprn:left-map-search-toggle";
+
+/** 트리 맨 위에 끼울 줄(왼쪽 열 「게임 전체」, 방향 C). 목록이 어디서 다시 그려지든 같은 노드를 옮겨 단다. */
+const mapListLeads = new WeakMap<HTMLElement, HTMLElement>();
+export function setMapListLead(container: HTMLElement, node: HTMLElement | null): void {
+  if (node) mapListLeads.set(container, node);
+  else mapListLeads.delete(container);
+  const tree = container.querySelector<HTMLElement>('[data-testid="map-tree-list"]');
+  if (node && tree) tree.prepend(node);
+}
 
 export function renderMapList(container: HTMLElement, options?: MapListOptions): void {
   currentMapListContainer = container;
@@ -205,7 +237,18 @@ export function renderMapList(container: HTMLElement, options?: MapListOptions):
             }),
         ],
       }));
-      node.append(makeMapTreeHeaderActions(project.mapTree, mapCount, threads));
+      const actions = makeMapTreeHeaderActions(project.mapTree, mapCount, threads);
+      if (currentExternalFilter) {
+        // 방향 C(시안 mock-C): 머리 오른쪽은 [검색 · +] 둘만 늘 보인다. 분류·시작 맵·전체 접기는 머리에 마우스를 올리면 보인다.
+        actions.prepend(treeAction({
+          action: () => window.dispatchEvent(new Event(LEFT_MAP_SEARCH_TOGGLE_EVENT)),
+          icon: "map-search",
+          label: "맵·이벤트 찾기",
+          testId: "map-tree-search",
+        }));
+        actions.classList.add("is-quiet");
+      }
+      node.append(actions);
       return node;
     })();
 
@@ -284,6 +327,8 @@ export function renderMapList(container: HTMLElement, options?: MapListOptions):
   } else {
     section.append(header);
     section.append(makeFilterField(mapCount));
+    const lead = mapListLeads.get(container);
+    if (lead) tree.prepend(lead);
     section.append(tree);
   }
   container.append(section);
@@ -536,7 +581,12 @@ function renderNode(spec: RenderNodeSpec): void {
   const mapThreads = query ? allMapThreads.filter((row) => threadTitleMatches(row.title, query)) : allMapThreads;
   const mapEchoes = query ? allMapEchoes.filter((row) => threadTitleMatches(row.title, query)) : allMapEchoes;
   const hasChildren = node.children.length > 0 || mapThreads.length > 0 || mapEchoes.length > 0;
-  const isCollapsed = collapsedMapIds.has(node.mapId) && !query && mapFilterFacet === "all";
+  const hasThreadRows = mapThreads.length > 0 || mapEchoes.length > 0;
+  const threadsOnly = node.children.length === 0 && hasThreadRows;
+  const threadsOpen = threadsOpenFor(node.mapId, node.mapId === context.activeId, query);
+  const isCollapsed = threadsOnly
+    ? !threadsOpen
+    : collapsedMapIds.has(node.mapId) && !query && mapFilterFacet === "all";
   const icon = isFolder || depth === 0 || hasChildren ? "folder" : "map-node";
   const actionContext: MapActionContext = {
     canDelete: isFolder || context.canDeleteMap,
@@ -593,7 +643,7 @@ function renderNode(spec: RenderNodeSpec): void {
         if (!(event instanceof MouseEvent)) return;
         openMapActions(actionContext, { x: event.clientX, y: event.clientY });
       },
-      keydown: (event) => handleRowKeydown(event, actionContext, item, hasChildren, isCollapsed),
+      keydown: (event) => handleRowKeydown(event, actionContext, item, hasChildren, isCollapsed, threadsOnly ? () => toggleThreadsFor(node.mapId, node.mapId === context.activeId) : undefined),
       dragover: (event) => {
         const dragEvent = event as DragEvent;
         const sourceIds = draggingMapIds.length > 0 ? draggingMapIds : draggingMapId ? [draggingMapId] : [];
@@ -621,7 +671,7 @@ function renderNode(spec: RenderNodeSpec): void {
   if (hasChildren) item.setAttribute("aria-expanded", String(!isCollapsed));
   if (isBasicRow) item.classList.add("map-item-basic");
 
-  item.append(treeToggle(node.mapId, hasChildren, isCollapsed));
+  item.append(treeToggle(node.mapId, hasChildren, isCollapsed, threadsOnly ? () => toggleThreadsFor(node.mapId, node.mapId === context.activeId) : undefined));
   item.append(dragHandle(node.mapId, item, depth > 0));
   // 분류 폴더는 그릴 맵이 없으니 글리프를 쓴다. 맵은 자기 그림을 보여준다 —
   // 하위 맵을 가진 맵도 폴더 글리프가 아니라 자기 썸네일이다.
@@ -675,6 +725,14 @@ function renderNode(spec: RenderNodeSpec): void {
           context.mapFreshness(node.mapId),
           context.aiBadges.get(node.mapId),
         ),
+        ...(allMapThreads.length > 0
+          ? [el("span", {
+            class: "map-tree-thread-count",
+            text: String(allMapThreads.length),
+            attrs: { title: `이 맵의 대화 ${allMapThreads.length}개` },
+            dataset: { testid: `map-thread-count-${node.mapId}` },
+          })]
+          : []),
       ],
     });
     // 한 텍스트 노드로 붙이면 `{0}×{1} · 이벤트 {2}` 가 뒤의 「N개 · 문 M개」까지
@@ -742,17 +800,17 @@ function renderNode(spec: RenderNodeSpec): void {
   if (!isCollapsed) {
     const group = el("div", { attrs: { role: "group" } });
     // 이 맵에 속한 스레드를 하위 맵보다 먼저 바로 아래에 배치해 소속 맵이 한눈에 읽히게 한다.
-    if (mapThreads.length > 0 || mapEchoes.length > 0) {
+    if (threadsOpen && (mapThreads.length > 0 || mapEchoes.length > 0)) {
       const threadGroup = el("div", {
         class: "ai-thread-group",
         attrs: { role: "group", style: `--map-depth:${depth + 1};` },
         dataset: { testid: `ai-thread-group-${node.mapId}` },
       });
       let shownThreads: readonly ThreadRow[];
-      if (!query && mapThreads.length > 5 && !expandedThreadMaps.has(node.mapId)) {
-        const head = mapThreads.slice(0, 5);
+      if (!query && mapThreads.length > THREAD_PEEK && !expandedThreadMaps.has(node.mapId)) {
+        const head = mapThreads.slice(0, THREAD_PEEK);
         const headIds = new Set(head.map((row) => row.id));
-        // 실행 중·기다림·확인 필요·현재 선택된 스레드는 5개 초과로 접혀 있어도 항상 드러낸다.
+        // 실행 중·기다림·확인 필요·현재 선택된 스레드는 3개 초과로 접혀 있어도 항상 드러낸다.
         const pinned = mapThreads.filter((row) => !headIds.has(row.id) && (row.state !== undefined || row.id === context.viewedThreadId));
         shownThreads = pinned.length > 0 ? [...head, ...pinned] : head;
       } else {
@@ -765,7 +823,7 @@ function renderNode(spec: RenderNodeSpec): void {
         threadGroup.append(
           el("button", {
             class: "ai-thread-more",
-            text: "더 보기",
+            text: `${mapThreads.length - shownThreads.length}개 더 보기`,
             attrs: { type: "button", style: `--map-depth:${depth + 1};` },
             dataset: { testid: `ai-thread-more-${node.mapId}` },
             on: {
@@ -796,6 +854,7 @@ function handleRowKeydown(
   item: HTMLElement,
   hasChildren: boolean,
   isCollapsed: boolean,
+  onToggle?: () => void,
 ): void {
   if (!(event instanceof KeyboardEvent) || event.target !== event.currentTarget) return;
   const key = event.key;
@@ -827,7 +886,8 @@ function handleRowKeydown(
   if (key === "ArrowRight") {
     event.preventDefault();
     if (hasChildren && isCollapsed) {
-      collapsedMapIds.delete(actionContext.mapId);
+      if (onToggle) onToggle();
+      else collapsedMapIds.delete(actionContext.mapId);
       persistCollapsed();
       rerenderMapList();
       focusMapRow(actionContext.mapId);
@@ -839,7 +899,8 @@ function handleRowKeydown(
   if (key === "ArrowLeft") {
     event.preventDefault();
     if (hasChildren && !isCollapsed) {
-      collapsedMapIds.add(actionContext.mapId);
+      if (onToggle) onToggle();
+      else collapsedMapIds.add(actionContext.mapId);
       persistCollapsed();
       rerenderMapList();
       focusMapRow(actionContext.mapId);
@@ -956,12 +1017,14 @@ function dragHandle(mapId: MapId, row: HTMLElement, enabled: boolean): HTMLEleme
   });
 }
 
-function treeToggle(mapId: MapId, hasChildren: boolean, isCollapsed: boolean): HTMLButtonElement {
+function treeToggle(mapId: MapId, hasChildren: boolean, isCollapsed: boolean, onToggle?: () => void): HTMLButtonElement {
   return el("button", {
     class: "map-tree-toggle",
     attrs: {
       "aria-expanded": hasChildren ? String(!isCollapsed) : "false",
-      "aria-label": hasChildren ? (isCollapsed ? "하위 맵 펼치기" : "하위 맵 접기") : "하위 맵 없음",
+      "aria-label": hasChildren
+        ? onToggle ? (isCollapsed ? "대화 펼치기" : "대화 접기") : (isCollapsed ? "하위 맵 펼치기" : "하위 맵 접기")
+        : "하위 맵 없음",
       "aria-hidden": hasChildren ? "false" : "true",
       tabindex: hasChildren ? "0" : "-1",
       title: hasChildren ? (isCollapsed ? "펼치기" : "접기") : "",
@@ -977,6 +1040,11 @@ function treeToggle(mapId: MapId, hasChildren: boolean, isCollapsed: boolean): H
       click: (event) => {
         event.stopPropagation();
         if (!hasChildren) return;
+        if (onToggle) {
+          onToggle();
+          rerenderMapList();
+          return;
+        }
         if (collapsedMapIds.has(mapId)) collapsedMapIds.delete(mapId);
         else collapsedMapIds.add(mapId);
         persistCollapsed();
