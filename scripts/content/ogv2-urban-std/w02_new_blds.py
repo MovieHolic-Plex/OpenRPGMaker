@@ -384,18 +384,18 @@ def draw_framed_fascia_14(
     bg_top_sheen: RGBA,
 ) -> tuple[int, int, int, int]:
     """
-    Draw a bold, crisp 14px tall framed fascia signboard (`y0 .. y0 + 13` inclusive)
-    modeled on `봄날커피` in `mc-bld-kr-cafe.png`, returning the 10px interior clip box.
+    Draw a bold, crisp 15px tall framed fascia signboard (`y0 - 1 .. y0 + 13` inclusive),
+    returning the 11px interior clip box (`y0 + 1 .. y0 + 11`) so 9x10 glyphs + 1px shadow fit cleanly.
     """
-    y1 = y0 + 13
-    cv.frame(x0, y0, x1, y1, outer_col)
+    fy0, y1 = y0 - 1, y0 + 13
+    cv.frame(x0, fy0, x1, y1, outer_col)
     # 1px inner beveled metallic / wood / civic frame
-    cv.hline(x0 + 1, x1 - 1, y0 + 1, trim_hi)
-    cv.vline(x0 + 1, y0 + 1, y1 - 1, trim_hi)
+    cv.hline(x0 + 1, x1 - 1, y0, trim_hi)
+    cv.vline(x0 + 1, y0, y1 - 1, trim_hi)
     cv.hline(x0 + 1, x1 - 1, y1 - 1, trim_lo)
-    cv.vline(x1 - 1, y0 + 2, y1 - 1, trim_lo)
-    # 10px tall interior signboard face (y0 + 2 .. y0 + 11)
-    ix0, iy0, ix1, iy1 = x0 + 2, y0 + 2, x1 - 2, y0 + 11
+    cv.vline(x1 - 1, y0 + 1, y1 - 1, trim_lo)
+    # 11px tall interior signboard face (y0 + 1 .. y0 + 11)
+    ix0, iy0, ix1, iy1 = x0 + 2, y0 + 1, x1 - 2, y0 + 11
     cv.rect(ix0, iy0, ix1, iy1, bg_main)
     cv.hline(ix0, ix1, iy0, bg_top_sheen)
     return (ix0, iy0, ix1, iy1)
@@ -610,10 +610,10 @@ def build_kr_olive() -> Canvas:
     cv.set(8, 57, C("yellow", 5))
     cv.set(7, 58, C("yellow", 5))
 
-    # Crisp 9w x 10h Hangul "초록뷰티" + 1px drop shadow (x=17..55, y=56..65)
+    # Crisp 9w x 10h Hangul "초록뷰티" + 1px drop shadow (x=17..55, y=55..65)
     cv.text_hangul_10(
         17,
-        56,
+        55,
         ("초", "록", "뷰", "티"),
         fg=C("white", 6),
         sub=C("coolwhite", 3),
@@ -877,10 +877,10 @@ def build_kr_vet() -> Canvas:
     )
     cv.set(9, 62, C("green", 4))
 
-    # Crisp 9w x 10h Hangul "동물병원" + 1px drop shadow (x=17..55, y=56..65)
+    # Crisp 9w x 10h Hangul "동물병원" + 1px drop shadow (x=17..55, y=55..65)
     cv.text_hangul_10(
         17,
-        56,
+        55,
         ("동", "물", "병", "원"),
         fg=C("cream", 6),
         sub=C("cream", 3),
@@ -1176,10 +1176,10 @@ def build_kr_bookcafe() -> Canvas:
     cv.vline(17, 79, 84, C("yellow", 4))  # brass center book spine
     cv.set(17, 85, C("red", 3))  # crimson bookmark ribbon tip
 
-    # Crisp 9w x 10h Hangul "별숲서점" + 1px drop shadow (x=26..64, y=77..86)
+    # Crisp 9w x 10h Hangul "별숲서점" + 1px drop shadow (x=26..64, y=76..86)
     cv.text_hangul_10(
         26,
-        77,
+        76,
         ("별", "숲", "서", "점"),
         fg=C("cream", 6),
         sub=C("cream", 3),
@@ -1438,10 +1438,10 @@ def build_kr_firestation() -> Canvas:
     cv.vline(11, 70, 73, C("yellow", 5))
     cv.set(11, 74, C("red", 3))
 
-    # Crisp golden-yellow "119" civic numerals (x=18..33, y=68..77)
+    # Crisp golden-yellow "119" civic numerals (x=18..33, y=67..77)
     cv.text_hangul_10(
         18,
-        68,
+        67,
         ("1", "1", "9"),
         fg=C("yellow", 5),
         shadow=C("red", 0),
@@ -1449,10 +1449,10 @@ def build_kr_firestation() -> Canvas:
         clip_box=sign_clip,
     )
 
-    # Crisp 9w x 10h Hangul "버들소방서" + 1px drop shadow (x=37..85, y=68..77)
+    # Crisp 9w x 10h Hangul "버들소방서" + 1px drop shadow (x=37..85, y=67..77)
     cv.text_hangul_10(
         37,
-        68,
+        67,
         ("버", "들", "소", "방", "서"),
         fg=C("white", 6),
         sub=C("white", 2),
@@ -1579,7 +1579,8 @@ def validate_and_save(
     for k in GLYPHS_10:
         assert not ("A" <= k <= "Z" or "a" <= k <= "z"), f"Latin glyph forbidden: {k!r}"
 
-    with tempfile.TemporaryDirectory() as tmp_dir:
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=out_path.parent) as tmp_dir:
         tmp_path = Path(tmp_dir) / out_path.name
         cv.img.save(tmp_path, format="PNG")
         rep = verify_sprite(tmp_path, allowed_rgb, forbid_pure_black=True)
@@ -1594,9 +1595,8 @@ def validate_and_save(
                 f"pv={rep.palette_violations} av={rep.alpha_violations} "
                 f"pure_black={rep.pure_black_pixels} errors={rep.errors}"
             )
+        tmp_path.replace(out_path)
 
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    cv.img.save(out_path, format="PNG")
     return verify_sprite(out_path, allowed_rgb, forbid_pure_black=True)
 
 

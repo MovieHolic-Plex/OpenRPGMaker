@@ -85,11 +85,11 @@ NEW_BUILDINGS: list[tuple[str, int, int, str, str | None, int, int, bool, str, s
 # 2) 12 Carbon Medium Replacements for Flat Signless Legacy Buildings
 # (id, w, h, door_dx, door_w, pack_ko, desc)
 LEGACY_REPLACE_BUILDINGS: list[tuple[str, int, int, int, int, str, str]] = [
-    ("mc-bld-conv-A", 5, 5, 1, 3, "현대 도심 24시 편의점 상가 1호",
+    ("mc-bld-conv-A", 5, 5, 2, 1, "현대 도심 24시 편의점 상가 1호",
      "3/4 파라펫 실외기 옥상과 청색·호박색 편의점 한글 간판, 음료 쇼케이스가 밝은 단층 편의점."),
-    ("mc-bld-conv-B", 5, 5, 1, 3, "현대 동네 우리마트 편의점 상가 2호",
+    ("mc-bld-conv-B", 5, 5, 2, 1, "현대 동네 우리마트 편의점 상가 2호",
      "녹색 우레탄 방수 옥상과 진녹색·금색 우리마트 한글 간판, 청과·스낵 진열창을 갖춘 단층 마트."),
-    ("mc-bld-cafe-A", 5, 6, 1, 3, "현대 2층 적벽돌 커피공방 카페",
+    ("mc-bld-cafe-A", 5, 6, 2, 1, "현대 2층 적벽돌 커피공방 카페",
      "로스터 연통 옥상과 2층 아치 라운지창, 원목 커피공방 간판과 줄무늬 어닝을 갖춘 2층 카페."),
     ("mc-bld-shop-A", 5, 7, 2, 1, "현대 2층 의류잡화 편집숍 상가",
      "채광창 석재 옥상과 버건디·아이보리 의류잡화 간판, 마네킹 쇼윈도를 갖춘 2층 상점."),
@@ -263,28 +263,37 @@ def write_manifest() -> None:
     print(f"Wrote manifest ({len(items)} items) -> {MANIFEST_PATH}")
 
 
-def check_gate() -> tuple[list[str], list[tuple[str, str]]]:
-    opened, blocked = [], []
+def check_gate() -> tuple[list[str], list[str], list[tuple[str, str]], dict[Path, Image.Image]]:
+    opened_urban: list[str] = []
+    opened_phase1: list[str] = []
+    blocked: list[tuple[str, str]] = []
+    gated_images: dict[Path, Image.Image] = {}
     for p, gk, lbl in all_manifest_entries():
         im = Image.open(p).convert("RGBA")
+        im.load()
         why = OG.refusal(im, kind=gk, context="bundle")
         if why is None:
-            opened.append(lbl)
+            opened_urban.append(lbl)
+            gated_images[p] = im
         else:
             blocked.append((lbl, why))
-    # Also verify the 6 restored Phase 1 originals still open cleanly under Phase 1 waiver
+    # Also verify the 6 restored Phase 1 originals open cleanly under Phase 1 waiver (owner-ogv2-kr120-2026-11-28)
     for bid, w, h, *_r in RESTORE_PHASE1_BUILDINGS:
         p = P1_DIR / f"{bid}.png"
         im = Image.open(p).convert("RGBA")
+        im.load()
         assert im.size == (w * T, h * T), f"phase1 {bid}: {im.size}"
         why = OG.refusal(im, kind="structure", context="bundle")
-        if why is not None:
+        if why is None:
+            opened_phase1.append(f"phase1/{bid}")
+            gated_images[p] = im
+        else:
             blocked.append((f"phase1/{bid}", why))
-    return opened, blocked
+    return opened_urban, opened_phase1, blocked, gated_images
 
 
 def bake(dry: bool = False) -> None:
-    opened, blocked = check_gate()
+    opened_urban, opened_phase1, blocked, gated_images = check_gate()
     if blocked:
         raise SystemExit("3/4 관문 출구에서 막힘 %d:\n" % len(blocked) + "\n".join("  %s: %s" % b for b in blocked[:15]))
 
@@ -347,12 +356,12 @@ def bake(dry: bool = False) -> None:
 
     # 0) Restore 6 Phase 1 Korean Buildings + Bake 4 New Korean Buildings
     for src_dir, bld_list, batch_tag in (
-        (P1_DIR, RESTORE_PHASE1_BUILDINGS, "owner-ogv2-phase2-kr-complete-2026-11-29"),
+        (P1_DIR, RESTORE_PHASE1_BUILDINGS, "owner-ogv2-kr120-2026-11-28"),
         (PIECES_DIR, NEW_BUILDINGS, WAIVER_BATCH_ID),
     ):
         for bid, w, h, tier, prog, door_dx, door_w, roof_empty, ko, desc in bld_list:
             assert not ENGLISH_WORD_RE.search(ko), f"ASCII word in {ko}"
-            im = Image.open(src_dir / f"{bid}.png").convert("RGBA")
+            im = gated_images[src_dir / f"{bid}.png"]
             krows = []
             for ry in range(h):
                 ups = []
@@ -438,7 +447,7 @@ def bake(dry: bool = False) -> None:
     for bid, w, h, door_dx, door_w, pack_ko, desc in LEGACY_REPLACE_BUILDINGS:
         orig_kit = existing_kits_by_id[bid]
         orig_name = orig_kit["name"]
-        im = Image.open(PIECES_DIR / f"{bid}.png").convert("RGBA")
+        im = gated_images[PIECES_DIR / f"{bid}.png"]
         krows = []
         for ry in range(h):
             ups = []
@@ -478,12 +487,21 @@ def bake(dry: bool = False) -> None:
         updated_legacy = dict(orig_kit)
         updated_legacy["rows"] = krows
         updated_legacy["ai"] = orig_ai
+        updated_legacy["parts"] = [{
+            "id": "door",
+            "kind": "entrance",
+            "dx": door_dx,
+            "dy": h - 1,
+            "w": door_w,
+            "h": 1,
+            "note": "문 칸(그림) — 문 칸 자체는 막힘, 바로 아래(키트 바깥 한 줄 아래) 보도 칸이 문 앞 접근 칸",
+        }]
         new_kits.append(updated_legacy)
 
     # 2) 8 Standardized Vehicles + 6 Keyaki-Standard Street Trees
     for pid, _gk, mode, _ucls, w, h, xtags, ko, desc in URBAN_PROPS:
         assert not ENGLISH_WORD_RE.search(ko), f"ASCII word in {ko}"
-        im = Image.open(PIECES_DIR / f"{pid}.png").convert("RGBA")
+        im = gated_images[PIECES_DIR / f"{pid}.png"]
         krows = []
         for ry in range(h):
             lows = []
@@ -609,11 +627,12 @@ def bake(dry: bool = False) -> None:
 
     report = {
         "gate": {
-            "bundle_open": len(opened),
+            "bundle_open": len(opened_urban) + len(opened_phase1),
+            "phase1_restored_open": len(opened_phase1),
             "owner_waiver": {
                 "batch": WAIVER_BATCH_ID,
                 "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
-                "count": len(opened),
+                "count": len(opened_urban),
             },
         },
         "tiles_before": count0,
@@ -646,8 +665,8 @@ if __name__ == "__main__":
     elif cmd == "manifest":
         write_manifest()
     elif cmd == "gate":
-        o, b = check_gate()
-        print(f"open={len(o)} blocked={len(b)}")
+        ou, op1, b, _ims = check_gate()
+        print(f"open={len(ou) + len(op1)} (urban={len(ou)}, phase1={len(op1)}) blocked={len(b)}")
         if b:
             raise SystemExit(1)
     elif cmd == "bake":

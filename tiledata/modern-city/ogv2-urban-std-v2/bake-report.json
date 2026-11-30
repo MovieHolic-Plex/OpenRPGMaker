@@ -1,13 +1,14 @@
 {
   "gate": {
-    "bundle_open": 30,
+    "bundle_open": 36,
+    "phase1_restored_open": 6,
     "owner_waiver": {
       "batch": "owner-ogv2-urban-std-v2-2026-11-30",
       "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
       "count": 30
     }
   },
-  "tiles_before": 18874,
+  "tiles_before": 19490,
   "tiles_after": 19490,
   "tiles_added_or_updated": 1018,
   "sheet_size": [

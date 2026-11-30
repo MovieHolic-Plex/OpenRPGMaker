@@ -18,7 +18,7 @@
         "id": "tex_ogv2-urban-std-v2",
         "name": "ogv2-urban-std-v2.png",
         "kind": "tileset",
-        "blob": "407dff19fa4a7c975bbac76f0a394e979afb9bbde2f5a0424f73a61654cb0d1a",
+        "blob": "5443c5b79c3d67805cb72f5ff668fd8c83edd299d9b3aa64752c131626c07227",
         "mime": "image/png",
         "meta": {
           "width": 320,
@@ -22562,18 +22562,18 @@
     }
   },
   "previews": [
-    "eec8dfa77f148ea0fd09099eaee528986bf92067de4aa30ff3c620f47b46f6fc"
+    "7dfc2afc4687547e7c21a38af7d5c91e75af9c86ab0872a62d9243cf24e299df"
   ],
   "blobs": [
     {
-      "sha256": "407dff19fa4a7c975bbac76f0a394e979afb9bbde2f5a0424f73a61654cb0d1a",
+      "sha256": "5443c5b79c3d67805cb72f5ff668fd8c83edd299d9b3aa64752c131626c07227",
       "mime": "image/png",
-      "bytes": 86723
+      "bytes": 87326
     },
     {
-      "sha256": "eec8dfa77f148ea0fd09099eaee528986bf92067de4aa30ff3c620f47b46f6fc",
+      "sha256": "7dfc2afc4687547e7c21a38af7d5c91e75af9c86ab0872a62d9243cf24e299df",
       "mime": "image/png",
-      "bytes": 112224
+      "bytes": 113165
     }
   ]
 }

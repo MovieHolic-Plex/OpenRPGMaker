@@ -4,9 +4,9 @@
 Generates 6 authentic 3/4 top-down Korean urban buildings into
 `tiledata/modern-city/ogv2-urban-std-v2/pieces/`, strictly locked to `fable-city.json`
 (palette_violations == 0, alpha_violations == 0, pure_black == 0, zero Latin letters):
-  1. mc-bld-conv-A.png   (80x80,  5x5, entrance dx=1..3 x=24..55, doors x=28..51) - 편의점 24
-  2. mc-bld-conv-B.png   (80x80,  5x5, entrance dx=1..3 x=24..55, doors x=28..51) - 우리마트
-  3. mc-bld-cafe-A.png   (80x96,  5x6, entrance dx=1..3 x=24..55, doors x=28..51) - 커피공방
+  1. mc-bld-conv-A.png   (80x80,  5x5, entrance dx=2 x=32..47, doors x=28..51) - 편의점 24
+  2. mc-bld-conv-B.png   (80x80,  5x5, entrance dx=2 x=32..47, doors x=28..51) - 우리마트
+  3. mc-bld-cafe-A.png   (80x96,  5x6, entrance dx=2 x=32..47, doors x=28..51) - 커피공방
   4. mc-bld-shop-A.png   (80x112, 5x7, entrance dx=2    x=32..47, door  x=32..47) - 의류잡화
   5. mc-bld-office-A.png (96x112, 6x7, entrance dx=2..3 x=32..63, doors x=34..61) - 세무회계
   6. mc-bld-low3-A.png   (96x128, 6x8, entrance dx=2..3 x=32..63, doors x=34..61) - 동네빵집
@@ -92,19 +92,26 @@ class Canvas:
         rows: Sequence[str],
         fg: RGBA,
         shadow: RGBA | None = None,
+        clip_y1: int | None = None,
     ) -> int:
         if shadow is not None:
             for dy, r in enumerate(rows):
+                sy = y0 + dy + 1
+                if clip_y1 is not None and sy > clip_y1:
+                    continue
                 for dx, ch in enumerate(r):
                     if ch == "1":
-                        self.set(x0 + dx + 1, y0 + dy + 1, shadow)
-                        self.set(x0 + dx, y0 + dy + 1, shadow)
+                        self.set(x0 + dx + 1, sy, shadow)
+                        self.set(x0 + dx, sy, shadow)
         max_w = 0
         for dy, r in enumerate(rows):
+            py = y0 + dy
             max_w = max(max_w, len(r))
+            if clip_y1 is not None and py > clip_y1:
+                continue
             for dx, ch in enumerate(r):
                 if ch == "1":
-                    self.set(x0 + dx, y0 + dy, fg)
+                    self.set(x0 + dx, py, fg)
         return max_w
 
     def text_hangul(
@@ -115,11 +122,13 @@ class Canvas:
         fg: RGBA,
         shadow: RGBA | None = None,
         gap: int = 2,
+        clip_y1: int | None = None,
     ) -> int:
         cx = x0
+        max_y = (y0 + 10) if clip_y1 is None else clip_y1
         for ch in word:
             g = GLYPHS_10[ch]
-            w = self.bitmap(cx, y0, g, fg, shadow=shadow)
+            w = self.bitmap(cx, y0, g, fg, shadow=shadow, clip_y1=max_y)
             cx += w + gap
         return cx - gap
 
@@ -609,16 +618,16 @@ def build_conv_a(pb: PaletteBank) -> Canvas:
             cv.set(x, y, col)
     cv.hline(4, 74, 30, pb.c("concrete", 3))
 
-    # --- Bold 14px Royal-Blue & Amber Framed Fascia Signboard (y=32..45) ---
-    cv.frame(2, 32, 76, 45, pb.c("navy", 0))
+    # --- Bold 15px Royal-Blue & Amber Framed Fascia Signboard (y=31..45: 11px interior y=33..43) ---
+    cv.frame(2, 31, 76, 45, pb.c("navy", 0))
     # Amber/gold frame rails
-    cv.hline(3, 75, 33, pb.c("yellow", 5))
+    cv.hline(3, 75, 32, pb.c("yellow", 5))
     cv.hline(3, 75, 44, pb.c("yellow", 4))
-    cv.vline(3, 33, 44, pb.c("yellow", 5))
-    cv.vline(75, 33, 44, pb.c("yellow", 3))
-    # Royal-blue fascia interior (y=34..43, x=4..74)
-    for y in range(34, 44):
-        if y <= 35:
+    cv.vline(3, 32, 44, pb.c("yellow", 5))
+    cv.vline(75, 32, 44, pb.c("yellow", 3))
+    # Royal-blue fascia interior (y=33..43, x=4..74)
+    for y in range(33, 44):
+        if y <= 34:
             col = pb.c("blue", 3)
         elif y <= 39:
             col = pb.c("blue", 2)
@@ -637,8 +646,8 @@ def build_conv_a(pb: PaletteBank) -> Canvas:
     cv.hline(7, 13, 40, pb.c("blue", 4))
     cv.hline(7, 13, 41, pb.c("yellow", 4))
 
-    # Crisp 9w x 10h Hangul "편의점" + 1px drop shadow (x=18..48, y=34..43)
-    cv.text_hangul(18, 34, "편의점", fg=pb.c("white", 6), shadow=pb.c("navy", 0), gap=2)
+    # Crisp 9w x 10h Hangul "편의점" + 1px drop shadow (x=18..48, y=33..43)
+    cv.text_hangul(18, 33, "편의점", fg=pb.c("white", 6), shadow=pb.c("navy", 0), gap=2, clip_y1=43)
 
     # Right golden-amber "24" emblem badge (x=54..72, y=35..42)
     cv.rect(54, 35, 72, 42, pb.c("yellow", 4))
@@ -695,7 +704,7 @@ def build_conv_a(pb: PaletteBank) -> Canvas:
     cv.hline(6, 23, 73, pb.c("steel", 5))
     cv.hline(6, 23, 76, pb.c("navy", 0))
 
-    # Centered Automatic Sliding Glass Doors (x=28..51, y=48..76 inside x=24..55 bay)
+    # Centered Automatic Sliding Glass Doors (x=28..51, y=48..76, entrance cell dx=2 x=32..47)
     cv.frame(28, 48, 51, 76, pb.c("kuro", 1))
     # Overhead automatic door sensor header (y=48..51)
     cv.rect(29, 49, 50, 51, pb.c("steel", 3))
@@ -760,13 +769,13 @@ def build_conv_a(pb: PaletteBank) -> Canvas:
     cv.hline(56, 72, 73, pb.c("steel", 5))
     cv.hline(56, 72, 76, pb.c("navy", 0))
 
-    # --- Grounding Plinth & Entrance Threshold (x=24..55, y=77..79) ---
-    cv.rect(3, 77, 23, 78, pb.c("pavement", 2))
-    cv.rect(56, 77, 75, 78, pb.c("pavement", 2))
-    # Entrance step centered across dx=1..3 (x=24..55)
-    cv.rect(24, 77, 55, 78, pb.c("concrete", 5))
-    cv.hline(25, 54, 77, pb.c("concrete", 6))
-    cv.rect(31, 77, 48, 77, pb.c("asphalt", 2))  # entrance mat
+    # --- Grounding Plinth & Entrance Threshold (dx=2 x=32..47, step x=28..51, y=77..79) ---
+    cv.rect(3, 77, 27, 78, pb.c("pavement", 2))
+    cv.rect(52, 77, 75, 78, pb.c("pavement", 2))
+    # Entrance step aligned under visible doors (x=28..51, entrance tile dx=2 x=32..47)
+    cv.rect(28, 77, 51, 78, pb.c("concrete", 5))
+    cv.hline(29, 50, 77, pb.c("concrete", 6))
+    cv.rect(32, 77, 47, 77, pb.c("asphalt", 2))  # entrance mat on dx=2
     cv.hline(2, 77, 79, pb.c("asphalt", 0))
 
     return cv
@@ -846,15 +855,15 @@ def build_conv_b(pb: PaletteBank) -> Canvas:
                 col = pb.c("cream", 5 if (x * 3 + y * 5) % 4 != 0 else 6)
             cv.set(x, y, col)
 
-    # --- Bold 14px Forest-Green & Gold Framed Fascia Signboard (y=32..45) ---
-    cv.frame(2, 32, 76, 45, pb.c("foliage", 0))
+    # --- Bold 15px Forest-Green & Gold Framed Fascia Signboard (y=31..45: 11px interior y=33..43) ---
+    cv.frame(2, 31, 76, 45, pb.c("foliage", 0))
     # Gold frame
-    cv.frame(3, 33, 75, 44, pb.c("yellow", 4))
-    cv.hline(3, 74, 33, pb.c("yellow", 5))
-    cv.vline(3, 33, 43, pb.c("yellow", 5))
-    # Forest-green fascia field (y=34..43, x=4..74)
-    for y in range(34, 44):
-        if y <= 35:
+    cv.frame(3, 32, 75, 44, pb.c("yellow", 4))
+    cv.hline(3, 74, 32, pb.c("yellow", 5))
+    cv.vline(3, 32, 43, pb.c("yellow", 5))
+    # Forest-green fascia field (y=33..43, x=4..74)
+    for y in range(33, 44):
+        if y <= 34:
             col = pb.c("green", 3)
         elif y <= 40:
             col = pb.c("green", 2)
@@ -871,10 +880,10 @@ def build_conv_b(pb: PaletteBank) -> Canvas:
     cv.set(11, 37, pb.c("orange", 5))
     cv.set(11, 38, pb.c("yellow", 5))
 
-    # Crisp 9w x 10h Hangul "우리마트" + 1px drop shadow (x=22..63, y=34..43)
-    cv.text_hangul(22, 34, "우리마트", fg=pb.c("cream", 6), shadow=pb.c("foliage", 0), gap=2)
+    # Crisp 9w x 10h Hangul "우리마트" + 1px drop shadow (x=22..63, y=33..43)
+    cv.text_hangul(22, 33, "우리마트", fg=pb.c("cream", 6), shadow=pb.c("foliage", 0), gap=2, clip_y1=43)
 
-    # --- 1F Neighborhood Mart Storefront (y=46..77, entrance dx=1..3 x=24..55, doors x=28..51) ---
+    # --- 1F Neighborhood Mart Storefront (y=46..77, entrance dx=2 x=32..47, doors x=28..51) ---
     # Green & gold valance trim (y=46..47)
     cv.hline(2, 76, 46, pb.c("yellow", 4))
     cv.hline(2, 76, 47, pb.c("foliage", 2))
@@ -970,11 +979,11 @@ def build_conv_b(pb: PaletteBank) -> Canvas:
     cv.hline(58, 70, 72, pb.c("yellow", 4))
 
     # --- Grounding Step & Contact Shadow (y=77..79) ---
-    cv.rect(3, 77, 23, 78, pb.c("pavement", 2))
-    cv.rect(56, 77, 75, 78, pb.c("pavement", 2))
-    cv.rect(24, 77, 55, 78, pb.c("concrete", 5))
-    cv.hline(25, 54, 77, pb.c("concrete", 6))
-    cv.rect(31, 77, 48, 77, pb.c("foliage", 2))
+    cv.rect(3, 77, 27, 78, pb.c("pavement", 2))
+    cv.rect(52, 77, 75, 78, pb.c("pavement", 2))
+    cv.rect(28, 77, 51, 78, pb.c("concrete", 5))
+    cv.hline(29, 50, 77, pb.c("concrete", 6))
+    cv.rect(32, 77, 47, 77, pb.c("foliage", 2))
     cv.hline(2, 77, 79, pb.c("asphalt", 0))
 
     return cv
@@ -1116,15 +1125,15 @@ def build_cafe_a(pb: PaletteBank) -> Canvas:
         cv.hline(wx0 - 1, wx1 + 1, 50, pb.c("stone", 6))
         cv.hline(wx0 - 1, wx1 + 1, 51, pb.c("brick", 1))
 
-    # --- Bold 14px Espresso-Wood & Brass Framed Fascia Signboard (y=52..65) ---
-    cv.frame(2, 52, 76, 65, pb.c("darkwood", 0))
+    # --- Bold 15px Espresso-Wood & Brass Framed Fascia Signboard (y=51..65: 11px interior y=53..63) ---
+    cv.frame(2, 51, 76, 65, pb.c("darkwood", 0))
     # Burnished brass inner border
-    cv.frame(3, 53, 75, 64, pb.c("yellow", 3))
-    cv.hline(3, 74, 53, pb.c("yellow", 5))
-    cv.vline(3, 53, 63, pb.c("yellow", 4))
-    # Espresso-wood fascia background (x=4..74, y=54..63)
-    for y in range(54, 64):
-        base = pb.c("darkwood", 2 if y in (54, 55, 59) else 1)
+    cv.frame(3, 52, 75, 64, pb.c("yellow", 3))
+    cv.hline(3, 74, 52, pb.c("yellow", 5))
+    cv.vline(3, 52, 63, pb.c("yellow", 4))
+    # Espresso-wood fascia background (x=4..74, y=53..63)
+    for y in range(53, 64):
+        base = pb.c("darkwood", 2 if y in (53, 54, 59) else 1)
         cv.hline(4, 74, y, base)
         for gx in range(7, 72, 11):
             cv.set(gx + (y % 3), y, pb.c("wood", 1))
@@ -1140,8 +1149,8 @@ def build_cafe_a(pb: PaletteBank) -> Canvas:
     cv.set(17, 60, pb.c("cream", 4))
     cv.hline(9, 17, 62, pb.c("yellow", 4))  # brass saucer
 
-    # Crisp 9w x 10h Hangul "커피공방" + 1px drop shadow (x=23..64, y=54..63)
-    cv.text_hangul(23, 54, "커피공방", fg=pb.c("cream", 6), shadow=pb.c("darkwood", 0), gap=2)
+    # Crisp 9w x 10h Hangul "커피공방" + 1px drop shadow (x=23..64, y=53..63)
+    cv.text_hangul(23, 53, "커피공방", fg=pb.c("cream", 6), shadow=pb.c("darkwood", 0), gap=2, clip_y1=63)
 
     # --- Striped Canvas Awning (y=66..72, x=1..77) ---
     cv.hline(2, 76, 66, pb.c("darkwood", 0))
@@ -1158,7 +1167,7 @@ def build_cafe_a(pb: PaletteBank) -> Canvas:
             cv.set(x, 72, pb.c("foliage", 1) if stripe else pb.c("cream", 4))
     cv.hline(3, 75, 73, pb.c("darkwood", 0))  # under-awning shadow
 
-    # --- 1F Walnut Storefront (y=74..93, entrance dx=1..3 x=24..55, doors x=28..51) ---
+    # --- 1F Walnut Storefront (y=74..93, entrance dx=2 x=32..47, doors x=28..51) ---
     cv.rect(3, 74, 75, 93, pb.c("darkwood", 1))
     for px0, px1 in ((3, 5), (24, 27), (52, 55), (73, 75)):
         for y in range(74, 93):
@@ -1234,10 +1243,10 @@ def build_cafe_a(pb: PaletteBank) -> Canvas:
     cv.hline(70, 73, 85, pb.c("foliage", 5))
 
     # --- Stone Threshold & Contact Shadow (y=93..95) ---
-    cv.rect(3, 93, 23, 94, pb.c("stone", 2))
-    cv.rect(56, 93, 75, 94, pb.c("stone", 2))
-    cv.rect(24, 93, 55, 94, pb.c("stone", 5))
-    cv.hline(25, 54, 93, pb.c("stone", 6))
+    cv.rect(3, 93, 27, 94, pb.c("stone", 2))
+    cv.rect(52, 93, 75, 94, pb.c("stone", 2))
+    cv.rect(28, 93, 51, 94, pb.c("stone", 5))
+    cv.hline(29, 50, 93, pb.c("stone", 6))
     cv.hline(2, 77, 95, pb.c("asphalt", 0))
 
     return cv
@@ -1363,16 +1372,15 @@ def build_shop_a(pb: PaletteBank) -> Canvas:
         cv.hline(wx0 - 1, wx1 + 1, 60, pb.c("cream", 6))
         cv.hline(wx0 - 1, wx1 + 1, 61, pb.c("stone", 3))
 
-    # --- Bold 14px Burgundy & Ivory Framed Fascia Signboard (y=64..77) ---
-    cv.frame(2, 64, 76, 77, pb.c("maple", 0))
+    # --- Bold 15px Burgundy & Ivory Framed Fascia Signboard (y=63..77: 11px interior y=65..75) ---
+    cv.frame(2, 63, 76, 77, pb.c("maple", 0))
     # Ivory & brass frame
-    cv.frame(3, 65, 75, 76, pb.c("cream", 6))
-    cv.hline(4, 74, 66, pb.c("yellow", 4))
-    cv.hline(4, 74, 75, pb.c("yellow", 3))
-    # Rich burgundy fascia field (x=4..74, y=66..75 -> inner y=67..74, glyphs at y=66..75)
-    for y in range(66, 76):
-        col = pb.c("maple", 3 if y <= 67 else (2 if y <= 72 else 1))
+    cv.frame(3, 64, 75, 76, pb.c("cream", 6))
+    # Rich burgundy fascia field (x=4..74, y=65..75)
+    for y in range(65, 76):
+        col = pb.c("maple", 3 if y <= 66 else (2 if y <= 72 else 1))
         cv.hline(4, 74, y, col)
+    cv.hline(4, 74, 65, pb.c("yellow", 4))
 
     # Left brass coat-hanger emblem (x=9..18, y=67..74)
     cv.hline(13, 14, 67, pb.c("yellow", 5))
@@ -1384,8 +1392,8 @@ def build_shop_a(pb: PaletteBank) -> Canvas:
     # Tiny draped ivory scarf on hanger
     cv.rect(12, 72, 15, 74, pb.c("cream", 6))
 
-    # Crisp 9w x 10h Hangul "의류잡화" + 1px drop shadow (x=23..64, y=66..75)
-    cv.text_hangul(23, 66, "의류잡화", fg=pb.c("cream", 6), shadow=pb.c("maple", 0), gap=2)
+    # Crisp 9w x 10h Hangul "의류잡화" + 1px drop shadow (x=23..64, y=65..75)
+    cv.text_hangul(23, 65, "의류잡화", fg=pb.c("cream", 6), shadow=pb.c("maple", 0), gap=2, clip_y1=75)
 
     # --- 1F Brass-Trimmed Boutique Storefront (y=78..109, entrance dx=2 x=32..47) ---
     cv.hline(2, 76, 78, pb.c("yellow", 4))
@@ -1610,14 +1618,12 @@ def build_office_a(pb: PaletteBank) -> Canvas:
         draw_curtain_bay(bx0, bx1, 32, 48, seed=idx + 1)
         draw_curtain_bay(bx0, bx1, 53, 69, seed=idx + 4)
 
-    # --- Bold 14px Deep-Navy & Silver Framed Fascia Signboard (y=73..86) ---
-    cv.frame(3, 73, 91, 86, pb.c("navy", 0))
+    # --- Bold 15px Deep-Navy & Silver Framed Fascia Signboard (y=72..86: 11px interior y=74..84) ---
+    cv.frame(3, 72, 91, 86, pb.c("navy", 0))
     # Brushed silver/steel frame
-    cv.frame(4, 74, 90, 85, pb.c("coolwhite", 5))
-    cv.hline(5, 89, 84, pb.c("steel", 3))
-    cv.vline(89, 75, 84, pb.c("steel", 3))
-    # Deep-navy fascia field (x=5..89, y=75..84)
-    for y in range(75, 85):
+    cv.frame(4, 73, 90, 85, pb.c("coolwhite", 5))
+    # Deep-navy fascia field (x=5..89, y=74..84)
+    for y in range(74, 85):
         col = pb.c("blue", 1) if y <= 76 else (pb.c("navy", 2) if y <= 80 else pb.c("navy", 1))
         cv.hline(5, 89, y, col)
 
@@ -1633,8 +1639,8 @@ def build_office_a(pb: PaletteBank) -> Canvas:
     cv.hline(21, 23, 80, pb.c("yellow", 4))
     cv.hline(18, 21, 82, pb.c("yellow", 5))
 
-    # Crisp 9w x 10h Hangul "세무회계" + 1px drop shadow (x=30..74, y=75..84)
-    cv.text_hangul(30, 75, "세무회계", fg=pb.c("white", 6), shadow=pb.c("navy", 0), gap=3)
+    # Crisp 9w x 10h Hangul "세무회계" + 1px drop shadow (x=30..74, y=74..84)
+    cv.text_hangul(30, 74, "세무회계", fg=pb.c("white", 6), shadow=pb.c("navy", 0), gap=3, clip_y1=84)
 
     # --- 1F Granite Commercial Lobby (y=87..109, entrance dx=2..3 x=32..63, doors x=34..61) ---
     cv.hline(3, 91, 87, pb.c("coolwhite", 5))
@@ -1880,16 +1886,15 @@ def build_low3_a(pb: PaletteBank) -> Canvas:
     cv.hline(2, 92, 84, pb.c("cream", 6))
     cv.hline(2, 92, 85, pb.c("cream", 3))
 
-    # --- Bold 14px Warm-Ochre & Cream Framed Fascia Signboard (y=86..99) ---
-    cv.frame(3, 86, 91, 99, pb.c("darkwood", 0))
+    # --- Bold 15px Warm-Ochre & Cream Framed Fascia Signboard (y=85..99: 11px interior y=87..97) ---
+    cv.frame(3, 85, 91, 99, pb.c("darkwood", 0))
     # Cream & golden-ochre frame
-    cv.frame(4, 87, 90, 98, pb.c("cream", 6))
-    cv.hline(5, 89, 88, pb.c("yellow", 4))
-    cv.hline(5, 89, 97, pb.c("orange", 3))
-    # Warm-ochre baked-crust fascia field (x=5..89, y=88..97)
-    for y in range(88, 98):
-        col = pb.c("orange", 2 if y <= 90 else 1) if y != 93 else pb.c("wood", 3)
+    cv.frame(4, 86, 90, 98, pb.c("cream", 6))
+    # Warm-ochre baked-crust fascia field (x=5..89, y=87..97)
+    for y in range(87, 98):
+        col = pb.c("orange", 2 if y <= 89 else 1) if y != 92 else pb.c("wood", 3)
         cv.hline(5, 89, y, col)
+    cv.hline(5, 89, 87, pb.c("yellow", 4))
 
     # Left golden croissant / braided loaf emblem (x=14..25, y=89..96)
     cv.hline(17, 22, 89, pb.c("yellow", 5))
@@ -1904,8 +1909,8 @@ def build_low3_a(pb: PaletteBank) -> Canvas:
     cv.hline(18, 19, 91, pb.c("cream", 6))
     cv.set(21, 91, pb.c("yellow", 5))
 
-    # Crisp 9w x 10h Hangul "동네빵집" + 1px drop shadow (x=30..74, y=88..97)
-    cv.text_hangul(30, 88, "동네빵집", fg=pb.c("cream", 6), shadow=pb.c("darkwood", 0), gap=3)
+    # Crisp 9w x 10h Hangul "동네빵집" + 1px drop shadow (x=30..74, y=87..97)
+    cv.text_hangul(30, 87, "동네빵집", fg=pb.c("cream", 6), shadow=pb.c("darkwood", 0), gap=3, clip_y1=97)
 
     # --- 1F Cream-Granite Bakery Storefront (y=100..125, entrance dx=2..3 x=32..63, doors x=34..61) ---
     # Short warm bakery valance trim (y=100..102)
@@ -1995,7 +2000,8 @@ def validate_and_save(
 ) -> SpriteReport:
     """Validate sprite in memory + via verify_sprite BEFORE writing out_path."""
     im = cv.to_image()
-    with tempfile.TemporaryDirectory() as tmpdir:
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=out_path.parent) as tmpdir:
         stage = Path(tmpdir) / out_path.name
         im.save(stage, format="PNG")
         rep = verify_sprite(stage, allowed_rgb, forbid_pure_black=True)
@@ -2010,7 +2016,6 @@ def validate_and_save(
                 f"(pv={rep.palette_violations}, av={rep.alpha_violations}, "
                 f"pure_black={rep.pure_black_pixels})"
             )
-        out_path.parent.mkdir(parents=True, exist_ok=True)
         stage.replace(out_path)
     return verify_sprite(out_path, allowed_rgb, forbid_pure_black=True)
 
