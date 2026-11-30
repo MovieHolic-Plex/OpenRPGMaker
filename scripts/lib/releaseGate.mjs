@@ -165,6 +165,7 @@ export function evaluateAppUpdateE2eNeed({
  * @param {boolean} input.packageManifestDiffOnlyVersion
  * @param {boolean} input.lockfileDiffOnlyVersion
  * @param {{ missing?: string[], pending?: unknown[], failed?: unknown[] } | null} input.baseChecksEvaluation
+ * @param {boolean} [input.baseCiFastActive]  origin/main 에 진행 중(queued/in_progress)인 ci-fast 워크플로 런 존재 여부
  */
 export function evaluateReleaseCiFastReuse({
   baseSha = null,
@@ -174,6 +175,7 @@ export function evaluateReleaseCiFastReuse({
   packageManifestDiffOnlyVersion = false,
   lockfileDiffOnlyVersion = false,
   baseChecksEvaluation = null,
+  baseCiFastActive = false,
 } = {}) {
   const isSha = (value) => typeof value === "string" && /^[0-9a-f]{40}$/iu.test(value.trim());
   if (!isSha(baseSha) || !isSha(currentMainSha) || !isSha(prParentSha)) {
@@ -214,11 +216,16 @@ export function evaluateReleaseCiFastReuse({
   if (failed.length > 0) {
     return { reuse: false, waitForBase: false, reason: `origin/main(${base.slice(0, 9)}) ci-fast 실패/취소 있음` };
   }
+  // 머지 직후 GitHub Actions 가 4개 체크 중 일부만 등록했거나 워크플로 런이 막 queued 된 동안에는
+  // 중복 release/next ci-fast 를 띄우지 않고 origin/main ci-fast 완료를 기다려 재사용한다.
+  if (pending.length > 0 || (missing.length > 0 && baseCiFastActive)) {
+    const detail = pending.length > 0
+      ? (missing.length > 0 ? `${pending.length}잡 진행·${missing.length}잡 등록 중` : `${pending.length}잡`)
+      : `체크 등록 대기 (${missing.join(", ")})`;
+    return { reuse: false, waitForBase: true, reason: `origin/main(${base.slice(0, 9)}) ci-fast 진행 중 (${detail})` };
+  }
   if (missing.length > 0) {
     return { reuse: false, waitForBase: false, reason: `origin/main(${base.slice(0, 9)}) ci-fast 미실행 (${missing.join(", ")})` };
-  }
-  if (pending.length > 0) {
-    return { reuse: false, waitForBase: true, reason: `origin/main(${base.slice(0, 9)}) ci-fast 진행 중 (${pending.length}잡)` };
   }
   return {
     reuse: true,
