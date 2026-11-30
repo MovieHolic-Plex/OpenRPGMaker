@@ -33,7 +33,11 @@ const EN_HOUSE_BUILD_VERBS = String.raw`\b(?:build|make|add|create|place|put|con
 /** 집·건물 한 채를 짓거나 놓는 요청(NPC·마을 전체 제외) — 단일 집 실내 누락 마감 검사(gameAskedChecks.ts)가 읽는다. */
 export const HOUSE_BUILD_WORDS = new RegExp(`(?:${HOUSE_NOUNS})${NOT_THE_PLACE}[^.!?\\n]{0,16}(?:${BUILD_VERBS}|놓아|놔|세워|세우|두어|둬|올려)|(?:새|새로운|new)\\s*(?:${HOUSE_NOUNS})|${EN_HOUSE_BUILD_VERBS}[^.!?\\n]{0,20}(?:${HOUSE_NOUNS})${NOT_THE_PLACE}`, "iu");
 
-const SETTLEMENT_LOCATION_RE = /(?:마을|도시|거리|골목)\s*(?:에서|에|의|안(?:에|에서)?|밖(?:에|에서)?|한쪽(?:에|에서)?|근처(?:에|에서)?|주변(?:에|에서)?|옆(?:에|에서)?)|\b(?:in|at|on|near|by|around|inside|outside)\s+(?:the\s+|this\s+|that\s+|a\s+)?(?:village|town|city|street)\b/giu;
+const KO_LOC_QUALIFIER = String.raw`(?:안|밖|한쪽|중앙|가운데|한가운데|중심|입구|어귀|초입|끝|모퉁이|구석|근처|주변|옆|앞|뒤|위|아래|외곽|광장|빈터|공터|빈\s*땅|길가|길\s*옆|(?:북동|북서|남동|남서|동|서|남|북)쪽)`;
+const SETTLEMENT_LOCATION_RE = new RegExp(
+  String.raw`(?:마을|도시|거리|골목)(?:\s*의)?(?:\s*${KO_LOC_QUALIFIER}){0,2}\s*(?:에서|에다|에)(?=\s|$)|(?:마을|도시|거리|골목)\s*의(?=\s|$)|\b(?:in|at|on|near|by|around|inside|outside)\s+(?:the\s+|this\s+|that\s+|a\s+)?(?:village|town|city|street)\b`,
+  "giu",
+);
 const WHOLE_SETTLEMENT_RE = /마을|도시|거리|골목|성채|왕국|\b(?:village|town|city|street)\b/iu;
 
 /** 단일 집·건물 시공 요청(외관만·마을 전체 제외)인지 판정한다. */

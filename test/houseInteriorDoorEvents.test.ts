@@ -214,9 +214,11 @@ describe("house interior & proper door transfer events", () => {
     expect(rightTrigger!.pages?.[0]?.priority).toBe("same");
   });
 
-  it("v2 tools expose create_transfer_pair & build_region_place for house requests without bloating village or whole-game prompts", () => {
-    const p = createBlankProject();
-    const shoot = (task: string) => {
+  it("v2 tools expose create_transfer_pair & build_region_place on built maps while keeping blank-start place requests lazy", () => {
+    const blank = createBlankProject();
+    const built = createBlankProject();
+    built.maps[built.startMapId]!.upperTiles[0] = 1;
+    const shoot = (p: Project, task: string) => {
       const env = {
         ctx: { project: p, currentMapId: p.startMapId, assistantRun: true },
         request: { task, provider: "local-cli:claude", mapIds: [], project: p, projectKey: "golden-key" },
@@ -231,12 +233,15 @@ describe("house interior & proper door transfer events", () => {
       };
     };
 
-    const house = shoot("마을에 집 하나 지어 줘");
+    const house = shoot(built, "마을에 집 하나 지어 줘");
     expect(house.upFront).toContain("create_transfer_pair");
     expect(house.upFront).toContain("build_region_place");
     expect(house.upFront).toContain("build_hand_interior_room");
 
-    const village = shoot("작은 마을 하나 만들어 줘");
+    const blankPlace = shoot(blank, "촌장 집 맵을 만들어 줘.");
+    expect(blankPlace.upFront).not.toContain("create_transfer_pair");
+
+    const village = shoot(blank, "작은 마을 하나 만들어 줘");
     expect(village.text).not.toContain("[Interior catalog —");
 
     // Region note supports modern_city & murim_wuxia while keeping jp_city on its own building tools
