@@ -11,15 +11,19 @@ import {
   appUpdateIndicatorView,
   appUpdateModeFor,
   appUpdateQuitAndInstallOptions,
+  appUpdateVersionJumpLabel,
   compareSemver,
   isSafeReleaseDownloadUrl,
   portableDownloadUrl,
   releasePageUrl,
   releasesLatestPageUrl,
+  releasesListPageUrl,
   restoreLaunchEnv,
+  shouldRefreshPreparedUpdate,
   snapshotLaunchEnv,
   summarizeReleaseNotes,
   summarizeReleaseNotesRange,
+  summarizeReleaseNotesRangeDetailed,
   isReleaseNoteHeading,
 } from "../electron/shared/appUpdate";
 
@@ -115,6 +119,42 @@ describe("summarizeReleaseNotesRange", () => {
   it("릴리스가 없거나 구간 밖이면 빈 배열", () => {
     expect(summarizeReleaseNotesRange([], "0.1.0", "0.2.0")).toEqual([]);
     expect(summarizeReleaseNotesRange(feed, "0.428.0", "0.428.0")).toEqual([]);
+  });
+
+  it("summarizeReleaseNotesRangeDetailed 은 통합 버전 수·생략 버전 수·상한 초과 여부를 함께 계산한다", () => {
+    const many = ["a", "b", "c", "d", "e"];
+    const big = [
+      rel("v0.462.0", many),
+      rel("v0.461.0", many),
+      { tag_name: "v0.460.0", body: "노트 없음" },
+      rel("v0.459.0", many),
+    ];
+    const detail = summarizeReleaseNotesRangeDetailed(big, "0.420.0", "0.462.0", {
+      perVersionMax: 5,
+      totalMax: 12,
+      fetchedLimit: 4,
+    });
+    expect(detail.versionCount).toBe(4);
+    expect(detail.omittedVersionCount).toBe(1);
+    expect(detail.moreThanFetched).toBe(true);
+    expect(detail.lines).toEqual(["## v0.462", ...many, "## v0.461", ...many]);
+  });
+});
+
+describe("shouldRefreshPreparedUpdate & appUpdateVersionJumpLabel", () => {
+  it("이미 받아 둔 ready 버전보다 더 새 릴리스가 나왔을 때만 갱신을 허용한다", () => {
+    expect(shouldRefreshPreparedUpdate("0.450.0", "0.462.0")).toBe(true);
+    expect(shouldRefreshPreparedUpdate("0.450.0", "v0.451.0")).toBe(true);
+    expect(shouldRefreshPreparedUpdate("0.462.0", "0.462.0")).toBe(false);
+    expect(shouldRefreshPreparedUpdate("0.462.0", "0.461.0")).toBe(false);
+    expect(shouldRefreshPreparedUpdate("0.462.0", null)).toBe(false);
+    expect(shouldRefreshPreparedUpdate("0.462.0", "")).toBe(false);
+  });
+
+  it("단일·다중·상한 초과 버전 점프 배지 문구를 일관되게 만든다", () => {
+    expect(appUpdateVersionJumpLabel({ currentVersion: "0.461.0", targetVersion: "0.462.0", versionCount: 1 })).toBe("v0.461 → v0.462");
+    expect(appUpdateVersionJumpLabel({ currentVersion: "0.420.0", targetVersion: "0.462.0", versionCount: 42 })).toBe("v0.420 → v0.462 · 42개 버전 통합");
+    expect(appUpdateVersionJumpLabel({ currentVersion: "0.300.0", targetVersion: "0.462.0", versionCount: 100, moreThanFetched: true })).toBe("v0.300 → v0.462 · 100+개 버전 통합");
   });
 });
 
@@ -230,7 +270,26 @@ describe("appUpdateIndicatorView", () => {
       version: "0.421",
       label: "새 버전 v0.421 있음 · 변경 사항 보기",
       notes: [],
+      versionCount: null,
+      omittedVersionCount: 0,
+      moreThanFetched: false,
       action: "download",
+    });
+    expect(appUpdateIndicatorView({
+      kind: "ready",
+      version: "0.462.0",
+      releaseNotes: ["## v0.462", "새 기능", "## v0.461", "버그 수정"],
+      versionCount: 42,
+      omittedVersionCount: 34,
+      moreThanFetched: false,
+    })).toMatchObject({
+      kind: "ready",
+      version: "0.462",
+      versionCount: 42,
+      omittedVersionCount: 34,
+      moreThanFetched: false,
+      releaseUrl: releasesListPageUrl(),
+      action: "install",
     });
   });
 });
