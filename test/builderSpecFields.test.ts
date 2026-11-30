@@ -1,6 +1,7 @@
-// 마을 빌더는 장소 이름·구역 낱말을 읽지 않는다 — 테마는 spec.theme id, 특징은 spec.features id 로만 정한다(AUDIT §7 · §10-9).
+// 마을·던전 빌더는 장소 이름·구역 낱말을 읽지 않는다 — 테마는 spec.theme id, 특징은 spec.features id 로만 정한다(AUDIT §7 · §10-9).
 import { describe, expect, it } from "vitest";
 import type { PlaceSpec } from "@/ai/v2/shared/types";
+import { dungeonArgs } from "@/ai/v2/place/builders/dungeon";
 import { VILLAGE_CARD, VILLAGE_FEATURES, VILLAGE_THEMES, villageArgs, villageFeatures } from "@/ai/v2/place/builders/village";
 
 const spec = (s: Record<string, unknown>) => ({ type: "village", name: "마을", ...s }) as unknown as PlaceSpec;
@@ -44,5 +45,18 @@ describe("village spec fields", () => {
   it("카드가 테마·특징 id 를 알린다", () => {
     for (const id of VILLAGE_FEATURES) expect(VILLAGE_CARD, id).toContain(id);
     for (const id of VILLAGE_THEMES) expect(VILLAGE_CARD, id).toContain(id);
+  });
+});
+
+describe("dungeon spec fields", () => {
+  const d = (s: Record<string, unknown>) => dungeonArgs({ type: "dungeon", name: "던전", ...s } as unknown as PlaceSpec).args;
+  it("층 방향은 이름이 아니라 종류와 hints.direction 으로", () => {
+    expect(d({ name: "지하 묘지 꼭대기 탑", theme: "catacomb", floors: 3 }).direction).toBe("down");
+    expect(d({ theme: "tower", floors: 3 }).direction).toBe("up");
+    expect(d({ theme: "catacomb", floors: 3, hints: { direction: "up" } }).direction).toBe("up");
+  });
+  it("적 없는 던전은 features empty 로 — 이름의 «빈 던전» 은 읽지 않는다", () => {
+    expect(d({ name: "빈 던전", theme: "cave" }).populate).toBe(true);
+    expect(d({ theme: "cave", features: ["empty"] }).populate).toBe(false);
   });
 });
