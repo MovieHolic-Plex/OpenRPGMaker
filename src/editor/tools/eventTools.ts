@@ -58,6 +58,7 @@ import {
   type CutsceneBeat,
 } from "@/editor/cutscene";
 import { sharedFaceForCharset, sharedFaceFromEventGraphic } from "@/project/sharedCharacterFaceResolver";
+import { appearancePrimaryPortrait, findAppearanceForCharset } from "@/project/characterAppearances";
 import { reconcileSharedFaceWithCharset as reconcileFaceWithCharset } from "@/project/sharedCharacterFaceResolver";
 import { decodeCharsetFrameIndex } from "@/assets/easyrpgRtp";
 import { searchResources } from "@/assets/resourceSearch";
@@ -1731,6 +1732,7 @@ const placeNpc: ToolDefinition = {
       avoidKeys,
       seed: `${map.id}:${name}:${x},${y}`,
       overrides: draft.charsetLabels,
+      project: draft,
     });
     // 같은 칩이 한 맵에 3번째로 나오면 알린다(poke-adv-lock-1 #8). 막지 않고, 다른 인물 칩을 고르게 한다.
     if (!graphic.transparent && graphic.sprite?.id) {
@@ -1755,6 +1757,7 @@ const placeNpc: ToolDefinition = {
       warnings: normalizationWarnings,
       face: faceArg,
       injectFace: !actionGuide || args.face !== undefined,
+      project: draft,
     });
     let event: GameEvent;
     let finalX = x;
@@ -2028,6 +2031,7 @@ const makeVillager: ToolDefinition = {
         movement: villagerMovement,
         warnings,
         face: resolvePlaceNpcFaceArg(args.face),
+        project: draft,
       },
     );
     const giftPrefs = parseGiftPrefs(draft, args.giftPrefs, "giftPrefs");
@@ -2085,6 +2089,12 @@ const makeVillager: ToolDefinition = {
             const paired = graphic.appearanceId
               ? { kind: "changeFace" as const, appearanceId: graphic.appearanceId, resourceId: "", position: "left" as const, flipHorizontally: false }
               : (() => {
+                const matchedAppearance = !graphic.transparent && graphic.sprite?.id
+                  ? findAppearanceForCharset(draft, graphic.sprite.id, decodeCharsetFrameIndex(typeof graphic.pattern === "number" ? graphic.pattern : 0).characterIndex)
+                  : undefined;
+                if (matchedAppearance && appearancePrimaryPortrait(matchedAppearance)) {
+                  return { kind: "changeFace" as const, appearanceId: matchedAppearance.id, resourceId: "", position: "left" as const, flipHorizontally: false };
+                }
                 const face = sharedFaceFromEventGraphic(graphic);
                 return face ? { kind: "changeFace" as const, ...face } : undefined;
               })();

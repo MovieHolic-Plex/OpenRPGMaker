@@ -35,8 +35,8 @@ export const V2_TOOL_EN: Readonly<Record<string, ToolTextEn>> = {
   list_endings: { d: "List the project's endings with condition clashes and priority-shadow warnings." },
   read_npc_layout: { d: "Read real NPC positions, graphics, movement and blocked paths on a map. Read before placing people." },
   list_npc_graphics: {
-    d: "Show character-sheet candidates (picture + name, look, selectionId, nativeGraphic, paired face). Copy the selectionId of the look you want. Top 20.",
-    p: { query: "Look to search for (e.g. 'old woman', 'knight', '할머니'). Empty = default NPC candidates." },
+    d: "Show character-sheet candidates (picture + name, look, selectionId, nativeGraphic, paired face & bust/full portraitOptions; includes FantasyPeople 200, ScarloxyPeople 126, Wizarding 35, Heroes1 8, Modern 24, Undead 16 & RTP). Copy selectionId. Top 20.",
+    p: { query: "Role or look (e.g. 'blacksmith', 'alchemist', 'old woman', '대장장이', '약초사', '성기사'). Empty = mixed NPC candidates." },
   },
   list_resources: {
     d: "Search resources. kind: tile|charset|monster|backdrop|bgm|se (semantic), picture (name/id substring, English words work), faceset (faces, busts, full portraits). kind:'tile' searches the tileset of mapId/tilesetId (default: start map).",
@@ -315,7 +315,11 @@ export const V2_TOOL_EN: Readonly<Record<string, ToolTextEn>> = {
     d: "Find tracks in the asset-store music packs by scene, genre and mood (each track was listened to and described: genre, scene, mood, tempo, loop). Use it when the project's own tracks (recommend_bgm) do not fit, especially for a genre (Joseon, wuxia, horror, 16-bit retro, piano…). If the user names a game («크로노트리거 느낌»), put the name in query as written — the tool turns it into how it sounds; do not invent a genre. Never call a track that game's track («a track with that feel»). Candidates come in score order; the first has recommended:true and why — use it unless the user picked another (fallback:true = a stand-in outside the game's style). autoInstall:true (default) = install the recommended track with store_install{slug, assetIds:[assetId]} and assign it with set_game_audio without asking. false = the user turned on «ask first»: a preview card appears — do not install, end this turn.",
     p: { scene: "Scene the track plays: town (town, shop, interior incl. gallery/mansion) | field (field, world map) | dungeon | battle | boss | victory (short fanfare) | sad | tense (tension, stealth, horror) | chase (a chaser is after you; assign with set_game_audio role:'chase') | title | ending. Empty = guessed from the request.", query: "The user's words as written (keep game or series names) + this game's genre words (e.g. 조선, 무협, fantasy, horror, monster, modern, SF, 16-bit, piano — if the user gave none, guess from the title, map names or tracks already used).", mood: "Mood (e.g. peaceful, tense, grand, lonely, upbeat).", need: "One line shown on the card (e.g. «background music for Beodeul village»).", limit: "Number of candidates (default 4, max 6)." },
   },
-  store_install: { d: "Install a store product (slug) into this project — only when the user asked for that product." },
+  store_search: {
+    d: "Search the OPRN asset store for character, face, tileset/object, battler, picture, animation, or pack items (for music use store_find_music; for sound effects use store_find_sound). Allowed proactively when store auto-search is ON (default), or when the user explicitly asks for the store.",
+    p: { query: "Short search words from the user's request.", kind: "Narrow by kind: tileset | character | face | battler | picture | music | sound | animation | pack.", aiReadyOnly: "True to return only pack-grade items with structured metadata.", userAsked: "True if the user explicitly asked to search the store (works even if auto-search is OFF)." },
+  },
+  store_install: { d: "Install a store product (slug) into this project — characters, faces, object kits, tilesets, battlers, music, sound effects or animations. Returns installed ids (including characters, objects, tilesets, resourceIds) ready to use right away." },
   set_game_audio: { d: "Attach real audio resources: title, opening, field, battle, victory/defeat, menu SE, per-map BGM (role:maps + mapIds), boss battles." },
   place_door: { d: "Draw a door tile on a wall cell (refused if the cell is not a wall or the chipset has no door material by that name). Only for the door picture — linking two maps is create_transfer_pair, which works without it. Use the returned transferEndpoint with create_transfer_pair." },
   set_factions: { d: "Define factions and their attitudes (-2 worst enemy … 2 ally); visible enemies of hostile factions fight each other." },

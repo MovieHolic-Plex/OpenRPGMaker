@@ -8,6 +8,7 @@
 import type { Dir, GameEvent, GameMap, Project } from "@/project/types";
 import { findNpcGraphicMatches, npcGraphicIntent, npcGraphicIsPlain, npcGraphicLabelNamedBy, npcGraphicNamedBy, npcGraphicPersonQuery, npcGraphicWantedLook, npcGraphicWithoutPersonTerms, queryNpcGraphics } from "@/assets/charsetQuery";
 import { charsetFamilyOf } from "@/project/charsetFamily";
+import { appearancePrimaryPortrait, findAppearanceForCharset } from "@/project/characterAppearances";
 import { artGapLine, parseArtGap } from "@/project/artGap";
 import { sharedCharsetRow } from "@/project/sharedCharacterFaceResolver";
 import { charsetFrameIndex, decodeCharsetFrameIndex } from "@/assets/easyrpgRtp";
@@ -23,7 +24,7 @@ import { faceLookOf } from "@/assets/faceLooks";
 
 export const PEOPLE_CARD =
   "People spec: {role,name?,where?,at?,looks?,firstTalk?,laterTalk?,movement?,sells?,mapId?}. " +
-  "role = a role like 문지기 (gatekeeper) · 촌장 (village chief) · 상인 (merchant) (also used to pick art — villagers never get monster or skeleton art; chips with a matching face come first). looks = appearance words (경비병 guard · 노인 old man · 소녀 girl · old woman). " +
+  "role = a specific role like 대장장이 (blacksmith) · 약초사 (herbalist) · 길드 접수원 (guild receptionist) · 주점 웨이트리스 (barmaid) · 문지기 (gatekeeper) · 촌장 (village chief) · 상인 (merchant) · 연금술사 (alchemist) · 어부 (fisherman) · 음유시인 (bard) · 사서 (librarian) (also used to pick art from 337+ paired sprites+faces+busts — villagers never get monster or skeleton art; chips with a matching face & bust come first). looks = specific role/appearance words (대장장이 · 경비병 guard · 노인 old man · 소녀 girl · old woman · 빙결 마녀 · 성기사). " +
   "where words: 입구·성문 (entrance/gate — roadside where the road leaves the map, facing the road) / 광장·가운데 (square/center) / 문 앞 (in front of the door) / «X 옆·앞·뒤» (beside/in front of/behind X: counter, bar, fireplace, well — found by chipset labels) / " +
   "한쪽·벽 쪽 (one side/by the wall) / 북쪽 벽 (north wall; also 남·동·서) / 구석 (corner) / 창가 (by the window) — add a room word (홀 hall · 부엌 kitchen · 침실 bedroom) to stay inside that room («홀 한쪽», «부엌 화덕 옆») / omit (near the start point). English words (entrance, center, behind the counter) also work. " +
   "at:{x,y} only when really needed — a blocked cell moves to the nearest walkable cell. " +
@@ -39,31 +40,49 @@ export const PEOPLE_CARD =
 // 마을 사람에게 맞지 않는 그림(몬스터·언데드·해골 투구)을 빼고, 검토된 짝 얼굴이 있는 그림을 먼저 고른다
 // (2026-10-23 v1/v2 눈가림 비교: v2 문지기가 해골 투구 갑옷(적처럼 읽힘)에 얼굴 없음).
 const ROLE_LOOKS: ReadonlyArray<readonly [RegExp, readonly string[], ("male" | "female")?]> = [
-  [/경비|문지기|수문장|파수|위병|보초|병사|군인|초병|guard|sentry|gatekeeper|soldier|watchman/i, ["병사", "guard"], "male"],
-  [/촌장|이장|장로|원로|마을 ?어른|elder|chief|headman|mayor/i, ["할아버지", "노인", "대머리"], "male"],
-  [/우두머리|두목|단장|대장|leader|captain|blacksmith/i, ["아저씨"], "male"],
+  [/대장장이|대장간|무기점|무기상|방어구점|blacksmith|weaponsmith/i, ["대장장이", "무기점"], "male"],
+  [/경비|문지기|수문장|파수|위병|보초|병사|군인|초병|guard|sentry|gatekeeper|soldier|watchman/i, ["경비병", "병사", "guard"], "male"],
+  [/촌장|이장|장로|원로|마을 ?어른|elder|chief|headman|mayor/i, ["촌장", "할아버지", "노인", "대머리"], "male"],
+  [/우두머리|두목|단장|대장|leader|captain/i, ["아저씨"], "male"],
   // 청사진 단계 이름의 직함(2026-10-28 standin joseon·magic: 포졸·주모·종사관·교수·사서가 전부 「중년 남성 주민」이 됐다).
-  [/포졸|포교|나졸|군졸|순라/i, ["병사", "guard"], "male"],
-  [/종사관|사또|대감|양반|관원|나리|선비|영주|귀족|(?:^|\s)대신(?:\s|$)|재상|noble|lord|vizier|minister/i, ["귀족", "노학자"], "male"],
-  [/주모|여주인|안주인|주인댁/i, ["아줌마", "여관 주인"], "female"],
+  [/포졸|포교|나졸|군졸|순라/i, ["경비병", "병사", "guard"], "male"],
+  [/종사관|사또|대감|양반|관원|나리|선비|영주|귀족|(?:^|\s)대신(?:\s|$)|재상|noble|lord|vizier|minister/i, ["귀족", "재상", "노학자"], "male"],
+  [/약초|약제사|약방|herbalist|apothecary/i, ["약초사", "약초", "약제사"]],
+  [/연금술사|연금사|alchemist/i, ["연금술사"]],
+  [/접수원|길드 ?접수|receptionist/i, ["접수원"]],
+  [/웨이트리스|바텐더|주점 ?웨이트리스|barmaid|bartender|barkeep/i, ["웨이트리스", "주점", "여관 주인"]],
+  [/요리사|주방장|셰프|chef|cook/i, ["요리사", "주방장", "셰프"]],
+  [/음유시인|악사|가수|bard|minstrel/i, ["음유시인", "악사"]],
+  [/어부|낚시|선원|뱃사람|fisherman|fisher|sailor/i, ["어부", "선원"]],
+  [/해적|선장|함장|pirate|corsair/i, ["해적", "선장", "함장"]],
+  [/꽃집|꽃장수|꽃가게|florist/i, ["꽃집", "꽃바구니"]],
+  [/빵집|제빵사|baker/i, ["빵집", "제빵사"]],
+  [/광부|miner/i, ["광부"]],
+  [/궁수|사냥꾼|레인저|archer|hunter|ranger/i, ["궁수", "사냥꾼", "레인저"]],
+  [/도적|암살|자객|의적|thief|rogue|assassin/i, ["도적", "암살", "의적"]],
+  [/무희|댄서|dancer/i, ["무희", "댄서"], "female"],
+  [/점성술사|점쟁이|astrologer/i, ["점성술사", "점쟁이"]],
+  [/탐정|detective|sleuth/i, ["탐정"]],
+  [/주모|여주인|안주인|주인댁/i, ["아줌마", "웨이트리스", "여관 주인"], "female"],
   [/교장|학장|headmaster|principal/i, ["교수", "노학자"]],
-  [/교수|박사|학자|연구원|professor|scholar|researcher/i, ["교수", "노학자", "박사"]],
+  [/교수|박사|학자|연구원|professor|scholar|researcher/i, ["교수", "박사", "학자", "노학자"]],
   [/사서|librarian/i, ["사서", "노학자"]],
   [/선생|교사|스승|teacher|tutor/i, ["선생", "교수"]],
-  [/의사|doctor|medic/i, ["박사", "연구원"]],
+  [/의사|치료사|간호사|doctor|medic|healer|nurse/i, ["의사", "약제사", "치료사", "간호사", "박사"]],
   [/할머니|노파|old woman|grandma/i, ["할머니", "노인"], "female"],
   [/할아버지|노인|영감|old man|grandpa/i, ["할아버지", "노인", "대머리"], "male"],
-  [/여관|찻집 ?주인|주막 ?주인|바텐더|술집 ?주인|주점 ?주인|innkeeper|bartender|barkeep/i, ["여관 주인", "상인"]],
-  [/상인|장사|점원|가게|행상|merchant|shopkeeper|vendor|clerk|peddler/i, ["상인", "여관 주인"]],
+  [/여관|찻집 ?주인|주막 ?주인|술집 ?주인|주점 ?주인|innkeeper/i, ["여관 주인", "주점", "상인"]],
+  [/상인|장사|점원|가게|행상|merchant|shopkeeper|vendor|clerk|peddler/i, ["상인", "행상인", "여관 주인"]],
   [/소녀|여자아이|girl/i, ["소녀", "아이"], "female"],
   [/소년|남자아이|boy/i, ["소년", "아이"], "male"],
   [/청년/u, ["청년"], "male"],
   [/아이|꼬마|어린이|child|kid/i, ["아이"]],
-  [/기사|knight|paladin/i, ["기사", "병사"]],
-  [/마법사|마녀|wizard|mage|witch/i, ["마법사"]],
-  [/신부|사제|수녀|성직자|priest|monk|nun|cleric/i, ["사제", "priest"]],
+  [/기사|성기사|성전사|knight|paladin/i, ["성기사", "기사", "병사"]],
+  [/마법사|마도사|마녀|wizard|mage|witch/i, ["마법사", "마녀"]],
+  [/수녀|성녀|nun/i, ["수녀", "성녀"], "female"],
+  [/신부|사제|성직자|수도승|priest|monk|cleric/i, ["사제", "성직자", "수도승", "priest"]],
   [/(?<!여)왕(?![비녀])|술탄|황제|king|sultan|emperor/i, ["king"], "male"],
-  [/농부|농사|farmer/i, ["아저씨", "주민"]],
+  [/농부|농사|farmer/i, ["농부", "아저씨", "주민"]],
   [/아주머니|아줌마|부인|여성|woman/i, ["아줌마", "여성"], "female"],
   [/아저씨|남성|man\b/i, ["아저씨", "남성"], "male"],
 ];
@@ -142,8 +161,14 @@ const AGES = ["child", "youth", "middle", "elder"] as const;
  * 왕·공주·메이드·기사·수녀 칩은 그 역할을 말했을 때 검색어 단에서만 나온다. 안 맞는 칩(아이·특이한 차림)을 돌리기 전에 빼야 이름마다 고르게 갈린다
  * (넣고 돌리면 그 자리에 걸린 이름이 모두 다음 칩 하나로 몰린다). 맞는 주민이 둘뿐이면(여자 주민) 그 둘만 돈다 — 모자란다고 여왕·토끼 귀를 끼우지 않는다.
  */
-function plainPeople<T extends { readonly entry: { readonly textureKey: string; readonly tags: readonly string[] } }>(map: GameMap, people: readonly T[], fit: (m: T) => boolean, own: (m: T) => boolean): { readonly pool: readonly T[]; readonly plainFamily: boolean } {
-  const family = people.filter((m) => familyFits(map, m.entry.textureKey));
+function plainPeople<T extends { readonly entry: { readonly textureKey: string; readonly tags: readonly string[] } }>(
+  map: GameMap,
+  people: readonly T[],
+  fit: (m: T) => boolean,
+  own: (m: T) => boolean,
+  project?: Pick<Project, "assets">,
+): { readonly pool: readonly T[]; readonly plainFamily: boolean } {
+  const family = people.filter((m) => familyFits(map, m.entry.textureKey, false, project));
   const plainAll = family.filter((m) => m.entry.tags.includes("주민") || own(m));
   if (plainAll.length >= 3) {
     const plain = plainAll.filter(fit);
@@ -164,15 +189,21 @@ function plainPeople<T extends { readonly entry: { readonly textureKey: string; 
  * (2026-11-16 확인 빌드 r6b: 편의점 점원 = «마법 상점 직원», 서점 주인 = «노년 지팡이 장인», 하교하는 학생 = «부엉이 우편 담당 학생»).
  * hostile = 적으로 청한 사람(해골 병사) — 판타지 맵에서는 몬스터 칩이 제 계열이다(사람 병사 칩으로 서지 않게).
  */
-export function familyFits(map: GameMap, textureKey: string, hostile = false): boolean {
+export function familyFits(map: GameMap, textureKey: string, hostile = false, project?: Pick<Project, "assets">): boolean {
+  // 포즈 전용 시트(ActorPoses1~40)는 일반 걷기 NPC 기본 계열이 아니다.
+  if (/^tex_oprn_charset_actor_poses/i.test(textureKey)) return false;
+  const family = charsetFamilyOf(project, textureKey);
+  // 사용자가 char-gen-v2 · 스토어 · 공방으로 프로젝트에 직접 넣은 캐릭터 칩은 어느 맵에서든 제 계열이다.
+  if (family === "uploaded" || /^(?:store|workshop)_/i.test(textureKey)) return true;
+  const creatureOk = hostile && (family === "rtp-creature" || family === "oprn-creature");
   const modern = /jp_|modern|city_modern|campus|school|office/i.test(map.tilesetId);
-  const family = charsetFamilyOf(undefined, textureKey);
-  const fantasyChip = /^tex_easyrpg_charset_(people|actor)|^tex_(oprn_charset_)?scarloxy_(charset_)?people/i.test(textureKey);
-  if (!modern) return fantasyChip || (hostile && (family === "rtp-creature" || family === "oprn-creature"));
-  if (family === "wizarding") return /wizard/i.test(map.tilesetId);
-  // 공유 배우 칩(shared-actor)은 화풍이 섞인 묶음이다 — 현대 맵의 기본 계열로 치지 않는다(글이 이름으로 부르면 named 로 선다).
-  // 왜(2026-11-17 r7-jpcity R5): 라멘집 «단골손님» 이 현대 칩 넷 사이에 «별담 · 천문 기록관»(판타지 공유 칩, 짝 얼굴 없음)으로 섰다.
-  return !fantasyChip && family !== "fantasy-people" && family !== "heroes" && family !== "shared-actor";
+  if (modern) return family === "modern" || creatureOk;
+  const monster = /^(?:emerald_)?monster_/i.test(map.tilesetId);
+  if (monster) return family === "scarloxy-people" || creatureOk;
+  const wizarding = /wizard/i.test(map.tilesetId);
+  if (wizarding) return family === "wizarding" || family === "fantasy-people" || family === "rtp-people" || creatureOk;
+  // 판타지·역사·탐험 맵: EasyRPG RTP 2등신 기반 FantasyPeople 200종 + Heroes1 8종 + RTP People/Actor 모두 같은 화풍의 기본 계열이다.
+  return family === "fantasy-people" || family === "rtp-people" || family === "heroes" || creatureOk;
 }
 
 /**
@@ -210,7 +241,7 @@ export function pickPersonGraphic(project: Project, map: GameMap, role: string |
   // 주인공과 같은 사람으로 읽히는 칩도 쓰지 않는다 — 다른 시트의 같은 인물(같은 흉상, 또는 성별·나이·머리가 모두 같은 칩).
   // 왜(2026-11-13 r3b-fun): 대장장이가 people1 의 «푸른 머리 청년» 으로 섰다 — 주인공(actor4 «파란 머리 청년»)과 시트만 다른 같은 모습이라 둘이 쌍둥이로 보였다.
   const heroLooks = new Set(partyChips.map((chip) => lookOfChip(chip.id, chip.index)).filter((look): look is string => !!look));
-  const heroBusts = new Set(partyChips.map((chip) => bustOfChip(chip.id, chip.index)).filter((bust): bust is string => !!bust));
+  const heroBusts = new Set(partyChips.map((chip) => bustOfChip(chip.id, chip.index, project)).filter((bust): bust is string => !!bust));
   let best: (PersonGraphic & { score: number; generic: boolean }) | undefined;
   const monsterOk = monsterAssetCatalogFilters(project, activeMonsterTurn())?.charset;
   const genericTier = { from: Number.POSITIVE_INFINITY };
@@ -223,7 +254,7 @@ export function pickPersonGraphic(project: Project, map: GameMap, role: string |
   // 칩이 데려오는 흉상의 나이도 같은 자로 잰다 — 칩은 «중년» 인데 그 흉상은 «젊은 여성» 인 칸이 있다(2026-11-15 은행 r2t-fun: «노인» 요른이 그 칩으로 서서 게임 검사가 «나이 든 인물인데 젊은 얼굴» 을 짚었다).
   const far = (age: string | undefined): boolean => !!saidAge && !!age && Math.abs(AGES.indexOf(saidAge) - AGES.indexOf(age as (typeof AGES)[number])) >= 2;
   const misfitFor = (e: Entry): boolean => (!!said && !!e.gender && e.gender !== "none" && e.gender !== said) || (!hostileOk && (e.age === "child" || CHILD_LOOK.test(e.label)) && !CHILD_LOOK.test(asked))
-    || far(e.age) || far(faceLookOf(bustOfChip(e.textureKey, e.characterIndex) ?? "")?.age);
+    || far(e.age) || far(faceLookOf(bustOfChip(e.textureKey, e.characterIndex, project) ?? "")?.age);
   // 특이한 차림(이국 터번·닌자·요정·난쟁이·수녀)은 그렇게 말했을 때만 — 마을 촌장이 터번 노인으로 나왔다.
   // 이 세계 사람들의 옷(사막의 터번·전통옷)은 이 게임에서 그냥 주민의 옷이다 — 특이한 차림도 말하지 않은 차림도 아니다.
   const dress = worldOf(project)?.dress;
@@ -236,7 +267,7 @@ export function pickPersonGraphic(project: Project, map: GameMap, role: string |
   for (const other of Object.values(project.maps)) for (const e of eventsOf(other)) {
     const g = e.pages?.[0]?.graphic as { sprite?: { id?: string }; pattern?: number } | undefined;
     if (!g?.sprite?.id || typeof g.pattern !== "number" || g.pattern < 3) continue;
-    const index = decodeCharsetFrameIndex(g.pattern).characterIndex, bust = bustOfChip(g.sprite.id, index);
+    const index = decodeCharsetFrameIndex(g.pattern).characterIndex, bust = bustOfChip(g.sprite.id, index, project);
     if (other.id !== map.id) usedElsewhere.add(`${g.sprite.id}#${index}`);
     if (bust) heldBusts.add(bust);
   }
@@ -250,49 +281,53 @@ export function pickPersonGraphic(project: Project, map: GameMap, role: string |
   // 표 전체에서 고른다(자르지 않는다) — 사람 칩 계열이 검색을 좁히지 않게 된 뒤로는 앞쪽 예순 칸이 다른 화풍(REFMAP 변형 인물 2,567명)으로 찬다.
   const townsfolk = findNpcGraphicMatches("마을 사람", overrides).filter((m) => !monsterOk || monsterOk(m.entry));
   const fitsPerson = (m: (typeof townsfolk)[number]): boolean => !misfitFor(m.entry) && !oddFor(m.entry);
-  const { pool: wide, plainFamily: hasPlain } = plainPeople(map, townsfolk, fitsPerson, (m) => native(m.entry));
+  const { pool: wide, plainFamily: hasPlain } = plainPeople(map, townsfolk, fitsPerson, (m) => native(m.entry), project);
   // 이름 있는 사람: 주민 꼬리표 칩 뒤에 꼬리표 없는 그냥 사람 칩(차림 꼬리표가 없는 «노파»)을 잇는다 — 주민 칩이 모두 선 뒤 같은 얼굴 둘이 되기 전에 그 칩이 선다.
   // 왜(2026-11-15 확인 빌드 r5): 역할을 못 알아들은 «회관 서기» 가 주민 넷이 다 선 뒤 «등대지기» 와 같은 콧수염 칩으로 섰다 — 안 선 노파 칩은 후보에도 없었다.
   // 이름으로 부른 다른 화풍의 칩은 이 맵의 기본 계열에 그 역할의 맞는 칩이 없을 때만 선다(«학생» 은 현대 칩에 남학생이 있다 — 중세 인형 학생을 세우지 않는다).
   const usable = (e: Entry): boolean => !monsterOk || monsterOk(e);
   // 이름으로 부른 칩이 있을 때만 잰다(검색 한 번씩이 든다).
   let homeHasRole: boolean | undefined;
-  const named = (e: Entry): boolean => namedBy(e) && !(homeHasRole ??= queries.slice(0, genericTier.from).some((q) => queryNpcGraphics(q, 120, overrides).some((m) => familyFits(map, m.entry.textureKey, hostileOk) && usable(m.entry) && !misfitFor(m.entry))));
+  const named = (e: Entry): boolean => namedBy(e) && !(homeHasRole ??= queries.slice(0, genericTier.from).some((q) => queryNpcGraphics(q, 120, overrides).some((m) => familyFits(map, m.entry.textureKey, hostileOk, project) && usable(m.entry) && !misfitFor(m.entry))));
   // 노인을 말했는데 이 맵의 기본 계열에 노인 칩이 하나도 없으면(현대 칩) 다른 계열의 노인 칩도 제 칩으로 친다 — 계열은 기본값이지 벽이 아니다.
   // 왜(2026-11-16 확인 빌드 r6b): 「산책하는 할머니」 가 중년 «정장 여» 로 섰다(노인 칩은 REFMAP 변형 인물에만 있다).
   let homeHasElder: boolean | undefined;
   const elderAway = (e: Entry): boolean => saidAge === "elder" && e.age === "elder" && usable(e)
-    && !(homeHasElder ??= findNpcGraphicMatches("노인", overrides).some((m) => familyFits(map, m.entry.textureKey, hostileOk) && m.entry.age === "elder" && usable(m.entry)));
-  const spare = ownFace && hasPlain ? townsfolk.filter((m) => familyFits(map, m.entry.textureKey) && plainFor(m.entry) && fitsPerson(m) && !wide.includes(m)) : [];
+    && !(homeHasElder ??= findNpcGraphicMatches("노인", overrides).some((m) => familyFits(map, m.entry.textureKey, hostileOk, project) && m.entry.age === "elder" && usable(m.entry)));
+  const spare = ownFace && hasPlain ? townsfolk.filter((m) => familyFits(map, m.entry.textureKey, false, project) && plainFor(m.entry) && fitsPerson(m) && !wide.includes(m)) : [];
   queries.forEach((q, qi) => {
     const spin = qi === queries.length - 1, generic = qi >= genericTier.from;
     // 이름 있는 사람은 이 맵 화풍의 칩을 앞에 세워 서른을 자른다 — 다른 화풍 칩이 많은 낱말(«상인»)에서 이 화풍의 둘째 칩이 잘려 나가면 이름 있는 두 상인이 한 칩으로 선다.
     // 이 맵의 기본 계열 칩을 앞에 세워 서른을 자른다 — 다른 화풍 칩이 많은 낱말(«상인» · «학생»)에서 이 화풍의 칩이 잘려 나가지 않게.
     const found = spin && wide.length >= (hasPlain ? 1 : 3) ? wide : queryNpcGraphics(q, ownFace ? 120 : 30, overrides);
-    const mine = (m: (typeof found)[number]): boolean => familyFits(map, m.entry.textureKey, hostileOk) || (!generic && named(m.entry)) || elderAway(m.entry);
+    const mine = (m: (typeof found)[number]): boolean => familyFits(map, m.entry.textureKey, hostileOk, project) || (!generic && named(m.entry)) || elderAway(m.entry);
     const matches = found === wide || !ownFace ? found : [...found.filter(mine), ...found.filter((m) => !mine(m))].slice(0, 30);
     const rotate = spin && matches.length > 1 ? nameHash % matches.length : 0;
     [...matches, ...(found === wide ? spare : [])].forEach((m, rank0) => {
       const rank = rotate && rank0 < matches.length ? (rank0 - rotate + matches.length) % matches.length : rank0;
       const e = m.entry;
+      if (/^tex_oprn_charset_actor_poses/i.test(e.textureKey)) return;
       const text = `${e.label} ${e.tags.join(" ")} ${e.textureKey}`;
       // 「몬스터 수집」 장르 꼬리표가 붙은 사람 칩(Scarloxy 트레이너·주민)은 적이 아니다 — 그 낱말을 빼고 적 낱말을 본다.
       const hostileText = text.replace(/몬스터 ?수집|monster[- ]?collect(ion|ing)?/giu, "");
       const isHostileChip = HOSTILE.test(hostileText) || /(?:monster|undead)/i.test(e.textureKey);
       if (!hostileOk && isHostileChip) return;
       if (monsterOk && !monsterOk(e)) return;
+      const appearance = findAppearanceForCharset(project, e.textureKey, e.characterIndex);
       const row = sharedCharsetRow(e.textureKey, e.characterIndex);
-      const face = row?.status === "mapped" && row.faceResourceId ? row.faceResourceId : undefined;
+      const face = appearancePrimaryPortrait(appearance, "face")?.resourceId
+        ?? (row?.status === "mapped" && row.faceResourceId ? row.faceResourceId : undefined);
       const key = `${e.textureKey}#${e.characterIndex}`;
       // 맵 화풍과 다른 계열은 얼굴 짝(70)보다 무겁게 친다 — 현대 편의점 점장이 얼굴 있는 판타지 RTP 주민 칩으로 뽑혔고, 첫 사람 칩이라 사람 칩 잠금이
       // RTP 로 걸려 뒤이은 행인의 현대 칩 검색(여학생)이 0 개가 됐다(2026-10-31 asst-parity 마왕 편의점 opus 후).
       // 대화창에 그 사람의 흉상이 뜨는 칩이 먼저다(story/speakerBust): 흉상 없는 칩은 검색어 두 단 반(250, 얼굴 낱장만 있으면 150)만큼 밀린다 —
       // 역할 검색어 어디든 흉상 있는 칩이 있으면 그 칩(촌장 = 얼굴 없는 터번 노인 → 흰 수염 노인).
       // 이 맵 화풍의 역할 칩이 하나라도 있으면 이름으로 돌려 고르는 마지막 단·다른 화풍 칩보다 늘 앞이다(1000) — 흉상이 없다고 여관 주인이 아무 주민으로 바뀌지 않는다.
-      const fits = familyFits(map, e.textureKey, hostileOk) || (!generic && named(e)) || elderAway(e);
+      const fits = familyFits(map, e.textureKey, hostileOk, project) || (!generic && named(e)) || elderAway(e);
       // 흉상은 «맞는 칩» 안에서만 앞선다: 성별이 어긋나거나 아이가 아닌데 아이 칩이면(misfit) 흉상 유무(250)·검색어 단(100씩)보다 무겁다 —
       // 맞는 칩에 흉상이 없으면 흉상 없는 그 칩이 서고, 대화창에는 이름표만 뜬다(다른 사람 얼굴을 띄우지 않는다).
-      const bust = bustOfChip(e.textureKey, e.characterIndex), mine = used.get(key) ?? 0;
+      const bust = bustOfChip(e.textureKey, e.characterIndex, project), mine = used.get(key) ?? 0;
+      const isUploaded = e.spriteType === "uploaded" || project.assets.uploaded[e.textureKey]?.kind === "charset";
       // 이름 있는 사람: 이 게임의 누가 이미 그 칩(또는 같은 흉상)으로 서 있으면 안 선 맞는 칩 뒤로(같은 맵에서 쓴 만큼 더).
       // 이름 없는 무리는 쓴 만큼 조금씩만 밀어 주민 칩을 고르게 다시 쓴다(성별이 다른 칩·다른 검색어 단으로 넘어가지 않는다).
       const held = mine > 0 || usedElsewhere.has(key) || (!!bust && heldBusts.has(bust));
@@ -301,11 +336,13 @@ export function pickPersonGraphic(project: Project, map: GameMap, role: string |
       const hostileGenderPenalty = hostileOk && isHostileChip && said
         ? (said === "female" ? (HOSTILE_FEMALE_HINT.test(`${e.label} ${e.tags.join(" ")} ${e.appearance ?? ""}`) ? 0 : 40) : (HOSTILE_FEMALE_HINT.test(`${e.label} ${e.tags.join(" ")}`) ? 40 : 0))
         : 0;
-      const score = qi * 100 + rank + (hostileOk ? 0 : bust ? 0 : face ? 150 : 250) + (hostileOk && !isHostileChip ? T.heroTwin : 0) + hostileGenderPenalty + (fits ? 0 : 120 + T.offFamily) + (spin || !fits ? 1000 : 0)
+      // 프로젝트에 직접 넣은 스토어·char-gen-v2 캐릭터가 역할 질의에 맞으면 흉상 유무(+250) 때문에 일반 주민 폴백에 밀리지 않게 한다.
+      const uploadedBonus = isUploaded && !misfitFor(e) ? (!generic && !spin ? -280 : -80) : 0;
+      const score = qi * 100 + rank + uploadedBonus + (hostileOk ? 0 : bust ? 0 : face ? 150 : 250) + (hostileOk && !isHostileChip ? T.heroTwin : 0) + hostileGenderPenalty + (fits ? 0 : 120 + T.offFamily) + (spin || !fits ? 1000 : 0)
         // 성별·나이를 적지 않은 칩(마법 학교 칩)은 말한 성별·나이에 «맞는 칩» 이 아니다 — 맞는지 모르는 칩이다. 적힌 칩의 이웃 나이·기운 성별과 같은 단으로 뒤에 둔다.
         + (misfitFor(e) ? T.misfit : saidAge && e.age && e.age !== saidAge ? T.ageNear : 0) + (leaning && e.gender && e.gender !== "none" && e.gender !== leaning ? T.lean : 0) + reuse + (heroTwin ? T.heroTwin : 0)
         // 이름 있는 사람에게는 특이한 차림(이 세계의 옷이 아닌 터번·닌자·요정)도 말하지 않은 차림이다 — 이미 선 칩을 다시 쓰는 것보다 뒤.
-        + (ownFace ? 0 : oddFor(e) ? 80 : 0) + ((ownFace && oddFor(e)) || (hasPlain && !hostileOk && !plainFor(e) && !npcGraphicNamedBy(`${asked} ${q}`, e)) ? T.unasked : 0);
+        + (ownFace ? 0 : oddFor(e) ? 80 : 0) + ((ownFace && oddFor(e)) || (hasPlain && !hostileOk && !isUploaded && !plainFor(e) && !npcGraphicNamedBy(`${asked} ${q}`, e)) ? T.unasked : 0);
       if (!best || score < best.score) best = { textureKey: e.textureKey, characterIndex: e.characterIndex, label: e.label, query: q, score, generic, ...(face ? { faceResourceId: face } : {}), ...(ownFace && held ? { shared: true as const } : {}) };
     });
   });
@@ -317,15 +354,18 @@ export function pickPersonGraphic(project: Project, map: GameMap, role: string |
   // 다른 화풍의 칩으로 바꾸는 것은 글이 그 칩을 이름으로 불렀고(npcGraphicLabelNamedBy) 이 맵의 기본 계열에 그 역할의 맞는 칩이 없을 때만이다 — 위 named() 와 같은 규칙.
   // 「한 게임 한 화풍」은 구성기가 스스로 고를 때의 기본값이다(2026-11-16 명세 은행: «농부»·«중년 여인 상인» 이 RTP 맵에 인형 화풍 칩으로 섞여 섰다).
   const free = (lookWanted.chips ?? []).filter((e) => usable(e) && !misfitFor(e) && !heroes.has(`${resKey(e.textureKey)}#${e.characterIndex}`)
-    && (familyFits(map, e.textureKey, hostileOk) || named(e)));
+    && (familyFits(map, e.textureKey, hostileOk, project) || named(e)));
   if (!free.length) return { ...pick, wanted: lookWanted.label };
   // 바란 칩이 모두 이 게임에 이미 섰으면, 고른 칩이 아직 안 선 칩일 때는 그 칩을 둔다 — 이름 있는 두 사람이 한 칩으로 서지 않게.
   // 왜(2026-11-29): FantasyPeople 칩에 얼굴이 생긴 뒤 사막 「낙타꾼(남자 상인)」이 이미 선 「여관 주인」 칩으로 shared 표시 없이 섰다.
   const unused = free.find((e) => !used.has(`${e.textureKey}#${e.characterIndex}`) && !usedElsewhere.has(`${e.textureKey}#${e.characterIndex}`));
   if (!unused && !pick.shared) return pick;
   const exact = unused ?? free[0]!;
+  const exactAppearance = findAppearanceForCharset(project, exact.textureKey, exact.characterIndex);
   const row = sharedCharsetRow(exact.textureKey, exact.characterIndex);
-  return { textureKey: exact.textureKey, characterIndex: exact.characterIndex, label: exact.label, query: pick.query, ...(row?.status === "mapped" && row.faceResourceId ? { faceResourceId: row.faceResourceId } : {}), ...(unused ? {} : { shared: true as const }) };
+  const exactFace = appearancePrimaryPortrait(exactAppearance, "face")?.resourceId
+    ?? (row?.status === "mapped" && row.faceResourceId ? row.faceResourceId : undefined);
+  return { textureKey: exact.textureKey, characterIndex: exact.characterIndex, label: exact.label, query: pick.query, ...(exactFace ? { faceResourceId: exactFace } : {}), ...(unused ? {} : { shared: true as const }) };
 }
 
 /** 같은 사람인지 견주는 이름 — 끝의 괄호는 그 사람이 선 자리일 뿐이다(«농부 말순 (집)» = «농부 말순»). */
@@ -341,9 +381,14 @@ function standingChipOf(project: Project, name: string): PersonGraphic | undefin
   for (const map of Object.values(project.maps)) for (const e of eventsOf(map)) {
     if (personKey(e.name) !== key) continue;
     const g = e.pages?.[0]?.graphic as { sprite?: { id?: string }; pattern?: number } | undefined;
-    if (!g?.sprite?.id || typeof g.pattern !== "number" || g.pattern < 3 || !/charset/iu.test(g.sprite.id) || /object/iu.test(g.sprite.id)) continue;
-    const characterIndex = decodeCharsetFrameIndex(g.pattern).characterIndex, row = sharedCharsetRow(g.sprite.id, characterIndex);
-    return { textureKey: g.sprite.id, characterIndex, label: `${(e.name ?? "").trim()} 의 앞선 모습`, query: "", ...(row?.status === "mapped" && row.faceResourceId ? { faceResourceId: row.faceResourceId } : {}) };
+    const isUploadedCharset = !!g?.sprite?.id && project.assets.uploaded[g.sprite.id]?.kind === "charset";
+    if (!g?.sprite?.id || typeof g.pattern !== "number" || g.pattern < 3 || (!isUploadedCharset && (!/charset/iu.test(g.sprite.id) || /object/iu.test(g.sprite.id)))) continue;
+    const characterIndex = decodeCharsetFrameIndex(g.pattern).characterIndex;
+    const appearance = findAppearanceForCharset(project, g.sprite.id, characterIndex);
+    const row = sharedCharsetRow(g.sprite.id, characterIndex);
+    const face = appearancePrimaryPortrait(appearance, "face")?.resourceId
+      ?? (row?.status === "mapped" && row.faceResourceId ? row.faceResourceId : undefined);
+    return { textureKey: g.sprite.id, characterIndex, label: `${(e.name ?? "").trim()} 의 앞선 모습`, query: "", ...(face ? { faceResourceId: face } : {}) };
   }
   return undefined;
 }

@@ -192,7 +192,15 @@ describe("AI 설정 모달 섹션 레이아웃", () => {
     const apply = findByTestId(modal, "ai-config-apply-immediately");
     const polish = findByTestId(modal, "ai-config-dialogue-polish");
     const image = findByTestId(modal, "ai-config-image-plan");
-    for (const control of [apply, polish, image]) expect(control?.getAttribute("role")).toBe("switch");
+    const storeSearch = findByTestId(modal, "ai-config-store-auto-search");
+    for (const control of [apply, polish, image, storeSearch]) expect(control?.getAttribute("role")).toBe("switch");
+    expect(storeSearch?.getAttribute("aria-checked")).toBe("true");
+    storeSearch?.click();
+    expect(storage.get("oprn:store-auto-search")).toBe("0");
+    expect(storeSearch?.getAttribute("aria-checked")).toBe("false");
+    storeSearch?.click();
+    expect(storage.get("oprn:store-auto-search")).toBe("1");
+    expect(storeSearch?.getAttribute("aria-checked")).toBe("true");
     expect(apply?.getAttribute("aria-checked")).toBe("false");
     apply?.click();
     expect(JSON.parse(storage.get("oprn:ai-config") ?? "{}").piApply).toBe("default");

@@ -20359,5 +20359,7 @@
 "＋ 채집물 추가":"＋ Add gatherable",
 "＋ 추가":"＋ Add",
 "＋ 행동 추가":"＋ Add action",
-"＝ 대입":"＝ Assign"
+"＝ 대입":"＝ Assign",
+"스토어 에셋 자동 검색":"Auto-search asset store",
+"프로젝트에 맞는 캐릭터·오브젝트·타일셋이 없으면 에셋 스토어에서 자동으로 찾아봐요.":"Automatically search the asset store when matching characters, objects or tilesets are missing."
 }

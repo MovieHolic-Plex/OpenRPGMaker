@@ -13,7 +13,7 @@ import { STORE_ITEM_KINDS, STORE_LICENSES, type StoreItemSummary, type StoreLice
 import type { MyStoreItem } from "@/assetStore/bridgeTypes";
 import type { PreparedStoreItem } from "@/editor/assetStore/storeApply";
 import { addStoreProfiles } from "@/editor/assetStore/storeProfiles";
-import { aiMadeAssets, applyPackToProject } from "@/assetStore/pack";
+import { aiMadeAssets, applyPackToProject, storeAppearanceId } from "@/assetStore/pack";
 import { isObjectGenRequest, type ObjectGenRequest } from "@/editor/workshop/objectRequest";
 import { ToolError, type ToolDefinition, type ToolExecResult } from "./types";
 import type { Project } from "@/project/types";
@@ -71,7 +71,7 @@ async function locale() {
 }
 
 const kindOf = (value: unknown): string => (typeof value === "string" && (STORE_ITEM_KINDS as readonly string[]).includes(value) ? value : "");
-const searchKey = (args: Record<string, unknown>): string => `search:${String(args.query ?? "").trim()}:${kindOf(args.kind)}:${args.aiReadyOnly === true}`;
+const searchKey = (args: Record<string, unknown>): string => `search:${String(args.query ?? "").trim()}:${kindOf(args.kind)}:${args.aiReadyOnly === true}:${args.userAsked === true}`;
 
 const brief = (item: StoreItemSummary) => ({
   slug: item.slug, title: item.title, summary: item.summary, kind: item.kind,
@@ -80,8 +80,8 @@ const brief = (item: StoreItemSummary) => ({
 
 const storeSearch: ToolDefinition = {
   name: "store_search",
-  description: "에셋 스토어(공유 장터)에서 타일셋·캐릭터·얼굴·전투 그림(battler: 아군 무기별 시트·적)·음악을 찾는다. 프로젝트에 필요한 타일이 없을 때는 이 도구보다 ask_missing_tiles 로 사용자에게 먼저 묻는다(카드가 검색 결과를 보여 준다). "
-    + "사용자가 스토어에서 찾아 달라고 직접 말했을 때 쓴다. aiReady:true 인 것은 참고문서가 있어 넣은 뒤 바로 맵을 깔 수 있다. "
+  description: "에셋 스토어(공유 장터)에서 타일셋·오브젝트·캐릭터·얼굴·전투 그림(battler: 아군 무기별 시트·적)·음악을 찾는다. "
+    + "AI 설정의 「스토어 에셋 자동 검색」이 켜져 있으면(기본 On) 프로젝트에 어울리는 캐릭터·오브젝트·타일셋이 부족할 때 먼저 검색해 제안·설치할 수 있고, 사용자가 해당 옵션을 껐으면 사용자가 스토어 검색을 직접 요청했을 때(userAsked:true)만 쓸 수 있다. aiReady:true 인 것은 구조화된 메타데이터가 있어 넣은 뒤 바로 쓸 수 있다. "
     + "음악은 곡 단위로 고르는 store_find_music 을 쓴다(장면·장르·분위기) — 이미 넣은 음악 팩의 곡은 recommend_bgm 이 고른다. "
     + "효과음은 자리(cue) 단위로 고르는 store_find_sound 를 쓴다.",
   mode: "read",
@@ -92,6 +92,7 @@ const storeSearch: ToolDefinition = {
       query: { type: "string", description: "찾을 말(예: 숲, 성, 상점 실내, 몬스터, 무기 아이콘). 사용자의 말을 짧게. 종류 낱말(아이콘·효과음·캐릭터·음악 …)은 kind 로 읽고, 낱말이 여럿이면 낱말마다 찾아 합친다." },
       kind: { type: "string", enum: STORE_ITEM_KINDS, description: "종류로 좁히기. tileset·character·face·battler·picture·music·sound·animation(전투 애니메이션)·pack" },
       aiReadyOnly: { type: "boolean", description: "참고문서가 있는(조수가 바로 깔 수 있는) 팩만" },
+      userAsked: { type: "boolean", description: "사용자가 이번 요청에서 스토어에서 찾아 달라고 직접 말했으면 true(자동 검색 옵션이 꺼져 있어도 허용)" },
     },
     required: ["query"],
     additionalProperties: false,
@@ -104,9 +105,17 @@ const storeSearch: ToolDefinition = {
       const { storeBridge } = await import("@/editor/assetStore/storeBridge");
       const access = workerStoreAccess();
       if (!storeBridge() && access) {
+        const userExplicit = access.userMentionedStore === true || (args.userAsked === true && access.userMentionedStore !== false);
+        if (access.autoSearch === false && !userExplicit) {
+          return { blocked: "auto-search-disabled" as const };
+        }
         const lang = await locale();
         const page = await searchStoreCatalog((input) => access.catalog({ ...input, lang }), String(args.query ?? ""), kindOf(args.kind));
         return args.aiReadyOnly === true ? { ...page, items: page.items.filter((item) => item.grade === "pack") } : page;
+      }
+      const { storeAutoSearchEnabled } = await import("@/editor/assetStore/storeHint");
+      if (!storeAutoSearchEnabled() && args.userAsked !== true) {
+        return { blocked: "auto-search-disabled" as const };
       }
       const bridge = await bridgeOrThrow();
       const lang = await locale();
@@ -115,7 +124,13 @@ const storeSearch: ToolDefinition = {
     });
   },
   run(_project, args): ToolExecResult {
-    const page = take<{ items: StoreItemSummary[]; total: number }>(searchKey(args));
+    const page = take<{ items: StoreItemSummary[]; total: number; blocked?: "auto-search-disabled" }>(searchKey(args));
+    if (page.blocked === "auto-search-disabled") {
+      throw new ToolError(
+        "사용자가 AI 설정에서 「스토어 에셋 자동 검색」을 껐다. 사용자가 스토어 검색을 직접 요청하지 않았으므로 프로젝트·번들 에셋만으로 작업하라.",
+        { code: "store-auto-search-disabled" },
+      );
+    }
     const items = page.items.slice(0, 8).map(brief);
     return {
       summary: items.length ? `스토어에서 ${page.total}개를 찾았다(앞 ${items.length}개).` : "스토어에 맞는 것이 없다.",
@@ -220,8 +235,30 @@ const storeInstall: ToolDefinition = {
       const record = draft.database.battleAnimations.find((entry) => entry.id === id);
       return { id, name: record?.name ?? id, frames: record?.frames?.length ?? 0, scope: record?.scope ?? "singleTarget" };
     });
+    // 캐릭터 팩(char-gen-v2 · 스토어 캐릭터): charsetLabels 와 characterAppearances 에 바로 들어간다.
+    const characters = (prepared.manifest.content.characters ?? []).map((c) => {
+      const textureKey = storeProjectId(slug, c.asset);
+      const appearanceId = storeAppearanceId(slug, c.asset, c.characterIndex);
+      const appearance = draft.database.characterAppearances?.find((entry) => entry.id === appearanceId);
+      return {
+        selectionId: `charset:${textureKey}:${c.characterIndex}`,
+        textureKey,
+        characterIndex: c.characterIndex,
+        label: c.label,
+        ...(appearance ? { appearanceId: appearance.id, hasPortrait: true } : {}),
+      };
+    });
+    // 오브젝트 팩(object-gen-v2 · 스토어 타일셋 킷): structureKits 가 list_spatial_designs / stamp_object 에 바로 뜬다.
+    const objects = result.tilesetIds.flatMap((tid) => (draft.tilesets[tid]?.structureKits ?? []).map((kit) => ({
+      objectId: `kit:${tid}/${kit.id}`,
+      name: kit.name || kit.id,
+      tilesetId: tid,
+      size: `${kit.width}×${kit.height}`,
+    })));
     return {
       summary: `스토어 상품 「${prepared.manifest.title}」 판본 ${prepared.version}을 넣었다: 타일셋 ${tilesets.length}개, 그림·소리 ${result.assetIds.length}개.`
+        + (characters.length ? ` 캐릭터 ${characters.length}종: ${characters.slice(0, 6).map((c) => `${c.label}(${c.selectionId})`).join(", ")} — list_npc_graphics 최상단에 노출되며 place_npc·upsert_actor 에 바로 쓴다.` : "")
+        + (objects.length ? ` 오브젝트 킷 ${objects.length}종: ${objects.slice(0, 6).map((o) => `${o.name}(${o.objectId})`).join(", ")} — list_spatial_designs(kind:'object') 와 stamp_object 로 바로 찍는다.` : "")
         + (animations.length ? ` 전투 애니메이션 ${animations.length}개: ${animations.slice(0, 8).map((a) => `${a.name}=${a.id}`).join(", ")} — 기술·아이템의 animationId 로 upsert_skill/upsert_item 에 건다.` : "")
         + (music.length ? ` 음악 리소스 id: ${music.slice(0, 6).map((m) => m.resourceId).join(", ")} — set_game_audio 로 연결하라. 다 걸면 사용자에게는 「넣었어요: 자리 ← 곡 제목」 한 줄씩만 말한다(리소스 id·곡 설명은 쓰지 않는다 — 화면 쪽지가 바꾸기를 보여 준다).` : "")
         + (monsters.length ? ` 몬스터 ${monsters.length}개(전투에서 움직이는 도트 시트 ${animated}개${monsters.some((m) => m.battleCells) ? `, 그중 16·20칸 시트 ${monsters.filter((m) => m.battleCells).length}개` : ""}) — 적의 monsterResourceId 로 쓰고, 고를 때 battleMotion 이 있는 것을 먼저 쓴다(battleCells:16 은 시전·막기·등장까지, 20 은 걷기 2·피격 2·연타·기절·분노까지 움직인다).` : "")
@@ -232,6 +269,8 @@ const storeInstall: ToolDefinition = {
         + (eventSounds.length ? ` 이벤트 효과음 ${eventSounds.length}개: ${eventSounds.slice(0, 6).map((m) => `${m.name}=${m.resourceId}`).join(", ")} — 이벤트의 효과음 재생 명령(playAudio se)에 resourceId 로 쓴다.` : ""),
       data: {
         title: prepared.manifest.title, version: prepared.version, replaced: result.replaced, tilesets, assetIds: result.assetIds.slice(0, 40),
+        ...(characters.length ? { characters: characters.slice(0, 40) } : {}),
+        ...(objects.length ? { objects: objects.slice(0, 40) } : {}),
         ...(music.length ? { resourceIds: music.map((m) => m.resourceId), music: music.slice(0, 12) } : {}),
         ...(sounds.length ? { sounds: sounds.slice(0, 60) } : {}),
         ...(windowSkins.length ? { windowSkins: windowSkins.slice(0, 60) } : {}),
@@ -239,7 +278,7 @@ const storeInstall: ToolDefinition = {
         ...(monsters.length ? { monsters: monsters.slice(0, 60) } : {}),
         ...(animations.length ? { animations: animations.slice(0, 64) } : {}),
         license: prepared.manifest.license, aiGenerated: prepared.manifest.aiGenerated,
-        next: tilesets.length ? "타일셋을 쓰기 전에 list_tileset_references(tilesetId) → read_tileset_reference 로 참고문서를 읽어라." : undefined,
+        next: tilesets.length && !objects.length ? "타일셋을 쓰기 전에 list_tileset_references(tilesetId) → read_tileset_reference 로 참고문서를 읽어라." : undefined,
         note: UNTRUSTED_NOTE,
       },
     };

@@ -1,5 +1,6 @@
 import { PI_APPLY_MODES, isLiveApplyMode, normalizePiApplyMode } from "@/ai/piAgent/applyMode";
 import { agentModeAvailable, isAgentModeEnabled, setAgentModeEnabled } from "@/editor/agentMode/agentModeSetting";
+import { setStoreAutoSearch, storeAutoSearchEnabled } from "@/editor/assetStore/storeHint";
 import { modelDisplayName } from "@/ai/modelDisplayName";
 import { modelForRole, type RoleModel } from "@/ai/modelRoles";
 import { PIXEL_MODEL_CHOICES, resolvePixelModel } from "@/ai/pixelModel";
@@ -552,6 +553,11 @@ export function renderAiSettingsForm(options: {
     config.dialoguePolishAfterBuild !== false, () => persist(false));
   const imagePlan = settingsSwitch("ai-config-image-plan", "이미지 콘셉트부터 시작", "그림을 그리기 전에 콘셉트를 먼저 정해요.",
     config.imagePlanBuild !== false, () => persist(false));
+  const storeAutoSearch = settingsSwitch("ai-config-store-auto-search", "스토어 에셋 자동 검색", "프로젝트에 맞는 캐릭터·오브젝트·타일셋이 없으면 에셋 스토어에서 자동으로 찾아봐요.",
+    storeAutoSearchEnabled(), (checked) => {
+      setStoreAutoSearch(checked);
+      savedHint.textContent = savedAtText();
+    });
   const piTeam = settingsSwitch("ai-config-pi-team", "Pi 팀 실행", "여러 작업을 조수 팀에 나누어 맡겨요.",
     config.piTeam ?? DEFAULT_PI_TEAM, () => persist(false));
   const imagePlanCountSelect = el("select", {
@@ -1340,7 +1346,7 @@ export function renderAiSettingsForm(options: {
       modelAdvanced,
     ]),
     work: settingsPane("work", [
-      settingsSection("behavior", "자주 바꾸는 것", "", [applySwitch.row, dialoguePolish.row, imagePlan.row]),
+      settingsSection("behavior", "자주 바꾸는 것", "", [applySwitch.row, dialoguePolish.row, imagePlan.row, storeAutoSearch.row]),
       settingsSection("work", "작업 방식", "", [autonomyRow]),
       // 섹션 제목과 행 제목이 「제공자 제공자」로 읽혔다(2026-11-26 QA vm-qa15 #87).
       settingsSection("image", "그림 생성", "", [imageSource.element]),
