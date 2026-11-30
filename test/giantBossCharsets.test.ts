@@ -140,6 +140,7 @@ describe("3x3 Giant Boss Walking Charset (UndeadBoss1, 48x48 native 1:1)", () =>
       name: "Boss Look",
       charset: { resourceId: "tex_oprn_boss_charset_undead1", index: 1 },
     }];
+    store.replace(project);
     expect(derivedScaleForBody({ width: 3, height: 3 }, { appearanceId: "look_boss" })).toBe(1);
   });
 });
