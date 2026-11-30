@@ -65,15 +65,20 @@ export function createV2Tools(env: PiAssistantV2Env, session: V2Session): PiTool
     let result: PiToolExecResult;
     try { result = await tool.execute(id, params, signal); }
     catch (error) { result = text({ ok: false, summary: `${tool.name} 실패: ${error instanceof Error ? error.message : String(error)}` }); }
-    if (beforeMaps && beforeUntouched) {
+    const firstText = String((result.content.find((c) => c.type === "text") as { text?: string } | undefined)?.text ?? "");
+    const verbSucceeded = !signal?.aborted && !/^\{"ok":false/u.test(firstText);
+    if (beforeMaps && beforeUntouched && verbSucceeded) {
       const initialNote = extractInitialMapIntentNote(String(task ?? ""));
       if (initialNote) {
+        let stampedNote = false;
         for (const map of Object.values(env.ctx.project.maps)) {
           if (!map || map.note) continue;
           if (!beforeMaps.has(map.id) || (beforeUntouched.has(map.id) && !isUntouchedMap(map))) {
             map.note = initialNote;
+            stampedNote = true;
           }
         }
+        if (stampedNote) await env.checkpoint("map_intent_note");
       }
     }
     // 짓는 단계마다 청사진과 대조한 진행을 덧붙인다(2026-10-28) — 모델이 어느 항목을 구현했고 무엇이 남았는지 매번 본다.

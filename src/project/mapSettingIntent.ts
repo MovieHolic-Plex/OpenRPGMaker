@@ -119,8 +119,8 @@ export function mentionedEraGroups(text: string | undefined): Set<MapEraGroupId>
 }
 
 /**
- * 대상 맵 맥락에서 후보 오브젝트의 시대·의도 적합도(0~3, 클수록 우선).
- * - 질의 자체가 특정 시대를 명시했으면(예: "기와집", "버들항 포룸 카페") 그 시대가 3점(최우선).
+ * 대상 맵 맥락에서 후보 오브젝트의 시대·의도 적합도(0~4, 클수록 우선).
+ * - 질의 자체가 특정 시대를 명시했으면(예: "기와집", "버들항 포룸 카페") 그 시대가 4점(최우선).
  * - 일반 명사 질의(예: "의자", "벤치", "가로등", "나무")면 현재 맵 칩셋/계열(3) → 같은 시대 그룹 또는 map.note에 적힌 혼합 시대(2) → 다른 시대(0).
  */
 export function eraAffinityRank(params: {
@@ -135,7 +135,7 @@ export function eraAffinityRank(params: {
   const entryEra = tilesetEraGroup(params.entryTilesetId ?? undefined, params.entryFamily);
   const queryEras = mentionedEraGroups(params.query);
   if (queryEras.size > 0) {
-    if (entryEra && queryEras.has(entryEra)) return 3;
+    if (entryEra && queryEras.has(entryEra)) return 4;
   }
   if (params.mapTilesetId && params.entryTilesetId === params.mapTilesetId) return 3;
   if (params.mapFamily && params.entryFamily && params.entryFamily === params.mapFamily) return 3;

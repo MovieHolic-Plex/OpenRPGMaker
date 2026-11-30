@@ -279,7 +279,7 @@ const createMap: ToolDefinition = {
       }
       const { themeScene: _themeScene, ...rest } = args;
       void _themeScene;
-      return runThemedMap(draft, parsed.scene, {
+      const themed = runThemedMap(draft, parsed.scene, {
         name: String(rest.name ?? ""),
         ...(typeof rest.id === "string" ? { id: rest.id } : {}),
         ...(typeof rest.width === "number" ? { width: rest.width } : {}),
@@ -287,6 +287,12 @@ const createMap: ToolDefinition = {
         ...(typeof rest.seed === "number" ? { seed: rest.seed } : {}),
         ...(parsed.style !== undefined ? { style: parsed.style } : {}),
       }, (innerDraft, innerArgs) => createMap.run(innerDraft, { ...innerArgs, [THEMED_INNER_ARG]: true, ...(rest.bgmResourceId !== undefined ? { bgmResourceId: rest.bgmResourceId } : {}), ...(rest.bgm !== undefined ? { bgm: rest.bgm } : {}) }));
+      const themedNote = normalizeMapNote(rest.note);
+      const themedMapId = (themed.data as { mapId?: string } | undefined)?.mapId;
+      if (themedNote && themedMapId && draft.maps[themedMapId]) {
+        draft.maps[themedMapId].note = themedNote;
+      }
+      return themed;
     }
     if (typeof args.width !== "number" || typeof args.height !== "number") {
       throw new ToolError("width 와 height 가 필요합니다(themeScene 을 주면 생략 가능). 예: create_map({\"name\":\"북쪽 들판\",\"width\":40,\"height\":30})", { code: "invalid-args" });

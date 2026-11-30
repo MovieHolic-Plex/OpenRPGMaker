@@ -208,9 +208,11 @@ export const SPATIAL_TOOLS: readonly ToolDefinition[] = [
       const inferredMap = explicitMap ?? (() => {
         const authored = Object.values(project.maps).filter((m) => Boolean(m) && (!isUntouchedMap(m) || Boolean(m.note) || m.tilesetId !== "beodeul_city"));
         if (!authored.length) return undefined;
-        const eras = new Set(authored.map((m) => tilesetEraGroup(project.tilesets[m.tilesetId] ?? m.tilesetId)).filter(Boolean));
+        const eraOf = (m: (typeof authored)[number]) => tilesetEraGroup(project.tilesets[m.tilesetId] ?? m.tilesetId);
+        const recognized = authored.filter((m) => eraOf(m) !== undefined);
+        const eras = new Set(recognized.map(eraOf));
         if (eras.size !== 1) return undefined;
-        return authored.find((m) => m.id === project.startMapId) ?? authored[0];
+        return recognized.find((m) => m.id === project.startMapId) ?? recognized[0];
       })();
       const mapFamily = inferredMap ? tilesetFamily(project, inferredMap.tilesetId) : undefined;
       const mapEra = inferredMap ? tilesetEraGroup(project.tilesets[inferredMap.tilesetId] ?? inferredMap.tilesetId, mapFamily) : undefined;
