@@ -4084,7 +4084,7 @@ r8~r11 실편집기 녹화에서 조수는 도구를 찾지 않고 paint_tiles �
 
 게임 하나를 만드는 요청(`wantsWholeGame`)이면 v2 조수는 짓기 전에 청사진 한 장을 쓴다. 청사진에는 새 플레이어 목표 한 줄(`playerGoal`), 시작부터 엔딩까지의 핵심 경로 `steps`(장소·이벤트·할 일·조건·결과·느낌), 엔딩이 들어간다.
 - 저장: `project.gameBlueprint`(`src/project/gameBlueprint.ts`, 로더 `io/shape.ts` 가 정규화). SQLite `current_json` 에 함께 저장되고 내보내기에도 실린다. 옛 프로젝트는 이 필드가 없고 동작도 그대로다.
-- 강제: 청사진 없이 `make_place`·`make_game` 을 부르면 「먼저 write_blueprint」라며 거절한다(`verbs.ts` `blueprintGate`).
+- 강제: 청사진 없이 `make_place`·`make_game` 을 부르면 「먼저 write_blueprint」라며 거절한다(`src/ai/v2/tools/context.ts` `blueprintGate` — 2026-11-30 코드 대조: 예전 `verbs.ts` 에서 옮겨 갔다).
 - 고정: `buildV2SystemPrompt` 가 핵심 지시 바로 뒤에 청사진 글(`gameBlueprintText`)을 박아 매 차례 대조한다. 카드 `BLUEPRINT_CARD` 는 게임 요청이거나 청사진이 있을 때만 싣는다.
 - 출하 검사(`src/ai/v2/story/blueprint.ts` `walkBlueprint` → `shipBlockers`): 다섯 가지를 데이터로 걷는다.
   1. 단계마다 맵·이벤트가 있나(이름 또는 id, 한쪽이 다른 쪽을 품으면 같다고 본다)

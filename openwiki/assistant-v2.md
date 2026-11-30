@@ -101,7 +101,7 @@ v2 는 같은 실행기 위에서 역할을 나눈다.
 - `scripts/qa/assistant-v2/wholeGameTable.mts`(스위트 12 프롬프트·방 과제 17개·후속 차례 90줄): 어긋남 0.
 - `golden.mts --diff`: 기준 126줄 가운데 65줄이 달라졌다(더한 요청 6개 × 3상태는 따로) — 잘못 갈리던 문장 9개의 지시문·도구가 바뀌었고(「별의 노래」 8도구 → 온 도구, 「엔딩까지 가는 길에 표지판」·「처음부터 끝까지 맞춤법」·「게임 속 상점 NPC」 게임 하나 → 고치기, 「독서실」 게임 카드 빠짐, 「사냥터 경험치」 전투 도구 실림, 「동굴로 가게 이어 줘」 실내 목록 빠짐, 「맵 이름 바꿔 줘」·소리만 요청은 가벼운 지시문), 게임 하나로 시작한 프로젝트의 작은 요청 30여 줄이 `wholeWithProject true→false` 로 바뀌었다. 「계속」「남은 거 마저 해 줘」와 측정용 후속 문장은 그대로 게임 하나다.
 
-아직 이 기록을 읽지 않는 자리: `tools/context.ts` 의 청사진 재촉 두 곳(`wantsWholeGame(task)` — 글만 본다)과 v1 실행기(`scripts/lib/piAgentRuntime.ts`, v2 가 아닐 때만).
+아직 이 기록을 읽지 않는 자리: `tools/context.ts` 의 청사진 재촉 두 곳(`buildsWholeGame(project, task)` — `request/readers.ts`, 요청 글과 프로젝트 상태를 본다. 2026-11-30 코드 대조: 예전 이름 `wantsWholeGame`)과 v1 실행기(`scripts/lib/piAgentRuntime.ts`, v2 가 아닐 때만).
 판정 코드의 요청 읽기는 2026-11-11 B7 에서 `request/readers.ts` 로 옮겼다(아래 「이어 하기 턴의 판정」).
 
 ## 지시문·도구 예산 — 작은 일에는 그 일의 카드와 도구만 (2026-11-11, 리팩토링 B1 뒤)
