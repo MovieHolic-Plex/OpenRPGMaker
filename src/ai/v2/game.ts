@@ -6,7 +6,6 @@
 import { createPiToolset, type PiToolShape } from "@/ai/piAgent/toolAdapter";
 import { getTool } from "@/editor/tools/toolRegistry";
 import type { PiAssistantV2Env } from "./shared/env";
-import { asksForEncounters } from "./request/readers";
 import { englishToolMessage, parseFailure } from "./loop/failureText";
 import { withForestRouteBrief } from "./prompt/forestBrief";
 import { v2ToolPool } from "./request/toolGroups";
@@ -26,7 +25,7 @@ export function createGameTools(env: PiAssistantV2Env, task = "", options: { rea
   const names = options.onlyNames
     ? [...new Set(options.onlyNames)].filter((name) => getTool(name))
     : [...new Set([...classifyRequest(task, env.ctx.project).tools.extra, ...structure, ...(options.pool ? v2ToolPool() : [])])].filter((name) => getTool(name));
-  return withSpatialDesignMapDefault(withActorLookRetry(withItemUtilityCleanup(withTransferRelocation(withForestRouteBrief(withEncountersOnlyWhenAsked(withPictureSearchBudget(createPiToolset(env.ctx, { ...(env.toolsetOptions ?? {}), toolNames: names, onCall: env.record })), task), () => env.ctx.project, env.record)))), () => env.ctx.currentMapId ?? env.ctx.project.startMapId);
+  return withSpatialDesignMapDefault(withActorLookRetry(withItemUtilityCleanup(withTransferRelocation(withForestRouteBrief(withEncounterRateRequired(withPictureSearchBudget(createPiToolset(env.ctx, { ...(env.toolsetOptions ?? {}), toolNames: names, onCall: env.record }))), () => env.ctx.project, env.record)))), () => env.ctx.currentMapId ?? env.ctx.project.startMapId);
 }
 
 /** list_spatial_designs 에 mapId 를 안 줬을 때 현재 보는 맵 id 를 채워 시대·기획 메모 우선 정렬이 작동하게 한다. */
@@ -144,23 +143,24 @@ export function withTransferRelocation(tools: PiToolShape[]): PiToolShape[] {
 }
 
 /**
- * 무작위 조우는 요청이 말할 때만 켠다(2026-10-25 판정 J55): 견습 기사·던전·마법 시험 게임에서 조수가 시키지 않은 조우표를 깔았고
- * set_encounter_table 이 발생률 0 을 기본값으로 올려 회복 수단 없는 파티가 길에서 전멸했다. 요청에 조우 낱말이 없고 encounterRate 를
- * 주지 않았으면 0(꺼짐)으로 넘긴다 — 표는 남아 나중에 켤 수 있다. 일부러 켜려면 encounterRate 를 숫자로 준다(끝맺음 검사가 보고를 요구한다).
+ * 무작위 조우 발생률은 모델이 정한다(2026-11-30 하네스 걷기 — 요청 낱말로 0 을 덮어쓰던 withEncountersOnlyWhenAsked 를 지웠다).
+ * 편집기 도구는 encounterRate 를 빼면 기본 발생률로 올린다 — 조수에게는 이 칸을 필수로 내놓아 «켤지·얼마나» 를 호출마다 적게 한다.
+ * (2026-10-25 판정 J55: 시키지 않은 조우표가 기본 발생률로 켜져 회복 수단 없는 파티가 길에서 전멸했다 — 그래서 빈칸 기본값에 기대지 않는다.)
  */
-export function withEncountersOnlyWhenAsked(tools: PiToolShape[], task: string): PiToolShape[] {
-  if (asksForEncounters(task)) return tools;
-  return tools.map((tool) => tool.name !== "set_encounter_table" && tool.name !== "make_hunting_ground" ? tool : {
-    ...tool,
-    async execute(id, params, signal) {
-      const args = (params && typeof params === "object" ? params : {}) as Record<string, unknown>;
-      if (args.encounterRate !== undefined) return tool.execute(id, params, signal);
-      const result = await tool.execute(id, { ...args, encounterRate: 0 }, signal);
-      const note = tool.name === "make_hunting_ground"
-        ? "[Random encounters off] Visible hunting-ground spawns were placed, and encounterRate was set to 0 because the request did not ask for random walk encounters. Pass encounterRate (6-10) explicitly only if random encounters are also wanted."
-        : "[Encounters off] The request asks for no random encounters, so encounterRate was set to 0 (off) — the player never fights just by walking. Put fights in visible enemies (place_field_enemy) or event battles; if you really need random encounters, call again with encounterRate as a number (6-10 is typical).";
-      return { ...result, content: [...result.content, { type: "text", text: note }] } as Awaited<ReturnType<PiToolShape["execute"]>>;
-    },
+const ENCOUNTER_RATE_TOOLS: ReadonlySet<string> = new Set(["set_encounter_table", "make_hunting_ground"]);
+export function withEncounterRateRequired(tools: PiToolShape[]): PiToolShape[] {
+  return tools.map((tool) => {
+    if (!ENCOUNTER_RATE_TOOLS.has(tool.name)) return tool;
+    const params = (tool.parameters ?? {}) as { properties?: Record<string, Record<string, unknown>>; required?: string[] };
+    if (!params.properties?.encounterRate) return tool;
+    return {
+      ...tool,
+      parameters: {
+        ...params,
+        properties: { ...params.properties, encounterRate: { ...params.properties.encounterRate, description: "Random walk encounters, % per step: 0 = off (fights only from visible enemies or events); 6-10 is typical when the game wants random encounters." } },
+        required: [...new Set([...(params.required ?? []), "encounterRate"])],
+      },
+    };
   });
 }
 

@@ -130,7 +130,7 @@ v2 는 로직 낱말(`SCRIPT_TIER`)이 맞으면 네 도구를 처음부터 싣�
 
 사용자: 「저 윤문을 ai 조수가, 게임을 완성한다고 판단한 이후의 hook 으로 넣어서 잘 윤문하게끔 했음 좋겠거든?」 지시문 한 줄이 아니라 **실행기 단계**다(모델이 안 불러도 돈다).
 
-- **자리**: `scripts/lib/piAgentRuntime.ts` `runPiAgent` 의 본 시도(try) 맨 끝 — 게임 전체 이어 짓기(`whole_game_rekick`)·v2 끝맺음/화면 검수(`options.v2.afterMain`)·오프닝/게임 시스템 완료 검사·1배 특징 확인·배치 권고·실내 완료 검사가 **다 끝난 뒤**(그 단계들도 글을 쓴다). 클로저 `runDialoguePolishHook`, 판정·글은 `src/ai/piAgent/dialoguePolishHook.ts`, 린트는 `src/editor/dialogue/dialoguePolishLint.ts`(`lint_dialogue` 와 같은 린터·같은 줄 매기기).
+- **자리**: `scripts/lib/piAgentRuntime.ts` `runPiAgent` 의 본 시도(try) 맨 끝 — v2 끝맺음/화면 검수(`options.v2.afterMain`)·오프닝/게임 시스템 완료 검사·1배 특징 확인·배치 권고·실내 완료 검사가 **다 끝난 뒤**(그 단계들도 글을 쓴다). 클로저 `runDialoguePolishHook`, 판정·글은 `src/ai/piAgent/dialoguePolishHook.ts`, 린트는 `src/editor/dialogue/dialoguePolishLint.ts`(`lint_dialogue` 와 같은 린터·같은 줄 매기기).
 - **언제 도나**: 설정 켬(기본) · 읽기 전용 아님 · 팀원 하위 실행 아님(`subscribeTeamMessages`) · 다듬기 모드(`request.polish`) 아님 · 앞에서 실행이 끊기지 않음. 그리고 «이번 실행이 쓴 줄» 이 있을 때 — 게임 전체 요청(`wantsWholeGame`)이면 1줄 이상, 아니면 `DIALOGUE_POLISH_MIN_NEW_LINES`(12) 이상(큰 덩어리). 팀 모드 팀장 마무리(`piTeamRuntime` finish)에는 아직 붙이지 않았다.
 - **«이번 실행이 쓴 줄»**: 대사 색인 `collectDialogueLines(includeDescriptions)`(「대사」 탭·`list_dialogue` 와 같은 색인 — 대사·선택지·자막·퀘스트·엔딩·아이템/장비/스킬 설명)에서 **실행 시작 프로젝트의 어떤 줄과도 글이 다른 줄**. 줄 id 는 명령 경로라 명령을 끼우면 밀리므로 id 가 아니라 펼친 글로 가른다.
 - **글 앞 「이름: 」 라벨은 실행기가 처리(2026-10-30 2차)**: 린트 전에 `src/editor/dialogue/dialogueSpeakerLabel.ts` 가 이번 실행이 쓴 줄 맨 앞의 「이름: 」(배우·이벤트 이름·이미 쓰인 화자, 또는 8자 이하 이름 — 「주의:」「힌트:」 같은 머리말 제외)을 찾아, 그 자리에 대화창 이름표 칸(`text` 명령 `speaker`, 에필로그 say `speaker`)이 비었거나 같은 이름이면 **이름을 화자 칸으로 옮기고 글에서 뗀다**. 내부 도구 `liftDialogueSpeakerLabelsTool` 을 `runToolDefinition` 으로 불러 다른 쓰기와 같은 초안·적용 검증을 지난다(레지스트리에 없음 — 모델에게 안 보인다). 화자 칸이 없는 자리(선택지·설명·퀘스트)나 다른 이름이 있는 줄은 그대로 두고, 그 콜론 적중(`typo-colon-line`)은 세지 않는다. 상태 `dialogue_polish.speaker_labels`, 쌍 `how:"label"`. 1차 실측에서 모델에게 맡기니 Opus 는 라벨을 지우기만 해 화자가 사라졌고 terra 는 「직원이 말한다. …」 서술로 바꿔 글이 나빠졌다. 윤문 차례 지시에도 «대사를 3인칭 서술·지문으로 바꾸지 않는다» 를 넣었다.
@@ -877,6 +877,7 @@ paint_tiles·stamp_layer_block 으로 직접 깔라고, 정말 바꾸려면 tile
   실측(2026-10-03 조선 시험): 빈 버들항 시작 맵 때문에 한양 고을을 로마풍 버들항으로 깔았다. 업로드 칩셋을 고른 빈 맵은 선택이므로 기준으로 남는다.
   그림체를 알려 주는 쪽은 `edit_world_terrain` 결과 `data.townArt`(테마 → 같은 문화권 야외 칩셋·완성 마을, `THEME_TOWN_TILESETS`)와 장소별 「입구 x,y」.
   실내는 테마별 야외 칩셋을 쓰지 않고 `build_hand_interior_room` + `atlas_biome_interior`(손 도트 v5), 배·던전은 `atlas_biome_dungeon` 안내를 함께 준다.
+- **(2026-11-30 지움 — 하네스 걷기, AUDIT 5.6)** 아래 «게임 전체 이어 짓기»(`whole_game_rekick`)와 «넓혀 짓기»(`whole_game_widen`), 그 신호 파일 `src/ai/v2/judge/wholeGameRekick.ts`(`unbuiltGameSigns`·`thinGameSign`·`WHOLE_GAME_REKICKS`)를 지웠다. 모델이 턴을 끝낸 뒤 요청 낱말(`wantsWholeGame`·한 장소 낱말)과 «얇다» 신호로 최대 3+1번 다시 차던 v1 실행기 고리였다 — 게임 크기·끝냄은 모델이 정한다. 아래 두 항목은 기록으로 남긴다.
 - 게임 전체 이어 짓기(`whole_game_rekick`, `src/ai/v2/judge/shipChecks.ts` `unbuiltGameSigns`): `wantsWholeGame` 요청이면 엔딩이 하나도 없거나(요청에 「엔딩」 낱말이 없어도)
   모든 맵이 손대지 않은 빈 시작 맵이면(「플레이할 맵이 없다」) 최대 3번 이어 짓게 한다(2026-11-05 gpt-only-game). 「… 모험 게임으로」처럼
   「<낱말> 게임으로」로 끝나는 요청도 게임 하나다(앞 낱말이 을/를로 끝나면 고치기 요청 — 「대사를 게임으로」 아님). 회귀 `test/wholeGameRekick.test.ts`.

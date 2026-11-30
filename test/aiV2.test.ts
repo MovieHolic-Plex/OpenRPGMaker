@@ -42,7 +42,7 @@ import { NEIGHBORHOOD_KONBINI } from "@/editor/handInterior/neighborhoodKonbini"
 import { isPassable } from "@/project/collision";
 import { computeReachableCells } from "@/project/lint/reachability";
 import { combatProblems, healingSources, stepsPerEncounter, weakPaidSkills } from "@/ai/v2/judge/combatChecks";
-import { withEncountersOnlyWhenAsked } from "@/ai/v2/game";
+import { withEncounterRateRequired } from "@/ai/v2/game";
 import type { PiToolShape } from "@/ai/piAgent/toolAdapter";
 import { findingLine } from "@/ai/v2/judge/finding";
 import { englishToolMessage } from "@/ai/v2/loop/failureText";
@@ -786,17 +786,11 @@ describe("aiV2CombatChecks", () => {
       expect(combatLines(after, structuredClone(after), "촌장 대사를 바꿔 줘")).toEqual([]);
     });
 
-    it("set_encounter_table defaults to off when the request has no encounter words", async () => {
-      const seen: unknown[] = [];
-      const tool: PiToolShape = { name: "set_encounter_table", label: "", description: "", parameters: {}, async execute(_id, params) { seen.push(params); return { content: [{ type: "text", text: "{}" }] }; } };
-      const [quiet] = withEncountersOnlyWhenAsked([tool], WHOLE);
-      await quiet!.execute("1", { mapId: "m", entries: [] });
-      expect((seen[0] as { encounterRate?: number }).encounterRate).toBe(0);
-      await quiet!.execute("2", { mapId: "m", entries: [], encounterRate: 8 });
-      expect((seen[1] as { encounterRate?: number }).encounterRate).toBe(8);
-      const [asked] = withEncountersOnlyWhenAsked([tool], "동굴에서 랜덤 인카운터가 나오게");
-      await asked!.execute("3", { mapId: "m", entries: [] });
-      expect((seen[2] as { encounterRate?: number }).encounterRate).toBeUndefined();
+    it("set_encounter_table and make_hunting_ground take encounterRate as a required field — no request words decide it", () => {
+      const tool = (name: string): PiToolShape => ({ name, label: "", description: "", parameters: { type: "object", properties: { mapId: { type: "string" }, encounterRate: { type: "integer" } }, required: ["mapId"] }, async execute() { return { content: [{ type: "text", text: "{}" }] }; } });
+      const [table, hunt, other] = withEncounterRateRequired([tool("set_encounter_table"), tool("make_hunting_ground"), tool("place_field_enemy")]);
+      for (const t of [table!, hunt!]) expect((t.parameters as { required: string[] }).required).toEqual(["mapId", "encounterRate"]);
+      expect((other!.parameters as { required: string[] }).required).toEqual(["mapId"]);
     });
 
     it("steps per encounter follows the runtime accumulator", () => {

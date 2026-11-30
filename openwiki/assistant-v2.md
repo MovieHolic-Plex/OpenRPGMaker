@@ -55,7 +55,7 @@ v2 는 같은 실행기 위에서 역할을 나눈다.
 | 모델이 HP 700 으로 올리고 모의전한 보스 기록은 쓰이지 않고 싸움은 길 사본(HP 406)으로 했다(P5) | 길 사본(`troop_path_*`)은 한 번 만들면 원본을 다시 읽지 않는다. 도구는 «수정» 이라고만 답했다. 사본에 `role:"boss"` 로 기술만 고치면 «보스 위협 하한» 이 HP 를 올렸다 | `story/foughtCopy.ts`: 원본 적 · 무리를 고치면 사본을 걷고 싸움을 원본으로 되돌린다(끝맺음이 고친 원본에서 다시 맞춘다). 원본을 모의전하면 어느 무리가 실제로 싸우는지 알린다. 길 사본에는 보스 하한을 걸지 않는다(`editor/tools/dbTools`) |
 | 보스가 푸른 용으로 서고 싸우는데 `missingArt` 가 비었다 · 병사가 필드에서는 붉은 머리 기사, 전투에서는 유령(P6) | 던전의 보스전을 물려받을 때 바란 모습을 견주지 않았다 · 맵에 선 사람 칩과 전투 그림을 따로 골랐다 | 이름 · 생김새가 짚은 적 그림이 어느 묶음에든 있으면(현행 세트가 아닌 옛 묶음이어도) 그 적으로 싸우고 선다 — `story/currentFoes.namedFoeArt`(적 이름과 그림 설계 글 `retroMonsterPlan` 의 낱말이 둘 이상 겹치는 적 하나) · `namedFoe`. 물려받은 보스도 같다(`troopId` 를 주면 그대로). 그런 그림이 없을 때만 가장 가까운 현행 종 + «없는 그림» 줄. 새로 세운 보스는 전투 그림 그대로 맵에 선다(`stepFoes.foeGraphic`) — 그 사람 칩의 얼굴은 붙이지 않는다 |
 | 순경이 «여학생 · 양갈래», 젊은 어부가 «젊은 여성», 중년 여인 상인이 남자 «여관 주인» | 현대 맵에서 RTP 가 아닌 계열을 모두 «맞는 화풍» 으로 쳤다 · 성별 · 나이가 안 적힌 칩을 «맞는 칩» 으로 쳤다 · 역할 낱말의 칩을 못 쓸 때 이름으로 돌려 고른 아무 사람이 섰다 · 저절로 정해진 사람 칩 계열이 다른 계열의 꼭 맞는 칩을 가렸다 | `place/people.pickPersonGraphic`: 글의 낱말이 가리키는 칩의 성별 · 나이를 읽는다(그 칩을 못 써도). 글이 말한 칩이 다른 화풍에 있고 쓸 수 있으면 그 칩이 선다. 못 쓰는 칩(몬스터 수집 전용)이면 가까운 칩을 세우고 «없는 그림» 줄을 남긴다. 저절로 정해진 계열(`peopleChipLock` by auto)은 기본값이다 — 검색어는 그 계열에서 나오고, 이름으로 고른 다른 계열 칩은 그대로 쓰고 알린다. 사용자가 고른 계열(by user)만 거부한다 |
-| «짧은 이야기 게임, 전투는 없어도 돼» 에 청사진 검사가 전투 단계를 요구했고 출하 관문이 맵 6장 · 퀘스트 3개를 요구했다 | 하한이 요청의 크기를 읽지 않았다 | 청사진에 모델이 적는 `scale:"small"` · `battles:false`(요청 낱말 목록이 아니다) — `judge/blueprintScale.ts` 가 그 청사진의 장소 수 · 단계 수로 하한을 잡는다. 그래도 모자란 것(세는 맵 · 퀘스트 · 진행 깊이)은 출하 차단이 아니라 **크기 알림**이다(`shipChecks.sizeNotices` · `judge/sizeNotice.ts`: 마지막 할 일을 닫을 때 또는 끝맺음 관문 묶음에 한 번). `write_blueprint` 는 얇은 초안 · 종류가 안 섞인 초안을 돌려보내지 않고 건 뒤 알린다 — 돌려보내는 것은 지을 수 없는 장소(세계에 없는 종류 · 장소 목록에 없는 단계 장소)뿐이다 |
+| «짧은 이야기 게임, 전투는 없어도 돼» 에 청사진 검사가 전투 단계를 요구했고 출하 관문이 맵 6장 · 퀘스트 3개를 요구했다 | 하한이 요청의 크기를 읽지 않았다 | 청사진에 모델이 적는 `scale:"small"` · `battles:false`(요청 낱말 목록이 아니다) — `judge/blueprintScale.ts` 가 그 청사진의 장소 수 · 단계 수로 하한을 잡는다. 그래도 모자란 것(세는 맵 · 퀘스트 · 진행 깊이)은 출하 차단이 아니라 **크기 알림**이다(`shipChecks.sizeNotices` · `judge/sizeNotice.ts`: 마지막 할 일을 닫을 때 또는 끝맺음 관문 묶음에 한 번). `write_blueprint` 는 얇은 초안 · 종류가 안 섞인 초안을 돌려보내지 않고 건 뒤 알린다 — 돌려보내는 것은 지을 수 없는 장소(세계에 없는 종류 · 장소 목록에 없는 단계 장소)뿐이다 **(2026-11-30) 크기 알림(`sizeNotice.ts`)도 지웠다 — 남은 하한은 청사진 자체 검사뿐이다.** |
 | 새 프로젝트 첫 요청이 한 번에 큰 게임(관문 6맵·퀘스트 3, 몬스터는 19~90맵)을 지었다 — 오너 2026-11-23 «처음엔 맵 3~5개 MVP 만, 키우는 것은 요청 시» | 처음 쓰는 청사진의 크기 기본값이 «보통 크기» 였고 몬스터 생성기 기본이 체육관 1(19맵)·8(90맵)이었다 | 처음 쓰는 청사진이 크기를 안 적으면 `scale:"mvp"`(장소 3~5곳·단계 3~6, 관문은 그 청사진의 크기를 센다 — `judge/blueprintScale.ts` `MVP_PLACES`). 큰 게임은 모델이 `scale:"full"` 로 적는다. `build_monster_game` 은 scale·gymCount 를 안 주면 첫 판 5맵(`monsterExpedition/mvpTrim.ts`: 시작 마을·연구소·1번길·다음 마을·체육관, 첫 배지가 끝 지점). **첫 판은 엔딩·결말 이벤트를 만들지 않는다**(오너 2026-11-23 «3맵에 굳이 엔딩이 있어야하나?»): 마지막 단계(몬스터는 첫 배지)가 끝 지점 스위치 `mvp_reached` 를 켜고, 끝맺음이 경로가 지은 엔딩 호출을 그 스위치로 바꾸며 엔딩 정의를 걷는다(`story/shipDefaults.endMvpAtLastStep`). 엔딩을 묻는 출하 검사·게임 검사·요청 뼈대 항목은 첫 판에서 빠진다(`endsAtMvp`). 첫 판 턴의 최종 보고 끝에 «첫 판(MVP)까지 만들었습니다» 한 줄과 «다음에 해 볼 것» 2~3줄을 붙이고 조수 패널이 누르면 보내지는 칩으로 그린다(`src/ai/nextSteps.ts`). 잼은 작은 일 다섯째 묶음 |
 | `create_quest` 가 «심부름: 목표 구조가 프리셋과 다릅니다 (talk).» 로 여섯 번 거절됐다 | 글이 프리셋의 단계와 보낸 단계를 말하지 않았다 | 둘을 나란히 적고 고치는 인자를 적는다(`presetId:"custom"` 과 `blueprint:[…]`). 의뢰인에게 돌아가는 단계는 어느 단계인지와 까닭을 적는다 |
 | 요청 뼈대의 «마지막 보스 두기» 가 보스가 서고 엔딩이 돼도 ✗ | «마지막 보스» 를 사람 이름으로 읽었다 | 끝 낱말이 «보스» 인 상대는 이름을 찾지 않는 보스 전투 하나다(`todo/names.bossRoleOnly`). «전투는 없어도 돼» 는 전투를 청한 것이 아니다 |
@@ -348,7 +348,7 @@ v2 장소 낱말이 village·dungeon·cave·interior 넷뿐이었고, 테마 구
 | 빌더 | `builders/worldPlace.ts` | style `world:<세계>:<종류>`. 구성기가 씨앗에 따라 못 짜면 씨앗을 바꿔 4번까지. 결과에 들어오는 칸·집 문 앞 칸을 싣는다. 다시 짓기(edit_place)는 거절한다 |
 | 지시문 | `prompt.ts` | 세계 카드(`worldCard`)를 청사진 카드 뒤에 싣는다. 구성기 세계면 실내·마을·던전·거리 카드를 싣지 않는다(«판타지 RPG 게임 하나» 지시문 50,950자 → 34,109자) |
 | 도구 목록 | `toolExposure.ts` | 구성기 세계면 `make_place`·`edit_place` 등 짓기 동사는 필요할 때 싣고(이름으로 부르면 `make_place` 는 세계 짓기로 넘긴다), 버들항 전용 `author_forest_route` 는 싣지 않는다 |
-| 세는 맵 관문 | `shipChecks.ts` `mapsMinBlocker` | 세계 게임이면 «`build_places{add}` 로 아직 안 쓴 종류를 더하라» 로 말한다 |
+| 세는 맵 관문 | (2026-11-30 지움) | 세는 맵·퀘스트·진행 깊이 최소치 알림(`mapsMinBlocker`·`questsMinBlocker`·`actDepthMinBlocker`·`sizeNotices`·`judge/sizeNotice.ts`)을 지웠다 — 게임 크기는 모델이 청사진에 적는다. 도달성·빈 자리표시 같은 «게임이 깨지는» 검사는 그대로다 |
 
 **재는 법(모델 없음).** `bun scripts/qa/assistant-v2/worldProbe.mts <outDir> [세계…]` — 세계마다 청사진 → `build_places` → `build_blueprint_path` 를 실제 동사로 돌려
 지어진 맵·세는 맵·걸어 닿는지를 표로 내고 PNG 를 남긴다. 2026-11-10 측정: 열 세계 모두 장소 6~8장 전부 지어지고·세어지고·시작에서 왕복으로 닿았고 칩셋은 세계마다 하나였다.
@@ -1019,7 +1019,8 @@ r1w-fun 의 대화창에는 이름표만 떴다. 까닭 셋:
 아직 감싸개로 남은 것(작은 일 측정 뒤에 정한다):
 - `withItemUtilityCleanup`: 회복약에 딸려 온 `escapeTo`·`repelSteps` 를 이름·설명 낱말로 가려 뺀다(모델 버릇 보정 — 도구 계약으로 옮길 근거가 아직 없다).
 - `withTransferRelocation`: 두 끝을 놓은 뒤의 거절(기존 문 봉쇄·도착 칸 겹침)에 `doorAt` 을 빼고 다시 부른다. 문앞 막힘은 이제 도구가 먼저 처리한다.
-- `withActorLookRetry`(칩 관문), `withEncountersOnlyWhenAsked`(요청에 따라 조우 끔), `withPictureSearchBudget`(그림 찾기 3번 상한).
+- `withActorLookRetry`(칩 관문), `withPictureSearchBudget`(그림 찾기 3번 상한).
+- (2026-11-30 지움) `withEncountersOnlyWhenAsked` — 요청에 조우 낱말이 없으면 `encounterRate:0` 으로 덮어썼다. 지금은 `withEncounterRateRequired`(`src/ai/v2/game.ts`)가 `set_encounter_table`·`make_hunting_ground` 의 `encounterRate` 를 **필수 칸**으로 내놓을 뿐이다 — 켤지·얼마나는 모델이 호출마다 적는다(0 = 끔). 요청 글을 읽지 않는다.
 
 증거: `test/toolsReadEmptyAndBlocked.test.ts`.
 
@@ -2284,7 +2285,7 @@ v1 의 `script_cutscene` 비트로 옮긴다(`events.ts`).
   빈 칸(0)으로 확정해 «맞지 않는다»가 먼저 떴다. 빈 값 확정은 확인 단추를 직접 누를 때만.
 - **청사진 영문 id 대사**(`codeClues.shownToken`·`humanizeBlueprintTokens`): gives/needs 가 `clue_number` 같은 영문 id 면 대사에는 뜻 낱말(단서·열쇠…)로.
 - **청사진 장소가 빈 맵**(`blankStart.renameBareBlueprintPlaces`·`moveBareEvents`, `finishAutoBuild`·`verbs.buildPlaces`): 장소가 잔디 한 장뿐인 맵(「빈 맵」)이면
-  요청·제목의 장소 낱말(「잠긴 방」…)로 이름을 바꿔 장소 자동 짓기가 실제 방을 짓고, 빈 맵의 이벤트를 그 방으로 옮긴 뒤 시작을 옮기고 빈 맵을 지운다.
+  정해진 이름 「방」(겹치면 「방 2」…)으로 바꿔 장소 자동 짓기가 실제 방을 짓고(2026-11-30: 요청·제목의 장소 낱말 정규식 `PLACE_NOUN` 으로 이름을 고르던 것은 지웠다 — 이름은 모델이 청사진에 적는다), 빈 맵의 이벤트를 그 방으로 옮긴 뒤 시작을 옮기고 빈 맵을 지운다.
   옮긴 이벤트는 시작을 옮긴 뒤 `repairEventReach` 로 이름이 가리키는 물건(책상…)·문 그림 칸에 앉힌다. 오프닝·타이틀이 빈 맵 화면(`map-view:<id>`)을 쓰면
   지우기 전에 첫 장소 화면으로 바꾼다(무결성 검사가 지우기를 막았다).
 
