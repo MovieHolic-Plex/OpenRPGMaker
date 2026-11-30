@@ -641,7 +641,8 @@ describe("aiV2BuilderCover", () => {
 
 describe("aiV2CityInteriorSeed", () => {
   isolateTimers();
-  const house: PlaceSpec = { type: "house", name: "역 앞 카페", style: "kr-modern", variety: "game-a" };
+  // 실내 판은 모델이 고른 preset — 이름(«카페»)으로 고르지 않는다.
+  const house: PlaceSpec = { type: "house", name: "역 앞 카페", style: "kr-modern", preset: "cafe", variety: "game-a" };
   describe("modern interior seeds", () => {
     it("keeps the same floor plan for a game and room when a fresh tool call has a new salt", () => {
       expect(cityInteriorSeed({ ...house, salt: 17 })).toEqual(cityInteriorSeed({ ...house, salt: 9001 }));
@@ -679,7 +680,7 @@ describe("aiV2CityInteriorSeed", () => {
     });
   });
   describe("new Korean convenience stores", () => {
-    const store: PlaceSpec = { type: "house", name: "편의점", style: "kr-modern" };
+    const store: PlaceSpec = { type: "house", name: "편의점", style: "kr-modern", preset: "konbini" };
     const task = "편의점 실내 맵을 만들어 줘. 진열대랑 계산대, 음료 냉장고가 있게 해 줘.";
 
     it("stocks compact walkable aisles while different games can mirror the plan", () => {
