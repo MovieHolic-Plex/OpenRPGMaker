@@ -17,6 +17,7 @@ import type { PiAgentEvent } from "@/ai/piAgent/protocol";
 import { findingLine } from "@/ai/v2/judge/finding";
 import { mapIdsError } from "@/editor/tools/musicAuthoringTools";
 import { isolateTimers } from "./mergedTeardown";
+import { declared } from "./support/declare";
 import { runTodoCheck } from "@/ai/v2/judge/todoChecks";
 import { adviseTurn, compactToolLog, parseAdvisorReply, summarizeProjectDiff } from "@/ai/v2/judge/advisor";
 
@@ -371,6 +372,8 @@ describe("storeMusic", () => {
         const before = createEmptyToolProject();
         const after = structuredClone(before);
         after.system.battleBgmResourceId = "store_x__boss";
+        // 음악 일인지는 모델의 선언이 정한다(§10 1번).
+        declared("보스전 음악 바꿔줘", { scope: "audio", audio: "music" });
         expect(gameLines(before, after, "보스전 음악 바꿔줘").join("\n")).not.toMatch(/게임 검사 음악/);
         expect(gameLines(before, structuredClone(before), "보스전 음악 바꿔줘").join("\n")).toMatch(/게임 검사 음악/);
       });

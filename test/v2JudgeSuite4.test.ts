@@ -14,6 +14,7 @@ import { createV2Tools } from "@/ai/v2/tools/verbs";
 import { V2Session } from "@/ai/v2/turn/session";
 import { checkImageDataUrl } from "@/ai/v2/judge/imageCheck";
 import { isolateTimers } from "./mergedTeardown";
+import { wholeGame } from "./support/declare";
 
 // 조사 이벤트 검사(scene-examine-*) — 2026-11-04 폴른 스타 월드 정비의 망원경·사당·수레.
 describe("examineLint", () => {
@@ -327,7 +328,8 @@ describe("finishGate", () => {
     const mapViewArtLines = (...args: Parameters<typeof mapViewArtProblems>): string[] => mapViewArtProblems(...args).map(findingLine);
     // 오너 2026-11-09: 타이틀·엔딩 그림이 게임 속 맵 화면(map-view)이면, 그림 생성이 가능한 실행은 generate_art 를 먼저 시도해야 한다.
     // 시도가 오류/불가로 기록되면 그 실패가 증거라 맵 화면을 받아 준다. 이 시험은 그 «기록이 문을 연다» 와 동사가 실제로 그림을 거는 것을 단언한다.
-    const WHOLE = "마을 하나 만들어줘. 거기서 시작하는 모험 게임으로";
+    // 게임 하나인지는 모델의 선언이 정한다(§10 1번).
+    const WHOLE = wholeGame("마을 하나 만들어줘. 거기서 시작하는 모험 게임으로");
     const PNG = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg==";
     function mapViewGame(): Project {
       const p = createBlankProject() as Project;

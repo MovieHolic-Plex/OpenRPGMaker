@@ -32,6 +32,7 @@ import { isolateTimers } from "./mergedTeardown";
 import { directV2Turn, fastApplyTurn, fastWarnings, isFatalFastRegionProblem } from "@/ai/v2/turn/fastApply";
 import { createV2Turn } from "@/ai/v2/turn/turn";
 import { composePiTask } from "@/ai/piAgent/executionRoute";
+import { wholeGame } from "./support/declare";
 
 // Autonomy-level core model mapping: level id -> LLM/session knobs.
 // Tests machine-consumed values (ids, resolution fields); metadata prose is
@@ -1439,7 +1440,8 @@ describe("intentDeclaration", () => {
       const scope = { mapId: "map_start", region: { x: 2, y: 3, width: 8, height: 6 } };
       expect(fastApplyTurn(composePiTask("여기 상점 만들어 줘", formatV2RegionNote(scope, "여기 상점 만들어 줘")))).toBe(true);
       expect(fastApplyTurn(composePiTask("여기 나무 심어 줘", formatV2RegionNote(scope, "여기 나무 심어 줘")))).toBe(true);
-      expect(fastApplyTurn(composePiTask("추리 게임 하나 끝까지 만들어 줘", formatV2RegionNote(scope, "추리 게임 하나 끝까지 만들어 줘")))).toBe(false);
+      // 게임 하나인지는 모델의 선언이 정한다(§10 1번).
+      expect(fastApplyTurn(wholeGame(composePiTask("추리 게임 하나 끝까지 만들어 줘", formatV2RegionNote(scope, "추리 게임 하나 끝까지 만들어 줘"))))).toBe(false);
       expect(fastApplyTurn("마을에 상점 만들어 줘")).toBe(false);
       const wholeGameProject = createBlankProject();
       wholeGameProject.gameBlueprint = {
@@ -1472,12 +1474,14 @@ describe("intentDeclaration", () => {
       expect(isFatalFastRegionProblem(problem("game", "엔딩"))).toBe(true);
     });
 
-    it("비-게임전체 일반 요청(edit·audio·place)은 directV2Turn 으로 todo 강제·노출 없이 돌고, 게임 전체 제작만 todo 를 싣는다", () => {
+    it("비-게임전체 일반 요청(edit·audio·place)은 directV2Turn 으로 todo 강제·노출 없이 돌고, 게임 전체 제작만 todo 를 싣는다", async () => {
       const project = createBlankProject();
       expect(directV2Turn(project, "포션 가격을 30골드로 바꿔 줘")).toBe(true);
       expect(directV2Turn(project, "브금을 잔잔한 마을 음악으로 바꿔 줘")).toBe(true);
       expect(directV2Turn(project, "촌장 집 맵을 만들어 줘")).toBe(true);
-      expect(directV2Turn(project, "짧은 추리 RPG 게임을 끝까지 만들어 줘")).toBe(false);
+      // 2026-11-30 §10 1번: 게임 하나인지는 선언이 정한다 — 선언 전은 직행(기본 edit), 게임 하나를 선언하면 todo 고리.
+      expect(directV2Turn(project, "짧은 추리 RPG 게임을 끝까지 만들어 줘")).toBe(true);
+      expect(directV2Turn(project, wholeGame("짧은 추리 RPG 게임을 끝까지 만들어 줘"))).toBe(false);
 
       let requiredTool: string | undefined;
       const editReq = { task: "포션 가격을 30골드로 바꿔 줘", provider: "local-cli:codex", mapIds: [], project, currentMapId: project.startMapId } as never;
@@ -1494,15 +1498,24 @@ describe("intentDeclaration", () => {
       const editListed = editTurn.hooks.tools(editEnv as never).map((t) => t.name);
       editTurn.hooks.beforeFirstPrompt?.(editEnv as never);
       expect(editListed).not.toContain("todo");
-      expect(requiredTool).toBeUndefined();
+      // 첫 호출은 선언이다 — todo 는 강제하지 않는다.
+      expect(editListed[0]).toBe("declare_turn");
+      expect(requiredTool).toBe("declare_turn");
+      requiredTool = undefined;
 
       const gameReq = { task: "짧은 추리 RPG 게임을 끝까지 만들어 줘", provider: "local-cli:codex", mapIds: [], project, currentMapId: project.startMapId } as never;
       const gameTurn = createV2Turn(gameReq, {}, { captureVqaShots: async () => ({ shots: [], failed: [] }) });
       const gameEnv = { ...editEnv, request: gameReq };
-      const gameListed = gameTurn.hooks.tools(gameEnv as never).map((t) => t.name);
+      const gameTools = gameTurn.hooks.tools(gameEnv as never);
       gameTurn.hooks.beforeFirstPrompt?.(gameEnv as never);
-      expect(gameListed).toContain("todo");
-      expect(requiredTool).toBe("todo");
+      // 턴 시작(선언 전)은 기본 차림이다 — 선언이 게임 하나면 todo 고리가 실린다.
+      expect(gameTools.map((t) => t.name)).not.toContain("todo");
+      expect(requiredTool).toBe("declare_turn");
+      const declare = gameTools.find((t) => t.name === "declare_turn")!;
+      const declaredText = (await declare.execute("d1", { scope: "wholeGame" })).content.map((c) => (c as { text?: string }).text ?? "").join("\n");
+      expect(declaredText).toContain("whole-game turn");
+      expect(declaredText).toContain("todo");
+      expect(gameTurn.hooks.lazyTool?.("todo")?.name).toBe("todo");
     });
 
     it("감사 한 줄에 출처·모드·공간·시설·툴·소요가 실린다", () => {
