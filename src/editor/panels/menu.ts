@@ -5,6 +5,7 @@ import { openLeftDrawer, toggleLeftColumn } from "./leftColumnDrawer";
 import { openMapPropertiesDialog } from "./mapPropertiesDialog";
 import { toggleWorldBoard } from "./worldBoardModal";
 import { FLOATING_MAP_SWITCHER_OPEN_EVENT, FLOATING_MINIMAP_TOGGLE_EVENT, FLOATING_MOOD_POPOVER_OPEN_EVENT, isFloatingMinimapShown } from "./floatingMinimapHud";
+import { isCanvasPortalBadgesShown, toggleCanvasPortalBadges } from "./canvasPortalBadges";
 import { isTextEditingElement } from "@/editor/hotkeys";
 import { hasOpenModalLayer } from "@/editor/ui/modalStack";
 import { captureFocus, restoreFocus } from "./sidebarFocus";
@@ -422,6 +423,7 @@ function mapMenuCommands(): readonly MenuCommand[] {
     { kind: "separator" },
     item(t("맵 바꾸기…"), "menu-map-switch", () => window.dispatchEvent(new Event(FLOATING_MAP_SWITCHER_OPEN_EVENT)), "map"),
     item(isFloatingMinimapShown() ? t("미니맵 숨기기") : t("미니맵 보기"), "menu-map-minimap", () => window.dispatchEvent(new Event(FLOATING_MINIMAP_TOGGLE_EVENT))),
+    item(isCanvasPortalBadgesShown() ? t("포털 배지 숨기기") : t("포털 배지 보기"), "menu-map-portal-badges", () => { toggleCanvasPortalBadges(); }),
   ];
 }
 

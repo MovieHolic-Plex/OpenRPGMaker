@@ -7,6 +7,7 @@ import { editorState } from "@/editor/editorState";
 import type { Layer } from "@/editor/editorState";
 import { recentTilesView, recordRecentTile } from "@/editor/panels/tileBrushTools";
 import { renderEventEditor } from "@/editor/panels/eventEditor";
+import { isCanvasPortalBadgesShown, toggleCanvasPortalBadges } from "@/editor/panels/canvasPortalBadges";
 import { openNewEventEditorModal } from "@/editor/panels/eventEditor/modal";
 import { afterOpeningPaint } from "@/editor/ui/afterOpeningPaint";
 import { makeTileToolbar } from "@/editor/panels/tileToolbar";
@@ -316,7 +317,9 @@ export function renderTilePalette(container: HTMLElement): void {
     if (map) appendStandaloneMapHeader(root, map);
     // 이벤트 레이어에는 붓이 없다 — 「붓 설정 ▾」(타일 도구 줄)과 타일셋 이름 단추는 이 화면과 무관해 그리지 않는다
     // (btn-vqa-map PR 8, 2026-11-24). 되돌리기는 캔버스 알약에, 타일셋 바꾸기는 타일 레이어 머리에 있다.
-    root.append(...makeTileSection("이벤트", undefined, map, []));
+    const [eventHeader, eventSettingsBody] = makeTileSection("이벤트", undefined, map, []);
+    eventHeader?.append(makeEventPortalBadgesToggle());
+    root.append(eventHeader!, eventSettingsBody!);
     const renderEvents = (): void => {
       renderEventEditor(root);
       if (map) offerNewEventInEmptyList(root, map);
@@ -643,6 +646,44 @@ function makeTileSection(label: string, tileset: TilesetDef | undefined, map: Ga
   }
   const header = el("div", { class: "tile-section-head", dataset: { testid: "tile-section-header" }, children: [title, toggle] });
   return [header, body];
+}
+
+let activePortalToggleButton: HTMLButtonElement | null = null;
+let portalToggleSubscribed = false;
+
+function syncPortalToggleButton(button: HTMLButtonElement, shown: boolean): void {
+  button.classList.toggle("is-active", shown);
+  button.setAttribute("aria-pressed", String(shown));
+  button.title = shown
+    ? "포털 배지 숨기기 — 맵 위 이동 이벤트 바로가기 배지를 끕니다"
+    : "포털 배지 보기 — 맵 위 이동 이벤트 바로가기 배지를 켭니다";
+}
+
+function makeEventPortalBadgesToggle(): HTMLButtonElement {
+  const button = el("button", {
+    class: "tile-section-settings event-portal-badges-toggle",
+    attrs: {
+      type: "button",
+      "aria-label": "포털 배지 보이기/숨기기",
+    },
+    dataset: { testid: "event-portal-badges-toggle" },
+    children: [
+      el("span", { class: "event-portal-badges-toggle-arrow", text: "⇢", attrs: { "aria-hidden": "true" } }),
+      el("span", { text: "포털 배지" }),
+    ],
+    on: { click: () => { toggleCanvasPortalBadges(); } },
+  }) as HTMLButtonElement;
+  syncPortalToggleButton(button, isCanvasPortalBadgesShown());
+  activePortalToggleButton = button;
+  if (!portalToggleSubscribed) {
+    portalToggleSubscribed = true;
+    editorState.subscribe((state) => {
+      if (activePortalToggleButton?.isConnected) {
+        syncPortalToggleButton(activePortalToggleButton, state.showPortalBadges);
+      }
+    });
+  }
+  return button;
 }
 
 /**
