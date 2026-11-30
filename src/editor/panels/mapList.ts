@@ -161,6 +161,8 @@ function mapThreadBadgeElements(
 // container render so subscribed panes and standalone switchers both refresh once.
 const mapListRenderVersions = new WeakMap<HTMLElement, number>();
 const mapListLastScrolledActiveId = new WeakMap<HTMLElement, string>();
+const mapListScrollTop = new WeakMap<HTMLElement, number>();
+const mapListRevealFrames = new WeakMap<HTMLElement, number>();
 
 /** 방향 C: 「맵」 머리의 검색 단추가 왼쪽 열 검색칸을 여닫는다(aiSidebarWorkspace 가 듣는다). */
 export const LEFT_MAP_SEARCH_TOGGLE_EVENT = "oprn:left-map-search-toggle";
@@ -333,18 +335,34 @@ export function renderMapList(container: HTMLElement, options?: MapListOptions):
     section.append(tree);
   }
   container.append(section);
+  tree.addEventListener("scroll", () => {
+    mapListScrollTop.set(container, tree.scrollTop);
+  }, { passive: true });
+  const savedScrollTop = mapListScrollTop.get(container) ?? 0;
+  if (savedScrollTop > 0) tree.scrollTop = savedScrollTop;
   renderedMapFilterQuery = mapFilterQuery;
   mapListRenderVersions.set(container, (mapListRenderVersions.get(container) ?? 0) + 1);
   // Only measure scrollHeight / scroll active row into view when the active map actually changed;
-  // tile/checkpoint refreshes of the same map don't need a forced layout pass.
+  // tile/checkpoint refreshes of the same map preserve scrollTop without a forced layout pass.
+  const prevRevealFrame = mapListRevealFrames.get(container);
+  if (prevRevealFrame !== undefined && typeof globalThis.cancelAnimationFrame === "function") {
+    globalThis.cancelAnimationFrame(prevRevealFrame);
+    mapListRevealFrames.delete(container);
+  }
   if (mapListLastScrolledActiveId.get(container) !== activeId) {
-    mapListLastScrolledActiveId.set(container, activeId);
     if (typeof globalThis.requestAnimationFrame === "function") {
-      globalThis.requestAnimationFrame(() => {
-        if (!tree.isConnected || tree.scrollHeight <= tree.clientHeight) return;
+      const frameId = globalThis.requestAnimationFrame(() => {
+        mapListRevealFrames.delete(container);
+        if (!tree.isConnected) return;
+        mapListLastScrolledActiveId.set(container, activeId);
+        if (tree.scrollHeight <= tree.clientHeight) return;
         const row = tree.querySelector<HTMLElement>(`[data-testid="map-tree-node-${activeId}"]`);
-        if (row) scrollWithinScroller(row, tree, "nearest");
+        if (row) {
+          scrollWithinScroller(row, tree, "nearest");
+          mapListScrollTop.set(container, tree.scrollTop);
+        }
       });
+      mapListRevealFrames.set(container, frameId);
     }
   }
 }

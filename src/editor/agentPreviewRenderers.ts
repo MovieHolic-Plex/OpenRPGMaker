@@ -772,7 +772,8 @@ export class AgentGhostPreviewRenderer {
         const height = Math.max(1, box ? box.blockSize : entry.contentRect.height);
         const prev = this.cachedChipSize;
         this.cachedChipSize = { width, height };
-        if (prev && (Math.abs(prev.width - width) >= 2 || Math.abs(prev.height - height) >= 2) && this.phaseChip) {
+        const sizeChanged = !prev || Math.abs(prev.width - width) >= 2 || Math.abs(prev.height - height) >= 2;
+        if (sizeChanged && this.phaseChip) {
           this.phaseChipKey = "";
           this.schedulePositionPhaseChip(this.pendingPhaseChipPreviews);
         }
