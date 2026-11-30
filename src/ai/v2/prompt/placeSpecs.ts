@@ -12,6 +12,9 @@ import { EVENT_CARD } from "../story/events";
 import { DRAW_OBJECT_CARD } from "../place/drawObject";
 import { JOSEON_CARD } from "../place/builders/joseon";
 import { WIZARDING_CARD } from "../place/builders/wizarding";
+import { MONSTER_TOWN_CARD } from "../place/builders/monsterTown";
+import { SCENE_CARD } from "../story/scene";
+import { WORLD_MAP_CONCEPT } from "./core";
 import { placeStyleCard } from "../place/placeStyles";
 
 /** 화풍 카드(모델이 style·preset 을 고른다) — 장소 카드 묶음 맨 앞. 조선·마법 학교·한국/일본 현대의 판 목록은 그 화풍을 처음 쓸 때 준다(STYLE_SPEC_KINDS). */
@@ -25,9 +28,9 @@ export function v2Cards(key = "", task = ""): readonly string[] {
 /** 가벼운 지시문에서 처음부터 싣지 않는 장소 짓기 동사(toolExposure.ts 가 load_tools 로 돌린다). add_people·move_object 같은 작은 동사는 남긴다. */
 export const PLACE_BUILD_VERBS: ReadonlySet<string> = new Set(["make_place", "edit_place", "review_layout", "dress_room", "room_parts", "dungeon_parts", "find_pieces", "draw_object"]);
 
-export const PLACE_SPEC_KINDS = ["interior", "village", "dungeon", "street", "people", "draw_object", "joseon", "wizarding", "kr-modern", "jp-modern"] as const;
+export const PLACE_SPEC_KINDS = ["interior", "village", "dungeon", "street", "people", "draw_object", "scene", "world_map", "joseon", "wizarding", "kr-modern", "jp-modern", "monster"] as const;
 /** 화풍의 판 목록 카드 — make_place 가 그 화풍의 첫 호출에 돌려준다(지시문에 없을 때). */
-export const STYLE_SPEC_KINDS = ["joseon", "wizarding", "kr-modern", "jp-modern"] as const satisfies readonly PlaceSpecKind[];
+export const STYLE_SPEC_KINDS = ["joseon", "wizarding", "kr-modern", "jp-modern", "monster"] as const satisfies readonly PlaceSpecKind[];
 
 export type PlaceSpecKind = (typeof PLACE_SPEC_KINDS)[number];
 /** read_specs 가 받는 이름 — 화풍 판 목록은 make_place 화풍 관문이 준다(한국·일본 현대 판은 street 카드에도 든다). 도구 글을 늘리지 않는다. */
@@ -57,6 +60,9 @@ export function placeSpecCards(kind: PlaceSpecKind, project?: Project, currentMa
     case "wizarding": return [WIZARDING_CARD];
     case "people": return [PEOPLE_CARD];
     case "draw_object": return [DRAW_OBJECT_CARD];
+    case "scene": return [SCENE_CARD];
+    case "world_map": return [WORLD_MAP_CONCEPT];
+    case "monster": return [MONSTER_TOWN_CARD];
   }
 }
 

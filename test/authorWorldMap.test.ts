@@ -1,3 +1,4 @@
+import { placeSpecCards } from "@/ai/v2/prompt/placeSpecs";
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { createBlankProject } from "@/project/defaults/blankProject";
@@ -26,10 +27,11 @@ describe("authorWorldMap", () => {
     const unrelated = buildV2SystemPrompt(blank, undefined, "상자를 하나 놓아 줘").join("\n");
     const asked = buildV2SystemPrompt(blank, undefined, "지역 이동 월드맵을 만들어라").join("\n");
     expect(unrelated).toContain("[World map] tool: author_world_map");
-    expect(asked).toContain("two-way transfer");
-    // 개념 전체는 월드맵을 말한 요청에만 — 게임 하나 지시문 상한(aiPfx10)을 지킨다.
+    // 개념 전체는 요청 낱말로 싣지 않는다 — 월드맵이 있는 프로젝트이거나 모델이 read_specs world_map 으로 읽을 때만(게임 하나 지시문 상한 aiPfx10).
     expect(unrelated).not.toContain("Map hierarchy");
-    expect(asked).toContain("Map hierarchy");
+    expect(asked).not.toContain("Map hierarchy");
+    expect(asked).toContain("read_specs");
+    expect(placeSpecCards("world_map").join("\n")).toContain("two-way transfer");
     expect(asked).toContain("author_world_map");
     const intent = classifyRequest("월드맵을 만들어라", blank);
     expect(intent.scope).toBe("place");
