@@ -108,6 +108,9 @@ function mockEditorDependencies(): void {
     renderCanvasToolbar: (node: HTMLElement) => {
       node.textContent = "zoom";
     },
+    registerCanvasToolbarNode: () => {},
+    mountCanvasToolbarSlot: () => {},
+    resyncCanvasToolbarMount: () => {},
     setCanvasZoomPillHost: () => {},
   }));
   vi.doMock("@/editor/panels/testPlayModal", () => ({

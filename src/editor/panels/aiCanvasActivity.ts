@@ -101,14 +101,20 @@ export function createCanvasActivity(getProject: () => Project): CanvasActivity 
     const tileset = tilesetId ? project.tilesets[tilesetId] : undefined;
     return { label: narration.action, target: narration.target || tileset?.name || tilesetId || "" };
   };
+  const setText = (node: HTMLElement, text: string): void => {
+    if (node.textContent === text) return;
+    const only = node.firstChild;
+    if (only && only.nodeType === 3 && only === node.lastChild) (only as Text).data = text;
+    else node.textContent = text;
+  };
   const show = (nextPhase: string, nextAction: string, nextTarget = target): void => {
-    phase = nextPhase;
-    root.dataset.phase = phase;
-    if (action !== nextAction) { action = nextAction; status.textContent = action; }
+    if (phase !== nextPhase) { phase = nextPhase; root.dataset.phase = phase; }
+    if (action !== nextAction) { action = nextAction; setText(status, action); }
     if (target !== nextTarget) {
       target = nextTarget;
-      location.setAttribute("translate", target ? "no" : "yes");
-      location.textContent = target || "프로젝트";
+      const translateVal = target ? "no" : "yes";
+      if (location.getAttribute("translate") !== translateVal) location.setAttribute("translate", translateVal);
+      setText(location, target || "프로젝트");
     }
   };
   const ensureWorker = (id: string): Worker => {
@@ -127,6 +133,7 @@ export function createCanvasActivity(getProject: () => Project): CanvasActivity 
   };
   const pendingWorkers = (): Worker[] => [...workers.values()].filter(worker => worker.phase !== "done" && worker.phase !== "failed");
   const pendingCount = (): number => active.size + pendingWorkers().filter(worker => !latestFor(worker.id)).length;
+  let lastWorkersSig = "";
   const renderWorkers = (): void => {
     const pending = pendingWorkers();
     // Keep ongoing workers first; completed workers remain visible as context.
@@ -134,24 +141,36 @@ export function createCanvasActivity(getProject: () => Project): CanvasActivity 
       const calls = [...active.values()].filter(item => item.agentId === worker.id);
       return calls.length ? calls.map(current => ({ worker, current })) : [{ worker, current: undefined }];
     }), ...[...workers.values()].filter(worker => !pending.includes(worker)).map(worker => ({ worker, current: undefined }))];
-    parallel.hidden = ordered.length < 2;
-    root.classList.toggle("has-parallel-work", !parallel.hidden);
-    remaining.hidden = ordered.length <= 4;
-    if (parallel.hidden) { parallel.replaceChildren(); return; }
-    parallel.replaceChildren(...ordered.slice(0, 4).map(({ worker, current }) => {
+    const hideParallel = ordered.length < 2;
+    if (parallel.hidden !== hideParallel) parallel.hidden = hideParallel;
+    if (root.classList.contains("has-parallel-work") !== !hideParallel) root.classList.toggle("has-parallel-work", !hideParallel);
+    const hideRemaining = ordered.length <= 4;
+    if (remaining.hidden !== hideRemaining) remaining.hidden = hideRemaining;
+    if (hideParallel) {
+      if (lastWorkersSig !== "") { lastWorkersSig = ""; parallel.replaceChildren(); }
+      return;
+    }
+    const items = ordered.slice(0, 4).map(({ worker, current }) => {
       const rowPhase = current ? toolPhase(current.name) : worker.phase;
       const description = current ? describe(current) : undefined;
       const name = worker.label || worker.mapName || (worker.mapId ? getProject().maps[worker.mapId]?.name ?? worker.mapId : "");
-      return el("li", { class: `is-${rowPhase}`, dataset: { agentId: worker.id, toolCallId: current?.callId ?? "" }, children: [
-        el("span", { class: "ai-canvas-worker-signal", text: rowPhase === "done" ? "✓" : rowPhase === "failed" || rowPhase === "attention" ? "!" : "•", attrs: { "aria-hidden": "true" } }),
-        el("div", { children: [
-          el("div", { class: "ai-canvas-worker-name", text: name || `작업 ${worker.number}`, attrs: name ? { translate: "no" } : {} }),
-          el("div", { class: "ai-canvas-worker-action", text: description?.label ?? workerAction(worker) }),
-          ...(description?.target && description.target !== name ? [el("div", { class: "ai-canvas-worker-target", text: description.target, attrs: { translate: "no" } })] : []),
-        ] }),
-      ] });
-    }));
-    remaining.textContent = `추가 작업 ${Math.max(0, ordered.length - 4)}개`;
+      return { worker, current, rowPhase, description, name, actionText: description?.label ?? workerAction(worker) };
+    });
+    const sig = JSON.stringify(items.map((i) => [i.worker.id, i.current?.callId ?? "", i.rowPhase, i.name, i.actionText, i.description?.target ?? ""]));
+    if (sig !== lastWorkersSig) {
+      lastWorkersSig = sig;
+      parallel.replaceChildren(...items.map(({ worker, current, rowPhase, description, name, actionText }) => el("li", {
+        class: `is-${rowPhase}`, dataset: { agentId: worker.id, toolCallId: current?.callId ?? "" }, children: [
+          el("span", { class: "ai-canvas-worker-signal", text: rowPhase === "done" ? "✓" : rowPhase === "failed" || rowPhase === "attention" ? "!" : "•", attrs: { "aria-hidden": "true" } }),
+          el("div", { children: [
+            el("div", { class: "ai-canvas-worker-name", text: name || `작업 ${worker.number}`, attrs: name ? { translate: "no" } : {} }),
+            el("div", { class: "ai-canvas-worker-action", text: actionText }),
+            ...(description?.target && description.target !== name ? [el("div", { class: "ai-canvas-worker-target", text: description.target, attrs: { translate: "no" } })] : []),
+          ] }),
+        ],
+      })));
+    }
+    setText(remaining, `추가 작업 ${Math.max(0, ordered.length - 4)}개`);
   };
   const showActive = (): void => {
     renderWorkers();

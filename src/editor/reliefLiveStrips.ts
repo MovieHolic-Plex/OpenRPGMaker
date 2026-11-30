@@ -123,14 +123,15 @@ export class ReliefLiveStrips {
     return { mode: !patch.rects.length ? "same" : forceFull || !plan ? "full" : "window", strips: updated };
   }
 
-  /** Camera movement only prepares newly resident pages, using retained inputs. */
-  syncView(): void {
-    if (!this.image || !this.scene) return;
+  /** Camera movement only prepares newly resident pages, using retained inputs. Returns true if more bands remain for next frame. */
+  syncView(): boolean {
+    if (!this.image || !this.scene) return false;
     const view = this.viewport(), key = this.pageViewKey(view);
-    if (key === this.viewKey) return;
-    const patch = this.image.sync(this.scene, this.revision, view);
-    this.viewKey = key;
+    if (key === this.viewKey) return false;
+    const patch = this.image.sync(this.scene, this.revision, view, undefined, undefined, 24);
+    this.viewKey = patch.more ? "" : key;
     if (patch.rects.length) this.redrawRects(patch.rows, patch.rects);
+    return patch.more;
   }
 
   private pageViewKey(view: ReliefPageView | undefined): string {

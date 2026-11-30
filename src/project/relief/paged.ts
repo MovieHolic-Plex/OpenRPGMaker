@@ -9,6 +9,8 @@ import { RELIEF_TILE as T } from "./types";
 import { reliefFaceRows } from "./styles";
 
 export const RELIEF_PAGE = 256;
+/** Keep recently visited offscreen pages up to this cap (<64 so 128x128 paging contracts hold) to avoid re-baking during pan/zoom. */
+const MAX_RETAINED_PAGES = 48;
 interface Page {
   readonly x: number;
   readonly y: number;
@@ -56,7 +58,15 @@ export class ReliefPagedImage {
    * scene.grids/options and is reconstructed on return, including source rows
    * below the view that lift into it. No geometry/height cap is applied.
    */
-  sync(scene: ReliefScene, revision: string, view?: ReliefPageView, reference?: ReliefRender, dirtyRects?: readonly ReliefWindowPlan[]): { shift: number; rows: Set<number>; rects: ReliefPixelRect[] } {
+  sync(
+    scene: ReliefScene,
+    revision: string,
+    view?: ReliefPageView,
+    reference?: ReliefRender,
+    dirtyRects?: readonly ReliefWindowPlan[],
+    budgetMs?: number,
+  ): { shift: number; rows: Set<number>; rects: ReliefPixelRect[]; more: boolean } {
+    const started = budgetMs !== undefined ? (typeof performance !== "undefined" ? performance.now() : Date.now()) : 0;
     const oldPad = this.pad;
     sheerScene = reliefFaceRows(scene.opts.style) > 1;
     if (revision !== this.revision || reference) this.pad = reference?.pad ?? reliefPadPx(scene.grids.pruned, scene.opts.slopes, reliefFaceRows(scene.opts.style));
@@ -87,6 +97,10 @@ export class ReliefPagedImage {
         const n = RELIEF_PAGE ** 2;
         page = { x, y, rgba: new Uint32Array(n), owner: new Int16Array(n).fill(-1), part: new Uint8Array(n), revision: "" };
         this.pages.set(key, page);
+      } else {
+        // Touch LRU order so active viewport pages stay resident.
+        this.pages.delete(key);
+        this.pages.set(key, page);
       }
       if (page.revision === revision && oldPad === this.pad && !reference) continue;
       if (page.revision && dirtyRects && !reference) {
@@ -98,21 +112,42 @@ export class ReliefPagedImage {
           page.revision = revision; continue;
         }
       }
-      dirty(page);
       whole.push(page);
-      page.revision = revision;
     }
     // Pages in one row band share a single bake: page windows reach the map's
     // side edges (and on narrow maps span the whole width), so baking each page
     // separately repeated most of the band's raster.
     const bands = new Map<number, Page[]>();
     for (const page of whole) { const band = bands.get(page.y); if (band) band.push(page); else bands.set(page.y, [page]); }
+    let more = false;
+    let bakedBands = 0;
     for (const band of bands.values()) {
+      if (budgetMs !== undefined && bakedBands > 0) {
+        const elapsed = (typeof performance !== "undefined" ? performance.now() : Date.now()) - started;
+        if (elapsed >= budgetMs) { more = true; break; }
+      }
+      for (const page of band) { dirty(page); page.revision = revision; }
       this.paintBand(band, scene, reference);
       for (const page of band) for (const row of page.owner) if (row >= 0) rows.add(row);
+      bakedBands += 1;
     }
-    for (const [key, page] of this.pages) if (!wanted.has(key)) { dirty(page); this.pages.delete(key); }
-    return { shift: this.pad - oldPad, rows, rects };
+    // Keep clean offscreen pages up to MAX_RETAINED_PAGES so pan/zoom doesn't re-bake them.
+    // During an incremental patch (dirtyRects + same pad), offscreen pages outside every dirtyRect remain exact.
+    for (const [key, page] of this.pages) {
+      if (wanted.has(key)) continue;
+      if (oldPad === this.pad && page.revision && dirtyRects && !reference) {
+        const hit = dirtyRects.some(r => r.x0 < page.x + RELIEF_PAGE && r.x1 > page.x && r.y0 < page.y + this.pad + RELIEF_PAGE && r.y1 > page.y + this.pad);
+        if (!hit && this.pages.size <= MAX_RETAINED_PAGES) {
+          page.revision = revision;
+          continue;
+        }
+      }
+      if (page.revision !== revision || oldPad !== this.pad || this.pages.size > MAX_RETAINED_PAGES) {
+        dirty(page);
+        this.pages.delete(key);
+      }
+    }
+    return { shift: this.pad - oldPad, rows, rects, more };
   }
 
   /** Bake whole pages of one row band from one window (or the full reference raster). */

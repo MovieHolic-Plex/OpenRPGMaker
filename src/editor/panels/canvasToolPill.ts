@@ -34,7 +34,7 @@ const PILL_ICONS = {
   fill: "M3 7l5-5 5 5-5 5z M13.5 10.5c0 1-.7 2-1.5 2s-1.5-1-1.5-2 1.5-2.5 1.5-2.5 1.5 1.5 1.5 2.5z",
   undo: "M4 6.5h6a3.5 3.5 0 010 7H7 M6.5 3.5L3.5 6.5l3 3",
   redo: "M12 6.5H6a3.5 3.5 0 000 7h3 M9.5 3.5l3 3-3 3",
-  wfc: "M2.5 2.5h4.5v4.5H2.5z M9 2.5h4.5v4.5H9z M2.5 9h4.5v4.5H2.5z M9 9h4.5v4.5H9z",
+  wfc: "M2.5 2.5h4.5v4.5H2.5z M9 2.5h4.5v4.5H9z M2.5 9h4.5v4.5H2.5z M11.3 8.8l.6 1.8 1.8.6-1.8.6-.6 1.8-.6-1.8-1.8-.6 1.8-.6z",
   reroll: "M13 4.5A5.2 5.2 0 103.2 8 M13 2.5v2.6h-2.6",
 } as const;
 
@@ -78,7 +78,7 @@ export const REGION_SELECT_LABEL = "영역 선택";
 const PILL_TOOLS: readonly PillTool[] = [
   { id: "paint", label: toolLabel("paint"), hotkey: "B", active: (s) => isTileToolbarItemActive("pen", s.tool, s.paintShape), select: () => selectTileTool("pen") },
   { id: "select", label: REGION_SELECT_LABEL, hotkey: "V", anyLayer: true, text: "영역", active: (s) => !isLocationDrawMode() && s.tool === "select", select: () => selectTileTool("select") },
-  { id: "wfc", label: "WFC", text: "WFC", active: (s) => s.tool === "wfc", select: () => selectWfcTool() },
+  { id: "wfc", label: toolLabel("wfc"), active: (s) => s.tool === "wfc", select: () => selectWfcTool() },
 ];
 // 「채우기」 는 알약에서 뺐다(버튼 줄이기 2회차) — 팔레트 「붓 설정」 의 채우기(palette-tool-fill)·G 키·⌘K 「도구: 채우기」 가 같은 도구를 고른다.
 

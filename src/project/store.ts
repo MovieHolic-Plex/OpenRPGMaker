@@ -35,7 +35,7 @@ import { committedEventView, eventWithoutDraft, projectViewWithoutEventDrafts, p
 import { forgetTrustedSharedEntries, jsonContentDigest, primeSharedEntryDigests, shareContentDigests, sharedEntryDigest } from "./persistence/core/contentDigest";
 import { afterBootSettled } from "@/util/bootSettled";
 import { yieldToTask } from "@/util/yieldToTask";
-import { applyCleanedProjection, cloneCommandContainersForMove, projectWithEventRevision, cloneProjectForUpdate, cloneProjectSharingReferenceDocuments, finishProjectUpdate } from "./projectClone";
+import { applyCleanedProjection, cloneCommandContainersForMove, projectWithEventRevision, cloneProjectForUpdate, cloneProjectSharingReferenceDocuments, finishProjectUpdate, trustStoreOwnedEntries } from "./projectClone";
 import { assertCanonicalReplacement, ProjectRoutingError } from "./spatial/saveRouting";
 import { SpatialPersistenceError, type MirrorStatus } from "./spatial/persistenceTypes";
 import { applyAudioDescriptionDelta } from "./audioDescriptions";
@@ -1016,6 +1016,8 @@ class ProjectStore {
       readonly onApplied?: (project: Project) => void;
       /** Trusted synchronous history commit, after adoption and before mutation observers. */
       readonly commitHistory?: () => void;
+      /** Caller hands ownership of `project` to the store; skip deep-cloning when no live event drafts exist. */
+      readonly ownedIncoming?: boolean;
     } = {},
   ): Project {
     if (!this.canEditProject()) return this.current;
@@ -1042,7 +1044,9 @@ class ProjectStore {
       // A history snapshot can outlive its event window. Its canonical view keeps
       // undo from reopening a closed draft or restoring a discarded new event.
       const incoming = options.adoptWorkingEvents?.length ? projectViewWithoutEventDrafts(project) : project;
-      const merged = preserveEventDraftsOnProject(incoming, live, options.refreshCleanEventDrafts);
+      const merged = preserveEventDraftsOnProject(incoming, live, options.refreshCleanEventDrafts, {
+        reuseIncomingIfNoDrafts: options.ownedIncoming === true && !options.adoptWorkingEvents?.length,
+      });
       for (const { mapId, eventId } of options.adoptWorkingEvents ?? []) {
         if (!live.maps[mapId]?.events.some(e => e.id === eventId && e.draft)) continue;
         const event = project.maps[mapId]?.events.find(e => e.id === eventId);
@@ -1053,6 +1057,7 @@ class ProjectStore {
       this.current = merged;
       syncEventDraftVaultFromProject(this.current);
     }
+    trustStoreOwnedEntries(this.current);
     const applied = this.current;
     options.commitHistory?.();
     const annotation = options.change ?? {};

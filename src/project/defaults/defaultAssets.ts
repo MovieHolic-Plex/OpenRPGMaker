@@ -484,12 +484,14 @@ export function removeLegacySpriteReferences(project: unknown): boolean {
     if (Array.isArray(value)) {
       for (let index = 0; index < value.length; index += 1) {
         const item = value[index];
-        if (typeof item === "string" && isLegacySpriteReference(item)) {
-          value[index] = DEFAULT_EASYRPG_CHARSET_ID;
-          changed = true;
+        if (typeof item === "string") {
+          if (isLegacySpriteReference(item)) {
+            value[index] = DEFAULT_EASYRPG_CHARSET_ID;
+            changed = true;
+          }
           continue;
         }
-        visit(item);
+        if (item !== null && typeof item === "object") visit(item);
       }
       return;
     }
@@ -509,7 +511,7 @@ export function removeLegacySpriteReferences(project: unknown): boolean {
     for (const key of Object.keys(value)) {
       // Tile grids are number arrays. Walking every cell looking for a sprite id
       // made heavy-project load scan millions of numbers for a match that cannot occur.
-      if (key === "lowerTiles" || key === "upperTiles" || key === "lowerTileStacks" || key === "upperTileStacks") continue;
+      if (key === "lowerTiles" || key === "upperTiles" || key === "lowerTileStacks" || key === "upperTileStacks" || key === "relief") continue;
       if ((EXTRA_LAYER_KEYS as readonly string[]).includes(key)) continue;
       const item = value[key];
       if (isLegacySpriteReference(key)) {

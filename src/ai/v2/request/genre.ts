@@ -1,13 +1,4 @@
-// 장르·주제 낱말 — 공포·퍼즐·연애·몬스터 수집·대화 장면, 그리고 어느 세계든 어울리는 요청(모험·무엇이든).
-
-export const HORROR_WORDS = /공포|호러|무서|오싹|귀신|유령|괴물|좀비|저택|폐교|폐병원|병원|추격|쫓아|쫓기|숨어|숨을 곳|옷장|손전등|어둠|비명|깜짝|horror|scary|ghost|haunted/iu;
-
-const PUZZLE_WORDS = /퍼즐|단서|금고|비밀번호|암호|열쇠|잠긴|잠겨|탈출|수수께끼|puzzle|clue|escape|riddle/iu;
-/** 퍼즐 사슬 동사를 실을 글인가 — 단서·자물쇠·잠긴 방·탈출, 그리고 공포(숨기·쫓기에 잠긴 문이 따른다). */
-export const puzzleAsk = (text: string): boolean => HORROR_WORDS.test(text) || PUZZLE_WORDS.test(text);
-
-
-
+// 장르·주제 낱말 — 몬스터 수집·세계 고르기, 그리고 어느 세계든 어울리는 요청(모험·무엇이든).
 
 /** 몬스터 수집 낱말 — 세계 고르기(request/world.ts)만 쓴다(AUDIT 3.6). 지시문 카드는 낱말로 싣지 않는다. */
 export const MONSTER_WORDS = /포켓몬|몬스터 ?수집|monster[- ]?collect|pok[eé]mon|트레이너|체육관|연구소|몬스터 ?센터/iu;

@@ -76,7 +76,16 @@ export async function replayRecording(dir: string, options: { readonly phases?: 
   const ctx = { project: structuredClone(base) as Project };
   const gate = new PiTilesetReferenceGate();
   const scopeGuard = piMapScopeGuard({ mapIds: request.mapIds ?? [], scopeStrict: request.scopeStrict, mapBundleMerge: request.mapBundleMerge });
-  let accepted = snapshotProjectKeepingHeavy(ctx.project);
+  const detachReplayHeavy = (source: Project): Project => {
+    const snap = snapshotProjectKeepingHeavy(source);
+    const assets = snap.assets as Project["assets"] | undefined;
+    return {
+      ...snap,
+      database: structuredClone(snap.database),
+      ...(assets ? { assets: structuredClone(assets) } : {}),
+    };
+  };
+  let accepted = detachReplayHeavy(ctx.project);
   const calls: ReplayedCall[] = [];
   let stoppedAt: number | undefined;
   let publishMs = 0;
@@ -92,8 +101,9 @@ export async function replayRecording(dir: string, options: { readonly phases?: 
       ...(wire.unchangedTilesetIds.length ? { unchangedTilesetIds: wire.unchangedTilesetIds } : {}),
     });
     const merged = restoreCheckpointProject(project, published ?? project, wire.unchangedKeys, wire.unchangedTilesetIds);
-    ctx.project = merged;
-    accepted = snapshotProjectKeepingHeavy(merged);
+    // Detach ctx.project and accepted (including database/assets) from the store-adopted snapshot so in-place replay edits never mutate store state or evade changedProjectKeys/rollback.
+    ctx.project = detachReplayHeavy(merged);
+    accepted = detachReplayHeavy(merged);
     finishSpatialToolAcceptance(ctx.project);
   };
 
@@ -140,7 +150,7 @@ export async function replayRecording(dir: string, options: { readonly phases?: 
         const message = error instanceof Error ? error.message : String(error);
         calls.push({ ...entry, status: "checkpoint-rejected", ok: false, differs: true, note: `체크포인트 발행 거절: ${message}` });
         // 런타임과 같게: 내용 무결성 거절(commit-rejected)은 그 호출만 되돌리고 계속 간다. 그 밖의 거절은 실행 중단.
-        if (/^적용 실패\(commit-rejected\)/u.test(message)) { ctx.project = snapshotProjectKeepingHeavy(accepted); continue; }
+        if (/^적용 실패\(commit-rejected\)/u.test(message)) { ctx.project = detachReplayHeavy(accepted); continue; }
         stoppedAt = call.order;
         break;
       }

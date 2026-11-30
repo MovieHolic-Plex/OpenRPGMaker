@@ -9,6 +9,8 @@ import {
   type InteractivePropEntry,
 } from "@/project/interactiveProps";
 import { uploadedAssetUrl } from "@/project/persistence/assetAccessors";
+import { isFreshBundledTileset } from "@/project/bundledTilesetLazy";
+import { isStoreOwnedEntry } from "@/project/projectClone";
 import bundledSheetCounts from "./bundledSheetCounts.json" with { type: "json" };
 import beodeulCitySheet from "./beodeulCitySheet.json" with { type: "json" };
 import beodeulGroundCatalog from './beodeulGroundCatalog.json' with { type: "json" };
@@ -69,6 +71,7 @@ import {
   LPC_WOODEN_FURNITURE_TILESET_TEXTURE_KEY,
 } from "@/project/defaults/constants";
 import { CHARSET_ASSETS } from "@/assets/charsetCatalog";
+import { actor1PoseSheetsForIndex } from "@/assets/actorPosesCharsets";
 import { vehicleSheet } from "@/project/vehicles";
 import { EASYRPG_PICTURE_ASSETS } from "@/assets/easyrpgRtp";
 import { FARMING_CROP_SPRITE_ASSETS } from "@/assets/farmingSprites";
@@ -859,6 +862,24 @@ function projectBundledTextureKeys(project: Project): Set<string> {
   for (const asset of BUNDLED_EASYRPG_CHARSET_ASSETS) {
     if (strings.has(asset.id) || strings.has(asset.textureKey)) keys.add(asset.textureKey);
   }
+  // Actor1(0~7) 파티 인물을 쓰는 프로젝트는 해당 인물의 런타임 자동 포즈(액션 전투·점프·밀기·빙판 슬라이드) 시트를 함께 적재한다.
+  if (keys.has("tex_easyrpg_charset_actor1")) {
+    const actor1Indices = new Set<number>([0]);
+    for (const actor of project.database.actors ?? []) {
+      const resId = actor.characterResourceId;
+      if (!resId || resId === "easyrpg-charset-actor1" || resId === "tex_easyrpg_charset_actor1") {
+        actor1Indices.add(actor.characterIndex ?? 0);
+      }
+    }
+    for (const idx of actor1Indices) {
+      const sheets = actor1PoseSheetsForIndex(idx);
+      if (!sheets) continue;
+      keys.add(sheets.dailyTextureKey);
+      keys.add(sheets.minigameTextureKey);
+      keys.add(sheets.combatTextureKey);
+      keys.add(sheets.exploreTextureKey);
+    }
+  }
   // 탈것 그림은 system.vehicles 가 있으면 쓴다(id 만 저장하므로 문자열 수집에 안 걸린다).
   for (const vehicle of project.system.vehicles ?? []) keys.add(vehicleSheet(vehicle.id).textureKey);
   // 자동 배선된 작물 그래픽은 프로젝트 문자열에 없다(저장하지 않는다) — 그래서 해석해서 더한다.
@@ -996,13 +1017,44 @@ const BUNDLED_CHIPSET_TEXTURE_KEYS: ReadonlySet<string> = new Set([...BUNDLED_EA
 
 function collectProjectNumbers(value: unknown, out: Set<number>): void {
   if (typeof value === "number") { out.add(value); return; }
-  if (Array.isArray(value)) { for (const item of value) collectProjectNumbers(item, out); return; }
-  if (typeof value !== "object" || value === null) return;
-  for (const child of Object.values(value)) collectProjectNumbers(child, out);
+  if (value === null || typeof value !== "object") return;
+  if (Array.isArray(value)) {
+    for (let i = 0; i < value.length; i += 1) {
+      const item = value[i];
+      if (typeof item === "number") out.add(item);
+      else if (item !== null && typeof item === "object") collectProjectNumbers(item, out);
+    }
+    return;
+  }
+  const record = value as Record<string, unknown>;
+  for (const key in record) {
+    if (!Object.prototype.hasOwnProperty.call(record, key)) continue;
+    const child = record[key];
+    if (typeof child === "number") out.add(child);
+    else if (child !== null && typeof child === "object") collectProjectNumbers(child, out);
+  }
 }
 
-function collectProjectStrings(value: unknown, out: Set<string>): void {
-  collectPlayStrings(value, out, "");
+const MAP_NUMERIC_ONLY_PLAY_KEYS = new Set([
+  "lowerTiles",
+  "upperTiles",
+  "lowerTileStacks",
+  "upperTileStacks",
+  "lowerOverlayTiles",
+  "upperOverlayTiles",
+  "shadowBits",
+]);
+
+const TILESET_NUMERIC_ONLY_PLAY_KEYS = new Set([
+  "passability",
+  "priority",
+  "terrain",
+]);
+
+const tilesetPlayStringCache = new WeakMap<object, readonly string[]>();
+
+function collectProjectStrings(value: unknown, out: Set<string>, parentKey = ""): void {
+  collectPlayStrings(value, out, parentKey);
 }
 
 /**
@@ -1014,26 +1066,55 @@ export function collectPlayReferencedStrings(project: Project): Set<string> {
   collectProjectStrings({ ...project, resourceProfiles: [], tilesets: {} }, strings);
   for (const tileset of Object.values(project.tilesets)) {
     if (!strings.has(tileset.id)) continue;
-    collectProjectStrings(tileset, strings);
+    const immutable = isStoreOwnedEntry(tileset) || Object.isFrozen(tileset) || isFreshBundledTileset(tileset);
+    if (immutable) {
+      let cached = tilesetPlayStringCache.get(tileset);
+      if (!cached) {
+        const local = new Set<string>();
+        collectProjectStrings(tileset, local, "__tileset__");
+        cached = [...local];
+        tilesetPlayStringCache.set(tileset, cached);
+      }
+      for (let i = 0; i < cached.length; i += 1) strings.add(cached[i]!);
+    } else {
+      collectProjectStrings(tileset, strings, "__tileset__");
+    }
   }
   return strings;
 }
 
-function collectPlayStrings(value: unknown, out: Set<string>, key: string): void {
-  // 적·종족 도감의 필드 그림 id. 전투 초상은 전투 DOM 이 그때 받고,
-  // 맵에 깔린 스폰만 fieldSpawnMonsterResourceIds 가 다시 넣는다.
-  if (key === "monsterResourceId" || key === "uploaded") return;
+function collectPlayStrings(value: unknown, out: Set<string>, parentKey: string): void {
   if (typeof value === "string") {
     out.add(value);
     return;
   }
+  if (value === null || typeof value !== "object") return;
   if (Array.isArray(value)) {
-    for (const item of value) collectPlayStrings(item, out, key);
+    for (let i = 0; i < value.length; i += 1) {
+      const item = value[i];
+      if (typeof item === "string") out.add(item);
+      else if (item !== null && typeof item === "object") collectPlayStrings(item, out, "");
+    }
     return;
   }
-  if (typeof value !== "object" || value === null) return;
-  for (const [childKey, child] of Object.entries(value)) {
-    collectPlayStrings(child, out, childKey);
+  const record = value as Record<string, unknown>;
+  const isMapDictionary = parentKey === "maps";
+  for (const childKey in record) {
+    if (!Object.prototype.hasOwnProperty.call(record, childKey)) continue;
+    const child = record[childKey];
+    if (isMapDictionary) {
+      // Keys in project.maps are arbitrary user map IDs (e.g. "terrain", "priority", "uploaded"); never drop a map entry by key name.
+      if (child !== null && typeof child === "object") collectPlayStrings(child, out, "__map__");
+      continue;
+    }
+    if (parentKey === "assets" && childKey === "uploaded") continue;
+    // 적·종족 도감의 필드 그림 id. 전투 초상은 전투 DOM 이 그때 받고,
+    // 맵에 깔린 스폰만 fieldSpawnMonsterResourceIds 가 다시 넣는다.
+    if (childKey === "monsterResourceId" && typeof child === "string") continue;
+    if (parentKey === "__map__" && MAP_NUMERIC_ONLY_PLAY_KEYS.has(childKey) && Array.isArray(child)) continue;
+    if (parentKey === "__tileset__" && TILESET_NUMERIC_ONLY_PLAY_KEYS.has(childKey) && Array.isArray(child)) continue;
+    if (typeof child === "string") out.add(child);
+    else if (child !== null && typeof child === "object") collectPlayStrings(child, out, childKey);
   }
 }
 

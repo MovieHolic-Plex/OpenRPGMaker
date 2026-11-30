@@ -26,7 +26,7 @@ import {
   shouldRearmFirstBuild,
   type FirstBuildViewModel,
 } from "./firstBuildTheater";
-import { createMapThumbnail } from "./mapThumbnail";
+import { createMapThumbnail, mapThumbnailKey } from "./mapThumbnail";
 import { openTestPlayModal } from "./testPlayModal";
 
 export const AI_TEAM_WING_STATE_EVENT = "oprn:ai-team-wing-state";
@@ -225,6 +225,7 @@ export function mountAiTeamWing(
   let lastPillSig = "";
   let lastFocusActive = false;
   let activeClockEl: HTMLElement | null = null;
+  const agentThumbCache = new Map<string, { readonly key: string; readonly node: HTMLElement }>();
 
   const isBoardOwnedByCurrentProject = (board: TeamBoardState | null): boolean => {
     if (!board) return false;
@@ -319,6 +320,7 @@ export function mountAiTeamWing(
 
     if (scope !== projectScope) {
       projectScope = scope;
+      agentThumbCache.clear();
       firstBuildTracked = pending;
       completedFirstBuild = false;
       firstBuildDismissed = false;
@@ -495,17 +497,32 @@ export function mountAiTeamWing(
     ];
 
     if (agent.mapId && mapExists) {
-      const thumb = createMapThumbnail(agent.mapId, {
-        width: THUMB_W,
-        height: THUMB_H,
-        className: "ai-team-wing-thumb-canvas",
-        testId: `ai-team-wing-thumb-${agent.agentId}-${agent.mapId}`,
-      });
+      const mapObj = project.maps[agent.mapId]!;
+      const thumbCacheId = `${agent.agentId}:${agent.mapId}`;
+      const thumbKey = mapThumbnailKey(agent.mapId, mapObj, THUMB_W, THUMB_H);
+      let cachedThumb = agentThumbCache.get(thumbCacheId);
+      if (
+        !cachedThumb
+        || cachedThumb.key !== thumbKey
+        || (cachedThumb.node.dataset.thumbState !== "map" && !cachedThumb.node.isConnected)
+      ) {
+        cachedThumb = {
+          key: thumbKey,
+          node: createMapThumbnail(agent.mapId, {
+            width: THUMB_W,
+            height: THUMB_H,
+            className: "ai-team-wing-thumb-canvas",
+            testId: `ai-team-wing-thumb-${agent.agentId}-${agent.mapId}`,
+            seedFrom: cachedThumb?.node instanceof HTMLCanvasElement ? cachedThumb.node : null,
+          }),
+        };
+        agentThumbCache.set(thumbCacheId, cachedThumb);
+      }
       children.push(
         el("div", {
           class: "ai-team-wing-thumb-wrap",
           children: [
-            thumb,
+            cachedThumb.node,
             el("span", { class: "ai-team-wing-thumb-label", text: `${mapLabel ?? agent.mapId} ↗` }),
           ],
         }),
@@ -1035,6 +1052,7 @@ export function mountAiTeamWing(
     window.clearInterval(clockTimer);
     syncFocusClass(false);
     emitPillState({ active: false, label: "", tone: "idle" });
+    agentThumbCache.clear();
     clearChildren(wing);
     clearChildren(inlineStrip);
     wing.remove();
