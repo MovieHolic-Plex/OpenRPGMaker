@@ -19,7 +19,7 @@ export function readVerbs(c: VerbContext) {
   const { env, session, task, showSpecs, withSpecText } = c;
   const readSpecs: PiToolShape = {
     name: "read_specs", label: "장소 카드 읽기", concurrency: "shared",
-    description: "Read the specs for building places (they are not in your prompt). interior = inns, shops, studies, jails, houses inside (with the interior chipset catalog); village; dungeon (also caves); street (modern Japan/Korea streets and houses); people (NPCs); draw_object. Read the kinds you will build, once, before the first build call of that kind.",
+    description: "Read specs that are not in your prompt. interior = inns, shops, studies, jails, houses inside (with the interior chipset catalog); village; dungeon (also caves); street (modern Japan/Korea streets and houses); people (NPCs); draw_object; scene (two-choice dialogue scene: romance, confession); world_map (overworld concept). Read the kinds you will build, once, before the first build call of that kind.",
     parameters: { type: "object", properties: { names: { type: "array", items: { type: "string", enum: [...READABLE_SPEC_KINDS, "all"] } } }, required: ["names"], additionalProperties: false },
     async execute(_id, params) {
       const asked = ((params as { names?: unknown })?.names ?? []) as unknown[];

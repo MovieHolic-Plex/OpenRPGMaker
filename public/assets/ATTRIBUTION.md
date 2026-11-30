@@ -234,6 +234,8 @@ source expands mechanically to a complete grid, with no shape generation or twee
 - **Wizarding 1–4 EasyRPG RTP 2-head walking sprites remake (2026-11-30):**
   - 30 human characters (`Wizarding1.png`–`Wizarding3.png` slots `#0`–`#7` and `Wizarding4.png` slots `#0`–`#5`, `wz-chr-elder-wandmaker`..`wz-chr-wand-clerk`) remade in authentic RM2000 / EasyRPG RTP 2-head style via `char-gen-v2` (`--style easyrpg`, `doll12`/`full12`, Carbon 4 Medium `gemini-4-carbon`, Stage-1 `verify` + Stage-2 Independent Blind Visual QA 30/30 PASS).
   - Source `.chr.txt` picks archived in `char-gen-v2/catalog/wizarding-easyrpg-30/`; 5 small creature slots (`Wizarding4` `#6–#7`, `Wizarding5` `#0–#2`) preserved intact.
+- **Wizarding 1–5 (35/35) & ScarloxyPeople Batch 2 (29 -> 56/94) paired faces, busts & full-body portraits (2026-11-30):**
+  - 64 characters (`Wizarding1..5` all 35 slots—30 newly remade EasyRPG RTP humans + 5 creatures—and `ScarloxyPeople` Batch 2: `5#2..8#5` & `9#2..4`, 29 slots) with matching 48×48 faces (`generated/faceset/missing-wizarding1.png`–`missing-wizarding3.png`, `missing-scarloxy-people4.png`–`missing-scarloxy-people6.png`), 72px busts, and 144px full-body portraits (`shared/portraits/{wz,sc}-*/{bust,full}-base.png`, 128 PNGs; 24-color palette, `pa=0`), registered via `PAIRED_CHARSET_PORTRAIT_SETS` (99 sets total alongside `FANTASY_PEOPLE_PORTRAIT_SETS` 200).
 
 ### ScarloxyPeople 15–18 Paired 1:1 Facesets & 5-Expression Bust Portraits (2026-11-29)
 

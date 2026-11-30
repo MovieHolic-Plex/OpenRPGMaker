@@ -12,7 +12,7 @@ import { normalizeGameBlueprint } from "@/project/gameBlueprint";
 import { classifyRequest, describeIntent, readRequest, type RequestIntent, type RequestScope } from "@/ai/v2/request/intent";
 import { CONTINUE_WORDS, buildsWholeGame, editOnlyRequest, v2ExtraToolNames, wantsWholeGame } from "@/ai/v2/request/readers";
 import { ROMANCE_SETUP_WORDS } from "@/ai/v2/request/genre";
-import { INTERIOR_WORDS, TERRAIN_WORDS } from "@/ai/v2/request/place";
+import { TERRAIN_WORDS } from "@/ai/v2/request/place";
 import { ONE_ROOM_GAME } from "@/ai/v2/request/scope";
 import { startScreenPrompt } from "@/editor/startScreenPrompt";
 import { restoreEventFromBefore } from "@/ai/v2/story/restoreEvent";
@@ -500,12 +500,6 @@ describe("aiV2TurnMemory", () => {
       it.each([
         ["썸네일 그림 하나 골라 줘", ROMANCE_SETUP_WORDS, false],
         ["썸 타는 사이인 두 사람 이야기", ROMANCE_SETUP_WORDS, true],
-        ["방법을 알려 줘", INTERIOR_WORDS, false],
-        ["가방을 열면 열쇠가 나오게 해 줘", INTERIOR_WORDS, false],
-        ["이 문을 지나면 동굴로 가게 이어 줘", INTERIOR_WORDS, false],
-        ["방 안쪽에 침대 놓아 줘", INTERIOR_WORDS, true],
-        ["방탈출 게임 만들어 줘.", INTERIOR_WORDS, true],
-        ["다락방을 꾸며 줘", INTERIOR_WORDS, true],
         ["건강을 회복하는 샘", TERRAIN_WORDS, false],
         ["강을 건너는 다리를 놓아 줘", TERRAIN_WORDS, true],
         ["한 방에 끝내는 필살기", ONE_ROOM_GAME, false],

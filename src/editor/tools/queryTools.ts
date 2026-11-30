@@ -19,7 +19,7 @@ import { facePresentationForResource } from "@/project/facePresentation";
 import { GHOST_WORDS, jrpgHeroesCharsetHint, PERSON_WORDS, queryNpcGraphics, unmatchedNpcGraphicTerms } from "@/assets/charsetQuery";
 import { findCharsetSemantic } from "@/assets/charsetSemantics";
 import { sharedCharsetRow, sharedCharacterGraphicsCatalog } from "@/project/sharedCharacterFaceResolver";
-import { faceReferenceMetadata, isAuthorableFaceReference } from "@/project/faceReferenceMetadata";
+import { faceReferenceMetadata, isAuthorableFaceReference, withFaceProfileIndex } from "@/project/faceReferenceMetadata";
 import { charsetFrameIndex } from "@/assets/easyrpgRtp";
 import { listDatabaseResourceOptions } from "@/editor/resourceOptions";
 import { searchResources, type ResourceSearchKind, type ResourceSearchResult } from "@/assets/resourceSearch";
@@ -536,59 +536,101 @@ function searchPartyBattlers(project: Project, query: string): Pick<ResourceSear
  * 예전엔 조수가 본 얼굴 목록이 "Actor2 얼굴 4 · EasyRPG" 같은 이름뿐이라 번호로 찍었다(2026-09-28 전수 조사).
  * 업로드·생성 얼굴은 DB 피커와 같은 목록에서 이름·id 로 찾는다.
  */
-function searchFacesets(project: Project, query: string): Pick<ResourceSearchResult, "id" | "label" | "description">[] {
-  const needle = query.trim().toLocaleLowerCase();
-  const browse = needle.length === 0 || needle === "*" || needle === "all" || needle === "전체";
-  const reviewedCharacterGraphics = sharedCharacterGraphicsCatalog();
-  const pairedSprites = new Map<string, string[]>();
-  const pairedNotes = new Map<string, string[]>();
-  for (const row of reviewedCharacterGraphics.mappings) {
-    if (row.status !== "mapped" || !row.faceResourceId) continue;
-    const override = project.charsetLabels?.find(label => label.textureKey === row.textureKey && label.characterIndex === row.characterIndex && label.label.trim());
-    const label = override?.label.trim() ?? findCharsetSemantic(row.textureKey, row.characterIndex)?.label ?? row.label;
-    pairedSprites.set(row.faceResourceId, [...(pairedSprites.get(row.faceResourceId) ?? []), `${row.textureKey}#${row.characterIndex} ${label} (${row.quality})`]);
-    if (row.quality !== "exact") pairedNotes.set(row.faceResourceId, [...(pairedNotes.get(row.faceResourceId) ?? []), row.note]);
+type StaticPortraitSearchRow = {
+  readonly id: string;
+  readonly name: string;
+  readonly description: string;
+  readonly haystack: string;
+  readonly isBase: boolean;
+};
+
+let cachedStaticPortraitRows: StaticPortraitSearchRow[] | null = null;
+function staticSharedPortraitSearchRows(): readonly StaticPortraitSearchRow[] {
+  if (!cachedStaticPortraitRows) {
+    cachedStaticPortraitRows = SHARED_PORTRAIT_ASSETS.map((asset) => {
+      const look = faceLookText(asset.id);
+      const otherExprs = sharedPortraitExpressionsOfSet(asset.setId).filter((expression) => expression !== "base").join("·");
+      const description = `${look ? `${look} ` : ""}${sharedPortraitReferenceNote(asset.setId)} ${asset.mode === "full" ? "전신 — 대사 창 뒤에 크게 선다" : "흉상 — 대사 창 옆 초상"}. 얼굴 바꾸기에 이 id 를 쓰면 이어지는 대사의 emotion(happy·sad·angry·surprised)이 같은 인물의 표정 그림으로 바꾼다. 다른 표정은 끝의 -base 를 ${otherExprs} 로 바꾼다.`;
+      return {
+        id: asset.id,
+        name: asset.name,
+        description,
+        haystack: `${asset.id} ${asset.name} ${look ?? ""} ${asset.mode === "full" ? "전신 full body 초상 portrait" : "흉상 bust 초상 portrait"}`.toLowerCase(),
+        isBase: asset.id.endsWith("-base"),
+      };
+    });
   }
-  const bundled = reviewedCharacterGraphics.faces.filter(face => !project.assets.uploaded?.[face.resourceId] && isAuthorableFaceReference(face.resourceId, project)).map((face) => {
-    const paired = pairedSprites.get(face.resourceId) ?? [];
-    const metadata = faceReferenceMetadata(face.resourceId, face.label, project);
-    const traits = metadata.searchTerms.join(" ");
-    return {
-      id: face.resourceId,
-      label: metadata.name,
-      // 그림 설명(나이·종류·외형)을 맨 앞에 — 설명은 240자에서 잘린다(2026-10-25 J35: 이름표만 보고 노인 얼굴을 「젊은 제페토」에게 줬다).
-      description: `${metadata.description} ${paired.length > 0
-        ? `짝 걷기 그림: ${paired.join(", ")}. ${(pairedNotes.get(face.resourceId) ?? []).join(" ")}`
-        : "짝 걷기 그림 없음 — 걷기 그림과 같은 인물인지 직접 확인하고 쓴다."}`.trim(),
-      haystack: `${face.resourceId} ${metadata.name} ${traits} ${metadata.description} ${paired.join(" ")}`.toLocaleLowerCase(),
-    };
+  return cachedStaticPortraitRows;
+}
+
+function searchFacesets(project: Project, query: string): Pick<ResourceSearchResult, "id" | "label" | "description">[] {
+  return withFaceProfileIndex(project.resourceProfiles, () => {
+    const needle = query.trim().toLowerCase();
+    const browse = needle.length === 0 || needle === "*" || needle === "all" || needle === "전체";
+    const terms = browse ? [] : needle.split(/\s+/).filter(Boolean);
+    const matchesTerms = (haystack: string) => browse || terms.every((term) => haystack.includes(term));
+    const reviewedCharacterGraphics = sharedCharacterGraphicsCatalog();
+    const pairedSprites = new Map<string, string[]>();
+    const pairedNotes = new Map<string, string[]>();
+    for (const row of reviewedCharacterGraphics.mappings) {
+      if (row.status !== "mapped" || !row.faceResourceId) continue;
+      const override = project.charsetLabels?.find(label => label.textureKey === row.textureKey && label.characterIndex === row.characterIndex && label.label.trim());
+      const label = override?.label.trim() ?? findCharsetSemantic(row.textureKey, row.characterIndex)?.label ?? row.label;
+      pairedSprites.set(row.faceResourceId, [...(pairedSprites.get(row.faceResourceId) ?? []), `${row.textureKey}#${row.characterIndex} ${label} (${row.quality})`]);
+      if (row.quality !== "exact") pairedNotes.set(row.faceResourceId, [...(pairedNotes.get(row.faceResourceId) ?? []), row.note]);
+    }
+    const uploaded = project.assets.uploaded;
+    const bundled = reviewedCharacterGraphics.faces.filter(face => !uploaded?.[face.resourceId] && isAuthorableFaceReference(face.resourceId, project)).map((face) => {
+      const paired = pairedSprites.get(face.resourceId) ?? [];
+      const metadata = faceReferenceMetadata(face.resourceId, face.label, project);
+      const traits = metadata.searchTerms.join(" ");
+      return {
+        id: face.resourceId,
+        label: metadata.name,
+        // 그림 설명(나이·종류·외형)을 맨 앞에 — 설명은 240자에서 잘린다(2026-10-25 J35: 이름표만 보고 노인 얼굴을 「젊은 제페토」에게 줬다).
+        description: `${metadata.description} ${paired.length > 0
+          ? `짝 걷기 그림: ${paired.join(", ")}. ${(pairedNotes.get(face.resourceId) ?? []).join(" ")}`
+          : "짝 걷기 그림 없음 — 걷기 그림과 같은 인물인지 직접 확인하고 쓴다."}`.trim(),
+        haystack: `${face.resourceId} ${metadata.name} ${traits} ${metadata.description} ${paired.join(" ")}`.toLowerCase(),
+      };
+    });
+    const bundledIds = new Set(bundled.map((face) => face.id));
+    const others = listDatabaseResourceOptions("faceset", project)
+      .filter((option) => !bundledIds.has(option.id) && (!findSharedPortrait(option.id) || Boolean(uploaded?.[option.id])))
+      .reduce<{ id: string; label: string; description: string; haystack: string }[]>((acc, option) => {
+        const haystack = `${option.id} ${option.name} ${(option.searchTerms ?? []).join(" ")}`.toLowerCase();
+        if (!matchesTerms(haystack)) return acc;
+        acc.push({ id: option.id, label: option.name, description: faceReferenceMetadata(option.id, option.name, project).description || "업로드·생성 얼굴", haystack });
+        return acc;
+      }, []);
+    // 공용 흉상·전신도 전체 둘러보기에 포함한다. 기본 20칸에 얼굴만 차면 조수는 큰 초상을 보지 못한다.
+    const portraits: { id: string; label: string; description: string; haystack: string; isBase: boolean }[] = [];
+    for (const row of staticSharedPortraitSearchRows()) {
+      if (uploaded?.[row.id]) continue;
+      if (!browse && !matchesTerms(row.haystack)) continue;
+      portraits.push({
+        id: row.id,
+        label: faceReferenceMetadata(row.id, row.name, project).name,
+        description: row.description,
+        haystack: row.haystack,
+        isBase: row.isBase,
+      });
+    }
+    const basePortraits = browse ? portraits.filter(asset => asset.isBase) : [];
+    const candidates = browse
+      ? Array.from({ length: Math.max(bundled.length, basePortraits.length) }, (_, i) => [bundled[i], basePortraits[i]])
+        .flat().filter((face): face is (typeof bundled)[number] => face !== undefined).concat(others, portraits.filter(asset => !asset.isBase))
+      : [...bundled, ...others, ...portraits];
+    const seen = new Set<string>();
+    return candidates
+      .filter((face) => matchesTerms(face.haystack))
+      .filter((face) => {
+        if (seen.has(face.id)) return false;
+        seen.add(face.id);
+        return true;
+      })
+      .map(({ haystack: _haystack, ...face }) => ({ id: face.id, label: face.label, description: face.description }));
   });
-  const bundledIds = new Set(bundled.map((face) => face.id));
-  const others = listDatabaseResourceOptions("faceset", project)
-    .filter((option) => !bundledIds.has(option.id) && (!SHARED_PORTRAIT_ASSETS.some(asset => asset.id === option.id) || Boolean(project.assets.uploaded?.[option.id])))
-    .map((option) => ({ id: option.id, label: option.name, description: faceReferenceMetadata(option.id, option.name, project).description || "업로드·생성 얼굴", haystack: `${option.id} ${option.name} ${(option.searchTerms ?? []).join(" ")}`.toLocaleLowerCase() }));
-  // 공용 흉상·전신도 전체 둘러보기에 포함한다. 기본 20칸에 얼굴만 차면 조수는 큰 초상을 보지 못한다.
-  const portraits = SHARED_PORTRAIT_ASSETS.filter(asset => !project.assets.uploaded?.[asset.id]).map((asset) => ({
-    id: asset.id,
-    label: faceReferenceMetadata(asset.id, asset.name, project).name,
-    description: `${faceLookText(asset.id) ? `${faceLookText(asset.id)} ` : ""}${sharedPortraitReferenceNote(asset.setId)} ${asset.mode === "full" ? "전신 — 대사 창 뒤에 크게 선다" : "흉상 — 대사 창 옆 초상"}. 얼굴 바꾸기에 이 id 를 쓰면 이어지는 대사의 emotion(happy·sad·angry·surprised)이 같은 인물의 표정 그림으로 바꾼다. 다른 표정은 끝의 -base 를 ${sharedPortraitExpressionsOfSet(asset.setId).filter((expression) => expression !== "base").join("·")} 로 바꾼다.`,
-    haystack: `${asset.id} ${asset.name} ${faceLookText(asset.id) ?? ""} ${asset.mode === "full" ? "전신 full body 초상 portrait" : "흉상 bust 초상 portrait"}`.toLocaleLowerCase(),
-  }));
-  const basePortraits = portraits.filter(asset => asset.id.endsWith("-base"));
-  const terms = needle.split(/\s+/).filter(Boolean);
-  const candidates = browse
-    ? Array.from({ length: Math.max(bundled.length, basePortraits.length) }, (_, i) => [bundled[i], basePortraits[i]])
-      .flat().filter((face): face is (typeof bundled)[number] => face !== undefined).concat(others, portraits.filter(asset => !asset.id.endsWith("-base")))
-    : [...bundled, ...others, ...portraits];
-  const seen = new Set<string>();
-  return candidates
-    .filter((face) => browse || terms.every((term) => face.haystack.includes(term)))
-    .filter((face) => {
-      if (seen.has(face.id)) return false;
-      seen.add(face.id);
-      return true;
-    })
-    .map(({ haystack: _haystack, ...face }) => face);
 }
 
 function faceForNpcGraphic(textureKey: string, characterIndex: number): { readonly resourceId: string; readonly quality: string } | null {

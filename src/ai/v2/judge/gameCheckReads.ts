@@ -1,4 +1,5 @@
 // 게임 내용 검사가 같이 쓰는 읽기 — 이벤트·명령·조건 걷기, 스위치·변수를 읽는 곳과 켜는 곳, 실행 전후로 바뀐 이벤트·음악·효과음·기록.
+import { NO_ASKS, type TodoAsk } from "../todo/types";
 import type { Project } from "@/project/types";
 import { isScriptCommand, scriptCalls, scriptReads, scriptWrites } from "@/project/script/effects";
 
@@ -220,10 +221,12 @@ export interface GameCheck {
   readonly changed: readonly EventRef[];
   readonly cmds: readonly ({ ev: EventRef } & ReturnType<typeof allCommands>[number])[];
   readonly kinds: ReadonlySet<string>;
+  /** 할 일 목록이 선언한 바란 장치(todo check kind:"asked") — 요청 대조 검사는 요청 글 낱말이 아니라 이것만 읽는다. */
+  readonly asked: ReadonlySet<TodoAsk>;
 }
 
-export function gameCheck(before: Project, after: Project, task: string): GameCheck {
+export function gameCheck(before: Project, after: Project, task: string, asked: ReadonlySet<TodoAsk> = NO_ASKS): GameCheck {
   const changed = changedEvents(before, after);
   const cmds = changed.flatMap((ev) => allCommands(ev).map((row) => ({ ev, ...row })));
-  return { before, after, task, changed, cmds, kinds: new Set(cmds.map((r) => String(r.cmd.kind))) };
+  return { before, after, task, changed, cmds, kinds: new Set(cmds.map((r) => String(r.cmd.kind))), asked };
 }

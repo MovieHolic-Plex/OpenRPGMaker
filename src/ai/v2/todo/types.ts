@@ -8,6 +8,18 @@ export type TodoStatus = "pending" | "in_progress" | "completed" | "blocked" | "
 
 export type TodoPlaceKind = "village" | "interior" | "dungeon" | "cave" | "field" | "street";
 
+/**
+ * 요청이 바란 장치 — 모델이 todo 항목에 check:{kind:"asked", what} 로 적는다. 끝맺음 게임 검사(judge/gameAskedChecks · gameStoryChecks ·
+ * storyFlowChecks · requestedFeatures · sideEffectChecks · combatChecks)는 요청 글의 낱말이 아니라 이 선언만 읽는다(2026-11-30 하네스 걷기 §10 4번).
+ * look_change · removal 은 허락이다 — 선언이 없으면 그림 바꾸기·지우기를 «시키지 않은 변경»으로 짚는다. random_encounters 도 같다(선언 없이 켠 조우를 짚는다).
+ */
+export const TODO_ASKS = [
+  "weather", "shake", "flash", "chase_music", "working_shop", "timed_whereabouts", "open_field", "random_encounters", "battle", "ending",
+  "status_effect", "cure", "combo_skill", "clue_lock", "chaser_behavior", "after_step", "flashback", "act_end", "letterbox", "opening",
+  "per_day", "chaser", "darkness", "hiding", "look_change", "removal",
+] as const;
+export type TodoAsk = (typeof TODO_ASKS)[number];
+
 /** 「만들어 달라」 요청으로 쓴 항목이면 true — 이번 턴에 새로 생기거나 바뀐 대상(TodoCheckContext.changed)만 통과로 센다. */
 interface TodoCheckCommon { fresh?: boolean }
 
@@ -31,6 +43,8 @@ type TodoCheckBody =
   | { kind: "layout_review"; map: string }
   /** 번호 자물쇠: 숫자 입력 → 그 변수 == code 분기(맞으면 무엇이 열림), hintAfter 면 틀린 횟수를 세어 그 횟수에 힌트 대사. */
   | { kind: "code_lock"; code: string; hintAfter?: number; on?: string }
+  /** 요청이 바란 장치 선언 — 끝맺음 게임 검사가 그 장치가 실제로 있나 본다(TODO_ASKS). 항목 자체는 판정 없이 통과한다. */
+  | { kind: "asked"; what: TodoAsk }
   | { kind: "none" };
 
 export type TodoCheck = TodoCheckBody & TodoCheckCommon;
@@ -91,6 +105,7 @@ const TODO_CHECK_KINDS = [
   "layout_built",
   "layout_review",
   "code_lock",
+  "asked",
   "none",
 ] as const satisfies readonly TodoCheckKind[];
 
@@ -114,6 +129,7 @@ const TODO_CHECK_REQUIRED: Record<TodoCheckKind, readonly string[]> = {
   layout_built: ["map"],
   layout_review: ["map"],
   code_lock: ["code"],
+  asked: ["what"],
   none: [],
 };
 
@@ -125,13 +141,13 @@ const TODO_CHECK_REQUIRED: Record<TodoCheckKind, readonly string[]> = {
 export const TODO_CHECK_SCHEMA = {
   type: "object",
   description:
-    "How a machine checks that this todo is finished. Required fields per kind: place=name, person=name, talk=who, link=from+to, item=name, present_evidence=item, reachable=target, party_join=name, room_zones=map, room_graph=map, layout_built=map, layout_review=map, code_lock=code. battle, ending, objective and none need no field. If a machine cannot see it, kind=none. Names are the in-game names (any language).",
+    "How a machine checks that this todo is finished. Required fields per kind: place=name, person=name, talk=who, link=from+to, item=name, present_evidence=item, reachable=target, party_join=name, room_zones=map, room_graph=map, layout_built=map, layout_review=map, code_lock=code, asked=what. battle, ending, objective and none need no field. If a machine cannot see it, kind=none. Names are the in-game names (any language).",
   properties: {
     kind: {
       type: "string",
       enum: [...TODO_CHECK_KINDS],
       description:
-        "place=a place (map) with that name exists, person=a person with that name is on a map, talk=that person has dialogue, battle=a battle is triggered (boss=boss battle), link=you can walk from map `from` into map `to`, ending=an ending is reached (map=from that map), item=that item exists (gives=it is actually given), present_evidence=that evidence can be presented, objective=an objective line is set, reachable=target is reachable on foot from the start (or from), party_join=a companion with that name joins the party (a changeParty add in a live event reachable on foot), room_zones=that interior map has min distinct zones, each with its focal part placed and reachable and a reason to go there (person, inspect point, stairs), without rows of the same furniture, layout_built=that interior map still holds the regions and pieces of the spec.layout it was laid from, landmark reachable, layout_review=you looked at that laid interior as a player and sent review_layout rounds (2 by default, an empty patch when nothing is wrong), room_graph=that interior map was built as the room graph you declared (room count, connections, every room reachable, declared stairs and side rooms present, each room's landmark placed and reachable), code_lock=a number lock: a live event asks for a number (inputNumber), the right code opens something (switch, transfer or ending), and with hintAfter the wrong tries are counted and a hint line shows at that count, none=a reviewer checks by eye",
+        "place=a place (map) with that name exists, person=a person with that name is on a map, talk=that person has dialogue, battle=a battle is triggered (boss=boss battle), link=you can walk from map `from` into map `to`, ending=an ending is reached (map=from that map), item=that item exists (gives=it is actually given), present_evidence=that evidence can be presented, objective=an objective line is set, reachable=target is reachable on foot from the start (or from), party_join=a companion with that name joins the party (a changeParty add in a live event reachable on foot), room_zones=that interior map has min distinct zones, each with its focal part placed and reachable and a reason to go there (person, inspect point, stairs), without rows of the same furniture, layout_built=that interior map still holds the regions and pieces of the spec.layout it was laid from, landmark reachable, layout_review=you looked at that laid interior as a player and sent review_layout rounds (2 by default, an empty patch when nothing is wrong), room_graph=that interior map was built as the room graph you declared (room count, connections, every room reachable, declared stairs and side rooms present, each room's landmark placed and reachable), code_lock=a number lock: a live event asks for a number (inputNumber), the right code opens something (switch, transfer or ending), and with hintAfter the wrong tries are counted and a hint line shows at that count, asked=the request asks for a feature (what) — write one per feature the user asked for, none=a reviewer checks by eye",
     },
     name: { type: "string", description: "name for place/person/item; the companion (actor) name for party_join" },
     placeKind: { type: "string", enum: [...TODO_PLACE_KINDS], description: "kind of place (optional)" },
@@ -146,6 +162,7 @@ export const TODO_CHECK_SCHEMA = {
     item: { type: "string", description: "evidence item name for present_evidence" },
     text: { type: "string", description: "word that must appear in the objective line (optional)" },
     target: { type: "string", description: "target for reachable (event, person or map name)" },
+    what: { type: "string", enum: [...TODO_ASKS], description: "asked: a feature the user's request asks for; the finish check verifies it is really in the game. look_change, removal and random_encounters also permit those changes" },
     code: { type: "string", description: "code_lock: the right number (digits)" },
     hintAfter: { type: "number", description: "code_lock: wrong tries before the hint line shows (optional)" },
     on: { type: "string", description: "code_lock: in-game name of the event that holds the lock, e.g. the safe or keypad the request names (optional)" },
@@ -169,6 +186,7 @@ export function parseTodoCheck(raw: unknown): TodoCheck | { error: string } {
   };
   const missing = TODO_CHECK_REQUIRED[k].filter((key) => !str(key));
   if (missing.length) return { error: `check.kind=${k} needs the field(s) ${missing.join(", ")}` };
+  if (k === "asked" && !(TODO_ASKS as readonly string[]).includes(str("what")!)) return { error: `check.what must be one of ${TODO_ASKS.join("|")}` };
   const bool = (key: string): boolean | undefined => (typeof r[key] === "boolean" ? (r[key] as boolean) : undefined);
   const clean = <T extends object>(o: T): T =>
     Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined)) as T;
@@ -211,6 +229,9 @@ export function parseTodoCheck(raw: unknown): TodoCheck | { error: string } {
       const n = typeof r.hintAfter === "number" && Number.isFinite(r.hintAfter) ? Math.max(1, Math.min(9, Math.round(r.hintAfter))) : undefined;
       return clean({ kind: k, code, hintAfter: n, on: str("on") });
     }
+    case "asked": {
+      return { kind: k, what: str("what") as TodoAsk };
+    }
     case "none":
       return { kind: k };
   } })();
@@ -223,3 +244,9 @@ export const modelText = (item: TodoItem): string => item.en ?? item.content;
 
 /** 모델에게 보이는 항목 글을 앞에서 자른다 — 영어 글은 같은 뜻에 글자가 더 들어 상한을 1.8배로 둔다(토큰은 한국어 상한과 비슷하다). */
 export const modelTextCut = (item: TodoItem, max: number): string => modelText(item).slice(0, item.en ? Math.round(max * 1.8) : max);
+
+/** 할 일 목록이 선언한 «바란 장치» — 끝맺음 게임 검사가 요청 글 대신 읽는다. 버린(dropped) 항목은 세지 않는다. */
+export function askedFeatures(items: readonly Pick<TodoItem, "status" | "check">[] | undefined): ReadonlySet<TodoAsk> {
+  return new Set((items ?? []).flatMap((i) => (i.status !== "dropped" && i.check?.kind === "asked" ? [i.check.what] : [])));
+}
+export const NO_ASKS: ReadonlySet<TodoAsk> = new Set();

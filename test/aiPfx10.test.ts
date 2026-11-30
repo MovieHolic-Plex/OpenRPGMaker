@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createBlankProject } from "@/project/defaults";
+import { interiorCatalogCard } from "@/ai/v2/prompt/placeSpecs";
 import { normalizeGameBlueprint } from "@/project/gameBlueprint";
 import type { GameEvent, GameMap, Project } from "@/project/types";
 import { createEmptyToolProject } from "@/editor/tools/emptyProject";
@@ -392,8 +393,8 @@ describe("aiV2PromptBudget", () => {
     });
   });
   describe("place and whole-game requests", () => {
-    it("an interior request carries the interior catalog; a village request does not", () => {
-      expect(shoot("여관 1층 하나 지어 줘", "blank").text).toContain("[Interior catalog —");
+    it("no request word loads the interior catalog — the model reads it with read_specs (AUDIT item 3)", () => {
+      expect(shoot("여관 1층 하나 지어 줘", "blank").text).not.toContain("[Interior catalog —");
       expect(shoot("작은 마을 하나 만들어 줘", "blank").text).not.toContain("[Interior catalog —");
       expect(shoot("이 맵에 상점 주인 한 명 세워 줘.", "blank").text).not.toContain("[Fallen-Star-style jobs");
     });
@@ -414,9 +415,12 @@ describe("aiV2PromptBudget", () => {
       const escape = shoot("방탈출 게임 만들어 줘.", "blank");
       // 2026-11-26 CI: 68,446 — 첫 판 MVP·장르 변주 카드(위 38,024 와 같은 증가)가 이 요청에도 실린다. 상한을 지금 값으로 다시 고정한다.
       expect(escape.chars).toBeLessThanOrEqual(68_446);
+      // 실내 목록은 «방탈출» 낱말로 지시문에 싣지 않는다(AUDIT 3번) — read_specs interior 가 주는 카드로 잰다.
+      expect(escape.text).not.toContain("[Interior catalog —");
+      const catalog = interiorCatalogCard(createBlankProject());
       // 크기 표는 한 줄이 말한다 — 놓는 법 글자가 붙고, 구운 크기(dining 2x1 2x1 f)는 목록에 다시 실리지 않는다.
-      expect(escape.text).toMatch(/sized tables [^\n]*: dining f, [^\n]*sideboard\(1 row\) w\^1/u);
-      expect(escape.text).not.toContain("dining 2x1 2x1");
+      expect(catalog).toMatch(/sized tables [^\n]*: dining f, [^\n]*sideboard\(1 row\) w\^1/u);
+      expect(catalog).not.toContain("dining 2x1 2x1");
     });
 
     it("a place request gets only the game-card lines its words name", () => {

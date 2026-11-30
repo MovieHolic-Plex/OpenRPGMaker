@@ -185,7 +185,37 @@ const MISSING_FACE_NAMES = {
   "missing-scarloxy-people4": [
     "전기 도장 보스", "바위 도장 보스", "에스퍼 도장 보스", "어린이 · 금발 갈래머리",
     "해변 관광객", "박사 · 흰 가운", "학생 · 흰 셔츠 붉은 넥타이(남)", "요리사 · 높은 흰 모자",
-    "레인저 · 초록 챙 모자", "점원 · 청록 캡·앞치마(남)", "점원 · 하늘색 리본·앞치마(여)", "빈 칸",
+    "레인저 · 초록 챙 모자", "점원 · 청록 캡·앞치마(남)", "점원 · 하늘색 리본·앞치마(여)", "행상인 · 갈색 둥근 모자",
+    "수영 선수 · 파란 수영모(남)", "수영 선수 · 분홍 수영모(여)", "뱃사람 · 흰 선원 모자", "인명구조원 · 흰 선캡 붉은 십자",
+  ],
+  "missing-wizarding1": [
+    "노년 지팡이 장인", "지팡이 시험 학생", "마법약 교사", "마법약 학생",
+    "마법약 조교", "그리핀도르 학생", "슬리데린 학생", "래번클로 학생",
+    "후플푸프 학생", "교수", "성 관리인", "사서",
+    "부엉이 우편 담당 학생", "겨울 마법 우편 배달원", "마법약 앞치마 학생", "기어 정비사",
+  ],
+  "missing-wizarding2": [
+    "마차 승차 안내인", "여행 망토 학생", "귀마개 약초학 학생", "온실 담당 교수",
+    "야간 치료사", "붕대 환자", "퀴디치 선수 (그리핀도르)", "퀴디치 선수 (슬리데린)",
+    "퀴디치 선수 (래번클로)", "퀴디치 선수 (후플푸프)", "보트 안내인", "노 젓는 학생",
+    "허니듀크 포장 작업자", "마법 상점 직원", "헛간부엉이 (걷기 시트)", "수리부엉이 (걷기 시트)",
+  ],
+  "missing-wizarding3": [
+    "흰부엉이 (걷기 시트)", "맨드레이크", "초콜릿 개구리", "빈 칸",
+    "빈 칸", "빈 칸", "빈 칸", "빈 칸",
+    "빈 칸", "빈 칸", "빈 칸", "빈 칸",
+    "빈 칸", "빈 칸", "빈 칸", "빈 칸",
+  ],
+  "missing-scarloxy-people5": [
+    "노인 · 흰 머리(남)", "노인 · 회색 머리 보라 숄(여)", "마을 아저씨 · 갈색 납작모자", "마을 아주머니 · 하늘색 머릿수건 앞치마",
+    "마을 소년 · 초록 민소매", "우비 어린이 · 노란 후드", "어린이 · 붉은 리본 분홍 원피스(여)", "점쟁이 · 노란 터번 보라 로브",
+    "땅 도장 보스", "불 도장 보스(검은 코트)", "물 도장 보스(청록 머리)", "격투 도장 보스",
+    "비행 도장 보스", "독 도장 보스", "벌레 도장 보스", "고스트 도장 보스",
+  ],
+  "missing-scarloxy-people6": [
+    "강철 도장 보스", "드래곤 도장 보스", "남학생 · 회색 블레이저 붉은 넥타이", "역무원 · 남색 제복 붉은 띠 모자",
+    "배달원 · 붉은 캡 노란 제복", "빈 칸", "빈 칸", "빈 칸",
+    "빈 칸", "연구소 조수(남) · 회백 가운", "목장 주인 · 카우보이 모자", "사육사 · 노란 두건 갈색 앞치마",
     "빈 칸", "빈 칸", "빈 칸", "빈 칸",
   ],
 };
@@ -227,6 +257,11 @@ const SHEETS = [
   sheet("assets/generated/faceset/missing-heroes1.png", "generated-faceset-missing-heroes1", "missing"),
   sheet("assets/generated/faceset/missing-scarloxy-people3.png", "generated-faceset-missing-scarloxy-people3", "missing"),
   sheet("assets/generated/faceset/missing-scarloxy-people4.png", "generated-faceset-missing-scarloxy-people4", "missing"),
+  sheet("assets/generated/faceset/missing-wizarding1.png", "generated-faceset-missing-wizarding1", "missing"),
+  sheet("assets/generated/faceset/missing-wizarding2.png", "generated-faceset-missing-wizarding2", "missing"),
+  sheet("assets/generated/faceset/missing-wizarding3.png", "generated-faceset-missing-wizarding3", "missing"),
+  sheet("assets/generated/faceset/missing-scarloxy-people5.png", "generated-faceset-missing-scarloxy-people5", "missing"),
+  sheet("assets/generated/faceset/missing-scarloxy-people6.png", "generated-faceset-missing-scarloxy-people6", "missing"),
 ];
 
 function sheet(sheetPath, sheetResourceId, origin) {

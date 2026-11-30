@@ -43,7 +43,7 @@ describe("aiV2BattleDataEmptied", () => {
     it("finds both emptied records in the T4 case", () => {
       const { before, after } = emptied();
       expect(battleDataEmptied(before, after, T4).length).toBe(2);
-      expect(unaskedLines(before, after, T4).some((l) => l.includes("전투 데이터"))).toBe(false);
+      expect(unaskedLines(before, after).some((l) => l.includes("전투 데이터"))).toBe(false);
     });
     it("puts them in the database change report whatever the request says", async () => {
       const { databaseChangeReport } = await import("@/ai/v2/judge/sideEffectChecks");
@@ -272,7 +272,7 @@ describe("aiV2StageWrites", () => {
     it("reports an unrecorded change to an existing actor, and does not block on it", () => {
       const { before, after } = pair();
       after.database.actors[0]!.expCurve = { base: 0, extra: 229, acceleration: 13 };
-      expect(unaskedLines(before, after, TASK)).toEqual([]);
+      expect(unaskedLines(before, after)).toEqual([]);
       expect(databaseChangeReport(before, after).some((line) => line.startsWith("actors:") && line.includes("expCurve"))).toBe(true);
     });
 

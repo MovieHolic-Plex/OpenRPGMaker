@@ -9,7 +9,6 @@ import { analyzeSelectionIntent } from "@/editor/selectionIntentRank";
 import { buildNpcArchetypePrompt, NPC_ARCHETYPES, recommendedNpcArchetypes } from "@/editor/selectionNpcArchetypes";
 import { buildDirectArchetypePrompt, DIRECT_ARCHETYPES, recommendedDirectArchetypes } from "@/editor/selectionDirectArchetypes";
 import { buildEncounterArchetypePrompt, ENCOUNTER_ARCHETYPES, recommendedEncounterArchetypes } from "@/editor/selectionEncounterArchetypes";
-import { asksChaserBehavior } from "@/ai/v2/request/readers";
 import { userText } from "@/ai/v2/request/text";
 import { focusSelectionActionPrompt, renderSelectionActionChips } from "@/editor/selectionActionChips";
 import { AI_CONFIG_STORAGE_KEY, defaultAiConfig } from "@/ai/llmClient";
@@ -302,16 +301,13 @@ describe("renderSelectionActionChips — 컨텍스트 우선순위 HUD & 구역 
   });
 
   // 2026-11-30: 사냥터 명세의 「chase 여부를 설정」이 추격 요청으로 읽혀 «요청은 추격인데 추격자가 없다» 가 났다.
-  it("조우 아키타입의 작업 명세는 의도 메모라 요청 낱말 판정이 읽지 않는다", () => {
+  it("조우 아키타입의 작업 명세는 의도 메모라 사용자 글(userText)에 들지 않는다 — 요청 낱말 추격 판정은 2026-11-30 지웠다", () => {
     const project = createBlankProject();
     const map = project.maps[project.startMapId]!;
     const prompt = buildEncounterArchetypePrompt({ archetypeId: "hunting_ground", project, map, selection: { x: 13, y: 5, width: 6, height: 9 }, zone: null, suggestedCell: null, zoneLabel: "빈 들판", zoneSaved: false });
     expect(prompt).toContain("chase 여부");
     expect(userText(prompt)).toContain("사냥터 무리");
     expect(userText(prompt)).not.toContain("chase 여부");
-    expect(asksChaserBehavior(prompt)).toBe(false);
-    const memo = buildEncounterArchetypePrompt({ archetypeId: "hunting_ground", project, map, selection: { x: 13, y: 5, width: 6, height: 9 }, zone: null, suggestedCell: null, zoneLabel: "빈 들판", zoneSaved: false, userMemo: "플레이어를 보면 쫓아오게" });
-    expect(asksChaserBehavior(memo)).toBe(true);
   });
 
   it("모든 드래그 아키타입의 권장 도구는 실제 레지스트리/v2 풀에 존재하고 닫힌 생활 도구나 원시 이벤트 명령 이름을 섞지 않는다", () => {
