@@ -1547,6 +1547,10 @@ function drawSize(
 
 const PART_KIND_OPTIONS: readonly { readonly value: StructureKitPartKind; readonly label: string }[] = [
   { value: "entrance", label: "입구" },
+  { value: "interact", label: "조사" },
+  { value: "keeper", label: "점원" },
+  { value: "seat", label: "좌석" },
+  { value: "board", label: "탑승" },
   { value: "window", label: "창문" },
   { value: "sign", label: "간판" },
   { value: "anchor", label: "자리" },
@@ -1555,6 +1559,10 @@ const PART_KIND_OPTIONS: readonly { readonly value: StructureKitPartKind; readon
 /** 팝오버 항목의 글리프. 툴 레일이 이미 쓰는 아이콘 이름만 고른다(없는 이름은 빈 칸이 된다). */
 const PART_KIND_ICONS: Readonly<Record<StructureKitPartKind, string>> = {
   entrance: "link",
+  interact: "pin",
+  keeper: "pin",
+  seat: "pin",
+  board: "link",
   window: "window",
   sign: "title",
   anchor: "pin",

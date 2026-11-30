@@ -51,6 +51,8 @@ export function isFatalFastRegionProblem(p: V2GateProblem): boolean {
   if (f.judge === "play") return true;
   if (f.judge === "game") {
     if (FATAL_FAST_REGION_GAME_IDS.has(f.id)) return true;
+    if (f.id === "집 실내") return true;
+    if (f.id === "출입구" && f.variant === "off-art") return true;
     if (f.id === "깃발" && (f.variant === "undeclared" || f.variant === "self-switch")) return true;
   }
   return false;

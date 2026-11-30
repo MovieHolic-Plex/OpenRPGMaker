@@ -6,6 +6,36 @@
 
 <!-- releases -->
 
+## 0.482.0 — 2026-11-30
+
+### 주요 변경
+
+- **ai,objects** — pair house builds with interiors, bind transfers to real doors, and unify agent-readable kit semantics (#5584) (`0bce94a`)
+- **editor** — eliminate boot sync XHR, canvas GC, main-thread ImageBitmap, and background digest stalls (Phase 3) (#5620) (`a320b20`)
+
+### 기능
+
+- **ai,objects** — pair house builds with interiors, bind transfers to real doors, and unify agent-readable kit semantics (#5584) (`0bce94a`)
+
+### 성능
+
+- **editor** — eliminate boot sync XHR, canvas GC, main-thread ImageBitmap, and background digest stalls (Phase 3) (#5620) (`a320b20`)
+
+## 0.481.1 — 2026-11-30
+
+### 주요 변경
+
+- **editor** — sync portal warp badges per-frame and add visibility toggle (#5619) (`a6e4380`)
+- **editor,project** — eliminate checkpoint #1 freeze, share digest epoch, pause warmups during AI runs, and cut live DOM churn (#5596) (`7de29b8`)
+
+### 수정
+
+- **editor** — sync portal warp badges per-frame and add visibility toggle (#5619) (`a6e4380`)
+
+### 성능
+
+- **editor,project** — eliminate checkpoint #1 freeze, share digest epoch, pause warmups during AI runs, and cut live DOM churn (#5596) (`7de29b8`)
+
 ## 0.481.0 — 2026-11-30
 
 ### 주요 변경

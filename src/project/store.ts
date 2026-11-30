@@ -32,8 +32,9 @@ import type { SaveResult } from "./persistence/types";
 import type { RemoteProjectTarget } from "./persistence/target";
 import { isSharedDemoProjectId, SHARED_DEMO_PROJECT_ID } from "./sharedDemoProject";
 import { committedEventView, eventWithoutDraft, projectViewWithoutEventDrafts, projectWithoutEventDrafts, projectWithoutEventDraftsSharingSharedDictionaries } from "./eventDrafts";
-import { forgetTrustedSharedEntries, jsonContentDigest, primeSharedEntryDigests, shareContentDigests, sharedEntryDigest, withTrustedSharedEntries } from "./persistence/core/contentDigest";
+import { forgetTrustedSharedEntries, jsonContentDigest, primeSharedEntryDigests, shareContentDigests, sharedEntryDigest, trustSharedProjectEntries, withContentDigestEpoch, withTrustedSharedEntries, type ContentDigestEpoch } from "./persistence/core/contentDigest";
 import { hasPendingDefaultTilesets, pendingDefaultTilesetBuilder } from "./defaults/lazyDefaultTilesets";
+import { isPendingLazyTileset } from "./bundledTilesetLazy";
 import { afterBootSettled } from "@/util/bootSettled";
 import { yieldToIdleSlice, yieldToTask } from "@/util/yieldToTask";
 import { applyCleanedProjection, cloneCommandContainersForMove, projectWithEventRevision, cloneProjectForUpdate, cloneProjectSharingReferenceDocuments, finishProjectUpdate, trustStoreOwnedEntries } from "./projectClone";
@@ -58,7 +59,7 @@ import type { DbPersistenceDisabledReason, PersistenceStatus as DbPersistenceSta
 import { projectRepository } from "./persistence/repository";
 import { isLocalTarget, isRemoteTarget, sameProjectTarget, type ProjectTarget } from "./persistence/target";
 import type { ProjectRepository } from "./persistence/types";
-import { recordManualProjectCommitAfterSave, resetManualProjectCommitBaseline } from "./projectCommitLog";
+import { isAiBackgroundActivityActive, onAiBackgroundActivityIdle, recordManualProjectCommitAfterSave, resetManualProjectCommitBaseline } from "./projectCommitLog";
 import { repairMapTreeOrphans } from "@/project/mapTree";
 import { cloneExtraLayers } from "@/project/mapLayers";
 import type { ReliefCellChange } from "./relief/changes";
@@ -1019,13 +1020,19 @@ class ProjectStore {
       readonly commitHistory?: () => void;
       /** Caller hands ownership of `project` to the store; skip deep-cloning when no live event drafts exist. */
       readonly ownedIncoming?: boolean;
+      /**
+       * Verified content-digest epoch from the caller's synchronous pre-apply scope.
+       * Reused ONLY inside `markLocalMutation`/`onApplied` (before any external observer runs in `emit`)
+       * and ONLY when `removeLegacySpriteReferences` did not mutate `project` in place.
+       */
+      readonly digestEpoch?: ContentDigestEpoch;
     } = {},
   ): Project {
     if (!this.canEditProject()) return this.current;
     if (options.adoptWorkingEvents?.length && hasChangedWorkingEventDraft(this.current, options.adoptWorkingEvents)) return this.current;
     assertCanonicalReplacement(project, this.writeAuthority);
     ensureSwitchVariableSlots(project);
-    removeLegacySpriteReferences(project);
+    const legacyMutated = removeLegacySpriteReferences(project);
     if (options.preserveEventDrafts === false || options.change?.projectSwitch === true) {
       this.contentLineage += 1;
       this.lastPersistenceReceipt = null;
@@ -1066,7 +1073,17 @@ class ProjectStore {
       ? { scope: "map", mapId: options.renderCells.mapId, cells: options.renderCells.cells, ...annotation }
       : { scope: "project", ...annotation };
     try {
-      this.markLocalMutation(descriptor, options.onApplied);
+      const epoch = options.digestEpoch && !legacyMutated ? options.digestEpoch : undefined;
+      if (epoch) {
+        // ensureSwitchVariableSlots may mutate switches/variables; always re-verify root and those branches.
+        epoch.delete(applied);
+        if (applied.switches) epoch.delete(applied.switches);
+        if (applied.variables) epoch.delete(applied.variables);
+        if (applied.maps) epoch.delete(applied.maps);
+        withContentDigestEpoch(() => { this.markLocalMutation(descriptor, options.onApplied); }, epoch);
+      } else {
+        this.markLocalMutation(descriptor, options.onApplied);
+      }
     } finally {
       // The project is already live even if application accounting's observer throws.
       this.emit(descriptor);
@@ -1327,25 +1344,39 @@ class ProjectStore {
     const lineage = this.contentLineage;
     const stale = (): boolean => this.contentLineage !== lineage || this.persistedBaseline !== baseline;
     const yieldForBaselineWarm = (): Promise<void> => yieldToIdleSlice();
+    const staleOrAiBusy = (): boolean => stale() || isAiBackgroundActivityActive();
     const warm = async (): Promise<void> => {
+      if (this.deferredBootNormalization) {
+        await this.whenBootNormalized().catch(() => undefined);
+      }
+      await yieldForBaselineWarm();
       if (stale()) return;
+      if (isAiBackgroundActivityActive()) {
+        onAiBackgroundActivityIdle(() => scheduleIdleWork(() => { void warm(); }));
+        return;
+      }
       // 요약 기억이 아직 없는 타일셋(부팅 정규화를 건너뛴 문서는 로드가 요약을 미룬다 — electronRepository)은 여기서 하나씩 양보하며 먼저 만든다.
       // 한 번에 문서 전체를 요약하면 첫 화면 뒤에 메인 스레드가 7.8s 멈췄다(2026-10-14 실측, 타일셋 379칸 98MB).
       // 번들 타일셋 차이(bundledTilesetDiff.ts)도 하나씩 양보하며 먼저 만든다 — 아래 동기 저장 보기가 한 번에 만들면 약 1s 멈춘다.
-      await primeBundledTilesetDiffViews(this.current, yieldForBaselineWarm, stale);
-      if (baseline !== this.current) await primeBundledTilesetDiffViews(baseline, yieldForBaselineWarm, stale);
+      await primeBundledTilesetDiffViews(this.current, yieldForBaselineWarm, staleOrAiBusy);
       if (stale()) return;
+      if (isAiBackgroundActivityActive()) { onAiBackgroundActivityIdle(() => scheduleIdleWork(() => { void warm(); })); return; }
+      if (baseline !== this.current) await primeBundledTilesetDiffViews(baseline, yieldForBaselineWarm, staleOrAiBusy);
+      if (stale()) return;
+      if (isAiBackgroundActivityActive()) { onAiBackgroundActivityIdle(() => scheduleIdleWork(() => { void warm(); })); return; }
       const wireCurrent = projectWireView(this.current);
-      await primeSharedEntryDigests(wireCurrent, yieldForBaselineWarm, stale);
+      await primeSharedEntryDigests(wireCurrent, yieldForBaselineWarm, staleOrAiBusy);
       if (stale()) return;
+      if (isAiBackgroundActivityActive()) { onAiBackgroundActivityIdle(() => scheduleIdleWork(() => { void warm(); })); return; }
       const wireBaseline = baseline === this.current ? wireCurrent : projectWireView(baseline);
       // 로드 직후 정규화가 current 의 요약을 이미 만들었다. 복제본인 기준본은 기억이 비어 있어 같은 문서를 처음부터
       // 다시 해시했다(2026-09-28 실측, 팀 참여 창 부팅 4.4s). 기억을 먼저 넘기면 바뀐 가지만 다시 센다 — 기억은 값
       // 대조로만 채택되므로 정규화가 current 를 고친 가지는 그대로 다시 계산된다.
       if (wireBaseline !== wireCurrent) {
         shareContentDigests(wireCurrent, wireBaseline);
-        await primeSharedEntryDigests(wireBaseline, yieldForBaselineWarm, stale);
+        await primeSharedEntryDigests(wireBaseline, yieldForBaselineWarm, staleOrAiBusy);
         if (stale()) return;
+        if (isAiBackgroundActivityActive()) { onAiBackgroundActivityIdle(() => scheduleIdleWork(() => { void warm(); })); return; }
       }
       if (baseline !== this.current) shareContentDigests(this.current, baseline);
       // primeSharedEntryDigests 가 모든 공유 항목(타일셋·업로드 자산)을 양보하며 요약·신뢰한 직후이므로
@@ -1363,7 +1394,9 @@ class ProjectStore {
         const hasPending = hasPendingDefaultTilesets(tilesets);
         for (const id of Object.keys(tilesets)) {
           if (hasPending && pendingDefaultTilesetBuilder(tilesets, id)) continue;
-          sharedEntryDigest(tilesets[id], id);
+          const entry = tilesets[id];
+          if (entry && typeof entry === "object" && isPendingLazyTileset(entry)) continue;
+          sharedEntryDigest(entry, id);
         }
       }
     };
@@ -2078,7 +2111,12 @@ class ProjectStore {
     ];
     const appliedNormalizers = normalizers.filter(([, applied]) => applied).map(([name]) => name);
     const changed = digestChanges ? before !== jsonContentDigest(this.current) : !skipNormalizers && appliedNormalizers.length > 0;
-    if (!skipNormalizers) forgetTrustedSharedEntries();
+    if (!skipNormalizers) {
+      forgetTrustedSharedEntries();
+      // digestChanges 가 방금 신뢰 없이 this.current 전체를 끝까지 대조해 요약을 마쳤으므로 타일셋은 신뢰로 승격한다
+      // (업로드 자산은 아래 repairUploadedFacesetSheets 가 고칠 수 있으므로 타일셋만 신뢰한다).
+      if (digestChanges) trustSharedProjectEntries({ tilesets: this.current.tilesets });
+    }
     // 정규화기가 타일셋 원소를 제자리에서 고쳤을 수 있다 — 그 전에 만든 번들 차이 보기는 버리고 다음 저장 보기에서 다시 만든다.
     if (!skipNormalizers) forgetBundledTilesetDiffViews(this.current);
     // 표식은 변경 판정(요약 대조) 뒤에 새긴다 — 표식 때문에 «정규화기가 손댔다»고 오판하지 않는다.

@@ -754,6 +754,7 @@ export function commitChangeset(draft: Project, baseline?: Project, options: Com
   const lintOptions = {
     ...(options.skipRoundtrip ? { skipRoundtrip: true } : {}),
     ...(options.clusterMapIds ? { clusterMapIds: options.clusterMapIds } : {}),
+    ...(baseline ? { unchangedBaseline: baseline } : {}),
   };
   const issues = projectLint(draft, lintOptions);
   const isBlocking = (issue: LintIssue): boolean => issue.severity === "error" && !issue.code.startsWith("cluster-rule:");

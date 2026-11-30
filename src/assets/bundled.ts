@@ -10,6 +10,7 @@ import {
 } from "@/project/interactiveProps";
 import { uploadedAssetUrl } from "@/project/persistence/assetAccessors";
 import { isFreshBundledTileset } from "@/project/bundledTilesetLazy";
+import { hasPendingDefaultTilesets, pendingDefaultTilesetBuilder } from "@/project/defaults/lazyDefaultTilesets";
 import { isStoreOwnedEntry } from "@/project/projectClone";
 import bundledSheetCounts from "./bundledSheetCounts.json" with { type: "json" };
 import beodeulCitySheet from "./beodeulCitySheet.json" with { type: "json" };
@@ -965,7 +966,14 @@ export function unusedGraftSourceTextureKeysForProject(project: Project): Readon
 export function unusedGraftSourceTextureKeys(project: Project, strings: ReadonlySet<string>): Set<string> {
   const numbers = new Set<number>();
   collectProjectNumbers({ ...project, tilesets: {}, assets: {}, resourceProfiles: [] }, numbers);
-  for (const tileset of Object.values(project.tilesets)) {
+  const hasPending = hasPendingDefaultTilesets(project.tilesets);
+  const referencedTilesets: TilesetDef[] = [];
+  for (const id of Object.keys(project.tilesets)) {
+    if (!strings.has(id)) continue;
+    if (hasPending && pendingDefaultTilesetBuilder(project.tilesets, id)) continue;
+    const tileset = project.tilesets[id];
+    if (!tileset) continue;
+    referencedTilesets.push(tileset);
     for (const strip of tileset.animationStrips ?? []) {
       if (!numbers.has(strip.baseTile)) continue;
       for (let frame = 0; frame < strip.frames; frame += 1) numbers.add(strip.baseTile + frame);
@@ -975,8 +983,7 @@ export function unusedGraftSourceTextureKeys(project: Project, strings: Readonly
   collectProjectStrings({ ...project, resourceProfiles: [], tilesets: {} }, outside);
   const keep = new Set<string>();
   const candidates = new Set<string>();
-  for (const tileset of Object.values(project.tilesets)) {
-    if (!strings.has(tileset.id)) continue;
+  for (const tileset of referencedTilesets) {
     if (tileset.image?.type === "bundled") keep.add(tileset.image.id);
     const grafts = activeTileGrafts(tileset);
     for (const graft of grafts) (numbers.has(graft.targetTile) ? keep : candidates).add(graft.sourceChipset);
@@ -1069,8 +1076,10 @@ function collectProjectStrings(value: unknown, out: Set<string>, parentKey = "")
 export function collectPlayReferencedStrings(project: Project): Set<string> {
   const strings = new Set<string>();
   collectProjectStrings({ ...project, resourceProfiles: [], tilesets: {} }, strings);
-  for (const tileset of Object.values(project.tilesets)) {
-    if (!strings.has(tileset.id)) continue;
+  for (const id of Object.keys(project.tilesets)) {
+    if (!strings.has(id)) continue;
+    const tileset = project.tilesets[id];
+    if (!tileset) continue;
     const immutable = isStoreOwnedEntry(tileset) || Object.isFrozen(tileset) || isFreshBundledTileset(tileset);
     if (immutable) {
       let cached = tilesetPlayStringCache.get(tileset);

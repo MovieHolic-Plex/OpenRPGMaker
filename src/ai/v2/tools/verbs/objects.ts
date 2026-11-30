@@ -11,6 +11,7 @@ import { tileMoveObjects } from "../../place/builders/tileMove";
 import { POINT } from "../placeSchema";
 import { text } from "../support";
 import type { VerbContext } from "../context";
+import { formatNonEntrancePartsNote, type ResolvedKitPart } from "@/project/kitSemantics";
 
 /** createV2Tools 에서 뗀 것 — placeObject · dressBudget · DRESS_ROOM_LIMIT · dressRoomVerb · moveBudget · MOVE_OBJECT_LIMIT · moveObject. (objectVerbs) */
 export function objectVerbs(c: VerbContext) {
@@ -34,7 +35,15 @@ export function objectVerbs(c: VerbContext) {
         const base = { x: first.x + dx, y: first.y + dy };
         const res = run.call("stamp_tileset_object", { mapId: p.mapId, objectId: p.objectId, base });
         tried.push(`(${base.x},${base.y})`);
-        if (res.ok) placed = { ok: true, summary: `${p.objectId} 를 (${base.x},${base.y})에 놓았다${plan && !r ? ` — draw_object 가 미리 정한 자리${plan.how ? `(${plan.how})` : ""}` : ""}${r ? ` — 처음 자리 (${first.x},${first.y})가 막혀 옮겼다` : ""}` };
+        if (res.ok) {
+          const data = res.data as { entrances?: readonly { x: number; y: number; width?: number; front?: { x: number; y: number } }[]; parts?: readonly ResolvedKitPart[] } | undefined;
+          const entrances = data?.entrances ?? [];
+          const doorNote = entrances.length
+            ? ` · 입구 문 ${entrances.map((e) => `(${e.x},${e.y})${(e.width ?? 1) > 1 ? ` 폭${e.width}` : ""}${e.front ? ` [문앞 (${e.front.x},${e.front.y})]` : ""}`).join(" ")} — 들어가게 하려면 실내 맵을 만들고 create_transfer_pair 로 이 문 칸에 잇는다`
+            : "";
+          const partsNote = data?.parts?.length ? formatNonEntrancePartsNote(data.parts) : "";
+          placed = { ok: true, summary: `${p.objectId} 를 (${base.x},${base.y})에 놓았다${plan && !r ? ` — draw_object 가 미리 정한 자리${plan.how ? `(${plan.how})` : ""}` : ""}${r ? ` — 처음 자리 (${first.x},${first.y})가 막혀 옮겼다` : ""}${doorNote}${partsNote}` };
+        }
         else placed = { ok: false, summary: String(res.summary).slice(0, 200) };
       }
       return finishContent(id, "place_object", params, { ok: !!placed?.ok, mapIds: [p.mapId], summary: placed?.ok ? placed.summary : `Not placed: all ${tried.length} spots within 5 cells of (${first.x},${first.y}) are taken or off the map (last: ${placed?.summary ?? ""}). Next call: inspect({"mapId":"${p.mapId}"}) — pick a cell on open ground from its picture and call place_object again with that at.`, warnings: [], missingArt: placed?.ok ? [] : [`${p.objectId} — 놓을 자리가 없다`], calls: [] });
