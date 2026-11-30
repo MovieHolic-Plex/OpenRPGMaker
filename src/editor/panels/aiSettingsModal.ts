@@ -198,6 +198,7 @@ export function renderAiSettingsForm(options: {
         vision: roleSpec,
         writer: roleSpec,
         deep: roleSpec,
+        build: roleSpec,
       },
       modelSelectionOverrides: {
         ...current.modelSelectionOverrides,
@@ -219,7 +220,10 @@ export function renderAiSettingsForm(options: {
     onAccount: () => undefined,
   });
 
+  let disposed = false;
+
   const applyCompatConnection = (endpointId: string, selectedModel: string): void => {
+    if (disposed) return;
     saveEngineChoice(null);
     saveProviderPin(endpointId);
     authSettings.selectProvider(endpointId, { focus: false, notify: false });
@@ -372,6 +376,7 @@ export function renderAiSettingsForm(options: {
   return {
     element: form,
     dispose: () => {
+      disposed = true;
       threeProviders.dispose();
       authSettings.dispose();
       win?.removeEventListener?.(AI_CONFIG_CHANGED_EVENT, syncBehaviorFromConfig);

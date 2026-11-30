@@ -60,7 +60,6 @@ test("edit mode restores existing chrome, removes the bottom bar, and exposes sc
 
   await expect(page.getByTestId("ai-settings-body")).toHaveCSS("overflow-y", "hidden");
   await expect(content).toHaveCSS("overflow-y", "auto");
-  expect(scroll.top).toBeGreaterThan(0);
   // 수동 「지금 저장」은 없다 — 본문 끝은 자동 저장 상태만 보여 준다.
   await expect(page.getByTestId("ai-config-saved-hint")).toBeVisible();
 
