@@ -160,6 +160,7 @@ import { repositionMapLocationLayer } from "@/editor/mapLocationLayer";
 import { repositionRegionChunkOverlay } from "@/editor/regionTask/regionChunkOverlayView";
 import { repositionEventAiQueuePins } from "@/editor/eventAiQueue/eventAiQueueView";
 import { repositionAiMapPresence } from "@/editor/aiMapPresence";
+import { repositionCanvasPortalBadges } from "@/editor/panels/canvasPortalBadges";
 import { commandBarSelectionSlot } from "@/editor/panels/canvasCommandBar";
 import { computeMapViewport } from "@/ai/mapViewportContext";
 import {
@@ -1094,8 +1095,9 @@ export class EditScene extends PhaserRuntime.Scene {
     if (mapId && this.applyAutoFit(mapId, map, area)) return;
     // 무변화 프레임 조기 종료 — 카메라·캔버스·맵 크기가 모두 같으면 기하가 같다는 뜻이다.
     // 게이트 지점(맵 전환·applyCameraZoomOnly)에서 lastNavGeometryKey 를 비워 재동기화를 강제한다.
+    // 화면 픽셀 단위(scroll * zoom * 4)로 비교해 2x~8x 확대 팬에서도 1월드픽셀 미만의 이동이 생략되지 않게 한다.
     const navKey = [
-      Math.round(camera.scrollX), Math.round(camera.scrollY), camera.zoom,
+      Math.round(camera.scrollX * camera.zoom * 4), Math.round(camera.scrollY * camera.zoom * 4), camera.zoom,
       Math.round(area.canvas.x), Math.round(area.canvas.y), Math.round(area.canvas.width), Math.round(area.canvas.height),
       Math.round(area.unoccluded.x - area.canvas.x), Math.round(area.unoccluded.y - area.canvas.y),
       Math.round(area.unoccluded.width), Math.round(area.unoccluded.height),
@@ -3634,8 +3636,10 @@ export class EditScene extends PhaserRuntime.Scene {
       // 팬이 도는 300ms 동안 조수가 도구를 부르면 출발 지점의 화면을 사실로 읽어 버린다.
       if (progress < 1) {
         // 좌표만 다시 쓰는 재배치는 노드를 만들지 않으므로 매 프레임 해도 안전하다 —
-        // 300ms 팬 동안 로케이션 상자가 제자리에 남아 있으면 그 화면이 곧 거짓말이 된다.
+        // 300ms 팬 동안 로케이션 상자·포털 배지가 제자리에 남아 있으면 그 화면이 곧 거짓말이 된다.
+        this.syncNavigationGeometry();
         repositionMapLocationLayer();
+        repositionCanvasPortalBadges();
         this.publishMapViewport();
         return;
       }
@@ -3752,9 +3756,10 @@ export class EditScene extends PhaserRuntime.Scene {
     repositionEventAiQueuePins();
     // 조수 이름표(지도 위 AI 존재감)도 같은 계약이다.
     repositionAiMapPresence();
-    // 로케이션 상자·설계 고스트도 카메라를 따라간다. 같은 계약: 노드는 그대로, 좌표만.
+    // 로케이션 상자·설계 고스트·포털 배지도 카메라를 따라간다. 같은 계약: 노드는 그대로, 좌표만.
     // (인스펙터는 손대지 않는다 — 팬 중에 이름을 입력하고 있을 수 있다.)
     repositionMapLocationLayer();
+    repositionCanvasPortalBadges();
     this.publishMapViewport();
   }
 
