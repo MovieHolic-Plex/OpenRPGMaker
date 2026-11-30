@@ -20,7 +20,7 @@ import { TILE } from "@/project/defaults/constants";
 import { withRetiredEasyRpgTilesets } from "./support/retiredEasyRpgTilesets";
 import { editorState } from "@/editor/editorState";
 import { renderCanvasToolbar } from "@/editor/panels/editorZoomToolbar";
-import { resetCanvasToolPillForTests } from "@/editor/panels/canvasToolPill";
+import { renderCanvasZoomPill, resetCanvasToolPillForTests } from "@/editor/panels/canvasToolPill";
 import { _resetEditorGameSuspensionForTest, configureEditorGameAccessor, isEditorGameSuspended, resumeEditorGame, suspendEditorGame } from "@/editor/panels/editorGameSuspension";
 import { createEditorModalDirtyCloseController, EDITOR_MODAL_DIRTY_DECISION, type EditorModalCloseAttempt, type EditorModalDirtyDecision } from "@/editor/panels/editorModalDirtyState";
 import { equipmentSlotManager } from "@/editor/panels/equipmentSlotManager";
@@ -552,6 +552,11 @@ describe("editorCanvasToolbarBasicZoom", () => {
     renderCanvasToolbar(host);
     return asFake(host);
   }
+  function renderZoom(): FakeElement {
+    const host = document.createElement("div") as unknown as HTMLElement;
+    renderCanvasZoomPill(host);
+    return asFake(host);
+  }
   function ids(fake: FakeElement): string[] {
     return Array.from(fake.children as unknown as FakeElement[], (child) => child.dataset.testid ?? child.className);
   }
@@ -569,7 +574,7 @@ describe("editorCanvasToolbarBasicZoom", () => {
     restoreDom = null;
   });
   describe("canvas tool pill", () => {
-    it("keeps canvas tools, history, zoom and the contextual small task together", () => {
+    it("keeps canvas tools and undo · redo together (zoom lives in the bottom-right pill, small task in ⌘K)", () => {
       const fake = render();
       expect(fake.classList.contains("canvas-tool-pill")).toBe(true);
       expect(ids(fake)).toEqual([
@@ -578,9 +583,11 @@ describe("editorCanvasToolbarBasicZoom", () => {
         "tool-wfc",
         "canvas-tool-pill-divider",
         "canvas-tool-undo",
-        "editor-zoom-group",
-        "small-task-open",
+        "canvas-tool-redo",
       ]);
+      // 방향 C: 작은 일 창은 ⌘K 「조수: 작은 일 맡기기」가 연다 — 알약에는 단추가 없다.
+      expect(fake.querySelector('[data-testid="small-task-open"]')).toBeNull();
+      expect(fake.querySelector('[data-testid="editor-zoom-group"]')).toBeNull();
       for (const gone of [
         "editor-canvas-toolbar-expand",
         "canvas-ai-workbench",
@@ -598,8 +605,25 @@ describe("editorCanvasToolbarBasicZoom", () => {
       }
     });
 
+    it("puts the minimap toggle and − zoom + in the bottom-right pill (direction C)", () => {
+      const fake = renderZoom();
+      expect(fake.classList.contains("canvas-zoom-pill")).toBe(true);
+      expect(ids(fake)).toEqual([
+        "canvas-zoom-minimap",
+        "canvas-tool-pill-divider",
+        "canvas-zoom-out",
+        "editor-zoom-group",
+        "canvas-zoom-in",
+      ]);
+      (fake.querySelector('[data-testid="canvas-zoom-in"]') as FakeElement).click();
+      expect(editorState.get().zoom).toBe(3);
+      (renderZoom().querySelector('[data-testid="canvas-zoom-out"]') as FakeElement).click();
+      expect(editorState.get().zoom).toBe(2);
+      expect(fake.querySelector('[data-testid="canvas-zoom-minimap"]')?.getAttribute("aria-pressed")).toBe("false");
+    });
+
     it("shows zoom as a percentage and keeps every editor-zoom-* level behind it", () => {
-      const fake = render();
+      const fake = renderZoom();
       const stepper = fake.querySelector('[data-testid="editor-zoom-stepper"]');
       expect(stepper?.textContent).toBe("200%");
       for (const z of [0.25, 0.5, 1, 2, 3, 4, 6, 8]) {
@@ -645,7 +669,7 @@ describe("editorCanvasToolbarBasicZoom", () => {
       expect(fake.querySelector('[data-testid="tool-fill"]')).toBeNull();
       expect(fake.querySelector('[data-testid="tool-select"]')).toBeTruthy();
       expect(fake.querySelector('[data-testid="canvas-tool-undo"]')).toBeTruthy();
-      expect(fake.querySelector('[data-testid="editor-zoom-stepper"]')).toBeTruthy();
+      expect(renderZoom().querySelector('[data-testid="editor-zoom-stepper"]')).toBeTruthy();
     });
 
     it("shows only region select on the terrain (relief) tool", () => {

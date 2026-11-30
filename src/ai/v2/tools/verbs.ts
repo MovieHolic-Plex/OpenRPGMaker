@@ -2,24 +2,14 @@
 // 동사마다: 명세 → 결정론 빌더 → 1배 그림 + 기계 검사 → 독립 비평가.
 import { flattenWrapperTool } from "./flatWrapper";
 import type { PiToolShape, PiToolExecResult } from "@/ai/piAgent/toolAdapter";
-import { buildsWholeGame } from "../request/readers";
-import { classifyRequest, readRequest } from "../request/intent";
 import { blueprintProgressNote } from "../story/blueprint";
 import type { PiAssistantV2Env } from "../shared/env";
 import { createGameTools } from "../game";
-import { wantsMusicTools, wantsStoreTools } from "../request/readers";
-import { wantsPuzzle } from "../request/readers";
-import { gameVariation } from "../request/world";
-import { wantsTerrainTools } from "../request/readers";
-import { audioOnly } from "../request/readers";
 import { helpersOn } from "../shared/helpers";
 import { isStoreCardRequest } from "@/editor/tools/storeTools";
 import { makeGameOn } from "../story/makeGame";
-import { wantsMakeGame } from "../request/readers";
 import { createDungeonPartsVerb } from "../place/dungeonParts";
 import { V2Session } from "../turn/session";
-import { wantsEndingScene } from "../request/readers";
-import { wantsBossEncounter } from "../request/readers";
 import { text, recorded, PATH_LOW_LEVEL, BLUEPRINT_PROGRESS_VERBS } from "./support";
 import { makeVerbContext } from "./context";
 import { blueprintVerbs } from "./verbs/blueprint";
@@ -41,7 +31,7 @@ import { assignStoreBgmToNewMaps } from "../place/autoStoreBgm";
 
 export function createV2Tools(env: PiAssistantV2Env, session: V2Session): PiToolShape[] {
   const c = makeVerbContext(env, session);
-  const { task, requestWorld } = c;
+  const { task } = c;
   // 사용자가 시드 시작 맵(map_blank_start) 위에서 직접 영역을 드래그해 시킨 턴이면 그 맵을 자리표시로 지우지 않는다.
   const regionOnSeedMap = fastApplyTurn(task, env.ctx.project) && (env.request.currentMapId === SEED_START_MAP_ID || env.request.mapIds.includes(SEED_START_MAP_ID));
   const seedWasStart = env.request.project.startMapId === SEED_START_MAP_ID && !regionOnSeedMap;
@@ -135,15 +125,9 @@ export function createV2Tools(env: PiAssistantV2Env, session: V2Session): PiTool
       return settleSeedStart(await settleFought(tool.name, params, withBgm));
     },
   });
-  // 변주 카드 구조 축이 이름 댄 동사는 요청에 그 낱말이 없어도 싣는다 — 카드가 «author_puzzle_chain 으로 지어라» 하는데 동사가 없으면 따를 수 없다
-  // (2026-11-26 ci-full 45844823105 variationDecks «every tool a structure names exists»: 퍼즐 동사는 «퍼즐» 낱말이 있을 때만 실렸다).
-  const cardTools = new Set(gameVariation(env.ctx.project, env.request.projectKey ? String(env.request.projectKey) : undefined, String(task ?? "")).variation?.structure?.tools ?? []);
-  const cardNames = (name: string): boolean => cardTools.has(name);
-  const canGenerateArt = env.canGenerateImages ?? Boolean(env.generateImage);
-  const openingArtAllowed = canGenerateArt && classifyRequest(String(task ?? ""), env.ctx.project).topics.includes("opening");
-  const verbs = [writeBlueprint, readSpecs, ...(requestWorld() ? [buildWorld] : []), buildBlueprintPathVerb, makePlace, ...(makeGameOn() && wantsMakeGame(String(task ?? "")) ? [makeGame] : []), editPlace, reviewLayout, findPiecesVerb, moveObject, dressRoomVerb, addPeople, addEvent, addScene, ...(wantsBossEncounter(String(task ?? "")) ? [addBossEncounter] : []), ...(wantsEndingScene(String(task ?? "")) ? [addEndingScene] : []), ...(wantsPuzzle(String(task ?? "")) || cardNames("author_puzzle_chain") ? [authorPuzzleChain] : []), sealLockedRoomVerb, setObjectiveVerb, drawObjectVerb, ...(buildsWholeGame(env.ctx.project, String(task ?? "")) || readRequest(String(task ?? "")).art || openingArtAllowed ? [generateArtVerb] : []), placeObject, inspect, roomPartsVerb, createDungeonPartsVerb(env, () => session.places.values(), session.nonce), restoreEvent, ...(helpersOn() ? [askHelpers] : []), askUser]
-    // 음악만 바라는 요청은 맵·이벤트를 쓰는 동사를 싣지 않는다 — 보기·묻기만(2026-10-30 r12: 추격 음악 요청에 상자를 찍었다).
-    .filter((tool) => !audioOnly(String(task ?? "")) || MUSIC_ONLY_VERBS.has(tool.name))
+  // 동사는 이 턴의 선언과 상관없이 다 짓는다 — 선언(declare_turn)은 첫 호출에 오고 도구는 턴 시작에 한 번 지어진다.
+  // 무엇을 처음부터 싣고 무엇을 필요할 때 싣는지는 노출 단계(toolExposure.ts)와 선언 뒤 싣기(turn/declare.ts)가 정한다(하네스 걷기 §10 1번).
+  const verbs = [writeBlueprint, readSpecs, buildWorld, buildBlueprintPathVerb, makePlace, ...(makeGameOn() ? [makeGame] : []), editPlace, reviewLayout, findPiecesVerb, moveObject, dressRoomVerb, addPeople, addEvent, addScene, addBossEncounter, addEndingScene, authorPuzzleChain, sealLockedRoomVerb, setObjectiveVerb, drawObjectVerb, generateArtVerb, placeObject, inspect, roomPartsVerb, createDungeonPartsVerb(env, () => session.places.values(), session.nonce), restoreEvent, ...(helpersOn() ? [askHelpers] : []), askUser]
     .map((tool) => guard(flattenWrapperTool(tool)));
   // 게임 요소(퀘스트·아이템·전투·파티) 요청이면 v1 게임 도구를 덧붙인다 — 기록은 도구 묶음이 env.record 로 직접 남긴다.
   const t = String(task ?? "");
@@ -161,29 +145,11 @@ export function createV2Tools(env: PiAssistantV2Env, session: V2Session): PiTool
   // 설명 걷기·영어 사본·필요할 때 싣기는 노출 단계(toolExposure.ts exposeV2Tools)가 한다 — 처음부터 싣는 도구만 기준으로 걷어야
   // 나중에 싣는 도구를 가리키는 «같은 모양» 표시가 생기지 않는다. 게임 요청은 v2 도구 묶음 전부(v2ToolPool)를 같은 감싸개로 만들어 둔다.
   // 게임 도구 묶음은 요청 글과 프로젝트를 같이 본 기록에서 읽는다(게임 하나를 잇는 «계속» 도 받는다).
-  const intent = classifyRequest(t, env.ctx.project);
-  const gameTools = intent.tools.game;
-  const fastRegion = fastApplyTurn(t, env.ctx.project);
-  const pool = (gameTools || fastRegion) && !audioOnly(t);
-  // 이 요청의 묶음에 없는 v2 도구(끝맺음 관문이 고치는 법으로 이른 것)를 같은 감싸개로 하나 만들어 준다 — 처음 불릴 때 한 번만 묶음 전체를 짓는다.
   let poolTools: Map<string, PiToolShape> | undefined;
   session.repairTool = (name) => (poolTools ??= new Map(createGameTools(gameEnv, t, { pool: true }).map((tool) => [tool.name, afterWrite(escalate(flattenWrapperTool(tool, gameEnv.record)))] as const))).get(name);
-  if (gameTools || fastRegion || wantsMusicTools(t) || wantsTerrainTools(t) || wantsStoreTools(t)) {
-    return [...verbs, ...createGameTools(gameEnv, t, { pool }).map((tool) => afterWrite(escalate(flattenWrapperTool(tool, gameEnv.record))))];
-  }
-  if (intent.scope === "place" && !audioOnly(t)) {
-    const hasBuiltMap = Object.values(env.ctx.project.maps).some((m) => Boolean(m) && !isUntouchedMap(m));
-    const placeObjectTools = createGameTools(gameEnv, t, {
-      onlyNames: hasBuiltMap
-        ? ["list_spatial_designs", "stamp_object", "find_empty_ground", "create_transfer_pair", "set_map_door", "list_map_locations", "build_hand_interior_room", "build_region_place"]
-        : ["list_spatial_designs", "stamp_object", "find_empty_ground"],
-    });
-    return [...verbs, ...placeObjectTools.map((tool) => afterWrite(escalate(flattenWrapperTool(tool, gameEnv.record))))];
-  }
-  return verbs;
+  // v2 도구 묶음 전부를 같은 감싸개로 만들어 둔다 — 선언 전에는 무엇이 필요한지 모른다. 처음부터 싣는 것은 노출 단계가 고른다.
+  return [...verbs, ...createGameTools(gameEnv, t, { pool: true }).map((tool) => afterWrite(escalate(flattenWrapperTool(tool, gameEnv.record))))];
 }
 
 const FOUGHT_COPY_TOOLS: ReadonlySet<string> = new Set(["upsert_enemy", "tune_enemy", "upsert_troop", "simulate_battle"]);
 
-/** 음악만 바라는 요청에 남기는 v2 동사 — 맵 보기·사용자에게 묻기. 곡 걸기는 음악 묶음(set_game_audio)이 한다. */
-const MUSIC_ONLY_VERBS: ReadonlySet<string> = new Set(["inspect", "ask_user"]);

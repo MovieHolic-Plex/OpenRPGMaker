@@ -5,8 +5,10 @@ import { createBlankProject } from "@/project/defaults";
 import { createGameTools } from "@/ai/v2/game";
 import { gameVariation } from "@/ai/v2/request/world";
 import type { PiAssistantV2Env } from "@/ai/v2/shared/env";
+import { wholeGame } from "./support/declare";
 
-const HORROR = "밤의 미술관에 갇힌 아이가 단서를 모아 빠져나가는 공포 게임을 만들어 줘.";
+// 게임 하나인지는 모델의 선언이 정한다(§10 1번).
+const HORROR = wholeGame("밤의 미술관에 갇힌 아이가 단서를 모아 빠져나가는 공포 게임을 만들어 줘.");
 const SEED = createBlankProject();
 
 describe("createGameTools with a variation card", () => {

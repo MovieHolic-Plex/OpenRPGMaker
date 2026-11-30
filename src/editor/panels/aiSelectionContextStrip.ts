@@ -161,7 +161,8 @@ export function mountAiSelectionContextStrip(
   // 남지 않았다(Windows 앱 보고). 열림/접힘은 숨김이 아니라 data-assistant-open 으로만 알린다.
   const syncPillVisibility = (): void => {
     const collapsed = aiPanel.classList.contains("is-collapsed");
-    pill.hidden = false;
+    // 방향 C(2026-11-30): 조수 입구는 아래 한 줄 바의 ✦ 하나다 — 이 알약은 DOM 에만 남는다.
+    pill.hidden = true;
     pill.dataset.assistantOpen = String(!collapsed);
   };
 

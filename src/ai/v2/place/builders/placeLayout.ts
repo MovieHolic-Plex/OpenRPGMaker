@@ -12,7 +12,7 @@ import { createBuildRun } from "../../shared/buildRun";
 import { CONSTRUCTION_TOOLS_V3 } from "@/editor/tools/v3/constructionTools";
 import { SHARED_OBJECT_TOOLS } from "@/editor/tools/sharedObjectTools";
 import { cloneProjectSharingSharedDictionaries } from "@/project/projectClone";
-import { isBlankMap } from "@/editor/tools/mapEmptiness";
+import { blankCurrentMap } from "../placeTarget";
 import { BBOX_DUNGEON_FORMAT, BBOX_DUNGEON_RULES, BBOX_DUNGEON_THEMES, bboxDungeonCatalog, bboxDungeonCatalogText, bboxGraphShape, layBboxDungeon, type BboxDungeonLayout } from "@/editor/dungeonKit/bboxFloor";
 import { composeExactFloor } from "@/editor/dungeonKit/beodeul/compose";
 import { Grid } from "@/editor/dungeonKit/grid";
@@ -67,9 +67,7 @@ export function layoutSession(session: object) {
 function targetMapId(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): string | undefined {
   if (previous?.result.mapIds[0]) return previous.result.mapIds[0];
   if (spec.mapId && run.ctx.project.maps[spec.mapId]?.tilesetId === TS) return spec.mapId;
-  const cur = run.ctx.currentMapId ? run.ctx.project.maps[run.ctx.currentMapId] : undefined;
-  if (cur && cur.tilesetId === TS && isBlankMap(cur)) return cur.id;
-  return undefined;
+  return blankCurrentMap(run, spec, (cur) => cur.tilesetId === TS);
 }
 
 // ── 던전 빌더 ──

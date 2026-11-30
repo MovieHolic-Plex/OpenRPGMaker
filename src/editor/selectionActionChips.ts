@@ -174,6 +174,9 @@ const ICON_TRASH: readonly SvgNodeSpec[] = [
   { tag: "path", attrs: { d: "M5.5 6l.9 11.6A1.5 1.5 0 0 0 7.9 19h6.2a1.5 1.5 0 0 0 1.5-1.4L16.5 6" } },
   { tag: "path", attrs: { d: "M9.5 10v5M12.5 10v5" } },
 ];
+const ICON_REGION: readonly SvgNodeSpec[] = [
+  { tag: "rect", attrs: { x: "4", y: "4", width: "14", height: "14", rx: "2", "stroke-dasharray": "3 2.4" } },
+];
 const ICON_SEND: readonly SvgNodeSpec[] = [
   { tag: "path", attrs: { d: "M11 17.5V5" } },
   { tag: "path", attrs: { d: "M5.5 10.5L11 5l5.5 5.5" } },
@@ -748,10 +751,27 @@ export function renderSelectionActionChips(
   });
   npcPalette.append(npcCatRow, npcGrid, npcSpecBar, npcSpecPreview);
 
+  // 아래 한 줄 바에 꽂혔을 때(방향 C) 입력창 앞에 붙는 「선택한 W×H」 조각.
+  // 누르면 빠른 동작·구역 태그·더 보기·선택 해제 줄이 바 위로 펼쳐진다 — 기능은 그대로다.
+  const sizeChip = el("button", {
+    class: "selection-action-size-chip",
+    attrs: { type: "button", title: "이 영역으로 할 수 있는 일", "aria-expanded": "false" },
+    dataset: { testid: "selection-chip-size" },
+    children: [
+      buildSvgIcon(ICON_REGION),
+      el("span", { text: `선택한 ${Math.max(1, selection.width)}×${Math.max(1, selection.height)}` }),
+    ],
+  }) as HTMLButtonElement;
+  sizeChip.addEventListener("click", (event) => {
+    event.stopPropagation();
+    const open = !bar.classList.contains("is-actions-open");
+    bar.classList.toggle("is-actions-open", open);
+    sizeChip.setAttribute("aria-expanded", String(open));
+  });
   const drawerComposer = el("div", {
     class: "selection-action-drawer-composer",
     dataset: { testid: "selection-chip-composer" },
-    children: [makeAiSparkIcon(), prompt, send],
+    children: [makeAiSparkIcon(), sizeChip, prompt, send],
   });
 
   const tagInput = el("input", {

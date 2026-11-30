@@ -191,6 +191,8 @@ export const PLACE_SPEC_SCHEMA = {
     entrance: { type: "string", description: "(interior room graph) zones[].id of the room with the south exit — it must be the southernmost room" },
     exits: { type: "array", items: { type: "string", enum: ["south", "north", "east", "west"] } },
     mapId: { type: "string", description: "only to rebuild an existing map in place" },
+    target: { type: "string", enum: ["current", "new"], description: "current: build on the open map if it is empty, resized to fit · new: a new map. Omitted: current when the open map is empty, else new" },
+    mapSize: { type: "object", properties: { w: { type: "integer" }, h: { type: "integer" } }, required: ["w", "h"], description: "map size in cells (outdoor village · street · terrain); interiors and dungeons take theirs from the layout" },
     hints: HINTS_SCHEMA,
     dungeonDesign: DUNGEON_DESIGN_SCHEMA,
     floorDesigns: { type: "array", items: DUNGEON_DESIGN_SCHEMA, description: "(multi-floor dungeon) a design per floor (bottom floor first)" },

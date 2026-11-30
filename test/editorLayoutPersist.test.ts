@@ -149,6 +149,7 @@ function mockEditorDependencies(): void {
     renderCanvasToolbar: (node: HTMLElement) => {
       node.textContent = "zoom";
     },
+    setCanvasZoomPillHost: () => {},
   }));
   vi.doMock("@/editor/panels/mapList", () => ({
     renderMapList: (node: HTMLElement) => {
@@ -156,6 +157,8 @@ function mockEditorDependencies(): void {
     },
     getMapFilterQuery: () => "",
     setMapFilterQuery: () => {},
+    setMapListLead: () => {},
+    LEFT_MAP_SEARCH_TOGGLE_EVENT: "oprn:left-map-search-toggle",
   }));
   vi.doMock("@/editor/panels/testPlayModal", () => ({
     closeTestPlayModal: vi.fn(),

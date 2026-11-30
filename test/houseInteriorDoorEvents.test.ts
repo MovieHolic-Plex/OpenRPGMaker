@@ -4,6 +4,7 @@ import { runTool } from "@/editor/tools/toolRunner";
 import { buildV2SystemPrompt } from "@/ai/v2/prompt/systemPrompt";
 import { createV2Tools } from "@/ai/v2/tools/verbs";
 import { exposeV2Tools } from "@/ai/v2/tools/toolExposure";
+import { clearTurnDeclaration, declareTurn } from "@/ai/v2/request/declaration";
 import { V2Session } from "@/ai/v2/turn/session";
 import { gameContentProblems } from "@/ai/v2/judge/gameChecks";
 import { formatRegionPlaceNote, formatV2RegionNote } from "@/ai/intentDeclaration";
@@ -214,7 +215,7 @@ describe("house interior & proper door transfer events", () => {
     expect(rightTrigger!.pages?.[0]?.priority).toBe("same");
   });
 
-  it("v2 tools expose create_transfer_pair & build_region_place on built maps while keeping blank-start place requests lazy", () => {
+  it("v2 tools expose create_transfer_pair on declared place/region house requests while keeping undeclared blank-start lazy", () => {
     const blank = createBlankProject();
     const built = createBlankProject();
     built.maps[built.startMapId]!.upperTiles[0] = 1;
@@ -230,22 +231,37 @@ describe("house interior & proper door transfer events", () => {
         text: sys.join("\n"),
         chars: sys.reduce((n, b) => n + b.length, 0),
         upFront: exposure.tools.map((t) => t.name),
+        lazy: [...exposure.lazy.keys()],
       };
     };
 
-    const house = shoot(built, "마을에 집 하나 지어 줘");
-    expect(house.upFront).toContain("create_transfer_pair");
-    expect(house.upFront).toContain("build_region_place");
-    expect(house.upFront).toContain("build_hand_interior_room");
+    const houseTask = "마을에 집 하나 지어 줘";
+    declareTurn(houseTask, { scope: "place", topics: ["maps"] });
+    try {
+      const house = shoot(built, houseTask);
+      expect(house.upFront).toContain("create_transfer_pair");
+      expect([...house.upFront, ...house.lazy]).toContain("build_region_place");
+      expect([...house.upFront, ...house.lazy]).toContain("build_hand_interior_room");
+    } finally {
+      clearTurnDeclaration(houseTask);
+    }
 
     const blankPlace = shoot(blank, "촌장 집 맵을 만들어 줘.");
     expect(blankPlace.upFront).not.toContain("create_transfer_pair");
+    expect(blankPlace.lazy).toContain("create_transfer_pair");
+
+    // Fast-apply region turn exposes create_transfer_pair + build_region_place + build_hand_interior_room up front
+    const scope = { mapId: built.startMapId, region: { x: 2, y: 3, width: 10, height: 10 } };
+    const regionTask = `${formatRegionPlaceNote(scope, "여기 집 만들어 줘", "beodeul_city")}\n여기 집 만들어 줘`;
+    const regionShot = shoot(built, regionTask);
+    expect(regionShot.upFront).toContain("create_transfer_pair");
+    expect(regionShot.upFront).toContain("build_region_place");
+    expect(regionShot.upFront).toContain("build_hand_interior_room");
 
     const village = shoot(blank, "작은 마을 하나 만들어 줘");
     expect(village.text).not.toContain("[Interior catalog —");
 
     // Region note supports modern_city & murim_wuxia while keeping jp_city on its own building tools
-    const scope = { mapId: "map_start", region: { x: 2, y: 3, width: 10, height: 10 } };
     expect(formatRegionPlaceNote(scope, "여기 집 만들어 줘", "modern_city")).toContain('kind:"house"');
     expect(formatRegionPlaceNote(scope, "여기 집 만들어 줘", "murim_wuxia")).toContain('kind:"house"');
     expect(formatV2RegionNote(scope, "여기 상점 만들어 줘", "jp_city")).not.toContain("build_region_place");

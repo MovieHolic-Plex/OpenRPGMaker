@@ -6,6 +6,79 @@
 
 <!-- releases -->
 
+## 0.477.1 — 2026-11-30
+
+### 주요 변경
+
+- **editor** — 기물 창 스크롤 튐·빈 썸네일 및 클릭·배치 렉 제거 (#5592) (`36fa9f1`)
+
+### 수정
+
+- **editor** — 기물 창 스크롤 튐·빈 썸네일 및 클릭·배치 렉 제거 (#5592) (`36fa9f1`)
+
+## 0.477.0 — 2026-11-30
+
+### 주요 변경
+
+- **editor** — 방향 C 3/3 — 왼쪽 열 대화를 맵마다 접고 개수·상태 점으로 (#5589) (`134ed5a`)
+
+### 기능
+
+- **editor** — 방향 C 3/3 — 왼쪽 열 대화를 맵마다 접고 개수·상태 점으로 (#5589) (`134ed5a`)
+
+## 0.476.0 — 2026-11-30
+
+### 주요 변경
+
+- **editor** — 방향 C 2/3 — 아래 한 줄 바·조수 입구 하나·진행 줄 (#5572 대체) (#5582) (`da19524`)
+
+### 기능
+
+- **editor** — 방향 C 2/3 — 아래 한 줄 바·조수 입구 하나·진행 줄 (#5572 대체) (#5582) (`da19524`)
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **ai-v2** — judge word tables → data fields (AUDIT item 4 part 2: 6.6–6.10) (#5577) (`4785839`)
+
+### 스타일
+
+- **battle** — switch retro enemy idle to Octopath-style calm breathing (OT-B) (#5585) (`6a73ca8`)
+
+</details>
+
+## 0.475.0 — 2026-11-30
+
+### 주요 변경
+
+- **assets** — complete final 38 ScarloxyPeople paired faces, busts & full portraits (94/94 · 337/337 100%) (#5581) (`2de7452`)
+
+### 기능
+
+- **assets** — complete final 38 ScarloxyPeople paired faces, busts & full portraits (94/94 · 337/337 100%) (#5581) (`2de7452`)
+
+## 0.474.1 — 2026-11-30
+
+### 주요 변경
+
+- **editor** — 영역 드래그 직후 입력창이 먼저 뜨고 초점이 가게 한다 (#5572) (`7b011a7`)
+
+### 수정
+
+- **editor** — 영역 드래그 직후 입력창이 먼저 뜨고 초점이 가게 한다 (#5572) (`7b011a7`)
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **ai-v2** — request-matching gates read todo asked declarations, drop readers.ts word regexes (AUDIT item 4) (#5574) (`3f2e762`)
+- **ai-v2** — prompt cards and region tools stop loading by request words (AUDIT item 3) (#5570) (`2784da3`)
+
+</details>
+
 ## 0.474.0 — 2026-11-30
 
 ### 주요 변경

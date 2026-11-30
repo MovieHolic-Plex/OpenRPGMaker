@@ -744,16 +744,16 @@ html[data-ai-render="off"] {
 .left-column-inspect svg { width: 14px; height: 14px; }
 .left-column-body { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; --left-palette-share: auto; }
 .left-column-body[hidden] { display: none; }
-/* 기본(auto): 맵 트리는 행만큼만 차지하고(길면 42%에서 스크롤), 팔레트가 남은 높이를 채운다.
-   드래그로 나눈 뒤(data-share=fixed)에는 팔레트가 그 비율이고 맵이 나머지를 쓴다.
-   이 파일은 database 층이라 map/left-column.css 의 같은 속성보다 이긴다. */
-.left-column-body > section:first-child { flex: 0 0 auto; max-height: 16%; min-height: 0; overflow: auto; background: transparent; }
-.left-column-body > .map-sidebar-section { flex: 0 1 auto; max-height: 42%; min-height: 48px; overflow: auto; }
+/* 기본(auto): 방향 C(2026-11-30, 시안 mock-C) — 맵 트리(맨 위 「게임 전체」 줄 포함)가 남는 높이를 다 쓰고,
+   팔레트는 아래 22% 띠(최소 148px)다. 드래그로 나눈 뒤(data-share=fixed)에는 팔레트가 그 비율이고 맵이 나머지를 쓴다.
+   이 파일은 database 층이라 map/left-column.css 의 같은 속성보다 이긴다. 첫 칸은 이제 맵 섹션이다. */
+.left-column-body > section:first-child { flex: 1 1 0; max-height: none; min-height: 96px; overflow: auto; background: transparent; }
+.left-column-body > .map-sidebar-section { flex: 1 1 0; max-height: none; min-height: 96px; overflow: auto; }
 .left-column-body:has(> .left-column-split[data-share="fixed"]) > .map-sidebar-section { flex: 1 1 auto; max-height: none; }
 .left-column-body:has(.palette-work-pane.is-event):not(:has(> .left-column-split[data-share="fixed"])) > .map-sidebar-section { flex: 0 1 auto; max-height: 36%; }
 .left-column-body > .ai-chat-sidebar-tools,
 .ai-chat-sidebar.left-column .left-panel.ai-chat-sidebar-tools {
-  flex: 1 1 0; min-height: 148px; max-height: none; justify-content: flex-start;
+  flex: 0 0 22%; min-height: 148px; max-height: none; justify-content: flex-start;
 }
 .left-column-body:has(> .left-column-split[data-share="fixed"]) > .ai-chat-sidebar-tools,
 .left-column-body:has(> .left-column-split[data-share="fixed"]) > .left-panel.ai-chat-sidebar-tools {

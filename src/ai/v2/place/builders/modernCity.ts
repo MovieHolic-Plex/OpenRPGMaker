@@ -10,6 +10,7 @@ import { cityInteriorSeed } from "./cityInteriorSeed";
 import { FACILITY_CATALOG } from "@/editor/handInterior/facilityVenues";
 import { NEIGHBORHOOD_KONBINI } from "@/editor/handInterior/neighborhoodKonbini";
 import { isBlankMap } from "@/editor/tools/mapEmptiness";
+import { blankCurrentMap } from "../placeTarget";
 import { isPassable } from "@/project/collision";
 import { labelWithoutNotes } from "@/project/labelWords";
 import type { Project } from "@/project/types";
@@ -48,9 +49,7 @@ function askedProgram(spec: PlaceSpec): { program?: string; unknown?: string } {
 function targetMap(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): string | undefined {
   if (previous?.result.mapIds[0] && run.ctx.project.maps[previous.result.mapIds[0]]) return previous.result.mapIds[0];
   if (spec.mapId && run.ctx.project.maps[spec.mapId]) return spec.mapId;
-  const cur = run.ctx.currentMapId ? run.ctx.project.maps[run.ctx.currentMapId] : undefined;
-  if (cur && isBlankMap(cur)) return cur.id;
-  return undefined;
+  return blankCurrentMap(run, spec);
 }
 
 /** 거리 맵: 같은 칩셋이면 크기만 맞추고, 빈 다른 칩셋 맵이면 같은 id 로 다시 만든다(옛 바탕 칸이 막힌 칸이 되지 않게). */

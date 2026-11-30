@@ -160,6 +160,7 @@ import { repositionMapLocationLayer } from "@/editor/mapLocationLayer";
 import { repositionRegionChunkOverlay } from "@/editor/regionTask/regionChunkOverlayView";
 import { repositionEventAiQueuePins } from "@/editor/eventAiQueue/eventAiQueueView";
 import { repositionAiMapPresence } from "@/editor/aiMapPresence";
+import { commandBarSelectionSlot } from "@/editor/panels/canvasCommandBar";
 import { computeMapViewport } from "@/ai/mapViewportContext";
 import {
   focusSelectionActionPrompt,
@@ -3996,11 +3997,18 @@ export class EditScene extends PhaserRuntime.Scene {
         this.renderRegionTaskBadge();
         return;
       }
-      popup.classList.add("build-palette-floating");
-      popup.style.left = "0px";
-      popup.style.top = "0px";
-      popup.style.visibility = "hidden";
-      host.append(popup);
+      // 방향 C: 영역 선택 바는 떠 있지 않고 아래 한 줄 바의 입력 칸에 꽂힌다.
+      const dock = kind === "chips" ? commandBarSelectionSlot() : null;
+      if (dock) {
+        popup.classList.add("is-docked");
+        dock.append(popup);
+      } else {
+        popup.classList.add("build-palette-floating");
+        popup.style.left = "0px";
+        popup.style.top = "0px";
+        popup.style.visibility = "hidden";
+        host.append(popup);
+      }
       this.buildPalettePopup = popup;
       this.buildPalettePopupKey = popupKey;
       this.buildPalettePopupSize = null;
@@ -4027,6 +4035,7 @@ export class EditScene extends PhaserRuntime.Scene {
   private positionBuildPaletteOverlay(selection: TileRect): void {
     const popup = this.buildPalettePopup;
     if (!popup) return;
+    if (popup.classList.contains("is-docked")) return;
     const canvas = this.game.canvas;
     const host = canvas.parentElement;
     if (!host) return;
@@ -4159,7 +4168,7 @@ export class EditScene extends PhaserRuntime.Scene {
     if (!geometry) return;
     // 작업 진행 배지(region-task-badge)와 같은 자리를 쓰지 않도록 왼쪽 위 모서리에 붙인다.
     const left = `${Math.round(geometry.canvasLeft - geometry.hostLeft + rect.x)}px`;
-    const top = `${Math.round(geometry.canvasTop - geometry.hostTop + rect.y - 22)}px`;
+    const top = `${Math.round(geometry.canvasTop - geometry.hostTop + rect.y - 25)}px`;
     if (this.regionSizeBadge.style.left !== left) this.regionSizeBadge.style.left = left;
     if (this.regionSizeBadge.style.top !== top) this.regionSizeBadge.style.top = top;
   }

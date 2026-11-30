@@ -45,6 +45,7 @@ import { walkStart } from "../../place/cells";
 import { reachableCells } from "../../judge/eventReach";
 import type { VerbContext } from "../context";
 import { keptPlaceResult } from "../../place/keepMapId";
+import { withPlaceTarget } from "../../place/placeTarget";
 import { assignStoreBgmToNewMaps, type AutoStoreBgmMapHint } from "../../place/autoStoreBgm";
 
 /** createV2Tools 에서 뗀 것 — buildWorldPlaces · buildWorld · makePlace · editPlace · reviewLayout · findPiecesVerb. (placeVerbs) */
@@ -299,6 +300,9 @@ export function placeVerbs(c: VerbContext) {
         session.missingArt.add(`${spec.name}(${spec.type}${spec.style ? `·${spec.style}` : ""}) — 이 종류를 짓는 빌더가 없다`);
         return text({ ok: false, summary: `${spec.type}${spec.style ? `(${spec.style})` : ""} 을 짓는 빌더가 없다. 다른 type 으로 바꾸거나 사용자에게 못 한다고 알린다.` });
       }
+      // 어느 맵·어떤 크기(AUDIT §11, 빌더 공통 한 곳): target new 는 새 맵, current·안 적음은 지금 보는 빈 맵 — 빌더가 place/placeTarget.ts 한 규칙으로 읽는다.
+      // mapSize 는 크기를 스스로 정하는 빌더에 hints.width·height 로 건넨다 — 모델이 hints 에 직접 적은 크기가 먼저다. 그 밖의 빌더는 쓰지 않았다고 알린다.
+      { const placed = withPlaceTarget(spec, builder.id); spec = placed.spec; if (placed.note) keptNote = [keptNote, placed.note].filter(Boolean).join(" "); }
       // 던전·동굴도 조수가 설계한다(방 설계와 같은 원칙): dungeonDesign 없이 오면 장소마다 한 번 되돌려 보낸다. 다시 없이 오면 함수 배치로 짓는다.
       if (builder.id === "dungeon") {
         const sc = screenDungeonSpec(spec, run.ctx.project.maps, session.dungeonBounced);

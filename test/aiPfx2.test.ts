@@ -27,6 +27,7 @@ import { finishStepOnBossVictoryIn } from "@/ai/v2/story/blueprintPathBattles";
 import { MIN_BLUEPRINT_PLACES, MIN_BLUEPRINT_STEPS, thinBlueprintReason } from "@/ai/v2/story/blueprint";
 import { oneProjectGame } from "@/ai/v2/request/readers";
 import { isolateTimers } from "./mergedTeardown";
+import { declared, wholeGame } from "./support/declare";
 
 // 전국·에도의 실내 종류 — 2026-11-12 Haiku 판: 프로젝트가 전국·에도 칩셋을 뽑았는데 그 세계 표에는 바깥 종류 여섯뿐이라
 // «촌장 집» 이 «실내 종류 없음» 으로 거절되고 턴이 질문으로 끝났다. 그림은 있었다(다다미 실내 · 손으로 짠 방 견본 15 · 방 구성 7) — 빠진 것은 선언이었다.
@@ -157,7 +158,7 @@ describe("aiV2SengokuRooms", () => {
   });
   describe("build_places — 전국·에도 게임의 바깥과 방", () => {
     it("바깥 다섯과 방 여섯이 한 칩셋으로 서고, 시작에서 왕복으로 닿고, 방은 제 건물 문에 달린다", async () => {
-      const t = turn("전국시대 일본에서 벌어지는 게임 하나 만들어 줘.", '["project","p1"]', false);
+      const t = turn(wholeGame("전국시대 일본에서 벌어지는 게임 하나 만들어 줘."), '["project","p1"]', false);
       const places = [
         { name: "논두렁 마을", kind: "village" }, { name: "촌장 집", kind: "farmhouse" }, { name: "성 아랫마을", kind: "castle-town" }, { name: "쌀가게 안채", kind: "townhouse" },
         { name: "역참 거리", kind: "inn-street" }, { name: "달맞이 여관", kind: "inn" }, { name: "무가 저택 뜰", kind: "samurai" }, { name: "저택 안채", kind: "samurai-house" },
@@ -445,7 +446,7 @@ describe("aiV2StoryOnPlace", () => {
       const project = createBlankProject();
       const ctx: ToolContext = { project, currentMapId: project.startMapId, assistantRun: true };
       const env: PiAssistantV2Env = {
-        ctx, request: { task: "스팀펑크 증기 도시에서 벌어지는 게임 하나 만들어 줘.", provider: "local-cli:claude", mapIds: [], project, projectKey: '["project","story-on-place"]' } as never,
+        ctx, request: { task: wholeGame("스팀펑크 증기 도시에서 벌어지는 게임 하나 만들어 줘."), provider: "local-cli:claude", mapIds: [], project, projectKey: '["project","story-on-place"]' } as never,
         emit: () => {}, record: () => {},
         sideChat: async () => JSON.stringify({ imagesSeen: 0, axes: {}, score: 7, majors: [] }),
         render: async () => "", checkpoint: async () => {},
@@ -685,7 +686,9 @@ describe("aiV2ThinBlueprint", () => {
       const project = createBlankProject() as Project; const session = new V2Session();
       await write(project, session, args(["작은 방"], 3), "방탈출 게임 만들어 줘");
       expect(project.gameBlueprint?.steps.length).toBe(3);
-      expect(oneProjectGame(project, "방탈출 게임 만들어 줘")).toBe(true);
+      // 방 하나짜리 게임인지는 모델의 선언이 정한다(§10 1번).
+      expect(oneProjectGame(project, "방탈출 게임 만들어 줘")).toBe(false);
+      expect(oneProjectGame(project, declared("방탈출 게임 만들어 줘", { scope: "wholeGame", oneRoom: true }))).toBe(true);
     });
   });
 });
