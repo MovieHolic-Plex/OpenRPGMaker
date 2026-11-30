@@ -189,7 +189,7 @@ function createTodoTool(env: PiAssistantV2Env, store: TodoStore, state: TodoTool
         case "start": {
           const item = target();
           if (!item) { result = notFound(); break; }
-          store.start(item);
+          store.start(item, { resetBlocked: true });
           result = done(`${item.id} in progress`);
           break;
         }

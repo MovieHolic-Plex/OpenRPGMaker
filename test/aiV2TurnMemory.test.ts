@@ -90,10 +90,21 @@ describe("aiV2TurnMemory", () => {
         for (const id of reopened) expect(store.get(id)!.attempts).toBe(0);
       });
 
-      it("a reopened item shows what was tried in the earlier turn", () => {
+      it("a reopened item shows what was tried in the earlier turn and resets retry budget only on explicit restart", () => {
         const store = turnTwo("이어서 smith 다시 해 줘");
-        store.start(store.get("smith")!);   // 모델이 todo start 로 다시 연다
-        expect(continuationPrompt(store)).toContain("already tried in an earlier turn: make_place, edit_place");
+        const smith = store.get("smith")!;
+        // 실패한 done() 호출로 start 가 불려도 기존 시도 수·실패 연속은 초기화되지 않는다.
+        expect(store.done(smith, { pass: false, detail: "아직 없음" })).toBe(false);
+        expect(smith.attempts).toBe(1);
+        expect(store.meta.get("smith")!.failSig).toBe("make_place:x");
+
+        const store2 = turnTwo("이어서 smith 다시 해 줘");
+        const smith2 = store2.get("smith")!;
+        store2.start(smith2, { resetBlocked: true }); // 모델이 todo(op:"start") 로 다시 연다
+        expect(smith2.attempts).toBe(0);
+        expect(store2.meta.get("smith")!.failSig).toBeUndefined();
+        expect(store2.meta.get("smith")!.sigStreak).toBeUndefined();
+        expect(continuationPrompt(store2)).toContain("already tried in an earlier turn: make_place, edit_place");
       });
 
       it("drops reviews of the previous turn's report instead of carrying them", () => {
