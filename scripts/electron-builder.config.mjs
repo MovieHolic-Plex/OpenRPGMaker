@@ -22,7 +22,7 @@ if (AZURE_SIGN && Object.values(AZURE_SIGN).some((value) => !value)) {
   throw new Error("OPRN_WIN_SIGN=azure 인데 OPRN_WIN_PUBLISHER·OPRN_AZURE_SIGN_ENDPOINT·OPRN_AZURE_SIGN_PROFILE·OPRN_AZURE_SIGN_ACCOUNT 중 빈 값이 있다");
 }
 
-const APP_FILES = ["dist/**", "dist-electron/**", "package.json", "scripts/oh-my-pi-worker.ts", "scripts/lib/**", "!node_modules/**"];
+const APP_FILES = ["dist/**", "dist-electron/**", "package.json", "scripts/oh-my-pi-worker.ts", "scripts/lib/**", "tiledata/gen-kits.lock.json", "tiledata/worldmap-kit.lock.json", "!node_modules/**"];
 
 /** @type {import('electron-builder').Configuration} */
 export default {

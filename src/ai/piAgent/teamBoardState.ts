@@ -276,11 +276,16 @@ export function markTeamBoardFailed(state: TeamBoardState, message: string): Tea
   return { ...state, phase: "실패", error: message };
 }
 
-/** 「실패」로 접힌 까닭 — 판의 오류, 없으면 실패한 구성원의 마지막 말. 실패가 아니면 undefined. */
+/** 「실패」로 접힌 까닭 — 판의 오류, 없으면 실패한 구성원이 남긴 마지막 오류(없으면 보고·마지막 줄). 실패가 아니면 undefined. */
 export function teamBoardFailureReason(state: TeamBoardState): string | undefined {
   if (state.phase !== "실패") return undefined;
+  const agentReason = (agent: TeamBoardAgent): string => {
+    // 보고(summary)는 오류 전에 한 말일 수 있다 — assistant 뒤 error 면 summary 는 앞의 답이다. 기록된 오류를 먼저 쓴다.
+    const lastError = [...agent.log].reverse().find((entry) => entry.kind === "error");
+    return (lastError && "text" in lastError ? lastError.text : "") || agent.summary || agent.lastLine;
+  };
   return state.error
-    || state.agents.filter(agent => agent.state === "실패").map(agent => `${agent.roleLabel}: ${agent.summary || agent.lastLine}`).join("\n")
+    || state.agents.filter(agent => agent.state === "실패").map(agent => `${agent.roleLabel}: ${agentReason(agent)}`).join("\n")
     || undefined;
 }
 

@@ -108,6 +108,15 @@ describe("aiTeam", () => {
         expect(activityPhase(team().trace!, "완료", 5000).entries.at(-1)).toMatchObject({ summary: "완료", output: undefined });
       });
 
+      it("names a failed agent's recorded error, not the answer it gave before failing", () => {
+        let state = team();
+        state = reduceTeamBoard(state, { type: "agent_event", agentId: "a", event: { type: "assistant", text: "동쪽 마을을 짓겠습니다." } });
+        state = reduceTeamBoard(state, { type: "agent_event", agentId: "a", event: { type: "error", message: "적용 실패(commit-rejected): troopId 없음" } });
+        const reason = teamBoardFailureReason({ ...state, phase: "실패" });
+        expect(reason).toContain("적용 실패(commit-rejected): troopId 없음");
+        expect(reason).not.toContain("동쪽 마을을 짓겠습니다");
+      });
+
       it("orders overlapping tool receipts by completion time", () => {
         let state = team();
         for (const event of [

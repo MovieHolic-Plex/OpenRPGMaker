@@ -70,4 +70,13 @@ describe("unguardedImportMetaReads", () => {
     ].join("\n");
     expect(unguardedImportMetaReads(bundle).map(({ no, topLevel }) => [no, topLevel])).toEqual([[2, false], [4, true], [9, false]]);
   });
+
+  it("exempts only the reads the check protects, not every read on a guarded line", () => {
+    const flagged = (line: string) => unguardedImportMetaReads(line).length > 0;
+    expect(flagged("  return import_meta.url ? fileURLToPath(import_meta.url) : fileURLToPath(import_meta2.url);")).toBe(true);
+    expect(flagged("  return import_meta2.url ? fileURLToPath(import_meta.url) : null;")).toBe(true);
+    expect(flagged("  return import_meta.url ? fileURLToPath(import_meta.url) : null;")).toBe(false);
+    expect(flagged("  const a = import_meta.url && fileURLToPath(import_meta.url);")).toBe(false);
+    expect(flagged('  const a = typeof import_meta.url === "string" ? fileURLToPath(import_meta.url) : null;')).toBe(false);
+  });
 });
