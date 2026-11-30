@@ -3,6 +3,29 @@ import type { BlendModeName } from "@/project/blendMode";
 import type { ParticlePreset, ShakeDirection } from "@/project/eventCommands/cinematicStaging";
 import type { EasingName } from "@/project/easing";
 import type { EmoteKind } from "@/project/emotes";
+import type {
+  ActionGaugeStyle,
+  DocumentStyle,
+  ImpactFrameFlashColor,
+  ImpactFramePreset,
+  LocationBannerTheme,
+  PushPullDirection,
+  PushPullMode,
+  SpeechBubbleMood,
+} from "@/project/expansionCommands";
+import type {
+  BossIntroTheme,
+  CrisisCountdownMode,
+  CrisisCountdownStyle,
+  InspectHotspotItem,
+  LockPuzzleMode,
+  ProjectileStyle,
+  ScrollBackdropStyle,
+  ToastTone,
+  VisionConeColor,
+  VisionConeMode,
+} from "@/project/expansionCommandsV3";
+import type { FloatingTextTone } from "@/project/floatingText";
 import type { AudioChannel, AudioTrackState } from "@/project/session";
 import type {
   AudioCommandChannel,
@@ -173,6 +196,163 @@ export type StepResult =
   | { kind: "setWeather"; weather: WeatherKind; intensity: number; transitionMs: number }
   | { kind: "showAnimation"; target: ShowAnimationTarget; animationId: string; wait: boolean }
   | { kind: "showEmote"; target: EmoteTarget; emote: EmoteKind; durationMs: number }
+  | {
+      kind: "floatingText";
+      text: string;
+      target: ShowAnimationTarget;
+      tone: FloatingTextTone;
+      durationMs: number;
+      wait: boolean;
+    }
+  | {
+      kind: "inputText";
+      stringVariableId: string;
+      prompt: string;
+      placeholder: string;
+      defaultValue: string;
+      maxLength: number;
+      allowCancel: boolean;
+    }
+  | {
+      kind: "readDocument";
+      title: string;
+      subtitle?: string;
+      style: DocumentStyle;
+      pages: readonly string[];
+    }
+  | {
+      kind: "actionGauge";
+      label: string;
+      durationMs: number;
+      style: ActionGaugeStyle;
+      allowCancel: boolean;
+    }
+  | {
+      kind: "locationBanner";
+      title: string;
+      eyebrow?: string;
+      subtitle?: string;
+      theme: LocationBannerTheme;
+      durationMs: number;
+      wait: boolean;
+    }
+  | {
+      kind: "speechBubble";
+      text: string;
+      target: ShowAnimationTarget;
+      mood: SpeechBubbleMood;
+      durationMs: number;
+      wait: boolean;
+    }
+  | {
+      kind: "pushPullObject";
+      targetEventId: string;
+      mode: PushPullMode;
+      direction: PushPullDirection;
+      steps: number;
+      speed: number;
+      passabilityCheck: boolean;
+      successSwitchId?: string;
+      goalX?: number;
+      goalY?: number;
+      goalSwitchId?: string;
+      wait: boolean;
+    }
+  | {
+      kind: "impactFrame";
+      preset: ImpactFramePreset;
+      hitstopMs: number;
+      flashColor: ImpactFrameFlashColor;
+      shakeIntensity: number;
+      durationMs: number;
+      wait: boolean;
+    }
+  | {
+      kind: "inspectHotspot";
+      title: string;
+      subtitle?: string;
+      hotspots: readonly InspectHotspotItem[];
+      allowCancel: boolean;
+    }
+  | {
+      kind: "combinationLock";
+      prompt: string;
+      mode: LockPuzzleMode;
+      answer: string;
+      allowCancel: boolean;
+    }
+  | {
+      kind: "characterLeap";
+      target: EmoteTarget;
+      dx: number;
+      dy: number;
+      heightPx: number;
+      durationMs: number;
+      passabilityCheck: boolean;
+      dustEffect: boolean;
+      wait: boolean;
+    }
+  | {
+      kind: "throwProjectile";
+      from: EmoteTarget;
+      to: ShowAnimationTarget;
+      style: ProjectileStyle;
+      arcHeightPx: number;
+      durationMs: number;
+      hitSwitchId?: string;
+      wait: boolean;
+    }
+  | {
+      kind: "toastNotification";
+      title: string;
+      subtitle?: string;
+      tone: ToastTone;
+      durationMs: number;
+      wait: boolean;
+    }
+  | {
+      kind: "bossIntroCard";
+      title: string;
+      epithet?: string;
+      subtitle?: string;
+      theme: BossIntroTheme;
+      durationMs: number;
+      wait: boolean;
+    }
+  | {
+      kind: "radialChoiceWheel";
+      prompt?: string;
+      upLabel: string;
+      rightLabel: string;
+      downLabel?: string;
+      leftLabel?: string;
+      allowCancel: boolean;
+    }
+  | {
+      kind: "scrollingText";
+      heading?: string;
+      body: string;
+      backdrop: ScrollBackdropStyle;
+      speedPxPerSec: number;
+      skippable: boolean;
+    }
+  | {
+      kind: "visionCone";
+      targetEventId: string;
+      mode: VisionConeMode;
+      rangeTiles: number;
+      angleDeg: number;
+      color: VisionConeColor;
+      detectedSwitchId?: string;
+    }
+  | {
+      kind: "crisisCountdown";
+      mode: CrisisCountdownMode;
+      label: string;
+      durationSec: number;
+      style: CrisisCountdownStyle;
+      expireSwitchId?: string;
+    }
   | { kind: "playMovie"; resourceId: string; wait: boolean; skippable: boolean }
   | { kind: "flashScreen"; red: number; green: number; blue: number; durationMs: number }
   | { kind: "shakeScreen"; intensity: number; durationMs: number; direction?: ShakeDirection }

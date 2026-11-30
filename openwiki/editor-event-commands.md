@@ -368,6 +368,18 @@ Event command edit dialogs, cutscene/horror/puzzle authoring tools, place_npc/ma
 
 `showEmote` displays one of the 12 `src/project/emotes.ts` icons above the player or an event, then immediately continues. An empty eventId means the executing event. The native picker places it under tab 3 「화면 연출」. The picker/schema/factory, `showEmoteBody` pictorial radio grid, command summary, draft validator and interpreter share that contract. Duration defaults to 1200ms and clamps to 200–10000ms. Invalid named event references warn during authoring; load repair converts removed targets to the current-event sentinel without making the project unloadable. Troop context explicitly reports unsupported.
 
+## 머리 위 문구 표시(`floatingText`) 및 2차 확장 커맨드 8종 (2026-11-30)
+
+- `floatingText`(`src/project/floatingText.ts` · `src/player/playSceneFloatingText.ts`)는 대사창을 열지 않고 주인공·이 이벤트·특정 이벤트·맵 좌표 머리 위에 짧은 팝업 문구(`+1 약초`, `열쇠 필요`, `-10 HP` 등)를 4가지 분위기(`info`/`reward`/`damage`/`heal`)로 띄운다.
+- `src/project/expansionCommands.ts` · `src/player/playSceneExpansionRuntime.ts` · `src/editor/panels/eventEditor/commandBodyExpansion.ts` · `src/editor/panels/eventEditor/commandPreviewExpansion.ts` 가 추가 8종(`setStringVariable`, `inputText`, `readDocument`, `actionGauge`, `locationBanner`, `speechBubble`, `pushPullObject`, `impactFrame`)의 어휘·런타임 표면·편집 폼·실시간 미리보기를 소유한다.
+- 명령 피커 배치: 탭 1 「말하기」(`readDocument`, `speechBubble`), 탭 1 「고르기」(`inputText`, `actionGauge`), 탭 1 「흐름」(`setStringVariable`, `setSelfSwitch`), 탭 3 「화면 연출」(`floatingText`, `locationBanner`, `impactFrame`), 탭 3 「지도」(`setEventGraphicPattern`, `pushPullObject`).
+
+## 3차 확장 이벤트 커맨드 10종 (2026-11-30)
+
+- `src/project/expansionCommandsV3.ts` · `src/player/playSceneExpansionRuntimeV3.ts` · `src/editor/panels/eventEditor/commandBodyExpansionV3.ts` · `src/editor/panels/eventEditor/commandPreviewExpansionV3.ts` 가 추리 조사·물리 액션·연출 HUD 10종(`inspectHotspot`, `combinationLock`, `characterLeap`, `throwProjectile`, `toastNotification`, `bossIntroCard`, `radialChoiceWheel`, `scrollingText`, `visionCone`, `crisisCountdown`)의 직렬화·PlayScene 실행기·편집 폼·실시간 미리보기를 소유한다.
+- 명령 피커 배치: 탭 1 「말하기」(`toastNotification`), 탭 1 「고르기」(`inspectHotspot`, `combinationLock`, `radialChoiceWheel`), 탭 3 「화면 연출」(`bossIntroCard`, `scrollingText`, `crisisCountdown`), 탭 3 「지도」(`characterLeap`, `throwProjectile`, `visionCone`).
+- PlayScene 조작 계약: 대화형 오버레이(`inspectHotspot`, `combinationLock`, `radialChoiceWheel`, `scrollingText`)는 `dataset.playInputOwner = "play-ui"` 로 포인터 차단기를 통과하며 `.play-stage` 논리 320×240 좌표계를 따른다. `visionCone` 과 `crisisCountdown` 은 `postupdate` 리스너로 실시간 감시·카운트다운을 수행한다.
+
 ## 패배·엔딩 저작 (2026-09-22)
 
 DB → 게임 오버에서 클래식/공포/회복 귀환을 고른다. 귀환 지점은 맵과 타일 좌표다.

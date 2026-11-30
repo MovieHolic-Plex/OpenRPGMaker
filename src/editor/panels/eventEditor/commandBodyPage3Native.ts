@@ -47,6 +47,15 @@ import {
   isEmoteKind,
   type EmoteKind,
 } from "@/project/emotes";
+import {
+  clampFloatingTextDurationMs,
+  FLOATING_TEXT_MAX_DURATION_MS,
+  FLOATING_TEXT_MIN_DURATION_MS,
+  FLOATING_TEXT_TONE_LABELS,
+  FLOATING_TEXT_TONES,
+  isFloatingTextTone,
+  type FloatingTextTone,
+} from "@/project/floatingText";
 
 const ANCHOR_SEGMENTS = [
   { value: "player", key: "player", label: "주인공" },
@@ -797,6 +806,171 @@ export function showEmoteBody(
       class: "actor-m2-preview-note",
       text: "대사창을 열지 않고 머리 위에만 잠깐 보여줍니다. 다음 명령을 기다리지 않습니다.",
       dataset: { testid: "show-emote-note" },
+    })
+  );
+  return wrap;
+}
+
+const FLOATING_TEXT_TARGET_SEGMENTS = [
+  { value: "self", key: "self", label: "이 이벤트" },
+  { value: "player", key: "player", label: "주인공" },
+  { value: "event", key: "event", label: "다른 이벤트" },
+  { value: "position", key: "position", label: "좌표" },
+] as const satisfies readonly SegmentOption<"self" | "player" | "event" | "position">[];
+
+const FLOATING_TEXT_TONE_SEGMENTS = FLOATING_TEXT_TONES.map((tone) => ({
+  value: tone,
+  key: tone,
+  label: FLOATING_TEXT_TONE_LABELS[tone],
+})) as readonly SegmentOption<FloatingTextTone>[];
+
+const FLOATING_TEXT_DURATION_PRESETS = [
+  { id: "fast", label: "짧게 0.8초", ms: 800 },
+  { id: "normal", label: "보통 1.2초", ms: 1200 },
+  { id: "slow", label: "길게 2.0초", ms: 2000 },
+] as const;
+
+function floatingTextTargetKind(
+  target: Extract<Command, { kind: "floatingText" }>["target"]
+): "self" | "player" | "event" | "position" {
+  if (target === "player") return "player";
+  if ("eventId" in target) return target.eventId.trim() ? "event" : "self";
+  return "position";
+}
+
+export function floatingTextBody(
+  context: CommandEditContext,
+  cmd: Extract<Command, { kind: "floatingText" }>
+): HTMLElement {
+  const wrap = shell("page3-command-body actor-m2-command-body", "floating-text-command-body");
+  const text = textInput(cmd.text ?? "", "표시할 문구", "floating-text-input");
+  text.placeholder = "예: +1 약초 · 열쇠가 필요합니다 · -10 HP";
+  const toneValue: FloatingTextTone = isFloatingTextTone(cmd.tone) ? cmd.tone : "info";
+  const tone = segmentedSelect({
+    options: FLOATING_TEXT_TONE_SEGMENTS,
+    value: toneValue,
+    testid: "floating-text-tone-select",
+    ariaLabel: "문구 톤",
+  });
+  const target = segmentedSelect({
+    options: FLOATING_TEXT_TARGET_SEGMENTS,
+    value: floatingTextTargetKind(cmd.target),
+    testid: "floating-text-target-select",
+    ariaLabel: "표시 위치",
+  });
+  const eventId = textInput(
+    typeof cmd.target === "object" && "eventId" in cmd.target ? cmd.target.eventId : "",
+    "어느 이벤트",
+    "floating-text-event-id-input"
+  );
+  const posX = numberInput(
+    typeof cmd.target === "object" && "x" in cmd.target ? cmd.target.x : 0,
+    "X 좌표",
+    "floating-text-x-input"
+  );
+  const posY = numberInput(
+    typeof cmd.target === "object" && "y" in cmd.target ? cmd.target.y : 0,
+    "Y 좌표",
+    "floating-text-y-input"
+  );
+  const duration = numberInput(
+    clampFloatingTextDurationMs(cmd.durationMs),
+    `표시 시간(ms, ${FLOATING_TEXT_MIN_DURATION_MS}~${FLOATING_TEXT_MAX_DURATION_MS})`,
+    "floating-text-duration-input"
+  );
+  duration.min = String(FLOATING_TEXT_MIN_DURATION_MS);
+  duration.max = String(FLOATING_TEXT_MAX_DURATION_MS);
+  const wait = segmentedSelect({
+    options: BOOL_SEGMENTS,
+    value: cmd.wait ? "true" : "false",
+    testid: "floating-text-wait-select",
+    ariaLabel: "사라질 때까지 대기",
+  });
+  const presets = el("div", {
+    class: "actor-m2-presets",
+    dataset: { testid: "floating-text-presets" },
+  });
+
+  const eventField = fieldBlock("어느 이벤트", eventId, "floating-text-event-field");
+  const coordRow = el("div", {
+    class: "page3-inline-pair",
+    dataset: { testid: "floating-text-position-fields" },
+    children: [
+      fieldBlock("X 좌표", posX, "floating-text-x-field"),
+      fieldBlock("Y 좌표", posY, "floating-text-y-field"),
+    ],
+  });
+
+  const syncVisibility = () => {
+    const kind = target.select.value;
+    eventField.hidden = kind !== "event";
+    eventField.style.display = eventField.hidden ? "none" : "";
+    coordRow.hidden = kind !== "position";
+    coordRow.style.display = coordRow.hidden ? "none" : "";
+  };
+
+  const commit = () => {
+    const kind = target.select.value;
+    const nextTarget: Extract<Command, { kind: "floatingText" }>["target"] =
+      kind === "player"
+        ? "player"
+        : kind === "position"
+          ? { x: Math.trunc(Number(posX.value) || 0), y: Math.trunc(Number(posY.value) || 0) }
+          : { eventId: kind === "event" ? eventId.value.trim() : "" };
+    const nextTone = isFloatingTextTone(tone.select.value) ? tone.select.value : "info";
+    context.actions.replaceCommand(context.path, {
+      kind: "floatingText",
+      text: text.value,
+      target: nextTarget,
+      tone: nextTone,
+      durationMs: clampFloatingTextDurationMs(Number(duration.value)),
+      ...(wait.select.value === "true" ? { wait: true } : {}),
+    });
+  };
+
+  for (const preset of FLOATING_TEXT_DURATION_PRESETS) {
+    presets.append(
+      el("button", {
+        class: "btn small actor-m2-chip",
+        text: preset.label,
+        attrs: { type: "button" },
+        dataset: { testid: `floating-text-preset-${preset.id}` },
+        on: {
+          click: () => {
+            duration.value = String(preset.ms);
+            commit();
+          },
+        },
+      })
+    );
+  }
+
+  text.addEventListener("input", commit);
+  tone.select.addEventListener("change", commit);
+  target.select.addEventListener("change", () => {
+    syncVisibility();
+    commit();
+  });
+  eventId.addEventListener("change", commit);
+  posX.addEventListener("change", commit);
+  posY.addEventListener("change", commit);
+  duration.addEventListener("change", commit);
+  wait.select.addEventListener("change", commit);
+  syncVisibility();
+
+  wrap.append(
+    fieldBlock("문구", text, "floating-text-body-field"),
+    fieldBlock("분위기·색상", tone.root, "floating-text-tone-field"),
+    fieldBlock("표시 위치", target.root, "floating-text-target-field"),
+    eventField,
+    coordRow,
+    presets,
+    fieldBlock("표시 시간 (ms)", duration, "floating-text-duration-field"),
+    fieldBlock("사라질 때까지 대기", wait.root, "floating-text-wait-field"),
+    el("p", {
+      class: "actor-m2-preview-note",
+      text: "대사창을 열지 않고 필드 머리 위에 문구를 띄웁니다. 채집 보상·잠긴 문 안내·함정 피해에 적합합니다.",
+      dataset: { testid: "floating-text-note" },
     })
   );
   return wrap;

@@ -14,6 +14,7 @@ import { BLEND_MODE_LABELS, BLEND_MODE_NAMES, normalizeBlendMode } from "@/proje
 import { containerFxId, DOOR_OPEN_FX_ID, goldPopupFxId, parseFieldFxId } from "@/project/containerFx";
 import { EASING_LABELS, EASING_NAMES } from "@/project/easing";
 import { EMOTE_LABELS, EMOTE_KINDS, EMOTE_MIN_DURATION_MS, EMOTE_MAX_DURATION_MS } from "@/project/emotes";
+import { FLOATING_TEXT_MAX_DURATION_MS, FLOATING_TEXT_MIN_DURATION_MS, FLOATING_TEXT_TONES, FLOATING_TEXT_TONE_LABELS } from "@/project/floatingText";
 import {
   EventCommandEditError, eventCommandHash, insertEventCommand, updateEventCommand,
 } from "@/project/eventCommands/singleCommandOps";
@@ -85,6 +86,17 @@ const specs = {
       emote: choice(`머리 위 표현. 선택값 순서로 ${EMOTE_KINDS.map(kind => EMOTE_LABELS[kind]).join("·")}.`, EMOTE_KINDS),
       durationMs: integer("표시 시간(밀리초).", EMOTE_MIN_DURATION_MS, EMOTE_MAX_DURATION_MS),
     },
+  },
+  floatingText: {
+    title: "머리 위 문구 표시",
+    fields: {
+      ...tileAnchors,
+      text: text("머리 위에 띄울 짧은 문구(예: +1 약초, 열쇠 필요)."),
+      tone: choice(`문구 분위기·색상. ${FLOATING_TEXT_TONES.map(t => FLOATING_TEXT_TONE_LABELS[t]).join("·")}.`, FLOATING_TEXT_TONES),
+      durationMs: integer("표시 시간(밀리초).", FLOATING_TEXT_MIN_DURATION_MS, FLOATING_TEXT_MAX_DURATION_MS),
+      wait: flag("문구가 사라질 때까지 기다릴지 여부."),
+    },
+    insertRequired: ["text"],
   },
   showPicture: {
     title: "그림 표시",
@@ -189,6 +201,12 @@ function buildCommand(base: StagingCommand, args: Args, map: GameMap, eventId: s
       const at = anchor(map, args, base.target, false);
       if (typeof at === "object" && "x" in at) throw new PrimitiveError("감정 표현을 띄울 인물을 골라 주세요.");
       return { ...base, ...fields, target: at };
+    }
+    case "floatingText": {
+      const { x, y, ...rest } = fields;
+      const next = { ...base, ...rest, target: anchor(map, args, base.target, true) };
+      if (!next.text.trim()) throw new PrimitiveError("표시할 문구를 입력해 주세요.");
+      return next;
     }
     case "showPicture": {
       const { blendMode: requested, pictureId, ...picture } = fields;
@@ -478,6 +496,8 @@ function summaryDetails(ctx: PrimitiveContext, map: GameMap, cmd: StagingCommand
     }
     case "showEmote":
       return `${EMOTE_LABELS[cmd.emote]} · ${targetSummary(cmd.target)}${cmd.durationMs === undefined ? "" : ` · ${cmd.durationMs / 1000}초`}`;
+    case "floatingText":
+      return `${cmd.text.trim()} · ${FLOATING_TEXT_TONE_LABELS[cmd.tone ?? "info"]} · ${targetSummary(cmd.target)}${cmd.durationMs === undefined ? "" : ` · ${cmd.durationMs / 1000}초`}`;
     case "showPicture":
       return [
         referenceName(project, cmd.resourceId, "지정한 그림"),

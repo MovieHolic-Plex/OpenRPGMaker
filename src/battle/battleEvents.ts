@@ -1008,6 +1008,25 @@ export function createBattleEventRuntime(options: BattleEventRuntimeOptions): Ba
       case "addLight":
       case "removeLight":
       case "showEmote":
+      case "floatingText":
+      case "setStringVariable":
+      case "inputText":
+      case "readDocument":
+      case "actionGauge":
+      case "locationBanner":
+      case "speechBubble":
+      case "pushPullObject":
+      case "impactFrame":
+      case "inspectHotspot":
+      case "combinationLock":
+      case "characterLeap":
+      case "throwProjectile":
+      case "toastNotification":
+      case "bossIntroCard":
+      case "radialChoiceWheel":
+      case "scrollingText":
+      case "visionCone":
+      case "crisisCountdown":
       case "setWeather":
       case "addFollower":
       case "removeFollower":

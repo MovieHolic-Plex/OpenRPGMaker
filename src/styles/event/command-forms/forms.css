@@ -696,7 +696,8 @@
 }
 
 .event-command-edit-body .event-command-choice-row {
-  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: center;
+  grid-template-columns: 28px minmax(0, 1fr) auto auto;
 }
 
 .event-command-edit-body .event-command-choice-row-prompt {
@@ -725,8 +726,8 @@
 /* [치명-1/치명-2] auto-fit 그리드는 단순 폼에만 적용한다.
    선택지/레코드/문장/상점/이동경로/숫자입력 등 자체 레이아웃 폼은 제외 — 트랙 폭보다 넓은 자식이
    이웃 위로 겹치거나 듀얼 리스트가 가로로 찢어지던 원인. */
-.event-command-edit-body > div > span,
-.event-command-edit-body > div > div:not(.event-command-choices-inline):not(.event-command-record-form):not(.event-command-text-editor):not(.commerce-command-body):not(.shop-processing-command-body):not(.event-command-edit-summary):not(.event-command-face-editor):not(.move-route-editor):not(.event-command-frame-editor):not(.transfer-command-editor):not(.transfer-command-editor-inline):not(.input-number-command-body):not(.play-audio-command-body):not(.event-command-fork-form):not(.event-condition-form):not(.party-member-command-body):not(.change-equipment-command-body):not(.change-parameters-command-body):not(.actor-m2-command-body):not(.page3-command-body):not(.actor-amount-command-body):not(.rich-command-form):not(.m2-command-body):not(.weighted-branch-command-body) {
+.event-command-edit-body > div > span:not(.rich-command-form):not(.empty-hint):not([hidden]),
+.event-command-edit-body > div > div:not([hidden]):not(.event-command-choices-inline):not(.event-command-record-form):not(.event-command-text-editor):not(.commerce-command-body):not(.shop-processing-command-body):not(.storage-chest-command-body):not(.cream-command-form-head):not(.empty-hint):not(.event-command-edit-summary):not(.event-command-face-editor):not(.move-route-editor):not(.event-command-frame-editor):not(.transfer-command-editor):not(.transfer-command-editor-inline):not(.input-number-command-body):not(.play-audio-command-body):not(.event-command-fork-form):not(.event-condition-form):not(.party-member-command-body):not(.change-equipment-command-body):not(.change-parameters-command-body):not(.actor-m2-command-body):not(.page3-command-body):not(.actor-amount-command-body):not(.rich-command-form):not(.m2-command-body):not(.weighted-branch-command-body) {
   align-items: end;
   display: grid;
   gap: 10px;

@@ -1217,6 +1217,7 @@ function runtimeStateSnapshot(scene: PlaySceneContext): RuntimeStateSnapshot {
     player: { x: scene.tileX, y: scene.tileY },
     switches: scene.session.switches,
     variables: scene.session.variables,
+    stringVariables: scene.session.stringVariables,
     timers: scene.session.timers,
     timerActive: runtimeTimerActivity(scene.runtimeTimers),
     flags: scene.session.flags,

@@ -12,6 +12,28 @@ import { friendshipDeltaEmote } from "@/project/emotes";
 import { showRelationshipPulse } from "@/player/playSceneRelationshipPulse";
 import { showSceneEmote } from "@/player/playSceneEmotes";
 import {
+  playActionGaugeOverlay,
+  playImpactFrame,
+  playInputTextOverlay,
+  playLocationBannerOverlay,
+  playPushPullObject,
+  playReadDocumentOverlay,
+  playSpeechBubble,
+} from "@/player/playSceneExpansionRuntime";
+import {
+  applyCrisisCountdownStep,
+  applyVisionConeStep,
+  playBossIntroOverlay,
+  playCharacterLeap,
+  playCombinationLockOverlay,
+  playInspectHotspotOverlay,
+  playRadialChoiceWheelOverlay,
+  playScrollingTextOverlay,
+  playThrowProjectile,
+  playToastNotificationOverlay,
+} from "@/player/playSceneExpansionRuntimeV3";
+import { showSceneFloatingText } from "@/player/playSceneFloatingText";
+import {
   clearAudioState,
   erasePictureState,
   evalCondition,
@@ -523,7 +545,7 @@ function waitWithCutsceneSkip(ms: number, skipController: CutsceneSkipController
  */
 const SCREEN_UI_STEPS: ReadonlySet<string> = new Set([
   "battleProcessing", "tacticsBattle", "openSaveMenu", "openLoadMenu", "openMenuScreen", "shop", "inn", "teleportMenu",
-  "enterHeroName", "inputNumber", "presentItem", "craftShop", "planSchedule", "playMovie", "quickTimeEvent", "gameOver", "returnToTitle",
+  "enterHeroName", "inputNumber", "inputText", "readDocument", "actionGauge", "presentItem", "craftShop", "planSchedule", "playMovie", "quickTimeEvent", "gameOver", "returnToTitle",
 ]);
 
 async function consumeBlockingStep(
@@ -927,6 +949,135 @@ async function consumeBlockingStep(
         step.emote,
         step.durationMs,
       );
+      return resumeAfterSurface(scene, interpreter);
+    case "floatingText": {
+      const done = showSceneFloatingText(scene, step, currentEventId);
+      if (step.wait) {
+        await Promise.race([done, skipController.waitForSkip()]);
+        const skipped = skipController.takeResult();
+        if (skipped) return skipped;
+      }
+      return resumeAfterSurface(scene, interpreter);
+    }
+    case "inputText": {
+      const ownerSignal = foregroundOwner(scene)?.signal;
+      const result = await playInputTextOverlay(scene, step, ownerSignal);
+      if (!isCurrent()) return { kind: "done" };
+      return interpreter.resume(result.cancelled ? undefined : result.value);
+    }
+    case "readDocument": {
+      const ownerSignal = foregroundOwner(scene)?.signal;
+      await playReadDocumentOverlay(scene, step, ownerSignal);
+      if (!isCurrent()) return { kind: "done" };
+      return resumeAfterSurface(scene, interpreter);
+    }
+    case "actionGauge": {
+      const ownerSignal = foregroundOwner(scene)?.signal;
+      const completed = await playActionGaugeOverlay(scene, step, ownerSignal);
+      if (!isCurrent()) return { kind: "done" };
+      return interpreter.resume(completed);
+    }
+    case "locationBanner": {
+      const done = playLocationBannerOverlay(scene, step);
+      if (step.wait) {
+        await Promise.race([done, skipController.waitForSkip()]);
+        const skipped = skipController.takeResult();
+        if (skipped) return skipped;
+      }
+      return resumeAfterSurface(scene, interpreter);
+    }
+    case "speechBubble": {
+      const done = playSpeechBubble(scene, step, currentEventId);
+      if (step.wait) {
+        await Promise.race([done, skipController.waitForSkip()]);
+        const skipped = skipController.takeResult();
+        if (skipped) return skipped;
+      }
+      return resumeAfterSurface(scene, interpreter);
+    }
+    case "pushPullObject": {
+      const done = playPushPullObject(scene, step, currentEventId);
+      if (step.wait) {
+        await Promise.race([done, skipController.waitForSkip()]);
+        const skipped = skipController.takeResult();
+        if (skipped) return skipped;
+      }
+      return resumeAfterSurface(scene, interpreter);
+    }
+    case "impactFrame": {
+      const done = playImpactFrame(scene, step);
+      if (step.wait) {
+        await Promise.race([done, skipController.waitForSkip()]);
+        const skipped = skipController.takeResult();
+        if (skipped) return skipped;
+      }
+      return resumeAfterSurface(scene, interpreter);
+    }
+    case "inspectHotspot": {
+      const ownerSignal = foregroundOwner(scene)?.signal;
+      const completedAll = await playInspectHotspotOverlay(scene, step, ownerSignal);
+      if (!isCurrent()) return { kind: "done" };
+      return interpreter.resume(completedAll);
+    }
+    case "combinationLock": {
+      const ownerSignal = foregroundOwner(scene)?.signal;
+      const unlocked = await playCombinationLockOverlay(scene, step, ownerSignal);
+      if (!isCurrent()) return { kind: "done" };
+      return interpreter.resume(unlocked);
+    }
+    case "characterLeap": {
+      const done = playCharacterLeap(scene, step, currentEventId);
+      if (step.wait) {
+        await Promise.race([done, skipController.waitForSkip()]);
+        const skipped = skipController.takeResult();
+        if (skipped) return skipped;
+      }
+      return resumeAfterSurface(scene, interpreter);
+    }
+    case "throwProjectile": {
+      const done = playThrowProjectile(scene, step, currentEventId);
+      if (step.wait) {
+        await Promise.race([done, skipController.waitForSkip()]);
+        const skipped = skipController.takeResult();
+        if (skipped) return skipped;
+      }
+      return resumeAfterSurface(scene, interpreter);
+    }
+    case "toastNotification": {
+      const done = playToastNotificationOverlay(scene, step);
+      if (step.wait) {
+        await Promise.race([done, skipController.waitForSkip()]);
+        const skipped = skipController.takeResult();
+        if (skipped) return skipped;
+      }
+      return resumeAfterSurface(scene, interpreter);
+    }
+    case "bossIntroCard": {
+      const done = playBossIntroOverlay(scene, step);
+      if (step.wait) {
+        await Promise.race([done, skipController.waitForSkip()]);
+        const skipped = skipController.takeResult();
+        if (skipped) return skipped;
+      }
+      return resumeAfterSurface(scene, interpreter);
+    }
+    case "radialChoiceWheel": {
+      const ownerSignal = foregroundOwner(scene)?.signal;
+      const picked = await playRadialChoiceWheelOverlay(scene, step, ownerSignal);
+      if (!isCurrent()) return { kind: "done" };
+      return interpreter.resume(picked);
+    }
+    case "scrollingText": {
+      const ownerSignal = foregroundOwner(scene)?.signal;
+      await playScrollingTextOverlay(scene, step, ownerSignal);
+      if (!isCurrent()) return { kind: "done" };
+      return resumeAfterSurface(scene, interpreter);
+    }
+    case "visionCone":
+      applyVisionConeStep(scene, step, currentEventId);
+      return resumeAfterSurface(scene, interpreter);
+    case "crisisCountdown":
+      applyCrisisCountdownStep(scene, step);
       return resumeAfterSurface(scene, interpreter);
     case "playMovie": {
       if (!step.wait) {

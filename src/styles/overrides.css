@@ -39,11 +39,11 @@
   }
 
   /* [event→event] auto-fit 격자 (0,25,2) 를 레이어로 넘는다. 만기: Task 23 auto-fit 옵트인 전환
-     — 상점 명령 편집 폼 위의 중복 제목 줄(commandBody.ts 가 `cream-command-form-head` +
-     data-testid="event-command-edit-summary" 로 그림). renderCommandBody 의 익명 래퍼 때문에 이 줄은
-     .event-command-edit-body 의 손자 div 이고 part-3/04-auto-fit.css `.event-command-edit-body > div > div:not(…)`
-     의 :not 목록에 없어 그 `display: grid` 가 이 (0,2,0) 규칙을 특이도로 이긴다(Task 12 리뷰 Important 1). */
-  .cream-command-form-head:has(+ .shop-processing-command-body) {
+     — 명령 편집 다이얼로그(.event-subdialog-header h3 에 이미 명령 제목이 표시됨) 안의 중복 제목 줄
+     (.cream-command-form-head: 일반 명령의 중복 제목 및 M2 명령의 "기타 명령"+중복 한글 제목)을 숨긴다.
+     사이드 인스펙터(.event-inspector-body)는 모달 헤더가 없으므로 제목을 유지하되, M2 폼은 안쪽 한글 제목만 남긴다. */
+  .event-command-edit-dialog .cream-command-form-head,
+  .event-inspector-body > div > .cream-command-form-head:has(+ .m2-command-body > .cream-command-form-head) {
     display: none;
   }
 

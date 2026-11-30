@@ -673,6 +673,118 @@ defineCommand({
 });
 
 defineCommand({
+  kind: "floatingText",
+  family: "atmosphere",
+  label: "머리 위 문구 표시",
+  fields: {
+    text: f.text("문구"),
+    tone: f.enum("분위기", [
+      { value: "info", label: "안내" },
+      { value: "reward", label: "보상" },
+      { value: "damage", label: "피해" },
+      { value: "heal", label: "회복" },
+    ], { optional: true }),
+    durationMs: f.number("표시 시간", { min: 200, max: 10000, unit: "ms", optional: true }),
+    wait: f.bool("대기", { optional: true }),
+  },
+  summary: (c) => `머리 위 문구: ${str(c.text)}`,
+});
+
+defineCommand({
+  kind: "setStringVariable",
+  family: "state",
+  label: "문자열 변수 조작",
+  fields: {
+    stringVariableId: f.text("문자열 변수 ID"),
+    op: f.enum("동작", [
+      { value: "=", label: "대입" },
+      { value: "+=", label: "이어붙이기" },
+      { value: "clear", label: "비우기" },
+    ]),
+    value: f.text("문자열 값", { optional: true }),
+  },
+  summary: (c) => `문자열 변수 ${str(c.stringVariableId)}`,
+});
+
+defineCommand({
+  kind: "inputText",
+  family: "dialogue",
+  label: "암호 · 문자열 입력",
+  fields: {
+    stringVariableId: f.text("문자열 변수 ID"),
+    prompt: f.text("안내 질문", { optional: true }),
+    maxLength: f.number("최대 글자 수", { min: 1, max: 64, optional: true }),
+  },
+  summary: (c) => `문자열 입력 → ${str(c.stringVariableId)}`,
+});
+
+defineCommand({
+  kind: "readDocument",
+  family: "dialogue",
+  label: "문서 · 쪽지 열람",
+  fields: {
+    title: f.text("제목"),
+    subtitle: f.text("부제", { optional: true }),
+  },
+  summary: (c) => `문서 열람: ${str(c.title)}`,
+});
+
+defineCommand({
+  kind: "actionGauge",
+  family: "dialogue",
+  label: "시전 · 채집 게이지",
+  fields: {
+    label: f.text("행동 문구"),
+    durationMs: f.number("소요 시간", { min: 300, max: 15000, unit: "ms", optional: true }),
+  },
+  summary: (c) => `게이지: ${str(c.label)}`,
+});
+
+defineCommand({
+  kind: "locationBanner",
+  family: "atmosphere",
+  label: "장소 · 챕터 배너",
+  fields: {
+    title: f.text("제목"),
+    eyebrow: f.text("머리말", { optional: true }),
+    subtitle: f.text("부제", { optional: true }),
+  },
+  summary: (c) => `배너: ${str(c.title)}`,
+});
+
+defineCommand({
+  kind: "speechBubble",
+  family: "dialogue",
+  label: "필드 말풍선 대사",
+  fields: {
+    text: f.text("대사"),
+    durationMs: f.number("표시 시간", { min: 400, max: 10000, unit: "ms", optional: true }),
+  },
+  summary: (c) => `말풍선: ${str(c.text)}`,
+});
+
+defineCommand({
+  kind: "pushPullObject",
+  family: "map",
+  label: "오브젝트 밀기 · 당기기",
+  fields: {
+    steps: f.number("이동 칸 수", { min: 1, max: 8, optional: true }),
+  },
+  summary: () => "오브젝트 밀기 · 당기기",
+});
+
+defineCommand({
+  kind: "impactFrame",
+  family: "atmosphere",
+  label: "타격 정지 · 임팩트 연출",
+  fields: {
+    hitstopMs: f.number("정지 시간", { min: 0, max: 600, unit: "ms", optional: true }),
+    durationMs: f.number("진동 시간", { min: 100, max: 3000, unit: "ms", optional: true }),
+  },
+  summary: () => "임팩트 연출",
+});
+
+defineCommand({
   kind: "showAnimation",
   family: "atmosphere",
   label: "애니메이션",

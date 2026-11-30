@@ -1,7 +1,7 @@
 {
  "commandPicker": {
-  "testidCount": 100,
-  "controlCount": 94,
+  "testidCount": 120,
+  "controlCount": 114,
   "classCount": 41,
   "rootCount": 1
  },
@@ -12,8 +12,8 @@
   "rootCount": 1
  },
  "commandPickerTab3": {
-  "testidCount": 108,
-  "controlCount": 96,
+  "testidCount": 130,
+  "controlCount": 118,
   "classCount": 40,
   "rootCount": 1
  },
@@ -42,14 +42,14 @@
   "rootCount": 1
  },
  "commandPickerFavorites": {
-  "testidCount": 110,
-  "controlCount": 102,
+  "testidCount": 130,
+  "controlCount": 122,
   "classCount": 47,
   "rootCount": 1
  },
  "commandPickerGrid": {
-  "testidCount": 100,
-  "controlCount": 94,
+  "testidCount": 120,
+  "controlCount": 114,
   "classCount": 42,
   "rootCount": 1
  },

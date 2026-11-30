@@ -24,6 +24,33 @@ import { resolveFactionTable } from "@/project/factions";
 import type { Command, Condition, EndingDef, FaceGraphic, GameEvent, M2CommandFields, SwitchValue } from "@/project/types";
 
 import { clampEmoteDurationMs } from "@/project/emotes";
+import {
+  clampActionGaugeDurationMs,
+  clampImpactDurationMs,
+  clampImpactHitstopMs,
+  clampImpactShakeIntensity,
+  clampInputTextMaxLength,
+  clampLocationBannerDurationMs,
+  clampPushPullSpeed,
+  clampPushPullSteps,
+  clampSpeechBubbleDurationMs,
+  IMPACT_PRESET_DEFAULTS,
+} from "@/project/expansionCommands";
+import {
+  clampBossIntroDurationMs,
+  clampCrisisDurationSec,
+  clampLeapDurationMs,
+  clampLeapHeightPx,
+  clampLeapOffset,
+  clampProjectileArcPx,
+  clampProjectileDurationMs,
+  clampScrollSpeed,
+  clampToastDurationMs,
+  clampVisionAngle,
+  clampVisionRange,
+  normalizeLockAnswer,
+} from "@/project/expansionCommandsV3";
+import { clampFloatingTextDurationMs } from "@/project/floatingText";
 import { craftRecipe } from "@/project/craftRecipes";
 import { craftShopRows } from "@/project/craftShop";
 import { applyItemUpgrade } from "@/project/upgrades";
@@ -1255,6 +1282,216 @@ export function executeCommand(
         target: command.target,
         emote: command.emote,
         durationMs: clampEmoteDurationMs(command.durationMs),
+      });
+    case "floatingText":
+      if (!command.text.trim()) return resumeNext(frame);
+      return pause("floatingText", {
+        kind: "floatingText",
+        text: command.text.trim(),
+        target: command.target,
+        tone: command.tone ?? "info",
+        durationMs: clampFloatingTextDurationMs(command.durationMs),
+        wait: command.wait === true,
+      });
+    case "setStringVariable": {
+      const id = command.stringVariableId.trim();
+      if (id) {
+        state.session.stringVariables ??= {};
+        if (command.op === "clear") {
+          state.session.stringVariables[id] = "";
+        } else if (command.op === "+=") {
+          const prev = state.session.stringVariables[id] ?? "";
+          state.session.stringVariables[id] = (prev + (command.value ?? "")).slice(0, 10_000);
+        } else {
+          state.session.stringVariables[id] = String(command.value ?? "").slice(0, 10_000);
+        }
+      }
+      return resumeNext(frame);
+    }
+    case "inputText":
+      return pause("inputText", {
+        kind: "inputText",
+        stringVariableId: command.stringVariableId.trim(),
+        prompt: command.prompt ?? "내용을 입력하세요",
+        placeholder: command.placeholder ?? "",
+        defaultValue: command.defaultValue ?? (command.stringVariableId ? (state.session.stringVariables?.[command.stringVariableId] ?? "") : ""),
+        maxLength: clampInputTextMaxLength(command.maxLength),
+        allowCancel: command.allowCancel !== false,
+      });
+    case "readDocument":
+      return pause("readDocument", {
+        kind: "readDocument",
+        title: command.title,
+        subtitle: command.subtitle,
+        style: command.style ?? "parchment",
+        pages: command.pages.length > 0 ? command.pages : [""],
+      });
+    case "actionGauge":
+      return pause("actionGauge", {
+        kind: "actionGauge",
+        label: command.label || "진행 중...",
+        durationMs: clampActionGaugeDurationMs(command.durationMs),
+        style: command.style ?? "gather",
+        allowCancel: command.allowCancel !== false,
+      });
+    case "locationBanner":
+      if (!command.title.trim()) return resumeNext(frame);
+      return pause("locationBanner", {
+        kind: "locationBanner",
+        title: command.title.trim(),
+        eyebrow: command.eyebrow,
+        subtitle: command.subtitle,
+        theme: command.theme ?? "classic",
+        durationMs: clampLocationBannerDurationMs(command.durationMs),
+        wait: command.wait === true,
+      });
+    case "speechBubble":
+      if (!command.text.trim()) return resumeNext(frame);
+      return pause("speechBubble", {
+        kind: "speechBubble",
+        text: command.text.trim(),
+        target: command.target,
+        mood: command.mood ?? "normal",
+        durationMs: clampSpeechBubbleDurationMs(command.durationMs),
+        wait: command.wait === true,
+      });
+    case "pushPullObject":
+      return pause("pushPullObject", {
+        kind: "pushPullObject",
+        targetEventId: command.targetEventId ?? "",
+        mode: command.mode ?? "push",
+        direction: command.direction ?? "fromPlayer",
+        steps: clampPushPullSteps(command.steps),
+        speed: clampPushPullSpeed(command.speed),
+        passabilityCheck: command.passabilityCheck !== false,
+        successSwitchId: command.successSwitchId,
+        goalX: command.goalX,
+        goalY: command.goalY,
+        goalSwitchId: command.goalSwitchId,
+        wait: command.wait !== false,
+      });
+    case "impactFrame": {
+      const preset = command.preset ?? "hit";
+      return pause("impactFrame", {
+        kind: "impactFrame",
+        preset,
+        hitstopMs: clampImpactHitstopMs(command.hitstopMs, preset),
+        flashColor: command.flashColor ?? IMPACT_PRESET_DEFAULTS[preset].flashColor,
+        shakeIntensity: clampImpactShakeIntensity(command.shakeIntensity, preset),
+        durationMs: clampImpactDurationMs(command.durationMs, preset),
+        wait: command.wait !== false,
+      });
+    }
+    case "inspectHotspot":
+      if (command.hotspots.length === 0) return resumeNext(frame);
+      return pause("inspectHotspot", {
+        kind: "inspectHotspot",
+        title: command.title || "현장 조사",
+        subtitle: command.subtitle,
+        hotspots: command.hotspots,
+        allowCancel: command.allowCancel !== false,
+      });
+    case "combinationLock": {
+      const mode = command.mode ?? "digits";
+      return pause("combinationLock", {
+        kind: "combinationLock",
+        prompt: command.prompt ?? "자물쇠 암호를 맞추세요",
+        mode,
+        answer: normalizeLockAnswer(command.answer, mode),
+        allowCancel: command.allowCancel !== false,
+      });
+    }
+    case "characterLeap":
+      return pause("characterLeap", {
+        kind: "characterLeap",
+        target: command.target,
+        dx: clampLeapOffset(command.dx),
+        dy: clampLeapOffset(command.dy),
+        heightPx: clampLeapHeightPx(command.heightPx),
+        durationMs: clampLeapDurationMs(command.durationMs),
+        passabilityCheck: command.passabilityCheck !== false,
+        dustEffect: command.dustEffect !== false,
+        wait: command.wait !== false,
+      });
+    case "throwProjectile":
+      return pause("throwProjectile", {
+        kind: "throwProjectile",
+        from: command.from,
+        to: command.to,
+        style: command.style ?? "arrow",
+        arcHeightPx: clampProjectileArcPx(command.arcHeightPx),
+        durationMs: clampProjectileDurationMs(command.durationMs),
+        hitSwitchId: command.hitSwitchId,
+        wait: command.wait !== false,
+      });
+    case "toastNotification": {
+      if (command.grantItemId?.trim()) {
+        const itemId = command.grantItemId.trim();
+        const delta = Math.max(1, Math.trunc(command.grantCount ?? 1));
+        state.session.inventory[itemId] = (state.session.inventory[itemId] ?? 0) + delta;
+      }
+      if (typeof command.grantGold === "number" && Number.isFinite(command.grantGold) && command.grantGold !== 0) {
+        state.session.gold = Math.max(0, state.session.gold + Math.trunc(command.grantGold));
+      }
+      if (!command.title.trim()) return resumeNext(frame);
+      return pause("toastNotification", {
+        kind: "toastNotification",
+        title: command.title.trim(),
+        subtitle: command.subtitle,
+        tone: command.tone ?? "item",
+        durationMs: clampToastDurationMs(command.durationMs),
+        wait: command.wait === true,
+      });
+    }
+    case "bossIntroCard":
+      if (!command.title.trim()) return resumeNext(frame);
+      return pause("bossIntroCard", {
+        kind: "bossIntroCard",
+        title: command.title.trim(),
+        epithet: command.epithet,
+        subtitle: command.subtitle,
+        theme: command.theme ?? "boss",
+        durationMs: clampBossIntroDurationMs(command.durationMs),
+        wait: command.wait !== false,
+      });
+    case "radialChoiceWheel":
+      return pause("radialChoiceWheel", {
+        kind: "radialChoiceWheel",
+        prompt: command.prompt,
+        upLabel: command.upLabel || "살피기",
+        rightLabel: command.rightLabel || "사용",
+        downLabel: command.downLabel,
+        leftLabel: command.leftLabel,
+        allowCancel: command.allowCancel !== false,
+      });
+    case "scrollingText":
+      if (!command.body.trim()) return resumeNext(frame);
+      return pause("scrollingText", {
+        kind: "scrollingText",
+        heading: command.heading,
+        body: command.body,
+        backdrop: command.backdrop ?? "dim",
+        speedPxPerSec: clampScrollSpeed(command.speedPxPerSec),
+        skippable: command.skippable !== false,
+      });
+    case "visionCone":
+      return pause("visionCone", {
+        kind: "visionCone",
+        targetEventId: command.targetEventId ?? "",
+        mode: command.mode ?? "enable",
+        rangeTiles: clampVisionRange(command.rangeTiles),
+        angleDeg: clampVisionAngle(command.angleDeg),
+        color: command.color ?? "amber",
+        detectedSwitchId: command.detectedSwitchId,
+      });
+    case "crisisCountdown":
+      return pause("crisisCountdown", {
+        kind: "crisisCountdown",
+        mode: command.mode ?? "start",
+        label: command.label ?? "제한 시간",
+        durationSec: clampCrisisDurationSec(command.durationSec),
+        style: command.style ?? "danger",
+        expireSwitchId: command.expireSwitchId,
       });
     case "playMovie":
       return pause("playMovie", {

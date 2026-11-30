@@ -51,6 +51,7 @@ import {
   addLightBody,
   changeTileBody,
   erasePictureBody,
+  floatingTextBody,
   playMovieBody,
   removeLightBody,
   setLightingBody,
@@ -59,6 +60,28 @@ import {
   showEmoteBody,
   showPictureBody,
 } from "./commandBodyPage3Native";
+import {
+  actionGaugeBody,
+  impactFrameBody,
+  inputTextBody,
+  locationBannerBody,
+  pushPullObjectBody,
+  readDocumentBody,
+  setStringVariableBody,
+  speechBubbleBody,
+} from "./commandBodyExpansion";
+import {
+  bossIntroCardBody,
+  characterLeapBody,
+  combinationLockBody,
+  crisisCountdownBody,
+  inspectHotspotBody,
+  radialChoiceWheelBody,
+  scrollingTextBody,
+  throwProjectileBody,
+  toastNotificationBody,
+  visionConeBody,
+} from "./commandBodyExpansionV3";
 import { transferEditorSummary } from "./commandSummary";
 import { renderTransferPicker } from "./transferPlayerDialog";
 import {
@@ -156,6 +179,44 @@ export function renderAdvancedCommandBody(
       return showAnimationBody(context, cmd);
     case "showEmote":
       return showEmoteBody(context, cmd);
+    case "floatingText":
+      return floatingTextBody(context, cmd);
+    case "setStringVariable":
+      return setStringVariableBody(context, cmd);
+    case "inputText":
+      return inputTextBody(context, cmd);
+    case "readDocument":
+      return readDocumentBody(context, cmd);
+    case "actionGauge":
+      return actionGaugeBody(context, cmd);
+    case "locationBanner":
+      return locationBannerBody(context, cmd);
+    case "speechBubble":
+      return speechBubbleBody(context, cmd);
+    case "pushPullObject":
+      return pushPullObjectBody(context, cmd);
+    case "impactFrame":
+      return impactFrameBody(context, cmd);
+    case "inspectHotspot":
+      return inspectHotspotBody(context, cmd);
+    case "combinationLock":
+      return combinationLockBody(context, cmd);
+    case "characterLeap":
+      return characterLeapBody(context, cmd);
+    case "throwProjectile":
+      return throwProjectileBody(context, cmd);
+    case "toastNotification":
+      return toastNotificationBody(context, cmd);
+    case "bossIntroCard":
+      return bossIntroCardBody(context, cmd);
+    case "radialChoiceWheel":
+      return radialChoiceWheelBody(context, cmd);
+    case "scrollingText":
+      return scrollingTextBody(context, cmd);
+    case "visionCone":
+      return visionConeBody(context, cmd);
+    case "crisisCountdown":
+      return crisisCountdownBody(context, cmd);
     case "playMovie":
       return playMovieBody(context, cmd);
     case "changeGold":

@@ -428,3 +428,780 @@ body.event-editor-modal-open .canvas-toolbar {
     min-width: 0;
   }
 }
+
+/* ============================================================================
+   이벤트 명령 다이얼로그 & 명령 추가 피커 전수 UI/UX 정돈 (2026-11-29)
+   DOM 노드·testid·표면 기준선은 그대로 유지하면서 중복 제목·자리채움 문구·
+   깨진 리소스/레코드 피커·3열 이중 미리보기·체크박스 붕괴·오버플로를 해소한다.
+   ========================================================================= */
+
+/* 1. 명령 편집 모달 창 폭 & 패딩 조율
+   - 우측 미리보기가 있는 표준 2열 모달: 820px 로 폼/프리뷰 숨통 확보
+   - 복합 워크벤치(이동 경로·장소 이동·문장 표시·선택지·모습 바꾸기 등): 전용 광폭 복원
+   - 우측 미리보기가 없는 단일 열 단순 폼: 580px 집중 폭으로 과도한 가로 늘어짐 방지 */
+.event-subdialog-window.wide:has(.event-command-edit-dialog) {
+  width: min(820px, calc(100vw - 32px));
+}
+
+.event-subdialog-window.wide:has(.move-route-editor) {
+  width: min(1100px, calc(100vw - 32px));
+}
+
+.event-subdialog-window.wide:has(.transfer-command-editor-inline) {
+  width: min(1040px, calc(100vw - 32px));
+}
+
+.event-subdialog-window.wide:has(.event-command-text-editor) {
+  width: min(960px, calc(100vw - 32px));
+}
+
+.event-subdialog-window.wide:has(:is(
+  .event-command-choices-inline,
+  .event-command-frame-editor,
+  .event-command-face-editor,
+  .shop-processing-command-body
+)) {
+  width: min(920px, calc(100vw - 32px));
+}
+
+.event-subdialog-window.wide:has(:is(
+  .storage-chest-command-body,
+  .change-equipment-command-body
+)) {
+  width: min(880px, calc(100vw - 32px));
+}
+
+.event-subdialog-window.wide:has(.event-command-preview.ecp-summary-only):not(:has(:is(
+  .move-route-editor,
+  .transfer-command-editor-inline,
+  .event-command-frame-editor,
+  .event-command-text-editor,
+  .event-command-choices-inline,
+  .event-command-face-editor,
+  .storage-chest-command-body,
+  .change-equipment-command-body,
+  .weighted-branch-command-body,
+  .shop-processing-command-body,
+  [data-testid="show-animation-command-body"],
+  [data-testid="script-command-body"]
+))) {
+  width: min(580px, calc(100vw - 32px));
+}
+
+.event-subdialog-window:has(.event-command-edit-dialog) .event-subdialog-header {
+  align-items: center;
+  border-bottom: var(--stroke-1) solid var(--border-subtle);
+  padding: var(--space-3) var(--space-4);
+}
+
+.event-subdialog-window:has(.event-command-edit-dialog) .event-subdialog-header h3 {
+  color: var(--text-1);
+  font: var(--font-weight-bold) var(--font-16)/var(--line-height-tight) var(--font-ui);
+  letter-spacing: -0.01em;
+}
+
+.event-command-edit-dialog .event-command-edit-body,
+.event-subdialog-backdrop .event-subdialog-window .event-command-edit-columns > .event-command-edit-body {
+  background: var(--bg-inset);
+  border: var(--stroke-1) solid var(--border-subtle);
+  border-radius: var(--radius-3);
+  box-shadow: none;
+  max-height: none;
+  overflow: visible;
+  padding: var(--space-4);
+}
+
+/* [VQA-1] 브라우저 기본 [hidden] 이 .field / .inline-field / .event-command-choice-conditions 등의
+   명시적 display:grid / display:flex 에 덮여 숨김 필드가 노출되던 결함을 일괄 차단한다. */
+.event-subdialog-backdrop .event-subdialog-window .event-command-edit-dialog [hidden],
+.event-subdialog-backdrop .event-subdialog-window .event-command-edit-dialog .event-command-edit-body .m2-command-body > .field[hidden],
+.event-subdialog-backdrop .event-subdialog-window .event-command-edit-dialog .event-command-edit-body .m2-command-body > .field:has(.m2-resource-picker)[hidden],
+.event-subdialog-backdrop .event-subdialog-window .event-command-edit-dialog .event-command-edit-body .m2-command-body > .field:has(.m2-record-picker)[hidden],
+.event-subdialog-backdrop .event-subdialog-window .event-command-edit-dialog .event-command-edit-body .m2-command-body > .field:has(> input[type="checkbox"])[hidden] {
+  display: none;
+}
+
+/* 2. 중복 의도 제목·자리채움 안내 제거 + 무설정 명령 안내 보강
+   - 모달 헤더(h3)와 겹치는 의도 카드 소제목 숨김(화면 효과의 하위 효과명 제외)
+   - 필드가 있는 M2 폼의 "값을 고르고 확인을 누르면 적용됩니다." 자리채움 문구 숨김 */
+.event-command-edit-dialog .party-member-intent-title,
+.event-command-edit-dialog .m2-command-intent-card:not(.m2-screen-effect-intent) .m2-command-intent-title {
+  display: none;
+}
+
+.event-command-edit-dialog .party-member-intent,
+.event-command-edit-dialog .m2-command-intent-card:not(.m2-screen-effect-intent) {
+  padding: var(--space-2) var(--space-3);
+}
+
+.event-command-edit-dialog .party-member-intent-body,
+.event-command-edit-dialog .m2-command-intent-body {
+  margin: 0;
+}
+
+.event-command-edit-dialog .m2-command-body:has(> .field) > .empty-hint:not([data-testid="m2-command-deprecated-notice"]) {
+  display: none;
+}
+
+/* 본문 자식이 숨겨진 요약 줄 하나뿐인 무설정 명령(저장 메뉴 열기·필드 몬스터 제거)에 명확한 안내 표시 */
+.event-command-edit-dialog .event-command-edit-body > div:not(:has(> :nth-child(2)))::after {
+  background: var(--bg-surface);
+  border: var(--stroke-1) solid var(--border-subtle);
+  border-radius: var(--radius-2);
+  color: var(--text-2);
+  content: "추가 설정 없이 즉시 실행됩니다.";
+  display: block;
+  font: var(--font-weight-medium) var(--font-13)/1.5 var(--font-ui);
+  padding: var(--space-3) var(--space-4);
+}
+
+/* 안내 문구(.empty-hint)가 auto-fit 격자 옆 칸에 좁게 끼이지 않고 전폭 콜아웃으로 정돈 */
+.event-command-edit-dialog .event-command-edit-body .empty-hint {
+  background: var(--bg-surface);
+  border: var(--stroke-1) solid var(--border-subtle);
+  border-radius: var(--radius-2);
+  color: var(--text-2);
+  font: var(--font-weight-medium) var(--font-12)/1.5 var(--font-ui);
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+}
+
+/* 3. M2 필드·리소스 피커·레코드 피커 축 통일 및 중복 상자 정리
+   - 바꿀 음악(1열) vs BGM(2열) 처럼 같은 폼에서 라벨 축이 어긋나던 결함 해결
+   - customSelect 래퍼 뒤에서 깨지던 96px '선택 없음' 상자 및 중복 선택명 제거 */
+.event-command-edit-dialog .event-command-edit-body .m2-command-body > .field,
+.event-command-edit-dialog .event-command-edit-body .m2-command-body > .field:has(.m2-resource-picker),
+.event-command-edit-dialog .event-command-edit-body .m2-command-body > .field:has(.m2-record-picker) {
+  align-items: stretch;
+  display: grid;
+  gap: 6px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.event-command-edit-dialog .event-command-edit-body .m2-command-body > .field > span:first-child {
+  color: var(--text-2);
+  font: var(--font-weight-semibold) var(--font-12)/1.35 var(--font-ui);
+}
+
+.event-command-edit-dialog .event-command-edit-body .m2-resource-picker,
+.event-command-edit-dialog .event-command-edit-body .m2-record-picker {
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  width: 100%;
+}
+
+.event-command-edit-dialog .event-command-edit-body .m2-resource-picker > .event-custom-select,
+.event-command-edit-dialog .event-command-edit-body .m2-record-picker > .event-custom-select,
+.event-command-edit-dialog .event-command-edit-body .m2-command-body > .field > .event-custom-select {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+.event-command-edit-dialog .m2-resource-selected-name,
+.event-command-edit-dialog .m2-record-selected-name,
+.event-command-edit-dialog .record-picker-card[data-empty="true"] {
+  display: none;
+}
+
+/* 오디오 리소스 상태 안내: 방치된 생 텍스트 3줄 → 정돈된 인셋 상태 바 */
+.event-command-edit-dialog .m2-resource-audio-note {
+  align-items: center;
+  background: var(--bg-surface);
+  border: var(--stroke-1) solid var(--border-subtle);
+  border-radius: var(--radius-2);
+  color: var(--text-2);
+  display: flex;
+  flex-wrap: wrap;
+  font: var(--font-weight-medium) var(--font-12)/1.4 var(--font-ui);
+  gap: 6px var(--space-3);
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-3);
+}
+
+.event-command-edit-dialog .m2-resource-audio-note[data-resource-id=""] {
+  color: var(--text-3);
+}
+
+.event-command-edit-dialog .m2-resource-audio-note[data-resource-id=""] > :nth-child(n+2) {
+  display: none;
+}
+
+/* 이미지 리소스 미리보기: 4:3 전폭 450px 빈 회색 벽 → 절제된 슬롯 */
+.event-command-edit-dialog .event-command-edit-body .m2-resource-preview {
+  aspect-ratio: auto;
+  background: var(--bg-surface);
+  border: var(--stroke-1) dashed var(--border-default);
+  border-radius: var(--radius-2);
+  max-height: 168px;
+  min-height: 64px;
+  padding: var(--space-2) var(--space-3);
+}
+
+.event-command-edit-dialog .event-command-edit-body .m2-resource-preview[data-empty="true"] {
+  color: var(--text-3);
+  font: var(--font-weight-medium) var(--font-12)/1.4 var(--font-ui);
+  max-height: 52px;
+  min-height: 44px;
+}
+
+/* 4. 3열 찌그러짐 & 이중 미리보기 해소 + 높이 비례 정렬
+   기본은 좌우 카드 균형을 위해 stretch 하되, 긴 레코드 브라우저 폼에서만 start + sticky 로 고정한다. */
+.event-command-edit-dialog .event-command-edit-columns {
+  align-items: stretch;
+}
+
+.event-command-edit-dialog .event-command-edit-columns:has(.record-browser-grid) {
+  align-items: start;
+}
+
+.event-command-edit-dialog .event-command-edit-columns:has(.record-browser-grid) > .event-command-preview-panel {
+  position: sticky;
+  top: 0;
+}
+
+.event-command-edit-columns:not(:has(> .event-command-preview-panel[hidden])):not(:has(.event-command-preview.ecp-summary-only)) :is(.actor-m2-layout, .page3-command-layout) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.event-command-edit-columns:not(:has(> .event-command-preview-panel[hidden])):not(:has(.event-command-preview.ecp-summary-only)) .actor-m2-preview :is(.actor-m2-preview-stage, .page3-preview-stage, .page3-movie-stage-host, .page3-anim-surface-head, .actor-m2-preview-actor, .actor-m2-preview-line) {
+  display: none;
+}
+
+.event-command-edit-columns:not(:has(> .event-command-preview-panel[hidden])):not(:has(.event-command-preview.ecp-summary-only)) .actor-m2-preview {
+  background: var(--bg-surface);
+  border: var(--stroke-1) solid var(--border-subtle);
+  border-radius: var(--radius-2);
+  min-height: 0;
+  padding: var(--space-2) var(--space-3);
+}
+
+.event-command-edit-columns:not(:has(> .event-command-preview-panel[hidden])):not(:has(.event-command-preview.ecp-summary-only)) .actor-m2-preview:not(:has(.actor-m2-preview-note)) {
+  display: none;
+}
+
+/* 프리셋·파라미터 칩 격자 균일화(마지막 칩 하나만 400px 로 늘어지던 현상 방지) */
+.event-command-edit-dialog .actor-m2-chip-grid,
+.event-command-edit-dialog .actor-m2-presets {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+}
+
+/* 우측 미리보기 패널 크롬 정돈: 명령명 단순 반복 대신 명확한 '미리보기' 문맥 부여 */
+.event-command-edit-dialog .event-command-preview {
+  background: var(--bg-inset);
+  border: var(--stroke-1) solid var(--border-subtle);
+  border-radius: var(--radius-3);
+  height: 100%;
+  min-height: 0;
+  padding: var(--space-3);
+}
+
+.event-command-edit-dialog .ecp-caption {
+  align-items: center;
+  border-bottom: var(--stroke-1) solid var(--border-subtle);
+  color: var(--text-2);
+  display: flex;
+  font: var(--font-weight-semibold) var(--font-12)/1.3 var(--font-ui);
+  gap: 6px;
+  padding-bottom: var(--space-2);
+}
+
+.event-command-edit-dialog .ecp-caption::before {
+  background: var(--accent-muted);
+  border-radius: var(--radius-1);
+  color: var(--accent);
+  content: "미리보기";
+  flex: 0 0 auto;
+  font: var(--font-weight-bold) var(--font-12)/1 var(--font-ui);
+  padding: 3px 6px;
+}
+
+.event-command-edit-dialog .ecp-stage:has(.ecp-screen-mock) {
+  aspect-ratio: 16 / 9;
+  max-height: 152px;
+}
+
+/* 5. 체크박스 행·스키마 폼(.schema-command-form) 정돈
+   - 가로 746px 한가운데 체크박스만 덩그러니 뜨던 결함을 좌측 라벨 · 우측 스위치 카드로 수리
+   - 스키마 폼을 정돈된 라벨-컨트롤 행 스택으로 배치 */
+.event-command-edit-dialog .event-command-edit-body .m2-command-body > .field:has(> input[type="checkbox"]) {
+  align-items: center;
+  background: var(--bg-surface);
+  border: var(--stroke-1) solid var(--border-subtle);
+  border-radius: var(--radius-2);
+  cursor: pointer;
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: minmax(0, 1fr) auto;
+  min-height: 38px;
+  padding: 6px var(--space-3);
+}
+
+.event-command-edit-dialog .event-command-edit-body input[type="checkbox"] {
+  accent-color: var(--accent);
+  cursor: pointer;
+  flex: 0 0 18px;
+  height: 18px;
+  margin: 0;
+  min-height: 18px;
+  width: 18px;
+}
+
+.event-command-edit-dialog .schema-command-form {
+  align-items: stretch;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+}
+
+.event-command-edit-dialog .schema-command-form > .schema-field {
+  align-items: center;
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: minmax(112px, 148px) minmax(0, 1fr);
+  width: 100%;
+}
+
+.event-command-edit-dialog .schema-command-form > .schema-field:has(textarea),
+.event-command-edit-dialog .schema-command-form > .schema-field:has(.schema-present-options) {
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.event-command-edit-dialog .schema-command-form > .schema-field > input[type="checkbox"] {
+  justify-self: start;
+}
+
+.event-command-edit-dialog .schema-command-form .schema-field-hint {
+  color: var(--text-3);
+  font: var(--font-weight-medium) var(--font-12)/1.4 var(--font-ui);
+  margin: 2px 0 0;
+}
+
+/* 6. 보관 상자(.storage-chest-command-body) 16줄 거대 체크박스 → 컴팩트 칩 그리드 */
+.event-command-edit-dialog .storage-chest-command-body {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+}
+
+.event-command-edit-dialog .storage-chest-toggles,
+.event-command-edit-dialog .storage-chest-allowed-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.event-command-edit-dialog :is(.storage-chest-toggles, .storage-chest-allowed-types) > .inline-field {
+  align-items: center;
+  background: var(--bg-surface);
+  border: var(--stroke-1) solid var(--border-default);
+  border-radius: var(--radius-2);
+  cursor: pointer;
+  display: inline-flex;
+  flex-direction: row-reverse;
+  font: var(--font-weight-medium) var(--font-12)/1.2 var(--font-ui);
+  gap: 6px;
+  grid-template-columns: none;
+  min-height: 32px;
+  padding: 5px 10px;
+  width: auto;
+}
+
+.event-command-edit-dialog :is(.storage-chest-toggles, .storage-chest-allowed-types) > .inline-field:has(input:checked) {
+  background: var(--accent-muted);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: var(--font-weight-semibold);
+}
+
+.event-command-edit-dialog :is(.storage-chest-toggles, .storage-chest-allowed-types) > .inline-field > input[type="checkbox"] {
+  flex: 0 0 15px;
+  height: 15px;
+  min-height: 15px;
+  width: 15px;
+}
+
+/* 7. 모습 바꾸기(.event-command-frame-editor) 우측 프로브 암묵 3열 삐져나감 및 좌측 썸네일 겹침 수리 */
+.event-command-edit-dialog .event-command-frame-editor .event-graphic-right-pane {
+  align-items: start;
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: minmax(0, 1fr) 64px;
+  min-width: 0;
+}
+
+.event-command-edit-dialog .event-command-frame-editor .event-graphic-preview-panel {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.event-command-edit-dialog .event-command-frame-editor .event-graphic-probe-stack {
+  align-items: center;
+  grid-column: 2;
+  grid-row: 1;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+}
+
+.event-command-edit-dialog .event-command-frame-editor .event-graphic-probe-stack > .event-graphic-frame-probe {
+  grid-column: auto;
+}
+
+.event-command-edit-dialog .event-command-frame-editor .event-graphic-option-area {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+.event-command-edit-dialog .event-command-frame-editor .event-graphic-resource-row {
+  align-items: center;
+  gap: var(--space-2);
+  grid-template-columns: 32px minmax(0, 1fr);
+  min-height: 40px;
+  overflow: hidden;
+  padding: 4px 8px;
+}
+
+/* 8. 명령 추가 피커(.event-command-picker): 어정쩡한 우측 34px 빈 여백 제거 + 2열 스캔 그리드 */
+.event-subdialog-backdrop[data-testid="event-command-picker"] .event-command-picker-grid:not(.icon-grid) {
+  gap: 6px 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.event-subdialog-backdrop[data-testid="event-command-picker"] .event-command-picker-group-heading {
+  grid-column: 1 / -1;
+  margin-top: 6px;
+}
+
+.event-subdialog-backdrop[data-testid="event-command-picker"] .event-command-picker-grid:not(.icon-grid) .event-command-picker-command-wrap {
+  display: flex;
+  grid-template-columns: none;
+  position: relative;
+}
+
+.event-subdialog-backdrop[data-testid="event-command-picker"] .event-command-picker-grid:not(.icon-grid) .event-command-picker-command {
+  padding-right: 34px;
+  width: 100%;
+}
+
+.event-subdialog-backdrop[data-testid="event-command-picker"] .event-command-picker-grid:not(.icon-grid) .event-command-picker-favorite {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  height: 26px;
+  inset: 50% 4px auto auto;
+  margin: 0;
+  min-height: 26px;
+  min-width: 26px;
+  position: absolute;
+  transform: translateY(-50%);
+  width: 26px;
+}
+
+@media (max-width: 680px) {
+  .event-subdialog-backdrop[data-testid="event-command-picker"] .event-command-picker-grid:not(.icon-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* 9. 적대적 VQA 2차 정밀 보정 (다중 숫자 필드 M2 2열화 · 셀프 스위치 · 장소 이동 · 레코드 브라우저 · 신규 프리뷰 무대) */
+
+/* [VQA-5] 필드가 6개 이상인 다중 파라미터 M2 폼(승강 장치 타기·모습 효과·카메라 제어·그림 이동 등)을 2열 격자로 압축 */
+.event-command-edit-dialog .event-command-edit-body .m2-command-body:has(> .field:nth-of-type(6)) {
+  align-items: start;
+  display: grid;
+  gap: 10px 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.event-command-edit-dialog .event-command-edit-body .m2-command-body:has(> .field:nth-of-type(6)) > :is(.m2-command-intent-card, .empty-hint),
+.event-command-edit-dialog .event-command-edit-body .m2-command-body:has(> .field:nth-of-type(6)) > .field:has(:is(textarea, .m2-resource-picker, .m2-record-picker, .m2-screen-color-field, input[type="checkbox"])) {
+  grid-column: 1 / -1;
+}
+
+/* [VQA-6] 이 이벤트 기억 설정(setSelfSwitch): 모달 바깥에서 미정의 변수로 테두리가 증발하던 A/B/C/D 세그먼트 복원 및 중앙 배치 */
+.event-subdialog-window .event-command-edit-body > div:has(> span > .self-switch-control) {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  min-height: 88px;
+}
+
+.event-subdialog-window .self-switch-control {
+  align-items: center;
+  display: inline-flex;
+  gap: var(--space-3);
+}
+
+.event-subdialog-window .self-switch-keys {
+  background: var(--bg-surface);
+  border: var(--stroke-1) solid var(--border-default);
+  border-radius: var(--radius-2);
+  display: inline-flex;
+  overflow: hidden;
+}
+
+.event-subdialog-window .self-switch-key {
+  background: var(--bg-surface);
+  border: 0;
+  border-right: var(--stroke-1) solid var(--border-subtle);
+  color: var(--text-2);
+  font: var(--font-weight-bold) var(--font-13)/1 var(--font-ui);
+  min-height: 34px;
+  min-width: 38px;
+  padding: 6px 12px;
+}
+
+.event-subdialog-window .self-switch-key:last-child {
+  border-right: 0;
+}
+
+.event-subdialog-window .self-switch-key.active {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.event-subdialog-window .self-switch-value {
+  border: var(--stroke-1) solid var(--border-default);
+  border-radius: var(--radius-2);
+  font: var(--font-weight-bold) var(--font-13)/1 var(--font-ui);
+  min-height: 34px;
+  min-width: 68px;
+  padding: 6px 14px;
+}
+
+.event-subdialog-window .self-switch-value.on {
+  background: var(--success);
+  border-color: var(--success);
+  color: var(--on-accent);
+}
+
+.event-subdialog-window .self-switch-value.off {
+  background: var(--bg-surface);
+  color: var(--text-2);
+}
+
+/* [VQA-7] 검색형 레코드 브라우저(스킬·상태 등): 상단 선택 스트립에 해제 버튼이 있을 때 그리드 첫 칸의 중복 '비우기' 카드 숨김 */
+.event-command-edit-dialog .record-browser-selected ~ .record-browser-grid > .record-browser-card:has(.record-browser-card-icon.empty) {
+  display: none;
+}
+
+/* [VQA-8] 전투(battleProcessing): 읽기 전용 하단 미니 스트립의 불필요한 중복 노출 정리 및 초기 안내 톤 완화 */
+.event-command-edit-dialog .battle-processing-warning.is-empty {
+  background: var(--warning-muted);
+  border-color: var(--border-default);
+  color: var(--warning);
+}
+
+/* [VQA-9] 장소 이동(transferPlayerDialog): 인라인 편집기 안의 중복 [선택 완료] 버튼 숨김 + 체크박스로 오인되던 빈 사각형을 맵 마커로 정돈 */
+.event-command-edit-dialog .transfer-player-dialog-inline .transfer-player-footer > [data-testid="transfer-player-ok"] {
+  display: none;
+}
+
+.event-command-edit-dialog .transfer-player-dialog-inline .transfer-player-footer {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.transfer-player-project::before {
+  background: var(--accent-muted);
+  border-color: var(--accent-border);
+  border-radius: var(--radius-1);
+}
+
+.transfer-player-map-row::before {
+  background: var(--border-strong);
+  border: 0;
+  border-radius: var(--radius-pill);
+  height: 7px;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 7px;
+}
+
+.transfer-player-map-row.selected::before {
+  background: var(--accent);
+}
+
+/* [VQA-10] 문장 표시 중복 프리뷰 캡션 정리 · 그림 표시 5열 프리셋 & 접힘 화살표 복원 · 지형 변경 빈 캔버스 안내 */
+.event-command-edit-dialog:has(.event-command-text-editor) .ecp-caption {
+  display: none;
+}
+
+.event-command-edit-dialog .page3-more-fields > summary {
+  align-items: center;
+  color: var(--text-2);
+  display: inline-flex;
+  font: var(--font-weight-semibold) var(--font-12)/1.4 var(--font-ui);
+  gap: 6px;
+}
+
+.event-command-edit-dialog .page3-more-fields > summary::before {
+  content: "▸";
+  display: inline-block;
+  transition: transform 0.14s ease;
+}
+
+.event-command-edit-dialog .page3-more-fields[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.event-command-edit-dialog .change-tile-map-preview:has(> canvas[width="0"]),
+.event-command-edit-dialog .change-tile-map-preview:not(:has(> canvas[width])) {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  min-height: 76px;
+}
+
+.event-command-edit-dialog .change-tile-map-preview:not(:has(> canvas[width]))::after {
+  color: var(--text-3);
+  content: "맵을 선택하면 바꿀 위치가 미리보기에 표시됩니다.";
+  font: var(--font-weight-medium) var(--font-12)/1.4 var(--font-ui);
+}
+
+/* 신규 머리 위 문구(floatingText) · UI 명령 · 퀘스트 목표 실시간 프리뷰 무대 */
+.ecp-floating-text-stage .ecp-floating-text-screen,
+.ecp-ui-command-stage .ecp-ui-command-screen,
+.ecp-quest-stage .ecp-quest-screen {
+  align-items: center;
+  background: var(--bg-canvas);
+  border-radius: var(--radius-2);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  justify-content: center;
+  min-height: 124px;
+  padding: var(--space-3);
+}
+
+.ecp-floating-text-bubble {
+  background: var(--bg-raised);
+  border: var(--stroke-1) solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  font: var(--font-weight-bold) var(--font-13)/1.25 var(--font-ui);
+  max-width: 100%;
+  overflow: hidden;
+  padding: 5px 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ecp-floating-text-anchor {
+  color: var(--text-3);
+  font-size: 11px;
+  line-height: 1;
+}
+
+.ecp-ui-command-pill,
+.ecp-quest-card {
+  background: var(--bg-surface);
+  border: var(--stroke-1) solid var(--border-default);
+  border-radius: var(--radius-2);
+  display: grid;
+  gap: 4px;
+  max-width: 100%;
+  padding: var(--space-2) var(--space-3);
+  width: 100%;
+}
+
+.ecp-ui-command-tag,
+.ecp-quest-badge {
+  background: var(--accent-muted);
+  border-radius: var(--radius-1);
+  color: var(--accent);
+  font: var(--font-weight-bold) 11px/1.2 var(--font-ui);
+  justify-self: start;
+  padding: 2px 6px;
+}
+
+.ecp-ui-command-text,
+.ecp-quest-body {
+  color: var(--text-1);
+  font: var(--font-weight-semibold) var(--font-12)/1.4 var(--font-ui);
+  overflow-wrap: anywhere;
+}
+
+.ecp-quest-head {
+  align-items: center;
+  display: flex;
+  gap: 6px;
+}
+
+.ecp-quest-id {
+  color: var(--text-3);
+  font: var(--font-weight-medium) 11px/1.2 var(--font-mono);
+}
+
+/* 2차 확장 이벤트 커맨드 8종 우측 프리뷰 무대 보정 및 입력 컨트롤 */
+.event-command-edit-dialog .actor-m2-number-input,
+.event-command-edit-dialog .actor-m2-textarea {
+  background: var(--bg-surface);
+  border: var(--stroke-1) solid var(--border-default);
+  border-radius: var(--radius-2);
+  color: var(--text-1);
+  font: var(--font-weight-medium) var(--font-13)/1.45 var(--font-ui);
+  padding: 7px 10px;
+  width: 100%;
+}
+
+.event-command-edit-dialog .actor-m2-textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+.ecp-inline-gauge-mock,
+.ecp-inline-banner-mock {
+  inset: auto;
+  max-width: 100%;
+  position: relative;
+  transform: none;
+  width: 100%;
+}
+
+.ecp-speech-bubble-mock {
+  background: var(--bg-surface);
+  border: var(--stroke-2) solid var(--border-strong);
+  border-radius: var(--radius-3);
+  color: var(--text-1);
+  font: var(--font-weight-semibold) var(--font-12)/1.4 var(--font-ui);
+  max-width: 100%;
+  padding: 6px 12px;
+  text-align: center;
+}
+
+.ecp-speech-mood-shout {
+  background: var(--warning-muted);
+  border-color: var(--warning);
+  color: var(--warning);
+  font-weight: var(--font-weight-bold);
+}
+
+.ecp-speech-mood-whisper {
+  border-style: dashed;
+  color: var(--text-2);
+}
+
+.ecp-speech-mood-thought {
+  border-radius: var(--radius-pill);
+  color: var(--text-2);
+}
+
+.event-command-edit-dialog .actor-m2-command-body > .field,
+.event-command-edit-dialog .actor-m2-coord-row > .field {
+  display: grid;
+  gap: 6px;
+}
+
+.event-command-edit-dialog .actor-m2-command-body > .field > span,
+.event-command-edit-dialog .actor-m2-coord-row > .field > span {
+  color: var(--text-2);
+  font: var(--font-weight-semibold) var(--font-12)/1.3 var(--font-ui);
+}

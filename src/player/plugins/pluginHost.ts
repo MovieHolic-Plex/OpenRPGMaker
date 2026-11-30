@@ -115,6 +115,14 @@ const NON_STATE_AWAIT_KINDS = new Set([
   "erasePicture",
   "movePicture",
   "showEmote",
+  "floatingText",
+  "locationBanner",
+  "speechBubble",
+  "impactFrame",
+  "toastNotification",
+  "bossIntroCard",
+  "scrollingText",
+  "crisisCountdown",
 ]);
 
 function planRequiresStatePermission(commands: readonly Command[]): boolean {

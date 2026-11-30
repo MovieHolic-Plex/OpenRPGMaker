@@ -146,6 +146,7 @@ export interface RuntimeStateSnapshot extends LifeRuntimeSnapshot {
   readonly player: { readonly x: number; readonly y: number };
   readonly switches: Record<string, boolean>;
   readonly variables: Record<string, number>;
+  readonly stringVariables?: Record<string, string>;
   readonly timers: Record<string, number>;
   readonly timerActive: Record<string, boolean>;
   readonly flags: Record<string, boolean>;
