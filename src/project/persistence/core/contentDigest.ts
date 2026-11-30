@@ -4,6 +4,7 @@ import {
   hasPendingDefaultTilesets,
   pendingDefaultTilesetBuilder,
 } from "../../defaults/lazyDefaultTilesets";
+import { isPendingLazyTileset } from "../../bundledTilesetLazy";
 
 /**
  * `canonicalJsonOf` 와 **같은 동일성**(키 순서 무시, 배열 순서·값·JSON 투영 유지)을 SHA-256 요약으로 낸다.
@@ -170,6 +171,9 @@ export async function primeSharedEntryDigests(view: unknown, yieldNow: () => Pro
       if (hasPending && pendingDefaultTilesetBuilder(dict, id)) continue;
       const entry = dict[id];
       if (!isObject(entry)) continue;
+      // 차이 보기에서 되살린 지연 타일셋(bundledTilesetDiff 「지연 되돌리기」)도 읽지 않는다 — 필드 하나만 읽어도 번들 정의를 동기로 되돌린다.
+      // 그 항목은 미리 하지 않고 예전처럼 뒤의 요약 경로가 맡는다.
+      if (isPendingLazyTileset(entry)) continue;
       if (trustedShared.has(entry) && memos.has(entry)) continue;
       if (!(await primeSharedBranches(entry, 0, clock, isStale))) return;
       sharedEntryDigest(entry, id);

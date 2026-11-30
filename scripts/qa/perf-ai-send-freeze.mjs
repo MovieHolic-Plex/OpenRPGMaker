@@ -2,7 +2,7 @@
 //   unshare -rn bash -c 'ip link set lo up; (npm run dev:worktree -- --port 9931 &); sleep 25; \
 //     QA_BASE_URL=http://127.0.0.1:9931 LABEL=before MAPS=6 node scripts/qa/perf-ai-send-freeze.mjs'
 // 재는 것(verify-shots/perf-ai-send-freeze/<LABEL>.json · <LABEL>-profile.txt):
-//   클릭 → 요청 도착 구간과 그 뒤 2초의 Long Task·LoAF 스크립트 귀속·rAF 최대 간격, CDP 프로파일 상위 함수·가장 긴 바쁜 구간.
+//   클릭 → 요청 도착 구간과 그 뒤 1.2초의 Long Task·LoAF 스크립트 귀속·rAF 최대 간격, CDP 프로파일 상위 함수·가장 긴 바쁜 구간.
 import { chromium } from "playwright";
 import { mkdirSync, writeFileSync } from "node:fs";
 

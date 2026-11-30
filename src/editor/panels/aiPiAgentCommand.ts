@@ -441,7 +441,8 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
   // 적용 권위 요약(아래 captureApplyAuthority)은 처음 한 번 타일셋·업로드 자산 항목 전부(새 프로젝트 기본 자료만 7천만 자)를 훑는다.
   // 그 항목들은 제자리에서 고치지 않는 공유 항목이라 하나씩 양보하며 미리 요약해 믿어 둔다 — 그러면 아래 동기 요약은 맵·DB 만 센다.
   // 왜(2026-11-30 실측, 91MB 프로젝트): 첫 전송 직후 이 요약 하나가 메인 스레드를 약 1.5s 세웠다(조수에게 지시하면 에디터가 멈춤).
-  await primeSharedEntryDigests(store.getCurrent(), yieldToTask, () => surface.signal?.aborted === true);
+  // 중단돼도 끝까지 미리 한다(양보하며) — 여기서 멈추면 아래 동기 요약이 남은 항목을 한 덩어리로 다시 센다. 중단 결과는 아래 실행 경로가 낸다.
+  await primeSharedEntryDigests(store.getCurrent(), yieldToTask);
   const base = store.getCurrent();
   const { base: proposalBase, baseline } = captureApplyAuthority(base);
   const config = loadAiConfig();
