@@ -3,7 +3,8 @@ import { eventWithoutDraft, mapWithCommittedEvents, projectWithoutEventDrafts, p
 import { hasEventDraftVaultEntries } from "@/project/eventDraftVault";
 import { hasChangedWorkingEventDraft, store, type ProjectChangeAnnotation, type ProjectChangeCell, type WorkingEventAdoption } from "@/project/store";
 import { canWriteTeamProject } from "@/project/teamAccess";
-import { cloneProjectSharingSharedDictionaries } from "@/project/projectClone";
+import { cloneProjectSharingSharedDictionaries, isStoreOwnedEntry } from "@/project/projectClone";
+import { shareContentDigests } from "@/project/persistence/core/contentDigest";
 import { cloneTilesetDictionaryPreservingLazy, copyTilesetDictionaryPreservingLazy } from "@/project/defaults/lazyDefaultTilesets";
 import { jsonEqual } from "@/util/structuralJson";
 import { reliefChangedCells, type ReliefChangeCell } from "@/project/relief/changes";
@@ -23,8 +24,11 @@ export const MAP_EDIT_HISTORY_EVENT = "oprn:map-edit-history-change";
  * 나머지만 다시 복제하고, 공유 항목은 스토어의 쓰기 시 복제 계약으로 보호한다.
  */
 function projectSnapshotSharingTilesets(project: Project): Project {
-  const { tilesets, assets, ...rest } = project;
-  const snapshot = projectWithoutEventDrafts({ ...rest, tilesets: {}, assets: { ...assets, uploaded: {} } } as Project);
+  const { tilesets, assets, database, ...rest } = project;
+  const shareBattleAnimations = Array.isArray(database?.battleAnimations) && isStoreOwnedEntry(database.battleAnimations);
+  const databaseForClone = shareBattleAnimations ? { ...database, battleAnimations: [] } : database;
+  const snapshot = projectWithoutEventDrafts({ ...rest, tilesets: {}, assets: { ...assets, uploaded: {} }, database: databaseForClone } as Project);
+  if (shareBattleAnimations) snapshot.database.battleAnimations = database.battleAnimations;
   // 키 순서를 원본과 맞춘다(직렬화 바이트가 같아야 하는 dedup·디버그 소비자가 있다).
   const ordered: Record<string, unknown> = {};
   for (const key of Object.keys(project)) {
@@ -34,7 +38,9 @@ function projectSnapshotSharingTilesets(project: Project): Project {
         ? { ...(snapshot.assets as object), uploaded: { ...assets.uploaded } }
         : (snapshot as unknown as Record<string, unknown>)[key];
   }
-  return ordered as unknown as Project;
+  const result = ordered as unknown as Project;
+  shareContentDigests(project, result);
+  return result;
 }
 
 type WorkingEvent = { readonly mapId: string; readonly eventId: string };

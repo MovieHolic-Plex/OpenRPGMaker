@@ -32,6 +32,7 @@ export class CameraScrollbars {
         dataset: { testid: `editor-camera-scroll-${axis}`, editorNavigationOwner: "true" },
         children: [spacer],
       });
+      node.style.contain = "layout style";
       const entry = { axis, node, spacer, position: 0, layoutKey: "", boxKey: "", ratio: 1 };
       node.addEventListener("scroll", () => {
         const position = axis === "x" ? node.scrollLeft : node.scrollTop;
@@ -78,7 +79,9 @@ export class CameraScrollbars {
       this.boxKey = nextCanvasKey;
       measuredBox = this.trackBox();
     }
-    for (const entry of this.axes) {
+    // Batch DOM reads before DOM writes across both axes so zoom/pan updates never interleave
+    // spacer style writes with scrollLeft/scrollTop reads (which forced two layouts per sync).
+    const plan = this.axes.map((entry) => {
       const horizontal = entry.axis === "x";
       const span = horizontal ? view.width : view.height;
       const mapSpan = horizontal ? mapWidth : mapHeight;
@@ -92,12 +95,18 @@ export class CameraScrollbars {
       const layoutKey = `${span}|${track}|${mapSpan}|${zoom}`;
       const layoutChanged = entry.layoutKey !== layoutKey;
       const boxChanged = measuredBox !== null || entry.boxKey !== nextCanvasKey;
+      let skip = false;
       if (!layoutChanged && !boxChanged) {
         const nativePosition = horizontal ? entry.node.scrollLeft : entry.node.scrollTop;
         // A native scroll notification may arrive after the next engine frame.
         // Never overwrite that input with the camera's previous position.
-        if (nativePosition !== entry.position) continue;
+        if (nativePosition !== entry.position) skip = true;
       }
+      return { entry, horizontal, span, mapSpan, position, track, layoutKey, layoutChanged, boxChanged, skip };
+    });
+    for (const item of plan) {
+      if (item.skip) continue;
+      const { entry, horizontal, span, mapSpan, track, layoutKey, layoutChanged, boxChanged } = item;
       if (boxChanged) {
         const box = measuredBox ?? this.trackBox();
         measuredBox = box;
@@ -126,6 +135,10 @@ export class CameraScrollbars {
         const ratioText = String(ratio);
         if (entry.node.dataset.trackRatio !== ratioText) entry.node.dataset.trackRatio = ratioText;
       }
+    }
+    for (const item of plan) {
+      if (item.skip) continue;
+      const { entry, horizontal, position } = item;
       const nextScroll = position * entry.ratio;
       if (horizontal) {
         if (Math.abs(entry.node.scrollLeft - nextScroll) >= 0.5) entry.node.scrollLeft = nextScroll;

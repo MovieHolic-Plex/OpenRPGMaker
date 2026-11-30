@@ -48,15 +48,11 @@ import { openingStillBaseId, openingStillResourceIds } from "@/project/openingSt
 import { interactivePropSpriteIds } from "@/project/interactiveProps";
 import { readTileset } from "@/project/lazyTilesetRead";
 
-export function collectResourceIds(project: Project): Set<string> {
+let cachedStaticBuiltinResourceIds: ReadonlySet<string> | null = null;
+
+function staticBuiltinResourceIds(): ReadonlySet<string> {
+  if (cachedStaticBuiltinResourceIds) return cachedStaticBuiltinResourceIds;
   const ids = new Set<string>();
-  for (const id of Object.keys(project.assets.sprites)) ids.add(id);
-  for (const id of Object.keys(project.assets.uploaded)) ids.add(id);
-  for (const profile of project.resourceProfiles) if (profile.assetId) ids.add(profile.assetId);
-  for (const id of Object.keys(project.tilesets)) {
-    const tileset = readTileset(project.tilesets, id);
-    if (tileset) ids.add(tileset.image.id);
-  }
   for (const asset of GENERATED_ASSET_PLAN.assets) {
     if (asset.status === "promoted") ids.add(asset.resourceId);
   }
@@ -82,10 +78,6 @@ export function collectResourceIds(project: Project): Set<string> {
   // 456개 효과음 카탈로그. BGM 과 같은 이유로 반드시 등록해야 한다 — 빠지면 이 효과음을
   // 지정한 프로젝트가 오디오만 무음이 되는 게 아니라 역직렬화 자체에 실패한다.
   for (const id of seCatalogResourceIds()) ids.add(id);
-  // 오프닝 컷 배경 「게임 속 맵 그대로」(map-view:<mapId>) — 맵이 있으면 쓸 수 있다(openingMapView.ts).
-  for (const id of openingMapViewResourceIds(project)) ids.add(id);
-  // 타이틀 배경 「오프닝 컷 한 순간」(opening-still:<컷>[@ms]) — 애니메틱 컷이 있으면 쓸 수 있다(openingStill.ts).
-  for (const id of openingStillResourceIds(project)) ids.add(id);
   for (const id of SCARLOXY_RESOURCE_IDS) ids.add(id);
   // 몬스터 수집 하네스 번들 종 그림. 캠페인 종이 이 id 를 쓰므로 빠지면 그 프로젝트가 역직렬화에서 던진다.
   for (const id of HARNESS_MONSTER_RESOURCE_IDS) ids.add(id);
@@ -110,6 +102,23 @@ export function collectResourceIds(project: Project): Set<string> {
   for (const id of SCARLOXY_PEOPLE_CHARSET_RESOURCE_IDS) ids.add(id);
   // 절차 생성 전투 이펙트 시트. 기본 DB 가 이 id 를 참조하므로 빠지면 기본 프로젝트조차 역직렬화에서 던진다.
   for (const id of GENERATED_EFFECT_RESOURCE_IDS) ids.add(id);
+  cachedStaticBuiltinResourceIds = ids;
+  return ids;
+}
+
+export function collectResourceIds(project: Project): Set<string> {
+  const ids = new Set<string>(staticBuiltinResourceIds());
+  for (const id of Object.keys(project.assets.sprites)) ids.add(id);
+  for (const id of Object.keys(project.assets.uploaded)) ids.add(id);
+  for (const profile of project.resourceProfiles) if (profile.assetId) ids.add(profile.assetId);
+  for (const id of Object.keys(project.tilesets)) {
+    const tileset = readTileset(project.tilesets, id);
+    if (tileset) ids.add(tileset.image.id);
+  }
+  // 오프닝 컷 배경 「게임 속 맵 그대로」(map-view:<mapId>) — 맵이 있으면 쓸 수 있다(openingMapView.ts).
+  for (const id of openingMapViewResourceIds(project)) ids.add(id);
+  // 타이틀 배경 「오프닝 컷 한 순간」(opening-still:<컷>[@ms]) — 애니메틱 컷이 있으면 쓸 수 있다(openingStill.ts).
+  for (const id of openingStillResourceIds(project)) ids.add(id);
   // 상호작용 오브젝트 멀티프레임 스트립 정식 이벤트 그래픽 id (`iprop:<id>`).
   for (const id of interactivePropSpriteIds(project)) ids.add(id);
   return ids;

@@ -5473,6 +5473,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   };
   // 데크 상태 하나가 레일 점·문장, 패널 data-ai-state, 접힘 알약을 함께 움직인다(제안서 P4).
   // 「확인 필요」 는 상태 배지 톤이 아니라 승인 대기·질문 대기·접힘 중 알림 점에서 나온다.
+  let lastDeckState: DeckState | null = null;
+  let lastDeckRestoreKey = "";
   syncDeckState = (): void => {
     const pendingApproval = proposalApi.pendingProposalMessage !== null || hasPendingQuestion();
     const attention = pendingApproval || panel.classList.contains("is-turn-attention");
@@ -5481,9 +5483,17 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       : attention
         ? "attention"
         : deckStateOfTone(statusToneOf(sourceTextOf(status)));
-    rail.setState(state);
-    panel.dataset.aiState = state;
-    setRestoreButtonState(collapsedRestore, state, sourceTextOf(status), pendingApproval ? 1 : 0);
+    const statusText = sourceTextOf(status);
+    if (state !== lastDeckState) {
+      lastDeckState = state;
+      rail.setState(state);
+      if (panel.dataset.aiState !== state) panel.dataset.aiState = state;
+    }
+    const restoreKey = `${state}|${pendingApproval ? 1 : 0}|${state === "idle" ? "" : statusText}`;
+    if (restoreKey !== lastDeckRestoreKey) {
+      lastDeckRestoreKey = restoreKey;
+      setRestoreButtonState(collapsedRestore, state, statusText, pendingApproval ? 1 : 0);
+    }
   };
   let lastRailContext: string | null = null;
   syncRailContext = (): void => {

@@ -153,7 +153,8 @@ import { BUILD_PALETTE_VISIBILITY_EVENT, isBuildPaletteEnabled, renderBuildPalet
 import { openEventEditorModal, openNewEventEditorModal } from "@/editor/panels/eventEditor/modal";
 import { getEditorMapViewport, setEditorMapViewport } from "@/editor/editorMapViewport";
 import { setClientPointTileResolver, setRegionClientRectResolver } from "@/editor/regionClientRect";
-import { setMapGestureActive } from "@/editor/mapGestureState";
+import { isMapGestureActive, setMapGestureActive } from "@/editor/mapGestureState";
+import { isAiBackgroundActivityActive } from "@/project/projectCommitLog";
 import { setCanvasPointerBridge, type CanvasGestureClaim, type CanvasPointerPoint } from "@/editor/canvasPointerBridge";
 import { resolveCanvasGestureOwner } from "@/editor/canvasPointerOwnership";
 import { repositionMapLocationLayer } from "@/editor/mapLocationLayer";
@@ -3827,9 +3828,12 @@ export class EditScene extends PhaserRuntime.Scene {
    * 동안 레이아웃을 계속 돌리게 된다. 도크를 접거나 펴는 것은 사람 속도의 사건이니 4회/초로 충분하다.
    */
   private cachedOverlayGeometry(worldView: CanvasRect, zoom: number): { readonly canvas: CanvasRect; readonly unoccluded: CanvasRect } {
+    if (this.cachedCanvasRect !== null && this.overlayGeometryReadAtMs > 0 && isMapGestureActive()) {
+      return this.geometryOrFallback(worldView, zoom);
+    }
     const elapsed = overlayGeometryNowMs() - this.overlayGeometryReadAtMs;
-    const ttl = isUserInteracting() ? 1_500 : OVERLAY_GEOMETRY_TTL_MS;
-    if (this.cachedCanvasRect === null || elapsed > ttl) {
+    const ttl = isAiBackgroundActivityActive() ? 5_000 : isUserInteracting() ? 2_500 : OVERLAY_GEOMETRY_TTL_MS;
+    if (this.cachedCanvasRect === null || this.overlayGeometryReadAtMs === 0 || elapsed > ttl) {
       return this.freshOverlayGeometry(worldView, zoom);
     }
     return this.geometryOrFallback(worldView, zoom);
