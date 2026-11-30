@@ -7,7 +7,7 @@ import data from "./modernCityDistrictKinds.json" with { type: "json" };
 import type { KRGroundNames } from "./modernCityKoreanGround";
 
 export type KRTier = "small" | "medium" | "large" | "xlarge" | "landmark";
-export type KRStripType = "B" | "blvd" | "side" | "sidep" | "alley" | "plaza" | "river";
+export type KRStripType = "B" | "blvd" | "side" | "sidep" | "alley" | "plaza" | "river" | "harbor" | "terrace";
 export interface KRStrip { readonly t: KRStripType; readonly min?: number; readonly max?: number; readonly mix?: string; readonly h?: number; readonly anchor?: readonly string[]; readonly stalls?: boolean; /** 시장 통로(벽돌 바닥, 차 없음) */ readonly arcade?: boolean }
 export interface KRMix { readonly tiers: Readonly<Partial<Record<KRTier, number>>>; readonly prefer?: readonly string[]; readonly avoid?: readonly string[]; readonly only?: readonly string[]; readonly limit?: number; /** 한 줄에 같은 유형이 몇 채까지(기본 2 — 이웃하지는 않는다) */ readonly rowLimit?: number; readonly space?: number; /** 한 줄에 같은 유형이 또 서도 된다(아파트 동) */ readonly repeat?: boolean }
 export interface KRScene { readonly on: string; readonly n: number; readonly kits: readonly { readonly k: string; readonly dx: number; readonly opt?: boolean }[] }

@@ -1,0 +1,155 @@
+{
+  "note": "object-gate owner-waive manifest for owner-ogv2-kr-regional-w1-2026-11-30 (Korean Regional Wave 1: 12 Eupnae + 18 Busan Harbor & Hillside cool-palette sprites).",
+  "items": [
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-bld-kr-nonghyup.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_blds/mc-bld-kr-nonghyup"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-bld-kr-seedshop.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_blds/mc-bld-kr-seedshop"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-bld-kr-dabang.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_blds/mc-bld-kr-dabang"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-bld-kr-gukbap.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_blds/mc-bld-kr-gukbap"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-bld-kr-yeogwan.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_blds/mc-bld-kr-yeogwan"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-bld-kr-guncheong.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_blds/mc-bld-kr-guncheong"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-bld-kr-barber.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_blds/mc-bld-kr-barber"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-bld-kr-fishmarket.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_blds/mc-bld-kr-fishmarket"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-bld-kr-hoehouse.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_blds/mc-bld-kr-hoehouse"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-bld-kr-driedfish.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_blds/mc-bld-kr-driedfish"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-bld-kr-oceancafe.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_blds/mc-bld-kr-oceancafe"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-bld-kr-ferryterm.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_blds/mc-bld-kr-ferryterm"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-bld-kr-hillhouse-A.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_blds/mc-bld-kr-hillhouse-A"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-bld-kr-hillhouse-B.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_blds/mc-bld-kr-hillhouse-B"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-intercity-bus-r.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-intercity-bus-r"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-oiljang-tent-a.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-oiljang-tent-a"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-oiljang-tent-b.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-oiljang-tent-b"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-fertilizer-pallet.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-fertilizer-pallet"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-fishing-boat-r.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-fishing-boat-r"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-trawler-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-trawler-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-tetrapod-pair.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-tetrapod-pair"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-mooring-bitt.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-mooring-bitt"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-fish-tank-blue.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-fish-tank-blue"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-icebox-stack.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-icebox-stack"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-lighthouse-red.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-lighthouse-red"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-hill-railing.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-hill-railing"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-pave-eupnae.png",
+      "kind": "terrain",
+      "label": "modern_city/ogv2_kr_regional_w1_ground/mc-prop-kr-pave-eupnae"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-quay-stone.png",
+      "kind": "terrain",
+      "label": "modern_city/ogv2_kr_regional_w1_ground/mc-prop-kr-quay-stone"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-sea-water.png",
+      "kind": "terrain",
+      "label": "modern_city/ogv2_kr_regional_w1_ground/mc-prop-kr-sea-water"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-hill-wall.png",
+      "kind": "terrain",
+      "label": "modern_city/ogv2_kr_regional_w1_ground/mc-prop-kr-hill-wall"
+    }
+  ]
+}
