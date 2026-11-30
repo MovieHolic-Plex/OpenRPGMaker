@@ -11,15 +11,108 @@ import type Phaser from "phaser";
 type SceneImageHost = {
   readonly textures: Pick<Phaser.Textures.TextureManager, "exists">;
   readonly load: Pick<Phaser.Loader.LoaderPlugin, "image" | "once" | "off" | "on" | "start" | "isLoading">;
+  readonly sys?: { readonly isActive?: () => boolean };
 };
 
+type QueuedImageRequest = {
+  readonly textureKey: string;
+  readonly url: string;
+  readonly attempt: number;
+  readonly maxRetries: number;
+  readonly resolve: (key: string | undefined) => void;
+};
+
+type DeferredLoaderQueue = {
+  waiting: boolean;
+  readonly items: QueuedImageRequest[];
+};
+
+const DEFAULT_IMAGE_RETRIES = 2;
+const RETRY_BASE_DELAY_MS = 300;
 const pendingLoads = new WeakMap<object, Map<string, Promise<string | undefined>>>();
+const deferredQueues = new WeakMap<object, DeferredLoaderQueue>();
+
+function isRetryableImageUrl(url: string): boolean {
+  return url.length > 0 && !url.startsWith("data:") && !url.startsWith("blob:");
+}
+
+function sceneStillAlive(scene: SceneImageHost): boolean {
+  return scene.sys?.isActive ? scene.sys.isActive() : true;
+}
+
+function startOrDeferImageRequest(
+  scene: SceneImageHost,
+  inFlight: Map<string, Promise<string | undefined>>,
+  request: QueuedImageRequest,
+): void {
+  if (!sceneStillAlive(scene)) {
+    inFlight.delete(request.textureKey);
+    request.resolve(undefined);
+    return;
+  }
+  if (scene.textures.exists(request.textureKey)) {
+    inFlight.delete(request.textureKey);
+    request.resolve(request.textureKey);
+    return;
+  }
+  // Phaser LoaderPlugin 은 LOADING/PROCESSING 중에 넣은 파일이 loadComplete() 의 list.clear() 로
+  // 증발하거나 start() 가 무시될 수 있다. 진행 중인 배치가 끝난 직후 새 배치로 안전하게 시작한다.
+  if (typeof scene.load.isLoading === "function" && scene.load.isLoading()) {
+    let queue = deferredQueues.get(scene);
+    if (!queue) {
+      queue = { waiting: false, items: [] };
+      deferredQueues.set(scene, queue);
+    }
+    queue.items.push(request);
+    if (!queue.waiting) {
+      queue.waiting = true;
+      scene.load.once("complete", () => {
+        queue!.waiting = false;
+        const batch = queue!.items.splice(0, queue!.items.length);
+        if (batch.length === 0) return;
+        for (const item of batch) {
+          startOrDeferImageRequest(scene, inFlight, item);
+        }
+      });
+    }
+    return;
+  }
+
+  const finish = (): void => {
+    scene.load.off(`filecomplete-image-${request.textureKey}`, onComplete);
+    scene.load.off("loaderror", onError);
+  };
+  const onComplete = (): void => {
+    finish();
+    inFlight.delete(request.textureKey);
+    request.resolve(request.textureKey);
+  };
+  const onError = (file: { readonly key?: string }): void => {
+    if (file.key !== request.textureKey) return;
+    finish();
+    if (request.attempt < request.maxRetries && isRetryableImageUrl(request.url) && sceneStillAlive(scene)) {
+      const nextAttempt = request.attempt + 1;
+      const delayMs = RETRY_BASE_DELAY_MS * nextAttempt;
+      setTimeout(() => {
+        startOrDeferImageRequest(scene, inFlight, { ...request, attempt: nextAttempt });
+      }, delayMs);
+      return;
+    }
+    inFlight.delete(request.textureKey);
+    request.resolve(undefined);
+  };
+  scene.load.once(`filecomplete-image-${request.textureKey}`, onComplete);
+  scene.load.on("loaderror", onError);
+  scene.load.image(request.textureKey, request.url);
+  if (typeof scene.load.isLoading !== "function" || !scene.load.isLoading()) scene.load.start();
+}
 
 /** 성공하면 그 텍스처 키를, 로드 실패면 `undefined` 를 돌려준다(예외를 던지지 않는다). */
 export function ensureSceneImageTexture(
   scene: SceneImageHost,
   textureKey: string,
   url: string,
+  options?: { readonly retries?: number },
 ): Promise<string | undefined> {
   if (scene.textures.exists(textureKey)) return Promise.resolve(textureKey);
   const inFlight = pendingLoads.get(scene) ?? new Map<string, Promise<string | undefined>>();
@@ -27,25 +120,15 @@ export function ensureSceneImageTexture(
   const existing = inFlight.get(textureKey);
   if (existing) return existing;
 
+  const maxRetries = Math.max(0, options?.retries ?? (isRetryableImageUrl(url) ? DEFAULT_IMAGE_RETRIES : 0));
   const promise = new Promise<string | undefined>((resolve) => {
-    const finish = (): void => {
-      scene.load.off(`filecomplete-image-${textureKey}`, onComplete);
-      scene.load.off("loaderror", onError);
-      inFlight.delete(textureKey);
-    };
-    const onComplete = (): void => {
-      finish();
-      resolve(textureKey);
-    };
-    const onError = (file: { readonly key?: string }): void => {
-      if (file.key !== textureKey) return;
-      finish();
-      resolve(undefined);
-    };
-    scene.load.once(`filecomplete-image-${textureKey}`, onComplete);
-    scene.load.on("loaderror", onError);
-    scene.load.image(textureKey, url);
-    if (!scene.load.isLoading()) scene.load.start();
+    startOrDeferImageRequest(scene, inFlight, {
+      textureKey,
+      url,
+      attempt: 0,
+      maxRetries,
+      resolve,
+    });
   });
   inFlight.set(textureKey, promise);
   return promise;

@@ -10,6 +10,7 @@ import {
   ensureUploadedCharsetTextures,
   loadBundledAssets,
   rawCharsetTextureKey,
+  recoverFailedBundledChipsets,
   registerUploadedCharsetTextures,
 } from "@/assets/bundled";
 import { RESOURCE_SLICING } from "@/assets/resourceSlicing";
@@ -113,8 +114,9 @@ function fakeScene() {
     started,
     addTexture,
     completeLoad(): void {
-      for (const listener of loaderOnce.get("complete") ?? []) listener();
+      const listeners = loaderOnce.get("complete") ?? [];
       loaderOnce.delete("complete");
+      for (const listener of listeners) listener();
     },
   };
 }
@@ -269,5 +271,87 @@ describe("uploaded charset transparency", () => {
     loaded.addTexture("tex_joseon_baram", sourceImage(480, 608));
     ensureBundledProjectTextures(loaded.scene, project);
     expect(loaded.queued.map((entry) => entry.key)).not.toContain("tex_joseon_baram");
+  });
+
+  it("defers bundled chipset loading until an active Phaser loader batch completes", () => {
+    const harness = fakeScene();
+    let loading = true;
+    Object.assign(harness.scene.load, { isLoading: () => loading });
+    const project = createBlankProject();
+    const tileset = Object.values(project.tilesets)[0]!;
+    (tileset as { textureKey: string }).textureKey = "tex_joseon_baram";
+    let redrawn = 0;
+
+    ensureBundledProjectTextures(harness.scene, project, () => { redrawn += 1; });
+
+    // 로더가 바쁜 동안에는 끼워 넣지 않는다(Phaser loadComplete 의 list.clear 증발 방지).
+    expect(harness.queued).toHaveLength(0);
+    expect(harness.started).toHaveLength(0);
+
+    // 앞 배치가 끝나면 즉시 새 배치로 번들 칩셋을 큐잉·시작한다.
+    loading = false;
+    harness.completeLoad();
+    expect(harness.queued.map((entry) => entry.key)).toContain("tex_joseon_baram");
+    expect(harness.started).toHaveLength(1);
+
+    harness.addTexture("tex_joseon_baram", sourceImage(480, 608));
+    harness.completeLoad();
+    expect(redrawn).toBe(1);
+  });
+
+  it("notifies a second caller waiting on an already in-flight bundled chipset", () => {
+    const harness = fakeScene();
+    const project = createBlankProject();
+    const tileset = Object.values(project.tilesets)[0]!;
+    (tileset as { textureKey: string }).textureKey = "tex_joseon_baram";
+    let first = 0;
+    let second = 0;
+
+    ensureBundledProjectTextures(harness.scene, project, () => { first += 1; });
+    ensureBundledProjectTextures(harness.scene, project, () => { second += 1; });
+    expect(harness.queued.filter((entry) => entry.key === "tex_joseon_baram")).toHaveLength(1);
+
+    harness.addTexture("tex_joseon_baram", sourceImage(480, 608));
+    harness.completeLoad();
+    expect(first).toBe(1);
+    expect(second).toBe(1);
+  });
+
+  it("retries a transiently failed bundled chipset and recovers placeholder textures", () => {
+    vi.useFakeTimers();
+    try {
+      const harness = fakeScene();
+      Object.assign(harness.scene.textures, {
+        remove: (key: string) => { harness.textures.delete(key); },
+      });
+      const project = createBlankProject();
+      const tileset = Object.values(project.tilesets)[0]!;
+      (tileset as { textureKey: string }).textureKey = "tex_joseon_baram";
+      let redrawn = 0;
+
+      // 1차 시도 실패(텍스처 미등록 채 complete)
+      ensureBundledProjectTextures(harness.scene, project, () => { redrawn += 1; });
+      harness.completeLoad();
+      expect(harness.textures.has("tex_joseon_baram")).toBe(false);
+
+      // 백오프 뒤 자동 재시도 → 성공
+      vi.advanceTimersByTime(400);
+      expect(harness.queued.filter((entry) => entry.key === "tex_joseon_baram")).toHaveLength(2);
+      harness.addTexture("tex_joseon_baram", sourceImage(480, 608));
+      harness.completeLoad();
+      expect(harness.textures.get("tex_joseon_baram")!.frames.length).toBeGreaterThan(1140);
+      expect(redrawn).toBeGreaterThanOrEqual(2);
+
+      // PlayScene 플레이스홀더 복구 경로: 기존 플레이스홀더 제거 후 재다운로드
+      let recovered = 0;
+      recoverFailedBundledChipsets(harness.scene, project, ["tex_joseon_baram"], () => { recovered += 1; });
+      expect(harness.textures.has("tex_joseon_baram")).toBe(false);
+      harness.addTexture("tex_joseon_baram", sourceImage(480, 608));
+      harness.completeLoad();
+      expect(harness.textures.has("tex_joseon_baram")).toBe(true);
+      expect(recovered).toBe(1);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

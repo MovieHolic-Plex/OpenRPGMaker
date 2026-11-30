@@ -21,6 +21,7 @@ import { clearAllSceneEmotes, syncSceneEmotes } from "@/player/playSceneEmotes";
 import { getLoadedPhaser } from "@/app/phaserRuntime";
 import {
   loadBundledAssets,
+  recoverFailedBundledChipsets,
   registerBundledFrames,
 } from "@/assets/bundled";
 import type { BattleResult } from "@/battle/runtime";
@@ -260,7 +261,7 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
       }
     };
     this.load.on("progress", reportProgress);
-    this.load.on("loaderror", (file: Phaser.Loader.File) => {
+    const onPreloadError = (file: Phaser.Loader.File): void => {
       const failure = { key: file.key, url: typeof file.url === "string" ? file.url : file.src };
       if (this.failedAssetLoads.length >= MAX_FAILED_ASSETS) this.failedAssetLoads.shift();
       this.failedAssetLoads.push(failure);
@@ -270,6 +271,10 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
         ok: false,
         detail: `에셋 로드 실패: ${failure.key} (${failure.url})`,
       }, undefined, diagnosticOwner);
+    };
+    this.load.on("loaderror", onPreloadError);
+    this.load.once("complete", () => {
+      this.load.off("loaderror", onPreloadError);
     });
     reportProgress(0);
     loadBundledAssets(this, store.getCurrent());
@@ -326,6 +331,22 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
     this.syncHandSlotChip();
     this.playerSprite = resolvePlayerSpriteResource(project, this.session);
     this.loadMap(this.session.currentMapId, { preserveErasedEvents: true, applyDefaultLighting: false, applyMapBgm: false });
+    if (this.failedAssetLoads.length > 0) {
+      recoverFailedBundledChipsets(
+        this,
+        project,
+        this.failedAssetLoads.map((entry) => entry.key),
+        () => {
+          if (!this.sys.isActive()) return;
+          for (let i = this.failedAssetLoads.length - 1; i >= 0; i -= 1) {
+            if (this.textures.exists(this.failedAssetLoads[i]!.key)) {
+              this.failedAssetLoads.splice(i, 1);
+            }
+          }
+          this.renderTiles();
+        },
+      );
+    }
     this.tileX = this.session.x;
     this.tileY = this.session.y;
     // 저장(또는 QA 체크포인트)에 남은 방향으로 선다. 없으면 기본 아래.
@@ -845,6 +866,22 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
     const project = store.getCurrent();
     this.playerSprite = resolvePlayerSpriteResource(project, this.session);
     this.loadMap(this.session.currentMapId, { preserveErasedEvents: true, applyDefaultLighting: false, applyMapBgm: false });
+    if (this.failedAssetLoads.length > 0) {
+      recoverFailedBundledChipsets(
+        this,
+        project,
+        this.failedAssetLoads.map((entry) => entry.key),
+        () => {
+          if (!this.sys.isActive()) return;
+          for (let i = this.failedAssetLoads.length - 1; i >= 0; i -= 1) {
+            if (this.textures.exists(this.failedAssetLoads[i]!.key)) {
+              this.failedAssetLoads.splice(i, 1);
+            }
+          }
+          this.renderTiles();
+        },
+      );
+    }
     void this.syncMinimap();
     this.tileX = this.session.x;
     this.tileY = this.session.y;

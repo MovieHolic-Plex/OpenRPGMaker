@@ -23,16 +23,36 @@ export const BUNDLED_LOOK_JSON_LAZY = true;
 
 const warned = new Set<string>();
 
+const LOOK_JSON_FETCH_ATTEMPTS = 3;
+const LOOK_JSON_RETRY_BASE_MS = 350;
+
+function isRetryableStatus(status: number): boolean {
+  return status === 429 || status === 408 || status >= 500;
+}
+
 export function bundledLookJsonSync<K extends BundledLookJsonKey>(key: K): BundledLookJsonData[K] {
   if (!warned.has(key)) {
     warned.add(key);
     console.warn(`[bundled-look-json] ${key} 를 미리 읽지 않아 동기로 읽습니다 — preloadBundledLookJson 을 앞에서 await 하세요.`);
   }
-  const xhr = new XMLHttpRequest();
-  xhr.open("GET", URLS[key], false);
-  xhr.send();
-  if (xhr.status !== 200 && xhr.status !== 0) throw new Error(`번들 겉모습 자료 ${key} 를 읽지 못했습니다 (HTTP ${xhr.status})`);
-  return JSON.parse(xhr.responseText) as BundledLookJsonData[K];
+  let lastStatus = 0;
+  let lastError: unknown = null;
+  for (let attempt = 0; attempt < LOOK_JSON_FETCH_ATTEMPTS; attempt += 1) {
+    try {
+      const xhr = new XMLHttpRequest();
+      xhr.open("GET", URLS[key], false);
+      xhr.send();
+      if (xhr.status === 200 || xhr.status === 0) {
+        return JSON.parse(xhr.responseText) as BundledLookJsonData[K];
+      }
+      lastStatus = xhr.status;
+      if (!isRetryableStatus(xhr.status)) break;
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  if (lastError) throw lastError;
+  throw new Error(`번들 겉모습 자료 ${key} 를 읽지 못했습니다 (HTTP ${lastStatus})`);
 }
 
 let reader: BundledLookJsonReader | null = null;
@@ -46,7 +66,18 @@ export async function loadBundledLookJsonEntry<K extends BundledLookJsonKey>(
   onBytes?: (bytes: number) => void,
 ): Promise<BundledLookJsonData[K]> {
   if (reader) return JSON.parse(await reader(URLS[key], onBytes ?? (() => undefined))) as BundledLookJsonData[K];
-  const response = await fetch(URLS[key]);
-  if (!response.ok) throw new Error(`번들 겉모습 자료 ${key} 를 읽지 못했습니다 (HTTP ${response.status})`);
-  return (await response.json()) as BundledLookJsonData[K];
+  let lastError: unknown = null;
+  for (let attempt = 0; attempt < LOOK_JSON_FETCH_ATTEMPTS; attempt += 1) {
+    try {
+      const response = await fetch(URLS[key]);
+      if (response.ok) return (await response.json()) as BundledLookJsonData[K];
+      lastError = new Error(`번들 겉모습 자료 ${key} 를 읽지 못했습니다 (HTTP ${response.status})`);
+      if (!isRetryableStatus(response.status) || attempt + 1 >= LOOK_JSON_FETCH_ATTEMPTS) throw lastError;
+    } catch (error) {
+      lastError = error;
+      if (attempt + 1 >= LOOK_JSON_FETCH_ATTEMPTS) throw error;
+    }
+    await new Promise((resolve) => setTimeout(resolve, LOOK_JSON_RETRY_BASE_MS * (attempt + 1)));
+  }
+  throw lastError ?? new Error(`번들 겉모습 자료 ${key} 를 읽지 못했습니다`);
 }
