@@ -32,7 +32,7 @@ import { isolateTimers } from "./mergedTeardown";
 import { directV2Turn, fastApplyTurn, fastWarnings, isFatalFastRegionProblem } from "@/ai/v2/turn/fastApply";
 import { createV2Turn } from "@/ai/v2/turn/turn";
 import { composePiTask } from "@/ai/piAgent/executionRoute";
-import { wholeGame } from "./support/declare";
+import { declared, wholeGame } from "./support/declare";
 
 // Autonomy-level core model mapping: level id -> LLM/session knobs.
 // Tests machine-consumed values (ids, resolution fields); metadata prose is
@@ -1453,6 +1453,9 @@ describe("intentDeclaration", () => {
         ending: { name: "진실", condition: "s1" },
       } as never;
       const selectedContinue = composePiTask("계속", formatV2RegionNote(scope, "계속"));
+      // «계속» 낱말로 이어 하기를 짐작하지 않는다 — 선언 없는 영역 턴은 빠른 적용이고, 이어 하기 선언(scope continue)이어야 게임 하나 절차를 물려받는다(§10 1번).
+      expect(fastApplyTurn(selectedContinue, wholeGameProject)).toBe(true);
+      declared(selectedContinue, { scope: "continue" });
       expect(fastApplyTurn(selectedContinue, wholeGameProject)).toBe(false);
       expect(directV2Turn(wholeGameProject, selectedContinue)).toBe(false);
       expect(fastApplyTurn(composePiTask("여기 나무 심어 줘", formatV2RegionNote(scope, "여기 나무 심어 줘")), wholeGameProject)).toBe(true);
