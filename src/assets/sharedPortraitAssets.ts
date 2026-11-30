@@ -601,10 +601,24 @@ export function sharedPortraitSetHasFaceCells(setId: string): boolean {
   return FACE_EXPRESSION_SETS.some((set) => set.id === setId);
 }
 
+const BY_SET_ID = new Map<string, SharedPortraitAsset[]>();
+for (const asset of SHARED_PORTRAIT_ASSETS) {
+  let list = BY_SET_ID.get(asset.setId);
+  if (!list) {
+    list = [];
+    BY_SET_ID.set(asset.setId, list);
+  }
+  list.push(asset);
+}
+const EXPRESSIONS_BY_SET_ID = new Map<string, readonly SharedPortraitExpression[]>();
+for (const [setId, list] of BY_SET_ID) {
+  const found = new Set(list.map((asset) => asset.expression));
+  EXPRESSIONS_BY_SET_ID.set(setId, SHARED_PORTRAIT_EXPRESSIONS.filter((expression) => found.has(expression)));
+}
+
 /** 이 세트에 실제로 그려져 있는 표정(공용 76종은 16개, 현대 연애 세트는 5개). */
 export function sharedPortraitExpressionsOfSet(setId: string): readonly SharedPortraitExpression[] {
-  const found = new Set(SHARED_PORTRAIT_ASSETS.filter((asset) => asset.setId === setId).map((asset) => asset.expression));
-  return SHARED_PORTRAIT_EXPRESSIONS.filter((expression) => found.has(expression));
+  return EXPRESSIONS_BY_SET_ID.get(setId) ?? [];
 }
 
 /** 공용 초상 하나가 참조되면 런타임이 대사 표정으로 바꿔 쓸 수 있는 같은 모양 5장(내보내기용). */
@@ -617,7 +631,7 @@ export function sharedPortraitExpressionSiblings(resourceId: string): readonly s
 
 /** 표정 세트 id → 그 세트의 흉상·전신 10장. */
 export function sharedPortraitsForSet(setId: string): readonly SharedPortraitAsset[] {
-  return SHARED_PORTRAIT_ASSETS.filter((asset) => asset.setId === setId);
+  return BY_SET_ID.get(setId) ?? [];
 }
 
 /** 얼굴 낱장 id(shared-<줄기>-expressions-NN) 또는 공용 초상 id → 표정 세트 id. */
