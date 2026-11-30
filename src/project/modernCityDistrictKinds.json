@@ -1430,7 +1430,7 @@
    "strips": [
     {
      "t": "B",
-     "min": 8,
+     "min": 10,
      "max": 11,
      "mix": "campus",
      "anchor": [
@@ -1450,21 +1450,12 @@
      "mix": "campus"
     },
     {
-     "t": "alley"
-    },
-    {
-     "t": "B",
-     "min": 6,
-     "max": 10,
-     "mix": "campus"
-    },
-    {
      "t": "blvd"
     },
     {
      "t": "B",
      "min": 6,
-     "max": 8,
+     "max": 9,
      "mix": "campus"
     },
     {
