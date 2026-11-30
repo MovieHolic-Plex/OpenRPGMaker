@@ -5,7 +5,7 @@
 - Target: `mock-C.png` / `mock-C-working.png` (owner approved, ≥95% match). Apple-like
   rule: one place per job, quiet text instead of chips, glass only for things that float.
 - Top bar 52px: ◧ sidebar toggle · `프로젝트 / 맵 이름 ⌄` (project gray, map bold, chevron
-  only on the map) · quiet save text (`저장됨 HH:MM`, demo `예제 · 저장 안 됨`) | centered
+  only on the map) · quiet save text (`저장됨`, time in the tooltip; demo `예제`, "이 탭에만" in tooltip/status). The project crumb shows the name before a `:` / ` — ` subtitle; the full name is the tooltip | centered
   macOS segmented control (gray track, white raised pill, 13px) | 자료집 · blue ▶ 테스트 실행.
   The brand mark stays in DOM only. The map-name menu holds 맵 설정… · 분위기 · 광원 ·
   월드 보드 (M) · 맵 바꾸기… · 미니맵 보기 — the old minimap head buttons.

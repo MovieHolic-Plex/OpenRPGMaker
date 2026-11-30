@@ -10,7 +10,8 @@
 | 맵 설정 · 분위기 · 월드 보드 · 맵 바꾸기 | 미니맵 머리 ⚙ ☀ ◈ · 맵 이름 | 톱바 맵 이름 메뉴 `menu-map-crumb` → `menu-map-settings` · `menu-map-mood` · `menu-map-world-board`(M) · `menu-map-switch` · `menu-map-minimap` (`mapMenuCommands`). 분위기·맵 바꾸기는 미니맵을 먼저 띄운다 |
 | 미니맵 | 늘 떠 있음(접기 −/+) | 평소 숨김(`oprn:floating-minimap-shown`). 오른쪽 아래 배율 알약 지도 단추 `canvas-zoom-minimap`, 맵 메뉴, ⌘K 「화면: 미니맵 보기/숨기기」가 `FLOATING_MINIMAP_TOGGLE_EVENT` 로 띄운다. 머리 × 는 닫기. 숨은 동안 썸네일·오버레이를 그리지 않는다 |
 | 배율 | 가운데 위 도구 알약의 `editor-zoom-group` | 오른쪽 아래 `canvas-zoom-pill` (`canvasToolPill.ts renderCanvasZoomPill`, 호스트는 `editorZoomToolbar.setCanvasZoomPillHost`): [지도 \| `canvas-zoom-out` · `editor-zoom-group`(목록은 위로) · `canvas-zoom-in`] |
-| 저장 상태 | 톱바 오른쪽 | 경로 바로 뒤 옅은 글자(`toolbar-save`, 같은 testid·title). 예제(?demo=)는 「예제 · 저장 안 됨」 — 캔버스 위 예제 띠(`save-skip-banner`)는 띄우지 않는다 |
+| 저장 상태 | 톱바 오른쪽 | 경로 바로 뒤 옅은 글자(`toolbar-save`, 같은 testid). 평소 「저장됨」 한 낱말 — 시각은 title(「저장됨 HH:MM — 프로젝트 저장 (Ctrl+S)」). 예제(?demo=)는 「예제」 — 「예제 · 저장 안 됨」은 title·aria-label, 「이 탭에만 있어요」는 상태 줄(`toolbar-save-autosave`) — 캔버스 위 예제 띠(`save-skip-banner`)는 띄우지 않는다 |
+| 경로의 프로젝트 이름 | 전체 이름(말줄임) | 부제(`:` · ` — ` 뒤)를 뗀 앞 이름(`projectCrumbLabel`). 전체 이름은 title·프로젝트 메뉴 |
 | 기물 · NPC·이벤트 떠 있는 창 | 좌하단 독 `canvas-bottom-dock` | 독 막대는 hidden(DOM 유지). 창은 O·D / U 단축키와 ⌘K 「플로팅 오브젝트 팔레트」, 톱바 레이어 기물·이벤트가 같은 일을 한다 |
 | 팔레트 종류 | 팔레트 맨 위 「기물 \| 타일」 | 없음 — 팔레트는 톱바 레이어를 따른다(`paletteKindToggle.ts` 는 남김) |
 | 자주 쓰는 타일 | 팔레트 머리 줄 | 팔레트 ⋯ 메뉴 맨 위 「자주 쓰는 타일」(`palette-recent-*` testid 그대로). 머리 줄은 `palette-head-title`(「바닥 타일」/「상위 타일」) + 검색 · ⋯ |
