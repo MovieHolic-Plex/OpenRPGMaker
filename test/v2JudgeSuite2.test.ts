@@ -19,8 +19,6 @@ import { mapIdsError } from "@/editor/tools/musicAuthoringTools";
 import { isolateTimers } from "./mergedTeardown";
 import { runTodoCheck } from "@/ai/v2/judge/todoChecks";
 import { adviseTurn, compactToolLog, parseAdvisorReply, summarizeProjectDiff } from "@/ai/v2/judge/advisor";
-import { wantsWholeGame } from "@/ai/v2/request/readers";
-import { INTENT_NOTE_BOUNDARY } from "@/ai/piAgent/monsterGameRequest";
 
 describe("storeMusic", () => {
   isolateTimers();
