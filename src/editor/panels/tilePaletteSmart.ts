@@ -101,6 +101,9 @@ function clearMenuDismiss(): void {
 export function resetSmartPaletteForTests(): void {
   viewByTileset.clear();
   tilesetBitmapCache.clear();
+  for (const source of decodedBitmapCache.values()) {
+    if (typeof ImageBitmap !== "undefined" && source instanceof ImageBitmap) source.close();
+  }
   decodedBitmapCache.clear();
   decodedBitmapPending.clear();
   brushThumbnailCache.clear();
@@ -1251,12 +1254,31 @@ function tilesetBitmap(url: string): HTMLImageElement {
 function storeDecodedBitmap(url: string, source: CanvasImageSource): void {
   if (decodedBitmapCache.size >= TILESET_BITMAP_CACHE_LIMIT) {
     const oldest = decodedBitmapCache.keys().next().value;
-    if (oldest !== undefined) decodedBitmapCache.delete(oldest);
+    if (oldest !== undefined) {
+      const evicted = decodedBitmapCache.get(oldest);
+      decodedBitmapCache.delete(oldest);
+      if (typeof ImageBitmap !== "undefined" && evicted instanceof ImageBitmap) evicted.close();
+    }
   }
   decodedBitmapCache.set(url, source);
 }
 
 async function decodeTilesetSource(url: string, image: HTMLImageElement): Promise<CanvasImageSource | null> {
+  // Chromium 에서 createImageBitmap(HTMLImageElement) 는 2048×7728 PNG 를 메인 스레드에서 205~212ms 동기로 디코딩하지만,
+  // fetch(url) → blob → createImageBitmap(blob) 은 백그라운드 스레드 풀에서 디코딩해 메인 스레드 LongTask 를 0ms 로 없앤다.
+  if (typeof createImageBitmap === "function" && typeof fetch === "function") {
+    try {
+      const response = await fetch(url);
+      if (response.ok) {
+        const blob = await response.blob();
+        const bitmap = await createImageBitmap(blob);
+        storeDecodedBitmap(url, bitmap);
+        return bitmap;
+      }
+    } catch {
+      // fetch/Blob 미지원(테스트·인라인 등) 시 HTMLImageElement 경로로 폴백.
+    }
+  }
   if (!image.complete || image.naturalWidth <= 0) {
     const loaded = await new Promise<boolean>((resolve) => {
       if (image.complete && image.naturalWidth > 0) { resolve(true); return; }

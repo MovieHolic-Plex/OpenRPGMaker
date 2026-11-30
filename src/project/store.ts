@@ -32,8 +32,9 @@ import type { SaveResult } from "./persistence/types";
 import type { RemoteProjectTarget } from "./persistence/target";
 import { isSharedDemoProjectId, SHARED_DEMO_PROJECT_ID } from "./sharedDemoProject";
 import { committedEventView, eventWithoutDraft, projectViewWithoutEventDrafts, projectWithoutEventDrafts, projectWithoutEventDraftsSharingSharedDictionaries } from "./eventDrafts";
-import { forgetTrustedSharedEntries, jsonContentDigest, primeSharedEntryDigests, shareContentDigests, sharedEntryDigest, withTrustedSharedEntries } from "./persistence/core/contentDigest";
+import { forgetTrustedSharedEntries, jsonContentDigest, primeSharedEntryDigests, shareContentDigests, sharedEntryDigest, trustSharedProjectEntries, withTrustedSharedEntries } from "./persistence/core/contentDigest";
 import { hasPendingDefaultTilesets, pendingDefaultTilesetBuilder } from "./defaults/lazyDefaultTilesets";
+import { isPendingLazyTileset } from "./bundledTilesetLazy";
 import { afterBootSettled } from "@/util/bootSettled";
 import { yieldToIdleSlice, yieldToTask } from "@/util/yieldToTask";
 import { applyCleanedProjection, cloneCommandContainersForMove, projectWithEventRevision, cloneProjectForUpdate, cloneProjectSharingReferenceDocuments, finishProjectUpdate, trustStoreOwnedEntries } from "./projectClone";
@@ -1328,6 +1329,10 @@ class ProjectStore {
     const stale = (): boolean => this.contentLineage !== lineage || this.persistedBaseline !== baseline;
     const yieldForBaselineWarm = (): Promise<void> => yieldToIdleSlice();
     const warm = async (): Promise<void> => {
+      if (this.deferredBootNormalization) {
+        await this.whenBootNormalized().catch(() => undefined);
+      }
+      await yieldForBaselineWarm();
       if (stale()) return;
       // 요약 기억이 아직 없는 타일셋(부팅 정규화를 건너뛴 문서는 로드가 요약을 미룬다 — electronRepository)은 여기서 하나씩 양보하며 먼저 만든다.
       // 한 번에 문서 전체를 요약하면 첫 화면 뒤에 메인 스레드가 7.8s 멈췄다(2026-10-14 실측, 타일셋 379칸 98MB).
@@ -1363,7 +1368,9 @@ class ProjectStore {
         const hasPending = hasPendingDefaultTilesets(tilesets);
         for (const id of Object.keys(tilesets)) {
           if (hasPending && pendingDefaultTilesetBuilder(tilesets, id)) continue;
-          sharedEntryDigest(tilesets[id], id);
+          const entry = tilesets[id];
+          if (entry && typeof entry === "object" && isPendingLazyTileset(entry)) continue;
+          sharedEntryDigest(entry, id);
         }
       }
     };
@@ -2078,7 +2085,12 @@ class ProjectStore {
     ];
     const appliedNormalizers = normalizers.filter(([, applied]) => applied).map(([name]) => name);
     const changed = digestChanges ? before !== jsonContentDigest(this.current) : !skipNormalizers && appliedNormalizers.length > 0;
-    if (!skipNormalizers) forgetTrustedSharedEntries();
+    if (!skipNormalizers) {
+      forgetTrustedSharedEntries();
+      // digestChanges 가 방금 신뢰 없이 this.current 전체를 끝까지 대조해 요약을 마쳤으므로 타일셋은 신뢰로 승격한다
+      // (업로드 자산은 아래 repairUploadedFacesetSheets 가 고칠 수 있으므로 타일셋만 신뢰한다).
+      if (digestChanges) trustSharedProjectEntries({ tilesets: this.current.tilesets });
+    }
     // 정규화기가 타일셋 원소를 제자리에서 고쳤을 수 있다 — 그 전에 만든 번들 차이 보기는 버리고 다음 저장 보기에서 다시 만든다.
     if (!skipNormalizers) forgetBundledTilesetDiffViews(this.current);
     // 표식은 변경 판정(요약 대조) 뒤에 새긴다 — 표식 때문에 «정규화기가 손댔다»고 오판하지 않는다.

@@ -207,6 +207,7 @@ import type { ReliefData } from "@/project/relief/types";
 import { ReliefLiveStrips } from "@/editor/reliefLiveStrips";
 import { SunlightLayer } from "@/player/sunlightLayer";
 import { ensureTilesetTexture } from "@/editor/tilesetImage";
+import { isUserInteracting } from "@/util/yieldToTask";
 
 const PhaserRuntime = getLoadedPhaser();
 
@@ -383,6 +384,7 @@ export class EditScene extends PhaserRuntime.Scene {
   private readonly tileChunks: Map<string, Phaser.GameObjects.Container> = new Map();
   private cameraPanController: CameraPanController | null = null;
   private mapEdgeBand: Phaser.GameObjects.Graphics | null = null;
+  private mapEdgeBandPainted = false;
   private pointerOverCanvas = false;
   /**
    * 테두리 드래그 한 번. 호버는 안내만 하고 크기는 이 상태가 있을 때만 바뀐다.
@@ -2438,7 +2440,10 @@ export class EditScene extends PhaserRuntime.Scene {
   }
 
   private clearMapEdgeBand(): void {
-    this.mapEdgeBand?.clear();
+    if (this.mapEdgeBandPainted) {
+      this.mapEdgeBand?.clear();
+      this.mapEdgeBandPainted = false;
+    }
     if (!this.mapEdgeDrag) this.setMapEdgeCursor("");
   }
 
@@ -2579,6 +2584,7 @@ export class EditScene extends PhaserRuntime.Scene {
     if (axes.right) band.fillRect(mapWidthPx, 0, thickness, mapHeightPx);
     if (axes.up) band.fillRect(0, -thickness, mapWidthPx, thickness);
     if (axes.down) band.fillRect(0, mapHeightPx, mapWidthPx, thickness);
+    this.mapEdgeBandPainted = true;
   }
 
   private handleShortcut(event: KeyboardEvent): void {
@@ -3813,7 +3819,9 @@ export class EditScene extends PhaserRuntime.Scene {
    * 동안 레이아웃을 계속 돌리게 된다. 도크를 접거나 펴는 것은 사람 속도의 사건이니 4회/초로 충분하다.
    */
   private cachedOverlayGeometry(worldView: CanvasRect, zoom: number): { readonly canvas: CanvasRect; readonly unoccluded: CanvasRect } {
-    if (this.cachedCanvasRect === null || overlayGeometryNowMs() - this.overlayGeometryReadAtMs > OVERLAY_GEOMETRY_TTL_MS) {
+    const elapsed = overlayGeometryNowMs() - this.overlayGeometryReadAtMs;
+    const ttl = isUserInteracting() ? 1_500 : OVERLAY_GEOMETRY_TTL_MS;
+    if (this.cachedCanvasRect === null || elapsed > ttl) {
       return this.freshOverlayGeometry(worldView, zoom);
     }
     return this.geometryOrFallback(worldView, zoom);

@@ -158,6 +158,8 @@ export function sharedEntryDigest(entry: unknown, key = ""): string | undefined 
  * 먼저 하나씩 요약하고, 쉬지 않고 `PRIME_SLICE_MS` 를 넘게 일했으면 양보한다. 공유 항목은 제자리에서 고치지 않으므로(projectClone 계약)
  * 이렇게 미리 센 가지도 항목과 같이 믿는다(primedShared) — 양보 사이에 값이 바뀔 수 있는 가지가 아니다.
  */
+const primingInFlight = new WeakMap<object, Promise<void>>();
+
 export async function primeSharedEntryDigests(view: unknown, yieldNow: () => Promise<void>, isStale: () => boolean = () => false): Promise<void> {
   if (!isObject(view)) return;
   const record = view as { tilesets?: unknown; assets?: { uploaded?: unknown } };
@@ -175,8 +177,22 @@ export async function primeSharedEntryDigests(view: unknown, yieldNow: () => Pro
       // 그 항목은 미리 하지 않고 예전처럼 뒤의 요약 경로가 맡는다.
       if (isPendingLazyTileset(entry)) continue;
       if (trustedShared.has(entry) && memos.has(entry)) continue;
-      if (!(await primeSharedBranches(entry, 0, clock, isStale))) return;
-      sharedEntryDigest(entry, id);
+      const existing = primingInFlight.get(entry);
+      if (existing) {
+        await existing;
+        if (isStale()) return;
+        continue;
+      }
+      let release!: () => void;
+      const gate = new Promise<void>((resolve) => { release = resolve; });
+      primingInFlight.set(entry, gate);
+      try {
+        if (!(await primeSharedBranches(entry, 0, clock, isStale))) return;
+        sharedEntryDigest(entry, id);
+      } finally {
+        if (primingInFlight.get(entry) === gate) primingInFlight.delete(entry);
+        release();
+      }
       if (!(await sliceBreak(clock, isStale))) return;
     }
   }
@@ -207,16 +223,19 @@ async function primeSharedBranches(node: object, depth: number, clock: SliceCloc
   const keys = Array.isArray(node) ? null : Object.keys(record);
   const items = keys ? null : (node as unknown[]);
   const length = keys ? keys.length : items!.length;
+  const descend = depth + 1 < PRIME_DEPTH;
   for (let index = 0; index < length; index++) {
-    const key = keys ? keys[index]! : String(index);
+    const key = keys ? keys[index]! : "";
     const child = keys ? record[key] : items![index];
     if (!isObject(child) || hasJsonOverride(child) || primedShared.has(child) || trustedShared.has(child)) continue;
-    if (!(await primeSharedBranches(child, depth + 1, clock, isStale))) return false;
+    if (descend && !(await primeSharedBranches(child, depth + 1, clock, isStale))) return false;
     const wasTrusting = trustingShared;
     trustingShared = true;
     try { tokenOf(child, key); } finally { trustingShared = wasTrusting; }
     if (memos.has(child)) primedShared.add(child);
-    if (!(await sliceBreak(clock, isStale))) return false;
+    if ((index & 63) === 63 && nowMs() - clock.start >= PRIME_SLICE_MS) {
+      if (!(await sliceBreak(clock, isStale))) return false;
+    }
   }
   return true;
 }
@@ -234,7 +253,11 @@ function hasJsonOverride(value: object): boolean {
  * 왜(2026-11-26 실측, 빈 새 프로젝트 77MiB 중 번들 타일셋 74MiB): 조수 세션 첫 적용 권위 요약이 타일셋 49개를 처음부터 훑어 5.0s 였다.
  */
 export function seedTrustedEntryDigest(entry: object, digest: string): void {
-  if (memos.has(entry)) return;
+  const existing = memos.get(entry);
+  if (existing) {
+    if (existing.token === `#${digest}`) trustedShared.add(entry);
+    return;
+  }
   memos.set(entry, { keys: null, values: NO_SLOTS, tokens: NO_SLOTS, length: -1, token: `#${digest}` });
   trustedShared.add(entry);
 }
@@ -242,6 +265,11 @@ export function seedTrustedEntryDigest(entry: object, digest: string): void {
 /** 이 공유 항목의 요약 기억이 이미 있는가 — 구운 요약 심기(bundledTilesetDigests)가 값 비교를 건너뛸 때 쓴다. */
 export function hasSharedEntryDigest(entry: object): boolean {
   return memos.has(entry);
+}
+
+/** 이 공유 항목이 이미 요약되었고 신뢰(trustedShared) 상태인가. */
+export function isTrustedSharedEntry(entry: object): boolean {
+  return trustedShared.has(entry) && memos.has(entry);
 }
 
 /** 믿은 공유 항목 기록을 모두 버린다 — 항목을 제자리에서 고칠 수 있는 구간(로드 정규화 등) 앞뒤에서 부른다. 이후 첫 요약은 끝까지 대조한다. */

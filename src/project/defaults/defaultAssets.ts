@@ -56,7 +56,7 @@ import { bundledAssetRef, COMBINED_TOWN_TILESET_ID, COMBINED_TOWN_TILESET_NAME, 
 import { isSolidChipsetTile, isUpperChipsetTile, terrainTagForChipsetTile } from "./chipsetMapping";
 import { EXTRA_LAYER_KEYS } from "@/project/mapLayers";
 import { attachWorkshopTiles, detachWorkshopTiles } from "../workshopTiles";
-import { pendingDefaultTilesetBuilder, registerLazyDefaultTileset } from "./lazyDefaultTilesets";
+import { hasPendingDefaultTilesets, pendingDefaultTilesetBuilder, registerLazyDefaultTileset } from "./lazyDefaultTilesets";
 import { isFreshBundledTileset } from "../bundledTilesetLazy";
 
 const DUNGEON_TILESET_ID = "easyrpg_chipset_dungeon";
@@ -268,7 +268,11 @@ export function bundledReferenceDocumentsById(id: string): TilesetDef["reference
  * 빈 새 프로젝트는 정의 약 47MB 를 읽지 않고 정규화한다. 읽을 것이 없으면 null.
  */
 export function preloadBundledTilesetDefinitionsForNormalization(project: { readonly tilesets: Readonly<Record<string, unknown>> }): Promise<void> | null {
-  const ids = BUNDLED_EASYRPG_CHIPSET_ASSETS.map(bundledTilesetIdForAsset).filter((id) => !isFreshBundledTileset(project.tilesets[id]));
+  const hasPending = hasPendingDefaultTilesets(project.tilesets);
+  const ids = BUNDLED_EASYRPG_CHIPSET_ASSETS.map(bundledTilesetIdForAsset).filter((id) => {
+    if (hasPending && pendingDefaultTilesetBuilder(project.tilesets, id)) return false;
+    return !isFreshBundledTileset(project.tilesets[id]);
+  });
   return preloadBundledTilesetDefinitions(ids);
 }
 
@@ -286,13 +290,19 @@ export function preloadAllBundledTilesetDefinitions(): Promise<void> | null {
 // 옛 프로젝트에 남은 그 타일셋 정의는 그대로 읽힌다(번들 목록에 없으니 여기서 건드리지 않는다).
 export function ensureBundledTilesets(project: { tilesets: Record<string, TilesetDef>; maps?: Readonly<Record<string, { tilesetId?: string }>> }): boolean {
   let changed = false;
-  for (const tileset of Object.values(project.tilesets)) if (!isFreshBundledTileset(tileset)) changed = upgradeBeodeulCrateStackGrafts(tileset) || changed;
+  const hasPending = hasPendingDefaultTilesets(project.tilesets);
+  for (const id of Object.keys(project.tilesets)) {
+    if (hasPending && pendingDefaultTilesetBuilder(project.tilesets, id)) continue;
+    const tileset = project.tilesets[id];
+    if (tileset && !isFreshBundledTileset(tileset)) changed = upgradeBeodeulCrateStackGrafts(tileset) || changed;
+  }
   for (const asset of BUNDLED_EASYRPG_CHIPSET_ASSETS) {
     // 존재 확인이 **먼저**다. 생성자를 먼저 부르면 타일셋이 이미 있는 흔한 경우에도
     // 3~5MB 짜리 JSON 사본을 만들어 그대로 버린다 — 실측 2026-09-22: 프로젝트 로드마다
     // 164ms 였고 그 대부분이 버려지는 사본이었다(수정 후 26ms).
     const id = bundledTilesetIdForAsset(asset);
-    // 구운 «정규화한 새 타일셋»에서 만든 항목은 이미 이 정규화를 거쳤다(freshStarter.ts) — 지연 항목을 되돌리지 않게 건너뛴다.
+    // 아직 깨어나지 않은 순정 지연 기본 타일셋 또는 구운 «정규화한 새 타일셋»은 이미 최신이다 — 깨우지 않고 건너뛴다.
+    if (hasPending && pendingDefaultTilesetBuilder(project.tilesets, id)) continue;
     if (isFreshBundledTileset(project.tilesets[id])) continue;
     if (project.tilesets[id]) {
       if (asset.textureKey === ATLAS_CARTOGRAPHY_TEXTURE) changed = ensureAtlasCartographyReferences(project.tilesets[id]) || changed;

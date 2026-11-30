@@ -18,7 +18,7 @@ import { activeTileGrafts, activeTileGraftSourceChipsets, createGraftedTilesetCa
 import { tilesetLookSignature } from "@/assets/tilesetLooks";
 import type { TilesetDef } from "@/project/types";
 import { decodeDataUrlBytes } from "@/project/persistence/core/dataUrl";
-import { canvasPng, type CanvasPng } from "@/util/canvasPngDataUrl";
+import { blobDataUrl, canvasPngBlob, type CanvasPngBlobResult } from "@/util/canvasPngDataUrl";
 import { yieldToTask } from "@/util/yieldToTask";
 import { withInlineAsset } from "@/assets/inlineAssetStore";
 
@@ -27,10 +27,10 @@ export const TILE_GRAFT_IMAGE_BAKED_EVENT = "oprn:tileset-graft-image-baked";
 type GraftBakeSnapshot = Pick<TilesetDef, "count" | "tileSize" | "tilesPerRow" | "tileGrafts">;
 
 const bakedUrlCache = new Map<string, string>();
-// Keep data URLs for evidence/export, but never copy their PNG payload into
-// thousands of DOM style attributes. One object URL belongs to each exact bake.
+const bakedBlobCache = new Map<string, Blob>();
+// Keep data URLs lazy for evidence/export, and never allocate multi-MB Base64 strings on DOM boot.
 const previewUrlCache = new Map<string, string>();
-const inFlightBakes = new Map<string, Promise<string | null>>();
+const inFlightBakes = new Map<string, Promise<CanvasPngBlobResult | null>>();
 let cacheGeneration = 0;
 
 /** Release project-local previews; stale async bakes must not repopulate them. */
@@ -41,10 +41,11 @@ export function clearTileGraftImageCache(): void {
   }
   previewUrlCache.clear();
   bakedUrlCache.clear();
+  bakedBlobCache.clear();
   inFlightBakes.clear();
 }
 
-// DOM preview URL, or null while baking. Evidence APIs below retain PNG data URLs.
+// DOM preview URL, or null while baking. Evidence APIs below retain PNG data URLs lazily.
 export function graftedTilesetImageUrl(tileset: TilesetDef, baseUrl: string): string | null {
   if (!hasActiveTileGrafts(tileset)) return null;
   const cacheKey = graftImageCacheKey(tileset, baseUrl, true);
@@ -57,7 +58,18 @@ export function graftedTilesetImageUrl(tileset: TilesetDef, baseUrl: string): st
 /** Cached bake for the exact render inputs, or null when grafts are absent. */
 export function peekGraftedTilesetImageUrl(tileset: TilesetDef, baseUrl: string): string | null {
   if (!hasActiveTileGrafts(tileset)) return null;
-  return bakedUrlCache.get(graftImageCacheKey(tileset, baseUrl, false)) ?? null;
+  const key = graftImageCacheKey(tileset, baseUrl, false);
+  return bakedUrlCache.get(key) ?? previewUrlCache.get(key) ?? null;
+}
+
+async function resolveCachedDataUrl(cacheKey: string, generation: number): Promise<string | null> {
+  const existing = bakedUrlCache.get(cacheKey);
+  if (existing) return existing;
+  const blob = bakedBlobCache.get(cacheKey);
+  if (!blob) return null;
+  const dataUrl = await blobDataUrl(blob);
+  if (dataUrl && generation === cacheGeneration) bakedUrlCache.set(cacheKey, dataUrl);
+  return dataUrl;
 }
 
 /**
@@ -75,7 +87,13 @@ export function awaitGraftedTilesetImageUrl(
   const cacheKey = graftImageCacheKey(tileset, baseUrl, false);
   const cached = bakedUrlCache.get(cacheKey);
   if (cached) return Promise.resolve(cached);
-  const bake = ensureGraftImageBake(cacheKey, snapshotGraftBake(tileset), baseUrl);
+  const generation = cacheGeneration;
+  const bake: Promise<string | null> = bakedBlobCache.has(cacheKey)
+    ? resolveCachedDataUrl(cacheKey, generation)
+    : ensureGraftImageBake(cacheKey, snapshotGraftBake(tileset), baseUrl).then((res) => {
+      if (!res || generation !== cacheGeneration) return null;
+      return res.dataUrl ?? resolveCachedDataUrl(cacheKey, generation);
+    });
   if (!signal) return bake;
   return new Promise<string | null>((resolve) => {
     let settled = false;
@@ -200,20 +218,21 @@ function ensureGraftImageBake(
   cacheKey: string,
   tileset: GraftBakeSnapshot,
   baseUrl: string,
-): Promise<string | null> {
+): Promise<CanvasPngBlobResult | null> {
   const existing = inFlightBakes.get(cacheKey);
   if (existing) return existing;
   const generation = cacheGeneration;
   const pending = bakeGraftedTilesetImage(tileset, baseUrl, uploadedGraftSourceUrl, skippedGraftSources())
     .then((png) => {
       if (!png || generation !== cacheGeneration) return null;
-      const { dataUrl } = png;
-      bakedUrlCache.set(cacheKey, dataUrl);
-      previewUrlCache.set(cacheKey, createPreviewUrl(png));
+      if (png.blob) bakedBlobCache.set(cacheKey, png.blob);
+      if (png.dataUrl) bakedUrlCache.set(cacheKey, png.dataUrl);
+      const previewUrl = createPreviewUrl(png);
+      if (previewUrl) previewUrlCache.set(cacheKey, previewUrl);
       if (typeof window !== "undefined") {
         window.dispatchEvent(new CustomEvent(TILE_GRAFT_IMAGE_BAKED_EVENT, { detail: { cacheKey } }));
       }
-      return dataUrl;
+      return png;
     })
     .catch((cause) => {
       console.warn("[tileGrafts] graft atlas bake failed", cause);
@@ -226,10 +245,11 @@ function ensureGraftImageBake(
   return pending;
 }
 
-function createPreviewUrl({ dataUrl, blob }: CanvasPng): string {
+function createPreviewUrl({ dataUrl, blob }: CanvasPngBlobResult): string | null {
   if (typeof URL === "undefined" || typeof URL.createObjectURL !== "function" || typeof Blob === "undefined") return dataUrl;
   try {
     if (blob) return URL.createObjectURL(blob);
+    if (!dataUrl) return null;
     const bytes = new Uint8Array(decodeDataUrlBytes(dataUrl));
     return URL.createObjectURL(new Blob([bytes.buffer], { type: "image/png" }));
   } catch {
@@ -242,7 +262,7 @@ async function bakeGraftedTilesetImage(
   baseUrl: string,
   resolveUploadedSource: (key: string) => string | null = uploadedGraftSourceUrl,
   skipped: ReadonlySet<string> = NO_SKIPPED_SOURCES,
-): Promise<CanvasPng | null> {
+): Promise<CanvasPngBlobResult | null> {
   const grafts = activeTileGrafts(tileset);
   if (grafts.length === 0) return null;
   const sourceKeys = [...new Set(grafts.map((graft) => graft.sourceChipset))].filter((key) => !skipped.has(key));
@@ -261,9 +281,13 @@ async function bakeGraftedTilesetImage(
   const canvas = await createGraftedTilesetCanvasSliced(tileset, base, (key) => sourceByKey.get(key) ?? null, yieldToTask, skipped);
   if (!canvas) return null;
   try {
-    return await canvasPng(canvas);
+    return await canvasPngBlob(canvas);
   } catch {
     return null;
+  } finally {
+    // 2048×7664+ 임시 캔버스(~63MB) 백킹 스토어를 즉시 해제해 V8/Blink Major GC 스파이크를 막는다.
+    canvas.width = 0;
+    canvas.height = 0;
   }
 }
 
@@ -271,7 +295,11 @@ async function bakeGraftedTilesetImage(
 export function bakeSnapshotGraftedTilesetImage(tileset: TilesetDef, baseUrl: string, sourceUrls: ReadonlyMap<string, string>): Promise<string | null> {
   const snapshot = snapshotGraftBake(tileset);
   const urls = new Map(sourceUrls);
-  return bakeGraftedTilesetImage(snapshot, baseUrl, key => urls.get(key) ?? null).then((png) => png?.dataUrl ?? null);
+  return bakeGraftedTilesetImage(snapshot, baseUrl, key => urls.get(key) ?? null).then((png) => {
+    if (!png) return null;
+    if (png.dataUrl) return png.dataUrl;
+    return png.blob ? blobDataUrl(png.blob) : null;
+  });
 }
 
 // 내보내기 플레이어는 맵이 안 쓰는 번들 이식 소스를 싣지 않는다(unusedGraftSourceTextureKeysForProject). 미리보기 베이크(맵 화면 오프닝·타이틀 배경)가
@@ -304,9 +332,13 @@ async function loadChipsetSourceImage(textureKey: string, resolveUploadedSource 
   return createTransparentColorKeyCanvas(textureKey, image) ?? image;
 }
 
+const BUNDLED_CHIPSET_PATH_BY_KEY: ReadonlyMap<string, string> = new Map(
+  [...BUNDLED_EASYRPG_CHIPSET_ASSETS, ...BUNDLED_REFERENCE_CHIPSET_ASSETS].map((asset) => [asset.textureKey, asset.path]),
+);
+
 function bundledChipsetPath(textureKey: string): string | null {
   if (textureKey === TEX_TILESET) return ASSET_TILESET;
-  return [...BUNDLED_EASYRPG_CHIPSET_ASSETS, ...BUNDLED_REFERENCE_CHIPSET_ASSETS].find((asset) => asset.textureKey === textureKey)?.path ?? null;
+  return BUNDLED_CHIPSET_PATH_BY_KEY.get(textureKey) ?? null;
 }
 
 function loadImage(url: string): Promise<HTMLImageElement | null> {

@@ -138,7 +138,7 @@ import { classifyPlainPiTurn, clarifyFollowUpText, selectedEventFact } from "@/a
 import { applyMonsterIntentStart, needsMonsterKitStart } from "@/project/genrePresets";
 import { resolveContextWindow } from "@/ai/contextCompaction";
 import { modelForRole } from "@/ai/modelRoles";
-import { yieldToTask } from "@/util/yieldToTask";
+import { remainingUserInteractionQuietMs, yieldToTask } from "@/util/yieldToTask";
 import { warmHeavyWire } from "@/ai/piAgent/heavyWire";
 import { createTurnTiming, type TurnTimingRecorder } from "@/ai/turnTiming";
 import { combineDiffs } from "@/project/projectCommitLog";
@@ -767,8 +767,14 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   let warmupIdleHandle: number | null = null;
   const warmupResumeWaiters = new Set<() => void>();
   const nowPerf = (): number => (typeof performance !== "undefined" ? performance.now() : Date.now());
+  const remainingWarmupQuietMs = (): number => {
+    const typingRemaining = lastTypingActivityAt === 0
+      ? 0
+      : Math.max(0, WARMUP_TYPING_QUIET_MS - (nowPerf() - lastTypingActivityAt));
+    return Math.max(typingRemaining, remainingUserInteractionQuietMs(WARMUP_TYPING_QUIET_MS));
+  };
   const isTypingQuiet = (): boolean =>
-    warmupUrgentForSend || activePiDispatches > 0 || lastTypingActivityAt === 0 || (nowPerf() - lastTypingActivityAt) >= WARMUP_TYPING_QUIET_MS;
+    warmupUrgentForSend || activePiDispatches > 0 || remainingWarmupQuietMs() === 0;
   const flushWarmupWaiters = (): void => {
     for (const resolve of [...warmupResumeWaiters]) resolve();
     warmupResumeWaiters.clear();
@@ -786,7 +792,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   };
   const waitForTypingQuiet = (): Promise<void> => {
     if (disposed || isTypingQuiet()) return Promise.resolve();
-    const remaining = Math.max(50, Math.ceil(WARMUP_TYPING_QUIET_MS - (nowPerf() - lastTypingActivityAt)));
+    const remaining = Math.max(50, Math.ceil(remainingWarmupQuietMs()));
     return new Promise((resolve) => {
       let timer: ReturnType<typeof setTimeout> | null = null;
       const done = (): void => {
@@ -798,8 +804,35 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       timer = setTimeout(done, remaining);
     });
   };
+  const waitForIdleBoundary = (): Promise<void> => {
+    if (disposed || warmupUrgentForSend || activePiDispatches > 0) return yieldToTask();
+    const idle = (globalThis as { requestIdleCallback?: (cb: () => void, options?: { timeout: number }) => number }).requestIdleCallback;
+    const cancelIdle = (globalThis as { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback;
+    if (typeof idle !== "function") return yieldToTask();
+    return new Promise((resolve) => {
+      let handle: number | null = null;
+      const done = (): void => {
+        if (handle !== null) {
+          if (typeof cancelIdle === "function") cancelIdle(handle);
+          handle = null;
+        }
+        warmupResumeWaiters.delete(done);
+        resolve();
+      };
+      warmupResumeWaiters.add(done);
+      handle = idle(() => {
+        handle = null;
+        warmupResumeWaiters.delete(done);
+        resolve();
+      }, { timeout: 1_000 });
+    });
+  };
   const yieldForWarmup = async (): Promise<void> => {
-    await yieldToTask();
+    if (warmupUrgentForSend || activePiDispatches > 0) {
+      await yieldToTask();
+      return;
+    }
+    await waitForIdleBoundary();
     while (!disposed && !isTypingQuiet()) {
       await waitForTypingQuiet();
     }
@@ -808,7 +841,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     clearWarmupTimers();
     const delay = isTypingQuiet()
       ? 0
-      : Math.max(50, Math.ceil(WARMUP_TYPING_QUIET_MS - (nowPerf() - lastTypingActivityAt)));
+      : Math.max(50, Math.ceil(remainingWarmupQuietMs()));
     const enqueueIdle = (): void => {
       warmupQuietTimer = null;
       if (disposed) return;

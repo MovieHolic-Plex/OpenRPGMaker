@@ -65,14 +65,23 @@ export function conversationScroll(log: HTMLElement): ConversationScroll {
   const observer = typeof MutationObserver === "undefined" ? null : new MutationObserver(schedule);
   observer?.observe(log, { childList: true, subtree: true, characterData: true });
   const resize = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(() => { if (follow) schedule(); });
-  const observeChildren = () => {
-    resize?.disconnect();
-    resize?.observe(log);
-    for (const child of log.children) resize?.observe(child);
-  };
-  const children = typeof MutationObserver === "undefined" ? null : new MutationObserver(observeChildren);
+  if (resize) {
+    resize.observe(log);
+    for (const child of log.children) resize.observe(child);
+  }
+  const children = typeof MutationObserver === "undefined" || !resize
+    ? null
+    : new MutationObserver((records) => {
+      for (const record of records) {
+        for (const node of record.removedNodes) {
+          if (node instanceof Element) resize.unobserve(node);
+        }
+        for (const node of record.addedNodes) {
+          if (node instanceof Element) resize.observe(node);
+        }
+      }
+    });
   children?.observe(log, { childList: true });
-  observeChildren();
   log.addEventListener("scroll", onScroll);
   log.addEventListener("wheel", onWheel, { passive: true });
   log.addEventListener("keydown", onKey);
