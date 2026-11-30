@@ -215,7 +215,7 @@ function iconButton(input: {
   }) as HTMLButtonElement;
 }
 
-const promptAutosizeState = new WeakMap<HTMLTextAreaElement, { lastLength: number; lastHeight: number; lastOverflow: string }>();
+const promptAutosizeState = new WeakMap<HTMLTextAreaElement, { lastValue: string; lastHeight: number; lastOverflow: string }>();
 
 function autosizePrompt(prompt: HTMLTextAreaElement): void {
   const style = prompt.style;
@@ -224,14 +224,14 @@ function autosizePrompt(prompt: HTMLTextAreaElement): void {
   const padding = 10;
   const min = lineHeight + padding;
   const max = lineHeight * PROMPT_MAX_LINES + padding;
-  const length = prompt.value.length;
+  const value = prompt.value;
   const state = promptAutosizeState.get(prompt);
-  const shrinking = state ? length < state.lastLength : false;
   if (state) {
-    state.lastLength = length;
+    const pureAppend = value.startsWith(state.lastValue);
+    state.lastValue = value;
     const fitsCurrentBox = Boolean(style.height) && prompt.clientHeight > 0 && prompt.scrollHeight <= prompt.clientHeight;
-    if (shrinking && state.lastHeight <= min && fitsCurrentBox) return;
-    if (!shrinking && state.lastHeight >= max) {
+    if (!pureAppend && state.lastHeight <= min && fitsCurrentBox) return;
+    if (pureAppend && state.lastHeight >= max) {
       const nextOverflow = prompt.scrollHeight > max ? "auto" : state.lastOverflow;
       if (state.lastOverflow !== nextOverflow) {
         style.overflowY = nextOverflow;
@@ -239,7 +239,7 @@ function autosizePrompt(prompt: HTMLTextAreaElement): void {
       }
       return;
     }
-    if (!shrinking && fitsCurrentBox) return;
+    if (pureAppend && fitsCurrentBox) return;
   }
   style.height = "auto";
   const content = prompt.scrollHeight || min;
@@ -251,7 +251,7 @@ function autosizePrompt(prompt: HTMLTextAreaElement): void {
     state.lastHeight = nextHeight;
     state.lastOverflow = nextOverflow;
   } else {
-    promptAutosizeState.set(prompt, { lastLength: length, lastHeight: nextHeight, lastOverflow: nextOverflow });
+    promptAutosizeState.set(prompt, { lastValue: value, lastHeight: nextHeight, lastOverflow: nextOverflow });
   }
 }
 
