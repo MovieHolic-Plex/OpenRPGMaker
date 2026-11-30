@@ -53,7 +53,37 @@ export type CutsceneBeat =
   | CutsceneApproachBeat
   | CutsceneFaceEachOtherBeat
   | CutsceneFaceTowardBeat
-  | CutsceneDoorwayBeat;
+  | CutsceneDoorwayBeat
+  | CutsceneClashBeat;
+
+/**
+ * 근접 공방·투닥투닥·진지한 결투 연출(clash) — 포즈 없는 일반 NPC도 걷기 칩셋 그대로
+ * pace(slow/normal/fast) · mood(comic/serious/heavy/desperate) · style(duel/brawl/shove/cross) 조합으로
+ * 가벼운 실랑이부터 느리고 묵직한 검극·일섬까지 연출한다. Actor1 기반 NPC는 자동으로 ActorPoses가 적용된다.
+ */
+export type CutsceneClashBeat = {
+  readonly kind: "clash";
+  /** 첫 인물("player"·이벤트 id). */
+  readonly a: string;
+  /** 둘째 인물("player"·이벤트 id). */
+  readonly b: string;
+  /** 공방 합 수(1~4, 기본 2; cross 스타일은 1). */
+  readonly rounds?: number;
+  /** duel=교대 돌진 공방(기본), brawl=만화식 몸싸움 난투, shove=밀치기, cross=긴 대치 후 스쳐 지나는 일섬. */
+  readonly style?: "duel" | "brawl" | "shove" | "cross";
+  /** 속도·템포: slow(느리고 묵직·지친 호흡) · normal(기본) · fast(급박·난타). */
+  readonly pace?: "slow" | "normal" | "fast";
+  /** 분위기: comic(말풍선·경쾌) · serious(말풍선 없음·대치 정적·잔상·진지) · heavy(강한 일격·큰 반동) · desperate(느리고 비틀거리는 처절한 싸움). */
+  readonly mood?: "comic" | "serious" | "heavy" | "desperate";
+  /** 마무리: none(원복) · knockback(B 뒤로 튕김) · kneelA/kneelB(한쪽 무릎 꿇기, 진지용) · fallA/fallB(쓰러짐). */
+  readonly finisher?: "none" | "knockback" | "kneelA" | "kneelB" | "fallA" | "fallB";
+  /** A가 B를 바라보는 방향(생략 시 "right"). */
+  readonly dir?: Dir;
+  /** 타격 효과음 리소스 id(생략 시 기본 타격음). */
+  readonly se?: string;
+  /** 타격 순간 재생할 전투 애니메이션 id(선택). */
+  readonly animationId?: string;
+};
 
 /**
  * 인물 연출 기본기(2026-10-22). 걸음을 손으로 늘어놓지 말고 «누구 곁으로»·«서로 본다»를 선언한다 —
@@ -317,6 +347,14 @@ export type CutsceneLookBeat = {
   readonly afterimage?: boolean;
   /** 0~1. */
   readonly alpha?: number;
+  /** 서브타일 가로 변위(px, -24~24). */
+  readonly offsetX?: number;
+  /** 서브타일 세로 변위(px, -24~24). */
+  readonly offsetY?: number;
+  /** 고속 좌우 진동(난투·떨림). */
+  readonly shiver?: boolean;
+  /** 세로 압축률(0.5~1.4). */
+  readonly squash?: number;
 };
 
 /** 머리 위 감정 말풍선(! ? 하트 …) — 이벤트 명령 showEmote. */
@@ -536,7 +574,232 @@ function lookFields(beat: CutsceneLookBeat): M2CommandFields {
     angle: beat.angle !== undefined && Number.isFinite(beat.angle) ? String(beat.angle) : undefined,
     // 명령 폼은 불투명도를 % 로 받는다.
     opacity: beat.alpha !== undefined && Number.isFinite(beat.alpha) ? String(Math.round(Math.max(0, Math.min(1, beat.alpha)) * 100)) : undefined,
+    offsetX: beat.offsetX !== undefined && Number.isFinite(beat.offsetX) ? String(Math.round(beat.offsetX)) : undefined,
+    offsetY: beat.offsetY !== undefined && Number.isFinite(beat.offsetY) ? String(Math.round(beat.offsetY)) : undefined,
+    shiver: onOff(beat.shiver),
+    squash: beat.squash !== undefined && Number.isFinite(beat.squash) ? String(beat.squash) : undefined,
   });
+}
+
+function clashVector(dir: Dir): { readonly dx: number; readonly dy: number } {
+  switch (dir) {
+    case "left": return { dx: -1, dy: 0 };
+    case "up": return { dx: 0, dy: -1 };
+    case "down": return { dx: 0, dy: 1 };
+    case "right":
+    default: return { dx: 1, dy: 0 };
+  }
+}
+
+function compileClashBeat(beat: CutsceneClashBeat, state: CompileState): Command[] {
+  const aRef = stageRef(beat.a);
+  const bRef = stageRef(beat.b);
+  const aTarget = beat.a;
+  const bTarget = beat.b;
+  const style = beat.style ?? "duel";
+  const mood = beat.mood ?? (style === "brawl" ? "comic" : style === "cross" ? "serious" : "comic");
+  const pace = beat.pace ?? (mood === "desperate" || mood === "heavy" ? "slow" : "normal");
+  const paceMul = pace === "slow" ? 1.85 : pace === "fast" ? 0.65 : 1;
+  const ms = (base: number): number => Math.max(45, Math.round(base * paceMul));
+  const rounds = Math.max(1, Math.min(4, Math.round(beat.rounds ?? (style === "cross" ? 1 : 2))));
+  const finisher = beat.finisher ?? "none";
+  const vec = clashVector(beat.dir ?? "right");
+  const seId = beat.se !== undefined ? beat.se.trim() : "cc0-se-osx-hit-03";
+  const showComicEmotes = mood === "comic";
+  const commands: Command[] = [];
+  const lookCmd = (target: string, fields: Omit<CutsceneLookBeat, "kind" | "target">): Command => {
+    const f = lookFields({ kind: "look", target, ...fields });
+    state.looks.push(f);
+    return m2Command("Sprite Look", f);
+  };
+  const particlesCmd = (target: string, preset: ParticlePreset, durationMs: number, sizePercent = 80): Command =>
+    m2Command("Particle Effect", particleFields({ kind: "particles", target, preset, durationMs, sizePercent }, true));
+  const emoteCmd = (target: string, emote: EmoteKind, durationMs = 500): Command =>
+    compileEmoteBeat({ kind: "emote", target, emote, durationMs }, true)[0]!;
+  const shakeCmd = (intensity: number, durationMs: number): Command =>
+    m2Command("Shake Screen", { intensity: String(intensity), durationMs, direction: vec.dx !== 0 ? "horizontal" : "vertical", wait: false });
+  const seCmd = (): Command[] => (seId ? [{ kind: "playAudio", resourceId: seId, channel: "se", loop: false }] : []);
+  const animCmd = (target: string): Command[] => {
+    if (!beat.animationId) return [];
+    const t = target === "player" || target === "@player" ? "player" : { eventId: target };
+    return [{ kind: "showAnimation", target: t, animationId: beat.animationId, wait: false }];
+  };
+
+  // 먼저 마주 보기
+  commands.push({ kind: "moveEvent", eventId: aRef, route: { moves: [{ kind: "turnToward", target: bRef }], repeat: false, wait: false } });
+  commands.push({ kind: "moveEvent", eventId: bRef, route: { moves: [{ kind: "turnToward", target: aRef }], repeat: false, wait: true } });
+
+  if (style === "cross") {
+    // 진지한 일섬(엇갈림 결투): 말풍선 없음 → 긴 대치 정적 → 낮게 자세 잡기 → 잔상 긋고 엇갈림 → 정적 뒤 피격
+    commands.push({ kind: "wait", ms: ms(420) });
+    // 1) 자세 낮추고 기 모음
+    commands.push(
+      lookCmd(aTarget, { reset: true, pose: "crouch", offsetX: -vec.dx * 5, offsetY: -vec.dy * 5 }),
+      lookCmd(bTarget, { reset: true, pose: "crouch", offsetX: vec.dx * 5, offsetY: vec.dy * 5 }),
+      { kind: "wait", ms: ms(280) },
+    );
+    // 2) 고속 교차 일섬(잔상 + 날카로운 작은 섬광 + 짧은 히트스톱)
+    commands.push(
+      lookCmd(aTarget, { reset: true, pose: "slash", offsetX: vec.dx * 22, offsetY: vec.dy * 22, afterimage: true, squash: 1.08 }),
+      lookCmd(bTarget, { reset: true, pose: "slash", offsetX: -vec.dx * 22, offsetY: -vec.dy * 22, afterimage: true, squash: 1.08 }),
+      particlesCmd(bTarget, "sparkle", 260, 75),
+      ...animCmd(bTarget),
+      ...seCmd(),
+      shakeCmd(mood === "heavy" ? 6 : 3, 130),
+      { kind: "wait", ms: ms(120) },
+    );
+    // 3) 스쳐 지나간 뒤 정적 (둘 다 반대편에 선 채 잠시 침묵)
+    commands.push(
+      lookCmd(aTarget, { reset: true, offsetX: vec.dx * 22, offsetY: vec.dy * 22 }),
+      lookCmd(bTarget, { reset: true, offsetX: -vec.dx * 22, offsetY: -vec.dy * 22 }),
+      { kind: "wait", ms: ms(380) },
+    );
+    // 4) 뒤늦게 승부가 갈리는 피격 충격
+    const loser = finisher === "fallA" || finisher === "kneelA" ? aTarget : bTarget;
+    const loserSign = loser === aTarget ? 1 : -1;
+    commands.push(
+      lookCmd(loser, { reset: true, pose: "hurt", tint: "white", tintFill: true, offsetX: vec.dx * 22 * loserSign, offsetY: vec.dy * 22 * loserSign, squash: 0.8 }),
+      particlesCmd(loser, "dust", 280, 70),
+      ...seCmd(),
+      shakeCmd(3, 140),
+      { kind: "wait", ms: 90 },
+      lookCmd(loser, { reset: true, pose: "hurt", offsetX: vec.dx * 22 * loserSign, offsetY: vec.dy * 22 * loserSign, shiver: true, squash: 0.82 }),
+      { kind: "wait", ms: ms(220) },
+    );
+  } else if (style === "brawl") {
+    // 담백한 만화식 투닥투닥 난투
+    if (showComicEmotes) commands.push(emoteCmd(aTarget, "anger", 700), emoteCmd(bTarget, "exclamation", 700));
+    for (let r = 0; r < rounds; r += 1) {
+      const swap = r % 2 === 1 ? -1 : 1;
+      commands.push(
+        lookCmd(aTarget, { reset: true, pose: r % 2 === 0 ? "push" : "hurt", offsetX: vec.dx * 13 * swap, offsetY: vec.dy * 13 * swap, shiver: true, squash: 0.9, ...(r % 2 === 1 ? { tint: "white", tintFill: true } : {}) }),
+        lookCmd(bTarget, { reset: true, pose: r % 2 === 0 ? "hurt" : "push", offsetX: -vec.dx * 13 * swap, offsetY: -vec.dy * 13 * swap, shiver: true, squash: 0.86, ...(r % 2 === 0 ? { tint: "white", tintFill: true } : {}) }),
+        particlesCmd(r % 2 === 0 ? bTarget : aTarget, "dust", 320, 85),
+        ...animCmd(r % 2 === 0 ? bTarget : aTarget),
+        ...seCmd(),
+        shakeCmd(3, 120),
+        { kind: "wait", ms: ms(90) },
+        lookCmd(aTarget, { tint: "none", offsetX: vec.dx * 8 * swap, offsetY: vec.dy * 8 * swap, shiver: true }),
+        lookCmd(bTarget, { tint: "none", offsetX: -vec.dx * 8 * swap, offsetY: -vec.dy * 8 * swap, shiver: true }),
+        { kind: "wait", ms: ms(170) },
+      );
+    }
+    commands.push(
+      lookCmd(aTarget, { reset: true, offsetX: -vec.dx * 7, offsetY: -vec.dy * 7, squash: 0.9 }),
+      lookCmd(bTarget, { reset: true, offsetX: vec.dx * 10, offsetY: vec.dy * 10, pose: "hurt", squash: 0.82 }),
+      particlesCmd(bTarget, "dust", 300, 80),
+      ...seCmd(),
+      shakeCmd(3, 140),
+      { kind: "wait", ms: ms(190) },
+    );
+  } else {
+    // duel / shove: mood & pace에 따라 진지·묵직·지침·경쾌하게 리듬과 강도를 조절
+    const attackPose: SpritePose = style === "shove" ? "push" : "slash";
+    const serious = mood === "serious" || mood === "heavy" || mood === "desperate";
+    const windupPx = mood === "heavy" ? 7 : mood === "desperate" ? 3 : 5;
+    const lungePx = mood === "heavy" ? 18 : mood === "desperate" ? 12 : 16;
+    const recoilPx = mood === "heavy" ? 13 : mood === "desperate" ? 8 : 10;
+    const hitStopBase = mood === "heavy" ? 150 : mood === "serious" ? 120 : 90;
+    const shakePower = mood === "heavy" ? 6 : style === "shove" || mood === "desperate" ? 1 : 3;
+
+    // 진지·묵직·지침 분위기는 첫 합 전 대치 정적(눈싸움)을 둔다
+    if (serious) {
+      if (mood === "desperate") {
+        commands.push(
+          lookCmd(aTarget, { reset: true, pose: "crouch", shiver: true }),
+          lookCmd(bTarget, { reset: true, pose: "crouch" }),
+          { kind: "wait", ms: ms(300) },
+          lookCmd(aTarget, { reset: true }),
+          lookCmd(bTarget, { reset: true }),
+        );
+      } else {
+        commands.push({ kind: "wait", ms: ms(280) });
+      }
+    }
+
+    for (let r = 0; r < rounds; r += 1) {
+      const aAttacks = r % 2 === 0;
+      const atk = aAttacks ? aTarget : bTarget;
+      const def = aAttacks ? bTarget : aTarget;
+      const dirSign = aAttacks ? 1 : -1;
+      const adx = vec.dx * dirSign;
+      const ady = vec.dy * dirSign;
+
+      // 1) 예비 동작
+      if (r === 0 && showComicEmotes) commands.push(emoteCmd(atk, "anger", 520));
+      commands.push(
+        lookCmd(atk, { reset: true, ...(mood === "heavy" ? { pose: "crouch" } : {}), offsetX: -adx * windupPx, offsetY: -ady * windupPx, squash: mood === "heavy" ? 0.85 : 0.91, ...(mood === "desperate" ? { shiver: true } : {}) }),
+        lookCmd(def, { reset: true, pose: style === "duel" && (r > 0 || mood === "serious") ? "guard" : "normal" }),
+        { kind: "wait", ms: ms(mood === "heavy" ? 190 : mood === "desperate" ? 180 : 120) },
+      );
+      // 2) 돌진 & 충돌
+      commands.push(
+        lookCmd(atk, { reset: true, pose: attackPose, offsetX: adx * lungePx, offsetY: ady * lungePx, squash: mood === "heavy" ? 1.1 : 1.05, ...(mood === "serious" ? { afterimage: true } : {}) }),
+        lookCmd(def, { reset: true, pose: "hurt", tint: "white", tintFill: true, offsetX: adx * 4, offsetY: ady * 4, squash: mood === "heavy" ? 0.76 : 0.82 }),
+        particlesCmd(def, style === "shove" || mood === "desperate" ? "dust" : "sparkle", 240, mood === "heavy" ? 85 : 65),
+        ...animCmd(def),
+        ...seCmd(),
+        shakeCmd(shakePower, mood === "heavy" ? 180 : 110),
+        { kind: "wait", ms: ms(hitStopBase) },
+      );
+      // 3) 피격 반동 & 떨림
+      commands.push(
+        lookCmd(atk, { reset: true, pose: attackPose, offsetX: adx * Math.round(lungePx * 0.5), offsetY: ady * Math.round(lungePx * 0.5) }),
+        lookCmd(def, { reset: true, pose: "hurt", offsetX: adx * recoilPx, offsetY: ady * recoilPx, shiver: true, squash: mood === "heavy" ? 0.76 : 0.8 }),
+        particlesCmd(def, "dust", 240, mood === "heavy" ? 85 : 65),
+        { kind: "wait", ms: ms(mood === "heavy" ? 210 : 170) },
+      );
+      // 4) 원위치 복귀 & 호흡 (지친/느린 싸움은 다음 합 전 숨 고르기)
+      commands.push(
+        lookCmd(atk, { reset: true, ...(mood === "desperate" ? { pose: "crouch" } : {}) }),
+        lookCmd(def, { reset: true, ...(mood === "desperate" ? { pose: "crouch", shiver: true } : {}) }),
+        { kind: "wait", ms: ms(mood === "desperate" ? 260 : serious ? 200 : 130) },
+      );
+    }
+  }
+
+  // 마무리 처리 (진지한 분위기는 땀 말풍선 없이 무릎 꿇기/쓰러짐으로 여운 유지)
+  const crossShift = style === "cross" ? 22 : 0;
+  if (finisher === "kneelA") {
+    commands.push(
+      lookCmd(aTarget, { reset: true, pose: "crouch", offsetX: vec.dx * crossShift, offsetY: vec.dy * crossShift, shiver: true }),
+      lookCmd(bTarget, { reset: true, offsetX: -vec.dx * crossShift, offsetY: -vec.dy * crossShift }),
+      { kind: "wait", ms: ms(300) },
+      lookCmd(aTarget, { reset: true, pose: "crouch", offsetX: vec.dx * crossShift, offsetY: vec.dy * crossShift }),
+    );
+  } else if (finisher === "kneelB") {
+    commands.push(
+      lookCmd(aTarget, { reset: true, offsetX: vec.dx * crossShift, offsetY: vec.dy * crossShift }),
+      lookCmd(bTarget, { reset: true, pose: "crouch", offsetX: -vec.dx * crossShift, offsetY: -vec.dy * crossShift, shiver: true }),
+      { kind: "wait", ms: ms(300) },
+      lookCmd(bTarget, { reset: true, pose: "crouch", offsetX: -vec.dx * crossShift, offsetY: -vec.dy * crossShift }),
+    );
+  } else if (finisher === "fallA") {
+    commands.push(
+      lookCmd(aTarget, { reset: true, pose: vec.dx >= 0 ? "fallenLeft" : "fallen", offsetX: vec.dx * crossShift, offsetY: vec.dy * crossShift }),
+      lookCmd(bTarget, { reset: true, offsetX: -vec.dx * crossShift, offsetY: -vec.dy * crossShift }),
+      ...(showComicEmotes ? [emoteCmd(aTarget, "sweat", 700)] : []),
+      { kind: "wait", ms: ms(260) },
+    );
+  } else if (finisher === "fallB") {
+    commands.push(
+      lookCmd(aTarget, { reset: true, offsetX: vec.dx * crossShift, offsetY: vec.dy * crossShift }),
+      lookCmd(bTarget, { reset: true, pose: vec.dx >= 0 ? "fallen" : "fallenLeft", offsetX: -vec.dx * crossShift, offsetY: -vec.dy * crossShift }),
+      ...(showComicEmotes ? [emoteCmd(bTarget, "sweat", 700)] : []),
+      { kind: "wait", ms: ms(260) },
+    );
+  } else if (finisher === "knockback") {
+    commands.push(
+      lookCmd(aTarget, { reset: true }),
+      lookCmd(bTarget, { reset: true, pose: "hurt", offsetX: vec.dx * 12, offsetY: vec.dy * 12, shiver: true, squash: 0.82 }),
+      particlesCmd(bTarget, "dust", 320, 75),
+      { kind: "wait", ms: ms(220) },
+      lookCmd(bTarget, { reset: true }),
+    );
+  } else {
+    commands.push(lookCmd(aTarget, { reset: true }), lookCmd(bTarget, { reset: true }));
+  }
+  return commands;
 }
 
 function compileEmoteBeat(beat: CutsceneEmoteBeat, forceNonBlocking: boolean): Command[] {
@@ -767,6 +1030,8 @@ function compileBeat(
       state.looks.push(fields);
       return [m2Command("Sprite Look", fields)];
     }
+    case "clash":
+      return compileClashBeat(beat, state);
     case "emote":
       return compileEmoteBeat(beat, options.forceNonBlocking);
     case "weather": {
@@ -1254,8 +1519,8 @@ function validateKnownBeat(beat: CutsceneBeat, path: string, errors: string[]): 
   if ((beat.kind === "exitVia" || beat.kind === "enterVia") && (typeof beat.actor !== "string" || !beat.actor.trim() || ["player", "@player"].includes(beat.actor.trim()))) {
     errors.push(`${path}.actor: ${beat.kind} 는 NPC(이벤트 id·이름)가 문으로 나가고 들어오는 비트입니다 — 주인공은 transfer 비트로 장소를 옮깁니다.`);
   }
-  if (beat.kind === "faceEachOther" && (typeof beat.a !== "string" || !beat.a.trim() || typeof beat.b !== "string" || !beat.b.trim())) {
-    errors.push(`${path}: faceEachOther 에는 두 인물 a·b('player' 또는 이벤트 id)가 필요합니다.`);
+  if ((beat.kind === "faceEachOther" || beat.kind === "clash") && (typeof beat.a !== "string" || !beat.a.trim() || typeof beat.b !== "string" || !beat.b.trim())) {
+    errors.push(`${path}: ${beat.kind} 에는 두 인물 a·b('player' 또는 이벤트 id)가 필요합니다.`);
   }
   // fade 는 색을 못 고른다(검정뿐). 모델이 tint/fade/color 로 흰색을 요청하면 조용히 검정이 됐다.
   if (beat.kind === "fade") {
@@ -1273,7 +1538,7 @@ function validateReservedLabels(beat: CutsceneBeat, path: string, errors: string
 }
 
 function validateFlowBeat(beat: CutsceneBeat, path: string, context: CutsceneValidationContext, errors: string[]): void {
-  if ((beat.kind === "transfer" || beat.kind === "ending") && /\]\.beats\[/u.test(path)) {
+  if ((beat.kind === "transfer" || beat.kind === "ending" || beat.kind === "clash") && /\]\.beats\[/u.test(path)) {
     errors.push(`${path}: ${beat.kind} 비트는 parallel 안에 둘 수 없습니다 — 최상위 beats 에 두세요.`);
   }
   if (beat.kind === "switch") {
@@ -1319,8 +1584,8 @@ function referencedEventIds(beat: CutsceneBeat): readonly string[] {
     const target = beat.target ?? beat.eventId ?? beat.actor;
     return target && target !== "player" && target !== "this-event" ? [target] : [];
   }
-  if (beat.kind === "approach" || beat.kind === "faceToward" || beat.kind === "faceEachOther" || beat.kind === "say" || beat.kind === "exitVia" || beat.kind === "enterVia") {
-    const refs = beat.kind === "faceEachOther" ? [beat.a, beat.b]
+  if (beat.kind === "approach" || beat.kind === "faceToward" || beat.kind === "faceEachOther" || beat.kind === "clash" || beat.kind === "say" || beat.kind === "exitVia" || beat.kind === "enterVia") {
+    const refs = beat.kind === "faceEachOther" || beat.kind === "clash" ? [beat.a, beat.b]
       : beat.kind === "say" ? [beat.actor, beat.to]
       : beat.kind === "approach" || beat.kind === "faceToward" ? [beat.actor, beat.target]
       : [beat.actor, beat.door];
@@ -1482,6 +1747,7 @@ const KNOWN_BEAT_KINDS: ReadonlySet<string> = new Set([
   "faceToward",
   "exitVia",
   "enterVia",
+  "clash",
 ]);
 
 function isCameraObjectTarget(value: unknown): value is { readonly eventId?: string; readonly x?: number; readonly y?: number } {
