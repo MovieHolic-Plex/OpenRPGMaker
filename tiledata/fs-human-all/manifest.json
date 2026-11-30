@@ -123,14 +123,25 @@
   "resourceId": "generated-enemy-cult-fanatic",
   "name": "교단 광신도",
   "cell": 96,
-  "try": 1,
-  "gifSha": "be583c945e82c59c4a327681d1fc0e5d1da393830017fa4a9646a5c13dafedb2",
-  "sheetSha": "81b64cec2a9eec8f7e4545740fb458f9f576bac6e7537ae5f29af643ac15b832",
+  "try": 4,
+  "gifSha": "50549d396f3131bbe90ce3682e0748faa0f19fe624c70fbf00cbe8afc859cab0",
+  "sheetSha": "bcaadf9ba84b6a9cd6a0d4a91e10fc07d54fa52ab8c418bc5df5987e7d4fe39f",
+  "pixelSha": "a58a351fad5b722c3f06a7dc312672112d055e8a7d581fcbced829edf940794d",
   "metrics": {
-   "colors": 15,
-   "magentaPx": 0,
-   "alphaBinary": true,
-   "idleWh": [49, 55]
+   "colors": 13,
+   "outlineInner": 0.88,
+   "outlineColors": 13,
+   "smallSpecksPer100": 37.2,
+   "uniform2x2": 0.15,
+   "lumLevels": 12
+  },
+  "judge": {
+   "model": [
+    "claude-opus-5-5"
+   ],
+   "effort": "medium",
+   "wolfLevel": 4,
+   "pass": true
   }
  }
 }

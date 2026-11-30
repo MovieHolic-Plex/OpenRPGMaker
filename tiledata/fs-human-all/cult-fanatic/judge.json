@@ -1,0 +1,14 @@
+{
+ "pass": true,
+ "wolfLevel": 4,
+ "score": 4,
+ "failed": [],
+ "reason": "The hooded fanatic wears a charcoal cloak, a crimson sash and brown boots, and in attack it lunges right with its curved bone-coloured dagger held out. In hit it arches back to the left, and in dead it lies flat on the ground line.",
+ "model": [
+  "claude-opus-5-5"
+ ],
+ "effort": "medium",
+ "hiddenControlsRejected": 1,
+ "pixelSha": "a58a351fad5b722c3f06a7dc312672112d055e8a7d581fcbced829edf940794d",
+ "standard": "battle-gen/1"
+}

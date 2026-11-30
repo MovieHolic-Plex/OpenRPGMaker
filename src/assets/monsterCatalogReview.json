@@ -587,7 +587,7 @@
     "generated-enemy-cult-fanatic": {
       "url": "/assets/generated/pixel-enemy-portraits/cult-fanatic.png",
       "nativeSheet": "assets/generated/pixel-enemies/cult-fanatic.png",
-      "sha256": "55e06460f0247ffec7e5a410c1cdce6e5e042d7896afd9f72aa33ac81f352d1d",
+      "sha256": "8e4ff8bdcbfd73ffe794997495436d325690838244bf59df14400ee19007a38b",
       "grid": "5x4"
     },
     "generated-enemy-inq-shield": {
