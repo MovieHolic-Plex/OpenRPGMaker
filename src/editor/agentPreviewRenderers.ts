@@ -154,8 +154,28 @@ export class AgentGhostPreviewRenderer {
   /** 이미 내려앉아 보이는 칸의 다음 인덱스. 프레임은 이 앞을 다시 건드리지 않는다. */
   private paintedThrough = 0;
   private phaseChipKey = "";
+  private phaseChipContentKey = "";
   private phaseChipPositionFrame = 0;
   private pendingPhaseChipPreviews: readonly AgentGhostPreview[] = [];
+  private cachedCanvasGeom: {
+    readonly canvas: HTMLCanvasElement;
+    readonly host: HTMLElement | null;
+    readonly canvasWidth: number;
+    readonly canvasHeight: number;
+    readonly hostOffsetX: number;
+    readonly hostOffsetY: number;
+  } | null = null;
+  private cachedChipSize: { readonly key: string; readonly width: number; readonly height: number } | null = null;
+  private geomObserver: ResizeObserver | null = null;
+  private geomTeardownBound = false;
+  private readonly onWindowResize = (): void => { this.cachedCanvasGeom = null; };
+  private readonly disposeGeomObserver = (): void => {
+    this.geomObserver?.disconnect();
+    this.geomObserver = null;
+    if (typeof window !== "undefined") window.removeEventListener("resize", this.onWindowResize);
+    this.cachedCanvasGeom = null;
+    this.geomTeardownBound = false;
+  };
   private tileLayerKey = "";
   private currentToolName: string = "";
   private tileLayerParent: Phaser.GameObjects.Container | null = null;
@@ -654,10 +674,19 @@ export class AgentGhostPreviewRenderer {
       spinner.remove();
     }
     const label = this.phaseChip.querySelector(".ai-ghost-phase-text");
-    if (label && label.textContent !== info.text) label.textContent = info.text;
+    if (label && label.textContent !== info.text) {
+      const only = label.firstChild;
+      if (only && only.nodeType === 3 && only === label.lastChild) (only as Text).data = info.text;
+      else label.textContent = info.text;
+    }
+    const contentKey = `${info.text}|${info.spinner}`;
+    if (contentKey !== this.phaseChipContentKey) {
+      this.phaseChipContentKey = contentKey;
+      this.cachedChipSize = null;
+    }
     const view = this.scene.cameras.main.worldView;
     const region = this.previewBoundingRegion(previews);
-    const key = `${info.text}|${info.spinner}|${isAgentGhostPreviewHidden()}|${view.x}|${view.y}|${view.width}|${view.height}|${this.scene.cameras.main.zoom}|${region ? `${region.x},${region.y},${region.width},${region.height}` : ""}`;
+    const key = `${contentKey}|${isAgentGhostPreviewHidden()}|${view.x}|${view.y}|${view.width}|${view.height}|${this.scene.cameras.main.zoom}|${region ? `${region.x},${region.y},${region.width},${region.height}` : ""}`;
     if (key === this.phaseChipKey) return;
     this.phaseChipKey = key;
     this.schedulePositionPhaseChip(previews);
@@ -676,13 +705,59 @@ export class AgentGhostPreviewRenderer {
     });
   }
 
+  private measureCanvasGeom(canvas: HTMLCanvasElement, host: HTMLElement | null): {
+    readonly canvasWidth: number;
+    readonly canvasHeight: number;
+    readonly hostOffsetX: number;
+    readonly hostOffsetY: number;
+  } {
+    const cached = this.cachedCanvasGeom;
+    if (cached && cached.canvas === canvas && cached.host === host) return cached;
+    const canvasRect = canvas.getBoundingClientRect();
+    const hostRect = host?.getBoundingClientRect();
+    const next = {
+      canvas,
+      host,
+      canvasWidth: Math.max(1, canvasRect.width || canvas.width),
+      canvasHeight: Math.max(1, canvasRect.height || canvas.height),
+      hostOffsetX: hostRect ? canvasRect.left - hostRect.left : 0,
+      hostOffsetY: hostRect ? canvasRect.top - hostRect.top : 0,
+    };
+    if (canvasRect.width > 0 && canvasRect.height > 0 && typeof ResizeObserver === "function") {
+      this.cachedCanvasGeom = next;
+      this.geomObserver?.disconnect();
+      this.geomObserver = new ResizeObserver(() => { this.cachedCanvasGeom = null; });
+      this.geomObserver.observe(canvas);
+      if (host) this.geomObserver.observe(host);
+      if (typeof window !== "undefined") window.addEventListener("resize", this.onWindowResize);
+      if (!this.geomTeardownBound) {
+        this.geomTeardownBound = true;
+        this.scene.events.once("shutdown", this.disposeGeomObserver, this);
+        this.scene.events.once("destroy", this.disposeGeomObserver, this);
+      }
+    }
+    return next;
+  }
+
   private positionPhaseChip(previews: readonly AgentGhostPreview[]): void {
     const chip = this.phaseChip;
     const canvas = this.scene.game?.canvas;
     if (!chip || !canvas) return;
-    const canvasRect = canvas.getBoundingClientRect();
-    const hostRect = canvas.parentElement?.getBoundingClientRect();
-    const chipRect = chip.getBoundingClientRect();
+    const host = canvas.parentElement;
+    const geom = this.measureCanvasGeom(canvas, host);
+    let chipWidth: number;
+    let chipHeight: number;
+    if (this.cachedChipSize && this.cachedChipSize.key === this.phaseChipContentKey) {
+      chipWidth = this.cachedChipSize.width;
+      chipHeight = this.cachedChipSize.height;
+    } else {
+      const chipRect = chip.getBoundingClientRect();
+      chipWidth = Math.max(1, chipRect.width || chip.offsetWidth);
+      chipHeight = Math.max(1, chipRect.height || chip.offsetHeight);
+      if (chipRect.width > 0 && chipRect.height > 0 && this.phaseChipContentKey) {
+        this.cachedChipSize = { key: this.phaseChipContentKey, width: chipWidth, height: chipHeight };
+      }
+    }
     const placement = placeAiActivityChip({
       region: this.previewBoundingRegion(previews),
       camera: {
@@ -693,18 +768,16 @@ export class AgentGhostPreviewRenderer {
         zoom: this.scene.cameras.main.zoom,
       },
       viewport: {
-        width: Math.max(1, canvasRect.width || canvas.width),
-        height: Math.max(1, canvasRect.height || canvas.height),
+        width: geom.canvasWidth,
+        height: geom.canvasHeight,
       },
       chip: {
-        width: Math.max(1, chipRect.width || chip.offsetWidth),
-        height: Math.max(1, chipRect.height || chip.offsetHeight),
+        width: chipWidth,
+        height: chipHeight,
       },
     });
-    const hostOffsetX = hostRect ? canvasRect.left - hostRect.left : 0;
-    const hostOffsetY = hostRect ? canvasRect.top - hostRect.top : 0;
-    const nextLeft = `${Math.round(hostOffsetX + placement.left)}px`;
-    const nextTop = `${Math.round(hostOffsetY + placement.top)}px`;
+    const nextLeft = `${Math.round(geom.hostOffsetX + placement.left)}px`;
+    const nextTop = `${Math.round(geom.hostOffsetY + placement.top)}px`;
     if (chip.style.left !== nextLeft) chip.style.left = nextLeft;
     if (chip.style.top !== nextTop) chip.style.top = nextTop;
     if (chip.dataset.chipMode !== placement.mode) chip.dataset.chipMode = placement.mode;
@@ -725,6 +798,10 @@ export class AgentGhostPreviewRenderer {
     }
     this.phaseChipPositionFrame = 0;
     this.pendingPhaseChipPreviews = [];
+    // Keep `cachedCanvasGeom` + `geomObserver` alive across ghost clear/recreate cycles on the
+    // same canvas/host so consecutive AI tool calls do not force a `getBoundingClientRect` layout.
+    this.cachedChipSize = null;
+    this.phaseChipContentKey = "";
     this.phaseChip?.remove();
     this.phaseChip = null;
     this.phaseChipKey = "";

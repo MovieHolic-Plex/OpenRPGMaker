@@ -245,7 +245,7 @@ const EVENT_LAYER_DOUBLE_CLICK_MS = 500;
  */
 const EVENT_LAYER_PAN_THRESHOLD_PX = 4;
 /** 캔버스·조수 가림 사각형을 재는 주기. 매 프레임 DOM 을 재면 레이아웃이 흔들린다. */
-const OVERLAY_GEOMETRY_TTL_MS = 250;
+const OVERLAY_GEOMETRY_TTL_MS = 1_000;
 /** 이 폭보다 좁은 화면에서는 영역 지시 줄이 캔버스가 아니라 화면 폭을 쓴다(inline-assist.css 의 같은 경계 미디어 쿼리). */
 const SELECTION_CHIPS_NARROW_VIEWPORT = 600;
 

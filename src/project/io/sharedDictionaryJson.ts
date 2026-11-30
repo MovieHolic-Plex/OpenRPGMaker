@@ -246,16 +246,20 @@ export function serializeReusingSharedDictionaries(project: Project): string {
 const roundtripPassed = new WeakSet<object>();
 
 /** 왕복을 통과한 문서의 타일셋·업로드 자산 항목을 기억한다. 검사가 통과한 **뒤에만** 부른다. */
-export function markRoundtripPassed(project: Project): void {
+export function markRoundtripPassed(project: Project, excludeTilesetIds?: ReadonlySet<string>): void {
   const tilesets = project.tilesets ?? {};
   for (const id of Object.keys(tilesets)) {
+    if (excludeTilesetIds?.has(id)) continue;
     if (pendingDefaultTilesetBuilder(tilesets, id)) continue;
     const entry = tilesets[id];
     if (isPlainRecord(entry)) roundtripPassed.add(entry);
   }
   // Owned-reference wire views have their own immutable identity. They passed
   // the same boundary and must not disable reuse solely because of that wrapper.
-  for (const entry of Object.values(roundtripWireView(project).tilesets)) if (isPlainRecord(entry)) roundtripPassed.add(entry);
+  for (const [id, entry] of Object.entries(roundtripWireView(project).tilesets)) {
+    if (excludeTilesetIds?.has(id)) continue;
+    if (isPlainRecord(entry)) roundtripPassed.add(entry);
+  }
   for (const entry of Object.values(project.assets?.uploaded ?? {})) if (isPlainRecord(entry)) roundtripPassed.add(entry);
 }
 
@@ -381,14 +385,16 @@ export function serializeForRoundtripCheck(project: Project): string {
  * Any new, modified, or unverified tileset — and all maps, DB, system, session, assets — go through
  * the full JSON.stringify -> JSON.parse -> validateProjectV4 roundtrip.
  */
-export function runFastRoundtripCheck(project: Project): void {
+export function runFastRoundtripCheck(project: Project, unchangedBaseline?: Project): ReadonlySet<string> {
+  const baselineSkipped = new Set<string>();
   const view = roundtripWireView(project);
   if (hasToJson(view) || !isPlainRecord(view.tilesets)) {
     deserialize(serializeForRoundtripCheck(project));
-    return;
+    return baselineSkipped;
   }
   const reusable = new Map<string, Record<string, unknown>>();
   const skipValidatedTilesetIds = new Set<string>();
+  const baselineTilesets = unchangedBaseline?.tilesets as Record<string, unknown> | undefined;
   const parts: string[] = [];
   for (const key of Object.keys(view)) {
     const value = view[key];
@@ -402,12 +408,19 @@ export function runFastRoundtripCheck(project: Project): void {
         const candidate = isBundledTilesetDiffView(entry) && isPlainRecord(full) && !Object.hasOwn(full, "terrainTemplates")
           ? full
           : entry;
-        const canReuse = isPlainRecord(candidate)
+        const eligible = isPlainRecord(candidate)
           && !Object.hasOwn(candidate, "terrainTemplates")
           && !isPendingLazyTileset(candidate)
-          && !isBundledTilesetDiffView(candidate)
+          && !isBundledTilesetDiffView(candidate);
+        const alreadyVerified = eligible
           && (roundtripPassed.has(candidate) || (isPlainRecord(full) && roundtripPassed.has(full)) || isFreshBundledTileset(full));
-        if (canReuse) {
+        const unchangedFromBaseline = !alreadyVerified && eligible
+          && baselineTilesets !== undefined
+          && isPlainRecord(full)
+          && baselineTilesets[id] === full
+          && isStoreOwnedEntry(full);
+        if (alreadyVerified || unchangedFromBaseline) {
+          if (unchangedFromBaseline) baselineSkipped.add(id);
           const source = isPlainRecord(full) ? full : candidate;
           const shallow: Record<string, unknown> = { ...source };
           delete shallow[REFERENCE_OWNER_MARKER];
@@ -449,4 +462,5 @@ export function runFastRoundtripCheck(project: Project): void {
     for (const [id, shallow] of reusable) parsedTilesets[id] = shallow;
   }
   deserializeParsed(parsed, { skipValidatedTilesetIds });
+  return baselineSkipped;
 }

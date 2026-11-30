@@ -91,6 +91,9 @@ export function createAiRunStream(options: AiRunStreamOptions): AiRunStream {
     children: [options.live.root, end, head, todos, previews, body],
   });
 
+  let runningMsNodes: { readonly startedAt: number; readonly node: HTMLElement }[] = [];
+  let runningPreviewNodes: { readonly prefix: string; readonly startedAt: number; readonly node: HTMLElement }[] = [];
+
   const rowElement = (row: TimelineRow, lanesById: ReadonlyMap<string, TimelineLane>, showWho: boolean): HTMLElement => {
     const at = now();
     const mark = row.state === "running" ? "●" : row.state === "failed" ? "!" : "✓";
@@ -102,6 +105,9 @@ export function createAiRunStream(options: AiRunStreamOptions): AiRunStream {
       ...(row.name ? [el("span", { class: "ai-run-row-raw", text: row.name })] : []),
     ] });
     const ms = row.kind === "tool" ? el("span", { class: "ai-run-row-ms", text: formatSeconds(row.durationMs ?? at - row.startedAt) }) : el("span");
+    if (row.kind === "tool" && row.state === "running" && row.durationMs === undefined) {
+      runningMsNodes.push({ startedAt: row.startedAt, node: ms });
+    }
     const result = [row.result, row.changedCells ? `바뀐 칸 ${row.changedCells.toLocaleString("ko-KR")}` : "", row.realMs !== undefined ? `실제 시공 ${formatSeconds(row.realMs)}` : ""].filter(Boolean).join(" · ");
     return withLane(el("li", {
       class: `ai-run-row is-${row.state} is-${row.kind}`, dataset: { state: row.state, ...(row.name ? { tool: row.name } : {}) },
@@ -170,24 +176,32 @@ export function createAiRunStream(options: AiRunStreamOptions): AiRunStream {
     const descriptors = targets.map(({ mapId, lane, row }) => {
       const version = previewVersion.get(mapId) ?? 0;
       const running = row?.state === "running" || lane?.state === "running";
-      const line = row ? `${row.state === "running" ? labelRunningForm(row.label) : `${row.state === "failed" ? "!" : "✓"} ${row.label}`} ${formatSeconds(row.durationMs ?? at - row.startedAt)}` : "";
+      const prefix = row ? (row.state === "running" ? labelRunningForm(row.label) : `${row.state === "failed" ? "!" : "✓"} ${row.label}`) : "";
+      const liveTick = Boolean(row && row.state === "running" && row.durationMs === undefined);
+      const line = row ? `${prefix} ${formatSeconds(row.durationMs ?? at - row.startedAt)}` : "";
       const who = [lane?.title, lane?.mapName ?? options.mapName?.(mapId)].filter(Boolean).join(" · ");
-      return { mapId, lane, version, running, line, who };
+      return { mapId, lane, row, version, running, prefix, liveTick, line, who };
     });
-    const sig = JSON.stringify([working, descriptors.map((d) => [d.mapId, d.version, d.running, d.who, d.line, hue(d.lane)])]);
-    if (sig === lastPreviewsSig) return;
+    const sig = JSON.stringify([working, descriptors.map((d) => [d.mapId, d.version, d.running, d.who, d.prefix, d.liveTick ? "live" : d.row?.durationMs, hue(d.lane)])]);
+    if (sig === lastPreviewsSig) {
+      for (const entry of runningPreviewNodes) setText(entry.node, `${entry.prefix} ${formatSeconds(at - entry.startedAt)}`);
+      return;
+    }
     lastPreviewsSig = sig;
-    const cards = descriptors.map(({ mapId, lane, version, running, line, who }) => {
+    runningPreviewNodes = [];
+    const cards = descriptors.map(({ mapId, lane, row, version, running, prefix, liveTick, line, who }) => {
       let cached = previewNodes.get(mapId);
       if (!cached || cached.version !== version) {
         cached = { version, node: createMapThumbnail(mapId, { width: PREVIEW_W, height: PREVIEW_H, className: "ai-run-preview-canvas", testId: `ai-run-preview-${mapId}` }) };
         previewNodes.set(mapId, cached);
       }
+      const toolSpan = el("span", { class: "ai-run-preview-tool", text: line });
+      if (liveTick && row) runningPreviewNodes.push({ prefix, startedAt: row.startedAt, node: toolSpan });
       return withLane(el("button", {
         class: `ai-run-preview${running ? " is-running" : ""}`, attrs: { type: "button", title: "누르면 이 맵을 열어요" },
         dataset: { testid: "ai-run-preview", mapId },
         on: { click: () => options.onPreview?.(mapId) },
-        children: [cached.node, el("span", { class: "ai-run-preview-who", text: who }), el("span", { class: "ai-run-preview-tool", text: line })],
+        children: [cached.node, el("span", { class: "ai-run-preview-who", text: who }), toolSpan],
       }), lane);
     });
     previews.replaceChildren(el("p", { class: "ai-run-previews-head", text: working ? `일꾼 미리보기 · ${working} 작업 중` : "일꾼 미리보기" }), ...cards);
@@ -240,15 +254,18 @@ export function createAiRunStream(options: AiRunStreamOptions): AiRunStream {
     const bodySig = JSON.stringify([
       mode,
       snap.lanes.map((l) => [l.id, l.title, l.mapName, l.rawName, l.state, l.role, l.hue, l.text.trim()]),
-      snap.rows.map((r) => [r.laneId, r.kind, r.state, r.label, r.name, r.args, r.result, r.changedCells, r.realMs, r.quiet, r.kind === "tool" ? formatSeconds(r.durationMs ?? at - r.startedAt) : ""]),
+      snap.rows.map((r) => [r.laneId, r.kind, r.state, r.label, r.name, r.args, r.result, r.changedCells, r.realMs, r.quiet, r.kind === "tool" ? (r.state === "running" && r.durationMs === undefined ? "live" : r.durationMs) : ""]),
     ]);
     if (bodySig !== lastBodySig) {
       lastBodySig = bodySig;
+      runningMsNodes = [];
       if (mode === "lanes") body.replaceChildren(...snap.lanes.map((lane) => laneBlock(lane, snap.rows, lanesById)));
       else {
         const all = visibleRows(snap.rows, TIME_ROW_LIMIT);
         body.replaceChildren(el("ul", { class: "ai-run-rows is-timeline", children: all.rows.map((row) => rowElement(row, lanesById, true)) }));
       }
+    } else if (runningMsNodes.length > 0) {
+      for (const entry of runningMsNodes) setText(entry.node, formatSeconds(at - entry.startedAt));
     }
     setHidden(body, body.childElementCount === 0);
     paintEnd(snap);
