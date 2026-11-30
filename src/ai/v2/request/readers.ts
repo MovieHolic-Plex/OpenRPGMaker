@@ -5,6 +5,7 @@ import type { Project } from "@/project/types";
 import { classifyRequest, readRequest } from "./intent";
 import { storeCard } from "./toolGroups";
 import { withoutNegatedEncounters } from "./combat";
+import { userText } from "./text";
 
 // ── 범위 ──
 /** 이번 요청 글이 게임 하나를 만들거나 완성하라는 말인가(글만 본다 — 이어 하기 턴까지 보려면 buildsWholeGame). */
@@ -75,8 +76,8 @@ export const namesRandomEncounters = (task: string): boolean => /랜덤|무작�
 export const asksCure = says(/치료|고쳐|고치|해독|낫게|cure|heal/iu);
 /** 단서를 읽어 맞추는 자물쇠·퍼즐을 바랐다(단서 낱말 + 맞추기 낱말). */
 export const asksClueForLock = saysBoth(/단서|쪽지|힌트|일기|메모|적혀|써\s*있|clue|hint|note/iu, /맞추|맞춰|퍼즐|비밀번호|암호|자물쇠|금고|열쇠가 나|puzzle|code/iu);
-/** 시야·순찰·쫓기 같은 추격자 행동을 바랐다. */
-export const asksChaserBehavior = says(/시야|추격|쫓|순찰|느낌표|「!」|patrol|chase|line of sight/iu);
+/** 시야·순찰·쫓기 같은 추격자 행동을 바랐다 — 사용자 글만 본다(의도 메모의 작업 명세 「chase 여부를 설정」은 요청이 아니다). */
+export const asksChaserBehavior = (task: string): boolean => /시야|추격|쫓|순찰|느낌표|「!」|patrol|chase|line of sight/iu.test(userText(task));
 /** 「…하고 나면」「다녀오면」처럼 앞 일을 마친 뒤의 일을 바랐다. */
 export const asksAfterStep = says(/돌아오면|다녀오면|다녀온 (?:뒤|다음|후)|(?:하|마치|끝내|조사하|보고하|만나|잡|물리치|구하)고 (?:나서|나면|오면|돌아)|한 (?:뒤|다음|후)에?|끝나면|마치면|이후에/u);
 /** 회상이 화면에 보이길 바랐다(회상 낱말 + 보이는 낱말). */

@@ -71,6 +71,51 @@ export function stringifySharedDictionary(dictionary: unknown): string | undefin
   return `{${parts.join(",")}}`;
 }
 
+/**
+ * `stringifySharedDictionary(dictionary)` 를 이어 붙이면 되는 조각을 항목 하나씩 낸다 — 글 하나로 잇지 않는다.
+ * 항목 글은 그 항목을 꺼낼 때 만든다(위 기억을 함께 쓴다). 부르는 쪽이 조각 사이에서 양보할 수 있게 한다(heavyWire 해시).
+ */
+export function* sharedDictionaryJsonPieces(dictionary: unknown): Generator<string, void, undefined> {
+  if (!isPlainRecord(dictionary)) {
+    const text = JSON.stringify(dictionary) as string | undefined;
+    if (text !== undefined) yield text;
+    return;
+  }
+  let first = true;
+  yield "{";
+  for (const key of Object.keys(dictionary)) {
+    const piece = pieceOf(dictionary[key]);
+    if (piece === undefined) continue;
+    yield `${first ? "" : ","}${JSON.stringify(key)}:`;
+    yield piece;
+    first = false;
+  }
+  yield "}";
+}
+
+/** `stringifyAssets(assets)` 를 이어 붙이면 되는 조각. 업로드 사전은 항목 하나씩 낸다. */
+export function* assetsJsonPieces(assets: unknown): Generator<string, void, undefined> {
+  if (!isPlainRecord(assets)) {
+    const text = JSON.stringify(assets) as string | undefined;
+    if (text !== undefined) yield text;
+    return;
+  }
+  let first = true;
+  yield "{";
+  for (const key of Object.keys(assets)) {
+    if (key === "uploaded" && isPlainRecord(assets[key])) {
+      yield `${first ? "" : ","}${JSON.stringify(key)}:`;
+      yield* sharedDictionaryJsonPieces(assets[key]);
+    } else {
+      const piece = JSON.stringify(assets[key]) as string | undefined;
+      if (piece === undefined) continue;
+      yield `${first ? "" : ","}${JSON.stringify(key)}:${piece}`;
+    }
+    first = false;
+  }
+  yield "}";
+}
+
 /** `JSON.stringify(project.assets)` 와 같은 글. 업로드 사전만 항목별로 기억한다. */
 export function stringifyAssets(assets: unknown): string | undefined {
   if (!isPlainRecord(assets)) return JSON.stringify(assets);

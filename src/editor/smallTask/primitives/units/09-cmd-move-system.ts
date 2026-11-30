@@ -27,6 +27,8 @@ import type { Command, EventPage, GameEvent, GameMap, Project } from "@/project/
 import { uploadedSpriteGeometry } from "@/project/uploadedSpriteGeometry";
 import { commandListAt, eventName, koreanSentence, mapName, scopedPage, updateScopedPage } from "../core/helpers";
 import { PrimitiveError, STALE_COMMAND_LIST } from "../errors";
+import { expansionPrimitivesForKinds } from "../expansionCommands";
+import { expansionV3PrimitivesForKinds } from "../expansionCommandsV3";
 import type { PrimitiveContext, SmallTaskPrimitive } from "../types";
 
 export const UNIT = "09-cmd-move-system";
@@ -461,5 +463,9 @@ function primitive(kind: Kind, spec: Spec, edit: Edit): SmallTaskPrimitive {
   };
 }
 
-export const PRIMITIVES: readonly SmallTaskPrimitive[] = (Object.keys(specs) as Kind[])
-  .flatMap(kind => [primitive(kind, specs[kind], "insert"), primitive(kind, specs[kind], "update")]);
+export const PRIMITIVES: readonly SmallTaskPrimitive[] = [
+  ...(Object.keys(specs) as Kind[])
+    .flatMap(kind => [primitive(kind, specs[kind], "insert"), primitive(kind, specs[kind], "update")]),
+  ...expansionPrimitivesForKinds(UNIT, ["pushPullObject"]),
+  ...expansionV3PrimitivesForKinds(UNIT, ["characterLeap", "throwProjectile", "visionCone"]),
+];

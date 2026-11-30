@@ -1,5 +1,3 @@
-> 저장소 전환 안내(2026-09-21): 아래 옛 원격 DB·설정·명령은 과거 기록이다. 현재 저장·이관 지침은 [프로젝트 저장 전환](storage-retirement.md)과 AGENTS를 따른다.
-
 # Editor Validation Expectations
 
 ## 스크립트 effects 를 읽는 검증기 (2026-10-31)
@@ -67,7 +65,7 @@
 
 데모 검증(2026-10-21, `scripts/qa/scene-polish-lint.mts`): Fallen Star polish2 13건(방향 없는 이동 4·착지 2칸 3·문 아닌 칸 5·대사 뒤 사라짐 1), Astra fv 15건(문을 보는 착지 10 — 이후 손으로 고친 7fa8b2f3c2 와 같은 곳·한 칸 어긋난 출입 매트 2·표시 없는 출구 2·제자리 지우는 라이벌 1),
 「첫사랑」 수정 전 4건(움직이는 교통 2·내려가는 계단으로 옥상 1·맨바닥 출구 1) → 수정 뒤 r2 최신 2건(같은 칸으로 걷는 두 인물). 거짓 경고로 고친 것: 키트 문 부품의 풀밭 칸, 필드 길 출구(끝 2칸 안), 쓰러진 필드 적·합류 동료.
-`create_transfer_pair`(2026-10-21 뒤)는 doorAt·문 그림 칸이 있으면 트리거를 문 칸에 두고(막힌 칸이면 priority same + overlapForbidden true 부딪힘 문), 문앞 칸을 반대쪽 착지로, 모든 transfer 에 문을 등진 direction 을 붙인다 — 도구 출력이 off-door·pair·facing 을 내지 않는다(`test/transferPairDoorCell.test.ts`). 옛 동작은 `trigger:"front"`. `event-unreachable`(eventPlacementRecovery `hasInteractionPosition`)과 출입구 봉쇄 검사(`transferGatesStayApproachable`)는 막힌 칸의 부딪힘 문을 이웃 통행 칸에서 닿는 것으로 본다. 런타임 `tryStartMove` 가 막힌 칸으로 걷는 입력에서 그 문을 발동한다(첫사랑 r2 9cfb889150 을 main 으로).
+`create_transfer_pair`(2026-10-21 뒤)는 doorAt·문 그림 칸이 있으면 트리거를 문 칸에 두고(막힌 칸이면 priority same + overlapForbidden true 부딪힘 문), 문앞 칸을 반대쪽 착지로, 모든 transfer 에 문을 등진 direction 을 붙인다 — 도구 출력이 off-door·pair·facing 을 내지 않는다(). 옛 동작은 `trigger:"front"`. `event-unreachable`(eventPlacementRecovery `hasInteractionPosition`)과 출입구 봉쇄 검사(`transferGatesStayApproachable`)는 막힌 칸의 부딪힘 문을 이웃 통행 칸에서 닿는 것으로 본다. 런타임 `tryStartMove` 가 막힌 칸으로 걷는 입력에서 그 문을 발동한다(첫사랑 r2 9cfb889150 을 main 으로).
 
 ## 규칙 감사 배지는 UI 선택만으로 재검사하지 않는다 (2026-09-18)
 
@@ -189,7 +187,7 @@
   one real tile BFS per origin, and one candidate list per event/origin shared across
   diagnostics. `projectLint` and each `move_event` create fresh contexts; no cache
   survives edits. BFS uses a queue cursor instead of repeated `shift()`.
-- Regression: `test/aiBlockedEventRelocation.test.ts` exercises the real assistant
+- Regression: exercises the real assistant
   tool-response seam after a terrain edit, both choosing and declining relocation,
   same-batch stale advice, non-anchor occupancy/terrain/bounds, uploaded save/reload,
   lazy flood/body-scan bounds and mutation refresh, plus protected-house preservation.
@@ -215,7 +213,7 @@
 
 ## 이벤트 초안 검증 표면 (2026-08-28)
 
-- 이벤트 편집기 검증 결과는 창 아래쪽 스트립이 아니라 타이틀바 오른쪽 **검토 알림 종**이다. 회귀: `test/eventEditorValidationBell.test.ts`(hidden/개수/최악 심각도/99+ 상한/항목 클릭 이동 + 팝오버 닫힘/바깥 클릭 닫힘) + `test/eventEditorUiDensity.test.ts`(편집면에 검증 chrome 이 없음). 심각도 계산과 개수는 `data-severity` / `data-count` 로 노출되므로 테스트는 문구가 아니라 이 값을 검사한다.
+- 이벤트 편집기 검증 결과는 창 아래쪽 스트립이 아니라 타이틀바 오른쪽 **검토 알림 종**이다. 회귀: + `test/eventEditorUiDensity.test.ts`(편집면에 검증 chrome 이 없음). 심각도 계산과 개수는 `data-severity` / `data-count` 로 노출되므로 테스트는 문구가 아니라 이 값을 검사한다.
 - `validateEventDraft` 자체의 판정 규칙은 아래 「Event editor aggregate gate」 절이 정본이다. 종은 그 결과의 표시 계층일 뿐이며 severity contract(error 는 Apply/OK/Test 차단, warning 은 진행 가능)를 바꾸지 않는다.
 
 ## event-unreachable lint rule (2026-08-27)
@@ -223,7 +221,7 @@
 Historical rule below; the 2026-09-06 recovery section supersedes its own-tile shortcut
 with interaction-position and movable-body checks.
 
-- `projectLint`는 모든 맵 이벤트에 대해 자신의 칸과 4방향 이웃이 전부 통행 불가인 경우 warning 코드 `event-unreachable` 을 보고한다(mapId·event id·좌표 포함, 수정 지시: "통행 가능한 칸으로 옮기세요"). RM2K3 의미상 action 트리거 이벤트(문·간판)는 통행 불가 타일 위에 있어도 되므로, 통행 가능한 이웃이 하나라도 있으면 진단하지 않는다. `playerTouch-impassable` 과 대상이 겹칠 수 있지만 의미가 다르고 둘 다 발화해도 무방하다. 회귀: `test/projectLint.test.ts` 의 `event-unreachable` describe.
+- `projectLint`는 모든 맵 이벤트에 대해 자신의 칸과 4방향 이웃이 전부 통행 불가인 경우 warning 코드 `event-unreachable` 을 보고한다(mapId·event id·좌표 포함, 수정 지시: "통행 가능한 칸으로 옮기세요"). RM2K3 의미상 action 트리거 이벤트(문·간판)는 통행 불가 타일 위에 있어도 되므로, 통행 가능한 이웃이 하나라도 있으면 진단하지 않는다. `playerTouch-impassable` 과 대상이 겹칠 수 있지만 의미가 다르고 둘 다 발화해도 무방하다. 회귀: 의 `event-unreachable` describe.
 
 ## P2 생활 시스템 무결성 (2026-08-25)
 
@@ -232,23 +230,13 @@ with interaction-position and movable-body checks.
 
 ## 생활 저작 표면 집중 검증 (2026-08-24)
 
-- 생활 기술·제작 UI 변경은 `test/databaseLifeCraftingView.test.ts`, `test/databaseSidebarNav.test.ts`, `test/databaseSidebarKeyboard.test.ts`, `test/databaseSystemView.test.ts`, `test/p0ProjectSchema.test.ts`를 실행한다. 테스트는 nav/count/view 연결, 기존 5개 레코드군과 energy/shipping/worldUnlock/bundle/maker의 구조화 CRUD, empty state, add/duplicate/delete, undo/dirty-state, 중복 ID 방어, complete nested serialize/deserialize 왕복, 28일 기본 계절 길이 편집을 검증해야 한다.
-- `configure_time_system` 변경은 `test/timeSystem.test.ts`에서 tool schema에 `daysPerSeason`이 존재하고 실행 payload가 정규화 설정으로 전달되며 non-number project shape가 거부되는지 검증한다.
-- NPC 일정 UI 변경은 `test/editorNpcSchedule.test.ts`와 event aggregate gate batch를 함께 실행한다. 빈 schedule에서 add/delete가 가능해야 하고 timePhase/hourRange/season/dayRange/map/x/y/facing/activity가 실제 project draft에 기록되어야 한다. map bounds/passability validator를 UI 편의상 우회하지 않는다.
-- NPC 일정 map-reference 변경은 `test/npcScheduleReferenceIntegrity.test.ts`를 함께 실행한다. 전역 reference validation/lint는 orphan event host까지 순회하고 schedule row index를 보고해야 하며, repair와 map-deletion cascade는 invalid/target row만 제거하고 pages/commands/유효한 ordered duplicate rows를 보존해야 한다. scheduled event ID는 전역 runtime key 충돌을 막기 위해 유일해야 하지만 모두 unscheduled인 legacy duplicate IDs는 허용한다.
-- 생활 참조 변경은 `test/lifeAuthoringReferences.test.ts`를 실행한다. `collectProjectReferenceIssues`는 레벨 보상의 switch/recipe, 제작·강화·판매·도구 행동 item, shipping allowed item, bundle requirement/reward item·switch·unlock·recipe, maker input/output, worldUnlock switch FK를 보고해야 한다. editor delete guard도 item/switch와 bundle reward가 참조하는 recipe/worldUnlock 삭제를 같은 범위에서 차단한다.
-- P1 동물 참조 변경은 `test/p1ReferenceIntegrity.test.ts`와 `test/p1FoundationSchema.test.ts`를 실행하고, NPC 일정 회귀인 `test/npcScheduleReferenceIntegrity.test.ts`도 함께 확인한다. 정확한 배열 경로로 종/축사/시작 개체 중복 ID, feed/product item, 축사 map·좌표·허용 종, 개체 species/building/event·호환성·수용량을 보고해야 한다. repair는 잘못된 아이템 종과 그 시작 개체를 제거하고, dangling allowed species를 자르며, 잘못된·비호환·초과 축사 배정만 해제한다. 맵 삭제는 해당 맵의 축사 ID를 impact에 포함하고 축사 삭제와 개체 배정 해제를 한 cascade로 수행하며, 삭제된 맵에만 있던 event binding도 해제한다.
 - 동일 아이템에 대한 판매가 행 중복과 도구 행동 id 중복도 `lifeAuthoringReferences`에서 검사한다. NPC 일정 테스트는 기존 범위를 다시 비활성화해 `hourRange`/`dayRange`가 실제로 삭제되는 회귀까지 포함한다.
 - `databaseLifeCraftingView` 회귀는 중복 ID 입력/중복 판매가·amount item 추가 방어, shipping 비활성화 시 history/allowed 값 보존, 명시적 optional 설정 제거, `changeLifeSkillExp`/`craftRecipe`/`applyItemUpgrade` command-reference 삭제 및 rename 차단, bundle 보상 recipe/worldUnlock rename 차단, capability 9×9 clamp를 포함한다. 일정 회귀는 min/max 우회 clamp 및 앞선 `when:{}` shadow 경고도 포함한다.
-- P0 수량/세이브 공격 회귀는 `test/p0SafetyHardening.test.ts`, `test/p0SessionPersistence.test.ts`, `test/p0ToolCapability.test.ts`, `test/p0ProjectSchema.test.ts`를 함께 실행한다. `1e300`, safe-integer지만 공통 stack cap을 넘는 값, 결과 overflow는 inventory/charge/domain state를 하나도 바꾸지 않아야 한다. 로드는 현재 project의 life-skill ID와 XP 기반 level만 보존하고 unsafe maker deadline을 버리며 bundle completion/reward receipt를 같은 집합으로 복원한다. capability는 shape/editor/runtime 모두 축 9·총 81 상한을 사용하고 farming 범위는 map bounds와 교차한 뒤 최대 81칸만 순회한다.
-- 2차 경제 공격 회귀는 `test/p0EconomySafetyFollowup.test.ts`를 추가한다. chest save parse/direct restore는 `ITEM_QUANTITY_MAX` 밖의 row를 버리고, deposit/withdraw는 player와 chest를 함께 무변이로 실패해야 한다. craft는 중복 ingredient를 item별로 합산하고 output grant까지 한 atomic batch로 검증한 뒤에만 gold를 차감한다. shop buy는 full/`MAX+1`/`1e300` stack에서 player gold, trade count, merchant gold를 모두 유지해야 한다.
-- 이 범위가 UI 코드 단위 구현으로 제한된 작업에서는 Playwright·LegacyDb authored-content 검증을 대신 실행하지 않는다. 병합 전 시각 QA는 `/` editor에서 Database → `생활 기술·제작`과 이벤트 편집기 → `NPC 일정`을 1024×768 / 1440×900로 확인한다.
 
 Wiki verification, Playwright evidence, and focused test guidance for editor changes.
 
 ## AI editor-wide tool validation (2026-08-25)
 
-- Run `test/aiEditorFullToolCoverage.test.ts`, `test/aiToolDiscoveryEscalation.test.ts`, and `test/aiEditorFullToolSafety.test.ts` together with provider-schema, hostile-argument, approval, plan exposure, quota, and message-budget tests. Required behavior: map metadata/tree/duplication writes, database utility CRUD facade, project/system settings, second-round discovery escalation, typed unknown/malformed failures, and approval-required classification for destructive calls.
 - The 40-tool base selector remains a regression contract. Editor-wide reachability is proven by `find_tools` followed by a later-round schema exposure, not by raising the base cap or sending the whole catalog. Request payload compaction and the provider schema ceiling must remain green.
 - Browser proof for an editor-wide assistant change must show (1) one non-map AI request changing actual project state, (2) one destructive request displaying approval while the pre-approval serialized project SHA stays unchanged, and (3) one multi-domain request with successful cross-domain tool/audit rows and a saveable project. Any authored QA project must be persisted to LegacyDb and reloaded by project id.
 
@@ -257,29 +245,28 @@ Wiki verification, Playwright evidence, and focused test guidance for editor cha
 - `runControl` and `run` are registered native kinds and participate in command/condition coverage, project shape validation, reference validation, summaries, and story explanation.
 - Project shape validation checks the action/query discriminant and its action-specific fields. Draft validation reports an empty run-condition flag as `condition.run.flag-empty`; run commands have no project-record references.
 - Optional room metadata validation checks boolean `resetEventState`, non-empty unique slot ids, non-empty choices, unique choices within a slot, positive integer weights, integer floor bounds 1–9999, ordered floor ranges, and same-map `fieldSpawnId` references. `configure_roguelike_room` rejects invalid references before applying the edit; import validation remains the trust boundary for external JSON.
-- The run itself is runtime session state and the Phase 0–3 work is engine/editor code only, so it does not require LegacyDb content persistence. Any demo/map authored with these commands or room slots still falls under the mandatory LegacyDb save-and-reload rule.
+- The run itself is runtime session state and the Phase 0–3 work is engine/editor code only, so it does not require remote content persistence. Any demo/map authored with these commands or room slots still falls under the mandatory LegacyDb save-and-reload rule.
 
 ## Validation Expectations
 
-- Draft validation reports a friendship page/fork condition that can never be true as warning code `condition.friendship.no-character-id` — empty `npcKey` plus a host event without `characterId` fails closed at runtime (`resolveSocialKey` never falls back to `event.id`). The issue field anchor is `event-page-friendship-condition-npc-key`, and the editor shows the same fact inline through `event-condition-friendship-requires-character-id`. Contract test: `test/friendshipConditionGate.test.ts`.
+- Draft validation reports a friendship page/fork condition that can never be true as warning code `condition.friendship.no-character-id` — empty `npcKey` plus a host event without `characterId` fails closed at runtime (`resolveSocialKey` never falls back to `event.id`). The issue field anchor is `event-page-friendship-condition-npc-key`, and the editor shows the same fact inline through `event-condition-friendship-requires-character-id`. Contract test:.
 
 - **Always-true / always-false condition traps are author-visible (2026-08-29).** `validateCondition` used to `return` with no checks at all for `selfSwitch`, `gold`, `timer`, `timePhase`, `season`, `npcActivity`, and `battleResult`, so a condition that could never do what the author meant produced no issue. New codes, all `warning` severity because the projects that contain them are still valid and must not be blocked from Apply/OK:
   - `condition.timer.always-true` — an absent timer is read as `0`, and the warning fires only when that `0` already satisfies `op` (default `<=`). A bare `N초 이하` threshold (N ≥ 0) matches before the timer starts. `>` / `>=` with a positive threshold does not. The minutes, seconds, and comparison controls keep or set `op` (`<=` stays omitted). The runtime rule is a deliberate pinned contract; this warning is the author-facing half of it.
   - `condition.npcActivity.empty` — an empty activity string can never match `session.npcActivities[eventId]`.
-  - `condition.npcActivity.unknown` — the activity is not written by any NPC schedule in the project. This one **is** provable, unlike the removed `battleResult` inference below: `session.npcActivities[eventId]` has exactly one shipping writer, `setActivity` in `src/player/npcSchedules.ts`, and it only ever stores a schedule entry's `activity` field (`src/testing/sceneTestRunner.ts` mirrors it for the scene harness). An activity string that appears in no schedule therefore has no producer. The set is built once per validation run by `collectNpcActivitySuggestions` and carried on `referenceSets().npcActivities`. Wording stays advisory rather than claiming "항상 거짓", because a save file written before the author renamed a schedule activity can still hold the old value until the schedule pass clears it. Contract test: `test/npcActivitySuggestions.test.ts`.
+  - `condition.npcActivity.unknown` — the activity is not written by any NPC schedule in the project. This one **is** provable, unlike the removed `battleResult` inference below: `session.npcActivities[eventId]` has exactly one shipping writer, `setActivity` in `src/player/npcSchedules.ts`, and it only ever stores a schedule entry's `activity` field (`src/testing/sceneTestRunner.ts` mirrors it for the scene harness). An activity string that appears in no schedule therefore has no producer. The set is built once per validation run by `collectNpcActivitySuggestions` and carried on `referenceSets().npcActivities`. Wording stays advisory rather than claiming "항상 거짓", because a save file written before the author renamed a schedule activity can still hold the old value until the schedule pass clears it. Contract test:.
   - `condition.timePhase.no-time-system` / `condition.season.no-time-system` — without `system.timeSystem`, `gameTime` is undefined and `conditionMatchesTimePhase` / `conditionMatchesSeason` are permanently false.
   - `condition.gold.impossible` — the comparison cannot hold anywhere in the reachable gold range.
-  Contract test: `test/eventDraftValidator.test.ts`.
+  Contract test:.
 
 - **`battleResult` gets no impossibility check at all, and must not get one back (2026-08-29).** Both forms of the former `condition.battleResult.no-preceding-battle` warning were removed, together with the project-wide `battleProcessing` scan and the same-page preceding-battle walk that existed only to support them. The inference is unsound in every form: `battleResult` is *persistent session state*, so a battle in a different event or a common event sets it and it survives, which makes command order inside one page irrelevant. Battles also start with no `battleProcessing` command at all — random map encounters and field spawns produce a battle step whose `ownerEventId` is undefined (`src/player/playSceneBattle.ts`), so a project whose battles are all random encounters contains zero `battleProcessing` commands and the project-wide form false-positived on every page-level `battleResult` condition in it. This warning had already been narrowed once for the same reason; needing a second narrowing was the signal that the inference itself was wrong rather than its threshold. `battleResult` stays in the `validateCondition` switch as an explicit no-check case so the `const exhaustive: never` gate keeps compiling. Do not reintroduce this warning in any form — an unprovable warning on a legitimate authoring pattern is noise.
 
 - Database visual-shell changes must enumerate every registered tab from the product registry rather than a hand-picked subset. At desktop and narrow acceptance widths, assert one invariant `.db-shared-workspace` frame, stable sidebar/workspace geometry, and no document overflow, then capture and inspect screenshots for every tab. Title-screen changes additionally require the real test-play window at its authored runtime viewport.
 
-
 - Wiki-only edits should pass `npm run openwiki:verify`.
 - Event and database UI repairs should have focused Playwright evidence. Task 10 added separate event and database stabilization specs under `test/e2e/`: the event spec covers event delete confirmation and shop branch persistence, and the database spec covers Database dirty discard, command-reference delete blocking, Common Event nested command editing, troop battle-event page switching, and enemy action switch picker behavior.
 - For future editor workflow changes, run the smallest focused Vitest or Playwright path that proves the touched surface, then record the exact command and pass/fail excerpt under task evidence.
-- Authoring-launcher/journey changes must prove all four actions reach their real surfaces, task/layout changes preserve `EditorUiMode`, acknowledgement is project-scoped but is never completion, and exact reference issues stay visible (task button title + Data stage list with a repair route) **without blocking any Test boundary** — the fail-closed gate was removed 2026-08-29, so coverage must prove the four Test entries still open with broken references. Regression coverage must invoke field, selected-event, troop, random-troop, and legacy Quick Battle exports directly; checking only the editor event dispatcher misses map-list, event context-menu, event-editor, and database basic-record callers. Broken references must stop modal creation, `startSession`, and runtime creation. Test completion requires actual `PlayScene` readiness plus a fingerprint matching the current committed project; click, synchronous `renderPlayer` return, failed boot, stale boot, and post-test authored mutation must all stay pending; a success event received while references are broken now counts, because the boot really happened. At 1024px, evidence text remains at least 11px and every visible independent button is at least 24×24px and unclipped. Focused unit batch: `npm test -- test/authoringTasks.test.ts test/authoringJourney.test.ts test/commandRegistry.test.ts test/selectedEventTestModal.test.ts test/quickBattleAuthoringGate.test.ts test/loadNewRemoteProject.test.ts`; browser contract: `npx playwright test test/e2e/authoring-journey.spec.ts`.
+- Authoring-launcher/journey changes must prove all four actions reach their real surfaces, task/layout changes preserve `EditorUiMode`, acknowledgement is project-scoped but is never completion, and exact reference issues stay visible (task button title + Data stage list with a repair route) **without blocking any Test boundary** — the fail-closed gate was removed 2026-08-29, so coverage must prove the four Test entries still open with broken references. Regression coverage must invoke field, selected-event, troop, random-troop, and legacy Quick Battle exports directly; checking only the editor event dispatcher misses map-list, event context-menu, event-editor, and database basic-record callers. Broken references must stop modal creation, `startSession`, and runtime creation. Test completion requires actual `PlayScene` readiness plus a fingerprint matching the current committed project; click, synchronous `renderPlayer` return, failed boot, stale boot, and post-test authored mutation must all stay pending; a success event received while references are broken now counts, because the boot really happened. At 1024px, evidence text remains at least 11px and every visible independent button is at least 24×24px and unclipped. Focused unit batch: `npm test -- test/authoringTasks.test.ts   test/selectedEventTestModal.test.ts test/quickBattleAuthoringGate.test.ts `; browser contract: `npx playwright test test/e2e/authoring-journey.spec.ts`.
 - For event-command parity changes, include focused tests for the support table, command-list/picker badge metadata, `projectLint` warning output, and write-tool `ToolResult.issues` propagation. `projectLint` reports non-full map/common/troop-event runtime support as warning code `runtime-support:<commandKind>`; `upsert_event` and `upsert_common_event` summaries also report the unsupported-command count.
 - Native support assertions must exercise the context-specific `COMMAND_GUARANTEES` path. A picker label or source-text grep is not evidence: prove the inserted row badge, draft warning, and `projectLint` result against a known partial native command. Context-free calls are intentionally conservative.
 
@@ -291,14 +278,10 @@ Wiki verification, Playwright evidence, and focused test guidance for editor cha
 - Browser policy allows only the documented optional `127.0.0.1:17831` developer bridge refusal (and intentionally aborted requests); any other console error, page error, or failed request is a failure. Store fresh screenshots and metrics with their viewport and localStorage setup.
 - Tasks involving Modern Exteriors packaging, custom atlas layers, canonical remote seed/reload, or the Modern remote browser diagnostic remain blocked until redistribution rights are repository-visible. Do not use a local fixture, a blank-project route, or a DB write as a substitute for that blocked proof.
 
-
-
 ## Event editor aggregate gate (2026-07-30)
 - `src/editor/eventDraftValidator.ts` walks every page and nested choices/fork/loop/shop/inn/promotion/evolution/battle-result branch using the same encoded command paths as the renderer. Label checks mirror interpreter stack visibility: duplicates are fatal only inside one command-list frame, nested frames may jump to ancestor labels, and parent/sibling frames cannot jump into inactive branches. The gate also aggregates recursive condition references, native and explicit M2 field references, map coordinates, empty shops, active movement/schedule references, runtime support, invisible collision, un-gated auto/parallel pages, and empty/no-op guidance. Coordinate coverage includes event/schedule/transfer/change-tile locations, living and active custom-route transfers, fixed light/animation targets, field-spawn rectangles, and applicable M2 map/current-map positions; picture coordinates remain screen-space and are not map-bounds checked. Camera Control bounds apply only when its runtime target resolves to a map-tile position. M2 validation follows command semantics rather than field names alone: discriminator-only fields apply only in their active mode, Spawn Event requires an existing cross-map template/prefab while treating `eventId` as output and blank `mapId` as the current map, Remove Event accepts current/dynamically spawned targets, optional Region Trigger references validate only when present, and Pathfind Move coordinates use current-map bounds. Future `Command` and `Condition` union additions must fail TypeScript exhaustiveness until classified.
 - Severity contract: `error` blocks Apply, OK, and selected-event Test; `warning` is surfaced but may proceed; `info` is guidance. Runtime-skipped editor-only annotations such as M2 Comment are warnings, not fatal authoring errors. A failed action keeps the draft/modal open and navigates to the first error. Command issues select their row; field issues focus their control and automatically open enclosing `<details>`. Event x/y and existing tool-authored NPC schedules therefore expose compact repair controls, while living/custom movement errors target their existing controls. Do not replace aggregation with first-error validation.
-- Focused supervisor batch: `npx vitest run test/eventDrafts.test.ts test/eventDraftVault.test.ts test/eventDraftValidator.test.ts test/eventBeginnerTemplates.test.ts test/eventTestSandbox.test.ts test/eventEditorTrustLoop.test.ts test/selectedEventTestModal.test.ts --configLoader runner`. UI completion additionally requires a practical browser check of empty templates, validation navigation, picker keyboard behavior, and the selected-event return-to-editor path.
-- Safe tilemap harness changes should cover detached session serialization, checkpoint capture, room-only reroll preservation, lock enforcement, direct no-AI start, bidirectional transfer reachability, stale-base rejection, fresh review of replacement candidates, one guarded full/partial apply, one full-project undo, read-only NPC/time metrics, and the region review timeline/issues/blocker UI. Focused command: `npm test -- test/tilemapHarnessOverhaul.test.ts test/pendingRegionApply.test.ts test/roomHarnessEngine.test.ts test/regionTaskModalEnhancements.test.ts --pool=threads --maxWorkers=1 --no-file-parallelism --reporter=verbose`; also run `npm run typecheck:app`.
-
+- Safe tilemap harness changes should cover detached session serialization, checkpoint capture, room-only reroll preservation, lock enforcement, direct no-AI start, bidirectional transfer reachability, stale-base rejection, fresh review of replacement candidates, one guarded full/partial apply, one full-project undo, read-only NPC/time metrics, and the region review timeline/issues/blocker UI. Focused command: `npm test --     --pool=threads --maxWorkers=1 --no-file-parallelism --reporter=verbose`; also run `npm run typecheck:app`.
 
 - All repository Vitest entry points run through `scripts/run-vitest.mjs` with `--configLoader bundle`. On Windows, the wrapper resolves the Vitest CLI and root to an uppercase drive letter before spawning Node. This avoids Vitest issue [#10692](https://github.com/vitest-dev/vitest/issues/10692), where lowercase `c:` CLI URLs and uppercase `C:` Vite URLs can load two runtime copies and fail before collection with `suite.config`/`current suite` errors. `scripts/verify-gates.mjs` uses the same wrapper and rejects a report with `numTotalTests === 0`; do not replace this with a pool pin, alias, externalization, or cache workaround without proving focused collection and `npm run gates -- --json` from an isolated worktree.
 
@@ -307,7 +290,6 @@ Wiki verification, Playwright evidence, and focused test guidance for editor cha
 - `collectProjectReferenceIssues` validates duplicate type/instance IDs; building cost item, decoration placement-item, map, and graphic references; placement type/level/orientation references; rotated footprint bounds/passability; and collisions with earlier P2 placements or authored legacy placeables. Paths identify the exact collection and array index.
 - `repairProjectReferences` keeps the first duplicate, removes definitions with dangling item/graphic references, prunes missing allowed-map IDs, and drops orphaned/out-of-bounds/overlapping starting placements. Repair never chooses a replacement item/type and never creates inventory value.
 - Database item deletion is blocked by building costs and decoration placement items. Building/decor type deletion is blocked while a starting placement uses it. Map deletion impact reports separate P2 building/decor counts and IDs, removes only target-map placements, and prunes the deleted map from type allowlists.
-- Mandatory focused regression: `test/p2SpatialReferenceIntegrity.test.ts` plus `test/mapDeletionIntegrity.test.ts`, `test/p1ReferenceIntegrity.test.ts`, and `test/npcScheduleReferenceIntegrity.test.ts`.
 
 ## 손붓이 hard 클러스터에 막혔을 때의 복구 경로 (2026-09-10, OPRN-OUT-017)
 
@@ -344,15 +326,13 @@ UI 문구가 모두 분리돼 있다.
 **함정 (실측 2026-09-10):** 복구 가능 여부를 미리 계산할 때 보호셀 **캐시를 태우면 안 된다.**
 `protectedClusterCells` 는 타일 전용 store 변경에서 무효화되지 않으므로, 미리보기가 캐시를 채우면
 그 뒤에 생긴 이벤트가 보호셀로 보이지 않는다. 그래서 정확 배치는 캐시를 읽지도 쓰지도 않는
-`computeProtectedClusterCells` 를 쓴다. 회귀 좌표: `test/clusterAssistRecovery.test.ts`
+`computeProtectedClusterCells` 를 쓴다. 회귀 좌표:
 「복구 가능 여부를 미리 계산해도 보호셀 판정이 낡지 않는다」(store 통지 없이 제자리 mutation).
 
 **바뀌지 않은 것:** AI 툴(`paint_tiles`·`scatter_object`), 구조물 킷 조건 검사, 여러 칸 팔레트
 스탬프(`clusterExpand:false` + `preservePattern`).
 
-**회귀 좌표:** `test/clusterAssistRecovery.test.ts`(290·291·292 × 경계/위 칸 점유/보호셀 옆/
-정상 공터, 되돌리기·다시 실행, 스탬프 불변), `test/clusterAssistUi.test.ts`(두 토글의 독립
-표현과 복구 토스트), `test/tileActions.m1.test.ts`(거부 문장이 규칙·동반 타일·좌표를 말한다).
+**회귀 좌표:**, `test/tileActions.m1.test.ts`(거부 문장이 규칙·동반 타일·좌표를 말한다).
 브라우저 증거: `node scripts/qa/cluster-assist-recovery.mjs` → `verify-shots/oprn-017/`.
 
 ### `bAlt`/`aAlt` 패리티 — 별도 리뷰 결과: **실제 결함이었고 고쳤다** (2026-09-10)
@@ -369,7 +349,7 @@ OPRN-OUT-017 은 이 항목을 「따로 재현·리뷰한 뒤에 범위를 넓�
   지형이 파괴됐다(수관 아래에 숨어 lint 도 조용했고, 위 수관을 지우면 밑동이 드러났다).
   ② 3칸을 넘는 긴 탁자(`325 326 326 327`)를 손으로 이어 붙일 수 없었다 — 확장기가 이미 놓인
   326(=`aAlt`) 자리에 325 를 요구해 `occupied-upper` 로 거부했다. 같은 배치를 `validateClusterRules`
-  와 행 배치기는 항상 합법으로 봤다(`test/interiorLongTable.test.ts` 의 `[325,326,326,326,327]`).
+  와 행 배치기는 항상 합법으로 봤다( 의 `[325,326,326,326,327]`).
 - 수정(가장 좁게): `expandHardClusterPlacement` 는 동반 칸을 계획하기 전에 **맵이 이미 허용 타일을
   들고 있는지** 묻고(`companionAlreadySatisfied`), 그렇다면 그 칸을 건드리지 않는다. 허용 목록과
   판정은 검사기에서 빌려 쓰는다 — 두 계약이 같은 목록을 읽지 않으면 이 결함이 다시 생긴다.

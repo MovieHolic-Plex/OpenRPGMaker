@@ -39,6 +39,25 @@ export function directV2Turn(project: FastApplyProject, task: unknown): boolean 
   return !buildsWholeGame(project as Project, typeof task === "string" ? task : "");
 }
 
+const FATAL_FAST_REGION_GAME_IDS: ReadonlySet<string> = new Set([
+  "실행", "엔딩", "전투", "전투 난이도", "전투 세기", "이동", "길막", "끊긴 고리", "시작", "잠긴 방",
+]);
+
+/**
+ * 영역 빠른 적용에서 1회 직행 보정을 부를 만큼 치명적인가 — 이번 변경 때문에 플레이가 막힐 때만.
+ * 회복 수단 없음(ship no-healing)은 경고다: 영역 사냥터 지시에 모델이 요청 밖 회복의 샘·여관을 지었다(2026-11-30).
+ */
+export function isFatalFastRegionProblem(p: V2GateProblem): boolean {
+  const f = p.finding;
+  if (!f) return false;
+  if (f.judge === "play") return true;
+  if (f.judge === "game") {
+    if (FATAL_FAST_REGION_GAME_IDS.has(f.id)) return true;
+    if (f.id === "깃발" && (f.variant === "undeclared" || f.variant === "self-switch")) return true;
+  }
+  return false;
+}
+
 export interface FastWarning {
   readonly key: string;
   readonly text: string;

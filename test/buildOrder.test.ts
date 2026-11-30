@@ -29,7 +29,7 @@ import { buildIntentFacts, createLlmIntentDeclarer as productionDeclarer, declar
 import { requiresVisualReview, tilesetVisualContent } from "@/ai/mapVisualEvidence";
 import { AssistantImageEvidence } from "@/ai/assistantImageEvidence";
 import { isolateTimers } from "./mergedTeardown";
-import { directV2Turn, fastApplyTurn, fastWarnings } from "@/ai/v2/turn/fastApply";
+import { directV2Turn, fastApplyTurn, fastWarnings, isFatalFastRegionProblem } from "@/ai/v2/turn/fastApply";
 import { createV2Turn } from "@/ai/v2/turn/turn";
 import { composePiTask } from "@/ai/piAgent/executionRoute";
 
@@ -297,6 +297,14 @@ describe("characterFit", () => {
     it("대사가 다른 가게를 말해도 역할은 이름에서만 읽는다", () => {
       expect(characterRoleOf("미라 여관에 가 봐", "미라")).toBeUndefined();
       expect(characterRoleOf("무기점 주인 늙은 영감님", "무기점 주인")?.elder).toBe(true);
+    });
+
+    // 2026-11-30: role 「행상인」 + 이름 「들꽃 장수」를 이어 붙여 첫 규칙(꽃집)이 이겼다.
+    it("명시한 role 이 이름보다 이긴다", () => {
+      expect(characterRoleOf("들꽃 장수", "들꽃 장수")?.rule.label).toBe("꽃집");
+      expect(characterRoleOf("행상인 들꽃 장수", "들꽃 장수", "행상인")?.rule.label).toBe("상인");
+      expect(characterRoleOf("들꽃 장수", "들꽃 장수", "마을 사람")).toBeUndefined();
+      expect(characterRoleOf("들꽃 장수 할머니", "들꽃 장수 할머니", "행상인")).toMatchObject({ elder: true, gender: "female" });
     });
   });
 });
@@ -1453,6 +1461,15 @@ describe("intentDeclaration", () => {
       expect(warnings).toHaveLength(1);
       expect(warnings[0]!.text).toBe("도구점: pharmacy_shop(가게) 에 찻상(붉은 천) 1×1(10,5)");
       expect(warnings[0]!.detail).toContain("tile_erase");
+    });
+
+    // 2026-11-30: 영역 사냥터 지시의 1회 보정이 «회복 수단 없음» 을 고치라며 요청 밖 회복의 샘을 짓게 했다.
+    it("영역 빠른 적용에서 회복 수단 없음은 경고이고, 플레이를 막는 결함만 보정을 부른다", () => {
+      const problem = (judge: "ship" | "play" | "game", id: string) => ({ key: id, source: "gate" as const, text: id, finding: { judge, id, severity: "block" as const, owner: "model" as const, ko: id } });
+      expect(isFatalFastRegionProblem(problem("ship", "no-healing"))).toBe(false);
+      expect(fastWarnings([problem("ship", "no-healing")])).toHaveLength(1);
+      expect(isFatalFastRegionProblem(problem("play", "autoplay"))).toBe(true);
+      expect(isFatalFastRegionProblem(problem("game", "엔딩"))).toBe(true);
     });
 
     it("비-게임전체 일반 요청(edit·audio·place)은 directV2Turn 으로 todo 강제·노출 없이 돌고, 게임 전체 제작만 todo 를 싣는다", () => {

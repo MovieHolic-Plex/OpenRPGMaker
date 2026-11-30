@@ -6,6 +6,98 @@
 
 <!-- releases -->
 
+## 0.472.0 — 2026-11-30
+
+### 주요 변경
+
+- **ai-v2** — 장소 화풍·판을 모델이 고르는 style·preset 으로 — 낱말 정규식 고르기 걷어냄 (#5563) (`0453d1b`)
+- **ai** — 조수 보내기 순간 멈춤 — 첫 전송의 요약·해시를 양보하며 한다 (#5567) (`79ccae1`)
+
+### 기능
+
+- **ai-v2** — 장소 화풍·판을 모델이 고르는 style·preset 으로 — 낱말 정규식 고르기 걷어냄 (#5563) (`0453d1b`)
+
+### 수정
+
+- **ai** — 조수 보내기 순간 멈춤 — 첫 전송의 요약·해시를 양보하며 한다 (#5567) (`79ccae1`)
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **ai-v2** — drop override wrappers and forcing loops (harness removal 2) (#5568) (`21cfde8`)
+
+</details>
+
+## 0.471.0 — 2026-11-30
+
+### 주요 변경
+
+- **assets,modern-city** — restore bold Hangul signs, replace 12 flat legacy buildings in Carbon Medium, and exclude legacy boxes from Korean districts (#5562) (`5ca80c0`)
+- **ai** — 실행별 변경 장부 — 사람 만들기·검사·map_delta 가 이 실행의 변경만 본다 (#5541) (`17d5df4`)
+- **ai** — region run checks from the 2026-11-30 run logs (role fit, fast repair, chase intent, encounters, trace, place_npc) (#5540) (`c7d6fac`)
+- Electron CJS host repo root (import.meta.url) + record run failure reason (#5537) (`84d4462`)
+- **ai** — 새 맵 스레드가 '같은 맵의 조수 작업이 이미 진행 중'으로 0초 만에 버려지던 문제 (#5561) (`d4a1878`)
+
+### 기능
+
+- **assets,modern-city** — restore bold Hangul signs, replace 12 flat legacy buildings in Carbon Medium, and exclude legacy boxes from Korean districts (#5562) (`5ca80c0`)
+
+### 수정
+
+- **ai** — 실행별 변경 장부 — 사람 만들기·검사·map_delta 가 이 실행의 변경만 본다 (#5541) (`17d5df4`)
+- **ai** — region run checks from the 2026-11-30 run logs (role fit, fast repair, chase intent, encounters, trace, place_npc) (#5540) (`c7d6fac`)
+- Electron CJS host repo root (import.meta.url) + record run failure reason (#5537) (`84d4462`)
+- **ai** — 새 맵 스레드가 '같은 맵의 조수 작업이 이미 진행 중'으로 0초 만에 버려지던 문제 (#5561) (`d4a1878`)
+
+## 0.470.0 — 2026-11-30
+
+### 주요 변경
+
+- **charsets** — add EasyRPG zombie & undead 16-character pack (Undead1~2) (#5547) (`73fcee6`)
+
+### 기능
+
+- **charsets** — add EasyRPG zombie & undead 16-character pack (Undead1~2) (#5547) (`73fcee6`)
+
+## 0.469.0 — 2026-11-30
+
+### 주요 변경
+
+- **player** — expand cloud save slots to 1..20 and live-update sync status (#5558) (`aa93441`)
+- **battle** — 후퇴 결과 화면 정상화 및 화면 크기별 몬스터 진형 배치 보정 (#5555) (`46674db`)
+
+### 기능
+
+- **player** — expand cloud save slots to 1..20 and live-update sync status (#5558) (`aa93441`)
+
+### 수정
+
+- **battle** — 후퇴 결과 화면 정상화 및 화면 크기별 몬스터 진형 배치 보정 (#5555) (`46674db`)
+
+## 0.468.0 — 2026-11-30
+
+### 주요 변경
+
+- **assets,object-gen-v2** — standardize urban vehicle/tree/building specs and bake 24 Carbon Medium city sprites (#5552) (`9870e8c`)
+
+### 기능
+
+- **assets,object-gen-v2** — standardize urban vehicle/tree/building specs and bake 24 Carbon Medium city sprites (#5552) (`9870e8c`)
+
+## 0.467.0 — 2026-11-30
+
+### 주요 변경
+
+- **charsets** — remake 30 Wizarding human sprites in EasyRPG RTP style via char-gen-v2 (Carbon 4 Medium) (#5546) (`ee8f73f`)
+- **portraits** — add Heroes 1 (8) + ScarloxyPeople 1-5#1 (27) faces & busts (#5533) (`329a453`)
+
+### 기능
+
+- **charsets** — remake 30 Wizarding human sprites in EasyRPG RTP style via char-gen-v2 (Carbon 4 Medium) (#5546) (`ee8f73f`)
+- **portraits** — add Heroes 1 (8) + ScarloxyPeople 1-5#1 (27) faces & busts (#5533) (`329a453`)
+
 ## 0.466.0 — 2026-11-30
 
 ### 주요 변경

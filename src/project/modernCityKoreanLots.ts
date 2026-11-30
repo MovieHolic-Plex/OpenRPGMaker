@@ -111,7 +111,7 @@ function noseCars(b: Board, r: () => number, x0: number, x1: number, topY: numbe
     const marked = putDecal(b, first && !park && b.pal.kit("mc-prop-kr-bay-disabled") ? "mc-prop-kr-bay-disabled" : "mc-prop-kr-bay-nose", x, topY, ["walk", "yard"]);
     first = false;
     if (!park) continue;
-    const id = pick(r, ids), k = b.kit(id), cx = x + Math.floor((3 - k.width) / 2), cy = topY + 3 - k.height;
+    const id = pick(r, ids), k = b.kit(id), cx = x + Math.ceil((3 - k.width) / 2), cy = topY + 3 - k.height;
     if (!marked && !b.fits(id, cx, cy, ["walk", "yard"])) continue;
     b.stamp(id, cx, cy, "veh"); b.props.push({ kit: id, x: cx, y: cy }); n++;
   }

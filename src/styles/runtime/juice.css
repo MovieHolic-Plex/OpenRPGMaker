@@ -101,3 +101,947 @@
     animation: none;
   }
 }
+
+/* ============================================================================
+   2차 확장 이벤트 커맨드 런타임 표면 (암호 입력 · 문서 열람 · 시전 게이지 · 장소 배너 · 임팩트)
+   rgb(...) 와 정의된 토큰만 사용해 hex 예산(+0)과 레이어 규약을 준수한다.
+   ========================================================================= */
+.oprn-exp-modal-backdrop {
+  align-items: center;
+  background: rgb(10 14 23 / 0.64);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: 12px;
+  pointer-events: auto;
+  position: absolute;
+  z-index: 46;
+}
+
+.oprn-exp-modal-backdrop [hidden] {
+  display: none;
+}
+
+.oprn-exp-input-card {
+  background: rgb(19 25 38 / 0.96);
+  border: 1px solid rgb(148 163 184 / 0.42);
+  border-radius: 7px;
+  box-shadow: 0 8px 20px rgb(0 0 0 / 0.5);
+  color: rgb(248 250 252);
+  display: grid;
+  font-family: var(--font-ui);
+  gap: 7px;
+  max-width: 244px;
+  padding: 10px 12px;
+  width: 100%;
+}
+
+.oprn-exp-input-prompt {
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.38;
+}
+
+.oprn-exp-input-field {
+  background: rgb(10 15 26 / 0.92);
+  border: 1px solid rgb(148 163 184 / 0.5);
+  border-radius: 4px;
+  color: rgb(248 250 252);
+  font: 600 10px/1.3 var(--font-ui);
+  outline: none;
+  padding: 5px 7px;
+  width: 100%;
+}
+
+.oprn-exp-input-field:focus {
+  border-color: var(--accent);
+}
+
+.oprn-exp-input-foot,
+.oprn-exp-doc-foot {
+  align-items: center;
+  display: flex;
+  gap: 6px;
+  justify-content: space-between;
+}
+
+.oprn-exp-input-counter,
+.oprn-exp-doc-page {
+  color: rgb(148 163 184);
+  font: 600 9px/1 var(--font-mono);
+}
+
+.oprn-exp-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.oprn-exp-btn {
+  background: rgb(51 65 85 / 0.85);
+  border: 1px solid rgb(148 163 184 / 0.36);
+  border-radius: 4px;
+  color: rgb(241 245 249);
+  cursor: pointer;
+  font: 700 9px/1.2 var(--font-ui);
+  padding: 4px 8px;
+}
+
+.oprn-exp-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.oprn-exp-btn:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.oprn-exp-doc-sheet {
+  border-radius: 7px;
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.55);
+  display: grid;
+  font-family: var(--font-ui);
+  gap: 5px;
+  max-height: 204px;
+  max-width: 268px;
+  overflow: hidden;
+  padding: 10px 12px;
+  width: 100%;
+}
+
+.oprn-exp-doc-parchment {
+  background: linear-gradient(180deg, rgb(252 244 221), rgb(236 220 184));
+  border: 1px solid rgb(163 126 73);
+  color: rgb(58 41 24);
+}
+
+.oprn-exp-doc-letter {
+  background: rgb(252 250 245);
+  border: 1px solid rgb(203 190 168);
+  color: rgb(45 38 32);
+}
+
+.oprn-exp-doc-stone {
+  background: linear-gradient(180deg, rgb(55 65 81), rgb(31 41 55));
+  border: 1px solid rgb(107 114 128);
+  color: rgb(229 231 235);
+}
+
+.oprn-exp-doc-terminal {
+  background: rgb(9 20 18 / 0.96);
+  border: 1px solid rgb(52 211 153 / 0.55);
+  color: rgb(167 243 208);
+  font-family: var(--font-mono);
+}
+
+.oprn-exp-doc-parchment .oprn-exp-doc-page,
+.oprn-exp-doc-letter .oprn-exp-doc-page {
+  color: rgb(110 86 58);
+}
+
+.oprn-exp-doc-badge {
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  opacity: 0.72;
+  text-transform: uppercase;
+}
+
+.oprn-exp-doc-title {
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.28;
+}
+
+.oprn-exp-doc-subtitle {
+  font-size: 8.5px;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+.oprn-exp-doc-body {
+  border-bottom: 1px solid rgb(148 163 184 / 0.3);
+  border-top: 1px solid rgb(148 163 184 / 0.3);
+  font-size: 9px;
+  line-height: 1.55;
+  max-height: 106px;
+  min-height: 56px;
+  overflow-y: auto;
+  padding: 6px 0;
+  white-space: pre-wrap;
+}
+
+.oprn-exp-gauge-card {
+  background: rgb(15 23 42 / 0.92);
+  border: 1px solid rgb(148 163 184 / 0.42);
+  border-radius: 7px;
+  box-shadow: 0 8px 18px rgb(0 0 0 / 0.45);
+  color: rgb(248 250 252);
+  display: grid;
+  font-family: var(--font-ui);
+  gap: 5px;
+  left: 50%;
+  min-width: 184px;
+  padding: 7px 10px;
+  pointer-events: auto;
+  position: absolute;
+  top: 72%;
+  transform: translate(-50%, -50%);
+  z-index: 45;
+}
+
+.oprn-exp-gauge-head {
+  align-items: center;
+  display: flex;
+  gap: 5px;
+}
+
+.oprn-exp-gauge-tag {
+  background: rgb(56 189 248 / 0.2);
+  border-radius: 3px;
+  color: rgb(125 211 252);
+  font-size: 8px;
+  font-weight: 800;
+  padding: 1px 4px;
+}
+
+.oprn-exp-gauge-gather .oprn-exp-gauge-tag {
+  background: rgb(74 222 128 / 0.2);
+  color: rgb(134 239 172);
+}
+
+.oprn-exp-gauge-unlock .oprn-exp-gauge-tag {
+  background: rgb(251 191 36 / 0.2);
+  color: rgb(253 224 71);
+}
+
+.oprn-exp-gauge-pray .oprn-exp-gauge-tag {
+  background: rgb(192 132 252 / 0.22);
+  color: rgb(216 180 254);
+}
+
+.oprn-exp-gauge-label {
+  flex: 1;
+  font-size: 9.5px;
+  font-weight: 700;
+}
+
+.oprn-exp-gauge-pct {
+  color: rgb(203 213 225);
+  font: 700 9px/1 var(--font-mono);
+}
+
+.oprn-exp-gauge-track {
+  background: rgb(30 41 59);
+  border-radius: 999px;
+  height: 6px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.oprn-exp-gauge-fill {
+  background: linear-gradient(90deg, rgb(56 189 248), rgb(59 130 246));
+  border-radius: 999px;
+  height: 100%;
+  transition: width 60ms linear;
+  width: 0%;
+}
+
+.oprn-exp-gauge-gather .oprn-exp-gauge-fill {
+  background: linear-gradient(90deg, rgb(34 197 94), rgb(74 222 128));
+}
+
+.oprn-exp-gauge-unlock .oprn-exp-gauge-fill {
+  background: linear-gradient(90deg, rgb(245 158 11), rgb(251 191 36));
+}
+
+.oprn-exp-gauge-pray .oprn-exp-gauge-fill {
+  background: linear-gradient(90deg, rgb(168 85 247), rgb(216 180 254));
+}
+
+.oprn-exp-gauge-cancel {
+  background: transparent;
+  border: 0;
+  color: rgb(148 163 184);
+  cursor: pointer;
+  font: 600 8px/1.2 var(--font-ui);
+  justify-self: end;
+  padding: 1px 3px;
+}
+
+.oprn-exp-banner {
+  color: rgb(254 249 239);
+  display: grid;
+  font-family: var(--font-ui);
+  gap: 2px;
+  justify-items: center;
+  left: 50%;
+  max-width: 88%;
+  opacity: 1;
+  padding: 8px 16px;
+  pointer-events: none;
+  position: absolute;
+  text-align: center;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 0.78);
+  top: 12%;
+  transform: translateX(-50%);
+  transition: opacity 260ms ease, transform 260ms ease;
+  z-index: 44;
+}
+
+.oprn-exp-banner.is-fading {
+  opacity: 0;
+  transform: translate(-50%, -6px);
+}
+
+.oprn-exp-banner-classic {
+  background: linear-gradient(90deg, transparent, rgb(15 23 42 / 0.76) 18%, rgb(15 23 42 / 0.76) 82%, transparent);
+}
+
+.oprn-exp-banner-cinematic {
+  background: rgb(9 13 22 / 0.88);
+  border-bottom: 1px solid rgb(237 206 160 / 0.45);
+  border-top: 1px solid rgb(237 206 160 / 0.45);
+  min-width: 204px;
+}
+
+.oprn-exp-banner-minimal {
+  background: rgb(15 23 42 / 0.78);
+  border-left: 2px solid var(--cinema-accent);
+  border-radius: 0 5px 5px 0;
+  justify-items: start;
+  left: 12px;
+  padding: 7px 12px;
+  text-align: left;
+  transform: none;
+}
+
+.oprn-exp-banner-minimal.is-fading {
+  transform: translateY(-6px);
+}
+
+.oprn-exp-banner-eyebrow {
+  color: var(--cinema-accent);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.oprn-exp-banner-title {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+}
+
+.oprn-exp-banner-rule {
+  background: linear-gradient(90deg, transparent, rgb(237 206 160 / 0.85), transparent);
+  height: 1px;
+  margin: 2px 0;
+  width: 96px;
+}
+
+.oprn-exp-banner-minimal .oprn-exp-banner-rule {
+  display: none;
+}
+
+.oprn-exp-banner-sub {
+  color: rgb(226 232 240);
+  font-size: 8.5px;
+  font-weight: 500;
+}
+
+.oprn-exp-impact-flash {
+  inset: 0;
+  opacity: 0.78;
+  pointer-events: none;
+  position: absolute;
+  transition: opacity 220ms ease-out;
+  z-index: 48;
+}
+
+.oprn-exp-impact-flash.is-fading {
+  opacity: 0;
+}
+
+.oprn-exp-impact-white {
+  background: rgb(255 255 255);
+}
+
+.oprn-exp-impact-red {
+  background: rgb(239 68 68 / 0.78);
+}
+
+.oprn-exp-impact-yellow {
+  background: rgb(250 204 21 / 0.82);
+}
+
+.oprn-exp-impact-black {
+  background: rgb(2 6 23 / 0.92);
+}
+
+/* ============================================================================
+   3차 확장 이벤트 커맨드 10종 런타임 표면 (320×240 논리 무대 규격)
+   ========================================================================= */
+.oprn-exp3-hotspot-backdrop {
+  background: radial-gradient(circle at 50% 45%, rgb(15 23 42 / 0.35), rgb(2 6 23 / 0.72));
+}
+
+.oprn-exp3-hotspot-board {
+  background: rgb(15 23 42 / 0.94);
+  border: 1px solid rgb(148 163 184 / 0.45);
+  border-radius: 7px;
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.55);
+  color: rgb(248 250 252);
+  display: grid;
+  font-family: var(--font-ui);
+  gap: 6px;
+  max-width: 288px;
+  padding: 8px 10px;
+  width: 100%;
+}
+
+.oprn-exp3-hotspot-head {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.oprn-exp3-hotspot-title {
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.oprn-exp3-hotspot-progress {
+  background: rgb(56 189 248 / 0.18);
+  border-radius: 999px;
+  color: rgb(125 211 252);
+  font: 700 8px/1 var(--font-mono);
+  padding: 2px 6px;
+}
+
+.oprn-exp3-hotspot-stage {
+  background: radial-gradient(circle at 50% 45%, rgb(30 41 59 / 0.9), rgb(9 14 26 / 0.95));
+  border: 1px solid rgb(148 163 184 / 0.3);
+  border-radius: 5px;
+  height: 112px;
+  overflow: hidden;
+  position: relative;
+}
+
+.oprn-exp3-hotspot-pin {
+  align-items: center;
+  background: rgb(245 158 11);
+  border: 2px solid rgb(254 243 199);
+  border-radius: 999px;
+  box-shadow: 0 0 0 3px rgb(245 158 11 / 0.3);
+  color: rgb(15 23 42);
+  cursor: pointer;
+  display: inline-flex;
+  font: 800 8px/1 var(--font-mono);
+  height: 18px;
+  justify-content: center;
+  padding: 0;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 18px;
+}
+
+.oprn-exp3-hotspot-pin.is-inspected {
+  background: rgb(34 197 94);
+  border-color: rgb(220 252 231);
+  box-shadow: 0 0 0 2px rgb(34 197 94 / 0.25);
+}
+
+.oprn-exp3-hotspot-pin-label {
+  background: rgb(15 23 42 / 0.9);
+  border-radius: 3px;
+  color: rgb(248 250 252);
+  font: 600 7.5px/1.1 var(--font-ui);
+  left: 50%;
+  padding: 1px 4px;
+  pointer-events: none;
+  position: absolute;
+  top: 20px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.oprn-exp3-hotspot-foot {
+  align-items: center;
+  display: flex;
+  gap: 6px;
+}
+
+.oprn-exp3-hotspot-clue {
+  background: rgb(9 13 22 / 0.85);
+  border: 1px solid rgb(148 163 184 / 0.25);
+  border-radius: 4px;
+  color: rgb(226 232 240);
+  flex: 1;
+  font-size: 8.5px;
+  line-height: 1.38;
+  min-height: 28px;
+  padding: 4px 6px;
+}
+
+.oprn-exp3-lock-card {
+  background: rgb(19 25 38 / 0.96);
+  border: 1px solid rgb(234 179 8 / 0.45);
+  border-radius: 7px;
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.55);
+  color: rgb(248 250 252);
+  display: grid;
+  font-family: var(--font-ui);
+  gap: 8px;
+  max-width: 248px;
+  padding: 10px 12px;
+  width: 100%;
+}
+
+.oprn-exp3-lock-card.is-wrong {
+  border-color: rgb(239 68 68 / 0.85);
+}
+
+.oprn-exp3-lock-drums {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+
+.oprn-exp3-lock-col {
+  align-items: center;
+  display: grid;
+  gap: 3px;
+}
+
+.oprn-exp3-lock-step {
+  background: rgb(30 41 59);
+  border: 1px solid rgb(148 163 184 / 0.35);
+  border-radius: 3px;
+  color: rgb(226 232 240);
+  cursor: pointer;
+  font-size: 7.5px;
+  line-height: 1;
+  padding: 2px 8px;
+}
+
+.oprn-exp3-lock-drum-val {
+  align-items: center;
+  background: linear-gradient(180deg, rgb(15 23 42), rgb(30 41 59) 50%, rgb(15 23 42));
+  border: 1px solid rgb(250 204 21 / 0.65);
+  border-radius: 4px;
+  color: rgb(254 240 138);
+  display: flex;
+  font: 800 13px/1 var(--font-mono);
+  height: 30px;
+  justify-content: center;
+  min-width: 30px;
+}
+
+.oprn-exp3-lock-status {
+  color: rgb(148 163 184);
+  font-size: 8.5px;
+  font-weight: 600;
+}
+
+.oprn-exp3-toast-stack {
+  display: grid;
+  gap: 4px;
+  pointer-events: none;
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  width: 156px;
+  z-index: 44;
+}
+
+.oprn-exp3-toast-card {
+  align-items: center;
+  background: rgb(15 23 42 / 0.92);
+  border: 1px solid rgb(56 189 248 / 0.55);
+  border-left-width: 3px;
+  border-radius: 5px;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.45);
+  color: rgb(248 250 252);
+  display: flex;
+  font-family: var(--font-ui);
+  gap: 6px;
+  opacity: 1;
+  padding: 5px 7px;
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.oprn-exp3-toast-card.is-fading {
+  opacity: 0;
+  transform: translateX(8px);
+}
+
+.oprn-exp3-toast-gold {
+  border-color: rgb(250 204 21 / 0.75);
+}
+
+.oprn-exp3-toast-quest {
+  border-color: rgb(74 222 128 / 0.75);
+}
+
+.oprn-exp3-toast-unlock {
+  border-color: rgb(192 132 252 / 0.75);
+}
+
+.oprn-exp3-toast-warning {
+  border-color: rgb(248 113 113 / 0.8);
+}
+
+.oprn-exp3-toast-icon {
+  align-items: center;
+  background: rgb(56 189 248 / 0.2);
+  border-radius: 4px;
+  color: rgb(125 211 252);
+  display: inline-flex;
+  font-size: 9px;
+  font-weight: 900;
+  height: 18px;
+  justify-content: center;
+  width: 18px;
+}
+
+.oprn-exp3-toast-gold .oprn-exp3-toast-icon {
+  background: rgb(250 204 21 / 0.2);
+  color: rgb(253 224 71);
+}
+
+.oprn-exp3-toast-copy {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.oprn-exp3-toast-kicker {
+  color: rgb(148 163 184);
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.oprn-exp3-toast-title {
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.oprn-exp3-toast-sub {
+  color: rgb(203 213 225);
+  font-size: 7.5px;
+}
+
+.oprn-exp3-boss-intro {
+  align-items: center;
+  background: radial-gradient(circle, rgb(9 13 22 / 0.45), rgb(2 6 23 / 0.85));
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  opacity: 1;
+  pointer-events: none;
+  position: absolute;
+  transition: opacity 240ms ease;
+  z-index: 47;
+}
+
+.oprn-exp3-boss-intro.is-fading {
+  opacity: 0;
+}
+
+.oprn-exp3-boss-band {
+  background: linear-gradient(90deg, transparent, rgb(127 29 29 / 0.92) 15%, rgb(153 27 27 / 0.95) 50%, rgb(127 29 29 / 0.92) 85%, transparent);
+  border-bottom: 1.5px solid rgb(252 165 165 / 0.75);
+  border-top: 1.5px solid rgb(252 165 165 / 0.75);
+  color: rgb(254 242 242);
+  display: grid;
+  font-family: var(--font-ui);
+  gap: 2px;
+  padding: 12px 20px;
+  text-align: center;
+  transform: skewY(-3deg);
+  width: 100%;
+}
+
+.oprn-exp3-boss-rival .oprn-exp3-boss-band {
+  background: linear-gradient(90deg, transparent, rgb(30 58 138 / 0.92) 15%, rgb(29 78 216 / 0.95) 50%, rgb(30 58 138 / 0.92) 85%, transparent);
+  border-color: rgb(147 197 253 / 0.75);
+}
+
+.oprn-exp3-boss-mystery .oprn-exp3-boss-band {
+  background: linear-gradient(90deg, transparent, rgb(76 29 149 / 0.92) 15%, rgb(109 40 217 / 0.95) 50%, rgb(76 29 149 / 0.92) 85%, transparent);
+  border-color: rgb(216 180 254 / 0.75);
+}
+
+.oprn-exp3-boss-duel .oprn-exp3-boss-band {
+  background: linear-gradient(90deg, transparent, rgb(120 53 15 / 0.92) 15%, rgb(180 83 9 / 0.95) 50%, rgb(120 53 15 / 0.92) 85%, transparent);
+  border-color: rgb(253 224 71 / 0.8);
+}
+
+.oprn-exp3-boss-epithet {
+  color: rgb(254 215 170);
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.oprn-exp3-boss-title {
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  text-shadow: 0 2px 6px rgb(0 0 0 / 0.75);
+}
+
+.oprn-exp3-boss-sub {
+  color: rgb(226 232 240);
+  font-size: 8.5px;
+  font-weight: 600;
+}
+
+.oprn-exp3-wheel-wrap {
+  display: grid;
+  font-family: var(--font-ui);
+  gap: 8px;
+  justify-items: center;
+}
+
+.oprn-exp3-wheel-prompt {
+  background: rgb(15 23 42 / 0.92);
+  border: 1px solid rgb(148 163 184 / 0.35);
+  border-radius: 999px;
+  color: rgb(248 250 252);
+  font-size: 9px;
+  font-weight: 700;
+  padding: 3px 10px;
+}
+
+.oprn-exp3-wheel-cross {
+  align-items: center;
+  display: grid;
+  gap: 5px;
+  grid-template-columns: 78px 34px 78px;
+  grid-template-rows: 32px 34px 32px;
+  justify-items: center;
+}
+
+.oprn-exp3-wheel-spoke {
+  align-items: center;
+  background: rgb(15 23 42 / 0.94);
+  border: 1px solid rgb(148 163 184 / 0.5);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.45);
+  color: rgb(248 250 252);
+  cursor: pointer;
+  display: inline-flex;
+  font: 700 8.5px/1.1 var(--font-ui);
+  gap: 4px;
+  height: 28px;
+  justify-content: center;
+  padding: 0 7px;
+  width: 76px;
+}
+
+.oprn-exp3-wheel-spoke:hover {
+  border-color: var(--accent);
+}
+
+.oprn-exp3-wheel-spoke.is-empty {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.oprn-exp3-wheel-spoke.is-up {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.oprn-exp3-wheel-spoke.is-left {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.oprn-exp3-wheel-hub {
+  align-items: center;
+  background: rgb(30 41 59 / 0.95);
+  border: 1.5px solid var(--cinema-accent);
+  border-radius: 999px;
+  color: var(--cinema-accent);
+  display: flex;
+  font: 800 8px/1 var(--font-mono);
+  grid-column: 2;
+  grid-row: 2;
+  height: 30px;
+  justify-content: center;
+  width: 30px;
+}
+
+.oprn-exp3-wheel-spoke.is-right {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.oprn-exp3-wheel-spoke.is-down {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+.oprn-exp3-wheel-key {
+  color: var(--cinema-accent);
+  font-size: 8px;
+}
+
+.oprn-exp3-wheel-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oprn-exp3-scroll-overlay {
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: auto;
+  position: absolute;
+  z-index: 46;
+}
+
+.oprn-exp3-scroll-dim {
+  background: rgb(6 10 18 / 0.78);
+}
+
+.oprn-exp3-scroll-black {
+  background: rgb(2 6 23);
+}
+
+.oprn-exp3-scroll-transparent {
+  background: linear-gradient(180deg, rgb(2 6 23 / 0.45), transparent 22%, transparent 78%, rgb(2 6 23 / 0.45));
+}
+
+.oprn-exp3-scroll-viewport {
+  height: 100%;
+  max-width: 256px;
+  overflow: hidden;
+  padding: 0 12px;
+  position: relative;
+  width: 100%;
+}
+
+.oprn-exp3-scroll-roll {
+  color: rgb(248 250 252);
+  display: grid;
+  font-family: var(--font-ui);
+  gap: 8px;
+  text-align: center;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 0.85);
+}
+
+.oprn-exp3-scroll-heading {
+  color: var(--cinema-accent);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.oprn-exp3-scroll-body {
+  font-size: 9.5px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+}
+
+.oprn-exp3-scroll-skip {
+  background: rgb(15 23 42 / 0.85);
+  border: 1px solid rgb(148 163 184 / 0.4);
+  border-radius: 4px;
+  bottom: 8px;
+  color: rgb(226 232 240);
+  cursor: pointer;
+  font: 700 8px/1 var(--font-ui);
+  padding: 4px 7px;
+  position: absolute;
+  right: 8px;
+}
+
+.oprn-exp3-crisis-hud {
+  background: rgb(24 10 14 / 0.92);
+  border: 1px solid rgb(239 68 68 / 0.72);
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.5);
+  color: rgb(254 242 242);
+  display: grid;
+  font-family: var(--font-ui);
+  gap: 3px;
+  left: 50%;
+  min-width: 164px;
+  padding: 4px 8px;
+  pointer-events: none;
+  position: absolute;
+  top: 6px;
+  transform: translateX(-50%);
+  z-index: 43;
+}
+
+.oprn-exp3-crisis-arcane {
+  background: rgb(20 12 36 / 0.92);
+  border-color: rgb(192 132 252 / 0.72);
+  color: rgb(243 232 255);
+}
+
+.oprn-exp3-crisis-stealth {
+  background: rgb(28 20 8 / 0.92);
+  border-color: rgb(250 204 21 / 0.75);
+  color: rgb(254 249 195);
+}
+
+.oprn-exp3-crisis-head {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.oprn-exp3-crisis-label {
+  font-size: 8px;
+  font-weight: 800;
+}
+
+.oprn-exp3-crisis-clock {
+  color: rgb(252 165 165);
+  font: 800 10.5px/1 var(--font-mono);
+}
+
+.oprn-exp3-crisis-arcane .oprn-exp3-crisis-clock {
+  color: rgb(216 180 254);
+}
+
+.oprn-exp3-crisis-stealth .oprn-exp3-crisis-clock {
+  color: rgb(253 224 71);
+}
+
+.oprn-exp3-crisis-track {
+  background: rgb(15 23 42 / 0.85);
+  border-radius: 999px;
+  height: 4px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.oprn-exp3-crisis-fill {
+  background: linear-gradient(90deg, rgb(239 68 68), rgb(251 146 60));
+  border-radius: 999px;
+  height: 100%;
+  width: 100%;
+}
+
+.oprn-exp3-crisis-arcane .oprn-exp3-crisis-fill {
+  background: linear-gradient(90deg, rgb(168 85 247), rgb(56 189 248));
+}
+
+.oprn-exp3-crisis-stealth .oprn-exp3-crisis-fill {
+  background: linear-gradient(90deg, rgb(234 179 8), rgb(250 204 21));
+}

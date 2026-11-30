@@ -55,6 +55,70 @@
   "labelCount": 10,
   "textCount": 1
  },
+ "inputText": {
+  "testidCount": 20,
+  "controlCount": 10,
+  "selectOptionCount": 38,
+  "classCount": 17,
+  "labelCount": 3,
+  "textCount": 2
+ },
+ "readDocument": {
+  "testidCount": 16,
+  "controlCount": 9,
+  "selectOptionCount": 4,
+  "classCount": 16,
+  "labelCount": 5,
+  "textCount": 2
+ },
+ "actionGauge": {
+  "testidCount": 20,
+  "controlCount": 12,
+  "selectOptionCount": 42,
+  "classCount": 17,
+  "labelCount": 7,
+  "textCount": 2
+ },
+ "speechBubble": {
+  "testidCount": 30,
+  "controlCount": 18,
+  "selectOptionCount": 10,
+  "classCount": 13,
+  "labelCount": 10,
+  "textCount": 2
+ },
+ "inspectHotspot": {
+  "testidCount": 15,
+  "controlCount": 8,
+  "selectOptionCount": 38,
+  "classCount": 16,
+  "labelCount": 3,
+  "textCount": 1
+ },
+ "combinationLock": {
+  "testidCount": 18,
+  "controlCount": 11,
+  "selectOptionCount": 41,
+  "classCount": 15,
+  "labelCount": 6,
+  "textCount": 1
+ },
+ "radialChoiceWheel": {
+  "testidCount": 12,
+  "controlCount": 10,
+  "selectOptionCount": 23,
+  "classCount": 16,
+  "labelCount": 3,
+  "textCount": 1
+ },
+ "toastNotification": {
+  "testidCount": 15,
+  "controlCount": 13,
+  "selectOptionCount": 7,
+  "classCount": 11,
+  "labelCount": 7,
+  "textCount": 2
+ },
  "label": {
   "testidCount": 2,
   "controlCount": 1,
@@ -102,6 +166,14 @@
   "classCount": 23,
   "labelCount": 11,
   "textCount": 6
+ },
+ "setStringVariable": {
+  "testidCount": 12,
+  "controlCount": 6,
+  "selectOptionCount": 3,
+  "classCount": 11,
+  "labelCount": 3,
+  "textCount": 2
  },
  "timer": {
   "testidCount": 4,
@@ -158,6 +230,38 @@
   "classCount": 44,
   "labelCount": 61,
   "textCount": 4
+ },
+ "pushPullObject": {
+  "testidCount": 41,
+  "controlCount": 27,
+  "selectOptionCount": 85,
+  "classCount": 16,
+  "labelCount": 10,
+  "textCount": 1
+ },
+ "characterLeap": {
+  "testidCount": 21,
+  "controlCount": 15,
+  "selectOptionCount": 7,
+  "classCount": 11,
+  "labelCount": 5,
+  "textCount": 1
+ },
+ "throwProjectile": {
+  "testidCount": 28,
+  "controlCount": 26,
+  "selectOptionCount": 50,
+  "classCount": 16,
+  "labelCount": 12,
+  "textCount": 1
+ },
+ "visionCone": {
+  "testidCount": 14,
+  "controlCount": 12,
+  "selectOptionCount": 41,
+  "classCount": 16,
+  "labelCount": 6,
+  "textCount": 1
  },
  "setEventGraphicPattern": {
   "testidCount": 50,
@@ -454,6 +558,54 @@
   "classCount": 18,
   "labelCount": 15,
   "textCount": 2
+ },
+ "floatingText": {
+  "testidCount": 34,
+  "controlCount": 21,
+  "selectOptionCount": 10,
+  "classCount": 18,
+  "labelCount": 13,
+  "textCount": 2
+ },
+ "locationBanner": {
+  "testidCount": 20,
+  "controlCount": 11,
+  "selectOptionCount": 5,
+  "classCount": 12,
+  "labelCount": 5,
+  "textCount": 2
+ },
+ "impactFrame": {
+  "testidCount": 26,
+  "controlCount": 17,
+  "selectOptionCount": 11,
+  "classCount": 11,
+  "labelCount": 11,
+  "textCount": 2
+ },
+ "bossIntroCard": {
+  "testidCount": 14,
+  "controlCount": 12,
+  "selectOptionCount": 6,
+  "classCount": 10,
+  "labelCount": 6,
+  "textCount": 1
+ },
+ "scrollingText": {
+  "testidCount": 12,
+  "controlCount": 10,
+  "selectOptionCount": 5,
+  "classCount": 11,
+  "labelCount": 5,
+  "textCount": 1
+ },
+ "crisisCountdown": {
+  "testidCount": 13,
+  "controlCount": 11,
+  "selectOptionCount": 41,
+  "classCount": 15,
+  "labelCount": 6,
+  "textCount": 1
  },
  "showPicture": {
   "testidCount": 26,

@@ -93,13 +93,13 @@ import { buildToolCapabilityIndex } from "../../src/ai/toolCapabilityIndex.ts";
 import { exportSpatialToolProof } from "../../src/editor/tools/spatialToolState.ts";
 import { createDeltaRelay } from "../../src/ai/piAgent/deltaRelay.ts";
 import { applyMapDeltas, diffMapsForDelta } from "../../src/ai/piAgent/mapDelta.ts";
+import { absorbForeignChanges, absorbForeignMapChanges, hasForeignMapChanges } from "../../src/ai/piAgent/runLedger.ts";
 import { buildPiAgentSystemPrompt } from "../../src/ai/piAgent/systemPrompt.ts";
 import { gameDesignBriefContext } from "../../src/project/gameDesignBrief.ts";
 import { isModelStallError, isTransientProviderStreamError, modelStallFailure, modelStallLimits, PI_PROVIDER_STREAM_RETRY_LIMIT, providerStreamResumePrompt, withModelStallLimits } from "../../src/ai/piAgent/providerRetry.ts";
 import { assertSafeOpenAiCompatUrl, explainOpenAiCompatRunError, guardedOpenAiCompatFetch, openAiCompatStreamDeadlines, shapeOpenAiCompatCall } from "./openAiCompatModel.ts";
 import { isOpenAiCompatProviderId } from "../../src/ai/openAiCompat.ts";
 import { PLAN_EXECUTION_REKICK, ULTRABRAIN_PLAN_HEADING } from "../../src/ai/piAgent/planExecution.ts";
-import { WHOLE_GAME_REKICKS, thinGameSign, unbuiltGameSigns, wholeGameRekickPrompt, widenGamePrompt } from "../../src/ai/v2/judge/wholeGameRekick.ts";
 import { wantsWholeGame } from "../../src/ai/v2/request/readers.ts";
 import { applyLookDefaults } from "../../src/ai/v2/story/shipDefaults.ts";
 import { DIALOGUE_POLISH_FAMILIES, DIALOGUE_POLISH_MAX_ROUNDS, DIALOGUE_POLISH_ROUND_TOKENS, DIALOGUE_POLISH_ROUND_TURNS, DIALOGUE_POLISH_TOOLS, baseDialogueTexts, dialoguePolishHookEnabled, dialoguePolishPairs, dialoguePolishReportText, dialoguePolishRewriteGate, dialoguePolishRoundPrompt, dialoguePolishWanted, emptyMeaningTally, emptyPolishReport, isRunWrittenText, lintPolishLines, noteDialoguePolishCall, runWrittenDialogueLines, screenPolishEdits, type DialoguePolishPair, type DialoguePolishReport } from "../../src/ai/piAgent/dialoguePolishHook.ts";
@@ -1117,6 +1117,10 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
   };
   const incremental = !!request.applyMode && request.applyMode !== "review" && !request.readOnly && !options.readOnlyTools && !!options.onCheckpoint;
   let accepted = snapshotProjectKeepingHeavy(ctx.project);
+  // 실행별 변경 장부(runLedger.ts): «이번 실행이 바꾼 것» 을 재는 기준선. 체크포인트 ACK 에 섞여 온 남의 맵 변경을 여기에도 옮겨
+  // 기준선↔ctx.project 비교(사람 만들기·배치·실내 검사·v2 끝맺음 관문)가 이 실행의 몫만 보게 한다. 시공 표시 섀도우도 같이 옮긴다.
+  let runBase = base;
+  let absorbIntoGhostShadow: ((sent: Project, ack: Project) => void) | undefined;
   // 편집기에 그림을 청할 때 줄은 «마지막 적용본»(accepted) 과 비교해 줄인다 — 처음 요청과 비교하면 마을이 타일셋을 한 번 바꾼 뒤로
   // 그림마다 그 타일셋(버들항 26.8MB)이 실려 한 장 왕복이 약 21초였다(2026-11-25 draft-10min). accepted 는 부르는 순간의 값을 읽는다.
   const renderToEditor: RunPiAgentOptions["renderToolImage"] = options.renderToolImage
@@ -1170,6 +1174,10 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
       // ACK 는 같은 모양으로 돌아온다 — 뺀 타일셋은 이쪽 사본에서 다시 붙인다.
       const merged = restoreCheckpointProject(project, published ?? project, unchangedKeys, wire.unchangedTilesetIds);
       ckSlow("after onCheckpoint+restore");
+      if (hasForeignMapChanges(project.maps, merged.maps)) {
+        runBase = absorbForeignChanges(runBase, project, merged);
+        absorbIntoGhostShadow?.(project, merged);
+      }
       ctx.project = merged;
       accepted = snapshotProjectKeepingHeavy(merged);
       ownHeavyForInPlaceEdits();
@@ -1889,6 +1897,7 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
     || undefined;
   const v2Env: PiAssistantV2Env | undefined = options.v2 ? {
     ctx, request, emit, record: recordCall,
+    runBase: () => runBase,
     ...(resolvedModelId ? { modelId: resolvedModelId } : {}),
     requireToolNextTurn: (toolName?: string) => { if (toolName) ensureV2Tool(toolName); forceToolTurn = toolName ?? true; },
     preferToolNextTurn: (toolName: string, reminder: string) => { ensureV2Tool(toolName); softPref = { id: `v2-next-${++softSeq}`, toolName, reminder, served: 0, reminded: false }; },
@@ -2337,6 +2346,8 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
     emit({ type: "map_delta", maps: changes });
     return changes.length;
   };
+  // 남의 변경(체크포인트 ACK)은 섀도우에 조용히 옮긴다 — 다시 흘리면 사람 편집이 AI 시공으로 보이고 따라가기 카메라가 그쪽으로 간다.
+  absorbIntoGhostShadow = (sent, ack) => { ghostShadow = absorbForeignMapChanges(ghostShadow, sent.maps, ack.maps); };
   const repeats = new PiRepeatBreaker();
   const toolArgs = new Map<string, unknown>();
   const unsubscribe = agent.subscribe((event: { type: string; [key: string]: unknown }) => {
@@ -2751,32 +2762,6 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
       emit({ type: "execution_status", name: "plan_execution_rekick", ok: false, summary: "계획만 다시 쓰고 바뀐 것 없이 끝나 실행을 한 번 더 요청합니다." });
       await promptResuming(PLAN_EXECUTION_REKICK);
     }
-    // 게임 하나를 만드는 요청인데 뼈대(「기억의 조각 → 첫 구간 끝」)만 남았거나 엔딩이 하나도 없이 «확인하겠습니다» 같은 말로 턴이 끝났다
-    // (2026-10-25 Salad S3: 58판 중 9판이 뼈대만 남긴 채 끝났다 — 오류 없이 모델이 다음 할 일을 말하고 멈췄다). 최대 3번 이어 짓게 한다.
-    if (!options.v2 && !fatal && !rejected && !request.readOnly && !options.readOnlyTools && wantsWholeGame(request.task)) {
-      for (let kick = 1; kick <= WHOLE_GAME_REKICKS && turns < maxTurns && !fatal && !rejected && !options.signal?.aborted; kick++) {
-        const missing = unbuiltGameSigns(ctx.project, request.task);
-        if (!missing.length) break;
-        const beforeKick = ctx.project;
-        emit({ type: "execution_status", name: "whole_game_rekick", ok: false, summary: `게임이 아직 다 지어지지 않아 이어 짓게 합니다(${kick}/${WHOLE_GAME_REKICKS}): ${missing.join(" / ").slice(0, 300)}` });
-        await promptResuming(wholeGameRekickPrompt(missing));
-        if (kick > 1 && changedProjectKeys(beforeKick, ctx.project).length === 0) break;
-      }
-      // 다 지어졌는데(엔딩·맵·회복) 너무 얇으면 한 번 넓혀 짓게 한다 — 실측(2026-11-05 gpt-only-game 1~7차): 「학교 연애」·「좀비 생존」이 매번 맵 1장·이벤트 1~4개로 끝났다.
-      // 한 번만 민다(너비는 취향이라 없어도 끝낼 수 있는 게임이다). 더 급한 이어 짓기 신호가 남아 있으면 미룬다.
-      // 턴이 40 이상 남았을 때만 넓힌다 — 상한 가까이에서 넓히면 문을 못 잇은 맵이 남는다.
-      const thin = turns <= maxTurns - 40 && !fatal && !rejected && !options.signal?.aborted && !unbuiltGameSigns(ctx.project, request.task).length ? thinGameSign(ctx.project, request.task) : undefined;
-      if (thin) {
-        emit({ type: "execution_status", name: "whole_game_widen", ok: false, summary: `게임이 얇아 한 번 넓혀 짓게 합니다: ${thin}` });
-        await promptResuming(widenGamePrompt(thin));
-        // 넓히다 끊긴 것(엔딩 출구·문)이 있으면 한 번 더 이어 짓는다.
-        const broken = turns < maxTurns && !fatal && !rejected && !options.signal?.aborted ? unbuiltGameSigns(ctx.project, request.task) : [];
-        if (broken.length) {
-          emit({ type: "execution_status", name: "whole_game_rekick", ok: false, summary: `넓힌 뒤 게임이 다시 덜 지어졌다 — 이어 짓게 합니다: ${broken.join(" / ").slice(0, 300)}` });
-          await promptResuming(wholeGameRekickPrompt(broken));
-        }
-      }
-    }
     // v2 할 일 고리(src/ai/v2/loop): 모델이 멈출 때마다 afterMain 이 열린 항목·기계 확인 ✗·관문·비평·화면 검수를 보고 숨은 재주입 글을 돌려준다.
     // 같은 대화로 이어 돈다(로컬 CLI 도 같은 세션). 멈춤 규칙(묶음당 8·진척 없음 2·서명 같음·ask_user)은 afterMain 안에 있다.
     for (let round = 0; options.v2?.afterMain && v2Env && round < (options.v2?.maxRounds ?? 2) && !fatal && !rejected && !options.signal?.aborted && turns < maxTurns; round++) {
@@ -3011,15 +2996,6 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
         longestRepair = Math.max(longestRepair, Date.now() - repairStarted);
       }
       if (featureChecklist.roundCount) { featureChecklist.finish(); emitFeatureChecklist(featureChecklist.latest()?.verdicts.every((v) => v.state === "pass") ?? false); }
-      // 고치기 두르기가 지은 게임을 되돌릴 수 있다 — 이어 짓기 신호를 한 번 더 본다(위 이어 짓기는 두르기 전에 돈다).
-      // 실측(2026-11-05 gpt-only-game 좀비 생존 4차): 확인표 고치기에서 author_dungeon{rebuild:true} 가 엔딩 출구 포함 이벤트 8개를 지웠다.
-      if (!options.v2 && !fatal && !rejected && turns < maxTurns && !options.signal?.aborted && wantsWholeGame(request.task)) {
-        const missing = unbuiltGameSigns(ctx.project, request.task);
-        if (missing.length) {
-          emit({ type: "execution_status", name: "whole_game_rekick", ok: false, summary: `고치기 뒤 게임이 다시 덜 지어졌다 — 이어 짓게 합니다: ${missing.join(" / ").slice(0, 300)}` });
-          await promptResuming(wholeGameRekickPrompt(missing));
-        }
-      }
     }
     // v1 게임 하나를 만드는 요청: 모델이 끝내 안 고른 겉모습 기본값(전투 곡·전투 배경·파티 모습·창 모양·게임 오버)을 v2 끝맺음과 같은 규칙으로 채운다.
     // 실측(2026-11-05 gpt-only-game 5차, Terra 혼자): 다섯 판 모두 엔딩까지 플레이됐지만 네 판이 편집기 기본 전투 곡·배경·게임 오버를 그대로 냈다.
@@ -3051,10 +3027,10 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
       }
       // 역할과 맞지 않는 번들 칩으로 선 이름 붙은 사람(「무기점 주인」이 여관 앞치마 칩)을 만든다 — 걷기 칩은 공방 작업, 얼굴은 생성 브로커.
       // 모델이 generate_walk_chip 으로 만든 외형도 얼굴이 없으면 여기서 그린다(도구 응답 45초를 막지 않는다). 사람이 고르거나 적용하지 않는다.
-      const misfits = misfitCharacters(ctx.project, base).filter(entry => !failedWalkChipEventKeys.has(`${entry.mapId}/${entry.eventId}`));
+      const misfits = misfitCharacters(ctx.project, runBase).filter(entry => !failedWalkChipEventKeys.has(`${entry.mapId}/${entry.eventId}`));
       const chipsLeft = Math.max(0, WALK_CHIP_RUN_BUDGET - walkChipStarts);
-      const faceless = facelessNewAppearances(ctx.project, base, failedWalkChipAppearanceIds, startedWalkChipAppearanceIds);
-      if (misfits.length || faceless.length || facelessFitCharacters(ctx.project, base).length) {
+      const faceless = facelessNewAppearances(ctx.project, runBase, failedWalkChipAppearanceIds, startedWalkChipAppearanceIds);
+      if (misfits.length || faceless.length || facelessFitCharacters(ctx.project, runBase).length) {
         const say = (summary: string) => emit({ type: 'execution_status', name: 'character.make.progress', ok: true, summary });
         const deadline = Date.now() + CHARACTER_MAKE_WALL_MS;
         const deps = {
@@ -3080,7 +3056,7 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
         const madeIds = new Set(made.flatMap(o => o.appearanceId ? [o.appearanceId] : []));
         const faces = await drawFaces(faceless.filter(job => !madeIds.has(job.appearanceId)), { ...deps, drawFace: countedDraw });
         // 칩은 역할에 맞는데 검토된 짝 얼굴이 없어 대사창에 얼굴이 없는 사람(REFMAP 칩 대부분) — 외형을 잇고 얼굴만 그린다.
-        const fitFaceless = facelessFitCharacters(ctx.project, base);
+        const fitFaceless = facelessFitCharacters(ctx.project, runBase);
         const faceOnlyCap = facesLeft();
         const faceOnly = fitFaceless.length ? await makeCharacters(fitFaceless, { ...deps, drawFace: countedDraw, chipsLeft: faceOnlyCap, faceOnly: true }) : [];
         const outcomes = [...made, ...faces, ...faceOnly];
@@ -3097,12 +3073,12 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
     if (!options.v2 && !fatal && !rejected && !request.readOnly && turns < maxTurns && !options.signal?.aborted && !conceptSkipsLayoutQuality(request.task) && !monsterGameProduction.requested) {
       const describe = (issues: typeof layout) => issues.map(i => `${i.mapId} ${i.problems.join(", ")}`).join(" / ");
       // 1배 특징 확인을 거친 맵은 빈 바닥(보정된 자)까지 그 루프가 봤다 — 옛 권고를 한 번 더 돌리지 않는다.
-      let layout = inspectPiLayoutQuality(ctx.project, base, request.mapIds, reviewedMapIds);
+      let layout = inspectPiLayoutQuality(ctx.project, runBase, request.mapIds, reviewedMapIds);
       // 권고는 한 번뿐이다(팩 세트 맵 check_pack_map 재권고는 2026-10-07 팩 프리셋과 함께 지웠다).
       if (layout.length && turns < maxTurns && !options.signal?.aborted) {
         emit({ type: "execution_status", name: "layout_quality", ok: false, summary: `배치 품질 기준 미달 — 한 번 더 고칩니다: ${describe(layout)}`, data: layout });
         await promptResuming(piLayoutRepairPrompt(layout));
-        layout = inspectPiLayoutQuality(ctx.project, base, request.mapIds, reviewedMapIds);
+        layout = inspectPiLayoutQuality(ctx.project, runBase, request.mapIds, reviewedMapIds);
         emit({ type: "execution_status", name: "layout_quality", ok: layout.length === 0,
           summary: layout.length ? `배치 품질 수리 뒤에도 기준 미달: ${describe(layout)}` : "배치 품질 기준 통과", data: layout });
         // 다시 잰 숫자는 조수가 모른다 — 수리 턴의 보고가 「이상 없음」으로 끝났다(2026-10-11 사막 2건). 미달이면 고치게 하지 않고 보고에 적게만 한다.
@@ -3111,7 +3087,7 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
     }
     let previousInteriorIssues = '';
     for (let attempt = 0; !fatal && !rejected && attempt < 2; attempt++) {
-      const problems = interiorCompletion.inspect(ctx.project, base);
+      const problems = interiorCompletion.inspect(ctx.project, runBase);
       const signature = JSON.stringify(problems);
       if (!problems.length || signature === previousInteriorIssues || turns >= maxTurns || options.signal?.aborted) break;
       previousInteriorIssues = signature;
@@ -3165,7 +3141,7 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
     emit({ type: "execution_status", name: "run.no_answer", ok: false, summary: note });
     emit({ type: "assistant", text: note });
   }
-  const interiorProblems = interiorCompletion.inspect(ctx.project, base);
+  const interiorProblems = interiorCompletion.inspect(ctx.project, runBase);
   if (interiorProblems.length) emit({ type: 'error', message: '실내 미완료: ' + JSON.stringify(interiorProblems) });
   const done: PiAgentDoneEvent = {
     ...(monsterGameProduction.requested ? { monsterGameProduction: { issues: monsterGameProduction.inspect(ctx.project), playbackVerified: false as const } } : {}),

@@ -8,6 +8,7 @@ import type { Project } from "@/project/types";
 import type { TodoItem } from "../todo/types";
 import { eventListLine, findMapId } from "./argGuard";
 import { nameScore } from "../todo/names";
+import { findNpcGraphicMatches } from "@/assets/charsetQuery";
 
 type Obj = Record<string, unknown>;
 export interface NextCall {
@@ -100,7 +101,14 @@ export function nextAfterFailure(tool: string, args: unknown, failure: string, p
   if (look && has("list_npc_graphics")) {
     const copy = tool === "upsert_actor" ? "that row's selectionId charset:<sheet>:<slot> as characterResourceId:'<sheet>', characterIndex:<slot>"
       : tool === "place_field_enemy" ? "that row's selectionId into graphic.selectionId" : "that row's nativeGraphic into graphic (patch_event_page set.graphic)";
-    return { verb: "list_npc_graphics", exact: true, args: { query: look[1] }, why: `choose the look from the real pictures, then copy ${copy} — never type slot or pattern numbers` };
+    // 찾을 말은 모델이 원한 생김새(role·graphic.query)다 — 거절된 칩 이름으로 찾으면 그 엉뚱한 칩이 1순위로 돌아온다(2026-11-30 「여관 안주인 아주머니」).
+    const graphic = isObj(a.graphic) ? a.graphic : {};
+    // 그림 목록이 실제로 찾는 말을 고른다 — 역할 낱말(「행상인」)이 목록에 없으면 생김새(graphic.query 「merchant」)로, 둘 다 없을 때만 거절된 칩 이름.
+    const asked = [a.role, graphic.query].filter((v): v is string => typeof v === "string" && v.trim().length > 0).map((v) => v.trim());
+    // 다 맞는 낱말(whole)이 먼저, 그다음 list_npc_graphics 가 실제로 쓰는 부분 맞춤으로 무언가 나오는 낱말.
+    const wanted = asked.find((term) => findNpcGraphicMatches(term, project.charsetLabels, true).length > 0)
+      ?? asked.find((term) => findNpcGraphicMatches(term, project.charsetLabels).length > 0);
+    return { verb: "list_npc_graphics", exact: true, args: { query: wanted ?? look[1] }, why: `choose the look from the real pictures, then copy ${copy} — never type slot or pattern numbers` };
   }
   // 이동 칸 잇기 — 문앞이 막힘: doorAt 을 빼고 부르면 도구가 걸어 닿는 가장 가까운 칸으로 옮겨 잇는다.
   if (tool === "create_transfer_pair" && /안전한 출입구를 만들 수 없|봉쇄|겹칩니다|doorAt/u.test(body)) {

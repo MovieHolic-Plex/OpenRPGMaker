@@ -51,12 +51,12 @@ schemaVersion 1은 DB 버전과 별개이며, 메모리 backend는 durable=false
        │
        ▼
 ② 컨텍스트 압축 (contextCompaction)
-   └─ src/ai/assistantSession.ts:2072 (maybeCompactConversation)
+   └─ src/ai/assistantSession.ts:4180 (maybeCompactConversation, 호출 :5007)
    └─ 대화 배열(this.messages)을 평가하여 임계 초과 시 LLM 요약 1회 호출 후 앞부분을 요약본으로 실제 치환
        │
        ▼
 ③ 요청 메시지 클램프 (messageBudget)
-   └─ src/ai/assistantSession.ts:2075 (compactMessagesForRequest)
+   └─ src/ai/assistantSession.ts (compactMessagesForRequest)
    └─ 전송 직전 per-request 사본을 52,000자 안으로 자름 (this.messages 원본은 불변)
        │
        ▼
@@ -79,14 +79,14 @@ schemaVersion 1은 DB 버전과 별개이며, 메모리 backend는 durable=false
 |---|---|---|---|
 | `reserveTokens` | `16_384` | `src/ai/contextCompaction.ts:34` | 요약 생성 및 다음 응답 생성을 위해 남겨두는 여유 토큰 |
 | `keepRecentTokens` | `20_000` | `src/ai/contextCompaction.ts:35` | 압축 시 요약하지 않고 원문 그대로 유지할 최근 대화 토큰 분량 |
-| `DEFAULT_CONTEXT_WINDOW` | `128_000` | `src/ai/contextCompaction.ts:42` | 미지정 모델 대상 보수적 컨텍스트 창 기본값 |
-| `AUTO_COMPACTION_TRIGGER_TOKENS` | `200_000` | `src/ai/contextCompaction.ts` | **자동 압축이 도는 지점**(제품 선택, 감독 지시 2026-08-30). 작업 창 상한이 여기서 파생된다 |
+| `DEFAULT_CONTEXT_WINDOW` | `128_000` | `src/ai/contextCompaction.ts:55` | 미지정 모델 대상 보수적 컨텍스트 창 기본값 |
+| `AUTO_COMPACTION_TRIGGER_TOKENS` | `200_000` | `src/ai/contextCompaction.ts:70` | **자동 압축이 도는 지점**(제품 선택, 감독 지시 2026-08-30). 작업 창 상한이 여기서 파생된다 |
 | `WORKING_CONTEXT_TOKEN_CAP` | `216_384` | `src/ai/messageBudget.ts` | 압축 문턱과 문자 클램프가 같이 보는 작업 창 = 지점 + 예비분 |
-| `BASE64_RUN_RE` | `/[A-Za-z0-9+/=_-]{512,}/g` | `src/ai/contextCompaction.ts:84` | base64 런 판정 정규식 (512자 이상 연속 문자) |
-| `BASE64_CHAR_WEIGHT` | `4` | `src/ai/contextCompaction.ts:85` | base64 런 문자당 가중치 (문자당 1토큰으로 보수적 평가) |
-| `ESTIMATED_IMAGE_CHARS` | `4800` | `src/ai/contextCompaction.ts:77` | 원격/짧은 URL 이미지의 최소 등가 문자 수 바닥값 |
-| `COMPACTION_SUMMARY_MARKER` | `"[context-compaction-summary]"` | `src/ai/contextCompaction.ts:247` | 압축 요약 메시지 식별용 구조 마커 |
-| `TOOL_RESULT_MAX_CHARS` | `2000` | `src/ai/contextCompaction.ts:280` | 요약 직렬화 시 tool 결과 문자열 1개당 최대 보존 길이 |
+| `BASE64_RUN_RE` | `/[A-Za-z0-9+/=_-]{512,}/g` | `src/ai/contextCompaction.ts:117` | base64 런 판정 정규식 (512자 이상 연속 문자) |
+| `BASE64_CHAR_WEIGHT` | `4` | `src/ai/contextCompaction.ts` | base64 런 문자당 가중치 (문자당 1토큰으로 보수적 평가) |
+| `ESTIMATED_IMAGE_CHARS` | `4800` | `src/ai/contextCompaction.ts` | 원격/짧은 URL 이미지의 최소 등가 문자 수 바닥값 |
+| `COMPACTION_SUMMARY_MARKER` | `"[context-compaction-summary]"` | `src/ai/contextCompaction.ts:393` | 압축 요약 메시지 식별용 구조 마커 |
+| `TOOL_RESULT_MAX_CHARS` | `2000` | `src/ai/contextCompaction.ts:426` | 요약 직렬화 시 tool 결과 문자열 1개당 최대 보존 길이 |
 | `REQUEST_MESSAGE_CHAR_BUDGET` | `52_000` | `src/ai/messageBudget.ts:10` | messageBudget 클램프 안전 상한 (과거 게이트웨이 64,000자 대비 여유) |
 | `DEFAULT_BUDGET_CHARS` | `12000` | `src/ai/contextBuilder.ts:39` | contextBuilder 시스템 프롬프트 기본 문자 예산 |
 
@@ -129,20 +129,19 @@ schemaVersion 1은 DB 버전과 별개이며, 메모리 backend는 durable=false
 ## 4. 세션 통합 및 실패 방어 (`src/ai/assistantSession.ts`)
 
 ### 호출 위치
-- 툴 실행 루프의 매 라운드 전송 직전, `compactMessagesForRequest` 바로 앞에서 `await this.maybeCompactConversation(onEvent, signal)`가 실행된다 (`src/ai/assistantSession.ts:2072`).
+- 툴 실행 루프의 매 라운드 전송 직전, `compactMessagesForRequest` 바로 앞에서 `await this.maybeCompactConversation(onEvent, signal)`가 실행된다 (`src/ai/assistantSession.ts:5007`, 정의 `:4180`).
 
-### 턴당 실패 캡 (`compactionFailedThisTurn`)
-- 턴이 시작될 때 `this.compactionFailedThisTurn = false`로 초기화된다 (`src/ai/assistantSession.ts:1013`).
-- 요약 LLM 호출 도중 실패, 중단, 빈 응답이 발생하면 `this.compactionFailedThisTurn = true`로 설정되어 해당 턴 내 추가 라운드에서 중복 요약 시도를 차단한다 (`src/ai/assistantSession.ts:1686, 1691, 1696`).
-- 성공한 압축은 횟수 제한 없이 여러 번 동작할 수 있다.
+### 턴당 시도 캡 (`compactionAttemptedThisTurn`)
+- 턴이 시작될 때 `this.compactionAttemptedThisTurn = false`로 초기화된다 (`src/ai/assistantSession.ts:918`, 구 `compactionFailedThisTurn`을 대체).
+- 성공·실패를 가리지 않고 한 턴에 한 번 압축을 시도하면 `this.compactionAttemptedThisTurn = true`로 설정해, 같은 턴 내 추가 라운드에서 반복 요약 LLM 호출이 도는 것을 막는다.
 
 ### 실측 사용량 기록 (`recordPromptUsage`)
-- 매 LLM 응답 후 `result.usage.prompt_tokens`를 `this.lastPromptTokens`에 저장한다 (`src/ai/assistantSession.ts:1646`).
-- 이 값은 다음 라운드의 `resolveThresholdContextTokens`에서 판정 기준으로 활용된다 (`src/ai/assistantSession.ts:1664`).
+- 매 LLM 응답 후 `result.usage.prompt_tokens`를 `this.lastPromptTokens`에 저장한다 (`src/ai/assistantSession.ts:4160`, 호출 `:5079`).
+- 이 값은 다음 라운드의 `resolveThresholdContextTokens`에서 판정 기준으로 활용된다.
 
 ### 무중단 실패 정책
 - `maybeCompactConversation`은 절대 예외를 던지지 않는다.
-- 요약 실패, 사용자 중단, 빈 문자열 응답 시 대화 배열(`this.messages`)을 전혀 수정하지 않고 건너뜀 감사 로그(`대화 압축 건너뜀: ...`)를 기록한다 (`src/ai/assistantSession.ts:1687, 1692, 1697`).
+- 요약 실패, 사용자 중단, 빈 문자열 응답 시 대화 배열(`this.messages`)을 전혀 수정하지 않고 건너뜀 감사 로그(`대화 압축 건너뜀: ...`)를 기록한다.
 - 압축이 건너뛰어져도 전송 직전의 3계층 클램프(`compactMessagesForRequest`)가 안전하게 메시지를 축약하므로 턴은 정상 진행된다.
 
 ---
@@ -184,8 +183,7 @@ schemaVersion 1은 DB 버전과 별개이며, 메모리 backend는 durable=false
 
 ## 7. 계약 테스트 및 검증 스크립트
 
-- `test/contextCompaction.test.ts`: 토큰 추정 휴리스틱, base64 가중치, 절단점 스냅, 툴 응답 짝 수리, 요약 프롬프트 조립 계약 검증.
-- `test/assistantSessionCompaction.test.ts`: AssistantSession 내 실측 usage 연동, 임계 도달 시 압축 발동, 요약 실패 시 대화 보존 및 턴당 1회 실패 캡 검증.
+- `test/assistantSessionCompaction.test.ts`: AssistantSession 내 실측 usage 연동, 임계 도달 시 압축 발동, 요약 실패 시 대화 보존 및 턴당 1회 시도 캡 검증.
 - `scripts/compaction-http-proof.mts`: 실제 루프백 HTTP 서버를 구동해 실 와이어 페이로드와 압축 전후 메시지 구조를 검증하는 종단 증명 스크립트.
 
 ## 최신 검수 이미지의 요청 예산 우선순위 (2026-09-14)
@@ -196,5 +194,4 @@ schemaVersion 1은 DB 버전과 별개이며, 메모리 backend는 durable=false
 오래된 assistant/tool 짝을 먼저 줄인다. 그래도 예산을 넘을 때 최신 이미지도 제거한다.
 시스템/사용자 지시와 원본 transcript는 보존하며, 실제 전달되지 않은 이미지를
 검수 증거로 인정하지 않는 기존 규칙은 유지한다.
-`messageBudget.test.ts`는 예산 내 보존·초소형 예산 제거·원본 불변을 검증하고,
-`aiAssistantSession.test.ts`의 미이행 보완 후 재검수 사례가 통합 스키마로 왕복을 검증한다.
+`test/aiAssistantSession.test.ts`의 미이행 보완 후 재검수 사례가 통합 스키마로 왕복을 검증한다.

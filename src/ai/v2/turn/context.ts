@@ -32,6 +32,8 @@ export function createTurnContext(request: PiAgentRequest, options: TurnOptions,
   /** 이 턴 동안 바뀌는 상태 — 판정자들이 같이 읽고 쓴다. 칸마다 주인은 이 객체 하나다(지역 let 을 여기로 모았다). */
   const state = {
     baselineKeys: undefined as Set<string> | undefined,
+    /** baselineKeys 를 잰 기준선(runBaseOf) — 장부가 굴러가면 다시 잰다(afterMain.refreshBaselineKeys). */
+    baselineKeysFor: undefined as object | undefined,
     draft: "",
     liveEnv: undefined as PiAssistantV2Env | undefined,
     advice: undefined as AdvisorVerdict | undefined,

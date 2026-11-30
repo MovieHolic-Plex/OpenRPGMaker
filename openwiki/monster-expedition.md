@@ -11,8 +11,7 @@ the shipping Gen1 battle, collection, interpreter, save and menu systems.
 - `world.ts` / `worldPlan.ts`: 72 maps, 142 directed door/route connections, 8 gyms,
   company rescue/beacon events, 5 league rooms, ending and 6 repeatable postgame rares.
   The current project has 360 events and 44 authored trainer/story battles.
-- `mapTemplates.json`: reviewed I6 native sample arrays. Its generator is
-  `scripts/content/monster-expedition-templates.py`; inspect the current canonical
+- `mapTemplates.json`: reviewed I6 native sample arrays; inspect the current canonical
   tileset references and images before changing tile placement.
   Towns, gyms and interiors still stamp these arrays. **Routes, side areas and
   dungeons no longer copy them** (see "필드 생성기" below).
@@ -42,7 +41,7 @@ the shipping Gen1 battle, collection, interpreter, save and menu systems.
   (견본이 선을 안 쓰면 전부 edge_v). 그림이 없는 모양(선 둘·한 줄 벽)은 배치 단계 `normalizeHallMass` 가 바닥으로 편다.
   동굴(어둠 테두리)은 `CaveRim`: 테두리 한 줄을 견본 테두리에서 변마다(귀퉁이·위·아래·왼·오른) 뽑아 칠하고,
   오토타일 다듬기 뒤에 다시 칠한다(테두리 일부가 오토타일 조각이라 엔진이 안쪽 귀퉁이로 바꿨다).
-  검사 `hallFrameDefects`·`caveRimDefects`(단위 테스트 `test/monsterFieldGenerator.test.ts`), 측정
+  검사 `hallFrameDefects`·`caveRimDefects`, 측정
   `node_modules/.bin/vite-node --script scripts/qa/monster-map-ceiling.mts -- <out.json> [변형…] [--seeds 0-15]`
   (변형 7 × 씨앗, 천장 불일치·오토타일 재성형·견본 겹침·닿지 않는 이벤트).
 - 알려진 한계: 절벽은 오르내리는 계단 없이 장애물로만 놓인다. 한 방향 턱(ledge)·얼음 미끄럼·회전 판 같은 장치 칸은
@@ -59,9 +58,6 @@ the shipping Gen1 battle, collection, interpreter, save and menu systems.
   positions that blocked portal bypasses, narrow corridors or ice approaches.
   Already moved author positions are preserved. Four empty-looking neighboring
   tiles alone do not prove that a solid NPC leaves a route open.
-- `patch-monster-expedition-opening.mjs` applies only the opening/title/media and
-  NPC page/position corrections to a freshly loaded canonical document. It preserves
-  the database, session, tiles and editing references; it is not a world regeneration.
 - `node scripts/content/build-monster-expedition.mjs` writes the portable project,
   public asset inventory and world manifest under `public/monster-expedition/`.
   The document with editor references goes to the private evidence directory.
@@ -89,105 +85,48 @@ plume is artwork. Field HUD uses the collector configuration; dialogue uses the
 handheld style. Ether restores each learned move's PP through the shared monster
 medicine contract rather than actor MP.
 
-## Storage and evidence
+## Inspection scripts and enemy action policy
 
-Canonical project `fca4b134-ed34-4365-9021-450c7ee24894` is managed by the team host,
-selector `649482df-81ca-4af9-806b-2613f7d7bebb`. Use
-`scripts/content/monster-expedition-store.mjs` for the host's `assets.put`, CAS save,
-fresh connection load and binary media reread. Never patch the running SQLite DB.
-Do not create a second canonical project when that identity file exists.
-
-2026-10-03 follow-up: revision8 is the saved/reloaded opening/collision correction.
-Fresh-connection receipt includes the original PNG byte reload. The exported player
-uses that exact document except media transport and editing reference removal.
-Evidence: `verify-shots/monster-opening-collision-2026-10-03/`. Spatial audit accepts
-an optional project JSON and output path, so frozen artifacts can be inspected
-without replacing older evidence. Static all-map reachability is distinct from
-native story progression; the whole campaign has not been played through.
-
-Opening direction follow-up: canonical revision9 contains the new dimming lighthouse,
-the three unclaimed starters waiting in the lab, and mx_audio_prologue. Normal playback
-is18seconds with two short captions; actual starter selection remains in the lab event.
-`patch-monster-expedition-storyboard.mjs` checks that only opening and its three new
-media differ; all old media refs, title settings, maps/events, database and session are
-exact. Save with `monster-expedition-store.mjs save <host> <private-dir> <prepared>
-<expected-source-sha>` to reject a stale prepared snapshot before media promotion.
-Fresh reopen proves all three new media bytes. Do not rerun the older NPC patch to
-change just this storyboard. Evidence: `verify-shots/monster-opening-direction-2026-10-03/`.
-
-Focused content inspection commands (not suites):
+Focused content inspection commands:
 
 ```bash
 node scripts/qa/runtime/monster-expedition-spatial.mjs
 node scripts/qa/runtime/monster-expedition-logic.mjs
 ```
 
-Spatial inspection uses actual collision and slide helpers, every authored arrival
-and successive device states. Logic inspection uses the real interpreter with
-prescribed battle outcomes; it proves branches and locks, not battle balance or
-human play duration. Browser evidence must use compiled `player.html` with the
-export store shim. QA-only input/teleport hooks stay out of the ordinary player boot.
-The full native browser probe is `scripts/qa/runtime/monster-expedition-play.probe.mjs`: starter and
-capture, every gym, both story chapters, league, ending, Continue and return home.
-It uses QA travel and a level99 party, so it verifies integration rather than normal
-difficulty. `verify-shots/monster-expedition/SUMMARY.md` records the evidence and
-canonical save receipt. The export script includes static battle-skin media in
-addition to the standard asset closure.
+- Spatial inspection checks actual collision/slide helpers, authored arrivals, and
+  device states; logic inspection exercises the real interpreter with prescribed
+  battle outcomes. Static all-map reachability is distinct from full human playtesting.
+- **Enemy action balance (`enemyActions.ts`):** Gen1 non-link enemies do not spend PP
+  (`maxPp` does not bound healing). `enemyActions.ts` therefore authors damage as always
+  eligible, support at lower priority, and HP healing only at `HP ≤ 35%`; early
+  normal/grass/dragon recovery moves are learned at Lv13 (after the second attack at Lv11).
+- Use `scripts/content/monster-expedition-store.mjs` for host CAS saves and fresh reloads
+  rather than patching a running SQLite database directly.
 
-Existing repository restrictions on suites/full typecheck still apply. Do not run
-gates because these inspection scripts exist. Combat pacing needs human playtesting.
+## 배지 진행 게이팅 (2026-10-16)
 
-## Normal-play dogfood and authoring policy (2026-10-03)
+체육관 배지 수로 길·전투를 잠그는 세 부품. 모두 선택 기능이고 기본은 꺼짐(기존 프로젝트 저장 바이트 불변).
 
-The first ordinary Lv5 run reached both grass-gym devices, then lost after 13 fire
-uses and all four remaining potions: the generic `demoEnemy` even-turn policy had
-given both Lv9 opponents a Lv7 full recovery. Gen1 non-link enemies do not spend PP;
-`maxPp: 10` does not bound their recovery. Do not use the old level99 integration
-run as normal-play balance evidence.
+### 배지 스위치 규칙 (정본)
+- 배지 N 의 스위치 id 는 **`mx_badge_N`**(N 은 1부터). 실제 id 의 정본은 `system.monsterCampaign.badges[i].switchId` 다.
+- 켜는 것은 관장전 승리 분기(`battle()` 의 승리 스위치). 이 스위치를 읽는 모든 것(문·길 잠금·NPC 대사·HM 장애물 `requiresBadge`)은 번호를 문자열로 짓지 말고 캠페인 정의를 읽는다.
+- 「켜진 배지 수」는 `src/project/badgeProgress.ts` 의 `earnedBadgeCount(switches, campaignBadgeSwitchIds(project))` 하나가 센다.
 
-`enemyActions.ts` now authors damage as always eligible, support at lower priority,
-and HP healing only at HP ≤35%. The roster learns early normal/grass/dragon recovery
-at Lv13, after the second attack at Lv11. The first gym retains its Lv9 stats,
-two members and rewards. This removes its recovery loop; HP conditions alone do not
-bound recovery in later battles. Later gym balance remains unverified.
+### 1. 이벤트 조건 `badgeCount`
+- `{kind:"badgeCount", op:">="|"=="|…, value:N}` — 켜진 캠페인 배지 스위치 수 비교. 정의가 없는 프로젝트는 `mx_badge_N` 규약 스위치를 센다. 해석할 배지가 없으면 0.
+- 소비처: `types/events.ts`(`ActorQueryCondition`) · `commandKindRegistry.CONDITION_KINDS` · `conditionActorQueries`(평가·`ACTOR_QUERY_CONDITION_KINDS`) · `session.evalCondition` · `io/pageResolution` · `battle/battleEvents` · `shapeCommandFields` · `commandReferenceValidation` · `storyEventExplain` · `eventDraftValidator` · 이벤트 편집기(`actorQueryConditionForm`, 페이지 조건 표면 8곳) · `schemaShapes.CONDITION_SCHEMA`.
+- 프로젝트 배지 목록은 지연 해석기 `badgeSwitchIds`(`badgeContext(project)`)로 `partySkillContext` 에 함께 실린다.
 
-`scripts/content/patch-monster-expedition-balance.mjs` prepares this learning/action
-patch on an existing host document; save it with the host CAS API and freshly load
-it through `monster-expedition-store.mjs`. Do not regenerate/reset the canonical
-world to patch combat. The export script's optional canonical JSON argument uses
-that reloaded document and verifies all portable asset bytes against host SHA.
+### 2. 도구 `place_badge_gate`
+- `{mapId,x,y,badges:N,name?,lockedLine?,openLine?,graphic?,facing?,cells?:[{x,y}]}` — 「배지 N개 이상이어야 지나가는」 문지기(`src/editor/tools/badgeGateTools.ts`). 막힘(통행 불가·안내) → 확인(`badgeCount >= N`, 셀프 스위치 A) → 열림(투명·통행 가능) 세 페이지. 넓은 길은 `cells` 로 나란히 세운다. 캠페인 배지 수보다 큰 N 은 거부. 조수 노출: `monster-badge-gate`, `find_tools` 별칭, `MONSTER_GAME_INITIAL_TOOLS`.
+- HM(필드 기술) 장애물은 `place_field_obstacle` 이 맡는다(별개 게이트).
 
-The complete improvement/evidence scope is
-`verify-shots/monster-authoring-dogfood-2026-10-03/REPORT.md`.
-
-
-## 실제 Pi 조수 제작 오프닝 · revision11 (2026-10-03)
-
-기존 `opening.ts`의 수동 3장 seed는 이전 기준선이다. 현재 정본은 실제 Pi/이미지 제공자가
-생성·등록·시각 검토한 별도 5장으로, `apply-monster-assistant-opening.mjs`가 오프닝과 새 그림만
-저장 제안에 옮겼다. 첫 수정은 revision10(9생성 그림 중5장 연결), 실제 브라우저 조수의 후속
-검토/수정은 revision11(그림 동일·문구/시간 개선)이다. 맵72개·DB·타이틀·시작 세션·기존141개
-에셋은 이전 정본과 동일하다. 전체 자동 도입은4.5/4.5/4/4.5/7초,24.5초다.
-
-정본 projectId `fca4b134-ed34-4365-9021-450c7ee24894`, hostProject
-`649482df-81ca-4af9-806b-2613f7d7bebb`, SQLite 호스트9888, revision11 재로드SHA
-`f09f724a365ab43eb4050f591216a08aa5a89b102ca9d34753be742b498c161a`.
-9개 새 그림의 저장 후 바이트 재로드 증거는 revision10 receipt에, 최종 전체 문서 재로드는
-revision11 receipt에 보존한다. 호스트 재시작 뒤 같은 revision11을 다시 load했다.
-
-휴대 에셋 캐시는 `/home/main/.local/share/oprn/monster-expedition-evidence/assistant-portable-revision11.json`
-(비공개 정본 SHA 일치 캐시)에 있다. `export-monster-expedition.mjs <out> <canonical> [portable-cache]`
-네 번째 인자로 지정한다. 기존 저장소 seed JSON은 수동 기준선으로 유지하며 최신 정본을 대신하지 않는다.
-QA/실제 모델 제작 방법과 한계: `verify-shots/monster-assistant-opening-2026-10-03/REPORT.md`.
-
-후속 편집기 부팅 정규화가 revision14를 저장했다. 오프닝/시작 세션은 같지만 번들·DB 등은 변했다.
-18301 게임은 검수한 revision11 스냅샷, 개선 조수는18364에서 같은9888 정본을 사용한다.
-운영 autosweep가 임시 조수 패치를 치환하므로 영구9888 배포로 보고하지 않는다.
-
-추가 확인: 운영 기준선에 system.monsterCampaign 계약이 없어서 revision14/15 부팅 저장에서
-캠페인이 누락됐다. 고정 개선 UI에 원래 타입·normalizer·shape/reference 계약을 통합하고,
-다른 최신 필드를 유지한 채 캠페인만 원본에서 복구한 revision16을 CAS 저장·fresh load했다.
-9888의 이전 소스로 다시 저장하면 이 계약을 보장할 수 없으므로 개선 UI18364를 사용한다.
+### 3. 원작식 복종 레벨 상한 `obedienceLevelCaps`
+- `system.monsterCampaign.obedienceLevelCaps?: {enabled, caps:[{badges,maxLevel}], refuseLine?}` — 켜면 현재 배지 수의 상한(`badges ≤ 현재 수` 인 마지막 항목, 없으면 첫 항목)을 넘는 **내 파티 몬스터**가 Gen1 전투에서 **기술 명령을 거부**한다(`battle/runtime.ts` `prepareGen1CombatAction` → `monsterRefusesOrders` → `recordSpecial`, 행동 상실 + 잔여 처리). 아이템·교체·도망·포획·방어는 막지 않는다. `refuseLine` 의 `{name}` 으로 문구를 바꿀 수 있고 기본 상한 사다리는 `20 + 5 × 배지 수`.
+- 스키마·검증: `types/database.ts` (`ObedienceLevelCaps`) · `io/shapeMonsterCampaign` (`badges` 오름차순 · `maxLevel` 1..100 · 켜면 `caps.length >= 1`). 꺼진 상태에서는 직렬화에서 생략된다.
+- 도구·UI: `configure_monster_campaign {obedienceLevelCaps:{enabled, caps?, refuseLine?}}` (`enabled:false` = 필드 제거) · DB 「시스템」 설정의 「복종 레벨 상한」 체크박스.
+- QA: `bun src/harnesses/assistant-capability/node/buildMonsterBadgeGateFixture.ts /tmp/g.json` → `node scripts/qa/runtime/monster-badge-gate.mjs /tmp/g.json [outDir]` (크로미움이 백지면 `unshare -rn`).
 
 
 ## Native creature refinement · 2026-10-04
@@ -372,4 +311,4 @@ It requires an existing catalog; full generation without the option remains supp
 - `exitEdges.ts` 의 `placeEdgeDoors` 가 세계를 다 지은 뒤(world.ts 끝 · tournament.ts `finishWorld`) 문 칸에서 4칸 띠 안에서 걸어 닿는 가장자리 칸마다
   **같은 이동 명령**(잠긴 길은 같은 잠금 fork)을 `<문 id>_edge_<x>_<y>` 이벤트로 깐다. 두 생성기(캠페인 `world.ts`·대회/탐험 `tournament.ts`)가 같은 함수를 쓴다.
 - 건물 문(`attachRoom`)·계단은 한 칸이 맞아 늘리지 않는다(문 칸이 가장자리에서 4칸보다 멀면 문 칸뿐). 이미 문·사람·표지판이 선 칸은 건너뛴다.
-- 검증: `test/monsterExpeditionRoadExits.test.ts` (캠페인 · 사냥터 2·4곳 · 잠금 명령 동일 · c1 14칸). 실플레이 캡처는 `runtime-qa` 로 별싹 마을 왼쪽 열 → 학교.
+- 캠페인·사냥터 2·4곳·잠금 명령 동일·14칸 폭 출구까지 실플레이 캡처(`runtime-qa`)로 확인.

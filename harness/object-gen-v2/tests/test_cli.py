@@ -132,6 +132,25 @@ class ObjectGenV2CliTest(unittest.TestCase):
             self.assertEqual(ts2["tileMeta"][0]["passage"], "blocked")
             self.assertFalse(any(ts2["passability"][0].values()))
 
+    def test_urban_scale_classes_enforced_in_verify_and_pack(self) -> None:
+        self.assertEqual(
+            main(["verify", str(REFS / "mc-prop-kr-porter-blue-r.png"), "--palette", str(PALETTE), "--urban-class", "truck-side"]),
+            0,
+        )
+        self.assertEqual(
+            main(["verify", str(REFS / "mc-prop-kr-porter-nose.png"), "--palette", str(PALETTE), "--urban-class", "truck-nose"]),
+            0,
+        )
+        self.assertEqual(
+            main(["verify", str(REFS / "mc-c-city-tree-keyaki.png"), "--palette", str(PALETTE), "--urban-class", "tree-boulevard"]),
+            0,
+        )
+        # Mismatched class (5x2 truck checked as 4x2 car-side) must fail
+        self.assertEqual(
+            main(["verify", str(REFS / "mc-prop-kr-porter-blue-r.png"), "--palette", str(PALETTE), "--urban-class", "car-side"]),
+            1,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

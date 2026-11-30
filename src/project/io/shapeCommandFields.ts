@@ -2,6 +2,29 @@ import { isBattleStartFormation } from "@/battle/battleFormation";
 import { validateEndingPresentation } from "./shapeDatabaseFields";
 import { isEquipmentSlotId } from "@/project/equipmentSlots";
 import { isEmoteKind } from "@/project/emotes";
+import {
+  isActionGaugeStyle,
+  isDocumentStyle,
+  isImpactFrameFlashColor,
+  isImpactFramePreset,
+  isLocationBannerTheme,
+  isPushPullDirection,
+  isPushPullMode,
+  isSpeechBubbleMood,
+  isStringVariableOp,
+} from "@/project/expansionCommands";
+import {
+  isBossIntroTheme,
+  isCrisisCountdownMode,
+  isCrisisCountdownStyle,
+  isLockPuzzleMode,
+  isProjectileStyle,
+  isScrollBackdropStyle,
+  isToastTone,
+  isVisionConeColor,
+  isVisionConeMode,
+} from "@/project/expansionCommandsV3";
+import { isFloatingTextTone } from "@/project/floatingText";
 import { SHOP_MESSAGE_TYPES } from "@/project/shopMessages";
 import { isShopUiPreset } from "@/project/shopUiPresets";
 import { ProjectFormatError } from "./errors";
@@ -487,6 +510,173 @@ function validateCommandShape(label: string, value: unknown): void {
       validateEmoteTarget(`${label}.target`, command.target);
       requireEmoteKind(`${label}.emote`, command.emote);
       if (command.durationMs !== undefined) requireNumber(`${label}.durationMs`, command.durationMs);
+      return;
+    case "floatingText":
+      requireString(`${label}.text`, command.text);
+      validateShowAnimationTarget(`${label}.target`, command.target);
+      if (command.tone !== undefined) {
+        assert(isFloatingTextTone(command.tone), `${label}.tone must be a valid FloatingTextTone`);
+      }
+      if (command.durationMs !== undefined) requireNumber(`${label}.durationMs`, command.durationMs);
+      if (command.wait !== undefined) requireBoolean(`${label}.wait`, command.wait);
+      return;
+    case "setStringVariable":
+      requireString(`${label}.stringVariableId`, command.stringVariableId);
+      assert(isStringVariableOp(command.op), `${label}.op must be "=" | "+=" | "clear"`);
+      if (command.value !== undefined) requireString(`${label}.value`, command.value);
+      return;
+    case "inputText":
+      requireString(`${label}.stringVariableId`, command.stringVariableId);
+      if (command.prompt !== undefined) requireString(`${label}.prompt`, command.prompt);
+      if (command.placeholder !== undefined) requireString(`${label}.placeholder`, command.placeholder);
+      if (command.defaultValue !== undefined) requireString(`${label}.defaultValue`, command.defaultValue);
+      if (command.maxLength !== undefined) requireNumber(`${label}.maxLength`, command.maxLength);
+      if (command.allowCancel !== undefined) requireBoolean(`${label}.allowCancel`, command.allowCancel);
+      if (command.cancelSwitchId !== undefined) requireString(`${label}.cancelSwitchId`, command.cancelSwitchId);
+      return;
+    case "readDocument": {
+      requireString(`${label}.title`, command.title);
+      if (command.subtitle !== undefined) requireString(`${label}.subtitle`, command.subtitle);
+      if (command.style !== undefined) assert(isDocumentStyle(command.style), `${label}.style must be a valid DocumentStyle`);
+      const pages = requireArray(`${label}.pages`, command.pages);
+      for (let i = 0; i < pages.length; i += 1) {
+        requireString(`${label}.pages[${i}]`, pages[i]);
+      }
+      return;
+    }
+    case "actionGauge":
+      requireString(`${label}.label`, command.label);
+      if (command.durationMs !== undefined) requireNumber(`${label}.durationMs`, command.durationMs);
+      if (command.style !== undefined) assert(isActionGaugeStyle(command.style), `${label}.style must be a valid ActionGaugeStyle`);
+      if (command.allowCancel !== undefined) requireBoolean(`${label}.allowCancel`, command.allowCancel);
+      if (command.resultSwitchId !== undefined) requireString(`${label}.resultSwitchId`, command.resultSwitchId);
+      return;
+    case "locationBanner":
+      requireString(`${label}.title`, command.title);
+      if (command.eyebrow !== undefined) requireString(`${label}.eyebrow`, command.eyebrow);
+      if (command.subtitle !== undefined) requireString(`${label}.subtitle`, command.subtitle);
+      if (command.theme !== undefined) assert(isLocationBannerTheme(command.theme), `${label}.theme must be a valid LocationBannerTheme`);
+      if (command.durationMs !== undefined) requireNumber(`${label}.durationMs`, command.durationMs);
+      if (command.wait !== undefined) requireBoolean(`${label}.wait`, command.wait);
+      return;
+    case "speechBubble":
+      requireString(`${label}.text`, command.text);
+      validateShowAnimationTarget(`${label}.target`, command.target);
+      if (command.mood !== undefined) assert(isSpeechBubbleMood(command.mood), `${label}.mood must be a valid SpeechBubbleMood`);
+      if (command.durationMs !== undefined) requireNumber(`${label}.durationMs`, command.durationMs);
+      if (command.wait !== undefined) requireBoolean(`${label}.wait`, command.wait);
+      return;
+    case "pushPullObject":
+      if (command.targetEventId !== undefined) requireString(`${label}.targetEventId`, command.targetEventId);
+      if (command.mode !== undefined) assert(isPushPullMode(command.mode), `${label}.mode must be "push" | "pull"`);
+      if (command.direction !== undefined) assert(isPushPullDirection(command.direction), `${label}.direction must be valid`);
+      if (command.steps !== undefined) requireNumber(`${label}.steps`, command.steps);
+      if (command.speed !== undefined) requireNumber(`${label}.speed`, command.speed);
+      if (command.passabilityCheck !== undefined) requireBoolean(`${label}.passabilityCheck`, command.passabilityCheck);
+      if (command.successSwitchId !== undefined) requireString(`${label}.successSwitchId`, command.successSwitchId);
+      if (command.goalX !== undefined) requireNumber(`${label}.goalX`, command.goalX);
+      if (command.goalY !== undefined) requireNumber(`${label}.goalY`, command.goalY);
+      if (command.goalSwitchId !== undefined) requireString(`${label}.goalSwitchId`, command.goalSwitchId);
+      if (command.wait !== undefined) requireBoolean(`${label}.wait`, command.wait);
+      return;
+    case "impactFrame":
+      if (command.preset !== undefined) assert(isImpactFramePreset(command.preset), `${label}.preset must be a valid ImpactFramePreset`);
+      if (command.hitstopMs !== undefined) requireNumber(`${label}.hitstopMs`, command.hitstopMs);
+      if (command.flashColor !== undefined) assert(isImpactFrameFlashColor(command.flashColor), `${label}.flashColor must be valid`);
+      if (command.shakeIntensity !== undefined) requireNumber(`${label}.shakeIntensity`, command.shakeIntensity);
+      if (command.durationMs !== undefined) requireNumber(`${label}.durationMs`, command.durationMs);
+      if (command.wait !== undefined) requireBoolean(`${label}.wait`, command.wait);
+      return;
+    case "inspectHotspot": {
+      requireString(`${label}.title`, command.title);
+      if (command.subtitle !== undefined) requireString(`${label}.subtitle`, command.subtitle);
+      const hotspots = requireArray(`${label}.hotspots`, command.hotspots);
+      for (let i = 0; i < hotspots.length; i += 1) {
+        const hs = requireRecord(`${label}.hotspots[${i}]`, hotspots[i]);
+        requireString(`${label}.hotspots[${i}].label`, hs.label);
+        requireNumber(`${label}.hotspots[${i}].x`, hs.x);
+        requireNumber(`${label}.hotspots[${i}].y`, hs.y);
+        requireString(`${label}.hotspots[${i}].clueText`, hs.clueText);
+        if (hs.switchId !== undefined) requireString(`${label}.hotspots[${i}].switchId`, hs.switchId);
+      }
+      if (command.allowCancel !== undefined) requireBoolean(`${label}.allowCancel`, command.allowCancel);
+      if (command.completedSwitchId !== undefined) requireString(`${label}.completedSwitchId`, command.completedSwitchId);
+      return;
+    }
+    case "combinationLock":
+      if (command.prompt !== undefined) requireString(`${label}.prompt`, command.prompt);
+      if (command.mode !== undefined) assert(isLockPuzzleMode(command.mode), `${label}.mode must be a valid LockPuzzleMode`);
+      requireString(`${label}.answer`, command.answer);
+      if (command.allowCancel !== undefined) requireBoolean(`${label}.allowCancel`, command.allowCancel);
+      if (command.successSwitchId !== undefined) requireString(`${label}.successSwitchId`, command.successSwitchId);
+      return;
+    case "characterLeap":
+      validateEmoteTarget(`${label}.target`, command.target);
+      requireNumber(`${label}.dx`, command.dx);
+      requireNumber(`${label}.dy`, command.dy);
+      if (command.heightPx !== undefined) requireNumber(`${label}.heightPx`, command.heightPx);
+      if (command.durationMs !== undefined) requireNumber(`${label}.durationMs`, command.durationMs);
+      if (command.passabilityCheck !== undefined) requireBoolean(`${label}.passabilityCheck`, command.passabilityCheck);
+      if (command.dustEffect !== undefined) requireBoolean(`${label}.dustEffect`, command.dustEffect);
+      if (command.wait !== undefined) requireBoolean(`${label}.wait`, command.wait);
+      return;
+    case "throwProjectile":
+      validateEmoteTarget(`${label}.from`, command.from);
+      validateShowAnimationTarget(`${label}.to`, command.to);
+      if (command.style !== undefined) assert(isProjectileStyle(command.style), `${label}.style must be a valid ProjectileStyle`);
+      if (command.arcHeightPx !== undefined) requireNumber(`${label}.arcHeightPx`, command.arcHeightPx);
+      if (command.durationMs !== undefined) requireNumber(`${label}.durationMs`, command.durationMs);
+      if (command.hitSwitchId !== undefined) requireString(`${label}.hitSwitchId`, command.hitSwitchId);
+      if (command.wait !== undefined) requireBoolean(`${label}.wait`, command.wait);
+      return;
+    case "toastNotification":
+      requireString(`${label}.title`, command.title);
+      if (command.subtitle !== undefined) requireString(`${label}.subtitle`, command.subtitle);
+      if (command.tone !== undefined) assert(isToastTone(command.tone), `${label}.tone must be a valid ToastTone`);
+      if (command.durationMs !== undefined) requireNumber(`${label}.durationMs`, command.durationMs);
+      if (command.grantItemId !== undefined) requireString(`${label}.grantItemId`, command.grantItemId);
+      if (command.grantCount !== undefined) requireNumber(`${label}.grantCount`, command.grantCount);
+      if (command.grantGold !== undefined) requireNumber(`${label}.grantGold`, command.grantGold);
+      if (command.wait !== undefined) requireBoolean(`${label}.wait`, command.wait);
+      return;
+    case "bossIntroCard":
+      requireString(`${label}.title`, command.title);
+      if (command.epithet !== undefined) requireString(`${label}.epithet`, command.epithet);
+      if (command.subtitle !== undefined) requireString(`${label}.subtitle`, command.subtitle);
+      if (command.theme !== undefined) assert(isBossIntroTheme(command.theme), `${label}.theme must be a valid BossIntroTheme`);
+      if (command.durationMs !== undefined) requireNumber(`${label}.durationMs`, command.durationMs);
+      if (command.wait !== undefined) requireBoolean(`${label}.wait`, command.wait);
+      return;
+    case "radialChoiceWheel":
+      if (command.prompt !== undefined) requireString(`${label}.prompt`, command.prompt);
+      requireString(`${label}.upLabel`, command.upLabel);
+      requireString(`${label}.rightLabel`, command.rightLabel);
+      if (command.downLabel !== undefined) requireString(`${label}.downLabel`, command.downLabel);
+      if (command.leftLabel !== undefined) requireString(`${label}.leftLabel`, command.leftLabel);
+      requireString(`${label}.variableId`, command.variableId);
+      if (command.allowCancel !== undefined) requireBoolean(`${label}.allowCancel`, command.allowCancel);
+      return;
+    case "scrollingText":
+      if (command.heading !== undefined) requireString(`${label}.heading`, command.heading);
+      requireString(`${label}.body`, command.body);
+      if (command.backdrop !== undefined) assert(isScrollBackdropStyle(command.backdrop), `${label}.backdrop must be a valid ScrollBackdropStyle`);
+      if (command.speedPxPerSec !== undefined) requireNumber(`${label}.speedPxPerSec`, command.speedPxPerSec);
+      if (command.skippable !== undefined) requireBoolean(`${label}.skippable`, command.skippable);
+      return;
+    case "visionCone":
+      if (command.targetEventId !== undefined) requireString(`${label}.targetEventId`, command.targetEventId);
+      if (command.mode !== undefined) assert(isVisionConeMode(command.mode), `${label}.mode must be "enable" | "disable"`);
+      if (command.rangeTiles !== undefined) requireNumber(`${label}.rangeTiles`, command.rangeTiles);
+      if (command.angleDeg !== undefined) requireNumber(`${label}.angleDeg`, command.angleDeg);
+      if (command.color !== undefined) assert(isVisionConeColor(command.color), `${label}.color must be valid`);
+      if (command.detectedSwitchId !== undefined) requireString(`${label}.detectedSwitchId`, command.detectedSwitchId);
+      return;
+    case "crisisCountdown":
+      if (command.mode !== undefined) assert(isCrisisCountdownMode(command.mode), `${label}.mode must be "start" | "stop"`);
+      if (command.label !== undefined) requireString(`${label}.label`, command.label);
+      if (command.durationSec !== undefined) requireNumber(`${label}.durationSec`, command.durationSec);
+      if (command.style !== undefined) assert(isCrisisCountdownStyle(command.style), `${label}.style must be valid`);
+      if (command.expireSwitchId !== undefined) requireString(`${label}.expireSwitchId`, command.expireSwitchId);
       return;
     case "playMovie":
       requireString(`${label}.resourceId`, command.resourceId);

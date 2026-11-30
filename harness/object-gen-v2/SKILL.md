@@ -35,6 +35,25 @@ Give each Carbon Medium (`thought_level: medium`) worker:
    - `id`, exact pixel dimensions (`16×16`, `32×16`, `16×32`, `32×32`, `48×32`, `32×64`, etc. — always multiples of 16).
    - Specific architectural/material details (top plane, props on top, front face texture, legs/plinth, contact shadow) so the sprite reads unmistakably at 1×.
 
+## Urban / Modern City Standards (CRITICAL — Truck · Keyaki Tree · Korean Facade Standard)
+
+When generating **modern urban / Korean city buildings, vehicles, or street trees**, anchor strictly to the Urban Gold Standards in `references/` (`index.json#urbanStandards`):
+
+1. **Unified City Vehicle Scale Table (Anchored to `mc-prop-kr-porter-blue-r` `5×2` & `mc-prop-kr-porter-nose` `2×3`)**
+   - Never mix mismatched legacy footprints (`5×3` balloon sedans, `3×3` bloated front cars, or `5×2` compressed city buses). Enforce `urbanClass` in `spec.json` / `--urban-class`:
+     - `bike-side`: **`2×2`** (`32×32`) · `bike-nose`: **`1×2`** (`16×32`)
+     - `car-side` (승용차·세단·택시·경찰차·SUV 가로 측면 3/4): **`4×2`** (`64×32` px, body length `56–62px` — strictly 1 step smaller than a `5×2` 1-ton truck!)
+     - `car-nose` (승용차·택시·SUV 세로 정면/후면 주차): **`2×3`** (`32×48` px, body width `26–28px` — fits inside a `3×3` bay with side clearance; never `3×3`!)
+     - `truck-side` (1톤 화물트럭·봉고·승합밴·구급차 가로 측면 3/4): **`5×2`** (`80×32` px, `references/mc-prop-kr-porter-blue-r.png` gold standard: 30–35% visible cab roof & cargo bed/tarp top, diagonal glass reflection, bed ribs, wheel arches + rims, solid contact shadow)
+     - `truck-nose` (1톤 트럭·승합밴 세로 정면/후면 주차): **`2×3`** (`32×48` px, `references/mc-prop-kr-porter-nose.png` gold standard)
+     - `bus-side` (마을·시내 간선버스·소방차 가로 측면 3/4): **`6×2`** (`96×32` px) or **`7×3`** (`112×48` px) · `bus-nose`: **`2×4`** (`32×64` px, `references/mc-c-campus-school-bus.png`)
+2. **Clustered Foliage Street Tree Standard (Anchored to `mc-c-city-tree-keyaki` `3×4`)**
+   - Read `references/mc-c-city-tree-keyaki.png` (`3×4`, `48×64` px) before drawing any urban tree (`tree-boulevard` = **`3×4`**, `tree-sidewalk` = **`2×3`**).
+   - **NEVER** draw smooth circular/oval gradient "lollipop" balls with dark outlines (`fillEllipse` / radial distance ramp). Sculpt 5–9 overlapping multi-lobed leaf clusters (`2–5px` cluster tufts across 4–5 ramp tones: sunlit top-left crown, mid-tone leaf pockets, deep cool-shadow recesses between lobes), textured furrowed bark trunk with root flare or granite/cast-iron tree grate base, and solid 2-step contact shadow.
+3. **Korean / Modern Urban Building Facade & Signage Standard (Anchored to `mc-bld-kr-cafe` `4×6` & `mc-bld-kr-cinema` `6×9`)**
+   - **Bold, Crisp Readable Korean Fascia Signage (`12–15px` signboard band, `9×10` Hangul pixel glyphs + 1px drop shadow):** Follow `references/mc-bld-kr-cafe.png` (`봄날커피`) and `references/mc-bld-kr-cinema.png` (`별빛시네마`) — draw clear, high-contrast Korean shop/civic signs (`9w×10h` crisp Hangul syllables inside a framed `12–15px` fascia band) that read unmistakably at 1×. **NEVER** shrink Korean signs down to cramped `6–8px` unreadable squiggles, and never leave commercial buildings completely signless.
+   - **Zero Flat Vector-Box Anti-Pattern & Rich 3/4 Rooftop Depth:** Never draw legacy ruler-flat monochrome rectangular boxes (flat grey slabs with a plain grey box AC, featureless horizontal teal stripes without mullions/sills, or signless grey storefronts) or harsh white `X` diagonals across every window pane. Always sculpt a 3/4 recessed roof slab + parapet coping (`20–30%` top depth) with realistic rooftop equipment (AC condensers, vents, skylight, water tank, or terrace rail), articulated brick/granite/louver/mullion courses, and warm interior showcase depth behind 1F glass storefronts.
+
 ## Terrain & Indoor Floor Low-Contrast Rules (CRITICAL — Beodeul Standard)
 
 When using `object-gen-v2` to produce **outdoor terrains, 47-blob autotiles, or indoor floors** (`"place": "ground"` in `spec.json`):

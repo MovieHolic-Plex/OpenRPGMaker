@@ -12,8 +12,8 @@
 import { spawn, execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
-import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
+import { hostRepoRoot } from "./hostRepoRoot.mjs";
 
 const JOB_TTL_MS = 2 * 60 * 60 * 1000;
 /** 관문 한 장 상한 — 판정자 11번(동시 4) + 적대 검사 1번이 보통 2~4분. 할당량 대기로 길어지면 끊고 「못 그림」으로 본다. */
@@ -23,7 +23,7 @@ const now = () => Date.now();
 const newId = () => `q${now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
 
 function repoRoot() {
-  return process.env.OPRN_REPO_ROOT || resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
+  return hostRepoRoot(import.meta.url);
 }
 function workRoot() {
   return process.env.OPRN_WORKSHOP_GATE_WORK || join(homedir(), ".cache", "oprn", "workshop-gate", "work");

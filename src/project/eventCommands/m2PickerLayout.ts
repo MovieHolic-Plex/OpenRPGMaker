@@ -316,11 +316,35 @@ const MAP_SCREEN_NATIVE_GROUPS: Readonly<Record<string, M2CommandPickerGroup>> =
   showAnimation: M2_PICKER_STAGING_GROUP,
   playMovie: M2_PICKER_STAGING_GROUP,
   showEmote: M2_PICKER_STAGING_GROUP,
+  floatingText: M2_PICKER_STAGING_GROUP,
+  locationBanner: M2_PICKER_STAGING_GROUP,
+  impactFrame: M2_PICKER_STAGING_GROUP,
+  bossIntroCard: M2_PICKER_STAGING_GROUP,
+  scrollingText: M2_PICKER_STAGING_GROUP,
+  crisisCountdown: M2_PICKER_STAGING_GROUP,
+  pushPullObject: M2_PICKER_MAP_GROUP,
+  characterLeap: M2_PICKER_MAP_GROUP,
+  throwProjectile: M2_PICKER_MAP_GROUP,
+  visionCone: M2_PICKER_MAP_GROUP,
+  setEventGraphicPattern: M2_PICKER_MAP_GROUP,
   changeTile: M2_PICKER_MAP_GROUP,
 };
 
 export function mapScreenNativeSurfaceGroup(kind: string): M2CommandPickerGroup | undefined {
   return MAP_SCREEN_NATIVE_GROUPS[kind];
+}
+
+const QUICK_AUTHORING_NATIVE_GROUPS: Readonly<Record<string, M2CommandPickerGroup>> = {
+  inputText: M2_PICKER_CHOOSE_GROUP,
+  actionGauge: M2_PICKER_CHOOSE_GROUP,
+  inspectHotspot: M2_PICKER_CHOOSE_GROUP,
+  combinationLock: M2_PICKER_CHOOSE_GROUP,
+  radialChoiceWheel: M2_PICKER_CHOOSE_GROUP,
+  toastNotification: M2_PICKER_SPEAK_GROUP,
+};
+
+export function quickAuthoringNativeSurfaceGroup(kind: string): M2CommandPickerGroup | undefined {
+  return QUICK_AUTHORING_NATIVE_GROUPS[kind];
 }
 
 /**

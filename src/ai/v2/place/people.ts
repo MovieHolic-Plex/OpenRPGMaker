@@ -6,7 +6,7 @@
 //  - 놓은 칸을 막힌 칸으로 두고 길찾기를 다시 돌려 «전에 닿던 칸에 아직 다 닿는지» 확인한다.
 // 놓기는 v1 place_npc, 그림은 graphic.query, 대사는 페이지(첫 만남 / 두 번째부터).
 import type { Dir, GameEvent, GameMap, Project } from "@/project/types";
-import { findNpcGraphicMatches, npcGraphicIntent, npcGraphicIsPlain, npcGraphicLabelNamedBy, npcGraphicNamedBy, npcGraphicPersonQuery, npcGraphicWantedLook, queryNpcGraphics } from "@/assets/charsetQuery";
+import { findNpcGraphicMatches, npcGraphicIntent, npcGraphicIsPlain, npcGraphicLabelNamedBy, npcGraphicNamedBy, npcGraphicPersonQuery, npcGraphicWantedLook, npcGraphicWithoutPersonTerms, queryNpcGraphics } from "@/assets/charsetQuery";
 import { charsetFamilyOf } from "@/project/charsetFamily";
 import { artGapLine, parseArtGap } from "@/project/artGap";
 import { sharedCharsetRow } from "@/project/sharedCharacterFaceResolver";
@@ -67,7 +67,17 @@ const ROLE_LOOKS: ReadonlyArray<readonly [RegExp, readonly string[], ("male" | "
   [/아주머니|아줌마|부인|여성|woman/i, ["아줌마", "여성"], "female"],
   [/아저씨|남성|man\b/i, ["아저씨", "남성"], "male"],
 ];
-const HOSTILE = /몬스터|언데드|해골|스켈레톤|좀비|유령|악마|뱀파이어|오크|고블린|슬라임|마물|monster|undead|skeleton|zombie|ghost|demon|vampire|orc|goblin|slime/i;
+const HOSTILE_UNAMBIGUOUS = /몬스터|언데드|해골|스켈레톤|좀비|감염자|구울|강시|망령|밴시|드라우그|유령|악마|뱀파이어|오크|고블린|슬라임|마물|골렘|monster|undead|skeleton|zombie|infected|ghoul|mummy|jiangshi|wraith|banshee|draugr|ghost|demon|vampire|orc|goblin|slime|golem/i;
+// 「미라」는 한국어 여자 이름(«여관 주인 미라»)과 겹친다 — 사막·붕대·유적 꾸밈말이 없으면서 사람 직함·성별 낱말이 함께 오면 사람 이름이다.
+const MUMMY_QUALIFIER = /고대|사막|붕대|유적|무덤|묘실|피라미드|저주|파라오/u;
+const MIRA_HUMAN_ROLE = /여관|찻집|주막|바텐더|술집|주점|상인|장사|점원|가게|행상|주민|마을|촌장|이장|장로|할머니|노파|할아버지|노인|소녀|소년|청년|아이|어린이|꼬마|아줌마|아주머니|부인|여성|남성|아저씨|농부|어부|선원|대장장이|목수|요리사|의사|약초|꽃집|선생|교사|교수|사서|학생|수녀|사제|신부|성직자|마법사|마녀|기사|경비|문지기|병사|왕비|여왕|공주|시녀|하녀|메이드|주모|안주인|여주인|손님|단골|행인|직장인|회사원|innkeeper|merchant|villager|woman|girl|lady|maid|nun|priest|nurse|student|teacher/iu;
+const HOSTILE = new RegExp(`${HOSTILE_UNAMBIGUOUS.source}|미라`, "i");
+const HOSTILE_FEMALE_HINT = /여학생|간호사|밴시|여인|여성|여자|소녀|왕비|여왕|수녀|마녀|schoolgirl|nurse|banshee|female|woman|girl/iu;
+
+function isHostileRequest(asked: string): boolean {
+  if (HOSTILE_UNAMBIGUOUS.test(asked)) return true;
+  return /미라/u.test(asked) && (MUMMY_QUALIFIER.test(asked) || !MIRA_HUMAN_ROLE.test(asked));
+}
 
 const CHILD_LOOK = /아이|어린이|소년|소녀|꼬마|child|kid|boy|girl/iu;
 const ODD_LOOK = /이국|터번|닌자|요정|난쟁이|수녀|해적|광대|ninja|fairy|dwarf|nun|pirate|clown/i;
@@ -85,7 +95,7 @@ interface PersonGraphic {
 }
 
 /** 역할·외형 낱말 → v1 이 알아듣는 질의 순서(중복 제거, 마지막은 주민). */
-function graphicQueries(looks: string | undefined, role: string | undefined, generic?: { from: number }): string[] {
+function graphicQueries(looks: string | undefined, role: string | undefined, generic?: { from: number }, hostileOk = false): string[] {
   const out: string[] = [];
   const add = (q: string | undefined): void => {
     const t = (q ?? "").trim();
@@ -93,6 +103,11 @@ function graphicQueries(looks: string | undefined, role: string | undefined, gen
   };
   for (const word of [looks, role]) {
     add(word);
+    if (hostileOk && word) {
+      add(npcGraphicWithoutPersonTerms(word));
+      const hm = word.match(HOSTILE);
+      if (hm) add(hm[0]);
+    }
     for (const [re, alts] of ROLE_LOOKS) if (word && re.test(word)) for (const a of alts) add(a);
   }
   // 이름이 섞인 글(«오르텐 할멈»)은 통째로는 0건이다 — 그 글에서 성별·나이로 읽힌 낱말만으로 한 번 더 묻는다(칩 검색의 낱말 표).
@@ -166,7 +181,7 @@ export function familyFits(map: GameMap, textureKey: string, hostile = false): b
  */
 export function pickPersonGraphic(project: Project, map: GameMap, role: string | undefined, looks: string | undefined, ownFace = false): PersonGraphic | undefined {
   const asked = `${role ?? ""} ${looks ?? ""}`;
-  const hostileOk = HOSTILE.test(asked);
+  const hostileOk = isHostileRequest(asked);
   // 성별: 글에서 읽힌 것(칩 검색과 같은 낱말 표 — «오르텐 할멈» = 여성, «여성 촌장» = 여성)은 꼭 지킨다(어긋나면 MISFIT).
   // 역할 표의 기본(촌장·문지기 = 남성)은 글이 말하지 않았을 때의 가벼운 기울기일 뿐이다 — 표의 낱말은 느슨해서(«왕» 이 «여왕» 에도 걸린다) 꼭 지키면 여왕이 왕으로 선다.
   const overrides = (project as unknown as { charsetLabels?: Parameters<typeof queryNpcGraphics>[2] }).charsetLabels;
@@ -199,7 +214,7 @@ export function pickPersonGraphic(project: Project, map: GameMap, role: string |
   let best: (PersonGraphic & { score: number; generic: boolean }) | undefined;
   const monsterOk = monsterAssetCatalogFilters(project, activeMonsterTurn())?.charset;
   const genericTier = { from: Number.POSITIVE_INFINITY };
-  const queries = graphicQueries(looks, role, genericTier);
+  const queries = graphicQueries(looks, role, genericTier, hostileOk);
   // 글이 이름으로 부른 칩(«젊은 어부» ↔ «어부 · 파란 줄무늬»)은 이 맵의 기본 계열이 아니어도 그대로 선다 — 계열은 기본값이지 벽이 아니다.
   const namedBy = (e: { readonly label: string }): boolean => !!looks?.trim() && npcGraphicLabelNamedBy(looks, e as never);
   type Entry = ReturnType<typeof queryNpcGraphics>[number]["entry"];
@@ -207,7 +222,7 @@ export function pickPersonGraphic(project: Project, map: GameMap, role: string |
   // 나이는 두 단 넘게 어긋날 때만(«할배» 에 청년 칩 · «소녀» 에 중년 칩) — 이웃 나이(노인 ↔ 중년)는 맞는 것으로 친다.
   // 칩이 데려오는 흉상의 나이도 같은 자로 잰다 — 칩은 «중년» 인데 그 흉상은 «젊은 여성» 인 칸이 있다(2026-11-15 은행 r2t-fun: «노인» 요른이 그 칩으로 서서 게임 검사가 «나이 든 인물인데 젊은 얼굴» 을 짚었다).
   const far = (age: string | undefined): boolean => !!saidAge && !!age && Math.abs(AGES.indexOf(saidAge) - AGES.indexOf(age as (typeof AGES)[number])) >= 2;
-  const misfitFor = (e: Entry): boolean => (!!said && !!e.gender && e.gender !== "none" && e.gender !== said) || ((e.age === "child" || CHILD_LOOK.test(e.label)) && !CHILD_LOOK.test(asked))
+  const misfitFor = (e: Entry): boolean => (!!said && !!e.gender && e.gender !== "none" && e.gender !== said) || (!hostileOk && (e.age === "child" || CHILD_LOOK.test(e.label)) && !CHILD_LOOK.test(asked))
     || far(e.age) || far(faceLookOf(bustOfChip(e.textureKey, e.characterIndex) ?? "")?.age);
   // 특이한 차림(이국 터번·닌자·요정·난쟁이·수녀)은 그렇게 말했을 때만 — 마을 촌장이 터번 노인으로 나왔다.
   // 이 세계 사람들의 옷(사막의 터번·전통옷)은 이 게임에서 그냥 주민의 옷이다 — 특이한 차림도 말하지 않은 차림도 아니다.
@@ -263,7 +278,8 @@ export function pickPersonGraphic(project: Project, map: GameMap, role: string |
       const text = `${e.label} ${e.tags.join(" ")} ${e.textureKey}`;
       // 「몬스터 수집」 장르 꼬리표가 붙은 사람 칩(Scarloxy 트레이너·주민)은 적이 아니다 — 그 낱말을 빼고 적 낱말을 본다.
       const hostileText = text.replace(/몬스터 ?수집|monster[- ]?collect(ion|ing)?/giu, "");
-      if (!hostileOk && (HOSTILE.test(hostileText) || /monster/i.test(e.textureKey))) return;
+      const isHostileChip = HOSTILE.test(hostileText) || /(?:monster|undead)/i.test(e.textureKey);
+      if (!hostileOk && isHostileChip) return;
       if (monsterOk && !monsterOk(e)) return;
       const row = sharedCharsetRow(e.textureKey, e.characterIndex);
       const face = row?.status === "mapped" && row.faceResourceId ? row.faceResourceId : undefined;
@@ -282,11 +298,14 @@ export function pickPersonGraphic(project: Project, map: GameMap, role: string |
       const held = mine > 0 || usedElsewhere.has(key) || (!!bust && heldBusts.has(bust));
       const reuse = ownFace ? (held ? T.reused + 15 * Math.min(mine, 3) : 0) : mine ? 15 * Math.min(mine, 4) : usedElsewhere.has(key) ? 8 : 0;
       const heroTwin = heroes.has(`${resKey(e.textureKey)}#${e.characterIndex}`) || heroLooks.has(lookOfChip(e.textureKey, e.characterIndex) ?? "") || heroBusts.has(bust ?? "");
-      const score = qi * 100 + rank + (bust ? 0 : face ? 150 : 250) + (fits ? 0 : 120 + T.offFamily) + (spin || !fits ? 1000 : 0)
+      const hostileGenderPenalty = hostileOk && isHostileChip && said
+        ? (said === "female" ? (HOSTILE_FEMALE_HINT.test(`${e.label} ${e.tags.join(" ")} ${e.appearance ?? ""}`) ? 0 : 40) : (HOSTILE_FEMALE_HINT.test(`${e.label} ${e.tags.join(" ")}`) ? 40 : 0))
+        : 0;
+      const score = qi * 100 + rank + (hostileOk ? 0 : bust ? 0 : face ? 150 : 250) + (hostileOk && !isHostileChip ? T.heroTwin : 0) + hostileGenderPenalty + (fits ? 0 : 120 + T.offFamily) + (spin || !fits ? 1000 : 0)
         // 성별·나이를 적지 않은 칩(마법 학교 칩)은 말한 성별·나이에 «맞는 칩» 이 아니다 — 맞는지 모르는 칩이다. 적힌 칩의 이웃 나이·기운 성별과 같은 단으로 뒤에 둔다.
         + (misfitFor(e) ? T.misfit : saidAge && e.age && e.age !== saidAge ? T.ageNear : 0) + (leaning && e.gender && e.gender !== "none" && e.gender !== leaning ? T.lean : 0) + reuse + (heroTwin ? T.heroTwin : 0)
         // 이름 있는 사람에게는 특이한 차림(이 세계의 옷이 아닌 터번·닌자·요정)도 말하지 않은 차림이다 — 이미 선 칩을 다시 쓰는 것보다 뒤.
-        + (ownFace ? 0 : oddFor(e) ? 80 : 0) + ((ownFace && oddFor(e)) || (hasPlain && !plainFor(e) && !npcGraphicNamedBy(`${asked} ${q}`, e)) ? T.unasked : 0);
+        + (ownFace ? 0 : oddFor(e) ? 80 : 0) + ((ownFace && oddFor(e)) || (hasPlain && !hostileOk && !plainFor(e) && !npcGraphicNamedBy(`${asked} ${q}`, e)) ? T.unasked : 0);
       if (!best || score < best.score) best = { textureKey: e.textureKey, characterIndex: e.characterIndex, label: e.label, query: q, score, generic, ...(face ? { faceResourceId: face } : {}), ...(ownFace && held ? { shared: true as const } : {}) };
     });
   });

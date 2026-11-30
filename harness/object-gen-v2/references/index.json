@@ -1,6 +1,103 @@
 {
   "palette": "palettes/fable-city.json",
+  "urbanStandards": {
+    "vehicleSideTruck": "mc-prop-kr-porter-blue-r",
+    "vehicleNose": "mc-prop-kr-porter-nose",
+    "streetTree": "mc-c-city-tree-keyaki",
+    "buildingShop": "mc-bld-kr-cafe",
+    "buildingMid": "mc-bld-kr-cinema",
+    "scaleClasses": {
+      "bike-side": [[2, 2]],
+      "bike-nose": [[1, 2]],
+      "car-side": [[4, 2]],
+      "car-nose": [[2, 3]],
+      "truck-side": [[5, 2]],
+      "truck-nose": [[2, 3]],
+      "bus-side": [[6, 2], [7, 3]],
+      "bus-nose": [[2, 4]],
+      "tree-sidewalk": [[2, 3]],
+      "tree-boulevard": [[3, 4]]
+    }
+  },
   "references": [
+    {
+      "id": "mc-prop-kr-porter-blue-r",
+      "file": "mc-prop-kr-porter-blue-r.png",
+      "category": "vehicle",
+      "urbanClass": "truck-side",
+      "name": "한국 1톤 파란 용달 화물트럭(도시 측면 차량 골드 기준)",
+      "w": 5,
+      "h": 2,
+      "tags": [
+        "urban-standard",
+        "vehicle",
+        "truck",
+        "side",
+        "korea"
+      ]
+    },
+    {
+      "id": "mc-prop-kr-porter-nose",
+      "file": "mc-prop-kr-porter-nose.png",
+      "category": "vehicle",
+      "urbanClass": "truck-nose",
+      "name": "한국 주차된 1톤 파란 화물트럭(도시 정면 주차 2x3 골드 기준)",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "urban-standard",
+        "vehicle",
+        "truck",
+        "nose",
+        "korea"
+      ]
+    },
+    {
+      "id": "mc-c-city-tree-keyaki",
+      "file": "mc-c-city-tree-keyaki.png",
+      "category": "outdoor",
+      "urbanClass": "tree-boulevard",
+      "name": "도시 느티나무 가로수(군집 수관 가로수 골드 기준)",
+      "w": 3,
+      "h": 4,
+      "tags": [
+        "urban-standard",
+        "outdoor",
+        "tree",
+        "foliage",
+        "street"
+      ]
+    },
+    {
+      "id": "mc-bld-kr-cafe",
+      "file": "mc-bld-kr-cafe.png",
+      "category": "building",
+      "name": "한국 루프탑 테라스 로스터리 카페(한국 중소형 상가 골드 기준)",
+      "w": 4,
+      "h": 6,
+      "tags": [
+        "urban-standard",
+        "building",
+        "shop",
+        "korea",
+        "exterior"
+      ]
+    },
+    {
+      "id": "mc-bld-kr-cinema",
+      "file": "mc-bld-kr-cinema.png",
+      "category": "building",
+      "name": "한국 멀티플렉스 별빛시네마 극장(한국 중대형 복합건물 골드 기준)",
+      "w": 6,
+      "h": 9,
+      "tags": [
+        "urban-standard",
+        "building",
+        "commercial",
+        "korea",
+        "exterior"
+      ]
+    },
     {
       "id": "jp-bldg-c-tabako",
       "file": "jp-bldg-c-tabako.png",
@@ -96,6 +193,7 @@
       "id": "mc-c-campus-school-bus",
       "file": "mc-c-campus-school-bus.png",
       "category": "vehicle",
+      "urbanClass": "bus-nose",
       "name": "스쿨버스(정면 3/4)",
       "w": 2,
       "h": 4,

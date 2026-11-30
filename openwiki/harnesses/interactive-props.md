@@ -26,7 +26,7 @@
 ## 실행 명령
 
 ```bash
-# 전체 100종 재생성 + 검증 + 픽 + 게이트 + 빌드
+# 전체 156종 재생성 + 검증 + 픽 + 게이트 + 빌드
 python3 src/harnesses/interactive-props/build_all.py
 
 # 하네스 개별 단계
@@ -42,5 +42,5 @@ npm run harness -- interactive-props status
 - **카탈로그·SE·광원**: `src/project/interactiveProps.ts` (`interactivePropById`, `interactivePropForContainer`, `searchInteractiveProps`, `resolveInteractivePropSe`, `interactivePropGlowColor`, `inferInteractivePropEra`)
 - **효과 키 & 재생기**: `fx:prop:<id>` (열기/작동/파괴), `fx:prop:<id>:close` (닫기), 이벤트 필드 `interaction.propId` → `src/player/playSceneFieldFx.ts` (`oneshot` / `toggle` / `break` / `loopAfterOpen`, 0번 원본 프레임 대기 렌더, `loopAfterOpen` 주변 광원 글로우, `wardrobe`·타일 미지정 수납 자동 업그레이드)
 - **조수 도구**: `src/editor/tools/searchContainerTools.ts` (`list_interactive_props`, `place_interactive_props`, `place_search_containers` 의 `propId` 지원 — `break` 계열은 파괴 후 `priority: "below", through: true` 로 통과 가능)
-- **이벤트 편집기 UI**: `src/editor/panels/eventEditor/interactivePropPicker.ts` + `commandBodyPage3Native.ts` (`showAnimation` 「오브젝트 연출 (100종)」 시대별 피커 & 실시간 스트립 미리보기) + `commandSummary.ts`
+- **이벤트 편집기 UI**: `src/editor/panels/eventEditor/interactivePropPicker.ts` + `commandBodyPage3Native.ts` (`showAnimation` 「오브젝트 연출 (156종)」 시대별 피커 & 실시간 스트립 미리보기) + `commandSummary.ts`
 - **게임 내보내기**: `src/project/webExportAssets.ts` (`interactivePropStripPaths` 가 사용된 스트립 PNG 를 출하 번들에 자동 포함)

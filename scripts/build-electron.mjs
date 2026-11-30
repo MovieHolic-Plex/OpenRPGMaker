@@ -7,6 +7,7 @@ import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 import { readOAuthClientsFromPiAi } from "./lib/oauthClients.mjs";
+import { unguardedImportMetaReads } from "./lib/hostRepoRoot.mjs";
 
 /**
  * 큰 JSON 을 `module.exports = JSON.parse("…")` 로 싣는다(Node 번들 전용) — vite 쪽 scripts/lib/jsonParseModules.mjs 와 같은 이유.
@@ -110,15 +111,10 @@ function assertNoOAuthSecrets(file) {
 }
 
 function assertNoTopLevelImportMeta(file) {
-  const offenders = readFileSync(file, "utf8")
-    .split("\n")
-    .map((line, index) => ({ line, no: index + 1 }))
-    .filter(({ line }) => /^\S/.test(line) && /\bimport_meta\d*\.url\b/.test(line))
-    // 한 줄짜리 함수 정의(`var f = () => ...`, `function f() {...}`)는 부를 때 평가되므로 괜찮다.
-    .filter(({ line }) => !/^(?:var|let|const) [\w$]+ = (?:async )?(?:\([^)]*\)|[\w$]+) =>/.test(line) && !/^(?:async )?function\b/.test(line));
+  const offenders = unguardedImportMetaReads(readFileSync(file, "utf8"));
   if (offenders.length === 0) return;
-  const list = offenders.map(({ line, no }) => `  ${no}: ${line.slice(0, 200)}`).join("\n");
-  throw new Error(`${file}: 모듈 최상위에서 import.meta.url 을 읽는다 — CJS 번들에서는 비어 있어 앱 시작이 죽는다. 함수 안으로 옮겨 지연 평가하라.\n${list}`);
+  const list = offenders.map(({ line, no, topLevel }) => `  ${no}${topLevel ? " (최상위)" : ""}: ${line.trim().slice(0, 200)}`).join("\n");
+  throw new Error(`${file}: import.meta.url 을 그대로 읽는다 — CJS 번들에서는 비어 있어 최상위면 앱 시작이, 함수 안이면 그 기능이 죽는다. scripts/lib/hostRepoRoot.mjs 의 hostRepoRoot(import.meta.url) 를 쓰거나 존재를 확인하라.\n${list}`);
 }
 
 // 남의 앱 OAuth 클라이언트 값(src/ai/oauth/clientConfig.ts)은 저장소에 없다. 패키징된 앱에는 node_modules 가 없으므로

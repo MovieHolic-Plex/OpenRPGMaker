@@ -8,6 +8,12 @@ export const STATE_SPECS = {
     op: "=",
     value: 7,
   }),
+  setStringVariable: nativeManifestEntry("state", {
+    kind: "setStringVariable",
+    stringVariableId: "str_contract",
+    op: "=",
+    value: "hello",
+  }),
   timer: nativeManifestEntry("state", { kind: "timer", action: "set", seconds: 30, timerId: "timer1" }),
   advanceTime: nativeManifestEntry("state", { kind: "advanceTime", minutes: 15 }),
   advanceCropGrowth: nativeManifestEntry("state", { kind: "advanceCropGrowth", days: 1 }),

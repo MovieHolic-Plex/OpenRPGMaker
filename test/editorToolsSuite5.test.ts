@@ -841,6 +841,34 @@ describe("threeAxisVerticalSlice", () => {
       expect(session.inventory.item_vslice_crop).toBeGreaterThanOrEqual(1);
     });
 
+    // 2026-11-30: encounterRate 0(랜덤 인카운터 끔)인데 기본 조우표 항목을 지어 넣었다.
+    it("make_hunting_ground with an explicit encounterRate 0 writes no encounter table", () => {
+      const ctx: ToolContext = { project: createBlankProject() };
+      const mapId = ctx.project.startMapId;
+      const troopId = ctx.project.database.troops[0]?.id;
+      if (!troopId) throw new Error("missing troop");
+      const result = runTool(ctx, "make_hunting_ground", { mapId, area: { x: 1, y: 1, w: 4, h: 4 }, troopId, maxAlive: 3, chase: false, encounterRate: 0 });
+      expect(result.ok).toBe(true);
+      const map = ctx.project.maps[mapId]!;
+      expect(map.fieldSpawns?.length).toBe(1);
+      expect(map.encounterRate ?? 0).toBe(0);
+      expect(map.encounterTable ?? []).toEqual([]);
+    });
+
+    it("make_hunting_ground with encounterRate 0 keeps and reports an existing encounter table", () => {
+      const ctx: ToolContext = { project: createBlankProject() };
+      const mapId = ctx.project.startMapId;
+      const troopId = ctx.project.database.troops[0]?.id;
+      if (!troopId) throw new Error("missing troop");
+      const existing = [{ troopId, weight: 2 }];
+      ctx.project.maps[mapId]!.encounterTable = structuredClone(existing);
+      const result = runTool(ctx, "make_hunting_ground", { mapId, area: { x: 1, y: 1, w: 4, h: 4 }, troopId, maxAlive: 3, chase: false, encounterRate: 0 });
+      expect(result.ok).toBe(true);
+      expect(ctx.project.maps[mapId]!.encounterTable).toEqual(existing);
+      expect((result.data as { encounterTable?: unknown }).encounterTable).toEqual(existing);
+      expect(result.summary).toContain("인카운터 1개");
+    });
+
     it("JRPG: hunting ground + encounter table + promotion tool path", () => {
       const ctx: ToolContext = { project: createBlankProject() };
       const mapId = ctx.project.startMapId;

@@ -11,6 +11,8 @@ import type { Command, EventPage, Project } from "@/project/types";
 import { jsonEqual } from "@/util/structuralJson";
 import { scopedPage, updateScopedPage } from "../core/helpers";
 import { PrimitiveError, STALE_COMMAND_LIST } from "../errors";
+import { expansionPrimitivesForKinds } from "../expansionCommands";
+import { expansionV3PrimitivesForKinds } from "../expansionCommandsV3";
 import type { PrimitiveContext, SmallTaskPrimitive } from "../types";
 import {
   dialogueDetail, dialogueFields, validateDialogueReferences, type DialogueCommand, type DialogueKind,
@@ -273,5 +275,9 @@ function editPrimitive(kind: DialogueKind, action: Action): SmallTaskPrimitive {
   };
 }
 
-export const PRIMITIVES: readonly SmallTaskPrimitive[] = (Object.keys(dialogueFields) as DialogueKind[])
-  .flatMap(kind => [editPrimitive(kind, "insert"), editPrimitive(kind, "update")]);
+export const PRIMITIVES: readonly SmallTaskPrimitive[] = [
+  ...(Object.keys(dialogueFields) as DialogueKind[])
+    .flatMap(kind => [editPrimitive(kind, "insert"), editPrimitive(kind, "update")]),
+  ...expansionPrimitivesForKinds(UNIT, ["inputText", "readDocument", "actionGauge", "speechBubble"]),
+  ...expansionV3PrimitivesForKinds(UNIT, ["toastNotification", "inspectHotspot", "combinationLock", "radialChoiceWheel"]),
+];

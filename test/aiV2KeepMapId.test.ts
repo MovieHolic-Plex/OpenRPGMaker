@@ -735,17 +735,19 @@ describe("aiV2ModernFacility", () => {
       program: (mapId: string) => (session.placeOf(mapId)?.result.state as { program?: string } | undefined)?.program,
     };
   }
+  // 실내 판(program)은 모델이 고른 spec.preset — 이름·테마 낱말로 고르지 않는다(2026-11-30). 판이 없으면 기본 아파트.
   it.each([
-    [{ name: "오래된 아파트", hints: { program: "" } }, "mc_old_apartment", "oa-corridor"],
-    [{ name: "Riverside Old Apartment" }, "mc_old_apartment", "oa-room-a"],
-    [{ name: "은하 아파트", theme: "낡은 아파트" }, "mc_old_apartment", "oa-stair"],
-    [{ name: "서울 만화 카페" }, "mc_manga_cafe", "mg-booths"],
-    [{ name: "별빛 치과" }, "mc_dental", "dn-xray"],
-    [{ name: "서울 버스 터미널" }, "mc_bus_terminal", "bs-hall"],
-    [{ name: "서울 아파트" }, "apartment", "living"],
-    [{ name: "온기 카페", theme: "오래된 아파트 근처" }, "cafe", "cafe"],
-    [{ name: "동네 편의점" }, "neighborhood-konbini", "konbini-stock"],
+    [{ name: "오래된 아파트", preset: "mc_old_apartment" }, "mc_old_apartment", "oa-corridor"],
+    [{ name: "Riverside Old Apartment", preset: "mc_old_apartment" }, "mc_old_apartment", "oa-room-a"],
+    [{ name: "서울 만화 카페", preset: "mc_manga_cafe" }, "mc_manga_cafe", "mg-booths"],
+    [{ name: "별빛 치과", preset: "mc_dental" }, "mc_dental", "dn-xray"],
+    [{ name: "서울 버스 터미널", preset: "mc_bus_terminal" }, "mc_bus_terminal", "bs-hall"],
+    [{ name: "온기 카페", theme: "오래된 아파트 근처", preset: "cafe" }, "cafe", "cafe"],
+    [{ name: "동네 편의점", preset: "konbini" }, "neighborhood-konbini", "konbini-stock"],
     [{ name: "오래된 아파트", hints: { program: "apartment" } }, "apartment", "living"],
+    // 이름이 가게를 말해도 판을 안 고르면 기본(아파트) — 낱말로 고르지 않는다.
+    [{ name: "서울 만화 카페" }, "apartment", "living"],
+    [{ name: "오래된 아파트", hints: { program: "" } }, "apartment", "living"],
   ] satisfies [Omit<PlaceSpec, "type" | "style">, string, string][])(
     "builds %o with its selected %s interior",
     async (spec, expectedProgram, room) => {
@@ -764,9 +766,12 @@ describe("aiV2ModernFacility", () => {
     const hints = { properties: { program: { type: "string" } } };
     expect(make.parameters).toMatchObject({ properties: { hints } });
     expect(edit.parameters).toMatchObject({ properties: { patch: { properties: { set: { properties: { hints } } } } } });
-    const mapId = await host.call("make_place", { type: "house", style: "jp-modern", name: "일본 원룸", hints: { program: "" } });
+    const mapId = await host.call("make_place", { type: "house", style: "jp-modern", name: "일본 원룸", preset: "apartment-1k", hints: { program: "" } });
     expect(host.ctx.project.maps[mapId]!.tilesetId).toBe("jp_city");
     expect(host.session.placeOf(mapId)?.result.state).toMatchObject({ args: { layout: { program: "apartment-1k" } } });
+    // 판을 안 고르면 이름(«원룸»)이 아니라 기본 집(house-1f)이다.
+    const plain = await host.call("make_place", { type: "house", style: "jp-modern", name: "일본 원룸 2", hints: { program: "" } });
+    expect(host.session.placeOf(plain)?.result.state).toMatchObject({ args: { layout: { program: "house-1f" } } });
   });
   it("keeps the actual program of a pre-change saved place on an unrelated edit", async () => {
     const source = turn();

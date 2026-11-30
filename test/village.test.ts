@@ -287,7 +287,8 @@ describe("beodeulVillageKinds", () => {
       expect(desert.json.buildings).toBe(first.json.buildings); // 건물은 어느 테마의 마을에서나 청할 수 있다
     }, 120_000);
 
-    it("uses a registered village name on the public make_place path before choosing the land", async () => {
+    // 2026-11-30: 마을 이름(«Lighthouse Cape»)으로 종류를 고르지 않는다 — 모델이 고른 hints.kind 가 땅을 고르기 전에 쓰인다.
+    it("uses the chosen village kind on the public make_place path before choosing the land", async () => {
       const p = fresh();
       const key = '["project","jrpg-village-1"]';
       const ctx = { project: p, currentMapId: p.startMapId, assistantRun: true, lookKey: key };
@@ -296,7 +297,7 @@ describe("beodeulVillageKinds", () => {
       const session = new V2Session();
       const make = createV2Tools(env, session).find((tool) => tool.name === "make_place")!;
       const call = async (id: string) => {
-        const response = await make.execute(id, { type: "village", name: "Lighthouse Cape", hints: { kind: "" } });
+        const response = await make.execute(id, { type: "village", name: "Lighthouse Cape", hints: { kind: "lighthouse-cape" } });
         return JSON.parse(response.content.find((part) => part.type === "text")!.text) as { ok: boolean; notFailure?: boolean; terrain?: string; mapIds?: string[]; summary: string };
       };
       const preview = await call("preview");
@@ -319,13 +320,16 @@ describe("beodeulVillageKinds", () => {
       expect(localizeNewPlace({ type: "village", name: "Lighthouse Cape", style: "kr-modern" }).hints?.kind).toBeUndefined();
     });
 
-    it("keeps an explicit kind and site, with a varied default for a general coastal name", () => {
+    it("keeps an explicit kind and site, and never picks a kind from the name", () => {
       const coastal = { type: "village", name: "별빛 바닷가 마을", theme: "coast" } as const;
       expect(namedVillageSpec(coastal)).toBeUndefined();
       const pinned = { ...coastal, name: "등대 곶", hints: { kind: "shipwrights", water: "none" } } as const;
       expect(namedVillageSpec(pinned)).toBe(pinned);
-      const named = namedVillageSpec({ ...coastal, name: "등대 곶" });
-      expect(named?.hints?.kind).toBe("lighthouse-cape");
+      // 이름(«등대 곶»)으로는 종류를 고르지 않는다 — 고른 kind 만 쓴다(바다 종류면 테마가 비었을 때 바닷가로).
+      expect(namedVillageSpec({ ...coastal, name: "등대 곶" })).toBeUndefined();
+      const chosen = namedVillageSpec({ type: "village", name: "등대 곶", hints: { kind: "lighthouse-cape" } });
+      expect(chosen?.hints?.kind).toBe("lighthouse-cape");
+      expect(chosen?.theme).toBe("coast");
     });
   });
 });

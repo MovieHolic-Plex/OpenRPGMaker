@@ -37,6 +37,9 @@ const BUSY_SELECTOR = [
   "[data-testid='dialogue-log']",
   "[data-testid='dialogue-backlog']",
   ".name-entry-overlay",
+  ".oprn-exp-modal-backdrop",
+  ".oprn-exp-gauge-card",
+  ".oprn-exp3-scroll-overlay",
 ].join(", ");
 
 function isBackdrop(target: EventTarget | null): boolean {

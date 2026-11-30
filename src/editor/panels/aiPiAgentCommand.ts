@@ -49,6 +49,7 @@ import {
   markTeamBoardDiscarded,
   markTeamBoardDone,
   markTeamBoardFailed,
+  teamBoardFailureReason,
   markTeamBoardReview,
   reduceTeamBoard,
   type TeamBoardState,
@@ -58,13 +59,15 @@ import { createPiGhostBridge, scopePiGhostEvent } from "./aiPiGhostBridge";
 import { loadAiConfig, reportTransportHealth } from "@/ai/llmClient";
 import { isQuotaOrRateLimitError, quotaFailureCopy, quotaStatusLine } from "@/ai/providerQuota";
 import { getOhMyPiProvider, parseOhMyPiProvider } from "@/ai/ohMyPiProviders";
-import { mapRunScope, independentMapRunRoots, settleMapRuns } from "@/ai/piAgent/mapRunLocks.mjs";
+import { acquireWhenFree, mapRunScope, independentMapRunRoots, settleMapRuns } from "@/ai/piAgent/mapRunLocks.mjs";
 import { findRegionWriteViolation } from "@/ai/piAgent/regionWriteGuard";
 import { editorAiMapRuns } from "@/ai/piAgent/editorMapRunLocks";
 import { aiProjectRunKey } from "@/editor/aiMapRunOwnership";
 import { composePiTask } from "@/ai/piAgent/executionRoute";
 import { isAssistantV2Enabled } from "@/ai/v2/shared/switch";
 import { buildPiRunRequest, buildUltrabrainPlanRequest, needsUltrabrainPlanTurn, prefersCallerThinking, withUltrabrainPlan } from "@/ai/piAgent/plainTurn";
+import { primeSharedEntryDigests } from "@/project/persistence/core/contentDigest";
+import { yieldToTask } from "@/util/yieldToTask";
 import { applyProposedProject, captureApplyAuthority } from "@/editor/tools/applyChangesetToStore";
 import { mapLossConfirmRequest } from "@/ai/mapDestructionConfirm";
 import { requestAssistantDecision } from "./aiDecisionPrompt";
@@ -368,17 +371,23 @@ export async function runPiCommand(
   if (!command.goalMode && command.mode !== "team" && !options.polish && isAssistantV2Enabled()) options = { ...options, assistantVersion: "v2", skipPlanTurn: true };
   const projectKey = aiProjectRunKey();
   const lockRegion = command.mode !== "team" && command.region ? command.region : null;
-  editorAiMapRuns.refreshBundles(projectKey, store.getCurrent());
-  const claim = editorAiMapRuns.acquire(projectKey, mapRunScope({
-    mode: command.mode, mapIds: command.mapIds, project: store.getCurrent(), scopeStrict: command.scopedByUser === true,
-    ...(lockRegion ? { region: lockRegion } : {}),
-  }), "Pi", [], lockRegion);
-  if (!claim.ok) {
+  const attempt = () => {
+    editorAiMapRuns.refreshBundles(projectKey, store.getCurrent());
+    return editorAiMapRuns.acquire(projectKey, mapRunScope({
+      mode: command.mode, mapIds: command.mapIds, project: store.getCurrent(), scopeStrict: command.scopedByUser === true,
+      ...(lockRegion ? { region: lockRegion } : {}),
+    }), "Pi", [], lockRegion);
+  };
+  // 대기열(맵 하나 키)과 잠금(하위 트리·프로젝트 전체)의 범위가 달라 대기열을 통과해도 여기서 막힐 수 있다 — 버리지 않고 기다린다.
+  // 비어 있으면 바로 잡는다 — 이미 끊긴 신호도 실행 본문이 「중단」 결과를 게시하게 둔다. 기다림만 신호로 끊는다.
+  const first = attempt();
+  const claim = first.ok ? first : await acquireWhenFree(editorAiMapRuns, attempt, surface.signal ?? null, () => {
+    surface.setStatus("앞 작업 끝나는 중…");
     surface.appendBubble("system", lockRegion
-      ? "겹치는 영역의 조수 작업이 이미 진행 중이에요. 앞선 작업이 끝난 뒤 다시 요청해 주세요."
-      : "같은 맵의 조수 작업이 이미 진행 중이에요. 앞선 작업이 끝난 뒤 다시 요청해 주세요.");
-    return false;
-  }
+      ? "겹치는 영역에서 앞선 조수 작업이 진행 중이에요. 끝나면 이어서 시작합니다."
+      : "이 맵을 함께 다루는 앞선 조수 작업이 진행 중이에요. 끝나면 이어서 시작합니다.");
+  });
+  if (!claim) return false;
   if (surface.signal) editorAiMapRuns.bindSignal(surface.signal, claim.release);
   try { return await runOwnedPiCommand(command, surface, options, projectKey); }
   finally { claim.release(); }
@@ -429,6 +438,23 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
   // 부팅 정규화를 첫 화면 뒤로 미뤘으면(새 빌드 첫 실행) 끝난 문서를 기준으로 잡는다 — 정규화 전 기준은 곧 낡은 기준이 된다.
   // 중단은 여기서 던지지 않는다 — 아래 실행 경로가 중단을 「cancelled」 결과로 보고한다(던지면 결과 4축이 비어 남는다).
   await store.whenBootNormalized();
+  // 적용 권위 요약(아래 captureApplyAuthority)은 처음 한 번 타일셋·업로드 자산 항목 전부(새 프로젝트 기본 자료만 7천만 자)를 훑는다.
+  // 그 항목들은 제자리에서 고치지 않는 공유 항목이라 하나씩 양보하며 미리 요약해 믿어 둔다 — 그러면 아래 동기 요약은 맵·DB 만 센다.
+  // 왜(2026-11-30 실측, 91MB 프로젝트): 첫 전송 직후 이 요약 하나가 메인 스레드를 약 1.5s 세웠다(조수에게 지시하면 에디터가 멈춤).
+  // 중단돼도 끝까지 미리 한다(양보하며) — 여기서 멈추면 아래 동기 요약이 남은 항목을 한 덩어리로 다시 센다. 중단 결과는 아래 실행 경로가 낸다.
+  const primedIdentity = store.getProjectIdentity().id;
+  // 미리 하는 사이 항목이 늘었으면(큰 업로드 등) 새 문서로 한 번 더 — 믿은 항목은 그대로 지나 싸다. 몇 번이면 충분하다.
+  for (let round = 0; round < 3; round += 1) {
+    const primed = store.getCurrent();
+    await primeSharedEntryDigests(primed, yieldToTask);
+    if (store.getCurrent() === primed) break;
+  }
+  // 미리 하기는 큰 프로젝트에서 수 초 양보한다 — 그 사이 다른 프로젝트를 열었으면 이 실행의 기준을 새 프로젝트로 잡지 않는다.
+  // 런타임 정체성 id 로 본다(실행 키는 저장소 준비 전후로 모양이 바뀐다 — 같은 프로젝트를 «바뀜» 으로 보면 안 된다).
+  if (store.getProjectIdentity().id !== primedIdentity) {
+    surface.appendBubble("system", "준비하는 사이 다른 프로젝트가 열려서 이 지시는 시작하지 않았어요.");
+    return false;
+  }
   const base = store.getCurrent();
   const { base: proposalBase, baseline } = captureApplyAuthority(base);
   const config = loadAiConfig();
@@ -608,7 +634,7 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
   if (!background) setTeamReviewActions(null);
   surface.appendCard(board.root);
   const sync = (): void => {
-    if (boardState.trace) boardState = { ...boardState, trace: activityPhase(boardState.trace, boardState.phase) };
+    if (boardState.trace) boardState = { ...boardState, trace: activityPhase(boardState.trace, boardState.phase, Date.now(), teamBoardFailureReason(boardState)) };
     board.update(boardState);
     surface.onActivity?.(boardState);
     if (!background) publishTeamActivity(boardState);
@@ -1052,9 +1078,7 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
         undoneSteps ? "직전 변경을 되돌렸습니다." : options.planOnly ? "계획만 세웠습니다." : answer ? "답변했습니다 — 프로젝트는 그대로입니다." : "바뀐 것이 없습니다.",
       );
     const failed = boardState.phase === "실패";
-    const failureReason = failed ? boardState.error
-      || boardState.agents.filter(agent => agent.state === "실패").map(agent => `${agent.roleLabel}: ${agent.summary || agent.lastLine}`).join("\n")
-      || "작업을 끝내지 못했어요." : undefined;
+    const failureReason = failed ? teamBoardFailureReason(boardState) || "작업을 끝내지 못했어요." : undefined;
     const caption = failed
       ? droppedEverything ? spillReason : "작업을 끝내지 못했어요. 프로젝트는 바꾸지 않았어요."
       : undoneSteps ? "직전 변경을 되돌렸어요."

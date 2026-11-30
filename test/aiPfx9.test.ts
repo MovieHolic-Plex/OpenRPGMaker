@@ -193,6 +193,19 @@ describe("aiV2LayRefusals", () => {
       expect(next.verb).toBe("make_place");
       expect(next.args.name).toBe("동쪽 들판");
     });
+
+    // 2026-11-30: 거절된 칩 이름(「여관 안주인 아주머니」)으로 다시 찾으라 해 같은 칩이 1순위로 돌아왔다.
+    it("칩 관문 거절 뒤에는 모델이 원한 role·graphic.query 로 찾게 한다", () => {
+      const refusal = "'place_npc' 실행 실패: 캐릭터 그림 선택을 되돌렸습니다: maps/m/events/e/pages/p/graphic의 실제 칩은 「여관 안주인 아주머니」(charset:x:1)입니다.";
+      const withGraphics = new Set([...verbs, "list_npc_graphics"]);
+      expect(nextAfterFailure("place_npc", { role: "행상인", graphic: { query: "merchant" } }, refusal, project, withGraphics)!.args).toEqual({ query: "행상인" });
+      expect(nextAfterFailure("place_npc", { graphic: { query: "merchant" } }, refusal, project, withGraphics)!.args).toEqual({ query: "merchant" });
+      expect(nextAfterFailure("place_npc", {}, refusal, project, withGraphics)!.args).toEqual({ query: "여관 안주인 아주머니" });
+      // 그림 목록이 모르는 역할 낱말이면 생김새(graphic.query)로 찾는다 — 빈 목록을 돌려주는 검색을 시키지 않는다.
+      expect(nextAfterFailure("place_npc", { role: "xyzzy", graphic: { query: "merchant" } }, refusal, project, withGraphics)!.args).toEqual({ query: "merchant" });
+      // 다 맞는 칸이 없어도 목록이 부분 맞춤으로 보여 줄 생김새가 있으면 그 말로 — 거절된 칩 이름은 마지막이다.
+      expect(nextAfterFailure("place_npc", { role: "xyzzy", graphic: { query: "하얀 드레스 여자 유령" } }, refusal, project, withGraphics)!.args).toEqual({ query: "하얀 드레스 여자 유령" });
+    });
   });
   describe("깔기 요청의 도구 층 — 거절이 다음 길을 막지 않는다", () => {
     it("없는 기물 하나로는 거절하지 않고(그 조각만 빼고 깔고 알린다), 같은 방을 빈 mapId 로 다시 보내면 그 맵에서 다시 짓는다", async () => {

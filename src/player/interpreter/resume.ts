@@ -128,6 +128,46 @@ export function advanceResume(
       changeActorName(state.session, command.actorId, clampName(value, command.maxLength));
     }
     frame.pc += 1;
+  } else if (pending === "inputText") {
+    const command = frame.commands[frame.pc];
+    if (command?.kind === "inputText") {
+      const cancelled = value === undefined;
+      if (command.cancelSwitchId) {
+        state.session.switches[command.cancelSwitchId] = cancelled;
+      }
+      if (!cancelled && command.stringVariableId) {
+        state.session.stringVariables ??= {};
+        const maxLen = Math.max(1, Math.min(64, Math.trunc(command.maxLength ?? 16)));
+        state.session.stringVariables[command.stringVariableId] = String(value ?? "").slice(0, maxLen);
+      }
+    }
+    frame.pc += 1;
+  } else if (pending === "actionGauge") {
+    const command = frame.commands[frame.pc];
+    if (command?.kind === "actionGauge" && command.resultSwitchId) {
+      state.session.switches[command.resultSwitchId] = value !== false;
+    }
+    frame.pc += 1;
+  } else if (pending === "readDocument") {
+    frame.pc += 1;
+  } else if (pending === "inspectHotspot") {
+    const command = frame.commands[frame.pc];
+    if (command?.kind === "inspectHotspot" && command.completedSwitchId) {
+      state.session.switches[command.completedSwitchId] = value === true;
+    }
+    frame.pc += 1;
+  } else if (pending === "combinationLock") {
+    const command = frame.commands[frame.pc];
+    if (command?.kind === "combinationLock" && command.successSwitchId) {
+      state.session.switches[command.successSwitchId] = value === true;
+    }
+    frame.pc += 1;
+  } else if (pending === "radialChoiceWheel") {
+    const command = frame.commands[frame.pc];
+    if (command?.kind === "radialChoiceWheel" && command.variableId) {
+      state.session.variables[command.variableId] = typeof value === "number" ? Math.trunc(value) : 0;
+    }
+    frame.pc += 1;
   } else if (pending === "timedChoice" || pending === "quickTimeEvent" || pending === "teleportMenu") {
     // 명작 공백 #1·#24: 결과(숫자)를 m2 명령의 resultVariableId/resultSwitchId 에 쓴다.
     const command = frame.commands[frame.pc];

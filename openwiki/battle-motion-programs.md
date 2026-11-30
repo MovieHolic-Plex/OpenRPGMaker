@@ -60,16 +60,12 @@ flow는 단조 Hermite 접선으로 접촉을 통과할 때의 속도를 연결�
 스킬의 「전투 규칙」에서 실제 기믹을 고르고, 연출 선택으로 해당 안무를 붙인다.
 미리보기의 명중/빗나감/조건 불충족 선택은 표시만 바꾸고 프로젝트 규칙을 실행하지 않는다.
 
-## 확인 근거
+## 검증 스크립트
 
-- `verify-shots/battle-motion/rules-audit.json`: 브라우저에서 실제 엔진 32종 × 명중/빗나감, 저장 재로드, 반격·흡수 속성 일치/불일치·3갈래 방출·표식 요구·기폭/회피·지원 지속/해제·처치 환급·엄호 분기.
-- `verify-shots/battle-motion/multihit/SUMMARY.md`: 다단 접촉 수 보정 뒤 10종 재녹화. 기본 timeline의 `hitCount`를 이동 손잡이가 읽어 반복 FX의 접촉을 별도 시각으로 만든다.
-- `verify-shots/battle-motion/player-final/SUMMARY.md`: `player.html` 출하 shim 경로 32종 녹화. 조건에 따라 준비/취소 장면도 포함한다.
-- `verify-shots/battle-motion/swap/SUMMARY.md`: 활성 2자리+예비 배우가 있는 실제 교대 녹화.
-- `verify-shots/battle-motion/editor-audit.json`: 실제 편집기 공용 복제, 숫자/직접 경로 편집, JSON 정규화 재로드, AI 도구 수정.
-- `verify-shots/battle-motion/SUMMARY.md`: 전체 확인 범위·결과와 한계, 실제 플레이어 GIF 축소 사본.
-- 이 작업은 엔진/편집기/공용 번들 코드다. QA 사본과 freshProject는 정본 저장 근거가 아니다. 사용자 SQLite 프로젝트를 수정하지 않았다.
-- gates/vitest/전체 typecheck는 세션 hard rule에 따라 실행하지 않았다. 해당 변경 진입점의 번들 컴파일과 브라우저 확인만 했다.
+- `node scripts/qa/runtime/battle-motion-adversarial.mjs`: 32종 × 명중/빗나감 × 1/3/16 접촉에서 좌우 반전, 접촉 전 대상 정지, 접촉 높이, 종료 위치, 정규화 후 경로 보존을 확인한다.
+- `node scripts/qa/runtime/retro2003-skills-gif.mjs --set motion --fps 20 --impact-audit`: 실제 `player.html` 고속 연속 캡처 및 히트스톱(`retroChoreographyId`) 관측.
+- `node scripts/qa/runtime/battle-motion-clock-review.mjs`: 4회 정지/재개, 메인 스레드 지연, 양쪽 배우 시각, 자세 콜백, 종료 정리 확인.
+- `node scripts/qa/runtime/battle-motion-outcomes.mjs` · `battle-motion-outcomes-editor.mjs`: 32종 × 사람/몬스터 취소·미명중·후속 취소·혼합 결과 및 자료집 세 결과 화면 확인.
 
 ## 동작의 적대적 검토 (2026-10-02)
 
@@ -84,7 +80,7 @@ flow는 단조 Hermite 접선으로 접촉을 통과할 때의 속도를 연결�
 - 파생 자리 `midpoint/aboveHome/behind/exit/caught/knockback/throwMidpoint`는 실제 홈·대상의 방향으로 계산한다. 뒤잡기, 관통, 귀환 투사체, 던지기에 고정 왼쪽 좌표를 쓰지 않는다. 경로 펼치기/정규화/UI/AI 도구가 같은 자리 이름을 지원한다.
 - 최대 16회 연타를 펼쳐도 48지점 제한 안에서 복귀를 유지한다. 중간 연타는 strike→windup, 마지막 타격에 follow를 둔다.
 
-전용 검토: `node scripts/qa/runtime/battle-motion-adversarial.mjs`. 32종 × 명중/빗나감 × 1/3/16 접촉에서 좌우 반전, 접촉 전 대상 정지, 접촉 높이, 종료 위치, 정규화 후 경로 보존을 확인한다. 결과는 `verify-shots/battle-motion/adversarial/trajectory-review.json`. 샘플 수는 시각적 완성도 점수가 아니다.
+전용 검토: `node scripts/qa/runtime/battle-motion-adversarial.mjs`(32종 × 명중/빗나감 × 1/3/16 접촉 검증). 샘플 수는 시각적 완성도 점수가 아니다.
 실제 플레이어의 고속 연속 캡처는 `retro2003-skills-gif.mjs --set motion --fps 20 --impact-audit`를 사용한다.
 공용 스킬은 스킬 id와 연출 id가 다르므로 히트스톱 관측은 `retroChoreographyId`도 대조한다.
 
@@ -111,4 +107,4 @@ flow는 단조 Hermite 접선으로 접촉을 통과할 때의 속도를 연결�
 - 강화/준비 스킬의 미리보기에는 명중 대신 `발동`을 표시하고 의미 없는 `빗나감` 선택을 끈다. 준비 사건은 대상 피해 반응을 만들지 않는다.
 - 결과를 고르면 재생을 멈추고 대표 순간을 즉시 표시한다. 이후 재생 버튼을 누르면 처음부터 재생한다.
 
-확인: `scripts/qa/runtime/battle-motion-outcomes.mjs` (32종 × 사람/몬스터, 취소 전체 구간 제자리·미명중 FX 없음·후속 취소·혼합 결과), `battle-motion-outcomes-editor.mjs` (실제 자료집의 세 결과 화면), `verify-shots/battle-motion/outcomes/`. gates/vitest/전체 typecheck는 실행하지 않았다.
+확인: `scripts/qa/runtime/battle-motion-outcomes.mjs` (32종 × 사람/몬스터, 취소 전체 구간 제자리·미명중 FX 없음·후속 취소·혼합 결과), `battle-motion-outcomes-editor.mjs` (실제 자료집의 세 결과 화면).

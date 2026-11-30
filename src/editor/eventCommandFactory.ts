@@ -127,6 +127,125 @@ export function newCommand(kind: Command["kind"]): Command {
       return { kind: "showAnimation", target: "player", animationId: "anim_hit", wait: false };
     case "showEmote":
       return { kind: "showEmote", target: { eventId: "" }, emote: "heart" };
+    case "floatingText":
+      return { kind: "floatingText", text: "+1 약초", target: { eventId: "" }, tone: "reward", durationMs: 1200, wait: false };
+    case "setStringVariable":
+      return { kind: "setStringVariable", stringVariableId: "str_var_1", op: "=", value: "암호정답" };
+    case "inputText":
+      return { kind: "inputText", stringVariableId: "str_var_1", prompt: "암호를 입력하세요", placeholder: "최대 16자", maxLength: 16, allowCancel: true };
+    case "readDocument":
+      return {
+        kind: "readDocument",
+        title: "낡은 일지",
+        subtitle: "책상 서랍에서 발견",
+        style: "parchment",
+        pages: ["첫 번째 장의 기록이 희미하게 남아 있다."],
+      };
+    case "actionGauge":
+      return { kind: "actionGauge", label: "약초 채집 중...", style: "gather", durationMs: 1500, allowCancel: true };
+    case "locationBanner":
+      return { kind: "locationBanner", eyebrow: "제1장", title: "안개 낀 버들항", subtitle: "잊힌 종소리가 울리는 포구", theme: "classic", durationMs: 2400, wait: false };
+    case "speechBubble":
+      return { kind: "speechBubble", text: "거기 누구냐!", target: { eventId: "" }, mood: "normal", durationMs: 1800, wait: false };
+    case "pushPullObject":
+      return { kind: "pushPullObject", mode: "push", direction: "fromPlayer", steps: 1, speed: 3, passabilityCheck: true, wait: true };
+    case "impactFrame":
+      return { kind: "impactFrame", preset: "hit", flashColor: "white", hitstopMs: 110, shakeIntensity: 6, durationMs: 320, wait: true };
+    case "inspectHotspot":
+      return {
+        kind: "inspectHotspot",
+        title: "현장 조사",
+        subtitle: "수상한 흔적을 클릭해 단서를 확인하세요",
+        hotspots: [
+          { label: "책상 서랍", x: 32, y: 48, clueText: "오래된 황동 열쇠 자국이 남아 있다." },
+          { label: "벽면 초상화", x: 68, y: 36, clueText: "액자 뒤편에 금고 번호 힌트가 적혀 있다." },
+        ],
+        allowCancel: true,
+      };
+    case "combinationLock":
+      return {
+        kind: "combinationLock",
+        prompt: "금고 다이얼을 맞춰 잠금을 해제하세요",
+        mode: "digits",
+        answer: "739",
+        allowCancel: true,
+      };
+    case "characterLeap":
+      return {
+        kind: "characterLeap",
+        target: "player",
+        dx: 2,
+        dy: 0,
+        heightPx: 22,
+        durationMs: 380,
+        passabilityCheck: true,
+        dustEffect: true,
+        wait: true,
+      };
+    case "throwProjectile":
+      return {
+        kind: "throwProjectile",
+        from: { eventId: "" },
+        to: "player",
+        style: "arrow",
+        arcHeightPx: 18,
+        durationMs: 360,
+        wait: true,
+      };
+    case "toastNotification":
+      return {
+        kind: "toastNotification",
+        title: "새 단서를 획득했습니다!",
+        subtitle: "수첩에 기록되었습니다",
+        tone: "item",
+        durationMs: 2200,
+      };
+    case "bossIntroCard":
+      return {
+        kind: "bossIntroCard",
+        epithet: "심연의 파수꾼",
+        title: "크라켄 로드",
+        subtitle: "북쪽 등대 지하 해구",
+        theme: "boss",
+        durationMs: 2400,
+        wait: true,
+      };
+    case "radialChoiceWheel":
+      return {
+        kind: "radialChoiceWheel",
+        prompt: "어떤 행동을 취할까요?",
+        upLabel: "자세히 살피기",
+        rightLabel: "힘껏 밀어보기",
+        downLabel: "아이템 사용",
+        leftLabel: "물러서기",
+        variableId: "",
+        allowCancel: true,
+      };
+    case "scrollingText":
+      return {
+        kind: "scrollingText",
+        heading: "제 1 장을 마치며",
+        body: "안개 낀 항구를 뒤로하고,\n일행은 북쪽 등대의 불빛을 향해 걸음을 옮겼다.",
+        backdrop: "dim",
+        speedPxPerSec: 36,
+        skippable: true,
+      };
+    case "visionCone":
+      return {
+        kind: "visionCone",
+        mode: "enable",
+        rangeTiles: 4,
+        angleDeg: 70,
+        color: "amber",
+      };
+    case "crisisCountdown":
+      return {
+        kind: "crisisCountdown",
+        mode: "start",
+        label: "신전 붕괴까지",
+        durationSec: 45,
+        style: "danger",
+      };
     case "showPicture":
       return { kind: "showPicture", pictureId: "pic1", resourceId: "tex_tiles_default", x: 0, y: 0 };
     case "erasePicture":

@@ -13,13 +13,13 @@ export type FastForwardStep = Exclude<StepResult, { kind: "done" }>;
 export type FastForwardAction = "skip" | "apply" | "stop" | "place";
 
 const STOP_KINDS: ReadonlySet<string> = new Set([
-  "choices", "inputNumber", "enterHeroName", "inputWait", "presentItem", "craftShop", "planSchedule", "timedChoice", "quickTimeEvent",
+  "choices", "inputNumber", "inputText", "readDocument", "actionGauge", "inspectHotspot", "combinationLock", "radialChoiceWheel", "enterHeroName", "inputWait", "presentItem", "craftShop", "planSchedule", "timedChoice", "quickTimeEvent",
   "teleportMenu", "shop", "inn", "openChest", "openSaveMenu", "openLoadMenu", "openMenuScreen",
   "battleProcessing", "tacticsBattle", "sleepUntilMorning", "gameOver", "returnToTitle",
 ]);
 
 const SKIP_KINDS: ReadonlySet<string> = new Set([
-  "text", "wait", "cameraControl", "flashScreen", "shakeScreen", "particleEffect", "showEmote", "showAnimation",
+  "text", "wait", "cameraControl", "flashScreen", "shakeScreen", "particleEffect", "showEmote", "floatingText", "locationBanner", "speechBubble", "impactFrame", "toastNotification", "bossIntroCard", "scrollingText", "showAnimation",
   "playMovie", "scrollMap", "waitForAllMovement", "liftRide",
   // 테스트 플레이 「한 단계」 멈춤 — 컷신 건너뛰기는 멈춤을 풀고 지나간다.
   "debugStep",

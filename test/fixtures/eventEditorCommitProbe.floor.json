@@ -27,6 +27,38 @@
   "probeCount": 4,
   "commitCount": 2
  },
+ "inputText": {
+  "probeCount": 7,
+  "commitCount": 7
+ },
+ "readDocument": {
+  "probeCount": 4,
+  "commitCount": 4
+ },
+ "actionGauge": {
+  "probeCount": 5,
+  "commitCount": 5
+ },
+ "speechBubble": {
+  "probeCount": 8,
+  "commitCount": 8
+ },
+ "inspectHotspot": {
+  "probeCount": 5,
+  "commitCount": 5
+ },
+ "combinationLock": {
+  "probeCount": 5,
+  "commitCount": 5
+ },
+ "radialChoiceWheel": {
+  "probeCount": 7,
+  "commitCount": 7
+ },
+ "toastNotification": {
+  "probeCount": 6,
+  "commitCount": 6
+ },
  "label": {
   "probeCount": 1,
   "commitCount": 1
@@ -50,6 +82,10 @@
  "setVariable": {
   "probeCount": 5,
   "commitCount": 5
+ },
+ "setStringVariable": {
+  "probeCount": 3,
+  "commitCount": 3
  },
  "timer": {
   "probeCount": 3,
@@ -78,6 +114,22 @@
  "moveEvent": {
   "probeCount": 12,
   "commitCount": 4
+ },
+ "pushPullObject": {
+  "probeCount": 12,
+  "commitCount": 12
+ },
+ "characterLeap": {
+  "probeCount": 8,
+  "commitCount": 8
+ },
+ "throwProjectile": {
+  "probeCount": 11,
+  "commitCount": 11
+ },
+ "visionCone": {
+  "probeCount": 6,
+  "commitCount": 6
  },
  "setEventGraphicPattern": {
   "probeCount": 9,
@@ -218,6 +270,30 @@
  "showAnimation": {
   "probeCount": 6,
   "commitCount": 6
+ },
+ "floatingText": {
+  "probeCount": 8,
+  "commitCount": 8
+ },
+ "locationBanner": {
+  "probeCount": 6,
+  "commitCount": 6
+ },
+ "impactFrame": {
+  "probeCount": 6,
+  "commitCount": 6
+ },
+ "bossIntroCard": {
+  "probeCount": 6,
+  "commitCount": 6
+ },
+ "scrollingText": {
+  "probeCount": 5,
+  "commitCount": 5
+ },
+ "crisisCountdown": {
+  "probeCount": 5,
+  "commitCount": 5
  },
  "showPicture": {
   "probeCount": 8,

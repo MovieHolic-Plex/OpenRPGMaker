@@ -10,7 +10,7 @@
 | 기본 그림·소리 | `ASSET-LICENSE.md` (OPRN 게임 사용) | 게임 안 자유, 소재 단독 재배포 금지. 스토어 `OPRN-GAME`과 같은 문서 |
 | 이름·로고 | `TRADEMARKS.md` | 어떤 라이선스에도 안 들어간다 |
 | 기여 | `CLA.md` | 재라이선스·승계 가능한 허락. 엑시트 실사 대비 |
-| 스토어에 올린 콘텐츠(UGC) | 스토어 이용약관 `https://store.openrpgmaker.com/terms` (원문: 스토어 저장소 `src/web/i18n.ts` `DOCS.terms`, ko·en·ja·zh) | 에셋·게임을 올릴 때의 조건. 올린 사람이 권리를 가지고 운영에 필요한 범위만 허락한다. **OPRN PLAY 는 무료 · 비영리 게임만 싣는다**(아래) |
+| 스토어에 올린 콘텐츠(UGC) | 스토어 이용약관 `https://store.openrpgmaker.com/terms` (원문: 스토어 저장소 src/web/i18n.ts `DOCS.terms`, ko·en·ja·zh) | 에셋·게임을 올릴 때의 조건. 올린 사람이 권리를 가지고 운영에 필요한 범위만 허락한다. **OPRN PLAY 는 무료 · 비영리 게임만 싣는다**(아래) |
 
 ## 만든 게임과 OPRN PLAY (2026-11-15)
 
@@ -20,7 +20,7 @@
   이것은 스토어 이용 조건이지 라이선스 제한이 아니다 — 에디터와 내보낸 게임의 라이선스는 바뀌지 않았다.
 - 문서·화면에서 OPRN PLAY 를 말할 때는 사실만 적는다: 「무료 · 비영리 창작 게임」. 법적 지위를 말하는 표현은 쓰지 않는다.
 - 규칙을 지키는 곳은 스토어 서버다(게임 공개 선언·돈 주소 거절·운영자 확인). 에디터 쪽은 `openwiki/asset-store.md` 「비영리 전용 · 게임 공개 선언」.
-- 옛 초안 `docs/legal/ugc-terms-draft.md` 는 2026-10-09 저장소 정리(#2394) 때 지웠다. 그 조항(소유·운영에 필요한 이용 허락·승계·신고와 처리·AI 생성물·보증)은
+- 옛 초안(docs/legal/ugc-terms-draft.md)은 2026-10-09 저장소 정리(#2394) 때 지웠다. 그 조항(소유·운영에 필요한 이용 허락·승계·신고와 처리·AI 생성물·보증)은
   스토어 이용약관에 들어가 있다. 약관 문구를 고치는 곳은 스토어 저장소다.
 
 ## 코드 경계 (에이전트가 지킬 것)
@@ -28,7 +28,7 @@
 - **런타임 MIT 고지는 빌드가 붙인다.** `scripts/lib/runtimeLicenseBanner.mjs`가 `vite.player.config.ts`·`vite.standalone.config.ts`
   산출 JS 청크마다 `LICENSE-RUNTIME.md`의 MIT 전문을 `/*! … */`로 붙인다(압축 뒤 `generateBundle`). 문구를 플러그인에 다시 적지 말 것.
   런타임에 실리는 외부 패키지는 Phaser(MIT) 하나다. 같은 플러그인이 플레이어 빌드의 `phaser.min` 자산과, Phaser 를 묶는
-  단일 HTML 빌드 청크에 Phaser 고지(`node_modules/phaser/LICENSE.md`)를 붙인다. 외부 패키지가 늘면 여기에 고지를 더한다.
+  단일 HTML 빌드 청크에 Phaser 고지(node_modules/phaser/LICENSE.md)를 붙인다. 외부 패키지가 늘면 여기에 고지를 더한다.
   vendor 로 들인 pixelfx(MIT, `src/vendor/pixelfx`)도 런타임에 실린다 — 같은 플러그인이 그 모듈을 담은 청크마다 `src/vendor/pixelfx/LICENSE` 전문을 붙인다(2026-10-31, `openwiki/pixelfx-effects.md`). 원본 갤러리 글꼴은 MIT 가 아니라 들이지 않는다.
 - **내보낸 게임에 실리는 것은 전부 MIT로 공개되는 셈이다.** 플레이어 import 그래프(`src/player/exportEntry.ts`에서 시작)에
   에디터·하네스·프롬프트 코드를 끌어들이지 말 것. 실측(2026-10-07): `src/project/gameDesignBrief.ts`가
@@ -57,7 +57,7 @@
 Antigravity 데스크톱 앱의 client id·secret 과 Codex CLI 의 client id 는 **저장소에 적지 않는다**(2026-10-08 결정 — 공개 저장소에 남의 앱 자격을 올리지 않는다).
 `src/ai/oauth/clientConfig.ts` 의 `oauthClient()` 가 환경변수(`OPRN_ANTIGRAVITY_CLIENT_ID`·`OPRN_ANTIGRAVITY_CLIENT_SECRET`·`OPRN_CODEX_CLIENT_ID`) →
 `configureOAuthClients()` 로 넣은 값 → 빌드 주입 `__OPRN_OAUTH_CLIENTS__` 순으로 읽는다.
-Node 진입점(`scripts/lib/aiAuthRuntime.ts`, `scripts/verify-ported-oauth-live.mts`)은 설치된 `@oh-my-pi/pi-ai` 소스에서 읽어 넣고
+Node 진입점(`scripts/lib/aiAuthRuntime.ts`, `scripts/verify-ported-oauth-live.mts`)은 설치된 `@earendil-works/pi-ai` 소스에서 읽어 넣고
 (`scripts/lib/oauthClients.mjs` — pi-ai 의 exports 가 require 를 막아 탐색 경로로 폴더를 찾는다), 배포 Electron 메인은
 `scripts/build-electron.mjs` 가 같은 값을 빌드 때 주입한다. 새 진입점이 이 OAuth 모듈을 직접 부르면 같은 설정 한 줄을 넣어야 한다.
 테스트는 가짜 값으로 `configureOAuthClients` 를 부른다.
@@ -68,7 +68,7 @@ Node 진입점(`scripts/lib/aiAuthRuntime.ts`, `scripts/verify-ported-oauth-live
   커밋 이력과 협업 기록을 보존했고, 이전에 별도로 생성했던 공개 저장소는
   `OpenRPGMaker-staging-20261009`로 보관한다.
 - `node scripts/oss/export-public.mjs --ref origin/main --git` → `~/oss-export/OpenRPGMaker`. 제외 목록 `scripts/oss/publicSet.mjs`,
-  self-hosted 워크플로 제거, 텍스트 안 내부 호스트·홈 경로·tailnet IP 치환, 기록 `PUBLIC_EXPORT.json`.
+  self-hosted 워크플로 제거, 텍스트 안 내부 호스트·홈 경로·tailnet IP 치환, 내보내기 기록(PUBLIC_EXPORT.json) 생성.
 - 확인: 저작권 정리(#2335) 뒤 스냅샷 55,916개 파일 · 1.41GB(정리 전 2.4GB), `build:fast`·`build:player` 성공(2026-10-08). 사전 스캔은
   `node scripts/oss/prescan.mjs --ref HEAD`를 스냅샷 폴더에서 돌린다.
 - 공개 전환 뒤에도 라이선스 정리와 배포 전 검수 절차는 기존 계약을 따른다. staging 저장소는
