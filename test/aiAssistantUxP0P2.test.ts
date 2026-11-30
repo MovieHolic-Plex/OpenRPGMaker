@@ -96,7 +96,8 @@ describe("AI assistant UX P0–P2", () => {
     openAiSettingsModal();
     const modal = findByTestId(document.body as unknown as FakeElement, "ai-settings-modal");
     expect(modal).not.toBeNull();
-    expect(findByTestId(modal!, "ai-config-model")).not.toBeNull();
+    expect(findByTestId(modal!, "ai-three-providers")).not.toBeNull();
+    expect(findByTestId(modal!, "ai-font-size")).not.toBeNull();
     // 브라우저 보관 키·엔드포인트 입력은 제거됐다(자격은 동반 서비스가 보관한다).
     expect(findByTestId(modal!, "ai-config-baseurl")).toBeNull();
     expect(findByTestId(modal!, "ai-config-apikey")).toBeNull();

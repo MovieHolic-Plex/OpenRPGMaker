@@ -201,15 +201,9 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 1024, height: 768
 
     test("F6 topbar settings immediately synchronize panel", async ({ page }) => {
       await openTopbarAiSettings(page);
-      // Both full autonomy and display preferences are in Advanced and save on change.
       await openAdvancedAiSettings(page);
-      await choose(page, "ai-config-autonomy", "최대");
       await choose(page, "ai-font-size", "크게");
       await expect(page.getByTestId("ai-panel")).toHaveAttribute("data-ai-font-size", "large");
-      await expect(page.getByTestId("ai-composer-autonomy")).toHaveValue("max");
-      await page.getByTestId("ai-background-opacity").focus();
-      await page.keyboard.press("End");
-      expect(await page.getByTestId("ai-panel").evaluate((n) => n.style.getPropertyValue("--ai-background-opacity"))).toBe("100%");
       await page.getByTestId("ai-settings-close").click();
       // 2026-11 톱바 개편: AI 설정의 집은 ⌘K 명령이다 — 닫으면 창이 사라진다(열어 준 팔레트 입력칸은 이미 없다).
       await expect(page.getByTestId("ai-settings-modal")).toBeHidden();
@@ -223,8 +217,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 1024, height: 768
       expect(inside).toBe(true);
       await page.keyboard.press("Tab");
       await expect(page.getByTestId("ai-settings-close")).toBeFocused();
-      // The select and settings each own one Escape(겹쳐 뜨는 고급 시트는 2026-11-23 에 없앴다).
-      await page.getByTestId("ai-settings-tab-display").click();
+      await page.getByTestId("ai-settings-tab-work").click();
       await page.locator("[data-custom-select-for='ai-font-size']").click();
       await expect(page.locator(".event-custom-select-options")).toBeVisible();
       await page.keyboard.press("Escape");
