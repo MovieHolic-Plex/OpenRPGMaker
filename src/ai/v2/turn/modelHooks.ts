@@ -1,10 +1,9 @@
 // 모델 호출 앞뒤의 갈고리 — 도구 싣기·상태 카드·리드 계획·첫 호출 todo 강제·도구 호출 강제. 2026-11-11 리팩토링 R3: runAssistantV2 의 runPiAgent 호출에서 옮겼다.
 import { createV2Tools } from "../tools/verbs";
 import type { PiAssistantV2Env } from "../shared/env";
-import { turnSkeleton, withTodoLoop } from "../loop/todoTools";
+import { withTodoLoop } from "../loop/todoTools";
 import { exposeV2Tools } from "../tools/toolExposure";
 import { formatCall, nextForItem } from "../loop/nextCall";
-import { skeletonCard } from "../loop/requestSkeleton";
 import { checkLabel } from "../loop/todoStore";
 import { leadPlanMessages, planForWorker, projectDigest, toolCatalog } from "./split";
 import type { TurnContext } from "./context";
@@ -31,13 +30,8 @@ export function turnModelHooks(turn: TurnContext, lateTool: (name: string) => Pi
   // H6 상태 카드(src/ai/v2/loop/contextTrim.ts 와 함께): 호출마다 마지막 메시지 끝에만 붙는 짧은 카드 — 진척 줄·지금 할 것+다음 호출·그 항목의 마지막 ✗.
   // 오래된 도구 결과가 줄어도 할 일과 마지막 실패는 매 호출 눈앞에 있다. 대화 기록에는 남지 않는다.
   const stateCard = (env: PiAssistantV2Env) => {
-    if (!store.items.length) {
-      // H1: 목록을 적기 전 호출에는 요청 뼈대 카드(함수가 요청 글에서 뽑은 필수 요소)를 보인다. 직행 턴은 todo 를 쓰지 않는다.
-      if (!writeRequest() || direct()) return undefined;
-      const card = skeletonCard(turnSkeleton(env));
-      if (card && !state.skeletonShown) { state.skeletonShown = true; env.emit({ type: "execution_status", name: "v2.hook.skeleton_card", ok: true, summary: card.slice(0, 400) }); }
-      return card;
-    }
+    // 목록을 적기 전에는 카드가 없다 — 요청 글에서 필수 요소를 뽑던 요청 뼈대(H1)는 지웠다(하네스 걷기 §10 5번). 목록은 모델이 쓴다.
+    if (!store.items.length) return undefined;
     const cur = store.next();
     const lines = [`[State card — this call only] ${store.view(0, true).split("\n")[0]}`];
     if (cur) {
@@ -52,15 +46,14 @@ export function turnModelHooks(turn: TurnContext, lateTool: (name: string) => Pi
     if (rest.length) lines.push(`Still open: ${rest.join(" · ")}${store.openCount() - 1 > rest.length ? " …" : ""}`);
     return lines.join("\n");
   };
-  // 리드 계획 — 리드는 요청·요청 뼈대·프로젝트 요약·워커 도구 목록만 보고 할 일+사양을 쓴다. 그 글이 워커 첫 지시 뒤에 붙는다.
+  // 리드 계획 — 리드는 요청·프로젝트 요약·워커 도구 목록만 보고 할 일+사양을 쓴다. 그 글이 워커 첫 지시 뒤에 붙는다.
   const firstPromptSuffix = async (env: PiAssistantV2Env) => {
     // 첫 도구 호출 전에 현행 몬스터 그림을 읽어 둔다 — 적을 고르는 함수(story/currentFoes)가 그 자리에서 동기로 넣는다.
     if (writeRequest()) await preloadCurrentMonsterArt().catch(() => undefined);
     if (!env.leadChat || !writeRequest() || direct()) return undefined;
     const t0 = Date.now();
     try {
-      const skeleton = skeletonCard(turnSkeleton(env));
-      const messages = leadPlanMessages({ task: env.request.task, ...(skeleton ? { skeleton } : {}), digest: projectDigest(env.ctx.project), tools: toolCatalog(state.exposure?.tools ?? [], [...(state.exposure?.lazy.keys() ?? [])]) });
+      const messages = leadPlanMessages({ task: env.request.task, digest: projectDigest(env.ctx.project), tools: toolCatalog(state.exposure?.tools ?? [], [...(state.exposure?.lazy.keys() ?? [])]) });
       const plan = (await env.leadChat(messages, env.signal)).trim();
       if (!plan) { env.emit({ type: "execution_status", name: "v2.split.plan", ok: false, summary: `리드 계획이 비어 옴 — 워커 혼자 한다 · ${env.leadModel}` }); return undefined; }
       state.leadPlan = plan;

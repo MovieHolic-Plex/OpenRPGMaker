@@ -229,7 +229,7 @@
 }
 
 /* The persistent host badge occupies the bottom left of the canvas. */
-body:has(.oprn-team-session-bar) .relief-bar-dock {
+body.has-team-session-bar .relief-bar-dock {
   bottom: 64px;
 }
 

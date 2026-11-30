@@ -427,6 +427,8 @@ export const TOOL_LABELS: Readonly<Record<string, ToolLabelEntry>> = {
   link_sky_island_interior: world("하늘섬 실내 잇기", "door"),
   compose_steampunk_city_map: build("스팀펑크 맵 짜기", "map"),
   link_steampunk_interior: world("스팀펑크 실내 잇기", "door"),
+  compose_cyberpunk_city_map: build("사이버펑크 시티 맵 짜기", "map"),
+  link_cyberpunk_city_interior: world("사이버펑크 실내 잇기", "door"),
   author_jrpg_chapter: build("JRPG 한 장 짓기", "book"),
   list_monster_pixel_archetypes: inspect("몬스터 도트 원형·팔레트 찾기", "spark"),
   inspect_enemy_pixel_sheet: inspect("몬스터 도트 시트 살펴보기", "spark"),

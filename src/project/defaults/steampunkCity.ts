@@ -54,6 +54,7 @@ export function createSteampunkCityTileset(): TilesetDef {
     animationStrips: structuredClone(data().animationStrips),
     structureKits: structuredClone(data().structureKits) as unknown as StructureKitDef[],
     referenceDocuments: steampunkCityBundledReferenceDocuments(),
+    roomKit: { builtin: STEAMPUNK_CITY_ID },
   };
 }
 
@@ -131,6 +132,7 @@ export function ensureSteampunkCityTileset(tileset: TilesetDef, project?: Reloca
   if (tileset.id !== STEAMPUNK_CITY_ID || !isSteampunkCityTileset(tileset)) return false;
   let changed = false;
   if (tileset.family !== STEAMPUNK_CITY_FAMILY) { tileset.family = STEAMPUNK_CITY_FAMILY; changed = true; }
+  if (!tileset.roomKit) { tileset.roomKit = { builtin: STEAMPUNK_CITY_ID }; changed = true; }
   if (tileset.tilesPerRow === sheet.tilesPerRow) {
     // 프로젝트 이식 칸(stamp_tileset_object 가 다른 칩셋 그림을 끝에 붙인 칸)이 있는 사본: 번들이 그 자리까지 자랐으면 꼬리를 새 번들 끝 뒤로 밀고
     // (맵·킷 번호도 — `project` 를 받았을 때만) 번들 구간만 새 굽기로 채운다(localTailRelocation.ts). 전에는 «칸이 더 많은 사본» 이라 건너뛰어 새 킷을 못 받았다.

@@ -20,6 +20,7 @@ import sengokuEdoTileset from "@/assets/sengokuEdoTileset.json" with { type: "js
 import murimWuxiaTileset from "@/assets/murimWuxiaTileset.json" with { type: "json" };
 import modernCampusTileset from "@/assets/modernCampusTileset.json" with { type: "json" };
 import steampunkCityTileset from "@/assets/steampunkCityTileset.json" with { type: "json" };
+import cyberpunkCityTileset from "@/assets/cyberpunkCityTileset.json" with { type: "json" };
 import snowNorthTileset from "@/assets/snowNorthTileset.json" with { type: "json" };
 import desertEastTileset from "@/assets/desertEastTileset.json" with { type: "json" };
 import prehistoricTileset from "@/assets/prehistoricTileset.json" with { type: "json" };
@@ -55,6 +56,7 @@ const ALL = {
   murimWuxiaTileset,
   modernCampusTileset,
   steampunkCityTileset,
+  cyberpunkCityTileset,
   snowNorthTileset,
   desertEastTileset,
   prehistoricTileset,

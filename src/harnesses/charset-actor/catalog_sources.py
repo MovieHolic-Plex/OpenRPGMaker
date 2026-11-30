@@ -150,7 +150,7 @@ def fallen_mirror_catalog(directory):
 
 
 def actor_poses_catalog(directory):
-    """Baked char-gen-v2 Actor1 pose sheets (actorPosesCharsets.ts): daily + minigame sheets per profile."""
+    """Baked char-gen-v2 Actor1 pose sheets (actorPosesCharsets.ts): daily/minigame + optional expansion sheets."""
     source = (directory / 'actorPosesCharsets.ts').read_text()
     block = source.split('const ACTOR1_POSE_PROFILES', 1)
     if len(block) != 2:
@@ -159,25 +159,35 @@ def actor_poses_catalog(directory):
     group = re.search(r'group:\s*"([^"]+)"', source)
     if not group:
         raise ValueError('Actor 포즈 캐릭터 그룹을 찾을 수 없습니다')
-    rows = []
-    for daily, minigame, short_name in re.findall(
-        r'dailySheetNum:\s*(\d+),\s*minigameSheetNum:\s*(\d+),\s*shortName:\s*"([^"]+)"',
-        body,
-    ):
-        for number, kind_label in (
-            (int(daily), '포즈 8종 (수면·앉기·감정·부상·액션)'),
-            (int(minigame), '미니게임·생활 8종 (낚시·채광·농사·요리·퍼즐·춤)'),
-        ):
-            rows.append(dict(
+    kind_labels = {
+        'dailySheetNum': '포즈 8종 (수면·앉기·감정·부상·액션)',
+        'minigameSheetNum': '미니게임·생활 8종 (낚시·채광·농사·요리·퍼즐·춤)',
+        'combatSheetNum': '액션전투 8종 (전력질주·구르기·검베기·창찌르기·활·방패·기모으기·쓰러짐)',
+        'exploreSheetNum': '탐험·잠입 8종 (점프·살금걸음·당기기·횃불·아이템획득·엿보기·미끄러짐·상태이상)',
+        'dramaSheetNum': '드라마·감정 8종 (웃음울음·분노삐짐·건배식사·경례손인사·대화·연애선물·연구·졸음)',
+    }
+    numbered = []
+    for entry_body in re.findall(r'\{[^{}]*actorIndex:\s*\d+[^{}]*\}', body, flags=re.DOTALL):
+        short_match = re.search(r'shortName:\s*"([^"]+)"', entry_body)
+        if not short_match:
+            continue
+        short_name = short_match[1]
+        for field, kind_label in kind_labels.items():
+            num_match = re.search(rf'{field}:\s*(\d+)', entry_body)
+            if not num_match:
+                continue
+            number = int(num_match[1])
+            numbered.append((number, dict(
                 id=f'oprn-charset-actor-poses{number}',
                 name=f'ActorPoses{number} · {short_name} {kind_label} · OPRN',
                 path=f'assets/generated/charsets/ActorPoses{number}.png',
                 textureKey=f'tex_oprn_charset_actor_poses{number}',
                 group=group[1],
-            ))
-    if not rows:
+            )))
+    if not numbered:
         raise ValueError('Actor 포즈 캐릭터 원본 목록 형식을 읽을 수 없습니다')
-    return rows
+    numbered.sort(key=lambda pair: pair[0])
+    return [row for _, row in numbered]
 
 
 def harness_monster_charsets(directory):

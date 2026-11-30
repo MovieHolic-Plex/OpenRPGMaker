@@ -166,7 +166,7 @@ export function sha256HexBytesSync(bytes: Uint8Array): string { return sha256Fal
 export async function sha256HexPiecesSliced(
   pieces: Iterable<string>,
   yieldNow: () => Promise<void>,
-  budgetMs = 12,
+  budgetMs = 5,
 ): Promise<{ readonly hex: string; readonly length: number }> {
   const hasher = new Sha256();
   const encoder = new TextEncoder();

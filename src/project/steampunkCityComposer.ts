@@ -18,11 +18,17 @@ export const STEAMPUNK_ROOM_STYLES: readonly SteampunkRoomStyle[] = ["boiler-roo
 
 export interface SteampunkKit {
   readonly id: string;
+  readonly name?: string;
   readonly width: number;
   readonly height: number;
   readonly rows: readonly { readonly tiles: readonly number[]; readonly upperTiles?: readonly number[] }[];
-  /** 출입구 부품(가로 문 칸) — 없으면 문 없는 소품. */
-  readonly door?: { readonly dx: number; readonly w: number };
+  /** 출입구 부품(가로 문 칸 · dy 생략 시 맨 아랫줄) — 없으면 문 없는 소품. */
+  readonly door?: { readonly dx: number; readonly dy?: number; readonly w: number };
+}
+
+export interface SteampunkAutotilePalette {
+  readonly variantMap: Readonly<Record<string, number>>;
+  readonly bodies16?: readonly number[];
 }
 
 export interface SteampunkPalette {
@@ -32,6 +38,10 @@ export interface SteampunkPalette {
   kit(id: string): SteampunkKit | undefined;
   /** 칸이 걸을 수 있는가(번들 통행 표). */
   pass(tile: number): boolean;
+  /** Carbon v2 4×4 심리스 바닥 격자(`sp-v2-ter-*` → 16칸). */
+  readonly base4x4?: Readonly<Record<string, readonly number[]>>;
+  /** Carbon v2 47-블롭 오토타일(`sp-v2-at-*`). */
+  readonly autotiles?: Readonly<Record<string, SteampunkAutotilePalette>>;
 }
 
 export interface SteampunkCell { readonly x: number; readonly y: number }
@@ -954,6 +964,813 @@ function composeRoom(b: Board, rng: () => number, style: SteampunkRoomStyle): St
   return start;
 }
 
+// ───────────────────────── Carbon v2 야외 구성기 (street / industrial / dock) ─────────────────────────
+type V2BaseMat = "turf" | "cinder" | "cobbleBase";
+type V2AutoMat = "cobble" | "cinderPatch" | "cobbleCinder" | "grate" | "brick" | "canal";
+type V2GroundMat = V2BaseMat | V2AutoMat;
+type V2Use = V2GroundMat | "building" | "prop" | "rail" | "bridge" | "arch";
+
+const V2_BASE_KEY: Readonly<Record<V2BaseMat, string>> = {
+  turf: "sp-v2-ter-soot-turf",
+  cinder: "sp-v2-ter-coal-cinder",
+  cobbleBase: "sp-v2-ter-soot-cobble",
+};
+
+const V2_AT_KEY: Readonly<Record<V2AutoMat, string>> = {
+  cobble: "sp-v2-at-cobble-on-turf",
+  cinderPatch: "sp-v2-at-cinder-on-turf",
+  cobbleCinder: "sp-v2-at-cobble-on-cinder",
+  grate: "sp-v2-at-brass-grate-on-cinder",
+  brick: "sp-v2-at-brick-on-cobble",
+  canal: "sp-v2-at-canal-on-cobble",
+};
+
+function canonMask8(m: number): number {
+  const n = m & 1, e = m & 2, s = m & 4, w = m & 8;
+  let out = m & 15;
+  if (n && e) out |= m & 16;
+  if (s && e) out |= m & 32;
+  if (s && w) out |= m & 64;
+  if (n && w) out |= m & 128;
+  return out;
+}
+
+const V2_SHORT_BUILDING_POOLS: Readonly<Record<string, readonly string[]>> = {
+  inn: ["sp-v2-house-21", "sp-v2-house-18", "sp-v2-house-25"],
+  tavern: ["sp-v2-house-07", "sp-v2-house-22", "sp-v2-house-30"],
+  "shop-gears": ["sp-v2-house-01", "sp-v2-house-02", "sp-v2-house-05"],
+  "shop-apoth": ["sp-v2-house-04", "sp-v2-house-08", "sp-v2-house-37"],
+  "shop-bakery": ["sp-v2-house-07", "sp-v2-house-10"],
+  "row-3": ["sp-v2-house-11", "sp-v2-house-14", "sp-v2-house-17"],
+  "row-flush-3": ["sp-v2-house-14", "sp-v2-house-11", "sp-v2-house-17"],
+  "row-4": ["sp-v2-house-12", "sp-v2-house-15", "sp-v2-house-18"],
+  "row-soot-3": ["sp-v2-house-13", "sp-v2-house-09", "sp-v2-house-16"],
+  "row-soot-4": ["sp-v2-house-16", "sp-v2-house-13", "sp-v2-house-20"],
+  "guild-hall": ["sp-v2-house-27", "sp-v2-house-29", "sp-v2-house-40"],
+  "clock-tower": ["sp-v2-bld-grand-clocktower", "sp-v2-house-31", "sp-v2-house-33"],
+  factory: ["sp-v2-house-24", "sp-v2-house-19", "sp-v2-house-28"],
+  "boiler-house": ["sp-v2-house-35", "sp-v2-house-36", "sp-v2-house-06"],
+  warehouse: ["sp-v2-house-26", "sp-v2-house-20", "sp-v2-house-34"],
+  "dock-warehouse": ["sp-v2-house-26", "sp-v2-house-21", "sp-v2-house-29"],
+  station: ["sp-ogv2-bld-locomotive-depot", "sp-v2-house-29"],
+  workshop: ["sp-v2-house-02", "sp-v2-house-03", "sp-ogv2-bld-automaton-shop"],
+  lab: ["sp-v2-house-32", "sp-v2-house-38", "sp-v2-house-08"],
+  "pump-house": ["sp-v2-bld-rotunda-pump-house", "sp-v2-house-35"],
+};
+
+function resolveV2BuildingOverride(raw: string, pal: SteampunkPalette, idx: number, seed: number): string | undefined {
+  const trimmed = raw.trim();
+  if (!trimmed) return undefined;
+  if ((trimmed.startsWith("sp-v2-") || trimmed.startsWith("sp-ogv2-")) && pal.kit(trimmed)) {
+    return trimmed;
+  }
+  const short = trimmed.replace(/^sp-/, "");
+  const pool = V2_SHORT_BUILDING_POOLS[short];
+  if (pool) {
+    const avail = pool.filter((id) => Boolean(pal.kit(id)));
+    if (avail.length > 0) {
+      return avail[Math.abs(seed * 5 + idx * 3) % avail.length];
+    }
+  }
+  const direct = trimmed.startsWith("sp-") ? trimmed : `sp-${trimmed}`;
+  return pal.kit(direct) ? direct : undefined;
+}
+
+function v2BuildingLabel(kit: SteampunkKit): string {
+  if (kit.name && kit.name.trim()) return kit.name.trim();
+  return BUILDING_NAME[kit.id] ?? kit.id;
+}
+
+class V2Board {
+  readonly lower: number[];
+  readonly upper: number[];
+  readonly groundMat: V2GroundMat[];
+  readonly fixedLower: boolean[];
+  readonly use: V2Use[];
+  readonly reserved: boolean[];
+  readonly buildings: SteampunkBuilding[] = [];
+  readonly props: { kit: string; x: number; y: number }[] = [];
+  readonly zones: SteampunkResult["zones"] = [];
+  readonly notes: string[] = [];
+  start: SteampunkCell | null = null;
+  exitsList: SteampunkCell[] = [];
+
+  constructor(
+    readonly W: number,
+    readonly H: number,
+    readonly pal: SteampunkPalette,
+    readonly rng: () => number,
+    readonly seed: number,
+    readonly baseMat: V2BaseMat,
+  ) {
+    this.lower = new Array<number>(W * H).fill(0);
+    this.upper = new Array<number>(W * H).fill(-1);
+    this.groundMat = new Array<V2GroundMat>(W * H).fill(baseMat);
+    this.fixedLower = new Array<boolean>(W * H).fill(false);
+    this.use = new Array<V2Use>(W * H).fill(baseMat);
+    this.reserved = new Array<boolean>(W * H).fill(false);
+  }
+
+  inBounds(x: number, y: number): boolean {
+    return x >= 0 && y >= 0 && x < this.W && y < this.H;
+  }
+
+  walk(x: number, y: number): boolean {
+    if (!this.inBounds(x, y)) return false;
+    const idx = y * this.W + x;
+    const lo = this.lower[idx]!;
+    const up = this.upper[idx]!;
+    return this.pal.pass(lo) && (up < 0 || this.pal.pass(up));
+  }
+
+  zone(name: string, use: string, rect: Rect): void {
+    this.zones.push({ name, use, rect });
+  }
+
+  private baseTile(mat: V2BaseMat, x: number, y: number): number {
+    const grid = this.pal.base4x4?.[V2_BASE_KEY[mat]];
+    if (grid && grid.length === 16) {
+      return grid[(y % 4) * 4 + (x % 4)]!;
+    }
+    const fallbackPiece = mat === "turf" ? "grass" : mat === "cinder" ? "cinder" : "cobble";
+    const t = this.pal.tile(fallbackPiece);
+    return t >= 0 ? t : Math.max(0, this.pal.tile("cobble"));
+  }
+
+  paintCell(x: number, y: number, mat: V2GroundMat): void {
+    if (!this.inBounds(x, y)) return;
+    const idx = y * this.W + x;
+    this.groundMat[idx] = mat;
+    const u = this.use[idx];
+    if (u !== "building" && u !== "prop" && u !== "bridge" && u !== "arch" && u !== "rail") {
+      this.use[idx] = mat;
+    }
+  }
+
+  paint(r: Rect, mat: V2GroundMat): void {
+    for (let y = r.y; y < r.y + r.h; y++) {
+      for (let x = r.x; x < r.x + r.w; x++) {
+        this.paintCell(x, y, mat);
+      }
+    }
+  }
+
+  paintRounded(r: Rect, mat: V2GroundMat, cornerCut = 2): void {
+    for (let dy = 0; dy < r.h; dy++) {
+      const distY = Math.min(dy, r.h - 1 - dy);
+      for (let dx = 0; dx < r.w; dx++) {
+        const distX = Math.min(dx, r.w - 1 - dx);
+        if (distX + distY < cornerCut) continue;
+        this.paintCell(r.x + dx, r.y + dy, mat);
+      }
+    }
+  }
+
+  reserve(r: Rect): void {
+    for (let y = r.y; y < r.y + r.h; y++) {
+      for (let x = r.x; x < r.x + r.w; x++) {
+        if (this.inBounds(x, y)) this.reserved[y * this.W + x] = true;
+      }
+    }
+  }
+
+  roadLine(x0: number, y0: number, x1: number, y1: number, width: number, mat: V2GroundMat, reserveRoad = true): void {
+    const half = Math.floor(width / 2);
+    if (x0 === x1) {
+      const ya = Math.min(y0, y1), yb = Math.max(y0, y1);
+      const r: Rect = { x: x0 - half, y: ya, w: width, h: yb - ya + 1 };
+      this.paint(r, mat);
+      if (reserveRoad) this.reserve(r);
+    } else if (y0 === y1) {
+      const xa = Math.min(x0, x1), xb = Math.max(x0, x1);
+      const r: Rect = { x: xa, y: y0 - half, w: xb - xa + 1, h: width };
+      this.paint(r, mat);
+      if (reserveRoad) this.reserve(r);
+    }
+  }
+
+  canPlace(r: Rect, margin: number, allow: readonly V2Use[], allowRailUpper = false): boolean {
+    if (r.x < 1 || r.y < 1 || r.x + r.w > this.W - 1 || r.y + r.h > this.H - 1) return false;
+    for (let y = r.y - margin; y < r.y + r.h + margin; y++) {
+      for (let x = r.x - margin; x < r.x + r.w + margin; x++) {
+        if (!this.inBounds(x, y)) continue;
+        const idx = y * this.W + x;
+        const insideFoot = x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h;
+        if (insideFoot) {
+          if (this.reserved[idx] || !allow.includes(this.use[idx]!)) return false;
+          if (this.upper[idx]! >= 0 && !(allowRailUpper && this.use[idx] === "rail")) return false;
+        } else if (this.use[idx] === "building" || this.use[idx] === "bridge" || this.use[idx] === "arch") {
+          return false;
+        }
+      }
+    }
+    return true;
+  }
+
+  stampRaw(kitId: string, x: number, y: number, mark: V2Use): SteampunkKit | undefined {
+    const kit = this.pal.kit(kitId);
+    if (!kit) return undefined;
+    for (let dy = 0; dy < kit.height; dy++) {
+      const row = kit.rows[dy];
+      if (!row) continue;
+      for (let dx = 0; dx < kit.width; dx++) {
+        const X = x + dx, Y = y + dy;
+        if (!this.inBounds(X, Y)) continue;
+        const idx = Y * this.W + X;
+        const lo = row.tiles[dx] ?? -1;
+        const up = row.upperTiles?.[dx] ?? -1;
+        if (lo >= 0) {
+          this.lower[idx] = lo;
+          this.fixedLower[idx] = true;
+        }
+        if (up >= 0) this.upper[idx] = up;
+        if (lo >= 0 || up >= 0) this.use[idx] = mark;
+      }
+    }
+    return kit;
+  }
+
+  placeBuilding(
+    kitId: string,
+    x: number,
+    y: number,
+    roadY: number,
+    roadMat: V2GroundMat,
+    allowGround: readonly V2Use[],
+  ): SteampunkBuilding | undefined {
+    const kit = this.pal.kit(kitId);
+    if (!kit) return undefined;
+    const r: Rect = { x, y, w: kit.width, h: kit.height };
+    if (!this.canPlace(r, 1, allowGround)) return undefined;
+    const ent = kit.door;
+    const doorDy = ent?.dy ?? kit.height - 1;
+    const dxs = ent
+      ? Array.from({ length: ent.w }, (_, k) => ent.dx + k)
+      : [Math.floor(kit.width / 2)];
+    const doors = dxs.map((dx) => ({ x: x + dx, y: y + doorDy }));
+    const access = dxs.map((dx) => ({ x: x + dx, y: y + doorDy + 1 }));
+    for (const a of access) {
+      const southExitY = Math.max(a.y + 1, y + kit.height, roadY);
+      if (!this.inBounds(a.x, southExitY) || a.x < 1 || a.x >= this.W - 1) return undefined;
+      for (let py = a.y; py <= southExitY; py++) {
+        const u = this.use[py * this.W + a.x];
+        if (u === "canal" || u === "building" || u === "bridge") return undefined;
+      }
+    }
+    this.stampRaw(kitId, x, y, "building");
+    for (const a of access) {
+      const southExitY = Math.max(a.y + 1, y + kit.height, roadY);
+      for (let py = a.y; py <= southExitY; py++) {
+        this.paintCell(a.x, py, roadMat);
+        if (py >= y + kit.height && a.x + 1 < this.W - 1) {
+          const rightIdx = py * this.W + (a.x + 1);
+          if (this.use[rightIdx] !== "building" && this.use[rightIdx] !== "canal" && this.use[rightIdx] !== "bridge") {
+            this.paintCell(a.x + 1, py, roadMat);
+          }
+        }
+      }
+      this.reserve({ x: a.x, y: a.y, w: 1, h: southExitY - a.y + 1 });
+    }
+    const placed: SteampunkBuilding = {
+      name: v2BuildingLabel(kit),
+      kit: kit.id,
+      rect: r,
+      doors,
+      access,
+    };
+    this.buildings.push(placed);
+    return placed;
+  }
+
+  finalizeGround(): void {
+    for (let y = 0; y < this.H; y++) {
+      for (let x = 0; x < this.W; x++) {
+        const idx = y * this.W + x;
+        if (this.fixedLower[idx]) continue;
+        const mat = this.groundMat[idx]!;
+        if (mat === "turf" || mat === "cinder" || mat === "cobbleBase") {
+          this.lower[idx] = this.baseTile(mat, x, y);
+          continue;
+        }
+        const atId = V2_AT_KEY[mat];
+        const at = this.pal.autotiles?.[atId];
+        if (!at) {
+          this.lower[idx] = this.baseTile(this.baseMat, x, y);
+          continue;
+        }
+        const sameAt = (nx: number, ny: number): boolean => {
+          if (!this.inBounds(nx, ny)) return true;
+          const nm = this.groundMat[ny * this.W + nx]!;
+          if (mat === "cobble") return nm === "cobble" || nm === "brick";
+          if (mat === "cobbleCinder") return nm === "cobbleCinder" || nm === "brick";
+          return nm === mat;
+        };
+        let mask = 0;
+        if (sameAt(x, y - 1)) mask |= 1;
+        if (sameAt(x + 1, y)) mask |= 2;
+        if (sameAt(x, y + 1)) mask |= 4;
+        if (sameAt(x - 1, y)) mask |= 8;
+        if (sameAt(x + 1, y - 1)) mask |= 16;
+        if (sameAt(x + 1, y + 1)) mask |= 32;
+        if (sameAt(x - 1, y + 1)) mask |= 64;
+        if (sameAt(x - 1, y - 1)) mask |= 128;
+        const cm = canonMask8(mask);
+        if (cm === 255 && at.bodies16 && at.bodies16.length === 16) {
+          this.lower[idx] = at.bodies16[(y % 4) * 4 + (x % 4)]!;
+        } else {
+          this.lower[idx] = at.variantMap[String(cm)] ?? at.variantMap["255"] ?? this.baseTile(this.baseMat, x, y);
+        }
+      }
+    }
+  }
+
+  checkAllReachable(): boolean {
+    if (!this.start || !this.walk(this.start.x, this.start.y)) return false;
+    const seen = new Set<number>([this.start.y * this.W + this.start.x]);
+    const q: SteampunkCell[] = [this.start];
+    while (q.length > 0) {
+      const cur = q.pop()!;
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
+        const nx = cur.x + dx, ny = cur.y + dy;
+        const k = ny * this.W + nx;
+        if (!this.inBounds(nx, ny) || seen.has(k) || !this.walk(nx, ny)) continue;
+        seen.add(k);
+        q.push({ x: nx, y: ny });
+      }
+    }
+    for (const bld of this.buildings) {
+      for (const d of bld.doors) {
+        if (this.walk(d.x, d.y)) return false;
+      }
+      for (const a of bld.access) {
+        if (!this.walk(a.x, a.y) || !seen.has(a.y * this.W + a.x)) return false;
+        const hasOutLanding = [
+          { x: a.x, y: a.y + 1 },
+          { x: a.x - 1, y: a.y + 1 },
+          { x: a.x + 1, y: a.y + 1 },
+          { x: a.x, y: a.y + 2 },
+        ].some((c) => this.inBounds(c.x, c.y) && this.walk(c.x, c.y));
+        if (!hasOutLanding) return false;
+      }
+    }
+    for (const ex of this.exitsList) {
+      if (!this.walk(ex.x, ex.y) || !seen.has(ex.y * this.W + ex.x)) return false;
+    }
+    return true;
+  }
+
+  /**
+   * Stamp a prop AFTER `finalizeGround()` with automatic BFS rollback if any door/access/landing/exit breaks.
+   */
+  placePropSafe(
+    kitId: string,
+    x: number,
+    y: number,
+    allow: readonly V2Use[],
+    margin = 1,
+    allowRailUpper = false,
+    ignoreReserved = false,
+  ): boolean {
+    const kit = this.pal.kit(kitId);
+    if (!kit) return false;
+    const r: Rect = { x, y, w: kit.width, h: kit.height };
+    if (r.x < 1 || r.y < 1 || r.x + r.w > this.W - 1 || r.y + r.h > this.H - 1) return false;
+    for (let cy = r.y - margin; cy < r.y + r.h + margin; cy++) {
+      for (let cx = r.x - margin; cx < r.x + r.w + margin; cx++) {
+        if (!this.inBounds(cx, cy)) continue;
+        const idx = cy * this.W + cx;
+        const insideFoot = cx >= r.x && cx < r.x + r.w && cy >= r.y && cy < r.y + r.h;
+        if (insideFoot) {
+          if ((!ignoreReserved && this.reserved[idx]) || !allow.includes(this.use[idx]!)) return false;
+          if (this.upper[idx]! >= 0 && !(allowRailUpper && this.use[idx] === "rail")) return false;
+        } else if (this.use[idx] === "building" || this.use[idx] === "bridge" || this.use[idx] === "arch") {
+          return false;
+        }
+      }
+    }
+
+    const snap: { idx: number; lo: number; up: number; fl: boolean; u: V2Use }[] = [];
+    for (let dy = 0; dy < kit.height; dy++) {
+      for (let dx = 0; dx < kit.width; dx++) {
+        const idx = (y + dy) * this.W + (x + dx);
+        snap.push({
+          idx,
+          lo: this.lower[idx]!,
+          up: this.upper[idx]!,
+          fl: this.fixedLower[idx]!,
+          u: this.use[idx]!,
+        });
+      }
+    }
+
+    const mark: V2Use = kitId.includes("arch") || kitId.includes("gate") ? "arch" : "prop";
+    this.stampRaw(kitId, x, y, mark);
+    if (!this.checkAllReachable()) {
+      for (const s of snap) {
+        this.lower[s.idx] = s.lo;
+        this.upper[s.idx] = s.up;
+        this.fixedLower[s.idx] = s.fl;
+        this.use[s.idx] = s.u;
+      }
+      return false;
+    }
+    this.props.push({ kit: kit.id, x, y });
+    return true;
+  }
+
+  placePropNearSafe(
+    kitId: string,
+    spots: readonly (readonly [number, number])[],
+    allow: readonly V2Use[],
+    margin = 1,
+    allowRailUpper = false,
+  ): boolean {
+    for (const [x, y] of spots) {
+      if (this.placePropSafe(kitId, x, y, allow, margin, allowRailUpper)) return true;
+    }
+    return false;
+  }
+
+  scatterTreesSafe(treeIds: readonly string[], count: number, allow: readonly V2Use[]): void {
+    const avail = treeIds.filter((id) => Boolean(this.pal.kit(id)));
+    if (avail.length === 0) return;
+    for (let i = 0; i < count * 14 && count > 0; i++) {
+      const id = avail[Math.floor(this.rng() * avail.length)]!;
+      const kit = this.pal.kit(id)!;
+      const x = 1 + Math.floor(this.rng() * (this.W - kit.width - 2));
+      const y = 1 + Math.floor(this.rng() * (this.H - kit.height - 2));
+      if (this.placePropSafe(id, x, y, allow, 1)) count--;
+    }
+  }
+}
+
+function packBuildingRow(
+  b: V2Board,
+  xStart: number,
+  xEnd: number,
+  southFaceY: number,
+  roadY: number,
+  roadMat: V2GroundMat,
+  allowGround: readonly V2Use[],
+  wantQueue: string[],
+  pools: readonly (readonly string[])[],
+  seed: number,
+): void {
+  let cursor = xStart;
+  let slot = 0;
+  while (cursor + 4 <= xEnd && slot < 8) {
+    const candidates: string[] = [];
+    if (wantQueue.length > 0) {
+      candidates.push(wantQueue[0]!);
+    }
+    const pool = pools[slot % pools.length]!;
+    const rot = Math.abs(seed * 7 + slot * 5);
+    for (let k = 0; k < pool.length; k++) {
+      const id = pool[(rot + k) % pool.length]!;
+      if (!candidates.includes(id)) candidates.push(id);
+    }
+    let placed: SteampunkBuilding | undefined;
+    let usedWant = false;
+    for (const cid of candidates) {
+      const kit = b.pal.kit(cid);
+      if (!kit || cursor + kit.width > xEnd) continue;
+      const y = Math.max(1, southFaceY - kit.height + 1);
+      placed = b.placeBuilding(cid, cursor, y, roadY, roadMat, allowGround);
+      if (placed) {
+        if (wantQueue.length > 0 && cid === wantQueue[0]) usedWant = true;
+        break;
+      }
+    }
+    if (usedWant) wantQueue.shift();
+    if (placed) {
+      cursor += placed.rect.w + (slot % 2 === 0 ? 1 : 2);
+      slot++;
+    } else {
+      cursor += 2;
+      slot++;
+    }
+  }
+}
+
+function composeSteampunkV2Outdoor(
+  spec: SteampunkSpec,
+  pal: SteampunkPalette,
+  seed: number,
+  rng: () => number,
+): SteampunkResult {
+  const W = spec.width;
+  const H = spec.height;
+  const cx = Math.floor(W / 2);
+  const cy = Math.floor(H / 2);
+  const wantQueue = (spec.buildings ?? [])
+    .map((raw, i) => resolveV2BuildingOverride(raw, pal, i, seed))
+    .filter((id): id is string => Boolean(id));
+
+  const pickOne = (ids: readonly string[], salt: number): string | undefined => {
+    const avail = ids.filter((id) => Boolean(pal.kit(id)));
+    if (avail.length === 0) return undefined;
+    return avail[Math.abs(seed * 11 + salt * 7) % avail.length];
+  };
+
+  if (spec.style === "street") {
+    const b = new V2Board(W, H, pal, rng, seed, "turf");
+    const northRoadY = 11;
+    const southRoadY = H - 7;
+    const allowStreet: readonly V2Use[] = ["turf", "cobble", "brick", "cinderPatch"];
+
+    // Soot-cobble boulevards + central Victorian red-brick plaza nested cleanly inside cobble apron
+    b.roadLine(2, northRoadY, W - 3, northRoadY, 3, "cobble", true);
+    b.roadLine(3, southRoadY, W - 4, southRoadY, 3, "cobble", true);
+    b.paint({ x: cx - 2, y: northRoadY, w: 4, h: H - northRoadY }, "cobble");
+    b.reserve({ x: cx - 1, y: northRoadY, w: 2, h: H - northRoadY });
+    b.paintRounded({ x: cx - 10, y: northRoadY + 1, w: 20, h: Math.max(9, southRoadY - northRoadY - 2) }, "cobble", 2);
+    b.paintRounded({ x: cx - 8, y: northRoadY + 2, w: 16, h: Math.max(6, southRoadY - northRoadY - 4) }, "brick", 2);
+
+    b.zone("빅토리아 상점가", "street-north", { x: 2, y: 1, w: W - 4, h: northRoadY });
+    b.zone("태엽 분수 시장 광장", "plaza", { x: cx - 8, y: northRoadY + 2, w: 16, h: Math.max(6, southRoadY - northRoadY - 4) });
+    b.zone("철책 쌈지 공원", "park", { x: 3, y: southRoadY + 2, w: cx - 6, h: H - southRoadY - 3 });
+
+    const streetNorthPools: readonly (readonly string[])[] = [
+      ["sp-v2-house-21", "sp-v2-house-07", "sp-v2-house-18", "sp-v2-house-25"],
+      ["sp-v2-house-02", "sp-v2-house-04", "sp-v2-house-05", "sp-v2-house-01"],
+      ["sp-v2-bld-grand-clocktower", "sp-v2-house-31", "sp-v2-house-33", "sp-v2-house-40"],
+      ["sp-v2-house-12", "sp-v2-house-15", "sp-v2-house-22", "sp-v2-house-27"],
+      ["sp-v2-house-08", "sp-v2-house-10", "sp-v2-house-14", "sp-v2-house-30"],
+    ];
+    packBuildingRow(b, 3, W - 4, northRoadY - 2, northRoadY, "cobble", allowStreet, wantQueue, streetNorthPools, seed);
+
+    // Mid-West & Mid-East flanking Victorian shops / arcades facing southRoadY
+    const midWestId = wantQueue.shift() ?? pickOne(["sp-v2-house-37", "sp-v2-house-11", "sp-v2-house-04", "sp-v2-house-17"], 11);
+    if (midWestId) {
+      const mwKit = pal.kit(midWestId)!;
+      const mwY = Math.max(northRoadY + 3, southRoadY - mwKit.height - 2);
+      b.placeBuilding(midWestId, 3, mwY, southRoadY, "cobble", allowStreet);
+    }
+    const midEastId = wantQueue.shift() ?? pickOne(["sp-ogv2-bld-automaton-shop", "sp-v2-house-38", "sp-v2-house-15", "sp-v2-house-05"], 13);
+    if (midEastId) {
+      const meKit = pal.kit(midEastId)!;
+      const meY = Math.max(northRoadY + 3, southRoadY - meKit.height - 2);
+      b.placeBuilding(midEastId, W - 3 - meKit.width, meY, southRoadY, "cobble", allowStreet);
+    }
+
+    const start: SteampunkCell = { x: cx, y: H - 2 };
+    b.start = start;
+    b.exitsList = [start];
+    b.finalizeGround();
+
+    // South grand iron arch gate spanning the 4-wide central avenue (`rx=1..4` passable!)
+    b.placePropSafe("sp-v2-prop-iron-arch-gate", cx - 3, H - 5, ["cobble", "turf"], 0, false, true);
+
+    // Central brick plaza centerpiece + market stalls + newsstand
+    b.placePropNearSafe("sp-v2-prop-gear-fountain", [[cx + 2, northRoadY + 3], [cx - 6, northRoadY + 3]], ["brick", "cobble"], 1);
+    b.placePropNearSafe("sp-v2-prop-market-gear-stall", [[cx - 7, northRoadY + 3], [cx - 8, northRoadY + 4]], ["brick", "cobble"], 1);
+    b.placePropNearSafe("sp-v2-prop-market-roast-stall", [[cx + 3, southRoadY - 6], [cx - 7, southRoadY - 6]], ["brick", "cobble"], 1);
+    b.placePropNearSafe("sp-v2-prop-newsstand-kiosk", [[cx - 9, northRoadY + 3], [cx + 6, northRoadY + 3]], ["cobble", "brick"], 1);
+    b.placePropNearSafe("sp-v2-prop-automaton-sentinel", [[cx + 2, southRoadY - 5], [cx - 4, northRoadY + 3]], ["brick", "cobble"], 0);
+
+    // Steam vehicles along boulevards
+    b.placePropNearSafe("sp-v2-prop-steam-coupe-r", [[11, southRoadY - 2], [13, northRoadY + 1]], ["cobble", "turf"], 0);
+    b.placePropNearSafe("sp-v2-prop-steam-lorry-r", [[W - 17, southRoadY - 2], [W - 18, northRoadY + 1]], ["cobble", "turf"], 0);
+
+    // Gaslights, pillar postboxes, hydrants & pocket park furniture
+    for (const gx of [8, 16, cx - 4, cx + 3, W - 16, W - 9]) {
+      b.placePropNearSafe(gx % 2 === 0 ? "sp-v2-prop-gaslight-double" : "sp-v2-prop-gaslight-single", [[gx, northRoadY - 3], [gx, southRoadY - 3]], allowStreet, 0);
+    }
+    b.placePropNearSafe("sp-v2-prop-pillar-postbox", [[cx - 3, northRoadY + 2], [10, southRoadY - 3]], ["cobble", "brick"], 0);
+    b.placePropNearSafe("sp-v2-prop-brass-hydrant-meter", [[cx + 2, northRoadY + 2], [W - 11, southRoadY - 3]], ["cobble", "brick"], 0);
+
+    for (const hx of [4, 8, W - 12, W - 8]) {
+      b.placePropNearSafe("sp-v2-nat-victorian-hedge", [[hx, southRoadY + 2], [hx, H - 3]], ["turf", "cobble"], 0);
+    }
+    b.placePropNearSafe("sp-v2-prop-park-iron-bench", [[6, southRoadY + 4], [10, southRoadY + 4]], ["turf", "cobble"], 0);
+    b.placePropNearSafe("sp-v2-prop-park-iron-bench", [[W - 10, southRoadY + 4], [W - 14, southRoadY + 4]], ["turf", "cobble"], 0);
+    b.placePropNearSafe("sp-v2-nat-brass-conservatory-urn", [[cx - 3, southRoadY + 2], [cx + 2, southRoadY + 2]], ["cobble", "turf"], 0);
+
+    b.scatterTreesSafe(
+      ["sp-v2-nat-london-plane-tree", "sp-v2-nat-autumn-elm-tree", "sp-v2-nat-sidewalk-sapling"],
+      10,
+      ["turf"],
+    );
+
+    return {
+      lower: b.lower,
+      upper: b.upper,
+      buildings: b.buildings,
+      start,
+      exits: b.exitsList,
+      props: b.props,
+      zones: b.zones,
+      notes: b.notes,
+    };
+  }
+
+  if (spec.style === "industrial") {
+    const b = new V2Board(W, H, pal, rng, seed, "cinder");
+    const northRoadY = 11;
+    const railY = H - 12;
+    const platformRoadY = railY - 3;
+    const southRoadY = H - 6;
+    const allowInd: readonly V2Use[] = ["cinder", "cobbleCinder", "grate"];
+
+    // Main haul roads (`sp-v2-at-cobble-on-cinder`) & brass-grate foundry yards (`sp-v2-at-brass-grate-on-cinder`)
+    b.roadLine(2, northRoadY, W - 3, northRoadY, 3, "cobbleCinder", true);
+    b.roadLine(3, platformRoadY, W - 4, platformRoadY, 2, "cobbleCinder", true);
+    b.roadLine(3, southRoadY, W - 4, southRoadY, 3, "cobbleCinder", true);
+    b.paint({ x: cx - 2, y: northRoadY, w: 4, h: H - northRoadY }, "cobbleCinder");
+    b.reserve({ x: cx - 2, y: northRoadY, w: 4, h: H - northRoadY });
+
+    b.paintRounded({ x: 3, y: northRoadY + 2, w: cx - 6, h: platformRoadY - northRoadY - 3 }, "grate", 2);
+    b.paintRounded({ x: cx + 4, y: northRoadY + 2, w: W - cx - 7, h: platformRoadY - northRoadY - 3 }, "grate", 2);
+
+    // Railway ballast bed across the full map width
+    b.paint({ x: 2, y: railY - 1, w: W - 4, h: 4 }, "cobbleCinder");
+
+    b.zone("톱니지붕 주물 공장열", "foundry-row", { x: 2, y: 1, w: W - 4, h: northRoadY });
+    b.zone("황동 격자 기관 마당", "grate-yard", { x: 3, y: northRoadY + 2, w: cx - 6, h: platformRoadY - northRoadY - 3 });
+    b.zone("증기 철도·기관차 승강장", "railway", { x: 2, y: railY - 1, w: W - 4, h: 4 });
+    b.zone("석탄재 하역 측선", "siding", { x: 3, y: southRoadY - 1, w: W - 6, h: H - southRoadY });
+
+    const indNorthPools: readonly (readonly string[])[] = [
+      ["sp-v2-house-24", "sp-v2-house-19", "sp-v2-house-28"],
+      ["sp-v2-house-35", "sp-v2-house-36", "sp-v2-house-06"],
+      ["sp-v2-bld-rotunda-pump-house", "sp-v2-house-32", "sp-v2-house-34"],
+      ["sp-v2-house-20", "sp-v2-house-26", "sp-v2-house-16"],
+      ["sp-v2-house-03", "sp-v2-house-09", "sp-v2-house-13"],
+    ];
+    packBuildingRow(b, 3, W - 4, northRoadY - 2, northRoadY, "cobbleCinder", allowInd, wantQueue, indNorthPools, seed);
+
+    // Locomotive depot on the east foundry yard & secondary boiler/workshop on the west yard
+    const depotId = wantQueue.shift() ?? (pal.kit("sp-ogv2-bld-locomotive-depot") ? "sp-ogv2-bld-locomotive-depot" : pickOne(["sp-v2-house-26", "sp-v2-house-34"], 17));
+    if (depotId) {
+      const dKit = pal.kit(depotId)!;
+      const dY = Math.max(northRoadY + 2, platformRoadY - dKit.height - 2);
+      b.placeBuilding(depotId, Math.min(W - 4 - dKit.width, cx + 5), dY, platformRoadY, "cobbleCinder", allowInd);
+    }
+    const westYardBld = wantQueue.shift() ?? pickOne(["sp-v2-house-06", "sp-v2-house-03", "sp-v2-house-13", "sp-v2-house-09"], 19);
+    if (westYardBld) {
+      const wKit = pal.kit(westYardBld)!;
+      const wY = Math.max(northRoadY + 2, platformRoadY - wKit.height - 2);
+      b.placeBuilding(westYardBld, 4, wY, platformRoadY, "cobbleCinder", allowInd);
+    }
+
+    const start: SteampunkCell = { x: cx, y: H - 2 };
+    b.start = start;
+    b.exitsList = [start];
+    b.finalizeGround();
+
+    // Continuous horizontal railway track (`sp-v2-prop-railway-track-h`, 4×2 passable upperTiles)
+    if (pal.kit("sp-v2-prop-railway-track-h")) {
+      for (let rx = 4; rx + 4 <= W - 2; rx += 4) {
+        b.stampRaw("sp-v2-prop-railway-track-h", rx, railY, "rail");
+        b.props.push({ kit: "sp-v2-prop-railway-track-h", x: rx, y: railY });
+      }
+    }
+    b.placePropSafe("sp-v2-prop-railway-buffer", 2, railY, ["cobbleCinder", "cinder", "rail"], 0, true);
+
+    // Steam train consist flanking the open central grade crossing (`cx - 2 .. cx + 2` stays wide open!)
+    b.placePropSafe("sp-v2-prop-coal-tender-car", cx + 4, railY - 1, ["cobbleCinder", "cinder", "rail"], 0, true);
+    b.placePropSafe("sp-v2-prop-steam-locomotive", cx + 8, railY - 1, ["cobbleCinder", "cinder", "rail"], 0, true);
+    b.placePropSafe("sp-v2-prop-pullman-coach", Math.max(5, cx - 10), railY - 1, ["cobbleCinder", "cinder", "rail"], 0, true);
+
+    // Overhead pipe arch straddling the 4-wide central spine (`rx=1,2` remain walkable!)
+    b.placePropSafe("sp-v2-prop-overhead-pipe-arch", cx - 2, northRoadY + 2, ["cobbleCinder", "grate", "cinder"], 0, false, true);
+
+    // Gantry steam crane, water tower, Tesla transformer, pipe runs, ore carts & steam vents
+    b.placePropNearSafe("sp-v2-prop-gantry-steam-crane", [[12, northRoadY + 3], [W - 10, northRoadY + 3]], allowInd, 1);
+    b.placePropNearSafe("sp-v2-prop-water-tower-rivet", [[W - 7, northRoadY + 2], [17, northRoadY + 2]], allowInd, 1);
+    b.placePropNearSafe("sp-v2-prop-tesla-transformer", [[16, northRoadY + 3], [cx + 14, northRoadY + 3]], allowInd, 1);
+    b.placePropNearSafe("sp-v2-prop-steam-pipe-run-h", [[5, southRoadY + 2], [cx + 5, southRoadY + 2]], allowInd, 0);
+    b.placePropNearSafe("sp-v2-prop-steam-pipe-run-h", [[W - 10, southRoadY + 2], [10, southRoadY + 2]], allowInd, 0);
+    b.placePropNearSafe("sp-v2-prop-coal-ore-cart", [[7, southRoadY - 3], [11, southRoadY + 2]], allowInd, 0);
+    b.placePropNearSafe("sp-v2-prop-coal-ore-cart", [[cx + 10, southRoadY + 2], [W - 14, southRoadY - 3]], allowInd, 0);
+    b.placePropNearSafe("sp-v2-prop-steam-vent-grate", [[cx - 6, northRoadY + 4], [cx + 5, northRoadY + 4]], ["grate", "cobbleCinder"], 0);
+    b.placePropNearSafe("sp-v2-prop-crate-barrel-cluster", [[14, southRoadY + 2], [W - 16, southRoadY + 2]], allowInd, 0);
+    b.placePropNearSafe("sp-v2-prop-steam-lorry-r", [[cx + 5, southRoadY - 2], [8, northRoadY + 1]], allowInd, 0);
+
+    for (const gx of [9, cx - 4, cx + 3, W - 9]) {
+      b.placePropNearSafe("sp-v2-prop-gaslight-single", [[gx, northRoadY - 3], [gx, southRoadY - 3]], allowInd, 0);
+    }
+    b.scatterTreesSafe(["sp-v2-nat-soot-dead-tree"], 6, ["cinder"]);
+
+    return {
+      lower: b.lower,
+      upper: b.upper,
+      buildings: b.buildings,
+      start,
+      exits: b.exitsList,
+      props: b.props,
+      zones: b.zones,
+      notes: b.notes,
+    };
+  }
+
+  // `spec.style === "dock"` — Canal Quay, Iron Arch Bridge, Crystal-Palace Conservatories & Airship Mooring!
+  const b = new V2Board(W, H, pal, rng, seed, "cobbleBase");
+  const canalX = Math.max(15, Math.min(18, Math.floor(W * 0.35)));
+  const bridgeY = cy - 1;
+  const northQuayY = 11;
+  const startX = Math.min(W - 6, canalX + 8);
+  const allowDock: readonly V2Use[] = ["cobbleBase", "brick"];
+
+  // North-South stone-walled canal (`sp-v2-at-canal-on-cobble`):
+  // 5-wide north basin, narrowing to 4-wide strait at `bridgeY - 1 .. bridgeY + 4`, widening to 7-wide south basin for the steam barge!
+  for (let y = 0; y < H; y++) {
+    if (y >= bridgeY - 1 && y <= bridgeY + 4) {
+      b.paint({ x: canalX, y, w: 4, h: 1 }, "canal");
+    } else if (y < bridgeY - 1) {
+      b.paint({ x: canalX - 1, y, w: 5, h: 1 }, "canal");
+    } else {
+      b.paint({ x: canalX - 1, y, w: 7, h: 1 }, "canal");
+    }
+  }
+
+  // Victorian red-brick quayside & conservatory plazas (`sp-v2-at-brick-on-cobble` over `soot-cobble`)
+  b.paintRounded({ x: canalX + 5, y: northQuayY, w: W - canalX - 7, h: Math.max(8, bridgeY - northQuayY + 4) }, "brick", 2);
+  b.paintRounded({ x: startX + 3, y: bridgeY + 4, w: Math.max(8, W - startX - 5), h: H - bridgeY - 6 }, "brick", 2);
+  b.paintRounded({ x: 2, y: northQuayY - 1, w: canalX - 4, h: Math.max(6, bridgeY - northQuayY + 2) }, "brick", 2);
+
+  // Stamp East-West `sp-v2-prop-canal-iron-bridge` (`6×4`, `ry=1,2` walkable deck!) across the 4-cell strait
+  b.stampRaw("sp-v2-prop-canal-iron-bridge", canalX - 1, bridgeY, "bridge");
+  b.props.push({ kit: "sp-v2-prop-canal-iron-bridge", x: canalX - 1, y: bridgeY });
+
+  // Reserve connected quayside arteries across East bank, Iron Bridge (`bridgeY + 1 .. bridgeY + 2`), and West bank
+  b.reserve({ x: startX - 1, y: northQuayY, w: 3, h: H - northQuayY });
+  b.reserve({ x: 3, y: bridgeY + 1, w: W - 6, h: 2 });
+  b.reserve({ x: canalX + 5, y: northQuayY, w: W - canalX - 8, h: 2 });
+  b.reserve({ x: 3, y: northQuayY - 1, w: canalX - 4, h: 2 });
+  b.reserve({ x: canalX - 3, y: northQuayY - 1, w: 2, h: H - northQuayY - 2 });
+
+  b.zone("석조 운하와 무쇠 아치교", "canal", { x: canalX - 1, y: 0, w: 7, h: H });
+  b.zone("구리 유리 아케이드 광장", "conservatory-plaza", { x: canalX + 5, y: northQuayY, w: W - canalX - 7, h: 9 });
+  b.zone("비행정 계류 갑판", "airship-apron", { x: startX + 3, y: bridgeY + 4, w: Math.max(8, W - startX - 5), h: H - bridgeY - 6 });
+  b.zone("서안 하역 부두", "west-quay", { x: 2, y: 1, w: canalX - 4, h: H - 2 });
+
+  // West Quayside North & South dockside buildings
+  const westNorthId = wantQueue.shift() ?? pickOne(["sp-v2-house-26", "sp-v2-house-21", "sp-v2-house-07", "sp-v2-house-12"], 21);
+  if (westNorthId) {
+    const wnKit = pal.kit(westNorthId)!;
+    const wnY = Math.max(1, northQuayY - wnKit.height - 2);
+    b.placeBuilding(westNorthId, 3, wnY, northQuayY - 1, "brick", allowDock);
+  }
+  const westSouthId = wantQueue.shift() ?? pickOne(["sp-v2-house-02", "sp-v2-house-10", "sp-v2-house-18", "sp-v2-house-04"], 23);
+  if (westSouthId) {
+    const wsKit = pal.kit(westSouthId)!;
+    const wsY = bridgeY + 4;
+    if (wsY + wsKit.height + 2 < H) {
+      b.placeBuilding(westSouthId, 3, wsY, wsY + wsKit.height + 1, "cobbleBase", allowDock);
+      b.reserve({ x: 3, y: wsY + wsKit.height, w: 9, h: 2 });
+    }
+  }
+
+  // East Quayside North Row: Crystal-Palace copper-glass conservatories + guildhall + airship mooring tower!
+  const dockEastPools: readonly (readonly string[])[] = [
+    ["sp-v2-house-39", "sp-v2-house-38", "sp-v2-house-37"],
+    ["sp-v2-house-27", "sp-v2-house-29", "sp-v2-house-31", "sp-v2-house-33"],
+    ["sp-v2-bld-airship-mooring-tower", "sp-ogv2-bld-airship-mooring", "sp-v2-house-37"],
+  ];
+  packBuildingRow(b, canalX + 6, W - 3, northQuayY - 2, northQuayY, "brick", allowDock, wantQueue, dockEastPools, seed);
+
+  const start: SteampunkCell = { x: startX, y: H - 2 };
+  b.start = start;
+  b.exitsList = [start];
+  b.finalizeGround();
+
+  // Canal steam barge floating cleanly inside the 7-wide southern canal basin
+  b.placePropNearSafe("sp-v2-prop-canal-steam-barge", [[canalX - 1, bridgeY + 7], [canalX - 1, bridgeY + 6]], ["canal"], 0);
+
+  // Brass dirigible & scout steam skiff on the South-East Airship Apron
+  b.placePropNearSafe("sp-v2-prop-brass-airship-dirigible", [[W - 12, bridgeY + 5], [W - 13, bridgeY + 6]], allowDock, 1);
+  b.placePropNearSafe("sp-v2-prop-scout-steam-skiff", [[W - 9, H - 5], [startX + 4, H - 5]], allowDock, 0);
+
+  // Gantry crane, cargo crates, market stalls, railings, gaslights, benches & quayside trees
+  b.placePropNearSafe("sp-v2-prop-gantry-steam-crane", [[8, northQuayY + 1], [3, northQuayY + 1]], allowDock, 0);
+  b.placePropNearSafe("sp-v2-prop-market-roast-stall", [[canalX + 12, northQuayY + 2], [canalX + 15, northQuayY + 2]], allowDock, 1);
+  b.placePropNearSafe("sp-v2-prop-market-gear-stall", [[canalX + 17, northQuayY + 2], [W - 8, northQuayY + 2]], allowDock, 1);
+  b.placePropNearSafe("sp-v2-prop-crate-barrel-cluster", [[4, H - 4], [canalX + 6, bridgeY + 5]], allowDock, 0);
+  b.placePropNearSafe("sp-v2-prop-park-iron-bench", [[canalX + 6, northQuayY + 2], [startX - 4, H - 5]], allowDock, 0);
+  b.placePropNearSafe("sp-v2-nat-brass-conservatory-urn", [[canalX + 6, northQuayY - 1], [W - 5, northQuayY + 2]], allowDock, 0);
+
+  for (const gx of [12, canalX + 5, startX + 2, W - 5]) {
+    b.placePropNearSafe("sp-v2-prop-gaslight-double", [[gx, bridgeY - 3], [gx, H - 5]], allowDock, 0);
+  }
+  b.scatterTreesSafe(
+    ["sp-v2-nat-london-plane-tree", "sp-v2-nat-autumn-elm-tree", "sp-v2-nat-sidewalk-sapling"],
+    6,
+    allowDock,
+  );
+
+  return {
+    lower: b.lower,
+    upper: b.upper,
+    buildings: b.buildings,
+    start,
+    exits: b.exitsList,
+    props: b.props,
+    zones: b.zones,
+    notes: b.notes,
+  };
+}
+
 /** 한 장을 짠다. 칸이 모자라면 Error(호출자가 ToolError 로 바꾼다). */
 export function composeSteampunkCity(spec: SteampunkSpec, pal: SteampunkPalette): SteampunkResult {
   const min = STEAMPUNK_MIN_SIZE[spec.style];
@@ -962,6 +1779,15 @@ export function composeSteampunkCity(spec: SteampunkSpec, pal: SteampunkPalette)
   const seed = (spec.seed ?? 0) >>> 0;
   const rng = mulberry(seed * 7919 + spec.style.length * 131);
   const indoor = (STEAMPUNK_ROOM_STYLES as readonly string[]).includes(spec.style);
+  const hasV2Outdoor = Boolean(
+    !indoor
+    && pal.kit("sp-v2-house-01")
+    && pal.autotiles?.["sp-v2-at-cobble-on-turf"]
+    && pal.base4x4?.["sp-v2-ter-soot-turf"],
+  );
+  if (hasV2Outdoor) {
+    return composeSteampunkV2Outdoor(spec, pal, seed, rng);
+  }
   const b = new Board(spec.width, spec.height, pal, pal.tile(indoor ? "ceiling" : "cobble"), indoor ? "ceil" : "road");
   b.openAir = !indoor;
   const want = spec.buildings ?? [];
@@ -977,24 +1803,70 @@ export function composeSteampunkCity(spec: SteampunkSpec, pal: SteampunkPalette)
   return { lower: b.lower, upper: b.upper, buildings: b.buildings, start, exits, props: b.props, zones: b.zones, notes: b.notes };
 }
 
-/** 번들 정의(TilesetDef 모양)에서 사전을 만든다: 한 칸 바닥은 그룹 `sp:sp-<조각>`, 키트는 structureKits(출입구 부품), 통행은 passability. */
+/** 번들 정의(TilesetDef 모양)에서 사전을 만든다: 한 칸 바닥은 그룹 `sp:sp-<조각>`, v2 4×4 바닥·47-블롭 오토타일·키트(출입구 dy 포함)·통행을 함께 뽑는다. */
 export function steampunkPaletteFromTileset(def: {
   readonly tileGroups?: readonly { readonly id: string; readonly tileIds: readonly number[] }[];
+  readonly autotileGroups?: readonly {
+    readonly id: string;
+    readonly variantMap: Readonly<Record<string, number>>;
+    readonly interiorVariants?: readonly (readonly number[])[];
+  }[];
   readonly structureKits?: readonly unknown[];
   readonly passability?: readonly { readonly up?: boolean }[];
 }): SteampunkPalette {
   const groups = new Map((def.tileGroups ?? []).map((g) => [g.id, g.tileIds] as const));
+  const base4x4: Record<string, readonly number[]> = {};
+  for (const g of def.tileGroups ?? []) {
+    if (g.id.startsWith("sp:sp-v2-ter-") && g.tileIds.length === 16) {
+      base4x4[g.id.slice(3)] = g.tileIds;
+    }
+  }
+  const autotiles: Record<string, SteampunkAutotilePalette> = {};
+  for (const ag of def.autotileGroups ?? []) {
+    if (ag.id.startsWith("sp-v2-at-")) {
+      const b16 = ag.interiorVariants?.[0];
+      autotiles[ag.id] = {
+        variantMap: ag.variantMap,
+        ...(b16 && b16.length === 16 ? { bodies16: b16 } : {}),
+      };
+    }
+  }
   const kits = new Map<string, SteampunkKit>();
   for (const raw of def.structureKits ?? []) {
-    const k = raw as { id: string; width: number; height: number; rows: SteampunkKit["rows"]; parts?: { kind: string; dx: number; w: number }[] };
+    const k = raw as {
+      id: string;
+      name?: string;
+      width: number;
+      height: number;
+      rows: SteampunkKit["rows"];
+      parts?: { kind: string; dx: number; dy?: number; w: number }[];
+    };
     if (!k?.id || !Array.isArray(k.rows)) continue;
     const part = k.parts?.find((p) => p.kind === "entrance");
-    kits.set(k.id, { id: k.id, width: k.width, height: k.height, rows: k.rows, door: part ? { dx: part.dx, w: part.w } : undefined });
+    kits.set(k.id, {
+      id: k.id,
+      ...(k.name ? { name: k.name } : {}),
+      width: k.width,
+      height: k.height,
+      rows: k.rows,
+      door: part ? { dx: part.dx, ...(typeof part.dy === "number" ? { dy: part.dy } : {}), w: part.w } : undefined,
+    });
   }
   const pass = def.passability ?? [];
   return {
-    tile: (piece) => groups.get(`sp:sp-${piece.replace(/^sp-/, "")}`)?.[0] ?? -1,
+    tile: (piece) => {
+      const clean = piece.replace(/^sp-/, "");
+      const legacy = groups.get(`sp:sp-${clean}`)?.[0];
+      if (legacy !== undefined) return legacy;
+      if (clean === "cobble") return base4x4["sp-v2-ter-soot-cobble"]?.[0] ?? -1;
+      if (clean === "grass") return base4x4["sp-v2-ter-soot-turf"]?.[0] ?? -1;
+      if (clean === "cinder") return base4x4["sp-v2-ter-coal-cinder"]?.[0] ?? -1;
+      if (clean === "water") return base4x4["sp-v2-ter-canal-water"]?.[0] ?? -1;
+      return -1;
+    },
     kit: (id) => kits.get(id),
     pass: (t) => t >= 0 && !!pass[t]?.up,
+    base4x4,
+    autotiles,
   };
 }

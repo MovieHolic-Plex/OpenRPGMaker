@@ -188,6 +188,11 @@ function comparisonBase(id: string): Record<string, unknown> | undefined {
   return comparisonBases.get(id);
 }
 
+/** 읽기 전용 비교용 번들 타일셋 정의(15초 동안 기억). `bundledTilesetDigests` 등 비교 전용 경로가 정의를 중복 생성하지 않게 공유한다. */
+export function cachedBundledTilesetComparisonBase(id: string): Record<string, unknown> | undefined {
+  return comparisonBase(id);
+}
+
 /**
  * 저장 보기의 타일셋 한 칸. 번들 차이로 줄일 수 있으면 차이 보기, 아니면 undefined(호출자가 예전 보기를 쓴다).
  * `tileset` 은 스토어 항목, `wire` 는 버려진 필드를 뺀 같은 항목(omitRetiredTerrainTemplates 결과)이다.

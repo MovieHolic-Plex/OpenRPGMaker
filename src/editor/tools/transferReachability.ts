@@ -12,6 +12,7 @@
 // 자동 플레이와 플레이어 어느 쪽에서도 그 문을 밟지 못해 엔딩이 실질적으로 잠겼다. touch 문 칸을
 // 차단으로 보고 가장 큰 통행 묶음에 문이 실제로 접하는지 본다(→ transferGatesStayApproachable).
 import { canMove, isPassable } from "@/project/collision";
+import { buildingEntrances } from "@/ai/v2/place/entrances";
 import { readMap } from "@/project/lazyTilesetRead";
 import type { GameEvent, GameMap, Project } from "@/project/types";
 import { readOnlyProjectView, readOnlyTilesetsView } from "./changeset";
@@ -26,7 +27,19 @@ export function assertDoorExitWidths(project: Project, a: GameMap, gateA: Point,
   if (!doorA && !doorB) return;
   const roProject = readOnlyTilesetsView(project);
   const width = (map: GameMap, gate: Point, door?: Point): number | undefined => {
-    if (door) return 1;
+    if (door) {
+      const doors = buildingEntrances(roProject, map);
+      const hit = doors.find((e) => e.x === door.x && e.y === door.y);
+      if (hit) {
+        const sameRow = doors.filter((e) => e.y === hit.y && e.kit === hit.kit);
+        let left = hit.x;
+        let right = hit.x;
+        while (sameRow.some((e) => e.x === left - 1)) left -= 1;
+        while (sameRow.some((e) => e.x === right + 1)) right += 1;
+        return right - left + 1;
+      }
+      return 1;
+    }
     if (map.tilesetId !== 'atlas_biome_interior' && !(map.tilesetId === 'jp_city' && map.climate?.mode === 'indoor')) return undefined;
     if (gate.y !== map.height - 1) return undefined;
     return handInteriorMapExits(roProject, map).find(span => gate.x >= span.x && gate.x < span.x + span.width)?.width;

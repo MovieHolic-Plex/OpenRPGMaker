@@ -16,6 +16,8 @@ export function conversationScroll(log: HTMLElement): ConversationScroll {
   let follow = atBottom();
   let frame: number | undefined;
   let lastAutomaticTop = log.scrollTop;
+  let lastScrollAt = 0;
+  let throttleTimer: number | undefined;
   let disposed = false;
   const notice = document.createElement("button");
   notice.type = "button";
@@ -25,6 +27,8 @@ export function conversationScroll(log: HTMLElement): ConversationScroll {
   notice.hidden = true;
   const scroll = () => {
     if (disposed || !follow) return;
+    if (log.hidden) return;
+    lastScrollAt = typeof performance !== "undefined" ? performance.now() : Date.now();
     log.scrollTop = log.scrollHeight;
     lastAutomaticTop = log.scrollTop;
     if (!notice.hidden) notice.hidden = true;
@@ -38,7 +42,17 @@ export function conversationScroll(log: HTMLElement): ConversationScroll {
     if (disposed) return;
     if (!follow) { if (notice.hidden) notice.hidden = false; return; }
     if (typeof requestAnimationFrame !== "function") { scroll(); return; }
-    if (frame !== undefined) return;
+    if (frame !== undefined || throttleTimer !== undefined) return;
+    const now = typeof performance !== "undefined" ? performance.now() : Date.now();
+    const wait = 150 - (now - lastScrollAt);
+    if (wait > 16 && typeof window !== "undefined") {
+      throttleTimer = window.setTimeout(() => {
+        throttleTimer = undefined;
+        if (disposed || !follow || frame !== undefined) return;
+        frame = requestAnimationFrame(() => { frame = undefined; scroll(); });
+      }, wait);
+      return;
+    }
     frame = requestAnimationFrame(() => { frame = undefined; scroll(); });
   };
   const changed = () => {
@@ -51,28 +65,42 @@ export function conversationScroll(log: HTMLElement): ConversationScroll {
     follow = false;
     if (frame !== undefined) cancelAnimationFrame(frame);
     frame = undefined;
+    if (throttleTimer !== undefined && typeof window !== "undefined") window.clearTimeout(throttleTimer);
+    throttleTimer = undefined;
   };
   const onWheel = (event: WheelEvent) => { if (event.deltaY < 0) stopFollowing(); };
   const onKey = (event: KeyboardEvent) => {
     if (["ArrowUp", "PageUp", "Home"].includes(event.key)) stopFollowing();
   };
   const onScroll = () => {
-    if (frame !== undefined && Math.abs(log.scrollTop - lastAutomaticTop) < 1) return;
+    // Automatic scroll sets log.scrollTop right after clearing `frame`, so the resulting
+    // scroll event arrives with `frame === undefined`. Skip reading `scrollHeight` (forced
+    // layout) whenever scrollTop is still at the position we just scrolled to.
+    if (follow && Math.abs(log.scrollTop - lastAutomaticTop) < 1) return;
     follow = atBottom();
-    if (follow) notice.hidden = true;
+    if (follow) { if (!notice.hidden) notice.hidden = true; }
     else stopFollowing();
   };
   const observer = typeof MutationObserver === "undefined" ? null : new MutationObserver(schedule);
   observer?.observe(log, { childList: true, subtree: true, characterData: true });
   const resize = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(() => { if (follow) schedule(); });
-  const observeChildren = () => {
-    resize?.disconnect();
-    resize?.observe(log);
-    for (const child of log.children) resize?.observe(child);
-  };
-  const children = typeof MutationObserver === "undefined" ? null : new MutationObserver(observeChildren);
+  if (resize) {
+    resize.observe(log);
+    for (const child of log.children) resize.observe(child);
+  }
+  const children = typeof MutationObserver === "undefined" || !resize
+    ? null
+    : new MutationObserver((records) => {
+      for (const record of records) {
+        for (const node of record.removedNodes) {
+          if (node instanceof Element) resize.unobserve(node);
+        }
+        for (const node of record.addedNodes) {
+          if (node instanceof Element) resize.observe(node);
+        }
+      }
+    });
   children?.observe(log, { childList: true });
-  observeChildren();
   log.addEventListener("scroll", onScroll);
   log.addEventListener("wheel", onWheel, { passive: true });
   log.addEventListener("keydown", onKey);
@@ -84,6 +112,8 @@ export function conversationScroll(log: HTMLElement): ConversationScroll {
     dispose() {
       disposed = true;
       if (frame !== undefined) cancelAnimationFrame(frame);
+      if (throttleTimer !== undefined && typeof window !== "undefined") window.clearTimeout(throttleTimer);
+      throttleTimer = undefined;
       observer?.disconnect(); children?.disconnect(); resize?.disconnect();
       log.removeEventListener("scroll", onScroll);
       log.removeEventListener("wheel", onWheel);

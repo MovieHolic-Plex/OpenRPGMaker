@@ -13,6 +13,7 @@ import { autotileGroupsForTileset } from "@/project/defaults/autotileGroups";
 import { isFreshBundledTileset } from "@/project/bundledTilesetLazy";
 import { isStoreOwnedEntry } from "@/project/projectClone";
 import { isRetiredObject } from "@/project/retiredObjects";
+import { store } from "@/project/store";
 import { tilesetArtStyleGroup } from "@/project/tilesetArtStyleGroup";
 import type {
   AutotileGroup,
@@ -1125,12 +1126,22 @@ function fnvMixStr(hash: number, text: string | undefined): number {
 }
 
 const storeOwnedCatalogTokens = new WeakMap<TilesetDef, string>();
+const liveStoreCatalogTokenCache = new WeakMap<TilesetDef, { readonly lineage: number; readonly generation: number; readonly token: string }>();
 
 function catalogToken(tileset: TilesetDef): string {
+  // 불변/스토어 소유 타일셋은 제자리 수정 금지(projectClone 계약) — 27,648칸 FNV 해싱을 매 호출 반복하지 않는다.
   const immutable = isStoreOwnedEntry(tileset) || Object.isFrozen(tileset) || isFreshBundledTileset(tileset);
   if (immutable) {
     const cached = storeOwnedCatalogTokens.get(tileset);
     if (cached !== undefined) return cached;
+  }
+  const liveCurrent = store.getCurrent()?.tilesets?.[tileset.id] === tileset;
+  const storeVer = liveCurrent ? store.getVersionToken() : null;
+  if (storeVer) {
+    const liveCached = liveStoreCatalogTokenCache.get(tileset);
+    if (liveCached && liveCached.lineage === storeVer.lineage && liveCached.generation === storeVer.generation) {
+      return liveCached.token;
+    }
   }
   let sig = 0x811c9dc5;
   sig = fnvMixStr(sig, tileset.id);
@@ -1185,6 +1196,7 @@ function catalogToken(tileset: TilesetDef): string {
     sig.toString(16),
   ].join("|");
   if (immutable) storeOwnedCatalogTokens.set(tileset, token);
+  if (storeVer) liveStoreCatalogTokenCache.set(tileset, { lineage: storeVer.lineage, generation: storeVer.generation, token });
   return token;
 }
 

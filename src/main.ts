@@ -37,6 +37,7 @@ import { adoptElectronOpenProject } from "@/project/persistence/repository";
 import { initI18n } from "@/i18n";
 import { configureProjectInterviewBootPreparation } from "@/editor/projectInterviewBootPreparation";
 import { holdEditsForFolderSwitch } from "@/editor/leaveProject";
+import { yieldToIdleSlice } from "@/util/yieldToTask";
 
 // 첫 import 에서 이미 설치됐다(idempotent). 진입점에 남겨두는 이유는 부팅 순서에서
 // 이게 1번이라는 사실을 코드로 읽히게 하려는 것 — 누가 import 를 정리해도 의도가 남는다.
@@ -48,9 +49,11 @@ expectBootSettle();
 // 번들 타일셋 정의 JSON 은 부팅에 싣지 않는다(bundledJson.ts). 첫 화면 뒤 한가할 때 열린 프로젝트의 맵이 쓰는 칩셋 것만 읽어 둔다 —
 // 조립 도구·팔레트가 번들 판본을 물을 때 동기 읽기로 떨어지지 않게. 나머지는 쓰일 때 읽는다.
 afterBootSettled(() => {
-  const run = () => { void preloadBundledJsonForProject(store.getCurrent()).catch((error: unknown) => console.warn("[bundled-json] 미리 읽기 실패", error)); };
-  if (typeof requestIdleCallback === "function") requestIdleCallback(run, { timeout: 5_000 });
-  else setTimeout(run, 1_000);
+  void yieldToIdleSlice(2_000).then(() =>
+    preloadBundledJsonForProject(store.getCurrent(), { mapsOnly: true }).catch((error: unknown) =>
+      console.warn("[bundled-json] 미리 읽기 실패", error),
+    ),
+  );
 });
 // 번들의 모든 import 평가가 끝났다(여기까지가 «JS 내려받기 + 파싱 + 평가»).
 bootMark("js-ready");

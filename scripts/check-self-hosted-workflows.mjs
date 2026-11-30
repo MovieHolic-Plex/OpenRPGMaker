@@ -24,6 +24,9 @@ const MDC2_EXPRESSION = new RegExp([
   `(?:${HEAD_REPOSITORY}\\s*==\\s*${REPOSITORY}|${REPOSITORY}\\s*==\\s*${HEAD_REPOSITORY})`,
   String.raw`\)`,
   "&&",
+  // 선택: 저장소 킬스위치(vars.<키> != '...')나 조각 스위치(matrix.<키>). AND 로만 붙어 포크 검사를 우회할 수 없다.
+  String.raw`(?:vars\.[A-Za-z_][A-Za-z0-9_]*\s*!=\s*'[^']*'\s*&&)?`,
+  String.raw`(?:matrix\.[A-Za-z_][A-Za-z0-9_-]*\s*&&)?`,
   String.raw`fromJSON\s*\(\s*'(?<labels>[^']*)'\s*\)`,
   String.raw`\|\|`,
   "'(?<fallback>[^']*)'",
