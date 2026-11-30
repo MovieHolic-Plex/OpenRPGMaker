@@ -2,9 +2,10 @@ import { afterEach, describe, expect, it } from "vitest";
 import { createTeamBoardState, reduceTeamBoard } from "@/ai/piAgent/teamBoardState";
 import { publishTeamActivity } from "@/ai/piAgent/teamActivity";
 import { mountAiMapPresence } from "@/editor/aiMapPresence";
+import { mapRunQueue, resetMapRunQueueForTests } from "@/editor/aiMapRunQueue";
 import { resetJobNumbersForTest } from "@/editor/aiJobNumbers";
 import { editorState } from "@/editor/editorState";
-import { markDragOrigin } from "@/editor/panels/aiPresence";
+import { markDragOrigin, reportBackgroundBoard } from "@/editor/panels/aiPresence";
 import { closePresencePopover, disposePresencePopover } from "@/editor/panels/aiPresencePopover";
 import { mountAiStatusBar } from "@/editor/panels/aiStatusBar";
 import { setRegionClientRectResolver } from "@/editor/regionClientRect";
@@ -24,6 +25,7 @@ describe("aiMapPresence clickable badge → live progress popover", () => {
     unmountBar = null;
     disposePresencePopover();
     publishTeamActivity(null);
+    resetMapRunQueueForTests();
     setRegionClientRectResolver(null);
     resetJobNumbersForTest();
     restoreDom?.();
@@ -216,5 +218,92 @@ describe("aiMapPresence clickable badge → live progress popover", () => {
     pop?.querySelector<HTMLButtonElement>('[data-testid="ai-status-pop-detail-toggle"]')?.click();
     expect(pop?.dataset.detail).toBe("true");
     expect(pop?.querySelectorAll('[data-testid="ai-status-step-detail"]').length).toBeGreaterThanOrEqual(2);
+  });
+
+  it("shows multiple distinct top-left icons for parallel AIs on the same map and opens each AI popover on click", () => {
+    const { mapId } = setupHost();
+    unmountPresence = mountAiMapPresence();
+    const releases: Array<() => void> = [];
+    const hold = () => new Promise<void>((resolve) => { releases.push(resolve); });
+
+    try {
+      const q = mapRunQueue();
+      const fgTask = "북쪽 꽃밭 꾸미기";
+      q.enqueue({ mapKey: mapId, label: fgTask, force: true, region: { x: 1, y: 1, width: 4, height: 4 }, start: hold });
+      const bg1 = q.enqueue({ mapKey: mapId, label: "동쪽 연못 만들기", region: { x: 7, y: 1, width: 4, height: 4 }, start: hold });
+      const bg2 = q.enqueue({ mapKey: mapId, label: "남쪽 광장 만들기", region: { x: 1, y: 7, width: 4, height: 4 }, start: hold });
+      q.enqueue({ mapKey: mapId, label: "겹치는 꽃밭 보강", region: { x: 2, y: 2, width: 3, height: 3 }, start: hold });
+
+      let fgBoard = createTeamBoardState("single", fgTask, "proj-1");
+      fgBoard = reduceTeamBoard(fgBoard, { type: "agent_spawn", agentId: "fg_builder", role: "builder", mapId, mapName: "마을", task: fgTask });
+      fgBoard = reduceTeamBoard(fgBoard, { type: "agent_event", agentId: "fg_builder", event: { type: "tool_start", id: "t1", name: "stamp_object", args: { mapId, name: "꽃밭" } } });
+      publishTeamActivity(fgBoard);
+
+      let bg1Board = createTeamBoardState("single", "동쪽 연못 만들기", "proj-1");
+      bg1Board = reduceTeamBoard(bg1Board, { type: "agent_spawn", agentId: "bg_pond", role: "builder", mapId, mapName: "마을", task: "동쪽 연못 만들기" });
+      bg1Board = reduceTeamBoard(bg1Board, { type: "agent_event", agentId: "bg_pond", event: { type: "tool_start", id: "t2", name: "fill_region", args: { mapId } } });
+      reportBackgroundBoard(bg1.id, bg1Board);
+
+      const dock = document.querySelector<HTMLElement>('[data-testid="ai-status-map-dock"]');
+      expect(dock).not.toBeNull();
+      expect(dock?.hidden).toBe(false);
+      expect(dock?.dataset.count).toBe("4");
+
+      const icons = Array.from(dock!.querySelectorAll<HTMLButtonElement>('[data-testid="ai-status-map-icon"]'));
+      expect(icons.length).toBe(4);
+      expect(new Set(icons.map((icon) => icon.dataset.tone)).size).toBe(4);
+      expect(icons.filter((icon) => icon.dataset.state === "working").length).toBe(3);
+      expect(icons.filter((icon) => icon.dataset.state === "waiting").length).toBe(1);
+      expect(dock!.querySelector('[data-testid="ai-status-map-more"]')).toBeNull();
+
+      // 두 번째 병렬 AI 아이콘을 누르면 그 작업의 팝오버가 열린다.
+      const pondIcon = icons.find((icon) => icon.dataset.presenceId === `bg${bg1.id}:bg_pond`);
+      expect(pondIcon).toBeDefined();
+      pondIcon!.click();
+      const pop = document.querySelector<HTMLElement>('[data-testid="ai-status-pop"]');
+      expect(pop?.hidden).toBe(false);
+      expect(pop?.querySelector('[data-testid="ai-status-pop-task"]')?.textContent).toContain("동쪽 연못 만들기");
+      expect(pondIcon?.getAttribute("aria-expanded")).toBe("true");
+
+      // 세 번째 아이콘을 누르면 해당 작업으로 자연스럽게 전환된다.
+      const plazaIcon = icons.find((icon) => icon.dataset.presenceId === `bg${bg2.id}`);
+      expect(plazaIcon).toBeDefined();
+      plazaIcon!.click();
+      expect(pop?.hidden).toBe(false);
+      expect(pop?.querySelector('[data-testid="ai-status-pop-task"]')?.textContent).toContain("남쪽 광장 만들기");
+      expect(plazaIcon?.getAttribute("aria-expanded")).toBe("true");
+      expect(pondIcon?.getAttribute("aria-expanded")).toBe("false");
+    } finally {
+      for (const release of releases) release();
+    }
+  });
+
+  it("caps top-left map icons at 4 and shows +N overflow, including pre-spawn foreground runs", () => {
+    const { mapId } = setupHost();
+    unmountPresence = mountAiMapPresence();
+    const releases: Array<() => void> = [];
+    const hold = () => new Promise<void>((resolve) => { releases.push(resolve); });
+
+    try {
+      const q = mapRunQueue();
+      // 보드가 아직 오기 전의 전경 실행(영역 없음) + 같은 맵의 백그라운드 대기열 4건 → 총 5개.
+      q.enqueue({ mapKey: mapId, label: "전체 마을 다듬기", force: true, start: hold });
+      q.enqueue({ mapKey: mapId, label: "작업 2", start: hold });
+      q.enqueue({ mapKey: mapId, label: "작업 3", start: hold });
+      q.enqueue({ mapKey: mapId, label: "작업 4", start: hold });
+      q.enqueue({ mapKey: mapId, label: "작업 5", start: hold });
+
+      const dock = document.querySelector<HTMLElement>('[data-testid="ai-status-map-dock"]');
+      expect(dock?.hidden).toBe(false);
+      expect(dock?.dataset.count).toBe("5");
+
+      const icons = dock!.querySelectorAll<HTMLButtonElement>('[data-testid="ai-status-map-icon"]');
+      const more = dock!.querySelector<HTMLButtonElement>('[data-testid="ai-status-map-more"]');
+      expect(icons.length).toBe(4);
+      expect(icons[0]?.dataset.state).toBe("working");
+      expect(more?.textContent).toBe("+1");
+    } finally {
+      for (const release of releases) release();
+    }
   });
 });

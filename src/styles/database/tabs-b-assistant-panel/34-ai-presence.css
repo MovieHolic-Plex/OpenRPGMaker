@@ -300,3 +300,81 @@ body:has(.canvas-command-bar) .ai-map-region-tag::before { content: ""; flex: no
 body:has(.canvas-command-bar) .ai-map-region[data-state="working"] .ai-map-region-tag::before { animation: ai-presence-tag-spin 0.9s linear infinite; }
 @keyframes ai-presence-tag-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { body:has(.canvas-command-bar) .ai-map-region-tag::before { animation: none; } }
+
+/* ── 맵 캔버스 왼쪽 위 병렬 AI 아이콘 도크(aiMapPresence) ──
+   한 맵에서 여러 AI 가 동시에 일할 때 작업별 색·상태 점/스피너 아이콘을 최대 4개(+N) 나란히 띄운다.
+   누르면 해당 AI 의 공용 작업 상세 팝오버(.ai-status-pop)를 열고, 넘치면 작업 목록을 연다. */
+.ai-status-map-corner-hidden { display: none; }
+.ai-status-map-dock {
+  position: absolute; left: 14px; top: 12px; z-index: 2;
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg-raised) 92%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-default);
+  box-shadow: var(--shadow-pop);
+  pointer-events: auto;
+  transition: left 140ms ease;
+}
+.ai-status-map-dock[hidden] { display: none; }
+.ai-status-map-dock[data-offset="minimap"] { left: 234px; }
+.ai-status-map-icon {
+  --tone: var(--tone-0);
+  position: relative; flex: 0 0 auto;
+  display: grid; place-items: center;
+  width: 26px; height: 26px; padding: 0; margin: 0; box-sizing: border-box;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--tone) 42%, transparent);
+  background: color-mix(in srgb, var(--tone) 13%, var(--bg-raised));
+  color: var(--tone);
+  cursor: pointer; appearance: none;
+  transition: transform 120ms ease, border-color 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+}
+.ai-status-map-icon[data-tone="1"] { --tone: var(--tone-1); }
+.ai-status-map-icon[data-tone="2"] { --tone: var(--tone-2); }
+.ai-status-map-icon[data-tone="3"] { --tone: var(--tone-3); }
+.ai-status-map-icon[data-state="review"] { --tone: var(--warning); background: var(--tone); border-color: var(--tone); color: var(--on-accent); }
+.ai-status-map-icon[data-state="failed"] { --tone: var(--danger); background: var(--tone); border-color: var(--tone); color: var(--on-accent); }
+.ai-status-map-icon[data-state="draft"] { background: color-mix(in srgb, var(--tone) 18%, var(--bg-raised)); border-color: var(--tone); }
+.ai-status-map-icon:hover { transform: translateY(-1px); border-color: var(--tone); box-shadow: 0 2px 8px color-mix(in srgb, var(--tone) 26%, transparent); }
+.ai-status-map-icon:focus-visible { outline: var(--focus-outline); outline-offset: 2px; }
+.ai-status-map-icon[aria-expanded="true"] { border-color: var(--tone); box-shadow: 0 0 0 2px color-mix(in srgb, var(--tone) 34%, transparent); }
+.ai-status-map-icon-glyph {
+  position: relative; display: grid; place-items: center;
+  width: 14px; height: 14px; box-sizing: border-box;
+  font: 700 11px/1 var(--font-ui);
+}
+.ai-status-map-icon[data-state="working"] .ai-status-map-icon-glyph {
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--tone) 26%, transparent);
+  border-top-color: var(--tone);
+  animation: ai-presence-tag-spin 0.9s linear infinite;
+}
+.ai-status-map-icon[data-state="working"] .ai-status-map-icon-glyph::after {
+  content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--tone);
+}
+.ai-status-map-icon[data-state="waiting"] .ai-status-map-icon-glyph {
+  width: 12px; height: 12px; border-radius: 50%;
+  border: 1.5px dashed var(--tone);
+  animation: ai-status-dot-pulse 1.6s ease-in-out infinite;
+}
+.ai-status-map-more {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  height: 24px; min-width: 26px; padding: 0 7px; margin: 0; box-sizing: border-box;
+  border: 1px solid var(--border-default); border-radius: 999px;
+  background: var(--bg-inset); color: var(--text-2);
+  font: 700 11.5px/1 var(--font-ui); font-variant-numeric: tabular-nums;
+  cursor: pointer; appearance: none;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+.ai-status-map-more:hover { background: var(--bg-raised); color: var(--text-1); border-color: var(--text-3); }
+.ai-status-map-more:focus-visible { outline: var(--focus-outline); outline-offset: 2px; }
+.ai-status-map-more[data-attention="true"] {
+  border-color: color-mix(in srgb, var(--warning) 55%, transparent);
+  background: var(--warning-muted);
+  color: var(--warning);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-status-map-icon[data-state="working"] .ai-status-map-icon-glyph,
+  .ai-status-map-icon[data-state="waiting"] .ai-status-map-icon-glyph { animation: none; }
+}
