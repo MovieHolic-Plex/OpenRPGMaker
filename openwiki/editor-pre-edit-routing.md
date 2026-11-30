@@ -17,7 +17,29 @@
 | 브러시 카드 | 이름 붙은 2열 카드 | 이름 없는 56px 견본 4열(이름은 title·aria-label). 칩은 한 줄 가로 스크롤(「이 맵」 · 「전체」, 원래 이름은 title) |
 
 - 톱바는 52px, 가운데 레이어 분절은 회색 트랙 + 흰 띄운 칸(13px). 상품 점 「O OPRN Studio」 은 DOM 에만(aria-hidden).
-- 남은 단계(다음 PR): 도구 알약을 아래 한 줄 바로 내리고 조수 입구·활동 표면을 그 바에 합친다, 사이드바 스레드 접기.
+- 남은 단계(다음 PR): 사이드바 스레드 접기.
+
+### 아래 한 줄 바 · 진행 줄 (방향 C 2/3, 2026-11-30)
+
+조수의 입구는 **캔버스 아래 바 하나**다(`panels/canvasCommandBar.ts`, `canvas-command-bar`): [도구 \| 되돌리기 · 다시 실행 \| ✦ 입력 · 보내기].
+진행은 **바 바로 위 한 줄**(`panels/canvasLiveLine.ts`, `canvas-live-line`)이 말한다. 원천은 `aiPresence` 하나다.
+
+| 기능 | 옛 자리 | 새 자리 (코드) |
+|---|---|---|
+| 그리기 · 영역 · WFC · 되돌리기 | 가운데 위 알약 `.canvas-toolbar` | 같은 노드를 바 왼쪽 칸으로 옮겼다(`editor-zoom-controls`·`tool-*` testid 그대로). 다시 실행 `canvas-tool-redo` 를 더했다. 고른 도구는 파란 판 |
+| 작은 일 맡기기 | 알약 `small-task-open` | ⌘K 「조수: 작은 일 맡기기」(`commandRegistry` `small-task-open` → `smallTask/capsule.openCanvasSmallTask`, 바 위로 열린다) |
+| 조수 열기 | 톱바 「조수」 `topbar-assistant` · 우하단 ✦ 알약 `floating-ai-pill` | 바의 ✦ `canvas-command-open-assistant`. 두 옛 단추는 DOM 에만(hidden) |
+| 조수에게 한 줄 시키기 | 조수 도크 입력만 | 바 입력 `canvas-command-input`(Enter) → `sendCommandBarText` → 지금 대화(`sendAiBootIntent`, 도크가 없으면 예약 후 연다) |
+| 영역 드래그 지시 막대 | 영역 옆에 떠 있는 `selection-action-chips`(#5572 입력 먼저) | 같은 막대가 바의 입력 자리 `canvas-command-selection-slot` 에 꽂힌다(`EditScene.layoutDomOverlays` → `commandBarSelectionSlot()`, `.is-docked`, 위치 계산 없음). 앞에 「선택한 W×H」 조각 `selection-chip-size` — 누르면 빠른 동작·구역 태그·더 보기·해제 줄이 바 위로 펼친다. 바는 초점 고리를 두른다(`.has-selection`). 바가 없는 화면(AI 스튜디오 등)은 예전처럼 떠 있다 |
+| 조수 실시간 작업 카드 | 왼쪽 위 어두운 `ai-canvas-activity` | 진행 줄. 카드는 아래 바가 있을 때 `display:none`(DOM·상태 유지) |
+| 팀 날개 | 오른쪽 `ai-team-wing` · 도크 안 `ai-team-wing-inline` | 진행 줄 + 항목을 누르면 뜨는 작업 팝오버(`aiPresencePopover`). 날개는 아래 바가 있을 때 그리지 않는다 |
+| 진행 줄 | — | 「◌ 동작 · 맵 · N단계 \| ● 다른 맵 … +N ■」. 항목 → 작업 팝오버, +N → 작업 목록, ■ → 모두 멈춤. 끝난 일만 남으면 6초 뒤 숨는다 |
+| 지도 위 작업 표시 | 「#1 이름 · 동작 ▾」 머리띠 | 「◌ 동작」 한 조각이 점선 상자 위에 뜬다(번호·이름·▾ 는 DOM 에만, 누르면 같은 팝오버) |
+| 이벤트 표시(칠하는 레이어) | Ⓔ 원 배지 | 작은 호박색 점(`editSceneEventMarkers.createEventBadgeMarker`). 무엇인지는 마우스 말풍선, 그림은 이벤트 레이어 |
+| 포털 「⇢ 목적지」 배지 | 모든 레이어 | 이벤트 레이어에서만(`canvasPortalBadges` `data-edit-layer`). 맵 이동은 맵 이름 메뉴 「맵 바꾸기」 |
+
+- 계약: `test/canvasCommandBar.test.ts`(바 순서·보내기·꽂힘·「선택한 W×H」·진행 줄), `test/editorPanelsSuite22.test.ts`(알약: 되돌리기·다시 실행),
+  `test/studioBarActions.test.ts`(톱바 조수는 DOM 에만). e2e 는 조수 입구를 `canvas-command-open-assistant` 로 연다.
 - 계약: `test/studioBarActions.test.ts`(왼쪽 묶음 순서·맵 메뉴 항목), `test/floatingMinimapHud.test.ts`(숨김 기본·이벤트로 띄움),
   `test/editorPanelsSuite22.test.ts`(배율 알약 구성).
 

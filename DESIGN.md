@@ -16,7 +16,17 @@
 - Palette: header `바닥 타일` + search · ⋯ (frequent tiles moved into ⋯), one-line chips
   (selected = solid text-1), label-less 56px swatches in 4 columns (names in title/aria).
 - Tokens only (color-mix over `--text-1`/`--bg-base` for neutral tracks); no new hex.
-- Evidence: `/workspace/orm-uiC/shots/pr1-*.png` vs `/workspace/orm-uimock/shots/mock-C.png`.
+- Bottom bar (2/3): one glass bar centered at the canvas bottom (700px, radius 18, bottom 18):
+  36px tools (active = solid accent) | undo · redo | ✦ `<map>에 시키기…` + round send. It is
+  the only assistant entry; the top-bar 조수 and the floating ✦ pill stay in DOM only. An area
+  drag docks the selection bar into the input slot with a `선택한 W×H` token (accent-muted,
+  radius 8) and wraps the bar in a 1.5px accent focus ring; the token opens quick actions above.
+- Live line: a 40px glass capsule 84px above the bottom — spinner + bold action, muted
+  `· map · N단계`, other maps as dots, round ■ stop. It replaces the top-left dark activity
+  card and the team wing. On the map one blue `◌ 동작` tag floats above a dashed box.
+- Paint layers stay quiet: events are small amber dots, portal badges only on the event layer.
+- Evidence: `/workspace/orm-uiC/shots/pr1-*.png`, `pr2-idle|select|working.png` vs
+  `/workspace/orm-uimock/shots/mock-C.png` / `mock-C-working.png`.
 
 ## AI settings modal — rail + panes (2026-09-16)
 
