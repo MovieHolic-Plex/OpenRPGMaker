@@ -567,3 +567,51 @@
 .editor-layout .map-sidebar-section .ai-thread-gamewide-list { --thread-row-indent: 26px; }
 .editor-layout .map-sidebar-section .ai-thread-gamewide-list > .ai-thread-row { margin-left: 26px; width: calc(100% - 26px); }
 .editor-layout .map-sidebar-section .ai-thread-gamewide-list[hidden] { display: none; }
+
+/* 줄 끝 정렬 — 시안처럼 개수가 줄 오른쪽 끝(안쪽 10px)에 붙는다. 행 메뉴 ⋮ 는 칸을 차지하지 않고 같은 자리에 겹쳐,
+   올리거나 초점이 들어오면 개수 대신 보인다(누르는 자리는 그대로 행 안). */
+.editor-layout .map-sidebar-section .map-tree-panel .map-item {
+  position: relative; grid-template-columns: var(--map-row-toggle) 0 0 minmax(0, 1fr) 0 0; padding-right: 10px;
+}
+.editor-layout .map-sidebar-section .map-tree-panel .map-item > .map-tree-action,
+.editor-layout .map-sidebar-section .map-tree-panel .map-item > .map-tree-more {
+  position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+}
+.editor-layout .map-sidebar-section .map-tree-panel .map-item:is(:hover, :focus-within) .map-tree-thread-count { visibility: hidden; }
+.editor-layout .map-sidebar-section .map-tree-thread-count { color: color-mix(in srgb, var(--text-3) 85%, transparent); }
+.editor-layout .map-sidebar-section .map-tree-panel .map-tree-header-actions.is-quiet .map-tree-action > span { opacity: 0.8; transform: scale(0.88); }
+.editor-layout .map-sidebar-section .ai-thread-group .ai-thread-row:not(.is-selected):not(.is-working) { color: color-mix(in srgb, var(--text-2) 88%, transparent); }
+/* 맵 이름 왼쪽의 조수 숫자 아이콘(mapTreeAiBadges)은 시안처럼 이름 오른쪽 7px 점이 된다 — 작업 중 파랑 · 대기 옅은 호박.
+   개수·종류 글자는 DOM(dataset.count · textContent)에 남고 title 이 읽는다. 순서만 CSS order 로 옮긴다. */
+.editor-layout .map-sidebar-section .map-tree-panel .map-item .map-tree-name-line > * { order: 1; }
+.editor-layout .map-sidebar-section .map-tree-panel .map-item .map-tree-name-line > .map-tree-ai-badge,
+.editor-layout .map-sidebar-section .map-tree-panel .map-item .map-tree-name-line > .ai-thread-map-badge { order: 2; }
+.editor-layout .map-sidebar-section .map-tree-panel .map-item .map-tree-name-line > .map-tree-thread-count { order: 3; }
+.editor-layout .map-sidebar-section .map-tree-panel .map-tree-name-line .map-tree-ai-badge {
+  width: 7px; min-width: 7px; height: 7px; margin: 0 0 0 auto; padding: 0; border: 0; overflow: hidden;
+  color: transparent; font-size: 0; line-height: 0;
+}
+.editor-layout .map-sidebar-section .map-tree-panel .map-tree-name-line .map-tree-ai-badge.is-working {
+  background: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+.editor-layout .map-sidebar-section .map-tree-panel .map-tree-name-line .map-tree-ai-badge.is-waiting {
+  background: color-mix(in srgb, var(--warning) 55%, transparent); box-shadow: none;
+}
+.editor-layout .map-sidebar-section .map-tree-panel .map-tree-name-line .map-tree-ai-badge + .ai-thread-map-badge { margin-left: 6px; }
+.editor-layout .map-sidebar-section .map-tree-panel .map-tree-name-line :is(.map-tree-ai-badge, .ai-thread-map-badge) ~ .map-tree-thread-count { margin-left: 0; }
+/* 작업 중인 대화 줄 — 제목 앞 점 대신 도는 고리, 끝의 때 대신 파란 「작업 중」(시안 mock-C-working). */
+.editor-layout .map-sidebar-section .ai-thread-row.is-working { color: var(--accent); font-weight: 550; }
+.editor-layout .map-sidebar-section .ai-thread-row.is-working::before {
+  content: ""; flex: none; box-sizing: border-box; width: 12px; height: 12px; margin: 0 8px 0 -3px; border-radius: 50%;
+  border: 1.8px solid color-mix(in srgb, var(--accent) 22%, transparent); border-top-color: var(--accent);
+  animation: ai-thread-row-spin 0.9s linear infinite;
+}
+.editor-layout .map-sidebar-section .ai-thread-row.is-working .ai-thread-row-badge.is-working {
+  order: 3; width: auto; height: auto; margin: 0 0 0 8px; overflow: visible; border-radius: 0; background: transparent;
+  color: var(--accent); font: 500 11.5px/1 var(--font-ui);
+}
+.editor-layout .map-sidebar-section .ai-thread-row.is-working .ai-thread-row-when { display: none; }
+@keyframes ai-thread-row-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .editor-layout .map-sidebar-section .ai-thread-row.is-working::before { animation: none; }
+}
