@@ -887,6 +887,15 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     if (heavyWireWarmupRunning) warmupUrgentForSend = true;
     flushWarmupWaiters();
   };
+  const withActivePiForeground = async <T>(run: () => Promise<T>): Promise<T> => {
+    activePiDispatches += 1;
+    wakeWarmupForSend();
+    try {
+      return await run();
+    } finally {
+      activePiDispatches = Math.max(0, activePiDispatches - 1);
+    }
+  };
   let dialogueMeasurerWarmed = false;
   const warmDialogueMeasurerOnce = (): void => {
     if (disposed || dialogueMeasurerWarmed) return;
@@ -3287,7 +3296,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     if (cli && journal.model && engine?.cli === cli && loadAiConfig().model !== journal.model) saveAssistantEngine({ ...engine, routineModel: journal.model, deepModel: journal.model });
     proceed();
   };
-  const runPiTurn = async (command: ParsedPiCommand, displayText: string, plan: PiRunPlan | null, opts: { readonly questionPromoted?: boolean; readonly slotClaimed?: boolean; readonly initialToolNames?: readonly string[]; readonly intentNote?: string | null;
+  const runPiTurnInner = async (command: ParsedPiCommand, displayText: string, plan: PiRunPlan | null, opts: { readonly questionPromoted?: boolean; readonly slotClaimed?: boolean; readonly initialToolNames?: readonly string[]; readonly intentNote?: string | null;
     /** 이 턴을 낸 스레드 — 없으면 보이는 스레드. 턴의 말풍선·작업 카드·저장·상태는 끝까지 이 스레드에 붙는다(그 사이 다른 스레드를 봐도). */
     readonly thread?: AiThread;
     /** 보낸 문장 말풍선을 send() 가 분류 전에 이미 붙였다. */
@@ -3554,6 +3563,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     if (tilesetQuestion && !disposed && threads.get(thread.id) === thread) showTilesetChangeCard(thread, tilesetQuestion);
     if (storeCards.length && !disposed && threads.get(thread.id) === thread) showStoreCards(thread, storeCards);
   };
+  const runPiTurn: typeof runPiTurnInner = (command, displayText, plan, opts) =>
+    withActivePiForeground(() => runPiTurnInner(command, displayText, plan, opts));
   /**
    * 스토어 카드(aiStoreCard). 넣기·그리기·있는 타일 고르기는 후속 요청을 평소 전송 경로로 보낸다. 올리기·숨기기는 카드 안에서 끝난다.
    * 없는 기물 그리기 요청(generate_missing_object)은 이 턴의 것을 모두 한 묶음 카드로 — 공방 작업 줄에 함께 서서 동시에 그리고,
@@ -3645,7 +3656,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       if (!sentFix && !thread.turnBusy) setStatusFor(thread, "대기");
     }
   };
-  const plainPiTurn = async (text: string, turnOptions?: {
+  const plainPiTurnInner = async (text: string, turnOptions?: {
     readonly team?: boolean;
     /** 같이 도는 실행(맵별 대기열)은 보낸 순간의 맵·선택으로 해석한다 — 사용자는 그 사이 다른 맵으로 옮겼을 수 있다. */
     readonly mapId?: string | null;
@@ -3725,6 +3736,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       timing,
     };
   };
+  const plainPiTurn: typeof plainPiTurnInner = (text, turnOptions) =>
+    withActivePiForeground(() => plainPiTurnInner(text, turnOptions));
   // ── 맵별 실행(aiMapRunQueue) ──
   // 각 스레드는 자기 집 맵(homeMapId)의 표를 대기열에 올리고 자기 로그에서 돈다 — 다른 맵이면 동시에 돌고,
   // 같은 맵이면 앞 스레드가 끝날 때까지 기다린다(맵 하나에 조수 한 명).
@@ -4048,15 +4061,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       }
     }
   };
-  const dispatchPiSend: typeof dispatchPiSendInner = async (thread, req) => {
-    activePiDispatches += 1;
-    wakeWarmupForSend();
-    try {
-      await dispatchPiSendInner(thread, req);
-    } finally {
-      activePiDispatches = Math.max(0, activePiDispatches - 1);
-    }
-  };
+  const dispatchPiSend: typeof dispatchPiSendInner = (thread, req) =>
+    withActivePiForeground(() => dispatchPiSendInner(thread, req));
   /**
    * 영역 드래그 지시가 현재 스레드를 이어 쓸지, 새 스레드로 분기할지 결정한다.
    * - 다른 맵 스레드·작업/대기 중인 스레드면 분기한다.
