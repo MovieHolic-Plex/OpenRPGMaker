@@ -442,8 +442,6 @@ function renderObjectPalette(container: HTMLElement, focusSnapshot: ReturnType<t
     && objectPalettePane.root.parentElement === existingPane
     && (existingPane.dataset.headerKey ?? "") === headerKey
   ) {
-    const kindToggle = paletteKindToggle();
-    if (container.firstChild !== kindToggle) container.prepend(kindToggle);
     ensureReliefSidePanel(container);
     objectPalettePane.show();
     const inputs = paletteRenderInputs();
