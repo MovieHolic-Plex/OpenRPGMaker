@@ -74,12 +74,11 @@ WebGL 한 장으로 얹는다. 그림은 이미지 모델로 만들고, 생성 �
 
 ## 표본과 검증
 
-- 표본 생성: `scripts/content/generate-title-art-samples.mts` — 네 프리셋의 키아트와 맞춘 효과를
-  `verify-shots/title-opening/art/<preset>.jpg` / `.effects.json` 에 남긴다. 헤드리스라 맞춤은 컴패니언 `/v1/chat/completions` 를 쓴다.
+- 표본 생성: `scripts/content/generate-title-art-samples.mts` — 네 프리셋의 키아트와 맞춘 효과 JSON 을
+  `verify-shots/title-opening/art/` 아래에 남긴다. 헤드리스라 맞춤은 컴패니언 `/v1/chat/completions` 를 쓴다.
 - 런타임 QA: `npm run qa:runtime -- --scenario title-effects` (다른 프리셋은 `TITLE_FX_PRESET=moonlitCastle` 등).
   픽스처 `scripts/qa/runtime/title-effects-fixture.mts` 는 표본 그림으로 **편집기와 같은 도구 호출**(`titleArtToolCalls` → `runTool`)을
-  돌려 프로젝트를 만든다 — player.html + export shim 까지 저작 데이터가 도달하는지 보는 것이다.
-  결과는 `verify-shots/runtime-qa/title-effects/SUMMARY.md`(다른 프리셋은 `title-effects-<preset>/`) 부터 읽는다.
+  돌려 프로젝트를 만든다 — `player.html` + export shim 까지 저작 데이터가 도달하는지 보는 것이다.
 - 타이틀 DOM testid: 글자 제목 `title-text`(`h1.rm-title-screen-title`, `data-logo-style`), 그림 로고 `title-logo`,
   부제 `title-logo-subtitle`. 메뉴는 `.rm-title-menu[data-menu-style]`.
   - 제목 줄 높이(jrpg-loop-1 D15): `fitTitleTextNodes` 가 제목 `h1` 에 인라인 `line-height:1.1` 을 건다 — 부제 위치가 제목 높이 = 줄 수 × 글자 크기 × 1.1 로 계산되는데 다른 CSS 가 줄 높이를 40px 로 덮으면 두 줄 제목이 부제를 덮었다(긴 제목 실측).
@@ -178,7 +177,7 @@ readPixels 완료까지 중앙값은 **90.8→73.7 / 98.4→76.5 / 88.2→77.9ms
 
 ## Independent opening timelines
 
-See [opening-animatic-authoring.md](opening-animatic-authoring.md) for the actual assistant tools, shared renderer, sprite poses, timed audio, preview evidence, and title/idle/New Game entry contracts; [opening-reference-study.md](opening-reference-study.md) holds source-qualified game research.
+See [opening-animatic-authoring.md](opening-animatic-authoring.md) for the actual assistant tools, shared renderer, sprite poses, timed audio, preview evidence, and title/idle/New Game entry contracts.
 
 ## Emerald monster opening atmosphere (2026-10-04)
 
@@ -223,7 +222,8 @@ continues to use its existing alias.
 
 ### Emerald professor native poses (2026-10-04)
 
-(Superseded 2026-10-18: the generated Emerald opening is now six layered `animatic` shots, see [emerald-monster-production.md](emerald-monster-production.md); `upgradeLegacyEmeraldMonsterOpening` converts generator-made still books on repair and leaves an authored pose strip alone.) The legacy pose-strip path rendered a reviewed 384×64 strip (six 64×64 poses) on the shared introduction. Scene orders hold neutral/blink/talk and selected gesture frames on one 6fps clock. `openingPortraitMotion.ts` owns canvas/decode/visibility/reduced-motion/cleanup, while the cinematic runner owns Enter and BGM. Emerald portrait boxes use 128×128, exact 2× of the native 64 square. The actual exported-player probe is `scripts/qa/runtime/pokemon-native-motion.mjs`; candidate gallery proof does not establish exported playback or saved persistence.
+(Superseded 2026-10-18: the generated Emerald opening is now six layered `animatic` shots, see [emerald-runtime-surfaces.md](emerald-runtime-surfaces.md); `upgradeLegacyEmeraldMonsterOpening` converts generator-made still books on repair and leaves an authored pose strip alone.) The legacy pose-strip path rendered a reviewed 384×64 strip (six 64×64 poses) on the shared introduction. Scene orders hold neutral/blink/talk and selected gesture frames on one 6fps clock. `openingPortraitMotion.ts` owns canvas/decode/visibility/reduced-motion/cleanup, while the cinematic runner owns Enter and BGM. Emerald portrait boxes use 128×128, exact 2× of the native 64 square. The actual exported-player probe is `scripts/qa/runtime/pokemon-native-motion.mjs`; candidate gallery proof does not establish exported playback or saved persistence.
+
 ## 타이틀 키보드 이동·크레딧 닫기 (2026-10-04)
 
 `player.ts`의 위/아래·W/S 선택 이동은 `updateTitleSelection`으로 기존 메뉴의 선택 클래스,
@@ -235,8 +235,7 @@ ARIA, tab stop, 디버그 선택값과 포커스만 바꾼다. `renderTitle`을 
 (Enter/Z/Space/E, Esc/X)로 닫는다. 반복 입력은 닫지 않는다. native dialog가 열린 동안
 window capture에서 키 전파를 막아 편집기 document capture의 Escape 처리보다 먼저 소유한다.
 닫을 때 리스너를 제거하고 기존 콜백으로 타이틀 선택 항목에 포커스를 돌린다.
-회귀 계약은 `test/titleScreen.test.ts`, `test/titleLicenseNotice.test.ts`.
-이번 변경에서는 세션 테스트 실행 제한에 따라 테스트·브라우저 QA를 실행하지 않았다.
+회귀 계약은 `test/titleLicenseNotice.test.ts`.
 
 # 첫 제작의 필수 타이틀·오프닝 (2026-10-04)
 
@@ -254,48 +253,21 @@ window capture에서 키 전파를 막아 편집기 document capture의 Escape �
   GPU 해상도 상한과 소프트웨어 GPU 0.5 배율은 유지한다. 오프닝 정지 그림도 cover로 화면을 채운다.
   서술은 keep-all로 한국어 낱말을 보존하며, 한 낱말이 화면보다 길 때만 anywhere로 나눈다.
 - `firstPresentation.ts`: 작품 전용 등록 배경, 제목, 로고 스타일, 등장 순서, 전환, cover 맞춤을 요구한다.
-  오프닝은 활성화·장면 그림/영상·짧은 서술·건너뛰기·각 양수 durationMs와 전체 12초 이내를 요구한다.
+  오프닝은 활성화·장면 그림/영상·짧은 서술·건너뛰기·양수 `durationMs` 를 요구한다(옛 3컷/12초 상한은 아래 스토리보드·원곡 BGM 정책으로 폐기).
   기본 마을에 제목만 바꾼 결과와 꺼진/빈/글뿐인 오프닝은 거부한다.
 - `show_title_opening`: 현재 연결된 타이틀/오프닝의 실제 원화와 설정을 모델에 전달한다.
   검수 완료는 전체 맵 이미지와 모든 연결 원화의 전달 및 5축 근거를 요구한다. 원화 교체도 검수 서명을 만료시킨다.
   SQLite 자산이 dataUrl 대신 내용 주소 ref를 가지면 브라우저 자산 브리지에서 실제 그림을 읽어 512px PNG로 전달한다.
   원화 검수는 실제 재생의 증거가 아니다. 정본 저장 후 재로드 및 내려받은 전용 플레이어에서 자연 재생을 별도로 확인한다.
 
-회귀 계약: `test/piFirstPlay.test.ts`, `test/piFirstPresentation.test.ts`.
-세션의 테스트 실행 제한을 따른다. 유닛/전체 게이트를 실행하지 않았을 때 통과로 보고하지 않는다.
+회귀 계약: `test/piFirstPlay.test.ts`.
 
 ## 시네마틱 장면 연출과 백그라운드 준비 (2026-10-04)
 
-RPG 일곱 작품 공식 자료 조사/적용의 범위는 [rpg-opening-research.md](rpg-opening-research.md).
-`system.opening.scenes`의 image 장면은 선택 `direction`을 저장한다. camera.from/to는
-[초점x,초점y,배율](좌표0..1, 배율1..1.6), transition은 cut/dissolve/fade/flash와 0..1000ms,
-최대4개 effects(godRays/motes/mist/glow), soundResourceId, narrationDelayMs(0..2000)를 지원한다.
-`cinematicDirection.ts`가 파일 로드와 도구의 엄격한 계약을 공유한다. 틀린 좌표·효과 앵커·미지 필드는 버리지 않고 거부한다.
-기존 none/fade/pan/zoom 장면은 그대로 읽는다. 편집기 이미지→이미지 교체는 direction을 보존하고
-텍스트/영상으로 바꾸면 지운다. 움직임 변경은 기존 camera를 해제한다. 전환은 편집기에서도 선택할 수 있다.
-
-`generate_opening_image`는 원경을 강제하지 않는다. `referenceResourceId`가 있으면 정본 그림을 읽어
-512px PNG 참조로 이미지 모델에 실제 전달한다(브라우저·Bun 양쪽). 참조 읽기 실패는 생성 실패이며
-참조 없이 다른 그림을 만들고 성공했다고 하지 않는다. 첫 제작 계약은 세 컷/실제 그림2장 이상/총12초이고,
-`show_title_opening`으로 모든 연결된 원화를 검수한다. 단일 확대 스틸은 첫 제작 합격 조건을 충족하지 못한다.
-
-`cinematicAssets.ts`는 플레이어 셸이 소유하는 2병렬·완료8항목 이미지 준비 캐시다. HTTP 그림을 blob URL로
-공유해 컷 전환에서 같은 요청을 반복하지 않는다. 타이틀 첫 페인트 뒤 첫 두 컷을 준비하고 재생 중 다음 두 컷을 앞서 읽는다.
-빠른 새 게임 입력은 첫 그림의 decode까지 타이틀을 유지한다. 그림 장면의 시간·카메라·효과·음성은
-그림을 읽은 뒤 시작한다. 다음 그림을 기다릴 때 이전 프레임을 유지하고 실패에는 R 재시도/Enter 진행/Esc 건너뛰기를 제공한다.
-
-엔진 모듈을 미리 읽되 게임 세션·Phaser 씬을 먼저 만들지 않는다(오프닝 중 자동 이벤트/게임 음악/입력 선행 금지).
-기존 번들 워밍은 사용된 업로드 이미지·조사 아이콘도 포함하며 2병렬 low priority다. 오프닝 그림은 별도 캐시로 준비한다.
-마지막 오프닝 프레임은 맵 준비 동안 배경으로 이어진다. Phaser 텍스처 생성/맵 구성까지 백그라운드로 완료하는 것은 아니다.
-새 게임 취소/셸 종료는 타이머·미디어·WebGL·캐시를 정리한다. reduced motion은 카메라 이동/섬광/애니메이션을 비활성화한다.
-
-시각 QA 보강: 다음 컷을 읽는 동안 이전 WebGL은 `freezeTitleEffects`로 rAF만 멈춘다.
-디졸브가 끝나거나 이전 컷이 제거된 뒤 `stopTitleEffects`로 문맥을 해제한다. 화면에 남은
-캔버스에 loseContext를 먼저 호출하면 Chromium이 흰 lost-context 그림을 합성할 수 있다.
-출하 플레이어 촬영은 animations:allow로 실제 카메라·전환을 보존하고 이전 컷 대신
-현재 `.cinematic-shot:not([data-previous-shot])`의 원화를 검사한다.
-
-배경 엔진 준비에서도 `ensurePhaser()` → `import(PlayScene)` 순서를 지킨다. `PlayScene`은 모듈 평가 때 `getLoadedPhaser()`를 읽으므로 둘을 `Promise.all`로 병렬화하면 빠른 스킵에서 부팅이 실패한다. 로딩 QA는 Phaser 응답을 잡아 둔 채 Esc를 누른 뒤 해제해 이 의존성을 실제 출하물에서 확인한다.
+- `system.opening.scenes`의 image 장면은 선택 `direction`을 저장한다: `camera.from/to` `[초점x, 초점y, 배율]`(0..1, 배율 1..1.6), `transition`(`cut`/`dissolve`/`fade`/`flash`/`dither`, 0..1000ms), 최대 4개 `effects`(`godRays`/`motes`/`mist`/`glow`), `soundResourceId`, `narrationDelayMs`(0..2000). `cinematicDirection.ts`가 파일 로드와 도구의 엄격한 계약을 공유한다.
+- `generate_opening_image`는 `referenceResourceId`가 있으면 정본 그림을 읽어 512px PNG 참조로 이미지 모델에 전달하며(읽기 실패 시 생성 실패), `show_title_opening`으로 연결된 원화를 검수한다.
+- `cinematicAssets.ts`는 플레이어 셸 소유의 2병렬·완료 8항목 이미지 준비 캐시다. 다음 컷을 읽는 동안 이전 WebGL은 `freezeTitleEffects`로 rAF만 멈추고 디졸브 종료/제거 뒤 `stopTitleEffects`로 문맥을 해제한다(화면에 남은 캔버스에 `loseContext`를 먼저 부르면 흰 프레임이 합성될 수 있다).
+- 배경 엔진 준비는 반드시 `ensurePhaser()` → `import(PlayScene)` 순서를 지킨다(`PlayScene` 모듈 평가 시 `getLoadedPhaser()`를 읽으므로 `Promise.all` 병렬화 시 빠른 스킵에서 부팅 실패).
 
 ## 글자·장면 오프닝 연출 (2026-10-04)
 
@@ -329,16 +301,10 @@ DB 「오프닝」/「게임오버」 장면 폼에서 기본형·글자·장면
 사용자가 글자 중심을 요청한 경우 서로 다른 기본형으로 저작한 2개 이상의 text 장면도
 인정한다. 기본 그림형은 최소 3개 이야기 장면과 서로 다른 실제 그림 2장 이상을 유지한다.
 
-근거: `verify-shots/opening-typography/README.md`(실제 조수 → 정본 저장·재로드 →
-수정하지 않은 UI 내보내기 → 출하 player.html 재생/GIF). 기능별 fixture는 실제 게임
-저작과 구별하여 `features/SUMMARY.md`에 기록한다. vitest/전체 typecheck/게이트는
-세션 실행 제한 때문에 실행하지 않는다. 회귀 계약은 `test/cinematicPresentation.test.ts`.
-
 ## 스토리보드·독립 그림 모션·원곡 BGM (2026-10-04 후속)
 
-앞의 세 컷/12초 첫 제작 제한은 폐기했다. 그림 중심 기본은 서로 다른 실제 배경 5장 이상,
-5~8컷/25~45초 권장·최대90초·자동진행·건너뛰기다. 의도적인 글자 중심의 기존 계약은 유지한다.
-`firstPresentation`과 `firstScene` 두 검사 및 일반 context/capability 지침을 같이 바꿨다.
+그림 중심 오프닝 기본은 서로 다른 실제 배경 5장 이상, 5~8컷/25~45초 권장·최대 90초·자동진행·건너뛰기다
+(의도적인 글자 중심의 기존 계약은 유지). `firstPresentation`과 `firstScene` 두 검사 및 일반 context/capability 지침을 같이 바꿨다.
 
 `direction.layers` 최대4개의 독립 그림을 저장한다. `cinematicLayers.ts` 엄격 파서가 SQLite 로드,
 도구, 편집기 쓰기에 공통이다. width(무대 너비 비율0.05..1.5), depth(background/foreground),
@@ -365,25 +331,13 @@ piano/bell/strings/bass, gain/pan과 MIDI pitch36..96·beat·duration·velocity�
 캐시에서 타이틀 표시 후 미리 받아 오프닝 재생 때 같은 URL을 재요청하지 않는다. 다음 컷 이미지/
 전경을 준비하는 동안 현재 컷 시간·모션은 유지하고, 디코드 완료 후 새 컷 시계가 시작된다.
 기존 시작 맵 이미지와 엔진 모듈 워밍은 유지한다. Phaser 씬/텍스처 등록 자체는 실제 시작 때 수행한다.
-회귀 계약 `test/openingProduction.test.ts`; 이 세션의 vitest/전체 게이트 실행 제한을 따른다.
-
-실제 제작 증거는 `verify-shots/opening-production/`에 둔다. 기존 저장 게임을 실제 Pi 조수로
-수정한 것이며, 새 프로젝트 첫 제작의 자동 성공률을 입증하는 기록은 아니다. 배경5장/투명 전경2장,
-6컷/30.1초, BGM 후보 비교와 원곡 「기억의 태엽소리」(78BPM/16마디/49.23초)를 생성했다.
-이번 증거의 원곡 생성은 비교 후에도 원곡을 요청한 명시적 작업이다. 후보가 모두 부적합한 상황의
-자동 fallback 성공률과 구별한다. 악보의 잘못된 MIDI 저음은 도구가 거부하고 조수가 수정했다.
-`assistant-receipt.json`은 실제 tool_start/end를 id로 결합한 기록이며, 정본 저장·일반 재로드,
-네이티브 독립 그림 입력의 변경/재로드/복원을 따로 기록한다.
 
 마지막 그림 합성은 `shot.clientWidth/clientHeight` 논리 좌표를 출력 canvas의 화면 해상도로
-확대해서 그린다. 좌표 확대를 빼면 인계 그림 대부분이 투명하게 비고, canvas 자체를320×240으로
-낮추면 확대된 원화가 심하게 픽셀화된다. 화면 크기/네 모서리 alpha를 출하 fixture로 확인한다. 효과 캔버스와
-글자는 합성 대상이 아니며, 그려진 인물의 관절·표정 영상 애니메이션을 제공한다는 뜻도 아니다.
-런타임 셸은 자연 종료한 오프닝 음악을 실제 맵 준비까지 유지하고 ready에서600ms로 낮춘다.
+확대해서 그린다. 좌표 확대를 빼면 인계 그림 대부분이 투명하게 비고, canvas 자체를 320×240으로
+낮추면 확대된 원화가 심하게 픽셀화된다. 효과 캔버스와 글자는 합성 대상이 아니다.
+런타임 셸은 자연 종료한 오프닝 음악을 실제 맵 준비까지 유지하고 ready에서 600ms로 낮춘다.
 건너뛰기/닫기/다시 시작은 즉시 멈추며, 부팅 실패에서는 음악을 낮추고 복구 화면으로 간다.
-편집기 미리보기는 시퀀스 종료 시 음악도 끝낸다. Phaser 텍스처를 미리 등록하거나 맵 로딩 시간을
-없앴다는 뜻은 아니다. 느린 첫 실행의 인계 중 무음 공백을 없애는 것이다.
-출하 검증은 편집기 play를 거치지 않고 UI로 받은 ZIP의 `player.html`에서 수행한다.
+편집기 미리보기는 시퀀스 종료 시 음악도 끝낸다. 출하 검증은 UI로 받은 ZIP의 `player.html`에서 수행한다.
 
 ### 참고한 연출 계약
 
@@ -405,7 +359,7 @@ piano/bell/strings/bass, gain/pan과 MIDI pitch36..96·beat·duration·velocity�
 
 타이틀 크레딧 진입은 authored confirm, Escape/닫기로 돌아오면 authored cancel SE를 사용한다. 오프닝 장면 SE는 플레이어 SE 볼륨 설정을 따른다. `scripts/qa/audio-background-start-player.mjs`는 출하 플레이어의 분리 fixture에서 정상/느린 엔진/빠른 skip을 검증하고, 실제 WAV hash와 title cursor/confirm/cancel 및 첫 맵 음악의 재생을 대조한다. 실제 6컷 정본과 두 선택지는 `live-first-game-player.mjs`로 별도 검수한다.
 
-실제 Chromium 이동에서 document로 소비한 짧은 키 탭이 Phaser의 다음 프레임 이벤트로 다시 전달돼 한 칸 더 이동하는 사례를 확인했다. `Input`은 같은 DOM KeyboardEvent를 WeakSet으로 한 번만 캡처한다. 문서→다음 프레임 Phaser 전달 순서 계약은 `runtimeInputEditableTargets.test.ts`에 둔다.
+실제 Chromium 이동에서 document로 소비한 짧은 키 탭이 Phaser의 다음 프레임 이벤트로 다시 전달돼 한 칸 더 이동하는 사례를 확인했다. `Input`은 같은 DOM KeyboardEvent를 WeakSet으로 한 번만 캡처한다.
 
 ## 타이틀 앞 인트로 트랙·별·달리기·PRESS START·이름 쇼케이스 (2026-10-25, 아스트라 호라이즌 1.18)
 

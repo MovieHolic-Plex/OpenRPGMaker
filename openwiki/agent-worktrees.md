@@ -18,10 +18,10 @@
 | 작업 종류 | 워크트리 | 비고 |
 |---|---|---|
 | 에디터 UI · 인터프리터 · 스키마 · 런타임 코드 | **사용** | `AGENTS.md` §5 예외 — DB 저장 의무 없음 |
-| 맵·이벤트·데모 등 **저작 콘텐츠** | **사용 금지(또는 project id 분리)** | LegacyDb 프로젝트 행이 공유 싱글턴이라 마지막 저장이 이긴다 |
+| 맵·이벤트·데모 등 **저작 콘텐츠** | **사용 금지(또는 프로젝트 폴더 분리)** | 같은 `project.sqlite` 폴더를 공유하면 마지막 저장이 이긴다(과거 LegacyDb 싱글턴 행 제약은 이관 전용 역사 기록) |
 
-워크트리는 **파일만** 분리한다. LegacyDb 행, 포트, `.env`, `node_modules` 는 별도 처리가 필요하며
-아래 스크립트가 뒤의 셋을 자동으로 처리한다. LegacyDb 는 처리하지 않는다.
+워크트리는 **파일만** 분리한다. 프로젝트 데이터 폴더(과거 LegacyDb 행 포함), 포트, `.env`, `node_modules` 는 별도 처리가 필요하며
+아래 스크립트가 뒤의 셋을 자동으로 처리한다. 프로젝트 데이터 폴더는 분리하지 않는다.
 
 ## 명령
 
@@ -139,7 +139,7 @@ for t in task-a task-b task-c; do npm run wt create "$t" & done; wait
   vite 를 직접 부르면 이 분리가 안 걸려 메인·다른 워크트리 서버의 캐시를 덮는다 — 런처를 쓰거나 `VITE_CACHE_DIR` 을 준다.
 - **브랜치 네임스페이스·`.git` 은 공유** — 에이전트의 main 체크아웃·병합·push 금지 규칙이
   그대로 적용된다.
-- **LegacyDb 프로젝트 행은 싱글턴** — 저작 콘텐츠 작업은 병렬화 금지(AGENTS.md hard rule).
+- **같은 SQLite 프로젝트 폴더 공유 금지** — 저작 콘텐츠 작업은 프로젝트 폴더를 분리하지 않는 한 병렬화 금지(과거 LegacyDb 싱글턴 제약은 이관 전용 역사 기록, AGENTS.md hard rule).
 - **dev 서버/e2e 는 리소스가 크다** — 수십 개가 동시에 vite·playwright 를 띄우면 CPU/메모리가
   먼저 한계에 간다. 생성 자체는 가볍고, 서버는 필요한 것만 띄운다.
 
@@ -191,8 +191,8 @@ npm run gates -- --only typecheck
 
 ### 왜 기준선 방식인가
 
-이 저장소의 테스트 기준선은 **이미 빨간불**이다(기록 시점: `typecheck:app` 초록, `vitest`
-205 failed / 5600 passed / 5809 total / 90 failed files (captured 2026-08-19, `.omo/gates-baseline.json`). "전부 초록"을 요구하면 게이트가 무용지물이 되므로,
+이 저장소의 테스트 기준선은 **이미 빨간불**이다(예시 실측 2026-10-26: `typecheck:app` 초록, `vitest`
+21,636 total / 19,018 passed / 2,579 failed, `.omo/gates-baseline.json`). "전부 초록"을 요구하면 게이트가 무용지물이 되므로,
 기준선 대비 **새로 생긴** 실패만 회귀로 취급한다.
 
 - typecheck: 파일별 오류 수가 기준선보다 **늘어난** 파일만 회귀
@@ -254,8 +254,7 @@ npm run gates -- --only typecheck
   `git worktree remove` 가 등록은 풀어도 디렉터리 삭제는 `Permission denied` 로 실패한다.
   `git worktree list` 가 정본이다. 껍데기는 프로세스가 놓은 뒤 지우면 된다.
 - **커밋 이후에 생긴 미추적 파일** — `git add -A` 는 그 시점에 없던 파일을 담지 못한다.
-  워크트리를 지우기 전에 `ls` 로 남은 파일을 직접 확인할 것. 실측: 커밋 후 생성된 831줄 스크립트
-  (`scripts/gen-combined-town-chipset-report.mts`)가 정리 중에 발견돼 회수됐다.
+  워크트리를 지우기 전에 `ls` 로 남은 파일을 직접 확인할 것. 실측: 커밋 후 생성된 831줄 일회성 리포트 스크립트가 정리 중에 발견돼 회수됐다.
 - **tmpfs 워크트리는 재부팅에 통째로 증발한다** — `/dev/shm`, `/tmp` 아래에 둔 워크트리는
   디렉터리가 사라진 채 등록만 남는다. 이 상태에서 `wt list` 가 `spawnSync git ENOENT` 로
   죽었는데, 원인은 git 부재가 아니라 `dirtyFiles()` 가 **없는 `cwd` 로 spawn** 하기 때문이었다

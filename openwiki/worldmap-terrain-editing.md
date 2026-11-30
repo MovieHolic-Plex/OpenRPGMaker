@@ -51,7 +51,7 @@ variantMap, 실제 배열과 정상/오류 PNG를 싣는다. 새/기존 프로�
 편집기 페인트·지우기·채우기는 상위 연결도 다시 맞추고 변경 이웃 칸을 통지한다.
 native 증거 실행기는 `scripts/qa/worldmap-palette-authoring-native.mjs`이다. 전체 테스트/게이트와 별개다.
 고개 붓은 폭 2칸이다. 후속 높이 저장/재로드 증거는 `scripts/qa/worldmap-palette-height-native.mjs`,
-실제 빈 지도 저작·통행·공용 사전·정본 재로드 근거는 [검증 기록](../verify-shots/worldmap-authoring/README.md)을 따른다.
+실제 빈 지도 저작·통행·공용 사전·정본 재로드 근거는 `verify-shots/worldmap-authoring/README.md`를 따른다.
 
 ## 자동 붓과 조수 UX (2026-10-05)
 
@@ -70,7 +70,7 @@ native 증거 실행기는 `scripts/qa/worldmap-palette-authoring-native.mjs`이
 - 공용 `wmi-authoring-auto`는 1 MD + 2 실제 이미지다. 바탕 자동 사용에 소스 사전 84쪽을 모두 읽을 필요가 없다.
   전체 좌표 사전은 별도 용도에 보존한다. 번들 소유이므로 새 프로젝트와 기존 worldmap_selected 양쪽에 들어간다.
 - 조수 오버레이가 열린 때 지도 배율/도구줄을 옆으로 옮겨 클릭을 막지 않는다.
-- 실행 기록/명령/남은 한계: [실제 조수와 UX 검수](../verify-shots/worldmap-brush-ux/README.md).
+- 실행 기록/명령/남은 한계: `verify-shots/worldmap-brush-ux/README.md`.
 
 ## 적대적 시각 검수로 수정한 연결부 (2026-10-05)
 
@@ -95,7 +95,7 @@ native 증거 실행기는 `scripts/qa/worldmap-palette-authoring-native.mjs`이
 
 검수 입구는 `scripts/qa/worldmap-autotile-visual-{fixture.mts,native.mjs,audit.mts}`다.
 실제 PNG·좌표·원본/수정 비교·남은 표현 판정은
-[적대적 검수 기록](../verify-shots/worldmap-autotile-adversarial/README.md)에 있다.
+`verify-shots/worldmap-autotile-adversarial/README.md`에 있다.
 
 세계 지도(월드맵 키트, 96×72칸·16px)의 큰 지형은 **지형 작업(ops)** 목록을 키트가 다시 그린다. 저장 결과는 재사용 지형 칸과 별도 위층 거점으로 구성되며, 편집기 붓으로도 손 편집할 수 있다.
 조수는 `read_world_terrain` 으로 칸 좌표를 보고 `edit_world_terrain` 으로 작업을 얹는다.
@@ -106,7 +106,7 @@ native 증거 실행기는 `scripts/qa/worldmap-palette-authoring-native.mjs`이
 `theme:"monster"`는 이 대륙의 세계관 그림 선택이며 포켓몬풍 이동 구조의 대체가 아니다.
 
 포켓몬·다른 2D 게임의 전도/이동 구조 비교와 현재 `monster` 테마의 한계는
-[월드맵 게임 조사](worldmap-game-research.md)를 참고한다. 여섯 이동 구조는
+여섯 이동 구조는
 `author_worldmap_structure`로 실제 맵·문·관문을 함께 만든다.
 편집기 생성 창·런타임 M 지도·공용 자료와 정본은 [세계 지도 이동 구조](worldmap-navigation-structures.md).
 
@@ -126,7 +126,7 @@ native 증거 실행기는 `scripts/qa/worldmap-palette-authoring-native.mjs`이
 
 실제 Astra가 좌표·테마 ID 없는 우주 요청을 19회 도구 호출/오류 0건으로 수행하고 SQLite 판본 2에서
 지형·캐릭터 75%·시작 맵 보존·실제 PNG를 다시 확인했다. 거점 그림 31곳과 워프 해금 이벤트는 미완성이다.
-근거: [`verify-shots/worldmap-theme-readiness/README.md`](../verify-shots/worldmap-theme-readiness/README.md).
+근거: `verify-shots/worldmap-theme-readiness/README.md`.
 기본 미리보기 15/17 통과, 전국(바다에 막힌 길)·무협(좁은 배 장벽)은 이번 확인에서 실패했다.
 이 둘은 추가 보정 대상이며 17개 전부의 완성도를 주장하지 않는다.
 
@@ -270,7 +270,7 @@ style: `blobs`(대륙 몇 개) · `shards`(조각 count 개, 1~40) · `ring`(가
 ## 후속 조수 실행·SQLite 재로드 (2026-10-04)
 
 근거:
-[`verify-shots/worldmap-real-geography/README.md`](../verify-shots/worldmap-real-geography/README.md).
+`verify-shots/worldmap-real-geography/README.md`.
 조선은 조수가 `joseon_baram` 한양 고을을 가져와 성문 `(27,25)`에 연결했고,
 프리셋 없는 유카탄은 조수가 실제 경도·위도 범위를 골랐다. 기존 실행물은 별도 SQLite 폴더에 저장한 뒤
 닫고 다시 열어 지도·이벤트·시작 위치·원본 PNG의 일치를 확인했다. 전체 게임 엔딩은 검증 범위 밖이다.

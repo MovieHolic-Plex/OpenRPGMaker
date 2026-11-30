@@ -4,8 +4,7 @@
 `openwiki/runtime-battle.md` 의 배틀러 idle 절에 있다. 이 쪽은 "어떻게 새로 만드는가"만 다룬다.
 
 세 티어가 이미 돌아간다: 정면 액터(hero-01~06), 후면 액터(hero-01~04), (카탈로그에만 있는) 적 몬스터 스트립. **필드 적 `.battle-enemy-image` 는 idle 을 붙이지 않는다** — 스트립 알파가 몬스터를 반투명하게 만들었다. 파티 몬스터·액터만 idle 경로를 탄다.
-카탈로그는 `src/assets/battlerIdleAnimations.ts`, 계약은 `test/battlerIdleAnimation.test.ts` 와
-`test/battlerBackIdleAnimation.test.ts`.
+카탈로그는 `src/assets/battlerIdleAnimations.ts`, 계약은 `test/battlerBackIdleAnimation.test.ts` 및 통합 배틀 스위트.
 
 ## 런타임 코드는 건드릴 일이 거의 없다
 
@@ -90,7 +89,7 @@ node scripts/asset-gen/pack-battler-idle-strip.mjs \
 ### 6. 검증한다
 
 ```bash
-npx vitest run test/battlerBackIdleAnimation.test.ts test/battlerIdleAnimation.test.ts
+npx vitest run test/battlerBackIdleAnimation.test.ts
 npx playwright test --config playwright.runtime.config.ts battler-idle-animation
 ```
 
@@ -155,7 +154,7 @@ Playwright 는 브라우저에서 **실제로 받은 스트립 파일**의 자�
   그림끼리는 0" 을 넣고 "스트라이드가 밀리면 깨진다"고 이름 붙였는데, 거짓이었다 —
   `frameChange` 는 두 버퍼를 나란히 훑으므로 같은 그림이면 픽스처와 무관하게 늘 0 이고
   양쪽에 같은 오프셋을 넣는 대칭 버그도 0 이다. 밀림을 실제로 잡는 것은 **밀린 입력을 넣는
-  테스트**와 **스트립 주소로 재는 `cellChange` 와의 대응** 두 개다(`test/battlerIdleMetrics.test.ts`).
+  테스트**와 **스트립 주소로 재는 `cellChange` 와의 대응** 두 개다.
   이름이 과장된 테스트는 다음 사람에게 있지도 않은 보호를 약속한다.
 
 ## 실린 자산의 실측값

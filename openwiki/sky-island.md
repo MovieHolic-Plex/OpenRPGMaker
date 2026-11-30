@@ -56,7 +56,7 @@
 |---|---|---|---|---|---|
 | `si-seal-altar` | 봉인 제단(대리석 제단·봉인) | 2×2 · tall | 691~694 | (0,1) (1,1) | box |
 
-- 목록·그림: `tiledata/sky-island/objects/spec.json`(이름·크기·막힌 칸·찾는 낱말·놓는 규칙) · `pieces/si-seal-altar.png`. **그림은 한 화소도 바꾸지 않는다** — 한 화소라도 바뀌면 면제가 풀려 굽기가 그 조각을 막는다(검사 `test/skyIslandStoryObjects.test.ts` 가 시트 칸과 원본을 대조한다).
+- 목록·그림: `tiledata/sky-island/objects/spec.json`(이름·크기·막힌 칸·찾는 낱말·놓는 규칙) · `pieces/si-seal-altar.png`. **그림은 한 화소도 바꾸지 않는다** — 한 화소라도 바뀌면 면제가 풀려 굽기가 그 조각을 막는다(검사 `test/projectDefaultsSuite9.test.ts` 가 시트 칸과 원본을 대조한다).
 - 굽기는 같은 `bake_si.py`: 등록부 조각 뒤에 이 목록을 덧붙인다(핀 덧붙이기 전용, 묶음 `si:si-objects`). 조각이 칸마다 통행을 직접 선언한다(`cells_pc`), 놓는 법 태그(`stamp`)도 목록에서 온다.
 - 출구 검사는 관문 자신의 규칙이다: `si_bake_lib.gate_status` 가 오너 면제가 있는 그림을 `object_gate.refusal(context='bundle')` 에 묻는다(직각 지붕 때 넣은 그 줄 그대로 — 새 규칙 없음). 보고 `bake-report.json` 의 `gate.owner_waiver`(이 묶음) · `gate.owner_waived_files`(어느 면제 묶음으로든 지난 그림 — 천문대 돔·신전 지붕 포함).
 - 조수가 찾는 길: 키트 이름·태그(`words` — 봉인 제단·봉인·제단·대리석 제단). «제단» 한 낱말은 같은 태그를 가진 실내 `si-altar`(신전 제단)가 먼저고 이 키트가 둘째다. v2 코드에 낱말 목록은 없다.

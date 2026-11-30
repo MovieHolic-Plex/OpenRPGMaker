@@ -13,8 +13,6 @@
 `kind:place`는 ID로 원래 저장 종류를 복원한다. 참조/순환/타일셋 검증과
 preview/apply 권한 경로는 기존 구현을 사용한다. 지역의 `places`도 직접 장소와 복합 장소를 함께 참조한다. 지역·세계는 자신에게 직접 구성이
 있을 때만 한 캔버스로 시공하며, 하위 장소의 직접 그림 때문에 개요 지도를 평탄화하지 않는다.
-회귀: `test/spatialPlaceContract.test.ts`.
-
 
 ## Ownership
 
@@ -122,7 +120,7 @@ commit recording and canonical store persistence routing remain in place.
 계층 문서가 살아있는 문서와 다르면 찍지 않으므로, 병합이 실어 온 계층 편집은 그대로 거절된다.
 사후 변조 검사(`proposed` 불일치)·기준 검사·커밋 게이트는 그대로다.
 
-회귀: `test/piSpatialProofWire.test.ts` (기본 스위트 — 증거 있음/없음, 낡은 기준, 병합 승인,
+회귀: (기본 스위트 — 증거 있음/없음, 낡은 기준, 병합 승인,
 병합이 실어 온 계층 편집 거절). 브라우저 before/after 증거는 `scripts/spatial-wire-fixture.mts` 로
 canonical 프로젝트를 만들고 `scripts/capture-pi-spatial-apply.mjs` 를 워크트리 dev 서버에 돌려
 `verify-shots/pi-spatial-apply/` 에 남긴다(2026-09-16 실측: 팀·증거 있음 = `적용했습니다 — 팀, 툴콜 3회,
@@ -185,7 +183,7 @@ Focused contracts are `spatialTools`, `spatialAiContext`, `spatialToolAcceptance
 and `spatialLegacyTools`. The existing `placeConceptTool` and
 `interiorConceptRoutes` suites characterize the unchanged legacy branch.
 
-`bun run scripts/qa/spatial-ai-tools.mts --evidence <owned-directory>` executes the
+`bun run  --evidence <owned-directory>` executes the
 actual registered lookup -> design -> preview -> apply tool sequence, then the
 real shared proposal acceptance and exact undo/redo. It records source hashes,
 real arguments/results, compiled two-bed bindings, a forged-apply rejection and
@@ -288,7 +286,7 @@ filled — read-only rows every project sees, with or without `spatialAuthoring`
   generated `fft-*` buildings), `prop` (19 forest village props, 20 combined-town outdoor objects, fft props).
   Every entry has name, tags, tilesetId, `passage` (computed from the source cells), `owner` (where it belongs — next
   to what) and a preview `/assets/shared-objects/<id>.png`. Generator: `node scripts/content/build-shared-object-catalog.mjs`
-  (sources in `scripts/content/lib/shared-object-catalog-entry.ts`; place kits are indexed by
+  (sources in; place kits are indexed by
   `build-shared-object-index.mjs`). The ids `refkit:`/`part:`/`pattern:`/`house:` from #1499 still resolve (aliases).
 - **Pipeline objects (`tiledata/*/shared-objects.json`, 2026-09-25).** A map pipeline that cuts reusable pieces
   (ships, carts, stalls, stages, furniture sets …) writes them to `tiledata/<pipeline>/shared-objects.json` — an array

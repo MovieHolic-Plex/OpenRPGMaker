@@ -82,7 +82,7 @@ terrain raster. `spatialAuthoring` library parse accepts the field via
   `village-harness` `layoutPlan` is dropped — `protectedHouseCells` reads it and
   would otherwise block the rebuilt house sites, splitting placement between
   runs. The builder writes a fresh plan.
-- Contract: `test/spatialSettlementRegion.test.ts` — stamping, byte-identical
+- Contract: — stamping, byte-identical
   recompile, io round-trip, route and tileset rejection.
 
 ## Ownership and regeneration
@@ -126,17 +126,8 @@ reuse the real task9 nested-place fixture with its authored square/facility/thre
 floor transfers. They do not claim finished art/layouts for the eight shipped
 place designs, northern barracks/dormitory content, or sample publication.
 
-```sh
-flock /home/main/z-project/rpg-zzu/.omo/ulw-execute/tile-to-world/validation.lock \
-  npm test -- test/spatialGeographyCompiler.test.ts test/spatialGeographyRecipes.test.ts \
-  test/spatialGeographySafety.test.ts test/spatialGeographyOwnership.test.ts \
-  test/spatialGeographyRepeat.test.ts --maxWorkers=1 --no-file-parallelism
-flock /home/main/z-project/rpg-zzu/.omo/ulw-execute/tile-to-world/validation.lock \
-  unshare -Urn bun run scripts/qa/spatial-compile.mts --scenario geography --seeds 7,19,31
-```
+Offline compile verification: `bun run scripts/qa/spatial-compile.mts --scenario geography --seeds 7,19,31` (see `output/evidence/tile-to-world/task-10/backend-v2/`).
 
-Start heavy commands through the plan's monitor, as required by
-`.omo/ulw-execute/tile-to-world/execution-policy.md`. Evidence lives at
 `output/evidence/tile-to-world/task-10/backend-v2/`: exact source hashes, serialized
 projects, actual map arrays, authored route cells, production `canMove` walking,
 and generated command-page interpreter transfers. `--fault blocked-route` exits
@@ -151,9 +142,7 @@ resource is created by this lane.
 For saved-object settlements, the same preset now owns object selection, exact exterior-floor quota
 and tight clustering. After digest and map-extent checks, `compileGeography` temporarily releases
 only its own root binding in the private rebuild draft; other owned bindings still block the village
-builder. This enables byte-identical recompilation while rejecting manual raster edits.
-`test/smallVillageDesign.test.ts` covers this alongside the legacy settlement tests.
-See [the small-village contract](small-village-generation.md) for provenance and persistence.
+builder. This enables byte-identical recompilation while rejecting manual raster edits. covers this alongside the legacy settlement tests.
 
 Compact region rebuilds seed the temporary player location at the shared plaza centre before
 construction. Otherwise the previous final spawn becomes an extra protected vegetation cell and

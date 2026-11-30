@@ -8,12 +8,12 @@
 
 | 축 | 현재 값 | 무엇의 약속인가 | 정본 위치 |
 |---|---|---|---|
-| **앱 버전** | `0.1.0` | 도구 OPRN Studio 자체의 릴리스 | `package.json` → 빌드가 주입 |
+| **앱 버전** | `package.json` 기준(현재 `0.469.0`) | 도구 OPRN Studio 자체의 릴리스 | `package.json` → 빌드가 주입 |
 | 프로젝트 문서 스키마 | `SCHEMA_VERSION` = 4 | 저장 파일 포맷 호환 | `src/project/types/base.ts`, `projects.schema_version` |
-| 로컬 스토어 포맷 | 설계 중 | SQLite 레이아웃 | `docs/superpowers/specs/2026-09-15-oprn-local-sqlite-store-design.md` (`meta.format_version`) |
+| 로컬 스토어 포맷 | SQLite 정본(`meta.format_version`) | SQLite 레이아웃 | [storage-retirement.md](storage-retirement.md) |
 | 발행 게임 버전 | 자동 `1.0` → `1.1` … | **사용자가 만든 게임**의 릴리스 | 스토어 게임은 스토어 서버가 매긴다(`store_game_versions`). 발행 대화상자의 버전 칸은 비우면 자동, 적으면 그 번호 (`src/editor/panels/publishingDialog.ts`) |
 
-앱 `0.1.0` 과 게임 `1.0` 은 다른 물건이다. 앱 버전을 올렸다고 사용자 게임 버전이 바뀌지 않는다.
+앱 버전(예: `0.469.0`)과 게임 버전(`1.0`)은 다른 물건이다. 앱 버전을 올렸다고 사용자 게임 버전이 바뀌지 않는다. 아래 빌드 식별자·절차 예시의 `0.1.0`/`0.2.0` 은 형식 설명용 예시다.
 
 ### 스토어 「바로 플레이」 게임 판본 (2026-10-23)
 
@@ -22,7 +22,7 @@
 - 판본마다 내용 해시·시각·「무엇이 바뀌었나」(맵·이벤트·캐릭터 더함/바꿈/뺌 — `src/project/storeGameRelease.ts` `projectChangeSummary`, 글은 작가가 고친다)를 남긴다.
 - 판본 폴더 `<게임 호스트>/<slug>/<판본>/` 는 한 번 쓰면 바뀌지 않는다(DB 트리거 + 디스크 원자 이름 바꾸기). 옛 판본도 계속 플레이할 수 있고, 「지금 판본」 되돌리기는 버튼 하나다.
 - 세이브는 게임+판본 이름(`oprn-export:store:<slug>@<판본>`)에 둔다. 새 판본을 처음 열 때 옛 판본 세이브가 있으면 호환 안내와 함께 이어서 할지 묻는다(`src/player/storeGameHost.ts`).
-- 서버 계약은 비공개 저장소 OpenRPGMaker-store `src/games.ts`, 데모 게시는 `npm run store:publish-game`(`openwiki/asset-store.md` 「바로 플레이 게임」).
+- 서버 계약은 비공개 저장소 OpenRPGMaker-store (src/games.ts), 데모 게시는 `npm run store:publish-game`(`openwiki/asset-store.md` 「바로 플레이 게임」).
 
 ## 릴리스 버전은 왜 매 머지가 아닌가
 
@@ -182,35 +182,35 @@ DISPLAY=:78 xwininfo -root -tree | grep -i oprn   # 1272x766 창이 잡히면 �
   true single binary 가 아니라 NSIS 자동 해제 래퍼다. 2026-11-24 부터 기본 다운로드는 설치판이고 portable 은 보조다
   (위 «윈도우 기본 다운로드는 NSIS 설치판이다»). 폴더째 쓸 일이 있으면 로컬에서 `--win zip` 을 따로 준다.
 
-### 순수 Node ESM AI 워커 (`dist-electron/ai-worker.mjs`) — Bun 실행파일·`pi_natives` 제거 (2026-11-28, 옛 방식은 2026-11-26)
+### 순수 Node ESM AI 워커 (dist-electron/ai-worker.mjs) — Bun 실행파일·`pi_natives` 제거 (2026-11-28, 옛 방식은 2026-11-26)
 
 2026-11-28 부터 `@oh-my-pi/*` 의존성을 완전히 제거하고 공식 `@earendil-works/pi-ai` · `@earendil-works/pi-agent-core` 로 이관했다.
-앱의 채팅·Pi 실행은 `scripts/build-ai-worker.ts` 가 `esbuild` 로 묶은 단일 ESM 번들 **`dist-electron/ai-worker.mjs`** (약 30MB, 플랫폼 공용) 가 한다.
+앱의 채팅·Pi 실행은 `scripts/build-ai-worker.ts` 가 `esbuild` 로 묶은 단일 ESM 번들 **dist-electron/ai-worker.mjs** (빌드 산출물, 약 30MB, 플랫폼 공용)가 한다.
 
 - **Bun 단일 실행파일(`oh-my-pi-worker[.exe]`, 160~166MB)과 Windows Rust 애드온(`pi_natives.win32-x64-baseline.node`, 138MB)이 완전히 사라졌다.**
-  패키징된 Electron 앱에서는 Electron 바이너리 자체(`process.execPath`, `ELECTRON_RUN_AS_NODE=1`)가 `dist-electron/ai-worker.mjs` 를 직접 실행한다 (`scripts/lib/ohMyPiPiAi.mjs`).
+  패키징된 Electron 앱에서는 Electron 바이너리 자체(`process.execPath`, `ELECTRON_RUN_AS_NODE=1`)가 빌드 산출물 dist-electron/ai-worker.mjs 를 직접 실행한다 (`scripts/lib/ohMyPiPiAi.mjs`).
   로그인은 여전히 Node 쪽 `aiAuthRuntime.ts` 라 워커 없이 된다. 개발 모드에서 소스(`scripts/oh-my-pi-worker.ts`)로 띄울 때는 `bun` 또는 `vite-node` 로 실행한다.
 - 큰 JSON(64KB 이상, 번들 타일셋·참고문서 등 154개·≈150MB)은 번들에 박지 않고 `dist-electron/worker-data/<저장소 상대 경로>` 에
   둔다. 빌드 플러그인이 그 import 를 `scripts/lib/workerData.ts` 의 `readWorkerJson()` 호출로 바꾸고, 워커는 **`import.meta.url` 옆
   `worker-data`**(또는 `OPRN_WORKER_DATA_DIR`, `process.argv[1]` 옆, `process.execPath` 옆)에서 읽는다.
-  `scripts/electron-builder.config.mjs` 는 `dist-electron/ai-worker.mjs` 와 `dist-electron/worker-data/**` 를 `asarUnpack` 한다.
+  `scripts/electron-builder.config.mjs` 는 빌드 산출물 dist-electron/ai-worker.mjs 와 `dist-electron/worker-data/**` 를 `asarUnpack` 한다.
   파일이 없으면 워커가 한 줄(«조수 워커 자료를 읽지 못했습니다(파일이 없습니다): <경로>. 앱 설치가 깨졌을 수 있습니다 …»)을 남기고
   코드 78 로 끝나며, 호스트가 그 줄을 조수 오류로 보인다.
-- 메인 프로세스의 프로젝트 코어(`dist-electron/project-core.cjs`)도 같은 폴더·같은 경로 규칙으로 큰 JSON 을 읽는다(`build-electron.mjs` 의
+- 메인 프로세스의 프로젝트 코어(빌드 산출물 dist-electron/project-core.cjs)도 같은 폴더·같은 경로 규칙으로 큰 JSON 을 읽는다(`build-electron.mjs` 의
   `externalDataJson`, `join(__dirname, "worker-data", <경로>)`). Electron 의 fs 가 `app.asar/dist-electron/worker-data` 를 풀린 폴더로 이어 준다.
   그래서 번들 타일셋 JSON 이 코어·워커에 한 벌만 있다(코어 123MB → 5.1MB). 폴더는 `build-electron.mjs` 가 처음에 비우고 코어·워커가 채운다.
   렌더러(`dist/assets`)의 JSON 은 vite 가 따로 굽는 것이라 아직 따로 있다.
-- **옛 방식(2026-09-27~11-26, 기록 보존):** `Bun.build --compile` 로 `oh-my-pi-worker[.exe]` 와 `pi_natives.*.node` 를 플랫폼별로 굽고 `linux.files`/`win.files` 로 상대 OS 바이너리를 뺐다. 이제는 플랫폼 공용 `ai-worker.mjs` 하나만 실으므로 플랫폼별 워커 제외가 필요 없다.
+- **옛 방식(2026-09-27~11-26, 기록 보존):** `Bun.build --compile` 로 `oh-my-pi-worker[.exe]` 와 `pi_natives.*.node` 를 플랫폼별로 굽고 `linux.files`/`win.files` 로 상대 OS 바이너리를 뺐다. 이제는 플랫폼 공용 ai-worker.mjs 하나만 실으므로 플랫폼별 워커 제외가 필요 없다.
 - **주의: 워커 스크립트 경로 지연 계산.** `scripts/lib/ohMyPiPiAi.mjs` 의 `startWorker()` 는 CJS 로 번들된 Electron 메인에서 `import.meta` 가 `{}` 이므로,
   `new URL("../oh-my-pi-worker.ts", import.meta.url)` 은 소스 워커 분기에서만 지연 평가한다.
-- 검증: 패키지에서 꺼낸 `dist-electron/ai-worker.mjs` 를 **빈 HOME** 으로 `ELECTRON_RUN_AS_NODE=1 electron dist-electron/ai-worker.mjs` (또는 `node dist-electron/ai-worker.mjs`) 로 띄워 `READY <port>` 가 나오는지 본다.
+- 검증: 패키지에서 꺼낸 dist-electron/ai-worker.mjs 를 **빈 HOME** 으로 `ELECTRON_RUN_AS_NODE=1 electron dist-electron/ai-worker.mjs` (또는 `node dist-electron/ai-worker.mjs`) 로 띄워 `READY <port>` 가 나오는지 본다.
   앱 전체는 Playwright `_electron` 으로 `linux-unpacked/oprn` 을 띄워 렌더러에서
   `window.oprn.companionOrigin + "/v1/chat/completions"` 를 `x-oprn-companion-token` 헤더로 부른다.
 
 ### 필요할 때 받는 자산 (2026-11-23, app-size-2)
 
 공용 초상(`assets/shared/portraits`)과 장소 내려받기(`assets/region-references/*.oprn.json`)는 데스크톱 패키지에 다 싣지 않는다.
-`bake:demos` 다음에 `scripts/desktop-ondemand-assets.mjs` 가 그 파일을 `dist` 에서 빼고 `dist/ondemand-assets.json` 에
+`bake:demos` 다음에 `scripts/desktop-ondemand-assets.mjs` 가 그 파일을 `dist` 에서 빼고 빌드 산출물 dist/ondemand-assets.json 에
 경로마다 크기·SHA-256 과 받을 곳(`raw.githubusercontent.com/MovieHolic-Plex/OpenRPGMaker/<빌드 커밋>/public/`)을 적는다.
 앱의 `app://` 처리기는 없는 파일을 만나면 `electron/main/assetsOnDemand.ts` 로 받아 해시를 확인하고
 `<userData>/asset-cache/<sha256>.<확장자>` 에 둔다(BGM 의 `bgmOnDemand.ts` 와 같은 캐시 코드). 렌더러 주소는 그대로다.
@@ -249,7 +249,7 @@ DISPLAY=:78 xwininfo -root -tree | grep -i oprn   # 1272x766 창이 잡히면 �
   `linux.artifactName` 을 `OPRN.Studio-${version}.${ext}` 로 고정했다. AppImage 의 차등 받기는 파일 안 blockmap 을 쓴다
   (별도 `.blockmap` 은 NSIS 만).
 - 물려주는 환경 변수: electron-updater 는 새 AppImage·NSIS 설치기를 이 실행의 `process.env` 로 띄운다. 메인이 실행 중에 쓴
-  `OPRN_OH_MY_PI_WORKER_BIN`·`OPRN_OH_MY_PI_WORKER_SCRIPT`·`OPRN_RENDERER_DIR` 는 `installAppUpdate` 가 켜질 때 값으로 돌린다
+  순수 Node ESM 워커 경로 `OPRN_OH_MY_PI_WORKER_SCRIPT`(dist-electron/ai-worker.mjs)·`OPRN_RENDERER_DIR` 및 레거시 `OPRN_OH_MY_PI_WORKER_BIN` 는 `installAppUpdate` 가 켜질 때 값으로 돌린다
   (`APP_UPDATE_RUNTIME_PATH_ENV`). 안 돌리면 AppImage 새 판이 옛 마운트의 조수 워커·렌더러를 쓰고 옛 마운트가 풀리지 않는다
   (2026-11-26 v0.419→0.420 실측). 윈도 설치판은 설치 폴더가 같아 같은 경로의 새 파일을 가리켜 드러나지 않았다.
   e2e 가 새 판 `start` 기록의 물려받은 값이 없고 경로가 자기 `resourcesPath` 안인지 본다(`linux-click-own-paths`).
@@ -280,11 +280,10 @@ DISPLAY=:78 xwininfo -root -tree | grep -i oprn   # 1272x766 창이 잡히면 �
 
 ## 아직 안 한 것
 
-- **release-please(GitHub Actions)**: 이 저장소의 Actions 는 꺼져 있어(enabled=false) 쓸 수 없다. 대신 아래 로컬 자동화가 같은 의미를 한다 — 켜게 되면 그대로 쓸 수 있다.
-  커밋 규약은 이미 있어 그대로 동작한다.
-- **업데이터·채널**: 데스크톱 패키징 뒤. stable/beta/nightly 는 프리릴리스 태그(`0.2.0-beta.1`)로 가른다.
+- **release-please 전환 여부**: GitHub Actions 는 현재 활성 상태이며 아래 `auto-release.yml` · `desktop-release.yml` 이 자체 릴리스 자동화를 수행한다. `release-please` 는 도입하지 않고 자체 스크립트(`scripts/release-auto.mjs` · `scripts/release-scheduled.mjs`)로 유지한다.
+- **릴리스 채널 분리**: 현재 단일 latest 자동 업데이트 채널만 운영한다. stable/beta/nightly 분리는 프리릴리스 태그로 확장 예정.
 - **아티팩트 매니페스트의 도구 버전**: 내보낸 플레이어(sdk-manifest.json)에 아직 앱 버전이 안 들어간다.
-- **CHANGELOG 링크**: 저장소 URL 이 정해지면 버전 제목에 compare 링크를 붙인다.
+- **CHANGELOG 링크**: 버전 제목에 compare 링크를 붙이는 작업은 미적용.
 
 ## 검증
 

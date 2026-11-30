@@ -24,7 +24,7 @@ function preset(id: QuestPresetId, category: QuestPreset['category'], title: str
   return { id, category, title, description, pattern, example, alternate, requirement, objective: pattern.map(kind => QUEST_STEP_LABELS[kind]).join(' → '), flow: ['의뢰 수락', ...pattern.map(kind => QUEST_STEP_LABELS[kind]), '보고하고 보상'] };
 }
 
-// Sources and game-to-mechanic mapping: openwiki/quest-preset-research.md.
+// Sources and game-to-mechanic mapping: openwiki/quest-register.md.
 // These are playable structures, not copied game scripts or promises of identical minigames.
 export const QUEST_PRESETS: readonly QuestPreset[] = [
   preset('errand', '인물과 조사', '심부름', '한 사람에게 소식을 전하고 돌아오는 작은 부탁', ['talk'], '촌장이 약초꾼에게 내일 시장이 열린다는 소식을 전해 달라고 한다.', '여관 주인이 항구의 선원에게 고향 소식을 전해 달라고 부탁한다.'),

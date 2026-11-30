@@ -1,5 +1,3 @@
-> 저장소 전환 안내(2026-09-21): 아래 옛 원격 DB·설정·명령은 과거 기록이다. 현재 저장·이관 지침은 [프로젝트 저장 전환](storage-retirement.md)과 AGENTS를 따른다.
-
 # Nested spatial place compiler (task9 backend)
 
 Entry: `src/editor/spatial/compileSpatialOccurrence.ts`. A place request returns a
@@ -34,7 +32,7 @@ An interior `SpaceDesign` may contain `zones: [{id,name,x,y,width,height,floor}]
 
 `SpatialObjectSlot.zoneId` optionally selects a zone for automatic furniture. Fixed coordinates remain relative to the whole space and retain explicit-authoring precedence. `compileSpaces` uses frozen zone geometry, slot associations and graphic identities, composes each zone against the full shared floor for access, then composes unassigned objects. Material painting precedes furniture, preserving its multi-layer cells and rugs. Zone boundaries cannot act as imaginary north walls. Required and port-bearing objects retain their placement contract.
 
-The strict project parser, AI upsert schema, frozen snapshots and load/save path preserve these optional fields. Old documents need no rewrite. Duplicate/overlapping/out-of-bounds zones and dangling slot zone IDs are rejected. Changing an editor draft to outdoor removes interior zone assignments; staying interior preserves them. Legacy room-template adapters reject zoned sources with a canonical-build instruction. Regression evidence: `test/openInteriorZones.test.ts` plus the space compiler and house suites.
+The strict project parser, AI upsert schema, frozen snapshots and load/save path preserve these optional fields. Old documents need no rewrite. Duplicate/overlapping/out-of-bounds zones and dangling slot zone IDs are rejected. Changing an editor draft to outdoor removes interior zone assignments; staying interior preserves them. Legacy room-template adapters reject zoned sources with a canonical-build instruction. Regression evidence: plus the space compiler and house suites.
 
 ## Houses with a yard and four floors (2026-09-12)
 
@@ -53,11 +51,8 @@ with indoor floor spaces and declares the bidirectional door/stair connections.
 these houses, and its exact graphic rectangle cannot supply an out-of-bounds landing.
 An object's anchor may extend beyond its graphic, provided the containing space
 reserves the whole extent. Interior port coordinates gain the existing `(2,4)` shell
-offset; use compiled bindings when verifying navigation.
-
-`test/spatialFacilityLevels.test.ts` compiles a fourth floor, saves/reloads frozen
-definitions, accepts an outdoor yard, and rejects an indoor yard and invalid floors.
-`scripts/register-house-spatial-catalog.mts` first checks all 15 reviewed places through
+offset; use compiled bindings when verifying navigation. compiles a fourth floor, saves/reloads frozen
+definitions, accepts an outdoor yard, and rejects an indoor yard and invalid floors. first checks all 15 reviewed places through
 the registered get/preview/apply tools, then uses raw activation and CAS publication
 for `rpg-zzu-house-template-gallery`. It reuses imported object identities, preserves
 the reviewed graphics and existing maps, and checks idempotent registration.
@@ -149,8 +144,7 @@ positions are rejected. Legacy placements without the field remain floor-only.
 The compact kitchen cabinet uses (1,0) with one overlapping row; the bedroom
 wardrobe moves to (5,0) with the same support. Their upper 148 tiles cover the wall
 and lower 178 pieces sit on the first floor row. The plant moves to kitchen (3,0).
-All 32 passable floor cells connect without crossing the exit trigger.
-`test/spatialWallOverlap.test.ts` covers exact layer placement, save/load/recompile,
+All 32 passable floor cells connect without crossing the exit trigger. covers exact layer placement, save/load/recompile,
 legacy behavior, missing support, lower-wall overwrite, object collision, and AI upsert.
 Evidence: `.omo/evidence/wall-overlap-interior/`.
 
@@ -159,9 +153,9 @@ Evidence: `.omo/evidence/wall-overlap-interior/`.
 `rpg-zzu-house-template-gallery` contains 101 interior spaces: 93 reviewed existing
 records (including retained legacy facility-context identities) and eight new
 physically divided small interiors. `scripts/lib/reviewedInteriorCatalog.mts`
-authors the library; `scripts/publish-reviewed-interiors.mts --apply` fresh-loads,
+authors the library; ` --apply` fresh-loads,
 refreshes the cottage/3-floor inn/4-floor workshop through `edit_spatial_occurrence`,
-CAS-saves to LegacyDb, and compares the full reloaded project. Unrelated maps and
+saves and compares the full reloaded project. Unrelated maps and
 start position are preserved. Registration is idempotent. Facade catalog replay
 must preserve an existing `interiorLayout` instead of resetting it to 12×10.
 
@@ -214,7 +208,7 @@ walking assertions; they pass 12 and 15 beats, with no runtime errors.
 ## Reviewed default places (2026-09-15)
 
 `defaults/spatial/reviewedPlaceCatalog.ts` ships 25 reviewed dungeon, mountain and
-interior designs independently of the selected LegacyDb project. The catalog's
+interior designs independently of the active project. The catalog's
 27 records include the two child floors of one inn. Default cards do not resolve
 coincident user-library IDs. Native PNG previews require no remote project fetch.
 The existing duplicate action copies the selected transitive place closure and
