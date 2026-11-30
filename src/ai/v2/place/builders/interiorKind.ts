@@ -8,6 +8,7 @@ import type { Project } from "@/project/types";
 import { type VenueStamp } from "./interiorVenues";
 import { kindServesPurpose, purposeOf } from "../roomPurpose";
 import { exteriorLook } from "./interiorExterior";
+import { placeStyleOf, type PlaceStyleId } from "../placeStyles";
 
 export type Obj = { id: string; x: number; y: number };
 
@@ -17,13 +18,14 @@ export interface Rebuild { rooms: Room[]; connect?: unknown[]; exit?: unknown; o
 
 export interface InteriorState { readonly tilesetId: string; readonly mapId: string; readonly args: Record<string, unknown>; readonly upperMapId?: string; readonly upperArgs?: Record<string, unknown>; readonly placed: readonly { zone: string; what: string; id: string }[]; readonly stamps?: readonly VenueStamp[]; readonly venue?: string; readonly backDoor?: { readonly mapId: string; readonly args: Record<string, unknown> }; readonly adopted?: { readonly tilesetId: string; readonly args: Record<string, unknown>; readonly rooms: readonly { id: string; kind: string }[] } }
 
-/** 화풍 낱말 → 실내 칩셋. 일본 현대 집은 jp 빌더(house)가 맡는다. */
-function tilesetFor(style: string | undefined): string {
-  const s = (style ?? "").toLowerCase();
-  if (/wizard|마법\s*학교|hogwart/u.test(s)) return WIZARDING_INTERIOR_TILESET_ID;
-  if (/sengoku|edo|전국|에도|사무라이/u.test(s)) return SENGOKU_INTERIOR_TILESET_ID;
-  if (/modern|현대|city|도시/u.test(s)) return MODERN_CITY_INTERIOR_TILESET_ID;
-  return HAND_INTERIOR_TILESET_ID;
+/** 화풍 id → 실내 칩셋(표 그대로 — 화풍 글자를 낱말로 읽지 않는다). 일본 현대 집은 jp 빌더(house)가 맡는다. */
+const INTERIOR_TILESET_BY_STYLE: Partial<Record<PlaceStyleId, string>> = {
+  wizarding: WIZARDING_INTERIOR_TILESET_ID, sengoku: SENGOKU_INTERIOR_TILESET_ID,
+  modern: MODERN_CITY_INTERIOR_TILESET_ID, "kr-modern": MODERN_CITY_INTERIOR_TILESET_ID, "jp-modern": MODERN_CITY_INTERIOR_TILESET_ID,
+};
+function tilesetFor(spec: PlaceSpec): string {
+  const style = placeStyleOf(spec);
+  return (style && INTERIOR_TILESET_BY_STYLE[style]) ?? HAND_INTERIOR_TILESET_ID;
 }
 
 /**
@@ -34,7 +36,7 @@ function tilesetFor(style: string | undefined): string {
 export function interiorTilesetOf(project: Project, spec: PlaceSpec, parentMapId?: string): { tilesetId: string; note?: string } {
   // 바깥이 «집 안도 짓는 칩셋»이면 그 칩셋 — 화풍 낱말보다 문이 달린 집이 먼저다(interiorExterior.ts).
   const outside = exteriorLook(project, spec, parentMapId);
-  const tilesetId = tilesetFor(spec.style);
+  const tilesetId = tilesetFor(spec);
   if (outside && tilesetId === HAND_INTERIOR_TILESET_ID) return { tilesetId: outside.tileset };
   // 문 뒤를 모르는 실내(지금 맵이 다른 실내 · 빈 맵)도 이 게임에 집 안도 짓는 바깥 칩셋의 마을이 서 있으면 그 칩셋 — 한 게임 한 실내 칩셋(2026-11-17 r8 D2).
   const game = tilesetId === HAND_INTERIOR_TILESET_ID ? gameInteriorTable(project, parentMapId) : undefined;

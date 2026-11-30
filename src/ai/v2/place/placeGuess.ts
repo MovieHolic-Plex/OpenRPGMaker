@@ -80,8 +80,8 @@ export function placeSpecFor(name: string, project: Project, genre: string, task
   // 같은 종류 맵이 하나라도 있으면 그 칩셋이 정답이다(기본 손 도트 실내면 style 없음 = fantasy) — 요청 낱말로 다른 계열을 고르지 않는다
   // (standin magic: 「마법학교」 낱말로 wizarding 을 골랐다가 atlas_biome_interior 맵과 계열이 달라 거부됐다).
   const sameKind = Object.values(project.maps).find((m) => isIndoorMap(m) === inside);
-  const fromTask = /마법\s*학교|호그와트|wizard/iu.test(`${genre} ${task}`) ? "wizarding" : /전국|에도|사무라이|sengoku/iu.test(`${genre} ${task}`) ? "sengoku" : undefined;
-  const style = asked?.style ?? (sameKind ? styleOfTileset(sameKind.tilesetId) : fromTask);
+  // 화풍은 모델이 적은 것, 없으면 같은 종류 맵의 칩셋 — 요청 낱말(마법 학교·전국…)로 고르지 않는다(2026-11-30).
+  const style = asked?.style ?? (sameKind ? styleOfTileset(sameKind.tilesetId) : undefined);
   const theme = asked?.theme ?? (!asked ? fromKind?.theme : undefined) ?? (type === "dungeon" && FIELD.test(name) ? "forest" : undefined);
   // 모델이 보낸 명세의 종류·화풍·방 목록·던전 설계는 그대로 쓴다 — 맵 id·씨앗(짓는 쪽이 새로 정한다)과 실내 칸 배치는 뺀다.
   // 칸 배치는 거절된 것이다: 걸리는 기물을 빼고 깔면 방이 휑하다(r5a 재생 선술집: 기물 26개짜리 배치에 문제 15건) — 방은 종전대로 설계를 따로 받는다(designMissingRooms).

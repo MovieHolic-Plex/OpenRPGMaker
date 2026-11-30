@@ -1,4 +1,5 @@
-// 조수 v2 마법 학교(해리포터풍) 빌더 — 「마법학교·기숙사·마법 수업」 요청의 방·야외를 wizarding_world v2/v4 구성기·방 프로그램으로 짓는다.
+// 조수 v2 마법 학교(해리포터풍) 빌더 — style wizarding 명세의 방·야외를 wizarding_world v2/v4 구성기·방 프로그램으로 짓는다.
+// 어느 방·야외 판인지는 모델이 고른 spec.preset·zones[].kind(WIZARDING_ROOM_PRESETS·WIZARDING_OUTDOOR_PRESETS)로만 정한다(2026-11-30 낱말 고르기 걷어냄).
 // 모델이 spec.layout(wz-v2-in-wall-* 등 칸 배치)을 직접 적어 보낸 실내 요청은 accepts=false 로 넘겨 interiorBuilder 가 그대로 시공한다.
 import { isBlankMap } from "@/editor/tools/mapEmptiness";
 import { isPassable } from "@/project/collision";
@@ -6,45 +7,44 @@ import type { GameMap, Project } from "@/project/types";
 import type { BuildRun, PlaceBuildResult, PlaceBuilder, PlaceRecord, PlaceSpec, ZoneSpec } from "../../shared/types";
 import { hasLayout } from "./interiorLayoutBuild";
 import { stableHash } from "./joseon";
+import { placeStyleOf, presetLine, presetOf, unknownPreset, type PlacePreset } from "../placeStyles";
 
-/** 마법 학교 낱말 — 요청 원문·명세에 있으면 이 빌더가 맡는다(마법사의 탑·연금술 공방 같은 일반 판타지는 아니다). */
-export const WIZARDING_WORDS = /wizard|hogwart|호그와트|호그스미드|마법\s*학교|마법학교|마법\s*학원|기숙사|마법\s*수업|마법약\s*(?:교실|수업)|퀴디치|입학식/iu;
+type IndoorRoom = PlacePreset & { readonly program: string; readonly label: string };
+type OutdoorKind = PlacePreset & { readonly style: string; readonly width: number; readonly height: number; readonly label: string };
 
-type IndoorRoom = { readonly program: string; readonly label: string };
-type OutdoorKind = { readonly style: string; readonly width: number; readonly height: number; readonly label: string };
-
-const INDOOR_RULES: readonly (readonly [RegExp, IndoorRoom])[] = [
-  [/휴게실|common\s*room/iu, { program: "wz-common-room", label: "기숙사 휴게실" }],
-  [/기숙사|침실|숙소|dorm|bedroom/iu, { program: "wz-dorm", label: "기숙사 침실" }],
-  [/연회장|대강당|강당|식당|입학\s*홀|대전|복도|회랑|통로|great\s*hall|dining|entrance|corridor|hall\s*way|입구|현관/iu, { program: "wz-great-hall", label: "성채 대연회장" }],
-  [/마법약|물약|potion|교실|수업|강의실|classroom|alchemy|연금/iu, { program: "wz-potions", label: "지하 마법약 교실" }],
-  [/도서관|서고|서재|연구실|천문|관측|별자리|시계탑|시계|library|study|archive|astronom|clock/iu, { program: "wz-library", label: "마법 도서관·천문실" }],
-  [/병동|의무실|양호실|치료|infirmary|hospital/iu, { program: "wz-infirmary", label: "성채 병동" }],
-  [/온실|약초|식물|greenhouse|herb/iu, { program: "wz-greenhouse", label: "약초학 온실" }],
-  [/부엉이|올빼미|우체국|우편|owl|post/iu, { program: "wz-owlery", label: "부엉이 우편탑" }],
-  [/지팡이|서점|wand|scroll|tome/iu, { program: "wz-wandshop", label: "지팡이·마도서 상점" }],
-  [/과자|사탕|허니듀크|창고|honeyduke|sweet|candy/iu, { program: "wz-honeydukes", label: "허니듀크 과자점" }],
-  [/주점|버터맥주|스리브룸|tavern|pub|broomstick|inn/iu, { program: "wz-three-broomsticks", label: "스리브룸스틱스 주점" }],
-  [/홀|hall/iu, { program: "wz-great-hall", label: "성채 대연회장" }],
+/** 실내 판 — spec.preset(첫 방)·zones[].kind(방마다)에 이 id 를 쓴다. 모델이 고른다 — 이름 낱말로 고르지 않는다. 없으면 대연회장. */
+export const WIZARDING_ROOM_PRESETS: readonly IndoorRoom[] = [
+  { id: "great-hall", about: "great hall / entrance hall", program: "wz-great-hall", label: "성채 대연회장" },
+  { id: "dorm", about: "dormitory bedroom", program: "wz-dorm", label: "기숙사 침실" },
+  { id: "common-room", about: "house common room", program: "wz-common-room", label: "기숙사 휴게실" },
+  { id: "potions", about: "dungeon potions classroom", program: "wz-potions", label: "지하 마법약 교실" },
+  { id: "library", about: "library / astronomy room", program: "wz-library", label: "마법 도서관·천문실" },
+  { id: "infirmary", about: "infirmary", program: "wz-infirmary", label: "성채 병동" },
+  { id: "greenhouse", about: "herbology greenhouse", program: "wz-greenhouse", label: "약초학 온실" },
+  { id: "owlery", about: "owl post tower", program: "wz-owlery", label: "부엉이 우편탑" },
+  { id: "wandshop", about: "wand and spellbook shop", program: "wz-wandshop", label: "지팡이·마도서 상점" },
+  { id: "honeydukes", about: "sweet shop", program: "wz-honeydukes", label: "허니듀크 과자점" },
+  { id: "three-broomsticks", about: "village pub", program: "wz-three-broomsticks", label: "스리브룸스틱스 주점" },
 ];
-const DEFAULT_INDOOR: IndoorRoom = { program: "wz-great-hall", label: "성채 대연회장" };
+const DEFAULT_INDOOR: IndoorRoom = WIZARDING_ROOM_PRESETS[0]!;
 
-const OUTDOOR_RULES: readonly (readonly [RegExp, OutdoorKind])[] = [
-  [/호그스미드|상점가|겨울\s*마을|hogsmeade|shopping\s*street/iu, { style: "hogsmeade_village", width: 56, height: 42, label: "호그스미드 상점가" }],
-  [/퀴디치|경기장|quidditch|stadium|pitch/iu, { style: "quidditch_pitch", width: 54, height: 42, label: "퀴디치 경기장" }],
-  [/호수|보트|선착|lake|boat/iu, { style: "black_lake", width: 52, height: 42, label: "검은 호수 선착장" }],
-  [/마차|숲|오두막|forest|carriage|hagrid|forbidden/iu, { style: "forbidden_forest", width: 52, height: 42, label: "금지된 숲 가장자리" }],
-  [/온실|약초|정원|greenhouse|herb|conservatory/iu, { style: "greenhouse_grounds", width: 50, height: 40, label: "약초학 온실 정원" }],
-  [/중정|안뜰|성채|학교|호그와트|courtyard|castle|hogwart/iu, { style: "castle_courtyard", width: 54, height: 44, label: "호그와트 성채 중정" }],
+/** 야외 판(type village·street) — spec.preset. 없으면 성채 중정. */
+export const WIZARDING_OUTDOOR_PRESETS: readonly OutdoorKind[] = [
+  { id: "courtyard", about: "castle courtyard", style: "castle_courtyard", width: 54, height: 44, label: "호그와트 성채 중정" },
+  { id: "hogsmeade", about: "snowy shopping village", style: "hogsmeade_village", width: 56, height: 42, label: "호그스미드 상점가" },
+  { id: "quidditch", about: "quidditch pitch", style: "quidditch_pitch", width: 54, height: 42, label: "퀴디치 경기장" },
+  { id: "lake", about: "black lake boat landing", style: "black_lake", width: 52, height: 42, label: "검은 호수 선착장" },
+  { id: "forest", about: "forbidden forest edge", style: "forbidden_forest", width: 52, height: 42, label: "금지된 숲 가장자리" },
+  { id: "greenhouse-grounds", about: "herbology greenhouse garden", style: "greenhouse_grounds", width: 50, height: 40, label: "약초학 온실 정원" },
 ];
-const DEFAULT_OUTDOOR: OutdoorKind = { style: "castle_courtyard", width: 54, height: 44, label: "호그와트 성채 중정" };
+const DEFAULT_OUTDOOR: OutdoorKind = WIZARDING_OUTDOOR_PRESETS[0]!;
 
 const requestKeyOf = (spec: PlaceSpec): number => typeof spec.hints?.requestKey === "number" ? spec.hints.requestKey : stableHash(spec.name);
 
 interface WizState { readonly mapIds: readonly string[] }
 
 function zonesOf(spec: PlaceSpec): ZoneSpec[] {
-  return spec.zones?.length ? [...spec.zones] : [{ kind: spec.name, purpose: spec.theme ?? spec.name } as ZoneSpec];
+  return spec.zones?.length ? [...spec.zones] : [{ kind: spec.preset ?? DEFAULT_INDOOR.id, purpose: spec.theme ?? spec.name } as ZoneSpec];
 }
 
 function lowestPassable(project: Project, map: GameMap): { x: number; y: number } {
@@ -88,13 +88,6 @@ function sideLinkSpot(project: Project, map: GameMap, side: "w" | "e" | "n", tak
   return undefined;
 }
 
-function matchIndoor(text: string): IndoorRoom | undefined {
-  return INDOOR_RULES.find(([re]) => re.test(text))?.[1];
-}
-
-function pickOutdoor(text: string): OutdoorKind {
-  return OUTDOOR_RULES.find(([re]) => re.test(text))?.[1] ?? DEFAULT_OUTDOOR;
-}
 
 function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBuildResult {
   const first = run.calls.length;
@@ -113,7 +106,9 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
   const seedBase = requestKeyOf(spec) + (previous ? (previous.rounds + 1) * 7919 : 0);
 
   if (outdoor) {
-    const kind = pickOutdoor(`${spec.name} ${spec.theme ?? ""} ${(spec.features ?? []).join(" ")}`);
+    const kind = presetOf(spec.preset, WIZARDING_OUTDOOR_PRESETS) ?? DEFAULT_OUTDOOR;
+    const unknown = unknownPreset(spec.preset, WIZARDING_OUTDOOR_PRESETS);
+    if (unknown) warnings.push(`preset «${unknown}» is not a wizarding outdoor preset — built ${DEFAULT_OUTDOOR.id}. Presets: ${presetLine(WIZARDING_OUTDOOR_PRESETS)}`);
     let mapId: string | undefined = mainTarget;
     if (!mapId) {
       const made = run.call("create_map", { name: spec.name, width: kind.width, height: kind.height, tilesetId: "wizarding_world" });
@@ -151,7 +146,7 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
   }
 
   const zones = zonesOf(spec);
-  const explicitZones = Boolean(spec.zones?.length);
+  { const unknown = unknownPreset(spec.preset, WIZARDING_ROOM_PRESETS); if (unknown) warnings.push(`preset «${unknown}» is not a wizarding room preset — built ${DEFAULT_INDOOR.id}. Presets: ${presetLine(WIZARDING_ROOM_PRESETS)}`); }
   if (zones.length > 4) {
     warnings.push(`방 ${zones.length}개 중 최대 4개까지만 지었다 — 나머지(${zones.slice(4).map((z) => z.purpose ?? z.kind).join("·")})는 따로 make_place 로`);
   }
@@ -160,9 +155,8 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
   const usedSpots = new Map<string, Set<string>>();
 
   const buildOne = (zone: ZoneSpec, index: number, targetMapId: string | undefined, mapName: string): boolean => {
-    const zoneText = `${zone.kind} ${zone.purpose ?? ""}`;
-    const placeText = `${spec.name} ${spec.theme ?? ""}`;
-    const room = (explicitZones ? matchIndoor(zoneText) ?? (index === 0 ? matchIndoor(placeText) : undefined) : matchIndoor(placeText) ?? matchIndoor(zoneText)) ?? DEFAULT_INDOOR;
+    // 방 판: 그 구역의 kind 가 판 id 면 그것, 첫 방은 spec.preset 이 먼저. 모르는 값이면 대연회장(이름 낱말로 고르지 않는다).
+    const room = (index === 0 ? presetOf(spec.preset, WIZARDING_ROOM_PRESETS) : undefined) ?? presetOf(zone.kind, WIZARDING_ROOM_PRESETS) ?? DEFAULT_INDOOR;
     const seed = 1 + ((seedBase + index * 104729) % 8999);
     const res = run.call("build_hand_interior_room", {
       tileset: "wizarding_world",
@@ -275,13 +269,13 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
 export const WIZARDING_BUILDER: PlaceBuilder = {
   id: "wizarding",
   accepts: (spec) =>
-    /wizard/iu.test(spec.style ?? "")
+    placeStyleOf(spec) === "wizarding"
     && (spec.type === "interior" || spec.type === "village" || spec.type === "street" || spec.type === "house")
     && !((spec.type === "interior" || spec.type === "house") && hasLayout(spec)),
   build,
 };
 
-export const WIZARDING_CARD = "[Magic school style:wizarding] For magic school, dormitory, Hogsmeade or Hogwarts-style requests put wizarding in style (do not build a generic fantasy interior). " +
+export const WIZARDING_CARD = "[Magic school style:wizarding] Put style:\"wizarding\" for magic school / dormitory / Hogsmeade / Hogwarts-like places (the code does not read names for this). " +
   "Custom multi-zone rooms: pass spec.layout with wizarding_world walls (wz-v2-in-wall-castle-arch, wz-v2-in-wall-portrait, wz-v2-in-wall-dungeon, wz-v2-in-wall-greenhouse, wz-v2-in-wall-sweetshop, wz-v4-in-wall-infirmary-lime) and floors (wz-v3-in-floor-*). " +
-  "Preset rooms (no spec.layout): 대연회장 (great hall) · 기숙사 침실 (dormitory) · 기숙사 휴게실 (common room) · 마법약 교실 (potions classroom) · 도서관·천문실 (library) · 병동 (infirmary) · 온실 (greenhouse) · 부엉이 우편탑 (owlery) · 지팡이 상점 (wand shop) · 허니듀크 과자점 (honeydukes) · 스리브룸스틱스 주점 (three broomsticks). " +
-  "Outdoor (type:village): 호그와트 성채 중정 · 호그스미드 상점가 · 퀴디치 경기장 · 검은 호수 선착장 · 금지된 숲 · 약초학 온실 정원.";
+  `Preset rooms (no spec.layout; spec.preset = first room, zones[].kind = each further room): ${presetLine(WIZARDING_ROOM_PRESETS)} (default great-hall). ` +
+  `Outdoor (type:village, spec.preset): ${presetLine(WIZARDING_OUTDOOR_PRESETS)} (default courtyard).`;

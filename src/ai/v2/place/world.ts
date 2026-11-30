@@ -26,8 +26,7 @@ import { describesSnowNorth } from "@/ai/snowNorthPolicy";
 import { describesSteampunk } from "@/ai/steampunkCityPolicy";
 import { hasThemeWord, projectKeyHash } from "@/ai/villageChipsetPool";
 import type { PlaceSpec } from "../shared/types";
-import { WASTELAND_WORDS, BEODEUL_WORDS, FANTASY_WORDS, fitsAnyWorld } from "../request/genre";
-import { JOSEON_WORDS } from "./builders/joseon";
+import { WASTELAND_WORDS, BEODEUL_WORDS, FANTASY_WORDS, JOSEON_WORLD_WORDS, fitsAnyWorld } from "../request/genre";
 import { MVP_PLACES } from "../judge/blueprintScale";
 
 const WIZARDING_WORLD_WORDS = /호그와트|호그스미드|마법\s*학교|마법학교|마법\s*학원|마법\s*수업|마법약\s*(?:교실|수업)|퀴디치|\b(?:wizarding|hogwarts|hogsmeade|quidditch|magic\s*school|wizard\s*academy)\b/iu;
@@ -319,7 +318,7 @@ export const WORLDS: readonly WorldSetting[] = [
     ],
   },
   {
-    id: "joseon_baram", tilesetId: "joseon_baram", name: "Joseon Dynasty", ko: "조선 시대", pool: "open", named: (t) => JOSEON_WORDS.test(t),
+    id: "joseon_baram", tilesetId: "joseon_baram", name: "Joseon Dynasty", ko: "조선 시대", pool: "open", named: (t) => JOSEON_WORLD_WORDS.test(t),
     pitch: "Thatched and tiled hanok villages, a walled capital, taverns, magistrates and mountain hunting grounds; secret royal inspectors, conspiracies and tiger passes.",
     composer: { tool: "import_region_reference", param: "id", newMap: true },
     kinds: [

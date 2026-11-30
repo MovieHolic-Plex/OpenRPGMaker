@@ -10,8 +10,13 @@ import { MODERN_KR_CARD } from "../place/builders/modernCity";
 import { PEOPLE_CARD } from "../place/people";
 import { EVENT_CARD } from "../story/events";
 import { DRAW_OBJECT_CARD } from "../place/drawObject";
+import { JOSEON_CARD } from "../place/builders/joseon";
+import { WIZARDING_CARD } from "../place/builders/wizarding";
+import { placeStyleCard } from "../place/placeStyles";
 
-export const V2_CARDS: readonly string[] = [INTERIOR_CARD, VILLAGE_CARD, DUNGEON_CARD, JP_CITY_CARD, MODERN_KR_CARD, PEOPLE_CARD, EVENT_CARD, DRAW_OBJECT_CARD];
+/** 화풍 카드(모델이 style·preset 을 고른다) — 장소 카드 묶음 맨 앞. 조선·마법 학교의 판 목록은 그 화풍을 처음 쓸 때 준다(STYLE_SPEC_KINDS). */
+export const PLACE_STYLE_CARD = placeStyleCard();
+export const V2_CARDS: readonly string[] = [PLACE_STYLE_CARD, INTERIOR_CARD, VILLAGE_CARD, DUNGEON_CARD, JP_CITY_CARD, MODERN_KR_CARD, PEOPLE_CARD, EVENT_CARD, DRAW_OBJECT_CARD];
 /** 이 게임의 장소 카드 — 마을 카드의 종류 예 넷만 게임 열쇠·요청으로 다르다(villageCard). 열쇠도 요청도 없으면 V2_CARDS 그대로. */
 export function v2Cards(key = "", task = ""): readonly string[] {
   return V2_CARDS.map((card) => (card === VILLAGE_CARD ? villageCard(key, task) : card));
@@ -20,11 +25,13 @@ export function v2Cards(key = "", task = ""): readonly string[] {
 /** 가벼운 지시문에서 처음부터 싣지 않는 장소 짓기 동사(toolExposure.ts 가 load_tools 로 돌린다). add_people·move_object 같은 작은 동사는 남긴다. */
 export const PLACE_BUILD_VERBS: ReadonlySet<string> = new Set(["make_place", "edit_place", "review_layout", "dress_room", "room_parts", "dungeon_parts", "find_pieces", "draw_object"]);
 
-export const PLACE_SPEC_KINDS = ["interior", "village", "dungeon", "street", "people", "draw_object"] as const;
+export const PLACE_SPEC_KINDS = ["interior", "village", "dungeon", "street", "people", "draw_object", "joseon", "wizarding"] as const;
+/** 화풍의 판 목록 카드 — make_place 가 그 화풍의 첫 호출에 돌려준다(지시문에 없을 때). */
+export const STYLE_SPEC_KINDS = ["joseon", "wizarding"] as const satisfies readonly PlaceSpecKind[];
 
 export type PlaceSpecKind = (typeof PLACE_SPEC_KINDS)[number];
 
-export const PLACE_SPEC_INDEX = "[Place specs — not loaded] This request works on maps that already exist (events, logic, dialogue, database), so the place-building tools (make_place, edit_place, review_layout, dress_room, room_parts, dungeon_parts, find_pieces, draw_object) and their specs are left out. If you really must build or rebuild a place, load the tool with load_tools and read its spec first with read_specs{names:[…]} — interior (inns, shops, studies, jails, houses inside; with the interior chipset catalog), village, dungeon (also caves), street (modern Japan/Korea streets and houses), world (overworld: ocean, continents, town and dungeon entrances — or call author_world_map), people (NPCs, for add_people), draw_object. A build call whose spec you have not read returns the spec instead of building (not a failure) — then call it again following the spec.";
+export const PLACE_SPEC_INDEX = "[Place specs — not loaded] This request works on maps that already exist (events, logic, dialogue, database), so the place-building tools (make_place, edit_place, review_layout, dress_room, room_parts, dungeon_parts, find_pieces, draw_object) and their specs are left out. If you really must build or rebuild a place, load the tool with load_tools and read its spec first with read_specs{names:[…]} — interior (inns, shops, studies, jails, houses inside; with the interior chipset catalog), village, dungeon (also caves), street (modern Japan/Korea streets and houses), joseon / wizarding (presets of those styles), world (overworld: ocean, continents, town and dungeon entrances — or call author_world_map), people (NPCs, for add_people), draw_object. A build call whose spec you have not read returns the spec instead of building (not a failure) — then call it again following the spec.";
 
 /** 장소 종류(make_place type) → 지식 카드 종류. */
 export function placeSpecKindOf(type: string | undefined): PlaceSpecKind | undefined {
@@ -38,10 +45,12 @@ export function placeSpecKindOf(type: string | undefined): PlaceSpecKind | undef
 /** 한 종류의 카드 글(실내는 칩셋 목록까지). */
 export function placeSpecCards(kind: PlaceSpecKind, project?: Project, currentMapId?: string, task = "", key = ""): string[] {
   switch (kind) {
-    case "interior": return [INTERIOR_CARD, interiorCatalogCard(project, currentMapId, task, key)];
-    case "village": return [villageCard(key, task)];
-    case "dungeon": return [DUNGEON_CARD];
-    case "street": return [JP_CITY_CARD, MODERN_KR_CARD];
+    case "interior": return [PLACE_STYLE_CARD, INTERIOR_CARD, interiorCatalogCard(project, currentMapId, task, key)];
+    case "village": return [PLACE_STYLE_CARD, villageCard(key, task)];
+    case "dungeon": return [PLACE_STYLE_CARD, DUNGEON_CARD];
+    case "street": return [PLACE_STYLE_CARD, JP_CITY_CARD, MODERN_KR_CARD];
+    case "joseon": return [JOSEON_CARD];
+    case "wizarding": return [WIZARDING_CARD];
     case "people": return [PEOPLE_CARD];
     case "draw_object": return [DRAW_OBJECT_CARD];
   }

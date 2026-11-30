@@ -10,12 +10,12 @@ import { cloneProjectSharingSharedDictionaries } from "@/project/projectClone";
 import { createBuildRun } from "../../shared/buildRun";
 import { SHEER_KINDS_CARD_LINE } from "../sheerKindLines";
 import { isPassable } from "@/project/collision";
-import { labelHasWord } from "@/project/labelWords";
 import { kitServesBuilding, kitTier, type BuildingNeed } from "@/project/kitTier";
 import { projectTilesetLook } from "@/project/tilesetLook";
 import { eventsOf, tileLabel } from "../cells";
 import { roadCells } from "../surface";
 import type { BuildRun, BuilderCall, PlaceBuildResult, PlaceBuilder, PlaceRecord, PlaceSpec } from "../../shared/types";
+import { NOT_BEODEUL_VILLAGE, placeStyleOf } from "../placeStyles";
 import { avoidGrammars, grammarKindOf, pickGrammar, villageGrammarArgs, type GrammarPick } from "../placeGrammar";
 import { VARIETY_GATE, closestTwin, type Twin } from "../structureSimilarity";
 
@@ -56,16 +56,14 @@ export function villageKindsLine(theme: string, water?: unknown, key?: string): 
 
 /** Keep a registered kind that was named for this place, even if the planner omitted its dedicated hint. */
 export function namedVillageSpec(spec: PlaceSpec): PlaceSpec | undefined {
+  // 마을 종류는 모델이 고른 hints.kind 만 — 장소 이름·테마 낱말로 고르지 않는다(2026-11-30).
   const hint = typeof spec.hints?.kind === "string" ? spec.hints.kind.trim() : "";
-  const matches = (text: string) => BEODEUL_VILLAGE_KINDS.filter((kind) => [kind.id, kind.ko, kind.en].some((name) => labelHasWord(text, name)));
-  const named = hint ? [] : matches(spec.name);
-  const found = !hint && named.length === 0 && spec.theme ? matches(spec.theme) : named;
-  const kind = hint ? villageKindById(hint) : found.length === 1 ? found[0] : undefined;
+  const kind = hint ? villageKindById(hint) : undefined;
   if (!kind) return undefined;
   const { args: site } = villageArgs(spec);
   if (site.theme !== undefined && site.theme !== "river" && site.theme !== "coast") return undefined;
   const coast = site.theme === undefined && site.water === undefined && kind.fit.water.length === 1 && kind.fit.water[0] === "sea";
-  if (hint && !coast) return spec;
+  if (!coast) return spec;
   return { ...spec, ...(coast ? { theme: "coast" } : {}), hints: { ...spec.hints, kind: kind.id } };
 }
 
@@ -622,6 +620,7 @@ function farmAddons(run: BuildRun, mapId: string, text: string, warnings: string
 
 export const VILLAGE_BUILDER: PlaceBuilder = {
   id: "village",
-  accepts: (spec) => spec.type === "village" && !/jp-modern|modern-city|wizarding|sengoku/.test(spec.style ?? ""),
+  // 버들항 마을: 화풍 id 가 버들항 마을을 쓰지 않는 화풍(일본 현대·마법 학교·전국)이 아니면 — 안 적었거나 모르는 값은 기본 fantasy.
+  accepts: (spec) => spec.type === "village" && !NOT_BEODEUL_VILLAGE.has(placeStyleOf(spec) ?? ""),
   build,
 };

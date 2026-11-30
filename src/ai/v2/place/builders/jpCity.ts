@@ -17,14 +17,7 @@ import { planJpCityStreet, type JpStreetStyle } from "@/project/jpCityStreetComp
 import { GROUND_FAMILIES } from "@/project/jpCityStreetPieces";
 import type { GameMap, Project } from "@/project/types";
 import type { BuildRun, PlaceBuildResult, PlaceBuilder, PlaceRecord, PlaceSpec } from "../../shared/types";
-
-/** v2 계획 모델에게 주는 일본 도시 지식(≤900자). */
-export const JP_CITY_CARD =
-  "[Modern Japan type:street|house, style jp-modern] street = one street map. features words: shops/상점가 (shopping street) · houses/주택가 (residential) · alley/골목 (shitamachi) · arcade (covered shopping arcade) · " +
-  "shops konbini·izakaya·ramen·cafe·sento·bento·machiya·apartment·office·garage, props vending/자판기·park/공원·crosswalk/횡단보도·signal·bus stop·post box·river/다리 (bridge)·bench·sakura·bicycle·car·lamp. " +
-  "One map = one district: station/역전·school/학교·university·shrine/신사·temple/절·castle·rail crossing/건널목·danchi·onsen·harbor·beach·rice terraces·mountain trail·festival·museum·yokocho·office district·canal (adding one applies that district's grammar). " +
-  "size small 40×28 · medium 48×36 · large 60×48. house = one home or shop interior: tatami/old house (hiraya) · detached house (floors 2 = two floors + stairs) · studio · mansion flat · konbini · ramen · izakaya · sushi · tea house · bakery · bookstore · pharmacy · florist · sento · police box · clinic · post office · school · station · ryokan · karaoke… " +
-  "zones kind can set rooms directly (ldk·washitsu·bedroom·kitchen·genkan·bath·toilet·study). Props to leave out: hints.avoidProps «bike,vend,…» (or a feature like «no bicycle»). After building a street and its interiors, link each shop door with link_jp_city_interior{mapId:street, door:{x,y} from the summary «문: … (x,y)», interiorMapId} — it places both transfers, the door kind and the konbini chime (no extra sound command). People: add_people / add_street_walkers. Towers and subway lines are not possible here (reported). hints: variant·region·style·parkForest. For a station front pick the layout yourself: hints.length short|medium|long, hints.plaza rotary|crossing|square, hints.landmark fountain|hachiko|clock|zelkova|kiosk, hints.shops «books,cafe,…» (4–7 in order from books·cafe·pharmacy·ramen·bakery·izakaya·sushi·soba·teishoku·flower·barber·cleaning·wagashi·conbini·parking·office), hints.mirror — set only what the request decided (every layout has a crosswalk). Leave unmentioned knobs empty — empty varies per run; filled makes the same request always give the same street.";
+import { placeStyleOf } from "../placeStyles";
 
 type Rule = readonly [RegExp, string];
 const has = (text: string, re: RegExp): boolean => re.test(text);
@@ -139,22 +132,19 @@ function stationLayout(spec: PlaceSpec): Record<string, unknown> {
   return out;
 }
 
-function pickRegion(spec: PlaceSpec, text: string): { region?: string; others: string[] } {
-  const asked = typeof spec.hints?.region === "string" ? spec.hints.region : undefined;
-  if (asked && jpRegionById(asked)) return { region: asked, others: [] };
-  const hits = REGION_RULES.filter(([re]) => has(text, re)).map(([, id]) => id);
-  const uniq = [...new Set(hits)];
-  return { region: uniq[0], others: uniq.slice(1) };
+/** 거리 짜임 판(spec.preset 이 이 값이면 그 짜임). */
+const STREET_STYLES: readonly JpStreetStyle[] = ["shopping", "residential", "shitamachi", "shotengai"];
+const asStreetStyle = (v: unknown): JpStreetStyle | undefined => (STREET_STYLES as readonly unknown[]).includes(typeof v === "string" ? v.trim().toLowerCase() : v) ? (String(v).trim().toLowerCase() as JpStreetStyle) : undefined;
+
+/** 지역(한 맵 = 한 지역 문법): spec.preset 이 지역 id 면 그것, 아니면 hints.region. 이름·낱말로 고르지 않는다. */
+function pickRegion(spec: PlaceSpec): string | undefined {
+  for (const asked of [spec.preset, spec.hints?.region]) if (typeof asked === "string" && jpRegionById(asked.trim())) return asked.trim();
+  return undefined;
 }
 
-function pickStyle(spec: PlaceSpec, text: string): JpStreetStyle {
-  const s = spec.hints?.style;
-  if (s === "shopping" || s === "residential" || s === "shitamachi" || s === "shotengai") return s;
-  if (has(text, /shotengai|arcade|아케이드|商店街/i)) return "shotengai";
-  if (has(text, /shitamachi|下町|시타마치|alley|골목/i)) return "shitamachi";
-  const shops = has(text, /shop|store|상점|상가|가게|market|konbini|편의점|izakaya|ramen|cafe|카페|이자카야|라멘/i);
-  if (!shops && has(text, /house|주택|residential|집|park|공원/i)) return "residential";
-  return "shopping";
+/** 거리 짜임: spec.preset · hints.style 이 짜임 id 면 그것, 아니면 상가(shopping). 이름·낱말로 고르지 않는다. */
+function pickStyle(spec: PlaceSpec): JpStreetStyle {
+  return asStreetStyle(spec.preset) ?? asStreetStyle(spec.hints?.style) ?? "shopping";
 }
 
 const SIZES: Record<string, [number, number]> = { small: [40, 28], medium: [48, 36], large: [60, 48] };
@@ -277,8 +267,7 @@ function buildStreet(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): Pl
   for (const key of Object.keys(spec.hints ?? {})) if (!KNOWN_HINTS.has(key)) warnings.push(`알 수 없는 hints.${key} 는 무시했다`);
   for (const [re, what] of UNSUPPORTED) if (has(text, re)) missing.push(what);
   const unsupportedCount = missing.length;
-  const { region, others } = pickRegion(spec, text);
-  for (const id of others) missing.push(`${jpRegionById(id)?.ko ?? id}(한 맵에 지역 하나 — 따로 make_place 로 짓는다)`);
+  const region = spec.type === "house" ? undefined : pickRegion(spec);
   const variant = num(spec.hints?.variant) ?? 0;
   const baseSeed = (num(spec.hints?.seed) ?? prev?.baseSeed ?? (spec.salt ?? 0) % 9973) + variant * 101;
   const sizeKey = spec.size ?? "medium";
@@ -318,9 +307,9 @@ function buildStreet(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): Pl
   } else {
     kind = "street";
     // hints.style 에 거리 종류 id(ekimae·kawazoi …)가 오면 그 종류로 짓는다. 도구가 장면 구성기로 짓는 조건(조수 실행의 게임 열쇠, 또는 이름 붙인 종류)이면 미리 보기도 그 계획으로.
-    const named = (typeof spec.hints?.style === "string" ? sceneKindById(spec.hints.style) : undefined) ?? regionKind;
-    const namedStyle = named?.styles[0];
-    const style: JpStreetStyle = namedStyle === "shopping" || namedStyle === "residential" || namedStyle === "shitamachi" || namedStyle === "shotengai" ? namedStyle : pickStyle(spec, text);
+    const named = [spec.preset, spec.hints?.style].map((v) => (typeof v === "string" ? sceneKindById(v.trim()) : undefined)).find(Boolean) ?? regionKind;
+    const namedStyle = asStreetStyle(named?.styles[0]);
+    const style: JpStreetStyle = namedStyle ?? pickStyle(spec);
     const gameKey = run.ctx.assistantRun && run.ctx.lookKey?.trim() ? run.ctx.lookKey : named ? "default" : undefined;
     const sceneView: SceneView | undefined = gameKey ? { key: gameKey, crosswalkTile: sceneCrosswalkTile(run.ctx.project.tilesets[JP_CITY_ID]), ...(named ? { kind: named.id } : {}) } : undefined;
     // 요청한 가게: 새 건물 가족이 서는 거리에서는 낱말을 키트로 받는다 — 키트 id·종류·이름·이름표의 말, 그다음 실내 예제 낱말(PROGRAM_RULES)이 가리키는 예제를 쓰는 키트.
@@ -371,7 +360,8 @@ function buildStreet(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): Pl
     // 요청 소품이 다 안 들어가면 다른 짜임(상가↔주택가)도 본다 — 바꿨으면 경고로 알린다.
     // 주택가·골목 요청은 상가 짜임으로 넘어가지 않는다(2026-10-23 3차: 「주택가 골목」이 이자카야·사무소 거리로 바뀌어 «집 서너 채»를 못 지켰다).
     // 소품 하나를 못 넣는 쪽이 집 거리를 상가로 바꾸는 쪽보다 낫다 — 못 넣은 소품은 missingArt 로 정직하게 알린다.
-    const homey = !has(text, /shops?|shopping|store|상점|상가|가게|market|shotengai|arcade|商店街/i) && (wantHouses || style === "residential" || style === "shitamachi");
+    // 다른 짜임으로 넘어갈 때 집 거리(주택가·골목)는 집 거리끼리 — 모델이 고른 짜임으로 본다(이름 낱말로 보지 않는다).
+    const homey = style === "residential" || style === "shitamachi";
     const styles: JpStreetStyle[] = named ? [style] : homey
       ? [style, ...(["residential", "shitamachi"] as const).filter((st) => st !== style)]
       : [style, ...(["residential", "shopping"] as const).filter((st) => st !== style)];
@@ -431,6 +421,11 @@ const PROGRAM_RULES: readonly Rule[] = [
   [/mansion lobby|맨션 로비/i, "mansion-lobby"], [/mansion|2ldk|맨션/i, "mansion-2ldk"], [/mokuchin|목조 아파트|木造/i, "mokuchin"], [/one ?room|1k|원룸|아파트|apartment/i, "apartment-1k"],
   [/tatami|다다미|hiraya|平屋|옛집|단층|old house|민가|washitsu|화실/i, "hiraya"], [/house|집|주택|단독|home/i, "house-1f"],
 ];
+/** 실내 판(spec.preset) — 예제 구성 id. */
+const JP_HOUSE_PROGRAM_IDS = new Set(PROGRAM_RULES.map(([, id]) => id));
+const JP_HOUSE_PROGRAM_IDS_LINE = [...JP_HOUSE_PROGRAM_IDS].join(" · ");
+/** 지역 판 — 카드에 싣는 흔한 지역(그 밖의 compose_jp_region 지역 id 도 받는다). */
+const JP_REGION_PRESET_LINE = [...new Set(REGION_RULES.map(([, id]) => id))].join(" · ");
 const UPPER_FLOOR: Record<string, string> = { "house-1f": "house-2f", "school-1f": "school-2f", "office-1f": "office-floor", "mall-1f": "mall-2f", "hospital-1f": "hospital-2f", "business-hotel-1f": "business-hotel-floor" };
 /** zones.kind 로 직접 줄 수 있는 일본 집 방 종류(list_hand_interior_parts roomKinds 의 집 쪽). */
 const ROOM_KINDS = new Set(["toilet", "kitchen", "hall", "dressing", "ldk", "genkan", "bath", "kids", "washitsu", "bedroom", "study", "oneroom", "unitbath"]);
@@ -442,19 +437,17 @@ function buildHouse(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): Pla
   const missing: string[] = [];
   const prev = previous?.result.state as JpState | undefined;
   for (const key of Object.keys(spec.hints ?? {})) if (!KNOWN_HINTS.has(key)) warnings.push(`알 수 없는 hints.${key} 는 무시했다`);
-  const text = textOf(spec);
   const { seed, baseSeed } = cityInteriorSeed(spec, prev?.baseSeed);
   // 방 직접 지정(zones.kind 가 일본 집 방 종류) — 아니면 낱말로 예제 구성을 고른다.
   const roomZones = (spec.zones ?? []).filter((z) => z.floor === undefined || z.floor === 1).map((z) => ROOM_ALIASES[z.kind.toLowerCase()] ?? z.kind.toLowerCase());
-  // 이름이 가게·시설이면(「카페 온기」) 방 종류(ldk…)가 붙어 와도 그 예제 구성으로 짓는다 — 집 거실로 지으면 카운터가 없다(2026-10-25 G9).
-  const shopByName = PROGRAM_RULES.find(([re]) => has(spec.name, re))?.[1];
-  const namedVenue = shopByName !== undefined && shopByName !== "house-1f" && shopByName !== "hiraya";
-  const customRooms = !namedVenue && roomZones.length > 0 && roomZones.every((k) => ROOM_KINDS.has(k));
-  if (roomZones.length && !customRooms) for (const k of roomZones) if (!ROOM_KINDS.has(k)) missing.push(`${k} 방(일본 집 방 종류에 없음 — 예제 구성으로 지었다)`);
-  const explicitProgram = typeof spec.hints?.program === "string" ? spec.hints.program.trim() : "";
-  const program = explicitProgram || ((namedVenue ? shopByName : undefined) ?? PROGRAM_RULES.find(([re]) => has(text, re))?.[1] ?? "house-1f");
+  // 예제 구성(program)은 모델이 고른 spec.preset(예전 이름 hints.program) — 이름·낱말로 고르지 않는다. 판을 고르면 방 직접 지정보다 먼저다.
+  const preset = typeof spec.preset === "string" ? spec.preset.trim() : "";
+  if (preset && !JP_HOUSE_PROGRAM_IDS.has(preset)) warnings.push(`preset «${preset}» is not a Japanese interior program — built house-1f. Programs: ${JP_HOUSE_PROGRAM_IDS_LINE}`);
+  const explicitProgram = preset && JP_HOUSE_PROGRAM_IDS.has(preset) ? preset : typeof spec.hints?.program === "string" ? spec.hints.program.trim() : "";
+  const customRooms = !explicitProgram && roomZones.length > 0 && roomZones.every((k) => ROOM_KINDS.has(k));
+  if (roomZones.length && !customRooms && !explicitProgram) for (const k of roomZones) if (!ROOM_KINDS.has(k)) missing.push(`${k} 방(일본 집 방 종류에 없음 — 예제 구성으로 지었다)`);
+  const program = explicitProgram || "house-1f";
   for (const z of spec.zones ?? []) for (const a of z.anchors ?? []) missing.push(`${a}(주인공 물건 지정은 일본 실내 예제 구성에서 못 함 — 견본 가구 한 벌)`);
-  for (const f of spec.features ?? []) if (!PROGRAM_RULES.some(([re]) => has(f, re))) missing.push(`${f}(일본 실내 예제 구성이 모르는 낱말)`);
   if (spec.exits?.some((e) => e !== "south")) missing.push("남쪽 말고 다른 출구(손 도트 실내는 남쪽 출구만)");
 
   const target = targetMap(run, spec, previous);
@@ -519,10 +512,17 @@ function buildHouse(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): Pla
   };
 }
 
-const JP_STYLE = /jp-modern|modern-city|japan|일본/i;
-
 export const JP_CITY_BUILDER: PlaceBuilder = {
   id: "jp-city",
-  accepts: (spec) => spec.type === "street" || spec.type === "house" || (spec.type === "village" && JP_STYLE.test(spec.style ?? "")),
+  // 거리·집은 앞의 화풍 빌더(조선·마법 학교·한국 현대)가 받지 않으면 이 빌더가 기본으로 짓는다. 마을은 style jp-modern 일 때만.
+  accepts: (spec) => spec.type === "street" || spec.type === "house" || (spec.type === "village" && placeStyleOf(spec) === "jp-modern"),
   build: (run, spec, previous) => (spec.type === "house" ? buildHouse(run, spec, previous) : buildStreet(run, spec, previous)),
 };
+
+/** v2 계획 모델에게 주는 일본 도시 지식(≤900자). */
+export const JP_CITY_CARD =
+  "[Modern Japan type:street|house, style jp-modern] street = one street map. spec.preset picks its layout: shopping (default) · residential · shitamachi (alley) · shotengai (covered arcade) · a street kind id · or one district " +
+  `(one map = one district grammar): ${JP_REGION_PRESET_LINE} (or any compose_jp_region id). The code does not read the name or features to pick these. features words: ` +
+  "shops konbini·izakaya·ramen·cafe·sento·bento·machiya·apartment·office·garage, props vending/자판기·park/공원·crosswalk/횡단보도·signal·bus stop·post box·river/다리 (bridge)·bench·sakura·bicycle·car·lamp. " +
+  "size small 40×28 · medium 48×36 · large 60×48. house = one home or shop interior; spec.preset = program id (default house-1f; floors 2 = two floors + stairs): " + JP_HOUSE_PROGRAM_IDS_LINE + ". " +
+  "Without a preset, zones kind can set rooms directly (ldk·washitsu·bedroom·kitchen·genkan·bath·toilet·study). Props to leave out: hints.avoidProps «bike,vend,…» (or a feature like «no bicycle»). After building a street and its interiors, link each shop door with link_jp_city_interior{mapId:street, door:{x,y} from the summary «문: … (x,y)», interiorMapId} — it places both transfers, the door kind and the konbini chime (no extra sound command). People: add_people / add_street_walkers. Towers and subway lines are not possible here (reported). hints: variant·parkForest. For a station front pick the layout yourself: hints.length short|medium|long, hints.plaza rotary|crossing|square, hints.landmark fountain|hachiko|clock|zelkova|kiosk, hints.shops «books,cafe,…» (4–7 in order from books·cafe·pharmacy·ramen·bakery·izakaya·sushi·soba·teishoku·flower·barber·cleaning·wagashi·conbini·parking·office), hints.mirror — set only what the request decided (every layout has a crosswalk). Leave unmentioned knobs empty — empty varies per run; filled makes the same request always give the same street.";
