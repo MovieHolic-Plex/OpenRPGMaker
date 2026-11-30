@@ -1,0 +1,69 @@
+import { mkdtempSync, rmSync } from "node:fs";
+import { createRequire } from "node:module";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { build } from "esbuild";
+import { afterEach, describe, expect, it } from "vitest";
+import { hostRepoRoot, unguardedImportMetaReads } from "../scripts/lib/hostRepoRoot.mjs";
+
+const REPO = fileURLToPath(new URL("..", import.meta.url));
+const savedRoot = process.env.OPRN_REPO_ROOT;
+afterEach(() => {
+  if (savedRoot === undefined) delete process.env.OPRN_REPO_ROOT;
+  else process.env.OPRN_REPO_ROOT = savedRoot;
+});
+
+describe("hostRepoRoot", () => {
+  it("prefers OPRN_REPO_ROOT, then the module URL, and names the env var when neither exists", () => {
+    process.env.OPRN_REPO_ROOT = "/app";
+    expect(hostRepoRoot(undefined)).toBe("/app");
+    delete process.env.OPRN_REPO_ROOT;
+    expect(hostRepoRoot("file:///r/scripts/lib/a.mjs")).toBe(resolve("/r"));
+    expect(() => hostRepoRoot(undefined)).toThrow(/OPRN_REPO_ROOT/);
+  });
+
+  // 2026-11-30: Electron 메인(CJS)에서 캐릭터 만들기가 fileURLToPath(undefined) 로 죽었다.
+  it("lets a CJS-bundled workshopGen find the gen-kit lock through OPRN_REPO_ROOT", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "oprn-host-root-"));
+    try {
+      const outfile = join(dir, "workshopGen.cjs");
+      await build({ entryPoints: [join(REPO, "scripts/lib/workshopGen.mjs")], bundle: true, format: "cjs", platform: "node", outfile, logLevel: "silent", external: ["node:*"] });
+      process.env.OPRN_REPO_ROOT = REPO;
+      const saved = { cache: process.env.OPRN_GEN_KITS_CACHE, kit: process.env.OPRN_GEN_KIT_CHAR_GEN };
+      process.env.OPRN_GEN_KITS_CACHE = join(dir, "cache");
+      delete process.env.OPRN_GEN_KIT_CHAR_GEN;
+      let message = "";
+      try {
+        createRequire(import.meta.url)(outfile).genKitDir("char-gen");
+      } catch (error) {
+        message = error instanceof Error ? error.message : String(error);
+      } finally {
+        if (saved.cache === undefined) delete process.env.OPRN_GEN_KITS_CACHE;
+        else process.env.OPRN_GEN_KITS_CACHE = saved.cache;
+        if (saved.kit !== undefined) process.env.OPRN_GEN_KIT_CHAR_GEN = saved.kit;
+      }
+      expect(message).not.toMatch(/Received undefined/);
+      if (message) expect(message).toMatch(/char-gen 생성기가 이 컴퓨터에 없어요/);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("unguardedImportMetaReads", () => {
+  it("flags bare reads inside functions and at top level, and allows the guarded forms", () => {
+    const bundle = [
+      "function repoRoot() {",
+      '  return process.env.OPRN_REPO_ROOT || (0, import_node_url.fileURLToPath)(import_meta.url);',
+      "}",
+      "var X = (0, import_node_url.fileURLToPath)(import_meta6.url);",
+      "  return hostRepoRoot(import_meta2.url);",
+      "  const u = import_meta3.url ? fileURLToPath(import_meta3.url) : null;",
+      "    try {",
+      "      addResolved((0, import_node_module.createRequire)(import_meta4.url));",
+      "var lazy = () => fileURLToPath(import_meta5.url);",
+    ].join("\n");
+    expect(unguardedImportMetaReads(bundle).map(({ no, topLevel }) => [no, topLevel])).toEqual([[2, false], [4, true], [9, false]]);
+  });
+});

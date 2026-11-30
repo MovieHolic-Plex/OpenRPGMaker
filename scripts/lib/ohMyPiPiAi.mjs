@@ -7,7 +7,6 @@ import { existsSync } from "node:fs";
 import { homedir } from "node:os";
 import { delimiter, join } from "node:path";
 import { spawn } from "node:child_process";
-import { fileURLToPath } from "node:url";
 import {
   listOhMyPiProviders,
   logoutProvider,
@@ -21,6 +20,7 @@ import {
   cancelProviderLogin,
 } from "./aiAuthRuntime.ts";
 import { applyLegacyEnvAliases } from "./oprnEnv.mjs";
+import { hostRepoRoot } from "./hostRepoRoot.mjs";
 import { piTimer } from "./piRunTiming.mjs";
 import { DEFAULT_IMAGE_PROVIDER_ID, IMAGE_CHATGPT_LOGIN_REQUIRED } from "../../src/ai/imageModelCatalog.ts";
 import { isOpenAiCompatProviderId } from "../../src/ai/openAiCompat.ts";
@@ -133,7 +133,7 @@ function startWorker() {
     // 비어 `new URL` 이 던진다 — 모듈 로드 때 평가하면 앱이 죽고(2026-09-22 실측: AppImage 시작 실패),
     // 여기서 무조건 평가하면 패키지 워커(OPRN_OH_MY_PI_WORKER_BIN)를 띄우기 전에 모든 채팅이
     // 500 "Invalid URL" 로 죽는다(2026-09-27 실측: 패키징된 linux 앱).
-    const workerScript = () => process.env.OPRN_OH_MY_PI_WORKER_SCRIPT || fileURLToPath(new URL("../oh-my-pi-worker.ts", import.meta.url));
+    const workerScript = () => process.env.OPRN_OH_MY_PI_WORKER_SCRIPT || join(hostRepoRoot(import.meta.url), "scripts", "oh-my-pi-worker.ts");
     const nodeEnv = process.versions.electron ? { ...process.env, ELECTRON_RUN_AS_NODE: "1" } : { ...process.env };
     // Tests point this at a script that crashes on startup to pin the failure contract.
     const command = process.env.OPRN_OH_MY_PI_WORKER_COMMAND;

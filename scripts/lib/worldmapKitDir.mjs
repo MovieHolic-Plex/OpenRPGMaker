@@ -3,15 +3,15 @@
 // 고정 커밋은 tiledata/worldmap-kit.lock.json, 받기는 `npm run worldmap-kit:sync` → <저장소>/.worldmap-kit (gitignore).
 //
 // 찾는 순서: OPRN_WORLDMAP_KIT(키트 폴더) → OPRN_REPO_ROOT 또는 이 파일 기준 저장소의 .worldmap-kit/tiledata/worldmap-kit
-// import.meta.url 은 호출할 때만 읽는다 — Electron 메인 CJS 번들에서는 import.meta 가 비어 모듈 로드 때 읽으면 앱이 죽는다(2026-10-04).
+// 저장소 뿌리는 hostRepoRoot.mjs 가 부를 때만 찾는다 — Electron 메인 CJS 번들에는 import.meta.url 이 없다.
 import { existsSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
+import { hostRepoRoot } from "./hostRepoRoot.mjs";
 
 export const WORLDMAP_KIT_SYNC_HINT = "월드맵 키트가 없다 — 저장소에서 `npm run worldmap-kit:sync` 를 먼저 돌리거나 OPRN_WORLDMAP_KIT 을 키트 폴더(<oprn-worldmap-kit 체크아웃>/tiledata/worldmap-kit)로 지정하라.";
 
 export function worldmapRepoRoot() {
-  return process.env.OPRN_REPO_ROOT || resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
+  return hostRepoRoot(import.meta.url);
 }
 
 /** 키트 폴더(= <체크아웃>/tiledata/worldmap-kit). 있는지 확인하지 않는다. */
