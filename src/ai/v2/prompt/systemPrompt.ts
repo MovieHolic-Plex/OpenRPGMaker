@@ -38,7 +38,7 @@ export interface V2PromptOptions {
 /** 지시문이 처음부터 싣는 화풍 판 카드 — 지금 맵(없으면 시작 맵)의 칩셋이 그 화풍일 때. make_place 의 화풍 관문(tools/context.ts styleGate)이 같은 답을 쓴다. */
 export function stylePromptCards(project: Project, currentMapId?: string): ReadonlySet<"joseon" | "wizarding" | "monster"> {
   const id = project.maps[currentMapId ?? project.startMapId]?.tilesetId;
-  const monster = /^oprn-monster/u.test(project.tilesets[id ?? ""]?.family ?? "");
+  const monster = /^oprn-monster/u.test(project.tilesets?.[id ?? ""]?.family ?? "");
   return new Set(id === "joseon_baram" ? ["joseon"] : id === "wizarding_world" ? ["wizarding"] : monster ? ["monster"] : []);
 }
 

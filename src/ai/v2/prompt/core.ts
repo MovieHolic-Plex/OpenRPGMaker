@@ -2,7 +2,7 @@
 import { TODO_LOOP_LINE } from "@/ai/agentRules";
 
 /** 월드맵 한 줄 — 매 턴 싣는다. 게임 하나 지시문 상한(aiPfx10 판타지 38,024 · 방탈출 68,446)이 남긴 자리가 41자라 도구 이름만 둔다. */
-export const WORLD_MAP_LINE = "[World map] tool: author_world_map — read the concept first with read_specs{names:[\"world_map\"]}";
+export const WORLD_MAP_LINE = "[World map] author_world_map; concept: read_specs world_map";
 
 /** 프로젝트에 월드맵이 있을 때 한 줄 대신 싣는 개념 전체 — 그 밖에는 read_specs world_map 이 준다. */
 export const WORLD_MAP_CONCEPT = [

@@ -392,8 +392,8 @@ describe("aiV2PromptBudget", () => {
     });
   });
   describe("place and whole-game requests", () => {
-    it("an interior request carries the interior catalog; a village request does not", () => {
-      expect(shoot("여관 1층 하나 지어 줘", "blank").text).toContain("[Interior catalog —");
+    it("no request word loads the interior catalog — the model reads it with read_specs (AUDIT item 3)", () => {
+      expect(shoot("여관 1층 하나 지어 줘", "blank").text).not.toContain("[Interior catalog —");
       expect(shoot("작은 마을 하나 만들어 줘", "blank").text).not.toContain("[Interior catalog —");
       expect(shoot("이 맵에 상점 주인 한 명 세워 줘.", "blank").text).not.toContain("[Fallen-Star-style jobs");
     });
