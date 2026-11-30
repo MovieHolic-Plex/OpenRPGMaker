@@ -226,9 +226,17 @@ function autosizePrompt(prompt: HTMLTextAreaElement): void {
   const shrinking = state ? length < state.lastLength : false;
   if (state) {
     state.lastLength = length;
-    if (shrinking && state.lastHeight <= min) return;
-    if (!shrinking && state.lastHeight >= max) return;
-    if (!shrinking && style.height && prompt.clientHeight > 0 && prompt.scrollHeight <= prompt.clientHeight) return;
+    const fitsCurrentBox = Boolean(style.height) && prompt.clientHeight > 0 && prompt.scrollHeight <= prompt.clientHeight;
+    if (shrinking && state.lastHeight <= min && fitsCurrentBox) return;
+    if (!shrinking && state.lastHeight >= max) {
+      const nextOverflow = prompt.scrollHeight > max ? "auto" : state.lastOverflow;
+      if (state.lastOverflow !== nextOverflow) {
+        style.overflowY = nextOverflow;
+        state.lastOverflow = nextOverflow;
+      }
+      return;
+    }
+    if (!shrinking && fitsCurrentBox) return;
   }
   style.height = "auto";
   const content = prompt.scrollHeight || min;

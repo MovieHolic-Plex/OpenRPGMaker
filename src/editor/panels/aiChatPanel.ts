@@ -852,6 +852,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     scheduleWhenQuietIdle(() => {
       heavyWireWarmupScheduled = false;
       if (disposed) return;
+      warmupUrgentForSend = false;
       heavyWireWarmupRunning = true;
       warmHeavyWire(
         () => store.getCurrent(),
@@ -863,6 +864,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
           yieldNow: yieldForWarmup,
           onDone: () => {
             heavyWireWarmupRunning = false;
+            warmupUrgentForSend = false;
             if (!disposed && heavyWireWarmupPending) {
               heavyWireWarmupPending = false;
               scheduleHeavyWireWarmup();
@@ -873,7 +875,6 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     });
   };
   const noteUserTypingActivity = (): void => {
-    warmupUrgentForSend = false;
     lastTypingActivityAt = nowPerf();
     if (heavyWireWarmupScheduled && !heavyWireWarmupRunning) {
       heavyWireWarmupScheduled = false;
@@ -882,7 +883,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     }
   };
   const wakeWarmupForSend = (): void => {
-    warmupUrgentForSend = true;
+    if (heavyWireWarmupRunning) warmupUrgentForSend = true;
     flushWarmupWaiters();
   };
   let dialogueMeasurerWarmed = false;
