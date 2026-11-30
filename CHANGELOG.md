@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.484.0 — 2026-11-30
+
+### 주요 변경
+
+- **editor** — keep map tree pure and open threads in a popover (#5625) (`13a7533`)
+
+### 기능
+
+- **editor** — keep map tree pure and open threads in a popover (#5625) (`13a7533`)
+
 ## 0.483.0 — 2026-11-30
 
 ### 주요 변경
