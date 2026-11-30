@@ -145,7 +145,7 @@ function renderPop(presence: Presence): void {
 function resolveOpenAnchor(): HTMLElement | null {
   if (openAnchor?.isConnected) return openAnchor;
   if (!openId) return null;
-  const selector = openSource === "map" ? ".ai-map-region-tag" : openSource === "bar" ? ".ai-status-chip" : null;
+  const selector = openSource === "map" ? ".ai-status-map-icon, .ai-map-region-tag" : openSource === "bar" ? ".ai-status-chip" : null;
   if (!selector) return null;
   for (const node of document.querySelectorAll<HTMLElement>(selector)) {
     if (node.dataset.presenceId === openId) return node;
@@ -230,7 +230,7 @@ const onDocPointer = (event: PointerEvent): void => {
   if (!openId || !pop || pop.hidden) return;
   const target = event.target as Node | null;
   if (target && (pop.contains(target) || openAnchor?.contains(target))) return;
-  if (target instanceof Element && (target.closest(".ai-status-chip") || target.closest(".ai-status-summary") || target.closest(".ai-map-region-tag"))) return;
+  if (target instanceof Element && (target.closest(".ai-status-chip") || target.closest(".ai-status-summary") || target.closest(".ai-map-region-tag") || target.closest(".ai-status-map-icon"))) return;
   closePresencePopover();
 };
 
