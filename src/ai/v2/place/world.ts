@@ -21,6 +21,7 @@ import { describesPrehistoric } from "@/ai/prehistoricPolicy";
 import { describesSengoku } from "@/ai/sengokuEdoPolicy";
 import { describesMurim, namesMurimTileset } from "@/ai/murimWuxiaPolicy";
 import { describesSfPlace } from "@/ai/sfStationPolicy";
+import { describesCyberpunk, namesCyberpunkTileset } from "@/ai/cyberpunkCityPolicy";
 import { describesSkyIsland } from "@/ai/skyIslandPolicy";
 import { describesSnowNorth } from "@/ai/snowNorthPolicy";
 import { describesSteampunk } from "@/ai/steampunkCityPolicy";
@@ -206,15 +207,16 @@ export const WORLDS: readonly WorldSetting[] = [
     pitch: "Brick streets under smoke, factories, canals and airship moorings; inventors, strikes, machines that should not run.",
     composer: { tool: "compose_steampunk_city_map", param: "style", newMap: true },
     kinds: [
-      out("street", "증기 도시 거리", "brick street of row houses and shops", [48, 34]),
-      out("industrial", "공장 지대", "factory district with chimneys", [52, 40], { danger: true }),
-      out("dock", "운하 부두", "canal dock and moorings", [48, 34]),
-      room("inn", "여관", "inn interior", [18, 13], /sp-inn|여관/u),
-      room("tavern", "선술집", "tavern interior", [18, 13], /tavern|선술집/u),
-      room("workshop", "공방", "inventor's workshop", [16, 11], /workshop|공방|gears/u),
-      room("lab", "연구실", "laboratory", [15, 11], /apoth|약방|pump/u),
-      room("boiler-room", "보일러실", "boiler room below the street", [15, 11], /boiler|보일러/u, { danger: true, below: true }),
-      room("engine-room", "기관실", "engine room", [17, 12], /factory|공장|station/u, { danger: true }),
+      out("street", "증기 도시 거리", "brick street of 40 modular Victorian buildings, shops and clocktower", [48, 34]),
+      out("industrial", "공장 지대", "factory district with boiler houses, steam trains and foundry chimneys", [52, 40], { danger: true }),
+      out("dock", "운하·비공정 부두", "canal dock, mooring spire and brass airship moorings", [48, 34]),
+      room("inn", "여관 안", "Victorian inn lobby and guest suite", [13, 16], /inn|hotel|house|여관|호텔|연립/u, { value: "sp-inn", tool: ROOM_PROGRAM_TOOL, home: true }),
+      room("tavern", "선술집 안", "brass taproom and velvet snug lounge", [14, 16], /tavern|pub|bakery|선술집|펍|제과/u, { value: "sp-tavern", tool: ROOM_PROGRAM_TOOL }),
+      room("workshop", "시계태엽 공방 안", "clockwork inventor workshop and blueprint study", [13, 15], /workshop|gears|forge|clock|공방|태엽|대장간|시계탑/u, { value: "sp-workshop", tool: ROOM_PROGRAM_TOOL }),
+      room("lab", "전류·연금 연구실 안", "voltaic tesla laboratory and alchemical chamber", [13, 15], /apoth|lab|conservatory|observatory|약방|연구|온실|천문/u, { value: "sp-lab", tool: ROOM_PROGRAM_TOOL }),
+      room("boiler-room", "지하 보일러실 안", "riveted boiler furnace room and coal bunker below the street", [13, 15], /boiler|pump|warehouse|보일러|펌프|창고/u, { value: "sp-boiler-room", tool: ROOM_PROGRAM_TOOL, danger: true, below: true }),
+      room("engine-room", "터빈 기관실 안", "steam turbine hall and pressure valve control room", [14, 15], /factory|station|power|공장|역|발전/u, { value: "sp-engine-room", tool: ROOM_PROGRAM_TOOL, danger: true }),
+      room("airship-cabin", "비공정 함교·선실 안", "brass airship helm bridge and navigation chart cabin", [13, 16], /airship|mooring|dock|비공정|계류|부두/u, { value: "sp-airship-cabin", tool: ROOM_PROGRAM_TOOL }),
     ],
   },
   {
@@ -255,13 +257,32 @@ export const WORLDS: readonly WorldSetting[] = [
   },
   {
     id: "sf_station", tilesetId: "sf_station", name: "Orbital Station", ko: "우주 정거장", pool: "open", named: (t) => describesSfPlace(t),
-    pitch: "A station lobby, neon streets, a research lab and a moon base; malfunctions, quarantine, signals from outside.",
+    pitch: "A station lobby, orbital decks, a research lab and a moon base; malfunctions, quarantine, signals from outside.",
     composer: { tool: "compose_sf_station_map", param: "kind" },
     kinds: [
       out("station", "정거장", "space station decks (lobby, quarters)", [44, 32]),
-      out("street", "네온 거리", "neon city street", [48, 30]),
+      out("street", "콜로니 거리", "colony concourse street", [48, 30]),
       out("lab", "연구 기지", "research base", [40, 30], { danger: true }),
       out("moonbase", "달 기지", "moon base on the surface", [48, 32], { danger: true }),
+    ],
+  },
+  {
+    id: "cyberpunk_city", tilesetId: "cyberpunk_city", name: "Cyberpunk Neon Megacity", ko: "사이버펑크 시티", pool: "open", named: (t) => describesCyberpunk(t) || namesCyberpunkTileset(t),
+    pitch: "Rain-slicked neon avenues, street-food night markets, tangled Kowloon alleys, megacorp towers, ripperdoc clinics and netrunner bunkers; chrome implants, data heists and corporate enforcers.",
+    composer: { tool: "compose_cyberpunk_city_map", param: "style" },
+    kinds: [
+      out("neon-avenue", "네온 중심 대로", "rain-slicked neon avenue lined with 3/4 cyber storefronts, spinners and skybridges", [54, 40], { value: "neon_avenue" }),
+      out("night-market", "사이버 야시장 거리", "bustling neon street-food market with ramen, yakitori, boba and cyberware stalls", [50, 38], { value: "night_market" }),
+      out("kowloon-alley", "구룡 뒷골목 슬럼", "dense back-alley blocks with overhead cable gantries, capsule habs and black-market dens", [48, 38], { value: "kowloon_alley", danger: true }),
+      out("megacorp-plaza", "메가코프 본사 광장", "sleek corporate tower plaza with holographic totems, synth-turf planters and checkpoints", [54, 42], { value: "megacorp_plaza", danger: true }),
+      out("canal-docks", "네온 배수 운하 부두", "industrial neon coolant canal with steel catwalk bridges, cargo drones and warehouses", [52, 40], { value: "canal_docks" }),
+      out("cyber-mall", "사이버 아케이드 상가", "neon commercial arcade of clubs, VR parlors, pawnshops and clinics", [50, 38], { value: "cyber_mall" }),
+      room("capsule-hab", "캡슐 햅 숙소 안", "compact Kowloon capsule apartment and neon alley lounge", [12, 15], /hab|capsule|apt|kowloon|캡슐|아파트|구룡/u, { value: "cp-capsule-hab", tool: ROOM_PROGRAM_TOOL, home: true }),
+      room("ripperdoc", "리퍼닥 클리닉 안", "underground cyberware operating clinic and recovery ward", [13, 15], /ripperdoc|clinic|med|바이오|리퍼닥|클리닉/u, { value: "cp-ripperdoc", tool: ROOM_PROGRAM_TOOL }),
+      room("neon-club", "네온 나이트클럽 안", "pulsing synthwave dancehall and crimson VIP bar", [14, 17], /club|bar|arcade|클럽|바|아케이드/u, { value: "cp-neon-club", tool: ROOM_PROGRAM_TOOL }),
+      room("netrunner-den", "넷러너 해커 벙커 안", "ice-bath netrunner rig bunker and encrypted server vault", [13, 15], /netrunner|data|server|pawn|해커|넷러너|서버|전당포/u, { value: "cp-netrunner-den", tool: ROOM_PROGRAM_TOOL, danger: true }),
+      room("megacorp-lobby", "메가코프 타워 로비 안", "corporate security atrium and executive hologram suite", [14, 16], /megacorp|corp|tower|bank|hq|메가코프|본사|타워|은행/u, { value: "cp-megacorp-lobby", tool: ROOM_PROGRAM_TOOL, danger: true }),
+      room("ramen-bar", "심야 네온 라멘 바 안", "steaming cyber ramen counter hall and back kitchen", [12, 15], /ramen|noodle|market|diner|라멘|식당|포장마차/u, { value: "cp-ramen-bar", tool: ROOM_PROGRAM_TOOL }),
     ],
   },
   {

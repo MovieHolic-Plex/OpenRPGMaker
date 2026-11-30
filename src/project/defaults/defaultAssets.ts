@@ -24,6 +24,7 @@ import { MURIM_WUXIA_TEXTURE, createMurimWuxiaTileset, ensureMurimWuxiaReference
 import { SKY_ISLAND_TEXTURE, createSkyIslandTileset, ensureSkyIslandReferences, ensureSkyIslandTileset, skyIslandBundledReferenceDocuments } from "./skyIsland";
 import { BEODEUL_WAVE_PLACES_TEXTURE, beodeulWavePlacesBundledReferenceDocuments, createBeodeulWavePlacesTileset, ensureBeodeulWavePlacesReferences, ensureBeodeulWavePlacesTileset } from "./beodeulWavePlaces";
 import { STEAMPUNK_CITY_TEXTURE, createSteampunkCityTileset, ensureSteampunkCityReferences, ensureSteampunkCityTileset, steampunkCityBundledReferenceDocuments } from "./steampunkCity";
+import { CYBERPUNK_CITY_TEXTURE, createCyberpunkCityTileset, ensureCyberpunkCityReferences, ensureCyberpunkCityTileset, cyberpunkCityBundledReferenceDocuments } from "./cyberpunkCity";
 import { MODERN_CAMPUS_TEXTURE, createModernCampusTileset, ensureModernCampusReferences, ensureModernCampusTileset, modernCampusBundledReferenceDocuments } from "./modernCampus";
 import { SF_STATION_TEXTURE, createSfStationTileset, ensureSfStationReferences, ensureSfStationTileset, sfStationBundledReferenceDocuments } from "./sfStation";
 import { WASTELAND_RUINS_TEXTURE, createWastelandRuinsTileset, ensureWastelandRuinsReferences, ensureWastelandRuinsTileset, wastelandRuinsBundledReferenceDocuments } from "./wastelandRuins";
@@ -234,6 +235,7 @@ const REFERENCE_DOCS_WITHOUT_DEFINITION: Readonly<Record<string, () => TilesetRe
   [MURIM_WUXIA_TEXTURE]: murimWuxiaBundledReferenceDocuments,
   [MODERN_CAMPUS_TEXTURE]: modernCampusBundledReferenceDocuments,
   [STEAMPUNK_CITY_TEXTURE]: steampunkCityBundledReferenceDocuments,
+  [CYBERPUNK_CITY_TEXTURE]: cyberpunkCityBundledReferenceDocuments,
   [SNOW_NORTH_TEXTURE]: snowNorthBundledReferenceDocuments,
   [DESERT_EAST_TEXTURE]: desertEastBundledReferenceDocuments,
   [PREHISTORIC_TEXTURE]: prehistoricBundledReferenceDocuments,
@@ -368,6 +370,11 @@ export function ensureBundledTilesets(project: { tilesets: Record<string, Tilese
       if (asset.textureKey === STEAMPUNK_CITY_TEXTURE) {
         changed = ensureSteampunkCityTileset(project.tilesets[id], project) || changed;
         changed = ensureSteampunkCityReferences(project.tilesets[id]) || changed;
+      }
+      // 사이버펑크 네온 시티 (cyberpunk_city 굽기): 번들 칸 표·`cp-` 부품·참고문서를 옛 사본에도 맞춘다.
+      if (asset.textureKey === CYBERPUNK_CITY_TEXTURE) {
+        changed = ensureCyberpunkCityTileset(project.tilesets[id], project) || changed;
+        changed = ensureCyberpunkCityReferences(project.tilesets[id]) || changed;
       }
       // 현대 학교·캠퍼스 (modern_campus 굽기): 번들 칸 표·`mc-` 부품·참고문서(야외 mc-·실내 mci-)를 옛 사본에도 맞춘다(칸 번호는 덧붙이기 전용).
       if (asset.textureKey === MODERN_CAMPUS_TEXTURE) {
@@ -586,6 +593,7 @@ function bundledEasyRpgTilesetBase(asset: (typeof BUNDLED_EASYRPG_CHIPSET_ASSETS
   if (asset.textureKey === SKY_ISLAND_TEXTURE) return createSkyIslandTileset();
   if (asset.textureKey === BEODEUL_WAVE_PLACES_TEXTURE) return createBeodeulWavePlacesTileset();
   if (asset.textureKey === STEAMPUNK_CITY_TEXTURE) return createSteampunkCityTileset();
+  if (asset.textureKey === CYBERPUNK_CITY_TEXTURE) return createCyberpunkCityTileset();
   if (asset.textureKey === MODERN_CAMPUS_TEXTURE) return createModernCampusTileset();
   if (asset.textureKey === SF_STATION_TEXTURE) return createSfStationTileset();
   if (asset.textureKey === WASTELAND_RUINS_TEXTURE) return createWastelandRuinsTileset();

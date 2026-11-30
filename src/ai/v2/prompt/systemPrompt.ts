@@ -7,6 +7,8 @@ import type { Project } from "@/project/types";
 import { HAND_INTERIOR_TILESET_ID } from "@/editor/handInterior/builder";
 import { JOSEON_CARD } from "../place/builders/joseon";
 import { WIZARDING_CARD } from "../place/builders/wizarding";
+import { STEAMPUNK_CARD } from "../place/builders/steampunk";
+import { CYBERPUNK_CARD } from "../place/builders/cyberpunk";
 import { PEOPLE_CARD } from "../place/people";
 import { EVENT_CARD } from "../story/events";
 import { DRAW_OBJECT_CARD } from "../place/drawObject";
@@ -36,10 +38,10 @@ export interface V2PromptOptions {
 }
 
 /** 지시문이 처음부터 싣는 화풍 판 카드 — 지금 맵(없으면 시작 맵)의 칩셋이 그 화풍일 때. make_place 의 화풍 관문(tools/context.ts styleGate)이 같은 답을 쓴다. */
-export function stylePromptCards(project: Project, currentMapId?: string): ReadonlySet<"joseon" | "wizarding" | "monster"> {
+export function stylePromptCards(project: Project, currentMapId?: string): ReadonlySet<"joseon" | "wizarding" | "steampunk" | "cyberpunk" | "monster"> {
   const id = project.maps[currentMapId ?? project.startMapId]?.tilesetId;
   const monster = /^oprn-monster/u.test(project.tilesets?.[id ?? ""]?.family ?? "");
-  return new Set(id === "joseon_baram" ? ["joseon"] : id === "wizarding_world" ? ["wizarding"] : monster ? ["monster"] : []);
+  return new Set(id === "joseon_baram" ? ["joseon"] : id === "wizarding_world" ? ["wizarding"] : id === "steampunk_city" ? ["steampunk"] : id === "cyberpunk_city" ? ["cyberpunk"] : monster ? ["monster"] : []);
 }
 
 /** 요청·프로젝트가 맞을 때만 싣는 카드. lean 이면(장소를 짓지 않는 요청·구성기 세계) 실내 칩셋 목록은 싣지 않는다 — read_specs 가 준다. */
@@ -49,11 +51,14 @@ export function conditionalCards(project: Project, currentMapId?: string, task =
   const { audio, tools } = intent;
   const tileset = project.tilesets[project.maps[currentMapId ?? project.startMapId]?.tilesetId ?? ""];
   // 카드는 프로젝트 상태로만 싣는다 — 요청 낱말로 싣지 않는다(2026-11-30 하네스 걷기). 필요한 카드는 모델이 read_specs 로 꺼낸다.
-  const monster = stylePromptCards(project, currentMapId).has("monster");
+  const promptStyles = stylePromptCards(project, currentMapId);
+  const monster = promptStyles.has("monster");
   const contract = project.gameDesignBrief?.implementation?.harnessId === "romance-scene";
-  // 조선·마법 학교 판 목록은 지금 맵이 그 칩셋일 때만 싣는다 — 요청 낱말로 싣지 않는다. 모델이 그 화풍을 처음 고르면 make_place 가 카드를 돌려준다(styleGate).
-  const joseon = stylePromptCards(project, currentMapId).has("joseon");
-  const wizarding = stylePromptCards(project, currentMapId).has("wizarding");
+  // 조선·마법 학교·스팀펑크·사이버펑크 판 목록은 지금 맵이 그 칩셋일 때만 싣는다 — 요청 낱말로 싣지 않는다. 모델이 그 화풍을 처음 고르면 make_place 가 카드를 돌려준다(styleGate).
+  const joseon = promptStyles.has("joseon");
+  const wizarding = promptStyles.has("wizarding");
+  const steampunk = promptStyles.has("steampunk");
+  const cyberpunk = promptStyles.has("cyberpunk");
   // 실내 칩셋 목록(약 1.6만 자)은 지금 맵이 손 도트 실내일 때만 싣는다. 그 밖에는 read_specs{names:["interior"]}·make_place 실내 관문이 준다.
   const interior = !lean && tileset?.id === HAND_INTERIOR_TILESET_ID;
   const soundCard = audio.sound ? [`[Sound-effect request — use these tools]\n${SOUND_TIER.card}`] : [];
@@ -62,7 +67,7 @@ export function conditionalCards(project: Project, currentMapId?: string, task =
     : tools.game ? [gameCardFor(intent, openingPolicy), ...[fallenCard(tools, openingPolicy)].filter(Boolean), ...soundCard]
       : [...(audio.music ? [`[Music request — use these tools]\n${MUSIC_TIER.card}`] : []), ...soundCard];
   return [
-    ...(interior ? [interiorCatalogCard(project, currentMapId, task, key)] : []), ...(monster ? [MONSTER_TOWN_CARD] : []), ...(joseon ? [JOSEON_CARD] : []), ...(wizarding ? [WIZARDING_CARD] : []),
+    ...(interior ? [interiorCatalogCard(project, currentMapId, task, key)] : []), ...(monster ? [MONSTER_TOWN_CARD] : []), ...(joseon ? [JOSEON_CARD] : []), ...(wizarding ? [WIZARDING_CARD] : []), ...(steampunk ? [STEAMPUNK_CARD] : []), ...(cyberpunk ? [CYBERPUNK_CARD] : []),
     ...(contract ? [SCENE_CARD] : []), ...byRequest,
     ...(tools.terrain && !audio.only ? [TERRAIN_CARD] : []), ...(tools.dress && !audio.only ? [DRESS_CARD] : []), ...(tools.store ? [storeCard(tools)] : []),
     ...(makeGameOn() && intent.makeGame ? [MAKE_GAME_CARD] : []),

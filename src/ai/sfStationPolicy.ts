@@ -16,16 +16,16 @@ export function isSfStationTilesetDef(tileset: Pick<TilesetDef, "image" | "id"> 
 
 /** 사용자가 칩셋을 직접 가리킨 식별자·이름. */
 const NAMES_SF_RE = /sf[_-]station|oprn-scifi|SF\s*(?:정거장\s*)?(?:칩셋|타일셋)/iu;
-/** 이 칩셋이 그 일을 하는 낱말: 우주 정거장·우주선 내부·콜로니·달/화성 기지·연구 기지·사이버펑크·네온 거리·SF. */
-const SF_WORD_RE = /우주\s*정거장|정거장\s*(?:로비|거주구|내부|복도)|우주\s*(?:기지|선(?:\s*내부)?|함선|콜로니|식민지|도시)|우주선|함교|콜로니|달\s*기지|월면\s*기지|화성\s*기지|행성\s*기지|궤도\s*기지|연구\s*기지|사이버\s*펑크|사이버펑크|네온\s*(?:거리|도시|골목|번화가|시티)|미래\s*(?:도시|거리)|\bSF\b|에스에프|공상\s*과학|space\s*station|spaceship|starship|moon\s*base|lunar\s*base|mars\s*base|cyber\s*punk|cyberpunk|neon\s*(?:street|city)|sci-?fi/iu;
-/** 연구소·실험실만 말한 문장은 SF 낱말이 함께 있을 때만 이 칩셋이다(평범한 학교 실험실·병원은 아니다). */
+/** 이 칩셋이 그 일을 하는 낱말: 우주 정거장·우주선 내부·콜로니·달/화성 기지·연구 기지·SF. (사이버펑크·네온 시티·리퍼닥·넷러너·메가코프는 독립 번들 cyberpunk_city 가 맡는다.) */
+const SF_WORD_RE = /우주\s*정거장|정거장\s*(?:로비|거주구|내부|복도)|우주\s*(?:기지|선(?:\s*내부)?|함선|콜로니|식민지|도시)|우주선|함교|콜로니|달\s*기지|월면\s*기지|화성\s*기지|행성\s*기지|궤도\s*기지|연구\s*기지|\bSF\b|에스에프|공상\s*과학|space\s*station|spaceship|starship|moon\s*base|lunar\s*base|mars\s*base|sci-?fi/iu;
+const CYBERPUNK_EXCLUSIVE_RE = /사이버\s*펑크|사이버펑크|네온\s*(?:시티|도시|거리|골목|번화가|야시장|클럽)|메가\s*코프|메가코프|리퍼닥|넷러너|구룡\s*(?:성채|뒷골목|슬럼)|\b(?:cyberpunk|cyber\s*punk|neon\s*(?:city|street|avenue|alley|market|club)|megacorp|ripperdoc|netrunner|kowloon)\b/iu;
 
 export function namesSfStationTileset(text: string | undefined): boolean {
   return !!text && NAMES_SF_RE.test(text);
 }
 
 export function describesSfPlace(text: string | undefined): boolean {
-  return !!text && SF_WORD_RE.test(text);
+  return !!text && SF_WORD_RE.test(text) && !CYBERPUNK_EXCLUSIVE_RE.test(text);
 }
 
 export interface SfStationTarget {
