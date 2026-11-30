@@ -1493,8 +1493,8 @@ function brushSceneFromImageUrl(
     paintFromCache(cachedThumb);
     return frame;
   }
-  const paint = (image: CanvasImageSource): void => {
-    if (!canvas.isConnected) return;
+  const paint = (image: CanvasImageSource, requireConnected = true): void => {
+    if (requireConnected && !canvas.isConnected) return;
     const existing = getCachedBrushThumbnail(cacheKey);
     if (existing) {
       paintFromCache(existing);
@@ -1532,10 +1532,12 @@ function brushSceneFromImageUrl(
     const ready = readyTilesetSource(imageUrl);
     if (ready instanceof Promise) {
       void ready.then((sourceImg) => {
-        if (sourceImg && canvas.isConnected) enqueueBrushScenePaint(() => paint(sourceImg));
+        if (sourceImg && canvas.isConnected) enqueueBrushScenePaint(() => paint(sourceImg, true));
       });
+    } else if (typeof requestAnimationFrame !== "function") {
+      paint(ready, false);
     } else {
-      enqueueBrushScenePaint(() => paint(ready));
+      enqueueBrushScenePaint(() => paint(ready, true));
     }
   };
   repaintUnfinishedCanvas.set(canvas, triggerPaint);

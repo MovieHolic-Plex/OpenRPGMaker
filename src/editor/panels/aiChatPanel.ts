@@ -762,12 +762,13 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   let heavyWireWarmupArmed = false;
   let lastTypingActivityAt = 0;
   let warmupUrgentForSend = false;
+  let activePiDispatches = 0;
   let warmupQuietTimer: ReturnType<typeof setTimeout> | null = null;
   let warmupIdleHandle: number | null = null;
   const warmupResumeWaiters = new Set<() => void>();
   const nowPerf = (): number => (typeof performance !== "undefined" ? performance.now() : Date.now());
   const isTypingQuiet = (): boolean =>
-    warmupUrgentForSend || lastTypingActivityAt === 0 || (nowPerf() - lastTypingActivityAt) >= WARMUP_TYPING_QUIET_MS;
+    warmupUrgentForSend || activePiDispatches > 0 || lastTypingActivityAt === 0 || (nowPerf() - lastTypingActivityAt) >= WARMUP_TYPING_QUIET_MS;
   const flushWarmupWaiters = (): void => {
     for (const resolve of [...warmupResumeWaiters]) resolve();
     warmupResumeWaiters.clear();
@@ -3827,14 +3828,13 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     });
   };
   const threadTitleOf = (threadId: string): string => knownThreadTitle(threadId) ?? "다른 스레드";
-  const dispatchPiSend = async (thread: AiThread, req: {
+  const dispatchPiSendInner = async (thread: AiThread, req: {
     readonly text: string;
     readonly closedDecisionNote?: string;
     readonly handoff: { readonly display: string; readonly full: string; readonly team?: boolean; readonly images?: readonly string[] } | null;
     readonly selection: PanelMapContext["selection"];
   }): Promise<void> => {
     if (disposed || threads.get(thread.id) !== thread) return;
-    wakeWarmupForSend();
     warmDialogueMeasurerOnce();
     const say = (role: AiBubbleRole, line: string): HTMLElement => thread.logHost.appendBubble(role, line);
     const pendingClarify = thread.pendingClarify;
@@ -4046,6 +4046,15 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       if (!disposed && threads.get(thread.id) === thread && !turnGate.signal.aborted && !thread.turnBusy && thread.pendingSends.length > 0) {
         drainPendingSends(thread);
       }
+    }
+  };
+  const dispatchPiSend: typeof dispatchPiSendInner = async (thread, req) => {
+    activePiDispatches += 1;
+    wakeWarmupForSend();
+    try {
+      await dispatchPiSendInner(thread, req);
+    } finally {
+      activePiDispatches = Math.max(0, activePiDispatches - 1);
     }
   };
   /**
@@ -4268,15 +4277,17 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     const value = input.value;
     const length = value.length;
     const newlines = countNewlines(value);
-    const shrinking = wasPendingShrink || length < lastInputLength || newlines < lastNewlineCount;
+    const addedLines = newlines > lastNewlineCount;
+    const shrinking = !addedLines && (wasPendingShrink || length < lastInputLength || newlines < lastNewlineCount);
     lastInputLength = length;
     lastNewlineCount = newlines;
     const { minHeight, maxHeight } = readInputHeightLimits();
     if (!force) {
-      if (shrinking && lastAppliedInputHeight > 0 && minHeight > 0 && lastAppliedInputHeight <= minHeight) return;
+      const fitsCurrentBox = Boolean(input.style.height) && input.clientHeight > 0 && input.scrollHeight <= input.clientHeight;
+      if (shrinking && lastAppliedInputHeight > 0 && minHeight > 0 && lastAppliedInputHeight <= minHeight && fitsCurrentBox) return;
       if (!shrinking && maxHeight > 0 && lastAppliedInputHeight >= maxHeight) return;
       if (shrinking && maxHeight > 0 && lastAppliedInputHeight >= maxHeight && input.clientHeight > 0 && input.scrollHeight > input.clientHeight + 24) return;
-      if (!shrinking && input.style.height && input.clientHeight > 0 && input.scrollHeight <= input.clientHeight) return;
+      if (!shrinking && fitsCurrentBox) return;
     }
     const prevHeight = lastAppliedInputHeight;
     input.style.height = "auto";
@@ -4297,10 +4308,11 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     const length = value.length;
     const newlines = countNewlines(value);
     // 같은 줄 안에서의 연속 백스페이스는 매 키마다 height="auto" 강제 레이아웃을 치지 않고
-    // 잠시 멈춘 뒤 한 번에 축소 높이를 잰다. 비우기(length===0)나 줄바꿈 삭제는 즉시 반응한다.
-    if (length > 0 && length < lastInputLength && newlines >= lastNewlineCount) {
+    // 잠시 멈춘 뒤 한 번에 축소 높이를 잰다. 비우기(length===0)나 줄 수 변화는 즉시 반응한다.
+    if (length > 0 && length < lastInputLength && newlines === lastNewlineCount) {
       const { minHeight } = readInputHeightLimits();
-      if (lastAppliedInputHeight > 0 && minHeight > 0 && lastAppliedInputHeight <= minHeight) {
+      const fitsCurrentBox = Boolean(input.style.height) && input.clientHeight > 0 && input.scrollHeight <= input.clientHeight;
+      if (lastAppliedInputHeight > 0 && minHeight > 0 && lastAppliedInputHeight <= minHeight && fitsCurrentBox) {
         lastInputLength = length;
         lastNewlineCount = newlines;
         return;
