@@ -330,10 +330,11 @@ const sculptRelief: ToolDefinition = {
     validateSculptOps(ops, map.id);
     const seed = typeof args.seed === "number" && Number.isInteger(args.seed) ? args.seed : 1;
     const prev = currentFlatOrLegacyGrid(map, tileset);
-    const prevFlat = prev.mixedFlatMaxTier > 0 ? flatHillStats(map, tileset)?.levels : null;
+    const contextMode = detectFlatTerrainMode(map, tileset);
+    const prevFlatLevels = flatHillStats(map, tileset, contextMode)?.levels ?? null;
     const prevEffectiveGrid = prev.grid.map((row, y) =>
       row.map((v, x) => {
-        const flatV = prevFlat ? (prevFlat[y * map.width + x] ?? 0) : 0;
+        const flatV = prevFlatLevels ? (prevFlatLevels[y * map.width + x] ?? 0) : 0;
         return Math.min(MAX_FLAT_HILL_TIER, Math.max(0, Math.round(Math.max(v, flatV))));
       }),
     );
@@ -346,25 +347,28 @@ const sculptRelief: ToolDefinition = {
     }
     protectHeightEdits(map, tileset, prevEffectiveGrid, h);
 
-    // 구 relief 칸을 0으로 명시적으로 낮추거나 ops 로 높이를 변경한 칸만 구 relief 정리 대상에 포함한다.
+    // 구 relief 맵에서 reset:false 부분 편집이면 ops 가 실제로 바꾼 칸만 1:1 격자로 변환하고,
+    // 건드리지 않은 구 relief 언덕은 변환·삭제하지 않고 그대로 보존한다.
     const convertedLegacy: number[] = [];
-    if (map.relief && args.reset !== true) {
-      for (let y = 0; y < map.height; y += 1) {
-        for (let x = 0; x < map.width; x += 1) {
+    const targetGrid: HeightGrid = map.relief && args.reset !== true
+      ? h.map((row, y) =>
+        row.map((raw, x) => {
           const i = y * map.width + x;
-          const nextV = Math.max(0, Math.min(MAX_FLAT_HILL_TIER, Math.round(h[y]?.[x] ?? 0)));
+          const nextV = Math.max(0, Math.min(MAX_FLAT_HILL_TIER, Math.round(raw)));
           const prevV = prevEffectiveGrid[y]?.[x] ?? 0;
-          if ((map.relief.levels[i] ?? 0) > 0 && (nextV === 0 || nextV !== prevV)) {
-            convertedLegacy.push(i);
+          const prevFlatV = prevFlatLevels ? (prevFlatLevels[i] ?? 0) : 0;
+          if (nextV !== prevV) {
+            if ((map.relief?.levels[i] ?? 0) > 0) convertedLegacy.push(i);
+            return nextV;
           }
-        }
-      }
-    }
+          return prevFlatV;
+        }),
+      )
+      : h;
 
     // 분리된 작업본에 먼저 굽고 집터·문 앞이 온전한지 확인한 뒤에만 커밋한다.
-    const contextMode = detectFlatTerrainMode(map, tileset);
     const work = copiedTerrainMap(map);
-    const applied = applyFlatHillGridToDraft(work, tileset, h, {
+    const applied = applyFlatHillGridToDraft(work, tileset, targetGrid, {
       contextMode,
       reset: args.reset === true,
       ...(convertedLegacy.length ? { clearLegacyCells: convertedLegacy } : {}),

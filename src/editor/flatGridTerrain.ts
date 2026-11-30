@@ -206,7 +206,7 @@ export function resolveFlatCliffSpec(tileset: TilesetDef | undefined, mode: "out
       groundTile + 1,
     ];
     for (const cand of candidates) {
-      if (cand !== undefined && cand >= 0 && cand !== groundTile && cand !== explicitCliffTile && isOpenPass(tileset, cand)) {
+      if (cand !== undefined && cand >= 0 && cand !== groundTile && cand !== explicitCliffTile && cand !== resolvedStair && isOpenPass(tileset, cand)) {
         distinctPlateauTile = cand;
         break;
       }
@@ -779,7 +779,7 @@ function applyHillLevelsToDraft(
     const depth = draft.terrainDesign.waterDepth.slice();
     let depthChanged = false;
     for (let i = 0; i < w * h; i += 1) {
-      if ((nextLevels[i]! >= 1 || forceGroundCells.has(i)) && depth[i]! > 0) {
+      if (!terrainLocked(draft.terrainDesign, i) && (nextLevels[i]! >= 1 || forceGroundCells.has(i)) && depth[i]! > 0) {
         depth[i] = 0;
         depthChanged = true;
         changed.add(i);
@@ -1368,7 +1368,7 @@ export function applyFlatHillGridToDraft(
       if (desired < prev) {
         forbidExpand.add(i);
         if (desired === 0) forceGround.add(i);
-      } else if (reset && desired === 0 && (prev > 0 || (draft.relief?.levels[i] ?? 0) > 0)) {
+      } else if (!locked && reset && desired === 0 && (prev > 0 || (draft.relief?.levels[i] ?? 0) > 0)) {
         forbidExpand.add(i);
         forceGround.add(i);
       }
