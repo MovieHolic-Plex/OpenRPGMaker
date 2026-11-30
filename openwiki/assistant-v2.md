@@ -972,6 +972,15 @@ main 에서도 남쪽으로 이으면 같은 결함이 났다. 목적표 판의 
   - 빈 시작 맵 치환 시 요청·제목의 장소 낱말 정규식(`PLACE_NOUN`) 고르기를 지우고 정해진 이름 「방」(겹치면 「방 2」…)으로 바꾼다.
 
 
+## 마을 빌더는 이름을 읽지 않는다 — `spec.theme` · `spec.features` id (2026-12-01, AUDIT §7 · §10-9)
+
+- `villageArgs`(`src/ai/v2/place/builders/village.ts`)가 장소 이름·특징·구역 글에서 테마·꼴·숲·성벽·포구·어촌·밭·헛간 낱말을 찾던 것을 지웠다.
+  - 테마: `spec.theme`(또는 `hints.theme`)이 `VILLAGE_THEMES`(river · coast · desert · snow · swamp) id 일 때만. 모르는 값은 알리고 버린다.
+  - 특징: `spec.features` 의 `VILLAGE_FEATURES` id(plaza · riverbank · scatter · harbour · walls · forest · dense forest · conifer · broadleaf · fishing · fields · barn)만. `harbor`·`dense` 는 같은 id 로 읽는다. 모르는 값은 알린다. 밭·헛간 덧붙이기(`farmAddons`)도 이 id 를 본다.
+  - 이름에 땅 모양 낱말이 없으면 모델이 적은 `landform`·`terrain`·`tiers`·`high`·`settle` 힌트를 버리던 덮어쓰기와, 무협·여관 낱말 알림을 지웠다.
+- 마을 카드(`VILLAGE_CARD`)가 두 id 목록을 싣는다. 시험 `test/villageSpecFields.test.ts`.
+
+
 ## 켜는 법
 
 - **2026-11-24 부터 기본 켜짐**(`src/ai/v2/shared/switch.ts`). 끄려면 편집기 주소 `?assistant=v1` 또는 `localStorage['oprn:assistant-v2'] = '0'`, 다시 켜려면 `?assistant=v2` 또는 `'1'`.
