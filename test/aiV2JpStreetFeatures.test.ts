@@ -21,6 +21,10 @@ describe("jpKitForFeature", () => {
   it("카드는 id 를 싣는다 — 낱말 짝(자판기/vending) 대신", () => {
     expect(JP_CITY_CARD).toContain("features = exact ids");
     expect(JP_CITY_CARD).not.toContain("no bicycle");
+    expect(JP_CITY_CARD).not.toContain("books·cafe");
+    const m = /exact kit tails from ([^…]+)…/u.exec(JP_CITY_CARD);
+    expect(m).not.toBeNull();
+    for (const tail of m![1]!.split("·")) expect(jpKitForFeature(tail), tail).toBe(`jp-bldg-f-${tail}`);
     expect(JP_CITY_PRESETS_CARD).toContain("street features shop kit tails: ");
     expect(JP_CITY_PRESETS_CARD).toContain(" ramen ");
   });

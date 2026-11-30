@@ -59,7 +59,9 @@ interface PlanView { ids: string[]; parks: number }
 /** 새 건물 가족에서 줄에 세울 수 있는 키트(신사 본전·역사 정면·초대형은 제 자리 규칙이 따로 있다). */
 const ASKABLE_KITS = NEW_BUILDING_KITS.filter((b) => b.cat !== "sacred" && b.cat !== "landmark" && b.cat !== "xlarge");
 // 소품 id 와 같은 꼬리(clinic · mansion)는 거리에서 소품으로 읽는다(소품 확인이 그 건물을 찾는다) — 카드의 꼬리 줄에서 뺀다.
-const KIT_TAILS_LINE = ASKABLE_KITS.map((b) => b.id.slice("jp-bldg-f-".length)).filter((tail) => !Object.hasOwn(JP_STREET_PROPS, tail)).join(" ");
+const KIT_TAILS: readonly string[] = ASKABLE_KITS.map((b) => b.id.slice("jp-bldg-f-".length)).filter((tail) => !Object.hasOwn(JP_STREET_PROPS, tail));
+const KIT_TAILS_LINE = KIT_TAILS.join(" ");
+const SHOP_HINT_TAILS = KIT_TAILS.filter((tail) => /^(furuhon|kissa|kusuri|ramen|pan|izakaya|sushi|hana|tokoya|sentaku|konbini|office)$/u.test(tail)).join("·");
 /** 가게 feature → 키트 id: 키트 id 그대로(kit:jp_city/ 앞붙임 허용, 옛 가족 키트도) 또는 새 가족 꼬리(«ramen» → jp-bldg-f-ramen). 이름·별칭으로 찾지 않는다. */
 export function jpKitForFeature(feature: string): string | undefined {
   const w = feature.trim().toLowerCase().replace(/^kit:jp_city\//u, "");
@@ -267,17 +269,22 @@ function buildStreet(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): Pl
     const checks = new Map<string, (p: PlanView) => boolean>();
     const shopSet = new Set<string>();
     let wantHouses = false;
-    for (const wd of [...features, ...hintShops]) {
+    const addShop = (wd: string): void => {
       const id = wd.toLowerCase();
-      const prop = Object.hasOwn(JP_STREET_PROPS, id) ? JP_STREET_PROPS[id] : undefined;
-      if (prop && !hintShops.includes(wd)) { checks.set(prop[0], prop[1]); continue; }
-      if (id === HOUSES_FEATURE) { wantHouses = true; continue; }
+      if (id === HOUSES_FEATURE) { wantHouses = true; return; }
       const shop = newFamily ? jpKitForFeature(wd) : OLD_STREET_SHOPS.has(id) ? id : undefined;
-      if (shop) { shopSet.add(shop); continue; }
+      if (shop) { shopSet.add(shop); return; }
       missing.push(newFamily
         ? `${wd}(거리 feature id 가 아니다 — 가게는 키트 꼬리 ${KIT_TAILS_LINE.split(" ").slice(0, 6).join("·")}… 또는 키트 id, 소품은 ${Object.keys(JP_STREET_PROPS).join("·")})`
         : `${wd}(거리 feature id 가 아니다 — 가게 ${[...OLD_STREET_SHOPS].join("·")}, 소품 ${Object.keys(JP_STREET_PROPS).join("·")})`);
+    };
+    for (const wd of features) {
+      const id = wd.toLowerCase();
+      const prop = Object.hasOwn(JP_STREET_PROPS, id) ? JP_STREET_PROPS[id] : undefined;
+      if (prop) { checks.set(prop[0], prop[1]); continue; }
+      addShop(wd);
     }
+    for (const wd of hintShops) addShop(wd);
     const shops = [...shopSet];
     const shopsFor = (st: JpStreetStyle): string[] => (st !== "residential" && wantHouses && !shops.includes("house") ? [...shops, "house"] : shops);
     // 씨앗 고르기: 같은 크기·짜임·가게로 계획을 미리 보고(순수 함수) 요청 소품이 다 들어가는 첫 씨앗. 공원은 주택가 짜임에서 더 잘 나온다.
@@ -436,7 +443,7 @@ export const JP_CITY_CARD =
   "[Modern Japan type:street|house, style jp-modern] street = one street map; spec.preset picks its layout (shopping default · residential · shitamachi · shotengai · a street kind · a district — list on first use). features = exact ids: " +
   "shops = building kit tails (konbini·ramen·izakaya·kissa… list on first use) or kit ids, props vending·park·crosswalk·signal·bus-stop·post-box·river·bridge·bench·sakura·bicycle·car·lamp, houses. " +
   "size small 40×28 · medium 48×36 · large 60×48. house = one home or shop interior; spec.preset = program id (default house-1f; floors 2 = two floors + stairs). " +
-  "Without a preset, zones kind can set rooms directly (ldk·washitsu·bedroom·kitchen·genkan·bath·toilet·study). Props to leave out: hints.avoidProps «bike,vend,car,bench,planter,nobori,cone». After building a street and its interiors, link each shop door with link_jp_city_interior{mapId:street, door:{x,y} from the summary «문: … (x,y)», interiorMapId} — it places both transfers, the door kind and the konbini chime (no extra sound command). People: add_people / add_street_walkers. Towers and subway lines are not possible here (reported). hints: variant·parkForest. For a station front pick the layout yourself: hints.length short|medium|long, hints.plaza rotary|crossing|square, hints.landmark fountain|hachiko|clock|zelkova|kiosk, hints.shops «books,cafe,…» (4–7 in order from books·cafe·pharmacy·ramen·bakery·izakaya·sushi·soba·teishoku·flower·barber·cleaning·wagashi·conbini·parking·office), hints.mirror — set only what the request decided (every layout has a crosswalk). Leave unmentioned knobs empty — empty varies per run; filled makes the same request always give the same street.";
+  `Without a preset, zones kind can set rooms directly (ldk·washitsu·bedroom·kitchen·genkan·bath·toilet·study). Props to leave out: hints.avoidProps «bike,vend,car,bench,planter,nobori,cone». After building a street and its interiors, link each shop door with link_jp_city_interior{mapId:street, door:{x,y} from the summary «문: … (x,y)», interiorMapId} — it places both transfers, the door kind and the konbini chime (no extra sound command). People: add_people / add_street_walkers. Towers and subway lines are not possible here (reported). hints: variant·parkForest. For a station front pick the layout yourself: hints.length short|medium|long, hints.plaza rotary|crossing|square, hints.landmark fountain|hachiko|clock|zelkova|kiosk, hints.shops «furuhon,kissa,…» (exact kit tails from ${SHOP_HINT_TAILS}… — full list on first use), hints.mirror — set only what the request decided (every layout has a crosswalk). Leave unmentioned knobs empty — empty varies per run; filled makes the same request always give the same street.`;
 
 /** 판(preset) 목록 — 화풍을 처음 쓸 때(make_place 화풍 관문) 또는 read_specs street 로 준다(지시문 예산). */
 export const JP_CITY_PRESETS_CARD =
