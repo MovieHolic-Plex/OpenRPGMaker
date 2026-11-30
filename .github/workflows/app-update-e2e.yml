@@ -28,10 +28,38 @@ permissions:
 
 jobs:
   appimage-update:
+    # release/next 자동 제안 PR 은 release-scheduled.mjs 가 필요할 때만 workflow_dispatch 로 띄운다.
+    # package*.json 버전 범프만으로 매 릴리스마다 pull_request 런이 중복 생성·실패하는 것을 막는다.
+    if: github.event_name != 'pull_request' || github.head_ref != 'release/next'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          # 업데이트 e2e 는 스텁 렌더러 + OPRN_QA_FAST 메인 번들만 쓰므로 대용량 에셋·문서·시험 폴더(~1.5GB)를 빼 체크아웃을 42s→~4s 로 줄인다.
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/tiledata/*
+            /tiledata/gen-kits.lock.json
+            !/harness-data/*
+            /harness-data/game-concepts/
+            !/public/assets/**
+            /public/assets/**/*.json
+            !/public/assets/region-references/**
+            !/assets/source/
+            !/assets/emerald-monster-v2/
+            !/openwiki/
+            !/test/
+            !/report-assets/
+            !/verify-shots/
+            !/examples/
+            !/showcase/
+            !/docs/
+            !/qa-runs/
+            !/harness/
+            !/evals/
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 24
@@ -58,6 +86,10 @@ jobs:
       - name: 업데이트 e2e
         env:
           APP_UPDATE_E2E_KEEP: '1'
+          # 시험용 0.0.1/0.0.2 패키지는 고속 압축(7za -mx=1 · mksquashfs gzip -1)으로 구워
+          # 동일한 AppImage FUSE·NSIS latest.yml·blockmap 계약을 지키면서 실행 시간을 대폭 단축한다.
+          ELECTRON_BUILDER_COMPRESSION_LEVEL: '1'
+          APP_UPDATE_E2E_FAST_SQUASHFS: '1'
         run: xvfb-run -a node scripts/qa/app-update-e2e.mjs
       - name: 실패 기록
         if: failure()

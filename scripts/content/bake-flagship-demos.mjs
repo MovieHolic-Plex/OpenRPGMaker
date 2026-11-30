@@ -86,20 +86,15 @@ function addViteInputs(contents, file, inputs) {
 }
 
 /**
- * Trace the exact transitive file inputs for a single demo ID.
- * When `demoId` has an explicit entry file in `DEMO_ENTRY_FILES`, imports to the OTHER demos
- * and the flagship barrel are stubbed out so only shared bake code + THIS demo's graph are hashed.
+ * Run esbuild ONCE over `bake-flagship-demos.mts` and return the full directed import graph
+ * (`adjacency: absFile -> Set<absFile>`) plus Vite static asset inputs per source file.
+ * Per-demo reachability is then computed via an in-memory BFS (~2ms) instead of running
+ * 5 parallel full esbuild passes (~21s on mdc2).
  */
-async function graphInputsForDemo(demoId, inputs) {
+async function buildSharedBakeGraph() {
   const { build } = await import("esbuild");
-  const knownEntry = allDemoEntryAbs.get(demoId);
-  const excludedAbs = new Set();
-  if (knownEntry) {
-    for (const [otherId, absPath] of allDemoEntryAbs) {
-      if (otherId !== demoId) excludedAbs.add(absPath);
-    }
-    excludedAbs.add(barrelAbs);
-  }
+  const viteInputsByFile = new Map();
+  const entryAbs = resolve(root, entry);
   const { metafile } = await build({
     absWorkingDir: root,
     entryPoints: [entry],
@@ -123,26 +118,66 @@ async function graphInputsForDemo(demoId, inputs) {
           return { ...result, suffix: arg.path.match(query)[0] };
         });
         graph.onLoad({ filter: /.*/, namespace: "file" }, (arg) => {
-          if (excludedAbs.has(arg.path)) {
-            return { loader: "js", contents: "export {};" };
-          }
-          inputs.add(arg.path);
           const loader = codeLoaders.get(extname(arg.path));
           if (arg.suffix) return { loader: "text", contents: "" };
           if (extname(arg.path) === ".json") return { loader: "js", contents: "module.exports = {};" };
           if (!loader) return { loader: "empty", contents: "" };
           const contents = readFileSync(arg.path, "utf8");
-          addViteInputs(contents, arg.path, inputs);
+          const assets = new Set();
+          addViteInputs(contents, arg.path, assets);
+          if (assets.size > 0) viteInputsByFile.set(arg.path, assets);
           return { loader, contents, resolveDir: dirname(arg.path) };
         });
       },
     }],
   });
-  // esbuild 는 import 속성이 붙은 입력을 `x.json with { type: 'json' }` 이름으로 적는다 — 꼬리를 떼야 파일을 읽는다.
-  for (const path of Object.keys(metafile.inputs)) {
-    const clean = resolve(root, path.replace(/ with \{[^}]*\}$/, "").replace(query, ""));
-    if (!excludedAbs.has(clean)) inputs.add(clean);
+
+  const cleanMetaPath = (rawPath) => resolve(root, rawPath.replace(/ with \{[^}]*\}$/, "").replace(query, ""));
+  const adjacency = new Map();
+  for (const [rawFile, info] of Object.entries(metafile.inputs)) {
+    const fromAbs = cleanMetaPath(rawFile);
+    let edges = adjacency.get(fromAbs);
+    if (!edges) {
+      edges = new Set();
+      adjacency.set(fromAbs, edges);
+    }
+    for (const imp of info.imports ?? []) {
+      if (imp.external || !imp.path) continue;
+      edges.add(cleanMetaPath(imp.path));
+    }
   }
+  return { entryAbs, adjacency, viteInputsByFile };
+}
+
+function collectDemoInputsFromGraph(sharedGraph, demoId) {
+  const inputs = new Set();
+  const knownEntry = allDemoEntryAbs.get(demoId);
+  const excludedAbs = new Set();
+  if (knownEntry) {
+    for (const [otherId, absPath] of allDemoEntryAbs) {
+      if (otherId !== demoId) excludedAbs.add(absPath);
+    }
+    excludedAbs.add(barrelAbs);
+  }
+  const queue = [sharedGraph.entryAbs];
+  while (queue.length > 0) {
+    const file = queue.pop();
+    if (excludedAbs.has(file) || inputs.has(file)) continue;
+    inputs.add(file);
+    const assets = sharedGraph.viteInputsByFile.get(file);
+    if (assets) {
+      for (const asset of assets) {
+        if (!excludedAbs.has(asset)) inputs.add(asset);
+      }
+    }
+    const edges = sharedGraph.adjacency.get(file);
+    if (edges) {
+      for (const next of edges) {
+        if (!excludedAbs.has(next) && !inputs.has(next)) queue.push(next);
+      }
+    }
+  }
+  return inputs;
 }
 
 async function computePerDemoKeys(demoIds) {
@@ -163,24 +198,22 @@ async function computePerDemoKeys(demoIds) {
     ? createHash("sha256").update(normalizePackageLockForHash(readFileSync(lockPath, "utf8"))).digest("hex")
     : "no-lockfile";
 
+  let sharedGraph = null;
+  let graphError = null;
+  try {
+    sharedGraph = await buildSharedBakeGraph();
+  } catch (error) {
+    if (process.env.CI) throw error;
+    graphError = error;
+  }
+
   const keys = new Map();
   let fallbackFiles = null;
-  const perDemoInputs = await Promise.all(
-    demoIds.map(async (demoId) => {
-      const inputs = new Set();
-      try {
-        await graphInputsForDemo(demoId, inputs);
-        return { demoId, inputs, error: null };
-      } catch (error) {
-        if (process.env.CI) throw error;
-        return { demoId, inputs: new Set(), error };
-      }
-    }),
-  );
-  for (const { demoId, inputs, error } of perDemoInputs) {
-    if (error) {
+  for (const demoId of demoIds) {
+    const inputs = sharedGraph ? collectDemoInputsFromGraph(sharedGraph, demoId) : new Set();
+    if (graphError) {
       if (!fallbackFiles) {
-        console.warn(`bake:demos cache graph fallback (hashing src/**): ${error.message.split("\n")[0]}`);
+        console.warn(`bake:demos cache graph fallback (hashing src/**): ${graphError.message.split("\n")[0]}`);
         fallbackFiles = [];
         for (const file of readdirSync(join(root, "src"), { recursive: true, withFileTypes: true })) {
           if (file.isFile() || file.isSymbolicLink()) fallbackFiles.push(join(file.parentPath, file.name));

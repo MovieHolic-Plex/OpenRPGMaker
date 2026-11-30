@@ -11,8 +11,9 @@
 // 사용: OPRN_QA_FAST=1 node scripts/build-electron.mjs && xvfb-run -a node scripts/qa/app-update-e2e.mjs [--skip-windows] [--skip-linux]
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
-import { copyFileSync, createReadStream, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { chmodSync, copyFileSync, createReadStream, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
+import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -106,13 +107,66 @@ function killPid(pid) {
   try { process.kill(pid, "SIGTERM"); } catch { /* 이미 끝났다 */ }
 }
 
+/** 병렬 electron-builder 실행 전에 공유 도구·Electron 캐시를 1회 예열하고, 옵션이 켜져 있으면 고속 mksquashfs(gzip -1) 래퍼를 연결한다. */
+async function prepareBuilderToolsets() {
+  const require = createRequire(import.meta.url);
+  if (!skipWindows) {
+    process.env.PATH = `${join(ROOT, "scripts/nsis-wine-shim")}:${process.env.PATH ?? ""}`;
+    process.env.USE_SYSTEM_WINE = "true";
+    try {
+      const win = require("app-builder-lib/out/toolsets/windows");
+      await Promise.all([
+        win.getMakeNsisPath?.(),
+        win.getNsisPluginsPath?.(),
+        win.getNsisElevatePath?.(),
+        win.getRceditBundle?.(),
+      ]);
+    } catch { /* fallback to on-demand download */ }
+  }
+  if (!skipLinux) {
+    try {
+      const linux = require("app-builder-lib/out/toolsets/linux");
+      const { Arch } = require("builder-util");
+      const tools = await linux.getAppImageTools?.("0.0.0", Arch.x64);
+      if (process.env.APP_UPDATE_E2E_FAST_SQUASHFS === "1" && tools?.mksquashfs && existsSync(tools.mksquashfs)) {
+        const realDir = dirname(dirname(tools.mksquashfs));
+        const fastDir = join(work, "appimage-tools-fast");
+        mkdirSync(join(fastDir, "linux-x64"), { recursive: true });
+        for (const name of readdirSync(realDir)) {
+          if (name === "linux-x64") continue;
+          symlinkSync(join(realDir, name), join(fastDir, name));
+        }
+        for (const name of readdirSync(join(realDir, "linux-x64"))) {
+          if (name === "mksquashfs") continue;
+          symlinkSync(join(realDir, "linux-x64", name), join(fastDir, "linux-x64", name));
+        }
+        const wrapper = join(fastDir, "linux-x64", "mksquashfs");
+        process.env.OPRN_REAL_MKSQUASHFS = tools.mksquashfs;
+        writeFileSync(wrapper, `#!/bin/sh\nset -eu\nfor a in "$@"; do\n  if [ "$a" = "-comp" ]; then exec "$OPRN_REAL_MKSQUASHFS" "$@"; fi\ndone\nexec "$OPRN_REAL_MKSQUASHFS" "$@" -comp gzip -Xcompression-level 1\n`);
+        chmodSync(wrapper, 0o755);
+        process.env.APPIMAGE_TOOLS_PATH = fastDir;
+      }
+    } catch { /* fallback to default mksquashfs */ }
+  }
+  try {
+    const { downloadArtifact } = require("@electron/get");
+    const electronVersion = require("electron/package.json").version;
+    const downloads = [];
+    if (!skipLinux) downloads.push(downloadArtifact({ version: electronVersion, artifactName: "electron", platform: "linux", arch: "x64" }));
+    if (!skipWindows) downloads.push(downloadArtifact({ version: electronVersion, artifactName: "electron", platform: "win32", arch: "x64" }));
+    await Promise.all(downloads);
+  } catch { /* fallback to on-demand download */ }
+}
+
 async function linuxUpdate() {
   ensureStubRenderer();
   mkdirSync(join(work, "feed"), { recursive: true });
   const feed = await startServer(join(work, "feed"));
   const publish = { provider: "generic", url: `http://127.0.0.1:${feed.port}/` };
-  const oldFiles = await buildPackage({ version: OLD, target: "AppImage", publish, output: join(work, "out-old") });
-  const newFiles = await buildPackage({ version: NEW, target: "AppImage", publish, output: join(work, "out-new") });
+  const [oldFiles, newFiles] = await Promise.all([
+    buildPackage({ version: OLD, target: "AppImage", publish, output: join(work, "out-old") }),
+    buildPackage({ version: NEW, target: "AppImage", publish, output: join(work, "out-new") }),
+  ]);
   const oldImage = oldFiles.find((file) => file.endsWith(".AppImage"));
   const newImage = newFiles.find((file) => file.endsWith(".AppImage"));
   const channel = newFiles.find((file) => file.endsWith("latest-linux.yml"));
@@ -126,8 +180,10 @@ async function linuxUpdate() {
   }
   for (const file of newFiles) if (statSync(file).isFile()) copyFileSync(file, join(work, "feed", file.split("/").pop()));
 
-  await clickScenario({ oldImage, info });
-  await quitScenario({ oldImage, info });
+  await Promise.all([
+    clickScenario({ oldImage, info }),
+    quitScenario({ oldImage, info }),
+  ]);
   feed.server.close();
   writeFileSync(join(work, "server.log"), feed.log.join("\n"));
   console.log(`서버 요청:\n  ${feed.log.slice(0, 40).join("\n  ")}`);
@@ -214,9 +270,6 @@ async function quitScenario({ oldImage, info }) {
 
 async function windowsArtifacts() {
   ensureStubRenderer();
-  // 릴리스 워크플로와 같다: NSIS 언인스톨러 꺼내기가 부르는 wine 을 순수 JS 대체로 잡는다.
-  process.env.PATH = `${join(ROOT, "scripts/nsis-wine-shim")}:${process.env.PATH ?? ""}`;
-  process.env.USE_SYSTEM_WINE = "true";
   const files = await buildPackage({ version: NEW, target: "nsis", publish: null, output: join(work, "out-win") });
   const setup = files.find((file) => /OPRN\.Studio-Setup-.*\.exe$/.test(file));
   const channel = files.find((file) => file.endsWith("latest.yml"));
@@ -233,8 +286,12 @@ async function windowsArtifacts() {
 }
 
 try {
-  if (!skipLinux) await linuxUpdate();
-  if (!skipWindows) await windowsArtifacts();
+  ensureStubRenderer();
+  await prepareBuilderToolsets();
+  const tasks = [];
+  if (!skipLinux) tasks.push(linuxUpdate());
+  if (!skipWindows) tasks.push(windowsArtifacts());
+  await Promise.all(tasks);
 } catch (error) {
   fail("run", error instanceof Error ? error.stack ?? error.message : String(error));
 }
