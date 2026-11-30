@@ -93,7 +93,7 @@ v2 는 같은 실행기 위에서 역할을 나눈다.
 4. **쓰기 요청·직행 턴은 부를 때마다 읽는다** — `turn.writeRequest()`·`direct()` 가 선언 뒤 바뀐다(질문 선언이면 «아무것도 안 바뀜» 재촉이 없다).
 5. **검토자의 소리만 문구(6.11)** 는 선언의 `scope audio` 를 읽는다.
 
-아직 남은 낱말 표(이 선언을 읽지 않고 요청 글을 본다 — 다음 PR 에서 지운다): `request/scope.ts` `audio.ts` `combat.ts` `place.ts` `genre.ts` `asks.ts` 의 단어 상수, `toolGroups.ts` 묶음의 `words`, `topics.ts TOPIC_WORDS`, `text.ts maskNames`,  요청 뼈대(`loop/requestSkeleton.ts`).
+**요청 낱말 표를 지웠다 (2026-12-01, 하네스 걷기 §10 1번 3부).** 선언이 들어선 뒤 아무도 읽지 않던 `request/` 의 낱말 상수와 판정 함수 약 70개를 지웠다 — `audio.ts`(음악·효과음 낱말과 `audioAsk` — 이제 `AudioAsk` 모양만 남고 값은 선언의 `audio` 에서 온다), `topics.ts TOPIC_WORDS`·`gameTopics`, `toolGroups.ts` 묶음마다의 `words`, `scope.ts`·`asks.ts`·`combat.ts`·`place.ts`·`genre.ts` 의 쓰이지 않던 단어 상수(`LINK_MAPS_WORDS` `ENDING_WORK_WORDS` `QUEST_WORDS` `STATE_WORDS` `HORROR_WORDS` `BATTLE_TOOL_WORDS` …), `text.ts maskNames`·`clauses`. 아래 옛 절에 나오는 이 이름들은 그때의 기록이다. 아직 남은 낱말(다음 PR — §10 5–7·9번): 장르·세계 표(`genre.ts` `world.ts`, 청사진 칸으로), `place.ts` 던전 쪽·작은 방, `scope.ts asksToContinue`·`isEscapeBlueprint`, 요청 뼈대(`loop/requestSkeleton.ts`).
 
 증거(모델 없음): 시험 aiV2TurnDeclaration 계약 — 선언 없음 → edit 기본, 선언별 범위·도구 묶음·카드, 빈 프로젝트 → 장소 짓기, continue → 할 일 되살림.
 
