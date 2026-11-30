@@ -27,9 +27,9 @@ import { VARIETY_GATE, closestTwin, type Twin } from "../structureSimilarity";
 export const VILLAGE_CARD =
   "[Village type:village] Beodeul fantasy village. The first make_place does not build: it returns a land picture (coordinate grid) and a summary. " +
   "Choose spots on it in hints.layout and call again to build: gather{x,y} (well) · landmark (high tier) · anchor (inn) · work · houses[{x,y}] (3–12) · fields[{x,y}] · exits (west|east|north|south). " +
-  "theme: river (grassland; a river or not is set by water) · coast (fishing port) · desert (oasis) · snow · swamp (stilt village). " +
+  "theme (id, the name is not read): river (grassland; a river or not is set by water) · coast (fishing port) · desert (oasis) · snow · swamp (stilt village). " +
   "Land hints: landform · water · high (north|south|west|east|center) · tiers. " +
-  "features: plaza · scatter (scattered farms) · harbour (port, big map) · walls (river·desert·snow, flat land) · forest · dense forest · conifer. " +
+  "features (ids): plaza · riverbank · scatter (farms) · harbour (coast, big map) · walls (river·desert·snow, flat) · forest · dense forest · conifer · broadleaf · fishing (river) · fields · barn. " +
   "Other hints: houseCount (3–5) · roofs (red|slate|moss|log) · woods (edge|dense) · forestType · wallGate (S|N|NS|NE|NW|SE|SW) · width · height · variant. " +
   "Asked buildings (cathedral, inn…): hints.buildings [kit id or word]. A village with houses cannot be rebuilt — put everything in the building call. " +
   `${SHEER_KINDS_CARD_LINE} ` +
@@ -159,17 +159,33 @@ export const COAST_TERRAIN_NOTE = "Coast terrain makes a seashore or bay. This b
 
 interface VillageState { readonly args: Record<string, unknown>; readonly seed?: number; readonly variant?: number; readonly doors?: readonly { x: number; y: number; kit?: string }[] }
 
-const words = (spec: PlaceSpec): string => [spec.name, spec.style, spec.theme, ...(spec.features ?? []), ...(spec.zones ?? []).map((z) => `${z.kind} ${z.purpose ?? ""}`)].join(" ").toLowerCase();
-const has = (text: string, re: RegExp): boolean => re.test(text);
+/** 마을 테마 id — spec.theme(또는 hints.theme)에 그대로 적힌 것만. 장소 이름·특징·구역 낱말로 고르지 않는다(AUDIT §7 · §10-9). */
+export const VILLAGE_THEMES = ["river", "coast", "desert", "snow", "swamp"] as const;
+/** spec.features 가 받는 마을 특징 id — 카드(VILLAGE_CARD)에 적힌 그대로. 모르는 값은 버리고 알린다. */
+export const VILLAGE_FEATURES = ["plaza", "riverbank", "scatter", "harbour", "walls", "forest", "dense forest", "conifer", "broadleaf", "fishing", "fields", "barn"] as const;
+const token = (v: unknown): string => (typeof v === "string" ? v.trim().toLowerCase().replace(/[_-]+/gu, " ").replace(/\s+/gu, " ") : "");
 
-function pickTheme(spec: PlaceSpec, text: string): string | undefined {
-  const own = `${spec.theme ?? ""} ${spec.style ?? ""}`.toLowerCase();
-  const order: [string, RegExp][] = [["snow", /snow|설원|눈|겨울|얼음/], ["desert", /desert|사막|오아시스/], ["swamp", /swamp|늪|습지/], ["coast", /coast|harbou?r|port|항구|포구|해안|바닷가|어촌/], ["river", /river|강/]];
-  for (const [theme, re] of order) if (has(own, re)) return theme;
-  // 「강가 어촌」은 바다 포구가 아니라 강 마을(어촌 낱말만으로 바다를 깔면 강이 사라졌다) — 바다 낱말이 없고 강 낱말이 있으면 강
-  const riverFishing = has(text, /강가|강변|강나루|냇가|\briver/) && !has(text, /바다|바닷가|해안|항구|포구|harbou?r|coast|\bsea\b/);
-  for (const [theme, re] of order) if (theme !== "river" && has(text, re) && !(theme === "coast" && riverFishing)) return theme;
-  return undefined;
+/** spec.features 의 마을 특징 id(harbor→harbour, dense→dense forest 만 고쳐 읽는다)와 모르는 값. */
+export function villageFeatures(spec: Pick<PlaceSpec, "features">): { features: ReadonlySet<string>; unknown: string[] } {
+  const features = new Set<string>();
+  const unknown: string[] = [];
+  for (const f of spec.features ?? []) {
+    const t0 = token(f);
+    const t = t0 === "harbor" ? "harbour" : t0 === "dense" ? "dense forest" : t0;
+    if ((VILLAGE_FEATURES as readonly string[]).includes(t)) features.add(t);
+    else if (t) unknown.push(String(f));
+  }
+  return { features, unknown };
+}
+
+function pickTheme(spec: PlaceSpec): { theme?: string; unknown?: string } {
+  for (const raw of [spec.theme, spec.hints?.theme]) {
+    const t = token(raw);
+    if (!t) continue;
+    if ((VILLAGE_THEMES as readonly string[]).includes(t)) return { theme: t };
+    return { unknown: String(raw) };
+  }
+  return {};
 }
 
 /** 명세 → author_beodeul_town 인자 + 도구가 표현 못 하는 요청·경고. */
@@ -177,39 +193,33 @@ export function villageArgs(spec: PlaceSpec): { args: Record<string, unknown>; m
   const args: Record<string, unknown> = {};
   const missing: string[] = [];
   const warnings: string[] = [];
-  const text = words(spec);
-  const theme = pickTheme(spec, text);
-  if (theme) args.theme = theme;
-  if (has(text, /plaza|square|광장|장터|market/)) args.form = "plaza";
-  else if (has(text, /riverbank|물가|강변/)) args.form = "riverbank";
-  else if (has(text, /scatter|흩어|농가|산촌/)) args.form = "scatter";
-  const terrains: [string, RegExp][] = [["highland", /highland|고지|고원/], ["hillside", /hillside|언덕|비탈/], ["basin", /basin|분지/], ["ridge", /ridge|능선/], ["terraces", /terrace|계단식|단구/], ["flat", /flat|평지|평평/]];
-  for (const [t, re] of terrains) if (has(text, re)) { args.terrain = t; break; }
-  // 지형 설계 낱말(모델이 hints.landform 을 주면 아래 hints 가 덮는다)
-  const landforms: [string, RegExp][] = [["plateau", /plateau|mesa|고원|대지 위/], ["slope", /산골|산촌|산마을|산비탈|mountain/], ["hill", /\bhill\b|언덕/], ["terraces", /terrace|계단식|다랑/], ["flat", /\bflat\b|평지|평평/]];
-  for (const [l, re] of landforms) if (has(text, re)) { args.landform = l; break; }
-  if (has(text, /no.?river|강\s*없/)) args.water = "none";
-  else if (has(text, /river|강/) && (args.theme === undefined || args.theme === "river")) args.water = "river";
-  if (has(text, /dense|숲속|울창/)) args.woods = "dense";
-  else if (has(text, /forest|숲|woods/)) args.woods = "edge";
-  if (has(text, /conifer|침엽|소나무/)) args.forestType = "conifer";
-  else if (has(text, /broadleaf|활엽/)) args.forestType = "broadleaf";
-  if (has(text, /wall|성벽|성곽|성문|요새|fortress|castle wall/)) {
+  const picked = pickTheme(spec);
+  if (picked.theme) args.theme = picked.theme;
+  if (picked.unknown) warnings.push(`theme «${picked.unknown}» is not a village theme — ignored. Themes: ${VILLAGE_THEMES.join(" · ")}`);
+  // 특징은 spec.features 에 적힌 id 만 읽는다(낱말 찾기 아님). 땅 모양·물은 hints(landform·terrain·water)가 정한다.
+  const { features, unknown } = villageFeatures(spec);
+  for (const f of unknown) warnings.push(`feature «${f}» is not a village feature — ignored. Features: ${VILLAGE_FEATURES.join(" · ")}`);
+  if (features.has("plaza")) args.form = "plaza";
+  else if (features.has("riverbank")) args.form = "riverbank";
+  else if (features.has("scatter")) args.form = "scatter";
+  if (features.has("dense forest")) args.woods = "dense";
+  else if (features.has("forest")) args.woods = "edge";
+  if (features.has("conifer")) args.forestType = "conifer";
+  else if (features.has("broadleaf")) args.forestType = "broadleaf";
+  if (features.has("walls")) {
     if (["river", "desert", "snow", undefined].includes(args.theme as string | undefined)) args.walls = true;
     else missing.push(`성벽(theme ${String(args.theme)} 마을은 성벽을 못 지음 — river·desert·snow 만)`);
   }
-  if (has(text, /harbou?r|항구|포구/) && args.theme === "coast") args.harbour = true;
+  if (features.has("harbour") && args.theme === "coast") args.harbour = true;
   // 강가 어촌(2026-10-30 씬 벤치 「강가 마을」: 어촌 요청인데 부두·그물 없이 강 낀 들판) — 물가에 그물 말림대·통발·배·계류 말뚝 띠
-  if (has(text, /어촌|어부|고깃배|fishing|fisher/) && (args.theme === undefined || args.theme === "river")) args.fishing = true;
+  if (features.has("fishing") && (args.theme === undefined || args.theme === "river")) args.fishing = true;
   const count = spec.size === "small" ? 3 : spec.size === "large" ? 5 : spec.size === "medium" ? 4 : undefined;
   if (count) args.houseCount = count;
-  // 무협(중국 무림)은 전용 칩셋이 아직 번들에 없다(murim-chipset 하네스는 후보 단계) — 지어낸 대체 대신 버들항으로 지었다고 알린다.
-  if (has(text, /murim|wuxia|무협|무림|강호|객잔|문파|협객/)) missing.push("무협 마을(무림 전용 칩셋 murim_wuxia 가 번들에 없어 버들항 판타지 마을로 지었다)");
-  if (has(text, /inn\b|여관|tavern|주점/) && args.form !== "plaza") warnings.push("여관은 광장 마을의 북쪽 앵커로만 앉는다(form plaza 아님 — 앵커 건물이 따로 놓임)");
   for (const [key, value] of Object.entries(spec.hints ?? {})) {
     // 씨앗은 모델이 정하지 않는다 — 스키마 칸을 다 채우는 모델(terra)이 seed 0·1 을 보내 무작위가 꺼졌다(같은 요청 = 같은 마을). make_place 의 salt(요청마다 새로)가 정한다
     if (key === "seed") continue;
     if (key === "grammar" || key === "avoidGrammars") continue;
+    if (key === "theme") continue; // pickTheme 이 id 로 읽었다
     if (!KNOWN_HINTS.has(key)) { warnings.push(`알 수 없는 hints.${key} 는 무시했다`); continue; }
     // 스키마 칸을 다 채워 보내는 모델(gpt-6.1-terra)은 안 정한 칸을 ""·0 으로 보낸다 — width·height 0 이 최소 크기(36×30)로 잘려 지형 먼저의 위 단이 설 자리가 없었다(2026-10-29 실조수)
     if (value === "" || value === null || (["width", "height", "tiers", "houseCount", "terrainSeed"].includes(key) && typeof value === "number" && value <= 0)) continue;
@@ -236,14 +246,6 @@ export function villageArgs(spec: PlaceSpec): { args: Record<string, unknown>; m
   }
   // 모델이 땅 모양 낱말(hillside·terraces·highland)을 form 에 넣으면 인자 검증에서 한 번 실패했다(2026-10-29 실조수 flash) — terrain 으로 옮긴다
   if (typeof args.form === "string" && ["hillside", "terraces", "highland"].includes(args.form)) { if (args.terrain === undefined) args.terrain = args.form; delete args.form; warnings.push("hints.form 의 땅 모양 낱말을 terrain 으로 옮겼다"); }
-  // 땅 모양 낱말 없는 요청에 모델이 단을 얹는다(2026-10-30 실조수: 「강가 장터 마을」에 terra 가 landform terraces·tiers 2 → 강이 협곡이 되어 남북 절벽,
-  // opus 는 「강가 시골」에 landform flat → 덩이 둔덕과 평지 한가운데 계단). 명세 이름·특징·구역에 땅 모양 낱말이 없으면 그 힌트를 버리고 평지(북쪽 동서 띠 하나)로 짓는다.
-  const terrainWord = /언덕|산골|산촌|산마을|산비탈|비탈|계단식|다랑|고원|절벽|능선|분지|고지|높은|hill|mountain|slope|terrace|plateau|mesa|cliff|ridge|highland|basin/;
-  if (!has(text, terrainWord) && (args.theme === undefined || args.theme === "river" || args.theme === "coast")) {
-    const dropped = (["landform", "terrain", "tiers", "high", "settle"] as const).filter((k) => args[k] !== undefined && args[k] !== "flat");
-    if (dropped.length) warnings.push(`요청에 땅 모양 낱말이 없어 hints.${dropped.join("·")} 를 버리고 평지(북쪽 동서 단 하나)로 지었다`);
-    for (const k of ["landform", "terrain", "tiers", "high", "settle"]) delete args[k];
-  }
   if (args.harbour === true) { args.width = Math.max(Number(args.width ?? 0), 84); args.height = Math.max(Number(args.height ?? 0), args.landform === "flat" || args.terrain === "flat" ? 30 : 38); } // 지형 먼저 포구는 마을 단 뒤 높은 단 자리까지 8줄 더
   return { args, missing, warnings };
 }
@@ -455,7 +457,7 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
   const entrance = run.ctx.project.startMapId === builtId && start
     ? { mapId: builtId, x: start.x, y: start.y }
     : { mapId: builtId, x: ent?.x ?? Math.floor((num(data.width) ?? 40) / 2), y: ent?.y ?? Math.floor((num(data.height) ?? 32) / 2) };
-  const farm = farmAddons(run, builtId, words(spec), warnings, missing);
+  const farm = farmAddons(run, builtId, villageFeatures(spec).features, warnings, missing);
   calls.push(...run.calls.slice(firstCall + calls.length));
   if (data.theme === "coast") warnings.unshift(COAST_TERRAIN_NOTE);
   const parts = [`${String(data.theme ?? "")} ${String(data.form ?? "")} 마을`, farm.length ? `농가 ${farm.join("·")}` : "", `집 ${houses ?? "?"}채`, data.gathering ? `모이는 곳 ${(data.gathering as { why?: string }).why ?? ""}` : "", data.walls ? "성벽" : "", data.bridge ? "다리" : "", grammar ? `문법 ${grammar.grammar}(${grammar.why})` : "", varietyNote].filter(Boolean);
@@ -480,13 +482,13 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
 }
 
 /**
- * 농가 덧붙이기: 요청에 밭·헛간·농장이 있으면 지은 마을의 빈 풀밭에 농장 키트(bd-farm-*)를 찍는다.
+ * 농가 덧붙이기: spec.features 에 fields·barn 이 있으면 지은 마을의 빈 풀밭에 농장 키트(bd-farm-*)를 찍는다.
  * 2026-10-24 스위트: 「밭이 있는 강가 마을」에 밭이 없고, 「헛간 있는 농촌 마을」에 헛간이 없었다(마을 도구는 농장 키트를 안 놓는다).
  * 자리: 키트 칸 + 둘레 한 칸이 모두 풀밭(길·물·물건·이벤트·건물 도장 아님)이고 걸을 수 있는 곳 — 둘레가 비어 길이 끊기지 않는다.
  */
-function farmAddons(run: BuildRun, mapId: string, text: string, warnings: string[], missing: string[]): string[] {
-  const wantBarn = /barn|헛간|곳간|축사|농장|farm/.test(text);
-  const wantFields = /\bfields?\b|밭|농경|경작|crop|농장|farm|농촌|농가/.test(text);
+function farmAddons(run: BuildRun, mapId: string, features: ReadonlySet<string>, warnings: string[], missing: string[]): string[] {
+  const wantBarn = features.has("barn");
+  const wantFields = features.has("fields");
   if (!wantBarn && !wantFields) return [];
   const kits: { id: string; w: number; h: number; label: string }[] = [];
   const map0 = run.ctx.project.maps[mapId];
