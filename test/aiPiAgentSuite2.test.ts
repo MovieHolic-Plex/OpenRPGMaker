@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { createBlankProject } from "@/project/defaults";
 import { cellLayerTiles, cloneExtraLayers, compactMapLayers, cropExtraLayers, hasExtraLayers, layerGroup, layerTileAt, malformedExtraLayerKeys, remapExtraLayers, setLayerTileAt, setShadowAt, shadowAt } from "@/project/mapLayers";
 import { applyMapDeltas, diffMapsForDelta, mapDeltaCellCount, type PiMapDelta } from "@/ai/piAgent/mapDelta";
-import { absorbForeignChanges, absorbForeignMapChanges, foreignMapDeltas } from "@/ai/piAgent/runLedger";
+import { absorbForeignChanges, absorbForeignMapChanges, hasForeignMapChanges } from "@/ai/piAgent/runLedger";
 import type { GameEvent, GameMap, Project } from "@/project/types";
 import { DEFAULT_TERRAIN_GAMEPLAY } from "@/project/terrainDesign";
 import { summarizeAgentGhostPreviewForProjectDiff } from "@/editor/agentGhostPreview";
@@ -179,16 +179,47 @@ describe("mapDelta", () => {
         expect(base.maps.map_east!.events?.some((entry) => entry.id === "ev_902")).toBe(false);
       });
 
+      it("남이 층의 8분의 1 넘게 고쳐도 이 실행이 고친 칸은 기준선에 묻히지 않는다", () => {
+        const { base, sent } = scenario();
+        const ack = clone(sent);
+        const tiles = ack.maps.map_east!.lowerTiles;
+        for (let index = 100; index < 200; index += 1) tiles[index] = 9;
+        const runBase = absorbForeignChanges(base, sent, ack);
+        expect(runBase.maps.map_east!.lowerTiles[10]).toBe(base.maps.map_east!.lowerTiles[10]);
+        expect(runBase.maps.map_east!.lowerTiles[150]).toBe(9);
+      });
+
+      it("이 실행이 만든 맵에 남의 손이 닿아도 그 맵은 기준선에 들어가지 않는다", () => {
+        const { base, sent } = scenario();
+        sent.maps.map_new = { ...clone(base.maps.map_west!), id: "map_new", name: "새 맵", events: [event("ev_903", "이 실행의 사람", 2)] } as GameMap;
+        const ack = clone(sent);
+        ack.maps.map_new!.lowerTiles[3] = 6;
+        const runBase = absorbForeignChanges(base, sent, ack);
+        expect(runBase.maps.map_new).toBeUndefined();
+      });
+
+      it("남의 새 맵만 와도 실행 시작 사본의 맵 사전은 고치지 않는다", () => {
+        const { base, sent } = scenario();
+        const ack = clone(sent);
+        ack.maps.map_north = { ...clone(base.maps.map_west!), id: "map_north", name: "북쪽" } as GameMap;
+        const before = base.maps;
+        const runBase = absorbForeignChanges(base, sent, ack);
+        expect(base.maps).toBe(before);
+        expect(base.maps.map_north).toBeUndefined();
+        expect(runBase.maps).not.toBe(base.maps);
+        expect(runBase.maps.map_north).toBeDefined();
+      });
+
       it("시공 섀도우도 남의 변경을 조용히 받아 다음 map_delta 에 다시 싣지 않는다", () => {
         const { sent, ack } = scenario();
-        const shadow = absorbForeignMapChanges(clone(sent.maps), foreignMapDeltas(sent.maps, ack.maps), ack.maps);
+        const shadow = absorbForeignMapChanges(clone(sent.maps), sent.maps, ack.maps);
         expect(diffMapsForDelta(shadow, ack.maps)).toEqual([]);
       });
 
       it("ACK 가 보낸 사본과 같으면 기준선은 같은 객체 그대로다", () => {
         const { base, sent } = scenario();
         expect(absorbForeignChanges(base, sent, clone(sent))).toBe(base);
-        expect(foreignMapDeltas(sent.maps, sent.maps)).toEqual([]);
+        expect(hasForeignMapChanges(sent.maps, clone(sent.maps))).toBe(false);
       });
     });
     describe("piAgent mapDelta", () => {

@@ -92,8 +92,8 @@ import {
 import { buildToolCapabilityIndex } from "../../src/ai/toolCapabilityIndex.ts";
 import { exportSpatialToolProof } from "../../src/editor/tools/spatialToolState.ts";
 import { createDeltaRelay } from "../../src/ai/piAgent/deltaRelay.ts";
-import { applyMapDeltas, diffMapsForDelta, type PiMapDelta } from "../../src/ai/piAgent/mapDelta.ts";
-import { absorbForeignChanges, absorbForeignMapChanges, foreignMapDeltas } from "../../src/ai/piAgent/runLedger.ts";
+import { applyMapDeltas, diffMapsForDelta } from "../../src/ai/piAgent/mapDelta.ts";
+import { absorbForeignChanges, absorbForeignMapChanges, hasForeignMapChanges } from "../../src/ai/piAgent/runLedger.ts";
 import { buildPiAgentSystemPrompt } from "../../src/ai/piAgent/systemPrompt.ts";
 import { gameDesignBriefContext } from "../../src/project/gameDesignBrief.ts";
 import { isModelStallError, isTransientProviderStreamError, modelStallFailure, modelStallLimits, PI_PROVIDER_STREAM_RETRY_LIMIT, providerStreamResumePrompt, withModelStallLimits } from "../../src/ai/piAgent/providerRetry.ts";
@@ -1121,7 +1121,7 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
   // 실행별 변경 장부(runLedger.ts): «이번 실행이 바꾼 것» 을 재는 기준선. 체크포인트 ACK 에 섞여 온 남의 맵 변경을 여기에도 옮겨
   // 기준선↔ctx.project 비교(사람 만들기·배치·실내 검사·v2 끝맺음 관문)가 이 실행의 몫만 보게 한다. 시공 표시 섀도우도 같이 옮긴다.
   let runBase = base;
-  let absorbIntoGhostShadow: ((deltas: readonly PiMapDelta[], ack: Project) => void) | undefined;
+  let absorbIntoGhostShadow: ((sent: Project, ack: Project) => void) | undefined;
   // 편집기에 그림을 청할 때 줄은 «마지막 적용본»(accepted) 과 비교해 줄인다 — 처음 요청과 비교하면 마을이 타일셋을 한 번 바꾼 뒤로
   // 그림마다 그 타일셋(버들항 26.8MB)이 실려 한 장 왕복이 약 21초였다(2026-11-25 draft-10min). accepted 는 부르는 순간의 값을 읽는다.
   const renderToEditor: RunPiAgentOptions["renderToolImage"] = options.renderToolImage
@@ -1175,10 +1175,9 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
       // ACK 는 같은 모양으로 돌아온다 — 뺀 타일셋은 이쪽 사본에서 다시 붙인다.
       const merged = restoreCheckpointProject(project, published ?? project, unchangedKeys, wire.unchangedTilesetIds);
       ckSlow("after onCheckpoint+restore");
-      const foreign = foreignMapDeltas(project.maps, merged.maps);
-      if (foreign.length) {
-        runBase = absorbForeignChanges(runBase, project, merged, foreign);
-        absorbIntoGhostShadow?.(foreign, merged);
+      if (hasForeignMapChanges(project.maps, merged.maps)) {
+        runBase = absorbForeignChanges(runBase, project, merged);
+        absorbIntoGhostShadow?.(project, merged);
       }
       ctx.project = merged;
       accepted = snapshotProjectKeepingHeavy(merged);
@@ -2349,7 +2348,7 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
     return changes.length;
   };
   // 남의 변경(체크포인트 ACK)은 섀도우에 조용히 옮긴다 — 다시 흘리면 사람 편집이 AI 시공으로 보이고 따라가기 카메라가 그쪽으로 간다.
-  absorbIntoGhostShadow = (foreign, ack) => { ghostShadow = absorbForeignMapChanges(ghostShadow, foreign, ack.maps); };
+  absorbIntoGhostShadow = (sent, ack) => { ghostShadow = absorbForeignMapChanges(ghostShadow, sent.maps, ack.maps); };
   const repeats = new PiRepeatBreaker();
   const toolArgs = new Map<string, unknown>();
   const unsubscribe = agent.subscribe((event: { type: string; [key: string]: unknown }) => {

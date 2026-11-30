@@ -9,37 +9,117 @@
 //   - 사람 만들기(misfitCharacters)가 남의 NPC 를 «이번 실행이 새로 놓은 사람» 으로 보고 칩·얼굴을 만들었고,
 //   - 끝맺음 관문 판정이 경주 타이밍(남의 편집이 언제 들어왔나)에 좌우됐다.
 //
-// 장부의 규칙은 하나다: ACK 가 «보낸 사본» 과 다른 자리는 이 실행이 쓴 것이 아니다 — 그 자리를 기준선에도 똑같이 옮겨
-// 기준선↔ctx.project 비교에서 사라지게 한다. 맵은 칸·이벤트 단위(diffMapsForDelta)라, 같은 맵에서 이 실행이 놓은
-// 이벤트와 사람이 고친 칸이 섞여도 이 실행의 몫은 그대로 남는다. 맵 밖 키(DB·퀘스트…)는 옮기지 않는다 — 키 통째로 옮기면
-// 같은 키 안의 이 실행 몫까지 기준선에 묻히고, 관측된 오염은 맵(이벤트·칸)이었다.
+// 장부의 규칙은 하나다: ACK 가 «보낸 사본» 과 다른 자리는 이 실행이 쓴 것이 아니다 — 그 자리만 기준선에도 똑같이 옮겨
+// 기준선↔ctx.project 비교에서 사라지게 한다. 맵은 칸·이벤트 단위라(전송용 map_delta 의 «층 통째» 증분은 쓰지 않는다 — 통째로
+// 옮기면 이 실행이 고친 칸까지 기준선에 묻힌다), 같은 맵에서 이 실행이 놓은 이벤트와 사람이 고친 칸이 섞여도 이 실행의 몫은 남는다.
+// 맵 밖 키(DB·퀘스트…)는 옮기지 않는다 — 키 통째로 옮기면 같은 키 안의 이 실행 몫까지 묻히고, 관측된 오염은 맵(이벤트·칸)이었다.
 
-import { applyMapDeltas, diffMapsForDelta, type PiMapDelta } from "./mapDelta";
-import type { GameMap, Project } from "@/project/types";
+import type { GameEvent, GameMap, Project } from "@/project/types";
 
 type MapsRecord = Readonly<Record<string, GameMap>>;
+type Loose = Record<string, unknown>;
 
-/** ACK 가 보낸 사본과 다른 맵 자리(칸·이벤트·크기·맵 추가/삭제) — 이 실행이 쓰지 않은 변경. */
-export function foreignMapDeltas(sent: MapsRecord | undefined, ack: MapsRecord | undefined): PiMapDelta[] {
-  if (sent === ack) return [];
-  return diffMapsForDelta(sent ?? {}, ack ?? {});
+const same = (a: unknown, b: unknown): boolean => a === b || JSON.stringify(a) === JSON.stringify(b);
+const isCells = (value: unknown): value is readonly unknown[] => Array.isArray(value) && value.every((cell) => typeof cell === "number");
+const isRecord = (value: unknown): value is Loose => !!value && typeof value === "object" && !Array.isArray(value);
+
+/** 칸 배열: ACK 가 보낸 사본과 다른 칸만 ACK 값으로. 길이가 다르면(이 실행이 크기를 바꿨다) 칸 번호가 맞지 않아 건드리지 않는다. */
+function absorbCells(target: unknown, sent: readonly unknown[], ack: readonly unknown[]): unknown[] | undefined {
+  if (!Array.isArray(target) || target.length !== ack.length || sent.length !== ack.length) return undefined;
+  let out: unknown[] | undefined;
+  for (let index = 0; index < ack.length; index += 1) {
+    if (sent[index] === ack[index] || target[index] === ack[index]) continue;
+    (out ??= [...target])[index] = ack[index];
+  }
+  return out;
+}
+
+/** 이벤트: id 마다 보낸 것과 ACK 가 다르면 ACK 쪽(없으면 지움). 이 실행만 바꾼 이벤트는 그대로 남는다. */
+function absorbEvents(target: unknown, sent: unknown, ack: unknown): GameEvent[] | undefined {
+  const list = (value: unknown): GameEvent[] => (Array.isArray(value) ? value as GameEvent[] : []);
+  const sentById = new Map(list(sent).map((event) => [event.id, event] as const));
+  const ackById = new Map(list(ack).map((event) => [event.id, event] as const));
+  const byId = new Map(list(target).map((event) => [event.id, event] as const));
+  let changed = false;
+  for (const id of new Set([...sentById.keys(), ...ackById.keys()])) {
+    const before = sentById.get(id), after = ackById.get(id);
+    if (same(before, after)) continue;
+    changed = true;
+    if (after) byId.set(id, structuredClone(after)); else byId.delete(id);
+  }
+  return changed ? [...byId.values()] : undefined;
+}
+
+/** 맵 하나: 칸 배열은 칸 단위, 이벤트는 id 단위, 칸 사전(스택 등)은 열쇠 단위, 그 밖의 칸은 값째. 바뀐 게 없으면 undefined. */
+function absorbMap(target: GameMap, sent: GameMap, ack: GameMap): GameMap | undefined {
+  // 남이 크기를 바꿨으면 칸 번호의 뜻이 달라진다 — 그 맵은 지금 스토어(ACK) 쪽이 이긴다(3-way 충돌과 같은 규칙).
+  if (sent.width !== ack.width || sent.height !== ack.height) return structuredClone(ack);
+  const s = sent as unknown as Loose, k = ack as unknown as Loose;
+  let out: Loose | undefined;
+  const write = (key: string, value: unknown): void => {
+    out ??= { ...(target as unknown as Loose) };
+    if (value === undefined) delete out[key]; else out[key] = value;
+  };
+  for (const key of new Set([...Object.keys(s), ...Object.keys(k)])) {
+    const before = s[key], after = k[key];
+    if (before === after) continue;
+    const current = (out ?? (target as unknown as Loose))[key];
+    if (key === "events") {
+      const events = absorbEvents(current, before, after);
+      if (events) write(key, events);
+    } else if (isCells(before) && isCells(after)) {
+      const cells = absorbCells(current, before, after);
+      if (cells) write(key, cells);
+    } else if (isRecord(before) && isRecord(after) && isRecord(current)) {
+      let entries: Loose | undefined;
+      for (const sub of new Set([...Object.keys(before), ...Object.keys(after)])) {
+        if (same(before[sub], after[sub])) continue;
+        entries ??= { ...current };
+        if (after[sub] === undefined) delete entries[sub]; else entries[sub] = structuredClone(after[sub]);
+      }
+      if (entries) write(key, entries);
+    } else if (!same(before, after)) {
+      write(key, after === undefined ? undefined : structuredClone(after));
+    }
+  }
+  return out as GameMap | undefined;
+}
+
+/** ACK 가 보낸 사본과 다른 맵이 있나 — 없으면 장부를 굴릴 일이 없다. */
+export function hasForeignMapChanges(sent: MapsRecord | undefined, ack: MapsRecord | undefined): boolean {
+  if (sent === ack) return false;
+  const a = sent ?? {}, b = ack ?? {};
+  for (const id of new Set([...Object.keys(a), ...Object.keys(b)])) if (a[id] !== b[id] && !same(a[id], b[id])) return true;
+  return false;
 }
 
 /**
- * 남의 맵 변경을 기준선 맵에 옮긴다. 기준선에 없던 맵이 남의 손으로 새로 생겼으면 ACK 의 맵을 통째로(복제해) 둔다 —
- * 증분 뼈대(emptyMap)는 맵 칸(조우표 등)을 몰라 그 맵이 «이 실행이 바꾼 맵» 으로 보이게 된다.
- * 증분·맵은 복제한다: ctx.project 는 ACK 객체를 그대로 쓰고 v2 단계는 ctx.project 를 제자리에서 고친다.
+ * 남의 맵 변경(ACK 가 보낸 사본과 다른 자리)만 `maps`(실행 기준선 또는 시공 섀도우)에 옮긴다. 새 사전을 돌려주고 받은 사전은 고치지 않는다
+ * (처음 기준선은 request.project.maps 자체다). 남이 만든 맵(보낸 사본에도 없던 맵)은 통째로 복제해 넣는다.
+ * 이 실행이 만든 맵(보낸 사본에는 있고 `maps` 에는 없다)은 건드리지 않는다 — 통째로 넣으면 이 실행이 놓은 사람·칸까지 «원래 있던 것» 이 된다.
  */
-export function absorbForeignMapChanges(maps: MapsRecord, deltas: readonly PiMapDelta[], ack: MapsRecord | undefined): Record<string, GameMap> {
-  if (deltas.length === 0) return maps as Record<string, GameMap>;
-  const fresh = deltas.filter((delta) => !delta.removed && !maps[delta.mapId] && ack?.[delta.mapId]);
-  const next = applyMapDeltas(maps, structuredClone(deltas.filter((delta) => !fresh.includes(delta))));
-  for (const delta of fresh) next[delta.mapId] = structuredClone(ack![delta.mapId]!);
-  return next;
+export function absorbForeignMapChanges(maps: MapsRecord, sent: MapsRecord | undefined, ack: MapsRecord | undefined): Record<string, GameMap> {
+  const a = sent ?? {}, b = ack ?? {};
+  let next: Record<string, GameMap> | undefined;
+  const put = (id: string, map: GameMap | undefined): void => {
+    next ??= { ...maps };
+    if (map) next[id] = map; else delete next[id];
+  };
+  for (const id of new Set([...Object.keys(a), ...Object.keys(b)])) {
+    const before = a[id], after = b[id];
+    if (before === after) continue;
+    if (!after) { if (maps[id]) put(id, undefined); continue; }
+    if (!before) { put(id, structuredClone(after)); continue; }
+    const target = (next ?? maps)[id];
+    if (!target) continue;
+    const absorbed = absorbMap(target, before, after);
+    if (absorbed) put(id, absorbed);
+  }
+  return next ?? (maps as Record<string, GameMap>);
 }
 
 /** 실행 기준선을 굴린다: `sent` 를 보냈더니 `ack` 가 돌아왔다. 남의 맵 변경이 없으면 같은 객체를 돌려준다. */
-export function absorbForeignChanges(runBase: Project, sent: Project, ack: Project, deltas = foreignMapDeltas(sent.maps, ack.maps)): Project {
-  if (deltas.length === 0) return runBase;
-  return { ...runBase, maps: absorbForeignMapChanges(runBase.maps ?? {}, deltas, ack.maps) };
+export function absorbForeignChanges(runBase: Project, sent: Project, ack: Project): Project {
+  const maps = absorbForeignMapChanges(runBase.maps ?? {}, sent.maps, ack.maps);
+  return maps === runBase.maps ? runBase : { ...runBase, maps };
 }
