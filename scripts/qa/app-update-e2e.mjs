@@ -283,6 +283,16 @@ async function windowsArtifacts() {
   const blocks = (parsed.files ?? []).reduce((sum, file) => sum + (file.sizes?.length ?? 0), 0);
   if (blockmap.endsWith(`${name}.blockmap`) && blocks > 0) pass("windows-blockmap", `${blockmap.split("/").pop()} 블록 ${blocks}개`);
   else fail("windows-blockmap", JSON.stringify(parsed).slice(0, 400));
+
+  // Setup exe 자체와 extract-uninstaller 경로의 NSIS 헤더·CRC32 무결성을 함께 검증한다.
+  try {
+    const require = createRequire(import.meta.url);
+    const { verifyNsisFileIntegrity } = require(join(ROOT, "scripts/nsis-wine-shim/extract-uninstaller.cjs"));
+    const setupCheck = verifyNsisFileIntegrity(setup, { expectUninstaller: false });
+    pass("windows-nsis-integrity", `setup crc32=0x${(setupCheck.storedCrc ?? 0).toString(16).padStart(8, "0")} totalLength=${setupCheck.totalLength}`);
+  } catch (error) {
+    fail("windows-nsis-integrity", error instanceof Error ? error.message : String(error));
+  }
 }
 
 try {
