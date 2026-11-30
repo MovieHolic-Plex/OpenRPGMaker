@@ -225,3 +225,8 @@
   던전은 동서로만 닿는 경계면 통로 안 곧은 남북 자리로 경계를 옮기고(`recut`), 그래도 없으면 높은 방 한쪽 띠를 한 단 낮춰 방 안 절벽을 만든다(`terrace`). 둘 다 안 되면 예전처럼 방을 낮추고 「고침:」으로 알린다.
   CI 검사: `test/editorToolsSuite6.test.ts` (`assistantReliefCutPieces`, 세 빌더의 모든 경사로가 `cutPieceFor` 에 맞고 걸어 오른다).
 - 편집기 화면: `scripts/qa/relief-editor-capture.mjs <픽스처.json> <출력.png>`(vite 개발 서버를 직접 띄운다 — 워크트리에서는 `VITE_CACHE_DIR` 를 따로 준다).
+
+## 조수 1:1 평지 격자 언덕 전환 (2026-11-30)
+
+- **원인:** PR #5376 에서 편집기 지형 크레용은 `src/editor/flatGridTerrain.ts`(1:1 타일 격자 다중 언덕 1~3단, `map.relief` Y-오프셋 없음)로 전환됐으나, 조수 도구(`sculpt_relief`, `design_terrain`, `lay_terrain_road`, `place_terrain_ramp`, `read_relief`, `check_relief`, `inspect_terrain`)와 프롬프트는 여전히 구 `map.relief` 렌더링 들어올리기 경로를 써서 NPC·이벤트 마커와 화면 위치가 어긋나는 버그가 재발했다.
+- **수정:** `flatGridTerrain.ts` 에 순수 초안(draft) 엔진(`applyFlatHillGridToDraft` · `applyFlatWaterToDraft` · `applyFlatRoadToDraft` · `planFlatStairOnDraft` · `flatHillStats`)을 노출하고, 조수 지형 도구 전체(`reliefTools.ts`, `terrainTools.ts`, `reliefAccess.ts`)가 `map.relief` 를 생성하지 않고 1:1 원본 타일 절벽·돌계단·나무다리를 직접 시공하도록 전환했다. 기존 `map.relief` 맵에 `sculpt_relief(reset:true)` 를 호출하면 구 Y-오프셋을 제거하고 1:1 격자로 변환한다. 회귀 테스트: `test/aiFlatHillTerrain.test.ts`.

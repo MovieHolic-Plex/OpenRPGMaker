@@ -453,6 +453,7 @@ function normalizeMultiTierMasks(
   height: number,
   locks: Pick<GameMap, "terrainDesign">,
   expandBase: boolean,
+  forbidExpand?: ReadonlySet<number>,
 ): void {
   if (expandBase) {
     // 위에서 아래로: 상위 단을 먼저 3×4 정리한 뒤, 하위 단이 상위 단 둘레(좌우2, 북2, 남3)를 품도록 자동 확장한다.
@@ -469,7 +470,7 @@ function normalizeMultiTierMasks(
                 const nx = Math.min(width - 1, Math.max(0, x + dx));
                 const ny = Math.min(height - 1, Math.max(0, y + dy));
                 const ni = ny * width + nx;
-                if (!terrainLocked(locks.terrainDesign, ni)) lower[ni] = 1;
+                if (!terrainLocked(locks.terrainDesign, ni) && !forbidExpand?.has(ni)) lower[ni] = 1;
               }
             }
           }
@@ -633,6 +634,15 @@ function applyHillLevelsToDraft(
     nextL2[i] = layerTileAt(draft, 2, i);
   }
 
+  const structureCells = new Set<number>();
+  for (const p of beforeMap.structurePlacements ?? []) {
+    for (let sy = p.y; sy < p.y + p.h; sy += 1) {
+      for (let sx = p.x; sx < p.x + p.w; sx += 1) {
+        if (sx >= 0 && sy >= 0 && sx < w && sy < h) structureCells.add(sy * w + sx);
+      }
+    }
+  }
+
   for (let y = 0; y < h; y += 1) {
     for (let x = 0; x < w; x += 1) {
       const i = y * w + x;
@@ -672,14 +682,18 @@ function applyHillLevelsToDraft(
           targetL2 = spec.solidOverlayTile;
         } else {
           const prevTile = layerTileAt(beforeMap, 1, i);
+          const prevL2 = layerTileAt(beforeMap, 2, i);
+          const keepStructure = structureCells.has(i) && !forceGroundCells.has(i) && prevTile >= 0;
           const keepCustomFloor =
-            prevLevels[i] === curLvl &&
-            !forceGroundCells.has(i) &&
-            prevTile >= 0 &&
-            prevTile !== spec.groundTile &&
-            !spec.hillSignatureSet.has(prevTile);
+            keepStructure || (
+              prevLevels[i] === curLvl &&
+              !forceGroundCells.has(i) &&
+              prevTile >= 0 &&
+              prevTile !== spec.groundTile &&
+              !spec.hillSignatureSet.has(prevTile)
+            );
           targetL1 = keepCustomFloor ? prevTile : spec.plateauTile;
-          targetL2 = -1;
+          targetL2 = keepCustomFloor && prevL2 !== spec.solidOverlayTile ? prevL2 : -1;
         }
 
         nextL1[i] = targetL1;
@@ -1228,6 +1242,680 @@ export function paintFlatRoadStroke(
     bridges: bridgeCells.size,
     cells: allTouched.size,
   };
+}
+
+export function detectFlatTerrainMode(map: Pick<GameMap, "name" | "width" | "height" | "lowerTiles"> | undefined, tileset: TilesetDef | undefined): "outdoor" | "dungeon" {
+  if (!tileset) return "outdoor";
+  if (/dungeon|cave|동굴|던전/i.test(`${tileset.id} ${tileset.name}`) && !/beodeul_city/i.test(tileset.id)) return "dungeon";
+  if (!map) return "outdoor";
+  let dungeonCount = 0;
+  let outdoorCount = 0;
+  const step = Math.max(1, Math.floor((map.width * map.height) / 180));
+  for (let i = 0; i < map.lowerTiles.length; i += step) {
+    const tile = map.lowerTiles[i] ?? -1;
+    if (tile < 0) continue;
+    const meta = tileset.tileMeta?.[tile];
+    const text = `${meta?.label ?? ""} ${(meta?.tags ?? []).join(" ")}`;
+    if (/던전|동굴|용암|얼음굴|바위 채움|dungeon|cave/i.test(text)) dungeonCount += 1;
+    else outdoorCount += 1;
+  }
+  if (dungeonCount >= 6 && dungeonCount > outdoorCount) return "dungeon";
+  if (map.lowerTiles.every((t) => t < 0) && /던전|동굴|지하|미궁|유적|dungeon|cave/i.test(map.name)) return "dungeon";
+  return "outdoor";
+}
+
+export interface FlatHillStats {
+  readonly spec: FlatCliffSpec;
+  readonly levels: Uint8Array;
+  readonly maxTier: number;
+  readonly highCells: number;
+  readonly stairCells: number;
+}
+
+export function flatHillStats(
+  map: GameMap,
+  tileset: TilesetDef | undefined,
+  contextMode?: "outdoor" | "dungeon",
+): FlatHillStats | null {
+  const mode = contextMode ?? detectFlatTerrainMode(map, tileset);
+  const spec = resolveFlatCliffSpec(tileset, mode);
+  if (!spec) return null;
+  const levels = inferFlatHillLevels(map, spec);
+  let maxTier = 0;
+  let highCells = 0;
+  let stairCells = 0;
+  for (let i = 0; i < levels.length; i += 1) {
+    const lv = levels[i]!;
+    if (lv > maxTier) maxTier = lv;
+    if (lv > 0) highCells += 1;
+    if (spec.stairSet.has(layerTileAt(map, 1, i))) stairCells += 1;
+  }
+  return { spec, levels, maxTier, highCells, stairCells };
+}
+
+/**
+ * AI 도구·헤드리스용 순수 초안(draft) 1:1 평지 격자 언덕 적용기 (store 의존 없음, map.relief Y-오프셋 생성 안 함).
+ * targetGrid(H×W)의 각 칸 높이를 0~3단으로 정규화해 원본 절벽/테두리/고원 타일을 1:1 정위치 격자에 직접 굽는다.
+ */
+export function applyFlatHillGridToDraft(
+  draft: GameMap,
+  tileset: TilesetDef,
+  targetGrid: readonly (readonly number[])[],
+  options?: { contextMode?: "outdoor" | "dungeon"; reset?: boolean },
+): { ok: boolean; changed: number; levels: Uint8Array; maxTier: number; stairCells: number; reason: string } {
+  const mode = options?.contextMode ?? detectFlatTerrainMode(draft, tileset);
+  const spec = resolveFlatCliffSpec(tileset, mode);
+  const w = draft.width;
+  const h = draft.height;
+  const total = w * h;
+  if (!spec) {
+    return { ok: false, changed: 0, levels: new Uint8Array(total), maxTier: 0, stairCells: 0, reason: "이 칩셋에는 1:1 평지 격자 절벽 타일이 없습니다" };
+  }
+
+  const beforeSnapshot: GameMap = {
+    ...draft,
+    lowerTiles: draft.lowerTiles.slice(),
+    upperTiles: draft.upperTiles.slice(),
+    ...cloneExtraLayers(draft),
+  };
+  const prevLevels = inferFlatHillLevels(beforeSnapshot, spec);
+  const reset = options?.reset === true;
+
+  const masks: Uint8Array[] = [new Uint8Array(total)];
+  for (let k = 1; k <= MAX_FLAT_HILL_TIER; k += 1) masks.push(new Uint8Array(total));
+
+  let hasRaise = false;
+  const forbidExpand = new Set<number>();
+  const forceGround = new Set<number>();
+
+  for (let y = 0; y < h; y += 1) {
+    const row = targetGrid[y];
+    for (let x = 0; x < w; x += 1) {
+      const i = y * w + x;
+      const locked = terrainLocked(draft.terrainDesign, i);
+      const prev = prevLevels[i]!;
+      const raw = row?.[x] ?? 0;
+      const desired = locked ? prev : Math.max(0, Math.min(MAX_FLAT_HILL_TIER, Math.round(raw)));
+      if (desired > prev) hasRaise = true;
+      if (desired < prev) {
+        forbidExpand.add(i);
+        if (desired === 0) forceGround.add(i);
+      } else if (reset && desired === 0 && (prev > 0 || (draft.relief?.levels[i] ?? 0) > 0)) {
+        forbidExpand.add(i);
+        forceGround.add(i);
+      }
+      for (let k = 1; k <= desired; k += 1) masks[k]![i] = 1;
+    }
+  }
+
+  // 기존 1:1 고원에서 낮춤이 섞이지 않은 올림이면 상위 단의 받침 테라스를 자동 확보해 상위 단이 증발하지 않게 한다.
+  normalizeMultiTierMasks(masks, w, h, draft, hasRaise, forbidExpand);
+
+  const nextLevels = new Uint8Array(total);
+  let maxTier = 0;
+  for (let k = 1; k <= MAX_FLAT_HILL_TIER; k += 1) {
+    const m = masks[k]!;
+    for (let i = 0; i < total; i += 1) {
+      if (m[i]) {
+        nextLevels[i] = k;
+        if (k > maxTier) maxTier = k;
+      }
+    }
+  }
+
+  const protectedStairMask = new Uint8Array(total);
+  if (!reset) {
+    for (let i = 0; i < total; i += 1) {
+      if (prevLevels[i] === nextLevels[i] && spec.stairSet.has(layerTileAt(beforeSnapshot, 1, i))) {
+        protectedStairMask[i] = 1;
+      }
+    }
+  }
+
+  const changed = applyHillLevelsToDraft(beforeSnapshot, draft, tileset, spec, prevLevels, nextLevels, protectedStairMask, forceGround);
+
+  // 구 렌더링 들어올림(map.relief) 잔재 정리: reset 이거나 고지가 1:1 격자로 덮였으면 Y-오프셋을 제거한다.
+  if (draft.relief) {
+    if (reset) {
+      const hasLockedRelief = (draft.terrainDesign?.lockedCells ?? []).some((i) => (draft.relief?.levels[i] ?? 0) > 0);
+      if (!hasLockedRelief) delete draft.relief;
+    } else {
+      const clearSet = new Set<number>(changed);
+      for (let i = 0; i < total; i += 1) {
+        if (nextLevels[i]! > 0 || (draft.relief.levels[i] ?? 0) > 0 && !terrainLocked(draft.terrainDesign, i)) clearSet.add(i);
+      }
+      clearLegacyReliefCells(draft, clearSet);
+    }
+  }
+
+  let stairCells = 0;
+  for (let i = 0; i < total; i += 1) {
+    if (spec.stairSet.has(layerTileAt(draft, 1, i))) stairCells += 1;
+  }
+  return {
+    ok: true,
+    changed: changed.size,
+    levels: nextLevels,
+    maxTier,
+    stairCells,
+    reason: maxTier > 0 ? `1:1 평지 격자 언덕 최대 ${maxTier}단 · 변경 ${changed.size}칸` : `평지화 완료 · 변경 ${changed.size}칸`,
+  };
+}
+
+/** AI 도구·헤드리스용 순수 초안(draft) 평지 물/호수 적용기 (map.relief 생성 없음). */
+export function applyFlatWaterToDraft(
+  draft: GameMap,
+  tileset: TilesetDef,
+  cells: readonly number[],
+  options?: { soften?: boolean; contextMode?: "outdoor" | "dungeon"; maxDepth?: number; shallowWidth?: number },
+): { ok: boolean; changed: number; reason: string } {
+  const mode = options?.contextMode ?? detectFlatTerrainMode(draft, tileset);
+  const lakeshore = autotileGroupsForTileset(tileset).find((g) => g.id === "beodeul_lakeshore_grass");
+  const waterTile = lakeshore ? lakeshore.variantMap["255"] : terrainMaterialTile(tileset, "water");
+  if (waterTile === undefined || waterTile < 0) {
+    return { ok: false, changed: 0, reason: "이 칩셋에는 물 재질이 없습니다" };
+  }
+
+  const points = (options?.soften ? softenShore(draft, cells) : [...cells]).filter(
+    (i) => i >= 0 && i < draft.width * draft.height && !terrainLocked(draft.terrainDesign, i),
+  );
+  if (!points.length) {
+    return { ok: false, changed: 0, reason: "잠금을 피해 물 영역을 지정하세요" };
+  }
+
+  const beforeSnapshot: GameMap = {
+    ...draft,
+    lowerTiles: draft.lowerTiles.slice(),
+    upperTiles: draft.upperTiles.slice(),
+    ...cloneExtraLayers(draft),
+  };
+  const spec = resolveFlatCliffSpec(tileset, mode);
+  const prevLevels = spec ? inferFlatHillLevels(beforeSnapshot, spec) : null;
+  let nextLevels: Uint8Array | null = null;
+  const protectedStairMask = new Uint8Array(draft.width * draft.height);
+
+  if (spec && prevLevels) {
+    const masks: Uint8Array[] = [new Uint8Array(prevLevels.length)];
+    for (let k = 1; k <= MAX_FLAT_HILL_TIER; k += 1) {
+      const m = new Uint8Array(prevLevels.length);
+      for (let i = 0; i < prevLevels.length; i += 1) m[i] = prevLevels[i]! >= k ? 1 : 0;
+      for (const p of points) m[p] = 0;
+      masks.push(m);
+    }
+    normalizeMultiTierMasks(masks, draft.width, draft.height, draft, false);
+    nextLevels = new Uint8Array(prevLevels.length);
+    for (let k = 1; k <= MAX_FLAT_HILL_TIER; k += 1) {
+      const m = masks[k]!;
+      for (let i = 0; i < nextLevels.length; i += 1) if (m[i]) nextLevels[i] = k;
+    }
+    const pointSet = new Set(points);
+    for (let i = 0; i < prevLevels.length; i += 1) {
+      if (!pointSet.has(i) && spec.stairSet.has(layerTileAt(beforeSnapshot, 1, i))) {
+        protectedStairMask[i] = 1;
+      }
+    }
+  }
+
+  const depthBefore = draft.terrainDesign?.waterDepth;
+  const wet = new Set<number>(points);
+  for (let i = 0; i < draft.width * draft.height; i += 1) {
+    if ((depthBefore?.[i] ?? 0) > 0) wet.add(i);
+  }
+  const maxDepth = Math.max(1, Math.min(14, options?.maxDepth ?? 3));
+  const shallowWidth = Math.max(0, options?.shallowWidth ?? 1);
+  const dist = new Int32Array(draft.width * draft.height).fill(-1);
+  const queue: number[] = [];
+  for (const i of wet) {
+    const x = i % draft.width;
+    const y = Math.floor(i / draft.width);
+    const shore = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => {
+      const nx = x + dx!;
+      const ny = y + dy!;
+      return nx < 0 || ny < 0 || nx >= draft.width || ny >= draft.height || !wet.has(ny * draft.width + nx);
+    });
+    if (shore) {
+      dist[i] = 0;
+      queue.push(i);
+    }
+  }
+  for (let n = 0; n < queue.length; n += 1) {
+    const i = queue[n]!;
+    const x = i % draft.width;
+    const y = Math.floor(i / draft.width);
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
+      const nx = x + dx;
+      const ny = y + dy;
+      const j = ny * draft.width + nx;
+      if (nx < 0 || ny < 0 || nx >= draft.width || ny >= draft.height || !wet.has(j) || dist[j] !== -1) continue;
+      dist[j] = dist[i]! + 1;
+      queue.push(j);
+    }
+  }
+  const depth = new Array<number>(draft.width * draft.height).fill(0);
+  for (const i of wet) {
+    const d = Math.max(0, dist[i]!);
+    depth[i] = Math.min(maxDepth, d < shallowWidth ? 1 : d - shallowWidth + 2);
+  }
+
+  const groups = autotileGroupsForTileset(tileset).filter((g) => (g.layer ?? "lower") === "lower");
+  const waterGroup = lakeshore ?? groups.find((g) => g.memberTileIds.includes(waterTile));
+
+  if (spec && prevLevels && nextLevels) {
+    applyHillLevelsToDraft(beforeSnapshot, draft, tileset, spec, prevLevels, nextLevels, protectedStairMask, new Set());
+  }
+  const prevTiles = points.map((i) => layerTileAt(draft, 1, i));
+  const xy = points.map((i) => ({ x: i % draft.width, y: Math.floor(i / draft.width) }));
+  for (const i of points) {
+    clearTileStack(draft, "lower", i);
+    setLayerTileAt(draft, 1, i, waterTile);
+    setLayerTileAt(draft, 2, i, -1);
+  }
+  const nextDepth = depth.map((d, i) => (terrainLocked(draft.terrainDesign, i) ? depthBefore?.[i] ?? 0 : d));
+  draft.terrainDesign = { ...draft.terrainDesign, waterDepth: nextDepth };
+  const norm = normalizeTerrainDesign(draft.terrainDesign, draft.width * draft.height);
+  if (norm) draft.terrainDesign = norm;
+  else delete draft.terrainDesign;
+
+  for (const group of groups) {
+    if (group !== waterGroup && prevTiles.some((v) => autotileEditTriggersGroup(group, v, waterTile))) {
+      shapeAutotileGroupAround(draft, group, xy);
+    }
+  }
+  if (waterGroup) shapeAutotileGroupAround(draft, waterGroup, xy);
+  clearLegacyReliefCells(draft, points);
+  compactMapLayers(draft);
+
+  return { ok: true, changed: points.length, reason: `호수 ${points.length}칸 · 얕은 물 ${shallowWidth}칸 (1:1 평지 격자)` };
+}
+
+/** AI 도구·헤드리스용 순수 초안(draft) 1:1 길 + 돌계단 + 나무다리 시공기 (map.relief 생성 없음). */
+export function applyFlatRoadToDraft(
+  draft: GameMap,
+  tileset: TilesetDef,
+  rawPoints: readonly TerrainPoint[],
+  width: number,
+  symmetry: import("./editorState").EditorState["terrainSymmetry"] = "none",
+  contextMode?: "outdoor" | "dungeon",
+): { ok: boolean; stairs: number; bridges: number; cells: number; touched: number[]; reason: string } {
+  if (rawPoints.length < 2) {
+    return { ok: false, stairs: 0, bridges: 0, cells: 0, touched: [], reason: "도로 점은 두 개 이상 필요합니다" };
+  }
+  const mode = contextMode ?? detectFlatTerrainMode(draft, tileset);
+  const spec = resolveFlatCliffSpec(tileset, mode);
+  const roadTile = terrainRoadTile(tileset) ?? terrainMaterialTile(tileset, "dirt") ?? spec?.rimStepTile ?? 0;
+  const waterSet = buildWaterTileSet(tileset);
+
+  const footprintIndices = new Set<number>();
+  const centerlineIndices = new Set<number>();
+  for (const variant of symmetryVariants(symmetry, draft.width, draft.height)) {
+    const transformed = rawPoints.map((p) => transformPoint(p, draft.width, draft.height, variant));
+    const line = lineCells(transformed);
+    for (const lp of line) {
+      if (lp.x >= 0 && lp.y >= 0 && lp.x < draft.width && lp.y < draft.height) {
+        centerlineIndices.add(lp.y * draft.width + lp.x);
+      }
+    }
+    for (const pt of roadFootprint(draft, line, width)) {
+      const idx = pt.y * draft.width + pt.x;
+      if (!terrainLocked(draft.terrainDesign, idx)) footprintIndices.add(idx);
+    }
+  }
+  if (!footprintIndices.size) {
+    return { ok: false, stairs: 0, bridges: 0, cells: 0, touched: [], reason: "잠금을 피해 빈 영역에 길을 놓으세요" };
+  }
+
+  const stairColumnsByBotY = new Map<number, Set<number>>();
+  const stairCellSet = new Set<number>();
+  const half = Math.floor((width - 1) / 2);
+
+  if (spec) {
+    for (const idx of centerlineIndices) {
+      const cx = idx % draft.width;
+      const cy = Math.floor(idx / draft.width);
+      const t = layerTileAt(draft, 1, idx);
+      let botY = -1;
+      if (spec.southLowerSet.has(t) || spec.stairSet.has(t)) {
+        const upIdx = cy > 0 ? (cy - 1) * draft.width + cx : -1;
+        const upTile = upIdx >= 0 ? layerTileAt(draft, 1, upIdx) : -1;
+        botY = upIdx >= 0 && (spec.southUpperSet.has(upTile) || spec.stairSet.has(upTile))
+          ? cy
+          : (cy + 1 < draft.height && spec.southLowerSet.has(layerTileAt(draft, 1, (cy + 1) * draft.width + cx)) ? cy + 1 : cy);
+      } else if (spec.southUpperSet.has(t) && cy + 1 < draft.height) {
+        botY = cy + 1;
+      }
+      if (botY < 0) continue;
+      let set = stairColumnsByBotY.get(botY);
+      if (!set) { set = new Set<number>(); stairColumnsByBotY.set(botY, set); }
+      for (let side = -half; side < width - half; side += 1) {
+        const x = cx + side;
+        if (x < 0 || x >= draft.width) continue;
+        const botIdx = botY * draft.width + x;
+        if (terrainLocked(draft.terrainDesign, botIdx)) continue;
+        const botTile = layerTileAt(draft, 1, botIdx);
+        if (spec.southLowerSet.has(botTile) || spec.stairSet.has(botTile)) {
+          set.add(x);
+        }
+      }
+    }
+  }
+
+  const nextL1 = new Int32Array(draft.width * draft.height);
+  const nextL2 = new Int32Array(draft.width * draft.height);
+  for (let i = 0; i < draft.width * draft.height; i += 1) {
+    nextL1[i] = layerTileAt(draft, 1, i);
+    nextL2[i] = layerTileAt(draft, 2, i);
+  }
+
+  let stairSpans = 0;
+  if (spec) {
+    for (const [botY, cols] of stairColumnsByBotY) {
+      const sorted = [...cols].sort((a, b) => a - b);
+      let k = 0;
+      while (k < sorted.length) {
+        const x0 = sorted[k]!;
+        let x1 = x0;
+        while (k + 1 < sorted.length && sorted[k + 1] === x1 + 1) {
+          k += 1;
+          x1 = sorted[k]!;
+        }
+        const topY = Math.max(0, botY - 1);
+        const topHasUpper = topY < botY && (spec.southUpperSet.has(layerTileAt(draft, 1, topY * draft.width + x0)) || spec.stairSet.has(layerTileAt(draft, 1, topY * draft.width + x0)));
+        if (topHasUpper) {
+          stampSouthStairSpan(nextL1, nextL2, draft.width, x0, x1, topY, botY, spec);
+          for (let x = x0; x <= x1; x += 1) {
+            stairCellSet.add(topY * draft.width + x);
+            stairCellSet.add(botY * draft.width + x);
+          }
+        } else {
+          for (let x = x0; x <= x1; x += 1) {
+            const bi = botY * draft.width + x;
+            nextL1[bi] = spec.stairBottom.single;
+            nextL2[bi] = -1;
+            stairCellSet.add(bi);
+          }
+        }
+        stairSpans += 1;
+        k += 1;
+      }
+    }
+  }
+
+  const bridgeCells = new Set<number>();
+  const roadCells: number[] = [];
+
+  for (const idx of footprintIndices) {
+    if (stairCellSet.has(idx)) continue;
+    if (layerTileAt(draft, 3, idx) >= 0 || layerTileAt(draft, 4, idx) >= 0) continue;
+    if (draft.events.some((e) => e.x === idx % draft.width && e.y === Math.floor(idx / draft.width))) continue;
+
+    const cur1 = layerTileAt(draft, 1, idx);
+    const cur2 = layerTileAt(draft, 2, idx);
+    const isWet = (draft.terrainDesign?.waterDepth?.[idx] ?? 0) > 0 || waterSet.has(cur1);
+
+    if (isWet && spec) {
+      const deck = spec.bridgeDeck[Math.abs(idx) % spec.bridgeDeck.length]!;
+      nextL1[idx] = deck;
+      nextL2[idx] = -1;
+      bridgeCells.add(idx);
+      continue;
+    }
+
+    if (spec && (spec.southUpperSet.has(cur1) || spec.southLowerSet.has(cur1) || spec.stairSet.has(cur1))) {
+      continue;
+    }
+
+    if (spec && (spec.rimSet.has(cur1) || (spec.solidOverlayTile >= 0 && cur2 === spec.solidOverlayTile))) {
+      if (!centerlineIndices.has(idx)) continue;
+      nextL1[idx] = roadTile;
+      nextL2[idx] = -1;
+      roadCells.push(idx);
+      stairSpans += 1;
+      continue;
+    }
+
+    nextL1[idx] = roadTile;
+    nextL2[idx] = -1;
+    roadCells.push(idx);
+  }
+
+  const allTouched = new Set<number>([...stairCellSet, ...bridgeCells, ...roadCells]);
+  if (!allTouched.size) {
+    return { ok: false, stairs: 0, bridges: 0, cells: 0, touched: [], reason: "물체·잠금을 피해 길 경로를 지정하세요" };
+  }
+
+  const prevRoadEdits: { index: number; prev: number; next: number }[] = [];
+  for (const idx of allTouched) {
+    const prev1 = layerTileAt(draft, 1, idx);
+    clearTileStack(draft, "lower", idx);
+    setLayerTileAt(draft, 1, idx, nextL1[idx]!);
+    setLayerTileAt(draft, 2, idx, nextL2[idx]!);
+    if (!stairCellSet.has(idx) && !bridgeCells.has(idx)) {
+      prevRoadEdits.push({ index: idx, prev: prev1, next: nextL1[idx]! });
+    }
+  }
+
+  if (bridgeCells.size > 0 && draft.terrainDesign?.waterDepth) {
+    const depth = draft.terrainDesign.waterDepth.slice();
+    for (const bi of bridgeCells) depth[bi] = 0;
+    draft.terrainDesign = { ...draft.terrainDesign, waterDepth: depth };
+    const norm = normalizeTerrainDesign(draft.terrainDesign, draft.width * draft.height);
+    if (norm) draft.terrainDesign = norm;
+    else delete draft.terrainDesign;
+  }
+
+  if (prevRoadEdits.length > 0) {
+    const roadPts = prevRoadEdits.map((e) => ({ x: e.index % draft.width, y: Math.floor(e.index / draft.width) }));
+    for (const group of autotileGroupsForTileset(tileset)) {
+      if ((group.layer ?? "lower") !== "lower") continue;
+      if (waterSet.has(group.memberTileIds[0] ?? -1)) continue;
+      if (prevRoadEdits.some((e) => autotileEditTriggersGroup(group, e.prev, e.next))) {
+        shapeAutotileGroupAround(draft, group, roadPts);
+      }
+    }
+  }
+
+  clearLegacyReliefCells(draft, allTouched);
+  compactMapLayers(draft);
+
+  const summary = [
+    `길 ${roadCells.length + bridgeCells.size}칸`,
+    stairSpans ? `돌계단 ${stairSpans}곳` : "",
+    bridgeCells.size ? `나무다리 ${bridgeCells.size}칸` : "",
+  ].filter(Boolean).join(" · ");
+
+  return {
+    ok: true,
+    stairs: stairSpans,
+    bridges: bridgeCells.size,
+    cells: allTouched.size,
+    touched: [...allTouched],
+    reason: `${summary} (1:1 평지 격자)`,
+  };
+}
+
+export interface FlatStairPlan {
+  readonly ok: boolean;
+  readonly reason: string;
+  readonly cells: readonly TerrainPoint[];
+  readonly apply?: (draft: GameMap) => void;
+}
+
+/**
+ * 1:1 평지 격자 언덕의 남쪽 절벽(우선) 또는 북·동·서 테두리에 돌계단/오름길을 놓는다 (map.relief 생성 없음).
+ */
+export function planFlatStairOnDraft(
+  map: GameMap,
+  tileset: TilesetDef,
+  at: TerrainPoint,
+  width = 2,
+  contextMode?: "outdoor" | "dungeon",
+): FlatStairPlan {
+  const mode = contextMode ?? detectFlatTerrainMode(map, tileset);
+  const spec = resolveFlatCliffSpec(tileset, mode);
+  if (!spec) return { ok: false, reason: "이 칩셋에는 1:1 절벽 돌계단 규격이 없습니다", cells: [] };
+  const w = map.width;
+  const h = map.height;
+  const levels = inferFlatHillLevels(map, spec);
+  const clampedW = Math.max(1, Math.min(6, Math.round(width)));
+  const cellFree = (x: number, y: number): boolean => {
+    if (x < 0 || y < 0 || x >= w || y >= h) return false;
+    const i = y * w + x;
+    if (terrainLocked(map.terrainDesign, i)) return false;
+    if (layerTileAt(map, 3, i) >= 0 || layerTileAt(map, 4, i) >= 0) return false;
+    if (map.events.some((e) => e.x === x && e.y === y)) return false;
+    return true;
+  };
+  const landingPassable = (x: number, y: number): boolean => {
+    if (!cellFree(x, y)) return false;
+    const i = y * w + x;
+    if ((map.terrainDesign?.waterDepth?.[i] ?? 0) > 0) return false;
+    const l1 = layerTileAt(map, 1, i);
+    const l2 = layerTileAt(map, 2, i);
+    if (spec.solidOverlayTile >= 0 && l2 === spec.solidOverlayTile) return false;
+    return isOpenPass(tileset, l1);
+  };
+
+  // 1. 남쪽 절벽(2줄 southUpper + southLower 또는 1줄 southSingle) 탐색
+  const southCandidates: { x: number; yTop: number; yBot: number; tier: number; dist2: number }[] = [];
+  for (let dy = -3; dy <= 3; dy += 1) {
+    for (let dx = -3; dx <= 3; dx += 1) {
+      const x = at.x + dx;
+      const y = at.y + dy;
+      if (x < 0 || y < 0 || x >= w || y >= h) continue;
+      const i = y * w + x;
+      const l1 = layerTileAt(map, 1, i);
+      const tier = levels[i]!;
+      if (tier < 1) continue;
+      if (spec.southLowerSet.has(l1) || spec.stairSet.has(l1)) {
+        const upL1 = y > 0 ? layerTileAt(map, 1, (y - 1) * w + x) : -1;
+        const hasUpper = y > 0 && levels[(y - 1) * w + x] === tier && (spec.southUpperSet.has(upL1) || spec.stairSet.has(upL1));
+        const yTop = hasUpper ? y - 1 : y;
+        const yBot = y;
+        if (yTop > 0 && yBot + 1 < h && levels[(yTop - 1) * w + x] === tier && levels[(yBot + 1) * w + x]! < tier) {
+          southCandidates.push({ x, yTop, yBot, tier, dist2: dx * dx + dy * dy });
+        }
+      } else if (spec.southUpperSet.has(l1) && y + 1 < h) {
+        const botL1 = layerTileAt(map, 1, (y + 1) * w + x);
+        if (levels[(y + 1) * w + x] === tier && (spec.southLowerSet.has(botL1) || spec.stairSet.has(botL1))) {
+          const yTop = y;
+          const yBot = y + 1;
+          if (yTop > 0 && yBot + 1 < h && levels[(yTop - 1) * w + x] === tier && levels[(yBot + 1) * w + x]! < tier) {
+            southCandidates.push({ x, yTop, yBot, tier, dist2: dx * dx + dy * dy });
+          }
+        }
+      }
+    }
+  }
+  southCandidates.sort((a, b) => a.dist2 - b.dist2);
+
+  for (const cand of southCandidates) {
+    const validCol = (col: number): boolean => {
+      if (col < 0 || col >= w) return false;
+      const topIdx = cand.yTop * w + col;
+      const botIdx = cand.yBot * w + col;
+      if (levels[topIdx] !== cand.tier || levels[botIdx] !== cand.tier) return false;
+      if (!cellFree(col, cand.yTop) || !cellFree(col, cand.yBot)) return false;
+      const topL1 = layerTileAt(map, 1, topIdx);
+      const botL1 = layerTileAt(map, 1, botIdx);
+      const wallOk = cand.yTop < cand.yBot
+        ? (spec.southUpperSet.has(topL1) || spec.stairSet.has(topL1)) && (spec.southLowerSet.has(botL1) || spec.stairSet.has(botL1))
+        : (spec.southLowerSet.has(botL1) || spec.stairSet.has(botL1));
+      if (!wallOk) return false;
+      return levels[(cand.yTop - 1) * w + col] === cand.tier && landingPassable(col, cand.yTop - 1)
+        && levels[(cand.yBot + 1) * w + col]! < cand.tier && landingPassable(col, cand.yBot + 1);
+    };
+    if (!validCol(cand.x)) continue;
+    let x0 = cand.x;
+    let x1 = cand.x;
+    while (x1 - x0 + 1 < clampedW) {
+      const canRight = validCol(x1 + 1);
+      const canLeft = validCol(x0 - 1);
+      if (!canRight && !canLeft) break;
+      if (canRight && (!canLeft || (x1 - cand.x) <= (cand.x - x0))) x1 += 1;
+      else if (canLeft) x0 -= 1;
+    }
+    const cells: TerrainPoint[] = [];
+    for (let x = x0; x <= x1; x += 1) {
+      cells.push({ x, y: cand.yTop });
+      if (cand.yBot !== cand.yTop) cells.push({ x, y: cand.yBot });
+    }
+    const spanW = x1 - x0 + 1;
+    return {
+      ok: true,
+      reason: `남쪽 절벽 돌계단 · 폭 ${spanW}칸 (1:1 평지 격자)`,
+      cells,
+      apply: (draft) => {
+        const nextL1 = new Int32Array(w * h);
+        const nextL2 = new Int32Array(w * h);
+        for (let i = 0; i < w * h; i += 1) {
+          nextL1[i] = layerTileAt(draft, 1, i);
+          nextL2[i] = layerTileAt(draft, 2, i);
+        }
+        if (cand.yTop < cand.yBot) {
+          stampSouthStairSpan(nextL1, nextL2, w, x0, x1, cand.yTop, cand.yBot, spec);
+        } else {
+          for (let x = x0; x <= x1; x += 1) {
+            const bi = cand.yBot * w + x;
+            nextL1[bi] = spec.stairBottom.single;
+            nextL2[bi] = -1;
+          }
+        }
+        const indices: number[] = [];
+        for (const p of cells) {
+          const i = p.y * w + p.x;
+          clearTileStack(draft, "lower", i);
+          setLayerTileAt(draft, 1, i, nextL1[i]!);
+          setLayerTileAt(draft, 2, i, nextL2[i]!);
+          indices.push(i);
+        }
+        clearLegacyReliefCells(draft, indices);
+        compactMapLayers(draft);
+      },
+    };
+  }
+
+  // 2. 북·동·서 테두리 오름길(통행 개방) 폴백
+  const rimCandidates: { x: number; y: number; axis: "h" | "v"; tier: number; dist2: number }[] = [];
+  for (let dy = -3; dy <= 3; dy += 1) {
+    for (let dx = -3; dx <= 3; dx += 1) {
+      const x = at.x + dx;
+      const y = at.y + dy;
+      if (x <= 0 || y <= 0 || x >= w - 1 || y >= h - 1) continue;
+      const i = y * w + x;
+      const tier = levels[i]!;
+      if (tier < 1 || !cellFree(x, y)) continue;
+      const l1 = layerTileAt(map, 1, i);
+      const l2 = layerTileAt(map, 2, i);
+      if (!spec.rimSet.has(l1) && !(spec.solidOverlayTile >= 0 && l2 === spec.solidOverlayTile)) continue;
+      const ns = (levels[(y - 1) * w + x]! < tier && levels[(y + 1) * w + x] === tier && landingPassable(x, y - 1) && landingPassable(x, y + 1));
+      const ew = (levels[y * w + (x - 1)]! < tier && levels[y * w + (x + 1)] === tier && landingPassable(x - 1, y) && landingPassable(x + 1, y))
+        || (levels[y * w + (x + 1)]! < tier && levels[y * w + (x - 1)] === tier && landingPassable(x + 1, y) && landingPassable(x - 1, y));
+      if (ns) rimCandidates.push({ x, y, axis: "h", tier, dist2: dx * dx + dy * dy });
+      else if (ew) rimCandidates.push({ x, y, axis: "v", tier, dist2: dx * dx + dy * dy });
+    }
+  }
+  rimCandidates.sort((a, b) => a.dist2 - b.dist2);
+
+  if (rimCandidates.length > 0) {
+    const c = rimCandidates[0]!;
+    const roadTile = terrainRoadTile(tileset) ?? spec.rimStepTile;
+    const cells: TerrainPoint[] = [{ x: c.x, y: c.y }];
+    return {
+      ok: true,
+      reason: `언덕 가장자리 오름길 개방 (${c.x},${c.y}) (1:1 평지 격자)`,
+      cells,
+      apply: (draft) => {
+        const i = c.y * w + c.x;
+        clearTileStack(draft, "lower", i);
+        setLayerTileAt(draft, 1, i, roadTile);
+        setLayerTileAt(draft, 2, i, -1);
+        clearLegacyReliefCells(draft, [i]);
+        compactMapLayers(draft);
+      },
+    };
+  }
+
+  return { ok: false, reason: "가까운 1:1 절벽 가장자리에 돌계단을 놓을 수 없습니다. 남쪽 절벽 중앙이나 막히지 않은 가장자리 좌표를 지정하세요", cells: [] };
 }
 
 export { cloneExtraLayers };

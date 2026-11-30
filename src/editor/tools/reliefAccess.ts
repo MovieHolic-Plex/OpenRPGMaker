@@ -1,9 +1,10 @@
-// 높은 땅에 걸어 올라갈 수 있는지(F3·F7). 단 차이는 경사로 없이는 막히므로(relief/walk.ts reliefAllowsStep),
-// 조수·사람이 언덕을 쌓고 경사로를 안 놓으면 그 땅은 장식이 된다. 실제 통행(canMove)으로 세고, 놓을 수 있는 경사로 자리를 제안한다.
+// 높은 땅에 걸어 올라갈 수 있는지(F3·F7). 1:1 평지 격자 언덕(flatGridTerrain)과 구 relief 맵 모두
+// 실제 통행(canMove)으로 세고, 놓을 수 있는 돌계단/경사로 자리를 제안한다.
+import { flatHillStats, planFlatStairOnDraft } from "@/editor/flatGridTerrain";
 import { planReliefRamp } from "@/editor/reliefRampPlan";
 import { isPassable } from "@/project/collision";
 import { terrainReachability } from "@/project/terrainReachability";
-import type { GameMap, Project } from "@/project/types";
+import type { GameMap, Project, TilesetDef } from "@/project/types";
 
 type Box = [number, number, number, number];
 export interface ReliefUnreachableRegion { rect: Box; cells: number; minLevel: number; maxLevel: number; ramp: { x: number; y: number } | null }
@@ -17,11 +18,12 @@ export interface ReliefAccessReport {
 
 const N4 = [[0, -1], [0, 1], [-1, 0], [1, 0]] as const;
 
-function pickStart(project: Project, map: GameMap, levels: readonly number[]): { x: number; y: number } | null {
+function pickStart(project: Project, map: GameMap, levels: ArrayLike<number>): { x: number; y: number } | null {
   const start = project.startMapId === map.id ? project.startPos : undefined;
   if (start && isPassable(project, map, start.x, start.y)) return start;
   // 출발점이 없는 맵: 가장 낮은 단에서 가장 넓게 이어진 걸을 수 있는 땅의 한 칸.
-  const min = Math.min(...levels);
+  let min = Infinity;
+  for (let i = 0; i < levels.length; i++) if ((levels[i] ?? 0) < min) min = levels[i] ?? 0;
   const seen = new Uint8Array(levels.length);
   let best: { x: number; y: number } | null = null, bestSize = 0;
   for (let i = 0; i < levels.length; i++) {
@@ -37,7 +39,7 @@ function pickStart(project: Project, map: GameMap, levels: readonly number[]): {
   return best;
 }
 
-function rampFor(map: GameMap, cells: readonly number[], reached: Uint8Array): { x: number; y: number } | null {
+function rampForLegacy(map: GameMap, cells: readonly number[], reached: Uint8Array): { x: number; y: number } | null {
   let tried = 0;
   for (const i of cells) {
     const x = i % map.width, y = Math.floor(i / map.width);
@@ -52,10 +54,46 @@ function rampFor(map: GameMap, cells: readonly number[], reached: Uint8Array): {
   return null;
 }
 
+function stairForFlat(map: GameMap, tileset: TilesetDef, box: Box, reached: Uint8Array): { x: number; y: number } | null {
+  const [x0, y0, x1, y1] = box;
+  const midX = Math.floor((x0 + x1) / 2);
+  // 1. 남쪽 절벽 중앙 우선(고원 남쪽 끝 y1 아래 1~2줄이 2단 흙절벽, y1+3 이 아래 땅)
+  const xs: number[] = [];
+  for (let d = 0; d <= Math.max(midX - x0, x1 - midX); d += 1) {
+    if (midX + d <= x1) xs.push(midX + d);
+    if (d > 0 && midX - d >= x0) xs.push(midX - d);
+  }
+  for (const x of xs) {
+    for (const dy of [1, 2, 0]) {
+      const y = y1 + dy;
+      if (y < 0 || y >= map.height) continue;
+      const plan = planFlatStairOnDraft(map, tileset, { x, y }, 2);
+      if (!plan.ok || !plan.cells.length) continue;
+      const bottomY = Math.max(...plan.cells.map((c) => c.y));
+      const touchesReached = plan.cells.some((c) => {
+        const below = bottomY + 1;
+        return below < map.height && reached[below * map.width + c.x] === 1;
+      });
+      if (touchesReached) return { x: plan.cells[0]!.x, y: bottomY };
+    }
+  }
+  // 2. 남쪽이 막혀 있으면 북·동·서 테두리 탐색
+  for (let x = x0; x <= x1; x += 1) {
+    const plan = planFlatStairOnDraft(map, tileset, { x, y: Math.max(0, y0 - 1) }, 2);
+    if (plan.ok && plan.cells.length) return plan.cells[0]!;
+  }
+  return null;
+}
+
 /** 출발점(시작 맵이면 시작 위치)에서 실제로 걸어 닿지 못하는 높은 땅을 센다. 높이가 없으면 null. */
 export function reliefAccess(project: Project, map: GameMap): ReliefAccessReport | null {
-  const levels = map.relief?.levels;
-  if (!levels || !levels.some((v) => v > 0)) return null;
+  const legacyLevels = map.relief?.levels;
+  const isLegacy = Boolean(legacyLevels && legacyLevels.some((v) => v > 0));
+  const tileset = project.tilesets[map.tilesetId];
+  const flat = !isLegacy ? flatHillStats(map, tileset) : null;
+  const levels: ArrayLike<number> | undefined = isLegacy ? legacyLevels : (flat && flat.maxTier > 0 ? flat.levels : undefined);
+  if (!levels) return null;
+
   const start = pickStart(project, map, levels);
   const reached = start ? terrainReachability(project, map, start) : new Uint8Array(levels.length);
   const base = start ? levels[start.y * map.width + start.x] ?? 0 : 0;
@@ -87,15 +125,21 @@ export function reliefAccess(project: Project, map: GameMap): ReliefAccessReport
     found.push({ region: { rect: box, cells: cells.length, minLevel, maxLevel, ramp: null }, cells });
   }
   found.sort((a, b) => b.cells.length - a.cells.length);
-  for (const entry of found.slice(0, 5)) entry.region.ramp = rampFor(map, entry.cells, reached);
+  for (const entry of found.slice(0, 5)) {
+    entry.region.ramp = isLegacy
+      ? rampForLegacy(map, entry.cells, reached)
+      : (tileset ? stairForFlat(map, tileset, entry.region.rect, reached) : null);
+  }
   const regions = found.map((entry) => entry.region);
   const top = regions.slice(0, 5);
   const startText = start ? `(${start.x},${start.y})` : "없음";
   const lines = [`통행: 출발점 ${startText}에서 걸어 닿는 높은 땅 ${highCells - unreachableHigh}/${highCells}칸, 도달 못 하는 높은 땅 ${unreachableHigh}칸`];
   if (unreachableHigh > 0) {
     const levelText = (g: ReliefUnreachableRegion) => g.minLevel === g.maxLevel ? `${g.minLevel}단` : `${g.minLevel}~${g.maxLevel}단`;
-    lines.push(`  ${top.map((g) => `${JSON.stringify(g.rect)} ${levelText(g)} ${g.cells}칸` + (g.ramp ? ` → place_terrain_ramp at {"x":${g.ramp.x},"y":${g.ramp.y}}` : " → 둘레가 고르지 않아 경사로 자리 없음, 가장자리를 곧게 다듬거나 단을 낮춰라")).join("; ")}`);
-    lines.push("제안: 단 차이는 경사로 없이는 오를 수 없다. 여러 단이면 아래 단부터 한 단씩 경사로를 놓고 check_relief 로 다시 본다. 장식이면 그대로 둔다.");
+    lines.push(`  ${top.map((g) => `${JSON.stringify(g.rect)} ${levelText(g)} ${g.cells}칸` + (g.ramp ? ` → place_terrain_ramp at {"x":${g.ramp.x},"y":${g.ramp.y}}` : " → 둘레가 고르지 않아 계단 자리 없음, 남쪽 절벽을 확보하거나 lay_terrain_road 로 연결하세요")).join("; ")}`);
+    lines.push(isLegacy
+      ? "제안: 단 차이는 경사로 없이는 오를 수 없다. 여러 단이면 아래 단부터 한 단씩 경사로를 놓고 check_relief 로 다시 본다. 장식이면 그대로 둔다."
+      : "제안: 1:1 평지 격자 언덕은 절벽에 돌계단(place_terrain_ramp 또는 lay_terrain_road)을 놓아야 걸어 오를 수 있다. 여러 단이면 아래 단부터 한 단씩 돌계단을 놓고 check_relief 로 다시 본다.");
   }
   return { start, highCells, unreachableHigh, regions, text: lines.join("\n") };
 }
