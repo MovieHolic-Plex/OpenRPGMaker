@@ -30,21 +30,26 @@ export function animaticCameraMoves(a: OpeningAnimatic): boolean {
 
 /** 샷 안에서 무엇이든 움직이는가 — 카메라, 키프레임, 스프라이트 루프·걷기, 입자·빛기둥·맥동 빛, 영역 루프. */
 export function animaticHasMotion(a: OpeningAnimatic): boolean {
-  if (animaticCameraMoves(a)) return true;
+  if (animaticCameraMoves(a) || !!a.ground) return true;
   return a.layers.some((l) =>
     Object.values(l.keys ?? {}).some((track) => changes(track))
     || (l.sheet ? l.sheet.fps > 0 && l.sheet.count > 1 : false)
     || !!l.walk
     || !!l.region
+    || !!l.boil
+    || (l.kind === "path" && (l.path?.drawMs ?? 0) > 0)
     || l.kind === "particles"
     || l.kind === "shaft"
     || (l.kind === "glow" && !!l.glow?.pulse && (l.glow.pulse.amount ?? 0) > 0)
     || l.kind === "emote");
 }
 
-/** 그림이 있는 샷인가 — 검은 화면에 글자만 있는 카드는 아니다. */
+/** 그림이 있는 샷인가 — 검은 화면에 글자만 있는 카드는 아니다(순수 벡터·지평선·경로 연출은 포함). */
 export function animaticHasPicture(a: OpeningAnimatic): boolean {
-  return a.layers.some((l) => l.kind === "image");
+  if (a.ground) return true;
+  if (a.layers.some((l) => l.kind === "image" || l.kind === "path")) return true;
+  const graphicLayers = a.layers.filter((l) => l.kind === "shape" || l.kind === "glow" || l.kind === "shaft" || l.kind === "particles");
+  return graphicLayers.length >= 3;
 }
 
 /** 형식과 무관하게 「움직이는 그림 샷」으로 세는 장면. */

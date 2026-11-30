@@ -1,5 +1,5 @@
 import { resolveAssetResourceUrl } from '@/assets/generatedAssetResourceResolver';
-import { parseCssColor, resolveAnimaticCameraAxis, sampleAnimaticTrack, animaticCueVolume, animaticPulseValue, type OpeningAnimatic, type AnimaticLayer, type AnimaticRegionLoop } from '@/project/openingAnimatic';
+import { parseCssColor, resolveAnimaticCameraAxis, sampleAnimaticTrack, animaticCueVolume, animaticPulseValue, type OpeningAnimatic, type AnimaticLayer, type AnimaticRegionLoop, type AnimaticClip, type AnimaticGround, type AnimaticPaper, type AnimaticScanlines } from '@/project/openingAnimatic';
 import type { Project } from '@/project/types';
 import { openingMapViewMapId } from '@/project/openingMapView';
 import { animaticCameraMoves } from '@/project/openingQuality';
@@ -283,9 +283,21 @@ function drawText(ctx: CanvasRenderingContext2D, l: AnimaticLayer, t: number, sn
   const lines = revealLines(fitted.lines, Math.ceil(text.length * reveal));
   const x = align === 'center' ? l.width / 2 : align === 'right' ? l.width : 0;
   ctx.save();
+  const textStyle = style?.style ?? 'cinematic';
   if (snapping > 0) {
     ctx.shadowColor = 'rgba(0,0,0,0.88)'; ctx.shadowBlur = 0; ctx.shadowOffsetX = 1; ctx.shadowOffsetY = 1;
     for (const [i, line] of lines.entries()) ctx.fillText(line, x, i * size * 1.25);
+  } else if (textStyle === 'ink') {
+    ctx.shadowColor = 'rgba(0,0,0,0.12)'; ctx.shadowBlur = 0.8; ctx.shadowOffsetX = 0.4; ctx.shadowOffsetY = 0.5;
+    for (const [i, line] of lines.entries()) ctx.fillText(line, x, i * size * 1.25);
+  } else if (textStyle === 'neon') {
+    ctx.shadowColor = l.color ?? '#34d399'; ctx.shadowBlur = 9; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 0;
+    for (const [i, line] of lines.entries()) {
+      const ly = i * size * 1.25;
+      ctx.fillText(line, x, ly);
+      ctx.shadowBlur = 3;
+      ctx.fillText(line, x, ly);
+    }
   } else {
     ctx.lineJoin = 'round';
     ctx.strokeStyle = 'rgba(0,0,0,0.78)';
@@ -1005,6 +1017,455 @@ function fillDitherCells(ctx: CanvasRenderingContext2D, pattern: CanvasPattern, 
   ctx.restore();
 }
 
+function traceClipPath(ctx: CanvasRenderingContext2D, clip: AnimaticClip): boolean {
+  ctx.beginPath();
+  if (clip.kind === 'rect') {
+    if (clip.x === undefined || clip.y === undefined || clip.width === undefined || clip.height === undefined) return false;
+    ctx.rect(clip.x, clip.y, clip.width, clip.height);
+    return true;
+  }
+  const pts = clip.points;
+  if (!pts || pts.length < 3) return false;
+  ctx.moveTo(pts[0]![0], pts[0]![1]);
+  for (let i = 1; i < pts.length; i += 1) ctx.lineTo(pts[i]![0], pts[i]![1]);
+  ctx.closePath();
+  return true;
+}
+
+const grainCanvases = new Map<number, HTMLCanvasElement>();
+function grainTile(seed: number): HTMLCanvasElement {
+  const key = seed & 0xffff;
+  const hit = grainCanvases.get(key);
+  if (hit) return hit;
+  const size = 64;
+  const canvas = document.createElement('canvas');
+  canvas.width = size; canvas.height = size;
+  const gctx = canvas.getContext('2d');
+  if (gctx) {
+    const img = gctx.createImageData(size, size);
+    const d = img.data;
+    for (let i = 0; i < size * size; i += 1) {
+      const v = Math.floor(random(seed, i) * 255);
+      d[i * 4] = v; d[i * 4 + 1] = v; d[i * 4 + 2] = v; d[i * 4 + 3] = 255;
+    }
+    gctx.putImageData(img, 0, 0);
+  }
+  if (grainCanvases.size > 8) grainCanvases.clear();
+  grainCanvases.set(key, canvas);
+  return canvas;
+}
+
+function drawVignette(ctx: CanvasRenderingContext2D, width: number, height: number, strength: number, color: string): void {
+  const s = Math.max(0, Math.min(1, strength));
+  if (s <= 0) return;
+  const cx = width / 2, cy = height / 2, outer = Math.hypot(cx, cy);
+  const grad = ctx.createRadialGradient(cx, cy, outer * 0.42, cx, cy, outer * 1.04);
+  grad.addColorStop(0, withAlpha(color, 0));
+  grad.addColorStop(0.65, withAlpha(color, s * 0.28));
+  grad.addColorStop(1, withAlpha(color, s * 0.92));
+  ctx.save();
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, width, height);
+  ctx.restore();
+}
+
+function drawGrain(ctx: CanvasRenderingContext2D, width: number, height: number, strength: number, seed: number, atMs: number): void {
+  const s = Math.max(0, Math.min(0.5, strength));
+  if (s <= 0) return;
+  const tick = Math.floor(atMs / 66);
+  const tile = grainTile(seed + (tick % 4) * 97);
+  const pattern = ctx.createPattern(tile, 'repeat');
+  if (!pattern) return;
+  const ox = Math.floor(random(seed + 19, tick) * 64);
+  const oy = Math.floor(random(seed + 43, tick) * 64);
+  ctx.save();
+  ctx.globalAlpha = s;
+  ctx.globalCompositeOperation = 'overlay';
+  ctx.translate(-ox, -oy);
+  ctx.fillStyle = pattern;
+  ctx.fillRect(ox, oy, width + 64, height + 64);
+  ctx.restore();
+}
+
+/** Mode 7 inspired scrolling perspective ground plane (FF6 snowfield march / desert / cyber grid / water). */
+function drawGroundPlane(ctx: CanvasRenderingContext2D, width: number, height: number, g: AnimaticGround, atMs: number): void {
+  const hy = Math.max(0, Math.min(height - 4, g.horizonY));
+  const span = height - hy;
+  const seconds = atMs / 1000;
+  const speed = g.speed ?? 1.4;
+  const travel = seconds * speed;
+  ctx.save();
+  if (g.style === 'starfield') {
+    // Hyperspace radial warp star streaks emanating from center
+    const cx = width / 2, cy = hy > 0 && hy < height ? hy : height / 2;
+    const starCount = 90;
+    for (let i = 0; i < starCount; i += 1) {
+      const ang = random(503, i * 3) * Math.PI * 2;
+      const z = ((random(503, i * 3 + 1) + travel * 0.38) % 1 + 1) % 1;
+      const r0 = z * z * Math.hypot(cx, cy) * 1.15;
+      const r1 = Math.max(0, r0 - (4 + z * 34));
+      ctx.strokeStyle = withAlpha(i % 4 === 0 ? g.colorB : g.colorA, Math.min(1, z * 1.25));
+      ctx.lineWidth = 0.6 + z * 1.8;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(ang) * r1, cy + Math.sin(ang) * r1);
+      ctx.lineTo(cx + Math.cos(ang) * r0, cy + Math.sin(ang) * r0);
+      ctx.stroke();
+    }
+    ctx.restore();
+    return;
+  }
+  // Base gradient from horizon fog into colorA
+  const baseGrad = ctx.createLinearGradient(0, hy, 0, height);
+  baseGrad.addColorStop(0, g.fogColor ?? g.colorA);
+  baseGrad.addColorStop(0.28, g.colorA);
+  baseGrad.addColorStop(1, g.colorB);
+  ctx.fillStyle = baseGrad;
+  ctx.fillRect(0, hy, width, span);
+
+  if (g.style === 'road') {
+    const vpX = width / 2;
+    // Perspective asphalt trapezoid + shoulders + scrolling center dashes
+    ctx.fillStyle = '#181c26';
+    ctx.beginPath();
+    ctx.moveTo(vpX - 18, hy); ctx.lineTo(vpX + 18, hy);
+    ctx.lineTo(vpX + 160, height); ctx.lineTo(vpX - 160, height);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(vpX - 16, hy); ctx.lineTo(vpX - 148, height); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(vpX + 16, hy); ctx.lineTo(vpX + 148, height); ctx.stroke();
+    const dashes = 10;
+    const f = ((travel * 0.9 % 1) + 1) % 1;
+    for (let i = 0; i < dashes; i += 1) {
+      const z0 = (i + f) / dashes;
+      const z1 = Math.min(1, (i + f + 0.42) / dashes);
+      const y0 = hy + z0 * z0 * span;
+      const y1 = hy + z1 * z1 * span;
+      const w0 = Math.max(1, 2.2 * z0);
+      ctx.fillStyle = '#facc15';
+      ctx.fillRect(vpX - w0 / 2, y0, w0, Math.max(1, y1 - y0));
+    }
+    ctx.restore();
+    return;
+  }
+
+  if (g.style === 'ocean') {
+    const vpX = width / 2;
+    const waveBands = 24;
+    const f = ((travel * 0.55 % 1) + 1) % 1;
+    for (let i = 0; i < waveBands; i += 1) {
+      const z = (i + f) / waveBands;
+      const y = hy + z * z * span;
+      const glintW = (18 + random(773, i) * 52) * (0.25 + z * 1.1);
+      const gx = vpX + Math.sin(seconds * 1.5 + i * 1.7) * (24 + z * 90) + (random(773, i + 40) - 0.5) * width * 0.65;
+      ctx.fillStyle = withAlpha('#fef08a', 0.14 + z * 0.28);
+      ctx.fillRect(gx - glintW / 2, y, glintW, Math.max(1, 2.4 * z));
+    }
+  }
+
+  // Perspective horizontal depth bands (1/z spacing scrolls toward viewer)
+  const bandCount = 16;
+  const frac = ((travel % 1) + 1) % 1;
+  for (let i = 0; i < bandCount; i += 1) {
+    const z0 = (i + frac) / bandCount;
+    const z1 = Math.min(1, (i + frac + 0.52) / bandCount);
+    const y0 = hy + z0 * z0 * span;
+    const y1 = hy + z1 * z1 * span;
+    if (y1 <= y0) continue;
+    ctx.fillStyle = g.style === 'grid' ? withAlpha(g.colorB, 0.55) : withAlpha(g.colorB, 0.24 * z0);
+    if (g.style === 'grid') {
+      ctx.fillRect(0, y0, width, Math.max(0.8, 1.4 * z0));
+    } else {
+      ctx.fillRect(0, y0, width, y1 - y0);
+    }
+  }
+
+  // Perspective vanishing rays / drifting ground streaks
+  const vpX = width / 2;
+  const rayCount = g.style === 'grid' ? 14 : 16;
+  ctx.strokeStyle = g.style === 'grid' ? withAlpha(g.colorB, 0.65) : withAlpha(g.fogColor ?? '#ffffff', 0.12);
+  ctx.lineWidth = g.style === 'grid' ? 1.1 : 1.1;
+  for (let i = -rayCount; i <= rayCount; i += 1) {
+    const bx = vpX + i * (width / 7);
+    ctx.beginPath();
+    ctx.moveTo(vpX, hy);
+    ctx.lineTo(bx, height);
+    ctx.stroke();
+  }
+
+  // Organic scrolling snowdrifts / dunes projected in perspective (FF6 snowfield feel)
+  if (g.style !== 'grid') {
+    const driftCount = 22;
+    for (let i = 0; i < driftCount; i += 1) {
+      const lane = (random(911, i * 3) - 0.5) * 2.2;
+      const z = ((random(911, i * 3 + 1) + travel * 0.18) % 1 + 1) % 1;
+      const py = hy + z * z * span;
+      const px = vpX + lane * (width * 0.58) * (0.14 + z * 0.92);
+      const rw = (10 + random(911, i * 3 + 2) * 24) * (0.2 + z * 1.25);
+      const rh = Math.max(1.2, rw * 0.16);
+      ctx.fillStyle = withAlpha(g.style === 'desert' ? '#f6d198' : '#e2f0ff', (0.08 + z * 0.16) * (1 - Math.abs(z - 0.65) * 0.6));
+      ctx.beginPath();
+      ctx.ellipse(px, py, rw, rh, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // Subtle horizon atmospheric glow + fog blend
+  const fogH = Math.min(span * 0.45, 44);
+  const fogGrad = ctx.createLinearGradient(0, hy - 10, 0, hy + fogH);
+  fogGrad.addColorStop(0, withAlpha(g.fogColor ?? g.colorA, 0.95));
+  fogGrad.addColorStop(0.26, withAlpha(g.style === 'desert' ? '#f59e0b' : '#7dd3fc', 0.22));
+  fogGrad.addColorStop(0.55, withAlpha(g.fogColor ?? g.colorA, 0.45));
+  fogGrad.addColorStop(1, withAlpha(g.fogColor ?? g.colorA, 0));
+  ctx.fillStyle = fogGrad;
+  ctx.fillRect(0, hy - 10, width, fogH + 10);
+  ctx.restore();
+}
+
+/** Subdivide polyline through quadratic midpoints for graceful curved tactical arrows. */
+function smoothPolyline(points: readonly [number, number][], stepsPerSeg = 8): [number, number][] {
+  if (points.length < 3) return points.map((p) => [p[0], p[1]]);
+  const out: [number, number][] = [points[0]!];
+  for (let i = 1; i < points.length - 1; i += 1) {
+    const prev = i === 1 ? points[0]! : [(points[i - 1]![0] + points[i]![0]) / 2, (points[i - 1]![1] + points[i]![1]) / 2] as [number, number];
+    const ctrl = points[i]!;
+    const next = i === points.length - 2 ? points[i + 1]! : [(points[i]![0] + points[i + 1]![0]) / 2, (points[i]![1] + points[i + 1]![1]) / 2] as [number, number];
+    for (let s = 1; s <= stepsPerSeg; s += 1) {
+      const u = s / stepsPerSeg, inv = 1 - u;
+      out.push([
+        inv * inv * prev[0] + 2 * inv * u * ctrl[0] + u * u * next[0],
+        inv * inv * prev[1] + 2 * inv * u * ctrl[1] + u * u * next[1],
+      ]);
+    }
+  }
+  return out;
+}
+
+/** Vector polyline / tactical arrow / stained-glass contour with progressive draw-on animation. */
+function drawPathLayer(ctx: CanvasRenderingContext2D, l: AnimaticLayer, atMs: number): void {
+  const p = l.path;
+  if (!p || p.points.length < 2) return;
+  const elapsed = Math.max(0, atMs - (l.startMs ?? 0));
+  const progress = p.drawMs && p.drawMs > 0 ? Math.max(0, Math.min(1, elapsed / p.drawMs)) : 1;
+  const pts = p.smooth ? smoothPolyline(p.points) : p.points;
+  const segLens: number[] = [];
+  let totalLen = 0;
+  for (let i = 1; i < pts.length; i += 1) {
+    const len = Math.hypot(pts[i]![0] - pts[i - 1]![0], pts[i]![1] - pts[i - 1]![1]);
+    segLens.push(len);
+    totalLen += len;
+  }
+  if (totalLen <= 0.01) return;
+  const targetLen = totalLen * progress;
+  const drawn: [number, number][] = [pts[0]!];
+  let acc = 0;
+  let lastAngle = 0;
+  for (let i = 1; i < pts.length; i += 1) {
+    const len = segLens[i - 1]!;
+    const a = pts[i - 1]!, b = pts[i]!;
+    if (acc + len <= targetLen + 1e-6) {
+      drawn.push(b);
+      if (len > 0.01) lastAngle = Math.atan2(b[1] - a[1], b[0] - a[0]);
+      acc += len;
+    } else {
+      const u = len > 0 ? Math.max(0, (targetLen - acc) / len) : 0;
+      if (u > 0) {
+        drawn.push([a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]);
+        lastAngle = Math.atan2(b[1] - a[1], b[0] - a[0]);
+      }
+      break;
+    }
+  }
+  if (drawn.length < 2) return;
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(drawn[0]![0], drawn[0]![1]);
+  for (let i = 1; i < drawn.length; i += 1) ctx.lineTo(drawn[i]![0], drawn[i]![1]);
+  if (p.closed && progress >= 0.999) ctx.closePath();
+  if (p.fillColor) {
+    ctx.fillStyle = p.fillColor;
+    ctx.fill();
+  }
+  const lw = p.lineWidth ?? 2.5;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  if (p.dash?.length) ctx.setLineDash(p.dash);
+  // Subtle dark casing behind smooth/arrow paths for high map readability
+  if (p.smooth || p.arrowHead) {
+    ctx.save();
+    ctx.strokeStyle = 'rgba(10, 8, 6, 0.58)';
+    ctx.lineWidth = lw + 2.4;
+    ctx.stroke();
+    ctx.restore();
+  }
+  ctx.lineWidth = lw;
+  ctx.stroke();
+
+  if (p.arrowHead && progress > 0.06) {
+    const tip = drawn[drawn.length - 1]!;
+    const headLen = Math.max(8, lw * 3.4);
+    ctx.setLineDash([]);
+    ctx.beginPath();
+    ctx.moveTo(tip[0], tip[1]);
+    ctx.lineTo(tip[0] - headLen * Math.cos(lastAngle - 0.44), tip[1] - headLen * Math.sin(lastAngle - 0.44));
+    ctx.lineTo(tip[0] - headLen * Math.cos(lastAngle + 0.44), tip[1] - headLen * Math.sin(lastAngle + 0.44));
+    ctx.closePath();
+    ctx.strokeStyle = 'rgba(10, 8, 6, 0.72)';
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+    ctx.fillStyle = l.color ?? '#ffffff';
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+/** Tactile surface overlay (parchment / notebook lines+binder holes / woodcut / graded comic halftone). */
+function drawPaperOverlay(ctx: CanvasRenderingContext2D, width: number, height: number, paper: AnimaticPaper): void {
+  const op = Math.max(0, Math.min(1, paper.opacity ?? 0.35));
+  if (op <= 0) return;
+  ctx.save();
+  if (paper.kind === 'parchment') {
+    const g = ctx.createRadialGradient(width / 2, height / 2, width * 0.15, width / 2, height / 2, width * 0.72);
+    g.addColorStop(0, `rgba(244,225,186,${op * 0.16})`);
+    g.addColorStop(0.68, `rgba(182,138,76,${op * 0.30})`);
+    g.addColorStop(1, `rgba(68,42,18,${op * 0.80})`);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, width, height);
+    // Double cartographic border with corner brackets
+    ctx.strokeStyle = `rgba(145,102,52,${op * 0.65})`;
+    ctx.lineWidth = 1.6;
+    ctx.strokeRect(7, 7, width - 14, height - 14);
+    ctx.strokeStyle = `rgba(235,204,148,${op * 0.38})`;
+    ctx.lineWidth = 0.9;
+    ctx.strokeRect(11, 11, width - 22, height - 22);
+  } else if (paper.kind === 'notebook') {
+    ctx.strokeStyle = `rgba(96,142,202,${op * 0.48})`;
+    ctx.lineWidth = 0.8;
+    for (let y = 26; y < height; y += 19) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke();
+    }
+    ctx.strokeStyle = `rgba(220,76,76,${op * 0.62})`;
+    ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(40, 0); ctx.lineTo(40, height); ctx.stroke();
+    // Spiral binder punch holes along left margin
+    for (let y = 38; y <= height - 36; y += 32) {
+      ctx.fillStyle = `rgba(38,34,30,${op * 0.75})`;
+      ctx.beginPath(); ctx.arc(16, y, 5.2, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = `rgba(120,112,102,${op * 0.6})`;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+  } else if (paper.kind === 'woodcut') {
+    ctx.strokeStyle = `rgba(12,10,8,${op * 0.42})`;
+    ctx.lineWidth = 0.8;
+    for (let x = -height; x < width + height; x += 6) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + height * 0.45, height); ctx.stroke();
+    }
+  } else if (paper.kind === 'halftone') {
+    // Diagonal size-graded comic halftone dots (bolder near edges, airy near center)
+    ctx.fillStyle = `rgba(0,0,0,${op * 0.38})`;
+    for (let y = 4; y < height; y += 8) {
+      const offset = (Math.floor(y / 8) % 2) * 4;
+      for (let x = offset; x < width; x += 8) {
+        const edge = Math.min(1, Math.hypot((x - width / 2) / (width * 0.55), (y - height / 2) / (height * 0.6)));
+        const r = 0.7 + edge * 1.45;
+        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+  } else if (paper.kind === 'blueprint') {
+    ctx.strokeStyle = `rgba(147,197,253,${op * 0.3})`;
+    ctx.lineWidth = 0.6;
+    for (let x = 0; x < width; x += 16) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke(); }
+    for (let y = 0; y < height; y += 16) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke(); }
+    ctx.strokeStyle = `rgba(191,219,254,${op * 0.55})`;
+    ctx.lineWidth = 1;
+    for (let x = 0; x < width; x += 64) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke(); }
+    for (let y = 0; y < height; y += 64) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke(); }
+    ctx.strokeRect(10, 10, width - 20, height - 20);
+  } else if (paper.kind === 'film-sprocket') {
+    ctx.fillStyle = `rgba(8,8,10,${Math.min(1, op * 1.5)})`;
+    ctx.fillRect(0, 0, 26, height);
+    ctx.fillRect(width - 26, 0, 26, height);
+    ctx.fillStyle = `rgba(226,232,240,${op * 0.75})`;
+    for (let y = 8; y < height; y += 22) {
+      ctx.fillRect(6, y, 14, 12);
+      ctx.fillRect(width - 20, y, 14, 12);
+    }
+  } else if (paper.kind === 'newspaper') {
+    ctx.strokeStyle = `rgba(38,32,24,${op * 0.36})`;
+    ctx.lineWidth = 0.9;
+    for (const x of [120, 240, 360]) { ctx.beginPath(); ctx.moveTo(x, 42); ctx.lineTo(x, height - 36); ctx.stroke(); }
+    ctx.fillStyle = `rgba(42,34,22,${op * 0.12})`;
+    for (let y = 52; y < height - 42; y += 10) {
+      ctx.fillRect(24, y, 84, 3);
+      ctx.fillRect(372, y, 84, 3);
+    }
+  } else if (paper.kind === 'hanji') {
+    const g = ctx.createRadialGradient(width / 2, height / 2, width * 0.1, width / 2, height / 2, width * 0.7);
+    g.addColorStop(0, `rgba(250,244,230,${op * 0.1})`);
+    g.addColorStop(1, `rgba(180,152,110,${op * 0.42})`);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, width, height);
+    ctx.strokeStyle = `rgba(185,28,28,${op * 0.52})`;
+    ctx.lineWidth = 1.4;
+    ctx.strokeRect(12, 12, width - 24, height - 24);
+  } else if (paper.kind === 'radar') {
+    const cx = width / 2, cy = height / 2;
+    ctx.strokeStyle = `rgba(52,211,153,${op * 0.55})`;
+    ctx.lineWidth = 1;
+    for (const r of [36, 72, 108, 144]) { ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke(); }
+    ctx.beginPath(); ctx.moveTo(cx - 154, cy); ctx.lineTo(cx + 154, cy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx, cy - 122); ctx.lineTo(cx, cy + 122); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/** CRT scanlines + phosphor corner curvature + deterministic VHS tracking glitch bars. */
+function drawScanlinesOverlay(ctx: CanvasRenderingContext2D, width: number, height: number, sc: AnimaticScanlines, atMs: number): void {
+  const op = Math.max(0, Math.min(1, sc.opacity ?? 0.34));
+  const step = Math.max(2, Math.round(sc.step ?? 3));
+  ctx.save();
+  if (sc.tint) {
+    ctx.fillStyle = withAlpha(sc.tint, op * 0.14);
+    ctx.fillRect(0, 0, width, height);
+  }
+  ctx.fillStyle = `rgba(0,0,0,${op})`;
+  for (let y = 0; y < height; y += step) {
+    ctx.fillRect(0, y, width, 1);
+  }
+  // Subtle phosphor curvature bevel along CRT corners
+  const edge = ctx.createRadialGradient(width / 2, height / 2, width * 0.36, width / 2, height / 2, width * 0.68);
+  edge.addColorStop(0, 'rgba(0,0,0,0)');
+  edge.addColorStop(0.82, 'rgba(0,0,0,0.18)');
+  edge.addColorStop(1, 'rgba(0,0,0,0.72)');
+  ctx.fillStyle = edge;
+  ctx.fillRect(0, 0, width, height);
+
+  const glitch = sc.glitch ?? 0;
+  if (glitch > 0) {
+    const tick = Math.floor(atMs / 80);
+    const barY = ((atMs * 0.09) % (height + 36)) - 18;
+    ctx.fillStyle = `rgba(255,255,255,${glitch * 0.11})`;
+    ctx.fillRect(0, barY, width, 9);
+    if (random(313, tick) < glitch * 0.6) {
+      const gy = Math.floor(random(701, tick) * height);
+      const gh = 2 + Math.floor(random(709, tick) * 12);
+      ctx.fillStyle = `rgba(56,248,180,${glitch * 0.24})`;
+      ctx.fillRect(0, gy, width, gh);
+      ctx.fillStyle = `rgba(244,63,94,${glitch * 0.2})`;
+      ctx.fillRect(5, gy + 1.5, width, Math.max(1.5, gh - 2));
+      // Tiny horizontal static ticks
+      ctx.fillStyle = `rgba(255,255,255,${glitch * 0.35})`;
+      for (let k = 0; k < 4; k += 1) {
+        const sx = Math.floor(random(811 + k, tick) * width);
+        const sw = 12 + Math.floor(random(821 + k, tick) * 48);
+        ctx.fillRect(sx, gy + (k % Math.max(1, gh)), sw, 1);
+      }
+    }
+  }
+  ctx.restore();
+}
+
 function drawStage(ctx: CanvasRenderingContext2D, sx: number, sy: number, snapping: number, a: OpeningAnimatic, images: AnimaticImages, atMs: number, options: DrawOptions): void {
   const t = Math.max(0, atMs), c = a.camera, reduced = options.reducedMotion === true;
   const cameraTime = reduced ? 0 : t;
@@ -1025,6 +1486,7 @@ function drawStage(ctx: CanvasRenderingContext2D, sx: number, sy: number, snappi
   const cameraStatic = !animaticCameraMoves(a) && (c?.zoom ?? 1) === 1 && !(c?.rotation);
   ctx.save(); try { ctx.setTransform(sx, 0, 0, sy, 0, 0); ctx.clearRect(0, 0, a.width, a.height);
   ctx.fillStyle = a.background ?? '#000000'; ctx.fillRect(0, 0, a.width, a.height);
+  if (a.ground) drawGroundPlane(ctx, a.width, a.height, a.ground, reduced ? 0 : t);
   const transition = a.transition;
   const reveal = reduced ? 1 : transition?.durationMs
     ? (snapping > 0 ? Math.max(0.28, Math.min(1, (t + 48) / transition.durationMs)) : Math.min(1, t / transition.durationMs))
@@ -1041,16 +1503,31 @@ function drawStage(ctx: CanvasRenderingContext2D, sx: number, sy: number, snappi
     const at = reduced ? l.startMs ?? 0 : t, sample = (property: keyof NonNullable<AnimaticLayer['keys']>, fallback: number) => sampleAnimaticTrack(l.keys?.[property], at, fallback);
     // 카메라가 움직이는 샷에서는 배경도 카메라를 따른다(격자 칸에 맞춘 cx·cy) — 예전에는 배경만 (0,0)에 박혀 줌·팬·시차가 사라지고 인물만 움직였다.
     const lockGridBg = snapping > 0 && cameraStatic && l.role === 'background' && l.kind === 'image' && l.width >= a.width && l.height >= a.height;
+    const layerOpacity = sampleAnimaticTrack(l.keys?.opacity, t, l.opacity ?? 1);
     ctx.save(); try {
     if (l.space !== 'screen' && !lockGridBg) { const p = l.parallax ?? 1; ctx.translate(a.width / 2, a.height / 2); ctx.rotate(-radians(rotation * p)); ctx.scale(zoom ** p, zoom ** p); ctx.translate(-(a.width / 2 + (cx - a.width / 2) * p), -(a.height / 2 + (cy - a.height / 2) * p)); }
+    const hasClip = !!l.clip && traceClipPath(ctx, l.clip);
+    if (hasClip) {
+      ctx.save();
+      ctx.clip();
+    }
+    try {
     const rawX = lockGridBg ? 0 : sample('x', l.x);
     const rawY = lockGridBg ? 0 : sample('y', l.y);
     const effectiveX = l.kind === 'text' && l.typography?.align === 'center' && l.anchorX === undefined && rawX >= a.width * 0.35 && rawX + l.width > a.width
       ? Math.max(0, (a.width - l.width) / 2)
       : rawX;
-    ctx.translate(snap(effectiveX), snap(rawY)); ctx.rotate(radians(lockGridBg ? 0 : sample('rotation', l.rotation ?? 0))); ctx.scale(lockGridBg ? 1 : sample('scaleX', l.scaleX ?? 1), lockGridBg ? 1 : sample('scaleY', l.scaleY ?? 1));
+    let boilDx = 0, boilDy = 0, boilRot = 0;
+    if (!reduced && l.boil) {
+      const bFps = l.boil.fps ?? 8, bPx = l.boil.px ?? 1.4, bSeed = l.boil.seed ?? 41;
+      const bTick = Math.floor(at * bFps / 1000);
+      boilDx = (random(bSeed, bTick * 3) - 0.5) * 2 * bPx;
+      boilDy = (random(bSeed, bTick * 3 + 1) - 0.5) * 2 * bPx;
+      boilRot = (random(bSeed, bTick * 3 + 2) - 0.5) * 0.9;
+    }
+    ctx.translate(snap(effectiveX + boilDx), snap(rawY + boilDy)); ctx.rotate(radians((lockGridBg ? 0 : sample('rotation', l.rotation ?? 0)) + boilRot)); ctx.scale(lockGridBg ? 1 : sample('scaleX', l.scaleX ?? 1), lockGridBg ? 1 : sample('scaleY', l.scaleY ?? 1));
     ctx.translate(-l.width * (lockGridBg ? 0 : (l.anchorX ?? 0)), -l.height * (lockGridBg ? 0 : (l.anchorY ?? 0)));
-    ctx.globalAlpha *= sampleAnimaticTrack(l.keys?.opacity, t, l.opacity ?? 1); ctx.globalCompositeOperation = l.blend ?? 'source-over'; ctx.fillStyle = l.color ?? '#ffffff'; ctx.strokeStyle = l.color ?? '#ffffff';
+    ctx.globalAlpha *= layerOpacity; ctx.globalCompositeOperation = l.blend ?? 'source-over'; ctx.fillStyle = l.color ?? '#ffffff'; ctx.strokeStyle = l.color ?? '#ffffff';
     if (l.kind === 'image') {
       const smooth = snapping > 0 ? false : (l.sampling ? l.sampling === 'linear' : !l.sheet);
       ctx.imageSmoothingEnabled = smooth;
@@ -1067,6 +1544,16 @@ function drawStage(ctx: CanvasRenderingContext2D, sx: number, sy: number, snappi
       if (crop && (crop.x + crop.width > image.naturalWidth || crop.y + crop.height > image.naturalHeight)) throw Error(`그림 ${l.resourceId}의 crop/프레임이 원본 경계를 넘습니다.`);
       // tint: recolour the opaque pixels in a scratch canvas (alpha kept), then draw that instead of the source.
       const tinted = l.tint ? tintedSource(l.resourceId!, crop ? drawSource : image, source, l.tint) : null;
+      if (l.outline && l.outline.width > 0) {
+        const sticker = tintedSource(`${l.id}:outline`, crop ? drawSource : image, source, { color: l.outline.color, amount: 1 });
+        if (sticker) {
+          const ow = l.outline.width;
+          const dirs = [[-1, 0], [1, 0], [0, -1], [0, 1], [-0.72, -0.72], [0.72, -0.72], [-0.72, 0.72], [0.72, 0.72]];
+          for (const [dx, dy] of dirs) {
+            ctx.drawImage(sticker, 0, 0, source.width, source.height, dx * ow, dy * ow, snapSize(l.width), snapSize(l.height));
+          }
+        }
+      }
       if (tinted) ctx.drawImage(tinted, 0, 0, source.width, source.height, 0, 0, snapSize(l.width), snapSize(l.height));
       else if (crop) ctx.drawImage(drawSource, crop.x, crop.y, crop.width, crop.height, 0, 0, snapSize(l.width), snapSize(l.height));
       else {
@@ -1080,12 +1567,45 @@ function drawStage(ctx: CanvasRenderingContext2D, sx: number, sy: number, snappi
     else if (l.kind === 'shaft') drawShaft(ctx, l, reduced ? (l.startMs ?? 0) : t, reduced, snapping);
     else if (l.kind === 'glow') { if (snapping > 0) drawGlowPixel(ctx, l, reduced ? (l.startMs ?? 0) : t, snapping); else drawGlow(ctx, l, reduced ? (l.startMs ?? 0) : t); }
     else if (l.kind === 'emote') drawEmote(ctx, l, t, snapping);
+    else if (l.kind === 'path') drawPathLayer(ctx, l, at);
     else if (l.shape === 'ellipse') { ctx.beginPath(); ctx.ellipse(snapSize(l.width) / 2, snapSize(l.height) / 2, snapSize(l.width) / 2, snapSize(l.height) / 2, 0, 0, Math.PI * 2); ctx.fill(); }
+    else if (l.shape === 'ring') {
+      ctx.lineWidth = l.outline?.width ?? Math.max(1.5, Math.min(l.width, l.height) * 0.04);
+      ctx.beginPath(); ctx.ellipse(snapSize(l.width) / 2, snapSize(l.height) / 2, Math.max(1, snapSize(l.width) / 2 - ctx.lineWidth / 2), Math.max(1, snapSize(l.height) / 2 - ctx.lineWidth / 2), 0, 0, Math.PI * 2); ctx.stroke();
+    }
+    else if (l.shape === 'diamond') {
+      const w = snapSize(l.width), h = snapSize(l.height);
+      ctx.beginPath(); ctx.moveTo(w / 2, 0); ctx.lineTo(w, h / 2); ctx.lineTo(w / 2, h); ctx.lineTo(0, h / 2); ctx.closePath();
+      ctx.fill();
+      if (l.outline && l.outline.width > 0) { ctx.strokeStyle = l.outline.color; ctx.lineWidth = l.outline.width; ctx.stroke(); }
+    }
     else if (l.shape === 'line') { ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(snapSize(l.width), snapSize(l.height)); ctx.stroke(); }
-    else ctx.fillRect(0, 0, snapSize(l.width), snapSize(l.height));
+    else {
+      if (l.outline && l.outline.width > 0) {
+        ctx.save(); ctx.strokeStyle = l.outline.color; ctx.lineWidth = l.outline.width * 2; ctx.strokeRect(0, 0, snapSize(l.width), snapSize(l.height)); ctx.restore();
+      }
+      ctx.fillRect(0, 0, snapSize(l.width), snapSize(l.height));
+    }
+    } finally { if (hasClip) ctx.restore(); }
+    if (hasClip && l.clip?.borderColor && (l.clip.borderWidth ?? 0) > 0 && traceClipPath(ctx, l.clip)) {
+      ctx.globalAlpha *= layerOpacity;
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.strokeStyle = l.clip.borderColor;
+      ctx.lineWidth = l.clip.borderWidth!;
+      ctx.lineJoin = 'miter';
+      ctx.stroke();
+    }
     } finally { ctx.restore(); }
   }
   } finally { ctx.restore(); }
+  if (a.paper) drawPaperOverlay(ctx, a.width, a.height, a.paper);
+  if (a.vignette && (a.vignette.strength ?? 0) > 0) {
+    drawVignette(ctx, a.width, a.height, a.vignette.strength ?? 0.45, a.vignette.color ?? '#000000');
+  }
+  if (!reduced && a.grain && (a.grain.strength ?? 0) > 0) {
+    drawGrain(ctx, a.width, a.height, a.grain.strength ?? 0.08, a.grain.seed ?? 13, t);
+  }
+  if (a.scanlines) drawScanlinesOverlay(ctx, a.width, a.height, a.scanlines, reduced ? 0 : t);
   // Dither is an ordered dissolve, not a cross-fade: the stage background covers the cells that have
   // not been revealed yet, so this exposes the incoming shot over the background exactly like fade/wipe.
   if (!reduced && (transition?.kind === 'dither' || (snapping > 0 && transition?.kind === 'fade')) && reveal < 1) {
