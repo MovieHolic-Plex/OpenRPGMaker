@@ -15,7 +15,7 @@ test("edit mode restores existing chrome, removes the bottom bar, and exposes sc
     "menu-project",
     "toolbar-save",
     "toolbar-database",
-    "topbar-assistant",
+    "canvas-command-open-assistant",
     "topbar-test-play",
   ]) {
     await expect(page.getByTestId(testId)).toBeVisible();

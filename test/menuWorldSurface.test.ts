@@ -143,7 +143,9 @@ describe("에디터 헤더 복구", () => {
     renderTopbar(topbar);
 
     const surface = fakeElement(topbar);
+    // 방향 C(2026-11-30): 상품 점은 DOM 에만 남고(aria-hidden) 왼쪽 끝은 왼쪽 열 접기 단추다.
     expect(findByTestId(surface, "editor-product-brand")).not.toBeNull();
+    expect(findByTestId(surface, "topbar-sidebar-toggle")).not.toBeNull();
     for (const testId of [
       "menu-project",
       // 맵 메뉴는 2026-08-26 에, 게임 메뉴·클래식 툴바 행·작업 칩은 2026-09-03 에 사라졌다 —

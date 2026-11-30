@@ -1,0 +1,173 @@
+/** @vitest-environment happy-dom */
+// 방향 C 아래 한 줄 바(canvasCommandBar) · 진행 줄(canvasLiveLine) · 꽂힌 선택 막대의 「선택한 W×H」 조각.
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+const boot = vi.hoisted(() => ({
+  sendAiBootIntent: vi.fn((_text: string) => true),
+  setPendingAiBootIntent: vi.fn(),
+  openAiAssistantPanel: vi.fn(),
+}));
+
+vi.mock("@/editor/aiBootIntent", () => ({
+  sendAiBootIntent: boot.sendAiBootIntent,
+  setPendingAiBootIntent: boot.setPendingAiBootIntent,
+}));
+vi.mock("@/editor/aiAssistantBridge", () => ({ openAiAssistantPanel: boot.openAiAssistantPanel }));
+
+import { commandBarSelectionSlot, mountCanvasCommandBar, sendCommandBarText } from "@/editor/panels/canvasCommandBar";
+import { liveLineText, mountCanvasLiveLine } from "@/editor/panels/canvasLiveLine";
+import { dispatchRegionTaskStatus } from "@/editor/regionTask/regionTaskStatus";
+import { renderSelectionActionChips } from "@/editor/selectionActionChips";
+import { createBlankProject } from "@/project/defaults";
+import { store } from "@/project/store";
+import { editorState } from "@/editor/editorState";
+import type { Presence } from "@/editor/panels/aiPresence";
+
+function q<T extends Element = HTMLElement>(root: ParentNode, id: string): T | null {
+  return root.querySelector<T>(`[data-testid="${id}"]`);
+}
+
+describe("아래 한 줄 바", () => {
+  let canvasArea: HTMLElement;
+  let dispose: (() => void) | null = null;
+
+  beforeEach(() => {
+    boot.sendAiBootIntent.mockClear();
+    boot.sendAiBootIntent.mockImplementation(() => true);
+    boot.setPendingAiBootIntent.mockClear();
+    boot.openAiAssistantPanel.mockClear();
+    const project = createBlankProject();
+    store.replaceProject(project);
+    canvasArea = document.createElement("div");
+    document.body.replaceChildren(canvasArea);
+  });
+
+  afterEach(() => {
+    dispose?.();
+    dispose = null;
+  });
+
+  function mount(): HTMLElement {
+    const tools = document.createElement("div");
+    tools.className = "canvas-toolbar";
+    tools.dataset.testid = "editor-zoom-controls";
+    const live = document.createElement("div");
+    const bar = mountCanvasCommandBar(canvasArea, tools, live);
+    dispose = bar.dispose;
+    return bar.root;
+  }
+
+  it("도구 칸 · 나눔선 · ✦ 입력 · 선택 자리 순서로 캔버스에 단다", () => {
+    // Break: 도구 알약이 다시 위 가운데에 따로 뜨고 입력이 조수 도크에만 있다.
+    const root = mount();
+    expect(root.parentElement).toBe(canvasArea);
+    expect([...root.children].map((child) => (child as HTMLElement).dataset.testid ?? child.className)).toEqual([
+      "editor-zoom-controls",
+      "canvas-command-divider",
+      "canvas-command-composer",
+      "canvas-command-selection-slot",
+    ]);
+    expect(q(root, "canvas-command-open-assistant")).not.toBeNull();
+    expect(commandBarSelectionSlot()).toBe(q(root, "canvas-command-selection-slot"));
+  });
+
+  it("Enter 는 적은 한 줄을 지금 대화로 보내고 칸을 비운다 — 빈 칸은 보내지 않는다", () => {
+    // Break: 아래 바에 적은 지시가 아무 데도 가지 않는다.
+    const root = mount();
+    const input = q<HTMLTextAreaElement>(root, "canvas-command-input")!;
+    const send = q<HTMLButtonElement>(root, "canvas-command-send")!;
+    expect(send.disabled).toBe(true);
+    input.value = "연못 만들어줘";
+    input.dispatchEvent(new Event("input"));
+    expect(send.disabled).toBe(false);
+    input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+    expect(boot.sendAiBootIntent).toHaveBeenCalledWith("연못 만들어줘");
+    expect(input.value).toBe("");
+    expect(sendCommandBarText("   ")).toBe(false);
+  });
+
+  it("대화 도크가 아직 없으면 예약하고 연다", () => {
+    boot.sendAiBootIntent.mockImplementation(() => false);
+    expect(sendCommandBarText("길 넓혀줘")).toBe(true);
+    expect(boot.setPendingAiBootIntent).toHaveBeenCalledWith("길 넓혀줘", { autoSend: true });
+    expect(boot.openAiAssistantPanel).toHaveBeenCalledTimes(1);
+  });
+
+  it("✦ 단추는 조수 대화를 연다", () => {
+    const root = mount();
+    q(root, "canvas-command-open-assistant")!.click();
+    expect(boot.openAiAssistantPanel).toHaveBeenCalledTimes(1);
+  });
+
+  it("선택 막대가 자리에 꽂히면 바가 초점 고리를 두르고 기본 입력을 접는다", async () => {
+    // Break: 영역을 끌어도 바가 그대로라 입력이 두 개 보인다.
+    const root = mount();
+    const slot = commandBarSelectionSlot()!;
+    const docked = document.createElement("div");
+    slot.append(docked);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(root.classList.contains("has-selection")).toBe(true);
+    expect(q(root, "canvas-command-composer")!.hidden).toBe(true);
+    docked.remove();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(root.classList.contains("has-selection")).toBe(false);
+    expect(q(root, "canvas-command-composer")!.hidden).toBe(false);
+  });
+
+  it("치우면 자리도 비운다", () => {
+    mount();
+    dispose?.();
+    dispose = null;
+    expect(commandBarSelectionSlot()).toBeNull();
+  });
+});
+
+describe("선택 막대의 「선택한 W×H」 조각", () => {
+  it("크기를 말하고, 누르면 빠른 동작 줄을 펼친다(기능은 그대로 막대 안에 있다)", () => {
+    // Break: 꽂힌 막대에서 복사·지우기·NPC 빠른 동작에 닿을 길이 사라진다.
+    const project = createBlankProject();
+    store.replaceProject(project);
+    const bar = renderSelectionActionChips({ mapId: project.startMapId, x: 2, y: 2, width: 4, height: 3 }, vi.fn());
+    document.body.append(bar);
+    const chip = q<HTMLButtonElement>(bar, "selection-chip-size")!;
+    expect(chip.textContent).toContain("선택한 4×3");
+    expect(chip.getAttribute("aria-expanded")).toBe("false");
+    chip.click();
+    expect(bar.classList.contains("is-actions-open")).toBe(true);
+    expect(chip.getAttribute("aria-expanded")).toBe("true");
+    expect(q(bar, "selection-context-row")).not.toBeNull();
+    chip.click();
+    expect(bar.classList.contains("is-actions-open")).toBe(false);
+  });
+});
+
+describe("진행 줄", () => {
+  const presence = (over: Partial<Presence>): Presence => ({
+    id: "p1", source: "region", name: "영역 작업", readsOnly: false, no: 1, tone: 0, state: "working",
+    mapId: null, mapName: "실바나 마을", task: "", action: "집 짓는 중", steps: 3, startedAt: undefined, recent: [], ...over,
+  } as Presence);
+
+  it("첫 일은 「동작 · 맵 · N단계」, 다른 일은 맵 이름만", () => {
+    expect(liveLineText(presence({}), true)).toBe("집 짓는 중 · 실바나 마을 · 3단계");
+    expect(liveLineText(presence({ mapName: "별모래 신전" }), false)).toBe("별모래 신전");
+  });
+
+  it("일이 없으면 숨고, 영역 작업이 돌면 그 일과 멈춤을 보인다", async () => {
+    // Break: 조수가 일하는 동안 화면 어디에도 진행이 보이지 않는다(왼쪽 위 카드·팀 날개를 걷은 뒤).
+    const project = createBlankProject();
+    store.replaceProject(project);
+    editorState.set({ currentMapId: project.startMapId });
+    const host = document.createElement("div");
+    document.body.replaceChildren(host);
+    const off = mountCanvasLiveLine(host);
+    const root = q(host, "canvas-live-line")!;
+    expect(root.hidden).toBe(true);
+    dispatchRegionTaskStatus({ mapId: project.startMapId, region: { x: 1, y: 1, width: 3, height: 3 }, running: true, runId: 4242 });
+    await vi.waitFor(() => expect(root.hidden).toBe(false));
+    expect(host.querySelectorAll('[data-testid="canvas-live-item"]').length).toBe(1);
+    expect(q(host, "canvas-live-stop")!.hidden).toBe(false);
+    dispatchRegionTaskStatus({ mapId: project.startMapId, region: { x: 1, y: 1, width: 3, height: 3 }, running: false, runId: 4242 });
+    await vi.waitFor(() => expect(root.hidden).toBe(true));
+    off();
+  });
+});

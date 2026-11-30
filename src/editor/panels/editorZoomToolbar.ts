@@ -10,7 +10,7 @@ import { toast } from "@/util/toast";
 import { openWalkEncounterList } from "@/editor/panels/walkEncounterModal";
 import { locationLayerState, toggleLocationLayer } from "@/editor/mapLocationLayerState";
 import { mapBackgroundPreviewEnabled, toggleMapBackgroundPreview } from "@/editor/mapBackgroundPreviewState";
-import { renderCanvasToolPill, stepEditorZoom } from "@/editor/panels/canvasToolPill";
+import { renderCanvasToolPill, renderCanvasZoomPill, stepEditorZoom } from "@/editor/panels/canvasToolPill";
 
 let mapScreenshotRequestSeq = 0;
 
@@ -43,6 +43,15 @@ export { stepEditorZoom };
  */
 export function renderCanvasToolbar(container: HTMLElement): void {
   renderCanvasToolPill(container);
+  if (zoomPillHost?.isConnected) renderCanvasZoomPill(zoomPillHost);
+}
+
+let zoomPillHost: HTMLElement | null = null;
+
+/** 배율은 오른쪽 아래 따로 떠 있는 알약이다(방향 C) — 편집기가 그 자리를 알려 준다. 도구 알약이 다시 그려질 때 같이 맞춘다. */
+export function setCanvasZoomPillHost(host: HTMLElement | null): void {
+  zoomPillHost = host;
+  if (host) renderCanvasZoomPill(host);
 }
 
 /**
