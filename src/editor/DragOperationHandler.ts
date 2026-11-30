@@ -75,6 +75,8 @@ export type DragOperationHandlerDeps = {
   readonly setPaintState: (state: { readonly isPainting?: boolean; readonly lastPaintKey?: string }) => void;
   /** 기물 끌기 미리보기 자리(칸). null 이면 미리보기를 거둔다. */
   readonly previewStructureMove?: (offset: { readonly dx: number; readonly dy: number } | null) => void;
+  /** 선택 도구로 영역 드래그를 마쳤을 때(입력창 초점을 주기 위해). */
+  readonly onRegionSelectionCommitted?: () => void;
 };
 
 export class DragOperationHandler {
@@ -219,7 +221,10 @@ export class DragOperationHandler {
     const point = this.deps.pointerToTile(ptr);
     if (operation.kind === "select") {
       this.updateSelectionDrag(operation, point);
-      if (editorState.get().tool !== "wfc") requestAiSelectionContext(editorState.get().selection);
+      if (editorState.get().tool !== "wfc") {
+        requestAiSelectionContext(editorState.get().selection);
+        this.deps.onRegionSelectionCommitted?.();
+      }
     } else if (operation.kind === "eventMove") {
       this.commitEventMoveDrag(operation, point);
     } else if (operation.kind === "structureMove") {

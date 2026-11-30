@@ -93,7 +93,7 @@ v2 는 같은 실행기 위에서 역할을 나눈다.
 4. **쓰기 요청·직행 턴은 부를 때마다 읽는다** — `turn.writeRequest()`·`direct()` 가 선언 뒤 바뀐다(질문 선언이면 «아무것도 안 바뀜» 재촉이 없다).
 5. **검토자의 소리만 문구(6.11)** 는 선언의 `scope audio` 를 읽는다.
 
-아직 남은 낱말 표(이 선언을 읽지 않고 요청 글을 본다 — 다음 PR 에서 지운다): `request/scope.ts` `audio.ts` `combat.ts` `place.ts` `genre.ts` `asks.ts` 의 단어 상수, `toolGroups.ts` 묶음의 `words`, `topics.ts TOPIC_WORDS`, `text.ts maskNames`, 시스템 지시문의 카드 낱말(`INTERIOR_WORDS`·`MONSTER_WORDS`·`CHOICE_SCENE_WORDS`·`WORLD_MAP_WORDS`), 선택 영역 턴의 `regionIntentTools`, 요청 뼈대(`loop/requestSkeleton.ts`).
+아직 남은 낱말 표(이 선언을 읽지 않고 요청 글을 본다 — 다음 PR 에서 지운다): `request/scope.ts` `audio.ts` `combat.ts` `place.ts` `genre.ts` `asks.ts` 의 단어 상수, `toolGroups.ts` 묶음의 `words`, `topics.ts TOPIC_WORDS`, `text.ts maskNames`,  요청 뼈대(`loop/requestSkeleton.ts`).
 
 증거(모델 없음): 시험 aiV2TurnDeclaration 계약 — 선언 없음 → edit 기본, 선언별 범위·도구 묶음·카드, 빈 프로젝트 → 장소 짓기, continue → 할 일 되살림.
 
@@ -112,7 +112,8 @@ v2 는 같은 실행기 위에서 역할을 나눈다.
 - **주제**(`request/topics.ts` `TOPIC_WORDS` + 전투 판정, 31개): 게임 카드(`prompt/gameCard.ts` `GAME_LINES`)의 줄마다 주제 표지가 붙었다 — `core`(늘) · `items` · `equipment` · `battle` · `gates` · `weather` · `snow` · `forest` … 작은 일과 장소 하나에는 `core` 와 걸린 주제의 줄만 싣는다. 「Fallen-Star-style jobs」 머리줄은 그 아래 줄이 하나라도 실릴 때만 붙는다.
 - **작은 일은 빈 프로젝트에서도 작은 일이다.** 전에는 빈 프로젝트의 모든 요청이 장소 카드 전부를 받았다. 이제 시킨 일이 분명하면(`…세워 줘`·`옮겨 줘`) 작은 일이고, 시킨 일 없이 묘사만 온 글(「폐업 직전 태엽 장난감 가게」 — `scope.bareDescription`)과 빈 프로젝트의 「계속」만 첫 장소를 짓는 시작으로 본다.
 - **필요할 때 싣는 것**: `write_blueprint` `build_blueprint_path` `make_place` `edit_place` `review_layout` 와 오프닝 도구는(`set_project_settings` 는 제목을 말한 요청에만 싣는다 — 아래 「작은 일의 처음 싣는 도구」) 작은 일에 처음부터 싣지 않는다. 이름은 `load_tools` 설명에 뜨고, 이름으로 부르면 그 자리에서 실린다(있는 도구는 그대로다 — 싣는 때만 바뀌었다). 엔딩·전투·상자·이어 주기처럼 요청이 주제를 말하면 그 도구(`define_ending`·`upsert_troop`·`place_chest`·`create_transfer_pair`…)는 처음부터 실린다.
-- **실내 칩셋 목록**(약 1.6만 자)은 실내 방을 짓거나 고치는 요청에만 실린다. 작은 일에는 싣지 않는다(「상점 주인」의 「상점」은 방을 짓는 말이 아니다).
+- **실내 칩셋 목록**(약 1.6만 자)은 지금 맵(없으면 시작 맵)이 손 도트 실내일 때만 지시문에 실린다(2026-11-30, 하네스 걷기 §10 3번 — 전에는 `INTERIOR_WORDS` 실내 낱말로 실었다). 그 밖에는 모델이 `read_specs{names:["interior"]}` 로 읽거나, 배치 없이 부른 실내 `make_place` 가 돌려보낼 때 한 번 준다(`verbs/place.ts`). 모델이 읽은 목록의 칩셋(지시문 또는 read_specs)은 `tools/context.ts` `shownCardTileset` 이 기억하고, 다른 칩셋의 마을을 지으면 그 마을의 실내 목록을 마을 결과에 붙인다.
+- **낱말로 싣던 카드는 없다**(2026-11-30, `prompt/systemPrompt.ts conditionalCards`): 몬스터 마을 카드는 지금 맵이 몬스터 칩셋일 때만 싣고, 아니면 `make_place style:"monster"` 첫 호출에 화풍 관문(`styleGate`)이 준다. 두 선택 대화 장면 카드는 연애 계약이 있을 때만 싣고, 아니면 `read_specs{names:["scene"]}`. 월드맵 개념 전체는 월드맵이 있는 프로젝트에만 싣고, 아니면 한 줄(`WORLD_MAP_LINE`)이 `read_specs{names:["world_map"]}` 을 가리킨다. `read_specs` 는 이제 작은 일뿐 아니라 모든 턴에 실린다(전에는 lean 지시문에서만). `MONSTER_WORDS`(세계 고르기용, §10 3.6 남음)를 뺀 `CHOICE_SCENE_WORDS`·`WORLD_MAP_WORDS`·`INTERIOR_WORDS` 는 지웠다.
 - **장소에 문을 내는 말은 장소 짓기가 아니다**(`place.ts` `NOT_THE_PLACE`): 「족장의 긴 집에 뒷문을 하나 만들어 줘」는 고치기다 — 전에는 장소 짓기로 갈려 도구 44개·10만 자가 실렸다.
 - **휑한 야외 채우기**: 「빈 곳에」「빈 눈밭에 나무랑 바위를 놓아 줘」「허전해」「꾸며 줘」(`toolGroups.DRESS_WORDS`)면 `find_empty_ground` · `furnish_outdoor_area` · `list_spatial_designs` · `stamp_object` 와 `DRESS_CARD` 한 줄을 싣는다. `furnish_outdoor_area` 는 게임 도구 묶음과 처음 싣는 목록(`V2_UP_FRONT`)에도 들었다.
 
@@ -1000,6 +1001,13 @@ main 에서도 남쪽으로 이으면 같은 결함이 났다. 목적표 판의 
 
 - **todo 동사**(`loop/todoTools.ts`): `init/start/done/drop/block/append/bind/view`. 항목 = `src/ai/v2/todo/types.ts` `TodoItem`(id·phase·content·status·check·dependsOn·blockedReason·attempts·source model|gate|critic|vqa).
   `check` 는 `TodoCheck`(place·person·talk·battle·link·ending·item·present_evidence·objective·reachable·party_join·none), 판정은 `judge/todoChecks.ts runTodoCheck`(순수, 프로젝트만 읽음).
+- **바란 장치 선언 `check:{kind:"asked", what}`**(2026-11-30, 하네스 걷기 §10 4번): 요청 대조 게임 검사(날씨·흔들림·번쩍·추격 음악·상점·때에 따른 자리·들판·무작위 조우·적·엔딩·상태 이상·치료·연계기·단서 자물쇠·추격자 행동·앞 일 뒤·회상·막 끝·레터박스·오프닝·날마다·추격자/어둠/숨을 곳)는
+  요청 글 낱말이 아니라 모델이 할 일에 적은 `asked` 항목만 읽는다(`todo/types.ts` `TODO_ASKS` · `askedFeatures`, `judge/gameAskedChecks` · `gameStoryChecks` · `storyFlowChecks.flatPerDayPeople` · `requestedFeatures` · `combatChecks`).
+  선언하지 않은 장치는 검사하지 않는다(낱말 판정으로 돌아가지 않는다). `look_change`·`removal`·`random_encounters` 는 허락이다 — 선언 없이 기존 그림을 바꾸거나 이야기 이벤트를 지우거나 조우를 켜면 부작용으로 짚는다(`sideEffectChecks.unaskedChanges`·`combatProblems`).
+  `asked` 항목 자체는 선언으로 통과한다. `request/readers.ts` 의 원문 정규식 22개(`asksWorkingShop` … `requestedFeatureWord`)는 지웠다.
+- **«하나도 안 바뀜» 관문**(`judge/finishGate.ts`): 설정·스토어·질문 낱말(`asksSettingOnly`·`asksStoreOnly`·`asksToBeTold`)로 가르지 않는다. 이 턴이 부른 쓰기 도구(`loop.writeTools`) 중 설정·스토어 밖 도구가 있거나,
+  모델이 할 일에 기계 확인 항목(none·asked 밖)을 적었는데 프로젝트가 그대로면 짚는다. 설정·스토어 도구만 부른 턴은 자동 플레이 검사도 걸지 않는다.
+  `call_tool`(로컬 CLI 목록 고정)·이름 직접 호출로 부른 도구도 실제 이름으로 남는다: v2 사본은 `loop.wrapLate` 로 싸여 있고, 옛(v1) 도구로만 풀린 이름은 실행기 `resolveFallbackTool` 이 `hooks.wrapFallback`(= `wrapLate`)으로 한 번 싸서 싣는다.
   `done` 은 확인을 다시 돌려 ✗ 면 끝내지 않는다(실패 1회). 진행 중은 하나, `block` 은 기대는(dependsOn) 열린 항목도 막힘으로 닫는다.
   `block` 이유가 도구 거절이고 그 거절 글이 아직 안 쓴 다른 동사 이름을 일렀으면 한 번 되돌린다(terra boss-room: edit_place 거절 글의 make_place).
 - **id 묶기**(`loop/refs.ts`, 이름 오인 대책): 실행 시작 때 `indexProject`(맵(이벤트 뺀)·이벤트·아이템·적 그룹 지문)를 `store.baseline` 에 뜨고, 판정마다 기준선 대비 새로 생기거나 바뀐 것(`changed`)을 넘긴다 — `fresh`(기본) 항목은 원래 있던 것으로 ✓ 가 안 난다.
@@ -1133,7 +1141,7 @@ main 에서도 남쪽으로 이으면 같은 결함이 났다. 목적표 판의 
 - 두 선택 대화 장면(`scene.ts`, 동사 `add_scene`): 확정 연애 기획(romance-scene 계약)이 있으면 `author_romance_scene` → 상대 그림을 짝 얼굴 칩으로 바꾸고 상대 줄 앞에만 얼굴(`withSpeakerFaces`, 주인공 줄은 얼굴 지움) → `inspect_romance_scene`.
   현대 무대(일본 도시·학교 칩셋)인데 주인공이 판타지 기본 걷기 그림이면 `upsert_actor` 로 남학생 칩(짝 얼굴 포함)으로 갈아입힌다(외형 프리셋을 쓰는 배우는 그대로).
   계약이 없으면 `place_npc` 한 번(첫 대화 + 선택별 반응·자기 스위치 A/B + 선택별 재대화 쪽)을 세우고 `runSceneTest` 로 두 선택·재대화를 돌린다. 출하 플레이어 확인 `scripts/qa/runtime/v2-romance-scene.scenario.mjs`.
-- 조건 카드: 몬스터 마을 카드는 요청 낱말(포켓몬·몬스터 수집·연구소…)이나 보는 맵이 몬스터 계열일 때, 대화 장면 카드는 연애 계약이 있거나 요청에 대화 장면·선택지·고백 낱말이 있을 때만 싣는다(`src/ai/v2/prompt/systemPrompt.ts conditionalCards`, 각 ≈420자).
+- 조건 카드: 몬스터 마을 카드는 보는 맵이 몬스터 계열일 때(아니면 `make_place style:"monster"` 첫 호출에 화풍 관문이 준다), 대화 장면 카드는 연애 계약이 있을 때만 싣는다 — 요청 낱말로는 싣지 않는다(2026-11-30). 그 밖에는 `read_specs{names:["scene"]}`(`src/ai/v2/prompt/systemPrompt.ts conditionalCards`, 각 ≈420자).
 - 사람 그림: 장르 잠금이 강제 중이면 허용 칩만 고른다. 「몬스터 수집」 꼬리표는 적 낱말로 보지 않는다(Scarloxy 주민 칩이 통째로 빠져 할아버지가 소년 그림이 됐다). 바깥 맵에서는 같은 부름의 사람끼리 바로 옆에 세우지 않는다.
 - 사람(`people.ts` → `place_npc` 두 쪽: 첫 대화 → 자기 스위치 → 다음 대화), 자리 낱말(입구·광장·문 앞)을 걸어 닿고 길을 막지 않는 칸으로.
   바깥 맵 사람은 길(칸 이름표·태그로 판정한 길 칸) 위보다 길가를 고른다(점수 +8).

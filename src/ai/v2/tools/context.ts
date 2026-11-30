@@ -53,7 +53,6 @@ import { linkAtRoadMouths } from "../place/roadMouths";
 import { LINK_SIDES, repairCap, text, see, seenPayload, withImages, recordWrite, nextStep } from "./support";
 import { keepRelaidMapId, renameIdIn } from "../place/keepMapId";
 import { chipsetCatalog, effectiveSpec, interiorTilesetFor } from "../place/interiorCatalog";
-import { INTERIOR_WORDS } from "../request/place";
 import { HAND_INTERIOR_TILESET_ID } from "@/editor/handInterior/builder";
 
 /** createV2Tools 에서 뗀 것 — task · run · localizeNewPlace · requestWorld · freshStart · lean · epoch · specShown …. (makeVerbContext) */
@@ -83,16 +82,21 @@ export function makeVerbContext(env: PiAssistantV2Env, session: V2Session) {
   // 실행기(대화 번호를 주는 env)에서만 막는다 — 모델 없는 시험·덤프 도구는 예전처럼 바로 짓는다.
   // 지시문이 이미 실은 카드(작은 일의 사람 카드)는 준 것으로 센다 — 전에는 «상점 주인 세워 줘» 의 첫 add_people 이 같은 카드를 돌려주느라 한 번을 버렸다.
   const inPrompt = new Set<PlaceSpecKind>(lean ? smallJobCardKinds(env.ctx.project, String(task ?? "")) : []);
+  let readCard: { id: string; epoch: number } | undefined;
   const specShown = (kind: PlaceSpecKind) => !lean || !env.contextEpoch || inPrompt.has(kind) || session.specsShown.get(kind) === epoch();
   const showSpecs = (kinds: readonly PlaceSpecKind[]): string => {
     for (const kind of kinds) session.specsShown.set(kind, epoch());
+    const readId = kinds.includes("interior") ? interiorTilesetFor(env.ctx.project, env.ctx.currentMapId)?.id : undefined;
+    if (readId) readCard = { id: readId, epoch: epoch() };
     return kinds.flatMap((kind) => placeSpecCards(kind, env.ctx.project, env.ctx.currentMapId, String(task ?? ""), String(env.request.projectKey ?? ""))).join("\n\n");
   };
   // 실내 목록 카드: 지시문은 턴을 시작할 때의 맵으로 카드를 고른다(빈 프로젝트면 v5) — 그 턴에 버들항 마을을 지으면 그 문 뒤 집 안은 버들항 표로 검사된다.
   // 모델이 실제로 받은 카드의 칩셋을 적어 두고, 다른 표로 검사될 장소에는 그 표의 카드를 먼저 준다(2026-11-16 r6: 첫 두 장소가 v5 낱말로 세 번 거절됐다).
   const startMap = env.ctx.project.maps[env.ctx.currentMapId ?? env.ctx.project.startMapId];
-  const promptCardTileset = !lean && (INTERIOR_WORDS.test(String(task ?? "")) || startMap?.tilesetId === HAND_INTERIOR_TILESET_ID) ? interiorTilesetFor(env.ctx.project, env.ctx.currentMapId)?.id : undefined;
-  const interiorCardShown = (tilesetId: string): boolean => tilesetId === promptCardTileset || session.interiorCards.get(tilesetId) === epoch();
+  const promptCardTileset = !lean && startMap?.tilesetId === HAND_INTERIOR_TILESET_ID ? interiorTilesetFor(env.ctx.project, env.ctx.currentMapId)?.id : undefined;
+  // 모델이 본 실내 목록의 칩셋 — 지시문이 실은 것, 없으면 이번 대화에 read_specs interior 로 읽은 것(그때의 맵 기준).
+  const shownCardTileset = (): string | undefined => promptCardTileset ?? (readCard?.epoch === epoch() ? readCard.id : undefined);
+  const interiorCardShown = (tilesetId: string): boolean => tilesetId === shownCardTileset() || session.interiorCards.get(tilesetId) === epoch();
   /** 그 칩셋의 목록 카드 글 — 준 것으로 적는다. 방 표가 없는 칩셋이면 undefined. */
   const showInteriorCard = (tilesetId: string): string | undefined => {
     const card = chipsetCatalog(env.ctx.project.tilesets[tilesetId], String(task ?? ""), String(env.request.projectKey ?? ""));
@@ -251,7 +255,8 @@ export function makeVerbContext(env: PiAssistantV2Env, session: V2Session) {
     // 집 안도 짓는 바깥 칩셋(버들항)의 마을을 지었는데 지시문의 실내 카드가 다른 칩셋의 것이면, 이 마을의 문 뒤 집 안이 쓰는 표의 카드를 여기서 준다 —
     // 모델이 첫 실내를 쓰기 전에 닿는다. 지시문에 실내 카드가 없던 턴은 첫 실내 make_place 가 준다(verbs/place.ts).
     const builtTileset = isOutdoor(spec) ? env.ctx.project.tilesets[env.ctx.project.maps[result.mapIds[0] ?? ""]?.tilesetId ?? ""] : undefined;
-    const houseCard = builtTileset && promptCardTileset && builtTileset.id !== promptCardTileset && effectiveSpec(builtTileset)?.looks && !interiorCardShown(builtTileset.id) ? showInteriorCard(builtTileset.id) : undefined;
+    const shown = shownCardTileset();
+    const houseCard = builtTileset && shown && builtTileset.id !== shown && effectiveSpec(builtTileset)?.looks && !interiorCardShown(builtTileset.id) ? showInteriorCard(builtTileset.id) : undefined;
     const done = withImages({ ok: true, mapIds: result.mapIds, summary: result.summary, warnings: result.warnings, missingArt: result.missingArt, ...seenPayload(seenNow), ...(zones.length ? { zones } : {}), round: rounds, next: nextStep(seenNow, rounds, designedFloor ? "dungeon" : (spec.zones ?? []).some((z) => !!z.design), repairCap(spec), result.mapIds.some((id) => hasRoomKit(env.ctx.project, id))) }, seenNow);
     if (houseCard) done.content.splice(1, 0, { type: "text", text: `Interiors behind this place's doors are checked against chipset ${builtTileset!.id}, not the [Interior catalog] card in your instructions — that card's floor, wall and piece ids are rejected here. Write every spec.layout for these houses with the ids of this card:\n${houseCard}` });
     return done;

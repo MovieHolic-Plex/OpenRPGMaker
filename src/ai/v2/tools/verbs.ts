@@ -125,7 +125,7 @@ export function createV2Tools(env: PiAssistantV2Env, session: V2Session): PiTool
       return settleSeedStart(await settleFought(tool.name, params, withBgm));
     },
   });
-  // 동사는 이 턴의 선언과 상관없이 다 짓는다 — 선언(todo init 의 turn)은 첫 호출에 오고 도구는 턴 시작에 한 번 지어진다.
+  // 동사는 이 턴의 선언과 상관없이 다 짓는다 — 선언(declare_turn)은 첫 호출에 오고 도구는 턴 시작에 한 번 지어진다.
   // 무엇을 처음부터 싣고 무엇을 필요할 때 싣는지는 노출 단계(toolExposure.ts)와 선언 뒤 싣기(turn/declare.ts)가 정한다(하네스 걷기 §10 1번).
   const verbs = [writeBlueprint, readSpecs, ...(requestWorld() ? [buildWorld] : []), buildBlueprintPathVerb, makePlace, ...(makeGameOn() ? [makeGame] : []), editPlace, reviewLayout, findPiecesVerb, moveObject, dressRoomVerb, addPeople, addEvent, addScene, addBossEncounter, addEndingScene, authorPuzzleChain, sealLockedRoomVerb, setObjectiveVerb, drawObjectVerb, generateArtVerb, placeObject, inspect, roomPartsVerb, createDungeonPartsVerb(env, () => session.places.values(), session.nonce), restoreEvent, ...(helpersOn() ? [askHelpers] : []), askUser]
     .map((tool) => guard(flattenWrapperTool(tool)));

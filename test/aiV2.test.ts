@@ -778,7 +778,7 @@ describe("aiV2CombatChecks", () => {
       map.encounterTable = [{ troopId: "troop_slime", weight: 1 }];
       map.encounterRate = 25;
       expect(combatLines(before, after, WHOLE).some((p) => p.startsWith("[게임 검사 조우]"))).toBe(true);
-      expect(combatLines(before, after, `${WHOLE} 숲에서는 랜덤으로 몬스터가 나와.`).some((p) => p.startsWith("[게임 검사 조우]"))).toBe(false);
+      expect(combatLines(before, after, `${WHOLE} 숲에서는 랜덤으로 몬스터가 나와.`, new Set(["random_encounters"] as const)).some((p) => p.startsWith("[게임 검사 조우]"))).toBe(false);
     });
 
     it("leaves small non-combat edits alone", () => {
