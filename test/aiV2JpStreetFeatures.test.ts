@@ -13,8 +13,10 @@ describe("jpKitForFeature", () => {
   it("이름·별칭·비슷한 말은 키트가 아니다", () => {
     for (const word of ["라멘집", "police box", "파출소", "conbini", "bookshop", "convenience store", "상점가", "shop", ""]) expect(jpKitForFeature(word), word).toBeUndefined();
   });
-  it("소품 id 는 키트가 아니다", () => {
-    for (const id of Object.keys(JP_STREET_PROPS)) expect(jpKitForFeature(id), id).toBeUndefined();
+  it("소품 id 는 키트가 아니다 — 키트 꼬리와 같은 clinic · mansion 은 거리에서 소품으로 읽고 카드 꼬리 줄에 없다", () => {
+    const shared = ["clinic", "mansion"];
+    for (const id of Object.keys(JP_STREET_PROPS).filter((k) => !shared.includes(k))) expect(jpKitForFeature(id), id).toBeUndefined();
+    for (const id of shared) expect(JP_CITY_PRESETS_CARD, id).not.toMatch(new RegExp(`street features shop kit tails: [^\\n]*\\b${id}\\b`, "u"));
   });
   it("카드는 id 를 싣는다 — 낱말 짝(자판기/vending) 대신", () => {
     expect(JP_CITY_CARD).toContain("features = exact ids");

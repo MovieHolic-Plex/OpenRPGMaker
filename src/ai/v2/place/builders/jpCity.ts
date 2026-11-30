@@ -57,7 +57,8 @@ interface PlanView { ids: string[]; parks: number }
 
 /** 새 건물 가족에서 줄에 세울 수 있는 키트(신사 본전·역사 정면·초대형은 제 자리 규칙이 따로 있다). */
 const ASKABLE_KITS = NEW_BUILDING_KITS.filter((b) => b.cat !== "sacred" && b.cat !== "landmark" && b.cat !== "xlarge");
-const KIT_TAILS_LINE = ASKABLE_KITS.map((b) => b.id.slice("jp-bldg-f-".length)).join(" ");
+// 소품 id 와 같은 꼬리(clinic · mansion)는 거리에서 소품으로 읽는다(소품 확인이 그 건물을 찾는다) — 카드의 꼬리 줄에서 뺀다.
+const KIT_TAILS_LINE = ASKABLE_KITS.map((b) => b.id.slice("jp-bldg-f-".length)).filter((tail) => !(tail in JP_STREET_PROPS)).join(" ");
 /** 가게 feature → 키트 id: 키트 id 그대로(kit:jp_city/ 앞붙임 허용, 옛 가족 키트도) 또는 새 가족 꼬리(«ramen» → jp-bldg-f-ramen). 이름·별칭으로 찾지 않는다. */
 export function jpKitForFeature(feature: string): string | undefined {
   const w = feature.trim().toLowerCase().replace(/^kit:jp_city\//u, "");
