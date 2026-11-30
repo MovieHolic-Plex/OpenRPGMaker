@@ -6,6 +6,27 @@
 
 <!-- releases -->
 
+## 0.471.0 — 2026-11-30
+
+### 주요 변경
+
+- **assets,modern-city** — restore bold Hangul signs, replace 12 flat legacy buildings in Carbon Medium, and exclude legacy boxes from Korean districts (#5562) (`5ca80c0`)
+- **ai** — 실행별 변경 장부 — 사람 만들기·검사·map_delta 가 이 실행의 변경만 본다 (#5541) (`17d5df4`)
+- **ai** — region run checks from the 2026-11-30 run logs (role fit, fast repair, chase intent, encounters, trace, place_npc) (#5540) (`c7d6fac`)
+- Electron CJS host repo root (import.meta.url) + record run failure reason (#5537) (`84d4462`)
+- **ai** — 새 맵 스레드가 '같은 맵의 조수 작업이 이미 진행 중'으로 0초 만에 버려지던 문제 (#5561) (`d4a1878`)
+
+### 기능
+
+- **assets,modern-city** — restore bold Hangul signs, replace 12 flat legacy buildings in Carbon Medium, and exclude legacy boxes from Korean districts (#5562) (`5ca80c0`)
+
+### 수정
+
+- **ai** — 실행별 변경 장부 — 사람 만들기·검사·map_delta 가 이 실행의 변경만 본다 (#5541) (`17d5df4`)
+- **ai** — region run checks from the 2026-11-30 run logs (role fit, fast repair, chase intent, encounters, trace, place_npc) (#5540) (`c7d6fac`)
+- Electron CJS host repo root (import.meta.url) + record run failure reason (#5537) (`84d4462`)
+- **ai** — 새 맵 스레드가 '같은 맵의 조수 작업이 이미 진행 중'으로 0초 만에 버려지던 문제 (#5561) (`d4a1878`)
+
 ## 0.470.0 — 2026-11-30
 
 ### 주요 변경
