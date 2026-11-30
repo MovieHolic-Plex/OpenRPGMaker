@@ -111,6 +111,8 @@ describe("renderSelectionActionChips — 컨텍스트 우선순위 HUD & 구역 
     expect(bar.querySelector("[data-testid='selection-chip-quick-npc']")).toBeTruthy();
     expect(bar.querySelector("[data-testid='selection-chip-quick-direct']")).toBeTruthy();
     expect(bar.querySelector("[data-testid='selection-chip-quick-encounter']")).toBeTruthy();
+    expect(bar.querySelector(".selection-action-context-btn.is-top")).toBeNull();
+    expect(bar.querySelector(".selection-action-context-btn.is-active")).toBeNull();
     const first = bar.firstElementChild as HTMLElement | null;
     expect(first?.classList.contains("selection-action-drawer-composer") || first?.dataset.testid === "selection-chip-composer").toBe(true);
     focusSelectionActionPrompt(bar);

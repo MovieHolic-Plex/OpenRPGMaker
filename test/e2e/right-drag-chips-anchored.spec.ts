@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
 
-// 우클릭 드래그 → 선택 칩 바가 드래그 놓은 자리 근처에 뜨는지 (우하단 고정 아님) 검증.
+// 우클릭 드래그 → 선택 바가 선택 영역을 가리지 않고 그 옆에 뜨는지 (우하단 고정 아님) 검증.
 // 기존: fixedSelectionChipsPosition → 캔버스 우하단 고정.
-// 변경: anchoredSelectionChipsPosition → 놓은 점(context-menu 처럼) 또는 선택 rect 옆.
+// 변경: anchoredSelectionChipsPosition → 영역 아래(자리 없으면 위·옆), 영역과 겹치지 않음.
 //
 // 이 파일은 한동안 `_verify_` 접두어를 달고 방치돼 있었다 — 우클릭 드래그가 영역 작업 창을
 // 바로 열던 시기에는 창이 칩 바를 가려(창이 열려 있는 동안 오버레이는 숨는다) 여기 단정이
@@ -42,21 +42,27 @@ test("우클릭 드래그 놓은 자리에 선택 칩이 뜬다 (우하단 고�
   const chips = page.getByTestId("selection-action-chips");
   await expect(chips).toBeVisible({ timeout: 5000 });
 
-  // 칩 바 위치: 드래그 놓은 점(캔버스 중앙 근처)에 가까워야 한다.
-  // 기존 우하단 고정이었다면 chips y는 canvas y+height-근처(~하단) 여야 함.
-  // 이제 놓은 점 근처 → chips top 은 드래그 놓은 점(cy) ± 60 이내.
   const chipBox = await chips.boundingBox();
   if (!chipBox) throw new Error("chips bounding box missing");
-  console.log("CANVAS center y=", cy, "height=", box.height);
-  console.log("CHIPS box:", JSON.stringify(chipBox));
-  console.log("DRAG release point:", x1, y1);
-
-  // 핵심 단언: 칩 바의 중앙 y 가 드래그 놓은 점(y1=cy+40) 근처(±80px) 에 있다.
-  // 우하단 고정이었다면 chips y ≈ box.y + box.height - 40 - chipHeight ≈ cy + box.height/2 - 40.
-  // 드래그 놓은 점은 cy+40 이고, 우하단은 cy + box.height/2 - 40 이다 — box.height 가 충분히 크면
-  // 두 값의 차이가 80px 보다 훨씬 크다 (구별 가능).
+  // 드래그로 잡은 영역(타일 스냅 여유 8px)과 바가 겹치지 않는다.
+  const sel = {
+    left: Math.min(x0, x1) - 8,
+    top: Math.min(y0, y1) - 8,
+    right: Math.max(x0, x1) + 8,
+    bottom: Math.max(y0, y1) + 8,
+  };
+  const overlaps =
+    chipBox.x < sel.right &&
+    chipBox.x + chipBox.width > sel.left &&
+    chipBox.y < sel.bottom &&
+    chipBox.y + chipBox.height > sel.top;
+  expect(overlaps).toBe(false);
+  // 우하단 고정이 아니다 — 바는 선택 근처(중앙)에 있다.
   const chipCenterY = chipBox.y + chipBox.height / 2;
-  expect(Math.abs(chipCenterY - y1)).toBeLessThan(120);
+  const canvasBottom = box.y + box.height;
+  expect(Math.abs(chipCenterY - canvasBottom)).toBeGreaterThan(80);
+  // 영역 드래그 안내 토스트는 띄우지 않는다.
+  await expect(page.getByText("영역을 잡았어요")).toHaveCount(0);
 
   // 입력창이 먼저 보이고, 더보기 팝오버 안의 복사 버튼도 확인
   await expect(page.getByTestId("selection-chip-prompt")).toBeVisible();

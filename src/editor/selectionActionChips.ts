@@ -1,5 +1,5 @@
 // 선택 영역 액션 바 — 드래그로 영역을 잡으면 입력창이 먼저 뜨고 초점이 간다.
-//   [✦ 이 영역에 시킬 일…] [보내기]
+//   [✦ 이 영역에 시킬 일] [보내기]
 //   [1 NPC] [2 디렉팅] [3 조우] | [📍 구역 태그] [··· 더보기] [✕]
 // NPC·맵 디렉팅·몹 조우·구역 태그를 누르면 그 서랍만 펼친다.
 // 빈 입력에서 Ctrl+C / Ctrl+V / Del 은 선택 복사·붙여넣기·지우기로 통하고,
@@ -317,7 +317,7 @@ export function renderSelectionActionChips(
       const arch = activeArchetypeInfo(drawerMode);
       return `추가 메모 (선택 · ${arch.memoPlaceholder})`;
     }
-    return `${activeZoneLabel} · AI에게 시킬 일…`;
+    return "이 영역에 시킬 일";
   };
 
   const currentZone = () =>
@@ -588,7 +588,7 @@ export function renderSelectionActionChips(
   const quickButtons = actions.map((action) => {
     const testid = `selection-chip-quick-${action.kind}`;
     const btn = el("button", {
-      class: `selection-action-context-btn${action.rank === 1 ? " is-top" : ""}`,
+      class: "selection-action-context-btn",
       attrs: {
         type: "button",
         title: `${action.title} (${action.reason})`,

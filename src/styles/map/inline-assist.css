@@ -116,12 +116,6 @@
   color: var(--text-1);
 }
 
-.selection-action-context-btn.is-top {
-  background: var(--accent-muted);
-  border-color: color-mix(in srgb, var(--accent) 45%, var(--border-default));
-  color: var(--accent);
-}
-
 .selection-action-context-btn.is-ai-toggle {
   background: transparent;
   border: 1px dashed color-mix(in srgb, var(--accent) 55%, var(--border-default));
