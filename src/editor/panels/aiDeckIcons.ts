@@ -13,7 +13,7 @@ const SVG_NS = "http://www.w3.org/2000/svg";
 
 export const DECK_ICON_NAMES = [
   "plus", "clock", "more", "chevron-down", "chevron-right", "arrow-up", "stop", "check", "spark", "pin",
-  "selection", "x", "undo", "expand", "list", "question", "gear", "export", "book", "compress", "wrench",
+  "selection", "x", "undo", "expand", "list", "question", "gear", "export", "copy", "book", "compress", "wrench",
   "scroll", "eye", "house", "wall", "road", "door", "box", "user", "shop", "flag", "grid", "shield", "map",
   "tree", "link", "search", "memory", "alert", "sidebar", "brush",
 ] as const;
@@ -56,6 +56,7 @@ const SHAPES: Readonly<Record<DeckIconName, readonly Shape[]>> = {
     path("M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"),
   ],
   export: [path("M12 15V4M7 9l5-5 5 5"), path("M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3")],
+  copy: [rect(9, 9, 11, 11, 2), path("M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1")],
   book: [path("M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"), path("M4 19a2 2 0 0 1 2-2h13")],
   compress: [path("M4 14h6v6M20 10h-6V4M14 10l6-6M4 20l6-6")],
   wrench: [path("M14.7 6.3a4 4 0 0 0 5 5L21 10l-3 3-3-3 1.7-1.7zM3 21l8.5-8.5")],

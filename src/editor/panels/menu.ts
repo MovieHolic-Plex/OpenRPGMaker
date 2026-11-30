@@ -515,8 +515,9 @@ function renderSaveButton(): HTMLElement {
     if ((state.kind === "error" && !notPersisted) || blocked) saveFailureEpisode = true;
     else if (state.kind === "saved" || state.kind === "idle" || notPersisted) saveFailureEpisode = false;
     // 저장하지 않는 세션은 실패가 아니다 — 빨간 「저장 실패」 대신 회색 「저장 안 됨 · 이 탭만」.
-    button.dataset.autosaveKind = notPersisted ? "unsaved-session" : state.kind;
-    button.classList.toggle("is-failing", saveFailureEpisode);
+    const nextKind = notPersisted ? "unsaved-session" : state.kind;
+    if (button.dataset.autosaveKind !== nextKind) button.dataset.autosaveKind = nextKind;
+    if (button.classList.contains("is-failing") !== saveFailureEpisode) button.classList.toggle("is-failing", saveFailureEpisode);
     // 방향 C(시안 mock-C): 평소에는 옅은 「저장됨」 한 낱말 — 시각은 올렸을 때(title)만. 예제는 「예제」 한 낱말이고,
     // 이 탭에만 있어 저장되지 않는다는 말은 title · aria-label · 상태 줄(toolbar-save-autosave)이 그대로 한다.
     const demo = notPersisted && !blocked && flagshipDemoIdForLocation() !== null;
@@ -524,13 +525,16 @@ function renderSaveButton(): HTMLElement {
     if (label.textContent !== text) label.textContent = text;
     const quietDetail = demo ? t("예제 · 저장 안 됨") : state.kind === "saved" && !blocked ? autosaveStripText(state) : null;
     const actionLabel = failureDetail !== null ? "저장 실패 상세" : quietDetail ? `${quietDetail} — ${saveLabel}` : saveLabel;
-    button.title = actionLabel;
-    button.setAttribute("aria-label", actionLabel);
-    retry.textContent = blocked ? "복구" : "다시 저장";
-    retry.disabled = !blocked && (state.kind === "pending" || state.kind === "saving");
+    if (button.title !== actionLabel) button.title = actionLabel;
+    if (button.getAttribute("aria-label") !== actionLabel) button.setAttribute("aria-label", actionLabel);
+    const retryText = blocked ? "복구" : "다시 저장";
+    if (retry.textContent !== retryText) retry.textContent = retryText;
+    const retryDisabled = !blocked && (state.kind === "pending" || state.kind === "saving");
+    if (retry.disabled !== retryDisabled) retry.disabled = retryDisabled;
     details.setMessage(failureDetail);
     const retries = state.kind === "error" && !notPersisted && state.retryCount ? ` (${state.retryCount}회)` : "";
-    status.textContent = `${autosaveStatusText(state)}${retries}`;
+    const statusText = `${autosaveStatusText(state)}${retries}`;
+    if (status.textContent !== statusText) status.textContent = statusText;
   };
   paint(store.getAutoSaveState());
   const unsubscribe = store.subscribeAutoSave((state) => {

@@ -83,7 +83,11 @@
   "kr-cinema",
   "kr-mart",
   "kr-elementary",
-  "kr-firestation"
+  "kr-firestation",
+  "kr-guncheong",
+  "kr-nonghyup",
+  "kr-fishmarket",
+  "kr-ferryterm"
  ],
  "wish": {
   "conv": [
@@ -304,7 +308,20 @@
     "kr-gucheong",
     "kr-cinema",
     "kr-elementary",
-    "kr-factory"
+    "kr-factory",
+    "kr-nonghyup",
+    "kr-seedshop",
+    "kr-dabang",
+    "kr-gukbap",
+    "kr-yeogwan",
+    "kr-guncheong",
+    "kr-barber",
+    "kr-fishmarket",
+    "kr-hoehouse",
+    "kr-driedfish",
+    "kr-oceancafe",
+    "kr-ferryterm",
+    "kr-hillhouse"
    ],
    "limit": 4,
    "space": 0,
@@ -495,9 +512,181 @@
     "kr-olive",
     "kr-vet",
     "kr-bookcafe",
-    "kr-firestation"
+    "kr-firestation",
+    "kr-nonghyup",
+    "kr-seedshop",
+    "kr-dabang",
+    "kr-gukbap",
+    "kr-yeogwan",
+    "kr-guncheong",
+    "kr-barber",
+    "kr-fishmarket",
+    "kr-hoehouse",
+    "kr-driedfish",
+    "kr-oceancafe",
+    "kr-ferryterm",
+    "kr-hillhouse"
    ],
    "rowLimit": 4
+  },
+  "eupnae": {
+   "tiers": {
+    "small": 6,
+    "medium": 4,
+    "large": 0.6
+   },
+   "prefer": [
+    "kr-nonghyup",
+    "kr-seedshop",
+    "kr-dabang",
+    "kr-gukbap",
+    "kr-yeogwan",
+    "kr-barber",
+    "kr-guncheong",
+    "kr-terminal",
+    "kr-hardware",
+    "kr-bathhouse",
+    "kr-ricecake",
+    "kr-fruit",
+    "kr-butcher",
+    "kr-pharmacy",
+    "kr-policebox",
+    "kr-post",
+    "kr-gas",
+    "kr-lotto",
+    "kr-laundry",
+    "kr-bunsik",
+    "kr-conv",
+    "kr-sangga3",
+    "conv",
+    "bakery",
+    "shop",
+    "low3"
+   ],
+   "avoid": [
+    "tower10",
+    "tower10b",
+    "kr-tower",
+    "office-wide",
+    "dept",
+    "kr-dept",
+    "hotel",
+    "mid6",
+    "kr-cinema",
+    "kr-officetel",
+    "kr-apt-tower",
+    "kr-apt-corridor",
+    "apt-balcony",
+    "balcony2",
+    "kr-fishmarket",
+    "kr-ferryterm",
+    "kr-oceancafe",
+    "kr-driedfish",
+    "kr-hoehouse",
+    "row",
+    "house"
+   ],
+   "rowLimit": 2
+  },
+  "harbor": {
+   "tiers": {
+    "small": 5,
+    "medium": 4,
+    "large": 1.5,
+    "xlarge": 1
+   },
+   "prefer": [
+    "kr-fishmarket",
+    "kr-hoehouse",
+    "kr-driedfish",
+    "kr-oceancafe",
+    "kr-ferryterm",
+    "kr-market",
+    "kr-bunsik",
+    "kr-chicken",
+    "kr-gukbap",
+    "kr-yeogwan",
+    "kr-bathhouse",
+    "kr-hardware",
+    "kr-conv",
+    "kr-cafe",
+    "kr-sangga3",
+    "kr-laundry",
+    "conv",
+    "cafe",
+    "shop",
+    "low3"
+   ],
+   "avoid": [
+    "school",
+    "kr-elementary",
+    "kr-univ",
+    "kr-apt-tower",
+    "kr-apt-corridor",
+    "apt-balcony",
+    "balcony2",
+    "kr-seedshop",
+    "kr-nonghyup",
+    "row",
+    "house"
+   ],
+   "rowLimit": 2
+  },
+  "hillside": {
+   "tiers": {
+    "small": 6,
+    "medium": 2.5
+   },
+   "prefer": [
+    "kr-hillhouse",
+    "kr-villa",
+    "kr-dasedae",
+    "kr-gosiwon",
+    "kr-laundry",
+    "kr-bunsik",
+    "kr-dabang",
+    "kr-barber",
+    "kr-lotto",
+    "kr-church",
+    "kr-bathhouse",
+    "kr-oceancafe",
+    "kr-stationery",
+    "kr-conv",
+    "kr-sangga3",
+    "house-modern",
+    "low3",
+    "slim",
+    "conv",
+    "bakery"
+   ],
+   "avoid": [
+    "tower10",
+    "tower10b",
+    "kr-tower",
+    "dept",
+    "kr-dept",
+    "office-wide",
+    "hotel",
+    "hospital",
+    "kr-hospital",
+    "kr-ferryterm",
+    "kr-fishmarket",
+    "kr-driedfish",
+    "kr-hoehouse",
+    "kr-nonghyup",
+    "kr-seedshop",
+    "kr-guncheong",
+    "kr-ktx",
+    "kr-cinema",
+    "kr-mart",
+    "kr-apt-tower",
+    "kr-apt-corridor",
+    "apt-balcony",
+    "balcony2",
+    "mid6",
+    "warehouse"
+   ],
+   "rowLimit": 3
   }
  },
  "lots": {
@@ -1526,6 +1715,283 @@
     "front": "front-tile"
    },
    "underpass": true
+  },
+  {
+   "id": "eupnae",
+   "ko": "지방 읍내",
+   "en": "provincial town main street",
+   "strips": [
+    {
+     "t": "B",
+     "min": 6,
+     "max": 8,
+     "mix": "eupnae",
+     "anchor": [
+      "kr-guncheong",
+      "kr-terminal"
+     ]
+    },
+    {
+     "t": "sidep"
+    },
+    {
+     "t": "B",
+     "min": 6,
+     "max": 8,
+     "mix": "eupnae",
+     "anchor": [
+      "kr-nonghyup"
+     ]
+    },
+    {
+     "t": "alley",
+     "h": 4,
+     "stalls": true
+    },
+    {
+     "t": "B",
+     "min": 6,
+     "max": 8,
+     "mix": "eupnae"
+    },
+    {
+     "t": "side"
+    },
+    {
+     "t": "B",
+     "min": 6,
+     "max": 7,
+     "mix": "eupnae"
+    },
+    {
+     "t": "alley"
+    }
+   ],
+   "ns": [
+    "through",
+    "t-down",
+    "stagger"
+   ],
+   "gaps": [
+    2,
+    4
+   ],
+   "lots": [
+    "parking",
+    "market"
+   ],
+   "subway": 0,
+   "parked": 0.55,
+   "scenes": [
+    "street-stall",
+    "vending-row",
+    "pole-trash",
+    "alley-moto",
+    "alley-bikes",
+    "post-phone",
+    "notice-board"
+   ],
+   "fits": {
+    "minW": 40,
+    "minH": 30
+   },
+   "targets": {
+    "buildings": 25,
+    "objects": 145
+   },
+   "sets": [
+    "eupnae",
+    "market",
+    "sangga"
+   ],
+   "ground": {
+    "walk": "pave-eupnae",
+    "alley": "pave-grey",
+    "yard": "pave-grey",
+    "plaza": "plaza-stone",
+    "arcade": "market-floor",
+    "play": "play-floor"
+   }
+  },
+  {
+   "id": "harbor",
+   "ko": "부산 항구",
+   "en": "coastal harbor & fish market",
+   "strips": [
+    {
+     "t": "B",
+     "min": 7,
+     "max": 9,
+     "mix": "harbor"
+    },
+    {
+     "t": "alley",
+     "h": 4,
+     "stalls": true,
+     "arcade": true
+    },
+    {
+     "t": "B",
+     "min": 7,
+     "max": 9,
+     "mix": "harbor",
+     "anchor": [
+      "kr-ferryterm"
+     ]
+    },
+    {
+     "t": "sidep"
+    },
+    {
+     "t": "B",
+     "min": 7,
+     "max": 9,
+     "mix": "harbor",
+     "anchor": [
+      "kr-fishmarket"
+     ]
+    },
+    {
+     "t": "harbor"
+    }
+   ],
+   "ns": [
+    "t-up"
+   ],
+   "gaps": [
+    2,
+    4
+   ],
+   "lots": [
+    "parking",
+    "market"
+   ],
+   "subway": 0,
+   "parked": 0.45,
+   "scenes": [
+    "street-stall",
+    "vending-row",
+    "cafe-terrace",
+    "pole-trash",
+    "alley-moto",
+    "notice-board"
+   ],
+   "fits": {
+    "minW": 44,
+    "minH": 36
+   },
+   "targets": {
+    "buildings": 23,
+    "objects": 155
+   },
+   "monument": [
+    "kr-bridgepylon"
+   ],
+   "sets": [
+    "harbor",
+    "market",
+    "sangga"
+   ],
+   "ground": {
+    "walk": "pave-granite",
+    "alley": "market-floor",
+    "yard": "pave-grey",
+    "plaza": "plaza-stone",
+    "arcade": "market-floor",
+    "quay": "quay-stone",
+    "sea": "sea-water"
+   }
+  },
+  {
+   "id": "hillside",
+   "ko": "산복도로",
+   "en": "hillside terraced coastal village",
+   "strips": [
+    {
+     "t": "B",
+     "min": 6,
+     "max": 8,
+     "mix": "hillside",
+     "anchor": [
+      "kr-church"
+     ]
+    },
+    {
+     "t": "terrace"
+    },
+    {
+     "t": "B",
+     "min": 6,
+     "max": 8,
+     "mix": "hillside"
+    },
+    {
+     "t": "sidep"
+    },
+    {
+     "t": "B",
+     "min": 6,
+     "max": 8,
+     "mix": "hillside",
+     "anchor": [
+      "kr-bathhouse"
+     ]
+    },
+    {
+     "t": "terrace"
+    },
+    {
+     "t": "B",
+     "min": 6,
+     "max": 7,
+     "mix": "hillside"
+    },
+    {
+     "t": "alley"
+    }
+   ],
+   "ns": [
+    "t-up",
+    "t-down"
+   ],
+   "gaps": [
+    2,
+    3
+   ],
+   "lots": [
+    "pocket",
+    "playground"
+   ],
+   "subway": 0,
+   "parked": 0.35,
+   "scenes": [
+    "pole-trash",
+    "alley-moto",
+    "alley-bikes",
+    "vending-row",
+    "notice-board",
+    "post-phone"
+   ],
+   "fits": {
+    "minW": 40,
+    "minH": 36
+   },
+   "targets": {
+    "buildings": 25,
+    "objects": 150
+   },
+   "sets": [
+    "hillside",
+    "villa"
+   ],
+   "ground": {
+    "walk": "pave-grey",
+    "alley": "pave-grey",
+    "yard": "pave-grey",
+    "plaza": "pave-granite",
+    "play": "play-floor",
+    "hillWall": "hill-wall"
+   }
   }
  ],
  "slots": {

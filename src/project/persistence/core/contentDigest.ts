@@ -110,6 +110,16 @@ export function withContentDigestEpoch<T>(run: () => T, epoch?: ContentDigestEpo
  */
 let trustedShared = new WeakSet<object>();
 /**
+ * 스토어가 제자리에서 고치지 않는다고 보증한 공유 컬렉션(예: 스토어 소유 database.battleAnimations).
+ * 요약을 만들거나 값 대조를 통과한 뒤 `trustedShared` 로 승격되어 다음 권위 요약부터 O(1) 로 지난다.
+ * 로드 정규화처럼 제자리 수정이 일어날 수 있는 곳에서는 `forgetTrustedSharedEntries()` 가 함께 비운다.
+ */
+let immutableSharedEntries = new WeakSet<object>();
+
+export function markImmutableSharedEntry(entry: unknown): void {
+  if (isObject(entry)) immutableSharedEntries.add(entry);
+}
+/**
  * 믿음은 적용 권위 요약(projectIdentityDigest) 안에서만 쓴다. 로드 정규화(store.normalizeCurrentProject)처럼 공유 항목을
  * 제자리에서 고치고 전후 요약으로 변경을 알아내는 곳은 믿음 없이 끝까지 대조한다.
  */
@@ -122,10 +132,10 @@ export function withTrustedSharedEntries<T>(run: () => T): T {
   try { return run(); } finally { trustingShared = false; }
 }
 
-/** 프로젝트의 타일셋·업로드 자산 항목 중 요약 기억이 있는 것을 공유 항목으로 믿는다. 요약을 만든 직후 부른다. */
+/** 프로젝트의 타일셋·업로드 자산 항목과 보증된 공유 컬렉션 중 요약 기억이 있는 것을 공유 항목으로 믿는다. 요약을 만든 직후 부른다. */
 export function trustSharedProjectEntries(project: unknown): void {
   if (!isObject(project)) return;
-  const record = project as { tilesets?: unknown; assets?: { uploaded?: unknown } };
+  const record = project as { tilesets?: unknown; assets?: { uploaded?: unknown }; database?: { battleAnimations?: unknown } };
   for (const dictionary of [record.tilesets, record.assets?.uploaded]) {
     if (!isObject(dictionary)) continue;
     const dict = dictionary as Record<string, unknown>;
@@ -135,6 +145,10 @@ export function trustSharedProjectEntries(project: unknown): void {
       const entry = dict[key];
       if (isObject(entry) && memos.has(entry)) trustedShared.add(entry);
     }
+  }
+  const animations = record.database?.battleAnimations;
+  if (isObject(animations) && immutableSharedEntries.has(animations) && memos.has(animations)) {
+    trustedShared.add(animations);
   }
 }
 
@@ -284,6 +298,7 @@ export function isTrustedSharedEntry(entry: object): boolean {
 export function forgetTrustedSharedEntries(): void {
   trustedShared = new WeakSet<object>();
   primedShared = new WeakSet<object>();
+  immutableSharedEntries = new WeakSet<object>();
 }
 
 /** JSON 값의 토큰. 원시값·짧은 노드는 글 그대로, 긴 객체·배열은 `#` + 글의 요약. JSON 값이 없으면 undefined. */
@@ -327,10 +342,12 @@ function nodeToken(node: Record<string, unknown>): string {
       const items = node as unknown as unknown[];
       if (memo.keys === null && memo.length === items.length && isFreshArray(items, memo)) {
         verifiedInEpoch?.add(node);
+        if (immutableSharedEntries.has(node)) trustedShared.add(node);
         return memo.token;
       }
     } else if (memo.keys !== null && !hasPendingDefaultTilesets(node) && isFreshObject(node, memo)) {
       verifiedInEpoch?.add(node);
+      if (immutableSharedEntries.has(node)) trustedShared.add(node);
       return memo.token;
     }
   }
@@ -339,6 +356,7 @@ function nodeToken(node: Record<string, unknown>): string {
   const length = keys ? keys.length : items!.length;
   if (memo && !isArray && memo.length === length && isFresh(node, keys, items, length, memo)) {
     verifiedInEpoch?.add(node);
+    if (immutableSharedEntries.has(node)) trustedShared.add(node);
     return memo.token;
   }
 
@@ -392,6 +410,7 @@ function nodeToken(node: Record<string, unknown>): string {
     token,
   });
   verifiedInEpoch?.add(node);
+  if (immutableSharedEntries.has(node)) trustedShared.add(node);
   return token;
 }
 

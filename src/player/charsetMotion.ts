@@ -1,4 +1,5 @@
 import { CHARSET_ASSETS } from "@/assets/charsetCatalog";
+import { isGiantBossCharsetTextureKey } from "@/assets/giantBossCharsets";
 import { isDerivedFieldFoeTextureKey } from "@/player/fieldFoeSprite";
 import {
   charsetFrameIndex,
@@ -15,9 +16,9 @@ export function isEasyRpgCharsetTextureKey(textureKey: string): boolean {
   return CHARSET_ASSETS.some((asset) => asset.textureKey === textureKey);
 }
 
-/** Bundled walking chips plus field-enemy sheets derived from battle art — both use the charset frame layout. */
+/** Bundled walking chips, 3x3 giant boss sheets, plus field-enemy sheets derived from battle art — all use the charset frame layout. */
 export function isCharsetLikeTextureKey(textureKey: string): boolean {
-  return isDerivedFieldFoeTextureKey(textureKey) || isEasyRpgCharsetTextureKey(textureKey);
+  return isDerivedFieldFoeTextureKey(textureKey) || isEasyRpgCharsetTextureKey(textureKey) || isGiantBossCharsetTextureKey(textureKey);
 }
 
 export function charsetWalkFrameIndex(

@@ -6,6 +6,65 @@
 
 <!-- releases -->
 
+## 0.486.0 — 2026-11-30
+
+### 주요 변경
+
+- **modern-city** — 한국 지역 도시 Wave 1 30종(읍내·부산 항구·산복도로) 고밀도 도트 및 신규 3개 지구 추가 (#5617) (`bf31645`)
+- **ai** — guard map zoom/resolution mutations and fix smaller-than-screen lint (#5631) (`ca33bd9`)
+- **editor** — eliminate root style invalidations, forced layouts, and checkpoint CPU/GC churn during AI runs (#5629) (`786f655`)
+
+### 기능
+
+- **modern-city** — 한국 지역 도시 Wave 1 30종(읍내·부산 항구·산복도로) 고밀도 도트 및 신규 3개 지구 추가 (#5617) (`bf31645`)
+
+### 수정
+
+- **ai** — guard map zoom/resolution mutations and fix smaller-than-screen lint (#5631) (`ca33bd9`)
+
+### 성능
+
+- **editor** — eliminate root style invalidations, forced layouts, and checkpoint CPU/GC churn during AI runs (#5629) (`786f655`)
+
+## 0.485.0 — 2026-11-30
+
+### 주요 변경
+
+- **editor** — 맵 캔버스 왼쪽 위 병렬 AI 아이콘 도크 표시 (#5628) (`d8f340a`)
+- **assets** — add 3x3 native 48x48 giant undead boss walking charsets (#5588) (`883a9be`)
+- **ai** — add detailed event flow logging and one-click trace copy button (#5622) (`b40937f`)
+
+### 기능
+
+- **editor** — 맵 캔버스 왼쪽 위 병렬 AI 아이콘 도크 표시 (#5628) (`d8f340a`)
+- **assets** — add 3x3 native 48x48 giant undead boss walking charsets (#5588) (`883a9be`)
+- **ai** — add detailed event flow logging and one-click trace copy button (#5622) (`b40937f`)
+
+## 0.484.0 — 2026-11-30
+
+### 주요 변경
+
+- **editor** — keep map tree pure and open threads in a popover (#5625) (`13a7533`)
+
+### 기능
+
+- **editor** — keep map tree pure and open threads in a popover (#5625) (`13a7533`)
+
+## 0.483.0 — 2026-11-30
+
+### 주요 변경
+
+- **assets** — complete paired portraits for Undead 1–2 (16), face-only humans (30), and all monsters/animal (37) — 83/83 · 420/420 100% (#5614) (`ac241b3`)
+- **ci-fast** — parallelize demo-bake & electron-store tsc, restore 2-shard parity, and hardlink ext4 node_modules cache (#5624) (`0efeff7`)
+
+### 기능
+
+- **assets** — complete paired portraits for Undead 1–2 (16), face-only humans (30), and all monsters/animal (37) — 83/83 · 420/420 100% (#5614) (`ac241b3`)
+
+### 성능
+
+- **ci-fast** — parallelize demo-bake & electron-store tsc, restore 2-shard parity, and hardlink ext4 node_modules cache (#5624) (`0efeff7`)
+
 ## 0.482.0 — 2026-11-30
 
 ### 주요 변경

@@ -4,6 +4,7 @@ import { aiThreadList } from "@/editor/aiThreadList";
 import { markMapSeen, subscribeThreadSeen } from "@/editor/aiThreadSeen";
 import { el } from "@/util/dom";
 import { editorState } from "@/editor/editorState";
+import { isMapGestureActive, subscribeMapGesture } from "@/editor/mapGestureState";
 import { isTileCellChange, store } from "@/project/store";
 import { getMapFilterQuery, renderMapList, setMapListLead } from "./mapList";
 
@@ -17,6 +18,7 @@ const TILE_PAINT_SETTLE_MS = 500;
 export function createMapSidebarSection(search: HTMLInputElement | null = null): { root: HTMLElement; show(): void; setLead(node: HTMLElement | null): void; dispose(): void } {
   let mapId = editorState.get().currentMapId;
   let settleTimer: ReturnType<typeof setTimeout> | null = null;
+  let gestureUnsub: (() => void) | null = null;
   let pendingRefresh = false;
   const list = el("div", { class: "map-sidebar-list", dataset: { testid: "map-sidebar-list" } });
   const root = el("section", { class: "map-sidebar-section", attrs: { "aria-label": "맵" }, dataset: { testid: "map-sidebar-section" }, children: [list] });
@@ -53,12 +55,26 @@ export function createMapSidebarSection(search: HTMLInputElement | null = null):
       searchBox.hidden = Object.keys(store.getCurrent().maps).length <= 1 && !hasThreads && !search.value;
     }
   }
+  const deferUntilGestureIdle = (): boolean => {
+    if (!root.isConnected || !isMapGestureActive()) return false;
+    pendingRefresh = true;
+    if (!gestureUnsub) {
+      gestureUnsub = subscribeMapGesture((on) => {
+        if (on) return;
+        gestureUnsub?.();
+        gestureUnsub = null;
+        if (pendingRefresh && !root.hidden && !isRenamingInside()) refresh();
+      });
+    }
+    return true;
+  };
   const refreshUnlessRenaming = (): void => {
     if (root.hidden) return;
     if (isRenamingInside()) {
       pendingRefresh = true;
       return;
     }
+    if (deferUntilGestureIdle()) return;
     refresh();
   };
   const onFocusOut = (): void => {
@@ -97,10 +113,11 @@ export function createMapSidebarSection(search: HTMLInputElement | null = null):
       settleTimer = setTimeout(() => {
         settleTimer = null;
         if (isRenamingInside()) pendingRefresh = true;
-        else refresh();
+        else if (!deferUntilGestureIdle()) refresh();
       }, TILE_PAINT_SETTLE_MS);
       return;
     }
+    if (deferUntilGestureIdle()) return;
     refresh();
   });
   return {
@@ -110,6 +127,8 @@ export function createMapSidebarSection(search: HTMLInputElement | null = null):
     setLead: (node) => setMapListLead(list, node),
     dispose: () => {
       if (settleTimer !== null) clearTimeout(settleTimer);
+      gestureUnsub?.();
+      gestureUnsub = null;
       if (typeof document !== "undefined") document.removeEventListener("focusout", onFocusOut);
       unsubscribeThreads();
       unsubscribeViewed();

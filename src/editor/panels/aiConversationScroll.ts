@@ -1,3 +1,5 @@
+import { isMapGestureActive, subscribeMapGesture } from "@/editor/mapGestureState";
+
 /** Follow live output only while the reader stays at the end of this log. */
 export interface ConversationScroll {
   readonly notice: HTMLButtonElement;
@@ -15,9 +17,12 @@ export function conversationScroll(log: HTMLElement): ConversationScroll {
   const atBottom = () => log.scrollHeight - log.clientHeight - log.scrollTop <= 24;
   let follow = atBottom();
   let frame: number | undefined;
+  let autoScrollResetFrame: number | undefined;
+  let pendingAutoScroll = false;
   let lastAutomaticTop = log.scrollTop;
   let lastScrollAt = 0;
   let throttleTimer: number | undefined;
+  let gestureUnsub: (() => void) | null = null;
   let disposed = false;
   const notice = document.createElement("button");
   notice.type = "button";
@@ -25,12 +30,41 @@ export function conversationScroll(log: HTMLElement): ConversationScroll {
   notice.dataset.testid = "ai-new-replies";
   notice.textContent = "새 응답 보기";
   notice.hidden = true;
+  const clearPendingAutoScroll = () => {
+    pendingAutoScroll = false;
+    if (autoScrollResetFrame !== undefined) {
+      cancelAnimationFrame(autoScrollResetFrame);
+      autoScrollResetFrame = undefined;
+    }
+  };
   const scroll = () => {
     if (disposed || !follow) return;
     if (log.hidden) return;
+    if (log.isConnected && isMapGestureActive()) {
+      if (!gestureUnsub) {
+        gestureUnsub = subscribeMapGesture((on) => {
+          if (on) return;
+          gestureUnsub?.();
+          gestureUnsub = null;
+          schedule();
+        });
+      }
+      return;
+    }
     lastScrollAt = typeof performance !== "undefined" ? performance.now() : Date.now();
-    log.scrollTop = log.scrollHeight;
-    lastAutomaticTop = log.scrollTop;
+    if (typeof requestAnimationFrame === "function") {
+      // Setting a large scrollTop clamps to the bottom natively without reading scrollHeight (zero forced layout).
+      pendingAutoScroll = true;
+      log.scrollTop = 0x3fffffff;
+      if (autoScrollResetFrame !== undefined) cancelAnimationFrame(autoScrollResetFrame);
+      autoScrollResetFrame = requestAnimationFrame(() => {
+        autoScrollResetFrame = undefined;
+        pendingAutoScroll = false;
+      });
+    } else {
+      log.scrollTop = log.scrollHeight;
+      lastAutomaticTop = log.scrollTop;
+    }
     if (!notice.hidden) notice.hidden = true;
   };
   /**
@@ -41,10 +75,21 @@ export function conversationScroll(log: HTMLElement): ConversationScroll {
   const schedule = () => {
     if (disposed) return;
     if (!follow) { if (notice.hidden) notice.hidden = false; return; }
+    if (log.isConnected && isMapGestureActive()) {
+      if (!gestureUnsub) {
+        gestureUnsub = subscribeMapGesture((on) => {
+          if (on) return;
+          gestureUnsub?.();
+          gestureUnsub = null;
+          schedule();
+        });
+      }
+      return;
+    }
     if (typeof requestAnimationFrame !== "function") { scroll(); return; }
     if (frame !== undefined || throttleTimer !== undefined) return;
     const now = typeof performance !== "undefined" ? performance.now() : Date.now();
-    const wait = 150 - (now - lastScrollAt);
+    const wait = 250 - (now - lastScrollAt);
     if (wait > 16 && typeof window !== "undefined") {
       throttleTimer = window.setTimeout(() => {
         throttleTimer = undefined;
@@ -63,6 +108,9 @@ export function conversationScroll(log: HTMLElement): ConversationScroll {
   };
   const stopFollowing = () => {
     follow = false;
+    clearPendingAutoScroll();
+    gestureUnsub?.();
+    gestureUnsub = null;
     if (frame !== undefined) cancelAnimationFrame(frame);
     frame = undefined;
     if (throttleTimer !== undefined && typeof window !== "undefined") window.clearTimeout(throttleTimer);
@@ -75,8 +123,12 @@ export function conversationScroll(log: HTMLElement): ConversationScroll {
   const onScroll = () => {
     // Automatic scroll sets log.scrollTop right after clearing `frame`, so the resulting
     // scroll event arrives with `frame === undefined`. Skip reading `scrollHeight` (forced
-    // layout) whenever scrollTop is still at the position we just scrolled to.
-    if (follow && Math.abs(log.scrollTop - lastAutomaticTop) < 1) return;
+    // layout) whenever this scroll event came from our own automatic bottom-clamp.
+    if (follow && pendingAutoScroll) {
+      clearPendingAutoScroll();
+      return;
+    }
+    if (follow && typeof requestAnimationFrame !== "function" && Math.abs(log.scrollTop - lastAutomaticTop) < 1) return;
     follow = atBottom();
     if (follow) { if (!notice.hidden) notice.hidden = true; }
     else stopFollowing();
@@ -111,6 +163,9 @@ export function conversationScroll(log: HTMLElement): ConversationScroll {
     latest() { follow = true; scroll(); changed(); },
     dispose() {
       disposed = true;
+      clearPendingAutoScroll();
+      gestureUnsub?.();
+      gestureUnsub = null;
       if (frame !== undefined) cancelAnimationFrame(frame);
       if (throttleTimer !== undefined && typeof window !== "undefined") window.clearTimeout(throttleTimer);
       throttleTimer = undefined;

@@ -15,6 +15,8 @@ import { changedSince, indexProject } from "../loop/refs";
 import { vqaEnabled } from "./support";
 import { loadPlaces } from "../tools/placeMemory";
 import { readResumeMemory, type PiRunResumeMemory } from "../../piAgent/runResume";
+import { directV2Turn, fastApplyTurn } from "./fastApply";
+import { emitV2Flow } from "./flowLog";
 
 /** 실행기가 넘기는 것 가운데 턴 정책이 쓰는 것 — 사용자 화면으로 가는 이벤트와 중단 신호. */
 export interface TurnOptions {
@@ -124,6 +126,42 @@ export function createTurnContext(request: PiAgentRequest, options: TurnOptions,
   const autoTouched = new Map<string, string>();
   // 리드·워커 나누기(OPRN_V2_SPLIT, src/ai/v2/turn/split.ts) — 리드 계획 글과 검토 상태.
   const leadItems = new Set<string>();
+  const proj = request.project as Project;
+  const initFastRegion = fastApplyTurn(request.task, proj);
+  const initDirect = directV2Turn(proj, request.task);
+  emitV2Flow(options.onEvent, {
+    stage: "turn.init",
+    where: "src/ai/v2/turn/context.ts#createTurnContext",
+    decision: initFastRegion ? "fast_region" : initDirect ? "direct_no_todo" : "whole_game_todo",
+    summary: `턴 문맥 초기화 · mode=${initFastRegion ? "fast_region" : initDirect ? "direct" : "whole_game"} · write=${writeRequest()} · maps=${Object.keys(proj.maps ?? {}).length}`,
+    why: initFastRegion
+      ? "선택 영역 빠른 적용 표지 포함(비-전체게임)"
+      : initDirect
+        ? "선언 전 기본(buildsWholeGame=false) → 직행 턴으로 시작"
+        : "전체 게임 제작 요청 → 할 일 고리로 시작",
+    prompt: request.task,
+    inputs: {
+      taskFull: typeof request.task === "string" ? request.task.slice(0, 2000) : "",
+      currentMapId: request.currentMapId ?? null,
+      mapIds: request.mapIds,
+      region: request.region ?? null,
+      readOnly: Boolean(request.readOnly),
+      scopeStrict: request.scopeStrict ?? null,
+      mapCount: Object.keys(proj.maps ?? {}).length,
+      startMapId: proj.startMapId ?? null,
+      hasGameBlueprint: Boolean(proj.gameBlueprint),
+      hasPriorTodo: Boolean(priorTodo),
+      carriedPlaces,
+      vqaEnabled: !state.vqaDone,
+      resumeFrom: request.resume?.from ?? null,
+      resumeSkipCount: state.resumeSkip.size,
+    },
+    effect: {
+      fastRegion: initFastRegion,
+      direct: initDirect,
+      writeRequest: writeRequest(),
+    },
+  });
   return { request, options, io, session, store, started, state, preexisting, calls, argsById, vqaRounds, vqaBook, carriedVqaFp, autoNotes, advisorItems, writeRequest, toolNames, autoTouched, leadItems, restorePrior };
 }
 
