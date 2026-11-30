@@ -428,6 +428,7 @@ function renderObjectPalette(container: HTMLElement, focusSnapshot: ReturnType<t
   const map = project.maps[state.currentMapId ?? project.startMapId];
   objectPalettePane ??= createLeftPropsPane();
   const hasMapSidebar = typeof document !== "undefined" && Boolean(document.querySelector('[data-testid="map-sidebar-section"]'));
+  const mapId = map?.id ?? "";
   const headerKey = map && !hasMapSidebar ? `${map.id}|${map.name}` : "";
   const existingShell = Array.from(container.children).find(
     (node): node is HTMLElement => node instanceof HTMLElement && node.dataset.testid === "palette-work-shell",
@@ -442,20 +443,22 @@ function renderObjectPalette(container: HTMLElement, focusSnapshot: ReturnType<t
     && objectPalettePane.root.parentElement === existingPane
     && (existingPane.dataset.headerKey ?? "") === headerKey
   ) {
+    existingPane.dataset.mapId = mapId;
     ensureReliefSidePanel(container);
     objectPalettePane.show();
     const inputs = paletteRenderInputs();
     if (inputs) renderedPaletteInputs.set(container, { shell: existingShell, inputs });
     return;
   }
-  const prevScrollTop = container.contains(objectPalettePane.root) ? objectPalettePane.root.scrollTop : 0;
+  const sameMap = (existingPane?.dataset.mapId ?? "") === mapId;
+  const prevScrollTop = sameMap && container.contains(objectPalettePane.root) ? objectPalettePane.root.scrollTop : 0;
   const shell = el("div", {
     class: "panel-section palette-work-shell is-single-surface",
     dataset: { testid: "palette-work-shell" },
   });
   const pane = el("div", {
     class: "palette-work-pane is-objects",
-    dataset: { testid: "palette-work-pane-objects", headerKey },
+    dataset: { testid: "palette-work-pane-objects", headerKey, mapId },
   });
   if (map) appendStandaloneMapHeader(pane, map);
   pane.append(objectPalettePane.root);

@@ -407,6 +407,10 @@ export function makePaletteSmartBody(
   const effectiveScope = resolveEffectiveStyleScope(style, ownAllCards.length);
   // 방향 C(2026-11-30): 머리 줄은 「바닥 타일」 제목 + 검색·⋯ 다(시안 mock-C). 자주 쓰는 타일 줄은 ⋯ 메뉴 맨 위로 옮겼다.
   const row = makeFrequentRow(tileset, onSelectTile, onRerender);
+  const recentTilesHost = row.querySelector<HTMLElement>(".palette-recent-tiles");
+  if (recentTilesHost) {
+    frequentTilesRefreshBySmart.set(shell, () => fillFrequentTiles(recentTilesHost, tileset, onSelectTile, onRerender));
+  }
   const recent = row.querySelector<HTMLElement>(".palette-recent-section");
   const chrome = makePaletteContextChrome(tileset, onRerender);
   const head = chrome.querySelector<HTMLElement>(".palette-context-head");
@@ -698,15 +702,27 @@ function searchIcon(): HTMLElement {
   return wrap;
 }
 
-function makeFrequentRow(
+const frequentTilesRefreshBySmart = new WeakMap<HTMLElement, () => void>();
+
+function fillFrequentTiles(
+  container: HTMLElement,
   tileset: TilesetDef,
   onSelectTile: (index: number) => void,
   onRerender: () => void,
-): HTMLElement {
-  const row = el("div", { class: "palette-shortcut-row", dataset: { testid: "palette-shortcut-row" } });
-  row.append(el("span", { class: "palette-head-title", dataset: { testid: "palette-head-title" }, text: paletteHeadTitle() }));
-  const tiles = el("div", { class: "palette-recent-tiles", attrs: { role: "list", "aria-label": "자주 쓰는" } });
-  for (const index of frequentTiles(tileset)) {
+): void {
+  const list = frequentTiles(tileset);
+  const sig = `${tileset.id}|${favoritesManage ? "1" : "0"}|${list.map((index) => `${index}${isFavoriteTile(index) ? "*" : ""}`).join(",")}`;
+  if (container.dataset.frequentSig === sig) {
+    const state = editorState.get();
+    for (const mini of container.querySelectorAll<HTMLElement>(".palette-recent-tile")) {
+      const tile = Number(mini.dataset.paletteTile ?? "-1");
+      mini.classList.toggle("is-active", state.selectedTile === tile && !state.activePaletteStamp);
+    }
+    return;
+  }
+  container.dataset.frequentSig = sig;
+  container.replaceChildren();
+  for (const index of list) {
     const button = makeMiniTile(tileset, index, `palette-recent-${index}`, onSelectTile);
     if (isFavoriteTile(index)) button.classList.add("is-favorite");
     if (favoritesManage) {
@@ -721,8 +737,19 @@ function makeFrequentRow(
         onRerender();
       }, true);
     }
-    tiles.append(button);
+    container.append(button);
   }
+}
+
+function makeFrequentRow(
+  tileset: TilesetDef,
+  onSelectTile: (index: number) => void,
+  onRerender: () => void,
+): HTMLElement {
+  const row = el("div", { class: "palette-shortcut-row", dataset: { testid: "palette-shortcut-row" } });
+  row.append(el("span", { class: "palette-head-title", dataset: { testid: "palette-head-title" }, text: paletteHeadTitle() }));
+  const tiles = el("div", { class: "palette-recent-tiles", attrs: { role: "list", "aria-label": "자주 쓰는" } });
+  fillFrequentTiles(tiles, tileset, onSelectTile, onRerender);
   row.append(el("div", {
     class: "palette-recent-section",
     children: [el("span", { class: "palette-more-heading", text: "자주 쓰는 타일" }), tiles],
@@ -932,13 +959,22 @@ function syncBrushCardNodeActive(button: HTMLElement): void {
 export function syncSmartPaletteCardSelection(root: HTMLElement): boolean {
   const smart = root.querySelector<HTMLElement>('[data-testid="palette-smart"]');
   if (!smart) return false;
-  const state = editorState.get();
   for (const card of smart.querySelectorAll<HTMLElement>(".palette-brush-card")) {
     syncBrushCardNodeActive(card);
   }
-  for (const mini of smart.querySelectorAll<HTMLElement>(".palette-recent-tile")) {
-    const tile = Number(mini.dataset.paletteTile ?? "-1");
-    mini.classList.toggle("is-active", state.selectedTile === tile && !state.activePaletteStamp);
+  for (const grid of smart.querySelectorAll<HTMLElement>(".palette-card-grid")) {
+    syncCardTabStop(grid, { preferSelected: true, clearRestore: false });
+  }
+  restoreCardFocus = null;
+  const refreshFrequent = frequentTilesRefreshBySmart.get(smart);
+  if (refreshFrequent) {
+    refreshFrequent();
+  } else {
+    const state = editorState.get();
+    for (const mini of smart.querySelectorAll<HTMLElement>(".palette-recent-tile")) {
+      const tile = Number(mini.dataset.paletteTile ?? "-1");
+      mini.classList.toggle("is-active", state.selectedTile === tile && !state.activePaletteStamp);
+    }
   }
   return true;
 }
@@ -1460,20 +1496,26 @@ function windowCards(windowEl: HTMLElement): HTMLElement[] {
   return Array.from(windowEl.querySelectorAll<HTMLElement>(".palette-card"));
 }
 
-function syncCardTabStop(windowEl: HTMLElement): void {
+function syncCardTabStop(
+  windowEl: HTMLElement,
+  options?: { readonly preferSelected?: boolean; readonly clearRestore?: boolean },
+): void {
   const cards = windowCards(windowEl);
   if (cards.length === 0) return;
   const focused = typeof document === "undefined" ? null : document.activeElement;
   const restore = restoreCardFocus ? cards.find((card) => card.dataset.testid === restoreCardFocus) : undefined;
   const stop = restore
+    ?? (options?.preferSelected ? cards.find((card) => card.getAttribute("aria-selected") === "true") : undefined)
     ?? cards.find((card) => card === focused)
     ?? cards.find((card) => card.getAttribute("aria-selected") === "true")
     ?? cards[0]!;
   for (const card of cards) card.tabIndex = card === stop ? 0 : -1;
   if (restore && restore.isConnected) {
     restore.focus({ preventScroll: true });
+    restoreCardFocus = null;
+  } else if (options?.clearRestore !== false) {
+    restoreCardFocus = null;
   }
-  restoreCardFocus = null;
 }
 
 /** 배치된 칸 수. 너비가 0이면(헤드리스) 호출자가 넘긴 열 수를 쓴다. */
