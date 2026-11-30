@@ -1,3 +1,4 @@
+import { placeSpecCards } from "@/ai/v2/prompt/placeSpecs";
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { createBlankProject } from "@/project/defaults/blankProject";
@@ -13,6 +14,7 @@ import { classifyRequest } from "@/ai/v2/request/intent";
 import { buildV2SystemPrompt } from "@/ai/v2/prompt/systemPrompt";
 import { WORLDMAP_BGM_ASSETS } from "@/assets/worldmapBgmAssets";
 import type { GameEvent } from "@/project/types";
+import { declared } from "./support/declare";
 
 function transfer(event: GameEvent): { mapId: string; x: number; y: number; direction?: string } {
   const command = event.pages?.[0]?.commands[0] as { kind?: string; mapId?: string; x?: number; y?: number; direction?: string };
@@ -25,13 +27,16 @@ describe("authorWorldMap", () => {
     const blank = createBlankProject();
     const unrelated = buildV2SystemPrompt(blank, undefined, "상자를 하나 놓아 줘").join("\n");
     const asked = buildV2SystemPrompt(blank, undefined, "지역 이동 월드맵을 만들어라").join("\n");
-    expect(unrelated).toContain("[World map] tool: author_world_map");
-    expect(asked).toContain("two-way transfer");
-    // 개념 전체는 월드맵을 말한 요청에만 — 게임 하나 지시문 상한(aiPfx10)을 지킨다.
+    expect(unrelated).toContain("[World map] author_world_map");
+    // 개념 전체는 요청 낱말로 싣지 않는다 — 월드맵이 있는 프로젝트이거나 모델이 read_specs world_map 으로 읽을 때만(게임 하나 지시문 상한 aiPfx10).
     expect(unrelated).not.toContain("Map hierarchy");
-    expect(asked).toContain("Map hierarchy");
+    expect(asked).not.toContain("Map hierarchy");
+    expect(asked).toContain("read_specs");
+    expect(placeSpecCards("world_map").join("\n")).toContain("two-way transfer");
     expect(asked).toContain("author_world_map");
-    const intent = classifyRequest("월드맵을 만들어라", blank);
+    // 2026-11-30 §10 1번: 범위는 낱말이 아니라 선언으로 정한다 — 빈 프로젝트의 선언 전 차림은 첫 장소 짓기(§11), 선언하면 그 범위다.
+    expect(classifyRequest("월드맵을 만들어라", blank)).toMatchObject({ scope: "edit", declared: false, editOnly: false });
+    const intent = classifyRequest(declared("월드맵을 만들어라", { scope: "place" }), blank);
     expect(intent.scope).toBe("place");
     expect(v2ToolPool()).toContain("author_world_map");
     expect(v2ToolPool()).not.toContain("edit_world_terrain");

@@ -53,8 +53,7 @@ import { eventBodyRect, eventCoversPoint, eventPassageRect, overlappingEventPair
 import { rectCells } from "../footprint";
 import { createEventPlacementAnalysis, eventIsMovable, eventRequiresPassableTile, type EventRelocation } from "../eventPlacementRecovery";
 import { playerPassageRect, resolvePlayerBody } from "../playerFootprint";
-import { deserialize } from "../io";
-import { markRoundtripPassed, serializeForRoundtripCheck } from "../io/sharedDictionaryJson";
+import { markRoundtripPassed, runFastRoundtripCheck } from "../io/sharedDictionaryJson";
 import { malformedExtraLayerKeys } from "../mapLayers";
 import { collectProjectReferenceIssues } from "../io/references";
 import { isQuestGraphDef } from "../quest/questDef";
@@ -93,12 +92,14 @@ export interface LintOptions {
   readonly skipRoundtrip?: boolean;
   /** 있으면 클러스터 규칙은 이 맵만 본다. 없으면 프로젝트 전체. */
   readonly clusterMapIds?: readonly string[];
+  /** 커밋 게이트(commitChangeset) 기준 프로젝트 — 같은 스토어 소유 타일셋 참조는 첫 체크포인트 왕복 직렬화를 생략한다. */
+  readonly unchangedBaseline?: Project;
 }
 
 export function projectLint(project: Project, opts: LintOptions = {}): LintIssue[] {
   const issues: LintIssue[] = [];
   const analysis = createEventPlacementAnalysis(project);
-  if (!opts.skipRoundtrip) checkRoundtrip(project, issues);
+  if (!opts.skipRoundtrip) checkRoundtrip(project, issues, opts.unchangedBaseline);
   checkReferences(project, issues);
   checkStartPosition(project, issues);
   checkTransfers(project, issues);
@@ -206,7 +207,7 @@ export function warmRoundtripCheck(project: Project): void {
 }
 
 // (a) 직렬화 왕복: serialize→deserialize가 throw하면 error로 수집.
-function checkRoundtrip(project: Project, issues: LintIssue[]): void {
+function checkRoundtrip(project: Project, issues: LintIssue[], unchangedBaseline?: Project): void {
   // 선택 층(2층·4층·그림자)은 불러올 때 길이가 틀리면 경고만 하고 버려지므로 왕복이 던지지 않는다.
   // 저장 쪽에서는 여전히 오류로 잡는다.
   for (const map of Object.values(project.maps)) {
@@ -220,8 +221,8 @@ function checkRoundtrip(project: Project, issues: LintIssue[]): void {
   }
   try {
     // 이미 왕복을 통과한 타일셋·업로드 자산 항목(같은 객체)은 뼈대로, 나머지는 serialize 와 같은 글로 되읽는다(sharedDictionaryJson).
-    deserialize(serializeForRoundtripCheck(project));
-    markRoundtripPassed(project);
+    const baselineSkipped = runFastRoundtripCheck(project, unchangedBaseline);
+    markRoundtripPassed(project, baselineSkipped);
   } catch (cause) {
     issues.push({
       severity: "error",

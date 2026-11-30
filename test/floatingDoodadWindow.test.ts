@@ -1,7 +1,10 @@
 // @vitest-environment jsdom
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { editorState } from "@/editor/editorState";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { editorState, editorStateChangedOnlyPaintPick } from "@/editor/editorState";
 import { mountFloatingDoodadWindow } from "@/editor/panels/floatingDoodadWindow";
+import { createLeftPropsPane } from "@/editor/panels/leftPropsPane";
+import { renderTilePalette } from "@/editor/panels/tilePalette";
+import { resetSmartPaletteForTests } from "@/editor/panels/tilePaletteSmart";
 import { TilePaintEngine } from "@/editor/TilePaintEngine";
 import { createBlankProject } from "@/project/defaults";
 import { store } from "@/project/store";
@@ -164,5 +167,181 @@ describe("floatingDoodadWindow — 2×2 tree single placement", () => {
       reliefDoodad: "ramp:slope",
       reliefClusterEnabled: false,
     });
+  });
+
+  it("preserves scroll and DOM nodes when selecting props, placing interactive props, and loading more pages", () => {
+    const { mapId, tileset } = seedProjectWithTreeKit();
+    // Seed 50 kits so pagination (+ N개 더 보기) and scrolling are exercised.
+    const extraKits: SectionStructureKitDef[] = Array.from({ length: 50 }, (_, idx) => ({
+      ...structuredClone(TREE_2X2_KIT),
+      id: `bd-prop-${idx}`,
+      name: `테스트 기물 ${idx}`,
+    }));
+    store.update((draft) => {
+      draft.tilesets[tileset.id]!.structureKits = extraKits;
+    });
+
+    const intervalSpy = vi.spyOn(window, "setInterval");
+    const mount = mountFloatingDoodadWindow(host);
+    dispose = mount.dispose;
+    mount.setOpen(true);
+
+    const body = host.querySelector<HTMLElement>('[data-testid="floating-doodad-body"]')!;
+    const firstCard = host.querySelector<HTMLButtonElement>('[data-testid="floating-doodad-item-stamp:bd-prop-0"]')!;
+    body.scrollTop = 240;
+
+    // 1) Selecting a prop keeps the existing DOM node and scroll position intact.
+    firstCard.click();
+    expect(host.querySelector('[data-testid="floating-doodad-item-stamp:bd-prop-0"]')).toBe(firstCard);
+    expect(body.scrollTop).toBe(240);
+
+    // 2) Clicking "+ N개 더 보기" appends incrementally without replacing existing cards or resetting scrollTop.
+    const moreBtn = host.querySelector<HTMLButtonElement>(".fdw-more-btn")!;
+    expect(moreBtn).not.toBeNull();
+    moreBtn.click();
+    expect(host.querySelector('[data-testid="floating-doodad-item-stamp:bd-prop-0"]')).toBe(firstCard);
+    expect(host.querySelector('[data-testid="floating-doodad-item-stamp:bd-prop-49"]')).not.toBeNull();
+    expect(body.scrollTop).toBe(240);
+
+    // 3) Switching to split view and clicking a row keeps the split list DOM & scrollTop intact.
+    host.querySelector<HTMLButtonElement>('[data-testid="floating-doodad-view-toggle"]')!.click();
+    const splitList = host.querySelector<HTMLElement>(".fdw-split-list")!;
+    const splitRow = host.querySelector<HTMLButtonElement>('[data-testid="floating-doodad-item-stamp:bd-prop-10"]')!;
+    splitList.scrollTop = 180;
+    splitRow.click();
+    expect(host.querySelector(".fdw-split-list")).toBe(splitList);
+    expect(host.querySelector('[data-testid="floating-doodad-item-stamp:bd-prop-10"]')).toBe(splitRow);
+    expect(splitList.scrollTop).toBe(180);
+
+    // 4) Interactive tab grid cards must not spawn per-card setInterval animation timers,
+    // and placing an interactive prop via store.update must not wipe the body or reset scrollTop.
+    host.querySelector<HTMLButtonElement>('[data-testid="floating-doodad-view-toggle"]')!.click();
+    intervalSpy.mockClear();
+    host.querySelector<HTMLButtonElement>('[data-testid="floating-doodad-tab-interactive"]')!.click();
+    expect(intervalSpy).not.toHaveBeenCalled();
+
+    const firstInteractive = host.querySelector<HTMLButtonElement>('[data-testid^="floating-doodad-item-interactive:"]')!;
+    expect(firstInteractive).not.toBeNull();
+    body.scrollTop = 300;
+    firstInteractive.click();
+    const engine = createPaintEngine(mapId, store.getCurrent().tilesets[tileset.id]!);
+    engine.applyAtPointer({ x: 5, y: 5 } as never);
+    engine.endStroke();
+    expect(host.querySelector<HTMLButtonElement>('[data-testid^="floating-doodad-item-interactive:"]')).toBe(firstInteractive);
+    expect(body.scrollTop).toBe(300);
+    intervalSpy.mockRestore();
+  });
+
+  it("keeps leftPropsPane cards and object palette scrollTop intact across prop clicks and pagination", () => {
+    const { mapId, tileset } = seedProjectWithTreeKit();
+    const extraKits: SectionStructureKitDef[] = Array.from({ length: 24 }, (_, idx) => ({
+      ...structuredClone(TREE_2X2_KIT),
+      id: `left-prop-${idx}`,
+      name: `사이드 기물 ${idx}`,
+    }));
+    store.update((draft) => {
+      draft.tilesets[tileset.id]!.structureKits = extraKits;
+    });
+    editorState.set({ currentMapId: mapId, layer: "upper", upperEditUnit: "object", tool: "paint" });
+
+    const paletteHost = document.createElement("div");
+    paletteHost.dataset.testid = "left-palette-root";
+    host.append(paletteHost);
+    renderTilePalette(paletteHost);
+
+    const pane = paletteHost.querySelector<HTMLElement>('[data-testid="left-props-pane"]')!;
+    expect(pane).not.toBeNull();
+    const firstCard = pane.querySelector<HTMLButtonElement>('[data-prop-id="left-prop-0"]')!;
+    expect(firstCard).not.toBeNull();
+    pane.scrollTop = 210;
+
+    // Clicking "다른 기물 더 보기" appends incrementally without replacing existing cards.
+    const moreBtn = pane.querySelector<HTMLButtonElement>('[data-testid="left-props-more"]')!;
+    moreBtn.click();
+    expect(pane.querySelector<HTMLButtonElement>('[data-prop-id="left-prop-0"]')).toBe(firstCard);
+    expect(pane.scrollTop).toBe(210);
+
+    // Re-rendering object palette in place preserves pane attachment and scrollTop.
+    renderTilePalette(paletteHost);
+    expect(paletteHost.querySelector<HTMLElement>('[data-testid="left-props-pane"]')).toBe(pane);
+    expect(pane.scrollTop).toBe(210);
+
+    // Selecting an interactive prop counts as a paint-pick so AI context panels skip heavy rebuilds.
+    const before = editorState.get();
+    editorState.set({ activeInteractivePropId: "fantasy_chest_wood", activePaletteStamp: null });
+    expect(editorStateChangedOnlyPaintPick(before, editorState.get())).toBe(true);
+
+    // Standalone createLeftPropsPane also appends incrementally without replacing cards.
+    const standalone = createLeftPropsPane();
+    host.append(standalone.root);
+    standalone.show();
+    const standaloneFirst = standalone.root.querySelector<HTMLButtonElement>('[data-prop-id="left-prop-0"]')!;
+    standalone.root.querySelector<HTMLButtonElement>('[data-testid="left-props-more"]')!.click();
+    expect(standalone.root.querySelector<HTMLButtonElement>('[data-prop-id="left-prop-0"]')).toBe(standaloneFirst);
+    standalone.dispose();
+  });
+
+  it("synchronizes tabIndex and recent tiles in place when clicking brush cards in palette-card-window", () => {
+    resetSmartPaletteForTests();
+    try {
+      const { mapId, tileset } = seedProjectWithTreeKit();
+      const kitA: SectionStructureKitDef = {
+        ...structuredClone(TREE_2X2_KIT),
+        id: "brush-kit-a",
+        name: "나무 A",
+        rows: [
+          { tiles: [-1, -1], upperTiles: [10, 11] },
+          { tiles: [-1, -1], upperTiles: [12, 13] },
+        ],
+      };
+      const kitB: SectionStructureKitDef = {
+        ...structuredClone(TREE_2X2_KIT),
+        id: "brush-kit-b",
+        name: "나무 B",
+        rows: [
+          { tiles: [-1, -1], upperTiles: [14, 15] },
+          { tiles: [-1, -1], upperTiles: [16, 17] },
+        ],
+      };
+      store.update((draft) => {
+        draft.tilesets[tileset.id]!.structureKits = [kitA, kitB];
+      });
+      editorState.set({
+        currentMapId: mapId,
+        layer: "lower",
+        tool: "paint",
+        paintShape: "pen",
+        activePaletteStamp: null,
+        activeInteractivePropId: null,
+      });
+
+      const paletteHost = document.createElement("div");
+      paletteHost.dataset.testid = "smart-palette-root";
+      host.append(paletteHost);
+      renderTilePalette(paletteHost);
+
+      const cardWindow = paletteHost.querySelector<HTMLElement>(".palette-card-window")!;
+      expect(cardWindow).not.toBeNull();
+      const cards = Array.from(cardWindow.querySelectorAll<HTMLButtonElement>(".palette-brush-card"));
+      expect(cards.length).toBeGreaterThanOrEqual(2);
+      const [cardA, cardB] = cards as [HTMLButtonElement, HTMLButtonElement];
+      expect(cardA.tabIndex).toBe(0);
+      expect(cardB.tabIndex).toBe(-1);
+
+      // Focus card A, then click card B: DOM stays mounted, the single roving tab stop moves to B,
+      // and the recent-tiles row updates in place without rebuilding the palette.
+      cardA.focus();
+      cardB.click();
+      expect(paletteHost.querySelector(".palette-card-window")).toBe(cardWindow);
+      expect(cardB.getAttribute("aria-selected")).toBe("true");
+      expect(cardB.tabIndex).toBe(0);
+      expect(cardA.getAttribute("aria-selected")).toBe("false");
+      expect(cardA.tabIndex).toBe(-1);
+      expect(Array.from(cardWindow.querySelectorAll<HTMLElement>('[tabindex="0"]'))).toEqual([cardB]);
+      const tileB = cardB.dataset.paletteTile;
+      expect(paletteHost.querySelector(`[data-testid="palette-recent-${tileB}"]`)).not.toBeNull();
+    } finally {
+      resetSmartPaletteForTests();
+    }
   });
 });

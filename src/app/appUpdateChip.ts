@@ -1216,6 +1216,86 @@ export function renderAppUpdateChip(options: AppUpdateChipOptions): { readonly e
   };
 }
 
+function buildUpdateCheckRefreshSvg(sizePx = 16): SVGSVGElement {
+  const svg = document.createElementNS(SVG_NS, "svg");
+  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "1.75");
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  Object.assign(svg.style, {
+    display: "block",
+    width: `${sizePx}px`,
+    height: `${sizePx}px`,
+    pointerEvents: "none",
+  });
+  for (const d of ["M13 4.5A5.2 5.2 0 1 0 13.3 9", "M13 2v2.8h-2.8"]) {
+    const path = document.createElementNS(SVG_NS, "path");
+    path.setAttribute("d", d);
+    svg.append(path);
+  }
+  return svg;
+}
+
+/**
+ * 상단 헤더 우측의 상시 「업데이트 확인」 아이콘 버튼.
+ * 평소엔 조용한 아이콘(↻)으로 두고, 새 버전이 감지·다운로드·준비되면(appUpdateIndicatorView 활성)
+ * 녹색 업데이트 칩(renderAppUpdateChip)에 자리를 양보해 중복 아이콘을 막는다.
+ */
+export function renderAppUpdateCheckIconButton(options: {
+  readonly className?: string;
+  readonly beforeRestart?: AppUpdateBeforeRestart;
+} = {}): { readonly element: HTMLButtonElement; dispose(): void } {
+  const button = document.createElement("button");
+  button.type = "button";
+  if (options.className) button.className = options.className;
+  button.dataset.testid = "topbar-update-check";
+  button.setAttribute("aria-label", "업데이트 확인");
+  button.title = "업데이트 확인";
+  button.style.setProperty("-webkit-app-region", "no-drag");
+
+  let renderedKind: "idle" | "checking" | null = null;
+  const setIcon = (kind: "idle" | "checking"): void => {
+    if (renderedKind === kind) return;
+    renderedKind = kind;
+    button.replaceChildren(kind === "checking" ? buildSpinnerSvg(16) : buildUpdateCheckRefreshSvg(16));
+  };
+  setIcon("idle");
+
+  const paint = (status: AppUpdateStatus): void => {
+    const hasActiveChip = appUpdateIndicatorView(status.state) !== null;
+    button.hidden = hasActiveChip;
+    button.style.display = hasActiveChip ? "none" : "";
+    const checking = status.state.kind === "checking";
+    setIcon(checking ? "checking" : "idle");
+    button.setAttribute("aria-busy", checking ? "true" : "false");
+    const label = checking ? "업데이트 확인 중…" : "업데이트 확인";
+    button.title = label;
+    button.setAttribute("aria-label", label);
+  };
+
+  button.addEventListener("click", () => {
+    void triggerAppUpdateCheck({ beforeRestart: options.beforeRestart });
+  });
+
+  const updateBridge = bridge();
+  if (updateBridge) {
+    listeners.add(paint);
+    if (latest) paint(latest);
+    watch(updateBridge);
+  }
+
+  return {
+    element: button,
+    dispose: () => {
+      listeners.delete(paint);
+    },
+  };
+}
+
 /** 설정·도움말 등 상시 노출 영역의 「업데이트 확인」 단추 + 상태 문구. 데스크톱 앱에서만 그린다. */
 export function renderAppUpdateControl(options: AppUpdateControlOptions = {}): { readonly element: HTMLElement; dispose(): void } | null {
   const update = bridge();

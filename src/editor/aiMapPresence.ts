@@ -86,7 +86,7 @@ export function placedRegions(presences: readonly Presence[]): ReadonlyMap<strin
 
 /** 이름표 한 칸의 내용 글. 실행 중이면 지금 하는 일, 아니면 상태 라벨. */
 function tagText(presence: Presence): string {
-  return ` · ${presence.state === "working" ? presence.action : PRESENCE_LABEL[presence.state]}`;
+  return presence.state === "working" ? presence.action : PRESENCE_LABEL[presence.state];
 }
 
 function regionClass(presence: Presence, region: PresenceRegion | null): string {
@@ -110,6 +110,8 @@ function buildRegion(presence: Presence, region: PresenceRegion | null, index: n
     children: [
       el("span", { class: "ai-map-region-dot", text: `#${presence.no}`, attrs: { translate: "no" } }),
       el("b", { text: presence.name }),
+      // 「 · 」 는 따로 둔다 — 방향 C 의 지도 조각은 이름과 함께 이 점도 숨기고 동작만 남긴다.
+      el("span", { class: "ai-map-region-sep", text: " · ", attrs: { "aria-hidden": "true" } }),
       el("span", { class: "ai-status-map-status", text: tagText(presence) }),
       el("span", { class: "ai-status-map-caret", text: "▾", attrs: { "aria-hidden": "true" } }),
     ],
@@ -200,10 +202,15 @@ export function repositionAiMapPresence(): void {
 let watchFrame = 0;
 let watchTicks = 0;
 function watch(): void {
-  if (watchFrame || placed.length === 0 || typeof requestAnimationFrame !== "function") return;
+  if (!placed.some(item => item.region)) {
+    if (watchFrame && typeof cancelAnimationFrame === "function") cancelAnimationFrame(watchFrame);
+    watchFrame = 0;
+    return;
+  }
+  if (watchFrame || typeof requestAnimationFrame !== "function") return;
   const step = (): void => {
     watchFrame = 0;
-    if (placed.length === 0 || !layer?.isConnected || typeof requestAnimationFrame !== "function") return;
+    if (placed.length === 0 || !layer?.isConnected || !placed.some(item => item.region) || typeof requestAnimationFrame !== "function") return;
     // 레이어 사각형은 캐시한다 — 프레임마다 읽으면 같은 프레임의 앞선 DOM 쓰기(작업 목록·상태 줄) 뒤에서 강제 레이아웃이 돈다.
     // 크기·스크롤·도크 변화는 아래 무효화 훅이 알리고, 놓친 변화도 0.5초 안에 바로잡는다.
     watchTicks += 1;

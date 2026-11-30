@@ -6,6 +6,227 @@
 
 <!-- releases -->
 
+## 0.481.1 — 2026-11-30
+
+### 주요 변경
+
+- **editor** — sync portal warp badges per-frame and add visibility toggle (#5619) (`a6e4380`)
+- **editor,project** — eliminate checkpoint #1 freeze, share digest epoch, pause warmups during AI runs, and cut live DOM churn (#5596) (`7de29b8`)
+
+### 수정
+
+- **editor** — sync portal warp badges per-frame and add visibility toggle (#5619) (`a6e4380`)
+
+### 성능
+
+- **editor,project** — eliminate checkpoint #1 freeze, share digest epoch, pause warmups during AI runs, and cut live DOM churn (#5596) (`7de29b8`)
+
+## 0.481.0 — 2026-11-30
+
+### 주요 변경
+
+- **themes** — ship Carbon v2 steampunk_city overhaul & independent cyberpunk_city full-spectrum v8 (#5566) (`c104810`)
+- **editor** — eliminate AI chat typing lag and boot/palette main-thread stalls (#5601) (`cb82b6a`)
+- **editor,project** — cut relief pan spikes, digest traversal, and thumbnail churn further (#5594) (`19a5058`)
+
+### 기능
+
+- **themes** — ship Carbon v2 steampunk_city overhaul & independent cyberpunk_city full-spectrum v8 (#5566) (`c104810`)
+
+### 성능
+
+- **editor** — eliminate AI chat typing lag and boot/palette main-thread stalls (#5601) (`cb82b6a`)
+- **editor,project** — cut relief pan spikes, digest traversal, and thumbnail churn further (#5594) (`19a5058`)
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **v2** — jp city builder reads exact feature ids, no word rules (AUDIT §10 item 9) (#5605) (`d1a288b`)
+- **v2** — delete request skeleton and forced todo bounce (AUDIT §10 item 5) (#5607) (`179cf95`)
+- **v2** — delete request word tables unused after declare_turn (AUDIT §10 item 1) (#5606) (`61b5ddb`)
+- **v2** — kr-modern street shops from exact feature names (AUDIT §10 item 9) (#5603) (`4db66bb`)
+
+### 기타
+
+- v2: genre defaults read the declaration, not request words (§10 item 6a, AUDIT 4.6) (#5609) (`5aa3d21`)
+
+</details>
+
+## 0.480.0 — 2026-11-30
+
+### 주요 변경
+
+- **charsets,player** — expand Actor1:0~7 Track A·B·C pose sheets (ActorPoses17~40) and party auto-poses (#5587) (`969ff9e`)
+
+### 기능
+
+- **charsets,player** — expand Actor1:0~7 Track A·B·C pose sheets (ActorPoses17~40) and party auto-poses (#5587) (`969ff9e`)
+
+<details>
+<summary>개발</summary>
+
+### CI
+
+- **related-tests** — cap default PR runs to fast narrow <=4 chunks, skip drafts, and share mdc2-ci slots safely (#5615) (`8dd4c27`)
+- **merge-pr** — harden concurrent merge retries, conflict fail-fast, parity shard transition, and check-run pagination (#5613) (`53ceed2`)
+- **fast** — route non-fork ci-fast to dedicated mdc2-ci-fast lane (6 runners) and merge parity to 1 shard (#5612) (`47d25ab`)
+
+</details>
+
+## 0.479.0 — 2026-11-30
+
+### 주요 변경
+
+- **editor** — 상단 헤더 아이콘 미니멀 개편 — 업데이트 확인·도구 트레이 이동·자동 채우기 개명 (#5604) (`53f4975`)
+- **editor,project** — cut AI assistant streaming & checkpoint lag across 4 bottleneck clusters (#5591) (`8f53367`)
+
+### 기능
+
+- **editor** — 상단 헤더 아이콘 미니멀 개편 — 업데이트 확인·도구 트레이 이동·자동 채우기 개명 (#5604) (`53f4975`)
+
+### 성능
+
+- **editor,project** — cut AI assistant streaming & checkpoint lag across 4 bottleneck clusters (#5591) (`8f53367`)
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **ai-v2** — village/dungeon builders read spec ids, not name words (AUDIT §7, item 9) (#5598) (`3e971a4`)
+
+</details>
+
+## 0.478.0 — 2026-11-30
+
+### 주요 변경
+
+- **test-play,qa** — 테스트 실행 고속화·QA 워크벤치 및 AI QA 브리지 추가 (#5599) (`da62d38`)
+- **ai-v2** — declare_turn — request intent from the model's declaration, no keyword classifier (AUDIT §10.1 part A) (#5583) (`4d6e613`)
+
+### 기능
+
+- **test-play,qa** — 테스트 실행 고속화·QA 워크벤치 및 AI QA 브리지 추가 (#5599) (`da62d38`)
+- **ai-v2** — declare_turn — request intent from the model's declaration, no keyword classifier (AUDIT §10.1 part A) (#5583) (`4d6e613`)
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **ai-v2** — place target / mapSize — one rule for every builder (AUDIT §11, item 1 part B) (#5597) (`afa3c5b`)
+
+</details>
+
+## 0.477.1 — 2026-11-30
+
+### 주요 변경
+
+- **editor** — 기물 창 스크롤 튐·빈 썸네일 및 클릭·배치 렉 제거 (#5592) (`36fa9f1`)
+
+### 수정
+
+- **editor** — 기물 창 스크롤 튐·빈 썸네일 및 클릭·배치 렉 제거 (#5592) (`36fa9f1`)
+
+## 0.477.0 — 2026-11-30
+
+### 주요 변경
+
+- **editor** — 방향 C 3/3 — 왼쪽 열 대화를 맵마다 접고 개수·상태 점으로 (#5589) (`134ed5a`)
+
+### 기능
+
+- **editor** — 방향 C 3/3 — 왼쪽 열 대화를 맵마다 접고 개수·상태 점으로 (#5589) (`134ed5a`)
+
+## 0.476.0 — 2026-11-30
+
+### 주요 변경
+
+- **editor** — 방향 C 2/3 — 아래 한 줄 바·조수 입구 하나·진행 줄 (#5572 대체) (#5582) (`da19524`)
+
+### 기능
+
+- **editor** — 방향 C 2/3 — 아래 한 줄 바·조수 입구 하나·진행 줄 (#5572 대체) (#5582) (`da19524`)
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **ai-v2** — judge word tables → data fields (AUDIT item 4 part 2: 6.6–6.10) (#5577) (`4785839`)
+
+### 스타일
+
+- **battle** — switch retro enemy idle to Octopath-style calm breathing (OT-B) (#5585) (`6a73ca8`)
+
+</details>
+
+## 0.475.0 — 2026-11-30
+
+### 주요 변경
+
+- **assets** — complete final 38 ScarloxyPeople paired faces, busts & full portraits (94/94 · 337/337 100%) (#5581) (`2de7452`)
+
+### 기능
+
+- **assets** — complete final 38 ScarloxyPeople paired faces, busts & full portraits (94/94 · 337/337 100%) (#5581) (`2de7452`)
+
+## 0.474.1 — 2026-11-30
+
+### 주요 변경
+
+- **editor** — 영역 드래그 직후 입력창이 먼저 뜨고 초점이 가게 한다 (#5572) (`7b011a7`)
+
+### 수정
+
+- **editor** — 영역 드래그 직후 입력창이 먼저 뜨고 초점이 가게 한다 (#5572) (`7b011a7`)
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **ai-v2** — request-matching gates read todo asked declarations, drop readers.ts word regexes (AUDIT item 4) (#5574) (`3f2e762`)
+- **ai-v2** — prompt cards and region tools stop loading by request words (AUDIT item 3) (#5570) (`2784da3`)
+
+</details>
+
+## 0.474.0 — 2026-11-30
+
+### 주요 변경
+
+- **assets** — add paired faces, busts & full portraits for Wizarding 1–5 (35/35) and ScarloxyPeople Batch 2 (+29 → 56/94) (#5556) (`23f26cb`)
+
+### 기능
+
+- **assets** — add paired faces, busts & full portraits for Wizarding 1–5 (35/35) and ScarloxyPeople Batch 2 (+29 → 56/94) (#5556) (`23f26cb`)
+
+## 0.473.0 — 2026-11-30
+
+### 주요 변경
+
+- **monster** — add 22 verified JRPG 5x4 battle motion sheets (38 -> 60 base roster) (#5576) (`599bc80`)
+- **ci,release** — app-update-e2e 고속화·중복 PR 런 차단 및 bake:demos 캐시 키 단일 패스화 (#5573) (`8f191e2`)
+
+### 기능
+
+- **monster** — add 22 verified JRPG 5x4 battle motion sheets (38 -> 60 base roster) (#5576) (`599bc80`)
+
+### 성능
+
+- **ci,release** — app-update-e2e 고속화·중복 PR 런 차단 및 bake:demos 캐시 키 단일 패스화 (#5573) (`8f191e2`)
+
+<details>
+<summary>개발</summary>
+
+### 문서
+
+- **openwiki** — prune obsolete pages, merge duplicates, fix mojibake and stale facts (#5569) (`0f9d08d`)
+
+</details>
+
 ## 0.472.0 — 2026-11-30
 
 ### 주요 변경

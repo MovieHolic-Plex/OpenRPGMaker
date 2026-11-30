@@ -1,5 +1,49 @@
 # Editor Pre-edit Routing & Cautions
 
+## 편집기 화면 — 방향 C 한 줄 크롬 (2026-11-30)
+
+오너가 고른 시안 C(`mock-C.png`)에 맞춘 화면 정리다. **기능은 지우지 않고 집만 옮겼다** — 아래 표가 옛 자리 → 새 자리다.
+
+| 기능 | 옛 자리 | 새 자리 (코드) |
+|---|---|---|
+| 왼쪽 열 접기 | 미니맵 머리 ◧ | 톱바 왼쪽 끝 `topbar-sidebar-toggle` (`menu.ts renderSidebarToggle` → `toggleLeftColumn`). 미니맵 ◧ 는 DOM 에만 |
+| 맵 설정 · 분위기 · 월드 보드 · 맵 바꾸기 | 미니맵 머리 ⚙ ☀ ◈ · 맵 이름 | 톱바 맵 이름 메뉴 `menu-map-crumb` → `menu-map-settings` · `menu-map-mood` · `menu-map-world-board`(M) · `menu-map-switch` · `menu-map-minimap` (`mapMenuCommands`). 분위기·맵 바꾸기는 미니맵을 먼저 띄운다 |
+| 미니맵 | 늘 떠 있음(접기 −/+) | 평소 숨김(`oprn:floating-minimap-shown`). 오른쪽 아래 배율 알약 지도 단추 `canvas-zoom-minimap`, 맵 메뉴, ⌘K 「화면: 미니맵 보기/숨기기」가 `FLOATING_MINIMAP_TOGGLE_EVENT` 로 띄운다. 머리 × 는 닫기. 숨은 동안 썸네일·오버레이를 그리지 않는다 |
+| 배율 | 가운데 위 도구 알약의 `editor-zoom-group` | 오른쪽 아래 `canvas-zoom-pill` (`canvasToolPill.ts renderCanvasZoomPill`, 호스트는 `editorZoomToolbar.setCanvasZoomPillHost`): [지도 \| `canvas-zoom-out` · `editor-zoom-group`(목록은 위로) · `canvas-zoom-in`] |
+| 저장 상태 | 톱바 오른쪽 | 경로 바로 뒤 옅은 글자(`toolbar-save`, 같은 testid). 평소 「저장됨」 한 낱말 — 시각은 title(「저장됨 HH:MM — 프로젝트 저장 (Ctrl+S)」). 예제(?demo=)는 「예제」 — 「예제 · 저장 안 됨」은 title·aria-label, 「이 탭에만 있어요」는 상태 줄(`toolbar-save-autosave`) — 캔버스 위 예제 띠(`save-skip-banner`)는 띄우지 않는다 |
+| 경로의 프로젝트 이름 | 전체 이름(말줄임) | 부제(`:` · ` — ` 뒤)를 뗀 앞 이름(`projectCrumbLabel`). 전체 이름은 title·프로젝트 메뉴 |
+| 기물 · NPC·이벤트 떠 있는 창 | 좌하단 독 `canvas-bottom-dock` | 독 막대는 hidden(DOM 유지). 창은 O·D / U 단축키와 ⌘K 「플로팅 오브젝트 팔레트」, 톱바 레이어 기물·이벤트가 같은 일을 한다 |
+| 팔레트 종류 | 팔레트 맨 위 「기물 \| 타일」 | 없음 — 팔레트는 톱바 레이어를 따른다(`paletteKindToggle.ts` 는 남김) |
+| 자주 쓰는 타일 | 팔레트 머리 줄 | 팔레트 ⋯ 메뉴 맨 위 「자주 쓰는 타일」(`palette-recent-*` testid 그대로). 머리 줄은 `palette-head-title`(「바닥 타일」/「상위 타일」) + 검색 · ⋯ |
+| 브러시 카드 | 이름 붙은 2열 카드 | 이름 없는 56px 견본 4열(이름은 title·aria-label). 칩은 한 줄 가로 스크롤(「이 맵」 · 「전체」, 원래 이름은 title) |
+
+- 톱바는 52px, 가운데 레이어 분절은 회색 트랙 + 흰 띄운 칸(13px). 상품 점 「O OPRN Studio」 은 DOM 에만(aria-hidden).
+- 남은 단계(다음 PR): 사이드바 스레드 접기.
+
+### 아래 한 줄 바 · 진행 줄 (방향 C 2/3, 2026-11-30)
+
+조수의 입구는 **캔버스 아래 바 하나**다(`panels/canvasCommandBar.ts`, `canvas-command-bar`): [도구 \| 되돌리기 · 다시 실행 \| ✦ 입력 · 보내기].
+진행은 **바 바로 위 한 줄**(`panels/canvasLiveLine.ts`, `canvas-live-line`)이 말한다. 원천은 `aiPresence` 하나다.
+
+| 기능 | 옛 자리 | 새 자리 (코드) |
+|---|---|---|
+| 그리기 · 영역 · WFC · 되돌리기 | 가운데 위 알약 `.canvas-toolbar` | 같은 노드를 바 왼쪽 칸으로 옮겼다(`editor-zoom-controls`·`tool-*` testid 그대로). 다시 실행 `canvas-tool-redo` 를 더했다. 고른 도구는 파란 판 |
+| 작은 일 맡기기 | 알약 `small-task-open` | ⌘K 「조수: 작은 일 맡기기」(`commandRegistry` `small-task-open` → `smallTask/capsule.openCanvasSmallTask`, 바 위로 열린다) |
+| 조수 열기 | 톱바 「조수」 `topbar-assistant` · 우하단 ✦ 알약 `floating-ai-pill` | 바의 ✦ `canvas-command-open-assistant`. 두 옛 단추는 DOM 에만(hidden) |
+| 조수에게 한 줄 시키기 | 조수 도크 입력만 | 바 입력 `canvas-command-input`(Enter) → `sendCommandBarText` → 지금 대화(`sendAiBootIntent`, 도크가 없으면 예약 후 연다) |
+| 영역 드래그 지시 막대 | 영역 옆에 떠 있는 `selection-action-chips`(#5572 입력 먼저) | 같은 막대가 바의 입력 자리 `canvas-command-selection-slot` 에 꽂힌다(`EditScene.layoutDomOverlays` → `commandBarSelectionSlot()`, `.is-docked`, 위치 계산 없음). 앞에 「선택한 W×H」 조각 `selection-chip-size` — 누르면 빠른 동작·구역 태그·더 보기·해제 줄이 바 위로 펼친다. 바는 초점 고리를 두른다(`.has-selection`). 바가 없는 화면(AI 스튜디오 등)은 예전처럼 떠 있다 |
+| 조수 실시간 작업 카드 | 왼쪽 위 어두운 `ai-canvas-activity` | 진행 줄. 카드는 아래 바가 있을 때 `display:none`(DOM·상태 유지) |
+| 팀 날개 | 오른쪽 `ai-team-wing` · 도크 안 `ai-team-wing-inline` | 진행 줄 + 항목을 누르면 뜨는 작업 팝오버(`aiPresencePopover`). 날개는 아래 바가 있을 때 그리지 않는다 |
+| 진행 줄 | — | 「◌ 동작 · 맵 · N단계 \| ● 다른 맵 … +N ■」. 항목 → 작업 팝오버, +N → 작업 목록, ■ → 모두 멈춤. 끝난 일만 남으면 6초 뒤 숨는다 |
+| 지도 위 작업 표시 | 「#1 이름 · 동작 ▾」 머리띠 | 「◌ 동작」 한 조각이 점선 상자 위에 뜬다(번호·이름·▾ 는 DOM 에만, 누르면 같은 팝오버) |
+| 이벤트 표시(칠하는 레이어) | Ⓔ 원 배지 | 작은 호박색 점(`editSceneEventMarkers.createEventBadgeMarker`). 무엇인지는 마우스 말풍선, 그림은 이벤트 레이어 |
+| 포털 「⇢ 목적지」 배지 | 모든 레이어 | 이벤트 레이어에서만(`canvasPortalBadges` `data-edit-layer`). 팬·줌 시 DOM 재생성 없이 같은 프레임에 `translate3d` 동기 갱신(화면 픽셀 정밀도). 끄기/켜기(`editorState.showPortalBadges` · `oprn:canvas-portal-badges-shown`): 이벤트 패널 머리줄 `event-portal-badges-toggle`, 맵 이름 메뉴 `menu-map-portal-badges`, ⌘K `canvas-portal-badges-toggle` |
+
+- 계약: `test/canvasCommandBar.test.ts`(바 순서·보내기·꽂힘·「선택한 W×H」·진행 줄), `test/editorPanelsSuite22.test.ts`(알약: 되돌리기·다시 실행),
+  `test/studioBarActions.test.ts`(톱바 조수는 DOM 에만). e2e 는 조수 입구를 `canvas-command-open-assistant` 로 연다.
+- 계약: `test/studioBarActions.test.ts`(왼쪽 묶음 순서·맵 메뉴 항목), `test/floatingMinimapHud.test.ts`(숨김 기본·이벤트로 띄움),
+  `test/editorPanelsSuite22.test.ts`(배율 알약 구성).
+
 ## 기물 단위 편집 — 바닥 / 상위 / 기물 / 이벤트 (2026-11-29)
 
 레이어 줄은 [지형 | 바닥 | 상위 | 기물 | 이벤트] 다. 바닥·상위는 예전 그대로 칸마다 칠하는 타일 층이고 각자 팔레트를 가진다.
@@ -7,7 +51,7 @@
 `"upper"` 그대로 두고 `upperEditUnit`(기본 `"tile"` = 상위, `"object"` = 기물)이 둘을 가른다
 (`objectEditMode.ts` `editSurfaceOf`/`editSurfacePatch`, 단축키 Shift+2 상위 · Shift+4 기물, 명령 「레이어: 기물」).
 
-- **팔레트 맨 위 「기물 | 타일」**(`panels/paletteKindToggle.ts`, `palette-kind-toggle`): 따로 기억하는 상태가 없고 위 레이어 줄과 같은
+- **팔레트 맨 위 「기물 | 타일」**(`panels/paletteKindToggle.ts`, `palette-kind-toggle`) — 2026-11-30 방향 C 부터 달지 않는다(팔레트는 톱바 레이어를 따른다). 옛 설명: 따로 기억하는 상태가 없고 위 레이어 줄과 같은
   `editSurfaceOf` 를 읽는다. 「타일」은 마지막으로 쓴 타일 층(바닥/상위, 기본 바닥)으로, 「기물」은 기물 보기로 간다. 이벤트·지형 붓에서는 숨는다.
   `tilePalette.ts` 의 보조 자식(`isAuxiliaryPaletteChild`)이라 제자리 팔레트 재사용을 깨지 않는다.
 - **기물 보기**(`isObjectEditMode` = upper + object + 지형 붓·스포이트 아님): 팔레트는 기물 패널(`createLeftPropsPane`,
@@ -71,7 +115,7 @@ NPC/길찾기 비용은 여전히 맵 내용에 따라 늘어난다. 성능 증�
 활성 표시를 가른다. 바닥·상위를 누르면 relief/event 도구에서 칠하기로 돌아온다.
 
 옛 타일 도구 줄의 「도구」 메뉴(`sidebar-tools-menu`: 복사·붙여넣기·집기·밀기·통행·높이)는 **삭제됐다**(2026-09-26, 사용자 결정 — 거의 안 보고 쓸모가 없었다).
-복사·붙여넣기는 Ctrl+C/V 와 선택 칩, 집기·밀기·통행은 단축키(I·4·6)로 남는다. 경로:
+복사·붙여넣기는 Ctrl+C/V 와 선택 칩, 집기·밀기·통행은 단축키(I·4·6)로 남는다. 영역을 드래그로 잡으면 선택 바의 입력창이 먼저 뜨고 초점이 간다(아래 보조 줄의 더보기·단축키로 복사·붙여넣기·지우기). 자세한 바 동작은 [editor-ai-panel.md](editor-ai-panel.md) 「영역 드래그 지시 바」. 경로:
 
 | 층 | 파일 |
 |---|---|

@@ -8,7 +8,10 @@ name: ci-related-tests
 #   «넓은 변경»(그래프로 닿는 시험 > 1200 또는 바뀐 파일 > 80 — 공용 허브 모듈을 건드린 PR)은 상한 없이 닿는 시험 전부를 12조각으로 돈다(ci-full 의 그 PR 판).
 #   조각 잡 이름은 `related-tests (n)` 이다. 정보용인 것은 그대로다(merge-pr 필수 체크 아님).
 #   아래 «깊이 1» 설명은 옛 판의 근거로 남긴다.
-# 러너는 ci-vitest-files.yml 과 같은 GitHub 호스티드(ubuntu-latest)다(#5022 가 무거운 잡을 호스티드로 옮겼다).
+# 러너: 2026-12-01 부터 mdc2(CI 러너 5대: mdc2-2~6, 러너마다 4코어/20GB, 슬라이스 20코어/100GB 상한)와 GitHub 호스티드가 나눠 맡는다.
+#   related-select 가 러너 API 로 놀고 있는 mdc2-ci 러너를 세고(기다리는 mdc2-ci 잡은 뺀다) 그만큼만 mdc2 로 보낸다.
+#   mdc2 가 바쁘거나 꺼져 있거나 비밀 MDC2_RUNNERS_READ_TOKEN 이 없으면 0 자리 → 전부 호스티드(멈추는 조각 없음).
+#   포크 PR 은 늘 호스티드다. 끄기: 저장소 변수 CI_MDC2=off(코드 변경 없음).
 #
 # 왜 (2026-11-24): PR 에는 ci-fast(타입체크·빌드·패리티·정적)만 돌고 전체 vitest(약 3,000파일, 시험 시간 합 16.5시간)는 ci-full 만 돈다.
 #   그래서 «내가 바꾼 코드의 시험» 이 빨간 채 머지돼 4시간 뒤 ci-full 에서야 잡혔다. `npm run test:changed`(vitest --changed)는 import 그래프를
@@ -31,6 +34,7 @@ on:
   pull_request:
     branches:
       - main
+    types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
     inputs:
       base:
@@ -39,6 +43,10 @@ on:
         type: string
       head:
         description: "비교 대상 커밋/참조 (기본 HEAD)"
+        required: false
+        type: string
+      mdc2_chunks:
+        description: "mdc2 로 보낼 조각 수를 강제한다(러너 점검용, 비우면 빈 자리만큼)"
         required: false
         type: string
       selector_args:
@@ -52,10 +60,12 @@ concurrency:
 
 permissions:
   contents: read
+  actions: read   # mdc2 빈 자리 세기: mdc2-ci 를 기다리는 잡 수
 
 jobs:
   select:
     name: related-select
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
@@ -63,6 +73,65 @@ jobs:
       mode: ${{ steps.select.outputs.mode }}
       matrix: ${{ steps.select.outputs.matrix }}
     steps:
+      # mdc2 빈 자리 세기 (2026-12-01): mdc2 CI 러너(라벨 mdc2-ci) 중 온라인·놀고 있는 대수 − 이미 mdc2-ci 를 기다리는 잡 수.
+      # 러너 목록 API 는 Administration 읽기 권한이 필요해 GITHUB_TOKEN 으로는 못 본다 → 비밀 MDC2_RUNNERS_READ_TOKEN
+      # (이 저장소만·Administration: Read-only 인 fine-grained 토큰). 이 스텝은 체크아웃 전에 돌고 토큰은 이 스텝 env 에만 있다.
+      # 비밀 없음·API 실패·포크 PR·저장소 변수 CI_MDC2=off → 0 자리 = 전 조각 호스티드. mdc2 가 꺼져 있으면 온라인 0 대라 역시 0 이다.
+      # 수동 실행의 mdc2_chunks 입력은 자리 수를 강제한다(러너 점검용).
+      - name: mdc2 빈 자리 세기
+        id: mdc2
+        env:
+          USE_MDC2: ${{ vars.CI_MDC2 != 'off' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
+          FORCE: ${{ inputs.mdc2_chunks }}
+          RUNNERS_TOKEN: ${{ secrets.MDC2_RUNNERS_READ_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -uo pipefail
+          free=0
+          if [ "$USE_MDC2" != "true" ]; then
+            why="꺼짐(포크 PR 또는 CI_MDC2=off)"
+          elif [ -n "${FORCE:-}" ]; then
+            free=$FORCE; why="수동 강제"
+          elif [ -z "${RUNNERS_TOKEN:-}" ]; then
+            why="MDC2_RUNNERS_READ_TOKEN 없음"
+          else
+            api_ok=true
+            if ! runners_json=$(curl -fsS -m 10 -H "Authorization: Bearer $RUNNERS_TOKEN" -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/$REPO/actions/runners?per_page=100" 2>/dev/null); then
+              api_ok=false
+            elif ! idle=$(printf '%s' "$runners_json" | jq -e '[.runners[] | select(.status == "online" and (.busy | not) and any(.labels[]; .name == "mdc2-ci"))] | length' 2>/dev/null); then
+              api_ok=false
+            fi
+            # 이미 mdc2-ci 자리를 기다리는 잡(다른 PR 이 방금 받아 간 자리)을 뺀다. API 조회 실패 시 안전하게 0(호스티드 폴백).
+            waiting=0
+            if [ "$api_ok" = "true" ]; then
+              for st in queued in_progress; do
+                if ! run_ids=$(gh api "repos/$REPO/actions/runs?status=$st&per_page=50" --jq '.workflow_runs[].id' 2>/dev/null); then
+                  api_ok=false; break
+                fi
+                for run in $run_ids; do
+                  if ! n=$(gh api "repos/$REPO/actions/runs/$run/jobs?per_page=100" --jq '[.jobs[] | select(.status == "queued" and any(.labels[]; . == "mdc2-ci"))] | length' 2>/dev/null); then
+                    api_ok=false; break 2
+                  fi
+                  waiting=$((waiting + n))
+                done
+              done
+            fi
+            if [ "$api_ok" != "true" ]; then
+              free=0; why="API 조회 실패 — 호스티드 폴백"
+            else
+              raw_free=$(( idle > waiting ? idle - waiting : 0 ))
+              # 동시 PR 간 TOCTOU 과할당을 막기 위해 PR당 최대 3자리까지만 mdc2-ci 에 배정한다.
+              max_per_pr=3
+              free=$(( raw_free > max_per_pr ? max_per_pr : raw_free ))
+              why="놀고 있는 mdc2-ci ${idle}대 − 기다리는 잡 ${waiting}개 (PR당 상한 ${max_per_pr})"
+            fi
+          fi
+          [[ "$free" =~ ^[0-9]+$ ]] || free=0
+          echo "mdc2 자리 ${free} (${why})" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "free=$free" >> "$GITHUB_OUTPUT"
+
       # pull_request 체크아웃은 「PR 머리 + 지금 main」 병합 커밋이라 HEAD^1 = main 이다(ci-fast.yml 과 같다) — 이력은 둘이면 된다.
       # 선택기(testImportGraph.mjs)는 git ls-files 로 전체 경로를 읽고, 코드(.ts/.js 등)와 .omo/test-timings.json 만 디스크에서 읽는다.
       # 대형 비코드 폴더·JSON·바이너리를 빼 30,599파일(532MB) → 13,504파일(~120MB)로 줄인다.
@@ -109,13 +178,36 @@ jobs:
           BASE: ${{ inputs.base }}
           HEAD_REF: ${{ inputs.head }}
           SELECTOR_ARGS: ${{ inputs.selector_args }}
+          PR_WIDE_LABEL: ${{ github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'ci-wide') }}
+          MDC2_FREE: ${{ steps.mdc2.outputs.free || '0' }}
         run: |
           set -euo pipefail
-          if [ "$EVENT" = "pull_request" ]; then base="HEAD^1"; head="HEAD"; else base="$BASE"; head="${HEAD_REF:-HEAD}"; fi
+          extra_args=()
+          if [ "$EVENT" = "pull_request" ]; then
+            base="HEAD^1"; head="HEAD"
+            # 기본 PR 푸시는 빠른 narrow(최대 4조각, 3~5분)로 묶어 호스티드 40슬롯 포화를 막는다.
+            # 넓은 검사가 필요하면 PR 에 `ci-wide` 라벨을 붙이거나 수동(workflow_dispatch)으로 돌린다.
+            if [ "$PR_WIDE_LABEL" != "true" ]; then
+              extra_args+=(--no-wide --chunks 4)
+            fi
+          else
+            base="$BASE"; head="${HEAD_REF:-HEAD}"
+          fi
           mkdir -p "$RUNNER_TEMP/related"
           # shellcheck disable=SC2086 — SELECTOR_ARGS 는 공백으로 나눈 인자 목록이다(수동 실행 전용).
-          node scripts/vitest-related.mjs --base "$base" --head "$head" --out "$RUNNER_TEMP/related/all.list" --matrix "$RUNNER_TEMP/related/matrix.json" --summary "$GITHUB_STEP_SUMMARY" $SELECTOR_ARGS
+          node scripts/vitest-related.mjs --base "$base" --head "$head" --out "$RUNNER_TEMP/related/all.list" --matrix "$RUNNER_TEMP/related/matrix.json" --summary "$GITHUB_STEP_SUMMARY" "${extra_args[@]}" $SELECTOR_ARGS
           count=$(grep -c . "$RUNNER_TEMP/related/all.list" || true)
+          # mdc2 자리 나누기: 위 «mdc2 빈 자리 세기» 가 센 수만큼 앞 조각을 mdc2 로, 나머지는 호스티드로 보낸다.
+          want=$(node -p 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).chunk.length' "$RUNNER_TEMP/related/matrix.json")
+          granted=$(( MDC2_FREE < want ? MDC2_FREE : want ))
+          node -e '
+            const fs = require("fs");
+            const [file, granted] = [process.argv[1], Number(process.argv[2])];
+            const { chunk } = JSON.parse(fs.readFileSync(file, "utf8"));
+            const include = chunk.map((id, i) => ({ chunk: id, mdc2: i < granted }));
+            fs.writeFileSync(file, JSON.stringify({ include }));
+          ' "$RUNNER_TEMP/related/matrix.json" "$granted"
+          echo "mdc2 조각 ${granted}개 · 호스티드 $((want - granted))개" >> "$GITHUB_STEP_SUMMARY"
           {
             echo "count=${count}"
             echo "mode=$(cat "$RUNNER_TEMP/related/mode.txt")"
@@ -136,23 +228,45 @@ jobs:
   related-tests:
     name: related-tests (${{ matrix.chunk }})
     needs: select
-    if: needs.select.outputs.count != '0'
-    runs-on: ubuntu-latest
+    if: needs.select.result == 'success' && needs.select.outputs.count != '0'
+    # related-select 가 조각마다 정한 러너(matrix.mdc2: mdc2 빈 자리만큼 true, 나머지 false → ubuntu-latest). 포크 PR 은 이 식에서도 호스티드다.
+    runs-on: ${{ github.event_name != 'pull_request_target' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && matrix.mdc2 && fromJSON('["self-hosted","linux","x64","mdc2","mdc2-ci"]') || 'ubuntu-latest' }}
     # 넓은 변경은 시간 상자 없이 닿는 시험 전부를 돈다(조각 12개 — 한 조각 예상 40분 안팎).
     timeout-minutes: ${{ needs.select.outputs.mode == 'wide' && 120 || 20 }}
     strategy:
       fail-fast: false
       # 넓은 변경은 조각 12개를 한 번에 돈다(보통은 상한 8). 2026-11-26 Pro 한도 40(05:39Z 동시 41 실측), ci-full 이 25자리를 써도 15가 남는다.
       # 전에는 6/4(호스티드 20 시절 값)이라 넓은 변경 PR 이 조각 절반을 40분씩 기다렸다(#5187: 6개 실행·6개 대기).
-      max-parallel: ${{ needs.select.outputs.mode == 'wide' && 12 || 8 }}
+      max-parallel: ${{ needs.select.outputs.mode == 'wide' && 8 || 4 }}
       matrix: ${{ fromJSON(needs.select.outputs.matrix) }}
     env:
       VITEST_WORKERS: "4"
       # vitest 시간 상자(초). 넘으면 vitest 를 끊고 빨강이다. 720 = 예상 480초 조각의 실제 최대(×1.15) 위(2026-11-26 153 조각 재보정, PR 본문).
       VITEST_TIMEBOX_SECONDS: ${{ needs.select.outputs.mode == 'wide' && '6600' || '720' }}
     steps:
+      # mdc2 러너는 작업 폴더를 잡 사이에 남긴다(job-completed 훅). 다른 워크플로가 남긴 sparse 설정이 섞이면 추적 파일이 빠진 채
+      # 체크아웃된다(2026-12-01 실측: test/fakeDom.ts 없음 → ERR_MODULE_NOT_FOUND). 이 잡은 호스티드처럼 빈 폴더에서 받는다.
+      - name: mdc2 작업 폴더 비우기
+        if: runner.environment == 'self-hosted'
+        run: |
+          set -euo pipefail
+          find "$GITHUB_WORKSPACE" -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +
+
       # 조각 목록을 체크아웃 전에 받아, 이 조각이 public/assets/shared(257MB·3,978파일)를 읽는 시험을 포함하는지 먼저 판단한다.
+      # mdc2 에서 아티팩트 목록 요청이 ETIMEDOUT 으로 한 번 끊긴 적이 있어(2026-12-01) 실패하면 30초 뒤 한 번 더 받는다.
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        id: lists
+        continue-on-error: true
+        with:
+          name: related-lists
+          path: ${{ runner.temp }}/related
+
+      - name: 조각 목록 다시 받기 전 대기
+        if: steps.lists.outcome == 'failure'
+        run: sleep 30
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        if: steps.lists.outcome == 'failure'
         with:
           name: related-lists
           path: ${{ runner.temp }}/related

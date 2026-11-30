@@ -25,7 +25,7 @@ export function createV2Turn(request: PiAgentRequest, options: TurnOptions, io: 
   const { reinject, newBatch } = turnReinject(turn);
   const { autoBuild, lateBuildPending } = turnAutoBuild(turn);
   const { lateTool } = turnLateTools(turn);
-  const { tools, stateCard, firstPromptSuffix, beforeFirstPrompt, keepToolsOn } = turnModelHooks(turn);
+  const { tools, stateCard, firstPromptSuffix, beforeFirstPrompt, keepToolsOn } = turnModelHooks(turn, lateTool);
   const { afterMain } = turnAfterMain({ ...turn, vqaStep, refreshChecks, stamp, reinject, newBatch, autoBuild, lateBuildPending, lateTool });
   const { finishTurn } = turnFinish({ ...turn, refreshChecks, stamp });
   const hooks: PiAssistantV2Hooks = {
@@ -33,6 +33,8 @@ export function createV2Turn(request: PiAgentRequest, options: TurnOptions, io: 
     // 이름으로 바로 부른 호출도 같은 길로 — 묶음 밖 v2 도구는 그 자리에서 지어 싣는다(lateTools.ts).
     lazyTool: lateTool,
     // load_tools 가 목록에 없는 요청(장소만 까는 요청)에는 그 도구를 권하지 않는다 — 관문이 도구를 실은 뒤 «load_tools 로 실어라» 가 나가 모델이 없는 도구를 불렀다(2026-11-12 Haiku prison·mine).
+    // 옛 도구로만 풀린 이름도 할 일 감싸개로 — writeTools 에 실제 도구 이름이 남는다(finishGate «하나도 안 바뀜»).
+    wrapFallback: (tool) => turn.session.loop.wrapLate?.(tool) ?? tool,
     unknownToolText: (name) => unknownToolText(name, state.exposure?.tools.some((t) => t.name === "load_tools") ? state.exposure.lazy : new Map()),
     callSchema: (name) => state.exposure?.callSchema(name),
     stateCard,

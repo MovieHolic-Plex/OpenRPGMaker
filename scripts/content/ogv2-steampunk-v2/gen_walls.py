@@ -1,0 +1,1061 @@
+#!/usr/bin/env python3
+"""Track 1: 7 Modular Steampunk Exterior Walls, Brass Girder Band, Iron Parapet Railing,
+and Wrought-Copper Exhibition Arcade Wall for steampunk-ogv2-v2.
+
+Outputs into tiledata/steampunk-ogv2-v2/modular/:
+  1. sp-v2-wall-victorian-brick.png   (64x48, 4x3 tiles: LeftQuoin, MidPlain, MidPilaster, RightQuoin)
+  2. sp-v2-wall-brass-iron.png        (64x48, 4x3 tiles: dark riveted boiler-iron + warm brass angle-irons)
+  3. sp-v2-wall-soot-ashlar.png       (64x48, 4x3 tiles: smoky London limestone ashlar + dressed quoins)
+  4. sp-v2-wall-timber-industrial.png (64x48, 4x3 tiles: warm ochre plaster + iron/timber frame, NO mid-tile h-beams)
+  5. sp-v2-wall-copper-arcade.png     (64x32, 4x2 tiles: wrought-copper & arched glass hall wall, 8px muntin phase)
+  6. sp-v2-band-brass-girder.png      (48x16, 3x1 tiles: riveted brass/iron I-beam fascia corbel band)
+  7. sp-v2-parapet-iron-rail.png      (48x16, 3x1 tiles: cast-iron & stone factory parapet railing)
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+from PIL import Image, ImageDraw
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from common import Canvas, R, RGBA, TRANSPARENT, darken_px, hash2d, save_png  # noqa: E402
+
+STEM_VICTORIAN_BRICK = "sp-v2-wall-victorian-brick"
+STEM_BRASS_IRON = "sp-v2-wall-brass-iron"
+STEM_SOOT_ASHLAR = "sp-v2-wall-soot-ashlar"
+STEM_TIMBER_INDUSTRIAL = "sp-v2-wall-timber-industrial"
+STEM_COPPER_ARCADE = "sp-v2-wall-copper-arcade"
+STEM_BRASS_GIRDER = "sp-v2-band-brass-girder"
+STEM_PARAPET_IRON_RAIL = "sp-v2-parapet-iron-rail"
+
+
+# ---------------------------------------------------------------------------
+# 1. sp-v2-wall-victorian-brick (64x48 = 4x3 tiles)
+#    Warm Victorian red-burgundy running-bond brick + soot-dressed limestone
+#    corner quoins + brick/stone pilaster + soot limestone plinth (y=40..47).
+# ---------------------------------------------------------------------------
+def build_victorian_brick() -> Image.Image:
+    c = Canvas(64, 48, R("brick", 3))
+
+    # 16px-periodic running-bond Victorian brick across y=0..39
+    for y in range(40):
+        ty = y % 16
+        course = ty // 4
+        cy = ty % 4
+        shift = 0 if (course % 2 == 0) else 4
+
+        for x in range(64):
+            tx = x % 16
+            col = x // 16
+            u = (tx - shift) % 16
+            bidx = u // 8
+            bx = u % 8
+
+            wraps_seam = (course % 2 == 1) and (bidx == 1)
+            col_salt = 0 if wraps_seam else col
+            bhash = hash2d(bidx + col_salt * 11, course, 101)
+            ghash = hash2d(tx + col_salt * 5, ty, 109)
+
+            if cy == 3 or bx == 7:
+                # Lime/soot mortar joints
+                if cy == 3 and bx == 7:
+                    col_px = R("brick", 0)
+                elif cy == 3:
+                    col_px = R("stone", 2) if (ghash % 3 == 0) else R("brick", 1)
+                else:
+                    col_px = R("brick", 1) if cy > 0 else R("stone", 2)
+            else:
+                pick = bhash % 10
+                if pick == 0:
+                    # Coal-soot weathered header brick (cha 2..4)
+                    if cy == 0:
+                        col_px = R("cha", 4) if bx < 5 else R("cha", 3)
+                    elif cy == 1:
+                        col_px = R("cha", 3) if ghash % 3 != 0 else R("brick", 2)
+                    else:
+                        col_px = R("cha", 2)
+                elif pick in (1, 2, 3):
+                    # Rich Victorian crimson-terracotta brick (aka 3..6)
+                    base_i = 3 if (bhash % 2 == 0) else 4
+                    if cy == 0:
+                        col_px = R("aka", min(6, base_i + 1)) if bx < 5 else R("aka", base_i)
+                    elif cy == 1:
+                        col_px = R("aka", base_i) if ghash % 3 != 0 else R("brick", 4)
+                    else:
+                        col_px = R("aka", max(2, base_i - 1))
+                else:
+                    # Classic warm London brick (brick 2..5)
+                    base_i = 3 if (bhash % 3 != 0) else 2
+                    if cy == 0:
+                        col_px = R("brick", min(5, base_i + 2)) if bx < 5 else R("brick", base_i + 1)
+                    elif cy == 1:
+                        col_px = R("brick", base_i + 1) if ghash % 4 != 0 else R("brick", base_i)
+                    else:
+                        col_px = R("brick", max(1, base_i - (1 if bx >= 5 else 0)))
+
+            if y in (38, 39) and (ghash % 3 == 0):
+                col_px = darken_px(col_px, 1)
+            c.set(x, y, col_px)
+
+    # Soot-dressed limestone corner quoins on col 0 (x=0..4) & col 3 (x=59..63)
+    for y in range(40):
+        ty = y % 16
+        if ty < 8:
+            qy, qh, qw = ty, 8, 4
+        elif ty < 12:
+            qy, qh, qw = ty - 8, 4, 3
+        else:
+            qy, qh, qw = ty - 12, 4, 3
+
+        c.set(0, y, R("kuro", 0))
+        for dx in range(qw):
+            px_x = 1 + dx
+            gh = hash2d(px_x, y, 131)
+            if qy == qh - 1:
+                qcol = R("stone", 2) if dx < qw - 1 else R("brick", 1)
+            elif dx == qw - 1 and qw == 4:
+                qcol = R("stone", 3) if qy > 0 else R("stone", 5)
+            elif qy == 0 or dx == 0:
+                qcol = R("stone", 6) if (qy == 0 and dx < 2) else R("stone", 5)
+            else:
+                qcol = R("stone", 5) if (gh % 2 == 0) else R("stone", 4)
+            c.set(px_x, y, qcol)
+
+        c.set(63, y, R("kuro", 0))
+        for dx in range(qw):
+            px_x = 63 - qw + dx
+            gh = hash2d(px_x, y, 137)
+            if qy == qh - 1:
+                qcol = R("brick", 1) if dx == 0 else R("stone", 1)
+            elif dx == 0 and qw == 4:
+                qcol = R("stone", 4) if qy < 2 else R("stone", 3)
+            elif qy == 0:
+                qcol = R("stone", 5) if dx < qw - 1 else R("stone", 4)
+            elif dx == qw - 1:
+                qcol = R("stone", 2)
+            else:
+                qcol = R("stone", 4) if (gh % 3 != 0) else R("stone", 3)
+            c.set(px_x, y, qcol)
+
+    # Col 2 (x=32..47): Projecting brick & limestone binder pilaster (x=38..41) + crease x=37 + shadow x=42
+    for y in range(40):
+        ty = y % 16
+        cy = ty % 4
+        gh = hash2d(39, y, 149)
+        c.set(37, y, darken_px(c.get(37, y), 1))
+        c.set(42, y, darken_px(c.get(42, y), 2))
+        if y in (4, 5) or ty in (8, 9):
+            top_b = (y == 4) or (ty == 8)
+            c.set(38, y, R("stone", 6) if top_b else R("stone", 5))
+            c.set(39, y, R("stone", 5) if top_b else R("stone", 4))
+            c.set(40, y, R("stone", 4) if top_b else R("stone", 3))
+            c.set(41, y, R("stone", 2))
+        elif cy == 3:
+            c.set(38, y, R("brick", 2))
+            c.set(39, y, R("brick", 1))
+            c.set(40, y, R("aka", 1))
+            c.set(41, y, R("brick", 0))
+        else:
+            c.set(38, y, R("aka", 6) if cy == 0 else R("brick", 5))
+            c.set(39, y, R("brick", 5) if cy == 0 else (R("aka", 4) if gh % 2 == 0 else R("brick", 4)))
+            c.set(40, y, R("aka", 4) if cy == 0 else R("brick", 3))
+            c.set(41, y, R("brick", 1) if cy > 0 else R("brick", 2))
+
+    # Row 0 (y=0..3): Cast roof eave shadow (4px under-eave shadow band)
+    for y in range(4):
+        steps = 3 if y < 2 else (2 if y == 2 else 1)
+        for x in range(64):
+            c.set(x, y, R("kuro", 0) if x in (0, 63) else darken_px(c.get(x, y), steps))
+
+    # Row 2 (y=40..47): Soot limestone water-table ledge (y=40) + ashlar plinth (y=41..46) + base (y=47)
+    for x in range(64):
+        tx = x % 16
+        if x in (0, 63):
+            c.set(x, 40, R("kuro", 0))
+        elif tx in (7, 15):
+            c.set(x, 40, R("pavement", 3))
+        else:
+            c.set(x, 40, R("stone", 5) if tx % 8 in (0, 1, 2) else R("pavement", 5))
+
+    for y in range(41, 47):
+        py = y - 41
+        pcourse = py // 3
+        pcy = py % 3
+        pshift = 2 if pcourse == 0 else 6
+        for x in range(64):
+            if x in (0, 63):
+                c.set(x, y, R("kuro", 0))
+                continue
+            tx = x % 16
+            u = (tx - pshift) % 16
+            bx = u % 8
+            gh = hash2d(tx, y, 173)
+            if y == 41:
+                c.set(x, y, R("pavement", 1) if bx != 7 else R("kuro", 0))
+            elif (pcy == 2 and y < 46) or bx == 7:
+                c.set(x, y, R("pavement", 1))
+            else:
+                if pcy == 0:
+                    c.set(x, y, R("stone", 4) if bx < 5 else R("pavement", 4))
+                elif pcy == 1:
+                    c.set(x, y, R("pavement", 3) if gh % 2 == 0 else R("ibushi", 3))
+                else:
+                    c.set(x, y, R("pavement", 2) if gh % 3 != 0 else R("kuro", 2))
+
+    # Pilaster plinth projection on col 2 (x=37..42, y=40..46)
+    for x in range(37, 43):
+        c.set(x, 40, R("stone", 6) if x in (37, 38) else (R("stone", 5) if x < 41 else R("pavement", 3)))
+    for y in range(41, 47):
+        c.set(37, y, R("stone", 4) if y in (42, 45) else R("pavement", 3))
+        c.set(38, y, R("stone", 4) if y != 41 else R("pavement", 2))
+        c.set(39, y, R("pavement", 3))
+        c.set(40, y, R("pavement", 2))
+        c.set(41, y, R("pavement", 1))
+        c.set(42, y, R("kuro", 0))
+
+    for x in range(64):
+        c.set(x, 47, R("kuro", 0))
+
+    return c.im
+
+
+# ---------------------------------------------------------------------------
+# 2. sp-v2-wall-brass-iron (64x48 = 4x3 tiles)
+#    Dark riveted boiler-iron plates (steel/kuro) with warm brass corner
+#    angle-irons, riveted vertical I-stanchion pilaster, and bolted steel plinth.
+# ---------------------------------------------------------------------------
+def build_brass_iron() -> Image.Image:
+    c = Canvas(64, 48, R("steel", 2))
+
+    # 16x16-periodic riveted boiler-iron plates across y=0..39 (8px tall plates x 8px staggered width)
+    for y in range(40):
+        ty = y % 16
+        prow = ty // 8  # 0 or 1
+        py = ty % 8     # 0..7
+        shift = 0 if prow == 0 else 8
+
+        for x in range(64):
+            tx = x % 16
+            u = (tx - shift) % 16
+            px_in = u % 16  # 16px wide staggered boiler plates!
+            gh = hash2d(tx, ty, 211)
+
+            if py == 7 or px_in == 15:
+                # Recessed plate lap seam
+                col_px = R("kuro", 0) if (py == 7 and px_in == 15) else R("kuro", 1)
+            elif py == 0:
+                # Bevelled top highlight of steel plate
+                col_px = R("steel", 4) if (px_in < 11 and gh % 3 != 0) else R("steel", 3)
+            elif px_in == 0:
+                col_px = R("steel", 4) if py < 5 else R("steel", 3)
+            elif py in (1, 5) and px_in in (2, 6, 10, 13):
+                # Crisp boiler rivets along top & bottom plate edges
+                col_px = R("steel", 5) if py == 1 else R("kuro", 4)
+            else:
+                # Brushed dark gunmetal boiler iron with subtle heat-patina variation
+                if (gh % 11) == 0:
+                    col_px = R("cha", 2) if py >= 4 else R("ibushi", 3)
+                elif py <= 2:
+                    col_px = R("steel", 3) if (gh % 3 != 0) else R("kuro", 4)
+                elif py <= 4:
+                    col_px = R("kuro", 3) if (gh % 2 == 0) else R("steel", 2)
+                else:
+                    col_px = R("kuro", 2) if (gh % 3 != 0) else R("steel", 1)
+
+            c.set(x, y, col_px)
+
+    # Warm polished brass corner angle-irons & bolted gusset plates on col 0 (x=0..3) & col 3 (x=60..63)
+    for y in range(40):
+        ty = y % 16
+        gusset = ty in (0, 1, 2, 8, 9)
+        rivet = ty in (1, 5, 9, 13)
+
+        # Left brass corner angle-iron
+        c.set(0, y, R("kuro", 0))
+        c.set(1, y, R("yellow", 5) if rivet else R("yellow", 4))
+        c.set(2, y, R("orange", 4) if not rivet else R("yellow", 5))
+        c.set(3, y, R("orange", 2) if ty % 8 != 7 else R("yellow", 1))
+        if gusset:
+            c.set(4, y, R("orange", 3) if ty in (0, 8) else R("yellow", 2))
+            c.set(5, y, R("kuro", 1))
+
+        # Right brass corner angle-iron
+        c.set(63, y, R("kuro", 0))
+        c.set(62, y, R("orange", 2) if not rivet else R("orange", 3))
+        c.set(61, y, R("yellow", 3) if not rivet else R("yellow", 4))
+        c.set(60, y, R("yellow", 4) if ty % 8 == 0 else R("orange", 3))
+        if gusset:
+            c.set(59, y, R("yellow", 3) if ty in (0, 8) else R("orange", 2))
+            c.set(58, y, R("kuro", 1))
+
+    # Col 2 (x=32..47): Riveted brass-flanged I-beam pilaster at x=38..41 + shadow x=42
+    for y in range(40):
+        ty = y % 16
+        rivet = (ty % 4 == 2)
+        collar = ty in (7, 8)
+        c.set(37, y, darken_px(c.get(37, y), 1))
+        c.set(42, y, R("kuro", 0))
+        if collar:
+            c.set(37, y, R("yellow", 4) if ty == 7 else R("orange", 3))
+            c.set(38, y, R("yellow", 5) if ty == 7 else R("yellow", 4))
+            c.set(39, y, R("yellow", 4) if ty == 7 else R("orange", 3))
+            c.set(40, y, R("orange", 3) if ty == 7 else R("orange", 2))
+            c.set(41, y, R("yellow", 1))
+        else:
+            c.set(38, y, R("yellow", 5) if rivet else R("yellow", 4))
+            c.set(39, y, R("steel", 4) if rivet else R("kuro", 3))
+            c.set(40, y, R("kuro", 2))
+            c.set(41, y, R("orange", 2) if rivet else R("yellow", 1))
+
+    # Row 0 (y=0..3): Cast roof eave shadow
+    for y in range(4):
+        steps = 3 if y < 2 else (2 if y == 2 else 1)
+        for x in range(64):
+            c.set(x, y, R("kuro", 0) if x in (0, 63) else darken_px(c.get(x, y), steps))
+
+    # Row 2 (y=40..47): Brass-lipped water-table rail (y=40) + heavy bolted steel plinth (y=41..46) + base (y=47)
+    for x in range(64):
+        tx = x % 16
+        if x in (0, 63):
+            c.set(x, 40, R("kuro", 0))
+        elif tx == 15:
+            c.set(x, 40, R("orange", 2))
+        else:
+            c.set(x, 40, R("yellow", 4) if tx % 8 in (0, 1, 2, 3) else R("orange", 3))
+
+    for y in range(41, 47):
+        for x in range(64):
+            if x in (0, 63):
+                c.set(x, y, R("kuro", 0))
+                continue
+            tx = x % 16
+            bx = tx % 8
+            if y == 41:
+                c.set(x, y, R("kuro", 0) if bx == 7 else R("kuro", 1))
+            elif bx == 7 or y == 46:
+                c.set(x, y, R("kuro", 1))
+            elif y in (42, 45) and bx in (1, 5):
+                # Heavy hex bolts on foundation steel plate
+                c.set(x, y, R("steel", 5) if y == 42 else R("steel", 3))
+            elif y == 42:
+                c.set(x, y, R("steel", 4) if bx < 4 else R("steel", 3))
+            elif y in (43, 44):
+                c.set(x, y, R("steel", 2) if bx < 5 else R("kuro", 2))
+            else:
+                c.set(x, y, R("kuro", 2))
+
+    # Pilaster base pedestal on col 2 (x=37..42, y=40..46)
+    for x in range(37, 43):
+        c.set(x, 40, R("yellow", 5) if x < 40 else R("orange", 3))
+    for y in range(41, 47):
+        c.set(37, y, R("yellow", 4) if y == 42 else R("orange", 3))
+        c.set(38, y, R("steel", 4) if y == 42 else R("steel", 3))
+        c.set(39, y, R("steel", 3) if y < 45 else R("kuro", 2))
+        c.set(40, y, R("kuro", 2))
+        c.set(41, y, R("orange", 2))
+        c.set(42, y, R("kuro", 0))
+
+    for x in range(64):
+        c.set(x, 47, R("kuro", 0))
+
+    return c.im
+
+
+# ---------------------------------------------------------------------------
+# 3. sp-v2-wall-soot-ashlar (64x48 = 4x3 tiles)
+#    Smoky London limestone ashlar blocks (ibushi/stone/pavement) with
+#    crisp dressed pale-stone quoins & classical Victorian pilaster.
+# ---------------------------------------------------------------------------
+def build_soot_ashlar() -> Image.Image:
+    c = Canvas(64, 48, R("ibushi", 4))
+
+    for y in range(40):
+        ty = y % 16
+        course = ty // 4
+        cy = ty % 4
+        shift = 0 if (course % 2 == 0) else 4
+
+        for x in range(64):
+            tx = x % 16
+            col = x // 16
+            u = (tx - shift) % 16
+            bidx = u // 8
+            bx = u % 8
+
+            wraps_seam = (course % 2 == 1) and (bidx == 1)
+            col_salt = 0 if wraps_seam else col
+            bhash = hash2d(bidx + col_salt * 7, course, 307)
+            ghash = hash2d(tx + col_salt * 3, ty, 313)
+
+            warm_stone = (bhash % 5) == 0
+            sooty_stone = (bhash % 4) == 1
+
+            if cy == 3 or bx == 7:
+                if cy == 3 and bx == 7:
+                    col_px = R("ibushi", 1)
+                elif cy == 3:
+                    col_px = R("ibushi", 2) if (ghash % 3 != 0) else R("pavement", 2)
+                else:
+                    col_px = R("ibushi", 2) if cy > 0 else R("ibushi", 3)
+            else:
+                if warm_stone:
+                    # Warm Portland limestone block (stone 3..5)
+                    if cy == 0:
+                        col_px = R("stone", 5) if bx < 5 else R("stone", 4)
+                    elif cy == 1:
+                        col_px = R("stone", 4) if (ghash % 3 != 0) else R("ibushi", 4)
+                    else:
+                        col_px = R("stone", 3)
+                elif sooty_stone:
+                    # Coal-smoke stained London ashlar (pavement 2..4 / ibushi 3..4)
+                    if cy == 0:
+                        col_px = R("pavement", 4) if bx < 5 else R("ibushi", 4)
+                    elif cy == 1:
+                        col_px = R("pavement", 3) if (ghash % 2 == 0) else R("ibushi", 3)
+                    else:
+                        col_px = R("pavement", 2)
+                else:
+                    # Dressed silver-grey London ashlar (ibushi 3..6)
+                    if cy == 0:
+                        col_px = R("ibushi", 6) if bx == 0 else (R("ibushi", 5) if bx < 5 else R("ibushi", 4))
+                    elif cy == 1:
+                        col_px = R("ibushi", 4) if (ghash % 3 != 0) else R("concrete", 4)
+                    else:
+                        col_px = R("ibushi", 3) if bx >= 4 else R("ibushi", 4)
+
+            if y in (38, 39) and (ghash % 2 == 0):
+                col_px = darken_px(col_px, 1)
+            c.set(x, y, col_px)
+
+    # Dressed Portland limestone corner quoins on col 0 & col 3
+    for y in range(40):
+        ty = y % 16
+        if ty < 8:
+            qy, qh, qw = ty, 8, 4
+        elif ty < 12:
+            qy, qh, qw = ty - 8, 4, 3
+        else:
+            qy, qh, qw = ty - 12, 4, 3
+
+        c.set(0, y, R("kuro", 0))
+        for dx in range(qw):
+            px_x = 1 + dx
+            gh = hash2d(px_x, y, 331)
+            if qy == qh - 1:
+                qcol = R("ibushi", 1) if dx >= qw - 2 else R("ibushi", 2)
+            elif dx == qw - 1:
+                qcol = R("ibushi", 2) if qy > 0 else R("ibushi", 3)
+            elif qy == 0 or dx == 0:
+                qcol = R("stone", 6) if dx == 0 else R("ibushi", 6)
+            else:
+                qcol = R("stone", 5) if (gh % 2 == 0) else R("ibushi", 5)
+            c.set(px_x, y, qcol)
+
+        c.set(63, y, R("kuro", 0))
+        for dx in range(qw):
+            px_x = 63 - qw + dx
+            gh = hash2d(px_x, y, 337)
+            if qy == qh - 1:
+                qcol = R("ibushi", 1)
+            elif dx == 0:
+                qcol = R("ibushi", 2) if qy == qh - 2 else R("ibushi", 3)
+            elif qy == 0:
+                qcol = R("ibushi", 6) if dx < qw - 1 else R("ibushi", 5)
+            elif dx == qw - 1:
+                qcol = R("ibushi", 3)
+            else:
+                qcol = R("ibushi", 5) if (gh % 2 == 0) else R("stone", 4)
+            c.set(px_x, y, qcol)
+
+    # Col 2 (x=32..47): Dressed limestone pilaster at x=38..41 + crease x=37 + shadow x=42
+    for y in range(40):
+        ty = y % 16
+        gh = hash2d(39, y, 349)
+        c.set(37, y, darken_px(c.get(37, y), 1))
+        c.set(42, y, darken_px(c.get(42, y), 2))
+        if y in (4, 5):
+            c.set(37, y, R("stone", 5) if y == 4 else R("ibushi", 3))
+            c.set(38, y, R("stone", 6) if y == 4 else R("ibushi", 5))
+            c.set(39, y, R("ibushi", 6) if y == 4 else R("ibushi", 4))
+            c.set(40, y, R("ibushi", 5) if y == 4 else R("ibushi", 3))
+            c.set(41, y, R("ibushi", 3) if y == 4 else R("ibushi", 1))
+            c.set(42, y, R("kuro", 1))
+        elif ty in (7, 15):
+            c.set(38, y, R("ibushi", 4))
+            c.set(39, y, R("ibushi", 3))
+            c.set(40, y, R("ibushi", 2))
+            c.set(41, y, R("ibushi", 1))
+        else:
+            top_g = ty in (0, 8)
+            c.set(38, y, R("stone", 6) if top_g else R("stone", 5))
+            c.set(39, y, R("ibushi", 6) if top_g else (R("stone", 5) if gh % 3 == 0 else R("ibushi", 5)))
+            c.set(40, y, R("ibushi", 4) if top_g else R("ibushi", 3))
+            c.set(41, y, R("ibushi", 2) if gh % 3 != 0 else R("ibushi", 1))
+
+    # Row 0 (y=0..3): Cast roof eave shadow
+    for y in range(4):
+        steps = 3 if y < 2 else (2 if y == 2 else 1)
+        for x in range(64):
+            c.set(x, y, R("kuro", 0) if x in (0, 63) else darken_px(c.get(x, y), steps))
+
+    # Row 2 (y=40..47): Dark granite/soot plinth
+    for x in range(64):
+        tx = x % 16
+        if x in (0, 63):
+            c.set(x, 40, R("kuro", 0))
+        elif tx in (7, 15):
+            c.set(x, 40, R("ibushi", 3))
+        else:
+            c.set(x, 40, R("stone", 5) if tx % 8 in (0, 1, 2) else R("ibushi", 5))
+
+    for y in range(41, 47):
+        py = y - 41
+        pcourse = py // 3
+        pcy = py % 3
+        pshift = 2 if pcourse == 0 else 6
+        for x in range(64):
+            if x in (0, 63):
+                c.set(x, y, R("kuro", 0))
+                continue
+            tx = x % 16
+            u = (tx - pshift) % 16
+            bx = u % 8
+            gh = hash2d(tx, y, 367)
+            if y == 41:
+                c.set(x, y, R("kuro", 1) if bx != 7 else R("kuro", 0))
+            elif (pcy == 2 and y < 46) or bx == 7:
+                c.set(x, y, R("kuro", 1))
+            else:
+                if pcy == 0:
+                    c.set(x, y, R("ibushi", 3) if bx < 5 else R("pavement", 2))
+                elif pcy == 1:
+                    c.set(x, y, R("pavement", 2) if gh % 2 == 0 else R("kuro", 3))
+                else:
+                    c.set(x, y, R("kuro", 2))
+
+    for x in range(37, 43):
+        c.set(x, 40, R("stone", 6) if x in (37, 38) else (R("ibushi", 5) if x < 41 else R("ibushi", 3)))
+    for y in range(41, 47):
+        c.set(37, y, R("ibushi", 4) if y in (42, 45) else R("ibushi", 3))
+        c.set(38, y, R("ibushi", 4) if y != 41 else R("kuro", 2))
+        c.set(39, y, R("ibushi", 3))
+        c.set(40, y, R("kuro", 2))
+        c.set(41, y, R("kuro", 1))
+        c.set(42, y, R("kuro", 0))
+
+    for x in range(64):
+        c.set(x, 47, R("kuro", 0))
+
+    return c.im
+
+
+# ---------------------------------------------------------------------------
+# 4. sp-v2-wall-timber-industrial (64x48 = 4x3 tiles)
+#    Warm cream/ochre plaster (cream/straw) with dark iron & timber framing,
+#    brass bolt gussets, and stone/brick foundation plinth.
+#    CRITICAL: NO mid-tile horizontal beams so multi-row storeys stay unbroken!
+# ---------------------------------------------------------------------------
+def build_timber_industrial() -> Image.Image:
+    c = Canvas(64, 48, R("cream", 4))
+
+    # 16px-periodic warm ochre/cream lime-plaster infill across y=0..39 (NO mid-tile horizontal beams!)
+    for y in range(40):
+        ty = y % 16
+        for x in range(64):
+            tx = x % 16
+            gh = hash2d(tx, ty, 409)
+            patch = hash2d(tx // 2, ty // 2, 421)
+
+            if y == 38:
+                # Sunlit top edge of bottom iron/timber sill plate above plinth
+                c.set(x, y, R("wood", 4) if (gh % 2 == 0) else R("darkwood", 4))
+            elif y == 39:
+                c.set(x, y, R("darkwood", 2) if (gh % 3 == 0) else R("kuro", 2))
+            else:
+                v = patch % 6
+                if v == 0:
+                    col_px = R("cream", 5) if (gh % 3 != 0) else R("cream", 4)
+                elif v == 1:
+                    col_px = R("straw", 5) if (gh % 2 == 0) else R("cream", 4)
+                elif v == 2:
+                    col_px = R("cream", 3) if (gh % 3 == 0) else R("cream", 4)
+                elif v == 3:
+                    col_px = R("kinari", 4) if (gh % 3 == 0) else R("cream", 5)
+                else:
+                    col_px = R("cream", 4)
+                c.set(x, y, col_px)
+
+    # Row 0 (y=0..3): Top riveted iron/timber wall-plate beam under roof eave shadow
+    for x in range(64):
+        gh = hash2d(x % 16, 1, 433)
+        c.set(x, 0, R("darkwood", 0))
+        c.set(x, 1, R("darkwood", 1) if gh % 2 == 0 else R("kuro", 2))
+        c.set(x, 2, R("yellow", 4) if (x % 8 == 4) else R("darkwood", 2))
+        c.set(x, 3, R("cream", 2) if gh % 2 == 0 else R("straw", 2))
+
+    # Vertical iron-strapped timber corner posts on col 0 (x=0..3) & col 3 (x=60..63) + top-only iron gussets
+    for y in range(40):
+        gh = hash2d(2, y, 443)
+        is_bolt = y in (6, 14, 22, 30, 36)
+
+        # Left corner post
+        c.set(0, y, R("darkwood", 0))
+        if y < 2:
+            c.set(1, y, R("darkwood", 1))
+            c.set(2, y, R("darkwood", 1))
+            c.set(3, y, R("darkwood", 0))
+        else:
+            c.set(1, y, R("wood", 4) if (gh % 3 != 0) else R("cedar", 4))
+            c.set(2, y, R("yellow", 4) if is_bolt else (R("darkwood", 3) if gh % 2 == 0 else R("wood", 3)))
+            c.set(3, y, R("kuro", 1))
+            if 3 < y < 38:
+                c.set(4, y, R("cream", 3))
+
+        # Right corner post
+        c.set(63, y, R("darkwood", 0))
+        if y < 2:
+            c.set(60, y, R("darkwood", 1))
+            c.set(61, y, R("darkwood", 1))
+            c.set(62, y, R("darkwood", 0))
+        else:
+            c.set(60, y, R("wood", 3) if gh % 3 != 0 else R("darkwood", 4))
+            c.set(61, y, R("yellow", 4) if is_bolt else R("darkwood", 2))
+            c.set(62, y, R("kuro", 1))
+
+        # Riveted iron knee-brace gussets ONLY at top under eave (y=3..4)
+        brace_step = (y - 3) if (3 <= y <= 4) else -1
+        if brace_step in (0, 1):
+            bw = 2 - brace_step
+            for d in range(bw):
+                c.set(4 + d, y, R("steel", 3) if d == 0 else R("kuro", 2))
+                c.set(59 - d, y, R("steel", 3) if d == bw - 1 else R("kuro", 2))
+            c.set(4 + bw, y, R("cream", 2))
+
+    # Col 2 (x=32..47): Centered vertical iron-bolted timber stud post at x=38..41 + shadow x=42
+    for y in range(40):
+        gh = hash2d(39, y, 457)
+        is_bolt = y in (6, 14, 22, 30, 36)
+        brace_step = (y - 3) if (3 <= y <= 4) else -1
+        if brace_step in (0, 1):
+            off = 2 - brace_step
+            lx, rx = 38 - off, 41 + off
+            c.set(lx, y, R("steel", 3))
+            if off == 2:
+                c.set(lx + 1, y, R("kuro", 2))
+            c.set(rx, y, R("kuro", 2))
+            if off == 2:
+                c.set(rx - 1, y, R("steel", 2))
+            c.set(rx + 1, y, R("cream", 2))
+
+        if y < 2:
+            c.set(38, y, R("darkwood", 1))
+            c.set(39, y, R("darkwood", 1))
+            c.set(40, y, R("darkwood", 0))
+            c.set(41, y, R("darkwood", 0))
+        else:
+            c.set(38, y, R("wood", 4) if (gh % 3 != 0) else R("cedar", 4))
+            c.set(39, y, R("yellow", 5) if is_bolt else R("darkwood", 3))
+            c.set(40, y, R("darkwood", 2))
+            c.set(41, y, R("kuro", 1))
+            if 2 < y < 38:
+                c.set(42, y, R("cream", 2) if brace_step >= 0 else R("cream", 3))
+
+    # Row 2 (y=40..47): Stone water-table sill (y=40) + brick-and-stone workshop plinth (y=41..46) + base (y=47)
+    for x in range(64):
+        tx = x % 16
+        if x in (0, 63):
+            c.set(x, 40, R("kuro", 0))
+        elif tx in (7, 15):
+            c.set(x, 40, R("stone", 3))
+        else:
+            c.set(x, 40, R("stone", 5) if tx % 8 in (0, 1, 2) else R("stone", 4))
+
+    for y in range(41, 47):
+        py = y - 41
+        pcourse = py // 3
+        pcy = py % 3
+        pshift = 0 if pcourse == 0 else 4
+        for x in range(64):
+            if x in (0, 63):
+                c.set(x, y, R("kuro", 0))
+                continue
+            tx = x % 16
+            u = (tx - pshift) % 16
+            bx = u % 8
+            gh = hash2d(tx, y, 467)
+            if y == 41 and bx == 7:
+                c.set(x, y, R("brick", 0))
+            elif (pcy == 2 and y < 46) or bx == 7:
+                c.set(x, y, R("stone", 2) if gh % 3 == 0 else R("brick", 1))
+            else:
+                if pcy == 0:
+                    c.set(x, y, R("brick", 4) if bx < 4 else R("stone", 3))
+                elif pcy == 1:
+                    c.set(x, y, R("brick", 3) if gh % 2 == 0 else R("cha", 3))
+                else:
+                    c.set(x, y, R("brick", 2))
+
+    for x in range(64):
+        c.set(x, 47, R("kuro", 0))
+
+    return c.im
+
+
+# ---------------------------------------------------------------------------
+# 5. sp-v2-wall-copper-arcade (64x32 = 4x2 tiles)
+#    Victorian wrought-copper & arched glass Crystal-Palace exhibition hall wall.
+#    CRITICAL: 8px muntin phase (sub_x in (0, 7)) matching sp-v2-roof-copper-vault!
+# ---------------------------------------------------------------------------
+def build_copper_arcade() -> Image.Image:
+    c = Canvas(64, 32, R("glass", 2))
+
+    # y=0..1: Wrought-copper & oxidized verdigris cornice rail with brass rivets
+    for x in range(64):
+        tx = x % 16
+        if x in (0, 63):
+            c.set(x, 0, R("kuro", 0))
+            c.set(x, 1, R("kuro", 0))
+        else:
+            c.set(x, 0, R("teal", 3) if (tx % 8 in (2, 3)) else R("kuro", 1))
+            c.set(x, 1, R("yellow", 4) if (tx % 8 == 3) else R("cha", 3))
+
+    # y=2..22: Luminous exhibition hall glass + warm brass machinery/flora silhouettes + 8px copper muntins
+    for y in range(2, 23):
+        for x in range(64):
+            tx = x % 16
+            sub_x = tx % 8  # 0 and 7 are 2px copper/iron muntin bars -> exact 8px phase match!
+            gh = hash2d(tx, y, 503)
+
+            if y < 6:
+                gcol = R("glass", 4) if (gh % 3 != 0) else R("glass", 3)
+            elif y < 12:
+                gcol = R("glass", 5) if (gh % 2 == 0) else R("teal", 3)
+            elif y < 18:
+                gcol = R("teal", 4) if (gh % 3 == 0) else R("glass", 3)
+            else:
+                # Warm exhibition hall gaslight & brass flywheel silhouettes inside lower glass
+                wheel_1 = ((tx - 4) ** 2 + (y - 20) ** 2) <= 7
+                wheel_2 = ((tx - 12) ** 2 + (y - 19) ** 2) <= 6
+                if wheel_1 or wheel_2:
+                    gcol = R("yellow", 4) if ((tx + y) % 2 == 0) else R("orange", 3)
+                else:
+                    gcol = R("teal", 2) if (gh % 2 == 0) else R("glass", 2)
+
+            # Diagonal Crystal-Palace specular reflections
+            diag1 = (tx + y) % 16
+            diag2 = (tx + y - 6) % 16
+            if diag1 == 4 and 3 <= y <= 19:
+                gcol = R("coolwhite", 5) if y < 13 else R("coolwhite", 4)
+            elif diag1 == 5 and 3 <= y <= 19:
+                gcol = R("glass", 6) if y < 14 else R("glass", 5)
+            elif diag2 == 11 and 4 <= y <= 16:
+                gcol = R("glass", 6)
+
+            # Victorian wrought-copper arch tracery at top of each 8px sub-pane (y=2..4)
+            if 4 <= x <= 6:
+                if y == 2:
+                    gcol = R("orange", 3) if x == 5 else R("cha", 2)
+                elif y == 3 and x in (4, 6):
+                    gcol = R("cha", 3)
+            elif 56 <= x <= 59:
+                if y == 2:
+                    gcol = R("orange", 3) if x in (57, 58) else R("cha", 2)
+                elif y == 3 and x in (56, 59):
+                    gcol = R("cha", 3)
+            else:
+                if y == 2:
+                    gcol = R("orange", 4) if sub_x in (2, 3, 4) else R("cha", 2)
+                elif y == 3 and sub_x in (1, 5):
+                    gcol = R("orange", 3)
+                elif y == 4 and sub_x in (1, 5):
+                    gcol = R("cha", 2)
+
+            # Horizontal copper/brass transom bars at y=11 and y=17
+            if y == 11:
+                gcol = R("yellow", 4) if sub_x == 0 else (R("orange", 3) if sub_x in (2, 3) else R("cha", 2))
+            elif y == 17:
+                gcol = R("orange", 3) if sub_x == 0 else R("cha", 2)
+            elif y == 22:
+                gcol = R("kuro", 1)
+
+            # Vertical 2px copper/iron muntin bar at sub_x in (0, 7) — exact 8px phase!
+            if sub_x == 0:
+                gcol = R("yellow", 4) if y in (6, 11, 17) else R("orange", 3)
+            elif sub_x == 7:
+                gcol = R("cha", 3) if y in (6, 11, 17) else R("kuro", 1)
+
+            c.set(x, y, gcol)
+
+    # Outer wrought-copper & verdigris corner stanchions on col 0 (x=0..3) & col 3 (x=60..63)
+    for y in range(0, 23):
+        is_rivet = y in (4, 11, 18)
+        c.set(0, y, R("kuro", 0))
+        c.set(1, y, R("yellow", 5) if is_rivet else R("orange", 4))
+        c.set(2, y, R("teal", 3) if not is_rivet else R("yellow", 4))
+        c.set(3, y, R("cha", 1))
+
+        c.set(60, y, R("orange", 3) if y > 1 else R("cha", 2))
+        c.set(61, y, R("yellow", 4) if is_rivet else R("teal", 2))
+        c.set(62, y, R("cha", 1))
+        c.set(63, y, R("kuro", 0))
+
+    # Col 2 (x=38..41, y=2..22): Cast-copper & verdigris exhibition column
+    for y in range(2, 23):
+        if y in (2, 3, 4, 11, 17, 21, 22):
+            c.set(37, y, R("orange", 3))
+            c.set(38, y, R("yellow", 5) if y in (3, 11) else R("yellow", 4))
+            c.set(39, y, R("orange", 3))
+            c.set(40, y, R("cha", 2))
+            c.set(41, y, R("kuro", 1))
+        else:
+            c.set(38, y, R("orange", 4))
+            c.set(39, y, R("teal", 3) if y % 2 == 0 else R("midori", 3))
+            c.set(40, y, R("cha", 2))
+            c.set(41, y, R("kuro", 1))
+
+    # y=23: Dressed brass-and-limestone sill
+    for x in range(64):
+        tx = x % 16
+        if x in (0, 63):
+            c.set(x, 23, R("kuro", 0))
+        elif tx in (7, 15):
+            c.set(x, 23, R("stone", 4))
+        else:
+            c.set(x, 23, R("yellow", 4) if tx % 8 in (0, 1) else R("stone", 5))
+
+    # y=24..30: Victorian brick & riveted brass-plate dwarf wall
+    for y in range(24, 31):
+        dy = y - 24
+        if y == 30:
+            for x in range(64):
+                c.set(x, y, R("kuro", 0) if x in (0, 63) else R("stone", 2))
+            continue
+        for x in range(64):
+            if x in (0, 63):
+                c.set(x, y, R("kuro", 0))
+            elif 1 <= x <= 3 or 60 <= x <= 62 or 38 <= x <= 41:
+                c.set(x, y, R("stone", 5 if (x in (1, 38) and dy < 4) else 3))
+            else:
+                tx = x % 16
+                bx = tx % 8
+                if bx in (0, 7) or dy in (0, 5):
+                    c.set(x, y, R("cha", 2))
+                elif dy == 1 and bx in (2, 5):
+                    c.set(x, y, R("yellow", 4))
+                else:
+                    c.set(x, y, R("brick", 4 if dy < 3 else 3))
+
+    for x in range(64):
+        c.set(x, 31, R("kuro", 0))
+
+    return c.im
+
+
+# ---------------------------------------------------------------------------
+# 6. sp-v2-band-brass-girder (48x16 = 3x1 tiles: Left, MidRepeat, Right)
+#    Riveted brass & dark-iron I-beam fascia corbel band between storeys.
+# ---------------------------------------------------------------------------
+def build_brass_girder() -> Image.Image:
+    c = Canvas(48, 16, R("kuro", 2))
+
+    # y=0..2: Top polished brass & steel upper flange of I-beam
+    for x in range(48):
+        if x in (0, 47):
+            for y in range(3):
+                c.set(x, y, R("kuro", 0))
+            continue
+        bx = x % 8
+        c.set(x, 0, R("yellow", 5) if bx in (1, 2, 3, 4) else R("yellow", 4))
+        c.set(x, 1, R("orange", 4) if bx != 7 else R("orange", 3))
+        c.set(x, 2, R("kuro", 1))
+
+    # y=3..9: Riveted steel web with projecting brass/iron corbel gusset brackets every 8px (bx in 2,3,4)
+    for y in range(3, 10):
+        for x in range(48):
+            if x in (0, 47):
+                c.set(x, y, R("kuro", 0))
+                continue
+            if x == 1:
+                c.set(x, y, R("yellow", 4) if y in (4, 8) else R("orange", 3))
+                continue
+            if x == 46:
+                c.set(x, y, R("orange", 2) if y in (4, 8) else R("cha", 2))
+                continue
+
+            bx = x % 8
+            if bx in (2, 3, 4):
+                # Projecting riveted brass/steel corbel stiffener
+                if bx == 2:
+                    col_px = R("yellow", 5) if y in (4, 7) else R("yellow", 4)
+                elif bx == 3:
+                    col_px = R("orange", 4) if y != 6 else R("orange", 3)
+                else:
+                    col_px = R("cha", 2)
+                c.set(x, y, col_px)
+            else:
+                # Recessed dark boiler-iron I-beam web with rivets
+                if y == 3 or bx == 5:
+                    col_px = R("kuro", 0) if y == 3 else R("kuro", 1)
+                elif y in (5, 8) and bx in (0, 6):
+                    col_px = R("steel", 4)
+                else:
+                    col_px = R("steel", 2) if y in (5, 6) else R("kuro", 2)
+                c.set(x, y, col_px)
+
+    # y=10..12: Lower riveted brass/iron I-beam flange
+    for x in range(48):
+        if x in (0, 47):
+            for y in (10, 11, 12):
+                c.set(x, y, R("kuro", 0))
+            continue
+        bx = x % 8
+        c.set(x, 10, R("yellow", 4) if bx in (2, 3, 4) else R("orange", 3))
+        c.set(x, 11, R("yellow", 5) if bx in (1, 5) else R("orange", 2))
+        c.set(x, 12, R("kuro", 0))
+
+    # y=13..15: 100% opaque deep overhang cast shadow onto lower wall
+    for y in range(13, 16):
+        for x in range(48):
+            if x in (0, 47):
+                c.set(x, y, R("kuro", 0))
+            elif y == 13:
+                c.set(x, y, R("kuro", 0) if (x % 8 in (2, 3, 4, 5)) else R("ink", 0))
+            elif y == 14:
+                c.set(x, y, R("ink", 1) if (x % 8 not in (3, 4)) else R("kuro", 1))
+            else:
+                c.set(x, y, R("stone", 1) if (x % 2 == 0) else R("pavement", 1))
+
+    return c.im
+
+
+# ---------------------------------------------------------------------------
+# 7. sp-v2-parapet-iron-rail (48x16 = 3x1 tiles: Left, MidRepeat, Right)
+#    Cast-iron & stone factory parapet railing with brass finials!
+#    - y=0..6: Ornate stone/brass corner & mid piers + wrought-iron balusters
+#              with crisp sky gaps between balusters (binary alpha {0, 255}!)
+#    - y=7..9: Continuous sunlit 3/4 stone & iron coping ledge (100% opaque!)
+#    - y=10..15: Continuous riveted iron & stone factory cornice + corbel brackets (100% opaque!)
+# ---------------------------------------------------------------------------
+def build_parapet_iron_rail() -> Image.Image:
+    c = Canvas(48, 16, TRANSPARENT)
+
+    # Pier spans: Left corner (0..4), Mid pier (22..25), Right corner (43..47)
+    def pier_info(x: int) -> tuple[bool, int, int]:
+        for pl, pr in ((0, 4), (22, 25), (43, 47)):
+            if pl <= x <= pr:
+                return True, pl, pr
+        return False, -1, -1
+
+    # 1. Piers & wrought-iron railing (y=0..9)
+    for x in range(48):
+        is_p, pl, pr = pier_info(x)
+        if is_p:
+            # Brass ball finial cap on pier top (y=0..1)
+            mid_p = (pl + pr) // 2
+            if abs(x - mid_p) <= 1:
+                c.set(x, 0, R("yellow", 5) if x <= mid_p else R("orange", 3))
+                c.set(x, 1, R("orange", 4) if x <= mid_p else R("kuro", 0))
+            # Stone & iron pier cap + body (y=2..9)
+            for y in range(2, 10):
+                if x in (0, 47) or x in (pl, pr) and y == 2:
+                    c.set(x, y, R("kuro", 0))
+                elif y in (2, 3):
+                    c.set(x, y, R("stone", 6 if x < pr - 1 else 3))
+                elif x == pr:
+                    c.set(x, y, R("kuro", 1))
+                else:
+                    c.set(x, y, R("stone", 5 if x == pl + 1 else 4))
+        else:
+            # Top wrought-iron handrail with brass sheen at y=2..3
+            c.set(x, 2, R("steel", 4) if (x % 4 != 0) else R("yellow", 4))
+            c.set(x, 3, R("kuro", 0))
+            # Vertical wrought-iron balusters every 3px (leaving 2px sky gaps at y=4..6!)
+            if (x % 3) == 1:
+                c.set(x, 4, R("steel", 3))
+                c.set(x, 5, R("kuro", 2))
+                c.set(x, 6, R("kuro", 0))
+            elif (x % 3) == 2 and x in (8, 17, 31, 38):
+                # Subtle decorative iron ring tie at y=5
+                c.set(x, 5, R("kuro", 1))
+
+            # Continuous 3/4 sunlit stone coping sill across y=7..9 (100% opaque!)
+            c.set(x, 7, R("kuro", 1))
+            c.set(x, 8, R("stone", 6) if (x % 8 < 5) else R("stone", 5))
+            c.set(x, 9, R("stone", 4) if (x % 8 != 7) else R("stone", 3))
+
+    # 2. Continuous factory cornice & riveted iron/stone corbel brackets (y=10..15, 100% opaque!)
+    for y in range(10, 16):
+        for x in range(48):
+            if x in (0, 47):
+                c.set(x, y, R("kuro", 0))
+                continue
+            if x in (45, 46):
+                c.set(x, y, R("pavement", 2 if (x == 45 and y == 11) else 1))
+                continue
+
+            bx = x % 8
+            if y == 10:
+                c.set(x, y, R("yellow", 4) if bx in (1, 2, 3) else R("orange", 3))
+            elif y == 11:
+                c.set(x, y, R("kuro", 1))
+            elif y == 12:
+                c.set(x, y, R("stone", 5) if bx < 4 else R("pavement", 4))
+            else:
+                # y=13..15: 8px-periodic cast-iron & stone corbel brackets + shadow pockets
+                if bx < 4:
+                    if bx == 0:
+                        c.set(x, y, R("steel", 4) if y < 15 else R("kuro", 1))
+                    elif bx in (1, 2):
+                        c.set(x, y, R("stone", 4 if y == 13 else 3))
+                    else:
+                        c.set(x, y, R("pavement", 2))
+                else:
+                    c.set(x, y, R("kuro", 0 if y == 13 else 1))
+
+    return c.im
+
+
+# ---------------------------------------------------------------------------
+# Strict Verification & Preview Builder (/tmp/sp_v2_walls_preview.png)
+# ---------------------------------------------------------------------------
+def assert_invariants(im: Image.Image, stem: str, expected_size: tuple[int, int], *, is_parapet: bool = False) -> None:
+    if im.size != expected_size:
+        raise RuntimeError(f"{stem}: expected {expected_size}, got {im.size}")
+    px = im.load()
+    assert px is not None
+    w, h = im.size
+    for y in range(h):
+        for x in range(w):
+            r, g, b, a = px[x, y]
+            if a not in (0, 255):
+                raise RuntimeError(f"{stem}: semi-transparent alpha={a} at ({x},{y})")
+            if a == 255 and (r, g, b) == (0, 0, 0):
+                raise RuntimeError(f"{stem}: pure black at ({x},{y})")
+            if not is_parapet and a != 255:
+                raise RuntimeError(f"{stem}: expected 100% opaque, got alpha=0 at ({x},{y})")
+            if is_parapet and y >= 7 and a != 255:
+                raise RuntimeError(f"{stem}: parapet y>=7 must be 100% opaque, got alpha=0 at ({x},{y})")
+
+
+def main() -> None:
+    specs: list[tuple[str, tuple[int, int], Image.Image, bool]] = [
+        (STEM_VICTORIAN_BRICK, (64, 48), build_victorian_brick(), False),
+        (STEM_BRASS_IRON, (64, 48), build_brass_iron(), False),
+        (STEM_SOOT_ASHLAR, (64, 48), build_soot_ashlar(), False),
+        (STEM_TIMBER_INDUSTRIAL, (64, 48), build_timber_industrial(), False),
+        (STEM_COPPER_ARCADE, (64, 32), build_copper_arcade(), False),
+        (STEM_BRASS_GIRDER, (48, 16), build_brass_girder(), False),
+        (STEM_PARAPET_IRON_RAIL, (48, 16), build_parapet_iron_rail(), True),
+    ]
+
+    for stem, sz, im, is_parapet in specs:
+        assert_invariants(im, stem, sz, is_parapet=is_parapet)
+        out_path = save_png(im, f"{stem}.png")
+        print(f"OK {out_path.name:34s} {im.width:2d}x{im.height:<2d} (pv=0, av=0, black=0)")
+
+
+if __name__ == "__main__":
+    main()

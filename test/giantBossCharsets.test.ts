@@ -11,7 +11,14 @@ import {
   giantBossFrameSource,
 } from "@/assets/giantBossCharsets";
 import { resolveRegionEventSprites } from "@/ai/toolImageEventSprites";
+import { searchResources } from "@/assets/resourceSearch";
+import {
+  eventGraphicEditableScale,
+  eventGraphicRenderScale,
+  footprintPreviewLayout,
+} from "@/editor/panels/eventEditor/eventGraphicPreview";
 import { derivedScaleForBody } from "@/editor/panels/eventEditor/pageFootprint";
+import { store } from "@/project/store";
 import { charsetWalkFrameIndex, isCharsetLikeTextureKey } from "@/player/charsetMotion";
 import { eventSpriteScale, isCharsetSpriteTexture, resolveEventSpriteTexture } from "@/player/eventSpriteResources";
 import { createBlankProject } from "@/project/defaults";
@@ -103,5 +110,29 @@ describe("3x3 Giant Boss Walking Charset (UndeadBoss1, 48x48 native 1:1)", () =>
 
     expect(collectResourceIds(project).has("tex_oprn_boss_charset_undead1")).toBe(true);
     expect(collectWebExportAssets(project).some((a) => a.sourcePath === "assets/generated/boss-charsets/UndeadBoss1.png")).toBe(true);
+  });
+
+  it("keeps authored scale separate from 48px render scale without clamping above 8 and avoids golem tag collision", () => {
+    const project = createBlankProject();
+    store.replace(project);
+    const graphic = {
+      sprite: { type: "bundled" as const, id: "tex_oprn_boss_charset_undead1" },
+      direction: "down" as const,
+      pattern: 1,
+      scale: 4,
+      scaleMode: "manual" as const,
+    };
+    expect(eventGraphicEditableScale(graphic, 48)).toBe(4);
+    expect(eventGraphicRenderScale(graphic, 48)).toBe(12);
+    const layout = footprintPreviewLayout({
+      footprint: { width: 3, height: 3 },
+      scale: 12,
+      clampScale: false,
+      tileSize: 48,
+      spriteWidth: 48,
+      spriteHeight: 48,
+    });
+    expect(layout.sprite).toEqual({ x: 0, y: 0, width: 576, height: 576 });
+    expect(searchResources("charset", "golem").some((r) => r.id.includes("boss_charset"))).toBe(false);
   });
 });

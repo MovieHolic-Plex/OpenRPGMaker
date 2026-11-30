@@ -6,9 +6,7 @@
 import { REGION_PLACE_NOTE_MARK, V2_REGION_SELECTION_MARK } from "@/ai/intentDeclaration";
 import type { Project } from "@/project/types";
 import type { V2GateProblem } from "../judge/finishGate";
-import { buildsWholeGame } from "../request/readers";
-import { wholeGameAsk } from "../request/scope";
-import { maskNames, userText } from "../request/text";
+import { buildsWholeGame, wantsWholeGame } from "../request/readers";
 import type { PiAssistantV2Env } from "../shared/env";
 
 /** 결과 카드에 싣는 경고 수 상한 — 꼭 필요한 것만(오너: 적당히). 나머지는 보고에만. */
@@ -18,13 +16,13 @@ export type FastApplyProject = Pick<Project, "maps" | "endings" | "gameBlueprint
 
 /**
  * 선택 영역 빠른 적용 턴인가 — 영역 장소 레시피(REGION_PLACE_NOTE_MARK) 또는 일반 선택 영역([선택 영역] 사용자가 …) 요청.
- * 영역이 잡혀 있어도 게임 전체 제작·이어 하기 요청(buildsWholeGame / wholeGameAsk)은 전체 절차(todo·관문·화면 검수)를 그대로 탄다.
+ * 영역이 잡혀 있어도 게임 전체 제작·이어 하기 요청(buildsWholeGame / wantsWholeGame — 이 턴의 선언)은 전체 절차(todo·관문·화면 검수)를 그대로 탄다.
  */
 export function fastApplyTurn(task: unknown, project?: FastApplyProject): boolean {
   if (typeof task !== "string") return false;
   const wholeGame = project
     ? buildsWholeGame(project as Project, task)
-    : wholeGameAsk(maskNames(userText(task))).asked;
+    : wantsWholeGame(task);
   if (wholeGame) return false;
   if (task.includes(REGION_PLACE_NOTE_MARK)) return true;
   return task.includes(V2_REGION_SELECTION_MARK);
@@ -53,6 +51,8 @@ export function isFatalFastRegionProblem(p: V2GateProblem): boolean {
   if (f.judge === "play") return true;
   if (f.judge === "game") {
     if (FATAL_FAST_REGION_GAME_IDS.has(f.id)) return true;
+    if (f.id === "집 실내") return true;
+    if (f.id === "출입구" && f.variant === "off-art") return true;
     if (f.id === "깃발" && (f.variant === "undeclared" || f.variant === "self-switch")) return true;
   }
   return false;

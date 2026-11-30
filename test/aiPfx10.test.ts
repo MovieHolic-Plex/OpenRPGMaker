@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createBlankProject } from "@/project/defaults";
+import { interiorCatalogCard } from "@/ai/v2/prompt/placeSpecs";
 import { normalizeGameBlueprint } from "@/project/gameBlueprint";
 import type { GameEvent, GameMap, Project } from "@/project/types";
 import { createEmptyToolProject } from "@/editor/tools/emptyProject";
@@ -19,6 +20,8 @@ import { GAME_CARD, gameCard } from "@/ai/v2/prompt/gameCard";
 import { classifyRequest } from "@/ai/v2/request/intent";
 import { exposeV2Tools } from "@/ai/v2/tools/toolExposure";
 import { isolateTimers } from "./mergedTeardown";
+import { declareTurn, type TurnDeclaration } from "@/ai/v2/request/declaration";
+import { declared } from "./support/declare";
 
 // 확인 빌드 r7 · r8 의 플레이 결함(2026-11-17, PR agent/av2-play-fixes-5). 자료: assistant-fable-runs/r7/DEFECTS-vs-r7a.md · r8/DEFECTS-r8.md.
 describe("aiV2PlayFixes5", () => {
@@ -278,6 +281,36 @@ describe("aiV2PromptBudget", () => {
     const toolChars = exposure.tools.reduce((n, t) => n + JSON.stringify({ n: t.name, d: t.description, p: t.parameters }).length, 0);
     return { text: sys.join("\n"), chars: sys.reduce((n, block) => n + block.length, 0), upFront: exposure.tools.map((t) => t.name), toolChars, lazy: exposure.lazy };
   }
+  // 2026-11-30 §10 1번: 범위·주제·도구 묶음은 낱말이 아니라 모델의 declare_turn 선언이 정한다. 이 시험은 그 선언을 대신 적는다(DECLARED).
+  // 빈 프로젝트의 선언 전 차림은 첫 장소 짓기다(§11) — 작은 일의 크기는 모델이 작은 일을 선언한 뒤의 차림으로 잰다.
+  const DECLARED: Record<string, TurnDeclaration> = {
+    "이 맵에 상점 주인 한 명 세워 줘.": { scope: "edit", jobs: ["people", "sell"] },
+    "이 NPC를 두 칸 왼쪽으로 옮겨 줘": { scope: "edit", jobs: ["move"] },
+    "저 상자를 방 안쪽으로 옮겨 줘": { scope: "edit", jobs: ["move"] },
+    "촌장 대사를 좀 더 무뚝뚝하게 바꿔 줘": { scope: "edit", jobs: ["logic"] },
+    "여기 보물상자 하나 놓고 포션 3개 넣어 줘": { scope: "edit", topics: ["chest", "items"] },
+    "촌장한테 말 걸면 열쇠를 받게 해 줘": { scope: "edit", jobs: ["logic"], topics: ["items"] },
+    "슬라임 세 마리와 싸우는 전투 하나 넣어 줘": { scope: "edit", foes: true, topics: ["battle"] },
+    "게임 제목을 '별의 노래'로 바꿔 줘": { scope: "edit", topics: ["opening"] },
+    "광장 빈 곳에 나무랑 벤치 좀 놓아 줘": { scope: "edit", kits: ["dress"] },
+    "이 게임 뭐가 부족한지 알려 줘": { scope: "question" },
+    "여기 바닥에 낡은 열쇠가 떨어져 있게 해 줘. 조사하면 주워 가게 해 줘": { scope: "edit", topics: ["chest"] },
+    "족장의 긴 집 바닥에 낡은 열쇠가 떨어져 있게 해 줘. 조사하면 주워 가게 해 줘": { scope: "edit", topics: ["chest"] },
+    "눈보라 마을 왼쪽 아래 빈 눈밭에 나무랑 바위를 좀 놓아 줘": { scope: "edit", kits: ["dress"] },
+    "얼어붙은 호수에 돌아다니는 적을 하나 놓아 줘. 부딪히면 전투가 시작되게 해 줘": { scope: "edit", foes: true, topics: ["fieldEnemy"], jobs: ["logic"] },
+    "마을이 좀 허전해. 꾸며 줘": { scope: "edit", kits: ["dress"] },
+    "촌장 옆에 있는 경비병을 지워 줘": { scope: "edit", jobs: ["move"] },
+    "광장에 가게 하나 차려서 포션을 사게 해 줘": { scope: "edit", jobs: ["people", "sell"], topics: ["items"] },
+    "엔딩 크레딧 음악 넣고 크레딧에 내 이름도 넣어 줘": { scope: "edit", audio: "music", topics: ["ending"] },
+    '촌장이 "배경 음악이 참 좋지?"라고 말하게 해 줘': { scope: "edit", jobs: ["logic"] },
+    "썸네일 그림 하나 골라 줘": { scope: "edit" },
+    "마을에 잔잔한 배경 음악 깔아 줘": { scope: "audio", audio: "music" },
+    "판타지 RPG 게임 하나 만들어 줘.": { scope: "wholeGame" },
+    "방탈출 게임 만들어 줘.": { scope: "wholeGame", oneRoom: true },
+    "여관 1층 하나 지어 줘": { scope: "place", oneRoom: true, topics: ["items"] },
+    "작은 마을 하나 만들어 줘": { scope: "place" },
+  };
+  for (const [task, turn] of Object.entries(DECLARED)) declareTurn(task, turn);
   /** 작은 일 — [요청, 지시문 글자 상한]. 처음 싣는 도구는 모두 20개·40,000자 안. */
   const SMALL_JOBS: readonly (readonly [string, number])[] = [
     ["이 맵에 상점 주인 한 명 세워 줘.", 15_000],
@@ -340,12 +373,14 @@ describe("aiV2PromptBudget", () => {
     });
 
     it("on an empty project a bare description starts a first place; a clear small job stays small", () => {
-      expect(classifyRequest("폐업 직전 태엽 장난감 가게", project("blank"))).toMatchObject({ scope: "place", editOnly: false });
+      // 빈 프로젝트의 선언 전 차림은 첫 장소 짓기다(§11 — 상태가 정한다). 지은 것이 있으면 기본(edit)은 작은 일이다.
+      expect(classifyRequest("폐업 직전 태엽 장난감 가게", project("blank"))).toMatchObject({ scope: "edit", declared: false, editOnly: false });
       expect(classifyRequest("폐업 직전 태엽 장난감 가게", project("oneEvent"))).toMatchObject({ scope: "edit", editOnly: true });
-      expect(classifyRequest("이 맵에 상점 주인 한 명 세워 줘.", project("blank"))).toMatchObject({ scope: "edit", editOnly: true });
-      // 빈 프로젝트의 「계속」은 고칠 것이 없다 — 짓는 카드·도구를 그대로 싣는다.
-      expect(classifyRequest("계속", project("blank"))).toMatchObject({ scope: "continue", editOnly: false });
-      expect(classifyRequest("계속", project("oneEvent"))).toMatchObject({ scope: "continue", editOnly: true });
+      // 모델이 작은 일을 선언하면 빈 프로젝트에서도 작은 일이다.
+      expect(classifyRequest("이 맵에 상점 주인 한 명 세워 줘.", project("blank"))).toMatchObject({ scope: "edit", declared: true, editOnly: true });
+      // 빈 프로젝트의 선언 없는 「계속」은 짓는 카드·도구를 그대로 싣는다.
+      expect(classifyRequest("계속", project("blank"))).toMatchObject({ editOnly: false });
+      expect(classifyRequest(declared("계속해 줘", { scope: "continue" }), project("oneEvent"))).toMatchObject({ scope: "continue", editOnly: true });
     });
 
     it("leaves out what small jobs never called and loads what they had to fetch (Terra small jobs, 2026-11-11)", () => {
@@ -381,7 +416,7 @@ describe("aiV2PromptBudget", () => {
       // 소리만 바라는 요청은 소리 묶음만 싣는다(«음악» 이 게임 낱말이어도 이벤트 도구를 내놓지 않는다).
       const music = shoot("마을에 잔잔한 배경 음악 깔아 줘", "oneEvent");
       expect(music.upFront).not.toContain("move_event");
-      expect(music.lazy.has("move_event")).toBe(false);
+      expect(music.upFront).toEqual(expect.arrayContaining(["store_find_music", "set_game_audio"]));
     });
 
     it("carries the people card for a new person and no event card for a bare move", () => {
@@ -392,8 +427,8 @@ describe("aiV2PromptBudget", () => {
     });
   });
   describe("place and whole-game requests", () => {
-    it("an interior request carries the interior catalog; a village request does not", () => {
-      expect(shoot("여관 1층 하나 지어 줘", "blank").text).toContain("[Interior catalog —");
+    it("no request word loads the interior catalog — the model reads it with read_specs (AUDIT item 3)", () => {
+      expect(shoot("여관 1층 하나 지어 줘", "blank").text).not.toContain("[Interior catalog —");
       expect(shoot("작은 마을 하나 만들어 줘", "blank").text).not.toContain("[Interior catalog —");
       expect(shoot("이 맵에 상점 주인 한 명 세워 줘.", "blank").text).not.toContain("[Fallen-Star-style jobs");
     });
@@ -406,7 +441,8 @@ describe("aiV2PromptBudget", () => {
     // 장르 변주 카드(#4986 +226), 세계 카드(+383), 코어(+224)가 더했다. 모두 의도한 지시문이라 상한을 지금 값으로 다시 고정한다 — 더 늘면 다시 빨개진다.
     it("a whole-game prompt does not grow (main 2026-11-11 after #4556: 35,491 · 67,349 chars; 2026-11-12: 66,610; 2026-11-13: 35,328; 2026-11-26: 38,024)", () => {
       const fantasy = shoot("판타지 RPG 게임 하나 만들어 줘.", "blank");
-      expect(fantasy.chars).toBeLessThanOrEqual(38_024);
+      // 2026-11-30: +222 — 선언을 부르는 한 줄(DECLARE_TURN_LINE, §10 1번).
+      expect(fantasy.chars).toBeLessThanOrEqual(38_246);
       // 뺀 말은 write_blueprint · build_blueprint_path 의 칸 설명이 한다 — 두 도구가 처음부터 실려야 한다.
       expect(fantasy.upFront).toContain("build_blueprint_path");
       expect(fantasy.text).toContain("[Fallen-Star-style jobs");
@@ -414,12 +450,15 @@ describe("aiV2PromptBudget", () => {
       const escape = shoot("방탈출 게임 만들어 줘.", "blank");
       // 2026-11-26 CI: 68,446 — 첫 판 MVP·장르 변주 카드(위 38,024 와 같은 증가)가 이 요청에도 실린다. 상한을 지금 값으로 다시 고정한다.
       expect(escape.chars).toBeLessThanOrEqual(68_446);
+      // 실내 목록은 «방탈출» 낱말로 지시문에 싣지 않는다(AUDIT 3번) — read_specs interior 가 주는 카드로 잰다.
+      expect(escape.text).not.toContain("[Interior catalog —");
+      const catalog = interiorCatalogCard(createBlankProject());
       // 크기 표는 한 줄이 말한다 — 놓는 법 글자가 붙고, 구운 크기(dining 2x1 2x1 f)는 목록에 다시 실리지 않는다.
-      expect(escape.text).toMatch(/sized tables [^\n]*: dining f, [^\n]*sideboard\(1 row\) w\^1/u);
-      expect(escape.text).not.toContain("dining 2x1 2x1");
+      expect(catalog).toMatch(/sized tables [^\n]*: dining f, [^\n]*sideboard\(1 row\) w\^1/u);
+      expect(catalog).not.toContain("dining 2x1 2x1");
     });
 
-    it("a place request gets only the game-card lines its words name", () => {
+    it("a place declaration gets only the game-card lines its topics name", () => {
       const inn = shoot("여관 1층 하나 지어 줘", "blank").text;
       expect(inn).toContain("[Game elements");
       expect(inn).not.toContain("[Fallen-Star-style jobs");

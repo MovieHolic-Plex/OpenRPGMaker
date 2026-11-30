@@ -1038,7 +1038,11 @@ function measureEnemyReach(field: HTMLElement, entry: BattleTimelineEntrySnapsho
   const image = user?.querySelector<HTMLElement>(".battle-enemy-image");
   const sprite = target?.querySelector<HTMLElement>(".battle-actor-sprite, .battle-actor-image") ?? target;
   if (!user || !image || !sprite) return undefined;
+  // 대기 호흡(scale)·부유(translate) 변환이 도달 거리 측정을 흔들지 않게 중립 기하에서 잰다.
+  const prevBeat = user.dataset.retroBeat;
+  if (prevBeat === undefined) user.dataset.retroBeat = "measure";
   const imageRect = image.getBoundingClientRect();
+  if (prevBeat === undefined) delete user.dataset.retroBeat;
   const actorRect = sprite.getBoundingClientRect();
   if (imageRect.width === 0 || actorRect.width === 0) return undefined;
   // 화면 px → 적 노드 translate 단위(무대 배율 × 필드 zoom). 이미지 자신의 레이아웃 폭 대비 화면 폭으로 잰다.

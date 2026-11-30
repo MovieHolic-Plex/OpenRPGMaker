@@ -129,7 +129,7 @@ export const UI_LOOK_ERA_BY_FAMILY: Readonly<Record<string, UiLookEra>> = {
   "oprn-steampunk": "industrial",
   "oprn-gothic": "gothic",
   "oprn-modern": "modern", "oprn-jp": "modern", "oprn-campus": "modern",
-  "oprn-scifi": "future",
+  "oprn-scifi": "future", "oprn-cyberpunk": "future",
   "oprn-prehistoric": "primeval",
   "oprn-monster": "monster", "oprn-monster-emerald": "monster",
 };

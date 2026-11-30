@@ -231,7 +231,10 @@ function initialSelection(page: EventPage, assets: readonly CharsetPickerAsset[]
   if (!asset) {
     return { asset: first, ...DEFAULT_SELECTION };
   }
-  return { asset, ...decodeCharsetFrameIndex(page.graphic.pattern ?? charsetFrameIndex(DEFAULT_SELECTION)) };
+  const decoded = decodeCharsetFrameIndex(page.graphic.pattern ?? charsetFrameIndex(DEFAULT_SELECTION));
+  const indices = sharedCharacterIndices(asset.textureKey) ?? giantBossOccupiedSlots(asset.textureKey);
+  const characterIndex = indices && !indices.includes(decoded.characterIndex) ? (indices[0] ?? 0) : decoded.characterIndex;
+  return { asset, ...decoded, characterIndex };
 }
 
 function assetCellOptions(asset: CharsetPickerAsset): { readonly cellSize?: CharsetCellDimensions; readonly fit: number } {
@@ -286,12 +289,18 @@ function graphicForConfirmedSelection(
   }
   const assets = currentCharsetAssets();
   if (!assets.some((a) => a.textureKey === id)) return { status: "no-match" };
-  return { status: "matched", graphic: {
+  const indices = sharedCharacterIndices(id) ?? giantBossOccupiedSlots(id);
+  const characterIndex = indices && !indices.includes(selection.characterIndex)
+    ? (indices[0] ?? 0)
+    : selection.characterIndex;
+  const nextGraphic: EventPageGraphic = {
     ...graphic,
     sprite: { type: store.getCurrent().assets.uploaded[id] || id.startsWith(HARNESS_CHARACTER_PREFIX) ? "uploaded" : "bundled", id },
     direction: selection.direction,
-    pattern: charsetFrameIndex(selection),
-  } };
+    pattern: charsetFrameIndex({ ...selection, characterIndex }),
+  };
+  delete nextGraphic.appearanceId;
+  return { status: "matched", graphic: nextGraphic };
 }
 
 function graphicWithoutSprite(graphic: EventPageGraphic): EventPageGraphic {

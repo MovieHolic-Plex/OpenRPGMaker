@@ -204,7 +204,8 @@ describe("톱바 저장 글자", () => {
 
     emitAutoSave({ kind: "saved", at: new Date(2026, 10, 3, 14, 5).getTime() });
     expect(button.className, "성공하면 풀린다").not.toContain("is-failing");
-    expect(button.textContent).toBe("저장됨 14:05");
+    expect(button.textContent).toBe("저장됨");
+    expect(button.getAttribute("title")).toContain("저장됨 14:05");
   });
 
   it("톱바를 다시 그려도 autosave 구독이 누적되지 않는다", () => {

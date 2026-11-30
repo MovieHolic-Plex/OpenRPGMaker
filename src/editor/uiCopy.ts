@@ -103,7 +103,7 @@ export const TOOL_LABEL = {
   pan: "화면 밀기",
   collision: "통행 표시",
   event: "장면 놓기",
-  wfc: "WFC",
+  wfc: "자동 채우기",
 } as const satisfies Record<string, string>;
 
 export function toolLabel(tool: string): string {

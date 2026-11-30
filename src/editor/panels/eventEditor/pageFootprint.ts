@@ -13,7 +13,7 @@ import {
   normalizeCharacterScale,
   normalizePassRows,
 } from "@/project/footprint";
-import { eventGraphicRenderScale, renderFootprintPreview } from "./eventGraphicPreview";
+import { eventGraphicEditableScale, renderFootprintPreview } from "./eventGraphicPreview";
 import { isAutomaticCharacterScale } from "@/project/characterScale";
 import { findGiantBossCharsetAsset } from "@/assets/giantBossCharsets";
 import { BLEND_MODE_LABELS, BLEND_MODE_NAMES, normalizeBlendMode } from "@/project/blendMode";
@@ -80,7 +80,7 @@ export function renderPageFootprint(mapId: MapId, eventId: string, page: EventPa
   const passInput = axisInput("event-page-pass-rows", passRows, body.height);
   const scaleInput = el("input", {
     attrs: { type: "number", min: "0.25", max: "8", step: "0.25" },
-    value: String(eventGraphicRenderScale(page.graphic, tileSize)),
+    value: String(eventGraphicEditableScale(page.graphic, tileSize)),
     dataset: { testid: "event-page-body-scale" },
   }) as HTMLInputElement;
   const manualToggle = el("input", {
@@ -144,7 +144,7 @@ export function renderPageFootprint(mapId: MapId, eventId: string, page: EventPa
     heightInput.value = String(footprint.height);
     passInput.value = String(rows);
     passInput.max = String(footprint.height);
-    scaleInput.value = String(eventGraphicRenderScale(graphic, tileSize));
+    scaleInput.value = String(eventGraphicEditableScale(graphic, tileSize));
     summary.textContent = footprintSummary(footprint, rows);
     previewHost.replaceChildren(renderFootprintPreview({ graphic, footprint, passRows: rows, tileSize }));
   }

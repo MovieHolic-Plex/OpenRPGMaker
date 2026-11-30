@@ -4,7 +4,6 @@ import { placeFactKey } from "../../place/placeGuess";
 import { adoptGrownLayout } from "../../place/builders/interiorTierLayout";
 import type { PiToolShape, PiToolExecResult } from "@/ai/piAgent/toolAdapter";
 import { interiorCatalogCard, placeSpecKindOf } from "../../prompt/placeSpecs";
-import { INTERIOR_WORDS } from "../../request/place";
 import { hasLayout, layoutDeclNote } from "../../place/builders/interiorLayoutBuild";
 import { LAYOUT_FORMAT, LAYOUT_TAG, applyLayoutPatch, layoutGiven, layoutPatchIsEmpty, patchedWholeLayout, type InteriorLayout, type LayoutPatch } from "../../place/interiorLayout";
 import { layoutReviewRounds, REVIEWS_TAG } from "../../place/layoutReview";
@@ -46,6 +45,7 @@ import { walkStart } from "../../place/cells";
 import { reachableCells } from "../../judge/eventReach";
 import type { VerbContext } from "../context";
 import { keptPlaceResult } from "../../place/keepMapId";
+import { withPlaceTarget } from "../../place/placeTarget";
 import { assignStoreBgmToNewMaps, type AutoStoreBgmMapHint } from "../../place/autoStoreBgm";
 
 /** createV2Tools 에서 뗀 것 — buildWorldPlaces · buildWorld · makePlace · editPlace · reviewLayout · findPiecesVerb. (placeVerbs) */
@@ -287,11 +287,11 @@ export function placeVerbs(c: VerbContext) {
         const bounces = (session.designBounced.get(spec.name) ?? 0) + 1;
         session.designBounced.set(spec.name, bounces);
         // 재료(기물 이름표·견본 배치)를 같이 돌려준다 — 되돌려 보내기를 «실패»로 읽고 짓기를 그만둔 모델이 있었다(2026-10-29 flash 「마법사의 서재」).
-        // 칩셋 목록 카드가 지시문에 없었으면(실내 낱말 없는 요청) 여기서 한 번 싣는다.
+        // 칩셋 목록 카드가 지시문에 없었고 read_specs 로도 안 읽었으면 여기서 한 번 싣는다.
         // 바깥 칩셋의 표(버들항)로 검사될 장소면 그 표의 카드를 준다 — 지시문의 카드가 다른 칩셋의 것일 수 있다(턴을 시작한 뒤 마을이 섰다).
         const table = layoutTableOf(env.ctx.project, spec, env.ctx.currentMapId);
         const ownTable = table !== HAND_INTERIOR_TILESET_ID;
-        const cardShown = ownTable ? interiorCardShown(table) : lean ? specShown("interior") : INTERIOR_WORDS.test(String(task ?? "")) || env.ctx.project.maps[env.ctx.currentMapId ?? ""]?.tilesetId === HAND_INTERIOR_TILESET_ID;
+        const cardShown = ownTable ? interiorCardShown(table) : lean ? specShown("interior") : interiorCardShown(HAND_INTERIOR_TILESET_ID);
         return text({ ok: false, notFailure: true, ...(cardShown ? {} : { catalog: (ownTable ? showInteriorCard(table) : undefined) ?? interiorCatalogCard(env.ctx.project, env.ctx.currentMapId, String(task ?? ""), String(env.request.projectKey ?? "")) }), summary: `Not built yet (not a failure) — you design "${spec.name}" cell by cell.${bounces > 1 ? ` This is reminder ${bounces}/${LAYOUT_BOUNCES}: hand-pixel interiors are built from spec.layout; zones, design and anchors are not used for them — send the place with spec.layout and nothing in zones.` : ""} Call make_place again with spec.layout: ${LAYOUT_FORMAT}. Ids are in the [Interior catalog] card; the grid rules are in the interior card. One place is one map with the rooms it needs (an inn: hall, kitchen, stairs, guest rooms; a jail: guard room, corridor, cells). Code lays the layout exactly and checks it.`,
           });
       }
@@ -300,6 +300,9 @@ export function placeVerbs(c: VerbContext) {
         session.missingArt.add(`${spec.name}(${spec.type}${spec.style ? `·${spec.style}` : ""}) — 이 종류를 짓는 빌더가 없다`);
         return text({ ok: false, summary: `${spec.type}${spec.style ? `(${spec.style})` : ""} 을 짓는 빌더가 없다. 다른 type 으로 바꾸거나 사용자에게 못 한다고 알린다.` });
       }
+      // 어느 맵·어떤 크기(AUDIT §11, 빌더 공통 한 곳): target new 는 새 맵, current·안 적음은 지금 보는 빈 맵 — 빌더가 place/placeTarget.ts 한 규칙으로 읽는다.
+      // mapSize 는 크기를 스스로 정하는 빌더에 hints.width·height 로 건넨다 — 모델이 hints 에 직접 적은 크기가 먼저다. 그 밖의 빌더는 쓰지 않았다고 알린다.
+      { const placed = withPlaceTarget(spec, builder.id); spec = placed.spec; if (placed.note) keptNote = [keptNote, placed.note].filter(Boolean).join(" "); }
       // 던전·동굴도 조수가 설계한다(방 설계와 같은 원칙): dungeonDesign 없이 오면 장소마다 한 번 되돌려 보낸다. 다시 없이 오면 함수 배치로 짓는다.
       if (builder.id === "dungeon") {
         const sc = screenDungeonSpec(spec, run.ctx.project.maps, session.dungeonBounced);

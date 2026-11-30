@@ -113,6 +113,11 @@ export interface PiAssistantV2Hooks {
    * undefined 면 unknownToolText 로 영어 거절 글을 준다.
    */
   readonly lazyTool?: (name: string) => PiToolShape | undefined;
+  /**
+   * v2 묶음에 없고 옛(v1) 도구로만 풀린 이름 — 실행기가 그 도구를 할 일 감싸개로 한 번 싸서 싣는다.
+   * 그래야 call_tool·이름 직접 호출로 부른 쓰기도 loop.writeTools 에 실제 이름으로 남아 «하나도 안 바뀜» 관문이 본다.
+   */
+  readonly wrapFallback?: (tool: PiToolShape) => PiToolShape;
   /** 없는 도구 이름을 부른 호출에 돌려줄 영어 글. */
   readonly unknownToolText?: (name: string) => string;
   /** 목록에 없는 도구(call_tool 로 부른다)의 매개변수 글 — 로컬 CLI 고리가 인자 모양 거절에 붙인다(toolExposure.ts callSchema). */

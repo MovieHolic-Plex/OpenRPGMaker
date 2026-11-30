@@ -370,24 +370,23 @@ export const startOf = (project: Project, ctx: TodoCheckContext) => (ctx.startMa
 
 // ───────────── 장소 종류 ─────────────
 
-const KIND_WORDS: Record<TodoPlaceKind, RegExp> = {
-  village: /마을|촌|항구|도시|읍|town|village|city|harbor/iu,
-  street: /거리|골목|상가|상점가|시장|아케이드|street|market|arcade|shotengai/iu,
-  field: /들판|평원|숲|길|초원|필드|언덕|field|forest|road|plain/iu,
-  cave: /동굴|굴|cave|grotto/iu,
-  dungeon: /던전|지하|미궁|묘지|탑|유적|보스|마왕성|dungeon|crypt|tower|ruin|labyrinth|boss/iu,
-  // 「상점가」「가게 거리」는 거리다 — 「상점」이 맞아 상점가 거리가 실내로 읽혀 거리 항목이 세 번 실패했다(2026-10-30 asst-parity 마왕 편의점 opus).
-  interior: /방|실|집|여관|상점(?!가)|가게(?!\s*거리)|교회|신전|성당|서재|관|저택|내부|room|house|inn|shop(?!ping)|hall|interior/iu,
+/**
+ * 칩셋 id 가 알려 주는 안쪽 종류(던전·동굴·실내) — 데이터 id 만 본다.
+ * 2026-11-30 하네스 걷기 §10 4번(6.10): 맵 이름 낱말(마을·숲·방·던전…)로 종류를 맞추던 표(KIND_WORDS)는 지웠다 —
+ * 종류는 모델이 todo check.placeKind 로 적고, 지은 맵은 칩셋·기후(indoor) 데이터로만 본다.
+ */
+const TILESET_KINDS: Partial<Record<TodoPlaceKind, RegExp>> = {
+  cave: /cave|grotto/iu,
+  dungeon: /dungeon|crypt|tower|ruin|labyrinth/iu,
+  interior: /interior|house|inn|room/iu,
 };
 
 export const GROUP: Record<TodoPlaceKind, "in" | "out"> = { village: "out", street: "out", field: "out", cave: "in", dungeon: "in", interior: "in" };
 
 export function mapKinds(map: GameMap): Set<TodoPlaceKind> {
-  const name = mapNamesOf(map).join(" ");
   const tileset = String(map.tilesetId ?? "");
   const out = new Set<TodoPlaceKind>();
-  // 타일셋 id 는 안쪽 종류(던전·동굴·실내)만 알려 준다 — 「beodeul_city」 칩셋으로 지은 던전 방이 마을로 읽혔다.
-  for (const k of Object.keys(KIND_WORDS) as TodoPlaceKind[]) if (KIND_WORDS[k].test(name) || (GROUP[k] === "in" && KIND_WORDS[k].test(tileset))) out.add(k);
+  for (const [k, re] of Object.entries(TILESET_KINDS) as [TodoPlaceKind, RegExp][]) if (re.test(tileset)) out.add(k);
   if ((map.climate as { mode?: string } | undefined)?.mode === "indoor") out.add("interior");
   return out;
 }

@@ -1,5 +1,5 @@
 {
-  "note": "object-gate owner-waive manifest for owner-ogv2-urban-std-v2-2026-11-30 (Urban Standard 30 sprites: 12 legacy flat-box replacements + 4 new KR buildings + 8 vehicles + 6 trees).",
+  "note": "object-gate owner-waive manifest for owner-ogv2-urban-std-v2-2026-11-30 (Urban Standard 38 sprites: 12 legacy replacements + 4 new KR buildings + 8 vehicles + 6 trees + 8 KR cool-stone ground tiles).",
   "items": [
     {
       "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-kr-olive.png",
@@ -150,6 +150,46 @@
       "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-prop-kr-street-pine.png",
       "kind": "organic",
       "label": "modern_city/ogv2_urban_std_props/mc-prop-kr-street-pine"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-prop-kr-pave-check.png",
+      "kind": "terrain",
+      "label": "modern_city/ogv2_urban_std_ground/mc-prop-kr-pave-check"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-prop-kr-pave-grey.png",
+      "kind": "terrain",
+      "label": "modern_city/ogv2_urban_std_ground/mc-prop-kr-pave-grey"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-prop-kr-pave-granite.png",
+      "kind": "terrain",
+      "label": "modern_city/ogv2_urban_std_ground/mc-prop-kr-pave-granite"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-prop-kr-pave-red.png",
+      "kind": "terrain",
+      "label": "modern_city/ogv2_urban_std_ground/mc-prop-kr-pave-red"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-prop-kr-plaza-stone.png",
+      "kind": "terrain",
+      "label": "modern_city/ogv2_urban_std_ground/mc-prop-kr-plaza-stone"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-prop-kr-market-floor.png",
+      "kind": "terrain",
+      "label": "modern_city/ogv2_urban_std_ground/mc-prop-kr-market-floor"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-prop-kr-tactile-strip.png",
+      "kind": "terrain",
+      "label": "modern_city/ogv2_urban_std_ground/mc-prop-kr-tactile-strip"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-prop-kr-play-floor.png",
+      "kind": "terrain",
+      "label": "modern_city/ogv2_urban_std_ground/mc-prop-kr-play-floor"
     }
   ]
 }

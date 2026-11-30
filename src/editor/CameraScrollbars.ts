@@ -19,6 +19,7 @@ export class CameraScrollbars {
   private readonly anchor;
   private zoom = 1;
   private projection = "";
+  private boxKey = "";
 
   constructor(host: HTMLElement, panBy: (x: number, y: number) => void) {
     this.anchor = host;
@@ -31,7 +32,7 @@ export class CameraScrollbars {
         dataset: { testid: `editor-camera-scroll-${axis}`, editorNavigationOwner: "true" },
         children: [spacer],
       });
-      const entry = { axis, node, spacer, position: 0, layoutKey: "", ratio: 1 };
+      const entry = { axis, node, spacer, position: 0, layoutKey: "", boxKey: "", ratio: 1 };
       node.addEventListener("scroll", () => {
         const position = axis === "x" ? node.scrollLeft : node.scrollTop;
         const delta = (position - entry.position) / this.zoom / entry.ratio;
@@ -69,6 +70,14 @@ export class CameraScrollbars {
       canvasX: canvas.x,
       canvasY: canvas.y,
     });
+    // Measure the anchor box at most once per canvas-geometry change (never twice inside the x/y loop
+    // after mutating styles, which forced two synchronous layouts on every pan pixel).
+    const nextCanvasKey = `${canvas.x}|${canvas.y}|${canvas.width}|${canvas.height}`;
+    let measuredBox: { x: number; y: number; width: number; height: number } | null = null;
+    if (nextCanvasKey !== this.boxKey) {
+      this.boxKey = nextCanvasKey;
+      measuredBox = this.trackBox();
+    }
     for (const entry of this.axes) {
       const horizontal = entry.axis === "x";
       const span = horizontal ? view.width : view.height;
@@ -81,34 +90,50 @@ export class CameraScrollbars {
       // moment the deck opened, and resized the horizontal one under the pointer.
       const track = horizontal ? canvas.width - TRACK_PX : canvas.height;
       const layoutKey = `${span}|${track}|${mapSpan}|${zoom}`;
-      const nativePosition = horizontal ? entry.node.scrollLeft : entry.node.scrollTop;
-      // A native scroll notification may arrive after the next engine frame.
-      // Never overwrite that input with the camera's previous position.
-      if (entry.layoutKey === layoutKey && nativePosition !== entry.position) continue;
-      entry.layoutKey = layoutKey;
-      const box = this.trackBox();
-      Object.assign(entry.node.style, {
-        position: "fixed",
-        left: `${box.x + (horizontal ? 0 : box.width - TRACK_PX)}px`,
-        // The horizontal track sits just under the canvas. Overlapping the canvas bottom
-        // paints a black strip across the top of the WebGL buffer.
-        top: `${box.y + (horizontal ? box.height : 0)}px`,
-        width: horizontal ? `${Math.max(0, box.width - TRACK_PX)}px` : `${TRACK_PX}px`,
-        height: horizontal ? `${TRACK_PX}px` : `${Math.max(0, box.height)}px`,
-      });
-      // The track now spans the canvas while the thumb must still report the
-      // unobstructed span, so scale every metric by track/visible. Excluding the
-      // corner keeps both ratios intact, exactly as the equal-span form did.
-      const ratio = track / span;
-      const content = (mapSpan * zoom + span + CAMERA_INSPECTION_PADDING * 2) * ratio;
-      entry.spacer.style.width = horizontal ? `${content}px` : "1px";
-      entry.spacer.style.height = horizontal ? "1px" : `${content}px`;
-      // Native pixels are scaled by the track ratio; the handler reverses it below.
-      entry.ratio = ratio;
-      entry.node.dataset.trackRatio = String(ratio);
-      if (horizontal) entry.node.scrollLeft = position * ratio;
-      else entry.node.scrollTop = position * ratio;
-      entry.position = horizontal ? entry.node.scrollLeft : entry.node.scrollTop;
+      const layoutChanged = entry.layoutKey !== layoutKey;
+      const boxChanged = measuredBox !== null || entry.boxKey !== nextCanvasKey;
+      if (!layoutChanged && !boxChanged) {
+        const nativePosition = horizontal ? entry.node.scrollLeft : entry.node.scrollTop;
+        // A native scroll notification may arrive after the next engine frame.
+        // Never overwrite that input with the camera's previous position.
+        if (nativePosition !== entry.position) continue;
+      }
+      if (boxChanged) {
+        const box = measuredBox ?? this.trackBox();
+        measuredBox = box;
+        entry.boxKey = nextCanvasKey;
+        Object.assign(entry.node.style, {
+          position: "fixed",
+          left: `${box.x + (horizontal ? 0 : box.width - TRACK_PX)}px`,
+          // The horizontal track sits just under the canvas. Overlapping the canvas bottom
+          // paints a black strip across the top of the WebGL buffer.
+          top: `${box.y + (horizontal ? box.height : 0)}px`,
+          width: horizontal ? `${Math.max(0, box.width - TRACK_PX)}px` : `${TRACK_PX}px`,
+          height: horizontal ? `${TRACK_PX}px` : `${Math.max(0, box.height)}px`,
+        });
+      }
+      if (layoutChanged) {
+        entry.layoutKey = layoutKey;
+        // The track now spans the canvas while the thumb must still report the
+        // unobstructed span, so scale every metric by track/visible. Excluding the
+        // corner keeps both ratios intact, exactly as the equal-span form did.
+        const ratio = track / span;
+        const content = (mapSpan * zoom + span + CAMERA_INSPECTION_PADDING * 2) * ratio;
+        entry.spacer.style.width = horizontal ? `${content}px` : "1px";
+        entry.spacer.style.height = horizontal ? "1px" : `${content}px`;
+        // Native pixels are scaled by the track ratio; the handler reverses it below.
+        entry.ratio = ratio;
+        const ratioText = String(ratio);
+        if (entry.node.dataset.trackRatio !== ratioText) entry.node.dataset.trackRatio = ratioText;
+      }
+      const nextScroll = position * entry.ratio;
+      if (horizontal) {
+        if (Math.abs(entry.node.scrollLeft - nextScroll) >= 0.5) entry.node.scrollLeft = nextScroll;
+        entry.position = entry.node.scrollLeft;
+      } else {
+        if (Math.abs(entry.node.scrollTop - nextScroll) >= 0.5) entry.node.scrollTop = nextScroll;
+        entry.position = entry.node.scrollTop;
+      }
     }
   }
 

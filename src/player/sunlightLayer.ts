@@ -47,13 +47,19 @@ export class SunlightLayer {
   }
 
   sync(map: GameMap | undefined, tileset: TilesetDef | undefined): boolean {
-    const params = normalizeSunlight(map?.sunlight);
-    if (!map || !params.enabled || params.opacity === 0) {
+    const rawSunlight = map?.sunlight;
+    if (!map || !rawSunlight || rawSunlight.enabled !== true || rawSunlight.opacity === 0) {
       if (this.map || this.patches.size) this.clear();
       this.map = undefined; this.field = null; this.artSource = undefined;
       return false;
     }
-    const key = `${JSON.stringify(params)}|${reliefReadSignature(map.relief)}`;
+    const params = normalizeSunlight(rawSunlight);
+    if (!params.enabled || params.opacity === 0) {
+      if (this.map || this.patches.size) this.clear();
+      this.map = undefined; this.field = null; this.artSource = undefined;
+      return false;
+    }
+    const key = `${params.azimuth}|${params.altitude}|${params.opacity}|${params.softness}|${params.heightScale}|${reliefReadSignature(map.relief)}`;
     if (this.map !== map || this.tileset !== tileset || this.inputKey !== key || (!this.artSource && tileset)) {
       this.clear(); this.map = map; this.tileset = tileset; this.inputKey = key;
       this.artSource = undefined;

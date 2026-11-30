@@ -5,12 +5,13 @@
 // 모델은 칸·좌표를 쓰지 않는다. 도구가 못 하는 것은 missingArt 로 정직하게 보고한다(대체물을 지어내지 않는다).
 import { cityInteriorSeed } from "./cityInteriorSeed";
 import { isBlankMap } from "@/editor/tools/mapEmptiness";
+import { blankCurrentMap } from "../placeTarget";
 import { jpRegionById } from "@/editor/jpCity/japaneseRegionsCatalog";
 import { isPassable } from "@/project/collision";
 import { layerTileAt } from "@/project/mapLayers";
 import { JP_CITY_ID } from "@/project/defaults/jpCity";
 import { planJpCityScene, STREET_BAKED } from "@/project/jpCitySceneComposer";
-import { NEW_BUILDING_KITS, SCENE_KIND_FOR_REGION, sceneKitForWord, sceneKitNear } from "@/project/jpCitySceneKinds";
+import { NEW_BUILDING_KITS, SCENE_BUILDINGS, SCENE_KIND_FOR_REGION } from "@/project/jpCitySceneKinds";
 import { sceneKindById } from "@/project/jpCitySceneKinds";
 import { sceneCrosswalkTile } from "@/project/jpCitySceneRun";
 import { planJpCityStreet, type JpStreetStyle } from "@/project/jpCityStreetComposer";
@@ -19,107 +20,64 @@ import type { GameMap, Project } from "@/project/types";
 import type { BuildRun, PlaceBuildResult, PlaceBuilder, PlaceRecord, PlaceSpec } from "../../shared/types";
 import { placeStyleOf } from "../placeStyles";
 
-type Rule = readonly [RegExp, string];
-const has = (text: string, re: RegExp): boolean => re.test(text);
 const num = (v: unknown): number | undefined => (typeof v === "number" && Number.isFinite(v) ? v : undefined);
 const KNOWN_HINTS = new Set(["seed", "variant", "region", "style", "parkForest", "width", "height", "program", "length", "plaza", "landmark", "shops", "mirror", "avoidProps"]);
 
-/** 한 장에 한 지역 — 거리 조합기가 아니라 지역 문법(compose_jp_region)으로 짓는 낱말. 앞이 우선. */
-const REGION_RULES: readonly Rule[] = [
-  [/rail(?:road|way)?\s*crossing|level crossing|건널목|踏切|철길|선로/i, "rail_crossing_neighborhood"],
-  [/abandoned (?:rail|track)|폐선|폐철도/i, "abandoned_forest_railway"],
-  [/rural station|무인역|간이역/i, "rural_wayside_station"],
-  [/station|역전|기차역|전철역|(?:^|\s)역(?:$|\s)|駅/i, "station_plaza"],
-  [/university|대학/i, "university_avenue"],
-  [/school|학교|校/i, "high_school_grounds"],
-  [/shrine|신사|神社|torii|도리이/i, "torii_shrine_precinct"],
-  [/temple|pagoda|사찰|(?:^|\s)절(?:$|\s)|寺|오중탑/i, "buddhist_temple_pagoda"],
-  [/castle|천수각|성곽|해자|城/i, "castle_moat_ruins"],
-  [/ruins|유적/i, "ancient_stone_ruins"],
-  [/jizo|지조/i, "jizo_mountain_pass"],
-  [/danchi|단치|団地|아파트 단지/i, "danchi_complex"],
-  [/onsen|온천|ryokan|료칸/i, "onsen_ryokan_town"],
-  [/harbou?r|항구|어시장|방파제|등대|fishing/i, "fishing_harbor_market"],
-  [/beach|seaside|해변|해안|모래사장/i, "coastal_seaside_road"],
-  [/rice|논밭|다랑논|terrace/i, "terraced_rice_village"],
-  [/bamboo|mountain trail|등산로|대나무숲|삼나무/i, "bamboo_mountain_trail"],
-  [/ropeway|케이블카|전망대/i, "mountain_ropeway_lookout"],
-  [/gorge|waterfall|계곡|폭포/i, "gorge_waterfall_trail"],
-  [/marsh|습원|boardwalk/i, "alpine_marsh_boardwalk"],
-  [/festival|matsuri|마츠리|축제|야시장/i, "matsuri_festival_grounds"],
-  [/museum|library|도서관|박물관|미술관/i, "civic_museum_plaza"],
-  [/yokocho|요코초|포장마차/i, "yokocho_alley"],
-  [/business district|office district|오피스 거리|빌딩 거리|은행 거리/i, "business_district"],
-  [/canal|운하/i, "canal_promenade"],
-  [/slope|stair town|언덕길|계단 마을/i, "slope_stair_town"],
-  [/machiya quarter|보존지구|전통 거리/i, "machiya_quarter"],
-  [/quiet residential|한적한/i, "quiet_residential"],
-];
+/** 카드에 싣는 흔한 지역 id(그 밖의 compose_jp_region 지역 id 도 spec.preset 으로 받는다). */
+const JP_COMMON_REGIONS: readonly string[] = ["rail_crossing_neighborhood", "abandoned_forest_railway", "rural_wayside_station", "station_plaza", "university_avenue", "high_school_grounds", "torii_shrine_precinct", "buddhist_temple_pagoda", "castle_moat_ruins", "ancient_stone_ruins", "jizo_mountain_pass", "danchi_complex", "onsen_ryokan_town", "fishing_harbor_market", "coastal_seaside_road", "terraced_rice_village", "bamboo_mountain_trail", "mountain_ropeway_lookout", "gorge_waterfall_trail", "alpine_marsh_boardwalk", "matsuri_festival_grounds", "civic_museum_plaza", "yokocho_alley", "business_district", "canal_promenade", "slope_stair_town", "machiya_quarter", "quiet_residential"];
 
-/** 거리 조합기의 가게 낱말 → shops 값. */
-const SHOP_RULES: readonly Rule[] = [
-  [/konbini|convenience|편의점|コンビニ/i, "konbini"], [/izakaya|이자카야|居酒屋|선술집/i, "izakaya"], [/ramen|라멘|라면/i, "ramen"],
-  [/cafe|café|coffee|kissaten|카페|찻집|喫茶/i, "cafe"], [/sento|bathhouse|목욕탕|센토|銭湯/i, "sento"], [/bento|도시락|弁当/i, "bento"],
-  [/machiya|마치야|町家/i, "machiya"], [/apartment|아파트/i, "apartment"], [/office|사무실|오피스/i, "office"], [/garage|차고/i, "garage"],
-];
+/** 옛 거리 조합기(게임 열쇠 없는 거리)의 가게 id — spec.features 에 그대로 쓴다. */
+const OLD_STREET_SHOPS: ReadonlySet<string> = new Set(["konbini", "izakaya", "ramen", "cafe", "sento", "bento", "machiya", "apartment", "office", "garage"]);
 
-/** 계획에서 확인할 수 있는 거리 소품 — 계획의 찍기 id 또는 공원 구획으로 확인한다. */
-const PROP_RULES: readonly (readonly [RegExp, string, (plan: PlanView) => boolean])[] = [
-  [/vending|자판기|自販機/i, "자판기", (p) => p.ids.some((id) => /vending/.test(id))],
-  [/park|공원|놀이터|playground/i, "공원", (p) => p.parks > 0],
-  [/crosswalk|zebra|횡단보도|crossing|교차로/i, "횡단보도", (p) => p.ids.some((id) => /crosswalk/.test(id))],
-  [/signal|traffic light|신호등/i, "신호등", (p) => p.ids.some((id) => /signal/.test(id))],
-  [/bus\s*stop|버스\s*정류장|정류장/i, "버스 정류장", (p) => p.ids.some((id) => /bus-stop/.test(id))],
-  [/post\s*box|mailbox|우체통/i, "우체통", (p) => p.ids.some((id) => /post-?box/.test(id))],
-  [/river|stream|하천|개천|(?:^|\s)강(?:$|\s)|강가/i, "하천", (p) => p.ids.some((id) => /jp-river/.test(id))],
-  [/bridge|다리/i, "다리", (p) => p.ids.some((id) => /bridge/.test(id))],
-  [/bench|벤치/i, "벤치", (p) => p.ids.some((id) => /bench/.test(id))],
-  [/sakura|cherry|벚/i, "벚나무", (p) => p.ids.some((id) => /sakura/.test(id))],
-  [/bicycle|bike|자전거/i, "자전거", (p) => p.ids.some((id) => /bike/.test(id))],
-  [/\bcars?\b|자동차|주차|parking|taxi|택시/i, "자동차", (p) => p.ids.some((id) => /car-|parking|coin/.test(id))],
-  [/lamp|street\s*light|가로등/i, "가로등", (p) => p.ids.some((id) => /lamp|lantern-post/.test(id))],
-  [/street trees?|가로수|trees?|나무/i, "가로수", (p) => p.ids.some((id) => /tree-/.test(id))],
-  [/nobori|깃발|노보리/i, "노보리", (p) => p.ids.some((id) => /nobori|street-flag/.test(id))],
-  [/supermarket|슈퍼/i, "슈퍼마켓 건물", (p) => p.ids.some((id) => /supermarket/.test(id))],
-  [/clinic|의원|병원/i, "의원 건물", (p) => p.ids.some((id) => /clinic/.test(id))],
-  [/post office|우체국/i, "우체국 건물", (p) => p.ids.some((id) => /post-office/.test(id))],
-  [/mansion|맨션/i, "맨션", (p) => p.ids.some((id) => /mansion/.test(id))],
-];
-/** 거리 짜임을 정하는 낱말(소품이 아님 — 확인 대상 아님). */
-const STYLE_WORDS = /shops?|shopping|store|상점가|상가|가게|shotengai|arcade|아케이드|商店街|alley|골목|shitamachi|시타마치|下町|houses?|주택|residential|집|street|거리|town|downtown|도시|동네|city|modern|jp-modern|modern-city|일본/i;
-/** 이 빌더가 못 짓는 것 — 그대로 missingArt. */
-const UNSUPPORTED: readonly Rule[] = [
-  [/tower|타워/i, "탑·타워(거리 도구에 없음)"], [/subway|metro|지하철/i, "지하철 노선(거리 조합기에 없음 — set_map_transit 별도)"],
-  [/hospital|종합병원/i, "종합병원 외관(거리 조합기에 없음)"], [/mall|쇼핑몰|백화점|department/i, "쇼핑몰·백화점 외관(거리 조합기에 없음)"],
-  [/people|npc|사람|주민|행인|손님/i, "사람·NPC(장소 빌더는 사람을 놓지 않음 — add_people)"], [/interior|실내|들어가|link/i, "거리 건물과 실내 잇기(이 빌더는 거리만 — link_jp_city_interior 별도)"],
-  [/highway|고속도로/i, "고속도로"], [/airport|공항/i, "공항"], [/snow|눈 내린|설경/i, "눈 덮인 거리(계절 변형 없음)"],
-];
+/** 계획에서 확인할 수 있는 거리 소품 id — spec.features 에 그대로 쓴다. 계획의 찍기 id 또는 공원 구획으로 확인한다. */
+export const JP_STREET_PROPS: Readonly<Record<string, readonly [string, (plan: PlanView) => boolean]>> = {
+  vending: ["자판기", (p) => p.ids.some((id) => /vending/.test(id))],
+  park: ["공원", (p) => p.parks > 0],
+  crosswalk: ["횡단보도", (p) => p.ids.some((id) => /crosswalk/.test(id))],
+  signal: ["신호등", (p) => p.ids.some((id) => /signal/.test(id))],
+  "bus-stop": ["버스 정류장", (p) => p.ids.some((id) => /bus-stop/.test(id))],
+  "post-box": ["우체통", (p) => p.ids.some((id) => /post-?box/.test(id))],
+  river: ["하천", (p) => p.ids.some((id) => /jp-river/.test(id))],
+  bridge: ["다리", (p) => p.ids.some((id) => /bridge/.test(id))],
+  bench: ["벤치", (p) => p.ids.some((id) => /bench/.test(id))],
+  sakura: ["벚나무", (p) => p.ids.some((id) => /sakura/.test(id))],
+  bicycle: ["자전거", (p) => p.ids.some((id) => /bike/.test(id))],
+  car: ["자동차", (p) => p.ids.some((id) => /car-|parking|coin/.test(id))],
+  lamp: ["가로등", (p) => p.ids.some((id) => /lamp|lantern-post/.test(id))],
+  "street-trees": ["가로수", (p) => p.ids.some((id) => /tree-/.test(id))],
+  nobori: ["노보리", (p) => p.ids.some((id) => /nobori|street-flag/.test(id))],
+  supermarket: ["슈퍼마켓 건물", (p) => p.ids.some((id) => /supermarket/.test(id))],
+  clinic: ["의원 건물", (p) => p.ids.some((id) => /clinic/.test(id))],
+  "post-office": ["우체국 건물", (p) => p.ids.some((id) => /post-office/.test(id))],
+  mansion: ["맨션", (p) => p.ids.some((id) => /mansion/.test(id))],
+};
+/** 주택가 짜임이 아닌 거리에도 집을 섞어 달라는 feature id. */
+const HOUSES_FEATURE = "houses";
 
 interface PlanView { ids: string[]; parks: number }
 
-const textOf = (spec: PlaceSpec): string => [spec.name, spec.style, spec.theme, ...(spec.features ?? []), ...(spec.zones ?? []).map((z) => `${z.kind} ${z.purpose ?? ""} ${(z.anchors ?? []).join(" ")}`)].join(" ");
-/** 요청 낱말 목록(features·zones). 이름은 거리 짜임·지역 판단에만 쓰고, 소품 확인은 낱말별로 한다. */
-const requestedWords = (spec: PlaceSpec): string[] => [...(spec.features ?? []), ...(spec.zones ?? []).flatMap((z) => [z.kind, ...(z.anchors ?? [])])].map((w) => String(w).trim()).filter(Boolean);
-
-/** 「자전거 없이」「no bicycle」 같은 빼 달라는 소품 — compose_jp_city_street avoidProps 낱말로. */
-const AVOID_PROPS: readonly (readonly [RegExp, string])[] = [
-  [/bicycle|bike|자전거/i, "bike"], [/vending|자판기/i, "vend"], [/\bcars?\b|자동차|주차/i, "car"], [/bench|벤치/i, "bench"],
-  [/planter|화분/i, "planter"], [/nobori|노보리|깃발/i, "nobori"], [/cone|라바콘/i, "cone"],
-];
-const NEGATED = /^(?:no|without|avoid|remove|not?)\b|없[이게음는]|빼|말고|금지|두지\s*마|놓지\s*마/iu;
-/** 부정 낱말(「no bicycle」「자전거 없이」)과 hints.avoidProps(쉼표 목록). 요청 낱말 목록에서 그 낱말은 확인 대상에서 뺀다. */
-function jpAvoidProps(spec: PlaceSpec): { avoid: string[]; negatedWords: Set<string> } {
-  const negatedWords = new Set<string>();
-  const avoid = new Set<string>();
-  for (const w of requestedWords(spec)) {
-    if (!NEGATED.test(w)) continue;
-    const hit = AVOID_PROPS.find(([re]) => re.test(w));
-    if (hit) { avoid.add(hit[1]); negatedWords.add(w); }
-  }
-  const hinted = spec.hints?.avoidProps;
-  if (typeof hinted === "string") for (const part of hinted.split(/[,\s·]+/u)) { const hit = AVOID_PROPS.find(([re]) => re.test(part)); if (hit) avoid.add(hit[1]); else if (part.trim()) avoid.add(part.trim().toLowerCase()); }
-  return { avoid: [...avoid], negatedWords };
+/** 새 건물 가족에서 줄에 세울 수 있는 키트(신사 본전·역사 정면·초대형은 제 자리 규칙이 따로 있다). */
+const ASKABLE_KITS = NEW_BUILDING_KITS.filter((b) => b.cat !== "sacred" && b.cat !== "landmark" && b.cat !== "xlarge");
+// 소품 id 와 같은 꼬리(clinic · mansion)는 거리에서 소품으로 읽는다(소품 확인이 그 건물을 찾는다) — 카드의 꼬리 줄에서 뺀다.
+const KIT_TAILS: readonly string[] = ASKABLE_KITS.map((b) => b.id.slice("jp-bldg-f-".length)).filter((tail) => !Object.hasOwn(JP_STREET_PROPS, tail));
+const KIT_TAILS_LINE = KIT_TAILS.join(" ");
+const SHOP_HINT_TAILS = KIT_TAILS.filter((tail) => /^(furuhon|kissa|kusuri|ramen|pan|izakaya|sushi|hana|tokoya|sentaku|konbini|office)$/u.test(tail)).join("·");
+/** 가게 feature → 키트 id: 키트 id 그대로(kit:jp_city/ 앞붙임 허용, 옛 가족 키트도) 또는 새 가족 꼬리(«ramen» → jp-bldg-f-ramen). 이름·별칭으로 찾지 않는다. */
+export function jpKitForFeature(feature: string): string | undefined {
+  const w = feature.trim().toLowerCase().replace(/^kit:jp_city\//u, "");
+  if (!w) return undefined;
+  if (SCENE_BUILDINGS.some((b) => b.id === w)) return w;
+  return ASKABLE_KITS.find((b) => b.id === `jp-bldg-f-${w}`)?.id;
 }
+
+/** 빼 달라는 소품 — hints.avoidProps(쉼표 목록)의 id 를 그대로 compose_jp_city_street avoidProps 로. */
+function jpAvoidProps(spec: PlaceSpec): string[] {
+  const hinted = spec.hints?.avoidProps;
+  return typeof hinted === "string" ? [...new Set(hinted.split(/[,\s·]+/u).map((x) => x.trim().toLowerCase()).filter(Boolean))] : [];
+}
+
+/** spec.features 를 한 번 나눈다 — 소품 id · houses · 그 밖(가게 키트로 보거나 모르는 말로 알린다). zones 는 거리에서 읽지 않는다. */
+const featureIds = (spec: PlaceSpec): string[] => [...new Set((spec.features ?? []).map((f) => String(f).trim()).filter(Boolean))];
 
 /** 역전 짜임 손잡이(hints 의 낱값) → compose_jp_region layout. */
 function stationLayout(spec: PlaceSpec): Record<string, unknown> {
@@ -177,9 +135,7 @@ interface JpState { readonly kind: "street" | "region" | "house"; readonly baseS
 function targetMap(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): string | undefined {
   if (previous?.result.mapIds[0] && run.ctx.project.maps[previous.result.mapIds[0]]) return previous.result.mapIds[0];
   if (spec.mapId && run.ctx.project.maps[spec.mapId]) return spec.mapId;
-  const cur = run.ctx.currentMapId ? run.ctx.project.maps[run.ctx.currentMapId] : undefined;
-  if (cur && isBlankMap(cur)) return cur.id;
-  return undefined;
+  return blankCurrentMap(run, spec);
 }
 
 /** 거리 줄(walkRows) 위의 걸음 칸 — 가운데에 가까운 것. 없으면 가장 큰 걸음 덩이에서 가운데에 가까운 칸. */
@@ -263,17 +219,14 @@ function buildStreet(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): Pl
   const warnings: string[] = [];
   const missing: string[] = [];
   const prev = previous?.result.state as JpState | undefined;
-  const text = textOf(spec);
   for (const key of Object.keys(spec.hints ?? {})) if (!KNOWN_HINTS.has(key)) warnings.push(`알 수 없는 hints.${key} 는 무시했다`);
-  for (const [re, what] of UNSUPPORTED) if (has(text, re)) missing.push(what);
-  const unsupportedCount = missing.length;
   const region = spec.type === "house" ? undefined : pickRegion(spec);
   const variant = num(spec.hints?.variant) ?? 0;
   const baseSeed = (num(spec.hints?.seed) ?? prev?.baseSeed ?? (spec.salt ?? 0) % 9973) + variant * 101;
   const sizeKey = spec.size ?? "medium";
-  const avoidance = jpAvoidProps(spec);
-  // 빼 달라는 소품 낱말(「no bicycle」)은 놓을 소품으로 세지 않는다 — 자전거를 요청 소품으로 읽어 자전거가 다 들어가는 씨앗을 골랐다(2026-10-30 asst-parity 마왕 편의점 opus).
-  const words = requestedWords(spec).filter((w) => !avoidance.negatedWords.has(w));
+  // 빼 달라는 소품은 hints.avoidProps 의 id 로만 받는다 — features 의 «no bicycle» 같은 말을 읽지 않는다.
+  const avoid = jpAvoidProps(spec);
+  const features = featureIds(spec);
 
   let w: number, h: number;
   const r = region ? jpRegionById(region) : undefined;
@@ -298,12 +251,10 @@ function buildStreet(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): Pl
   let args: Record<string, unknown>;
   let seed = baseSeed;
   let kind: JpState["kind"];
-  const notRegion = (word: string) => !REGION_RULES.some(([re]) => has(word, re));
   if (r && !regionKind) {
     kind = "region";
     args = { mapId, region: r.id, seed, replace: true, layout: stationLayout(spec) };
-    const leftovers = words.filter((wd) => notRegion(wd) && !STYLE_WORDS.test(wd) && !UNSUPPORTED.some(([re]) => has(wd, re)));
-    if (leftovers.length) warnings.push(`${leftovers.join("·")} — ${r.ko} 지도는 지역 문법대로 놓아 하나씩 확인하지 않았다`);
+    if (features.length) warnings.push(`features ${features.join("·")} — ${r.ko} 지도는 지역 문법대로 놓아 하나씩 확인하지 않았다`);
   } else {
     kind = "street";
     // hints.style 에 거리 종류 id(ekimae·kawazoi …)가 오면 그 종류로 짓는다. 도구가 장면 구성기로 짓는 조건(조수 실행의 게임 열쇠, 또는 이름 붙인 종류)이면 미리 보기도 그 계획으로.
@@ -312,49 +263,30 @@ function buildStreet(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): Pl
     const style: JpStreetStyle = namedStyle ?? pickStyle(spec);
     const gameKey = run.ctx.assistantRun && run.ctx.lookKey?.trim() ? run.ctx.lookKey : named ? "default" : undefined;
     const sceneView: SceneView | undefined = gameKey ? { key: gameKey, crosswalkTile: sceneCrosswalkTile(run.ctx.project.tilesets[JP_CITY_ID]), ...(named ? { kind: named.id } : {}) } : undefined;
-    // 요청한 가게: 새 건물 가족이 서는 거리에서는 낱말을 키트로 받는다 — 키트 id·종류·이름·이름표의 말, 그다음 실내 예제 낱말(PROGRAM_RULES)이 가리키는 예제를 쓰는 키트.
-    // hints.shops(«conbini,ramen,books»)도 같은 길로 읽는다. 옛 거리는 가게 종류 낱말(SHOP_RULES) 그대로.
-    const hintShops = typeof spec.hints?.shops === "string" ? spec.hints.shops.split(/[,·]+/u).map((x) => x.trim()).filter(Boolean) : [];
-    const kitOf = (wd: string, own = false) => sceneKitForWord(wd) ?? (own ? undefined : sceneKitForWord(PROGRAM_RULES.find(([re]) => has(wd, re))?.[1] ?? ""));
-    const kitWords = new Map<string, string>();   // 낱말 → 키트 id
-    if (newFamily) for (const wd of [...words, ...hintShops]) {
-      // 키트 id 로 직접 청한 건물은 가족·분류를 가리지 않고 받는다(옛 건물 · 신사 본전 · 초대형도 사전에 있으면 세운다).
-      const byId = sceneKitNear(wd);
-      if (byId && byId.kit.id === wd.trim().toLowerCase().replace(/^kit:jp_city\//, "")) { kitWords.set(wd, byId.kit.id); continue; }
-      if (!notRegion(wd)) continue;                                           // 지역 낱말(역·신사)은 거리 종류를 정할 뿐 가게가 아니다
-      if (STYLE_WORDS.test(wd) && !kitOf(wd)) {
-        // 짜임 낱말이 섞인 가게 이름(«flower shop»): 짜임 마디를 뺀 나머지로 가장 가까운 키트를 찾는다. 짜임 낱말뿐이면 가게가 아니다.
-        const rest = wd.split(/[\s\-_/]+/u).filter((t) => t && !STYLE_WORDS.test(t)).join(" ");
-        const near = rest ? sceneKitNear(rest) : undefined;
-        if (near) { kitWords.set(wd, near.kit.id); if (near.how === "nearest") warnings.push(`'${wd}' 은(는) 가장 가까운 ${near.kit.ko}(${near.kit.id})로 세웠다`); }
-        continue;
-      }
-      const isProp = PROP_RULES.some(([re]) => has(wd, re));
-      let kit = kitOf(wd, true) ?? (isProp ? undefined : kitOf(wd));
-      // 이름이 키트에 없는 가게: 가장 가까운 키트로 세우고 무엇으로 세웠는지 알린다 — 소품·사람처럼 다른 규칙이 받는 낱말은 빼고, hints.shops 는 가게 목록이라 늘 본다.
-      if (!kit && !isProp && (hintShops.includes(wd) || !(STYLE_WORDS.test(wd) || UNSUPPORTED.some(([re]) => has(wd, re))))) {
-        const near = sceneKitNear(wd);
-        if (near) { kit = near.kit; warnings.push(`'${wd}' 은(는) 가장 가까운 ${near.kit.ko}(${near.kit.id})로 세웠다`); }
-      }
-      if (kit) kitWords.set(wd, kit.id);
-    }
-    // 예전에 «못 짓는다»던 것(병원·백화점 …) 가운데 이제 건물 키트로 선 낱말은 못 함 목록에서 뺀다.
-    if (kitWords.size) for (let i = unsupportedCount - 1; i >= 0; i--) {
-      const rule = UNSUPPORTED.find(([, what]) => what === missing[i]);
-      if (rule && [...kitWords.keys()].some((wd) => has(wd, rule[0])) && !words.some((wd) => has(wd, rule[0]) && !kitWords.has(wd))) missing.splice(i, 1);
-    }
-    const shops = newFamily ? [...new Set(kitWords.values())] : [...new Set(SHOP_RULES.filter(([re]) => has(text, re)).map(([, s]) => s))];
-    const wantHouses = has(text, /houses?|주택|민가/i);
-    const shopsFor = (st: JpStreetStyle): string[] => (st !== "residential" && wantHouses && !shops.includes("house") ? [...shops, "house"] : shops);
-    // 요청 낱말 하나하나: 소품 확인 규칙 / 짜임 낱말 / 가게 / 못 함 중 어디에도 안 걸리면 정직하게 못 함.
+    // 요청 feature 하나하나(정확한 id): 소품 id → 계획 확인 · houses → 집 섞기 · 가게 → 키트 id(새 가족 거리) 또는 옛 가게 id(옛 거리) · 그 밖은 정직하게 못 함.
+    // hints.shops(«konbini,ramen»)도 가게 목록으로 같은 길을 탄다. 이름·별칭·가까운 이름으로 찾지 않는다.
+    const hintShops = typeof spec.hints?.shops === "string" ? spec.hints.shops.split(/[,·\s]+/u).map((x) => x.trim()).filter(Boolean) : [];
     const checks = new Map<string, (p: PlanView) => boolean>();
-    for (const wd of words) {
-      if (kitWords.has(wd)) continue;
-      const prop = PROP_RULES.find(([re]) => has(wd, re));
-      if (prop) { checks.set(prop[1], prop[2]); continue; }
-      if (STYLE_WORDS.test(wd) || SHOP_RULES.some(([re]) => has(wd, re)) || UNSUPPORTED.some(([re]) => has(wd, re)) || (regionKind && !notRegion(wd))) continue;
-      missing.push(`${wd}(거리 조합기가 모르는 낱말)`);
+    const shopSet = new Set<string>();
+    let wantHouses = false;
+    const addShop = (wd: string): void => {
+      const id = wd.toLowerCase();
+      if (id === HOUSES_FEATURE) { wantHouses = true; return; }
+      const shop = newFamily ? jpKitForFeature(wd) : OLD_STREET_SHOPS.has(id) ? id : undefined;
+      if (shop) { shopSet.add(shop); return; }
+      missing.push(newFamily
+        ? `${wd}(거리 feature id 가 아니다 — 가게는 키트 꼬리 ${KIT_TAILS_LINE.split(" ").slice(0, 6).join("·")}… 또는 키트 id, 소품은 ${Object.keys(JP_STREET_PROPS).join("·")})`
+        : `${wd}(거리 feature id 가 아니다 — 가게 ${[...OLD_STREET_SHOPS].join("·")}, 소품 ${Object.keys(JP_STREET_PROPS).join("·")})`);
+    };
+    for (const wd of features) {
+      const id = wd.toLowerCase();
+      const prop = Object.hasOwn(JP_STREET_PROPS, id) ? JP_STREET_PROPS[id] : undefined;
+      if (prop) { checks.set(prop[0], prop[1]); continue; }
+      addShop(wd);
     }
+    for (const wd of hintShops) addShop(wd);
+    const shops = [...shopSet];
+    const shopsFor = (st: JpStreetStyle): string[] => (st !== "residential" && wantHouses && !shops.includes("house") ? [...shops, "house"] : shops);
     // 씨앗 고르기: 같은 크기·짜임·가게로 계획을 미리 보고(순수 함수) 요청 소품이 다 들어가는 첫 씨앗. 공원은 주택가 짜임에서 더 잘 나온다.
     let bestSeed = baseSeed, bestScore = -1, bestStyle = style;
     // 요청 소품이 다 안 들어가면 다른 짜임(상가↔주택가)도 본다 — 바꿨으면 경고로 알린다.
@@ -381,7 +313,7 @@ function buildStreet(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): Pl
     for (const [what, f] of checks) if (!f(finalView)) missing.push(`${what}(씨앗 40개 안에서 이 크기·짜임 거리에 함께 못 놓음)`);
     if (newFamily) for (const id of shops) if (!finalView.ids.some((v) => v.endsWith(`/${id}`))) missing.push(`${NEW_BUILDING_KITS.find((b) => b.id === id)?.ko ?? id}(${id} — 이 크기 거리에 자리가 없어 못 세움. 더 큰 size 로 짓는다)`);
     seed = bestSeed;
-    args = { mapId, seed, style: named ? named.id : bestStyle, replace: true, ...(finalShops.length ? { shops: finalShops } : {}), ...(avoidance.avoid.length ? { avoidProps: avoidance.avoid } : {}),
+    args = { mapId, seed, style: named ? named.id : bestStyle, replace: true, ...(finalShops.length ? { shops: finalShops } : {}), ...(avoid.length ? { avoidProps: avoid } : {}),
       ...(typeof spec.hints?.parkForest === "string" ? { parkForest: spec.hints.parkForest } : {}) };
   }
   const res = run.call(kind === "region" ? "compose_jp_region" : "compose_jp_city_street", args);
@@ -407,29 +339,16 @@ function buildStreet(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): Pl
   };
 }
 
-/** 집·가게 낱말 → 실내 예제 구성(program). 앞이 우선. */
-const PROGRAM_RULES: readonly Rule[] = [
-  [/konbini|convenience|편의점|コンビニ/i, "konbini"], [/supermarket|슈퍼/i, "supermarket"], [/ramen|라멘|라면/i, "ramen"], [/izakaya|이자카야|居酒屋|선술집/i, "izakaya"],
-  [/sushi|초밥|스시/i, "sushi"], [/gyudon|규동/i, "gyudon"], [/famires|family restaurant|패밀리 레스토랑|ファミレス/i, "famires"], [/manga|만화/i, "manga-cafe"],
-  [/kissaten|cafe|café|coffee|찻집|카페|喫茶/i, "kissaten"], [/bakery|빵/i, "bakery"], [/book|서점/i, "bookstore"], [/pharmacy|약국/i, "pharmacy"], [/flor|꽃집/i, "florist"],
-  [/yaoya|greengrocer|채소|八百屋/i, "yaoya"], [/barber|이발|미용/i, "barber"], [/sento|bathhouse|목욕탕|센토|銭湯/i, "sento"], [/laundry|세탁|빨래방/i, "laundry"],
-  [/koban|police|파출소|交番/i, "koban"], [/karaoke|노래방/i, "karaoke"], [/game center|arcade|오락실|게임 ?센터/i, "game-center"], [/pachinko|파친코/i, "pachinko"],
-  [/cinema|movie|영화관/i, "cinema"], [/ryokan|료칸/i, "ryokan"], [/hotel|호텔/i, "business-hotel-1f"], [/hospital|병원/i, "hospital-1f"], [/clinic|의원|내과/i, "clinic"],
-  [/bank|은행/i, "bank"], [/library|도서관/i, "public-library"], [/city hall|시청/i, "city-hall"], [/museum|gallery|미술관|박물관/i, "museum-gallery"], [/mall|쇼핑몰/i, "mall-1f"],
-  [/post office|우체국/i, "post-office"], [/kindergarten|유치원/i, "kindergarten"], [/gym|체육관/i, "gym"], [/classroom|교실/i, "school-2f"], [/school|학교/i, "school-1f"],
-  [/platform|승강장/i, "station-platform"], [/train car|전철 안|차내/i, "train-car"], [/station|역사|(?:^|\s)역(?:$|\s)|駅/i, "station"], [/office|사무실|오피스|회사/i, "office-1f"],
-  [/mansion lobby|맨션 로비/i, "mansion-lobby"], [/mansion|2ldk|맨션/i, "mansion-2ldk"], [/mokuchin|목조 아파트|木造/i, "mokuchin"], [/one ?room|1k|원룸|아파트|apartment/i, "apartment-1k"],
-  [/tatami|다다미|hiraya|平屋|옛집|단층|old house|민가|washitsu|화실/i, "hiraya"], [/house|집|주택|단독|home/i, "house-1f"],
-];
+/** 일본 실내 예제 구성(program) id — spec.preset 에 그대로 쓴다. */
+const JP_HOUSE_PROGRAMS: readonly string[] = ["konbini", "supermarket", "ramen", "izakaya", "sushi", "gyudon", "famires", "manga-cafe", "kissaten", "bakery", "bookstore", "pharmacy", "florist", "yaoya", "barber", "sento", "laundry", "koban", "karaoke", "game-center", "pachinko", "cinema", "ryokan", "business-hotel-1f", "hospital-1f", "clinic", "bank", "public-library", "city-hall", "museum-gallery", "mall-1f", "post-office", "kindergarten", "gym", "school-2f", "school-1f", "station-platform", "train-car", "station", "office-1f", "mansion-lobby", "mansion-2ldk", "mokuchin", "apartment-1k", "hiraya", "house-1f"];
 /** 실내 판(spec.preset) — 예제 구성 id. */
-const JP_HOUSE_PROGRAM_IDS = new Set(PROGRAM_RULES.map(([, id]) => id));
+const JP_HOUSE_PROGRAM_IDS: ReadonlySet<string> = new Set(JP_HOUSE_PROGRAMS);
 const JP_HOUSE_PROGRAM_IDS_LINE = [...JP_HOUSE_PROGRAM_IDS].join(" · ");
 /** 지역 판 — 카드에 싣는 흔한 지역(그 밖의 compose_jp_region 지역 id 도 받는다). */
-const JP_REGION_PRESET_LINE = [...new Set(REGION_RULES.map(([, id]) => id))].join(" · ");
+const JP_REGION_PRESET_LINE = JP_COMMON_REGIONS.join(" · ");
 const UPPER_FLOOR: Record<string, string> = { "house-1f": "house-2f", "school-1f": "school-2f", "office-1f": "office-floor", "mall-1f": "mall-2f", "hospital-1f": "hospital-2f", "business-hotel-1f": "business-hotel-floor" };
 /** zones.kind 로 직접 줄 수 있는 일본 집 방 종류(list_hand_interior_parts roomKinds 의 집 쪽). */
 const ROOM_KINDS = new Set(["toilet", "kitchen", "hall", "dressing", "ldk", "genkan", "bath", "kids", "washitsu", "bedroom", "study", "oneroom", "unitbath"]);
-const ROOM_ALIASES: Record<string, string> = { living: "ldk", "living room": "ldk", 거실: "ldk", 부엌: "kitchen", 주방: "kitchen", 현관: "genkan", entrance: "genkan", 복도: "hall", corridor: "hall", 욕실: "bath", bathroom: "bath", 화장실: "toilet", 침실: "bedroom", 서재: "study", 다다미방: "washitsu", tatami: "washitsu", 화실: "washitsu", 아이방: "kids", 탈의실: "dressing" };
 
 function buildHouse(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBuildResult {
   const first = run.calls.length;
@@ -438,8 +357,8 @@ function buildHouse(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): Pla
   const prev = previous?.result.state as JpState | undefined;
   for (const key of Object.keys(spec.hints ?? {})) if (!KNOWN_HINTS.has(key)) warnings.push(`알 수 없는 hints.${key} 는 무시했다`);
   const { seed, baseSeed } = cityInteriorSeed(spec, prev?.baseSeed);
-  // 방 직접 지정(zones.kind 가 일본 집 방 종류) — 아니면 낱말로 예제 구성을 고른다.
-  const roomZones = (spec.zones ?? []).filter((z) => z.floor === undefined || z.floor === 1).map((z) => ROOM_ALIASES[z.kind.toLowerCase()] ?? z.kind.toLowerCase());
+  // 방 직접 지정(zones.kind 가 일본 집 방 종류 id 그대로 — 별칭 표 없음). 아니면 예제 구성.
+  const roomZones = (spec.zones ?? []).filter((z) => z.floor === undefined || z.floor === 1).map((z) => z.kind.trim().toLowerCase());
   // 예제 구성(program)은 모델이 고른 spec.preset(예전 이름 hints.program) — 이름·낱말로 고르지 않는다. 판을 고르면 방 직접 지정보다 먼저다.
   const preset = typeof spec.preset === "string" ? spec.preset.trim() : "";
   if (preset && !JP_HOUSE_PROGRAM_IDS.has(preset)) warnings.push(`preset «${preset}» is not a Japanese interior program — built house-1f. Programs: ${JP_HOUSE_PROGRAM_IDS_LINE}`);
@@ -521,12 +440,12 @@ export const JP_CITY_BUILDER: PlaceBuilder = {
 
 /** v2 계획 모델에게 주는 일본 도시 지식(≤900자). */
 export const JP_CITY_CARD =
-  "[Modern Japan type:street|house, style jp-modern] street = one street map; spec.preset picks its layout (shopping default · residential · shitamachi · shotengai · a street kind · a district — list on first use). features words: " +
-  "shops konbini·izakaya·ramen·cafe·sento·bento·machiya·apartment·office·garage, props vending/자판기·park/공원·crosswalk/횡단보도·signal·bus stop·post box·river/다리 (bridge)·bench·sakura·bicycle·car·lamp. " +
+  "[Modern Japan type:street|house, style jp-modern] street = one street map; spec.preset picks its layout (shopping default · residential · shitamachi · shotengai · a street kind · a district — list on first use). features = exact ids: " +
+  "shops = building kit tails (konbini·ramen·izakaya·kissa… list on first use) or kit ids, props vending·park·crosswalk·signal·bus-stop·post-box·river·bridge·bench·sakura·bicycle·car·lamp, houses. " +
   "size small 40×28 · medium 48×36 · large 60×48. house = one home or shop interior; spec.preset = program id (default house-1f; floors 2 = two floors + stairs). " +
-  "Without a preset, zones kind can set rooms directly (ldk·washitsu·bedroom·kitchen·genkan·bath·toilet·study). Props to leave out: hints.avoidProps «bike,vend,…» (or a feature like «no bicycle»). After building a street and its interiors, link each shop door with link_jp_city_interior{mapId:street, door:{x,y} from the summary «문: … (x,y)», interiorMapId} — it places both transfers, the door kind and the konbini chime (no extra sound command). People: add_people / add_street_walkers. Towers and subway lines are not possible here (reported). hints: variant·parkForest. For a station front pick the layout yourself: hints.length short|medium|long, hints.plaza rotary|crossing|square, hints.landmark fountain|hachiko|clock|zelkova|kiosk, hints.shops «books,cafe,…» (4–7 in order from books·cafe·pharmacy·ramen·bakery·izakaya·sushi·soba·teishoku·flower·barber·cleaning·wagashi·conbini·parking·office), hints.mirror — set only what the request decided (every layout has a crosswalk). Leave unmentioned knobs empty — empty varies per run; filled makes the same request always give the same street.";
+  `Without a preset, zones kind can set rooms directly (ldk·washitsu·bedroom·kitchen·genkan·bath·toilet·study). Props to leave out: hints.avoidProps «bike,vend,car,bench,planter,nobori,cone». After building a street and its interiors, link each shop door with link_jp_city_interior{mapId:street, door:{x,y} from the summary «문: … (x,y)», interiorMapId} — it places both transfers, the door kind and the konbini chime (no extra sound command). People: add_people / add_street_walkers. Towers and subway lines are not possible here (reported). hints: variant·parkForest. For a station front pick the layout yourself: hints.length short|medium|long, hints.plaza rotary|crossing|square, hints.landmark fountain|hachiko|clock|zelkova|kiosk, hints.shops «furuhon,kissa,…» (exact kit tails from ${SHOP_HINT_TAILS}… — full list on first use), hints.mirror — set only what the request decided (every layout has a crosswalk). Leave unmentioned knobs empty — empty varies per run; filled makes the same request always give the same street.`;
 
 /** 판(preset) 목록 — 화풍을 처음 쓸 때(make_place 화풍 관문) 또는 read_specs street 로 준다(지시문 예산). */
 export const JP_CITY_PRESETS_CARD =
   "[jp-modern presets] street spec.preset: shopping (default) · residential · shitamachi (alley) · shotengai (covered arcade) · a street kind id · or one district " +
-  `(one map = one district grammar): ${JP_REGION_PRESET_LINE} (or any compose_jp_region id). house spec.preset = program id (default house-1f): ${JP_HOUSE_PROGRAM_IDS_LINE}.`;
+  `(one map = one district grammar): ${JP_REGION_PRESET_LINE} (or any compose_jp_region id). house spec.preset = program id (default house-1f): ${JP_HOUSE_PROGRAM_IDS_LINE}. street features shop kit tails: ${KIT_TAILS_LINE}.`;

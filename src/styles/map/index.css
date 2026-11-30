@@ -69,5 +69,6 @@
 @import "./canvas-bottom-dock.css" layer(map);
 @import "./world-board.css" layer(map);
 @import "./canvas-tool-pill.css" layer(map);
+@import "./canvas-command-bar.css" layer(map);
 @import "./region-result-card.css" layer(map);
 @import "./touch-targets-narrow.css" layer(map);

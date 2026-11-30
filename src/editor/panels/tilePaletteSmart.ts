@@ -100,6 +100,14 @@ function clearMenuDismiss(): void {
 
 export function resetSmartPaletteForTests(): void {
   viewByTileset.clear();
+  tilesetBitmapCache.clear();
+  for (const source of decodedBitmapCache.values()) {
+    if (typeof ImageBitmap !== "undefined" && source instanceof ImageBitmap) source.close();
+  }
+  decodedBitmapCache.clear();
+  decodedBitmapPending.clear();
+  brushThumbnailCache.clear();
+  clearBrushScenePaintQueue();
   useChip = "all";
   styleScope = "map";
   catalogQuery = "";
@@ -364,12 +372,12 @@ function makeStyleScopeChips(
     attrs: { role: "toolbar", "aria-label": "화풍 테마 범위" },
     dataset: { testid: "palette-style-scope-chips" },
   });
-  const addChip = (id: PaletteStyleScope, label: string): void => {
+  const addChip = (id: PaletteStyleScope, label: string, title = label): void => {
     const selected = effectiveScope === id;
     row.append(el("button", {
       class: "palette-smart-chip" + (selected ? " is-active" : ""),
       text: label,
-      attrs: { type: "button", "aria-pressed": selected ? "true" : "false" },
+      attrs: { type: "button", "aria-pressed": selected ? "true" : "false", title },
       dataset: { testid: `palette-scope-${id}`, paletteScope: id },
       on: {
         click: () => {
@@ -379,8 +387,9 @@ function makeStyleScopeChips(
       },
     }));
   };
-  if (ownCount > 0) addChip("map", "현재 맵");
-  addChip("all", `${artStyleGroupLabel(style)} 전체`);
+  // 방향 C: 칩은 한 줄 가로 스크롤이다 — 글자를 줄이고 긴 이름은 title 이 말한다.
+  if (ownCount > 0) addChip("map", "이 맵", "현재 맵");
+  addChip("all", "전체", `${artStyleGroupLabel(style)} 전체`);
   for (const chip of sharedThemeChipsForStyle(style)) {
     addChip(chip.id, chip.label);
   }
@@ -395,6 +404,7 @@ export function makePaletteSmartBody(
   tileset: TilesetDef,
   onRerender: () => void,
   onSelectTile: (index: number) => void,
+  onSelectionSync?: () => boolean,
 ): HTMLElement {
   const shell = el("div", {
     class: "palette-smart",
@@ -403,11 +413,19 @@ export function makePaletteSmartBody(
   const ownAllCards = paletteBrushCards(tileset);
   const style = tilesetArtStyleGroup(tileset);
   const effectiveScope = resolveEffectiveStyleScope(style, ownAllCards.length);
+  // 방향 C(2026-11-30): 머리 줄은 「바닥 타일」 제목 + 검색·⋯ 다(시안 mock-C). 자주 쓰는 타일 줄은 ⋯ 메뉴 맨 위로 옮겼다.
   const row = makeFrequentRow(tileset, onSelectTile, onRerender);
+  const recentTilesHost = row.querySelector<HTMLElement>(".palette-recent-tiles");
+  if (recentTilesHost) {
+    frequentTilesRefreshBySmart.set(shell, () => fillFrequentTiles(recentTilesHost, tileset, onSelectTile, onRerender));
+  }
+  const recent = row.querySelector<HTMLElement>(".palette-recent-section");
   const chrome = makePaletteContextChrome(tileset, onRerender);
   const head = chrome.querySelector<HTMLElement>(".palette-context-head");
   if (head) {
     head.classList.add("is-on-swatch");
+    const menu = head.querySelector<HTMLElement>(".palette-more-menu");
+    if (recent && menu) menu.prepend(recent, el("hr", { class: "palette-more-rule" }));
     row.append(head);
   }
   shell.append(row, chrome);
@@ -430,7 +448,7 @@ export function makePaletteSmartBody(
   });
   const ownCards = ownAllCards.filter((card) => brushMatchesUse(card, useChip));
   if (effectiveScope === "map") {
-    mountCardWindow(body, ownCards, BRUSH_COLUMNS, BRUSH_CARD_ROW_PX, (card) => makeBrushCard(tileset, card, onRerender), "이 분류에 해당하는 브러시가 없습니다.");
+    mountCardWindow(body, ownCards, BRUSH_COLUMNS, BRUSH_CARD_ROW_PX, (card) => makeBrushCard(tileset, card, onRerender, onSelectionSync), "이 분류에 해당하는 브러시가 없습니다.");
   } else if (!ensureSharedPrefabCatalogReady(onRerender)) {
     body.append(el("p", {
       class: "palette-smart-note",
@@ -452,7 +470,7 @@ export function makePaletteSmartBody(
       items,
       BRUSH_COLUMNS,
       BRUSH_CARD_ROW_PX,
-      (item) => item.kind === "own" ? makeBrushCard(tileset, item.card, onRerender) : makeSharedPrefabCard(tileset, item.entry, onRerender),
+      (item) => item.kind === "own" ? makeBrushCard(tileset, item.card, onRerender, onSelectionSync) : makeSharedPrefabCard(tileset, item.entry, onRerender),
       "이 분류에 해당하는 브러시·프리팹이 없습니다.",
     );
   }
@@ -692,14 +710,27 @@ function searchIcon(): HTMLElement {
   return wrap;
 }
 
-function makeFrequentRow(
+const frequentTilesRefreshBySmart = new WeakMap<HTMLElement, () => void>();
+
+function fillFrequentTiles(
+  container: HTMLElement,
   tileset: TilesetDef,
   onSelectTile: (index: number) => void,
   onRerender: () => void,
-): HTMLElement {
-  const row = el("div", { class: "palette-shortcut-row", dataset: { testid: "palette-shortcut-row" } });
-  const tiles = el("div", { class: "palette-recent-tiles", attrs: { role: "list", "aria-label": "자주 쓰는" } });
-  for (const index of frequentTiles(tileset)) {
+): void {
+  const list = frequentTiles(tileset);
+  const sig = `${tileset.id}|${favoritesManage ? "1" : "0"}|${list.map((index) => `${index}${isFavoriteTile(index) ? "*" : ""}`).join(",")}`;
+  if (container.dataset.frequentSig === sig) {
+    const state = editorState.get();
+    for (const mini of container.querySelectorAll<HTMLElement>(".palette-recent-tile")) {
+      const tile = Number(mini.dataset.paletteTile ?? "-1");
+      mini.classList.toggle("is-active", state.selectedTile === tile && !state.activePaletteStamp);
+    }
+    return;
+  }
+  container.dataset.frequentSig = sig;
+  container.replaceChildren();
+  for (const index of list) {
     const button = makeMiniTile(tileset, index, `palette-recent-${index}`, onSelectTile);
     if (isFavoriteTile(index)) button.classList.add("is-favorite");
     if (favoritesManage) {
@@ -714,10 +745,32 @@ function makeFrequentRow(
         onRerender();
       }, true);
     }
-    tiles.append(button);
+    container.append(button);
   }
-  row.append(tiles);
+}
+
+function makeFrequentRow(
+  tileset: TilesetDef,
+  onSelectTile: (index: number) => void,
+  onRerender: () => void,
+): HTMLElement {
+  const row = el("div", { class: "palette-shortcut-row", dataset: { testid: "palette-shortcut-row" } });
+  row.append(el("span", { class: "palette-head-title", dataset: { testid: "palette-head-title" }, text: paletteHeadTitle() }));
+  const tiles = el("div", { class: "palette-recent-tiles", attrs: { role: "list", "aria-label": "자주 쓰는" } });
+  fillFrequentTiles(tiles, tileset, onSelectTile, onRerender);
+  row.append(el("div", {
+    class: "palette-recent-section",
+    children: [el("span", { class: "palette-more-heading", text: "자주 쓰는 타일" }), tiles],
+  }));
   return row;
+}
+
+/** 팔레트 머리 제목 — 톱바에서 고른 레이어를 그대로 말한다(팔레트는 레이어를 따른다). */
+function paletteHeadTitle(): string {
+  const layer = editorState.get().layer;
+  if (layer === "upper") return "상위 타일";
+  if (layer === "lower") return "바닥 타일";
+  return "타일";
 }
 
 function frequentTiles(tileset: TilesetDef): number[] {
@@ -893,7 +946,53 @@ function appendSearchSection(
   body.append(grid);
 }
 
-function makeBrushCard(tileset: TilesetDef, card: BrushCard, onRerender: () => void): HTMLElement {
+function syncBrushCardNodeActive(button: HTMLElement): void {
+  const kind = button.dataset.brushKind;
+  if (!kind) return;
+  const state = editorState.get();
+  let active = false;
+  if (kind === "prefab") {
+    const kitId = button.dataset.prefabKitId ?? "";
+    active = Boolean(kitId) && state.activePaletteStamp?.kitId === kitId;
+  } else {
+    const cardId = button.dataset.brushCardId ?? "";
+    const paintTile = Number(button.dataset.paletteTile ?? "-1");
+    active = Boolean(cardId) && activeTerrainId === cardId && state.selectedTile === paintTile && !state.activePaletteStamp;
+  }
+  button.classList.toggle("is-active", active);
+  const selected = active ? "true" : "false";
+  if (button.getAttribute("aria-selected") !== selected) button.setAttribute("aria-selected", selected);
+}
+
+export function syncSmartPaletteCardSelection(root: HTMLElement): boolean {
+  const smart = root.querySelector<HTMLElement>('[data-testid="palette-smart"]');
+  if (!smart) return false;
+  for (const card of smart.querySelectorAll<HTMLElement>(".palette-brush-card")) {
+    syncBrushCardNodeActive(card);
+  }
+  for (const grid of smart.querySelectorAll<HTMLElement>(".palette-card-window")) {
+    syncCardTabStop(grid, { preferSelected: true, clearRestore: false });
+  }
+  restoreCardFocus = null;
+  const refreshFrequent = frequentTilesRefreshBySmart.get(smart);
+  if (refreshFrequent) {
+    refreshFrequent();
+  } else {
+    const state = editorState.get();
+    for (const mini of smart.querySelectorAll<HTMLElement>(".palette-recent-tile")) {
+      const tile = Number(mini.dataset.paletteTile ?? "-1");
+      mini.classList.toggle("is-active", state.selectedTile === tile && !state.activePaletteStamp);
+    }
+  }
+  return true;
+}
+
+function makeBrushCard(
+  tileset: TilesetDef,
+  card: BrushCard,
+  onRerender: () => void,
+  onSelectionSync?: () => boolean,
+): HTMLElement {
   const state = editorState.get();
   const active = card.kind === "prefab"
     ? state.activePaletteStamp?.kitId === card.prefab?.id
@@ -910,12 +1009,28 @@ function makeBrushCard(tileset: TilesetDef, card: BrushCard, onRerender: () => v
       "aria-selected": active ? "true" : "false",
       tabindex: "-1",
     },
-    dataset: { testid: `palette-brush-${card.id}`, paletteTile: String(card.paintTile), brushKind: card.kind },
+    dataset: {
+      testid: `palette-brush-${card.id}`,
+      paletteTile: String(card.paintTile),
+      brushKind: card.kind,
+      brushCardId: card.id,
+      ...(card.prefab ? { prefabKitId: card.prefab.id } : {}),
+    },
     on: {
       click: () => {
         if (document.activeElement === button) restoreCardFocus = `palette-brush-${card.id}`;
+        const before = editorState.get();
         if (card.terrain) selectTerrainCard(card);
         else if (card.prefab) selectPrefabCard(tileset, card);
+        const after = editorState.get();
+        const layoutSame = before.layer === after.layer
+          && before.tool === after.tool
+          && before.autoConnectMode === after.autoConnectMode
+          && before.paintShape === after.paintShape;
+        if (layoutSame && onSelectionSync?.()) {
+          restoreCardFocus = null;
+          return;
+        }
         onRerender();
       },
     },
@@ -1061,6 +1176,7 @@ function makeSharedPrefabCard(tileset: TilesetDef, entry: SharedPrefabEntry, onR
     dataset: {
       testid: testId,
       brushKind: "prefab",
+      prefabKitId: entry.installedKitId,
       sourceTileset: entry.sourceTilesetId,
     },
     on: {
@@ -1107,28 +1223,257 @@ function singleThumb(tileset: TilesetDef, tile: number): HTMLElement {
   });
 }
 
+const TILESET_BITMAP_CACHE_LIMIT = 32;
 const tilesetBitmapCache = new Map<string, HTMLImageElement>();
+/**
+ * 오프-메인스레드 디코딩 완료된 타일셋 소스(ImageBitmap 또는 decode 완료 HTMLImageElement).
+ * 2048×7664 PNG 를 onload 직후 drawImage 하면 메인 스레드가 280~330ms 동기 디코딩으로 얼어붙는다.
+ * decode() / createImageBitmap() 으로 디코더 스레드에서 먼저 풀어 두면 drawImage 가 <1ms 로 줄어든다.
+ */
+const decodedBitmapCache = new Map<string, CanvasImageSource>();
+const decodedBitmapPending = new Map<string, Promise<CanvasImageSource | null>>();
 
 function tilesetBitmap(url: string): HTMLImageElement {
   const cached = tilesetBitmapCache.get(url);
-  if (cached) return cached;
+  if (cached) {
+    tilesetBitmapCache.delete(url);
+    tilesetBitmapCache.set(url, cached);
+    return cached;
+  }
   const image = new Image();
+  image.decoding = "async";
   image.src = url;
+  if (tilesetBitmapCache.size >= TILESET_BITMAP_CACHE_LIMIT) {
+    const oldest = tilesetBitmapCache.keys().next().value;
+    if (oldest !== undefined) tilesetBitmapCache.delete(oldest);
+  }
   tilesetBitmapCache.set(url, image);
   return image;
+}
+
+function storeDecodedBitmap(url: string, source: CanvasImageSource): void {
+  if (decodedBitmapCache.size >= TILESET_BITMAP_CACHE_LIMIT) {
+    const oldest = decodedBitmapCache.keys().next().value;
+    if (oldest !== undefined) {
+      const evicted = decodedBitmapCache.get(oldest);
+      decodedBitmapCache.delete(oldest);
+      if (typeof ImageBitmap !== "undefined" && evicted instanceof ImageBitmap) evicted.close();
+    }
+  }
+  decodedBitmapCache.set(url, source);
+}
+
+async function decodeTilesetSource(url: string, image: HTMLImageElement): Promise<CanvasImageSource | null> {
+  // Chromium 에서 createImageBitmap(HTMLImageElement) 는 2048×7728 PNG 를 메인 스레드에서 205~212ms 동기로 디코딩하지만,
+  // fetch(url) → blob → createImageBitmap(blob) 은 백그라운드 스레드 풀에서 디코딩해 메인 스레드 LongTask 를 0ms 로 없앤다.
+  if (typeof createImageBitmap === "function" && typeof fetch === "function") {
+    try {
+      const response = await fetch(url);
+      if (response.ok) {
+        const blob = await response.blob();
+        const bitmap = await createImageBitmap(blob);
+        storeDecodedBitmap(url, bitmap);
+        return bitmap;
+      }
+    } catch {
+      // fetch/Blob 미지원(테스트·인라인 등) 시 HTMLImageElement 경로로 폴백.
+    }
+  }
+  if (!image.complete || image.naturalWidth <= 0) {
+    if (image.complete && image.naturalWidth === 0) return null;
+    const loaded = await new Promise<boolean>((resolve) => {
+      if (image.complete) { resolve(image.naturalWidth > 0); return; }
+      image.addEventListener("load", () => resolve(image.naturalWidth > 0), { once: true });
+      image.addEventListener("error", () => resolve(false), { once: true });
+    });
+    if (!loaded) return null;
+  }
+  if (typeof createImageBitmap === "function") {
+    try {
+      const bitmap = await createImageBitmap(image);
+      storeDecodedBitmap(url, bitmap);
+      return bitmap;
+    } catch {
+      // createImageBitmap 미지원/실패 시 image.decode() 로 폴백.
+    }
+  }
+  if (typeof image.decode === "function") {
+    try {
+      await image.decode();
+    } catch {
+      // 일부 테스트 환경·SVG 는 decode 가 거절될 수 있다 — 로드된 image 그대로 쓴다.
+    }
+  }
+  storeDecodedBitmap(url, image);
+  return image;
+}
+
+function readyTilesetSource(url: string): CanvasImageSource | Promise<CanvasImageSource | null> {
+  const cached = decodedBitmapCache.get(url);
+  if (cached) {
+    decodedBitmapCache.delete(url);
+    decodedBitmapCache.set(url, cached);
+    return cached;
+  }
+  const pending = decodedBitmapPending.get(url);
+  if (pending) return pending;
+  const image = tilesetBitmap(url);
+  if (typeof requestAnimationFrame !== "function" && image.complete && image.naturalWidth > 0) {
+    return image;
+  }
+  const task = decodeTilesetSource(url, image).finally(() => {
+    if (decodedBitmapPending.get(url) === task) decodedBitmapPending.delete(url);
+  });
+  decodedBitmapPending.set(url, task);
+  return task;
+}
+
+/**
+ * 완성된 브러시 미리보기(최대 64×64px)의 LRU 캐시.
+ * 거대한 타일셋 아틀라스(2048×7664 등)에서 카드마다 drawImage 를 9~16번 반복하는 대신
+ * 첫 1회만 오프스크린에 구워 두고 스크롤/리렌더 시 1회 복사로 끝낸다.
+ */
+const BRUSH_THUMB_CACHE_LIMIT = 160;
+const brushThumbnailCache = new Map<string, HTMLCanvasElement>();
+
+function getCachedBrushThumbnail(key: string): HTMLCanvasElement | undefined {
+  const cached = brushThumbnailCache.get(key);
+  if (!cached) return undefined;
+  brushThumbnailCache.delete(key);
+  brushThumbnailCache.set(key, cached);
+  return cached;
+}
+
+function setCachedBrushThumbnail(key: string, canvas: HTMLCanvasElement): void {
+  if (brushThumbnailCache.size >= BRUSH_THUMB_CACHE_LIMIT) {
+    const oldest = brushThumbnailCache.keys().next().value;
+    if (oldest !== undefined) brushThumbnailCache.delete(oldest);
+  }
+  brushThumbnailCache.set(key, canvas);
+}
+
+/**
+ * 브러시 썸네일 rAF 시간 분할 페인트 큐(프레임당 5ms 예산).
+ * 타일셋 이미지 onload 또는 팔레트 마운트 시 카드 40개가 단일 태스크에 몰려 260~288ms LongTask 를
+ * 만드는 것을 막고, 이미 DOM 에서 떨어진(detached) 캔버스는 즉시 건너뛴다.
+ */
+const BRUSH_PAINT_BUDGET_MS = 5;
+type BrushPaintJob = () => void;
+const brushPaintQueue: BrushPaintJob[] = [];
+let brushPaintRaf: number | null = null;
+const repaintUnfinishedCanvas = new WeakMap<HTMLCanvasElement, () => void>();
+
+function clearBrushScenePaintQueue(): void {
+  brushPaintQueue.length = 0;
+  if (brushPaintRaf !== null && typeof cancelAnimationFrame === "function") {
+    cancelAnimationFrame(brushPaintRaf);
+  }
+  brushPaintRaf = null;
+}
+
+function flushBrushPaintQueue(): void {
+  brushPaintRaf = null;
+  const start = typeof performance !== "undefined" ? performance.now() : Date.now();
+  while (brushPaintQueue.length > 0) {
+    const job = brushPaintQueue.shift()!;
+    job();
+    const elapsed = (typeof performance !== "undefined" ? performance.now() : Date.now()) - start;
+    if (elapsed >= BRUSH_PAINT_BUDGET_MS) break;
+  }
+  if (brushPaintQueue.length > 0 && typeof requestAnimationFrame === "function") {
+    brushPaintRaf = requestAnimationFrame(flushBrushPaintQueue);
+  }
+}
+
+function enqueueBrushScenePaint(job: BrushPaintJob): void {
+  if (typeof requestAnimationFrame !== "function") {
+    job();
+    return;
+  }
+  brushPaintQueue.push(job);
+  if (brushPaintRaf === null) {
+    brushPaintRaf = requestAnimationFrame(flushBrushPaintQueue);
+  }
+}
+
+function mosaicCacheKey(
+  imageUrl: string,
+  source: number,
+  safePerRow: number,
+  draw: number,
+  columns: number,
+  mosaic: { readonly tiles: readonly number[]; readonly overlays?: readonly number[]; readonly stacks?: readonly (readonly number[])[] },
+): string {
+  const tilesPart = mosaic.tiles.join(",");
+  const overlaysPart = mosaic.overlays ? mosaic.overlays.join(",") : "";
+  const stacksPart = mosaic.stacks ? mosaic.stacks.map((s) => s.join(".")).join(";") : "";
+  return `${imageUrl}|${source}|${safePerRow}|${draw}|${columns}|${tilesPart}|${overlaysPart}|${stacksPart}`;
+}
+
+let sharedBrushResizeObserver: ResizeObserver | null = null;
+const brushCanvasByFrame = new WeakMap<Element, HTMLCanvasElement>();
+const pendingBrushFrames = new Set<HTMLElement>();
+let brushResizeRaf = 0;
+
+function flushBrushFrameResize(): void {
+  brushResizeRaf = 0;
+  const pairs: Array<{ readonly canvas: HTMLCanvasElement; readonly box: number }> = [];
+  for (const frame of pendingBrushFrames) {
+    if (!frame.isConnected) {
+      sharedBrushResizeObserver?.unobserve(frame);
+      continue;
+    }
+    const targetCanvas = brushCanvasByFrame.get(frame);
+    if (!targetCanvas) continue;
+    const box = Math.floor(Math.min(frame.clientWidth, frame.clientHeight) || frame.clientWidth);
+    if (box > 0) pairs.push({ canvas: targetCanvas, box });
+  }
+  pendingBrushFrames.clear();
+  for (const pair of pairs) applyBrushCanvasSize(pair.canvas, pair.box);
+}
+
+function observeBrushPreviewFrame(frame: HTMLElement, canvas: HTMLCanvasElement): void {
+  if (typeof ResizeObserver !== "function") return;
+  brushCanvasByFrame.set(frame, canvas);
+  if (!sharedBrushResizeObserver) {
+    sharedBrushResizeObserver = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        pendingBrushFrames.add(entry.target as HTMLElement);
+      }
+      if (!brushResizeRaf && typeof requestAnimationFrame === "function") {
+        brushResizeRaf = requestAnimationFrame(flushBrushFrameResize);
+      }
+    });
+  }
+  sharedBrushResizeObserver.observe(frame);
 }
 
 /**
  * 미리보기 칸을 정수 배로 가득 채운다. 넘친 자리는 칸이 잘라 가운데를 보여 준다.
  * 비트맵 크기는 그대로라 픽셀이 갈라지지 않는다.
  */
-function fitBrushCanvas(frame: HTMLElement, canvas: HTMLCanvasElement): void {
-  const box = Math.floor(Math.min(frame.clientWidth, frame.clientHeight) || frame.clientWidth);
+function applyBrushCanvasSize(canvas: HTMLCanvasElement, box: number): void {
   const longSide = Math.max(canvas.width, canvas.height);
   if (box <= 0 || longSide <= 0) return;
   const scale = Math.max(1, Math.ceil(box / longSide));
-  canvas.style.width = `${canvas.width * scale}px`;
-  canvas.style.height = `${canvas.height * scale}px`;
+  const nextW = `${canvas.width * scale}px`;
+  const nextH = `${canvas.height * scale}px`;
+  if (canvas.style.width !== nextW) canvas.style.width = nextW;
+  if (canvas.style.height !== nextH) canvas.style.height = nextH;
+}
+
+/** Read-all → Write-all 배치 맞춤 — 카드 40개에서 40연타 Layout Thrashing 을 1회 레이아웃으로 줄인다. */
+function fitBrushCanvasBatch(container: HTMLElement): void {
+  const frames = container.querySelectorAll<HTMLElement>(".palette-brush-preview");
+  if (frames.length === 0) return;
+  const pairs: Array<{ readonly canvas: HTMLCanvasElement; readonly box: number }> = [];
+  for (const frame of frames) {
+    const canvas = frame.querySelector("canvas");
+    if (!canvas) continue;
+    const box = Math.floor(Math.min(frame.clientWidth, frame.clientHeight) || frame.clientWidth);
+    if (box > 0) pairs.push({ canvas, box });
+  }
+  for (const pair of pairs) applyBrushCanvasSize(pair.canvas, pair.box);
 }
 
 /** 브러시 미리보기는 칸을 CSS 격자로 늘리지 않는다. 정수 화소로 한 장에 그린 뒤 픽셀 배율로 키운다. */
@@ -1148,23 +1493,42 @@ function brushSceneFromImageUrl(
   const safePerRow = Math.max(1, tilesPerRow || 1);
   let draw = source;
   while (Math.max(columns, rows) * draw > 64 && draw % 2 === 0) draw /= 2;
+  const width = columns * draw;
+  const height = rows * draw;
   const canvas = document.createElement("canvas");
   canvas.className = "palette-brush-scene";
-  canvas.width = columns * draw;
-  canvas.height = rows * draw;
+  canvas.width = width;
+  canvas.height = height;
   canvas.setAttribute("aria-hidden", "true");
   const frame = el("span", { class: "palette-brush-preview", attrs: { "aria-hidden": "true" } });
   frame.append(canvas);
-  fitBrushCanvas(frame, canvas);
-  if (typeof ResizeObserver === "function") {
-    const observer = new ResizeObserver(() => {
-      if (!frame.isConnected) { observer.disconnect(); return; }
-      fitBrushCanvas(frame, canvas);
-    });
-    observer.observe(frame);
-  }
-  const paint = (image: CanvasImageSource): void => {
+  observeBrushPreviewFrame(frame, canvas);
+  const cacheKey = mosaicCacheKey(imageUrl, source, safePerRow, draw, columns, mosaic);
+  const paintFromCache = (cached: HTMLCanvasElement): void => {
     const context = canvas.getContext("2d");
+    if (!context) return;
+    context.imageSmoothingEnabled = false;
+    context.drawImage(cached, 0, 0);
+    repaintUnfinishedCanvas.delete(canvas);
+  };
+  const cachedThumb = getCachedBrushThumbnail(cacheKey);
+  if (cachedThumb) {
+    paintFromCache(cachedThumb);
+    return frame;
+  }
+  const paint = (image: CanvasImageSource, requireConnected = true): void => {
+    if (requireConnected && !canvas.isConnected) return;
+    const existing = getCachedBrushThumbnail(cacheKey);
+    if (existing) {
+      paintFromCache(existing);
+      return;
+    }
+    const offscreen = document.createElement("canvas");
+    offscreen.width = width;
+    offscreen.height = height;
+    const offCtx = offscreen.getContext("2d");
+    const targetCtx = canvas.getContext("2d");
+    const context = offCtx ?? targetCtx;
     if (!context) return;
     context.imageSmoothingEnabled = false;
     const drawTile = (tile: number, dx: number, dy: number): void => {
@@ -1180,10 +1544,27 @@ function brushSceneFromImageUrl(
       for (const extra of mosaic.stacks?.[index] ?? []) drawTile(extra, dx, dy);
       drawTile(mosaic.overlays?.[index] ?? -1, dx, dy);
     });
+    if (offCtx && targetCtx) {
+      setCachedBrushThumbnail(cacheKey, offscreen);
+      targetCtx.imageSmoothingEnabled = false;
+      targetCtx.drawImage(offscreen, 0, 0);
+    }
+    repaintUnfinishedCanvas.delete(canvas);
   };
-  const image = tilesetBitmap(imageUrl);
-  if (image.complete && image.naturalWidth > 0) paint(image);
-  else image.addEventListener("load", () => paint(image), { once: true });
+  const triggerPaint = (): void => {
+    const ready = readyTilesetSource(imageUrl);
+    if (ready instanceof Promise) {
+      void ready.then((sourceImg) => {
+        if (sourceImg && canvas.isConnected) enqueueBrushScenePaint(() => paint(sourceImg, true));
+      });
+    } else if (typeof requestAnimationFrame !== "function") {
+      paint(ready, false);
+    } else {
+      enqueueBrushScenePaint(() => paint(ready, true));
+    }
+  };
+  repaintUnfinishedCanvas.set(canvas, triggerPaint);
+  triggerPaint();
   return frame;
 }
 
@@ -1228,15 +1609,29 @@ function mountCardWindow<T>(
   spacer.append(windowEl);
   host.append(spacer);
   let stride = rowPx;
+  let cachedCols = columns;
+  let measuredStride = false;
+  let lastRangeKey = "";
+  let lastMeasuredWidth = -1;
+  let scrollFrame: number | null = null;
+  const renderedCards = new Map<number, HTMLElement>();
+  const MAX_CARD_CACHE = 160;
 
-  const paint = (): void => {
-    const cols = usedColumnCount(windowEl, columns);
-    windowEl.dataset.columns = String(cols);
+  const paint = (remeasure = false): void => {
+    if (remeasure || !measuredStride) {
+      cachedCols = usedColumnCount(windowEl, columns);
+      if (windowEl.dataset.columns !== String(cachedCols)) windowEl.dataset.columns = String(cachedCols);
+      const card = windowEl.querySelector<HTMLElement>(".palette-card");
+      const measured = card?.offsetHeight ?? 0;
+      if (measured > 0) {
+        stride = measured + CARD_GAP_PX;
+        measuredStride = true;
+      }
+    }
+    const cols = cachedCols;
     const rows = Math.ceil(items.length / cols);
-    const card = windowEl.querySelector<HTMLElement>(".palette-card");
-    const measured = card?.offsetHeight ?? 0;
-    if (measured > 0) stride = measured + CARD_GAP_PX;
-    spacer.style.height = `${Math.max(stride - CARD_GAP_PX, rows * stride - CARD_GAP_PX)}px`;
+    const nextHeight = `${Math.max(stride - CARD_GAP_PX, rows * stride - CARD_GAP_PX)}px`;
+    if (spacer.style.height !== nextHeight) spacer.style.height = nextHeight;
     const height = host.clientHeight;
     const startRow = height > 0 ? Math.max(0, Math.floor(host.scrollTop / stride) - 1) : 0;
     const start = startRow * cols;
@@ -1244,7 +1639,21 @@ function mountCardWindow<T>(
       ? Math.ceil(height / stride) + 3
       : Math.ceil(PALETTE_CARD_WINDOW / cols);
     const end = Math.min(items.length, start + visibleRows * cols);
-    windowEl.style.top = `${startRow * stride}px`;
+    const nextTop = `${startRow * stride}px`;
+    if (windowEl.style.top !== nextTop) windowEl.style.top = nextTop;
+    const rangeKey = `${cols}|${start}|${end}|${items.length}`;
+    if (rangeKey === lastRangeKey) {
+      if (remeasure) {
+        const width = host.clientWidth;
+        if (width !== lastMeasuredWidth) {
+          lastMeasuredWidth = width;
+          fitBrushCanvasBatch(windowEl);
+        }
+      }
+      return;
+    }
+    lastRangeKey = rangeKey;
+    lastMeasuredWidth = host.clientWidth;
     const active = typeof document === "undefined" ? null : document.activeElement;
     if (active instanceof HTMLElement && windowEl.contains(active)) {
       const focusedCard = active.closest(".palette-card");
@@ -1252,25 +1661,68 @@ function mountCardWindow<T>(
         restoreCardFocus = focusedCard.dataset.testid;
       }
     }
-    windowEl.replaceChildren();
+    const nodes: HTMLElement[] = [];
     for (let index = start; index < end; index += 1) {
       const item = items[index];
-      if (item !== undefined) windowEl.append(renderItem(item));
+      if (item === undefined) continue;
+      let node = renderedCards.get(index);
+      if (!node) {
+        node = renderItem(item);
+        renderedCards.set(index, node);
+      } else {
+        syncBrushCardNodeActive(node);
+      }
+      nodes.push(node);
     }
-    for (const frame of windowEl.querySelectorAll<HTMLElement>(".palette-brush-preview")) {
-      const scene = frame.querySelector("canvas");
-      if (scene) fitBrushCanvas(frame, scene);
+    if (renderedCards.size > MAX_CARD_CACHE) {
+      for (const key of renderedCards.keys()) {
+        if (key < start - cols * 4 || key >= end + cols * 4) {
+          renderedCards.delete(key);
+        }
+      }
     }
+    windowEl.replaceChildren(...nodes);
+    for (const node of nodes) {
+      const canvas = node.querySelector("canvas");
+      if (canvas) repaintUnfinishedCanvas.get(canvas)?.();
+    }
+    fitBrushCanvasBatch(windowEl);
     syncCardTabStop(windowEl);
   };
-  paint();
-  host.addEventListener("scroll", paint, { passive: true });
+  paint(true);
+  const onScroll = (): void => {
+    if (typeof requestAnimationFrame !== "function") {
+      paint(false);
+      return;
+    }
+    if (scrollFrame !== null) return;
+    scrollFrame = requestAnimationFrame(() => {
+      scrollFrame = null;
+      if (host.isConnected) paint(false);
+    });
+  };
+  host.addEventListener("scroll", onScroll, { passive: true });
   installBrushScroll(host);
   if (typeof ResizeObserver === "function") {
-    const observer = new ResizeObserver(() => paint());
+    let resizeRaf = 0;
+    const observer = new ResizeObserver(() => {
+      if (!host.isConnected) {
+        observer.disconnect();
+        if (scrollFrame !== null && typeof cancelAnimationFrame === "function") {
+          cancelAnimationFrame(scrollFrame);
+          scrollFrame = null;
+        }
+        return;
+      }
+      if (resizeRaf) return;
+      resizeRaf = requestAnimationFrame(() => {
+        resizeRaf = 0;
+        if (host.isConnected) paint(true);
+      });
+    });
     observer.observe(host);
   } else if (typeof requestAnimationFrame === "function") {
-    requestAnimationFrame(paint);
+    requestAnimationFrame(() => { if (host.isConnected) paint(true); });
   }
 }
 
@@ -1308,20 +1760,26 @@ function windowCards(windowEl: HTMLElement): HTMLElement[] {
   return Array.from(windowEl.querySelectorAll<HTMLElement>(".palette-card"));
 }
 
-function syncCardTabStop(windowEl: HTMLElement): void {
+function syncCardTabStop(
+  windowEl: HTMLElement,
+  options?: { readonly preferSelected?: boolean; readonly clearRestore?: boolean },
+): void {
   const cards = windowCards(windowEl);
   if (cards.length === 0) return;
   const focused = typeof document === "undefined" ? null : document.activeElement;
   const restore = restoreCardFocus ? cards.find((card) => card.dataset.testid === restoreCardFocus) : undefined;
   const stop = restore
+    ?? (options?.preferSelected ? cards.find((card) => card.getAttribute("aria-selected") === "true") : undefined)
     ?? cards.find((card) => card === focused)
     ?? cards.find((card) => card.getAttribute("aria-selected") === "true")
     ?? cards[0]!;
   for (const card of cards) card.tabIndex = card === stop ? 0 : -1;
   if (restore && restore.isConnected) {
     restore.focus({ preventScroll: true });
+    restoreCardFocus = null;
+  } else if (options?.clearRestore !== false) {
+    restoreCardFocus = null;
   }
-  restoreCardFocus = null;
 }
 
 /** 배치된 칸 수. 너비가 0이면(헤드리스) 호출자가 넘긴 열 수를 쓴다. */

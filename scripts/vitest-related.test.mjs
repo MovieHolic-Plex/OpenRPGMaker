@@ -301,3 +301,24 @@ test("CLI --matrix also writes vitest-results-cache.json alongside chunk lists",
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("selectRelated: allowWide=false suppresses wide promotion on hub files and caps chunks", () => {
+  const testSources = new Map(
+    Array.from({ length: 12 }, (_, i) => [
+      `test/hub${i}.test.ts`,
+      `import { x } from "../src/ai/v2/tools/foo.ts";`,
+    ]),
+  );
+  const timings = Object.fromEntries([...testSources.keys()].map((f) => [f, { sec: 120 }]));
+  const result = selectRelated({
+    changed: ["src/ai/v2/tools/foo.ts", "test/hub0.test.ts"],
+    testSources,
+    exists: () => true,
+    timings,
+    options: { allowWide: false, chunks: 2, budgetSeconds: 300, workers: 1, perFileSeconds: 15, startupSeconds: 100, factor: 1 },
+  });
+  assert.equal(result.mode, "narrow");
+  assert.ok(result.chunks.length <= 2);
+  assert.ok(result.selected.some((e) => e.file === "test/hub0.test.ts"));
+  assert.ok(result.skipped.length > 0);
+});

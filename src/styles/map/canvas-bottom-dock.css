@@ -852,3 +852,8 @@
   background: var(--bg-hover);
   color: var(--text-1);
 }
+
+/* 방향 C(2026-11-30): 보이는 독 막대는 접었다 — 창은 O·D·U 단축키와 톱바 레이어가 연다(canvasBottomDock.ts). */
+.canvas-bottom-dock[hidden] {
+  display: none;
+}

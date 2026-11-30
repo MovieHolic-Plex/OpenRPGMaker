@@ -9,9 +9,11 @@
 //  - 심는 것은 항목이 지금 번들 정의와 JSON 값이 같을 때뿐이다. 저자가 고친 항목, 구운 값이 없는 id, 칸 수가 다른 판, 정의를 아직 읽지 않은 경우는
 //    심지 않고 예전처럼 계산한다. 심은 기억은 믿음(withTrustedSharedEntries) 안에서만 쓰인다(seedTrustedEntryDigest).
 import BAKED from "@/assets/bundledTilesetDigests.json" with { type: "json" };
-import { bundledTilesetById, bundledTilesetDefinitionReady } from "@/project/defaults/defaultAssets";
+import { bundledTilesetDefinitionReady } from "@/project/defaults/defaultAssets";
+import { cachedBundledTilesetComparisonBase } from "@/project/bundledTilesetDiff";
+import { isPendingLazyTileset } from "@/project/bundledTilesetLazy";
 import { hasPendingDefaultTilesets, pendingDefaultTilesetBuilder } from "@/project/defaults/lazyDefaultTilesets";
-import { hasSharedEntryDigest, seedTrustedEntryDigest } from "@/project/persistence/core/contentDigest";
+import { isTrustedSharedEntry, seedTrustedEntryDigest } from "@/project/persistence/core/contentDigest";
 import { jsonEqual } from "@/util/structuralJson";
 import type { Project } from "@/project/types";
 
@@ -28,13 +30,13 @@ export function seedBundledTilesetDigests(project: Pick<Project, "tilesets">): v
     if (hasPending && pendingDefaultTilesetBuilder(tilesets, id)) continue;
     const entry = tilesets[id];
     const bake = baked[id];
-    if (!bake || entry === null || typeof entry !== "object" || checked.has(entry)) continue;
-    // 이미 요약된 항목(한가할 때 미리 요약한 것 등)은 심을 일이 없다 — 정의를 만들고 값을 비교하는 비용(항목당 수~수십 ms)을 치르지 않는다.
-    if (hasSharedEntryDigest(entry)) continue;
+    if (!bake || entry === null || typeof entry !== "object" || isPendingLazyTileset(entry) || checked.has(entry)) continue;
+    // 이미 신뢰된 요약이 있는 항목(한가할 때 미리 요약한 것 등)은 심을 일이 없다 — 정의를 만들고 값을 비교하는 비용(항목당 수~수십 ms)을 치르지 않는다.
+    if (isTrustedSharedEntry(entry)) continue;
     checked.add(entry);
     if ((entry as { count?: unknown }).count !== bake.count) continue;
     if (bundledTilesetDefinitionReady(id) === false) continue;
-    const definition = bundledTilesetById(id);
+    const definition = cachedBundledTilesetComparisonBase(id);
     if (definition && jsonEqual(entry, definition)) seedTrustedEntryDigest(entry, bake.digest);
   }
 }

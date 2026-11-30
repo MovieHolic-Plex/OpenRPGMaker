@@ -14,9 +14,32 @@
 - **오른쪽 조수 창과 트레이·인스펙터 정리**: 예전 「다른 스레드」 트레이(`aiSideThreads`)와 오른쪽 인스펙터(`rightInspector`)를 걷었다. 조수 레일 머리(`ai-thread-head`)는 `〈제목|새 스레드〉 · 〈집 맵|게임 전체〉`를 보여 주고, 입력창 안내는 빈 스레드면 `〈집 맵|게임 전체〉에 시키기…`, 말이 있으면 `이 스레드에 이어서 시키기…`가 된다. 집이 맵인 스레드를 보면서 다른 맵으로 이동하면 컴포저 바로 위에 불일치 줄(`ai-thread-elsewhere`, `〈집 맵〉 스레드에 보냄 · 지금 보는 곳: 〈현재 맵〉` + `〈현재 맵〉에서 새로 시키기`)이 뜬다. 오른쪽 아래 `✦ 조수` 알약(`aiSelectionContextStrip.ts`)은 그대로 유지한다. 좁은 창(`MIN_CANVAS_WIDTH_FOR_LEFT_COLUMN = 580`)에서는 조수 창보다 왼쪽 열을 먼저 12px 손잡이로 자동 접으며 사용자의 저장 선호는 덮어쓰지 않는다.
 - **되돌리기 보호 (`aiChangeSummaryCard.ts`)**: 다른 스레드가 지금 그 맵(또는 전체 배타 슬롯)에서 일하는 중이면 변경 카드의 항목 되돌리기(`undoChangeItem`)를 막고 어떤 스레드가 작업 중인지 알린다. 확인 대화창을 띄운 사이 다른 스레드가 시작됐을 때도 적용 직전에 다시 검사하며, 이후 변경 덮어쓰기 경고 문구는 직접 수정뿐 아니라 다른 스레드 변경까지 함께 안내한다.
 
+### 왼쪽 열 — 맵마다 접힌 대화 (방향 C 3/3, 2026-11-30)
+
+시안 `mock-C.png` / `mock-C-working.png` 에 맞춰 왼쪽 열 대화 목록을 맵 트리 안으로 접었다. 기능은 하나도 빼지 않고 자리만 옮겼다.
+
+| 옛 자리 | 새 자리 |
+| --- | --- |
+| 맨 위 `＋ 새로 시키기`(`ai-thread-new`) | DOM 에만(hidden). 새 대화는 ⌘K `조수: 이 맵에 새로 시키기`(`assistant-new-thread`) · 조수 도크의 새 대화 · 아래 바 입력 |
+| 늘 보이던 `맵·이벤트 찾기` 검색칸 | 「맵」 머리의 검색 단추(`map-tree-search`)가 연다(`LEFT_MAP_SEARCH_TOGGLE_EVENT`). 글자가 있으면 열린 채, 빈 칸에서 Esc 는 닫는다 |
+| 트리 위 별도 「게임 전체」 칸(3줄 + 더 보기) | 트리 맨 위 접힌 줄 `› 게임 전체  N`(`ai-thread-gamewide-toggle` · `-count`). 펴면 3줄 + `N개 더 보기`. `mapList.setMapListLead` 가 다시 그려도 같은 노드를 트리 첫 칸에 단다 |
+| 모든 맵 밑에 대화 5줄 + 「더 보기」 | 맵 줄 끝에 개수(`map-thread-count-<id>`)만. **지금 맵만** 펼쳐 3줄 + `N개 더 보기`. 하위 맵 없이 대화만 있는 맵은 갈매기가 대화를 여닫는다(`대화 펼치기/접기`, ←/→ 키 포함). 연 것·닫은 것은 세션 동안 기억 |
+| 맵 이름 왼쪽 LLM 숫자 아이콘 · 오른쪽 상태 알약 | 이름 오른쪽 7px 점: 작업 중 파랑 · 확인 필요 호박 · 대기 옅은 호박. 새로/바뀜은 점 없이 대화 줄 글자가 진하다. 숫자·글자는 DOM(`dataset.count`, textContent)에 그대로 — CSS `order` 로 자리만 옮긴다 |
+| 대화 줄 알약 | 제목 앞 6px 점(상태 없으면 옅은 회색) + 끝에 짧은 때(`threadWhenText`: 지금 · N분 전 · 어제 · N일 전). 작업 중이면 도는 고리 + 파란 `작업 중` |
+| 맵 줄 누르면 조수 도크가 펼쳐짐 | 맵만 바꾼다(`startAiThread(mapId, { reveal: false })`). 대화 줄을 누르면 예전처럼 도크가 열린다 |
+| 맵 트리 최대 42% · 팔레트가 나머지 | 맵 트리가 남는 높이, 팔레트는 아래 22% 띠(최소 148px). 드래그로 나눈 비율(`data-share=fixed`)은 그대로 이긴다 |
+
+머리 단추: [검색 · +(새 맵)] 둘만 늘 보이고 분류 폴더 · 시작 맵 · 전체 접기는 머리에 올리거나 초점이 들어오면 보인다. 줄 메뉴 ⋮ 는 개수 자리에 겹쳐 올렸을 때 보인다. CSS 는 `src/styles/map/left-column.css` 끝(방향 C 절), 높이 배분은 database 층 `18-assistant-deck.css`.
+
 ## 조수 창 머리 (2026-11-29)
 
 오른쪽 조수 창 머리는 제목, 작업 점검표(숫자 배지), ⋯, 접기 네 칸이다. 「작업 N개」 알약과 로그 단추는 머리에 두지 않는다. ⋯ 는 새 대화, 설정, AI가 기억한 취향, 로그만 보이고, 저장한 기획은 기획이 하나라도 있을 때만 붙는다. 설정 시트 맨 위는 모델 이름(예: GPT 6.2 Sol · 균형)이고, 그 아래 감독 지침·완료 기준·퀘스트/플레이 프리셋·프롬프트 라이브러리, 맨 아래 접힌 고급·진단이다. 대화가 길면 입력창 위에 「맥락 압축」 칩만 뜬다. 실패한 턴은 같은 문장을 본문과 「오류:」로 두 번 찍지 않고, 첫 문장 카드와 「다시」 하나, 원문·복사·설정은 그 카드의 ⋯ 에 둔다. 오류를 만드는 로직은 그대로다.
+
+## 영역 드래그 지시 바 (2026-11-30)
+
+맵에서 영역을 드래그로 잡으면(`selectionActionChips.ts`) **입력창이 먼저 뜨고 초점이 간다**. 우클릭 드래그와 선택 도구 왼쪽 드래그 모두 같다. 바는 선택 영역을 가리지 않고 바로 아래(자리 없으면 위·옆)에 붙는다. 입력창 아래 보조 줄에 NPC 추가·맵 디렉팅·몹 조우·구역 태그·더보기(복사·붙여넣기·마을 등)·해제가 있으며, 아무것도 고르지 않았을 때는 모두 같은 중립 색이다. 영역을 잡았다는 안내 토스트는 띄우지 않는다. 빈 입력에서 Ctrl+C/V·Del 은 선택 복사·붙여넣기·지우기로 통하고, Esc 는 열린 서랍을 접은 뒤 선택을 해제한다. 전송은 `aiRegionHandoff` → `handleRegionHandoff` 로 조수 턴이 된다.
+
+2026-11-28 #5350 은 캔버스 단축키를 지키려고 드래그 직후 입력창을 접고 4버튼 HUD만 보이게 바꿨다. 2026-11-30 오너 반박(「프롬프트 입력이 먼저 떠야 하는데 버튼들만 뜬다」)으로 입력 우선으로 되돌렸다. 「조수 지시」 토글(4번)은 입력이 항상 보이므로 없다.
 
 ## 조수 v2 스위치 (2026-10-23, 2026-11-24 부터 기본 켜짐)
 
@@ -1429,6 +1452,25 @@ API 키 로그인, 환경 변수 키(`env: true`), 이미 엔진을 고른 사�
 - 체크포인트 한 번의 동기 구간이 아직 ~0.5 s 다. 남은 큰 몫은 `eventDraftVault.cloneKeepingDigests` + `shareContentDigests`(팀 11회 체크포인트에서 합 ~3.7 s). 이 복제는 detached draft(도구가 제자리에서 계속 고친다)와 스토어를 분리하는 격리라 생략할 수 없다 — 줄이려면 바뀐 맵만 복제하는 구조 공유가 필요하고 이번에는 위험이 커서 하지 않았다.
 - 이 하네스는 dev-showcase 경로다. 실제 Electron/호스트 저장 경로(`viewSubmit`, `saveMapPatch`)는 재지 않았다. 병목 1의 «저장 복제 건너뛰기» 는 하네스 환경 한정 효과다.
 - 하네스 한 번의 편차가 크다(팀 최대 정지 2~4 s 는 실행마다 다르다). 판정은 p95·Long Task 합·ACK 중앙값 같은 합계로 하고, 한 번의 최댓값으로 회귀를 선언하지 마라.
+
+### 2차 렉 개선 (2026-11-30 실측, 같은 96×80 마을 · `STREAM_SEC=16`)
+
+| 지표 | 수정 전(`before`) | 수정 후(`after3`) | 변화 |
+|---|---|---|---|
+| stream 체크포인트 ACK 중앙값 | 4,560 ms | 425 ms | -90.7% |
+| team 체크포인트 ACK 중앙값 | 1,600 ms | 347 ms | -78.3% |
+| stream Long Task 합 / 최대 | 32,361 / 4,638 ms | 14,338 / 2,366 ms | -55.7% / -49.0% |
+| team Long Task 합 / 최대 | 26,025 / 2,666 ms | 12,804 / 853 ms | -50.8% / -68.0% |
+| stream 프레임 gap 최대 / renderCost p95 | 5,518.2 / 349 ms | 2,398.3 / 42.7 ms | -56.5% / -87.8% |
+| team 프레임 gap p95 / 최대 / renderCost p95 | 466.2 / 2,712.9 / 435.8 ms | 189.3 / 904.2 / 33.2 ms | -59.4% / -66.7% / -92.4% |
+
+고친 핵심 병목:
+1. **인라인 미니맵 `structuredClone`·아틀라스 재구이 + 중복 썸네일 래스터화 제거** — `aiActivityTelemetry.createInlineMinimap` 이 도구 이벤트마다 수 MB 타일셋을 `structuredClone` 하고 빈 캐시로 아틀라스를 다시 구워 6~7초+GC를 태웠다. `mapThumbnail.renderSharedMapStage` 로 4개 소비자(맵 목록·플로팅 미니맵·팀 날개·활동 미니맵)가 단일 512px 스테이지를 공유하고, 큰 맵은 16행 단위로 `yieldToTask` 분할 렌더한다.
+2. **체크포인트 릴리프 전체 재굽기(`fullReasons.ground`) 차단** — `reliefGroundSurface.ts` 가 비-맵 스코프 변경에 `grounds.clear()` 하던 것을 `projectSwitch` 로 한정하고, 같은 타일셋·크기의 새 맵 스냅숏은 `old.cells` 제자리 diff 로 `old.surface` 정체성을 유지해 증분 창 패스로 전환했다.
+3. **체크포인트 왕복 검사(`checkRoundtrip`) 및 피-체크포인트 복제·커밋 diff 슬라이싱** — `sharedDictionaryJson.runFastRoundtripCheck` 가 이미 검증된 불변 타일셋·미수정 번들 타일셋의 15~67MB 재직렬화·재파싱과 `referenceDocumentsOwner` 11.3MB 재복제를 건너뛰고 얕은 사본으로 참조·공간 검증만 유지한다. `aiPiPublication` 체크포인트처럼 소유권이 완전히 넘어오는 경로는 `ownedProposal: true` 로 생 초안이 없을 때 `cloneKeepingDigests` 를 생략하고, `projectCommitLog.settlePendingManualDigestSliced` 는 `primeBundledTilesetDiffViews` 를 먼저 슬라이싱한다.
+4. **숨겨진 DB 모달 · 비활성 상태바 · 스트리밍 강제 레이아웃 및 DOM 재구축 제거** — 닫힌 `databaseModal`(체크포인트당 ~200ms + `scrollTop` 1만 회), 비활성 `aiStatusBar`, 오버레이 없는 `editorMoodPreview`, `aiConversationScroll`·`agentPreviewRenderers` 강제 레이아웃을 rAF/지연 갱신으로 전환하고, `aiTeamSidebar`·`aiRunStream`·`aiCanvasActivity`·`aiTeamBoard`·`aiActivityView`·`aiTeamWing` 에 시그니처 가드와 `characterData` 갱신을 넣었다. `tilePaletteCatalog.catalogToken` 은 불변·번들 타일셋을 `WeakMap` 메모이즈한다.
+5. **추가 최적화 패스(`after5`, 스택 PR #5594)** — `contentDigest` 의 `isFreshObject`/`isFreshArray` 무할당 순회, `ReliefPagedImage` 오프스크린 LRU 페이지 보존(`MAX_RETAINED_PAGES=48`) + `syncView()` 24ms 프레임 분할 굽기, `mapThumbnail` 220ms 디바운스·구 스냅숏 청크 중단, `bundled.collectPlayStrings` 숫자 키 스킵 및 타일셋 문자열 캐싱, `aiPiAgentCommand` 최종 병합 `ownedProposal: true`, `agentPreviewRenderers.refreshDomMarkers` rAF 배치, `removeLegacySpriteReferences` 원시값/relief 스킵으로 `stream` Long Task 합 **12,801ms(-60.4%)**, `stepCostMax` **142.3ms(-90.8%)**, `renderCostP95` **22.7ms(-93.5%)**, `team` 최대 프레임 갭 **586.2ms(-78.4%)**, `team` Long Task 최대 **543ms(-79.6%)** 까지 추가 단축.
+6. **백그라운드 체감 + 사용자 제스처 최우선 패스(`after7`/`after8`, 스택 PR #5596)** — `commitChangeset`→`projectLint`→`runFastRoundtripCheck` 에 `unchangedBaseline` 을 전달해 체크포인트 #1 의 미변경 스토어 타일셋 67MB 재직렬화·재파싱(2,351ms 프리징)과 미변경 `battleAnimations` 왕복 재직렬화 제거, `applyChangesetToStore`→`store.replace` 의 `onApplied` 구간까지 `ContentDigestEpoch` 공유, `removeLegacySpriteReferences` `for..in`+원시값 즉시 스킵, AI 실행 중 `store.baselineFrom`/`projectCommitLog`/`aiChatPanel` 추측성 예열 보류 + `sha256HexPiecesSliced`/`PRIME_SLICE_MS` 5ms 분할, 전역 `body:has()` 정리(`has-team-session-bar`/`has-assistant-open`/직계 자식 `>`) 및 실시간 상태 표면 `contain: style`, `waitForMapGestureIdle` + `shouldDeferReliefRender`(팬·드래그 포함) + `aiActivityView`/`aiCanvasActivity`/`aiRunStream` 제스처 중 DOM 갱신 양보, `CameraScrollbars` 팬 시 박스/레이아웃 스타일 재기록 제거(`onPanMove` 193ms→36ms), `agentPreviewRenderers` 고스트 DOM 마커 제자리 재배치 및 캔버스 지오메트리 캐시, `aiConversationScroll` 자동스크롤 강제 `scrollHeight` 차단, `EditScene` `OVERLAY_GEOMETRY_TTL_MS` 1000ms 확장. 실측(`after8` vs `before`): `stream` Long Task 최대 **568ms(-87.8%, 1초 이상 프리징 0건)** · 프레임 gap 최대 **671.7ms(-87.8%)** · 칠하기 중 Long Task 합 **1,313ms(-85.5%)** · 힙 **1,211MB(-52.4%)**, `team` 칠하기 입력 지연 p95/최대 **17.0 / 22.5ms**(60fps 수준) · 칠하기/팬 Long Task 합 **958 / 588ms**(after5 대비 -75.8% / -78.5%) · 팬 입력 지연 p95 **64.4ms**(after7 대비 -72.8%) · 체크포인트 ACK 중앙값 **334ms(-79.1%)** · 총 소요 시간 **21.6s(-42.6%)**.
 
 ## 이미지 용도 분리 — 배경·대형은 이미지 모델, 도트는 텍스트 모델 (2026-10-16, 미결 5건 결정 2026-10-16)
 

@@ -412,6 +412,7 @@ const ABOUT_THIS_REQUEST = /^(보고의 주장|알린 삭제|시키지 않았고
  * 음악·효과음만 바라는 요청(musicWords.audioOnly)이면 요청 밖 지적(출하 차단·끊긴 고리·그 밖의 우려)을 참고(aside)로 낮춘다 — 일감으로 넘기지 않는다.
  * 2026-10-30 실조수 r12: 「추격 음악」에 «체크포인트가 추격자 시야 안» 우려가 넘어가 조수가 상자를 찍고 make_chase_scene 을 불렀다.
  */
+// 소리만 바란 요청인가는 이 턴의 선언(declare_turn scope audio)으로 안다 — 요청 낱말로 가르지 않는다(하네스 걷기 6.11).
 export function scopeAdviceToRequest(verdict: AdvisorVerdict, task: string): AdvisorVerdict {
   if (!audioOnly(task)) return verdict;
   const label = musicOnly(task) ? "음악" : "효과음";

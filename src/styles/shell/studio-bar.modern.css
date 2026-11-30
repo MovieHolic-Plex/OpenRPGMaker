@@ -20,7 +20,7 @@
 
 .oprn-menu-bar.studio-bar {
   align-items: center;
-  background: var(--bg-base);
+  background: color-mix(in srgb, var(--bg-base) 98%, var(--text-1));
   border-bottom: 1px solid var(--border-subtle);
   box-sizing: border-box;
   column-gap: 12px;
@@ -30,11 +30,11 @@
      한쪽 묶음이 길면(영어 저장 문구 등) 가운데가 옆으로 비켜 서고, 바 전체가 모자랄 때만 바가 넘친다 —
      topbarFit 이 그 넘침을 재서 14절 단계로 접는다(넘친 단추가 옆 칸 위에 그려져 클릭을 가로채지 않게, C-19). */
   grid-template-columns: 1fr auto 1fr;
-  /* 개편안 2단계(2026-11): 44px 한 줄. 컨트롤은 32px 그대로(포인터 상자 계약). */
-  height: 44px;
-  min-height: 44px;
+  /* 방향 C(2026-11-30): 52px 한 줄(맥 창 툴바 높이). 컨트롤은 32px 그대로(포인터 상자 계약). */
+  height: 52px;
+  min-height: 52px;
   min-width: 0;
-  padding: 0 12px;
+  padding: 0 14px 0 12px;
 }
 
 .studio-bar-lead,
@@ -51,10 +51,40 @@
 }
 
 .studio-bar-center {
+  align-items: center;
   display: flex;
+  gap: 10px;
   justify-content: center;
   justify-self: center;
   min-width: 0;
+}
+
+.studio-tool-tray-slot {
+  align-items: center;
+  display: inline-flex;
+  flex: 0 0 auto;
+}
+
+.studio-tool-tray-slot:empty {
+  display: none;
+}
+
+.studio-bar-trailing-divider {
+  background: var(--border-subtle);
+  flex: 0 0 auto;
+  height: 16px;
+  margin: 0 4px;
+  width: 1px;
+}
+
+.studio-bar-trailing .studio-bar-update-check {
+  margin-right: 4px;
+}
+
+.studio-bar-trailing .studio-tool-button:not(:has(.studio-tool-button-label)) {
+  justify-content: center;
+  padding: 0;
+  width: 32px;
 }
 
 .studio-bar .editor-topbar-trailing {
@@ -94,28 +124,50 @@
   width: 18px;
 }
 
-/* 경로 「프로젝트 / 지금 맵」 — 프로젝트는 메뉴 단추(보조 글자), 맵 이름은 진한 글자. */
+/* 경로 「프로젝트 / 지금 맵 ⌄」 — 프로젝트는 메뉴 단추(보조 글자), 맵 이름은 진한 글자의 맵 메뉴 단추다. */
 .studio-bar .studio-crumb-map {
   align-items: center;
   color: var(--text-1);
   display: inline-flex;
-  flex: 0 1 auto;
+  flex: 0 0 auto;
   font: 500 13px/1 var(--font-ui);
-  gap: 6px;
-  margin-left: -6px;
+  gap: 0;
+  margin-left: -8px;
   min-width: 0;
   white-space: nowrap;
 }
 
 .studio-bar .studio-crumb-sep {
-  color: var(--text-3);
+  color: color-mix(in srgb, var(--text-3) 55%, transparent);
+  padding-right: 2px;
+}
+
+.studio-bar .studio-crumb-map-button.oprn-menu-item {
+  gap: 2px;
+  padding: 0 6px;
 }
 
 .studio-bar .studio-crumb-map-name {
+  color: var(--text-1);
+  font-weight: 650;
   max-width: 180px;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.studio-bar .studio-crumb-map-button .oprn-menu-item-chevron {
+  color: var(--text-3);
+}
+
+/* 프로젝트 이름은 조용한 경로 머리다 — 메뉴는 그대로 열리고 꺾쇠는 맵 이름 하나에만 둔다. */
+.studio-bar .studio-project-button .oprn-menu-item-chevron {
+  display: none;
+}
+
+/* 왼쪽 끝 왼쪽 열 접기 단추(예전 미니맵 머리의 ◧). */
+.studio-bar [data-testid="topbar-sidebar-toggle"] {
+  margin-right: 4px;
 }
 
 /* ── 3. 글자 버튼(메뉴 트리거·도구) ───────────────────────────────────────────────────────── */
@@ -323,8 +375,8 @@
 /* 가운데 편집 칸 — 지형 · 바닥 · 상위 · 이벤트를 한 안쪽 바탕에 둔다. 칸 모양은 header-layer-switcher.css. */
 .studio-bar .studio-layer-segment {
   align-items: center;
-  background: var(--bg-inset);
-  border-radius: 8px;
+  background: color-mix(in srgb, var(--text-1) 8%, transparent);
+  border-radius: 9px;
   display: inline-flex;
   flex: 0 0 auto;
   gap: 0;
@@ -962,6 +1014,12 @@
   max-width: 96px;
 }
 
+/* 3단계 이상: 보조 아이콘(⌘K·AI 설정)을 접는다 — Ctrl+K 와 프로젝트 메뉴가 같은 기능을 연다. */
+.studio-bar:is([data-fit-level="3"], [data-fit-level="4"]) .studio-bar-trailing [data-testid="workspace-command-palette-button"],
+.studio-bar:is([data-fit-level="3"], [data-fit-level="4"]) .studio-bar-trailing [data-testid="studio-ai-settings"] {
+  display: none;
+}
+
 /* 4단계(200% 확대·폰 폭): 그래도 넘치면 바를 두 줄로 나눈다. 윗줄 = 프로젝트 | 자료·저장·실행, 아랫줄 = 편집 칸 분절.
    전에는 바를 가로로 밀고 오른쪽 묶음을 sticky 로 붙여, 390 폭에서 오른쪽 묶음이 레이어 분절과 프로젝트 이름을
    덮었다(레이어 단추 4개가 저장 글자 뒤에 숨고 이름이 「새 프」로 잘림, app-ux-vqa 상단 막대 1·2·5·25·64·74번, 2026-11-23).
@@ -980,6 +1038,8 @@
 }
 
 .oprn-menu-bar.studio-bar[data-fit-level="4"] > .studio-bar-center {
+  flex-wrap: wrap;
+  gap: 6px;
   grid-area: center;
   justify-self: stretch;
 }
@@ -994,7 +1054,8 @@
   display: none;
 }
 
-/* 프로젝트 메뉴로 옮긴 단추(소재·⋯)는 DOM 에만 남는다 — 단추 표시 규칙이 hidden 을 덮지 않게 한다. */
+/* 프로젝트 메뉴로 옮긴 단추(소재·⋯)와 접은 상품 점은 DOM 에만 남는다 — 단추 표시 규칙이 hidden 을 덮지 않게 한다. */
+.studio-bar .studio-bar-lead [hidden],
 .studio-bar .studio-bar-trailing [hidden] {
   display: none;
 }

@@ -1,8 +1,9 @@
-// 선택 영역 액션 바 (안 B — 초미니멀 4버튼 원형 + 펼침형).
-// 우클릭 드래그 직후에는 캔버스 가림을 최소화하는 1줄 컴팩트 HUD만 띄운다:
-//   [1 · 최우선] [2 · 2순위] [3 · 3순위] [4 · ✦ 조수 지시] | [📍 구역 태그] [··· 더보기] [✕]
-// 초기 상태는 입력창이 접혀 있어 드래그 직후 Ctrl+C / Ctrl+V / Del / Esc 캔버스 단축키가 그대로 통한다.
-// 1(NPC)·2(맵 디렉팅)·4(조수 지시)·📍(구역 태그)를 누를 때만 해당 서랍이 아래로 펼쳐진다.
+// 선택 영역 액션 바 — 드래그로 영역을 잡으면 입력창이 먼저 뜨고 초점이 간다.
+//   [✦ 이 영역에 시킬 일] [보내기]
+//   [1 NPC] [2 디렉팅] [3 조우] | [📍 구역 태그] [··· 더보기] [✕]
+// NPC·맵 디렉팅·몹 조우·구역 태그를 누르면 그 서랍만 펼친다.
+// 빈 입력에서 Ctrl+C / Ctrl+V / Del 은 선택 복사·붙여넣기·지우기로 통하고,
+// Esc 는 열린 서랍을 접은 뒤 선택을 해제한다.
 import { requestAiRegionHandoff } from "@/editor/aiRegionHandoff";
 import { saveSelectionAsStructureKit } from "@/editor/harnessSuggestion/structureKitActions";
 import type { TileSelection } from "@/editor/editorState";
@@ -61,6 +62,7 @@ import { installDelayedTooltips } from "@/editor/delayedTooltipRollout";
 import { loadAiConfig } from "@/ai/llmClient";
 import { getAiConnectionStatus } from "@/editor/panels/aiConnectionStatus";
 import { isAssistantEndpointReady } from "@/ai/assistantEndpoint";
+import { sourceAttributeOf } from "@/i18n/domTranslator";
 
 /** 이 칸 수를 넘는 「지우기」는 두 번 눌러야 실행된다. 3×4 이하는 즉시 실행(기존 동작). */
 export const CLEAR_CONFIRM_CELLS = 12;
@@ -173,6 +175,9 @@ const ICON_TRASH: readonly SvgNodeSpec[] = [
   { tag: "path", attrs: { d: "M5.5 6l.9 11.6A1.5 1.5 0 0 0 7.9 19h6.2a1.5 1.5 0 0 0 1.5-1.4L16.5 6" } },
   { tag: "path", attrs: { d: "M9.5 10v5M12.5 10v5" } },
 ];
+const ICON_REGION: readonly SvgNodeSpec[] = [
+  { tag: "rect", attrs: { x: "4", y: "4", width: "14", height: "14", rx: "2", "stroke-dasharray": "3 2.4" } },
+];
 const ICON_SEND: readonly SvgNodeSpec[] = [
   { tag: "path", attrs: { d: "M11 17.5V5" } },
   { tag: "path", attrs: { d: "M5.5 10.5L11 5l5.5 5.5" } },
@@ -210,6 +215,8 @@ function iconButton(input: {
   }) as HTMLButtonElement;
 }
 
+const promptAutosizeState = new WeakMap<HTMLTextAreaElement, { lastValue: string; lastHeight: number; lastOverflow: string }>();
+
 function autosizePrompt(prompt: HTMLTextAreaElement): void {
   const style = prompt.style;
   if (!style) return;
@@ -217,15 +224,40 @@ function autosizePrompt(prompt: HTMLTextAreaElement): void {
   const padding = 10;
   const min = lineHeight + padding;
   const max = lineHeight * PROMPT_MAX_LINES + padding;
+  const value = prompt.value;
+  const state = promptAutosizeState.get(prompt);
+  if (state) {
+    const pureAppend = value.startsWith(state.lastValue);
+    state.lastValue = value;
+    const fitsCurrentBox = Boolean(style.height) && prompt.clientHeight > 0 && prompt.scrollHeight <= prompt.clientHeight;
+    if (!pureAppend && state.lastHeight <= min && fitsCurrentBox) return;
+    if (pureAppend && state.lastHeight >= max) {
+      const nextOverflow = prompt.scrollHeight > max ? "auto" : state.lastOverflow;
+      if (state.lastOverflow !== nextOverflow) {
+        style.overflowY = nextOverflow;
+        state.lastOverflow = nextOverflow;
+      }
+      return;
+    }
+    if (pureAppend && fitsCurrentBox) return;
+  }
   style.height = "auto";
   const content = prompt.scrollHeight || min;
-  style.height = `${Math.min(max, Math.max(min, content))}px`;
-  style.overflowY = content > max ? "auto" : "hidden";
+  const nextHeight = Math.min(max, Math.max(min, content));
+  const nextOverflow = content > max ? "auto" : "hidden";
+  style.height = `${nextHeight}px`;
+  if (!state || state.lastOverflow !== nextOverflow) style.overflowY = nextOverflow;
+  if (state) {
+    state.lastHeight = nextHeight;
+    state.lastOverflow = nextOverflow;
+  } else {
+    promptAutosizeState.set(prompt, { lastValue: value, lastHeight: nextHeight, lastOverflow: nextOverflow });
+  }
 }
 
 /**
- * 입력창이 현재 펼쳐져 있을 때만 포커스를 준다.
- * 안 B 초기 상태(접힘)에서는 캔버스 포커스를 빼앗지 않아 드래그 직후 Ctrl+C·Del·Esc 가 바로 먹힌다.
+ * 영역을 놓은 순간 입력창에 초점을 준다.
+ * 구역 태그 편집처럼 입력창이 숨은 상태에서는 건드리지 않는다.
  */
 export function focusSelectionActionPrompt(bar: HTMLElement): void {
   const composer = bar.querySelector?.(".selection-action-drawer-composer") as HTMLElement | null | undefined;
@@ -258,7 +290,7 @@ export function renderSelectionActionChips(
 ): HTMLElement {
   const hasClipboard = editorState.get().clipboard !== null;
   const bar = el("div", {
-    class: "selection-action-chips is-compact-hud",
+    class: "selection-action-chips is-compact-hud is-prompt-first",
     attrs: { role: "toolbar", "aria-label": "선택 영역 작업" },
     dataset: { testid: "selection-action-chips" },
   });
@@ -316,7 +348,7 @@ export function renderSelectionActionChips(
       const arch = activeArchetypeInfo(drawerMode);
       return `추가 메모 (선택 · ${arch.memoPlaceholder})`;
     }
-    return `${activeZoneLabel} · AI에게 시킬 일…`;
+    return "이 영역에 시킬 일";
   };
 
   const currentZone = () =>
@@ -427,24 +459,30 @@ export function renderSelectionActionChips(
     onClick: () => submitPrompt(),
   });
 
+  const hasNonWhitespace = (val: string): boolean => {
+    if (val.length === 0) return false;
+    const c = val.charCodeAt(0);
+    if ((c >= 33 && c <= 126) || (c >= 0xac00 && c <= 0xd7a3) || (c >= 0x3131 && c <= 0x318e)) return true;
+    return val.trim().length > 0;
+  };
   const syncSendState = (): void => {
-    const isArchMode = isArchetypeDrawer(drawerMode);
-    const empty = prompt.value.trim().length === 0;
-    const canSubmitWithoutText = isArchMode;
-    send.classList?.toggle?.("is-empty", empty && !canSubmitWithoutText);
-    send.disabled = !aiReady || (empty && !canSubmitWithoutText);
     const activeArch = isArchetypeDrawer(drawerMode) ? activeArchetypeInfo(drawerMode) : null;
-    send.setAttribute(
-      "title",
-      !aiReady
-        ? "AI 연결 후 실행할 수 있어요"
-        : activeArch
-          ? `${activeArch.icon} ${activeArch.label} 상세 프롬프트로 AI 실행 (Enter)`
-          : empty
-            ? "할 일을 적으면 실행할 수 있어요 (Enter)"
-            : aiPreset.title,
-    );
-    prompt.setAttribute("placeholder", defaultPlaceholder());
+    const empty = !hasNonWhitespace(prompt.value);
+    const canSubmitWithoutText = activeArch !== null;
+    const isEmptyVisual = empty && !canSubmitWithoutText;
+    send.classList?.toggle?.("is-empty", isEmptyVisual);
+    const nextDisabled = !aiReady || isEmptyVisual;
+    if (send.disabled !== nextDisabled) send.disabled = nextDisabled;
+    const nextTitle = !aiReady
+      ? "AI 연결 후 실행할 수 있어요"
+      : activeArch
+        ? `${activeArch.icon} ${activeArch.label} 상세 프롬프트로 AI 실행 (Enter)`
+        : empty
+          ? "할 일을 적으면 실행할 수 있어요 (Enter)"
+          : aiPreset.title;
+    if (sourceAttributeOf(send, "title") !== nextTitle) send.setAttribute("title", nextTitle);
+    const nextPlaceholder = defaultPlaceholder();
+    if (sourceAttributeOf(prompt, "placeholder") !== nextPlaceholder) prompt.setAttribute("placeholder", nextPlaceholder);
   };
 
   const dismiss = (): void => {
@@ -582,12 +620,12 @@ export function renderSelectionActionChips(
     clearButton,
   );
 
-  // ── 1줄 메인 컴팩트 HUD 행: [1] [2] [3] [4 ✦ 조수 지시] | [📍] [···] [✕] ──
+  // ── 보조 줄: [1] [2] [3] | [📍] [···] [✕] ──
   const quickButtonMap = new Map<SelectionQuickAction["kind"], HTMLButtonElement>();
   const quickButtons = actions.map((action) => {
     const testid = `selection-chip-quick-${action.kind}`;
     const btn = el("button", {
-      class: `selection-action-context-btn${action.rank === 1 ? " is-top" : ""}`,
+      class: "selection-action-context-btn",
       attrs: {
         type: "button",
         title: `${action.title} (${action.reason})`,
@@ -612,23 +650,6 @@ export function renderSelectionActionChips(
     quickButtonMap.set(action.kind, btn);
     return btn;
   });
-
-  const aiToggleButton = el("button", {
-    class: "selection-action-context-btn is-ai-toggle",
-    attrs: { type: "button", title: "조수에게 자유롭게 텍스트로 지시 (4)" },
-    dataset: { testid: "selection-chip-ai-toggle", rank: "4" },
-    children: [
-      el("span", { class: "selection-action-context-rank", text: "4" }),
-      makeAiSparkIcon("selection-action-context-spark"),
-      el("span", { text: "조수 지시" }),
-    ],
-    on: {
-      click: () => {
-        closeMorePopover();
-        setDrawerMode(drawerMode === "ai" ? null : "ai");
-      },
-    },
-  }) as HTMLButtonElement;
 
   const zonePinLabel = el("span", {
     class: "selection-action-zone-pin-text",
@@ -731,7 +752,7 @@ export function renderSelectionActionChips(
     class: "selection-action-compact-row",
     dataset: { testid: "selection-context-row" },
     children: [
-      el("div", { class: "selection-action-context-actions", children: [...quickButtons, aiToggleButton] }),
+      el("div", { class: "selection-action-context-actions", children: [...quickButtons] }),
       el("span", { class: "selection-action-sep", attrs: { "aria-hidden": "true" } }),
       el("div", { class: "selection-action-compact-utils", children: [zoneTagButton, moreButton, dismissButton] }),
     ],
@@ -764,10 +785,27 @@ export function renderSelectionActionChips(
   });
   npcPalette.append(npcCatRow, npcGrid, npcSpecBar, npcSpecPreview);
 
+  // 아래 한 줄 바에 꽂혔을 때(방향 C) 입력창 앞에 붙는 「선택한 W×H」 조각.
+  // 누르면 빠른 동작·구역 태그·더 보기·선택 해제 줄이 바 위로 펼쳐진다 — 기능은 그대로다.
+  const sizeChip = el("button", {
+    class: "selection-action-size-chip",
+    attrs: { type: "button", title: "이 영역으로 할 수 있는 일", "aria-expanded": "false" },
+    dataset: { testid: "selection-chip-size" },
+    children: [
+      buildSvgIcon(ICON_REGION),
+      el("span", { text: `선택한 ${Math.max(1, selection.width)}×${Math.max(1, selection.height)}` }),
+    ],
+  }) as HTMLButtonElement;
+  sizeChip.addEventListener("click", (event) => {
+    event.stopPropagation();
+    const open = !bar.classList.contains("is-actions-open");
+    bar.classList.toggle("is-actions-open", open);
+    sizeChip.setAttribute("aria-expanded", String(open));
+  });
   const drawerComposer = el("div", {
     class: "selection-action-drawer-composer",
-    attrs: { hidden: "hidden" },
-    children: [makeAiSparkIcon(), prompt, send],
+    dataset: { testid: "selection-chip-composer" },
+    children: [makeAiSparkIcon(), sizeChip, prompt, send],
   });
 
   const tagInput = el("input", {
@@ -801,7 +839,7 @@ export function renderSelectionActionChips(
     class: "selection-action-drawer",
     attrs: { hidden: "hidden" },
     dataset: { testid: "selection-drawer" },
-    children: [drawerGuardrail, npcPalette, drawerComposer, tagEditor],
+    children: [drawerGuardrail, npcPalette, tagEditor],
   });
 
   const saveZoneTag = (): void => {
@@ -1075,24 +1113,27 @@ export function renderSelectionActionChips(
   };
 
   function setDrawerMode(next: DrawerMode): void {
-    drawerMode = next;
+    drawerMode = next === "ai" ? null : next;
     for (const [kind, btn] of quickButtonMap) {
-      btn.classList?.toggle?.("is-active", next === kind);
+      btn.classList?.toggle?.("is-active", drawerMode === kind);
     }
-    aiToggleButton.classList?.toggle?.("is-active", next === "ai");
-    zoneTagButton.classList?.toggle?.("is-open", next === "tag");
+    zoneTagButton.classList?.toggle?.("is-open", drawerMode === "tag");
 
-    if (!next) {
+    // 기본은 입력창이 열린 채. 서랍은 빠른 동작·구역 태그를 골랐을 때만 펼친다.
+    if (!drawerMode) {
       drawer.hidden = true;
       drawerGuardrail.hidden = true;
       npcPalette.hidden = true;
-      drawerComposer.hidden = true;
+      drawerComposer.hidden = false;
       tagEditor.hidden = true;
+      prompt.setAttribute("placeholder", defaultPlaceholder());
+      syncSendState();
+      prompt.focus?.({ preventScroll: true });
       return;
     }
 
     drawer.hidden = false;
-    if (next === "tag") {
+    if (drawerMode === "tag") {
       drawerGuardrail.hidden = true;
       npcPalette.hidden = true;
       drawerComposer.hidden = true;
@@ -1105,14 +1146,13 @@ export function renderSelectionActionChips(
 
     tagEditor.hidden = true;
     drawerComposer.hidden = false;
-    drawerGuardrail.hidden = false;
-    drawerGuardrail.textContent = activeLocationId
-      ? `📍 ${activeZoneLabel} (태그됨) · 영역·지형·세계관 가드레일 잠금`
-      : `📍 ${activeZoneLabel} · 영역·지형·세계관 가드레일 잠금`;
+    // 가드레일 문구는 설명 잔소리라 기본 입력에서는 숨기고, 아키타입 서랍에서도 달지 않는다.
+    drawerGuardrail.hidden = true;
+    drawerGuardrail.textContent = "";
 
-    if (isArchetypeDrawer(next)) {
+    if (isArchetypeDrawer(drawerMode)) {
       npcPalette.hidden = false;
-      renderArchetypePalette(next);
+      renderArchetypePalette(drawerMode);
     } else {
       npcPalette.hidden = true;
     }
@@ -1148,7 +1188,11 @@ export function renderSelectionActionChips(
         if (isArchetypeDrawer(drawerMode) && specPreviewOpen) syncArchetypeSpecPreview();
         return;
       }
-      setDrawerMode(null);
+      if (isArchetypeDrawer(drawerMode)) {
+        setDrawerMode(null);
+        return;
+      }
+      dismiss();
       return;
     }
     if (!empty) return;
@@ -1203,7 +1247,7 @@ export function renderSelectionActionChips(
     }
   });
 
-  bar.append(primaryRow, drawer, morePopover, reason);
+  bar.append(drawerComposer, drawer, primaryRow, morePopover, reason);
   syncSendState();
 
   installDelayedTooltips(bar);

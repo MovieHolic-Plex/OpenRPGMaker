@@ -170,6 +170,21 @@ function openThreadContextMenu(row: ThreadRow, label: string, point: MapContextM
   });
 }
 
+/** 스레드 줄 끝의 짧은 때 — 지금 · N분 전 · N시간 전 · 어제 · N일 전 · M월 D일. */
+export function threadWhenText(savedAt: number, now = Date.now()): string {
+  if (!Number.isFinite(savedAt) || savedAt <= 0) return "";
+  const minutes = Math.floor(Math.max(0, now - savedAt) / 60_000);
+  if (minutes < 1) return "지금";
+  if (minutes < 60) return `${minutes}분 전`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `${hours}시간 전`;
+  const days = Math.floor(hours / 24);
+  if (days === 1) return "어제";
+  if (days < 7) return `${days}일 전`;
+  const date = new Date(savedAt);
+  return `${date.getMonth() + 1}월 ${date.getDate()}일`;
+}
+
 export function renderThreadRow(
   row: ThreadRow,
   opts: { readonly echo?: boolean; readonly selected: boolean; readonly onSelect?: () => void },
@@ -191,6 +206,12 @@ export function renderThreadRow(
       attrs: { translate: "no" },
     }),
   ];
+
+  // 방향 C(시안 mock-C): 제목 오른쪽에 짧은 때(지금 · 어제 · 2일 전). 꼬리표 줄은 원래 스레드의 때라 붙이지 않는다.
+  const when = echo ? "" : threadWhenText(row.savedAt);
+  if (when) {
+    children.push(el("span", { class: "ai-thread-row-when", text: when, attrs: { "aria-hidden": "true" } }));
+  }
 
   if (badgeKind) {
     children.push(

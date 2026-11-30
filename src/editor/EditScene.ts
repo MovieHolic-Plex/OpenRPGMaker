@@ -160,7 +160,8 @@ import { repositionMapLocationLayer } from "@/editor/mapLocationLayer";
 import { repositionRegionChunkOverlay } from "@/editor/regionTask/regionChunkOverlayView";
 import { repositionEventAiQueuePins } from "@/editor/eventAiQueue/eventAiQueueView";
 import { repositionAiMapPresence } from "@/editor/aiMapPresence";
-import { notifyRightDragRegionSelected } from "@/editor/selectionChipHint";
+import { repositionCanvasPortalBadges } from "@/editor/panels/canvasPortalBadges";
+import { commandBarSelectionSlot } from "@/editor/panels/canvasCommandBar";
 import { computeMapViewport } from "@/ai/mapViewportContext";
 import {
   focusSelectionActionPrompt,
@@ -207,6 +208,7 @@ import type { ReliefData } from "@/project/relief/types";
 import { ReliefLiveStrips } from "@/editor/reliefLiveStrips";
 import { SunlightLayer } from "@/player/sunlightLayer";
 import { ensureTilesetTexture } from "@/editor/tilesetImage";
+import { isUserInteracting } from "@/util/yieldToTask";
 
 const PhaserRuntime = getLoadedPhaser();
 
@@ -245,7 +247,7 @@ const EVENT_LAYER_DOUBLE_CLICK_MS = 500;
  */
 const EVENT_LAYER_PAN_THRESHOLD_PX = 4;
 /** 캔버스·조수 가림 사각형을 재는 주기. 매 프레임 DOM 을 재면 레이아웃이 흔들린다. */
-const OVERLAY_GEOMETRY_TTL_MS = 250;
+const OVERLAY_GEOMETRY_TTL_MS = 1_000;
 /** 이 폭보다 좁은 화면에서는 영역 지시 줄이 캔버스가 아니라 화면 폭을 쓴다(inline-assist.css 의 같은 경계 미디어 쿼리). */
 const SELECTION_CHIPS_NARROW_VIEWPORT = 600;
 
@@ -383,6 +385,7 @@ export class EditScene extends PhaserRuntime.Scene {
   private readonly tileChunks: Map<string, Phaser.GameObjects.Container> = new Map();
   private cameraPanController: CameraPanController | null = null;
   private mapEdgeBand: Phaser.GameObjects.Graphics | null = null;
+  private mapEdgeBandPainted = false;
   private pointerOverCanvas = false;
   /**
    * 테두리 드래그 한 번. 호버는 안내만 하고 크기는 이 상태가 있을 때만 바뀐다.
@@ -1060,7 +1063,7 @@ export class EditScene extends PhaserRuntime.Scene {
     }
     // Relief paging also follows small/non-lazy maps. Its page-window key
     // avoids work while the camera remains inside the same resident page range.
-    this.reliefStrips?.syncView();
+    if (this.reliefStrips?.syncView()) this.requestRenderFrame();
     syncTileCulling(this, view, this.activeTileSize());
   }
 
@@ -1094,8 +1097,9 @@ export class EditScene extends PhaserRuntime.Scene {
     if (mapId && this.applyAutoFit(mapId, map, area)) return;
     // 무변화 프레임 조기 종료 — 카메라·캔버스·맵 크기가 모두 같으면 기하가 같다는 뜻이다.
     // 게이트 지점(맵 전환·applyCameraZoomOnly)에서 lastNavGeometryKey 를 비워 재동기화를 강제한다.
+    // 화면 픽셀 단위(scroll * zoom * 4)로 비교해 2x~8x 확대 팬에서도 1월드픽셀 미만의 이동이 생략되지 않게 한다.
     const navKey = [
-      Math.round(camera.scrollX), Math.round(camera.scrollY), camera.zoom,
+      Math.round(camera.scrollX * camera.zoom * 4), Math.round(camera.scrollY * camera.zoom * 4), camera.zoom,
       Math.round(area.canvas.x), Math.round(area.canvas.y), Math.round(area.canvas.width), Math.round(area.canvas.height),
       Math.round(area.unoccluded.x - area.canvas.x), Math.round(area.unoccluded.y - area.canvas.y),
       Math.round(area.unoccluded.width), Math.round(area.unoccluded.height),
@@ -1727,11 +1731,10 @@ export class EditScene extends PhaserRuntime.Scene {
     const screen = this.pointerScreenPosition(ptr);
     if (significant && rect) {
       // 우클릭 드래그 → **영역을 잡는 동작**이다. 놓은 자리에 선택 액션 바가 뜨고,
-      // AI 작업은 그 바의 첫 버튼이다.
-      // 한동안은 여기서 영역 작업 창을 바로 열었는데(우클릭 드래그의 목적이 사실상 AI라는
-      // 전제), 그러면 복사·붙여넣기·지우기·구조물 저장이 전부 창 뒤로 밀려 Esc(취소
-      // 어포던스)를 거쳐야 닿았다. 실수로 드래그해도 큰 창이 떴다. 제스처는 선택까지만 하고
-      // 무엇을 할지는 바에서 고른다.
+      // 입력창이 먼저 열려 바로 지시할 수 있다. 빠른 동작 버튼은 그 아래 보조 줄이다.
+      // 한동안은 여기서 영역 작업 창을 바로 열었는데, 그러면 복사·붙여넣기·지우기·
+      // 구조물 저장이 전부 창 뒤로 밀려 Esc 를 거쳐야 닿았다. 실수로 드래그해도 큰 창이
+      // 떴다. 제스처는 선택까지만 하고, 바의 입력창에 초점을 둔다.
       this.lastRightDragScreen = screen;
       selectTileRegion(gesture.mapId, {
         mapId: gesture.mapId,
@@ -1744,7 +1747,6 @@ export class EditScene extends PhaserRuntime.Scene {
       // 갈아 끼우고(입력해 둔 지시문은 따라온다) 칩 바나 첫사용 힌트는 띄우지 않는다 —
       // 창이 이미 그 자리에 있고, 칩 바는 창이 열려 있는 동안 물러나 있다.
       if (retargetRegionTaskModal(rect, screen)) return;
-      notifyRightDragRegionSelected();
       // 같은 영역을 다시 잡으면 selectTileRegion 은 통지 없이 끝난다.
       // 그래도 놓는 순간 바와 입력 초점은 다시 나타나야 한다.
       this.focusSelectionPromptOnRender = true;
@@ -2440,7 +2442,10 @@ export class EditScene extends PhaserRuntime.Scene {
   }
 
   private clearMapEdgeBand(): void {
-    this.mapEdgeBand?.clear();
+    if (this.mapEdgeBandPainted) {
+      this.mapEdgeBand?.clear();
+      this.mapEdgeBandPainted = false;
+    }
     if (!this.mapEdgeDrag) this.setMapEdgeCursor("");
   }
 
@@ -2581,6 +2586,7 @@ export class EditScene extends PhaserRuntime.Scene {
     if (axes.right) band.fillRect(mapWidthPx, 0, thickness, mapHeightPx);
     if (axes.up) band.fillRect(0, -thickness, mapWidthPx, thickness);
     if (axes.down) band.fillRect(0, mapHeightPx, mapWidthPx, thickness);
+    this.mapEdgeBandPainted = true;
   }
 
   private handleShortcut(event: KeyboardEvent): void {
@@ -2861,6 +2867,10 @@ export class EditScene extends PhaserRuntime.Scene {
         this.renderBuildPaletteOverlay();
         requestEditRenderFrame(this.game);
       },
+      onRegionSelectionCommitted: () => {
+        this.focusSelectionPromptOnRender = true;
+        this.flushDomOverlayLayout();
+      },
     });
     return this.dragOperationHandler;
   }
@@ -3034,9 +3044,12 @@ export class EditScene extends PhaserRuntime.Scene {
     const mapId = this.mapId();
     const map = mapId ? store.getCurrent().maps[mapId] : undefined;
     // A full page bake can occupy the main thread for hundreds of milliseconds.
-    // Keep pointer samples cheap on authored terrain maps and draw the final
-    // state on release instead of starting a bake mid-stroke.
-    return this.isPainting && !!map && map.width * map.height >= 512;
+    // Keep pointer samples and camera pans cheap on authored terrain maps and draw
+    // the final state on release instead of starting a bake mid-gesture.
+    const gestureBusy = this.isPainting
+      || (this.cameraPanController?.active() ?? false)
+      || (this.dragOperationHandler?.busy() ?? false);
+    return gestureBusy && !!map && map.width * map.height >= 512;
   }
   private scheduleReliefRender(): void {
     if (this.reliefRenderQueued) return;
@@ -3629,8 +3642,10 @@ export class EditScene extends PhaserRuntime.Scene {
       // 팬이 도는 300ms 동안 조수가 도구를 부르면 출발 지점의 화면을 사실로 읽어 버린다.
       if (progress < 1) {
         // 좌표만 다시 쓰는 재배치는 노드를 만들지 않으므로 매 프레임 해도 안전하다 —
-        // 300ms 팬 동안 로케이션 상자가 제자리에 남아 있으면 그 화면이 곧 거짓말이 된다.
+        // 300ms 팬 동안 로케이션 상자·포털 배지가 제자리에 남아 있으면 그 화면이 곧 거짓말이 된다.
+        this.syncNavigationGeometry();
         repositionMapLocationLayer();
+        repositionCanvasPortalBadges();
         this.publishMapViewport();
         return;
       }
@@ -3708,9 +3723,9 @@ export class EditScene extends PhaserRuntime.Scene {
     if (wasPainting) this.tilePaintEngine?.endStroke();
     this.isPainting = false;
     this.lastPaintKey = "";
-    if (this.reliefRenderDeferred || (wasPainting && editorState.get().tool === "relief")) this.scheduleReliefRender();
     this.stopPan();
     this.syncMapGestureFlag();
+    if (this.reliefRenderDeferred || (wasPainting && editorState.get().tool === "relief")) this.scheduleReliefRender();
     return "gesture";
   }
 
@@ -3747,9 +3762,10 @@ export class EditScene extends PhaserRuntime.Scene {
     repositionEventAiQueuePins();
     // 조수 이름표(지도 위 AI 존재감)도 같은 계약이다.
     repositionAiMapPresence();
-    // 로케이션 상자·설계 고스트도 카메라를 따라간다. 같은 계약: 노드는 그대로, 좌표만.
+    // 로케이션 상자·설계 고스트·포털 배지도 카메라를 따라간다. 같은 계약: 노드는 그대로, 좌표만.
     // (인스펙터는 손대지 않는다 — 팬 중에 이름을 입력하고 있을 수 있다.)
     repositionMapLocationLayer();
+    repositionCanvasPortalBadges();
     this.publishMapViewport();
   }
 
@@ -3811,7 +3827,9 @@ export class EditScene extends PhaserRuntime.Scene {
    * 동안 레이아웃을 계속 돌리게 된다. 도크를 접거나 펴는 것은 사람 속도의 사건이니 4회/초로 충분하다.
    */
   private cachedOverlayGeometry(worldView: CanvasRect, zoom: number): { readonly canvas: CanvasRect; readonly unoccluded: CanvasRect } {
-    if (this.cachedCanvasRect === null || overlayGeometryNowMs() - this.overlayGeometryReadAtMs > OVERLAY_GEOMETRY_TTL_MS) {
+    const elapsed = overlayGeometryNowMs() - this.overlayGeometryReadAtMs;
+    const ttl = isUserInteracting() ? 1_500 : OVERLAY_GEOMETRY_TTL_MS;
+    if (this.cachedCanvasRect === null || elapsed > ttl) {
       return this.freshOverlayGeometry(worldView, zoom);
     }
     return this.geometryOrFallback(worldView, zoom);
@@ -3995,11 +4013,18 @@ export class EditScene extends PhaserRuntime.Scene {
         this.renderRegionTaskBadge();
         return;
       }
-      popup.classList.add("build-palette-floating");
-      popup.style.left = "0px";
-      popup.style.top = "0px";
-      popup.style.visibility = "hidden";
-      host.append(popup);
+      // 방향 C: 영역 선택 바는 떠 있지 않고 아래 한 줄 바의 입력 칸에 꽂힌다.
+      const dock = kind === "chips" ? commandBarSelectionSlot() : null;
+      if (dock) {
+        popup.classList.add("is-docked");
+        dock.append(popup);
+      } else {
+        popup.classList.add("build-palette-floating");
+        popup.style.left = "0px";
+        popup.style.top = "0px";
+        popup.style.visibility = "hidden";
+        host.append(popup);
+      }
       this.buildPalettePopup = popup;
       this.buildPalettePopupKey = popupKey;
       this.buildPalettePopupSize = null;
@@ -4026,6 +4051,7 @@ export class EditScene extends PhaserRuntime.Scene {
   private positionBuildPaletteOverlay(selection: TileRect): void {
     const popup = this.buildPalettePopup;
     if (!popup) return;
+    if (popup.classList.contains("is-docked")) return;
     const canvas = this.game.canvas;
     const host = canvas.parentElement;
     if (!host) return;
@@ -4073,7 +4099,7 @@ export class EditScene extends PhaserRuntime.Scene {
           popupSize,
           canvasSize,
           // lastRightDragScreen 은 viewport 좌표 — 캔버스 내 좌표로 변환해 전달.
-          // 선택 칩을 드래그 놓은 자리(context-menu 처럼)에 띄운다.
+          // 가로는 놓은 점에 가깝게, 위치는 선택 영역을 가리지 않게 고른다.
           pointer: this.lastRightDragScreen
             ? {
                 x: this.lastRightDragScreen.x - canvasRect.left,
@@ -4158,7 +4184,7 @@ export class EditScene extends PhaserRuntime.Scene {
     if (!geometry) return;
     // 작업 진행 배지(region-task-badge)와 같은 자리를 쓰지 않도록 왼쪽 위 모서리에 붙인다.
     const left = `${Math.round(geometry.canvasLeft - geometry.hostLeft + rect.x)}px`;
-    const top = `${Math.round(geometry.canvasTop - geometry.hostTop + rect.y - 22)}px`;
+    const top = `${Math.round(geometry.canvasTop - geometry.hostTop + rect.y - 25)}px`;
     if (this.regionSizeBadge.style.left !== left) this.regionSizeBadge.style.left = left;
     if (this.regionSizeBadge.style.top !== top) this.regionSizeBadge.style.top = top;
   }

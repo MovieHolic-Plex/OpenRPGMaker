@@ -1,7 +1,7 @@
 /* src/styles/map/inline-assist.css
    캔버스 인라인 어시스트 — 선택 액션 칩, 제안 인라인 승인, 영역 작업 진행 배지. */
 
-/* 선택 영역 액션 바 (안 B — 초미니멀 4버튼 1줄 HUD + 펼침 서랍 + 더보기 팝오버).
+/* 선택 영역 액션 바 — 입력창이 먼저, 빠른 동작 버튼은 그 아래.
    position 없으면 flex 형제로 캔버스를 밀고 left/top이 무시된다. */
 .selection-action-chips,
 .selection-action-chips.build-palette-floating {
@@ -29,6 +29,34 @@
 .selection-action-chips:focus-within {
   border-color: color-mix(in srgb, var(--accent) 50%, var(--border-default));
   box-shadow: var(--shadow-pop), 0 0 0 3px var(--accent-muted);
+}
+
+/* 드래그 직후: 입력창이 첫 줄. 버튼 줄은 보조. */
+.selection-action-chips.is-prompt-first {
+  gap: 6px;
+  min-width: min(360px, calc(100vw - 16px));
+  padding: 8px 8px 6px;
+}
+
+.selection-action-chips.is-prompt-first .selection-action-drawer-composer {
+  background: var(--bg-hover);
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+  gap: 4px;
+  padding: 2px 4px 2px 8px;
+}
+
+.selection-action-chips.is-prompt-first .selection-action-drawer-composer:focus-within {
+  background: var(--bg-surface);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border-default));
+}
+
+.selection-action-chips.is-prompt-first .selection-action-compact-row {
+  padding: 0 1px;
+}
+
+.selection-action-chips.is-prompt-first .selection-action-drawer {
+  margin-top: 0;
 }
 
 @keyframes selection-action-in {
@@ -86,12 +114,6 @@
 .selection-action-context-btn:hover:not(:disabled) {
   border-color: var(--border-default);
   color: var(--text-1);
-}
-
-.selection-action-context-btn.is-top {
-  background: var(--accent-muted);
-  border-color: color-mix(in srgb, var(--accent) 45%, var(--border-default));
-  color: var(--accent);
 }
 
 .selection-action-context-btn.is-ai-toggle {
@@ -717,12 +739,14 @@
 .region-size-badge {
   /* 토큰만 쓴다 — `var(--x, #hex)` 폴백도 예산 게이트가 하드코딩 hex 로 센다.
      --text-1 은 정의된 잉크색이고, 캔버스 위에서 흰 글자를 받칠 만큼 어둡다. */
-  background: color-mix(in srgb, var(--text-1) 82%, transparent);
-  border-radius: 999px;
+  /* 방향 C(시안 mock-C): 선택 사각형과 같은 강조 파랑 · 흰 굵은 글자 · 둥근 6px. */
+  background: var(--accent);
+  border-radius: 6px;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--text-1) 22%, transparent);
   color: var(--on-accent);
-  font: 600 11px/1 var(--font-ui, system-ui, sans-serif);
+  font: 650 12px/1 var(--font-ui, system-ui, sans-serif);
   font-variant-numeric: tabular-nums;
-  padding: 4px 8px;
+  padding: 4px 7px;
   pointer-events: none;
   position: absolute;
   white-space: nowrap;

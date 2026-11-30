@@ -1,4 +1,4 @@
-// 조수 v2 게임 내용 검사 — 실행이 바꾼 이벤트·데이터를 요청 낱말과 맞대어 «흉내»와 «빠진 쪽»을 짚는다.
+// 조수 v2 게임 내용 검사 — 실행이 바꾼 이벤트·데이터를 할 일이 선언한 바란 장치(todo check kind:"asked")와 맞대어 «흉내»와 «빠진 쪽»을 짚는다.
 //
 // 왜(2026-10-24 새 12 사례): 비 → 화면 색만, 독 → 소리·번쩍임만, 엔딩 → 내레이션+타이틀, 우물 동전 → 물건이 없어도 고르기 창,
 // 암호 → 「이미 통과」 페이지 없음·선언 안 한 깃발. 모델이 「됐다」고 말해도 이 검사가 남은 문제를 끝맺음 관문에 올린다.
@@ -8,14 +8,15 @@ import { inlandBoats, dryBridges, placementProblems, type PlacementProblem } fro
 import { offPurposeProps } from "../place/roomPurpose";
 import { tagged, type Finding } from "./finding";
 import { gameCheck } from "./gameCheckReads";
+import { NO_ASKS, type TodoAsk } from "../todo/types";
 import { battleChecks, effectChecks, endingStateChecks, worldChecks } from "./gameAskedChecks";
 import { flagChecks, selfSwitchChecks } from "./gameFlagChecks";
 import { lookChecks, shownChecks } from "./gameShownChecks";
 import { sceneChecks, storyChecks } from "./gameStoryChecks";
 
 /** 실행이 바꾼 내용에서 요청과 어긋나는 것 — 끝맺음 관문이 고칠 거리로 올린다. 빈 배열이면 문제 없음. */
-export function gameContentProblems(before: Project, after: Project, task: string): Finding[] {
-  const check = gameCheck(before, after, task);
+export function gameContentProblems(before: Project, after: Project, task: string, asked: ReadonlySet<TodoAsk> = NO_ASKS): Finding[] {
+  const check = gameCheck(before, after, task, asked);
   // 차례가 곧 관문 항목의 차례다 — 바꾸지 않는다.
   return [
     ...effectChecks(check),
@@ -69,12 +70,13 @@ export function placementContentProblems(before: Project, after: Project): Findi
       if (lane.length) out.push(tagged("game", "사람 자리", `${where}: ${lane.join(" / ")} — 사람은 차도·선로 한가운데 서서 말하지 않는다. move_event 로 보도·가게 문 앞·벤치 옆·광장으로 옮기고, 배회하는 사람이면 movement 를 fixed 로 바꾸거나 보도 안쪽에 둔다.`));
       if (exit.length) out.push(tagged("game", "길막", `${where}: ${exit.join(" / ")} — 출구로 가는 한 칸 길이 막히면 플레이어가 맵을 못 나간다. move_event 로 길목에서 두세 칸 떨어진 넓은 바닥으로 옮기고, 배회는 fixed 로 바꾼다.`));
       if (counter.length) out.push(tagged("game", "카운터", `${where}: ${counter.join(" / ")} — 주인은 카운터 «뒤»(카운터 바로 위 칸, 아래를 보게) 선다. move_event 로 카운터 북쪽 칸에 옮기면 플레이어는 카운터 너머로 말을 건다.`));
-      const prop = by("transfer-prop"), bare = by("door-bare");
+      const prop = by("transfer-prop"), bare = by("door-bare"), offArt = by("door-off-art");
       if (prop.length) out.push(tagged("game", "출입구", `${where}: ${prop.join(" / ")} — move_event 로 출입구를 옆 빈 바닥(계단·문 앞 칸)으로 옮기거나 그 물건을 tile_erase 로 걷는다.`, { variant: "misplaced" }));
+      if (offArt.length) out.push(tagged("game", "출입구", `${where}: ${offArt.join(" / ")} — 잘못된 출입구는 remove_event 로 정리하고 create_transfer_pair 로 실제 건물 문 칸에 다시 잇는다.`, { variant: "off-art" }));
       if (bare.length) {
         const r0 = rows.find((r) => r.kind === "door-bare")!;
         const adit = map.tilesetId === "beodeul_city" ? ` 버들항이면 stamp_object{objectId:'kit:beodeul_city/bd-pick-mining-valley-adit',mapId:'${map.id}',x:${r0.at.x - 2},y:${r0.at.y - 4}} — 갱구 문이 출입구 바로 위 칸에 온다.` : "";
-        out.push(tagged("game", "출입구", `${where}: ${bare.join(" / ")} — 출입구 바로 위에 굴 입구·문 그림을 찍는다(list_spatial_designs{kind:'object',query:'갱구·동굴 입구·문'}).${adit} 그림이 없으면 보고에 「굴 입구 그림 없음」으로 적는다.`, { variant: "no-art" }));
+        out.push(tagged("game", "출입구", `${where}: ${bare.join(" / ")} — 출입구 바로 위에 건물 문·굴 입구 그림을 찍거나(list_spatial_designs{kind:'object',query:'집·문·굴 입구'}) 실제 문 칸으로 다시 잇는다.${adit} 그림이 없으면 보고에 「입구 그림 없음」으로 적는다.`, { variant: "no-art" }));
       }
       if (object.length) out.push(tagged("game", "물건 자리", `${where}: ${object.join(" / ")} — 조사 이벤트는 이름이 말하는 물건 칸(키 큰 가구는 맨 아래 앞면 칸)에 둔다. move_event 로 그 칸으로 옮긴다.`));
     }

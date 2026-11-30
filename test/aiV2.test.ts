@@ -66,6 +66,7 @@ import { DUNGEON_TYPES } from "@/editor/dungeonKit/types";
 import { gameContentProblems } from "@/ai/v2/judge/gameChecks";
 import { v2ExtraToolNames } from "@/ai/v2/request/readers";
 import { isolateTimers } from "./mergedTeardown";
+import { wholeGame } from "./support/declare";
 
 describe("aiV2BattleFitsPlace", () => {
   isolateTimers();
@@ -440,7 +441,7 @@ describe("aiV2BuilderCover", () => {
       expect(goes(t.ctx.project, village.id, house.id)).toBe(true);
       expect(goes(t.ctx.project, house.id, village.id)).toBe(true);
       expect(home.body).toMatch(/linked both ways with «새벽 마을»/u);
-      expect(home.body).not.toContain("create_transfer_pair");
+      // 2026-11-30 §10 1번: 도구는 턴 시작에 다 지어진다(create_transfer_pair 도 이름으로 부르면 실린다) — 다음 호출 안내가 그 이름을 일러도 된다.
       // 빌더가 덮은 항목은 모델의 done 없이 닫힌다.
       expect(home.body).toContain("[Covered by the builder ✓]");
       for (const id of ["layout", "review", "graph"]) expect(t.session.todo.get(id)?.status, id).toBe("completed");
@@ -615,12 +616,13 @@ describe("aiV2BuilderCover", () => {
         preferToolNextTurn: () => {}, clearToolPreference: () => {}, lazyToolsVia: "call_tool" } as unknown as PiAssistantV2Env;
       const listed = v2.hooks.tools(env).map((t) => t.name);
       expect(listed).not.toContain("create_transfer_pair");
-      expect(listed).not.toContain("load_tools");
+      // 2026-11-30 §10 1번: 도구는 턴 시작에 다 지어지고 선언(declare_turn)이 첫 호출이다 — 처음 목록 밖 도구는 load_tools·이름 호출로 온다.
+      expect(listed[0]).toBe("declare_turn");
+      expect(listed).toContain("load_tools");
       expect(v2.hooks.lazyTool!("create_transfer_pair")?.name).toBe("create_transfer_pair");
       expect(v2.hooks.lazyTool!("make_place")).toBeUndefined();
       const text = v2.hooks.unknownToolText!("no_such_tool");
       expect(text).toContain("no tool named");
-      expect(text).not.toContain("load_tools");
     }, SLOW);
 
     it("실제 턴: 장소만 짓는 요청의 도구 묶음에 없는 set_field_hud 를 고리로 감싸 만들어 준다", async () => {
@@ -778,7 +780,7 @@ describe("aiV2CombatChecks", () => {
       map.encounterTable = [{ troopId: "troop_slime", weight: 1 }];
       map.encounterRate = 25;
       expect(combatLines(before, after, WHOLE).some((p) => p.startsWith("[게임 검사 조우]"))).toBe(true);
-      expect(combatLines(before, after, `${WHOLE} 숲에서는 랜덤으로 몬스터가 나와.`).some((p) => p.startsWith("[게임 검사 조우]"))).toBe(false);
+      expect(combatLines(before, after, `${WHOLE} 숲에서는 랜덤으로 몬스터가 나와.`, new Set(["random_encounters"] as const)).some((p) => p.startsWith("[게임 검사 조우]"))).toBe(false);
     });
 
     it("leaves small non-combat edits alone", () => {
@@ -1334,7 +1336,8 @@ describe("aiV2EnemyChecks", () => {
   // 판정은 Finding 을 낸다 — 이 시험은 보고에 실리는 줄 글을 본다.
   const enemyLines = (...args: Parameters<typeof enemyIdentityProblems>): string[] => enemyIdentityProblems(...args).map(findingLine);
   const gameLines = (...args: Parameters<typeof gameContentProblems>): string[] => gameContentProblems(...args).map(findingLine);
-  const WHOLE = "용사가 마왕을 잡으러 가는 짧은 RPG 만들어줘";
+  // 게임 하나인지는 모델의 선언이 정한다(§10 1번).
+  const WHOLE = wholeGame("용사가 마왕을 잡으러 가는 짧은 RPG 만들어줘");
   /** 이벤트 전투로 쓰이는 적 무리를 만든다 — foes: 이름 → 기술 이름들(기본 공격은 늘 있다). */
   function battleProject(foes: Record<string, string[]>, boss?: { name: string; skills: string[] }): Project {
     const p = createBlankProject() as Project;
@@ -1346,7 +1349,7 @@ describe("aiV2EnemyChecks", () => {
     all.forEach(([name, skills, isBoss], i) => {
       const skillIds = ["skill_attack", ...skills.map((s) => { mkSkill(`skill_x_${s}`, s); return `skill_x_${s}`; })];
       const enemyId = isBoss ? `enemy_boss_${i}` : `enemy_foe_${i}`;
-      p.database.enemies.push({ ...base, id: enemyId, name, skillIds, actions: skillIds.map((skillId) => ({ skillId, priority: 5, condition: { kind: "always" } })) } as never);
+      p.database.enemies.push({ ...base, id: enemyId, name, skillIds, actions: skillIds.map((skillId) => ({ skillId, priority: 5, condition: { kind: "always" } })), ...(isBoss ? { role: "boss" } : {}) } as never);
       p.database.troops.push({ id: `troop_${i}`, name: isBoss ? `${name} 보스` : name, enemyIds: [enemyId], autoAlign: true, battleEventPages: [] } as never);
       map.events.push({ id: `ev_fight_${i}`, name: `전투 ${i}`, x: 2 + i, y: 3, pages: [{ ...structuredClone(map.events[0]?.pages?.[0] ?? {}), conditions: [], trigger: { kind: "action" }, commands: [{ kind: "battleProcessing", troopId: `troop_${i}`, canEscape: true, canLose: false }] }] } as never);
     });
@@ -1418,7 +1421,7 @@ describe("aiV2EnemyChecks", () => {
   });
   describe("v2 whole-game tool exposure (fs-use-tools E1)", () => {
     it("offers the enemy and skill tools for an exploration game request that names no battle words", () => {
-      const names = v2ExtraToolNames("귀여운 고양이가 주인공인 탐험 게임 만들어줘");
+      const names = v2ExtraToolNames(wholeGame("귀여운 고양이가 주인공인 탐험 게임 만들어줘"));
       for (const tool of ["upsert_enemy", "upsert_skill", "upsert_equipment"]) expect(names).toContain(tool);
     });
     it("does not offer them for a small map-only edit", () => {

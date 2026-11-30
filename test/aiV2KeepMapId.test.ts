@@ -43,6 +43,7 @@ import type { RawCommand } from "@/qa/gameCheck/walk";
 import { V2_TOOL_EN } from "@/ai/v2/tools/toolTextEn";
 import { pathCopy, repairPathTroop } from "@/ai/v2/story/pathBattleBudget";
 import { isolateTimers } from "./mergedTeardown";
+import { wholeGame } from "./support/declare";
 
 describe("aiV2FlatWrapper", () => {
   isolateTimers();
@@ -661,7 +662,8 @@ describe("aiV2LayFixNotRefuse", () => {
 
 describe("aiV2MapMusicChecks", () => {
   isolateTimers();
-  const WHOLE = "용사가 마왕을 잡으러 가는 짧은 RPG 만들어줘";
+  // 게임 하나인지·음악을 바랐는지는 모델의 선언이 정한다(§10 1번).
+  const WHOLE = wholeGame("용사가 마왕을 잡으러 가는 짧은 RPG 만들어줘");
   /** 이벤트가 있는 지은 맵 n장을 만든다 — bgms[i] 가 있으면 그 곡을 건다(없으면 상속·기본). */
   function mapsProject(n: number, bgms: (string | undefined)[] = []): Project {
     const p = createBlankProject() as Project;
@@ -699,12 +701,12 @@ describe("aiV2MapMusicChecks", () => {
       const hit = (task: string) => gameContentProblems(before, after, task).some((finding) => finding.judge === "game" && finding.id === "음악 다양성" && finding.severity === "block");
       expect(hit(WHOLE)).toBe(true);
       expect(hit("촌장 대사를 바꿔 줘")).toBe(false);
-      expect(hit(`${WHOLE}. 마을은 잔잔한 음악으로 해줘`)).toBe(false);
+      expect(hit(wholeGame(`${WHOLE}. 마을은 잔잔한 음악으로 해줘`, { audio: "music" }))).toBe(false);
     });
   });
   describe("v2 whole-game tool exposure (fs-use-tools H5)", () => {
     it("offers recommend_bgm and set_game_audio for a game request that never says music", () => {
-      const names = v2ExtraToolNames("귀여운 고양이가 주인공인 탐험 게임 만들어줘");
+      const names = v2ExtraToolNames(wholeGame("귀여운 고양이가 주인공인 탐험 게임 만들어줘"));
       expect(names).toContain("recommend_bgm");
       expect(names).toContain("set_game_audio");
     });

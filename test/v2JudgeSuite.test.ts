@@ -13,10 +13,10 @@ import { worldForRequest, worldRequestWords } from "@/ai/v2/request/world";
 import { enableGenreLock } from "@/project/genreLock";
 import { createProjectStartSeed } from "@/editor/projectStartSeed";
 import { startScreenPrompt } from "@/editor/startScreenPrompt";
-import { titleMismatch, offPremiseArt, openingWithoutPlace } from "@/ai/v2/judge/shipArtChecks";
-import { requestedTitle } from "@/ai/v2/request/title";
+import { titleMismatch, endingsOnDefaultTitleArt, openingWithoutPlace } from "@/ai/v2/judge/shipArtChecks";
 import { editorDefaultsLeft, endingClosureProblems, shipBlockers, titleSpoilers } from "@/ai/v2/judge/shipChecks";
 import { wantsWholeGame } from "@/ai/v2/request/readers";
+import { declareTurn } from "@/ai/v2/request/declaration";
 import { getTool } from "@/editor/tools";
 import { isolateTimers } from "./mergedTeardown";
 
@@ -148,6 +148,7 @@ describe("mvpFirstStart", () => {
   describe("world pick under a genre lock", () => {
     const task = startScreenPrompt({ choiceId: "adventure-jrpg", intent: "모험 게임을 만들어 줘." })!;
     it("still picks a world even if a legacy monster-collect genreLock field is present", async () => {
+      declareTurn(task, { scope: "wholeGame" });
       const project = await createProjectStartSeed("adventure-jrpg", "새 프로젝트", "ai", "wide");
       expect(worldForRequest(project, "k", task)).toBeDefined();
       enableGenreLock(project, "monster-collect");
@@ -159,6 +160,8 @@ describe("mvpFirstStart", () => {
     const jrpg = startScreenPrompt({ choiceId: "adventure-jrpg", intent: "용사가 마을에서 출발해 숲 너머 동굴의 마물을 물리치는 모험 게임을 만들어 줘." })!;
     const space = startScreenPrompt({ choiceId: "adventure-jrpg", intent: "우주 정거장에서 시작하는 모험 게임을 만들어 줘." })!;
     it("keeps the fantasy adventure off the space station and still honours a space request", async () => {
+      declareTurn(jrpg, { scope: "wholeGame" });
+      declareTurn(space, { scope: "wholeGame" });
       const project = await createProjectStartSeed("adventure-jrpg", "새 프로젝트", "ai", "wide");
       expect(project.tilesets.sf_station).toBeDefined();
       expect(worldRequestWords(jrpg)).not.toMatch(/SF|veil/u);
@@ -173,21 +176,16 @@ describe("shipArtChecks", () => {
   describe("aiV2RequestedTitle", () => {
     isolateTimers();
     describe("J71/J73 requested title", () => {
-      it("reads a bracketed title from the request", () => {
-        expect(requestedTitle("짧은 공포 탐험 게임. 제목은 「검은 장미 저택」. 주인공…")).toBe("검은 장미 저택");
-        expect(requestedTitle("타이틀: 『별의 끝』")).toBe("별의 끝");
-        expect(requestedTitle("밤의 학교 공포 게임을 만들어 줘")).toBeUndefined();
-        expect(requestedTitle("부제목은 「A」")).toBeUndefined();
-        expect(requestedTitle("책 제목은 「일기」")).toBeUndefined();
-        expect(requestedTitle("제목은 「A」 말고 다른 걸로")).toBeUndefined();
-      });
-      it("blocks a different title and passes the requested one", () => {
+      it("blocks a placeholder title when the blueprint has a title, and leaves a model-chosen title alone", () => {
         const p = createBlankProject();
         const sys = p.system as unknown as { titleScreen: Record<string, unknown> };
+        sys.titleScreen = { ...sys.titleScreen, title: "새 게임" };
+        p.meta.title = "새 게임";
+        expect(titleMismatch(p)).toEqual([]);
+        p.gameBlueprint = { title: "검은 장미 저택" } as never;
+        expect(titleMismatch(p).map((b) => b.id)).toEqual(["title-not-requested"]);
         sys.titleScreen = { ...sys.titleScreen, title: "검은 장미의 비밀" };
-        expect(titleMismatch(p, "제목은 「검은 장미 저택」").map((b) => b.id)).toEqual(["title-not-requested"]);
-        sys.titleScreen = { ...sys.titleScreen, title: "검은 장미  저택" };
-        expect(titleMismatch(p, "제목은 「검은 장미 저택」")).toEqual([]);
+        expect(titleMismatch(p)).toEqual([]);
       });
     });
   });
@@ -242,6 +240,9 @@ describe("shipArtChecks", () => {
       });
 
       it("only whole-game requests are ship-checked; title spoilers always", () => {
+        // 2026-11-30 §10 1번: 범위는 낱말이 아니라 모델의 declare_turn 선언으로 정한다. 선언 없는 턴은 기본값(edit).
+        expect(wantsWholeGame("검은 장미 저택 공포 게임 만들어 줘")).toBe(false);
+        declareTurn("검은 장미 저택 공포 게임 만들어 줘", { scope: "wholeGame" });
         expect(wantsWholeGame("검은 장미 저택 공포 게임 만들어 줘")).toBe(true);
         expect(wantsWholeGame("촌장을 광장으로 옮겨 줘")).toBe(false);
         const p = createBlankProject() as Project;
@@ -264,15 +265,13 @@ describe("shipArtChecks", () => {
         expect(openingWithoutPlace(p)).toEqual([]);
       });
 
-      it("flags endings that fall back to the snowy factory title art in a story with no snow", () => {
+      it("flags endings with no picture over the factory title art (data only — art vs story is VQA's job)", () => {
         const p = createBlankProject() as Project;
+        (p.system as unknown as { titleScreen: Record<string, unknown> }).titleScreen.backgroundResourceId = "oprn-title-field";
         p.endings = [{ id: "e1", name: "나란히 내리는 역", conditions: [], priority: 1, epilogue: [] }];
-        expect(offPremiseArt(p, "서울 지하철 연애 게임 만들어 줘").map((b) => b.id)).toContain("ending-off-premise");
+        expect(endingsOnDefaultTitleArt(p).map((b) => b.id)).toContain("ending-off-premise");
         p.endings[0]!.presentation = { backgroundResourceId: "oprn-pack-still-modern-01" };
-        expect(offPremiseArt(p, "서울 지하철 연애 게임 만들어 줘").map((b) => b.id)).not.toContain("ending-off-premise");
-        p.endings[0]!.presentation = { backgroundResourceId: "oprn-still-snow-village" };
-        expect(offPremiseArt(p, "서울 지하철 연애 게임 만들어 줘").map((b) => b.id)).toContain("ending-off-premise");
-        expect(offPremiseArt(p, "눈 내리는 겨울 마을 연애 게임 만들어 줘").map((b) => b.id)).not.toContain("ending-off-premise");
+        expect(endingsOnDefaultTitleArt(p)).toEqual([]);
       });
     });
   });

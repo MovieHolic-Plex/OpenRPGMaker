@@ -140,13 +140,16 @@ export type FootprintPreviewLayout = {
 export function footprintPreviewLayout(input: {
   readonly footprint: CharacterFootprint;
   readonly scale?: number;
+  readonly clampScale?: boolean;
   readonly tileSize?: number;
   readonly spriteWidth?: number;
   readonly spriteHeight?: number;
   readonly centerOnFootprint?: boolean;
   readonly origin?: { readonly x: number; readonly y: number };
 }): FootprintPreviewLayout {
-  const scale = normalizeCharacterScale(input.scale);
+  const scale = input.clampScale === false
+    ? (typeof input.scale === "number" && Number.isFinite(input.scale) && input.scale > 0 ? input.scale : 1)
+    : normalizeCharacterScale(input.scale);
   const tileSize = input.tileSize ?? TILE_PX;
   const { width, height } = input.footprint;
   const bodyW = width * tileSize;
@@ -199,10 +202,8 @@ export function renderFootprintPreview(input: {
   const tileSize = input.tileSize ?? TILE_PX;
   const resource = eventGraphicPreviewResource(store.getCurrent(), input.graphic);
   const baseScale = eventGraphicRenderScale(input.graphic, tileSize);
-  const scale = normalizeCharacterScale(
-    resource?.kind === "sprite" && resource.propTileScale ? baseScale * (tileSize / 16) : baseScale,
-  );
-  const layout = footprintPreviewLayout({ footprint: input.footprint, scale, tileSize: input.tileSize,
+  const scale = resource?.kind === "sprite" && resource.propTileScale ? baseScale * (tileSize / TILE_PX) : baseScale;
+  const layout = footprintPreviewLayout({ footprint: input.footprint, scale, clampScale: false, tileSize: input.tileSize,
     ...(resource?.kind === "sprite"
       ? {
         spriteWidth: resource.frame.width,
@@ -269,6 +270,20 @@ export function eventGraphicRenderScale(graphic: EventPageGraphic, tileSize: num
   if (resource?.kind === "charset") return characterRenderScale(CELL_PX, tileSize, resolved, projectReferenceTileSize(store.getCurrent()));
   if (resource?.kind === "sprite" && resource.fitSize) return scale * resource.fitSize / Math.max(resource.frame.width, resource.frame.height);
   return scale;
+}
+
+/**
+ * `pageFootprint` 배율 입력창에 표시할 편집 배율.
+ * 16px 격자 기반 거대 보스는 렌더 시 `tileSize / 16` 이 자동 곱해지므로,
+ * 입력창에는 저작 배율(`scale`)을 그대로 보여 수동 배율 토글 시 `tileSize / 16` 이 중복 저장되지 않게 한다.
+ */
+export function eventGraphicEditableScale(graphic: EventPageGraphic, tileSize: number): number {
+  const resolved = resolveEventAppearanceGraphic(store.getCurrent(), graphic);
+  const resource = eventGraphicPreviewResource(store.getCurrent(), resolved);
+  if (resource?.kind === "charset" && isGiantBossCharsetTextureKey(resource.asset.textureKey)) {
+    return normalizeCharacterScale(resolved.scale);
+  }
+  return eventGraphicRenderScale(graphic, tileSize);
 }
 
 function clampRows(rows: number, height: number): number {

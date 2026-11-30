@@ -142,6 +142,9 @@ import {
 import { recordPlayBootDiagnostic } from "@/player/playBootDiagnostics";
 import { diagnosticToken } from "@/util/diagnosticObserver";
 import { createRuntimePerfCounters, type RuntimePerfCounters } from "@/player/runtimePerfCounters";
+import { qaGodModeForScene, qaSpeedForScene } from "@/player/qaRuntimeControls";
+import { syncPlaySceneQaOverlay } from "@/player/playSceneQaOverlay";
+import { recoverAll } from "@/project/sessionActorCommands";
 import { onRegistryValue } from "@/player/registryReady";
 import { syncDialogueCameraLift } from "@/player/dialogueCameraLift";
 import { initScenePlugins, rebindScenePlugins, updateScenePlugins } from "@/player/plugins/playScenePlugins";
@@ -458,27 +461,40 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
     }
     this.sunlightLayer?.sync(this.map, store.getCurrent().tilesets[this.map.tilesetId]);
     this.perfCounters.frames += 1;
-    updatePlayScene(this, deltaMs);
+    // 에디터 테스트 실행 QA 배속(1×/2×/4×). 일반 출하 빌드에서는 qaSpeedForScene 이 항상 1.
+    const speed = qaSpeedForScene(this);
+    const scaledDeltaMs = speed === 1 ? deltaMs : Math.min(deltaMs * speed, 160);
+    if (qaGodModeForScene(this)) {
+      const vitals = this.session.actorVitals;
+      for (const actorId of this.session.partyActorIds) {
+        const v = vitals[actorId];
+        if (v && (v.hp < v.maxHp || v.mp < v.maxMp)) {
+          recoverAll(this.session, undefined);
+          break;
+        }
+      }
+    }
+    updatePlayScene(this, scaledDeltaMs);
     // FF6 식 동료 표시(companions.display "scenesOnly") — 이야기 장면이 열리고 닫힐 때 동료를 세우고 숨긴다.
     syncFollowerSceneVisibility(this);
     syncTerrainWater(this, this.map);
     syncTerrainVision(this, this.map, this.tileX, this.tileY, store.getCurrent().tilesets[this.map.tilesetId]);
-    updateGameTime(this, deltaMs);
-    tickNpcSchedules(this, isGameTimePausedForRuntime(this), deltaMs);
-    updateWeather(this, deltaMs);
-    updateCloudShadows(this, deltaMs);
-    updateTransit(this, deltaMs);
-    updateTimeTint(this, deltaMs);
-    updateLighting(this, deltaMs);
-    updateMapBackground(this, deltaMs);
+    updateGameTime(this, scaledDeltaMs);
+    tickNpcSchedules(this, isGameTimePausedForRuntime(this), scaledDeltaMs);
+    updateWeather(this, scaledDeltaMs);
+    updateCloudShadows(this, scaledDeltaMs);
+    updateTransit(this, scaledDeltaMs);
+    updateTimeTint(this, scaledDeltaMs);
+    updateLighting(this, scaledDeltaMs);
+    updateMapBackground(this, scaledDeltaMs);
     updateScreenDistortion(this);
     updateWaterFx(this);
     updatePostFx(this);
-    updateMode7(this, deltaMs);
+    updateMode7(this, scaledDeltaMs);
     updateFieldStaging(this);
     updateForegroundAndRimLight(this);
-    updatePixelFx(this, deltaMs);
-    updateScenePlugins(this, deltaMs);
+    updatePixelFx(this, scaledDeltaMs);
+    updateScenePlugins(this, scaledDeltaMs);
     this.dialogueCameraLifted = syncDialogueCameraLift(
       this,
       this.game.registry.get("dialogueHost") as HTMLElement | undefined,
@@ -488,13 +504,14 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
     const tileView = runtimeCameraTileView(this.cameras.main);
     syncRuntimeTileWindow(this, tileView);
     syncTileCulling(this, tileView, mapTileSize(this.map));
+    syncPlaySceneQaOverlay(this, tileView);
     // 이벤트 마커는 화면 좌표로 놓여야 한다 — 카메라를 반영하지 않으면 무대의 스크롤 영역이
     // 맵 크기만큼 부풀고, 마커 클릭이 무대를 스크롤시켜 재생 화면이 검게 된다(runtimeDom 주석).
     this.runtimeDom.syncCameraOffset(this.cameras.main.scrollX, this.cameras.main.scrollY);
     syncSceneEmotes(this);
     // ★ 기물 뒤에 몸이 가려지면 반투명 실루엣(playerOcclusionGhost.ts).
     syncPlayerOcclusionGhost(this);
-    if (this.zoneFeedback) syncPlaySceneZoneFeedback(this, this.zoneFeedback, deltaMs);
+    if (this.zoneFeedback) syncPlaySceneZoneFeedback(this, this.zoneFeedback, scaledDeltaMs);
     this.syncHandSlotChip();
     if (this.minimap) {
       syncMinimapPosition(this.minimap, this.tileX, this.tileY, this.map);
@@ -857,6 +874,15 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
     if (!this.session.audio.bgs) startMapBgs(project, this.session, this.session.currentMapId);
     this.refreshRuntimeSurfaces();
     syncFollowerSprites(this);
+  }
+
+  /**
+   * F5 고속 재시작(Hot Reset): WebGL 컨텍스트·텍스처·프레임을 버리지 않고
+   * 새 세션과 초기 맵·자동 실행 트리거만 즉시 재장전한다.
+   */
+  hotRestart(session: PlaySession): void {
+    this.applySession(session);
+    void this.fireAutoTriggersWhenReady();
   }
 
   hasCheckpoint(): boolean {

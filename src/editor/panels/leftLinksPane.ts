@@ -4,7 +4,7 @@ import { selectEditorMap } from "@/editor/mapSelection";
 import { addParentChildTransfers } from "@/editor/mapParentLink";
 import { collectMapLinkGraph, type MapLinkEdge, type MapLinkNode } from "@/project/mapLinkStats";
 import { findParentMapId, findTreeNode, isMapTreeFolder } from "@/project/mapTree";
-import { store } from "@/project/store";
+import { isTileCellChange, store } from "@/project/store";
 import type { Project } from "@/project/types";
 import { el } from "@/util/dom";
 
@@ -161,7 +161,10 @@ export function createLeftLinksPane(): { root: HTMLElement; show(): void; dispos
   };
 
   const onChange = (): void => render();
-  const unsubStore = store.subscribe(onChange);
+  const unsubStore = store.subscribe((_project, change) => {
+    if (isTileCellChange(change)) return;
+    render();
+  });
   const unsubEditor = editorState.subscribe(onChange);
   return {
     root,

@@ -35,7 +35,7 @@ import {
 } from "./lib/releaseGate.mjs";
 import { highestReleaseTag } from "./lib/releaseAssets.mjs";
 import { computeCiFullDiff, repoSlug } from "./ci-full-diff.mjs";
-import { evaluateFastChecks, pollIntervalMs } from "./merge-pr.mjs";
+import { evaluateFastChecks, fetchAllCheckRuns, pollIntervalMs } from "./merge-pr.mjs";
 
 const ISSUE_TITLE = "자동 릴리스 기록";
 
@@ -248,7 +248,9 @@ function readRemoteMainSha(repo) {
 
 function readCommitFastChecks(repo, sha) {
   try {
-    const runs = ghJson(["api", `repos/${repo}/commits/${sha}/check-runs?per_page=100`, "-q", ".check_runs"]) ?? [];
+    const runs = fetchAllCheckRuns((page, perPage) =>
+      ghJson(["api", `repos/${repo}/commits/${sha}/check-runs?per_page=${perPage}&page=${page}`]) ?? {},
+    );
     return evaluateFastChecks(runs);
   } catch {
     return null;
