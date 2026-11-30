@@ -417,12 +417,10 @@ hides the campaign and causes unrelated repair attempts in system tasks.
 - Particle preset `meteors` draws diagonal streaks as a pure function of time.
 - Reference build: `src/project/flagship/astraTitleIntro.ts` (27 s, five beat-aligned shots). Details in `title-opening-effects.md` 「타이틀 앞 인트로 트랙」.
 
-## Assistant v2 opening model tier & zero-generation policy (2026-11-26)
+## Assistant v2 opening zero-generation policy (2026-11-26; model tier removed 2026-11-30)
 
 - Single source of truth: `src/ai/v2/request/openingPolicy.ts`.
-- **Two-tier model split (`resolveOpeningModelTier`)**:
-  - `high`: strictly limited to `Sonnet`, `Opus`, `Fable`, `Astra`, `Neon`, `Carbon`, `Argon` (case-insensitive family match on model ID). Gets full engine-stage (`author_opening_stage`) + multi-layer 2D animatic directing (`create_opening_animatic_shot`, `upsert_opening_layer`, `animate_opening_camera`, `animate_opening_layer`, `set_opening_transition`, `upsert_opening_audio_cue`).
-  - `medium`: every other model (Flash, Haiku, Terra, Sol, Luna, DeepSeek, unknown/empty). Excludes `HIGH_ONLY_OPENING_TOOLS` from up-front/offered exposure in `src/ai/v2/tools/toolExposure.ts` and steers to high-reliability routes: 1-scene engine stage (`author_opening_stage`), simple `map-view` / text / backdrop scenes (`set_opening`), or confirm storybook (`make_opening_storybook`).
+- **Model tier removed (2026-11-30, harness removal — owner: «only strong models»).** The two-tier split by model-name regex (`resolveOpeningModelTier`, `HIGH_MODEL_PATTERN`, `HIGH_ONLY_OPENING_TOOLS`, the medium-tier prompt lines) is gone. Every model gets the same opening tools and the same compose_opening-first instructions (`openingGameCardLine`, `openingTierCard`). The policy now only carries `canGenerateImages` / `allowGeneratedOpeningCg`.
 - **Generative images are optional, never required**:
   - `hasCodexImageAuth` (`scripts/lib/codexImageRuntime.ts`) checks image-provider auth upfront without network calls and passes `canGenerateImages` into `buildV2SystemPrompt` and `PiAssistantV2Env`.
   - When `canGenerateImages === false`, v2 omits `generateImage` on `v2Env`, hides `generate_art` on opening-only runs, and directs the assistant to finish 100% with engine stage (`author_opening_stage`), live `map-view:<mapId>`, bundled seamless panoramas (`oprn-pano-*`) + built-in FX (`shaft`/`glow`/`particles`/`tint`), and typography/storybook.
