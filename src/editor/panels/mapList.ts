@@ -354,6 +354,7 @@ export function renderMapList(container: HTMLElement, options?: MapListOptions):
       const frameId = globalThis.requestAnimationFrame(() => {
         mapListRevealFrames.delete(container);
         if (!tree.isConnected) return;
+        if (tree.clientHeight === 0) return;
         mapListLastScrolledActiveId.set(container, activeId);
         if (tree.scrollHeight <= tree.clientHeight) return;
         const row = tree.querySelector<HTMLElement>(`[data-testid="map-tree-node-${activeId}"]`);
