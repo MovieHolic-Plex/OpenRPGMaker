@@ -4,7 +4,7 @@ import { gameHasCombat } from "@/project/combatPresence";
 import { FACTORY_HERO_ARMS } from "../genreDefaults";
 import { isStageWrite, type StageWrites } from "../shared/stageWrites";
 import type { Obj } from "./gameCheckReads";
-import { asksLookChange, asksRemoval } from "../request/readers";
+import { NO_ASKS, type TodoAsk } from "../todo/types";
 import { tagged, type Finding } from "./finding";
 
 /** 장비 칸에서 사라진 것이 모두 공장 기본 장비인가. */
@@ -49,9 +49,12 @@ export function battleDataEmptied(before: Project, after: Project, _task: string
   return out;
 }
 
-/** 요청과 상관없이 바뀌면 안 되는 것 — 기존 NPC 의 그림·이름이 요청 없이 바뀌었는지(고치기 요청에서 흔한 부작용). */
-export function unaskedChanges(before: Project, after: Project, task: string, _writes?: StageWrites): Finding[] {
-  const artAsk = asksLookChange(task);
+/**
+ * 요청과 상관없이 바뀌면 안 되는 것 — 기존 NPC 의 그림·이름이 요청 없이 바뀌었는지(고치기 요청에서 흔한 부작용).
+ * 「요청이 바랐나」는 할 일 선언(todo check kind:"asked", what=look_change|removal)으로 본다 — 요청 글 낱말을 맞추지 않는다(2026-11-30).
+ */
+export function unaskedChanges(before: Project, after: Project, _writes?: StageWrites, asked: ReadonlySet<TodoAsk> = NO_ASKS): Finding[] {
+  const artAsk = asked.has("look_change");
   const out: Finding[] = [];
   if (!artAsk) for (const map of Object.values(before.maps)) {
     const now = after.maps[map.id];
@@ -66,7 +69,7 @@ export function unaskedChanges(before: Project, after: Project, task: string, _w
   }
   // 요청 없이 지운 이야기 이벤트(2026-10-25 G31: 회상을 넣어 달라는 요청에 하나뿐인 오프닝 컷신 ev_v2cut_start 를 지우고 보고도 안 했다).
   // 장소를 다시 지으며 바뀐 것·자리표시·같은 이름으로 다시 만든 것은 빼고, 명령이 3개 이상인 이벤트만 센다.
-  if (!asksRemoval(task)) {
+  if (!asked.has("removal")) {
     const names = new Set(Object.values(after.maps).flatMap((m) => (m.events ?? []).map((e) => e.name || e.id)));
     const ids = new Set(Object.values(after.maps).flatMap((m) => (m.events ?? []).map((e) => e.id)));
     for (const map of Object.values(before.maps)) {

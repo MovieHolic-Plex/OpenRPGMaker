@@ -1045,7 +1045,7 @@ describe("aiV2PlayFixes4", () => {
       before.database.enemies.push({ ...structuredClone(e0), id: "enemy_path_x_ghost", name: "창백한 유령" } as never);
       const after = structuredClone(before);
       after.database.enemies.find((e) => e.id === "enemy_path_x_ghost")!.stats.attack += 7;
-      expect(unaskedChanges(before, after, "재밌는 게임 만들어 줘").filter((f) => f.ko.includes("창백한 유령"))).toEqual([]);
+      expect(unaskedChanges(before, after).filter((f) => f.ko.includes("창백한 유령"))).toEqual([]);
       expect(databaseChangeReport(before, after).join("\n")).not.toContain("창백한 유령");
       // Database record edits are reported, not blocked (#4762 databaseChangeReport) — an edited original shows in the report.
       after.database.enemies[0]!.stats.attack += 7;

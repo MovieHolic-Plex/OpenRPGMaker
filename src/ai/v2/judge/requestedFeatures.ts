@@ -3,12 +3,13 @@ import { chaserMapsWithoutHiding } from "@/project/chaserHiding";
 import type { Project } from "@/project/types";
 import { tileAt } from "@/project/collision";
 import { Obj, ShipBlocker, allCommands, pages } from "./shipCheckReads";
-import { requestedFeatureWord, type RequestedFeatureId } from "../request/readers";
+import { NO_ASKS, type TodoAsk } from "../todo/types";
 
 /**
  * 요청이 이름 댄 핵심 장치가 게임에 없다(J71/J73 hf2-mansion: 「쫓아오는 것·어둠」을 요청했는데 추격자 0·조명 0으로 냈다).
- * 장치 → 프로젝트에서 그것을 찾는 표. 요청이 그 장치를 이름 댔나는 request/readers.ts requestedFeatureWord 가 읽는다. 게임을 만드는 요청에서만 막는다.
+ * 장치 → 프로젝트에서 그것을 찾는 표. 요청이 그 장치를 바랐나는 할 일 선언(todo check kind:"asked", what=chaser|darkness|hiding)만 읽는다 — 요청 글 낱말을 맞추지 않는다(2026-11-30).
  */
+type RequestedFeatureId = Extract<TodoAsk, "chaser" | "darkness" | "hiding">;
 interface RequestedFeature { readonly id: RequestedFeatureId; readonly label: string; readonly present: (project: Project) => boolean; readonly fix: string }
 
 const DARK_AMBIENT = 0.5;
@@ -59,9 +60,8 @@ export function chaserWithoutHiding(project: Project): ShipBlocker[] {
   }));
 }
 
-export function requestedFeatureGaps(project: Project, task: string): ShipBlocker[] {
+export function requestedFeatureGaps(project: Project, asked: ReadonlySet<TodoAsk> = NO_ASKS): ShipBlocker[] {
   return REQUESTED_FEATURES.flatMap((f): ShipBlocker[] => {
-    const word = requestedFeatureWord(f.id, task);
-    return word === undefined || f.present(project) ? [] : [{ id: "requested-feature-missing", message: `요청한 ${f.label}이(가) 게임에 없다 — ${f.fix}.`, evidence: `${f.id}: ${word}` }];
+    return !asked.has(f.id) || f.present(project) ? [] : [{ id: "requested-feature-missing", message: `요청한 ${f.label}이(가) 게임에 없다 — ${f.fix}.`, evidence: `${f.id}: todo asked` }];
   });
 }

@@ -1,13 +1,12 @@
 // 게임 내용 검사 — 이야기 흐름과 장면: 너무 빨리 끝남·단서·추격자·퍼즐 사슬, 순서·회상·시계·막 끝·레터박스·오프닝.
 import { gatesThatOpenNothing, lockBypasses, placeholderTexts, selfRevealingLocks, unjoinedFollowers, weakPuzzleLocks } from "./puzzleChecks";
-import { asksActEnd, asksAfterStep, asksChaserBehavior, asksClueForLock, asksLetterbox, asksOpening, asksShownFlashback, saysNewGame } from "../request/readers";
 import { unsafeSpawnLines } from "@/project/chaserSpawnSafety";
 import { tagged, type Finding } from "./finding";
 import { instantEndings, skippableClues, slowChasers, vanishingChasers, duplicateMaps, flatPerDayPeople, deadClues } from "./storyFlowChecks";
 import { type GameCheck, Obj, obj, dayCounterVariables, allCommands, flatConditions } from "./gameCheckReads";
 
 /** 이야기 흐름 — 시작하자마자 끝남, 건너뛰는 단서, 추격자, 카메라 배율, 위험한 시작 칸, 퍼즐 사슬, 겹친 맵, 날마다 다른 대사. */
-export function storyChecks({ before, after, task, changed }: GameCheck): Finding[] {
+export function storyChecks({ before, after, task, changed, asked }: GameCheck): Finding[] {
   const problems: Finding[] = [];
   // 시작하자마자 끝나는 게임: 확인 키만 몇 번 눌러도 엔딩·게임 오버(2026-10-25 조수 단독 게임 G24 — 시작 칸 바로 앞이 정문이고 첫 항목이 「혼자 도망친다(배드 엔딩)」).
   {
@@ -21,7 +20,7 @@ export function storyChecks({ before, after, task, changed }: GameCheck): Findin
     const changedIds = new Set(changed.map((ev) => ev.id));
     const clues = skippableClues(after).filter((line) => [...changedIds].some((id) => line.includes(`(${id})`)));
     if (clues.length) problems.push(tagged("game", "퍼즐", `${clues.slice(0, 3).join(" / ")}. 단서 전 페이지에서는 보상 항목을 빼고 「뭔가 단서가 필요하다」 대사만 두며, 보상은 단서 스위치 조건 페이지에만 남긴다.`, { variant: "skippable-clue" }));
-    if (asksClueForLock(task)) {
+    if (asked.has("clue_lock")) {
       // 숫자·글자를 입력하는 자물쇠는 답을 알아야 풀리니 단서 스위치로 막지 않아도 된다 — 고르기 창으로 찍어 맞힐 수 있는 퍼즐만 본다.
       const guessable = changed.some((ev) => !allCommands(ev).some((r) => /^input/u.test(String(r.cmd.kind)))
         && allCommands(ev).some((r) => r.cmd.kind === "choices" && JSON.stringify(r.cmd.options ?? []).match(/"kind":"(changeItem|setSwitch)"/u)));
@@ -35,12 +34,12 @@ export function storyChecks({ before, after, task, changed }: GameCheck): Findin
   }
   // 말로만 쫓는 추격자(2026-10-25 심판 J54): 요청이 「시야·추격·순찰·느낌표」인데 바뀐 이벤트 어디에도 쫓는 움직임·순찰 길·시야가 없다.
   {
-    const asked = asksChaserBehavior(task);
+    const chaserAsked = asked.has("chaser_behavior");
     const built = changed.some((ev) => ev.pages.some((pg) => {
       const mv = obj(pg.movement) ?? obj(pg.moveRoute);
       return !!mv && (mv.type === "chase" || !!obj(mv.route) || !!obj(mv.sight) || typeof mv.sightRange === "number");
     }));
-    if (asked && !built) problems.push(tagged("game", "위협", `요청은 시야·추격·순찰인데 이번에 바꾼 이벤트에 쫓는 움직임(movement.type 'chase')·순찰 길(movement.route)·시야가 하나도 없다 — make_chase_scene{mapId, chaser, patrol:{mode:'auto'}} 로 실제 추격자를 만들거나(이미 있으면 configure_npc_patrol 로 순찰 길을 더한다), 못 지었으면 보고에 「추격 없음」이라고 적는다. 대사·느낌표 말풍선만으로는 쫓아오지 않는다.`, { variant: "no-chase" }));
+    if (chaserAsked && !built) problems.push(tagged("game", "위협", `요청은 시야·추격·순찰인데 이번에 바꾼 이벤트에 쫓는 움직임(movement.type 'chase')·순찰 길(movement.route)·시야가 하나도 없다 — make_chase_scene{mapId, chaser, patrol:{mode:'auto'}} 로 실제 추격자를 만들거나(이미 있으면 configure_npc_patrol 로 순찰 길을 더한다), 못 지었으면 보고에 「추격 없음」이라고 적는다. 대사·느낌표 말풍선만으로는 쫓아오지 않는다.`, { variant: "no-chase" }));
   }
   // 맵 기본 배율을 이벤트로 켜고 끄기(2026-10-25 J69): 자동 실행 페이지가 카메라 배율만 건다 — 저장·불러오기·맵 재진입에서 어긋나고 매번 한 박자 늦게 걸린다.
   {
@@ -83,18 +82,18 @@ export function storyChecks({ before, after, task, changed }: GameCheck): Findin
   }
   // 날마다 달라지는 대사를 사람마다(G13: 서연만 고치고 지훈은 그대로 두고 「다 했다」).
   {
-    const flat = flatPerDayPeople(after, task);
+    const flat = flatPerDayPeople(after, task, asked);
     if (flat.length) problems.push(tagged("game", "대사", `요청은 날마다 대사가 달라지게인데 이 사람들은 날짜(일차 변수)로 갈리는 대사가 셋 미만이다: ${flat.slice(0, 4).join(" / ")} — 그 사람의 이벤트에 일차 변수 조건 페이지(1일차·2일차·3일차 이상…)를 더해 날마다 다른 말을 하게 한다(호감 단계 페이지는 따로 둔다).`));
   }
   return problems;
 }
 
 /** 장면 — 순서 있는 이야기의 조건, 회상, 밤낮과 시계, 날짜 세기, 막 끝 카드, 레터박스, 오프닝. */
-export function sceneChecks({ before, after, task, changed, cmds, kinds }: GameCheck): Finding[] {
+export function sceneChecks({ before, after, changed, cmds, kinds, asked }: GameCheck): Finding[] {
   const problems: Finding[] = [];
   // 순서가 있는 이야기: 「숲을 조사하고 돌아오면 … 제1막 끝」인데 엔딩·막 끝이 조건 없는 페이지에 있어 첫 대화에 바로 터진다
   // (2026-10-25 폴른 과업 fs-end-act: 숲에 가기도 전에 촌장 첫 대화에서 마을 습격 + 「제1막 끝」).
-  if (asksAfterStep(task)) {
+  if (asked.has("after_step")) {
     for (const r of cmds) {
       const endingText = r.cmd.kind === "text" && /제\s*\d+\s*막\s*끝|막이?\s*끝|THE END/iu.test(String(r.cmd.body ?? ""));
       if ((r.cmd.kind !== "triggerEnding" && !endingText) || r.ev.mapId === "common") continue;
@@ -107,7 +106,7 @@ export function sceneChecks({ before, after, task, changed, cmds, kinds }: GameC
   }
   // 회상(과거 장면): 화면 색만 바꾸고 지금 인물이 옛이야기를 읽어 주면 과거 장면이 아니다 — 과거 인물이 화면에 나와야 한다
   // (2026-10-25 장난감 가게 G34: 「장난감에게 말 걸면 과거 장면이 보이게」에 세피아 색 + 장난감 독백만 넣었다).
-  if (asksShownFlashback(task)) {
+  if (asked.has("flashback")) {
     const others = (ev: { id: string }) => cmds.some((r) => r.ev.id === ev.id && (
       (r.cmd.kind === "moveEvent" && r.cmd.eventId !== undefined && r.cmd.eventId !== "player")
       || (r.cmd.kind === "m2Command" && /m2-225/u.test(String(r.cmd.commandId)) && Number((r.cmd.fields as Obj | undefined)?.opacity ?? 0) > 0)
@@ -152,20 +151,21 @@ export function sceneChecks({ before, after, task, changed, cmds, kinds }: GameC
     }
   }
   // 「제1막 끝」 카드: 대사 한 줄로 흉내 내면 게임이 그대로 이어진다 — 진짜 엔딩(막 끝 화면)이어야 한다(fs-end-act).
-  if (asksActEnd(task) && !kinds.has("triggerEnding")) {
+  if (asked.has("act_end") && !kinds.has("triggerEnding")) {
     problems.push(tagged("game", "엔딩", "요청에 「막 끝」 화면이 있는데 바꾼 이벤트에 진짜 엔딩 명령이 없다 — 대사 「제1막 끝」만으로는 게임이 그대로 이어진다. define_ending{id:'ending_act1',presentation:{finalTitle:'제1막 끝',badge:'제2막으로 이어집니다'}} 뒤 그 장면 끝에 {kind:'triggerEnding',endingId:'ending_act1'} 를 넣는다.", { variant: "act-end" }));
   }
   // 레터박스(위아래 검은 띠): 컷신이 띠를 저절로 넣지 않는다 — 실제 띠 명령이 있어야 한다(2026-10-25 폴른 과업 fs-cine-letterbox: 「자동」이라 믿고 빠뜨림).
-  if (asksLetterbox(task) && JSON.stringify(after.system.opening ?? null) === JSON.stringify(before.system.opening ?? null) && !JSON.stringify(changed.map((ev) => ev.pages)).includes("letterbox")) {
+  if (asked.has("letterbox") && JSON.stringify(after.system.opening ?? null) === JSON.stringify(before.system.opening ?? null) && !JSON.stringify(changed.map((ev) => ev.pages)).includes("letterbox")) {
     problems.push(tagged("game", "화면", "요청에 위아래 검은 띠(레터박스)가 있는데 바꾼 이벤트에 띠 명령이 없다 — 컷신은 띠를 저절로 넣지 않는다. add_scene/script_cutscene 의 letterbox 비트({do:'letterbox',show:true,size:12}) 또는 {kind:'m2Command',commandId:'m2-202-screen-effect',fields:{effect:'letterbox',value:12,durationMs:400}} 를 장면 맨 앞에 넣는다.", { variant: "letterbox" }));
   }
   // 새 게임인데 오프닝이 공장 기본(「강을 낀 왕국…」) 그대로 켜져 있다 — 첫 화면부터 다른 이야기가 나온다(2026-10-25 조수 단독 게임 G3).
   {
     const op = after.system.opening as { enabled?: boolean; scenes?: { narration?: string; resourceId?: string }[] } | undefined;
     const factory = !!op?.enabled && (op.scenes ?? []).some((sc) => /강을 낀 왕국에는 오래도록 전쟁이 없었다/u.test(sc.narration ?? "") || sc.resourceId === "oprn-still-kingdom-day");
-    const newGame = after.meta.title !== before.meta.title || saysNewGame(task);
+    // 새 게임인가는 데이터로 — 제목이 바뀌었거나 청사진(게임 하나)이 있다. 요청 글의 «게임 만들어» 낱말로 보지 않는다.
+    const newGame = after.meta.title !== before.meta.title || !!after.gameBlueprint;
     // 요청이 오프닝을 고치라는데 공장 기본이 그대로면, 설정(켜기·음악)만 바꿨어도 문제다 — 「오프닝을 새로 만들었다」는 거짓 보고가 났다(2026-10-25 G35).
-    const openingAsk = asksOpening(task);
+    const openingAsk = asked.has("opening");
     if (factory && (openingAsk || newGame && JSON.stringify(op) === JSON.stringify(before.system.opening))) {
       problems.push(tagged("game", "오프닝", "게임을 새로 만들었는데 오프닝이 프로젝트 기본(「강을 낀 왕국에는 오래도록 전쟁이 없었다」)이 그대로 켜져 있다 — 새 게임 첫 화면에 엉뚱한 이야기가 나온다. plan_opening/set_opening 으로 이 게임 이야기(주인공·목표) 몇 장면으로 바꾸거나, 오프닝을 원하지 않으면 set_opening{enabled:false}."));
     }
