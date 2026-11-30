@@ -82,10 +82,11 @@ export function createMapRunLocks() {
 // 여기서 「같은 맵의 조수 작업이 이미 진행 중」으로 0초 만에 버려졌다. attempt 는 매번 최신 맵 트리로 다시 잡는 함수다.
 // signal 이 끊기면 null.
 export function acquireWhenFree(locks, attempt, signal = null, onWait = null) {
+  if (signal?.aborted) return Promise.resolve(null);
   const first = attempt();
   if (first.ok) return Promise.resolve(first);
-  if (signal?.aborted) return Promise.resolve(null);
   onWait?.(first);
+  if (signal?.aborted) return Promise.resolve(null);
   return new Promise(resolve => {
     let done = false;
     const finish = (value) => {

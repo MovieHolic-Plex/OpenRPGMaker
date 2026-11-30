@@ -599,6 +599,10 @@ describe("piAgent mapBundle", () => {
     const cancelled = acquireWhenFree(locks, () => locks.acquire("p", ["map_new"], "late"), aborted.signal);
     aborted.abort();
     expect(await cancelled).toBeNull();
+    // 이미 끊긴 신호는 비어 있는 맵도 잡지 않고, onWait 안에서 끊겨도 잡지 않는다.
+    expect(await acquireWhenFree(locks, () => locks.acquire("p", ["map_east"], "dead"), aborted.signal)).toBeNull();
+    const midWait = new AbortController();
+    expect(await acquireWhenFree(locks, () => locks.acquire("p", ["map_new"], "mid"), midWait.signal, () => midWait.abort())).toBeNull();
     claim?.release();
     expect(locks.acquire("p", [root], "after").ok).toBe(true);
   });
